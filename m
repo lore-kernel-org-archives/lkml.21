@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235203;
-	b=YGVikT2hwjJkLmMcpmmzYFRSRgDuMo8mr0bZjDPZvWV1cKj3/iH2+kBFQ92Z/+clixDS
-	 EaKxqQFsj77yWPltpnl0Lg7bKleroG5vo+RUA2efROZCd5ucVGrXMbWou+gAnC3yYqi3U
-	 EJQtwAppV1dxY0bC6ugwK1IBE5Tew1hkJ4SQ+KFalWa/VzTUjo6okM0WT8TVky+8CK3wG
-	 5eRwHv+ndhxFOTlH/pWqf2k5w66mUjUB3D+G7fESbsvmkejmK3YqDQ72GXyXB+P+lNead
-	 N8h0bcq04ccrKRQwAHN09dxONTHvKGKxHb1zqKUXecS84/IW5CPaEHMZUJGivqMXsOA==
+	t=1796235227;
+	b=bjwFR1jhnvhp9sHx1+bOQPfk7ouIF8BhUxEHnb32jWhOFwz4GThaIdcKZxjEDvqQmt2T
+	 bzMme2RFhnR+o/OrpPYSd4IuRXJKVHKsMNcypmcewHE07QRB/gmFXtrKbw8ijvqlR7iU6
+	 giqOq7ogp+eCpLnPVDXQUdBoyBPHXydp7N3+NIuikgmwCLdf+MBvIkLUPuFYZVabXe7Aw
+	 Gw9GzA2SZP6ZSS+cEMzMTVIfyfGQ+RA9/SocHE6vGayUgH4ARigmL2d4UgA8cyxxcq536
+	 +cQ8G9Q6yx8rpLo6zfTV/5M0wFbopMkmBIkIHSwxlMSeJo2F/Y4jREFujPPUBhn80zA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235203;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235227;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=SdNnC8b+MTsE9XALRXJHoZf4GB2XvTY16Z6JHWKDvlg=;
-	b=3P5SyXppIRUerPui9ykmJ2ObXLDS46CfcvtKoPUBZMloqW7yHLBsDI9lYBRILULdAcdR
-	 o9g0hEKNpgKthlJ8nBgJww4Cc1pa40euuW2QbJPXeS9/3EzPXo5SNpHj7GYYmTzHJSNaL
-	 LyVIcSpSJlZOh0/TB+CxIGkIbPIp0gvJvQESyrdazovOwHT+gXPRLhQ5yF34n/M5zVaMZ
-	 4N+5WuwQIrvLeQvfXSpFFzmJOCQ77M6VCmvfCw0kBLp7sVG27iBG2NE9DY++uKPfSaXB8
-	 YJnEaKtE+LRCtLVgGxoqFtNhusRkhCqXo3D/XNjySyvP7zKS0mP2xZU0zYM+dJEZUIg==
+	bh=rGwbqlQFcIODTKNdAGhUUfr38r9MhDRgGv7BnAx2q9w=;
+	b=la5qmmJlgGcTGLhlETBFlIm3maC9S78x77FaR6ZeSDu3cOs2WotekCr0SoMWmAQjuYHC
+	 3vfsmvYqKwGHIxfoFhezvqfH8aA1EfL8OMugKJJnPM9SdeNZyje99xSCrugjmZ18/7ykA
+	 Vm+OJ3dsa23A+8g6/ueQoPAOCD5rZyIdan+rDb2xJjRFKQkn9+uDmjyzZbR/qMDAhrMeE
+	 7IBWjm4BuL+1V2Twgl3cTxitA9iUGSgNeKWmRGfVgLIVFcoXRgcvdj2VV5YmeDbeMPLAy
+	 /wl7zDhK20OCFwcp1S+kVIO2DkMRViDUYfCZ0eYsP6vMkUwSi7ckK57QD0OhoMCgqaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="hXl/fnK1";
-	arc=none smtp.remote-ip=209.85.160.171
-Received: from mail-qt1-f171.google.com (mail-qt1-f171.google.com [209.85.160.171])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8b435AR;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6205C606A69C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:13:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6205C606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63726606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:13:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63726606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hXl/fnK1
-Received: by mail-qt1-f171.google.com with SMTP id d75a77b69052e-55d3563e50eso127912651cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:13:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b8b435AR
+Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f042b6ef3aso98112275ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:13:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796235202; x=1796840002; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796235227; x=1796840027; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SdNnC8b+MTsE9XALRXJHoZf4GB2XvTY16Z6JHWKDvlg=;
-        b=hXl/fnK1ahaVPXXCElpxmn31FuDl2gSdUVVY9oYMuqSCxVZBPmtSI1uvCRA2xqTPJR
-         fdyi036cusv8UVyKdivA6oQsJTQi0DGIAJhhDNNmV7OwWrSdAlaWy9H1YTcmhxnJXAFh
-         fayl4oJPraw9kvAS54o+kEtDihP6mgOxcDi/8vTPDAjLFiPsYyctxAgH8jKOcx5sWGq6
-         GTDznNleoUZuGX0hXL7+oAbqpn3jrUpn3Ez8xow8jkY+1eLwIt+I6d/5dvUgzcuUak7T
-         PagXJk93J7zIHuDB02APyuurtl4UNKwYRjkpYz65/DuzVN106HRZ/MQVW1xPfN8HxJbt
-         ZQvQ==
+        bh=rGwbqlQFcIODTKNdAGhUUfr38r9MhDRgGv7BnAx2q9w=;
+        b=b8b435AR4jFqNFX9Pd3+LKjzkQ3rwULqhithxstbH98+Y+sBuYo+tJR3cOthWLrerw
+         x5gAzsCSJfdSmSVEIYC9P6CJZBMIWWe8mBZ1e/hSIvd1Vxe8Ei2Tza0a0To8OAAINY4j
+         o23Fsxo3T0jls63HpXxhOFcjNJO5HRbJk7MvpeS2ccJdbeZbPRvSbA8c5hfoTA9K8083
+         2KfAgwJ6YqpLwdWBc05Q4doUyk8Vc/jRe+T1IK5/bCzGqJXU9jf6Tc9eD5+x/lx767no
+         OwHEFEZbjwz1MO03T6Z4tjE1Ksp5PwTPvZ7tpnfD3IGWvIMho16DpSM8woNEk4cR775M
+         yU8A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235202; x=1796840002;
+        d=1e100.net; s=20260707; t=1796235227; x=1796840027;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=SdNnC8b+MTsE9XALRXJHoZf4GB2XvTY16Z6JHWKDvlg=;
-        b=aO4u34uHBfYZD71D8jnhkXOjFLNy0m+PlfaxZYXgYnbYr7UFWSBFh1JqbHXm90O0yP
-         BvwCc+D9RJTEu4Sux+SVjkTewPjl6HEcWu+C3kXE70eliTkh0draPx8hqdLOZxtYNWPv
-         An4l7NbYL6R0z33p6uqsMh/zIudkeHnnD3dCX38NjeOvUwTnAcFKhsBFjMfDl4Sg1EI8
-         6e+phpAo+LDricdxsBwvsc5nxmC9jrzBSzSPK5FCWMXTRu7odlLz4k100YmBfK9rd6DF
-         Qafr8eagQVLdiC7rjN29Zzxjgks6LdTUqZg7ha2IOID1dzHgE8gMB/nYDTSf/8YGfXkt
-         o+RA==
-X-Forwarded-Encrypted: i=1; AL+hErHHbFbDurOSGnubUA3k2rR5U5+1AT/5u8DEFVHz9QsfXusm9lxTJO6JXk9ESr1DXf+6TUMl8w0Tq9MBneg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VhB6gvlyGbS1JzbcycGRaRgS5yPkUP24Nwca5DS5qxi9Nd+gr
-	u8GcjAyZGOKT49E7oU32lLyAOLfmaa+Rod0Shvd63XbKiRZ0lsNvZeDRM1FI82NcKyw=
-X-Gm-Gg: AZFdTZfZ2/dFvii4fLsaI3Jx3EtqoKxivX51Fkx6zoz7wdJjmQkatvLnL42JVdPhuXU
-	2po2HCNzhwcELdWKDKNu6hEz+kl+Spb2CyIEvHbRrD1HIi9fMkZ/ks/E4wr8WCUVmOIS5aYhmej
-	DVSggCwwHppYwaCuIUhR2MwU4riIBizlH9DBCWqUozIoyENiPWoal1HLeNkfyF57VUbhiCUkgFV
-	XEpQ+c2+W3b4uHqAmw13ZdK8MSRAkb73H05WrHpkVQUuwqijFNs3G9GY5dAgsWwWaHofUdiDLL3
-	V7MML+HJDqnAELJypjprPHSslRS/h2oPJdYHM9YTIKvPPJWsMwIGmYFeP2iu0Gt9ccsQpNnDd3z
-	h2Z97PMnaYOpcrK7hypZT5sTcLfD3CdU/NKxNb8BD+b/edpsRivyX/ptxbXS5b/R+xBQE1QJNws
-	FF8r7y77TVrsxuM8eY6wjnSDneUrVRvEcC98XTKT4tJ+OuHBfTALWkvTAhgZi+I8FvWwnh5tZPL
-	3Q/YfeMNXByiRGxPdB1NwB08py0w4H8TIYI6DTttcAVz2ShW47POWgd23577N5Ygt/XXzKTYp/v
-	VQiouaLzk/GIvY5WzgB1KJzlYikrnsFjQPOuxGz+qK8IXeJ4KypVZYCCZZ3yL4yzMXumIu1hDJh
-	S
-X-Received: by 2002:ac8:5d90:0:b0:55d:32ed:38bb with SMTP id d75a77b69052e-55d76a5af68mr789633601cf.42.1796235202457;
-        Wed, 02 Dec 2026 10:13:22 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55dc7a6700csm168145611cf.7.2026.12.02.10.13.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 10:13:22 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: David Howells <dhowells@redhat.com>,
-	Marc Dionne <marc.dionne@auristor.com>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	linux-afs@lists.infradead.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] rxrpc: Do not return client slots for service calls
-Date: Wed,  2 Dec 2026 13:13:21 -0500
-Message-ID: <20261202181321.74079-1-bugs@stellman-greene.com>
+        bh=rGwbqlQFcIODTKNdAGhUUfr38r9MhDRgGv7BnAx2q9w=;
+        b=cpalL/MlfEYzRRax5Y9g2A6FRRT8yf2Pt+J8hKGGOBAyOv2X0tzo2DrqK9p5iyGCl1
+         BZUNAY+f/cTpQfze9Yk+0GPA89/awQDPYTEqp/vNmrIv5eTtTuSlYTTrWcjKkrYD43G9
+         wEs1kdF8VU5djqmO9xd7RGHDugkE0SI7NgUS/E7IZzRwuFOnTIth1ifOhoUH21coln3O
+         rVRY3P8PLDHlvdpIZolVCw7xMt2685lm7EC/tpONrwS+s4RiGIeCZlL3lZTIvWEsPSAV
+         Qth+jg8haX7h3WMJIfMXSSFfJBovdGeOhhvna3wqXMMbOSehJym8LGcbDfRoHN/CZHMR
+         Cw1g==
+X-Forwarded-Encrypted: i=1; AL+hErFdL+XiyKXOa1N+GXVeYXj4Zd2FQmNqlqLVIxhju61Iu94Z6tD/aFf4QqlBe+5ruRYWzRfnUn9ChCZ6v3c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9e6mU5UmWApgdQrpsZpqEz/ABKUt7d6ZGLn0VPd8KGU+GrVeGT
+	1C2WoxIwusYLwT2UQtx7xO6WPvW1TULL5pbxcvpp8A1cFkv0AbRZy8yf
+X-Gm-Gg: AZFdTZduaM76oi4LiLtorq0qLF3qnabIi0/vU7R/m4HnioTsg8qvAauOwRvSU3U7j5z
+	KCaRqTny34UoODIFKpLjIJiaPl2Ts5q/rlBgd/TA4x86Q+Io3v9GHLSiePQV+AFeWRDJISzFDDz
+	0GvjJQmk+wPeScr0SADul2wBXin2ENEhA8SMk1uOvWjdV5X0OVcTEDbbS1izovZ44XgXjhMtkWI
+	vEZJPXJwAXEDfc8V1qgOmv1l8WQaCLHa98tt89W92NCFTeBZVAxXxzBbYAIBhYM9yVeWf/50bmT
+	JABG7RdLzXqD9wkdg1sX6E1Q4DBKDthdBBmQsSR9kTgXJdJeixoT0H6CnV9AzTXw+rd2khHjvG6
+	lNlYV0ZmqB2pcsZ4+3O3ubm4LSrwpjhVXANgpW+L0ByDvdYs+zerjCOeIwV9rAwyRKLZ1ka0oMu
+	qmlQNPYdojZaJcnxeclJj52TFHctuwwBfNOJCWc69xrYBNiJMVSCR5d/bfRljo9izEEdF6lAiOH
+	YAuO5hbM3ZB6BwjPg65OFbj+qKxYFUuG8mZUYvellONxSdMVvnaYqbOjIJ0uDUROa6bFFc9NtXL
+	KtsId85NK9ml+G45+FxujplhcqnDcVyU/USYmJLe2tuBZEolHnJ7IH2amJeLHlLq8l30ZhG7oaa
+	klQ==
+X-Received: by 2002:a17:902:ec8b:b0:2ea:33eb:7375 with SMTP id d9443c01a7336-2f03f16ac73mr427896055ad.45.1796235226703;
+        Wed, 02 Dec 2026 10:13:46 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f11770df61sm92801755ad.53.2026.12.02.10.13.44
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:13:46 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jan Kara <jack@suse.cz>,
+	Amir Goldstein <amir73il@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Alexander Viro <viro@zeniv.linux.org.uk>,
+	Miklos Szeredi <mszeredi@redhat.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH] fsnotify: use rcu_access_pointer() to test the mark connector pointers
+Date: Wed,  2 Dec 2026 18:13:38 +0000
+Message-ID: <20261202181338.4162502-1-zhangjiayi1014@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -104,46 +103,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+fsnotify() skips objects without marks by testing sb_marks,
+mnt_fsnotify_marks, i_fsnotify_marks and n_fsnotify_marks for NULL
+before it takes SRCU, and fsnotify_mnt() and mnt_notify_add() do the
+same for n_fsnotify_marks. These are __rcu pointers that
+fsnotify_detach_connector_from_object() clears with
+rcu_assign_pointer() when the last mark goes away, but the tests read
+them with plain loads. KCSAN reports:
 
-rxrpc_put_call_slot() calls up() on the client call limiter for every
-released call, but only client calls take a slot, in
-rxrpc_new_client_call(). Closing a socket on which a userspace service
-has precharged calls with RXRPC_CHARGE_ACCEPT releases those service
-calls and raises the limiter's count above 1000.
+  BUG: KCSAN: data-race in fsnotify / fsnotify_detach_connector_from_object
 
-Skip the limiter release for service calls. Service calls no longer
-change the limiter count.
+  write (marked) to 0xffff88810024bbb8 of 8 bytes by task 4110 on cpu 1:
+   fsnotify_detach_connector_from_object+0x319/0x370 fs/notify/mark.c:423
+   fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
+   __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
+   ...
 
-Fixes: b7a7d6740803 ("rxrpc: Impose a maximum number of client calls")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+  read to 0xffff88810024bbb8 of 8 bytes by task 11515 on cpu 0:
+   fsnotify+0x339/0x18b0 fs/notify/fsnotify.c:542
+   __fsnotify_parent+0x2f8/0x3a0 fs/notify/fsnotify.c:241
+   fsnotify_parent include/linux/fsnotify.h:96 [inline]
+   ...
+
+The race has no functional effect: the tests only compare the pointers
+with NULL to skip the SRCU section, and a stale value only means one
+event is or is not delivered to a mark that is being added or removed
+at that moment. The plain loads still let the compiler tear or reload
+them, and KCSAN reports them.
+
+Use rcu_access_pointer(), the accessor for testing an __rcu pointer
+without dereferencing it, for these tests.
+
+Fixes: 08991e83b728 ("fsnotify: Free fsnotify_mark_connector when there is no mark attached")
+Reported-by: syzbot+f968afcac117a84b7f14@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f968afcac117a84b7f14
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
-Tested on mainline 19cc08c1a6a6 in arm64 QEMU with KASAN, with
-test-only logging of the limiter count: 1000 to 1003 before the fix,
-1000 after.
+The syzbot report is in syzbot's moderation queue and was not sent to
+the lists; the Closes: link shows it. kernel/auditsc.c has the same
+plain test of i_fsnotify_marks in two places; that change is sent to
+the audit maintainers separately.
 
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook) running Claude
-Opus 5.5; the fix was drafted with OpenAI GPT-6 (Codex).
+syzbot has no reproducer. Tested in QEMU (2 CPUs, the syzbot config,
+kernel 8d7fe9885c62) with a test program in which threads open() and
+close() one file while other threads add and remove an inotify watch
+on it, with KCSAN switched on at run time and a report filter for the
+functions on both sides. Without the patch all 5 instances reported a
+race under this title within about 90 seconds, 4 of them this pair
+(fsnotify.c:542 against mark.c:423). The same title also covers the
+i_fsnotify_mask stores in fsnotify_detach_connector_from_object(),
+which "fsnotify: use WRITE_ONCE() when clearing the object mask on
+detach" (sent the same day) fixes; with this patch alone the instances
+stopped at that pair after 98 to 159 seconds. With both patches none
+of 5 instances reported anything in 10 minutes each.
 
-A reproducer is available on request.
+AI tools assisted with the analysis, the code and the changelog.
 
- net/rxrpc/call_object.c | 2 ++
- 1 file changed, 2 insertions(+)
+ fs/mount.h           |    4 ++--
+ fs/notify/fsnotify.c |   12 ++++++------
+ 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/net/rxrpc/call_object.c b/net/rxrpc/call_object.c
-index 817ed9acb91e..11d4e37dbb21 100644
---- a/net/rxrpc/call_object.c
-+++ b/net/rxrpc/call_object.c
-@@ -281,6 +281,8 @@ static void rxrpc_put_call_slot(struct rxrpc_call *call)
- {
- 	struct semaphore *limiter = &rxrpc_call_limiter;
+diff --git a/fs/mount.h b/fs/mount.h
+index 4d23cad..b4a019f 100644
+--- a/fs/mount.h
++++ b/fs/mount.h
+@@ -244,8 +244,8 @@ static inline void mnt_notify_add(struct mount *m)
+ 	if (!list_empty(&m->to_notify))
+ 		return;
+ 	/* Optimize the case where there are no watches */
+-	if ((m->mnt_ns && m->mnt_ns->n_fsnotify_marks) ||
+-	    (m->prev_ns && m->prev_ns->n_fsnotify_marks))
++	if ((m->mnt_ns && rcu_access_pointer(m->mnt_ns->n_fsnotify_marks)) ||
++	    (m->prev_ns && rcu_access_pointer(m->prev_ns->n_fsnotify_marks)))
+ 		list_add_tail(&m->to_notify, &notify_list);
+ 	else
+ 		m->prev_ns = m->mnt_ns;
+diff --git a/fs/notify/fsnotify.c b/fs/notify/fsnotify.c
+index 8657bb9..a496220 100644
+--- a/fs/notify/fsnotify.c
++++ b/fs/notify/fsnotify.c
+@@ -537,11 +537,11 @@ int fsnotify(__u32 mask, const void *data, int data_type, struct inode *dir,
+ 	 * SRCU because we have no references to any objects and do not
+ 	 * need SRCU to keep them "alive".
+ 	 */
+-	if ((!sbinfo || !sbinfo->sb_marks) &&
+-	    (!mnt || !mnt->mnt_fsnotify_marks) &&
+-	    (!inode || !inode->i_fsnotify_marks) &&
+-	    (!inode2 || !inode2->i_fsnotify_marks) &&
+-	    (!mnt_data || !mnt_data->ns->n_fsnotify_marks))
++	if ((!sbinfo || !rcu_access_pointer(sbinfo->sb_marks)) &&
++	    (!mnt || !rcu_access_pointer(mnt->mnt_fsnotify_marks)) &&
++	    (!inode || !rcu_access_pointer(inode->i_fsnotify_marks)) &&
++	    (!inode2 || !rcu_access_pointer(inode2->i_fsnotify_marks)) &&
++	    (!mnt_data || !rcu_access_pointer(mnt_data->ns->n_fsnotify_marks)))
+ 		return 0;
  
-+	if (test_bit(RXRPC_CALL_IS_SERVICE, &call->flags))
-+		return;
- 	if (test_bit(RXRPC_CALL_KERNEL, &call->flags))
- 		limiter = &rxrpc_kernel_call_limiter;
- 	up(limiter);
+ 	if (sb)
+@@ -710,7 +710,7 @@ void fsnotify_mnt(__u32 mask, struct mnt_namespace *ns, struct vfsmount *mnt)
+ 	 * This is an optimization as well as making sure fsnotify_init() has
+ 	 * been called.
+ 	 */
+-	if (!ns->n_fsnotify_marks)
++	if (!rcu_access_pointer(ns->n_fsnotify_marks))
+ 		return;
+ 
+ 	fsnotify(mask, &data, FSNOTIFY_EVENT_MNT, NULL, NULL, NULL, 0);
 -- 
 2.53.0
 
