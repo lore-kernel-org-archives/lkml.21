@@ -1,80 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209791;
-	b=iRMsAatbzsyVWVuX157YBSyjCKzryA/klrnMGVxRpXp7hfgWplMu2eVdlP0cmKfE08+e
-	 I/KRQ0IKBXSZU/+nPKaotUAAcLG1PzcJuaEyRtzZlFwsajXhoZECjx+CwwRqyOY5/Hnr9
-	 V7wOoz9+iP60zobTYGgI3Zq8BnQ4yf3JUEu1Ucdj2epvAb+3qditZ3vpy86q/F8RbZ5Wj
-	 MSR3Pwiz0ciJ77SdrfLPFJIL1DMgjSrrnARKm2f9HtlPXxS2xNSmael6AkCqf/BIRAyX9
-	 ex2lrxAlIHdqrIvgu2/1myZWMLJKRwABnzM0VKH76oQdZnxBp2wziLN5oNlcBM2vBSQ==
+	t=1796209801;
+	b=tu6budnusKeFuIIKahSGa8t+ycMjidzoCrWBTp9JhjNtPZ61fd5VjjcM3daDBv/Qc3jn
+	 IuRAV2nBtH6TMcBHNTQz5aClAvpUKanpgy67IziV8hiIJ5Na7dOdxwLui9oA36q4SRxj8
+	 fvqQpARWv0ebLiS8AbYzKLmN8fbO2Vgs1vx5kYVtPabmbrxjpJGfgmhJj+7EqPVfcMODL
+	 3yKyUR5Yg97Td3mOzoz4fr0uyhpuhFe47AwSk4qai8W5xN7WLqfHgqEYYbNhWeaiWkmWT
+	 Ozh9Vp1/eDXJ6lPq8FlXecWY84De41LaGLoYPTaXm5LwG4SxMFh6NyDd6ygKKDpgywA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209791;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Reinject:X-QCInternal:
-	 X-QCInternal:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=Jh0LuaLlpMi9kakmrwVcy05K5ksRhDdeEJgimkFy71A=;
-	b=p4iT0wi5OJ/JaKsbBHQGznVezdCqc7/zzGyMmsl8kH+FVGusKfJdBmYW2ayuFjWALXtw
-	 btHV5K3i0+UsRJkaYucknzYjRrh5q8brjUKFuyXb8A4MuVlrJO1oAs7b+VUqC4xvW+uEf
-	 DeOafVpmkbMe/7oSeIULHPLU8sTEtMZwRw/gIQfr0uLcdWZsFPuGy3718Eahj+QY7F/vl
-	 WUh0yWHfcxK580VEQaapu/w48QP+TyyZJIJysQWeUCRu4fuusdQvMuirgeN0QuMDRxo4B
-	 EYkI3XrhBs708OWWANYY+Ycnb74TfBWV+njiO4zrjqBLFvrUZwtEA/7avKAcMAzxGeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209801;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=GLYrHA1uoQUtTJgM3/TYIUg4w9ePXfgLxgWylqwOZWk=;
+	b=0U2/UDdFs4ay/SJkB37f6ONxPQnt4Bk5uDF4zGdrOJYL40664830+JjZ9pnfcm/EJQeE
+	 CBFLP9VZ9qMfxnLtt7dVUwBxky2lH4owcfdWThOiU1H/3S7o9DgDzIkow4RUTZXBBbYEc
+	 XF9HwgbxxmFO90kaqC8fDUxejbrLyBn0Kcov0YEV8HDAzKq6Ex0wpg21pl1XHLguzSm70
+	 mq4xNzIXXieVjyBTH3z0qdGhHtIRiopE9NDv705t+dWFGOZSH4PVakn+dmtizxdJPj3vN
+	 oinfHhjfqFiMZaB1YfmiZw613+Xa0BlxbWpFlFhTdjJwWHs7LpYxgtYj+bhFfouLhZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WetlRyry;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2ZCMtSB;
+	arc=none smtp.remote-ip=209.85.218.53
+Received: from mail-ej1-f53.google.com (mail-ej1-f53.google.com [209.85.218.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A5CD606A322;
-	Wed,  2 Dec 2026 11:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A5CD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFF82606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:10:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFF82606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WetlRyry
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B2dQD848594;
-	Wed, 2 Dec 2026 11:09:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=Jh0LuaLlpMi9kakmrwVcy05K5ksRhDdeEJg
-	imkFy71A=; b=WetlRyryPw0z4IsEYSh7En4yDPXHwrkZMkQYozWRWBksu06Rr0T
-	xALxTY2UOtm1iJYrgdb/I0hSr9Zfi5nlFREXdIkWC8Nj6oD8z4nHC7vSD63rApGI
-	oGVyzId5KlpBYspLpYDn8LYsZE/NDpBgOURjKwSA6r7baJJYGXqFBi1pRdhLtCYX
-	ozuv/O75rKIxbYrM9QaexK6dhay1cxRWhb0oaeFfXVs9rg3VvyURsUTn57YnyC4P
-	vrGDQLEAb5gDBLTy3aCe7D8j/Rae8sTnB61urFvWpRsJhiKjJpskNYZAF+R2kbMK
-	qbIdoYl/s4aXFYuw0P5ntanqAy8Px4wgXzQ==
-Received: from aptaippmta02.qualcomm.com (tpe-colo-wan-fw-bordernet.qualcomm.com [103.229.16.4])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj430140-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:09:37 +0000 (GMT)
-Received: from pps.filterd (aptaippmta02.qualcomm.com [127.0.0.1])
-	by APTAIPPMTA02.qualcomm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B9Z541736993;
-	Wed, 2 Dec 2026 11:09:35 GMT
-Received: from shuaz-gv.ap.qualcomm.com (smtphost-taiwan.qualcomm.com [10.249.136.33])
-	by APTAIPPMTA02.qualcomm.com (PPS) with ESMTPS id 6B2B9Y4X1736984
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 11:09:35 +0000 (GMT)
-Received: by shuaz-gv.ap.qualcomm.com (Postfix, from userid 4467449)
-	id F123668D; Wed,  2 Dec 2026 19:09:33 +0800 (CST)
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-To: Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Subject: [PATCH v1] Bluetooth: hci_qca: Wait for baudrate change event on WCN6750/6855/7850/QCC2072
-Date: Wed,  2 Dec 2026 19:09:33 +0800
-Message-Id: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d2ZCMtSB
+Received: by mail-ej1-f53.google.com with SMTP id a640c23a62f3a-c50933bdf4bso2415421366b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:10:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796209799; x=1796814599; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GLYrHA1uoQUtTJgM3/TYIUg4w9ePXfgLxgWylqwOZWk=;
+        b=d2ZCMtSBAS3vXZwy6gUadlaoxmLyq+g19BdvspooScSh1IAchYmNuvC38MSgqyUzim
+         Il5q/FzER9cC/vcHVHdLT9NJ9nJfekuxCCNU6qq3nd7xfWffAhkNtaHutL9O+KxnvlLW
+         ISaC1gdjh6nC9+Plfa6Qf0h7frhW36sl2OdR9/FpZhk2nasucppBBnq850pK4ip7dQSA
+         zFoIjvCQ8KdpU/qeyUWyJPePASRYvz2mM1NVH3dYLfNBvV1UjsDZwDoqeDEhuwVESSMp
+         hsWK7OUwA6EsyS/Sek/eWtV2WewTTj0opuMoTZ24ZcPHo8xohh6nfu21rFCWlOX3HnYd
+         GgNA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796209799; x=1796814599;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=GLYrHA1uoQUtTJgM3/TYIUg4w9ePXfgLxgWylqwOZWk=;
+        b=DWxe6YODnwkiUfq9pqHcfYezHG87APqH/8uWt6nYwrhWKoqEQ3MBQ1NQEvwuadp69/
+         YXE6u5k5FkNV8vkX/DNAHgRPBUlNH3IyHw5i+M2QiGc7W9vJArDXktVfXSWDL0SE7uwJ
+         VZ+Free6IRbLedy8wMqykJpK/mjd1obnAllpb+La5p8WANlpqj/P7XOf82TrZKiVb0fk
+         i7ipKhmakwfg05GBbHgZKfEyCZlEQ9aDkpdptwnF3sy3pRbtn96lCX7mlt9Dz53+yx1U
+         tio8es99zqbMhsOoL3pnRmoRNRRe/nUXzyhPwwbIDcuzNB3HYmAhA158ZSBRZuP6iZNp
+         xAsQ==
+X-Forwarded-Encrypted: i=1; AL+hErGrwbKYD/0eMHxnDyKSdwkXMhySoCbObtoN6uskUrnvOvNfa971Dsn1tbIjJvdeft2D32L3SAn9Y0sikxI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6yzzzEOyR67ZejPRLL6cYi/n4CCQdUX8QakIupXUVTuht+o1L
+	IYmSJ26BAF4tDWDLdKUbcV7tatsSG0NzjmpExWJR+qCnYb/jkhPrrYX1
+X-Gm-Gg: AZFdTZcy3s7iyMS1MpvAlcDkshnGlyxULQ/JExyOw7uWR+s1aUYXRZd/JH8gLBie9qb
+	Nz462cuPcC3Kz+lCcO1kgXPygT7LEWNdX67mM5iAKYxe+usIi5MSp0TY7TJGX3A5YbnODCyoDnd
+	QJpRI4XHEPEFqCtqn7vgPRuPa0ae5VQFPHzr3zvpQvjMgjMraDJfHcLyTJIZJh2Jz3RTeIX/iXC
+	QNyXLgUnVjMl7qG4M623gRFS1xIxH2Co/7R6EAAFhRi+o9HQTDl/lPL6PH7wmuJ1WyExV8K8BuA
+	sCKf81adkkfIRrzJ4NYjc1dxojb3eMZGLasqQ+DKIQbQQK3O/Kp1Hi0rTuWJ2/NRM9uwQrR6kfO
+	06KRqhELJ+w113NXeqGivED5oAnUx/S+lGtLFRETycvwcTHWedkMezmhDH86cKpHqNrPof4sSPq
+	TXDtAb/PkY3YQWqwh/LRjExL8XAeMdbJEgF60ZubyBf+PeYLCT0l9bZLFDoDVv+yc1DhOC4n96a
+	77OaFvl5Va3pLn4Ngv3WXDCxPnmaEOCE5AWt5HkmbK70cf/Q/KYuGDoFXPhcH/cwUs0Vdo/KxiR
+	9wYTpTIWoqfDH51e1WBGinJnGCpCR4VfRSw2q4m5zVglBYVFjUhfrxyv6BbZSE4VUFbLQ0nnpzQ
+	l1IeWDrG4D8jdjnPzC5rhTgLTKiRrz/8O7SnQjljO7HMT03gk9NRPUO4BGyDR0eISfw16I9La12
+	NvPeNTyK/ib8T0YD2bX/ao3Cdu0uXNuPuh5134JRzuUWxCHKN8L+XbEXt3isNNAhWgSzPmRTP1P
+	ycEeQ2jDWI=
+X-Received: by 2002:a17:906:99c9:b0:c48:a838:c17e with SMTP id a640c23a62f3a-c5131848f19mr3136196366b.14.1796209799112;
+        Wed, 02 Dec 2026 03:09:59 -0800 (PST)
+Received: from [192.168.100.100] (87-205-15-91.static.ip.netia.com.pl. [87.205.15.91])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8ce16sm1314920966b.37.2026.12.02.03.09.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:09:58 -0800 (PST)
+Message-ID: <58f4675d-7cb0-4517-8837-427c8ac78880@gmail.com>
+Date: Wed, 2 Dec 2026 12:09:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,95 +95,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-QCInternal: smtphost
-X-QCInternal: smtphost
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX2ixRjGAzlhis
- t7fo1ARDoz9CmTkbZv3f6SHm44m20vQPwAlZcBmZ6SfAebU8IJU6h6Id89P0h97qgHfJ6H5whOR
- 74JlGFG+K75teBTYbf53PoGZ3e2czEpE7sX8OPkmRjMa23rhgA5TTkJdvUISlb4d1Dfo5gU+XHd
- TfndsHn5GLNZzbx/czaXZY1XVGP5Nn3MeYK89xtOukPCzanXRTv7jJcNDxQpYbc1PXBWHkskuTp
- A4RujnjMKn/LYn2Ue3DctnJZyONHQJN8zQotqhgQWKI0zmJhJJTRM3FvRCMawvD4L56ArxIMeg1
- HehFtbWIh/uUuouySs5YDDzP7y5uDF3kyfQomDygzNNpN5war0twaIcM/L9PAAir7FxdtzuFZvk
- ZUJl1sweAKq3EqNwYgKw0zmfqhm6vnp0VaVB6BHJzWhF42EEgiw+73J4cR8KJhsbQ3TzEZ0nXdz
- wrfuVPHbMTgxY38Ukpg==
-X-Authority-Analysis: v=2.4 cv=X7nHu2Te c=1 sm=1 tr=0 ts=6b0ffc71 cx=c_pps
- a=nuhDOHQX5FNHPW3J6Bj6AA==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=Um2Pa8k9VHT-vaBCBUpS:22 a=EUspDBNiAAAA:8 a=HMeSDyb2hytlkPiQSC0A:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NCBTYWx0ZWRfX82rsdsWiTm+z
- hFsh7+vCK74qMbJpC+a3pVO8gD52UWyCGoxNF0ikJZQ9Do24e11v5iMLKJndmuhO+qtbOyEvJqf
- VsRSjdmm8N77km81zLYmix3BBhOhoeQ=
-X-Proofpoint-GUID: NOZ03-OccWYaEIRZYcZ_qW0VU37HThy4
-X-Proofpoint-ORIG-GUID: NOZ03-OccWYaEIRZYcZ_qW0VU37HThy4
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 adultscore=0 bulkscore=0 clxscore=1015
- priorityscore=1501 spamscore=0 malwarescore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020044
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] media: dvb-core: avoid dropping device ref on frontend
+ open failure
+To: Yousef Alhouseen <alhouseenyousef@gmail.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, syzbot+40339ea82afa8184ad5d@syzkaller.appspotmail.com
+References: <20260628091844.37577-1-alhouseenyousef@gmail.com>
+Content-Language: en-US
+From: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+In-Reply-To: <20260628091844.37577-1-alhouseenyousef@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The baudrate change command (0xfc48) is written straight to the UART, so
-the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
-answer it with a Command Complete event. The event arrives while the
-first firmware download command is pending and ends up as:
+On 6/28/26 11:18, Yousef Alhouseen wrote:
 
-  Bluetooth: hci0: unexpected event for opcode 0xfc48
+Hi Yousef,
 
-Handle these SoCs like WCN3988/WCN3990: drop the event in
-qca_recv_event() and wait for it in qca_set_speed().
+On Sun, Jun 28, 2026 at 11:18:44AM +0200, Yousef Alhouseen wrote:
+> dvb_device_open() takes a device reference before calling the frontend
+> open callback and drops that reference itself if the callback fails.
+> However, the frontend error path calls dvb_generic_release(), which drops
+> the same reference while merely trying to undo the user counters changed
+> by dvb_generic_open().
 
-Getting the event also confirms that the controller really switched to
-the new baudrate. Without the wait, a mismatch between host and
-controller only shows up later as a firmware download timeout.
+The same double put is behind the older syzbot report "KASAN:
+slab-use-after-free Read in dvb_device_open", open since December
+2024. With vidtv it can be hit on demand: open the frontend read-write
+while another thread keeps sending the opener a caught signal, so that
+dvb_frontend_start() returns -EINTR after dvb_generic_open() has
+succeeded. On v7.4-rc4 with the syzbot config, the second such failure
+frees the frontend's dvb_device while dvb_minors[] still points to it,
+and the next open gives exactly the syzbot report. Failing the
+kthread_create_info allocation with fail-nth does the same through
+-ENOMEM, and a single failure followed by an unbind of vidtv ends in a
+use-after-free in dvb_media_device_free(). The syzbot program itself
+gets -EINTR on every frontend open, which is why it hits the bug within
+seconds. I can post the small test program if that helps.
 
-Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
----
- drivers/bluetooth/hci_qca.c | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+With this patch on v7.4-rc4 (it still applies, with an offset after
+the dvb_frontend_open() split), 200 interrupted opens and repeated
+-ENOMEM failures leave the device usable, a second writer still gets
+-EBUSY, unbinding vidtv after a failed open is clean, and the syzbot C
+and syz reproducers of the older report run cleanly.
 
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index b6d7d0120..73722bbf1 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1229,7 +1229,10 @@ static int qca_recv_event(struct hci_dev *hdev, struct sk_buff *skb)
- 		 * vendor command).
- 		 */
- 
--		if (hdr->evt == HCI_EV_VENDOR)
-+		/* Newer SoCs answer the baudrate change with a Command Complete
-+		 * instead of a vendor event. Drop it too.
-+		 */
-+		if (hdr->evt == HCI_EV_VENDOR || hdr->evt == HCI_EV_CMD_COMPLETE)
- 			complete(&qca->drop_ev_comp);
- 
- 		kfree_skb(skb);
-@@ -1527,6 +1530,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			reinit_completion(&qca->drop_ev_comp);
- 			set_bit(QCA_DROP_VENDOR_EVENT, &qca->flags);
- 			break;
-@@ -1563,6 +1570,10 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 
- 		switch (soc_type) {
- 		case QCA_WCN3990:
-+		case QCA_WCN6750:
-+		case QCA_WCN6855:
-+		case QCA_WCN7850:
-+		case QCA_QCC2072:
- 			/* Wait for the controller to send the vendor event
- 			 * for the baudrate change command.
- 			 */
+Two remarks on the tags. The double put on this path exists only since
+a2dd235df435 ("media: dvbdev: drop refcount on error path in
+dvb_device_open()"). With 0fc044b2b5e2 alone the dvb_generic_release()
+call balanced the reference taken in dvb_device_open(), so I think the
+Fixes tag should name a2dd235df435 instead. And the same patch can
+close the older report:
+
+  Reported-by: syzbot+1eb177ecc3943b883f0a@syzkaller.appspotmail.com
+  Closes: https://syzkaller.appspot.com/bug?extid=1eb177ecc3943b883f0a
+
+Tested-by: Krystian Kaniewski <krystianmkaniewski@gmail.com>
+
+Thanks,
 -- 
-2.34.1
-
+Krystian Kaniewski
