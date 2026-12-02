@@ -1,99 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796249488;
-	b=4VAcTUz5O9+gVZxTeeGKlkWUJgKAbtJNQ5mpNHxwaVoo5wVbBus42SgF8oCgHR8wpnNq
-	 R507OtljZ321GTkIuPC1aPWBU5L5JmzzfhriCc6w4hZOPjHZw/rktfwwkwLjy8+iBCcpd
-	 fDWIV8YE5kD/2DH8wMsOQx/9qoXGPvfzc8iVTyQVFmpl8X22kYkFypBc0Vojo552oSSaa
-	 MfpfXPWi8CVoTRh225I2ggACfEocdk9r2TGYACUET3jP474w5rOBDERL0+ZneK4NX2Xwp
-	 BFEGw75ZxEAZt7TOCkqD5HT+HtnOu5PquxqOcZGNpPvmonD+aOQWiRGGXZ2ap62hzQQ==
+	t=1796249567;
+	b=5I1q/BsgV5aKNLkTFhL1CYnDdlpSBpezjZ/2TkQ+2Dz8APQpWkZkHX/QTNwwG0clMCXi
+	 vhAVvemBV5NAd+hsYtbjB8NWy100yEmnzkAqqPU67dXMyhQjdsd2WNY65aB0/X0o3uiaV
+	 QRAgfFdFQIdheh2OhO9Cfp/LbSygI6sJ2jVpVQkJulbyP6dmd7MSWnREpyXTtVo12Xdra
+	 C4s5GBQBvX+BA8Q3Tr0I45TXHZbn0WL8kF0vohGEbtHCr6x0b8hTzaOFEm1rcVyRlfMiS
+	 ZU8KhlesjEZao6mETa0sAXL2wBNt/hnDgVH3G7Dt+7hjh7Si20HBnx9b0dUP/o65gLA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249488;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=E+kF7vDKHqjgFC7UPRlQooJZb4Bg9y5FIIjS3La/jwI=;
-	b=eyyCrJ1dz0vKfqxGsHFMrHNdBsvYKZyLZByDEILk+NjklEfIp0ayAzYWw/dyc+QaZz0Y
-	 9FXmRSU31ua0KoWaQg7PxYdWQieqbEwT7BgMNtCEi5UK05dlpBXC0ejh9Y8Rzk001kwXo
-	 4Qgwk2pMnoUeFFD55gsHf1AsB8at80Tg9e9guAoTjACa1uMIQPZkIwTPYDY0OqhO1W93u
-	 GmV+WdliENdMV5l25YznWDggWKeWX+/I+xA2LoYJfP5Ti9uqDb0zbFi7pj/XcwXiRWPjP
-	 l3gooB3QugvBgB2eP2wpz+3ys3MQoT/r/RZRRd4640HYkDCDFooIAJONV3wFcM8aCfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249567;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=WlVIFebfhCbkrIgUNVar90hAm5rXBfEOE0IDi8MFgfk=;
+	b=DW2tOd64IlEypD7eqI+5YUlOzNRqMbGkFdXZXYWKZRzKq13uXCXdxzscpUZKoMCw7l6Y
+	 xUpvyzyhQdKm6qsRMJdeCW9J/welgu7jrDMhHcXok70xYF2KRUNH2t5aJ1dNJPszKn7Wd
+	 MjylqVJxG7SFRrS4AVN51AAup/4BQP8Nb7FOirDohL60KU046LcuxnVuDSnRz+yt/A7kf
+	 EDBdH8t0hwKmvjSbPvEwwXm4Tb8jfu+NCD9h4jQ8usna9wJ3rkK9zMnA8Zi6Q1k7guFjj
+	 iDLpGgeFGUwUWG3CS7wCPd0+QsFaX4Ki19SdO1dxzuJWZCT91/axPgL5DSaTe3zwMzQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OBme54V+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=PLu77Dfc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.42
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013042.outbound.protection.outlook.com [40.107.162.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B439606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:11:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B439606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 887E8606A322;
+	Wed,  2 Dec 2026 22:12:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 887E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OBme54V+
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b87408c797so10410048a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:11:28 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796249487; cv=none;
-        d=google.com; s=arc-20260327;
-        b=sEGRhXEvZALVvjxoP1KVkTtN2SIGi+sEhmv+pIHVj1ozzRWr0RX18CphTLuQcmyrAJ
-         UEj8Ew2r/DWxxUiWY912Gm41vKnnO2VjMFRGqR6JbzZsfapSlZbz18HxzVscMM5DGfqO
-         JQi2wGQbj6VJ4767sdpvTaxFwwuChoTfZ9LbEnMs2r5LbyeS6fgCMBrwU3Uxty93s1Bu
-         NDFUev1kH7kAfmxcZMUy4yqy1ELDHHAbf9Lj8+xwSprdpYqV3qh80trGduUtcnVrF5Ie
-         kIzz7Hd973KgXr9QLAgbkyj151jZq8qtkMIY7OvlBtD8iOYMjIixUioXFakbyuZIrESJ
-         dZsw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=E+kF7vDKHqjgFC7UPRlQooJZb4Bg9y5FIIjS3La/jwI=;
-        fh=UL7QFX9s1JU+/S/98df9OpxbqA2mZs7ttVipszcKeKw=;
-        b=Js2pp/c7bYigvwzBhDUpVT31qnnYIm0Su1Kh0/6HCLOronkrn4se7enLCcXBYThOsz
-         zo8IoZnSMBMPaGOCQYagy0GqfJkHFJDNcZriT461ZHvgDXOIosxax5gVnzM2nURAIyU8
-         imBbj3TnfJo8HBHzxERKvmeEpY7yne5bZuiplxSsJyrQlYaWwZtYJ2nalMT5ezuLr3LB
-         NBgheNk6mlreJ67c8piVEnoQodAeOHhbK3GB+fbG8slVFAgWh/a8hRZCXNMw9DcsdJFW
-         j5WEIpQH6ELUrd4J0MCN/CixZM6T6j4PPVJnt2oJyiYLw8YSBViyWO776vVMXPbj/aZf
-         +oog==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796249487; x=1796854287; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=E+kF7vDKHqjgFC7UPRlQooJZb4Bg9y5FIIjS3La/jwI=;
-        b=OBme54V+qhsbHGayFYDGK44PMimKsNxN9+tVC/KoLByEvqxcgV7TyevzQk1G2J9jG8
-         3GCAix+8hoCYlxLZMRwyfb3skccPLoMW7Iez3kpILCi7Q+06pdjt9hh6wJ2slw29Cpwa
-         wXFAJ1cbmkZzeKzeDYgbYWFFfhU0/k3uxXJOeyDYxJu3zaDAqEtTrZ7KfoMjw4uK3T+0
-         TYPWCg8jtSOeFU1Kx/UJMxlacrGDohOZVZl1pPTlknvCWrMg1W3qLFV993Qs/I9URD9v
-         kJ0ul4Ju1vW1pCKUYVXhpRY14LbSv05GtQ7V020tapxHmzaPlrCq9b7nMOMsE/lPVl6O
-         85LA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796249487; x=1796854287;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=E+kF7vDKHqjgFC7UPRlQooJZb4Bg9y5FIIjS3La/jwI=;
-        b=E1xpIEVLKZHvwCBtWcmFo/k6DdeLk5DAryEO4sGsoljGjdS3CMtK3K69sUfFIkYzI7
-         LLHTHpxbuCjEUaZXAau1gsg1kAexf8c/uMNObEjoqsWX2YgWWRgWDDoXgzwTnxCVDrMa
-         nK1/vpF8B+f5Bp9/BEsRI2xuSnc5OWAIAIQw+C6Sk57Q/c+B8r9wbvxH2i5zBag90rO7
-         aIpY0d8W/4j9TVZFRQ3ura/8zO8aHqpxHCJUd7SF2kaOFQ8ySA44lCWF8gyAiBv4+6vt
-         zxLgY47ZuV8qkYFpjhQwtabzxhJSas/FSZZsk80mGO5VgChlgSrY3HSp1AM10piyemVy
-         gTuA==
-X-Forwarded-Encrypted: i=1; AL+hErG49shZK/WbEQNyOCYDpgpaim68dLeTg40UZcv1jZ8ECl5TfQKI5XUeeHId2EiRRR5UdmZnh6UitqKf4mU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z87lkC0A7eQwf5ughYhUwO4Q0DpWbVI6l45N1ey188gBzeuPyuf
-	6L57p0qO2jctYxnV+PWqCoOCFRQoeevU4hnwzB/QpzXkrcuN7yd6VxpOlSvvsRSUB4+n/H95/6s
-	Q21VT3UphvqkT6ENXbC23sBRXd71MraQ=
-X-Gm-Gg: AZFdTZe+XZ5zCY6DlEXGE4XbGgKKqLBHpQ/6Kcad6MnwQFjZlKj9hUjpVq3d3Pjhydr
-	hRzGLGTRcgz0o0t9z92tOxg1ZfmnWTmmXQJ+8PWGvHdwmV+hk1uqBnzqL/i7ymvg8tLS8CbCqyL
-	8GRtgNzh13G+UTcAR2X3iJ+vVHEAAyDLJJxbj60UMyOYmcNukTtikEHvS3LXdP8UOv5LBvCORQy
-	tHKieIGLebDHkCQVbMN+05ZmJtVpnI3dOFY36IccPITFGgmWBRbvact95ZIybUCI7qiG3R9B8aJ
-	YV1+LewEqnsBDjrxqq/Lm3LipT5SgR9ZJ5hqfmGnIADopx+ktbzc3wrN/0Hy3HmPlrflHg9wNDJ
-	LgY8Xd6+er4MgGmUYcxfZ8hcC+/fsnBkf3dCxW+fWcujqwKuRHHvQ3U6MR1T5aqSUwvrECg==
-X-Received: by 2002:aa7:df08:0:b0:6b7:1c:eae6 with SMTP id 4fb4d7f45d1cf-6ba37d63d91mr22143110a12.10.1796249486604;
- Wed, 02 Dec 2026 14:11:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=PLu77Dfc
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=tLV4rC2ce0lAgM8UGB6divx11HQjAcaF+TEVlIny8WUjvwOyKOCptEoOpyo4yUpQ66X/yLobhttcqYVkqWJH+CAnCcz2Spcw8f2jBDwk66s+f9+URR7BHAoN94gOOq42s4Wzs7/4Dds/HiDXY5c4U0IQomGWuV9y2wBqzxBogfZOiyUVqIzES2B3dsuzuO35DCpnwP0sMV/rX7V/C9mELXaJKZk9g4t/k0KHDpFBun3xgXzsHOeFUoLe3bHQvErDIVvn8zg2yN0ZaTZ5l2Sk5YLicDCiS2qQ06Zby4CM+A7e00CSb3X2Tx3ytb4C/XVUWb5c1ceuJQQ8dxDJ9LIh0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=WlVIFebfhCbkrIgUNVar90hAm5rXBfEOE0IDi8MFgfk=;
+ b=cK1HRCp1oK9K1F42LpzNEqF7vfsVkr+5+WlnXmGgmzAZia5Pp0hBmwD2ULpsnqzVvKr5IJz4ZVY8lc3zWII3fzGg/0pstaXf55zlM0ORgEnwegiSWLnqTipp/idHHN+RWsToczVmSKvrJMXgg8YNlGUh9NbKy889oOeCv5zBI+zeMqpP4JEHT/NnIP2VUdnk09Lgi1fubYxr3+vA5p8jTPyv610gz9S0oWgWY4ktaCeEQwZ5N/Sx6v296+CM5kNugsK7+ekrtP8k2IAmqqUumvalr3t9AsJvl2gCzA2UJHEV7gYnNQNxbf9Wc8X+DL6ppL09VRsfkzjpzzvjzd4yVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=WlVIFebfhCbkrIgUNVar90hAm5rXBfEOE0IDi8MFgfk=;
+ b=PLu77Dfcnw3p0Dzm1bJ6+zSIQwkJW4BsPELa8tLHJ2xiMXnMG+hQLCHfycpZseBNMTywzlcLQnhamKtzv2VwN+3bMkBBcXWUYwcIFyQQlCCSQosxBb/4b7MrLm69hIrIUrde3B6e7P7B/kou52nmWqsFNgBgAg+5HSN+B3PQUUeJsElMRCNJWFT0qrxiK3Aqbe1jXJ61uFWGOyx4TWq0quwZ6Vkqngu71zjzhFwfQaINX8OORxTqVXJsNbMWqqkOeijiVxBEsqin21YO3TJE7NPrsF/MOTYqdp5jNykH67NhM3ACULFDgHCGeuAKtGorQIdgYS5A5DTDkwHRGWV+AA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS4PR04MB9507.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 2 Dec 2026
+ 22:12:43 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 22:12:43 +0000
+Date: Wed, 2 Dec 2026 17:12:34 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Benjamin Hahn <B.Hahn@phytec.de>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Shawn Guo <shawnguo@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, Yannic Moog <y.moog@phytec.de>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	upstream@lists.phytec.de, Conor Dooley <conor.dooley@microchip.com>
+Subject: Re: [PATCH v3 0/6] arm64: dts: update imx95 Libra for the newest
+ hardware version
+Message-ID: <axCX0gjRhKPMf6th@lizhi-Precision-Tower-5810>
+References: <20261126-wip-bhahn-imx95_upstreaming-v3-0-a2bda009bac8@phytec.de>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261126-wip-bhahn-imx95_upstreaming-v3-0-a2bda009bac8@phytec.de>
+X-ClientProxiedBy: PH7PR17CA0056.namprd17.prod.outlook.com
+ (2603:10b6:510:325::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,130 +100,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261118-b4-ovl-containerized-sync-v7-0-54f45743fe55@toxicpanda.com>
- <CAOQ4uxhXTeTv_ydiQoq6-dvbw-ttFKkdNVUJanKmF6haSnbFWg@mail.gmail.com>
- <CAOQ4uxgMO7DQVFwOsK2NTad2bwyktYr4fyeCEFWWVZK5pmqdAA@mail.gmail.com> <179615492018.2.4940547056624271653@bacik.io>
-In-Reply-To: <179615492018.2.4940547056624271653@bacik.io>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Wed, 2 Dec 2026 23:11:15 +0100
-X-Gm-Features: Aa3M54puSWvVJpH3fhhr-HXRqgmVL3bGj3t6--gPiYPeY5goAJHp9DHzyF5B6ls
-Message-ID: <CAOQ4uxg_NhTiVhG2TgQuVOB70e-EmvVBqtw29iwwYhcpOt+5hA@mail.gmail.com>
-Subject: Re: [PATCH v7 0/7] ovl: only sync what was written through the overlay
-To: Josef Bacik <josef@bacik.io>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
-	Christoph Hellwig <hch@infradead.org>, Chris Mason <mason@kernel.org>, 
-	Chengguang Xu <cgxu519@mykernel.net>, linux-unionfs@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Chengguang Xu <charliecgxu@tencent.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS4PR04MB9507:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 15e7bd81-a776-4570-9a7d-26e405d25880
+request-id: 5611202f-ac08-40eb-ef17-08df50c1630b
+X-MS-Office365-Filtering-Correlation-Id: 5611202f-ac08-40eb-ef17-08df50c1630b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|1800799024|376014|19092799006|23010399003|366016|22082099003|10067099003|56012099006|261102123227099003|261021121427099003|261026121527099003|261028144727099003|261022105027099003|261026140227099003|261021123027099003|261009223027099003|11063799006|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	Hj74VZ0KyquQd7hoxK2QZhAwUMPPEhb1cahKcophR3Eq0jdpav9xaHWRkjq5yge81M24EO0WFZsWb6eiD6dxziuFvuemejtpXF7ySFPTu5Ps6kPhbca4za2kYTjyObi65muOasg9nzvL8nKIG0Fa5CwRLlRgsBjkePDjeyM3yhS5xKat37TF/zsVIPGRAB5z1daor90b1wnr6UDlGbBYGu28I7j+b53GVemkFQrd8/ReafjpAsS/o4uZ3SLas/oGc6J6jOriZ+hBrD3v1aJUcUyUIvhG0uxUBS0e07n7cOx8IHQovaRSpRN4wehw2YRi8s4vwo8l2ZjZzEAd0vf+D3WqYPnBs4U+ZhqnE6hwLH0ndmVZmB1R/JDB9MdjEOYlD3+r9pN9Et1b0X66Nw83CRSzlRGcrqDrHMWGx7KE6c5ycDW9Q405m5W6vYnGnW70qSr37EGtk7OuCFHyOtzFtBY29Wqhq1pjeszAbBHIm+ChJShGNv7RLJr3QFb1TrVZ/7TMzOW+JQnAwFFsd7FAArMMGLQnJmOQb5RhsktjUx8QyX7/QcFi8Fr4XEb+0CkOjgNF3gNPFOsppik89taLdUFSp99cXmW8oLI/wZc22vhWjRQEhECic7FYCoO9Nij1
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(7416014)(1800799024)(376014)(19092799006)(23010399003)(366016)(22082099003)(10067099003)(56012099006)(261102123227099003)(261021121427099003)(261026121527099003)(261028144727099003)(261022105027099003)(261026140227099003)(261021123027099003)(261009223027099003)(11063799006)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?azI21oRl/9Xt5tMGF34VEw0ABXAeyH2Ftdq3qWzk14/pctnnJVgwrP8Kx6fP?=
+ =?us-ascii?Q?TBcIqVhMv7UIbl4z0LpCYycYOZDvALdR+LmGGZFOHgCbWMlcAk60AxnmzYMp?=
+ =?us-ascii?Q?2sGM+u8Sbi64z2io+r96U1F1xqMQbfcYdUTERgXmceMKyBLzDioj1HBwXPcG?=
+ =?us-ascii?Q?WQHskvWSaPk4c2Lr75n5fj2tHFPlIZFkdy+K1e5XVwvaPq5xjKhNLmiAASSh?=
+ =?us-ascii?Q?FV68E206WJcSrRgiRUScOhLdbkD1i8u/sizBN/TtlZ/eTsn+/43qkz93riJu?=
+ =?us-ascii?Q?QG0sDk+Mt5HWgXDu1F+c87MkjF/MKEBPaATIQ8+TREz6u1q7TxLClMO930/Q?=
+ =?us-ascii?Q?l2Rg0Lfw1zgATY2hD3NbN+NK4CB3o/IRA1IK9gc4r5RdMEaViapukHcQqcBS?=
+ =?us-ascii?Q?2KchAMoQv4RSJ0l9EW1KAMinuxH1YHHMA0ZZrhFWmip7zZSIgSvXEC2MvyM8?=
+ =?us-ascii?Q?uJhhf2QEqRovMCVhoVoBZKVdffjbjv5sN/tGTXIWKgNXSEyvf6APfMPjXOpl?=
+ =?us-ascii?Q?BCmh8vT/zoaHjDaE4LNpQ/7lIn3Rb2nEGZe0qVqWM+e0IUxq9prvpk6jROEy?=
+ =?us-ascii?Q?N93rbD5S8wbsRPg9fZobrEHG3dl0jb8RJ1gEjQzhMzqY0F3I2xsREPS6MWez?=
+ =?us-ascii?Q?27KGq9KD4iCBgZ6o9MbvhJ1e93OtEbfO/Rmv6gevOnMEH+Yn5YBbRydOq7e1?=
+ =?us-ascii?Q?559EF6FjFQndhsl5CHgSgaYeP9LdC1IMBCwCzrq++NnbMm8pCD3xaVGcKybh?=
+ =?us-ascii?Q?HlyrgVHh6to0xvAFG8Pa2HuBVTLB15R7vVoxPcEBdhdgy8qy8rUTBRuc2ylh?=
+ =?us-ascii?Q?k8aBxN1/g/maey4gRXFShFx9JiezE4KzQ56pbtddgZnNa3YSKuKMoNodT9WZ?=
+ =?us-ascii?Q?OkxcPn3KwNPKbvUt6Qg/FFR+6tUeICc8HvBCopwnBZs9glX0sAhMApORAKQe?=
+ =?us-ascii?Q?JJ14a5+7sn1uvEH+i4Be7ALhh3JR8b6OkqV9r9qyyRN5R5W1+oGQtPqTloUj?=
+ =?us-ascii?Q?MIfbYtc+7VGqhWj9Kyy7qVEtxykSSFdpWDVStniGqOdaRu6aZHsxxdGnT56s?=
+ =?us-ascii?Q?ug5lIn4+T00uk6aoimXuCB1/uv0dxBmtcUP5/dAnggo3zs4t8FUyoKGsoyhY?=
+ =?us-ascii?Q?o7WIR+tEtofpoH6DIKbY3lYx7RCWe7EzKqbieqsX0K9Bp+sh6QKJWS3AKbXe?=
+ =?us-ascii?Q?6zVt6pC+yJDqsWdPAQifKOLDK+W9UHHrD8Ud2pjcVFmsovUQhCxqJg0f7msQ?=
+ =?us-ascii?Q?m2P3PELrmis+hLqGg7ysCBjhS00uwfS5ucuA8HrGJL/8OLMl8F2J/hADcScE?=
+ =?us-ascii?Q?wjaQ7QbTFtXkbcgMgq9E7ohTUcifv0yDOQwUa/w8XuEHDQcDGu09B9EHKL9y?=
+ =?us-ascii?Q?cu4TXJ0Go1z0Y4+2+0D99yBj+ZVweHMGBBoMVPyVEyDpy8uZvpqGR2qk8Oqg?=
+ =?us-ascii?Q?cFgTstBIIhdAkoxi4c48+XJ+eSXYVf4I4WxWpHD/f6i3PRmH9bdkDg0hc1Lt?=
+ =?us-ascii?Q?TdDzqZ0WcTrusSK0xa6FokMxG8fZizLj1COdbDRqcNR7I5QHI5MlZ7cdxUIt?=
+ =?us-ascii?Q?kNQbm9wVSryaI4hEuDVZhcGDT25sMp3wCtN/8S2qKcAAq2RMzwF742T5ESaM?=
+ =?us-ascii?Q?Rt3LHnbVy1V9p8g+RUm9Ov3k/Z9ZzEtzjuXq/aSf7f0mC9N1Ka+JksIk5SHh?=
+ =?us-ascii?Q?hWgaKAODtRPz4mXtaptj41a7jJuK2cwVeW5zUr5pwEOujLf1fDFRemXd2V24?=
+ =?us-ascii?Q?pjY/1gcg/BjFwOSCxv8r26/KTZkA/hh5I4oFYlPCnX13zvdrz4cU?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5611202f-ac08-40eb-ef17-08df50c1630b
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:12:43.1380
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 6VvekyCFuAmwty4OIQnXgX4fz3lVahJS8OZdl+LSWJDzk6M5sRVBLwN0xdfgHYWum/hqgAVE9FZ35hppfweA53+FVQ5XJqhrj8NX1tkGe0f9FrVqR9jAt4rATJnSHFU2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS4PR04MB9507
 
-On Tue, Dec 1, 2026 at 10:08=E2=80=AFPM Josef Bacik <josef@bacik.io> wrote:
+On Thu, Nov 26, 2026 at 04:04:51PM +0100, Benjamin Hahn wrote:
+> The Libra RDK and i.MX95 FPSC SoM have been updated with new hardware
+> revisions 1618.2 and 1620.3. With these new hardware revisions they also
+> got renamed slightly, as they have been integrated in the phyFLEX
+> series. The baseboard is now named phyFLEX Libra RDK and the SoM is now
+> named phyFLEX-i.MX 95 FPSC Gamma. Add the new devicetrees and bindings
+> and remove the old versions. The old versions of the baseboard (1618.0)
+> and SoM (1620.1) were only ALPHA hardware and are not longer supported
+> or manufactured, as they were based on the i.MX95 silicon revision A1,
+> which is no longer available.
 >
-> > 1. Serialize syncfs calls with ovl s_sync_lock and use dirty list as v1=
-2 did
->
-> Done in v8, and the wait on s_sync_lock is killable.
->
+> Signed-off-by: Benjamin Hahn <B.Hahn@phytec.de>
+> ---
 
-If the fallback to sync_filesystem(upper) stays, this would cause
-a (false positive) lockdep warning.
+Can you rebase to my for-next branch?
 
-And unmount and ro remount must not skip the sync on a fatal signal.
+Frank
 
-> > Holding upper s_umount shared during the walk will remove complexity
-> > around freeze of upper and reduces the 3 states to just one dirty/track=
-ed state.
+> Changes in v3:
+> - use gpio-mux for bt_rs_sel instead of gpio-hog
+> - fixes according to dts coding style doc
+> - usb2 add dr_mode and move vbus-supply from usbphynop to usb2
+> - fan vbus supply now works (usbphynop blocked the regulator)
+> - switch to 24c32d-wl compatible for SoM EEPROM ID-Page
+> - split overlay patch
+> - Link to v2: https://patch.msgid.link/20261113-wip-bhahn-imx95_upstreaming-v2-0-3ef58af5e689@phytec.de
 >
-> It does get it down to one state.  The sb_start_write_trylock() and its
-> fallback have to stay though, because freeze_super() sets
-> SB_FREEZE_WRITE and drops s_umount before it calls sync_filesystem().
+> Changes in v2:
+> - fix indentation for new dt binding
+> - updated commit description for removing old dt binding
+> - fix naming for pinctrl_usdhc3_200mhz node
+> - fix misplaced external-facing and wake-gpios on pcie0/pcie1
+> - fix gpio2 gpio-line-names
+> - updated prefixes in commit descriptions
+> - Link to v1: https://patch.msgid.link/20261030-wip-bhahn-imx95_upstreaming-v1-0-1c1cebb5be99@phytec.de
 >
-
-It takes s_umount again before sync_filesystem().
-If the walk holds upper s_umount shared, could a single
-"skip if frozen or ro" check replace the per-inode trylock
-and the fallback? That may be simpler and won't have the
-lockdep issue above.
-
-> > 2. Replace inode references and shrinker with reclaim list
-> >
-> > Only an evicted tracked an linked ovl_inode needs to be added to the
-> > reclaim list and ihold the upper inode
-> > syncfs synced the tracked list (no extra upper ref) and the reclaim
-> > list (with extra upper ref)
-> > This should get rid of the shrinker hooks
-> >
-> > This is not simple but maybe a lesser evil than the shrinkers?
-> > Not sure.
+> ---
+> Benjamin Hahn (6):
+>       dt-bindings: arm: fsl: Add phyFLEX-i.MX 95 Libra RDK
+>       arm64: dts: imx95-phyflex-libra-rdk: Add phyFLEX-i.MX 95 Libra RDK
+>       arm64: dts: imx95-phyflex-fpsc-g-som: Add temp sensor overlay
+>       arm64: dts: imx95-phyflex-libra-rdk: Add M.2 Key-E 88w8987-bt overlay
+>       arm64: dts: imx95-libra-rdk-fpsc: remove devicetree for old Libra
+>       dt-bindings: arm: fsl: remove outdated PHYTEC i.MX95 FPSC
 >
-> I tried this and it has a problem.  I haven't run v8 yet, so this is
-> from reading the code, and I haven't reproduced it.
+>  Documentation/devicetree/bindings/arm/fsl.yaml     |   6 +-
+>  arch/arm64/boot/dts/freescale/Makefile             |  12 +-
+>  .../boot/dts/freescale/imx95-libra-rdk-fpsc.dts    | 318 ------------
+>  .../imx95-phyflex-fpsc-g-som-temperature.dtso      |  23 +
+>  ...ore-fpsc.dtsi => imx95-phyflex-fpsc-g-som.dtsi} | 220 +++++---
+>  .../imx95-phyflex-libra-rdk-bluetooth-88w8987.dtso |  19 +
+>  .../boot/dts/freescale/imx95-phyflex-libra-rdk.dts | 576 +++++++++++++++++++++
+>  7 files changed, 787 insertions(+), 387 deletions(-)
+> ---
+> base-commit: 7c590854a7fbdeb6049a1e8bb6eb958c79b4b45b
+> change-id: 20260911-wip-bhahn-imx95_upstreaming-99947bb5aea0
 >
-> The reclaim list gets one entry per eviction, not one per upper inode.
-> The upper inode isn't ours, so there's nowhere to note that it's already
-> on the list, and one upper inode can have many overlay inodes over time.
+> Best regards,
+> --
+> Benjamin Hahn <B.Hahn@phytec.de>
 >
-> A user doesn't need memory pressure to force the evictions.  We have
-> .drop_inode =3D inode_just_drop, and ovl_instantiate() and
-> ovl_remove_upper() both d_drop(), so writing to a file, hard-linking it,
-> unlinking the old name and opening the new one evicts a tracked, linked,
-> dirty overlay inode every time around.
->
-> Each round adds an entry and a
-> reference on the same upper inode, and pruning the 4 oldest frees
-> nothing because they all name that inode.  The memory isn't charged to a
-> memcg, killing the task doesn't free it, and only a syncfs, an unmount
-> or the loop stopping ends it.  The next sync then writes the same inode
-> once per entry while it holds s_sync_lock.  v7 didn't have this because
-> it pinned the overlay inode, so each one had at most one entry.
->
-> An entry can also outlive its file.  A file that's evicted while dirty,
-> looked up again and then unlinked stays pinned by the old entry, so the
-> final iput() that does the delete runs in whichever eviction prunes it.
-> That can be kswapd, and it can block on a frozen upper.  v7 had a work
-> item to keep that iput() out of reclaim.
->
-> I see four ways to deal with the first one:
->
-> 1. Cap the list.  Past some number of entries add no more, and have the
->    next sync do sync_filesystem() on the upper.  A user can then only
->    take their own overlay's sync back to what it is today.
-> 2. Index the entries by upper inode.  That brings back the xarray your
->    first suggestion gets rid of.
-> 3. Don't evict a tracked, linked overlay inode right away, so the next
->    lookup finds it again through iget5_locked().  I haven't checked what
->    else relies on overlay inodes going away at once, and it probably
->    still needs the cap.
-> 4. Go back to v7's pinned overlay inode and the shrinker.
->
-> For the second, skipping the prune when the eviction runs in reclaim
-> and treating an unlinked upper inode as droppable would keep that
-> iput() out of reclaim.  Which would you prefer?
-
-Let's go with 4 with mutex and the single list.
-
-One thing to watch: in v7, ovl_untrack() clearing WRITEBACK stopped
-ovl_wait_inode() from re-dirtying an inode unlinked during the wait.
-With a list, untrack can't see the inode the walker holds, so re-check
-the link count before putting it back.
-
->
-> > 3. Try to gate more ovl_track_inode() in existing helpers
->
-> Done in v8.  There are 13 tracking calls outside sync.c now, against 19
-> in v7.
-
-Nice!
-
-But we need a way to tell us if we missed a tracking now or will
-miss one in the future.
-Please add a check that warns untracked dirty upper inode when its
-overlay inode is evicted, at least at unmount after the final sync.
-We probably want to use pr_warn_once() rather than WARN_ON,
-because there may be false positives, but then we also need
-to teach fstests to catch these warnings.
-
-Thanks,
-Amir.
