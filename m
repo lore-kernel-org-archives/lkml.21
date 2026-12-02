@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245474;
-	b=FctIpwQz0Nv2EGShfLJn3m2zncsB0Dh9G/fBAPY/RF9sF7gWierv+T/vnCIfsY6YnJaP
-	 wfns+6xCXFtuaSqWvfxrgGNotMzP3M+EO01ogYsBtci10Ehbd1lsjfvGAsrxg8nd7yutr
-	 h1bmFQb3hi9mSbSrl0VeyKHDa4HfgJZdiO6UdqqYW4NP0GvZQdQ7Rzpi+D6Z9AVaOfQjj
-	 NKkt8WGSZ08VhcuJEuIwMM90hkYM/868oD1FT06IRsUCLjS9Dgn5T823bHlbL1J/jjwdi
-	 kpRzJFYgxHFwcQ5rQEATfxSAQjpeuFiWx/typBciDDGRzgH2ytQRV18rvg5yoWts0JQ==
+	t=1796245471;
+	b=wT5tbqJmucFq4YS2TsnEviEij9oZKuMsO+lXsBQ9YbTC/smHk/ADVzG+H9wsoBcmg6Ub
+	 33pF7K6T5D8qupXZm5x99JaJDLkR0GKpvg8kouRNcceBwpyyDsh8BvP7kaTTT4BLFB0xi
+	 tOT0yocJlHPCUrXKF9UuSztp+Gud227Nvaa+TLdDPnVQbHkDfFFAml8Lbceg9Li+ony6e
+	 NhYixR6eNuQVcGePiNNtF/bEq26Vj5NxX+c5KqnQTwj2hWCqa4Pci4Bsu7D6k/aqqF9x8
+	 oJOw9Gb7a5p5poO98rYxyN0wr3bCjQBDRJF5vKqBufmKMfPH9LVxMXAQWLPwHCQVzew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245474;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245471;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=ROsuQWvD89TP4t5E0z/wu3SpxhoGooS8RpB5oiH+U7U=;
-	b=cbQU7Pa2/31extDv1SMkhEvgWntXKeNKCGbVkaaeBIJN0SWnnyyLUCOEc0eCEFCXMkWm
-	 OgWrHdXwApLcpKeb4DvtyswQv5KCh+OgAbpe1kNinx+EJmlWge4CQul9MSrcDQorZjk+v
-	 f0ddFtOce9n7171VcffDDPhK0aqdeMWzN2MRlRj/au4/doLSAoLLgYPkz4u3LMZhPNrNL
-	 R0U1Rn457OMUFY3HNvYW6YaQEhjrus6UqthPGrPbk5rviT98i8vbvuHEESs6bb9MDw+0u
-	 5SGaqljfwxXwP3X9lXNgj7aoZvR4K9PocFqDjX8L5I5x5XSg2rB/1hA9epd/gWsJ1iA==
+	bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
+	b=rIbjqi9ya0NA0AHbmOlWhfHKXz18vi89OJsBOZCjkc6h4VXqVQaIvGUbpwnxx1QO5rgV
+	 +Y7tAOrgD/YRTFBE1aJ0QCdBBuSktf0IQ4025yFcjp/Qelcphb0FZnzXze06mLVzuKy1b
+	 zRzSBpMYwvmf+oOT1FewUD8RvwBk/mPThEZTV6vghGEkc0ldEdzFWcsgDsa3+VxGZfey1
+	 XKkSrlwNA/P1iMyWjxpiW7VxB7K06Z3vXPSiQTvQVQrE+Dnjh25YXOCzbhDaw631MDaKs
+	 UPYeAbKaGvR4tQFJ+ycoby8YRcGkAIl11hmzsNhvlF86Pz53IRTDsWsiHKS5o1Mn4nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pwCo6s0J;
-	arc=none smtp.remote-ip=209.85.167.198
-Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MBmSsxfF;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D72AF606A69D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D72AF606A69D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0A93606A6AA
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0A93606A6AA
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pwCo6s0J
-Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-571bc0b66d7so12263698b6e.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:04:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MBmSsxfF
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57289376805so12283871b6e.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:04:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796245473; x=1796850273; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796245470; x=1796850270; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=ROsuQWvD89TP4t5E0z/wu3SpxhoGooS8RpB5oiH+U7U=;
-        b=pwCo6s0Ja0HLPNf3Gfpc207BJu32Rz4kWtSVrhjFHlgHfK2FuGIU5HOibP50yvUvO7
-         nszSNdIPoUYv87vFF0zqPRssk8hyaNSmfrwzKEcNlDa1jwZszEcb0dGcnhz117jdMCuH
-         sa503vJ6YdltISfpsppRkdRM/0VZH8AYhwn7LhCbQ0zFY6eUARPZ6Esv5FsO6X853oLn
-         pz4pAMT/ZAEiV8QOAIJI3FK+wOaHrGZwx2vl4d0Wln6SNCeqnMDop1iHWATnCX7Cdtzo
-         3y8cL40AWEsMFYOLjXK1rVUXn8SkratqW1RfPPLBPKxLzgc8SQJh2ldJG93m/AJMLyVc
-         DPtg==
+        bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
+        b=MBmSsxfFpwbm2aiO84xDMNlwi49lsrX0M34Mjll1TFECpB4FmSWOfWUpcZMAAsHjBS
+         QEcKLmPbKkEx5VhyRhumSOEMknl32647iFEfZ0wXBD3D+Ll0oO8Rr36+rAUw8BuRuZXb
+         8k6N8wJFDPL6zXDSTh9ciFIGX2JGEwTJ0Oj4lH0so+H3j2Zl85EiWBbiDbCsyNG1lm2/
+         E250OLqOSyQgsB+fshiRFnbcrbajzOQATFC3GGjd0CKmH8avwE2wQMcorGWDrib9lF2r
+         uFFXhYwuXYR12qnVJSqhzVHRcRKFCPYKM8iy/qPmKzkSTEFZgM6kVwBQYL+lZO1mckvA
+         lrww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245473; x=1796850273;
+        d=1e100.net; s=20260707; t=1796245470; x=1796850270;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ROsuQWvD89TP4t5E0z/wu3SpxhoGooS8RpB5oiH+U7U=;
-        b=uGh48ReRtHG0m6dn6hA76uzfiFYXn7tjG94+NgRqzmmpWMisiL8YhkZjsVJceLExe4
-         F0tQHzmJbRL/iTLVzUEPoykYvt1tcfmKjbJK1qbZukO2F/60Q80wYIeBw69m/oIaCDic
-         Tz2VfbBjaMqyTmVtqoiCKUs//2hLJeCJ6RUly4J5C68Fzpr99xJ4O07dXuGc6r2lRu2Q
-         rKWmu0LOYW1uYN+A4KuICeo1gipJfGw4vh1G5QvE6v6jipssOevVnapOBslnYCP+wCK4
-         0WvfDRQnGNoyQZVP01P7mEbf9+BPIHjTxZ7KqAQI48epLJoJp2Vih95rsJ99V9v/NkLU
-         wJLw==
-X-Forwarded-Encrypted: i=1; AL+hErFggIFjnXnNMJY6Fjeak7y8W/4SnZbRF8SY6V+skpj3XmgUa+Ur8opEUQCUSheqQNxdMGQGOy0uPQWNSWg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+99Z09xNRlOrj5bC1jqEUZDS43Uce110cedeocnBVtauwOfy1a
-	GjdyomJqx9qDIfebRb/XTvTZ4UuCHFksc77/GagMyOUFH4T+8TM3bOkL5C1x4cizbE5krFnt1pU
-	+t29Vjbq4dw==
-X-Received: from iouw26.prod.google.com ([2002:a05:6602:35a:b0:9c7:75ad:5e83])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f2c:b0:4d6:90f4:48b4
- with SMTP id 5614622812f47-57a0cae5223mr43070255b6e.54.1796245472534; Wed, 02
- Dec 2026 13:04:32 -0800 (PST)
-Date: Wed,  2 Dec 2026 13:03:58 -0800
+        bh=uHnL7s+IVP0ZADgBvFglEHSMzNuXb1BSyuk2ajrQt7k=;
+        b=MS9LsJaZXyfhk3uvUKj4E9yjQ1aNlRY/nFMaM6aWiTltEcREyfzvUEL83hFPwcgIS9
+         6iMktsK93xPvPztUqNJILYb/ifDC16Zbgu3EKhdU0DoSRjYk3RYOBU4/9blvCwFbiNZz
+         k6YbxU9aLH2bWuA4zawisiYWJemxXkG2CuDnAZyB4ceS7ZUY2mqFWhSVWtZeFkBApp8v
+         aQDoEOSc55v/wY+jboNE3GPIcvr2M7YoGP8sfEPTaHHrd0qjbvlQpGaH+s3euSWubSDy
+         iXf4Rde7qaUkJr+fa31aeRIQ+kwH/+2nKGI7BYxes0AqK9RM0rMoQ+id1xSxdRV3f0FP
+         gkig==
+X-Forwarded-Encrypted: i=1; AL+hErGMeBLuHnBiabwoi6rhtTwJ3uIRFWVuEhsXH/cD9/Ynk1q5HobvKgO22i+nJse3ca6dG5JSrmXw+KgIUow=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9UzGkDtV6DTYW8NtXL+wMTmP4vP7t5WBw87TzimYcXwnaFz9Ye
+	b46du/YNzDOVOMdFCTpuzsIlnuVLQaqEFmje7SYeETywspb9jiZqmdOFlMhTc2KjFBGZLijCqTI
+	sKZTZVzSFCg==
+X-Received: from jahl18-n2.prod.google.com ([2002:a05:6638:8c12:20b0:619:b583:7fd])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:50a1:b0:55b:f8cc:aef1
+ with SMTP id 5614622812f47-57a0a930345mr41085290b6e.15.1796245469513; Wed, 02
+ Dec 2026 13:04:29 -0800 (PST)
+Date: Wed,  2 Dec 2026 13:03:56 -0800
 In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202210415.517651-1-bgardon@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202210415.517651-9-bgardon@google.com>
-Subject: [PATCH bpf-next v4 08/17] mm, bpf: allow calling bpf_out_of_memory()
- from a PSI tracepoint
+Message-ID: <20261202210415.517651-7-bgardon@google.com>
+Subject: [PATCH bpf-next v4 06/17] sched/psi: add a tracepoint to psi_avgs_work()
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -98,87 +97,100 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
 	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ben Gardon <bgardon@google.com>, Michal Hocko <mhocko@suse.com>
+	Ben Gardon <bgardon@google.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Ingo Molnar <mingo@redhat.com>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Ben Segall <bsegall@google.com>, 
+	Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, 
+	K Prateek Nayak <kprateek.nayak@amd.com>, linux-trace-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
 From: Roman Gushchin <roman.gushchin@linux.dev>
 
-Register bpf_declare_oom_kfuncs on BPF_PROG_TYPE_TRACING with a
-filter restricted to the btf_trace_psi_avgs_work_tp tracepoint.
+Add a bare tracepoint to psi_avgs_work() to allow BPF programs to
+monitor memory pressure.
 
-psi_avgs_work() runs in workqueue context outside oom_lock, and because
-bpf_out_of_memory() is KF_SLEEPABLE, tracepoint programs invoke it
-asynchronously via a sleepable callback (such as bpf_task_work
-or bpf_wq), avoiding any deadlock on oom_lock or avgs_lock.
+Add include/trace/events/psi.h to the PSI entry in MAINTAINERS.
 
 Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
 Co-developed-by: Ben Gardon <bgardon@google.com>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
 v3 -> v4:
-- Registered directly on BPF_PROG_TYPE_TRACING with a tracing-only
-  filter checking BPF_TRACE_RAW_TP and !prog->aux->dst_prog.
-- Guarded with CONFIG_PSI && CONFIG_BPF_EVENTS and updated to
-  btf_trace_psi_avgs_work_tp.
+- Switched from TRACE_EVENT() to bare DECLARE_TRACE() (psi_avgs_work_tp)
+  so no pointer-only tracefs event ABI is exported.
+- Added include/trace/events/psi.h to the PSI entry in MAINTAINERS.
 
-v3: https://lore.kernel.org/all/20260127024421.494929-16-roman.gushchin@linux.dev/
+v3: https://lore.kernel.org/all/20260127024421.494929-14-roman.gushchin@linux.dev/
 
- mm/oom_kill.c | 35 +++++++++++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
+ MAINTAINERS                |  1 +
+ include/trace/events/psi.h | 19 +++++++++++++++++++
+ kernel/sched/psi.c         |  6 ++++++
+ 3 files changed, 26 insertions(+)
+ create mode 100644 include/trace/events/psi.h
 
-diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-index 9b5df00f98ab..21b88332a46a 100644
---- a/mm/oom_kill.c
-+++ b/mm/oom_kill.c
-@@ -1420,6 +1420,32 @@ static const struct btf_kfunc_id_set bpf_declare_oom_syscall_kfunc_set = {
- 	.set		= &bpf_declare_oom_kfuncs,
- };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index d4ef52c5594b..8bb61211b7f0 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -22397,6 +22397,7 @@ M:	Suren Baghdasaryan <surenb@google.com>
+ R:	Peter Zijlstra <peterz@infradead.org>
+ S:	Maintained
+ F:	include/linux/psi*
++F:	include/trace/events/psi.h
+ F:	kernel/sched/psi.c
  
-+#if defined(CONFIG_PSI) && defined(CONFIG_BPF_EVENTS)
-+BTF_ID_LIST_SINGLE(bpf_oom_trace_ids, typedef, btf_trace_psi_avgs_work_tp)
+ PROPELLER BUILD
+diff --git a/include/trace/events/psi.h b/include/trace/events/psi.h
+new file mode 100644
+index 000000000000..838dc95c3401
+--- /dev/null
++++ b/include/trace/events/psi.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++#undef TRACE_SYSTEM
++#define TRACE_SYSTEM psi
 +
-+static int bpf_declare_oom_tracing_filter(const struct bpf_prog *prog,
-+					  u32 kfunc_id)
-+{
-+	if (!btf_id_set8_contains(&bpf_declare_oom_kfuncs, kfunc_id))
-+		return 0;
++#if !defined(_TRACE_PSI_H) || defined(TRACE_HEADER_MULTI_READ)
++#define _TRACE_PSI_H
 +
-+	if (prog->type == BPF_PROG_TYPE_TRACING &&
-+	    prog->expected_attach_type == BPF_TRACE_RAW_TP &&
-+	    !prog->aux->dst_prog &&
-+	    bpf_oom_trace_ids[0] &&
-+	    prog->aux->attach_btf_id == bpf_oom_trace_ids[0])
-+		return 0;
++#include <linux/tracepoint.h>
 +
-+	return -EACCES;
-+}
++struct psi_group;
 +
-+static const struct btf_kfunc_id_set bpf_declare_oom_tracing_kfunc_set = {
-+	.owner		= THIS_MODULE,
-+	.set		= &bpf_declare_oom_kfuncs,
-+	.filter		= bpf_declare_oom_tracing_filter,
-+};
-+#endif /* CONFIG_PSI && CONFIG_BPF_EVENTS */
++DECLARE_TRACE(psi_avgs_work,
++	TP_PROTO(struct psi_group *group),
++	TP_ARGS(group));
 +
- static int __init bpf_oom_init(void)
- {
- 	int err;
-@@ -1438,6 +1464,15 @@ static int __init bpf_oom_init(void)
- 		return err;
++#endif /* _TRACE_PSI_H */
++
++/* This part must be outside protection */
++#include <trace/define_trace.h>
+diff --git a/kernel/sched/psi.c b/kernel/sched/psi.c
+index 7c5381423334..d89c40902492 100644
+--- a/kernel/sched/psi.c
++++ b/kernel/sched/psi.c
+@@ -141,6 +141,10 @@
+ #include <linux/psi.h>
+ #include "sched.h"
+ 
++#define CREATE_TRACE_POINTS
++#include <trace/events/psi.h>
++#undef CREATE_TRACE_POINTS
++
+ static int psi_bug __read_mostly;
+ 
+ DEFINE_STATIC_KEY_FALSE(psi_disabled);
+@@ -607,6 +611,8 @@ static void psi_avgs_work(struct work_struct *work)
+ 				group->avg_next_update - now) + 1);
  	}
  
-+#if defined(CONFIG_PSI) && defined(CONFIG_BPF_EVENTS)
-+	err = register_btf_kfunc_id_set(BPF_PROG_TYPE_TRACING,
-+					&bpf_declare_oom_tracing_kfunc_set);
-+	if (err) {
-+		pr_warn("error while registering tracing bpf oom kfuncs: %d\n", err);
-+		return err;
-+	}
-+#endif
++	trace_psi_avgs_work_tp(group);
 +
- 	return 0;
+ 	mutex_unlock(&group->avgs_lock);
  }
- late_initcall(bpf_oom_init);
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
