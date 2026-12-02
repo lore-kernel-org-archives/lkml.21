@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.177
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.37.255.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213934;
-	b=nAqUh9p5XISVGp1EKT+XMVi2HFQWzPqdgs1PxtGIUuB8GK+Og2Jp30BrPTC5WU6Au6Ts
-	 c4C9OplfdCOf3/rFjbgAqk1Ru77UyoWCCfm8Uy0lIxof2InEU/jG9GfOBbSTSey2lH8G8
-	 ooSVmw+oukRL7XUQ9ij4kndSNtbDs135ZJRo/e2D5rJ4iJzSMk+3j8JqIpnLykjATpJb5
-	 wFxHDSamrBhtzuIsENIrGK+CH/7bExYIfXe9Kvs1tYgEczsETtYfxzrJceWwtG8Xc0GsS
-	 K7utNIX4UWNkA3MgPkOTb8LvbkYbMvQh6jBKw7wO0Y87vFr3wycScyiThHtdSJYIM3w==
+	t=1796213948;
+	b=cdPiThgf93Sf/BWAHszkIaN8ilbkaxX1QQssrc29Fm2k7BQQhASffLaOyYGh2VqnEAje
+	 PFNID+EzMfIvbVkU1pedJfU66mhcF/1cA7HYYzHlX1KjIYuP5BuTfDNmz49cbRC/xD9fa
+	 rxUX7Q45nxECeitCATDqBmahw/lu0MloM6L6P3Ua2xIeb50/JNF1i9fExs2OxXQrcjb69
+	 zlloNgUGnNHcHVGn1oB0SYPq0xSNk6t424fXPYSB92mB3U+y6r7G2BqQ3Vk9ZsXMlbnUT
+	 dJWznW7M8VgddvLAPy9Em9L/GDA6UoMgiA5rFe/XT/Krh9hcJ2Hq0srUDYPCBHT7PJw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213934;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=wq20UbE7ryp6niKeAkBuuZBv7Dn3ftiuYYj6oFh5qj0=;
-	b=AU4KEmXlh7J3IWBwrO3uHerynU66I6GrRcgeMrG3uwkVwXa6YvyjUeJbT0PT08J0DYdF
-	 obZ5Vy9abE0yVvh3SmiHejocoEcRIrxCkEOAAUky0KeMwY7TUOMCKvQMR2whqdA9MEJvA
-	 T5o9olwM1nvhdeOuErW8Lxf/y1gsyDFCcmDJBqq4Rit9QaZYSz9R6GAxo6H+wxqaxc1/V
-	 76vthLjof4jHikzadSWsFU646DJdFlcoKgOzjA/p4drGWbepNRCirSOWAAQEDUZNP+Nc9
-	 TzaVmuTZUB8k3SpGNubX6WBlkdvcIwaVOlWb4sbUZC+P6t3XdqgXM16/7nSOMDkuyAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213948;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Received:Received:
+	 Received:MIME-Version:Content-Type:Content-Transfer-Encoding:Date:
+	 From:To:Cc:Subject:Organization:In-Reply-To:References:Message-ID:
+	 X-Sender:User-Agent:X-Spam-Status:X-Spam-Checker-Version:X-purgate:
+	 X-purgate-ID:X-purgate-type;
+	bh=5uLCSylQmi4vxh6ysl+DQRfXuWy/BhKSLniRWesafsg=;
+	b=sz7XMkqudGvRtDqZ5LgGcwMUFj8Jt2S3lxPQh/n7jEv6G1dKfblpbK6MeI302I77DtmF
+	 h3X3OQbeNizyKFriY7bSMFxhHCq5TXjsTM0rh8BeZrtMOG9ghpD/9Rn8wl4jjrJJ9hTSB
+	 oqYXlx1j/jhNsph49l2brcOrXnj/N9c5P2RUmPFo1KqqkH9ihVTz9jmZHNIx9WIXCS0DP
+	 WMQHu7TbyFODm1UZV4aEVPPXBheM6wHl739Nz/wW3Qo6Rqt1GUSpk8e9nxIeFddJQ6NUi
+	 wnTpVTDdgodWUKEQM1UHLZi/y7y2ImY2Vvl1vssRA6MV3cwWxs/Lzt5qOGYr0nPgr5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UE7VTued;
-	arc=none smtp.remote-ip=95.215.58.177
-Received: from mta1.migadu.com (out-177.mta1.migadu.com [95.215.58.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=dev.tdt.de;
+	spf=pass smtp.mailfrom=dev.tdt.de;
+	dkim=pass header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=cpuD33yX;
+	arc=none smtp.remote-ip=194.37.255.70
+Received: from mxout70.expurgate.net (mxout70.expurgate.net [194.37.255.70])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F1CC606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:18:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F1CC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36DD7606A31A;
+	Wed,  2 Dec 2026 12:19:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36DD7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dev.tdt.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dev.tdt.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UE7VTued
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=wq20UbE7ryp6niKeAkBuuZBv7Dn3ftiuYYj6oFh5qj0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796213931; v=1; x=1796818731;
- b=UE7VTuedNPwZEhO+9XGoviUimrN/DIY7DcfHOlM27KRJv3SKUgGpS5e9aM1HOrroSpYGrtkH
- xVon8sJX9izhOLsQcRyu+wY3BlA1XlD3TC9UcALWw3IM0MoZX5uu58zXDKKFBivr/kUfGC2S9Jc
- 5sycWGzrp1m0qRxPYPmKktoo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id d3feacbd44ff3230;
-	Wed, 02 Dec 2026 12:18:51 +0000
-X-Mizu-Trace-ID: d3feacbd44ff3230
-X-Migadu-Flow: FLOW_OUT
-Received: by mail-lf1-f42.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso5728e87.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:18:47 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGobOZu4GNz+OGOOBp98UCc+jbjfTDvmCqZtx3Ak9PkqQqy/IucVjNPZrY9ju2WzJrb2/tx5qxgz86j6sI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9aeNTKMpxdWMtWMn8EN7ul5OudBdzgz1fOcGxEK+drukCAlCuq
-	pRlj1pXUvN0TAD1ADwK6B2WqbeBMNOhFuOiAyeKSS/qUQ/aOX7RhmfDIyToyYnNC0Xr3izw6dCE
-	ooOdH6DaKk+n5sWZ6Pw17aGCjFyJpm7hoeGon192z
-X-Received: by 2002:a05:6512:33cf:b0:5c0:7c6e:4559 with SMTP id
- 2adb3069b0e04-5c36e06ef8amr145634e87.9.1796213926136; Wed, 02 Dec 2026
- 04:18:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=dev.tdt.de header.i=@dev.tdt.de header.a=rsa-sha256 header.s=z1-selector1 header.b=cpuD33yX
+Received: from [194.37.255.9] (helo=mxout.expurgate.net)
+	by relay.expurgate.net with smtp (Exim 4.92)
+	(envelope-from <prvs=681027888b=ms@dev.tdt.de>)
+	id 1xYjIZ-003dT7-Mh; Wed, 02 Dec 2026 13:18:59 +0100
+Received: from [195.243.126.94] (helo=securemail.tdt.de)
+	by relay.expurgate.net with esmtps (TLS1.3:ECDHE_RSA_AES_256_GCM_SHA384:256)
+	(Exim 4.92)
+	(envelope-from <ms@dev.tdt.de>)
+	id 1xYjIY-00EyaT-Hz; Wed, 02 Dec 2026 13:18:58 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dev.tdt.de;
+	s=z1-selector1; t=1796213938;
+	bh=5uLCSylQmi4vxh6ysl+DQRfXuWy/BhKSLniRWesafsg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=cpuD33yXpPxo+rZg3c/moowBfq8KP+FT2YRNeh04X8yVg+LrO6Zdc3Hz4r/uX/nWP
+	 nN3z/P1GLhXRwbZ+Bo/+NmgGaHCjR39ANta7fHcpXEIRflTksTdjJHs0lWQi7CzjrO
+	 9QoiKpRuLM9kL4GddZyGPurVtzZeTOqSZahd52/XqTtN1lfUgDvELGDms0rjRP8NAV
+	 l9UjQybS+P0jL5fMSam0oA4OYe+7N3zJ57FKDa8Pu3ffL2lGD5dFPu4k7pKaTpTelU
+	 p5QVpfjpf3OCqqqRhyodkOFmpjFdlHN2qSIn+7IDv3Bgsw4eU77yebNaQZSWh/jrO3
+	 Ftl+0KWtb28MA==
+Received: from securemail.tdt.de (localhost [127.0.0.1])
+	by securemail.tdt.de (Postfix) with ESMTP id F4178240040;
+	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
+Received: from mail.dev.tdt.de (unknown [10.2.4.42])
+	by securemail.tdt.de (Postfix) with ESMTP id EE2C2240036;
+	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
+Received: from mail.dev.tdt.de (localhost [IPv6:::1])
+	by mail.dev.tdt.de (Postfix) with ESMTP id 882502A88C;
+	Wed,  2 Dec 2026 13:18:57 +0100 (CET)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,38 +71,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com> <20261125-host_gicv5_fixes-v4-6-0469743c47d8@arm.com>
-In-Reply-To: <20261125-host_gicv5_fixes-v4-6-0469743c47d8@arm.com>
-From: Fuad Tabba <fuad.tabba@linux.dev>
-Date: Wed, 2 Dec 2026 12:18:09 +0000
-X-Gmail-Original-Message-ID: <CA+EHjTziWS7JALeZxDk4etAMpxw=gQfEAj-Ep-fa+mA9KM7dEg@mail.gmail.com>
-X-Gm-Features: Aa3M54obXKsX8f-nlPe7fZFUGneFg1L2DbKvpa315QNBTKLIlHDsCvUETABL14A
-Message-ID: <CA+EHjTziWS7JALeZxDk4etAMpxw=gQfEAj-Ep-fa+mA9KM7dEg@mail.gmail.com>
-Subject: Re: [PATCH v4 06/13] irqchip/gic-v5: Honour ACPI ITS noncoherent flag
-To: Sascha Bischoff <sascha.bischoff@arm.com>
-Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Timothy Hayes <timothy.hayes@arm.com>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, 
-	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+Date: Wed, 2 Dec 2026 13:18:57 +0100 (CET)
+From: Martin Schiller <ms@dev.tdt.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, linux-x25@vger.kernel.org
+Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
+ in x25_kill_by_neigh()
+Organization: TDT AG
+In-Reply-To: <sashiko-outbox-245652@kernel.org>
+References: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
+ <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
+ <sashiko-outbox-245652@kernel.org>
+Message-ID: <ab6bf3bd801fbd620494a454e7bc28a5@dev.tdt.de>
+X-Sender: ms@dev.tdt.de
+User-Agent: Roundcube Webmail/1.3.17
+X-purgate: clean
+X-purgate-ID: 151534::1796213939-514B612C-0E4BB0C2/0/0
+X-purgate-type: clean
 
-On Wed, 25 Nov 2026 at 14:40, Sascha Bischoff <sascha.bischoff@arm.com> wrote:
->
-> The ACPI ITS probe passes its noncoherent flag to
-> gicv5_its_init_bases(), but the common initializer checks a DT
-> property instead. For an ACPI ITS, this always selects coherent cache
-> settings and skips the cache maintenance required for its tables.
->
-> Use the noncoherent argument, which both firmware paths already
-> supply.
->
-> Fixes: a97efa5ba5946 ("irqchip/gic-v5: Add ACPI ITS probing")
-> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
-> Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-> Cc: stable@vger.kernel.org
+On Wed, 02 Dec 2026 13:02:09 +0100, sashiko-bot@kernel.org wrote:
+> Should x25_process_rx_frame() also bail out when X25_KILL_FLAG is set?
 
-Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
+No. Frames on the backlog arrived before the link event and belong to
+the call, so they are still handled: data is delivered to the user, and
+a CLEAR REQUEST from the peer clears the call. Anything they would make
+the socket send is suppressed by X25_KILL_FLAG.
 
-Cheers,
-/fuad
+> For example, a backlogged
+> X25_CLEAR_REQUEST or X25_CLEAR_CONFIRMATION frame calls
+> x25_disconnect(sk, 0, ...), clearing x25->neighbour and setting
+> sk->sk_err = 0, so x25_release_cb() then skips
+> x25_disconnect(sk, ENETUNREACH, 0, 0) and clears X25_KILL_FLAG, losing
+> ENETUNREACH
+
+That matches the current behaviour: x25_kill_by_neigh() takes
+lock_sock(), so release_sock() runs the backlog first, and it then
+only disconnects the socket if x25->neighbour is still the neighbour.
+If the peer cleared the call before the link went away, the socket
+reports that clear, with its cause and diagnostic, in both cases. The
+NULL pointer dereference in x25_recvmsg() is what patch 2 fixes.
