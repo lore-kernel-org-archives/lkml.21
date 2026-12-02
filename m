@@ -1,47 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204169;
-	b=tvOhgN5dWV0PvW1y4U4IWDWIwbfg6hyImutWCQU7qXID8yfHzBvH726XO5hwlpJa6KG8
-	 JAFjC6GQ5IEy2DI+gb0yqjXT0j+GmHygxI4VYXA/SVVMwHqljorH4LTRO2si0uFcp+iLR
-	 Cf4E6COZ3kys0M34PNgNlcD5kBcNKhNOaOEXzM9MDsGhkPUp6wyadwpiSokor2d/1d4DF
-	 SdfTixbVTt/gfTZ+P1Q7tVvTaEiVsadh06Lj3Iusxi+f2E1nFj0AblJX91cCdRuN8ZXY6
-	 g3h0zvcy/MrjnCJGad7K/CDN4kSq9grhqwz1CR/lkg1hglXZQ8lSrC9K7Pd8j9lJDQQ==
+	t=1796204195;
+	b=1zMUvvIjN5E2zXrDxHmmPT0SWGCpQyvUJ8hW5pNGIKJBt8ryb6kQM2MOa7nS9p51hJAW
+	 85WxCaU9tu1rcf+IxOXmwFjFyF00SS42RcNRLu4DAOfLUtlyYjI9ofyFiZr+AvhPA5AgK
+	 yHecjRLHE5WxWZeU5y5qrSB4P1Ol5jD5qKkJkytorZjs5wOlq+zXo4394uYTSSbchwaBh
+	 UVmxZzv5onUm/Cti+12G43NZPCqRM2a2MyRuUVSa0vPh3Scm8F8YGXPnKHCNnG/9ScSy+
+	 gupRIkEJIOllTURqMKK3oJKP4GAWrPzPdqFlGFV0HI8a23FWx/uq5/Oa7GfHJJjpy8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204169;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=uUfd5p1uASl4SmY4ygrlgNkvAU5ChEmQF4Dc3NN9jsc=;
-	b=IeNQ21WvMWqUgvPbeZN84SJPPH7iPinDcfISvbXyBvEpGPspo6WmNid0UpCAHjxFLwW5
-	 7g8+FFve8LOwI6btnhNE/9jWhNZGFur061sL3HG/vPFy90X3rygWrfisU8ViuQGTs4mMz
-	 No+LmJ4AznGbVChgmPX0RoRBxSL2bVZvSbmNPYsgd5+19bZ30TEhYEuuO8AyhT8G+PQDW
-	 Y2RzSjkOIbc9UFCFU/U2P6mbLRlljsJ/bT52PONOM8Bi6tNrEaJkM/WxqthJkwljII0nN
-	 3lh6bpWKQVojTTO1OunOTbwM5LPVlm4hfEgfMo35YPo/jZgyDNSyvMTwAB7LGKsV8sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204195;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
+	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=zpMskU9XrOhUkHfrKRVBjQiXnHG8YLD5Oei+tu1DySs=;
+	b=0ZqgbS7bzA5lHZmNMeDUsM0aed3dHeE6VWcwrXaCvO5k4aFZ2zZCua90qajfLMOtmSYa
+	 vGnVzTTrs2og/9v7Jt5AMyRAzUZv3fVL9qnoSb1uQHE9Xhhg6C4VBd8i57iWsZ9xLJ3gr
+	 rtwBwMJ/EVfyFC0k504NGN4cO72TK7cf0EksOVDdclDtjYErANdauxJFiDIIYB+5OWXVz
+	 WG9Rg7RHjOZPZoOnq5mfx31RS2o83jN3eYP6OfB1sorS6s5yZf9Urs8C/JxllLA0Us31Q
+	 KQVkabe62+Q7rE9wdXDwm+uBLn1S/twQxFH2b753I3KDBDuEU0JZh3f+yid8CW2GjZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8WBeESB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BQuw1yDZ;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E049F606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:36:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF35E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:36:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF35E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g8WBeESB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 65BD61F00897;
-	Wed,  2 Dec 2026 09:36:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204168;
-	bh=uUfd5p1uASl4SmY4ygrlgNkvAU5ChEmQF4Dc3NN9jsc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=g8WBeESBkv8+1cTUMjRTA4BYRAfWiomI+6Yxptd6DikOiE8/gor1nUfjt/daRkUBQ
-	 GpWpMAHk9SatOmsYeHrkorquzzUlQInf1VOJm70oF+1R7Q1/1QzkWvhWUlMBdGRhjj
-	 65jRcXJ11gfo4PYsH3xFflZZVeY9VTG90LYdPE8CC1cthYMEAC4UqO2uWDcndxFlYC
-	 lj0Z8c6dXbtdlDSRbGX39G++OqyUIBrmbhlo3zsDLyiYFTGlF/WvBzsELsdUIesO/5
-	 Fga57aO4jWL4LTDIseUEl89/oMBt3NOt5HTorbBK7Eqljm94NTLQYZyi9iV2/9kbaB
-	 mr9TuZONhqujw==
-Message-ID: <cc385674-f679-44ff-9ade-de6f4d8094b5@kernel.org>
-Date: Wed, 2 Dec 2026 10:36:00 +0100
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BQuw1yDZ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb61185057so80749765e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:36:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796204193; x=1796808993; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=zpMskU9XrOhUkHfrKRVBjQiXnHG8YLD5Oei+tu1DySs=;
+        b=BQuw1yDZvae4OO8fPXfimAoS3R7CbH80yyGpnoKWTnjxr/eOeIXnhXRK9nFNOGDDOa
+         BpyET7hzbgx3lQgSdfCPyeA3MIzTSwFTAGiSMniGnhUk5jjVBIgzoI1eamEU/PimvyE+
+         uaHeyjiV2IHd7BK3kX/95bIMuVWth0LPyl4kYr+XPrgkSUTke/il1S1zuHt4II7PoCg6
+         zzxyN0nGjTp7VZFKBENQxiKz0UtAMmrrs8LdoD8ciUEhwp5Uyd3g0EFQd/jrVD/svwoD
+         p/vIUAdhD7AslUmZONh7YZPHH9k3aoPhFFK4Xm2w3J+wv69na/GskHnopUBY2Nq1CBGa
+         pinA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796204193; x=1796808993;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=zpMskU9XrOhUkHfrKRVBjQiXnHG8YLD5Oei+tu1DySs=;
+        b=PgrNw7fx11Qdvfv9kdVGKPxeTQwWin2/tq1gO/cNTpPH+DvRszGJ5ou8zmffFd0mJG
+         p7L9KjXb7rpYhOn6oXaR1CtM1foDvMINhkJzOEGpsXs0BKvNl4+z5Z/3sync5LxH1O+Q
+         jLSUDQjgEi5jNl8SdEihTJFvmgDnR8c26ZQgA7gIwuD58bhRXAc3nRS57CszvKoAqZhq
+         wQYGJNX30Mn37EcUufBu7tgzBzKf4ERXkh282WgRuuhQYivisvCu9DfdgnLHzfNYYnjS
+         cXDGoGtBtt1obqPmktgxGrX9U/fSgNb5AXwfJtyQrLolbjFYlthJzgXgaqeh1U/gIev5
+         j0Fg==
+X-Gm-Message-State: APuU4Z9NcIRI1w3Nq8hT0F3Ka26GbJ7bZrlRUJntMFuJEDjj09stSSih
+	1do4fplxI7pEQaWf3pgWWaIj6BY9WL0WkpT0bw9ITVpuyK/DYK8vakZWrHyLtjk5HCVd
+X-Gm-Gg: AZFdTZd2qx2rAzJ1gwLfuv1T+oi/zKYTnUShm4548NqX31v75kJvV1mK2aEsEuQIuju
+	76QpZ3pNs84F3beLdwrAf7YRXetPK6Y6MKNfOw+3bjhr67eli6ViFJaji/0XnNQjqG0z4vjzpYI
+	xKFRROITOTz6jpYTAOgo8WAQRNiMwZFMGiqjb2BabZi0IN6CIKX9OjU1VsFWlDXwBQ+NapOBaAf
+	7gJ1nUp3NjUm9enZAl9i+sQgRHXUlWyPlAMQQKKSNeKB3EW2hHw/Lihp1NCsMSiIAp/detOiC87
+	JaZmORf/hlgnTOFYgZgJykIY/u/ztOGEXTV3X5FBfE0jf5hsYDWbLEqraXdroG5DYlHgSMhjhw+
+	k54aO9C3+46tg0oDFeRCe5FwsZPUtHZ6+aQS1qVy3J+MRKZ69pKNbB1A6ptNG95jATUz+9uUTL7
+	TTmCJxNLIKTh6ER9xP8NiOohlHPLFxjEX6hoLfpbAfzvyLTZR5LVUwzGieMM+xqaMrBygsD363a
+	qcQBV1LWQjU+lE6Vm31RPEljUPeI22skI0ZqR+7iXOtHRCfceB0dBDRFpRBkVgZHKx2510Bw7wx
+	WHv7yTYdoW1OpOcnB/32N79QaAZi8yNJ1VrM4hw+NonfnfAtAHgbgHuu7h34aPkxqw==
+X-Received: by 2002:a05:600c:45d4:b0:4bb:6994:abf0 with SMTP id 5b1f17b1804b1-4bb88817d91mr818411555e9.23.1796204192297;
+        Wed, 02 Dec 2026 01:36:32 -0800 (PST)
+Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm52020106f8f.54.2026.12.02.01.36.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:36:31 -0800 (PST)
+Message-ID: <bba1b9f6b74f08c6f68e8b617a8a759e6810a04e.camel@amutable.com>
+Subject: Re: [PATCH 2/2] MAINTAINERS: extend the namespaces entry
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Christian Brauner <brauner@kernel.org>, Pavel Tikhomirov	
+ <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>
+Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
+Date: Wed, 02 Dec 2026 10:36:30 +0100
+In-Reply-To: <20261202-work-maintainers-namespaces-v1-2-2844db1bc43b@kernel.org>
+References: 
+	<20261202-work-maintainers-namespaces-v1-0-2844db1bc43b@kernel.org>
+	 <20261202-work-maintainers-namespaces-v1-2-2844db1bc43b@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,166 +101,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
- vmap() if possible
-To: Wen Jiang <jiangwenxiaomi@gmail.com>
-Cc: akpm@linux-foundation.org, catalin.marinas@arm.com, will@kernel.org,
- urezki@gmail.com, linux-mm@kvack.org, baohua@kernel.org, dev.jain@arm.com,
- ryan.roberts@arm.com, anshuman.khandual@arm.com, rppt@kernel.org,
- leo.yan@arm.com, xueyuan.chen21@gmail.com, chleroy@kernel.org,
- maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
- ajd@linux.ibm.com, jiangwen6@xiaomi.com,
- linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
- <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
- <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
- <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <CAHKocdEU6x7UKuQ7aSLLyFWAc=M65uDGYextPuRHwKYfk+VbyQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On 12/2/26 10:32, Wen Jiang wrote:
-> On Wed, 2 Dec 2026 at 17:13, David Hildenbrand (Arm) <david@kernel.org> wrote:
->>
->> On 11/7/26 14:49, Wen Jiang wrote:
->>> From: "Barry Song (Xiaomi)" <baohua@kernel.org>
->>>
->>> In many cases, the pages passed to vmap() may include high-order
->>> pages. For example, the systemheap often allocates pages in descending
->>> order: order 8, then 4, then 0. Currently, vmap() iterates over every
->>> page individually—even pages inside a high-order block are handled
->>> one by one.
->>>
->>> This patch detects physically contiguous pages (regardless of whether
->>> they are compound or non-compound) by scanning with
->>> num_pages_contiguous(), and maps them as a single contiguous block
->>> whenever possible. The mapping order is determined by taking the
->>> minimum of the contiguous page count and the pfn alignment, allowing
->>> graceful degradation when pfn alignment is less than the contiguous
->>> range.
->>>
->>> Pages with the same page_shift are coalesced and mapped via
->>> vmap_pages_range_noflush_walk() to avoid page table rewalk.
->>>
->>> As users typically allocate memory in descending orders (e.g.
->>> 8 → 4 → 0), once an order-0 page is encountered, we stop scanning
->>> for contiguous pages since subsequent pages are likely order-0 as well.
->>>
->>> With large mappings, vmap_try_huge_pmd() may free an empty PTE table
->>> left behind by an earlier vunmap() and install a PMD while vread_iter()
->>> walks the same range without the mmap lock. Set VM_UNINITIALIZED on the
->>> area until the mapping is complete, as __vmalloc_node_range_noprof()
->>> already does, so that vread_iter() skips it.
->>>
->>> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
->>> Co-developed-by: Dev Jain <dev.jain@arm.com>
->>> Signed-off-by: Dev Jain <dev.jain@arm.com>
->>> Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
->>> Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
->>> Tested-by: Leo Yan <leo.yan@arm.com>
->>> Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
->>> ---
->>
->> Apparently this thing here fixes an issue:
->>
->> When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
->> called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
->> cause a NULL pointer dereference in show_numa_info():
->> CPU 0                               CPU 1 (/proc/vmallocinfo)
->> -----                               -------------------------
->> vmap(..., VM_MAP_PUT_PAGES, ...)
->>   area = get_vm_area_caller(...)
->>     alloc_vmap_area()
->>       // publishes va->vm into
->>       // vn->busy.head without
->>       // VM_UNINITIALIZED
->>   vmap_pages_range_batched(...)
->>   area->pages = pages;
->>   area->nr_pages = count;
->>                                     show_busy_info()
->>                                       spin_lock(&vn->busy.lock);
->>                                       // v->flags lacks VM_UNINITIALIZED
->>                                       smp_rmb();
->>                                       show_numa_info(m, v, counters)
->>                                         for (i = 0; i < v->nr_pages; ...)
->>                                           v->pages[i] // NULL dereference
->> In vmap(), get_vm_area_caller() allocates a zero-initialized vm_struct
->> without setting VM_UNINITIALIZED in area->flags and links it into
->> vn->busy.head via alloc_vmap_area(). When VM_MAP_PUT_PAGES is set, vmap()
->> subsequently assigns area->pages and area->nr_pages without holding
->> vn->busy.lock, without using VM_UNINITIALIZED and
->> clear_vm_uninitialized_flag(), and without a write memory barrier ordering
->> the two stores. When show_busy_info() concurrently traverses vn->busy.head
->> under vn->busy.lock, it sees VM_UNINITIALIZED clear on v->flags and invokes
->> show_numa_info(). Because the stores to area->pages and area->nr_pages are
->> unserialized and unordered, compiler or CPU reordering allows
->> show_numa_info() to observe a non-zero v->nr_pages while v->pages is still
->> NULL, crashing the kernel when dereferencing v->pages[i].
->>
->> --
->> Cheers,
->>
->> David
-> 
-> Hi David,
-> 
-> Thanks, the analysis is right. This patch sets VM_UNINITIALIZED on the
-> area until the mapping is complete, so show_busy_info() skips it the
-> same way vread_iter() does, and clear_vm_uninitialized_flag() orders
-> the stores to area->pages and area->nr_pages before the flag is
-> cleared. So this race is covered as well.
+On Wed, 2026-12-02 at 10:20 +0100, Christian Brauner wrote:
+> We've covered all of the namespace infrastructure over the last
+> couple
+> of years via namespace-<release>.* trees. I usually get all patches
+> but
+> some I get forwarded by Andrew or someone else. Add all the missing
+> pieces. The include/linux/*_namespace.h glob also picks up the time
+> and
+> cgroup namespace headers. Their implementations stay with their
+> respective subsystems.
 
-Is this patch already upstream or could we still add Fixes and decide on stable?
+Dear friends,
 
--- 
-Cheers,
+>=20
+> While at it, add Alex as a reviewer. He's been working and reviewing
+> in
+> this area for quite a bit and decided to help out. Make sure that
+> fsdevel is Cced on namespace patches as well. We by far have the most
+> overlap with this stuff.
 
-David
+Thank you for your trust, Christian. ;)
+
+I'm very happy to help reviewing stuff, especially taking into account
+how much more submissions we have these days.
+
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+
+Kind regards,
+Alex
+
+>=20
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+> ---
+> =C2=A0MAINTAINERS | 23 ++++++++++++++++++++++-
+> =C2=A01 file changed, 22 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index ca6d3e9846a6..7ac6f8b878b7 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -19253,10 +19253,31 @@
+> F:	drivers/net/ethernet/myricom/myri10ge/
+> =C2=A0NAMESPACES:
+> =C2=A0M:	Christian Brauner <christian@brauner.io>
+> =C2=A0R:	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+> +R:	Alexander Mikhalitsyn <alexander@mihalicyn.com>
+> =C2=A0L:	linux-kernel@vger.kernel.org
+> +L:	linux-fsdevel@vger.kernel.org
+> =C2=A0S:	Maintained
+> -F:	kernel/pid_namespace.c
+> +F:	fs/*namespace.c
+> +F:	fs/nsfs.c
+> +F:	fs/proc/namespaces.c
+> +F:	include/linux/*_namespace.h
+> +F:	include/linux/ns/
+> +F:	include/linux/ns_common.h
+> +F:	include/linux/nsfs.h
+> +F:	include/linux/nsproxy.h
+> +F:	include/linux/nstree.h
+> +F:	include/linux/proc_ns.h
+> +F:	include/uapi/linux/nsfs.h
+> +F:	ipc/namespace.c
+> +F:	kernel/*_namespace.c
+> +F:	kernel/nscommon.c
+> +F:	kernel/nsproxy.c
+> +F:	kernel/nstree.c
+> +F:	kernel/ucount.c
+> +F:	kernel/utsname.c
+> =C2=A0F:	rust/kernel/pid_namespace.rs
+> +F:	tools/testing/selftests/filesystems/nsfs/
+> +F:	tools/testing/selftests/namespaces/
+> =C2=A0F:	tools/testing/selftests/pid_namespace/
+> =C2=A0
+> =C2=A0NAND FLASH SUBSYSTEM
