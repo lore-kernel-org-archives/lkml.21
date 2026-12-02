@@ -1,56 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245038;
-	b=cpLXGA3Um1Tqi5Op1lT8B9HglzsvHV9nlKzZ4KMrlKOkN7Yep9jkAOpESqo00v95Wyv3
-	 0b/LD0P8NpVCn65/WhGBpv1GQoi8GzyU82ok1Rc/e72O+A4UOf4qxV06IJuFsGm3ZyNT5
-	 RP/yxQ8/U0mJWZ1yYlqtmpftuffP4+80suKw/ahsD/Z4kyJr0nNC17pzADpap+miadJ+Y
-	 ebX37up9ATncovnUvw0TxkXOF8iCGQuQq3jqDrhIo29Iz7optqwxgAI/O0RFBbwj/arEv
-	 0vd6u31wfSMzFa/nHLUxy9/t5h+G2QaiTxBYoXjsTS6gV8GvbY/vURG4vvjnVoP5wqw==
+	t=1796245049;
+	b=M8YbyK04LdujdGcGfLdNHODvzOBFoJunF+uT+4FslfbM8rLPfvXVpBghUfvqoIjzi2DU
+	 S4InzXfFoD+eTYRM9QN5siudYxuwYYPRLTzNgTIOPhiItsm6EUhGW8/wxOnvxLomlASES
+	 OAlLO5ZN52tJkm+dhaLb0DsPmswSsW7EU7dQnVC+a5B0Z//42roHitNF9C0X3tffh3k85
+	 pFrYhfIWusrd3fDGEVXpFNjn6TKDII57+osgju1/wkUj3r6SDR0TtG/WX4E8VdUfZINAn
+	 k2UTe6g7YHjxedjWcqojJK0uNSWP+Ufk5soQVTphzErTm2dY5AN/hZwSLHIy+6Bupgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245038;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=N4FZFl/Z8gO1jZfSM8ZIpoeNbVP7frpqjUGIoVwqMp0=;
-	b=CNLR5TIiC5q4o7qJQZZ0Z2KbL7a4Q9+t8dQYghI2DIElSHA3I9qGtc8RTgT87lQTV++A
-	 XFOYRuCGFiORPuY4viyM7WjNRlu/XcB6ueLpOKnjndPKYQPGmz+fFqYXtG4ka7JUTKtxk
-	 OFA8nYxV32DfHE0JL51F5kDvBdRQtiR1JPJm0dBCFfRSNZZokiQ9CbFHlYwQsE070H0mx
-	 0WzDSWWj0pr8+HzxXxRc68GilsiyYe6oq5ZMZZFX3aCX5gV5aSVL+Tbgw7tHd1iIEL3c6
-	 AssDCMp6qt6EkVDE4btdicqW3awXhdVNharvZAnGtcRbh9xVwRko3IBQJv7fdHmTh2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245049;
+	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=4zVmnIHNZzogHIYkuuHZ5gSVSkfVD3B0UmR9348tbS0=;
+	b=3THp4T+JItza2EBWzl6FZESgmOoe9rQiFKk8xiJhS769vswx9gphWGgOVYTzWS1doBxR
+	 3N/zszfX86YxO+V8GpwdTB/EPEvn6B9tN+SbjV9Xly1HhUwrFmqvSVXT724onmpTGmDyc
+	 Ns3tYJnz/D9q9jHRERRtWyPm+YEt7LSpaXYKlfH4GdCoZQEV995wc5spDq11cCBey5MOF
+	 LtTxGp2jjWlQsyEpmp5dXArgkdooxMXTCne/FTLXoS0aI4xGiWFdAi3I8BxshTm+qBRv0
+	 J7FrM3vhE2d/cFVob8leftU4xWdKbExxS4mqLZN4HkjGvs6TF2OG5rHCf8+xN3jkZng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oqFaVRK9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=makrotopia.org;
+	spf=pass smtp.mailfrom=makrotopia.org;
+	arc=none smtp.remote-ip=185.142.180.65
+Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CFC606A32F;
-	Wed,  2 Dec 2026 20:57:17 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oqFaVRK9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6021F00893;
-	Wed,  2 Dec 2026 20:57:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796245037;
-	bh=N4FZFl/Z8gO1jZfSM8ZIpoeNbVP7frpqjUGIoVwqMp0=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oqFaVRK9QnLNK3iuQqIftivqCz234EfgnKGq+zIyEuL8kylKSfwTRf8jgEpTBgexU
-	 SlQqJHmJ5dWeJbhlglExLzBsNc1mSQRvTZuiKYp6jdHTNJMhRP1Lz5NZZ6m1p2VJJt
-	 lA7m6RuTi2OcapFYRyXttqWamMwL5OARyf4oZwf8=
-Date: Wed, 2 Dec 2026 12:57:16 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>, Nicolai Stange
- <nicstange@gmail.com>, Mimi Zohar <zohar@us.ibm.com>, Dmitry Kasatkin
- <dmitry.kasatkin@intel.com>, Karthik Bhargavan <karthik@pereq.eu>,
- =?ISO-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, Dmitry Kasatkin
- <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-Id: <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
-In-Reply-To: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C914C606A335;
+	Wed,  2 Dec 2026 20:57:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C914C606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
+Received: from local
+	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
+	 (Exim 4.100.1)
+	(envelope-from <daniel@makrotopia.org>)
+	id 1xYpnH-000000004bb-2U76;
+	Wed, 02 Dec 2026 20:57:23 +0000
+Date: Wed, 2 Dec 2026 20:57:20 +0000
+From: Daniel Golle <daniel@makrotopia.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	John Crispin <john@phrozen.org>,
+	Songjun Wu <songjun.wu@linux.intel.com>,
+	Yi xin Zhu <yzhu@maxlinear.com>,
+	Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-clk@vger.kernel.org
+Subject: [PATCH 4/6] dt-bindings: x86: Document MaxLinear Lightning Mountain
+Message-ID: <199d8843c2d9fa3e3c59f0e6f299ea12ddd22e88.1796234065.git.daniel@makrotopia.org>
+References: <cover.1796234065.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,33 +67,75 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796234065.git.daniel@makrotopia.org>
 
-On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
+The MaxLinear (formerly Intel) Lightning Mountain SoCs are x86 based
+network processors without ACPI, their boot loader passes a device tree
+to the kernel.
 
-> Pereq is doing formal verification work.  These are some bugs we found.
-> 
-> * Dereferencing an error pointer on the error path
-> * Not implementing the RFC correctly
-> * Allowing garbage bytes after a signature
-> 
-> Fixing the last two bugs is just about correctness and they don't
-> actually affect real life.
-> 
->  lib/digsig.c | 11 +++++++++++
+Document the root node compatibles of the URX641 SoC and of the
+MxL25641-HDK-6 reference board built around it.
 
-Thanks.
+Signed-off-by: Daniel Golle <daniel@makrotopia.org>
+---
+ .../devicetree/bindings/x86/maxlinear.yaml    | 29 +++++++++++++++++++
+ MAINTAINERS                                   |  5 ++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/x86/maxlinear.yaml
 
-hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
-Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
-linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
-LIBRARY CODE status: Supported
-hp2:/usr/src/mm> 
-
-Someone please change this!!
-
-Also, Dmitry wrote this in 2011 and may no longer be @intel.com.  Let's
-add his gmail.com identity.
-
+diff --git a/Documentation/devicetree/bindings/x86/maxlinear.yaml b/Documentation/devicetree/bindings/x86/maxlinear.yaml
+new file mode 100644
+index 0000000000000..7031ac1cdbff2
+--- /dev/null
++++ b/Documentation/devicetree/bindings/x86/maxlinear.yaml
+@@ -0,0 +1,29 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/x86/maxlinear.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: MaxLinear Lightning Mountain SoC based Platforms
++
++maintainers:
++  - Daniel Golle <daniel@makrotopia.org>
++
++description:
++  Boards with a SoC of the x86 based MaxLinear (formerly Intel) Lightning
++  Mountain family shall have the following properties.
++
++properties:
++  $nodename:
++    const: '/'
++  compatible:
++    oneOf:
++      - items:
++          - enum:
++              - maxlinear,mxl25641-hdk-6
++          - const: maxlinear,urx641
++          - const: intel,lgm
++
++additionalProperties: true
++
++...
+diff --git a/MAINTAINERS b/MAINTAINERS
+index f2670f0547b2e..aaededbe26f0f 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -16726,6 +16726,11 @@ S:	Supported
+ F:	drivers/net/phy/mxl-86110.c
+ F:	drivers/net/phy/mxl-gpy.c
+ 
++MAXLINEAR LIGHTNING MOUNTAIN SOC SUPPORT
++M:	Daniel Golle <daniel@makrotopia.org>
++S:	Maintained
++F:	Documentation/devicetree/bindings/x86/maxlinear.yaml
++
+ MAXLINEAR MXL862XX SWITCH DRIVER
+ M:	Daniel Golle <daniel@makrotopia.org>
+ L:	netdev@vger.kernel.org
+-- 
+2.56.1
