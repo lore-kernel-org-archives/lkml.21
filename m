@@ -1,44 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796180926;
-	b=Jsr8aii5ZJ3cC9sfL9UvVwdCLTfYW3KHZ3Dg8nZeClhPMdxp0YFwCyvjM8IIV7Oy0mNZ
-	 h0cjCX+6scuhhOJyqmv8QUWNyHFXHuyNCk7NVGObTGXwcrsDID/JCZimIIrB4qpBoynl8
-	 kyFF7rcrFIVy9jukbPlHUWSh7Pr4SUpJ22oy6Dg7VLlk4XpvxGAWCkLHhnAopbCcSdmyl
-	 m938yROCgI+2XvBoJnE6lgSXMavM7EnYL5blcX8Krey/g4TNI9M+Glan1ZF6sqHRiF2rm
-	 jwRYOuV84Vk/PibpL3a8t3WhAob4Rmht6mUBtC4uQtG1UZl0VnU62j7nWQYuWU08Cow==
+	t=1796180928;
+	b=1GX+kUoivGlyEe9kqZAy3sLGSSu4GGMHld94CVn5wls6onvtgrntjtqXIcZVtmcnDIwE
+	 S+VaIRNmYH8Epm7Dj8NWCR/q/oyarPuNsGssOnsG3xfKdGtR6e6fR1KCNZuy1SzScOBhA
+	 z9uR8w65zte+re0lGSNaW3Ilr3rhmZ4s1tMZ7zw7EWuXyoro8RRdK4CnzANNRXodlBWWL
+	 x/L/sRAs6KJ1gs3YCty02//TotBWuZwpVPnf3NnQ/t9yLLHazxW1tAEqBmQb14N87qeNe
+	 b8qT0B+zvawRX/tZ8OHrdEMhQT+cyxX3aIWBn9c7Nhanhdk968kb1e6b20N05L9/5kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796180926;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796180928;
 	h=Received:Received:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=AsLAwJZlq3dPt4C68PpoCp2LRB4B6KfdjZGQ4Djm1+4=;
-	b=WNPInHZCS5f5H82WdPFaL4jvmygEWV+JO1i0QdJ7z/Di47qH3xazWiSvk28gzF/mb9Gr
-	 jOfDEIvDoUG/uDpNA26h5K/xwl3+2vSv1P2ZqYI6m7OHrBzuUyFWw3J6VknxkYnvgAH+Q
-	 qo4gdN7e4Uu9mX4ew/gfIXg/jjeIi2R2v3mwsAAGfeuO2s22rPwFxFWgH1o21csQJgqIb
-	 LtZIl/Y/8Eea5tzV6d3YB5jSAtdEgcra6wNG8EdBSR+epHlweyG0Vi7qQvTVwrF0GoyUR
-	 wCXN+zLL/Kc0xUgOXw5wFooiqvYUg1RjPn7JrDklJo/1ji3GTc5ZvA0T0wnIblHlBJw==
+	bh=dZleNSqlvHRCKZ+r+dS8SSpLROU0irZlJ2sCBD2lJ1c=;
+	b=f9C+tNESZIm2O9WPhBpgRxBuszhchjxXf2sYscYDqXgES4lFp5Ujtcznkh1Y8fLoaOGf
+	 lBVttuFljya1bYpP/LVUwfGX5XbtfY7us/zKHVOlVMkN18Za3dKVJOzYgRJy2gzm42HTn
+	 TOWaQudUc7TjrqAMd/QSlLkVSnRs9wEP66WcuXxQcoUGcTqXd1xdjamaBxmdplXV9/6CR
+	 0Eb6ePjb04HHRkhhR4aRTSw7giWE/iphF7UZhafuRVm//0cLZ9ERx8gDZIxybQxFf1gsA
+	 X8hdQYP4BbsUyGowgDM9DNEggCfa2kRaFy2twjTaKK4tRAVPlczs2tIikhpn+cM7Qlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D11A606A32C;
-	Wed,  2 Dec 2026 03:08:46 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E267A1F00899;
-	Wed,  2 Dec 2026 03:08:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 210C5606A69F;
+	Wed,  2 Dec 2026 03:08:48 +0000 (UTC)
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C24CB1F00931;
+	Wed,  2 Dec 2026 03:08:47 +0000 (UTC)
 Received: by venus (Postfix, from userid 1000)
-	id DA54C182061; Wed, 02 Dec 2026 04:08:43 +0100 (CET)
+	id 08BB4182064; Wed, 02 Dec 2026 04:08:44 +0100 (CET)
 From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
- Sebastian Reichel <sre@kernel.org>, Alexey Charkov <alchark@flipper.net>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261116-bq28z620-status-recheck-v1-1-e3ef211c7fd9@flipper.net>
-References: <20261116-bq28z620-status-recheck-v1-1-e3ef211c7fd9@flipper.net>
-Subject: Re: [PATCH] power: supply: bq27xxx: Recheck the status after an
- external power change
-Message-Id: <179618092388.51303.2448963439243848223.b4-ty@b4>
-Date: Wed, 02 Dec 2026 04:08:43 +0100
+To: Sebastian Reichel <sre@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, David Heidelberg <david@ixit.cz>, 
+ Dmitry Osipenko <digetx@gmail.com>, 
+ Patrick Fischer <admin@tsv-stahl-riesa.de>
+Cc: Svyatoslav Ryhel <clamor95@gmail.com>, 
+ Bruce Robertson <brucer42@gmail.com>, 
+ =?utf-8?q?Martin_J=C3=BCcker?= <martin.juecker@gmail.com>, 
+ Mithil Bavishi <bavishimithil@gmail.com>, linux-pm@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261121-upstream-smb347-apsd-v1-0-ca46b92bfd44@tsv-stahl-riesa.de>
+References: <20261121-upstream-smb347-apsd-v1-0-ca46b92bfd44@tsv-stahl-riesa.de>
+Subject: Re: (subset) [PATCH 0/3] power: supply: smb347: Set the USB input
+ current limit from APSD
+Message-Id: <179618092402.51303.9725734557417833298.b4-ty@b4>
+Date: Wed, 02 Dec 2026 04:08:44 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,22 +60,22 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Mon, 16 Nov 2026 14:41:51 +0400, Alexey Charkov wrote:
-> The status of the signed-current gauges follows the sign of the current
-> they measure, and that only flips once the gauge's next measurement picks
-> up the charger change. A BQ28Z620 behind a BQ25798 charger shows positive
-> current up to 0.8s after the charger reports charging, and negative current
-> about 1.1s after its input goes away. The single check 0.5s after the
-> change often sees the old sign, raises no uevent, and leaves the status to
-> the next poll, by default 360s later, so userspace that only watches the
-> battery (upower, for one) keeps showing the old status for minutes.
+On Sat, 21 Nov 2026 10:30:19 +0100, Patrick Fischer wrote:
+> The SMB347 driver programs the USB input current limit once at probe
+> from "summit,usb-current-limit-microamp". Boards either leave it at the
+> chip's NVM default, which is 900 mA on the Nexus 7 (2012), or set it to
+> 1800 mA (exynos4412-p4note, omap4-samsung-espresso10). The first makes
+> the original 2 A charger no faster than a PC port, the second loads PC
+> ports with 1.8 A.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] power: supply: bq27xxx: Recheck the status after an external power change
-      commit: 13322da1b24e4b8e1487829926e8bcb8014c66fc
+[1/3] dt-bindings: power: supply: summit,smb347: Clarify the USB current limit
+      commit: 8fab7bdb3ab2f67f9aeaa1c007c59835012051a1
+[2/3] power: supply: smb347: Make the APSD and AICL registers readable
+      commit: d0ba35a63e51360030abaf5c28366244bb1a4ed4
 
 Best regards,
 -- 
