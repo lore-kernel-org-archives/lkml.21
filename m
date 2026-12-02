@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174548;
-	b=WfNpYzfZ0ZTdopPRnMH2S9dYldWc0PiQc5ORE/iANAX6C6gAWx4yC+yaq659lZayRqmR
-	 0TpWlu/c72D5AqSzkHlJILe4ijNBKGuAzCC0kTDIFodz5r9HjZ6ueV1Ticx8o5gAHoAr+
-	 pMydhPYdegDGov6r6POixiJegX6HdHWqND8yZW3HdL6Y5hA3EXcPUTGZO5U8j1UMELdj/
-	 XHMsWKbZfhISepktb8jxdqXfVLISYxz4ZwY7jTBuSSQn4ZuvlC6FoDcqeTrSI8OTtZq+M
-	 aQj+gnRW8cffgjM8vsb8GxxWP7LNn0+qB4Zrx3UNn+kFlMJoWnltUpeBOqr4tLPPlAA==
+	t=1796174640;
+	b=0GWAD2gejVcKXmm7C7vAsCjwp3aIxfHy1oFyOElZoNnV8NWIGiFf9EQbL9pWS/FOjvqO
+	 crWSfWkfU7+mKZxZJ518cUsI/0P7g9l1wP490fQ95pQhkbugOKE7QL07rawVEA2AHd7H5
+	 vXt5hGGBFMMgL2pnR+wS7nxBSkz2QjONyWHurUNMvKNi9HSeAS4mrB1jRdjrJg+9sXKBF
+	 7xMjtXQDQ8Sch/W1y0b3eAWYzKEwyhRsZfWRIrtATT6dd3n1rgjmVktMDkGJKB/X89/Ov
+	 t15BXjz6jBm+eVpUhnOhcVyfEsGwkMHjXcRurHFA/kA7PMlatbyWMu25hDKE67PsVRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174548;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=iOfyjN58TivdwHrOUG3tP/HVQMqkTSdOfUBI7QotXgk=;
-	b=ZFLoV/EIIVrhAcXGRRTHtTHKZjQBYdR9eUmI/zNRkoBhCPqY3a0pcvmO5/TAZ4C/t5V6
-	 6n8Dpr2Ji0IGPm7jtpN9DGGjppSbnFcLm8ws8ErEQpqGlR+oKjsqlzBENcI4b8A3cwN17
-	 oVTsQGDzar9PcCjQnrwc6a0Hwnbi5vjACfkzChHd0WBWTZVb4UE66CPjCH15gZKnG40lW
-	 wD1hau4gDxbUPmM+WPhgj9tOGfsRumjtlSK04S6DrDcuCygayZT6SjPU3s0dUidMRxE3R
-	 VLUeLIQmCvgxv//cFbBRSM78OQunihOwhsrI1q6BEyyCInvv2pZTI1uez/gsI+iXi0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174640;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=5UiQGF4mh+98ZWEQ3q9Y4tthfvazgmSueK2uGmXhHo4=;
+	b=oUvLeL7t+QFdN62aW8IxCMN4GfcpF+bFp2P1k19h4DU4sqF5hyYTkq3cLo0MJbSeo3rm
+	 7eSqkPcTwr0ebcd+MCE+SBuj39WH5gpObJM3f58RchzsCONMBtDHMN2w7oWw+dg5rKM4r
+	 ChafeBMECqrKwvUQASCaQGAxPavRPrk0S9T4Hm9pc7nyhCxMDrsVFviXpyxXzb+IDX2Hm
+	 4g0tGHYQmVR/tIBg3euZKVsctVy5/cdK94B14WY6XDxdWzVRhCtWR+J9FWj0MkuL5zcze
+	 ieXYUwJWChKRfXqeYTTXkGhwKDcCcqDAT3DkMOLMJalYaPtO96AhAnPsp5Ky2UTvaUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q31xQS3R;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o8B8QcLB;
+	arc=none smtp.remote-ip=95.215.58.246
+Received: from mta1.migadu.com (out-246.mta1.migadu.com [95.215.58.246])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB787606A322;
-	Wed,  2 Dec 2026 01:22:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB787606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D584606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:23:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D584606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Q31xQS3R
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=iO
-	fyjN58TivdwHrOUG3tP/HVQMqkTSdOfUBI7QotXgk=; b=Q31xQS3RbiGu69oidh
-	B3Tw2DQa45sdY3W+YtwHMCHzG7x0P2GPmHycrYQTQwfne6skSSQ5G9A++a+jGBty
-	iRV65lKfmONpxyJonTTtU1uGXH+nDZCZHrSRE/IpHS4KttSXp/QJWQlugpYme+Ct
-	8mX8lbpgGpWMwD8sd3WidVNhY=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp4 (Coremail) with SMTP id PygvCgD376Owcg9rCSiYJQ--.18561S3;
-	Wed, 02 Dec 2026 09:21:54 +0800 (CST)
-From: zhangshida2026@163.com
-To: Carlos Maiolino <cem@kernel.org>
-Cc: "Darrick J . Wong" <djwong@kernel.org>,
-	Christoph Hellwig <hch@infradead.org>,
-	linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	zhangshida2026@163.com,
-	Shida Zhang <zhangshida@kylinos.cn>
-Subject: [PATCH v4 1/2] xfs: factor out a xfs_getfsmap_del_cursors helper
-Date: Wed,  2 Dec 2026 09:21:51 +0800
-Message-Id: <20261202012152.3846288-2-zhangshida2026@163.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261202012152.3846288-1-zhangshida2026@163.com>
-References: <20261202012152.3846288-1-zhangshida2026@163.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=o8B8QcLB
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=EK74zyyFlHLuj9qEInX1LctlYjbamp0SQyQAbfLviJU=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796174637; v=1; x=1796779437;
+ b=o8B8QcLBdLvU+EQPU1wIjGak9PTSGlywXiLweBlJCudKde5alsOcjtEjTZ/SQ3eMEITjcLBa
+ 6B8hnJwXFVZZWpg00uJM6jv1OU68TwzSqz32w8b0uGpw7YzoOAkUyy+ciZEB6IU98wXKMz8gAER
+ p0Rp+YvEAcCfGsvHpbjCBYr8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id 1157fc1b6bf081bf;
+	Wed, 02 Dec 2026 01:23:57 +0000
+X-Mizu-Trace-ID: 1157fc1b6bf081bf
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 09:23:48 +0800
+From: Baoquan He <baoquan.he@linux.dev>
+To: Kairui Song <ryncsn@gmail.com>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, linux-mm@kvack.org,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Muchun Song <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Chris Li <chrisl@kernel.org>, Nico Pache <nico.pache@linux.dev>,
+	Usama Arif <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>,
+	Roman Gushchin <roman.gushchin@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Barry Song <baohua@kernel.org>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Youngjun Park <youngjun.park@lge.com>, Zi Yan <ziy@nvidia.com>,
+	Gregory Price <gourry@gourry.net>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+	Lance Yang <lance.yang@linux.dev>, Hugh Dickins <hughd@google.com>,
+	SJ Park <sj@kernel.org>, David Rientjes <rientjes@google.com>,
+	Yu Zhao <yuzhao@google.com>, Vernon Yang <vernon2gm@gmail.com>,
+	Zicheng Wang <wangzicheng@honor.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	Xiang Liu <liuxiang.277@bytedance.com>,
+	Ehab Ababneh <ehab.ababneh@intel.com>,
+	Zhao Zhenzhuo <zhaozhengzhuo@uniontech.com>,
+	Lian Wang <lianux.mm@gmail.com>,
+	Joanne Koong <joannelkoong@gmail.com>,
+	Kunwu Chan <kunwu.chan@gmail.com>, Hui Zhu <hui.zhu@linux.dev>,
+	Maxim Muzafarov <maxmuzaf@gmail.com>, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, damon@lists.linux.dev,
+	linux-doc@vger.kernel.org, Tianyi Chen <hi@tychen.cc>,
+	Ridong Chen <ridong.chen@linux.dev>
+Subject: Re: [PATCH v6 14/18] mm/madvise: adapt for LRU refs based operations
+ for MGLRU
+Message-ID: <aw9zJAlZAl3XM2h1@fedora>
+References: <20261124-mglru-fg-v6-0-8ffea39934a6@tencent.com>
+ <20261124-mglru-fg-v6-14-8ffea39934a6@tencent.com>
+ <fe08f69a-0e62-4e4c-b87f-d4f3f9fb2a0b@kernel.org>
+ <CAMgjq7AX66wi8YPqrkqaPQ30YwBoULT6RUEBVY5B+vRLHafSEA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,90 +103,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgD376Owcg9rCSiYJQ--.18561S3
-X-Coremail-Antispam: 1Uf129KBjvJXoW7uFykWFW7Gr47tFykXw1rtFb_yoW8tF1fpr
-	ZrJa4fKw4kKa1kWF18J34jqF4Svw4Fyw48Kr9xCa429w45Jr13J3sYqFyFkayqkr4rZrW5
-	Xr98AF18Gw1SkaUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zEjXd7UUUUU=
-X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC6BJnc2sPcrKQPAAA3m
+In-Reply-To: <CAMgjq7AX66wi8YPqrkqaPQ30YwBoULT6RUEBVY5B+vRLHafSEA@mail.gmail.com>
 
-From: Shida Zhang <zhangshida@kylinos.cn>
+On 12/02/26 at 02:28am, Kairui Song wrote:
+> On Wed, Nov 25, 2026 at 6:10 PM David Hildenbrand (Arm)
+> <david@kernel.org> wrote:
+> >
+> > On 11/23/26 19:53, Kairui Song via B4 Relay wrote:
+> > > From: Kairui Song <kasong@tencent.com>
+> > >
+> > > For the active/inactive LRU, madvise clears PG_referenced so that one more
+> > > access is not enough to reactivate a folio, and keeps PG_workingset on a
+> > > folio demoted out of the active list so its refault is still accounted as
+> > > a workingset refault (PSI).
+> > >
+> > > MGLRU keeps that history in the folio's refs count instead, which now
+> > > lives in PG_referenced, PG_workingset and LRU_REFS_MASK, so writing to
+> > > those bits directly corrupts the count. The two hints want different
+> > > things:
+> > >
+> > > - MADV_COLD resets the count in folio_deactivate(), which also requests
+> > >   deactivation.
+> > > - MADV_PAGEOUT clears non-workingset refs and caps the rest at
+> > >   LRU_REFS_WORKINGSET after isolation, before handing the folio to
+> > >   reclaim_pages(). The hint marks the folio as cold, so the
+> > >   eviction shadow records the capped count and does not inflate the
+> > >   eviction/refault counters of the hot tiers that drive aging, while
+> > >   folios at or above the workingset threshold keep their PSI
+> > >   classification.
+> > >
+> > > PG_young is cleared for both LRUs as before, so the referenced walk does
+> > > not count stale history as a recent access.
+> > >
+> > > Reviewed-by: Kunwu Chan <kunwu.chan@gmail.com>
+> > > Tested-by: Andrew Morton <akpm@linux-foundation.org>
+> > > Signed-off-by: Kairui Song <kasong@tencent.com>
+> > > ---
+> > >  mm/madvise.c | 54 ++++++++++++++++++++++++++++++++++++++++--------------
+> > >  1 file changed, 40 insertions(+), 14 deletions(-)
+> > >
+> > > diff --git a/mm/madvise.c b/mm/madvise.c
+> > > index a36cfe98dd81..7e562e78d52a 100644
+> > > --- a/mm/madvise.c
+> > > +++ b/mm/madvise.c
+> > > @@ -360,6 +360,42 @@ static inline int madvise_folio_pte_batch(unsigned long addr, unsigned long end,
+> > >                                    FPB_MERGE_YOUNG_DIRTY);
+> > >  }
+> > >
+> > > +static void madvise_cold_prep_folio(struct folio *folio)
+> > > +{
+> > > +     /*
+> > > +      * VM couldn't reclaim the folio unless we clear PG_young.
+> > > +      * As a side effect, idle-page tracking loses recent referenced history.
+> > > +      */
+> > > +     folio_test_clear_young(folio);
+> > > +
+> > > +     /*
+> > > +      * For the active/inactive LRU, a folio demoted out of the active
+> > > +      * list should have PG_workingset so its refault is still accounted
+> > > +      * as a workingset refault, and the referenced bit always needs to
+> > > +      * be cleared even for inactive folios. For MGLRU, MADV_COLD clears
+> > > +      * refs in folio_deactivate(); MADV_PAGEOUT handles refs after isolation.
+> > > +      */
+> > > +     if (!lru_gen_enabled()) {
+> > > +             folio_clear_lru_refs(folio);
+> > > +             if (folio_test_active(folio))
+> > > +                     folio_set_workingset(folio);
+> > > +     }
+> > > +}
+> >
+> > These are all not things that madvise.c should have to worry about. Can we have
+> > some call into folio/reclaim code that will take care of this?
+> 
+> I tried many times on this and found it's increadibly hard to do so
+> without changing the behavior of CLRU globally, as the whole if
+> (folio_test_active(folio)) then folio_set_workingset(folio) here is
+> actually a "workaround" for CLRU, and we have two LRU...
+> 
+> I managed to reduce the code left in madvise here a little bit,
+> though. I think we can clean this part further, later. It will be part
+> of the work to better seperate CLRU with MGLRU, or making MGLRU the
+> default one.
 
-The data and rt device getfsmap walkers open-code the same rmap btree
-cursor deletion at group boundaries and at the end of the walk.  Fold
-it into a helper in preparation for caching a refcount cursor across
-the walk.
+I agree with both, seperate CLRU with MGLRU, and making MGLRU the
+default one. The latter is being done on mobile phone by default afak, and
+the latter is also also enabled on some distrols and servers.
 
-No functional change.
-
-Suggested-by: Christoph Hellwig <hch@infradead.org>
-Signed-off-by: Shida Zhang <zhangshida@kylinos.cn>
----
- fs/xfs/xfs_fsmap.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
-
-diff --git a/fs/xfs/xfs_fsmap.c b/fs/xfs/xfs_fsmap.c
-index 041bb2105ec..6cef6f95026 100644
---- a/fs/xfs/xfs_fsmap.c
-+++ b/fs/xfs/xfs_fsmap.c
-@@ -202,6 +202,17 @@ xfs_getfsmap_dev_compare(
- 	return d1->dev - d2->dev;
- }
- 
-+/* Delete the btree cursors used by a getfsmap group walk. */
-+static void
-+xfs_getfsmap_del_cursors(
-+	struct xfs_btree_cur		*bt_cur,
-+	int				error)
-+{
-+	if (bt_cur)
-+		xfs_btree_del_cursor(bt_cur, error < 0 ?
-+				XFS_BTREE_ERROR : XFS_BTREE_NOERROR);
-+}
-+
- /* Decide if this mapping is shared. */
- STATIC int
- xfs_getfsmap_is_shared(
-@@ -545,7 +556,7 @@ __xfs_getfsmap_datadev(
- 		}
- 
- 		if (bt_cur) {
--			xfs_btree_del_cursor(bt_cur, XFS_BTREE_NOERROR);
-+			xfs_getfsmap_del_cursors(bt_cur, 0);
- 			bt_cur = NULL;
- 			xfs_trans_brelse(tp, info->agf_bp);
- 			info->agf_bp = NULL;
-@@ -585,9 +596,7 @@ __xfs_getfsmap_datadev(
- 		info->group = NULL;
- 	}
- 
--	if (bt_cur)
--		xfs_btree_del_cursor(bt_cur, error < 0 ? XFS_BTREE_ERROR :
--							 XFS_BTREE_NOERROR);
-+	xfs_getfsmap_del_cursors(bt_cur, error);
- 	if (info->agf_bp) {
- 		xfs_trans_brelse(tp, info->agf_bp);
- 		info->agf_bp = NULL;
-@@ -989,7 +998,7 @@ xfs_getfsmap_rtdev_rmapbt(
- 			xfs_rtgroup_unlock(to_rtg(bt_cur->bc_group),
- 					XFS_RTGLOCK_RMAP |
- 					XFS_RTGLOCK_REFCOUNT);
--			xfs_btree_del_cursor(bt_cur, XFS_BTREE_NOERROR);
-+			xfs_getfsmap_del_cursors(bt_cur, 0);
- 			bt_cur = NULL;
- 		}
- 
-@@ -1027,8 +1036,7 @@ xfs_getfsmap_rtdev_rmapbt(
- 	if (bt_cur) {
- 		xfs_rtgroup_unlock(to_rtg(bt_cur->bc_group),
- 				XFS_RTGLOCK_RMAP | XFS_RTGLOCK_REFCOUNT);
--		xfs_btree_del_cursor(bt_cur, error < 0 ? XFS_BTREE_ERROR :
--							 XFS_BTREE_NOERROR);
-+		xfs_getfsmap_del_cursors(bt_cur, error);
- 	}
- 
- 	/* loop termination case */
--- 
-2.34.1
 
