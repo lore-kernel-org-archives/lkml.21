@@ -1,67 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.22.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224561;
-	b=UyGY7He42f5iehQL1iuBEec6Y1H1GdIA63tZd3ER4kxQfboJ/AsFgwRX8g/Pe+EOdHrj
-	 88imPaO+bBmBwC2d2RVQghwtuV4VdwTd2q4cT4cfousCV8dQYM2qkcSRgtm/lO5tPM/Bp
-	 6tASHC8conCf54WvZnZNse90qBZ4OZSL5gXJbsYTa1FababJag5YKZYuX+cxW35+yvwqZ
-	 9wa7MlpO59lC19AmkHCAojQ3mebOvAS4Mlq3nLQpYq8xz55M2kHwbjCjntlY1Nq6zZqB4
-	 SnroFE8TNzDeA+RRjzoJy2I+LAN7VnwaP8MCAtE1TAOy6nyzlYjg30L2f48goiJNrLg==
+	t=1796224565;
+	b=ucv4uhWckcOIVbkJ2umepCT45HdF3iSKdFpuKpj8UYzalDOeyia92uLVSg49TXihUrcx
+	 Zh99M6gdBXvUu1EoesOQH69WiFRCx6/XRnb0akXRFyMXn8ea1qDEDMu+LowTsOQdJZ/v+
+	 eBGR6QA5OH/Xm06odWWf3xN2LfcW9xQknkcOUEPs8ECQ6ujn+8iuONn0GJd86CSySG+/e
+	 9leek4VVDnnrXJnKLLhXUlhAUM+vMl419H2RLN81EveGIoYfe0RKYN6kVuNz5iMfAJaC1
+	 X8IuEIJcO9NVwE13pV2PKcCn6kblnO+OQ3Ao8fydMJKflZejHqBA8BnGC+TA+fjoMDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224561;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=XTe7Cgek3fggPLcds1Pacpk2RtMehaZFIr5u15OlTxM=;
-	b=ltkEUDmHc4BG4g2p7Y13OoR5uR5YmsnbCZdJioWd2mQimRr6sF9GbptJhUlFCbC/0th8
-	 s3tQEp8Nqs4j0UepzZEK4gNFI5S0cK+niIplRZKYpawDIZLV8knlNbhaJtce6Pu4ie3ql
-	 nr3MZTFiDDI4WLUzRiWmMJ7rKIaxOh3nmY9H6ftoalveXxUDfovDNJLvNhZb0Z3f1pUo2
-	 4I/yiGPjXQ2H6VGeDCnO7GkfQZ+vVL0or4vFmsROG8da6AhsLITdNnYVfsEGgrl7LoKno
-	 lLk55Jjx9/r9WGArdjlw3+W0pH1cYHbUyCnCIo18uf9921RzpnzRhBKEFaJUuVdGXeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224565;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
+	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=VbRegQrXhppjhMrZSNYKi6KNc2uES7pK/2dbfGqCHZU=;
+	b=jjIQx9c+xKM1wZ+zlMzNLAta91zBNpfCVEqpc4Au4sTeITIjUr8J7cEwPOemM0qbqUlX
+	 XNqyZB/21ufZjqXo+GQWOjC4nHz34eDGtoPzHqMwfnZ4PmfHr/JPUiZPvdvvyj5y9fzcJ
+	 3/QwelfomOthgukgusPWRfcrGW0Fjrr/LclR6MQaFSEUc6MlcZ23CRNJuQYB/uz/Yfsxh
+	 UG9Im2H5BEYk2Hjv13h/B8uSAXeGpOFOBBuzo78OToJfJF9el3OvW+RTFPtJFYJquAdaM
+	 d18GgMlQ8vTL095qTyz1i91EKYiWH3zQffYlQsc8X3MH8XZxS0xrRkMZ/tPaayHfVhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smail.nju.edu.cn;
-	spf=pass smtp.mailfrom=smail.nju.edu.cn;
-	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=2+K60dAf;
-	arc=none smtp.remote-ip=54.207.22.56
-Received: from smtpbgbr2.qq.com (smtpbgbr2.qq.com [54.207.22.56])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=meta.com;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B92606A331;
-	Wed,  2 Dec 2026 15:15:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67B92606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=2+K60dAf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1796224439;
-	bh=XTe7Cgek3fggPLcds1Pacpk2RtMehaZFIr5u15OlTxM=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=2+K60dAfI58LJ0/xIB5NK5bsz1IVV9dRt7vxOKmsLNNc60ESv2fk6LjPiIQtsIYbd
-	 fudu9Ee6/QCswjD9FAW/SBLHpfpVkzi7Xxyboup+YNKc6RHSrRXvkMqMbANMmBrTeK
-	 juPB8kdRn4UHrK8XkeIP73SVsIZM4EA9x9qi04NU=
-X-QQ-mid: esmtpgz15t1796224427t882b3e96
-X-QQ-Originating-IP: TIUXfQkSTLj1TUbwRJUwomcGQeEr5g67EBlubKQyD10=
-Received: from hepeiyang-vm.wu.lxd ( [36.152.24.145])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 23:13:44 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 12120325741172858499
-EX-QQ-RecipientCnt: 7
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: axboe@kernel.dk
-Cc: ming.lei@redhat.com,
-	fengnanchang@gmail.com,
-	linux-block@vger.kernel.org,
-	stable@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Peiyang He <peiyang_he@smail.nju.edu.cn>
-Subject: [PATCH] blk-mq: fix null-ptr-deref in blk_mq_run_hw_queues
-Date: Wed,  2 Dec 2026 23:13:40 +0800
-Message-ID: <F5E00FBB97BC76D9+20261202151340.2228227-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF40D606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:16:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF40D606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERNEs2517283
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 07:16:04 -0800
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja1vkypc6-19
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:16:03 -0800 (PST)
+Received: from twshared36151.31.frc3.facebook.com (2620:10d:c0a8:1b::30) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.56; Wed, 2 Dec 2026 15:15:53 +0000
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 71D202FE84E89;
+	Wed,  2 Dec 2026 07:15:36 -0800 (PST)
+From: Keith Busch <kbusch@kernel.org>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Chaitanya Kulkarni <kch@nvidia.com>,
+        Lin Tzu Yang <rongh7426@gmail.com>
+CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261201110448.893469-1-rongh7426@gmail.com>
+References: <20261201110448.893469-1-rongh7426@gmail.com>
+Subject: Re: [PATCH] nvmet: use scnprintf() in the passthru device_path
+ show
+Message-ID: <179622453646.3405999.15440461734450498295.b4-ty@kernel.org>
+Date: Wed, 2 Dec 2026 07:15:36 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,124 +67,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: OXhWvHhbOVwt58pyLkyE84ik4Xesum/nlQmS7KZ3CSB77tMY2NDTaexE
-	oEzs9a/7rQ3aPPeOhA4aXN1vVJPdPPgNaEjKdGrpLEiyQeXHuaXdER1T6mPeubzbtdP4qvM
-	izzK0RCFkYJNWgYCk8Ftjw02wWr368cKRKB0sI51KfkgSETt0pjqKKzg86HJDn+9dPYUHBw
-	mka/aXBht38/wzHPHGOd7PirBVluDxYQM7MSNM8ZrqO707rtvymkxkfAapIijZDWj3HGACU
-	TSTDhnt84j+LvRuJRH+K4yU/nUfhaYnY9NtQl1T1m17mzSr5RnoKwxzUR79Jm9TS0CG1QB6
-	foOzVqXd4d+GhII4rQL9jgOfeTIngWCaQ2nX/+rR0pGuMa45lwhVRu424XTcc6+PLaDj428
-	nFIPVnoK63cKhDk6b9+FoJ4BO9uquvBhnQUOg20X1EFgn/c+BrFmq/lL4bYRh9nrfXG3EiS
-	XjalodFH37WIe6EYmXSt00iNUF3Nh/zNOa9IUHK22OJ75NOx5Tm6FiZ6rgHiivgIvsi0yP7
-	tIe3k0exbQLAuxdqk36gGa/VraNRLfiu8MpXcm3KvLuC4MOKIOhGnVdikgAcZ5fzcRkIDeg
-	ZYRZLPq2k4ygVP82vhpZfDGRtdj2D2mb/dAh7vg+WgEYA0HhRbfb09l7ZkADzi0kElZmY0s
-	8mUac900SzeYGZuLtbg0SKwy2A7cY4UMYe7JYTzhD7G2U9rintwBT1Nd7orNEfY73TGgRZj
-	LEQUU+ELP2fHppEuuZligsuHBbNaKIP+J3fb+kHU+pxDh3FigYEB57nuly4Vr0jGb0QysXo
-	hKEu4mKl7QlU4lDaCc/xxibxij0uh7RwGKcmPCMfY+wEaoGkWPOFj0WaHPvLj34ahsKhieW
-	3CnI7i5460+TFZ5QnLYqoN7ZwPn/YBOI1TCMcwBDJJexfqqyUG1TmYW26dM+xzx3yrULZWm
-	+sSkPrSWrWfU1oXuvUENHBZgAHyBqUVbi4ZTflmyFALIi/gSSsENxO7lNCGovd1Wxr/n8zI
-	eJs5702Zp6ytRrIN+ZI+kBujnybgFljIGPoBVfc65Eo4DZmaag
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-FB-Internal: Safe
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfXwRlfiGpEI8MN
+ DYlyt8ZLzA8GSLHIV4YEaWHa2gWa9BejZIDJdIH2klhumZJSvIitkBj8d5DZfS60b2qkPZqnhhl
+ U0PHbWnaAGTEhQiXGsW2XWMs1V9AHNA=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX8NJH79rUR1H6
+ 8rKIq5c/SBf//NriH20uFIBXpU9iGyOSr3CJTIm5kh+ODzzWzoJLS1dMe+Xvrsk+C6+HVAHBhK+
+ Jct81xQcgEC+RwDa9nCy4Ue5Vd4IikyL3WHZflMygPEEn0BNwn29CojZMdm2XbQNVdMkmtjj8C8
+ 4XLxZ3jpqY1ySWAcro7buQyvw3ZMh1bNCAvhuDXxtXfNgwIqtkAOzKkFuaJ/YvOxAoFttAVk1xN
+ OhfOLJKaI8//o1BTESUleJmsa5pRqdZYcAtR5rMHv3k1cty021+KGFovALmN7UbsfuqjAkYHU9T
+ s8wTUI7V0UKiw8+SwRwXLK6u3kQKDf+lb9W3v5iVdrJhg8dem1U+Jaa0jyDWoPs5rxACx3oO2R+
+ fgeRRiA7gfEv2BjY1KvMcb7qY4mMzPUliFRRf2NWTuylUxDeO4wd8F0opkXPBW1jzeoydCyVyLL
+ oWh06u42Iep6emHz2Eg==
+X-Proofpoint-GUID: oBerKGPUnYw-Cj8WLcUgL1GfeTtu1pl2
+X-Authority-Analysis: v=2.4 cv=N8O8hG9B c=1 sm=1 tr=0 ts=6b103634 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22
+ a=VwQbUJbxAAAA:8 a=lSuaH4r9i0iyJ3yqY1wA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: oBerKGPUnYw-Cj8WLcUgL1GfeTtu1pl2
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
 
-blk_mq_run_hw_queues() iterates over q->queue_hw_ctx via
-queue_for_each_hw_ctx() without synchronizing against concurrent
-__blk_mq_update_nr_hw_queues(). While the queue is frozen,
-__blk_mq_realloc_hw_ctxs() can set entries in q->queue_hw_ctx to NULL
-when shrinking nr_hw_queues or when hctx reallocation fails. A
-concurrent caller such as blk_mq_unquiesce_queue() can then get a NULL
-hctx from queue_hctx() and dereference hctx->state in
-blk_mq_hctx_stopped(), causing a NULL pointer dereference.
+On Tue, 1 Dec 2026 19:04:48 +0800, Lin Tzu Yang wrote:
+> nvmet_passthru_device_path_show() returns the value of snprintf(),
+> which is the length the output would have had. device_path keeps up
+> to 4095 bytes, and for such a path the string plus newline does not
+> fit: snprintf() stores 4095 characters and the NUL, and returns 4096.
+> configfs then hands all 4096 bytes to userspace, so the read ends
+> with a NUL byte instead of the last character of the path.
+> 
+> [...]
 
-Acquire q->q_usage_counter via percpu_ref_tryget() in
-blk_mq_run_hw_queues() and release it with blk_queue_exit(), similar
-to blk_mq_queue_tag_busy_iter(). This serializes the hctx iteration
-with queue freezing and hctx reallocation. If the queue has been fully
-frozen and q_usage_counter has reached zero, blk_mq_run_hw_queues()
-returns early without accessing q->queue_hw_ctx.
+Thanks, applied to nvme-7.4.
 
-Fixes: d0c98769ee7d ("blk-mq: use array manage hctx map instead of xarray")
-Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
----
-Found by our research tool based on Syzkaller when fuzzing the nbd driver;
-we manually write the PoC, confirm this bug exists in the latest Linux
-and the fix is valid:
+[1/1] nvmet: use scnprintf() in the passthru device_path show
+      commit: 24ceb59772a29ae70b5f0f23c4835f00310d1b41
+--
+Keith Busch <kbusch@kernel.org>
 
-BUG: KASAN: null-ptr-deref in instrument_atomic_read include/linux/instrumented.h:82 [inline]
-BUG: KASAN: null-ptr-deref in _test_bit include/asm-generic/bitops/instrumented-non-atomic.h:141 [inline]
-BUG: KASAN: null-ptr-deref in blk_mq_hctx_stopped block/blk-mq.h:242 [inline]
-BUG: KASAN: null-ptr-deref in blk_mq_run_hw_queues+0x1bd/0x390 block/blk-mq.c:2426
-Read of size 8 at addr 0000000000000050 by task syz.0.132/9244
-
-CPU: 1 UID: 0 PID: 9244 Comm: syz.0.132 Not tainted 7.1.0 #14 PREEMPT(full) 
-Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-Call Trace:
- <TASK>
- dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
- kasan_report+0x117/0x150 mm/kasan/report.c:595
- check_region_inline mm/kasan/generic.c:-1 [inline]
- kasan_check_range+0x3c7/0x3f0 mm/kasan/generic.c:200
- instrument_atomic_read include/linux/instrumented.h:82 [inline]
- _test_bit include/asm-generic/bitops/instrumented-non-atomic.h:141 [inline]
- blk_mq_hctx_stopped block/blk-mq.h:242 [inline]
- blk_mq_run_hw_queues+0x1bd/0x390 block/blk-mq.c:2426
- nbd_clear_que drivers/block/nbd.c:1054 [inline]
- nbd_clear_sock+0xb6/0x170 drivers/block/nbd.c:1428
- nbd_clear_sock_ioctl drivers/block/nbd.c:1575 [inline]
- __nbd_ioctl drivers/block/nbd.c:1603 [inline]
- nbd_ioctl+0x341/0xe60 drivers/block/nbd.c:1663
- blkdev_ioctl+0x5e8/0x750 block/ioctl.c:797
- vfs_ioctl fs/ioctl.c:51 [inline]
- __do_sys_ioctl fs/ioctl.c:597 [inline]
- __se_sys_ioctl+0x101/0x170 fs/ioctl.c:583
- do_syscall_x64 arch/x86/entry/syscall_64.c:63 [inline]
- do_syscall_64+0x15f/0x560 arch/x86/entry/syscall_64.c:94
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f5c289a6dcd
-Code: 04 25 28 00 00 00 48 89 45 c8 31 c0 48 8d 45 10 c7 45 b0 10 00 00 00 48 89 45 b8 48 8d 45 d0 48 89 45 c0 b8 10 00 00 00 0f 05 <89> c2 3d 00 f0 ff ff 77 1a 48 8b 45 c8 64 48 2b 04 25 28 00 00 00
-RSP: 002b:00007f5c273f70a0 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007f5c2979ffe0 RCX: 00007f5c289a6dcd
-RDX: 0000000000000000 RSI: 000000000000ab04 RDI: 0000000000000008
-RBP: 00007f5c273f70f0 R08: 0000000000000000 R09: 00007f5c273f76c0
-R10: 0000000000000000 R11: 0000000000000246 R12: 00007f5c273f76c0
-R13: ffffffffffffffb0 R14: 000000000000000e R15: 00007f5c2979fdd0
- </TASK>
-==================================================================
-
- block/blk-mq.c | 9 +++++++++
- 1 file changed, 9 insertions(+)
-
-diff --git a/block/blk-mq.c b/block/blk-mq.c
-index 54ccfc43c27c..bf129a6a77b5 100644
---- a/block/blk-mq.c
-+++ b/block/blk-mq.c
-@@ -2412,6 +2412,14 @@ void blk_mq_run_hw_queues(struct request_queue *q, bool async)
- 	struct blk_mq_hw_ctx *hctx, *sq_hctx;
- 	unsigned long i;
- 
-+	/*
-+	 * __blk_mq_update_nr_hw_queues() updates nr_hw_queues and queue_hw_ctx
-+	 * while the queue is frozen. So we can use q_usage_counter to avoid
-+	 * racing with it.
-+	 */
-+	if (!percpu_ref_tryget(&q->q_usage_counter))
-+		return;
-+
- 	sq_hctx = NULL;
- 	if (blk_queue_sq_sched(q))
- 		sq_hctx = blk_mq_get_sq_hctx(q);
-@@ -2427,6 +2435,7 @@ void blk_mq_run_hw_queues(struct request_queue *q, bool async)
- 		    !list_empty_careful(&hctx->dispatch))
- 			blk_mq_run_hw_queue(hctx, async);
- 	}
-+	blk_queue_exit(q);
- }
- EXPORT_SYMBOL(blk_mq_run_hw_queues);
- 
-
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
--- 
-2.43.0
