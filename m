@@ -1,112 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216005;
-	b=OmWR/Bju7U0bsMuu/ItsOwTn/Wu2Ul+xJu0Fqw2K+2TtC+Ba7EN1dtTWTJR/PbitEPEd
-	 g3/TNv5kKS5pj/vGHc3D+PR/bTgW7RMre/huMpmUrP4WLRsF2zxdduGDN/3P1p+bv92Dq
-	 nTz24yE3CA9QG/UR09jslnBbc6M1B7q7XPUV6cfRzjP11yLIUWQVP2gbyzYxZk0nEOEZT
-	 ZNDfj1uEOl0MK7VhynNFX5ui96Uy3CVmcSwyzS5HOUurWHkSXWuoquUaNCRmv75UfegDB
-	 1TTFxpG+JgWNNh0sM7R+MqBhxdoiaCE8O08dtntsjZHKXY/fCuftcZvJe+T/6n+o3zQ==
+	t=1796216042;
+	b=gKx/eLSfQgTaAwmOgI9CZPp5MwGF0xjF//+drY8YLSFhY25anud3UD7A90Z1h36mlyc3
+	 2KhTaTPowoVdpJ2oVGXQ2iRmzjyroJfT+KyZjbAfmufLKsZRFjAbFsqaTzOmY7XmXk78j
+	 9LItZiQa3dfIZmZdhmash/w2jvLrRo6lZ/7wahGBf+5vg9pTl0B30uAnju27o0l8BZkOm
+	 4kBNpq6lzwOG2gQ9vAanF9uK2Kz7LkpkJxVopHlXj7qbFvnmEkTn/A54gYMtS+kdBqq1L
+	 gQcQmSgLyTy4EG/lTO5M5TJFjsHXM5KcGI+qhET6fVYM7ZQ+O7mmxUGeGsJPQ/nCNBg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216005;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=XutZ+ZQkVF7aLy77biO/T8bUzZ/bLHdU3vRFiDZYMPU=;
-	b=rQTj6x8PsNCevatbTZuiU26zfrbK3ZxUMZ9hqITXyizk0bx+82SbTMsWGx7wUkGzPwnI
-	 5tbYRdtfz+Kv9S0B3ZexC3vO2OIBB3YTlP/bCpO+6eQG1wfR406/GHPhFQ7jVhYpy7a5F
-	 yv94Lr/W3yrodAQXl2M/PduhOM6ClOFR3XMyV65Uqh+9pQI/vadk2F/b8ImxtssU4ZIxe
-	 QJVOQBkcUPkA9V/4s89jKNA3lDN6BTv3yTNo3LU5QxVbT3RaNZRlppjwZaIBSqnAQYw5L
-	 yyD77n+Yi+iikcE+1rn4+oFbCyj3ni0zEYkO4+tDsjxXy6b9T2aNYTjCdAI50DpAlTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216042;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=TK4nxcCkamBaUvlZPJ788nlY6wPObJdqTLzzXPjiBpk=;
+	b=JmwNYBZd8ZsfXUYBEjWaQgV1cV2z2SEH73lA3X1tm4sklRN3EN1iz/FOBTLxuZ02NRQE
+	 K5pA+jkqqV4+gNLILIlfgayDZyPHUqD3ubBUWyv1JK6rrzOpsmcSITumoSl5Zi+g2m136
+	 5EStU/07Ll/tRd9jmSaBuQ5hxaeKl/3Hl1XxeVZi+qsMc7XOYsf7hBnbbIPAuKrC7j7lq
+	 L5gjHo7rg7dgcqt+RgAWegFSP5xOmk/NjAcmoOwgelmP08i7rD5///UBShcf9cXAwHMG9
+	 faX83c6rIpeo7e4gt9cXZEI48YMp0tmg7nHyAx/4O/52tn4Z0PnnygRDsO4o4ExQFvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QJM106DP;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=axSivD30;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d1eq1O3Y;
+	arc=none smtp.remote-ip=95.215.58.149
+Received: from mta1.migadu.com (out-149.mta1.migadu.com [95.215.58.149])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 857FB606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:53:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 857FB606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA7A5606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA7A5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QJM106DP;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=axSivD30
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2Btl6e672446
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 12:53:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	XutZ+ZQkVF7aLy77biO/T8bUzZ/bLHdU3vRFiDZYMPU=; b=QJM106DPKV0DQPwx
-	ibcIhfQ3okcE6W/kUqRUdXpLZIb247cz2Ivu952o4zu5ouE8SOp+CbTYk4Zags/v
-	fc46QX0qjySbh2SPOoBHDb6MgxGM6qRidd/vFBdmFr2nvxWM4M6evYfypcXNUrwp
-	S772ky08IAwc4iDio5d/r3yokW9GcMDVhR00pSotqhcn+08WF1XKROMHoIJz7gw8
-	R1PY8/CdwY7nuD4BERbE5CNFn30aIVGQJtabgMzwboocFZi3YzF2kBUS3IQlzFj2
-	hRfhYo7anxdL/X56GadM+rZdR/+208jTEPlxxpjknzBQgI+9bpsRd/g4pqMUWraP
-	//I+lA==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm3mf6-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:53:23 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f045e399acso119011665ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:53:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796216003; x=1796820803; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=XutZ+ZQkVF7aLy77biO/T8bUzZ/bLHdU3vRFiDZYMPU=;
-        b=axSivD30G9vbmHSfP8SKU08jMYP+5dL5V3DmTKVTDM4bvroouF6yvacFLRcwnLmudJ
-         8uIc0xAlODHVSk2A3rDZTq8YvxV+zaE4uJ7GDbQYSVvUe6qVxxSAUdVZ1BAiVFNt1afk
-         YOwTGomHlYwdkWt+PlGvmwKDuxdvWKTGxjTwwKvGool3PE8ZYb3l9tE+aoKnc3bAM/H1
-         oskrue89QVKj/mNWq7ocfi6YexMFI/v6JQ7u4QWoqkhuWryGhCm3UVmAdy5yQcrjtdJK
-         UdzNRwQopOJZ/7USWtK6LMdTYl5yesTsAVX4tFda8EQjpjVEOrtNfOSUPfB6ZErmNTnE
-         05Qw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796216003; x=1796820803;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XutZ+ZQkVF7aLy77biO/T8bUzZ/bLHdU3vRFiDZYMPU=;
-        b=0iQ4FjwSMHpAoSnTQiVWQmG+8wkS+21Z9izpNn5s2NYPOFQbzQ4p2TL2MSdzm85xR7
-         GGAaz3qGfeZEcdpDWMYq4ao/lPJjozwSLZa6US8JKvF9+vYN8KTuY4eojm761EqketyV
-         Qp3dmomdzcOTPsoOp2NIQKJhUNif2cBAMXlz9WdGuBRCoEhdP/0Mdrr9sZlmm7tsejXU
-         6eOQvzv1o4tr6XgTn2ijKUfPrW3hK7EMkOiUkd6zqClk4gK75ObqfBrAJDONlAX/MUOn
-         w/XKh+7dmhfdaRFeQ1lPvxGJpvHHmg1G4ibuH0cS0mIoHh/ARVK3wHAd1kZy9RswTERc
-         F1Sg==
-X-Forwarded-Encrypted: i=1; AL+hErH6OG0oC6uXXXwWuzhWM732P16hJuiJkgNIiCVTFBYEpqeBbSXP0TwyJi3FHspMR7hgfumSIEgwn4jwGss=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bkL/GuLRMM6p66YjBzoRXwQrqzf5wLIq1Uq6KytSI3g5taFBI
-	OVlowInsnN1RHx1jbmoVSvcAydtKGFlCY1BSiwj1wxTNHX5PkrafoI+vtY6HmRI/eDkkonxQZ5I
-	Yq1TgktI/vWTvf4z+yqbJmBXIG/sSHbvUYN9obhS1F54dY2BHPiZbE6W4qPT07G2DEvQ=
-X-Gm-Gg: AZFdTZc9tLLUbkW7y3eXilr9TYKWxmu0SjAcnGO7Z+XIIpN1k5PJx8L4TvuwMFJXJa+
-	XsiLUiFXneuvCPgvQYaiwRVtLKcAUBEMrqQroyIFQMlwG47TYBqQVQQO9Kg1EObEi668VGoAKIY
-	LCsftCXELLY0ndWEHmCLRDvMlUATRrZo1zNJZldYhMY3XAVj30IzAOuGc8FVaydfaBgt0SFwaea
-	GRSiFTiZ6sgpNjuPfEGK66HkxqwBF0jyLy7O6SAvPazYDlVVDLzz+DFsGKiIQs2MonNdJXDLO6Y
-	NT3YdRwNmWJQwx8YrB7VRLSPKl8dTHrYi4KAwN7wmyZGAfv+7W464HwK36sXYphZgye48D3xOka
-	DAWG7uLmhgaTNkHXqj8GESczww4bu+Gh3jbgJM3EW6xJv+JF59t+2FDDfExzNBTO6lf+tD898aa
-	w=
-X-Received: by 2002:a17:902:f708:b0:2ee:1f51:32ea with SMTP id d9443c01a7336-2f03f1ec76fmr406964005ad.25.1796216002596;
-        Wed, 02 Dec 2026 04:53:22 -0800 (PST)
-X-Received: by 2002:a17:902:f708:b0:2ee:1f51:32ea with SMTP id d9443c01a7336-2f03f1ec76fmr406963745ad.25.1796216002117;
-        Wed, 02 Dec 2026 04:53:22 -0800 (PST)
-Received: from [10.239.97.158] ([114.94.8.21])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0dbe86sm201569465ad.32.2026.12.02.04.53.18
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 04:53:21 -0800 (PST)
-Message-ID: <4693c25b-15ec-4f1e-91ae-d462e78151fd@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 20:53:14 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=d1eq1O3Y
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=9BT4tHR4M5P00OchmJu2/qhVJmj3Cwr4SDyNXoHiPak=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796216039; v=1; x=1796820839;
+ b=d1eq1O3YUpbmfcEzAKOvG2ayr0MrOdtL6fodu+hyV+js6mgCx89S8CXG4DopCDJKVMBqb8FV
+ TGGexOG6Nq+igo5RmESyvsTKbu4wjTjGyIyWytA8VubH34Q40QWWO49+OsVs3CRC2rU4qEljxn4
+ 6vQPwGpZ4p1GE6xRZe1OCrh0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f35b5dee014a2852;
+	Wed, 02 Dec 2026 12:53:59 +0000
+X-Mizu-Trace-ID: f35b5dee014a2852
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fae11661-69bc-4117-ad85-f1f3f849baaf@linux.dev>
+Date: Wed, 2 Dec 2026 13:53:56 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,83 +59,153 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] Bluetooth: hci_qca: Wait for baudrate change event on
- WCN6750/6855/7850/QCC2072
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Marcel Holtmann
- <marcel@holtmann.org>,
-        Luiz Augusto von Dentz <luiz.dentz@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
-        linux-kernel@vger.kernel.org, chejiang@qti.qualcomm.com,
-        quic_chezhou@quicinc.com, wei.deng@oss.qualcomm.com,
-        jinwang.li@oss.qualcomm.com, mengshi.wu@oss.qualcomm.com,
-        Cheng Jiang <cheng.jiang@oss.qualcomm.com>
-References: <20261202110933.2986272-1-shuai.zhang@oss.qualcomm.com>
- <a559fcb8-481c-40e9-aad1-c99034a88a5b@oss.qualcomm.com>
+Subject: Re: [PATCH] HID: amd_sfh: accept op_idx acks with sensor_id 13 on ROG
+ Flow X16 GV601R
+To: linux-kernel@vger.kernel.org,
+ Basavaraj Natikar <basavaraj.natikar@amd.com>
+Cc: linux-input@vger.kernel.org, kernel@lists.opengamingcollective.org,
+ Benjamin Tissoires <bentiss@kernel.org>, Jiri Kosina <jikos@kernel.org>,
+ "Luke D . Jones" <luke@ljones.dev>, Mateusz Schyboll <dragonn@op.pl>,
+ Denis Benato <benato.denis96@gmail.com>,
+ Mario Limonciello <mario.limonciello@amd.com>,
+ Akshata MukundShetty <akshata.mukundshetty@amd.com>,
+ ratcashdev <developer@ratcash.net>
+References: <20261202125202.6797-1-denis.benato@linux.dev>
 Content-Language: en-US
-From: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-In-Reply-To: <a559fcb8-481c-40e9-aad1-c99034a88a5b@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MSBTYWx0ZWRfX8xWenEyzJqKT
- 1Q+SN7yXj8iXcHRXCHtpXunViGPsLAylq8Bkqpbe6RjwDJW6tELUrYbtaVsK1rqruLQfFhODdM8
- Qh8AQduChoes9KkLIpny+0oiSuWGdyE=
-X-Proofpoint-ORIG-GUID: Z-4l6y73lHfO3fWf5-Uc7iCpCzCtftz_
-X-Proofpoint-GUID: Z-4l6y73lHfO3fWf5-Uc7iCpCzCtftz_
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MSBTYWx0ZWRfX4x2k9PSqKUcv
- Y4U3pFssPcnCg13TIE19rhcclBezv/dV8OaDjumfHiuCyfvgDEOWA9IKXkHLl2bDthF0Y3ZxVU1
- YoFza0tw8XagRy4h7yz/Vhu1MaAUQfjqfZxh4dHcHqjOdH3XTX1rsJIyhjvUhbAmlWVilKMg4x/
- H636Bv/k3DhgF6pzDRxn1mk1/mZOjr17g4I06s8Tm/uyj2m9I5tGWNpOEQ/baUXiqlY4eD8gl/c
- wH79rTkA45eni0ob2y7W0O97rtZmyD7RAVYZ7tcV0wjSjwBJbXd9en555Os/X01in8wCy0W3Q/d
- tXjlIa97XjeV4IhsguHnInF1OClmpUu2WectjzGRB5AhnXUwLCUVSP8TSdfYN4zFjPw6Esz4Og8
- guiuaAei+nVBURPW/6iiggJw16ncLSESU+F1ZLCag+ulS6Fncl7Qb6WrwAWlUUUf/ALNcDap0n8
- /pKFIhn1GFgdP2YBnUQ==
-X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b1014c3 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=EUspDBNiAAAA:8 a=A-N0-C0XlEn8mUo205MA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020051
+From: Denis Benato <denis.benato@linux.dev>
+In-Reply-To: <20261202125202.6797-1-denis.benato@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Konrad
 
-On 12/2/2026 7:11 PM, Konrad Dybcio wrote:
-> On 12/2/26 12:09 PM, Shuai Zhang wrote:
->> The baudrate change command (0xfc48) is written straight to the UART, so
->> the HCI core does not track it. WCN6750, WCN6855, WCN7850 and QCC2072
->> answer it with a Command Complete event. The event arrives while the
->> first firmware download command is pending and ends up as:
->>
->>    Bluetooth: hci0: unexpected event for opcode 0xfc48
->>
->> Handle these SoCs like WCN3988/WCN3990: drop the event in
->> qca_recv_event() and wait for it in qca_set_speed().
->>
->> Getting the event also confirms that the controller really switched to
->> the new baudrate. Without the wait, a mismatch between host and
->> controller only shows up later as a firmware download timeout.
->>
->> Signed-off-by: Cheng Jiang <cheng.jiang@oss.qualcomm.com>
->> Signed-off-by: Shuai Zhang <shuai.zhang@oss.qualcomm.com>
-> The tags are suspicious - is Cheng the owner? Or is a
-> co-developed-by missing?
+On 12/2/26 13:52, Denis Benato wrote:
+> From: ratcashdev <developer@ratcash.net>
 >
-> Konrad
-
-
-I’ll add the Co-developed-by tag for cheng.
-
-Thanks,
-
-Shuai
-
+> The MP2 v2 firmware of the ASUS ROG Flow X16 2022 (GV601R) acks
+> ENABLE/DISABLE of the operating-mode sensor (op_idx, 15) with
+> sensor_id 13 in P2C_MSG0:
 >
+>   start: P2C_MSG0=0x000d0248 status=0 response=4 sub_cmd=2 sensor_id=13
+>   stop:  P2C_MSG0=0x000d0258 status=0 response=5 sub_cmd=2 sensor_id=13
+>
+> amd_sfh_wait_response_v2() requires sensor_id == sid, so sensor setup
+> at probe stalls for the 10 s ack timeout and op_idx stays
+> SENSOR_DISABLED. The "tabletmode" auxiliary device is then not created
+> and no SW_TABLET_MODE switch is reported.
+>
+> Add a DMI quirk with the sensor_id this firmware uses in op_idx acks
+> and match op_idx acks against it.
+>
+> Trees without the tabletmode auxiliary device (6.17, 6.18) only have
+> the stall; there the patch needs its context adjusted, as struct
+> amd_mp2_dev has no tm_auxdev and mp2_select_ops() does not set
+> mp2_ver.
+>
+> Fixes: 3a807f3ff9ea ("HID: amd_sfh: Enable operating mode")
+> Signed-off-by: Denis Benato <denis.benato@linux.dev>
+> Signed-off-by: ratcashdev <developer@ratcash.net>
+> ---
+> Notes:
+
+Hi all,
+
+I am sending this patch on behalf of the user that has created and
+tested it.
+
+Best regards,
+Denis Benato
+
+> Tested on a GV601RM (BIOS GV601RM.500.U4, 10/28/2022) with
+> next-20261201 and v7.3.4, each plus this patch: the 10 s stall in SFH
+> probe is gone, amd_sfh.tabletmode is created and SW_TABLET_MODE toggles
+> correctly when the screen is folded back (libinput disables the
+> keyboard/touchpad, the desktop shows the on-screen keyboard). The
+> switch keeps working across suspend/resume on both kernels. Not tested
+> on GV601RE/GV601RW; they are matched on the assumption that they share
+> the firmware.
+>
+> The stall fix was not tested on 6.17/6.18 (no adjusted backport built).
+>
+> Questions for Basavaraj:
+> - Is 13 the firmware's own id for the operating-mode sensor on this
+>   MP2 generation? This machine's sensor mask (P2C_MSG3 >> 4 = 0x2a409)
+>   also sets bit 13, which the driver does not decode. If 13 is the
+>   native id, a mapping in the driver may be preferable to a DMI quirk.
+> - Is there a firmware update that fixes the ack instead?
+>
+> On the same machine asus-nb-wmi logs "This device has
+> tablet-mode-switch quirk but got ENODEV checking it. This is a bug."
+> (Cc Denis); with this patch SW_TABLET_MODE comes from amd_sfh_tabletmode
+> instead.
+>
+> Tool use: the root-cause analysis (a debug build logging P2C_MSG0 after
+> the op_idx commands), the patch and this changelog were drafted with an
+> AI coding assistant (Claude Code). I reviewed the code, ran the debug
+> build and tested the patch on the hardware above.
+>
+>  drivers/hid/amd-sfh-hid/amd_sfh_common.h |  2 ++
+>  drivers/hid/amd-sfh-hid/amd_sfh_pcie.c   | 20 ++++++++++++++++++++
+>  2 files changed, 22 insertions(+)
+>
+> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_common.h b/drivers/hid/amd-sfh-hid/amd_sfh_common.h
+> index 4481a5035..eebe46149 100644
+> --- a/drivers/hid/amd-sfh-hid/amd_sfh_common.h
+> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_common.h
+> @@ -77,6 +77,8 @@ struct amd_mp2_dev {
+>  	u8 init_done;
+>  	u8 rver;
+>  	u8 mp2_ver;
+> +	/* sensor_id the firmware puts in op_idx acks, 0 = op_idx */
+> +	u8 op_ack_sid;
+>  	struct auxiliary_device *tm_auxdev;
+>  };
+>  
+> diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> index a0a7cfaa2..84191bb7e 100644
+> --- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> +++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
+> @@ -48,6 +48,9 @@ static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_
+>  {
+>  	union cmd_response cmd_resp;
+>  
+> +	if (sid == op_idx && mp2->op_ack_sid)
+> +		sid = mp2->op_ack_sid;
+> +
+>  	/* Get response with status within a max of 10 seconds timeout */
+>  	if (!readl_poll_timeout(mp2->mmio + AMD_P2C_MSG(0), cmd_resp.resp,
+>  				(cmd_resp.response_v2.response == sensor_sts &&
+> @@ -278,8 +281,22 @@ static struct amd_mp2_ops amd_sfh_ops = {
+>  	.remove = amd_mp2_pci_remove,
+>  };
+>  
+> +/* firmware that acks op_idx commands with a different sensor_id */
+> +static const struct dmi_system_id dmi_op_ack_sid_quirks[] = {
+> +	{
+> +		/* ROG Flow X16 2022: GV601RM, GV601RE, GV601RW */
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
+> +			DMI_MATCH(DMI_BOARD_NAME, "GV601R"),
+> +		},
+> +		.driver_data = (void *)13,
+> +	},
+> +	{ }
+> +};
+> +
+>  static void mp2_select_ops(struct amd_mp2_dev *privdata)
+>  {
+> +	const struct dmi_system_id *dmi_id;
+>  	u8 acs;
+>  
+>  	privdata->mp2_acs = readl(privdata->mmio + AMD_P2C_MSG3);
+> @@ -289,6 +306,9 @@ static void mp2_select_ops(struct amd_mp2_dev *privdata)
+>  	case V2_STATUS:
+>  		privdata->mp2_ops = &amd_sfh_ops_v2;
+>  		privdata->mp2_ver = MP2_VER_V2;
+> +		dmi_id = dmi_first_match(dmi_op_ack_sid_quirks);
+> +		if (dmi_id)
+> +			privdata->op_ack_sid = (uintptr_t)dmi_id->driver_data;
+>  		break;
+>  	default:
+>  		privdata->mp2_ops = &amd_sfh_ops;
+>
+> base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
