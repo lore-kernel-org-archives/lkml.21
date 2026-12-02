@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.89
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179864;
-	b=NstuHOgLoxjOUH7Y4GR5NGDTvOeYjPvXPx9StaFbdKWyz/3TYNeL/elnJJW/ErQM4qMV
-	 XfjNdZIwCzzMO1UDsR8XFp0lQHxkSeCryQW9RgTIiIDp05Dgom+VX2tC+9X38fTboSsnu
-	 MrsDXqxqDvec+Bh/1hwvs1xwEJy0J+S1vcvAaM5PFtlfcj64t8Ev8/JaHP4Njxq0JTk7d
-	 a3w7kbGz2/lq3UUPCFSg+TXVSHvK82hvb1sXcqgBA3VVT4neA/ei7SIJCvKY4fv6krJBM
-	 TVPnxwJJrlH7j4yM3CyODT3oTtVuudI6000Q0qb/PhnG6+pGc/s999uvwVUrDQecOaw==
+	t=1796179906;
+	b=qesvYQJKXGqCOsSrZSLFH1TJHwLmvpOL4G7RJJx/oWELDvqTqC5ze9ThLpezaZ6VlaXF
+	 inC3LsmfZ6EHEQzY8/4a/qaNIdFihMzJBAsePo35tZKF+fxThbNpTV3AFye55M2b5y912
+	 WLsDt1xl5SP4hj78TqDzd6eSXDuqraMed+q5lit5Tsh7gSE1h1QZlLrxqJCmdTxFkO3bl
+	 U0Y2VIN60KIOCs2AzWTK8npoe487tqDzaVXHAFLxbn/0zIeHcNQ+adJ8WO2SGayThmNad
+	 bmSrgdcMy+K3z/K8BXe3YQxJhjZzR28ABl0SDhSxdc24QMTutm0Sys+DcB7UfUVRkqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179864;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=6zeZNgx5apVAxFkK3AQ8znqH/KOcK/upgd0ErD1WAdA=;
-	b=MYF609ha0iE27GKy5U3QJkB52eDlNHim7CAXvkCiMBjgbgyk7HefgDre7dRapBGXGTf1
-	 tEYzjVY77CgO/FplPxtX1lAu77UfpWDcEOR+nRFKe06nCq0jxC7G0sNUP6QYm/phowvuK
-	 lJH4Z4H0qEVTb5Uj8XtgHJ2D3U6FY8O10Mfm5UBc85FWvm/UOK6N6xJZ4ZQCnmC2iPAHi
-	 Gnjb+HFWSIlRQsENgGBNhYqE4YDJNz+K45Or8bLaaRJhGAduIo5u6Dz39hNzcD9Je96sj
-	 +gkDz0hnZ5FKVDO3mRCIZ2gI0ByU5SjW4hCNqDMwYvK68Q/v+x5OGt5TCBD5RQWWfFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179906;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=8bTnXR45w/eXieBr7IebFzbWFf2kdk1JXptXPRb/7zM=;
+	b=qOZpzw6iela9geKGZK9gjN2hb6Wopax8mk2fB/S0f6TfR7QWd9Esg4T9xPputVodHDr4
+	 ccrMKgVxQv2lB5hFyTHxaLYzNesKYtcbwofKlQUE60C7yWHzqcjJE3+6reMN9KYvR6ovK
+	 uxNRPeFcqG0dCufKHVv+BaI/ozi1Rb4QFMdA+ajrEDvTVvOK4LZE5PQbKLz3zRzhdgJ6u
+	 /h3EnJQGHEhr6QA1fGNJfGFvIi6G+T/WLlJONFJuB9nkQGUjU30XG9/tX/9t7fsxdcp9u
+	 iXxQSx4n1sBRdGzKFdhEzrZ3oV9PoXs+0vO7apuDoq1yQzhq8qShqyc+Niy5fjJJuYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WoLqA96U;
-	arc=none smtp.remote-ip=95.215.58.89
-Received: from mta1.migadu.com (out-89.mta1.migadu.com [95.215.58.89])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HETMm4cc;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFEBA606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFEBA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3184B606A31A;
+	Wed,  2 Dec 2026 02:51:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3184B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WoLqA96U
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/XIT5VbC81V0fmPenEGSFINVLjO6PFoAtzGbaKFZVhU=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796179860; v=1; x=1796784660;
- b=WoLqA96UJydnE9/78i2Vvn9Pj0VqbJBhidFHLQrP6dHYzPxwF22ibcMQ/B2/hzPYHZO5YTwR
- knxn6Uf7X99WJw4Kaz31Lks044zgJHfzlfwwE1GkHfm2bg27GY6YXozuu7tvt/6Sa70/ojipgGL
- 3tmFx8TYSo4aL9eIkQW3epJk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2ee15cb1ff82137c;
-	Wed, 02 Dec 2026 02:51:00 +0000
-X-Mizu-Trace-ID: 2ee15cb1ff82137c
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <177a8ebd-aabb-4178-8a7d-d8827a983e8f@linux.dev>
-Date: Wed, 2 Dec 2026 03:50:59 +0100
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=HETMm4cc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796179862;
+	bh=8bTnXR45w/eXieBr7IebFzbWFf2kdk1JXptXPRb/7zM=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=HETMm4ccy9eRNJldpnw8i8VVoCro07yHuewsujpA8aabUlHk31osieqhCYiwxyeOS
+	 Xa6OLqT6HyaB83tKPymOpnjwaLGs4pgE5nf9jkeako27sTzBag+q/lv1YpjHqfTcix
+	 RJ92BMDiQeu35xzBsMqaURzvqoUTOKu76+CaHq1k=
+X-QQ-mid: zesmtpgz8t1796179846tf3be2d54
+X-QQ-Originating-IP: PwYgqjyxB8InTifs6h/vbhEBKlEQMg65liQpS+JztAk=
+Received: from PEC004119 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 10:50:44 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 7408237439905636519
+EX-QQ-RecipientCnt: 7
+From: Haowen Tu <tuhaowen@uniontech.com>
+To: broonie@kernel.org
+Cc: lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haowen Tu <tuhaowen@uniontech.com>
+Subject: [PATCH] ASoC: ak4458: Handle errors when setting TDM slots
+Date: Wed,  2 Dec 2026 10:50:42 +0800
+Message-ID: <37A15F4FE6EC1867+20261202025042.2663538-1-tuhaowen@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,86 +71,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] platform/asus: asus-wmi: Document
- asus_wmi_evaluate_method_buf()
-To: Bartu Alev <bartualev@gmail.com>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
- <20261202-asus-wmi-eval-buf-v1-3-640c12d437dc@gmail.com>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261202-asus-wmi-eval-buf-v1-3-640c12d437dc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MoXwTY6T4qpUfTzO5Os24PSaLOwlKnau3RCKt2O5nTZxEzLyRC9yYVb2
+	Us8UQakXQiZZxjgxhh36rKcfXmbVQ5bJIZ2D4I1OoBG8Fyt+y9PiPoB2NsIwow2f6UtGm8e
+	s0h9Wu4R8x8wXAOZWyn6RG2mk8EzWjirDqYRtBpA2KpsT7TwZkl/034Fzag/ScHEd8Kp3dN
+	OVbA8cxVlVnZRYeoWdEX/wm+cI+6d0ciz1s7HoyCF7HCvILxI8d5wyfCXrpZaxpwT2bw34M
+	1GZ1cgR/zu9uNPGbUFtXAEMlgKYbn7+dnKqDQfYRNsux0JgkHgxxI299vYaMZ3k6PqXrC3u
+	paDD9WeKOVCSoCBmeaDsQKbAPZuG7Jq67KOlMSN+3h43vpC+O0/lHH2bDRnDBlX0J6RFBU1
+	W0sZR/bMw3IX15nWVFi7xujGy13k/PQHDfE/pHHFfqNchjnzFBjFZXfyK/ZIahwgT5d5BlF
+	wsDhGxM/QU4icAYgjAwK3B4bm7OzbfWAp2xO4f6rfiNnL1xL6i5rvdpXlzzWThe9fHPmUJN
+	7dI22QRoivVhQPCoCSl9kr6vfqMt8xPKX9rB/OUF3xz4STeGCqOVikLzYiIYfXzyN8KLOdg
+	uJ7pIeGoTdDdI33B1DTLex2W64McfjO+SMxjwJBqoe1mH97AZGJ/yoAbN6juNv8gvigKljR
+	vTRJD9NXIw49aSeJWLNyPdw3s5VarB3e/CMFp09ilHrRZoT4qvrjdLx7V8O3IqG7eNNj5UN
+	cg8APN1Gx9FUEcPbKT2YWj/G7mH83J5SBdFwnoogxJioVEl2lNLWaT/mFbvzHqwm+ttb5Sv
+	+wphIShbpzv7GjOJcJWrT3RMz3UCF1hg2DNJdTGDTMnDQSqg1OlkEpCHlDmX4s4z0NtO2tf
+	XuGqGNz1PVFEbFHWtSiUmrF/ccbQigRlrGh4km6XIL5aGQDoZkk/h+7ckXGJwL6PXuR77WU
+	lv27VexKNHSV8vfcz66WD3AWi1wM6zIYL9X3lapooeNYTKzPYTgKouANNTWNesHKW71RmrU
+	7gXWeFUTmwyonrKAsUGnDKrjLlGtTzjfYhImj5scXKzDvTRKXj
+X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
+X-QQ-RECHKSPAM: 0
 
+ak4458_set_tdm_slot() ignores errors when updating the TDM mode
+register and records the new slot settings even if the update fails.
+The caller can therefore proceed using a frame layout the codec has
+not been configured for.
 
-On 12/2/26 00:31, Bartu Alev wrote:
-> Add kernel-doc for the helper: its parameters, the fact that only
-> obj->buffer.length bytes are copied and the tail of ret_buffer is left
-> untouched on short replies, and the meaning of every error return, i.e.
-> -EIO when the evaluation fails, -ENODEV for the 0xfffffffe and 0xffffffff
-> sentinels, -ENOSPC when the reply does not fit and -ENODATA for any other
-> integer, a missing object or an unexpected type. The return values are
-> listed as a ReST list as Documentation/doc-guide/kernel-doc.rst asks.
->
-> Suggested-by: Denis Benato <denis.benato@linux.dev>
-> Signed-off-by: Bartu Alev <bartualev@gmail.com>
-> ---
->  drivers/platform/asus/asus-wmi.c | 29 ++++++++++++++++++++++++++---
->  1 file changed, 26 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-> index 015e207e840e6..4627ef0cad0c4 100644
-> --- a/drivers/platform/asus/asus-wmi.c
-> +++ b/drivers/platform/asus/asus-wmi.c
-> @@ -462,9 +462,32 @@ static int asus_wmi_evaluate_method5(u32 method_id,
->  	return 0;
->  }
->  
-> -/*
-> - * Returns as an error if the method output is not a buffer. Typically this
-> - * means that the method called is unsupported.
-> +/**
-> + * asus_wmi_evaluate_method_buf() - Evaluate a WMI method returning a buffer
-> + * @method_id: WMI method ID to evaluate, such as ASUS_WMI_METHODID_DSTS
-> + * @arg0: First method argument, usually the device ID
-> + * @arg1: Second method argument
-> + * @ret_buffer: Buffer to copy the reply into
-> + * @size: Size of @ret_buffer
-> + *
-> + * Evaluate the method and copy the reply into @ret_buffer. The reply must
-> + * be a non-empty ACPI buffer; only obj->buffer.length bytes are copied and
-> + * the rest of @ret_buffer is left untouched, so callers that need the
-> + * whole buffer must initialise it themselves. Anything other than a
-> + * buffer is reported as an error. The firmware answers with an integer
-> + * instead, %ASUS_WMI_UNSUPPORTED_METHOD (0xfffffffe) when it does not
-> + * implement the device or method. That value and 0xffffffff, which
-> + * asus_wmi_get_devstate() treats the same way, are reported as -ENODEV.
-> + * No object at all, an empty buffer, an unexpected object type and any
-> + * other integer, including the 0 some methods return when called without
-> + * an argument, are reported as -ENODATA.
-> + *
+Return the register error and update the stored slot settings only
+after a successful update. Use regmap_write_bits() so that retrying
+the same settings still writes the register if an earlier bus error
+left the new mode in the register cache.
 
-This is confusing to me, can you make it shorter?
+Fixes: 08660086eff9 ("ASoC: ak4458: Add support for AK4458 DAC driver")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+---
+ sound/soc/codecs/ak4458.c | 22 ++++++++++++----------
+ 1 file changed, 12 insertions(+), 10 deletions(-)
 
-"Anything other than a buffer is reported as an error"... anything what?
-The answer?
+diff --git a/sound/soc/codecs/ak4458.c b/sound/soc/codecs/ak4458.c
+index 11b5e4cc11f8..03f96fdb297f 100644
+--- a/sound/soc/codecs/ak4458.c
++++ b/sound/soc/codecs/ak4458.c
+@@ -306,9 +306,9 @@ static const struct snd_soc_dapm_route ak4497_intercon[] = {
+ 
+ };
+ 
+-static int ak4458_get_tdm_mode(struct ak4458_priv *ak4458)
++static int ak4458_get_tdm_mode(int slots, int slot_width)
+ {
+-	switch (ak4458->slots * ak4458->slot_width) {
++	switch (slots * slot_width) {
+ 	case 128:
+ 		return 1;
+ 	case 256:
+@@ -440,7 +440,7 @@ static int ak4458_hw_params(struct snd_pcm_substream *substream,
+ 	 * Enable/disable Daisy Chain if in TDM mode and the number of played
+ 	 * channels is bigger than the maximum supported number of channels
+ 	 */
+-	dchn = ak4458_get_tdm_mode(ak4458) &&
++	dchn = ak4458_get_tdm_mode(ak4458->slots, ak4458->slot_width) &&
+ 		(ak4458->fmt == SND_SOC_DAIFMT_DSP_B) &&
+ 		(channels > channels_max) ? AK4458_DCHAIN_MASK : 0;
+ 
+@@ -549,16 +549,18 @@ static int ak4458_set_tdm_slot(struct snd_soc_dai *dai, unsigned int tx_mask,
+ {
+ 	struct snd_soc_component *component = dai->component;
+ 	struct ak4458_priv *ak4458 = snd_soc_component_get_drvdata(component);
+-	int mode;
++	int mode, ret;
+ 
+-	ak4458->slots = slots;
+-	ak4458->slot_width = slot_width;
++	mode = ak4458_get_tdm_mode(slots, slot_width) << AK4458_MODE_SHIFT;
+ 
+-	mode = ak4458_get_tdm_mode(ak4458) << AK4458_MODE_SHIFT;
++	/* A failed write may already have updated the register cache. */
++	ret = regmap_write_bits(ak4458->regmap, AK4458_0A_CONTROL6,
++				AK4458_MODE_MASK, mode);
++	if (ret)
++		return ret;
+ 
+-	snd_soc_component_update_bits(component, AK4458_0A_CONTROL6,
+-			    AK4458_MODE_MASK,
+-			    mode);
++	ak4458->slots = slots;
++	ak4458->slot_width = slot_width;
+ 
+ 	return 0;
+ }
+-- 
+2.50.1
 
-The sentence "The firmware answers with an integer instead" doesn't
-make sense to me, probably because it's too convoluted and mixing
-implementation details, ACPI asus methods and function inner working.
-
-> + * Return:
-> + * * %0		- reply copied into @ret_buffer
-> + * * %-EIO	- the WMI evaluation failed
-> + * * %-ENODEV	- the firmware does not implement the device or method
-> + * * %-ENOSPC	- the reply does not fit into @ret_buffer
-> + * * %-ENODATA	- no object, an empty buffer, an unexpected type or another integer
->   */
->  static int asus_wmi_evaluate_method_buf(u32 method_id,
->  		u32 arg0, u32 arg1, u8 *ret_buffer, size_t size)
->
