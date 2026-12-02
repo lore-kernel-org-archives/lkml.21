@@ -1,58 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228927;
-	b=HXj5HID2OivknIiX5wrNuk0rQzuUx7fLZx3vSzFPUWXeG0nqO+uC1SE5G5loVvaufzTW
-	 EoBzXMA52iUY6UTeWdGXyWshc7cM2d++fOdODB/xDvk6N5Ts3mHMDNjmoE78km4IW/9BA
-	 D6TGNgvORb4TwYfmJDFhm9Y4l6desxziPCCZgOqH/PtLctwIzz5l3yxyagbWOdes5XXOD
-	 ZPVV2a1FvgoabncJOGIJOk1F9MLERy9HiQo/6kGZu3KUlQ387qZvKxVMvWVYP08xuPDvi
-	 jc67/jN1V6dYOo0a2E34NxER6xsZyKt/jmCGoYH9mpT06UoDgVoklqAP95s5iVCgJuQ==
+	t=1796228924;
+	b=xxqC3jVwgEF8YBDikBXCTmcQh+W9WKkVHN9m8x09hJsgam+NYLTbGdAVkAd8tMYIb3Fa
+	 RVAJZEYM/NIm+t7RieLrG8mcVpOukxMn2rK22mDzpIxwvMdD+JUF2j4gU3/vrTAvXJVZu
+	 5Ahbwo+RuKEsLiKTh57hNzmMXkiDAi1z6H8+KNZu8/PbOmwYp/Qn4gv7Omm0fqwDvjhg9
+	 6uArY3ASr3NkmVFWrhYRppaVCYr2xTJgxYClKV4OLV3OoNPujcjrfpEbB+fNWTj6kkurN
+	 nXqQ1JlGfwclN/ly8uz+PDYGJr4B53bptksWZEo+VREc8BbmXv/9lF3ygTCGWqwPT8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228927;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=CGewMJ7B46ZnzMwMC9JH/q8K08/vwYRV2gSq0HloQ1E=;
-	b=tYBsgd2iFIirqShs3V3aoAi7OCY+izp3TwCI4uyyszoMtAH0laHQNZy4S7Xllb52flQx
-	 28IGudX9S7h/hHGczPs8pUOoGfZDxDTPQGdDcc4iUeaGzVaJLlQtM7f2EnRQ8D706Kd04
-	 0hgaUNb8tfwKvwsB75byslN+gDVOhi6AXZQEVxocj0AYwgdf+tMnLT9CcJzdD9yuKUurP
-	 Muu9t3mam3e+ZBiBWv7ib174KEBr2iCIOOyohcqr6Xsbzyd0Wh4Ai98lR37Q0u6pCvzMJ
-	 7IpTqTvc8FKN9wEvpBjPh/sUq4RhvuZ0YlQfZ/LVKdMndu3T4S+8f0hfRfoqUAKsXmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228924;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=5FvUq3kScbwHi6G9A6KivtKu5UdhRZpe/dAuGVAZI1U=;
+	b=kIdYNNO5EhwMGmwRpinuTn6AIH2T545cCKKF2HkRWBGyTyQg9ABbNtJN/LSM/fZDZ89w
+	 1zAQlP88cjAr3KoldNg7XYN7Iw2vGspgp2q4skAgfn9PUqHdZ0jXDY1KY1GeU7OBNMIGz
+	 SD4U60CJP0tnZrr9hw+yJ82v/w9HdtS5u+C+3bXfPzqxpEsLFMS4is8Pn4aPowfY7olc2
+	 vUPQRusHLFuGqJcTUOAZLJyfvrIQESThoHKzE3BszzGxqQNjKtGrB80I2flhI36193cXJ
+	 qIiexosUNpLDjaFb40o6RdEWipzghjN69CiFTmbClx82UVo++88GmS4BEIy9U4aJYVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmCYXCZL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WYJ+rd9E;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3A76F606A684;
-	Wed,  2 Dec 2026 16:28:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7FE606A336;
+	Wed,  2 Dec 2026 16:28:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E7FE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmCYXCZL
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B91151F00896;
-	Wed,  2 Dec 2026 16:28:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796228926;
-	bh=CGewMJ7B46ZnzMwMC9JH/q8K08/vwYRV2gSq0HloQ1E=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kmCYXCZLtdRZ+Pg8xahpN4jbIad416/nBze4xxbT7htWEdK+2DIkw7vPUrzrTPEa7
-	 oAPmf71DDqxMsrIiGxKtTsmhZ6V69dzPYebys2/4g5DTT00ukkl1C/7BEA+JzWLAxg
-	 NCKeEsT2r5yN5qlHIOHO1VizG7o+4DeBXYaPLrkv3kvV/L2sQDU1CXmSO32ns84HJM
-	 J8K/JYlDtJa7D+5nDtp6CUQZBgaVCwlLF+2GKBMArukU4QeChGHlzxAv/7F37afsTb
-	 +4E6Hdj+FCS70cJjFxfLFyoTssybDjbzxQB7onLyoA6qtLhv1OzbEQ11egquHhz4wK
-	 gf8xhAgDSoZDA==
-Date: Wed, 2 Dec 2026 17:28:42 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Pufan Jin <cyan2254650260@gmail.com>
-Cc: Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org, Linus Walleij <linusw@kernel.org>
-Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
- reset GPIO devices
-Message-ID: <alerrvj5dpuv36yav4snqrupyuitiziaemuewp63cg64yoou3g@zf2j3pyhyh2l>
-References: <20261128165814.740455-1-cyan2254650260@gmail.com>
- <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
- <jqqkkaphpuoxrn2t7xbymoqkgfw5vmp5qi6xfdhhejr2nj4cx7@vl4iym72nwge>
- <c810e3df80c4b56f3b17575d291953000590a2a4.camel@pengutronix.de>
- <d6adb69e-85b5-4568-ba7a-75e53945683d@gmail.com>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WYJ+rd9E
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162841euoutp02166f4a5c27f15c7cc8fc2f0b3b8a038a~tfLAClmtB0093900939euoutp029;
+	Wed,  2 Dec 2026 16:28:41 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162841euoutp02166f4a5c27f15c7cc8fc2f0b3b8a038a~tfLAClmtB0093900939euoutp029
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796228921;
+	bh=5FvUq3kScbwHi6G9A6KivtKu5UdhRZpe/dAuGVAZI1U=;
+	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
+	b=WYJ+rd9EwbkaU9NRnChLfF9I3vOatEyjTRysYd5QeJn/wCKNP5m17AH822t0xwnHr
+	 ODgaQ1CCFkO64m+Cnxpea/2URveCSyXCV99kIXBakT+D5PikSOazXWxpILAQj1/9SQ
+	 IUrcSxXcrBB40LOp0C9+gHifqj4GIOQKkbX2Gtq4=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2~tfK9yPRUt1548115481eucas1p1t;
+	Wed,  2 Dec 2026 16:28:39 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162837eusmtip2f98e82b4f6294d7c5d91a1b6f9a47e9b~tfK8FtSn50662906629eusmtip2Q;
+	Wed,  2 Dec 2026 16:28:37 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Date: Wed, 02 Dec 2026 17:28:13 +0100
+Subject: [PATCH v9 15/16] riscv: dts: starfive: jh7110: Update DT for
+ display subsystem
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,81 +66,386 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <d6adb69e-85b5-4568-ba7a-75e53945683d@gmail.com>
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-jh7110-clean-send-v9-15-6e546abf0ee8@samsung.com>
+In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
+	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
+	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
+	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
+	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
+	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
+	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
+	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
+	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
+	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
+	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
+	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
+	Sadhasivam <mani@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
+	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
+	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
+	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
+	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
+	Owen O'Hehir <oo.hehir@gmail.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10002;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=xM8BKF1eVbOcZCMeXvvIzX73rMS7f7/ygZTRWsjZuA4=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuEucrXDVm945X+OAhCrjilre6DxHu1pdB1nniDU+c
+	Ts8913vKGVhEONgkBVTZDm7MdpI8h/D0/Ljj3/BzGFlAhnCwMUpABO5sJiR4UmCsc6C7j6xu7dZ
+	GlrEpruvvJyQKLje7NYXe44zqTzvTzAy3OvvKTvgJPMjZEWR0Ia8D6mTuSat7LOTdD+/OuDUMub
+	nPAA=
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
+References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+	<CGME20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2@eucas1p1.samsung.com>
 
-On Wed, Dec 02, 2026 at 04:08:37PM +0800, Pufan Jin wrote:
-> 
-> Hi Philipp, Bartosz,
-> 
-> Thanks for the review and feedback.
-> 
-> Agreed -- calling the deprecated gpio_device_get_chip() and invoking
-> chip->of_xlate() directly in drivers/reset/core.c is not the
-> right approach.
-> 
+Activate the display subsystem by describing the video output subsystem,
+which the documentation calls dom_vout_top, as a bus node covering the
+whole 0x29400000 region, with dc8200, the HDMI block, the video output
+system controller and voutcrg as its children.
 
-Sigh... why do I feel like this is an LLM-generated response...
+The subsystem node owns the resources its children share: the NoC display
+bus clock and reset that gate access to every register in the region, and
+the PD_VOUT power domain. Modelling it this way keeps a shared gate owned
+by the block that shares it, and lets dc8200 inherit dma-noncoherent for
+framebuffer DMA from the bus it sits on.
 
-> Before I prepare a v2 series, I would like to check what GPIOLIB
-> interface design you would prefer for this use case.
-> 
-> Looking at what __reset_add_reset_gpio_device() needs from a parsed
-> struct fwnode_reference_args *args:
-> 1. The target struct gpio_device * (to set the reset-gpio auxiliary
->    device's parent via gpio_device_to_device() and obtain parent->fwnode
->    for PROPERTY_ENTRY_GPIO()).
-> 2. The chip-relative hardware GPIO offset (unsigned int *offset).
-> 3. The translated Linux lookup flags (unsigned long *lflags, using
->    enum gpio_lookup_flags for PROPERTY_ENTRY_GPIO()).
-> 
-> Would an interface along these lines in gpiolib make sense?
-> 
->   struct gpio_device *
->   gpio_device_find_by_fwnode_args(const struct fwnode_reference_args *args,
->                                   unsigned int *offset,
->                                   unsigned long *lflags);
-> 
-> Inside gpiolib (with kernel-doc in drivers/gpio/gpiolib.c and prototype
-> in include/linux/gpio/driver.h):
-> - For OF nodes (is_of_node(args->fwnode)):
->   Convert args to struct of_phandle_args, look up the matching
->   gpio_device via of_find_gpio_device_by_xlate() (which handles
->   custom of_xlate() and arbitrary #gpio-cells cleanly), invoke
->   gc->of_xlate() safely under guard(srcu)(&gdev->srcu) and
->   srcu_dereference(gdev->chip, &gdev->srcu), and convert the resulting
->   of_gpio_flags to Linux lookup flags via of_convert_gpio_flags().
->   This eliminates both the #gpio-cells == 2 restriction (TODO) and the
->   manual flag matching (FIXME) in drivers/reset/core.c.
-> - For software nodes (is_software_node(args->fwnode)):
->   Look up via gpio_device_find_by_fwnode(args->fwnode) and extract
->   args->args[0] / args->args[1] (with nargs == 2 validation).
-> - Return ERR_PTR(-EPROBE_DEFER) if no matching gpio_device is
->   registered yet, or the corresponding negative errno on invalid args.
-> 
-> Two related details I noticed while checking the surrounding code:
-> 1. In drivers/reset/reset-gpio.c, reset_gpio_probe() hardcodes
->    priv->rc.fwnode_reset_n_cells = 2, which would trigger
->    WARN_ON(args.nargs != rcdev->fwnode_reset_n_cells) in
->    __fwnode_reset_control_get() once #gpio-cells != 2 is supported.
->    Since drivers/reset/core.c already passes &rgpio_dev->ref_args via
->    adev->dev.platform_data, reset_gpio_probe() can read nargs from
->    platform_data.
-> 2. In drivers/gpio/gpiolib-shared.c, gpio_shared_dev_is_reset_gpio()
->    compares ref_args.args[0] from the DT consumer (pre-xlate)
->    against aux_args.args[0] from the reset-gpio swnode (post-xlate if
->    translated here), and assumes 2 args. If a shared reset-gpios uses a
->    custom of_xlate() like tegra186-gpio, that comparison would mismatch
->    (though that can be tracked/handled separately if appropriate).
-> 
-> Bartosz, Philipp: does this API shape (name, signature, and header
-> placement) look reasonable to you, or would you prefer a different
-> naming or design?
+The monolithic hdmi node is in turn modelled as a container with hdmi_phy
+and hdmi_controller children, which share its register window: the PHY
+takes only xin24m and provides the pixel clock and the phy, while the
+controller takes its clocks from voutcrg.
 
-If you're using an LLM, you may as well have it generate the code an
-post it, it will make the discussion easier if we're working with an
-actual implementation.
+voutcrg consumes the pixel clock from the &hdmi_phy node instead of the
+old fixed-clock, and dc8200 gets its pixel clocks from voutcrg's MUXes.
+The old, incorrect hdmitx0-pixel-clock fixed-clock node is removed.
 
-Bart
+The HDMI controller gets a phandle to the video output system controller,
+which holds the mux selecting the DC8200 output that drives the HDMI
+transmitter.
+
+dc8200 and the HDMI controller need a board's port graph and pinctrl, so
+they are disabled in jh7110.dtsi and enabled in jh7110-common.dtsi.
+
+CMA is enlarged and constrained to memory the display controller can
+address, because the default pool is too small for its framebuffers.
+
+Co-developed-by: Dominique Belhachemi <db@domibel.de>
+Signed-off-by: Dominique Belhachemi <db@domibel.de>
+Tested-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
+Tested-by: Byron Stanoszek <gandalf@winds.org>
+Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
+Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+---
+ arch/riscv/boot/dts/starfive/jh7110-common.dtsi | 117 +++++++++++++++++++++++-
+ arch/riscv/boot/dts/starfive/jh7110.dtsi        | 107 +++++++++++++++++-----
+ 2 files changed, 201 insertions(+), 23 deletions(-)
+
+diff --git a/arch/riscv/boot/dts/starfive/jh7110-common.dtsi b/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
+index 64de468f2c31764bc5eeb91156c37c7adf296308..3eadb5732b011dc7caf2018fd07126c62a24e138 100644
+--- a/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
++++ b/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
+@@ -33,6 +33,27 @@ memory@40000000 {
+ 		bootph-pre-ram;
+ 	};
+ 
++	reserved-memory {
++		#address-cells = <2>;
++		#size-cells = <2>;
++		ranges;
++
++		/*
++		 * The display controller allocates its framebuffers from CMA,
++		 * and the default pool is too small for them. Keep the pool
++		 * inside the range the controller can address; it fits in the
++		 * memory every VisionFive 2 variant has.
++		 */
++		linux,cma {
++			compatible = "shared-dma-pool";
++			reusable;
++			size = <0x0 0x20000000>;
++			alignment = <0x0 0x1000>;
++			alloc-ranges = <0x0 0x70000000 0x0 0x20000000>;
++			linux,cma-default;
++		};
++	};
++
+ 	gpio-restart {
+ 		compatible = "gpio-restart";
+ 		gpios = <&sysgpio 35 GPIO_ACTIVE_HIGH>;
+@@ -73,12 +94,47 @@ codec {
+ 			};
+ 		};
+ 	};
++
++	hdmi-connector {
++		compatible = "hdmi-connector";
++		type = "a";
++
++		port {
++			hdmi_con_in: endpoint {
++				remote-endpoint = <&hdmi_out_con>;
++			};
++		};
++	};
+ };
+ 
+ &cpus {
+ 	timebase-frequency = <4000000>;
+ };
+ 
++&dc8200 {
++	status = "okay";
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		dpu_port0: port@0 {
++			reg = <0>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++
++			dpu_out_dpi0: endpoint@0 {
++				reg = <0>;
++				remote-endpoint = <&hdmi_in>;
++			};
++		};
++
++		dpu_port1: port@1 {
++			reg = <1>;
++		};
++	};
++};
++
+ &dvp_clk {
+ 	clock-frequency = <74250000>;
+ };
+@@ -99,8 +155,31 @@ &gmac1_rmii_refin {
+ 	clock-frequency = <50000000>;
+ };
+ 
+-&hdmitx0_pixelclk {
+-	clock-frequency = <297000000>;
++&hdmi_controller {
++	status = "okay";
++	pinctrl-names = "default";
++	pinctrl-0 = <&hdmi_pins>;
++
++	ports {
++		#address-cells = <1>;
++		#size-cells = <0>;
++
++		port@0 {
++			reg = <0>;
++
++			hdmi_in: endpoint {
++				remote-endpoint = <&dpu_out_dpi0>;
++			};
++		};
++
++		hdmi_out_port: port@1 {
++			reg = <1>;
++
++			hdmi_out_con: endpoint {
++				remote-endpoint = <&hdmi_con_in>;
++			};
++		};
++	};
+ };
+ 
+ &i2srx_bclk_ext {
+@@ -356,6 +435,40 @@ &syscrg {
+ };
+ 
+ &sysgpio {
++	hdmi_pins: hdmi-0 {
++		hdmi-cec-pins {
++			pinmux = <GPIOMUX(14, GPOUT_SYS_HDMI_CEC_SDA,
++					      GPOEN_SYS_HDMI_CEC_SDA,
++					      GPI_SYS_HDMI_CEC_SDA)>;
++			input-enable;
++			bias-pull-up;
++		};
++
++		hdmi-hpd-pins {
++			pinmux = <GPIOMUX(15, GPOUT_LOW,
++					      GPOEN_DISABLE,
++					      GPI_SYS_HDMI_HPD)>;
++			input-enable;
++			bias-disable; /* external pull-up */
++		};
++
++		hdmi-scl-pins {
++			pinmux = <GPIOMUX(0, GPOUT_SYS_HDMI_DDC_SCL,
++					     GPOEN_SYS_HDMI_DDC_SCL,
++					     GPI_SYS_HDMI_DDC_SCL)>;
++			input-enable;
++			bias-pull-up;
++		};
++
++		hdmi-sda-pins {
++			pinmux = <GPIOMUX(1, GPOUT_SYS_HDMI_DDC_SDA,
++					     GPOEN_SYS_HDMI_DDC_SDA,
++					     GPI_SYS_HDMI_DDC_SDA)>;
++			input-enable;
++			bias-pull-up;
++		};
++	};
++
+ 	i2c0_pins: i2c0-0 {
+ 		i2c-pins {
+ 			pinmux = <GPIOMUX(57, GPOUT_LOW,
+diff --git a/arch/riscv/boot/dts/starfive/jh7110.dtsi b/arch/riscv/boot/dts/starfive/jh7110.dtsi
+index 82ea63f715b0e64f33345e142eaba6ce49eaebf6..4c3ef68c16bb6c77c7cc31da3cdc006a9d8c1a16 100644
+--- a/arch/riscv/boot/dts/starfive/jh7110.dtsi
++++ b/arch/riscv/boot/dts/starfive/jh7110.dtsi
+@@ -290,12 +290,6 @@ gmac1_rmii_refin: gmac1-rmii-refin-clock {
+ 		#clock-cells = <0>;
+ 	};
+ 
+-	hdmitx0_pixelclk: hdmitx0-pixel-clock {
+-		compatible = "fixed-clock";
+-		clock-output-names = "hdmitx0_pixelclk";
+-		#clock-cells = <0>;
+-	};
+-
+ 	i2srx_bclk_ext: i2srx-bclk-ext-clock {
+ 		compatible = "fixed-clock";
+ 		clock-output-names = "i2srx_bclk_ext";
+@@ -352,6 +346,13 @@ tdm_ext: tdm-ext-clock {
+ 		#clock-cells = <0>;
+ 	};
+ 
++	xin24m: xin24m-clock {
++		compatible = "fixed-clock";
++		#clock-cells = <0>;
++		clock-frequency = <24000000>;
++		clock-output-names = "xin24m";
++	};
++
+ 	soc {
+ 		compatible = "simple-bus";
+ 		interrupt-parent = <&plic>;
+@@ -1262,22 +1263,86 @@ csi_phy: phy@19820000 {
+ 			#phy-cells = <0>;
+ 		};
+ 
+-		voutcrg: clock-controller@295c0000 {
+-			compatible = "starfive,jh7110-voutcrg";
+-			reg = <0x0 0x295c0000 0x0 0x10000>;
+-			clocks = <&syscrg JH7110_SYSCLK_VOUT_SRC>,
+-				 <&syscrg JH7110_SYSCLK_VOUT_TOP_AHB>,
+-				 <&syscrg JH7110_SYSCLK_VOUT_TOP_AXI>,
+-				 <&syscrg JH7110_SYSCLK_VOUT_TOP_HDMITX0_MCLK>,
+-				 <&syscrg JH7110_SYSCLK_I2STX0_BCLK>,
+-				 <&hdmitx0_pixelclk>;
+-			clock-names = "vout_src", "vout_top_ahb",
+-				      "vout_top_axi", "vout_top_hdmitx0_mclk",
+-				      "i2stx0_bclk", "hdmitx0_pixelclk";
+-			resets = <&syscrg JH7110_SYSRST_VOUT_TOP_SRC>;
+-			#clock-cells = <1>;
+-			#reset-cells = <1>;
++		vout_subsystem: display-subsystem@29400000 {
++			compatible = "starfive,jh7110-vout-subsystem";
++			reg = <0x0 0x29400000 0x0 0x200000>;
++			ranges;
++			#address-cells = <2>;
++			#size-cells = <2>;
++			clocks = <&syscrg JH7110_SYSCLK_NOC_BUS_DISP_AXI>;
++			dma-noncoherent;
+ 			power-domains = <&pwrc JH7110_PD_VOUT>;
++			resets = <&syscrg JH7110_SYSRST_NOC_BUS_DISP_AXI>;
++
++			dc8200: display@29400000 {
++				compatible = "starfive,jh7110-dc8200", "verisilicon,dc";
++				reg = <0x0 0x29400000 0x0 0x2800>;
++				clocks = <&voutcrg JH7110_VOUTCLK_DC8200_CORE>,
++					 <&voutcrg JH7110_VOUTCLK_DC8200_AXI>,
++					 <&voutcrg JH7110_VOUTCLK_DC8200_AHB>,
++					 <&voutcrg JH7110_VOUTCLK_DC8200_PIX0>,
++					 <&voutcrg JH7110_VOUTCLK_DC8200_PIX1>;
++				clock-names = "core", "axi", "ahb", "pix0", "pix1";
++				assigned-clocks = <&voutcrg JH7110_VOUTCLK_DC8200_PIX0>,
++						  <&voutcrg JH7110_VOUTCLK_DC8200_PIX1>;
++				assigned-clock-parents = <&hdmi_phy>, <&hdmi_phy>;
++				interrupts = <95>;
++				resets = <&voutcrg JH7110_VOUTRST_DC8200_CORE>,
++					 <&voutcrg JH7110_VOUTRST_DC8200_AXI>,
++					 <&voutcrg JH7110_VOUTRST_DC8200_AHB>;
++				reset-names = "core", "axi", "ahb";
++				status = "disabled";
++			};
++
++			hdmi_subsystem: hdmi@29590000 {
++				compatible = "starfive,jh7110-hdmi-subsystem";
++				reg = <0x0 0x29590000 0x0 0x4000>;
++
++				hdmi_controller: controller {
++					compatible =
++						"starfive,jh7110-inno-hdmi-controller";
++					clocks = <&voutcrg JH7110_VOUTCLK_HDMI_TX_SYS>,
++						 <&voutcrg JH7110_VOUTCLK_HDMI_TX_MCLK>,
++						 <&voutcrg JH7110_VOUTCLK_HDMI_TX_BCLK>,
++						 <&hdmi_phy>;
++					clock-names = "pclk", "mclk", "bclk", "pixel";
++					interrupts = <99>;
++					phys = <&hdmi_phy>;
++					resets = <&voutcrg JH7110_VOUTRST_HDMI_TX_HDMI>;
++					starfive,vout-syscon = <&vout_syscon>;
++					status = "disabled";
++				};
++
++				hdmi_phy: phy {
++					compatible = "starfive,jh7110-inno-hdmi-phy";
++					clocks = <&xin24m>;
++					#clock-cells = <0>;
++					#phy-cells = <0>;
++				};
++			};
++
++			vout_syscon: syscon@295b0000 {
++				compatible = "starfive,jh7110-vout-syscon", "syscon";
++				reg = <0x0 0x295b0000 0x0 0x10000>;
++			};
++
++			voutcrg: clock-controller@295c0000 {
++				compatible = "starfive,jh7110-voutcrg";
++				reg = <0x0 0x295c0000 0x0 0x10000>;
++				clocks = <&syscrg JH7110_SYSCLK_VOUT_SRC>,
++					 <&syscrg JH7110_SYSCLK_VOUT_TOP_AHB>,
++					 <&syscrg JH7110_SYSCLK_VOUT_TOP_AXI>,
++					 <&syscrg JH7110_SYSCLK_VOUT_TOP_HDMITX0_MCLK>,
++					 <&syscrg JH7110_SYSCLK_I2STX0_BCLK>,
++					 <&hdmi_phy>;
++				clock-names = "vout_src", "vout_top_ahb",
++					      "vout_top_axi", "vout_top_hdmitx0_mclk",
++					      "i2stx0_bclk", "hdmitx0_pixelclk";
++				power-domains = <&pwrc JH7110_PD_VOUT>;
++				resets = <&syscrg JH7110_SYSRST_VOUT_TOP_SRC>;
++				#clock-cells = <1>;
++				#reset-cells = <1>;
++			};
+ 		};
+ 
+ 		pcie0: pcie@940000000 {
+
+-- 
+2.34.1
+
