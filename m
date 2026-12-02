@@ -1,76 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246353;
-	b=NHIJyCRi6l2V2+5epwNlrX4qzak/nf8tlFBTuVoB3QY9e24+LycOKx8cBO+SbqE7xQh1
-	 WydDdqmNmF1sJrIsbUP1HBtOJPxW/PmagTv2hxWxv9fEa+TeF6XcW6cCE17eN1x+ZjBTV
-	 cEWHiqDkgFJgNyPRnFYh/JIowroFqPKHj2HC/+TJKCrP923ukF9tIUzdJaQIW4UvRTmNA
-	 oqlGPwS4uB8J1WbZ83pQqRxTEreWX/WaQ5eD6NrUPTE5Tif6VQ4j/QuNAJGgDwxnkCL9D
-	 neFm2iV0t1C6VVm5wuNWA6KfLMC8IrOa21KYz+Wp6wU1d1FvV6K+EFI5hNEZzZckSiQ==
+	t=1796246525;
+	b=xXsLh+oJkty3qxIyAKI+E+NZaxxQyyFCJlULhc1tK5wrICtx7QJSBrDcrgDCNu/m7CLv
+	 TajMUJvSlVALG0YmqBDe2nKQtfyhrWJ4eH5bvCD9fKlNow3VXBGIoSYbEa3i2VuUgx8jg
+	 bdcphyFvSDKuH+CtHlAB1eUcQA/nTRGOoN38wWGEaU75NxbQvXdUvtneq8v2QEVylHB7p
+	 +tR0Hh4oHP4/EninGvgOdgDgi8ccxw6AHoIgQGn8yb1O9FnlIqhiLh6AeAMMZPVLWryZb
+	 Tr5djoj5pNArJXJzK3o2J3ShXqumeq8h3EpWfYrH23XbFIFNG4rMq1BZikhTXqmzLqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246353;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:X-FB-Internal:Content-Type:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=XmfFrAEwdCkcjF0ZzL18Ov3kV1fgYnKDh7os9EOf95s=;
-	b=KM2zjkHkfZG+ZyWrcS6sNX13nRKDMjBIpYgD5eEvOb3BKR4/KLWwCTCtnwIIzkUGsV6r
-	 Gq3K4edmxpq3mGoBd6bveB75IZAvPOmW7yFMttI2WgjDnc+XbhmANoJ6wBLWbUt/EINm/
-	 uZLnsj/DHpuM9iDAKg3NyMT6rkAsWguj6Yc6Kwj9IPQD32Ey2URfG/kRtJU82ENzL73Tw
-	 CrqeFXGYuNfknGfMpw3Zd0CwSKZMK7MdJG9Wh0Ocehios3nqQRjtc6IbhfTNCZ6Hy6xRT
-	 IWsa9mAxwLim2NOZItKdMomZwXqRug+ZZwzjquS0bbdzHjgn2u+4YTnOWai8tzFtWnA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246525;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Zrnf6GNBSM/deERw5ax94c8nLmA7Eq+UfINSGju+0Sk=;
+	b=S++8yw3bQ+zZabUPGPLmDLKcH2wQSuvgL8IgugzkEpB4nBnYUaBOyfroLN5dWSP3IWiD
+	 2w0Q2dk7GcVwMM39NzYzCzA7YMctwnPIDgSqLa4sCG3EKbvX+pPJfHevtN+lKbBeYE2xf
+	 L5nLrzw6LjLDsEGQSHzst9LamLc0rc2TaIGmD2X6pjpe7MguiZdQBybzq+HZ/Cu8sTie/
+	 wbCwP2jm5/BiCiXt5hCuPL5mECs6xQktBHxo+loJfIpEkxdSJHuI+WWBBRhWpVpGDnlnQ
+	 JxFxIa+Klxb587iwCL9ODCaZiyt48xAiyJWRka8zFv+Firm5S8JxwS2QuGSnsyUecYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bjsdSVr7;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE308606A695
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:19:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE308606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=bjsdSVr7
-Received: from pps.filterd (m0528008.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LFRpv2601394
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 13:19:12 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=XmfFrAEwdCkcjF0ZzL18Ov3kV1fgYnKDh7os9
-	EOf95s=; b=bjsdSVr7UUA3jUp4w47iYr3T466aHjVgzHmibT5ipALZ09Q5maVpf
-	APyvFlsbniZKiCmU1KI6pFmUlpF0gWMPCW13a03Dy+xyGs3v0A/dVNyaDB8U46VX
-	Oeu6ClOS0qefe4vE4R+MjXkE0IOvAPqcAXq4popbvTyd1eon9HJkZ8Qv6iADhNMA
-	O+GIFlFZe5kF3I45xwrkdY6/3mVhA17tmesG0pIErVZb0zSfRZ0s7VWKYyGUih7n
-	BcBE5uYh2XHjbWyYc/sL0F7hfuWFFXCmE5LGI+cbk9+6UT8rZX8/DlatGulsdxH/
-	/uqBl524P6XARb2d7TFaBIN4JckS4ma6Q==
-Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja52g0qst-17
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:19:11 -0800 (PST)
-Received: from twshared0678.02.snb2.facebook.com (2620:10d:c085:208::7cb7) by
- mail.thefacebook.com (2620:10d:c08b:78::2ac9) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.57; Wed, 2 Dec 2026 21:19:05 +0000
-Received: by devbig197.nha3.facebook.com (Postfix, from userid 544533)
-	id EC7772FEC66FB; Wed,  2 Dec 2026 13:16:14 -0800 (PST)
-From: Keith Busch <kbusch@meta.com>
-To: <tglx@kernel.org>, <bhelgaas@google.com>
-CC: <maz@kernel.org>, <lrizzo@google.com>, <hch@lst.de>,
-        <changfengnan@bytedance.com>, <namjain@linux.microsoft.com>,
-        <linux-kernel@vger.kernel.org>, <linux-pci@vger.kernel.org>,
-        <linux-nvme@lists.infradead.org>, Keith Busch <kbusch@kernel.org>
-Subject: [PATCHv4 1/3] genirq: Add disable_irq_noflush()
-Date: Wed, 2 Dec 2026 13:16:09 -0800
-Message-ID: <20261202211611.1523977-2-kbusch@meta.com>
-X-Mailer: git-send-email 2.52.1
-In-Reply-To: <20261202211611.1523977-1-kbusch@meta.com>
-References: <20261202211611.1523977-1-kbusch@meta.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57C8B606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:22:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57C8B606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso73565415e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:22:05 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796246524; x=1796851324;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Zrnf6GNBSM/deERw5ax94c8nLmA7Eq+UfINSGju+0Sk=;
+        b=VaN6HEpHcuI4lFlcsNXgjVeJFj0w9xXnAMZroJ17mCDRGAlsEpqPVTJohi0ClJfQ2q
+         cN1bzvMrbAeXgTTvL6an9qeDFHdjE0EG2lEDoCkuB6MgDRDnIlRaM0oXfGHggZAsbCId
+         c0h2Ak1W+taSawNCDlBn198A4kjMNcND383buw7kWKPTR13vShJBVlXE1vv9WE9wrUug
+         jlfD4CBHumXtiS0hiRKh0A2y3gzV7HacS4EdVwF2409xCCzlTGoNO6hkha/uI1PmXz5z
+         MiLgA/hEyhGiV58ENp2AatUoLDJ1YpT04wU9gJj0gJ3ij71ZSOYco891uvbyLGUtGixl
+         a64Q==
+X-Forwarded-Encrypted: i=1; AL+hErFwm2FloIsWZV0RDqxT1CKLI8Vj3BJJBL5y6gCXkg0te55+NJRyhC+bcLoE9ib2MyJkgBxkN9ndENZDWPU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8JSZs7rpU2LjIVmhdvNR3njV0+6tvjTatseLHHYSa3nCt2DlBq
+	VLRyDf9mdh4HMH/x/2J9eXuPpo8jpKo8oMOsWYeQnJdPFaN38xtupFCB
+X-Gm-Gg: AZFdTZehBhtqqxH2wfRxQiPiPoIbx+EueFgqLUmbC88aMybrMEPiGM1kC7zLihDeQtN
+	qsZOUGH4544qArMEf/9HPwZUDgrRbHbShH5zyPl6/4p7ZmAPmFXYvsPvP5OYN/cL6GPkU2OzndX
+	yS6Yfc60Ywz/vHHvkTb80/UbPLNBzcs9J0lzsZIv6pB6iUK0H/K4/oCYFsQ9TGcKxYoKPv5BPPG
+	UJNj7tlWmAiMbQIuIHDbHhsrPO2AY1of72t0p0+zdh30QX06jd0L+Bx7KMztGedKAMRO7I8UmGO
+	SOzVIbQyqHYV0Qs4PVABWAfeLE0dPgtw2PLW5me243y25jeb0nx6D4Pqk+7TN8nrnOUhDP71Ko5
+	57qgHbS5JDoGiYUWUzRrP89qSlDGJ5jXYYmstdumfgKn45kifcPlJVcpkogDrG+2KjOFz+gZo0s
+	lE4b+dDvduB7YfHADNUORMWPZAD8BkmohzfDiT8GbC7zW0pTVzSp45qYUAKFzTdM4Snfjz6pt8A
+	/GsF3DUhizpAw+c0ZCIFkCL1onRyR/E0Y3L1qr+5EvykBkEUv1ktFLQX4xN8J4rN1uy2POmDePy
+	qyzWgiPUj2wgwm2ww0JpJu+1NDPXiKhvP1A8wIjDebo=
+X-Received: by 2002:a05:600c:848d:b0:4bb:694e:496c with SMTP id 5b1f17b1804b1-4bb88810b39mr868159385e9.22.1796246523627;
+        Wed, 02 Dec 2026 13:22:03 -0800 (PST)
+Received: from tiehlicka (109-81-21-11.rct.o2.cz. [109.81.21.11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906d6a13sm697611305e9.3.2026.12.02.13.22.02
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:22:03 -0800 (PST)
+From: Michal Hocko <mhocko@kernel.org>
+To: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	"Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	<linux-mm@kvack.org>,
+	LKML <linux-kernel@vger.kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Chris Mason <mason@kernel.org>
+Subject: [PATCH v2] mm, oom: add rcu_barrier before hiding victim from the oom killer
+Date: Wed,  2 Dec 2026 22:21:47 +0100
+Message-ID: <20261202212147.379270-1-mhocko@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202095450.296675-10-mhocko@kernel.org>
+References: <20261202095450.296675-10-mhocko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,178 +89,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-X-FB-Internal: Safe
-Content-Type: text/plain
-X-Proofpoint-GUID: aZGVu6p4pkZ9UclkARvmYam9Dt7ioAHt
-X-Authority-Analysis: v=2.4 cv=CIq/zhrD c=1 sm=1 tr=0 ts=6b108b4f cx=c_pps
- a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22
- a=_1IyUuN4QrATX339ibzo:22 a=VwQbUJbxAAAA:8 a=aOCmZ3BWbme0XkIVnlwA:9
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NCBTYWx0ZWRfX5WAr1E/ZU1us
- xqu9mG0MxZO5mdPYpTR+Fhxv2p1qaGsZrT9EM3pVj+4bf3d2u52nFGhmQY9ZXdFWw+2EM/cAUW8
- egxsqzPF5amEnMmdonQCeeOuM2gADIc=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NCBTYWx0ZWRfX5vZz0VniF15J
- PFoP2ww/yU0YZ2RTS4QNH0d6O2le0MoKvxGSjl1unJoulrqdnEp9Bcbt0HvorJd/Sj9Yf0/Faef
- SKK3TYSYhCuSCovfw4ER1WNLjkTI0MQdndC2DJ2SQdVHv4aXnojIk2ilKSKaTaEGSBkILpc+a4y
- zbcKSyMnWXOTRZxCvTCDdjfEiMNWiftbcGkPLIGUhIE494EAZZLaQnAlH65d7iUnJxCAF5zY/tc
- +wZrpOnwe+N9RPkRnoGFehFeq838igIcnlS0hZbj1PZqF1zzBH+0h3rUVUuqjEkGt6cXoRupmDN
- e7S2Q2/ujpnSQfNzmOpk74YCY+Zs+l1N7Xrb/gO5d/8ajZM1cH1MDsnAt1Bo+g2X2k2HmcnYAjg
- fI9Kc8WT3LEJDrmj/XjeHHUY/LFPO48NI979v0CAXvL3iRRmMc9rLrkkpiwWeZKowuDDZ8xUJzD
- nZcDT9NvMHIeii0fR1w==
-X-Proofpoint-ORIG-GUID: aZGVu6p4pkZ9UclkARvmYam9Dt7ioAHt
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
+Content-Transfer-Encoding: 8bit
 
-From: Keith Busch <kbusch@kernel.org>
+From: Michal Hocko <mhocko@suse.com>
 
-Drivers that switch between interrupt and polled completions don't need
-the mask write flushed to the device; the disabled state already
-keeps their handler from running and a late interrupt is replayed on
-enable. Add an optional irq_chip::irq_mask_noflush() callback, falling
-back to irq_mask(), and disable_irq_noflush() to mask through it right
-away rather than lazily.
+OOM victim could have released quite a lot of memory through rcu_call
+path (e.g. page tables). Call rcu_barrier before setting MMF_OOM_SKIP
+on the victim to wait for those to execute before the oom killer is
+allowed to pick another victim.
 
-Suggested-by: Thomas Gleixner <tglx@kernel.org>
-Signed-off-by: Keith Busch <kbusch@kernel.org>
+Also move MMF_OOM_SKIP in exit_mmap path after page tables are freed
+to capture as much memory as possible to be freed. This is safe from
+the forward progress POV because oom_reaper will run concurrently in
+case the exit path gets stuck. We are going to see less memory freed
+by the oom reaper because it cannot tear down page tables directly
+but that should be acceptable.
+
+Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: Michal Hocko <mhocko@suse.com>
 ---
- include/linux/interrupt.h |  1 +
- include/linux/irq.h       |  3 +++
- kernel/irq/chip.c         | 31 +++++++++++++++++++++++++++++++
- kernel/irq/internals.h    |  1 +
- kernel/irq/manage.c       | 21 +++++++++++++++++++++
- 5 files changed, 57 insertions(+)
+ mm/mmap.c     | 19 ++++++++++---------
+ mm/oom_kill.c |  7 +++++++
+ 2 files changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/include/linux/interrupt.h b/include/linux/interrupt.h
-index ee2dd5349697d..6cfa1f8f3d400 100644
---- a/include/linux/interrupt.h
-+++ b/include/linux/interrupt.h
-@@ -233,6 +233,7 @@ extern void devm_free_irq(struct device *dev, unsigne=
-d int irq, void *dev_id);
-=20
- bool irq_has_action(unsigned int irq);
- extern void disable_irq_nosync(unsigned int irq);
-+extern void disable_irq_noflush(unsigned int irq);
- extern bool disable_hardirq(unsigned int irq);
- extern void disable_irq(unsigned int irq);
- extern void disable_percpu_irq(unsigned int irq);
-diff --git a/include/linux/irq.h b/include/linux/irq.h
-index f485369b1b4f7..3a428dad6666e 100644
---- a/include/linux/irq.h
-+++ b/include/linux/irq.h
-@@ -455,6 +455,8 @@ static inline irq_hw_number_t irqd_to_hwirq(struct ir=
-q_data *d)
-  * @irq_disable:	disable the interrupt
-  * @irq_ack:		start of a new interrupt
-  * @irq_mask:		mask an interrupt source
-+ * @irq_mask_noflush:	mask an interrupt source without flushing the writ=
-e
-+ *			to the hardware (optional, falls back to @irq_mask)
-  * @irq_mask_ack:	ack and mask an interrupt source
-  * @irq_unmask:		unmask an interrupt source
-  * @irq_eoi:		end of interrupt
-@@ -505,6 +507,7 @@ struct irq_chip {
-=20
- 	void		(*irq_ack)(struct irq_data *data);
- 	void		(*irq_mask)(struct irq_data *data);
-+	void		(*irq_mask_noflush)(struct irq_data *data);
- 	void		(*irq_mask_ack)(struct irq_data *data);
- 	void		(*irq_unmask)(struct irq_data *data);
- 	void		(*irq_eoi)(struct irq_data *data);
-diff --git a/kernel/irq/chip.c b/kernel/irq/chip.c
-index de754db414d1d..28285d7274e69 100644
---- a/kernel/irq/chip.c
-+++ b/kernel/irq/chip.c
-@@ -399,6 +399,37 @@ void irq_disable(struct irq_desc *desc)
- 	__irq_disable(desc, irq_settings_disable_unlazy(desc));
- }
-=20
-+static void mask_irq_noflush(struct irq_desc *desc)
-+{
-+	if (irqd_irq_masked(&desc->irq_data))
-+		return;
-+
-+	if (desc->irq_data.chip->irq_mask_noflush) {
-+		desc->irq_data.chip->irq_mask_noflush(&desc->irq_data);
-+		irq_state_set_masked(desc);
-+	} else {
-+		mask_irq(desc);
+diff --git a/mm/mmap.c b/mm/mmap.c
+index 4cb18b217048..0b19c720473a 100644
+--- a/mm/mmap.c
++++ b/mm/mmap.c
+@@ -1314,19 +1314,11 @@ void exit_mmap(struct mm_struct *mm)
+ 	/* Use ULONG_MAX here to ensure all VMAs in the mm are unmapped */
+ 	unmap_vmas(&tlb, &unmap);
+ 
+-	/*
+-	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
+-	 * killer will only skip this mm if it's already freed all it can.
+-	 */
++	/* Free batched pages during unmap_vmas ASAP for oom victims */
+ 	if (mm_is_oom_victim(mm))
+ 		tlb_flush_mmu(&tlb);
+ 	mmap_read_unlock(mm);
+ 
+-	/*
+-	 * Set MMF_OOM_SKIP to hide this task from the oom killer/reaper
+-	 * because the memory has been already unmapped.
+-	 */
+-	mm_flags_set(MMF_OOM_SKIP, mm);
+ 	mmap_write_lock(mm);
+ 	unmap.mm_wr_locked = true;
+ 	mt_clear_in_rcu(&mm->mm_mt);
+@@ -1334,6 +1326,15 @@ void exit_mmap(struct mm_struct *mm)
+ 	free_pgtables(&tlb, &unmap);
+ 	tlb_finish_mmu(&tlb);
+ 
++	/*
++	 * Free the memory before marking MMF_OOM_SKIP so a re-triggered OOM
++	 * killer will only skip this mm if it's already freed all it can.
++	 */
++	if (mm_is_oom_victim(mm)) {
++		rcu_barrier();
++		mm_flags_set(MMF_OOM_SKIP, mm);
 +	}
-+}
 +
-+/**
-+ * irq_disable_noflush - Mark interrupt disabled and mask it without flu=
-shing
-+ * @desc:	irq descriptor which should be disabled
-+ *
-+ * Like irq_disable() with lazy disable turned off, but the hardware may
-+ * still deliver an interrupt after this returns. The flow handler deals
-+ * with that the same way it does for a lazily disabled interrupt.
-+ */
-+void irq_disable_noflush(struct irq_desc *desc)
-+{
-+	if (desc->irq_data.chip->irq_disable) {
-+		__irq_disable(desc, true);
-+		return;
-+	}
-+	irq_state_set_disabled(desc);
-+	mask_irq_noflush(desc);
-+}
+ 	/*
+ 	 * Walk the list again, actually closing and freeing it, with preemption
+ 	 * enabled, without holding any MM locks besides the unreachable
+diff --git a/mm/oom_kill.c b/mm/oom_kill.c
+index 6ff1e93ec6e3..e0c2e3e647aa 100644
+--- a/mm/oom_kill.c
++++ b/mm/oom_kill.c
+@@ -628,6 +628,13 @@ static void oom_reap_task(struct task_struct *tsk)
+ done:
+ 	tsk->oom_reaper_list = NULL;
+ 
++	/*
++	 * Make sure that pre-exising call_rcu users will get a chance to
++	 * free up memory. This might have been exiting task itself as well
++	 * so call this before we hide the current victim from the oom killer.
++	 */
++	rcu_barrier();
 +
- void irq_percpu_enable(struct irq_desc *desc, unsigned int cpu)
- {
- 	if (desc->irq_data.chip->irq_enable)
-diff --git a/kernel/irq/internals.h b/kernel/irq/internals.h
-index 703a062be8783..7995970babb77 100644
---- a/kernel/irq/internals.h
-+++ b/kernel/irq/internals.h
-@@ -101,6 +101,7 @@ extern void irq_startup_managed(struct irq_desc *desc=
-);
- extern void irq_shutdown(struct irq_desc *desc);
- extern void irq_shutdown_and_deactivate(struct irq_desc *desc);
- extern void irq_disable(struct irq_desc *desc);
-+extern void irq_disable_noflush(struct irq_desc *desc);
- extern void irq_percpu_enable(struct irq_desc *desc, unsigned int cpu);
- extern void irq_percpu_disable(struct irq_desc *desc, unsigned int cpu);
- extern void mask_irq(struct irq_desc *desc);
-diff --git a/kernel/irq/manage.c b/kernel/irq/manage.c
-index ec3ecb0e48cec..152dabea3102b 100644
---- a/kernel/irq/manage.c
-+++ b/kernel/irq/manage.c
-@@ -706,6 +706,27 @@ void disable_irq_nosync(unsigned int irq)
- }
- EXPORT_SYMBOL(disable_irq_nosync);
-=20
-+/**
-+ * disable_irq_noflush - mask an irq without flushing the mask to the ha=
-rdware
-+ * @irq: Interrupt to disable
-+ *
-+ * Like disable_irq_nosync(), but masks the interrupt at the chip right =
-away
-+ * instead of lazily, and does not flush the mask write to the hardware.=
- An
-+ * interrupt that still arrives is held pending and replayed by enable_i=
-rq().
-+ * Use this when an extra interrupt is cheaper than flushing the mask, e=
-.g.
-+ * switching from interrupts to polling.
-+ *
-+ * This function may be called from IRQ context.
-+ */
-+void disable_irq_noflush(unsigned int irq)
-+{
-+	scoped_irqdesc_get_and_buslock(irq, IRQ_GET_DESC_CHECK_GLOBAL) {
-+		if (!scoped_irqdesc->depth++)
-+			irq_disable_noflush(scoped_irqdesc);
-+	}
-+}
-+EXPORT_SYMBOL_GPL(disable_irq_noflush);
-+
- /**
-  * disable_irq - disable an irq and wait for completion
-  * @irq: Interrupt to disable
---=20
-2.52.1
+ 	/*
+ 	 * Hide this mm from OOM killer because it has been either reaped or
+ 	 * somebody can't call mmap_write_unlock(mm).
+-- 
+2.56.1
 
