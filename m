@@ -1,54 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238742;
-	b=OyBZwSQgunHt6w7q7puKKw/KjdBMLQUCBlhCcznZz7LcJAbwie9sWXxBqCHR5OWjcaCR
-	 +AD6lTdNZzkQGDY6oAIorZ34GXun5WAx8OXGQE9woRdyUxOXf2yMcPzSgPnkvLQ5Bky70
-	 XvfwwXZ5scaR99Lyc4mAFNJNMEMxhFfmQpyXv9eV45U+HB8TTw3nsYVuTZwgD3MKTF2J6
-	 Jd4eE/s54PiEdRIUHpoM1sLG9ui/UKFJq/eWoPZvCKPNs8ZfEmZ7dRbMnL32aXJUBdT1b
-	 PLaSY41incmYPkafnBtYUg2b5T9iPIXXjBku790txPeD577qGps3680duThlYbMoZag==
+	t=1796238744;
+	b=LnBKmVE+rtL8zhBPnPOBEBhzb/+1V561CmdL405gmWI0zlUdsJHXMUULPZHF3kfMNUs+
+	 WBwpN34xQiVllYWsK037po0O7G+ik7T4VxDkxBSxGce5wTucxlJOdM9VNyk1TnNAMu3ai
+	 pSP3NFHgpa7RW3fwrMbR8ScqsetoujrkCWuaTGIllhvIaoEa1LNqw/XGqHQyVEnK7r9SL
+	 qnCpqDss95c4hZY7WX08F65B5GpmIlkWLZ5LfobOT4bRTz5iYt33jfeO5UWgcEBmewOvW
+	 l7VcUj1FENR6ut8oX8Xb6ZrcB2n9VRyfqG278dnKXX11AYirEojMBI+U7Wc5QeyRtUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238742;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MD82S1+FRuyfe5k6uZcW7ZIvveJ+CbPOBcICnpssa9I=;
-	b=u2viJ1IN20tkvgLoVPiPsnDKTHY2RTnrmwXDRD7kMfhUBukZL89zjxJcF7mgz69wDmVh
-	 h/GBk9VwmmPVcDEFaWyNf/FvDyeoAC9zZbAe3L/Vi4hmNdkdWs8IU991fxy175mmDhWRr
-	 c8hc5n6FGw96nir0aStCLgg4AY1LZmvo+mYvEcDpJTLPkAgu0+3WCr/XCT4/Hy9BK2kH4
-	 R/BS0Fco8GTslgiK/SLAGR55dp3eJfaQ4F+jdZDIbfgCy1KH6ol7cWmxP7JABxVHvuOAu
-	 CfJZvJqFhho7ryi6lYxYMQxNgR0tC7VGmR5wA7YHlgKge3pYHmiPpoyindnJ2BZ/eRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238744;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
+	b=F8f+4rcHcjZugQvN4emINJh43N9+SQ35bdKsYL/abymnTRuUOxiWVa26QJ1ENoJe79pQ
+	 8KkabI1Ep2/IqlROqvGfddi47Qo9UiDQ4NNDSRIC5Eq4elxJJejLkRDs2505t1eEJnHhQ
+	 VqC35/2ezLOISwNsb7X5yuRSY0NOfNys9SmpmmH/tAaomYgAa+4gZC66NOhUryLFNNkXe
+	 W/uU53ssKgJiyXYZ/ZD1R4g3qj5/XyBtzX5kZrLc52uHscOP+dS13Dvp9uzctCVsWscxa
+	 cfDuEsm9X+mbzAgap40rLPaAVFvJ+kqRm6Jnmy3gIlj+4Z2i6y/p8DPZrG0nKI5J/jw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGOzByQ2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUir6t8q;
+	arc=none smtp.remote-ip=74.125.224.131
+Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 648C7606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:12:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB456606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:12:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB456606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XGOzByQ2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37B8C1F00897
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:12:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796238742;
-	bh=MD82S1+FRuyfe5k6uZcW7ZIvveJ+CbPOBcICnpssa9I=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=XGOzByQ2WiH8pS5JfN2LimaYtTLNer23eDcSH+4sFpC/hAR8k8BbklbieJLirbXYe
-	 diHw+8J3ExxbPmsyp3qFFab/sE1+eeHOHWeJJt/BGAbOgNPgmfVmq22CR51TJGq7Zw
-	 97iR1nANQxhBO3bh3eRpRx7dKjM0tjtULrCQQUKSRkk1V65SGoZQ3McsCEF1JpNDNm
-	 JQEZNlx8zU7TdLU4XvROSdFXRrhz6HviLt/gzdqlWVw06pdpDdJD3G+iFJiG8ekoD/
-	 6+QkyX6NzpgN2Nir3DW+aKAzbPF2PqTsnGqxbpSBs9x/oiv/trQLvT/uetPv3D5vp9
-	 olKSyDYrfR+PA==
-Received: by mail-qk1-f178.google.com with SMTP id af79cd13be357-949dcf80821so968973185a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:12:22 -0800 (PST)
-X-Gm-Message-State: APuU4Z9FS49BGG+rsh6F6KfgLzNTnMS1jVntwp8zpgrigaf3538uPovI
-	pIR5cvg2I6EzzVF47jEkns2iOLqF4jTjqJ81nUlFQ5Qd9brGTnA/YTnpjvcYSr+Iz8TPUJkA8q8
-	9u1nEVHdvjn/DEyQJ79KuCzIMsj+jHwY=
-X-Received: by 2002:a05:620a:29c5:b0:947:7857:bb7c with SMTP id
- af79cd13be357-949ba9e257emr7316034085a.33.1796238740973; Wed, 02 Dec 2026
- 11:12:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUir6t8q
+Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b536ef1456so14804937b3.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:12:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796238743; x=1796843543; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
+        b=oUir6t8qFQcu3FhLFkgbH+nYrX2Gdp/4A+otJpYTT9wNLf27CdABB3ti+fc/jEHBKn
+         /jFbMCGWeR4Ol8GgyMzhO0FNiuGWiFCHN339ohMiUPSqXlHqkj8Jd1XvUDj0PUId6XEb
+         TYQksoMq8SgWFHZRxwLqnpz8UX8ZONvgg/W0pt4D6QRQquLdZ2Nxni0Y7i0gfKegLx3F
+         rx2Hu9SuB+BMbJKEZWf6sNc3Y946mRABXtGLcKsOfxtQoRsl7jNztF8V9TclU7rwwV6R
+         whD8eHKAIa4XF3j0QY1/3EAAPNmOh7Wx3874DO/gc5f3WMnT+ac2orXiMgX0rEs51C4j
+         ONQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238743; x=1796843543;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
+        b=Mn9W+9KyFxiBpzEfTH0rCaroYZZxahjrazS1Shbne7SKpgwirYgmQ76bAYXrkFvW88
+         rYKuUXZ419x8Qj+fY/m0rfmrWFxCnID0ZtBbRtMjN9Glu1ybEfY19/n3/AcpHfQGwbkE
+         kgtLxS9VQcEsEcHvE3GJveZw0f3k4rCaU63pbxoOE/3vzs+0jLCy7Bb36DDAl/8VPr9l
+         htQt0Bd68gY2/wSDDWmPRLowy5chw+60T7wSzykqkaiSehw2/OHZwDcGh1cZ9rvg/snB
+         KcgmHZFBA2pbvd9FlxcZiGFv+L5a7mV7LKnveg/MXg7QWCXDzepBFd3axatTodRun2/Q
+         PuUw==
+X-Forwarded-Encrypted: i=1; AL+hErESy+Br2cRpIHXC3pWQ3v8YzHn3PWdMOCo/sQKQfZHHWfpPLGP3VPo4K6cZqjrtdan6R8ygJsxiGOd9G0A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GD/QUCsrOp+FxwnuLKpgxcSbXJbfM0g49glTgqhUmk8jlcbA+
+	Ua01rOnSUTElpAUICOh/0upgEhP35x+HZU3QjVIc4gx7Lz3Cx9kT90cy
+X-Gm-Gg: AZFdTZdKn/mu2sqe8I3gSOzNwacNhj8BnDIUYLFjCXXWYKDgQD4/R8UuigYprSEpsvW
+	qsuNZTAh5mA8rDmwh+8/ELI0K0UYl2xd8x0E/5QdjvELauPzn2S+0giRLbtJyALtLoENEYuOKG7
+	H5pdt535wYZDjpJw/tH7bzvVlrX7oYdGrhZS6EMFuMOLd1SYMb2Uv124WYqKVWv3DWM+2aNlC6Q
+	YbS6eLZfEYACi4epO589zUY3MtXh8khOA9Kxhm+IQWxRgjA5kuDOtyaPkbFWp6Yye7nAb8+/BHO
+	tK1r26uCxL7ieCX9928nHyJBkH/Cwmu7dHspj+0llvpe16BoKszhB/1egdPIx1ws1VSpyO4aro3
+	R/dec2AEFwFRMBHM8J4fHRJ/vssSJnyy4UTChX7W+C8GR/9hMQ1ElvTNdJ11oGZkGiECdIL/tZo
+	P4f712dvsUKgnS3fLfCElj6wtHDn9xrNyKlNupqtc6+yxhtHtpjPmuDit5tGUxu56C0RllcL1YV
+	YD2GUi5rTraQI4SfbvDYH3Is4Sma0mJoHioGhiCGjy9Tl9UBNKelO0mM/NtyxDO5isVjLjz6BKS
+	PJgabYzujdqV9BwF9rPNbRmKs3C97U1pyA==
+X-Received: by 2002:a05:690c:9b13:b0:8b3:47fd:a021 with SMTP id 00721157ae682-8b5204dd365mr176033867b3.75.1796238742775;
+        Wed, 02 Dec 2026 11:12:22 -0800 (PST)
+Received: from [10.0.0.48] ([71.69.222.122])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201ba5absm163240967b3.4.2026.12.02.11.12.21
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 11:12:22 -0800 (PST)
+Message-ID: <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
+Date: Wed, 2 Dec 2026 14:12:21 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,82 +92,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
-In-Reply-To: <undine-1796219381766788557-2cd50063816d16a4@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Wed, 2 Dec 2026 11:12:09 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pI0o_OcGvkUgmuiuAITeRz_AxzB-OfeF7wAhHhaWl_Mkp97eXkiWBh-v0
-Message-ID: <CAPhsuW6t--5o3e46-Jmmmhzo_nWQZBozXmiLjQOmvmO8ZYWFQQ@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	live-patching@vger.kernel.org, linux-arch@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
-	linux-riscv@lists.infradead.org, bpf@vger.kernel.org, rostedt@goodmis.org, 
-	mark.rutland@arm.com, peterz@infradead.org, tglx@kernel.org, 
-	frederic@kernel.org, paulmck@kernel.org, catalin.marinas@arm.com, 
-	will@kernel.org, maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com, 
-	chleroy@kernel.org, pjw@kernel.org, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
-	alex@ghiti.fr, ast@kernel.org, daniel@iogearbox.net, andrii@kernel.org, 
-	ojeda@kernel.org, kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
+ kernel
+To: Chuck Lever <cel@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>
+Cc: John Fastabend <john.fastabend@gmail.com>,
+ Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
+ Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
+ <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ Hannes Reinecke <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
+ linux-nvme@lists.infradead.org, Alistair Francis <alistair.francis@wdc.com>,
+ Martin Belanger <martin.belanger@dell.com>,
+ Daniel Pereira <danielmaraboo@gmail.com>
+References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
+ <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
+ <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
+ <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+Content-Language: en-US
+From: Martin Belanger <martin.nvme.dev@gmail.com>
+In-Reply-To: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Masami,
+Hi Chuck,
 
-Thanks for your review!
+On 12/2/26 13:51, Chuck Lever wrote:
+> Do you have a long-term plan for KeyUpdate for hardware offload?
 
-On Wed, Dec 2, 2026 at 6:49=E2=80=AFAM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
-[...]
->
-> In my view, ftrace operates on the following assumption: it is always
-> safe to call a standard `static inline` helper function from within a
-> function marked `notrace` (or from within the ftrace recursion-
-> protection path in code compiled for instrumentation).
+Not yet. Today the device path supports only TLS 1.2
+(tls_set_device_offload() rejects other versions), so a TLS 1.3
+socket always uses the software path. KeyUpdate in hardware needs TLS
+1.3 offload first. This does not affect the proposal: it works on the
+software path today.
 
-Hmm.. Do we really have the protection today? For example, on x86,
-__switch_to is marked with __notrace_funcgraph. But __switch_to
-calls switch_to_extra, which calls __switch_to_xtra, and __switch_to_xtra
-is actually traceable.  Is this a problem?
+The proposal keeps the door open. net/handshake does not depend on
+the record layer: it derives the next key and asks kTLS to install it
+at a record boundary. For a device, kTLS would pass that key to the
+driver instead of calling tls_set_sw_offload(). This needs a new
+driver operation. I have not looked at what the NICs support.
 
-> If the `notrace` designation were removed from an inline function, that
-> function - should it be generated as standalone code rather than being
-> inlined - would become subject to tracing. This could trigger recursion
-> within ftrace or fgraph. If this occurs before the recursion-protection
-> flag is set, it could even lead to infinite recursion.
->
-> In v3, there are still some problems here:
->
-> - Patch 12 marks tracing_gen_ctx() and tracing_gen_ctx_flags() notrace,
->   but arch_local_save_flags() and arch_irqs_disabled_flags() that they
->   call remain plain static inline on arm, csky, loongarch, mips, and
->   parisc.
-> - trace_test_and_set_recursion() reads current_thread_info() before
->   setting current->trace_recursion, yet current_thread_info() in
->   arch/microblaze/include/asm/thread_info.h is still plain static inline.
-> - Patch 14 marks is_kernel_text() notrace for core_kernel_text() (called
->   by the MIPS function graph tracer), but in_gate_area_no_mm() that it
->   calls remains plain static inline.
->
-> More importantly, there is a structural maintainability problem.
-> It is impossible to know in advance whether a `static inline` helper
-> function will actually be inlined or generated as standalone code.
-> Unlike `noinstr` on x86, there is no compile-time check tool
-> (such as objtool) detecting - across different architectures -
-> calls from a function marked `notrace` to a function that is
-> traceable.
+> The only concern is about dealing with mismatched tlshd and kernel
+> versions with regard to KeyUpdate support.
 
-To clarify, the motivation is not to trace functions marked with
-"inline". We observed the issue when we want to livepatch a
-function marked with "inline". If the function is actually inlined
-by the compiler, we will livepatch the callers of it, which works
-as-is. However, if the compiler decides not to inline this function,
-we need extra work for the livepatch (basically apply a bunch of
-s/inline/__always_inline/). This is not too difficult or too much
-work. However, I still don't think "inline" means "if not inlined,
-still not traceable/livepatchable".
+The prototype handles both cases:
 
-Thanks,
-Song
+- New tlshd, old kernel: tlshd checks the DONE policy of the kernel.
+  If the new attributes are missing, it does not send the secrets.
+- Old tlshd, new kernel: DONE has no secrets. net/handshake does not
+  register with kTLS, and the socket behaves as today.
+
+I will coordinate the attribute numbers with you. Attribute 4 stays
+reserved for your DONE_TAG.
+
+Martin
