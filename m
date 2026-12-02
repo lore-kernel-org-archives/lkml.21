@@ -1,65 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.142.180.65
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245028;
-	b=tjfTTtLOu2JGH1+1y0iBeWU0e9Zpfbee97H4fb8Fp6GUOjCK9HMVDFQRYcnkjcS6XrkJ
-	 mgVztNieQKhZ50R/eI/jA9s1twjJDjsVYSDs6NK2fE86b6eBvClhl/P9Sokx9456BpVje
-	 H0X8/MVjY8pctR1tqYH6slyEPbQg4nfrlynXJ0QTruk1/NJ549q7GadlincQWSQo3Zyd+
-	 UuC5WlmeNN7xESpen/uUgW2Z0DjfSKqwkTpcv0WN8Fwu/VKJIVY/fJES1LuIpkAxnSPxF
-	 z7Ueb16l+lr0YFaBfscyP7G7Y+6dZ46BqmvUTK5exs8df6FIByuihG0x58jef86eXYQ==
+	t=1796245038;
+	b=cpLXGA3Um1Tqi5Op1lT8B9HglzsvHV9nlKzZ4KMrlKOkN7Yep9jkAOpESqo00v95Wyv3
+	 0b/LD0P8NpVCn65/WhGBpv1GQoi8GzyU82ok1Rc/e72O+A4UOf4qxV06IJuFsGm3ZyNT5
+	 RP/yxQ8/U0mJWZ1yYlqtmpftuffP4+80suKw/ahsD/Z4kyJr0nNC17pzADpap+miadJ+Y
+	 ebX37up9ATncovnUvw0TxkXOF8iCGQuQq3jqDrhIo29Iz7optqwxgAI/O0RFBbwj/arEv
+	 0vd6u31wfSMzFa/nHLUxy9/t5h+G2QaiTxBYoXjsTS6gV8GvbY/vURG4vvjnVoP5wqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245028;
-	h=DMARC-Filter:Received:Date:From:To:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TE5QhEJmFvbPujzulIlEk5dnN9Bk4+2sc+BpgvuyaCg=;
-	b=19hqZzfe0kK38Y+SzESUUrya7rUnWyN51DRrFQhdCpqXTPEQvEjfcGDNio7Ge5y52wXs
-	 UW06Zgs+s+gEGmvyEah8UmqFK4vy5KNoMfrIHKOQrA6R4LK3knSuZkQuDjyf/LNlUrL9v
-	 haFRWweB6oxXozB+WUDm+v4S4c+xZWgbCjtFW15gLKSfizMQ0y34uDxLCAjN6CO/epCRu
-	 0/jjisayK61Va4VWZ1b/vk+JelticCwtBC3oT21xWjfnr7pa3VIwpxWbhaBSx5TfQZ5R+
-	 lhL0TaSu2LzaWw2tLbxt1A69JPH3qB4ck0lYX5u2BbnKSrWED9np7/n0TVI8WWfZKAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245038;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=N4FZFl/Z8gO1jZfSM8ZIpoeNbVP7frpqjUGIoVwqMp0=;
+	b=CNLR5TIiC5q4o7qJQZZ0Z2KbL7a4Q9+t8dQYghI2DIElSHA3I9qGtc8RTgT87lQTV++A
+	 XFOYRuCGFiORPuY4viyM7WjNRlu/XcB6ueLpOKnjndPKYQPGmz+fFqYXtG4ka7JUTKtxk
+	 OFA8nYxV32DfHE0JL51F5kDvBdRQtiR1JPJm0dBCFfRSNZZokiQ9CbFHlYwQsE070H0mx
+	 0WzDSWWj0pr8+HzxXxRc68GilsiyYe6oq5ZMZZFX3aCX5gV5aSVL+Tbgw7tHd1iIEL3c6
+	 AssDCMp6qt6EkVDE4btdicqW3awXhdVNharvZAnGtcRbh9xVwRko3IBQJv7fdHmTh2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=makrotopia.org;
-	spf=pass smtp.mailfrom=makrotopia.org;
-	arc=none smtp.remote-ip=185.142.180.65
-Received: from pidgin.makrotopia.org (pidgin.makrotopia.org [185.142.180.65])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oqFaVRK9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB22F606A322;
-	Wed,  2 Dec 2026 20:57:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB22F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=makrotopia.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=makrotopia.org
-Received: from local
-	by pidgin.makrotopia.org with esmtpsa (TLS1.3:TLS_AES_256_GCM_SHA384:256:X25519MLKEM768)
-	 (Exim 4.100.1)
-	(envelope-from <daniel@makrotopia.org>)
-	id 1xYpmw-000000004aY-30uX;
-	Wed, 02 Dec 2026 20:57:02 +0000
-Date: Wed, 2 Dec 2026 20:56:59 +0000
-From: Daniel Golle <daniel@makrotopia.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Kees Cook <kees+treewide@kernel.org>,
-	John Crispin <john@phrozen.org>,
-	Songjun Wu <songjun.wu@linux.intel.com>,
-	Yi xin Zhu <yzhu@maxlinear.com>,
-	Rahul Tanwar <rtanwar@maxlinear.com>, linux-kernel@vger.kernel.org,
-	linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org
-Subject: [PATCH 3/6] dt-bindings: timer: Convert intel,ce4100-hpet to DT
- schema
-Message-ID: <1f0ed22909f5051d243b02678e5ebc047e7119ae.1796234065.git.daniel@makrotopia.org>
-References: <cover.1796234065.git.daniel@makrotopia.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39CFC606A32F;
+	Wed,  2 Dec 2026 20:57:17 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=oqFaVRK9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D6021F00893;
+	Wed,  2 Dec 2026 20:57:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796245037;
+	bh=N4FZFl/Z8gO1jZfSM8ZIpoeNbVP7frpqjUGIoVwqMp0=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oqFaVRK9QnLNK3iuQqIftivqCz234EfgnKGq+zIyEuL8kylKSfwTRf8jgEpTBgexU
+	 SlQqJHmJ5dWeJbhlglExLzBsNc1mSQRvTZuiKYp6jdHTNJMhRP1Lz5NZZ6m1p2VJJt
+	 lA7m6RuTi2OcapFYRyXttqWamMwL5OARyf4oZwf8=
+Date: Wed, 2 Dec 2026 12:57:16 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Dan Carpenter <dan@pereq.eu>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>, Nicolai Stange
+ <nicstange@gmail.com>, Mimi Zohar <zohar@us.ibm.com>, Dmitry Kasatkin
+ <dmitry.kasatkin@intel.com>, Karthik Bhargavan <karthik@pereq.eu>,
+ =?ISO-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, Dmitry Kasatkin
+ <dmitry.kasatkin@gmail.com>
+Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
+Message-Id: <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
+In-Reply-To: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
+References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,78 +59,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796234065.git.daniel@makrotopia.org>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-Convert the binding of the HPET found in device tree described Intel
-SoCs to DT schema, so that device trees using it can be validated. The
-reg property, which the kernel reads to find the timer, becomes
-required.
+On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
 
-Signed-off-by: Daniel Golle <daniel@makrotopia.org>
----
- .../bindings/timer/intel,ce4100-hpet.yaml     | 37 +++++++++++++++++++
- .../devicetree/bindings/x86/timer.txt         |  6 ---
- 2 files changed, 37 insertions(+), 6 deletions(-)
- create mode 100644 Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
- delete mode 100644 Documentation/devicetree/bindings/x86/timer.txt
+> Pereq is doing formal verification work.  These are some bugs we found.
+> 
+> * Dereferencing an error pointer on the error path
+> * Not implementing the RFC correctly
+> * Allowing garbage bytes after a signature
+> 
+> Fixing the last two bugs is just about correctness and they don't
+> actually affect real life.
+> 
+>  lib/digsig.c | 11 +++++++++++
 
-diff --git a/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
-new file mode 100644
-index 0000000000000..bc89703ceb8f3
---- /dev/null
-+++ b/Documentation/devicetree/bindings/timer/intel,ce4100-hpet.yaml
-@@ -0,0 +1,37 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/timer/intel,ce4100-hpet.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Intel High Precision Event Timer (HPET)
-+
-+maintainers:
-+  - Daniel Golle <daniel@makrotopia.org>
-+
-+description:
-+  The HPET of Intel SoCs which are described by a device tree. Like other
-+  generic devices of these SoCs it carries the ce4100 name in its compatible
-+  because it first appeared in the CE4100 SoC.
-+
-+properties:
-+  compatible:
-+    const: intel,ce4100-hpet
-+
-+  reg:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    timer@fed00000 {
-+        compatible = "intel,ce4100-hpet";
-+        reg = <0xfed00000 0x200>;
-+    };
-+
-+...
-diff --git a/Documentation/devicetree/bindings/x86/timer.txt b/Documentation/devicetree/bindings/x86/timer.txt
-deleted file mode 100644
-index c688af58e3bdb..0000000000000
---- a/Documentation/devicetree/bindings/x86/timer.txt
-+++ /dev/null
-@@ -1,6 +0,0 @@
--Timers
--------
--
--* High Precision Event Timer (HPET)
--  Required property:
--     compatible = "intel,ce4100-hpet";
--- 
-2.56.1
+Thanks.
+
+hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
+Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
+linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
+LIBRARY CODE status: Supported
+hp2:/usr/src/mm> 
+
+Someone please change this!!
+
+Also, Dmitry wrote this in 2011 and may no longer be @intel.com.  Let's
+add his gmail.com identity.
+
