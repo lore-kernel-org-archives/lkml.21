@@ -1,67 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196743;
-	b=4Z1zljqruZ/X5bokYfU48io6eHauO8cc8bmFkowahFF04okryUoJQMnuq46ZB5rKP0bg
-	 TpinOMvVWsQ4aoQaYdqXnBHWLEhax25HVeEuwfFti+TnZu+lJueJiodwfA4ag7g3sQkE4
-	 /mFUyc/MFd/MgTBHa12h+TGzXmd6l0fd2xbS6BfSJLJs1vJTeEn/k+i+Jp4C+s+FyXXSN
-	 XAp6adQq8TcovMVNT8GKbu/tABEzM6Chb3FLkXLsXsUFj3rfwgpBp/MBsJCInEX6sjGDS
-	 XOKzBnfFtQwh5j83BcwL2KY6FZseCstClSCCwvmgn5YhhrO9ipiI6auPZeBEF74duFg==
+	t=1796196750;
+	b=QyBf/03Pkr2DTMWYTnl3TV9tYSYVshmnlYDd42i8aeZJ3vr7CykkQsqLflS569lTLaYL
+	 sq5YSWW6C3cBgs2nwLHQ9G9bRMqA2jkS88GjsrkXhs40AUlwZD24dz4eBIn2t76VSv1D/
+	 1b5PU5ljJsPt0MNdkCjdCUxxK35VzrXSjXtfF775XdqccsaovnCLubtsSf98t7ry5XsAh
+	 xuQcY7yCfhL+QjVVdlC//4CskWdldWOnjKVAeNj/kuhm6VSrEE2TH3pea3L0e6SeWe1cK
+	 hKJ/E2noU0s1wtGZ7vABGwwePZDG6MGWRc+ylU7nFDM2024BzdRKw6Uc0cEjCa1mmAw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196743;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version;
-	bh=uIG1qjdX9WGvLiitFg5U72UTJwgN5GQPXQWB43oHcw4=;
-	b=D/BFCIo+D0r3RVvSUI1qdd4QlZCz4cPmPW2z8aAA/mZc1/UPMevGwtLe7DcP2rX8NSBj
-	 8GPfAO1CapwBqRJYD70l39pNX03fic4A6NPpMliHU5NXSnXk/4/dbisj2R7sXuL7Sl/RL
-	 t9XUtms65UEKYleSxpi87fltaf0rAwv6p2o7rxYtDDojF9x2TLFCercuul4St23vC9HeE
-	 faGyDAAEoTcgGfB0xtBYWqT6Bf0nE7h8DOI1CVaYDtDCwNY6dfnbh+aZ8ACDNY1lMVH5+
-	 gHiMEZiCeu37gTKYicpcB/JYzWOxeTxPKNU3I61W8ErvyU+VR6IHrz8uZfwI9ut96Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196750;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Do7nIoqFcQgUl6NEdsrwogS+slDX8BnDrO5vF24Pg6U=;
+	b=fazJiYQp3mHWI4BzNUTuCgnY+QobigZ8KRA7ewMIKqZ8sPvGUfj1LQXlPpUTwhZtluYa
+	 Q8/vCafTMee6SQUHBPrUDwv3NaOV1oB/TQkIGnHLMVkLRzNTy2a66EWASQbCla7768Yif
+	 fhKsd+sz0zv4YcCk1WCbpP+1RTrX0x1xGVo3WaslpPpcEF8L6F/BJ8SZ3T8w8MxlS6wKb
+	 qaVLZWvQ4E2gcnApazveeAfTSCM6v4tD8S7PjXLToB6aCHXGMEIlRo3ZZ+UjVX2fukuis
+	 aM7UUsW3LjCJN4d2/mvoeLeW0uxFU/7RHz+wqBqRe7GxnJntUPFyC6CpJy6nHUO631g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=UtY5TxU7;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BDF01606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:32:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDF01606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hIoCfgzp;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D707B606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:32:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D707B606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=UtY5TxU7
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hIoCfgzp
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so6337125b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:32:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=UtY5TxU7H8LaUx8c5xKWh3uNmILS4aIFzaCTjN0qUxrEhD1Q5pEaRErxbuQxovVZWpfoNHDiLx8Vi
-	 aRv88tE2HpenYdymuK8WEEo5Nrp0ef1e3UZn6HNIt2a8pqTNsclgNK1+YCGDCqbmfdoOl4JYFeQMIA
-	 R0MsiCdN/3tZXicA=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b0fc97a778-9386e;
-	Wed, 02 Dec 2026 15:32:12 +0800 (CST)
-X-RM-TRANSID:2ee96b0fc97a778-9386e
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from [198.18.0.98] (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr09-12009 (RichMail) with SMTP id 2ee96b0fc97badd-3c77c;
-	Wed, 02 Dec 2026 15:32:12 +0800 (CST)
-X-RM-TRANSID:2ee96b0fc97badd-3c77c
-From: Xia Yan <yanxia@cmss.chinamobile.com>
-To: vkoul@kernel.org, linux-phy@lists.infradead.org
-Cc: neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de,
- p.zabel@pengutronix.de, ayaka@soulik.info, kishon@kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
- linux-kernel@vger.kernel.org, yana06070@163.com,
- sebastian.reichel@collabora.com
-Subject: [PATCH v3] phy: rockchip-usb: fix reset control leak
-Date: Wed, 02 Dec 2026 15:32:10 +0800
-Message-ID: <20261202073210.a9da63275a6d9eff.patch@cmss.chinamobile.com>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+        d=gmail.com; s=20260707; t=1796196749; x=1796801549; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Do7nIoqFcQgUl6NEdsrwogS+slDX8BnDrO5vF24Pg6U=;
+        b=hIoCfgzp9rbN3VsEKs0wpEaIxa/eHWIzjZRieMZI3TCjQlkchjI9ZtShALQh4bjdV9
+         wdTk/fQBvZp5rsHbYOYdguM2JFuyunTnw1u0u8oCnyJbE3DAu3KQZUtu+3D6ArkA6VTS
+         bRRUSn5iSxXKsen887KbDD0ihWJUvenlRxmTzhzoK4XvkjivTSQpTpp33ngAnKadVTzP
+         7kDPz2SxEgCwMi5stVcYpmQE404xHJKcTvUqz69CMpQz2CL/xr4aUL6iaz60pQTdpSHY
+         m3gY6DbvDBglfX2cZXQvb3MeKisWO6x9/9qWmh8NxySPkc94auXXycoBYrp5oyUWzR+s
+         lmjA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796196749; x=1796801549;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Do7nIoqFcQgUl6NEdsrwogS+slDX8BnDrO5vF24Pg6U=;
+        b=zll+HM2wBst4aXaTEveFOjdVXCAp7/k2qCCQtMDH56Z9bBzr+2SaPt+epsixco/21b
+         b0GZ6NX/PKVT1y5IwKnrW0MRGXXV9PqsyL6qUjSZIepP4YrZ+BP+9e8M3YcjetSDIXNn
+         d1zTb0Y8m/TQ/a1p1dWKaQISNkrK4YWiGrvgKRPx7prrpvEF8aPKlELeOG0jYV75iX9X
+         A8BdEEnDOaVIjTdnn+yldGJCW7n9sE+X7nqPLDSu5sg/atZJYx+9O/7JCCCDrihvlhm2
+         xSCokQ3w4Fj32p7cdMe9pOJqZ66KLhCMcauw5rhAbp5ndHF5AfIi1rPVFU6tXJegNCko
+         LxjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGINjXpPfMVDK74ILQwncQKKsCEUPdXfK5nrS5yfMQSVX4xON1GUNQIEfbJhe6xea3D/bhmS6gOMyK0omo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+PqxTH2Gt8vdtvCsgxuXtxNlD1xRTVXAms0UjiV+EYiYE1fj2
+	VXWa6dRBN1YMDGPkJFpCW2tRrEgOtlD780V2OMMHFvbu0D/teaqjqSa+
+X-Gm-Gg: AZFdTZcZ9FNzk+CNxSYTZA48CY0ohaLIXsUqqKnb+XdXUFl/aAozkammyInWjvp/5ae
+	JhhRrkecePU5t4ewVZGc2+OmLQRopu9vmWq/dI7BM/nRUg8y1gBy4KmNBLPo9+fitPVCujijmYA
+	abo/xdEnnBSYMA1BPSXgMesBtibZHrymfHVtrB3WBRjKtVirNxOsa/wosefXRxeTEwUYUVtx7+J
+	o6rGq7jTnbJZD54k6vYQ09CaR7SMRFH4jXoqFQfMlA+Orif9OiwfmYFdPxu0guMi0SNfjF8dobV
+	/lQ5doJw16ZLog59rtNE7jt8SkPQMOXAUNsSZFmtsNTL3irLE4Aj45we65oIAqwo25UriUqPX1x
+	sp9rl2pg4mUd8qYvINLq8ZbKpCUkzNXKz6n9L3xVM0A8kUvKKRAZs5fAITj1Ni3RHm0SiHztTZ+
+	jlF0XVnkmyqCcWt8hEJnDzaW9sm/tWTevJf9qJWEmj7xK8SBGLx0l+nVr5klKJBeYvUAHmCiq7o
+	CCaY4bX3U3eo0quFcZSeYH0MPHULQmleAiGrdAwUHQ9016j+oMyX5fFkUw0oGje5+ynC0/+UCVs
+	ptIcA5zObXQVm61rg6txvyc/tu+bfA9+Dr/ae2dNQhtWeohbPM7+M9uQhKEkFSQIGcPR5nES+ee
+	DuK6twfVsWefwenm8oKzt/c+lvbjtKEs7/WMOTY7A
+X-Received: by 2002:a05:6a00:2888:b0:89e:89f5:18eb with SMTP id d2e1a72fcca58-8c87baca1a4mr38317118b3a.15.1796196748954;
+        Tue, 01 Dec 2026 23:32:28 -0800 (PST)
+Received: from nugod-NUC15CRHU5.tail9f095a.ts.net ([218.237.104.87])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87392d408sm21170107b3a.44.2026.12.01.23.32.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 23:32:28 -0800 (PST)
+From: HyeongJun An <sammiee5311@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Mark Brown <broonie@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-sound@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	HyeongJun An <sammiee5311@gmail.com>
+Subject: [PATCH 1/4] ALSA: seq: ump: Don't leave the bank LSB in a MIDI 1.0 program change
+Date: Wed,  2 Dec 2026 16:32:12 +0900
+Message-ID: <20261202073215.2588603-2-sammiee5311@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202073215.2588603-1-sammiee5311@gmail.com>
+References: <20261202073215.2588603-1-sammiee5311@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,79 +103,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-rockchip_usb_phy_init() acquires a reset control from each PHY child
-node but never releases it on probe failure or driver detach.
+The cvt_ump_midi2_to_midi1() sends a MIDI 2.0 program change with a
+valid bank as two bank select CCs and a program change, all built in the
+same packet. The CC data byte is the reserved byte of a MIDI 1.0 program
+change, so the program change keeps the bank LSB there:
 
-The leaked exclusive control prevents a later probe from acquiring
-the same reset. Since lookup errors are converted to NULL, subsequent
-PHY reset calls silently skip the hardware reset.
+  MIDI 2.0: 0x40c00001 0x05000102 (program 5, bank 1/2)
+  MIDI 1.0: 0x20b00001, 0x20b02002, 0x20c00502
 
-Move the lookup after devm_phy_create() and use
-devm_reset_control_get_exclusive() with the PHY device. Its firmware
-node is the original PHY child node,
-so this keeps the lookup on the same node and releases the control
-when the PHY device is released. Keep the existing handling of lookup
-errors.
+A UMP MIDI 1.0 client then gets a program change with a non-zero
+reserved byte. Clear it before the program change is sent.
 
-Found during review of reset-control lifetimes.
-
-Build-tested the driver object directly on x86_64 with W=1 and reset
-support enabled. No ARM or hardware testing.
-
-Fixes: 0f74ab59ce87 ("phy: rockchip-usb: use rockchip_usb_phy_reset to reset phy during wakeup")
-Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
-
+Fixes: 8a42886cae30 ("ALSA: seq: Fix missing bank setup between MIDI1/MIDI2 UMP conversion")
+Signed-off-by: HyeongJun An <sammiee5311@gmail.com>
 ---
+ sound/core/seq/seq_ump_convert.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Changes in v3:
-- Use devm_reset_control_get_exclusive() as suggested by Sebastian
-  Reichel. This replaces the deprecated wrapper used in v2 and keeps
-  the same exclusive reset semantics and device-managed lifetime.
-
-Changes in v2:
-- Drop the stable Cc as requested by Manivannan Sadhasivam.
-- Get the reset through the PHY device after devm_phy_create(),
-  replacing the custom reset_control_put() action from v1.
-
-v2: https://lore.kernel.org/linux-phy/20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com/
-Review: https://lore.kernel.org/linux-phy/aw9loPglDzKaZI6u@venus/
-v1: https://lore.kernel.org/linux-phy/20261115042640.426517-1-yanxia@cmss.chinamobile.com/
-
- drivers/phy/rockchip/phy-rockchip-usb.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
-
-diff --git a/drivers/phy/rockchip/phy-rockchip-usb.c b/drivers/phy/rockchip/phy-rockchip-usb.c
-index c5a2853a63d3..b61dffd1b7a6 100644
---- a/drivers/phy/rockchip/phy-rockchip-usb.c
-+++ b/drivers/phy/rockchip/phy-rockchip-usb.c
-@@ -218,10 +218,6 @@ static int rockchip_usb_phy_init(struct rockchip_usb_phy_base *base,
- 		return -EINVAL;
- 	}
- 
--	rk_phy->reset = of_reset_control_get(child, "phy-reset");
--	if (IS_ERR(rk_phy->reset))
--		rk_phy->reset = NULL;
--
- 	rk_phy->reg_offset = reg_offset;
- 
- 	rk_phy->clk = of_clk_get_by_name(child, "phyclk");
-@@ -285,6 +281,11 @@ static int rockchip_usb_phy_init(struct rockchip_usb_phy_base *base,
- 	}
- 	phy_set_drvdata(rk_phy->phy, rk_phy);
- 
-+	rk_phy->reset = devm_reset_control_get_exclusive(&rk_phy->phy->dev,
-+							 "phy-reset");
-+	if (IS_ERR(rk_phy->reset))
-+		rk_phy->reset = NULL;
-+
- 	rk_phy->vbus = devm_regulator_get_optional(&rk_phy->phy->dev, "vbus");
- 	if (IS_ERR(rk_phy->vbus)) {
- 		if (PTR_ERR(rk_phy->vbus) == -EPROBE_DEFER)
-
-base-commit: 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3
+diff --git a/sound/core/seq/seq_ump_convert.c b/sound/core/seq/seq_ump_convert.c
+index e76fdb54df175..602afb5a0f285 100644
+--- a/sound/core/seq/seq_ump_convert.c
++++ b/sound/core/seq/seq_ump_convert.c
+@@ -520,6 +520,7 @@ static int cvt_ump_midi2_to_midi1(struct snd_seq_client *dest,
+ 			if (err < 0)
+ 				return err;
+ 			midi1->note.status = midi2->note.status;
++			midi1->cc.data = 0;
+ 		}
+ 		midi1->pg.program = midi2->pg.program;
+ 		break;
 -- 
 2.43.0
-
-
 
