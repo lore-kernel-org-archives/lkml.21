@@ -1,62 +1,52 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204792;
-	b=YUMgHIcl7yF3jOaoPydpS2Xu4Z7ROXPLUWokuFrBVALsjrvl8hpwHjvXhjrb9C+GmSzb
-	 pl/1bn7lo/fBPygTY1cevCacCJY7w3OA5CQN/TNcw9yyC+wTmlM5K1n7WSZ9k74if1E6o
-	 fds6st81nNlhutYXWTXd6AiQrJ7J3IvANP1kmzNJR5sP+a29cps0WTMoOx23G3rRdddNa
-	 nnZJ6GMRNEnneLSkw9vzfwEvoOurtz6yXUh4+cn93vOiQ/ZywkGwAECOY1xYXBU5SymaO
-	 PIf5KDC9by6PE9ay8ZqqFoU9ER+Paa44O9OpZbG3KaTOOXdXHzGuXEJmbVDdUKiEarQ==
+	t=1796204881;
+	b=i/d0OEHeT5rAD3KdQhPrdz1B9U82lAXdkQvRSnmabrvCO4tv3AZ7fvonjP2Z+FPR5ppd
+	 GRYYHc5Pd5Sw11bNkoSSEXJ1aWexO6vTohjNa9ZDEZ1lYNiBFuloYfQ7Bbhm/COTfuZaV
+	 O8NDtHI+w92wbCFvgfwiltzyDL0rEfJBmdjqM6PEzY5ifaLHxgYPfpfkegUyH7yoQ8f61
+	 vplCnPZDL2HJszEdpKIRBJZP6XpCGvZZhWgyANns89qCJQ7URgfZi9YLWvpBdxeRsq7au
+	 siGBGDLQBSGpJOGuFXDCudPE+qq/pmqpp0YSMfT3elllJ3KsCTHuULo51wk8iIyBk3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204881;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=pNWG15Tgu5fPfTLsyFVCDWLTHo4Za6LvIvcz7di1Ebg=;
-	b=Ole0L2hinqi7R/jRNzpnY1iNCUea2UAM/grHox8qDNho8ZL/3Q+siPWUimN/DFnrDDxl
-	 w35K9JK7g8tXnfR+UFE9zgPdPRxcUTh1XebEcBfvx/NcyNlv41ndXHqpMNmYNFDVm8Jzk
-	 GKon0mFX09cAeZrWMiu61hw65qcSdT+sH4+7sAXMFQD4zvw885Epr9lzjly1wUlnm/AX6
-	 srcgXwd26jqKnnc5w/BkZFBTooh6e/19JgQM+fQ47Em5bLW5hrzDqZ36L8AbctKGCuxMK
-	 w6n3z2h+5U2H5VpzTA4st7JXQKJpdk0t1Po+lUc4He5Mu5JqkUUN6A7uYrhW4INFmhw==
+	bh=vPJ5sfmtENpY3DInMNzEYqplD8TLwWDf8y0Oe3dJbYA=;
+	b=HvuYOk92V/+8UlINYbohmOu8k2npgtWFklgn8bxgJaayKVySMuILPskMQdqP43bx/1pJ
+	 NQkTlz6FYFvFEbJZ7BlpSQmWq1PCuNcgiErWEp0gHpIL7pExQy1WrP/iF3x37zwwBDIF8
+	 UdsSjbHR8flUQXAsdcG5poTrhYtLawKHMJgMoixe26NE5ZcZYkMsF6RQm2OUDXu6z4lw6
+	 xe7Ca2QMO/GiMGU6ca/Sdr3KptW7W05yVnXTQeUV1N4BfkD2ne8dnWbBJO7AhI9p7R6rY
+	 kfW9mPRgW3lHI8gIWdEXsKVTxUbEQDor7F8797b/rni0I8OVbYVijTXS19GcxXZdJuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPBCSHos;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t+4ZWRvo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9146606A31A;
-	Wed,  2 Dec 2026 09:46:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23F48606A33B;
+	Wed,  2 Dec 2026 09:48:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPBCSHos
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACEB91F00893;
-	Wed,  2 Dec 2026 09:46:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204792;
-	bh=pNWG15Tgu5fPfTLsyFVCDWLTHo4Za6LvIvcz7di1Ebg=;
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=t+4ZWRvo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF9A51F000C1;
+	Wed,  2 Dec 2026 09:47:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796204880;
+	bh=vPJ5sfmtENpY3DInMNzEYqplD8TLwWDf8y0Oe3dJbYA=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dPBCSHosj2EWdomVUCyyGk+b+p3+O7PIG2lGbFr4cToJvB3TmwOsdj7owO3jkPRpW
-	 dgUUu17NpdfrygZ32NtSqTJcUIaShzfRL8CHN2Y7wVHwcXZqB38YWUCG8XOfaDv0Gf
-	 8LFX42NhoVcpT5Ho9BY6B+5BAr9DAM/kYrLNPDcTSdCFhsBZcyQ1ZNOskwwBv4cLSh
-	 wanP2PuZNGV/rsXqJBXPr+V7lyTgxbfpLuIJc2rdvO3Ap03zh+21uLAxkeKE/yo22U
-	 Up6R32pjeEyNrQPlP/GdA5uBN2K9d7AYaw+kl4B0oph83oJXeFkPwPUaxtEiADlwIs
-	 yca48OjnUvJXA==
-Date: Wed, 2 Dec 2026 10:46:23 +0100
-From: Christian Brauner <brauner@kernel.org>
-To: Shakeel Butt <shakeel.butt@linux.dev>, Tejun Heo <tj@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Christoph Hellwig <hch@lst.de>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Michal Koutny <mkoutny@suse.com>, 
-	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Muchun Song <muchun.song@linux.dev>, Jan Kara <jack@suse.cz>, Matthew Wilcox <willy@infradead.org>, 
-	David Hildenbrand <david@kernel.org>, Vlastimil Babka <vbabka@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Nico Pache <nico.pache@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Meta kernel team <kernel-team@meta.com>, cgroups@vger.kernel.org, linux-mm@kvack.org, 
-	linux-fsdevel@vger.kernel.org, linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH 3/7] mm, fs: handle memory.high overage in buffered
- reads and writes
-Message-ID: <20261202-entgleisen-erlitt-seelenruhig-b2b94243cd9b@brauner>
-References: <20261122024737.2741569-1-shakeel.butt@linux.dev>
- <20261122024737.2741569-4-shakeel.butt@linux.dev>
+	b=t+4ZWRvoDi304vyq1NpaLLhKpRp5Dt80c2SnlspF3USLjd+SbFLL6RAbuFHP8uaG4
+	 78vn85DtHFjGTB/BGICshHRYMc1yn/0I8sKfQheL3lzeFkeYjjctslQcfa2sD0Jxwt
+	 kQIHtufzDi4SCL+qVWTGDPX/UKd1mbjCf2m4b96I=
+Date: Wed, 2 Dec 2026 10:47:57 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Rahul Priolkar <rahul.priolkar@asu.edu>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH] tty: sysrq: serialize sysrq_toggle_support()
+Message-ID: <2026120219-colonize-pouring-2b95@gregkh>
+References: <2026120242-corridor-chase-3d79@gregkh>
+ <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,18 +56,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261122024737.2741569-4-shakeel.butt@linux.dev>
+In-Reply-To: <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
 
-On Sat, Nov 21, 2026 at 06:47:33PM -0800, Shakeel Butt wrote:
-> Writers hold the inode's i_rwsem there, and dirty throttling already
-> sleeps under it.
-> +		/*
-> +		 * A large write can charge a lot before the task returns to
-> +		 * userspace. Handle memory.high overage here too.
-> +		 */
-> +		if (!(iter->flags & IOMAP_NOWAIT))
-> +			mem_cgroup_over_high_throttle(high_gfp);
+On Wed, Dec 02, 2026 at 01:23:06AM -0800, Rahul Priolkar wrote:
+> Hi,
+> 
+> Thanks for the response. Here's the patch.
+> 
+> -- >8 --
+> 
+> Concurrent enable-mask updates in sysrq_toggle_support() can both
+> register the static SysRq input handler, corrupting input_handler_list.
+> 
+> Serialize the mask update and the corresponding handler registration or
+> unregistration with a mutex. Both callers run in process context.
+> 
+> Fixes: 97f5f0cd8cd0 ("Input: implement SysRq as a separate input handler")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Rahul Priolkar <rahul.priolkar@asu.edu>
+> ---
+>  drivers/tty/sysrq.c | 10 ++++++++--
+>  1 file changed, 8 insertions(+), 2 deletions(-)
+> 
+> diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
+> index f4571d05b..882d7ae43 100644
+> --- a/drivers/tty/sysrq.c
+> +++ b/drivers/tty/sysrq.c
+> @@ -1100,11 +1100,17 @@ static inline void sysrq_unregister_handler(void)
+>  
+>  #endif /* CONFIG_INPUT */
+>  
+> +/* Serializes enable-mask updates with the handler (un)registration they imply. */
+> +static DEFINE_MUTEX(sysrq_toggle_mutex);
+> +
+>  int sysrq_toggle_support(int enable_mask)
+>  {
+> -	bool was_enabled = sysrq_on();
+> +	bool was_enabled;
+>  
+> -	sysrq_enabled = enable_mask;
+> +	guard(mutex)(&sysrq_toggle_mutex);
+> +
+> +	was_enabled = sysrq_on();
+> +	WRITE_ONCE(sysrq_enabled, enable_mask);
 
-Seems fine to me. Christoph should take a look though.
+Why WRITE_ONCE if you have a mutex?
+
+And you have a mutex that only works for writing?
+
+what exactly is the "bug" here you are trying to fix?
+
+confused,
+
+greg k-h
