@@ -1,116 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191588;
-	b=kivCQn+EMIeQD5VNVTGiDzROMGAXAicSB4rpIMlzLp5c8LfxYQCVINJNeg8RasJcaG7R
-	 Jlc3X9AUHimlEyEfJtcia/Ym2R2b6Q+/f6qU/ni4af3unO7pihkxVoR56P/1OxCZf2JQE
-	 Doj4DM5TzV3XrhS1yEzpEI81o+Cy3jp/67Lnu4/sK787S/TzfSJZrW6G2pKnAUJypQcLq
-	 kzMGP7yGqEGDcdilqXIAbsaNSqhjzGLQm9ladKZGoFBSt3XDOSJNPc6PXvDeQPZXo0izW
-	 1ubypb/XWGCYjUiIuyKYyzNN7nYA1CC643iLvJ2uvPH6x1Z7R1wVppysh3wlDmiX4Ew==
+	t=1796191591;
+	b=uUjUnbe7pX3exPWH1R4hipt94wt4U7PwjWBB9nI9+TZTAkH5XomPyTigNJimT1pxy+m8
+	 l5Ul0gfUFkbN3ioT3vNb1rcg6SUxZHO5F2J/rOLx40cV3GfzElqSrMYBvXH5jnf4Yw0s+
+	 SQ9JC7SrSxubAopj34FSILd82gQOY/2iXgS8UFotC/uOC8UgS0MUKJ22itaca+gqjhW9u
+	 Rkcb6OrPlvIisODbOb19WtqrJA/QmWEiLrgClwHOptrAp4BXLlgXPLUdXhUVvxk//2Njd
+	 0exF5aTbqYl3OgEtHOXi0LOiW5detzJerVh4YhVBH3AXLLk485JDL7UqZJRq3gw1Mgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191588;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191591;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
 	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
 	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
 	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
 	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=Wtg5Fp/LAl0ZyClgnrdwaJhGly95seqXEaSB/re80KE=;
-	b=cJ9v2AH3WcA8FEu4CTebgvMfnqIzZ6ECo05iarkYKqqjElcQ1h2ypBtq5rX7XOYfqqsj
-	 8JXC1l89MOnOKzgwFDfpnpy/mCxVwSDbHnzZ382RkrN2gcNPx6KWqUgCwd9HaeGxCGZ34
-	 j12wUUuru9bCN/zzMQAmohkqvZf/E2MnK40bsV6y/eicm+kKfsfEdTUye2XosZM1OB+WY
-	 qA1/2GksbEbF+fIBMoNvKZBzF227i8LTJtLKuXjCJR606Cvy1XbVStrX+RM4LDsoTaz2/
-	 9EDlDDyTJqG8k+3tFVwyKd9I6OcqIhkbgoL6MPKdD/GyLw/IA9Vdnud0O++jLV3SHuw==
+	bh=rEzDiJ91EBd60audBBcKrWia5F/bd8qWB8nFikamAuc=;
+	b=iKYIEILdcxqb7vsVb9nspK2rvBRZfN8jS0AGHWjlowDOwMKB1iE6rP8Z7dv/WIAV3CUi
+	 mHNxPFA0V/ur5ND/d9a14vqVBtTRTaSrkVp0ODRsfARI8205HUfjoADMnHeOnWjQNsjpM
+	 NM0G9Rc4QTkmjvZ4cLMVwdOyI4bVA/efqFjU99DwdTCZ2O2dq5M1B6h/sBPMY6J4Kx4GQ
+	 gckN95wMyvRvN9chT6YIDjRlnrP8V6griFV0ITxo+ETQ3MMLprS+MatY4MkExwkeJXJMK
+	 HgCBXDHj+Fyb/VVgY1Cl2w4DuaW8HX2WMcoRyVhT5buF00DeJS1f29h7uK1jX4cnFPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=ownmail.net;
 	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=A44uoeqh;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Q4ZmEpWk;
-	arc=none smtp.remote-ip=103.168.172.150
-Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=aPVOIBp+;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=dlezcnPv;
+	arc=none smtp.remote-ip=103.168.172.157
+Received: from fhigh-a6-smtp.messagingengine.com (fhigh-a6-smtp.messagingengine.com [103.168.172.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A10C4606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:06:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A10C4606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3551606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:06:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3551606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=A44uoeqh;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Q4ZmEpWk
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfout.phl.internal (Postfix) with ESMTP id C8007EC0064
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:06:26 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 01:06:26 -0500
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=aPVOIBp+;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=dlezcnPv
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 01EBE1400176
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:06:30 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 01:06:30 -0500
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
 	cc:content-transfer-encoding:content-type:date:date:from:from
 	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796191586;
-	 x=1796277986; bh=Wtg5Fp/LAl0ZyClgnrdwaJhGly95seqXEaSB/re80KE=; b=
-	A44uoeqhtOeiLEdNYEZR/fqngWwuoQX/s1hDvCRKRyOIKNt67Lcmxcdm7GvRzfkV
-	4f2VyXO9T7l8SGwDceQcimPTKnCZakOE2obhBl7uek9NTZ89hUxYJCg6O1lTmors
-	g3Igymc5ns6ohavmlmpT6+BalsV6Not12t8xVaLJqUoNs8/BvrHF+3An/AFNlv4Q
-	LCazlNnNu+vusl2c4ZthERcPcOwPplYBCvrgByBALSWY4sYIHu7es2fe4U5+kCjM
-	Dt6j6MfUp1R5DiFP7/K3Oc0pXXPrZE/zulbcYrP83maCN5unCaJPnBrZBx4ZkJP6
-	yOloO8KRRS3sWvTVZ2v0ng==
+	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796191589;
+	 x=1796277989; bh=rEzDiJ91EBd60audBBcKrWia5F/bd8qWB8nFikamAuc=; b=
+	aPVOIBp+e5FYt05EYvY02f4l7G+2QOIRLM+EajYeYU+CssojljiRxzt9NDq9fCjl
+	opvMK212hGcPCnlnDii+GdCRT/3W5Lq0ZXxFKDGZEHS4N4BPmhxjmTJ/aUOctieF
+	7zhR8cnbdWN5AEzQnJAgOQRXk86b6B2MnPWhzGkWl0T4eGKcH0HN8Tq22PBHv/Vd
+	Q/nvOrbdpn2bNx7gvEYjUcdee0PhNw4rdliHxybBka1xtdceHI85QBnQbiLEM/f/
+	1tduoGdgLMfnxUDtxg4ppjH0v0VxcsnS9KUkMvjPVN8S5a+augKiJEE7DHnz6KAg
+	37VnDpCtYk2PWZOPLsv5vA==
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
 	messagingengine.com; h=cc:content-transfer-encoding:content-type
 	:date:date:feedback-id:feedback-id:from:from:in-reply-to
 	:in-reply-to:message-id:mime-version:references:reply-to
 	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796191586; x=1796277986; bh=W
-	tg5Fp/LAl0ZyClgnrdwaJhGly95seqXEaSB/re80KE=; b=Q4ZmEpWkCKOoCpWdZ
-	itXVYm6L/AkfZWeqExWp8VI7QEbrncjfuETEpKr9g6SZGbUcW1FS40ro8TCdhGt2
-	ZiX41FL1erF62U+bKohfEXEgQC2fzJLBGf1RZaoFyCwUN5rMQzOnNX70IvI7V3wH
-	LH1yAH1/3ael6ncYMDMPqDz3EeenCPN1GiHIcY2FfRz4gXihiRrqe/1fiBf7DVck
-	gSifvpDZRDvXS48tGlGv+LjbiJ/9TGGi8zsPX+VDWWQ2IzKUTTS+uxzqlSFbV7kh
-	6EavnkXRRtRP6Mpln2BXR1AB54SbaABQ2LERE5SUitP82CcxnNDZq8NYAUDcCct2
-	lRAWA==
+	:x-me-sender:x-sasl-enc; s=fm3; t=1796191589; x=1796277989; bh=r
+	EzDiJ91EBd60audBBcKrWia5F/bd8qWB8nFikamAuc=; b=dlezcnPvkY4p8DoXo
+	xiegXyT/DK+1r84+UeIMrB9XxQvaxVI5SuNQ64E4JZE0VrmyU/OiefoNjF8u+BdS
+	J20mQGezqN4XotMeafp4jehW9TGJ2bvArdUhDHHk+x9NWFMwkOxXUfY9JDrv8xUw
+	GxxYRviLpcn1qh72Mw6o+6jXjTXDeyfT/RrkwSRIldVZJ0r4LWr6qy8DRUU75Ouw
+	He7Z/4zSdGExyh6/EGs7g6IFzbl1hP3aXqUHqVsELFrf9vgCVLqjHGB1mLMsODhZ
+	Dme6rv7Cd/G240qdOsS7RsymdO9t0MLkNY16kfgG6XTvLbd80OXu+l+j/qzBE4Om
+	V3wFA==
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796191586; d=ownmail.net;
+DKIM2-Signature: i=1; m=1; t=1796191589; d=ownmail.net;
 	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
 	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Roj2jsu0Zkh1yBFgJlu4EIYOv92ZwmQb9Lt5kkM4Yui15PO
-	gsKSXg9ykBq8ErxA1kwh5iWDkBbd4Ouq9InEagO2Sw8PZGFP8qn51JlhYyEC2tCQ
-	PfzNy6L84xrfg8c54UQI9vqP670LRWNGK3N6Y7oNNGIdPbuBOFK/0oHvSHbWxKa3
-	zzowTtzKVVZG4U4op6VDLUssLA4YTRifdDhiqV6B1Lpo6QwOXr0FzE35CqAeLe5v
-	rmJOIne/UgKI9eyDffunshBajBXGytD2tKYJv0nqGWcQFu6q2ga/tjYiW1kfuCjf
-	gQ77bu7dtmA4C2zw8sXPufv/TcXyv+QVBr/KQ3w==;
+	s=fm3:rsa-sha256:T/rQguSF9ldyu3nSlabPQqxFaPtxTuyZj/PFUboUCKyA84t
+	8Wpr7LHmBL0wwp4IaW1xvivn3te9oA5AsO4z/6+P8Ns2jQzawpXO9m47lsYvUUyl
+	xOeYpKe1PHmcb58OLtteczGcmdbrZRGEEw3HdTKITjk/P2hqTETyQVZwTJgOAQ8a
+	Nb1WvP+rIf52hQtq8WnA3V3Unv7H5FCCr9fx5raLqPl+l/8tmyh3fZlk0sM89lZf
+	JaeRk9gRoeES9kRrV0+KFNICGoNtVcASlm4qxLuL4TqCvxgZWiJ6DixCRBTNnurz
+	mDuT69HGwlyePVzd6QY5Q80OdAItXSnVok9GgTA==;
 X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
 	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
 	action=mi-m=1; hc=11;
 	hn=content-transfer-encoding,date,feedback-id,from,in-reply-to,
 	message-id,mime-version,references,reply-to,subject,to;
-Message-Instance: m=1; h=sha256:pPPVVu+CExzUfzZvwT+ScmV6lhC66XwQyolew/I/cu0=:COdmkzCbOkcNZYbCLNnaIDViYP0Lke+MSKwdK0sQupw=;
-X-ME-Sender: <xms:YrUPa9tU75JsFFwSMPzYyuS45HF9GdNdj3r3XZL2a5xJLm39e8RzaQ>
-    <xme:YrUPa9b3p2CEEzJIuJiDktG75fCxvEPrqsM21APm7I9AmpPH6e5JZR2sTignsTOxA
-    BNPb-G3z4PKLuyT6WWWgwGpAtd5amqwiK57qF_vlQMqwTr7LA>
-X-ME-Received: <xmr:YrUPa2Y1mZnibTjbCCJJHlxPwEn2hjLAQaoc-1MS84IY8DTRmRLr9RlCGtPSbIM9q3uzVvOpxgoz2MGi6AvyjkpPBwCk4ng>
+Message-Instance: m=1; h=sha256:yNdRmTCOa0uUdb2bTffgwpA0RqTnH4Tzh80Iakz6Dd8=:vKt1JCtiaYMyrG3Q1g/HAoe0lfoyqAIM6CIuT37YMTs=;
+X-ME-Sender: <xms:ZbUPazxlFlefcXu2odVgeaWIkM6d0Wyw3SGemNa7SQSz29qsgCdUdA>
+    <xme:ZbUPayMXbTW0XqQXbazHEN56yifJmK9NLDyvO0pGV699RQHwRqvszWGBE-lCSFGYc
+    gvWDsGNaUKF69z2xRClqCS9GOIspkrTXHgkUimmAB1yU5B6-sg>
+X-ME-Received: <xmr:ZbUPay-3ouytd15bkg91heGYUPu7zaYK37vzZ29Ig98ghU2LbQWUMdz_QvIxnVqadk3RaYLf2seTIae2_SiXpW5iwRJ_kls>
 X-ME-Proxy-Cause: dmFkZTE3yiVLxYK42+gUVc7HGVov1LwIym7ckVXhOzQmSDGzgvnVOY8BBe/GemA26GgpmS
     exCy7yEPlRNGJhyykSBLSL4nLgyA7ZUXcxjiawv+EwdXS9WrxoQyzjmwXk39CQQ9TGCi+f
     HUvTkNde2EYwnVRonIEJG95sbHBI8uQb/mt++1p6tEOjnekZ63TYZpyS1znTRnopppZMH1
     T78arByB2n3UXYhbyAMPvgzHgu7WQDdEbptSXA2NwnLi+lcUKiGcqppy9dB/XhgGs1RZ3R
-    n2zD5RZR0mVY1nArAnFdutZj7LzOvzqg31GfEdWwLk+YLNzwQLH++82YT8Sj5cCysy1tPc
-    HntvXVhP0ExYQiqwWKqeDRL7L2mWWocpAWNLpDc8THrWWW9v/LgiCE9OzHdaWrEfqQw+md
-    /bUq0CyqmsjzmlrvATX+1GYW/QSwcjVdUJjCgy4auR0LlW0oW9duGeOhxjJknV+dG+yslX
-    Vfk/bgESHQ36lm6v48O0jyIFVlEd6wZ3wySCuzD8m5KfkZP1oFc+duQ1x97j0Nv7Njn7jS
-    uzJNo0EJXIks5302opF1+yHnpuW5S26dKpQ483fD8xVk5j4VdbeNT1+kA59siQa4qfOIzw
-    uNEpPBBRapM7iqh2Pmow2+iZRN51VZfoYZJef7fzWVNC5VKNhqNsg7Ezapzg
-X-ME-Proxy: <xmx:YrUPa5XhsiLQVP11YbOZT6yypEU4IF9Bx3XsePOkGJ9aGHBkeI2RIw>
-    <xmx:YrUPa93fVkmnTfQwi11TX_1UkL7KI8eRXYz2G84EgGV3oQosUk-SDA>
-    <xmx:YrUPawbMhA6MD_V2Z75IsAGTRg_ETqzW36ZPqswU59JzceXsF4-IXA>
-    <xmx:YrUPawpMX9b0eqoIaclJ405eTfu4jc_miWPHcjiRaHCKDSi1SlMTmQ>
-    <xmx:YrUPa0fApq7Ue1ZUz9ygpWm0c0WQHRWMqKMdEooPO9wnnTb_AVHAvbhE>
+    n2zD5RZR0mVY1nArAnFdutZj7LzOvzqg31GfEdWwLk+YLNzwQLH++82YT8Sj5cCysy1tsl
+    RK3z2mC/gUsSTa8B4cdv5tjA+73s/8F2AjxTDPd3VW5akIaQiIT+rEqWo0RQLW54HqE3Lw
+    9v5YQ4nb1XIfiAqWMYWjnPsum6Mw1HVhY60kCoaeY6hILwOxScAuJhjv7dK8ERCvXyBiCo
+    ShltgpGJbwIBYCA4zaIq8/6hNFBldZv1FNRpAxIvpm1EcbrLAcWUxtxePbB2Xkjnpmc7we
+    7V3QSxo2HY6fHw3OzM8LuUA+Zo+DoGbytFTsYCEkTUYy5PqzBZ355cAsVrAnFw0knuCBXx
+    OhvtKSD0KnghkvamGj1UZM+3sgO+n3q1lURk0sWngl5hHNayGeJKoO5GHecw
+X-ME-Proxy: <xmx:ZbUPayq6pfvrnnVdLaFT6BtgDzoOs5vspZ69UR5akrqFHReG69xPsQ>
+    <xmx:ZbUPa071rrafyrVGWAbBpJzYq92TK4t3EpQc6Cyr-Ma9za5N4XHK8A>
+    <xmx:ZbUPayNzdYIXyvtjezXm-JYXaDzsmDP3yf7NQob8CgEt-_WJG_ZcUg>
+    <xmx:ZbUPa2OBtp7lE_6rSz1PWEi0sHtWfEsBuRNc3ZEXHMgZE0tjM0CLbw>
+    <xmx:ZbUPaxzohK2fZrOnSfuQmgtEnJ2eD2aFUFOwDzkR81SYj94w_-ktSc9A>
 Feedback-ID: i9d664b8f:Fastmail
 Received: by mail.messagingengine.com (Postfix) with ESMTPA for
- <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 01:06:25 -0500 (EST)
+ <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 01:06:29 -0500 (EST)
 From: NeilBrown <neilb@ownmail.net>
 To: linux-kernel@vger.kernel.org
-Subject: [PATCH 4/8] vfs: add some allowed open flags to vfs_lookup_open()
-Date: Wed,  2 Dec 2026 17:05:04 +1100
-Message-ID: <20261202060607.2627366-5-neilb@ownmail.net>
+Subject: [PATCH 5/8] vfs: O_NONBLOCK|O_CREAT open shouldn't wait for directory delegation
+Date: Wed,  2 Dec 2026 17:05:05 +1100
+Message-ID: <20261202060607.2627366-6-neilb@ownmail.net>
 X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
 In-Reply-To: <20261202060607.2627366-1-neilb@ownmail.net>
 References: <20261202060607.2627366-1-neilb@ownmail.net>
@@ -128,38 +128,64 @@ Content-Transfer-Encoding: 8bit
 
 From: NeilBrown <neil@brown.name>
 
-vfs_lookup_open() must allow:
-  O_LARGEFILE so that large files can be opened.
-  O_NONBLOCK so that break_lease() can be asked to return -EWOULDBLOCK.
+An open() of a regular file can block if there is an active lease on that
+file, but this can be prevented by opening with O_NONBLOCK.
+An open(O_CREAT) of a non-existent file can block if there is an active
+delegation on the parent directory but this CANNOT be prevented with
+O_NONBLOCK.
 
-Also allow O_NOFOLLOW as we don't/can't handle symlinks.  In fact we
-should enforce O_NOFOLLOW for the same reason we enforce __O_REGULAR.
+If nfsd is to use common VFS code for open/create it needs to be able to
+prevent this blocking.  It is conceivable that a user-space application
+might need this too.
 
+So extend O_NONBLOCK protection to not block on a directory delegation
+when creating a file.
+
+Fixes: 134796f43a5e ("vfs: break parent dir delegations in open(..., O_CREAT) codepath")
 Reviewed-by: Jeff Layton <jlayton@kernel.org>
 Signed-off-by: NeilBrown <neil@brown.name>
 ---
- fs/namei.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ fs/namei.c | 20 ++++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
 diff --git a/fs/namei.c b/fs/namei.c
-index 441560ba755a..afd001fe4391 100644
+index afd001fe4391..38b6eb37d08d 100644
 --- a/fs/namei.c
 +++ b/fs/namei.c
-@@ -4750,11 +4750,12 @@ struct file *vfs_lookup_open(struct path *parent, struct qstr *last,
- 	int error = 0;
+@@ -4671,8 +4671,14 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
+ 	}
  
- 	WARN_ONCE(mode & ~S_IALLUGO, "mode must only have permission bits");
--	WARN_ONCE(open_flag & ~(O_ACCMODE|O_CREAT|O_EXCL|O_TRUNC|__O_REGULAR),
-+	WARN_ONCE(open_flag & ~(O_ACCMODE|O_CREAT|O_EXCL|O_TRUNC|__O_REGULAR|
-+				O_NONBLOCK|O_LARGEFILE|O_NOFOLLOW),
- 		  "open_flag has unsupported flags");
- 
- 	mode |= S_IFREG;
--	open_flag |= __O_REGULAR;
-+	open_flag |= __O_REGULAR | O_NOFOLLOW;
- 
- 	error = lookup_noperm_common(last, parent->dentry);
+ 	if (create_dir) {
+-		struct dentry *res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
+-						       &delegated_inode);
++		struct dentry *res;
++
++		if (op->open_flag & O_NONBLOCK)
++			res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
++						NULL);
++		else
++			res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
++						&delegated_inode);
+ 		error = PTR_ERR_OR_ZERO(res);
+ 		if (!error) {
+ 			dentry = res;
+@@ -4684,8 +4690,14 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
+ 				error = -EIO;
+ 		}
+ 	} else {
+-		error = vfs_create_no_perm(idmap, dir_inode, dentry, mode,
+-					   &delegated_inode);
++		if (op->open_flag & O_NONBLOCK)
++			error = vfs_create_no_perm(idmap, dir_inode, dentry,
++						   mode, NULL);
++		else
++			error = vfs_create_no_perm(idmap, dir_inode, dentry,
++						   mode, &delegated_inode);
++		if (error)
++			goto out_dput;
+ 	}
  	if (error)
+ 		goto out_dput;
 -- 
 2.50.0.107.gf914562f5916.dirty
 
