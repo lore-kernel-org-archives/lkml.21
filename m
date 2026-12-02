@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207259;
-	b=M86rV4+14ykHQZ6RBZsYR32C8Z7odQ68KyEFq3aGgoKTBNU2srgvZ+7ZN50792x4TYLX
-	 ww9Fb9uYSLJoybdkjrOT17USSP5noQAww74DhlWCvC34yM8J7P+WpyXnjwplmU2MtAQos
-	 pLf+JurV6NfY+L+EKWoKOmVq5e4xIk/BVN38j/khoex4ghI/BoyoPFR8cvKrruHsOie/Z
-	 GaL8gxZFyzjqv6hApQoKnk0yuwge18n5CUOYLZ2hFTq0zltCguZEvQ0RVtNyhfrSxWbts
-	 EGPlFD6emhudYfIV63vTAd7v5bWI0uPK2hBXdapxtJchmeuRaGRTmls6904bgmzYg6A==
+	t=1796207297;
+	b=WKuofN8knMrbmP6CdrO1ti0APAT/abrHYWOnR0Gw3BDERr2EiPSDyO45G/BZI/xgibwo
+	 tOFiLFdfcR/3UlPjMeEw9CK/eu1Z+LhRRn4JoDr7EKpGrMifrTMlPgdyZq0xlHowIRS7J
+	 7jeG21drXFMwCSAJILbEFRlVNzQPiRCfLBSIoLKuJPLyPGiXJHIzKTEj0OvXNjK4Z7bvJ
+	 kQdCQlwt/9wmiNdLXnxAUg5UC2zpS79wjgCSaAN24xxZW/BepZUCO4U+hLaicJx5cK/oq
+	 gysunwPuaKvzg2SOraV9qYPk4hchRhl/Oi1jhUUszkE9wVo5KYZVh5N4bNNtgyMCIwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207259;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=hjdshsLag4PHpRoGShClUmO4rjcD2iOS25+RL8X1VsA=;
-	b=1Z26KWcCeOptxgIatxliehM4LhflOj7fa9BmPt8Z35w410BmuQxNZ+aetvorX1mDZ1B1
-	 7J7VxIFhqCdsk+1Pv9iCUJfSFGHZEcRQBqlV5qdgm7sgMifDJN43TRAmSfbEZXDiJYUlD
-	 QFHZRWz6mUR7ErQPoR8GrzDMs1Kg7faDzawhGb5/SzAIZj9iEVN4/peuBezFhWG36H/MG
-	 puFX7sZk1fV5WnQctxKHAOPZ4Vfib3wxLYuxN1XWAwBfQyjGM4l98EtvoSPAKMuOREC4R
-	 Zhg16SpWgi25LEXiqX3JDcQKSVfHa4Gq1RK5WztURUiqV4NHvU9mYTZH4oqVKifBneQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207297;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=tAXBbEUBG+DGl5h6UgA/k0yEnFvEpuwCjVWpH/tSfQg=;
+	b=rrSjlwvBj/NT7uQqXxwQoFnEM0gSbFD9nLSpcCUfpkxoQ8infsceZbI/II8cNXiPUNBh
+	 ODI8V0b03kYEpW8Wfr9QgYrIWzzjhcxhC/q0pQ+Ra+H+pX8cUzac9VHn1xfAjtGT1bWu1
+	 x+lwUGxYuE7xcPmUcJeGFni9bOam9hHBYcsqnIU4l0jelhJjBceQY19ev2gP7D59KSlGT
+	 TdvulFGmVHl6SRHdf+oERLKzaZwzd0pDzsnIlgIQIkSmhzovC3LJ44jrkHFcWKOSGA4ev
+	 oUmcaTgYZBhEGRX7ZuzgBWU1Ktbb0w4ElTRV72+CngYyjbhw2Zy+CEFnhAizyB5xIbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BFCFC606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BFCFC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-862adf80a1eso13180156a34.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:27:38 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207258; x=1796812058;
-        h=content-type:to:from:subject:message-id:date:mime-version
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=hjdshsLag4PHpRoGShClUmO4rjcD2iOS25+RL8X1VsA=;
-        b=Nma+droHoYKUDSn2EJsYiYrSsilvrFch8QGKpqwrbeXqxNvH5NrLypHhMo+VYTRCbB
-         eUgJxuerhEx0wvX8/PBQwksf5E5DUqCDg1BUeydxefWxCNHCUUN7udp9ZH0lEg0eOzaL
-         1LTd8cLRdLgo3CXuu+FIaqkTKTwFOzLc1E4giJyvVZKTwlmkkwUBnqGcc89ZOFaR+t+3
-         9G20+GmI10moM4x/Yu9S+4xtC+s1m3kUu6MKOPpP6/MyOHBnz6xKwMGozd/u7tSvbWHR
-         r4Jl+sMBqzAlgzs89apM1DLahSqGlkEihKYA9OhtCQMv3//BgdFcZMmrwc1ZqehxhOmx
-         OWbQ==
-X-Forwarded-Encrypted: i=1; AL+hErG6tloTRLOnl6gzi8Mu8aDmjFYYO47h4zOgdRpsge7qxa2LfJpu7eO86dMHtsHgV/Oiidpl8BKX2rvIeeY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VlECS5vgkhca/JoE5b5jiqufqITEK/YmgwsQzKtEjHQvhNymf
-	2Ww3iuVimQnn0eogrkIV9IyX+udCmqq0s3tAQDEyLnmP6nEiEXfR9KDoqV6CCded1y9bByydrU0
-	/5d6+Tj2CPPsIWPWRYRiRK+1sUvsUsO8+Vv5p/huOkCfQc4edHnxH91WJ1Zc=
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OmMqHldA;
+	arc=none smtp.remote-ip=111.22.67.137
+Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 29D5E606A31A;
+	Wed,  2 Dec 2026 10:28:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29D5E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OmMqHldA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=OmMqHldAX5dIoDzpgnB2QJy4r8nEVWlTlfetA2IJAKm6m8tM6TUQifV54p7s08GMDard8+7RgZwDC
+	 MgdAImK/qi8cNmuYvqMGWaOk2K5ZzGZ/itkoVBe5JNKp4LcVkWLmWY0k4PTcK9/XOWW8gjbclMkh+p
+	 dd/WMx49j93ZQp2s=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app08-12008 (RichMail) with SMTP id 2ee86b0ff2b8f97-30d93;
+	Wed, 02 Dec 2026 18:28:08 +0800 (CST)
+X-RM-TRANSID:2ee86b0ff2b8f97-30d93
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from openEuler-24.03.03 (unknown[104.224.130.48])
+	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b0ff2a10f2-42dcd;
+	Wed, 02 Dec 2026 18:28:08 +0800 (CST)
+X-RM-TRANSID:2ee86b0ff2a10f2-42dcd
+From: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
+To: netdev@vger.kernel.org
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Quentin Monnet <qmo@kernel.org>,
+	Martin Karsten <mkarsten@uwaterloo.ca>,
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	virtualization@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2] net: update RX queue kobjects during device unregistration
+Date: Wed,  2 Dec 2026 02:27:44 -0800
+Message-ID: <20261202102744.31020-1-yanhaishuang@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,124 +86,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6809:6c1:10b0:524:867f:641e with SMTP id
- 5614622812f47-57b87f7f64cmr26017569b6e.13.1796207257850; Wed, 02 Dec 2026
- 02:27:37 -0800 (PST)
-Date: Wed, 02 Dec 2026 02:27:37 -0800
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b0ff299.8744ccba.1c9cf9.0050.GAE@google.com>
-Subject: [syzbot] [comedi?] WARNING in request_threaded_irq (2)
-From: syzbot <syzbot+516526e174b85b412d92@syzkaller.appspotmail.com>
-To: abbotti@mev.co.uk, ds@schleef.org, gregkh@suse.de, 
-	hsweeten@visionengravers.com, linux-kernel@vger.kernel.org, radu@rendec.net, 
-	syzkaller-bugs@googlegroups.com, tglx@kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-Hello,
+When unregister_netdevice_many_notify() sets NETREG_UNREGISTERING and
+calls dev_xdp_uninstall(), a driver that shrinks real_num_rx_queues
+(such as virtio_net) hits netif_set_real_num_rx_queues(). Because it
+only checks NETREG_REGISTERED, it skips net_rx_queue_update_kobjects()
+while still lowering dev->real_num_rx_queues. remove_queue_kobjects()
+then leaks the extra RX queue kobjects and their netdev references,
+hanging unregister with "waiting for eth0 to become free. Usage count
+= 2".
 
-syzbot found the following issue on:
+Update RX queue kobjects under NETREG_UNREGISTERING too, matching
+netif_set_real_num_tx_queues() from
+commit 5c56580b74e5 ("net: Adjust TX queue kobjects if number of queues
+changes during unregister").
 
-HEAD commit:    2359fc3f3501 riscv: Fix memory leak in apply_relocate_add
-git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/riscv/linux.git for-next
-console output: https://syzkaller.appspot.com/x/log.txt?x=149df07e580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=1c926bcddce39a2f
-dashboard link: https://syzkaller.appspot.com/bug?extid=516526e174b85b412d92
-compiler:       riscv64-linux-gnu-gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
-userspace arch: riscv64
+Like netdev_queue_update_kobjects(), warn in
+net_rx_queue_update_kobjects() if new_num > old_num during
+NETREG_UNREGISTERING. Also return -EINVAL there: once
+remove_queue_kobjects() has released dev->queues_kset and set
+real_num_rx_queues to 0, any later call would add kobjects to the
+released kset and take netdev references that are never dropped.
+No in-tree caller is known to grow RX queues during unregister.
 
-Unfortunately, I don't have any reproducer for this issue yet.
+Found and verified by unbinding virtio_net with XDP attached in an
+x86_64 KVM guest (KASAN + NET_DEV_REFCNT_TRACKER).
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/a741b348759c/non_bootable_disk-2359fc3f.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/bbfc6e81fd5a/vmlinux-2359fc3f.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/1b578743b797/Image-2359fc3f.xz
-
-The issue was bisected by AI to:
-
-commit 241ab6ad7108e51c67881f7881c5e46f0400cdb1
-Author: David Schleef <ds@schleef.org>
-Date:   Fri Nov 14 23:03:44 2008 +0000
-
-    Staging: comedi: add comedi_parport driver
-
-reasoning:      https://syzkaller.appspot.com/ai_job?id=9b82251c-c2b7-4404-9154-81f7974b9cb9
-
-AI-generated root cause summary:
-When configuring a comedi_parport device via the COMEDI_DEVCONFIG ioctl
-(do_devconfig_ioctl()), parport_attach() in
-drivers/comedi/drivers/comedi_parport.c accepts a user-supplied IRQ number
-it->options[1] in the range 1-15 and passes it directly to request_irq() without
-verifying irq_is_percpu_devid() or platform ISA support. Because
-CONFIG_COMEDI_PARPORT only depends on HAS_IOPORT rather than ISA, it can be
-enabled on non-ISA architectures such as RISC-V where virtual IRQ numbers 1-15
-may be allocated to per-CPU interrupts (e.g., via riscv_intc_domain_map()
-calling irq_set_percpu_devid()). Calling request_irq() on an IRQ with
-IRQ_PER_CPU_DEVID set triggers WARN_ON(irq_settings_is_per_cpu_devid(desc)) in
-request_threaded_irq() (kernel/irq/manage.c:2172) and returns -EINVAL.
-
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=516526e174b85b412d92
-
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+516526e174b85b412d92@syzkaller.appspotmail.com
-
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 241ab6ad7108 ("Staging: comedi: add comedi_parport driver")
-
-------------[ cut here ]------------
-WARNING: [irq_settings_is_per_cpu_devid(desc)] kernel/irq/manage.c:2172 at request_threaded_irq+0x320/0x38c kernel/irq/manage.c:2172, CPU#1: syz.0.37/4251
-Modules linked in:
-CPU: 1 UID: 0 PID: 4251 Comm: syz.0.37 Not tainted syzkaller #0 PREEMPT 
-Hardware name: riscv-virtio,qemu (DT)
-epc : request_threaded_irq+0x320/0x38c kernel/irq/manage.c:2172
- ra : request_threaded_irq+0x320/0x38c kernel/irq/manage.c:2172
-epc : ffffffff8034d790 ra : ffffffff8034d790 sp : ffff8f8008ed77e0
- gp : ffffffff8b34ec40 tp : ffffaf8014295040 t0 : ffffffff8007c360
- t1 : ffffffff86c6b4d0 t2 : ffffffff8017df70 s0 : ffff8f8008ed7840
- s1 : 0000000000000000 a0 : 0000000000000005 a1 : 0000000000000000
- a2 : 0000000000080000 a3 : ffffffff8034d790 a4 : ffff8f8004644178
- a5 : 000000000002b178 a6 : 0000000000000003 a7 : 0000000000001fff
- s2 : 0000000000200000 s3 : ffffaf8012d18800 s4 : 0000000000000004
- s5 : ffffffff84f6940a s6 : ffffaf801dec9000 s7 : 0000000000000000
- s8 : ffffffff87c6ede0 s9 : 0000000000020000 s10: ffffaf801dec9000
- s11: 0000000000000001 t3 : 00000000000000c8 t4 : ffffffff92592a60
- t5 : 0000000000000001 t6 : 0000000000000002 ssp : 0000000000000000
-status: 0000000200000120 badaddr: ffffffff8034d790 cause: 0000000000000003
-[<ffffffff8034d790>] request_threaded_irq+0x320/0x38c kernel/irq/manage.c:2172
-[<ffffffff84f69da2>] request_irq include/linux/interrupt.h:178 [inline]
-[<ffffffff84f69da2>] parport_attach drivers/comedi/drivers/comedi_parport.c:248 [inline]
-[<ffffffff84f69da2>] parport_attach+0x6be/0x906 drivers/comedi/drivers/comedi_parport.c:231
-[<ffffffff84f5b1f2>] comedi_device_attach+0x380/0x828 drivers/comedi/drivers.c:1101
-[<ffffffff84f46d52>] do_devconfig_ioctl+0x1a2/0x652 drivers/comedi/comedi_fops.c:931
-[<ffffffff84f50ee4>] comedi_unlocked_ioctl+0x752/0x30e0 drivers/comedi/comedi_fops.c:2302
-[<ffffffff80ddcb18>] vfs_ioctl fs/ioctl.c:52 [inline]
-[<ffffffff80ddcb18>] __do_sys_ioctl fs/ioctl.c:598 [inline]
-[<ffffffff80ddcb18>] __se_sys_ioctl fs/ioctl.c:584 [inline]
-[<ffffffff80ddcb18>] __riscv_sys_ioctl+0x17c/0x1e2 fs/ioctl.c:584
-[<ffffffff8007c360>] syscall_handler+0x92/0x114 arch/riscv/include/asm/syscall.h:112
-[<ffffffff867ed0d2>] do_trap_ecall_u+0x4ca/0x658 arch/riscv/kernel/traps.c:341
-[<ffffffff8681ae60>] handle_exception+0x168/0x174 arch/riscv/kernel/entry.S:237
-
-
+Fixes: bd0b2e7fe611 ("net: xdp: make the stack take care of the tear down")
+Signed-off-by: Haishuang Yan <yanhaishuang@cmss.chinamobile.com>
 ---
-This report is generated by a bot. It may contain errors.
-See https://goo.gl/tpsmEJ for more information about syzbot.
-syzbot engineers can be reached at syzkaller@googlegroups.com.
+v2:
+  - warn and return -EINVAL in net_rx_queue_update_kobjects() if
+    new_num > old_num during NETREG_UNREGISTERING (Sashiko review)
+  - add missing BPF/XDP maintainers to Cc (cc_maintainers)
+v1: https://lore.kernel.org/netdev/20261129024754.9593-1-yanhaishuang@cmss.chinamobile.com/
 
-syzbot will keep track of this issue. See:
-https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
-For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+The root cause was analyzed with the help of an AI coding assistant.
 
-If the report is already addressed, let syzbot know by replying with:
-#syz fix: exact-commit-title
+Testing on x86_64 KVM (net e1055cbfd6eb, KASAN + NET_DEV_REFCNT_TRACKER;
+net/core/dev.c and net-sysfs.c are unchanged up to ef3e21c61baa):
+- before: unbinding virtio_net with XDP hangs ("Usage count = 2");
+- v2: unbind with XDP, without XDP, and with an AF_XDP socket on the XDP
+  queue all succeed with no KASAN, WARN or ref_tracker reports;
+- W=1 net/core/{dev,net-sysfs}.o clean on x86_64 and arm64;
+- not tested: the new grow-during-unregister guard itself (no in-tree
+  caller reaches it), other drivers, CONFIG_SYSFS=n.
 
-If you want to overwrite report's subsystems, reply with:
-#syz set subsystems: new-subsystem
-(See the list of subsystem names on the web dashboard)
+ net/core/dev.c       | 3 ++-
+ net/core/net-sysfs.c | 8 ++++++++
+ 2 files changed, 10 insertions(+), 1 deletion(-)
 
-If the report is a duplicate of another one, reply with:
-#syz dup: exact-subject-of-another-report
+diff --git a/net/core/dev.c b/net/core/dev.c
+index cd0796a1dbfdf..09047ae78da76 100644
+--- a/net/core/dev.c
++++ b/net/core/dev.c
+@@ -3341,7 +3341,8 @@ int netif_set_real_num_rx_queues(struct net_device *dev, unsigned int rxq)
+ 	if (rxq < 1 || rxq > dev->num_rx_queues)
+ 		return -EINVAL;
+ 
+-	if (dev->reg_state == NETREG_REGISTERED) {
++	if (dev->reg_state == NETREG_REGISTERED ||
++	    dev->reg_state == NETREG_UNREGISTERING) {
+ 		netdev_assert_locked_ops_compat(dev);
+ 
+ 		rc = net_rx_queue_update_kobjects(dev, dev->real_num_rx_queues,
+diff --git a/net/core/net-sysfs.c b/net/core/net-sysfs.c
+index 5c0402389c6d1..69e9966069b1f 100644
+--- a/net/core/net-sysfs.c
++++ b/net/core/net-sysfs.c
+@@ -1328,6 +1328,14 @@ net_rx_queue_update_kobjects(struct net_device *dev, int old_num, int new_num)
+ 	int i;
+ 	int error = 0;
+ 
++	/* Rx queue kobjects are allowed to be updated when a device is being
++	 * unregistered, but solely to remove queues. Any path adding queues
++	 * should be fixed.
++	 */
++	if (WARN(dev->reg_state == NETREG_UNREGISTERING && new_num > old_num,
++		 "New queues can't be registered after device unregistration."))
++		return -EINVAL;
++
+ #ifndef CONFIG_RPS
+ 	if (!dev->sysfs_rx_queue_group)
+ 		return 0;
 
-If you want to undo deduplication, reply with:
-#syz undup
+base-commit: ef3e21c61baa74e39a49b75318bd4541562ec43f
+-- 
+2.43.0
+
+
+
