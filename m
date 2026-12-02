@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206255;
-	b=Shz+hnMLUgZY5CTeRJrYizD26v0GGVmk/4uLM/rZoUlyUazGrA6EkdRuFxTBm4aBB5I/
-	 khDHwMMpeku/y46LswIzP9/ywB/X2P2jyc8bHyagFvY/ZF9xl+pREjCVuvhu5S90jB7ze
-	 09+kPFAlk9t/Rk9KxGRQBgZl6ORFy8AGPTnY5ZpZtmazfPdszm4heqKUANMLoKXlnEFNF
-	 EwIof2Orlc1ukm0dCfLK45j1SCvI+goBBaKL/f2X9lq/0Ty7Z/1ZpKgowhjbSrk30bd+5
-	 lrz8eLnSu1R0tguqL3OqHxY0IK4AjuUU7yS2f3AKGBvMqykOX7zKxNb/f6vBiEb3tgA==
+	t=1796206257;
+	b=OS+BkxJoFZJ39YgLN0/OnuEjLUqFTaJZkPCOZOhEMQqWUouRo3/JWR49rxELIpIXThs4
+	 g+0vxk8uy9BR4iY2ljwwCO4c0DGPI7/5ELxxC3/MqsgSWqN23CT2+5dXXIqqZjmZhatzz
+	 JoK1MLJnvYGGvGu4fkzsxv/Of6lN1K6mpp0z+A8GHhqpxUOPBpt5iVoe2UJFQlfqxvzZT
+	 wAjat7dvpb0ZInyj4OILZq5nKx+KIacJPwRN9YtDZiJ0twSW2xvxKWIBR9OompR2HkeCh
+	 tenw/D79BFfkYYxoVbogSZU+tSKxHj6yeTkdcOMARX9bb7JJDfGyqzoPe9DRboEiuJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206255;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206257;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=X5YVvV6vHMcU5kHSKr3HyFQG5tHJwE0SH4iS9jSSmfI=;
-	b=0ypBQIV1yrDqGa5ElGhMVloOlD+9oURHjNX1s862S5DooiOuDe3b8GyL5wl+MtLhsmpT
-	 cbrIdHhMAfN4Ssn3nBAVV7cJD0pkZHKC23z0Cqx68nt/A0MBlsvQCocFiG3LNqK+WIIma
-	 hZ37EAOIajeIz9LCMXSm0sU6JjZjtIP0EeK+TjTvfg5QlIGfyi5c+fFEVzPGcsq4O9YBS
-	 bIAZBYLWEv8zaDEX552HARLvMHp+ccPqT7L4NhFO5/2XsPgCVH5k02BwzpQF3BfBl9Pls
-	 PiTAhXNtiWWxWTISHPru5qT0AxRu2tY9JhnGRh3Yp5RD13x0WdOLu13EE2ZZYo1pKmw==
+	bh=P/zm0au68m57Hq6vfLAu7YErRpN2OWQzOgDKVXe4cXU=;
+	b=ATPApXJ4TcjDJcB7TpuLLTN1ZTyo6FsWWJ8KLryHGJ6qjUfj7BdiOKarPlkAEF4TQ/Ml
+	 Bwt6iZcUoFpW7XqqBI8dXhD9WZMuA4YrJqqYjnfLG2quIxnxlMBLZYzdJwLvcwER9zech
+	 00ibOg1nPML2vxwaMmw9lqZSomSLsfFdm6wNdFjVVK052zztwbK2P2nBQXmzf9gRSqO1p
+	 NT+g+m4OAx+bva/Q0rLJ4EICu2WDaVVkxcqodG/aJrVvGdEWV7/T5LuqbDHJ7npTnoTN0
+	 CvwsG/OonPZPtExmzcJ6wfx4kOB2mM2Il4hNTPN+AdczyddGjPvlTKipEpZLX7RHghA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cdttagO1;
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h56ClwF0;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFDA5606A6AF
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:10:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFDA5606A6AF
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A230A60A2600
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:10:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A230A60A2600
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cdttagO1
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso5986939f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:10:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=h56ClwF0
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so65487735e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:10:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206253; x=1796811053; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796206255; x=1796811055; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=X5YVvV6vHMcU5kHSKr3HyFQG5tHJwE0SH4iS9jSSmfI=;
-        b=cdttagO1rY0EoBxPHG5tdk5a5Nyi5EUKQkSHpnQRpF3CKjQbV4ZiIAD2Qsshh07BTr
-         irEr5ipqWFr+HCGaB+MpmlkAZzaqjaSHzm76C/Fn4HKISijZGvak36jVIx1oNxVckdrO
-         8eeGIMqX8K9c4NUxletvBI5nAhEsWrws/ucLfQvMdawoTp3OByFcPIHr0rSVkO0N3fpq
-         ouymnlvVFCgAXKDFEMen+J/hQAE9PYDvn2nRBXHnCm3s48nwGmv6QSN0h3bnXG9DuAIa
-         07GPmhDx/06b3d1JaqKnBgQ1riFP5+G4SzvPMpTvFYcNPCxP/YiPP3ov8cAmGE5NUqIs
-         Adzg==
+        bh=P/zm0au68m57Hq6vfLAu7YErRpN2OWQzOgDKVXe4cXU=;
+        b=h56ClwF0MbhkupBuQHkSQXRDAh5RIRZamibw2C1NgQnae5jnmSaCPIyjodRRisuWMI
+         QMMRhDJcRsXTLmXsEYc4LJIDYLEjhdOYXUN6sZeUMB6CGpIKm/QHyODFS6TfEbEZwygD
+         DHgk6V9TjDf4oB10xKUolhji5+g9+TflGlyumlLLle0duQJSfaEoYT7Bm+AkSaB2iay3
+         Vh1WqaJvKuuxjXYbIGCjVOCfFKm8NT4yDUBprNycYOEvV93/nTb8varLOBFeuKzFxUtX
+         l5IbTIKRrzcmGNj3xkYO9r49KqnYp0nRljXBaPfA6a0b4C6WS5QAUPBV2tV8Y8+ffn9x
+         RO6w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206253; x=1796811053;
+        d=1e100.net; s=20260707; t=1796206255; x=1796811055;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X5YVvV6vHMcU5kHSKr3HyFQG5tHJwE0SH4iS9jSSmfI=;
-        b=dv+ZGJmiiqvNdZl+UedZEgxnYxEpwkOWsGu4fEKcmQ8BomHhOS+CEOVWmFFJQYjK4N
-         PDPh72lU/BkdAYhQlBQdf2kEl7V0W4AMOpKMFQ34oD0Gf5CJJw3RMwwqlhnt+PybzDXL
-         O7jCzsdIRDF0P0Jgg+6ydFgRqf3V5hm0iYqoKRpJe2+AYGaTbfiDArOOJsaWjqvp49ms
-         ALtRR53RzT8YjZxX1mdxpoIlI6C3IcLnQnrcZI21VGdHOWu3uxUz/eBuuwiJw/X0Ekdl
-         iDNm3M176oyx3XDCFD1KpD24lllE2IZUK8HIxul8nmRPtcZ3amM8OLrTuRrmYBkm9Mz7
-         XBFg==
-X-Forwarded-Encrypted: i=1; AL+hErGD7dQqV98fiHHX1WL5rovGi+ufo+pg6nIsapgs9k2XIZ6lW8RqBC0qM0p9uzCEH8H/anujnm2dcM4FCw8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9mvPOH9uHXoLAXJuNif8ajyv7JdH/buebQ6xOMBcFvfK6qQrbW
-	F9kE7eiM/WNF50cHyUmxgqOW081Mh4aaMgkYEkmq3idGMC0qm0j7d1KO
-X-Gm-Gg: AZFdTZeoy8cWI4QsUSROrIoqa0ZsbQjFuBv566V38dPwgumpOghm9IoMtFBwlI7rON3
-	+I4/YSdb8cCwH6TpHfx53E/M1ia9jd32t/mGrOyQ+Kc0s3Xvs2BhOhqmk/X4LkKlF7OXBup/uPs
-	mY7q5bjQ+GEX1tkTHwAUwJL2tofDT7dd0TP1xPMvqtjYUrnwFoZmkaxA9ZqxmCUY2180HTs6c5h
-	ko7kBejnaS1kxx8vUO+v9jC+eoZ17tCiiPSgRERoxCqyKFocfUX0Kx7OatMG+Pg4xJE4prYT4bq
-	T6kaF8cS0WMTBJgIJwjQQGRIpLDLiIumZEX/k+rjYEbVyeb0/J67xCJLboBI7Y6MiQlVunYAcr4
-	I7/dxh45RHU7/2a0ABb3wl5xnDDc3LoRMMfTHv+aLnbGyFcAoUQ5hGuiAzETMnVz4P6abSLv26q
-	kVtXUeyt40rLuRhdZPLgnrIQqsP7o5tdbtJT6t/R9X3etAxUWsKvp0of6zdnsLvTThQCJLiyaOi
-	WaVHYr4syN+oauCtksogZtYNkQ8jeS87bbJnm6SYzKxWJnnUEsCHkSX2MePGxgiKEFkVAFTjBkr
-	ivG/4I76qm5TBoioilOu/6kt+TAZ87hcdORtq+SyirCHzg==
-X-Received: by 2002:a05:600c:468b:b0:4bb:5fd1:92aa with SMTP id 5b1f17b1804b1-4bb888160c2mr841007545e9.15.1796206253209;
-        Wed, 02 Dec 2026 02:10:53 -0800 (PST)
+        bh=P/zm0au68m57Hq6vfLAu7YErRpN2OWQzOgDKVXe4cXU=;
+        b=hfNP3cbxPhy4Lim8CiCziEr2gukLEJAmq8Z8LVex1BEhuo50SHHt2cYQSbTFAvOUxM
+         cvjYVtzYOL/OkBNzWn6g3kLyrTSexjsCgaENPM2bHU5Tt7NgzaSgZamLNaC+IInmPcs/
+         5rvJwQ7sp5LwgMPf3tujIdClYXdgjMHz1OhhZVCtrczseG7ezF+rZZKi6TN4FgyVSdur
+         m/Bbo/uiu7SsHWY0kTwFoS0EaMlYdB6wM2eYhbkzyz/t7/wap56XFq4iaKMKH51ktcTW
+         0JcIJ0LAvqtpjH++T4SX8uuCJhFegO2mGo0/mYUEbIhpw1/+Uh0ffkDRz+hCxNAJOsAB
+         x7TA==
+X-Forwarded-Encrypted: i=1; AL+hErHK/prI7vRCKL+8D8zYiEkAGCCbOLJVHlL2QWmD6fH1b3Ei4wIyEHDPsSGFA+H9BUH3p7CuMqitTDwneI0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9NCaZNt8p7f7hTS19kBLm7XNAaaK8fbRTHy7WFZ7vaYrYtsosk
+	rr+6QISYDQbn60+sv0COa4EybFAsn/wQ0ocveIjqbzLHMzSPeutrNbM+
+X-Gm-Gg: AZFdTZeZBxeqm9qj3VLaCgDUYvC8hpyOHooWwSZWu7qmizGhDAQNBx7HlHX2+/cMkxm
+	nndCovu2gzA6Km7fiM+UqtEJ3m81hjbCQuSgdkqJ5UEqbypdB0SMUmyeeXQLyeq7edzHJQZ5TR0
+	qlvvoCy3tFk36nzwHTWwJRjo8t9cIZQcNsj6RJ4cHZf3cBq3ou5uo7C1AY6BzxN+UIzSXnhd+dG
+	fZimkm33Ruv0xKMCbE3VDWSPDy03ztygI54KbzISqDGjdvIsGplOrSVpI1r7At0OLXrgThMZSl9
+	B1LksJ1Txh+XI9O1FMPLg3x9n3awQhNDpxF01hn5kaEEGvx/prA3Nu+cakX75XXEhqQ/iNRO3zX
+	aV6E2oCUsLk6fJ/v4VKMALHvHoK1ZeKt149duqDB1QF8xOukNJAZISTNn6P/0wW1mR9X/qcEwP8
+	y6qqPVbGRAEqusjWxiXhlDEPcQ+7+qCvx/ORmXfdFOZXwJQ9um7pj8746dBkXWCCZd+bvCroQx3
+	ud3Y3i2apXzz/0e2tDV6UPGvw5RE3HClHn0K3c1vDVnEQL0Zo3IRUm/UfdicHfd6ZvLhHmpCR2F
+	USKCWthVW5b47alK3mH6GXunNjmZNRotnNTCzsguf1u1Mw==
+X-Received: by 2002:a05:600c:19d0:b0:4bb:65ed:b55c with SMTP id 5b1f17b1804b1-4bb88824b18mr785452965e9.33.1796206255092;
+        Wed, 02 Dec 2026 02:10:55 -0800 (PST)
 Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm899268965e9.0.2026.12.02.02.10.51
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm899268965e9.0.2026.12.02.02.10.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:10:52 -0800 (PST)
+        Wed, 02 Dec 2026 02:10:53 -0800 (PST)
 From: Jose Nieto <jnieto.alaber@gmail.com>
 To: Corentin Labbe <clabbe@baylibre.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -94,9 +94,9 @@ Cc: linux-crypto@vger.kernel.org,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>
-Subject: [PATCH v15 26/35] crypto: amlogic: fix probe and algorithm registration error paths
-Date: Wed,  2 Dec 2026 11:10:27 +0100
-Message-ID: <20261202101036.116145-6-jnieto.alaber@gmail.com>
+Subject: [PATCH v15 27/35] crypto: amlogic: fix setup descriptor lengths and CBC IV reload
+Date: Wed,  2 Dec 2026 11:10:28 +0100
+Message-ID: <20261202101036.116145-7-jnieto.alaber@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202101036.116145-1-jnieto.alaber@gmail.com>
 References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
@@ -112,75 +112,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Fix error-path issues found during review:
+The key/IV setup descriptors were misprogrammed after the descriptor
+refactoring:
 
-  - meson_allocate_chanlist(): propagate a negative platform_irq_count()
-    (e.g. -EPROBE_DEFER) instead of replacing it with -ENODEV, and unwind
-    the
-    channels already allocated when getting or requesting an IRQ fails.
-  - meson_register_algs(): clear algs[i].mc before calling
-    meson_unregister_algs(), so the entry that just failed to register is
-    not
-    unregistered again.
+  - meson_setup_keyiv_descs() always emitted setup_desc_cnt descriptors
+    and set each length to the full key/IV length, so on the
+    three-descriptor platforms (GXL, AXG) the later descriptors read past
+    the DMA-mapped buffer.  Emit only as many descriptors as needed to
+    cover the key/IV (one per 16 bytes, capped at setup_desc_cnt) and set
+    each length accordingly.  For ECB this yields one or two descriptors
+    instead of three, avoiding the out-of-bounds DMA read.
+
+  - The CBC IV has to be reloaded into the key/IV buffer on every hardware
+    kick: a request can span several descriptor batches and the IV is
+    updated (chaining) after each one.  Keep the CBC IV copy and DMA sync
+    in meson_setup_keyiv_descs(), which runs once per batch, and drop the
+    now redundant copy done before the loop in meson_cipher().
 
 Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
- drivers/crypto/amlogic/amlogic-gxl-core.c | 16 ++++++++++++----
- 1 file changed, 12 insertions(+), 4 deletions(-)
+ drivers/crypto/amlogic/amlogic-gxl-cipher.c | 13 ++++++++-----
+ drivers/crypto/amlogic/amlogic-gxl-hasher.c |  3 ++-
+ 2 files changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
-index 8ce3f6640753..c11d7d8250ea 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-core.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-@@ -106,7 +106,9 @@ static int meson_allocate_chanlist(struct meson_dev *mc)
- 	int i, err;
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+index c11ccbaf920d..53fd339ea7d7 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+@@ -154,6 +154,7 @@ static void meson_setup_keyiv_descs(struct cipher_ctx *ctx)
+ 	struct meson_dev *mc = op->mc;
+ 	unsigned int ivsize = crypto_skcipher_ivsize(tfm);
+ 	unsigned int blockmode = algt->blockmode;
++	unsigned int desc_cnt;
+ 	int i;
  
- 	mc->flow_cnt = platform_irq_count(pdev);
--	if (mc->flow_cnt <= 0) {
-+	if (mc->flow_cnt < 0)
-+		return mc->flow_cnt;
-+	if (mc->flow_cnt == 0) {
- 		dev_err(mc->dev, "No IRQs defined\n");
- 		return -ENODEV;
+ 	if (ctx->tloffset)
+@@ -165,14 +166,18 @@ static void meson_setup_keyiv_descs(struct cipher_ctx *ctx)
+ 					   ctx->keyiv.len, DMA_TO_DEVICE);
  	}
-@@ -117,14 +119,18 @@ static int meson_allocate_chanlist(struct meson_dev *mc)
  
- 	for (i = 0; i < mc->flow_cnt; i++) {
- 		mc->chanlist[i].irq = platform_get_irq(pdev, i);
--		if (mc->chanlist[i].irq < 0)
--			return mc->chanlist[i].irq;
-+		if (mc->chanlist[i].irq < 0) {
-+			err = mc->chanlist[i].irq;
-+			i--;
-+			goto error_engine;
-+		}
+-	for (i = 0; i < mc->pdata->setup_desc_cnt; i++) {
++	desc_cnt = min(mc->pdata->setup_desc_cnt,
++		       DIV_ROUND_UP(ctx->keyiv.len, 16));
++
++	for (i = 0; i < desc_cnt; i++) {
+ 		struct meson_desc *desc =
+ 			&mc->chanlist[rctx->flow].tl[ctx->tloffset];
+ 		int offset = i * 16;
  
- 		err = devm_request_irq(mc->dev, mc->chanlist[i].irq,
- 				       meson_irq_handler, 0, "aml-crypto", mc);
- 		if (err < 0) {
- 			dev_err(mc->dev, "Cannot request IRQ for flow %d\n", i);
--			return err;
-+			i--;
-+			goto error_engine;
- 		}
+ 		desc->t_src = cpu_to_le32(ctx->keyiv.addr + offset);
+ 		desc->t_dst = cpu_to_le32(offset);
+-		desc->t_status = cpu_to_le32(DESC_OWN | DESC_MODE_KEY | ctx->keyiv.len);
++		desc->t_status = cpu_to_le32(DESC_OWN | DESC_MODE_KEY |
++					     ctx->keyiv.len / desc_cnt);
  
- 		init_completion(&mc->chanlist[i].complete);
-@@ -169,6 +175,7 @@ int meson_register_algs(struct meson_dev *mc, struct meson_alg_template *algs,
- 			if (err) {
- 				dev_err(mc->dev, "Fail to register %s\n",
- 					algs[i].alg.skcipher.base.base.cra_name);
-+				algs[i].mc = NULL;
- 				meson_unregister_algs(mc, algs, count);
- 				return err;
- 			}
-@@ -178,6 +185,7 @@ int meson_register_algs(struct meson_dev *mc, struct meson_alg_template *algs,
- 			if (err) {
- 				dev_err(mc->dev, "Fail to register %s\n",
- 					algs[i].alg.ahash.base.halg.base.cra_name);
-+				algs[i].mc = NULL;
- 				meson_unregister_algs(mc, algs, count);
- 				return err;
- 			}
+ 		ctx->tloffset++;
+ 	}
+@@ -328,10 +333,8 @@ static int meson_cipher(struct skcipher_request *areq)
+ 	if (ctx.keyiv.len == AES_KEYSIZE_192)
+ 		ctx.keyiv.len = AES_MAX_KEY_SIZE;
+ 
+-	if (algt->blockmode == DESC_OPMODE_CBC) {
+-		memcpy(op->keyiv + AES_MAX_KEY_SIZE, areq->iv, ivsize);
++	if (algt->blockmode == DESC_OPMODE_CBC)
+ 		ctx.keyiv.len = AES_MAX_KEY_SIZE + ivsize;
+-	}
+ 
+ 	ctx.keyiv.addr = dma_map_single(mc->dev, op->keyiv, ctx.keyiv.len,
+ 					DMA_TO_DEVICE);
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-hasher.c b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+index 978cdcd8a4f9..710dd413bd51 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-hasher.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
+@@ -253,7 +253,8 @@ static void meson_setup_state_descs(struct hasher_ctx *ctx)
+ 		desc = &mc->chanlist[rctx->flow].tl[ctx->tloffset];
+ 		desc->t_src = cpu_to_le32(ctx->state_addr + offset);
+ 		desc->t_dst = cpu_to_le32(offset);
+-		desc->t_status = cpu_to_le32(MESON_SHA_BUFFER_SIZE |
++		desc->t_status = cpu_to_le32(MESON_SHA_BUFFER_SIZE /
++					     mc->pdata->setup_desc_cnt |
+ 					     DESC_MODE_KEY | DESC_OWN);
+ 
+ 		ctx->tloffset++;
 -- 
 2.47.3
 
