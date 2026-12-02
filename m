@@ -1,94 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.17
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796188980;
-	b=1YlFskXprM6k7EAXNe5HsYGuNFwcnMYxItr81ynkcHUvKXoCtQjB7bJVh5JV0223t0mL
-	 ZoyhA6IeFuq8w4nYvzA80X3/YBQ+z/j9dZfTAXpYf+lCNldwmfuEJQel8j4Dgd007xObn
-	 UX34Mqnxv+eVYqMrVy0P4riy1u50MFPZp9KqwQTro2L+2zEPQlLsT+KqeukqYgcQPG8XA
-	 K4ZVze1Z7L/45vwbmrACk0W3JjMaGE+/PDuFAj7sQ23j+CTLgKh4cFNaTaulK/jDVcLsY
-	 7dbKR68CGbwx6lLe7RqjnBpnoGLANzBoQWS6Tps99yz9GQjq5o/J5MwzEaZI6a5rdaw==
+	t=1796189016;
+	b=ffDqRggI6Y7ZcF0gGdxKQp481wFKBaLCerKQozv5hNe2ErOf2zds+6vkXFDyLhTfeFUj
+	 2trCZ/P+gjHYuuB2IHe3qCq3AYAv+D2jFmuMMGfEAAZ9YeHZjVoIk354SpiI+e5SdVUAs
+	 C8KMWvabZPz4UJNLEii7TKbiZIM7Cr+k05ZodVj0juxLAUDS6tWwWsxm4O4MV8Lg7EcBA
+	 D5NqnwraGBk/5oqYtpuGlDkBMLV+xz81m60Td29I2OEmP6CjX5owGINsUVloLrMYQ3wQP
+	 uyKXvzDBiXI6Gz9E0pAQGpJDxxvfiYhooYhCrG+IKQL1FVxQTswC38L17pAK2qrbjpA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796188980;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:CC:Subject:Content-Language:
-	 To:References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=EsbvHGHVJ2la+/WLx6ZMSh4WJR1f1GqONXz1bq9V7fI=;
-	b=5B62cGR1Dc0DoaYB8N3ZqSV36aOpM9sh3B+1S7jnhdWGOdGzWulZW/ML+jKA5hM7XEHG
-	 viLcudWk6pgSRRAlQCevVYmTpeCBTEykQrSQxQSUlP3jbXj6h1JQE8lgXNTRuYRhGLtc0
-	 HnwPCKGvL06XRmoYiBb9IyukoC9irjniKGm96MWsl2r4e10Jnb9BdMqb1NjnWtiYSbecz
-	 ZAMEAyKBbwSyOY16RNrmBM05KY/Kz26C+YpmM1xZfKEh1lwVxu7TFnJDmN9lmc2PDZlHP
-	 TJs7dpylebhMfek8EOeFeeWv8jTgcmlwhIWTgnMNeSPP0430u5V4Df2YAHfLXO5AdPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189016;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XrqZ1Wu7syjQxxZ8cxOeOmCf9FR0HP0hJhVUYkY+Ank=;
+	b=dVYSzlijCrsqGn8N1J5+dgS0t1/NlfiiUT6LEqDiXkBuz3qChqi7xDauPI1inE1Ehp/9
+	 XO9OtxMCCP3EPbyVXFlXd/dRuF9meUE+wE48iienXNRtmXnO80TTrkIbvPH0Kk5hjdk95
+	 9+JXbdflR2H26bos/MQiNqkEZMrEC95PlIulne4FWBmCfV45XDM3p/rUpxZhOSTuJWqDd
+	 JO7fE5x4gxSm1W6WDDmwnx5EjQgarKipjCJIkj1kLFj8l4ZYqMEpJcIEFN0ICbhj7GFvD
+	 W3iLFYC5fyY8ECNMNtYTcK4CeqvbYipX9utXpTZGiXnJtvbmeR9WswkpC2bU6YYDu4w==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TQ+rkBJi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.17
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012017.outbound.protection.outlook.com [52.101.53.17])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHKbzCqI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05775606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05775606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07C6606A31A;
+	Wed,  2 Dec 2026 05:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TQ+rkBJi
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=MWDIC08Id6nEh1/auY12vSURY/C3eg8+pQhA6GOpMU1kpNbsp6bF36XWpw4GvWxqEdyDBg59e8AcfFK5Rn9Q4/gWo/9UxWS2EYP+FAgBovd4JEiFNZGha0YyRzKZGO73JUzO61wFnUZ1KZgL79H+0EpVXOGd4y4LNQ4vnMvRCkn7Ll4QS69PiV3vmFBn/GuPw+yHG+Tay6VPsNYgmlRbM8BLCPoSWFeqsj+w6RNL745Za2uRYCPNrDUmk+tAJ8QUryQvkgE5V917zhZ8UekJxGo2lcwRoVbFJkAz43SbWpeAWVcBTZx0itMFywEw9BPbOUsshALQybV/f7CuVqKVsA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EsbvHGHVJ2la+/WLx6ZMSh4WJR1f1GqONXz1bq9V7fI=;
- b=EWuEfVPO+fC6MTcdrGgwhy38FghU9rVYwDucH2xH2xLbPau/s8aPxfWES5QzslOnhVbOOqqkceLWBtQW+NufghJhzF/SKL8K44UyycQCOLVSr6uTQrG1T7b2O1sYyStCp73zvkS6m6Sfh9A+eIMG7KvcHVaVLRUsjNDLNdYN/YYgsYoQw+GkoVdBWeHJCOy1gNpqqwcYIonCvrbebVYWMikhi56J579wGtCFKXztQiwHRjIYsEYVIcqTN9uUPN4+uu48sAD97SP0JzyhY8bdzGlAlwhhWIr0it1sf4MA8F51nVOuHUQmlaK6UHlmLq4XejwCEMecLy7msE15DEBIdw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linux.alibaba.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EsbvHGHVJ2la+/WLx6ZMSh4WJR1f1GqONXz1bq9V7fI=;
- b=TQ+rkBJirYMBZSh6gkABM5C6LkngeXhN2KPu/9YILc07AxYgvAjXM3wnPLa42oyH2NuyABOhbLyxaPhU72TVNnGTvf+8PO9yByxLeAr+pyehgePXPmVN+9m9aTufoRzH0WSft4qRrYeI1k8q+439DzVG6ltbasFHgevYZJFPkhY=
-Received: from IA1P220CA0002.NAMP220.PROD.OUTLOOK.COM (2603:10b6:208:461::8)
- by CY5PR12MB6202.namprd12.prod.outlook.com (2603:10b6:930:25::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 05:22:51 +0000
-Received: from MN1PEPF000793FE.namprd05.prod.outlook.com
- (2603:10b6:208:461:cafe::79) by IA1P220CA0002.outlook.office365.com
- (2603:10b6:208:461::8) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 05:22:50 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- MN1PEPF000793FE.mail.protection.outlook.com (10.167.249.202) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 05:22:50 +0000
-Received: from [192.168.1.4] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
- 2026 23:22:47 -0600
-Message-ID: <f8067379-e993-4e73-8b8d-49d8a5d52c8f@amd.com>
-Date: Wed, 2 Dec 2026 10:52:44 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SHKbzCqI
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796189016;
+	b=bu9twSuwBTcXvpOfU75lD4e0hkOdWR3TJb+dHHGscQvGL7us5fA3SQAZj7G9Ai71Cmzj
+	 7Vx8LL7qR81nH3mbw3UkihSInwPlK5Y8MYpvjA4kQ/a9BLExZ9h+Erqfimj1PXPmoIA/z
+	 y4Nv3O9DAPuoItBoscd7vy+JbfUSPrcfazJreFOb+hUmjeD/5CYzvyKgLeZ9wfaOKu7l3
+	 XCEY16ckKiRJaWiR9HL/44t3C5gzb4V5lFbZjjx76Q6v7oKqMlQPOTpoPKyyj7YFYAVxi
+	 R6QgRRLLW566f2HPsyh1GPzGLp/PrBcs4sX5R4ZN0QZ7F8xy6wUNHeB1Z/X7XO/pJVw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796189016;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=XrqZ1Wu7syjQxxZ8cxOeOmCf9FR0HP0hJhVUYkY+Ank=;
+	b=xjh0hkeUXuIZNs018ybxRr/7mP83pR/NlAxH9jtJZlTUhe15Rlz5kc72W+VHRV8L1I7f
+	 LHsK+fn/n5UC1eDYq9oFvhV+b3v2v++gDGiBLPScyDLHl3vx3D7LgqJ5atpvGn2BXJk7G
+	 +YEfbDo7eud0SR2gQk2fm/oqzBRFKLwjZqiU7UT4wZY9CE0pZPJ/XEkyxUYizom+Bg7uu
+	 Ju7vO6EfQe+lbmPNZ4uK8h3Tjq3q/qIgAbVlRTTudW3Jr6dnxyZdyi9D44W3Nji+ssDNM
+	 PRN+ivRzfL/PCvv4kWz/WGL5vWAQCvvvZ/qfjlH4z71v8IDFKxdNHBA5RONjPeZlBOw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id ADBDD1F00893;
+	Wed,  2 Dec 2026 05:23:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796189016;
+	bh=XrqZ1Wu7syjQxxZ8cxOeOmCf9FR0HP0hJhVUYkY+Ank=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SHKbzCqIGpeaYHdcd6fp6acpCTOgk/uyzE1UEH9o3nXjs2HkgVokQttyHrGzQuN1q
+	 Bu09Z9mPOoMB9+B/UVYL5gB4juJgMtMCcNLyNBLvgXX5JlPi4YlyVH4ShDR6PDwEYB
+	 aUSCDycq89AttNiCkTEY7+6Bpt/A+sqozC9uJy6MVl+c3hgcleCaL6oUWcYtul0V2y
+	 qVMIC9ClNgFE673nnz3HCKyt4N6N1nVLj/GArIWLdDap1ZVm3Y1GnYM0pb7S3tz5Lh
+	 bsqzwH6b07j7oTUizCmNSgiRqGCf1PPeecbGuCaj6xsQvt60OS5mX145pLFusJdrMZ
+	 i4TkfSxm5HbQA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 120F94F270;
+	Wed,  2 Dec 2026 05:23:35 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Tue, 01 Dec 2026 23:23:35 -0600
+Subject: [PATCH net v3] net/rds: tcp: bound the memory held for an incoming
+ message
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,108 +83,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-CC: <sarunkod@amd.com>, <iommu@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 0/2] iommu/amd: Optimize IRT cache invalidation for nested
- VM workloads
-Content-Language: en-US
-To: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>,
-	<joro@8bytes.org>, <vasant.hegde@amd.com>, <suravee.suthikulpanit@amd.com>,
-	<will@kernel.org>, <robin.murphy@arm.com>
-References: <20261113095017.1835921-1-guanghuifeng@linux.alibaba.com>
- <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
- <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
-From: Sairaj Kodilkar <sarunkod@amd.com>
-In-Reply-To: <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-h047-send-v3-1-a70043d448b1@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAFarD2sC/12Nyw7CIBREf8WwFgOXPl35H8ZFC7f2moYaaImm6
+ b9L0UXjciZzzizMoyP07HxYmMNAnkYbgzoemO4be0dOJmYGAgoppeC9yEru0Rqexy43WQYVKBb
+ 3T4cdvZLryixO7PYt/dw+UE+bZZv15KfRvdNjkGn8k8udPEguOZRQNqoybafNhYaB7Ej+hGZO6
+ gA7GPI9DBFuoRZK6q5oa/UHr+v6AfkGj7X5AAAA
+X-Change-ID: 20261110-h047-send-52025d442823
+To: Allison Henderson <achender@kernel.org>, 
+ Andy Grover <andy.grover@oracle.com>
+Cc: "David S. Miller" <davem@davemloft.net>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+ netdev@vger.kernel.org, linux-rdma@vger.kernel.org, 
+ rds-devel@oss.oracle.com, linux-kernel@vger.kernel.org, 
+ stable@vger.kernel.org, Zijie Zhao <zijie4@illinois.edu>, 
+ Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796189014; l=5955;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=XZBdG4L7hFmyV/S6aOx1ggeNXijrQT3nGyOXh+G92Rs=;
+ b=jpSiLAPsDiRX+JFSf2yexRAeCr5u0lpLXBu0ZPh4lf9wGje3z+toLcRoTSlMXL+gTmxWBI3yr
+ xigaRTX4bDsCYe1gUyXwzuF+521aMbZNJ2899e/hrm4ohMDBcezhEFT
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
 Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN1PEPF000793FE:EE_|CY5PR12MB6202:EE_
-X-MS-Office365-Filtering-Correlation-Id: 82556159-cf3e-4d88-3602-08df50344f31
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|10067099003|11063799006|56012099006|261021121427099003|261009223027099003|261021123027099003|261102123227099003|261021135927099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|4143699003|22082099003|18002099003|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	tslmwzomsbwV6yzTj+o4R/FAlhMOXkUo7TQCjNwojCOLYX9BiAAFvdczO7AG3VVD7PZ8NAhuDa7rsUTTrvxR1GY7FIVN9HK/p0PyOPyhMsVjr61GuUonranlO5rQbJpTFYCSAVy/sKzQIgi6k30IaTaiAoKx4YA4nOmCVAWIjiz0U4F+4dF0tgOLQL6LYxiKPLbPk9xv75an5PclQMmBQF6AYgIxjknf3isvPrUKVa1Rrmx53kTK6MO97rzGcn9RJDX5HWMqMkiIS1p38iRMSPPS7W1MDR/s5R4izVOowyxKRSw5PmaINEJSoU7loDD1CAILiQB+xPWMsVEC6eeEYKGhXV77WnUsLYW+o2S6QRftkS9GBcwCQYB7bSrHA9wT4TCF0sEnZNOOH+ndoUDoM7VNtQEVjiW32swTS2NC0W0duULTHw2aec1AZigy+tbjcYbrm+7kyfcnmfhnNNnhLx/IvG/YuPmf5OhENnb6BLkEqjCgI6BUFD+NJQiL9zeTopM/2X5vqD26J6dvyCGGXVrEYA8JvSL3lKGztrhJwVQWQANDSxGzhThsjFNa+jyp3EJM5b+o6Nr7eNzJc4LojilROFYn02L56i1QFFfNtlt5cfE+OiPLDt8z0ydOu6WBGpEm+fxwhGNnvmrvrQ9SsBnm19svsOCLJOrq9EOqxnXrcnsrb+8nIEksGLtSRu9r3X+noSCYJ66FLwsvWOFpQw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(10067099003)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(261021135927099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(4143699003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	I7xRj4eytvb2PovOZncTxoaRZ9hTgtYYmv8jRQqhpRUHljMxG3PhtRcQIjDt0T85dJjTEU8vu+hbwf1pSy7OxzFPOdort+miwk3Tfp92sYmGD0IrHyGHmhfzA7KWDYXY8QrPqw5RZOxGO+zPNdh3x8SD1dAF7T3C0hvD4CBU23nQgfbgMPGC7o8JQoyL85149/QmAHJNNEI1v2ndK3wYHWcMnYuBAaQdYrTKaGYDRsZmQ3P7Z9Zn3/Ih86BVKieLE6LAxZ5Xcsu5TLYM4xkCq3i87RCBV/aPqZwEzpDps2CYLpWjnxZB05NR71YPdvtQPdAa2wlFU9Xef6bIYhlvzyHgvufMstvoRkw8cGDSIpyg6Tkxv896EqyRFzoobZkhv/77Ku2jDRQWT+nHZnOC+25vis5Z8BCrt7KlvKGW1wf7lPM6EpZ8YkxyrlkleMHA
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:22:50.6609
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 82556159-cf3e-4d88-3602-08df50344f31
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MN1PEPF000793FE.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6202
+
+From: Weidong Wang <weidongw@illinois.edu>
+
+rds_tcp_data_recv() queues pskb_extract() clones on the incoming
+message until h_len bytes, taken from the peer's header, have arrived.
+The clones are not charged to the socket, so a peer can make the
+receiver hold up to 4 GiB by announcing a large h_len, or over 1 GiB
+for a 1 MiB message sent one byte per segment, as each clone keeps the
+truesize of the skb it was cut from.
+
+Drop the connection when h_len exceeds RDS_MAX_MSG_SIZE, the limit
+rds_sendmsg() enforces since v4.11, and discard the rest of the stream
+until shutdown. Copy, rather than clone, pieces smaller than a quarter
+of their skb's truesize, appending to a linear skb until it is full, so
+that a message holds at most about four times its size.
+
+Found by an AI code review agent and reproduced under QEMU. The fix and
+changelog were drafted with AI assistance (Claude), then reviewed and
+tested by the submitter.
+
+Fixes: 70041088e3b9 ("RDS: Add TCP transport to RDS")
+Cc: stable@vger.kernel.org
+Cc: Zijie Zhao <zijie4@illinois.edu>
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+Tested under QEMU with KASAN: a 1 MiB message sent one byte per segment
+held 1239 MiB with v2; with v3 it is delivered intact at normal memory
+use. The RDS selftests (-T tcp) pass. The reproducer can be shared on
+request (AI-found issue).
+
+Changes in v3:
+- Also copy small pieces instead of cloning them (reported by Sashiko).
+  A truesize limit that drops the connection would also drop valid
+  messages, e.g. with a small MSS or 64 KiB pages. New subject.
+- Link to v2: https://patch.msgid.link/20261125-h047-send-v2-1-b29031cf6b93@illinois.edu
+
+Changes in v2:
+- Drop the connection once, then discard the rest of the stream, so
+  that the shutdown is not held up (reported by Sashiko). Allison's
+  Reviewed-by is not carried over.
+- Link to v1: https://patch.msgid.link/20261111-h047-send-v1-1-2727a38dbfcd@illinois.edu
+---
+ net/rds/tcp.h      |  1 +
+ net/rds/tcp_recv.c | 66 +++++++++++++++++++++++++++++++++++++++++++++++++-----
+ 2 files changed, 61 insertions(+), 6 deletions(-)
+
+diff --git a/net/rds/tcp.h b/net/rds/tcp.h
+index 39c86347188c..2bdff97c815b 100644
+--- a/net/rds/tcp.h
++++ b/net/rds/tcp.h
+@@ -22,6 +22,7 @@ struct rds_tcp_net {
+ struct rds_tcp_incoming {
+ 	struct rds_incoming	ti_inc;
+ 	struct sk_buff_head	ti_skb_list;
++	bool			ti_tail_copy;	/* last skb is a copy, can be appended to */
+ };
+ 
+ struct rds_tcp_connection {
+diff --git a/net/rds/tcp_recv.c b/net/rds/tcp_recv.c
+index ffe843ca219c..372218e5ab76 100644
+--- a/net/rds/tcp_recv.c
++++ b/net/rds/tcp_recv.c
+@@ -147,6 +147,15 @@ static void rds_tcp_cong_recv(struct rds_connection *conn,
+ 	rds_cong_map_updated(map, ~(u64) 0);
+ }
+ 
++/*
++ * A clone made by pskb_extract() keeps the truesize of the skb it is cut
++ * from, however few bytes it holds, and none of it is charged to a socket.
++ * Pieces smaller than a quarter of that are copied instead, and once a
++ * copy has started, data is appended to it until it is full. A message
++ * then holds at most about four times its size.
++ */
++#define RDS_TCP_MAX_CLONE_RATIO	4
++
+ struct rds_tcp_desc_arg {
+ 	struct rds_conn_path *conn_path;
+ 	gfp_t gfp;
+@@ -189,6 +198,7 @@ static int rds_tcp_data_recv(read_descriptor_t *desc, struct sk_buff *skb,
+ 			 * we've already serialized at a higher level.
+ 			 */
+ 			skb_queue_head_init(&tinc->ti_skb_list);
++			tinc->ti_tail_copy = false;
+ 		}
+ 
+ 		if (left && tc->t_tinc_hdr_rem) {
+@@ -210,20 +220,64 @@ static int rds_tcp_data_recv(read_descriptor_t *desc, struct sk_buff *skb,
+ 					be32_to_cpu(tinc->ti_inc.i_hdr.h_len);
+ 				tinc->ti_inc.i_rx_lat_trace[RDS_MSG_RX_START] =
+ 					local_clock();
++				/*
++				 * The payload is queued on tinc until the
++				 * whole message has arrived, so a peer must
++				 * not announce more than a sender is allowed
++				 * to send.
++				 */
++				if (tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE)
++					rds_conn_path_drop(cp, false);
+ 			}
+ 		}
+ 
++		/*
++		 * After an oversized header the connection is being dropped:
++		 * consume and discard the rest of the stream until it is shut
++		 * down, so that the receive queue drains and the shutdown is
++		 * not held up.
++		 */
++		if (!tc->t_tinc_hdr_rem &&
++		    tc->t_tinc_data_rem > RDS_MAX_MSG_SIZE) {
++			left = 0;
++			break;
++		}
++
+ 		if (left && tc->t_tinc_data_rem) {
+ 			to_copy = min(tc->t_tinc_data_rem, left);
+ 
+-			clone = pskb_extract(skb, offset, to_copy, arg->gfp);
+-			if (!clone) {
+-				desc->error = -ENOMEM;
+-				goto out;
++			/* unreadable (devmem) frags can only be cloned */
++			clone = skb_peek_tail(&tinc->ti_skb_list);
++			if (skb_frags_readable(skb) &&
++			    ((tinc->ti_tail_copy && skb_tailroom(clone)) ||
++			     skb->truesize > RDS_TCP_MAX_CLONE_RATIO * to_copy)) {
++				if (!tinc->ti_tail_copy || !skb_tailroom(clone)) {
++					clone = alloc_skb(min_t(size_t,
++								tc->t_tinc_data_rem,
++								SKB_MAX_ORDER(0, 0)),
++							  arg->gfp);
++					if (!clone) {
++						desc->error = -ENOMEM;
++						goto out;
++					}
++					skb_queue_tail(&tinc->ti_skb_list, clone);
++					tinc->ti_tail_copy = true;
++				}
++				to_copy = min_t(size_t, to_copy,
++						skb_tailroom(clone));
++				skb_copy_bits(skb, offset,
++					      skb_put(clone, to_copy), to_copy);
++			} else {
++				clone = pskb_extract(skb, offset, to_copy,
++						     arg->gfp);
++				if (!clone) {
++					desc->error = -ENOMEM;
++					goto out;
++				}
++				skb_queue_tail(&tinc->ti_skb_list, clone);
++				tinc->ti_tail_copy = false;
+ 			}
+ 
+-			skb_queue_tail(&tinc->ti_skb_list, clone);
+-
+ 			rdsdebug("skb %p data %p len %d off %u to_copy %zu -> "
+ 				 "clone %p data %p len %d\n",
+ 				 skb, skb->data, skb->len, offset, to_copy,
+
+---
+base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+change-id: 20261110-h047-send-52025d442823
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
 
 
-
-On 12/2/2026 8:01 AM, guanghuifeng@linux.alibaba.com wrote:
-> Hi Sairaj
-> 
-> Thanks a lot for running the tests and for the Tested-by.
-> 
-> Your numbers actually point at an important detail: the flush path
-> taking 172546 ns *including the COMPLETION_WAIT* means IRT caching
-> was ENABLED in this run (amd_iommu=irtcachedis not set). In that
-> configuration iommu_flush_irt_and_complete() still issues
-> INVALIDATE_INTERRUPT_TABLE + COMPLETION_WAIT, so the lookup is indeed
-> a tiny fraction -- and this patch deliberately keeps that behaviour
-> byte-for-byte identical, it only drops the redundant list walk.
-> 
-> The primary target of this patch is the *cache-disabled*
-> configuration (amd_iommu=irtcachedis). There, the function returns
-> early:
-> 
->      if (iommu->irtcachedis_enabled)
->          return;
-> 
-> so no command and no COMPLETION_WAIT are issued at all, and the
-> search_dev_data() walk becomes the *only* remaining cost of the
-> whole function. On the reported system the dev_data list has grown
-> to 4334 entries, making that walk 22-33 us of pure waste on every
-> nested VMRUN/#VMEXIT that toggles AVIC. This patch removes 100% of
-> it, not 0.2%.
-> 
-> So both measurements are correct and consistent -- they are two
-> points on the same O(N) curve:
-> 
->    - your setup: short list (~tens of entries) -> 373 ns
->    - reported setup: 4334 entries -> 22-33 us
-> 
-> The list is append-only (alloc_dev_data() only does llist_add(),
-> there is no llist_del()/kfree() in the driver, and dev_data is kept
-> across unplug on purpose), so its length grows monotonically with
-> SR-IOV VF churn and hotplug.
-> 
-> There is also a second win that applies to *your* configuration as
-> well: v2 removes the search_dev_data() call in
-> amd_ir_set_vcpu_affinity() too. That path is a use_vapic capability
-> check, not an invalidation, so it is unaffected by irtcachedis and
-> saves one O(N) walk on every AVIC vCPU affinity update regardless of
-> the cache setting.
-> 
-> Thanks again for the hardware validation -- it is much appreciated.
-> 
-> Best regards,
-> Guanghui Feng
-> 
-> 
-
-Hi Guanghui
-
-Yeah I agree with you.
-
-Thanks
-Sairaj
