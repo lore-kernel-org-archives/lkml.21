@@ -1,69 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.153.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195777;
-	b=nSezfWhCAhDBHawEuObzJjkPfkob0vNObMwTqu42XuXCokXOFnKCLcgpwLNN+0dfVKOi
-	 +Y2B5df3180Pw03zpedB+Tj1La8vMOz8AiVqOfmvtiJzE60WzEpC6iI4/Eegf92zLQdkS
-	 +gGrZ/BR5Sx87yv7uRE+V4Pfn3KUXqmiviMRcDN1X0oRUPK2op39srWvTQwfJf9VWoDWj
-	 IXiJBC4baB/oLVaQkr/rNoo51RStJWNXoBoEYLsQU4oTl/LZZ8lBLB8DGiR3B6pJ5bZAM
-	 xUwSW3rt/agd2oprtfr8zx5bKVz3e1TnbnT86DUWwhZ4S+jrsWYEeT7D0Afa1w3n/og==
+	t=1796195779;
+	b=CpWhO5o0UrRSjJbAprvHY8zpeHP2GBIjd0aX94repOnlmmhKcdKwIKu9/d7gIofENi/S
+	 +9nehDpPqn9SbHwUT8avcVstT9U40+G60eTYkRqwjemygK9oqQR45NE1mogB5uGXn0xUB
+	 f5dmiGPQlmIq3PTN5fUgDuE9GnVqm47kotfR+amf3AxwpVdpdKCfFljBcdVS2+PeZggTo
+	 ny2mn1RVT4xxo8y2I4wratzw965kXMbgngJsErZyC9ELept2wXaWPbiO2yO+wNEFHBZo9
+	 QIuPiCbDnmEYZYj9/8PSrxK065kBMVzCYjfKZOSJL2Nf5WbcZe9fVg8OEGMpnM1JSkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195777;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195779;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer;
-	bh=NzZLpB1yDnVmNS+V6qneKQpEmzrG1wNIIyC66DoyytE=;
-	b=L6wHJIGJngwOMYP6/TlhrNoeTRJWg4sisrxgaszQm8/EAlDxPYfK8q3EPfKRKgAEa+jB
-	 R2MmQHRh/9FzKieTJz8Fg2p1h+kKh5NjIPy5P3rSX749uWYffixmOLcS8ndWhwYjDecGx
-	 O4iJMHpiYnIQl1/KDMKKDng1TAXDzr0CJiP3rCNVnjdNwrWP6RslDe/fY9RU+xen0RSx/
-	 O/VAa7R+Jgj8i0Egek8BFD4oR6nC7yBsQKDEGq6FkAVgdp9b9TTK0TvHGXD0SI2oZ1HOh
-	 G3BJmEpLd9D1vENkRegvkVKpFm/ORbJ1w/70W/2jmbix/UNmyYBjSKgHsVLlbA0n9mA==
+	bh=5XKZ99TnRQChndclCGmwqjlKf4BHMeGJleF9uQdZ0Zc=;
+	b=WZAlTeEQjQ/2LOqcUIUndHNyXCm70n0RMnnY00xWswvEB6N7PNsi3scYSRThcf901K/o
+	 C2pQdPwqB1n30zue3QoPiqfXGvIDwy1xM6HjDn9NMiPS9mcZ3LFYTr79B75/01VOpRvLM
+	 57iT70PqxH9Cq7RB5c5kHpvEjAe2i6WufgM1RZbbbllHCnfBGt/ti6O0jH1YwPJN+mTUY
+	 kBGhEwOd5totEpsiTfE2Aky5rJAdoacNoc8fkDGL+3hcX28rRhM2XObnrJ0fYq1faKQZP
+	 RhUpyBK6XDLLsQulffcFp1PrW1QGumElIX1eu5cwVFBC0HX4FmFdsuiVXmKpY0S3mXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=microchip.com;
 	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wJhOxlag;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=lr9AbGhc;
 	arc=none smtp.remote-ip=68.232.153.233
 Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.153.233])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D540D606A68A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:16:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D540D606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B27A606A683
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B27A606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=wJhOxlag
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=lr9AbGhc
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
-  t=1796195777; x=1827731777;
+  t=1796195779; x=1827731779;
   h=from:date:subject:mime-version:content-transfer-encoding:
    message-id:references:in-reply-to:to:cc;
-  bh=nSxd4kZJUxVrWTD4LVGv5nSWTVbxaW5MIMn4xnKDlfM=;
-  b=wJhOxlagxibVEAl5A2tDRDcZHPFwvoPrWKxTOxg+UY2pJjNHrEPuL4R6
-   W+OfqWHj7B+b5sU7PbJAy+uSy/FUuyiZV5oOrYWdUL1TDZcX/4KZ+ehJF
-   JqIQbdeNajdoGX1KyZcn6J4l3DA/SCx5bduwOucyQn96oevcXRjFapN9J
-   sHWnMQaTK3wj4ThBExiqQlVhB3ejKgh9TaQaE7ZBnffF3HFly5Haf69ZB
-   bUlFKVwYM7sjSKilyo5B8CIZHuABTq6k+wtDq+oH+FaPP54477g9QvWfP
-   NukjQ2YEwrF5sx67FoH64YtRgxnILbkCcht7urKr0uioZUuHx9Pun7/Sp
-   Q==;
-X-CSE-ConnectionGUID: dpTxfcnPTRu7MBdnmSS5Ag==
-X-CSE-MsgGUID: +wmrjBw9QvSoG7xgrnnuVw==
+  bh=N/q5x0aKrvVIvOZfq8KPWGEVLIuGbS0EraFpHHj/vsM=;
+  b=lr9AbGhcfwFUBjjHw51xN1pmKJDMDnpVRvRB3oBlKYvYEIYhC3SccPKv
+   vCPFrFPRrALzm4aQchSAvbIkZSCR4xghFAwtnAmYyArLSpt0hM2Nyl5jS
+   Xo7441PotyfmRnuQ1pVehD+19WlXok94mbRXjZ6hDaAFzpp83GJyozpvM
+   JspnGabMK3LBsSBfGRN1u5U8fyJK5v4etcW7jQkRU6M5xzvHtzJgVFap8
+   iok+xI2rTvQjWPYRi/kNBBvxSX7Ddg55pa7Ciedjcy7g6wC+eHDPItsXh
+   tmMgorYZbXu4UNN/9rONn8g/3xL7JPqo/g3K0QVNBawd822JUktw0jwaZ
+   A==;
+X-CSE-ConnectionGUID: SOwM7YSXQg6EPjwyYUe8xg==
+X-CSE-MsgGUID: 24JI5I6hQ2eycUD9+z/FbQ==
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="298747263"
+   d="scan'208";a="78213264"
 X-Amp-Result: SKIPPED(no attachment in message)
 Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
-  by esa5.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 00:16:17 -0700
-Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
- chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server
+  by esa1.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:16:18 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.87.71) by
+ chn-vm-ex3.mchp-main.com (10.10.87.32) with Microsoft SMTP Server
  (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.1.2507.58; Wed, 2 Dec 2026 00:16:16 -0700
+ 15.2.2562.57; Wed, 2 Dec 2026 00:16:18 -0700
 Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex01.mchp-main.com
  (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
- Transport; Wed, 2 Dec 2026 00:16:14 -0700
+ Transport; Wed, 2 Dec 2026 00:16:16 -0700
 From: Balakrishnan Sambath <balakrishnan.s@microchip.com>
-Date: Wed, 2 Dec 2026 12:46:09 +0530
-Subject: [PATCH 03/15] media: microchip-isc: fix DPC black level scale
+Date: Wed, 2 Dec 2026 12:46:10 +0530
+Subject: [PATCH 04/15] media: microchip-isc: enable black level correction
+ on SAMA7G5
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,69 +76,45 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-isc-series-v1-v1-3-4e2f17c0271c@microchip.com>
+Message-ID: <20261202-isc-series-v1-v1-4-4e2f17c0271c@microchip.com>
 References: <20261202-isc-series-v1-v1-0-4e2f17c0271c@microchip.com>
 In-Reply-To: <20261202-isc-series-v1-v1-0-4e2f17c0271c@microchip.com>
 To: <ehristev@kernel.org>
-CC: <linux-kernel@vger.kernel.org>, Balakrishnan Sambath
+CC: <linux-kernel@vger.kernel.org>, Balamanikandan Gunasundar
+	<balamanikandan.gunasundar@microchip.com>, Balakrishnan Sambath
 	<balakrishnan.s@microchip.com>
 X-Mailer: b4 0.14.3
 
-isc_sama7g5_config_dpc() programmed a fixed BLOFF of 64, the black
-level of a 10-bit sensor. Derive it from pfe_cfg0_bps instead, giving
-16 at 8 bits, 64 at 10 bits and 256 at 12 bits. Black level correction
-is not enabled yet, so no output changes until the next patch.
+isc_try_configure_pipeline() selects DPC_BLCENABLE for raw Bayer input,
+but ISC_SAMA7G5_PIPELINE does not include it, so
+isc_sama7g5_adapt_pipeline() always masks it off and black level
+correction never runs. Add DPC_BLCENABLE to the mask.
 
-BLOFST is 9 bits at ISC_DPC_CFG bits 31 to 23 (SAM9X7 DS60001813E
-section 52.7.16, same layout in the SAMA7G5 datasheet). The old
-ISC_DPC_CFG_BLOFF_MASK, GENMASK(31, 24), wrote twice the intended
-value, so 10 bits programmed 128 instead of 64. The 12-bit case is no
-longer capped at 255.
+Raw capture now has the black level subtracted. The offset programmed in
+ISC_DPC_CFG.BLOFF is 16 at 8 bits, 64 at 10 bits and 256 at 12 bits.
 
+Co-developed-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microchip.com>
+Signed-off-by: Balamanikandan Gunasundar <balamanikandan.gunasundar@microchip.com>
 Signed-off-by: Balakrishnan Sambath <balakrishnan.s@microchip.com>
 ---
- drivers/media/platform/microchip/microchip-isc-regs.h    |  4 ++--
- drivers/media/platform/microchip/microchip-sama7g5-isc.c | 10 +++++++++-
- 2 files changed, 11 insertions(+), 3 deletions(-)
+ drivers/media/platform/microchip/microchip-sama7g5-isc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/media/platform/microchip/microchip-isc-regs.h b/drivers/media/platform/microchip/microchip-isc-regs.h
-index fe145b142b82..91ad94dcc162 100644
---- a/drivers/media/platform/microchip/microchip-isc-regs.h
-+++ b/drivers/media/platform/microchip/microchip-isc-regs.h
-@@ -114,8 +114,8 @@
- #define ISC_DPC_CFG_GDCCLP_SHIFT	20
- #define ISC_DPC_CFG_GDCCLP_MASK		GENMASK(22, 20)
- 
--#define ISC_DPC_CFG_BLOFF_SHIFT		24
--#define ISC_DPC_CFG_BLOFF_MASK		GENMASK(31, 24)
-+#define ISC_DPC_CFG_BLOFF_SHIFT		23
-+#define ISC_DPC_CFG_BLOFF_MASK		GENMASK(31, 23)
- 
- #define ISC_DPC_CFG_BAYCFG_SHIFT	0
- #define ISC_DPC_CFG_BAYCFG_MASK		GENMASK(1, 0)
 diff --git a/drivers/media/platform/microchip/microchip-sama7g5-isc.c b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-index 6403d2d43864..1a69e77fac2b 100644
+index 1a69e77fac2b..6950509372a5 100644
 --- a/drivers/media/platform/microchip/microchip-sama7g5-isc.c
 +++ b/drivers/media/platform/microchip/microchip-sama7g5-isc.c
-@@ -300,9 +300,17 @@ static void isc_sama7g5_config_dpc(struct isc_device *isc)
- {
- 	u32 bay_cfg = isc->config.sd_format->cfa_baycfg;
- 	struct regmap *regmap = isc->regmap;
-+	u32 bloff;
-+
-+	/*
-+	 * The black level is 1/16 of full scale, 64 at 10 bits. The BPS
-+	 * code counts down from 4 at 8 bits to 0 at 12 bits, so the level
-+	 * is 256 >> code, 16 at 8 bits up to 256 at 12 bits.
-+	 */
-+	bloff = 256u >> isc->config.sd_format->pfe_cfg0_bps;
+@@ -70,8 +70,8 @@ static const struct isc_xisc_data isc_sam9x7_data = {
+ };
  
- 	regmap_update_bits(regmap, ISC_DPC_CFG, ISC_DPC_CFG_BLOFF_MASK,
--			   (64 << ISC_DPC_CFG_BLOFF_SHIFT));
-+			   (bloff << ISC_DPC_CFG_BLOFF_SHIFT));
- 	regmap_update_bits(regmap, ISC_DPC_CFG, ISC_DPC_CFG_BAYCFG_MASK,
- 			   (bay_cfg << ISC_DPC_CFG_BAYCFG_SHIFT));
- }
+ #define ISC_SAMA7G5_PIPELINE \
+-	(WB_ENABLE | CFA_ENABLE | CC_ENABLE | GAM_ENABLES | CSC_ENABLE | \
+-	CBC_ENABLE | SUB422_ENABLE | SUB420_ENABLE)
++	(DPC_BLCENABLE | WB_ENABLE | CFA_ENABLE | CC_ENABLE | GAM_ENABLES | \
++	CSC_ENABLE | CBC_ENABLE | SUB422_ENABLE | SUB420_ENABLE)
+ 
+ /* This is a list of the formats that the ISC can *output* */
+ static const struct isc_format sama7g5_controller_formats[] = {
 
 -- 
 2.34.1
