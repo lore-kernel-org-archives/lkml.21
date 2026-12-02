@@ -1,47 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247646;
-	b=YbImeUZSOlyOpJNpWnNHxB997DeFnrkecWtYK8UjZuei3ONpjHFeSspi3YB8xrQx3aqt
-	 EsiQkz2SAJYm5fU08ZaHYBmrB5ksJToSAXFte56pE1Kh1pcwj8C6hBtA91F7MwjW68YgO
-	 Yhj5OHizVP1hXMX6ExBbN0VMcIt/Qhi60EPJBc19N0PRYHIkTARJCWHE+2iRnRUQ/FFt4
-	 RkubhPDVVzp6YIHxuohKUO2+ErWT3TnjTcAvKj+bRZz+rkQ8dwoMaXojgcpevmFrthRAL
-	 dZfRDya0zgicYUXqUdxIc2ZxBGVU0+1FJ7Wzos5VpcbBDfrtgQ8pGJq6dlmF7R8RjKQ==
+	t=1796247673;
+	b=3+4U2CoPiTqwrglqhpCPzzsOqFedxS2ab52/On/EQ8MH8AGd0liFCbTahKl2N0vu92k/
+	 TyPzOsW2EyynD/GaRisuRUj3N5m2/qDaI69Fyg+HbIky1HPtjiAkqxwH0vToiLkZNhPxg
+	 MzVhbWMkhBEAWp8DBodH+nspYH5YSkbXmkeTTETyFSINkEA9GRdd/afSwOtXz7cIKkvn7
+	 OWL3kX2IfOKlwZ+JTLL/qYCkD2RY7qeJNDod70Jd5faFIDd0rHl0WiDovKVWxIutQ+rNS
+	 PIDBfCESM8vMue+woriyN8RP0O77U+e2g5mWuHx6yie3+4E46QxJ9kGcrBZFL0zWSSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247646;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=oUyg4GI+sfTc3YE7ZI0wL1iMEcNb6xkpkZMAEkaTvZ8=;
-	b=xotWflQ1vfkatnZFX/gCKH6mvMjucZX6z0GSNejm/93/8s/ELvFgiJ2fPJQDlZEmoRvu
-	 mxrH+zd3HPTsl152YzLulerCYVFCx8MhkPxVf291jIUby8TQ89ODLBRq4B/C94nMBF50C
-	 dhx6oP0OLfo3Pt1vlWedFxkQ2bMcSVDIFc6mjZwrz61guQEGUSVkDRiYfN+2jigNGW2PR
-	 bPO8HNpKe56E9FIz4nkKb7Bz1iEq+mNLB/tuBhfyL2hkhM27mLfo+B2ddWiTaTQcinJ/W
-	 HhyRz8+z1EHvhW/RjSF4Bc+CLH7Oz3ZQs/9tCbgUKK5M6mUfCsHwX27O7ge0JI1nQ+A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247673;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=PUOjYSFD9aTM0jmZSohD1X7AXd23mYcoe3jVO7j1h6U=;
+	b=X52r5Da0eVgWQE4aY/6p0BaT1fN2x3pxh3Jlo50bKgDpRn9G8mEFdoDegpMs0GzFJty8
+	 ofzBw8/LOLJwv4maBWeoG2wa5ot4M2x7A1Fd/tGKwH/+8i7zzS6MkZItKQn/P5rpJsRBJ
+	 +KrE85QrBYbdz7ub2x+roYgQn9CzIcMWpdE8ewqn8HvotnU7y9TE9YVaidWYX1zqJEqLR
+	 GQcox5M3A6OWJBDLGBrn1HLtfI5Rh9ztv7uCg9XGiTPLRXoTWvRjzijSw5TiJb7zZjgd4
+	 2kyVE1yHzpAJbCJoiJROOApPY1dMbOcLM8Xw79wXdHvEVflItoaOB32sjycPnQ86Hqw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIvakCaq;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JgC8PD+w;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8F55606A32C;
-	Wed,  2 Dec 2026 21:40:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D133606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:41:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D133606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bIvakCaq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F1A761F000C1;
-	Wed,  2 Dec 2026 21:40:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796247646;
-	bh=oUyg4GI+sfTc3YE7ZI0wL1iMEcNb6xkpkZMAEkaTvZ8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bIvakCaq1vCfcykiDi3Xc4d9drDiqRRLe2h67BOSIPPM1RrfsgJLTAtqfYkzIiBfI
-	 nfo9NV2m6gW7XrTJH+1Lj5NdxRM4Y2D0pFPT2vTuIIQ7OtU5hyakDZxoCd046HpE+X
-	 I3poWdkvZ0emDW2JXqHFQ6oG/8DFJgJ5NY5++bV7U30sq6oIK3tpqs08MJmCSOJeGO
-	 KfANhJ0PGAAlLeVX4RuB3CSpQHGjZ0pg/a/svfxERmsMpTpKG54lBUtk2yZ6ECzYlN
-	 ElGOkLjE2qgBFmQjvd+OSYo61r0nTgKHWsZxeg08CJntWgZ8q/fVrwpMVcyFdncHud
-	 Jz+53CYTc56qg==
-Message-ID: <8b68fa6b-cc3f-44d9-8920-c79252bf4c6e@kernel.org>
-Date: Wed, 2 Dec 2026 22:40:33 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=JgC8PD+w
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id DA8564E41851
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:41:10 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9EE816075F;
+	Wed,  2 Dec 2026 21:41:10 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8F01C11EA1DDE;
+	Wed, 02 Dec 2026 22:41:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796247670; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=PUOjYSFD9aTM0jmZSohD1X7AXd23mYcoe3jVO7j1h6U=;
+	b=JgC8PD+wwNwDxq1FNXcB92bXCxWfpwQ7as/E44lX00iSPx9y9Z9o+L98OarKYkXWe4uYRI
+	TB3dRFf60+41pGLPoZdgbz8ACd6Y9f2EMG9n2m8zdVYzrUCyXZ5C0ulLnCSsMi/QuxV2LT
+	/J36T/ceihD/pChtZeLUmK0IuhMyAfu7z9on/2OLjwaS4nxxfVyemGFmpN0chCogtpQbQL
+	5Gd7BQOafQamMyDwYBaSMu/H3qDaYF6Y83JO9zF0e3ZIXThY0+MVyEHpOFwgZrcj/P811e
+	XFdrm0pMfAUvN+TC1vBDLlWLF1PhHLnHkLYco13vgGj9IuoBFJQ+/cZdp+Qv3w==
+Date: Wed, 2 Dec 2026 22:41:07 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Karl Mehltretter <kmehltretter@gmail.com>
+Cc: Boris Brezillon <boris.brezillon@collabora.com>,
+	Frank Li <Frank.Li@nxp.com>, linux-i3c@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] i3c: master: Fix i2c_dev_get_master_data() reference in
+ kernel-doc
+Message-ID: <179624765939.680200.1556511434737519282.b4-ty@b4>
+References: <20260912101446.86506-1-kmehltretter@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,96 +68,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/memory: store the PFN of CoW PFNMAP mappings in
- the anon page offset
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Masami Hiramatsu <mhiramat@kernel.org>,
- Oleg Nesterov <oleg@redhat.com>, Andrii Nakryiko <andrii@kernel.org>,
- Nicolas Pitre <nico@fluxnic.net>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>,
- Stephen Smalley <stephen.smalley.work@gmail.com>,
- Paul Moore <paul@paul-moore.com>, Chris Mason <mason@kernel.org>,
- linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-mm@kvack.org, selinux@vger.kernel.org
-References: <20261128-cow_pfnmap_pgoff-v1-0-ad3733299f24@kernel.org>
- <20261128-cow_pfnmap_pgoff-v1-2-ad3733299f24@kernel.org>
- <aw77YIEHrFcxsS7Z@gremlin> <51d348b4-fa35-404a-842e-4e1c34e63a2f@kernel.org>
- <axCFJKIR6Ff-AvFw@gremlin>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axCFJKIR6Ff-AvFw@gremlin>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20260912101446.86506-1-kmehltretter@gmail.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
->> And we are setting the first pfn. Hm ...
->>
->> vma_set_cow_pfnmap_pfn ? (vma_set_remap_pfn is too generic IMHO)
-> 
-> And there we are, much better thanks :)
-> 
->>
->> Thanks for the review!
-> 
-> NP. Now I should rest probably, lol.
+On Sat, 12 Sep 2026 12:14:46 +0200, Karl Mehltretter wrote:
+> The i2c_dev_set_master_data() comment names the corresponding getter as
+> i2c_device_get_master_data(). The getter is i2c_dev_get_master_data().
+> Correct the reference.
 
-Appreciated :) I'll send v2 tomorrow!
+Applied, thanks!
+
+[1/1] i3c: master: Fix i2c_dev_get_master_data() reference in kernel-doc
+      https://git.kernel.org/i3c/c/ff03fa21205d
+
+Best regards,
 
 -- 
-Cheers,
-
-David
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
