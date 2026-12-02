@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796185939;
-	b=3W4TUc1gjW9PelnE5VSSHGX18rkq+fldLOpfLfAcXk1RZs6U7+BwD1ZiT4R73FBvlupC
-	 YPbwyNxGBtpg8JzawPRCLCopna0uTlhXutBWt2FzYtNOOsKYf3jEAKzXw4cWn6fTybeSP
-	 53Ao9PB84WNstxGbLeQAa/xE8pZhALHYJiGo6J65EyxL7e1PoWJjTiJh0bGnmapNSjzzd
-	 zoJsWjO0/GGzd5YclK4G+Nvl8M0eDSup/R80JFEFL1SEV4nBuX6nxucPCOLPxJ79ZQVSe
-	 PyJewlPd6mkenGUVsQVpDbnjIU4YLkFOWJf07b04FFjgN0sVD2JIAwdfCFfzbkUZvdg==
+	b=zZ3g+uI2wkXPzDQI5mhxUmKTT9qnadmzvGUCDvWM6HXzqPKV5pfdPY3MRLBcM2e99Goj
+	 iVWqrlbatSOFEzU2UwKNOoFXCSssRPJy+zVnhWY3grHlvlB5QyNjNzBRoTTapfBrhqMuR
+	 eNWGYVvrbMEn2oSGnYvxD4urb2uYEkf99/qFr1nekWdM2yVAPqTKtqpoA/4uwmGxWLQMJ
+	 O9yIEZ8nfpehNzny5tAvEaRSYfWjUDulfuaMDWJFhR1B7mF8tXe1JnTxK7GA7zRczQlwJ
+	 7GhzAUh1oChQtf+sbP0G/Z+rq2xGpFTv4PlTxORqhjHfE2ryf9Bu4tvGXUY91U1X+wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796185939;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0J7Wt1pyIfCWghH9i+2X47JDf5tGXK0gFp5xUv0cCXA=;
-	b=duvfjGRF2Z8flirDoYgB3Ue3UeVXyhJ6iiaVAKqIOmW36RtpZYrbPekszP2llPM8K1rI
-	 vwh6LIEX1E1ntqSlJsx8+PKHId9DQY2WkBKQs0wQfR/xQkA+6Oym+0cGxrt1M+qQ+t7+i
-	 OczRVDC0e8HUKdP1iz2y4UhNCll210cUTUZHYacQ563thxpwbSpuHnAhpIP3lYe/aMEwz
-	 fnio87PHH3YttFLq2QRUZ8J/6MfhsHTZzkRNNQWkTtpbVJizef0Owwgi2tP/mdDiIQ0cY
-	 brPKkXX4eyRSS2zfc9bbv0pWug2vTpNy3hWiH4VLjx7dMEPGQkibr7+x3v7oGxzccBw==
+	bh=fbTC0W/sT9uJOupkBQJxZV+XiZ2dL+NX85EJNWq4Ra4=;
+	b=iS9a49MLWJv318YMWwPnvn46C5pU65AXBnnAJDyStktY+w8iVag6Tu2O5I2cMWbx5uIE
+	 /BrxYBGUD/9eAx5RzMgsn0fsqcqYVP+BSPQmpxUtXhznl744/iI7Ri6TZV+wqbTSP5D+F
+	 rh8ZD229fu9ehxIZYm0gdmRdUW8lze7eYjMM3g3DHQ5L/XaIEYygI1MZrUyYA6FEvUIuJ
+	 rfpNvjq37EQ/7pDxC6/gvbc3MBetJRlkgA5gUGwTkltEPjG5Yw1Qp0A74rzO8iTN65mE0
+	 HE/QziZs9BRyiZj3/74VXMA1bzkFNcgyJKVnixdW0srVvuwZDQABe6uGPHikcM987mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=pC9DM6Kh;
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=TU22Q88P;
 	arc=none smtp.remote-ip=74.125.82.175
 Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF94A606A684
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:32:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF94A606A684
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82966606A6BD
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:32:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82966606A6BD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=pC9DM6Kh
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-380c28f9e35so13250877eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:32:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=TU22Q88P
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-3866a784546so17532561eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:32:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796185937; x=1796790737; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1796185939; x=1796790739; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=0J7Wt1pyIfCWghH9i+2X47JDf5tGXK0gFp5xUv0cCXA=;
-        b=pC9DM6KhEPYr1Q5n2qJ8C1MDP5CVR05QVMYhGGPmEuwyMrbew9hNfQ3quA1UbnRHsO
-         +Ql+U+hi4WMtpNMM2JM7c0z4gUfV0Q4r8Y+54uPI7h3wDaYQuicV09TRJ/o+VmolK/NP
-         vLs5MaKNfSAS8/g7MoSoqGSqioSQKn0tgwe0ya5v8ukMtstGdEQWgX+NcDTfM/9VnKUW
-         zOVyUxYf0mIl33M296BVFlalEWQ3Mkk0W7g0H3oRN+wEgW+5anv94Mjma7zlKcyakyFi
-         ce4f2kn15RQ/1DMqmNW1Xe3D9imIYiEXjolardACs/xbRE4hffw5iipZZbsDfVs9YE4+
-         UL2g==
+        bh=fbTC0W/sT9uJOupkBQJxZV+XiZ2dL+NX85EJNWq4Ra4=;
+        b=TU22Q88P+QhfaOXbqzHpIpEIG+8CScr9OznXs6T/7Fj72uN8bsjMNf3AIHEbzviNrV
+         D48jeud3lNpkZy0ByYnz2wb/V+LxMEjFLRrijG5lXuuA/ISrCGqQXvHAXfdHddiRWbpN
+         xRvOjQrvFa11CCN/3QTOd7v3TtUze+/9RAOrugWeozA8pyVQFAkivK8lvhWgCTICMLIt
+         0RDfIEmTiLLnr9ZSNDoQ2iL96xax5bL1BkWZTUptKKLB+0TqZl6A9ysV17gekGAwC0uO
+         loU6Jly6XTG2qvXC5ywnMowsBXABhE0e9+IDcVTArFCF8GKyMUuvv7QqOsPFK8dyWxNI
+         hWGQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796185937; x=1796790737;
+        d=1e100.net; s=20260707; t=1796185939; x=1796790739;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0J7Wt1pyIfCWghH9i+2X47JDf5tGXK0gFp5xUv0cCXA=;
-        b=EJJL2QL4UHYmyCTnzSO70b0/5yudubx+uTeQ2MTq3gsCm1LUX2s9KDbHm/O+haf0w0
-         YRFLHRuQiQg/uiG1vs6P9njKV1Q7C8ojC6trIYUkiC19Etd98xN0lseNfj6Hi9znhE2A
-         Ht/ciRJW+M3YtlusidSNsOCONZDZPzAwqW5dgf8frhmokJjfToStxahVEB9gYaelVerc
-         sJtRD5JLa1daxodZsbHq+LiTX78n12bwYzemQ2cqfCcXjxyKB6LFU0WiEEUtZ00rZqMN
-         FnePiZ4LKew2kM9wbahhWDxt/0MYLVBbopKgXv4UaMInU1SWxhUwOa3cmjjGIsh7MyTl
-         jmkA==
-X-Forwarded-Encrypted: i=1; AL+hErFWiQvlw841Z2fN4Ep3P9Bg324u5j6zLodmMnTHRbamedHfUNRpt2thRSeIl/cOGkZPNaiY8hrNbDRlnXM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8oegi5eS7f5oPhG2Kcj9XHLEKKi3c0hvRdgQPFMKAzKL2AaiXr
-	07R9GawLTBiCjLOQS/TdkM+f7v3Y7YmDvG12X4v4gy56tKCGqRQMxU/W07P3TwnUC/8=
-X-Gm-Gg: AZFdTZdpShozWaNLze0VHRSX/s8T7VqTNhOAS0gfm2KXa0VfGwaFK8KyftCYqKKFThv
-	ac0q7ocURnfQMzZtaFF4uulpKQdu470xhzI4lgCD721yF935C1D7NSnHOWyfEO82RV2LeQkBron
-	RTxyV7SmxEpGTvQIMiIM55LA0l5/KGXSqkoH0hOLqXIR7UKl808AEab2GbAAflu02a6QxSGTQF0
-	LrYueN56LihHkouIVuKlLAjzIhsK7pENJw6xGCkw8+GnOYnvckpUkqC7tHIhoNXIl5PXSutEwdO
-	ic5vASwHGr4k1RX+i1dmaGI1YgI4tUPYsWVy25NIPVKVi/5X7aRESlStOU+idPtjdvGeU8xkkzX
-	clwnOLMVTGu5cyeZnQ8d6uSH+JQJJxmLZPWqfS4i/5B7ewflb49mVF01TOJQPWsYANyTra5xpwX
-	zNjT4NT3Id0ebRxG9OBGuEJdcBboIXFhdhup48ub22oWfw38nEUIGDu/ePdkRR/R1Jd5xdAXuFo
-	t5NAGVPl8kpBA0+BRxD1yxkde2eccRvsenj76sEviHMtIzZvl/idUgxU5y2VaeiVWgxwIhLqU6I
-	so6Z/JVyAEmdm/js+eJROr1XS73OsFNDPxl73XC74KTekym8UkPB565QaExnxA9zNAah4EkyAYO
-	uJ16j2V9TYtv1Z/bTDqivpakSZ84=
-X-Received: by 2002:a05:7301:dd8e:b0:386:6c8e:b4f7 with SMTP id 5a478bee46e88-3866c8ebd4bmr37303107eec.12.1796185936807;
-        Tue, 01 Dec 2026 20:32:16 -0800 (PST)
+        bh=fbTC0W/sT9uJOupkBQJxZV+XiZ2dL+NX85EJNWq4Ra4=;
+        b=oRPI7PZ18OkhC29wVYgyddbItRKlUPc4CIX2Hfq9w0XyH7aYDSy3XwR3YUUqINlwc0
+         M7IdGusghauDn5cQmxh9zbu97yLJe1anU0fW8wI2SXo6CL11CDHjBDyO6RupI0Ar0vsa
+         oGTDUc1r0/xtRNbodg4AuLPGSGT/wywYYp1SImDVDVclnYc98FdKLl5DUSzjmMBF4Cpf
+         n9pBSp79qUk9QfF1feY5sGmATUpI3OEI2xBsL5YUicsDKtKkjG+ytfOFD5tRGDgDWk3K
+         I37lOeN53QUcVBbmSwGcGg3xFvPkQnXPNI/IqD1CmM9jXGCwpSDHQw36fRAf46GAf5MG
+         3VLQ==
+X-Forwarded-Encrypted: i=1; AL+hErG3cw7q93NY1C2aa1v0M/RmRTGDLWGbe9DmPrXymYd4/mJhQV9hfJMjs82r0gZReyvatRomFnBAUorQUCs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8oAXnfHEDPXq9Uv65OXbcHyzCZnew3iXQZhYW2AFgNewn14rAu
+	Wvua1pWKeiJeGN5W4ffEr/XlQ6ssd55CtVuDHIBFZTl/IskLvjoTu0Bm7c90Fw497E8=
+X-Gm-Gg: AZFdTZdv7XxnnDZOBgz68yG5QD0Z1dnzJlvDVqYSIEvQ56TzRntnzg1pq8HvW7zEJ1+
+	vo1331GaVmhy+S1qeCm6Q5ifdLi47ILS1RDnZKJlAdx/Gc96wKGjyQToj+PdWrP2mgRExrc3/bo
+	jDLsaaQAxj39CTBowPjXXEDUzGk+x180BlY8B2mw0YMRehTsHtaqB86zSpYkGYnIFDEi8WsPBNt
+	IqjciWKzZkWuSFfkKog4qQL5i5mrzNG9Bh3wDC5/5EDP5CvuhfdBVVQbjvncnAS/qxjoc2uP0ee
+	baeRcLJ9KX2EuDZzw45Zkc/do6djOAMuLw81s5mX0i7gcZwc2uHwyPUK7ftk6e+1PHXSJllSZrW
+	nXEJ6oiQ7Rz0XAzGSc2PrmzkLHBXXjCJS3AycbwJhR6uU9jzIHEf23ieRxMyepsDbZ391Q65DRB
+	rLUvMHKXO3MkCShywardMQbTvvv1Sx00LSEH1GqxNp1U99iNm7s9K3Reuc194uReVwUvoYpmtrV
+	ibYrQOcb27XsSt6oXPiBkSZwxgtvNstA/2VOa2QQV80QK5h2HD7W/4PBTs3BePLuGXHwD9/DQt3
+	lvsArLv9wWlwL5qeP+CDjesS4vKa7HaDOws4b0nxz/Z/v6EiiY6SnxwXFF1U8Xe++bnINr+2W1/
+	Gm//9uVwlGChzqCmI9IsNMm51uhQ=
+X-Received: by 2002:a05:7300:881a:b0:385:8aea:11bf with SMTP id 5a478bee46e88-3858aea13eamr44589628eec.41.1796185938626;
+        Tue, 01 Dec 2026 20:32:18 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm54632028eec.2.2026.12.01.20.32.15
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm54632028eec.2.2026.12.01.20.32.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 20:32:16 -0800 (PST)
+        Tue, 01 Dec 2026 20:32:17 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: Taehee Yoo <ap420073@gmail.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -94,9 +94,9 @@ Cc: Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	David Ahern <dsahern@kernel.org>,
 	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net-next v6 08/12] amt: receive the AMT gateway control plane over IPv6
-Date: Wed,  2 Dec 2026 04:31:56 +0000
-Message-ID: <20261202043200.286260-9-omar@blockcast.net>
+Subject: [PATCH net-next v6 09/12] amt: add netlink attributes for an IPv6 outer transport
+Date: Wed,  2 Dec 2026 04:31:57 +0000
+Message-ID: <20261202043200.286260-10-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202043200.286260-1-omar@blockcast.net>
 References: <20261202043200.286260-1-omar@blockcast.net>
@@ -111,403 +111,287 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The previous patch added the IPv6 senders of a gateway, but amt_rcv()
-could not take the replies: it checks the outer source with
-ip_hdr(skb)->saddr, which on an IPv6 header is four bytes from the
-middle of the address, and amt_advertisement_handler() parses only the
-IPv4 form.
+Every path of the relay and the gateway can now run over an IPv6 outer
+transport, but nothing can create such a device. Add the attributes that
+do:
 
-amt_rcv() takes the outer source by value with amt_outer_saddr() before
-amt_parse_type() pulls, and checks it with amt_from_relay(): the
-discovery address for an Advertisement, the learned relay address
-otherwise, in the device's family, and nothing matches while the relay
-is not known. amt_membership_query_handler() repeats the check for a
-queued Query. The IPv4 half is "amt: reject a gateway Query or Data from
-0.0.0.0" in net. IPv6 input delivers a packet from ::, which would match
-a cleared relay address and, with a zero nonce, inject a Query or have a
-relay create a tunnel, so amt_rcv() drops it in either mode.
+ - IFLA_AMT_LOCAL_IP6, the local IPv6 address. It selects IPv6 as the
+   outer transport and excludes IFLA_AMT_LOCAL_IP.
+ - IFLA_AMT_DISCOVERY_IP6, the address a gateway sends its Relay
+   Discovery to, in the family of its local address, as both ends use
+   one outer transport.
+ - IFLA_AMT_REMOTE_IP6, the relay address the gateway learned. Like
+   IFLA_AMT_REMOTE_IP it is only reported; the policy rejects it on
+   input.
 
-amt_advertisement_handler() pulls the 24-byte form on an IPv6 gateway
-and refuses an unspecified, loopback, multicast or IPv4-mapped relay
-address; the V6ONLY socket could not reach the last. An IPv6 gateway
-takes only the exact 24-byte form, which is this driver's policy:
-s5.1.2.5 only has a gateway tell the forms apart by length. An IPv4
-gateway keeps its minimum-length check.
+amt_fill_info() reports the addresses of the device's outer family.
+IFLA_AMT_LOCAL_IP6 is refused with -EAFNOSUPPORT without CONFIG_IPV6,
+rather than creating an IPv4 device with no local address. An IPv6 local
+or discovery address is refused when unspecified, loopback, multicast or
+IPv4-mapped, the last because the V6ONLY socket could never send from or
+to it.
 
-The learned relay address is written from the event worker (the
-Advertisement handler, and amt_clear_remote() when called from
-amt_event_send_request()) and in process context (amt_dev_open() and
-amt_dev_stop() call amt_clear_remote()), and read in softirq and, from
-the next patch on, by amt_fill_info(), which no longer relies on RTNL. A
-struct in6_addr is not copied in one access, so a reader could see half
-of an old and half of a new address. It is published with
-amt_set_remote_ipv6() under a seqlock, remote_ipv6_lock, and read with
-amt_get_remote_ipv6(), one snapshot per packet, without a lock.
-amt_clear_remote() forgets the relay in both families in the three
-places that reset it, so a gateway taken down and up neither accepts
-traffic from its previous relay nor, once amt_fill_info() reports it,
-keeps reporting it.
+IFLA_AMT_LOCAL_IP and IFLA_AMT_DISCOVERY_IP cannot carry 16 bytes: net
+requires exactly four ("amt: require an exact IPv4-sized
+IFLA_AMT_{LOCAL,DISCOVERY}_IP"), so the IPv6 addresses get attributes of
+their own, as in vxlan and geneve. A kernel that does not know them
+ignores them and fails for lack of a local address, so userspace can
+tell. They are appended to the enum, so existing values do not change;
+strict_start_type makes the policy validate them and later attributes
+strictly, with an exact 16-byte length.
 
-IPv4 input refuses a source that is one of the host's own addresses as a
-martian when it comes from the wire; IPv6 input delivers it, an anycast
-address too. A relay answers a Discovery and a Request to their source,
-so a forged one from the relay's own address would make it send to
-itself over lo, where a rule such as "-i lo -j ACCEPT" lets it in. A
-relay's amt_rcv() therefore drops such a packet. amt_saddr_is_local()
-looks a unicast address up with ipv6_chk_addr() in the L3 domain of the
-stream device, so an address on a slave of its VRF is found, a
-link-local one only on the stream device itself and a tentative one not,
-and an anycast address with ipv6_chk_acast_addr() in the whole
-namespace. That function is not exported, so this patch exports it from
-net/ipv6/anycast.c, as ipv6_chk_addr() is. A packet that arrives over lo
-comes from the host itself and is not dropped, as for IPv4, so a gateway
-on the relay's host still works. In a VRF every packet arrives on the
-VRF device, so that exception cannot apply there.
-
-A gateway must accept a zero UDP checksum on Multicast Data (RFC 7450
-s5.2.3.3; a relay may use the RFC 6936 exception to RFC 8200 s8.1), so
-an IPv6 gateway's socket does, and still verifies a non-zero one.
-amt_rcv() drops a zero checksum on every other message (RFC 6936 s5). A
-relay's socket keeps requiring it.
-
-The Query and Multicast Data handlers dispatch on the inner family and
-need no change. amt_v6() is still false for every device, because
-nothing sets local_ipv6 until the netlink attributes of the next patch,
-so none of this runs yet and the receive path of an IPv4 gateway is
-unchanged.
+A relay has always ignored IFLA_AMT_DISCOVERY_IP, so an IPv4 relay still
+accepts it. An IPv6 relay has no existing users and rejects a discovery
+address of either family, and an IPv4 relay rejects
+IFLA_AMT_DISCOVERY_IP6.
 
 Assisted-by: LLM
 Signed-off-by: Omar Ramadan <omar@blockcast.net>
 ---
- drivers/net/amt.c  | 161 ++++++++++++++++++++++++++++++++++++++-------
- include/net/amt.h  |   2 +
- net/ipv6/anycast.c |   1 +
- 3 files changed, 140 insertions(+), 24 deletions(-)
+ drivers/net/amt.c        | 157 ++++++++++++++++++++++++++++++---------
+ include/uapi/linux/amt.h |  13 ++++
+ 2 files changed, 134 insertions(+), 36 deletions(-)
 
 diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 40481b0f9..c2126c7ba 100644
+index c2126c7ba..14c544d80 100644
 --- a/drivers/net/amt.c
 +++ b/drivers/net/amt.c
-@@ -767,6 +767,10 @@ static struct dst_entry *amt_route6(struct amt_dev *amt, struct sock *sk,
- {
- 	struct flowi6 fl6;
- 
-+	/* A gateway that just forgot its relay publishes ::. */
-+	if (ipv6_addr_any(daddr))
-+		return ERR_PTR(-EINVAL);
-+
- 	memset(&fl6, 0, sizeof(fl6));
- 	fl6.flowi6_oif		= amt->stream_dev->ifindex;
- 	fl6.flowi6_proto	= IPPROTO_UDP;
-@@ -829,6 +833,69 @@ out:
- 	return err;
+@@ -3925,6 +3925,7 @@ static void amt_link_setup(struct net_device *dev)
  }
  
-+/* Written from the event worker and process context, read in softirq. A
-+ * struct in6_addr is not stored in one access, so it goes under a seqlock
-+ * and each consumer takes one snapshot per packet.
-+ */
-+static void amt_set_remote_ipv6(struct amt_dev *amt,
-+				const struct in6_addr *addr)
-+{
-+	write_seqlock_bh(&amt->remote_ipv6_lock);
-+	amt->remote_ipv6 = *addr;
-+	write_sequnlock_bh(&amt->remote_ipv6_lock);
-+}
-+
-+static void amt_get_remote_ipv6(const struct amt_dev *amt,
-+				struct in6_addr *addr)
-+{
-+	unsigned int seq;
-+
-+	do {
-+		seq = read_seqbegin(&amt->remote_ipv6_lock);
-+		*addr = amt->remote_ipv6;
-+	} while (read_seqretry(&amt->remote_ipv6_lock, seq));
-+}
-+
-+static void amt_clear_remote(struct amt_dev *amt)
-+{
-+	WRITE_ONCE(amt->remote_ip, 0);
-+	amt_set_remote_ipv6(amt, &in6addr_any);
-+}
-+
-+/* Whether a gateway's message came from its relay: the discovery address
-+ * for an Advertisement, the learned relay address otherwise. An unknown
-+ * relay (::) matches nothing.
-+ */
-+static bool amt_from_relay(const struct amt_dev *amt,
-+			   const union amt_addr *saddr, bool discovery)
-+{
-+	__be32 relay4;
-+
-+	if (amt_v6(amt)) {
-+		struct in6_addr relay;
-+
-+		if (discovery)
-+			relay = amt->discovery_ipv6;
-+		else
-+			amt_get_remote_ipv6(amt, &relay);
-+		return !ipv6_addr_any(&relay) &&
-+		       ipv6_addr_equal(&saddr->ip6, &relay);
-+	}
-+	relay4 = discovery ? amt->discovery_ip : READ_ONCE(amt->remote_ip);
-+	return relay4 && saddr->ip4 == relay4;
-+}
-+
-+/* A unicast address is looked up in the stream device's L3 domain (a
-+ * link-local one only on the device itself), an anycast address in the
-+ * whole namespace. A gateway has no reason to send from either.
-+ */
-+static bool amt_saddr_is_local(const struct amt_dev *amt,
-+			       const struct in6_addr *a)
-+{
-+	return ipv6_chk_addr(amt->net, a, amt->stream_dev, 0) ||
-+	       ipv6_chk_acast_addr(amt->net, NULL, a);
-+}
-+
- static void amt_send_discovery_v6(struct amt_dev *amt)
- {
- 	struct amt_header_discovery amtd = {
-@@ -850,9 +917,11 @@ static void amt_send_request_v6(struct amt_dev *amt, bool v6)
- 		.p	= v6,
- 		.nonce	= amt->nonce,
- 	};
-+	struct in6_addr remote6;
+ static const struct nla_policy amt_policy[IFLA_AMT_MAX + 1] = {
++	[IFLA_AMT_UNSPEC]	= { .strict_start_type = IFLA_AMT_LOCAL_IP6 },
+ 	[IFLA_AMT_MODE]		= { .type = NLA_U32 },
+ 	[IFLA_AMT_RELAY_PORT]	= { .type = NLA_U16 },
+ 	[IFLA_AMT_GATEWAY_PORT]	= { .type = NLA_U16 },
+@@ -3933,6 +3934,10 @@ static const struct nla_policy amt_policy[IFLA_AMT_MAX + 1] = {
+ 	[IFLA_AMT_REMOTE_IP]	= { .len = sizeof_field(struct iphdr, daddr) },
+ 	[IFLA_AMT_DISCOVERY_IP]	= NLA_POLICY_EXACT_LEN(sizeof(__be32)),
+ 	[IFLA_AMT_MAX_TUNNELS]	= { .type = NLA_U32 },
++	[IFLA_AMT_LOCAL_IP6]	= NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
++	[IFLA_AMT_DISCOVERY_IP6] =
++		NLA_POLICY_EXACT_LEN(sizeof(struct in6_addr)),
++	[IFLA_AMT_REMOTE_IP6]	= { .type = NLA_REJECT },
+ };
  
--	amt_send_ctrl_v6(amt, &amt->local_ipv6, &amt->remote_ipv6,
--			 amt->gw_port, amt->relay_port, &amtrh, sizeof(amtrh));
-+	amt_get_remote_ipv6(amt, &remote6);
-+	amt_send_ctrl_v6(amt, &amt->local_ipv6, &remote6, amt->gw_port,
-+			 amt->relay_port, &amtrh, sizeof(amtrh));
- }
- 
- static void amt_send_discovery(struct amt_dev *amt)
-@@ -1248,7 +1317,7 @@ static void amt_event_send_request(struct amt_dev *amt)
- 		amt->qi = AMT_INIT_REQ_TIMEOUT;
- 		WRITE_ONCE(amt->ready4, false);
- 		WRITE_ONCE(amt->ready6, false);
--		WRITE_ONCE(amt->remote_ip, 0);
-+		amt_clear_remote(amt);
- 		amt_update_gw_status(amt, AMT_STATUS_INIT, false);
- 		amt->req_cnt = 0;
- 		amt->nonce = 0;
-@@ -1398,7 +1467,7 @@ static bool amt_send_membership_update(struct amt_dev *amt,
- 	else
- 		skb_set_inner_protocol(skb, htons(ETH_P_IPV6));
- 	if (amt_v6(amt))
--		remote.ip6 = amt->remote_ipv6;
-+		amt_get_remote_ipv6(amt, &remote.ip6);
- 	else
- 		remote.ip4 = remote_ip;
- 	if (amt_udp_xmit(amt, sk, skb, &remote, amt->gw_port,
-@@ -2664,27 +2733,45 @@ static bool amt_advertisement_handler(struct amt_dev *amt, struct sk_buff *skb)
- 	struct amt_header_advertisement *amta;
- 	int hdr_size;
- 
--	hdr_size = sizeof(*amta) + sizeof(struct udphdr);
-+	hdr_size = sizeof(struct udphdr) +
-+		   (amt_v6(amt) ? sizeof(struct amt_header_advertisement_v6) :
-+				  sizeof(*amta));
- 	if (!pskb_may_pull(skb, hdr_size))
- 		return true;
- 
--	amta = (struct amt_header_advertisement *)(udp_hdr(skb) + 1);
--	if (!amta->ip4)
-+	/* The forms differ only in length. An IPv6 gateway accepts only its
-+	 * own: driver policy, not the RFC's.
-+	 */
-+	if (amt_v6(amt) && ntohs(udp_hdr(skb)->len) != hdr_size)
- 		return true;
- 
-+	amta = (struct amt_header_advertisement *)(udp_hdr(skb) + 1);
- 	if (amta->reserved || amta->version)
- 		return true;
- 
--	if (ipv4_is_loopback(amta->ip4) || ipv4_is_multicast(amta->ip4) ||
--	    ipv4_is_zeronet(amta->ip4))
--		return true;
--
- 	if (amt->status != AMT_STATUS_SENT_DISCOVERY ||
- 	    amt->nonce != amta->nonce)
- 		return true;
- 
--	WRITE_ONCE(amt->remote_ip, amta->ip4);
--	netdev_dbg(amt->dev, "advertised remote ip = %pI4\n", &amta->ip4);
-+	if (amt_v6(amt)) {
-+		const struct in6_addr *ip6;
-+
-+		ip6 = &((struct amt_header_advertisement_v6 *)amta)->ip6;
-+		if (ipv6_addr_any(ip6) || ipv6_addr_loopback(ip6) ||
-+		    ipv6_addr_is_multicast(ip6) || ipv6_addr_v4mapped(ip6))
-+			return true;
-+
-+		amt_set_remote_ipv6(amt, ip6);
-+		netdev_dbg(amt->dev, "advertised remote ipv6 = %pI6c\n", ip6);
-+	} else {
-+		if (!amta->ip4 || ipv4_is_loopback(amta->ip4) ||
-+		    ipv4_is_multicast(amta->ip4) || ipv4_is_zeronet(amta->ip4))
-+			return true;
-+
-+		WRITE_ONCE(amt->remote_ip, amta->ip4);
-+		netdev_dbg(amt->dev, "advertised remote ip = %pI4\n",
-+			   &amta->ip4);
-+	}
- 	mod_delayed_work(amt_wq, &amt->req_wq, 0);
- 
- 	amt_update_gw_status(amt, AMT_STATUS_RECEIVED_ADVERTISEMENT, true);
-@@ -2769,6 +2856,7 @@ static bool amt_membership_query_handler(struct amt_dev *amt,
- 	struct ethhdr *eth, *oeth;
- 	struct igmpv3_query *ihv3;
- 	u8 h_source[ETH_ALEN];
-+	union amt_addr saddr;
- 	struct iphdr *iph;
- 	int hdr_size, len;
- 	u64 response_mac;
-@@ -2782,7 +2870,8 @@ static bool amt_membership_query_handler(struct amt_dev *amt,
- 		return true;
- 
- 	/* A deferred query may outlive a relay address change. */
--	if (ip_hdr(skb)->saddr != READ_ONCE(amt->remote_ip))
-+	amt_outer_saddr(amt, skb, &saddr);
-+	if (!amt_from_relay(amt, &saddr, false))
- 		return true;
- 
- 	if (amtmq->nonce != amt->nonce)
-@@ -3404,9 +3493,8 @@ drop:
- 
- static int amt_rcv(struct sock *sk, struct sk_buff *skb)
- {
-+	union amt_addr saddr;
- 	struct amt_dev *amt;
--	__be32 remote_ip;
--	__be32 saddr;
- 	int type;
- 	bool err;
- 
-@@ -3417,10 +3505,28 @@ static int amt_rcv(struct sock *sk, struct sk_buff *skb)
- 		kfree_skb(skb);
- 		goto out;
- 	}
--	remote_ip = READ_ONCE(amt->remote_ip);
- 
- 	skb->dev = amt->dev;
--	saddr = ip_hdr(skb)->saddr;
-+	/* Snapshot the outer source before amt_parse_type() pulls. */
-+	amt_outer_saddr(amt, skb, &saddr);
-+	/* IPv6 input delivers a packet from ::. */
-+	if (amt_v6(amt) && ipv6_addr_any(&saddr.ip6)) {
-+		err = true;
-+		goto drop;
-+	}
-+	/* IPv4 input refuses a source that is one of this host's own addresses
-+	 * as a martian, IPv6 input does not. Answering a forged one would send
-+	 * to ourselves over lo. A packet over lo is from this host, as for
-+	 * IPv4, so a gateway on the relay's host still works; in a VRF the
-+	 * incoming interface is the VRF device, so that exception cannot apply
-+	 * there.
-+	 */
-+	if (amt_v6(amt) && amt->mode == AMT_MODE_RELAY &&
-+	    skb->skb_iif != amt->net->loopback_dev->ifindex &&
-+	    amt_saddr_is_local(amt, &saddr.ip6)) {
-+		err = true;
-+		goto drop;
-+	}
- 	type = amt_parse_type(skb);
- 	if (type == -1) {
- 		err = true;
-@@ -3428,9 +3534,15 @@ static int amt_rcv(struct sock *sk, struct sk_buff *skb)
+ static int amt_validate(struct nlattr *tb[], struct nlattr *data[],
+@@ -3959,16 +3964,49 @@ static int amt_validate(struct nlattr *tb[], struct nlattr *data[],
+ 		return -EINVAL;
  	}
  
- 	if (amt->mode == AMT_MODE_GATEWAY) {
-+		/* RFC 6936 s5: a zero checksum only on Multicast Data. */
-+		if (amt_v6(amt) && !udp_hdr(skb)->check &&
-+		    type != AMT_MSG_MULTICAST_DATA) {
-+			err = true;
-+			goto drop;
+-	if (!data[IFLA_AMT_LOCAL_IP]) {
+-		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_AMT_DISCOVERY_IP],
+-				    "Local attribute is required");
++	if (!data[IFLA_AMT_LOCAL_IP] && !data[IFLA_AMT_LOCAL_IP6]) {
++		NL_SET_ERR_MSG_MOD(extack, "Local attribute is required");
+ 		return -EINVAL;
+ 	}
+ 
+-	if (!data[IFLA_AMT_DISCOVERY_IP] &&
+-	    nla_get_u32(data[IFLA_AMT_MODE]) == AMT_MODE_GATEWAY) {
+-		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_AMT_LOCAL_IP],
+-				    "Discovery attribute is required");
++	if (data[IFLA_AMT_LOCAL_IP] && data[IFLA_AMT_LOCAL_IP6]) {
++		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_AMT_LOCAL_IP6],
++				    "Local IPv4 and IPv6 are mutually exclusive");
++		return -EINVAL;
++	}
++
++	if (data[IFLA_AMT_LOCAL_IP6] && !IS_ENABLED(CONFIG_IPV6)) {
++		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_AMT_LOCAL_IP6],
++				    "IPv6 support is disabled");
++		return -EAFNOSUPPORT;
++	}
++
++	if (nla_get_u32(data[IFLA_AMT_MODE]) != AMT_MODE_GATEWAY) {
++		struct nlattr *disc = data[IFLA_AMT_DISCOVERY_IP6];
++
++		/* An IPv4 relay has always ignored IFLA_AMT_DISCOVERY_IP; an
++		 * IPv6 one has no such users and rejects both families.
++		 */
++		if (!disc && data[IFLA_AMT_LOCAL_IP6])
++			disc = data[IFLA_AMT_DISCOVERY_IP];
++		if (disc) {
++			NL_SET_ERR_MSG_ATTR(extack, disc,
++					    "Discovery is only valid in gateway mode");
++			return -EINVAL;
 +		}
- 		switch (type) {
- 		case AMT_MSG_ADVERTISEMENT:
--			if (saddr != amt->discovery_ip) {
-+			if (!amt_from_relay(amt, &saddr, true)) {
- 				netdev_dbg(amt->dev, "Invalid Relay IP\n");
- 				err = true;
- 				goto drop;
-@@ -3442,7 +3554,7 @@ static int amt_rcv(struct sock *sk, struct sk_buff *skb)
- 			}
- 			goto out;
- 		case AMT_MSG_MULTICAST_DATA:
--			if (!remote_ip || saddr != remote_ip) {
-+			if (!amt_from_relay(amt, &saddr, false)) {
- 				netdev_dbg(amt->dev, "Invalid Relay IP\n");
- 				err = true;
- 				goto drop;
-@@ -3453,7 +3565,7 @@ static int amt_rcv(struct sock *sk, struct sk_buff *skb)
- 			else
- 				goto out;
- 		case AMT_MSG_MEMBERSHIP_QUERY:
--			if (!remote_ip || saddr != remote_ip) {
-+			if (!amt_from_relay(amt, &saddr, false)) {
- 				netdev_dbg(amt->dev, "Invalid Relay IP\n");
- 				err = true;
- 				goto drop;
-@@ -3598,7 +3710,7 @@ static struct sock *amt_create_sock(const struct amt_dev *amt)
- 		udp_conf.family = AF_INET6;
- 		udp_conf.bind_ifindex = amt->stream_dev->ifindex;
- 		udp_conf.use_udp6_tx_checksums = true;
--		udp_conf.use_udp6_rx_checksums = true;
-+		udp_conf.use_udp6_rx_checksums = amt->mode == AMT_MODE_RELAY;
- 		udp_conf.ipv6_v6only = true;
- 	} else {
- 		udp_conf.family = AF_INET;
-@@ -3667,7 +3779,7 @@ static int amt_dev_open(struct net_device *dev)
++		return 0;
++	}
++
++	if (data[IFLA_AMT_LOCAL_IP6] ? !data[IFLA_AMT_DISCOVERY_IP6] :
++				       !data[IFLA_AMT_DISCOVERY_IP]) {
++		NL_SET_ERR_MSG_MOD(extack,
++				   "Discovery attribute of the local family is required");
++		return -EINVAL;
++	}
++
++	if (data[IFLA_AMT_DISCOVERY_IP] && data[IFLA_AMT_DISCOVERY_IP6]) {
++		NL_SET_ERR_MSG_ATTR(extack, data[IFLA_AMT_DISCOVERY_IP6],
++				    "Discovery IPv4 and IPv6 are mutually exclusive");
+ 		return -EINVAL;
  	}
  
- 	amt->req_cnt = 0;
--	WRITE_ONCE(amt->remote_ip, 0);
-+	amt_clear_remote(amt);
- 	amt->nonce = 0;
+@@ -4019,13 +4057,25 @@ static int amt_newlink(struct net_device *dev,
+ 		goto err;
+ 	}
  
- 	amt->status = AMT_STATUS_INIT;
-@@ -3716,7 +3828,7 @@ static int amt_dev_stop(struct net_device *dev)
- 	amt->ready4 = false;
- 	amt->ready6 = false;
- 	amt->req_cnt = 0;
--	WRITE_ONCE(amt->remote_ip, 0);
-+	amt_clear_remote(amt);
+-	amt->local_ip = nla_get_in_addr(data[IFLA_AMT_LOCAL_IP]);
+-	if (ipv4_is_loopback(amt->local_ip) ||
+-	    ipv4_is_zeronet(amt->local_ip) ||
+-	    ipv4_is_multicast(amt->local_ip)) {
+-		NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_LOCAL_IP],
+-				    "Invalid Local address");
+-		goto err;
++	if (data[IFLA_AMT_LOCAL_IP6]) {
++		amt->local_ipv6 = nla_get_in6_addr(data[IFLA_AMT_LOCAL_IP6]);
++		if (ipv6_addr_loopback(&amt->local_ipv6) ||
++		    ipv6_addr_any(&amt->local_ipv6) ||
++		    ipv6_addr_is_multicast(&amt->local_ipv6) ||
++		    ipv6_addr_v4mapped(&amt->local_ipv6)) {
++			NL_SET_ERR_MSG_ATTR(extack, data[IFLA_AMT_LOCAL_IP6],
++					    "Invalid Local IPv6 address");
++			goto err;
++		}
++	} else {
++		amt->local_ip = nla_get_in_addr(data[IFLA_AMT_LOCAL_IP]);
++		if (ipv4_is_loopback(amt->local_ip) ||
++		    ipv4_is_zeronet(amt->local_ip) ||
++		    ipv4_is_multicast(amt->local_ip)) {
++			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_LOCAL_IP],
++					    "Invalid Local address");
++			goto err;
++		}
+ 	}
  
- 	/* Mark every tunnel dead first, so a concurrent amt_tunnel_expire()
- 	 * sees ->dead and bails instead of freeing a tunnel in parallel; this
-@@ -3886,6 +3998,7 @@ static int amt_newlink(struct net_device *dev,
- 		amt->max_tunnels = AMT_MAX_TUNNELS;
+ 	amt->relay_port = nla_get_be16_default(data[IFLA_AMT_RELAY_PORT],
+@@ -4048,24 +4098,35 @@ static int amt_newlink(struct net_device *dev,
+ 		dev->max_mtu = dev->mtu;
+ 		dev->min_mtu = ETH_MIN_MTU + amt_hlen(amt);
+ 	} else {
+-		if (!data[IFLA_AMT_DISCOVERY_IP]) {
+-			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_DISCOVERY_IP],
+-					    "discovery must be set in gateway mode");
+-			goto err;
+-		}
+ 		if (!amt->gw_port) {
+ 			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_DISCOVERY_IP],
+ 					    "gateway port must not be 0");
+ 			goto err;
+ 		}
+-		WRITE_ONCE(amt->remote_ip, 0);
+-		amt->discovery_ip = nla_get_in_addr(data[IFLA_AMT_DISCOVERY_IP]);
+-		if (ipv4_is_loopback(amt->discovery_ip) ||
+-		    ipv4_is_zeronet(amt->discovery_ip) ||
+-		    ipv4_is_multicast(amt->discovery_ip)) {
+-			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_DISCOVERY_IP],
+-					    "discovery must be unicast");
+-			goto err;
++		if (data[IFLA_AMT_DISCOVERY_IP6]) {
++			struct nlattr *attr = data[IFLA_AMT_DISCOVERY_IP6];
++
++			amt->discovery_ipv6 = nla_get_in6_addr(attr);
++			if (ipv6_addr_loopback(&amt->discovery_ipv6) ||
++			    ipv6_addr_any(&amt->discovery_ipv6) ||
++			    ipv6_addr_is_multicast(&amt->discovery_ipv6) ||
++			    ipv6_addr_v4mapped(&amt->discovery_ipv6)) {
++				NL_SET_ERR_MSG_ATTR(extack, attr,
++						    "discovery must be unicast");
++				goto err;
++			}
++		} else {
++			WRITE_ONCE(amt->remote_ip, 0);
++			amt->discovery_ip =
++				nla_get_in_addr(data[IFLA_AMT_DISCOVERY_IP]);
++			if (ipv4_is_loopback(amt->discovery_ip) ||
++			    ipv4_is_zeronet(amt->discovery_ip) ||
++			    ipv4_is_multicast(amt->discovery_ip)) {
++				NL_SET_ERR_MSG_ATTR(extack,
++						    tb[IFLA_AMT_DISCOVERY_IP],
++						    "discovery must be unicast");
++				goto err;
++			}
+ 		}
  
- 	spin_lock_init(&amt->lock);
-+	seqlock_init(&amt->remote_ipv6_lock);
- 	seqcount_spinlock_init(&amt->key_seq, &amt->lock);
- 	amt->max_groups = AMT_MAX_GROUP;
- 	amt->max_sources = AMT_MAX_SOURCE;
-diff --git a/include/net/amt.h b/include/net/amt.h
-index 967acaf38..823623b99 100644
---- a/include/net/amt.h
-+++ b/include/net/amt.h
-@@ -387,6 +387,8 @@ struct amt_dev {
- 	__be32			remote_ip;
- 	/* Outer remote ipv6 (learned from the Advertisement; :: in v4 mode) */
- 	struct in6_addr		remote_ipv6;
-+	/* Publishes remote_ipv6, which is too wide for a single access */
-+	seqlock_t		remote_ipv6_lock;
- 	/* Outer discovery ip */
- 	__be32			discovery_ip;
- 	/* Outer discovery ipv6 (v6 gateway only; :: in v4 mode) */
-diff --git a/net/ipv6/anycast.c b/net/ipv6/anycast.c
-index be6dac8a8..4adc6f316 100644
---- a/net/ipv6/anycast.c
-+++ b/net/ipv6/anycast.c
-@@ -513,6 +513,7 @@ bool ipv6_chk_acast_addr(struct net *net, struct net_device *dev,
- 	rcu_read_unlock();
- 	return found;
+ 		dev->needed_headroom = amt->stream_dev->needed_headroom +
+@@ -4119,7 +4180,25 @@ static size_t amt_get_size(const struct net_device *dev)
+ 	       nla_total_size(sizeof(__u32)) + /* IFLA_MAX_TUNNELS */
+ 	       nla_total_size(sizeof(__be32)) + /* IFLA_AMT_DISCOVERY_IP */
+ 	       nla_total_size(sizeof(__be32)) + /* IFLA_AMT_REMOTE_IP */
+-	       nla_total_size(sizeof(__be32)); /* IFLA_AMT_LOCAL_IP */
++	       nla_total_size(sizeof(__be32)) + /* IFLA_AMT_LOCAL_IP */
++	       /* {LOCAL,DISCOVERY,REMOTE}_IP6: sized for both families. */
++	       3 * nla_total_size(sizeof(struct in6_addr));
++}
++
++static int amt_fill_addr6(struct sk_buff *skb, const struct amt_dev *amt)
++{
++	struct in6_addr remote6;
++
++	if (nla_put_in6_addr(skb, IFLA_AMT_LOCAL_IP6, &amt->local_ipv6))
++		return -EMSGSIZE;
++	if (amt->mode == AMT_MODE_GATEWAY &&
++	    nla_put_in6_addr(skb, IFLA_AMT_DISCOVERY_IP6, &amt->discovery_ipv6))
++		return -EMSGSIZE;
++	amt_get_remote_ipv6(amt, &remote6);
++	if (!ipv6_addr_any(&remote6) &&
++	    nla_put_in6_addr(skb, IFLA_AMT_REMOTE_IP6, &remote6))
++		return -EMSGSIZE;
++	return 0;
  }
-+EXPORT_SYMBOL(ipv6_chk_acast_addr);
  
- /*	check if this anycast address is link-local on given interface or
-  *	is global
+ static int amt_fill_info(struct sk_buff *skb, const struct net_device *dev)
+@@ -4136,15 +4215,21 @@ static int amt_fill_info(struct sk_buff *skb, const struct net_device *dev)
+ 		goto nla_put_failure;
+ 	if (nla_put_u32(skb, IFLA_AMT_LINK, amt->stream_dev->ifindex))
+ 		goto nla_put_failure;
+-	if (nla_put_in_addr(skb, IFLA_AMT_LOCAL_IP, amt->local_ip))
+-		goto nla_put_failure;
+-	if (nla_put_in_addr(skb, IFLA_AMT_DISCOVERY_IP, amt->discovery_ip))
+-		goto nla_put_failure;
+-
+-	remote_ip = READ_ONCE(amt->remote_ip);
+-	if (remote_ip)
+-		if (nla_put_in_addr(skb, IFLA_AMT_REMOTE_IP, remote_ip))
++	if (amt_v6(amt)) {
++		if (amt_fill_addr6(skb, amt))
+ 			goto nla_put_failure;
++	} else {
++		if (nla_put_in_addr(skb, IFLA_AMT_LOCAL_IP, amt->local_ip))
++			goto nla_put_failure;
++		if (nla_put_in_addr(skb, IFLA_AMT_DISCOVERY_IP,
++				    amt->discovery_ip))
++			goto nla_put_failure;
++
++		remote_ip = READ_ONCE(amt->remote_ip);
++		if (remote_ip)
++			if (nla_put_in_addr(skb, IFLA_AMT_REMOTE_IP, remote_ip))
++				goto nla_put_failure;
++	}
+ 	if (nla_put_u32(skb, IFLA_AMT_MAX_TUNNELS, amt->max_tunnels))
+ 		goto nla_put_failure;
+ 
+diff --git a/include/uapi/linux/amt.h b/include/uapi/linux/amt.h
+index 2dccff417..5290ece75 100644
+--- a/include/uapi/linux/amt.h
++++ b/include/uapi/linux/amt.h
+@@ -54,6 +54,19 @@ enum {
+ 	IFLA_AMT_DISCOVERY_IP,
+ 	/* This attribute specify number of maximum tunnel. */
+ 	IFLA_AMT_MAX_TUNNELS,
++	/* This attribute specifies the local IPv6 address. It selects IPv6
++	 * as the outer transport and excludes IFLA_AMT_LOCAL_IP.
++	 */
++	IFLA_AMT_LOCAL_IP6,
++	/* This attribute specifies the IPv6 address of the relay a gateway
++	 * sends its Discovery to. It is the IPv6 form of
++	 * IFLA_AMT_DISCOVERY_IP and needs IFLA_AMT_LOCAL_IP6.
++	 */
++	IFLA_AMT_DISCOVERY_IP6,
++	/* This attribute reports the IPv6 relay address a gateway learned
++	 * from the Relay Advertisement. It is read-only.
++	 */
++	IFLA_AMT_REMOTE_IP6,
+ 	__IFLA_AMT_MAX,
+ };
+ 
