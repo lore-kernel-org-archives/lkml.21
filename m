@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210052;
-	b=0/82IPb7FeMHVosF4o4fc9BRDGK4nVoPW2lwMIfKNF+s0/W6V/Pody+IPA1eYiw5ZLA0
-	 KvCJSXfl7NupRKICarp2HWJR2wEc0zhU8h3fI8GWu0mlNDVS4YlS+QqYD7G1nldiLFAHw
-	 uBEtMgA9+RWw9tuksEa2iALyyIoRuYlhvXPLgWMtJRi8HWoLNw7P2MuDja3Xj83NaXMfC
-	 GAZkoQkV4+Hm7zY5HJWoFOmoAPDzAKOjFlj2Y0GpUmb0Dji5cJbvWabcgsvZsqFNqht7f
-	 FbOmhV7Yi2WyURNR/ILNQehE/UuyjnZyiM7W1icpTlPEBTHIyRhjJGQiP9ZfKOoxf5g==
+	t=1796210133;
+	b=4n99CZE554L+OLGU1JGAKz02jdjzxyUpvx7FP+C0ydxUmp95hz/TSMFkZ/YA3xoc0Glj
+	 LDqWE5c0oZIimQQotxzTRl3/ElO1WtXfCxM5IFsmyV7b7CG2trWpGoMYGqCXbZYH3zjJL
+	 kr3nSeiA+H/THUYyGzneUsl3eoqD0Cjcryqq3D2yeXyALARd9pjITPydCexZL+vcJXoL4
+	 B2qb10VduoR6Y78kPCX6T+OVPNyjKbndET74UdPkiuhb38rihN13CJCWt/4bYVYcfQ7fR
+	 As52rTZjMcNFpLuHLdjSWY00IZmlIAIXM0QFR951KOfUkNrmAFnoikmK1HXt/SAlQTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210052;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:User-Agent:MIME-Version:Content-Type;
-	bh=d7Uvzzp3SR8Q0ESf0LGAjLXxxd8UGwcNk6ArtMo/JQY=;
-	b=lC4jYhR6yjlSDdmjoaMSlXjXLr+Ib2pUacNJ1kcjXoVylQskx4pmc9hJULCJiPts9Y3x
-	 E5VA+wV4r1vcoWcoFRQYJPDnzqef/YszngyGbsRHZgvy6vBhX2sYXlYvpC2CzK9mbIuNS
-	 5svqWERjT0urci6NilRNdpVxQVtr3tIyjOkjfZ2bZjtbospnomHohnsQgLgC8L/QL23xz
-	 PFMqHav2cm4KWel1YC7nodxRNSL/iXRxCRpVejNw5XiJEWVtVUBxvmv1zwG3WkhaUegwS
-	 /OuZbZCUx/tXc/e6WYvqZNrZ8J97Bt6IE8u+kXDOcxmn+FX6304/CvyF8zqLt2078ZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210133;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Agzs0B5E7EGBMSO3wXiSlGfOYJJbGH+g41uvjeakWNI=;
+	b=JDMZZcNPKid7KvtJ7E6WnzJ+cg6wCjmwCFGgmy2NclNShkFk6id17uQC2+8Fnrj95ZOZ
+	 BSlqsrav6xODRAPdaX1gj4gEnjYvUS0hrciEXn1Wo5VTbfZR5QsA6pFqnXOWKOLb8dIjH
+	 gdwjAjD6+GPDkNhWJHf9M7leiOcm1Xazu8Xts0zPGY29G9iMVJa8TgJYC++9qsxmzIz8k
+	 RozIxHz9cuhJTXVP2JMgiC/2UDHmG7j7MvM+11m9s3yeZNypTBWqms4LUonFNmlyyyr6v
+	 v+80GcOPZyzkfLwVR+UddYPaesem2Mrmwex9/DY+yoyloxkSWJAdvX2C+zgwEqtRs2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8762WTv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IySP9k0r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4B28606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:14:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FA7A606A31A;
+	Wed,  2 Dec 2026 11:15:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U8762WTv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B7491F00893;
-	Wed,  2 Dec 2026 11:14:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IySP9k0r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1EF061F000C1;
+	Wed,  2 Dec 2026 11:15:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796210052;
-	bh=d7Uvzzp3SR8Q0ESf0LGAjLXxxd8UGwcNk6ArtMo/JQY=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=U8762WTvZji08h7Z0UB/Rh7lXRv8u5kZn/6y/VKO6J3G3tsaU2y44zIj0lR4TTlJs
-	 d+5f8c+b7CH3JnxxAzaVzlBwPLP1V9Mc7pCyIn67CXo891Jx9dKa0hTk4oNKQfAB9z
-	 9g7DbfU1d0gkg9CK6J1T0ob6C9x9WZmD9jrftOYg5AXimwLPL30RBFAW4IoH++B/Xm
-	 rb2BLARgeQ/B/12CKYzP27Mc+iKqLln5qUE5uVdHHaOrvhCV1YTAXE7sfuZBrCuDFV
-	 o3fIOWoRuVX0vqqSb6PlzsR4a+urNwZA/UObisMPwYCGajlGwv+PEGDyroyvgSTwJD
-	 wNUxfD17SNywg==
-From: Pratyush Yadav <pratyush@kernel.org>
-To: Chris Down <chris@chrisdown.name>
-Cc: rppt@kernel.org,  pasha.tatashin@soleen.com,  pratyush@kernel.org,
-  graf@amazon.com,  kexec@lists.infradead.org,  linux-mm@kvack.org,
-  linux-kernel@vger.kernel.org,  kernel-team@meta.com
-Subject: Re: [PATCH v2 2/2] kho: drop the handover if preserved memory can't
- be reserved
-In-Reply-To: <58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
-	(Chris Down's message of "Tue, 01 Dec 2026 22:32:11 -0800")
-References: <cover.1796126791.git.chris@chrisdown.name>
-	<58bd4ca045b33b71cec8509e893f4ff81e372dc7.1796126791.git.chris@chrisdown.name>
-Date: Wed, 02 Dec 2026 11:14:08 +0000
-Message-ID: <2vxzfqwgue7z.fsf@kernel.org>
-User-Agent: Gnus/5.13 (Gnus v5.13)
+	s=k20260515; t=1796210133;
+	bh=Agzs0B5E7EGBMSO3wXiSlGfOYJJbGH+g41uvjeakWNI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=IySP9k0ri2YdwZh4hDnP1kvkMHFmxHFHxH12zGKID+TuqYWnvUNQQim3l31txbgTa
+	 qwCXN8lDzY+K3Xiy3HKtZzi5J4yCPOPvKsta2CPyyAE7GtrItnPbbYmBVrx5XhAVYu
+	 a5KRsg3WsoFYyjO4jJjxCjyZjK3Fq+7+qzQCDoigATx1GS8Lprvc2taUpmouDfL1Ss
+	 oz4UzIoRvGs6fpoibfU/cCZ+CuCtXbewjIr7Dm5VrJvXfbsoeEqvd6z63VesPYZ8j8
+	 z+5GYAAZPZ9igkLMIO986oieMgDo7bTEVFeCONoCnhwcASQ7y6CF1kSgTzTCzSp8HH
+	 joUDGEsZOwNlw==
+Message-ID: <f85b712f-fd3d-4637-9734-459cc23a020f@kernel.org>
+Date: Wed, 2 Dec 2026 12:15:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,76 +51,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 1/7] Input: novatek-nvt-ts - add transport ops
+ abstraction
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>, dmitry.torokhov@gmail.com,
+ hansg@kernel.org
+Cc: linux-input@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org, konrad.dybcio@oss.qualcomm.com, kholk11@gmail.com,
+ gchan9527@gmail.com
+References: <20261202091015.4003538-1-xiaqinghuan@mail.ustc.edu.cn>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261202091015.4003538-1-xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01 2026, Chris Down wrote:
+On 02/12/2026 10:10, Qianhui Xu wrote:
+> The controllers supported by this driver can be wired to either I2C or SPI
+> depending on the board; only the framing of a register read differs.
+> 
+> Move the register read into a bus ops structure selected by the transport
+> specific probe function, and keep the I2C message construction in
+> nvt_ts_i2c_read(). Store the device and the IRQ number in the common
+> private structure so that the IRQ, open/close, and PM paths no longer reach
+> back into the I2C client.
+> 
+> No functional change for existing I2C devices.
 
-> kho_preserved_memory_reserve() reserves each range of preserved memory
-> in memblock and marks it noinit, but ignores both return values. Either
-> can fail when memblock has to grow its reserved array and can't find
-> room for the new one, which is unlikely but possible. The boot then
-> goes on as if the range were reserved, and two things can follow:
->
-> - If the reservation failed, memblock_free_all() hands the range to the
->   page allocator with the previous kernel's data still in it, while its
->   KHO user still expects to restore it. A memfd preserved through LUO
->   can then get back pages that belong to someone else. Oh dear!
-> - If only the noinit marking failed, the struct pages can be
->   initialised later, wiping the KHO magic, so restoring the range fails.
->
-> Let's return the error instead. The walk then stops, and
-> kho_mem_retrieve() logs the failure and drops the handover. The boot
-> carries on without it. Ranges that the walk had already reserved stay
-> reserved, since freeing them would need the same array growth that
-> just failed. The rest of the preserved memory is released like any
-> other free memory.
->
-> reserve_mem= revives its regions from the handover before
-> mm_core_init(), and relies on the walk to reserve them. They have to
-> stay reserved when the handover is dropped, so make
-> reserve_mem_kho_revive() reserve its region itself.
->
-> Fixes: fc33e4b44b27 ("kexec: enable KHO support for memory preservation")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  kernel/liveupdate/kho_core.c | 18 +++++++++++++++---
->  mm/memblock.c                |  8 ++++++++
->  2 files changed, 23 insertions(+), 3 deletions(-)
->
-[...]
-> diff --git a/mm/memblock.c b/mm/memblock.c
-> index a450092a80fb..7b29b657a348 100644
-> --- a/mm/memblock.c
-> +++ b/mm/memblock.c
-> @@ -2746,6 +2746,14 @@ static bool __init reserve_mem_kho_revive(const char *name, phys_addr_t size,
->  		return false;
->  	}
->  
-> +	/* KHO reserves preserved memory, but not if it drops the handover. */
+Five versions sent within one day.
 
-Nit: I find this comment hard to read. 
+Slow down, I drop your patches from DT Patchwork.
 
-Perhaps:
-
-    KHO reserves the preserved memory, but that happens later. Handover
-    failures can leave it unreserved.
-
-Or something to the tune of this?
-
-Other than this,
-
-Reviewed-by: Pratyush Yadav <pratyush@kernel.org>
-
-> +	err = memblock_reserve(*p_start, size);
-> +	if (err) {
-> +		pr_warn("KHO reserve-mem '%s' could not be reserved: %d\n",
-> +			name, err);
-> +		return false;
-> +	}
-> +
->  	reserved_mem_add(*p_start, size, name);
->  	pr_info("Revived memory reservation '%s' from KHO\n", name);
-
--- 
-Regards,
-Pratyush Yadav
+Best regards,
+Krzysztof
