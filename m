@@ -1,75 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213794;
-	b=HFu0qkUuSMpPIem73TwZ898+kOu4TRRpptt0zPdB4GdEC7ewNJpDyZMFJdHS5FcqGJ/k
-	 l23qLKVl75RcB02sy+USSsxnNaYyPo1uHpqEPoM5qm0lrM7mh24LExBrbJyfKD1ZvqS78
-	 xOqraAcuEG+W/PHagpn6LE5lGTD3UgPut1NqfkcaxbBuDFmpuKhA6Lw327wdwcVrSQqSE
-	 gA0LkpSxMTcJB/Nphy9e2/OxnlcEHJ7ebc2CcWzhnpO+P0ZGufaNWIqP+Oyf1UrI9Ffid
-	 +nEw8R+tN/Fc8IAjtUTxwvlvWdvPDngTFI9D6KWMSGdRoBhPkO2YNtjPbE32PTOcboA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213794;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=jEXGLe2wqMKgdHLJfQtrNzUwhL//G9Pk7IlAxBGh9i0=;
-	b=s0EoeR7kihWJ25CJfFGFDBXwM9YTDbROPam2n0wkGfPK6S0Pmw8bBxMGyT3wSPJAM/t/
-	 X4kYqwkLQlaImxK25i/+88G00cMifa62eVUDrP8qNLELCX4h4Z31ntC1Ru9EUJrl6aI5H
-	 e0Zjhhxz3Q0Wf4ZXFLsdl1EAy7dk3sbQYSQi4oBc/m+ftrYhrP4Yu1FcPAdJZYz81RdVP
-	 m8Hs1CinKqgMKTlEuiJdHSVTy6uslT/r3gj40Owh+VMgO+yXm8bBPaKah2KGhnM7thGJq
-	 67hqGoXngPnEtleufrMZTATro4VJ2qytFjs0jhAdcYuekNYlN3eGdU2LvRh71Vb2bZA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M8QF+8mz;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.49
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796213791;
+	b=XjZkuIOp/FKU3bIDreFaxEgi3WZaj9m2YLYMogIAU6VUjkW37yAmFzsmR/hysaW64ge0
+	 bj091Y9lpfIhFKZn6ZvAfDSmbVxGjXH9+yB/hQ6/z8FjRxqxxfkqK7D+6Owd+XMnB02fI
+	 c6njwsoEkbjzRU6bUYi4n6uwJqfKA9C7HU6vjGa/XzJFxsL5mUxK0wtrpvtYh3M8FIZFP
+	 VBhtemzSe40uiKz7Jyof7lGCOJJkwJ6AT8nWexHfZJ8plpbWKWfnL/CAeqKxsxnHx+CZ+
+	 F9QGLt4yBvtGpWBjBTqhsRGMBWBIOvVmzEc6ZpRrtqgEt8JePUX4YCY+TVX78AHH4QA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213791;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=HISceGojOQqxM4uZcbrWfPdw6agmRtOkrIJq1Y7+rW0=;
+	b=KUdx93fpFc6yM6orKL1aFxjKrdjnZ54HvtVsorN/wO15OWEO+28CctjPzYdtrLCPKrzI
+	 vPs0wHHEC8bJczGs7dFcziFC/JMS2HrocbaaW7HT1tmm5P8xUbCu82lJp2pYgbA/ZVc3S
+	 9jewX5y9baRsN7aMvgqWtxgWasAr5+9xZAhdiCOIR+cwnf3xCjoZTqHLDRHZA/z0Dsq5r
+	 ypg/h8uTk7lJ7PrmNb2mPc6Ei0cCrTQSYg6sRQJk672YhVloRtoBE76DS+aMYF5SaH6RF
+	 PAiAQ7EyZndvsDReEdhQFZ05ZS3ouVQ4Vi9XSPMeyIoDDmelKeUn/j17fcjDoERm1jg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=goymWB8X;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.193.49
+Received: from CH1PR05CU001.outbound.protection.outlook.com (mail-northcentralusazon11010049.outbound.protection.outlook.com [52.101.193.49])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44462606A332
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:16:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44462606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89BCA606A32A;
+	Wed,  2 Dec 2026 12:16:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89BCA606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=M8QF+8mz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796213793;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=jEXGLe2wqMKgdHLJfQtrNzUwhL//G9Pk7IlAxBGh9i0=;
-	b=M8QF+8mzlTCFrH2LBTQikMz8qSspcdBEn3J9Jesv/N6/n7vzgOQ3Hb1oOKnwZOZnT7TdjU
-	+lCIfoEa/eavswhQ7kWDzFdKQ231whRvkbUnO7b+A181EbixL4qa6x8goT0zgINhJgOVCM
-	MGcDaq+rPzUDUZqC58CeZvi2wvNI0Sk=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-655-sd8TqrzDPr69ss7cvAvxYg-1; Wed,
- 2 Dec 2026 12:16:28 +0000
-X-MC-Unique: sd8TqrzDPr69ss7cvAvxYg-1
-X-Mimecast-MFC-AGG-ID: sd8TqrzDPr69ss7cvAvxYg_1796213787
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3CBCD192E26F;
-	Wed,  2 Dec 2026 12:16:27 +0000 (UTC)
-Received: from mpazur-thinkpadt14gen6.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 0CB841801422;
-	Wed,  2 Dec 2026 12:16:24 +0000 (UTC)
-From: Marek Pazur <mpazur@redhat.com>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Howard Chu <howardchu95@gmail.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] perf trace: Improve augmented buf output formatting, fix test output
-Date: Wed,  2 Dec 2026 13:16:20 +0100
-Message-ID: <20261202121622.30071-1-mpazur@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=goymWB8X
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vJr9+jkfV565WTb43UknlemRXwvLAxZ9H7FTbI10w2NFs88LiAEsQ2Mj0LyyPvSj0jjWKHgFIItZD+laKGb67IZT0d2Zx32APqP68ZRpkCJQMstP9s6i5QM7Q2OhJmIqWsY8FVkA7BUoTmt49fubvWnuorgQRtFCcS0jGTSM7EHJhOz3MTmnizFEZu/AWfBHR3Txb/2O8myWnCYiqD/RWb/Rj0uzbVRm4p2V7G45bUUvdg84U2/6gZRCT4ARKQQxglki0nVBYgFi50LM1KwUythw0qk3ze1VQ2pTefmXW1SrjIfLFpDXBXagtHMapRb4KDK6a5UHlzFcrqsle2RBdQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=HISceGojOQqxM4uZcbrWfPdw6agmRtOkrIJq1Y7+rW0=;
+ b=Q4siBly9E6/4E642pfDNETGHtc0o/v0ILbwtABAHfOmWJ1ok2KkpIyZrTQ8B+plT5WLz1w/f8Llk7O5GnkIIHLzxm842Q9qyclHzABP+0RPZ1Un6znYhdcRQ2Pow4LSqBCapawD7xzoJfeatStPTES7xKi3BmwdbHR69QEuJsEifZWihFho2+LpPGmRzpmUbuG7uVmPJM8EkM9H3J5R2DSv8L12m2zhMIWa4do5iJYYLjE7mnO6W0+AuFMxJA5Fm34nLLLJFMTJTWHsN5Doogr2FGqEkp3N68dLGPuWSLfHVy2RopC79G8bXOV9gNntuH2Z2Q64j0nLkIisV8H/rtg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=HISceGojOQqxM4uZcbrWfPdw6agmRtOkrIJq1Y7+rW0=;
+ b=goymWB8XGb0j+WqW+2zHSFM58vLAItHSlfhnG3XVrWykr5UywrF5BRZEpEj1tvxNPmaAsvaUAQqFbSFqR4x3MEjXEAnFM1BWwuJwydKB/ytal07z24uuK8TY6Ij5bgDUAWAMZH51C3R9CJDylLZZ0U0MPgZtg6okCE511wJjBWI=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by CY5PR12MB6204.namprd12.prod.outlook.com (2603:10b6:930:23::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 12:16:23 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%3]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 12:16:22 +0000
+Message-ID: <5a9a6d8f-291d-406f-9f9a-350f375ea47a@amd.com>
+Date: Wed, 2 Dec 2026 13:16:17 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/2] drm/sched: Eliminate NOP dependencies at insertion
+ time
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+ Xianzhong Li <xianzhong.li@nxp.com>
+References: <20261202-panhtor-dep-skip-v3-0-81c141ee0461@collabora.com>
+ <20261202-panhtor-dep-skip-v3-2-81c141ee0461@collabora.com>
+ <0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
+ <20261202124002.6b38bd91@fedora1.home>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261202124002.6b38bd91@fedora1.home>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR4P281CA0125.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:b9::13) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,34 +110,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|CY5PR12MB6204:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9c6ce3e8-8efa-4c03-94ce-08df506e142f
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|22082099003|18002099003|10067099003|56012099006|261028144727099003|261021123027099003|261102123227099003|261021121427099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|261009221227099003|261009223027099003|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	RPFdM1mDeIQa0JlrC5L0141uBcqS6DIY30BLGNaaIZutQCVshnsog2zRS1ObuQzketqvH9hWIVN/KrDrDWsQeN5RJAqFkEcmCPblGA8/kmmFg00cT4GrM8rW1kjX1vmnrSuJvXLh4PMZUXC15LNz2HxeoVZtw4P/GB5yKHpul6d1PMHwFP3F7HkTnIrbUhcv1eB5jOEnMYfK4Sd0RL4+wz466FprVrix1liqzUiPuQRxgTTMODqnN/zXUAsBMZ24IxwI0X3JYF20sfAAntT/Xk0S3k2IR0prC39ncwG0IPrpJOgnlAzpX1ZMNOVAwXde3R698flpZn/QuK+CymLcSqKXPv8/Zg3qEpgOgjrOulQX/mJy55xXYcEYgygAoKxc2wcXotVQqQYC31ENEyzbS3UtmcveVjfmWhgYi7t8MkgQY7+RV8o2MYCv1b2tzPre5W4zb+HOLOpNGKJk4OzJT9GUmYxiEVCYzCYKPqu3c9ar2ToFPyDMSc9jVfKW0beIMdb0UPHHbm33G/VASazkcU2JBSF5pfxWuPvT3b1C7Tevh9ZKJWsZR2tnBmSenK0SgyELE1iCNuq3UWSWkeXjetvULKZai6f7pKY92+ccchavogpyrljZiEPvcvzz4fvsujbI9IvSbxsLgLmk4qBT2eHGVIb6bl9hHbOkI+tt9QM=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(22082099003)(18002099003)(10067099003)(56012099006)(261028144727099003)(261021123027099003)(261102123227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009221227099003)(261009223027099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?ZDlhRGdxQlVPa1FYM1BVSDhiaDlLbFFnUFZ6d2N0cHlqanBGMDZ5WG5ZNGZV?=
+ =?utf-8?B?V2JRSmFPMTRXbW5mdmJTcDc5RTBVWkJmWWNRWGxycVk5dUNuVXB0R0F4eGhp?=
+ =?utf-8?B?ejZ5NVNjU0V6QVczOGlleWtMbGRMUkV1MDlKWEdQb3BOTkxNQ3BrUGNUbzZq?=
+ =?utf-8?B?RW82ZjFGSjdMN3YyKzVZSFBFalo2dUdHTXBwb1JIbTNzT3A5YUZsNDRCNlJD?=
+ =?utf-8?B?WHh0RmlVSytFYXF1UldteXhGT1BRNGZKREdKSForTXpwZk83Z3ZsOEJLWERw?=
+ =?utf-8?B?Zm5PMW82WDllc1ZZVGxRZk1EZGdrdTY1ZkJKdm52aG5CUWVYNHBiakMyS1py?=
+ =?utf-8?B?eGlmUk9xVDZlVkVYK2U3NUVUU0I0cWJGenNzcUQvbXZVOUtyUlRFVWZJN0F1?=
+ =?utf-8?B?dEw5SWRvTWVIVUhxNHZMSlp3TXY1eTg5SzVydnowdkN1cExKbkU1NFhnUmlU?=
+ =?utf-8?B?dWV5bysrKy9RcVo4aG1LL084ckFyOXlTaXV5Ni8vQWlrd2VRMXBuOEZyS2pi?=
+ =?utf-8?B?bGdKR0k3U1BPR3NaemtxWUUwU2ZiOUkrSFM5cVdBQWw0Q2JvWVlybTVVSElh?=
+ =?utf-8?B?NG1uR2llSEdQR3QvODl4cjhiaXZLZFF5ZHgxRWFQemJDRnQ3TVNiWDkyejV0?=
+ =?utf-8?B?Qk4vV2RHVUxkVmRQaWYxaTBqaURtNFFnWTIwdHFnTlI3VndKQ1lCWlNPN0xN?=
+ =?utf-8?B?MTk3U0o2cXBNUURKeklaM1VBSW9jNmlLMlRvOHdVZER6ZWFycHJNZTJqdTRx?=
+ =?utf-8?B?S25HdzRkREZMUmc3SWN4M0NvaGFEMXQ1WDJWdENJTDQ3ZUo0VjltelQxa0pX?=
+ =?utf-8?B?R0VwZVRSS3oySjQ5a2tkaGpDaGxVWHV1N3pWNVM0RldqYldkRmtxbUY5SC8x?=
+ =?utf-8?B?TjdPY2dFcjl0a0tKd3RZeUp5VGg3VHVTNU8vcnBNUTVjOUtWSDVtNkxNWEhD?=
+ =?utf-8?B?bGVpUmdPWDM2ZjE1Z2xwMzFlMWhRQUtHbWlHZi94d1QyNjJqRXQ3d2JnOCtk?=
+ =?utf-8?B?Ynl5ZFdXQWJ6aERCTmF4VlRyNkVHeFd6Nm1WTmM4S01DczllS1F6cUV1a1RK?=
+ =?utf-8?B?dXRLZldRT0Mrd0R3aGVrOXNaKzVJRGIxTFhrNWlXRm8waVZzWFU1bWE1aFRv?=
+ =?utf-8?B?dDJtaC95Ui8rWGF3dXZ5cktwbml2QVJOeWdzN0xtdFA1TU9CZDR1TkxDaGpp?=
+ =?utf-8?B?UExkamZ5WW9CZjZoMEdyNm9nb2k0YXdJcWoyMkVQVFFCVm9RbkdVbnAwR3JD?=
+ =?utf-8?B?cnhKeVNBVm1qbktZc01lMlltamE5K2c2YWFMS1hxd0VEVGhnK1UrYWE1QkFX?=
+ =?utf-8?B?V1owb0JCeUxQc3pvSEtxd0F3eEtYMU8vRGhJL0QwcnpIbDZUWnhscHNYY1pO?=
+ =?utf-8?B?eVpib05EU0pxb1Fvd3VIaE5zV3hyN0pOU1FSZjUvQ3p1bVNIUHdnS1JBbU15?=
+ =?utf-8?B?UzRXaXdiSTZRM1c5VWprSGlxMjRQczVXbXY3OGdqVFZvLzdXbXBsdjFDa0VU?=
+ =?utf-8?B?SlBkQTlvRGVZWTd6dVdqZllQR2Qxdnd4Y2NsTUJ2U2d4R0JiS0paQ0JvZHA2?=
+ =?utf-8?B?aEhFL0R1T0NUaUQ0cUM2aFFxU3djanV2SmFVZkdkcUdNdDB5UlpLYkwzQU5q?=
+ =?utf-8?B?b1h3NHFvS2E1UEhuWjg1T0h2Z3hESFZhRENaNmpucTNBdnFLWUw4aXFhZGlX?=
+ =?utf-8?B?WDJyWWhkWGtTMGorTnEwNWJ4TXVRdmlYUEhLM3JEVVQwcktoMXcrOVRuY3Rq?=
+ =?utf-8?B?T043MmU5SGF3TkRzd0N5T25qdE01ZXlWM1lvVFBER0ZjWk44blg1YmEweWtV?=
+ =?utf-8?B?ZEdzZGJRdHZ4NENRbitoTlYvRlpOb3JTUnZZdkVyZEx1bEZsM3IzYnRod2tM?=
+ =?utf-8?B?NmN6c3R4UnMvVXgzR2tmb2p4ODRoalI5SFZrekhtYnl1OTJZM210eC83ZDJP?=
+ =?utf-8?B?QjQ5TGZSM0xEMDVtTG9kckl0SnFZcWFpakRrMXpwWFRia0l3SmVieTRTTDBq?=
+ =?utf-8?B?ZTZuRTVpRTRzWjY5bHlQNTVTdE5NSUNNNXpCcVhtSnZGaWRnQ1lLeURFT1J5?=
+ =?utf-8?B?ZUxEenVDSGdhOE0yN2REZVdIckZ2TnlWdFVlNXhkSDVmOGhPU3dmd09SUCtO?=
+ =?utf-8?B?Ty9jWTdXSW4zM21LUmtUZkVCYVRiREo3b29IcHA5eWRnNUNWZDg2QnhwSkFG?=
+ =?utf-8?B?UDRtZXB6N2w0VEpraG1CT1VXMGRUZlJ4T3FoMzhDNXROejVjeVRyRlVqTDFk?=
+ =?utf-8?B?QjhLOENLNDZqRStzYWw5dDhlRzFxVjhjY2FBbXhJMzNxTXQ2TkpJaDI4cUIw?=
+ =?utf-8?Q?nkfhlLcNVOI9fH2XiQ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9c6ce3e8-8efa-4c03-94ce-08df506e142f
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 12:16:22.7571
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: usPZYlBqB37xyO40SLL6VEMguBRYX42BXr/R1kF1yC3xRn2iDVRWHY1vHRqRmCps
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6204
 
-Currently, perf trace prints augmented buf arguments without delimiters
-or backslash escaping. When buffer payloads contain commas, quotes,
-or escape-like sequences, the output becomes ambiguous to parse
-reliably in automated tests. Additionally, the buffer augmentation
-shell test passes captured perf trace output directly into printf's
-format string, causing non-printable decimal escapes (such as "\10")
-to be misinterpreted and corrupt failure logs.
+On 12/2/26 12:40, Boris Brezillon wrote:
+> On Wed, 2 Dec 2026 09:11:02 +0000
+> Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+> 
+>> On 02/12/2026 09:00, Boris Brezillon wrote:
+>>> All dependencies get added through drm_sched_job_add_dependency() or
+>>> variants that call drm_sched_job_add_dependency() internally. At this
+>>> point, the job is already attached an entity, and we can do the
+>>> same-entity check there, so we don't insert the fence in the XArray in
+>>> the first place.
+>>>
+>>> Note that we keep the elimination logic in
+>>> drm_sched_entity_add_dependency_cb() too, because dependencies returned
+>>> by ::prepare_job() could also potentially be coming from the same
+>>> entity.
+>>>
+>>> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+>>> ---
+>>>   drivers/gpu/drm/scheduler/sched_entity.c |  8 +-------
+>>>   drivers/gpu/drm/scheduler/sched_main.c   |  5 +++++
+>>>   include/drm/gpu_scheduler.h              | 20 ++++++++++++++++++++
+>>>   3 files changed, 26 insertions(+), 7 deletions(-)
+>>>
+>>> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+>>> index 03e68b4102d5..39419b3ac552 100644
+>>> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+>>> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+>>> @@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
+>>>   	struct dma_fence *fence = entity->dependency;
+>>>   	struct drm_sched_fence *s_fence;
+>>>   
+>>> -	if (fence->context == entity->fence_context ||
+>>> -	    fence->context == entity->fence_context + 1) {
+>>> -		/*
+>>> -		 * Fence is a scheduled/finished fence from a job
+>>> -		 * which belongs to the same entity, we can ignore
+>>> -		 * fences from ourself
+>>> -		 */
+>>> +	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
+>>>   		dma_fence_put(entity->dependency);
+>>>   		return false;
+>>>   	}
+>>> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+>>> index 85a49e219837..5f123a5e39ff 100644
+>>> --- a/drivers/gpu/drm/scheduler/sched_main.c
+>>> +++ b/drivers/gpu/drm/scheduler/sched_main.c
+>>> @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
+>>>   	if (!fence)
+>>>   		return 0;
+>>>   
+>>> +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
+>>> +		dma_fence_put(fence);
+>>> +		return 0;  
+>>
+>> I thought we could be braver and unwrap, snipping at the root much more 
+>> than just the plain fences. As written it is not super exciting, but I 
+>> am also not saying the two have to come together. It can be considered 
+>> as a follow up.
 
-This series addresses both issues:
+IIRC I tried that once and it caused problems.
 
-- Patch 1 fixes printf format-string expansion in the buffer
-  augmentation shell test by passing trace output via "%s".
-- Patch 2 encloses augmented buf output in double quotes and escapes
-  '"' and '\' and updates the buffer augmentation shell tests
-  accordingly.
+The background was that you have cases where you need to have a CPU round trip between submissions to the same engine because the run_job() callback needed the information from the previous submission to correctly stitch together the current one.
 
-Marek Pazur (2):
-  perf test trace_btf_general: Use %s format specifier when printing
-    test output
-  perf trace: Quote and escape augmented buffer contents
+I then later cleaned that up by introducing the DRM_SCHED_FENCE_DONT_PIPELINE flag, so it should work now but please keep in mind that this might cause regressions.
 
- tools/perf/builtin-trace.c                  | 14 ++++++++++++--
- tools/perf/tests/shell/trace_btf_general.sh |  8 ++++----
- 2 files changed, 16 insertions(+), 6 deletions(-)
+Regards,
+Christian.
 
--- 
-2.55.0
+> 
+> Just sent a new version introducing a
+> drm_sched_job_add_dependency_unwrapped() helper so drivers don't have
+> to do that manually. Sorry for the fast iteration rate BTW, but I
+> oscillate between mesa and kernel a lot these days, and every time I
+> leave something unfinished on the kernel side it tends to rot and
+> eventually fall through cracks, so I thought this time I'd try to push
+> this through as fast as possible, especially since there seems to be no
+> controversy on the proposed changes. Please let me know if you want me
+> to slow things down a bit.
 
