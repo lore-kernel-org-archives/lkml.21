@@ -1,45 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.95.11.211
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228181;
-	b=2jsY+VbwAR3Bk0te4XIWEpeaJ8GJEhSo5Z/OVIiOdpz1PYd9StKkSVuF7Lgt3H59J6Cz
-	 jyNAUqEpLasnWfXVfhaIlhkas3aPMHMrsuwCRV3vkXh80IK9xtvxtdfIOgBruRqhbrYBg
-	 aNmR4m3az8s7P3pCFMK4Z7acxjfcT2XK9lKMdriM0lqXTMEquAj6rdp2Q1yDM9+wMhZJe
-	 PmsmUX7WtAtKq+2WsdcRlBHcYgCqIJMDsneJLXQ/y+9jq37zueEOYRjwZMeytcnIYKhLf
-	 Tg+vpL9JDsaEoDImKLaF/TecNoMkxJJ4+0HobSfD+edxyEwuDqR1JmInI+5A23K+UVQ==
+	t=1796228249;
+	b=rKsVbJUglPnUPVnV3ekKa25LOn9BgfAN2xbdVUMURByR8hazFCbibMkeDDZkEzPToyFD
+	 lRgOZsP+wgWwhgQbGUtOv9GAd+2YFqMayEvBmXyVuluIOPiFEP5brqiFC18+g0bybq0Yb
+	 7ShKmjlyznnbdh8U5MS+USY0/HxsK1VWuQGM81Oe3tCfQaZ3MZ+dmXl5px8gwQ5Em/mgG
+	 lR6j6jHG0Qx8BsvjsWoBQvXnSnQcLdN5BArzPwZf0H0aO3ztIQ9Wc5sAZ/n6YTYZGdi+4
+	 /+9HTwnf9WllQxFutMJcPe/i6gsbQdkGH/lrbc1XKCDAFuOCwi2pP4GwWhpLmrUJIZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228181;
-	h=DMARC-Filter:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:User-Agent;
-	bh=Hq0wkBepZn2m+qk8aRlIrE8MvfbBkauYG51fUOc6NSA=;
-	b=N5W057UNiIT9ZyE+nv1WlH0xbZuroHgELqAHuEtuOjBVLS8Dz7XniL+1cdqitCYiTc5d
-	 cBzhOWhzXiNOuwtAZaifCop6Br9NXzICGHFmIKBovNDCsERrnXR/5jSAxzBmCa4q6i8lY
-	 ZwH8YEulD2rhq7Cew4TsS+/e7Z5CZCEQfVDodMjHJNpItJaxGZThny6JiXNFWLB0mNoLi
-	 pbaGcfunAz8VrtJ32SQxOWBn7Vy+f+YgISCptoTr1VelWSAkTMbO9xJu3h+VW/YLM13Dv
-	 wmff7kox6VqSwUcMYeJ1Wmx8MQcgVDGcRgmLHoQvXayj+dJEnCtcFraYjP0FI+fJqNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228249;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=UkBHQe5e+9AqZSZTX9kaPMSiFYKL4ot4tpBLkZ6peqo=;
+	b=NarBLMb1l3GAhxiwsl1fF3JGKfvV/huDk3n0fKnoKf6nO/qlBp4HB4LsmcXfXOaFBJ6n
+	 G85YcdkUjMO4pICvjOJ3UGncNB2j47x6HiukpLEGWsA+MZI8FikhTvw0mqgTvzjLE0JPH
+	 J7FSWun+AotePxHDp3/OiCJYF5c3RL/M3ZtdBU4oxJcsLgEGBwdhOHewoHdogXTmz2HZf
+	 ACvAq0AErnHPultIz4NGrKRCC9dkes7uxmo20Nsq5qbMXMEBZJQLsjbohft0vRTbhx4G2
+	 eAwltv5Rphabm1urE4pWYkqMhtkPG6EAHe2XVRQw1YmiyTQJDOt209jvP8KQp0JrL3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lst.de;
-	spf=pass smtp.mailfrom=lst.de;
-	arc=none smtp.remote-ip=213.95.11.211
-Received: from verein.lst.de (verein.lst.de [213.95.11.211])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLxgHRaW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D83E606A333
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:16:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D83E606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lst.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lst.de
-Received: by verein.lst.de (Postfix, from userid 2407)
-	id B64E368C4E; Wed,  2 Dec 2026 17:16:13 +0100 (CET)
-Date: Wed, 2 Dec 2026 17:16:13 +0100
-From: Christoph Hellwig <hch@lst.de>
-To: Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: hch@lst.de, Heming Zhao <heming.zhao@suse.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Mark Fasheh <mark@fasheh.com>, Joel Becker <jlbec@evilplan.org>,
-	ocfs2-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [RFC PATCH v15 03/10] ocfs2: add ocfs2_get_clusters_uncached()
-Message-ID: <20261202161613.GA4462@lst.de>
-References: <20261202143507.1754776-1-joseph.qi@linux.alibaba.com> <20261202143507.1754776-4-joseph.qi@linux.alibaba.com>
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 15C78606A323;
+	Wed,  2 Dec 2026 16:17:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jLxgHRaW
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 0FC071F000C1;
+	Wed,  2 Dec 2026 16:17:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796228248;
+	bh=UkBHQe5e+9AqZSZTX9kaPMSiFYKL4ot4tpBLkZ6peqo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=jLxgHRaW9X+n10eGUqMhcLkkSqnBz+6Iu6H18O1lK0gjySm3C7Zjrokh0GuoMgN47
+	 66SqyGFEZQx+INALGkdfbCN/jhqdQed+BG7cfNmLb0GOuShZdDypysbIEuO82KYZn9
+	 wLv0nmmiTbA1dzzlYRMEDCvVOecviB152rMQWqYSajXsQj3RjsmPIOqhM0BKVMEoZF
+	 1sZaPP3PIsJbsZL3pea+hrg8oT4c65pnOub+mIFqfSlpKxhLNNClsA3juZKEjK6kKQ
+	 1ZmuxBfYFsgWBT3s1l0On54eKT7yxoPGKSPpxbmElKGWze/OBniy+Vs48x2PxadiN1
+	 H0d1HBPe+fA7A==
+Date: Wed, 2 Dec 2026 17:17:24 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Yadu M G <yadu.mg@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 6/6] arm64: dts: qcom: add devicetree for the Seca
+ Ride Embedded board
+Message-ID: <kvuzwu3ww46q4ukyawhmq5gm4jas2jmedbq3r662fc32xtchys@azaupfqinzjt>
+References: <20261202-seca-base-dts-v2-0-43d1951f68e7@oss.qualcomm.com>
+ <20261202-seca-base-dts-v2-6-43d1951f68e7@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,26 +63,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202143507.1754776-4-joseph.qi@linux.alibaba.com>
-User-Agent: Mutt/1.5.17 (2007-11-01)
+In-Reply-To: <20261202-seca-base-dts-v2-6-43d1951f68e7@oss.qualcomm.com>
 
-On Wed, Dec 02, 2026 at 10:35:00PM +0800, Joseph Qi wrote:
-> From: Heming Zhao <heming.zhao@suse.com>
+On Wed, Dec 02, 2026 at 04:27:27PM +0100, Bartosz Golaszewski wrote:
+> Add the initial device tree for the Seca Ride Embedded board, the
+> non-SCMI variant of the Seca Automotive Ride board.
 > 
-> ocfs2_get_clusters() consults the extent map cache, which merges adjacent
-> on-disk records into one.  A caller that needs to operate on one on-disk
-> record at a time cannot use it: the returned range may span several
-> records, and inserting the lookup result back into the cache is not
-> wanted either.
+> Enable the debug UART, UFS storage and describe the board regulators
+> supplied by the on-board PMICs.
 > 
-> Factor the lookup into __ocfs2_get_clusters() with a cache flag and add
-> ocfs2_get_clusters_uncached(), which reads the extent tree directly and
-> leaves the cache alone.  ocfs2_get_clusters() keeps its current behaviour.
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
 
-A little note why someone might want to bypass the cache might be
-useful for the uninitiated reader (i.e., me).
+Please disregard this one, I sent it too early without the change
+converting the fixed regulators to real RPMh rails. I need to rework
+this one.
 
-But otherwise this looks good:
-
-Reviewed-by: Christoph Hellwig <hch@lst.de>
-
+Thanks,
+Bartosz
