@@ -1,78 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216382;
-	b=uxmAvI2ZxKHdLHZ1+7GkJmoyhOmDkM+UCtjkeuNrV7b2hhGJ5oOBBGRmuFr+IDQQMWRb
-	 MtW3Dm0br3Ru8svMa1k/tKtYVkCv3xblNCvdW5d3cpmFdeN5ofv+igkQqNg5VgnJSjGoU
-	 6TKBoJagRd0eBgq2Mgw/lcVHPIJ2VJNqeSP1ZP6zQrfmcXSUQO6XF6IPN4EPwD4NcTidG
-	 NsbM/hjHanl/2GwKd1EpYJUzMhQAsRftAr6nqhJeiB+qbRorwgrsEvOL2oghif/TQ75pr
-	 YZMo5VZilTCqzoGwjcoL5A9rDFHBk7s8ltGEh3SZ0nCs1nnW1HGXP342zR6rIkFykGg==
+	t=1796216384;
+	b=KaHIeQ0VNlsou1KPhi83THD8YZ7obl+hnlW8zvsntpjHKUoZlEuXTaxX1psgaPCwM6P4
+	 zlsOHFlFFp03jkfvsOe6YPvo4alyDQojHISeKiyGR9GJ0lzdNdIySxzfejzCv4KsV2CYh
+	 9hwp8LV46DqyIYVCxMMYQsdzxnxrQKfWPEIYCNDhCs0496GPHoCbKLNEvCrZlNIureMME
+	 BLH8EinbAGvRPnQrgsGbAHciN7jRm0JpWwHKLfNrI0SxwHTqwwpdbR45cCafe08yJNBi+
+	 WqRc59No8UkenUGi7Mb8FXD4+9kvR9LybiQGoVsOV6/3/lhUTVL8SuvbxMueVlPZFYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216382;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=owEpxqGKzoGGpMagmbclQsL8s36T+Z0mmLXMV8Q7rMU=;
-	b=L8FGs4604GR5sO8ZcpdnDvCVhT2n+6MknLMWnWtMSpOAB4KNzoWFuFZUsvMs3iEqltBW
-	 0LXJlyc1rDyDrmnmBvZSs/CW3SecMAg8RANBoIJdJwJciJLgqiBLyDs7RXovRrz5PqpyG
-	 rCc9bmKJOJv3ac3XmVqh7C36GIDmzfAeWFhMctAf9l9BWduXXXAkbEU9nkvKHN+f/skU9
-	 xHdRKp8OnwqyE9XjEMMtGiAKP+p+izlNDoAlqYuisHgyPkyrAcEYvvEZMHXTYuYzb1K5+
-	 RGd0jqlN1aQFxgHmzF9LQAc26OEKratXZwdP6DdH8GiUqc483ufMa3HjLStkGucUCVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216384;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=D6Xs4mEYE4xXGfmjLms/1mHjCEnDoGfaRj3KbP6EQGA=;
+	b=qL71o07pTxo2OvDiiSkt4KRZ3UkGZhqKeTm8O3GEGcJ7OPD75nTjNZVrl43J0DACAaol
+	 XUuilwXs7xNnUgS0jLoTo1VO5Uls3WQQKLTVNfTirvGtE2nf4I08f2UJ+SZl5bPtGVjwx
+	 j1cMgRGGE548iAFAYVYMr1//HMiZjYSZMVZC/FbfRnwKGuUMMRC9l0lOHSxjqfaVEEzFa
+	 KecPYwCARmfERY02/weDaXVMbD6JKvONyjzWZgrZjWXdixDwRETrWx8ceUnJHbAGrZvwo
+	 xBI/z6bAnV3dRuwe3E0HzkjGEIFwyq8PqhgbCE68f3mNRJnkP2dOMfRKNBfb20FGt0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FZg6bsHA;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtPahV2s;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D482606A32A;
-	Wed,  2 Dec 2026 12:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8D482606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0AFB3606A32F;
+	Wed,  2 Dec 2026 12:59:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=FZg6bsHA
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796216382; x=1827752382;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=owEpxqGKzoGGpMagmbclQsL8s36T+Z0mmLXMV8Q7rMU=;
-  b=FZg6bsHAvCMgkzg4V7dZWzB59w3i4N09QFlUjaSeqW1EB/gsQyi6LCLf
-   v+GMs9aY9a0ij3895/yjNtDC91TaLsSJ6wacb2sokRTAycPlMDI4MD2eP
-   HHpxm4oBa9rV5YIVqwB6FTDC1hvUzEbb1K2U9dsoWhwvsUh/71pdTvF3/
-   f5uWZY8F3bWxr8jCUd3YRr0xVcIAo8H+ALmD31tXsIhnk/3Fna20ejCr9
-   OxyJzxx1MdeCsN8nb5PNllFmKkpDOh6EBlEYD9SygrTfrkeqyrqWMd42r
-   n5/catKpZhs+qcgCB/5D2vro0hhf8zW+mRMxaFFjVLp5xTh0V/0iwEEMn
-   A==;
-X-CSE-ConnectionGUID: lBZUlv3XRQCuRZtg6PrD4g==
-X-CSE-MsgGUID: jnm73E9HS2ycB7SbvBKu8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5052876"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5052876"
-Received: from fmviesa012.fm.intel.com ([10.60.135.152])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 04:59:42 -0800
-X-CSE-ConnectionGUID: szUwxpnMSL6oA6pE8XjyWw==
-X-CSE-MsgGUID: enmN0PqTSSSaIIvgQKOdYQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="15170399"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa012.fm.intel.com with ESMTP; 02 Dec 2026 04:59:39 -0800
-Date: Wed, 2 Dec 2026 20:48:43 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: "NG, TZE YEE" <tze.yee.ng@altera.com>
-Cc: Moritz Fischer <mdf@kernel.org>, Xu Yilun <yilun.xu@intel.com>,
-	Tom Rix <trix@redhat.com>, linux-fpga@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] fpga: altera-cvp: Handle truncated bitstream with
- padding buffer
-Message-ID: <axATq9NJip66ac8Y@yilunxu-OptiPlex-7050>
-References: <3c1bb384cb9cd5bb35b3c7e68a4feab95ef4ad60.1794987679.git.tze.yee.ng@altera.com>
- <awriD1uAiBgmq0Rk@yilunxu-OptiPlex-7050>
- <17e00dfd-c744-45e3-aba9-e404210bc481@altera.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GtPahV2s
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5731E1F00935;
+	Wed,  2 Dec 2026 12:59:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796216383;
+	bh=D6Xs4mEYE4xXGfmjLms/1mHjCEnDoGfaRj3KbP6EQGA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GtPahV2sLw711UeAPZGCKZZeg+vMXOJPll5j9Hw9Z7YiGc3fxqbqPQ5oW7n+qklZq
+	 IZCYNcqSC81EjP4aFgED0q76f6kFzx8CPt24RUvn8c1URKrBw8Wga/kfXVGQzQDE5r
+	 NOXgki9CVyDNV2zjm30N1tCaPXvEmA/3EGZaktrb0L3ZuDwjWTFD7cn3coL28kAil+
+	 Mw8oJFXvmavXSu+d0FIJrqHSLfJ9BHdBwTSqgLU8VN0Q6bF6GLJcKX9DVnV3jdzKs8
+	 67Y+wi8IWYhL4Jc3/FwkgfoiruESH3IEOemEo69OF3Alcdt8E4mwU9qq0+JRzZPtTX
+	 GjM2zDdDnu8Lg==
+Date: Wed, 2 Dec 2026 12:59:40 +0000
+From: Yixun Lan <dlan@kernel.org>
+To: E Shattow <e@freeshell.de>
+Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes
+ bootph-pre-ram
+Message-ID: <20261202125940-GKA2058@kernel.org>
+References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
+ <20261124231909-GKB245721@kernel.org>
+ <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
+ <20261202023146-GKA26959@kernel.org>
+ <485f9dc4-e958-4b7d-ba45-3ae0294c6f01@freeshell.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,132 +67,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <17e00dfd-c744-45e3-aba9-e404210bc481@altera.com>
+In-Reply-To: <485f9dc4-e958-4b7d-ba45-3ae0294c6f01@freeshell.de>
 
-On Tue, Dec 01, 2026 at 03:32:38PM +0800, NG, TZE YEE wrote:
-> Hi Yilun,
-> 
-> Thanks for the review.
-> 
-> On 28/11/2026 10:15 pm, Xu Yilun wrote:
-> > On Wed, Nov 18, 2026 at 03:43:15PM +0800, tze.yee.ng@altera.com wrote:
-> > > From: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-> > > 
-> > > The AIB CvP firmware requires a minimum transfer size of 4096 bytes.
-> > > When a bitstream smaller than this is sent, the firmware DMA engine
-> > 
-> > Only when < 4096? E.g. if a bitstream is 4096 + 1, it is good?
-> > 
-> 
-> No, the log was wrong. The CvP firmware moves data in 4096-byte blocks,
-> one per TX credit, and requires the host to send exactly 4096 bytes per
-> block. The driver sends the last block with only the remaining bytes,
-> so any image whose size is not a multiple of 4096 stalls on the last
-> block, 4096 + 1 included. I'll correct this in v3.
-> 
-> > > stalls waiting for the remaining data, causing a hang.
-> > > 
-> > > Allocate a 4096-byte send_buf at probe time and copy host data into
-> > > it before each block transfer, ensuring the full block size is always
-> > > sent regardless of the actual data length. Also improve error
-> > > detection in write_complete() by checking VSE_CVP_STATUS_CFG_ERR
-> > > instead of VSE_UNCOR_ERR_CVP_CFG_ERR to catch truncated or
-> > > mismatched bitstream errors.
-> > 
-> > What VSE_CVP_STATUS_CFG_ERR checks? and what VSE_UNCOR_ERR_CVP_CFG_ERR
-> > checks? why it is an improvement? Please specify in log.
-> > 
-> 
-> VSE_UNCOR_ERR_CVP_CFG_ERR (CVP_CONFIG_ERROR_LATCHED) is a sticky RW1CS
-> copy of CVP_CONFIG_ERROR, set whenever CVP_CONFIG_ERROR rises in CvP
-> mode. The driver never clears it, so after one failed configuration every
-> later attempt is reported as failed, even with a good image. On
-> newer devices it is also only reported on PCIe port 0.
-> 
-> VSE_CVP_STATUS_CFG_ERR (CVP_CONFIG_ERROR) is driven by the configuration
-> firmware, which keeps it set until the next configuration starts, so it is
-> still valid in write_complete(). Since the latched bit is only a sticky copy
-> of it, checking CVP_CONFIG_ERROR covers every error the latched bit reports.
-> I'll explain this in the v3 log.
+Hi E Shattow,
 
-Then what's the connection to this 4096-byte requirement? Other errors
-doesn't trigger VSE_UNCOR_ERR_CVP_CFG_ERR?
+On 00:09 Wed 02 Dec     , E Shattow wrote:
+> Hi Yixun,
+> 
+> On 12/1/26 18:31, Yixun Lan wrote:
+> > Hi E Shattow,
+> > 
+> > On 16:49 Tue 24 Nov     , E Shattow wrote:
+> >> Hi Yixun,
+> >>
+> >> On 11/24/26 15:19, Yixun Lan wrote:
+> >>> Hi Hung-Chun, 
+> >>>
+> >>> On 17:25 Sat 24 Oct     , Hung-Chun Tseng wrote:
+> >>>> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
+> >>>> that stage sets up DRAM. This series marks the nodes it needs for that
+> >>>> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
+> >>>> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
+> >>>> the PMIC rails and the SPI NOR in the board files.
+> >>>>
+> >>>> The vendor confirmed that the BootROM itself does not access the
+> >>>> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
+> >>>> sets up SDRAM, and DRAM cannot be trained without it.
+> >>>>
+> >>>> Testing: all K1 DTBs build, and dtbs_check is clean for them with and
+> >>>> without this series.
+> >>>>
+> >>>> I used Claude to help read the U-Boot SPL and the device trees. I
+> >>>> checked the changes and ran dtbs_check myself.
+> >>>>
+> >>>> Changes in v3:
+> >>>> - Reword both commit messages to describe the hardware instead of what
+> >>>>   an SPL does, and drop the U-Boot paragraph from patch 1 (E)
+> >>>> - Tag i2c2 in k1.dtsi too, as every K1 board has the EEPROM there
+> >>>> - Tag eeprom@50 on the OrangePi RV2 and R2S, missed in v2 (Sashiko)
+> >>>> - Drop the Assisted-by tags, see commit 1e035297ffda
+> >>>> - Keep E's Reviewed-by on both patches, as the changes are the ones
+> >>>>   discussed on v2
+> >>>> - Link to v2: https://lore.kernel.org/all/20261017180141.3477743-1-alan.tseng.cs@gmail.com/
+> >>>>
+> >>>> Changes in v2:
+> >>>> - Tag i2c8 in k1.dtsi instead of in every board file (Yixun)
+> >>>> - Rebase onto the spacemit dt-for-next branch
+> >>>> - Link to v1: https://lore.kernel.org/all/20261012235624.77993-1-alan.tseng.cs@gmail.com/
+> >>>>
+> >>>> [1] https://lore.kernel.org/all/20261021083425-GKA125937@kernel.org/
+> >>>>
+> >>>> Hung-Chun Tseng (2):
+> >>>>   riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
+> >>>>   riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
+> >>>>
+> >>> I'd not put this series on hold, we generally could address other
+> >>> remains of issue/improvement later. so with
+> >>>
+> >>> Reviewed-by: Yixun Lan <dlan@kernel.org>
+> >>
+> >> With regard to mainline U-Boot use of devicetree-rebasing there is a
+> >> robust method in U-Boot build system for overrides such that we may
+> >> adopt these proposed changes there before they are accepted in Linux.
+> >>
+> > Yes, I'm aware of this, and that's fine by me
+> > 
+> >> With changes-requested all addressed for v4 I expect the shape of this
+> >> will be good and it is not holding back anything in Linux kernel. The
+> >> hold is only due having to ask for what the closed-source BootROM is
+> >> doing and waiting for this confirmation now instead of having access to
+> >> see its code directly. There are intellectual property warnings
+> >> published by SpacemiT prohibiting reverse-engineering the BootROM so it
+> >> cannot be expected to proceed any more quickly than asking and waiting
+> >> for a reply.
+> >>
+> > I don't fully understand your concern here, neither bootph-pre-ram nor
+> > the Device Tree will be used by BootROM, there is no dependency between them..
+> > 
+> 
+> There should be a confirmed description in device tree of everything
+> that BootROM code is capable of interacting with. Much of it is already
+> there and there is no "bootrom" hint as such to commit to the source
+> tree. BootROM hardware is proprietary so we should prioritize this and
+> get it done while we have access to SpacemiT vendor to answer these
+> questions.
+> 
+> Additionally, and not in-place-of, we tag all of these BootROM-adjacent
+> nodes as pre-ram because that is an accurate description for peripherals
+> configured by a SpacemiT K3 SoC BootROM which does not set up DRAM.
+..
+> Logically everything this BootROM touches at runtime is pre-ram hardware.
+> 
+Ok, Now I see your point, but it's not correct! bootph-pre-ram tag is NOT
+for devices touched by BootROM..
 
-> 
-> > > 
-> > > Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
-> > > Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
-> > > ---
-> > > Note: I am taking over this patch from Nazim Amirul, who is no longer
-> > > working on it. Nazim is kept as the author.
-> > > 
-> > > Changes in v2:
-> > > - Rebase from linux-fpga/for-next without code changes.
-> > 
-> > I'm wondering if you agree with all his code/log so you don't change, or
-> > you just wait for me to find all the issues anyway.
-> > 
-> 
-> That's fair. I should have reviewed the patch properly before resending
-> it instead of only rebasing it. I've gone through it now and reworked
-> it as described below.
-> 
-> > > 
-> > > v1: https://lore.kernel.org/all/20260619040811.20038-1-muhammad.nazim.amirul.nazle.asmade@altera.com/
-> > > ---
-> > >   drivers/fpga/altera-cvp.c | 18 +++++++++++++-----
-> > >   1 file changed, 13 insertions(+), 5 deletions(-)
-> > > 
-> > > diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
-> > > index 103446465e0c..c9357cbe7fc0 100644
-> > > --- a/drivers/fpga/altera-cvp.c
-> > > +++ b/drivers/fpga/altera-cvp.c
-> > > @@ -82,6 +82,7 @@ struct altera_cvp_conf {
-> > >   	u8			numclks;
-> > >   	u32			sent_packets;
-> > >   	u32			vsec_offset;
-> > > +	u8			*send_buf;
-> > >   	const struct cvp_priv	*priv;
-> > >   };
-> > > @@ -518,7 +519,9 @@ static int altera_cvp_write(struct fpga_manager *mgr, const char *buf,
-> > >   		}
-> > >   		len = min(conf->priv->block_size, remaining);
-> > > -		altera_cvp_send_block(conf, data, len);
-> > > +		memcpy(conf->send_buf, data, len);
-> > 
-> > So you copied the whole bitstream just because of some bytes of unalignment?
-> > 
-> Agreed, that was unnecessary. The copy was there so the last block
-> could be sent at full length without reading past the end of the
-> image. It also meant the last block was padded with leftover data from
-> the previous block rather than zeros.
-> 
-> v3 drops it: full blocks are written directly from the image buffer,
-> and the last short block is completed with zero words in
-> altera_cvp_send_block(), so nothing is read beyond the data. V1 devices
-> use a 4-byte block size and are not affected.
-> 
-> > Frankly speaking, I really think the image or the firmware should fix,
-> > you can't produce a image that the FW can't handle.
-> > 
-> 
-> The firmware side has been fixed: when the host terminates early, the
-> firmware now completes the session, reports CVP_CONFIG_ERROR, and
-> accepts a new configuration afterwards. But the CvP host interface
-> requires every block to be exactly 4096 bytes, and the driver currently
-> breaks that rule for the last block. With full blocks, a truncated
+Just let me quote from U-Boot doc: doc/device-tree-bindings/bootph.yaml
 
-No, it's not the driver's responsibility. If you want the rule, the
-image should obey the rule, otherwise it's a broken image.
+Here says the goal of why introducing different bootph tags
 
-> image is rejected with CVP_CONFIG_ERROR and a good image can be loaded
-> afterwards. Without them, the firmware is left waiting for the rest of
-> the last block and the device cannot be reconfigured.
+"
+  Some programs run in memory-constrained environments yet want to make use
+  of device tree.
+
+  The full device tree is often quite large relative to the available memory
+  of a boot phase, so cannot fit into every phase of the boot process. Even
+  when memory is not a problem, some phases may wish to limit which device
+  nodes are present, so as to reduce execution time.
+
+"
+and from doc/develop/spl.rst
+
+"
+The U-Boot device tree is filtered by the fdtgrep tools during the build
+process to generate a much smaller device tree used in SPL (spl/u-boot-spl.dtb)
+with:
+
+- the mandatory nodes (/alias, /chosen, /config)
+- the nodes with one pre-relocation property:
+  'bootph-all' or 'bootph-pre-ram'
+
+fdtgrep is also used to remove:
+
+- the properties defined in CONFIG_OF_SPL_REMOVE_PROPS
+- all the pre-relocation properties
+  ('bootph-all', 'bootph-pre-ram' (SPL), 'bootph-pre-sram' (TPL) and
+  'bootph-verify' (VPL))
+
+All the nodes remaining in the SPL devicetree are bound
+(see :doc:`/develop/driver-model/design`).
+
+NOTE: U-Boot migrated to a new schema for the u-boot,dm-* tags in 2023. Please
+update to use the new bootph-* tags as described in the
+doc/device-tree-bindings/bootph.yaml binding file.
+"
+
+To conclude, bootph-pre-ram is used for tagging nodes which used in SPL phase.
+
+
+> I have made the mistake of describing this in the confusing view of what
+> the SPL could expect:
 > 
-> A truncated or corrupted image is input the driver can't rule out, so
-> it should report an error rather than leave the device stuck.
+> 1. It matters not at all if BootROM *uses* device tree, because *BootROM
+> is hardware*.
+> 
+> 2. It also does not matter *what* the initial SPL does actually, be it
+> U-Boot or something else, or if it ever does things that BootROM does
+> not (DRAM setup).
+> 
+> 3. The application of bootph-pre-ram is *not limited to* the
+> BootROM-affected configuration. However it is the starting point and we
+> have access to a vendor willing to answer questions, let's do that now
+> and get on with the rest of it.
+> 
+> In the theoretical situation of unlimited SRAM and no need for DRAM then
+> I would still want that all the peripherals that BootROM touches
+> described with pre-DRAM hints, and a record of conversation on to the
+> mailing lists or commit log and/or vendor documentation for a clear
+> identification of what is possible to be touched by BootROM just prior
+> to the initial SPL code execution.
+> 
+..
+> My concern (summarized) is we should identify clearly all of the
+> potential peripherals, clocks, everything that BootROM might touch, and
+> also as a matter of how this affects Linux source tree to then give this
+> all the pre-DRAM hint for device tree description.
+> 
+No, the goal of boot-pre-ram is to identify devices which used in SPL phase,
+Could also include the media storage, like SPI nor flash, SD Card, eMMC..
+while Linux Source can not rely any pre-configuration inherited from
+ BootROM, instead it should always assume booting from a clean environment.
 
-The corrupted image are expected to fail, is it? As you said the
-firmware can already fail the case correctly. Why adding zero words?
+> >> If you would like to abandon the approach I suggest of considering the
+> >> effects of BootROM peripheral configuration as a hardware environment
+> >> needing device tree description and bootph-pre-ram hints for
+> >> constrained-memory SPL, then that topic can also be discussed. Please be
+> >> clear what your expectations are, thanks!
+> >>
+> > As my knowledge, the bootph-pre-ram property is used by the filtering mechanism
+> > (via fdtgrep) of U-Boot's Device Tree to retain necessary nodes in the SPL phase.
+> > You can check final result spl/u-boot-spl.dtb.
+> > 
+> 
+> -E
+> 
+
+-- 
+Yixun Lan (dlan)
