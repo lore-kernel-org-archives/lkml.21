@@ -1,97 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.3
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796194206;
-	b=j8z0gS7VvCuekZVQh3LOJQgqw0xup5ootucNYf97uK3XsL9mEaDqcPsisqDzbfrWQXLL
-	 7nTFPZuO0F5n1yz4lbMOmabuBBVF1HXb4q17qfKm7Ir0I9tAPjI3hyPVR4s9SDzVM7iUr
-	 HXZpIkw/pAyHSuwf8T6xx9pcVuycyKHDI2ZjISV10yIiJpTj2wWn/yXoCb8BsRNakOv/K
-	 O//3E5sffVrQ2nm07lBl0HOt6rbCMiQ4JfQvLjQbWTJpvs+T9iCtitFBGXn2vIHYx/Gqp
-	 q3XHSd469QNd9opzFdSHsh6Sgs5gbbeO13D+IAu/SWFrr8nsRySiZUzCLIZO/IVXaCA==
+	t=1796194224;
+	b=43j/+oHGn0E716FQXXirUarhspDP31TSJl9S+/vNZNVzdhJs35VAWpn3nzHgYmdUI/qu
+	 Bqu0/6tWdGLQR+yuiQZS29Nz6lJ6dCYAObZR/UefPWutoqGxLThe5bPzfj0mQ7bRCXA9g
+	 1rPVD4k9PsRcx9ugN5ZmcapHHgMgtSFvO1ym9pZA25woXgzOMBhQcVbivMaFry3YySXRC
+	 i3o4f1w2hGc53ed4fhkeUrSzQDt6FIstLSy7xJXuKJQFSXtF7FUM351zOr7iSGr2sVvfv
+	 Iwjq0v4VQ851yjYrUi43MYEI3ZEVIeYCDexUt3xte9HIsQ55NSMkN9R2ovFSY8qXRew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194206;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=IUbrRFOq2hq4V8dF2mt3o+5nGR8dtroWUmNGRMX+V28=;
-	b=r8ML4135nQS/cZ66eQ5CSm58EfXZMaNw3xKJSvUGEstTzfXjlCE9814YAV9oespdj7pU
-	 iQyXjpVicI/uICWU+7Tt1sYltqitBWq1xDnybCGvOFWMKM6+UwpKAVtdoIJx6qO76onTr
-	 WtYzLdnwXYqpeGtm5UixvmxtsCZF2RLDUal5jR76xqB7puB7by1TLq5WdHB6eejD2192p
-	 XKcs8OOhp2Uhy+rDs/jQJMcV+iiDuupk80joc2w1ht+mFLwqBsTkSBkewVXnLkikgmG1m
-	 ibs5ehC7dKrGyk/Wutww2fsgsBOke5FzrQmvGyxTfuY6V1VCUENOuHbQiA1UogmjdUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194224;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=gSo62BH3GQEyqIaS3sqc3DbMA28slTETiuCBYZHf2uY=;
+	b=xroPm9OuMwFZPKHhhCLGh2M1vvxT9WLHoQ7Ju2OlL/QHojeC+aVb+WrOZ8dCwn/OUf3T
+	 vtVAKrlsdgLKEAey8UzA6CAqRmdXMa9l7Sfy59mqc9qnjRPOZUUk/rUGZQN2rRFSkDsT/
+	 AnFb+KzdmpJQbUwkahBO2K6nLrsBEPeODQe2VaZqwP56+kNB9M8fS2Fp3S/PEn6Kd/mlu
+	 HNW413sMh86FzLm5kE/3x1dZ8t4HqCPO5Wd9il9H9Ax+HoZNSsxSHmZJVetEdKMTSwF59
+	 wtw8hYSFjCw5xs24qZJilHFictkn4r7SFXhiIC4aA6amV8urSmLYhEHUWI8GE0UqsOg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VPtQZnqe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.3
-Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012003.outbound.protection.outlook.com [40.93.195.3])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqK03JvC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE210606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:50:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE210606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BDDF606A329;
+	Wed,  2 Dec 2026 06:50:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=VPtQZnqe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DY0UA23VLkwRMh35tGMtoQa1s5S46rHAXcUGitosALR08u+evTMT+zzh/h1NDReHN/CuPoDG/NGxTSNAww5U4MAWzE/z8RXw2tbzDIKiqK+uEvq3MJPJCV9itKm4xcPw32pija3YUPSXpxcZyq8VXbpFZrnF2vWpxFddSuiRDK0gXJ6MD+hXy5w97L1KAk6jvZ2W0rnnDZxvbTmKDJmVai/8umZiQCSZbd/oFJEtrOEfLQL8VYKCzHusdHi17WIGf46ztm8JRV2+88CkruwwQtD8VOomFpyvCI5sRcRmsvuM9RHaF/jHtOO85mDCCryj92mc/xwxzG3gypDSwGTuKQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IUbrRFOq2hq4V8dF2mt3o+5nGR8dtroWUmNGRMX+V28=;
- b=pfsRegHCPLKGM5lOrKDkW0+tkujIcvP7XjU8xx817hjk/g+r5z2mPgqxQeh9HlfqFrEdjaypy6nNkAV553CH12MyAicRcPL8dBFOxHKiguBlsbT+HfILOuy+cRjiZZsIJdi5Quc7+wxUP9p+YO/LT112vlDZMKVFwqtTmDbgoO4NcX35JujJ7hRHts+Qv4qs/Ny7DzwZ5VCdIqzJEOcrgAhQcXEFFadt7pboK8TptOqHdFIW069rtGzBAllGWYS2f1T813FG676DBeeA9KiTpBqH9bt8BosS4OjBOKHPzQMlJSdJzZ5OELQ8wxR7Vzc5Apo6Zoe12vmQZvWWE7i+4w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=IUbrRFOq2hq4V8dF2mt3o+5nGR8dtroWUmNGRMX+V28=;
- b=VPtQZnqeezsV31gwbfTObn/sRGe6sUxjEnbKXA07A5qxDDxSgARmIpH6v62wU1rzKhC/PA8JdMU6nszeV0d4vuRmJg5hxKV/Mtpk+PqByJ4QTw8NBhIrKnLh39rIN0Cb5r+kPZjWeV6SmaSrZwtSQ5NAmmsKUOexwUolsO8fMbI=
-Received: from BY3PR05CA0035.namprd05.prod.outlook.com (2603:10b6:a03:39b::10)
- by DM4PR12MB5961.namprd12.prod.outlook.com (2603:10b6:8:68::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
- 2026 06:50:01 +0000
-Received: from SJ1PEPF00002323.namprd03.prod.outlook.com
- (2603:10b6:a03:39b:cafe::5d) by BY3PR05CA0035.outlook.office365.com
- (2603:10b6:a03:39b::10) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
- Dec 2026 06:50:01 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- SJ1PEPF00002323.mail.protection.outlook.com (10.167.242.85) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 06:50:01 +0000
-Received: from satlexmb07.amd.com (10.181.42.216) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 00:49:51 -0600
-Received: from [10.136.42.27] (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 00:49:43 -0600
-Message-ID: <b84ae1fd-80e1-42b8-912b-879aea09ad4e@amd.com>
-Date: Wed, 2 Dec 2026 12:19:42 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VqK03JvC
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796194223;
+	b=C7rwBY8iBbVIcwM4yjBc5/u/Y8X9T1UusURE2dLOf6QHl6h33ROrfw5oMNp426zU8DOt
+	 Yswr3hqks/EjDq+NglooV4X6EinUpqIBUnFe0HVBkezkP2sweTM2Um+PUFNomB/234Nka
+	 0EJkD30pWvaW+lN8PgV2WzvxL8ihj1KnJVgutUq67HxCAhrxo62cC0cKJFG71Z3lZWNzN
+	 w5VC2duCCsSm4r1Gd4ndhNuc8uDKpt0ysYzVEc7cPbLObuuG0u2qmF561XaHrWFpArw/O
+	 kSzh3cD9LM07WSW4K/+3uAoYCugiFlfRa9f9dEUtqI/gOIFM6Vfqmbid+KUhlTxJSIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796194223;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=gSo62BH3GQEyqIaS3sqc3DbMA28slTETiuCBYZHf2uY=;
+	b=ZL31UTkr7lHTNzvyi3ZjmimiwEK6VO7Zi3n67kJFE3yHyFv/KE0pgTOpqIAMVdnjX0jt
+	 XBJP6J8vyPSbu4u7L7Tb+L2iRgPPdjtNfoMd3Wl2wbL7afhSW1/2z8lvoWBMVOkX4Tepp
+	 F45d+0lRf1SOS1PS81KN14zLfseI0NYMUehy0TKWrGI5aeFaEwso6PijY5rHT913yqV9y
+	 eCyeM7INWk6+q+LdbWZX7htTAyijMOki1i2uIcOrKfl2B9+YXbnqibyuFZfNz9XBNsgkK
+	 G3zuXte6sRQE2B8i8y6AoI2RbNns8mGgvnzj1moBWWfbs1rq7AF1xvQ35YO4iQbhg7g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 8D9701F000C1;
+	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796194223;
+	bh=gSo62BH3GQEyqIaS3sqc3DbMA28slTETiuCBYZHf2uY=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=VqK03JvC/iNKJRV8Sp6xXdB+belhc71cvqq/sFP4rLq+cmDeaYLQdhHJHv7pw9R+e
+	 rG6dXdWtgyH04ONpwIakGq0JdSxpYH8ugOZPLTANeunvg6tlypMK3xdWAJooXgVSYX
+	 PDnJj2EbarNGQ9Em1tQa6WQ6DjE8wfiW4XpqfqnOTDa0sASE6IQEGf5G8Ei/5N3ZHP
+	 7+tBQa63nciLmMJhnqyTKpXEiWViZhd+CbXnp+1tm7nGOPGTed1n50u7wGedHapAV2
+	 kQ+33SIaMuDoXU9830BB0HlTq4y6kbW9+k79zu/8KL/LrhDPxqwixSL8XVsAlDusyw
+	 8zvAVP9IUtgYQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id E2C0C4F2AF;
+	Wed,  2 Dec 2026 06:50:15 +0000 (UTC)
+From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
+Subject: [PATCH v7 0/3] Add Cortina Systems CS7542 NAND controller support
+Date: Wed, 02 Dec 2026 09:50:01 +0300
+Message-Id: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,144 +83,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v34 03/14] sched/proxy: Reschedule when a blocked task is
- woken under a proxy
-To: John Stultz <jstultz@google.com>
-CC: LKML <linux-kernel@vger.kernel.org>, Mathieu Desnoyers
-	<mathieu.desnoyers@efficios.com>, Peter Zijlstra <peterz@infradead.org>, Ingo
- Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@linutronix.de>, Juri Lelli
-	<juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>,
-	Valentin Schneider <vschneid@redhat.com>, Suleiman Souhlal
-	<suleiman@google.com>, Andrea Righi <arighi@nvidia.com>, Johannes Weiner
-	<hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>, Dietmar Eggemann
-	<dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, Zimuzo
- Ezeozue <zezeozue@google.com>, Waiman Long <longman@redhat.com>, Boqun Feng
-	<boqun.feng@gmail.com>, "Paul E. McKenney" <paulmck@kernel.org>, Joel
- Fernandes <joelagnelf@nvidia.com>, Qais Yousef <qyousef@layalina.io>, Xuewen
- Yan <xuewen.yan94@gmail.com>, kuyo chang <kuyo.chang@mediatek.com>, hupu
-	<hupu.gm@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, "zhidao su
- (Xiaomi)" <soolaugust@gmail.com>, Hui Su <sh_def@163.com>, "Shubhang Kaushik
- (Ampere)" <sh@gentwo.org>, <kernel-team@android.com>
-References: <20261202035248.1210026-1-jstultz@google.com>
- <20261202035248.1210026-4-jstultz@google.com>
- <03af50f0-fa65-4abb-8053-79b65318ebd8@amd.com>
- <a97433d3-3c8f-467b-b5c4-c67580f8e005@amd.com>
- <CANDhNCoo4KK54GP1xLtEZ38P0c7t0W1V6UUJepaJ59xtPNhSxQ@mail.gmail.com>
- <acd1232d-fde5-41ae-93af-73b6b9998fae@amd.com>
- <CANDhNCrAKD08mSoe0Fy+meo6WCVgThUeQdNkiG+3KnH8Z3m5Sg@mail.gmail.com>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <CANDhNCrAKD08mSoe0Fy+meo6WCVgThUeQdNkiG+3KnH8Z3m5Sg@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ1PEPF00002323:EE_|DM4PR12MB5961:EE_
-X-MS-Office365-Filtering-Correlation-Id: f1d49b23-39b5-42ba-8058-08df50407d03
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|36860700016|1800799024|82310400026|376014|7416014|18002099003|22082099003|10067099003|56012099006|261102123227099003|261028144727099003|261021135927099003|261021121427099003|261026121527099003|261026140227099003|261022105027099003|11063799006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	mipeEbsTXn9xwTcLmde+V9e3NQTNhymnEd3Llj+n45WokJ5Hl2DQYA/nmkf3xEwDKSBUmQ9UGnHgEn9fyOY/BV3+sWcCPQ3By99H2dwxzVyrMcGL0g59S/xd3rKcD7hVZXFs+dtG1+GzkjYh01PJu7dUysHyMUWqqBqk62t0IGtkygnpYCjui8/kV3h7lpsLyY1bux86jqc6NboG9osLKOCZnf85KVj+/8UkDWRZUE9v0W86LXXv5cs1sYNEKsG9jU/s9/cYz6ck5qRy7CaUjl/D0PERqwO0CE1r/O9A+fowEASq9/KkmWFgRomWcw6kXOtxo20cXF6SOibDK+xVdm/3hSnxRJ8V0svGULhaxg288WqKJFtljBxh1hbAGlvN8cMDj5yi6fKx7KQ2Uv70IfCQqR+GO1CwxLV3lZaYEfTT3pBzN0JpkjF2oHyl5f7ELBOAFm5qQ2Q0f8ZtIPYqzMvZQ0bYoa53v9oUX/ENiTQbHGIdEF0hTODLNCthMaY3isZTRLiF8jHvtwNG0sbvDaHD6TGwiYtOPUqcNHf+mWgrxFVag22KwouQriCmGblnh0ADHoQR640R1aISTjmljbcV++t2gAhpwxYO3enuzsGgPweTuu40kWnjMDBxqpjyzxZ5YfZg/GDRE7B4moKIY2+ZvI6t6mi9gJbS6W6uii3qWVUMv7kaRheNMFYb924fwXdjLWES5ZwupdjT9CIyIg==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(36860700016)(1800799024)(82310400026)(376014)(7416014)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(261028144727099003)(261021135927099003)(261021121427099003)(261026121527099003)(261026140227099003)(261022105027099003)(11063799006)(4143699003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	iTcR9kIdHuN3qoxLe8KY0Z8mu65dWEXZe/Cz42OHIUJrefqk7BQAc+b+OXi8Kop9jybVPXmeIuSdKVVJFtfelITE6wlEbUsn5YaBL3LHJLr6RjGheBv2hbKGOILdafo/sDyXcZs8P9u7Ly7PaFriG8pG9DTRVLpkSv7rQaA4Hysp+yxzi6ZbaEQx2Qe2SMSGEPQYPinB70VWcmZgQGnibL1jhLJVdEezqVT/UDeIT3LuW4/5gVogoh31wqwP6oL3VCKr9KfDzIVkmekw7T/hnZOtHjohnNeC51pF9VuKua/F8HSSAXhM1CCHqI5s+eD6p1JPq4vZeEs2MbPBlIjBvlemFyMVlJQv5XPw69GMqAfRvMc08rwBF8CHoGoq3TrOAHF3wY84BYfnDAo8jRoFDRnIXePoTPZh7vPgus5sXWA6YPanm2nwYtUGic+ho10I
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:50:01.4171
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f1d49b23-39b5-42ba-8058-08df50407d03
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ1PEPF00002323.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR12MB5961
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/33NTWrDMBCG4asEraswo39l1XuULixpnKg0drFS0
+ xB898jJosamXX4wzzs3VmjIVNhhd2MDjbnkvqvDvuxYPDXdkXhOdTMBwiAKyYPisVitBO+aLnF
+ nvbckAcB6VtHXQG3+eQTf3p+7fIcPipe5Ml+ccrn0w/XxccT57s/4iBy4jYTWR0Ak8Xo8N/lzH
+ /szm+Oj+J+Lyn3yLTgDTku15nLJ9YbLyiGYhAojgqA1V0tuNlxVLh0p51rTuoBrrpfcbriuXOm
+ AjRchoUxrbn65ANxwUzmZAMnWeO0s+TRNdz0hUon5AQAA
+X-Change-ID: 20261123-b4-cs7542-nand-87997e300079
+To: Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796194214; l=6664;
+ i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
+ bh=P9yRmOV1VuuoO5fagEpf+P8vVrVfFYKZQEJWg+ZugBE=;
+ b=7r5qnymdYeLooX2YpwJQeSogsxkddpQwL+zHp0f2mffryO8x3hfz1M36nFenYqZ0bE6nPyFDi
+ FoboOObUGryD0kW9RVZOAIkPWaBlKPGm0NZqysfwToGh25QYwx1Yiqc
+X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
+ pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
+X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
+ auth_id=1085
+X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Reply-To: filipp.dunsky@gmail.com
 
-Hello John,
+Add the CS7542 programmed-I/O NAND controller independently of the
+platform series and ARCH_CORTINA_ACCESS.
 
-On 12/2/2026 12:02 PM, John Stultz wrote:
->>> So just that I'm understanding you properly, the idea is just to
->>> rework the logic currently done under the blocked_lock, so after the
->>> patches in this series, proxy_needs_return() would look like:
->>>
->>> {
->>>     proxy_clear_curr_donor(rq, p);
->>>     if (rq->donor != rq->curr)
->>>         resched_curr(rq);
->>>
->>>     if (task_current(rq, p))
->>>         return false;
->>>
->>>     if (task_cpu(p) == p->wake_cpu && !rt_or_dl_task(p))
->>>         return false;
->>>
->>>     if (task_current_donor(rq, p))
->>>         proxy_reset_donor(rq);
->>>
->>>     clear_task_blocked_on(p, NULL);
->>>     block_task(rq, p, TASK_WAKING, 0);
->>> }
->>>
->>> ?
->>
->> Almost! what I thought looks like:
->>
->> {
->>     if (task_current(rq, p))
->>         return false;
->>
->>     if (task_current_donor(rq, p))
->>         proxy_reset_donor(rq); /* Do proxy_clear_curr_donor() within */
-> 
-> I don't think that would work. If there'a a chain A->B->C  where A is
-> the donor, and C is curr. If B wakes up, we need to do the
-> proxy_clear_curr_donor() (since its C's->blocked_donor).
-> 
-> If we hide that under a task_current_donor() conditional, we'll only
-> call it if p==A.
-> 
-> Also, your example skipped the:
->     if (rq->donor != rq->curr)
->         resched_curr(rq);
-> 
-> bit which is what the patch at the start of this thread is focused on.
+Describe the hardware's two chip selects, 8/16-bit bus and Hamming/BCH
+capabilities in the binding. The initial driver supports one connected
+8-bit target on either CS, on-host Hamming with 256-byte steps, software
+ECC and raw transfers. ECC_NONE is rejected: the core installs split
+raw-page callbacks for that mode, which are not safe for this sequencer. It preserves firmware bus timing by retaining
+the AXI clock rate. The optional flash reset is acquired without a pulse;
+PIO polls completion without claiming the flash IRQ or shared SSP DMA.
 
-Ah! I see. So any part of chain currently proxying should
-call a resched and it is not trivial to detect that chain
-from that one wakeup without some from of traversal.
+Validate generic operation descriptors separately from execution. Use
+NAND core page-operation builders in the hardware ECC callbacks instead
+of assembling read/program opcodes independently. Preserve the existing
+Almond+ Hamming/OOB layout.
 
-I completely missed that. Thank you for patiently explaining
-the problem!
+Retained v4 validation (the on-host Hamming path is unchanged in v5):
+- Full ARM vmlinux/modules builds with the driver =y and =m, without the
+  platform series and with COMPILE_TEST=n; software Hamming enabled.
+- Binding/example validation and strict source checkpatch.
+- Actual NAND core builders and the driver validator: 9815 cases each
+  against native and OpenWrt 6.18 headers, GCC and Clang ASan/UBSan.
+- Actual hardware-ECC sequencing versus v3: 240 cases per compiler,
+  including command/address registers, CS/bank selection, main/ECC/OOB
+  ordering and fault cleanup.
+- Exact driver compilation with the installed OpenWrt 6.18.64 headers.
 
->>     if (task_cpu(p) == p->wake_cpu && !rt_or_dl_task(p))
->>         return false;
->>
->>     clear_task_blocked_on(p, NULL);
->>     block_task(rq, p, TASK_WAKING, 0);
->> }
->>
->>> I'll give that a shot here.
->>>
->>> I'm wondering if a if (!sched_proxy_exec()) return; shortcut at the
->>> top might be nice too since we may not want to trip up the rt/dl task
->>> case and do all the work, but I know Peter wasn't happy with that
->>> being sprinkled around.
->>
->> Ack! That makes sense given the rt_or_dl_task() condition.
-> 
-> I'll add that in as well then. The reordering/reworking the logic
-> feels separate enough I'll do it in a separate patch from the original
-> change here from Mathieu.
-> 
-> thanks
-> -john
+The v4 NAND driver booted on Almond+ in a combined OpenWrt
+6.18.64 RAM kernel. It read 56 MiB of protected regions with matching
+SHA-256 and matched raw/generic 64-byte OOB reads in all four banks.
+The real UBI stack created a temporary two-LEB volume, wrote/compared
+two 253952-byte patterns, physically erased both LEBs and read back ff.
+The temporary volume was removed and the normal reserve restored to
+80 blocks (free 0/bad 0, original five volumes intact). The independent
+fixed-deadline watchdog returned to installed OpenWrt automatically;
+all 13 protected hashes and all configuration hashes matched, and the
+four LCD services and normal 30-second watchdog were running.
 
--- 
-Thanks and Regards,
-Prateek
+The RAM run tested the retained hardware Hamming layout. Software ECC
+was checked by compilation and the core-operation host tests, rather
+than changing the ECC format of the existing flash. No kernel image
+was installed by the RAM test. Native driver source bytes were identical
+to the tested 6.18 integration; the native full builds are separate.
+
+New v5 checks: full native ARM vmlinux/modules with COMPILE_TEST=n,
+exact Linux 6.18 ARM object compilation with Werror, and 52 actual-source
+attach/child-selection cases per compiler under GCC/Clang ASan/UBSan.
+These cover a disabled CS0 sibling with enabled CS1 and rejection of
+ECC_NONE while retaining software ECC. The board uses a single enabled
+CS0 with on-host Hamming; these changes do not alter that tested path.
+No new hardware write test or installation is claimed for the v5 delta.
+
+---
+Changes in v7:
+- Keep the 100 ms PIO transfer budget independent of NAND WAITRDY.
+- Use time-based tight polling for generic PIO completion.
+- Reproduce the v6 regression and check full parameter and page reads,
+  readiness errors and a stuck request in mocked MMIO; compile the
+  affected ARM object for Linux and OpenWrt.
+- Share the 100 ms transfer budget across Hamming page data and OOB.
+  Keep separate ECC and ready/busy waits, and the per-word stall limit.
+- Treat a cleared request bit on the final word as completion. Cover
+  expiry at the boundary, a delayed observation of completion and a
+  final request still pending at the deadline in the MMIO model.
+- Before the final-word change, the driver in an OpenWrt RAM kernel
+  on Almond+   matched ECC data and raw/generic OOB for 128 pages across all four
+  banks, with all MTD partitions read-only. The watchdog returned to
+  OpenWrt. The Hamming write and timeout faults were tested in MMIO
+  mocks with GCC and Clang.
+- Link to v6: https://patch.msgid.link/20261201-b4-cs7542-nand-v6-0-e6b0d712745b@gmail.com
+
+Changes in v6:
+- Bound each PIO transfer with one deadline and preserve the cached
+  read position when rejecting a change-column request.
+- Link to v5: https://patch.msgid.link/20261127-b4-cs7542-nand-v5-0-45b1a92bd13d@gmail.com
+
+Changes in v5:
+- Select the available NAND child, including CS1 when CS0 is disabled.
+- Reject ECC_NONE; retain software ECC and monolithic raw transfers.
+- Check the changed attach and probe paths with actual-source tests.
+- Link to v4: https://patch.msgid.link/20261126-b4-cs7542-nand-v4-0-38e488f6f8b1@gmail.com
+
+Changes in v4:
+- Address Miquel Raynal's binding and driver review on v2.
+- Describe controller capabilities rather than only the initial driver.
+- Add the AXI clock, flash IRQ, optional reset and data aperture binding.
+- Separate supports_op() and remove the NAND opcode whitelist.
+- Use core page helpers for hardware ECC; allow software ECC/raw transfers.
+- Support either chip select and reject multiple connected targets explicitly.
+- Preserve bus timing through clock rate exclusivity; do not pulse flash reset.
+- Clarify the vendor EXTADDR convention; retain the existing Hamming layout.
+- Link to v3: https://patch.msgid.link/20261125-b4-cs7542-nand-v3-0-0b6d141c102e@gmail.com
+
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+To: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Richard Weinberger <richard@nod.at>
+To: Vignesh Raghavendra <vigneshr@ti.com>
+To: Rob Herring <robh@kernel.org>
+To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+To: Conor Dooley <conor+dt@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: linux-mtd@lists.infradead.org
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+
+---
+Fil Dunsky (3):
+      dt-bindings: mtd: Add Cortina CS7542 NAND controller
+      mtd: rawnand: Add Cortina CS7542 controller support
+      MAINTAINERS: Add Cortina CS7542 NAND controller entry
+
+ .../bindings/mtd/cortina,cs7542-nand.yaml          |  90 +++
+ MAINTAINERS                                        |   7 +
+ drivers/mtd/nand/raw/Kconfig                       |  12 +
+ drivers/mtd/nand/raw/Makefile                      |   1 +
+ drivers/mtd/nand/raw/cs752x_nand.c                 | 767 +++++++++++++++++++++
+ 5 files changed, 877 insertions(+)
+---
+base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+change-id: 20261123-b4-cs7542-nand-87997e300079
+
+Best regards,
+--  
+Fil Dunsky <filipp.dunsky@gmail.com>
+
 
