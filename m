@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183574;
-	b=jkV32sOEaMoP1u3/RERcby0Cvo/cNrup1P4y2+l8lE+j1yxqBzfAQGI9DG6SHQZmW/Un
-	 6tnj7M4kv4KJBuP4L6Wv+lpTYl3bosirExYoEaIKqeuhorLm8IkLfB2UFMwaQhblCUBbM
-	 2c59tGYjK0BoLQW3au3l8fQ32b100zsKFMyPk37FkKtqB5V0ILhYEdKSd88QF/8KiD7n8
-	 AzPqXxCp0a2hWZSFmO4FaGe5n7UbxTknTdQB7nzbh0RMN3hUy+inTlkjgTLlNSiOYW1il
-	 JJKTE9s3UkV8Pxzkiqxt/hpReo5ehO+YROn9D3jGYjxT9HoBoc87ggEV/SuSS0p5UhQ==
+	t=1796183575;
+	b=xY6UBW0fNMMf+1OAW0L7PhOtfHO6hUBTQcVWFBvxrKh3SYr87F+0nuBS43qirWYtPKBh
+	 r8v92etyaPmK4HRpqa+3Kd56PvVb0fArzG/cx5AmubGRyIaIqGGradcfzX9l/rpVVjAMj
+	 WQ8PY3hGSZx7zK77/OyNiiZ3iztxUI2qUlbmWbtClAo00quxfL2/GDXYqaGEimYPFyb3W
+	 KikZc/wWi0toJnnRfob9yfm1gFiYrbz57D1ViMYiEpZpDWv0J3F3KRirtbpvqI4853kMs
+	 /b8mypxUgSVsjOd6nvqeD0cc/o5jo0etLcZQev3UAFPnVbWCOQHpvS1JjMR12Wxu1MQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183575;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=WBO0ov82ojkWb4SWWOdeY6ygPLBOWI+DI2WH6UilQE8=;
-	b=dSy9vNb/dVBuK/xU8x0iyTdJ2dO8cj75Rtok4fmZ1PAvI74NWo05yfQwWv+ydP+X5deU
-	 9rgNIB21UEwEAWydiX8ibA0+u+CdxUGtRRgHbgO671ZOWnGIZTq9OWZIHCC6CQd9NHVN9
-	 f6+UTKC6SJ1b8ksxdOIKEMVcNqXKdBYNav+4t+ZtYa9amoq9vN1b9NCgqg0lHY/rGmpv4
-	 DJhc6sr1EFwEv7HoFKSV1UmfkH/2qA5vyPYG05Eh0oYpD8ovSOGlLzzcUmZHIUz09QOpd
-	 dvFCLbNyIsDvNbhjB4tysLXQkk4Osf5kegfVKgeNAQRcvyXccqKXhBWbeCb6nigeeFg==
+	bh=PMYwJ8qxyfXbr1gQUVRIJgQxvSBWHRxjHA3K+pAuQgs=;
+	b=moy0t9r6DY8SJtfE1K3vwk/biyKgPVXu3AWhK6wikgUM7vbhme0IDlTYfVPQ/GJabDAT
+	 rnsbnUq1w2Oq2yiVgXMUxRS3t4V7nrNf/SoYRLfXB9f1AEBDl0U/Iw3XbsmzjpbqjH3dO
+	 hoqK9Px6QgRd9etgn7lseJT5O9mlWiGSoP/JpdPa/pwlx63Jub/Zxq+QIJRXLjaMlAy3n
+	 F52mjEPqTYRgQtT6eNzjACu+RjSK7OkXlqmwUw4jJf9MESZXpmwlwP5Gjio2tH1CQidZg
+	 HYLHNF7B/wSfxUEDn7ApWRmdQ0BBDPdvq5QZBeD9zxEj5V7075+UEOWJn7f8Wm78cTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="fR/WMonH";
-	arc=none smtp.remote-ip=209.85.215.200
-Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDhSz6zp;
+	arc=none smtp.remote-ip=209.85.214.199
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B27606A681
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:52:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1B27606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D083F606A337
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:52:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D083F606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fR/WMonH
-Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdb8c46e240so7519451a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:52:53 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=LDhSz6zp
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f0578f1d51so141296825ad.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:52:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796183573; x=1796788373; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796183574; x=1796788374; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=WBO0ov82ojkWb4SWWOdeY6ygPLBOWI+DI2WH6UilQE8=;
-        b=fR/WMonHi+9RcV0cEezZZUY+UKYdz5wohuXDuAAdrn5HAr7lIHMv+T0qI8ZUbNiy0S
-         4fIxuz/w2/FNqhyHpaQwKmefRBlIHpFoh2zamvwZj5xxyF2bOFGR7BaEgImuonYR7cgM
-         AhMa/vxfLO1jSJQkRSm0xdproTNXyGm993sjojznTTM5feig+Ltf8hdsED1KOwOAenD1
-         hz7CAnOiIKgUFxyM+7oDKMMrrsFqwKL2JOmpEv5YWrGT4rc/249hJc/96cvv4Xwj4oNn
-         JLK3johbbW3qj7XNRsRMMQd9aPv/hWp7WmykaLbsBzVao4QzxFEmxaUJ8C5Rjcqpn/Hp
-         o9ig==
+        bh=PMYwJ8qxyfXbr1gQUVRIJgQxvSBWHRxjHA3K+pAuQgs=;
+        b=LDhSz6zpj5Mcgz0537VAiR0nz4ou+o2CLTirjCWqC1q5cy1GJshuestyMRmAAVDE9j
+         EV+SHG4KJLamLz3keGoDCaDfGRYrLGTEFS/AMWemt8eyDzlqeW4eT7LFkUVpI9Z9+fiR
+         a/fNyQzT8BssB26NS4EWra/cjf8d47dSEE3yAaIH1K/KNqy+5J5tphfuinc895xbh+TS
+         uoELMrXnLfMb7AQl9ZTzGFLW/p8HrDvgutSYRxFvxVVFkdxSetFGC5wHdD8yS8HJESx3
+         7t+jJ8YBdV1v5kHWJgkUjI1N5HVZnCBaaqkBOVgQlNyL6zo//ToUbPskZJW+sSfIUCqE
+         SiJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796183573; x=1796788373;
+        d=1e100.net; s=20260707; t=1796183574; x=1796788374;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=WBO0ov82ojkWb4SWWOdeY6ygPLBOWI+DI2WH6UilQE8=;
-        b=zMWrBQlH6YgnfrvSmendAMiWYyGkNHucSFhxv1injOZSlsOoG6q3WGg6sf1bID4Ikd
-         9RDkQidFT7eNDXWbi6jh1Aqde8psG6p/blanQT2eE17M59MRZzXuXfRCPIho0PjymAKm
-         TQP+LyP7eT+1G7Uzu06KzMLPMMDGy9w92p3SGAxjU74qME3vCaDFpa91QC/myW4Z7yiy
-         ro5J736HASOBrLAW1HANbhbM/P8WhukfI8c0nTPHsyqX0DD6AEIFdksMBsM5VJmMbJhw
-         FNtDMR1l7gMU3R7gb20C+trGQGm8rpbgktoO2QpZoxe82CleeL94enhb8wFWPN1NXMXw
-         sDfA==
-X-Gm-Message-State: APuU4Z/SjC+vS40I7aRMXyXxHwBiaFbaMZZ6nfCC8az+CDMFw/vk4VMt
-	dzZiXW4UsOa/BjaEaD57UiNuGOo5LnsBR66uOKDmE5JfnJlibTNPAj47kkSw0DxSwlR2oxGdMXV
-	ifS/v1vmlMj+iwR5KS49qZIk41MIV80bgnsKTYlrqrdHY386yAXgDTUEycHOims9V26vCW6Tz98
-	QIZzxacpaj/Yo12lt7zvG8G3yjvcmQL08SCwWf4BQXrGm0NSPL
-X-Received: from pjyj24.prod.google.com ([2002:a17:90a:e618:b0:3b4:1cd2:f6a])
- (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:2ecb:b0:3b3:c45e:c715
- with SMTP id 98e67ed59e1d1-3b41c95e7bcmr35780959a91.50.1796183572259; Tue, 01
- Dec 2026 19:52:52 -0800 (PST)
-Date: Wed,  2 Dec 2026 03:52:31 +0000
+        bh=PMYwJ8qxyfXbr1gQUVRIJgQxvSBWHRxjHA3K+pAuQgs=;
+        b=0Ypkc+Gi3JZhIkO0RQspVwWSgG7XotJAHowt10C/KLi+Qb+TskgUCIcTAERus64Ywl
+         2YnvHlSlhuq28PTyH+cJCV5b+g6xW8tB/OO4PfyYpDxNN9HK9CJL/nak5SP1r5ObT5uZ
+         cXs+zzJEWe1ZEHolpN2t5IqROwFCb2us3lpD04w0050qSlsoDKAEGL7tWiOXp2UMYVKo
+         5M9+EyrhNiZ5JT8DCpidJbXAu78PIT7mTRETUWcGxRzZseLEANXQjk8vN+K11D7FDttW
+         hrDquClz5XcIHgi8VbDqce820nC1F25iep9a+Wh331WW9oCmjHJzijbti454qXGUzjOY
+         c3OQ==
+X-Gm-Message-State: APuU4Z90CAXbCOo5L91EEtSMaQ0/nlkE+7weIKs44YMlvcnY4MzHB/1F
+	37aA/ejuXNBurY3HVFQOobVexiPFxgy0Hs2sIzvTfiR2ywg7QgxaIcnCGkkS+gga97ULZ9SAQ8n
+	YQ14gMeC6d+/DJTu6dzSk97kJF+R44iTb38z4ZPuD9ePFeRkO4t+oUYDob1kTZ6sHD7Z8415Pmc
+	k6paQKUeby23TbkExUtTB0+20AwTQ0ofOBURo3849Exgq7L0BA
+X-Received: from plhc3.prod.google.com ([2002:a17:903:2343:b0:2e9:5442:b91a])
+ (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:8cc:b0:2ed:2d16:ceac
+ with SMTP id d9443c01a7336-2f03f14a3a7mr407822385ad.36.1796183573737; Tue, 01
+ Dec 2026 19:52:53 -0800 (PST)
+Date: Wed,  2 Dec 2026 03:52:33 +0000
 In-Reply-To: <20261202035248.1210026-1-jstultz@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,9 +80,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202035248.1210026-1-jstultz@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202035248.1210026-4-jstultz@google.com>
-Subject: [PATCH v34 03/14] sched/proxy: Reschedule when a blocked task is
- woken under a proxy
+Message-ID: <20261202035248.1210026-6-jstultz@google.com>
+Subject: [PATCH v34 05/14] sched/proxy: Clear blocked_donor when the donor
+ stops donating
 From: John Stultz <jstultz@google.com>
 To: LKML <linux-kernel@vger.kernel.org>
 Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, John Stultz <jstultz@google.com>, 
@@ -103,39 +103,31 @@ Content-Type: text/plain; charset="UTF-8"
 
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 
-With proxy execution, a task blocked on a mutex stays on its runqueue.
-The scheduler can pick it as the donor and run the mutex owner in its
-place. When the donor is woken, the CPU must stop running the owner on
-the donor's context.
+find_proxy_task() sets owner->blocked_donor to the task that donates to
+the owner. __mutex_unlock_slowpath() reads current->blocked_donor to
+hand the mutex to that task. The comment of the field says that it is
+set in schedule() and only stable under preempt_disable(). So the
+pointer is valid until the owner schedules again.
 
-Commit 7918cf369361 ("sched/proxy: Only return migrate when needed")
-wakes a blocked task in place when it is still on its original CPU.
-ttwu_runnable() then relies on wakeup_preempt() to preempt the running
-task. But every class compares the woken task with rq->donor. When the
-woken task is the donor, it compares the task with itself, and no
-reschedule is requested. Only sched_ext handles this, with WF_TTWU_RQ.
+But the donor can stop donating while the owner keeps running. It is
+woken, or a change of its scheduling class or of its affinity takes it
+off the runqueue. The owner keeps its blocked_donor until it schedules.
+Meanwhile the donor can run on another CPU and exit.
 
-So the old owner keeps the donor's context after the mutex hand-off or
-after a signal. With a SCHED_FIFO donor nothing bounds this: the owner
-runs at the donor's priority until it blocks. With a SCHED_DEADLINE
-donor the owner consumes the donor's runtime.
+This would be a use after free: __mutex_unlock_slowpath() would take
+the blocked_lock of a freed task. It was found by reading the code,
+and has not been reproduced. The owner must stay in the kernel without
+scheduling for as long as the donor needs to exit and be freed.
 
-In a test on one CPU, a SCHED_OTHER owner kept spinning in user space
-after it released the mutex. A SCHED_FIFO waiter then ran 800ms late. A
-SCHED_DEADLINE waiter ran one period late.
+Fix this by clearing rq->curr->blocked_donor when the task it points
+at is woken, or leaves the runqueue in sched_proxy_block_task() or
+via deactivate_task(). The clear takes the blocked_lock of the
+running task, which the unlock path holds while it uses the pointer.
 
-The same would happen when a task in the middle of a chain is woken.
-proxy_needs_return() resets the donor only when the woken task is the
-donor.
-
-Fix this in ttwu_runnable(). When a blocked task is woken on a runqueue
-that runs a proxy, reschedule. The next pick walks the chain again. A
-blocked task outside the donor's chain causes a harmless reschedule
-too.
-
-Fixes: 7918cf369361 ("sched/proxy: Only return migrate when needed")
+Fixes: 1628b25248d0 ("sched: Add blocked_donor link to task for smarter mutex handoffs")
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-[jstultz: Slightly simplified Mathieu's patch]
+[jstultz: Minor tweaks. Moved call to deactivate_task() to catch
+ the case more generally then calling from numerous other sites]
 Signed-off-by: John Stultz <jstultz@google.com>
 ---
 Cc: Peter Zijlstra <peterz@infradead.org>
@@ -166,28 +158,82 @@ Cc: Hui Su <sh_def@163.com>
 Cc: Shubhang Kaushik (Ampere) <sh@gentwo.org>
 Cc: kernel-team@android.com
 ---
- kernel/sched/core.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ kernel/sched/core.c | 34 ++++++++++++++++++++++++++++++++++
+ 1 file changed, 34 insertions(+)
 
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 181d0e70c88d4..9ba25925c928a 100644
+index eb2ab495f1df0..ff85346a9c49d 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -3981,6 +3981,14 @@ static int ttwu_runnable(struct task_struct *p, int wake_flags)
- 	if (p->is_blocked) {
- 		if (p->se.sched_delayed)
- 			enqueue_task(rq, p, ENQUEUE_NOCLOCK | ENQUEUE_DELAYED);
-+		/*
-+		 * If we're waking a blocked task and we are
-+		 * currently proxying, force a resched in case
-+		 * the woken task p is in the current donor chain
-+		 */
-+		if (rq->donor != rq->curr)
-+			resched_curr(rq);
+@@ -2186,6 +2186,8 @@ static inline void uclamp_post_fork(struct task_struct *p) { }
+ static inline void init_uclamp(void) { }
+ #endif /* !CONFIG_UCLAMP_TASK */
+ 
++static inline void proxy_clear_curr_donor(struct rq *rq, struct task_struct *p);
 +
- 		if (proxy_needs_return(rq, p))
- 			return 0;
- 	}
+ bool sched_task_on_rq(struct task_struct *p)
+ {
+ 	return task_on_rq_queued(p);
+@@ -2275,6 +2277,9 @@ void deactivate_task(struct rq *rq, struct task_struct *p, int flags)
+ 	WRITE_ONCE(p->on_rq, TASK_ON_RQ_MIGRATING);
+ 	ASSERT_EXCLUSIVE_WRITER(p->on_rq);
+ 
++	/* check curr's blocked_donor back pointer and clear it if it is p */
++	proxy_clear_curr_donor(rq, p);
++
+ 	/*
+ 	 * Code explicitly relies on TASK_ON_RQ_MIGRATING begin set *before*
+ 	 * dequeue_task() and cleared *after* enqueue_task().
+@@ -2612,6 +2617,33 @@ static inline bool is_cpu_allowed(struct task_struct *p, int cpu)
+  *    is done.
+  */
+ 
++#ifdef CONFIG_SCHED_PROXY_EXEC
++/*
++ * @p stops donating on @rq: it is woken, or it leaves the runqueue. The
++ * task that runs can still point at @p with blocked_donor until it
++ * schedules, and __mutex_unlock_slowpath() dereferences that pointer.
++ * Meanwhile @p can run on another CPU and exit. So clear the pointer.
++ * The unlock path reads it under the blocked_lock of the running task.
++ */
++static inline void proxy_clear_curr_donor(struct rq *rq, struct task_struct *p)
++{
++	struct task_struct *curr = rq->curr;
++
++	lockdep_assert_rq_held(rq);
++
++	if (READ_ONCE(curr->blocked_donor) != p)
++		return;
++
++	guard(raw_spinlock)(&curr->blocked_lock);
++	if (curr->blocked_donor == p)
++		WRITE_ONCE(curr->blocked_donor, NULL);
++}
++#else /* !CONFIG_SCHED_PROXY_EXEC */
++static inline void proxy_clear_curr_donor(struct rq *rq, struct task_struct *p)
++{
++}
++#endif /* !CONFIG_SCHED_PROXY_EXEC */
++
+ /*
+  * move_queued_task - move a queued task to new rq.
+  *
+@@ -3864,6 +3896,7 @@ static inline bool proxy_needs_return(struct rq *rq, struct task_struct *p)
+ {
+ 	bool dequeued;
+ 
++	proxy_clear_curr_donor(rq, p);
+ 	/*
+ 	 * Typically per __set_task_cpu(), task_cpu(p) == p->wake_cpu.
+ 	 *
+@@ -6947,6 +6980,7 @@ void sched_proxy_block_task(struct rq *rq, struct task_struct *p)
+ 	if (WARN_ON_ONCE(state == TASK_RUNNING))
+ 		return;
+ 
++	proxy_clear_curr_donor(rq, p);
+ 	if (task_current_donor(rq, p))
+ 		proxy_reset_donor(rq);
+ 
 -- 
 2.56.1.911.g883d8bcb20-goog
 
