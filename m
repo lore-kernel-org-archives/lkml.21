@@ -1,62 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796222121;
-	b=To0qcubmYK9xlyrPZLNJCA50eOEWiR2ts8n+FL23c0DPBYmmCxzh5AtENob7gZMXPaVz
-	 XXPJCOF6iFcI7VILUeJlY0Z2tjdBDr899y8Y/xWsdGXNIJRhisxc75lAn77pBLbg5mTx+
-	 NbWy73rwZK8RxG0egko+yjhgJAv3pJ77bxOrlMOU8OeQaMnUpZ2COjA3mEUTU7NP0/K7R
-	 V8KtdGO/Rz1zpbTBv11IJdB2Sok+TQb6EP1UUEeelEZCF/kLW4BNQFh0BNCMn//EKd4J7
-	 caOjyCA83pfQrAuHL9LhglOHb0AWBHOcGwF36ddsrsxqBKvIrGdWBuWsrUtFe8daX8A==
+	b=hSgtItnLEjCyOY2gDQdz+HQVVNPHsFSt4ua5wRq3toNRSwY+r/JH1cPrB5CCGOqbhlx5
+	 Pv48IIADaSuFdcBoXWsJfHnrhiRVdIepfEVvm6+lneEXSilu5Lie/eJY0/PQtj4xeiPhK
+	 hqbtss8+HUxYs//UysnHIocuk5aB97P+7oSXC67ciLb3nFg56E6C56s+Z2+GZSpGrU8/K
+	 wYOb4EH5f7CckHfiDGOM+gcCDW2achrEf2EqvWfD9HQnrYK+5l9RLpGnSxxhfSsrWcJig
+	 PTZTj3J/sjC60w3ZeIGs5GVIcMSJdPuL8M/hfROde3E43tw8S8aPSt+XPlnvRfkhy5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796222121;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=CG/ouoBDFxorfmrbknPe7LvSuVmjQuRCE0L20ntPsas=;
-	b=y19H0tT7Wm0jsL7DVRM2883mtOmpGvoXMHXOs24M/dTLLQRgWRnMwksde4nQDkGoaBTj
-	 7xji99PnDj60NgmRfDij9gFnvSkKOFQUozku+LhGQJP3P8wVrevgqOQ3CNerc61PwjIUo
-	 5/e6u5urRaWwUkyeS0rUfNuR9iVUlj/v9M0Te+Ft+oTCZBDbV0fNOjr/bS/6lf7dadcYD
-	 bSFrNpyjmfmLbpxhhrqeDMbwm6Omv5eKTo8jxB2wFe+ejas7D6iLCnaO8Vs8RWN2o59QG
-	 BxiqWBbUTbpZPHOxzAZXpRZbFatsRRZpaDPn4VhKM830zx9tzhgvnDJlJ7HizfPv/4Q==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=sJ6KqoFmXCL6w+SAvIuue9cTfShmLv0oXyPFJ+g7HWA=;
+	b=qiB9i3IegzeKDMq6cva8o+dKxuv7GhK541yoqOaMjRrEeFJ/qRt7NujT+CG3Hocz9X9l
+	 GnunZqLcGkcuRadHCcGIqriGPCWRkekxq2n00m+1nZrc/q8+h6mrKFiydhqJFvAkfyjt4
+	 kwrSb/ybvjIj83LGD2kT1fuKeACv7xP3JqExKG5crqMHrdxPRSJ8sTJkRa20MQ2x8WzuD
+	 9w0IL01zRYhp8EqID7Y5S6v268qXja4w9pOjFFBQeWe3x0IqcO4Rudbo9fV5wqeuGP4BQ
+	 x9Qp1lT53hXkjr9B1LLGifcqdTb4ipPp00n8RoK+VPpC5vc43eUb/KfgmjUwhrjAG9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d4rgjd5l;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDI2CChW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A5A5606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:35:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A5A5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BD6F606A322;
+	Wed,  2 Dec 2026 14:35:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=d4rgjd5l
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796222113; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=CG/ouoBDFxorfmrbknPe7LvSuVmjQuRCE0L20ntPsas=;
-	b=d4rgjd5lTLpXrdoSO8jjJlBU7Di0spFe1bOwib0/Y+c6E9G5zf+BCEMR51LX3beVY/9lPYYvUSxtg08nuQGB9dra4VcIzBxHuOXjVHuPMzwVTbZtIZ9LQhYZqS54f7nASFIq+8SgPanK8LKd7tB3hHPfjybOFq46yuNork5zXQU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R961e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XGBGYte_1796222111;
-Received: from localhost(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGBGYte_1796222111 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 22:35:12 +0800
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-To: hch@lst.de,
-	Heming Zhao <heming.zhao@suse.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	ocfs2-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Joseph Qi <joseph.qi@linux.alibaba.com>
-Subject: [RFC PATCH v15 03/10] ocfs2: add ocfs2_get_clusters_uncached()
-Date: Wed,  2 Dec 2026 22:35:00 +0800
-Message-Id: <20261202143507.1754776-4-joseph.qi@linux.alibaba.com>
-X-Mailer: git-send-email 2.39.3
-In-Reply-To: <20261202143507.1754776-1-joseph.qi@linux.alibaba.com>
-References: <20261202143507.1754776-1-joseph.qi@linux.alibaba.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lDI2CChW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9C4B01F00923;
+	Wed,  2 Dec 2026 14:35:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796222120;
+	bh=sJ6KqoFmXCL6w+SAvIuue9cTfShmLv0oXyPFJ+g7HWA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=lDI2CChWJrkuYnvsj2u5eb0IH41Tyou5Q3EAbbXmIfWH/Jc2Kg7bZ8v1xbmWK0Xbp
+	 WCxw4LqSAvjiBmSd1IQcjoAPvl8UHskxx6gKvLrwcnlKo/MbUEGYZnYyTDlZXagSNo
+	 vv7H6b2Zhh2aj99RK7kjqGVWKhi6eXwVUL0yPnYgM3F6RILWSlRtbtMQHLSekjZT4v
+	 /+C1weErenjOSgWAY18O3v7UkeSJls5yQoLuLng5rpALrhEPcin0/cd5Vho6w83Cqi
+	 aMm0cNAOgyRGbm6WcFZsq7rJke4RVOzedymSmh+V1RIEiNvqtOJVEu9HxviN0RNRol
+	 +A2peLBFjVFQw==
+Date: Wed, 2 Dec 2026 15:35:14 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Anastasios Papagiannis <tasos.papagiannnis@gmail.com>, 
+	linux-security-module@vger.kernel.org
+Cc: bpf@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-fsdevel@vger.kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com, 
+	viro@zeniv.linux.org.uk, jack@suse.cz, ast@kernel.org, daniel@iogearbox.net, 
+	andrii@kernel.org, kpsingh@kernel.org, matt@bobrowski.net, eddyz87@gmail.com
+Subject: Re: [RFC PATCH 0/2] security: Add pre-lookup pathname open check
+Message-ID: <20261202-funkhaus-bernhardiner-gedreht-d212d37a1254@brauner>
+References: <20261120094820.11929-1-tasos.papagiannnis@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,110 +59,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261120094820.11929-1-tasos.papagiannnis@gmail.com>
 
-From: Heming Zhao <heming.zhao@suse.com>
+On Fri, Nov 20, 2026 at 11:48:18AM +0200, Anastasios Papagiannis wrote:
+> Some security policies need to inspect the original open pathname, for
+> example to report or block suspected path traversal attempts. A resolved
+> pathname no longer preserves components such as "..", and requests that
+> fail lookup may never reach a hook exposing the resolved target.
 
-ocfs2_get_clusters() consults the extent map cache, which merges adjacent
-on-disk records into one.  A caller that needs to operate on one on-disk
-record at a time cannot use it: the returned range may span several
-records, and inserting the lookup result back into the cache is not
-wanted either.
+That's really weird. The string doesn't tell you at all what gets
+opened. The hook only sees the string userspace passed in. Symlink
+bodies, magic links like /proc/self/fd/N and mount crossings all happen
+after it ran.
 
-Factor the lookup into __ocfs2_get_clusters() with a cache flag and add
-ocfs2_get_clusters_uncached(), which reads the extent tree directly and
-leaves the cache alone.  ocfs2_get_clusters() keeps its current behaviour.
+The raw_symlink test illustrates that. The hook sees "./alias", not
+"target". So a ".." filter is bypassed by a symlink whose target
+contains "..", and bind mounts make the same file reachable under any
+number of names.
 
-No functional change.
+Whatever the policy infers about where the string leads can also change
+through a concurrent rename or mount before we walk it.
 
-Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
-Signed-off-by: Heming Zhao <heming.zhao@suse.com>
----
- fs/ocfs2/extent_map.c | 34 ++++++++++++++++++++++++++--------
- fs/ocfs2/extent_map.h |  3 +++
- 2 files changed, 29 insertions(+), 8 deletions(-)
+If you want to keep a lookup from escaping a directory that's
+RESOLVE_BENEATH or RESOLVE_IN_ROOT. They check ".." during the walk on
+the actual dentries, fail with -EAGAIN if a rename or mount raced with
+it and also cover absolute symlinks and magic links.
 
-diff --git a/fs/ocfs2/extent_map.c b/fs/ocfs2/extent_map.c
-index eb5dcd17d4375..2510e68fbde85 100644
---- a/fs/ocfs2/extent_map.c
-+++ b/fs/ocfs2/extent_map.c
-@@ -602,9 +602,9 @@ int ocfs2_xattr_get_clusters(struct inode *inode, u32 v_cluster,
- 	return ret;
- }
- 
--int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
--		       u32 *p_cluster, u32 *num_clusters,
--		       unsigned int *extent_flags)
-+static int __ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags, bool cache)
- {
- 	int ret;
- 	unsigned int hole_len, flags = 0;
-@@ -617,10 +617,12 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 		goto out;
- 	}
- 
--	ret = ocfs2_extent_map_lookup(inode, v_cluster, p_cluster,
--				      num_clusters, extent_flags);
--	if (ret == 0)
--		goto out;
-+	if (cache) {
-+		ret = ocfs2_extent_map_lookup(inode, v_cluster, p_cluster,
-+					      num_clusters, extent_flags);
-+		if (ret == 0)
-+			goto out;
-+	}
- 
- 	ret = ocfs2_read_inode_block(inode, &di_bh);
- 	if (ret) {
-@@ -650,7 +652,8 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 					      p_cluster, num_clusters);
- 		flags = rec.e_flags;
- 
--		ocfs2_extent_map_insert_rec(inode, &rec);
-+		if (cache)
-+			ocfs2_extent_map_insert_rec(inode, &rec);
- 	}
- 
- 	if (extent_flags)
-@@ -661,6 +664,21 @@ int ocfs2_get_clusters(struct inode *inode, u32 v_cluster,
- 	return ret;
- }
- 
-+int ocfs2_get_clusters(struct inode *inode, u32 v_cluster, u32 *p_cluster,
-+		       u32 *num_clusters, unsigned int *extent_flags)
-+{
-+	return __ocfs2_get_clusters(inode, v_cluster, p_cluster, num_clusters,
-+				    extent_flags, true);
-+}
-+
-+int ocfs2_get_clusters_uncached(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags)
-+{
-+	return __ocfs2_get_clusters(inode, v_cluster, p_cluster, num_clusters,
-+				    extent_flags, false);
-+}
-+
- /*
-  * This expects alloc_sem to be held. The allocation cannot change at
-  * all while the map is in the process of being updated.
-diff --git a/fs/ocfs2/extent_map.h b/fs/ocfs2/extent_map.h
-index bc4ed59fb9257..b5b2d511ef9d5 100644
---- a/fs/ocfs2/extent_map.h
-+++ b/fs/ocfs2/extent_map.h
-@@ -32,6 +32,9 @@ void ocfs2_extent_map_insert_rec(struct inode *inode,
- 
- int ocfs2_get_clusters(struct inode *inode, u32 v_cluster, u32 *p_cluster,
- 		       u32 *num_clusters, unsigned int *extent_flags);
-+int ocfs2_get_clusters_uncached(struct inode *inode, u32 v_cluster,
-+				u32 *p_cluster, u32 *num_clusters,
-+				unsigned int *extent_flags);
- int ocfs2_extent_map_get_blocks(struct inode *inode, u64 v_blkno, u64 *p_blkno,
- 				u64 *ret_count, unsigned int *extent_flags);
- 
--- 
-2.39.3
+> BPF LSM programs can inspect these arguments and reject requests before
+> file creation or truncation.
 
+You can already do that on the object? security_path_mknod() and
+security_inode_create() run before we create the file and
+security_file_open() runs before we truncate it.
+
+This also puts an LSM call into path_init() which every lookup goes
+through and grows struct nameidata for all of them and calls the hook up
+to 3 times per open: RCU walk, ref-walk, LOOKUP_REVAL. So it also makes
+LOOKUP_RCU and the -ECHILD retry part of an LSM interface. That VFS
+guts, so no.
+
+Tetragon already gets the name from its probes and that's fine for
+observability. I don't want LSM hooks used as a tracing interface for
+names? That seems very misguided.
