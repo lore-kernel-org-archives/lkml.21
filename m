@@ -1,62 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.77.101.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198748;
-	b=LPp+Vhh7qTwRlmv+e1wfInTb0GvxSX4/oeGPpB2ZcVD0Sr2gmCDIywFQYchwIC8CF/Q0
-	 MNI1IwyqvfspDenHym/YIKnR4e4UeJcOHkojU//ZeEv9+qAY8xhi3J0rWuOq+UqLC5+fI
-	 Xc+rR7Y5TuNyc5X01KUQ6ux9SzsQkL3UXR0etDSIAZWV9IssqMIFx5KjkBTf+fMZRq0Xn
-	 L1FY6rnIXBIYjk0U7BOSq0S/PUz/R+tjjMkTKF4xJcUGInqGuH09+cccq+oB7OxDpxcCJ
-	 pVIbRU+YXkplA2LRZHKMyZwx3KsDG7jqQpAvKlvBgGdaYGpZcCZ2H0hCuPdD+jrWkLg==
+	t=1796198779;
+	b=ZfmeMZI/kXLD721A3JY0fL0c6XNN6MxgYCCQl3hnQg6daQdcZGr++HX5JW2/CGNHpt5c
+	 J+MU3Qp+sMLBumz3xKO55t+K4qSusBfJvppk1+buGRw9RVK7BtGyW2RI7ZQ9U0sdkA51D
+	 ZN034bvOe6/y5K/rs3R7hj+ckZGt/NhlAp1mDfR3nOiZG2aqN9QXdjG3iT+utTIXTW0Yc
+	 W4VImVTDgtwIOsOkNt5LhVSa+cY1mKqu0XHAADQivr5yU9qWHY58Y3j9vMrebvnURVP+C
+	 ws8+KWmGOnGDGYkUG+3sLnx4fG0uptZ3mBv8lUNHL7eWIZPxWQxrBk0VQpaSQ7GndYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198748;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-WP-MailID:X-WP-AV:X-WP-SPAM;
-	bh=uTq87lTXvfEV2ekY9lStWb8GOHJRpIuOJ3w3K+rRDfw=;
-	b=mxw6y8qFgdrgPB04RTWDD6G2+xJp0PO7OM7n8kjTrIXiYQ2dvXmUpNdkC90QkMVPfmqz
-	 CzneqR9TORRyldbL0BPQMF0J3//aVHbdnGauzJlhTwSbVwNVMQDcZZVus0sh09S79BY+8
-	 F6uA6F1AUmgsKu09Pr/iDE49jHFD9XUALn/9ub7RTVnaTi9MMPsM9q/A0BHNWV1GCi8bx
-	 GAZfsLPHZciaFL837MA1qBmTAE6JaAu9KjLrvLUJTtRiylMZfyiALn+OV7M5Bg5VB/ZEW
-	 nriM92ep8iZk3l/1G7vjFlTRYEhQoK1IGhDaqMclAXosdnDdDgIYLVmDsyDy17g88EA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198779;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=vdPeOEaewpg2Qop/r4VVl3Kfx2kKUqnhazvPVVCfJ2I=;
+	b=w2+Jfn1gqFAbSxa8nEjoVQbbFUipRyLAvu6wNdd5YsElMRaVh6oFSoljMtD/Hq/4oXbV
+	 9J6pa2FridDJ8p7iDPXA5lXJvByg5B9yhAdFzgUEN2zfY3Htf01Rp7GS6AlAS7enRJJMD
+	 j+Le++K0UjeZtAaTta3dJaGiDLXMiu8+Ez4UANbKOoua+rhveEZ/Sayvx+V9FvuA08oDD
+	 6Qr8O2c9DTKp+icfM/8ygnIDuTvZkOxeg0eBjQxxxovYY1suyaGceUCCpHPSF7aW1758B
+	 tj0ZKJpkny7I99qVwm7NVuDL2XxHV0XrtGLaF5AoOw3IrzIjVEI//92jo+b72Pdeb4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wp.pl;
-	spf=pass smtp.mailfrom=wp.pl;
-	dkim=pass header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=FdyrJP7z;
-	arc=none smtp.remote-ip=212.77.101.11
-Received: from mx4.wp.pl (mx4.wp.pl [212.77.101.11])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RAPDEfXw;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fja2i5VS;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09E41606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:05:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09E41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=wp.pl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wp.pl
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B29606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:06:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B29606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wp.pl header.i=@wp.pl header.a=rsa-sha256 header.s=s20261130 header.b=FdyrJP7z
-Received: (wp-smtpd smtp.wp.pl 29669 invoked from network); 2 Dec 2026 09:05:39 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=wp.pl; s=s20261130;
-          t=1796198740; bh=uTq87lTXvfEV2ekY9lStWb8GOHJRpIuOJ3w3K+rRDfw=;
-          h=From:To:Cc:Subject;
-          b=FdyrJP7z9MEw/M/qxlsmP7ywcKUBtUcJEubkGG1NtRgZg9sUwapmjo/+cZxDzSmNo
-           iK7iJ7cnGWwnZiSDM1QHr8+Kpiru/knfMdefLgN+qdknG+W83oDBW+IlkhUfAHuY0o
-           wENemVhGoLlOYpdTYr9NvRPmiCMfTo6dkSCFCQGqg5F14Go7v64Cz7aiSy+pFCD2J6
-           7SaqhZ1fpO8XF7QJU7pSsfSiEJHFc7uhgV1kmbSJc5Wc0xg/e6qcPVH55iJv6dLuDz
-           retb8XiojbYAIQutbLuIG1zA1sjLXpIKZr29xc2tUHvFwwNiOS+sdY6hzYr4+BVvZ/
-           vN8uIBic2ilcA==
-Received: from localhost (77-236-5-223.static.play.pl [77.236.5.223])
-          (envelope-sender <stf_xl@wp.pl>)
-          by smtp.wp.pl (WP-SMTPD) with TLS_AES_256_GCM_SHA384 encrypted SMTP
-          for <luob87709@gmail.com>; 2 Dec 2026 09:05:39 +0100
-Date: Wed, 2 Dec 2026 09:05:39 +0100
-From: Stanislaw Gruszka <stf_xl@wp.pl>
-To: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
-Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] wifi: rt2x00: prevent txstatus_timer rearm during USB
- uninitialize
-Message-ID: <aw_RU6W4wGaAr7VA@wp.pl>
-References: <20261126065132.971-1-luob87709@gmail.com>
- <20261202060652.976-1-luob87709@gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RAPDEfXw;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=fja2i5VS
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26oua1267563
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 08:06:18 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	vdPeOEaewpg2Qop/r4VVl3Kfx2kKUqnhazvPVVCfJ2I=; b=RAPDEfXw4avDYvaK
+	6b1D2eSoZpSS4VcEXRzWhh43x9lTRAr8qZjVu5+a770h2CimK8N3j448IGcnpyea
+	5D00MllLUOjTokxtXhs9l5X92Pm4zdb4Cetc4mvVihEOugacWP6d2vVUc9hJtCxL
+	Iu4JXiHW7T1GLK04lukq+LccJK8BkWv1LAllRyUhv3OeIpuUIagkGSVaes6RzIGu
+	/cHquCrHoOkyveaLaJj7NYV8sSLC1iSswRPAIC80hvzfTKCLbi+VyHhUbCxCunhX
+	TeqZYrJMLzOmQuV7mu7jLVFhiIht+Y3WSZt4OmnHwIm/BDhoflBKBzCJ4g3NzCmX
+	b9qahw==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja3ax2vk1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:06:18 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8a073778890so9699801b3a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:06:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796198778; x=1796803578; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vdPeOEaewpg2Qop/r4VVl3Kfx2kKUqnhazvPVVCfJ2I=;
+        b=fja2i5VS5UYtb8jkr0A9eNAMVQwcU4IwUECnfqVX8YDVbi/QF65iB6P+kgBGWdrpc2
+         3mYBKIJwpiOPjJJ5vNugUCfq793odaRvoAATEqh46KmuHz5z7vkc79s6da+ALJYoAsGX
+         rU/EschLpAfTQc13taO/Ox0QI2KIvFQ6L69OiZXzlCKwOd4uvEgc/5JMQbqUXBmO46yE
+         0tj4Tc/wJfPU5coBu/hduynOZExas8HreXK+ZolFfjGVF/JeEzSoGpG6rt9PRHVYpWTA
+         XEHzr+OWsdhIQMXgnixL0gweYwdlde4qgSZ2lKlpoUBKa+Dip8lhxheiIXsoXLVv2IK5
+         NmIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796198778; x=1796803578;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vdPeOEaewpg2Qop/r4VVl3Kfx2kKUqnhazvPVVCfJ2I=;
+        b=ZavgSOlqTiqWyWA6D7NKwZaNc99YvAzxePYoOMRX9T26Fwtns8TUWdJtsRfyWzoQVt
+         pHoKVlvID4W/9yidDoj/5Z4mcARBOCKyl04WmEJQj7b9yODD0ofAtO3DiUhEwcyqT/3H
+         I/On7EGz+kadp9McD/YpTKL4s4ukSKAyxsFwHI508ngyzj0Z+TuZv1/gpLdjDGSgZccQ
+         b86QZBNEe68poHazlqYr3dbN5zdVsfKsYMg/tpBilAJPfan6oPgMhX5JFrOi9J1bt4BS
+         fZUebuvQ1hWgoevq7b4KkPJlCU2MOAN1FKUbqTIBzsI1RlLTlkNqpr/2YQfV9NmDBvB6
+         mnAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHQO/f1JlNob9NyNUg/Rpq90Vrfw6udn+FBiX8tTOwxBbKIqlogi0R1LMczlk3WJvTJ7gX0a5RDaBdL5+8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XdtBBilLRfnnluZtImTVePxzL+tXcWykX4cDtZQTuhuXtAAge
+	XXVwZ4+cEAfzFAMYZvKUF+JwyQJxyk2S7Rm5fzGp0PfLYzCvD1BlqMJM/rotr9IDNCXPkyxPdWa
+	NBNw11x34ypk7aLHoPequ54PgJeF8D7k9iKqknnJH4SISRVsV/dXedA0qAkZddRWCSA8=
+X-Gm-Gg: AZFdTZdlGZaz8CmhreQHNrlTNwZde9WgHBrlkJe84Wyu17+9tttKzbDWSpbOQESIjvY
+	UJ+1p7nCB+UmF8CbIAKJ4jglYMaofnDSZMjOTYXkshl/XxUaIFYm5zBQX0M9d2ovGi+ltxlgQhk
+	ySSl39r1gFVd56RnrB36S5OzuRCYKU22b2mFLlyMJ0b1KnIcWjbS2U4JDlHW+XFVK3oD6l9hnpU
+	VPhesvbK40fTk4iSH9cgUiRTmSmniXXel5D9eaWcsx360512eVvI2StL0hw9b8nn1SsO2M4kizy
+	/+Xh0rpfbAjjLYsibbSINSAPrleBQ2zbChbypL4XFOFLBkeXlmNf5xer6r6yQGR5bOcWr3o1BnT
+	0WbgeOUiTT5Eoh1dlEP10o7Q0Kh8imV3ZnUSe3d+RKc+DWPhri0yRADha9EI2PMP0Oft2XyX5iT
+	KOns478hX9HehrAE5mcHH/Afmpq/I3xITDPZKf9w==
+X-Received: by 2002:a05:6a00:a117:b0:8bf:cc92:55c0 with SMTP id d2e1a72fcca58-8c87ca5202dmr35049620b3a.37.1796198777738;
+        Wed, 02 Dec 2026 00:06:17 -0800 (PST)
+X-Received: by 2002:a05:6a00:a117:b0:8bf:cc92:55c0 with SMTP id d2e1a72fcca58-8c87ca5202dmr35049575b3a.37.1796198777227;
+        Wed, 02 Dec 2026 00:06:17 -0800 (PST)
+Received: from [10.133.33.228] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8d329855224sm9544036b3a.38.2026.12.02.00.06.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 00:06:16 -0800 (PST)
+Message-ID: <3d91105a-2643-46b3-9448-ad92690ee03c@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 16:06:10 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,96 +116,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202060652.976-1-luob87709@gmail.com>
-X-WP-MailID: aa2dba5c6740315581614bc0af791f45
-X-WP-AV: skaner antywirusowy Poczty Wirtualnej Polski
-X-WP-SPAM: NO 0000000 [MaP0]                               
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/4] clk: qcom: Add NSS clock controller support for
+ IPQ5210 SoC
+To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, Georgi Djakov <djakov@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        Richard Cochran <richardcochran@gmail.com>,
+        Konrad Dybcio <konradybcio@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        linux-pm@vger.kernel.org, netdev@vger.kernel.org,
+        quic_kkumarcs@quicinc.com, quic_linchen@quicinc.com,
+        quic_leiwei@quicinc.com,
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+        Abel Vesa <abel.vesa@oss.qualcomm.com>
+References: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
+Content-Language: en-US
+From: Jie Luo <jie.luo@oss.qualcomm.com>
+In-Reply-To: <20261116-qcom_ipq5210_nsscc-v3-0-1eaf92698379@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX3IAU3ylOCMSQ
+ EuLNqA1tUXCJ/l+2sjUUgwZWDRjU7lWoFtJGmGW2SzPCkKcHNNw6hTVtYn6DO9SGXDrGE0hH4m8
+ 8cIQhwHZ1CmKNo349UT9bPTMyr7kw6A=
+X-Authority-Analysis: v=2.4 cv=J5s/fwnS c=1 sm=1 tr=0 ts=6b0fd17a cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=wCSeJuCzoy4qADlHsm0A:9 a=QEXdDO2ut3YA:10
+ a=zc0IvFSfCIW2DFIPzwfm:22 a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-GUID: HuN4Crf2TM1tvqIKiJDqmXjY9BPnHiRo
+X-Proofpoint-ORIG-GUID: HuN4Crf2TM1tvqIKiJDqmXjY9BPnHiRo
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX3CZoPwCQl5OX
+ eIXEMdl8/WOWG66wGH+qES3z+kcY6XyTer6n6Lx717cVQ1bY/kpB6ifs04NBre4a6zTZWMt7ugh
+ v6t3juAYTCo9da3xJlmq9Nc9uqWanHRgTnsOq1C/kkNSPzgwglsKyNNYkjOtKSKX+rOyCwQwk3P
+ fYQlAsg9PRCdNqQHCLkNEeNS1AoutY1W2/T/kzT2VTksluLSYO9huwObc92XU94lDX9AVr8ywfs
+ BxPIVeviubja71tPAs3sMPyLHlt7yBYLuGRftQdWBNd4AcOwtUgE5kpHlzdBwsukDrgbfFnTbHf
+ GU9tuxIRTuAOUXI9GBeQPxijSnZtzLynkqjn11XQn0BLHLIi4I9xf0kBqb/TvJYKjd87XNfMbF6
+ M/U/6d/ePWUFfxf9fd4uJS5iPFQ+DqMZ6iijrdmoWr4Toki1630d6uK6g3pPjfFSviXB2ivwfpD
+ vDIsfRMvYYH1CogW0rg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 phishscore=0 spamscore=0 clxscore=1015 bulkscore=0
+ malwarescore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020032
 
-On Wed, Dec 02, 2026 at 02:06:52PM +0800, Bin Luo (University of Electronic Science and Technology of China) wrote:
-> (Resending in plain text so it reaches the mailing lists.)
-> 
-> Hi Stanislaw,
-> 
-> On Wed, Dec 2, 2026 at 12:39 AM, Stanislaw Gruszka wrote:
-> > On Thu, Nov 26, 2026 at 02:51:32PM +0800, Bin Luo (University of Electronic Science and Technology of China) wrote:
-> > > rt2x00usb_uninitialize() cancels rt2x00dev->txstatus_timer before
-> > > calling cancel_work_sync(&rt2x00dev->txdone_work). Because
-> > > rt2800usb_work_txdone() calls rt2800usb_async_read_tx_status() and
-> >
-> > This is under condition:
-> >
-> >   if (rt2800_txstatus_pending(rt2x00dev))
-> >
-> > which should be false at this point, or I missed something?
-> 
-> Thanks for the review!
-> 
-> I tested this on an unmodified v7.4-rc4 kernel in QEMU using dummy_hcd +
-> raw_gadget emulating an RT2872 USB device (with kprobe tracing), and
 
-Could you provide link to the qemu driver and tests ?
 
-> rt2800_txstatus_pending(rt2x00dev) does indeed remain true when
-> rt2x00usb_uninitialize() runs.
+On 11/16/2026 6:19 PM, Luo Jie wrote:
+> The NSS (Network Subsystem) clock controller on the IPQ5210 SoC provides
+> clocks and resets to the networking related hardware blocks such as the
+> Packet Process Engine (PPE), the six ports, XGMAC PTP reference clocks,
+> PON, EIP crypto engine, and the SoC-integrated EPHY (2.5G Ethernet PHY).
+> Its parent clocks are sourced from the GCC and CMN PLL blocks.
 > 
-> Here is why it stays true on both sysfs unbind and physical USB disconnect:
+> The NSS NoC clocks are also enabled to use the icc-clk framework, enabling
+> the creation of interconnect paths for the network subsystem's connections
+> with these NoCs.
 > 
-> 1. rt2x00lib_remove_dev() clears DEVICE_STATE_PRESENT and calls
->    rt2x00lib_disable_radio() -> rt2x00queue_flush_queues(rt2x00dev, true) ->
->    rt2x00usb_flush_queue(queue, true).
-> 2. Unlike rt2x00mac_flush(), rt2x00lib_disable_radio() does not set
->    DEVICE_STATE_FLUSHING (and rt2x00mac_flush() returns early once
->    DEVICE_STATE_PRESENT is cleared).
-> 3. Without DEVICE_STATE_FLUSHING, rt2800_entry_txstatus_timeout() uses the
->    2000 ms timeout, whereas rt2x00usb_flush_queue() only loops
->    10 * msleep(50) = 500 ms before returning with "Queue 0 failed to flush".
-> 4. Any TX entry whose bulk-OUT URB already completed within ~1.5 s without
->    a TX_STA_FIFO report (or even a bulk-OUT URB cancelled by
->    rt2x00usb_flush_entry() with ENTRY_DATA_IO_FAILED set, since
->    rt2800_txstatus_timeout() does not check ENTRY_DATA_IO_FAILED) is not
->    drained during the 500 ms flush, leaving Q_INDEX_DMA_DONE != Q_INDEX_DONE
->    (rt2800_txstatus_pending() == true) when rt2x00usb_uninitialize() runs.
+> The patch series is organised as follows:
 > 
-> Here is the observed trace on unmodified v7.4-rc4 during sysfs unbind right
-> after a TX bulk-OUT URB completes without a TX_STA_FIFO entry:
+> 1/4  DTS: fix xo_board parent clock to ref_48mhz_clk
+> 2/4  dt-bindings + clock/reset/interconnect ID headers for IPQ5210 NSSCC
+> 3/4  NSS clock controller driver for IPQ5210
+> 4/4  DTS: add NSS clock controller node in ipq5210.dtsi
 > 
->   [   31.778597] ieee80211 phy0: rt2x00queue_flush_queue: Warning - Queue 0 failed to flush
->   [   31.780458] ieee80211 phy0: rt2800usb_tx_sta_fifo_read_completed: Warning - TX status read failed -2
+> Changes in v3:
+> - Add patch 1 to parent xo_board to ref_48mhz_clk instead of xo_clk.
+> - dt-bindings: Move minItems before items for clocks and clock-names.
+> - Drop CLK_SET_RATE_PARENT from the XGMAC PTP reference dividers, so
+>   setting the PTP reference rate cannot reparent the shared PPE clock.
+> - Collect the Reviewed-by tags.
+> - Link to v2: https://patch.msgid.link/20261111-qcom_ipq5210_nsscc-v2-0-7e2c1dda3ed2@oss.qualcomm.com
 > 
->   rt2800usb_repro-84 [003] ... 31.778300: rt_flush_out:     (rt2x00queue_flush_queue <- rt2x00usb_flush_queue)
->          pr/ttyS0-42 [000] ... 31.779332: rt_timer_cb:      (rt2800usb_tx_sta_fifo_timeout)
->          pr/ttyS0-42 [000] ... 31.779341: rt_read_async:    (rt2x00usb_register_read_async)
->   rt2800usb_repro-84 [003] ... 31.779845: rt_uninit_in:     (rt2x00usb_uninitialize)
->   rt2800usb_repro-84 [003] ... 31.779913: rt_kill_urbs:     (usb_kill_anchored_urbs)
->   rt2800usb_repro-85 [000] ... 31.780198: rt_fifo_cb_in:    (rt2800usb_tx_sta_fifo_read_completed) urb_status=-2
->   rt2800usb_repro-85 [000] ... 31.780531: rt_pending_ret:   (rt2800usb_tx_sta_fifo_read_completed+0x171 <- rt2800_txstatus_pending) ret=0x1
->   rt2800usb_repro-85 [000] ... 31.780567: rt_fifo_cb_out:   (rt2x00usb_register_read_async_cb <- rt2800usb_tx_sta_fifo_read_completed) ret=0x1
->   rt2800usb_repro-84 [003] ... 31.781440: rt_kill_urbs_out: (rt2x00usb_uninitialize <- usb_kill_anchored_urbs)
+> Changes in v2:
+> - Use RUNTIME_PM_OPS() and pm_ptr() for dev_pm_ops.
+> - Rebase on next-20261110; drop the CMN PLL DTS patches, which are now
+>   merged.
+> - Link to v1: https://patch.msgid.link/20261105-qcom_ipq5210_nsscc-v1-0-d4fcb5c32b51@oss.qualcomm.com
 > 
-> Runtime testing also highlighted two additional details worth addressing in v2:
-> - At stop_reading: in rt2800usb_tx_sta_fifo_read_completed(), when
->   usb_kill_anchored_urbs() cancels the URB with -ENOENT, stop_reading: sees
->   rt2800_txstatus_pending() == true, re-sets TX_STATUS_READING, and returns
->   true to resubmit the killed URB (which fails with -EPERM and leaves
->   TX_STATUS_READING stuck set, e.g. across suspend/resume).
-> - In rt2x00usb_uninitialize(), usb_kill_anchored_urbs() runs before
->   hrtimer_cancel(&rt2x00dev->txstatus_timer), so a timer firing in between
->   can submit a fresh async TX_STA_FIFO URB after usb_kill_anchored_urbs()
->   has returned.
+> ---
+> Luo Jie (4):
+>       arm64: dts: qcom: ipq5210: Fix xo_board parent clock
+>       dt-bindings: clock: qcom: Add NSS clock controller for IPQ5210 SoC
+>       clk: qcom: Add NSS clock controller driver for IPQ5210 SoC
+>       arm64: dts: qcom: ipq5210: Add NSS clock controller node
 > 
-> Would you prefer that I send a v2 that also guards stop_reading: with
-> DEVICE_STATE_INITIALIZED and kills anchored URBs after stopping
+>  .../bindings/clock/qcom,ipq9574-nsscc.yaml         |   47 +-
+>  arch/arm64/boot/dts/qcom/ipq5210.dtsi              |   42 +-
+>  drivers/clk/qcom/Kconfig                           |   12 +
+>  drivers/clk/qcom/Makefile                          |    1 +
+>  drivers/clk/qcom/nsscc-ipq5210.c                   | 2201 ++++++++++++++++++++
+>  include/dt-bindings/clock/qcom,ipq5210-nsscc.h     |  106 +
+>  include/dt-bindings/interconnect/qcom,ipq5210.h    |   18 +
+>  include/dt-bindings/reset/qcom,ipq5210-nsscc.h     |   60 +
+>  8 files changed, 2483 insertions(+), 4 deletions(-)
+> ---
+> base-commit: 84abb955b1015477aa11a96e2f3ac1b938b77f48
+> change-id: 20261104-qcom_ipq5210_nsscc-fe4b2c8d4d18
+> 
+> Best regards,
+> --  
+> Luo Jie <jie.luo@oss.qualcomm.com>
+> 
 
-No, while related, this looks like different issue, I would prefer 
-a separate patch with own description for it.
+Hi Bjorn,
 
-> txdone_work/txstatus_timer, or would you also like rt2x00lib_disable_radio() /
->rt2800_txstatus_timeout() adjusted to flush pending TX entries faster?
+Gentle ping on this series. All patches now carry review tags.
+Could you please consider picking it up?
 
-I think assuring that tx queues are drained at the point we are canceling
-work would be better fix for original problem presented.
-
-Regards
-Stanislaw
+Thanks,
+Jie
