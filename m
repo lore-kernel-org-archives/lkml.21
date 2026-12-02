@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255356;
-	b=0NfV31NhapACa5O69WMSXrKQ6AlDK22cyicrwPmH/hkFxPBo+R5MWV+2ClXkKYEBuwv+
-	 tIfM4T6kLR+0NGPdAUZB6FljGAFcL9c8osFowROQDRzW9DEA2fpKXY0ArsANEfA7Kzzvm
-	 kpLkEHHOqKNcGRMF+fozTB/++aohwGlCiEyevmMJXEGoMgMSMOmafLei5c8mWO5CnUxMN
-	 TgkycqzLY0/QD+Dt/P6jXdnylD1qQT80DzmlExJ80Lhc6I1jHyEoCIe9V4dPWi4UySZm5
-	 Zphzg1j55hznVuve9zaIymXsD0VuxWgHdsyI1xseZQZqalM9MOTkdZdQwzID1h6IX2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255356;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=5kT3bYEr7Z7X9riKet/y0D33QtxKDvIOk9Jukn+xOj4=;
-	b=rfL65udd1Pw+LnlLVJataLkcZ5L+pwRK813p3bGdp+Ljvl1KzJM7bL/lVHbxkWs68/oG
-	 pU4Ge4vG3Qvb0lmNaiyE0VgjY79EkOTttkTqyXDvRSYMLJg/Lp+QiLntEpJ4lifLqe2LG
-	 RrfleIGzNmS0E8j/gkRhKlJrMKdkW/ZYflJGk7ufCk187NpAcRvEFouGXklkJdlxKiz6H
-	 6kVr89NQYmiLPRPipb3mHxKvZTe6zmyOtp1v3AIQqFx8DpZ3PKG5MzLwNUoc583/WiGGZ
-	 HR/ph7v2wP5as7T5+qG7gX93Rnl8uAndXZYHdDCPnVp/qKZYZsBwF1VNsbaHyUR4GfQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeIvzdqL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796255596;
+	b=UChFTOVPoSxz31TvMS9F6N2CN+JgQygBWCDb675jNF1zQnD8TCxgZl1VsEzPBb9oIEsV
+	 aLGQ8eeoEMW/T5FbvfsTYZWNQpx3nPJeIwIfU7lb82k0rIovuNeEbPRiNlVOsBK2yI26W
+	 k/+wz9sGaXiywAqPeGUgXEP8Wsv/dqMo3PhtNWnAKx89RUQjCIMazeG79hs4xcZ27+7qJ
+	 fTEDG3EbXSUFXXSCFtLBXeoi/amtwjR2X9seq7G+wd8Y5M+CiLHNcnWach50SSDSBuIrb
+	 lDX5WhGHACscojT7w9zyVfAhXyWYJUw+JQywmqqW2xKT2NQKeljgdyNA55jEwU7GrdQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255596;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
+	b=bOxXeKuyYaI5re8aSrDeZgul8ETkF9KP+MKxqtvI+enpr3IUFbINf98OSM9acGxL4oAZ
+	 yJltQBgBJN86a8W+SVQJaG+yHz00+D4hrdVZaeMFHY1kg41MuMeuBUg5I9Q4qN+uViNBN
+	 6UWqloA+9EjgGagnE9Ca0QKjagGN8xhCaa+m/h25qYJkINLSnTCvq0gbbzn5RYvVZCeSY
+	 E96uVUT1+2vCC9nE3a/ZVReZsphCCiCa2ZV+1j464dMGuRfRNJ9yMWfwgRsi1g/vnvwQm
+	 j/674sKfAyncd2tGF8pjj/gYq591DDMmj3RCNZ5f3/2+h2kg3kEFuVIOedAhpSMesIg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODOuVryu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E1EF606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:49:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D36606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92D36606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LeIvzdqL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A341F008A0
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:49:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796255355;
-	bh=5kT3bYEr7Z7X9riKet/y0D33QtxKDvIOk9Jukn+xOj4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LeIvzdqLTdpuZQBGR1Vw62+k1bdM/FpDIroioYb5GbvBQjat0JVoGtugErUvQOgGS
-	 2DNTeB2y+8XqwzjGwdDUSGf0MeGi+rqV0hJw11L3v9naognfNJBAMHr1qALDf9CAZL
-	 evXs838/q3qsWfUj5g6d0joWmuNXRMrPDDXPHHUpIePk2MWGxXgKUQYBUyuSiW0k+v
-	 SqvXUP4xx7BwWQMfS778eH2aaCrQqmxI6kSrjT+W4nXMAcofinwO9jPa/nNXeyoE86
-	 O+jnSp3CP2ykn2g/Y7GO102T/BIt4JtJ8wq9Q2Y97HEq8NUw7if7yHQenenl2EQu1H
-	 TtfAHCYSd3yAw==
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-170135e43c7so8000159c88.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:49:15 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGuLfP48QbL9sQoD8qyclEzFpZS2aBjxJbtGk1mKjpSFs7HD+M9EhHwyaqWJV4x1Fvm0mdPb8tfbvxJOvU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+QlzJ/stsvK7ezKM3iuRoRU4HAXpvcF45zLPkF1AoGC2IMjKEg
-	InZwms5AGgz8eZz5TtJ4dvXfONrn0OZHBcW18Xv5z1c6rpk+rChE24MIh5p0wKBTdRZDrb+HiVM
-	VaX3FbrthQ2otbKgb5/tTiUjMBXe06w==
-X-Received: by 2002:a05:701b:4513:10b0:1b5:56d8:d596 with SMTP id
- a92af1059eb24-1b556d8d6fdmr40741185c88.12.1796255355071; Wed, 02 Dec 2026
- 15:49:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODOuVryu
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso98520455e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:53:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796255594; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HxtMHbGID05mE5+gJvpo9nQw9vKk+jIldjQNavS2T2SQS45MgGMvg1g6O+7zTJN3BI
+         Zl/V2UlTE4bpeqQVj5ysPfl+byF+lIJoqKQZAvQIQXT2mv/xrvSbHP1kQeHnQJeJMQmO
+         5LbmKX9ispgL1dnSkHMzCcdwsQuPwXt6qyBJQUg6gaHnjIND+9Rutmp40pbmUgDHX9HB
+         nuOoDYXdiLwxEc/0kjPS8Zw52fsIMjLh0SxwGd2oyMLRZiSpuT9J8qmWwW1WQLufaTOF
+         jKc+dz5NiyNKJ+Ez5cumLgjqKufqJXff7mSwg0PhUEDn5jBZptUbsp4KynRyhPIs5qrG
+         FxeQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
+        fh=1c8ZVHmx6tfTpFWyLgOpY/Znb3rr4fsnJH3/bujseLA=;
+        b=kxQnhf2rpBylUMiCABAjV6KIaIc0Yz8RPalDWTTzeDvA6clg2BYx12Idr8lSrxzfrL
+         WsXYf22bz0NNtyuy3WN+1K9sS6Bf74BODXHDr25LjDUxTWXlAPILjnXEY+2ei6s6xoVC
+         vN5YygpY0vq4PZy3Sqx/eWy4FQMfvG5kgUkgFUxgKpTiwwaHxY5mcX/zQ7DsWw2t3QW0
+         Ymiva6azPcEGDtefMDbqfIxX0vjAiuzWbmvH0QOEQmwTeRa57hwAQt4MZajMj2ApRAjB
+         82WhcvoOaZEamrKkVQePwASJvgfmMhP4Pk9kFbWXRJ/z1/Yy6ST3oNpLbw+IfcVap42G
+         veuA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796255594; x=1796860394; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
+        b=ODOuVryu64EzzZAWcB4u63scnhXbhNL3FVBJiBi16JQOIOL2RhrgxQf1z879SgvjUE
+         CtCodw2/0kJfJA5R3r5IjFMofwdQAS+b2HsAONrol/s28nLZZWQNssiH7NXuHlvyN242
+         hsh/mS56mewrWzkuoF7Qkk0gSjEhlDq5vF5ZNBuMuiquOUfPfPBlzZJe3oRz16mlIyLy
+         wWYQIpDdu8fupNbIC5W62M3qfDkFLlJaf0nm20CDKqydvxt+LbRkO/DZCdu7Ok7Bznu7
+         M0TgQ+pzOydeqM+ldm9FVOsf8rVQ0dXu7cSpvhjNZjYhftbxqKGOilY0mciPt0VvN2um
+         q73Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796255594; x=1796860394;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
+        b=ym1BYhjF4amjZmiR+drXU1wkBPdGrRc9OtoKkV1Lk4fpOEi7OGX9AeVXuFX02ONgYm
+         bQRxMGfa6cFeTpCyx7gO0Af+ykulwClV6aeKZ0fuaUW8O7lmYKArE3Jm4BsqnhZf9HXw
+         Hc45q+0hrjwY59dz18SSVGL15JryallCjRwyk3FfCZ9rCZKOSoE7eMXiacR0IDPmTx4e
+         gmDyn5L1wUpkHI2rfjGOsUpY1zA5zksaPVR+z1ROZnSTbSoVVXJHpXs1DAo+jT4uVDAY
+         l91ECc9hBztrwJ4fUu0uvkFPB6zQmhH75I6IJG13hyfGyoeBJkQHb4bJN0vPeABzewxJ
+         tRTQ==
+X-Forwarded-Encrypted: i=1; AL+hErGQuEdXFTpxKycQ0xHHy8t9yI0Cx95Dsf/CCh7q+PNp0nXCaWUITywWrOvmEfVpn679bCwHCyLp/q4EgBk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BDRI0ocu8RztJfPLT2gvz02yjBTzgHb+NgfEeTi6uFLRiyV5o
+	VcMs+oWLfBfS8hyNfrq56l9qVqutPT9XJ14yR6xkvSe/6dACu5C5dVwjh2p2D1oXQp79yM48llJ
+	S4Fku+x0TRb/6C6tFgLcIR8RKh7dljnQ=
+X-Gm-Gg: AZFdTZeoCiUW4xirQf+CAHrK3Z8gjgzBd32FpsT8Tvf9HFf2Gz4sJrCy6TjeHTFAhHZ
+	VZJNXo9dbeW+UMP+SeWYgfB5dCHgunstKyo8on9Xp9VNSX9OxVxDaleD4LR+KbFBkJj48JfzLke
+	p/cnln67usSgRSrxMPxrPOgyLu8ziZsYjgBTHFsd9woaUDeOZ/F34LOgbAtu8L0r0w272Ox06yA
+	Vb0nMcpBoir8SUreIeYiUUS9ARquybzEEVnLMNVi1KYaCjk99GN/b0f5Fy+VV26+Bwp2ApvJllG
+	NQw0rAaNCreUkB1Ro5Kc3sF3iuNSr+vV/fQXfuGXCDp0VPfg7Ot5EEU/aJxAvZDddUguzEO1EIS
+	TpPFEvsH8/3H+VA+UgQXJrzWZ0dfgvFkLsV+PeEefQBurygoTZ5HRsvojRDieqcFtDQzv/RQ=
+X-Received: by 2002:a05:600c:a0d:b0:4a1:825a:56fd with SMTP id
+ 5b1f17b1804b1-4bb88826c1fmr804706945e9.32.1796255593900; Wed, 02 Dec 2026
+ 15:53:13 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,47 +104,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261119031734.2797802-1-haoxiang_li2024@163.com>
-In-Reply-To: <20261119031734.2797802-1-haoxiang_li2024@163.com>
-From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
-Date: Wed, 2 Dec 2026 23:49:02 +0000
-X-Gmail-Original-Message-ID: <CAAOTY_9L_+AObLcx6R6ALzoTVdY7WjpdiS2RD_RBt1wV62nFjg@mail.gmail.com>
-X-Gm-Features: Aa3M54qxjp9a_dOmSuksdL0LCW0FJSz3uloNqX-0_Kj41ZQ-KgKn7dYw2_kixLA
-Message-ID: <CAAOTY_9L_+AObLcx6R6ALzoTVdY7WjpdiS2RD_RBt1wV62nFjg@mail.gmail.com>
-Subject: Re: [PATCH] drm/mediatek: mtk_hdmi_common: Fix clock reference leaks
-To: Haoxiang Li <haoxiang_li2024@163.com>
-Cc: chunkuang.hu@kernel.org, p.zabel@pengutronix.de, airlied@gmail.com, 
-	simona@ffwll.ch, matthias.bgg@gmail.com, 
-	angelogioacchino.delregno@collabora.com, junzhi.zhao@mediatek.com, 
-	jie.qiu@mediatek.com, dri-devel@lists.freedesktop.org, 
-	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org
+References: <20261014005553.71803-1-nikitash.mariiaw@gmail.com> <20261117133150.817227-1-arend.vanspriel@broadcom.com>
+In-Reply-To: <20261117133150.817227-1-arend.vanspriel@broadcom.com>
+From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
+Date: Wed, 2 Dec 2026 15:53:02 -0800
+X-Gm-Features: Aa3M54qU-kSut8QIKHqmiKqzO6LooqyVmecYG3WG_F2vrkmqmzu7G_PDT71MWww
+Message-ID: <CAPDEY+XFAJMNRp6fK-ED1w8E826QyhWBrscbG95xbikiPU20oQ@mail.gmail.com>
+Subject: Re: [PATCH] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
+To: Arend van Spriel <arend.vanspriel@broadcom.com>
+Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
+	brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org, 
+	morbo@google.com, kees@kernel.org, justinstitt@google.com, 
+	codemender-patching+linux@google.com
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Haoxiang Li <haoxiang_li2024@163.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=8819=
-=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8A=E5=8D=883:17=E5=AF=AB=E9=81=93=EF=BC=
-=9A
+Hi Arend,
+
+Thanks for the feedback!
+
+On Tue, Nov 17, 2026 at 5:31=E2=80=AFAM Arend van Spriel
+<arend.vanspriel@broadcom.com> wrote:
 >
-> mtk_hdmi_get_all_clk() acquires clock references using
-> of_clk_get_by_name(), but these references are never released.
-> They leak when a later clock lookup or subsequent probe step
-> fails, as well as on driver unbind.
+> On Tue, 13 Oct 2026 17:55:52 -0700, Mariia Nikitash <nikitash.mariiaw@gma=
+il.com> wrote:
+> > From: Bill Wendling <morbo@google.com>
+> >
+> > brcmf_fw_alloc_request() constructs firmware file paths by chaining
+> > strscpy() and multiple strlcat() calls for the module parameter path,
+> > separator, base name, and extension.
+> >
+> > In preparation for removing the deprecated strlcat() API[1], format the
+> > complete firmware path in a single snprintf() call.
+> >
+> > Link: https://github.com/KSPP/linux/issues/370 [1]
+> > Cc: codemender-patching+linux@google.com
+> > Assisted-by: LLM
 >
-> Use devm_clk_get() to automatically release each successfully acquired
-> clock reference on probe failure or driver unbind. Remove the now
-> unused device-node parameter from mtk_hdmi_get_all_clk() and update
-> its caller.
+> Is this Cc: line necessary? Can you clarify its purpose? No need to clari=
+fy
+> in the commit message. Just an email response will do.
 
-Applied to mediatek-drm-fixes [1], thanks.
-
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
-log/?h=3Dmediatek-drm-fixes
-
-Regards,
-Chun-Kuang.
+I'm shepherding this patch from Bill's larger strlcat() removal series
+[1], and the Cc tag was inherited from his original submission. I'll
+drop it in v2.
 
 >
-> Fixes: 8f83f26891e1 ("drm/mediatek: Add HDMI support")
-> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
-> ---
+> The Assisted-by: tag shows this change was produced with an LLM. Please
+> follow the guidelines in Documentation/process/generated-content.rst so
+> it is clear what was tool generated and what tool and/or LLM was used.
+
+The initial implementation was developed with the assistance of
+Google's CodeMender agent. I added Assisted-by tag in accordance with
+the guidelines at the time of submission. I'll drop the obsolete tag
+and clarify the tooling assistance in the v2 changelog.
+
+>
+> [...]
+>
+> >       for (j =3D 0; j < n_fwnames; j++) {
+> > -             fwreq->items[j].path =3D fwnames[j].path;
+> > -             fwnames[j].path[0] =3D '\0';
+> >               /* check if firmware path is provided by module parameter=
+ */
+> >               if (brcmf_mp_global.firmware_path[0] !=3D '\0') {
+> > -                     strscpy(fwnames[j].path, mp_path,
+> > -                             BRCMF_FW_NAME_LEN);
+> > -
+> > -                     if (end !=3D '/') {
+> > -                             strlcat(fwnames[j].path, "/",
+> > -                                     BRCMF_FW_NAME_LEN);
+> > -                     }
+> > +                     snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%=
+s%s%s",
+> > +                              mp_path, (end =3D=3D '/') ? "" : "/",
+> > +                              mapping_table[i].fw_base,
+> > +                              fwnames[j].extension);
+> > +             } else {
+> > +                     snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%=
+s",
+> > +                              mapping_table[i].fw_base,
+> > +                              fwnames[j].extension);
+> >               }
+> > -             strlcat(fwnames[j].path, mapping_table[i].fw_base,
+> > -                     BRCMF_FW_NAME_LEN);
+> > -             strlcat(fwnames[j].path, fwnames[j].extension,
+> > -                     BRCMF_FW_NAME_LEN);
+> >               fwreq->items[j].path =3D fwnames[j].path;
+> >       }
+>
+> Please address Kees' comment and collapse this into a single snprintf().
+> Note mp_path points to the firmware_path array so it can never be NULL; a=
+n
+> empty mp_path simply prints nothing, so something like the following woul=
+d do:
+>
+>         snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
+>                  (mp_path_len && end !=3D '/') ? "/" : "",
+>                  mapping_table[i].fw_base, fwnames[j].extension);
+
+
+Thanks, Kees and Arend! I'll consolidate the two snprintf() as
+suggested while preserving the empty firmware path behavior.
+
+
+>
+> Regards,
+> Arend
+
+
+Best,
+Mariia
+[1] https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
