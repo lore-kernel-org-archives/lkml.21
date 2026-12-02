@@ -1,100 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796255596;
-	b=UChFTOVPoSxz31TvMS9F6N2CN+JgQygBWCDb675jNF1zQnD8TCxgZl1VsEzPBb9oIEsV
-	 aLGQ8eeoEMW/T5FbvfsTYZWNQpx3nPJeIwIfU7lb82k0rIovuNeEbPRiNlVOsBK2yI26W
-	 k/+wz9sGaXiywAqPeGUgXEP8Wsv/dqMo3PhtNWnAKx89RUQjCIMazeG79hs4xcZ27+7qJ
-	 fTEDG3EbXSUFXXSCFtLBXeoi/amtwjR2X9seq7G+wd8Y5M+CiLHNcnWach50SSDSBuIrb
-	 lDX5WhGHACscojT7w9zyVfAhXyWYJUw+JQywmqqW2xKT2NQKeljgdyNA55jEwU7GrdQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255596;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796255723;
+	b=4YMxR9wKjkMgDw10KsGGPd7Era8+9Wms0Ttv9NeecNsK8edUuLZcxukkX+uWMlA99Ezy
+	 Cc3albpWtoYdIbtMkU0a18vuYnMdcNFjRrSIxJUvuCpN/kAXmFHA8YMaiNyCqIxPLK7SN
+	 WCh1y85hw3+JV+eA90lT/o4vG6+gTVcFEge6Um31wIfFKTnsJZ8RyrWqUa9QVjEmKjhuV
+	 rETfSFhpaTa38ER2FK/3Wg4kSNIqeMlrTADyQz3/mTaKYGNaHviUJQWJLPkftrEbnfQ04
+	 bKhFobtUK1Z+qKUJfK6l5hvsFTphFOfbU5GsRQc/T2LEp7jgndpd/fFRf27DGe+eEtQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255723;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
-	b=bOxXeKuyYaI5re8aSrDeZgul8ETkF9KP+MKxqtvI+enpr3IUFbINf98OSM9acGxL4oAZ
-	 yJltQBgBJN86a8W+SVQJaG+yHz00+D4hrdVZaeMFHY1kg41MuMeuBUg5I9Q4qN+uViNBN
-	 6UWqloA+9EjgGagnE9Ca0QKjagGN8xhCaa+m/h25qYJkINLSnTCvq0gbbzn5RYvVZCeSY
-	 E96uVUT1+2vCC9nE3a/ZVReZsphCCiCa2ZV+1j464dMGuRfRNJ9yMWfwgRsi1g/vnvwQm
-	 j/674sKfAyncd2tGF8pjj/gYq591DDMmj3RCNZ5f3/2+h2kg3kEFuVIOedAhpSMesIg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1Ew29+h1nCKlFk75SJso3OuVnks/bjbJxvQlZcKvt9E=;
+	b=UEX6AGprhrBzRYfBLDCRLrOqQf2oPiIA4MS9SaNIFwsktqq8DXmKs2E457Axm5IeHH4J
+	 nw++j7wfxM6NZ1sQMen6e5qtbLqBFs7ev6OdG2LkVGGbyP04w9YZskA4Ew9WHcJ7pMHHZ
+	 Ry8svjxbKXOoTV6nS5t8PPEG54+seNO3BX/AIE7Jvup+VlWdzX3Xaz/kGHtCsSuQsk5UU
+	 xv7CANUGvlWX7vlIDiEGdb8xhXQwx8jWhZZN9qzUQpuILmv5EilDjVG9VUw7nkwWMr0Or
+	 zD4fILSwmbouOkcN8QLuYmvTLUNrcVdIjmUcS3S1r6+L8TtQPtfuPww58i3NJ3zT+rA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODOuVryu;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cl1tAK8E;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92D36606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92D36606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D73606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D73606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ODOuVryu
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso98520455e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:53:15 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796255594; cv=none;
-        d=google.com; s=arc-20260327;
-        b=HxtMHbGID05mE5+gJvpo9nQw9vKk+jIldjQNavS2T2SQS45MgGMvg1g6O+7zTJN3BI
-         Zl/V2UlTE4bpeqQVj5ysPfl+byF+lIJoqKQZAvQIQXT2mv/xrvSbHP1kQeHnQJeJMQmO
-         5LbmKX9ispgL1dnSkHMzCcdwsQuPwXt6qyBJQUg6gaHnjIND+9Rutmp40pbmUgDHX9HB
-         nuOoDYXdiLwxEc/0kjPS8Zw52fsIMjLh0SxwGd2oyMLRZiSpuT9J8qmWwW1WQLufaTOF
-         jKc+dz5NiyNKJ+Ez5cumLgjqKufqJXff7mSwg0PhUEDn5jBZptUbsp4KynRyhPIs5qrG
-         FxeQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
-        fh=1c8ZVHmx6tfTpFWyLgOpY/Znb3rr4fsnJH3/bujseLA=;
-        b=kxQnhf2rpBylUMiCABAjV6KIaIc0Yz8RPalDWTTzeDvA6clg2BYx12Idr8lSrxzfrL
-         WsXYf22bz0NNtyuy3WN+1K9sS6Bf74BODXHDr25LjDUxTWXlAPILjnXEY+2ei6s6xoVC
-         vN5YygpY0vq4PZy3Sqx/eWy4FQMfvG5kgUkgFUxgKpTiwwaHxY5mcX/zQ7DsWw2t3QW0
-         Ymiva6azPcEGDtefMDbqfIxX0vjAiuzWbmvH0QOEQmwTeRa57hwAQt4MZajMj2ApRAjB
-         82WhcvoOaZEamrKkVQePwASJvgfmMhP4Pk9kFbWXRJ/z1/Yy6ST3oNpLbw+IfcVap42G
-         veuA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Cl1tAK8E
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so109250885e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:55:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796255594; x=1796860394; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
-        b=ODOuVryu64EzzZAWcB4u63scnhXbhNL3FVBJiBi16JQOIOL2RhrgxQf1z879SgvjUE
-         CtCodw2/0kJfJA5R3r5IjFMofwdQAS+b2HsAONrol/s28nLZZWQNssiH7NXuHlvyN242
-         hsh/mS56mewrWzkuoF7Qkk0gSjEhlDq5vF5ZNBuMuiquOUfPfPBlzZJe3oRz16mlIyLy
-         wWYQIpDdu8fupNbIC5W62M3qfDkFLlJaf0nm20CDKqydvxt+LbRkO/DZCdu7Ok7Bznu7
-         M0TgQ+pzOydeqM+ldm9FVOsf8rVQ0dXu7cSpvhjNZjYhftbxqKGOilY0mciPt0VvN2um
-         q73Q==
+        d=gmail.com; s=20260707; t=1796255722; x=1796860522; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1Ew29+h1nCKlFk75SJso3OuVnks/bjbJxvQlZcKvt9E=;
+        b=Cl1tAK8EiN30nNKBvpsRydWk+EhRkV7OVkvNs7Dy5f5IvPCnbue/ihbXb2Pf8gfCKP
+         765S18xa2ava41ijWx7jDArESZ1T/omHZpeVnMgDTjJ5zMDxLIgjFBH/625bTXNkB+vf
+         Qu65UwnUcAvvrl+5WytHeHNtRid9Mkuv6PxRbpaEjKjucjRaUwpNlzP2ut9QliYQ4N0I
+         Mb9xRCDW4S0VnX8s/MkPOL97n7AtTmkOoZmUs0sierThm082Qvj1Evj/ELS/20uNd3kK
+         UmcA17U6q9UrnUvZqRlX3FUOjelSLKh6v71nFYs6fw2LywGpSqbhiC8QcFgQJmTtCZUn
+         gaxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796255594; x=1796860394;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ruUzN/F0V528FnP2njEFEIctA5DK6MWO+Zf8wzG6z3c=;
-        b=ym1BYhjF4amjZmiR+drXU1wkBPdGrRc9OtoKkV1Lk4fpOEi7OGX9AeVXuFX02ONgYm
-         bQRxMGfa6cFeTpCyx7gO0Af+ykulwClV6aeKZ0fuaUW8O7lmYKArE3Jm4BsqnhZf9HXw
-         Hc45q+0hrjwY59dz18SSVGL15JryallCjRwyk3FfCZ9rCZKOSoE7eMXiacR0IDPmTx4e
-         gmDyn5L1wUpkHI2rfjGOsUpY1zA5zksaPVR+z1ROZnSTbSoVVXJHpXs1DAo+jT4uVDAY
-         l91ECc9hBztrwJ4fUu0uvkFPB6zQmhH75I6IJG13hyfGyoeBJkQHb4bJN0vPeABzewxJ
-         tRTQ==
-X-Forwarded-Encrypted: i=1; AL+hErGQuEdXFTpxKycQ0xHHy8t9yI0Cx95Dsf/CCh7q+PNp0nXCaWUITywWrOvmEfVpn679bCwHCyLp/q4EgBk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BDRI0ocu8RztJfPLT2gvz02yjBTzgHb+NgfEeTi6uFLRiyV5o
-	VcMs+oWLfBfS8hyNfrq56l9qVqutPT9XJ14yR6xkvSe/6dACu5C5dVwjh2p2D1oXQp79yM48llJ
-	S4Fku+x0TRb/6C6tFgLcIR8RKh7dljnQ=
-X-Gm-Gg: AZFdTZeoCiUW4xirQf+CAHrK3Z8gjgzBd32FpsT8Tvf9HFf2Gz4sJrCy6TjeHTFAhHZ
-	VZJNXo9dbeW+UMP+SeWYgfB5dCHgunstKyo8on9Xp9VNSX9OxVxDaleD4LR+KbFBkJj48JfzLke
-	p/cnln67usSgRSrxMPxrPOgyLu8ziZsYjgBTHFsd9woaUDeOZ/F34LOgbAtu8L0r0w272Ox06yA
-	Vb0nMcpBoir8SUreIeYiUUS9ARquybzEEVnLMNVi1KYaCjk99GN/b0f5Fy+VV26+Bwp2ApvJllG
-	NQw0rAaNCreUkB1Ro5Kc3sF3iuNSr+vV/fQXfuGXCDp0VPfg7Ot5EEU/aJxAvZDddUguzEO1EIS
-	TpPFEvsH8/3H+VA+UgQXJrzWZ0dfgvFkLsV+PeEefQBurygoTZ5HRsvojRDieqcFtDQzv/RQ=
-X-Received: by 2002:a05:600c:a0d:b0:4a1:825a:56fd with SMTP id
- 5b1f17b1804b1-4bb88826c1fmr804706945e9.32.1796255593900; Wed, 02 Dec 2026
- 15:53:13 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796255722; x=1796860522;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1Ew29+h1nCKlFk75SJso3OuVnks/bjbJxvQlZcKvt9E=;
+        b=QfGTrSc5ztWM6qF+C9gZJw7NVJHgzCQMPhD4uONjja89QgBnoY6H+HCxBVoTd3ZBet
+         +iAHYRwf5jOTK+WwgqE/eAfgoX/RsQa9zrmCPs4e29NTi/sza6Me7QKkGh0aTVx8JJdd
+         czDvc6saMGMvI/lnTG098w6GSYqjLw52jKMQ3q3APb01g8x6UMLOLPc5QE8kebGDbWaR
+         EODFxitcUbJub7WMEvQnWGcbf1ylB37UW0KgWoRlDLAlNxA3JVJLn7xiJNo6QjVaZudG
+         +nIV26X5Pq0i6bmSIuEscjqR/5MDMdIsF8W7bUk1OUQI/y9jscZdr/EGCsEKsEnzMVU3
+         bjsw==
+X-Forwarded-Encrypted: i=1; AL+hErF0KA71io4sVAs6Qcs17qrJ8RyvCQkE8QMnQuB052LHbz10iaQ9u1nc00rJ6/9qiCrH/cZ03a7KdBG29XQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9MB04qGNQnYAtjDWdGAojA529H7p58/QLbkd9SxFP+EDTvLs6W
+	qvKuFOOVjczHIBcAQYBYR+5pW8iDi+2GJRC0mU6YJ3Lza72KGqvxsVI=
+X-Gm-Gg: AZFdTZdfb64Q1TQNfVdwLdKX3Tvd+KxYvFK6YNxNWPDuZjWnABOYnSNZDycmvzibnJF
+	fKYyzRIwnxzTaVgBIk+PBaavFLui/2mHOyZCd2/2b54YUtCcAcoEi/rnr6vRxV2cTZr03DiAR2E
+	iPd0YepdUey9FAGtqREEaQgTcKJh5f3D6t2BPO5wXmVaie8oZLAgaXQ4pVO8zkh/VYgO4Ya93az
+	VdJBTXoB+NiHltuFUyBeNY+hyNn2UrcEq3SUnF3pM40Yx8ooCCbMnlAHIetPys3is6Xg0O410LX
+	npB12ot/mSK8+rtYBop6KA76a7jL98hqtBuNkoQPz7NPLDj91WiKJlitucuqYcMFS3pm4S41YuS
+	kDWMU+TytxTSpOwuvrqZnAXxEWr6yyfDudPoQHyVRufAuCds5SVbhoC9Oo1IRKULu+Yr93RCCnK
+	a89r/hSOHAc0panE5FqnUS//sfDp/i4llp/KNAw9Wxf8y1tXxGBNmAyE6HQ1naSoAxVrVioV/ZQ
+	Kk7Xbj8IJz54zN80xnU/oSeCq1QOaYzYg/3gWp96GpLkFVQYLj6j8BjxVifLAOZmpKCjt2nWg8+
+	zdggDuwXDL2044iz1F3xvVx4EllZprSnfHffTsbhwEgPQWS9JVaxO1YGbc0ZDQe+uytxFmvAxfS
+	tRg9k/jzkGSg/SqI0TXgvco+UsdA2LA1K/48e
+X-Received: by 2002:a05:600c:6383:b0:4bb:c0b7:6cb4 with SMTP id 5b1f17b1804b1-4bbc0b76d82mr250541835e9.11.1796255721676;
+        Wed, 02 Dec 2026 15:55:21 -0800 (PST)
+Received: from localhost.localdomain ([193.207.72.118])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00daf7fsm25105385e9.13.2026.12.02.15.55.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 15:55:21 -0800 (PST)
+From: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Subject: [PATCH v2 0/2] drm/bridge: Add Lontium LT9721 HDMI to eDP bridge support
+Date: Thu,  3 Dec 2026 00:55:14 +0100
+Message-Id: <20261202235516.10007-1-gianfranco.mariotti94@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,115 +110,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261014005553.71803-1-nikitash.mariiaw@gmail.com> <20261117133150.817227-1-arend.vanspriel@broadcom.com>
-In-Reply-To: <20261117133150.817227-1-arend.vanspriel@broadcom.com>
-From: Mariia Nikitash <nikitash.mariiaw@gmail.com>
-Date: Wed, 2 Dec 2026 15:53:02 -0800
-X-Gm-Features: Aa3M54qU-kSut8QIKHqmiKqzO6LooqyVmecYG3WG_F2vrkmqmzu7G_PDT71MWww
-Message-ID: <CAPDEY+XFAJMNRp6fK-ED1w8E826QyhWBrscbG95xbikiPU20oQ@mail.gmail.com>
-Subject: Re: [PATCH] wifi: brcmfmac: Replace strlcat() with snprintf() in brcmf_fw_alloc_request()
-To: Arend van Spriel <arend.vanspriel@broadcom.com>
-Cc: linux-wireless@vger.kernel.org, brcm80211@lists.linux.dev, 
-	brcm80211-dev-list.pdl@broadcom.com, linux-kernel@vger.kernel.org, 
-	morbo@google.com, kees@kernel.org, justinstitt@google.com, 
-	codemender-patching+linux@google.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Hi Arend,
+This series adds Device Tree binding documentation and a DRM bridge driver
+for the Lontium LT9721 HDMI 1.4 to 1/2/4-lane eDP 1.4 bridge chip.
 
-Thanks for the feedback!
+The LT9721 accepts an HDMI 1.4 TMDS video stream (up to 3.4 Gbps/lane) and
+drives a 1-, 2-, or 4-lane eDP 1.4 output at RBR (1.62 Gbps) or HBR
+(2.7 Gbps) per lane, controlled over a paged I2C register interface.
 
-On Tue, Nov 17, 2026 at 5:31=E2=80=AFAM Arend van Spriel
-<arend.vanspriel@broadcom.com> wrote:
->
-> On Tue, 13 Oct 2026 17:55:52 -0700, Mariia Nikitash <nikitash.mariiaw@gma=
-il.com> wrote:
-> > From: Bill Wendling <morbo@google.com>
-> >
-> > brcmf_fw_alloc_request() constructs firmware file paths by chaining
-> > strscpy() and multiple strlcat() calls for the module parameter path,
-> > separator, base name, and extension.
-> >
-> > In preparation for removing the deprecated strlcat() API[1], format the
-> > complete firmware path in a single snprintf() call.
-> >
-> > Link: https://github.com/KSPP/linux/issues/370 [1]
-> > Cc: codemender-patching+linux@google.com
-> > Assisted-by: LLM
->
-> Is this Cc: line necessary? Can you clarify its purpose? No need to clari=
-fy
-> in the commit message. Just an email response will do.
+Patch 1 documents the "lontium,lt9721" binding, including power supplies,
+reset GPIO, OF graph input/output endpoints with lane/polarity remapping,
+and the DisplayPort AUX bus.
 
-I'm shepherding this patch from Bill's larger strlcat() removal series
-[1], and the Cc tag was inherited from his original submission. I'll
-drop it in v2.
+Patch 2 implements the atomic DRM bridge driver, registering the DP AUX
+channel (supporting both Native AUX for DPCD and I2C-over-AUX for EDID)
+and populating downstream eDP panels via devm_of_dp_aux_populate_bus().
 
->
-> The Assisted-by: tag shows this change was produced with an LLM. Please
-> follow the guidelines in Documentation/process/generated-content.rst so
-> it is clear what was tool generated and what tool and/or LLM was used.
+Hardware-tested on an NXP i.MX8MP-based platform on a v5.10 kernel
+(driving a 2-lane 1080p eDP panel with dynamic EDID mode discovery over
+DP AUX), and forward-ported and build-/schema-tested against linux-next.
 
-The initial implementation was developed with the assistance of
-Google's CodeMender agent. I added Assisted-by tag in accordance with
-the guidelines at the time of submission. I'll drop the obsolete tag
-and clarify the tooling assistance in the v2 changelog.
+Changes in v2:
+- Use of_drm_get_bridge_by_endpoint() instead of deprecated
+  devm_drm_of_get_bridge() so bridge.next_bridge holds an owned reference
+- Fix off-by-one byte count on partial I2C-over-AUX writes in
+  lt9721_aux_transfer_i2c()
+- Set DRM_BRIDGE_OP_DETECT unconditionally so fixed panel detection
+  overrides upstream HDMI bridge detect ops
+- Use designated initializer in lt9721_i2c_ids[], switch to
+  devm_mutex_init(), and drop unused client field and headers
+- Link to v1: https://lore.kernel.org/r/20261124191803.283266-1-gianfranco.mariotti94@gmail.com
 
->
-> [...]
->
-> >       for (j =3D 0; j < n_fwnames; j++) {
-> > -             fwreq->items[j].path =3D fwnames[j].path;
-> > -             fwnames[j].path[0] =3D '\0';
-> >               /* check if firmware path is provided by module parameter=
- */
-> >               if (brcmf_mp_global.firmware_path[0] !=3D '\0') {
-> > -                     strscpy(fwnames[j].path, mp_path,
-> > -                             BRCMF_FW_NAME_LEN);
-> > -
-> > -                     if (end !=3D '/') {
-> > -                             strlcat(fwnames[j].path, "/",
-> > -                                     BRCMF_FW_NAME_LEN);
-> > -                     }
-> > +                     snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%=
-s%s%s",
-> > +                              mp_path, (end =3D=3D '/') ? "" : "/",
-> > +                              mapping_table[i].fw_base,
-> > +                              fwnames[j].extension);
-> > +             } else {
-> > +                     snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%=
-s",
-> > +                              mapping_table[i].fw_base,
-> > +                              fwnames[j].extension);
-> >               }
-> > -             strlcat(fwnames[j].path, mapping_table[i].fw_base,
-> > -                     BRCMF_FW_NAME_LEN);
-> > -             strlcat(fwnames[j].path, fwnames[j].extension,
-> > -                     BRCMF_FW_NAME_LEN);
-> >               fwreq->items[j].path =3D fwnames[j].path;
-> >       }
->
-> Please address Kees' comment and collapse this into a single snprintf().
-> Note mp_path points to the firmware_path array so it can never be NULL; a=
-n
-> empty mp_path simply prints nothing, so something like the following woul=
-d do:
->
->         snprintf(fwnames[j].path, BRCMF_FW_NAME_LEN, "%s%s%s%s", mp_path,
->                  (mp_path_len && end !=3D '/') ? "/" : "",
->                  mapping_table[i].fw_base, fwnames[j].extension);
+Gianfranco Mariotti (2):
+  dt-bindings: display: bridge: Add Lontium LT9721 HDMI to eDP bridge
+  drm/bridge: Add Lontium LT9721 HDMI to eDP bridge driver
 
+ .../display/bridge/lontium,lt9721.yaml        |  169 ++
+ MAINTAINERS                                   |    8 +
+ drivers/gpu/drm/bridge/Kconfig                |   16 +
+ drivers/gpu/drm/bridge/Makefile               |    1 +
+ drivers/gpu/drm/bridge/lontium-lt9721.c       | 1637 +++++++++++++++++
+ 5 files changed, 1831 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/bridge/lontium,lt9721.yaml
+ create mode 100644 drivers/gpu/drm/bridge/lontium-lt9721.c
 
-Thanks, Kees and Arend! I'll consolidate the two snprintf() as
-suggested while preserving the empty firmware path behavior.
+-- 
+2.25.1
 
-
->
-> Regards,
-> Arend
-
-
-Best,
-Mariia
-[1] https://lore.kernel.org/all/20260915081910.4142719-1-morbo@google.com/
