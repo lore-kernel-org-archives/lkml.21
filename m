@@ -1,71 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.202
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225922;
-	b=iKEHgFR5rGcg3RcRXEW6Vo0lx0SiaNQwwgOvzssjy4jmCDYV9tRf7VG7irLXjqOz85i2
-	 D15bfgzSugNgMU0Be0koM8P01XYbuD2zhcqAO3tq4IPJIlHP4WHquztsyGauABSL0j21l
-	 Y7lkeIt1+yKDGp368s60GQ/2aQN1yruLyZ8Z7I8zVuNnCVTPvC4RKUX2u0xcg/mnEcz1N
-	 kqTnp2sPU+45AZ4Wj0Ro7wjIINI1EHCuo569NnMdnXwthb1U7ZFvjJOtqinTiGbdxM4M5
-	 HBHAwkBTrbO4ldhLYG5a5fUCCmINAVvsz0mFOAwbhtJQfPqkFaGDiGEMsZRZLtcxLFw==
+	t=1796225928;
+	b=cMbPxxpL4vs5U00p7M6sriQI3p+J4utVYX5XnnGPs20czGuaSGSFXg1DxiQQ5eqQPJwE
+	 yQjQS6VvIPrXhrgGurrOoiSPNEqXEqXDVEJiRXnDBXlP9G62BS7ESJAoDpsh127BFAH06
+	 jJx6FKWvWJ4AeLXHw6kQE9EMoaTb7Ckq3r3gDx8tM4F1NUzOd8KwBm2yQnDVhwZ7OajLo
+	 c49Iv/2kgCiJMnlGDcUYRcJ1LRqpsPz/jZNVLI/LO+xTundYY9EbW+kjfCNVTtOqDQBNq
+	 v/CMbUW46kYiy6U/JZhiW7Gs3g3JkiOFWKzN3jmkE1CcRP1jHXte990ngVosFw7vOOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225922;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=HJWkk+6DlofVhoUehNTcXKVFNePMLsAe9XDdn+nQ9Hs=;
-	b=1DE9lL5z56XsqgcKZKpVHS+VLdRSYKotjN8FECd5XXpfiWxsMucjqy47mfjWnTVEG+kh
-	 Cmd3HkK9NdIFeJmwkaq1Yb8SBB2T+3LxvmJFp1pkfZROdgbg3PnLOiYG7iRcKK6Ix3atm
-	 oKBM+yO6w/X+Z8Z6nNBunE8z1vmj+iBbcXTIXvH9OukRhzSgeAvdoDh5Qu7de22JLSVGf
-	 3AoL1if6TEXGJ/VizfKCHG+wnpcPZiSHMK1/AKTKPTqaA9QcKdA9PvSeTE9JcbH0S1nu9
-	 RE8DDBWwsvINurA9FRiFjib2LFeGgCSvexKRr/1ReqVgxiTzPGBclJveTQvdSQSQxbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225928;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=fostsS8RWajumsOqEfAt9k6wsMmtU9XAcCGcD7z4Dt0=;
+	b=OfRBr6b/rYTvbUh9XsHDemLmK86lw6TJyWaUJ9Cffm9qSAOAIzk6QlChwk75G5h7OW1z
+	 3PKh7UP3qsVppGIxwq0fHFk0p3NJ/8vKEvACJP2cT/N3NqRsDP9BBTfz/BOZj7NIsU1k8
+	 CliV6ZyCABOitiZ+NsdPZlhpAdx1PYunQ/MF6MAnEU9up8oemHnL015cGRuAdF4dsdsw7
+	 vNLhNZ8m3jKv7NzTpkiRBepJCHdGuF7UWuXhaD/Pgv+4OthnRjINpbPxXszUtK2ziV7mv
+	 asMrFTC3AHxzRo+axfJv5n7DKHxCzjkhrKDvzyIYuwbPk2cDQJ6jjJIy8e65nwRYQVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMArssYm;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dc+1ey46;
+	arc=none smtp.remote-ip=91.218.175.202
+Received: from mta0.migadu.com (out-202.mta0.migadu.com [91.218.175.202])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2C431606A322;
-	Wed,  2 Dec 2026 15:38:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3533606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:38:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3533606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMArssYm
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DA6DF1F00899;
-	Wed,  2 Dec 2026 15:38:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225921;
-	bh=HJWkk+6DlofVhoUehNTcXKVFNePMLsAe9XDdn+nQ9Hs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oMArssYmRPwqQQOK9Kq4ohH/+NpfY8y8aHgqwmRj67BniBCMx/of1OjgyfYaJEO1y
-	 Ma2w8wcrsHGT8CPCYA4u/wVoBYseC3LJqt6Q+/7HsxXxT87fmnRxrRcVa/yuVlj/IN
-	 0u6vcd+n4jNEN/AnRm7vgNfW+1nWQRpZHnun6aSW87GkEArPx06NY122DVBo2y0h/u
-	 W8boRPgNQjOUZwktJla7Zl7nq70p0uv5bHvsaI9AE9ICJdqOMMIQcUid5X3yFKy+aY
-	 k5PZvLPumRnp0Jpf4wkw7Ecqs99yM7SW3ad18hPMQ7Ov7VRWHK2ZE2JLMTCyKJYt8u
-	 ck+qF295sfNZA==
-Date: Wed, 2 Dec 2026 17:38:37 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
-	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
-	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
-	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
-	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
-	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
-	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
-	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
-	dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
-	dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axA7fTsB1rH6V9WC@kernel.org>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
- <20261130202539.GA114472@nvidia.com>
- <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dc+1ey46
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=Rixp4i8VGXrqRuN6maU4Px5ONTi0DXwMur0osUJeAbE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796225925; v=1; x=1796830725;
+ b=Dc+1ey46nIOh9cugxsksAWb519o+6B9xQmGA2lrRIuS/l8XX51PhAMWrQuW/8/fBuVnjTYR9
+ 4aul48nc+lDNWZqSFXFwZQNdhYDbNmJtbZ/tx84WVtjDlnES1Z2GEmyL1Y3NO3aHoJMnfN5zV1e
+ dYk53P3Am9RFRha9kmDN979I=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f4ad8306cf21f47e;
+	Wed, 02 Dec 2026 15:38:44 +0000
+X-Mizu-Trace-ID: f4ad8306cf21f47e
+X-Migadu-Flow: FLOW_OUT
+From: Leon Hwang <leon.hwang@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	KP Singh <kpsingh@kernel.org>,
+	Matt Bobrowski <matt@bobrowski.net>,
+	Shuah Khan <shuah@kernel.org>,
+	Leon Hwang <leon.hwang@linux.dev>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf-next 4/4] selftests/bpf: Test perf event and multi-probe link creation logs
+Date: Wed,  2 Dec 2026 23:37:39 +0800
+Message-ID: <20261202153739.57959-5-leon.hwang@linux.dev>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261202153739.57959-1-leon.hwang@linux.dev>
+References: <20261202153739.57959-1-leon.hwang@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,109 +96,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 03:01:58PM +0100, Jiri Pirko wrote:
-> Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
-> >On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
-> >> >> +  # A layout of an evidence object that one vendor defines, given by the
-> >> >> +  # device's family.
-> >> >> +  evidence-vendor-format: extension
-> >> >
-> >> >I find this 'standard' 'vendor' distinction confusing. Is this an
-> >> >artifact of the compilation process?
-> >> >
-> >> >This would be more usable if there was one enum but both this yaml and
-> >> >the driver yaml can contribute values to it. If we made an 'extendable
-> >> >enum' then the values could be full 64 bit ID numbers with the tree
-> >> >coding so that the extension works the same way as a op and record?
-> >> >
-> >> >Though I'm a bit nervous about what happens if something in a driver
-> >> >turns into a standard. It would be nice to be able to make the
-> >> >driver's ID promoted to a global ID without changing the ID. That
-> >> >sounds like something the generator could learn to do later I guess.
-> >> 
-> >> I see your point. Bit if we have 64bit enum value what included the
-> >> family id, we still have per-family namespace of enum values. Hard to
-> >> "promote to global id". We would have to have one range of enum values,
-> >> some of which would be driver, some global. How exactly you see this
-> >> happening?
-> >
-> >I would just do the dumb simple thing, if we put something in a driver
-> >and realise later it was really global, then have some syntax like
-> >
-> >  xx:
-> >    - new_global = 0x1212342345
-> 
-> Ugh, hate this... Will try to figure something else up.
-> 
-> 
-> >
-> >Where the hex is the exact value in use by the driver, and the driver
-> >continues to have its enum unchanged to hold the value and keep source
-> >compatibility.
-> >
-> >This would be something used only rarely and to correct mistakes so I
-> >view it as OK if it is a bit messy.
-> >
-> >> >The comment should be improved to define what consitutes a 'format'. I
-> >> >was advocating that the format should define enough to check the
-> >> >signature and the challenge universally.
-> >> >
-> >> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
-> >> >
-> >> >Poking at the IETF RFCs with AI a bit I think it should be described
-> >> >as "CWT EAT" in this language. The EAT RFC defines the location of the
-> >> >challenge and uses the CWT packaging which defines how the signature
-> >> >is placed.
-> >> >
-> >> >I think ARM uses this format too, IDK what AMD uses.
-> >> >
-> >> >The EAT itself should have information inside that describes the
-> >> >"tdx-quote-1.0" idea, so we don't need it externally.
-> >> 
-> >> Perhaps we need 2 attributes, "evidence-packaging" and
-> >> "evidence-format"? This is a bit unclear to me to be honest.
-> >
-> >I think for now we can just have the packaging, the "CWT EAT". It is
-> >supposed to be self describing so userspace should be able to
-> >understand what it is after looking inside it.
-> 
-> Okay.
-> 
-> 
-> 
-> >
-> >> >I wonder if it would be wise to put a bit more syntax here:
-> >> >    supported-hash-algorithms[num_entries(hash-algo)]: hash-algo
-> >> >
-> >> >Just to be clear about exactly what is being extracted from
-> >> >hash_algo.. It is the total number of entries, not the maximum value
-> >> >or something else.
-> >> 
-> >> I already have this changed in my work tree as:
-> >> "supported-hash-algorithms[enum hash-algo]: enum hash-algo". I think it
-> >> is enough, what do you think?
-> >
-> >I still look at it and wonder what value is inside the [], max value
-> >or total number? Here we want total number
-> >
-> >The enum is certainly helpful though
-> 
-> the docs define it as "up to once per value of the enum". So it is the
-> number of values,n ever the highest one.
+Check the link creation log for a perf event program with an invalid
+target fd and a tracepoint program targeting a software perf event.
 
-What does provider need to provide dissected into pieces at
-apples/oranges abstraction level? ;-) Assets could be e.g., machine
-certificates, event logs (signed probably?), attestation keys,
-endorsement certificates, encrypted credentials (e.g.,
-TPM2_ActivateCredential).
+Exercise kprobe multi attachment without symbols or addresses and
+uprobe multi attachment without a path. Check the errno, diagnostic
+text and reported log size for each failure.
 
-Unless you got TPM2 covered I could probably write a provider within
-hours when I sit down and do it (even without AI) as long as I
-know what it needs to output. It's not a big stretch  and then
-it is easier to review the patch set overall.
+Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+---
+ .../selftests/bpf/prog_tests/link_log.c       | 46 ++++++++++++++++---
+ 1 file changed, 39 insertions(+), 7 deletions(-)
 
-Br, Jarkko
+diff --git a/tools/testing/selftests/bpf/prog_tests/link_log.c b/tools/testing/selftests/bpf/prog_tests/link_log.c
+index 8a05d6c48d9b..73a5e876ea2b 100644
+--- a/tools/testing/selftests/bpf/prog_tests/link_log.c
++++ b/tools/testing/selftests/bpf/prog_tests/link_log.c
+@@ -21,6 +21,15 @@ static const struct link_log_case {
+ 	  { .iter.len = sizeof(union bpf_iter_link_info) }, -EINVAL, "iter_info_len" },
+ 	{ "cgroup", BPF_PROG_TYPE_CGROUP_SKB, BPF_CGROUP_INET_EGRESS, NULL,
+ 	  { .cgroup.expected_revision = 2 }, -ESTALE, "revision" },
++	{ "perf_event", BPF_PROG_TYPE_PERF_EVENT, BPF_PERF_EVENT, NULL,
++	  {}, -EBADF, "Invalid target_fd" },
++	{ "tracepoint", BPF_PROG_TYPE_TRACEPOINT, BPF_PERF_EVENT, NULL,
++	  {}, -EINVAL, "Prog type must be BPF_PROG_TYPE_PERF_EVENT" },
++	{ "kprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_KPROBE_MULTI, NULL,
++	  { .kprobe_multi.cnt = 1 }, -EINVAL, "Exactly one of kprobe_multi.addrs" },
++	{ "uprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_UPROBE_MULTI, NULL,
++	  { .uprobe_multi = { .cnt = 1, .offsets = (const unsigned long[]){ 0 } } },
++	  -EINVAL, "uprobe_multi.path must be set" },
+ };
+ 
+ static void run_test(const struct link_log_case *test)
+@@ -30,7 +39,8 @@ static void run_test(const struct link_log_case *test)
+ 		BPF_EXIT_INSN(),
+ 	};
+ 	struct bpf_link_create_opts opts = test->opts;
+-	int prog_fd, fd, btf_id, cg = -1;
++	int prog_fd, fd, btf_id, target_fd;
++	bool close_target_fd = false;
+ 	LIBBPF_OPTS(bpf_prog_load_opts, load_opts,
+ 		    .expected_attach_type = test->attach_type,
+ 	);
+@@ -53,15 +63,37 @@ static void run_test(const struct link_log_case *test)
+ 	if (!ASSERT_OK_FD(prog_fd, "bpf_prog_load"))
+ 		return;
+ 
+-	if (test->type == BPF_PROG_TYPE_CGROUP_SKB) {
+-		cg = test__join_cgroup("/link_log");
+-		if (!ASSERT_OK_FD(cg, "join_cgroup"))
++	switch (test->type) {
++	case BPF_PROG_TYPE_CGROUP_SKB:
++		target_fd = test__join_cgroup("/link_log");
++		if (!ASSERT_OK_FD(target_fd, "join_cgroup"))
+ 			goto out;
++		close_target_fd = true;
++		break;
++	case BPF_PROG_TYPE_TRACEPOINT: {
++		struct perf_event_attr attr = {
++			.type = PERF_TYPE_SOFTWARE,
++			.config = PERF_COUNT_SW_DUMMY,
++			.size = sizeof(attr),
++		};
++
++		target_fd = syscall(__NR_perf_event_open, &attr, 0, -1, -1, PERF_FLAG_FD_CLOEXEC);
++		if (!ASSERT_OK_FD(target_fd, "perf_event_open"))
++			goto out;
++		close_target_fd = true;
++		break;
++	}
++	case BPF_PROG_TYPE_PERF_EVENT:
++		target_fd = -1;
++		break;
++	default:
++		target_fd = 0;
++		break;
+ 	}
+ 
+ 	opts.sz = sizeof(opts);
+ 	opts.log_opts = &log_opts;
+-	fd = bpf_link_create(prog_fd, cg < 0 ? 0 : cg, test->attach_type, &opts);
++	fd = bpf_link_create(prog_fd, target_fd, test->attach_type, &opts);
+ 	if (fd >= 0)
+ 		close(fd);
+ 
+@@ -69,8 +101,8 @@ static void run_test(const struct link_log_case *test)
+ 	ASSERT_HAS_SUBSTR(buf, test->msg, "log");
+ 	ASSERT_EQ(log_opts.true_size, strlen(buf) + 1, "true_size");
+ 
+-	if (cg >= 0)
+-		close(cg);
++	if (close_target_fd)
++		close(target_fd);
+ out:
+ 	close(prog_fd);
+ }
+-- 
+2.55.0
+
