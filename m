@@ -1,86 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171290;
-	b=V9YYoEwBZd+zZHTsKnjeYQEOBzQ/tDmYJJ5iHJzKSjQltBk0e0uxoljdnP9tdyI2TYNI
-	 tzqzY2kMLBtbBJc06ZJyZGj23dk3HOgDVTzJR+/eVigBHxjh5wzRClRMiGsTTkNbRU+BL
-	 Ojs4/Iai7qE02zZMB5X4fn2xeRmaEcKn1a+Z+pb+puXbPlkG1SZB9WvQeCVQ7vNvpinGQ
-	 j1G+EZ6D3HafZIjKXQm+66NzSJ2T7iph3xoibBfiUw3SJ3JeQNbTqXbtaRIrkS2hYnlRU
-	 /x4i/Fk8IPIzfnVeJbaxFp5PZ6UKfrMAW9C2UOh2QpgCvUOUJkP4ztxdu99ZlKtOWrA==
+	t=1796171313;
+	b=yOIqlmJyZ+Y3cdZUJMlEqla9D6K0+3h3zp2Ax6WGZ08aeGS0/Y4n/R/ibpKcMFnAhER3
+	 BBwLdDLWL8NWumaP+sC/Ly7DyX1tNrZl/G9kY9j3ezBZS0+p66FmtPczPkaL56Q05iCn3
+	 87bhGgQbBz50Thr+gJ/OO/s1Fb7lZKx7FENShoikH6Af4U5VEgcMV9FeCLBpw0cUMgOqz
+	 rzXoytlGITzAcrApNz+AynNYJw7wK5udvNUnjkxX5GdN/qtesXs7ht9O32UGDcTEA//TU
+	 VN1A5UXxub+ueIqqDGBTqknMVSCrqRUuWqCAujUsPu3ssVgm4Fyl5rFAvrjPN0W7L+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171290;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171313;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=6DY/Vint/vVt5JKvu1lopTdaVgw7RkEmliQfwm5Rf5U=;
-	b=QcO3EO4sRqLHxtDyvZ/CgiIbUc0PDW/zxs40f86C1pcA+Wc7fFWJ+twpNbEjOb4S3coF
-	 sM+58Ar7mHNaX2V2T9sUgBfU0ig47o+dkudci/sISi2eCMQVqODTblW8lsxnflQhaZ0x2
-	 BMnP7NjAX2vwcnLSoa1p67jIhK8VrszxnPtowvrR3TMp3KgQyHK57lOqoa/ALwxAFvmuY
-	 wpb0KrAubzMBHnOKIVHk6e1XJlXy54wT+40UHnD5bvDdQ/nZyLFzIgL35LmHaKVGiWy9v
-	 7gQRVUQwASDeIj6WKH91YVwNBVZkrOgRz8Xzc8nlkpypqNisN0PHd7YPw+zh3NmVpNA==
+	bh=0+VX08d4x54/GA8rYq9BHtUBXenrFUQJvgvwzG+7VTs=;
+	b=DuC8cGx3QGX1mTPcagfgs0bPndjkmQVR/Ii9GVMhN0Vu2XyrEHeelAPzhpmPD11/lmu8
+	 9wMTQAUKZRAvIhigapXdVQ4Fyoua5Re+FnjrJ9zbUUxqoD3oF18iIpykbbf8FH1MYq4Yj
+	 Yy1jb3Uj0f6PZIaa2Oa2O3mkn5R114UPDfZwJclCs6HdTVxdvLHJ9ow7B1onZBHGtd7Mx
+	 mWHx9IAiviP1KV7ihVDrCP8DY692+0wPWVQViHXU+XmoJV9BWVg8jLXlWR4YZ0K0fvt3C
+	 6QxLD+En4YVgzxDsQCRfjcnO6b/tUl+yeQNcjiY1+Ah28Cg0b65VwPunXHF1M+PvN+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=efficios.com;
-	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="qxiqQj/9";
-	arc=none smtp.remote-ip=158.69.130.18
-Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C1GvcaRM;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEAB60A2613;
-	Wed,  2 Dec 2026 00:28:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AEAB60A2613
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE2C4606A329
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:28:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE2C4606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=qxiqQj/9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796171289;
-	bh=6DY/Vint/vVt5JKvu1lopTdaVgw7RkEmliQfwm5Rf5U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=qxiqQj/9dhcYodj1KII+7+ADJ1KtSuxvbntSrmhGI1zzOlAswkISdrEyIh56mob1y
-	 VjKANmyFNkzn//WeF6IDjRYWykMSXgzZzXAc7X4/Wefzu25ox56R2tmiog6jQk7BXj
-	 ZO7E4Sl7I7EE59ZjpLBLbbdRRTygTW5vocDy2My/Wp3510zz5zIyuJVK5t+65nOmmM
-	 WWrEAB8ShhpyBAd8EQHXLNSXC/k8hqnh8uQBJRIu/T6IU/GkhjAfKyQTdKK5iLKDp9
-	 d3ku0GCY5c+tNMMvVrxcJdttdrwxrSPLEEVTlyVZEZR79dL0TJoBYShpimnY+7aCsz
-	 l9FjqcxLBPtwg==
-Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWY13lCzYkM;
-	Tue, 01 Dec 2026 19:28:09 -0500 (EST)
-From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-To: tglx@kernel.org,
-	peterz@infradead.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	linux-kernel@vger.kernel.org,
-	mingo@redhat.com,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	paulmck@kernel.org,
-	boqun@kernel.org,
-	shuah@kernel.org,
-	kees@kernel.org,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	oleg@redhat.com,
-	bestswngs@gmail.com,
-	xmei5@asu.edu,
-	xujiakai24@mails.ucas.ac.cn,
-	linux-mm@kvack.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	kmehltretter@gmail.com
-Subject: [PATCH v2 11/13] selftests/rseq: Test the last user after an affinity change during execve
-Date: Tue,  1 Dec 2026 19:27:59 -0500
-Message-ID: <5a475e60a2f8e3d94f91d2d8f3ed27bab66cb6cc.1796169827.git.mathieu.desnoyers@efficios.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
-References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C1GvcaRM
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bba5e17728so62088975e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:28:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796171310; x=1796776110; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0+VX08d4x54/GA8rYq9BHtUBXenrFUQJvgvwzG+7VTs=;
+        b=C1GvcaRMb27CJwXEGZZ5MS2cWPSgPTKc5UWd2sUoMVv/ID+gQpSsZ2uR3eZyLanDSQ
+         +0dqWNLOcP50EiJb/iemJFyzJUZzmQ4QtMgFsFhtWXEUFKujYtUs+GUosAujE1kil1eK
+         iK8lbZLrS+t9eUvtlEKIdw1O2EJ6jZYrADmgE5s7Xqq7ThjX3+OC9K0ELCggv7GBGj/l
+         lB1ph+DPmqHN3kLcrfUVbqWcVL4gY84+lDoBJYhzKU5ndvtUrHOE4ktZgu8O0bqKasHS
+         4VVEpxBBgDBQ8nPptiI6f0BFs94keIxcHu8Ouf4PRS+zUvpHzkn0ZQAZIOg6JZLpbF7S
+         h3zQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796171310; x=1796776110;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0+VX08d4x54/GA8rYq9BHtUBXenrFUQJvgvwzG+7VTs=;
+        b=iJfKa0rZCzE+TaS1kmH+vPwiztl8BeixppuBr02TDmesOcYTOkhbPyEpKM6XMKRZwD
+         sdaBrduoia3ieh820Xee/Us2IrFKMwCP35wKL6pecjA88yrvq+iQPbmbw0YT5xXTVkw7
+         jMOxg5AMHl89kMd6CkcA1lOLsCf+VDU2OHeSCZ2TL3aZVFdPtWxkCX/JmWn38w0NWd7K
+         dS2jLosTLGiqbge31dAfIVx59qz2afzh0GqHG2to6lRoZn5V3gOzP1CeGElilsD+rXyo
+         W9Q7+p8dTBPeVCGu3qE9Ii4nAuaDrPOBizVIoBnBFL3wbrm1NpDA4W+rTcL/or6Jekmw
+         EaiQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRl8IpDmiuNEW43095ovnHzaaZ2W2rrkhrAnSxDDYxiBp+ooPuGXBOBCxcTVhMigxKIx3J9JvqkDfV3X0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9GkYGgOBCsZVnPvkVni+eqTFMMcoF49NlVUewQ6LOZdXUI/J2D
+	XfwZcGX34xKmh4u72bwsz+5KhdQcx/PCGRWfxO6jVLFewGESq+STscnrONJ5LLdgWRY=
+X-Gm-Gg: AZFdTZcYcgd2J0Oq+3QRHz+OOcwWwKj6S+kUfwwWi2s2HEq6y9vTt2/2k3liCOApR5d
+	mefsosxSydVBnIqGwzI3tDyx/lrdMmiZH8nfelRZzXrUi6aq8kKyoycNX4dMkt7f3lVP+drkUu/
+	TIIb/JWcOMc5NIRyCPV7yBm6V33Bd2pFsjUuR30XY47/oEsARn1Eo2OBd6o4gRk74dkyPwDL3Sg
+	kBITwAyLLmJ3vd3/GhxKxeDTI1iv2TGO/+rMi5u3NjSgPg4f8VtkFWdCXi3r/BpSQ8udHEm7Sw7
+	kpXtH8lbRuX0SIGqSyHdG5yVyWB7Nek8kQZX+SZ1cntSFVoNh4mFM3vasAFUP2U3Yz6vuYjGmL5
+	jv+BvSCjlWbTemP293d31EMJcr9z1BiDcB4XoTiI/2XaVv186qnkpiIkdcI1yk+kHDxiqmwDXQU
+	XLggvvIemLEzBhd1XY2PawnsnL3JV9VzAROvXiLuoIdUJBAP6hFIiPMvWbIlEeTuM8T4V7F+4RZ
+	ZYNlrAs5hUMlIwiFSQEo4nm+Zt9KvBcUZRl5HUcrFTds9ObtJfc61we61HA3bB+L5VrKo5sncDm
+	/UxEKBwNxvZOhUsoH9r//p7E371bM9yWU7d0zFjMhm6FPmNiBG2cq88dl48dEK4YfsVwPuEfrxJ
+	bznFZJ1ziETea6Aon8mM=
+X-Received: by 2002:a05:600c:848d:b0:4bb:52d8:73ef with SMTP id 5b1f17b1804b1-4bb88940f1bmr760384655e9.34.1796171310159;
+        Tue, 01 Dec 2026 16:28:30 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:9cf:e3e0:433f:6260:95c0:e275? ([2a01:e0a:9cf:e3e0:433f:6260:95c0:e275])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm982091805e9.6.2026.12.01.16.28.29
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 16:28:29 -0800 (PST)
+Message-ID: <571b3d70-a7e5-4dab-a170-078bedad8e5b@gmail.com>
+Date: Wed, 2 Dec 2026 01:28:29 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,476 +93,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] HID: i2c-hid: acpi: Add Dell Latitude 7400 2-in-1
+ touchscreen power quirk
+To: HoroTW <git@horotw.dev>
+Cc: jikos@kernel.org, bentiss@kernel.org, linux-input@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mika.westerberg@linux.intel.com,
+ andy@kernel.org, Andy Shevchenko <andriy.shevchenko@intel.com>
+References: <010201a1c63771e5-dbbba1f2-8a9f-4dbc-8901-c60927cf5a56-000000@eu-west-1.amazonses.com>
+Content-Language: en-US
+From: tsukasa <theozoeht@gmail.com>
+In-Reply-To: <010201a1c63771e5-dbbba1f2-8a9f-4dbc-8901-c60927cf5a56-000000@eu-west-1.amazonses.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On tip sched/urgent, a failed execve() makes the task leave the mm and
-join it again. If the task leaves as the last user in per CPU mode, the
-other CPUs keep their CIDs. The rejoin then leaks a CID.
+> Hi,
+>
+> the HONOR MagicBook Pro 14 2025 (FMB-P) has the same problem, only
+> worse: its FocalTech FTSC1000 touchscreen is never powered at all, not
+> just after S3. The panel's ACPI node has no _PR0, _PS0 or _PS3, and the
+> power enable (GPP_A_12) and active-low reset (GPP_E_2) are not
+> described. This is still the case with the latest BIOS (1.18).
 
-Per CPU mode lasts down to one thread only when mm_cid_calc_pcpu_thrs()
-returns 1. It does with two or three possible CPUs, or when
-mm->mm_cid.nr_cpus_allowed is 1. With one allowed CPU, no other CPU
-should own a CID.
 
-Another CPU can own one when the mm misses an affinity change, on a
-machine of any size. mm_update_cpus_allowed() ignores a change while the
-mm has no user. A single-threaded process has no user inside a failed
-execve().
+I spend 3h check that everything work after 14 reboot with minimal change.
 
-Add a case to mm_cid_execve_test which leaks a CID this way. A helper
-process changes the affinity of the process under test during its failed
-execve() calls. The comment above run_child_widened() has the sequence
-as a diagram. The process must read mm_cid 0 on both CPUs at the end.
-Each affinity change must land inside an execve(). So the case runs up
-to 100 times, each time with another delay. An attempt that cannot set
-up the sequence skips, and the next one runs. The case skips only when
-every attempt skips.
-
-On tip sched/urgent, the case ran three times on 12 guests with 2 to 64
-CPUs. It failed on 7, 10 and 9 guests:
-
-  single thread, mm_cid 1 on CPU 0 after a move from CPU 1 to CPU 0
-  not ok 2 mm_cid of a single thread after its affinity was widened during execve
-
-It passes on every guest after "sched/mmcid: Move the execve() hooks
-into exec_mmap()". A failed execve() then no longer leaves the mm, so
-the affinity changes reach it.
-
-Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
----
- .../selftests/rseq/mm_cid_execve_test.c       | 361 ++++++++++++++++--
- 1 file changed, 330 insertions(+), 31 deletions(-)
-
-diff --git a/tools/testing/selftests/rseq/mm_cid_execve_test.c b/tools/testing/selftests/rseq/mm_cid_execve_test.c
-index 1a27494297bc..74b7ecdacd9a 100644
---- a/tools/testing/selftests/rseq/mm_cid_execve_test.c
-+++ b/tools/testing/selftests/rseq/mm_cid_execve_test.c
-@@ -13,6 +13,13 @@
-  * failure. In per CPU mode, it then returned to user space with no CID, and
-  * read 0x80000000.
-  *
-+ * A second case covers the last user of the mm. The kernel keeps per CPU
-+ * mode down to one thread when the mm counts one allowed CPU. The case
-+ * makes such a thread run on a second CPU, which the mm does not count.
-+ * Before "sched/mmcid: Move the execve() hooks into exec_mmap()", this
-+ * leaked a CID. The comment above run_child_widened() has the sequence as
-+ * a diagram.
-+ *
-  * Per CPU mode needs more threads than the mm has CIDs. The number of CIDs
-  * follows the union of the allowed CPUs of the threads, which only grows.
-  * The affinity is therefore narrowed before the fork(2) that creates the
-@@ -24,12 +31,15 @@
- #include <limits.h>
- #include <pthread.h>
- #include <sched.h>
-+#include <signal.h>
- #include <stdbool.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-+#include <sys/mman.h>
- #include <sys/stat.h>
- #include <sys/wait.h>
-+#include <time.h>
- #include <unistd.h>
- 
- #include "rseq.h"
-@@ -38,6 +48,8 @@
- #define NARROW_CPUS	2
- #define THREADS		4
- #define ROUNDS		100
-+#define ATTEMPTS	50
-+#define MOVE_EXECS	300
- 
- /* Exit status of the process under test. */
- #define CHILD_PASS	0
-@@ -217,6 +229,245 @@ static int run_child(void)
- 	return ret;
- }
- 
-+/* Run on @cpu and return the mm_cid read there. */
-+static unsigned int cid_on_cpu(int cpu)
-+{
-+	cpu_set_t one;
-+
-+	CPU_ZERO(&one);
-+	CPU_SET(cpu, &one);
-+	if (sched_setaffinity(0, sizeof(one), &one))
-+		return UINT_MAX;
-+	return rseq_current_mm_cid();
-+}
-+
-+/* What the process under test and its helper share in run_child_widened(). */
-+struct widen_shared {
-+	int phase;
-+	int widened;
-+};
-+
-+static int widen_cpu[NARROW_CPUS];
-+
-+static uint64_t now_ms(void)
-+{
-+	struct timespec ts;
-+
-+	clock_gettime(CLOCK_MONOTONIC, &ts);
-+	return (uint64_t)ts.tv_sec * 1000 + ts.tv_nsec / 1000000;
-+}
-+
-+/* Spin until @sh->phase reaches @phase. Return false after two seconds. */
-+static bool widen_wait(struct widen_shared *sh, int phase)
-+{
-+	uint64_t end = now_ms() + 2000;
-+
-+	while (RSEQ_READ_ONCE(sh->phase) < phase) {
-+		if (now_ms() > end)
-+			return false;
-+	}
-+	return true;
-+}
-+
-+/*
-+ * The helper of run_child_widened(). @pid is the process under test, which
-+ * starts on the CPU @a.
-+ * - Phase 1: widen the affinity of @pid to @a and @b, @delay_us after the
-+ *   start of its first execve(2) loop.
-+ * - Phase 2: keep the CPU @a busy, so that the scheduler moves @pid to @b.
-+ * - Phase 3: move @pid back to @a, @delay_us after the start of its second
-+ *   execve(2) loop.
-+ * Return the exit status of the helper.
-+ */
-+static int widen_helper(struct widen_shared *sh, pid_t pid, int a, int b, int delay_us)
-+{
-+	cpu_set_t set;
-+
-+	/* Run beside the process under test, not on its CPU. */
-+	CPU_ZERO(&set);
-+	CPU_SET(b, &set);
-+	if (sched_setaffinity(0, sizeof(set), &set) || !widen_wait(sh, 1))
-+		return 1;
-+	usleep(delay_us);
-+	CPU_SET(a, &set);
-+	if (sched_setaffinity(pid, sizeof(set), &set))
-+		return 1;
-+	RSEQ_WRITE_ONCE(sh->widened, 1);
-+
-+	if (!widen_wait(sh, 2))
-+		return 1;
-+	CPU_ZERO(&set);
-+	CPU_SET(a, &set);
-+	if (sched_setaffinity(0, sizeof(set), &set) || !widen_wait(sh, 3))
-+		return 1;
-+	usleep(delay_us);
-+	return !!sched_setaffinity(pid, sizeof(set), &set);
-+}
-+
-+/*
-+ * Fail execve(2) on @path MOVE_EXECS times. Return 0, or -1 after reporting
-+ * an error other than ENOEXEC.
-+ */
-+static int fail_execs(char *path)
-+{
-+	int i;
-+
-+	for (i = 0; i < MOVE_EXECS; i++) {
-+		char *const av[] = { path, NULL };
-+
-+		if (execve(path, av, NULL) == -1 && errno != ENOEXEC) {
-+			fprintf(stderr, "execve(%s): %s, expected ENOEXEC\n",
-+				path, strerror(errno));
-+			return -1;
-+		}
-+	}
-+	return 0;
-+}
-+
-+/*
-+ * The second process under test, P. The test forks it with one allowed
-+ * CPU, A, so its mm counts one allowed CPU. B is a second CPU. P forks a
-+ * helper process, H, to make the affinity changes. A change made by P
-+ * itself would reach the mm. T is a thread of P. T can run on A or on B,
-+ * with the same outcome.
-+ *
-+ * Before "sched/mmcid: Move the execve() hooks into exec_mmap()", a failed
-+ * execve(2) left the mm and rejoined it. P then leaked a CID:
-+ *
-+ *   CPU A                                CPU B
-+ *
-+ *                                        H: sched_setaffinity(H, {B})
-+ *   P: execve(), fails with ENOEXEC
-+ *        sched_mm_cid_before_execve()
-+ *          mm_cid.users = 0
-+ *                                        H: sched_setaffinity(P, {A, B})
-+ *                                             mm_update_cpus_allowed()
-+ *                                               mm_cid.users is 0: return
-+ *                                               nr_cpus_allowed stays 1
-+ *                                        H: spins
-+ *        sched_mm_cid_after_execve()
-+ *          mm_cid.users = 1, P gets CID 0
-+ *   P: pthread_create(T)
-+ *        sched_mm_cid_fork(T)
-+ *          users 2 > max_cids 1: per CPU mode
-+ *          A owns CID 0
-+ *   T: exits
-+ *        sched_mm_cid_exit(T)
-+ *          users 1, not below pcpu_thrs 1:
-+ *          still per CPU mode
-+ *                                        H: sched_setaffinity(H, {A})
-+ *   H: spins
-+ *                                        P: moved to B by the scheduler
-+ *                                             mm_cid_schedin(): B owns CID 1
-+ *                                        P: execve(), fails with ENOEXEC
-+ *                                             sched_mm_cid_before_execve()
-+ *                                               mm_cid.users = 0
-+ *                                               CID 1 freed, A keeps CID 0
-+ *   H: sched_setaffinity(P, {A})
-+ *   P: moved to A
-+ *        sched_mm_cid_after_execve()
-+ *          mm_get_cid(): CID 0 taken, so CID 1
-+ *          A now owns CID 1: CID 0 leaks
-+ *   P: reads mm_cid 1 on A
-+ *
-+ * Since that change, a failed execve(2) stays in the mm. Both changes of
-+ * H then reach it.
-+ *
-+ * P must read 0 on both CPUs at the end. Each change of H has to land
-+ * while P is inside an execve(2). So the case runs many times, each time
-+ * with another delay.
-+ *
-+ * Return a CHILD_* status.
-+ */
-+static int run_child_widened(int delay_us)
-+{
-+	int a = widen_cpu[0], b = widen_cpu[1], i, status, ret = CHILD_PASS;
-+	struct widen_shared *sh;
-+	pid_t helper, self = getpid();
-+	char path[PATH_MAX];
-+	pthread_t thread;
-+	uint64_t end;
-+
-+	sh = mmap(NULL, sizeof(*sh), PROT_READ | PROT_WRITE,
-+		  MAP_SHARED | MAP_ANONYMOUS, -1, 0);
-+	if (sh == MAP_FAILED)
-+		return CHILD_ERROR;
-+	if (make_unknown_format_file(path, sizeof(path))) {
-+		fprintf(stderr, "no directory to run an unknown format file from\n");
-+		return CHILD_SKIP;
-+	}
-+	helper = fork();
-+	if (helper < 0) {
-+		remove_file(path);
-+		return CHILD_ERROR;
-+	}
-+	if (!helper)
-+		_exit(widen_helper(sh, self, a, b, delay_us));
-+
-+	RSEQ_WRITE_ONCE(sh->phase, 1);
-+	if (fail_execs(path)) {
-+		ret = CHILD_ERROR;
-+		goto out;
-+	}
-+	end = now_ms() + 2000;
-+	while (!RSEQ_READ_ONCE(sh->widened) && now_ms() < end)
-+		;
-+	if (!RSEQ_READ_ONCE(sh->widened)) {
-+		ret = CHILD_ERROR;
-+		goto out;
-+	}
-+
-+	if (pthread_create(&thread, NULL, waiter, NULL)) {
-+		ret = CHILD_ERROR;
-+		goto out;
-+	}
-+	RSEQ_WRITE_ONCE(stop, 1);
-+	if (join_thread(thread)) {
-+		ret = CHILD_ERROR;
-+		goto out;
-+	}
-+
-+	/* No affinity change by this process: it would reach the mm. */
-+	RSEQ_WRITE_ONCE(sh->phase, 2);
-+	end = now_ms() + 2000;
-+	while (sched_getcpu() != b && now_ms() < end)
-+		;
-+	if (sched_getcpu() != b) {
-+		fprintf(stderr, "the scheduler did not move the process to CPU %d\n", b);
-+		ret = CHILD_SKIP;
-+		goto out;
-+	}
-+
-+	RSEQ_WRITE_ONCE(sh->phase, 3);
-+	if (fail_execs(path)) {
-+		ret = CHILD_ERROR;
-+		goto out;
-+	}
-+out:
-+	if (ret != CHILD_PASS)
-+		kill(helper, SIGKILL);
-+	if (waitpid(helper, &status, 0) != helper ||
-+	    (ret == CHILD_PASS && (!WIFEXITED(status) || WEXITSTATUS(status))))
-+		ret = CHILD_ERROR;
-+	if (remove_file(path) && ret == CHILD_PASS)
-+		ret = CHILD_ERROR;
-+
-+	/* The first visit lets the kernel settle, the second one is judged. */
-+	for (i = 0; i < 2 * NARROW_CPUS && ret == CHILD_PASS; i++) {
-+		unsigned int cid = cid_on_cpu(widen_cpu[i % NARROW_CPUS]);
-+
-+		if (cid == UINT_MAX) {
-+			ret = CHILD_ERROR;
-+		} else if (i >= NARROW_CPUS && cid) {
-+			fprintf(stderr,
-+				"single thread, mm_cid %u on CPU %d after a move from CPU %d to CPU %d\n",
-+				cid, widen_cpu[i % NARROW_CPUS], b, a);
-+			ret = CHILD_FAIL;
-+		}
-+	}
-+	return ret;
-+}
-+
- static int read_nr_possible(void)
- {
- 	int first, last, total = 0;
-@@ -259,61 +510,109 @@ static int narrow_cpus(cpu_set_t *dst, const cpu_set_t *src, int nr)
- 	return taken;
- }
- 
--int main(void)
-+/*
-+ * Run @fn(@arg) in a new process and return its exit status. The affinity
-+ * is @narrow when its mm is created. The union of allowed CPUs of an mm
-+ * starts there and only grows.
-+ */
-+static int run_under_test(int (*fn)(int), int arg, const cpu_set_t *narrow,
-+			  const cpu_set_t *allowed)
- {
--	cpu_set_t allowed, narrow;
- 	int status = 0;
- 	pid_t child;
- 
--	ksft_print_header();
--	ksft_set_plan(1);
--
--	if (!rseq_available())
--		ksft_exit_skip("rseq is unavailable\n");
--	/* glibc before 2.35 registers no rseq area. */
--	if (rseq_register_current_thread())
--		ksft_exit_fail_msg("rseq_register_current_thread: %s\n", strerror(errno));
--	if (!rseq_mm_cid_available())
--		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
--	if (sched_getaffinity(0, sizeof(allowed), &allowed))
--		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
--	nr_possible = read_nr_possible();
--	if (nr_possible <= 0)
--		ksft_exit_skip("cannot read the possible CPUs\n");
--	if (!narrow_cpus(&narrow, &allowed, NARROW_CPUS))
--		ksft_exit_skip("no CPU to run on\n");
--
--	/*
--	 * Narrow before the fork(2). The mm of the child starts with these
--	 * allowed CPUs, and a later narrowing does not shrink them.
--	 */
--	if (sched_setaffinity(0, sizeof(narrow), &narrow))
-+	if (sched_setaffinity(0, sizeof(*narrow), narrow))
- 		ksft_exit_skip("sched_setaffinity: %s\n", strerror(errno));
- 	child = fork();
- 	if (!child)
--		_exit(run_child());
-+		_exit(fn(arg));
- 	if (child < 0)
- 		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
--	if (sched_setaffinity(0, sizeof(allowed), &allowed))
-+	if (sched_setaffinity(0, sizeof(*allowed), allowed))
- 		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
- 	if (waitpid(child, &status, 0) != child)
- 		ksft_exit_fail_msg("waitpid: %s\n", strerror(errno));
- 	if (!WIFEXITED(status))
- 		ksft_exit_fail_msg("the process under test was killed by signal %d\n",
- 				   WTERMSIG(status));
-+	return WEXITSTATUS(status);
-+}
- 
--	switch (WEXITSTATUS(status)) {
-+static void report(int status, const char *name)
-+{
-+	switch (status) {
- 	case CHILD_PASS:
--		ksft_test_result_pass("mm_cid after a failed execve\n");
-+		ksft_test_result_pass("%s\n", name);
- 		break;
- 	case CHILD_SKIP:
--		ksft_test_result_skip("mm_cid after a failed execve\n");
-+		ksft_test_result_skip("%s\n", name);
- 		break;
- 	case CHILD_FAIL:
--		ksft_test_result_fail("mm_cid after a failed execve\n");
-+		ksft_test_result_fail("%s\n", name);
- 		break;
- 	default:
- 		ksft_exit_fail_msg("the process under test failed to run\n");
- 	}
-+}
-+
-+static int run_child_threads(int unused)
-+{
-+	return run_child();
-+}
-+
-+int main(void)
-+{
-+	static const char widened[] =
-+		"mm_cid of a single thread after its affinity was widened during execve";
-+	cpu_set_t allowed, narrow, one;
-+	int status, i, cpu, nr = 0, passed = 0;
-+
-+	ksft_print_header();
-+	ksft_set_plan(2);
-+
-+	if (!rseq_available())
-+		ksft_exit_skip("rseq is unavailable\n");
-+	/* glibc before 2.35 registers no rseq area. */
-+	if (rseq_register_current_thread())
-+		ksft_exit_fail_msg("rseq_register_current_thread: %s\n", strerror(errno));
-+	if (!rseq_mm_cid_available())
-+		ksft_exit_skip("the rseq mm_cid field is unavailable\n");
-+	if (sched_getaffinity(0, sizeof(allowed), &allowed))
-+		ksft_exit_fail_msg("sched_getaffinity: %s\n", strerror(errno));
-+	nr_possible = read_nr_possible();
-+	if (nr_possible <= 0)
-+		ksft_exit_skip("cannot read the possible CPUs\n");
-+	if (!narrow_cpus(&narrow, &allowed, NARROW_CPUS))
-+		ksft_exit_skip("no CPU to run on\n");
-+
-+	status = run_under_test(run_child_threads, 0, &narrow, &allowed);
-+	report(status, "mm_cid after a failed execve");
-+
-+	for (cpu = 0; cpu < CPU_SETSIZE && nr < NARROW_CPUS; cpu++) {
-+		if (CPU_ISSET(cpu, &narrow))
-+			widen_cpu[nr++] = cpu;
-+	}
-+	if (nr < NARROW_CPUS) {
-+		ksft_test_result_skip("%s: fewer than %d CPUs\n", widened, NARROW_CPUS);
-+		ksft_finished();
-+	}
-+	narrow_cpus(&one, &allowed, 1);
-+	/*
-+	 * Both changes of the helper have to land inside an execve. An attempt
-+	 * that skips does not end the case. The case skips only when every
-+	 * attempt skips.
-+	 */
-+	for (i = 0; i < 2 * ATTEMPTS; i++) {
-+		status = run_under_test(run_child_widened, (i * 37) % 1000, &one, &allowed);
-+		if (status == CHILD_PASS)
-+			passed++;
-+		else if (status != CHILD_SKIP)
-+			break;
-+	}
-+	if (i == 2 * ATTEMPTS && passed < i)
-+		ksft_print_msg("%d of %d attempts skipped\n", i - passed, i);
-+	if (status == CHILD_SKIP && passed)
-+		status = CHILD_PASS;
-+	report(status, widened);
- 	ksft_finished();
- }
--- 
-2.47.3
-
+>
+> Your mechanism fixes it with nothing but a table entry, patch below. Your
+> 10/200 ms delays work for this panel as well, so the change is data only.
+> Test details are below the --- line.
+>
+> Two notes for a v2:
+>
+> - v1 no longer applies to mainline: ebe5e0101995 ("HID: i2c-hid-acpi:
+>    restore touchscreen IRQ routing on HP OmniBook Flip laptops") now also
+>    sets ops.power_up, for ELAN2514 on three HP boards. The two quirks
+>    cover different devices; in my local rebase your setup call simply goes
+>    after that block.
+> - If v2 changes the table layout, I'll rebase the entry. Folding it into
+>    your v2 is fine with me too, whatever is easier for the maintainers.
+>
+> Thanks,
+> theo bousquet
+>
+> -- >8 --
+> Subject: [PATCH] HID: i2c-hid: acpi: Add HONOR MagicBook Pro 14 touchscreen power quirk
+>
+> On the HONOR MagicBook Pro 14 2025 (FMB-P), the FocalTech FTSC1000
+> touchscreen is never powered and does not work. Its ACPI node has no
+> _PR0, _PS0 or _PS3, and the power enable (GPP_A_12) and active-low reset
+> (GPP_E_2) are not described. Add it to the GPIO power quirk table.
+>
+> Signed-off-by: tsukasagenesis theozoeht@gmail.com
+> ---
+>
+> Applies on top of "HID: i2c-hid: acpi: Add Dell Latitude 7400 2-in-1
+> touchscreen power quirk" (v1), rebased onto current mainline:
+> https://lore.kernel.org/all/010201a1c63771e5-dbbba1f2-8a9f-4dbc-8901-c60927cf5a56-000000@eu-west-1.amazonses.com/
+>
+> Tested on an HONOR FMB-P (global, Core Ultra 9 285H), BIOS 1.18
+> (11/02/2026), with i2c-hid-acpi.ko rebuilt for 6.18.65 and 7.3.6:
+>
+> - stock ACPI tables: the touchscreen probes after a cold boot and keeps
+>    working across s2idle suspend/resume, no I2C errors
+> - with the DSDT override most users of this laptop run today (it adds a
+>    power resource and _PR0/_PS0 to the panel): no conflict, also across
+>    s2idle
+> - without the quirk on stock tables no touchscreen input device appears
+>
+> The Dell delays (10 ms / 200 ms) work here; the firmware's own PTPL
+> sequence for the sibling panel slots uses 2 ms / 100 ms, so they are on
+> the safe side. I kept the change to the table only.
+>
+> checkpatch --strict is clean; builds with W=1 using gcc and clang.
+>
+> AI notice: I worked this out with an AI coding assistant over a ~2 hour
+> session: firmware table analysis, comparing alternatives and the existing
+> quirks in this driver (yours and the HP OmniBook one), and preparing the
+> smallest change. I ran every test on the laptop myself and reviewed the
+> patch.
+>
+>   drivers/hid/i2c-hid/i2c-hid-acpi.c | 21 +++++++++++++++++++++
+>   1 file changed, 21 insertions(+)
+>
+> diff --git a/drivers/hid/i2c-hid/i2c-hid-acpi.c b/drivers/hid/i2c-hid/i2c-hid-acpi.c
+> index 91c3aa6..0822e58 100644
+> --- a/drivers/hid/i2c-hid/i2c-hid-acpi.c
+> +++ b/drivers/hid/i2c-hid/i2c-hid-acpi.c
+> @@ -71,6 +71,20 @@ static struct gpiod_lookup_table dell_latitude_7400_2in1_touch_gpios = {
+>   	},
+>   };
+>   
+> +/*
+> + * HONOR MagicBook Pro 14 2025 (FMB-P): the FocalTech FTSC1000 touchscreen has
+> + * no _PR0/_PS0, so it is never powered. Power enable is GPP_A_12, active-low
+> + * reset GPP_E_2.
+> + */
+> +static struct gpiod_lookup_table honor_fmb_p_touch_gpios = {
+> +	.dev_id = "i2c-FTSC1000:00",
+> +	.table = {
+> +		GPIO_LOOKUP("INTC105E:00", 108, "power", GPIO_ACTIVE_HIGH),
+> +		GPIO_LOOKUP("INTC105E:00", 130, "reset", GPIO_ACTIVE_LOW),
+> +		{ }
+> +	},
+> +};
+> +
+>   static const struct dmi_system_id i2c_hid_acpi_gpio_quirks[] = {
+>   	{
+>   		.matches = {
+> @@ -79,6 +93,13 @@ static const struct dmi_system_id i2c_hid_acpi_gpio_quirks[] = {
+>   		},
+>   		.driver_data = &dell_latitude_7400_2in1_touch_gpios,
+>   	},
+> +	{
+> +		.matches = {
+> +			DMI_MATCH(DMI_SYS_VENDOR, "HONOR"),
+> +			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "FMB-P"),
+> +		},
+> +		.driver_data = &honor_fmb_p_touch_gpios,
+> +	},
+>   	{ }
+>   };
+>   
