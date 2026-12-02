@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252617;
-	b=VixZc03PeGF7mmDV6qls5hSc0sKvVphx2oQEFTI//FurP3vF2/mIgMXjSwqAco9i1kEP
-	 pGAiLS7UkRu3Cr2lJvdVn+u4JbU6EC7N0UBEYQYlTLG4Fi+hJGdPYAH5BiseYGKlK2U82
-	 DwFshnjrQnU0svW/VqtZcd0Ocjv3BYxtEMR3QvzinQhabA5PqPH351eYfUAcYrEKfP3/C
-	 MeXYgnebRmyfBjuihRies7GztezLJArGS1SBO74vTjXrZTeQRQNchduh/UnWba5cvNu6q
-	 87viUXNGYwInhuslvHOCLshMxEKdskyMIUvh22ogHktCDL2Er8UlKONfap6ZprsP4dg==
+	t=1796252612;
+	b=M/EJyVRh/vrHP2LPWUVzQgJeTszGRizPrLIoKoJf/Sb0nPA2PNJ2gapeAksLpqCRWtT/
+	 KPB9WPqBxJJJKl5QCP+ecok2wfZqH2p5eyL2T4rE/Q1RDdHUOu71m4lPz/3VWuLV1GBQ7
+	 0W9v1wO2MZakbdFz/M0/4UdJ5yNW6k8oKfsb7otqRUVEkkkL4gmgf72vZ+JcI56pJIHr8
+	 hBE5EmOtXr6VEnkjZuNUa6J4QaqHMFMXepCOAqVXgsSvemOXilWb8oPPsaYxWGeyK0ENw
+	 ddql+Z3zTq712g3PyCLRbk7GO+g3O928Ny/aRLJ38NrW1cuaUwGAyD6oft/+5PJJung==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252617;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252612;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
-	b=kRPKwqcfvdHkfCxtbCTy1d6W0fJXsoAPdBGD1MCwIxoUGSH8XaHHUBDzlj9TmvayfUW6
-	 /dzWx7FK8QUuWTE5o5jKwcJBgytpr4aK4Wasl5NiIcZmFRiDcOdmJW5eDei6wQMY73bkv
-	 DG/+8OCHO50gesVsRXls/V6GTp37sg/Pvz+YetpfmdIhnssMBkLE6FKE3ZPUJ9yFF+8zh
-	 H2MoLBSdz45oiqk5BENgBWsTe1bLb5Li3EukYee0lvApOOIpW7JqxqTRk/YHDVsIpAFK+
-	 G7P4uXANcoZrdmuKx3T9QgVjPEmMCQLD9S+sYL71w9xc96f/PmD2/dFyzYvySTq8uLQ==
+	bh=mczNEhVPJl8/MIUVdMy9wfHSfUYpNvQK3dAx8NHOuOY=;
+	b=CBAtUO0JjlRdEltbAeVqtklglyWRbA/jhvZOanXyKrrfZwkArCsLWrPdloDbHv+pdDcx
+	 JsFTB3GGC3oSf2iee1Z5n9KA6SwPbrCYA0iwYV3ud8tpuhpV7FQ43F67h8xXwLz71DR3B
+	 nX/vf+QsKYb7YKpSxYTpc6Y7cQQhDUB4U3GmAUmSir805kN1lSk5cO02UvbNuKHKLEz91
+	 50IQnRuf4JCpziBwPMTfuybeHMBXhGu4V1NtZr0rtlBfoFbVFXs77WHURCHiRwPe3pM5k
+	 GTHWujpxfwqPhX/kdsG0v3pQmJk2oQJpqmnIajSuU9wbgGfTBQsDn3q55Y1s2UzDJtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="mErs/IHi";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lczwm7Su;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4AB606A6B9
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:03:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C4AB606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB134606A690
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:03:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB134606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mErs/IHi
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48dee593f18so13022968f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:03:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lczwm7Su
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-491846221ffso11934038f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:03:31 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796252615; x=1796857415; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796252610; x=1796857410; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
-        b=mErs/IHixZZHMeEDEQuKXj9u3nSB/lMf5V/Py8MZibV51DZdHv/x5KbM28rtiAB7m7
-         R2STcmcD7lXPWsdi9RfvL3P1SRRQz3xIMdqEOF0vxcGfD1/klG7CYg3TPVzlhhHPceYL
-         tznC+F2tcW438XLNhnljomQbAWOFQitTyrgVUdOc8wzmbPnCTvlMfaCivcaIWn50LfGX
-         8bE3EoFahRhg6dwb7izq6L91J49Z8u0xwnvT3lvQU9F00TWTKGL6KBS37nmH85ENNQAK
-         UScZQx/zF/rF/ipBl+XkjGn2kdNvjZ2IALoiVAhCBSR1vzZ/rS2uchTVWDpZBJ/BXHe0
-         0g9w==
+        bh=mczNEhVPJl8/MIUVdMy9wfHSfUYpNvQK3dAx8NHOuOY=;
+        b=lczwm7SuXNadfUdelGgzz+VCkBdL0jHgTH5NKAm5/9NKdvvjxS2+T6E4epHt2IRLPh
+         iRFFAcKMtyVB6hY4MGLIw5itTN/I8jIc1xFWr3onrMUfi3en/fYueEeHu6aREZtgRNeb
+         1c0xhBWnWykCscbl+cu47zinBynhjqJ1awcYAE0ICGaFlbGcAd+EaNerEPVIrRKX7Hr3
+         9YLjRtSx0CFLUNvcWSb0b5R+jMvc7K7pRqhrEXCishLuot4kkFPV6V6wgw08vtyI6EMY
+         ntOHbQnlRnsExuItRyj6sCYqIWfMLJp8FG/TlsyJgvaYIOUA3w2xM+1ExNo3kvgA+78d
+         PG3Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796252615; x=1796857415;
+        d=1e100.net; s=20260707; t=1796252610; x=1796857410;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=QQVSJb8VOnA2+z1pNrJBvAxtKedZaXYdLVbw1iXj8/8=;
-        b=swNs6otD7nt/cB8LTo57Hmf6AAxNIWoC+acYbg0jNgJTGSkml8CMegtGcPpufkjSdc
-         mNjhQ72MTqXgH7yijtsg/lHZMBCZRo6uYvS4R6SToqg3rznB4WCKLaKyXOqjlCEdeIo5
-         RBDb7LptBVwLkwsU34CSgaFfR5sx25DRTVzj+2iScx9mhtmpBBqe4qqmbxoDcSDgxSCS
-         kVmo6VGlt7fxibdcCi0GG3fi33ddri3+1g5/2iZExcPSpFUuRLjGw4hLGK8qftOisF7a
-         i3mpQcxn2UWxwqVXCVOd5BY5/n7AfNy34iV1xm2zuaNZRUjrX/O0dg70prD5ZN2nSG0Y
-         E39g==
-X-Forwarded-Encrypted: i=1; AL+hErH5QykgoTi1aKGNYDhVI6nioSSnuJZGDU8DmWkU2h83FmtJD7VTmdcVp26CTUNK9r5ObyZt4QyS+u9z2kM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gmCIT7Vyu/qKxdw+cqWaMOj5eA1ZverOBiiP6SLCSjMqcZZmV
-	Ul2agMk8xdWjHv4VZTFBfVp9zax1z2OkJSm727OdxxCcoPhsUqXHd+Io
-X-Gm-Gg: AZFdTZduoxSYpt1lAQvZX8CSOf/2ksPZk/p3bLmn5Wh3yKtYjjT3V6sPuQY9ZgZbWxv
-	2xL6rvIva1XV1AHMKUk/9DFOS4zaxYJ6yZNAwMp5tbH2bND+RzQvvYrGvZpErJEmlSAdpTuuIX/
-	is99LrT2s34Hk9TCVh5vocqzMCEwNCwR820jRb6cZuxju1L1ClePB8VqfzPidSiLcFqpX8Ncyq0
-	H+vGh7G8ITaYD3iey1CvS1tC9zYeRtE5u1o08hvIUcXY06PPqkC2OfPXDpL12c0vtLMaVSrkKBV
-	eCp3FTPkrj4YBXW9v8pHrXp28m6bWzcPRM1hzZBFFxBBMr606UhaO99EKPAIiMfOKbPAKqiRips
-	EaAkAYEyMDCCV5BpaJT5P5t1Fh6+mY53ennGTfIEowvL5jIm4vscZYZcjKV+RqXP+ldbH4ezmeK
-	5cGBGKhIOWDcySR9xgaNd/vPmt2QGN3CmYaFEmRTmRuIi7ne7bxt09/nPPlt4eYSYnaTA7ne7aO
-	U0dnt41XaECxnY2xM/gdiaKvOdR9NSvKYC6sJsZCYMHwB/vZoHJfXsNzv63gL1pJLR3kJXGMhF+
-	UIhdyhb6/lAIXSwQArXgCvgtPP+KT+W6HUsfNRXz
-X-Received: by 2002:a5d:5888:0:b0:48e:60ed:b012 with SMTP id ffacd0b85a97d-4abb514607bmr79409062f8f.57.1796252614936;
-        Wed, 02 Dec 2026 15:03:34 -0800 (PST)
+        bh=mczNEhVPJl8/MIUVdMy9wfHSfUYpNvQK3dAx8NHOuOY=;
+        b=EU6drQnDaNgYbJZnBtdV5/KCTbV8LboIR4sQmX0duCy5kuoDUCXq77cIjNzxOU7x+a
+         ithBBToi/d+W2YuhriUrqSKJ/k+JO+7voBDIGu3tzengtbFXzmFSc3yfWg2ffKtEP3kf
+         LlXNSajergJkeO97MteR3OK7zUUjx/JJg2S2EFeBAiDcKsZFixMB5Wx5NfEh79bIlHcn
+         KBfcoaYb5GwqPJnRa1EmM60gtmOLSq0h2VhgEGRBvEpBMWDDALq1+u7fixoyxQQhxAm/
+         qZI+M7xeFVg7TXift5+yskxxjkjvPttRUJeKA7oUo4aNn41pX4Q3Kv9YW3uL8FKFaBY4
+         zrxA==
+X-Forwarded-Encrypted: i=1; AL+hErHUMEQ0KzEqtxPMzjlmY8yXHGEx0dGEv09av38MgAGipPkeZC+d0vuYBwyhdwnlY+qZOeGophVt/Sq+0OY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+sZWd2DLqiHWIbZiq9BLlWz9WhdX+74CqxmtF8lvcDR5j9zOXT
+	/mW8yFZMGpJxtUb60WxksPbZfBVEMKW06o++nW7OYdiEAwcy0HPS/wZw
+X-Gm-Gg: AZFdTZe4SIernQUa/AZrh41ddF0MsYl1oZq8hSMFghjhdUZo6xxsMFoE0yln0/kNd5i
+	EgBrhhN58jtofN5JXLNm7iK9RgIaNYaGSeVtBeW/WSuIL9rWO7vPpSsKImrXBfRkdIMtNeL3SRh
+	X3KYdMeWQZ7aZVDRbauRWd50k7xvSu9apeufI9GDaJWf1maOvWda7u+Z05BrIZuxX3aafeZyLF2
+	sJG0If6W0luGvsSOh6u0GSba/TIEZNw4nqL22ZGpWzegEpqw4dIBsmwEDlmNt+H+X/SElbRZ+29
+	7dDcGw2ZnZ/S21fexV0eUGVSf7nXKFSxEJrfx8v87tZNTs1/kWI3Mlbj32n2xlkLNUXHE969UUJ
+	7z4AkE9P6mygR5vEyBQ1qf7tVWBwJV0v92hQWyikiEnY3NmgRYum25u7O3PX/Si+st/ERsRAeAA
+	UMKbK14Q+cIHOZhTE7LZ1m1Shlu6Pcoc+V8bsH+AEzJYg1IyWnFtJNeJ/qQvpkl4h6WYVh58Vt9
+	0yS7xxwZ3dSwGstsQzECLWOB28ptcD75RZTW71vSodu6shd7PIT0PW3n388kZ7I2md5g7bLA1Rr
+	qmt+OGU2eR5Z+YFxSLYqCVUTHK91nSMKGLPrP4aEuzbXzOvTHsNkTu8GgTtnuA==
+X-Received: by 2002:a05:6000:2506:b0:48d:ba3b:af36 with SMTP id ffacd0b85a97d-4abb47b0f64mr95538215f8f.37.1796252610257;
+        Wed, 02 Dec 2026 15:03:30 -0800 (PST)
 Received: from unknown.m0rf30.ray ([2a02:b021:8011:256b:d13a:b0f2:c168:28e9])
-        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm81180838f8f.2.2026.12.02.15.03.33
+        by smtp.googlemail.com with ESMTPSA id ffacd0b85a97d-4ab658e2c8csm81180838f8f.2.2026.12.02.15.03.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 15:03:34 -0800 (PST)
+        Wed, 02 Dec 2026 15:03:29 -0800 (PST)
 From: Gianluca Boiano <morf3089@gmail.com>
 To: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
 	Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
@@ -91,9 +91,9 @@ Cc: linux-media@vger.kernel.org,
 	David Heidelberg <david@ixit.cz>,
 	stable@vger.kernel.org,
 	Gianluca Boiano <morf3089@gmail.com>
-Subject: [PATCH v2 5/5] media: ccs: Apply rule-based manufacturer register blocks at stream start
-Date: Thu,  3 Dec 2026 00:03:02 +0100
-Message-ID: <6d953564d6a05776da4513e7fdbfdaf4132d06c9.1796251498.git.morf3089@gmail.com>
+Subject: [PATCH v2 2/5] media: qcom: camss: Look up link frequency from the sub-device on the CSI-2 link
+Date: Thu,  3 Dec 2026 00:02:59 +0100
+Message-ID: <5d19d927b932406078059b4365a796e1c49f141c.1796251498.git.morf3089@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <cover.1796251498.git.morf3089@gmail.com>
 References: <cover.1796251498.git.morf3089@gmail.com>
@@ -108,113 +108,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The static data rule based blocks were parsed but never used. Before
-streaming, write the base manufacturer register set again (undoing any
-earlier rule) and then the manufacturer registers of each sensor and
-module rule whose if-rules all match the current register values, e.g.
-binning_mode, which is already written at that point. This lets one
-static file carry settings that depend on the readout mode.
+camss_find_sensor_pad() returns the pad of the first sub-device found
+upstream of the CSIPHY that has the MEDIA_ENT_F_CAM_SENSOR function. This
+is the pixel array for a sensor that consists of several sub-devices, such
+as a MIPI CCS one, and the link frequency and the pixel rate are then
+looked up from the controls of the pixel array.
 
-Tested on a Xiaomi Mi A2 (Sony IMX376) with a static file whose base set
-is the 2x2 binned mode and whose rule on binning_mode 0 holds the full
-resolution deltas: both 2592x1940 and 5184x3880 stream correctly from the
-same file. Without the rule application full resolution output is corrupt.
+The pixel array does not have a link frequency control, and the pixel rate
+it has is the rate at which pixels are read out from the array, not the
+one on the CSI-2 bus. The link frequency used for the CSIPHY clock and
+the settle count and the pixel clock used for the VFE clock rate are then
+derived from the wrong rate. On Sony IMX376 that is 800 MHz instead of
+400 MHz at a 500 MHz link frequency, and the kernel warns:
+
+  v4l2_get_link_freq_ctrl: Link frequency estimated using pixel rate:
+  result might be inaccurate
+
+The controls describing the CSI-2 bus (V4L2_CID_LINK_FREQ and the CSI-2
+V4L2_CID_PIXEL_RATE) are those of the sub-device that transmits on the
+bus, i.e. the one that CAMSS has bound. Return the pad of that sub-device
+instead, as the other CSI-2 receiver drivers do.
+
+For a sensor consisting of a single sub-device the result is the same.
 
 Signed-off-by: Gianluca Boiano <morf3089@gmail.com>
 ---
- drivers/media/i2c/ccs/ccs-core.c | 72 ++++++++++++++++++++++++++++++++
- 1 file changed, 72 insertions(+)
+ drivers/media/platform/qcom/camss/camss.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/media/i2c/ccs/ccs-core.c b/drivers/media/i2c/ccs/ccs-core.c
-index acea07d90..db98590c1 100644
---- a/drivers/media/i2c/ccs/ccs-core.c
-+++ b/drivers/media/i2c/ccs/ccs-core.c
-@@ -1620,6 +1620,72 @@ static int ccs_write_msr_regs(struct ccs_sensor *sensor)
- 				   sensor->mdata.num_module_manufacturer_regs);
- }
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index c54185c93..cf86bf04d 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -4513,6 +4513,10 @@ void camss_disable_clocks(int nclocks, struct camss_clock *clock)
+  * camss_find_sensor_pad - Find the media pad via which the sensor is linked
+  * @entity: Media entity to start searching from
+  *
++ * The sensor pad is the source pad of the sub-device bound to CAMSS, i.e. the
++ * one that transmits on the CSI-2 bus. For a sensor made of several sub-devices
++ * this is not necessarily the pad of the pixel array.
++ *
+  * Return a pointer to sensor media pad or NULL if not found
+  */
+ struct media_pad *camss_find_sensor_pad(struct media_entity *entity)
+@@ -4530,7 +4534,7 @@ struct media_pad *camss_find_sensor_pad(struct media_entity *entity)
  
-+static int ccs_rule_matches(struct ccs_sensor *sensor,
-+			    const struct ccs_rule *rule)
-+{
-+	for (unsigned int i = 0; i < rule->num_if_rules; i++) {
-+		const struct ccs_if_rule *if_rule = &rule->if_rules[i];
-+		u32 val;
-+		int rval;
-+
-+		rval = ccs_read_addr_8only(sensor, CCI_REG8(if_rule->addr),
-+					   &val);
-+		if (rval)
-+			return rval;
-+
-+		if ((val & if_rule->mask) != (if_rule->value & if_rule->mask))
-+			return 0;
-+	}
-+
-+	return 1;
-+}
-+
-+static int ccs_apply_rule_list(struct ccs_sensor *sensor,
-+			       const struct ccs_rule *rules, size_t num_rules)
-+{
-+	for (unsigned int i = 0; i < num_rules; i++) {
-+		int rval = ccs_rule_matches(sensor, &rules[i]);
-+
-+		if (rval < 0)
-+			return rval;
-+		if (!rval)
-+			continue;
-+
-+		rval = ccs_write_data_regs(sensor, rules[i].manufacturer_regs,
-+					   rules[i].num_manufacturer_regs);
-+		if (rval)
-+			return rval;
-+	}
-+
-+	return 0;
-+}
-+
-+/*
-+ * Apply the manufacturer-specific registers of the matching rule based
-+ * blocks. The conditions refer to registers that are already set for this
-+ * stream (e.g. binning_mode). The base set is written first, undoing what a
-+ * previous stream's rules may have left in the sensor.
-+ */
-+static int ccs_apply_rules(struct ccs_sensor *sensor)
-+{
-+	int rval;
-+
-+	if (!sensor->sdata.num_sensor_rules && !sensor->mdata.num_module_rules)
-+		return 0;
-+
-+	rval = ccs_write_msr_regs(sensor);
-+	if (rval)
-+		return rval;
-+
-+	rval = ccs_apply_rule_list(sensor, sensor->sdata.sensor_rules,
-+				   sensor->sdata.num_sensor_rules);
-+	if (rval)
-+		return rval;
-+
-+	return ccs_apply_rule_list(sensor, sensor->mdata.module_rules,
-+				   sensor->mdata.num_module_rules);
-+}
-+
- static int ccs_update_phy_ctrl(struct ccs_sensor *sensor)
- {
- 	struct i2c_client *client = v4l2_get_subdevdata(&sensor->src->sd);
-@@ -1993,6 +2059,12 @@ static int ccs_enable_streams(struct v4l2_subdev *subdev,
- 			goto err_pm_put;
+ 		entity = pad->entity;
+ 
+-		if (entity->function == MEDIA_ENT_F_CAM_SENSOR)
++		if (v4l2_get_subdev_hostdata(media_entity_to_v4l2_subdev(entity)))
+ 			return pad;
  	}
- 
-+	rval = ccs_apply_rules(sensor);
-+	if (rval) {
-+		dev_err(&client->dev, "applying rules failed (%d)\n", rval);
-+		goto err_pm_put;
-+	}
-+
- 	rval = ccs_call_quirk(sensor, pre_streamon);
- 	if (rval) {
- 		dev_err(&client->dev, "pre_streamon quirks failed\n");
+ }
 -- 
 2.56.1
 
