@@ -1,59 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230811;
-	b=zVbS/IlRDmeOCjCXm/7J9Ri8M3HiRAtApmq5Ef/hn30kZOGtBImTaJ5hh14qXFSTxuHU
-	 H2p1aMntprfYHWNJP+FQjCOIQVTJzDovDAqLfWgHNOQDGxw4/6frqZpvEYBSeX+DtfloV
-	 YAMh/jl0vfd5yEbTsnRkJEDR8teTu7Cl4VsPdZdoFDyA+ghwoR8nept9eeqSlGZqqfvQM
-	 lJ9/payOktatSfpP+qes6tlVjfzuyQ5O1qpOMY9Y+Yy2UVpj7mkTtf18oT/YktK3RxIpB
-	 gEtsMAdo3JPGiPp90Nd+6PMYUp3JJVZptGYW5+IwPJ6P9gHVUSpb9qdhYU6p5FFQ7vA==
+	t=1796230808;
+	b=gV1u/sKVAo4SlLCF3hSnmicZU94hIo4cY7lcfPn30lCdyAew2ppMYKjCs/TnYGYqIMy6
+	 TWouR8RTfmU50G+IQSHVi+ymfjRC7YKhj/+CkWsEXpHKSmawD3hOYy0pFD7T37DZw2dgm
+	 YxpYk0jFsS6Xnqm6+Bnq4rI0iTutqja6qYBBi1BS2MLzqr0i/9Xodj4wqwezDN0Nd9GhN
+	 wTCKVhfNCJN4KQLMlpn6CoGNrfE7SiFimFUpRzqmr/QGl5mg+qIVAQkBlcm8smi4EHgBo
+	 e5KieFJfHbW0+lawH3gUGs03PJV6Gh3qoysigCWd8oS5MILgNCzBoKxpFhhdju4rgww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230811;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230808;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=IYss//3iNtOXnJg1zZgSnJy/+pSlZz45cTJ/YEJZI2Y=;
-	b=3bDeIYDD0hkM/yVljfa++tYtHM5Ye5wrnTQrRJUCbcbl2yFEub1oaNm3hfkgOZaQ1OKN
-	 WHsNjAq6mryXyICr7QR8F7Bhoez8Uoxop5MeRSLXG9wp0a6xjudmYc0iSgcDi6Bcs7eVj
-	 qMHOiUwmceqRXJlbuC3wiZrTrBhdONPU5wuP9S096KX/IFfqwzklibNZwuXo3NejTYfEg
-	 FNkaaqIs1pqww6xmhIPXfuuhgpud3JIKNrezL6QvkcSz4q4nFC+Nez0PJ4v5elYV6ofE4
-	 LpquI/HUcSVAC0Mdh6mEbchfUYhCvPGg+Jsl9GIdTdT2Vl5U0x8cYtd0HJiGA+tYT3Q==
+	bh=kFBMqxND/OsLIq4lBNuOO8wIX9tS8fLCLZIP1bLgW/o=;
+	b=EbKA62qdlN4jP3YCuyIt5QPahIEUe+rbQmyS9E2w/pewYfJqX028pnJyPAM3PHOgjXz1
+	 GcXr4v+koTI79rJlKK5SGDo0t7QUPAeGzQIMFkjhrsSPF/tlhuu1kKDM0KaA2gKMJkn2u
+	 FViWK+wb+wIIP3cEIRjCJEJaNXVL9rWs9YwzJjQRgJaUUmrGH4ljWTpEnEBEARxYbz1/J
+	 YUuCR4bGMu9rvK2MWHxiWFjtuTX1wnooF3bkHVZjG3Hrr0uYbqrWAQ518GlJxv3acXjYz
+	 KvzcCrIjO72UDtP+nyqXDObHdnqgmORPhSkdSxHHjG+QL/Irx3hkrLmpSVf7QX/GZRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgRuPZC6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaKzHedB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63D24606A329;
-	Wed,  2 Dec 2026 17:00:11 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KgRuPZC6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B2D111F000C1;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F16D606A323;
 	Wed,  2 Dec 2026 17:00:08 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XaKzHedB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 39EC91F00919;
+	Wed,  2 Dec 2026 17:00:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230810;
-	bh=IYss//3iNtOXnJg1zZgSnJy/+pSlZz45cTJ/YEJZI2Y=;
+	s=k20260515; t=1796230807;
+	bh=kFBMqxND/OsLIq4lBNuOO8wIX9tS8fLCLZIP1bLgW/o=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=KgRuPZC6V5AXr7UlIVv9WcVhW+1ahRHwc3Wj8bEHpW10UWbTC/zH8i4bqwEkQ9L6B
-	 PHVQ9imG8ABCWr7oJBDv2i7hA4YtyiAEni+CNzv6cZ3PR1+DE/y2CCza91tpTtK75z
-	 7XD7FyupUl2ubrhT2o0DbIZLRdKo0dyUKzumaDGQdfGvzpNXxAdvZ7vsC+b0HC5pAC
-	 YklZh7UdlRpl+azGD86XWJQUfguRSpmL6Nv3JSL5E7gQyBTG8eEDr8nesu7WVl3tW9
-	 8NXF3Gf99zL2/M/l+nUo/C5qZ7rcMbJYWdN2SWhlmX5qMhST+Etok/YAj0pvRCL1dw
-	 6AQM9BYJ6sy5Q==
+	b=XaKzHedBluyFGzGdWevav6BYy7qE//lwq/bX8CaV7BFoEmZEbe/ffKIQyhCciRbY+
+	 i+nvssyQtw3qFoS1Jpl2RxXH/EJsKK4Bb1DblmpK0gmghrdl2KR9Kr5fuT7kkcCid5
+	 u0pQlwlr2KeBbbi3Z1FnjT/KZMdIW39/lDwfCl6NG4s8SZ3mxgtXDGmpO/lyxJ5bFl
+	 h4KHnRQcRHJ3zoy8S+V+YFy9LwIlGJW5+w3p2PX5j2OBp+V/6rFG8883d29KsatoSt
+	 wiMXxtgq0wG7R4vAodvtQYM8gDXUcTPl9XQ2HLwTLyaTWBk+9tkT/sLwFHxWBNxUJ2
+	 +AlPrYm2YzSTA==
 From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>, 
- Gregory Clement <gregory.clement@bootlin.com>, 
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>, 
- "Rob Herring (Arm)" <robh@kernel.org>
-Cc: mfd@lists.linux.dev, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-In-Reply-To: <20261124-dtbs-marvell-v2-1-663009a769da@kernel.org>
-References: <20261124-dtbs-marvell-v2-1-663009a769da@kernel.org>
-Subject: Re: (subset) [PATCH v2 1/9] dt-bindings: mfd: Add Marvell
- AP806/CP110 system controller schema
-Message-Id: <179623080844.97699.6785988232213812599.b4-ty@b4>
-Date: Wed, 02 Dec 2026 17:00:08 +0000
+To: Lee Jones <lee@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Guru Das Srinagesh <linux@gurudas.dev>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ Jishnu Prakash <jishnu.prakash@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, mfd@lists.linux.dev, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
+ Dhruvin Rajpura <drajpura@qti.qualcomm.com>, 
+ Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>, 
+ Kamal Wadhwa <kamal.wadhwa@oss.qualcomm.com>, Oleg Keri <okerixx@gmail.com>, 
+ Burke Cates <burke.cates@gmail.com>, Christian Cortner <ccortner@gmail.com>
+In-Reply-To: <20261116-pm8010_i2c_support-v5-0-5626ba17c0fb@oss.qualcomm.com>
+References: <20261116-pm8010_i2c_support-v5-0-5626ba17c0fb@oss.qualcomm.com>
+Subject: Re: (subset) [PATCH v5 0/7] mfd: qcom-pm8008: Add support for
+ PM8010 over I2C
+Message-Id: <179623080244.97699.6096637841610640921.b4-ty@b4>
+Date: Wed, 02 Dec 2026 17:00:02 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,15 +72,29 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailer: b4 0.17-dev-80538
 
-On Tue, 24 Nov 2026 14:46:34 -0600, Rob Herring (Arm) wrote:
-> The Marvell AP806 and CP110 lack specific compatibles. Add a dedicated
-> schema for the Marvell AP806 and CP110 system controllers and their
-> child devices.
+On Mon, 16 Nov 2026 11:43:18 +0530, Jishnu Prakash wrote:
+> PM8010 is the next generation PMIC following PM8008 and has similar
+> functionality, providing 7 LDOs that power camera sensors and associated
+> hardware, with some differences from PM8008 LDOs. The series also adds
+> support for skipping interrupt configurations which is needed to support
+> SoCs where the PMIC's interrupt pin is grounded, such as Glymur.
+> 
+> Patch 1 adds the new compatible string for PM8010 over I2C
+> 
+> [...]
 
 Applied, thanks!
 
-[1/9] dt-bindings: mfd: Add Marvell AP806/CP110 system controller schema
-      https://git.kernel.org/lee/mfd/c/4e36685019a6
+[1/7] dt-bindings: mfd: pm8008: Add qcom,pm8010-i2c compatible
+      (no commit info)
+[4/7] mfd: qcom-pm8008: Drop GPIO support
+      https://git.kernel.org/lee/mfd/c/71f3d52e40a4
+[5/7] mfd: qcom-pm8008: Add PM8010 support
+      (no commit info)
+[6/7] dt-bindings: mfd: pm8008: Make interrupts optional
+      (no commit info)
+[7/7] mfd: qcom-pm8008: Tolerate missing interrupt
+      (no commit info)
 
 --
 Lee Jones [李琼斯]
