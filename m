@@ -1,78 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796253483;
-	b=xY1AVP45UHevmh/uMfzMLM4/0CD4Y3510IlpBN1CnHMpXwvMCh/thEyL/Ifk2/qxLePF
-	 qhr4eHlNgGhYE1oMdlxTey5tklK3kUIJPA20gl1JRykS8AOriIvqkb9kWffS/tqsCmyhs
-	 RahCvQBB46t60qb0kNG5Eoh1I3kIr/EjaOq70zxq+xbhA/tRzK3I17Pz26S+GR/gGfNmr
-	 M4HgoJXHgqQoDmfm4Yj6sky+cui4MlDMWSKDYyor7MXTl+T7YGMU8M+vcjuq6P9vWaei0
-	 HSEPwXSO16f3lLjaOhFNX34tbtr2vB4KLP8NVwMOIOot4xAufHfG6bar8MFtTf4nqKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796253483;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=ZexD9o0W74hxWqvekR+QmqSX1FOcwpx8JTWROkCbUqY=;
-	b=KXZiUU5WrWilPp53VAWZVnDZisIJQwaphWrOGghZ01APsk3kFWeicoXw2UNDnUK59kXx
-	 K7xf3MZ88Zj2/BzmRhCNZQyNcrX6zHq/9EK+FIzzh5M4Vu4R9JlanFE39+PBej262pVU4
-	 paPpIzkebD+Igz/qi8zNa5rxoZ3J0i3wiWewoWEod6TjkUZMM1ifVWFdYJcOXOF1xlqkV
-	 KXVE2Jwas8m4BEvBcMLUYCFwxwN/ht8rHCMUMzyoxivGPRLUWCWYTGRofW1TiQ+rXtXMj
-	 Rle5LBG46Qt1EAH8Ol/tLEXuy+cZcP/VGvo/esMUsfKu8FrrkMN55jaTgB/UBeg/rDw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGwpGQKv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90DFB606A322;
-	Wed,  2 Dec 2026 23:18:03 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bGwpGQKv
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796253483;
-	b=OAp4X7H/gPZ6qZXLoMybm1XbKhn6riYPNU9KWBYPodKiETWxcIoKh1QxTyYhUKU1M1lI
-	 BG3OTFYYrED7wAlkPHoglpjHboRAkFE+7p+5bBgsnfpKJw+sPa4Yq/fIbVHyez/T0p8J8
-	 l3Y9D7UIOUxT0MzdtIaeMbt5p1eS6uNCi6vdiCzNQRm30zKl+2HVGKMvVk0qwHWFmvqrC
-	 NOGwt5369IYKC0TBlo72j+tKUefpWeIuMRbujNfpd/hBGyjCYpfT3uJ2gkCWRnAkkFo7w
-	 SYcDdmkPMGCtswPizBqgyFj5rFKqHdUKV3lB0lEajYeGiS0XUsr9sOZTtzNo/5aKb4w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796253483;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=ZexD9o0W74hxWqvekR+QmqSX1FOcwpx8JTWROkCbUqY=;
-	b=TNCeVD1bqUEalW3/kDCVxBwqXPAiAdlbdreeivo5B1hMuq4pg261p4wh/fCb9T7z9G0J
-	 cHTEwl2MGiHG1kilIn85B/q7czWcniGviY97Xtr7pR/0WbYPD+69t/g1gkxf5qN7SKPe5
-	 nwDnQO0soUO5MtndNYUwBS9EnZeWLcOXFE5E3JK2vfbaWv8GTESsrNT5VddpchUIBT9BJ
-	 ErftRzW/TGpDGIfLLlPpuwTUR2nU2FaG3v+38IxSpgEz16aNP9LxpZOwaOe+i5dIvqIAW
-	 i6vKawP8M0GG8nsZdlwS5wD2XyK7EuqOju0u0nbGL9/smoES/RxJV2pwept4mTQ/lcg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796253867;
+	b=5gqsJYl92wE4NvhKZQMIFhEH5MsQWSWquJxOG7IMxc5ee5fwPIOOJ2YWPRRR5zXRvStV
+	 XwHe4CMHpYo3eroROt5QaeNS86wcHbjbnb0loNlKYnc3m2BZ+JsGLzKYAJLm05IL0Lzqf
+	 nttR6BpZUJsIlzHaHqMb6MfE6nssW8zlIarYyAoYjEEQIXQsbiT+ZI9CSI8fpRb/8r+2n
+	 dBnHIqdhDUmo5+EEzDUyjrx7C4SFnz985kj2CH2WjcpW8UJ7ouTa2RNnsK9+c0S7rqK6p
+	 tnpU0OwobwiT3wEgLha2J6Vl3n3y4kOVEP+xfnsI9Iv5mNjbF4+sht8gqnLKqdhJvKQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253867;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=kNr2mPSCQfeUHbUI6A1b6Bq2UUlTIfVmnE/xWCchA4o=;
+	b=0nHs5aKQIrPxCBqaUuhfPfS1PmfX+ToCLdA4WwIjesEMtWw2Ldx17F5QtVu+RVMpq8yY
+	 qsoYpjc0QVqv0nzlFIjf03u10d1DLtKrAesxD3XwDhKafk0G3BQhQjQoCsfb528pdhbM+
+	 pvpK4DHUkCXv7d9gaP6j5u5rAW3CFn7VERm6XZUMZrvmc9W0zRdnZABaDHvqtbG89y7AD
+	 w1YMOPAsyYwyTouGRpJwqNGP450mj42wqD/PuX8z24B8dvdZS62TuDqJO63RGVooOGO8Y
+	 bYwywOU1+E1iHicLZO5Jb1XrPPK6b5rNK1VzEzZlbt1eyd54uYx2rFpCIan6bkGDVpw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BkEtaV8m;
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B552D1F00893;
-	Wed,  2 Dec 2026 23:17:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796253483;
-	bh=ZexD9o0W74hxWqvekR+QmqSX1FOcwpx8JTWROkCbUqY=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=bGwpGQKvg1VI/XDo1dVW1XUjieSnaywItBsnzFsPoyv3DsMSq07uFd7kwKCY+RVK3
-	 KxOoY/xJhbJ1/CPs1QU3gFYB0g/eJ3bgMLAiXvCTkIzwlkWl/+T3KD3Sv0EPdChw8x
-	 zQRyrze8eSI8iqGGHlypQL/cuAxH0TcloxXNMCI4mvPXqGNVn6FjE4trXB6ARWFMgB
-	 KUHNVwQCwoj3xbnlyPD3WJoVtgckyc+rweJz8W28uBM/rjAltsc3VExvpJ/P6sTwyY
-	 jBrqrUD6ookB3dn2eSvaRSdumUbNE+sPpM3k6HzFX4Jt0hEVOdpPX/9slf4krufQ4q
-	 iU2uC+fkj3VmA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A6944F6D3;
-	Wed,  2 Dec 2026 23:17:53 +0000 (UTC)
-From: Peter LaDow via B4 Relay <devnull+pladow.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 15:17:47 -0800
-Subject: [PATCH v2] leds: rgb: lp5860: Fix DOTONOFF register offsets
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC481606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:24:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC481606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BkEtaV8m
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f0458cc9easo106129725ad.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:24:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=baylibre.com; s=google; t=1796253866; x=1796858666; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=kNr2mPSCQfeUHbUI6A1b6Bq2UUlTIfVmnE/xWCchA4o=;
+        b=BkEtaV8mnGN7Nsa8Pkhb72SUxki0RhrBdOB1NGi8Canu5uV7t+FQXaJpa9cMCYk6EB
+         SqQwcgJdBEZ0idVRwUjJ4YEghewXxLBiseQ3c5o2kUbBH3pkqnwCmu7snwW+CBDGLkhL
+         cKjhiHvDyKs3sTpetjZb6IBcVnbnq/u5b7FrReebNp7+48FYNN1WP3bL/HwG2GRWGRiP
+         bFhsXSXqXwfnh9OaxCALb3mzkBT0dJcttOJAtE7OYxfYj84Ux+ZZjD1wQ01SkAfOkBHS
+         v7onh6u+mZmYKmDeSyZzNwGtrYSKxE2UmRIDNoxAzWmmI5oC35aBf0xgcby1uxG8H/gn
+         CkOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796253866; x=1796858666;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kNr2mPSCQfeUHbUI6A1b6Bq2UUlTIfVmnE/xWCchA4o=;
+        b=kO3I5YGXpHLPRFQ3FOtW9cf7ygAnOzfO3Q0WXW8H41BTMDgcYCJS8YC8gvvEqYbBYv
+         U+WBE3R7R9CkktjbNo1DzwmwnKWHiBBUAPos/aIkd8lkNx1NXUlMCLXJPwtjri+CeDfD
+         fuH8jh0Y7jxP9G0gXmKbuCki8x5SMHD1X/AExqUXcsyAFP95cdIdCnfk3UGUg6/dtRKM
+         zv/fF2eu4QbgdKduEd56j0Ekt4aIQjpbsY5j0PIRImxWH/gI0YdhyQGeHdhuBPsVmMsg
+         GO9xo05TZROX+M1eI/mVA3/YYY5LqSM+1X93M4eqJQxLMO32b5J/49AD6AmZbbsJTTse
+         Jyuw==
+X-Forwarded-Encrypted: i=1; AL+hErG6RLdI3Tww18wafShdYmqtYt39V3Ug7wUcailC0jMuyzccOwGrBZfERL+3MOkrr+mdlHZJXKCc0WbaSgQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8sM13Nxx/ULELAZArwGFP9d1BO/6FBX/uq50xIosVDFO5aSGw4
+	w93MuLXyOt/I82LCZn2wS1tE0iIPIPPJbNnfCgqnd9ZVk2L4AHmEbdudj8+ylNQtmQ4=
+X-Gm-Gg: AZFdTZdMK9uwHhed5bKcBn3Mze5Q+wpnI8PbxHPb18XwCqkBJ7PTwhMOxw/6+I/mqWg
+	mnO9HGKdQgoGDJuDGh44EirFy2wQOHdtum6goYljSGa2PVnSHI7SjECrZ6I11mLqopjzFvt4vFy
+	JowvJymXX8S7+NBJmn0IxW62M2B3dTysab13NTCl/0mkrN6kCShNefYLgckwDhks2O1SQyfx/Wz
+	HRUX+z0Q+6zqghbAF/OdOtJxoWAveE7b6R5sJN5vnIEo4xUTeQ0HLJnHEyCbWZQdgI97Aah5DgC
+	AtApn/zVSJ/sQAJsOAMuyYpqLF7ckwWoH8AVzD6+2SjZDi/sAKC76FE0eF9mNNuwcuUZYPYAuLh
+	opPhCEzA3BblO9pLu0Yiqe3gyniTRwHdJQ35UQk9shnXLEb2Xdz6pQ4xRNsRDAWo5n/YH7Of+fT
+	ZZh1fQjwTqGk2AkNdNRzsmiztKuFFPv3htUD090tBRfVe0HOEOtlgrHNCreZUe+iCR5ZQH1yLXq
+	7fSxjEDM6bYAT5sP5hmN7j1fsotCOVrX2raM7BRpE3VFpuYAuZ68rjvUdC58YwClEdPoqZ0q4kd
+	jyiCfyIyWbIYR6fcXW6zq0QtMw==
+X-Received: by 2002:a17:90a:ec88:b0:3b3:b0f4:1bed with SMTP id 98e67ed59e1d1-3b41c8d4855mr39816587a91.19.1796253866069;
+        Wed, 02 Dec 2026 15:24:26 -0800 (PST)
+Received: from localhost ([71.212.200.170])
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5c78561fesm1294394a91.8.2026.12.02.15.24.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 15:24:25 -0800 (PST)
+From: Kevin Hilman <khilman@baylibre.com>
+To: Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>, 
+ Tony Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Andi Shyti <andi.shyti@kernel.org>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+ Paul Walmsley <paul@pwsan.com>, Russell King <linux@armlinux.org.uk>, 
+ Andreas Kemnade <andreas@kemnade.info>
+Cc: Sicelo <absicsz@gmail.com>, linux-omap@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org
+In-Reply-To: <20261110-i2c-sysc-v2-0-490cda69e350@kemnade.info>
+References: <20261110-i2c-sysc-v2-0-490cda69e350@kemnade.info>
+Subject: Re: (subset) [PATCH v2 0/3] ARM: OMAP2+: Convert OMAP3 I2C to
+ ti-sysc
+Message-Id: <179625386502.703815.14219477543642588260.b4-ty@b4>
+Date: Wed, 02 Dec 2026 15:24:25 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,92 +107,34 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-fix-lp5860-dotonoff-register-offset-calculation-v2-1-341a53c20e6a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABqnEGsC/7WOTQ6CMBBGr0K6dkxbLT+uvIdxUcoATQolbW00h
- Ls7cAQTl+9L5r1ZWcRgMbJbsbKA2UbrZwJ5KpgZ9Twg2I6YSS5LISSH3r7BLaouOXQ++dn3PQQ
- cbEwYgCBiAqOdeTmdyAVtq1QppW6aSjGyLgFJcRQfT+KRLn34HA9ksa+/t7IAAWgEVnV9lZea3
- 4dJW3c2fmJ7K8s/+rdt+wI7/Tc1TgEAAA==
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- Griffin Kroah-Hartman <griffin@kroah.com>, 
- Steffen Trumtrar <s.trumtrar@pengutronix.de>
-Cc: linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Peter LaDow <pladow@gmail.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796253472; l=2632;
- i=pladow@gmail.com; s=20261120; h=from:subject:message-id;
- bh=dZ+dUNKTEMup1VDjKMDeqPZo++x0AN5wT4HaR6jFdTc=;
- b=xH354PWy7iVBsXHBejIa8kfvEq0mZkOp5XmU5IP+WiKcMhFK7q7g1KEb324vrOPTmou+jMl1l
- 4glzA0OnKd3CO1K/bIvfVqHz99WvUoLvQVEb2ycwqN9ZtyjAZStAx3F
-X-Developer-Key: i=pladow@gmail.com; a=ed25519;
- pk=GEdL9uXOAV0PnykeFpXX87oqKs0/Ac0qAUc4Oow7WN4=
-X-Endpoint-Received: by B4 Relay for pladow@gmail.com/20261120 with
- auth_id=1585
-X-Original-From: Peter LaDow <pladow@gmail.com>
-Reply-To: pladow@gmail.com
 Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.16.0
 
-From: Peter LaDow <pladow@gmail.com>
 
-In the TI LP5860, the 18 current sinks for each scan line are spread
-across three 8-bit registers (Dot_onoff0..2 for L0, Dot_onoff3..5 for
-L1, and so on, with bits [7:2] reserved in the third register of each
-line). The current driver assumes the dot enable bits are tightly
-packed across consecutive registers without padding, resulting in
-incorrect register offsets and bitmasks for lines after L0.
+On Tue, 10 Nov 2026 21:56:02 +0100, Andreas Kemnade wrote:
+> During suspend on OMAP3, I2C suspend oopses. This is a longer standing issue,
+> in the past I mostly tested runtime suspendidle behaviour on that platform
+> (including uart autosuspend). A change in the I2C driver fixes some corner
+> cases in pm for ti-sysc based systems, but breaks systems using the deprecated
+> ti,hwmods property.
+> To avoid that maintainance overhead, convert the i2c definition
+> First fix the I2C quirk needed for these older chips. OMAP2 stuff
+> is not touched due to its planned removal.
+> After OMAP2 is removed, arch/arm/mach-omap2/i2c.c can be removed, too.
+> I may try to check again if there is some safe fix in omap_device.c
+> but changing things there has a very high chance of unexpected side
+> effects.
+> 
+> [...]
 
-Calculate the target scan line first to determine the base register
-offset for that line, then compute the sub-register offset and bitmask
-for the current sink.
+Applied, thanks!
 
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=222303
-Fixes: f0a66563aa2d ("leds: Add support for TI LP5860 LED driver chip")
-Signed-off-by: Peter LaDow <pladow@gmail.com>
----
-Changes in v2:
-- Remove the long ASCII register table and inline comments
-- Wrap the register offset calculation to stay under 100 columns
-- Include <linux/math.h> for DIV_ROUND_UP
-- Add Closes: tag for Bugzilla #222303
-- Link to v1: https://lore.kernel.org/r/20261120-fix-lp5860-dotonoff-register-offset-calculation-v1-1-ec1e78842380@gmail.com
----
- drivers/leds/rgb/leds-lp5860-core.c | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/leds/rgb/leds-lp5860-core.c b/drivers/leds/rgb/leds-lp5860-core.c
-index e21d5f2302be..6310fb21894c 100644
---- a/drivers/leds/rgb/leds-lp5860-core.c
-+++ b/drivers/leds/rgb/leds-lp5860-core.c
-@@ -8,6 +8,7 @@
- #include <linux/led-class-multicolor.h>
- #include <linux/module.h>
- #include <linux/mutex.h>
-+#include <linux/math.h>
- #include <linux/of_platform.h>
- #include <linux/property.h>
- #include <linux/regmap.h>
-@@ -21,8 +22,13 @@ static struct lp5860_led *mcled_cdev_to_led(struct led_classdev_mc *mc_cdev)
- 
- static int lp5860_set_dot_onoff(struct lp5860_led *led, unsigned int dot, bool enable)
- {
--	unsigned int offset = dot / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
--	unsigned int mask = BIT(dot % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
-+	unsigned int line = dot / LP5860_MAX_LED_CONSTANT;
-+	unsigned int channel = dot % LP5860_MAX_LED_CONSTANT;
-+	unsigned int reg_per_line = DIV_ROUND_UP(LP5860_MAX_LED_CONSTANT,
-+						 LP5860_MAX_DOT_ONOFF_GROUP_NUM);
-+	unsigned int offset = line * reg_per_line +
-+			      channel / LP5860_MAX_DOT_ONOFF_GROUP_NUM;
-+	unsigned int mask = BIT(channel % LP5860_MAX_DOT_ONOFF_GROUP_NUM);
- 
- 	if (dot > LP5860_MAX_LED)
- 		return -EINVAL;
-
----
-base-commit: 5d3bdf40e316f47e7e3f8220b97bbec658852a96
-change-id: 20261120-fix-lp5860-dotonoff-register-offset-calculation-bb55622a9975
+[2/3] ARM: dts: ti/omap: describe omap3 i2c via ti-sysc
+      commit: efcd493d813c3eefa7a769382b3406b658636a89
+[3/3] ARM: OMAP2+: remove i2c from OMAP3 hwmods list
+      (no commit info)
 
 Best regards,
 -- 
-Peter LaDow <pladow@gmail.com>
-
+Kevin Hilman (TI) <khilman@baylibre.com>
 
