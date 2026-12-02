@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234686;
-	b=KquR3upZ4v9L9ji13RoSiqkyAHq1qUvpjzZJoqf6GXxvRjwbu8TkkS1Atv+SToTlXQ6a
-	 gi+UlM25WcCqOeLTQ91hpnWX4/J+g8XKDJKh/NEDljYLeyv7IPhSncv75y55CiZtnNbSS
-	 P8dNUfBPIPTu5Ow5lwdRByA9AugT5EUZnAAFA9WI6ztcdW9GvV56khkdtUA/V1Evrj/H1
-	 fW2pWOdlXXmAoRPqH/jvhtJHeQT/ZDcT9mtWwRcCKmHTOwmaWEJJFuMmf3mMs5nEWldvE
-	 teS0/lJ5mMysii6bzIoDhLob8gAXaJ8RjvulhVUWQFsJe/tD8GO2SLbGB+41yky+tJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234686;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=aIGvAn8WrdU9JDvXfl+/AQKxF15m6uL6uKyrPtEW7kM=;
-	b=K/uMixuYg3lI9t0oinW8mTemjcbpsDD8N8gVkDgTgzGzSpqhQuYqwvusmtK1kStxrXqa
-	 gOkzg9iRyMw35xQ+sjs4a7QhbRC5hmelYlZ8dyqU0VPRcycf/VZ1/UwvSSl92HFL6qqG0
-	 BWnyw+DVXWJz5F8daEibDpq7W62p8bmypLl/R+iC6Ak0W9Tgkb1YLq1FY1COp7oa21cd5
-	 7pJVue/TykCTPPnEWEM9JL27TOm6Zivj5sc3UihqmJqAJ+QS9cioTppFW/7u7HloQWYei
-	 qLOk7VVM7kixO82DlbdvulzwWIrAo64P7pLmYuzGn2iTvJLk3FEotc6nh7e/Chlv7fQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796234690;
+	b=Dcg37eAkxmvEyq70h4LaogPkOJT4hVnFVlaHoQ9NY4hXBoVDlUVoxAQpVxkeSKYSZkFA
+	 SK/XfPyGHFugvdiCvTgkYJyH0TPY7mWvIIKUf7J8Brfd5vNP5T+2sbV0RIvEC28aroOWM
+	 rNb4KabVPYM1weAkT71/wphSKnQPASL/zVJeNJZm+rQnZmPDZdIVkUnFp+zCez3+c832k
+	 vUruiuOpWo3xwMn1c/mKHky9KtdWb5tQf3kdHOwuHtVr5L5NEbepO3nB0Vk3oq1wL6L6C
+	 NKXlwEExHJzrgetqlfxbHtw0oQqFSaUlz9aPW526PLeIHZ/HOI5wQkOpOQXI8EMgi7A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234690;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=v1Qg07BkiJgne8TEBg5RyNMjHRaTPMkA1U4A3ggEpZ4=;
+	b=179vBo23tfDOltlENO7VUgnhgkRCFE/sl5CKIGTuos/NPSrpVd0STJkEY9KFrKZZjdSC
+	 swxP1ufEuTqSu1ow+Rr+3YVx9SCOSFkldJ5JYEH3xpOz1rb9SUN0XnThNsdnRdE4Qc7fL
+	 muk8bpEI1WZjMgAQAVMC5kglh7HkvsA6L8q4ja3ReW0Y9klIafNUnClq8qPpt1eizEr3J
+	 l24U3wS4V7ggdVmuPtC2ZJFLXO+49eSduH77XI7PKPQNu9y9J77mj7qhuja2iUdHhl6yN
+	 Iz/QoChFnkYDa32/bLX5jsoE1SSUNnmGm8HaCyaoAl6bcgMRAAsg7/4nOxmmtODiHPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FyTDYZOn;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 208DC606A330;
-	Wed,  2 Dec 2026 18:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 208DC606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1404:c8fc:172c:e560:a116:623] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYoh1-00BMWx-2y;
-	Wed, 02 Dec 2026 19:04:35 +0100
-From: John Crispin <john@phrozen.org>
-To: Stefan Roese <sr@denx.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v5 3/3] i2c: mt7621: add support for Airoha AN7589
-Date: Wed,  2 Dec 2026 19:04:30 +0100
-Message-Id: <20261202180430.3572052-4-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202180430.3572052-1-john@phrozen.org>
-References: <20261202180430.3572052-1-john@phrozen.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50492606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:04:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50492606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FyTDYZOn
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b51389f58cso147663157b3.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:04:50 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796234689; cv=none;
+        d=google.com; s=arc-20260327;
+        b=n/fcreAeHj43rfXTnbOqDXlyTnOTLaSML3wP0bgI33es/2IERPI37AbAJnuFcCUauE
+         7BvoEwv2SZinQdFIh3oUIwyiDn+kkexxOUNDSW6TA7ls5dBvOU7j6nSzC/JO/Oa8GNuE
+         wXDoJCw8cHkeDRWTwq0NnVmX5TW1e5ZapL9g9/pQNGZi1wLrRjl8+Ynnywvxw34Rs/fH
+         evA2mFOhrOfCbI5oljwecCBH/54PzQpzpJOuT36kyz7bvnUqAWUHQmYQanhFTrpyqdnq
+         /Fqe9zxHbUsPtcrsZgUDLk1hFcVDOat2vRT6BuplZh+Fx/RjlD5YhZcj+ObVZeCBNotR
+         NrOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=v1Qg07BkiJgne8TEBg5RyNMjHRaTPMkA1U4A3ggEpZ4=;
+        fh=XqcUldX8AOe7wOvhnG/mi+nVwpNa1sJZ1r43DeRFcck=;
+        b=CHoANWN+C8leoJaW79hDu8DR45+AqL5xksM/znRafLAvyc6qvCFY1J6lTR1hwqaoqs
+         JbkMQqBirJouuKREq7Htrtiz0fTyDOeLM812UQyY+1l9YLWJtpvvx2VjzChsHzfS98Wf
+         WxJn06NkHdpHY8nD9Q4SoK/6rLaz/nYBe/8zGUq0Kmp2qLOCVZSsDAcjdXGAv8pHhVwB
+         BcEXh1jsYNXKL3q6JEG7zTAMSvRcJl5k4RZVZkeBVpce5mfBv9+Jl883YzMDiS81MQBN
+         JO1u+i7oGzfvmrGOUL5gld4nl78IoXWxVzcH3qiOZ0mom5X1JcB806W4loTqBGKV2ov9
+         GSPQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796234689; x=1796839489; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=v1Qg07BkiJgne8TEBg5RyNMjHRaTPMkA1U4A3ggEpZ4=;
+        b=FyTDYZOnRQKpFVfJk2s8SvLjCe/M7o6zdzFtNuxujF49Z6IzuchReF3E37RwPpIuL9
+         y42AFTwKzli4JbAv7AxCmEUNQ5WRsb+SJzWgV6203x1g0gkIBGAJCliiD0UTsKHX8k2U
+         rkZ7tQard2X98X2LI6iq8vcUesyu281OJFi6xL6WkUVGcJ7EnlyNzlrc7nCIw0bATuEI
+         g+ae87hIPZGaFgpLDT9A//YdUrdP9DIYT0xbPWgL+vlmcdFr1a2tEB4RWSjbDZYsl8KS
+         tIFP7CjOj8Ck7xlcpZABn2Z24jvelOD7v+eVx4r0GTI2bvzBZpcu1G+/UPWWX22Xt/pk
+         ScNQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234689; x=1796839489;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=v1Qg07BkiJgne8TEBg5RyNMjHRaTPMkA1U4A3ggEpZ4=;
+        b=T6eR1kHSrCYyXD8qQAbdov8iUHn9xX9IVNY3qdY+uDGxH9EloKRiC+SaHZu1XWas+R
+         fiS9ivE4wumWuitDFT3XBnTbtViV4YbCFGUBQ8T1FQt5HyZu2+gUqqKk11ND6qvbGIZj
+         zGXJfksH2X/MIpkid58v/E5GFeY4a+ZClE1Y+bz5wuqgvyrDzG9wDIj6Kn1ObB32LNNj
+         N3CMFic0WNGy1x2rRnUUrQf8wdyGQoNBQRMXtkJ5hLNwKdkYZ1EMd9DeIX2MvRAk9EyY
+         +BJ4MgW//rBT/wckE3XRseBmcAQ5cWpW4uw1mFKY+affH908F0iie1coL0vjbBhzz8if
+         x2PQ==
+X-Forwarded-Encrypted: i=1; AL+hErFeIaTEcWpm+mYJLgf2urEnmvVgDpjLqXk+q9yIyc51/AbLnq5jZ3Rh70wtp9QG8+TaYXUgc33CtIFrpmY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+r73Lp2TC0pSIIJ/khDhrLMm5S+OuQ8AsHz10dKXyaMMOPsjoq
+	vdoonmHSChOaRka7Hp6pnQdPdGau8ou8PAS+4NyqH+l9YvLG70JoWoM/WBH1ngYe4qKYp1LRyxX
+	TW5YMErRSc7npBoN/cLqH6YlRcHk225fshdCL
+X-Gm-Gg: AZFdTZfvLcB4IDP6KHyKfcIuWKt1U8OY4f369wUXmhbAQVr5tS5VDgyvHDfmBgb/VMX
+	sG0O9STKWiv3ZDy2I8DjgSt7nmYepdgqDkh9lF7s7SpFgxQ674SeQBuUQAEX8LrVzxXnsnNGCUB
+	Ji7BABsbNtXDkHxQRN6Y1fIvKMHNAk7d9JPRmyxAA4SdZiew0xbOUZGc/2XjtXv5NBRJSp1BgEp
+	ZyQIaBjBF2TnCjueaGEgeifSzVdwPxT/byuK4n5gDQQVg5bZ8J5OL6urJrAqrOK3kj5h3ye5rtg
+	XxlOTI6PHi/vVfbVLulZpOXsrIFR8mlfz8AE3m1w881co/C9Q+o+i2Lb1P4Wkl1kESM30kKdtiy
+	YBYIxo60l1PDD4H7SyZiD9pjKrtEBmA986wrT9A==
+X-Received: by 2002:a05:690c:e003:20b0:8b5:240a:1b12 with SMTP id
+ 00721157ae682-8b5240a1d93mr125053707b3.22.1796234689297; Wed, 02 Dec 2026
+ 10:04:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,173 +104,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261125125719.2565828-1-congnt264@gmail.com> <179568526384.32537.11533501956407076839@kernel.org>
+In-Reply-To: <179568526384.32537.11533501956407076839@kernel.org>
+From: =?UTF-8?B?Tmd1eeG7hW4gQ8O0bmc=?= <congnt264@gmail.com>
+Date: Thu, 3 Dec 2026 01:04:37 +0700
+X-Gm-Features: Aa3M54qpFJ9ZnhraIwfbiWFAtBbGbEjo8Ou1Ac5e9uCjhDdaaTGeWkHesvf8LK4
+Message-ID: <CAJpJ=GtDnHDRQubN1H7jjEzXBqcCAbRP4kKkAS9UncnpFCZy7g@mail.gmail.com>
+Subject: Re: [PATCH v2] leds: rgb: ktd202x: allocate the LED array for the
+ chip's LED count
+To: Lee Jones <lee@kernel.org>
+Cc: Pavel Machek <pavel@kernel.org>, =?UTF-8?Q?Andr=C3=A9_Apitzsch?= <git@apitzsch.eu>, 
+	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The Airoha AN7589 carries this controller with a second control
-register at 0x68. It holds a 16 bit clock divider selected by
-SM0CTL2_SCL_DIV_SEL, wider than the 11 bit field in SM0CTL0, and SDA
-wait control. Like the AN7581, the AN7589 runs without SCL stretching.
+On Wed, Dec 2, 2026 at 9:16=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+>
+> On Wed, 25 Nov 2026, Cong Nguyen wrote:
+>
+> > ktd202x_probe() allocates chip->leds[] with one entry per LED child nod=
+e.
+> > The allocation helper sets chip->num_leds to that count, but probe then
+> > overwrites it with the number of LEDs the chip supports (3 for KTD2026,
+> > 4 for KTD2027).
+> >
+> > If the firmware describes fewer LEDs than the chip supports,
+> > ktd202x_chip_in_use() reads entries past the end of the allocation each
+> > time a brightness is set.
+> >
+> > Allocate the array with the number of LEDs the chip supports, and set
+> > chip->num_leds right after the allocation, because the helper only sets
+> > the counter on compilers that support __builtin_counted_by_ref. Entries
+> > without a firmware node stay zeroed.
+> >
+> > Fixes: 0ebdb7210943 ("leds: Add ktd202x driver")
+> > Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> > ---
+> > Changes in v2:
+> > - Set chip->num_leds explicitly after the allocation. v1 relied on
+> >   devm_kzalloc_flex() to set it, but on compilers without a working
+> >   __builtin_counted_by_ref() the helper does not set the counter, so
+> >   num_leds stayed 0 and probe failed with -EINVAL.
+> >
+> > v1: https://lore.kernel.org/r/20261124095707.3852724-1-congnt264@gmail.=
+com
+> > ---
+> >  drivers/leds/rgb/leds-ktd202x.c | 9 ++++++---
+> >  1 file changed, 6 insertions(+), 3 deletions(-)
+> >
+> > diff --git a/drivers/leds/rgb/leds-ktd202x.c b/drivers/leds/rgb/leds-kt=
+d202x.c
+> > index f1822281c3e6..bfb28c38ba14 100644
+> > --- a/drivers/leds/rgb/leds-ktd202x.c
+> > +++ b/drivers/leds/rgb/leds-ktd202x.c
+> > @@ -533,6 +533,7 @@ static int ktd202x_probe(struct i2c_client *client)
+> >  {
+> >       struct device *dev =3D &client->dev;
+> >       struct ktd202x *chip;
+> > +     unsigned long num_leds;
+> >       int count;
+> >       int ret;
+> >
+> > @@ -540,10 +541,14 @@ static int ktd202x_probe(struct i2c_client *clien=
+t)
+> >       if (!count || count > KTD202X_MAX_LEDS)
+> >               return dev_err_probe(dev, -EINVAL, "Incorrect number of l=
+eds (%d)", count);
+> >
+> > -     chip =3D devm_kzalloc_flex(dev, *chip, leds, count);
+> > +     num_leds =3D (unsigned long)i2c_get_match_data(client);
+> > +
+> > +     chip =3D devm_kzalloc_flex(dev, *chip, leds, num_leds);
+>
+> Shouldn't the array only be as large as the number of LEDs actually
+> defined in the firmware ('count'), rather than over-allocating for
+> unused channels?  Looking at the driver, 'chip->num_leds' is used both
+> as the hardware channel limit in ktd202x_add_led() and as the array
+> bound in ktd202x_chip_in_use() and ktd202x_probe_fw().
+>
+> Why not keep 'chip->num_leds' as the actual number of allocated LEDs
+> ('count'), and check the hardware limit against
+> i2c_get_match_data(client) during probe?
+Hi Lee,
 
-Add match data for the AN7589 with a flag for the extended divider.
-The extended divider is set up before the controller is enabled, and
-the SM0CTL0 divider stays zero. With the extended divider and the
-200 MHz clock the bus runs from fast mode plus down to about 3 kHz,
-where the SM0CTL0 divider stops at 97.7 kHz.
+Thanks. This is already fixed in for-leds-next by 8cc3cc7d69ae ("leds:
+rgb: ktd202x: Fix an
+out-of-bounds read with unused channels"), which allocates one entry
+per channel. Please
+drop my patch. Sorry for the noise.
 
-Signed-off-by: John Crispin <john@phrozen.org>
----
-Changes in v5:
-- Rebased on next-20261201, which has commit 036099c2e588 ("i2c:
-  mt7621: limit SCL_STRETCH only to Mediatek SoC"). The match data and
-  the SCL stretch flag come from that commit now, so this patch only
-  adds the flag for the extended divider and the AN7589 entry.
-
-Changes in v4:
-- Read the clock rate after the declarations (Andi).
-- Fail the probe for a clock rate of 0. The divider wrapped before
-  (Andi).
-- Round the AN7589 divider up, so the bus never runs faster than
-  clock-frequency. The dividers for 100 kHz, 400 kHz and 1 MHz with
-  the 200 MHz clock do not change (Andi).
-- Link to the review: https://lore.kernel.org/r/aw7RHNwER6VvW7Is@zenone.zhora.eu
-
-Changes in v3:
-- Cap the bus rate at 1 MHz instead of the divider from below, so the
-  limits are constant and a clock rate below 1 MHz cannot wrap the
-  divider. Same divider for every valid rate (kernel test robot,
-  sashiko).
-- Link to the report: https://lore.kernel.org/oe-kbuild-all/202611140348.p9TnfxBF-lkp@intel.com/
-
-Changes in v2:
-- The extended divider supports bus rates down to about 3 kHz with
-  the 200 MHz clock. The SM0CTL0 divider stops at 97.7 kHz.
-- Set up the extended divider before the controller is enabled. The
-  SM0CTL0 divider stays zero.
-
- drivers/i2c/busses/i2c-mt7621.c | 52 ++++++++++++++++++++++++++++-----
- 1 file changed, 44 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
-index 67b053d3f57e..a0da5e522288 100644
---- a/drivers/i2c/busses/i2c-mt7621.c
-+++ b/drivers/i2c/busses/i2c-mt7621.c
-@@ -10,6 +10,7 @@
-  * (C) 2014 Sittisak <sittisaks@hotmail.com>
-  */
- 
-+#include <linux/bitfield.h>
- #include <linux/clk.h>
- #include <linux/delay.h>
- #include <linux/i2c.h>
-@@ -18,6 +19,7 @@
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/reset.h>
- 
- #define REG_SM0CFG2_REG		0x28
-@@ -28,6 +30,7 @@
- #define REG_PINTEN_REG		0x5c
- #define REG_PINTST_REG		0x60
- #define REG_PINTCL_REG		0x64
-+#define REG_SM0CTL2_REG		0x68
- 
- /* REG_SM0CFG2_REG */
- #define SM0CFG2_IS_AUTOMODE	BIT(0)
-@@ -54,11 +57,18 @@
- #define SM0CTL1_MODE_MASK	(0x7 << 4)
- #define SM0CTL1_TRI		BIT(0)
- 
-+/* REG_SM0CTL2_REG */
-+#define SM0CTL2_DATA_WAIT_SDA	BIT(18)
-+#define SM0CTL2_INIT_WAIT_SDA	BIT(17)
-+#define SM0CTL2_SCL_DIV_SEL	BIT(16)
-+#define SM0CTL2_CLK_DIV_EXT	GENMASK(15, 0)
-+
- /* timeout waiting for I2C devices to respond */
- #define TIMEOUT_MS		1000
- 
- struct mtk_i2c_data {
- 	bool have_scl_stretch;
-+	bool ext_clk_div;
- };
- 
- struct mtk_i2c {
-@@ -102,7 +112,13 @@ static void mtk_i2c_reset(struct mtk_i2c *i2c)
- 	 * Don't set SM0CTL0_ODRAIN as its bit meaning is inverted. To
- 	 * configure open-drain mode, this bit needs to be cleared.
- 	 */
--	reg = ((i2c->clk_div << 16) & SM0CTL0_CLK_DIV_MASK) | SM0CTL0_EN;
-+	reg = SM0CTL0_EN;
-+	if (i2c->data->ext_clk_div)
-+		iowrite32(SM0CTL2_SCL_DIV_SEL | SM0CTL2_DATA_WAIT_SDA |
-+			  FIELD_PREP(SM0CTL2_CLK_DIV_EXT, i2c->clk_div),
-+			  i2c->base + REG_SM0CTL2_REG);
-+	else
-+		reg |= (i2c->clk_div << 16) & SM0CTL0_CLK_DIV_MASK;
- 	if (i2c->data->have_scl_stretch)
- 		reg |= SM0CTL0_SCL_STRETCH;
- 
-@@ -270,23 +286,41 @@ static const struct mtk_i2c_data i2c_an7581_data = {
- 	.have_scl_stretch = false,
- };
- 
-+static const struct mtk_i2c_data i2c_an7589_data = {
-+	.have_scl_stretch = false,
-+	.ext_clk_div = true,
-+};
-+
- static const struct of_device_id i2c_mtk_dt_ids[] = {
- 	{ .compatible = "mediatek,mt7621-i2c", .data = &i2c_mt7621_data },
- 	{ .compatible = "airoha,an7581-i2c", .data = &i2c_an7581_data },
-+	{ .compatible = "airoha,an7589-i2c", .data = &i2c_an7589_data },
- 	{ /* sentinel */ }
- };
- 
- MODULE_DEVICE_TABLE(of, i2c_mtk_dt_ids);
- 
--static void mtk_i2c_init(struct mtk_i2c *i2c)
-+static int mtk_i2c_init(struct mtk_i2c *i2c)
- {
--	i2c->clk_div = clk_get_rate(i2c->clk) / i2c->bus_freq - 1;
--	if (i2c->clk_div < 99)
--		i2c->clk_div = 99;
--	if (i2c->clk_div > SM0CTL0_CLK_DIV_MAX)
--		i2c->clk_div = SM0CTL0_CLK_DIV_MAX;
-+	u32 bus_freq = i2c->bus_freq;
-+	unsigned long rate;
-+
-+	rate = clk_get_rate(i2c->clk);
-+	if (!rate)
-+		return -EINVAL;
-+
-+	if (i2c->data->ext_clk_div) {
-+		bus_freq = min(bus_freq, I2C_MAX_FAST_MODE_PLUS_FREQ);
-+		i2c->clk_div = min(DIV_ROUND_UP_ULL(rate, bus_freq) - 1,
-+				   FIELD_MAX(SM0CTL2_CLK_DIV_EXT));
-+	} else {
-+		i2c->clk_div = clamp(rate / bus_freq - 1, 99,
-+				     SM0CTL0_CLK_DIV_MAX);
-+	}
- 
- 	mtk_i2c_reset(i2c);
-+
-+	return 0;
- }
- 
- static int mtk_i2c_probe(struct platform_device *pdev)
-@@ -337,7 +371,9 @@ static int mtk_i2c_probe(struct platform_device *pdev)
- 
- 	platform_set_drvdata(pdev, i2c);
- 
--	mtk_i2c_init(i2c);
-+	ret = mtk_i2c_init(i2c);
-+	if (ret)
-+		return dev_err_probe(&pdev->dev, ret, "Invalid clock rate\n");
- 
- 	ret = i2c_add_adapter(adap);
- 	if (ret < 0)
--- 
-2.34.1
-
+Cong
+>
+> >       if (!chip)
+> >               return -ENOMEM;
+> >
+> > +     chip->num_leds =3D num_leds;
+> > +
+> >       chip->dev =3D dev;
+> >       i2c_set_clientdata(client, chip);
+> >
+> > @@ -558,8 +563,6 @@ static int ktd202x_probe(struct i2c_client *client)
+> >       if (ret)
+> >               return ret;
+> >
+> > -     chip->num_leds =3D (unsigned long)i2c_get_match_data(client);
+> > -
+> >       chip->regulators[0].supply =3D "vin";
+> >       chip->regulators[1].supply =3D "vio";
+> >       ret =3D devm_regulator_bulk_get(dev, ARRAY_SIZE(chip->regulators)=
+, chip->regulators);
+> > --
+> > 2.25.1
+> >
+> >
+>
+> --
+> Lee Jones
