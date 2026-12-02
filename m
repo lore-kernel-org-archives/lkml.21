@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172000;
-	b=cn1tJa4YGtvhD3WKAPwU8TZM2q3wuyeKOOqLZE5kifYaBjARZOgKsmYg4bf7eTA6WB7Z
-	 LSrDtATQmudGhGO1Wt3pQwX5mIr13ALoj0oIUqBxH8Z12PH/fjtOVOh4EnEN8nZNVtz+o
-	 A9AJzxUVM3WnT0msRhFMb7763eniaxlhIBDKGNcH8etUJG5ihwsBNVs7vBw6bFsaPoklk
-	 XubBSRTnWS7s5rcYShiNYiirT1iXVPqtxHRzxR7WiMd3le1fZOojnXCuhvLgKThj2q/BB
-	 LNey/5AbDTMgN1NqMRf7Wyhh8JX+qXqDIM2SYxR3j6m5dAmJ3+EQSKc2Eip8McVimdg==
+	t=1796172001;
+	b=07fut5nTbFKC9LyGAz7GShfjjhxJv6eBQKjX2udxH//1R6UMlZzLG/UJBJ/wRPa6CHTK
+	 XvIUk2BKLst7DDRIUrZByZZuGr87ugKvZ/8RNFc5rQHAZ89s/C7RB2xS48lT+rNQ37caY
+	 Zv6bdANFSdUAlPS1xxwXMp+JMe8dNg10vxRy0cpUrxRHQN3tYPp3iKU8HM01Bym+pt0Gt
+	 fJqcHzYRYsUQZEul6ZdsiocKdBuwuMZLB3lXLZ4S1HntaNKSnm2A/2U4UvSyH5FhdvRTT
+	 I086w8U9tO9vdhfEBrKiIP59/TZXsmwa8Lnd64fZUp/PFqOlOFf1quXIRIwEk9ZgMuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172000;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172001;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=p40IMI+e0IQd793mK6XLEFB/ZUvojA05bSZyhZ5dKCA=;
-	b=N82zOY4jDiK1mP34wfPAMH/nsclXgLG/wt7wT6v59UcZGiRqbzTtJTCsOpAsMzdQD3hu
-	 uxXSCJPEBjMD/Vod7r+iPNxwgBDje15JT5+f0U5eJqyzduGjGb/9gdZNJBUdINaDXhIvF
-	 1X3n0eYqt2fIDguMCTQag70Dpl6GRYyprVK6eOl9TtrtY/baijwNd6YN+Y0vS6cRvw9AA
-	 mvIcq2PABd5NhoLEi01mmgEJDugQF7YtHUm8mzh+Ad0qj2yt4FWF/q812dlpGlhrCJw5l
-	 lMIc4y6II1TUHaWKQpsKWLHYRgsVAFOppKY9QaPgEV6mRJR1vKIgRve8nh2MifDVE5g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=TLfC0epgAvZ1XAd3k6GES3o8rlhE+WZcaUCvPeCwQQY=;
+	b=zZy8x3l7eu9BRgCy2flOQarToH2LTSKsqSy99fo5uJ6OI8/7X0a+B4g9I6BU/aeu9+Nc
+	 X9cuS6wf28AidzeyBv3f3IHPU5LUkh57ev854eIOOEq0AajH2dgTuWyp9Cc38kmcioyfA
+	 jOsSQ02B9ccjiypgGfAqCguNkq0Xum4JefD8HjbC4WdpaJl7TWf8De8qCmuSQIAfvsUq1
+	 c2Vd1XsucwnM6el1s/mYlGOW1WPDaWRvgbusOOFR8y1ovoSuF9WtxchSLD4NyS2kb77NE
+	 vD/dQzRTNu7QW28j/wyNdI2NNEIAw9WlxHJB5qzvktuhoGCc/wnkV57iUarGdZkFAtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="KJX17nR/";
-	arc=none smtp.remote-ip=209.85.210.69
-Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S1nduNeX;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B29B0606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B29B0606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3C54606A332
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:40:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3C54606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KJX17nR/
-Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-86303784a96so8270767a34.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:39:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=S1nduNeX
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86320da67fdso14106388a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:40:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796171999; x=1796776799; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=p40IMI+e0IQd793mK6XLEFB/ZUvojA05bSZyhZ5dKCA=;
-        b=KJX17nR/TRkperClYM00BhdU1MVz82Eyn8rvr2ZBsEBtOkJpdYHiPXc22KCne9S+R6
-         8hDGBIOh/1YVRUTRz+Pl18U4VY4GGLV6Ws+w4DQfG4vD4SLTZfIqnPNHibalpLbP57FB
-         PtpsTaGI4/gk64ecFSPdsMKmXPq7jF0BoZRxqXy+gvmVHM1DF+n7OicvdWsHYtX03B62
-         2Jgy0IH4+SANwa3DNib7ds2xBKhH5MWT0uDt3xGwVxeQQAJBBwQnmIxsgV55a7MIrXvA
-         NNwlOwsx5BnaOwBJBg6BzBIdNFvymawrrxeWusrI55QBaPd9+Lb4URQP2jcv5SXMxskY
-         I/mg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171999; x=1796776799;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1796172000; x=1796776800; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=p40IMI+e0IQd793mK6XLEFB/ZUvojA05bSZyhZ5dKCA=;
-        b=pZsv1OfYF/rxju/oDUiXe+Wh25Q65WzMAzGS7fS5qopwe3iVlmO41sXMOannzLCUF4
-         8q5x+o6L9VERGaArA2KD18lQqN9ZXiXcxlf3nsKDApcMI134ablZ8ZeSUxZoQPTkqadX
-         UFGXAynN4AkQeldBxayHFPw5SexFUiOReVkvOlocjga+zVGGUPLEqEN2F8XZK2VwBKxU
-         eJiSo8qcXBnAj5xR0djJ4Eoxgzp2nF6jiqvPcLZuTuDZNsjTMAgleFExl42OE3kjozlQ
-         jG6ycIzXAeaVIKQ6QjSjgTPDK4DeS+rVCbfF/vDsdG5l9uOJIMIs9dPhBA+bl+kifPKB
-         UV3g==
-X-Forwarded-Encrypted: i=1; AL+hErEcsKK3Wug2KPDEVOEn1j4RdDRZl+oFV2oJ0AMDamBHzqxIt7XQL8y4sLc7cZYwJkSBFwr2eJXKQLJWuJM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9k5kMtZWbbSIPSvr67gXas9q2jqFUH4irIDs71NFeSXFyp/DaU
-	7GdWbTQLtosNuf3ucRxvAJzajv/as99rkgJTxJkl2q7KGjTjRPtu5bLkenYnQrH7CZwXuEr1O0O
-	dBbaZpNpvAYazWQ==
-X-Received: from jafr8-n1.prod.google.com ([2002:a05:6638:afc8:10b0:620:19a3:e949])
+        bh=TLfC0epgAvZ1XAd3k6GES3o8rlhE+WZcaUCvPeCwQQY=;
+        b=S1nduNeXbqoxlvQyoSvioIhZwSbEZ3Ck/A1uf4k4SwSk24veQeozLKlKp1ri92SRnj
+         f2qgD/MQlZAJ9ljzYDL8r2sfwr6tgxoCDnJNKf/aclOOuKnQGVyUeGT0agDN1sGrTO1X
+         3/+Wssni9LwseRmodAba/4PJ2vVAnStWzZsAiDxq+wknA5pw8/mSTs9GzDsKUumNOtPt
+         oqn89Zx3X6FPi86+/+p2q/eVym6H6c4tgoL1rr+YV1PdH7YUI99SSW7vIJocD6imZV3k
+         /SYlT53COqzd1wrOLFINqTjEZ6M9wbSyszVsNGq6dwOhjP7NBH3+4fpKx7WEFtmCRVR3
+         isWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796172000; x=1796776800;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=TLfC0epgAvZ1XAd3k6GES3o8rlhE+WZcaUCvPeCwQQY=;
+        b=ZMjuJO2XqDzij07ApF0U23alU5wdkYAi6RZDfCzwSRXsXQrHLmQ0SU5eW4I5l1efMw
+         Ejw47oERnoi1/zdgWjsJTBOLJIFSm4XhmUnwxLtAIs8avNId0Nt9nngJc/uvLXaF1TDJ
+         h6nr9jXl2gHElZgInBXQRn7MPvzN+yzLRDrqQT0jKlZaBbMHWdX4mdv6kL6D1HXCjdbW
+         ieNCojnp2iTjGJXjGG5kKpi7CpH3KY9XeI+aslei/C/Zxmq5dR4sGUo1lf442NfUScmX
+         m6VDcPJn8zX8bYz/YArMdilMiM20O9v0QqBhldlKIYnH5woVx0lSlyJ/h0UGmA394Kgj
+         tSzQ==
+X-Forwarded-Encrypted: i=1; AL+hErGg+PkkLTWJcVAkKy3VylPz6HW199Xo13YKqXtEdxerKe7w7qcdvtHvCfiikP9LYkxBgaZeQepMkOOiagg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z893CE5Gz9qhJ95/zE2B5x9Hzkj7sQpNBQLpwqjSG4yG4ggNKwL
+	7kcZRG7U/o2k6G0AZM17Rv3HRYagcbzOclfhLNvzoTuAVYv8UMVzX741Mo5kr7X8jh2r3gLpZ8s
+	5mV2ECP/swa4GhA==
+X-Received: from ioy27.prod.google.com ([2002:a05:6602:a11b:b0:9c8:85bd:e3c2])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6808:c1d3:b0:573:1dfa:f0c8 with SMTP id 5614622812f47-57a09503753mr40794566b6e.11.1796171998402;
- Tue, 01 Dec 2026 16:39:58 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:39:37 +0000
+ 2002:a05:6808:1387:b0:4f4:b62c:a3d8 with SMTP id 5614622812f47-57a0a937f43mr44240197b6e.33.1796171999554;
+ Tue, 01 Dec 2026 16:39:59 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:39:38 +0000
+In-Reply-To: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261202003955.3607156-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202003955.3607156-1-dmatlack@google.com>
-Subject: [PATCH 00/18] selftests/liveupdate: Add PCI Live Update selftests
+Message-ID: <20261202003955.3607156-2-dmatlack@google.com>
+Subject: [PATCH 01/18] liveupdate: Export symbols needed by modules
 From: David Matlack <dmatlack@google.com>
 To: kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
 	linux-kselftest@vger.kernel.org, linux-pci@vger.kernel.org, 
@@ -94,254 +98,40 @@ Cc: Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
 	Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-This series can be found on GitHub:
+From: Vipin Sharma <vipinsh@google.com>
 
-  https://github.com/dmatlack/linux/tree/liveupdate/pci/base/selftests/v1
+Export liveupdate_register_file_handler() and
+liveupdate_unregister_file_handler() so that drivers built as modules
+can register Live Update file handlers.
 
-This series adds selftests for the PCI core support for Live Update,
-which is now in liveupdate.git's next branch [1]. Each test preserves a
-PCI device across a Live Update in a QEMU VM and checks that the PCI
-core keeps the device, and every bridge above it, running: same BDF and
-bus numbers, Bus Master Enable left set, and ARI Forwarding Enable and
-ACS controls adopted from the previous kernel. The tests run on x86_64
-(q35), arm64 (virt) and riscv64 (virt) as part of
-tools/testing/selftests/liveupdate/run-vmtests.sh.
+Reviewed-by: Samiullah Khawaja <skhawaja@google.com>
+Reviewed-by: Pranjal Shrivastava <praan@google.com>
+Signed-off-by: Vipin Sharma <vipinsh@google.com>
+Signed-off-by: David Matlack <dmatlack@google.com>
+---
+ kernel/liveupdate/luo_file.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-[1] https://git.kernel.org/pub/scm/linux/kernel/git/liveupdate/linux.git/log/?h=next
-
-Why PCI-specific tests?
------------------------
-
-The PCI core support for Live Update is also exercised by the VFIO
-selftests (vfio_pci_liveupdate_uapi_test and
-vfio_pci_liveupdate_kexec_test). Those tests check that VFIO works
-across a Live Update. These tests check that the PCI core does, and
-both are needed.
-
-In the short term:
-
-  - The PCI core support is queued in liveupdate.git ahead of the drivers
-    that use it. These tests let it be tested in-tree, and by anyone
-    reviewing or changing it, without the rest of the VFIO and iommufd
-    Live Update support.
-
-  - Changes to the PCI core need fast, focused feedback. These tests run
-    on x86_64, arm64 and riscv64 in a few minutes, without any host
-    hardware, IOMMU setup, or VFIO userspace.
-
-In the long term:
-
-  - The guarantees for preserved devices belong to the PCI core, not to
-    any one driver: a preserved device and the bridges above it keep
-    their bus numbers, Bus Master Enable, ARI Forwarding Enable and ACS
-    controls. VFIO is only the first user of the PCI Live Update APIs,
-    and the guarantees must hold for every driver that preserves a
-    device. They should be tested at the layer that provides them, with
-    a driver that does nothing but call those APIs.
-
-  - Driver tests cannot isolate the PCI core. A failure could be in the
-    driver, iommufd, LUO, or the PCI core, and a pass only shows that
-    the driver did not notice a problem. A driver might even hide one,
-    e.g. by reprogramming the device after it is retrieved.
-
-  - The cases that matter to the PCI core depend on the topology and on
-    the next kernel's configuration, not on the device: endpoints on the
-    root bus or below root ports and switches, bridges shared with
-    non-preserved devices, and command lines that would renumber buses
-    or change ARI and ACS. Driver tests run on whatever hardware is at
-    hand, whereas these tests build each topology and configuration in
-    QEMU.
-
-  - Checking the end state is not enough. A device that loses Bus
-    Master Enable or gets reset partway through the Live Update can look
-    fine afterwards, but its DMA was interrupted. Tracing every config
-    write in QEMU catches these transient disruptions.
-
-  - The PCI core support will grow (e.g. preserving BARs and bridge
-    windows for P2PDMA, and preserving VFs), and changes to enumeration,
-    resource assignment, ACS, ARI, or the shutdown path can break Live
-    Update without touching drivers/pci/liveupdate.c. These tests give
-    PCI developers regression tests to run, and to extend with each new
-    guarantee.
-
-Series Overview
----------------
-
-  1. Cherry-pick "liveupdate: Export symbols needed by modules" from the
-     VFIO series [2] so that the test-only driver can be built as a
-     module (patch 1).
-
-  2. Fix vmtest.sh to report skipped tests to run-vmtests.sh as skipped
-     rather than passed (patch 2).
-
-  3. Make the liveupdate selftests Makefile build objects in $(OUTPUT)
-     rather than the source directory, and add a NOLIBC=1 mode that
-     builds the kexec tests and vmtest.sh's init process as static
-     binaries against nolibc. Use it to build vmtest.sh's binaries, so
-     that the Makefile is the only description of how the tests are
-     built (patches 3-5).
-
-  4. Extend vmtest.sh so that tests can be described by a
-     <test>.vmtest.sh file, which can set the test binary and its
-     arguments, kernel modules to build and load, extra QEMU arguments,
-     separate command lines for each kernel, and a host-side check to run
-     after the test passes in the VM. Make run-vmtests.sh run every test
-     defined in a subdirectory (patches 6-9).
-
-  5. Add a test-only driver, luo_pci_test_driver.ko, that binds to IGB
-     devices and hands out files that can be preserved in a Live Update
-     session. It lives in tools/testing/selftests/liveupdate/modules/
-     and is built through TEST_GEN_MODS_DIR (patch 10).
-
-  6. Add the test binary and the first test, which preserves an IGB
-     endpoint below a root port and binds another (the control) to the
-     test driver without preserving it. Add the Kconfig options that the
-     PCI tests need to the Live Update selftests' config files
-     (patch 11).
-
-  7. Trace PCI config writes in QEMU and check that none of them
-     disrupts a preserved device or a bridge above it between the end of
-     stage 1 and the end of stage 2. As a positive control, the trace
-     must show Bus Master Enable getting cleared on the control endpoint
-     during kexec (patch 12).
-
-  8. Add tests with an endpoint on the root bus and below a switch, one
-     per patch (patches 13-14).
-
-  9. Add tests that boot the next kernel with a configuration that would
-     change preserved devices if the PCI core did not adopt their state,
-     one per patch: pci=assign-busses, pci=hpbussize=16, pci=noari in
-     the first kernel only, and different pci=config_acs= in each
-     kernel. The ARI and ACS tests also check that the bridge above the
-     control endpoint does change, i.e. that the command line takes
-     effect (patches 15-18).
-
-[2] https://lore.kernel.org/kvm/20260714151505.3466855-1-vipinsh@google.com/
-
-Building
---------
-
-  make -C tools/testing/selftests/liveupdate
-
-builds the PCI test binary and the test driver along with the other
-Live Update tests. Like other selftests modules, the test driver is
-built against the running kernel by default, or against the kernel
-build directory given with KDIR=.
-
-vmtest.sh builds the test binaries with the same Makefile in NOLIBC=1
-mode, and builds the test driver against the kernel it boots.
-
-Merge Plan
-----------
-
-This series applies on top of liveupdate.git's next branch [1], and
-should be merged through liveupdate.git, matching the agreed-upon tree
-in the MAINTAINERS entry for PCI LIVE UPDATE.
-
-Patch 1 is also part of the VFIO series [2], with a commit message here
-that doesn't refer to vfio-pci. It can be dropped from whichever series
-is merged second.
-
-Testing
--------
-
-All tests pass on x86_64, arm64 and riscv64 with run-vmtests.sh
-(assign_busses is skipped on arm64 and riscv64, where the generic host
-bridge driver used by QEMU's virt machine reassigns all bus numbers),
-along with the existing LUO tests:
-
-  SUMMARY: PASS=31 SKIP=2 FAIL=0
-
-Each new test was also run on x86_64 and arm64 at the patch that adds
-it, and every patch builds without warnings with and without NOLIBC=1.
-
-To check that the tests detect breakage, they were also run against
-deliberately broken kernels:
-
-  - Clearing Bus Master Enable on preserved devices during kexec makes
-    pci/root_port fail on all three architectures, both in the next
-    kernel and in the trace check.
-
-  - Not preserving bus numbers in the next kernel makes pci/switch fail
-    on arm64 and riscv64, and pci/hpbussize fail on x86_64, both in the
-    next kernel and in the trace check, which shows the root port's bus
-    numbers being reset.
-
-Future Work
------------
-
-Please see the PCI core Live Update Roadmap:
-
-  https://lore.kernel.org/linux-pci/20261001232133.560284-1-dmatlack@google.com/
-
-Possible extensions to these tests include preserving multiple devices,
-keeping the IGB device performing DMA throughout the Live Update, and
-checking BARs and bridge windows once they are preserved.
-
-
-David Matlack (17):
-  selftests/liveupdate: Exit with KSFT_SKIP when vmtest.sh skips a test
-  selftests/liveupdate: Build objects in $(OUTPUT)
-  selftests/liveupdate: Support building the kexec tests against nolibc
-  selftests/liveupdate: Build vmtest.sh's binaries with the Makefile
-  selftests/liveupdate: Support test definitions in vmtest.sh
-  selftests/liveupdate: Support kernel modules in vmtest.sh
-  selftests/liveupdate: Support a different command line for each kernel
-  selftests/liveupdate: Run tests in subdirectories from run-vmtests.sh
-  selftests/liveupdate: Add a test driver for PCI Live Update
-  selftests/liveupdate: pci: Add a test with an endpoint below a root
-    port
-  selftests/liveupdate: pci: Check PCI config writes with QEMU tracing
-  selftests/liveupdate: pci: Add a test with an endpoint on the root bus
-  selftests/liveupdate: pci: Add a test with an endpoint below a switch
-  selftests/liveupdate: pci: Test bus numbers with pci=assign-busses
-  selftests/liveupdate: pci: Test bus numbers with pci=hpbussize
-  selftests/liveupdate: pci: Test ARI Forwarding with pci=noari
-  selftests/liveupdate: pci: Test ACS with pci=config_acs
-
-Vipin Sharma (1):
-  liveupdate: Export symbols needed by modules
-
- MAINTAINERS                                   |   2 +
- kernel/liveupdate/luo_file.c                  |   2 +
- tools/testing/selftests/liveupdate/.gitignore |   4 +
- tools/testing/selftests/liveupdate/Makefile   |  22 +-
- tools/testing/selftests/liveupdate/config     |   4 +
- .../selftests/liveupdate/config.aarch64       |   1 +
- .../selftests/liveupdate/config.riscv64       |   1 +
- tools/testing/selftests/liveupdate/init.c     |  86 +-
- .../selftests/liveupdate/modules/Makefile     |  20 +
- .../liveupdate/modules/luo_pci_test_driver.c  | 279 ++++++
- .../selftests/liveupdate/pci/acs.vmtest.sh    |  14 +
- .../liveupdate/pci/assign_busses.vmtest.sh    |  16 +
- .../liveupdate/pci/check_cfg_trace.py         | 238 ++++++
- .../liveupdate/pci/hpbussize.vmtest.sh        |  17 +
- .../selftests/liveupdate/pci/luo_pci_test.c   | 794 ++++++++++++++++++
- .../liveupdate/pci/luo_pci_test_driver.h      |  52 ++
- .../selftests/liveupdate/pci/noari.vmtest.sh  |  13 +
- .../liveupdate/pci/pci_vmtest_lib.sh          | 115 +++
- .../liveupdate/pci/root_bus.vmtest.sh         |  13 +
- .../liveupdate/pci/root_port.vmtest.sh        |   7 +
- .../selftests/liveupdate/pci/switch.vmtest.sh |   8 +
- .../selftests/liveupdate/run-vmtests.sh       |   9 +-
- tools/testing/selftests/liveupdate/vmtest.sh  | 128 ++-
- 23 files changed, 1803 insertions(+), 42 deletions(-)
- create mode 100644 tools/testing/selftests/liveupdate/modules/Makefile
- create mode 100644 tools/testing/selftests/liveupdate/modules/luo_pci_test_driver.c
- create mode 100644 tools/testing/selftests/liveupdate/pci/acs.vmtest.sh
- create mode 100644 tools/testing/selftests/liveupdate/pci/assign_busses.vmtest.sh
- create mode 100755 tools/testing/selftests/liveupdate/pci/check_cfg_trace.py
- create mode 100644 tools/testing/selftests/liveupdate/pci/hpbussize.vmtest.sh
- create mode 100644 tools/testing/selftests/liveupdate/pci/luo_pci_test.c
- create mode 100644 tools/testing/selftests/liveupdate/pci/luo_pci_test_driver.h
- create mode 100644 tools/testing/selftests/liveupdate/pci/noari.vmtest.sh
- create mode 100644 tools/testing/selftests/liveupdate/pci/pci_vmtest_lib.sh
- create mode 100644 tools/testing/selftests/liveupdate/pci/root_bus.vmtest.sh
- create mode 100644 tools/testing/selftests/liveupdate/pci/root_port.vmtest.sh
- create mode 100644 tools/testing/selftests/liveupdate/pci/switch.vmtest.sh
-
-
-base-commit: ec459d99ed222228b3d601818fd1e24822a450d6
+diff --git a/kernel/liveupdate/luo_file.c b/kernel/liveupdate/luo_file.c
+index 9bda37b0dc4f..de6c7fe6f4fa 100644
+--- a/kernel/liveupdate/luo_file.c
++++ b/kernel/liveupdate/luo_file.c
+@@ -936,6 +936,7 @@ int liveupdate_register_file_handler(struct liveupdate_file_handler *fh)
+ 	up_write(&luo_register_rwlock);
+ 	return err;
+ }
++EXPORT_SYMBOL_GPL(liveupdate_register_file_handler);
+ 
+ /**
+  * liveupdate_unregister_file_handler - Unregister a liveupdate file handler
+@@ -953,6 +954,7 @@ void liveupdate_unregister_file_handler(struct liveupdate_file_handler *fh)
+ 	luo_flb_unregister_all(fh);
+ 	list_del(&ACCESS_PRIVATE(fh, list));
+ }
++EXPORT_SYMBOL_GPL(liveupdate_unregister_file_handler);
+ 
+ /**
+  * liveupdate_get_token_outgoing - Get the token for a preserved file.
 -- 
 2.56.1.911.g883d8bcb20-goog
 
