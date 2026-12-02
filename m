@@ -1,67 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.4.11.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=23.88.97.239
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234686;
-	b=JxF4xvt++zpWxN6nun736LatDwvCYH5A2QCwQaKsr8JWMSobgD3mqt6ZclDwuQus7+8/
-	 UHdoV3Vxdhd4vDqlEmLL2VpN6BAow8ficOE6PEpNrI/YI+VR+U8cwsP1T0ufPT7EAZRLz
-	 PmBn5i/c64UFyZeKlzee0pUIEAu5ZS3zZuICJES0Nv9WvPrlKCctao2uP+BrPaFECsjKW
-	 NwsT8IEKtPp18QwQzziy9E/pNDdc1eUcYvZGA8h92hnUarS7juPGO1J1a1oblXucQlMEK
-	 sjgGjln1Ql8aSY/MYnAo2ke8LZVUyZe1mndt8Z+VMDpvcakY2l2R05F3HTa6x5iRq2w==
+	t=1796234710;
+	b=oSq3ehVx3sIs/qMxzqkKmVAzrUsVlA+oZSZne7fqDebQvJie1ZFqAjV9WzQ03WyUcMvZ
+	 7hvFOf1zX10qUBW8ZWEoBUz45JIQ/3mMlHNDQ4vawuc5hki/ImjJwPw5W5mp+G3DMbGiM
+	 0VIdySrK9VQ9L1rG+taLM7yd3prt76JZm4H+hICgdS88ftTSMfbMlXfF/Ql52blECd66G
+	 GlhDPx1O4zs6ddrTJ7VLMZNBpLSRX6VXKFyapPTd9p67cdLyTYZLolgCkpLnHZ/chr9zH
+	 EfYyA63ZOFtPWK08pSwqKlHBbGm/qk0yoixQYEsr+DVbBS8+m2irXcyJ3wGZIfS5eLw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234686;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dCPa3YfdVVLtvzsX6oz9BIeiMLxadopdWfj0843vqn8=;
-	b=JoFtU+3f4ViwvK5Z/LXqANrULDXfR1gEVrSPGmUaxuNsrqDXtA5OGUOOXPV1JYU38IbK
-	 xTcDEEy8a/ShzchCJanomS6GeHKjBusfd4iCCceuYvTSJxSEnfuLmV3e5vGozxWi6oH4x
-	 daZLMT2NfjsVpq5McL9NJEcn5d3i68cC9Y6gLSa3Ap0U5jibLua4K92bVcYm2Mf3KY3sY
-	 qW51b3POPF4rSTR78sMce2NKKUE2b2wmt7Dm42kTSovWO70zzdKpNxM7fR7IyZ1ZJYIbu
-	 yAo+1jE+ZP503HpMogd+XQJdd1Z1XoRBY7Gd2VRzHKKytGVbSmpg+j1eCbPfBIO6uOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234710;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Spam-Checker-Version:
+	 X-Spam-Level:X-Spam-Status:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=F+z33qeFbqaXEAek7TFpXDaNLW9HHX7y0e15pLxLIbQ=;
+	b=LejvrgiTDqnUqSu8EhFj8yIi9YsjhyH8ELT1iIteoLhmlzlq+Vhmmdalavllb3geYX9v
+	 9oiZbrx595Z6bEuOrOwZ/nJzqb09l/x+3p6dqlnUoy5vYU0a3FH4u3jqIQ7A+v0bZJhDS
+	 CHg2P/R+Hl6M+fVBuoIEhi5HbpL3dsm6z0jCmWFASL4ae1WYXsu+rnliCrpQxqn0tiSw0
+	 GPlqnVAYmXZH7nyi4XGEBrgdsjI3mULdD3uXW039yyrUEMICbYlKzdcgKMVL6XkAEugYC
+	 J9jUNsZGmJCJ1gx+d2qGk4l1uQAVEK7V407FlYpnvyFH1eHIn7+1tXK/s8QtfZClDUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=phrozen.org;
-	spf=pass smtp.mailfrom=phrozen.org;
-	arc=none smtp.remote-ip=46.4.11.11
-Received: from nbd.name (nbd.name [46.4.11.11])
+	dmarc=none header.from=birger-koblitz.de;
+	spf=pass smtp.mailfrom=birger-koblitz.de;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=uKAeIYMY;
+	dkim=pass header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=tLd50T+l;
+	arc=none smtp.remote-ip=23.88.97.239
+Received: from bkemail.birger-koblitz.de (bkemail.birger-koblitz.de [23.88.97.239])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2098C606A332;
-	Wed,  2 Dec 2026 18:04:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2098C606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=phrozen.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=phrozen.org
-Received: from [2a04:4540:1404:c8fc:172c:e560:a116:623] (helo=bertha10..)
-	by ds12 with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <john@phrozen.org>)
-	id 1xYoh1-00BMWx-0O;
-	Wed, 02 Dec 2026 19:04:35 +0100
-From: John Crispin <john@phrozen.org>
-To: Stefan Roese <sr@denx.de>,
-	Andi Shyti <andi.shyti@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>
-Cc: Christian Marangi <ansuelsmth@gmail.com>,
-	devicetree@vger.kernel.org,
-	lei.dong@airoha.com,
-	Linqi.zhang@airoha.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-i2c@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	Rajeev.kumar@airoha.com,
-	upstream@airoha.com,
-	Weifeng.xu@airoha.com,
-	zhengping.zhang@airoha.com
-Subject: [PATCH v5 1/3] i2c: mt7621: assert and deassert the reset line
-Date: Wed,  2 Dec 2026 19:04:28 +0100
-Message-Id: <20261202180430.3572052-2-john@phrozen.org>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202180430.3572052-1-john@phrozen.org>
-References: <20261202180430.3572052-1-john@phrozen.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 981CF606A6AF;
+	Wed,  2 Dec 2026 18:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 981CF606A6AF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=birger-koblitz.de
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=uKAeIYMY;
+	dkim=pass (2048-bit key) header.d=birger-koblitz.de header.i=@birger-koblitz.de header.a=rsa-sha256 header.s=default header.b=tLd50T+l
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796234702;
+	bh=XQTibmhsPALb0/AqrwFSwCOwa/NNJAS+x3+QzvxdMJQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=uKAeIYMYjSXld6e8FFnxrSKO+vCfBpy5l7PqfBJy7i+bUBFbROtR7wfFPYqAc5wXi
+	 OrwOEOUvS+FuRb6i5gRl/XJrzzmdw6XaqQtB0putV5pjipIr4oBoTPi+W24z240BaV
+	 xZWIetSLBLXPNx0BtcxtwQf4uHunB/Y1SQpRYhd/SrOSb0ySjPYL7PA45GyjtVi7kD
+	 dwy/6hJMNbbIdvoxA0BPa2DOAQLlcw2rz5JMK5i0o62XlS5P5MbGm/9BOqfRMipLy0
+	 B0Aw2pOKyJDqTbjGY/sikPo+eMWWEJGfvmRsSRR/Q2VdbVAuRi/1fSDd4QvFWHvb6f
+	 gn6Z7NRMxlWOw==
+Received: by bkemail.birger-koblitz.de (Postfix, from userid 109)
+	id 2AA754A281; Wed,  2 Dec 2026 18:05:02 +0000 (UTC)
+X-Spam-Level: 
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=birger-koblitz.de;
+	s=default; t=1796234701;
+	bh=XQTibmhsPALb0/AqrwFSwCOwa/NNJAS+x3+QzvxdMJQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=tLd50T+lwrX+tzWbin4h2mizzr/wsH5hjww2GjDzIBK+fYuJ4OvNgXYyF7Dvtl8sU
+	 FDynuS+ogWVYPRIeI74LWC5ntdzcRT0zfTHQHfORU3fBmfRpzFoIMWDgwRVVSSQbAj
+	 BwioJG5yWvqjZMqUYZ/qHn7m4JQmQN7d38jt88/D0Dp31w84q0FoK71mp7Tlg2xO1R
+	 WaVVbzlGy406B/7WUaaoiTcxOHfaR1t63mjbhzj2nwgoj/5YVm+LobWQBjles5j6YQ
+	 LyfZVxjhpLrInAOFDNq1ENmdL6pZF+5XjlpV1rOH8AL55N2WH+aU5B/nZDBcCLtwVq
+	 nbctoT25Kv47w==
+Received: from [IPV6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb] (unknown [IPv6:2a00:6020:47a3:e800:271c:c6c5:9fde:77cb])
+	by bkemail.birger-koblitz.de (Postfix) with ESMTPSA id E95CE4A275;
+	Wed,  2 Dec 2026 18:05:00 +0000 (UTC)
+Message-ID: <69086382-37be-4385-ab62-4286e64bf702@birger-koblitz.de>
+Date: Wed, 2 Dec 2026 19:05:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,76 +73,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
+To: Vadim Fedorenko <vadim.fedorenko@linux.dev>, Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
+ <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+ <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
+ <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
+ <fb25c3d9-a352-4afa-ac21-415554a6bffe@linux.dev>
+From: Birger Koblitz <mail@birger-koblitz.de>
+Content-Language: en-US
+In-Reply-To: <fb25c3d9-a352-4afa-ac21-415554a6bffe@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The driver resets the controller with device_reset(), which needs a
-.reset operation in the reset controller. The EN7581 reset controller
-implements assert and deassert only, so there every call fails, logs
-"I2C reset failed!" and leaves the controller as it is, also after a
-transfer timeout.
+Hi Vadim,
 
-Get the optional reset line at probe and assert and deassert it. The
-MT7621 and MT7628 reset controller does the same in its .reset
-operation, with no delay in between, so nothing changes there. A board
-without a reset line no longer logs an error, and a reset controller
-that is not ready yet defers the probe.
+On 02/12/2026 4:12 pm, Vadim Fedorenko wrote:
+> On 29/11/2026 17:24, Birger Koblitz wrote:
+>> Thanks Andrew for reviewing this!
+>>
+>> On 29/11/2026 4:48 pm, Andrew Lunn wrote:
+>>>> +static bool ptp_enable;
+>>>> +module_param(ptp_enable, bool, 0);
+>>>> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
+>>>> +
+>>>
+>>> Module parameters are not liked. Is this needed? Why not always enable
+>>> it?
+>> I was not aware of that. I will enable PTP by default. That it 
+>> disables NETIF_F_SG and NETIF_F_TSO is probably a small price for 
+>> users of the AX88179A for the extra PTP functionality, and on the 
+>> AX88279 no impact on the rest of the features whatsoever. PTP also 
+>> does not cost any resources when not in use.
+> 
+> Is it possible to dynamically disable NETIF_F_SG and NETIF_F_TSO when HW
+> timestamps are requested?
+> This is a deceptively simple question. There are actually 3 sides to this:
+- Is it possible for the driver to change features and are they then 
+picked up? I investigated a bit and that appears doable: drivers can 
+update their features and just call netdev_update_features().
+Features like NETIF_F_SG/NETIF_F_TSO are then handled dynamically when 
+treating SKBs.
+- Then there is the question of whether the driver can enable/disable 
+PTP in order to have NETIF_F_SG/NETIF_F_TSO or not. This is a bit more 
+unpractical, because it requires a reset of the device to activate 
+different firmware options and including power-cycling the internal PHY.
+My understanding is that it is the PHY doing the timestamping and then 
+the MAC and USB interface handle the timestamps coming from the PHY. 
+Cycling the PHY is definitely necessary, without it, no timestamps are 
+generated. There is already a fallback in ax88179a_bind() which kicks in 
+when PTP setup for some reason fails (e.g. because the firmware version 
+of the dongle is too low):
+/* Disable PTP functionality again and cycle PHY to take effect */
+ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
+ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
+		msleep(50);
+So that is not very practical, but doable.
 
-Suggested-by: Philipp Zabel <p.zabel@pengutronix.de>
-Reviewed-by: Philipp Zabel <p.zabel@pengutronix.de>
-Signed-off-by: John Crispin <john@phrozen.org>
----
-Changes in v5:
-- Rebased on next-20261201, no change.
+- The third part is I believe the tricky one. Timestamps are requested 
+when you send PTP frames and ask for timestamps in the socket. In 
+practice, you use ptp4l and bind it to a network interface. If this does 
+not have a PTP clock, it will never ask for timestamps. So the driver 
+needs to set up the PTP clock even if not providing timestamping. I 
+believe this works, because the firmware options are for the 
+timestamping functionality, not the clock. When an skb is sent it then 
+carries the SKBTX_HW_TSTAMP. So basically out of tx_fixup we have to ask 
+for a reset of the device with subsequent link-down/up that takes a 
+couple of seconds and may have network manager and company kick in.
+I believe that to be impractical, but maybe there are better ideas.
 
-Changes in v4:
-- None.
-
-Changes in v3:
-- Add the Reviewed-by of Philipp.
-
-Changes in v2:
-- New patch. It replaces "clk: en7523: add a reset operation" from
-  the clk series (Philipp).
-- Link to the discussion: https://lore.kernel.org/r/0c96f978571c569de6552fc11131e45b55cada1b.camel@pengutronix.de
-
- drivers/i2c/busses/i2c-mt7621.c | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/i2c/busses/i2c-mt7621.c b/drivers/i2c/busses/i2c-mt7621.c
-index e4fd2709fcbe..67b053d3f57e 100644
---- a/drivers/i2c/busses/i2c-mt7621.c
-+++ b/drivers/i2c/busses/i2c-mt7621.c
-@@ -70,6 +70,7 @@ struct mtk_i2c {
- 	u32 clk_div;
- 	u32 flags;
- 	struct clk *clk;
-+	struct reset_control *rst;
- };
- 
- static int mtk_i2c_wait_idle(struct mtk_i2c *i2c)
-@@ -91,7 +92,9 @@ static void mtk_i2c_reset(struct mtk_i2c *i2c)
- 	u32 reg;
- 	int ret;
- 
--	ret = device_reset(i2c->adap.dev.parent);
-+	ret = reset_control_assert(i2c->rst);
-+	if (!ret)
-+		ret = reset_control_deassert(i2c->rst);
- 	if (ret)
- 		dev_err(i2c->dev, "I2C reset failed!\n");
- 
-@@ -306,6 +309,11 @@ static int mtk_i2c_probe(struct platform_device *pdev)
- 		return PTR_ERR(i2c->clk);
- 	}
- 
-+	i2c->rst = devm_reset_control_get_optional_exclusive(&pdev->dev, NULL);
-+	if (IS_ERR(i2c->rst))
-+		return dev_err_probe(&pdev->dev, PTR_ERR(i2c->rst),
-+				     "Failed to get reset\n");
-+
- 	i2c->dev = &pdev->dev;
- 	i2c->data = device_get_match_data(&pdev->dev);
- 
--- 
-2.34.1
+Cheers,
+   Birger
 
