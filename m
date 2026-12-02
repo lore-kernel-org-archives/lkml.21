@@ -1,57 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221235;
-	b=tAgPr3SGaemw9/K1SNm11tt2fLddzNQA0QdHD54gci44/SZHnE3v+XR6Sfu4OLOQY/bu
-	 wWzcLIfs1qJfTAaicpmZP+lCDHyGFCkYS1bU9EAmJiPv4J3tcedp0OrZ8Ukf4Il6B3gqa
-	 qUFzfNYYksada+5j2om8W1HnchFbjzPf0fpTkn7fZYs2p9zEOPs8ujwPn75BgS4oPv1dI
-	 ojJ+YpTJyL3IvSj2y/Cm0qsuH5Hm6mPGLYfAj1k2CUWa0yRTOofZO9C9TCTQF7heb1YB3
-	 heaiQglDKeMf+dKqDrL516ZCDKVr4YPAraSHfIq8UsM3uMMTEQsVUmFiEE/Ly51J0vg==
+	t=1796221237;
+	b=FtZ/R4i24B3+1t0DsRBcERUwAU9JNatOs7FSiO4XtpulNM3h/h7GSTTDNgsMWcHYWerf
+	 MksJfRR2R9SoQypW8Vj+y+uNZahO1pwPjD9YCFFP/SXUqC5KR+yg+RbzH79FjXNzhVfMU
+	 NUikc78Pelc2fGKzjbuIf7U3CwjYfHAutjMLXVCEaGRtuVECqK94V/mGHl2dyf1KbvgGM
+	 A+kmItR6OL2FVmwjeU15Fxpl+iNLh7ICk2O/MttrTHywv5GqevI8hDksgVgKn/1rzHEbd
+	 n2UKZOTpiTYBuntpDtIG2uoErCao1zjVbuC7iyKjDf7vvXMgimc1Twukt089ESLRyEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221235;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
-	 MIME-Version:Subject:To:Cc:References:Content-Language:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=aITgGFHb7vqFRIWncBPxlw+PNWmfzQsE8DvJ+GZ0rE8=;
-	b=Ttkl7v4Asyp4/vyk6QksPCUtl9k/KzswivmKw3Z+lyNrOC3D/eFTa9JBJigVeLytTSNt
-	 1uBisFKcDYEmQ0tlkr7+bO//GsUOV8Qrcmn9VCyiNj0TQCklHxffD8G3M2El702aap1Jr
-	 fynwVMzGdzzBxUBU8AwS3uGYiPJ3SAwkD/jcw+pOL3eR8eE1+PqW3mjL4tN7xIZnPYMHP
-	 0Payrg5rkAxDS8aXqzSJgy3VpqC9T+M0tBP/6jQv2ahIFN+hzw1hBqdR7L30XTe2kPw0u
-	 N6IqDBqUnmBntnFHbf5huNnoRUNOJP4Ce1zntSrF/Dwx56DqG+ZicTP8YTdFxcqj54w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221237;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=3rMXlLcuIkDpvaY2ZmfTK9NI62O6IpbpaGYlNs+YDbl+j/XUGi4B5ngTcdy0/GrxMYby
+	 ZMlzFoKVgGTuYQdX+OkeN0JL/t4xGoiqEsDGShFIQ5qD7Y/vnybGVaJQzMNTC7E3Y281q
+	 iqVvN1RY0u65mpaq9sQuxH1XtCU/KUsN0OjxfTk1UE4upcqrx0e8iHX32cFkb28pivxUC
+	 12WbyktMMnCSdLZd75VtVUYJjd/HFWfJyG5bMRmK3ldCCF3ijokR4oyVeFILkbkPwqO2v
+	 vHskmrJd+zYW86KB0hzDGt9oPaO9Y9IYnWLhJ1iE3R7G5rTq/QKalrDQEWzAFioHRPw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.net;
-	spf=pass smtp.mailfrom=posteo.net;
-	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=VYxq3jkn;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="vh6/kbYz";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="vh6/kbYz";
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17021606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:20:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17021606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9343F606A335;
+	Wed,  2 Dec 2026 14:20:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9343F606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=VYxq3jkn
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id B8F3E240101
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:20:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
-	s=1984.8680eb; t=1796221231;
-	bh=aITgGFHb7vqFRIWncBPxlw+PNWmfzQsE8DvJ+GZ0rE8=;
-	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Content-Type:
-	 Content-Transfer-Encoding:From;
-	b=VYxq3jknRPQ1E1AJmMw980fhJRdibSerBDQG70ags/WixroT+0dQkcbdgoiyMfFEj
-	 iWjs3szWxi7vK2my41ylrJCJUxEkVSafr39Ww9cXG9nhg+UoVIA7fC6n58aIkcvQfI
-	 jP6U1gesdWfKCNmoaN3sXJZ4nPNn4zSLbdsePr21ARXJQE4HHfuSalV/sH2KcaayBY
-	 NSxqDgaa7nEYLx995ypz4Db/kWRJNQPuujtUnFx3RjKwjZdWJ+m6xsmA8eV0uIy44d
-	 sdA8uSY3RONa4eqQkG+8Wd8IDHnDpKcdHq8l/hAKkv2k1B+BHgTPEeqGHV6b9NaI0g
-	 cce+OXPqAZtpg==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jffzx0xFsz6v4F;
-	Wed,  2 Dec 2026 15:20:29 +0100 (CET)
-Message-ID: <7e0b5ab7-8422-4953-90de-6e70a1f05f70@posteo.net>
-Date: Wed, 02 Dec 2026 14:20:30 +0000
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vh6/kbYz;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vh6/kbYz;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=9nTqNWNj
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id CCEAC2258B;
+	Wed,  2 Dec 2026 14:20:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796221234; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=vh6/kbYzh0nj3iqPYKQec8pUw53bY1MDGd8uAS9vqmeiWB+h0JdqTfIRfF/IR5R0xbEdSl
+	YXpVhGwrD99E1VZpxAehsbwfm7Vm/BXYFh7uYPMz6ayU229VeuslxUPn7A87s6fDg03gmZ
+	NpYuTZeskM/rco5baQwrphVgD+ME8HY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796221234;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=9nTqNWNjpuvjev1XwutlrxfW9jztXXJi7ULNp8A51o2R+ELJ6MJTyeK46ppf09R0Or0zd8
+	W6NRkJnFO0bSt1BQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796221234; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=vh6/kbYzh0nj3iqPYKQec8pUw53bY1MDGd8uAS9vqmeiWB+h0JdqTfIRfF/IR5R0xbEdSl
+	YXpVhGwrD99E1VZpxAehsbwfm7Vm/BXYFh7uYPMz6ayU229VeuslxUPn7A87s6fDg03gmZ
+	NpYuTZeskM/rco5baQwrphVgD+ME8HY=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796221234;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=vpgn6rDwxPgPeHjJZcGYjDEfXommqHUdYmXpvaJ1TbY=;
+	b=9nTqNWNjpuvjev1XwutlrxfW9jztXXJi7ULNp8A51o2R+ELJ6MJTyeK46ppf09R0Or0zd8
+	W6NRkJnFO0bSt1BQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 709AB13505;
+	Wed,  2 Dec 2026 14:20:34 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id ytg7EDIpEGtbWAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 14:20:34 +0000
+Date: Wed, 02 Dec 2026 15:20:33 +0100
+Message-ID: <87se0fwyq6.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Cc: tiwai@suse.com,
+	perex@perex.cz,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/3] ALSA: pcm: Remove is_oss_stream() bypass of mmap_count check
+In-Reply-To: <20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
+References: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
+	<20261202140117.1164633-2-ahmedabdelmoumen05@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,112 +112,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Subject: Re: [PATCH v3 00/13] arm64: add Synaptics SL2610 SoCs and RDK boards
-To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
- <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
- linux-gpio@vger.kernel.org
-References: <20261130170352.12853-1-jszhang@kernel.org>
-Content-Language: en-US, fr
-From: Richard GENOUD <richard.genoud@posteo.net>
-In-Reply-To: <20261130170352.12853-1-jszhang@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[6];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCVD_TLS_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-Hi Jisheng,
+On Wed, 02 Dec 2026 15:01:15 +0100,
+Ahmed Abdelmoemen wrote:
+> 
+> hw_params_state_check() skips the mmap_count guard for OSS streams via
+> the is_oss_stream() condition. This lets hw_params run while userspace
+> holds a live VM_PFNMAP mapping obtained through /dev/dsp.
+> 
+> remap_pfn_range() mappings (VM_PFNMAP) carry no page reference counts,
+> so the kernel cannot revoke them when hw_params reconfigures or
+> reallocates the DMA buffer. The buffer can be cleared or freed while
+> userspace retains read/write access to it.
+> 
+> Removing the bypass restores the intended safety invariant: an OSS
+> caller holding a mapping gets -EBADFD on reconfiguration, the same as a
+> native PCM stream. Reconfiguring the buffer under an active mapping is
+> never safe regardless of stream type.
+> 
+> Fixes: 92ee3c60ec9f ("ALSA: pcm: Fix races among concurrent hw_params and hw_free calls")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
 
-Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
-> Add initial support for the Synaptics SL261X SoCs and corresponding
-> RDK boards.
-> 
-> The SL261X SoCs include five pin-to-pin compatible SoCs: SL2611, SL2613,
-> SL2615, SL2617, and SL2619.
-> 
-> Only reset, pinctrl, clk/pll, uart, gpio, i2c, spi, i3c are included in
-> this series. The support for Ethernet, USB, SDHCI, CAN, DMAC, XSPI will
-> be submitted after this series is merged.
-> 
-> Since this series may be split once got acks from maintainers. So a
-> consolidated MAINTAINERS update will follow once the subsystem series
-> have merged, avoiding overlapping changes to the Synaptics entry.
-> 
-> Hi Linus Walleij, Conor,
-> 
-> I didn't split the series in this version, because the same syscon node
-> exports reset, pinctl and clk, so I want to collect some acks before
-> split.
-> 
-> And query one question: the reset IDs, clk IDs header files are
-> needed by both pinctrl/reset drivers and soc dtsi/dts, so I'm not sure
-> how to split the series, any suggestion is appreciated.
-> 
-> Thanks
-> 
-> since v2:
->   - fix a typo in "GPIO54" offset, 0x887c instead of 0x87c
->   - adopt Philipp suggestions into reset-sl2610.c
->   - put sl2610-syscon.c into mfd/ instead of soc/synapitcs/
->   - dt coding style fixes
->   - Drop bootargs
->   - Split the binding file
->   - move i2c timing properties to board dts
-> 
-> since v1:
->   - rebase on latest rcN
->   - drop some patches which have been merged
->   - let the "gbl" node export pinctrl/reset/clk devices with
->     MFD_CELL_NAME()
->   - use <linux/platform_device.h> instead of <linux/mod_devicetable.h>
->   - adopt some coding suggestions from Uwe
->   - Use 0 and 1 to select normal and strong pull-up on 10-bit pads
->   - collect Acked-by tag
-> 
-> 
-> Jisheng Zhang (13):
->    arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
->    pinctrl: berlin: use u16 instead of u8 for the offset
->    pinctrl: berlin: enable module build support
->    pinctrl: berlin: add optional pinconf support
->    dt-bindings: soc: synaptics: add SL2610 system controllers
->    soc: synaptics: add SL2610 system controller support
->    reset: add Synaptics SL2610 reset controller support
->    pinctrl: berlin: add Synaptics SL2610 pin controller support
->    clk: berlin: add Synaptics clock controller helpers
->    clk: berlin: add Synaptics SL2610 clocks and PLLs
->    dt-bindings: arm: berlin: add Synaptics SL2610 SoCs and RDK boards
->    arm64: dts: synaptics: add SL2610 family SoCs
->    arm64: dts: synaptics: add SL2610 family RDK boards
-> 
->   .../bindings/arm/marvell,berlin.yaml          |  20 +
->   .../synaptics/syna,sl2610-avio-syscon.yaml    |  44 +
->   .../soc/synaptics/syna,sl2610-cpu-syscon.yaml |  58 ++
->   .../soc/synaptics/syna,sl2610-mcu-syscon.yaml |  97 +++
->   .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 104 +++
->   arch/arm64/Kconfig.platforms                  |   4 +-
->   arch/arm64/boot/dts/synaptics/Makefile        |   5 +
->   arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2611.dtsi     | 476 +++++++++++
->   arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2613.dtsi     |  12 +
->   arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2615.dtsi     |  46 ++
->   arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2617.dtsi     |  46 ++
->   arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 +
->   arch/arm64/boot/dts/synaptics/sl2619.dtsi     |  44 +
->   .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 137 ++++
+The same fix is already on sound.git tree for-next branch.
 
-I don't see those files in the series.
-https://lore.kernel.org/lkml/20261130170352.12853-1-jszhang@kernel.org/
-It seems it stops at patch 10/13
 
-Is it just me?
+thanks,
 
+Takashi
