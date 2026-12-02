@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206077;
-	b=tVTHTCK3ZDMHN2Dj77ep+H4F37aOqp5EsBliinZ3wKzHVVRKNhH8Ug3IwfZO/7xL4iTJ
-	 kxSRkYCwK99ooEyQ+++wkpRwY45LKYtbjIl5DOf5YlQ7lcA7hE9T2ogc0S8QN5GCFaBiz
-	 2+ZkFpUr2NosVAldfKVZX8U887y/ZTC/tbJRvkhcxqsqSmRGxXNlb7kJ56t8foPrZaABF
-	 YMFB+T5YVYlAr6Kk/ARSNzJT1MnDvBwXnLfXfaGmWW9LVeLepCR3J49+/aO4w+Zeq+GtY
-	 w/5jH86kUbBZT6/zWObDCmQ4HoczDe6yagIP7dgBdYdpofSvuu39yzqfVogBXiuMcig==
+	t=1796206078;
+	b=lnbo21aFYBLkTROOPlwwPn4Rm7imzCrIMRjVWOK+wtn/pd9c2TnZxPuEh7xmydlI71O8
+	 wPpx8BFqSfiSwsVdmnFma4YLSCzU5G22Dg9qKKOFqdmWZ45nycrpsuGTCXnkzUENaH0bT
+	 iP4qLOcmsHc1kyUfxQqEB3omRVA+YNKKwqRBc9aBavx3cYeKX2OJQHtQbbbJr7KlnZLVG
+	 xjm/sIjRgVrZ4CKU5OF1QNANM01c6hKFfZQXGMM91orAXLSGdSzG8GERgmnvzTOij167o
+	 g7EVWomMuqEsRWCTSCB3QjdY1nZSsEiU9sANi1903oVnf19Nz+5r+PtyFZmfvMqIHnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206077;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206078;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=GJfn2kqjMbSnbyHjizZbG6xy/5ffyF+/P5tuT1PxlIc=;
-	b=wkuFlJfF9BL7J9CAFRlh4AbRP21QP6hxO62bWvVpuvQcwAcbU94AAnRdJKwp04kYp6v2
-	 Ejveu2Z8jp3vYs31mF1qyKfqZNDAeBA4V+ic0ZTgEb/5KggJxmmsafExLBl2SWBi0TAFi
-	 ntWLK/C5IatvBUNnfAUneYOq5rJfP+tt247awWUYRp7/Im6hjI/N5x2z8BlyfejOhs+Vk
-	 SkqMLozwPA7mnsisoQg26j6wzJmfDJU5nxqRlRInDhNtqX+vxNgrXFJP62q98D3EBhm76
-	 rjAOAEP2v56LlrEIL39RI07kaNIzFgyNbBrQ4HtK1vesEJWKmWo4ODXe1f9HBOK1vOw==
+	bh=6o5PkBcDr5mo9vn6AHRcwo7DgEVc20BXfKxW4pDcM60=;
+	b=KQJufpciUs9xX0K+dkMguyyN+UNLBoG/V9XWnPxGh2FTVnHCXkhPKrh/rgwC7A62F7sL
+	 EyOWVeHgeDfKHTIEuRMHe4W8NRPRj7h6Unp8WE6FB+HxtDLbkjwo7EFDm+l4AEmY9t8i+
+	 guPzFHl9a1Gr4/fzlG78/5Qr/0QD+J7E0kP+XN9DSxwJ68BhXdHoc9qF7Fx9jssJIeTBz
+	 6Qc38TG3SggEZ2SxAraUmaMeTjeMa3TOu7Wr+9RAAVIyx0B17kGefp0u3EJX/3iEYqBPb
+	 aLTuIqvvbCZG4QJHaxen4E3Ipls+bVC/sesUSxq5YuhcGDfSYR1bkVAEseFy3rT4CBA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Aj6nMlcr;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GeDG2qJN;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B97BC60A5BD1
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:07:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B97BC60A5BD1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75FE660A5BCD
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:07:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75FE660A5BCD
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Aj6nMlcr
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-492690dd5daso9935438f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:07:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GeDG2qJN
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-48dee593f18so12246436f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:07:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206075; x=1796810875; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796206077; x=1796810877; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=GJfn2kqjMbSnbyHjizZbG6xy/5ffyF+/P5tuT1PxlIc=;
-        b=Aj6nMlcrIWqkjV7i3AfGVLmnu1JhlRvjgYCBYLsWWpH9BOz6+Z4WMkuo9J1FSpyXrL
-         7MbGZazfu73/2WweKhmmIyewQQ7ZyqLOPuymAwMzI6Y4GCT2KGgSdmdzjYQxn8xGno0w
-         /xi4c+cvnCvIgBkoFX0VYTdei/WfPg5l7xZ5uIMhc8P2Ld+tLSTGwNWD4FJCn+xvwl42
-         kRvIEYLb4tqBcXZdldOo2ghPQBxUnUwzZSPHjRVHWdML0gTR8T05v+7L+KtX0NqZAR3a
-         LgTnHf82AaoXAffr3caf2bG9kSsVp/GDtrOSYAlGQEnG9USeDbNuZ6Ad25MRAL9umcVF
-         CTXw==
+        bh=6o5PkBcDr5mo9vn6AHRcwo7DgEVc20BXfKxW4pDcM60=;
+        b=GeDG2qJN8M+IjgvJbJzP9K4oJhjPu+pm4P+QmJjr5JqqI8hPtj/67aA+5jhABegiZk
+         0gcZs2FGbscIf3EHLm+HM4rBEYYyWz2XRysVHuy3yK2rIYKJcR+BOs1bMt3jUNnSiptW
+         iZw0X1VYW1ggjKBdIDwMtTShp9d6sZBcTIlyAi4sSsIb0yxgFSb5au6A9rK1NPIqV/o+
+         l9SnfoAJkRDJzcUO+jy/cg96eJi6qEnv0NsMUAlPStROeo2Rx9Ygay0dNRjDgzxX76c1
+         Ltjtm73Lg0wjBjpOebdRBQvZawdFSvVc41fc/Rx1HS6JAGjyek76XWZ2/L7830xnUpS7
+         Awqw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206075; x=1796810875;
+        d=1e100.net; s=20260707; t=1796206077; x=1796810877;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=GJfn2kqjMbSnbyHjizZbG6xy/5ffyF+/P5tuT1PxlIc=;
-        b=uU7GfrnAEoi8mZOCG72+LcenWZjxCE6Vo8chQVZtGiPM87bYCzGuE18+D1kxiH43I9
-         2p2ENLznvZhFN6KhZ1sfbqPI2FQnky0NEbVNHq4y1y/waJ1lUmZbk0z/Da5fFll4GQzb
-         zwlfhzz+dDRMpFFaJ0LWq+yfrzSjgwQUy/12qQ1LtMACaortSLQGwC2P1/mI7GP6HRFH
-         75N4ot3EEbAm6k49Oj0vQuPWPmXbBCoxIj8bZuI1kwdFxS0Bjq91KGvhDWC35+63iz2m
-         nKvrrt1/iWJxF5wt1tXyNzQfU9zJu76cvwCVA9P0HeuZzR/Kcl/dbuRAw6f/loRhN1+W
-         6zQg==
-X-Forwarded-Encrypted: i=1; AL+hErH5Wu5Ri31OMd6AAS6BxKzTA8jg105D81p1Dzlm8BAPSb4bGOYyna3m8d0lzQMj1uSrwntKHMzaTmD+Y60=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tg7KSDuEJxiEXPRQx55jJa/8wIaDpD9S/PxigA15QNyX8FCSc
-	VG1foO0Mp4rTjmKvj7z22U1BtpVu9ftLg/6afTmJa2Jq2h9SuRkYv5Us
-X-Gm-Gg: AZFdTZeOuQwpqvNyeSDAFz8thhui71V9G2YiQwi/ZmfI7mryzJsI6OuRIuufDqxNA82
-	dJKJAiaY3ahKm3f/sfYHuupyjaZBhYaf7s/V61kKEyVQm3TDaPxYFlxKMmApKvMmXOtlxxNBax3
-	3t5zaxDs7vP2kjm8nbQcXT6ai9EZ6z6RP2NRrEon1d5K6x91qosC+b6LV+z/EXwlDL9estXmJmc
-	G2iuV8BiodcPtvLRErsIXQnMw/WI80Yfl2gVzRfcTeOdm8oR0mH7PEi+A/o80Qd7ovoSyjUldfv
-	3MKNtsDwNc7Iw9uOHjXHu1GYB/xSHQnPAS96vpsYCDsgnWeObt1QXsnpojq3MyAnooaF4qMqgPj
-	PE0WptN1iQvpHC5N/ZOSYfOtqsILYMdPpbzmId9e272CbojNtK6spmvXM0IK/2gH0am+t6wuegi
-	+v/NbsKkrYF5LHcaomr15TpVQrgry6g8a15Aa8z0iXtOrPGrB/bBKkrXv79fIV/wA2wF6St1uib
-	tzQWsZuvtpJDWLF/zxb84u0H4ArYY+LC1U2QlrtlO0qQXGdAga3/xKO+MGUYpiYdqvyvztzB4Za
-	1Oh3jeRwQjJWoWegAxfHmry12pYj+sFfUpPn80F5wT5CCA==
-X-Received: by 2002:a05:6000:45c7:b0:49d:7da6:7d4a with SMTP id ffacd0b85a97d-4abb3956500mr50381566f8f.34.1796206075036;
-        Wed, 02 Dec 2026 02:07:55 -0800 (PST)
+        bh=6o5PkBcDr5mo9vn6AHRcwo7DgEVc20BXfKxW4pDcM60=;
+        b=Nv8VfSse/kSOqTh7OCM19AHizDHQvSDduA880gPvMr/V2b88IsdcqAldkIoAYIhExd
+         lA0zEHiUhjgJ6i3uWk/2hiXdAiVTyqH3+rDMXYJEVESSUyTLcGksvs0FNgU4qRkrC8wi
+         YDOhoMTh1PUpwkSay0x+cqt1DE+PpP08OCcixqgjKehkUgI6xImlLwSGT71eBq0Y5rhm
+         NyuYtVTEw5u2r5HOoOX1Z/KjwDKWoUKwAMR3nNZXdwyJWX54MbSwTErBSjzUZZ57DPqq
+         ftIXI6veqeyUEmsTZlOBmKt/EZ1/VNut4pKXH0566HIHItYlqApSa7HLrDPSNKxIPKiG
+         fajQ==
+X-Forwarded-Encrypted: i=1; AL+hErHscjJXC0S0aDNCpygkMu8lailBhgMEdrwbSFysthQ+2gf1bs9lTLYFO8MUF708pkZrV7wCfDLQpbNBMKw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/hNSdhJInqIn6jiyevsghzeBvZpRbE+Oe9CQY3BhqLhgDXaotd
+	5trq6bfM1+Aprm3Q9fvLVlG88ickiph+x+HpQKi3MMfA/B5ZfPvoAhgH
+X-Gm-Gg: AZFdTZdq19GHwoHWa7tgGA8q29dk8RoWhQjUymnVRAyBQlh2bpcDzJw7LEaGi3Di7v6
+	KLPsbL5ONv4yU1J2xQ/Rkc6VOTSD58/EMoW43kkyjt9Tqu+KUbxXNnLrirsujCBZmaSI7hc25/g
+	/Gddqq0ZH8dA46YyzDz1A9I842OBH/E6Rurxo6a7hLnopSvWqrgIgn1O12C+VYSNmhkH6RO9wz3
+	f/t/c+xPX6zj0fM2YEf/8U6joN6eALLv9aF1Pck4Twlbyt4TI5CuWpD1GrSBE1JwiZzHYcCE2fu
+	cu/jla7+JoWKFhV1U2Tao8n8b2vi4wSULE95GcamjdYG1oZjwGEypW3QL2a8sPbvM3qXLN1P4Nw
+	TNHHPbYqHaQ7x5SinSPxLSe56UDbYjWOqHlfKgXYrBP7icq1eGCdVe3Et5Cwdtpimk2mzZne7eU
+	2A2aRCkIzIK39snmQzGIgy7/3+/qGVIrrtAicPfcASp5JVv+67TkNzVnjU+qI/J+GfdH1w2MJfd
+	ACa5Cyn7cxHwR6Dn7ubBFkVwvIVrxUhqh30ft/1PJSy8lY0S7YEQNfgxhOz18Md7uRtyIIsTUE8
+	cWnNo0rB9s0zqe2BdYMrG4INdSBwQabKS4upE0nDojJRSQ==
+X-Received: by 2002:a05:6000:2887:b0:4b3:e5d7:215a with SMTP id ffacd0b85a97d-4b3e5d72317mr63392472f8f.24.1796206076867;
+        Wed, 02 Dec 2026 02:07:56 -0800 (PST)
 Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.53
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:07:53 -0800 (PST)
+        Wed, 02 Dec 2026 02:07:55 -0800 (PST)
 From: Jose Nieto <jnieto.alaber@gmail.com>
 To: Corentin Labbe <clabbe@baylibre.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -94,11 +94,10 @@ Cc: linux-crypto@vger.kernel.org,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Alexey Romanov <romanov.alexey2000@gmail.com>,
 	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v15 17/35] crypto: amlogic - Add support for A1-series
-Date: Wed,  2 Dec 2026 11:06:56 +0100
-Message-ID: <20261202100714.115460-18-jnieto.alaber@gmail.com>
+Subject: [PATCH v15 18/35] crypto: amlogic: g12: drop CRYPTO_ALG_ALLOCATES_MEMORY
+Date: Wed,  2 Dec 2026 11:06:57 +0100
+Message-ID: <20261202100714.115460-19-jnieto.alaber@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
@@ -113,51 +112,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Alexey Romanov <romanov.alexey2000@gmail.com>
+The driver queues requests to a crypto_engine kthread and does not
+allocate memory per request, so CRYPTO_ALG_ALLOCATES_MEMORY is stale.
 
-This platform data also can be used for S4 as fallback.
-Tested via tcrypt module and with custom tests.
+dm-crypt allocates its skcipher with a mask that excludes
+implementations carrying CRYPTO_ALG_ALLOCATES_MEMORY, which prevented
+the hardware cipher from being selected.  Dropping the flag lets
+dm-crypt bind to the engine.
 
-Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
 Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
- drivers/crypto/amlogic/amlogic-gxl-core.c | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+ drivers/crypto/amlogic/amlogic-gxl-cipher.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
-index 08d89db14788..3a6bac10bb04 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-core.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
-@@ -298,6 +298,14 @@ static const struct meson_pdata meson_axg_pdata = {
- 	.support_192bit_key = true,
- };
- 
-+static const struct meson_pdata meson_a1_pdata = {
-+	.descs_reg = 0x0,
-+	.status_reg = 0x8,
-+	.setup_desc_cnt = 1,
-+	.hasher_supported = true,
-+	.support_192bit_key = false,
-+};
-+
- static const struct of_device_id meson_crypto_of_match_table[] = {
- 	{
- 		.compatible = "amlogic,gxl-crypto",
-@@ -311,6 +319,14 @@ static const struct of_device_id meson_crypto_of_match_table[] = {
- 		.compatible = "amlogic,axg-crypto",
- 		.data = &meson_axg_pdata,
- 	},
-+	{
-+		.compatible = "amlogic,a1-crypto",
-+		.data = &meson_a1_pdata,
-+	},
-+	{
-+		.compatible = "amlogic,s4-crypto",
-+		.data = &meson_a1_pdata,
-+	},
- 	{},
- };
- MODULE_DEVICE_TABLE(of, meson_crypto_of_match_table);
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-cipher.c b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+index 6070ee6b488e..72892fdcd55d 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-cipher.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-cipher.c
+@@ -498,7 +498,7 @@ static struct meson_alg_template algs[] = {
+ 			.cra_priority = 400,
+ 			.cra_blocksize = AES_BLOCK_SIZE,
+ 			.cra_flags = CRYPTO_ALG_TYPE_SKCIPHER |
+-				CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY |
++				CRYPTO_ALG_ASYNC |
+ 				CRYPTO_ALG_NEED_FALLBACK,
+ 			.cra_module = THIS_MODULE,
+ 			.cra_alignmask = 0xf,
+@@ -526,7 +526,7 @@ static struct meson_alg_template algs[] = {
+ 			.cra_priority = 400,
+ 			.cra_blocksize = AES_BLOCK_SIZE,
+ 			.cra_flags = CRYPTO_ALG_TYPE_SKCIPHER |
+-				CRYPTO_ALG_ASYNC | CRYPTO_ALG_ALLOCATES_MEMORY |
++				CRYPTO_ALG_ASYNC |
+ 				CRYPTO_ALG_NEED_FALLBACK,
+ 			.cra_module = THIS_MODULE,
+ 			.cra_alignmask = 0xf,
 -- 
 2.47.3
 
