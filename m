@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224584;
-	b=OoSaGBrbHYG92P7mRtMqOq0B+m7ZcxolOyjvvyeNvK09YGxOpwwAmWWrEh6t1kv/BQLL
-	 a0Giqqt53ZeTy6gsIUG6SHMjDpiVASVMR/yW5NbLWaCjjoD6PC6pEsvNsabLB0ZOuSBDG
-	 O0LPM7auCg++idziDzG87KoZyACgVYi4OUOTVXEZ1gri4OfVu86u62BUh2MW1o8VlVXL/
-	 UHQepBBbhPfjH+Xzy0Ow+bDBm0kEiK/orOGIDkgVkbqPzS3wNC6STK33q6Rat/QYbTWvq
-	 LG7hBqGEzRbAxKPqM97UwOTiEHYcRS55bksA/iCM16sIdMuGDKWLIlm9fNrxRu8UBbg==
+	t=1796224598;
+	b=PZXwU/h7re7NCpxyqYLWq0ejXsUazTEeLBecB7gXvdSYaKbXVu287Q5b+vnMxiByAOqi
+	 iwCS8UZ162utOtUROYLWBg7JtqbciegGCBECbVWyiRsqefFGEOWSsYh9Wd6Q1/sfYd7iC
+	 A4aRJHoFKESz9x1x9xvjJ+4NMxApxf7eQ6smZcAhQCRV80JgSDl/6i8UvT5d77ktEyJu/
+	 cOB33yE+ksqj71eWpBOLxHHi3Mf56DX3KJ0IdrC90+XtjEIqI205omZmMBF4PVl+LqqY8
+	 dv63+sZXjjJZnlcnm078medBbpEXx3DJabHL8rfOEiSxyRgkioO7UxKutfe+sVannWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224584;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=yBCtVYIJQISW7YhqGBT5swU4Wo/M5GVpktzOchstFC0=;
-	b=mes6/xp7FPrMa+GSAo805RZNx5jFJXmDnFhx9cS0Aq32DCyJs/WiJPBnxwP+arYlDlWr
-	 VvdfLbWvIiTgSab04cW7faaVhtbdIWJqyJs3O4oDCbW1nIzjnYjrMIvCC+P84XVGwi1iI
-	 2wKTpVUdFaPhEXpi8hqbBNfvQWl2CMijHeIQrsUyqBVRd9Ooe/4pZubnT5o2Q7daPqF0N
-	 0d3ifRvv+gXRA1hC4KmAxhgyROztoVRHUSpiroC10w3vWnPpjl6tapb8N1m43atA6F0+O
-	 TP9hWMW86ljI1wvfuuoiIrMSSy7h/iA7fQLOOvlbJ4BOxDvIjZTy6bYCDOsdeqF3/uQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224598;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=M0mywiz0l3fCjQHSkhSQdR2dhrnuwCP1WjrUOEQuQ44=;
+	b=v1xx4fuVkutVIyvPEfrujwGSGSK+UE7sEey7yECXY8ZK1rJL6FJK3oSuhpQESBCzi+QT
+	 Gi6LtKGKIq1mFu4KoFceUFLWKwxe8/FWCCL/PqTVsbLIBiBQUBQvH7BKlTseC5grhEiOp
+	 BQ+iWOXeX+vQ5SNGCUjJnukUnhKio3F9woc8KxKOOta9Dy/NSb+VJYn4UQHY0nomdDueb
+	 ZgvjAfLgi/Y0YVYOrAsBYAvLiqTvx13KPhd75iFOQ4I37XsruNPOkP/u7zvyfsTb5dTOT
+	 FGwka5GkBujcUXs3aglHecfZsZ+a9CyDMRNMgLpjh30y/Vw/RCEPduqQDLYsPEPJ4yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="W+OzmS/C";
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvFWwwYX;
+	arc=none smtp.remote-ip=209.85.208.49
+Received: from mail-ed1-f49.google.com (mail-ed1-f49.google.com [209.85.208.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D191B606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:16:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D191B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6CD4606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:16:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6CD4606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=W+OzmS/C
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202151620euoutp0112c7713a0eafe5ef8f1ad1304db3c0b7~teL1NDYnu3233332333euoutp01V
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:16:20 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202151620euoutp0112c7713a0eafe5ef8f1ad1304db3c0b7~teL1NDYnu3233332333euoutp01V
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796224580;
-	bh=yBCtVYIJQISW7YhqGBT5swU4Wo/M5GVpktzOchstFC0=;
-	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
-	b=W+OzmS/CZcVF0yQ1qsotaGMq0S5RRA9/fnzc1+picmC0qfpVcmpULdTDozOZrKQCC
-	 iFiQ9ENsyjuXlbq9v5PA2Jm0T4vWh5/Qi6jwYymyzU+WmQSzJTntOwLKf1+AVXlQQG
-	 9aASE312qfvSEk0g1e4ysnWnympV7Z310dMyrijM=
-Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202151620eucas1p2f73d141154163ce115e0623c8e7c8b8a~teL0ubY5U1981919819eucas1p2t;
-	Wed,  2 Dec 2026 15:16:20 +0000 (GMT)
-Received: from [106.210.134.192] (unknown [106.210.134.192]) by
-	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202151619eusmtip175497445bdbc009fca91b15a7c877d8c~teLziXwHJ3171231712eusmtip1M;
-	Wed,  2 Dec 2026 15:16:18 +0000 (GMT)
-Message-ID: <e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
-Date: Wed, 2 Dec 2026 16:16:18 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AvFWwwYX
+Received: by mail-ed1-f49.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so19812628a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:16:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796224596; x=1796829396; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M0mywiz0l3fCjQHSkhSQdR2dhrnuwCP1WjrUOEQuQ44=;
+        b=AvFWwwYX41SA+BXSciZRnQAYPheo6cQ+OA/3CfMLvewddhNv45MpIc2MuJzdZZP4GB
+         Um0vE0PwYD1pdxxUuBdCal95yVukhLMUmTFIOHw2GS+qWIMdyP64/PB4JiRhQVvPWjbf
+         9RGDtOxsLBYPjW2FVdKBilXI7ffgCaqXkAg6sxhIQLe2eWFXMdYXSe29RVxjJT8NhoTj
+         a735/b8BPV0+FmJCDPj3JQFArgInr460wVNKXbY/d020UOcOoM0PJZS5YpkshWHsGRdU
+         LZuBVTqmS7hpd9wPXvKHxbRDAT6awamYRCRD2ASGrzonyYMUV0yEtOiIwDh8rbpAN4ql
+         U9Lg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796224596; x=1796829396;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M0mywiz0l3fCjQHSkhSQdR2dhrnuwCP1WjrUOEQuQ44=;
+        b=lxoGIcSah9pYJQJEYWMUwbiCDFelQkflGWtop8V84Bc0ukW9QoN6dctNU/Z/TyBRs4
+         17qwqHBnQQnDzxYw6fO0FTljE9XiA3N3QDPPi52BiKZR9K2L3BR5SjR7cMpZTNAtgGPc
+         FAie0w0WtgxyAxNR2LuIbGGxYG0vxDP03y2N5z8BKhxMu1RrGPhSlqh1RANV/1eEk+Pr
+         US7kmfUql3yhWHWBHseOG9YM+vw/ia1uGlgOBJm/DC8zpY6DES3aiEzkiQ5KakK/QlSf
+         D+yvkvzQdTHfJKS3Vm4HVXcjFslkv27H1iYR1/QuIaN6CrxtyD6RC1BLgD1jye591sAF
+         r3gQ==
+X-Forwarded-Encrypted: i=1; AL+hErH+1shR+3Hm0Kdwmo8rhJr1CyXYxPvyha9ZGcw1cb0mW27dDDCzgT7c4/HlIlQ7UA7ULo/FVEfewGeEnWo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jdY+dZLH8GkW6cupKITnYswYeHLtjB/Ul8U8HhtKOfokC/0pt
+	DsjKMLLjbUCk53Cd50cHFwTYLQ99Mz+Bb6Qq766507eOcasGC9xeJVGv
+X-Gm-Gg: AZFdTZcSuUZtbBk7r4pie+Snjs7Wskd7jDxBIjrQEuWbkLE3Hq51g2txa7+nswmf2PL
+	fLLdsICX0r4lFi71nR6HF/AoasZ63Yw+aPM7eycG1+MIVVg1rrAAaYUruEugph2N1komQNsxTG5
+	PHEsCV879tYKO62zDwzzB3JL2O0ii06+yfyGZ+jhT/T6EFCTbnYMsDuvsa8631oYZxmZ5+Lq8zG
+	RsuuEOjgxXPVGOdQvS9T3810I1Xs6/i+w27v/UkaERrR3oQ6bXOJGaYnW32c89JXPoVtd7yoabc
+	3rOrnXQERoGtX/9e34mZHfDRLwqFiO6K1TR0fRGZL0FRs3cuPGhVuwzO7oaztwELoYLuweaNJdA
+	bkfsmF9ayAP0hYZv/cIhQqgbEV98T0aD1Rz3/cuiLuJzktGiHzK0DB1zINLHdteEXP6fkNx9OxX
+	lon2kOeQchvEEiBNXDOjKmN5HrUxl20+r51ThvnfbMN/hx3akJEpJPunOBz+RyyhsSHGgN77bVf
+	rglJ1ThCi/NIwrUJQZXgzPAnKljM0LJ6Bjcp8DOgM7HBbdQJ/FZUf/pdYxU4LuUgxDxKuv+C2uV
+	Wat9KA+3SfRTRFUUKjJQC3jTlLXs
+X-Received: by 2002:a17:906:f5a9:b0:c51:fd79:890c with SMTP id a640c23a62f3a-c51fd798a6cmr963432166b.5.1796224596076;
+        Wed, 02 Dec 2026 07:16:36 -0800 (PST)
+Received: from [10.10.0.155] ([85.105.252.11])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae679e3sm1373074766b.22.2026.12.02.07.16.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:16:35 -0800 (PST)
+Message-ID: <3c484c2e-c6a3-4a62-b1ad-7bfe7aa82c87@gmail.com>
+Date: Wed, 2 Dec 2026 18:16:31 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,97 +92,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Betterbird (Windows)
-Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
- reserved IOVA size
-To: Jason Gunthorpe <jgg@nvidia.com>, Bryan O'Donoghue <bod@kernel.org>
-Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, iommu@lists.linux.dev,
-	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, Robin Murphy
-	<robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>, Will Deacon
-	<will@kernel.org>, Leon Romanovsky <leon@kernel.org>, Sibi Sankar
-	<sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
-	prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>, Dikshita
-	Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
-	<abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
-	Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] platform/asus: asus-wmi: Document
+ asus_wmi_evaluate_method_buf()
+To: Denis Benato <denis.benato@linux.dev>,
+ Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
+ <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
+ <20261202-asus-wmi-eval-buf-v1-3-640c12d437dc@gmail.com>
+ <177a8ebd-aabb-4178-8a7d-d8827a983e8f@linux.dev>
 Content-Language: en-US
-From: Marek Szyprowski <m.szyprowski@samsung.com>
-In-Reply-To: <20261130195457.GW114472@nvidia.com>
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261202151620eucas1p2f73d141154163ce115e0623c8e7c8b8a
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
-X-EPHeader: CA
-X-CMS-RootMailID: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
-References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
-	<CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
-	<20261127115849.2780625-2-m.szyprowski@samsung.com>
-	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
-	<20261127142912.GK114472@nvidia.com>
-	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
-	<20261127172626.GQ114472@nvidia.com>
-	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
-	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
-	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
-	<20261130195457.GW114472@nvidia.com>
-
-On 30.11.2026 20:54, Jason Gunthorpe wrote:
-> On Mon, Nov 30, 2026 at 01:10:03AM +0000, Bryan O'Donoghue wrote:
->
->> The other direction is to have venus and iris register their own IOMMU
->> domain and then the address allocator they will provide places the floor at
->> 600MB for the SID.
->>
->> Jason, do you think this is the right approach ?
-> There is yet another thread about this too, and you shouldn't this
-> because you loose the DMA API and all the cache flushing it gives.
->
-> I suggested that people who want this should follow the old design of
-> PASID to get a dummy struct device just for the DMA API to use with
-> its own private iommu domain.
->
-> However, that still leaves us with the issue here that the DMA API is
-> not aware of the weird HW limitation.
->
->> drivers/media/platform/nvidia/tegra-vde/
->>
->>         vde->domain = iommu_paging_domain_alloc(dev);
->>         if (IS_ERR(vde->domain)) {
->>                 err = PTR_ERR(vde->domain);
->>                 vde->domain = NULL;
->>                 goto put_group;
->>         }
->>
->>         err = iova_cache_get();
->>         if (err)
->>                 goto free_domain;
->>
->>         order = __ffs(vde->domain->pgsize_bitmap);
->>         init_iova_domain(&vde->iova, 1UL << order, 0);
->>
->>         err = iommu_attach_group(vde->domain, vde->group);
->>         if (err)
->>                 goto put_iova;
->>
->>         /*
->>          * We're using some static addresses that are not accessible by VDE
->>          * to trap invalid memory accesses.
->>          */
->>         shift = iova_shift(&vde->iova);
->>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
->>                             0x70000000 >> shift);
-> Is this HW or software that is motivating this carve out? I was never
-> clear on that..
-If I got it right, the addresses below 600M have special meaning for the hw,
-so it is the driver role to avoid putting generic buffers there. IMHO it is
-not strictly a HW limitation and I'm not sure if the early mentioned
-device-tree based approach is the right way of solving this.
+From: Bartu Alev <bartualev@gmail.com>
+In-Reply-To: <177a8ebd-aabb-4178-8a7d-d8827a983e8f@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
 
-Best regards
--- 
-Marek Szyprowski, PhD
-Samsung R&D Institute Poland
 
+On 12/2/26 5:50 AM, Denis Benato wrote:
+> This is confusing to me, can you make it shorter?
+> 
+> "Anything other than a buffer is reported as an error"... anything what?
+> The answer?
+> 
+> The sentence "The firmware answers with an integer instead" doesn't
+> make sense to me, probably because it's too convoluted and mixing
+> implementation details, ACPI asus methods and function inner working.
+yes, that wording was overly convoluted and leaked internal details.
+would a shorter version like this work for v2?
+
+/**
+ * asus_wmi_evaluate_method_buf() - Evaluate a WMI method returning a buffer
+ * @method_id: WMI method ID to evaluate (e.g. %ASUS_WMI_METHODID_DSTS)
+ * @arg0: First method argument, usually the device ID
+ * @arg1: Second method argument
+ * @ret_buffer: Caller buffer to copy the returned ACPI buffer into
+ * @size: Size of @ret_buffer in bytes
+ *
+ * Evaluate @method_id and copy the returned ACPI buffer into @ret_buffer.
+ * If the reply is shorter than @size, only the returned bytes are copied
+ * and the remainder of @ret_buffer is left untouched.
+ *
+ * Non-buffer ACPI replies are treated as errors:
+%ASUS_WMI_UNSUPPORTED_METHOD
+ * (0xfffffffe) and 0xffffffff map to -ENODEV, while any other integer
+ * (such as 0 when an argument is omitted) or unexpected object type maps
+ * to -ENODATA.
+ *
+ * Return:
+ * * %0		- Success, buffer copied into @ret_buffer.
+ * * %-EIO	- WMI method evaluation failed.
+ * * %-ENODEV	- Firmware reported the device or method as unsupported.
+ * * %-ENOSPC	- Returned buffer is larger than @size.
+ * * %-ENODATA	- No object returned, empty buffer, or unexpected reply.
+ */
