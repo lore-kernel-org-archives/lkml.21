@@ -1,64 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.241
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.88
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796173344;
-	b=dFXKu7pX25RmyPDfcx5YA+RXpP9a/v5htOzL1+GcpOIZ/pahSOiowrx8VNDrTQnmt+gU
-	 SqNB+fGzsKjgXktQDt917CGwSKn5vrQdRV9Qgwt0xhowlhP+PB0tn5xi1YxDvaErB8WvZ
-	 BgXMKUM6RI38r/88E91PqGWFVTfaL7thgTVAkushZSBTa3j2Re9LHAGtt4+QppV9E8Mxm
-	 Ri1nd9oEhfjk6mAYV1ldnm6ccEvTZAGlpbzghPiSjrxvtnyjwvcd5KakmIMmS/G5Wuj/d
-	 uuwI1pZQDK7lTTtT0F1YWxX4GlBDwjJ3KTq7r1sp/E/QmFxq9hZnXltZ7NyqyyxhRAA==
+	t=1796173365;
+	b=wIg4R2DdoJfZr0XogDGEPsxKBwAM32VkK23bllG6+ppZHj6tBlw+FzKWvJFi/fZ2igB2
+	 g1bzW7dDuJH3rklT97ebQDYejXidPn68ft5vZdYCgLXqQsXEJ0MsQlVLXx2Vfmf6xID/l
+	 VgUBBeBGgvL7Z57eDYtxjc6ue4O37QfmkbubZNuDfCcSXNxsGtlVgGkXnnbvKvGXxLtlL
+	 6pgOqHr3h6QQ3WMtFVbN6ajW7ITxxsS6RDe+ZkoQbnYNBGw6PSunNJqgLfAMcPILHBzZ6
+	 nx1JuYf9MzIRQDPOcFWPVAg3V2GzJsKbKqdYc6+7vUoth4yNmoFx+2cZks9uHMXHbDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796173344;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796173365;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=mN0x+m0Tt8UieB+KOBVLna3CzMUmUvPq+IGrG+/W33E=;
-	b=KAQRYN8Nzd88MqxBLeB8dTKTPvwWnjX6ejQAVRB9XCwvETs0JjmUb5ELeyuvs0U+uUls
-	 1alpiYBG/Bai5RsmV5l9X5RMQHf54gvqIw7spSEaBTqiM9WKciBEBEaBIP7/5OonRuIcY
-	 bJHA0pgNFRaJa5OLP4fVgAFo3ZtXpMSoH8AJXGP2/pMM6qsRdA3MkbIAb2oDexR94JAzy
-	 72BBE5ytcVNhUT1pxw0gvAA8uPB+phqp7JMMztvWljYQ/Ws/3W2xvky2RZbcnnMHavDAJ
-	 GVtznFPkS8VnqRVUBoQ7A9omCYcXb4Z70+MLxs8y1cTP8OIW0LblsVnHdKx48V5+2Tg==
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dQqCIWEuuiDCtIOmeL756Q9RSn3nqqGDFVvrc8sEO0Y=;
+	b=BSl6ZUVl7GnhK9hkvLtnKJN1cKNVsiPLrXbTkejNju7sEcrK9RQnpj7b7ckrXfjkd+aV
+	 W9yuEhL4B/UULsJLRRVCxkWxRkgxSQ+kMC7qlOo6I3GHtpNvaSUb+C9z27nZ/Ayq2Sp9l
+	 tRRS1zZlb+vUd3kMSRkUxm/6T67ZGYYAQdXZJ4v+Uk13fu2cU/ZK9EOPdllUFYVDhzXz3
+	 YtSKAT9K5UMvfF7GMjpiEzipMN8LlA8Gu8znKxa4aOJucz+sqwXg6bNrtcLgnXvQ9Js9b
+	 E7d2wBjNuVs0f5+H+4ORsweNTlbBUANhRS8K8W11hrfvTEJbBZ81DdNgoFByzPspfpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eAesewiH;
-	arc=none smtp.remote-ip=91.218.175.241
-Received: from mta0.migadu.com (out-241.mta0.migadu.com [91.218.175.241])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="Ci/6BKFd";
+	arc=none smtp.remote-ip=95.215.58.88
+Received: from mta1.migadu.com (out-88.mta1.migadu.com [95.215.58.88])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDCA0606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:02:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDCA0606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2052606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:02:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2052606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=eAesewiH
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ci/6BKFd
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=oc07TCr0G/uzFaRm6tLlw/3wD+D3hBFhBzjL8fXh2qM=;
+DKIM-Signature: a=rsa-sha256; bh=7NbwcqYaOTByNRTvDzp4DYSwZqgQ26nHdudpWVYRe/4=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796173340; v=1; x=1796778140;
- b=eAesewiH8tcpEhkY2pM8tVwYV5Nir/D5eSLJewmtfhG7DALr3muDw2mF3LvIqi6JzGF1bU17
- 1ybfwhZxTdTUKS/0TxQJH8uclD6Lb14hworpi48a3RbJvgXREYdwLZ5erbxeL8da+PtZXbBOFE3
- /0XdFsBZATfMvX9twvx0WSrM=
+ t=1796173362; v=1; x=1796778162;
+ b=Ci/6BKFdVkeHqeBboWDTMiycNgYpKpbBcoseoK1fHGb+ecpM86WOnmj9g7dYBphsn5a/H2wN
+ OjRBxSuAw0TUumx+B4vOyo+NAIGIBadOq0boUBIqPM++33lD6UYpycmRmQ2CCGV1mO0A7i8Kz2+
+ kiq2uj+Mx4QWxT/IQJvnvPF0=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id d297886ff144a057;
-	Wed, 02 Dec 2026 01:02:20 +0000
-X-Mizu-Trace-ID: d297886ff144a057
+Received: by mta12.migadu.com with ESMTPS id 3f3287563bd806f3;
+	Wed, 02 Dec 2026 01:02:42 +0000
+X-Mizu-Trace-ID: 3f3287563bd806f3
 X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 09:02:00 +0800
+Date: Wed, 2 Dec 2026 09:02:28 +0800
 From: Hangbin Liu <hangbin.liu@linux.dev>
 To: "Jori Koolstra (CIQ)" <jkoolstra@xs4all.nl>
 Cc: Shuah Khan <shuah@kernel.org>, David Ahern <dsahern@kernel.org>,
 	"David S. Miller" <davem@davemloft.net>,
 	Ricardo =?iso-8859-1?Q?B=2E_Marli=E8re?= <ricardo@marliere.net>,
 	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] selftests: add option to print the time spent per
- test
-Message-ID: <aw9uCERPG_-iqCUh@fedora>
+Subject: Re: [PATCH v2 1/2] selftests: pass the timeout override to tests run
+ in a netns
+Message-ID: <aw9uJN_kMDAJbYU6@fedora>
 References: <20261120-kselftest-run-timer-v2-0-9802690a370b@xs4all.nl>
- <20261120-kselftest-run-timer-v2-2-9802690a370b@xs4all.nl>
+ <20261120-kselftest-run-timer-v2-1-9802690a370b@xs4all.nl>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,122 +67,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261120-kselftest-run-timer-v2-2-9802690a370b@xs4all.nl>
+In-Reply-To: <20261120-kselftest-run-timer-v2-1-9802690a370b@xs4all.nl>
 
-On Fri, Nov 20, 2026 at 06:25:29AM -0500, Jori Koolstra (CIQ) wrote:
-> There is currently no way to see how long each test took when running
-> kselftests through run_kselftest.sh. This information is useful for
-> CI/CD systems.
+On Fri, Nov 20, 2026 at 06:25:28AM -0500, Jori Koolstra (CIQ) wrote:
+> When run_kselftest.sh is invoked with -n, each test is run by in_netns()
+> in a new bash process, which sources runner.sh again and then calls
+> run_one(). Sourcing runner.sh resets its global settings, which is why
+> in_netns() explicitly passes on logfile. kselftest_override_timeout is
+> not passed on, so -o/--override-timeout is silently ignored for tests
+> that are run in a network namespace and they use the timeout from their
+> settings file or the default instead.
 > 
-> Add a -T/--timed option to run_kselftest.sh. When it is set, run_one()
-> prints a KTAP diagnostic line with the elapsed wall-clock time just
-> before the result line of each test that is actually run, e.g.:
+> Pass kselftest_override_timeout to the netns shell as well.
 > 
->   # selftests: timers: nanosleep
->   # time: 12.34s
->   ok 3 selftests: timers: nanosleep
-> 
+> Fixes: 9d0b4ad82d61 ("kselftest/runner.sh: add netns support")
 > Signed-off-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
 > ---
->  tools/testing/selftests/kselftest/runner.sh | 20 ++++++++++++++++++++
->  tools/testing/selftests/run_kselftest.sh    |  8 ++++++++
->  2 files changed, 28 insertions(+)
+>  tools/testing/selftests/kselftest/runner.sh | 1 +
+>  1 file changed, 1 insertion(+)
 > 
 > diff --git a/tools/testing/selftests/kselftest/runner.sh b/tools/testing/selftests/kselftest/runner.sh
-> index bbb2e61f323c..e4d05c7bfcd4 100644
+> index 45fb8ec38493..bbb2e61f323c 100644
 > --- a/tools/testing/selftests/kselftest/runner.sh
 > +++ b/tools/testing/selftests/kselftest/runner.sh
-> @@ -16,6 +16,7 @@ export timeout_rc=124
->  export logfile=/dev/stdout
->  export per_test_logging=
->  export per_test_log_dir=/tmp
-> +export per_test_timing=
->  export RUN_IN_NETNS=
->  
->  # Defaults for "settings" file fields:
-> @@ -56,6 +57,16 @@ tap_timeout()
->  	fi
->  }
->  
-> +# Print the system uptime in hundredths of a second.
-> +uptime_cs()
-> +{
-> +	local up idle
-> +
-> +	read up idle < /proc/uptime
-> +	# Prefix the fraction with 1 so that a leading 0 isn't parsed as octal.
-> +	echo $((${up%.*} * 100 + 1${up#*.} - 100))
-> +}
-> +
->  run_one()
->  {
->  	DIR="$1"
-> @@ -140,10 +151,18 @@ run_one()
->  			fi
->  		fi
->  		cd `dirname $TEST` > /dev/null
-> +		if [ -n "$per_test_timing" ]; then
-> +			start=$(uptime_cs)
-> +		fi
->  		(((( tap_timeout "$cmd" 2>&1; echo $? >&3) |
->  			tap_prefix >&4) 3>&1) |
->  			(read xs; exit $xs)) 4>>"$logfile"
->  		rc=$?
-> +		if [ -n "$per_test_timing" ]; then
-> +			elapsed=$(($(uptime_cs) - start))
-> +			ktap_print_msg "$(printf 'time: %d.%02ds' \
-> +				$((elapsed / 100)) $((elapsed % 100)))"
-> +		fi
-
-Nit: maybe local start/elapsed? The other variables are also not local
-in this function. So I’ll leave this for Shuah to decide.
-
->  		case "$rc" in
->  		"$KSFT_PASS")
->  			ktap_test_pass "$TEST_HDR_MSG";;
-> @@ -170,6 +189,7 @@ in_netns()
+> @@ -169,6 +169,7 @@ in_netns()
+>  		BASE_DIR=$BASE_DIR
 >  		source $BASE_DIR/kselftest/runner.sh
 >  		logfile=$logfile
->  		kselftest_override_timeout=$kselftest_override_timeout
-> +		per_test_timing=$per_test_timing
+> +		kselftest_override_timeout=$kselftest_override_timeout
 >  		run_one $DIR $TEST
 >  	EOF
 >  }
-> diff --git a/tools/testing/selftests/run_kselftest.sh b/tools/testing/selftests/run_kselftest.sh
-> index e11b0e93ba41..0f2a8c619a9c 100755
-> --- a/tools/testing/selftests/run_kselftest.sh
-> +++ b/tools/testing/selftests/run_kselftest.sh
-> @@ -32,6 +32,7 @@ Usage: $0 [OPTIONS]
->    -n | --netns			Run each test in namespace
->    -h | --help			Show this usage info
->    -o | --override-timeout	Number of seconds after which we timeout
-> +  -T | --timed			Print the time spent on each test
->  EOF
->  	exit $1
->  }
-> @@ -101,6 +102,13 @@ while true; do
->  		-o | --override-timeout)
->  			kselftest_override_timeout="$2"
->  			shift 2 ;;
-> +		-T | --timed)
-> +			if [ ! -r /proc/uptime ]; then
-> +				echo "Timing tests requires /proc/uptime" >&2
-> +				exit 1
-> +			fi
-> +			per_test_timing=1
-> +			shift ;;
->  		-h | --help)
->  			usage 0 ;;
->  		"")
 > 
 > -- 
 > 2.56.1
 > 
 
-Others looks good to me.
-
-Tested-by: Hangbin Liu <liuhangbin@kylinos.cn>
 Reviewed-by: Hangbin Liu <liuhangbin@kylinos.cn>
