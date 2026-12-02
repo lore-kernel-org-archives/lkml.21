@@ -1,56 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203507;
-	b=OFtS8OGel2eUHIp4xYZUIpKsICa2TBGPauWvnT5Gx376e8DWQoWM3mz69rVN5r1I7Cv9
-	 JES7xIo+zJabWhZ6g971F5xPhYLU1snG5UbLar7ZYFtpwgAEz2pcZrcoCp3O3B7z+oa0R
-	 TPafaMOed8smk314xSFpZj2w+ZQm8PIQbMYojD++U+cQpWAFGFp56iJv+JQLOCmbafibX
-	 wHDb6l6BaepDu+FB0Hw4ozF45QURN8JNpAcqV3NWyc08kb8JwAeFaknrGg3dbkYTsqk8n
-	 VTvUKEpIrH7N43QCAEk0LQJaGKrvJAAcGKA45LaIo1CdOgV1IvYLgOMqaV1ZDu8KjXQ==
+	t=1796203505;
+	b=wTWO6xFDXVsrERvNd+Il+fUX4qQUQiPJAXWNhMrCNhJpEHQ4vgn0SQti4AiQpu0KijWQ
+	 j2TjOBh5f9+ZEQ7mHSs1e3LscYnYSAG/6siLpgL2uVVpELHgBYccZMPHs+wnD/G3uRBcl
+	 QGZWNxnMwZXqEfnlzm7qjN88z3ZVAP0jn4t0/eC5I092p5Jf9lBEFun3zOqcFmTRZlQbe
+	 DAcT9QIOlM+s53xzRsmZSTyYDDe7v71iIX36QphnS4pfon64lZtOAokBuFCgJgeGsYlIg
+	 utzUhp8mm2k8a92EzNiHudqP/Nmu41Yi9rdBGHr5iOGIvYJv25u72WTQj/ln3zrF0nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203507;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MA5i9MSxGELf5Abtd3dUUhYlruewsF+PHSzkBnNGghs=;
-	b=l1lcRC8IoVlszd610hVaHmbFkWfuFPRGF8VSXbJ/dbq57mB0C8WTl2u4s4CYq7YW6hWd
-	 xs96AjnYpR5etcQR6Jl2ZourWBLhKNVrpJ+HMaXozMLEyQAJSE9HI38vwnHzy644ewRqF
-	 qqbNYoUEglUXcPNUF7+BqvoadXg3Wl0vLYnJ+z2R+18CgGGmRjJM58Mg+v8wuE7y+m4WL
-	 UokfoRiwLassRJsOZdOrvbjdJ9EMtkboHOmMB1u9CFaTEWikCphBIw8k7XQXpkxLcLTOC
-	 BkVCLBHYVV9Ju0KglZXRC5x+m36V3vnjZN1htuX3mCgXHTgDWBv/E0JGg/DoWuiUPkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203505;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=HiyUafWQR78G1ho0PlisDRj3QbZiRTwZIYM69YSeo5k=;
+	b=mHQCWInda/mSAXwqsi6KsLdXq0qB8Ype3jyF5TXrFOHwHRyku6cQDVJxOQMMe4eU92Uz
+	 /eXFfDOaz4tCKVnl54JxPxshfHzqct8A3wLg4maIeJQG2TubBgFbWmCAtkueDHxRaf4nq
+	 QXKchQjbDpSFo0uzFmXagqnU7iEg1JdhpSqRUSsJWUSiWSmuMuP1WNwgwAlXmyk+zUJzT
+	 aXLdrj0OMM3y8lHyZNK2s97YEUGwVReD4GQT7rH1FG+Jv6gFKVc8Ikf/X0wtqjbNiciXy
+	 7diKsU1iLZMxP8Mv9k+/Vgk3bk/wD4jPD1Bl1zE/DT9r4YVW64fVuijUUMaAbjMRgVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FciXr6Vx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB2I4cBD;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D253606A32A;
-	Wed,  2 Dec 2026 09:25:07 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FciXr6Vx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 583FB1F0089C;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C6FD606A31A;
 	Wed,  2 Dec 2026 09:25:05 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MB2I4cBD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7881F0092A;
+	Wed,  2 Dec 2026 09:25:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203507;
-	bh=MA5i9MSxGELf5Abtd3dUUhYlruewsF+PHSzkBnNGghs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FciXr6Vx3xmEF7L2ba5mf7n7NPa/ij0gnFcqdyo+veaU2rrMA0AsamvzYQTBT+EZ8
-	 X1yiuasB4uZfLphwNBbVrKKmysxgD+JQmcQmUOVT2NbeKRNm2cx3uvn73qUo2nV+zN
-	 Ltr73netV34/DL2M28AkKIdI2KERfgdHliBiJBwUohllrfir6cfRYy9TwS50oDjJyb
-	 +r1Hti+jsp/qnvN14o+Z5R0enQ/dxQYz4bHHeeMJCR6Mo9IWMKNGQF1lv5ZHhj2JcC
-	 o+HXGdyRcebeO7z2FCblAWr+fseknbulRzu0Px4CGs4gwQdaHsVc8bw26+Ai5DuCY+
-	 cGQzn4RxWUmeQ==
-Date: Wed, 2 Dec 2026 09:25:02 +0000
-From: Lee Jones <lee@kernel.org>
-To: Sasha Levin <sashal@kernel.org>, Mark Brown <broonie@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	Kees Cook <kees@kernel.org>, Wentao Liang <vulab@iscas.ac.cn>,
-	linux-leds@vger.kernel.org,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH linux-next] leds: netxbig: drop the second allocation of
- the leds array
-Message-ID: <20261202092502.GQ90630@joneslee-mac.roam.internal>
-References: <20261201155641.717600-1-sashal@kernel.org>
+	s=k20260515; t=1796203504;
+	bh=HiyUafWQR78G1ho0PlisDRj3QbZiRTwZIYM69YSeo5k=;
+	h=From:Date:Subject:To:Cc;
+	b=MB2I4cBDT5kBuQnP6Ec79cknfQJ0RY1OuxQHzhbiyYQ621uVBtQmXjig8smXprNfh
+	 x6tq+0XC0zFM8gtl+cGxLj3MdXpinlavSLl1BfHBUz3j4PzeBOfsj8REv1BwtI1lKQ
+	 +woRVUG0wW33uwHII77wDGhDFRkaxCsi2JG5w47F3vzQZYRILScLm09B1nDrqASPPk
+	 Hi+ofM3mOEOk/Iw1mdjpxbl70WsGiw5xXSQpi2XT9n4irVn/HXkIdMVC/YuS7wtNk8
+	 6ixmRAoY6ybbK4ZWNfVt/r88uhkMeimOYl400DHUrKedrMafOwbYzOKweD2tC+7yUc
+	 KUl9REpfgLhQw==
+From: Yixun Lan <dlan@kernel.org>
+Date: Wed, 02 Dec 2026 09:24:57 +0000
+Subject: [PATCH] pmdomain: spacemit: Suppress driver bind interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,59 +52,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201155641.717600-1-sashal@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-04-k3-pm-unlink-v1-1-44e1be19fff9@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMTQrCMBBA4auEWTsw+UGIV5EutBl1jKYlaUUIu
+ btpXX6L9yoUzsIFTqpC5o8UmVKHPigYH5d0Z5TQDYbMUWtLSA6jxfmNa3pJiuic9Z6D0UQOejV
+ nvsl3P56Hv8t6ffK4bBto7QfDl5EzcwAAAA==
+X-Change-ID: 20261130-04-k3-pm-unlink-44399ed21004
+To: Ulf Hansson <ulfh@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>
+Cc: linux-pm@vger.kernel.org, linux-riscv@lists.infradead.org, 
+ spacemit@lists.linux.dev, linux-kernel@vger.kernel.org, 
+ Yixun Lan <dlan@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1376; i=dlan@kernel.org;
+ h=from:subject:message-id; bh=n1Ta7rhEPxwL52IRxqz88G+usM+hD3vfzNidq3ScGP8=;
+ b=owEB6QIW/ZANAwAKATGq6kdZTbvtAcsmYgBrD+Pr5a6WS0nMcYWILNIGjqmjS4g43wAQzY0aJ
+ qPtpWsBMHOJAq8EAAEKAJkWIQS1urjJwxtxFWcCI9wxqupHWU277QUCaw/j6xsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDJfFIAAAAAALgAoaXNzdWVyLWZwckBub3RhdGlvbnMub3BlbnBncC5
+ maWZ0aGhvcnNlbWFuLm5ldEI1QkFCOEM5QzMxQjcxMTU2NzAyMjNEQzMxQUFFQTQ3NTk0REJCRU
+ QACgkQMarqR1lNu+2s7w/9GGCjSQhkLZ+DS6d5k1cgiD7kn/L61eX95j24DgHqsfoEq0NqbdEaZ
+ 2+snG1Esq2fCJH7zeNzZrKo71ENtRfpXZB4IBoTL5zWk/xgx5U9CHch7sGCRutkwJX2qENSDVi7
+ OZXet5GlB5mp7Hr0vOju0fSDxUtu4/EDsbyZET3hajZbkniz5bqfwnfrzIrRlWkUa20oWELTyrh
+ 2jM6QE0Y1UBneIAe7j5Lem0Oa1923amcazaD4RiD9VqmYGCvv00DSPTD7MCRzZn1BoZPzljn5Cp
+ Xz9E5uD1z9y18DT4GkdWKP59749GnKbW+TBpyXierDf12zycozClfyUCZ1ZElok27oFDzuwMboq
+ sA5LjhHdXtWx6259RlL+e839GVlEheRAR+8qdIu95DTL2cZP/9udM1JduGsr3fwnx88tMwqgDOY
+ IW0c0eEHRdMvb5FxpiqLQTcfQxDdkNv88P8vrIYmxRTSW65rIVlSrRi77vajHoANticdXhcdvaZ
+ onDWgVtyOxv6fPWtkw9EqR1TZwVy6zOCEWNfOOsNcCgQ13fzbPjalKUXi06Cc49W/RRUQ3aHiwU
+ hjE9f1dmehfThE/kjGEbLsCvH5J+/+R7UDxJBqKawsKR52AEkxE/nsFgZg8heVhSyebJqWmsSWp
+ V5Zu+/PMuKkhlznpcLt4w4yZFB2Az0=
+X-Developer-Key: i=dlan@kernel.org; a=openpgp;
+ fpr=50B03A1A5CBCD33576EF8CD7920C0DBCAABEFD55
 
-FAO Mark,
+Disable the unbind/bind interface for SpacemiT pmdomain driver, so
+the sysfs interface of
+ /sys/bus/auxiliary/drivers/spacemit_pm_domains/{bind,unbind}
+will not be exposed to user space. It will avoid a kernel oops when
+access pm_genpd_summary later if device detached.
 
-> Since next-20261120 the merge of the leds-lj tree with the origin tree
-> allocates the leds array in netxbig_leds_get_of_pdata() twice:
-> 
-> 	leds = devm_kzalloc_objs(dev, *leds, num_leds);
-> 	leds = devm_kcalloc(dev, num_leds, sizeof(*leds), GFP_KERNEL);
-> 	if (!leds)
-> 		return -ENOMEM;
-> 
-> The first line is the origin side, from commit 4dd10fbbeb9c ("treewide:
-> Convert devm_kmalloc() family to the devm_kmalloc_obj() family"). The
-> second is the leds-lj side: commit 41ea2c75f886 ("leds: netxbig: Fix
-> platform device reference leak on successful probe") only changed the
-> error path below it. The first array is never used and stays allocated
-> until the device is unbound.
-> 
-> Keep the devm_kzalloc_objs() call and drop the devm_kcalloc() one, as
-> the merge does for the other allocations in this function.
-> 
-> Fixes: 7fa58f4b0c86 ("Merge branch 'for-leds-next' of https://git.kernel.org/pub/scm/linux/kernel/git/lee/leds.git")
-> Link: https://lore.kernel.org/all/c05653b5-c8bd-46ca-aaf5-281e8d74f1e6@sirena.org.uk/
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
-> ---
-> For folding into the leds-lj merge. Applies to next-20261130, built
-> drivers/leds/leds-netxbig.o on x86_64 allmodconfig (clang 21, W=1).
+Signed-off-by: Yixun Lan <dlan@kernel.org>
+---
+Per discussion in this thread[1], Suggested by maintainer to 
+disable the bind interface.
 
-I think this was Mark's -next patch.
+Link: https://patch.msgid.link/20261112-01-pm-device-link-v1-1-8932e0862378@kernel.org [1]
+---
+ drivers/pmdomain/spacemit/spacemit-pm-domains.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
->  drivers/leds/leds-netxbig.c | 1 -
->  1 file changed, 1 deletion(-)
-> 
-> diff --git a/drivers/leds/leds-netxbig.c b/drivers/leds/leds-netxbig.c
-> index 29ddebebfa37d..284f3bfad9cbe 100644
-> --- a/drivers/leds/leds-netxbig.c
-> +++ b/drivers/leds/leds-netxbig.c
-> @@ -510,7 +510,6 @@ static int netxbig_leds_get_of_pdata(struct device *dev,
->  	}
->  
->  	leds = devm_kzalloc_objs(dev, *leds, num_leds);
-> -	leds = devm_kcalloc(dev, num_leds, sizeof(*leds), GFP_KERNEL);
->  	if (!leds)
->  		return -ENOMEM;
->  
-> 
-> base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
-> -- 
-> 2.53.0
-> 
+diff --git a/drivers/pmdomain/spacemit/spacemit-pm-domains.c b/drivers/pmdomain/spacemit/spacemit-pm-domains.c
+index 9d77d3f4c182..8f3f9027b0df 100644
+--- a/drivers/pmdomain/spacemit/spacemit-pm-domains.c
++++ b/drivers/pmdomain/spacemit/spacemit-pm-domains.c
+@@ -415,6 +415,9 @@ static struct auxiliary_driver spacemit_pm_domain_driver = {
+ 	.probe          = spacemit_pm_domain_probe,
+ 	.remove         = spacemit_pm_domain_remove,
+ 	.id_table       = spacemit_pm_domain_ids,
++	.driver		= {
++		.suppress_bind_attrs = true,
++	}
+ };
+ module_auxiliary_driver(spacemit_pm_domain_driver);
+ 
 
--- 
-Lee Jones
+---
+base-commit: 6d18e4c50cb03b45cd36e7dd837a503088a102d4
+change-id: 20261130-04-k3-pm-unlink-44399ed21004
+
+Best regards,
+--  
+Yixun Lan <dlan@kernel.org>
+
