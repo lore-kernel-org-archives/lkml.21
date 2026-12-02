@@ -1,79 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.96
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213799;
-	b=cGuKPlgAHwTvEMkLstWDdtoSqZV5DC7qN14YrsEQ20r/hEgQP4b1avHCqs9zqXI8cpVl
-	 ztkNdIfMAtRJqAS6oPDDvzgR3zvSLkjkEpSes3O8OiuLu7+/vMnyye+l1g5sCcCYVYmz2
-	 /vXTJ0kacVq4B2VbhRaSkrJUgt3P9t+1EdfFvc/2lN0wNI46/rb8YSneZM2oLO3/CtwCV
-	 9IZh5kiGlOxft6e5FxuetouX0baLZYp4dUR+Efa96YTDmIIRdMHPZU4Mk/2uf/K3D4jfU
-	 D+PryvsNaJ1KZjRl8mwLtI0bkyz8+DQx9zhmdPyNMTe/SPI135350YR4HyD1Q7p1h9Q==
+	t=1796213840;
+	b=4Yl5j5sEXmQsrBISTyFesZcUDVfkqwOV4SJ144dUSTKVTtsYPh+GOaZU9y+53qgoA67z
+	 9EWSpuaHuA4n1EnDFcR43l+JiQPHNnCLeGNCgdDME6aGWEb93P+3L7M7cvNZLVDgRStBE
+	 hoEHkGKbddPrWoCuliuX4MSpzcqELMrO1HH20B4knf7e6PUVh1h3x7oIE8CIxPjLh9jg6
+	 b8VGfLymPQZpL/1Cb1x2O8LqZhZO//rw5Iuq+2qY0btPV4Zq075NuIFjkOi6xsgDBk9gu
+	 +qH/31YLoLUu+sWi3TDGBARdque3+MIVcuv6ROuv4s0t9etK0MxxIZ4qUENW7yp1gpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213799;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=2gmkW+yC6fQma0+SwUxi2G+Z6PuoZ5a3p9LT6sbghDk=;
-	b=uu72WVm1TxP6qfTR0ZGRR8lWwafySniVV3S9pgWAR5WsQyNkG9TBZ3GeiyDLtDJoGb1U
-	 8qWktWE3C5GJnyMoYqOEm8FqDO+4yWZZ7uCTuyQ6hlsqRruB2m7sxC0ZUqQ7uNj97dim8
-	 0RLlkjtgOl1B9fTrY+vaa3/rtpmKPioOH6JJNVE2yAzIAKIEuo0R168e8uNyABXRYOL9+
-	 r13pvjwCntkDdlflmzGx3xOSh4CD57cObZq2uoesNqhu64yy2Hg+9IdT15vCX/jE3YO53
-	 C3V+rNFrPhN/xe3FpsGjRpLTa7KJ04fq8CuhYQtJIVsDFx6bSNf46LGAgJQpN5Bg6Lw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213840;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cihWBOVQvia94Fh43Q+R5gtP9SvILjqA8fAE39RXk34=;
+	b=iAHVHFHF+rNZchkzyUJM7fEUUOX7Yn21od+YeuZNshhclYXtDTRKBH/9rONSWUUAJclF
+	 X3RHBTwKgtlV/D6zHSsytJFoKUqWNwijwHrk0wHPVKVyjYpxIBk9o0iH2PIxWSY8KWvA7
+	 jEfQg8KiWCLRXHg8tabtRBHjbbmYXl54fS/mmFcIpPXIzz+tEHFoN/WrcbhySxiQzep2y
+	 qBzGTe2U1cKaH9wx//EhqpUZMn7Eg16B5vj3p63FLDtLfAQlGapnuMMrtaf3KrhRncN6u
+	 z5Gb3ToV92b5jrMHIiMmLc5RFMt0/ljAADBrWZV37j8M8IVM7wC9Rgvl+F61RXSn4nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P590dsce;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KplzmQTy;
+	arc=none smtp.remote-ip=95.215.58.96
+Received: from mta1.migadu.com (out-96.mta1.migadu.com [95.215.58.96])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90891606A687
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:16:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90891606A687
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55075606A339
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:17:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55075606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=P590dsce
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796213798;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=2gmkW+yC6fQma0+SwUxi2G+Z6PuoZ5a3p9LT6sbghDk=;
-	b=P590dscezYEbXk0enuEkFSz3eqXPKmD3a+dXs1/exaQNgO58eWczxc6I5s7ko8QTcdmq3W
-	grTa6I4un0Xfw8CsFSAJadjoEmKElnUMjsML3YcrxICPdy7K+coTlubXa80VWPl7vKWocO
-	CXinYxnQA0DjcPIYjX9I0cLv6/1R8hE=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-6-wkEINobBP3Wt7RdQ3utQFQ-1; Wed, 2
- Dec 2026 12:16:31 +0000
-X-MC-Unique: wkEINobBP3Wt7RdQ3utQFQ-1
-X-Mimecast-MFC-AGG-ID: wkEINobBP3Wt7RdQ3utQFQ_1796213789
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id A4C81192E273;
-	Wed,  2 Dec 2026 12:16:29 +0000 (UTC)
-Received: from mpazur-thinkpadt14gen6.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 9FF35180157B;
-	Wed,  2 Dec 2026 12:16:27 +0000 (UTC)
-From: Marek Pazur <mpazur@redhat.com>
-To: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Howard Chu <howardchu95@gmail.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 1/2] perf test trace_btf_general: Use %s format specifier when printing test output
-Date: Wed,  2 Dec 2026 13:16:21 +0100
-Message-ID: <20261202121622.30071-2-mpazur@redhat.com>
-In-Reply-To: <20261202121622.30071-1-mpazur@redhat.com>
-References: <20261202121622.30071-1-mpazur@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KplzmQTy
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=VTQF9BHcNjkjCXJArmQUQAIMvCIARatapldueyPcrWs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796213836; v=1; x=1796818636;
+ b=KplzmQTyYBSbqb41aEyy1vwc05OlI/q53IWf9Ccs7a7s5TXrRgNhjkzpFTWaI0ou2zY5liox
+ 2a8HE5r1R2HvEEmK69xdsDcyFZI5TlYmWSlecZE6NP8ln4TQNMzV5gx+25TrL9sEQJPWn3tx8Qy
+ JNmWwn7UIrObRciF3iMn1+7o=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f3e34fdf09026901;
+	Wed, 02 Dec 2026 12:17:16 +0000
+X-Mizu-Trace-ID: f3e34fdf09026901
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 12:17:06 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
+	u.kleine-koenig@baylibre.com, linux-iio@vger.kernel.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	akhileshpatilvnit@gmail.com, akhilesh@ee.iitb.ac.in
+Subject: Re: [PATCH 2/2] iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+Message-ID: <20261202121706.GA698171@u5ce4748bae3b54.ant.amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,87 +66,498 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122192823.6a3430e6@jic23-hlaptop>
 
-The shell tests insert the captured perf trace output directly into
-the printf format string as follows:
+On Sun, Nov 22, 2026 at 07:31:55PM +0000, Jonathan Cameron wrote:
+> On Sun, 22 Nov 2026 06:32:46 +0000
+> Akhilesh Patil <akhilesh.patil@linux.dev> wrote:
+> 
+> > Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
+> > Use serdev interface to communicate with sensor over UART.
+> > Implement read co2, get software revision, get instrument number
+> > commands.
+> > 
+> > Tested on TI am62x sk board on UART5 with 1200 baud rate.
+> > 
+> > Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
+> 
+> A few things from sashiko. I didn't look at whether they were correct or not
+> https://sashiko.dev/#/patchset/cover.1795326744.git.akhilesh.patil%40linux.dev
 
-  printf "Buffer augmentation test failed, output: \n$output\n"
+My judgement on AI review: There are 3 issues flagged. 
 
-As a result, printf interprets any possible escape sequences
-and conversion specifications within the payload. Because perf trace
-prints non-printable characters in decimal while printf parses
-backslash escapes as octal, a newline character printed by perf
-as "\10" (decimal 10) is interpreted by printf as a backspace
-(octal 10), corrupting the failure message:
+1) Buffer overflow and race -->  overstated and very less likely
 
-Buffer augmentation test failed, output:
-  buffer content
-  echo/129407 write(1, buffer conten, 15, 0) = 15
+Sashiko: Can a late UART response after a signal-interrupted or 
+timed-out read race with the next transfer and overflow 
+drv_state->buf[16]?
 
-instead of:
+It is possible but very less likely according to me.
 
-  echo/129407 write(1, buffer content\10, 15, 0) = 15
+I have intentionally kept Rx design less complex.
+Sensor does not send data on its own, every response is sent upon 
+receiving command. stray bytes are less likely.
 
-Pass the output as an argument to a "%s" conversion specifier instead
-across all failure messages in the test.
+Aborted transfers, or stray bytes, even if occurs in rare cases, will 
+cleanly reset during next read.
 
-Signed-off-by: Marek Pazur <mpazur@redhat.com>
----
- tools/perf/tests/shell/trace_btf_general.sh | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I have added bound check on buf_idx in v2, just to be memory safe if 
+this by any chance happens in rarest of the rare case.
 
-diff --git a/tools/perf/tests/shell/trace_btf_general.sh b/tools/perf/tests/shell/trace_btf_general.sh
-index d1fa7c846478..0941459a7137 100755
---- a/tools/perf/tests/shell/trace_btf_general.sh
-+++ b/tools/perf/tests/shell/trace_btf_general.sh
-@@ -22,42 +22,42 @@ check_vmlinux() {
-     return 2
-   fi
-   return 0
- }
- 
- trace_test_string() {
-   echo "Testing perf trace's string augmentation"
-   output="$(perf trace --sort-events -e renameat* -- mv ${file1} ${file2} 2>&1)"
-   if ! echo "$output" | grep -q -E "^mv/[0-9]+ renameat(2)?\(.*, \"${file1}\", .*, \"${file2}\", .*\) += +[0-9]+$"
-   then
--    printf "String augmentation test failed, output:\n$output\n"
-+    printf "String augmentation test failed, output:\n%s\n" "$output"
-     err=1
-   fi
- }
- 
- trace_test_buffer() {
-   echo "Testing perf trace's buffer augmentation"
-   # echo will insert a newline (\10) at the end of the buffer
-   output="$(perf trace --sort-events -e write -- echo "${buffer}" 2>&1)"
-   if ! echo "$output" | grep -q -E "^echo/[0-9]+ write\([0-9]+, ${buffer}.*, [0-9]+\) += +[0-9]+$"
-   then
--    printf "Buffer augmentation test failed, output:\n$output\n"
-+    printf "Buffer augmentation test failed, output:\n%s\n" "$output"
-     err=1
-   fi
- }
- 
- trace_test_struct_btf() {
-   echo "Testing perf trace's struct augmentation"
-   output="$(perf trace --sort-events -e clock_nanosleep --force-btf -- sleep 1 2>&1)"
-   if ! echo "$output" | grep -q -E "^sleep/[0-9]+ clock_nanosleep\(0, 0, \{1,.*\}, 0x[0-9a-f]+\) += +[0-9]+$"
-   then
--	printf "BTF struct augmentation test failed, output:\n$output\n"
-+	printf "BTF struct augmentation test failed, output:\n%s\n" "$output"
-     err=1
-   fi
- }
- 
- cleanup() {
-   rm -rf ${file1} ${file2} ${perf_config_tmp}
- }
- 
- trap_cleanup() {
-   echo "Unexpected signal in ${FUNCNAME[1]}"
--- 
-2.55.0
+2) Missing regulator support in driver --> applicable
 
+I use fixed 5v supply for sensor on my board, so regulator support is 
+not needed, I have kept that property not mandatory in DT bindings.
+But there is no harm adding devm_regulator_get_enabled() to support 
+driver for boards with power controlled over regulator. Added this in v2 
+patch.
+
+
+3) Missing MODULE_DEVICE_TABLE() --> applicable
+
+MODULE_DEVICE_TABLE(of, acd10_of_match_table) was indeed missing in the
+driver. Without this, this breaks loadable module. Hence, Added that in 
+v2.  I usually test with statically built module, hence missed this in 
+v1.
+
+> 
+> Some other comments below.  Given this is a new driver, give it about a week
+> before sending v2 to allow others time to review.
+
+ACK.
+
+Thanks for the review, I am publishing v2 series addressing the review 
+comments.
+
+Regards,
+
+Akhilesh
+
+> 
+> Thanks,
+> 
+> Jonathan
+> 
+> > diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
+> > new file mode 100644
+> > index 000000000000..b92f01e7bf4a
+> > --- /dev/null
+> > +++ b/drivers/iio/chemical/acd10.c
+> > @@ -0,0 +1,365 @@
+> > +// SPDX-License-Identifier: GPL-2.0
+> > +/*
+> > + * ACD10 CO2 gas sensor driver
+> > + *
+> > + * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
+> > + *
+> > + * Datasheet:
+> > + * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
+> > + *
+> > + * TODO additional features:
+> > + *	1) single-point calibration feature.
+> > + *	2) Sensor preheat wait feature.
+> > + */
+> > +
+> > +#include <linux/array_size.h>
+> > +#include <linux/bits.h>
+> > +#include <linux/cleanup.h>
+> > +#include <linux/completion.h>
+> > +#include <linux/dev_printk.h>
+> > +#include <linux/device.h>
+> 
+> I haven't checked for things actually in device.h but make
+> sure this shouldn't be replaced with more specific headers.
+
+Dropped device.h. This driver does not need anything extra from it.
+
+> 
+> > +#include <linux/errno.h>
+> > +#include <linux/iio/iio.h>
+> > +#include <linux/iio/types.h>
+> > +#include <linux/jiffies.h>
+> > +#include <linux/mod_devicetable.h>
+> 
+> Not needed any more unless something is wrong in the serdev
+> header. These are now assumed to always come from the bus header.
+
+bus header linux/serdev.h does not include this.
+I think we need to keep mod_devicetable.h here, otherwise build breaks.
+
+> 
+> > +#include <linux/module.h>
+> > +#include <linux/mutex.h>
+> > +#include <linux/serdev.h>
+> > +#include <linux/string.h>
+> > +#include <linux/types.h>
+> > +#include <linux/unaligned.h>
+> 
+> > +
+> > +enum acd10_cmds {
+> > +	ACD10_CMD_READ_CO2 = 0,
+> 
+> Where they line up with values on the datasheet, I would always
+> specify them all. Doesn't matter so much when there are only 4
+> but for large lists it saves on a lot of counting!
+
+This enum is used for indexing into cmd_info[] array to get metadata
+for commands such as command_code, frame lengths which actually come
+from datasheet. I used enum here for better readability while calling
+acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_CO2), also debugger can
+recognize them as compared to using macros.
+
+Sure. I will specify all of them explicitly here as list is small.
+
+> 
+> > +	ACD10_CMD_CAL,
+> > +	ACD10_CMD_READ_SWREV,
+> > +	ACD10_CMD_READ_INS_NUM,
+> > +};
+> > +
+> > +struct acd10_cmd_info {
+> > +	u8 cmd_code;
+> > +	u8 tx_frame_len;
+> > +	u8 tx_data_len;
+> > +	u8 rx_frame_len;
+> > +};
+> 
+> 
+> > +
+> > +/*
+> > + * Do transfer based on command and fill drv_state->buf with received data.
+> > + * Caller of this function should use mutex drv_state->lock.
+> 
+> __must_hold() markings can change that documentation to something enforced
+> but the static analysis tools.
+
+Okay. I use GCC, but I got to know with LLVM it can help fix locking at 
+compile time. So, added __must_hold() and did quick compile check with 
+LLVM, this will also need taking lock in get sw rev and instrument num 
+functions. Locks are not needed there as they are only called during 
+probe, but no harm adding it, hence added lock there as well. Added 
+entry in Makefile also.
+
+drivers/iio/chemical/acd10.c:184:8: warning: calling function 
+'acd10_serdev_transfer' requires holding mutex
+      'iio_priv(indio_dev).lock' exclusively [-Wthread-safety-analysis]
+        184 |         ret = acd10_serdev_transfer(indio_dev, drv_state, 
+        ACD10_CMD_READ_SWREV);
+              |               ^
+
+> 
+> > + */
+> > +static int acd10_serdev_transfer(struct iio_dev *indio_dev, enum acd10_cmds cmd)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct serdev_device *serdev = drv_state->serdev;
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	/* Prepare transmit buffer along with checksum */
+> > +	drv_state->buf[0] = ACD10_FRAME_START;
+> > +	drv_state->buf[1] = ACD10_FRAME_FIXED_CODE;
+> > +	drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] = cmd_info[cmd].tx_data_len;
+> 
+> Why do these two get IDX defines whils previous do not?
+
+Fixed.
+Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX 
+wherever applicable.
+
+> 
+> > +	drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] = cmd_info[cmd].cmd_code;
+> > +	drv_state->buf[cmd_info[cmd].tx_frame_len - 1] =
+> > +		acd10_get_checksum(drv_state->buf, cmd_info[cmd].tx_frame_len);
+> 
+> Are there even any entries between this and the previous?  I would kind of
+> expect to see some zeroing of those prior to CRC given the code here.
+> If there aren't what is tx_frame_len for?
+
+For 3 commands which are implemented in this series (tx_frame_len = 5), 
+there are no data entries. CRC is followed right after CMD_CODE.
+
+Only for calibration command (tx_frame_len = 7), there should be 2 data 
+bytes before CRC. This will be filled by the caller of 
+acd10_serdev_transfer() OR can be handled specially for calibration 
+command here itself. For now, I have kept CMD_CAL out of scope of this 
+series.
+
+tx_frame_len is total # of bytes in tx command which is 5 for 3 commands 
+and 7 only for calibration command.
+
+> 
+> 
+> > +	drv_state->buf_idx = 0;
+> > +	drv_state->rx_expected_len = cmd_info[cmd].rx_frame_len;
+> > +	reinit_completion(&drv_state->buf_ready);
+> > +
+> > +	/* Transmit the buffer over serdev */
+> > +	ret = serdev_device_write(serdev, drv_state->buf, cmd_info[cmd].tx_frame_len,
+> > +				  ACD10_SERDEV_TIMEOUT);
+> > +	if (ret < 0)
+> > +		return ret;
+> > +	if (ret != cmd_info[cmd].tx_frame_len)
+> > +		return -EIO;
+> > +
+> > +	/* Read the received bytes in buffer */
+> > +	ret = wait_for_completion_interruptible_timeout(&drv_state->buf_ready,
+> > +							ACD10_SERDEV_TIMEOUT);
+> > +	if (ret < 0)
+> > +		return ret;
+> > +	if (!ret)
+> > +		return -ETIMEDOUT;
+> > +
+> > +	/* validate frame header */
+> > +	if (drv_state->buf[0] != ACD10_FRAME_START ||
+> > +	    drv_state->buf[1] != ACD10_FRAME_FIXED_CODE) {
+> > +		dev_err(dev, "RX frame invalid\n");
+> > +		return -EIO;
+> > +	}
+> > +
+> > +	/* Maximum data len can be max 11 */
+> > +	if (drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] > ACD10_FRAME_DATA_LEN_MAX)
+> > +		return -EIO;
+> > +
+> > +	/* Validate command echo */
+> > +	if (drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] != cmd_info[cmd].cmd_code)
+> > +		return -EIO;
+> > +
+> > +	/* Validate checksum */
+> 
+> That's fairly obvious from the code.  Keep comment for where they add
+> value over what can be seen without.  Same applies to at least some of the ones above.
+
+ACK. Removed obvious comments. 
+
+> 
+> > +	if (drv_state->buf[cmd_info[cmd].rx_frame_len - 1] !=
+> > +	    acd10_get_checksum(drv_state->buf, cmd_info[cmd].rx_frame_len)) {
+> > +		dev_err(dev, "Checksum error\n");
+> > +		return -EIO;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int acd10_get_sw_rev(struct iio_dev *indio_dev)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	ret = acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_SWREV);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	memcpy(drv_state->sw_rev, &drv_state->buf[ACD10_FRAME_DATA_START], 10);
+> > +	drv_state->sw_rev[10] = '\0';
+> > +
+> > +	dev_info(dev, "Software revision: %s\n", drv_state->sw_rev);
+> 
+> dev_dbg() probably.  
+> 
+> We tend to not print this stuff by default as it leads to ever more bloated
+> kernel logs.
+> 
+
+Agree. Used dev_dbg()
+
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +static int acd10_get_instrument_num(struct iio_dev *indio_dev)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	struct device *dev = &indio_dev->dev;
+> > +	int ret;
+> > +
+> > +	ret = acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_INS_NUM);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START], 10);
+> > +	drv_state->inst_num[10] = '\0';
+> > +
+> > +	dev_info(dev, "Instrument number: %s\n", drv_state->inst_num);
+> 
+> Noisy.  I'm not sure what this is. Can it map to serial_number which is
+> standard ABI?
+> 
+
+Used dev_dbg() here.
+
+This is 10 bytes ASCII code per device. Yes, this can be mapped to IIO 
+standard ABI serialnumber. Added this in v2.
+
+My main intent of getting and printing software version and instrument 
+number here is to sanity check communication with the device before 
+probe is marked success. As device supports commands to get these 
+values, I thought to implement it along with core raw read
+function.
+
+On my device it comes: 
+
+# cat /sys/bus/iio/devices/iio:device0/serialnumber
+0188152356
+
+> > +
+> > +	return 0;
+> > +}
+> 
+> > +static int acd10_read_raw(struct iio_dev *indio_dev,
+> > +			  struct iio_chan_spec const *chan,
+> > +			  int *val, int *val2, long mask)
+> > +{
+> > +	struct acd10_state *drv_state = iio_priv(indio_dev);
+> > +	int ret;
+> > +
+> > +	switch (mask) {
+> > +	case IIO_CHAN_INFO_RAW:
+> > +
+> > +		/* Read CO2 sensor value*/
+> > +		scoped_guard(mutex, &drv_state->lock) {
+> Preference where it is applicable is to use scope definition for case blocks that
+> need a guard.
+> 	case IIO_CHAN_INFO_RAW: {
+> 		int ret;
+> 
+> 		guard(mutex)(&drv_state->lock);
+> 
+> 		ret = acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_CO2);
+> 		if (ret)
+> 			return ret;
+> 
+> 		*val = get_unaligned_be16(&drv_state->buf[ACD10_FRAME_DATA_START]);
+> 
+> 		return IIO_VAL_INT;
+> 	}
+> 
+> Mostly because it remove unnecessary indent.
+
+Sure. Used guard() instead of scoped_guard() for mutex here to improve 
+on indentation. No functional impact.
+
+>  
+> > +			ret = acd10_serdev_transfer(indio_dev, ACD10_CMD_READ_CO2);
+> > +			if (ret)
+> > +				return ret;
+> > +
+> > +			*val = get_unaligned_be16(&drv_state->buf[ACD10_FRAME_DATA_START]);
+> > +		}
+> > +
+> > +		return IIO_VAL_INT;
+> > +
+> > +	case IIO_CHAN_INFO_SCALE:
+> > +		*val = 0;
+> > +		*val2 = 100;
+> > +		return IIO_VAL_INT_PLUS_MICRO;
+> > +
+> > +	default:
+> > +		return -EINVAL;
+> > +	}
+> > +}
+> 
+> > +
+> > +static int acd10_probe(struct serdev_device *serdev)
+> > +{
+> > +	int ret;
+> 
+> Where ordering isn't required due to dependencies mild preference for
+> reverse xmas tree.
+
+Fixed.
+Ordered as per reverse xmas tree for probe function.
+Checked other functions in the driver - others already in order.
+
+> 
+> > +	struct device *dev = &serdev->dev;
+> > +	struct iio_dev *indio_dev;
+> > +	struct acd10_state *drv_state;
+> > +	unsigned int baudrate;
+> > +
+> > +	indio_dev = devm_iio_device_alloc(dev, sizeof(struct acd10_state));
+> 
+> sizeof(*drv_state)
+
+Fixed.
+
+> 
+> > +	if (!indio_dev)
+> > +		return -ENOMEM;
+> > +
+> > +	indio_dev->name = "acd10";
+> > +	indio_dev->channels = acd10_channels;
+> > +	indio_dev->num_channels = ARRAY_SIZE(acd10_channels);
+> > +	indio_dev->info = &acd10_info;
+> > +
+> > +	serdev_device_set_drvdata(serdev, indio_dev);
+> > +
+> > +	drv_state = iio_priv(indio_dev);
+> > +	drv_state->serdev = serdev;
+> > +
+> > +	init_completion(&drv_state->buf_ready);
+> > +	ret = devm_mutex_init(dev, &drv_state->lock);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	serdev_device_set_client_ops(serdev, &acd10_ser_ops);
+> > +	ret = devm_serdev_device_open(dev, serdev);
+> > +	if (ret) {
+> > +		dev_err(dev, "ACD10: serial device open failed\n");
+> > +		return ret;
+> 		return dev_err_probe(dev, ret, ...
+> 
+> It's both shorter and saves any effort by reviewer to figure
+> out if deferral is possible on a given call.  Use this for every
+> error print in probe + any in functions only called from probe.
+
+ACK. Used dev_err_probe() for devm_serdev_device_open() and 
+_set_baudrate() during probe. In our case although at both places 
+deferral is not possible, but yes, it improves readability and compacts 
+code.
+
+> 
+> > +	}
+> > +
+> > +	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
+> > +	dev_info(dev, "baud rate set to: %u\n", baudrate);
+> 
+> Too noisy for a production driver.  dev_dbg() or drop it entirely.
+
+ACK. Used dev_dbg()
+
+> 
+> > +	if (baudrate != ACD10_SERIAL_BAUDRATE) {
+> > +		dev_err(dev, "baud rate expected: %u, got: %u\n",
+> > +			ACD10_SERIAL_BAUDRATE, baudrate);
+> > +		return -EIO;
+> > +	}
+> > +	serdev_device_set_flow_control(serdev, false);
+> > +	ret = serdev_device_set_parity(serdev, SERDEV_PARITY_NONE);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret = acd10_get_sw_rev(indio_dev);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret = acd10_get_instrument_num(indio_dev);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	ret = devm_iio_device_register(dev, indio_dev);
+> > +	if (ret)
+> > +		return ret;
+> > +
+> > +	return 0;
+> 
+> 	return devm_iio_device_register();
+
+Fixed.
+
+> 
+> > +}
+> 
+> 
