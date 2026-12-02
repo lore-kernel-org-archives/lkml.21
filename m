@@ -1,75 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170823;
-	b=ZGmP6/245shRzSDgLP6b6od5csL3F7Rq9jyUEBBzYt8g2ZoFFo0uwjBpSVjaguGfik5i
-	 vMIdLUlJJ8XxMQL4a/N24XzJMI2n1WUIm3+jCuM6LsBEu+8nK6DetShA+5MFmFBJV/vwp
-	 Q3EE964JmtMy/sLAuwcf7YfijQhSHyyFDkwHEVnqE9gC8VhPCSwBdE9Nurh6R/d6Qg1z+
-	 6yW+74Cd8bYKwXY6UKWb7bT9B1VRwl5LebjQTjCdX+8vAdN18LUsLkAz7hPl/Pvma88Yb
-	 mqaTV3Ezi6FqstMV50jeqq0u0ibbQ5NDjah9QQ7q7qGEtAut7TKjOEn6YAG2/WiNvDw==
+	t=1796170825;
+	b=hBEpNQjlN7cqMzMUhZ30Vs03p6d5DCwz2U3usP/FizNe7oJC01cL91WkKd4uMFJCk6GK
+	 z8M0BM/lXms0Ufi6fBraxiCSpGvFrMb0pREpja7IUd7UUjiCptKyX09vWxqgRoHybS0+7
+	 GuqeGdhbF3yEOzb335Kux+ogZVDb+tWeu7jG/INR4cE3DHDxzg2J0oINfpyE7rSvdBaYN
+	 Q7lM4eTyxj+U48ZS/zgrJbvXrAYVire0seIgDW/7h/hZkLKYnGAtCUrq7WYTPMAMg4+GL
+	 WBCrgp7dL8N3Dpqsh4Rov42/iQGOkH0hdfVHZs6V2gycxYbbw1sb5L6dskNFX4mqYug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170823;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170825;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=9W+SqybSEz5csQYL5AEi/XR8+5MCVvcJkRnYJKuR5sQ=;
-	b=hcVdVHAoMSgEfGBNqh2IU8okgfRwbGxF2MoYDt/aE1MVCkh+z1j5t995VXGiJqTY0RNF
-	 wu36ClDvjwWPeW5XvOss6bNaeMj3paG6+vMj3MJzLiMUI5IIi3q8Xvi3WadsWaFxJDxdD
-	 kNQ3bMNkQsnZwLWenwsEySUvOQqdAx8xWKRNvgPuwR+sNklnXJSNvi7pNYnVuFI3BG+tP
-	 eK/7wDOTjWvuVO5nI6Wofg170mNGXDZ5DX7jGu+GOWMlTPax6t1wRhtK7u9SmSU/PcZVO
-	 XGi/ru1pSbJDc1q0Kuu8W+HOCwbrgaE6ACp2DkTFSpSQnKzSTZJKSCYgZeMO/jsOPJQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=p6gaQOCB+dVUOE0hDYc3eBY3LPX7Mc3Yl3dDEgDpBng=;
+	b=ikB1/h1E8b5sWNqVYACOf5V73i3XMWwTnhL2MCR+MUUfG1ohT0kcYCH00ADA/560Lw8w
+	 0gCzW+yEkTX9C6ruOw2i5QNNY4ix9m7Tgb6EXR99YnNUx8rBcVefHccIAhNp/fFPwElr3
+	 5ZuEHithnZjlRJdf8gDSgvRFwdAPSNMJqbhA4ySweH+FPjH/tMfRUsJY0NdMKELS6ziZf
+	 egP3wJikWxMWUOwK6BJOyR5Dc5w2FxISH6OWQdKJ8mlk55tQGJLFIGCrbvdyu/wPflWCd
+	 ROFLkvBvMg2wD6Cz8dYDu/qYOzheY56yGPHsI8rYAsf5upj8BfUk9COar0KEb0N3htQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j2dt9XkM;
-	arc=none smtp.remote-ip=209.85.215.199
-Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u26daS3L;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41D4F60A2600
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:20:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41D4F60A2600
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBE7560A260B
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:20:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBE7560A260B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=j2dt9XkM
-Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-cdb96533adfso7576299a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:20:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u26daS3L
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-491f34b4e0fso5515919f8f.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:20:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170822; x=1796775622; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9W+SqybSEz5csQYL5AEi/XR8+5MCVvcJkRnYJKuR5sQ=;
-        b=j2dt9XkM//n1Pg3ScEzG3kFtDmyi6HhpEPgbhq5dq1GcyDnDJM+eLTp28/4vOonEPX
-         kl/uQU/HXlTufTFHp04lwsivfaR7kt77ChIpM/YXAVHcZ0NMt5kGLuyD1SGGJT2iEyoK
-         FHhqQw8QoEcQMceuMd9vcQlwzIVl9jBir4Sx9NXCRHueoj5PZNWKyFYDgLuHc4y37bJ3
-         bYXmj2B3QrRBuE/yEJuCZrKn8ctzLILGCYChWUnPTGRwabE25gWw6wc3vMrLPuoExhqi
-         Lc57xToACi1c12wbo8iDJwichCG5nJ4DHAj4t3RpC5IKzuxxctksquVXnmIfXVpPMy3p
-         TntQ==
+        d=gmail.com; s=20260707; t=1796170823; x=1796775623; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=p6gaQOCB+dVUOE0hDYc3eBY3LPX7Mc3Yl3dDEgDpBng=;
+        b=u26daS3LMa9sdyQzCMRhVyAGpc2Kvk/zHoYtznfGVIoSYNtHbp11RqIWYveQ91o7sD
+         SQ7Kp5Tp3ZMR44qeNU+ufNaTvtxHQ5qo3Vwy0ZCIz9NeEcX1rtgwnSGNbOMO4J8p5rCN
+         xjf6I2geiiHQiu/cL7mMPz6aqaMAL5gp3tujd3lurLWMdQBXycAT8i9Eul5IJPhrvDWF
+         jpn01rc46LFiqoiRbqY9KKcm29Dcyr3NSr6nGEBtwdA2C81bdiSJgRhxC82nXI1pXm7Z
+         p/zoBo2AiIG4PRVAf8Xf5ENpaWH0AIsUefe2Gb0KEK7ojVta94ujJUx8b8FRcA7ozlEA
+         MUgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170822; x=1796775622;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9W+SqybSEz5csQYL5AEi/XR8+5MCVvcJkRnYJKuR5sQ=;
-        b=HcnS2H1dcVjYlH+W17yak4Ufgf4DnR8GhSVvNdj8/yq4BFL3hhFdgov9OYDZI+0bGn
-         NdYEkc/V5INb70jyTTQHikkqcsFm3WpMPBZGPa2LrriiXh+ybBUlMrdPMtkaZlmz6g86
-         FzkNRvV4yh7l802e21O3gs3zXTSxmTgMkfGQmvyO/LVFgMgXVcKLc3Nyn6e4ISxwGGak
-         NsF67V+yxee2V7JbHQbG1X9W8c/k39iYokPwXREAtjfayPQlq+cqZV9EelNdg3d+YewX
-         4tReGpFhMzsbo90yKu/+6AV8oiKdV7c6K9ySd1j1wwLwJB9WyzKH9PmSrSBPCk1j0HbD
-         /EsA==
-X-Forwarded-Encrypted: i=1; AL+hErEtN+qef8gtlL8a2Euw8R6OkTNHWDPhb6C2Bf5bf8e7tr/pcbfQI3Emkav8jInvqxyfH74V7SFMr+1HJTY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+9Lf65jJPSlpy49Jh7VdH2DDPxxmir0Ytpc/A7yTh17axl/D/v
-	dO0/MOJr8vTCnHgTxZvr6/VnQ74RnxAG4AmDC1H5fpkoGV1GoDLuZLGSCgYlHAEdm8dU8B/MEkX
-	sM3n9hFgSTtrGds+FkkcSfvqQTQ==
-X-Received: from pgby15-n2.prod.google.com ([2002:a05:6a02:650f:20b0:cca:5338:9514])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a20:3d24:b0:40f:65dd:a24c with SMTP id adf61e73a8af0-40f65dda2e3mr9116193637.50.1796170822183;
- Tue, 01 Dec 2026 16:20:22 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:43 +0000
-In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
+        d=1e100.net; s=20260707; t=1796170823; x=1796775623;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=p6gaQOCB+dVUOE0hDYc3eBY3LPX7Mc3Yl3dDEgDpBng=;
+        b=FXSwljyBG8pZYOqhEGz2TRhSwJ9yrXXhii+POcGEkLzOkBkYcS0jbC+aeXGSQU+ETt
+         SsUZd2leM7T8a71jUTcQPkEo6ZXzX3T5TE5CU7/xH951QQ395V5McGqzFb2ttAMaA6TJ
+         CsNa9pXo4w5VvB2vVgWuxR06pqXPcsfGa12aIc0TgplAhyICSd7YHWtgUlOr1w5ac1r2
+         eajEKNogZQg7lKKyFwppCZ78C5Kd6zEHbnbBN9VXFjczmqNUzUq0iBPR30hfwis8o9bS
+         VEixwHYMhQyg7y3JCEAdRqeUb+8vN9OFD03lxqDNM9DuBRvqTurUt0Lq/ghdz41pNzBT
+         2QFA==
+X-Forwarded-Encrypted: i=1; AL+hErEgA5XODZC8bbcHosGOC36v/qmEh8LJz69+7p1Z0ndfpzMEMzqY9b/7lC9saYvDcJPa19z0bpcwaHDs4vs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z88JDSLjD7T28UbIz8SjrqPVZXkfROZnJLWY+LbHdUHDZQBIJak
+	XPV63uc6u3UMcN9W3N1LGmeHDoiPX7mDS+gnHhOCIvO8RQGiqQqXLVGw
+X-Gm-Gg: AZFdTZcz5dZlUxQVZdUZRToAV2SMCzH4r3Bj7Mgkb+0XOZ/BuD8X8yDTH84N0wTv4Xo
+	cH7KTGJ4olfWfDCZxV3pvI0cyOZ/+G8P1wcJE7sMcdCCrdf1PDwcErV6c6he/IIqnI8AH/LP4e9
+	eQTi9aM+F1sfISb8DQWdRWKOrv+NZ0ZzBHd8VEirGl74nhQBSnHBsiY5aklOsIvd0dSUC0qeE9t
+	BkCmaVeaHfAguqeSeLDPiSNHlTD8uFhPyurLVrHM0t8DMe6e5chxmiXm6zaWtzR0y0jn+vHiEZi
+	bCIPdBqwtdqAW/18do7bgRNpSA/9nX2/hU/fB3Mu4AcYn6uqLxDYikwfLix5Q9/mcRE5HTWG/ke
+	dggpWs9ZSMWHAlg9SHK01ew7gkhk9+4RtGzr5hTI2FgFzYSZmIphddBDgiW+35PVVA2ihcXKGkK
+	o4XimVfPLuoPR02zuLQFoZXd8os59MyrqOc3uZjIr1idtLCXiuYpYsDV4Ge1jwfHSPojrWpMAN1
+	lvtmlVHzHJfzA6aWH7NYJh1v/vv4adYMLbDUJmUHxH9iKlvtdgxJa0N02igIHANsh59bM6xVgdk
+	1s/qf1Jkfj1QEkPv5YLtlpVDqnaQJtl/bPcMHZmmWxVwGs1SC6dgU9ndCfzoDZiy7V20rEwg8CU
+	=
+X-Received: by 2002:a05:6000:4028:b0:4a6:bc53:246c with SMTP id ffacd0b85a97d-4abb3956374mr76154664f8f.42.1796170823193;
+        Tue, 01 Dec 2026 16:20:23 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm84526840f8f.24.2026.12.01.16.20.20
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:20:22 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Nikita Travkin <nikita@trvn.ru>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] arm64: dts: qcom: Add Samsung Galaxy A3 (SM-A300F)
+Date: Wed,  2 Dec 2026 03:20:19 +0300
+Message-ID: <20261202002019.441326-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <f000471c29351b76da4ae9b68714c1e4@trvn.ru>
+References: <20261129001334.988276-1-vlwwwwww@gmail.com> <20261129001334.988276-4-vlwwwwww@gmail.com> <f000471c29351b76da4ae9b68714c1e4@trvn.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,109 +106,21 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202001946.1226273-1-suseendranb@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-9-suseendranb@google.com>
-Subject: [RFC PATCH 08/11] nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
-	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	nvdimm@lists.linux.dev, x86@kernel.org, 
-	Suseendran Bhaskaran <suseendranb@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Fix three probe and NUMA lookup issues in ramdax:
+Hi Nikita,
 
- - Select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS in Kconfig so
-   phys_to_target_node() resolves the target NUMA node instead of
-   falling back to the stub in mm/numa.c that assumes node 0 (matching
-   DEV_DAX_HMEM and CXL_BUS).
- - Reject resources with size <= LABEL_AREA_SIZE (128 KiB) before
-   subtracting LABEL_AREA_SIZE, and skip non-IORESOURCE_MEM platform
-   resources.
- - Reject driver_override binds from non-OF platform devices other than
-   "e820_pmem" with -ENODEV instead of registering a bus and walking
-   legacy e820 PMEM ranges.
+On Tue, Dec 01, 2026 at 06:41:54PM +0500, Nikita Travkin wrote:
+> Is adding a new dtb actually warranted here?
 
-Fixes: 43bc0aa19a21 ("nvdimm: allow exposing RAM carveouts as NVDIMM DIMM devices")
-Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
----
- drivers/nvdimm/Kconfig  |  1 +
- drivers/nvdimm/ramdax.c | 13 ++++++++++++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+Fair point, not really. I checked the downstream DTS again and there is
+no real hardware difference beyond RAM size, so shrinking mpss_mem by
+3 MiB isn't worth a separate DTB or risking issues with other modem
+blobs.
 
-diff --git a/drivers/nvdimm/Kconfig b/drivers/nvdimm/Kconfig
-index 44ab929a1ad5..33d83623bfc0 100644
---- a/drivers/nvdimm/Kconfig
-+++ b/drivers/nvdimm/Kconfig
-@@ -100,6 +100,7 @@ config OF_PMEM
- config RAMDAX
- 	tristate "Support persistent memory interfaces on RAM carveouts"
- 	depends on X86_PMEM_LEGACY || OF || COMPILE_TEST
-+	select NUMA_KEEP_MEMINFO if NUMA_MEMBLKS
- 	default LIBNVDIMM
- 	help
- 	  Allows creation of DAX devices on RAM carveouts.
-diff --git a/drivers/nvdimm/ramdax.c b/drivers/nvdimm/ramdax.c
-index cca470d071eb..4efffc3ee5a0 100644
---- a/drivers/nvdimm/ramdax.c
-+++ b/drivers/nvdimm/ramdax.c
-@@ -9,7 +9,9 @@
- #include <linux/platform_device.h>
- #include <linux/memory_hotplug.h>
- #include <linux/libnvdimm.h>
-+#include <linux/ioport.h>
- #include <linux/module.h>
-+#include <linux/string.h>
- #include <linux/numa.h>
- #include <linux/err.h>
- #include <linux/io.h>
-@@ -76,6 +78,9 @@ static int ramdax_register_dimm(struct resource *res, void *data)
- 	unsigned long flags = 0, cmd_mask = 0;
- 	struct ramdax_dimm *dimm;
- 
-+	if (size <= LABEL_AREA_SIZE)
-+		return -EINVAL;
-+
- 	dimm = devm_kzalloc_obj(dev, *dimm);
- 	if (!dimm)
- 		return -ENOMEM;
-@@ -198,8 +203,12 @@ static int ramdax_probe(struct platform_device *pdev)
- 	struct nvdimm_bus *nvdimm_bus;
- 	int rc = -ENODEV;
- 
--	if (np && !of_match_node(ramdax_of_matches, np))
-+	if (np) {
-+		if (!of_match_node(ramdax_of_matches, np))
-+			return -ENODEV;
-+	} else if (strcmp(pdev->name, "e820_pmem") != 0) {
- 		return -ENODEV;
-+	}
- 
- 	nd_desc = devm_kzalloc_obj(dev, *nd_desc);
- 	if (!nd_desc)
-@@ -217,6 +226,8 @@ static int ramdax_probe(struct platform_device *pdev)
- 
- 	if (np) {
- 		for (unsigned int i = 0; i < pdev->num_resources; i++) {
-+			if (resource_type(&pdev->resource[i]) != IORESOURCE_MEM)
-+				continue;
- 			rc = ramdax_register_dimm(&pdev->resource[i], dev);
- 			if (rc)
- 				break;
+I'll drop patches 2 and 3 and just resend the MICBIAS1 fix on its own.
+
+Thanks,
+Vladimir
