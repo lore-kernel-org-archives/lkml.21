@@ -1,91 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195117;
-	b=WsHLkPGVAkF2Z0V73njVTRMZhOn0HGU53UG2z4Galu5ZrhWvEtTuFgxE157z7gOzVdBm
-	 j0A2+7PBiKoSgjddB8hELxn5RLJxVaEK1NrUbprwDk8f9luUm8t1EALKOyXgG+JdDNXg6
-	 oZsHl2U4fURK4CKa6YjZ2KGSHH8Kl5RV/fM9VJ2vKXRWRl420i4EPbnBJZFjrduD4eIiT
-	 gDrGHK2FAW6VLpYlsaHGvjkw1rsObrpf35T21EihcXzcPhhely3w1B0/QezQt8MD0x8UR
-	 7mOvGhR9G+ZRRqfDpcZXgIjlG/5aTP8pZGbpEj/jD/7Rb9Oysd4ECQ6Czdd0XbdAzSg==
+	t=1796195124;
+	b=4O8M4Ci6CWNAAPOVjvV+TtSP/vwPMon3WqdOTfKdnaC4qWuw9p8aAFzD0HudWtRZmeAH
+	 1erMB51xsxYifF/Lq7mQYOQHTIo3NLoSuf5Yqn/IzB6/8XyI6O/xLa8q5aDylrZdFeXi9
+	 G2voa3/YQlQp+94R5gWPAd4/T/FI5mJbLZJj/l+Lvd5FhnAtUMnxKpk4Yxrc9KvMBb4i9
+	 IUdvsd/N0M7gOETJRsgB7B4c+L/zlZkL7ctRyVIj642bjMk9wqkdyElTLnUP1ykF4PLzM
+	 83nVLHixyg6aYXHL0KWN28Jl+lJ6tarkFljscDNupeXtb8PglbSap3QFps3n8gQgrng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195117;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=EOssR9eVIrKpQywOnIMjNB+Bek5VX37z3skWug45Zfk=;
-	b=qdiUqz0Vz+khfBfqFyxQ0dOp8WpSqek0cSM/W4OYaInaTBn3dI5fnxf6KiVt5xJ1CTHv
-	 enr3Kf50KRte2+xZ3aSjyy/PEoTKA3J30Nxv6urww0lSGc7xEqta7/s7jsv8huU/XysOH
-	 mcQq0kXLts2ocLm5mcgeZimHFyQ2r0ZUDkQDjRo01wpCKTEX8yAjtls1Htc/LCo3XL9zJ
-	 cIx5mZi4zj7LqSE1zfRXngzuZ5xFMYHxKne9jnfj3eu7Iy6u3PXR5qiru21pjtCixPZRc
-	 RdsIBpReAJtA7+pGYX1Nlq9KQmyvgx1dkjSeIFF936P+LCOVlgaAHwdVQMk/KD5+ClQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195124;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:To:CC:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type;
+	bh=W5kaD7C+BX4SgYapoclOHaJnErz1RiQyHy90Pobazs0=;
+	b=jJt3nYNpEl4CrQm2nXNEBJPfIJtv5O12uAWi9PNCMY5RXTT8LfR0ORf/5pRxkecY9x9h
+	 EKQ6fSLgy2qVguz+vcE6zqJmdm8GiM5uTvYxEVVTmovochEyz5Ur5qXEvBYsKwPEsUCNP
+	 Y2R+VFQatz/Z0rVPdUPzK3bXkBEtu1nV4J5xwp5Lj0ugl1wb4I6xAvSFs267Gz/9ZWU7n
+	 PKUqJNLtnMXjtGTHJ6OCM2yOiCmd3Kupg5UCw6f7p9EeUbaZWgc8bYxMz6aAyVYYDqW/f
+	 92QNlXcA6QdRtj3RKo10+DWmBz77KPt+h85xRPtvvo1jz58IHwVuLbiReYz9Q5TuP+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVvATQJx;
-	arc=none smtp.remote-ip=209.85.215.171
-Received: from mail-pg1-f171.google.com (mail-pg1-f171.google.com [209.85.215.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=dqXiJJ+a;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8EF71606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:05:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8EF71606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71C06606A329;
+	Wed,  2 Dec 2026 07:05:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71C06606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rVvATQJx
-Received: by mail-pg1-f171.google.com with SMTP id 41be03b00d2f7-cdd8c20bccaso644905a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:05:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796195116; x=1796799916; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EOssR9eVIrKpQywOnIMjNB+Bek5VX37z3skWug45Zfk=;
-        b=rVvATQJxMole/WXWBqocduyUjOV8KY+BiPciXNaCZQfmrmGt5x2nep0/rkSbP0gWW6
-         aJCrTl0TaFHdwMhTLbf3aZBYn7vnHMFbGMPIPu2CqgVVuk67szSULzYz2ybJIa8+J0qz
-         Jt8QfA4z9j4w5g5audFbUDVwi+uz/5ydxreMH7CqTFouv09xbwJpj34RDw36gbC0pw5x
-         hcH4N8RbeOPBVgNvOy3lS07DdNfVm8tsfzd94NJUxrbANSsVppLlexmYMt097KZMYxzI
-         7VSicKVlx7ZeyLW8yOllbClG6B+l3O9gYYhfZK0rAZDgqhv2JXbffVnLR6JPNOnbgT8+
-         advA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796195116; x=1796799916;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EOssR9eVIrKpQywOnIMjNB+Bek5VX37z3skWug45Zfk=;
-        b=oaz2Z8o8faDLxKBUCnLz9sX5PimXOyKSE5loYhxlyYIziu2APqbaUEV+8nv/nRtJqf
-         VI+nn654d4rZuVlPas8707ENvHzGh625UasD9Za5ZKdKAhXDLXh9ssbIi3tnE4wo02YN
-         i35pgkym61D121KmhHoixA5Bt/tI2UZbH+x7z8XoMbzF+flPqz5v6puRrts1bDtSfk9B
-         1JwVGwsQKdUVh+KPeWy2VJ7owDNWFeFxoyAQYPfVcefOVZoi0JOo06P8/RP8FIL6uL2z
-         oEchG9Re7K+xtXpp1cwBuYkBgz+n+IX2z7b11RlbFdEAdDL88BDXdyvI5+rDu8uBDWuC
-         XjDA==
-X-Forwarded-Encrypted: i=1; AL+hErGoVKzE2SIJox1PozAUBP5EsTPdZ44cU35bftR1AEvlGpgrFZ1V9FiSgz0wo4clyQy0yrpGBW71/0EzmvE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ekR19kPGEaKAUWQF6tAnTJ+UyuVEfuB1JOOKp6NK30ufdUTEZ
-	/7EtrAViCWTqIfUA1CSG8G4pZqyjsOHrNz/nFbvgBDmKTX8/4tTSTGth
-X-Gm-Gg: AZFdTZcvjqlCZh1Tcpajm2g212XDeK7rJjVKoY9vXic5pjQS6qbDWkuCioz92C7y7Gf
-	y5kMagmqBzRtSq06ARssR9I0Ywe+RE4SIo9tPqUwtEEfZy73ecshcLq1iS3k/xud0heiIiJAc/f
-	Hen7yLmGBmTHf60k6TuK2CEzPQCCXuo/Ic1/Cdg8negS936KCUWwYZpf3T2cN0iq0tnMGvdNIG6
-	yjgdduw8a1D6CpASZ/feifH4w0suV0JSY8+0GkWrVW2TvYlRgNdIeG5IwuJ/19qToC7/sfHzh4P
-	BYtT4O+4AhqlgbmCpckzL43tSD8pLpyt0gFBm3hUcgXC2BtZLUYRf+LYk569VHTC4i0xeEeUnhP
-	ftKN2IjCclk9tjYTKdNUWG9Zu4++B/DxRueJFVbHsQWpcCXfL3zcN6ycPegPyddmFx5MicYuQls
-	E0xVtognZawOBuHyTiHQJYfutKXmBMJ5BlvORLmbHmc0gf0Zqt/ZLSYRRMg0nlZ8474gvaumFHf
-	YbB27jAIMq0rRqENNbD0LGNuN8ptwXECtn771ycaVlLdGkcOJJjMzf35//zr1F323QGErJRlwOe
-	6Ho34oiNZh8OQB1JerjFn5QBRmJohR3EUY20YnyfhSWWLsasdg==
-X-Received: by 2002:a05:6a00:93d9:b0:8bc:35d4:a983 with SMTP id d2e1a72fcca58-8c87bead563mr45501518b3a.3.1796195116399;
-        Tue, 01 Dec 2026 23:05:16 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f16b41sm21212213b3a.56.2026.12.01.23.05.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 23:05:15 -0800 (PST)
-From: Yu Junzhe <junzheyu1@gmail.com>
-To: Ido Schimmel <idosch@nvidia.com>,
-	David Ahern <dsahern@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] ipv4: unregister_netdevice hang after flushing a DVMRP tunnel vif
-Date: Wed,  2 Dec 2026 07:05:12 +0000
-Message-ID: <20261202070513.331-1-junzheyu1@gmail.com>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=dqXiJJ+a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796195123; x=1827731123;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=8TwE6tHKFkAkpxs1K+Tc9afcgRugC7VXhgjjf57uqtQ=;
+  b=dqXiJJ+aDLb/hatI4xvadsBp3Mns5PqqtUuraPRnx/YmowBXvhZbCXpW
+   Jwy/1H/q0fP/ELmhwZyXPfpGWxTHwrIPUOMWkp51ZxKvspHbgWX5iDjRJ
+   foDYXPsK/NFz3uneGohBWE9h+T/t2CCxTZUCqHppYM+qKsDZehdEmgiCo
+   iCYmXtcVItjk3DgSbxf/c/GY+JxtAhKcqA8+LJse19vYvrizIYAdeCKJP
+   549x/6aTM53u+6q9AIyL7f44Na340WVLjvjVV/9vAdMgwZRiYH6HdP+M8
+   jcjkeh+0dctlLjKg9BKhzMXIs479Pyh6jimCz7uDnTuN3z3seQOFNohv5
+   Q==;
+X-CSE-ConnectionGUID: EGt52F+MR2WGD5Dr9Dmogg==
+X-CSE-MsgGUID: TQ5/zDKwThyS8cxtzsg1kQ==
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="234356578"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 00:05:22 -0700
+Received: from chn-vm-ex04.mchp-main.com (10.10.85.152) by
+ chn-vm-ex02.mchp-main.com (10.10.85.144) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Wed, 2 Dec 2026 00:05:22 -0700
+Received: from che-ll-i67070a.microchip.com (10.10.85.11) by
+ chn-vm-ex04.mchp-main.com (10.10.85.152) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Wed, 2 Dec 2026 00:05:17 -0700
+From: Varshini Rajendran <varshini.rajendran@microchip.com>
+To: Jonathan Cameron <jic23@kernel.org>, Srinivas Kandagatla
+	<srini@kernel.org>, Claudiu Beznea <claudiu.beznea@tuxon.dev>
+CC: Eugen Hristev <ehristev@kernel.org>, David Lechner
+	<dlechner@baylibre.com>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, "Krzysztof
+ Kozlowski" <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, "Nicolas
+ Ferre" <nicolas.ferre@microchip.com>, Alexandre Belloni
+	<alexandre.belloni@bootlin.com>, <linux-iio@vger.kernel.org>,
+	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<linux-kernel@vger.kernel.org>, <varshini.rajendran@microchip.com>
+Subject: [PATCH v7 03/18] nvmem: add DEFINE_FREE for nvmem_cell_put cleanup
+Date: Wed, 2 Dec 2026 12:34:41 +0530
+Message-ID: <20261202070458.87970-4-varshini.rajendran@microchip.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202070458.87970-1-varshini.rajendran@microchip.com>
+References: <20261202070458.87970-1-varshini.rajendran@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,5 +88,41 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-Thanks, Ido. I retested the exact reproducer on v7.4-rc5 with ref tracking enabled. It exits cleanly and no unregister wait appears.
+Add cleanup.h helper for nvmem_cell_put() to enable automatic resource
+cleanup using __free(nvmem_cell_put) annotation.
+
+Use IS_ERR_OR_NULL() since nvmem_cell_get() can return error pointers,
+and passing an ERR_PTR to nvmem_cell_put() would cause issues.
+
+Signed-off-by: Varshini Rajendran <varshini.rajendran@microchip.com>
+Acked-by: Srinivas Kandagatla <srini@kernel.org>
+---
+ include/linux/nvmem-consumer.h | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/include/linux/nvmem-consumer.h b/include/linux/nvmem-consumer.h
+index 34c0e58dfa26..5315bd862f5f 100644
+--- a/include/linux/nvmem-consumer.h
++++ b/include/linux/nvmem-consumer.h
+@@ -9,6 +9,7 @@
+ #ifndef _LINUX_NVMEM_CONSUMER_H
+ #define _LINUX_NVMEM_CONSUMER_H
+ 
++#include <linux/cleanup.h>
+ #include <linux/err.h>
+ #include <linux/errno.h>
+ #include <linux/notifier.h>
+@@ -243,6 +244,8 @@ static inline struct nvmem_device *nvmem_device_find(void *data,
+ 
+ #endif /* CONFIG_NVMEM */
+ 
++DEFINE_FREE(nvmem_cell_put, struct nvmem_cell *, if (!IS_ERR_OR_NULL(_T)) nvmem_cell_put(_T))
++
+ #if IS_ENABLED(CONFIG_NVMEM) && IS_ENABLED(CONFIG_OF)
+ struct nvmem_cell *of_nvmem_cell_get(struct device_node *np,
+ 				     const char *id);
+-- 
+2.43.0
+
