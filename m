@@ -1,83 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192017;
-	b=TDxCfByS5CHdhOIn6Crd3ANmdVPC/dD7RkXh7EKHo3Ue1qmtBf+5ZyvGDEEt2jhfjnwH
-	 habWmh0BjXlaB6AiB45A5hmaoSiNyT4tBarYTsFAALc7pAunRErTVv2ahxpAkaYL9Q/sd
-	 lG9PWUsyTsO3nXKeIhNzfb/1fPe9m2dSv2rzd8jemTUqLdHvwt+qrNgPLaUAHQ8b+Hjc5
-	 s5WCIV9dpVYBMQB2+eVaEXX18I83yFWM7joCvy5Z3xY/BHznc1aR4s5YkVW6Azdv+ALdu
-	 VqjJpXeYaCH+gFcPLqWTAHb5II8CJMgqIFh9eqiN8P6Hbs2d0xT9U9qgcb5zggOYynw==
+	t=1796192038;
+	b=4yFixOFarHTlVMurF38X0MAgz4k7I9fmjhAPHNQZ/dru6Lehzf3asZcsDV9rTwsqeuAm
+	 DJy48I3f39zxf0K2BPPqBD7zX+0wxYD2AQlq/XPvg+ZoZhSDv+yPzKcSpYJ5Na/DAsEtD
+	 qbgyF3j1YEF8yGCVgJBoCxAtknAzBGlK8+PTay+2qFiuZPq/VYCSyn7fIbPbHDrPjkUeB
+	 pyMDJe1w8tOYYVp/6faZDqU2hucnhHds2KV3ErnPoim5ZmCAAJn3IUQhcWY7DuIDHYFIq
+	 KsMRY4M/XizOLs45JcOa/jzfL60lTbgW71AXEAeI7RUKArpi00ylHIDwqweQDddKIAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192017;
-	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=;
-	b=Ncf2XbtTIXtrQImICp1V11Z/Zkti8EYbyOEZbZ6GRWBWF6W/0mquVjyZjM6l6PNNVuPs
-	 nUHBMKgAnBdng1hcmYqlLUWsCeptEvESd/aOX74RAm8EbzzXmHn6MN/HIzQ6FhYf7tK4V
-	 0wH9nnx1K66XiY9IY5mL5LNv1uFcCC39NNnOuOsBIStW99U4EiJKS3Mt5YkHmURRtu6Di
-	 q3N4F9x22q6HeHGI4g5sZTLp24evj+nEd0JTn3Nt9cZ3k+CbPmtWMZp1bJlgSVeq8uIQj
-	 yEpVZ70Rug5ggyR4C0eIIb4+6cPQN6QDR8K9a/jXSGX30TuNd9DCEUDYL5DVllPmvnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192038;
+	h=DMARC-Filter:Received:Received:Received:Date:From:To:CC:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:User-Agent:X-Originating-IP:X-ClientProxiedBy:
+	 X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
+	bh=7Mu0XNWArpXpwQmd/9HZLqffnatAPMfYEGNdFqVRPv8=;
+	b=QA02kbRrVjNuLTSYMO2cVADTVLmI/CypyMW04iTXdh5/S5ZSI3wsFC6ZfaLhOtbvw9Bn
+	 1AMC+gMLwbyoddqXzSryWE/X+7ahRTU9zZbI+HDcOWZ2F5kXWq0qlKfdld9acN1nIdTWY
+	 xxUm6ysF9sSWS6HDmHnHxHzhzu4peDBxk5BwMZPsXfOMw8Tqbmoj4TwUNyvPgWRHqxyiI
+	 BY8bPOFZJIhDYFZp4PQ9yIVamDJPYi7s8zuBQYFCHB0POfyR4Hm3R8mfx9CkIfyhzXSno
+	 aoq6Wljv/G2RMEn1IzlBtFhxDC/+akoHl0Qr1i12pU4zHT/p5G5ZkURz2/UN/czK2yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=richtek.com;
-	spf=pass smtp.mailfrom=richtek.com;
-	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=tQ+mFw94;
-	arc=none smtp.remote-ip=220.130.44.152
-Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	dmarc=pass header.from=andestech.com;
+	spf=pass smtp.mailfrom=andestech.com;
+	arc=none smtp.remote-ip=220.128.198.184
+Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69A1E606A322;
-	Wed,  2 Dec 2026 06:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 69A1E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=tQ+mFw94
-X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
-	s=richtek; t=1796192012;
-	bh=Mhxk440LT2PxxKHKOMN2SJoT8kzVWFtF0KbYaITtHPI=; l=2216;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=tQ+mFw94EyR1oIe53zKoE/4i2RZ8p2hCBqbMSVrSiIAg1X6Yve7+7Y+LMxBHoM8ar
-	 2jbCBaR29mj2KSNM8C9IzDsto5rf3PIZ19m/OlsPlhmFWohiFJeUjxj9Ik/RTvx+gt
-	 +bA4grum6b7pspKmQw+zKxPLKgM6lGwejIN2JT95Af0v/yOsQ3YkOVKaxO60G20S1T
-	 WqU4KwHl1p2Wn2jAIILoTehJVq4ESSEDAqISajGTp+gGidlDaXmjzWysJqAdCHkbjx
-	 9j3D/NBHVncFvVXqDvi0nnaE0p4I2WVOSdjwo9W/wmqeMBiuu8Yt1+svNiu6jijTaO
-	 IrQR395qST6Tw==
-Received: from 192.168.10.46
-	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325277:1:AUTH_RELAY)
-	(envelope-from <cy_huang@richtek.com>)
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Wed, 02 Dec 2026 14:13:11 +0800 (CST)
-Received: from ex5.rt.l (192.168.10.46) by ex5.rt.l (192.168.10.46) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Wed, 2 Dec
- 2026 14:13:10 +0800
-Received: from git-send.richtek.com (192.168.10.154) by ex5.rt.l
- (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
- Transport; Wed, 2 Dec 2026 14:13:10 +0800
-From: <cy_huang@richtek.com>
-To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>
-CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	<rdunlap@infradead.org>, Alexis Czezar Torreno
-	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
-	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
-	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
-	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
-	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
-	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
-	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
-	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
-	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 1/2] dt-bindings: hwmon: pmbus/rtq2886b: Add Richtek RTQ2886B support
-Date: Wed, 2 Dec 2026 14:13:05 +0800
-Message-ID: <3232ef067b6d4dd6028fe47c1906031aa7e01dce.1796191596.git.cy_huang@richtek.com>
-X-Mailer: git-send-email 2.43.5
-In-Reply-To: <cover.1796191594.git.cy_huang@richtek.com>
-References: <cover.1796191594.git.cy_huang@richtek.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A83CA606A322;
+	Wed,  2 Dec 2026 06:13:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A83CA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
+Received: from mail.andestech.com (atcpcs53.andestech.com [10.0.1.153])
+	by Atcsqr.andestech.com with ESMTPS id 6B26DhjL077445
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 2 Dec 2026 14:13:43 +0800 (+08)
+	(envelope-from cl634@andestech.com)
+Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs53.andestech.com
+ (10.0.1.153) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Wed, 2 Dec
+ 2026 14:13:43 +0800
+Received: from swlinux02 (10.0.15.183) by ATCPCS34.andestech.com (10.0.1.134)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Wed, 2 Dec
+ 2026 14:13:43 +0800
+Date: Wed, 2 Dec 2026 14:13:41 +0800
+From: CL Wang <cl634@andestech.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+CC: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, <linux-gpio@vger.kernel.org>,
+        <devicetree@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        <tim609@andestech.com>, <cl634@andestech.com>
+Subject: Re: [PATCH 1/3] dt-bindings: gpio: Add support for ATCGPIO100 GPIO
+ controller
+Message-ID: <aw-3FaiXtkX5BBE8@swlinux02>
+References: <20261116040914.368298-1-cl634@andestech.com>
+ <20261116040914.368298-2-cl634@andestech.com>
+ <20261123-precise-funny-wildcat-5bbbf8@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,89 +68,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261123-precise-funny-wildcat-5bbbf8@quoll>
+User-Agent: Mutt/2.2.12 (2023-09-09)
+X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
+ ATCPCS34.andestech.com (10.0.1.134)
+X-DKIM-Results: atcpcs53.andestech.com; dkim=none;
+X-DNSRBL: 
+X-SPAM-SOURCE-CHECK: pass
+X-MAIL:Atcsqr.andestech.com 6B26DhjL077445
 
-From: ChiYuan Huang <cy_huang@richtek.com>
+Hi Krzysztof,
 
-Add a Devicetree binding schema for the Richtek RTQ2886B PMBus
-buck regulator.
+Thanks for your review.
 
-The RTQ2880B and RTQ2882B are register-compatible derivatives of the
-RTQ2886B and use "richtek,rtq2886b" as a fallback compatible string.
+> Do not paste here LLM. LLM should not be used for writing commit msgs,
+> because this is a test if you understood what you did here. You explain
+> heer basics of DT and driver, which is exactly what LLM would do.
 
-Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
----
- .../hwmon/pmbus/richtek,rtq2886b.yaml         | 60 +++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
+Understood. The commit message has been rewritten in v2.
 
-diff --git a/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
-new file mode 100644
-index 000000000000..ff6638ebbdbc
---- /dev/null
-+++ b/Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
-@@ -0,0 +1,60 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/hwmon/pmbus/richtek,rtq2886b.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Richtek RTQ2886B PMBus Buck Regulator
-+
-+maintainers:
-+  - ChiYuan Huang <cy_huang@richtek.com>
-+
-+description: |
-+  The RTQ2886B is a single-output synchronous buck regulator with a
-+  PMBus interface.
-+
-+  The RTQ2880B and RTQ2882B are register-compatible derivatives of the
-+  RTQ2886B and are supported through the same driver. The primary
-+  difference among these devices is their maximum load current
-+  capability and they shall use "richtek,rtq2886b" as a fallback
-+  compatible string.
-+
-+allOf:
-+  - $ref: /schemas/regulator/regulator.yaml#
-+
-+properties:
-+  compatible:
-+    oneOf:
-+      - const: richtek,rtq2886b
-+
-+      - items:
-+          - enum:
-+              - richtek,rtq2880b
-+              - richtek,rtq2882b
-+          - const: richtek,rtq2886b
-+
-+  reg:
-+    maxItems: 1
-+
-+required:
-+  - compatible
-+  - reg
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    i2c {
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+        regulator@5e {
-+            compatible = "richtek,rtq2882b", "richtek,rtq2886b";
-+            reg = <0x5e>;
-+            regulator-name = "vcore";
-+            regulator-min-microvolt = <300000>;
-+            regulator-max-microvolt = <5500000>;
-+            regulator-boot-on;
-+        };
-+    };
-+...
--- 
-2.43.0
+>> The controller has up to 32 lines, and ngpios gives the number of 
+>> lines implemented. The debounce logic can run from either of two 
+>> clocks: pclk,
 
+>Are you saying that SoC has multiple controllers with different number of GPIOs? Where is the DTS, can you link it?
+
+No, AE350 has only one GPIO controller and GPIO count is provided by its
+configuration register, so the ngpios is unnecessary. The ngpios is dropped
+in v2. The DTS patch will be added to arch/riscv/boot/dts/andes/ and sent
+separately once the bindings are accepted.
+
+>> the APB bus clock, which is required, or extclk, an optional external 
+>> clock that allows longer debounce periods. The interrupt is optional, 
+>> as the controller also works as a plain GPIO controller without it.
+
+>SoC routing is fixed, no?
+
+Yes, interrupts, interrupt-controller, and #interrupt-cells
+are changed to required.
+
+>> +  clocks:
+>> +    minItems: 1
+
+>Why is this flexible?
+
+On AE350, pclk and extclk are wired, so I dropped minItems from clocks and
+clock-names in v2.
+
+Best regards,
+CL Wang
