@@ -1,117 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796218523;
-	b=dyvdFAcjVMDMg9bB3jeaKgTdDNwrHvtl+76O27ywyD5KWiKjB0IwGcZZNh4GwP8ZVpPE
-	 vXjIiSOiXW3WGqKmEoixjA1ng7rLBNpipp371RqCNdE255ZrClwk6n2WlRHgW+bvVtMm9
-	 KQTdpJE/WywbSn0Stx4lOu3kFQIDaInyvMg21aWE6btTwiBu6w88aUMkDpnLzcKDIMqOp
-	 NtTtoyNvjg+iAqdBaZ+IncXRk98xLq1nMA4XfhvCfiGDvjF+LDFXF1+lgLjacuLNAenVn
-	 IGrNIioWbFbuem3lNfqqsANo1DItoKEYJGHEgBvcih7olMdY+W2dK1v9pEgvkySauhQ==
+	b=FtRjucCpU46gYVBTajtR9qUv85QzLv0L6CMgwnn9LLSfAEglVDTE4GP60BBrD9ykzi5Z
+	 R9WLUKg8gKG7LMlSXjko5cLP0cA3/7H4PTvVVX/zAj6doSeC5Mum4u4yDG9Ol4xk1UW7T
+	 tmdS1FUyVj71tmzaUoN7dTiNUzaZkSEz65DDgassUHF7gxOZWmLQHDkLm/CIHCMD6Rbga
+	 WKHzXqgUaIqWwdM5JgXeB3X48xa6AYdy4D4TxhiSfTmS5f7XOpS4k1UeQGK6PxdbjUSzI
+	 79Xf/mDm3T6TfUHd8hPyMfmcpO6t9pNMwIvho2ufn5QTIiEphlpRniMzfMAi5W6hRzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796218523;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=6jcCTAx7v5CN/gpJIn5PXY6sGK0FVCL8juhu2mjHNJo=;
-	b=h4FTPM6Viss8D8B61axUDrrKlRaI8c/b6MxVnkIYPgRMmdogUsRZvqn6h6UeS/d1n00Y
-	 W+BeW1UKEstuakM+OWm02eRoOgapLGf6D5R5xiGcfxr0dqGwpfigoEFh9AwpH0luzBJ++
-	 1zu+jXI4Q81ei6kUm0VJzd1emXtQRbSE9afi3Oj4EWTdkAoKWWDElkU1evg4o8WhqNZVh
-	 vLPLCLCoEZDrZpH4avj4iJf36xvjYslyr03mnEiSZehUYYbKhYhmYFQbJLAl0kNPAPdso
-	 m4IF6CXs0vgzuqcMDTtTG/JPdNwSt2WkcUh8eTHZ0H07Ws3lNlKRZGCndluNrbq9uyQ==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-AI-Review-Draft;
+	bh=0EZ9GlQDsrAV6BagzIiZvYQSFnTPxThw6c9OJxceQTw=;
+	b=jSMdSRR27XxBj4oyVcponbNF0EmmFu9XKHLYThL3NHBSORNfIqP1M76/6jNlgWNRW7uj
+	 e5QfRyFSIuiZ8Yi0xZjLAza1bXPzY90Ei7scA5kf2q0b6hX8LVFBk1pF8o8pt1WGlSl2v
+	 cazL7KRwgTPctIn33H9qaKUUUEBNy05cRrTFRWIOk5CSunaA1bsiPM40LA09GGm6hBDbZ
+	 cdtieqEibAkq7a1PsdLE17EjJIADX1qe9FEi76ug2LV3jpNA7fFPbGwFpa9OgRFaBBUZw
+	 GeEVP1f8P5uu5IwrfdMRhzjJnEL78JAdJ/Gf0m5w6lNqSpmwAuMa1A9ufZPZviTuh2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d9Z15W2g;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="F/2hA3DA";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb+5A15w;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E715606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:35:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E715606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16B7606A31A;
+	Wed,  2 Dec 2026 13:35:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=d9Z15W2g;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=F/2hA3DA
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BtlBg672446
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 13:35:22 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=6jcCTAx7v5CN/gpJIn5PXY6sGK0FVCL8juh
-	u2mjHNJo=; b=d9Z15W2gr8ojR1nzXZP97ml7L5Ufw7igWlYG8mYCGBqa5K9GRCZ
-	ks9L6zyFxctFoZqm7zI2jYq881dfqDBBPZY8V4xGOReQjCrjAUZYf0L9KWMkoWSl
-	VaQ3bDo7hwF2IHD7ZndNFzrxHPoalw8TXd/zHwhMPWXP7xhE6JrImHJCD4Z+PY+E
-	1zzlZ26UWo3kD4uic9yYYNvXNeLKL9c1oIKIgm1ePAnjNhkdTBleSAnR6NyOevAH
-	ZIiMGRmNsTHewHKnlC5q1VT4Z9864kB4dCmNgZeyE0f80nHuHiksNpOjzYrPRPR0
-	JeBctXvShSXcRma/MoVFL27gb5HuCGlKMHw==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4jm3rwu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:35:22 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94967c6d4f4so1498600785a.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:35:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796218521; x=1796823321; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6jcCTAx7v5CN/gpJIn5PXY6sGK0FVCL8juhu2mjHNJo=;
-        b=F/2hA3DAtTcLw6jwoyE8HrcRuUsUenYBoUTGYaMfAne5V5WHKrS77+0vpZ8gWKIdtj
-         KyepgjasKN1gnnypdhcuZLq/UnlWo5lxkg3pEUaPfbmw19dJNRD09mwMYDcCl1YmFZvb
-         BE8gfDbni3Lb/C+E9cFjpNWcgOb8iuqBu21Lmr0fHROMh4qbhuSklO6bcg5xg+zdaHtM
-         HtNgSyVv6HLrijoelIANLnIx3qWktxTnr26laXoZY1QQ1FiKZAdmP4jNtMOa2jDEfdtW
-         PGTEJzI+6ByIRUstApgZa51gJ6mQtwpmFk2dYlro3Hr9a763uVLb5JJjMEUDRb8GKAYP
-         ding==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796218521; x=1796823321;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6jcCTAx7v5CN/gpJIn5PXY6sGK0FVCL8juhu2mjHNJo=;
-        b=VoI1mRYvlLBQXDDkaMxrvhedhN2NftW0ZaakJPT7h7tIzwCcsYTUnNPzjoHngTl7Qi
-         Ga/4OSixwE8koSx/JlK2fRIfI1kR+U3ySEGWCObPSkODBNDSAR7cdmhjMqj8TmuHhCvh
-         gGRSZ0LgTe1dIvl6cIVHljShFt5odRIDFswoTNbsTyPFQXyN5zIOytw+5Uelmqd/Y+bh
-         U+WUB6VkNv7WHfowzm08zkcLzKixVweD/cGshzTBrL4Wz/C58dI1UYLslakeVQd0+uxD
-         mHclAGuXXvg08xKCs/utFQNVsHcXRuPq0TOR3OXhfFcZaMbo6Xy/qplA/pDNZE+GakYn
-         vtEw==
-X-Forwarded-Encrypted: i=1; AL+hErHgzyky/q4sdT5w7BcGTKWhKhu4IkUBduS/+mSubic1g6ngHCtBd+1aVdLMlx9zqEwMkqpdqkmeRrY7zjo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/8qQynlA1ZKMb5dhFY/V8Qg1Bu3zus4CglLli2bVVyJ+QcSZ86
-	ePXqiW6O8wvnowBnWVXvWdKxXg3jn01YJvQb7sim6vzCC0shYTB1/whTw8I1k+F5wYr0rPnKc4C
-	KdRpkMNofUGHFIoeS2XuVu2GRwx+aAVXFnftBBLWwW0AQVSI9USDhJhvDtyWEFEimTlY=
-X-Gm-Gg: AZFdTZebaZO0QL5sIwM9KTot1KJwVthk6SqfUqQUfKb9eKrYWEwgenK1/wekH7gDSyE
-	klpQmWx+NsACUMxPm80AVHvESpVolD/cmopWvySv8q53JMMs5iFu/kNXPr2VRz1Cn9EvDAUZiZO
-	5IbhAvk19yTDP0OP0svYDncUQ6oKITC2SG9PAGFBH22xTgw7MMIyfjUpv4jbT70CCf6lN6V+Xmy
-	FuHsFUVapJCp5y5huOAKRekeqZ7l9uygfHH26RKKYbRoTVBZYS/kYuhRrcGdRtdWJVibAbEFRck
-	tJVYwQw+Q4wVZ3ww4KiaxxJCx9vL7ET+qqWTNOkVa6+LcdSZAAE1smkkYgpdpKlO+GkUx0bqK7I
-	L418oZMZr/kyXrLQeMtbv0EbXWbfIVRX15i03ELSlH47auxnmXpYAw4r57cKXbi59q1zOTGo2Er
-	yufN5jSXqsg94pwhL4fGbjC+3ND3lh6JORD80Y4dHzPAY47R9bLSw9Lfc=
-X-Received: by 2002:a05:620a:6482:b0:949:35ae:6458 with SMTP id af79cd13be357-949bab0c169mr7838548285a.43.1796218521299;
-        Wed, 02 Dec 2026 05:35:21 -0800 (PST)
-X-Received: by 2002:a05:620a:6482:b0:949:35ae:6458 with SMTP id af79cd13be357-949bab0c169mr7838542685a.43.1796218520790;
-        Wed, 02 Dec 2026 05:35:20 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94a55f9f41csm438047085a.1.2026.12.02.05.35.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:35:20 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Praveen Talari <praveen.talari@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-serial@vger.kernel.org, devicetree@vger.kernel.org
-Subject: [PATCH v2] dt-bindings: serial: Add compatible for Qualcomm Seca SoC
-Date: Wed,  2 Dec 2026 19:05:13 +0530
-Message-ID: <d41a6a0104cc10d450c23ab5790c009b940044fb.1796218513.git.yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb+5A15w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00CDD1F00893;
+	Wed,  2 Dec 2026 13:35:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796218522;
+	bh=0EZ9GlQDsrAV6BagzIiZvYQSFnTPxThw6c9OJxceQTw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Xb+5A15w7FsUiWD4j+vHcmzeFsg8Fb2SIn6tNhd1GqFewddXWmtTepkFlxG+tF55C
+	 fKFVe/pXrJNeboaEaqzDRLEuAIav5urC5DqWKc7FvklaECWHYNdqFUxeT1zSEM8E+a
+	 EQ7ve3LYp+O0o6nphV3D6rJJV5at+VyVUEypFrYOd1JH7Ky8cEIBF3DuPM/iDUv9gL
+	 M9Nf6X0WlyKTZfK7q79uKoAwb2MwdiMWHRSspejWcUPfXHRFdKZbm9357qcjmNdrpB
+	 t+fq8fMZvaGZ1xFKaSnYIHUgUPyhsaAsZQgqL+K4uJEOMzGM9bW1FbPuuIZCgEKT/3
+	 d3P41pyP6XvrA==
+Date: Wed, 2 Dec 2026 13:35:17 +0000
+From: Lee Jones <lee@kernel.org>
+To: Jens Emil Schulz =?iso-8859-1?Q?=D8stergaard?= <jensemil.schulzostergaard@microchip.com>
+Cc: Colin Foster <colin.foster@in-advantage.com>,
+	UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 4/4] mfd: ocelot: Read LAN9645x registers in a single SPI
+  transfer
+Message-ID: <179568544891.32537.5068972183702816273@kernel.org>
+References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com>
+ <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,88 +64,222 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MyBTYWx0ZWRfX8Wf7vVwmtBU0
- +yQlN+v+vWSQ+svJ5iUZemagL2jxaa4EHjELkOZryRJzwWgo3gKg2xGqgIUf2B3KLCU2LszrYjC
- jFsF/WniJvOEnF2W86NjsVGC/kUoM98=
-X-Proofpoint-ORIG-GUID: hF-KvZgoBnLFjgLbClxpQUD7SzsIzYWg
-X-Proofpoint-GUID: hF-KvZgoBnLFjgLbClxpQUD7SzsIzYWg
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MyBTYWx0ZWRfX4JD+jAKpmZVF
- h8vav4O55rDwBfdjQHN3h2ILuChsE46qu0sj/O4ErccCPLag4WBT3hG9OpcvuwjqhsgSG/u2235
- acllduO+/xYDZlh6OJhJ88ygviqR16cYpPZNuMOWW1OhiEhAtTWhX/0DNkcr2D65tFbGNam9ans
- Ckd07Ay2gC1NawqkwsYUjXJlIrl40U58zQSUZw9WJr/VdGGPmY4nZE5KiMcv06SS6mD4K+uiUap
- TDrp0lNV7iSmx282K7EJgbmLzgxI1CdSll5c2RypBvXWB3Z9Z3e45u9MZ4/1V8Vn2bCzXdrzThl
- fAKEtjhZv82FdfBQ8mrA5n/FKOU4T+8D35RgAKfoNc7bXLQQWfdCHDb9KPkyTLL3Wb5hzJJkP8r
- WvJlCmEozcYGL7iq/kUGxWkURFk9O/+kbkDPlfe/5Qxn8N41kWCngCArI6GnXSxsEHxcy046jFH
- sm7GqhG5TClR5zQM43Q==
-X-Authority-Analysis: v=2.4 cv=KYBHIgYD c=1 sm=1 tr=0 ts=6b101e9a cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=KiTKUbYwaCXuUAD60eIA:9 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 spamscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020053
+In-Reply-To: <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
+X-AI-Review-Draft: <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
 
-Document QUP GENI UART controller on Qualcomm Seca SoC which is
-compatible with the SA8255P controller.
+On Mon, 23 Nov 2026, Jens Emil Schulz Østergaard wrote:
 
-On the Seca automotive (SecaAU) variant this controller is managed by
-firmware over SCMI, so it uses the qcom,secaau- prefix. Blocks managed
-by Linux on Seca use the qcom,seca- prefix.
+> A register read is three SPI transfers: the address, the padding bytes
+> and the value. The SPI controller handles each transfer separately, with
+> its own setup and interrupt.
+>
+> Read the address, the padding bytes and the value of a LAN9645x register
+> in one full duplex transfer instead, which removes the handling of two
+> transfers from every read. The three transfer read works on the
+> LAN9645x as well, this only reduces the cost of a read. The transfer
+> buffer is allocated per regmap, so the regmap lock serializes its use.
+>
+> With the interrupt driven Atmel SPI controller of a LAN966x host at
+> 25 MHz and a GPIO chip select, a register read takes 35.8 us instead of
+> 62.2 us, with a standard deviation below 0.1 us over seven runs of
+> 13800 reads.
+>
+> Half duplex controllers and devices in 3-wire mode cannot transmit and
+> receive in one transfer, so fall back to the three transfer read for
+> them.
+>
+> Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+> ---
+>  drivers/mfd/ocelot-spi.c | 92 ++++++++++++++++++++++++++++++++++++++++++++++--
+>  drivers/mfd/ocelot.h     |  3 +-
+>  2 files changed, 92 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/mfd/ocelot-spi.c b/drivers/mfd/ocelot-spi.c
+> index 6d405627136d..4f2ef847c909 100644
+> --- a/drivers/mfd/ocelot-spi.c
+> +++ b/drivers/mfd/ocelot-spi.c
+> @@ -13,6 +13,7 @@
+>   * Author: Colin Foster <colin.foster@in-advantage.com>
+>   */
+>
+> +#include <linux/cache.h>
+>  #include <linux/device.h>
+>  #include <linux/err.h>
+>  #include <linux/errno.h>
+> @@ -45,7 +46,12 @@
+>  #define LAN9645X_RESET_PADDING_BYTES	15
+>  #define LAN9645X_REG_ACCESS_TIME_US	2
+>
+> +#define OCELOT_SPI_ADDR_SIZE		3
+>  #define OCELOT_SPI_MAX_PADDING_BYTES	15
+> +#define OCELOT_SPI_VAL_SIZE		4
+> +#define OCELOT_SPI_XFER_BUF_SIZE	(OCELOT_SPI_ADDR_SIZE + \
+> +					 OCELOT_SPI_MAX_PADDING_BYTES + \
+> +					 OCELOT_SPI_VAL_SIZE)
+>
+>  static const struct resource vsc7512_dev_cpuorg_resource =
+>  	DEFINE_RES_REG_NAMED(VSC7512_DEVCPU_ORG_RES_START,
+> @@ -70,6 +76,12 @@ struct ocelot_spi_data {
+>  	const struct resource *gcb_res;
+>  	int reset_padding_bytes;
+>  	int (*padding_bytes)(u32 max_speed_hz);
+> +	bool single_xfer_read;
+> +};
+> +
+> +struct ocelot_spi_regmap_ctx {
+> +	struct device *dev;
+> +	u8 buf[OCELOT_SPI_XFER_BUF_SIZE] __aligned(ARCH_DMA_MINALIGN);
+>  };
+>
+>  static int vsc7512_spi_padding_bytes(u32 max_speed_hz)
+> @@ -105,6 +117,7 @@ static const struct ocelot_spi_data lan9645x_spi_data = {
+>  	.gcb_res = &lan9645x_gcb_resource,
+>  	.reset_padding_bytes = LAN9645X_RESET_PADDING_BYTES,
+>  	.padding_bytes = lan9645x_spi_padding_bytes,
+> +	.single_xfer_read = true,
+>  };
+>
+>  static const struct ocelot_spi_data vsc7512_spi_data = {
+> @@ -249,12 +262,78 @@ static const struct regmap_bus ocelot_spi_regmap_bus = {
+>  	.read = ocelot_spi_regmap_bus_read,
+>  };
+>
+> +static int ocelot_spi_regmap_xfer_read(void *context, const void *reg,
+> +				       size_t reg_size, void *val,
+> +				       size_t val_size)
+> +{
+> +	struct ocelot_spi_regmap_ctx *ctx = context;
+> +	struct spi_transfer xfer = {};
+> +	struct ocelot_ddata *ddata;
+> +	const u8 *regu8 = reg;
+> +	u8 *buf = ctx->buf;
+> +	u8 *valu8 = val;
+> +	size_t off;
+> +	int err;
+> +
+> +	ddata = dev_get_drvdata(ctx->dev);
 
-Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
----
-Seca is a Qualcomm automotive SoC.
+Define and initialise this at the top.
 
-The Seca SoC device tree using these compatibles will be posted
-separately, once the bindings are in place.
+> +
+> +	if (reg_size != OCELOT_SPI_ADDR_SIZE || val_size != OCELOT_SPI_VAL_SIZE ||
+> +	    ddata->spi_padding_bytes > OCELOT_SPI_MAX_PADDING_BYTES)
+> +		return -EINVAL;
+> +
+> +	off = OCELOT_SPI_ADDR_SIZE + ddata->spi_padding_bytes;
+> +
+> +	buf[0] = regu8[0];
+> +	buf[1] = regu8[1];
+> +	buf[2] = regu8[2];
+> +	memset(&buf[OCELOT_SPI_ADDR_SIZE], 0,
+> +	       ddata->spi_padding_bytes + OCELOT_SPI_VAL_SIZE);
 
-Changes in v2:
-- Fold the new compatibles into enums with the SA8797P entries
-  (Krzysztof, Sashiko)
-- Explain the qcom,secaau- prefix in the commit message (Sashiko)
+Why not use memcpy()?  Or start from a pre-initialised space?
 
-v1: https://lore.kernel.org/r/9ec98ffd6cec85ad77738128329ec77777a1f69d.1795517676.git.yadu.mg@oss.qualcomm.com
+> +	xfer.tx_buf = buf;
+> +	xfer.rx_buf = buf;
+> +	xfer.len = off + OCELOT_SPI_VAL_SIZE;
+> +
+> +	err = spi_sync_transfer(to_spi_device(ctx->dev), &xfer, 1);
+> +	if (err)
+> +		return err;
+> +
+> +	valu8[0] = buf[off + 0];
+> +	valu8[1] = buf[off + 1];
+> +	valu8[2] = buf[off + 2];
+> +	valu8[3] = buf[off + 3];
 
-This series was prepared with help from an AI coding assistant
-(Claude). It assisted with review on the device tree, bindings and
-driver (formatting and alignment fixes), rewording commit messages,
-and running the validation steps (checkpatch, dt_binding_check,
-dtbs_check and W=1 builds). All changes were reviewed and tested on the
-Seca Ride board.
----
- .../bindings/serial/qcom,sa8255p-geni-uart.yaml           | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+memcpy()?
 
-diff --git a/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml b/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
-index 8496f822dfa5..89fcddbd6adf 100644
---- a/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
-+++ b/Documentation/devicetree/bindings/serial/qcom,sa8255p-geni-uart.yaml
-@@ -19,10 +19,14 @@ properties:
-           - qcom,sa8255p-geni-uart
-           - qcom,sa8255p-geni-debug-uart
-       - items:
--          - const: qcom,sa8797p-geni-uart
-+          - enum:
-+              - qcom,sa8797p-geni-uart
-+              - qcom,secaau-geni-uart
-           - const: qcom,sa8255p-geni-uart
-       - items:
--          - const: qcom,sa8797p-geni-debug-uart
-+          - enum:
-+              - qcom,sa8797p-geni-debug-uart
-+              - qcom,secaau-geni-debug-uart
-           - const: qcom,sa8255p-geni-debug-uart
- 
-   reg:
+> +
+> +	return 0;
+> +}
+> +
+> +static int ocelot_spi_regmap_xfer_write(void *context, const void *data,
+> +					size_t count)
+> +{
+> +	struct ocelot_spi_regmap_ctx *ctx = context;
+> +
+> +	return spi_write(to_spi_device(ctx->dev), data, count);
+> +}
+> +
+> +static const struct regmap_bus ocelot_spi_regmap_xfer_bus = {
+> +	.write = ocelot_spi_regmap_xfer_write,
+> +	.read = ocelot_spi_regmap_xfer_read,
+> +};
+> +
+> +static bool ocelot_spi_single_xfer_read(struct spi_device *spi,
+> +					const struct ocelot_spi_data *data)
+> +{
+> +	return data->single_xfer_read &&
+> +	       !(spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX) &&
+> +	       !(spi->mode & SPI_3WIRE);
+> +}
+> +
+>  struct regmap *ocelot_spi_init_regmap(struct device *dev,
+>  				      const struct resource *res,
+>  				      const struct regmap_access_table *rd_table,
+>  				      const struct regmap_access_table *wr_table)
+>  {
+> +	struct spi_device *spi = to_spi_device(dev);
+>  	struct regmap_config regmap_config;
+> +	struct ocelot_spi_regmap_ctx *ctx;
+>
+>  	memcpy(&regmap_config, &ocelot_spi_regmap_config, sizeof(regmap_config));
+>
+> @@ -264,7 +343,16 @@ struct regmap *ocelot_spi_init_regmap(struct device *dev,
+>  	regmap_config.rd_table = rd_table;
+>  	regmap_config.wr_table = wr_table;
+>
+> -	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
+> +	if (!ocelot_spi_single_xfer_read(spi, spi_get_device_match_data(spi)))
+> +		return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
 
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+Needs a comment.
+
+> +	ctx = devm_kzalloc_obj(dev, *ctx);
+> +	if (!ctx)
+> +		return ERR_PTR(-ENOMEM);
+> +
+> +	ctx->dev = dev;
+> +
+> +	return devm_regmap_init(dev, &ocelot_spi_regmap_xfer_bus, ctx, &regmap_config);
+>  }
+>  EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
+>
+> @@ -296,7 +384,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>  				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
+>
+>  	dummy_len = max(padding, data->reset_padding_bytes);
+> -	if (dummy_len) {
+> +	if (!ocelot_spi_single_xfer_read(spi, data) && dummy_len) {
+
+Comment.
+
+>  		ddata->dummy_buf = devm_kzalloc(dev, dummy_len, GFP_KERNEL);
+>  		if (!ddata->dummy_buf)
+>  			return -ENOMEM;
+> diff --git a/drivers/mfd/ocelot.h b/drivers/mfd/ocelot.h
+> index fa02590a5026..5d0301f0b194 100644
+> --- a/drivers/mfd/ocelot.h
+> +++ b/drivers/mfd/ocelot.h
+> @@ -32,7 +32,8 @@ enum ocelot_chip {
+>   *			reset default of the chip around a chip reset.
+>   * @dummy_buf:		Zero-filled buffer of at least spi_padding_bytes size.
+>   *			The dummy bytes that will be sent out between the
+> - *			address and data of a SPI read operation.
+> + *			address and data of a SPI read operation. Not
+> + *			allocated when reads are done in a single transfer.
+>   */
+>  struct ocelot_ddata {
+>  	enum ocelot_chip chip;
+>
+> -- 
+> 2.52.0
+>
+
 -- 
-2.43.0
-
+Lee Jones
