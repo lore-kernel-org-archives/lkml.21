@@ -1,75 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248497;
-	b=cajH5QTHu1B6xdy/UJBK0Nl0NXGfrLOPsWRZeEpB8Il03geQ5DGh9ZHmIalS4JR4WAEW
-	 tRzm4u8ydVfYpM97FyY7sFIdcYjy1tPg7P0qZ1wGO1QvcP6r247yHDukuU+CqTdanYoza
-	 BSBGPd5FA5MNtKQPvKria2mBUw31KEO7ZDYfhoio8ntvATZ8QxbSbShz10VOsXSxoWgo8
-	 QWthkWdbO+96C3QjFiMd5ryig6kN7i2cb7KCgd4XgHJr1a2/no+txzGc1n+CqrHwMrOUI
-	 eF7qugyMNMDI1zxf3ABEnmeN2Sd6458TxVsTyWNaKjYUVfoEp40eJohSLuZPc2hXLtA==
+	t=1796248508;
+	b=owA8W+aghcmbUKqVeKLIGYyF3EOGAQUDftgr+N/M9l2aPUQQlrD6tWIxKCZL9tjGM9D7
+	 KXQrbfP7ci5JMmjRcHqENM0Quyeu84N1kYJFnGdGS/2FEu5GAHqerDSBUT20YbPXODpJH
+	 Rtl5Ttg313jAAnB8IbjmY5ev0s2lnituuHbBCXVonMQ2TDAvxbVJ0z81Ozxj502Ga/7JU
+	 GB++YplycsqVprswdY66qDKkud5O7ZubG/jFRBs4hI8zdtVHTvaldAA8+6TqEz3xWpm3f
+	 1Pu7n7XbzezGnTd1jONslkECwmd9ZSjem0Yc0bhAKVdCGdI03cZswfrrVRfmxXjMTPg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248497;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=8KbhQlCctCXxDv0NDIsxqKxDVwA5fmKylUgARPZUvzA=;
-	b=H2qV6CSjMUs4B1JueIAPufbmny5FlgjfC2Ydhel0ASlmF2HjhziWzoSpUSJFhdt070Og
-	 rpb6UoVNoDCqKiw077CgewiCj4D/Rxgdo/4dgYQqHf+p0j1TLimdqsPSnACfkm/S/fMwz
-	 oCutrDpcdHlVWRhtQcp4mQOyS/fW3Q4FrTylVs83SFbYlNxVBm3/z9yJxaeGM67S2B0Kw
-	 GRxNCNvHKvbUwkv8Ey/QruiovF4Z2GFUuBOQ2EIFIpfuAzLHckYvh+W4hOBztQSbij1UK
-	 xzzszynxFNgM6KQ8oRYf8JZZa5LFHLXpwWI6/cVrgARlUY6ttBzSS5/oRJT+z3tUz4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248508;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=dcHWWyZSz8gMughP/JCOXdXHRKrfooYqLBI1otQlT/M=;
+	b=Ukvt3wp6dbPSJX2Q3ze3y9SZq6OJnIiXIADO/AoR71EE6sXFihlmmQcDkpDe8fLH5q8O
+	 4Rl9xQ4s2Bc07PIddgL+4v379EIutBdNs9CrprxrY21bnduG6dTuqTeSR0TKqmNpfZjIt
+	 j5b1XgHK5Z5x4v/9ARpYO4pG1ar8yiuCxtILfO3UBu1xmyMMHCGu7MiDbRF5Ngw12A4Z2
+	 IISU/QerCdHmxQ7/h922USV1vkNCAnU58MUfO3pZSCIp4WVSawegnBhVpZmHCNLCxaDKF
+	 h3Q6M9crPmCjcZq4B9yDs6EgOo/IGjaOuRzBVCiyhaSg/lBMQuQxgVgScZwbVUCSIuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAEUtBNo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pQnoaVqV;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7241E60A3829
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:54:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4FC9606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:55:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4FC9606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FAEUtBNo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF90D1F0281A;
-	Wed,  2 Dec 2026 21:54:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248496;
-	bh=8KbhQlCctCXxDv0NDIsxqKxDVwA5fmKylUgARPZUvzA=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FAEUtBNoRW4OUdKInVJ8hDVDrOP+MSNoNZai2bSdoKKxNWWktzlheAlz9PSJWn+Ky
-	 tqmhkpTXw5UaJbqcXvnM2xvqiR2jBLRZy78AK6Mcco53QYLbBCarv621As3VOyJK99
-	 f9+4H7uYVFwSeOx2u6lqwKXeWa1PwetvTqgGZCFUd4BXBJJ2ktM/cU+s/Ss6WURKmm
-	 JW9JjrwmTEuu7ThkZpasavk5gNQ8iWCjhAtp0ly7nbOhE1yf0uuzX8f+cn/9uytHxV
-	 Tmnjtt0Wb9/OQEWDBD7/u0G1wuExh0x6rINNwg97GJ76JpcWFsokHme+njxiK16UnB
-	 ujnGzvePKzw2w==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 3DFDC198003A;
-	Wed,  2 Dec 2026 16:54:53 -0500 (EST)
-Received: from ams-frontend-01 ([10.64.2.36])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 16:54:53 -0500
-X-ME-Sender: <xms:rJMQa-TGU-nB2m0fpTjzy0swDxU-fUGCmS9wjRHFHuiCdVxbOf624w>
-    <xme:rJMQa7s9g7P2ek4t6muWGWO5PzPd6b1KSsBIRMMUyEk6yfTT8nUweTX2Derh_Fcrm
-    1kBtimD9W1c28HqwQdlSClDrOFCcY-8RuWEhrLXwZuMVoSPHIsdFgc>
-X-ME-Received: <xmr:rJMQazBUYYC1TOk-xlPMDgE-jBmy5GhmqMEkfIBhVszd_smVLuXe99ceT3JbIAyTAtod>
-X-ME-Proxy-Cause: dmFkZTEK8S1rAz1y/t62U12VZ/TmwdPd1tzNWwYoOeyDkfFZ/qKVWEmIMpTfMt09zarEQA
-    te/8c1F6Bas1ltvYNVUbAKKiPM6v7zv67hjm0+DYGZogq094bFXWHdA6JvbcABdK2KrNuP
-    QF8CCF1zkqpqB8yI7j598W+xq20WIFl+Lb9eAxIvwEyps7cafHu7W5Oi0eiywxM1kZtcP2
-    r4CZrNeFoweVaevhWf2Tht5n/xSDhplYnLKCecm1pPGtd74eFd6A8mV0Cbada/h9+Mmax4
-    +7reXiC2ITTXZNdW0vwjhK8tS5de8/dwLEUCpSNeOMdQ1vujTMsIs7TyKWPWsJ4vtcaYaR
-    vccRvjGCbA4OZ/OHgJw5I5PsXbKzrAWPrTCGul5RElp8i5ma8nZyEQCLlOLMfQII2ei2ra
-    QkLX5GC55iT//8YGoOqLCiUBkGXqoDkivxX1TRIfF+5tltUbxH4jDLdbiUJcCJH69VhbvD
-    h66UVShzt63sd5jGUPDzgTLNqZrnWVzWBAB2NVH6Ot8llE2QjPmjWo1IMt6bv5+Hgj1CIT
-    Y3TCoOkD030aN8/QN+mz4AZ4xnki5g/CnxVoL0bO+wGbJysz8USLnVxcMGSNQODq4wjrx3
-    y4IUBCwtNlz9F6wNJu1ahuXa+bX7YvGGU5RRi17u23aekqlD6W0X2AGfiC2A
-X-ME-Proxy: <xmx:rZMQawdWN2wcNio4ykT-q0OzUS58lM8WCVysdTVVUQQcTuUYWwmnYQ>
-    <xmx:rZMQazo9Pd3wyZ4q2HwL5RnnNKL_TfzY4BIjv-8OHTajOz7EJvxHsA>
-    <xmx:rZMQa85lQxq-Q3OJwJP2dzjGqkQxhqWdz92KMqxIVZUHFZsKkGebQw>
-    <xmx:rZMQazBhcFQQcJm_caWSolgg8r_NDzxF1t_mCX4Pwx3F4ym9UleXOg>
-    <xmx:rZMQa-ZYPKCd-C_Iep3HdOlBwvlDGXonfgI9To4ESxLlnylSmEc3tLh8>
-Feedback-ID: i78584a88:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 16:54:49 -0500 (EST)
-Message-ID: <f6a22ced-2505-49f7-935b-18cca1358df5@kernel.org>
-Date: Wed, 2 Dec 2026 22:54:48 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=pQnoaVqV
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id D1553C01339;
+	Wed,  2 Dec 2026 21:55:16 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 772E46075F;
+	Wed,  2 Dec 2026 21:55:05 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7148811EA1DE3;
+	Wed, 02 Dec 2026 22:54:59 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796248500; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=dcHWWyZSz8gMughP/JCOXdXHRKrfooYqLBI1otQlT/M=;
+	b=pQnoaVqVY9nGEJMjzJVdT6s71ID1G+ljGHtfhDHtWkJ0kBlJ1QW0Xugc+FFxQABCW9FKom
+	ZVVDsbdP+hvbnKa51FdcOKGwHKdlvKwEUdtx/gNcrNyfZkcudRCdbmcK6hMsDygv1lVXuB
+	AvmdF0cclzcVlXS0a97IKMgpx7wv+TJ6gOIK7ZvW9avVcscjDvq5zfuvLt2OpgrHVZMOBa
+	CeiWRo8EDvX+nSjl8WRMFFxPiKVFGLawDCimM2WAuQ+LN7LcSWOQuitXarqLSneWjN98a3
+	J1cH4bo81gbTAJPxcL/JyxE+2Jdh5Q6sguniyCu76QaZ8emOsVOByCSCL2hs9Q==
+Date: Wed, 2 Dec 2026 22:54:58 +0100
+From: Alexandre Belloni <alexandre.belloni@bootlin.com>
+To: Frank Li <Frank.Li@nxp.com>, Zhang Yuwei <zhangyuwei20@huawei.com>
+Cc: linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, chenjun102@huawei.com
+Subject: Re: [PATCH] i3c: master: Skip IDR cleanup if bus ID allocation fails
+Message-ID: <179624848856.684307.1781580049177782645.b4-ty@b4>
+References: <20261116035317.132490-1-zhangyuwei20@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,31 +66,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 4/4] rust: io: convert to use `#[macro_export_scoped]`
-To: Gary Guo <gary@garyguo.net>
-Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>,
- =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
- Daniel Almeida <daniel.almeida@collabora.com>,
- Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
- <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- Breno Leitao <leitao@debian.org>, Luis Chamberlain <mcgrof@kernel.org>,
- Russ Weight <russ.weight@linux.dev>, Lyude Paul <lyude@redhat.com>,
- linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
- driver-core@lists.linux.dev
-References: <20260811-macro_export_scoped-v1-0-e7782b102819@garyguo.net>
- <20260811-macro_export_scoped-v1-4-e7782b102819@garyguo.net>
-From: Danilo Krummrich <dakr@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20260811-macro_export_scoped-v1-4-e7782b102819@garyguo.net>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261116035317.132490-1-zhangyuwei20@huawei.com>
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 8/11/26 2:25 PM, Gary Guo wrote:
-> Convert I/O macros that use `#[macro_export]` + `#[doc(hidden)]` trick to
-> use the `#[macro_export_scoped]` macro.
+On Mon, 16 Nov 2026 11:53:17 +0800, Zhang Yuwei wrote:
+> Since commit 9d4f219807d5 ("i3c: fix refcount inconsistency in
+> i3c_master_register"), an i3c_bus_init() failure is handled by dropping
+> the initialized device reference. This invokes i3c_masterdev_release(),
+> which unconditionally calls i3c_bus_cleanup().
 > 
-> Signed-off-by: Gary Guo <gary@garyguo.net>
-Acked-by: Danilo Krummrich <dakr@kernel.org>
+> However, i3c_bus_init() only assigns the bus ID after idr_alloc()
+> succeeds. If the allocation fails, a zero-initialized controller retains
+> a bus ID of zero, and i3c_bus_cleanup() removes ID zero from the IDR.
+> If another bus owns that ID, its mapping is incorrectly removed, allowing
+> the ID to be reused while that bus is still registered.
+> 
+> [...]
+
+Applied, thanks!
+
+[1/1] i3c: master: Skip IDR cleanup if bus ID allocation fails
+      https://git.kernel.org/i3c/c/9ef8ebc89cb0
+
+Best regards,
+
+-- 
+Alexandre Belloni, co-owner and COO, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
