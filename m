@@ -1,57 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200790;
-	b=vVA4Hoyi/qR+/ZEcoAVkhRH0fkzjggCVkI5oWQLuZL0jV2SF1OWHsb2GYCO10vij9PzL
-	 W9LwNY0EzJerj06BGMPhCQe7eweIVWv/Sk+/pyHLqxmWcaNxOK24so8m0A5V2nTBp5eOT
-	 NpD9hQslVSxltOl5Tumm+Rcn3TWm3C9wohazUpINmEW+fVDOz0I54vlzyw/WpcfHbT84i
-	 1huAv3YT/jKMG1wrpvv6bXZ5rrzb1/DtPCHrCHEW8xJ+Gwm1O9ZjVR04Znpsdagat8iiB
-	 i3oOSUXp93/dkxOENSgAqkj2OdZwTQ3koWp2gU9VUCEQHiLvlyCJHYjIMPrT4iWrGxw==
+	t=1796200796;
+	b=njGHKQ0YYxd+fpRm465EWuodB/mnYja3morJJI7jXQM+tutCAHRaPHuFfMKhsUHKmTyq
+	 B5GgCcut/W2Y1vUbdPBiWKHESfeQ1PSGFyADwFxAwxHFFVrKDkclBOz7O7UwAzXnzCRly
+	 8E8G0N42CSWOHfc8vwhE/a9KANFm3kR1L+noPPw4Rn4ksSUfmbuJlpxLw3dBY7GiV0mEA
+	 lJyqLLypdMdKoItPFLdEQds+47+hWlgBEL6zaDGsGpCt/5k892dCFyZlJWYjTnUX3FHN0
+	 LCO48qup4tCRQAYWKGHenYTDCLrxo4ODVflGO7mxj8T4nQo6FQ4atBx3FivwvBNe/ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200790;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VxwjY2QJCZdl9wV9+9qRKsXG55KM4So/nYxkGjCb8Co=;
-	b=zvut6Kjegcn9KT8MesvnP3fKKtECwRDlcZxcdxM5Zo1esN/Kqk7MrawXQ3pih/u1pTFr
-	 5/Ho/Xlj+tzqfZyBjB2YmZNjRNL0SiW4yFVLJdG8KfwwxcWM59uh2DcD/KHaBmkpPvzGc
-	 VbnLV4gydNr2eGUchaonIUJU92wlOAYvXQRAAOP1FELe8qIEJza7hiPqlrololLlKXrrf
-	 q7QzncB8HpRj1vlHVM3AWewojix8UQeRok3gcV7SwHI6X2m8gXrdD6RDujIP5xIYEJkXB
-	 O+CugkJMZQycHvNC1SgfsV6GgmZWTJGxbe3mX3j+jZhIlScUxjyhXPD5Dtuq7Ph/T4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200796;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=YsikYCzVtt3J2SwgulIVeNyBmMD2M/Gok9wD+JXomxc=;
+	b=NcVFdM4WUCDrTHMIlZd7OZenrUQsThbWZ7RyZeZKBLk4Zu9oaLZqLEF5cU3TwRQYBYCv
+	 nlizVgSZvwn4oTuXT2OuMRoOgwRpGkirbsAG/XzrizSOeF1r41E6ALDeKsBZO0x0w1cRp
+	 wVnFZ2rzy4jMd+6scoWaAY3haq1KfA12Hkbb3/EeIPt6EmlT8rJwV6nn7vGC4vE5eXGGc
+	 f7kezbpBfwYxW6bKKlrcBxXmriL1zTO210Fryx3gMmcrji5lnWITQDmAkYhKvgwHWbN8k
+	 sowqHAK5bOi8NB3fRRa/BfJxDeWy4mQUNKPYw+Ki3ue8rVhcytjHqLYmp39Gma0A8IA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIBeVlZE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjrno5VE;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B054C606A323;
-	Wed,  2 Dec 2026 08:39:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D68606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:39:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 89D68606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XIBeVlZE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D8C01F0089B;
-	Wed,  2 Dec 2026 08:39:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796200789;
-	bh=VxwjY2QJCZdl9wV9+9qRKsXG55KM4So/nYxkGjCb8Co=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XIBeVlZEQSncIadyAtbpVvIlBYOh5TmjN9F8nbpAOIZLRdhxAx28MO8YL1dzH4BIl
-	 ZkRh1vxRowTJSnqSEL1x15JdoXQFrduzzOHhMKEKweUOgwnRp0mPyyBOpecYqzrrW5
-	 n+bNEdDEevHL9Z0+zTwGtZY3mK/OVAN6Tjl90F3s4zUQDEgA7DjsrYH6DeAL9SkAqQ
-	 932sIv2Efi0fmy1c+riJlXFBzxcFoS1kgLNDDfXENn2fLQ55mCvLQLNgT7kM2vo24p
-	 1rMxmY20l/uRJOtV66UD3aAvEtHP9+CTmpCNaK06QmqjEnjDcX/UJA/OqbHDCFG+ZW
-	 h/eXs0Z7U6Ymw==
-Date: Wed, 2 Dec 2026 09:39:46 +0100
-From: Antoine Tenart <atenart@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: mhiramat@kernel.org, mathieu.desnoyers@efficios.com, vmalik@redhat.com, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	"Uladzislau Rezki (Sony)" <urezki@gmail.com>
-Subject: Re: [PATCH] tracing/probes: fix race between probe execution and
- event unregistering
-Message-ID: <aw_ZBLSXlIB2bhNw@toolbx>
-References: <20261126132830.14992-1-atenart@kernel.org>
- <20261127140616.20616c68@gandalf.local.home>
- <aw6PuVUNR81ggXMP@toolbx>
- <20261201085848.33796693@gandalf.local.home>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rjrno5VE
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f045b921caso73249685ad.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:39:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796200795; x=1796805595; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YsikYCzVtt3J2SwgulIVeNyBmMD2M/Gok9wD+JXomxc=;
+        b=rjrno5VEaT4RKv6SVSGnWbm9f92tbdWWY/FdojVxEkxpITPJIPDkzBhWfwbOP7wB1t
+         Cv+IuN+xyw6lbqogtwq2jhihLEy8yoP2bF0DhcBWcE+J+oSEILRGVSpK6VIP88zIpDyg
+         +h7DfmPyEM3SrvRepgH2KFn7s8g0FYirViBn/5Z8vS29G4HPgVgQ1NjFx8LMqYIMo8sN
+         yVeZKIXD26uzA5nNc0Tk2v9XUNAHdpEiqJuqbKQME3qcqU6nZCQn1wkn+tapmOfWNalO
+         gyy/VIMaDFWjvJKHx687bAAq6fHd8T+hwAVZvdj0W/eDyn9K0Py+3QsV6GjSX3MVp2gO
+         kd9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796200795; x=1796805595;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YsikYCzVtt3J2SwgulIVeNyBmMD2M/Gok9wD+JXomxc=;
+        b=vQPCUguUlVe+qgEKhatkPt9FOdklMXoMk1UtvtjNf5ONxiNUn2y0Ax/vHy4I5uyjg5
+         zfrUleGMX+UsuR9PEIL7xLroMX83Oo99lByVXRD2ZCVOURxcBIkJFlbUhxSHvHyuKBfs
+         /tMkx9RkifI/V6xC0eKxE2xWMW68rXeKzTqCnhkfV7vN2L26Og4yP3HXYwFBS0lsvTFI
+         /tf365Fpyf+KF+OIIFNEGaEwGr+DWNshMARZmRZfrjLx481C6IHNFhbXMl2MoS7hitBN
+         l1yH8D59FHdT+Zg2jesk9L0ap61sepsheRvUxRhBgYfaJn4yAiFi57kgGP2lCs7+DEbt
+         jn0Q==
+X-Forwarded-Encrypted: i=1; AL+hErHmc8mHk7vxbzuEwYY2f2Fem8Lg6d53GadQvRiKWAAkc4nfmGeXKJSf4clmkqBwSldUoRxisBxFaOCpys0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/0VJQgWiHrepwa7WvzdtbvTP6gie3Kk+ah3H6RE83FTGzQi5bJ
+	vPRmLJZ4Pg/JB/UvYfCHyg2SWtbGmyhImVNOtqJQkp+KprqU5Unw0GJA
+X-Gm-Gg: AZFdTZc338svTl2YAICPUHMwOIB9LzqmSNiXkfGtjV4vH2KFjPuMGOoLqx6EwiYivwv
+	B6mB5QDW+da7+8iWYRlrK9QgNLYilwz0kRJTpG6qZ8gm81y5pPFURQwjO+z1JB/cwsQtscStXwP
+	DoJEISOqLtwqFHhcfxJ53JOjQ5tPPkr5hhmz/tPYwhKHnJn5ado8kIFbALtUuO34aMvRly6cG1O
+	TN3rbR4c6NBl+MQXkB/3AmqMDZ62ChvqtBUAU+axWaVoRSPwnYlObQFEjmQCg2fphnr/0wx4fx/
+	a0fgnTam9LCyFzSB+JZQ36OmF8wwefAUoOAsnteG14NDZgZhP9G6qztyztNJx4Bh+ay99uoMR3O
+	UuracGiVOHiIhW7lqC3T/CZtPCDmtue13OXVVeT2Xh7ICgQ+b3GgTHJwUJp+u6Orih69Do360wT
+	iojsmvPcKSXxkebwbSGcobhvEAxA6h6dz6huDx1xco64c9S3GJRKRlU/cY1Nz/vQi2UqgZFcmLS
+	Bd1gKJDuG+PIMaox+g336xmNZvlAQaFiWkpWqQSe63k0ruKesPdUzXgMZ9PZTuSAbnsjRFxhRSe
+	uFFdWVTU33gryn3OnY4+6AbIP7mefN9gQzFxpY3/wI//ABYzdg==
+X-Received: by 2002:a17:902:ecca:b0:2f0:4e5d:ff9a with SMTP id d9443c01a7336-2f04e5e0119mr358039755ad.55.1796200794622;
+        Wed, 02 Dec 2026 00:39:54 -0800 (PST)
+Received: from fedora.tailc1fb0a.ts.net ([172.219.65.15])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f0b8a43768sm139087055ad.31.2026.12.02.00.39.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 00:39:54 -0800 (PST)
+From: Artem Novak <artem122novak@gmail.com>
+To: phillip@squashfs.org.uk
+Cc: terrelln@fb.com,
+	dsterba@suse.com,
+	linux-kernel@vger.kernel.org,
+	Artem Novak <artem122novak@gmail.com>
+Subject: [PATCH] squashfs: remove excess blank lines in decompressor wrappers
+Date: Wed,  2 Dec 2026 02:39:51 -0600
+Message-ID: <20261202083951.110901-1-artem122novak@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,33 +96,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201085848.33796693@gandalf.local.home>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 08:58:48AM -0500, Steven Rostedt wrote:
-> On Tue, 1 Dec 2026 14:21:21 +0100
-> Antoine Tenart <atenart@kernel.org> wrote:
-> 
-> > > @@ -2841,7 +2850,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
-> > >  		return -ENOENT;
-> > >  
-> > >  	list_del_rcu(&link->list);
-> > > -	kvfree_rcu_mightsleep(link);
-> > > +	call_rcu(&link->rcu, free_link_rcu);  
-> > 
-> > While this defers freeing file, this unfortunately won't work because
-> > this is not only about struct trace_event_file but also the pointers it
-> > contains and the lifetime of those objects. E.g. accessing file->filter
-> > will also cause UaF in trace_event_buffer_commit ->
-> > __event_trigger_test_discard. (I haven't looked at the other pointers,
-> > they might be problematic too).
-> 
-> Then those need to be fixed as well.
+Remove redundant blank lines between function definitions in the
+Zstandard, zlib and XZ decompressor wrappers.
 
-All right. I was concerned about missing one, but I guess adding back a
-costly call isn't an option. I'll cook a series and try not to miss a
-path then.
+Signed-off-by: Artem Novak <artem122novak@gmail.com>
+---
+ fs/squashfs/xz_wrapper.c   | 3 ---
+ fs/squashfs/zlib_wrapper.c | 2 --
+ fs/squashfs/zstd_wrapper.c | 2 --
+ 3 files changed, 7 deletions(-)
 
-Thanks!
-Antoine
+diff --git a/fs/squashfs/xz_wrapper.c b/fs/squashfs/xz_wrapper.c
+index 6610af241449..b4f7aecf85ab 100644
+--- a/fs/squashfs/xz_wrapper.c
++++ b/fs/squashfs/xz_wrapper.c
+@@ -77,7 +77,6 @@ static void *squashfs_xz_comp_opts(struct squashfs_sb_info *msblk,
+ 	return ERR_PTR(err);
+ }
+ 
+-
+ static void *squashfs_xz_init(struct squashfs_sb_info *msblk, void *buff)
+ {
+ 	struct comp_opts *comp_opts = buff;
+@@ -104,7 +103,6 @@ static void *squashfs_xz_init(struct squashfs_sb_info *msblk, void *buff)
+ 	return ERR_PTR(err);
+ }
+ 
+-
+ static void squashfs_xz_free(void *strm)
+ {
+ 	struct squashfs_xz *stream = strm;
+@@ -115,7 +113,6 @@ static void squashfs_xz_free(void *strm)
+ 	}
+ }
+ 
+-
+ static int squashfs_xz_uncompress(struct squashfs_sb_info *msblk, void *strm,
+ 	struct bio *bio, int offset, int length,
+ 	struct squashfs_page_actor *output)
+diff --git a/fs/squashfs/zlib_wrapper.c b/fs/squashfs/zlib_wrapper.c
+index a29001311939..d9ddf391da40 100644
+--- a/fs/squashfs/zlib_wrapper.c
++++ b/fs/squashfs/zlib_wrapper.c
+@@ -38,7 +38,6 @@ static void *zlib_init(struct squashfs_sb_info *dummy, void *buff)
+ 	return ERR_PTR(-ENOMEM);
+ }
+ 
+-
+ static void zlib_free(void *strm)
+ {
+ 	z_stream *stream = strm;
+@@ -48,7 +47,6 @@ static void zlib_free(void *strm)
+ 	kfree(stream);
+ }
+ 
+-
+ static int zlib_uncompress(struct squashfs_sb_info *msblk, void *strm,
+ 	struct bio *bio, int offset, int length,
+ 	struct squashfs_page_actor *output)
+diff --git a/fs/squashfs/zstd_wrapper.c b/fs/squashfs/zstd_wrapper.c
+index 487fbc51d264..2ff1d5d2219d 100644
+--- a/fs/squashfs/zstd_wrapper.c
++++ b/fs/squashfs/zstd_wrapper.c
+@@ -47,7 +47,6 @@ static void *zstd_init(struct squashfs_sb_info *msblk, void *buff)
+ 	return ERR_PTR(-ENOMEM);
+ }
+ 
+-
+ static void zstd_free(void *strm)
+ {
+ 	struct workspace *wksp = strm;
+@@ -57,7 +56,6 @@ static void zstd_free(void *strm)
+ 	kfree(wksp);
+ }
+ 
+-
+ static int zstd_uncompress(struct squashfs_sb_info *msblk, void *strm,
+ 	struct bio *bio, int offset, int length,
+ 	struct squashfs_page_actor *output)
+-- 
+2.56.1
+
