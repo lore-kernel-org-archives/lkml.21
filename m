@@ -1,101 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=52.103.20.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796223465;
-	b=4sAtuzlzcZVodDKnwjgC/48lrRUljP2WLRQxctucodjNOFfbEClEDzs83QRBh92iYCd+
-	 kLqkHWri9EQYubmBzriH9a94EiGZJFc4jDILuexfyuzD3BNNKUgJMEV/dnL60ed8bxcND
-	 x9DOi/BI+JHZDpLcl3ofu1wb+Ws1wCdLZde6JVy4LwlLscdkUnOGnLHutaXW4IxdgHsfp
-	 rwICVAiGaxHvf7GCntmXjFnvPPEV3zByoMM33R3omMpldpUhduMHFh5pvsP/Z8fBmlIv+
-	 QexaSKSg9MUT+sQyZw+ahcSp5T/zfkOpTjdcksLSWwT2cBeMuTqBuYrLQNyMs+w6IbA==
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.178
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796223502;
+	b=vK3+THuGGltgpdwc29399CI1q3XaYJVvf6KW4YrYl9O+6EryAovmiT5pW73BDaA38EN9
+	 mX7jLTXcGSy7LG1BFFfa5hQLKGi5ZGbpDyuAD25UDDvEtkpDa9il9Yh2s6v0NID8FV7VC
+	 6uBzON/vPqLAju24qS0sIrKJURvkdLskdXj3GwyeJL4MDRpkaZsqA4G1sCf+w4R6CQbkP
+	 Of6yJrxYrTqOfSmaSPbrr/uzqnBL6D/NDrJTAtx3ZTmhh7qwHoi6ym1hShnuSP/NplI3P
+	 DrhC6D/k77sa3+l8C5Y4Wss6+oWsdA97clvC5WD0L9oW/r5dYmaxNxbdBgGweYpXBpw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223465;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:Date:Subject:
-	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
-	b=TAEFCwxaN0bcW/wD6qvuZvHCiJSJACM3eZOJZpw3MoIWf7am0ovvezLxH1F1THJwoU84
-	 dpq8UfeW3lUfqXcL5h41GIXsDpK9kfxanU+1avE0AwoPdlxBiYshkT6o8gGkoXZKiahqY
-	 FGWeX8NaJFcs4D3gwBttk6o/U1w/1RKIXwU2536Z43wtljRHaCpCH/o7WfS52qio1+947
-	 oQlMSzCsI91iWRoReqAEEJ9lTzlsuMz0JU0oq1EbMxI2O7Tv+8h4DaxqWww7fR73BWlqr
-	 ehbsJV2YJOzKXztkyxkf6zbh0sP5zbNqdgU961AONAJu13DEOxpNUekqfkTdN3a5Zzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223502;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0iZD7kTmOjFFkb1B1dEAriSrbtaC7ptr2wGqAtkBS2A=;
+	b=NoDnih1tpiBK5DNkOLDqPCNkuBuz/qk3Kcv3eGy9Wi+WeQXawC4iNEp0NaOmwXLGD1js
+	 Y3Eg4aT7Hwle8jIJkGtEJ1SI5YXOLO44sVBT69XAFwQFqcbfXjTeZB7+VWGADl31CIClh
+	 U5FPY7el0FAF5wyYhGSMt4BNb+eUZ34ItLSEV0C3dWVBtdvKlXokr2V4DTiwjDvb1zrcg
+	 RPV1mPRE68MehiBGS7JkeZ8drhTBPgS0fwyFblt9NkfP1hp41HfL/wDqv7RKfINF7JwQ4
+	 FUPBQxkhi7BoGRiOnuFuhz7B6/DbC8XyCBurPmT6PXjA6Dv3njEcmsTU1+4JOdfiUVQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=qexsEuNt;
-	arc=fail smtp.remote-ip=52.103.20.52
-Received: from CH5PR02CU005.outbound.protection.outlook.com (mail-northcentralusazolkn19012052.outbound.protection.outlook.com [52.103.20.52])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6X62m7b;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.178
+Received: from mail-oi1-f178.google.com (mail-oi1-f178.google.com [209.85.167.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA9E606A322;
-	Wed,  2 Dec 2026 14:57:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA9E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D9FC606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:58:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D9FC606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=qexsEuNt
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sl6/4lrUMD7tp4h3yQx/Rx7+OVYFCmeRrzA1Sa2xqVxBZJJ0pZnWZRGzbEHFbWfC4ZlbzJH4KQ8k6Ivw5D1u2IS/VMAkOgM6mVYjlwj22LVsY8o9zKH0v4xUgeFiHx+ZUZx8iUIGpRUraP1ZnVYqp83/aHy259+OgTdmH5BW1VC7FBOP98M2cuFqUOxHoFdNmuNAD1lLgbUJFGOeOygmNc6yL/hEsQQsxR0NH7GKuHLpJ9YA8YcnctV95hvIfdlryK+a+5jifNNtp0Ef08zlD4icA3gLy9/a91kOZ6C/AIIpGCPkTDt6prXFuDZGFi6QcY4iYMc3gHU0W/pfoLrsKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
- b=jbvkFn55hk4v89/o+Kyij5Bil0k86qZONg/egYASiWYj2V0/x18QVDF59gYYYZ9tp9wPqu/cGJs94LqNczydCyb3y/zb3ypWM/ZoLFvWsJcMS/oE4mLaqq3jvG9K+8des4kB8jNfb+oDgW/rQz+gERPU7JVEtafSm+uqzTbr984//usy9PVrNRtTOYPDcFauxPjss6h0fJpT/Cz/9C6C2hAZ2QkRk2Vr0uBC5JNTym/bTQwWp7ecD3P8/CQdaUft0nKIAc1Jk8B5vVqN02sNzVdW8QWGw2Gs6dMdpOQd9w2Xc/xVqx/Ht6t2MrfilfAmD8Y1qHWDM85XtDo7e4Olkg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=jBxJ4BfU6htzCz6sCG7tyWMGfKHvQM9CxRyJXxhk/qk=;
- b=qexsEuNtlC3zYilKiAa7m9P3r12hyOgBtn7vIezN8RW/RTYLkXN2ywr1WbBeNd1zOGfimvq+eVLDG+3iXAdRFHeHTaV9Ev/Dhmdihjc7in9MTGfuWRJhpjJd73Ok19lzPTFNsGsmVkB2IvQRo3B6Ng8WbNc+UTO3gEXKcU2yo8n98xQslP45iNx+nm1EljLVE5vnpdJT4yzdxD/hUbjX283aBwHfgw7JX0urgh0ljT8Tvqv8Kqqs0gGJ12/h8JRRwvNDG0H4QKzWvJk4s7cpLFJPK7TbXR18oLrjQYsBZkzcv0YbcTAHbYMr7HLMxOJwjVtMGfuQjgAElzBxXBtHkA==
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23) by MW4PR19MB6933.namprd19.prod.outlook.com
- (2603:10b6:303:221::12) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:57:39 +0000
-Received: from CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17]) by CH5PR19MB997156.namprd19.prod.outlook.com
- ([fe80::4f59:5a3e:6e0d:ee17%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 14:57:39 +0000
-From: Liu Changjie <liucj1228@outlook.com>
-Date: Wed, 02 Dec 2026 22:57:34 +0800
-Subject: [PATCH can-next v2 4/4] can: flexcan: document SpacemiT K1
- hardware features
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID:
- <CH5PR19MB997156B61660E31688E1F05772AC4C2@CH5PR19MB997156.namprd19.prod.outlook.com>
-References: =?utf-8?q?=3CCH5PR19MB997156F41FAD95AC9CE2D38588AC4C2=40CH5PR19M?=
- =?utf-8?q?B997156=2Enamprd19=2Eprod=2Eoutlook=2Ecom=3E?=
-In-Reply-To: =?utf-8?q?=3CCH5PR19MB997156F41FAD95AC9CE2D38588AC4C2=40CH5PR19?=
- =?utf-8?q?MB997156=2Enamprd19=2Eprod=2Eoutlook=2Ecom=3E?=
-To: Marc Kleine-Budde <mkl@pengutronix.de>
-Cc: Vincent Mailhol <mailhol@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, linux-can@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- spacemit@lists.linux.dev, linux-riscv@lists.infradead.org, 
- Yixun Lan <dlan@kernel.org>, 
- =?utf-8?q?Fr=C3=A9d=C3=A9ric_Mah=C3=A9?= <frederic.mahe@cirad.fr>, 
- Liu Changjie <liucj1228@outlook.com>
-X-Mailer: b4 0.15.2
-X-ClientProxiedBy: SL2P216CA0107.KORP216.PROD.OUTLOOK.COM
- (2603:1096:101:3::22) To CH5PR19MB997156.namprd19.prod.outlook.com
- (2603:10b6:610:2f1::23)
-X-Microsoft-Original-Message-ID:
- <20261202-can0-v2-v2-4-07ca7f8b58a9@outlook.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y6X62m7b
+Received: by mail-oi1-f178.google.com with SMTP id 5614622812f47-4f8a223a097so373254b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:58:22 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796223501; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bY0UwmUoS5qXR3Hwd9kS4Xrm/GMR0i3BUVvvrUmbTIvGnxm/TM8q8DGhoimesWoCpr
+         tzNqfWAiPtbQ3XujnvReYaAQexzcIHj4OrJ7OIBXRYlEY2nDLMxpGB4GXcQzggDjD3NQ
+         nrPM845E/mUUDPtdFHpZtdhOCMSgcrRKwZLjx5OxqacMadMWE1z2ZMznK+tfHuDlVXfd
+         /kR7aK7l7bzTv5Oa9EzUfU/s2f75GjZ2J9Xot6qpwoyA4Co63Xg8XBXRPfxFqQX/z624
+         Rc0AXq4lEb22aiZqEuOv0VXQsjx0CdKBEmb7q9Pd49Vn192bRun/pzzO5cc5aOjKQVda
+         Ug4w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0iZD7kTmOjFFkb1B1dEAriSrbtaC7ptr2wGqAtkBS2A=;
+        fh=9RdRMJrI8YAC5CPXqZKybGqSKXgYrkuaWzacr/yzd4E=;
+        b=ikLtAPb/92jqflbfhwth/IFzGP7VUA/jeJ60j2I4L2DdhzMahokM0H9iJLVRolyUpW
+         J6kCZmVSc6Nc7ya9nrPq7JxNs0W1jgTO+Ta2lkPyEUslEbimqo4MWs85ZSnlr+Pxp/uD
+         XEVJqRJ+J12pGIQHvsj9UJ+QKoC0vdc5vc1Xh/293vH+fS7QI56zF6UXsj8L5I1u6yj/
+         kcbQGq2EmZC4fSAJqKRkvHFY70Ni7GCc72NJiC8ITvfiC7TGp49EiRoJ2kyjEtazAIqF
+         XZHEToyYUeBSWyv6QdsHylpSEevL4+FmmIFO/hwK8ccBa9lpZ6+scKspg0b3/WF9W5G4
+         kK3w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796223501; x=1796828301; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0iZD7kTmOjFFkb1B1dEAriSrbtaC7ptr2wGqAtkBS2A=;
+        b=Y6X62m7bp74nMKLulld9w8S4lnlkEkeUe710/X0KSbp2OmNRiOusWa3+o3f/GkG8U/
+         YSfnlx/8UIHk7VcOIdml5jDT4hfRtjBHg6iSonpdD6joIM3O1lNgab03bk63+3eUEzrc
+         vm5Plhjz8H8Ro8nLQd61oLGFX3O7S+aK5AAC/3Fm9qtwEh6Z4b/xKx/fXisROOVkGxHQ
+         1hG4Gh+ljuFxST9o2gVdIQHQx8VCHc+JqbKl2NtUDg3BPfI3Lr5N0ZO5tz4j2O/bz2MK
+         QAFNwn3FvoXTQicb5Mi+B/oqIxA2Evc0PsiPTW8gTp8o6sqhcTZUKrqZtNnhfTdxH8BF
+         ijAA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796223501; x=1796828301;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0iZD7kTmOjFFkb1B1dEAriSrbtaC7ptr2wGqAtkBS2A=;
+        b=uoaqFPr31Aq8+U5C51vZsRUbab6lPNi+qAQ6gpy06TolnlOsADIbedSnI/e7v3kfOR
+         Hx1x4qybOevkghoLVngkuUbbPWHtfMlFuJ98ldvMmeTmHb4zLILnq4rXVpVuQJ6uh5uF
+         795FPUVMxdbved15SayTBqvwuwCrmIn3780fDDlGAmUXhyEMwvdOJAb6wFB7j+xgrY7h
+         9hl7GmzOykxfs0hNvN/KF26pfJxhaWxiCKRQGqIHk6TYEllfICnWKZC+bR6vzLDcsvf9
+         NxebUuvjc8jNIoowQzJKKjF0kbV+DZRQZrP+MUqCJjxpylUY7koUD29UdV1QIKu4ntS1
+         i84g==
+X-Forwarded-Encrypted: i=1; AL+hErFx6zhgvgJa85iQAaQ9cGT9YbxWp05xdRyh+6Jt4G/CdRmcLlCAw5avS8CBI6+x6xTIn36VpYGzRudLsms=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9AXZ888xKsiYyjt2rjpQ4vV1QYe3Dpt0FMR4se3Vbs5tI7jJjv
+	p5sKgkT0yyIOBwHZbGr7Om/NdLwyCPdRszp3cRrgGXASqiXhJBofD/F10UlSEVH0xSIACnWMxIa
+	3reXcHnq2FDejdV9K11LSici1oGpV5mU=
+X-Gm-Gg: AZFdTZcHRlJ1wNtTOpwlzP+GvW79aG3H9gpk6sIuuHINWRqc5ZuhfNzDeuR9MUi+iWT
+	X5SQ0HS3UUKXUe4wSx660c+JLQJGetiirDFef4FvDbSoc9HDxAj/5/h9ilWOU58y+F2tfEqz8+V
+	7D6GrOvi90fpUs0/DWhiSUwiCYRNbtAQJn1n607GiHfpGk/OBjF0d1IkYBt5h2EFs7jK3F6QKfn
+	zUGi7lV6yZUWTJTIAcuybwhlj+JgxmanU995vXTjnAKR0+sJQbfj+l0/EFaRNDpNuaqQuMa8ftl
+	uiGuQuyxZM0Nmxc8Ju7jvNpdg42hDN+TppJ9H7Vc7sP9U8jiDFU6QH+9nOsUh9WozDT0x2e8RCj
+	PDv9KGt2HWJGo+KTAeq/irJ1BUVaFZPQW6Zak1nOS1MsPI+gpt9Io1bkGy5jytFr2B+HTlhZFRd
+	peXA3jE2DCkzpkF8K8zwrfnNQcC15PMH2cq6e0R4QmX5nlR/2hifxDICJt6ds=
+X-Received: by 2002:a05:6808:3008:b0:574:6f37:6720 with SMTP id
+ 5614622812f47-57a084184f0mr60081865b6e.2.1796223501292; Wed, 02 Dec 2026
+ 06:58:21 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,108 +105,263 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH5PR19MB997156:EE_|MW4PR19MB6933:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5471565d-c146-4710-5536-08df50849bbd
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|5072599009|51005399006|6090799003|15080799012|37011999003|23021999003|16051099003|24021099003|19110799012|8060799015|25010399006|260925184616899003|26104999009|3412199025|440099028|4302099013|40105399003|10035399007|1602099012|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?N2pYYVlldlErKzhzV3F5Y3JJK0g4Tm52aXhOODFSaHZMN1lPbTJDbVQxSTZx?=
- =?utf-8?B?RVZReU5CT0VrYVJ0NGNTdmJVc08venhUbm8vT3NwOGdLb1BiN2Q1MHdnTlN4?=
- =?utf-8?B?UFpHU2E1YW5EQXJLZFMvdHNGWTBJWWw2cHV0M3NDQmpnZVhOd2FNcEJsV2tz?=
- =?utf-8?B?TW9GNW1maWNBVTVvbjJRdStBUjhXcm5tK0pHaTlXNkh2bVg2K0x1ajdtVHlJ?=
- =?utf-8?B?N0FzclNHRUwwYWcvWWc4dUttaUxSZXYyTnJndGY5TFBrYVNPY041YVMxT092?=
- =?utf-8?B?Z3dJVkhveGJHTEdPSmdGYW5ISVVhelpvRzF6eHJib0lheDVJWW90U29GYW5a?=
- =?utf-8?B?VEVjSnFpbTZNc2xwSTVtekcvWWJXM3dUUU1oY2ovYS92dFM1b2RxQXNCeEg2?=
- =?utf-8?B?UjQzY0lmVDFCdVlVSitmN0IxVXFtM0VWQ3UrZlhHcFNFSWdGOXZvRVFGR3FG?=
- =?utf-8?B?dXZtZGZ4a050QVFZSGd1RzJVVnhOZU5CN05zNEtmaXlTb0hxME81eC9jendx?=
- =?utf-8?B?NklLM0dBc3ZSamMyTUgxd2N4b2RyV0RVSFJmMEYrbDRRZUEySEN2SU5HSU5a?=
- =?utf-8?B?MjZaMWZQbG1oNlRoM3gxVTkwMzNjV21MOStkOGtpOGJQams1VnowL2JMUmtD?=
- =?utf-8?B?aTFqaGxwNSs5L2RpTjlvcWxDUjFUdk9nMk12VXE1bllFYTQ4dGw0cUhsanc5?=
- =?utf-8?B?TVhWZlYyQWlmNVI5eTlxdXphS2hReHBDa0s1dWd1cldSMXYxRkliTFcwa1NW?=
- =?utf-8?B?VWx4VmhUdkdBSWlPbEw3MDFTOGhWakp5Y3BGMHcwd1pFWlJoZWJ3L0NhZml5?=
- =?utf-8?B?Mitlc2lZSEd6SFkyZlo4cmdtcUgyUUJzaG5hc3lTeEZVc2ZnS1llSkhCbVU4?=
- =?utf-8?B?cU5UUzVsWFovK1Bzc1AyRDNWYlN4VW9lRGM5eW5iVTVXc1NtSjFVZkVXWUpl?=
- =?utf-8?B?dWZPbUhoYnY4MFM3YklNZ2NOSUNNRVhORlRsb1l2UG5tN2V0M1dHdm1aTTNj?=
- =?utf-8?B?dE9qNzNyNXZwQkxScm9sY2VGaGpxMW1qU3ZqR282RzVBbHFvcUNjTUY3Zlgz?=
- =?utf-8?B?azRmRnFSNUczRGY3WDZvbDJVdHVPZVR5NkgrVW02RndQQXZZS3JnNlp0Tmt5?=
- =?utf-8?B?bmtsS3dhY2x0UGFVczBVN2tESnFXMnpsbmxHWjZSMFdEWW5seEZrQWxPdS9G?=
- =?utf-8?B?VURvOVhESGZYbXlXYVdGUTNUaGVjVFRDV2xCTmZIRW54a293aUd4WTV3Zm9T?=
- =?utf-8?B?elliOVczbi9rZTZXSHRvSlpmV053MlF2TDRqeUQ4RXBNR1Q3KzMwVGtzTmhS?=
- =?utf-8?B?V29SdSt2dkp1cWplNTNLSUZ1VHZLM3UwQ3ovREJFNnZwKyt2TEVIWlFZdEtW?=
- =?utf-8?B?ZXBvNkRRa1B1MzVyZlowN2s3QnByOWxxRzFGaTE3ekVQQWlXdFhUaWRBblVM?=
- =?utf-8?B?cGJmV3ZYQ3Q5Q0ZEY21JZTJFM1h6SElKRW5GME93PT0=?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?N3ZEeklZOS9KT0hpakF1azlrc2xJdDhlaFhyUTFxTWpLRUNNSE5TeFN6dlJD?=
- =?utf-8?B?MDNtaFR5SFNLMXYraytMc3JNUDhVRElLRXZnZlRvU3RkR3FZRUFBUlEyM0Q2?=
- =?utf-8?B?alQzdWZ3SVROYjRxbmtVRllZNkRWcWNXYndEQllmUXpuTFhQMERDRmMvbWV2?=
- =?utf-8?B?S1dnYThuM3Z4K0k2czZHeWYyc3ZyUG8xWDh0VjlCOHQ1clYvbWJZZk4vdVkz?=
- =?utf-8?B?cWl3Qi8wWU5FdThKaXpZQUk1ZnkyZUlwVkpDSkxwSW1uaTFQTDhNTU5UKzZV?=
- =?utf-8?B?ZThrV29hQlU3TVNpYXU0bmJWK0s3Q1pzVUNJbXFKMDVjVENFejRyczRZTWQ3?=
- =?utf-8?B?QU1EODgwS2JDbVZtRnRnT1pacnVTYzVuRWhyOGdqTk9HUFhOUDZWQ1lXZEZw?=
- =?utf-8?B?NHVRUUtRT004MU0yZWRjV0NJdDViL04vSmN5SUpmK0U5UjRRTTh5aEhBYnls?=
- =?utf-8?B?Q1NqV1RmclRydXgxZjVERGU0Z3dKRGc3U1ZmYzBPdW1tbW95dDc4QXEvdW0v?=
- =?utf-8?B?enFETGJDWlJoY3M1ZndaY0U5RkxESldLZ0NrY3FqbnV5ZWdORnZGOFdGSFRE?=
- =?utf-8?B?SW1HYmxEUSsvUEJLYVpDMUpFS1RlcmFuMGZnZnR6eitXRGxIREc0aTIyeVFV?=
- =?utf-8?B?SUxBVWRTL2FnWUR3VktDbGpNU1NncG1sU1lRNUFrVVVLclMrczUzdU9WdkE0?=
- =?utf-8?B?dTFxUEZsL0ZMWG9DUCsrY014L2I0MDlObS8vNWg3REc1ak5tT09VL1VwZ1RJ?=
- =?utf-8?B?SlV5Rm5sQ2JvZjUwZHEwZWVDYnpKTDB1LzVlUkdBcnRaWDJSN1RYd0dveEsx?=
- =?utf-8?B?aTBtT2Erd0VRRnBPL05xQjZsOElabWQ1T0tCMFBCMVQ4K0xvUFZJVitWWnBI?=
- =?utf-8?B?bmVVWkkwVmtlalFFZjV0VVRnd3doVmQ3TklBUmtrYXhDcmMxcy92SmhtMEN5?=
- =?utf-8?B?bmE4L0VNU0ZVc0gyMS9HT1ZXZHNHTEpsSnpjNWM4bFkwdzdrM3g4S05xckZZ?=
- =?utf-8?B?dzkraVcyY2Q0d2lsSXpMdVhPSnVIUHRlaUNDOEloaHp6WVhwVDU3cnF6R1Qv?=
- =?utf-8?B?NXhxVFJhK3oxdkRvZlBGN09wN1hydEN2RUFIZm5qYjExUkdhY3c2VzRjTmt0?=
- =?utf-8?B?bFdxVUpOYjVWVnZEUHgwVEhmc0tiSStuNk1XbWVOeHNVdjE5Z2N6VGN5cjFy?=
- =?utf-8?B?SHRPSkgyOTlTdkdveWtidS9wZVJheG9TMTQyVHNDZFpRVEJrd3VMVGNBRUtj?=
- =?utf-8?B?ZXJtY2huUVlJd1JIRkEvTWNIQjVxcmNUZHg5Z0R3c0pYa25kMjJMMHprS29C?=
- =?utf-8?B?QU8vK0FkWlRpU0YxV25YdDY1ekVoczFDc09EN09LWTc4a0x3TXJNSGMxRWdv?=
- =?utf-8?B?VXZMNEQzQ1pwM1RXYU00V25WVjkzTTh4clV3TzVpdFF5YVJCMURKaHI5MUZL?=
- =?utf-8?B?TVljb0R6b1h0N1o5S0IvWktpRWJXcTRQTzBIWkZpV3JhVDRWOW5MSmpVTnUx?=
- =?utf-8?B?R1ZJQ3VWeW1FbkRCQVI1cFYrOFFveC9hcUJ3ZWdMVS96SVF0S0NzakYxb2Na?=
- =?utf-8?B?SzN0SFFFRjV3VVpyNmFGY2Z3VUxnbWVlNG5rbU5VV0QzN3Zud2NRU0JOZ3h3?=
- =?utf-8?B?aWw1M0dnaEtRNmVLMWJxaW0rRzJwRVdxaS9VbkNHLy9OWkpEc2NoN01JbHJi?=
- =?utf-8?B?UGpRaHJLNkJ2b0Zzd1NxS2NzTVZSWWhVamMreTdnMVdiTXgxU3Y5alZaUWhN?=
- =?utf-8?B?RmRsaXhqbDJVcGQ5cU40cVB0aUZtWW8zRm00QjFra0xoeDBpYlNUVUtRWmln?=
- =?utf-8?B?VkpvKytXb1h5TkVxUlpWTGhiSDZudWd2K3RtQWFqWjEwSTBjMTBxYkpEaitY?=
- =?utf-8?B?eXQ4NDlIeXMxRmdSSW96T0NsMGdKMEVaVWJidXdJWXRuRWc9PQ==?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5471565d-c146-4710-5536-08df50849bbd
-X-MS-Exchange-CrossTenant-AuthSource: CH5PR19MB997156.namprd19.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:57:39.0778
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW4PR19MB6933
+References: <20261202-gfx-frame-cntl-v1-1-a3a8891e01ed@protonmail.com>
+In-Reply-To: <20261202-gfx-frame-cntl-v1-1-a3a8891e01ed@protonmail.com>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Wed, 2 Dec 2026 09:58:08 -0500
+X-Gm-Features: Aa3M54rQ8AKWUMGF-RZi4B10o9tzRZD0g33Bf2SOskBowcGyqwoz0Qyv6qsjsR4
+Message-ID: <CADnq5_Pq55y=okbOnSJEXD4FLmoDjHjL_V66PweN-zOmAFmUOA@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: count FRAME_CONTROL in the gfx ring frame and
+ IB sizes
+To: erenozen@protonmail.com
+Cc: Alex Deucher <alexander.deucher@amd.com>, 
+	=?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Huang Rui <ray.huang@amd.com>, 
+	Luben Tuikov <ltuikov89@gmail.com>, 
+	Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, amd-gfx@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add K1 to the FlexCAN feature table. The K1 data sheet lists 128
-message buffer slots with an 8-byte payload. The current driver uses
-64 mailboxes in Classical CAN mode. Leave the IP revision and glitch
-filter fields unknown.
+On Wed, Dec 2, 2026 at 1:39=E2=80=AFAM Eren =C3=96zen via B4 Relay
+<devnull+erenozen.protonmail.com@kernel.org> wrote:
+>
+> From: Eren =C3=96zen <erenozen@protonmail.com>
+>
+> On rings with emit_frame_cntl, amdgpu_ib_schedule() writes a
+> FRAME_CONTROL start before the first IB and an end after the last one,
+> and whenever AMDGPU_IB_FLAGS_SECURE changes between two IBs of a job it
+> writes an end and a start back to back. Each FRAME_CONTROL is 2 dwords
+> on gfx9, gfx10, gfx11 and gfx13, but neither the gfx emit_frame_size
+> nor emit_ib_size of these rings counts them. Userspace sets the secure
+> flag per IB (amdgpu_cs.c copies the IB flags unchanged), and nothing
+> requires the IBs of a job to agree, so a job that switches the flag
+> often enough between its IBs writes more than amdgpu_ring_alloc()
+> reserved for it.
+>
+> On gfx9, one job of 63 NOP IBs that alternate the flag makes
+> amdgpu_ring_commit() report "writing more dwords to the ring than
+> expected!". A job of 192 such IBs, the gfx limit, needs up to about 1740
+> dwords, while the reservation and max_dw are 1024. With the default
+> sched_hw_submission of 2 the gfx ring holds 2048 dwords, so such a job
+> can overwrite commands of another job that is still in flight
+> (inferred, not tested).
+>
+> Count 4 dwords for the start and end in emit_frame_size, and 4 more per
+> IB in emit_ib_size for the end and start of a switch. The worst cases
+> become 208 + 192 * 8 =3D 1744 dwords on gfx9 (also for the gfx9 software
+> rings used with MCBP), 1741 on gfx10, 1765 on gfx11 and 1699 on gfx13,
+> so raise the max_dw of these gfx rings from 1024 to 2048 (otherwise
+> amdgpu_ring_init() WARNs). With the default sched_hw_submission of 2
+> that makes each gfx ring 16 KiB instead of 8 KiB.
+>
+> Tested on a Ryzen 7 5800H (Cezanne, GC 9.3.0) with one job per IB
+> count on the gfx ring, every other IB secure. Before this change every
+> job of 53 to 63 IBs made amdgpu_ring_commit() report the error (larger
+> jobs were not submitted on that kernel); with it, no job of 1 to 192
+> IBs did. The same jobs without secure IBs stayed clean on both kernels.
+> No WARNs at boot, the gfx ring is 16 KiB (debugfs amdgpu_ring_gfx is
+> 16396 bytes), and the IB tests in debugfs amdgpu_test_ib pass. gfx10,
+> gfx11, gfx13 and the gfx9 MCBP software rings are not tested.
+>
+> Fixes: 0bb5d5b03f78 ("drm/amdgpu: Move to a per-IB secure flag (TMZ)")
+> Fixes: f77c9aff85ca ("drm/amdgpu: Fix per-IB secure flag GFX hang")
+> Signed-off-by: Eren =C3=96zen <erenozen@protonmail.com>
+> ---
+> An alternative is to limit the secure-flag switches per job in
+> amdgpu_cs and count only that limit. Rejecting mixed flags outright
+> would break RADV, which does not set the flag on its postamble IBs, so
+> a secure RADV submission can already switch once. I chose the static
+> count because the ring has to be sized for the worst case anyway, but I
+> can rework it if you prefer a limit.
+>
+> The test kernel also carried three unrelated amdgpu compute ring
+> patches.
+>
+> I found this with an AI coding assistant while reviewing the ring frame
+> sizes. A small test program that triggers the message is available on
+> request.
+> ---
+>  drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c |  8 +++++---
+>  drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c |  8 +++++---
+>  drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c |  8 +++++---
 
-Link: https://github.com/spacemit-com/docs-chip/blob/06f141f49e02003f18c607056233822a7b1665fc/en/key_stone/k1/k1_docs/k1_ds.md#can-fd-interface
-Signed-off-by: Liu Changjie <liucj1228@outlook.com>
----
- drivers/net/can/flexcan/flexcan.h | 1 +
- 1 file changed, 1 insertion(+)
+You can drop the gfx13 changes.  I just sent a patch to remove
+frame_cntl from gfx13.  It doesn't support TMZ on a per frame basis,
+same as gfx12.
 
-diff --git a/drivers/net/can/flexcan/flexcan.h b/drivers/net/can/flexcan/flexcan.h
-index 16692a250..8e0edccb6 100644
---- a/drivers/net/can/flexcan/flexcan.h
-+++ b/drivers/net/can/flexcan/flexcan.h
-@@ -32,6 +32,7 @@
-  *    VF610 FlexCAN3  ?               no       yes        no      yes       yes?          no     64
-  *  LS1021A FlexCAN2  03.00.04.00     no       yes        no       no       yes           no     64
-  *  LX2160A FlexCAN3  03.00.23.00     no       yes        no      yes       yes          yes     64
-+ *     K1  ?         ?                ?       yes        no      yes       yes          yes    128
-  *
-  * Some SOCs do not have the RX_WARN & TX_WARN interrupt line connected.
-  */
+Alex
 
--- 
-2.56.1
-
+>  drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c  | 16 ++++++++++------
+>  4 files changed, 25 insertions(+), 15 deletions(-)
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c b/drivers/gpu/drm/amd=
+/amdgpu/gfx_v10_0.c
+> index b28dd5eaf1bb..fb87fd059b3f 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
+> @@ -4680,7 +4680,7 @@ static int gfx_v10_0_gfx_ring_init(struct amdgpu_de=
+vice *adev, int ring_id,
+>         irq_type =3D AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
+>         hw_prio =3D amdgpu_gfx_is_high_priority_graphics_queue(adev, ring=
+) ?
+>                         AMDGPU_GFX_PIPE_PRIO_HIGH : AMDGPU_GFX_PIPE_PRIO_=
+NORMAL;
+> -       return amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq=
+_type,
+> +       return amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq=
+_type,
+>                                 hw_prio, NULL);
+>  }
+>
+> @@ -9724,8 +9724,10 @@ static const struct amdgpu_ring_funcs gfx_v10_0_ri=
+ng_funcs_gfx =3D {
+>                 8 + 8 + /* FENCE x2 */
+>                 2 + /* SWITCH_BUFFER */
+>                 8 + /* gfx_v10_0_emit_mem_sync */
+> -               2, /* gfx_v10_0_ring_emit_cleaner_shader */
+> -       .emit_ib_size =3D 4, /* gfx_v10_0_ring_emit_ib_gfx */
+> +               2 + /* gfx_v10_0_ring_emit_cleaner_shader */
+> +               4, /* FRAME_CONTROL start and end */
+> +       .emit_ib_size =3D 4 + /* gfx_v10_0_ring_emit_ib_gfx */
+> +               4, /* FRAME_CONTROL end and start when the secure flag ch=
+anges */
+>         .emit_ib =3D gfx_v10_0_ring_emit_ib_gfx,
+>         .emit_fence =3D gfx_v10_0_ring_emit_fence,
+>         .emit_pipeline_sync =3D gfx_v10_0_ring_emit_pipeline_sync,
+> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd=
+/amdgpu/gfx_v11_0.c
+> index 16b211174c8d..24495d07fd6a 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
+> @@ -1247,7 +1247,7 @@ static int gfx_v11_0_gfx_ring_init(struct amdgpu_de=
+vice *adev, int ring_id,
+>         irq_type =3D AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
+>         hw_prio =3D amdgpu_gfx_is_high_priority_graphics_queue(adev, ring=
+) ?
+>                 AMDGPU_GFX_PIPE_PRIO_HIGH : AMDGPU_GFX_PIPE_PRIO_NORMAL;
+> -       return amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq=
+_type,
+> +       return amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq=
+_type,
+>                                 hw_prio, NULL);
+>  }
+>
+> @@ -7047,8 +7047,10 @@ static const struct amdgpu_ring_funcs gfx_v11_0_ri=
+ng_funcs_gfx =3D {
+>                 22 + /* SET_Q_PREEMPTION_MODE */
+>                 8 + 8 + /* FENCE x2 */
+>                 8 + /* gfx_v11_0_emit_mem_sync */
+> -               2, /* gfx_v11_0_ring_emit_cleaner_shader */
+> -       .emit_ib_size =3D 4, /* gfx_v11_0_ring_emit_ib_gfx */
+> +               2 + /* gfx_v11_0_ring_emit_cleaner_shader */
+> +               4, /* FRAME_CONTROL start and end */
+> +       .emit_ib_size =3D 4 + /* gfx_v11_0_ring_emit_ib_gfx */
+> +               4, /* FRAME_CONTROL end and start when the secure flag ch=
+anges */
+>         .emit_ib =3D gfx_v11_0_ring_emit_ib_gfx,
+>         .emit_fence =3D gfx_v11_0_ring_emit_fence,
+>         .emit_pipeline_sync =3D gfx_v11_0_ring_emit_pipeline_sync,
+> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c b/drivers/gpu/drm/amd=
+/amdgpu/gfx_v13_0.c
+> index c06fa6b9b299..48bb10bba677 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
+> @@ -998,7 +998,7 @@ static int gfx_v13_0_gfx_ring_init(struct amdgpu_devi=
+ce *adev, int ring_id,
+>         sprintf(ring->name, "gfx_%d.%d.%d", ring->me, ring->pipe, ring->q=
+ueue);
+>
+>         irq_type =3D AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
+> -       r =3D amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq_=
+type,
+> +       r =3D amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq_=
+type,
+>                              AMDGPU_RING_PRIO_DEFAULT, NULL);
+>         if (r)
+>                 return r;
+> @@ -5524,8 +5524,10 @@ static const struct amdgpu_ring_funcs gfx_v13_0_ri=
+ng_funcs_gfx =3D {
+>                 5 + /* HDP_INVL */
+>                 8 + 8 + /* FENCE x2 */
+>                 8 + /* gfx_v13_0_emit_mem_sync */
+> -               2, /* gfx_v13_0_ring_emit_cleaner_shader */
+> -       .emit_ib_size =3D 4, /* gfx_v13_0_ring_emit_ib_gfx */
+> +               2 + /* gfx_v13_0_ring_emit_cleaner_shader */
+> +               4, /* FRAME_CONTROL start and end */
+> +       .emit_ib_size =3D 4 + /* gfx_v13_0_ring_emit_ib_gfx */
+> +               4, /* FRAME_CONTROL end and start when the secure flag ch=
+anges */
+>         .emit_ib =3D gfx_v13_0_ring_emit_ib_gfx,
+>         .emit_fence =3D gfx_v13_0_ring_emit_fence,
+>         .emit_pipeline_sync =3D gfx_v13_0_ring_emit_pipeline_sync,
+> diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c b/drivers/gpu/drm/amd/=
+amdgpu/gfx_v9_0.c
+> index c343224423d3..7b90715a2060 100644
+> --- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
+> +++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
+> @@ -2355,7 +2355,7 @@ static int gfx_v9_0_sw_init(struct amdgpu_ip_block =
+*ip_block)
+>                 /* disable scheduler on the real ring */
+>                 ring->no_scheduler =3D adev->gfx.mcbp;
+>                 ring->vm_hub =3D AMDGPU_GFXHUB(0);
+> -               r =3D amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_i=
+rq,
+> +               r =3D amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_i=
+rq,
+>                                      AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP,
+>                                      AMDGPU_RING_PRIO_DEFAULT, NULL);
+>                 if (r)
+> @@ -2373,7 +2373,7 @@ static int gfx_v9_0_sw_init(struct amdgpu_ip_block =
+*ip_block)
+>                         ring->is_sw_ring =3D true;
+>                         hw_prio =3D amdgpu_sw_ring_priority(i);
+>                         ring->vm_hub =3D AMDGPU_GFXHUB(0);
+> -                       r =3D amdgpu_ring_init(adev, ring, 1024, &adev->g=
+fx.eop_irq,
+> +                       r =3D amdgpu_ring_init(adev, ring, 2048, &adev->g=
+fx.eop_irq,
+>                                              AMDGPU_CP_IRQ_GFX_ME0_PIPE0_=
+EOP, hw_prio,
+>                                              NULL);
+>                         if (r)
+> @@ -7631,8 +7631,10 @@ static const struct amdgpu_ring_funcs gfx_v9_0_rin=
+g_funcs_gfx =3D {
+>                 8 + 8 + /* FENCE x2 */
+>                 2 + /* SWITCH_BUFFER */
+>                 7 + /* gfx_v9_0_emit_mem_sync */
+> -               2, /* gfx_v9_0_ring_emit_cleaner_shader */
+> -       .emit_ib_size =3D 4, /* gfx_v9_0_ring_emit_ib_gfx */
+> +               2 + /* gfx_v9_0_ring_emit_cleaner_shader */
+> +               4, /* FRAME_CONTROL start and end */
+> +       .emit_ib_size =3D 4 + /* gfx_v9_0_ring_emit_ib_gfx */
+> +               4, /* FRAME_CONTROL end and start when the secure flag ch=
+anges */
+>         .emit_ib =3D gfx_v9_0_ring_emit_ib_gfx,
+>         .emit_fence =3D gfx_v9_0_ring_emit_fence,
+>         .emit_pipeline_sync =3D gfx_v9_0_ring_emit_pipeline_sync,
+> @@ -7689,8 +7691,10 @@ static const struct amdgpu_ring_funcs gfx_v9_0_sw_=
+ring_funcs_gfx =3D {
+>                 8 + 8 + /* FENCE x2 */
+>                 2 + /* SWITCH_BUFFER */
+>                 7 + /* gfx_v9_0_emit_mem_sync */
+> -               2, /* gfx_v9_0_ring_emit_cleaner_shader */
+> -       .emit_ib_size =3D 4, /* gfx_v9_0_ring_emit_ib_gfx */
+> +               2 + /* gfx_v9_0_ring_emit_cleaner_shader */
+> +               4, /* FRAME_CONTROL start and end */
+> +       .emit_ib_size =3D 4 + /* gfx_v9_0_ring_emit_ib_gfx */
+> +               4, /* FRAME_CONTROL end and start when the secure flag ch=
+anges */
+>         .emit_ib =3D gfx_v9_0_ring_emit_ib_gfx,
+>         .emit_fence =3D gfx_v9_0_ring_emit_fence,
+>         .emit_pipeline_sync =3D gfx_v9_0_ring_emit_pipeline_sync,
+>
+> ---
+> base-commit: 38541b3d475e3eac453e1064014d5d4356383075
+> change-id: 20261202-gfx-frame-cntl-d0b829405080
+>
+> Best regards,
+> --
+> Eren =C3=96zen <erenozen@protonmail.com>
+>
+>
