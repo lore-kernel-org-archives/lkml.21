@@ -1,81 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211885;
-	b=MW4DHUbD7ngdCa38RrDbNPb5OXR/qMUn+JZj6MN/f/gDsRYyShnqsJEcZxZmr17ZUPwb
-	 wrfdp8dkrm41KO9FhVNk2TEgY5dEuEE9nikApuI72GpWJ0OvotGDp8YkPE/8ytuV+qhl9
-	 +vqUWMAJTEqHB/+KjEyJRpsCOf7xflCGd1HA/YwYAV+GLgA4JAtwGv5si8pvpARDsUMqj
-	 2KBeDnjhIxyuTaBuGHAvc5y7g2xa1+/Qgqg/6a6Gzm0o2dKOmIvodPQSKsryglqJ/DO0W
-	 NONL8XR73m2Up3fhOwviEJYx/bdYNv0UXZR8ho7qODAByP3lo7BiKA7zXK0jOVwzgQQ==
+	t=1796211892;
+	b=E6tUXMI5GYEvWcMRS5miBN67NX6Lf05djIoMr7n4dCxnzC117y7J0EufRVIAd1tPWnWE
+	 FI1qO8EnMj+o2iD5ibXGygddy35lpeE+226re9AH5fgSMBbnSqdmIKaFwgx6PiB1wy+iS
+	 PEqmoL07gLAroKEl1AS52iLSDIUqi6koBmZiJb7xweP0J/ufmUV/+jGtDLvbwZ6VJCT+M
+	 zg0QguNtfiPniQY/7qrz5YrfIYRShoJwAa+qmlRw6LN4WMqSgLSGRV/z6UWlBlAe1Gpta
+	 Ef9/igfpAB8hkU321vP2meMMw6aS2zt8vsKp0AUnKulqzFZ2wX6TA/nOZkUry8q0AFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211885;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Subject:From:
-	 Reply-To:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version:X-MBO-RS-META:
-	 X-MBO-RS-ID;
-	bh=3Yox/wWcZMjm9suJt/RViVVYBJE946lsRPSgCD0E6fY=;
-	b=XiswVg29WTWQefT87cEkpMSO0JdTDJaZuc2WoF00bMqT+8BuDPKWDF2hjfcqn+AbXsDO
-	 brGC3pKHzOCTH6sCvPJoPNBw9EhXnFEU7pS3Fz4md+HoCJlKU7V8In/iiyydJIzDau7xK
-	 y1mpuTif6lRp+L4IE/r317pGv/2ZZEo4hAXAOYwMvL833jMd72Xe6HadOEvetZ4KilGFm
-	 3PmaMn6YrXs51SaKAcca69mkk3h/8iU5HzO2JlD46z0MXGdDlS7D/CfFWrdBFvIScIlpi
-	 hGnGFhbzkmL8bxEu/AL+AbXxBinHJT0Kug+bUF5mQJHeUrFw1KvP7ZBDqLnWZ13sJmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211892;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=FiIeqJhL0qnH+Ww3DT2IH8WnoPAhzxt/di6Oy1r2Drs=;
+	b=s0CHjwZ+3cyqfeqs4MfW1MP9Ef8G0THyV2tdpOkqb2PfTDO6vw554Gfi51gc3xUbYCvR
+	 sQLzzqyUz44hePFHcYRhtmEL4mZgd0Mfw24Xw08uzeGxpINFvB7I8hic2HLXwg0nlE1iz
+	 dR3BQdcpwqWZPrw1fDvr/ZQeIF9HP9KcIwpM5NFBhssOjUJjWasFGxR1R+xptWosakgDd
+	 c/BKbnk09SiDHrzXBy2Uo6T/pFPWbyx5pIDhGpOAjWkwDB5ZulMerCWHdL067yRdTWV2x
+	 NgIXSjKVJgEwFMMqFYAC2TvQIds6LhbTIcfwyM3yjLVjCJmYcyKkZRfkLI6JNZbijzg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=TFsIda3S;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5eTm7yr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27E41606A31A;
-	Wed,  2 Dec 2026 11:44:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27E41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E174606A31A;
+	Wed,  2 Dec 2026 11:44:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=TFsIda3S
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jfbX94t9rz8v6V;
-	Wed, 02 Dec 2026 12:44:41 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1796211881; h=from:from:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=3Yox/wWcZMjm9suJt/RViVVYBJE946lsRPSgCD0E6fY=;
-	b=TFsIda3SHRbkYJezleEha731LOzpeLgV5+YejRts2nUy9QviWTGy9RMFzvoGJnLOfbv/Xw
-	uDtBNeX4jnW4b6ec0BAmBbSWJua/xmPTBILkjFBjIhTF3k8sSGiLzV/5mJdhiyFn1pI0FW
-	49VRbo+FubdWfoqmL28V/dWSVnqAEoQ94IxSk8uBkxLgeKdnbOCqBIQlFHQBTT861i1tYJ
-	3RTiNnUJP7itWr2mhoxT3EQ7zhYTnEhYqxmKAYa5eLKCrswST+ACf82ChsbyVnGlfoMrfX
-	O8GZr2PfWi0QVDctgGs4WhzJFEAdNV6GNSa9PyiKIgSVLmUNqfkrFoWgQsc32w==
-Message-ID: <ea7b2b10879f2337f34541b8608261b52b8c4cc6.camel@mailbox.org>
-Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
- insertion time
-From: Philipp Stanner <phasta@mailbox.org>
-Reply-To: phasta@kernel.org
-To: Boris Brezillon <boris.brezillon@collabora.com>, Steven Price	
- <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel	
- <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
- Zapolskas	 <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard	
- <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	 <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal	
- <sumit.semwal@linaro.org>, Christian =?ISO-8859-1?Q?K=F6nig?=	
- <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Date: Wed, 02 Dec 2026 12:44:39 +0100
-In-Reply-To: <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
-	 <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B5eTm7yr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 590971F0089F;
+	Wed,  2 Dec 2026 11:44:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211892;
+	bh=FiIeqJhL0qnH+Ww3DT2IH8WnoPAhzxt/di6Oy1r2Drs=;
+	h=Date:From:To:Cc:Subject;
+	b=B5eTm7yr3WMdU8nOkGbwvQVCROrrbPYICeWsnUoA0Wb+lMj/tyvUMJioyzaZaawMn
+	 ciMrz0r8KSNJp1p2nQZUZGCzIPJhPfT4+vAxNV7fxIXGZIvlnIzwC24rFEKi6aevoX
+	 wtYMRIVhXp3ouz8n7g+MukBNW0HAtutZ905axxPEBZt+dKfFqqSJtz3gZTYi4vq/pg
+	 RDRRPjF+G1+ZsiMBifGRD/dvLpwSJQarkdGmNhlRPIv2P25V+xdmrPk101dio4duTe
+	 wDF6ZFNxpyEL9uDNTRmu87uNO68s9F3nzF5xAj4HDGAFCOc2/B0/M6AtCGjs+Hq5Tc
+	 wV9FlfdT5KVcA==
+Date: Wed, 2 Dec 2026 11:44:48 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Namjae Jeon <linkinjeon@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-next@vger.kernel.org
+Subject: Missing signoff in the ksmbd tree
+Message-ID: <axAEsAP5SCZhWqJI@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,26 +54,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MBO-RS-META: isfd4fdizmiti53s38xzk7cn1jg6fhb7
-X-MBO-RS-ID: 36636836e42e197a39b
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="MT3eg5+isWyLlAe8"
+Content-Disposition: inline
 
-I don't want to appear overly nitty, but could we follow the "wait 24
-hours before submitting new revisions" rule?
-Our inboxes aren't getting smaller these days=E2=80=A6
 
-Thanks
-Philipp
+--MT3eg5+isWyLlAe8
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
-> All dependencies get added through drm_sched_job_add_dependency() or
-> variants that call drm_sched_job_add_dependency() internally. At this
-> point, the job is already attached an entity, and we can do the
-> same-entity check there, so we don't insert the fence in the XArray in
-> the first place.
->=20
-> Note that we keep the elimination logic in
-> drm_sched_entity_add_dependency_cb() too, because dependencies returned
-> by ::prepare_job() could also potentially be coming from the same
-> entity.
->=20
-> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+Commit
+
+  9bedc53d7438a ("ksmbd: reject a short NTLMv2 key instead of truncating it")
+
+is missing a Signed-off-by from its committer
+
+--MT3eg5+isWyLlAe8
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQBK8ACgkQJNaLcl1U
+h9Cw8gf/aBeCyS+mgeOIPucI92de7+U9EYAB6g7ZWNulxGJeGflAMFS+qyRCkn7f
+ORWnJiT+t1Icx+hAcrkX+6zhVUtdAhG5q5nOWdpPsg87yCJLXrgMSs3wpSKORePU
+vedf24djKHL7yhXPHkMfKbgzN5ioswn8dUHlkrm6DR7C0pBIySOQzSo7FSjrLkhW
+QWVCnOduKtKzTxHnKpaJNN9y7G9o6iK7dhjd6nHupCNgfs5ppkz5CBPexnhxDb58
+2UptXrHH1Mc9BlnBDdEPkl9u88LitGoJsg+Yu6+lWsHfmz9PY1O9HgQrvnpvYKS4
+YtaY/Jox+bnwMBLoteaoyW0RsxUAAw==
+=Czty
+-----END PGP SIGNATURE-----
+
+--MT3eg5+isWyLlAe8--
