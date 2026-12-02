@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185934;
-	b=FfaliHHv4/K3gPbJIkNP979+UEooFS8fuNWELXZkrWerxPy4pHBemn3KlnmTj0axgVd/
-	 C+x3vSvRpIRs10kL5lOX5dyCCXNmLDP1h2yTkW8W4J+5aFMV6cSpq+aue4Nu/pqywUQ/h
-	 Y7VjTh5vKA5bQ3vPVVQPvxiJ/MnbjMcFigj7mFnzvjSu9Zqz86+KHC8eFXBFVFKO8LzMo
-	 jWIim6XjjXtmriQGpNHbrY8Mb+e1z1uolNvTIXbGTwQsUS2piDn3TkPjagu7edchKIKQU
-	 m+cdR8kEDB54QXV3uiI/3K4G8rgX5f23BTRPDStFg52+SBhsxMEfXhz6rqQNHaEQ+7w==
+	t=1796185941;
+	b=iE35+faqXNOVKdLV/7e/Bl3Snx9MiMfK2xqKx0Ob/FMDyDF3yLyUFBWfBUrp95TDP+F3
+	 8TNA2Gk2mB9LdW+gqgLLW2j8HmeYqqUNAeRJtJL6UcDtEA+HvJWa78OokRSHTfPR3mQoR
+	 ydW8Xp/SRj29C6rY1EUWtJLHdSY7jCPdUMwzA5hJiJnzOWWNVwF0+9JrFLWGkmIIbSEaP
+	 ldjI+6H1D5FA02FBS9wbWQQ3FedFrLP04c1gzhaWOG4NWubnNqI/owl3fKLhhWhcbu1rj
+	 71bufexUhUN0DekT+l3UvYFh7MbCRwO1XPH6jkraPbapABcRJEIUAJjGjzm4evZv5Lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185934;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185941;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=j5i/BMxhlecA1VCT0bRYYgaPKFMuQB5ZNQQlGxm9at4=;
-	b=Sl5ZdFxtLpHFixcxGUPP2/9n6IEAiHFeWTVvzn8DnARkjDe4EKTfNelGKq/LSfWSJ02U
-	 z6xDMT0sgZ7VFDjBuHqS4OT9Mm0WRm3WZ1indYv2FW9ByD+46bMx1GBvV/zjjHWLW8yCQ
-	 9Z8uxkuuR4NQymnWv9iJJM8crU8ERQ03xPDz+ZP3EEcOzgXvCpB0MgGxIyDR8bKcKXv6j
-	 oZF0bSSWLg9oRL1wGtNPcvYHFkDsWgrn/+ft2igKFjKog32u5gus7gOwZ0pD7sapKvu6y
-	 +WC9NnTcPB7VaCXgi2hfw33SW9FkZsuR95eZWchRDlTM9BIaWm1y7Zt9sq3K4o5dRXA==
+	bh=6U0TM4SNublGvdGFRTsgEdHGQj68n9FP0Hlxu35WdaQ=;
+	b=wiqJJZ5fbhpynkTGCwguG3FQMbtm1/R1MyREhmvVOMQvXVjmhpCwbVvLd7Z9Gx0tZZTe
+	 JgieUZgWxDz+PdxHcUsrYBhVDK7Su39h0DlIYDtPinqfRxHDNJCdQ/H25Pvn2zF+qBPVK
+	 aBdJqlSDYJqQngU2kaBaseJIf87vUZcT9McHJHlITXgy0d9xytkaXecnjTCox0MEGclNd
+	 dvUE21pJxLYygmsOG1Tbdb44J+VB5O0eJqmmjP/oRjHHs6elwvD9ZFk7VTphXR4hISkaB
+	 EdHQZjxUWMPOFn/I1mohIrd1cs5uBYPWSAPJsIe3my/OuQ4idJJJlptVDjlznMgUf1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=blockcast.net;
 	spf=pass smtp.mailfrom=blockcast.net;
-	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b="XvCw/WQX";
-	arc=none smtp.remote-ip=74.125.82.46
-Received: from mail-dl1-f46.google.com (mail-dl1-f46.google.com [74.125.82.46])
+	dkim=pass header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=SutZbaYN;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 950BC606A6A5
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:32:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 950BC606A6A5
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F380C606A6A8
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:32:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F380C606A6A8
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=blockcast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=XvCw/WQX
-Received: by mail-dl1-f46.google.com with SMTP id a92af1059eb24-1b546061d58so4633426c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:32:14 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=blockcast.net header.i=@blockcast.net header.a=rsa-sha256 header.s=google header.b=SutZbaYN
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-3282db206d3so389304eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:32:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=blockcast.net; s=google; t=1796185934; x=1796790734; darn=vger.kernel.org;
+        d=blockcast.net; s=google; t=1796185940; x=1796790740; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=j5i/BMxhlecA1VCT0bRYYgaPKFMuQB5ZNQQlGxm9at4=;
-        b=XvCw/WQXTTu/TFmMMyhyTgVkMgwp8EUtNY06n/peEmAreoP63vLGIXI4r6BENg/Ass
-         RieNQJoFUEAyE3dJaKwQVDKcYEUy5kwzOpoqMws1Bw6KoYufwDTpH79Z8gpL1OH4P4jE
-         xCtHiAL2ZLCvvzR6OZj2AOPfLmSzhYe8H1WBUOBnhOE18pTVrJLBmJftZBb40kLeqn+t
-         +9AjrxdAuGqPltNjc7PxK1Xb8ruyzskyEpkzQVZNeFAs6qz+eHbXWHRoWsPP1d/3RJ6W
-         fJf2RzjfW1BYtgc7KdCM6Ecny0JrGujW0eR7rYr7l9oWZXUeCzO1/XX3cuhd2UPb++LJ
-         cabQ==
+        bh=6U0TM4SNublGvdGFRTsgEdHGQj68n9FP0Hlxu35WdaQ=;
+        b=SutZbaYNuuEyEF3BCFy03q4DVOVXXF96356MfVdl1PSjX2Y0YaIqVl3wL2z/5pO4OU
+         LtK0r4nRLu6F7HMscAKpl9dfb/S/3zJAnae/VU0FXsS9SMYVpanjlpTsr+DUi45m7hGr
+         cqTZ+vIS3rAqoFay82QUtLPe5DS4oehvo1Gj5xJ7KlRSjYCukS01xVYUiN3nKOaMpiex
+         SFR7GjPHePuUnfz0LBlm3lo2Wt89E9+PrtxzXZSW0cgi36e5PKTeajhg7e/YYicu4CuZ
+         Jm1EbM8qhGRCHdBQXyI9tPydCZ8+qmr8GeMw9Gvp0PsjVw7R4psVK+XNQ1ma5lZS1afz
+         09mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796185934; x=1796790734;
+        d=1e100.net; s=20260707; t=1796185940; x=1796790740;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=j5i/BMxhlecA1VCT0bRYYgaPKFMuQB5ZNQQlGxm9at4=;
-        b=bAsvg7OJkgIBN3oWKmza/3JwvNahwK6jd40karQyGRQsUXDc8Un+0kvILoQlmlkgra
-         DclHawPWFJfAheBcbicJnwChkmUH9x+lExCeIANYpGQIvtK9rljwXg/DNtk0waiwTLlp
-         rgw62Tk7RFr6WSQEBBG36TJsGfq6jJsZltfiFAB9FAfF0bNWwe4wcCGPil/xMkHoN6Me
-         M6gnNh3zWlpj+sPljr0xq+dVgcGbThdpvLRbhISNWC17WeQjBKAg4Y8nlUXqCJlZtojN
-         zxc2PwOf/NeyTyXwcTazMXZqp32ISwWazGeGG2iWXY1DF1W+PQXnAyyA0ereJawzgV+M
-         sGrQ==
-X-Forwarded-Encrypted: i=1; AL+hErEOg6jC1QfxgNItulKJ6Benc+gH2DVUXbOG/vfTcoXsI0SFfDadXbmJOKo7wEMGg1jJDr34p+KO0vnaG5U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+uIk71ynJGNZxOEFu9KnaUvrVoVPi5KTsHFpT0il7vPSLUKqAW
-	PMy2cvsrQjWgMGXzVA8eD7bwrHgTeeFHZDRZH11UIB0Zpw/yp0nZYQa4Qq+FswsqVxw=
-X-Gm-Gg: AZFdTZdTgehiTCgXQyxjauWCnh7aWuB1CE3A3w99k7bclZ6NY5QW7viSIaziWDBSwP/
-	G7xoXoHl+oCUg0EGutU02TmjCnlR6yCtiE/Yhlqx1RBnIZLOThzmT1lgS6L3hhxG1zcoZMHfEOY
-	Gu90DgKIdA9g2/rPhBGIN7fhY8PgWl299bTd0kR766zBuxde1hjfxfSjSbIT2toP7qi2MbnABHy
-	5iowRIvTe2AEMADTi8VJ5HA2YTvh3/3RLAnskz6VP05pEx7I2+r0EBBvNT/8hTpJ4nr57bNpfGS
-	cgSSkS+bQTHf+k9Q4CAg+NOVi1vm0tD9jf+GTEDF8GRGN9Q0iuZetguHKnVmkcUfUNGt0TPoYaG
-	kE7MRgUyLNMmTLXrallfRKD4h0RB3FeE7STRDMWi6SbRIqz4PqzTxYmkNKmoY3RDw6ydh6saSRi
-	ySUpZZSMnuDUhWAuBWHoowlppCp6Gq2TANpUauGNTgAjInPsbIxwovOhBbwmM3pXkHk7B9GRxF0
-	RcBIf7fCRuhQtbIYOOi4kMZ8FYD0reqneOZZjDKMbNL1jZmx5NydWiL9Nz/QlnxMVdiLSvSUvYT
-	BTahYvoCOKoLhXJiFJDdQukoTzi5rO6bBv8FuHDF6YErGBXI8LPQ+yffUl9nbEKFGdsF+w8pliq
-	d6LS42OL3tDev85hTbncqbWNAxzo=
-X-Received: by 2002:a05:7300:5994:b0:386:a915:8b97 with SMTP id 5a478bee46e88-386a9158dcamr38121567eec.27.1796185933672;
-        Tue, 01 Dec 2026 20:32:13 -0800 (PST)
+        bh=6U0TM4SNublGvdGFRTsgEdHGQj68n9FP0Hlxu35WdaQ=;
+        b=irrhAz0TSIUnqHkxLdAjQ2ab9yVU3IF3LL1zcWDRQSYfZita3nf3yYR0vLI250FvaG
+         1+dFTTWUPpqdCQlAQU8OugNbnOPkaqRyY0Wb/t2h3AGDHGxcDYeeG/FKE21vQ3gJhCq3
+         QtGCUzcvXYQBgBhLYaKUKn4VoGButBs40WcL2teDH5xPSyd9DOh07pHLRgPXkE10Kx/l
+         gubVMFsCfQNDmLlrIgRk7RkfRbf5OI/LjQlFWuM6I/dNk8Rvw6fbRUo/XTtQVz9ehseY
+         W6LKZi4zSC+BQOS+OG136+AsG6nvONmqnWmYm/h//7sS/dxSidJY0yPDcVP7V3OcMXef
+         n1NQ==
+X-Forwarded-Encrypted: i=1; AL+hErHKxzJT5uk1Du0IN69yq+B+EsZmolgsuwsUSA16aR5LIifwUVjFzhKD04MF1ZEUt0QW7r4nTGTITkdgVpI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/BlZhrxN9HfBaSVytd5KCbPQ2qVSMNuvaIkexM8oFMhco94UIq
+	udb7n2Bjq+yQ4ytu3qebMK48bx9WNuwHyxpRphfTBHhfBQgE70zenKDXzI2O9+pjXoA=
+X-Gm-Gg: AZFdTZeu9VxpLAHyaIXV9e2fr3RSVJJ/B7MIbUknQ2imFNHO9xXClpXJ3mrAgZ8iV/l
+	6CaBJbFFsCq84BC8bpta8yCyOJpEo+m63fB/cgcsgqe2omQRrHvIrnMPfvZMLigTIjCrNNFntP4
+	spMj1X5kcksgFKymJXYBEo4HCRsT7O0sLD2MQtuVpBZKBkaEu8YuVO11vxLg01Ge6HtfnOVKRWo
+	3/lbwkw4o82KDi+GHeTPCi7LasXB8OrIATvkB+bwcJMZjorBItpf72e/sKmIlKVJYndxp6WZiWL
+	y4RxRitDUSFdcTmyNIbR8cUXjx813KEOwCXQFklAh3FuzgHTCAC7rL+ZfLTjehusPpCNIDh9wiU
+	oD2Zgn3O7nTvsTCzgdUsDBriXIcBuGUUMUkKzpDUjV5W3pu4jRyuK3l1G5V3Q8IvH81xqD9Bqd5
+	NUi7rLODRMkLc3llFd12NI3tVpmCYK4qywz8R68EpRGUu2rNOS1auUNN2wMUxsEbSgy9yJ03iYW
+	fWmU1rpYEwis6RRLkrrL/M/Z4ia8wtkuNZjJtZqc8vz+sh26wtJO0bqvg4TPqX51/J6ZGoIjVO4
+	HRWNbdQ/ZND/QbzTaDUv8dGrk1NAeCAdayNJGL+F3CeQETMvQSEN+XDGyT8Ne5kPueU2wk3YSy7
+	xnyPU52haxhlbf9EMm2hX2wTN36Y=
+X-Received: by 2002:a05:7300:d108:b0:386:c6dd:2616 with SMTP id 5a478bee46e88-386c6dd29ffmr24010425eec.41.1796185940165;
+        Tue, 01 Dec 2026 20:32:20 -0800 (PST)
 Received: from devbox.ts.blockcast.net ([2602:f74d:1::32])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm54632028eec.2.2026.12.01.20.32.12
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386d605c894sm54632028eec.2.2026.12.01.20.32.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 20:32:12 -0800 (PST)
+        Tue, 01 Dec 2026 20:32:19 -0800 (PST)
 From: Omar Ramadan <omar@blockcast.net>
 To: Taehee Yoo <ap420073@gmail.com>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
@@ -94,9 +94,9 @@ Cc: Simon Horman <horms@kernel.org>,
 	Willem de Bruijn <willemb@google.com>,
 	David Ahern <dsahern@kernel.org>,
 	Ido Schimmel <idosch@nvidia.com>
-Subject: [PATCH net-next v6 06/12] amt: size the encapsulation headroom by the outer IP version
-Date: Wed,  2 Dec 2026 04:31:54 +0000
-Message-ID: <20261202043200.286260-7-omar@blockcast.net>
+Subject: [PATCH net-next v6 10/12] MAINTAINERS: amt: cover the amt headers and selftests
+Date: Wed,  2 Dec 2026 04:31:58 +0000
+Message-ID: <20261202043200.286260-11-omar@blockcast.net>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261202043200.286260-1-omar@blockcast.net>
 References: <20261202043200.286260-1-omar@blockcast.net>
@@ -111,102 +111,28 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-AMT_RELAY_HLEN and AMT_GW_HLEN, which size the device's headroom and its
-MTU below the stream device's, assume a 20-byte IPv4 outer header, 20
-bytes short of an IPv6 one. A payload near the device MTU would then
-exceed the tunnel MTU that amt_send_multicast_data() computes from the
-route and be dropped there.
-
-Add AMT_RELAY_HLEN6 and AMT_GW_HLEN6, pick between them in amt_hlen(),
-and use amt_hlen() at newlink and on NETDEV_CHANGEMTU of the stream
-device, so that the stack refuses such a payload first.
-
-amt_v6() is still false for every device, so there is no functional
-change.
+The AMT entry lists only drivers/net/amt.c, so get_maintainer.pl finds
+no AMT maintainer for include/net/amt.h, include/uapi/linux/amt.h or
+tools/testing/selftests/net/amt.sh. Add the headers, and a glob for
+amt.sh and the new amt_*.sh scripts.
 
 Assisted-by: LLM
 Signed-off-by: Omar Ramadan <omar@blockcast.net>
 ---
- drivers/net/amt.c | 25 ++++++++++++++-----------
- include/net/amt.h |  6 ++++++
- 2 files changed, 20 insertions(+), 11 deletions(-)
+ MAINTAINERS | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/drivers/net/amt.c b/drivers/net/amt.c
-index 1780d3dca..79702b002 100644
---- a/drivers/net/amt.c
-+++ b/drivers/net/amt.c
-@@ -101,6 +101,13 @@ static unsigned int amt_ip_hlen(const struct amt_dev *amt)
- 	return amt_v6(amt) ? sizeof(struct ipv6hdr) : sizeof(struct iphdr);
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 05b2d9e36..067271943 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -1506,6 +1506,9 @@ S:	Maintained
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net.git
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git
+ F:	drivers/net/amt.c
++F:	include/net/amt.h
++F:	include/uapi/linux/amt.h
++F:	tools/testing/selftests/net/amt*.sh
  
-+static unsigned int amt_hlen(const struct amt_dev *amt)
-+{
-+	if (amt->mode == AMT_MODE_RELAY)
-+		return amt_v6(amt) ? AMT_RELAY_HLEN6 : AMT_RELAY_HLEN;
-+	return amt_v6(amt) ? AMT_GW_HLEN6 : AMT_GW_HLEN;
-+}
-+
- static void amt_outer_saddr(const struct amt_dev *amt,
- 			    const struct sk_buff *skb, union amt_addr *addr)
- {
-@@ -3904,10 +3911,10 @@ static int amt_newlink(struct net_device *dev,
- 		amt->qrv = READ_ONCE(amt->net->ipv4.sysctl_igmp_qrv);
- 		amt->qri = 10;
- 		dev->needed_headroom = amt->stream_dev->needed_headroom +
--				       AMT_RELAY_HLEN;
--		dev->mtu = amt->stream_dev->mtu - AMT_RELAY_HLEN;
-+				       amt_hlen(amt);
-+		dev->mtu = amt->stream_dev->mtu - amt_hlen(amt);
- 		dev->max_mtu = dev->mtu;
--		dev->min_mtu = ETH_MIN_MTU + AMT_RELAY_HLEN;
-+		dev->min_mtu = ETH_MIN_MTU + amt_hlen(amt);
- 	} else {
- 		if (!data[IFLA_AMT_DISCOVERY_IP]) {
- 			NL_SET_ERR_MSG_ATTR(extack, tb[IFLA_AMT_DISCOVERY_IP],
-@@ -3930,10 +3937,10 @@ static int amt_newlink(struct net_device *dev,
- 		}
- 
- 		dev->needed_headroom = amt->stream_dev->needed_headroom +
--				       AMT_GW_HLEN;
--		dev->mtu = amt->stream_dev->mtu - AMT_GW_HLEN;
-+				       amt_hlen(amt);
-+		dev->mtu = amt->stream_dev->mtu - amt_hlen(amt);
- 		dev->max_mtu = dev->mtu;
--		dev->min_mtu = ETH_MIN_MTU + AMT_GW_HLEN;
-+		dev->min_mtu = ETH_MIN_MTU + amt_hlen(amt);
- 	}
- 	amt->qi = AMT_INIT_QUERY_INTERVAL;
- 
-@@ -4054,11 +4061,7 @@ static int amt_device_event(struct notifier_block *unused,
- 			amt_dellink(amt->dev, &list);
- 			break;
- 		case NETDEV_CHANGEMTU:
--			if (amt->mode == AMT_MODE_RELAY)
--				new_mtu = dev->mtu - AMT_RELAY_HLEN;
--			else
--				new_mtu = dev->mtu - AMT_GW_HLEN;
--
-+			new_mtu = dev->mtu - amt_hlen(amt);
- 			dev_set_mtu(amt->dev, new_mtu);
- 			break;
- 		}
-diff --git a/include/net/amt.h b/include/net/amt.h
-index 82ab63876..726026259 100644
---- a/include/net/amt.h
-+++ b/include/net/amt.h
-@@ -429,9 +429,15 @@ struct amt_dev {
- #define AMT_GW_HLEN (sizeof(struct iphdr) + \
- 		     sizeof(struct udphdr) + \
- 		     sizeof(struct amt_gw_headers))
-+#define AMT_GW_HLEN6 (sizeof(struct ipv6hdr) + \
-+		      sizeof(struct udphdr) + \
-+		      sizeof(struct amt_gw_headers))
- #define AMT_RELAY_HLEN (sizeof(struct iphdr) + \
- 		     sizeof(struct udphdr) + \
- 		     sizeof(struct amt_relay_headers))
-+#define AMT_RELAY_HLEN6 (sizeof(struct ipv6hdr) + \
-+			 sizeof(struct udphdr) + \
-+			 sizeof(struct amt_relay_headers))
- 
- static inline bool netif_is_amt(const struct net_device *dev)
- {
+ ANALOG DEVICES INC AD3530R DRIVER
+ M:	Kim Seer Paller <kimseer.paller@analog.com>
