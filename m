@@ -1,76 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=78.47.171.185
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212939;
-	b=SOOP6bQgTGUhh2wK636cuExxrWaBjDeXKmmyfNt82wmNSNvLceNxaTAXEBJYwIbSuEw8
-	 lw4P7Cwex0IJ/vOswWYJJr97DX7IVGqlZKzErTKC9SILAIt6+0SPI1wkkXdnz0w4twusI
-	 SxSUqmvnuAg5R2piLRO9t6bdgkQSIQ9oKTUVlUq0WaQ0VcXk5GBjLvUlyw3cocJBveIi2
-	 GZk6PXMD46aIMfcy/6VPbb1+D8aWn4HFIF1m8vNuvtqkNKUB+Afr7e1wzibG2vDjuM+6c
-	 R4428L2ocVMRTRBMbdTspwE82TL5FZl5VfIL2WpY8n0TQVFsa7o3Gvq0GUKSLTDRIsA==
+	t=1796213027;
+	b=rdMQY2Ntw/E1dfFn3MNXmsDMK2SQAwemHI+5YbgWx2yMlUdF13acC+K5AkUCcANL+CfH
+	 ayHT8mzg0lXwUdJyJlwDPB2Lr3qScOGm44z/QZAjfrIBTcW5XSEqhgXacJUsJH3JpBccH
+	 PNbEQg2obP/CRg2jkYE3FbEahDzJDkx81QXhMuvczm1y4nQTX2xlc+0/GqQ8jtqPRxCRB
+	 EgOhxOgQra646U1gOgSH3emu5g6pqMRLkPKGKLmKG9WUCGu6tYETY0vzQZKaQNzbtLhC9
+	 9EZBp28SJiqZRdBcSAA/x2yw11zPA0mGV+E+KLbEBWGMZuRsYz5gwaqYqXppOYCcPeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212939;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
-	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
-	bh=pk9AOllbShKb11u5q6IZMYeBOuHUm1ZHlkEj5zW8fkc=;
-	b=0/8QAViE8hnC4WF5ImH171v/egnWEhCzDfuCo1FaT4b7SiK9M+2k15LWSwOGBHVTUaKV
-	 hpuIpvIxFF7A3R5I7CiDYb2EXF7kvh0JwFVALnbhlQDA+2T5JoxQf8yzW1rrC6d1n2VeR
-	 pDqIlDUhlySK7UKoZPVXBUA5+ZpIOOt+qXnbKcnNERjBzzsvjA3MTBUXgQMXmm0HW+7w7
-	 ovXqlDw4Kh8eEqmG3cK0/kMCdI854rKsUcxsl6c4AQ2stny9xa9f8dPUVynliRvfbJcSW
-	 4dIZwApSE+//ks4gtE94VqxLg8gfuUiJZ3FjpwPAptjcyoNQREvkdV0MvWw+2U4sDFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213027;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3NaTcyVtuuekbZ+0fMNoIU7R/BQMUG2PYNyH9n1tSR4=;
+	b=4FjrAC4MgLQht82kE5UICHYe/xzI51azzeHaA+0d5WXBdQiqN6P3hrHLPaImvGvaqbo8
+	 x4Vpedjh6iA+ZEPTc35MfdEZd6nRwoblxGFDggp1rW9MMcjpzFHByeIRnEPlurHWfNgak
+	 TdQBGSkH86b2hQrFy4wPkKzNroW8bl6dkLsJ5o1UVzjVPf7AZ5SRV6rzVgNbbU33YOFOn
+	 +Kq68d0h0akXn72aBkP4eZV6OSbnDkq6dJtacU+GF2wrlHRP3dJywivrg7HuoFB+7fECL
+	 sO03S2NwlIh/0ZemsGuH8CKV6E0OVyUopZC/7QhSJAIZ86f+7OP2M7WFvZSSEMUvm5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYe+zUUv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=datenfreihafen.org;
+	spf=pass smtp.mailfrom=datenfreihafen.org;
+	arc=none smtp.remote-ip=78.47.171.185
+Received: from proxima.lasnet.de (proxima.lasnet.de [78.47.171.185])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE1D606A680
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:02:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYe+zUUv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 074141F000C1;
-	Wed,  2 Dec 2026 12:02:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796212939;
-	bh=pk9AOllbShKb11u5q6IZMYeBOuHUm1ZHlkEj5zW8fkc=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=oYe+zUUvSMFtHpPd4suT+iBFqRkfwf12Hwwa3QKN9zNAlm7KN00uAVNs20+VFwrb6
-	 ees+BZuErDZquknHGv9uxWXUX5F+eg3Tf/rM3LddlIzxGGrbT6ZQirusOGGVtF6Pvi
-	 QorlTm+JdSlHIlN7H3zPiwfYseF/fouXbJFV6EsT7VhlDuXsJynb8ihyhnjxPyxJNE
-	 kvwz0vkg8P9hoAnws40dkHDnz2JkS5yENK3EShug9cFSXSvzlNqdPOaEQA/Pny+9Ug
-	 jk8knvo+jJrLnLAYsgIEAcP/mxRRrm09yNlymEW/LpUPIKqS5m5MD98HP9KUoXfU6I
-	 SGhNnTXfMIj3A==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xYj2O-000000065p1-3HzN;
-	Wed, 02 Dec 2026 12:02:16 +0000
-Date: Wed, 02 Dec 2026 12:02:16 +0000
-Message-ID: <86ecbzyjp3.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Jie Feng <hjf3108@gmail.com>,	Florian Fainelli
- <florian.fainelli@broadcom.com>,	Ray Jui <rjui@broadcom.com>,	Scott Branden
- <sbranden@broadcom.com>,	Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,	Russell King
- <linux@armlinux.org.uk>,	William Zhang <william.zhang@broadcom.com>,	Anand
- Gore <anand.gore@broadcom.com>,	Kursad Oney <kursad.oney@broadcom.com>,
-	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
-	linux-arm-kernel@lists.infradead.org,	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] ARM: bcm: support more than two CPUs on BCMBCA
-In-Reply-To: <CAD++jL=Rf2jg85g75fbW-RC_=6JhPB3KaqWij436VwvkaWSX7Q@mail.gmail.com>
-References: <20261123142203.3860616-1-hjf3108@gmail.com>
-	<20261123142203.3860616-3-hjf3108@gmail.com>
-	<CAD++jLmHRkL7Zmw7VrV-UFo14nwgMTLB3UVA15vn9JWsvrXQfw@mail.gmail.com>
-	<CABOQOSWT8pFPEECEfH6oR9yQT1_-_QU-okJGOGgdm_k9G=Ft6g@mail.gmail.com>
-	<CAD++jLnfgAk3=G1vwZfGshs=89akrwrMEPAqy=PJOOG8gH168w@mail.gmail.com>
-	<CABOQOSVMBQHnZRzr38pe8we9QReYgPvx5v3=JgxGwy4LyeJAGA@mail.gmail.com>
-	<CAD++jL=Rf2jg85g75fbW-RC_=6JhPB3KaqWij436VwvkaWSX7Q@mail.gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C00C3606A31A;
+	Wed,  2 Dec 2026 12:03:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C00C3606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=datenfreihafen.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=datenfreihafen.org
+Received: from work.datenfreihafen.local (unknown [46.253.254.165])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: stefan@sostec.de)
+	by proxima.lasnet.de (Postfix) with ESMTPSA id 065D9C07E6;
+	Wed,  2 Dec 2026 13:03:43 +0100 (CET)
+From: Stefan Schmidt <stefan@datenfreihafen.org>
+To: Harry Morris <h.morris@cascoda.com>,
+	Alexander Aring <alex.aring@gmail.com>,
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Hui Peng <benquike@gmail.com>
+Cc: Stefan Schmidt <stefan@datenfreihafen.org>,
+	David Laight <david.laight.linux@gmail.com>,
+	linux-wpan@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v3 1/3] ieee802154: ca8210: prevent stack buffer overflow in ca8210_rx_done()
+Date: Wed,  2 Dec 2026 13:03:38 +0100
+Message-ID: <179621295441.3997721.5428937010575651760.b4-ty@datenfreihafen.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20260930071914.421586-2-benquike@gmail.com>
+References: <20260930071914.421586-1-benquike@gmail.com> <20260930071914.421586-2-benquike@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,67 +62,31 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: linusw@kernel.org, hjf3108@gmail.com, florian.fainelli@broadcom.com, rjui@broadcom.com, sbranden@broadcom.com, bcm-kernel-feedback-list@broadcom.com, linux@armlinux.org.uk, william.zhang@broadcom.com, anand.gore@broadcom.com, kursad.oney@broadcom.com, rafal@milecki.pl, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Tue, 01 Dec 2026 15:26:06 +0000,
-Linus Walleij <linusw@kernel.org> wrote:
->=20
-> On Tue, Dec 1, 2026 at 3:49=E2=80=AFPM Jie Feng <hjf3108@gmail.com> wrote:
->=20
-> > > Yes? And it wakes up the secondary core targeted by that IPI,
-> > > right?
->=20
-> > And all the other secondary cores too. arch_send_wakeup_ipi_mask(CPU1)
-> > wakes up CPU2 and CPU3.
->=20
-> Aha OK that's unfortunate :(
->=20
-> > I tested what you had suggested, write
-> > secondary_startup_arm into the mailbox before the IPI and the router
-> > crashed on boot up.
-> > The reason is because irq-gic's gic_cpu_map is 0xff, so IPIs get sent
-> > to all CPUs. I am not sure how to solve this without a holding pen, or
-> > bypassing irq-gic directly writing to the GIC registers.
->=20
-> Actually I think it is 0xfe when we get here.
-> irq-gic.c initializes each gic_cpu_map[] entry to 0xff, but CPU0 then
-> discovers its own interface bit from the banked GICD_ITARGETSR0=E2=80=937
-> registers and clears it from every other entry.
->=20
-> But yes it has the same effect that IPIs from CPU0 will get broadcast
-> to CPU1, 2, 3. The idea is for CPU1 to mask itself from the mask
-> once it starts, and if the IPI has the effect of sending a broadcast
-> to all three secondary CPUs this causes problems of course :/
->=20
-> We ask Marc Zyngier what is going on here and how
-> to fix it.
->=20
-> Marc is there a good way to direct IPIs to a specific CPU for
-> secondary CPU startup in the arm,cortex-a7-gic? Or do we need
-> to use the "pen" method of putting the three CPUs to a spin wait?
+Hello Hui Peng.
 
-The main issue here is that this is using the GIC driver to talk to
-CPUs that the GIC driver doesn't know about yet, and this results in
-the wrong behaviour. Not exactly surprising.
+On Wed, 30 Sep 2026 07:19:12 +0000, Hui Peng wrote:
+> In ca8210_spi_transfer(), each SPI transfer reads
+> sizeof(struct mac_message) bytes into cas_ctl->tx_in_buf:
+> 
+>   cas_ctl->transfer.len = sizeof(struct mac_message);
+> 
+> However, ca8210_rx_done() only checks the received packet length
+> len = buf[1] + 2 against CA8210_SPI_BUF_SIZE (256). When buf[0] & SPI_SYN
+> is set and priv->sync_command_response is non-NULL, memcpy() copies up to
+> 256 bytes into priv->sync_command_response, which points to a
+> struct mac_message object on the synchronous caller's stack, overflowing
+> the stack buffer:
+> 
+> [...]
 
-We avoided this particular pitfall on arm64 by not using interrupts at
-all for our "spin-table" method, and instead relying on data being
-written at specific addresses with a WFE/SEV pairing.
+Applied to wpan/wpan.git, thanks!
 
-I think your best bet is to generate the SGI as a raw access to the
-GIC, without involving the driver. This also means that this code must
-know about the matching of the GIC view of a CPU and the CPU you
-actually want to boot (the equivalent of gic_cpu_map[]).
+[1/3] ieee802154: ca8210: prevent stack buffer overflow in ca8210_rx_done()
+      https://git.kernel.org/wpan/wpan/c/9ab687710922
 
-Thanks,
-
-	M.
-
---=20
-Without deviation from the norm, progress is not possible.
+regards,
+Stefan Schmidt
