@@ -1,98 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195753;
-	b=rFdb052olba/AH7u4jj18qABs4JrE5mfKEOohhgUPOUkKHjbCynJjvca9uXomoGWElG3
-	 LRqai42GN6MfyogCarfseAs6woiPY9RUUHNWfiT3O3y1cxk8U5FBJkFGo3EswnP/ILbSq
-	 +sVhAX7SCS+yGh8mZa4TO6lK8KvklyaYsvwOLTNtPgDR5qaEdb6oPnPuMim4AveZfCQCn
-	 Z33TtrpyJz6KRCRsoG+KMCbGBQRnJSv3Oe3IaEHOvYu9VIS2+LrTPR93gXT5kYGATKB+e
-	 uBK3I2Pwb0BjkZhmP5ihlULWNhqnyqlJUBRtY6MrdVxkBrc4895I969LXYqY9zhDx6A==
+	t=1796195771;
+	b=C8iWSfnyjGdPZxOS68iqH4wE8CqiNXOZLsuqxBzqiTsCcDqvpUEmdnpud9piungjXMm9
+	 Z6sIvpmpY/R6LNb67YjaYqRIPkpwsEc4oPGdrCggQlgNYeHKple8XqpedNZMlQla4jGKi
+	 SHAz0UOmcHljAwQJJOuJY3QPbPd70dRs5A3LCeJj6UjD+AlkDmVQ8qFNPfVWtFIcnF+Na
+	 +npmuL31x3S6NkrNJPNRI3nBhOQWRWARso3ex63z7G86zQnp0yGCKybdTAhJYHMCX2g7z
+	 ud7SCURAgelvOh1yK7Z7C1MlL5xDWNxzGbx4ksJ6WH2JHHJdDyqIFUmianuKfzwHuPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195753;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=l2gR8ZQu55giXFamKToHvtkk2nuPVOYIp/hW+uxhKJQ=;
-	b=IbIG/x0cmExiz4mQYDnczb1M+yOmIpX7BlJPgmiO09Vm9gZM7NmyR+a5CvmO1BvUPXIa
-	 B6oylGofY4Yhe6VDXyugggHco4tzxKguQC50ATASs9MTrm5VzXe1gQNGkn6LBrpxMAtP/
-	 AyIt/5QtAyqkiUuRqszBbYrPe65tg/vCJ3mo6HJquQpCvoQZuLehExSEA80zCNWH+s6qh
-	 NBbfsu3iUeWkaNEp9fkvHum4lhqTr7aD3bsbCSSb5/k7Po3wm4t4GcCTohS1HnOC7i0hV
-	 4r2aZA0OZDFzF3Zse/6gZlGGZniXtPu+U6SyaBuIu2lpkNX5FdchPgY3i9hgvMG9sqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195771;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer;
+	bh=fSA4kTijJr96x7a82b2yETsirfrHcsd/5W4UemGbdwk=;
+	b=AuB8+n0cYicZJ6XD/nnKUSI7kKLxXzebwiAhhtGA0w4MkQMcIAF7sfTy7QpZvPIwFpUC
+	 3t9sF0ypyqxli/5WxAvEwYeAZUOi4HIbMEca49uxJ2WJUAg6/587ZanlbZHVj2Iy36GDY
+	 XW5s/kUqecW7+nIFeMSAY4oyrXV/eim29hduG+CCm18RxVOle/0XFwH2Guw5n0jCSzijA
+	 FPkRBn5K0+K+Lh3P6FeyE75cnTJJbQM775Jh1616lj3ql1nubH1N2LXbnk3irALAJhJr0
+	 fRwm7yJMmXbg0I3C1QE/XW/+XPSXZSHqTRX/Pv0+fcURxQTCGx2KWmN6DHUlWW33fwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="B6L/4fh+";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=VLdoncoH;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BEBAD606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:15:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BEBAD606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3412B606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:16:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3412B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=B6L/4fh+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796195752;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=l2gR8ZQu55giXFamKToHvtkk2nuPVOYIp/hW+uxhKJQ=;
-	b=B6L/4fh+lKRvNAhbiZepy3BDx+h4LGQ6CFg73YKCnr5eZb0NbaBwc7C56qyHXnfvcebxSm
-	i175i3XihD4LXxyL/8Q3l90Rtbc8L+ldUdhp8DxmUmgbUhOX22WHqcd4W8yLEd2ENs/C3D
-	mmiB+ENB+LMOEgzHYD1cwVsoXz9Sjnc=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-622-MxfqR2V6N6uAej8ExkgnIQ-1; Wed,
- 2 Dec 2026 07:15:47 +0000
-X-MC-Unique: MxfqR2V6N6uAej8ExkgnIQ-1
-X-Mimecast-MFC-AGG-ID: MxfqR2V6N6uAej8ExkgnIQ_1796195742
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2FD30191AABD;
-	Wed,  2 Dec 2026 07:15:30 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.tpbc.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 599627DA;
-	Wed,  2 Dec 2026 07:15:23 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Grzegorz Nitka <grzegorz.nitka@intel.com>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Wojciech Drewek <wojciech.drewek@intel.com>,
-	Marcin Szycik <marcin.szycik@linux.intel.com>,
-	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
-	Ivan Vecera <ivecera@redhat.com>,
-	Alice Michael <alice.michael@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jesse Brandeburg <jbrandeb@kernel.org>,
-	Patryk Holda <patryk.holda@intel.com>,
-	Rinitha S <sx.rinitha@intel.com>,
-	Aaron Ma <aaron.ma@canonical.com>,
-	netdev@vger.kernel.org,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net v6 3/4] ice: resync uplink filters after a switchdev session
-Date: Wed,  2 Dec 2026 08:15:09 +0100
-Message-ID: <20261202071511.2527220-2-poros@redhat.com>
-In-Reply-To: <179613138433.3146.6653712043000778587@kernel.org>
-References: <20261130132107.1177185-4-poros@redhat.com> <179613138433.3146.6653712043000778587@kernel.org>
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=VLdoncoH
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796195771; x=1827731771;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=eATe6cOhNwTgGmulZ+y5iqTN00hsfVDZEiVCeFerb1o=;
+  b=VLdoncoHhDcM0bly/0DJ2iLxBwP7T4I9u3cGYYGL9PlqNVuCLmxubYV2
+   OVpd7Cmj7mBa8EAQQoHELo4DnX57UW7oDkwiOw1E9aqswr/LZ4OsOJTcr
+   VuqNAPYiNhG/VO1ueRhtIgeXbGL/tMVCAkc/S6NaajKl6DVSdRax2qdMj
+   w/Wce8ply66+jGc5XWB+qMMbynHJucPZqXUhFm+FjltfSgn9zn5P1SNpZ
+   o4DT8Qgn+LJgY0m4D4wJ0EHCD0IQlCiBi0/TKym2U1OoZdkJSH+4L7M5m
+   zn4doQ2Fb2mD5Av+IvZPo00jj2Kq+p0Z9lAspweDg3Txx5CWoTStjgb3V
+   g==;
+X-CSE-ConnectionGUID: ia7qnKL5Q9a1B4uBNS+/kA==
+X-CSE-MsgGUID: si1wEWUpS7+esI68aL6Azw==
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="67550926"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa2.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 00:16:10 -0700
+Received: from chn-vm-ex01.mchp-main.com (10.10.85.143) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.58; Wed, 2 Dec 2026 00:16:09 -0700
+Received: from [127.0.0.1] (10.10.85.11) by chn-vm-ex01.mchp-main.com
+ (10.10.85.143) with Microsoft SMTP Server id 15.1.2507.58 via Frontend
+ Transport; Wed, 2 Dec 2026 00:16:08 -0700
+From: Balakrishnan Sambath <balakrishnan.s@microchip.com>
+Subject: [PATCH 00/15] media: microchip-isc: fix SAMA7G5 image pipeline and
+ AWB
+Date: Wed, 2 Dec 2026 12:46:06 +0530
+Message-ID: <20261202-isc-series-v1-v1-0-4e2f17c0271c@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,24 +76,59 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIALbFD2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDIKGbWZysC9GjW2aoa5hiZGScaJycYmlprgTUU1CUmpZZATYvOra2FgD
+ I8JJoXwAAAA==
+X-Change-ID: 20261202-isc-series-v1-1d223a3cd997
+To: <ehristev@kernel.org>
+CC: <linux-kernel@vger.kernel.org>, Balakrishnan Sambath
+	<balakrishnan.s@microchip.com>, Balamanikandan Gunasundar
+	<balamanikandan.gunasundar@microchip.com>
+X-Mailer: b4 0.14.3
 
-On Tue, 01 Dec 2026 13:23:04 +0000, netdev-bot+sashiko@kernel.org wrote:
+This series fixes the SAMA7G5 ISC pipeline: DPC black level scale,
+black level correction, Bayer bypass, gamma curves, CBHS hue and
+saturation, and the AWB histogram bin index, outlier trim, near-empty
+channel skip, 64-bit gain product and EMA smoothing. It adds the SAM9X7
+compatible and its maximum resolution, and changes the SAMA5D2 and
+SAMA7G5 contrast range to unsigned 0..4095.
 
-> - [Medium] The patch adds two new open-coded locks that poll a bit flag:
->   `while (test_and_set_bit(ICE_CFG_BUSY, uplink_vsi->state))…
+Depends on: https://lore.kernel.org/all/20261202-isc-gamma-fix-v1-v1-1-3862e1f60842@microchip.com/ ("media: microchip-isc: fix default gamma row for SAMA7G5")
 
-Right, the bit is what ice_vsi_sync_fltr() and the VLAN ndos already use
-to exclude each other, a mutex for all of its users is a cleanup for
-net-next. v7 makes the release symmetric, ice_vsi_sync_fltr() uses
-clear_bit_unlock() now, like the new sections, so the stores it makes in
-its section are ordered before the next one takes the bit. The
-current_netdev_flags write that the review quotes is gone in patch 4, as
-the review itself notes.
+---
+Balakrishnan Sambath (15):
+      dt-bindings: media: microchip,xisc: add SAM9X7 compatible
+      media: microchip-isc: set SAM9X7 maximum resolution per SoC
+      media: microchip-isc: fix DPC black level scale
+      media: microchip-isc: enable black level correction on SAMA7G5
+      media: microchip-isc: bypass SAMA7G5 pipeline for Bayer output
+      media: microchip-isc: add gamma 1.8 and 2.4 curves for SAMA7G5
+      media: microchip-isc: fix CBHS register names
+      media: microchip-isc: add SAMA7G5 hue and saturation controls
+      media: microchip-isc: fix histogram bin index for AWB
+      media: microchip-isc: trim outliers in the AWB average
+      media: microchip-isc: skip AWB on near-empty channels
+      media: microchip-isc: do the AWB gain product in 64 bits
+      media: microchip-isc: smooth AWB gains with an EMA filter
+      media: microchip-isc: use an unsigned contrast range
+      media: microchip-isc: add driver documentation
 
-> - [Low] The patch adds a lockless store-buffering protocol on
->   pf->eswitch.is_running.
+ .../devicetree/bindings/media/microchip,xisc.yaml  |   6 +-
+ .../userspace-api/media/drivers/index.rst          |   1 +
+ .../userspace-api/media/drivers/microchip-isc.rst  |  70 +++++++
+ MAINTAINERS                                        |   1 +
+ .../media/platform/microchip/microchip-isc-base.c  | 206 ++++++++++++++++-----
+ .../media/platform/microchip/microchip-isc-regs.h  |  19 +-
+ drivers/media/platform/microchip/microchip-isc.h   |  18 +-
+ .../platform/microchip/microchip-sama5d2-isc.c     |   4 +-
+ .../platform/microchip/microchip-sama7g5-isc.c     |  97 ++++++++--
+ 9 files changed, 356 insertions(+), 66 deletions(-)
+---
+base-commit: 8751dcd0a5fbf885079325db7cfe277915125b5c
+change-id: 20261202-isc-series-v1-1d223a3cd997
 
-Right, v7 uses READ_ONCE() and WRITE_ONCE() for the is_running accesses.
+Best regards,
+-- 
+Balakrishnan Sambath <balakrishnan.s@microchip.com>
 
