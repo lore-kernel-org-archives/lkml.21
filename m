@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185958;
-	b=CRUPBw+3XaDpfhlTCMqO5bKo73bPuf48Tx9yWr5VxpbB9dkTtbUfmNs9E1chQO0HNlXR
-	 /eAfS10g1sYld7M+ZGLxzF0Tx3XCwo1DBXs3yG3xHEeVCwAg8vEDNPqTDHHgYkedkBfJq
-	 mF0ooOrlS730ClBA+TfidPtMgITx1dqvdDxK9P1K4euW0Bt2sB5/9pCmQbESxsURfKop2
-	 TFpxIHgVQ5YziiNahotSDhmPjbUudG2vAQZiPgwXYw/QMzIzoZzjmOCVCMjybOXRz9TFK
-	 hqx4GXX8gfZO8qIkWweKgPZfzuMkzAOrAntP7d8TjTBGOWdRUK05T6D8ANn819hmNKA==
+	t=1796186017;
+	b=kW9+JGgfZcJInx2bt4YJCUCCRbRreyprnRhpjOl5u4xdnlhbG86tdaoHGNeGn7Uq1EyP
+	 7m0BdqjvcSfL5nx1fw5KhGRhyHlBhw9Ut23/5U6Epq93yeI6EDrzj1A93cRNpe9ANVrXJ
+	 K6d9Sngi0P4bPPM3cXSIS/SR/M8rJHxQ7l1VY2JnFk22ZNUA2UgoBFSwrjdRAN9v/t6TS
+	 zOPX6VdF5uKB0gnPB0FXeIoeMtF/xj8r1AU/w/bXP1xS40kMRQYNCwGkn73rojPFCu44n
+	 08rhH1hMhjjZD38DYGEqf/qa79IRYr6V6l/2jCDuzh1Jki9yHllnHVFWAZJbrXWrWvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186017;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=QiO3Ktgm+8qWGGtQ7AxW5H9ehR2V6uBs8mEdo7pw7KU=;
-	b=Pe7r+M+wwIdAXrMfqphNOgjmss8anQRXYvu/ytXajPLmi6VZvdIoDwbOgYipAHXlukF3
-	 u3cAYIG7Ojhj9aTW6If7/1V823WgwrBBT+x1TGS9ISqezkxIvhVAngOL9TFNzrSjrsfGN
-	 L2Kb8GSk/Rc7ZLbzKOxGeU7oyk6eLAcC874pDFoTq8bIYm0ll6VHeYe3NsL0VHJnG8f1k
-	 yB+tAO1IQNJkXNd9tRvvaBCJzSPf4XPyi+kCC1wmeNRU6z8Jh6tKNDRe97qOZSvbfcpK4
-	 6HugiDjjKbNfUFyMJScOQ/3vkP4wiu28ubNKfU+0gIEmfuBBRJ3r9JokFwGHS8ebdFA==
+	bh=YKPAe4F/n4a5XVBXJpQ91zErj++i5FG8vWZcsA9Pq5Y=;
+	b=2LZf3q/zaY9aLQyJqMjE41TL2oqKGndJhxFouvqw90U0VcQvMoOSbdzV1L9b7YpTlt4p
+	 Qxbc6wN8TwVKR5feusu68F420lLkgS4qeQCMGSRmkozlIMV7r46cqDtXNoI9qrSOeJnRk
+	 hE8BglSV3UdG3GN6uxwzu2Gn1Famrd/ePzxIjYOSPxwXudnZAjIhXRyYteftU9TLdWpcw
+	 zMTcw+5H+ypjWeaXM4V7WD84PQBINk1xLP1nQjwiMizFSO5QX1NyBB3pfatf1XT3nqRWj
+	 BJeSU3DcmujNpWUfw9rE5ahOGxD7HCAvQUCB/nIMYc/dZXwyEyMO/msWkk2Lhu6eb/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iR+MdXxd;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvVor3AU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46474606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:32:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63419606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:33:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iR+MdXxd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C43C71F008A0
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:32:37 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PvVor3AU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12C8B1F008A0
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:33:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796185957;
-	bh=QiO3Ktgm+8qWGGtQ7AxW5H9ehR2V6uBs8mEdo7pw7KU=;
+	s=k20260515; t=1796186017;
+	bh=YKPAe4F/n4a5XVBXJpQ91zErj++i5FG8vWZcsA9Pq5Y=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=iR+MdXxdiLwjC1eMQ2pokPb9yjvqgpb4QRePBJ/8bIVp9EwghG7Js3wF53lqWePWN
-	 QHG+pk/ialSAQmLLdXUoeHdApNCLaNmAx8M5BaMBG1hH4mPEd2t0ZUHHKntnu3Dc0C
-	 NHunCTCfAa5wPUXPREyUbPR/ME3NHzSbYU6+Lu3GeyEsDW+npz4w2M4T2AnrJd6o2t
-	 rFse/msQIsAf/cwGHa7ZkvC65nmMGBxS0reLvXMl6JPVAQYf4ue+mYvHW8fOdjnG+M
-	 UfA50MmUxjb9P4r/a0LJgqYJcz78mrYdHFTP6Sff2laTtjXVWHuf5SCk91DlfkL7Js
-	 /iCJhy+94nqcw==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2112377366b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:32:37 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGwyVk8XgL0/YadXD3QV+MgCIsY2ezQPAkOUKftU54+pit5Bg1JOQXQDRoOk4tnEdqL75h2oLRtGJbvgX8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9wmhkQTVlgrlzRL4o0GAVmYg43LbVbEATpyq5FtWksHw4I2KVs
-	0pX3ZwsO6CU0oSoJTCS/HELS9+ptsJc2ug8EHKWhmiNwwAhvbUMbcliPC7VaQ0FtIBpgx+9wnGj
-	hqs2qfYw01IPLpkMLPR2j9DHHdbbS9No=
-X-Received: by 2002:a17:907:a890:b0:c41:266:68a7 with SMTP id
- a640c23a62f3a-c513aacd82cmr3220932566b.10.1796185956766; Tue, 01 Dec 2026
- 20:32:36 -0800 (PST)
+	b=PvVor3AURsNOW7AMtOYBBwOyuFYADPWDj1bw2v/j1CNz2pAt9gbyBqWhaosrrhhbg
+	 GAbrvejRfvZG1RO4S8wsqIg+KNK/qZdXFnOUYcEASllz8HIjD43hrXqKpteoXO5duZ
+	 OB1y+GDpSTFBKUqS2ibf490NmhxdU3XNVw1y9JsN6M/RhHjfw3pjfzf0rb0t/yVD6q
+	 eG6xss0V67WCUyUYGUih6usgtEeeEewcnY8/6VOmt/VWRfjDV57c/AvAnKJWet1b5g
+	 1YFuUqXyU4ZD1r72ZIX6+skrJQnjouE053WIHZIjrKuMAzEKiM/znhg9bFVUff5m6T
+	 ZckJMnHoc44SA==
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c505b2e1cb9so2213950466b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:33:37 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG9TQY7DDSsvvU+1F/v02ROsnKrse0mjqHx7PgGcNNwqMHBi0Xba2UBWGNVvpjuTMYMZ2hTlX9Sjv0raGk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+xfQkajb77eODF7LaBD3c9KkJsN+o23YF1MUUcZ2ZURpDZQBNo
+	j5dNgyqUsq8hcYzs7S/yfRDHedXbLsWHa5UUwXxpec3rhnR6p6/OLS2L3mYmFwKEjcZ1LIKk5VD
+	EsIm3jWJv5F9cd5PSG47JqcSpw7oYmfs=
+X-Received: by 2002:a17:907:9408:b0:c49:8f1e:af0a with SMTP id
+ a640c23a62f3a-c513a52bef3mr3244240766b.7.1796186015979; Tue, 01 Dec 2026
+ 20:33:35 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,83 +59,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
-In-Reply-To: <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CAKEwX=PmXNgxfaKSGD8NvpMx68pyvH5HU6cTKRKFXZh8nK6Yuw@mail.gmail.com>
+In-Reply-To: <CAKEwX=PmXNgxfaKSGD8NvpMx68pyvH5HU6cTKRKFXZh8nK6Yuw@mail.gmail.com>
 From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 20:32:25 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
-X-Gm-Features: Aa3M54p9lhcWU2KajfZSFlXQkf6czaus5KCLK0dURPBFyNv05-9uj2TRzER1zlE
-Message-ID: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
-	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 1 Dec 2026 20:33:24 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zPqGhpkwXaWj4Odxf0Pd4aLpMEyctnGqYLerVbyjHU6LQ@mail.gmail.com>
+X-Gm-Features: Aa3M54pzn58Zb_JdSynvvFdK9K5Al88WLETYH2vsjSXj8k1CKM3xxnpltGM6tkA
+Message-ID: <CAO9r8zPqGhpkwXaWj4Odxf0Pd4aLpMEyctnGqYLerVbyjHU6LQ@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 1, 2026 at 7:39=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
-om> wrote:
+On Tue, Dec 1, 2026 at 7:33=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrote:
 >
+> On Tue, Dec 1, 2026 at 11:17=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wr=
+ote:
+> >
+> > On Tue, Dec 1, 2026 at 9:57=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> =
+wrote:
+> > >
+> > > When an anonymous folio is reclaimed, workingset_eviction() stores a
+> > > "shadow" (the eviction cookie) in the swap slot so that a later swap-=
+in
+> > > can be recognised as a refault and, if the refault distance is short
+> > > enough, the page can be re-activated. This is how anon workingset/ref=
+ault
+> > > detection has worked since commit aae466b0052e ("mm/swap: implement
+> > > workingset detection for anonymous LRU").
+> > >
+> > > zswap writeback breaks this in two independent ways:
+> > >
+> > >   - Over-count at writeback: the shrinker allocates a buffer folio in=
+ the
+> > >     swap cache, and the allocation path counts that folio as a refaul=
+t.
+> > >
+> > >   - Lost eviction cookie at reclaim: adding the buffer to the swap ca=
+che
+> > >     overwrites the slot's shadow, so the original cookie is lost; whe=
+n the
+> > >     buffer folio is finally reclaimed a fresh, inaccurate cookie is m=
+inted
+> > >     in its place.
+> > >
+> > > This series preserves the shadow within zswap itself, without any new
+> > > swap-table or swap-slot state. At writeback, instead of erasing the f=
+reed
+> > > zswap entry, the captured shadow is parked in the zswap tree in its p=
+lace,
+> > > so it outlives the writeback buffer folio.
+> > >
+> > > Finally, the refault evaluation is moved out of the swap-cache alloca=
+tor
+> > > into the swap-in callers, so allocating the writeback buffer is no lo=
+nger
+> > > miscounted as a refault.
+> >
+> > I admittedly did not look at the individual patches yet, but this
+> > seems to be too invasive. I also wonder how this would interact with
+> > incoming vswap and swap tiering work. Seems like it would become a
+> > generic problem whenever we need to move a page between swap tiers, we
+> > have to allocate a folio in the swap cache, but we want to keep the
+> > shadow intact and avoid reactivation.
 >
-> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
-> > On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@goo=
-gle.com> wrote:
-> >>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
-> >>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may s=
-et
-> >>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
-> >>>> through __intel_pmu_enable_all()).
-> >>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, n=
-o?
-> >> If I am reading the code correctly, perf_event_nmi_handler() ->
-> >> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
-> >> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
-> >> called in the done label even if status is clear), but I might be
-> >> mistaken.
-> > That feels like a perf bug?  I would expect perf_load_guest_context() t=
-o prevent
-> > trying to enable perf events.
-
-IIUC, perf not clearing PERF_GLOBAL_CTRL after
-perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
-here to begin with:
-https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
-
-> perf_load_guest_context() schedule out all host events, and
-> perf_event_nmi_handler() should early return and don't touch any PMU MSRs
-> if active_events is 0. While the issue is that active_events currently
-> doesn't really track the active events as what it intends. Instead, it
-> seems to track the created events regardless of it's active. This is a pe=
-rf
-> bug.
+> Yep. We rely on swap cache as the synchronization point, so
+> unfortunately it will be a problem for all form of backend transfer
+> down the line.
 >
-> It's intended to clear GLOBAL_CTRL MSR before calling
-> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
-> perf_load_guest_lvtpc().
+> >
+> > Seems like both problems can be fixed if we can teach the swap cache
+> > about a folio being added for paths other than swapin? Patch 1 reads
+> > like it does this, but seems like we still need patch 3 to keep the
+> > shadow alive inside zswap on writeback. I think patch 1 only moved the
+> > refault out of the swap cache but kept allocating a new shadow?
+> >
+> > I wonder if both problems can be tackled at once if we handle this
+> > within the swap cache, and if the implementation would be simpler.
 >
-> It looks the better way to fix this issue is to make active_events really
-> track the active events (increase/decrease active_events in
-> x86_pmu_add()/x86_pmu_del()).
+> Porting this solution to vswap kind of gives you the generic solution
+> that you're interested in.
+>
+> In vswap world, we add a per-swap-cluster array for the backend. So
+> instead of moving the shadow to the zswap tree during writeback, we
+> will move the shadow to that array instead (and everything else in
+> this patch series stay the same). That is plenty generic - it will
+> work for all form of backend transfer mechanisms that rely on swap
+> cache as the synchronization point.
+>
+> (I'm not sure if we'll have enough tags in 32 bit systems though -
+> might have to add a type field for that setup).
+>
+> So basically, this is another reason that you kind of need vswap for
+> efficient and sound backend transfer :)
 
-If active_events is always 0 while the guest LVTPC is loaded, then we
-can probably drop guest_lvtpc_loaded, right?
-
-Having perf clear GLOBAL_CTRL when no events are active (e.g. in
-perf_load_guest_context() and in the NMI handler) would also let KVM
-drop the MSR write completely. It seems like that's what Peter and
-Sean initially expected based on the discussion linked above
-
-Anyway, either of the above seems like it may be a more intrusive fix
-for stable, but if Sean/Peter think it's fine then it works for me
-too.
+I agree that vswap provides a better place for this, but I honestly
+don't like shoving the shadow into the zswap entry in the meantime.
+Would this be cleaner / more generic if it's done within the
+swapcache? We can always move it to vswap later as needed.
