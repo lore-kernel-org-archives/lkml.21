@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181659;
-	b=ZOaB1cCF9MIhYr0hnzvpGVe4UYHHjNpYB79p+hwczv8tbGK3SuF/L8i+t3kEf4LbsR21
-	 UP3jyfnD3ZOFGF9OXzl+oq24brVcqz/3FbSCa5qaq218wz8nWEeE61VXWTowS7gshd08x
-	 2VzCjjPc0CyGZ/PFkANvDkqCRwzuj6QccXVxLemu6KSPMvG2T5yW5Fw/aa+tKbCKEiH1V
-	 qOa7SYHer9iDLYwYZIe0hgsb2efXk7V3uooggaVgrzzGlvWoSmj7DM9c25kbSA86NoFB/
-	 bEt2KxRwnDZ4Hj3ztDy2UT+3hF+hGfxAdp5AjVWiIXpe1AWb10eqIpPKnetA+2kHlvg==
+	t=1796181660;
+	b=hIrXlK8vg2CTFdhZLIpYxRJgrXy8h3U1FVMDxa+baiwL0W/x7xSU/zS/aIQEfLCHYP/q
+	 7mhzk4IwnEtabesZCdnfzQXzpw2n86ekuj/rgFY0xFZCO7PkZwymEOLT3IqvVdRkbmL/L
+	 5j9XQWxQ/1uveStCobn09Jxf5COPQfUoVMYNPyYhRcmA4qHbzm3/OLzrpbM7lQHUBZjkl
+	 eeFHtgPZ/xOyaYAVmcgULu6c0wncJ5OA3ydpQbOzDXzBaLs9iqNm4584Yz+dSqYYbDTJp
+	 b+GIea2GKVWWMJLgsfonXVaH1eWxE5mDdVViQH4kQ1jF1qd8gtYl7JRhd92ObGh1Y9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181659;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181660;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=pGnf+VnQ0gQ7k2zw8quRAD7vhomhFwFgMcbXWz8relg=;
-	b=b2rmNr3ghZSyYqio+UIVmstgFtwdu8fyw3eANA/gGQq8JXOa2cspbm6B0UmVy108afMV
-	 3Nh4hhr4vX6TojidsvJnoSPo6hdCUBAmnjVvMdZ4c/d/fz6L3JKi1QL/aojy93jTuEXMI
-	 HuuXfTqHesyPVtdiGKKAEGe9w8tZEqx/3ktjMCLbyJNmvfYT3Y0zTeUzjzumbGcFZlmi9
-	 V3yBJhqxzQSgqTA2Gt0z9eDxdj7QWRpUUarRx+zK9OC8qZUMoh3mzkUBlKuB0U+6ayoao
-	 fFSy35Emy/hoouDrtF/wErzx8TkCOaO+6Pj8MSSfjHWeZ08cxIvzkbm6B42O2iKk5JA==
+	bh=n6ZkNpmgspdjSv6DrcLM2Yip//YT75ShCVMhqKWtKlQ=;
+	b=4ZMV+S1uj9CCeq8uBV1/ccIsttdq/4doFi/zDAbRfQy81CSogbl5lowJuY5dgQyuQcZ7
+	 gc2ZhVRDDe8GlZC0aR0w1pZEROmMrKf1P2CgoffEAAEfPO9j+OfYc260UTvh3wQg+D1vv
+	 bE7O4Nc1cDO9aBEVHTyc1rpCpDhsGlqnLRMkMqyYwXyJs4VyuGtrZ4S60sfMW0KPpldtk
+	 vl3yICRxtAu+Mq71zhujv0v+jrp097LUf3PInQg4sIRZWAXe34BOU6ukp1l7p/rGFOOYS
+	 wUOsO3y84GAMSBjwBpuTL9MNZ4eVDlawjYL0JerRDB7OCcl2jQbOmDWS8vWe5NrmAmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DF8k4xOU;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KuQLZsIL;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72009606A681
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72009606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92B56606A69C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92B56606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DF8k4xOU
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso96959455e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:20:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KuQLZsIL
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so9578443f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:21:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181658; x=1796786458; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181659; x=1796786459; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pGnf+VnQ0gQ7k2zw8quRAD7vhomhFwFgMcbXWz8relg=;
-        b=DF8k4xOU68aBgTCfwq99xdT6q99vaEfvdlfWYiHFPzhEgQN4U30rFz3EtlJj3AxKa1
-         tDRgqOYWrn5Bxm/dtcOZwEHN6Oqh7U6G3vWFMyFV6TxyTVEr4NUoltf5iXLm9/tUX1FU
-         SDXBK5DCTmcAn6Du423gUqjnknMdTCM8X06UAFo1BsDmsekDBSbnYLLZlYMqIQKyfOaY
-         dlh9EBnluECYRi5PUIeWCPnHD6IpBLiDPJZRqMZ182uFHQkVHAhm9sGfU/ldbkK+n/gz
-         DQZFjVrfu+zEAJcwua5wEJ2eVMCWU5h7FngG6cIeC7xrOz78Su5TTFaZNv5pXoFfnIlr
-         Qa2A==
+        bh=n6ZkNpmgspdjSv6DrcLM2Yip//YT75ShCVMhqKWtKlQ=;
+        b=KuQLZsIL/dAXGxMSk7NkdTu4QYy+u+Ty7M+DRTTI/LdagSkMS/y/38XR3m87Rd1Psw
+         /7LzyfQMp3kl3QuOzMLtCbnLPx6pvFtBchO/8pVQyU0aUFnNPbgIU8gdDv5tkU/Xq44o
+         J9r6jIAum+iK9UPPdXDl2kECPdzz625uEnAEFuLg3bBWkjgALdWa4abmLDT+UPpcrWdA
+         7c9d6k27PrEyhvA0FINMN4pjPdS1lKGqCPkk7But8XaQlmoJfa4+06de6hylvkK6Zq6C
+         HldS7z+3J8C7AW17GNmFNY2sVd0w1JmHAeyF1Vh4Zyf6Xdg98R/RwdufnCzjZ04YftqP
+         wfvA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181658; x=1796786458;
+        d=1e100.net; s=20260707; t=1796181659; x=1796786459;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pGnf+VnQ0gQ7k2zw8quRAD7vhomhFwFgMcbXWz8relg=;
-        b=RNGPZwwS7hRIjJRc1LXcvJQe/GvxKf84M+3VvI5Gty+iEyPxhJ6CET+bIYoktU9HPA
-         glfWVQFMthvSMAPkE3DWgbiSgSJ7H/DfCtKMsungvquXXAaUaBRz4kl8uZT3BIbVvynq
-         d9ipMoExNBTyStcksmnbnkfRQig8jg7tivvQ1iLkOCKOeEdRQM9epFLW2e/iIbTzf04s
-         WZjn4xNnB2HfNbLKnmiJV2ali6y5YcJ/ErLVUxKuw7pD+VL8MH7dqwsQatAfi4RJNNZG
-         8Woh4u48D8eFqVxnON4sFneToInzOFr2GgZwGl8EdebxkB/Yfh5NLMitblvRU1XT6Ad1
-         eDgw==
-X-Gm-Message-State: APuU4Z8Z1sTZx4UcUsiCDchSqLL89jAp2RXg6XlsoOzl+/VbBjcAghos
-	gAO+Ew0yKM2QsWaD3dX5DRtsc7DTj4wX5M7oWfY1Xt6olRHX/jcg3p7kLcjKseWV3StfhUgZ
-X-Gm-Gg: AZFdTZdnKNAG0n62V/JToyzSxQWCnoH07UHJzYwsoHYOiXepahm0JSxF3dsKuklNlot
-	KOzYmcJ4lOvCZc5wudifC1yBGv9uRQDtp/q+s1Er+K8FX6TTyZFHnQ+zZTcvcv1cNzvRnZSojQQ
-	pMSbeT1LQZstMfr2WCnIqnw1SZn9eKnrItKHi5soydU3L6E74FvkLGPHSAFbJZrU3QdZnh2MVGP
-	aAYhD+MIUyerq+0eK78zQhFtMPoR5a029/EN42gG2XGLn9nsSqq52gJ0xfI48JHc2g3TRjIq5Xu
-	TtYN5fxUiDR9gg7r6I/LqYtaPvxSvDbDXIFQc+/e44vC+JLPxzU7NmsoGjyeeWD5CUduBrlFiXQ
-	RBHDSTgyN2+OX+oITicofo1I1Cfdx3CburjNfAC1n7CViCmNJ24fiHn+GXSO0/D0aEBqU5DFbBm
-	sLfLna08kysz6JS1mFKSwTuODUHzK1BN/n6bpUotOS3ZfrvLiNBx4NlNssGSL4ZaQpwhGwzw1jb
-	1XKifF648p7OZVSem2YS/TqoqU75jVpp1BW4IKVWEkW+iBO4m6W9o4YLiIJLnIbTF3w4bbYzqHD
-	w0NZdlvwqwSUB9AyNGJPlPSAJjF4ONCxGIN2Tv08IouZjJNCfsFuJeF/Hso=
-X-Received: by 2002:a05:600c:4e0d:b0:4bb:69b2:d3b3 with SMTP id 5b1f17b1804b1-4bb8881eea5mr761549515e9.27.1796181657852;
-        Tue, 01 Dec 2026 19:20:57 -0800 (PST)
+        bh=n6ZkNpmgspdjSv6DrcLM2Yip//YT75ShCVMhqKWtKlQ=;
+        b=kbRcBwXamv8UIyWNEdw7mddzAx4ohPEeMW3gGfYZydvvAU9wgUJqf4sAxTormBwJXy
+         vER+2SE46li+yS2ERrbjmFRZMR6o2F7EocWgmNSm2RwGFLiRLOYDi8rFR70vWVFJwK2Y
+         g20jCp5b3nnf9kteWyIg9mxnv0IpvAh9h4OR6TlOBRVdCBVKQO1IdR+Q3ahZGFRskZ3T
+         JaoxtF1qbpzZijl0V9SesrjI8/dSfTHnEY+krnm++7Inn5H68KQOo8MvOlc3tNG5hE5P
+         vNbJ1dNFZEGKlFOhoby9HEq7JhLBmns29rNce57Lli5zJbf9ScmjVrxt2okICyE8pufL
+         uzZQ==
+X-Gm-Message-State: APuU4Z85rh311MF11ORMwL+s9Rt1NHmJ7+8w8AYok5CGjJ1+5KL6FINk
+	a/n6ZHd5dPOiKgv6rGf9iBXHcHaVhKn+Omzu5YCmaiX8x/li+tXqcj/QOHZgFo0aRNMWXIZ1
+X-Gm-Gg: AZFdTZdWMnKfdSn+dHVOLU20mpSyHdy+1qUjGEcowzmrQ3h0vcA48km6Yxf7HMmF28d
+	FetIeYex5s8H++zbYxtjFfdb04Zw+27PP7gGkTzCVrcKZtnQVIHHNBgQKRZWyIub7w1zDhq0dRw
+	Mmhu/t2H3OrDNz99o5H8bkHrfZH+r78h5CF1s4SMfeptaWZS0RUdEUgkwv+cuidI9fa+ItcYyyL
+	2gUMiCykWBCC/2ZjeIfhaXQ7TSzNVvYZSMrVpc0lJ8S4kHlS0O+7z+jh+ZPTEfzgdugxwpBcQuJ
+	9DrahVxPKYZiURtQ1Lqoz8iE3Sk0Znkl5Y5ciF4unHsyqmmWXFZYTNxQviS8gyZehpXKxQpmUiK
+	epPDnRZcQ+8abCeN/STZuXYS5iy9McOkkTTR5ML95SSqjnUxyYmFunCw89Eq0qznvKqCJ7k+Utm
+	jljNLgbzUJ2L8cwyTJCvJIp8vS3LNs2x7yB3v8BF0HnAHXpncySANPfcs+nRol2nDCcdEy8v1ce
+	zIGyDFS3jsf28aFR5yZ9ZlVMPMDxlNsHIOXF6nf9X0qWmjj3BswCDsIHQX2dtT40ETUC1Kcta1N
+	Z+NES29eGahTkH+BuODe29m/uODoft27b3bicA==
+X-Received: by 2002:a05:600c:a05:b0:4bb:5e6b:49e with SMTP id 5b1f17b1804b1-4bb88807c0fmr777546645e9.6.1796181659045;
+        Tue, 01 Dec 2026 19:20:59 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067a0e6sm571874835e9.4.2026.12.01.19.20.57
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9067a0e6sm571874835e9.4.2026.12.01.19.20.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:20:57 -0800 (PST)
+        Tue, 01 Dec 2026 19:20:58 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Chengchang Tang <tangchengchang@huawei.com>,
-	Junxian Huang <huangjunxian6@hisilicon.com>,
+	Michael Margolin <mrgolin@amazon.com>,
+	Gal Pressman <gal.pressman@linux.dev>,
+	Yossi Leybovich <sleybo@amazon.com>,
 	Jason Gunthorpe <jgg@ziepe.ca>,
 	Leon Romanovsky <leon@kernel.org>,
 	linux-rdma@vger.kernel.org
-Subject: [RFC PATCH v2 3/5] RDMA/hns: Size the doorbell bitmaps for PAGE_SIZE_MAX
-Date: Wed,  2 Dec 2026 03:17:39 +0000
-Message-ID: <20261202032044.1705331-4-ericcurtin17@gmail.com>
+Subject: [RFC PATCH v2 4/5] RDMA/efa: Check EFA_CHUNK_PAYLOAD_SIZE against PAGE_SIZE_MIN
+Date: Wed,  2 Dec 2026 03:17:40 +0000
+Message-ID: <20261202032044.1705331-5-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
@@ -105,45 +106,28 @@ Content-Transfer-Encoding: 8bit
 From: Eric Curtin <eric.curtin@docker.com>
 
 With arm64 boot-time page size selection PAGE_SIZE is not a
-compile-time constant. HNS_ROCE_DB_PER_PAGE was an enum constant and
-sized the order0 and order1 bitmaps in struct hns_roce_db_pgdir.
+compile-time constant, so it cannot be used in BUILD_BUG_ON().
 
-Turn HNS_ROCE_DB_PER_PAGE into a macro that is evaluated at run time,
-add HNS_ROCE_DB_PER_PAGE_MAX based on PAGE_SIZE_MAX, and use the latter
-to declare the bitmaps so they are large enough for any page size.
+Check that the chunk payload fits in a page against PAGE_SIZE_MIN, so
+that it holds for every page size.
 
 No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/infiniband/hw/hns/hns_roce_device.h | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ drivers/infiniband/hw/efa/efa_verbs.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/infiniband/hw/hns/hns_roce_device.h b/drivers/infiniband/hw/hns/hns_roce_device.h
-index 5890ee69247c..1cd57a0477fa 100644
---- a/drivers/infiniband/hw/hns/hns_roce_device.h
-+++ b/drivers/infiniband/hw/hns/hns_roce_device.h
-@@ -166,9 +166,8 @@ enum {
- #define HNS_ROCE_DB_TYPE_COUNT			2
- #define HNS_ROCE_DB_UNIT_SIZE			4
+diff --git a/drivers/infiniband/hw/efa/efa_verbs.c b/drivers/infiniband/hw/efa/efa_verbs.c
+index d56eb132545b..1c27484e5b39 100644
+--- a/drivers/infiniband/hw/efa/efa_verbs.c
++++ b/drivers/infiniband/hw/efa/efa_verbs.c
+@@ -1478,7 +1478,7 @@ static int pbl_indirect_initialize(struct efa_dev *dev, struct pbl_context *pbl)
+ 	struct scatterlist *sgl;
+ 	int sg_dma_cnt, err;
  
--enum {
--	HNS_ROCE_DB_PER_PAGE = PAGE_SIZE / 4
--};
-+#define HNS_ROCE_DB_PER_PAGE		(PAGE_SIZE / 4)
-+#define HNS_ROCE_DB_PER_PAGE_MAX	(PAGE_SIZE_MAX / 4)
- 
- enum hns_roce_reset_stage {
- 	HNS_ROCE_STATE_NON_RST,
-@@ -395,8 +394,9 @@ struct hns_roce_buf {
- 
- struct hns_roce_db_pgdir {
- 	struct list_head	list;
--	DECLARE_BITMAP(order0, HNS_ROCE_DB_PER_PAGE);
--	DECLARE_BITMAP(order1, HNS_ROCE_DB_PER_PAGE / HNS_ROCE_DB_TYPE_COUNT);
-+	DECLARE_BITMAP(order0, HNS_ROCE_DB_PER_PAGE_MAX);
-+	DECLARE_BITMAP(order1,
-+		       HNS_ROCE_DB_PER_PAGE_MAX / HNS_ROCE_DB_TYPE_COUNT);
- 	unsigned long		*bits[HNS_ROCE_DB_TYPE_COUNT];
- 	u32			*page;
- 	dma_addr_t		db_dma;
+-	BUILD_BUG_ON(EFA_CHUNK_PAYLOAD_SIZE > PAGE_SIZE);
++	BUILD_BUG_ON(EFA_CHUNK_PAYLOAD_SIZE > PAGE_SIZE_MIN);
+ 	sgl = efa_vmalloc_buf_to_sg(pbl->pbl_buf, size_in_pages);
+ 	if (!sgl)
+ 		return -ENOMEM;
