@@ -1,42 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229528;
-	b=fSVRtBEVCbCUTlZAriWy+tNnT+Nbxswh6Kla9jW8YQHn1SUcS/J+tux3jEDYZzOvlTtm
-	 Vc5Z463kkoGDWFF/rps/RQIvjgaLEoqstrugtNYyad3zh/2BiyZByLBssudLQLcUkh7d5
-	 fusszyTmIwuJMU5PUR0hV2UoSmL9PEpARk73mdg7BCBy/pICQcRyNU+Ix61X52JTHW8rh
-	 3wkzpDMykbwacb8OVyKRrtOWZN6IyBiXcM/1PgpYpWOrwuryNxjmWxtU5609vS/b+WiUM
-	 /EDoyFloQyKBjPhH8zfL+Br1oA2gofLTdNu1z1PGQmLtn+rZVXX7znp3fiO8UFBeMpA==
+	t=1796229539;
+	b=p9AILjatW1ghPlBSCowxZoY/uQOhOne7IAqNfHSWOOT4kRtY2w3taOarQ2HPcsg89rO2
+	 3xEcYkXSawzo2m23XYw5eBIU8sIXAWTJFJhBrFETVWk2rndJg8WreHHfHAo7Pzjzy69Zi
+	 ZZC0BNg5MyN6kztrvnjl+HCANJBVoAurG3yCx0yzxsCfueRN4dQ3UDb6CDLzWX8Uqe4yd
+	 vVVqEzub0DbBb6tzCmXPSkGTAQo4RttKzvjpIalyOH5G1E9Q6j0tXFaZhEp9IftYwfS9C
+	 FWAX2Ig9Nch30RawKPEwYajpc+AspiUC8HbBSRBnSnt282CHAqp87noAVpoiF+oKQEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229528;
-	h=DMARC-Filter:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=iv3badRAocQpakzETdspqivRFV5ebVByK5aEfKo+tKM=;
-	b=zhfrIFq0SVIZoCDynsP8XiURalTXBP8y44rDcrdvQHrgcthLBCYq2HjZKlyeqxiNNls2
-	 DdL/Q/KqcUmXLzGpLV1n2NrOBTnyuIFrz1sBi71IToCTZ9oW7DrogOWHJFl34PC2TMEIe
-	 aZizKAnKCoXlTyXf3YN9RZr99nhM5zha4tXszlCB36Bry8W/qxqFtDL56sJAHH4zHQ92b
-	 XPxWQI3dbVhtXMzNF+oHdS7ODTh/CSKaYqKjlhC1zI6b0p7wDgAjvwm0Gz1FT+uh20XeK
-	 hGFYq8dpUuGH1OwutiKcWd/nAeodaadudUWUpi7+hFQ/2JQ9twtUnAvsUUIQDIdY9cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
+	b=M9trZwkUG4KDLtuMcZr8G5FGdQIUf8wZEabVoRYhbo+6U0GlnacRDsaqBwrJumiD13N0
+	 2lZ+OBbSnRXxmr8Tq/NNKxf4jbeqUaS+cXioTx+R0aDNHZoT93NEiCwh/e2qANKK6owy+
+	 jV3HmoOPi9tT/W2DjNByxhqdNzHy4E5BEdY70n+lXQX20OST/J8SZJ/Xd6YhO6erQt4Mi
+	 a+xlwMQo06OcGrdCvQtULCNaJ2fE+czb5J9l7onLQTh5RAGx2SqxaiihHzp5PH2kKSvpx
+	 3HSWi4F19lqvfOOElUA+cT6CKACbrQAF5woyC7PLy+9Cqa3yproBfd9wHIaBXqtKm7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.25
-Received: from cstnet.cn (smtp25.cstnet.cn [159.226.251.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3YfkJpI;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 877E7606A323;
-	Wed,  2 Dec 2026 16:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 877E7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from edelgard.fodlan.icenowy.me (unknown [120.85.98.99])
-	by APP-05 (Coremail) with SMTP id zQCowABH4rd1SRBr2nZwAg--.8009S3;
-	Thu, 03 Dec 2026 00:38:16 +0800 (CST)
-From: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Date: Thu, 03 Dec 2026 00:38:10 +0800
-Subject: [PATCH v6 1/2] dt-bindings: phy: add T-Head TH1520 USB PHY
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40CD6606A332
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40CD6606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=p3YfkJpI
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-386bd881d39so8357275eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:38:59 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796229538; x=1796834338; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
+        b=p3YfkJpIW514gbmm08lEtZh/6wEJ0FVC52GPnLd+XauKaqnzMAoxYQMQcVRmi+0oXY
+         JSyj8uy9jkynmoANsXwlcFYmCr0NDF+31ko9YVGZ3MPtuncj1uFZth3+spu8aAAWNLTd
+         tXxpkAG8MapCWSdO93hgOICecCEh33iNtW7BPT0MpYMYLKwSnzoA8s1Gw+yThuc3rDaN
+         VpzweRQBQ5VDzAX0qjMwu911o6uQt0BLi3MLM7MtbbDwwFFCnDF5dLn5DxJq7il9eFZc
+         YnOqHLkdRwE3xX45KY8yxm/wew1HTgXe7nwOzFBiUwBS/CjDY4l4sVlju/FK1sW5DiDt
+         /S8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796229538; x=1796834338;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AksiAhdb6ChgnobwTwQPYQAr9qMkyPhS7JSqmHIhX/4=;
+        b=Bukrg/cV25gGf/yBQSWoV7nDe7XNAOBnm9l29g45gQKnY/VDKV/UYo3cBaQbJyLgLu
+         7ZyB8wfab98HCm/b4H7NcLwR4N3LVE9EhHwCAE7n+ZDJEUP27BePmmrWV2X0U1IKNPgh
+         RiTPK2Xzh//SzjZKxtX86cBfPq8xGPljhORo5pbphKVseW7XifKAHDkpvM5zUv9jlCoq
+         yxTY+OvnO8OiZLvXlukOrZE37yp6JuvyNCxMnBgH+caMDSzdqaX5n6dTmYZSlXoMaXiG
+         hQYN7BNQG9Cg7xFjHeoth3F/4RpBxDyasacI5SxZezGnrhNcq1Nms2/8+XtXBymGJFZe
+         pe7g==
+X-Forwarded-Encrypted: i=1; AL+hErFnOkOYagj98XJQFsIbkyGMN3+TyD9Ygw5uW9A8ZT0dGg+Cy824+bdaSiAxmrR7Le8rUTooo1SjDCUEYGo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TXB6lPb2/RK/5//ivYBXt1kGUryIqTI2G5tKm2JYF47N7s//F
+	fHumYbOK9wFYJzZ5dnNMCQZXwtnZOWVe+NrVOzO5Qb2QXiEB46jfN5ya
+X-Gm-Gg: AZFdTZdqjqm7PtfE3UPtLdh1UAaXra1YMW4CQir99tdcnQWfs01n8j+77h6bniGZnxX
+	aHdgqDEh2ztg8P1iyUF3fTwcIvVN7T2gPLkQn3+swMJ1EVSG3PNdiDpix4cAMNTfggDoVTjN5VH
+	/ZgDsTDUnvosArXS7Pl9EMN1xiU1LBTJTCubpqX4cgEZSaxgi/I1GyxCtl6hqamPwutj8YsRPm+
+	zrmWFJOZggpvBYuq3/66SCDs/CVFI+BRRPf3Z6bOnc2F/KOXM55xnjLNDBC6JgrC5GWKu/osc6L
+	dJJC/pNyzXVeUtlEsuxhsHluNZOVcLzKUjMrN8CP2mg6GTpGCLfE/n+UXPVSXYy9B9SwwstiLK/
+	YAhKIZh407qTF4eaU17VAMLx1oUvf/kpeyQWuysCkiJdDSbq0IxAW03u6xYXdToOzHQmcAfVrgr
+	teSxKcgmoURmaAe0rU0x9oCHZn4xsVthdF8Fq4/4kGqRJH0L9Qnsr8Jd7WGkw5JI1y9Abr2QFyR
+	XjOc2FoNgZ4D2mJ4hcoh+NeW62JGnS0YHUalS9/mcOtc+Layx8H4u/FziZMWivWSJQzKumIYB/t
+	JNBd1ohZQj5OoKWEl+kmGYPZ0bZbgaqCmu28AaIvAUoBGHY+gGlwowT37CFaHKEy2HasvOlWA9Q
+	vKC3Pd2htcVI8wA==
+X-Received: by 2002:a05:7301:c005:b0:386:a0c0:5e59 with SMTP id 5a478bee46e88-386a0c0757fmr38947337eec.20.1796229538019;
+        Wed, 02 Dec 2026 08:38:58 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm62969704eec.4.2026.12.02.08.38.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 08:38:57 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 1/2] media: rcar-isp: Account for the header in the ConfigDMA bounds check
+Date: Thu,  3 Dec 2026 01:38:31 +0900
+Message-Id: <20261202163831.743683-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202162645.GG3157946@ragnatech.se>
+References: <20261202162645.GG3157946@ragnatech.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -46,136 +104,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-b4-th1520-usb-phy-v6-1-2f78f81d6d78@iscas.ac.cn>
-References: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
-In-Reply-To: <20261203-b4-th1520-usb-phy-v6-0-2f78f81d6d78@iscas.ac.cn>
-To: Vinod Koul <vkoul@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Wei Fu <wefu@redhat.com>, 
- Drew Fustini <dfustini@tenstorrent.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-phy@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Han Gao <rabenda.cn@gmail.com>, 
- Icenowy Zheng <zhengxingda@iscas.ac.cn>, 
- Conor Dooley <conor.dooley@microchip.com>
-X-Mailer: b4 0.15.0
-X-CM-TRANSID:zQCowABH4rd1SRBr2nZwAg--.8009S3
-X-Coremail-Antispam: 1UD129KBjvJXoW7Kw4UXFW5tw13AF4UXw4Dtwb_yoW8trWrpa
-	93CryfJFnagrn3uw4SqF10yF1ftrZ5ZF1Fqr17Ww10gws0gF1Fq3sIkF1UZF48Jr48XFW7
-	uF4Y9Fy7KF12k3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmj14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
-	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
-	ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2AI
-	xVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20x
-	vE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xv
-	r2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7M4IIrI8v6xkF7I0E8cxan2IY04
-	v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j
-	6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7
-	AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE
-	2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcV
-	C2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2Kfnx
-	nUUI43ZEXa7VUjrHUDUUUUU==
-X-CM-SenderInfo: x2kh0wp0lqwv3d6l2u1dvotugofq/
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-The TH1520 SoC features a Synopsys USB 3.0 FemtoPHY with some custom
-glue logic configuring PHY parameters.
+Hi Niklas,
 
-Add a binding for it.
+Thanks for the review.
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-Signed-off-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
----
- .../bindings/phy/thead,th1520-usb-phy.yaml         | 75 ++++++++++++++++++++++
- 1 file changed, 75 insertions(+)
+On 2026-12-02 17:26:45 +0100, Niklas Söderlund wrote:
+> Nice catch, but could you move the magic values to defines, maybe
+> something like,
+>
+> #define RISP_IO_PARAMS_HEADER_SIZE 8
+> #define RISP_IO_PARAMS_MAX_PAIRS ((RISP_IO_PARAMS_BUF_SIZE - RISP_IO_PARAMS_HEADER_SIZE) / 8)
+>
+> And use them here?
 
-diff --git a/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml b/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml
-new file mode 100644
-index 0000000000000..0d2494a71b2bd
---- /dev/null
-+++ b/Documentation/devicetree/bindings/phy/thead,th1520-usb-phy.yaml
-@@ -0,0 +1,75 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/phy/thead,th1520-usb-phy.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: T-Head TH1520 USB PHY
-+
-+description: |
-+  The T-HEAD TH1520 USB PHY is a Synopsys USB 3.0 FemtoPHY glued with some
-+  custom logic to configure PHY parameters.
-+
-+maintainers:
-+  - Icenowy Zheng <zhengxingda@iscas.ac.cn>
-+  - Wei Fu <wefu@redhat.com>
-+  - Drew Fustini <dfustini@tenstorrent.com>
-+
-+properties:
-+  compatible:
-+    const: thead,th1520-usb-phy
-+
-+  reg:
-+    maxItems: 1
-+
-+  "#phy-cells":
-+    const: 0
-+
-+  clocks:
-+    items:
-+      - description: PHY bus clock
-+      - description: PHY reference clock
-+
-+  clock-names:
-+    items:
-+      - const: bus
-+      - const: ref
-+
-+  resets:
-+    items:
-+      - description: PHY bus reset
-+      - description: PHY reset
-+
-+  reset-names:
-+    items:
-+      - const: bus
-+      - const: phy
-+
-+  avdd33-usb3-supply:
-+    description: |
-+      3.3V power supply for the PHY, named AVDD33_USB3 in the SoC pin list.
-+
-+required:
-+  - compatible
-+  - reg
-+  - "#phy-cells"
-+  - clocks
-+  - clock-names
-+  - resets
-+  - reset-names
-+  - avdd33-usb3-supply
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    phy@ec030000 {
-+      compatible = "thead,th1520-usb-phy";
-+      reg = <0xec030000 0x10000>;
-+      #phy-cells = <0>;
-+      clocks = <&clk_misc 1>, <&clk_misc 3>;
-+      clock-names = "bus", "ref";
-+      resets = <&rst_misc 6>, <&rst_misc 7>;
-+      reset-names = "bus", "phy";
-+      avdd33-usb3-supply = <&avdd33_usb3>;
-+    };
+Will do in v2. The check then becomes
 
--- 
-2.56.0
+	if (desc->count >= RISP_IO_PARAMS_MAX_PAIRS)
+		return -ENOMEM;
 
+and I will also update the comment above RISP_IO_PARAMS_BUF_SIZE, which
+says 2048 pairs.
+
+One related question, also in the cover letter: risp_core_job_prepare()
+in core.c rejects the buffer if
+
+	pairs > (RISP_IO_PARAMS_BUF_SIZE - 8) / 16
+
+which is 1023, i.e. it counts 16 bytes per pair. Should that become
+RISP_IO_PARAMS_MAX_PAIRS as well? If so I can add a patch for it to v2.
+
+Thanks,
+Hyeonjun
