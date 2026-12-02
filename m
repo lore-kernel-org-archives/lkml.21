@@ -1,47 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202825;
-	b=yrB0vgtOwZQ9POPFhzjY/s/9Nf19jRmsFqkQ8OT8NLA4Ow1TmOtcOVOye8y59gpuuvcq
-	 GqNIEeCoyo2Hf8SlloHx+sMr600/NQvm2ppeoX1UFwBUFVfJ/b9Qox07DPZ9cDkJg52hU
-	 I8IXW/w9N574vpdiUQADGDpsQAZLa6feEKRZRVBdg0MHvyn9sjClE8CS73n8/U+4yTYQ+
-	 eXjZyHlNjfOLKRgOpn5CF+MYfnBSm69av2xIb1u8bHpfrQcL05NW1rpXW0z6uVq5JDxSA
-	 2n43ULI1+N1ZUcyBf3MuHEI8vshJTO3SWZM984/+3bywoEy2Mljt1FkDVjL4Dp7dwaA==
+	t=1796202846;
+	b=rJuI5WKJzOCezNcf0QyaZ06/OKyGayzrFQ7U5+nlKK4bGlKlfc5iylTSrI75N+aYuANI
+	 EeMw2tRiSAvtfGBW27k1Ns8rUl5K9d6nAHW1uBJ7c+e7Xv221Ja4Qqs5/QpiVYv3IdlN5
+	 AI1iGLhx9CYHtA++KRhqUyU3RZR4WJmKcm9pvFFex0EtJJbJK7eV7xuKXiZgsBiZaovfo
+	 7gav0UGyokRSB+6r06EiKP5QpJoqcuLpLIpEHh6DTUsgUs45WNpT9QGayrVhCk5j+pUN5
+	 mswVNGWvN5OhLlGY3d1E5eciAnjKXSm/8O7O0ZXx0J8jj/kPioQvOojh7R/w3tHCGRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202825;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=Kdn5xss2UA6m1wLnFaocWNb6Qs5JKMoi/innsMebbWg=;
-	b=jv+YrlfjNUM3l+e3B53yVjqaIluOlPdU/Bup4bSkJH+jLA6JqnG55PymmUjFI73A1W/h
-	 slTDPC4vRA6r2FMo60adrsgIEamwC06dU0qr6Lio9VZKVJLlYHjC9A7ufXJTSxgEdJ62U
-	 MVBgEtMbnv51aM6TTEel9xzauMtRxNNHTdpHhJCGyX6Mygj1kUhafxlk+3o5PfN9fe/uY
-	 WLLeSKDdqIqe2NPdOm7THuEAju7dUP7jvEfqjzFW1n8VKaEKKh0DUoeHG63k0chhnq3cF
-	 Rsr3cJykt0ccdHPFJmuGZRUYHDZzfcziC1rHAVEZLNjzJ5dztpt6GSNRUiN4eJ7PJUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202846;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=jijJLW+j3+x/lzyEMsdrDq2RyW059CdRkFzYk6q6Xng=;
+	b=CWergfea1vYAamDlf+ptY9dTNgTYsXpVFiEuLff3SQby5tq3eZ5LITlPUd8U2Ozoo3Nf
+	 rdWTW6JcCYFJ9lbZOBrw7iRDtHcII7NudzKjq95qS3HQREfT96igFewjtLyqhkYDrYNPE
+	 tXk+S0jSzTlEQ/xjz7YG0/3SOvxP+wIaPIfMG0vAWltEyC6PPpJtkF48tGR2KZDoQ7gPI
+	 n2O6p4MEiDuxfMV5yKc+3KxNqvSz+3lnF3mh6eSNZnRck5GGcAkdOxZgeGyrWmtt6subf
+	 sECS/OA6aay0uWL2gScRyGA8LeWLu0hErmaCOb4WlUYwsttDnNgbS0UTLc6saQqE+Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcMzh7Ah;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=amutable.com;
+	spf=pass smtp.mailfrom=amutable.com;
+	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="D/OVDzjk";
+	arc=none smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6C55606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:13:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8BA7606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:14:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8BA7606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FcMzh7Ah
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B0BA91F00896;
-	Wed,  2 Dec 2026 09:13:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796202825;
-	bh=Kdn5xss2UA6m1wLnFaocWNb6Qs5JKMoi/innsMebbWg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=FcMzh7AhX4fGZhZLOpaJefN+kzRg9H1taCKtK42n5ntjMxZAwiWg6Im18hlf0xACk
-	 5jXquNrVl02wYxH7/JeJZoaPkFcZYYjziKpzXbwbyXknxrj4TLezT3O7cn/iB0Wo2C
-	 cQE3BwQdrNv5AbL9kPDTwa/lJnh+2eg40zwiFbDBssRGUq62rmGr0iP+OYZ66jtfib
-	 mxV1BOQNpTO1oA1jH6Sjplyo6IHUmhUrPE3+ZGMkSk1zzCso5L57gi49Z4iYU1vanh
-	 6wFbmUJ90vlgvuPzlJnqnA73nATztlat/RwymA4HhFMACjsVMY0cRrU4kl2wdMg0rE
-	 LctiUxiygRUNg==
-Message-ID: <949c3260-6740-4dfd-9ab7-b50c3f471497@kernel.org>
-Date: Wed, 2 Dec 2026 10:13:34 +0100
+	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=D/OVDzjk
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b587538a37so19219477a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:14:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796202844; x=1796807644; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=jijJLW+j3+x/lzyEMsdrDq2RyW059CdRkFzYk6q6Xng=;
+        b=D/OVDzjkqmxnuSJx7uiePk9cDK0jZ0qRz/5QmPFKcV21hDWHt/2yAseMc1GrY1ip6L
+         moECoAYu9fHEl8K37OTP4xoBYV+m7S5gy5ap7wE26Qp5aU4SuPpWAXb4r+5Ewg8cZO6H
+         WJDuuaqrJs+ell9srllemd3VPH2kTtva+WL/WSNb4WzKKJ5yydKWxi82StYJVF5l7kdJ
+         g2096u8nKaZNhNzPwlCJoX7nUYsdv0XDuIdhaIk4hfjKwMuRNLzWW2tEvjq1yWrDcznw
+         EKZ1pwwecDWi8cFKOko/hwBQz0+zeh7bTCrXqZo0TEJ7eKfmbqiE8mtfad47Bjqe3MJq
+         Bq2g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796202844; x=1796807644;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=jijJLW+j3+x/lzyEMsdrDq2RyW059CdRkFzYk6q6Xng=;
+        b=1NkcbhuTbBUnn2q2OWQyO5/FXqhKmNagIPMSNI7oKt4ms6Oq22c/21VdrxmeuNJ/Zq
+         CHD2qGn2YFzZsF4C3xLw7lRQgStLRXrkJL5EiGX+bkk/olj4zzaG1A8owG8EfNNur85A
+         xg67Jvj6Ri16Zxuszgp19HQmPBc/nnlzsy0jA896ln+FIAFTXjG8bt9z6Gplw8N0GZDK
+         O9vLxtm6ephIGeHYf5iF8uBjWLwa2SGzZdViHxFC1225fCkd+Qsx0rQ7yJvkkLj+V8JC
+         rlJ+qPQMsybOik1KHPHU/6l0gLKRGfRBNgm5NLQr8qNXo6z/dz8TDw7M/dxtD1uK7keh
+         Ny2Q==
+X-Forwarded-Encrypted: i=1; AL+hErGGOfFqKmzsUV8JoOHGAA77x5baYNS015IsgaHF7z+p5VsG5feybqkaOUMZwjmtV7rENtg7/2pIsO8ggkw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XMjXzu2gosU9+p2oqEF12S1L/iTibMy1Yew+Q006hA39E3xth
+	pFaxOcpMj3ye6Nd4PNkDady11SOH1Q9wXtDqG0E/whfmwCkSmXg2facoFMEOmJY9ANkq
+X-Gm-Gg: AZFdTZfleQ5nF4wMuepkYCBtZt3+Lzg7jTAJqiyVD7LET1mNWr7bynzbWcqdsKWWSxz
+	D3KO4Lgr7E1jGi71Zd1A55MQc2ciPUmqpBxPfngaIOQdu0wSQXZGo+u3HzNp8v6ZCDsFSYj3wb/
+	sDUW/OwmFrY7qF4I6yznHnN2ewH9Byx9NKuQj1mXsOlxnKsKo+gOq/r6+ceTAeWn1v9e1ciuHxX
+	xzOiq70e513CqynIt6zoEswo8ohDVvP5WUic6zRFSDdYz9sbzveMCrKL1LxNYyGVmR0fcUqBjli
+	vibeQarj9BIX5jOxIhm1RuBlDUfDKGrx/KYTRo3nXIRlatZCHdVkk38SGXyv+aogLrr+nxuTIIA
+	FJpjuXOEcY2vbl2/v4HQbIboCYX5kJnRI0SQLB1gb+8TcEoQ7zTrxlCbw8g9D5Hpfp4I/xMf2bx
+	jcrpd1vBmQ2ePQu8THt7wm+MqD1P7znL34RZDt8MzQEiTohjerSTW+bDTph98DatA25MrH1l1iC
+	YWJcdvqKwNaQOWS8F2oOidjw1ljKhfsLI26LxXgZiX/mc4pYurGnimh5hji9NqYW4Ms8PFmV2iI
+	XwiyOevDyQlwdC3qeUQLm37Ca+nGIbB/nuR+ECRJKP9MYJFYmgz0MOuhK8492oKhtw==
+X-Received: by 2002:a05:6402:1ecf:b0:6ba:92c4:2314 with SMTP id 4fb4d7f45d1cf-6ba92c42493mr22436825a12.11.1796202844141;
+        Wed, 02 Dec 2026 01:14:04 -0800 (PST)
+Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bb1aca67c8sm9756700a12.0.2026.12.02.01.14.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:14:03 -0800 (PST)
+Message-ID: <18d869004cfc1715943434d8b8257fcd2d7fbbbf.camel@amutable.com>
+Subject: Re: [PATCH] proc: fix data-race in proc_invalidate_siblings_dcache()
+From: Alexander Mikhalitsyn <alex@amutable.com>
+To: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	linux-kernel@vger.kernel.org, 
+	syzbot+c477bc599c896b5de237@syzkaller.appspotmail.com
+Date: Wed, 02 Dec 2026 10:14:01 +0100
+In-Reply-To: <20261201-work-procfs-kcsan_siblings-v1-1-5b6de990d05d@kernel.org>
+References: 
+	<20261201-work-procfs-kcsan_siblings-v1-1-5b6de990d05d@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-0+deb13u1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,146 +102,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v12 09/10] mm/vmalloc: map contiguous pages in batches for
- vmap() if possible
-To: Wen Jiang <jiangwenxiaomi@gmail.com>, akpm@linux-foundation.org,
- catalin.marinas@arm.com, will@kernel.org, urezki@gmail.com,
- linux-mm@kvack.org
-Cc: baohua@kernel.org, dev.jain@arm.com, ryan.roberts@arm.com,
- anshuman.khandual@arm.com, rppt@kernel.org, leo.yan@arm.com,
- xueyuan.chen21@gmail.com, chleroy@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, ajd@linux.ibm.com,
- jiangwen6@xiaomi.com, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-References: <20261107134953.748622-1-jiangwenxiaomi@gmail.com>
- <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261107134953.748622-10-jiangwenxiaomi@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
 
-On 11/7/26 14:49, Wen Jiang wrote:
-> From: "Barry Song (Xiaomi)" <baohua@kernel.org>
-> 
-> In many cases, the pages passed to vmap() may include high-order
-> pages. For example, the systemheap often allocates pages in descending
-> order: order 8, then 4, then 0. Currently, vmap() iterates over every
-> page individually—even pages inside a high-order block are handled
-> one by one.
-> 
-> This patch detects physically contiguous pages (regardless of whether
-> they are compound or non-compound) by scanning with
-> num_pages_contiguous(), and maps them as a single contiguous block
-> whenever possible. The mapping order is determined by taking the
-> minimum of the contiguous page count and the pfn alignment, allowing
-> graceful degradation when pfn alignment is less than the contiguous
-> range.
-> 
-> Pages with the same page_shift are coalesced and mapped via
-> vmap_pages_range_noflush_walk() to avoid page table rewalk.
-> 
-> As users typically allocate memory in descending orders (e.g.
-> 8 → 4 → 0), once an order-0 page is encountered, we stop scanning
-> for contiguous pages since subsequent pages are likely order-0 as well.
-> 
-> With large mappings, vmap_try_huge_pmd() may free an empty PTE table
-> left behind by an earlier vunmap() and install a PMD while vread_iter()
-> walks the same range without the mmap lock. Set VM_UNINITIALIZED on the
-> area until the mapping is complete, as __vmalloc_node_range_noprof()
-> already does, so that vread_iter() skips it.
-> 
-> Signed-off-by: Barry Song (Xiaomi) <baohua@kernel.org>
-> Co-developed-by: Dev Jain <dev.jain@arm.com>
-> Signed-off-by: Dev Jain <dev.jain@arm.com>
-> Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
-> Tested-by: Xueyuan Chen <xueyuan.chen21@gmail.com>
-> Tested-by: Leo Yan <leo.yan@arm.com>
-> Reviewed-by: Uladzislau Rezki (Sony) <urezki@gmail.com>
+On Tue, 2026-12-01 at 11:46 +0100, Christian Brauner wrote:
+> proc_invalidate_siblings_dcache() reads the head of the sibling inode
+> list without holding the list's lock while an inode on that list can
+> be
+> evicted and removed from it at the same time:
+>=20
+> =C2=A0 BUG: KCSAN: data-race in proc_invalidate_siblings_dcache /
+> proc_pid_evict_inode
+>=20
+> =C2=A0 write (marked) to 0xffff8881048a01d0 of 8 bytes by task 6951 on cp=
+u
+> 0:
+> =C2=A0=C2=A0 __hlist_del include/linux/list.h:1045 [inline]
+> =C2=A0=C2=A0 hlist_del_init_rcu include/linux/rculist.h:238 [inline]
+> =C2=A0=C2=A0 proc_pid_evict_inode+0x7c/0xd0 fs/proc/base.c:1918
+> =C2=A0=C2=A0 proc_evict_inode+0x45/0xa0 fs/proc/inode.c:41
+> =C2=A0=C2=A0 evict+0x301/0x570 fs/inode.c:829
+> =C2=A0=C2=A0 iput_final fs/inode.c:2036 [inline]
+> =C2=A0=C2=A0 iput+0x44f/0x5d0 fs/inode.c:2085
+> =C2=A0=C2=A0 dentry_unlink_inode+0x29a/0x2b0 fs/dcache.c:510
+> =C2=A0=C2=A0 dentry_kill+0x135/0x4f0 fs/dcache.c:857
+> =C2=A0=C2=A0 finish_dput+0x9f/0x1d0 fs/dcache.c:1032
+> =C2=A0=C2=A0 dput+0x43/0x50 fs/dcache.c:1073
+> =C2=A0=C2=A0 proc_invalidate_siblings_dcache+0x1e6/0x2c0 fs/proc/inode.c:=
+143
+> =C2=A0=C2=A0 proc_flush_pid+0x1d/0x30 fs/proc/base.c:3457
+> =C2=A0=C2=A0 release_task+0xa0c/0xba0 kernel/exit.c:292
+> =C2=A0=C2=A0 exit_notify kernel/exit.c:781 [inline]
+> =C2=A0=C2=A0 do_exit+0xd64/0x1530 kernel/exit.c:992
+>=20
+> =C2=A0 read to 0xffff8881048a01d0 of 8 bytes by task 5112 on cpu 1:
+> =C2=A0=C2=A0 proc_invalidate_siblings_dcache+0x2a/0x2c0 fs/proc/inode.c:1=
+14
+> =C2=A0=C2=A0 proc_flush_pid+0x1d/0x30 fs/proc/base.c:3457
+> =C2=A0=C2=A0 release_task+0xa0c/0xba0 kernel/exit.c:292
+> =C2=A0=C2=A0 wait_task_zombie kernel/exit.c:1285 [inline]
+> =C2=A0=C2=A0 wait_consider_task+0x1131/0x1630 kernel/exit.c:1512
+>=20
+> =C2=A0 value changed: 0xffff8881071611b0 -> 0xffff88810718e530
+>=20
+> That's benign. Proc inodes are freed after an RCU grace period, the
+> list entry is removed under the lock so a second hlist_del_init_rcu()
+> is a nop, and igrab() fails for an inode that is being evicted. But
+> the
+> head is an RCU protected pointer that we read under rcu_read_lock().
+> So
+> read it with rcu_dereference() like hlist_for_each_entry_rcu() does.
+> That also gets rid of the sparse warning about assigning an __rcu
+> pointer to a plain one.
+>=20
+> Reported-by: syzbot+c477bc599c896b5de237@syzkaller.appspotmail.com
+> Closes: https://syzkaller.appspot.com/bug?extid=3Dc477bc599c896b5de237
+> Fixes: 26dbc60f385f ("proc: Generalize proc_sys_prune_dcache into
+> proc_prune_siblings_dcache")
+> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+
+Looks good to me. Please feel free to add:
+
+Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+
 > ---
-
-Apparently this thing here fixes an issue:
-
-When CONFIG_PROC_FS and CONFIG_NUMA are enabled, a race between vmap()
-called with VM_MAP_PUT_PAGES and a concurrent /proc/vmallocinfo read can
-cause a NULL pointer dereference in show_numa_info():
-CPU 0                               CPU 1 (/proc/vmallocinfo)
------                               -------------------------
-vmap(..., VM_MAP_PUT_PAGES, ...)
-  area = get_vm_area_caller(...)
-    alloc_vmap_area()
-      // publishes va->vm into
-      // vn->busy.head without
-      // VM_UNINITIALIZED
-  vmap_pages_range_batched(...)
-  area->pages = pages;
-  area->nr_pages = count;
-                                    show_busy_info()
-                                      spin_lock(&vn->busy.lock);
-                                      // v->flags lacks VM_UNINITIALIZED
-                                      smp_rmb();
-                                      show_numa_info(m, v, counters)
-                                        for (i = 0; i < v->nr_pages; ...)
-                                          v->pages[i] // NULL dereference
-In vmap(), get_vm_area_caller() allocates a zero-initialized vm_struct
-without setting VM_UNINITIALIZED in area->flags and links it into
-vn->busy.head via alloc_vmap_area(). When VM_MAP_PUT_PAGES is set, vmap()
-subsequently assigns area->pages and area->nr_pages without holding
-vn->busy.lock, without using VM_UNINITIALIZED and
-clear_vm_uninitialized_flag(), and without a write memory barrier ordering
-the two stores. When show_busy_info() concurrently traverses vn->busy.head
-under vn->busy.lock, it sees VM_UNINITIALIZED clear on v->flags and invokes
-show_numa_info(). Because the stores to area->pages and area->nr_pages are
-unserialized and unordered, compiler or CPU reordering allows
-show_numa_info() to observe a non-zero v->nr_pages while v->pages is still
-NULL, crashing the kernel when dereferencing v->pages[i].
-
--- 
-Cheers,
-
-David
+> =C2=A0fs/proc/inode.c | 2 +-
+> =C2=A01 file changed, 1 insertion(+), 1 deletion(-)
+>=20
+> diff --git a/fs/proc/inode.c b/fs/proc/inode.c
+> index 02aa3e5f8c930..7c402acad6692 100644
+> --- a/fs/proc/inode.c
+> +++ b/fs/proc/inode.c
+> @@ -115,7 +115,7 @@ void proc_invalidate_siblings_dcache(struct
+> hlist_head *inodes, spinlock_t *lock
+> =C2=A0	struct super_block *old_sb =3D NULL;
+> =C2=A0
+> =C2=A0	rcu_read_lock();
+> -	while ((node =3D hlist_first_rcu(inodes))) {
+> +	while ((node =3D rcu_dereference(hlist_first_rcu(inodes)))) {
+> =C2=A0		struct proc_inode *ei =3D hlist_entry(node, struct
+> proc_inode, sibling_inodes);
+> =C2=A0		struct super_block *sb;
+> =C2=A0		struct inode *inode;
+>=20
+> ---
+> base-commit: 9cf8c00eb41ff7cbedf3a3ee9ba77fd49d7dfb06
+> change-id: 20261201-work-procfs-kcsan_siblings-b9dddc86fcac
