@@ -1,49 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178685;
-	b=ZSSbQ4sTlxwkHAs8IYjn6L9gpPifMcc8vbz7RdkM87z4fBOSh/2xvDvMudQTTs0YUJIg
-	 8Q9rAHtMuy5TN/f9r2wd1XBGBhh9p3qBAQE/FgZ9HKSXH3MkFucPWOFLZBMzC5BYmq275
-	 sUJ3SCoDJQ0j2sQ1rkhTnXhDSOESycVD7LYFnQpWMr2VMyCc/vLjjP30Y9Z3GZz7mIZDk
-	 qkyRjejMOnqxZv4M5FgNJaNEvuqfizfaaOZJWa5cW0nJjoGCA05HOHia53ygFe6XRHvHx
-	 b5/im44h3w3EP0nCfx+zBtmLWyhN/P2hEpND3Uu88vmANal98i5iYM3wrFm+sINXlWw==
+	t=1796178709;
+	b=cHjAjL0WcBx6ppXLfzvMzTB9ZikoAUL28VEbtBo6ksjN1l7COS11bJFZ7GJ/ESZ/1z9N
+	 VDJboMjia7o/5jvy7UbszR3QTnmzt46Z+w1C41oVv16XyEqsenDRh7o87ToqKXqhPxx0d
+	 9E/gU7PrB3u7DHWpXr0BuVynUiFkUmb7JpT3ZpuWZEWGD6OK0u5+CM7JASxxCuAjN0+vW
+	 mTU/mauG0IiVjtQ3byD65Wk0RBfC5bL6F1o64Lvt/wJkYfMeE5qehRR2oQHtjfqMMk0Ae
+	 PA43ES4AmwZOe1xtOZvOFYSjAeicCzH3qCZMva1DgkGopiQA6wLGm7FNSXz6ZZue7nQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178685;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=pxAZfa/aphxvG6KK+8lvWhL4BkbYOgmmqK0Zc6qDff8=;
-	b=AIRafjCXNzs633uNmpwN+iOb96+uVnLEpKFQnWGYsKrvHMUL8obDfHMU1u19DJ8ECcyh
-	 VnQI5HRwEX323+RlNgkcpl2yAiCyDjBuSnzp5GV//Af8c/lo1Xb8tBkVW8hJsUXGzuGG7
-	 OOkY4H3+66LMkJ2F8UUcDQVafu+fATasIY9nHa386uhZPwjYLyASPIcmZH7TTu0O+HZ/7
-	 dBt4UcEMA37G8B6pAZBKCMiW0364wY9QL0sX6kXm6trH8MwDiqwpvzMPWZTOFMKUeZ2Vc
-	 d9ZaIKwqP+iEWRL6Qu9xyCrZVxLk6VqugfCJjV9WUGOYD7heKKDNhXHOLEOvqB2ITYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178709;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=p2IyNRmE6DaTBC3XkRu8AUuHlNQt/uPmSMM6SqLElTI=;
+	b=VrMN15NY4SKLoyZ0jY5md163n+OxY1+Qb7CNf04RRIA/y0dKqS332Xx4HO0Nr7Yi54TM
+	 T3NYnotJLbpMut8+epwoF4iF1Y/yQlJef04WcZF/BgV+VQ4yxUX2KYbff8S8j2wkxTPLb
+	 EWXotsVMlLx09URmXwflRcsLS4AKKH/enOfQaXt+BM34N9wsqE/aKmyZORJRwqNGXdXcx
+	 U99t/zJSshthUNEd0eVelD1V0w3VEgOd/8wxhkIV7igryOyBuesp6rpVaV5IqooQqFFuL
+	 XhyT+ubIglFHveccn+z162UOBTJ3jtpbKI6kE0tUoCVmmPAQ5XRnU0pYqkpzGBbRCvw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GPphyqlj;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lhee6e30;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D213A606A691
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:31:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D213A606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44FCD606A681;
+	Wed,  2 Dec 2026 02:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GPphyqlj
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796178678; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=pxAZfa/aphxvG6KK+8lvWhL4BkbYOgmmqK0Zc6qDff8=;
-	b=GPphyqljUZa77BpFSJeZreTcjDlFuuAgd45OA7lQ/O9CHV0URGgZQBE0m5moH7qkXWIMEaSPc9CvRY8G5De9vADvlB8gTCc9bZGqnZA6Zlpkiz+rdokJRrfNdcQ5eQ2N3Zsi6R9nIdwrEFeVkHpNwO0Qh7HrNrYnzK9eGF6XqTE=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG5m3eU_1796178677;
-Received: from 30.221.133.171(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XG5m3eU_1796178677 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 10:31:17 +0800
-Message-ID: <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
-Date: Wed, 2 Dec 2026 10:31:16 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Lhee6e30
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 55D241F00893;
+	Wed,  2 Dec 2026 02:31:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796178708;
+	bh=p2IyNRmE6DaTBC3XkRu8AUuHlNQt/uPmSMM6SqLElTI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Lhee6e30QojdmRLZbIJR+4qsD511abHF3KcHpBvysVvSo5A+TT0ygn0xaKkHDykeO
+	 XZWt/s32CzoxhX1HhzQSI3zuQANdPTlu4JrZvWFd3WOfGp2Wq3I9cvGJH47Yz2J9hK
+	 zjCgAv9TAYJ1vsD/Xiy+L+iaA2XvIHQqgvQMP18Y+e/PdrDVLrqpspxG1BpEESzD4l
+	 9eRh1Q0IMW7M4HhtACTpFcuiiDQLkLlTTsxLd08Do0NXnjiih1glOcwiquZEt+lZVo
+	 761V/pQhlMkWjKbfPfuD17R5FVi3xdbpwStLB7s3C8DaUIiEF+qEf8oM3McOnN5X2c
+	 uoUbvVVVyLj2A==
+Date: Wed, 2 Dec 2026 02:31:46 +0000
+From: Yixun Lan <dlan@kernel.org>
+To: E Shattow <e@freeshell.de>
+Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
+	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes
+ bootph-pre-ram
+Message-ID: <20261202023146-GKA26959@kernel.org>
+References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
+ <20261124231909-GKB245721@kernel.org>
+ <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,127 +65,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] iommu/amd: Optimize IRT cache invalidation for nested
- VM workloads
-To: Sairaj Kodilkar <sarunkod@amd.com>, joro@8bytes.org,
- vasant.hegde@amd.com, suravee.suthikulpanit@amd.com, will@kernel.org,
- robin.murphy@arm.com
-Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261113095017.1835921-1-guanghuifeng@linux.alibaba.com>
- <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
-From: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>
-In-Reply-To: <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
 
-Hi Sairaj
+Hi E Shattow,
 
-Thanks a lot for running the tests and for the Tested-by.
-
-Your numbers actually point at an important detail: the flush path
-taking 172546 ns *including the COMPLETION_WAIT* means IRT caching
-was ENABLED in this run (amd_iommu=irtcachedis not set). In that
-configuration iommu_flush_irt_and_complete() still issues
-INVALIDATE_INTERRUPT_TABLE + COMPLETION_WAIT, so the lookup is indeed
-a tiny fraction -- and this patch deliberately keeps that behaviour
-byte-for-byte identical, it only drops the redundant list walk.
-
-The primary target of this patch is the *cache-disabled*
-configuration (amd_iommu=irtcachedis). There, the function returns
-early:
-
-     if (iommu->irtcachedis_enabled)
-         return;
-
-so no command and no COMPLETION_WAIT are issued at all, and the
-search_dev_data() walk becomes the *only* remaining cost of the
-whole function. On the reported system the dev_data list has grown
-to 4334 entries, making that walk 22-33 us of pure waste on every
-nested VMRUN/#VMEXIT that toggles AVIC. This patch removes 100% of
-it, not 0.2%.
-
-So both measurements are correct and consistent -- they are two
-points on the same O(N) curve:
-
-   - your setup: short list (~tens of entries) -> 373 ns
-   - reported setup: 4334 entries -> 22-33 us
-
-The list is append-only (alloc_dev_data() only does llist_add(),
-there is no llist_del()/kfree() in the driver, and dev_data is kept
-across unplug on purpose), so its length grows monotonically with
-SR-IOV VF churn and hotplug.
-
-There is also a second win that applies to *your* configuration as
-well: v2 removes the search_dev_data() call in
-amd_ir_set_vcpu_affinity() too. That path is a use_vapic capability
-check, not an invalidation, so it is unaffected by irtcachedis and
-saves one O(N) walk on every AVIC vCPU affinity update regardless of
-the cache setting.
-
-Thanks again for the hardware validation -- it is much appreciated.
-
-Best regards,
-Guanghui Feng
-
-
-在 2026/11/25 13:34, Sairaj Kodilkar 写道:
-> On 11/13/2026 3:20 PM, Guanghui Feng wrote:
->> This series optimizes the AMD IOMMU interrupt remapping table (IRT)
->> cache invalidation path for nested virtualization workloads.
->>
->> When IOMMU AVIC is enabled, every nested VM entry/exit that switches
->> interrupt routes between guest and remapping modes calls into
->> iommu_flush_irt_and_complete().  A reported workload with 4334 device
->> entries shows median lookup latencies of 22-33 us per invocation due
->> to a linear search_dev_data() walk, even when IRT caching is disabled
->> and the lookup result is unused.
->>
->> Patch 1 moves the device lookup after the irtcachedis_enabled early
->> return, eliminating the unnecessary walk when IRT caching is off.
->>
->> Patch 2 caches the device data pointer (resolved at IRQ allocation
->> time) in struct amd_ir_data and threads it through all IRTE update
->> paths: guest-mode toggle, affinity change, IRQ enable/disable, and
->> IRTE free.  The amd_irte_ops interface is extended to carry the
->> pointer, eliminating all search_dev_data() calls at runtime.
->>
->> Both patches preserve DMA-alias invalidation, command ordering,
->> locking, and completion-wait semantics when IRT caching is enabled.
->>
->> Guanghui Feng (2):
->>    iommu/amd: Skip device lookup when IRT caching is disabled
->>    iommu/amd: Reuse device data for IRTE cache invalidation
->>
->>   drivers/iommu/amd/amd_iommu_types.h | 10 ++--
->>   drivers/iommu/amd/iommu.c           | 73 ++++++++++++++++-------------
->>   2 files changed, 48 insertions(+), 35 deletions(-)
->>
+On 16:49 Tue 24 Nov     , E Shattow wrote:
+> Hi Yixun,
 > 
-> Hi Guanghui,
+> On 11/24/26 15:19, Yixun Lan wrote:
+> > Hi Hung-Chun, 
+> > 
+> > On 17:25 Sat 24 Oct     , Hung-Chun Tseng wrote:
+> >> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
+> >> that stage sets up DRAM. This series marks the nodes it needs for that
+> >> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
+> >> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
+> >> the PMIC rails and the SPI NOR in the board files.
+> >>
+> >> The vendor confirmed that the BootROM itself does not access the
+> >> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
+> >> sets up SDRAM, and DRAM cannot be trained without it.
+> >>
+> >> Testing: all K1 DTBs build, and dtbs_check is clean for them with and
+> >> without this series.
+> >>
+> >> I used Claude to help read the U-Boot SPL and the device trees. I
+> >> checked the changes and ran dtbs_check myself.
+> >>
+> >> Changes in v3:
+> >> - Reword both commit messages to describe the hardware instead of what
+> >>   an SPL does, and drop the U-Boot paragraph from patch 1 (E)
+> >> - Tag i2c2 in k1.dtsi too, as every K1 board has the EEPROM there
+> >> - Tag eeprom@50 on the OrangePi RV2 and R2S, missed in v2 (Sashiko)
+> >> - Drop the Assisted-by tags, see commit 1e035297ffda
+> >> - Keep E's Reviewed-by on both patches, as the changes are the ones
+> >>   discussed on v2
+> >> - Link to v2: https://lore.kernel.org/all/20261017180141.3477743-1-alan.tseng.cs@gmail.com/
+> >>
+> >> Changes in v2:
+> >> - Tag i2c8 in k1.dtsi instead of in every board file (Yixun)
+> >> - Rebase onto the spacemit dt-for-next branch
+> >> - Link to v1: https://lore.kernel.org/all/20261012235624.77993-1-alan.tseng.cs@gmail.com/
+> >>
+> >> [1] https://lore.kernel.org/all/20261021083425-GKA125937@kernel.org/
+> >>
+> >> Hung-Chun Tseng (2):
+> >>   riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
+> >>   riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
+> >>
+> > I'd not put this series on hold, we generally could address other
+> > remains of issue/improvement later. so with
+> > 
+> > Reviewed-by: Yixun Lan <dlan@kernel.org>
 > 
-> Thanks for the patches. I ran a few tests to measure their impact.
+> With regard to mainline U-Boot use of devicetree-rebasing there is a
+> robust method in U-Boot build system for overrides such that we may
+> adopt these proposed changes there before they are accepted in Linux.
 > 
-> Setup: 12 VMs, each with 32 vCPUs and one passthrough NVMe device. Each
-> VM runs a small nested (L2) guest that executes CPUID in a loop, which
-> toggles AVIC for every nested VMRUN/#VMEXIT.
-> 
-> At a 1:1 pCPU:vCPU ratio, averaged across the 12 VMs:
-> 
->    search_dev_data() lookup:            373.4 ns
->    iommu_flush_irt_and_complete():   172546.1 ns  (including the
->                                                    COMPLETION_WAIT)
-> 
-> So the lookup is about 0.2% of the flush path. The completion wait is
-> the main bottleneck here, and the overall gain from this change is
-> minimal for this path.
-> 
-> The change is still valid, though. It removes a linear walk of the
-> dev_data list and the may help other places in the driver that call
-> search_dev_data().
-> 
-> Tested-by: Sairaj Kodilkar <sarunkod@amd.com>
-> 
-> Thanks,
-> Sairaj
+Yes, I'm aware of this, and that's fine by me
 
+> With changes-requested all addressed for v4 I expect the shape of this
+> will be good and it is not holding back anything in Linux kernel. The
+> hold is only due having to ask for what the closed-source BootROM is
+> doing and waiting for this confirmation now instead of having access to
+> see its code directly. There are intellectual property warnings
+> published by SpacemiT prohibiting reverse-engineering the BootROM so it
+> cannot be expected to proceed any more quickly than asking and waiting
+> for a reply.
+> 
+I don't fully understand your concern here, neither bootph-pre-ram nor
+the Device Tree will be used by BootROM, there is no dependency between them..
+
+> If you would like to abandon the approach I suggest of considering the
+> effects of BootROM peripheral configuration as a hardware environment
+> needing device tree description and bootph-pre-ram hints for
+> constrained-memory SPL, then that topic can also be discussed. Please be
+> clear what your expectations are, thanks!
+> 
+As my knowledge, the bootph-pre-ram property is used by the filtering mechanism
+(via fdtgrep) of U-Boot's Device Tree to retain necessary nodes in the SPL phase.
+You can check final result spl/u-boot-spl.dtb.
+
+-- 
+Yixun Lan (dlan)
