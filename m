@@ -1,56 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.109.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209399;
-	b=KdF1E68zJhHCTiW6xoHB5IA+1xVMhDSb39UT0eBE6bTE+KdSJSu5FxfWiqeOAubCM/6f
-	 6gkJl33q+g1vwTkzn4AycGXxY/bQFO9vVMjN5HsMhyJExNYNwibmDa3fIE0UFsSoqBFz7
-	 cOLCLRy1WxcBbPjD7XbYjy3cnBWtLihfaXRufpLVm6yBwIMvqQBb3KPHNEB755ohrxHz5
-	 XV5m1kM8qfEB+/KXO9ORtJHGKO2LQFgbVM82LLd4VIAYCmrYqHJzA9PTMPMQyEAL8EsPF
-	 2wf1mWseuIgs7W9Fv0+oQMjQBw10YmjVi02YyJZbHrE6V9k0jflb209i7t4yOVqynHQ==
+	t=1796209415;
+	b=qpWY0WDuWXA6b7hS9tZDcyMHb81vXXkzNFy8zds5/XEtyVI6GP+L6apnQsosN8oEvynt
+	 Q/0lt6smY59eHOBia1I5CglQgJ5l3va/CJse+C0t0XTsafQQLMNHLCcXmVcRAYMEbnVke
+	 550g8ybWH6KJfBjl0FZzROerOgMaHoeTeOfDGSBUQGEr8k989k8SBot17hGVowich+ytP
+	 5iIbG6h3h9bKJbpGY6j+lKL8LAvyuzJZvnolc8nk3WtG7o1bArB4fd1uqiB9nSw83ZKFn
+	 XxloSGjBZyrRLupwkxm+u4MnI24ZesvJJ0vuZFpio73vd0RylbiFmd/6rGrPKw5adLA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209399;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=LwKOHEkiKeGRIQHpSd8T3f8dx4P+yVhldxbNTMbKKLk=;
-	b=f+HzA3zV9mng3kOzonGZShYWyMbqAE+2VUwv6TboUfUBMYcBioYPConCMEXH8XLTUw+H
-	 5ngzvRmL4jHZqqmzY7Pcug1hDW5vbT9wNKryFkl9fnar66OvuvcH5hD9zG0kfTf770gGW
-	 SrTWrS+WPiVETzIwgSV18UCIBuLJPk2VHTtB4lnw2TTu11MyPqSSXsrurgMI4FI/xUL4C
-	 UrkXv9UdZykPRJclYkkuRzP8CBQ4MzQg+dkDinmDam0Ok1Cvikdq8DhNvkpiq7psaOpSu
-	 enEU982u83kFAYxLBQ0UCT7GyOJ1WQYz2gINaDP/Ip+aJsNuGVRaZOEOXe82ZmWlUCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209415;
+	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=a/sRm77Qt9KESM/YXAnNgT3DLpGs6dM235bB64iTYVw=;
+	b=JimEVlqSvQGysmOpRBp6mGvhVtspqhdbfQ1rklSuvISF1K+H5RDqsoyczTWwV+UgE+Vc
+	 F4zvs4PmV0ieBR1oUAurGxeT1+bze+7+MWoDblO9DdkrmCXNbkJWJmb7bS6e1IRPCjp8L
+	 TqP6nrojSEBeqAsXnkGZ0VQXMM8BAryVMBe/MaxxDomcgDviyyEDQGMttsskiH3c+WF/+
+	 MS6dk6ty21IL+PHMuoXZKRn+Ir/ONKYWpjCvCvSn5fMb1xIH/wU3lWYYlv6ext6NX4LIL
+	 MfIOT6u8gAws1TXR9eyvWz4HqCvxPjACXV2c15XznRp36hpYb/zusxv2anJkcCxyaLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JKTeuCup;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dmarc=pass header.from=toradex.com;
+	spf=pass smtp.mailfrom=toradex.com;
+	dkim=pass header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=U96w9rl6;
+	arc=none smtp.remote-ip=194.104.109.113
+Received: from de-smtp-delivery-113.mimecast.com (de-smtp-delivery-113.mimecast.com [194.104.109.113])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86650606A33B;
-	Wed,  2 Dec 2026 11:03:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86650606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97747606A32A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:03:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97747606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=toradex.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toradex.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=JKTeuCup
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=Lw
-	KOHEkiKeGRIQHpSd8T3f8dx4P+yVhldxbNTMbKKLk=; b=JKTeuCup3oQUJrxWZn
-	ZNg5PkRgiOKUKK4V9xo2ijktuk7G22gmXgg8i1M5FP7SO2XgOr+6LMWQVmpzNYFj
-	wQeKkt3R/kJN6AQFDC9XMX+85pw31S6gYQIGMqFx3kZsoCXshn31DMG1J2Jo17dQ
-	aM0yOtCION2XHv/o2ofMMH9Eo=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-3 (Coremail) with SMTP id _____wCH_qHa+g9rbdpLLg--.41411S2;
-	Wed, 02 Dec 2026 19:02:51 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-Cc: linux1394-devel@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] firewire: core: defer old_rom assignment until kmemdup() succeeds
-Date: Wed,  2 Dec 2026 19:02:50 +0800
-Message-ID: <20261202110250.1641372-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=U96w9rl6
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
+	t=1796209407;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=a/sRm77Qt9KESM/YXAnNgT3DLpGs6dM235bB64iTYVw=;
+	b=U96w9rl6gjPd3WLj0csWbKA+uu3Q/GrYlKEvxC3eCibPdEDfeTV1Xpy6A6vpPVvDSK5e1j
+	un61pApugSg6ylN2n0TFoMrLfunlgSDKQ9E4JOa/ftcyPldx+SlEUqtii5DzoQr9i02/+6
+	FPXiYquhm5Pvfh/n9Go0OAMWaM56WJs=
+X-MC-Rep: binary re single
+Received: from ZRAP278CU002.outbound.protection.outlook.com
+ (mail-switzerlandnorthazon11020093.outbound.protection.outlook.com
+ [52.101.186.93]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ de-mta-41-RFyM5zCbONWaK4vX5EpZrA-1; Wed, 2 Dec 2026 11:03:22 +0000
+X-MC-Unique: RFyM5zCbONWaK4vX5EpZrA-1
+X-Mimecast-MFC-AGG-ID: RFyM5zCbONWaK4vX5EpZrA_1796209402
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
+ GV0P278MB0003.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:27::13) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.10; Wed, 2 Dec 2026 11:03:21 +0000
+Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 11:03:21 +0000
+Date: Wed, 2 Dec 2026 12:03:19 +0100
+From: Francesco Dolcini <francesco.dolcini@toradex.com>
+To: Frank Li <Frank.li@oss.nxp.com>
+Cc: Leonardo Costa <leoreis.costa@gmail.com>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>, linux-bsp@toradex.com,
+	devicetree@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	Leonardo Costa <leonardo.costa@toradex.com>
+Subject: Re: [PATCH] arm64: dts: imx95-aquila-lotus: Add internal voltage
+ monitoring
+Message-ID: <aw_698pxeyT1SzWy@francesco-nb>
+References: <20261127-v1-aquila-imx95-lotus-add-missing-nodes-v1-1-162c7ad8c302@toradex.com>
+ <aw8MZ5D_DAGE-k3r@SMW015318>
+In-Reply-To: <aw8MZ5D_DAGE-k3r@SMW015318>
+X-ClientProxiedBy: FR2P281CA0162.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:99::12) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:2e::8)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,53 +104,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wCH_qHa+g9rbdpLLg--.41411S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7ZrW3JF4xuF4kuFy5Zw1DJrb_yoW8WF13pr
-	WUtFyxZa4UKayrGa1Duayrury5ZwnFyayS9rZ7J3ZIk3W3C34FkryFgry2qwn0qr93tF45
-	JrZxKr1vgryqyr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jp5l8UUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RuT42sP+tsYqAAA3z
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|GV0P278MB0003:EE_
+X-MS-Office365-Filtering-Correlation-Id: c5891cc2-a7e0-4fc4-917c-08df5063e0bb
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|56012099006|10067099003|261028144727099003|261021121427099003|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|4143699003
+X-Microsoft-Antispam-Message-Info: tR64lLXydOPsICckQ8w5lpKlbfo/JD0zucXVj7w3ss3eho/5Ufwp5XNjdQC4Wll5L0D3/Dg7ZZtZKGAVmZSP0DmqRIhbPRi01TMmgVFO+1L6bwswu7DCykAtmc0YYT9gXVxEDWX7qN5oNwYlKf9SFYTJVyERmqmY6Mcvno7fDPC88XyQPYRiDlKEVruUYtYH2Cy+9AdJnNt3uHG4Tb7DQt+9Lx0hx4MPd1uf6ELQlFwAyr6wmpqpi523ikcVBF4oNj4pTsAkHbSJC+zC+mJnA6mH+uRepk0RbsGReb0lKk4eyMKnZBEFyzM5LsmGMS0bJB5LGKkukqA7IAeWDmeXiGOyUh2HJ0dVRbMslipDD2QYnQNxrrKJi78qepu3obBr9izNCJtQYygV+aO8Z9xgM65ycBavuhjvqxSa1cAzOuOTghCuRJ7T6jISKbhBjKwW7z78iBj/tcLF45OLDQ6xVBmhNXp9G+v4Mk2Xgl+uEptnCgwIU9HHYxEArOQNEHJS5HN09Pu6eiy2DAuXcB0Jz7xl6j7MzriH/S2meL+uRoZWTPmtdMT86BBa5fO+NOMB8YEQUW39BMv3Jr4FSHjBc1Trzc6vrhQYw5c1ZKiCk7ZjvpAI/4GskF7BgTzPtpqP9O7asZL7+l5dA3pi1ErAOX9BnzT9a+x9O6zkPY1Iisg=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(56012099006)(10067099003)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(4143699003);DIR:OUT;SFP:1102
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Bp6JM7obL+bnKCXw+Y57DcTvZ5yvJ8xytJc3m5BxqRR1k1QlXeibcOjL7XeY?=
+ =?us-ascii?Q?3MllkhAN1Cfcb7gV+3pv/6xe8IpBsABlPdiTdOCFOYqJeNQjK8zVMYJjFrbU?=
+ =?us-ascii?Q?NqM0IvsR1mzTOewJ1fjNnZtWttP26swFZlGeofo2ZRh82pcnk5ztM/HHfi2W?=
+ =?us-ascii?Q?PBPlGOX+v1jW5swpj/LsJePsb8aKXVKei42KLdzJzYybSQTJwgwEgmbvI4rB?=
+ =?us-ascii?Q?AdGfDTIud7q+IBtF0sw9Oop6VBMLhxkn2Y857CuKbJl8b/EFaLoVZbIVyAtm?=
+ =?us-ascii?Q?OLkdRPnDYpqHLxX26qL/8LrX1J79xwIXpiCnYeUaKhx2hh2nQDtpGxd5CM8v?=
+ =?us-ascii?Q?DLOqP4pELWBhg6euRqXPkCIm7yPbytnNUPbOeS3PFjqO4mJEBOJ7zh1BnHaB?=
+ =?us-ascii?Q?zR0EgZPDZ9VHW0kqSFfezyv59H2a63DsAtQ1ib6X2uGw/bxWfbSHLpAAz7Mz?=
+ =?us-ascii?Q?vUHBULmji3k2mwd/6PyHs199WTiWygMjPvzpu6VxRL2redU9pSsiOdjrc4GF?=
+ =?us-ascii?Q?aguWyOlc+IhThfE566FEcfIxH//gw7Idy4pib0eBaYE3X4xoqyZRhYz1wy0Z?=
+ =?us-ascii?Q?IKjyWJXSIr3+dz5nXlD8NGbpZw+OzpFvIMPUhy8Nh7dHb5kQprDw3yHUCO/a?=
+ =?us-ascii?Q?S1L2Du7ASNDuka1TL1kHW8EC5qThxbpleyB5Pj8+Ka0fMdTHTyZhWMI1y4Ab?=
+ =?us-ascii?Q?q1MSq05bwfdiIzdYL4k04CCAtbTArT4NuNLHXCcGtnC1xVTY4UuJZJp2sGmm?=
+ =?us-ascii?Q?+8VxAVKHCVbC+rKJl7DawrG5BL7u700pPTVAYJBxJ/fA0/JdfTQFmIBksFFX?=
+ =?us-ascii?Q?BEBtqo9O2DhxJYb3/XPGFEHSCMNwNdE2WaiyuLCdxkoPtqEkSI/5AjghqtHC?=
+ =?us-ascii?Q?HNmnlEsBB03zxxHbBAAb7OoAXCybUT3gOIz/2epFffkZLZQAiL8ieysOTGZE?=
+ =?us-ascii?Q?b/HktjsglZCDENoV8DN7wVJfFZOkvelIgXEeZ9FPAL5nfasKGL8jM0fJq8Oj?=
+ =?us-ascii?Q?GNGKzA9EpSuwGnDnhXgH8FISsBGCrpQAQyiCchPWRZpdW25TaeOOL9iT5O9d?=
+ =?us-ascii?Q?CDJTtmEGuIooNaqXKcP09eaCEGoyM6NZQCwkBIMs1Qupj12KvhmPIKeFx0W+?=
+ =?us-ascii?Q?XP9VA/seuv+wtvKdoeLyXT7Q+9Dca2+z3q1IfLF1pAvy/TITtv5mt7c4czGh?=
+ =?us-ascii?Q?tyfB1MhmgFxxdJIyWsP2HbD9HdLnsKarWIpUtjpYHNTJ5U805vEgDVrEzE3p?=
+ =?us-ascii?Q?Pxhq3RB9JBgjBiv/6ee8defIfBZMzmtJPAB1IBd36KUc5cz5Zk2NtPfiS7tn?=
+ =?us-ascii?Q?dZKT/p0qISLp/3LCQiNu2cF/USTev/Uy1pRJi4Z1iRq2Ea/JfC5LrqyxREMQ?=
+ =?us-ascii?Q?5raQZsLLK+P67kKMsd+bNXSl0sDhNM/uTe2qN0taOocX2C/3dX7EHfB9d12V?=
+ =?us-ascii?Q?4Qv9MHJZ2YiuMhptNxL1eNMnbiPDT5gRJPTNqFV9JnY4Ft6pmjA8wg1dzSP5?=
+ =?us-ascii?Q?yr+LE2sLDvMpo/7rjgXBK8OWY47oIKqQm2lTDuNLnwKoplte4YCN6m6otsY8?=
+ =?us-ascii?Q?tDrE0JxSfVl/F444JSlF8KqGLJpwepiFGRzYQAZ38w+KntR7ej0u/5mmpf2k?=
+ =?us-ascii?Q?hIUIpZhjBatK87qYDWGcpib6QHXm7q47zvWOiHOCzINmGm4vYi8rzJqVR8/4?=
+ =?us-ascii?Q?tu0edaURd1pVmClW4qBHD/UYCrCgEE09/PfLH3I2TM8F/v9wwf49+olgp7vI?=
+ =?us-ascii?Q?OZHmwwXCIvowezQyHKoxXXxb5sWNJ/I=3D?=
+X-Exchange-RoutingPolicyChecked: XFhdZU9JAyuq+fZayrJABkIsSzSQosK8ARJFmzKWNK4b6+3V+juiVSSZn5vl68s7Rezv4SJbaZBmza/dPHNbDIEKaiaLmloFyQxidmSvt/4ne/fysbJWsLvBCg9a3IpzD5uQGBLkHJ/TCCuCunTm4Qs0lIz3zw8M4kcFhx4ysrqdON51sO8QIS8JI6XAV+Ehq6BhWn4Ay9p6QWSPGUDxNAhtFGTA/ES2wUtBEIMbI8ViGvdB1niMpuk6swDUAonRXLSt5DX8pmHq4tas1YsB64h5l/YF49kvytFkDiz0gb/nzz9EzlvU8hRveIv9x1QaJa9JxNCbP4p7HIwy8gdwYA==
+X-OriginatorOrg: toradex.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c5891cc2-a7e0-4fc4-917c-08df5063e0bb
+X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:03:21.3298
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: pJ0jUK/3ymNPJSEeqWviKSfjrNlR7xe1+Hnd2t7z5XP9CtXYYbyjpaf4ABVslCt1q1ZqlrtQ4xbPbIIJLNN7xvUkyRXNiVzVlcZX0DFYHMk=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV0P278MB0003
+X-Mimecast-Spam-Score: 0
+X-Mimecast-MFC-PROC-ID: 4s_L608c-F2Dd1m0x_ot31bam8MmxRziQWWbWUZK5EE_1796209402
+X-Mimecast-Originator: toradex.com
+Content-Type: text/plain; charset=WINDOWS-1252
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-In read_config_rom(), old_rom is declared with __free(kfree) and assigned
-device->config_rom before calling kmemdup(). If kmemdup() fails and returns
--ENOMEM during fw_device_refresh(), the cleanup handler frees old_rom while
-device->config_rom still points to the freed buffer. Subsequent config ROM
-reads (via sysfs or refresh retry) then hit a use-after-free, and
-fw_device_release() double-frees device->config_rom.
+On Tue, Dec 01, 2026 at 12:05:27PM -0600, Frank Li wrote:
+> On Fri, Nov 27, 2026 at 02:34:52PM -0300, Leonardo Costa wrote:
+> > From: Leonardo Costa <leonardo.costa@toradex.com>
+> >
+> > The Lotus Carrier board routes its 5V, 3.3V and 1.8V internal voltages
+> > through resistor dividers to ADC_[123]. Add the voltage dividers so tha=
+t
+> > the internal voltages can be monitored.
+> >
+> > Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
+> > ---
+> >  .../boot/dts/freescale/imx95-aquila-lotus.dts      | 24 ++++++++++++++=
+++++++++
+> >  1 file changed, 24 insertions(+)
+> >
+> > diff --git a/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts b/arc=
+h/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
+> > index 4ae600636106b..7c20df249eb20 100644
+> > --- a/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
+> > +++ b/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
+> > @@ -34,6 +34,30 @@ dp_1_connector_in: endpoint {
+> >  =09=09};
+> >  =09};
+> >
+> > +=09lotus-1v8-voltage {
+>=20
+> I grep voltage-divider in kernel tree, mix use *-voltage and voltage-divi=
+ver*
+>=20
+> But I think voltage-diviver* is little bit better.
+>=20
+> can you rename node name to voltage-diviver-1v8?
 
-Defer the assignment of old_rom until after kmemdup() succeeds, inside the
-fw_device_rwsem write lock where device->config_rom is replaced.
+The name here is also the one that the user see, when reading it from
+the IIO subsystem. I think having a name that is generic, but matches
+what this is really measuring is better.
 
-Found by LLM-assisted static analysis. Compile-tested on x86_64.
+This is a measure of the lotus board 1v8 rail.
 
-Fixes: b330f98ff238 ("firewire: core: use cleanup function to release cached configuration ROM")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
- drivers/firewire/core-device.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+IMO the current name is generic enough, and help the users more than
+your proposal.
 
-diff --git a/drivers/firewire/core-device.c b/drivers/firewire/core-device.c
-index a68100d3d..130c15b07 100644
---- a/drivers/firewire/core-device.c
-+++ b/drivers/firewire/core-device.c
-@@ -797,12 +797,12 @@ static int read_config_rom(struct fw_device *device, int generation)
- 
- 	device->max_speed = speed;
- 
--	old_rom = device->config_rom;
- 	new_rom = kmemdup(rom, length * 4, GFP_KERNEL);
- 	if (new_rom == NULL)
- 		return -ENOMEM;
- 
- 	scoped_guard(rwsem_write, &fw_device_rwsem) {
-+		old_rom = device->config_rom;
- 		device->config_rom = new_rom;
- 		device->config_rom_length = length;
- 	}
+Francesco
 
-base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
--- 
-2.43.0
 
