@@ -1,85 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.186
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220002;
-	b=LyIjFOYvgcufQixZVdvhu+l20w9443urF4NPVMSxbUVSpFhXBTk21+UGzrppQkYyR0if
-	 jOEilLD+Wp4PIGaDI1QeKxi98qiESPsFBdmx5hNCpxYOCt8pokR4xfpjteV9VN6MKPtEI
-	 OsM6lVzBGa4gCO/tCBM7CtYKFPtd2MjB5YRDManSWSz76aR74z8LOquUSZT580zcwNOvR
-	 qOSPRlpqaW5gYjU7pMbxUTcizABx7LCjWXhStTEKZmoiXKUDnJfnSOAPa94k5PSjVfi40
-	 /gHZVdXjcY4Z86M4DwAkfMBPM4FBZb+AT5xkifdXbslQTVklIdlV3SfwdlnhB0kxlzQ==
+	t=1796220065;
+	b=DGz0C31G+ulvlOVW+svMwuxNa/ZgrEa0LwINSCqCLxmpCUl3pX+Lz09eshWMYVv/BkX6
+	 rxTPukTWN1PAt3enY7M2LTulo5bW5Go4NbtkSOEo8LXk8cIDksdxrWo7J55GMZQkW+rh1
+	 tKgME7vPJd7fJ7Ags8QyZYFNJijtTZqjgBRyh0jQ8JLOdK4DNh1b/PfVKfrSeKTutG+vn
+	 y1U0K6ihBzy79YBPOAkLafWkwnnnyrpMvHQR0x7jlQSPJI6QNVvFhh7IhswuOwKmxM2IO
+	 XnrD0ZY4r9rmnf2xZm/UV0rS5ddoFJRS2o4QdigJ44NNlJZutszQlgkYIv+/CarW1lQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220002;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
-	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=aSzBjZuwkzcqHjAlOWasFKa8+JO8Pwxb7DWz3D+ngvA=;
-	b=i5cVUP/UBnIhEF1f9HtJlenVOtuM9r5TXc8hODQDTrY2y11ClnyhgmovYDfjzTEpCrV+
-	 K+3EhP39mVnqfMroejTn0QF8DLK3L8CYlkaaNllXsvZW6uglyj4h0obcvd19VGXTHTHeU
-	 3MESY25S08NF6jtPiFK+hvg9br3HbceQvWngi+6wCkXFYsGAvJ6ESzl7UAhh51wDDH5Qt
-	 1QDXYoxHSn4KZ3fIHCW574pMDcF9LRkLVhnp/oKjBNcMV83cIN3QYQORsUDFzAMKVIPez
-	 34Fdb/edDeVAxRvSaxeoGiCB04p6Un9B9RNl4Rh7P9pdGBlFBP6fej+xME9GWHAz5/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220065;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eLw0yBXGBIB1iDsTbIelmsoUF05VZSqFZMkfxX44WoU=;
+	b=YsIizX9qjVawC5TfOwKklcbCCnFob6RU/cDSFbA112WWXvlezHEoLb/ncF1ztRxek5sv
+	 VBLPcbZyihBlF9MMOiY4ETZLCiMNIkzzZ67Os9ZS7s2qnNZ66uK/h3vUXpHUFjeG15bm2
+	 //ipe6RCaBFZUuEouX4a7oGKd7NhdRpsVzuvoaTkHIVxZ5lMXqzEQdh+Iy2I5xiqJNT8S
+	 j5FRjqYzrN4PP3qzo+38KPle3I3PYptfgsz3uBNb0NhozzfNxecObQmN5t6dIJFGqk25R
+	 Ycr3UqnjTRKtuiLlhVUCG+faR0w57ytkxYhPfQIxnRATTvJZSgJfNRJBU7AMHFocA7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=uFAV01Xo;
-	arc=none smtp.remote-ip=195.121.94.186
-Received: from ewsoutbound.kpnmail.nl (unknown [195.121.94.186])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01207606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:00:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01207606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="o5NLle/M";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4250C606A31A;
+	Wed,  2 Dec 2026 14:01:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4250C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=uFAV01Xo
-X-KPN-MessageId: a67b823c-ee58-11f1-b88c-00505699b430
-Received: from mta.kpnmail.nl (unknown [10.31.161.190])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id a67b823c-ee58-11f1-b88c-00505699b430;
-	Wed, 02 Dec 2026 14:59:54 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.190])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id a67a9c4f-ee58-11f1-92bb-0050569977a2;
-	Wed, 02 Dec 2026 14:59:54 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=aSzBjZuwkzcqHjAlOWasFKa8+JO8Pwxb7DWz3D+ngvA=;
-	b=uFAV01XoIsqZaSoeN4S2FA4PAeVc7UaQYId3pHFF107S5MfuctQmDYfRrzaTSRNx/RzvsVsYYIoqk
-	 3bwlzgtV5dtRl+UeVZrceTyU26jQHiqi8WBLmaTWGBHZ303DRHsCW6tpZccghVDKGCJG24fs18547N
-	 FMOh+55v7ieOpd5ddzawUBFtu9bR0+SHC5c99A7YIUbAKCNynNmK0OimX2/6L04+aYKhfEb5RSNes/
-	 jxBCJQCrBfwOYTuezsewR3WPQsPO3I764np1oiTLHxDVsvkM1OUKeNS5qprVYnxo3Soe/YWQyUns/d
-	 SgMeiCLSHe6cyUD2hTfjjpnHUFNZhgw==
-X-KPN-MID: 33|D/TAjJPToTseAeV+YA9EhcbhS35TQEf6dY25mNnUTCRau+y7nop6uwMp/N8GCwz
- /Fzi/jNKFgn1p99FtwVXNIVwdwqcr5q5IPy+XUlT9Nmk=
-X-CMASSUN: 33|rBafmJvMqt9Y55lfpe7VQMAINgJIgAN6cA0j6vXWH1oWNIVbIffmJ6A1HsmNTr2
- Cl9mV4T7JaY7u049wIBFSjw==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh01 (cpxoxapps-mh01.personalcloud.so.kpn.org [10.128.135.207])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id a670e022-ee58-11f1-94bb-005056995d6c;
-	Wed, 02 Dec 2026 14:59:54 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:59:54 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Christian Brauner <brauner@kernel.org>, NeilBrown <neil@brown.name>,
-	NeilBrown <neilb@ownmail.net>
-Cc: Askar Safin <safinaskar@gmail.com>, amir73il@gmail.com,
-	cyphar@cyphar.com, gregkh@linuxfoundation.org, jack@suse.cz,
-	jlayton@kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org, shakeel.butt@linux.dev, tj@kernel.org,
-	viro@zeniv.linux.org.uk
-Message-ID: <1382016122.3487628.1796219994211@kpc.webmail.kpnmail.nl>
-In-Reply-To: <20261130-sehnsucht-telefon-packpapier-47666eef34e7@brauner>
-References: <20261024213539.1307600-8-jkoolstra@xs4all.nl>
- <20261125062146.940336-1-safinaskar@gmail.com>
- <1709003566.2632299.1795599064030@kpc.webmail.kpnmail.nl>
- <179559977412.1728055.14071803405199089608@noble.neil.brown.name>
- <1119017860.2578021.1795602566314@kpc.webmail.kpnmail.nl>
- <20261130-sehnsucht-telefon-packpapier-47666eef34e7@brauner>
-Subject: Re: [PATCH v8 07/12] vfs: short-circuit MAY_WRITE access for
- O_DIRECTORY opens
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=o5NLle/M
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id C55411570;
+	Wed,  2 Dec 2026 06:00:58 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 1A44C3F7D8;
+	Wed,  2 Dec 2026 06:00:53 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796220061; bh=5+pev01pM+1VzPLyOyEVSN6Vc5JoSakPW9eGmB3DmdE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=o5NLle/M3qoUtP2y9BglU15y7nKUSJF2L7jNfNojJnKsPcZRSymOS287QXxUyiKKF
+	 Tw60KpP2VJ66iK9kQHeHYDlJSLFNoZmv+ZuQp+SX1PjCfEgvo3iy9XinAnng+KE7v4
+	 HAKnlIuMCweZzMFIzjbjbz1RTg1Ks1yJZY4wg3I0=
+Message-ID: <6ffb6f55-c224-4c1f-941d-48b518a19c0b@arm.com>
+Date: Wed, 2 Dec 2026 14:00:49 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,24 +53,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled
+ while in use
+To: Koichiro Den <den@valinux.co.jp>, "Joerg Roedel (AMD)" <joro@8bytes.org>
+Cc: Will Deacon <will@kernel.org>, Magnus Damm <damm+renesas@opensource.se>,
+ Jason Gunthorpe <jgg@ziepe.ca>, Lu Baolu <baolu.lu@linux.intel.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Marek Vasut <marek.vasut@mailbox.org>,
+ Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, iommu@lists.linux.dev,
+ linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261105024910.1879230-1-den@valinux.co.jp>
+ <aw_TgBABUBI3r-GE@z790sl>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <aw_TgBABUBI3r-GE@z790sl>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
 
-
-> Op 30-11-2026 16:10 CET schreef Christian Brauner <brauner@kernel.org>:
+On 02/12/2026 1:24 pm, Koichiro Den wrote:
+> On Thu, Nov 05, 2026 at 11:49:08AM +0900, Koichiro Den wrote:
+>> Hi,
+>>
+>> Removing one PCI function can disable the micro-TLB still used by other
+>> functions, causing their DMA to bypass the IOMMU. This series leaves
+>> shared micro-TLBs unchanged on device release and cleans them up when
+>> their domain's context is destroyed.
+>>
+>> v2 was retested in the same manner as v1 (with the Linux PCI endpoint
+>> framework exposing two functions to an R-Car S4 Spider host, by removing
+>> an unused function that shares a micro-TLB with the remaining function.)
 > 
->  
-> On Wed, Nov 25, 2026 at 11:29:26AM +0100, Jori Koolstra wrote:
-> > This is best probably. The counter is that I wanted to change errnos as little
-> > as possible. Now you get at least something that could already happen when
-> > you did a normal open(O_DIRECTORY). Were this designed from the start -EINVAL
-> > is obviously what is needed here.
-> > 
-> > I dunno, not sure what other people think.
+> Hi Joerg, Robin,
 > 
-> EINVAL is fine with me. It's an invalid flag combination after allafter
-> all. I'll fold that in and update the selftest.
+> If it looks fine, could you please queue this on renesas/ipmmu for 7.5-rc1?
 
-OK, perfect. Thanks, Christian.
+Ah, indeed I had looked and thought "yeah, that looks pretty neat now", 
+but it probably helps if I transmit that thought beyond the inside of my 
+head...
+
+Reviewed-by: Robin Murphy <robin.murphy@arm.com>
+
+> 
+> Best regards,
+> Koichiro Den
+> 
+>>
+>> Best regards,
+>> Koichiro Den
+>> ---
+>> v1->v2 changes:
+>>    - Move micro-TLB cleanup from device release to context destruction,
+>>      drop per-device reference counting. (Robin)
+>>    - Drop v1 patch 2, as it is no longer needed.
+>>
+>> v1: https://lore.kernel.org/r/20261104162251.1749998-1-den@valinux.co.jp/
+>>
+>>
+>> Koichiro Den (2):
+>>    iommu/ipmmu-vmsa: Propagate errors from iommu_fwspec_add_ids()
+>>    iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled while in use
+>>
+>>   drivers/iommu/ipmmu-vmsa.c | 42 ++++++++++++++++----------------------
+>>   1 file changed, 18 insertions(+), 24 deletions(-)
+>>
+>>
+>> base-commit: 528280c12a26c9da2449c42c5ab4a5c4fe6dbb9c
+>> -- 
+>> 2.54.0
+>>
+
