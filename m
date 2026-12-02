@@ -1,105 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211663;
-	b=ljoGE2R+xOytJP7diviyugdvqS+MLCaIdTXRlKbKt7/hRyiU9Po3PB/3pGG2gshBoB0S
-	 7e8VKhEySaNi6peRGu/i/SFwDEM0wx6KbVEwh/KQCVcs9zEi+Mq+Rki6I76sMm2mS53BD
-	 g8wllT96iXrTXwbA0qbeOytWCQvHLfpxJftDht2QOgKa00VGEuVozd1oVyTldI6cDVjni
-	 FBTMviWlN016mkJ8AF3XrSIN4e4J/Rj8Za0iozhBP6c3kMOpHD2WIlfrjyZTJbDuoVJJC
-	 A4msvD3thBzRMndiT2/Fcp9hx41Dw1UIJbhhUVBSBUn/Mst6F1mc2Q0ngzE1U8wo6bg==
+	t=1796211707;
+	b=QgpBK+d9nTeLyKzbIK7zYU2Iigtt8ShK1KbXkj9rA5d5ln7J/M6JEFWiFwZy85WjoGC9
+	 kMZfZUspClsoV7TEtHxTyPu2BAEETB+KPWSzQT35gNM7HHIS6EXIlcVly4IUoYvJm1cgF
+	 duotci0lb9p6QPbrA5ka2sknIAwLvfxLw7f22qrkV48knJEFUXPc1W6poSHGcFP4mgwJi
+	 GDocnOEc3ll+Z9dra93CA29dfyFbHSmw+kSnQ+iTUd7hIwkaLEgrJFql2Jkwy+6yNmle8
+	 j6X7pwx2z8hAercVqY/9n307LACvk7nbtlyUSvNka7uXAvAW9ReEbM35pTy15IxQjGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211707;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To:X-PGP-Key;
-	bh=dUkByFxYNi5rAIhZIcFjRiGIWXtp2onrsAQb/l/xaAs=;
-	b=gW1kMDcSGZdIEN6ZmcxtFZFEFKUs/FAwNwgbMq7dePK0xXeKYb8fbLX/OWy6eZ7I+Dz+
-	 ib8cqTgwRbCR0UKEzO8iWNWNDQqyIKnLXT5tvTNc0H9RghpVXs4JE8dL1NEd8tybi1pna
-	 UpMrZHiRnKvD7BoHZIxHJ+IZ7wPdtM4bN32dIn2RkssfikUPWLrCumIX0+d/2zGJvGEI5
-	 T4ZVrtZMqvwGcJ0TmpvIR/lBhNMXSVVYIC6lOyUW2lcizHOUNBl0ZJ9mEQqnkt7DwKAqo
-	 R04AC8unWyrpHU0JkAUzvXQYxRM+NF6eYZiX5LGUzf5kgx3+Gw10UetDh3hxAdJO1bg==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=X56bzjTqyGmZuluCEVMYXskdJ0C3OmvHEUgFFRTsorQ=;
+	b=zQoAE4z+yDq+zPaxlhM8BrxeYUYWu9Xdz5pBqiD6uQGpbM50KVFE0AUQmQ4hagHMkIAK
+	 sKzM/z1ZZRrHYGOhqNLWMd3JdDITbwMqIZKQftn4a6lt/tmawf6XvRA+JZPqrkybGsDqc
+	 eZjOLMTyojCPht997F/EdQ+wUBfHGYphloZ3DNUJbjCNtoMJVLkuqLta9TtruRrVxmbOk
+	 uDMEHhByB0jdO4A7wntEm1ANflpb16VX2JhA26CWUPm7YDt9KiC2WI/xupa3fzAO5v2vY
+	 QW2sQTdJxTPHAblvCcT6nwPPppMnV9XPydqHdOw1EFHmNdMuSXnRgHjw2OeQ+Q5a7QA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4CfQvWz;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKKpWRet;
+	arc=none smtp.remote-ip=74.125.227.128
+Received: from mail-pj2-f0.google.com (mail-pj2-f0.google.com [74.125.227.128])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6DB606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C6DB606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F218E606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:41:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F218E606A325
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4CfQvWz
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso4765174a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:41:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mKKpWRet
+Received: by mail-pj2-f0.google.com with SMTP id 98e67ed59e1d1-3b094d5f1b4so2320595a91.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:41:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796211662; x=1796816462; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1796211706; x=1796816506; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=dUkByFxYNi5rAIhZIcFjRiGIWXtp2onrsAQb/l/xaAs=;
-        b=Y4CfQvWzguYi/FjmQ1Zi6WQCnj5nLc5Y80SJ58HsUPiGdVJLb8m3SxRUrkyoYBOPyU
-         YujPvj3xnrAjyndl58VdsaWwKxeDj/d1s7F/7028Td2nDymXBzmCQbuelrhtCGVaCzsl
-         pgPTY1IDn6o7x9c/g0yWEFOi9OY4N/c7ZjjvDA2LNzEqESbebzX5i0lV2K9BUkfPQACK
-         tuMb2IPxZ277JzzhD9ErKGEcB4+lVbb6ewWw0nqjywa2ijD+uIj9sEXT9dR1V9NgpsFY
-         pEhIKnbXpvyrqgD/wx09X82uiJ2uMAAL5CtCqI6+HAgHCX2VSVgLdRGKX7YVxwpa0s6R
-         DECg==
+        bh=X56bzjTqyGmZuluCEVMYXskdJ0C3OmvHEUgFFRTsorQ=;
+        b=mKKpWRetPb+7Ne/vvUnWc3n/H6QLGv69qvRkkvoFlPP46CBy8MV1qcDHFSXakHCrYP
+         cOTx2Wks790HrxfL0gu+0Pm4jnnc89/3VptLK4tqWuP7TItekUKNLpU664edpPFBJn/9
+         mmlB+CU7VdvfGs95JNmwVHoAojXCA/A86N11oauTphzqh1HnvLuMEcEum5p6b81GE9hJ
+         m00aWrYrgZbLxDkUQBIQSg9CHehpm3qOWq6MMRqCsVIwzvP1Kbe4xxCOSPLQImptydaU
+         LwmkQhQXS0jjrSHH4PnkM8ckFrR+JpPnR3lmX7O6O+UevLrIKrgWS3Li22KXuQvJJxuY
+         YMWg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796211662; x=1796816462;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1796211706; x=1796816506;
+        h=mime-version:content-transfer-encoding:content-type:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=dUkByFxYNi5rAIhZIcFjRiGIWXtp2onrsAQb/l/xaAs=;
-        b=GSk0p+IHIad6LJpyz5fDVZd1wLWbyofrZubNZz6/OPBfoR0mPTQnjQA/5RFGeY72se
-         PNeBW81swANs5Ge4KfKytWWBteKJO0wA6J64CUeigXC2NK6+pACW5ptS3wWjIyqf2Q+Q
-         1Rla6i3jVC6WuMEUvZ3yjnWuiECAfK7wC9dZwDoLDuJ6SaSuRg0Ki7fqiD19cOZv/V3h
-         kBjQ/HqfLAxw/2AxXfkbrZKtisIlu3rz+4FNngLgLGfwfiLnoccOOeplVVurwun5iDhf
-         qHH36oxS+jZ6Jb/tr9Fu7QTIzwdoYBVCf+Vhv0s3zNXy9lpqHvwgYadbmw+BAFcoiyK3
-         9lTg==
-X-Forwarded-Encrypted: i=1; AL+hErFA2J0gm5qgANM18uhLkL5Yv4v1NmwwEhGQTTDElvqYPYSF2MVpKoBGiYLU/cCRFRaIaaZMuY621B1KQZw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Qp/mgPnDEkaoF2J99zmFYhV4hNcWAnb768BN2s8WBDd2dkA7u
-	llsF+Jyx9NRsXXm1s609TkrV0/CYwfvXFDSOOQVrnser+FLZiVnCh3th
-X-Gm-Gg: AZFdTZdLp+Y/e6SGw8345sffix73eS5xckp/LzYuSxxt7F14HRt6cvsXx3V9A3lgWv8
-	3r+3GE2h45aceDENSqNQKRR2U/jLX7IR6ixtMRHRP2zCFadGLL42OiSxRcNhFVkv6WNSDjyyx4I
-	22l7trNHNDcyRjyufRKaJB1jxn237VloKYNXKVNMJoxYk81sC8sRr2biEhwI8EGobIldlL+qYGo
-	YUGVRarGdE5IkBISg51rYnVx6smbnYB5U05wf5OyJtJFL1Nn7FXhEKoH2o+zCSc7Cko8iRGhS14
-	h+UnBqwlvsyTgW6CdDuFo6ZAIH8/lEkBP3A7DHyD3lPu2s8CGReCZFAVKUoSSqC8kMRiuOcSU3V
-	hokeDJ7kJjweEEmw7CoMYkU/3EKlX2mpvFpSmtoJtEZ4ExBRcjgQOWw7//h9qjRnezgBSCopCsE
-	j23j1AQyvwYhZdKoSbFBeuNov0A9daF/wARMgBCPT7eFlgXj+qwX4BokVMxMPcnRXOoUGwGKPir
-	9fUx8OEMB6DxEesApaSrrlmn8W6r91NPa0yx216InPokCCnDSfhr2rDcU1VhAN1VVj2Isx7TRTC
-	O6jPagUdaS0h/lNMrCLFgBzfN6KT6iFh2ECpiOjRKRQYlHsu+W0SZfU97qvH8tcC
-X-Received: by 2002:a17:90b:5303:b0:3b4:41a8:7850 with SMTP id 98e67ed59e1d1-3b441a87c7bmr35543642a91.6.1796211662219;
-        Wed, 02 Dec 2026 03:41:02 -0800 (PST)
-Received: from gmail.com (gia.grisge.info. [67.230.185.89])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ecbd0bsm65285647a91.15.2026.12.02.03.40.57
+        bh=X56bzjTqyGmZuluCEVMYXskdJ0C3OmvHEUgFFRTsorQ=;
+        b=dAOtpYBjDkguK1ow5RgKNtP9KbIy7zuPDo69w2cKEuqVoi+QzQzNHayJQi0Ryv87uR
+         X3ghl9d//o2SFg5/M52t0V/MzP5boqfo7xgWQ/Nobm28qREKU54GjNUim5J24NCHNECP
+         D3JsplEbV8g3jLITjNrFDU7riCnHMCKTQNhg1qq0ZdoG2bbBRnkL9g1Ee+Ae8l+3VEvM
+         elYIxxsfi3qFPlxgxc/pbK9JmDmAFrSqvXzswIpJ5BEo9ClYwGpcCZihBthWLmV3h1KV
+         QOGvKh6uPxGW/zF4z5HUEKws8tE5AtdPyEIaqUdp88/v1+yR3ltlFNoFcDFd6VeAaAiX
+         tIGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGRwvY3EwFMQrl4lXHRzlhfvWRSnxkXTvkvZhPSaJYMZohQzyLhWmkM2kRdRCF2i6ZX43vsrfZHZZuiXvc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+S/t1PNA+qWXDS6QD1UAXumk6Nfrj2btCdxtXhidINKWOk6hHu
+	srlWSWfaFgLWQ6oL4tJjmZ1iKdzfbtweKMig0C0TtFbHGxOWMamkd53w
+X-Gm-Gg: AZFdTZccS2F0rFGIa4EHQk4WXiYy/Q8vle6eUvdp0UDQrumWCwQzpONfVssj+QLDNI0
+	q5+gKfpohjJtSM05ksv5eYuxXXV28iIgXuUZTmRKdos97r0gk+NtvfUnjn16nTUzNJhN/9vjyQn
+	2YpMoIF0a1HPghzTzlPvo/qlleLtPinUzitskGF6yiZKYezW4iGF8aWZVr6ApJ4siObx4BlYJMj
+	AsG1IyQnoTJVM1Tfi+6+rPcOscR2dPFkU4Urjvnm+aXVJOWEX4SR9f01rsTpKtdSvNeSXGcqB1V
+	0OnLUd32507n3ZAkQaLjs/1SV+FqlGSTa/GaSPslq1ncWQ+kRQHuMrhCCWxdhY/tvdPFCtp84wc
+	uH+P/H30tyjhAz9pD816Xju0NzQLUMMvRbQ+zBOqVVGLDsy0hCLvVs3pfOiQ1QGDACQJL66d85R
+	wIDtzYBlifcdLDp3DuFGT02UR/OXxS6Nta+c3+LTxhldMOkGEFRi0+VKg3OkDEJk/R8g5jUnqk1
+	FYKgmd1TY6JFkvLdLBH/MuGhAYgEdaiuShmB9y9P9C7WQUmyWaddfFIIgT/FgqzGkpooWFnFJLW
+	GJExSelgfqgsq4FQCU97SjHe6l+GNlEl55O8S64T9GgorwkDWSe3KKqoRvOE2A==
+X-Received: by 2002:a17:90b:4d11:b0:3b4:d00b:d0b3 with SMTP id 98e67ed59e1d1-3b4d00bd2cemr30988086a91.51.1796211706077;
+        Wed, 02 Dec 2026 03:41:46 -0800 (PST)
+Received: from localhost ([2403:2c80:17:1e::2032])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b44b8c2fcesm23931138a91.4.2026.12.02.03.41.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:41:01 -0800 (PST)
-Date: Wed, 2 Dec 2026 19:40:54 +0800
-From: Gris Ge <cnfourt@gmail.com>
-To: Mattia Rombi <mattyro96@gmail.com>
-Cc: Andreas Haerter <ah@foundata.com>, Felix Fietkau <nbd@nbd.name>,
-	Lorenzo Bianconi <lorenzo@kernel.org>,
-	Ryder Lee <ryder.lee@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	stable@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>,
-	Sean Wang <sean.wang@mediatek.com>,
-	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
-	Devin Wittmayer <lucid_duck@justthetip.ca>,
-	Stella Liu <yu-ching.liu@mediatek.com>,
-	Leon Yen <leon.yen@mediatek.com>, linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
-Message-ID: <axADv8ay6IjAzhR1@gmail.com>
-References: <20261025140123.12056-1-cnfourt@gmail.com>
- <20261106055710.222567-1-ah@foundata.com>
- <179620767096.34185.3417221790955648382@gmail.com>
+        Wed, 02 Dec 2026 03:41:45 -0800 (PST)
+Date: Wed, 02 Dec 2026 19:41:37 +0800
+From: Cody Kang <codykang.hk@gmail.com>
+To: Encrow Thorne <encrow.thorne@linux.spacemit.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Yixun Lan <dlan@kernel.org>,
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>,
+ Vinod Koul <vkoul@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>,
+ Manivannan Sadhasivam <mani@kernel.org>, Haylen Chu <heylenay@4d2.org>,
+ Michael Turquette <mturquette@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
+ Brian Masney <bmasney+clk@redhat.com>, Philipp Zabel <p.zabel@pengutronix.de>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yao Zi <me@ziyao.cc>,
+ Uwe =?utf-8?q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ Guodong Xu <docular.xu@gmail.com>, Icenowy Zheng <uwu@icenowy.me>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>,
+ Sarah Emery <sarah.emery@canonical.com>, Ze Huang <ze.huang@oss.qualcomm.com>,
+ Dmitry Baryshkov <lumag@kernel.org>, James Morris <jmorris@namei.org>,
+ dri-devel@lists.freedesktop.org, linux-riscv@lists.infradead.org,
+ devicetree@vger.kernel.org, spacemit@lists.linux.dev,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ linux-clk@vger.kernel.org
+Subject: Re: [PATCH v4 00/16] drm/spacemit: add SpacemiT K3 display support
+Message-ID: <98410ce2-7a6f-4645-9081-6dbf41da0164@gmail.com>
+In-Reply-To: <9931b8ab-7960-472a-a966-3599e3dce32e@gmail.com>
+References: <20261129-k3-display-v4-0-ce6cf7988202@gmail.com>
+ <DN90EP3HICAS.2V5E55RXWCDYV@linux.spacemit.com>
+ <9931b8ab-7960-472a-a966-3599e3dce32e@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,62 +121,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Z2Z+q7R9NwzMhjQU"
-Content-Disposition: inline
-In-Reply-To: <179620767096.34185.3417221790955648382@gmail.com>
-X-PGP-Key: https://keys.openpgp.org/vks/v1/by-fingerprint/48FD6FAE515A77B48436821C8789567B8715CEBC
 
---Z2Z+q7R9NwzMhjQU
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Hi Encrow and all,
 
-On Wed, Dec 02, 2026 at 11:34:30AM +0100, Mattia Rombi wrote:
-> On Fri, Nov 06, 2026 at 05:57 UTC, Andreas Haerter wrote:
->=20
-> The aftermath was the same as yours: WiFi never came back, the reboot
-> hung on services that ignored SIGKILL, and the machine needed a forced
-> power-off.
->=20
-> I have no reproducer and have not run the patch, so no Tested-by.
->=20
-> Thanks,
-> Mattia Rombi
+On Tue, 01 Dec 2026 19:33:30 +0800, Cody Kang wrote:
+> I tried your reproducer on the two monitors I have and cannot
+> reproduce it. I would be happy to talk with you off the list, to get
+> your logs and to send you a fix to test.
 
-Hi Mattia Rombi,
+A follow-up for the list. With logs Encrow sent me today, I think the root
+cause is clear: when the ViewSonic VX2762-4K-MHDU wakes from standby it
+drops HPD for about 1.4 s right after link training starts. The driver
+does not start AUX transfers while HPD is low, so the training fails.
 
-I have a consistent remote reproducer script using CSA(don't want to share =
-out
-publicly) and confirmed the fix of panic. And also have been used this patc=
-h on
-my laptop since I posted, never panic again.
+I proposed a solution of waiting for HPD 2 seconds (maximum) and train
+again in this case. Encrow tested the change on his four monitors, result
+pass, no regression, including that ViewSonic one.
 
-Hopefully we could get some maintainer review soon.
+Here is a chart of what is observed on ViewSonic with this proposed fix
+(not to scale). The first two rows are a monitor without the issue
+(majority), to compare:
 
-Best regards!
+ms          0       28  30                       1438       1647  1653
+            |       |   |                        |          |     |
 
---=20
-Gris Ge
+HPD         ____________________________________________________________
+(majority)                      high all the time
 
---Z2Z+q7R9NwzMhjQU
-Content-Type: application/pgp-signature; name=signature.asc
+driver      enable  trains  video on (about 50 ms)
+(with fix)
 
------BEGIN PGP SIGNATURE-----
+HPD         ____________                          ______________________
+(ViewSonic)             |________________________|
+                              low for 1.4 s
 
-iQIzBAEBCgAdFiEESP1vrlFad7SENoIch4lWe4cVzrwFAmsQA78ACgkQh4lWe4cV
-zryb5hAAy5nCsKnia7DWk+RQFccDftIu20cmprZKCtuLIDTM8kId9GEBSDMH6hNr
-EfrZRGfqKI/iEBKvO6roOh1pn/knJ6LdaSGtCqvvf8yBxLyRuSeN5GJNc0xEEEL6
-zhiSXJvCjMBHp71VYphV+U4E5jQJCTFYLFDVGGYLQWrUzZ1wVn6lHcbmLGU1GMOr
-NrT3vcDlSpYERb1DCfK+u7plgk6esYMw+hIqG2p/bqclLs6EZbSGXcGrPxWsdeQY
-GPg2slF51Pzng5ZSP/SWldD2z6Qz+teB0+Km+XN2GjBqFFDiioPwx1hjTtAaNg/Y
-kvzMRzw7qDXFFxYZ3u5Qsj7c5v3J9iObG/D8/ar4xiNYNSlVz1xklAmFac31dO9D
-LkDzraCxa32CI0GRZQZ7KaZjyHcUaaSKAieIITCyN0R4nCUFH/sNaNAPqdXpyZ9k
-MG4xFzHqMhxqri9o7Nqda6Ls9vSlexN4Z/L/fJktBFauuH/6hwRDPhFt/NIB/Lfe
-VkzjM2obk3w5tXUsptYLjd+1HFx/xPYoV7mVqeExAPWsi6ZtdWDigArZskgCfTPe
-iSUCUQdfzsVQHSBAJa8NVPXZthxRjYf3pd9LdRfYrHNCvazMJRacpNB5FGUNNCM/
-Ec2mxTUg80yYlkGmB+KdEKbOl1uXTSOaG3fzY4z5vWAmoH/mbcQ=
-=pPaB
------END PGP SIGNATURE-----
+driver      enable  trains, fails  waits for HPD   trains again   video on
+(with fix)
 
---Z2Z+q7R9NwzMhjQU--
+For a monitor that keeps HPD high the fix adds no time: the wait returns
+at once and the enable takes about 50 ms, as the second row shows.
+
+Thanks Encrow for the report and the testing.
+
+Cody
