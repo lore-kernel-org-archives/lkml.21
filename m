@@ -1,49 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241607;
-	b=cRAJew5Tbtk/CTJ+CZOhI0/gEsYIIffaKrBrTXz93vEf5YAnAALhtWMUh6m5OpVZTq7Q
-	 5p24Gug/Ump0xj3lJSNGdxCADG4MazcY3/TdpQYDd4CQfPMV9ctoqiXuD52qbPZoKcP91
-	 Ksranv336ExlK1QP1V1zpwkaWyhwdNqRPLg9RTmBr2RBsdbG46xf+88EA2Va/Un7NyQ+S
-	 39R85DfXh0roHcE6u7oB4AN+nTrWO2Mq5fVx8SBnFwTPUecuusK0HvCduloAah4GkQ+88
-	 smCkM9TTklEqhLO6xCcLJoQ1JVIwSeCgPhYQLRW/b27TSyclpk+NvTAWsEl3qaI1DLA==
+	t=1796241657;
+	b=THMvBSb6Lz46rm37d0Ctny3ZFaZT8PARY9c9AoDcAZZhC0jRaYA/k7JDTQWNw35+m65T
+	 6nb9Euax1Pex2Cc1bEdFde/RXfIYVdQAZTAfSBHeoNJTA51JZOCOtrWmQIjSkEnMG4Acw
+	 Ncf93u2PGnAjEPyM7AhQRd6auEh0q3MOcQmZM+7NtkfZEJnHr3tL96KgY3Le/eOQuawI8
+	 KgpQ8OOH3rM1o3JkbqrBeuW858wd3rhwrnQv+QOO8H7tNpUbu4fPv5GMygUUoBI+t6VJg
+	 ZNQX5F6Hy9d3kcZVKxC+P8fuhjwZMW5eh6Ud0Tjw7wpf8ZYQyjurOQjfa4GeTOzxx7g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241607;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
-	b=fbFuQmv/OM7diybdq0huUedsmjhqDNsMi4dP/iWtvsIukKVKNH/x6iF+UQIAKAqFIE44
-	 O3Ft3V3ipSYsUaHh+JZsYtPaA3bqA8N6Gs7ssM69ri35u1aqR18K0x4QXCdOC3ahh/E6A
-	 S8D5wmdLKWBbcDaKq3ribqSonogX0MF5QmW6X0Zxv5FE3JOpSyWhgUpGnSe7EmeNUiVwO
-	 r3WJj7VLpqkw9j5SZBQ/yNVHPUI0MQkD2G6Eaxuj3+Db1QDzTssERHIzHKU0k7LxF7/3w
-	 an2X+SEq3v+9FgoQkw2ePAZovA75BTtRD8Lapjk3QbrrFci9yeOXq/203B/Eo2Pie0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241657;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Rspamd-Queue-Id;
+	bh=vTzRebf8BL9ChRBNs4a1bymcoSnavQOsWoq22R2oSVI=;
+	b=mGgfn1M5cOvDuv7w7GmGEBdaEF3C3xPAUGjlo2ZhSbiRIq91VT1M/K7gxUXOHGKHJX9e
+	 AMTwakwzWpvOYo1Mya1Cs0ZsVYGHxuTZa823s/6IOhEAWM/DFSLntcki0A9xObsYfGw2j
+	 o04LlJ0NZVA1EQ926qsGN4a0Ad2Bi5FlNqwHrlkEXlxr45sc/Sxeqj9N4J0E9o/JkG8In
+	 V+NbaupJGP/wsX+5aVTdvO2Q1KJzvV4+JJ+DhfBlVFEOcDkQ1HZ4EnNgLiUiXZARRrPfq
+	 UbQi1XJ9rPVmi/Qfkd8SMdv+fWQvBk+himZSs6SFxkTBjgcn4Bwkf6xIiRvovwBAV6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=timsurber.de;
+	spf=pass smtp.mailfrom=timsurber.de;
+	dkim=pass header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b="iqvx6px/";
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B04C4606A32D;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C6EF606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:00:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C6EF606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=timsurber.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=timsurber.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gA9gNwUY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 448BE1F000C1;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796241607;
-	bh=HvNtBqDCnQ6kg7CVVaqgLmMZXgsaEhFDvywdzCNvBMI=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=gA9gNwUYiylJ7Gg62skDEmzwuotkUyQDyMDd2ANniSv8XwP6ipEscbKUCm1fs/zrZ
-	 kPmI7rbdiIf8dumCxfI2DD7gDRhEzX8v2XPjUp5+lTQ0b76Hv+kwSjtGMIBMKWbZBs
-	 ngqHa8bBK1h8E2qCCC9cQUbqSoRf4TT65eS3kBdwi+0DKmbXj5can4sVkjokXb3ID1
-	 GG4R6cfEG2xqY4ncdGorBJHzAHoE5KMWM1f94l+cu7PunYc6LpovpcEe/KnoThBqaP
-	 ts3K8v3C44LQT8PVVc8EKKyhdsU/bOLgBa6bPDeoManLrWqE6i/+798LC/XgXuVRzG
-	 UgbIcbwMoVfjQ==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347243808236;
-	Wed,  2 Dec 2026 20:00:07 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key, unprotected) header.d=timsurber.de header.i=@timsurber.de header.a=rsa-sha256 header.s=MBO0001 header.b=iqvx6px/
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jfpXh1J8TzMlmW;
+	Wed, 02 Dec 2026 21:00:52 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=timsurber.de;
+	s=MBO0001; t=1796241652;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=vTzRebf8BL9ChRBNs4a1bymcoSnavQOsWoq22R2oSVI=;
+	b=iqvx6px/Vqmezcogze3tLyhjf8Q5YrUZ34zmHbaHY66LQaQCAiXlVbZ0kEQMXhakSfU5hH
+	BgTAZeVvkxVXdwcNYJVvRF+i2uvyJW/qELQU+fNiF+CYTZKUgxLXDVR/DPhXWJHYuBgAKw
+	hT+E0oKcJWgQVKVT5s9ZNCXPZpFTjQ0jrU4ggaG6z7GL805kNc9IcxcDfhxwkZSGV7uzif
+	sNHAme4kPBnK/zZVFJxyfBwuwl9a0ZXzC0enJ0OKBO/kUYP4JaSPj6TbdyqegJOxpj/ZTa
+	m/crh6TfHMSpxpTHk47C3aMUZEeWOEuvzFC62LTLi1Jos5x3i4iLACbWxk+zNA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of me@timsurber.de designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=me@timsurber.de
+From: Tim Surber <me@timsurber.de>
+To: Heiko Stuebner <heiko@sntech.de>
+Cc: Tim Surber <me@timsurber.de>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Cristian Ciocaltea <cristian.ciocaltea@collabora.com>,
+	Sandy Huang <hjc@rock-chips.com>,
+	Andy Yan <andyshrk@163.com>,
+	Andy Yan <andy.yan@rock-chips.com>,
+	Sebastian Reichel <sebastian.reichel@collabora.com>,
+	Daniel Stone <daniel@fooishbar.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	kernel@collabora.com,
+	dri-devel@lists.freedesktop.org,
+	linux-rockchip@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/rockchip: vop2: Reset the AXI master after detaching the IOMMU
+Date: Wed,  2 Dec 2026 21:00:35 +0100
+Message-ID: <20261202200037.309413-1-me@timsurber.de>
+X-Mailer: git-send-email 2.55.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,54 +89,71 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH bpf-next 0/4] bpf: Per-task recursion follow-ups for
- struct_ops and PREEMPT_RT
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179624160599.2156459.12272954690216623834.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 20:00:05 +0000
-References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
-In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
-To: Mike Bazov <mike.bazov@gmail.com>
-Cc: bpf@vger.kernel.org, ast@kernel.org, daniel@iogearbox.net,
- andrii@kernel.org, martin.lau@linux.dev, eddyz87@gmail.com, memxor@gmail.com,
- song@kernel.org, yonghong.song@linux.dev, jolsa@kernel.org,
- john.fastabend@gmail.com, emil@etsalapatis.com, ihor.solodrai@linux.dev,
- rostedt@goodmis.org, mhiramat@kernel.org, mathieu.desnoyers@efficios.com,
- jp.kobryn@linux.dev, linux-trace-kernel@vger.kernel.org,
- linux-kernel@vger.kernel.org
+X-Rspamd-Queue-Id: 4jfpXh1J8TzMlmW
 
-Hello:
+Asserting the AXI reset in vop2_disable(), while the IOMMU is still
+attached, can hang RK3588 hard when buffers are mapped into or unmapped
+from the VOP's IOMMU domain at the same time, e.g. when a KMS client
+exits and fbcon takes the display back.
 
-This series was applied to bpf/bpf-next.git (master)
-by Alexei Starovoitov <ast@kernel.org>:
+Assert the reset after the IOMMU is detached instead. Mapping and
+unmapping buffers then no longer goes through the VOP's IOMMU, so it
+cannot race with the reset.
 
-On Wed, 02 Dec 2026 15:15:12 +0200 you wrote:
-> Two follow-ups to "bpf: Check recursion per task for preemptible
-> programs", per Alexei's review [1].
-> 
-> Patch 1 fixes an existing hole: a struct_ops program with a private
-> stack can be the target of a tail call, which enters it past the
-> trampoline and its recursion check. The caller is a struct_ops program
-> of the same op without a private stack, so it has no recursion check,
-> and two tasks on one CPU can run the target on the same private stack.
-> Such a program is now refused as a prog array element.
-> 
-> [...]
+Fixes: 67a391e50271 ("drm/rockchip: vop2: Reset AXI and DCLK to improve robustness")
+Signed-off-by: Tim Surber <me@timsurber.de>
+---
+Changes in v2:
+- Keep the reset in vop2_disable(), after the IOMMU is detached, instead
+  of moving it to vop2_enable() (Chaoyi Chen)
+- Link to v1: https://lore.kernel.org/linux-rockchip/20261125204511.2867433-1-me@timsurber.de/
 
-Here is the summary with links:
-  - [bpf-next,1/4] bpf: Refuse struct_ops programs with a private stack in prog arrays
-    https://git.kernel.org/bpf/bpf-next/c/75f2b26fb752
-  - [bpf-next,2/4] bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
-    https://git.kernel.org/bpf/bpf-next/c/f496dc0c687c
-  - [bpf-next,3/4] selftests/bpf: Test private-stack struct_ops progs in prog arrays
-    https://git.kernel.org/bpf/bpf-next/c/17ab7b5f7cd1
-  - [bpf-next,4/4] selftests/bpf: Expect marked programs to drop B on PREEMPT_RT
-    https://git.kernel.org/bpf/bpf-next/c/d682d1b10033
+Reproducer, as root on RK3588 with a display on HDMI and fbcon on it:
 
-You are awesome, thank you!
+  python3 - <<'EOF' &
+  import fcntl, os, struct
+  fd = os.open("/dev/dri/by-path/platform-display-subsystem-card", os.O_RDWR)
+  try:
+      fcntl.ioctl(fd, 0x641F)        # DRM_IOCTL_DROP_MASTER: leave KMS to fbcon
+  except OSError:
+      pass
+  while True:
+      b = bytearray(struct.pack("6IQ", 2160, 3840, 32, 0, 0, 0, 0))
+      fcntl.ioctl(fd, 0xC02064B2, b)                         # DRM_IOCTL_MODE_CREATE_DUMB
+      handle = struct.unpack("6IQ", b)[4]
+      fcntl.ioctl(fd, 0xC00464B4, struct.pack("I", handle))  # DRM_IOCTL_MODE_DESTROY_DUMB
+  EOF
+  while :; do
+  	echo 4 > /sys/class/graphics/fb0/blank; sleep 0.3
+  	echo 0 > /sys/class/graphics/fb0/blank; sleep 0.7
+  done
+
+Tested on a FriendlyElec CM3588: without this patch the board hangs
+within about a minute; with it, 300 blank cycles ran without a hang.
+
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 76d151b8bc52..539181570127 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -973,10 +973,11 @@ static int vop2_enable(struct vop2 *vop2)
+ 
+ static void vop2_disable(struct vop2 *vop2)
+ {
+-	vop2_reset_assert_deassert(vop2, vop2->axi_rst);
+-
+ 	rockchip_drm_dma_detach_device(vop2->drm, vop2->dev);
+ 
++	/* Resetting with the IOMMU still attached can hang the SoC */
++	vop2_reset_assert_deassert(vop2, vop2->axi_rst);
++
+ 	regcache_drop_region(vop2->map, 0, vop2_regmap_config.max_register);
+ 
+ 	vop2_core_clks_disable_unprepare(vop2);
+
+base-commit: 479e381e77dcde0dfcc9d51e89ff3273da199804
 -- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+2.55.0
 
