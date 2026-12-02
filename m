@@ -1,60 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220546;
-	b=lgAD36XOKffDuwvBMrJORjs858bhjtxU0E629ExjGbpM9Ts5sC8Z/VTGHnBMyPB5x0eO
-	 hz0MjFeJyOWdxPMgDigI9Mgz6T3ZkqPQNEi/d79rz/O4UZtyUHR5+aAMJK7RkZp4Hhdb9
-	 UAjuGTQMJz58+cw2M9pOxjNiPxbR1zm+2gnCCP7syB91/Xb+14TfzAw8B9P4LRklBoTey
-	 MGkq19zE038sksHBU1ddnc8I2nllQSQCDrRguKRg4K1ue01VFLov31SQ6MZg78cFwsAOW
-	 4+l37YfMmYQvz+aBKQlfUJtlXtSDVPHaOedggUSwPDdMqiYZlZ30iP8NJLbQCp1sPBg==
+	t=1796220750;
+	b=S3Q/77gCllhdAAAXyj1mmZnZIovTKpA/seTYk0O/v0uoA2EBe+cOlay9vq/i5GTEyMJW
+	 i2gzUZNc6kmAL/c8ZW8D9xiOKhF7Sw8fq3nX9bEEWp/HC5urmJnBFPcKvPTS3ReVMz6zB
+	 tX6CkFY2CSD5Tg2uMwJyBACNUNp6AZnTc3FchTOb19V6F5lzaT0MWwl6Wdn4zMOyDWhc3
+	 TWcexMIcaNWB9QfozEmZP5GZikw4zcIktdf+deUGPJgAAukJYnnV0ETuylNpyIYRjuFk/
+	 cMGOSLQbTiPf29gyFd5+iAW4OncjZ0vkbIBNUDeV8ouQ6O2nCwRfSiAa23Yyk+eDm8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220546;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=1kfUBQK6yqI2chTASwcXQ87j1/Le+2INsEmE76XRf80=;
-	b=GlonFciEkhEOYMwjGmpEcR3HmQtQs0WxX41fCutLaqYSOANbAmMeFl9sLxXK5jn6WfD0
-	 pY9nIGO/mNyxTItW2AV9Xc8QD+N32O90pFTA1zyuI3Wxiz0cAg9CoaCkgXEVp7mQrhznW
-	 3ZKrqE4gACypdW3NRsrZo8yB/S5hcn2jdNSBso3XboPQIlOsMdEfU/cnviIsvYqn/BmN/
-	 JdOx1RvoYmINIzJVq7JlsaZo4ghGkGpb7DTQzED7BxxPIEinBMXX07r4h9IammxR1RKo/
-	 FoPYvAGglnRNZ7s9cB1zW04TVqdVSZoPNJTiwbIQUYT6nJqqXWIemZI3MuSfUQE08pA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220750;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=czy5R3hi+8nCkelr+n+r4zLvAKgQ86MYDeC+5LmNeow=;
+	b=BsdotcIt4fhuU3flw4iCd8c1TX9U4RfQ4nTLTFp9+3nCwzSaQMtGchg0eVqOBmrrBOl3
+	 Re6QiRu+cEK1QrPB4XXq8kXnvxkiFZaC6xfOplDKxpqlc4l3rxtQ4pcmN/1uRraKPnZ4m
+	 dp0XthW8TkUBtDHw90U19z8k5aKQlYqqtRmsgQFmy5jPKj0BBYZ419LhikfAEjkwY9an7
+	 pF3+/ao7U7CRLkHupQLurZGLOW1jBY5ajF6k2CKygY0UwGEE1VXbEt/ajy9rglVnWSIVL
+	 2BcW7OK2lHqr3KyuN+nny8Uinv4dlVkAtBB/mTNXYtn21EoD2kIMouzEDu3cI+cYDgw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xaDhyghd;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp9g8n8q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85E67606A31A;
-	Wed,  2 Dec 2026 14:09:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85E67606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB53606A31A;
+	Wed,  2 Dec 2026 14:12:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=xaDhyghd
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2CD6AC0133B;
-	Wed,  2 Dec 2026 14:09:15 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 2B3206075F;
-	Wed,  2 Dec 2026 14:09:04 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9CBEA11EA19F6;
-	Wed, 02 Dec 2026 15:08:56 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796220539; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=1kfUBQK6yqI2chTASwcXQ87j1/Le+2INsEmE76XRf80=;
-	b=xaDhyghdKEi2vZPAs63SkH+RCwhUwxi4rcDSPDb1rX8fZdlUhoJ73cCna6Zc0UDuH3grty
-	RfPmVIt7Jgza6/VvNfcqxmQRWZ5KiiwOG2sbJ6pWWaURYpU6uz8VYfrBQg27k4H7/JOFAG
-	SosOBubhefDgI50+q27hC6WoDnqgAjBdEkiKdYOMcHVE7P+hyMPsYy/8eMyRb6LgMMh/jv
-	6Wgp0hFr7I1pTF7XuRT+GCL86peY6XGN1fdhWdh71hMitDOJakGZ6egE7xCKe9lRh6VFVG
-	DkEnd3sC3N6aa70ti9bTIytg+t+jlBiQzRiFW3t6iy8WE13iTMWSxBr7O4vH1g==
-From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Wed, 02 Dec 2026 15:08:15 +0100
-Subject: [PATCH net-next 8/8] net: pse-pd: tps23881: Add support for Vdd
- and Vpwr power supply
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Bp9g8n8q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4F5171F00926;
+	Wed,  2 Dec 2026 14:12:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796220749;
+	bh=czy5R3hi+8nCkelr+n+r4zLvAKgQ86MYDeC+5LmNeow=;
+	h=Date:From:To:Cc:Subject;
+	b=Bp9g8n8q9FEMGnYLnDpZopQcq9YOKbW5s9/ElNJf0nT4qs54GSU5dFChNCxjV7BED
+	 6fehBlMc0LJJQtB5jw3y433Xf2p82bdFde4SycxwMThWHsDC73jK57DEWICXbvxMcD
+	 az8PgUVg8ZAOL8tPX3ZMnpwwoiXQ2aJkahJyAbqJcWEIaugqmvt5GDiMuCbqNQQ3d6
+	 gvEv3LIY4LfirIQ4F8EbzUaKSKakyKSxfY6HiFRuWeQlnySMpSKjpc21MlRH8l5vLd
+	 MdqIMzrNX15lJxvZzwQai/a/ciVqtY8o63usYmFskCaOZ29+53Kj7miMr9TqrZ3K2A
+	 da2/n6elyRCPg==
+Date: Wed, 2 Dec 2026 14:12:25 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Ard Biesheuvel <ardb@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Will Deacon <will@kernel.org>
+Subject: linux-next: manual merge of the efi tree with the arm64-fixes tree
+Message-ID: <axAnSTrDp7DS62lO@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,59 +57,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-feat_tps23861-v1-8-7d8320369817@bootlin.com>
-References: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
-In-Reply-To: <20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
- devicetree@vger.kernel.org, 
- "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="yPM5HHPW8zgf3L7k"
+Content-Disposition: inline
 
-Add support for the Vdd and the Vpwr power supply, and enable them at
-probe time.
 
-Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
----
- drivers/net/pse-pd/tps23881.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+--yPM5HHPW8zgf3L7k
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 5736f052732a2..759b3039ce21c 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -1419,6 +1419,7 @@ static int tps23881_setup_irq(struct tps23881_priv *priv, int irq)
- 
- static int tps23881_i2c_probe(struct i2c_client *client)
- {
-+	static const char * const regulators[] = { "vdd", "vpwr" };
- 	struct device *dev = &client->dev;
- 	const struct tps23881_info *info;
- 	struct tps23881_priv *priv;
-@@ -1439,6 +1440,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-+					     regulators);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to enable regulators\n");
-+
- 	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(reset))
- 		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
+Hi all,
 
--- 
-2.43.0
+Today's linux-next merge of the efi tree got a conflict in:
 
+  arch/arm64/kernel/image-vars.h
+
+between commit:
+
+  caf9636865a8d ("arm64: Fix transient negative image size observed by the =
+linker")
+
+=66rom the arm64-fixes tree and commit:
+
+  5b18619a53353 ("efi/libstub: arm64: Drop zboot code_size hack")
+
+=66rom the efi tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc arch/arm64/kernel/image-vars.h
+index 7fc1417aab142,ca634cedcf632..0000000000000
+--- a/arch/arm64/kernel/image-vars.h
++++ b/arch/arm64/kernel/image-vars.h
+@@@ -150,10 -140,17 +140,6 @@@ KVM_NVHE_ALIAS(kvm_protected_mode_initi
+ =20
+  #endif /* CONFIG_KVM */
+ =20
+- #ifdef CONFIG_EFI_ZBOOT
+- _kernel_codesize =3D ABSOLUTE(__inittext_end - _text);
+- #endif
+ -/*
+ - * LLD will occasionally error out with a '__init_end does not converge' =
+error
+ - * if INIT_IDMAP_DIR_SIZE is defined in terms of _end, as this results in=
+ a
+ - * circular dependency. Counter this by dimensioning the initial IDMAP pa=
+ge
+ - * tables based on kimage_limit, which is defined such that its value sho=
+uld
+ - * not change as a result of the initdata segment being pushed over a 64k
+ - * segment boundary due to changes in INIT_IDMAP_DIR_SIZE, provided that =
+its
+ - * value doesn't change by more than 2M between linker passes.
+ - */
+ -kimage_limit =3D ALIGN(ABSOLUTE(_end + SZ_64K), SZ_2M);
+--
+  #undef ASSERT
+ =20
+  #endif /* __ARM64_KERNEL_IMAGE_VARS_H */
+
+--yPM5HHPW8zgf3L7k
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQJ0gACgkQJNaLcl1U
+h9AySgf+LZA2zJQ9KsOVZyCuaqTrRw3j6Oj2LAlMt02muxhYsYigwsXdw8H3owCU
+hHGCtk5hVceEjAooRrKw/V6aKE2DOpuxDMqPDiqCeNpXkc+AUY61TXOyIaHU2jCC
+5zMgM7vEpkldEEGAhex5Av2WZIykm7elxEYVFldrnfuXjWIFnprcInR/QeQnJI33
+2dJu13s8xz2lAMEnNYVqkdQlalb/wAH/W3ddA0hL4ZuXq1m78kvHM2g3arFsvZ/C
+4eJuq9plwgS/I2PJJjV+KYRSpuwp3bUzBnWQWc9AzVVxYKdQAZBvV+XwSW9w3Ld7
+45Zrch/CwXwscQgPbJb69UMhPGOO4w==
+=nrtr
+-----END PGP SIGNATURE-----
+
+--yPM5HHPW8zgf3L7k--
