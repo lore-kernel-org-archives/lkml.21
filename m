@@ -1,34 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796188907;
-	b=t5oX0judOODJ/SH7TmHGjNYOBtc39p83c+i7Tc0ohmoQxrLrPOuY1T8FMzJZ+K8RVCJs
-	 cRHkZPaUAAf15Va15j6L2oeh6tgHUZs4K5wfJFvQdrQYBo9qZ0BnpKYyyJI/awVxQixdU
-	 Y3h7/M9j4kRPLRnLEcPF6A/BHQlhounKENqyJqZsC2dtBQdAIi/rzXeAn/x7yhbRED5Nn
-	 mkVRPpkLKaQqGqOWRJKN48V0Pdh6sn7T4h/w4bR/VXZDCewdu5JlkeG2dDkMUHAe+1Mcr
-	 IibmoCRMgMToeGrkfiJuT17EQzG4PEW5oHQyCOPBenCseSaQFi5/GrLLctGdlW4go+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796188907;
-	h=Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oRsRlrGNG6U1FyVsRr4x0VQiq8tab1pKHRtluzKpjhg=;
-	b=HSfWTbs4DMjbl6I/Xg6fZ5xRP2osT6XlvczH8pfBwDCTanyOK5cFgooHZ36xhGm23pmc
-	 pEz7beu27lWaxEIY1rCIptQ+q4L4dnxcGBDVZLiHRFOKiXsEreesc/FcuTFP1nAHSBtiW
-	 hWXkk7oabq1428v620dth5vN9gTjC5jb/2t6yqoIpEapoYz7gWl7LVQ/TGSiwgFLycXRv
-	 Pu7QshoULbsStLCaCuFoIPd6BvbOiniOeGGfE7GhKxTfq1f/Ba4pDRwNAplCTJTZxhNzv
-	 wfitCAMePHnsUgI5OurF/5x9kHM97DVJg67zlmac85JSbMKX0gnheSp7vEBqs79FNzA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796188980;
+	b=1YlFskXprM6k7EAXNe5HsYGuNFwcnMYxItr81ynkcHUvKXoCtQjB7bJVh5JV0223t0mL
+	 ZoyhA6IeFuq8w4nYvzA80X3/YBQ+z/j9dZfTAXpYf+lCNldwmfuEJQel8j4Dgd007xObn
+	 UX34Mqnxv+eVYqMrVy0P4riy1u50MFPZp9KqwQTro2L+2zEPQlLsT+KqeukqYgcQPG8XA
+	 K4ZVze1Z7L/45vwbmrACk0W3JjMaGE+/PDuFAj7sQ23j+CTLgKh4cFNaTaulK/jDVcLsY
+	 7dbKR68CGbwx6lLe7RqjnBpnoGLANzBoQWS6Tps99yz9GQjq5o/J5MwzEaZI6a5rdaw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796188980;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:CC:Subject:Content-Language:
+	 To:References:From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=EsbvHGHVJ2la+/WLx6ZMSh4WJR1f1GqONXz1bq9V7fI=;
+	b=5B62cGR1Dc0DoaYB8N3ZqSV36aOpM9sh3B+1S7jnhdWGOdGzWulZW/ML+jKA5hM7XEHG
+	 viLcudWk6pgSRRAlQCevVYmTpeCBTEykQrSQxQSUlP3jbXj6h1JQE8lgXNTRuYRhGLtc0
+	 HnwPCKGvL06XRmoYiBb9IyukoC9irjniKGm96MWsl2r4e10Jnb9BdMqb1NjnWtiYSbecz
+	 ZAMEAyKBbwSyOY16RNrmBM05KY/Kz26C+YpmM1xZfKEh1lwVxu7TFnJDmN9lmc2PDZlHP
+	 TJs7dpylebhMfek8EOeFeeWv8jTgcmlwhIWTgnMNeSPP0430u5V4Df2YAHfLXO5AdPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TQ+rkBJi;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.17
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012017.outbound.protection.outlook.com [52.101.53.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B444B606A31A;
-	Wed,  2 Dec 2026 05:21:47 +0000 (UTC)
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 858A41F00893;
-	Wed,  2 Dec 2026 05:21:40 +0000 (UTC)
-Message-ID: <877f7259-6065-42ef-9d25-2788c126ab11@linux-m68k.org>
-Date: Wed, 2 Dec 2026 15:21:37 +1000
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05775606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:22:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05775606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=TQ+rkBJi
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=MWDIC08Id6nEh1/auY12vSURY/C3eg8+pQhA6GOpMU1kpNbsp6bF36XWpw4GvWxqEdyDBg59e8AcfFK5Rn9Q4/gWo/9UxWS2EYP+FAgBovd4JEiFNZGha0YyRzKZGO73JUzO61wFnUZ1KZgL79H+0EpVXOGd4y4LNQ4vnMvRCkn7Ll4QS69PiV3vmFBn/GuPw+yHG+Tay6VPsNYgmlRbM8BLCPoSWFeqsj+w6RNL745Za2uRYCPNrDUmk+tAJ8QUryQvkgE5V917zhZ8UekJxGo2lcwRoVbFJkAz43SbWpeAWVcBTZx0itMFywEw9BPbOUsshALQybV/f7CuVqKVsA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=EsbvHGHVJ2la+/WLx6ZMSh4WJR1f1GqONXz1bq9V7fI=;
+ b=EWuEfVPO+fC6MTcdrGgwhy38FghU9rVYwDucH2xH2xLbPau/s8aPxfWES5QzslOnhVbOOqqkceLWBtQW+NufghJhzF/SKL8K44UyycQCOLVSr6uTQrG1T7b2O1sYyStCp73zvkS6m6Sfh9A+eIMG7KvcHVaVLRUsjNDLNdYN/YYgsYoQw+GkoVdBWeHJCOy1gNpqqwcYIonCvrbebVYWMikhi56J579wGtCFKXztQiwHRjIYsEYVIcqTN9uUPN4+uu48sAD97SP0JzyhY8bdzGlAlwhhWIr0it1sf4MA8F51nVOuHUQmlaK6UHlmLq4XejwCEMecLy7msE15DEBIdw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=linux.alibaba.com smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=EsbvHGHVJ2la+/WLx6ZMSh4WJR1f1GqONXz1bq9V7fI=;
+ b=TQ+rkBJirYMBZSh6gkABM5C6LkngeXhN2KPu/9YILc07AxYgvAjXM3wnPLa42oyH2NuyABOhbLyxaPhU72TVNnGTvf+8PO9yByxLeAr+pyehgePXPmVN+9m9aTufoRzH0WSft4qRrYeI1k8q+439DzVG6ltbasFHgevYZJFPkhY=
+Received: from IA1P220CA0002.NAMP220.PROD.OUTLOOK.COM (2603:10b6:208:461::8)
+ by CY5PR12MB6202.namprd12.prod.outlook.com (2603:10b6:930:25::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 05:22:51 +0000
+Received: from MN1PEPF000793FE.namprd05.prod.outlook.com
+ (2603:10b6:208:461:cafe::79) by IA1P220CA0002.outlook.office365.com
+ (2603:10b6:208:461::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 05:22:50 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ MN1PEPF000793FE.mail.protection.outlook.com (10.167.249.202) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 05:22:50 +0000
+Received: from [192.168.1.4] (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Tue, 1 Dec
+ 2026 23:22:47 -0600
+Message-ID: <f8067379-e993-4e73-8b8d-49d8a5d52c8f@amd.com>
+Date: Wed, 2 Dec 2026 10:52:44 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -39,215 +99,107 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 01/17] PCI: Add pci_bus_size_and_assign_resources()
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- linux-pci@vger.kernel.org, Bjorn Helgaas <bhelgaas@google.com>,
- Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, Rob Herring
- <robh@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kw@linux.com>,
- David Matlack <dmatlack@google.com>, "Rafael J . Wysocki"
- <rafael@kernel.org>, Russell King <linux@armlinux.org.uk>,
- Geert Uytterhoeven <geert@linux-m68k.org>,
- Thomas Bogendoerfer <tsbogend@alpha.franken.de>,
- Yoshinori Sato <ysato@users.sourceforge.jp>, Rich Felker <dalias@libc.org>,
- John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
- "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
- Helge Deller <deller@gmx.de>, Len Brown <lenb@kernel.org>,
- Dominik Brodowski <linux@dominikbrodowski.net>,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-m68k@lists.linux-m68k.org, linux-mips@vger.kernel.org,
- linux-sh@vger.kernel.org, linux-parisc@vger.kernel.org,
- linux-acpi@vger.kernel.org
-Cc: stable@vger.kernel.org
-References: <20261125230925.2441-1-ilpo.jarvinen@linux.intel.com>
- <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
+CC: <sarunkod@amd.com>, <iommu@lists.linux.dev>,
+	<linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 0/2] iommu/amd: Optimize IRT cache invalidation for nested
+ VM workloads
 Content-Language: en-US
-From: Greg Ungerer <gerg@linux-m68k.org>
-In-Reply-To: <20261125230925.2441-2-ilpo.jarvinen@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+To: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>,
+	<joro@8bytes.org>, <vasant.hegde@amd.com>, <suravee.suthikulpanit@amd.com>,
+	<will@kernel.org>, <robin.murphy@arm.com>
+References: <20261113095017.1835921-1-guanghuifeng@linux.alibaba.com>
+ <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
+ <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
+From: Sairaj Kodilkar <sarunkod@amd.com>
+In-Reply-To: <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: satlexmb08.amd.com (10.181.42.217) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN1PEPF000793FE:EE_|CY5PR12MB6202:EE_
+X-MS-Office365-Filtering-Correlation-Id: 82556159-cf3e-4d88-3602-08df50344f31
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|36860700016|23010399003|82310400026|10067099003|11063799006|56012099006|261021121427099003|261009223027099003|261021123027099003|261102123227099003|261021135927099003|261026121527099003|261028144727099003|261022075727099003|261022105027099003|261026140227099003|4143699003|22082099003|18002099003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	tslmwzomsbwV6yzTj+o4R/FAlhMOXkUo7TQCjNwojCOLYX9BiAAFvdczO7AG3VVD7PZ8NAhuDa7rsUTTrvxR1GY7FIVN9HK/p0PyOPyhMsVjr61GuUonranlO5rQbJpTFYCSAVy/sKzQIgi6k30IaTaiAoKx4YA4nOmCVAWIjiz0U4F+4dF0tgOLQL6LYxiKPLbPk9xv75an5PclQMmBQF6AYgIxjknf3isvPrUKVa1Rrmx53kTK6MO97rzGcn9RJDX5HWMqMkiIS1p38iRMSPPS7W1MDR/s5R4izVOowyxKRSw5PmaINEJSoU7loDD1CAILiQB+xPWMsVEC6eeEYKGhXV77WnUsLYW+o2S6QRftkS9GBcwCQYB7bSrHA9wT4TCF0sEnZNOOH+ndoUDoM7VNtQEVjiW32swTS2NC0W0duULTHw2aec1AZigy+tbjcYbrm+7kyfcnmfhnNNnhLx/IvG/YuPmf5OhENnb6BLkEqjCgI6BUFD+NJQiL9zeTopM/2X5vqD26J6dvyCGGXVrEYA8JvSL3lKGztrhJwVQWQANDSxGzhThsjFNa+jyp3EJM5b+o6Nr7eNzJc4LojilROFYn02L56i1QFFfNtlt5cfE+OiPLDt8z0ydOu6WBGpEm+fxwhGNnvmrvrQ9SsBnm19svsOCLJOrq9EOqxnXrcnsrb+8nIEksGLtSRu9r3X+noSCYJ66FLwsvWOFpQw==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(1800799024)(36860700016)(23010399003)(82310400026)(10067099003)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(261021135927099003)(261026121527099003)(261028144727099003)(261022075727099003)(261022105027099003)(261026140227099003)(4143699003)(22082099003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	I7xRj4eytvb2PovOZncTxoaRZ9hTgtYYmv8jRQqhpRUHljMxG3PhtRcQIjDt0T85dJjTEU8vu+hbwf1pSy7OxzFPOdort+miwk3Tfp92sYmGD0IrHyGHmhfzA7KWDYXY8QrPqw5RZOxGO+zPNdh3x8SD1dAF7T3C0hvD4CBU23nQgfbgMPGC7o8JQoyL85149/QmAHJNNEI1v2ndK3wYHWcMnYuBAaQdYrTKaGYDRsZmQ3P7Z9Zn3/Ih86BVKieLE6LAxZ5Xcsu5TLYM4xkCq3i87RCBV/aPqZwEzpDps2CYLpWjnxZB05NR71YPdvtQPdAa2wlFU9Xef6bIYhlvzyHgvufMstvoRkw8cGDSIpyg6Tkxv896EqyRFzoobZkhv/77Ku2jDRQWT+nHZnOC+25vis5Z8BCrt7KlvKGW1wf7lPM6EpZ8YkxyrlkleMHA
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:22:50.6609
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 82556159-cf3e-4d88-3602-08df50344f31
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	MN1PEPF000793FE.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY5PR12MB6202
 
 
 
-On 26/11/26 09:09, Ilpo Järvinen wrote:
-> Bridge window sizing and resource assignment must not run concurrently
-> with another sizing and assignment pass or with device removal.
-> Preventing that requires holding locks across both phases. Many callers
-> outside of PCI core call pci_bus_size_bridges() immediately followed by
-> pci_bus_assign_resources() and cannot hold the PCI core internal locks
-> across the two calls.
+On 12/2/2026 8:01 AM, guanghuifeng@linux.alibaba.com wrote:
+> Hi Sairaj
 > 
-> Add pci_bus_size_and_assign_resources() into PCI core which combines
-> these two operations and convert the callers that call them back to
-> back.
+> Thanks a lot for running the tests and for the Tested-by.
 > 
-> Signed-off-by: Ilpo Järvinen <ilpo.jarvinen@linux.intel.com>
-> Acked-by: Rafael J. Wysocki (Intel) <rafael@kernel.org>
-> Cc: stable@vger.kernel.org
-
-For the coldfire changes:
-
-Acked-by: Greg Ungerer <gerg@linux-m68k.org>
-
-Regards
-Greg
-
-
-
-> ---
->  arch/arm/kernel/bios32.c           | 5 ++---
->  arch/m68k/coldfire/pci.c           | 3 +--
->  arch/mips/pci/pci-legacy.c         | 5 ++---
->  arch/sh/drivers/pci/pci.c          | 3 +--
->  drivers/parisc/lba_pci.c           | 7 ++-----
->  drivers/pci/hotplug/acpiphp_glue.c | 3 +--
->  drivers/pci/setup-bus.c            | 7 +++++++
->  drivers/pcmcia/cardbus.c           | 3 +--
->  include/linux/pci.h                | 1 +
->  9 files changed, 18 insertions(+), 19 deletions(-)
+> Your numbers actually point at an important detail: the flush path
+> taking 172546 ns *including the COMPLETION_WAIT* means IRT caching
+> was ENABLED in this run (amd_iommu=irtcachedis not set). In that
+> configuration iommu_flush_irt_and_complete() still issues
+> INVALIDATE_INTERRUPT_TABLE + COMPLETION_WAIT, so the lookup is indeed
+> a tiny fraction -- and this patch deliberately keeps that behaviour
+> byte-for-byte identical, it only drops the redundant list walk.
 > 
-> diff --git a/arch/arm/kernel/bios32.c b/arch/arm/kernel/bios32.c
-> index ac0e890510da..555bfb091d30 100644
-> --- a/arch/arm/kernel/bios32.c
-> +++ b/arch/arm/kernel/bios32.c
-> @@ -510,15 +510,14 @@ void pci_common_init_dev(struct device *parent, struct hw_pci *hw)
->  		/*
->  		 * We insert PCI resources into the iomem_resource and
->  		 * ioport_resource trees in either pci_bus_claim_resources()
-> -		 * or pci_bus_assign_resources().
-> +		 * or pci_bus_size_and_assign_resources().
->  		 */
->  		if (pci_has_flag(PCI_PROBE_ONLY)) {
->  			pci_bus_claim_resources(bus);
->  		} else {
->  			struct pci_bus *child;
->  
-> -			pci_bus_size_bridges(bus);
-> -			pci_bus_assign_resources(bus);
-> +			pci_bus_size_and_assign_resources(bus);
->  
->  			list_for_each_entry(child, &bus->children, node)
->  				pcie_bus_configure_settings(child);
-> diff --git a/arch/m68k/coldfire/pci.c b/arch/m68k/coldfire/pci.c
-> index 5afb207ccc51..dd21c77c43a6 100644
-> --- a/arch/m68k/coldfire/pci.c
-> +++ b/arch/m68k/coldfire/pci.c
-> @@ -250,8 +250,7 @@ static int __init mcf_pci_init(void)
->  	rootbus->resource[0] = &mcf_pci_io;
->  	rootbus->resource[1] = &mcf_pci_mem;
->  
-> -	pci_bus_size_bridges(rootbus);
-> -	pci_bus_assign_resources(rootbus);
-> +	pci_bus_size_and_assign_resources(rootbus);
->  	pci_bus_add_devices(rootbus);
->  	return 0;
->  }
-> diff --git a/arch/mips/pci/pci-legacy.c b/arch/mips/pci/pci-legacy.c
-> index dae6dafdd6e0..ec0e42d9a895 100644
-> --- a/arch/mips/pci/pci-legacy.c
-> +++ b/arch/mips/pci/pci-legacy.c
-> @@ -129,15 +129,14 @@ static void pcibios_scanbus(struct pci_controller *hose)
->  	/*
->  	 * We insert PCI resources into the iomem_resource and
->  	 * ioport_resource trees in either pci_bus_claim_resources()
-> -	 * or pci_bus_assign_resources().
-> +	 * or pci_bus_size_and_assign_resources().
->  	 */
->  	if (pci_has_flag(PCI_PROBE_ONLY)) {
->  		pci_bus_claim_resources(bus);
->  	} else {
->  		struct pci_bus *child;
->  
-> -		pci_bus_size_bridges(bus);
-> -		pci_bus_assign_resources(bus);
-> +		pci_bus_size_and_assign_resources(bus);
->  		list_for_each_entry(child, &bus->children, node)
->  			pcie_bus_configure_settings(child);
->  	}
-> diff --git a/arch/sh/drivers/pci/pci.c b/arch/sh/drivers/pci/pci.c
-> index 878a27a1acfb..c91ca8f4cb1c 100644
-> --- a/arch/sh/drivers/pci/pci.c
-> +++ b/arch/sh/drivers/pci/pci.c
-> @@ -81,8 +81,7 @@ static void pcibios_scanbus(struct pci_channel *hose)
->  		need_domain_info = 1;
->  	}
->  
-> -	pci_bus_size_bridges(hose->bus);
-> -	pci_bus_assign_resources(hose->bus);
-> +	pci_bus_size_and_assign_resources(hose->bus);
->  	pci_bus_add_devices(hose->bus);
->  }
->  
-> diff --git a/drivers/parisc/lba_pci.c b/drivers/parisc/lba_pci.c
-> index 5197a3c93c70..39ab93ba458b 100644
-> --- a/drivers/parisc/lba_pci.c
-> +++ b/drivers/parisc/lba_pci.c
-> @@ -1639,11 +1639,8 @@ lba_driver_probe(struct parisc_device *dev)
->  	if (is_pdc_pat()) {
->  		/* assign resources to un-initialized devices */
->  
-> -		DBG_PAT("LBA pci_bus_size_bridges()\n");
-> -		pci_bus_size_bridges(lba_bus);
-> -
-> -		DBG_PAT("LBA pci_bus_assign_resources()\n");
-> -		pci_bus_assign_resources(lba_bus);
-> +		DBG_PAT("LBA pci_bus_size_and_assign_resources()\n");
-> +		pci_bus_size_and_assign_resources(lba_bus);
->  
->  #ifdef DEBUG_LBA_PAT
->  		DBG_PAT("\nLBA PIOP resource tree\n");
-> diff --git a/drivers/pci/hotplug/acpiphp_glue.c b/drivers/pci/hotplug/acpiphp_glue.c
-> index 78e3effbb32d..632344f34cae 100644
-> --- a/drivers/pci/hotplug/acpiphp_glue.c
-> +++ b/drivers/pci/hotplug/acpiphp_glue.c
-> @@ -465,8 +465,7 @@ static void acpiphp_native_scan_bridge(struct pci_dev *bridge)
->  		max = pci_scan_bridge(bus, dev, max, 1);
->  		if (dev->subordinate) {
->  			pcibios_resource_survey_bus(dev->subordinate);
-> -			pci_bus_size_bridges(dev->subordinate);
-> -			pci_bus_assign_resources(dev->subordinate);
-> +			pci_bus_size_and_assign_resources(dev->subordinate);
->  		}
->  	}
->  }
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index ed16ef7c26fa..29ec9ba59d92 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
-> @@ -2492,3 +2492,10 @@ void pci_assign_unassigned_bus_resources(struct pci_bus *bus)
->  	__pci_bus_assign_resources(bus, &add_list, NULL);
->  }
->  EXPORT_SYMBOL_GPL(pci_assign_unassigned_bus_resources);
-> +
-> +void pci_bus_size_and_assign_resources(struct pci_bus *bus)
-> +{
-> +	pci_bus_size_bridges(bus);
-> +	__pci_bus_assign_resources(bus, NULL, NULL);
-> +}
-> +EXPORT_SYMBOL_GPL(pci_bus_size_and_assign_resources);
-> diff --git a/drivers/pcmcia/cardbus.c b/drivers/pcmcia/cardbus.c
-> index 5e5cf2c3e2c8..19df3f9228a7 100644
-> --- a/drivers/pcmcia/cardbus.c
-> +++ b/drivers/pcmcia/cardbus.c
-> @@ -81,8 +81,7 @@ int __ref cb_alloc(struct pcmcia_socket *s)
->  	/*
->  	 * Size all resources below the CardBus controller.
->  	 */
-> -	pci_bus_size_bridges(bus);
-> -	pci_bus_assign_resources(bus);
-> +	pci_bus_size_and_assign_resources(bus);
->  	cardbus_config_irq_and_cls(bus, s->pci_irq);
->  
->  	/* socket specific tune function */
-> diff --git a/include/linux/pci.h b/include/linux/pci.h
-> index aa3765a20a96..d89aeb7c9ff7 100644
-> --- a/include/linux/pci.h
-> +++ b/include/linux/pci.h
-> @@ -1569,6 +1569,7 @@ resource_size_t pcibios_retrieve_fw_addr(struct pci_dev *dev, int idx);
->  void pci_bus_assign_resources(const struct pci_bus *bus);
->  void pci_bus_claim_resources(struct pci_bus *bus);
->  void pci_bus_size_bridges(struct pci_bus *bus);
-> +void pci_bus_size_and_assign_resources(struct pci_bus *bus);
->  int pci_claim_resource(struct pci_dev *, int);
->  int pci_claim_bridge_resource(struct pci_dev *bridge, int i);
->  void pci_assign_unassigned_resources(void);
+> The primary target of this patch is the *cache-disabled*
+> configuration (amd_iommu=irtcachedis). There, the function returns
+> early:
+> 
+>      if (iommu->irtcachedis_enabled)
+>          return;
+> 
+> so no command and no COMPLETION_WAIT are issued at all, and the
+> search_dev_data() walk becomes the *only* remaining cost of the
+> whole function. On the reported system the dev_data list has grown
+> to 4334 entries, making that walk 22-33 us of pure waste on every
+> nested VMRUN/#VMEXIT that toggles AVIC. This patch removes 100% of
+> it, not 0.2%.
+> 
+> So both measurements are correct and consistent -- they are two
+> points on the same O(N) curve:
+> 
+>    - your setup: short list (~tens of entries) -> 373 ns
+>    - reported setup: 4334 entries -> 22-33 us
+> 
+> The list is append-only (alloc_dev_data() only does llist_add(),
+> there is no llist_del()/kfree() in the driver, and dev_data is kept
+> across unplug on purpose), so its length grows monotonically with
+> SR-IOV VF churn and hotplug.
+> 
+> There is also a second win that applies to *your* configuration as
+> well: v2 removes the search_dev_data() call in
+> amd_ir_set_vcpu_affinity() too. That path is a use_vapic capability
+> check, not an invalidation, so it is unaffected by irtcachedis and
+> saves one O(N) walk on every AVIC vCPU affinity update regardless of
+> the cache setting.
+> 
+> Thanks again for the hardware validation -- it is much appreciated.
+> 
+> Best regards,
+> Guanghui Feng
+> 
+> 
 
+Hi Guanghui
+
+Yeah I agree with you.
+
+Thanks
+Sairaj
