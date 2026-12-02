@@ -1,47 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.138
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191400;
-	b=WZ5Be1jqvSusH40LS4Mmzuo7Z6y4xeZ5UlQHnZjKAaOa3EgkQWfNmxDareSAthEipq40
-	 ouv18C5MMc5N+VZhnuOHd5QWjCSTvyRc5Qgr6Cj3/YYcJ3pfU6SsL2E/Tvbf6myVtUPhX
-	 SOr1zCGPVcDE/jogtx55nGqxXN3TTlQCGQ6GnepLn/664dUp1BeuN/KJreUyvCWzMghrc
-	 /8hu6n7DPza81Y7tKYdzAgVaTX5q4+Jod0o064UeBX565K2wtyQUDA2SYX5dGjEjwFerP
-	 qOwCRW0BK8lP+ADLailVKlWR8smxke8G83b4DcVaD/LdkvwWrUHVzOvp8T2RziyONGA==
+	t=1796191573;
+	b=SFw8salJtvLVCYhBRjx2Xy+dYa+gdSeS4n5iS5NX5e2Jix8gvoGusIC0gbJSUOCoLhoh
+	 autUayCfoBzdm4RtMdGSMmbVTWfO4Pw1K5I9MiZkLnzJsZ+/iHJuYR0xLS65QkvC3GDVO
+	 nVB65wV92liN88a0oaVt0o9y0++PJFD8iQuAP39ydB702zfTpXCmVmhHa44APbqDC3Po2
+	 HMv2SWhpHAophGXG+wfAuMnh3Piq8D+X/p8YAG7NUstAf1T7jfOTUbGae5gX/xMoNdH/p
+	 QSoLV0bko4QdIAEBpbW6ykP5g0cU22OlosiD0jk7D1deC6amu+uldFOfLz3rhfA5FbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191400;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=QV8ZclUOrHbHwaQFaH4KXWLzk4jZFRswO6yg9K1fQeE=;
-	b=WFLu/ymF9x2Mz+tTeN+tsPhxxGBMM08V1nZanBSkyfa6eiwHvKj47mrpo2wx+1qKJNIo
-	 L6R2uP9TG54Js3zVpTqgtdCO7RgOZwoBzhNTCmixh2qdfb/0jLEskUGkofpMM0IY7L+KZ
-	 JP89k70WHcq/Je17VEtBfllRAXCjHC7qDU0rji7xWJBrLG0k3Wmn99Ngkoki8MuHN4JN7
-	 n109J12fv8tI2b0EvI1V9YtH1cQ/U/9JojRF72nt7mTpKbxg2Kx9HJnhGDTrIfE2wynEE
-	 ez8kFoHc2mXt/BU6SCNbTtJ417unMDkfp8yAMCksDUFgduBHRq6RkwEXz5S3HYdTnJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191573;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=r1vx4EUs/c2CZzA5+45V30oVpEY6SryWGnYlgGR2P+w=;
+	b=e7q6eQL5RQlWMLSYBWBFIURt3vR+bATjLwGRDEhydDMOwUo4RHhwIhZxzCH4Kqp+81Cg
+	 teeztWGbc43TAXhM5uoLbtaLlg/HCuD1n0/w5WTqFb9gWd+E8zVZcwkrS9efi5ClGK+QE
+	 UIdTHMW8kma6W0mAM527Y8Lf5+3WCJIEppfHR9IHLqjzOdDu0ih1nV2LI1NRSX+2PWYhm
+	 UBzRubFwPna6ZFEf2nfX/XTkWxd/wZj2C4I6WzcCnjiUmT0qk85m8cjKFxAkLAmMJnCks
+	 vx4nHhMdn/TP6gETK3Bk0576lzc0ydbos1jrPxozp91NYKGgjei+2d0dL0klkdW5/eA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQqQQP2s;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=wX9qxMd+;
+	arc=none smtp.remote-ip=95.215.58.138
+Received: from mta1.migadu.com (out-138.mta1.migadu.com [95.215.58.138])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 69C22606A31A;
-	Wed,  2 Dec 2026 06:03:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5215606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:06:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5215606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NQqQQP2s
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 761B01F000C1;
-	Wed,  2 Dec 2026 06:03:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796191399;
-	bh=QV8ZclUOrHbHwaQFaH4KXWLzk4jZFRswO6yg9K1fQeE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=NQqQQP2siEKaGTqcIE0RBE0zfP6xgRPtXaxLnLvgmtQ+DSATGH4qRDzjFpEqPfJ9l
-	 FEW9ACbghrpTyDkRgEv8WkqOOn5QuySpX/rxdjDLfTG9eEtCvJxqEQk+pzRcj83XYt
-	 Ix34J0mKUseWNi/9Z1s4zc204ycvLDEJNMw7nRxRNPFqY+TzFnArlXuy1nuNh4sNnU
-	 5Pn8qjuo+4GOkJ4JAyYiG0PuFQNeWskkZvmp3nRoswHb3POOskDRbih2XPY2zzzbjz
-	 QkjG3WIgVDzgObzjiLwX/p0Zp4ZsEipwpqWuwoWz57IHV7TFZVoFjkqAqnLjHvnvdk
-	 xjByDGV0KkHMA==
-Message-ID: <17f0e9c6-856b-4814-81c0-388743e0fd58@kernel.org>
-Date: Wed, 2 Dec 2026 15:03:16 +0900
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=wX9qxMd+
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=TQU9bK+Tcs6YmxTjE0m3EIydfnNKxGZQR1JY6f7M1Sc=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796191569; v=1; x=1796796369;
+ b=wX9qxMd+JJAvSOGCJcRh0vuWsuybISGS62st/dCDb+eoE8uARnLwcYj0dHXdBnoBJM4p0zP9
+ +0Lwb/VnoK5oSDHm0ey5LTvNDVfgDGXq1K5Njr2kwY+RBE30PWBBPNee1rDa1GQk1AGzqYMUvJ+
+ C5nQwESJCPiN4zCPWy8yT4wKHrQ6VId82B1xKaPGiUI0TlXteTgK7i4p6K/2Ep9pXFRtuYsQtxY
+ hxGtygQ9cqM78J/q0K8I2j+RjU+YeqWQEL3WLjBuf0402zqyttbrlYQmtmAgnof730eX8ZsnpDm
+ lKc8+q09E/tgevTyouUy8+eSfyUDYcjbcp9q6gLWCBgEg==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 749c71c09f52dbeb;
+	Wed, 02 Dec 2026 06:06:09 +0000
+X-Mizu-Trace-ID: 749c71c09f52dbeb
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 14:06:02 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 04/25] docs/zh_TW: process: sync 5.Posting.rst with
+ the English original
+Message-ID: <aw-1Sm2vc1PG3G4y@wyuan.org>
+References: <20261123110217.170025-1-chenyou910331@gmail.com>
+ <20261123110217.170025-5-chenyou910331@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,117 +69,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 3/3] dm zoned: fix the search for the secondary superblock
-To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
- Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
- Benjamin Marzinski <bmarzins@redhat.com>
-Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
- Hannes Reinecke <hare@suse.de>, Dan Carpenter <error27@gmail.com>,
- "stable@vger.kernel.org" <stable@vger.kernel.org>
-References: <20261130161425.3535695-1-x-professor@outlook.com>
- <20261130161714.3536812-1-x-professor@outlook.com>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261130161714.3536812-1-x-professor@outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123110217.170025-5-chenyou910331@gmail.com>
 
-On 12/1/26 01:17, Yingjie Wang wrote:
-> If the primary superblock of a volume formatted with dmzadm is
-> corrupted, dmz_lookup_secondary_sb() fails to find the valid secondary
-> one in two cases:
+On Mon, Nov 23, 2026 at 07:01:55PM +0800, Chen-Yu Yeh wrote:
+> The translation claims to be up to date with commit 0a83293322fd ("doc:
+> development-process: add notice on testing"), but a section-by-section
+> comparison against the current English text shows it still carried
+> wording from an older original and mistranslated a number of sentences.
+> Bring it in line with the full current original:
 > 
->  - After the first iteration, sb[1].block is advanced to the next zone,
->    but sb[1].zone is set to the zone that was just examined.  Unless
->    the superblock is in the first zone that is searched, dmz_check_sb()
->    then rejects it because it does not appear to be in the right zone.
->    With 256 MiB zones, this affects volumes larger than about 8.8 TB,
->    which need more than one zone per metadata set:
+> - drop the "since "Co-developed-by:" denotes authorship" clause that is
+>   no longer in the original, and fix the order it gave: a
+>   "Signed-off-by:" must follow each "Co-developed-by:", not the other
+>   way round
+> - add the missing reference to the reviewer's statement under
+>   "Reviewed-by:"
+> - use gender-neutral wording for "Signed-off-by:", following the English
+> - capitalize Git and Quilt when they name the tools, and fix the
+>   "git bisct" and "coilt" typos
+> - retranslate sentences whose meaning had drifted (reasonable detail,
+>   half-baked patches, reasonable configuration combinations, the
+>   employer "likely" owning the work, branching off at an arbitrary spot,
+>   the summary line, adding the From line when in doubt, gratuitous
+>   white-space changes, erring on the side of too many copies, copying
+>   the original poster, and mail threading, which was rendered as
+>   execution threads)
+> - replace mainland terms with Taiwanese usage (代碼, 激活, 響應, 嵌套,
+>   分銷商, 專案 for "items", ...)
+> - show English paths in the :ref: links to submitting-patches.rst,
+>   submit-checklist.rst and email-clients.rst, as the other synced files
+>   do, which keeps the lines within 80 columns
+> - replace the en dash in --chain-reply-to and the full-width colon
+>   after Cc
 > 
->      Invalid superblock position (is 131072 expected 65536)
+> update to commit fdd100ee60a0 ("docs: process: use gender-neutral
+> pronouns")
 > 
->  - The number of random zones is used as the limit.  With multiple
->    devices, the metadata is on the cache device instead, and nothing is
->    searched at all if the zoned devices have no random zones.  Commit
->    b38c0ad57f8e ("dm zoned: Fix metadata zone size check") fixed the
->    same problem in dmz_check_sb().
-> 
-> Set the block and the zone together at the start of each iteration, and
-> use the number of cache zones if there are multiple devices.
-> 
-> This depends on the previous patch, which rejects superblocks that must
-> not be used for recovery.
-> 
-> Fixes: a92fbc446d1a ("dm zoned: convert to xarray")
-> Fixes: 34f5affd04c4 ("dm zoned: separate random and cache zones")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-Looks good, with a few nits below.
-With that addressed, feel free to add:
+Looks good.
 
-Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
 > ---
->  drivers/md/dm-zoned-metadata.c | 13 ++++++-------
->  1 file changed, 6 insertions(+), 7 deletions(-)
-> 
-> diff --git a/drivers/md/dm-zoned-metadata.c b/drivers/md/dm-zoned-metadata.c
-> index 91cc8d28e524..687573bbc091 100644
-> --- a/drivers/md/dm-zoned-metadata.c
-> +++ b/drivers/md/dm-zoned-metadata.c
-> @@ -1125,10 +1125,11 @@ static int dmz_read_sb(struct dmz_metadata *zmd, struct dmz_sb *sb, int set)
->   */
->  static int dmz_lookup_secondary_sb(struct dmz_metadata *zmd)
->  {
-> -	unsigned int zone_nr_blocks = zmd->zone_nr_blocks;
-> +	unsigned int nr_zones = zmd->nr_devs > 1 ? zmd->nr_cache_zones :
-> +						   zmd->nr_rnd_zones;
-
-Please spell this initialization out after the declaration so that it looks nicer.
-
->  	struct dmz_mblock *mblk;
->  	unsigned int zone_id = zmd->sb[0].zone->id;
-> -	int i;
-> +	unsigned int i;
-
-Declare this together with nr_zones.
-
-And here add:
-
-	if (zmd->nr_devs > 1)
-		nr_zones = zmd->nr_cache_zones;
-	else
-		nr_zones = zmd->nr_rnd_zones;
-
->  
->  	/* Allocate a block */
->  	mblk = dmz_alloc_mblock(zmd, 0);
-> @@ -1139,16 +1140,14 @@ static int dmz_lookup_secondary_sb(struct dmz_metadata *zmd)
->  	zmd->sb[1].sb = mblk->data;
->  
->  	/* Bad first super block: search for the second one */
-> -	zmd->sb[1].block = zmd->sb[0].block + zone_nr_blocks;
-> -	zmd->sb[1].zone = dmz_get(zmd, zone_id + 1);
->  	zmd->sb[1].dev = zmd->sb[0].dev;
-> -	for (i = 1; i < zmd->nr_rnd_zones; i++) {
-> +	for (i = 1; i < nr_zones; i++) {
-> +		zmd->sb[1].block = zmd->sb[0].block + i * zmd->zone_nr_blocks;
-> +		zmd->sb[1].zone = dmz_get(zmd, zone_id + i);
->  		if (dmz_read_sb(zmd, &zmd->sb[1], 1) != 0)
->  			break;
->  		if (le32_to_cpu(zmd->sb[1].sb->magic) == DMZ_MAGIC)
->  			return 0;
-> -		zmd->sb[1].block += zone_nr_blocks;
-> -		zmd->sb[1].zone = dmz_get(zmd, zone_id + i);
->  	}
->  
->  	dmz_free_mblock(zmd, mblk);
-
-
--- 
-Damien Le Moal
-Western Digital Research
+>  .../translations/zh_TW/process/5.Posting.rst  | 121 +++++++++---------
+>  1 file changed, 61 insertions(+), 60 deletions(-)
