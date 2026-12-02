@@ -1,101 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796232560;
-	b=lKF0kjgHF4+NMIuK67Y90smqfjGV8NEoSPSZj2+NWPhoP91CjFUhZDprD8OU9NtcyyTN
-	 oU8iWisXLjaf8COJlH5YvFHnkSIMzkNly3sr011Dx+9HTRwKoNQmMpO8SsbMgx+h9xVnU
-	 DvCyFdJVQDW1w8lq0sttiFyidmpEDYa3TNo5vPmRT1zaHtX1N7NSQJfViFJzoe5IYdAaw
-	 LQKDutKIK5Cqw4dc7683zljQCX0MHMU6aXgbzFJIst35FV38pHUE7vCqbNsojgdCd/4Pe
-	 9DCfzcQVzrMMqKC8uZ72oeLOyyWk/KEr5C2jVf/TT4wfbREaO3xMU4VAMre0OLw2EsA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lyio50k5/lQ0BMBOrsyU/5zv5pUgQX9/MIwkBN7u+5k=;
-	b=4Co7LKKcf5XJ73dGnEUghI3bJXZ2tKKQUBrjCaS/vkfEb6Lgw5Bc6ga+8Jw7trOyciES
-	 9dIpve+N0XuXV1LxwJ3RYabwjHfhn2TqMxPbY0EV3b1fbA26p5E6FOVwMHXHyR8PNe52c
-	 8tU/K+7wKTOkngkgz9Pyp2LM6fZOljEQaONd8uLZwiIeWtIOmf3spr1O1LIgW6gOioZmb
-	 4onODoZ7jGPKmrVXZP0L5K6bnwSTzzmKmwnfR+JTZH7ds8q3oIZnSVShbRLUJFdySFpCu
-	 4BoNftzQTT+Y1+ybtfQxmvlfZWfhntF3zsr7p9PjOtkXCtUOQEh3AT2wFXsd50CWVbg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GpbUUtS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=63.250.43.90
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796232630;
+	b=eFeiCxfdFVW/5XBXkxxeLRrpxoEyRhFaQA+9Yogx7cYYfBC08mAVeZUsSjW8AYLCdRHL
+	 nGPo+8qHh5KMLJjs3awCzEeAiNlEkV8b96Yy67kbMxItqSwzp9jFvkncVctdXq4OnLP6a
+	 8cQg40ulN3mUNrplhcof1MequbExYHYdej3w7UH1GWUNuLycRr7A6fwb3Ro5fck69Dw4S
+	 jLIBvxrr7s9L/Iax3cvzxkGuX2/CDjILy/hjIMQtjGbXqhTKsBgQld9hU09LZBieIfsVg
+	 BdahycWaZHTHTEwR/opR+zkXKHwp/42E7xay7e/5Iv2/jG14eCjGbJqwdsHXIPf8h6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232630;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-Envelope-From;
+	bh=h1iOakk9XxOOU0IP3VoT5t6EebkbEsNuqFmiNta2AGE=;
+	b=HWlHISL6c2hBFteYpZH/slJfUihVtHg5QK+mXmjUrOkSQLuuWT+qr2kvg0ucez9c7nIJ
+	 YM2eIkpsMzbqEBP3+zXdqjCsY66veShaAflVxwI3eqAWl+o6WbCQmwhilauaVOJb3bzul
+	 oD0JGCefWQBX/+ofxl4CtV+Zvz4l7qHB1FyG/0+lMOBNhXs6Gq4W1bQ8b8J7lhwQSEm7D
+	 LTepzM+N3FmjCjLTg26fWZOQ/MHbzYLqNFgUibNm0Tk4BLjhHMUvUlp70IIhwYDJHKM0m
+	 NlT31dMu/G5mArW1Htgl3zMrmeBOX0BlOVkbLkzioeS95wQM9luqZmNtqWscyGiWYJQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=chrispinetinega.com;
+	spf=pass smtp.mailfrom=chrispinetinega.com;
+	dkim=pass header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b="n2/Uab3j";
+	arc=none smtp.remote-ip=63.250.43.90
+Received: from out-2uec-a90.jellyfish.systems (out-2uec-a90.jellyfish.systems [63.250.43.90])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A903606A337
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:29:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A903606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D0CA606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D0CA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chrispinetinega.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrispinetinega.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0GpbUUtS
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4acb44dcd7bso11720516f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:29:19 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796232558; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Jlakb+rcC2/1fUtmx0aNYkUXJ0dt1SAtMgMtiCWD1VRrUQam2wLEa9D0eRfr7qBBJV
-         tlKOlX/u/ZttP+q5Z0K15SwwTINJqtiaHrun6/IbFIN1XENHNy5e1MPErjKAl9pDVPRT
-         DXGffwdyjsIGAOvWw7viegcCSkL/SaPFxgHlI3LEdPgjfBka2xvpxUiXZEFEASWw70lr
-         FO0b68tL72Kg/q0ba493r0tNExKSKYZca7Gw5KmEZFyc1tck5UPTdtya+W/AADoz0Bnq
-         DiuHmEbjuGzJEMonu6fGSNPTUSoXQpigu26l6UHs0Y9YFHhBXJcdK1HRbqWg+T7dVujm
-         Kplw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lyio50k5/lQ0BMBOrsyU/5zv5pUgQX9/MIwkBN7u+5k=;
-        fh=FoAzG81ni92Zuze2UvLxv+k4moicwiMAHNDUAseQyhY=;
-        b=WtWZVsznIYsw2b8Y0qymQ3CAi7oloRVsNj+WgATKW3Bwe0hVaXtXNG5zFVZS5HbOES
-         3gnpTRNukfmqGPJTLG2WCDG/8fkT45aK+rlBB+4g6GX0DJegR7Q/mpUHpVQgDtgekYBf
-         4aPLXNecc1OAEctMtnT+T6Rd0/jm6lGmRe46v8+4PN9nwIN5aHs+T9YxOG8fIQU01+0J
-         kdM6s3cCePrez99+L+La1A05EeBIsm2z/AOIr92XesUWDADg2/6pOsMSAAbuyN/46UUt
-         c40ykoTgouSuzbSHCmMjTPXDJajpjzboWmoBRMe7m9S++lKFt+kICGL1x++d16yiZYQ8
-         2oxg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796232558; x=1796837358; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lyio50k5/lQ0BMBOrsyU/5zv5pUgQX9/MIwkBN7u+5k=;
-        b=0GpbUUtS0apjQGDSPBYrHzrhIC2J6OH3QLJx0wBg8eSGitmeC0qF4nDyedXedxRoA3
-         0RylEyJXLsd053OOuM/rXVEg5Sgdud9xf5A+qysDp+yj4icX/63u280VoGUG4FU/5U3b
-         ixD5scNlOQfj3ZFGv0jtyyCx96UVvggD8lnxlCoyOIBnQh+U+FXTv9ohBVwtNldsALxJ
-         GUn1bMVgIA6asBthAevVs6IFIgBGZjAdYSzW82mOKTkJmyAV0zIcN0p+SAunn7Wlz/Ef
-         icHnf/PMLanLrTEqmZO1lJLloL+zXWncL4CJs3ItME5wIjffHFZNnMko24j3DCSZcqZX
-         enAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796232558; x=1796837358;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lyio50k5/lQ0BMBOrsyU/5zv5pUgQX9/MIwkBN7u+5k=;
-        b=MslncALMRflvzL9V5+7pdUIFb2J8zUS9SLWCdlcGdfxHJzlX2t9SJUfXlEk3xhkOq+
-         DmEKIy+B2gwHlh+DPTqgOYyOr0nsfBIuRszwNKyavgXTAwPhWYvDVqlulkAZ8G9FFCVg
-         ldu1zucexOqcAaBGKYrUlRF5GT+svk2ccDBoUXEKuB0iM6XGUF9y9QoDz+IkZtM5mo02
-         bDZP7rQBYp1ntD7SuG4X6OfACqb9v/XrZ2hDDA62Pft8kU3VwjfhstOszMXg71Gk4e5F
-         0yHUVdTV1otZXi+xUCFa7AVb1GfTkUgr0uFozhUvxQcSSJqvhoIdhAd78SPIQSVtBwg6
-         EhrA==
-X-Forwarded-Encrypted: i=1; AL+hErHwn52sGbz0lvt/UAQTpqgTPW/7cJznNl/WXJvERQUuDrkQ7BQlq8cAPqovixJKuI7qBc2LBNL1hxULZ8M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+PCWFybTWjjiO5ImnE3o6ZJx5fgVmmv/GDvGUw9/VTSDne5Qhn
-	0QKf93zojLU88wpoolmQADaku7kpsrSyFGiPf2gUBBdOl9JJvQH+p0zSbqUaoYByfeuWiCRhbGj
-	xzT9WOyXiwHag5YRct09ZwNdz/WIOP6c=
-X-Gm-Gg: AZFdTZcfNHxPzse3Ewm1Fg5l5oNROgrtSA642BHel+d1RisB4rtkK7Mx9fda+/P08T0
-	r7irh18Izk9CRXu6IrhfX4DAzsnFGFOPPnj0xrC24jfA+3qbuUQHis9aRX//AZuLgW1SDU1F56n
-	YRXyYLNYN5CElBZRC/t3SFwTkqR5HEyj1JvwQ7yjReuPLvKJXLW10U+JLo17pmIszZnaIeSrUEu
-	+209adXk0Zahsho2N0+56t6wUCsoe23QOEoAYQX39kSEfnXk8rhLXSMDnUunooJshiF2/ntbiPP
-	aprBlH2WFQe112/0KyxtGxZW1dQ0faSJFtYxeL1ZVM3oZ7axsuukqu2todH9YLADXjIM1SPv/Qr
-	rhdItk3DNzJYAmDSwunsmkSaJxec6bJFzLNBN0uuwI4erjDN0UcecySpaNbuG6WFuhR53P9TOVa
-	n637j+FwdIcbdbGSQCgm2V7JsCtEJwSMjo1w==
-X-Received: by 2002:a05:600c:1911:b0:4a1:7c56:d4e2 with SMTP id
- 5b1f17b1804b1-4bb8880cf84mr829346725e9.16.1796232557457; Wed, 02 Dec 2026
- 09:29:17 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=chrispinetinega.com header.i=@chrispinetinega.com header.a=rsa-sha256 header.s=default header.b=n2/Uab3j
+Received: from mail.privateemail.com (unknown [62.8.90.37])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.privateemail.com (Postfix) with ESMTPSA id 4jflBm4GWFz8sWP;
+	Wed, 02 Dec 2026 17:30:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=chrispinetinega.com;
+	s=default; t=1796232616;
+	bh=h1iOakk9XxOOU0IP3VoT5t6EebkbEsNuqFmiNta2AGE=;
+	h=From:To:Cc:Subject:Date:From;
+	b=n2/Uab3jwzZ5vY+MVsmDwDWdj7ctVbZE0AOtGbypuJmpvymMksZ9i5cQqmA8wKQip
+	 msT0WFiEev8a2JIo/mdVn4gcdVI49FqPCBuq1VzST3gnzSVvaVeKFPOGs63S2GF/QM
+	 M0guuFUU2GwDpOhw6kSS3hcnSK3mCck/Nsj7jDJInswCbZPbSrAtgXbX/8XofhE+GU
+	 KGBTSjA9dWslWnOUwHFlDI1WGMJyA1kWyBBGYFtiXOZW28AnAktob7ntosCGj1Td7K
+	 FcpEjR1HAr2880oA727FJgY8OQskx3Fbr3XDNiUdh79AcihnmMDvez5siODYMbvExL
+	 4y2icIim+39zA==
+From: Chrispine Tinega <dev@chrispinetinega.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>,
+	Tony Lindgren <tony@atomide.com>,
+	Jerome Neanne <jerome.neanne@baylibre.com>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	mfd@lists.linux.dev,
+	Chrispine Tinega <dev@chrispinetinega.com>
+Subject: [PATCH v3 0/3] mfd: tps65219: Let a board run past the warm threshold
+Date: Wed,  2 Dec 2026 20:29:32 +0300
+Message-ID: <20261202172935.1641341-1-dev@chrispinetinega.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,126 +81,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261117-bpf-preempt-v2-r2-v3-0-586376ec3672@sentinelone.com>
- <DN38312WXPDJ.2KLUTCWSDFL3P@gmail.com> <CAEf4BzavErcSOZhGobqEo68d+2bCnJ8vFxxT_vqb+oQw1j1d7g@mail.gmail.com>
- <DN3X5OIRXSWR.2Y70DWFMPDXQF@gmail.com>
-In-Reply-To: <DN3X5OIRXSWR.2Y70DWFMPDXQF@gmail.com>
-From: Andrii Nakryiko <andrii.nakryiko@gmail.com>
-Date: Wed, 2 Dec 2026 10:29:06 -0700
-X-Gm-Features: Aa3M54oB36u53Vz_MV6p8bT9gcNgoqx3tSSGcMf65Y73pPWsb-z62ZlOR4E_Q4k
-Message-ID: <CAEf4Bza2on4t-L8KnbK0hr5HjRgTJOZxnBY-roD+DMWJHzxOyw@mail.gmail.com>
-Subject: Re: [PATCH bpf-next v3 0/4] bpf: Check recursion per task for
- preemptible programs
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: mikeba@sentinelone.com, bpf@vger.kernel.org, 
-	Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
-	Martin KaFai Lau <martin.lau@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
-	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
-	John Fastabend <john.fastabend@gmail.com>, Emil Tsalapatis <emil@etsalapatis.com>, 
-	Ihor Solodrai <ihor.solodrai@linux.dev>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-Envelope-From: dev@chrispinetinega.com
 
-On Tue, Nov 24, 2026 at 7:00=E2=80=AFPM Alexei Starovoitov
-<alexei.starovoitov@gmail.com> wrote:
->
-> On Tue, Nov 24, 2026 at 01:47 PM Andrii Nakryiko <andrii.nakryiko@gmail.c=
-om> wrote:
-> >> +       for (ctx =3D old_ctx; ctx; ctx =3D ctx->saved_run_ctx) {
-> >
-> > do you mind checking if unlikely() around ctx improves performance?
->
-> Mike,
-> pls try it on respin.
->
-> > So basically to opt out from this behavior BPF program would need to
-> > stop using any per-CPU maps and just implement its own poor man's
-> > per-CPU storage?
->
-> poor mans's per-cpu with bpf_get_smp_processor_id() shouldn't work
-> as an opt-out. See section 6.
->
-> > And even using SEC(".percpu") would still be detected
-> > as per-CPU usage, right?
->
-> This one is pretty much brand new, so there is no data to make
-> a decision. I can see arguments both ways.
->
-> > Should we give a way to opt-out of this protection explicitly while
-> > still using per-CPU maps?
->
-> After looking at the data, I think we shouldn't allow it.
->
-> An opt-out is for a prog that protects its per-cpu data on its own.
-> In the v1 thread your example was stack_trace_scratch in wprof.
-> It doesn't work. wprof is broken today, without this series.
-> An event gets args or a stack of another task. wprof 8dd41e18 on
-> bpf-next, corrupt events / all events:
->
->   -U                             what's wrong  lazy      full
->   -----------------------------  ------------  --------  ---------
->   u:func (arg:0, arg:1:str)      args          1928/16M  9111/17M
->   u:func (..., stack)            stack         683/15M   3419/15M
->   raw_tp:sys_enter (arg:id) and  args          3491/48M  16673/44M
->   tp:syscalls:sys_enter_openat
->
-> utrace_scratch has no protection.
+The TPS65219 has four die temperature sensors, each with a warm and a
+hot threshold. With a sensor's warm warning unmasked, the PMIC sequences
+all its outputs down at the warm threshold, 110 to 130 C. With all four
+masked, it only reports the warning and powers off at the hot threshold,
+130 to 150 C. The masks come from NVM, so a board that wants the second
+behaviour has to set them on every boot.
 
-now it is with the work I mention below
+The BLIIoT ARMxy BL350, an AM6254 industrial controller rated to 85 C
+ambient, ships a vendor kernel that does this from a devicetree flag.
+This series adds a binding for it and the driver code, and corrects the
+MASK_EFFECT macro on the way: it named bits 2:1 of MASK_CONFIG, which
+are warm masks, instead of bits 6:5. Nothing used it yet.
 
-> stack_trace_cur handles nesting, but not preemption:
->
->   task A                task B                task C
->   idx 0, st_cnt =3D 1
->   preempted
->                         idx 1, st_cnt =3D 2
->                         preempted
->   put, st_cnt =3D 1
->                                               idx 1    <- slot of B
->
+The property is limited to the TPS65219. I have not checked the
+MASK_CONFIG layout of the TPS65214 and TPS65215.
 
-Took a bit longer with holidays and travel to finalize and polish, but
-I've switched this to the bitset-based approach, see
-https://github.com/anakryiko/wprof/pull/170/ if you are curious.
+This series is build-tested for arm64 with W=1, and dt_binding_check
+passes. It has not run on a board in this form. On a BL350, the
+vendor's equivalent code sets the same four bits, and the PMIC reads
+MASK_CONFIG = 0xef.
 
-The was one bit of interesting "regression" in terms of verification
-complexity (from [1]):
+A runtime override, for a user who wants the PMIC to shut down at the
+warm threshold anyway, is left for a follow-up once someone needs it.
 
-  slot =3D (old & 1) ? scratch_slot_get_slow(mask, old, depth) : zero;
-  if (slot < 0)
-    return NULL;
+Changes in v3:
+- Patch 2: drop '|' on description: and add Krzysztof's Reviewed-by.
+- Patch 3: use dev_err_probe() on the regmap_set_bits() failure path.
+  (Lee)
+- Rebased onto mfd/for-mfd-next.
 
-  hdr =3D bpf_map_lookup_elem(map, &slot);
+Changes in v2:
+- Patch 1: add the Fixes: tag. (Sashiko)
+- Patch 2: the binding no longer says the operating system reacts to
+  the warning, since nothing does today. Mark's Reviewed-by added.
 
-If I change "zero" above to actual "0", it causes 3x more verification
-instructions (which for the task switch handler gets me over 1mln),
-because verifier starts tracking zero const value as special branch
-everywhere, with eliding NULL check after map lookup, etc. zero global
-var mitigates that.
+v2: https://lore.kernel.org/all/20261116185811.1907811-1-dev@chrispinetinega.com/
+v1: https://lore.kernel.org/all/20261114032457.3434248-1-dev@chrispinetinega.com/
 
-If you get a chance, ask your AI to check if there are still holes in
-that logic, thanks!
+Chrispine Tinega (3):
+  mfd: tps65219: Correct the MASK_EFFECT field of MASK_CONFIG
+  regulator: dt-bindings: ti,tps65219: Add ti,no-warm-shutdown
+  mfd: tps65219: Keep running past the warm threshold when asked
 
-  [1] https://github.com/anakryiko/wprof/pull/170/changes#diff-8b068f1af394=
-25e57cf43ea5f26b4dd320f0ccd1e93990c13cdb9513cfa986b3R592
+ .../devicetree/bindings/regulator/ti,tps65219.yaml | 10 ++++++++++
+ drivers/mfd/tps65219.c                             | 14 ++++++++++++++
+ include/linux/mfd/tps65219.h                       |  8 ++++++--
+ 3 files changed, 30 insertions(+), 2 deletions(-)
 
-> With -S offcpu task C is wprof_task_switch. Then the utrace event has
-> a record of kind ST_OFFCPU.
-> uprobes have no protection. That's what an opt-out gives to raw_tp, tp
-> and fentry progs:
->
->   -U, lazy                 today     preempt off  opt-out
->   -----------------------  --------  -----------  --------
->   raw_tp only, args        0         0            2849/45M
->   raw_tp only, stack       0         0            4081/27M
->   raw_tp and tp, args      3491/48M  0            3166/54M
->
-> The series doesn't touch uprobes, so wprof needs its own fix for them.
-> The default mode of wprof, without -U, is fine.
->
 
-[...]
+base-commit: 93360adf279353f5518e4afdc79a67c256dd352a
+-- 
+2.53.0
+
