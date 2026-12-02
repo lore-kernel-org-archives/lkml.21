@@ -1,100 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796231367;
-	b=sx8HGcOUWWs/F4VGaJrvIY64zU3DFLjt3ydUPvYwq5pPOCmA+7zpSSiYcOEGCVg2r2im
-	 MsPxOoOZIbbLO8ZTqlC8S29880kgOYtRiYlNmJFn9PRQQmE4iSQMSLzneDr6sgucyyOcY
-	 nb3MMRG/IY5a6eOaN3Qtgicbe6L6KG4fHiMu2zrq/fOFzuOz93Ungmz7VrR88/zAcwGbK
-	 a+46o5XykZgDSxkOFbpkcL5dg17NBE1OIKu8M222lDL2QAZgUUbqrGYlsewRUvVjPf+T0
-	 EanlwbFV/+59UyxlBffEwMwD2TAe95HXh/QKfFAuxzliXAx7CUnP571p7K+NQjLgjxg==
+	t=1796231407;
+	b=fidvOsSwdDe2zbbKp7TnnXZDuIQVlC5mX/ZJQsPSN8XXmZY88LRTmR0TZ1Lt2tVhj+Tz
+	 JCoZjBYhvNaD/Y3xAwSjZiep5oodvM+Ox/E+aHQSMiPTY4w9QEZ2netZQVM5A2SoFYmxm
+	 wBGrTnWGYs1DxEjmqW80kpqOqHbShTzU4JHOP0HURa7+JMelGG6f5x7NEKx8KkBbQlAeA
+	 2D6t7seAvn9ShAwTrYDJZEzPAElI7B1lvaQp/X9RasZj1wJzx9aqgsTLXzKaoRax6mhhg
+	 aT+3TAnzu59YvasSfnrtD5/9F5o5hAiC1ld//3m3TbtDzrqSMCswNtAOYSY2K3Lh7eQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231367;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=iiQM1mqjs0AsfKxNtVCw+E+UYngjY2BGyASaGNmsqYo=;
-	b=Lnu94/hQ0aYmqCrt2H+uru1wmRurao3WJfE+uY6gV893dUaq0sSBp03q9TwR+nGDZ/Nr
-	 8pKqcc0Vauq5bt2QCg6wqbY+8oGavzYwyS7BK5XUVbzqbb7rmhE8AcPh5hQF8V18iBe1I
-	 Ea49ZQAyesEc/FUuwuWwZyrfqb8dY2woF03raQuTvbctPNm6pXilwqJqBnkjiC/toL66U
-	 fYnxGQPLvfxA9NyaSUnTBcJmwfJT9p5lXf2FgCx40nGDUzphXyBkhdyNzVgzfmhuEXT5/
-	 WUcUCzOd3yORX8zARYHht/UhzCkTJzbDQbZsKopYGd/AjhdayDq2yBphBsB+hBe2GfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231407;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=60Dve0+Qr18ayYQm5aCIesmIcUb4MfRQ5SsqBjD9sDU=;
+	b=ixc3hqwJyWLGiEZgeOrjmXrBmQNSV0Q5numLIouxLaXbpIpTFuUCbOkRAJ1QNITmQhVZ
+	 X4i4TO70NhrYFBBJO0kRxFRyf9vDZvuu0Ii0bZvYP/9crnjvnrB897BfzttE1c9fgn6uc
+	 XDuPpzqPZu3ZPZDGUNY0Xg+IZG4S1K8Lg8kc/T6GxWf1DCY9RoSc+mePWTQoPuhbnAJbE
+	 fBWY3N82kk6+f2rmj5oBnzWBF1RTDk0RUSYkwnoWfZi05iL26MXreirH00+X8RCRInppx
+	 P4clWmD5ItBbYwTveS6Oa8ek4jgVfgUWcBD/wf+g3ervk5EGyqodzFM7uUfiMCPW0Gg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihv93LSk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.169
-Received: from mail-yw1-f169.google.com (mail-yw1-f169.google.com [209.85.128.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nokia.com;
+	spf=fail smtp.mailfrom=nokia.com;
+	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=fleK+isp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.42
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010042.outbound.protection.outlook.com [52.101.56.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59B43606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:09:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59B43606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8511F606A323;
+	Wed,  2 Dec 2026 17:10:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8511F606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ihv93LSk
-Received: by mail-yw1-f169.google.com with SMTP id 00721157ae682-8b4c685c751so119862997b3.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:09:27 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796231366; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ZSIvFCRJ/3ADNj4igMtG75mqotZB+liCLOBZL3XD5Zmxu2R+J9Jtc8yFYpzAUbE7JA
-         85Qhn8EhKLGik1E/TMDznBRFN/TZplyOZXMeg5L8/CTL7q9zGqKL6iRcv94+Wv/TnF6k
-         03dbm4nXG2Id4xWCLkcWhoa6xQw0e2ys69O4LDhOqkElyGxu1K0jZOeWLaZTiu96gxOB
-         Fcixj/OmaqTBhy7wVGG2TjqfCI+Bp4h3ktG8BIf0zj6nRV2OMv/iKhlsfknk5fWsOZt2
-         P5/TPvOhM6l9dCl/bzJlJN8Gg/M7S9PKsS70t0uh7rFpJ0Ss6D5b6YEg2+9th73e6Pfk
-         io8A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=iiQM1mqjs0AsfKxNtVCw+E+UYngjY2BGyASaGNmsqYo=;
-        fh=SMUt1oqeblvbQ7v8yano/+V+rdZiXDKe2pj2KWe7MdM=;
-        b=LD9HTYK+NDvOli8jaz5DPysi2TUA9cW+U+W/PmWuQCgw1XZ1EMlWFixW4SdyxqYKC1
-         AscLHPmDcMYh1HaP1zn7Vf1d4SiYQzC2m6i+4SMLwswDhzs9T4LUGKggBZk2R7S+hsMP
-         itobcsvqwI3cDyQrq81TrDhtllckFjRjnE875r/wi84L6PvNSisM1hFh8w3ttMs1hHrg
-         sv5M+FoshKFIvd5/mZ0E86yxWRCPGgWE0zK/aRwl6ADwDXq8RngO8bi7BzbUR12dN4bz
-         V/H9+enjpwdnNdU4ABrAKQBKZTRRevpAKDkEj57FW4zgkGH8Fg+8g8H3E5IrFIafTJir
-         2r3g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796231366; x=1796836166; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=iiQM1mqjs0AsfKxNtVCw+E+UYngjY2BGyASaGNmsqYo=;
-        b=ihv93LSk6SckUVgxij9dXCzXo3pUfe0DCqtukNdpJ4vosnRL/LJpr4gu0JWRL93AGo
-         AWGtRmpU8gg514RGVhR/q9ooRAWsuyW+3NxXm0BzPr+SUILiGphcz+MepGN2CGS26iQL
-         IFwDEhK/Bi+p706Y3ujBA9KEfVFrEglzXLSlq4NCkjuoq5snzW3Woj8D8cWWplLshp4A
-         xC4NbU4ouPzzZ2EGWGW+At5ZXXSCHjjHgVvp0cSdTXYJ7SsKOWFoYqaRQdNzhSgGHY4F
-         SU5yzOi19ixP9vafqC4ha/LVHHwsFP6m9cAvfRKRRUYxE3uNiEq4X18cGphoJHnjp2xm
-         vUkQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796231366; x=1796836166;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=iiQM1mqjs0AsfKxNtVCw+E+UYngjY2BGyASaGNmsqYo=;
-        b=trmVh74/uad2uDxfptkZ6LAzTsTH0F/XGuQL5OiopxkATR2ZW6+AVK08+n7HAEuLRs
-         Et+p/EkeYQemA4PxdsUIgKKygkJCcKps+0hz9LyvGVSqIYxs1ldfFDOgn/aZQDFfqsW2
-         CnZ4mRKKyJ72k/m+VDuiaWD0ijI2tw6fpxTe5irKX6m6X7hL1CwC5g4mMVpPLA9xUBqI
-         qjTgkajPAV4dgibpESVMKlcpn15vOEHeeH6jTZO43JgQgLJddi4a3o16lYbvlYY5fA+t
-         MtQRL0m0ODmZJqnsixklJ3CQwU9El2nGFzyAGOf8Ept9O4oAxKTl00BjliBbMfcjn4sZ
-         jMOA==
-X-Forwarded-Encrypted: i=1; AL+hErEaEJayanXrvNfaTrSTtp9tc4L9PlgcbqChDegKZCo8Q3hPufayqOj/WrxSNXJJJhUPawQTJVRD0IhylBc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8uxGQ3UBHM5G9qGnJbWPQE7aJjv0skLh+AYcW5tBezOrBr7mYJ
-	3tBHiRG5BKibpu1ssnK5mUIvuG2ch6yxn/FASm6zipzc/oWeGIY/7M4TR6M6vPp9XoUI8qlVcNT
-	q1lNqYX5+Pi36PSu2A4gBAvbUKWvA6Xg=
-X-Gm-Gg: AZFdTZeeF4Qat/dm6uzdqE+SWxD3ZdemT7peDwbNyBsq5sk9cQTD6YmHVj5cg/+Hv+2
-	zA0s3FKW7TUk4Q1Xs0pAZ4Z2hCzJ3ttBg1fs5BepgYSZbkYQKylsUtCv4N9gd4Kz+951NejXEWU
-	8ASiS19gsVrQOx0kpVkuY37vfkEgkWLeFD37vZHeL4J2ZSINzZQN8zGCur2KppD1UVrokUqrA4I
-	QiCO4ZehIIaxYCN3HGUgfSjGa0/WUonuuvVQPnl6YA6Uk25PmU95hxXlSNgwxFvdya8sdAdguoH
-	/3uGEmpHWliY71DsCTcvnau7mKqRNan0jdc8/689IwgkvtXWmZYSZ64Qcbr2l++S8moUUFjt2jw
-	3CAZ12kcMHwFQ0bsUNECwEqvLufx2MLsdGXsA0bEK/ezcgNM4JoV8cRvYt9j/XD1N9Vc=
-X-Received: by 2002:a05:690c:9a09:b0:8b4:f1a7:4190 with SMTP id
- 00721157ae682-8b520514f38mr166484217b3.104.1796231366281; Wed, 02 Dec 2026
- 09:09:26 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=fleK+isp
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Gk7swRvccM0pcyZt3cQz9siLz8ulsU3LBltk2tgzMh8AtRnwxhOTvCMAszTPJPycMES5rtmkm8G/5kn0ILSkvfykX+Q6b6hDoG84zR/8nW8BT6DVnjeNryvn/1AQucG5HIzvMoSQmJVrsjmldXMht8a0AO0CNUlvC5AJAkHHHAksKwOBzmn5HgrdZC9Na4th6o1IjUCm9e6QglN1FSzqAzc0epmUl+3yZ7KrVQ3CMRVZIACLyJRlQEAeDr5SFoe0MFyO7c5AhInuO0rloBXMd0AV1jqaMktRMvYBJ+SyjhtG9zUrMytuZ2EFQlQ7URy2T5k/QnIdqjlUndjEpIhUtA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=60Dve0+Qr18ayYQm5aCIesmIcUb4MfRQ5SsqBjD9sDU=;
+ b=kZAWqFh55XSAPTeCy5aaXLqH0SI9dezeRtvNRovmkJJ54hQR2Yh1e6DdzdCSFAbAbL+aYw3t6o87+4Pv1qtdwe4AnHcgr5RuuNWBhGbNjkN5TFlfSPYze43J7Ah1TAXUDrOmOHm68LGKbLLKS3Wq4pzITgCPVpZi81pFxqlvXnreEW83mOVwea3fO64LeLkv6doJzKeDf5WwTm6u+JpSNsXaucdRk2lulY0yX5uoeurHnyWxame946iCAdor0JIIrNCZkkccO9jdmykN/GcLDcLeuWIBdTMd1eSAkdXH9Q4Cdd9htHFUEybenz5CXunELsI97IFAyPpeEIekemMatQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=60Dve0+Qr18ayYQm5aCIesmIcUb4MfRQ5SsqBjD9sDU=;
+ b=fleK+isp+yym6wxW2SZeEIiyKN/zh7XslcNDdjDFzxcnsYkxvCJn9IJ9G6MPvDiUISVp6zW4Tgq8+wVcnpUt+VoNOkSZBQsqrFMPS9EQPFmwXSdeUD0SLXoSFjl3ricHHwfG6z2iQtjb47f9xTQ462NoJnyj4cQMlUQnXL3QOP8B0zYN7OY0g2XJdje0gAW12Z1os/+qQ27sqv/ASSDNcgqxJjIbpB0C040cqKGUu7UHfnFMHwsdksePb0gDJRlA+dHjw0VxLzrXonad554OcV2TuZaGEr/UZGAwirf9vr0r65UjnrGYyZZv/ZepawZRab/HTNe75u9nAQioMD2uqw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by DS0PR08MB10323.namprd08.prod.outlook.com (2603:10b6:8:1f4::7) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 17:09:58 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 17:09:58 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: Bjorn Helgaas <bhelgaas@google.com>,
+	linux-pci@vger.kernel.org
+Cc: x86@kernel.org,
+	linux-kernel@vger.kernel.org,
+	Mario Limonciello <mario.limonciello@amd.com>,
+	Yazen Ghannam <yazen.ghannam@amd.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] x86/PCI: Work around AMD erratum #1146 on Family 17h root ports
+Date: Wed,  2 Dec 2026 12:09:54 -0500
+Message-ID: <20261202170954.148541-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261201041109.2656367-1-anthony.pighin@nokia.com>
+References: <20261201041109.2656367-1-anthony.pighin@nokia.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SA1P222CA0149.NAMP222.PROD.OUTLOOK.COM
+ (2603:10b6:806:3c2::26) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,94 +100,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201165256.1286791-1-ekffu200098@gmail.com>
- <20261201165256.1286791-4-ekffu200098@gmail.com> <axAtX70XNAKQOaMK@thinkstation>
- <CABFDxMHC0f-9dnB53dfqyeeUOb+yCzq=Bkk5ggERF2UEzY69Pw@mail.gmail.com> <axBC-fTA2GHXbauj@thinkstation>
-In-Reply-To: <axBC-fTA2GHXbauj@thinkstation>
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Date: Thu, 3 Dec 2026 02:09:15 +0900
-X-Gm-Features: Aa3M54rbEwR_peOVLSNJltPiXNVoqRnyiD8bDm-MgxvCQpalFjMBLCE9KwR4B6Q
-Message-ID: <CABFDxMFNzQJzHaFys5N=LE2JihFY+mCMhMvGN=H7zES6gE0VzQ@mail.gmail.com>
-Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
-To: Harry Yoo <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Hao Li <hao.li@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|DS0PR08MB10323:EE_
+X-MS-Office365-Filtering-Correlation-Id: 42c79490-9ee9-426a-5cda-08df509717f5
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|11063799006|18002099003|6133799003|261009223027099003|22082099003|10067099003|56012099006|261022075727099003|261022113327099003|261102123227099003|261102124527099003|261026121527099003|261021123027099003|261021121427099003;
+X-Microsoft-Antispam-Message-Info:
+	nOLDkWzE/uW7I5662aX80FZ83uCOtXt5JIjQfycVh120PnVOBrAvgdcIUxmXv+HeSdwZ73Nz9V0Pl89hoX++Rp6tIzS9R56ZYOPr95p9jcpoDfHVsZYyAcIXBMIegw+cRPlqEI256+ME0XmcdJx4/21C3CurkQTf6C7Y3Bu84fgFLRJQlzxxxl88xNK4zbu848WdVf3nYfLM3ywULkgpOC/B/bAWVt5A7KDZ8X2qswMQVM0uZK37b/e5Gq4cLbuhm8CNFlvcGhIY6Tkp3nM51XjhPItNQHHFWMhP2cxHFAzCAvZ94ctSjWT9tx0S5SSKVcUnBfLhp21rffNW7UQ2HKpJFSPHu2Qme1c/bMQB0KmUX2t2wkRo2kGydD2R5QrmcXiA9KSqgAy+q8BRAPfl1mEyqy3qqi/8DhBcJpzpTDTGJhgxy4o0kKLIYyYN06/JltMPwf5NcST/cWRiAy5w6qMpQkuPTLh4zJkXF1hKNswomxkl2G2jKPv9qdIcb+YGU+9Xkaw3HCP9SftDkau+fzhpZW2mJMKYLFzTN0GfgtCSFtbET/FbIWDRmqAgOvf3mbOqPOIUOD4S9CLbB86kwg+jXp/DND4MmXwHAOcjwvqOxjVrSY/MUxaSfcHZXibT
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(11063799006)(18002099003)(6133799003)(261009223027099003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261022113327099003)(261102123227099003)(261102124527099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?WaUv6vAjmi9gAwQQljQ5qxuB7ryKHGj5CntEuLxf9PfRHQKA3QTNpAFbbbaM?=
+ =?us-ascii?Q?N+ASTRbYI60gidEQZzmeq9oWdB40TwX/u1HhRA9O39YWM8CBK5XyegVPCwnc?=
+ =?us-ascii?Q?Cd2IWfxTtcw/PkszFESVxSn2MzQ0wS1xzKdPJGSqCGQwuHG3qDA/E2CkimpR?=
+ =?us-ascii?Q?MqAXGpkpORNXO3Dp6lyiivTiouC1V7XQDmAxw63hu2kbpEhfCoC8O/QyGWq6?=
+ =?us-ascii?Q?2FWXwdGQqFLEsfXPzB5eQOT3owv9Dn2PvTtFwoIkjIFtrFVWO+5mbgCBDdwd?=
+ =?us-ascii?Q?1HhJGudlYxhUc8JbsPo5oBbv0xUQSI/cnFPrYG7M9dfJ2Pf6cw3lta1DBBbS?=
+ =?us-ascii?Q?bvBKVK+cnd7Q6U40zs3d3jmgt1dBP8ihQxHX4OcK/FSVut7iMlh+jECQpBQA?=
+ =?us-ascii?Q?krHn/AZBFp25Ti8OZvYXhoPBdZ33aW+V6ylVgEPRk8fiRfZk4v15M4VPAHCc?=
+ =?us-ascii?Q?S8ocTaSvP42j1pIl6vZUoYS0X6asBj2mARGmin5JGDK2+3KbgG5ji/8shiVr?=
+ =?us-ascii?Q?BRztzPSEHvgtZ1/KdCoDQywM47E8oP5sf4omyIzwIEy9E5t5uM4+LGAppI14?=
+ =?us-ascii?Q?wzQdBi4iX34cYpg3TAXQiBHrHrVaKQqWDPk0n7gda3FmgYoqKYNYs0Z7XSuP?=
+ =?us-ascii?Q?eKiQGIpCh7hnts+vzq3qF8QAlCGuGHPjtgOS8wTa9dPbGvF6f3UU45ZrrhZI?=
+ =?us-ascii?Q?zR9mN02OV0jF1KTcko8bIrKQe8iX1wfabcUf+BZ9DoUFujloQvI4OmHtQ9Qt?=
+ =?us-ascii?Q?ybPka6trSM3fLCjUKlQd25QDXUFR9ZO2qODgJVGYyK4d+vImgP7NUQ4KKYSc?=
+ =?us-ascii?Q?DIFocY+acFGEHTx2j8rgyh7d5hR125WBwArJyhr09cKAnp2Y2q7R+/g7nlVs?=
+ =?us-ascii?Q?Dn83llRP3+02mEtjIqbdxkxKxA4XQPwack5Z0ZhgHh20hOF+4BjWoC47mmeU?=
+ =?us-ascii?Q?xCVJ+jzmVu5zq/fARAOGlO5T2HPjEJM/pKQKSRFgj1UaOde3btGYf1OufOpw?=
+ =?us-ascii?Q?nMzYYIit7zgtNddWWZXcE7sj/ueG3ESWvXIYh1EYvVD5MdtzTu5onPRL13Ge?=
+ =?us-ascii?Q?8jBrsuAamxVUYOD8oefrXVNODf1VVi7B2y/6G99QHhO3vSHO2d2DdIdaWEgZ?=
+ =?us-ascii?Q?1l14N8wm9dBkkP27p/xAfLSEQGxLdBvw47KsqqBEbiCehLM0h9YPEHC7BVS2?=
+ =?us-ascii?Q?m98qpOczHGfLTz9JROO0TnkSxFpY2BFa6msdthjAvyWEaW+FgFhSDZGZ677I?=
+ =?us-ascii?Q?gvjc4VLxbc/753Nm2UaaZgxNa/Y3T62a6FdWchQDSJnF1z6yiHHh5gS/mL8t?=
+ =?us-ascii?Q?tO7FcXmnvFFfJfMsRE4DdXDMLwZD8qcqmqfzut7oYCFRsMKsmobyyh8fyXdf?=
+ =?us-ascii?Q?b0+xAKWuoExRUAJu04xggJJ7bIRQeQi3cWYe5RCij+Oo1+zrLz2/qfY6u8cD?=
+ =?us-ascii?Q?FSKOh3LXaPdG8H8MsEF3kEwQb9R5+y/aMgPhumeOD9mNA+ArenhcIyrjHpd1?=
+ =?us-ascii?Q?2wiHQhb1bxDsmspOF1L/b6F36kJ5SJ5OGHPLsOEmBXvPue2FK9e88HOoacHX?=
+ =?us-ascii?Q?6yM8M04k1kG299O9rUHNQ32/h5JP6hkY82uPf/qfv2ruphskbUu0TgEL/Nsu?=
+ =?us-ascii?Q?iuCEqDhlqRJM7C05e46p9MBnjuSuW7RD/Nq5lnao2RcIu1iSRB70/LwMQ0ns?=
+ =?us-ascii?Q?AeAgfPhP3SfRk6yALcbsTzpHMFsJH0L07AEISNq2vVoAFuhk+ZM46ixBh++b?=
+ =?us-ascii?Q?h3zOLkhdjQ=3D=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 42c79490-9ee9-426a-5cda-08df509717f5
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:09:58.5624
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: zjfNE3/aXCXbkA/MkNsE770sWhapXlz0LGMRThY2AVRCRTKaH97MIHjfOboCWb7VVBhqjDV9hnNkxm5aavjp+t4Cc7GbZJ4HHL7jXIL1KgM=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR08MB10323
 
-2026=EB=85=84 12=EC=9B=94 3=EC=9D=BC (=EB=AA=A9) =EC=98=A4=EC=A0=84 1:26, H=
-arry Yoo <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> On Thu, Dec 03, 2026 at 01:04:56AM +0900, Sang-Heon Jeon wrote:
-> > 2026=EB=85=84 12=EC=9B=94 2=EC=9D=BC (=EC=88=98) =EC=98=A4=ED=9B=84 11:=
-51, Harry Yoo <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
-> > > > diff --git a/mm/slub.c b/mm/slub.c
-> > > > index 8e6e900fc39b..9742c2825a06 100644
-> > > > --- a/mm/slub.c
-> > > > +++ b/mm/slub.c
-> > > > @@ -7272,10 +7272,18 @@ void *kvrealloc_node_align_noprof(const voi=
-d *p, DECL_TOKEN_PARAMS(size, token),
-> > > >               if (!n)
-> > > >                       return NULL;
-> > > >
-> > > > -             if (p) {
-> > > > +             if (!ZERO_OR_NULL_PTR(p)) {
-> > > > +                     struct slab *slab =3D virt_to_slab(p);
-> > > > +                     size_t old_size;
-> > > > +
-> > > > +                     if (!slab)
-> > > > +                             old_size =3D ksize(p);
-> > > > +                     else
-> > > > +                             old_size =3D get_orig_size(slab->slab=
-_cache, (void *)p);
-> > > > +
-> > > >                       /* We already know that `p` is not a vmalloc =
-address. */
-> > > >                       kasan_disable_current();
-> > > > -                     memcpy(n, kasan_reset_tag(p), min(size, ksize=
-(p)));
-> > > > +                     memcpy(n, kasan_reset_tag(p), min(size, old_s=
-ize));
-> > >
-> > > Do we really need this when kvrealloc() frees a slab object and
-> > > allocates a vmalloc object(), why?
-> >
-> > The case that i identified is below, SLAB_STORE_USER enabled:
-> >
-> > 1. process A allocates with kzalloc(80). write something to it and free=
-.
-> > 2. process B allocates with kzalloc(70). get the same object from A
-> > allocated. still 70-80 bytes have data from process A
-> > 3. process B calls kvrealloc() with __GFP_ZERO and allocates a vmalloc =
-object.
-> > 4. then copy ksize(p) =3D 96 bytes which might include non-zero and did
-> > not originate from B.
->
-> Oh, I see. I overlooked that.
->
-> > So, if you feel the existing logic is not harmful to production, I'm
-> > okay with that too. In that case, feel free to drop this patch.
->
-> A bug is a bug, it should be fixed anyway...
->
-> 1. Could you please try to extract this to a helper and deduplicate
->    this? __do_krealloc() has the same logic and this patch
->    doesn't handle kfence objects.
+AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
+"PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
+SysError register in the DPC Extended Capability has inverted enable
+bits, so its zero reset value enables System Error reporting of RP PIO
+errors on every root port, and the processor may mishandle such a System
+Error. No fix is planned. The documented workaround is to program bits
+[18:0] of the register to 0x7_0707.
 
-Sure, I'll do it in v2.
+With the register at zero, a config read to a root port whose link is
+down (e.g. after Link Disable or during an endpoint reset) completes
+with an RP PIO error that is escalated even when all RP PIO errors are
+masked. When that coincides with MMIO to an endpoint behind another root
+port of the same PCIe controller, the system takes a data fabric sync
+flood and resets. With the workaround, the same reads return all-ones
+and are logged by AER as Advisory Non-Fatal errors.
 
-> 2. Please make sure that this issue could be reproduced before this
->    patch and this patch resolves the issue.
+Apply the workaround on Family 17h Models 00h-0Fh to root ports that
+implement the DPC RP Extensions, at enumeration and on resume, since the
+DPC state saved across suspend does not include this register.
 
-Yes, I checked it and will attach results in v2 as well.
+Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
+Cc: stable@vger.kernel.org
+Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
+---
+v2:
+- Move the quirk to arch/x86/pci/fixup.c and limit it to Family 17h
+  Models 00h-0Fh, the family we were able to test on. On a part without
+  the inverted register, writing 0x7_0707 would enable the escalation
+  rather than disable it.
+- Erratum #1146 also appears to affect Family 17h Models 30h-3Fh
+  (revision guide 56323), whose root ports are 1022:1483. That ID is
+  shared with parts the guide does not cover, and we have no way to test
+  them directly, so extending the quirk is left for future work.
 
-> Thanks!
->
-> --
-> Cheers,
-> Harry / Hyeonggon
+v1: https://lore.kernel.org/r/20261201041109.2656367-1-anthony.pighin@nokia.com
 
-Best regards,
-Sang-Heon Jeon
+ arch/x86/pci/fixup.c | 27 +++++++++++++++++++++++++++
+ 1 file changed, 27 insertions(+)
+
+diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+index 795d81c7a4de..c3d008e0032a 100644
+--- a/arch/x86/pci/fixup.c
++++ b/arch/x86/pci/fixup.c
+@@ -1180,3 +1180,30 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
+ }
+ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1502, quirk_tuxeo_rp_d3);
+ #endif /* CONFIG_SUSPEND */
++
++/*
++ * AMD erratum #1146 (Family 17h Models 00h-0Fh Revision Guide 55449). The
++ * DPC RP PIO SysError register has inverted enable bits, so its zero reset
++ * value escalates Root Port PIO errors to a System Error that the processor
++ * may mishandle. Write the documented value to disable the escalation.
++ */
++static void quirk_amd_dpc_rp_pio_syserror(struct pci_dev *dev)
++{
++	u16 dpc, val;
++
++	if (boot_cpu_data.x86 != 0x17 || boot_cpu_data.x86_model > 0x0f)
++		return;
++
++	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
++	if (!dpc)
++		return;
++
++	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
++	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
++		return;
++
++	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x00070707);
++	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escalation\n");
++}
++DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
++DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
+-- 
+2.43.0
+
