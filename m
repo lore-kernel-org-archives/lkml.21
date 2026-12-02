@@ -1,78 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218593;
-	b=tLZhgxWbt73MlvkldH2rBdnS6i0eqB8Lq5yqiod4lN02r1bISK8iRkunmYy2//Wk1YEL
-	 rwZIS+Q8JmAxc4oRW5NigYH57pGe9AFy+0F43xfTNp2XX5pqVkquw6liAu7CTFcigekjK
-	 HnufZutFQFMMeNJvQ5V8XlvJirQsurLY0+UQZraQ/q060dTNutG0kh6jTOs4cIbU83pYh
-	 wwhcthwuAN94e/A0c7XcX1RbeqL2Ka0UPTC8OT4kWyTtG+XIOi3IvAI1fx4HLbH7PeyzQ
-	 1jP75wuOoQXFqxquc/B9KQ5zUYXEir9silZixm/ddZx8nb0AlxaXmbN4qf/6e/F5ONQ==
+	t=1796218600;
+	b=S6dnW/zgH82D4/XmeRde2JAkMLW7F3MvaOMsvdSm1Tg0OHNZ+MIFzGceIqJdjIcJ+De2
+	 3si90QZjpR8WSDUd6YshH6T4TJwD2YpjXdefg0V2lthJPR90fu68lu5Eqeid/pbOeCuOw
+	 lpy5GL7As6d9OMVb8eS2h59yPJ7FofwhMMPgUEKsQLQxYcEQ0He7xjUtimtanY0SVFdHX
+	 9Vxs8bdWmroCCYLubA+xCQYF/aQaeJh3uDGdlia1hMJWzT6KghzvELPRoN8zoso8WOUbz
+	 ty35+Xid3OHTPTakgtSha0wqY2PX1fPu0QWnM0QT0tOGvPYtxuLNl/G1DJPWBSuyw8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218593;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jjdScLFououM2LoN5bglgVuMXR/DqscvVXjvg72JGrc=;
-	b=A+vQ/Xq65H1ZdJN8nnRFFQIAz2ayiei0gqdij+cQePcbPHDu/pis7aA5yV9DAr63FPGz
-	 8UOLaHOl1HjGxBSWWWr0xjP47gIox74K4xYmHeodLoBMO7L5a6yZLda2PK2BLhUHKedlH
-	 v1kF1xs5EFBa4fjSEvtIF2guklTV83ToZVbWz4z2mSVuOFtyYgKQofPbqeoR9JhNtYG1G
-	 zraN1VR/zcJln3A55hnODoIFlipFfsvbH+dz9BJ3S/ITDc4tZMyy5gEhWfrntMiDxG+5T
-	 KJojNOJQEHs6HHupkd3SQ2M+aW0pvPqqA8/DXKJgf99Pch+SzRO2wHTwwcUWoQW7hBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218600;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
+	b=Gh2kjW4eB3LkPvQ2u7OyDtfwjPdVH8ZQbmk77lfjqhcpzIF+JhtVPwuxm1v1nOUnk0L0
+	 LXswKp54b2lzefzUIMItW/i6pnn/MxV2FhUJTKkjL0M6iNhNjvIGTeuTxU+prTEbWSuKV
+	 lNcsHFjqzY43DCf18k972rj0BUVpfJuMZFF6FAio86NKMWSqPXZopnXExy44BfufAVVsQ
+	 D8FsYVfiV854hMzNiQcuQEP7G+pF5xTChJmtGRcmJy43mcXqqu01Ar08bRzVcLgY6hNKC
+	 P0ah/iEdATjLXH6Xz/xvkIZ9wsmwV2+MqZd3qQZfRS4zVCH/yJYbrBdfLduVVIegg0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HSHYfHn5;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=readmodwrite.com;
+	spf=none smtp.mailfrom=readmodwrite.com;
+	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d65WfUaw;
+	arc=none smtp.remote-ip=209.85.218.46
+Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A86B606A31A;
-	Wed,  2 Dec 2026 13:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A86B606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42F6A606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:36:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42F6A606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HSHYfHn5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796218590;
-	bh=zLrek6Rii4UzUMHIV9rtf5CcTgza1Ta5EVcjLPCcRew=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=HSHYfHn5Bfx6h2KI2u4lmBTHO4l7iFfAkXkmDJBfNtZuBSM66ys7gDNUwx5xQO7DC
-	 dUpjFUEuDChku+ASZLzFGS42b1/rvynPmOdgb4Lg3SIh3AgLtLvl/4apnH9RfteQwS
-	 qXwr8d1TO2ZwVvM6TOzNZzLS9ntB6zgkO3drurVUcFpRfinzu3XQORrmV+dIVHDp7n
-	 5YM0LPRCR1OPTtBw/rkYMNPv/hVV/yk4oEjeFCjlmsOkvk3XwvlnXKbeshjddgYD5P
-	 5As9RhKi5zvLNDi3+Irzql7za87BQEOz7uZckMDolivx27/PNd1m4kfFLXRzg/nmde
-	 mMGs6OWSS4oHg==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 44C6117E079B;
-	Wed, 02 Dec 2026 14:36:29 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:36:17 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Philipp Stanner <phasta@mailbox.org>
-Cc: phasta@kernel.org, Steven Price	 <steven.price@arm.com>, Liviu Dudau
- <liviu.dudau@arm.com>, Akash Goel	 <akash.goel@arm.com>, Karunika Choo
- <karunika.choo@arm.com>, Lukas Zapolskas	 <lukas.zapolskas@arm.com>, Chris
- Diamand <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie  <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal	 <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?=	 <christian.koenig@amd.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
- insertion time
-Message-ID: <20261202143617.70bec705@fedora1.home>
-In-Reply-To: <132576bb9d5bac3f5a51f739436d2d2db4106341.camel@mailbox.org>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
-	<20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
-	<132576bb9d5bac3f5a51f739436d2d2db4106341.camel@mailbox.org>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=d65WfUaw
+Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c4395d31228so2283794766b.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:36:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1796218599; x=1796823399; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
+        b=d65WfUaw5SZTqPSHgCA0B9qAszv1ZLMCbxy82GVouKyF+hebXfhCPdzvM+GmTnSRrG
+         9Noke1Y5m2SA1LUMaFeWcCuFnWPuDOKZ8HojaKXWiLteWuNDe+n5Yvkb+XtgB3ORMqIB
+         qb5kV03RypPfyBXlz2ZTDcVymjLsVkJnfZlbzXg9reJL5Ld98fwRmnMmLeIFMywsNSmT
+         STmPthIAfIXd2WY0E7PKNKM8jiZIVFXl8BFgJ7M886JP2NzInqqZP/Gz7hrfc+b8E7G+
+         3UOCqgrYyjpLfjmqUD4HZFUiNg/IKRiCeXQAAGnl1bgjQM5znUAWrnIIvmc/Hm8K2Wdx
+         28NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796218599; x=1796823399;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cDrY9RrD7l+aoZCUYJRwDoviHR8zfgBTJfRp4mKnrwo=;
+        b=amaQEAsUsLfbx6fEm0U8mW8tjdd6iWHoHLx/jKyUoP1vqtUwGJLHtu9TwR5SFXGF+1
+         aqos8/0XQ5aif+r5tl+IZoyWd5b+5LIGJX/EUA02YxUaeFq0HhF/gsl4PQ8qq37JKkaR
+         uFdUSMyZ/3/sDJLFRtqj89ZJSiMlnHV9ZNhCQvSCY1QeoT06haJrkA6crITOJp1d6ijA
+         G5hASXqlV9QGtH2UTj4+9pIP2iLjlNeWBZir7mFPkVrmcnXecFdWYot4CPPbuNOt+Svj
+         frP8ZYZc5oXITX2hQJ3cDqoo+52hKCalxUb7wjXnLrsjltZ0ZVyNvVKW4yI5Mhdu5Kej
+         Il+g==
+X-Forwarded-Encrypted: i=1; AL+hErE0TlOnxzwRHY+Yfm+NA+pGUWSVra2Eg6hOq8ZsUuH1QUl6P1JyFZdYgVh2Bah0EbMgXjLWSsSjFiD6l5A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bKM07nh79FGD9grNGF5DZeqhNauwIi8qmkgXkKkanwwS8TB9r
+	o07DbNycR253gafUwROsJnLoSFz18LvyU7fk+N0Ds442nx7aVWQ3nMuRx8/l8BarzLE=
+X-Gm-Gg: AZFdTZduMpwZ0MqZf7Rn/sDNpDcc8FfXd3csQck0M9ql8IxRV3FIkzXCxXlmf/suAT4
+	+l2GqyAbPGdr//egdXdL9/Z7rZOh9ZDkbAhGLmqoMLjIkgl5SQTKQ93OaHOwF2D8rRcJHgLlCUd
+	8kqSBdvpdelytFxXX6IoNK5UdDZhFqt1o+QN0DgHRSnkgUtZpISjlEQ4PhkOqlcm3M5P41M7hv0
+	knge32dGp+4X5n+uVFaJ3H62Yvqz6T9vwA+XQg9qeOEBAa8s/lL2+dUZlk/eQPl3Q3vChfM23xJ
+	QA7BkI1/ylfcf+FXMRImXdHcYF9W+gUYmSBg20ilZ0sm3LJkrvxE3b1bOPPkocSgrvkED0druhG
+	EP1m1V03kmLoZIdevo+G26oRU8RkoXFcGD6d1Ol0vwOQ7dYZ4HMN7Nt6bBcccCV7piqWk5rUTUd
+	6WMgGByxKTI4dTk08LpqBw7qJKyMrKsSzImBTKCnVRrG5BnHA5uHzm/73CFYyRaPqdt4WvrlmQ6
+	2QnxRF6sA3j/jM4+YhXcZYd0KHuXwcsR6Tkt9JsL9TqG104/cfpL5uadhN0hEiiYjEqDdfPVsz6
+	ktniiQWK/jb8WA==
+X-Received: by 2002:a17:906:29db:b0:c4c:eb16:4014 with SMTP id a640c23a62f3a-c513a3a0107mr2978018066b.1.1796218598521;
+        Wed, 02 Dec 2026 05:36:38 -0800 (PST)
+Received: from localhost ([2a09:bac6:37a8:3a1e::5ca:24])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513ae8d0dbsm1357033266b.31.2026.12.02.05.36.37
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:36:37 -0800 (PST)
+Date: Wed, 2 Dec 2026 13:36:36 +0000
+From: Matt Fleming <matt@readmodwrite.com>
+To: choiniere.vincent@hydroquebec.com
+Cc: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>, intel-wired-lan@lists.osuosl.org, 
+	Aleksandr Loktionov <aleksandr.loktionov@intel.com>, Michal Kubiak <michal.kubiak@intel.com>, 
+	Wojciech Drewek <wojciech.drewek@intel.com>, Mateusz Polchlopek <mateusz.polchlopek@intel.com>, 
+	Paul Menzel <pmenzel@molgen.mpg.de>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, kernel-team@cloudflare.com
+Subject: Re: [PATCH net v4] ice: fix Tx hang dump using stale tx_buf[0].skb
+Message-ID: <awg6SPDYG8JmfzHT@matt-Precision-5490>
+References: <20261112-ice-tx-hang-dump-v4-1-9125f687669b@hydroquebec.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,134 +102,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261112-ice-tx-hang-dump-v4-1-9125f687669b@hydroquebec.com>
 
-Hi Philipp,
+On Thu, Nov 12, 2026 at 01:45:56PM -0500, Vincent Choiniere via B4 Relay wrote:
+> From: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
+> 
+> ice_tx_hang_reporter_dump() always reads tx_ring->tx_buf[0].skb,
+> regardless of next_to_clean. The Tx cleanup path frees the skb and
+> marks the buffer empty without clearing the skb pointer, so slot 0 can
+> hold a stale pointer. A NULL check alone does not cover this, and
+> devlink_fmsg_dump_skb() can fault on the freed skb.
+> 
+> Using tx_buf[next_to_clean] alone does not fix the lifetime issues.
+> The dump runs from the service task without synchronization with Tx
+> cleanup or ring replacement:
+> 
+> - ice_clean_tx_irq() can free the skb at next_to_clean while the
+>   report is being prepared. It calls napi_consume_skb() before
+>   marking the buffer empty.
+> - The ring saved by ice_tx_timeout() can be replaced or freed before
+>   the service task runs. ethtool -G replaces the ring contents and
+>   frees tx_buf and desc, while ethtool -L can free whole rings.
+> 
+> Record the queue index, next_to_clean and next_to_use at timeout time.
+> Before reporting, take RTNL and check that the timeout was on the PF
+> VSI, that the VSI is up and that the timed-out queue still maps to the
+> saved ring. A freed ring can be reused for another queue, so a pointer
+> match alone is not enough. Copy the descriptors and IRQ name while the
+> ring storage is protected against replacement. If the check fails or
+> the copy cannot be made, report only the values recorded at timeout
+> time.
+> 
+> As before this patch, a successful snapshot shows the ring when the
+> report is generated. A reset of the same queue after the timeout, for
+> example by ethtool -G or an MTU change, is not detected.
+> 
+> Tx cleanup can still run while the ring state is copied, so do not
+> dereference the skb. Retain only its pointer value in the dump and
+> remove the skb contents.
+> 
+> Release RTNL before calling devlink_health_report(), which takes the
+> devlink instance lock. Build the dump from the copied data and free
+> the descriptor copy after reporting.
+> 
+> This leaves devlink_fmsg_dump_skb() without users; its removal is left
+> to a net-next follow-up.
+> 
+> Observed on an E810 PF passed through to a KVM guest with Ubuntu
+> kernel 7.0.0-14 (PREEMPT_RT and a local scheduler patch): a delayed
+> queue IRQ led to a Tx timeout and a page fault in
+> devlink_fmsg_dump_skb():
+> 
+>  BUG: unable to handle page fault for address: 0000000004cd0c11
+>  Workqueue: ice ice_service_task [ice]
+>  RIP: devlink_fmsg_dump_skb+0x2d8/0x5d0
+>  Call Trace:
+>   ice_tx_hang_reporter_dump+0x1ce/0x210 [ice]
+>   devlink_health_do_dump+0xcc/0x190
+>   devlink_health_report+0x1d7/0x260
+>   ice_report_tx_hang+0x7d/0xa0 [ice]
+> 
+> Fixes: 2a82874a3b7b ("ice: add Tx hang devlink health reporter")
+> Link: https://lore.kernel.org/all/20260327072332.130320-1-aleksandr.loktionov@intel.com/
+> Cc: stable@vger.kernel.org
+> Reviewed-by: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+> Signed-off-by: Vincent Choiniere <choiniere.vincent@hydroquebec.com>
 
-On Wed, 02 Dec 2026 13:37:34 +0100
-Philipp Stanner <phasta@mailbox.org> wrote:
+FYI we've been running this patch at Cloudflare for nearly 3 weeks and
+it seems to resolve the crashes we've been seeing during tx timeout.
 
-> Yo Boris,
->=20
-> On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
-> > All dependencies get added through drm_sched_job_add_dependency() or
-> > variants that call drm_sched_job_add_dependency() internally. At this
-> > point, the job is already attached an entity, and we can do the =20
->=20
-> typo, attached *to* an entity
-
-Will fix.
-
->=20
-> [=E2=80=A6]
->=20
-> > =C2=A0	}
-> > diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/d=
-rm/scheduler/sched_internal.h
-> > index 32d3ddb820be..b7afed36b915 100644
-> > --- a/drivers/gpu/drm/scheduler/sched_internal.h
-> > +++ b/drivers/gpu/drm/scheduler/sched_internal.h =20
->=20
-> Personally, I'm not a huge fan of code in headers anymore since it
-> makes finding things more bothersome than when it'd be concentrated in
-> sched_entity.c; but I'm not sure whether the kernel has a policy on
-> that.
-
-For such simple helpers, it lets the compiler inline things directly
-rather than relying on LTO to figure it out (note that if both users
-were in sched_main.c, I would have put the helper there, but here we
-have one caller in sched_main.c and the other one in sched_entity.c).
-BTW, we have such inline helpers defined in header files spread
-throughout the codebase, so I'd be surprised if it was
-forbidden/discouraged. It's this sort of things where you have to trust
-you own judgment (is the helper short enough, is this violating API
-layering, ...). As for searching stuff in the code base, I think we
-have good enough LSPs with decent IDE integration that it shouldn't
-really be a problem. And for old school devs, "git grep to the rescue"
-;-).
-
->=20
-> > @@ -122,6 +122,26 @@ drm_sched_entity_is_ready(struct drm_sched_entity =
-*entity)
-> > =C2=A0	return true;
-> > =C2=A0}
-> > =C2=A0
-> > +/**
-> > + * drm_sched_entity_can_skip_dependency() - Check if a dependency can =
-be skipped.
-> > + * @entity: entity the dependency will be waited on =20
->=20
-> This reads confusing.
->=20
-> "entity for whose job the dependency will be set"?
-
-It's still confusing, I think, especially since there's no notion of
-job at this level. How about "entity that waits on this dependency"?
-
->=20
-> > + * @fence: fence representing the dependency =20
->=20
-> Maybe call it dependency, or dep_fence?
-
-I was just trying to be consistent with the existing helpers which name
-this parameter "fence".
-
->=20
-> > + *
-> > + * Returns true if the dependency can be skipped, false if it can't. =
-=20
->=20
-> nit: Official kernel doc style says that the return statement should be
-> marked with "Return: "
-
-Will fix.
-
->=20
-> > + */
-> > +static inline bool
-> > +drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
-> > +				=C2=A0=C2=A0=C2=A0=C2=A0 struct dma_fence *fence)
-> > +{
-> > +	/*
-> > +	 * Fence is a scheduled/finished fence from a job
-> > +	 * which belongs to the same entity, we can ignore
-> > +	 * fences from ourself
-> > +	 */ =20
->=20
-> nit:
-> since you're already touching it, maybe wrapp the comment to 80 chars?
-
-Sure, I can do that.
-
->=20
-> > +	return fence->context =3D=3D entity->fence_context ||
-> > +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fence->context =3D=3D entity->fe=
-nce_context + 1;
-> > +}
-> > +
-> > =C2=A0void drm_sched_entity_stats_release(struct kref *kref);
-> > =C2=A0
-> > =C2=A0/**
-> > diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/s=
-cheduler/sched_main.c
-> > index 85a49e219837..5f123a5e39ff 100644
-> > --- a/drivers/gpu/drm/scheduler/sched_main.c
-> > +++ b/drivers/gpu/drm/scheduler/sched_main.c
-> > @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_=
-job *job,
-> > =C2=A0	if (!fence)
-> > =C2=A0		return 0;
-> > =C2=A0
-> > +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
-> > +		dma_fence_put(fence);
-> > +		return 0;
-> > +	} =20
->=20
->=20
-> But otherwise cool patch. Just the other day I had been wondering why
-> we do that check so late currently.
-
-Thanks for the review.
-
-Boris
+Tested-by: Matt Fleming <mfleming@cloudflare.com>
