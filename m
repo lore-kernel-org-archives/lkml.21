@@ -1,102 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796250792;
-	b=qHIXNRf9auWyjHMlBxJMWlBVyLmhnRfUTMXRqCLxcTjqhzXVHF6ZHtdvJBTmE2u8nZrb
-	 sRgaC3gl246ibGjAVl8/GNEDoTgil+HNWfgC3zbD//vj/9UU8UC6UdK5Ix7bG8dMtgqtj
-	 2eLJXnWYUkq+dSAqeMjk20OIviVHr+UDhxuX0ayacAxz7n2Ewq3nWzDJDpaKCvDRJfMjj
-	 JI8PuD4k/5Vj9RyDQubC85nAa7LdM+o9sitvkPqnOZaaF/8pADDGCFOuYuegvlWqPvzwW
-	 KRBOrmN1QvkEN7yjLRCvEDERq38PewGB3nQ4Alup6ir8si0OLgyZrICqZ9wQQRrcsCw==
+	t=1796250852;
+	b=uwiouEb/fy3sM5l5lz4pGAcyjP0j04EKwk2qwa4BjpQgzLENwnjse9ZekT/eAVzwLEsY
+	 xLpQi2OLOL1eLxz0LLukTRhXoMFkNeLebudwm2LS4TE7Bwr50iyurRw4+hYgOG1r42m2G
+	 bHeMyRr823RcZMf8lCn8oR1OrQC/2xoHS5Wgn/OeMNJ1hUH74zSJOJa7i2WvbEExADCrb
+	 TRlvImbaXv11c5RymF7MjQ0qzp3JdLIrIsEekVlWmAVmC9cfJK3Bg1tAB1QYGVsOMgPJG
+	 cM2iGa382x/Fgo3TfbIaSLvkQ2C6F/wME1VYihUQ8xuKBS+/wP9y2Bgvr0qXAiKCnqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250792;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250852;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=oJ/FrkVhjYVgMiJkVc1F3oX16c1kgjdIWzrlVaOG/zQ=;
-	b=kVwkQkQpR3DZKxFtPtUL0nhy0BAmDXFT7UDRa78JXvi58ADA+ucTyPhMTFqBq2s2ZWRO
-	 K0HEcDcouTSupxI1h/FlOmzolbi2qWKlB0j5ll2Fb750mRJUA0F86x+NR4wIe1u1tCEnX
-	 RLEQRqDRB/tmKtEZwQQAFD8Z+8K7OVhxJsARgJaXpusx1QtSvYqEBWF1/MeOAKvNQC3Cy
-	 wcL5aN0bncgYbXLKTBOWCOGnyrnsOLaqj9vWjgO6wY5HfW4FVDx6cdbN5QHoY0TVMEBTM
-	 5fe5Bxpov+fqXaIZEWPyqdlaRsqDas2o4wHPrEO54nAhbDofJv76YIeG82G0uUAt0IQ==
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=I4ktDwIDSYD6pAux2YHAkXjB1D61izLIvZsIsWreOAM=;
+	b=dMu4BNN/qRp/0YWrB5W0XMwcnYwK1GT9RBqNKUxkcMHVh5jkrEkNaB720Z0T+7i37VR5
+	 GreZZurJahhCWN2MUgg0LOelnk8V4n7x+zn987k+A+jzWlKSDkI5/b63S0yYxHkcZ9mzX
+	 VftnG4lbL0pwcVVIx+Gj0qBx62v+dEoAAgJi+EA/ut+Ndiqnq54Dtm5RgVHb2aWgvMdis
+	 68E4TZKO0wzMuAh2MKDQJrDAECcpt4eofRB5W0igMRhYFCqIKHZYKQrKcrBoIswH5h9h3
+	 mehjqflxR8EqLzG3bSX+7q0L7PBzPcRVXmk7HcUEpe+7HeuYO96JUJ8NS2DIREqkUKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvWOxpSU;
-	arc=none smtp.remote-ip=209.85.210.50
-Received: from mail-ot1-f50.google.com (mail-ot1-f50.google.com [209.85.210.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojxrU8SO;
+	arc=none smtp.remote-ip=74.125.224.50
+Received: from mail-yx1-f50.google.com (mail-yx1-f50.google.com [74.125.224.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5433606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:33:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5433606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61651606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:34:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61651606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gvWOxpSU
-Received: by mail-ot1-f50.google.com with SMTP id 46e09a7af769-843b6f8e2c7so12526054a34.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:33:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ojxrU8SO
+Received: by mail-yx1-f50.google.com with SMTP id 956f58d0204a3-67db763cec7so13997596d50.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:34:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796250790; x=1796855590; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=oJ/FrkVhjYVgMiJkVc1F3oX16c1kgjdIWzrlVaOG/zQ=;
-        b=gvWOxpSUkCe+07h2h+fiT+puZ6Vmqxywg5ASVau/J+D3xRQkP3fdVBiPotfe6z+1nG
-         hdqO1YPNy9FFBUkATmlJ+bWozVTwSVqv8znZRg0Dpn3O/kgdYsI5TKtJyDxw3VWCGRfp
-         9/8ZaAAkwnAqWT7ZWYt9tg6DZzfsi9sVgYuR5el/70pVBaf+tfGxmREWljvZehnasXiP
-         pPMInWBpmioIx0BRQbgGr/xFUNPYUeszXu6jVrNr9m/0GVSPn+/Sr5QNNWT5p9NYEs8k
-         R75vE+WXvzqV3U8NzxW7J22FBosPNyoZI6VQy5RFn/ojW2bSfdJlaRaHVRiGm24yZ1to
-         9kHw==
+        d=gmail.com; s=20260707; t=1796250851; x=1796855651; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=I4ktDwIDSYD6pAux2YHAkXjB1D61izLIvZsIsWreOAM=;
+        b=ojxrU8SOHKAyzSc309z0ILKDsYcVxfYm6eiyP93nov8D2bQT46uWoFg+Apxnds2Vji
+         Ii6bzp4jcqGYHuCy2pvhYTkM49wd5BHLo73HKR+GdJqWCM0Izu90QY2fp/UXWeyywedz
+         C0buj71ErmTIPxYA8x25agWGwLDvrHJOfxOI//+pnNB1g7PV2FhJQJuai3nGFuxTwwuI
+         3tXrs/Wd2IeQnGjh9uXMxy4ZHz9Ey5p/sq9liTXcAJkDKQPWmK2A4P50E+JS1MBS5ii+
+         6i+lsCsTelV64SJR4LD8zMAWDMZHr5w2q/caTBESJPahbv2f1Lvy/9OmPU/8Nc4x/NVz
+         hySg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796250790; x=1796855590;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=oJ/FrkVhjYVgMiJkVc1F3oX16c1kgjdIWzrlVaOG/zQ=;
-        b=RTUhfh/2ssur9qUUtmIH9YPEQ0gcUHbxxZLzrFFZhsIbbO5Ne9WwrqOszfgjBuF0OE
-         o0qgYG+HkJhm/aua82IxBskylUG2ac0Dv50qzvDq8wI2VrvBvC2kfWZWcjbpC0EEJXeG
-         KS/OAIMeMh3PhzxwNG+BF5VHIDZSUac6IEOGpBFt7ltTMSNhHrbMPeqHwuf4UaUrES0B
-         ZySd5jWPoBHBCchfoTZOnMTuJeLxBu5Uenj3SwOkxfnn/yeemQkUczKEUkgsLIsbtBKX
-         18+esK31lihBjRBovUGsmFEuq+5k+aE6Ap5MCaxbF63RZPabJyXckLKs/45bx9fPq2Oq
-         NO1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFaz94hweJDuHmtkd4pj7tgJu3fX98JdZY3XsYXkScCQXnMAeHlMTXBlTGM1cFl9tm7InALPlPYm7vursA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/rl3BuoYuUu6Cxr/mHyIMytWSLfPEwwNsebCRUajFsWhDnAuKg
-	qBnxSQHURyNJiMOsPHC8rFbwvD25ivmWgELxgdPeae502dElfmFGE2U7
-X-Gm-Gg: AZFdTZfBakG2pWuK5KlWLT5UC5frxxzg/FoXGGkALA0LXMq4i6TUyz0+PKDA07TPPjx
-	+dgZvrTZSekpTnu1SIWB7GUZ5UC9ubRGa/mVUr08wdiK0dAItEhZDYD8RqOax5io1SGfvqmn80F
-	wRGXs64XHMxQ7Ci3klNKSsfTHsH3eOPXLGItAxjgXns+l0kvAvZhvlvjg/M7RbdSFWsQDsL0T8F
-	6zP/TUzSQoAYe6Z5oQt52FM0SsVKXgXI6VVKpGRD66oFGLwoGfssXsKIGh1mxrnL33VBDOmwXva
-	vuNVr+p/GCfhGeDw0woXG87z2aLNlGtfC3trU7Ye3pS1NoEo0Nrh66ZS5I5vR/w3lgVkMzQIYOw
-	2Zjbv7ecPtKs9TOhENYW/Ns3L8lYaeltZ2CfcgYcYdztwCXbOqNYCsBp8InIpH6AZ3DLpLUQ+Zv
-	80bYR//VXKnzBF1XHEt7HabRjPOfJXs4L/Tjb/YK0n49E2RhU4uAwHNiFcrnbS8thZQTw5UDxkh
-	zejmYICtYsOEojVJopVQ4a4Yo2bkPZFy12XYV1qvhtij2tAezPpBFOTbzmHrDRYMAE5Edz14J+P
-	9vBtc1ifj+PZuNA0SPhQGvboLNiQUj25FxSNHRIhUu6z
-X-Received: by 2002:a05:6830:2b11:b0:862:a48e:24e1 with SMTP id 46e09a7af769-863159e0b2emr41586268a34.17.1796250790667;
-        Wed, 02 Dec 2026 14:33:10 -0800 (PST)
-Received: from ise-alpha ([2620:0:e00:550a:642:1aff:fee8:511b])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639825528bsm14643585a34.1.2026.12.02.14.33.08
+        d=1e100.net; s=20260707; t=1796250851; x=1796855651;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=I4ktDwIDSYD6pAux2YHAkXjB1D61izLIvZsIsWreOAM=;
+        b=xIZjGIjCkL+CdS5Iz2c/Cpv9+lmn20RkSd6NDkP6piSeT3vPkzbIUkWfQNA7jhcdhb
+         6Bg0bc+sYF+UBLoU20h7NzC08TQhbWd0+NQbpJlGCuo4T358twEm+gowxeobE+cRd4Su
+         Yoa47TD6H/FKnRIDefwZA0UwgM2iYHxQXSwJ2CIrSePwElNtVfR3nhoBIc7g++lrLgcw
+         G8UFLlq+hCgp8WFXJKU6rkQe+B0NchLJb+BhWmuRTP3HcVoGVYZwvBl2rG6ipYFY80dx
+         NJPGZs+YMDCM1vtgjnonmXhEkwFgNaZDrWzR+oErH2k0iYkIG0g3OHzgZfnYNn2uXWEG
+         Bhbg==
+X-Forwarded-Encrypted: i=1; AL+hErGRwLo5MTYi+h62UkREo9W0yE0SbGCKXs7Bw0gKwG9w1ryKrUB/gw0vH9dsePAQ/8D0q8OBPpu9IZ7OG6M=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/YdjDCFh8XRyZmiIPdxhIojnAMzHe8baNoVycp7D/61vwm/n0F
+	cXsNM5U5tDQbnK+bf02gKC9yneQmqpLq/Lguog2pQKxxJpqqOekFGwhVfQzbOvXW
+X-Gm-Gg: AZFdTZfd3f2qkWbidXKc4x0cjfXq2Z34RxVcV8n7X/DRAdxAapF1LrGoPyqCVqEQJUU
+	1OYJjWprCBBaxubBPtuYUNKTOaUpv2mhkX+9BSKBIJQ5ux+s2tQbREcHwC4xnQJ1kpghemZvra/
+	nwW1phHKsrLId/pppiJfHMekrcauAqkdJ/h9KBe0r63/XuAX1AhLRDfs6Pm1Qr7BUQGiKOyE+Ei
+	jBEAzPnmoDjwVCq0huoP2J6PkOJmGRS1dG+NfKvlNLWYDYdP4LY1k1oGjD5TLVeO3HXRntetLAU
+	ecXTuW+5cB+EttTijX8WYNAndf+yLRLebMteQ6qBBLhvmMFj+6A2NC64PsCfhWVxhUA8KIvAOM5
+	aDP9VfQai3Ja753mm6ahRk+n1JggqZ/D6JF6/ZRwLjkEo3BBLLp0eVoNikKDTNauBiIOx9DvA9e
+	ehgQpdRObLVXdL8YhYuy1MDdBF3F3dFuoYqkbD0xO9xAWhfKulOfFylwP77tzrqRW+eD67ArmqK
+	wzygxHCJsD42uPdq4LWXwHyIMjoMIqsN/PlBLHkZ1H7GcNdJ+dtaQG7s5LpFWcgLkfMgi9EDqSs
+	fo7KeHX/8vstbi5y0F7jsyKUfFAGwECKf9SwsVEaNq8R6RGT6ugFw+8c52owI2IvhokW0VNhcHS
+	xGRRMO1K4mwWKK9ujXHpd7wRpcWtb/vQLgnp9ec6/Q4Ejfgc3cvIGzCvuAPjxJuCpHpAE48jeFG
+	2BXSZXw/27vcS/qY2NAQ==
+X-Received: by 2002:a05:690e:80c:10b0:67d:b7ed:26f8 with SMTP id 956f58d0204a3-67df44255f2mr10393437d50.36.1796250851327;
+        Wed, 02 Dec 2026 14:34:11 -0800 (PST)
+Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67df3354415sm19115477d50.11.2026.12.02.14.34.10
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:33:10 -0800 (PST)
-From: Zijie Zhao <zzjas98@gmail.com>
-X-Google-Original-From: Zijie Zhao <zijie4@illinois.edu>
-To: Josef Bacik <josef@toxicpanda.com>,
-	Jens Axboe <axboe@kernel.dk>
-Cc: Prasanna Kumar Kalever <prasanna.kalever@redhat.com>,
-	Xiubo Li <xiubli@redhat.com>,
-	Ming Lei <ming.lei@redhat.com>,
-	linux-block@vger.kernel.org,
-	nbd@other.debian.org,
-	linux-kernel@vger.kernel.org,
-	Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Subject: Re: [PATCH] nbd: use sysfs_emit() in backend_show()
-Date: Wed,  2 Dec 2026 16:33:05 -0600
-Message-ID: <20261202223308.1473681-1-zijie4@illinois.edu>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261201-kbug-l951-v1-1-71c8ab366542@gmail.com>
-References: <20261201-kbug-l951-v1-1-71c8ab366542@gmail.com>
+        Wed, 02 Dec 2026 14:34:10 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Subject: [PATCH 0/3] drm/amdgpu: devcoredump and reset fixes
+Date: Wed, 02 Dec 2026 17:34:09 -0500
+Message-Id: <20261202-amdgpu-devcoredump-fixes-v1-0-59f622a29769@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,19 +94,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/zWMQQqDMBAAvyJ77tIkipR+pfQQs6vmkBg2VQTx7
+ 24LPQ7DzAGVJXKFZ3OA8BZrXLKCvTUQZp8nxkjK4IzrrbUP9ImmsiLxFhZhWlPBMe5c0bSjaTt
+ HwXgHmhfhn9D69VYefGUcxOcwf4f6uZOk/y/z/oHzvABPSCdxkAAAAA==
+X-Change-ID: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
+ Le Ma <le.ma@amd.com>, Lijo Lazar <lijo.lazar@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
+ Gregoire Pean <gpean@netflix.com>, Jatin Kataria <jkataria@netflix.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1359; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=XEPa0nYY2ZrqwW2qaIwWwHh577uIl/QXfNc7e8CvaNU=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5jy8eOaj7q4jyfP7jjnXq5eqcq8/nRux/IXyjJYdi
+ rXTf11a2vGRhUGMi2GmmCJL3HpFllltO5b6nJb+BTOHlQlkiLRIAwMQsDDw5SbmlRrpGOmZahvq
+ GQIZOkbxEDk9Bo3M4uLS1CLdtIIih7z8ksSSzPy8Yr38gtS8gvQCvbTMtJKMjPyi4lSgEXp5qSW
+ mro5uRoYGJpaOFmZOFo6mJs7OToZObo6Ozq5ORpbmJgbOlo4mrpbmDFycAjDXLJzFyHB9KWfVZ+
+ WTfzXePjCXe3eiRNhoq6d+6OxbesuSjj0wuurC8Ff4ja+/abI192TeEr3091tv9uumv/TLZV1cJ
+ vRk2Y2jVmwA
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-From: Zijie Zhao <zzjas98@gmail.com>=0D
+Three small fixes found while working on the amdgpu devcoredump.
 
-Please drop this patch. Anh Nguyen Hoang sent the same change a minute=0D
-earlier:=0D
-=0D
-https://lore.kernel.org/all/20261201-kbug-l951-v1-1-dd4985088130@gmail.com/=
-=0D
-=0D
-We work together and both picked up this bug by mistake. The two diffs=0D
-are identical, and Anh's posting also includes a KASAN test, so please=0D
-take that one instead. Sorry for the noise.=0D
-=0D
-Zijie=0D
+Patch 1 fixes reading the IB contents into the devcoredump: a NULL
+dereference for PRT mappings and purged BOs, a wrong offset for
+mappings that don't start at the beginning of their BO, no bounds
+check of the IB against its mapping, and clobbering abo->kmap.
+
+Patch 2 clears the JPEG and VCN1 IP dump pointers after freeing them,
+as the other VCN versions already do.
+
+Patch 3 skips the MES legacy queue unmap during a GPU reset, as the
+KIQ path already does, so a hung MES doesn't add about 2.1 seconds per
+queue to recovery.
+
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+Matt Turner (3):
+      drm/amdgpu: fix IB content read in the devcoredump
+      drm/amdgpu: clear stale JPEG and VCN1 IP dump pointers
+      drm/amdgpu: don't unmap legacy queues through MES during reset
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 67 ++++++++++++++++--------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c          |  8 +++
+ drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c         |  1 +
+ drivers/gpu/drm/amd/amdgpu/vcn_v1_0.c            |  1 +
+ 4 files changed, 56 insertions(+), 21 deletions(-)
+---
+base-commit: a69db917063c539fa09325ea22f3ff7b0626b478
+change-id: 20261118-amdgpu-devcoredump-fixes-03f0342dc0a2
+
+Best regards,
+--  
+Matt Turner <mattst88@gmail.com>
+
