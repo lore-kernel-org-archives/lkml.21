@@ -1,92 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=18.194.254.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177562;
-	b=xIQxFMfBfJNv7WPXzcHgZFxq3WIlYSvdsK7Ab5f4S92U3+/Re8nGt3RSQccQ8tWp7K7x
-	 rbLe0Ezm+AYS4vxe/AJ8x1OhCifSW80vXGZD1ez+RtdCB7Zho2nje1IGqK7Hex3lBJkhc
-	 KxEEduL0hLkaZ+vcdAlqR8nq41ISw9d//ETwSqGF9Uqd0n4u4brnv2cdJ5WU0+pfHe4HS
-	 h+PECp0gVQXPXMut2IJmjgs2VAWtYs9qG9AV/DhOirRYYd5cA2iFe2j6bvt7z/+t8K190
-	 wB3JA6ukPcCrB/F8YfmBji9391UCpFbSKvM+IOp/5PLt19CEfgLSV0evKxpdUEuanXw==
+	t=1796177583;
+	b=OxSdK9sHwiAi/YZjVJYbeHAtFMlFbuW6h/KLDl4PrRkoC+6EY+TqOAlCgeaqN1BMphaP
+	 YUGcyx6+2b8kKVVlaQBILZ6lQItKVKByNk+8nxMzWbIoO2ruOFcFdCo2he3HgSwuIUb8+
+	 W9pV6eCK/iHT5AfHORttPCfEGcVbRdGwblmsC2ukTTpZv1lDiLniRZIEIWyYtMtXNSslE
+	 oHUyUbUXtCwaG2dp0g9cZ1p0gA/mYIZwa5c+abYlgRmvkrxsowb4uOZbwL9A486q//kFN
+	 VYLYEGUGOsICVRJsSInJq+8fS7E23C2Q9SCf1oMR5MjB2oB7fObNMh4f1KGyWNJwquA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177562;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:To:Cc:Subject:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=T419/zSFQlr0yX1HqbJseGqVC0x2sMW5k5JUHCmmcFg=;
-	b=xJxyF1I5eumxqB4mtmDpmX77eYU0mH4rU7ptiD+zUJEC1hoHNZpELmwWYM0sdmfu5lv+
-	 Thinz9++eLJId4TLQ9Zh7X0kKCK/i2KT2MUMNmUeG+KgsZQr5BEdwOHhnte6I40jhbLx+
-	 gM3MjofVgdQNZgpFV62wmp2ofpUqybZ9QMebse15TldECrPZtGPnRaSXIigGyMSfe3A8s
-	 EDUfLmm2wREsCEIakApQv/lAN41IG66hA9h/PAWynWGN79ihdbz2Zbq3b9raXx8SKebp6
-	 45jFw0/CmQEMizylsq43eSYu7mIHJa5dVwF5uDhHfBNHQES9Odu9YYwqc7IP38717lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796177583;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=zQ2+Ftcyv2oKu4N3bacXc1oX1o5iN3o9oo2yU6LGATU=;
+	b=kXvmaGXrfQAF+iVVO/v2j5uoQLizqPblDGlFM1UegnEu5IjG2JeomiJFpXwg6PguNSJt
+	 79zl+GlSGNHz1SaF15Q4UIgPG5foa7K1rb53cUIfg3kif3N6+SV/QLZHoXtKRZx67e2c4
+	 PsFm5fQXOHavASiUn1TdX3Gd5aR9t0PMInQKbvMmOiYF9ZIwQ78rKDJ7bo76vSHqlsvWE
+	 81RVDD/n57pPctp/2eNWOZfuvjQ7/VFqI6TzZFu0iVQ9n33q19s0Cg7MRS53pp1yCi/g9
+	 o/nYAesy02sRbPgThLJJnPpjkCk69ai3UIbQ/5fmqerY7xdW9yKeiuR78WkZEoCiRSg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aX3DANna;
-	arc=none smtp.remote-ip=209.85.216.52
-Received: from mail-pj1-f52.google.com (mail-pj1-f52.google.com [209.85.216.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=PC9CdYcz;
+	arc=none smtp.remote-ip=18.194.254.142
+Received: from smtpbgeu2.qq.com (smtpbgeu2.qq.com [18.194.254.142])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9D7F606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:12:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9D7F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E22E606A31A;
+	Wed,  2 Dec 2026 02:12:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E22E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=aX3DANna
-Received: by mail-pj1-f52.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so2156737a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:12:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796177561; x=1796782361; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T419/zSFQlr0yX1HqbJseGqVC0x2sMW5k5JUHCmmcFg=;
-        b=aX3DANnalXhtQLfFxb3rP3YZ3wNKDCJGWeqDR6/GkhZGHxCuS+YOBEhMwSJ+bZqqbk
-         GXcTFuveVl7BuoErVM+ooiajJxz2NzWODVAD3YB1oSe1r5xtVTUttZ4Y2K1Nca1Zb9hT
-         uX5DgQhACbvlLw3Wr2HUFrLAp8rVPf0e66FHPelPV3bLPtEhtnUHFuVr6prI8+Vkh7wx
-         rVcBdrYQMnNjRv0CVgEmyJykdYA5UrpmIfRT8goLAsowCGlLRjvQOap7Fr2ZXUcQNEuk
-         +XloAIdIk+/hpLapt4QyHMsis6VFkHGwkJhk04hjF/TzragkwwLGb2lXeEKocI8cTezY
-         8DiQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796177561; x=1796782361;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:subject:cc:to:from:message-id:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T419/zSFQlr0yX1HqbJseGqVC0x2sMW5k5JUHCmmcFg=;
-        b=okEQs7dnizzLi1FT00mMBZqw3hGc0hfFpsbvXIQrbK8iH3xanEAJTEplqoUC8Cp31X
-         ahpkFC0cUic/a8GA8WH91J+21DK1sIpCbmmtSaetACtBwmnWwP6ezr2ffuORBCUwWrAR
-         8fx/8WgVUXIBOdg/hmRa8B6Tz6rK4oPRS/4YPfZGAbAl+U5jBlfjcqN15dSr0Iiph7i/
-         LxaiMar/2EdrubVxd3dcXAwclcciDdjviu7akO6Mk/TaFrciUiIzU2BRyUxJBTN8ekz2
-         uRN1nM2onU2XQ10g/2fj2Bqq/vyNyMjppvXIa9eltd1rIFUVwN+XyciUiukE31rzkKgS
-         SiWQ==
-X-Forwarded-Encrypted: i=1; AL+hErHgKNc9fxudgpvUvhkk5eBsGIN2p9eaIzGa04bHrhgbNylhGiKhgvKnc+SGwID1cQI2ag9toODXhVT/8bQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+2Ys/V8i64q6ROtPZwHKnsNlHse/ZC+VQdrMbiRRY36tqV+5X3
-	Cl0YRu5Ub5ujHutHh+5cc9kF6W5Lk+5DAyZ+dW5eo6ejygItZTgemiSWvgxf8CKPLh0=
-X-Gm-Gg: AZFdTZfWq+46muy1WbgXl076sLT/XuTn6gdgdVDK/V+S7ziVKMGHeoztWLIJeIgegj/
-	IrQ8NeIB4wqRsnxy8zu/STL1ZSsdgXPzXsJjlhnulfDROVI7sFVJgYDNw+Un6swA/MD2XuP+/MA
-	MqkqNmvgyMfI26Gw/CYE/yg3qMIaamB2+uHeLjVAqQCtVoL25A0aFCNWwkM2vz+cdjiokCwlUWT
-	JaVyRq0o2Ef/xkzrs4zIgXMTZSA3mYwKlX5fCTk6Cq62h8vmAR9DWZY78TVXWkh70bwST7bnQj3
-	40H6SLrKit/9bNiLQTqsYgnv9tNzgg4mqKhxBCvdb40ZdrGRenu+v3Ff9KY+iaDfzzrSB7vpbMv
-	7+8jtduBHjNWI29xphWMMVzN/h+/HyIu8uwbxpSgUuNId99xgqFClq8PQDZUQhIYV+Wpa0xCPbx
-	o9vY8Sdtc/jIWEFs9dq6kXH8B7GDWz7EKL+rnx3v+ck9FtqCGnPXtfXO/bzEL0coOvmt+h25fU7
-	jAe5fHo0IjPqkhr+zkUe9jY62kdHGksO0pLJFf7I3Id4D8Jp8PvOY1lVcgfjyVplsV37K8M0qmZ
-	8aNrU0rr/dLXwrMuXQ0NjIDjPg==
-X-Received: by 2002:a17:90a:d2cf:b0:3b4:12a9:2dc with SMTP id 98e67ed59e1d1-3b41c7abf82mr40505617a91.8.1796177560961;
-        Tue, 01 Dec 2026 18:12:40 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5210be133sm28548899a91.11.2026.12.01.18.12.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:12:40 -0800 (PST)
-Date: Tue, 01 Dec 2026 18:12:39 -0800
-Message-ID: <20261201181239.f00ecd55d127@baylibre.com>
-From: Kevin Hilman <khilman@baylibre.com>
-To: "Kochidanadu, Scaria" <s-kochidanadu@ti.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, Daniel Lezcano <daniel.lezcano@kernel.org>, Christian Loehle <christian.loehle@arm.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: Maulik Shah <maulik.shah@oss.qualcomm.com>, linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v2] cpuidle: psci: Allow domain idle states in s2idle for all CPU idle states
-In-Reply-To: <3d3924f2-9fd0-4ca9-acc4-aa82bfb2f6e5@ti.com>
-References: <20261117-topic-lpm-psci-domain-callbacks-v2-1-744884105846@baylibre.com> <3d3924f2-9fd0-4ca9-acc4-aa82bfb2f6e5@ti.com>
+	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=PC9CdYcz
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796177234;
+	bh=zQ2+Ftcyv2oKu4N3bacXc1oX1o5iN3o9oo2yU6LGATU=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=PC9CdYcz8gB88tBZxUfClb+Ld1vWCqP6J74YtL+ok7giMlF9GNcVVm1xkvkwIXaV+
+	 w1YHlkS59ap44b0hTHJHQKCd1Y8va3ZHpZJIj1TUcjV0HxsDIqu9mcPcaxFg0UGBXW
+	 S2BPQuU/F8jwzj5EkfSYGH4x/FTGiamiG5WIrETE=
+X-QQ-mid: zesmtpgz4t1796177214t8c3cf0b3
+X-QQ-Originating-IP: FT8JryaN0O4R3qdCuug0/ZdR2yPuaTznfKf19eud+WE=
+Received: from PEC004119 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 10:06:52 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 17669173888027892106
+EX-QQ-RecipientCnt: 8
+From: Haowen Tu <tuhaowen@uniontech.com>
+To: broonie@kernel.org
+Cc: peda@lysator.liu.se,
+	lgirdwood@gmail.com,
+	perex@perex.cz,
+	tiwai@suse.com,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Haowen Tu <tuhaowen@uniontech.com>
+Subject: [PATCH] ASoC: max9860: Disable DVDDIO on runtime resume failure
+Date: Wed,  2 Dec 2026 10:06:50 +0800
+Message-ID: <57193486FD5A0B10+20261202020650.2641016-1-tuhaowen@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,31 +72,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: OatzRg8pHEjp4N+MVR+PklGIapRv2VLRcT/YNBzNXSCoJMMjFdqzZm7q
+	wiTpd4I7ZzQ4+8ZHL88xjGMHrqBDFU4tMBMI/LYLNOGPYCj58kxxrUPwD2a8GmNzKvepjr3
+	juxYrihzCgayaDFNt8dQVQQtK6/qncAyWi1aljmqTSVEdgYfz4JmhoPtjuwbPDolXrNCqBw
+	Z/6KD7aOgHJgF9zd/TBbIMOZsprcPPfB0T1Pa5sUZDpCDsi4hgg6fltwW3QAXiZ2v3IGHq9
+	U+OMvCfCGIH3hreMhMvGv/CYhOX0FBfyc0YBWoFED00LFwrXy0ciAsSeU/h0IbGhLbrWEHv
+	LqUawLwV37yS/TNgdfInMTXOZXXzYfRIk0z+tdODOXvPgoVA73GV4xG1shr2PNPzo4TwTsK
+	xmtyl75vLHvzLQQZ3qeCvVekbMhXjof50XReVAbyl+KiXCgB8B7b/ckvFEUc2ddkmxxM3yF
+	LaqZTJL2VVGptLCAZE4Q/VDvUxhUnDBuI4w+sd/LCCxbWrFwzCUFdmR2hg7VKSr01Eu9eX6
+	Vm3o4ovoWtAppONqfVSHDvQeNUKF3RtRhDsa66euQ620ECqQyZfud3cV8xeflUrSXZ2CR4U
+	3xfePRLTcoJCpn6g+LSEMmCW7YASOYJRukl78crV+lJut67ljo8dEzRa0QTAGVaPt3VAUso
+	S28cttRUuc0R3BS+KxTF7V/rynFad9agUvMv0p2XEQQuBwCTQFCdF/xWRkbMyZS17B89SuV
+	U9c6EObrP8qHNYInnVkUGCQrDyJIcMERoCQUh126RaonSp/Sxpc07tJY+/kSz+icdLmkovj
+	2x/XsZvvlX0vTT0ef/DZN10cIAgjcC/EZ7sSKDFGCwe1ct1GxxkZ82eLjKSU/JHIvb1r1Py
+	AI0owOUr2RGFKRw8wT4C19qkO0T6nPXoxbP2+YcJgedaHQmQ9aaN7Cm4T9WqSmgNqUNdez6
+	hqzPWDJl26pWdE2vevn/ZioOXBF8mk8U4EsQdgIXpzc8kGdodFmJkGfMVCDrTrHTXAlbABj
+	K8KP7NX+Fz3v5aPt53O9k8qBZ2Y6A=
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-"Kochidanadu, Scaria" <s-kochidanadu@ti.com> writes:
+max9860_resume() enables DVDDIO before synchronizing the register cache
+and restoring the clock configuration. If either register operation
+fails, it returns without disabling the supply. This leaves the regulator
+enable count elevated even though the runtime resume has failed, and a
+subsequent suspend callback cannot be relied on to balance it.
 
-[...]
+Disable DVDDIO on both failure paths and preserve the original error.
+Restore cache-only mode before releasing the supply, including when a
+shared regulator remains enabled and no disable notification is sent.
 
-> The cpuidle and genpd governor select a domain state considering the
-> next timer event and predicted idle duration.
-> This does not necessarily guarantee that the composite cluster state
-> selected is compatible with the CPU idle state
-> requested by the participating CPUs. Should'nt the firmware act as the
-> final arbitrator, rejecting composite states
-> that are inconsistent with the overall system state?
->
-> Thus I believe domain-aware callbacks could also be enabled for shallow
-> CPU state in the regular idle path.
+Fixes: 3b2af7f79968 ("ASoC: max9860: new driver")
+Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+---
+ sound/soc/codecs/max9860.c | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-Possibly, but I intentionally left the regular idle path out of v2
-because it's a lot more complicated, and I don't want it to be a
-dependency on the s2idle part working.
+diff --git a/sound/soc/codecs/max9860.c b/sound/soc/codecs/max9860.c
+index a25f6891fe2f..8da4091c4ab5 100644
+--- a/sound/soc/codecs/max9860.c
++++ b/sound/soc/codecs/max9860.c
+@@ -594,17 +594,22 @@ static int max9860_resume(struct device *dev)
+ 	ret = regcache_sync(max9860->regmap);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to sync cache: %d\n", ret);
+-		return ret;
++		goto err_regulator;
+ 	}
+ 
+ 	ret = regmap_update_bits(max9860->regmap, MAX9860_SYSCLK,
+ 				 MAX9860_PSCLK, max9860->psclk);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to enable clock: %d\n", ret);
+-		return ret;
++		goto err_regulator;
+ 	}
+ 
+ 	return 0;
++
++err_regulator:
++	regcache_cache_only(max9860->regmap, true);
++	regulator_disable(max9860->dvddio);
++	return ret;
+ }
+ 
+ static const struct dev_pm_ops max9860_pm_ops = {
+-- 
+2.50.1
 
-While I agree that the firmware *should* act as the final arbitrator and
-reject states that are inconsistent, I have very large doubts that
-firmware does this today, and how we could be sure it does, so it's not
-something that is safe to assume.
-
-Kevin
