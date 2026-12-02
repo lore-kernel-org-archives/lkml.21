@@ -1,88 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244055;
-	b=l73kHb4cOUxFIfDRGthtdlpvQuTOzFLGOImUwY8rClS7PvB1RYa5+QthD5JFGH9A2nJC
-	 bPQ1zFvO4O/uHCGXut6crAZT3KranJ8laRg2p13T/sCGZd9V2b6yudnmjfZEKECrehhJz
-	 PRCzorouoX2XjouGLIKbUqgdTp9V4s/8jdxEKORVhCVWkmaXY8v/rEy3wxWGa7bT4QIIt
-	 DVnY2vSEAahBmHQiixOH2KGq62VMor/mD+qgH73Y/b66Il4TtIzUX5esMM6J4IjLDJvH8
-	 1AcR9Ch1agqpYQMcYD3JVf30vQ5gNbjtgPtNi2LmB99dTOHTLPFLjZUe3AOUT1tvcpQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244055;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=N3ueSKIkS1fzkKvfRJzN1EH5E3kpem6HChkGuRAugJM=;
-	b=PnPtKgaR36VYvblgs4lAtZ4tHBsZ0cMGX3P6v1psoywqRwI/uTBp/qHWNSiwwQigCilw
-	 sjJjceBJkBe4SCKw7S5sndTv1wMk+HUK4+umHgTtQhSC9SnRVEtHWSbjGETqoTbJmLbv/
-	 er3xb25Thw1dAerBMwcESsUATbYvsG/dFMnsFwxrKGwVN8CJ2iWqYDYPcxUJoiNrdSYA/
-	 eXhaIT7/+PguLYvhuisht1lJB946aFdVNPTsMJE1MKwzfthROE/AnWh6lX1c181YdEsIb
-	 XkkzQm0MTclVoyplqRbPudoMRqetF+r6F2/9xnXJ6krcI63eZRJzDZQ6K6LFfOc5ICA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzLKWCMS;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.55
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796244046;
+	b=MAuLbN+dWvsqBRd7JJnYGv1iNLLbcJVDFYHht8LnIIPEtqx7V5rI3xv8/uiYjgn1XOiO
+	 D35vjc3VBGQgQ60dHU8aF5w8Sf/RoMpyWN43KNidHJHKX/BwH8+fPV04p24vrZpkI2Fr2
+	 9ATLqng9DWZ4/SmZAL2aBityz4he9Z80P/e8amscnEODYEwTpZQeYGRVfzBfDFaGwyQnt
+	 kv7x6cHVVUPwcGUWHlCyUC3gq7y2dNX8j63t0j6bZWR8F/rfV6DXkMFHSohJnGK80dC3W
+	 SFTuDPrhOXmYfYMtQGhCT0e+CgDwPN/tQ6OPNQhDBpzS28pFgyJNQJ6HCdjnpD9hUtQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244046;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RDnrJoAfyhSnWZV5k9RAr81wBI5rx4F/BNdOnzci8GA=;
+	b=j0/7X7C+gCY+tGilFiFiXZAR8udcBKBIJ5N6GwJpCpuN80WHwhD6W1EER83bEeHV0OUB
+	 aq5K6MPWqq0Lnupmh1T4hcJlAzrbh3k4f9v6REPNqfj+yiUlG5QqsfcaUQFECUlzuLqNl
+	 uQjNGtGIk4Y5CSBPO1zbsWIvFYY0tNbathEz1WEF4+nChurtzP7uls1N8lpQNDdSNrUE3
+	 BLvtWrq0L11XwjVBck4z0erfjtFcK//VKS0+eQJUzcyaYLAW9qofCesa0+WkeB8usYCSj
+	 SHD6dWf+fTpvfG6T9mv+zqTErZB5dU4r7pMGkeBhL7Z9ESKYZ3YAOWuUtYCYOli0lGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UOD7i9iD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.83.55
+Received: from GVXPR05CU001.outbound.protection.outlook.com (mail-swedencentralazon11013055.outbound.protection.outlook.com [52.101.83.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30CAB606A33F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:40:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30CAB606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 939F0606A322;
+	Wed,  2 Dec 2026 20:40:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 939F0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OzLKWCMS
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so126033725e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:40:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796244053; x=1796848853; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=N3ueSKIkS1fzkKvfRJzN1EH5E3kpem6HChkGuRAugJM=;
-        b=OzLKWCMSvVzeiBJBca9KH/s6BPq2iqbLQbVeINkSLlGEdD+pxsKkp1+K/LBBtn+RC6
-         pRQ1Ap7qTCqMMkD902JET0kOxIE3+lKtLoCl+BgwqAlStzVRiIBkdyvOUh7GthGb5nhX
-         If13ictgWlK82pcgZ8CrJw5K6CpzAoFR0oMlyrwfRLaqUJyBg4aPJOxJGJtjgn+084CZ
-         Nvr49AC/9uDkmFPga1AhPx7YcjaWjLJpfOgrrm4o5LaV0VkXCijwzvrpVg2QIyz8s2HM
-         Gz41ox4bQoS2Bvxd9RQKDxCFXH3PBhctk9LfdDzdbCdQ60lM/HRZ42IBrw7r+qR1KZwG
-         F+IA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796244053; x=1796848853;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N3ueSKIkS1fzkKvfRJzN1EH5E3kpem6HChkGuRAugJM=;
-        b=eJ9mwa5zOy9r0E0jCktPfH5pgRXj7ROaQsBiKF3fMQhyHEbT5pFhqxKa4DtTZDcoN8
-         CpdAh+1pQ2RWF9xfiXuzSeSsgTgbLXI1DXReuhxgynH2UaC4G2XvWKBfjESFNyuR6Vxe
-         NQLXW4nampxREkeIZ7do0iCjiyYmTqQp6KrANzXlrZC+PyRuy7WZQ94+5F4ONdInC77f
-         8CxQOVlZhFdGOptK+s5fo2alvTQpk7d6N7rYUbw76zEG3Wb/KRM7hE32PcRO987zCvS2
-         iC7wSXhF0CCyVDqSc8ipN7UWBI/Vuk/AuO3wlwril9ysHY3pKGkkRARsbc9qVsuEXBKb
-         YSgQ==
-X-Forwarded-Encrypted: i=1; AL+hErHIwlw7VDpGsDJVv/MYhvtO31p16sf3Om+PLhW0ifPMzEB1/Pec8tXdlgEEgkft8QqZ5hVACR/jkVUdvjQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FoGyd4wbcniuGAiV8fgswBMR2Qg7frVYZkOLQItsEcvwambjj
-	teCPQpRQ1ADLG+CCdCYymK4DCPXrRmLA+AqBNCA2L/HNnhcnEQNR0rfi
-X-Gm-Gg: AZFdTZd06qrYI1fPXbOQpzQTDxer+Eh8d9MQGaTLsPoMF5mIbzXz5nyntbqv4bZ8i1N
-	fN238owlp5q1vZW9NroMCH8Nf3v16SFqrMIMYsiK1sXEexbg/M8zIcN6eozfKgtlLUPcwkebOyi
-	bqUGJZ83mva/dX0KT9uOSG/GR2z/Jn/52GUqPv828IwOb3fLUyKP3XWJyXQ0aFZ2Yx2XFdCrPk4
-	o04tDUWvAza2fdMmxXUC/1FGUTHj3mdK6LFbNVhw9UyVSAYFrBHnEbqdIjXEEUPa+8NI+W8LG3b
-	SGKt92lFa+XoLmoORb/FMEw/P6LxOMFjppV9o5Aq+fc94Q36ZKtdkBF+cYTN0Td7eKVBxAUPRKW
-	BvDpEd2Er3Vwi7MdlkVclm0k/sysbYC06XntFUgO7rlxNxs3eS/10bbbt0woDbeT07OaDFZjRWP
-	gvgjsfx04f0+VOiMYq2i2BtoEMHIZw2MdCtQcj2PrLqZ/EV+zlh/uJSASJqDeAQRd0y6BMF9dWt
-	aFg+jLUH6ks8Q5pMEW0U4AS/YJgMYwea9afeNBIqgdYK2KRb1V23BogfEpr2kss8hnwntAuECi6
-	5rpGAKgA3zZYNyLOMGViYcbZUuB9sdSNwwFJDLQfUZ3aNNw7gSqbPRLHswg=
-X-Received: by 2002:a05:600c:5493:b0:4a2:8c5:5e5 with SMTP id 5b1f17b1804b1-4bb8881c734mr904124265e9.7.1796244053473;
-        Wed, 02 Dec 2026 12:40:53 -0800 (PST)
-Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm803940625e9.1.2026.12.02.12.40.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:40:53 -0800 (PST)
-From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Wed, 02 Dec 2026 21:40:37 +0100
-Subject: [PATCH v2 2/7] spi: spi-qpic-snand: use the common
- qcom_nandc_config_page_read() function
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=UOD7i9iD
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qotDE5v/UaL5P6dx+yJRhZgJxQ/y+gKu9SCW/sJ9bVCXqq0pie0Vyz8jjL6AEKqREpgV47SBriNABt/uhdQY2jaH8+FntlcJU6JMDcJpUbz+zHYDiFwHBB1Pjc7h/HPj9jP+jCeavDuqeww2FMl7Vf+X1Q2q/QgPkDZeEUF9XM8dHoA3Z1i4bvOgh+2ZEjyofxc1nUp/PI9SMg+nIfWxwpo3xkEqMmt+EC9pFWhzO8nM9MoQ6ZqCiA7FOLpgBM3UsF/dbzHpYLQZlyTPCyZ0LK/j0sEerQtZ5WjTcjHYxJ/ruOo69VgfLBqB+n6hOClBWbQbPwpFEmKGw8l4RwNgvA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RDnrJoAfyhSnWZV5k9RAr81wBI5rx4F/BNdOnzci8GA=;
+ b=E6u+al23pCtHiX9GtbUd/qCr5fEXB7RBiRR35xq0uvgE15ebjGsMe++X+qPNCgNgB1ULrGdTII4y38KaGMOaK+w0ZFOt0UHOg0qvK/Jfjfkn08jND4Yfo+B3+Vfh5gmjN1T11jvz1e1dmwBjQw1J9JOzy585afCq8qKH1k8SvYbBpC5Mx3WN0LTxCbnsx9h/Kk4cKKGMnCChsX2M5huzXhhr/Jttv5YCXzcwDfuhASh1IU98iO7VehLW6wmJfO58bbg7u47QZaWjF93HqhSKppV+O446K86EFTZqtjuMrpf10o6EB7UCHY/7Vw1Z+ao0+HdX+dN+m1SVM38XEQCE6A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RDnrJoAfyhSnWZV5k9RAr81wBI5rx4F/BNdOnzci8GA=;
+ b=UOD7i9iDb3L1OBLKUliMQgPnst6q6YSxzbVD6NneHX0BmgoxEVMJOSKezNkjoj8RIYUJOZaWaiuy7PuDKVqMyqONov037h9n9ju/wRgBAPKb/u35JlppfoFSz76Nlb0+5W6ZcnyJBHuQZaj6HP0tMgypwP/jg4tdrF6KS9Wg6bsu/OMKXNlLG5kSzevG7pQ2hqzVNyI5zB8mO3UE6WaGL8wSxcUkMR9kAsFY3urpu8s3C7PPLDm7k+aPHdELNyU4Jk9iyTXXZSYLK1G+PNkQ2XlWrHTo4uh+YxCHh1Hor7lfU3fbt5R5JWj4T23uKRKzW/e7XwaX591uCb8dzsIiZg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by ZR6PR04MB604709.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 2 Dec
+ 2026 20:40:41 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 20:40:41 +0000
+Date: Wed, 2 Dec 2026 14:40:28 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Andrea della Porta <andrea.porta@suse.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Ray Jui <rjui@broadcom.com>, Scott Branden <sbranden@broadcom.com>,
+	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Saenz Julienne <nsaenz@kernel.org>,
+	Stefan Wahren <wahrenst@gmx.net>,
+	Dave Stevenson <dave.stevenson@raspberrypi.com>,
+	Phil Elwell <phil@raspberrypi.com>,
+	Dom Cobley <popcornmix@gmail.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-rpi-kernel@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 01/28] dmaengine: bcm2835: Fix coding style issues
+Message-ID: <axCCPAF0JiT72j0e@SMW015318>
+References: <20261127122236.4976-1-andrea.porta@suse.com>
+ <20261127122236.4976-2-andrea.porta@suse.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261127122236.4976-2-andrea.porta@suse.com>
+X-ClientProxiedBy: PH8P223CA0012.NAMP223.PROD.OUTLOOK.COM
+ (2603:10b6:510:2db::17) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,101 +108,292 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-qpic-snand-use-common-functions-v2-2-5dab26aeb815@gmail.com>
-References: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
-In-Reply-To: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Md Sadre Alam <md.alam@oss.qualcomm.com>, 
- Sricharan Ramabadhran <quic_srichara@quicinc.com>, 
- Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>, 
- linux-spi@vger.kernel.org, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Gabor Juhos <j4g8y7@gmail.com>
-X-Mailer: b4 0.14.3
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|ZR6PR04MB604709:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 41f5e2ee-6787-4340-93d7-0331603a79d4
+request-id: bd31bfc8-68bb-4e0a-d999-08df50b487f9
+X-MS-Office365-Filtering-Correlation-Id: bd31bfc8-68bb-4e0a-d999-08df50b487f9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|7416014|376014|366016|23010399003|1800799024|4143699003|11063799006|261009223027099003|261022075727099003|10067099003|56012099006|261102123227099003|261026140227099003|261021123027099003|261021135927099003|261021121427099003|261028144727099003|261022105027099003|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	rnaWwNDEJAe9ft32goXRedCkDbvMUr5UbutcLCwpslL07dOErNSWzY8EqJ/57gZg0kLIyVyct7/qKQeGfalHoU9lAfHxdBDLCh3vtzr1TGRFYVvhdwmcmTiUYc5e2e6c0PnJRQNx/sB+DZSTsIi5sp0SdNXsf0ojUTpDxsALuRdXxRh6bEo7GHBXhtIqJfjgUaGzjWaiEE0tHojUBOrFV0zumRyVtHz8rr5I0k9DAnl/r6CeGUZXicaMVZQDwZITwyu5EnLCn1FhKrXzM87RuaclilzbJxwtHRapQPN7wXh8bx5siBtHRkhxcc9j3uj9z7J2+XJtgIOYq50bR7yoY+oqPG9oq+oeVSsowNngkH0U06+3IA1LEDxnv/8Eh9SFRDpefjyY1p1Vy2h4M5kQfR4srpwsJntHaAjske6eKj2xCq1Ublv/Sy25XAaZkgb+K6fLyhewBFVPukv7m2DXnv1cykbTJ1+mbvfUzJ6Jk8a75lvsnjJmTPn19NUebac75AraNQSBAGhrAfNmXqm0MbR6RsyVD+ftxHdmPyT+ptaiufKS02R+woNMq0SF0ubaFwnwgRlrcdAue/gOVW347L7tP9Vua89BSHTYc6AGG0iqLpbMk/wV7ixg1KcN6V4tFt3RbyEF4GiTSb/zHglH/u1U5Qs7FhZaqoDLHOhOR0I=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(23010399003)(1800799024)(4143699003)(11063799006)(261009223027099003)(261022075727099003)(10067099003)(56012099006)(261102123227099003)(261026140227099003)(261021123027099003)(261021135927099003)(261021121427099003)(261028144727099003)(261022105027099003)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ctjinmcmTbtT0GrCAgbLnRLpk4aWGsOABxPOEjfJw94T7anejyIZw5N4lJnn?=
+ =?us-ascii?Q?jaomvJjXBGdxsY5Z8y0FUXMNSAmauzRDocT56N36SdGuT2ZHVkXGdOPZnKrN?=
+ =?us-ascii?Q?sKANy2jaxpG9BX+j85A7aVBCew26aKVRlgaiz+z4L7XwP8YILsTuKlmSfGLm?=
+ =?us-ascii?Q?KEMUW5tYBKFKas/Ld0vsBuo8tNbJIVbRndbQgUFTAbeZ6kwUWbW2a3RjQ7lc?=
+ =?us-ascii?Q?gWON0ApvMXoRvgUZSMSiwXv05OBDnO8aO/7uc8M2YepBLkqLu6v8q/v2rUuT?=
+ =?us-ascii?Q?WUOBf3IWa42h7/IpsxnZZP/LyGPGelEWS4uVEcVkLGx8mYWAqoNXw+yJQCu5?=
+ =?us-ascii?Q?u+jdPIJC3tQzgC/zxrVgntUytnRL/UI4ZGomFmqskdiC4QOe9tFRxwnfuvvl?=
+ =?us-ascii?Q?8UVGxz3ONlbWHjoMw4btW0ZEbHGOEMBNozslwM3aUHlnbRn79szpIA7XWrSF?=
+ =?us-ascii?Q?tyzD7p0fquK96u+vRqPUgqlKy/XjJzjI/nxo2dQap92qtttQr1tGIeRgtPwT?=
+ =?us-ascii?Q?KREYw4aJd+dHtxErl4K5G8edemVETKeHkcDVda/dJDEq9DbvLKxAP4vTvu0v?=
+ =?us-ascii?Q?9a2PnAowVlnjUYVdF8lC+bqGzpOCOCD3y66KTGiIcrw+eJk7De12cpJa1dfq?=
+ =?us-ascii?Q?l44fZFubDay5kDygR0Uh32wpJN01St1gGOWzVahgwQUL8hbZvqSegQRCzcI9?=
+ =?us-ascii?Q?kKHcUcFfgwCvG2K6IBI7L9giWi1Hfk0H9jtlyJt88okxX7ic0e7DZDJuP2Xd?=
+ =?us-ascii?Q?eJqYaH74SFJBOlZNZ6kjaHKBiapeGEOMk9IKt0BMGYDlP6IdNR0vsCMcAFf1?=
+ =?us-ascii?Q?zn4+Puf7IAdiiXlazIO9tgjWqr09vU85QnAee1a7/a86+9HqEruj8cT0bvlI?=
+ =?us-ascii?Q?ko4T88hdlUIaBlH6wyRhN9d980TvgIaDZJ4/gAdpBbLqCpBCwFgjby996LOG?=
+ =?us-ascii?Q?A3KPTL7XFvwOLRCA17liP6vtc3qbvTcgJtwmtrogxb/IsQ0ZwoCbd6lUca/3?=
+ =?us-ascii?Q?qAahff2/fbgtWrr7Mkorweg7pU57mhiFnjdgPpVeSXkFPHFdlZ1GeR/nAi8I?=
+ =?us-ascii?Q?WrQODV6Q4YBAoKAecoeVGrN7936tAYsTMsFY9G6fSh/T3QU3KOWCKmzKreGm?=
+ =?us-ascii?Q?9IazBlP3tAedDtsQgcEaGRq/gPQFoBwD2rTtqWWspfavc2gpxDnSAwvOT1WD?=
+ =?us-ascii?Q?b/mRkK0pm2T2nNoc5JddQ5lMsvCtJ6pVsazZghjSUH+3jT+KXCd+csTSwSOe?=
+ =?us-ascii?Q?OV9ylbqFu1S6U5jqBPnNQ5kKqaxr0OrowMTmFGYH9RLPGlHGM49EWVfPPUKx?=
+ =?us-ascii?Q?i8bJzxaXVjf7coRICc/9kzG2NYOiwVZEGbj1tHw3BBsoAPpvBFWZuIbZpRZY?=
+ =?us-ascii?Q?YFnYJTmtzUlkDPIIMzXno+6Lym8RILWwLJFnsl4gE1aR2tC5GvELa51VlqvX?=
+ =?us-ascii?Q?ckgyV/kYuGCt95iBRva5FML6or3oi9fF6Xc0ZazmbGvXXoigsZk4a2AaSKiH?=
+ =?us-ascii?Q?RA1xUm7QUBaQnKCqJxF17J3n1uogxlN4VEb9P2zICjy+WiBv/2zHtp5fVkJb?=
+ =?us-ascii?Q?tYyarAJC5su/vDDeSDoXyyrZZHGNvhcJCYnGzjb6Y6gF5kRSnk7RtpTRzYgg?=
+ =?us-ascii?Q?5CdIodVQFX5+MWiA7LpJFiFvpSENL09jfx4dNHY//NRyft380yq4b7mP3n/u?=
+ =?us-ascii?Q?nnPlv6PgetljRTV5p9LCgrR8Se0mXJFbIaVwHkjIqya1L3Sk5WnOrZ2OMduP?=
+ =?us-ascii?Q?nxGAJlCXn8+Y41zuf/Rui6nj8zLZZfJi8mFArfpuvjCoBiF+25GR?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: bd31bfc8-68bb-4e0a-d999-08df50b487f9
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:40:41.7665
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 06VLX0HSGhecRLEfa9YJkJgi9twMM1Ler43Z2L6j4EGomVH7LKKAFzCZ7SAkab0ueGkVwsXQ9AuxjDrO7ubVzYB8Ihs+SR/dQM6XBtlBS2FeA/8iXgDe7uKjTHmi8jAM
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR6PR04MB604709
 
-The common function from the 'qpic_common' module provides the same
-functionality as the locally implemented counterpart.
+On Fri, Nov 27, 2026 at 01:21:51PM +0100, Andrea della Porta wrote:
+> Fix the coding style issues reported by checkpatch: use u32 instead of
+> uint32_t, drop superfluous parentheses and long int, and align the
+> function arguments. Drop the local variable of bcm2835_dma_start_desc(),
+> which was only used by a chained assignment.
+>
+> Also convert the register field macros to FIELD_PREP(), which takes care
+> of the missing parentheses around their arguments, which could lead to
+> operator precedence issues.
+>
+> Signed-off-by: Andrea della Porta <andrea.porta@suse.com>
+> ---
 
-Use the common function and remove the local one in order to reduce
-code duplication.
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-No functional changes intended.
-
-Note: in comparison to the local version, the generic function runs
-additional code when the 'nandc->props->qpic_version2' flag is not
-set, but that does not affect the behaviour of the current driver,
-because the respective flag is set since commit 52efc89ccf66 ("spi:
-spi-qpic-snand: set 'qpic_version2' flag").
-
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
----
-Changes in v2:
-- rework to avoid depedency of change-id:
-  '20260922-qpic-snand-fix-singlecw-readloc-c4c89b4369f5:v2'
----
- drivers/spi/spi-qpic-snand.c | 19 ++++---------------
- 1 file changed, 4 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/spi/spi-qpic-snand.c b/drivers/spi/spi-qpic-snand.c
-index 1f5d67c9be36d..23bf86396445f 100644
---- a/drivers/spi/spi-qpic-snand.c
-+++ b/drivers/spi/spi-qpic-snand.c
-@@ -518,17 +518,6 @@ static void qcom_spi_set_read_loc(struct qcom_nand_controller *snandc, int cw, i
- 						   read_size, is_last_read_loc);
- }
- 
--static void qcom_spi_config_page_read(struct qcom_nand_controller *snandc)
--{
--	qcom_write_reg_dma(snandc, &snandc->regs->addr0, NAND_ADDR0, 2, 0);
--	qcom_write_reg_dma(snandc, &snandc->regs->cfg0, NAND_DEV0_CFG0, 3, 0);
--	qcom_write_reg_dma(snandc, &snandc->regs->erased_cw_detect_cfg_clr,
--			   NAND_ERASED_CW_DETECT_CFG, 1, 0);
--	qcom_write_reg_dma(snandc, &snandc->regs->erased_cw_detect_cfg_set,
--			   NAND_ERASED_CW_DETECT_CFG, 1,
--			   NAND_ERASED_CW_SET | NAND_BAM_NEXT_SGL);
--}
--
- static void
- qcom_spi_config_cw_read(struct qcom_nand_controller *snandc, bool use_ecc, int cw)
- {
-@@ -591,7 +580,7 @@ static void qcom_spi_config_single_cw_page_read(struct qcom_nand_controller *sna
- 	__le32 *reg = &snandc->regs->read_location0;
- 	int num_cw = snandc->qspi->num_cw;
- 
--	qcom_spi_config_page_read(snandc);
-+	qcom_nandc_config_page_read(snandc);
- 
- 	if (cw == (num_cw - 1)) {
- 		reg = &snandc->regs->read_location_last0;
-@@ -769,7 +758,7 @@ static int qcom_spi_read_cw_raw(struct qcom_nand_controller *snandc, u8 *data_bu
- 	snandc->regs->exec = cpu_to_le32(1);
- 
- 	qcom_spi_set_read_loc(snandc, raw_cw, 0, 0, ecc_cfg->cw_size, 1);
--	qcom_spi_config_page_read(snandc);
-+	qcom_nandc_config_page_read(snandc);
- 
- 	data_size1 = mtd->writesize - ecc_cfg->cw_size * (num_cw - 1);
- 	oob_size1 = ecc_cfg->bbm_size;
-@@ -874,7 +863,7 @@ static int qcom_spi_read_page_ecc(struct qcom_nand_controller *snandc,
- 	snandc->regs->exec = cpu_to_le32(1);
- 
- 	qcom_clear_bam_transaction(snandc);
--	qcom_spi_config_page_read(snandc);
-+	qcom_nandc_config_page_read(snandc);
- 
- 	for (i = 0; i < num_cw; i++) {
- 		int data_size, oob_size;
-@@ -955,7 +944,7 @@ static int qcom_spi_read_page_oob(struct qcom_nand_controller *snandc,
- 	snandc->regs->ecc_bch_cfg = cpu_to_le32(ecc_bch_cfg);
- 	snandc->regs->exec = cpu_to_le32(1);
- 
--	qcom_spi_config_page_read(snandc);
-+	qcom_nandc_config_page_read(snandc);
- 
- 	for (i = 0; i < num_cw; i++) {
- 		int data_size, oob_size;
-
--- 
-2.56.1
-
+>  drivers/dma/bcm2835-dma.c | 85 ++++++++++++++++++++-------------------
+>  1 file changed, 44 insertions(+), 41 deletions(-)
+>
+> diff --git a/drivers/dma/bcm2835-dma.c b/drivers/dma/bcm2835-dma.c
+> index 06d830d36882..036a7a1727a5 100644
+> --- a/drivers/dma/bcm2835-dma.c
+> +++ b/drivers/dma/bcm2835-dma.c
+> @@ -17,6 +17,7 @@
+>   *	MARVELL MMP Peripheral DMA Driver
+>   *	Copyright 2012 Marvell International Ltd.
+>   */
+> +#include <linux/bitfield.h>
+>  #include <linux/dmaengine.h>
+>  #include <linux/dma-mapping.h>
+>  #include <linux/dmapool.h>
+> @@ -51,13 +52,13 @@ struct bcm2835_dmadev {
+>  };
+>
+>  struct bcm2835_dma_cb {
+> -	uint32_t info;
+> -	uint32_t src;
+> -	uint32_t dst;
+> -	uint32_t length;
+> -	uint32_t stride;
+> -	uint32_t next;
+> -	uint32_t pad[2];
+> +	u32 info;
+> +	u32 src;
+> +	u32 dst;
+> +	u32 length;
+> +	u32 stride;
+> +	u32 next;
+> +	u32 pad[2];
+>  };
+>
+>  struct bcm2835_cb_entry {
+> @@ -116,8 +117,8 @@ struct bcm2835_desc {
+>  					       * AXI-write to ack
+>  					       */
+>  #define BCM2835_DMA_ERR		BIT(8)
+> -#define BCM2835_DMA_PRIORITY(x) ((x & 15) << 16) /* AXI priority */
+> -#define BCM2835_DMA_PANIC_PRIORITY(x) ((x & 15) << 20) /* panic priority */
+> +#define BCM2835_DMA_PRIORITY(x) FIELD_PREP(GENMASK(19, 16), x) /* AXI priority */
+> +#define BCM2835_DMA_PANIC_PRIORITY(x) FIELD_PREP(GENMASK(23, 20), x) /* panic priority */
+>  /* current value of TI.BCM2835_DMA_WAIT_RESP */
+>  #define BCM2835_DMA_WAIT_FOR_WRITES BIT(28)
+>  #define BCM2835_DMA_DIS_DEBUG	BIT(29) /* disable debug pause signal */
+> @@ -136,9 +137,10 @@ struct bcm2835_desc {
+>  #define BCM2835_DMA_S_WIDTH	BIT(9) /* 128bit writes if set */
+>  #define BCM2835_DMA_S_DREQ	BIT(10) /* enable SREQ for source */
+>  #define BCM2835_DMA_S_IGNORE	BIT(11) /* ignore source reads - read 0 */
+> -#define BCM2835_DMA_BURST_LENGTH(x) ((x & 15) << 12)
+> -#define BCM2835_DMA_PER_MAP(x)	((x & 31) << 16) /* REQ source */
+> -#define BCM2835_DMA_WAIT(x)	((x & 31) << 21) /* add DMA-wait cycles */
+> +#define BCM2835_DMA_BURST_LENGTH_MASK GENMASK(15, 12)
+> +#define BCM2835_DMA_BURST_LENGTH(x) FIELD_PREP(BCM2835_DMA_BURST_LENGTH_MASK, x)
+> +#define BCM2835_DMA_PER_MAP(x)	FIELD_PREP(GENMASK(20, 16), x) /* REQ source */
+> +#define BCM2835_DMA_WAIT(x)	FIELD_PREP(GENMASK(25, 21), x) /* add DMA-wait cycles */
+>  #define BCM2835_DMA_NO_WIDE_BURSTS BIT(26) /* no 2 beat write bursts */
+>
+>  /* debug register bits */
+> @@ -214,17 +216,15 @@ static void bcm2835_dma_free_cb_chain(struct bcm2835_desc *desc)
+>
+>  static void bcm2835_dma_desc_free(struct virt_dma_desc *vd)
+>  {
+> -	bcm2835_dma_free_cb_chain(
+> -		container_of(vd, struct bcm2835_desc, vd));
+> +	bcm2835_dma_free_cb_chain(container_of(vd, struct bcm2835_desc, vd));
+>  }
+>
+> -static void bcm2835_dma_create_cb_set_length(
+> -	struct bcm2835_chan *chan,
+> -	struct bcm2835_dma_cb *control_block,
+> -	size_t len,
+> -	size_t period_len,
+> -	size_t *total_len,
+> -	u32 finalextrainfo)
+> +static void bcm2835_dma_create_cb_set_length(struct bcm2835_chan *chan,
+> +					     struct bcm2835_dma_cb *control_block,
+> +					     size_t len,
+> +					     size_t period_len,
+> +					     size_t *total_len,
+> +					     u32 finalextrainfo)
+>  {
+>  	size_t max_len = bcm2835_dma_max_frame_length(chan);
+>
+> @@ -281,10 +281,13 @@ static void bcm2835_dma_create_cb_set_length(
+>   * @gfp:            the GFP flag to use for allocation
+>   */
+>  static struct bcm2835_desc *bcm2835_dma_create_cb_chain(
+> -	struct dma_chan *chan, enum dma_transfer_direction direction,
+> -	bool cyclic, u32 info, u32 finalextrainfo, size_t frames,
+> -	dma_addr_t src, dma_addr_t dst, size_t buf_len,
+> -	size_t period_len, gfp_t gfp)
+> +					struct dma_chan *chan,
+> +					enum dma_transfer_direction direction,
+> +					bool cyclic, u32 info,
+> +					u32 finalextrainfo,
+> +					size_t frames, dma_addr_t src,
+> +					dma_addr_t dst, size_t buf_len,
+> +					size_t period_len, gfp_t gfp)
+>  {
+>  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+>  	size_t len = buf_len, total_len;
+> @@ -326,10 +329,10 @@ static struct bcm2835_desc *bcm2835_dma_create_cb_chain(
+>  		/* set up length in control_block if requested */
+>  		if (buf_len) {
+>  			/* calculate length honoring period_length */
+> -			bcm2835_dma_create_cb_set_length(
+> -				c, control_block,
+> -				len, period_len, &total_len,
+> -				cyclic ? finalextrainfo : 0);
+> +			bcm2835_dma_create_cb_set_length(c, control_block,
+> +							 len, period_len,
+> +							 &total_len,
+> +							 cyclic ? finalextrainfo : 0);
+>
+>  			/* calculate new remaining length */
+>  			len -= control_block->length;
+> @@ -353,7 +356,7 @@ static struct bcm2835_desc *bcm2835_dma_create_cb_chain(
+>  	d->cb_list[d->frames - 1].cb->info |= finalextrainfo;
+>
+>  	/* detect a size mismatch */
+> -	if (buf_len && (d->size != buf_len))
+> +	if (buf_len && d->size != buf_len)
+>  		goto error_cb;
+>
+>  	return d;
+> @@ -393,7 +396,7 @@ static void bcm2835_dma_fill_cb_chain_with_sg(
+>  static void bcm2835_dma_abort(struct bcm2835_chan *c)
+>  {
+>  	void __iomem *chan_base = c->chan_base;
+> -	long int timeout = 10000;
+> +	long timeout = 10000;
+>
+>  	/*
+>  	 * A zero control block address means the channel is idle.
+> @@ -421,7 +424,6 @@ static void bcm2835_dma_abort(struct bcm2835_chan *c)
+>  static void bcm2835_dma_start_desc(struct bcm2835_chan *c)
+>  {
+>  	struct virt_dma_desc *vd = vchan_next_desc(&c->vc);
+> -	struct bcm2835_desc *d;
+>
+>  	if (!vd) {
+>  		c->desc = NULL;
+> @@ -430,9 +432,9 @@ static void bcm2835_dma_start_desc(struct bcm2835_chan *c)
+>
+>  	list_del(&vd->node);
+>
+> -	c->desc = d = to_bcm2835_dma_desc(&vd->tx);
+> +	c->desc = to_bcm2835_dma_desc(&vd->tx);
+>
+> -	writel(d->cb_list[0].paddr, c->chan_base + BCM2835_DMA_ADDR);
+> +	writel(c->desc->cb_list[0].paddr, c->chan_base + BCM2835_DMA_ADDR);
+>  	writel(BCM2835_DMA_ACTIVE, c->chan_base + BCM2835_DMA_CS);
+>  }
+>
+> @@ -543,7 +545,8 @@ static size_t bcm2835_dma_desc_size_pos(struct bcm2835_desc *d, dma_addr_t addr)
+>  }
+>
+>  static enum dma_status bcm2835_dma_tx_status(struct dma_chan *chan,
+> -	dma_cookie_t cookie, struct dma_tx_state *txstate)
+> +					     dma_cookie_t cookie,
+> +					     struct dma_tx_state *txstate)
+>  {
+>  	struct bcm2835_chan *c = to_bcm2835_dma_chan(chan);
+>  	struct virt_dma_desc *vd;
+> @@ -843,7 +846,7 @@ static const struct of_device_id bcm2835_dma_of_match[] = {
+>  MODULE_DEVICE_TABLE(of, bcm2835_dma_of_match);
+>
+>  static struct dma_chan *bcm2835_dma_xlate(struct of_phandle_args *spec,
+> -					   struct of_dma *ofdma)
+> +					  struct of_dma *ofdma)
+>  {
+>  	struct bcm2835_dmadev *d = ofdma->of_dma_data;
+>  	struct dma_chan *chan;
+> @@ -887,7 +890,7 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+>  	int i, j;
+>  	int irq[BCM2835_DMA_MAX_DMA_CHAN_SUPPORTED + 1];
+>  	int irq_flags;
+> -	uint32_t chans_available;
+> +	u32 chans_available;
+>  	char chan_name[BCM2835_DMA_CHAN_NAME_SIZE];
+>
+>  	if (!pdev->dev.dma_mask)
+> @@ -946,8 +949,8 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+>
+>  	/* Request DMA channel mask from device tree */
+>  	if (of_property_read_u32(pdev->dev.of_node,
+> -			"brcm,dma-channel-mask",
+> -			&chans_available)) {
+> +				 "brcm,dma-channel-mask",
+> +				 &chans_available)) {
+>  		dev_err(&pdev->dev, "Failed to get channel mask\n");
+>  		rc = -EINVAL;
+>  		goto err_no_dma;
+> @@ -986,7 +989,7 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+>  		/* check if there are other channels that also use this irq */
+>  		irq_flags = 0;
+>  		for (j = 0; j <= BCM2835_DMA_MAX_DMA_CHAN_SUPPORTED; j++)
+> -			if ((i != j) && (irq[j] == irq[i])) {
+> +			if (i != j && irq[j] == irq[i]) {
+>  				irq_flags = IRQF_SHARED;
+>  				break;
+>  			}
+> @@ -1001,7 +1004,7 @@ static int bcm2835_dma_probe(struct platform_device *pdev)
+>
+>  	/* Device-tree DMA controller registration */
+>  	rc = of_dma_controller_register(pdev->dev.of_node,
+> -			bcm2835_dma_xlate, od);
+> +					bcm2835_dma_xlate, od);
+>  	if (rc) {
+>  		dev_err(&pdev->dev, "Failed to register DMA controller\n");
+>  		goto err_no_dma;
+> --
+> 2.51.0
+>
