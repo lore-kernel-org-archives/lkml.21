@@ -1,72 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204079;
-	b=IKzUfENo2ClaQGxRg0OslI24sTPI/Riwt4OQi6/rhUkjVVPjEQI+S2NJpQlRTdorZBC4
-	 fSPLhB++kf2sz4tUdFqXOd6h4XzHAZiP+kXnpLPIFG71vBfCcWC6Mj5TwEuAmScM+JwWL
-	 /PhUczFZMM9hEMquxOPL0JqE/Ak4LbGs+/+JUhVGCLIg/v8u+8F+njLZCUZ4hIqijCdiC
-	 +Z+w/5RRJ35g8LU7Jj0X7PUexj1ajOb5fwC9mcWKtlK6sXp8fG21T0kPO0sIlmHNfWbkb
-	 YaqfiCbJsYRMN6MCsRBUMK27CoMUUewe/VJWznXwmIxI8SmvPd60znArdTpFeW0LJLw==
+	t=1796204086;
+	b=zGATFqo6RJvezdip582amvSdrWvzyg5QHEOe85QhSRqlvaj89Fvj/r/oV+7tJzgQnZX+
+	 p7g86ucfjFdc47lxzyn9gx7dj8dlLMUwJiw4aL20jAJPE93pJrjfCYZNAfd+48UWmOz9I
+	 5fOZvILWcnc9e1RWGDcYBlq9fJXW4hWdC26x43Twqr0a3R6ZVw7ziG20Wxawq0X+pBJze
+	 md/Q2kPJvc1OD4Xtpfz49VmR98R6jNFAhkpc2mfRRMveGeTcJrvebbaWwXdiOCsOg/z5V
+	 CTsaQxIcXgSqQBRi53+ZiThPsr/zVuSbDxmI4jIDycnBUx51dvdvcj5BDKlZegxDusg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204079;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204086;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=kwK2eZ3oEv1cCjRxRn5vlMfMqydRKOjgDtJqvwE0WKM=;
-	b=CDANadI0Ipttup8fyN8x8cE5hJbMcte3BRg4pEmvBq9RLrsLjANccxEwqEtFPnkIFlJv
-	 gN9gEwD7LuA/Qg7fRkUlK9C7CxsEDDhp66G6v46mvNK1YJBoCorbBQRcDsBIJVbrOwADS
-	 2tXTqZdpY/sOID31zuRMVy5UWj3ehta0JrAAKb6sj6vM14ytmM3Fjj2040kRvzg2jOtkN
-	 F4BfJsc7a/tL7ju/Iw4qWTUN3W10cgeykeEitIfBS/yG2FIKgmlUWQ3soQoAMCTmzusw9
-	 V/jqqpT47LplqhhcNl77vEU8XQo84UfCO36MjJSmTnfV3y1E5T54LdGLs8evvGsA+JA==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=CJYumr1aNkCETk8ci3lNJNh7ShSfls6Cq7iEXTwWaDM=;
+	b=SipZqU1n5bfS12NT1ADatKu/c8sj3Tjr7pncSZlM96/KrpjgK2Uy4EqEJeI8Nra7ZPKu
+	 sXQv/aZVjOP7SBSOxZV5YtjqmibteoeD6ZL/wzrr5bHQ6s5nMr+p9NZhs2SMLZAvpQP1T
+	 Qjcjf6Rf9SiKTU1IDAnQiHLtuSZyvNB2gDhgWFKeuplrFeteQ4ha1ceevi7+iQ3XMKEjj
+	 Y4Tl7M1zjIN90S/J86cbxO+SFB24s0STpN0aieElza2kiMdATnvJsPueNtFuBH7yQ9LPA
+	 Ku+D1iXlPm6W4d5dQkxet1D2PVBv6Q/er0wbC6KsweDrrzj3bx8AAUoQEG2M/Pm/7mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="D/37nBpB";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TemY9plv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1547606A32F;
-	Wed,  2 Dec 2026 09:34:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2DC4606A31A;
+	Wed,  2 Dec 2026 09:34:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D/37nBpB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 37DC31F00899;
-	Wed,  2 Dec 2026 09:34:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TemY9plv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A43311F00ADD;
+	Wed,  2 Dec 2026 09:34:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204079;
-	bh=kwK2eZ3oEv1cCjRxRn5vlMfMqydRKOjgDtJqvwE0WKM=;
-	h=From:To:Cc:Subject:Date;
-	b=D/37nBpBKB3oUL2nNn1/48TUFmU4xvEUSINjIgeBdX0H/596H0cmlDye+lwovNxG9
-	 2xZj4pnz6mBu6WjUTmA/nXrLl5NLmjOI2tDbGMW2Vj0iX75nUY2QAGlkGy71RYsdCQ
-	 UkX3KktQo0gFMweb+uxV5VwrNG/OyCy6GVukjvIqJigS+ntSDye43mg5evH+PlYbL0
-	 /dS8lxUzq3fBSVC7VV9pTcMMI80Fdbw2Q+8hdurLCWW7Lq3K+wJY73iO5EUl43GqRb
-	 ztgFUkXwQoi0NbJYhReNGSxRkBmudi9ucrEW9U0FcAT2KpXKaXrFGHrZHMDaALBeYj
-	 xsMKpA6Xa8I9Q==
+	s=k20260515; t=1796204086;
+	bh=CJYumr1aNkCETk8ci3lNJNh7ShSfls6Cq7iEXTwWaDM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=TemY9plv6pOCdnpV2erWGx5omRwyyUqM464M8+GFRGLO+SKR/HZqEfoD+UCTpE74D
+	 XeSEw23s2gJTaglO/xximNUdlnIc3squnkdQEwu5/nlX4k7HmXWb1s/6v3FpEh7pCg
+	 YjfnHBTGpL2U9tTxBQFEf1kT010nnDwKjh3Vypwq3QS8bV35kdblXUuKJpa1u/z3SE
+	 Pf6Yry4Jbi15O5ihIsN23uoIxHWS2OzSI8NxOfwUu5DdygtitUJvGLBjqwfaleabEr
+	 YzoQr8xtEuu5hvHIXmLIsENVkZLlgL3t4u4Pf7OoZ3Ss6JgwxZLsi8iGTdhi3/Juvv
+	 LBwIDNW80UVrA==
 From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Aneesh V <aneesh@ti.com>,
-	Benoit Cousson <b-cousson@ti.com>,
-	Boris Brezillon <bbrezillon@kernel.org>,
-	Christophe Kerello <christophe.kerello@foss.st.com>,
-	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
-	Grant Likely <grant.likely@secretlab.ca>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jean-Jacques Hiblot <jjhiblot@traphandler.com>,
-	Jonathan Hunter <jonathanh@nvidia.com>,
-	Joseph Lo <josephl@nvidia.com>,
+To: lee@kernel.org,
 	Krzysztof Kozlowski <krzk@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-tegra@vger.kernel.org,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
 	Nicolas Ferre <nicolas.ferre@microchip.com>,
-	Patrice Chotard <patrice.chotard@foss.st.com>,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Thierry Reding <thierry.reding@kernel.org>
-Subject: [PATCH 0/8] memory: Fix Critical and High issues reported by Sashiko
-Date: Wed,  2 Dec 2026 09:33:47 +0000
-Message-ID: <cover.1796203994.git.lee@kernel.org>
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Claudiu Beznea <claudiu.beznea@tuxon.dev>,
+	Jean-Jacques Hiblot <jjhiblot@traphandler.com>,
+	Boris Brezillon <bbrezillon@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Cc: stable@vger.kernel.org
+Subject: [PATCH 1/8] memory: atmel-ebi: Use non-devm allocations for of_update_property()
+Date: Wed,  2 Dec 2026 09:33:48 +0000
+Message-ID: <59d99bd5599d20463ee79676caf2e94d9cc4ff26.1796203994.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <cover.1796203994.git.lee@kernel.org>
+References: <cover.1796203994.git.lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,59 +65,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These issues were reported by Sashiko.
+atmel_ebi_dev_disable() allocates the struct property and its name and
+value strings using devm_kzalloc() and devm_kstrdup(), then installs the
+property into the live device tree via of_update_property().  Because
+device tree properties outlive the platform device, a subsequent probe
+failure or device unbind frees those devm-managed allocations while the
+property remains linked in np->properties, causing a use-after-free on
+later device tree accesses.
 
-This series addresses all open Critical and High severity reports in
-the memory controller subsystem, rebased onto mem-ctrl/for-next.  It
-fixes a devm lifetime use-after-free in of_update_property(), timer
-teardown and re-arm races during suspend/resume, child depopulation
-ordering, REQ2ACK bitfield and divide-by-zero bugs, AMCR bitfield
-shifting/masking, __fls(0) undefined behaviour, and stale invalid
-custom_configs pointers.
+Switch atmel_ebi_dev_disable() to kzalloc_obj() and kstrdup() with
+proper kfree() unwinding on error, and drop the now-unused ebi
+parameter.
 
-Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
-Cc: Aneesh V <aneesh@ti.com>
-Cc: Benoit Cousson <b-cousson@ti.com>
-Cc: Boris Brezillon <bbrezillon@kernel.org>
-Cc: Christophe Kerello <christophe.kerello@foss.st.com>
-Cc: Claudiu Beznea <claudiu.beznea@tuxon.dev>
-Cc: Grant Likely <grant.likely@secretlab.ca>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Jean-Jacques Hiblot <jjhiblot@traphandler.com>
-Cc: Jonathan Hunter <jonathanh@nvidia.com>
-Cc: Joseph Lo <josephl@nvidia.com>
-Cc: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: linux-arm-kernel@lists.infradead.org
-Cc: linux-stm32@st-md-mailman.stormreply.com
-Cc: linux-tegra@vger.kernel.org
-Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
-Cc: Nicolas Ferre <nicolas.ferre@microchip.com>
-Cc: Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: Santosh Shilimkar <ssantosh@kernel.org>
-Cc: Thierry Reding <thierry.reding@kernel.org>
+Fixes: 6a4ec4cd0888 ("memory: add Atmel EBI (External Bus Interface) driver")
+Closes: https://sashiko.dev/#/bug/linux-2e85dceb-25c0-4065-b486-f6bdc0a88ca6
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Jones <lee@kernel.org>
+---
+ drivers/memory/atmel-ebi.c | 40 +++++++++++++++++++++++++++-----------
+ 1 file changed, 29 insertions(+), 11 deletions(-)
 
-Lee Jones (8):
-  memory: atmel-ebi: Use non-devm allocations for of_update_property()
-  memory: tegra210-emc: Stop timers on suspend and prevent training
-    re-arm
-  memory: stm32_omm: Depopulate child devices before disabling clocks
-  memory: stm32_omm: Fix double FIELD_PREP() and clamp for REQ2ACK
-  memory: stm32_omm: Avoid division by zero in req2ack calculation
-  memory: stm32_omm: Shift and mask AMCR value in stm32_omm_set_amcr()
-  memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
-  memory: emif: Clear invalid custom_configs in get_device_details()
-
- drivers/memory/atmel-ebi.c               | 40 +++++++++++++++++-------
- drivers/memory/emif.c                    |  6 ++--
- drivers/memory/stm32_omm.c               | 29 +++++++++++------
- drivers/memory/tegra/tegra210-emc-core.c | 37 +++++++++++++++++-----
- drivers/memory/tegra/tegra210-emc.h      |  2 ++
- 5 files changed, 84 insertions(+), 30 deletions(-)
-
+diff --git a/drivers/memory/atmel-ebi.c b/drivers/memory/atmel-ebi.c
+index 33d7007d9d0c..89a5b5e8a334 100644
+--- a/drivers/memory/atmel-ebi.c
++++ b/drivers/memory/atmel-ebi.c
+@@ -18,6 +18,7 @@
+ #include <linux/platform_device.h>
+ #include <linux/property.h>
+ #include <linux/regmap.h>
++#include <linux/slab.h>
+ #include <soc/at91/atmel-sfr.h>
+ 
+ #define AT91_EBI_NUM_CS		8
+@@ -493,26 +494,43 @@ static const struct of_device_id atmel_ebi_id_table[] = {
+ 	{ /* sentinel */ }
+ };
+ 
+-static int atmel_ebi_dev_disable(struct atmel_ebi *ebi, struct device_node *np)
++static int atmel_ebi_dev_disable(struct device_node *np)
+ {
+-	struct device *dev = ebi->dev;
+ 	struct property *newprop;
++	int ret;
+ 
+-	newprop = devm_kzalloc(dev, sizeof(*newprop), GFP_KERNEL);
++	newprop = kzalloc_obj(*newprop);
+ 	if (!newprop)
+ 		return -ENOMEM;
+ 
+-	newprop->name = devm_kstrdup(dev, "status", GFP_KERNEL);
+-	if (!newprop->name)
+-		return -ENOMEM;
++	newprop->name = kstrdup("status", GFP_KERNEL);
++	if (!newprop->name) {
++		ret = -ENOMEM;
++		goto err_free_prop;
++	}
+ 
+-	newprop->value = devm_kstrdup(dev, "disabled", GFP_KERNEL);
+-	if (!newprop->value)
+-		return -ENOMEM;
++	newprop->value = kstrdup("disabled", GFP_KERNEL);
++	if (!newprop->value) {
++		ret = -ENOMEM;
++		goto err_free_name;
++	}
+ 
+ 	newprop->length = sizeof("disabled");
+ 
+-	return of_update_property(np, newprop);
++	ret = of_update_property(np, newprop);
++	if (ret)
++		goto err_free_value;
++
++	return 0;
++
++err_free_value:
++	kfree(newprop->value);
++err_free_name:
++	kfree(newprop->name);
++err_free_prop:
++	kfree(newprop);
++
++	return ret;
+ }
+ 
+ static int atmel_ebi_probe(struct platform_device *pdev)
+@@ -603,7 +621,7 @@ static int atmel_ebi_probe(struct platform_device *pdev)
+ 			dev_err(dev, "failed to configure EBI bus for %pOF, disabling the device",
+ 				child);
+ 
+-			ret = atmel_ebi_dev_disable(ebi, child);
++			ret = atmel_ebi_dev_disable(child);
+ 			if (ret)
+ 				goto err_disable_clk;
+ 		}
 -- 
 2.56.1.911.g883d8bcb20-goog
 
