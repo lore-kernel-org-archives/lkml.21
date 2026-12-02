@@ -1,58 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192883;
-	b=1vDO9npLQvOldkD+aYmbV3+ZhJnweclFpLj6wCd4eWhhv9SBfAmUSFd7T16rhCTAef9q
-	 rgVbGHHBtwEzQqXVNfnFssEBay0VqM2no/DfNhNDqXjg9f1QW43pfb/wcKd79LnO/5BBH
-	 lglkdKy4sZJTTq4Rmms8xIjs5aW/tVrY3cPoDnfGv2JYbyZmoMNV/0KcQoPVtXN/7eG8q
-	 qxEpFeY1kZGXRnEWbJyvlMhCLt7km/+f+vKVcgawjppyUZGOZsjfz2Cnr82waIFsU5vlX
-	 rSaBDsP9tp6BALrZ0/i11ckCG8pGWp15xNKXz8HhzR4v4xFoMYTqJSDWdvKMDyY++6A==
+	t=1796192885;
+	b=QMqMSIS309kmpsWgQv8ZQJ90Lpjxviln1B/tmpp/Q5mvGX5JLL59Tl56QAf6a+NPtDdN
+	 J0q6KTIb/Bsx8srfH/oXGR+fFg8u8v3Z+6y/tbmm1BibAH3+PzO07xMHYRuV/PrH9rk6f
+	 rEieA1i/2Wfmf3lSVV9X/UgrdnsnSK4jcxZlbiBK33m5umdRFTDebT/wRN1wDKjN7y0WV
+	 fqlEqMEPCgcXV+omQSlqdTPCcu+WiHn7iC2Dfu3CBwTfA0fFcqBQ00cIkkfeKTQcLEHT1
+	 1xx9KU/fwhFUI9MZVvQPMNTRudtuEMel37nP6x87hPhDrD/iST1gEGSlEltlVAw/c/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192883;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=8Me7I/YXngQshK8Z7riMXXM9XJWCXrIiPkIvEkXjRs4=;
-	b=fWxFaBtHkQQsg+z/KINPamwF2YPylbMm/aa3ixE7pD5zE98sOm3adtE5sf5+fh13clQu
-	 ye+HUF8OghZSjgoiR9rJwQVD80oi/Gj25J31XaD8rwBxEtPxHZvBLYyuDFQEQcKFtMj9P
-	 g5P8TNCN5N6Q5KyMmoWEkea/wIf2xJx2WzVPN7S7sJ8ywZnfhUGEfFRNjLo9TE9q7mZw4
-	 zq6qlducFvEOUKBE/SNbD+/VDxZFxjMfYNAoayf45PabYFuYFyCC4IHZaJ5CKTwM5Evcs
-	 AauZG2uxqr6BvL+HBrJmfAp3gn4Hm/p092C2G4Vp6uvFwOhd4c1MBg7EIzVucwepI2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192885;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HPPYxl7BRN3Pe1VYDMB1cm2NffcdRWaMvAF7qGcPjZE=;
+	b=2i9IkwI6I2ipddqIQypy7aJpbmoCSJV0EKjPkRg0tmZ4F1pY6KmcOKMlHUAlogJq+T+o
+	 6ViiFZiB9Qrb5EWOmRT/3lVds/j2idxAQ3NeHXeFP5rLRQ0xX1uqC53JVPw2nDI9ojqnF
+	 TzIx3h38s8O1Gi/Ld3IrSwcB6UwL7xarqLWy3hzb4AFTyBrUfuOrqjWjy/psf1fAXrPBM
+	 xXUnxIZ1VUeiPamoDhlPup0lVDwu78+ctHVdZI/TJc5iyb1HQLr6z1cq0rx9nuPHyNqr/
+	 2ClUstK2/LNlQGkKkMBt4yXEGNHfShbyxlvmIbIASwDrcWsT4jcElJi0Xvz6VXp7hkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=H6izO4zm;
-	arc=none smtp.remote-ip=113.46.200.218
-Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oIl5Xt73;
+	arc=none smtp.remote-ip=209.85.167.51
+Received: from mail-lf1-f51.google.com (mail-lf1-f51.google.com [209.85.167.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6398F606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:28:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6398F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54FC3606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:28:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54FC3606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=H6izO4zm
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=8Me7I/YXngQshK8Z7riMXXM9XJWCXrIiPkIvEkXjRs4=;
-	b=H6izO4zmsbaPvKukgOXMm6O++NKi7bIBrALz17KtL3WEV/ZIrXXZ9nlvUJN2zRFQc3RBOCU3p
-	QOPlLP9HaLrywQa5SO/4PF3umZneypMs8cxUk//He524BGgrpN8XOdhnWj3ESlpvEABpu4W/ATu
-	RSTZq8suGO6aRkqC3BvI1Mk=
-Received: from mail.maildlp.com (unknown [172.19.162.197])
-	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jfST52PVCzpSw8;
-	Wed,  2 Dec 2026 14:26:33 +0800 (CST)
-Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
-	by mail.maildlp.com (Postfix) with ESMTPS id E52434057D;
-	Wed,  2 Dec 2026 14:27:47 +0800 (CST)
-Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
- (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 14:27:47 +0800
-Message-ID: <fb236d97-a40d-49a7-84d0-5b1e4abedb08@huawei.com>
-Date: Wed, 2 Dec 2026 14:27:46 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oIl5Xt73
+Received: by mail-lf1-f51.google.com with SMTP id 2adb3069b0e04-5c08539c827so9998923e87.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:28:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796192883; x=1796797683; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HPPYxl7BRN3Pe1VYDMB1cm2NffcdRWaMvAF7qGcPjZE=;
+        b=oIl5Xt739Sqxya4MCMdmgDhYPFOeZIMLBhlo9ERkrLnk6SQSze0t1Q9GkfFBcl3C0d
+         ETVijN+Y+6Wm4p7d64YBXL845St++a1s2l5BTVYXcpCjKHHVNPSJVnLbY69kG5834bFl
+         jAAkrI6KW/3Fr8VuY9Qn7rNteHJHddgcWT37pPny5VMEyNXtEeMmbENnD4tb6L2rebAy
+         iVhi4YFvkaRH6/WLPJKF3KKL0nXHfaoc79AP2iieTeQ7UITZ1j9Or20/wg+m9HFsmVrk
+         YbIP0RZlzqMxSyuJHYAK4S4pn2eWdKvoN6Z9mfDEjUDTfYVVOmWsqBO5RcLH0MJxbHwB
+         Srdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796192883; x=1796797683;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HPPYxl7BRN3Pe1VYDMB1cm2NffcdRWaMvAF7qGcPjZE=;
+        b=B4y/gZ5kw+gFHxeh9iuvsdGNSHsleAfXnlhwTm3DgvZ/6WbSb+yBKmAv/mvff9iznZ
+         KRnWqU9dZiCPZChBf68ptvK0xcIp+AEeALxqpRtUOwBzT+czwp4kdJ//MjDfkRNOOk22
+         embIoYUAd6len/MLOBDM43f52D1HS783cMQwJpsUfu/pIEar37MiaYMlfnQ3LRSTpBWa
+         A5JBNEiFi3Y4h7tTPAdZxsSbrdjvVUSPEijjk3ud5aLl8GZUSo2OQBdQAZ7sOUKicJuX
+         ccXLmp4RWeq1fSPEF8HipzAGtBR0rDwCCt5mYi+aEY3ai+QppvVc600dx5a+AVXXEXte
+         XvMw==
+X-Forwarded-Encrypted: i=1; AL+hErEt1SBhipP2rm963g9xd/qlIcEF52R6p6OOL+9t0l/FLMwXy18DCTPgP3A2Dax0CCeoWrZSrNfBJ43R2RE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+pmZenp8pGTenxuKReceOvPaMWq/L9PfuPzai1f2d7hIGPtX2J
+	zk0+m6kR8dY/GXZWRViS+5AQ0/YZcnreOA6I7vkspKzMTq5kNk/SFTWkXwbgdQSH
+X-Gm-Gg: AZFdTZciFNIHBxnyW0xfosUjKf5zWTEa5/8GPoxML2JbYya1wbWNUyCDH5X7O4E2+Dm
+	upR+mQrwwrB4KmScHze0fUmX/SIZbORy0W+ot0KT895fByjDZl+Axw3Ew2uc+vzHQBNPRJsVcbT
+	uFNyM6nRXs7OkKgGq03hHO66Wu+8vxg/SzoZrdTKtDTvu5fwche1Vw2dJWhP6CA3XlTxIMiBAiP
+	cwCC++ZjSTLr5qpUFv47OHAAogtq9PadHB2w1r8c4gLEaqNUa+mlhnK0TMl1NUe7qgldiO4Peim
+	JVc9xPE3ML7D97eBxcPCy2xjtKLbmildUtoPfozvBsgx+0HI/Lf2+8aM1tOLv7+KV5H8r6rHiZN
+	Jt7QEP6ZgLdkNPngU5z2S4CnecQ1PfUgpSxJRu6UdQB6OLIH4T/5SrxqTvyJxi6ZNxMFbFmZ80I
+	+8uRigxS8vEFFXDrwfW9Fqo3TWbeePuwke9oU3G/u7Cjm4sB2xpD4H9bJgYAU0g7ULwcjjt3d9M
+	uOMaByPQz3FOZaq7PNV9AQmlnnv2PGO4bYS8Yu4BLPH9Fz3K2t8tw43yXdKNLuuJQLQ8fokJ0c/
+	EEnD8YS6fn4ZZBBF4QHsKzX+YEbarFRIQC6zRc4H2JGm9V2Fb8+6+tEXXdH5yhkPTMlCnTNVTXi
+	xsTYwva2R
+X-Received: by 2002:a05:6512:61aa:b0:5c1:57cd:5c3d with SMTP id 2adb3069b0e04-5c1bc806a59mr12151119e87.23.1796192883258;
+        Tue, 01 Dec 2026 22:28:03 -0800 (PST)
+Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bce3683csm9483628e87.0.2026.12.01.22.28.01
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 01 Dec 2026 22:28:01 -0800 (PST)
+Message-ID: <fe80bb8c-1a6b-4119-a027-cf522fa76687@gmail.com>
+Date: Wed, 2 Dec 2026 08:28:00 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,109 +94,94 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] x86/crash: Include Elf64_Ehdr and RAM ranges in
- elfcorehdr size
-To: Suseendran Bhaskaran <suseendranb@google.com>, Thomas Gleixner
-	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>, <x86@kernel.org>
-CC: "H . Peter Anvin" <hpa@zytor.com>, Andrew Morton
-	<akpm@linux-foundation.org>, Baoquan He <baoquan.he@linux.dev>, Mike Rapoport
-	<rppt@kernel.org>, Eric DeVolder <eric.devolder@oracle.com>, Sourabh Jain
-	<sourabhjain@linux.ibm.com>, Ionut Nechita <ionut.nechita@windriver.com>,
-	Greg Thelen <gthelen@google.com>, Dave Hansen <dave.hansen@linux.intel.com>,
-	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-References: <20261201172159.2671514-1-suseendranb@google.com>
-From: Jinjie Ruan <ruanjinjie@huawei.com>
-In-Reply-To: <20261201172159.2671514-1-suseendranb@google.com>
-Content-Type: text/plain; charset="UTF-8"
+Subject: Re: [PATCH 2/5] watchdog: bd96801_wdt: Set .owner = THIS_MODULE in
+ watchdog_ops
+To: Ian Rogers <irogers@google.com>
+Cc: Guenter Roeck <linux@roeck-us.net>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>,
+ Nathan Chancellor <nathan@kernel.org>, linux-watchdog@vger.kernel.org,
+ llvm@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Lee Jones <lee@kernel.org>
+References: <20261130225410.98349-1-irogers@google.com>
+ <20261130225410.98349-3-irogers@google.com>
+ <91a23265-b2ae-4ed0-9593-d31d19a62b72@gmail.com>
+ <122533eb-1d79-44d9-85c2-5b7977f02f08@roeck-us.net>
+ <CAP-5=fW841OMppUnPFhQHruMJdgJvKQtbCN9SPCp_kDrwu3z5g@mail.gmail.com>
+ <58ddcba6-d1be-4c4c-987d-eb7170dc716b@gmail.com>
+ <CAP-5=fX4D3__103FD=LFoUF1khdGEWthehyUi-GvS-=AbtYtyA@mail.gmail.com>
+Content-Language: en-US, en-AU, en-GB, en-BW
+From: Matti Vaittinen <mazziesaccount@gmail.com>
+In-Reply-To: <CAP-5=fX4D3__103FD=LFoUF1khdGEWthehyUi-GvS-=AbtYtyA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk200008.china.huawei.com (7.202.194.74)
 
+On 01/12/2026 20:02, Ian Rogers wrote:
+> On Tue, Dec 1, 2026 at 9:43 AM Matti Vaittinen <mazziesaccount@gmail.com> wrote:
+>>
+>> On 01/12/2026 19:19, Ian Rogers wrote:
+>>> On Tue, Dec 1, 2026 at 8:19 AM Guenter Roeck <linux@roeck-us.net> wrote:
+>>>>
+>>>> On 12/1/26 00:03, Matti Vaittinen wrote:
+>>>>> On 01/12/2026 00:54, Ian Rogers wrote:
+>>>>>> watchdog_open() calls try_module_get(wdd->ops->owner) to prevent the
+>>>>>> watchdog driver module from being unloaded while /dev/watchdog is open,
+>>>>>> and watchdog_release() calls module_put(wdd->ops->owner). Because
+>>>>>> try_module_get(NULL) succeeds without incrementing any module reference
+>>>>>> count, omitting .owner = THIS_MODULE allows the module to be unloaded
+>>>>>> while the watchdog character device is open.
+>>>>>>
+>>>>>> Set .owner = THIS_MODULE in bd96801_wdt_ops, found with Clang's
+>>>>>> require_explicit_initialization attribute.
+>>>>>>
+>>>>>> Fixes: 09dad69757b6 ("watchdog: ROHM BD96801 PMIC WDG driver")
+>>>>>> Signed-off-by: Ian Rogers <irogers@google.com>
+>>>>>
+>>>>> Reviewed-by: Matti Vaittinen <mazziesaccount@gmail.com>
+>>>>>
+>>>>> Thanks a lot!
+>>>>>
+>>>>> This made me wonder, would it be possible to do some macro-magic so the .owner was automatically set upon driver registration to wdg-core, when driver is built as a module?
 
+...
 
-在 2026/12/2 1:21, Suseendran Bhaskaran 写道:
-> arch_crash_get_elfcorehdr_size() computes the size exported via
-> /sys/kernel/kexec/crash_elfcorehdr_size for kexec_load() with crash
-> hotplug support. Unlike crash_load_segments(), it omits both
-> sizeof(Elf64_Ehdr) and the existing System RAM ranges when
-> CONFIG_MEMORY_HOTPLUG is disabled.
+>>> For preventing missing .owner in struct watchdog_ops going forward:
+>>> __must_init (wrapping Clang's require_explicit_initialization attribute)
+>>> just landed in driver-core-next / linux-next for v7.5:
+>>> https://lore.kernel.org/lkml/20261119192520.1983406-1-irogers@google.com/
+>>>
+>>> Once that reaches v7.5-rc1, adding __must_init to
+>>> struct watchdog_ops::owner will catch any driver that omits .owner at
+>>> compile time on Clang 20+, including built-in or unprobed drivers where
+>>> a runtime check on registration wouldn't catch a NULL owner. I can send
+>>> that one-line follow-up patch once the macro is in mainline.
+>>
+>> Does this work if there are drivers which can't be build as modules, and
+>> which are omitting the initialization (assuming that's allowed)? If yes,
+>> I am all for it. Do you know if there is a gcc equivalent?
 > 
-> With --hotplug, kexec-tools overrides the elfcorehdr segment memsz with
-> this sysfs value and truncates bufsz if bufsz > memsz, so the loaded
-> elfcorehdr can be silently truncated on CONFIG_MEMORY_HOTPLUG=n systems,
-> and subsequent hotplug updates fail. For example, on a default
-> CONFIG_NR_CPUS=64 kernel with CONFIG_MEMORY_HOTPLUG=n, 64 possible CPUs,
-> and 10 System RAM ranges, crash_elfcorehdr_size reports 3696 bytes
-> (memsz 4096) and CPU offline fails with:
-> 
->   crash hp: update elfcorehdr elfsz 8192 > memsz 4096
-> 
-> Add arch_get_system_nr_ranges() when !IS_ENABLED(CONFIG_MEMORY_HOTPLUG)
-> and include sizeof(Elf64_Ehdr) so arch_crash_get_elfcorehdr_size()
-> matches crash_load_segments(). Tested with kexec-tools 2.0.32 in QEMU
-> under the configuration above: crash_elfcorehdr_size reports 4488 bytes
-> (memsz 8192) and CPU offline updates elfcorehdr cleanly.
-> 
-> Gemini assisted with code analysis and the QEMU reproducer. All changes
-> and test results were reviewed by the author.
-> 
-> Fixes: a72bbec70da2 ("crash: hotplug support for kexec_load()")
-> Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
-> ---
->  arch/x86/kernel/crash.c | 3 +++
->  1 file changed, 3 insertions(+)
-> 
-> diff --git a/arch/x86/kernel/crash.c b/arch/x86/kernel/crash.c
-> index e6f23933a6df2..49bc4bc5ebc0b 100644
-> --- a/arch/x86/kernel/crash.c
-> +++ b/arch/x86/kernel/crash.c
-> @@ -433,7 +433,10 @@ unsigned int arch_crash_get_elfcorehdr_size(void)
->  	sz = 2 + CONFIG_NR_CPUS;
->  	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
->  		sz += CONFIG_CRASH_MAX_MEMORY_RANGES;
-> +	else
-> +		sz += arch_get_system_nr_ranges();
->  	sz *= sizeof(Elf64_Phdr);
-> +	sz += sizeof(Elf64_Ehdr);
+> Sadly there isn't a gcc equivalent yet. With __must_init you can't
 
-This is consistent with the calculation of the number of PT_LOAD phdr
-sections in crash_prepare_elf64_headers().
+Oh well, I suppose one can't have everything. This is still much better 
+than nothing.
 
-182 >-------/* extra phdr for vmcoreinfo ELF note */
-183 >-------nr_phdr = nr_cpus + 1;
-184 >-------nr_phdr += mem->nr_ranges;
-185
-186 >-------/*
-187 >------- * kexec-tools creates an extra PT_LOAD phdr for kernel text
-mapping
-188 >------- * area (for example, ffffffff80000000 - ffffffffa0000000 on
-x86_64).
-189 >------- * I think this is required by tools like gdb. So same physical
-190 >------- * memory will be mapped in two ELF headers. One will
-contain kernel
-191 >------- * text virtual addresses and other will have __va(physical)
-addresses.
-192 >------- */
-193
-194 >-------nr_phdr++;
-195 >-------elf_sz = sizeof(Elf64_Ehdr) + nr_phdr * sizeof(Elf64_Phdr);
-196 >-------elf_sz = ALIGN(elf_sz, ELF_CORE_HEADER_ALIGN);
+> omit the initialization but you can initialize to NULL, which at least
+> requires a conscious decision that you want to omit the
+> initialization. You can use __must_init on structs in kernel and
+> module code.
+Sounds great to me. If I read Guenter's reply (to other mail in this 
+thread) right, there aren't too many drivers which are built only 
+in-kernel so requiring explicit initialization also for them doesn't 
+sound bad to me.
 
+The whole __must_init addition sounds good to me. Thanks for the lesson, 
+nice to have a new tool in the box :)
 
-When I implemented crash hotplug on arm64, sashiko also pointed out
-similar issues.
+Yours,
+   -- Matti
 
-Link:
-https://sashiko.dev/#/patchset/20260918100442.3841135-1-ruanjinjie%40huawei.com
+-- 
+Matti Vaittinen
+Linux kernel developer at ROHM Semiconductor
+Oulu Finland
 
-
-LGTM
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-
->  	return sz;
->  }
->  
-> 
-> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-
+~~ When things go utterly wrong vim users can always type :help! ~~
