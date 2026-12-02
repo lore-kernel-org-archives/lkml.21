@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181463;
-	b=W+wL/9UjsNjSijDQ7WeLCG1XlVR3DfpmxbmKAIi4npYUJPYfSq/TmqC3g2x1SNVH5fQl
-	 8QNS07tl3r13jmztOevnusniqr/PRjAzptS6nNZ01d0BrO6u2aJyQXL/AIr1B/bT89pFm
-	 c15Ej8SY7JNgQtYBtfg51iKXroQKJ7Q6/yKkoRFcfSbwx407Big7LjOLbJdhaRI7vdxm4
-	 Kk12zJJrtAL5mEfpGhI00S/SyY09ecYZgi1t5yP0eWGx9wYqWOWK7OySIwJdLBaNUBUfT
-	 wTWZjkyg+lV/r//L0M2hWNGthBcj0bQNxbXJVfePlQs5EWAdqPuCiuvOvYdHbo+qmkw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=MYVLh1ghgOM7xPsMaxGNZfPF9PBf7DX21lB25HkaxFc=;
-	b=ZDk/FGlJBqL632a26EkFqaTefg3JpmjIh55adyDj1PuVgaqZffGdcw5wY/wjCgtvOr3O
-	 UviPhlS8tO+8FvquRr4XsnNdGAEA7VPp5Ldc1KrRqAOeI256k8jE8aVT48iGZoK/+9mSI
-	 EHDHySuPEeRdviYQDYUaQTwF4gmYw8kqivNZy5m73NB9LLeZ1qjLwM88DERrSiS/2Zolu
-	 /TFodQWbdMBd8W0Hd9ESwQzXLMhtXTtJ7a91ntMvT+4S661auJhKviskd2b49qgX0nWyM
-	 9/pOfjp0CQSTm5TQLe49Ya8wldtvVQs9yHvT00y1BtTUfvTV+Ey03BcirOyY5S+pmgA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="z/C8MUbQ";
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796181539;
+	b=BGPqJxKlh9lrZSPMFJSMOK0YaG4a55JGe9k/HzD9gpq4VPxa3kAFrVXjbUHKDPXKyWyr
+	 NSgvoMLBCmONQYqRkl1E80Q6GZuF4HvNOyZheeENAvb/obKJjh1gqbNlynSQ3tbUyurF+
+	 8yhSwHRTcRXy3JDxN383E7qVnECbXG1ovtaK06wHIHqpaKoxfvK9OWw1ASS0MFeC9Qi4Y
+	 vDhclRnCFtY6nESxsLLeFtovcsb55E6WpIthMPSd6LFaVf9pr5TSi6CdRPn1qvy3RQsgj
+	 xt0tnG5Nv8PTjWxAwczZvg/VxRvrC3fj6qjo4T5erij0kJ2R4YcZENuATA5EnjGLKQQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181539;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EuzVkEfJEigRgKoGT7AA3JjMSZ/1FIHAX3VrtH/623g=;
+	b=jgrCcmDSOBSLEU5Wb36OkjzhVkM3V3hiwtQIHxAT8hVvtL2Hp/3Ll6NFFtp3oF/RYDv7
+	 iXLT3vJSUdc8Re5u0JjnDtelHJbFS/C8iwCuuIYW03ssuEUfsLwyvXcfTwjkSCpDPGCsp
+	 7SwDlZtu9UiX8cSz5sDfjPKrKVin8qNKiDUj0DmZeFIgk7hd248B7VD0YRIeeEEObLTwn
+	 Ae2tEkMogDt9GIDCF6pSy71POzaC13aZYbb5EIYqRv2kaC0EOHc8WXHaDEyiRCMCd+wc8
+	 CBgZaSb/sXeT63NMF4lBFKZBwzsEQKjnrbJrCLqHkv5fOzen4+pBCbQ43KdyGc8Bk5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geRNUnla;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8E4A606A31A;
+	Wed,  2 Dec 2026 03:18:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=geRNUnla
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796181539;
+	b=abiJJUcFluVw8Uzi7SDNLlmR9A2qMsqwKHacDOz5IJdLiiF4Q1NqGaKm69X5e91uEfxT
+	 es51Kv6RKEK687W6Q02wzE0J0cwwRiS0imTukQCk2o9bnJHeiRjvWTiTNgTwbQsUoG7fN
+	 hnFa2xNzbhPXG/jezqdnlOMTbzVtr2zN5Mpu7fWcCUSWEPdqcunYjYBfg++DZZ9x0xogS
+	 fPGm2uctx5iigPtRj4hJLf2w17XKolC0hkEd5GNUig39ljitDeU8A+DacN+JlmXprRGEj
+	 r0W1ZRjP2oUmvKZIl32zngeXPovQlNCno4lrGjvAYyZiSKVFg38To2CnW+iJv6wv3yg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796181539;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EuzVkEfJEigRgKoGT7AA3JjMSZ/1FIHAX3VrtH/623g=;
+	b=SEp0Bd/xv1dcHwPZO71mX1Qol0ecepvMFrYH0JmRs2IoB5SZvKu7J92nESu2xXbGd55W
+	 iDRNfLHoim3j1/DnZFALcEtIYopGsTHqbop3mTqinHOs5hxYe3YKmfiLWlyJtss5qBNIl
+	 2Jx0O0DgPNgax6FPbBYK8ZvRf8io62geB+5nA+V2AmKd1M+nutDSbz3nvWBC3FWY5Nj7h
+	 2nHkUJSCjSC0MqNoqRJoaUubOmhl4wIfcQ8Vy9UZfbGT5ixmj1aQ5mBECtwYaIX9ugeyW
+	 rnlJ6pxga0gsduyZ8A8qpxHcT60K5BId7ND701dqEA33dCrpJHGj1pevpyeiuIMctUQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E65260A3831
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E65260A3831
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z/C8MUbQ
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so8778326f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:42 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181461; x=1796786261; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MYVLh1ghgOM7xPsMaxGNZfPF9PBf7DX21lB25HkaxFc=;
-        b=z/C8MUbQi70ZJx7v8TAjB9rDU9PnCVXkRkxKxGztCjYB3QObKEBKfFtH1vOcAz9v8t
-         0vlD1aosf4L7Zf20/Ds9NaSHgwzxYMzwhXKEhDa0z7WF6zvvOc6GSM1pghrozd4sEHue
-         F2Vmehxi7DB2SYOWdUtkbcCcRtUTmQGUT11L6gOsC9AUoPKivVF8NqIoRS/wP93Y+q5v
-         LN96lSP4KxhKrpBY4xRr+4GqIGMbk0PoyCXcUiN3SaLRRTh8K53WquPqEjbE8HX4Jswk
-         jAKc7imSzPxFXjFeaj80sXs+NfHuI+qplIVwcxEowHMXLe1kMBz0mNAHnP5f8RQE3d12
-         LUwg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181461; x=1796786261;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=MYVLh1ghgOM7xPsMaxGNZfPF9PBf7DX21lB25HkaxFc=;
-        b=CgB0s5QlW2M7GmMXVOKBDZwrHCZN54yNxO8wVF9B3M28TbK+8dURUvCHkE1fdtub29
-         7WsrxZZQTclw/bDWHIINYnItYig1aUfU3lp02p9MsoV5Hv+5CwP61A4luRD8qHM1VAdp
-         rPPuwJrbN4PtqTVsHw6L1oP88lE2rMD7ayL5CBWyN8LiBxuUGwbO3FCzsFI6COBpfIXQ
-         Db3W9R/65RYpphRBrxVUS/c6MmP38KFfMbH1BwHU/xGdM4hsr3AZokzJLcXIclCI358s
-         Q0j8RPSY6UEqzpOBon9lKi3DQ5pWz+B7uhtDUpGvwS3Ar9EfU1qH6Y75WJa8iX2m9L6q
-         ugOA==
-X-Gm-Message-State: APuU4Z//nhjlhFxHIHI4tfV4mT8rHZWsd2YSMsdLg79vnmMDzYx8tnm2
-	Xvpvtj0gvf9TzVOZhN6U7jQ3/QFRvjfmiYYRzw55Nalt6xFhXIYLEcnHCPy9YvgYtl5D+hfc
-X-Gm-Gg: AZFdTZeKriYQljOhC9DF7wQTPDj8ZiGg/uonurPoykD5a+eCFmZhFK9EXWumrIBkSq6
-	Y/vlnBMKitwrNanSratVTBopKUNRCdoWxfXzIvrsJsq9XqVvCh7B++UOlV3BxCDM/Hzay/qMck6
-	dnpAJt8qGwMJG++tDcr6qn7xhX59MmPQssFq+A97iLRP/FuMT5O1y1mS3DgFYqXukSXKRIEOFOg
-	ycF5KacWR+ub6yiUvtfDJWAGfZyMOU9FE2R9bnT7SdXzSQD6/rY01L+rU+e1BcJyCTZ7zW2CakQ
-	6eljFvvHCDzWQbZ0xy++n8lOr27IjGqhDKGYGEnt5ljIMoXCEYQmy+bxnQ2NSCR4vv0kK6NWeS0
-	hLz+WZEF2MTHADzXzxC7gMEwXS8QkHgZRrGFeUm3DUlgNYo6zEIWeMU7R9BZoOiFDo1Dc7gnjpM
-	g4K8x+EvXNxvK94UP0PELjsomid4YRcBuRdVm6FdEMHQH8n0DwTqeg3y6CGhIolUvbmlpzx7Awk
-	FGYmvNVvtlSYrxKNssOxxXTxSLQlGLHevSMpi4zvK64d+y5z9h1wJ4ppV0FaVJFtM88lla0LSMK
-	lPdxHkRkCyIyBoOhr6Cjl0Sv76Ltu9d7pPsEKsBxptoy2hKS4BrpEnggocs=
-X-Received: by 2002:a05:600c:8486:b0:4ac:aae6:6401 with SMTP id 5b1f17b1804b1-4bb8880606fmr779299325e9.12.1796181461105;
-        Tue, 01 Dec 2026 19:17:41 -0800 (PST)
-Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884a3a3dsm1050648415e9.10.2026.12.01.19.17.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:40 -0800 (PST)
-From: Eric Curtin <ericcurtin17@gmail.com>
-To: linux-kernel@vger.kernel.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Cheng-Yi Chiang <cychiang@chromium.org>,
-	Tzung-Bi Shih <tzungbi@kernel.org>,
-	Guenter Roeck <groeck@chromium.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Benson Leung <bleung@chromium.org>,
-	Oder Chiou <oder_chiou@realtek.com>,
-	chrome-platform@lists.linux.dev,
-	linux-sound@vger.kernel.org
-Subject: [RFC PATCH v2 3/3] ASoC: codecs: Initialise PCM hardware tables at boot for page size
-Date: Wed,  2 Dec 2026 03:17:29 +0000
-Message-ID: <20261202031733.1704898-4-ericcurtin17@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031733.1704898-1-ericcurtin17@gmail.com>
-References: <20261202031733.1704898-1-ericcurtin17@gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 272DE1F00899;
+	Wed,  2 Dec 2026 03:18:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796181539;
+	bh=EuzVkEfJEigRgKoGT7AA3JjMSZ/1FIHAX3VrtH/623g=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=geRNUnlagioRevjibGmzY3EgmeLWf19XfkQXbvnWfA7HBoBNO3D6sXNqpQq9CGmOR
+	 DT5CniuXkXW+Fu66uwo5mvPr5TO5GL1tROmCkvM801S/e/Nxx0jg8K/qAlF6I19SK/
+	 XpgVuwVBTPT7d/5zf8hvAJMJalo9/ROwDY6N9gHE5tD+DWwljJZ/BPowBdG93mlrz8
+	 AadkKPH2lHnKUiMBBEQLxppUoGlAxKoVm46cugYHiQOYPgAKvhJ9nLYhtdheN1uuZ4
+	 G9cozytT3DnFG8bX2BmB5/OhAl7e/KNF8WqzD5hO+Gk0lrSV6h9dRXsWQNt9tnig6Y
+	 HvyuhT5LKEi5A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id A79454F203;
+	Wed,  2 Dec 2026 03:18:57 +0000 (UTC)
+From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
+Date: Wed, 02 Dec 2026 11:18:55 +0800
+Subject: [PATCH v3 1/9] media: v4l2-ctrls: add DV RX audio sampling rate
+ and present controls
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,91 +83,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-upstream-it6625-alsa-i2s-v3-1-4747dd34b30c@ite.com.tw>
+References: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
+In-Reply-To: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
+To: Hermes Wu <Hermes.Wu@ite.com.tw>, 
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Hans Verkuil <hverkuil+cisco@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mark Brown <broonie@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
+ linux-api@vger.kernel.org, Hermes Wu <Hermes.wu@ite.com.tw>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181536; l=4458;
+ i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
+ bh=sQY2tdWCkWENLeTLZrI7jLbda7oBIwPN5hNJGtyAVjM=;
+ b=CjvI4cQkoHvPNVUHKkfkLSw87vpxUkbncEbF9j8r7QBlcUDcLsSFs+fj/r7dhmN+IJ+aSFrtJ
+ FGMkkd6gt/lDrSgiiDO0Grt7dNVVo9nZQtGXxs93jymtgovn/KO45i5
+X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
+ pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
+X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
+ auth_id=310
+X-Original-From: Hermes Wu <Hermes.wu@ite.com.tw>
+Reply-To: Hermes.wu@ite.com.tw
+Content-Transfer-Encoding: 7bit
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+From: Hermes Wu <Hermes.wu@ite.com.tw>
 
-The snd_pcm_hardware tables in cros_ec_codec.c and rt5514-spi.c use
-PAGE_SIZE in their initialisers. That is not a constant expression with
-arm64 boot-time page size selection, so the tables cannot be static
-initialisers.
+HDMI and DisplayPort receivers can report whether the source sends audio
+and at which sampling rate. Drivers expose this today through
+driver-specific controls (tc358743 and IT6625 each define their own pair),
+so userspace has to know every driver to find it.
 
-Define them with DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(), which keeps a
-normal const initialiser for a fixed page size and otherwise fills the
-table in once the page size is known at boot. In cros_ec_codec.c the
-table was local to wov_pcm_open(), so it moves to file scope.
+Add two standard read-only controls to the DV control class:
+V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE, the sampling rate in Hz, and
+V4L2_CID_DV_RX_AUDIO_PRESENT, whether audio is present. The sampling
+rate is only meaningful while audio is present; it is 0 when the
+receiver cannot determine it. Drivers set the range of the sampling
+rate control.
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
 ---
- sound/soc/codecs/cros_ec_codec.c | 30 +++++++++++++++---------------
- sound/soc/codecs/rt5514-spi.c    |  5 +++--
- 2 files changed, 18 insertions(+), 17 deletions(-)
+ Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst | 11 +++++++++++
+ drivers/media/v4l2-core/v4l2-ctrls-defs.c              |  5 +++++
+ include/uapi/linux/v4l2-controls.h                     |  2 ++
+ 3 files changed, 18 insertions(+)
 
-diff --git a/sound/soc/codecs/cros_ec_codec.c b/sound/soc/codecs/cros_ec_codec.c
-index b6f7016a324a..f6e0395d47a1 100644
---- a/sound/soc/codecs/cros_ec_codec.c
-+++ b/sound/soc/codecs/cros_ec_codec.c
-@@ -874,24 +874,24 @@ static void wov_remove(struct snd_soc_component *component)
- 			&priv->ec_device->event_notifier, &priv->wov_notifier);
- }
- 
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware, hw_param, {
-+	.info = SNDRV_PCM_INFO_MMAP |
-+		SNDRV_PCM_INFO_INTERLEAVED |
-+		SNDRV_PCM_INFO_MMAP_VALID,
-+	.formats = SNDRV_PCM_FMTBIT_S16_LE,
-+	.rates = SNDRV_PCM_RATE_16000,
-+	.channels_min = 1,
-+	.channels_max = 1,
-+	.period_bytes_min = PAGE_SIZE,
-+	.period_bytes_max = 0x20000 / 8,
-+	.periods_min = 8,
-+	.periods_max = 8,
-+	.buffer_bytes_max = 0x20000,
-+});
+diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
+index 5918dde83efb324cd27cc4c771245cd2c38d0b0e..17e18bf6536c4b60caedea57df20a56d33a036fa 100644
+--- a/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
++++ b/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
+@@ -158,3 +158,14 @@ enum v4l2_dv_it_content_type -
+     from a computer as opposed to content from a TV broadcast or an
+     analog source. See ``V4L2_CID_DV_TX_IT_CONTENT_TYPE`` for the
+     available content types.
 +
- static int wov_pcm_open(struct snd_soc_component *component,
- 			struct snd_pcm_substream *substream)
- {
--	static const struct snd_pcm_hardware hw_param = {
--		.info = SNDRV_PCM_INFO_MMAP |
--			SNDRV_PCM_INFO_INTERLEAVED |
--			SNDRV_PCM_INFO_MMAP_VALID,
--		.formats = SNDRV_PCM_FMTBIT_S16_LE,
--		.rates = SNDRV_PCM_RATE_16000,
--		.channels_min = 1,
--		.channels_max = 1,
--		.period_bytes_min = PAGE_SIZE,
--		.period_bytes_max = 0x20000 / 8,
--		.periods_min = 8,
--		.periods_max = 8,
--		.buffer_bytes_max = 0x20000,
--	};
--
- 	return snd_soc_set_runtime_hwparams(substream, &hw_param);
- }
++``V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE (integer)``
++    Reads the sampling rate, in Hz, of the audio that is present on the
++    receiver's input. It is 0 if audio is present but the receiver cannot
++    determine the sampling rate. The value is only meaningful while
++    ``V4L2_CID_DV_RX_AUDIO_PRESENT`` is set. This read-only control is
++    applicable to HDMI and DisplayPort connectors.
++
++``V4L2_CID_DV_RX_AUDIO_PRESENT (boolean)``
++    Detects whether the receiver receives audio from the source. This
++    read-only control is applicable to HDMI and DisplayPort connectors.
+diff --git a/drivers/media/v4l2-core/v4l2-ctrls-defs.c b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
+index e062f2088490470c42d6c579ff7675be454a29b0..579b2d297cc8246dddb4e8d4ab74aed1e6084744 100644
+--- a/drivers/media/v4l2-core/v4l2-ctrls-defs.c
++++ b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
+@@ -1180,6 +1180,8 @@ const char *v4l2_ctrl_get_name(u32 id)
+ 	case V4L2_CID_DV_RX_POWER_PRESENT:	return "Power Present";
+ 	case V4L2_CID_DV_RX_RGB_RANGE:		return "Rx RGB Quantization Range";
+ 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:	return "Rx IT Content Type";
++	case V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE: return "Rx Audio Sampling Rate";
++	case V4L2_CID_DV_RX_AUDIO_PRESENT:	return "Rx Audio Present";
  
-diff --git a/sound/soc/codecs/rt5514-spi.c b/sound/soc/codecs/rt5514-spi.c
-index bcc2ff28b125..f619f3475397 100644
---- a/sound/soc/codecs/rt5514-spi.c
-+++ b/sound/soc/codecs/rt5514-spi.c
-@@ -46,7 +46,8 @@ struct rt5514_dsp {
- 	int irq;
- };
+ 	case V4L2_CID_FM_RX_CLASS:		return "FM Radio Receiver Controls";
+ 	case V4L2_CID_TUNE_DEEMPHASIS:		return "De-Emphasis";
+@@ -1317,6 +1319,7 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
+ 	case V4L2_CID_RDS_RX_TRAFFIC_ANNOUNCEMENT:
+ 	case V4L2_CID_RDS_RX_TRAFFIC_PROGRAM:
+ 	case V4L2_CID_RDS_RX_MUSIC_SPEECH:
++	case V4L2_CID_DV_RX_AUDIO_PRESENT:
+ 		*type = V4L2_CTRL_TYPE_BOOLEAN;
+ 		*min = 0;
+ 		*max = *step = 1;
+@@ -1682,6 +1685,8 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
+ 	case V4L2_CID_DV_TX_EDID_PRESENT:
+ 	case V4L2_CID_DV_RX_POWER_PRESENT:
+ 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:
++	case V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE:
++	case V4L2_CID_DV_RX_AUDIO_PRESENT:
+ 	case V4L2_CID_RDS_RX_PTY:
+ 	case V4L2_CID_RDS_RX_PS_NAME:
+ 	case V4L2_CID_RDS_RX_RADIO_TEXT:
+diff --git a/include/uapi/linux/v4l2-controls.h b/include/uapi/linux/v4l2-controls.h
+index d17e41d51d2ec1ccb9e8ceb3ccc89ebc4381a4cd..52124b7acdeab787978029aa49ea75d0ad4cc534 100644
+--- a/include/uapi/linux/v4l2-controls.h
++++ b/include/uapi/linux/v4l2-controls.h
+@@ -1301,6 +1301,8 @@ enum v4l2_dv_it_content_type {
+ #define V4L2_CID_DV_RX_POWER_PRESENT		(V4L2_CID_DV_CLASS_BASE + 100)
+ #define V4L2_CID_DV_RX_RGB_RANGE		(V4L2_CID_DV_CLASS_BASE + 101)
+ #define V4L2_CID_DV_RX_IT_CONTENT_TYPE		(V4L2_CID_DV_CLASS_BASE + 102)
++#define V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE	(V4L2_CID_DV_CLASS_BASE + 103)
++#define V4L2_CID_DV_RX_AUDIO_PRESENT		(V4L2_CID_DV_CLASS_BASE + 104)
  
--static const struct snd_pcm_hardware rt5514_spi_pcm_hardware = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct snd_pcm_hardware,
-+						rt5514_spi_pcm_hardware, {
- 	.info			= SNDRV_PCM_INFO_MMAP |
- 				  SNDRV_PCM_INFO_MMAP_VALID |
- 				  SNDRV_PCM_INFO_INTERLEAVED,
-@@ -58,7 +59,7 @@ static const struct snd_pcm_hardware rt5514_spi_pcm_hardware = {
- 	.channels_min		= 1,
- 	.channels_max		= 1,
- 	.buffer_bytes_max	= 0x20000,
--};
-+});
- 
- static struct snd_soc_dai_driver rt5514_spi_dai = {
- 	.name = "rt5514-dsp-cpu-dai",
+ #define V4L2_CID_FM_RX_CLASS_BASE		(V4L2_CTRL_CLASS_FM_RX | 0x900)
+ #define V4L2_CID_FM_RX_CLASS			(V4L2_CTRL_CLASS_FM_RX | 1)
+
+-- 
+2.34.1
+
+
