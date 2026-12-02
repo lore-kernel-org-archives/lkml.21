@@ -1,87 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214047;
-	b=eNvHEb8Pjg+rnGLaVGcmImzyi0UKlf9HnbJaVP9o337foFs+KTjrJHLU17PwKQJZ6F2f
-	 QrjvcRBV/4P2181TXo3bTGccuEdFmbP/cH6Yka+UIA8KfSeycAfUlp5Tye11uGKfTUJ+c
-	 47WEP7kC0MHjlCB9e3x9GTM2nwMsY5CNsc5PBrCy0riyNnqal5FvufkW/DkU/86B/RtnD
-	 PGLinJ09i2xUUuYUroxk0bIoRgF3UgkSC2hQLNSHwt9fchsdXMc5jigru7a7HRb9lez7s
-	 b2LLfsMnIAmppsYp6/dK9c+S9icpZ5t4cauij8H19TMNosahUUg6E8mcFAlS8f6bixA==
+	t=1796214050;
+	b=VBiHpVw5jcpKmrhGN+rQlv+F8LIcmGbEJjV+lc6XgC+ZOczFgjZXbTf61eArvdchT9Eg
+	 vLFcOaWATsVLMCvWS0hjsirM+c07sKWmYtePn9QX4ExDG3tMoZlC+vz48AyI4WVbayKBU
+	 j5ci7aB6KbnoViFtgUS6beNnu+/Or9gMVwZnCpVB+6YDEYLqWhKYxL2uKKkIPgkyxTcxc
+	 YWuT0tfLfu/ntGXVVT8Bsw4mn46FmnWHCks3xktUmtgjfoL6dzDy/akeqvPPpSkwqWWcu
+	 p0EXg19KZD1XgnKb20dt1CXCSHKzz+yBMKInBuyZh/pUIlLcqLzGftyjz6ZsiKwmOpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214050;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=NeXO8Bu78JgJbjDRaWLTs6HzAI0zdlkbMXHOuxCROXo=;
-	b=yNYWZ9KCgK1dJXy0woXtrT4YH/SWk8gED2iZNideFxoimlUTm027BMqhCF/9y9DvGw9b
-	 SInruQOdmx1akaB55MWREIgRDMNOykaSI4KXHpYOKjKWsNLwHMNDYPt1uR5zurNStniPR
-	 JGrcf7FB0We7mI9rBc4OHTO0aBJrmILz6mUrsczA7GipYsOI6AhMce53xpbAoJs5T4tMb
-	 wqFJw9NQ7U3vFMbVU8FXf17haAfUcXMszzCu70uqz8BwRCrUMCVS7y5zb3AdsMX/ayg08
-	 45WB5fxjrhjg7UThC0gyczLnT0dfzQ8BlP5q5VC3pDrCxT8XSEBcvb5qUbzEnUnw5eg==
+	bh=AGJzuvF8kpA1IBM4iGEglUtBht41h5e1UQ+q9m82BY8=;
+	b=GsuX7uO7xHVpOk6MWTpn2h1a6ilQgVkebf96R/h6IBl7kVc1x952GQaclfibMmVHMP18
+	 igwfztcmcj9mbzXE3ejLYc8z8tuu/Efz1ZoPlsVSJzOCS/Jg+w3+eAPR++NY0DqRtnZk0
+	 ynyWQNKf7MrluPH/1tYJLN/SikH6cbMJ3sNzwjcZAsqLcH8/U38aE4nXhJOWHREc7xIh9
+	 YN8zCDAVxmAJ/vyO9Wnp4nIxPzVFqMrFQSb8HbJ2cMK2gDqhLKaFM+coXpcsFoDyLt5Vu
+	 W9VQRqumcJi0GUPKSTRh/kMbXBE6NtfGaL2p5/3bVDNKavtKrcjz5oGrSYkQValAvdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=pereq.eu;
 	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=KZIkGmfC;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b="YD/85teM";
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1979606A68B
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:20:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1979606A68B
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C50A0606A338
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:20:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C50A0606A338
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=KZIkGmfC
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c8fef0a906so1559177f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:20:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=YD/85teM
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a2000d5fb1so76949125e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:20:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796214045; x=1796818845; darn=vger.kernel.org;
+        d=pereq.eu; s=google; t=1796214048; x=1796818848; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=NeXO8Bu78JgJbjDRaWLTs6HzAI0zdlkbMXHOuxCROXo=;
-        b=KZIkGmfCYL32xCBto2uYPwkpx9Hq8RXsddgoHblgplh8HcAX1KzuiH2esHUmkBemLN
-         wMuRHMadJUUYB6aaX8P1X+XRAp5g9TSTNx9y5zCcjsS9kTd1X16pioQZcwTbJayygHWo
-         AG6NCqOP/C4Zsu4I+Cze3q5fa1mUsgddzavD9wxxXE6xbFALgg6MNqcJrFmOpvtxWAXM
-         hzocZPusj/CofQ7ReoA7wowSQF98HCuSP+R5IM8HZVrQZIQQrI1pctdTNIb/+teEv8Ve
-         gSD6pJGgar3EyMKQBQk44uD5Fim1Yii9ABVON+64xRR1vGXEVFYY49SUu5EaVRprTRjZ
-         FJLQ==
+        bh=AGJzuvF8kpA1IBM4iGEglUtBht41h5e1UQ+q9m82BY8=;
+        b=YD/85teMJcY7rh5a5tIgrcIbuOA04z2s/uWiaxDJslYhKCGeHJBqUzDSz18HzVn5rG
+         f+mZrB2jIPBSELSrA1qgtrrmd+zc7N37uocIwWZfPgVVxUdvJoxEsrhzOyRm9Ya1FrdV
+         QS2uFV4eiyxV2Xm6KeX6bWmI2Oe3ozgNc3zRbq4YPQMIZPIOGDVkLNFTTOXNeFnTG0a2
+         ldEW7Oz8YbnmIcUlGFVjaEvIBU9Pew2PbN2vhAZr5+FuKMN5Yd3M/2LNDkkknc/+oTH2
+         sWbMbPF0aO76iqrYaiXrAb64//ToFlZAMrwZH9aSiw5hf9aP9PF1IW0IMgIIwPEMcvAX
+         31TQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214045; x=1796818845;
+        d=1e100.net; s=20260707; t=1796214048; x=1796818848;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=NeXO8Bu78JgJbjDRaWLTs6HzAI0zdlkbMXHOuxCROXo=;
-        b=W74vQc4KRjvJGOB4YTWEO2T+a4Vx9IEchxHDLD3vMFFhJgwllCZp8QHJhc3/6MF90I
-         HP9s77dfBvHj3HrBv46rY9S6ogh/DplmaE8blrqUaZ7OurPnifJX2JZXYf1R3YOeo+Zm
-         X4kfF7L5LehNyMMjGDziVzItdx26sVzUMQeDi0s9BGudtEa2yyjhGOkF1APDGrHmQ4T8
-         yxsy5drhesnWAEtUya6F48K+OkdZ1MyhaFhdeQXT8X9N+6X62VP5C2f5CGG8iH73VWVS
-         xM3VqzFDPbLzDtyDwK4UEVsG76diHbUHGiuFH80Uc59x/CMcsdiwcIDKdnPcz7i7lYPN
-         dtCA==
-X-Forwarded-Encrypted: i=1; AL+hErHOSDW7DkF8P5+LPiMN6NxrOguKHYznS4Glk41feJW46k8BjlsnLFsVTx/ACu9pWeeE7ruY4sA0LWhXc/M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9gB+uzui4ZhaAwq9S9OWNeTOa2NpkKc4D0wigJDCpCr4GWTZ1Y
-	IkxWrJI/tKc5ui4pprIYGqjGBBRbGdXvOCrYQQuiWpaMWavfNqkJ3UtrNElDFZv/CrY=
-X-Gm-Gg: AZFdTZeeILh3cOmHAONJxJ5jxLpW25CHlkEIiU2c+OV7pkFhnYfRH7hYFeDLb2VYwI4
-	ctwkqzHBlFJlYasURNtUyZvc+W7GFXpL9tWJLRPG5mBdbdyfTHEEv1mjwuHHldFIrLMNeKWqgVN
-	rE19GzhrX5AMHBgeikNiybJmjEgpmNK16w4AVZkwns5qDefIN1stciXksyPEBM9QXv6otvOr007
-	MIucQzo7JChzinoAwwV5vMfp1drusSoORRWTdv9+t6z9jHuei/kxn6KW4dNorhyxddx4F61XUBe
-	B0PoHR8Tndw4SV+/FYufM6O1TqI6XCuKX6A55cwuimI1Az0pZImXYgP/J9iE7OLzowwJhhEDzL1
-	CW+EnxP7dhSJv+d8a5WIRlVQ44q9Wc9oKpMZfTLMA059Jr3mLyJGO+K0TbGAdXakJWEIvsFzbtb
-	fyZWP+ODK8T5f4s7BLTsRwJMeaQ8TrrqfAY/xSMneST/MuG0Kaq2m9sGieHRLHD7RHYc73XcDS0
-	nlaY0f30irK4fZVm8r+ryRqqiKSivM0KtzceKNmWy5BaQwQ1PFR6XoBJW1bwleYGAF0o/mnsboI
-	hkvFlCdW4rii6w3H/vA=
-X-Received: by 2002:a05:6000:3113:b0:4c0:a100:dc7f with SMTP id ffacd0b85a97d-4c0a100dca2mr36001276f8f.43.1796214045120;
-        Wed, 02 Dec 2026 04:20:45 -0800 (PST)
+        bh=AGJzuvF8kpA1IBM4iGEglUtBht41h5e1UQ+q9m82BY8=;
+        b=ImdjG6KWAQFGpHPRA5dhBiKC123HoctWxSjx2tD1hiYNG319t11CbfkKvllVlDKsRx
+         bQyWxTAtiyGrQT0MAd/RL9au1PKtEJetDtteFTq8hGEE78f5gaLYtpWv9WH4g+mnO3nv
+         T2dE++Pp/ZINvDdAPGJUQz156auq86XD4VJbBbG4QsSXA/OztLyjJjuCWZCx4WIaAVcn
+         P6wz3UP9LXlH+VEw1Iw+PhMIs5wcxtYfeeBxpSK7ZgsbR6CafeagGj6B6crkA9/nBrjY
+         9nGTziPdlfkFiNwmjCNIONav4PK5/itLCsyKP9ZK8rOIWP2uYms0YfrZHJPbzVQX0E0c
+         fQww==
+X-Forwarded-Encrypted: i=1; AL+hErEeXczClCPHzO7guO7qu8Pk/cFVtwKg9+compYx2tjvV0o9aovxDhC9vIvtbowK0Dv2nrwZD4gDlymwi8w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ovbWrk3wexTEg/NAX8HKwhaWiCORHcqt1tI2nWALd5RHvga2B
+	4UOoJ64QGvPOmpj5Nf8B4XOUeTuJGiFMF4v3P82924MF0Zs8PDeK6c6fdneO6AtvlPU=
+X-Gm-Gg: AZFdTZdE6ox8bd3zhI5Nz35Me0BGY83qCSsOTaNTVaqLHhOh4UM6vmhUMV/h2xthWVX
+	7rApf+4MLwG+unveKwDHAV82ZVihvgzM42ISMGAXU7SnVCgbXnUhHkQA9sGHrA/XUdUx0DAtsxY
+	blRszHiVBACFs1eEu9V5ifDE4uT0SiqdtIZ+K3WHT2KH8Kg3Ca+RzTF4Go+70OGdYPCVFnRngjc
+	YNmxncN5cdNCdSHL04l2q5SYvkYdmub+udz6RCQ1bqpPmXRZ+yGW414E3LLlWpEcTv+yUxQVQ4T
+	tId9axZLhcxavAAHv2huJbLBh0pGU7ixNoLU/pQ8PRb7kafFscX6/E0fcopGRJXYKCeOqYSXD00
+	MJ6KSSj2uZm80PUhf2nwDZHuF5XGo0dlMI+LGNQry0EbfW0Ay2M6GQGc7NSmqn+dzbhz9jNNMUJ
+	eT3ntxjjb0buUb467gxFPeNOKi+JueGXuR9f4zQcsr4yqU9TcZr9iLFZW9gRSjZR9PlO/1p5L/H
+	7/2n/3X6yNf/EqIBS2RWncyqShFuW4cE99kAlXoPk9ZkZ1hSIAWn+nw7jZomHpBfHd1RWw0sCUA
+	WUh7BZv7Rgt1lmIzsjs=
+X-Received: by 2002:a05:600c:1389:b0:4bb:7347:d5c0 with SMTP id 5b1f17b1804b1-4bb88826937mr746867865e9.9.1796214048001;
+        Wed, 02 Dec 2026 04:20:48 -0800 (PST)
 Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6baa3882sm75586716f8f.49.2026.12.02.04.20.44
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm53029376f8f.54.2026.12.02.04.20.46
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:20:44 -0800 (PST)
+        Wed, 02 Dec 2026 04:20:47 -0800 (PST)
 From: Dan Carpenter <dan@pereq.eu>
-Date: Wed, 02 Dec 2026 15:20:29 +0300
-Subject: [PATCH 2/3] lib/digsig: Reject a signature larger than the modulus
+Date: Wed, 02 Dec 2026 15:20:30 +0300
+Subject: [PATCH 3/3] lib/digsig: Reject garbage bytes after the signature
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,7 +93,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-digsig_send-v1-2-2797f094dac3@pereq.eu>
+Message-Id: <20261202-digsig_send-v1-3-2797f094dac3@pereq.eu>
 References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
 In-Reply-To: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
 To: Andrew Morton <akpm@linux-foundation.org>, 
@@ -105,24 +105,12 @@ Cc: Karthik Bhargavan <karthik@pereq.eu>,
  linux-kernel@vger.kernel.org, Dan Carpenter <dan@pereq.eu>
 X-Mailer: b4 0.16.0
 
-This is a correctness fix based on the RFC.  Currently,
-digsig_verify_rsa() accepts a legacy IMA or EVM signature even if the
-RSA modulus has been added to it.  That's a bug: it means one signature
-could have several different encodings that verify.
+The digsig_verify_rsa() function accepts signatures with garbage after
+the end.  Reject signatures that aren't the correct length.
 
-RSA verification (RSAVP1 in RFC 8017 section 5.2.2) starts by checking
-that the signature s is less than the modulus n.  digsig_verify_rsa()
-skips that check and computes s^e mod n directly, so s, s + n, s + 2n
-and so on all give the same result.  No signature is forged, but a
-different value is accepted for the same file.  The kernel's other RSA
-code rejects s >= n in rsa_check_payload().
-
-Reject a signature that is greater than or equal to the modulus.
-
-In real life signatures made by evmctl are always less than n because
-RSA_private_encrypt() returns m^d mod n.  So it means no one is affected
-by this bug in practice but also fixing it has no risk of breaking
-anything.
+evmctl writes the header, the bit count and the RSA output and
+nothing else, so no one is affected by this in real life.  It's just a
+correctness issue.
 
 Fixes: 051dbb918c7f ("crypto: digital signature verification support")
 Signed-off-by: Dan Carpenter <dan@pereq.eu>
@@ -131,20 +119,20 @@ Signed-off-by: Dan Carpenter <dan@pereq.eu>
  1 file changed, 5 insertions(+)
 
 diff --git a/lib/digsig.c b/lib/digsig.c
-index 8ca6af0a8fd4..4940ce755750 100644
+index 4940ce755750..18683e774bbd 100644
 --- a/lib/digsig.c
 +++ b/lib/digsig.c
 @@ -135,6 +135,11 @@ static int digsig_verify_rsa(struct key *key,
  		goto err;
  	}
  
-+	if (mpi_cmp(in, pkey[0]) >= 0) {
++	if (nret != siglen) {
 +		err = -EINVAL;
 +		goto err;
 +	}
 +
- 	res = mpi_alloc(mpi_get_nlimbs(in) * 2);
- 	if (!res)
+ 	if (mpi_cmp(in, pkey[0]) >= 0) {
+ 		err = -EINVAL;
  		goto err;
 
 -- 
