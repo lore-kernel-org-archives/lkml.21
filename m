@@ -1,79 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224503;
-	b=yq4EsmWrGr06kB5ew7noUEy8IMmlsdjPxMTCLPkuzYWpVSKGClkch+tjXsJ/FvPum6C9
-	 IAXSkaSNS8b4niZ8Tkk9lZOG7WCQPn1V9RMjIIbROV+P0wuUwMAHygBmmftwK7djdkfI2
-	 sesjhyVsDjafhZGqOiCFMgV+dSychJGPP8eHcxGJ1ZpMP6maKCiY/QArWwf6KI9g32QCs
-	 ec+OzVHSjXKRafYeZdda8N+gBKCafdPu4GAIDo/pJzu4vkvHmIDngTYYOSe4Ws7qp2Mlf
-	 Z6VAxPhd0GRxJEQP6ukFy+IqqVUg4WEkxyo69yNZhRFE36X/V1eYPrrLLCJtzZo+fnA==
+	t=1796224554;
+	b=4u+/kifNWKUlLNkQOh+qgh4ySPv5PVyfgHVifJYSZEulbcONV1x4QO/4Ic9Zu1cdGpKy
+	 /NWEbd1glC0dV8vXtWiBkzfdCKHYlcAPWUQXr/NiclLAqq1KryChVJaP+NXzxue65PxKX
+	 JPvtmz8KMyV4JTXGZZ49mi8i+Xzh7Nyfvgfya16jUmor8fA9GqIYo4GtERCGmIOVdrF4J
+	 8XZpzSgSNR4WeBs1edKl2FYSdUBjFhevvwLlAKftCNu0MkF7fp4Se1qPzJPOMov6gI35t
+	 ij7teTpMZEQTwU9Lu7nDu0T5Hvn0NWnZOK9Y/tPjzPAoF496Ixld/P2kKov14xfp+og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224503;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=byeYkmOqsUOmQzNGQrm897jexEWL9t6oJ2DZonTj6a4=;
-	b=nts6usnk5fnxlDklfLetRTXOQNIssYAQtpfjY3NtNrg0S46+PJU0L4N7yJ50eDNqiOxZ
-	 MFsrMh5lJvJeSxKSDpO15Al2Cxb4L2h9fAilAqhmd3+PkmYSwSNeWi6ZLrTdAlxbdcVk0
-	 a1EYjM+kkvyow77vFYWq59uSjaN7lbrmfnXXruJmwaiWOT31EuzRhAlKKBFl55F7SeT88
-	 Ngwfslb/AlORZ+6kYFHqRfIR3ES3vjbO4qlp/Ps9+dtUR+UZy04ubM6oryGhXjxG6BESd
-	 R3q4UpJCI2xcoQV7uNqu9EuNZhLXd3EMB/Kh5iKhD751rXDX/2i8PtBgb95Y6uSFjTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224554;
+	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
+	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Virus-Version;
+	bh=J9TvKlw6Rik3CrJcMoh0+5OiTVXofrxUzgZGby6F+MY=;
+	b=Lh/36NeJjJOhHyO9G5tuR3rBpPwT5Yn5JDF5+OzY3zKXe3EkNdINijvQ0PKPyxCD50rz
+	 TAEwEGsivKx5XEXMzLEmYndjnlFWkmU3FzeVJdFo2+kB/mjUcUv/YEFBw6XVcC9wgQjS+
+	 dc2ngD1CEymz5D8hfe5n1CRE9IyNLMBQ4TRf+FIy+8WpWoQG5bjgpdzuxBoYyIHiVYCLG
+	 GaDKv/rJDIqyZSBNP3shdNh/BL3lAAYN/dXT5ArAzdGFOqL6L4TJXjrFfpnCCSC7njE52
+	 OXAJb/O+RNPUnLG6R42Lbvq/5X0lUIlI6RmA1tyf8n0f/ide8YfO4aYn3n/SGeZbgkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=qq.com;
-	spf=pass smtp.mailfrom=qq.com;
-	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LhwID97x;
-	arc=none smtp.remote-ip=162.62.57.49
-Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=meta.com;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C24A606A327;
-	Wed,  2 Dec 2026 15:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C24A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=LhwID97x
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
-	t=1796224495; bh=byeYkmOqsUOmQzNGQrm897jexEWL9t6oJ2DZonTj6a4=;
-	h=From:To:Cc:Subject:Date;
-	b=LhwID97xIKhXdwe9pApEuhw2J8HkYYzgNt/V3EqG5gPt3dh9TzfLwEml8ZllR4/hS
-	 3nmOKWEf2lfar54gSLrH2g/oMB6SF3EKN1R5LugrYn7CTpcBaGbAaMB2xyBt79dedD
-	 xpJwtA4NANt0gU5vpMfgp1LXR9eqHouKLA6Q4fjE=
-Received: from ikun.localdomain ([221.176.157.242])
-	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
-	id 3AB3FCCD; Wed, 02 Dec 2026 23:14:43 +0800
-X-QQ-mid: xmsmtpt1796224483tmfb4udkn
-Message-ID: <tencent_9246D288C7818FCDAA2F130315D73AFDEE05@qq.com>
-X-QQ-XMAILINFO: MRMtjO3A6C9XOn9nIv5MPQmy6L9WTjvB/YphB1YhoWmmmK7jOzCujowoU+C1vM
-	 47y2wOfILGQv6ZP0mNabJIOcrAHPDR+JlopfIossVlMLqtnyzixq2UJ1EuZ6Jv6o/WyL5Wz8sKR9
-	 2ryEwtHkHjILdcFPCJuncBZ27eUywv5QyUqnzLm2jFs3cj2+K0QxKIyLFIiNgVbZmcS0zHQO7VtD
-	 qQa8SJOwnXTfKq4jsGV6d7ilzsupwlTfZsxQs5P+xcYoG2lYGHzumpAOjUBz9djBq2MhFg1sjm4j
-	 tRqcOOgEmJJWuJ/0tOg++hqEs9PnFjm0AyW1VUtPfBTyQrM00oogKLhUUXGJGs4J2LKxv1lQe+eY
-	 vFHCIRfu8lEg6yK6bZjWRLLt3U1mrRTVEPbaiBahPMo7HW0FzgMQYUkbzPZ4foUUGQqpYUW1IUur
-	 NJ6RzNNu58EjBKCbmFzpMeLv/qr7oLyy8yVJ4U9ISLnVsTrr3V/HhXn5hooBQuWcW92UqsbCf2Np
-	 ucONhOHij6DsU8MUQsMp/TnTwzk/VdF3uxHyg4C37UbiBLvpkSwuhzFNo9i9IALBWCZJ6qfBsZmE
-	 DbWKQr2oQvATWO2sQ+cIP3uVmntes9uF6GZapkicoCB96GvjktNyWLFZ1BYcvoTeQG9AkjB6ONlA
-	 Zn+H2SPre3rY6X8zJOJqF7VieUzm4lHnyiVsMLCc2ZtVGhJPtJuwGWEd0oG6GW03uh+Uwe4nOXXv
-	 x4HEtpIPZ2zyIPZRMh1Z1GpuI8k3MH6IUfotiJs4v3dhTtlIsz2szchlLFOAZz8mEsfhDIhly7XI
-	 Wzj4BBACFLzSi4acDKJPVMp6PrAVeG5TXWUPZve3SYaoAcVH0Bwg05w5X4Qm1wSk0WhSVhI4ibe/
-	 /8fv8XVhbZN2z/pQKnc26NPCYePkJTJs9DvTyJe8zg2eUnhbNGFLcUEoj1b9lhfZNPG6VSHsF6lm
-	 qAsvht1gAtNEKcCVgaYwLXDwED7mRT1kF6jv6vq/Rg6gnvQ6D/+IMy27q4jdt1jruHGW70gOgojN
-	 hy126yOagccHBilA2FNKEBNHdEcPs=
-X-QQ-XMRINFO: M/715EihBoGS47X28/vv4NpnfpeBLnr4Qg==
-From: Alan <3164729207@qq.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] ext4: restore the old mode if the ACL update fails
-Date: Wed,  2 Dec 2026 23:14:40 +0800
-X-OQ-MSGID: <20261202151441.148824-1-3164729207@qq.com>
-X-Mailer: git-send-email 2.53.0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E724606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:15:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E724606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERNEa2517283
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 07:15:53 -0800
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja1vkypc6-2
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:15:53 -0800 (PST)
+Received: from twshared91143.16.frc2.facebook.com (2620:10d:c0a8:fe::f072) by
+ mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.56; Wed, 2 Dec 2026 15:15:51 +0000
+Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
+	by devbig197.nha3.facebook.com (Postfix) with ESMTP id D134D2FE84E76;
+	Wed,  2 Dec 2026 07:15:34 -0800 (PST)
+From: Keith Busch <kbusch@kernel.org>
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Chaitanya Kulkarni <kch@nvidia.com>,
+        Lin Tzu Yang <rongh7426@gmail.com>
+CC: Hannes Reinecke <hare@suse.de>, <linux-nvme@lists.infradead.org>,
+        <linux-kernel@vger.kernel.org>
+In-Reply-To: <20261130114711.842577-1-rongh7426@gmail.com>
+References: <20261130114711.842577-1-rongh7426@gmail.com>
+Subject: Re: [PATCH] nvmet: fix one-byte overflow in configfs string show
+ callbacks
+Message-ID: <179622453485.3405999.3121237981841960242.b4-ty@kernel.org>
+Date: Wed, 2 Dec 2026 07:15:34 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,66 +68,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.13.0
+X-FB-Internal: Safe
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfXwpfZUCrIDd+G
+ 0C3xTBOfbqbrchJv1TJ7fpT7yXUk8nXgWVz7M9sY6bHEX0FhQe98bcLzvYEv1ijxXFVbdVZU/Ky
+ gFBPboEBxi9jbge5PdNTovKaTLzqeuY=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfXzNd0IMO0wCTD
+ Kb43F4xc2ndWdLhpU0ToBp8sN94HLEveygMA+M1h4HCWjX05jb9LQWwA7E2IY7jeUfMQ2l7iDGL
+ PWI4yk7Gh/sP10ZzM9M52QBZRCaJu52mQIa5rgMaEo1BEvCSAen48+9Sz1WeDJOHuTpSjrGlo3+
+ BZ2OMONPxSTix2KE7nfaOokBLOJFpOu065rhJ5qJBCWUthn4JBM6HZTjToc5aAq9gI++hWaTcPN
+ YfD0n6/jv54vqUWi5+OTj01oqkBHLjSV5XGl9HTmZqX6DgDEjcsMYyYXvYvOX38BQ4ip3WpFOj6
+ RdhuNLwugJs+SQOEh32ksR95C0+PWNht1PEOkMl7Aqn7qFqt2TFZ3gltyWy133Dm9lKPz2e2jc6
+ gGX6VsyRouqpnOruL6sqr1twCoxGYY5s3bJOcahptIJiCzdYBp91JmrmVqa6v5NAeKwnEh/XWVy
+ ISKlf/AFN0Cgel/NoNg==
+X-Proofpoint-GUID: 7IJbtGgl52toI_UAQk_Y-gJXPLr3K5d0
+X-Authority-Analysis: v=2.4 cv=N8O8hG9B c=1 sm=1 tr=0 ts=6b103629 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22
+ a=VwQbUJbxAAAA:8 a=0JgGtiaBdHo5TD4GksoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: 7IJbtGgl52toI_UAQk_Y-gJXPLr3K5d0
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
 
-ext4_setattr() applies setattr_copy() and mark_inode_dirty() before
-posix_acl_chmod().  When chmod() only changes the mode, the new mode is
-already dirty when the ACL update fails (for example with ENOSPC).  The
-syscall returns an error, but the inode mode is persisted while the access
-ACL still describes the old mode, violating the ACL/mode invariant.
+On Mon, 30 Nov 2026 19:47:11 +0800, Lin Tzu Yang wrote:
+> The show callbacks for the namespace attribute device_path and the
+> host attributes dhchap_key and dhchap_ctrl_key print the stored string
+> with sprintf(page, "%s\n", ...). configfs accepts up to 4095 bytes in a
+> store, and the store side keeps them all, so with a 4095-byte value the
+> show writes the string, the newline and the terminating NUL, one byte
+> past the PAGE_SIZE buffer.
+> 
+> [...]
 
-Save the old mode and restore it (and mark the inode dirty again) when
-posix_acl_chmod() fails, so a failed chmod() leaves both the mode and the
-ACL at their old values.
+Thanks, applied to nvme-7.4.
 
-Tested on Linux 6.12.1 and 7.4-rc3 with two files sharing an access ACL on
-a full filesystem.  chmod(A, 0700) returns ENOSPC.  Before the change A's
-mode was 0700 while the ACL mask remained r-x; after the change A's mode
-remains 0650 with the same ACL.  The control file B is unchanged and
-e2fsck -fn passes in both cases.
-
-Fixes: 64e178a7118b ("ext2/3/4: use generic posix ACL infrastructure")
-Cc: stable@vger.kernel.org
-Signed-off-by: Alan <3164729207@qq.com>
----
- fs/ext4/inode.c | 14 +++++++++++++-
- 1 file changed, 13 insertions(+), 1 deletion(-)
-
-diff --git a/fs/ext4/inode.c b/fs/ext4/inode.c
-index b4d581aa5ee1ae..9de412540ddef1 100644
---- a/fs/ext4/inode.c
-+++ b/fs/ext4/inode.c
-@@ -7029,6 +7029,7 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 		 struct iattr *attr)
- {
- 	struct inode *inode = d_inode(dentry);
-+	umode_t old_mode = inode->i_mode;
- 	int error, rc = 0;
- 	int orphan = 0;
- 	const unsigned int ia_valid = attr->ia_valid;
-@@ -7173,8 +7174,19 @@ int ext4_setattr(const struct mnt_idmap *idmap, struct dentry *dentry,
- 	if (orphan && inode->i_nlink)
- 		ext4_orphan_del(NULL, inode);
- 
--	if (!error && (ia_valid & ATTR_MODE))
-+	if (!error && (ia_valid & ATTR_MODE)) {
- 		rc = posix_acl_chmod(idmap, dentry, inode->i_mode);
-+		if (rc) {
-+			/*
-+			 * The mode was already copied into the inode and marked
-+			 * dirty.  If the ACL update failed, chmod() returns an
-+			 * error but the new mode must not remain on disk while
-+			 * the ACL still describes the old mode.
-+			 */
-+			inode->i_mode = old_mode;
-+			mark_inode_dirty(inode);
-+		}
-+	}
- 
- err_out:
- 	if  (error)
-
-base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
--- 
-2.53.0
+[1/1] nvmet: fix one-byte overflow in configfs string show callbacks
+      commit: da4d3b7a809a62d230d05aea80272f7682e890e2
+--
+Keith Busch <kbusch@kernel.org>
 
