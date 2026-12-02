@@ -1,54 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796204136;
-	b=pJfFaJ68m6vFiP3uYetzb1PffUahubMT3q1Gxi+pAE+sgHqG8985aNzhMq30x19DWLVZ
-	 ODzUbGwIjB042cVcKVqArtqBn8IURyiSsb1CcAZA6AgHouBF7aqGqoQ/SRP6xmbYgapW1
-	 xG1RjROHW6SNL+FjwMmjJhEJIitB714nT1JECdlln5IxMe6YtrIDYIPhnFqIn6HY0uhyl
-	 Q7T3vH/lgz7vYPDz0MilfZf40fu/aanoabCYMuoXDfaB05+STxLIT9fZN7whuteGD/jQ9
-	 VUMcc2PNi5kBTDpiyfQ1YTZCp3NCXIFsdyEVpyQiaO7xVLTAjDWIjox6UtKpTwHvZ2g==
+	b=WT2eQgO5+nbBGMivG1VU+tmEWh1OP32mZz25GB85A8TPdG3tOdoUPhEfwjCqyt1DMgnh
+	 UE1obPQiJAy7o02Ng40ris17P4c8yNQKPfhH6pU2BPExH2E/eeVComwRafKsBAitrlBBE
+	 08CcZNtAk6tu0sq7/+4pOd7VBpR23/q3I0bjOu7alv2UJXIj1uuqbQiuvf41bAWtDBdL1
+	 C5RYiTkGmJDLuxYXucFqG2c6ZtKbG1Xfmggl7iDHI8EANmBPKFLnkqd0YDhXxYRmKaBdF
+	 6gPLh/SBeaVnhhPNiRfuUiX3rnCZKg/qkIvL9yactQxRlFc/PpUryS+RR7vZqt/xNIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796204136;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
-	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
-	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=8inOB5lbTYZHRGVfcS6kl50ZuF1athRBHup3knC32D8=;
-	b=tVB3RJLfJcHKmJCS17ibLSpe5vz0QguGB8+rHb0oSCdo40ToyPG7JiDUADEa7nuGgxU9
-	 K7KlL3GCtG+Rt4W/h0YJHUO4a9IepwHp1Prg0C2FL2e95cz1HvmxEl1/omlRPIhurK9CI
-	 qMgePyS3Pn+3h8CfiQiEmUYVUmOkc9bElo8RgVQud2/TkIve8a3xa3UqLVKhlWPR/jw8t
-	 i8qOoicPLN60UI3y7uLpMSc/DNIvdJw+PytZJHYDyCyw1ccUt63J3CEbidwph6Iq2pUKT
-	 XPH7n2WcRIMPhR5RoNI7xyPGb8Un9RYIAZ4Dxqw9wwqSitnTebk/ezQwHSlnvLtDN4A==
+	h=Received:DKIM-Signature:From:To:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=puxP4L/SeeRNsBHedb4B4FYwpC2zGOUMezd9x9RoMYU=;
+	b=DAxEb6kqkCXL8neHYbg5OD6vnslEyi+bKeOq/oQR/sjTqUSWTiYD2KrDmLnho2bqzvHG
+	 Y8hNwqjAl3HblLwF6SIVOjwm4smP7S/IKEB2euJExH0Wnw9Me7P5bPuoEE5f7KkNK0z/F
+	 x7MyPclz6tPJh3baeLLRHkg68tZzr/mSOJuFlBdJfiozhwxb5pYEeQ2S6LwYdg6CNRv3K
+	 JOI6N3rW5S2A76xDJ4nVWq7SToYKHikOOWrwzGaIcFxTHwMkgKA5F/csutIlsehK0oRsm
+	 ScqOHiwt8BJa8JYj7Ug92VqX7/P2+uITu9oUzRmGnDqdLALVFKzf2ETTmegaLitsKPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=isoftstone.com;
-	spf=pass smtp.mailfrom=isoftstone.com;
-	arc=none smtp.remote-ip=219.143.121.9
-Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/0UqKDz";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4D6606A31A;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EBA606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:35:36 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/0UqKDz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F03A21F00893;
 	Wed,  2 Dec 2026 09:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4D6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
-Received: from ldzh.. (unknown [221.226.109.28])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: dlzhangak@isoftstone.com)
-	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jfXg23kdKz5Z5R;
-	Wed, 02 Dec 2026 17:35:26 +0800 (CST)
-From: Daolong Zhang <dlzhangak@isoftstone.com>
-To: Sean Christopherson <seanjc@google.com>,
-	Paolo Bonzini <pbonzini@redhat.com>
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Chenyi Qiang <chenyi.qiang@intel.com>,
-	Daolong Zhang <dlzhangak@isoftstone.com>
-Subject: [PATCH] KVM: x86: Validate all KVM_SET_VCPU_EVENTS inputs before mutating state
-Date: Wed,  2 Dec 2026 17:35:26 +0800
-X-Mailer: git-send-email 2.48.1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204136;
+	bh=puxP4L/SeeRNsBHedb4B4FYwpC2zGOUMezd9x9RoMYU=;
+	h=From:To:Subject:Date:In-Reply-To:References;
+	b=L/0UqKDz1qQvlRQUnmQFkmld/lUNTr6Njx7wNcGpTB3cki93GQGOW+h0Xavir+pMG
+	 lDUM7Iv5ekGCJqt7PFs6GEgdXRkWAMlRo/XVip82f8n1yo7ifJEDgdoEPY9ssOj0yp
+	 3Q0UvjOZPD3di0rbGQfiMxUSe7WaKb3sqfWIavSJhKRymRTtzyPTRxEnX80SVn267b
+	 yrrtKpPEtn6VauJQnHzmilF9RgLr6pJ5DwrmI3clCVkYHu/JB4jYapYvYRbhIVM5/w
+	 e5tqKLaJjB2J80q3LtAZhO6W3mwRM3L9IykDpDbhsvq815N313sEapMkjcy9ln3c1w
+	 LU+x1Y+Xew91A==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Aneesh V <aneesh@ti.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Benoit Cousson <b-cousson@ti.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 8/8] memory: emif: Clear invalid custom_configs in get_device_details()
+Date: Wed,  2 Dec 2026 09:33:55 +0000
+Message-ID: <e0fe029a2c2b8bf6b3771f52615db92799d2c257.1796203994.git.lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+In-Reply-To: <cover.1796203994.git.lee@kernel.org>
+References: <cover.1796203994.git.lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,83 +63,35 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-TLS: YES
-X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
-X-SOURCE-IP: 221.226.109.28 unknown Wed, 02 Dec 2026 17:35:26 +0800
-X-FangMail-Miltered: at fangwg01 with ID 6B0FE65E.001 by FangMail milter!
-X-FangMail-Envelope: 1796204126/4jfXg23kdKz5Z5R/6B0FE65E.001/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
-X-FangMail-Bounce-Flag: 1796204126.6B0FE65E.001
-X-FangMail-Outinfo: 1796204126/6B0FE65E.001/4jfXg23kdKz5Z5R/dlzhangak@isoftstone.com/1
-X-CLEAN: YES
-Message-Id: <1796204126.6B0FE65E.001.4jfXg23kdKz5Z5R@fangwg01>
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B0FE65E.001/4jfXg23kdKz5Z5R
 
-In kvm_vcpu_ioctl_x86_set_vcpu_events(), the validation checks for
-KVM_VCPUEVENT_VALID_SMM (when !CONFIG_KVM_SMM) and
-KVM_VCPUEVENT_VALID_TRIPLE_FAULT (when KVM_CAP_X86_TRIPLE_FAULT_EVENT is
-not enabled) are performed after mutating vCPU state.
+get_device_details() copies the entire platform_data structure,
+including its custom_configs pointer, into a devm-allocated copy.  If
+is_custom_config_valid() rejects the platform data's custom_configs,
+the pointer is never cleared and subsequent driver paths continue to
+dereference the invalid configuration.
 
-As a result, when KVM_SET_VCPU_EVENTS (or KVM_RUN with
-KVM_SYNC_X86_EVENTS) fails with -EINVAL on either check, KVM has already
-executed process_nmi(), overwritten exception/interrupt/NMI/SIPI state,
-and, in the triple fault case, even left nested virtualization and
-toggled SMM via kvm_smm_changed(), while returning early without queuing
-KVM_REQ_EVENT.
+Reset pd->custom_configs to NULL before validating and copying
+cust_cfgs.
 
-Move both checks to the top of kvm_vcpu_ioctl_x86_set_vcpu_events()
-before process_nmi() so that rejected calls leave the vCPU state
-untouched.
-
-Fixes: ed2351174e38 ("KVM: x86: Extend KVM_{G,S}ET_VCPU_EVENTS to support pending triple fault")
-Fixes: 4b8e1b32013d ("KVM: allow compiling out SMM support")
-Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
+Fixes: 7ec944538dde ("memory: emif: add basic infrastructure for EMIF driver")
+Closes: https://sashiko.dev/#/bug/linux-aae546d8-c18b-4dce-8ffd-052d75f04a47
+Signed-off-by: Lee Jones <lee@kernel.org>
 ---
- arch/x86/kvm/x86.c | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+ drivers/memory/emif.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
-index afcac1042947..2f64415fec2e 100644
---- a/arch/x86/kvm/x86.c
-+++ b/arch/x86/kvm/x86.c
-@@ -5650,6 +5650,16 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
- 	    (events->exception.nr > 31 || events->exception.nr == NMI_VECTOR))
- 		return -EINVAL;
- 
-+	if (!IS_ENABLED(CONFIG_KVM_SMM) &&
-+	    (events->flags & KVM_VCPUEVENT_VALID_SMM) &&
-+	    (events->smi.smm || events->smi.pending ||
-+	     events->smi.smm_inside_nmi))
-+		return -EINVAL;
-+
-+	if ((events->flags & KVM_VCPUEVENT_VALID_TRIPLE_FAULT) &&
-+	    !vcpu->kvm->arch.triple_fault_event)
-+		return -EINVAL;
-+
- 	process_nmi(vcpu);
- 
- 	/*
-@@ -5707,11 +5717,6 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
- 			else
- 				vcpu->arch.hflags &= ~HF_SMM_INSIDE_NMI_MASK;
- 		}
--
--#else
--		if (events->smi.smm || events->smi.pending ||
--		    events->smi.smm_inside_nmi)
--			return -EINVAL;
- #endif
- 
- 		if (lapic_in_kernel(vcpu)) {
-@@ -5723,8 +5728,6 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
- 	}
- 
- 	if (events->flags & KVM_VCPUEVENT_VALID_TRIPLE_FAULT) {
--		if (!vcpu->kvm->arch.triple_fault_event)
--			return -EINVAL;
- 		if (events->triple_fault.pending)
- 			kvm_make_request(KVM_REQ_TRIPLE_FAULT, vcpu);
- 		else
+diff --git a/drivers/memory/emif.c b/drivers/memory/emif.c
+index cb2c49028d6c..6d5a74a0ab8b 100644
+--- a/drivers/memory/emif.c
++++ b/drivers/memory/emif.c
+@@ -1040,6 +1040,7 @@ static struct emif_data *get_device_details(
+ 	 * custom_configs is not very critical
+ 	 */
+ 	cust_cfgs = pd->custom_configs;
++	pd->custom_configs = NULL;
+ 	if (cust_cfgs && is_custom_config_valid(cust_cfgs, dev)) {
+ 		temp = devm_kzalloc(dev, sizeof(*cust_cfgs), GFP_KERNEL);
+ 		if (temp)
 -- 
-2.48.1
+2.56.1.911.g883d8bcb20-goog
 
