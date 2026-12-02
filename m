@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796243331;
-	b=AH+8NYJkaVOX18oCyqn39oyUfXZAVjKCeRxaBlR76uLYhzhWfrewxT0iKD24vIELdlux
-	 eLPMncD4NGdPrwKI8Mr31kh0D97jiq8n+qe6w1eRxh1OTqMxng3W9AvW/90yYNBjUTAfH
-	 vPeFH8ROLThhOZ7nAxBrXHYDEZ6XH4ydjW+lw+xon7b1+CapfgLE+h5G2ukuV6qkGjwHm
-	 Xq9NhjbAXuZDI6gUANOOs4Be82G/BQU+q7lskB8+nRDcRfN/3EZFCRchCmss+yGscpBCa
-	 8GM8TWgXnAbeH3xDzRUEFjSt9s/0AaI/6A1K782b0MKZtoj6GgO/3QzNfM/zws3UyOg==
+	t=1796243356;
+	b=pHn2lkvx0UJHN8q60CZHXIfdd36b8HLLSFuDLz4hGcXmf72Fkxnq4EWv1rWzjYeSwvym
+	 yLW04nztzBnYYS8JP9wkrMh+dGUMrMtGHVx7ukgqr8CotDNzUUzI1fXXvSvS+6yuisar5
+	 8xl5oauj/sCJU+tz7OqKiMapSLPqqSiN0X5zdubZ5Z7qAsXo8SQNDTTqgiwIFoNm6I4sF
+	 /zghlhYhap3m7MsqDJJu2Lz14tZw6KflkZaMFsqFt5R9TNX4HvldvCy7aCyExVwvWDATv
+	 1mRDvbggJPNOxtxAtoIg6yQZrW/8AHfhxZCj5AQlXZgqb6Ou9Fw8FHVsfES2HavfCQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796243331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796243356;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
 	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=sF6hqkewfeG+hMB/3KbefqAdXKTKhZvXFsGVySndK4o=;
-	b=et7L0RKe+2CCKgvyhCs3hGCLRUONInyatLlgBN8CgF0adodjv/1rRSwvW65m11CkSKXM
-	 ciSwxSMA0rSjV3uEc3QmakYFpiAH6bUGECVEOLJpXqP/67drps7t2Llsu1ex77AqwGg0m
-	 G9hhVVZ7c/dQZyVuuHdep2sSzg6V+r0ShFw3hEi8gzaW3sv3L2N1nNvej9li2aOBFvsSM
-	 onVtT1L+Hl36QKIUUmsm/PRhyUwbLlUEI/KU5Y0PHHLKtAezoRjCovNaJAky/aQa7bhxS
-	 p/E6bdugstkKQCIzMKYbwyZ6+25lMZw7s+NZDG3UpyG9nnNht4qWQG6uPKufngQUl/Q==
+	bh=WnpTB8H3JRJtbuJfI0QMw8RzB7mfJWHD1Kk/5lbV0dQ=;
+	b=jnxSeGMZQ81HH6Zn7Xl1REL46i0wk+RQL0uKcJo5cv1YjSE/rY3s7IqW5MvU2BL2SXpI
+	 nT1wxIn56IcCgF5IeKNQJzMunl6Xi49NayTAhvnJ6XPJjYhcXVQUmtyTua4AIkoW0gjG0
+	 vvShs7Aq3rI8XfYd7RNcHpCBf1OXSRrbm1hyf3lLd2cO7nq5/35MMI9E/20bA3Psh3ET0
+	 srw7mMMKSAcKbG40nirw2gKnn1lzuefbRp4WYWMFZLhzz1cwMeu+mWf7rAe7FHQLyeaZJ
+	 wxgATr7lJ5MuMY9Bh60QOn2F8rTxZKvndwLd2WUSJ8KyANyU3HYblg++m8TFik9hRpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diZ2iO58;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhGKEwgV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95995606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:28:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953F0606A338;
+	Wed,  2 Dec 2026 20:29:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=diZ2iO58
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D6C8D1F000C1;
-	Wed,  2 Dec 2026 20:28:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhGKEwgV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39EF1F000C1;
+	Wed,  2 Dec 2026 20:29:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796243331;
-	bh=sF6hqkewfeG+hMB/3KbefqAdXKTKhZvXFsGVySndK4o=;
+	s=k20260515; t=1796243355;
+	bh=WnpTB8H3JRJtbuJfI0QMw8RzB7mfJWHD1Kk/5lbV0dQ=;
 	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=diZ2iO58FQzOAGXXBFB1EYcBBo8bqlUmk3ulfiQpLunq3jVkgu5iIYVADnMrL+kSW
-	 3YKZq1bQASEoHZwIACy0+fCuvuC7yz5kWIJE1068Oibs/dnJG/l/HCa1R3hDlIKgAo
-	 L/JdYikRiR1k9Eup8Hswcq3ZLNDhT/NoZLM+tj8UZsjDdatbJ/MjRSDTsRqJYDxD/C
-	 B8g0sJbTXNWWGCrvsmSFAleNdHqjZTg4W5mSLDpZhmY7GYpbvkE0up0P20o03lsivY
-	 6djRFiPh1VpGHctsgRyRZpJefW67/q3WMasZ4NYfyXrLQhdTaCnd4uf44NT9A0cHsx
-	 kmYc0VQ9z0rAQ==
-Message-ID: <bd29fbbb-b769-423b-be0f-76afbd3105ec@kernel.org>
-Date: Wed, 2 Dec 2026 21:28:42 +0100
+	b=GhGKEwgV+8iSlRw7UKhxgarvFxH+dRjQDxCqxz4mKrqOk7yPI3dpLxQRmhPfWeRY7
+	 615grqi+D4hZ2Pqk4SXAC7Jru8HPkMU9rkUSCxdD6btK8pY4ytjo5izUU7cqWrBW5D
+	 hUj3io88VYH6TAz2+3Bhdd5EvsmF1bbB6FBreANdOOFslrofG0zSrLCBWhso0pGV/G
+	 QOcgDvo54pD/W/UnjWINbfgJB30b5RBB9C7OYbKovZjrXEq3yG3ThUiJInohAjBgec
+	 7Hz18eQq0VBkDPGpX1JaulXKKaPz7fQt4F/HuP7kmWAXYeB3qUCC/TRZ4H+hAXRnSS
+	 xWegXIfm70v/Q==
+Message-ID: <3294d763-12eb-4648-9664-24049712e5fa@kernel.org>
+Date: Wed, 2 Dec 2026 21:29:08 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,23 +52,18 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
- MADV_DONTNEED
-To: Zi Yan <ziy@nvidia.com>, Alexandre Ghiti <alex@ghiti.fr>,
+Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd()
+ and insert_pud()
+To: Elkin Cruz <elkin@google.com>, Zi Yan <ziy@nvidia.com>,
  Andrew Morton <akpm@linux-foundation.org>
 Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
  "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
  Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
  Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
  Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Lorenzo Stoakes <ljs@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>, Shakeel Butt
- <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>,
- Jann Horn <jannh@google.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261202102818.1317130-1-alex@ghiti.fr>
- <DNAE77V55ZSW.2R5MQMJS4U8ZL@nvidia.com>
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
+ irogers@google.com
+References: <20261202200056.3555477-1-elkin@google.com>
 From: "David Hildenbrand (Arm)" <david@kernel.org>
 Content-Language: en-US
 Autocrypt: addr=david@kernel.org; keydata=
@@ -115,101 +110,24 @@ Autocrypt: addr=david@kernel.org; keydata=
  3iyY2Nsd7JxfKu1PRhCGwXzRw5TlfEsoRI7V9A8isUCoqE2Dzh3FvYHVeX4Us+bRL/oqareJ
  CIFqgYMyvHj7Q06kTKmauOe4Nf0l0qEkIuIzfoLJ3qr5UyXc2hLtWyT9Ir+lYlX9efqh7mOY
  qIws/H2t
-In-Reply-To: <DNAE77V55ZSW.2R5MQMJS4U8ZL@nvidia.com>
+In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/2/26 17:37, Zi Yan wrote:
-> On Wed Dec 2, 2026 at 5:28 AM EST, Alexandre Ghiti wrote:
->> MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
->> the PMD and zaps the PTEs of the range. The THP itself is not freed: it
->> stays allocated and charged as a whole, now partially mapped, until the
->> deferred split shrinker splits it under memory pressure. Until then the
->> process has lost the PMD mapping, and the TLB reach that comes with it, for
->> no memory benefit.
+On 12/2/26 21:00, Elkin Cruz wrote:
+> insert_pmd() and insert_pud() currently check only that addr lies within
+> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
+> mapping fits below vma->vm_end.
 > 
-> Why would you expect the PMD mapping still exists after DONTNEED marks
-> part of a PMD THP? I do not think it is reasonable. Could someone abuse
-> it by always allocating PMD THPs and DONTNEED part of it just to get PMD
-> mappings?
+> All current in-tree callers already validate VMA end alignment/bounds,
+> so no existing user triggers this. Harden both helpers defensively by
+> requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
+> addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
 > 
->>
->> Besides, a THP is checked for being underused only once: it is queued on
->> the deferred split list when it is created, and the shrinker drops it from
->> the list for good once it has found it not underused. A long-lived THP
->> whose pages are freed later is never looked at again, so its unused memory
->> can't be reclaimed.
->>
->> When the underused THP shrinker can reclaim the range later, zero it in
->> place instead: it reads as zeroes, as MADV_DONTNEED requires, and the PMD
->> mapping stays. The THP is queued again on the deferred split list, so the
->> shrinker looks at it again.
->>
->> For an exclusive anonymous THP, MADV_DONTNEED on part of it thus no longer
->> leaves it partially mapped: the range reads as zeroes at once, and the
->> memory is given back when reclaim needs it, once the THP holds more than
->> max_ptes_none zeroed pages. Below that, the THP is not split even under
->> memory pressure, where the partially mapped THP used to be split: it keeps
->> up to max_ptes_none zeroed pages, the waste khugepaged already allows when
->> collapsing.
->>
->> The range is zapped as before when the zeroed pages could not be freed,
->> e.g. with max_ptes_none at 511 (the default), or when anyone else may see
->> the THP, e.g. after fork or through a GUP pin.
->>
->> Results on a large production workload (THP=always, max_ptes_none=0,
->> allocator purging with MADV_DONTNEED), same allocator configuration before
->> and after this patch:
-> 
-> Since MADV_DONTNEED is slower, why is the perf not affected by it? The
-> purge is done in the background?
-> 
-> 
->>
->>   THPs and memory                       change
->>   ------------------------------------  ------
->>   THPs partially mapped                   -97%
->>   memory mapped by THPs (AnonHugePages)   +29%
->>   underused THP splits                   +145%
->>   PMD splits                              +10%
->>   workload anonymous memory              +0.2%
->>
->>   Performance                           change
->>   ------------------------------------  ------
->>   p50 latency                            -1.7%
->>   p99 latency                            -2.3%
->>   throughput                      within noise
->>   dTLB misses per instruction            -0.4%
->>   IPC                                    +0.2%
->>
->> Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
->> ---
->> Open questions:
->>
->> - MADV_DONTNEED now zeroes the range synchronously, up to a whole PMD
->>   minus one page (2M on x86, 512M with 64K base pages on arm64). Should
->>   zeroing be capped, falling back to the split above some size?
->>
->> - A pin taken while the range is being zeroed goes unnoticed, as neither
->>   GUP-fast nor GUP takes the folio lock: a device write through it (e.g. an
->>   O_DIRECT read into the range from another thread) can land after
->>   MADV_DONTNEED returns. Only a process doing I/O into memory it is
->>   discarding can see it; pins that exist when the THP is checked fall back
->>   to the zap. Closing the window would take a PMD invalidation and a TLB
->>   flush per call, which this patch avoids, or GUP backing off on a folio
->>   being zeroed. Is the race acceptable?
->>
->> - RSS (and so oom_badness()), /proc/pid/pagemap and mincore() keep showing
->>   the range as resident until the THP is split, where the zap made it
->>   disappear at once. memcg usage is unchanged: the THP stayed charged until
->>   its split before too.
-> 
-> It affects userspace apps checking RSS stats. What is the impact?
+> Signed-off-by: Elkin Cruz <elkin@google.com>
+> ---
 
-I think this change can completely break userfaultfd and other code that relies
-on MADV_DONTNEED == zap.
-
-So I don't think we want this change.
+Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
 
 -- 
 Cheers,
