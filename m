@@ -1,95 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199921;
-	b=L3zbIJT3Cj8s1wjin4Roiji4h5JBj9b0stUROSF84tFQZZEBiXSj1x/KT0C9nlhAvDBt
-	 UtSohZpvNV+pX6NuE0L+RlYCfXi/2e6YefXMVC+eFlEj1UBGvr4xeS9mKP6BQ/BpSVnRQ
-	 /a67UxEinotS5642hrH9WrV3+nWnG3oDscTpRIfXhEhJwQ0qTgb6GtH9aqH4lQiaknujn
-	 i/Dz17M0zQFnVT2GjcahjNj95KWKOGWdkPSSWlYhtB7cCx0/oZpBvbYTEOZwa4BY9xEuu
-	 BEoBm8WF6IrTfEYXpRGYv8H2zAnheRFE0YtSCfXureppwAGcwJNFfPy0p1HnoUtEBLg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199921;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=XdoB7IhVOW0cRmcr3wZClAktDpGG2AUts3zJAD2syRw=;
-	b=OjhQf+BLkF5COt5ABJuKBneClxiDE75RZdMoeMBeEcadv0N2QIaFUni6qgmzUCG3vtVV
-	 ns9yyc6prLSPDFFRhxI3sZ21IqTzIh66l66e93JodeXn8FzXkyfW0bDVw/DJn5QZW8vXa
-	 WsbumBXHFCDaOypHgWxtY7I1NBaQJLGO3pPwNBWF5j2BSnlubXNKv/rx6qLgLWpWK4pef
-	 ky4J2XusjrWVKpd7mbDCrcgYqgNb523eO9++tkWpKhxm4+pEe2CDYydg/qkKIHcZLfAjA
-	 1mlzJg2TNlVxQz3kfDhYgHuaUZ8w8UPDmsxL3PSR1W9zxmEDb2j4P52chAi7OAu2psA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTyMC6tH;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796200022;
+	b=dyNKISVBs2I22Xnmu77xjy4mpeaHsA6oYP3HEeWcffQkBLN0JzAJtDmGbFw7t4IoFckK
+	 6o9DDZ+0+YCgjPRpq1tUrBWu7DicuMQozPch3Xg7PkgtXrkMLh2IruPC6hBWCS8GA2z+i
+	 cDPW7e2tjnCPRlZiqAkGdZlFaEebe8sBT7AgVw/Dgob9wgCkLXpjdD8vAMAUqPj0HTpyM
+	 ZQpgODlb3u/1ckF03YdPTU8v6REe0IJpyldBdsmFQA/LfP/hNlBFDXjoccJtyYzF49w51
+	 M8+jkjfbew9REQcn6ifUOA/PcytHxYbamhRqejAni1iEi2owJbPNEoL1ohX9FmZ1QKg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200022;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Subject:Date:
+	 Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-AtpMessageProperties:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=o5DP6Yr1/PjKpF9N5GedxaJAckft/BA92LYQd1qRJD4=;
+	b=TPTxRvZV3YVagHA+As36WGZBnfDxXssApgLHji1Nk2MiCJccjzyZTWXZL1FIu5939X7C
+	 JrtZ2fGiN5NXLt0GR2gZgL+F0mB3vdavYzXxF2ITkG4c4/AvKMtZ67GO9kZWmrUMvNA4B
+	 Zi1bRR98GbAet4MI7RSvbrBR15Skv7xpG5Lbqhq0k7ggAAqnBxU6jqWYfiAOLSEejHJVq
+	 8Tg72T5b1/SJX2f40KGXxk+2SZcxqp+6pgExFxRwqkwz9vK5lao/JYyYL9IO2k+jxzWRX
+	 1rXaMRqYZruPZCQ4IE10FswxEdpTqsNSRdE/ZG+kh3hNQxWL8K2YEEw377Gt9jZO07w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=altera.com;
+	spf=pass smtp.mailfrom=altera.com;
+	dkim=pass header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=jNgwwp4Y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.18
+Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011018.outbound.protection.outlook.com [52.101.57.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0EF606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:25:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0EF606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22B32606A322;
+	Wed,  2 Dec 2026 08:27:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22B32606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=altera.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altera.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bTyMC6tH
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-35159e0092aso1350717eec.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:25:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796199920; x=1796804720; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XdoB7IhVOW0cRmcr3wZClAktDpGG2AUts3zJAD2syRw=;
-        b=bTyMC6tH2SjiLlTl72akF20YVOviPEH289XkXg27vQKkdy0fe0QmRb+wqiuHYDqbLE
-         zURdXlCXmFpbE4VUDSlBgAtSc/AM+mxx6+9gKW/9quV9TBSyBsrQcdrjUKXAksjVtA+Q
-         hm4ZgGvrvsyY/BnLpshrgrsEDvswlad0r6GfkRSvt14r9ceZuIcxiwr4LtYowvLV37uK
-         Mh0K9C1n/8n+1I1Gf5q/u7GqdUCBOJvSNskovO5aqmYJC+xzcl7fXmjqGjg9TiSjuBFy
-         f3C0kvVsWhxBl4NlE/PXykO1x8FgooqNmE7T6qaEQqLkC0pGShKetXVdsz8Vr46L1/6r
-         B+1g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199920; x=1796804720;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XdoB7IhVOW0cRmcr3wZClAktDpGG2AUts3zJAD2syRw=;
-        b=Ivob7cEtZrHw0y99nkr+NvX62zv1Tj7XGwMTOrEJwcv5pYsf+/jP0IN9zSMzxezayi
-         j4680CSZb07ghgkrVrLAzJ2oBhXm8S/YZD/++JTxF81NzfjdtR8iPCtPkvtdsvJIXXIs
-         Ne4or4821F0Uc6Qut/xN+lQPYkbZC3qWH2KcK3AJRDAt6uxyNvpPUDpMD3tV8qB5z8gM
-         +W9UXOMfC+mCgZFdQaZGrkmwmYmcdL9FhuQy7bJoPmly2O6iRZfc5OpwwQrqJw8YOnu/
-         x1YErm+zxfaoSZP1VdvoWaj+opKrKnvzlGED31tl+sETcXHzPlPjBgRczw8o+8QXVgK8
-         DjUw==
-X-Forwarded-Encrypted: i=1; AL+hErHVr8TJp9oUByOB31HdoxLbWo39dn9rnWedm32FWLLYvy/oJUSgGjXD41/6e0EudNYw1LPzfQmb160xZAk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9E9evM7fFPchynu2hIZpUdQjck1C1Rr+FouaWd9HjjZhrcwf5K
-	apwrZqr60W2pyzB4ePaFieAjZ5OMhgA5zY0HMwDHLRA31zdQ7KAGVh6PzJOEKvTqyhI=
-X-Gm-Gg: AZFdTZeLkNfDBmwKcY/GQNK4cv70K0hyu3oQAIbRWloZEl123iN9h5yfmuCYnRg/8NH
-	pZ0vQ0Ya6O0NxR1wbdpvgH2gTgYhbVROjnzMI7CLLKjc1lPHglaBr+Hy2OhGech1gUwCKC+2f59
-	xQB1QpKm76zGQu4H3iQky9MsTD/idU5lKnxT9zaALgx4B1Gr8HuROkXnolyubWymz/9w69GVkIg
-	pW9Jb8AeXUNl8Nc+YQKqOZeRR173aN1ix9O7sSR2WR8eAcg3QWNrVKgvMz6gH4OBKQFddJpDqbG
-	hHakUjv3brMXoWbxbkusor0nYi2bj0wtkgEnVp5nVNJIyWJ6iQrZEzbzwsMJ2PdWTjG1WZGB3HK
-	wYurVFygyBxxOsMe/YMmINZa47OptZr1lseuqN/Ij2Kq8KEONrQ6YgXvPqDjarfZ8wuhaqJuy4Q
-	xJ4dCLvACn7NH88cZEPswqe3RXqPB66oIuaBb+6ItrYbCjFXgXrseyavNQScFzsn3LHcuQQONRB
-	rMpBe8C3AfXNYk3BLs51McPsNGrs6sGmixvB4nyoml915F8O6E2BAl2RX6P16LFmeu10Y0hMa6C
-	5nsjxuDXIJVKA2deL/QYFiayy8sGtpxS2CFNu2AnOsbHID1wKo14YyZdRyTHJsayKsKyQT7nIzs
-	fETbpJQ9XrQ2V9pMVvLosUMyn/72t9hPjZS3LCcdGWJHHt90jiMyp8gd8SIB7YP9ZSDevN6CpTM
-	hbC1ynDy3SabQzmamvdYNpzt+aBR2zk3accxnFgAuUFoJE/YgQvkk9c720Y1XHOxyy03F5OfH3J
-	Jv3AHrL7ObMHxOFKqKb028=
-X-Received: by 2002:a05:693c:20cf:20b0:386:c9b4:86e9 with SMTP id 5a478bee46e88-3872e1b7fb2mr3759296eec.2.1796199919592;
-        Wed, 02 Dec 2026 00:25:19 -0800 (PST)
-Received: from cachyos-aura ([106.222.179.191])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm133649418eec.5.2026.12.02.00.25.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:25:19 -0800 (PST)
-From: Navon John Lukose <navonjohnlukose@gmail.com>
-To: "Rafael J. Wysocki" <rafael@kernel.org>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>,
-	linux-pm@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=altera.com header.i=@altera.com header.a=rsa-sha256 header.s=selector2 header.b=jNgwwp4Y
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=qs3E4cwMrGvb54VO5Auo+6KYvBl5fzFxe1Ni6uHCNPcZ8ax8fJUit/hOmvpohQ/iyw02sLwRNEvwnAmaslK9SZMpHXsEYGMFbO58cmUFJWY4+mEK2p75bywh7XSSONLGdD4p0IazqNFA93FNoefT5wsnY+826fckSkAqlmPPT6GyF5TRoXOsEPuPhhyoBskcU1g17HC2TQGJNJNJW83iATQIzUKvLnGy+y3+s4RVUNyEJJnArAzmb6jvb+JeKg63J78c+poXnrGNBtj/cF0MQnDZuablRoBG0SDLISExqNsHGGY4JA9ZvInVRMM0n/8o1/ecoNF/1fZ4kq1VP4yswg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=o5DP6Yr1/PjKpF9N5GedxaJAckft/BA92LYQd1qRJD4=;
+ b=BMKfsO+AKEt1NID7Pi3IJYSExd0H3+7RbiK2M8Gq71AlIiJRbRw1W1mABMJbD/7a1een8GWBNCYDywYftw4McK7e2iFgejfP/AVMl9QzR1A3ONXkJv9P7mRHrvhcaFRtZqAcDJHfa7gcmQEbqbYOc9iVVXPY3iSEO+OVgfGWqBke+D4yBmj9/Gk3sjuUv94zaUgYxnjndKYO7BaIUM6D3EowY/VHga3tu5dWXsGPBxKs+swSToT4xz8f6lezvESwaptKqEH5wr1S6McdZlMQdoEhItwD1sl6uyzugyQAT0SU8dnE/KFS5OT2B07JBj7daiKDD/dsjmzn4qwVj43HXg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=altera.com; dmarc=pass action=none header.from=altera.com;
+ dkim=pass header.d=altera.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=altera.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=o5DP6Yr1/PjKpF9N5GedxaJAckft/BA92LYQd1qRJD4=;
+ b=jNgwwp4YLo6UU9bD7Q7iTOLDUsD8BAA5xXjibe4gTYfNWoqAt+OkmYJyECczTFTA3mROzdp2QsMsiRPcdNKmNnHdqwuJYG6zP3FPVt0X5RrgGKcUKD9TqcQFjl5ZdY0mIuWB6fruRc9MmhTybNm5JUX4s7fUEAqn9PnqUJRBFRiF6hKn90L/mB3wT39JlGOQ1nySzvyWgcha3dxS39W1/LBqFAaoh6Hh0AChSOisiig1TY19IrPsfFFt0zHAz3Fn+D14JePABVQaESHG3ZF+apC6mahalOYF6T6/ZoxOqSlKSeQ3aH3NiwZ1WpcfvK3a0yTD6QtPffN0ZzS/oK6cgA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=altera.com;
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com (2603:10b6:a03:2d3::20)
+ by CH8PR03MB270794.namprd03.prod.outlook.com (2603:10b6:610:32d::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 08:26:58 +0000
+Received: from SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01]) by SJ0PR03MB5950.namprd03.prod.outlook.com
+ ([fe80::53a0:bf93:6b6b:de01%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 08:26:58 +0000
+From: tze.yee.ng@altera.com
+To: Moritz Fischer <mdf@kernel.org>,
+	Xu Yilun <yilun.xu@intel.com>,
+	Tom Rix <trix@redhat.com>,
+	linux-fpga@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] cpuidle: teo: Keep the tick when intercepts predict a short idle period
-Date: Wed,  2 Dec 2026 13:55:11 +0530
-Message-ID: <20261202082511.1475746-1-navonjohnlukose@gmail.com>
-X-Mailer: git-send-email 2.56.1
+Subject: [PATCH v3] fpga: altera-cvp: Handle truncated bitstream
+Date: Wed,  2 Dec 2026 16:26:54 +0800
+Message-ID: <20261202082654.91189-1-tze.yee.ng@altera.com>
+X-Mailer: git-send-email 2.43.7
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: SJ0PR07CA0019.namprd07.prod.outlook.com
+ (2603:10b6:a03:414::31) To SJ0PR03MB5950.namprd03.prod.outlook.com
+ (2603:10b6:a03:2d3::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,81 +96,174 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SJ0PR03MB5950:EE_|CH8PR03MB270794:EE_
+X-MS-Office365-Filtering-Correlation-Id: 848698d2-8674-444b-2680-08df504e080c
+X-MS-Exchange-AtpMessageProperties: SA
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|376014|366016|18002099003|55112099003|10067099003|56012099006|260925022911599003|260925021311599003|260925021911599003|261026135527099003|261026140227099003|261028144727099003|261021123027099003|261026121527099003|261026130827099003|261021121427099003|261102123227099003|261021130227099003|261021135927099003|261021133027099003|261022113327099003|261022075727099003|261022115727099003|261022105027099003|261009223027099003|261009221227099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	lWvM5bCTTWdVQuO6M7c6i30CEHa/2XfYKmY/ajT9iwjU7nZEEehECniqSrSp6jj0BG5HpdkjhN7EccL2MhGJX90KMsxUo05Sd6tw5NdYiW3BRqiSNYJWEa2Ggy+0+rONl7Q47bJzzE7f+Es0V3Uj+RZXHBRFNqkCl+DY53/LKXRzem6+RM+hwxLilVbUz9aM1DRL8ZcyvAwlQxMZ2XgPNy/qmh74RN+lCk6iiPQRmXEoI7KrxQxJvZsk0WmVtdS4UmLoqXGA3QPDImGhkMcCAJz0YjhR05XUOyGf6eBc3eSRvStvjXtymNPYt18uoVQh2ur3d10uvw0V1kLQ8KdV41kFDpKqj083d0EjyA71t7bV79jwXSuveEK4MxUdYcco9pScITpfar8K/Rzz63ZOUbhKw31oAEgx9epJepW3tYwue+CXidXKaIm92oTXmia120HDIeMUsteH/EuXvkhTe8jkLX8AOo4EoJ8pZdYcjJFQ3XK61b5HjDfHjRfGRM4mR4acV8/IscRhmt7Fp9OzjhIzPi84vjNUkB2T994v9g8pACdqQ/nnh2iiTWuzm3EUerX1CWpDeX/xjcqtzkdVTgART4llmKA2N6ShnYnRmo0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ0PR03MB5950.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(376014)(366016)(18002099003)(55112099003)(10067099003)(56012099006)(260925022911599003)(260925021311599003)(260925021911599003)(261026135527099003)(261026140227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261026130827099003)(261021121427099003)(261102123227099003)(261021130227099003)(261021135927099003)(261021133027099003)(261022113327099003)(261022075727099003)(261022115727099003)(261022105027099003)(261009223027099003)(261009221227099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?xrQ6sluk4uPVk2LDp14qk8uiHoSwOMQ4uqtILMuaCT0pobY5GX6NnF/LSHnP?=
+ =?us-ascii?Q?RezRl+EuX0beZ5CNb9qp2WutZib3Zno4eiBhfLO5RFSnh0zz8BLMBT2ogbt5?=
+ =?us-ascii?Q?FwqiVaSLTSynzuD2XrCgtZjb/J1LobTitCW/S0P8+rTZ982Uiw+ExH4afmtC?=
+ =?us-ascii?Q?XPXNZO0kenMx2dVqYx7Mw6q9dCOmFCU5c5nOM0lOUntPyET15UVsIY7YcNde?=
+ =?us-ascii?Q?kt4E3hdG1PcMNmDdC6MxlecpvB6HIb3Q7wv15Dey3R7wKbtF4EXUBWS/f8zI?=
+ =?us-ascii?Q?zly3arGhuxM3I+cYrGCXWZMp19tSyng4DD1LlAtjA61h+Z9OmchY2VzqG2Ab?=
+ =?us-ascii?Q?8GnK6JFtCKBWbhD5RcGYUvarK7ds5VrZ2tYGLSEIWmc/dAVHl0HOLtc1tq2T?=
+ =?us-ascii?Q?u6dKiauGtlu9Zh85aF/pIXgkgjm7iPi4LM/oWqQzYBn9eUm1PApuaeyeleWX?=
+ =?us-ascii?Q?hpHAXMW1bMDPkMokjsqpFJekFOYICa78unKfmR2VahBFATBiZ1FwK4CHuKAR?=
+ =?us-ascii?Q?kLA0U/xGb9mt/oDW6dDwaSXhpAvw21av6ezM//jGNGJaU6dUSc9fyu5oy4ZD?=
+ =?us-ascii?Q?d2WrLT00k+/R7RZDAEVvvif7D5Xn8d65FSKHLU1Z6e6OnFyEqtTu1bW3Qq+v?=
+ =?us-ascii?Q?c70ma5tNu0nsmSkNDsosZqsZ39LyZLTmx30sCkvzaDyga3hBObzWzR3iXVSt?=
+ =?us-ascii?Q?qJC3VXe0l+AFjkGMnRuZmFr5SL+Uh63HoOoON9AhWeQ1EJ60jNcVqu+rTAxv?=
+ =?us-ascii?Q?RoT0neBXYAuOVBMcEcCJpTPyPFzFoSnx3yedUrWTyPVR0f598gjhI9Uf9Gh/?=
+ =?us-ascii?Q?Urut8NL5Th0b272yZhEyvq/Er2C5JAUD/FURSnulTjHRDYjZZJUYPmD6qjad?=
+ =?us-ascii?Q?pLGMokyF8WxGXPgpI6HXcXny9QAxnJiu8jbUce+MI6JPvkZJROpiPzYYpSnH?=
+ =?us-ascii?Q?YV9A0lqQKzyBqClej2smAI6jo47ihPQsuOijgElllLK1xGDQxrdV/qfLD0va?=
+ =?us-ascii?Q?V352yeWCibi2tyQADKHeOIV0kTH4D/nxFpS++yv7E1FL+eiLlVSvUGavoTgf?=
+ =?us-ascii?Q?dDZ2jzrt+Avv23Qp2lMtEl3/3lMQfSlHS3zB0j5IWl9rzLA4yrK0af2SaMFW?=
+ =?us-ascii?Q?zW2Ijf3Lokh4dpBFOUgloFu7tNXHsf9k7uptTvA/Dh24Lyp9uU7Yua8lmo8N?=
+ =?us-ascii?Q?UPXu1DG4iPNTsZT8h45TJQyldCsHgUp/OR0lodfei91QkLdOwjzkZuK2oCvZ?=
+ =?us-ascii?Q?H3/w8bUVvCaDFmZ3jk2g+0+rc2+++ezt9GEx/EZA8BWV9dVsboqsg46Fgkh1?=
+ =?us-ascii?Q?Kj+FmIU+AKuQ/egevfK162CxmdyR4AlNQ+CO9zyAIpZPFNxnDzLZ9lnlup1c?=
+ =?us-ascii?Q?KqonPYfuHHBTnKY6xXYb+5TCr3sLVbqno5XOeskLGiW9QDwZkRSLTdZQteVd?=
+ =?us-ascii?Q?p+pVoLa/FuQxtRFWCqAWvovVgbLvhj4Ni6pfiXGYwX6x514P1eRXMRGLOpzN?=
+ =?us-ascii?Q?ExfX4/8+brCJXMqoHlIse9t/+m9G8JpbLI9EipaOOmAhy54jTT/M/sLkRtAl?=
+ =?us-ascii?Q?FChRuE+o7sxxBQiBxtKMueH0lx3ID0naGZaty4WwAHPr1zxB51QeE+QENCsw?=
+ =?us-ascii?Q?ubGr/h8I63nLf6rzGTK4ubGdlJT9JAQcPKdRVAPK/belbFIn8qtwhx4svcgX?=
+ =?us-ascii?Q?Xh+6kNW/Y2ODyf6yr73nm7MSqs2ue5GKZBB7xI/ZU+5krq/oR4wX6G+vWb1x?=
+ =?us-ascii?Q?iWfKNKWiHQ=3D=3D?=
+X-OriginatorOrg: altera.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 848698d2-8674-444b-2680-08df504e080c
+X-MS-Exchange-CrossTenant-AuthSource: SJ0PR03MB5950.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:26:58.5882
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: fbd72e03-d4a5-4110-adce-614d51f2077a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CzkO8FlMtmSxNvZGjSktpKH6Q8UHNX3jzwfxrXGqxoKN1lNSMKu8xtxr7wdCLae/IfFhyIjS1/R8fmGeoXPnNQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH8PR03MB270794
 
-When the intercepts metrics make teo_select() pick a state shallower
-than the sleep length allows, the idle duration is expected to be below
-the target residency of the deeper state that was rejected. Whether or
-not to stop the tick is still decided from the sleep length though, so
-if the expected wakeup does not come, the CPU stays in the shallow state
-with the tick stopped until the next timer. Before commit 21d28cd2fa5f
-("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront") the
-middle of the selected state's bin was used as the expected idle
-duration in that case, which kept the tick for shallow states.
+From: Tze Yee Ng <tze.yee.ng@altera.com>
 
-Cap duration_ns at the target residency of the shallowest state
-rejected because of intercepts before using it for the tick decision.
+Recovering from a truncated bitstream fails on CvP V2 devices for two
+reasons.
 
-On an Arrow Lake-H laptop (HZ=1000, intel_idle _CST states C1/C2/C3
-with target residencies of 1/381/3144 us), idle with the display off,
-psys power drops from 2.23 W to 1.16 W and package C10 residency rises
-from 38% to 57%. Over five loads waking a task every 1.5-3 ms, psys
-drops by 0.86 W on average, and for cross-CPU pipe wakeups every
-1.5-2 ms the p90 wakeup latency rises by 15-19 us.
+First, the CvP firmware moves data internally in 4096-byte blocks, one
+block per TX credit, and requires the host to send exactly 4096 bytes
+per block. Sending less leaves the firmware DMA waiting for the rest of
+the block, so configuration stalls. The driver sends the last block
+with only the remaining bytes, so this happens whenever the image size
+is not a multiple of 4096 bytes (e.g. 4096 + 1), which is typical of a
+truncated bitstream. Pad the last block with zero words up to the block
+size in altera_cvp_send_block(). Full blocks are still sent directly
+from the caller's buffer, so no copy is needed. V1 devices use a 4-byte
+block size, which the existing trailing-byte handling already fills, so
+they are not affected.
 
-Fixes: 21d28cd2fa5f ("cpuidle: teo: Do not call tick_nohz_get_sleep_length() upfront")
-Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
+Second, write_complete() detects a failed configuration by reading
+CVP_CONFIG_ERROR_LATCHED (bit 5 of the Uncorrectable Internal Error
+Status register). This bit is a sticky RW1CS copy of CVP_CONFIG_ERROR,
+set whenever CVP_CONFIG_ERROR rises in CvP mode. The driver never
+clears it, so after one failed configuration every later attempt is
+reported as failed, even with a good image. On newer devices it is
+also only reported on PCIe port 0, so an error on other ports goes
+unnoticed.
+
+CVP_CONFIG_ERROR (bit 19 of the CvP Status register) is driven by the
+configuration firmware, which keeps it set until the next configuration
+starts, so it is still valid after teardown. As the latched bit is only
+a sticky copy of it, checking CVP_CONFIG_ERROR covers every error the
+latched bit reports. Use altera_cvp_chk_error(), which already checks
+CVP_CONFIG_ERROR for the optional checks in write(), for the STEP 16
+check as well.
+
+Co-developed-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Signed-off-by: Nazim Amirul <muhammad.nazim.amirul.nazle.asmade@altera.com>
+Signed-off-by: Tze Yee Ng <tze.yee.ng@altera.com>
 ---
-Measured with teo.c built as a module on 7.3, stock and patched, in 8
-interleaved 100 s idle rounds and 6 interleaved rounds of each periodic
-load. menu gets 1.25 W and 67% PC10 at idle on the same machine.
+Changes in v3:
+- Take authorship, with Nazim as Co-developed-by, as the code changed
+  substantially.
+- Drop send_buf and the per-block memcpy(); zero-pad only the last block
+  in altera_cvp_send_block().
+- Reuse altera_cvp_chk_error() for the STEP 16 check instead of
+  duplicating it.
+- Rewrite the commit log to explain the 4096-byte block requirement and
+  the difference between the two error bits.
 
-C1 residencies longer than one tick go from 522-1398 to 1-4 per minute.
-C2 can still be entered with the tick stopped, because C3's target
-residency is above one tick and the pre-6.6 code stopped the tick there
-as well. That is where the remaining PC10 gap to menu comes from (PC6
-16% vs 2%).
+Changes in v2:
+- Rebase from linux-fpga/for-next without code changes.
 
- drivers/cpuidle/governors/teo.c | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+v2: https://lore.kernel.org/all/3c1bb384cb9cd5bb35b3c7e68a4feab95ef4ad60.1794987679.git.tze.yee.ng@altera.com/
+v1: https://lore.kernel.org/all/20260619040811.20038-1-muhammad.nazim.amirul.nazle.asmade@altera.com/
+---
+ drivers/fpga/altera-cvp.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/cpuidle/governors/teo.c b/drivers/cpuidle/governors/teo.c
-index 735894a1a7f..b8b8b58468c 100644
---- a/drivers/cpuidle/governors/teo.c
-+++ b/drivers/cpuidle/governors/teo.c
-@@ -319,6 +319,7 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
- 	int intercept_max_idx = -1;
- 	int constraint_idx = 0;
- 	int idx0 = 0, idx = -1;
-+	s64 intercept_ns = KTIME_MAX;
- 	s64 duration_ns;
- 	int i;
+diff --git a/drivers/fpga/altera-cvp.c b/drivers/fpga/altera-cvp.c
+index 103446465e0c..42febad9c4e4 100644
+--- a/drivers/fpga/altera-cvp.c
++++ b/drivers/fpga/altera-cvp.c
+@@ -297,6 +297,7 @@ static int altera_cvp_v2_wait_for_credit(struct fpga_manager *mgr,
+ static int altera_cvp_send_block(struct altera_cvp_conf *conf,
+ 				 const u32 *data, size_t len)
+ {
++	u32 block_words = conf->priv->block_size / sizeof(u32);
+ 	u32 words = len / sizeof(u32);
+ 	int i, remainder;
  
-@@ -419,6 +420,8 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
- 			if (dev->states_usage[i].disable)
- 				continue;
+@@ -310,8 +311,16 @@ static int altera_cvp_send_block(struct altera_cvp_conf *conf,
  
-+			/* State idx is rejected, so expect a shorter idle duration. */
-+			intercept_ns = drv->states[idx].target_residency_ns;
- 			idx = i;
- 			if (2 * intercept_sum > idx_intercept_sum &&
- 			    i <= intercept_max_idx)
-@@ -500,6 +503,15 @@ static int teo_select(struct cpuidle_driver *drv, struct cpuidle_device *dev,
- 		return idx;
+ 		memcpy(&word, data, remainder);
+ 		conf->write_data(conf, word);
++		words++;
  	}
  
 +	/*
-+	 * If the candidate state has been selected because of intercepts, the
-+	 * idle duration is expected to be below the target residency of the
-+	 * shallowest state rejected for this reason, so use that value instead
-+	 * of the sleep length when deciding whether or not to stop the tick.
++	 * The CvP firmware only consumes whole blocks and stalls waiting
++	 * for the rest of a short one, so pad the last block with zeros.
 +	 */
-+	if (duration_ns > intercept_ns)
-+		duration_ns = intercept_ns;
++	for (; words < block_words; words++)
++		conf->write_data(conf, 0);
 +
- 	if (!idx)
- 		goto out_tick;
+ 	return 0;
+ }
  
+@@ -550,19 +559,18 @@ static int altera_cvp_write_complete(struct fpga_manager *mgr,
+ 				     struct fpga_image_info *info)
+ {
+ 	struct altera_cvp_conf *conf = mgr->priv;
+-	u32 mask, val;
++	u32 mask;
+ 	int ret;
+ 
+ 	ret = altera_cvp_recovery(mgr, info);
+ 	if (ret)
+ 		return ret;
+ 
+-	/* STEP 16 - check CVP_CONFIG_ERROR_LATCHED bit */
+-	altera_read_config_dword(conf, VSE_UNCOR_ERR_STATUS, &val);
+-	if (val & VSE_UNCOR_ERR_CVP_CFG_ERR) {
+-		dev_err(&mgr->dev, "detected CVP_CONFIG_ERROR_LATCHED!\n");
+-		return -EPROTO;
+-	}
++	/* STEP 16 - check CVP_CONFIG_ERROR bit */
++	ret = altera_cvp_chk_error(mgr, conf->sent_packets *
++				   conf->priv->block_size);
++	if (ret)
++		return ret;
+ 
+ 	/* STEP 17 - reset CVP_MODE and HIP_CLK_SEL bit */
+ 	altera_cvp_disable_cvp_mode(conf);
 -- 
-2.56.1
+2.43.7
 
