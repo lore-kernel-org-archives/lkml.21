@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228910;
-	b=2eHWgRZpUyK5H/w3XyNPabGsK8Xwr8aeZJAZLVObqiN6eSZzhU7TI0GuZ0m68znJoKeg
-	 VT0XJzC+A5exkciNA/Y/M2wO9rWtqQK9IvE4sEtXW2SXIqoMGq46kXrb++m035/+h5V1f
-	 jYokihDD9iYtLK9cMUZlz/1a90if0Km5TnVTUl+qGVNwOmB0MYZ6hFG0NbPWSiNlYMkKO
-	 mIQE7u1oXgiqui1CB2NZiB1BL3kdNaHgWHPBja8otLOfXQxzPHA5EB70h74ej5wA4qGz0
-	 GKB7XajAwicKWPJ1HC97D4XZPHSHyoOfsd3F6ltQghI7oHsGkbzZkQnxBawslOLMCCw==
+	t=1796228914;
+	b=HxcqeQwmhjNtak86vW6eIy/q5VeFF60gVz3dP3jjRbuJDUetipjq84pF4hAgCnMcCn3x
+	 Y57BGnwi2yWGn40E89Wus8GKuB6MVD3aZ5mayA1xGtDWU5Xh/ZXyHBnPhJxNgMBE0c7q0
+	 Gqog56i0VtMQ+D3u6WBwZFPsJlqFtog9p72vKdJpLe27Ez+N51c7vlmXWeplsQu7IJAdU
+	 Cc/qzfusjiloVofeJFVMYmPN+tmgWQg88styME5lPbnTBInDiaZeNjvTMy39X3KiMxyqy
+	 jd4nsRW8NBzkN2GBT/HnRj7R/AsIkmA76VMBFeO2WOZ8LBWUw6S/II02M/mCymYWtyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228910;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228914;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=2xhiz92OwjGpB0hmh7PfcOvsEeG/uxzHqSGuS5qTRcI=;
-	b=GkpSOaNTg9+NW7mrSkYbUQqf+fg+Bfi3BOTgJSVsBS9wpA6WuZE8w5UGB5m5hV7MISi6
-	 KarSyQc2FdAFgMKwUJomZGElK8LLRxB0nH92Gpo5aNs0JYTH7of+9k+LgfPnSGi6EAE8G
-	 Awl8GrCLtSwMTNUmycicf9x3PeLOipnIxAv1bptOw3oI3AHi4/3LhcndtBA0caDRJcoOK
-	 9JvSxUJoC+2O9Ws8SluXuixKNfvyAf2qn4bz5BQhRbH3YPkTXocHip4AVxNVwEVlBUFvZ
-	 rfFQaxq39UXHM/paEY2BVbyFwr64VXheOJPHyNaOjpzlqAW/u+gj2IkrDomeJCi62dw==
+	bh=Fsc8x+sLGGZ30bVrZxHrQcpwFc64GPBYooGqWZ2eJsA=;
+	b=THTuLePDskl02cJ51j1E4KhvC63EIsNDazKR+ww/BZoq7Hx5a8/sIlnmQNCHXnEGjHOL
+	 4NEhyj6JtpbaBD11kP8flxZDr9Q0HzSY1rhWoRRVwwyr0DUliCOkXSZIO+D/QPVsYKiP9
+	 aTbTuEwwAnEh3SXdEcrLaC9EpAGT6HeolDRXGk8D/CGByJYhDWa0nAd2KGwBhGsdrBess
+	 e1GDNZ61XWQqHJZoon/gWGSltSk3TPD/E4r3FV0TdK3gneHxhGMPQeR1lI1QBu+vOHlnd
+	 CFI1W8kl2UPjsNOBWt2zt1V7pnJWCGUeMD5W762hfVQq1PSeTPlQ180Y8JwYKKHS5Xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pjOyLUC7;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kSr+08YW;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BE59606A689;
-	Wed,  2 Dec 2026 16:28:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BE59606A689
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C88DE606A335;
+	Wed,  2 Dec 2026 16:28:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C88DE606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pjOyLUC7
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162828euoutp026528ecc4c47fbd4b45023224585c842e~tfKzQ18jk3015530155euoutp02b;
-	Wed,  2 Dec 2026 16:28:28 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162828euoutp026528ecc4c47fbd4b45023224585c842e~tfKzQ18jk3015530155euoutp02b
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kSr+08YW
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162832euoutp0143fb72c5ee375d0c7294b00068baafa7~tfK3G1p9j0983409834euoutp01_;
+	Wed,  2 Dec 2026 16:28:32 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202162832euoutp0143fb72c5ee375d0c7294b00068baafa7~tfK3G1p9j0983409834euoutp01_
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228908;
-	bh=2xhiz92OwjGpB0hmh7PfcOvsEeG/uxzHqSGuS5qTRcI=;
+	s=mail20170921; t=1796228912;
+	bh=Fsc8x+sLGGZ30bVrZxHrQcpwFc64GPBYooGqWZ2eJsA=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=pjOyLUC7YOCR3t3LCC/Gg/JyGVf80+MLlrnLwgHClNPLMh3rIMSD3nVsGK0FEtTPL
-	 +jRObVoRgaj3omDg05xj/DcdmD2UYCWHlsKHPmpFeFzqkBZfRrwbbKxKeSiCOCKuuR
-	 qG+s+ZfYEijHJlfdFhlMaU39X6/G8aGWq8Grs6TU=
+	b=kSr+08YWpyYPIJolt4Xh/qZr5hXVdITq59U481eg2fiwMf1JyBlBbG6izw4cMWqQz
+	 tTkN4DDDknu8+SqLUSdJoMEavVafPzHxxTwJJ0SO1Jhr0NM+61JhTqBvtt0P84Uzgr
+	 vcVNy0bj7ZrVDcCkvsjH+URvJuV8XEkPO9V6p484=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162827eucas1p21db7ed0b30a922f56a02db5876cabc5f~tfKy4pCGy2380423804eucas1p2R;
-	Wed,  2 Dec 2026 16:28:27 +0000 (GMT)
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56~tfK2a1p7z2021920219eucas1p1j;
+	Wed,  2 Dec 2026 16:28:31 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162825eusmtip262482d66110bd68f371f456e87341ebd~tfKxLhWo61198511985eusmtip2s;
-	Wed,  2 Dec 2026 16:28:25 +0000 (GMT)
+	20261202162829eusmtip2f6d430f827b0576bfeb829b5d4cf94eb~tfK0vxJ9v1327413274eusmtip2S;
+	Wed,  2 Dec 2026 16:28:29 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:07 +0100
-Subject: [PATCH v9 09/16] drm/bridge: inno-hdmi: Make the PHY configuration
- table optional
+Date: Wed, 02 Dec 2026 17:28:09 +0100
+Subject: [PATCH v9 11/16] drm/bridge: inno-hdmi: Make the supported HDMI
+ version selectable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,7 +67,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-9-6e546abf0ee8@samsung.com>
+Message-Id: <20261202-jh7110-clean-send-v9-11-6e546abf0ee8@samsung.com>
 In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
@@ -95,103 +95,77 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
 	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
 	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
-	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
-	Owen O'Hehir <oo.hehir@gmail.com>
+	<cristian.ciocaltea@collabora.com>,  Owen O'Hehir <oo.hehir@gmail.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3000;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2279;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=NIaQ+gK2cgY3xwWIT7mwCzzJ7kEphKdhIjJ5xx/z8eY=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIuf8Ge/7i5W4nv/67buj5OP/dwvWf9BZ+pcm3tdH
-	XqTTze/6ihlYRDjYJAVU2Q5uzHaSPIfw9Py449/wcxhZQIZwsDFKQATEShkZFhjZjpve1rriTfi
-	jlFCkcp17/UDf5onZtw+yfnj1eZV1eWMDDdNJr27kXJz5pb1S+snnFBVPKi4o1G4x2nOAzlOFyb
-	vOi4A
+	bh=DLsoliVQRkmTp4KsuliarCXtspw7w7bKK3hmGo0Yews=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvvzjBitnP7bVxXcmRz3O6DnCu+8jl5HbDiDQuvL
+	+Ase76mo5SFQYyDQVZMkeXsxmgjyX8MT8uPP/4FM4eVCWQIAxenAEzEpYORoXGKSYaSjP7S+dt3
+	aXfaXcj8zxr7KfOQ5ryCU0bLHFRCUhkZmsJdH53cWMT6eb5YudWKaq51JzXrluSocrRmdmRlB9a
+	wAAA=
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162827eucas1p21db7ed0b30a922f56a02db5876cabc5f
+X-CMS-MailID: 20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162827eucas1p21db7ed0b30a922f56a02db5876cabc5f
+X-RootMTR: 20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202162827eucas1p21db7ed0b30a922f56a02db5876cabc5f
+X-CMS-RootMailID: 20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162827eucas1p21db7ed0b30a922f56a02db5876cabc5f@eucas1p2.samsung.com>
+	<CGME20261202162831eucas1p15f56cfa008a34a0e359a80114dbaad56@eucas1p1.samsung.com>
 
-The pre-emphasis and drive-strength values in inno_hdmi_phy_config, and
-the registers they are written to, belong to the PHY integrated into the
-controller. A platform whose PHY is a separate device has neither, and
-its own .mode_valid already validates the pixel clock against the real
-PHY, so the table only bounds the generic check.
+inno_hdmi_probe() advertises HDMI 1.2 for every integration, which caps
+the TMDS character rate at 165 MHz. That matches the Rockchip variants,
+whose PHY configuration tables stop at 165 MHz, but not every SoC that
+uses this controller: the StarFive JH7110 supports HDMI 1.4b and drives
+pixel clocks up to 297 MHz for 3840x2160 and 4096x2160 at 30 Hz.
 
-Let such a platform omit the table: skip the table-driven pre-emphasis
-and drive-strength writes in the power-up path and the table lookup in
-.mode_valid when it is absent. Platforms that supply one are unaffected.
+Add a plat_data field for the supported version and keep HDMI 1.2 when
+it is left unset, so the Rockchip integrations are unchanged.
 
-Tested-by: Byron Stanoszek <gandalf@winds.org>
 Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- drivers/gpu/drm/bridge/inno-hdmi.c | 19 ++++++++++---------
- 1 file changed, 10 insertions(+), 9 deletions(-)
+ drivers/gpu/drm/bridge/inno-hdmi.c | 3 ++-
+ include/drm/bridge/inno_hdmi.h     | 3 +++
+ 2 files changed, 5 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/gpu/drm/bridge/inno-hdmi.c b/drivers/gpu/drm/bridge/inno-hdmi.c
-index da6f8f693c58b66348e020a79943be55a8ee9fb4..70766dff23b5e557d68dcb369ae5a469a4945e8a 100644
+index b14510e5e1f00d78aa08506f252a14839be8e7cf..a6970a4e2bf802a61e895cd10014c291036aa580 100644
 --- a/drivers/gpu/drm/bridge/inno-hdmi.c
 +++ b/drivers/gpu/drm/bridge/inno-hdmi.c
-@@ -533,8 +533,14 @@ static void inno_hdmi_power_up(struct inno_hdmi *hdmi,
- 			       unsigned long mpixelclock)
- {
- 	struct inno_hdmi_phy_config *phy_config;
--	int ret = inno_hdmi_find_phy_config(hdmi, mpixelclock);
-+	int ret;
-+
-+	inno_hdmi_sys_power(hdmi, false);
-+
-+	if (!hdmi->plat_data->phy_configs)
-+		goto out;
+@@ -1168,7 +1168,8 @@ struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
+ 	hdmi->bridge.type = DRM_MODE_CONNECTOR_HDMIA;
+ 	hdmi->bridge.vendor = "Inno";
+ 	hdmi->bridge.product = "Inno HDMI";
+-	hdmi->bridge.supported_hdmi_ver = HDMI_VERSION_1_2;
++	hdmi->bridge.supported_hdmi_ver = plat_data->supported_hdmi_ver ?:
++					  HDMI_VERSION_1_2;
  
-+	ret = inno_hdmi_find_phy_config(hdmi, mpixelclock);
- 	if (ret < 0) {
- 		phy_config = hdmi->plat_data->default_phy_config;
- 		DRM_DEV_ERROR(hdmi->dev,
-@@ -544,8 +550,6 @@ static void inno_hdmi_power_up(struct inno_hdmi *hdmi,
- 		phy_config = &hdmi->plat_data->phy_configs[ret];
- 	}
+ 	hdmi->bridge.ddc = inno_hdmi_i2c_adapter(hdmi);
+ 	if (IS_ERR(hdmi->bridge.ddc))
+diff --git a/include/drm/bridge/inno_hdmi.h b/include/drm/bridge/inno_hdmi.h
+index cc5099d05f641eef5de91ed5becde7337c04b013..89a38f26091eda1ef7818fea9d1d9c99e4ae019e 100644
+--- a/include/drm/bridge/inno_hdmi.h
++++ b/include/drm/bridge/inno_hdmi.h
+@@ -6,6 +6,7 @@
+ #ifndef __INNO_HDMI__
+ #define __INNO_HDMI__
  
--	inno_hdmi_sys_power(hdmi, false);
--
- 	hdmi_writeb(hdmi, HDMI_PHY_PRE_EMPHASIS, phy_config->pre_emphasis);
- 	hdmi_writeb(hdmi, HDMI_PHY_DRIVER, phy_config->voltage_level_control);
- 	hdmi_writeb(hdmi, HDMI_PHY_SYS_CTL, 0x15);
-@@ -555,6 +559,7 @@ static void inno_hdmi_power_up(struct inno_hdmi *hdmi,
- 	hdmi_writeb(hdmi, HDMI_PHY_SYNC, 0x00);
- 	hdmi_writeb(hdmi, HDMI_PHY_SYNC, 0x01);
++#include <linux/hdmi.h>
+ #include <linux/types.h>
  
-+out:
- 	inno_hdmi_sys_power(hdmi, true);
+ #include <drm/drm_modes.h>
+@@ -34,6 +35,8 @@ struct inno_hdmi_plat_data {
+ 	struct inno_hdmi_phy_config *default_phy_config;
+ 	/* Clock the register interface from the TMDS clock, not the system clock. */
+ 	bool reg_clk_source_tmds;
++	/* HDMI version the integration supports; HDMI 1.2 if left unset. */
++	enum hdmi_version supported_hdmi_ver;
  };
  
-@@ -831,7 +836,8 @@ static enum drm_mode_status inno_hdmi_bridge_mode_valid(struct drm_bridge *bridg
- 	if (mpixelclk < HDMI_TMDS_CHAR_RATE_MIN_HZ)
- 		return MODE_CLOCK_LOW;
- 
--	if (inno_hdmi_find_phy_config(hdmi, mpixelclk) < 0)
-+	if (hdmi->plat_data->phy_configs &&
-+	    inno_hdmi_find_phy_config(hdmi, mpixelclk) < 0)
- 		return MODE_CLOCK_HIGH;
- 
- 	if (plat_ops && plat_ops->mode_valid) {
-@@ -1107,11 +1113,6 @@ struct inno_hdmi *inno_hdmi_probe(struct platform_device *pdev,
- 	int irq;
- 	int ret;
- 
--	if (!plat_data->phy_configs || !plat_data->default_phy_config) {
--		dev_err(dev, "Missing platform PHY ops\n");
--		return ERR_PTR(-ENODEV);
--	}
--
- 	hdmi = devm_drm_bridge_alloc(dev, struct inno_hdmi, bridge, &inno_hdmi_bridge_funcs);
- 	if (IS_ERR(hdmi))
- 		return ERR_CAST(hdmi);
+ struct inno_hdmi *inno_hdmi_bind(struct platform_device *pdev,
 
 -- 
 2.34.1
