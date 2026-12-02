@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181434;
-	b=RwAeEqlHTaIoICP4vge6JsRCYsQ1w+0HZC59ju1FXFZ5LrpPZMJ8cnLIN/5Z7aALpyxf
-	 lS2+h+cevMOHHEzXAb2Xn45pNMaDbU3Lz6RdPoXSLVLu4l/s+dV4Y7rvqx5vPCAoEHtuU
-	 vzazrJTxFoITJpJ24q+Gc6MszG/yIcWWsbgBa1Wghm6QA7DEpigwL/doGRoGrWkEQgZUN
-	 DWIGS5nsdvoaZ9GKPl8V7gadjjz2+8yaTXLyFRjf5Ci2PSNPRcZMGLN2WZtK1ZzPGawrz
-	 1hMFgG6TWdto3f0n6hWnPs/08MUjzfvkk7mIXR67yZHFOsJH9+he41QmqN35YKTKoKw==
+	t=1796181437;
+	b=YeTq7b0qz84bZ/j2QYdbeQgPj2hLG/8rFD7DtizA7ThaFW1dhO2SpSqXmyW/FuzJrJ2n
+	 h1mCLu6ZG2JnwBnfQbvFkdz06kB9Fs2xBHM6sMtizh4TdK58HjzOwJD3c1CoUbL19gIRP
+	 SWXCYDIZO1Jno6v0HNGdYJtNg5mbJjZKRWMXrcFe9wxNVdHaNNH4xhN48xeha8eYNejjo
+	 KrY12OduRv+tHkTjr40Qekf1nrAV46ppwradw3kUBkowF5NUEMe2E0t0krefEdtcIRTSC
+	 ad0dkLVC8t4esi936FG/+pft6KkpSF0b7qLuCi3WqRCGFH56qCGyyWo//zpNDneX1Fg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181434;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181437;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=d3Z0FrHHOfPPHi9SPPnwSiWMOVN6lfhCJMleU6JNQ8g=;
-	b=DaLCUEn5SnCEFXQDtlfetOt1rczbKmVo2001ZnE3eVot/QrJdYATP9HcNxZ8dtaGn4Pu
-	 R6ExHw3eaHhgCfflWMdf7lDwvxya156EB8jEUHW/RPe+6uh5rbs+8nCyX/XbGpGLtMWbF
-	 uaV0uDm8O53KBJ811skUaTVWxfImcBnCFZHqGXT9uvdDR0HZ5PnAuDuDvC55ZyToUy9IJ
-	 9IjLGRJZMlVDrzTZ2fqZc7gyoWhmymFRHfr6xaibeK5i4orenYoWcykenLsJ+Ch3QkIfx
-	 Y4FcPWk2skQp5lEwkgX5djeMehQYm1Aa91MIDC5EmLdmYYFE+XBaBVEogtJAxdK1TpQ==
+	bh=uRKVFexIHbeOvAJX+/xV62ZC0/ShH6eFI+m0GfOc2zY=;
+	b=fRqiSAPPZgd/D8sCME7uBSJvv5B+BuYfJwq+iaPbtwq/RuWDwYRG7ABy9KoEjU0hDrwd
+	 PMgcTb4cdPkokeXR5FSVMfiUgi/lD1X5jIJIm/ciKmbugOC9wNhSjLsToGD5x6eonlocx
+	 Je1XIuuajx/HjrTdMBnn4F7d0x/vCntCG46la7x2olKrwIx7gPiRog7EIox2DNIAsF6iz
+	 SHHgOG7E8T1aiIdnzexlWhQ+aOYDfQM5hBpkZNiqNfMzHk9eTxgdEfGYDy0+QiBq1D1j7
+	 D6dv0qtwPxP+KOZ+aT4UTfkrxguHKKIcaaUzI0tdZqvXzIkjxmbtzHetTLDhnM6ttxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXEWo5gu;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwBq6RQF;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE63E606A6AE
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE63E606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A523860A2622
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A523860A2622
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TXEWo5gu
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4aa5833c263so11964493f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwBq6RQF
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a9be758734so7949271f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181432; x=1796786232; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181435; x=1796786235; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=d3Z0FrHHOfPPHi9SPPnwSiWMOVN6lfhCJMleU6JNQ8g=;
-        b=TXEWo5gunYqwFJT0ha0KPRglo97Cn36C6INkLBT9VowxGZRKutlDNdE2hUV3svjgff
-         NGTU++QC/4nsaTP3ubvqjl2imr3cxYq5PfDpiKsQ8Ei//QTuJjf/tyW05E1fX4TJhuJ1
-         kdyKPJX/3oLKe6C2SRFLqPJkVzBPizLuzbkY0/rTzh7gkYpzK9/1DfpO3ButbtLFeEVq
-         JtupZVa2YMisJUPhmFLpAkMN2axENZgrBfzDgYjlLYmSIw/SpLmv/qOGjq7l7Y17bcuq
-         Qj3GPUF7RlLvx+EPm/td1CJIs04ulnx2iJ4S7bEyeVXqxgyPvUOks2WrGP3NwyG5x7Tv
-         mFjw==
+        bh=uRKVFexIHbeOvAJX+/xV62ZC0/ShH6eFI+m0GfOc2zY=;
+        b=mwBq6RQFWRhaGLu8evhSt6VKT4Wi+240EqJfDm13ApRFepdzM0zSPLsX/NSSe1BAFK
+         mxvtrsYnk8kVFU2HUviWlml44CBScWg5CAtFF+pdeYEYdB8BmvpN3laNBgAZk0CtIPst
+         AVtKvsT5wwu3+sHGkcp+MgE2ds967U1FgGtbcPbIz4mu4UI8rN6UIrXe4bZ8kKMT/iWq
+         H4T+Lgh/5Jr0fwaW/IUfcHXI6P5lbfXC9KR41B7nDs7yqNQMLGZCKK4x+5Y6ClVmVDnl
+         9wI9T9RQnrDcsvRinNU24tqsZqHPmPHihAt1QwjwWGBj4YnG6hDKHr32zTS8/2sN6Z8I
+         8fZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181432; x=1796786232;
+        d=1e100.net; s=20260707; t=1796181435; x=1796786235;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=d3Z0FrHHOfPPHi9SPPnwSiWMOVN6lfhCJMleU6JNQ8g=;
-        b=F0d6ygeesBG1cRenvuv48E4iKmR/ftTRpmSiiAFr8mm7ILgiiPrfvVwYfyA339DN51
-         37Ei4RKdjmy1Y1+WMfwZBcsZsE0EJsunwecZXb2KV+LYwdIhwiG6Q/JsKhVm3nTC0flW
-         WtBRN4sDJfulClTdCF0S8Xm7ciGc91behejggvXzsXBBwUVBEsS4VChNs4Xz5z8ozgLF
-         kM219qLH+AhXzpJmifZ6F/a9StEjPTi/pTBGzUjFxDx+991y1IEwI4xd8ncD6Xvs49fb
-         chLTNdr7zZLjYJpOGNwpkeVX49vmCL/woMSYoyyW//8P/1X78wkjpXydgz7l003AzzVh
-         wS4A==
-X-Gm-Message-State: APuU4Z/eZgWWOR2AjrWXXBIlWJuchywxM+B5OtKhCVVAhy5d1Crk0zfD
-	6ekXLJDfh6u158ddzaDQ+zwEZylnP2vW7LV/jbhVLVQ9T+XvLm0ldYsimRIFIkQwMsIuaCLw
-X-Gm-Gg: AZFdTZdpwcgOj2+X46xXmerPHtZTt/5yQJImA0oAMAHJHQ6FA0gJtW4cDquLaI/s8pq
-	31JaZwEVV/kDjeCOqxr2EeAHBiT0msrFeDCSmvtr4uZImTHLotl+S00BhjDe1tZR2AuXQT99+Hw
-	DTmalK/Xok5KeJYpr4k0QY6EjDa+0Jh5kAAx0LJxv5+ED/3K46dYyhQG9Upk8RF2Ut59vRcB65+
-	jRIKzVoarjidAxCksjvW9S7LtyNMCHHzC3ZJKVt6U7ks8pI7Dk6xs60qp3LjHpn/8PZBGqxQTGU
-	NyKfVzAAp1xZzNAkLwdLsjYiTJd43wCDp33REy70rf16pcW/UQuBCE+QvFrcj8f8DI1vU9pzm4M
-	G5Kmt8WOWkBYi8MZImLWXbHSWswvP+YxbXVa6eqwQ9KG6HWcPlEuWf4gUs+t5/Edk3sd7ttEnIf
-	7O5tVf4SCM4yRmx+rs88fyUhfjQ2kc+JcQX5jecmYoQsN2Di2Vq0SVJSGgqUKVU5dHOCN41hWCU
-	bXt5NjQntDuw9zgbJ4KU5697WDvjbkvGFIkcUh6F/kM/lwDbbhtRIt+KBeyDEyMz8yofRkqokvH
-	0AFrTfO2MnZ11hhK3/k+TlA1I3KYkNLzYh3XZw==
-X-Received: by 2002:a05:6000:3101:b0:48b:118e:7454 with SMTP id ffacd0b85a97d-4abb36785admr76976681f8f.31.1796181432340;
-        Tue, 01 Dec 2026 19:17:12 -0800 (PST)
+        bh=uRKVFexIHbeOvAJX+/xV62ZC0/ShH6eFI+m0GfOc2zY=;
+        b=t+W5tZnMj8Kjcwj7SZG5gqF/gsA5/0ZyS49zTgNkGMJxQ/9W1BiBWKxoBFMPcvWZ5A
+         ruNmrGXeQ4s4FN5CmX5qtuRLq1bP4kRJnqyejTgQywdOC9EhxqybfAdb9U9esbNsMyRy
+         K1paZi3AkSYcXKGwsPWXtPQJiP629bPahZ2Kyina+D07NmlVuHOo+Tmrinkq7bV0yy/Z
+         J6G8YrxQ0iDb524wrs1q9ewifB6KKwYCGe3S/snw2GswjVlm4tN6YrS0cYrjyStmIiW1
+         nOcPSYFeuPgBzWd/BPFhNetucC5UBFWVzX8wpm+0SA90bVSBLFaih2fYS7Hveqa9vTy5
+         60wg==
+X-Gm-Message-State: APuU4Z+HukT83Bh01cicX4s7CHJt+/RwIZ+nw1OmwOYCAxE4Y9ip4Pzf
+	8wwTklLnjq4gPG/Yu9jQtcWgNQeDHyKPgs0escrVhSZ9f1SB3lHyuyE4rcKhiD8wqeLzZUVH
+X-Gm-Gg: AZFdTZdpRcFUI3kmjeiRCUmg8tM/mAPo7oJydZ74P25GYAW3c7mo5J9AUB6AiuFbNG/
+	4S8igrc6zl+KLelTR4eUXqAW52SkfRvScJmL08vgx43Tvr+6ag3Qelj+LDAEltZJ/9cERhpT0/5
+	hpaXYIZh3FC3ySLgGi6mBJv4/8tFYpGlph6rW6xEvtRx5wLgzhWpNLYV4D/cLyZbFh1bGAhXvhK
+	wD/snwbJ0ch4XJ/E6OY7sR7IynNTR1LfuO5SVpm2iiVqR2HvZjTh0rDq5W0+/Bwv+VlZotkS0md
+	rn/xtHNVBzSzS7p3Ybe1+roPJQs1+bhGgLaEP4qMkyR8SwwOud9VcsbBh71wRBCFco5FEcb3m1q
+	kxVlC3kI4tlQqqBf44IRWYVRQopTLBzUOq64mZH1OEHPfh6GnO+pUbAHiK/XcxmABs7eJ/zl/Zz
+	hrabAThR6xgPOK30Q2jp3/uaDsPDPxvFQ6SS1BCYqgmdh6/9GB1iE377NDwx+YVn/l8dMeAdxxi
+	VO+rtWuJUCPnCyVHa1BtoQTUT4wjP+W14lFQO3DEaLCUbw+WqLOIVpDRk+VTEThU6M6vdFg5iOf
+	gUyemxUW+1I37O/Dg9H4XTSpFf8WPhJtwVw+zw==
+X-Received: by 2002:a05:6000:4205:b0:4a5:a777:b5d5 with SMTP id ffacd0b85a97d-4c0c6c33d55mr30451760f8f.55.1796181435212;
+        Tue, 01 Dec 2026 19:17:15 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.10
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:11 -0800 (PST)
+        Tue, 01 Dec 2026 19:17:14 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
+	Philipp Reisner <philipp.reisner@linbit.com>,
+	Lars Ellenberg <lars.ellenberg@linbit.com>,
+	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
 	Jens Axboe <axboe@kernel.dk>,
+	drbd-dev@lists.linux.dev,
 	linux-block@vger.kernel.org
-Subject: [RFC PATCH v2 07/13] null_blk: Size the nullb_page bitmap for PAGE_SIZE_MAX
-Date: Wed,  2 Dec 2026 03:16:28 +0000
-Message-ID: <20261202031647.1690622-8-ericcurtin17@gmail.com>
+Subject: [RFC PATCH v2 08/13] drbd: Use PAGE_SHIFT_MIN in preprocessor checks
+Date: Wed,  2 Dec 2026 03:16:29 +0000
+Message-ID: <20261202031647.1690622-9-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
@@ -101,40 +105,64 @@ Content-Transfer-Encoding: 8bit
 
 From: Eric Curtin <eric.curtin@docker.com>
 
-With arm64 boot-time page size selection PAGE_SIZE is not a
-compile-time constant, but struct nullb_page embeds a bitmap with one
-bit per sector of a page plus two flag bits.
+With arm64 boot-time page size selection PAGE_SHIFT is not a
+compile-time constant and cannot be evaluated by the preprocessor.
 
-Add MAP_SZ_MAX, based on PAGE_SIZE_MAX, and use it to declare the
-bitmap. The runtime logic (NULLB_PAGE_LOCK and NULLB_PAGE_FREE) keeps
-using MAP_SZ, derived from the actual page size, so the extra bitmap
-space is simply unused on smaller pages.
+Check the AL extent/bitmap block relationship in drbd_actlog.c and the
+DRBD_MAX_BIO_SIZE limit in drbd_int.h against PAGE_SHIFT_MIN, so that
+the build fails if the assumption could be violated by any supported
+page size.
 
-No functional change for compile-time page sizes.
+Drop the "ambiguous BITS_PER_PAGE" #error from drbd_bitmap.c. It
+compared a macro against an expression of PAGE_SHIFT in #if, which can
+no longer be evaluated, and it only guarded against a conflicting
+definition of BITS_PER_PAGE in other headers.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/block/null_blk/main.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ drivers/block/drbd/drbd_actlog.c | 2 +-
+ drivers/block/drbd/drbd_bitmap.c | 4 ----
+ drivers/block/drbd/drbd_int.h    | 2 +-
+ 3 files changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/block/null_blk/main.c b/drivers/block/null_blk/main.c
-index ec0d7ba4d938..f5a02a861daf 100644
---- a/drivers/block/null_blk/main.c
-+++ b/drivers/block/null_blk/main.c
-@@ -46,6 +46,7 @@ enum nullb_device_flags {
- };
+diff --git a/drivers/block/drbd/drbd_actlog.c b/drivers/block/drbd/drbd_actlog.c
+index b3dbf6c76e98..086b8efce9ae 100644
+--- a/drivers/block/drbd/drbd_actlog.c
++++ b/drivers/block/drbd/drbd_actlog.c
+@@ -277,7 +277,7 @@ bool drbd_al_begin_io_prepare(struct drbd_device *device, struct drbd_interval *
+ 	return need_transaction;
+ }
  
- #define MAP_SZ		((PAGE_SIZE >> SECTOR_SHIFT) + 2)
-+#define MAP_SZ_MAX	((PAGE_SIZE_MAX >> SECTOR_SHIFT) + 2)
- /*
-  * nullb_page is a page in memory for nullb devices.
-  *
-@@ -60,7 +61,7 @@ enum nullb_device_flags {
-  */
- struct nullb_page {
- 	struct page *page;
--	DECLARE_BITMAP(bitmap, MAP_SZ);
-+	DECLARE_BITMAP(bitmap, MAP_SZ_MAX);
- };
- #define NULLB_PAGE_LOCK (MAP_SZ - 1)
- #define NULLB_PAGE_FREE (MAP_SZ - 2)
+-#if (PAGE_SHIFT + 3) < (AL_EXTENT_SHIFT - BM_BLOCK_SHIFT)
++#if (PAGE_SHIFT_MIN + 3) < (AL_EXTENT_SHIFT - BM_BLOCK_SHIFT)
+ /* Currently BM_BLOCK_SHIFT, BM_EXT_SHIFT and AL_EXTENT_SHIFT
+  * are still coupled, or assume too much about their relation.
+  * Code below will not work if this is violated.
+diff --git a/drivers/block/drbd/drbd_bitmap.c b/drivers/block/drbd/drbd_bitmap.c
+index 65ea6ec66bfd..7d715dcaf982 100644
+--- a/drivers/block/drbd/drbd_bitmap.c
++++ b/drivers/block/drbd/drbd_bitmap.c
+@@ -473,10 +473,6 @@ void drbd_bm_cleanup(struct drbd_device *device)
+ #ifndef BITS_PER_PAGE
+ #define BITS_PER_PAGE		(1UL << (PAGE_SHIFT + 3))
+ #define BITS_PER_PAGE_MASK	(BITS_PER_PAGE - 1)
+-#else
+-# if BITS_PER_PAGE != (1UL << (PAGE_SHIFT + 3))
+-#  error "ambiguous BITS_PER_PAGE"
+-# endif
+ #endif
+ #define BITS_PER_LONG_MASK	(BITS_PER_LONG - 1)
+ static int bm_clear_surplus(struct drbd_bitmap *b)
+diff --git a/drivers/block/drbd/drbd_int.h b/drivers/block/drbd/drbd_int.h
+index 48b45c3142f7..2db7f596a68d 100644
+--- a/drivers/block/drbd/drbd_int.h
++++ b/drivers/block/drbd/drbd_int.h
+@@ -1261,7 +1261,7 @@ struct bm_extent {
+  * A followup commit may allow even bigger BIO sizes,
+  * once we thought that through. */
+ #define DRBD_MAX_BIO_SIZE (1U << 20)
+-#if DRBD_MAX_BIO_SIZE > (BIO_MAX_VECS << PAGE_SHIFT)
++#if DRBD_MAX_BIO_SIZE > (BIO_MAX_VECS << PAGE_SHIFT_MIN)
+ #error Architecture not supported: DRBD_MAX_BIO_SIZE > BIO_MAX_SIZE
+ #endif
+ #define DRBD_MAX_BIO_SIZE_SAFE (1U << 12)       /* Works always = 4k */
