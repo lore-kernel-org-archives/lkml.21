@@ -1,65 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796190414;
-	b=Ao7HwglxP294Id1Ub5aSSXynSOZHR5z1e/0H6xceHk7aqWZXST8mVza3Kx/DTcmoboIj
-	 IrlL+IbKZqZdrWXUoKGtjcrU7x1TziUlCCjT7XvkSskAJAUZEx75eL+CnXXzpgwigjHEQ
-	 STZ9QMQeC2pWbReGmmmQ+JH/h9G/9R6d5rUXptud60IbnCi2gHBGX7zkzMFbrV4KjU4jx
-	 qvaijKXX7NQz7w9BAIOi5D7iJYdl6Pw4m3KARJynZKFTe8XQFBPcNvvNuETkXV30N7vHD
-	 KaudKG6gTK66tJaJkSTX5E4g9/mAdEdXeriY5O/l1uMkyT4YXLhugH8Db4i/NMtZ8RQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190414;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:
-	 X-ZohoMailClient;
-	bh=NJiuJzkNuWss7+qLhP4f0QTDRzpQXzuQzdbMpVn1VtU=;
-	b=Une/yTbROy2DQ7atEY7hVpFU8UzzRtgEWmTPpRbC+uRyUkYOpohypEjdQWcZzHt2FrIH
-	 etiLKnrRjKozgte0m3J1cdcl23ACE+dFqfj37YGRThgeMUiSCo4dtpQxz3KzZTaw4SPPz
-	 rfN5PjyEaVrXS9fLv4mrFrebiwzpokFZxs7K4BkH7+Ch8VhVqGX8Udl6Ne2c2D9bXhrsf
-	 GGeZBatlrxgWk6UomTRbRraJiPKUf5u2GouUrhs32Xnke1VPMtubZbyo4DrdZgzLwaLIi
-	 1nufsHcgrU8a9PIMpMLFxaOMtc5adcrUEIarKxno3RjegucFlk84k+wUlupZBmOWaGQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ODtzhAOC;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.106
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796190419;
+	b=M4sYkYYo2SJ5Hs8CGO59I0AXatBBEAiIKlfBCjVG4jHWdqeEkidHi2Kb1PMMvOu3mrvg
+	 +qvH13JpAPnCAdIxHaaib16/SZI6XaxkxmH6Nw9zZcsxubliJjYBsNPCmQUBpCmi4Fp4V
+	 77nh3M+v+kDtqgYw1LtEFgzDGXYTsMSWB4btHa3R2clnoFcb5+qeDCFmJ0Icwwcyvjpim
+	 h06CEQWqNF+lfMf+P8UIe1+F1CSd8rY6p59gM3mg3Kn/J3vaTg8fXlpPdXQI+2LrcHhnm
+	 xhggj8mmHv9jjPJupPgiNEEBtZTOhCLCZonlbOkXiNRLdLnszHVyjjtRUTtN1rPJvzw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190419;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WzMzgZkwgtUOKvXsrcpN8QvmuMwdydZt3907Ku1m9+M=;
+	b=HfWYEpKXv1gwMJTKUhZ4mFBlcWJ9FnkUcvIOTiIMp3OHxE34DlwsEQugQ9iC3qfUydBM
+	 yAnVk8xhhLNTOuZ6N4s6/TDI4+O/ir+BkTdwc/XeVRuKfvOIUeMZvONtHkCvb186LBkCO
+	 DusRVlbYTrsYf/B8oOOJqi712rqjfWBfOVtTrhqCKzFHhEYN7K8F3pUVMelXvQTPd0G47
+	 rQyjwbqfd6krzZaYkZiKIZk0YwqNv+tNNQZJ4BTJRJnqNXGJUi3OQ9RT4wyGJCXG109aa
+	 VHvOu9X7pYJTJpQnbvrgKonBMRw+/8JwCrNjL7N39hTAYV/AeNcgPM//xRT2E8VwwMg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CV6BgFQl;
+	arc=none smtp.remote-ip=91.218.175.106
+Received: from mta0.migadu.com (out-106.mta0.migadu.com [91.218.175.106])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62A24606A330
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:46:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62A24606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5726606A6AB
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:46:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5726606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=ODtzhAOC
-ARC-Seal: i=1; a=rsa-sha256; t=1796190348; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=AYdHg9vtzb9oVK7px9g/bF7w1/bZ1umiRSLseYgdWKBwU/L6r8Wb50FFCBqCpAQ5UKI3YkzVgGIU+9keL5sH7hSvxhXEyDEACMItZVGVtmYLftsM/YHvuYsLGHfrX0n+Ufb85/+kF17rvmlmDzn4jw4XzUss0e5v0zASx4w7GIo=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796190348; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=NJiuJzkNuWss7+qLhP4f0QTDRzpQXzuQzdbMpVn1VtU=; 
-	b=N45BWqpbyR8Dh+FeRyd5BukxAw7ft8RgPh1NkvoXPOsc2s86i7Po9XZ5UGV+SopH5ihVNcCCX0l3d4d0BhaQX/7DvPap9Mdlg/7JLUg1x0fkZSGvEkINy/xxgbPArR1YPLyydIdLnyUW0vGn7UOi0T+7/wTmDitHaIydXH7Fnhc=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=sebastian.reichel@collabora.com;
-	dmarc=pass header.from=<sebastian.reichel@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=ODtzhAOCNV9YjlH7jO8pm1PNuaUaRece5AhCwGKi056auRBydLcDAknXLMhR44BFFLQfeSVKnN0uxveHuQblW0dnEWxA0ufnjbgRgRnsez5n6WMkieEhI0sLjkjGHunTEhKHL45NznqjmRjGSuZguPVQGHwXyRllM8RN558Xduw=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=NJiuJzkNuWss7+qLhP4f0QTDRzpQXzuQzdbMpVn1VtU=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 179619034585223.546286848357;
-	Tue, 1 Dec 2026 21:45:45 -0800 (PST)
-Received: by venus (Postfix, from userid 1000)
-	id 2AB64182057; Wed, 02 Dec 2026 01:28:05 +0100 (CET)
-Date: Wed, 2 Dec 2026 01:28:05 +0100
-From: Sebastian Reichel <sebastian.reichel@collabora.com>
-To: Xia Yan <yanxia@cmss.chinamobile.com>
-Cc: vkoul@kernel.org, linux-phy@lists.infradead.org, 
-	neil.armstrong@linaro.org, mani@kernel.org, heiko@sntech.de, p.zabel@pengutronix.de, 
-	ayaka@soulik.info, kishon@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, yana06070@163.com
-Subject: Re: [PATCH v2] phy: rockchip-usb: fix reset control leak
-Message-ID: <aw9loPglDzKaZI6u@venus>
-References: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CV6BgFQl
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=7RljXyjtzQG6xuR0lSXk2b6Ue52rT/dlC7Vy/gUjVPM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796190412; v=1; x=1796795212;
+ b=CV6BgFQld0cpT1mmeYJZVT3pQ1XCaytBNWLovxRe2kQzNS/DQSj76Q/hsPa7EMSr68KtQH4d
+ bcaWzTw94O8RTZpjiPvXFC/j4RoSC/hRBCEUcsNGwpWB034+78qLGBXcjXmHKkQe7ZmrLW8McqY
+ BKd+Fua8TafVorNRrxaUlUxs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id ce7d225b4d4545f3;
+	Wed, 02 Dec 2026 05:46:52 +0000
+X-Mizu-Trace-ID: ce7d225b4d4545f3
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 13:46:34 +0800
+From: Hangbin Liu <hangbin.liu@linux.dev>
+To: Andrea Mayer <andrea.mayer@uniroma2.it>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	Hangbin Liu <liuhangbin@kylinos.cn>,
+	Justin Iurman <justin.iurman@gmail.com>,
+	Stefano Salsano <stefano.salsano@uniroma2.it>,
+	Andrea Mayer <andrea@common-net.org>
+Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
+ for SRv6 End.X
+Message-ID: <aw-wNnf6Bz0AbFF6@fedora>
+References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
+ <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
+ <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
+ <aw42oTMEOCMvC22o@fedora>
+ <20261202043855.92f9711185e07636c42a669f@uniroma2.it>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,129 +76,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="qcj7qd5d2mbkynpt"
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261201082805.50160d227cb63d84.patch@cmss.chinamobile.com>
-X-Zoho-Virus-Status: 1
-X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/296.168.99
-X-ZohoMailClient: External
+In-Reply-To: <20261202043855.92f9711185e07636c42a669f@uniroma2.it>
 
+On Wed, Dec 02, 2026 at 04:38:55AM +0100, Andrea Mayer wrote:
+> > [snip]
+> > > > Hi Andrea, The changelog line is getting extremely long. Please let me
+> > > > know if you'd like me to split this into smaller pieces. Thanks a lot
+> > > > for your kind review.
+> > > 
+> > > To me most of the changes look tied together. The new helpers are
+> > > added for the End.X elements, and without the End.X scenario their
+> > > End.X parts would have no user.
+> > > 
+> > > One part that could be split out is the read back of the route in
+> > > the probe. It also applies to the End probe, which is already in the
+> > > tree, so it could be its own patch, before this one.
+> >
+> > Sorry, which probe do you mean? I didn't get.
+> 
+> I mean the read back in __test_kernel_supp_or_ksft_skip(), the
+> "route show | grep" after the route is added. It also runs for End,
+> while the End probe in the tree, test_kernel_supp_or_ksft_skip(), adds
+> the route and does not read it back. This was about your question on
+> splitting it into smaller pieces.
 
---qcj7qd5d2mbkynpt
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH v2] phy: rockchip-usb: fix reset control leak
-MIME-Version: 1.0
+Got it, I will split the test_kernel_supp_or_ksft_skip change out, with
+rename the sub-function to check_kernel_support. This could make the new
+patch smaller.
 
-Hi,
+> 
+> > [snip]
+> > > > +	case "${op_type}" in
+> > > > +	"psp")
+> > > > +		sid="${LOCATOR_SERVICE}:${adj}::/32"
+> > > > +		devname="veth-rt-${rt}-${adj}"
+> > > > +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
+> > > > +		ip -netns "${nsname}" -6 route \
+> > > > +			change unreachable "${sid}" \
+> > > > +			table "${LOCALSID_TABLE_ID}"
+> > > > +		defer ip -netns "${nsname}" -6 route \
+> > > > +			change "${sid}" \
+> > > > +			table "${LOCALSID_TABLE_ID}" \
+> > > > +			via "${net_prefix}::${adj}" dev "${devname}"
+> > > > +		;;
+> > > 
+> > > This case changes the underlay /32 into an unreachable route and
+> > > restores it in the defer. As in the next-csid,psp case below, an
+> > > unreachable route for the exact address, e.g. fcff:4::2af1, would
+> > > leave the underlay /32 as it is. Or am I missing something?
+> >
+> > The psp and next-csid,psp use different unreach route
+> >
+> > psp use fcff:4::/32 or fcff:2::/32
+> > next-csid,,psp use exact route like fcbb:0:42a9:20a9:: or fcbb:0:20a9::
+> >
+> > The previous routing on rt3 for End is
+> > fcff:4::/32 table 90 via fcf0:0:3:4::4 dev veth-rt-3-4
+> >
+> > I changed it to unreachable so End.X doesn't read the nh via it.
+> 
+> I asked if I was missing something on the psp case because the two
+> cases of the same function do it in two different ways, and I was
+> wondering about the reason behind it. In the current setup the /32
+> and the exact route give the same test results, the difference is in
+> the effect: while the End.X tests run, the /32 makes every address under
+> fcff:4::/32 unreachable on rt-3, e.g. fcff:4::e, the End SID of rt-4.
+> The exact route makes only fcff:4::2af1 unreachable, and the underlay
+> /32 stays. For the reasons above, I would have used the exact SID in
+> the psp case too, as you rightly did in the next-csid,psp case.
 
-On Tue, Dec 01, 2026 at 04:28:05PM +0800, Xia Yan wrote:
-> rockchip_usb_phy_init() acquires a reset control from each PHY child
-> node but never releases it on probe failure or driver detach.
->=20
-> The leaked exclusive control prevents a later probe from acquiring
-> the same reset. Since lookup errors are converted to NULL, subsequent
-> PHY reset calls silently skip the hardware reset.
->=20
-> Move the lookup after devm_phy_create() and use devm_reset_control_get()
-> with the PHY device. Its firmware node is the original PHY child node,
-> so this keeps the lookup on the same node and releases the control
-> when the PHY device is released. Keep the existing handling of lookup
-> errors.
->=20
-> Found during review of reset-control lifetimes.
->=20
-> Build-tested the driver object directly on x86_64 with W=3D1 and reset
-> support enabled. No ARM or hardware testing.
->=20
-> Fixes: 0f74ab59ce87 ("phy: rockchip-usb: use rockchip_usb_phy_reset to re=
-set phy during wakeup")
-> Signed-off-by: Xia Yan <yanxia@cmss.chinamobile.com>
+I see. I will use the exact route.
 
-devm_reset_control_get() is deprecated in favor of
-devm_reset_control_get_exclusive(), so it makes sense to directly
-use the second one.
+> 
+> > [snip]
+> > > > +test_kernel_supp_or_ksft_skip End psp
+> > > > +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
+> > > 
+> > > Here the helper exits for End and returns for End.X when the action
+> > > is not supported, but its name says that it skips. In v4 the probe
+> > > was inside this helper, while in v5 it is on its own, in
+> > > __test_kernel_supp_or_ksft_skip(), and returns on every path. Could
+> > > the probe be renamed, for example to check_kernel_support(), and called
+> > > directly by the End.X line, as check_srh_match_support() is? Then the
+> > > helper could always exit when the probe fails, and the test results
+> > > stay the same:
+> > > 
+> > > 	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
+> > > 	# the action with the flavor is not supported.
+> > > 	test_kernel_supp_or_ksft_skip()
+> > > 	{
+> > > 		local action="$1"
+> > > 		local flavor="$2"
+> > > 
+> > > 		if ! check_kernel_support "${action}" "${flavor}"; then
+> > > 			exit "${ksft_skip}"
+> > > 		fi
+> > > 	}
+> > > 	...
+> > > 	test_kernel_supp_or_ksft_skip End psp
+> > > 	if check_kernel_support End.X psp; then
+> > > 		HAS_ENDX_PSP=true
+> > > 	fi
+> >
+> > OK, with this, the End is the only caller of test_kernel_supp_or_ksft_skip().
+> > Maybe let End also calls check_kernel_support and exit directly? e.g.
+> >
+> >  	if ! check_kernel_support End psp; then
+> > 		exit "${ksft_skip}"
+> > 	fi
+> >  	if check_kernel_support End.X psp; then
+> >  		HAS_ENDX_PSP=true
+> >  	fi
+> >
+> > If make it shorter
+> >
+> > ! check_kernel_support End psp && exit "${ksft_skip}"
+> > check_kernel_support End.X psp && HAS_ENDX_PSP=true
+> 
+> In general, I prefer to keep the logic in functions. Here,
+> test_kernel_supp_or_ksft_skip() would stay for End, and the End.X if
+> would go in a small function that sets HAS_ENDX_PSP, as
+> check_srh_match_support() sets HAS_SRH_MATCH:
+> 
+> 	# Set HAS_ENDX_PSP when the kernel supports End.X with the PSP flavor.
+> 	check_endx_psp_support()
+> 	{
+> 		if check_kernel_support End.X psp; then
+> 			HAS_ENDX_PSP=true
+> 		fi
+> 	}
+> 	...
+> 	test_kernel_supp_or_ksft_skip End psp
+> 	check_endx_psp_support
+> 
+> Your if blocks are shorter, and it is a matter of taste. If you prefer
+> them with check_kernel_support() alone, that is fine with me too.
 
-Greetings,
+I will keep it with your style.
 
--- Sebastian
-
->=20
-> ---
->=20
-> Notes (rockchip-v2-20261201):
->     Changes in v2:
->     - Drop the stable Cc as requested by Manivannan Sadhasivam.
->     - Use devm_reset_control_get() on the PHY device after devm_phy_creat=
-e(),
->       replacing the custom reset_control_put() action from v1.
->    =20
->     v1: https://lore.kernel.org/linux-phy/20261115042640.426517-1-yanxia@=
-cmss.chinamobile.com/
->     Review: https://patchwork.kernel.org/comment/27414254/
->=20
->  drivers/phy/rockchip/phy-rockchip-usb.c | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
->=20
-> diff --git a/drivers/phy/rockchip/phy-rockchip-usb.c b/drivers/phy/rockch=
-ip/phy-rockchip-usb.c
-> index c5a2853a63d3..a3adb0a01b85 100644
-> --- a/drivers/phy/rockchip/phy-rockchip-usb.c
-> +++ b/drivers/phy/rockchip/phy-rockchip-usb.c
-> @@ -218,10 +218,6 @@ static int rockchip_usb_phy_init(struct rockchip_usb=
-_phy_base *base,
->  		return -EINVAL;
->  	}
-> =20
-> -	rk_phy->reset =3D of_reset_control_get(child, "phy-reset");
-> -	if (IS_ERR(rk_phy->reset))
-> -		rk_phy->reset =3D NULL;
-> -
->  	rk_phy->reg_offset =3D reg_offset;
-> =20
->  	rk_phy->clk =3D of_clk_get_by_name(child, "phyclk");
-> @@ -285,6 +281,10 @@ static int rockchip_usb_phy_init(struct rockchip_usb=
-_phy_base *base,
->  	}
->  	phy_set_drvdata(rk_phy->phy, rk_phy);
-> =20
-> +	rk_phy->reset =3D devm_reset_control_get(&rk_phy->phy->dev, "phy-reset"=
-);
-> +	if (IS_ERR(rk_phy->reset))
-> +		rk_phy->reset =3D NULL;
-> +
->  	rk_phy->vbus =3D devm_regulator_get_optional(&rk_phy->phy->dev, "vbus");
->  	if (IS_ERR(rk_phy->vbus)) {
->  		if (PTR_ERR(rk_phy->vbus) =3D=3D -EPROBE_DEFER)
->=20
-> base-commit: 9a0dd2a09484e5ba45eb8e6ab58c0effe18703a3
-> --=20
-> 2.43.0
->=20
->=20
->=20
->=20
-
---qcj7qd5d2mbkynpt
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEE72YNB0Y/i3JqeVQT2O7X88g7+poFAmsPZhEACgkQ2O7X88g7
-+pp6BBAAiZ6c7Zou1j/3Ydx/PTjA9Sp0Dp2q+U5UuJ+0JyqgcLCUHC9gpfhQR0C+
-3UU1l57voUUYr6VVFdhW7owqBlYez5kba01JJVVOWFt7V5wi6g4UPxtcOgf+tUlB
-j6cbu2mw+DQM0wtDcRC8JvODmS8/UUVrNcleljYVozIkb84hxtlfvkAW3sMukty2
-z3r5NWtBe9BXEsgevrCmVqgXFA6xXCSHV43J4VaITJk3+8u9bmt2D/UQHJaI7vfc
-x3xqPLLy6uaS9XavAlYw8uDwIYdou9xozXAJHLfCZ13138XTWmyp0QU8ONzECBiW
-50WSBL6QOSO0Uhfjz3PoUutD5ltPVPlAjCOTGC5PJ/X7qwXs6bHyW1HehCDXULNV
-kr7ll6vn1hFvijhMycnZ3nNA4czRWQC3DfuDDmKzbVKkAC6dbSfXCFwAC7NfzS1A
-F+Y/RyZmsl1X/ueDMXymPCQxTEsNFvzsnfL8x6D298Te5CyN69UbV1LYuLve7bgZ
-H6gWNUt9TmrzQZTMDK1y/3UNGSXOrW2K1hqhlDtKqkh1hBra/6Vq0oSq97G/tnnY
-TOIxltTAERxj2xc+2A+FIo9sJj2kTqwUTSu07WfQVjqugA9O0aZmwCxm1G/Qd7Bj
-Y3myxftvpJa9IoVFWna+WOZbpmYozfCqtcaEOTk8JGMpNZbjzIA=
-=316v
------END PGP SIGNATURE-----
-
---qcj7qd5d2mbkynpt--
+Thanks
+Hangbin
