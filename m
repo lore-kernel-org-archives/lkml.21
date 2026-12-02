@@ -1,94 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181395;
-	b=fy0ETG7K9RQtuEzMhtkn1ISa1drknsx3eqEon3adhjdW0lri3B8o995kGNfs4/qWSy6B
-	 XDKNyQ/k1GVvn+0k7nza+PvfnXOZwPQZ/VQdpGNKTgG4g/qczC0saOEuuprbcRBN4JKkA
-	 MX+fXJo+XYWCcfngrIKG6CyJZS4UhcEAm5o8gM3qtu7XTHChID9Lkxlf7hep8YtDXnA5X
-	 s6Eu7K6oIZr77fWObNN1ioXmgyslhSTuiiyJ9d4B/bX6EdwA8TySLlZj3hgQlpRsext66
-	 uiLKiGUdGKuThsV56e0XMD1fWA8Ag+yNID9q6hRDLD9jF7ap8dClaLP0P+oOXg7koIQ==
+	t=1796181396;
+	b=VHY9ZCc2tUD+syFZCZvjV0Oh+7BOIX+CEIKDCjGLKqZheSAVBDmlqUHz7K0phMLJnVfD
+	 Hi9McvuNxN1BiKSrDKeoFAG8eu50vRlFfEuys76ovGrUInnoRy+x22JuG9JivJEDvfbbj
+	 Jc0gqYw0J51nNUO3kLgqTQWKC+8+kzUtTkrnmslH3zTSZKlx93Zw5FmFG/M5d3TsdH8xF
+	 JrUneUa7MfVpxwmT6sh+++dD6GsVEhokUGACtA4i9NU2OtgWFVoNzmwlPL2QgnPSANw+D
+	 fnDh5iwttH7HGQE+GAUOBgGP2hil/Odio9JjNPqJHUSoSl/0MBh13Lo1KDdFaxZysqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181395;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181396;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=Ch7s84/4Me4Hq0XDZsx2f1RQA9KmpXNpOCo2rWowgx0=;
-	b=3VxT2k2IZgne93nUCVrtWVfm3JjyjLAKNrl4MgmGbUVnYHcDjLCDuWAx8woG6BAO62B+
-	 5aXxhZ1wuz5CUix1vfZvZ5ibQVOzvr1NXqDCOy6RgowurEpMEJt5OG3CxniqD87v/WqeZ
-	 kXo0Vu4RGJmwEgrcev1uFBeuRMYCsFpihcA45OBgtwoZcgj6sMefl3MzaBnTyh2cr7jSX
-	 VQI6w87gSuDa4POZhEgupDIA67DKyGR/3bBv/cHDKtXEyM8XeTxS1sf+C1DrmwBnlqsn4
-	 Snj13BhzX1vcctEA/6VIOyNId+T3W4EYFOZZ9Y1/ubnef7sUpeB3/JQeAyhLBLlqnXg==
+	bh=0gZjnFlwLNiXwDAD5EDzBZ1+USfRsOPXFxNc1xOO9sI=;
+	b=EG+zpVWhTmM5WPAOY7H33OLkAJKrY74C/jSOuoyyQ+dwCjBhy2mPxEGEaNKSLFNRfAuB
+	 L2Jluxb6QulnPaJ091eeoTTFpRqbgaeqtS7d1juRbXkFMKP7qGSci2vcLFbf6YJDNzBam
+	 Te6sJ3i4XbAUDz0Lf9xEOLzdXJrqUgEotUhMqfDguAAHmknwTcQlBOTK5/P0cpLUX9EBt
+	 +yOiaHBNiKAUuksFD5uqsWvK/EbfORScgG5byTbAmesTt22YCQuPwEmP0OGKBJQBwSPIb
+	 cDSskAMBDJsxmcmd08wN345K2GQEwh5CRQVhWZl5oY4FSRYrMl99MEvf8glWN0z5GiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yH9IB64k;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEyPMR02;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049C760A2612
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 049C760A2612
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3629760A2621
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3629760A2621
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yH9IB64k
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-498f5fa5103so7450732f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEyPMR02
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so7539556f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181393; x=1796786193; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181394; x=1796786194; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Ch7s84/4Me4Hq0XDZsx2f1RQA9KmpXNpOCo2rWowgx0=;
-        b=yH9IB64k57Sb+/Ur9LE4is9Tp9Ro8YXIR/iCBzXcsrX2sNXgtRKYYV5NASomoep7u+
-         Ap7wbZGaWdp+R9WhgRNwDaIbyBTsL7BqkDmxsExyKKhCrWGrGWoEjRb6J1QZ3t6LL7zC
-         0O4LFB8rLJF1tYV3SQX7w4o7X2MqJOqAfP5/F9ZibdSHgVXSjTbHf/SM4Ny7HNtbYmNa
-         qKrahbqnqWA2VH/WSSFkwrTaaQu11fSo/Z1R8io6p3AL66J96Ekia+ur76iDH1qC/DXy
-         EWekc8Twl3YSBwblxIv2X+JuH9vxNNZV2Ru8pvmQtaHaP0CG6EEUj/Qu2wjRxvvK3ncC
-         GwxQ==
+        bh=0gZjnFlwLNiXwDAD5EDzBZ1+USfRsOPXFxNc1xOO9sI=;
+        b=tEyPMR0239mHWNaFr+aXXJcD9pvTyyy7ZzYbUVpaAYjfCE40ETuzh+9BaeJHwVVMPm
+         08y8ZsrQHImw26kZzbvaZk/M2NnFQc8baUKZaJPLv9bM7AGOBTJ92u2TJotRPyu6ImX+
+         Suj2RHIhshswguEAgi6O5plVpFcjYLsqAuDR0nuXhhJZFWlylL9GmGm0DoAqQ6zSCnYT
+         jESF3wHES5YMFUZ99a4Nzbml9jZfTRIF9eqnyQiw7C3Jbb47By+tHc0KjLc7hMszckIw
+         i1TELkp4SyvnknLfpcknM8fuPxMjEbUJE0hG/ZkPNr4HamCVGCaeXo7n/YrMHwvbqTJx
+         GWgA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181393; x=1796786193;
+        d=1e100.net; s=20260707; t=1796181394; x=1796786194;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Ch7s84/4Me4Hq0XDZsx2f1RQA9KmpXNpOCo2rWowgx0=;
-        b=PFQNjDQuZaTyFBte7wPUQ6LJUTktBFESGEJu001kJnJZhYVowq8emZsEiFk8cJsNKA
-         uB5gVTLDZoVH96TJqfezZpmOpgdG11PqkodTO7dEyfh53Gc6g+7xI+fNJy5c67yuXle6
-         5uNTh2okmgwOZdM+YQqMCngcmFz4IU8iX1fPkRG9nuMmn6b5E8S6wikXP3DhZv9aOOxO
-         7X45PEHubB03OktkL7RjdZK+06dy4fqBhX9HamDiB1yEmgAnt20YCPMI4uLnZ2hSqofn
-         GtysZsFpg1EiMuZuHz3PDXVKwDvVt4p5/F6WUVx1aaTbPKNg8BZQH7jY5q1O8P4hjbOg
-         vozA==
-X-Gm-Message-State: APuU4Z//0XFGLpF6Z6hgf3Z9i5LabPuIJihexNzRc6uaJMCHgMplWDrB
-	H8TQDSEdSevWO6JhdFoMKITrotcoPm3oADPS2tiJpr6gyRIEm6Nyk1xO6SgBSM+DoKzk5dfg
-X-Gm-Gg: AZFdTZfBsjCoj5KuVCALL9L7CQp+R63dwuy7cxO6NwaNMGvC40UJ/NhVJYODK0q1QDV
-	+/TQDaT0BR0oeVHOygcar/rrWJBeu/EXoNOE1S/oSbWeDI/RPnslM03GBmn3iZkEkfWmLl6OVxJ
-	UfLqL5bcSGBsyFB5iX74VoGJ8klTnP1IKYf5AYC2qmFpYUk8CbOGWOvCTndegVvYB7HrtTLrt7W
-	rQv1J3xnfF482b7Hkon/AZdTIqdaZto7FRciaU9uIK7tZMCEgdlHDFlR7h03VHzlLlEH+E1cPy2
-	SrKxPvzNuDlXnh41ta0QjxwSXu9PHAF8BsGoRbqRotYUfuqpZYzf1c/cS9Z1GKKoX3rpkkeuovT
-	bgaPirebhjtycz3m7elQmbPYDAf0pb2NJaGeWq6TPQyq0AEdC16NA7wIZUrIKPGVYV1nyWfAAnn
-	9hzPpKU0j4gLXJOOVDBjAB4ss3Eu9YKSFoHRPLpl61/d5ML03IdJty6yzM2XU7SFhom0hQLU49f
-	jKVtWTsOEYgyErkqduTdQWfz9LVFlcc9Bhqh1+kehPHG7KhY/pSjlR9WePN81H1izrkcnP7NiUy
-	jtd0575K/Hjv1svpXroRfeF7bO8JVCCNAmpZ9g==
-X-Received: by 2002:a05:6000:2883:b0:4a7:a52f:a2be with SMTP id ffacd0b85a97d-4abb3678d88mr66997220f8f.13.1796181393265;
-        Tue, 01 Dec 2026 19:16:33 -0800 (PST)
+        bh=0gZjnFlwLNiXwDAD5EDzBZ1+USfRsOPXFxNc1xOO9sI=;
+        b=sKv+gbN0vSVU0pKwOZoY10IN0u3ZDeHotzzpQ89xtMT01Pm+KgoRh3QNYphHsm+BRE
+         ZuP8ld+AIQSb+DZAeZASmQuL8eG4k18MATFTokbrC5dT353Ays6RSvbpc1BzvrbDONRw
+         BPWqhT1VRDoL4477oYQ6GdDf0Usay+DOHZNQe/q/ibeqJArbPiGSjgdNw3CgMgz/q8Xr
+         nVsHdXJ3V38p3XRmL8FVuCvoD0jraQN+0C+QxMe8mbgA5NF5e2VfZcZuKxSeXHu6NOKD
+         mukPhqxLrlTs3oQ95rLVX6tiDeDsG0SZychlUFhm33gHCS+Tm0qgrdtyNq5SC12eqF3X
+         Hlpg==
+X-Gm-Message-State: APuU4Z8Dyjod3sacsnK/gWoH1TZ+OxIRVs0pR9ckU7/6GKmBbrxCTNIe
+	1jGdWW35O/UsAmJu66sixBFmt190pHOzQkL5Gwm6T4MzRBr+toMYX/0HHsrD4cdeh48CI/YY
+X-Gm-Gg: AZFdTZdnUlz6xzlx6w9jTNfV1iMcxDta6hH11nyVR0kjsOXJzN0gHz5KuWo+77U5PvF
+	FQLBppY21VxUQf+wadp2V/A1Vrk9Q1xHcnQXW4MMPOIkspgF47rTU6i2wTeYH6kom3okBYEWlMT
+	wqpI/IAo3xw79UYD9n8yEcfZMbmEusz9bSuIzqKUT9Yu+lWK9p4oeHgVDAPu4Llur6LjLINpg5H
+	3H89zqRMez9NCLSXETpDt3vSvsR9SPBL7Cnf8JTYy9AcTMxIldlOGDKtSZtG9yTAAoDc8yfhl7k
+	3vjTawJZiV0B1TMekj8J6CDnC1rEQIF964TX+a7HdcP3Aouz0q2Sq60hrWzSNcLJ3OsPZdAjxR3
+	OwqB91JqPsFnRQ3le6rY5d5lGHInBBD53p2vE7kAedaFK0y/LkWKRs47PX4XR7+VSrof9l6yclO
+	o53ZGOBsXyxRDVRJIzNUq9bCgATbM3KJWD/G5gVRIdxz9+zKNzEgPl9EeVClWc1O8w5supFhbQb
+	lxIXZO2TKtsuESycKuyAwrSZmJRTSJI1pJDXj4jruui7LcMNcafejRrT6KpXp/DhJETr2YthY3K
+	5AA4U0VEFsVpBTaA/5uHJspmZMRHnip5onv72Q==
+X-Received: by 2002:a5d:5e01:0:b0:492:2b36:a149 with SMTP id ffacd0b85a97d-4aa59ffe3c1mr89132032f8f.25.1796181394536;
+        Tue, 01 Dec 2026 19:16:34 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.16.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.16.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:16:32 -0800 (PST)
+        Tue, 01 Dec 2026 19:16:34 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Alexander Viro <viro@zeniv.linux.org.uk>,
-	Christian Brauner <brauner@kernel.org>,
-	Jan Kara <jack@suse.cz>,
-	Kees Cook <kees@kernel.org>,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org
-Subject: [RFC PATCH v2 21/22] coredump: Use PAGE_SIZE_MIN for the zero-fill buffer
-Date: Wed,  2 Dec 2026 03:15:24 +0000
-Message-ID: <20261202031533.1665444-22-ericcurtin17@gmail.com>
+	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
+Subject: [RFC PATCH v2 22/22] fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size buffer_head arrays
+Date: Wed,  2 Dec 2026 03:15:25 +0000
+Message-ID: <20261202031533.1665444-23-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
 References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
@@ -105,82 +100,76 @@ Content-Transfer-Encoding: 8bit
 
 From: Ryan Roberts <ryan.roberts@arm.com>
 
-With boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so it cannot size the static zeroes[] buffer in
-__dump_skip(), and some fs code must be reworked as well.
+MAX_BUF_PER_PAGE is derived from PAGE_SIZE, so with boot-time page size
+selection it cannot be used to size an on-stack array.
 
-In __dump_skip(), size zeroes[] and the chunk length with
-PAGE_SIZE_MIN. This is the old PAGE_SIZE when the page size is fixed;
-PAGE_SIZE_MIN is preferred over PAGE_SIZE_MAX to save memory.
-
-In binfmt_elf, turn the #if choosing ELF_MIN_ALIGN into a ternary
-expression that evaluates at run time, and define elf_format with
-DEFINE_GLOBAL_PAGE_SIZE_VAR() so that its ELF_EXEC_PAGESIZE based
-initialiser can be deferred to boot.
+Add MAX_BUF_PER_PAGE_SIZE_MAX, the value of MAX_BUF_PER_PAGE at
+PAGE_SIZE_MAX, and use it for the bhs[] arrays in fat_alloc_new_dir(),
+fat_add_new_entries(), __fat_alloc_clusters() and fat_free_clusters().
 
 No functional change for compile-time page sizes.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- fs/binfmt_elf.c | 11 ++++-------
- fs/coredump.c   |  4 ++--
- 2 files changed, 6 insertions(+), 9 deletions(-)
+ fs/fat/dir.c                | 4 ++--
+ fs/fat/fatent.c             | 4 ++--
+ include/linux/buffer_head.h | 1 +
+ 3 files changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/fs/binfmt_elf.c b/fs/binfmt_elf.c
-index bf7f8f47548d..9adec104a211 100644
---- a/fs/binfmt_elf.c
-+++ b/fs/binfmt_elf.c
-@@ -79,11 +79,8 @@ static bool elf_core_dump(struct coredump_params *cprm);
- #define elf_core_dump	NULL
- #endif
- 
--#if ELF_EXEC_PAGESIZE > PAGE_SIZE
--#define ELF_MIN_ALIGN	ELF_EXEC_PAGESIZE
--#else
--#define ELF_MIN_ALIGN	PAGE_SIZE
--#endif
-+#define ELF_MIN_ALIGN							\
-+	(ELF_EXEC_PAGESIZE > PAGE_SIZE ? ELF_EXEC_PAGESIZE : PAGE_SIZE)
- 
- #ifndef ELF_CORE_EFLAGS
- #define ELF_CORE_EFLAGS	0
-@@ -93,14 +90,14 @@ static bool elf_core_dump(struct coredump_params *cprm);
- #define ELF_PAGEOFFSET(_v) ((_v) & (ELF_MIN_ALIGN-1))
- #define ELF_PAGEALIGN(_v) (((_v) + ELF_MIN_ALIGN - 1) & ~(ELF_MIN_ALIGN - 1))
- 
--static struct linux_binfmt elf_format = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR(struct linux_binfmt, elf_format, {
- 	.module		= THIS_MODULE,
- 	.load_binary	= load_elf_binary,
- #ifdef CONFIG_COREDUMP
- 	.core_dump	= elf_core_dump,
- 	.min_coredump	= ELF_EXEC_PAGESIZE,
- #endif
--};
-+});
- 
- #define BAD_ADDR(x) (unlikely((unsigned long)(x) >= TASK_SIZE))
- 
-diff --git a/fs/coredump.c b/fs/coredump.c
-index 82ef9d115999..e9658771c217 100644
---- a/fs/coredump.c
-+++ b/fs/coredump.c
-@@ -1442,7 +1442,7 @@ static void dump_end_record(struct coredump_params *cprm)
- 
- static bool __dump_skip(struct coredump_params *cprm, size_t nr)
+diff --git a/fs/fat/dir.c b/fs/fat/dir.c
+index 0cebcaf82426..3923d68153dd 100644
+--- a/fs/fat/dir.c
++++ b/fs/fat/dir.c
+@@ -1184,7 +1184,7 @@ int fat_alloc_new_dir(struct inode *dir, struct timespec64 *ts)
  {
--	static char zeroes[PAGE_SIZE];
-+	static char zeroes[PAGE_SIZE_MIN];
- 	struct file *file = cprm->file;
+ 	struct super_block *sb = dir->i_sb;
+ 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+-	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
++	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
+ 	struct msdos_dir_entry *de;
+ 	sector_t blknr;
+ 	__le16 date, time;
+@@ -1251,7 +1251,7 @@ static int fat_add_new_entries(struct inode *dir, void *slots, int nr_slots,
+ {
+ 	struct super_block *sb = dir->i_sb;
+ 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+-	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
++	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
+ 	sector_t blknr, start_blknr, last_blknr;
+ 	unsigned long size, copy;
+ 	int err, i, n, offset, cluster[2];
+diff --git a/fs/fat/fatent.c b/fs/fat/fatent.c
+index 2d10a815a579..1b2d925656fb 100644
+--- a/fs/fat/fatent.c
++++ b/fs/fat/fatent.c
+@@ -510,7 +510,7 @@ static int __fat_alloc_clusters(struct inode *inode, int *cluster, int nr_cluste
+ 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+ 	const struct fatent_operations *ops = sbi->fatent_ops;
+ 	struct fat_entry fatent, prev_ent;
+-	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
++	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
+ 	int i, count, err, nr_bhs, idx_clus;
  
- 	if (dump_sparse(cprm)) {
-@@ -1460,7 +1460,7 @@ static bool __dump_skip(struct coredump_params *cprm, size_t nr)
- 	}
+ 	lock_fat(sbi);
+@@ -616,7 +616,7 @@ int fat_free_clusters(struct inode *inode, int cluster)
+ 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
+ 	const struct fatent_operations *ops = sbi->fatent_ops;
+ 	struct fat_entry fatent;
+-	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
++	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
+ 	int i, err, nr_bhs;
+ 	int first_cl = cluster, dirty_fsinfo = 0;
  
- 	while (nr) {
--		size_t chunk = min_t(size_t, nr, PAGE_SIZE);
-+		size_t chunk = min_t(size_t, nr, PAGE_SIZE_MIN);
+diff --git a/include/linux/buffer_head.h b/include/linux/buffer_head.h
+index f8782b719026..dbf1948950af 100644
+--- a/include/linux/buffer_head.h
++++ b/include/linux/buffer_head.h
+@@ -42,6 +42,7 @@ enum bh_state_bits {
+ };
  
- 		if (!__dump_emit(cprm, zeroes, chunk))
- 			return false;
+ #define MAX_BUF_PER_PAGE (PAGE_SIZE / 512)
++#define MAX_BUF_PER_PAGE_SIZE_MAX (PAGE_SIZE_MAX / 512)
+ 
+ struct page;
+ struct buffer_head;
