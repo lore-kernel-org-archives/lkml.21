@@ -1,65 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.128.198.184
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172450;
-	b=km2QoWrFasovbv3gTYaOxgUrYGbBrUPF/oIZo7KGh+ytLmc4N5t6r15tPFxcj3BG1oKv
-	 kaZM6WQEFiY5qMudjxDpipvuALC4xDALAbK2mbGugoRlIFBRBzSVJcSg2NWmPoOJwEDlc
-	 u9kHaiSlqEjqwD+NLDqNIK/F0K7PHiF0Y9uFq2gHC/eYihkh2pxMHThjHbTvW4OkF8m64
-	 P0PhTkXGrCsmYryqibX+J4kUHC//qWR2UyTllNNIdgs+gPKoQYHn3xYC9fd4NNpXEWI1l
-	 hhpfz5cTWRUhHALXU1tjBLBY25vPNRkdNRGk2cP5SshjMymqDpwsL8W+I13Z8EFbQ4A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172450;
-	h=DMARC-Filter:Received:Received:Received:From:To:CC:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-DKIM-Results:X-DNSRBL:X-SPAM-SOURCE-CHECK:X-MAIL;
-	bh=bRNpyu9TkO3hRBCBWq8/6VvUqDHqO+z7rxFPI4ZTexw=;
-	b=41VCmgwHLNh/bbIj5ocokDQVXBkbib24MgApHNwAuHChQPw9yx+16vc3yyUfdWTa92dc
-	 b5K1d2zQretflWukPT35/xhhm4/uohXue2F0fIQ/e/ybWUWUGccfyFYVkKudDFJKEGPbH
-	 kx9STNI+r+iWUg6vL45cnKlmQ+mRopKuPFWd07CSbsZXGADvd3ER+wQ/OwlVIwLm85eLx
-	 CcEqfoJt6GUQOcl58uqlAVihbPb6+13ySSnAtpisZ4MAVkIg/xUG6Y74IUR2N+cfOQkWr
-	 9Kon0WtSpoOXQG5tAxZk8T4W5BkoUhslDGZqmYCHcuv/p7VsnMyv2cw1RIODvx7ewow==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=andestech.com;
-	spf=pass smtp.mailfrom=andestech.com;
-	arc=none smtp.remote-ip=220.128.198.184
-Received: from Atcsqr.andestech.com (atcsqr.andestech.com [220.128.198.184])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796172468;
+	b=zOt8BT5bIZ+HyXBel2ZywNCfmG6zqiOkvjKGIhpzgsSdthFun9S4Inh94gqNcwkhmfIc
+	 r63ZRykhkCVzCa+ypwhC4H+5dn7WQwfjrkETUWZa2+ODg91dTP1+W/bbJdgNirG7XdD0T
+	 6np8T81DhWkDxvs7HXDROLXt8Kz+cYbo68+tKfME5jpQVLI5/tzmmqaZLsgRrZfgWaObR
+	 Zj/CnM8neJicO/L29fwIHcMUwY6FaQvxRFudXtwd9q6F1BNH0z5Y27L/lTiuVAL51N7qs
+	 OrNItTa8JFSbU+JOszusH6X79zZGOhx8HB2oy3ptGNk8Feks62hy5TRQrGpMgxbyOgA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172468;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
+	b=mQfEZemeN+9OY2ZCiJFo/phCiP5+k9TdWmjVBOb1Fhy3PO03By1Hu+Czjwp/Q1h2QzVM
+	 KNXj819XA8PSfZOC7upVxIgjMOfvfv7RDJvSiCbbCrWx7PTiOXmHE4FaGfUqBRW0vFnGz
+	 9wyMqrl97fPyMq5JnU6Ne/9BjY8/3ywd6xdRgQ2n2J4xWIjRi4QAayebBPOnXUN3cc5Yj
+	 82cOjK5FxPQUil+mxndNJHcEY5u3jrxSCC2gMCZY03CPo1l02ePD+L1Qqk6iZmRRtb7tp
+	 tH/vjUHa7JKyJ9Gxd9p5vOJFDvN7j4ZfZgRSXm+QhrngqUdWMynVEA45wI9mxR1HWbA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lfLR3JD7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.172
+Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18539606A338;
-	Wed,  2 Dec 2026 00:47:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18539606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=andestech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=andestech.com
-Received: from mail.andestech.com (atcpcs55.andestech.com [10.0.1.155])
-	by Atcsqr.andestech.com with ESMTPS id 6B20kxx1074139
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 2 Dec 2026 08:46:59 +0800 (+08)
-	(envelope-from cl634@andestech.com)
-Received: from ATCPCS34.andestech.com (10.0.1.134) by atcpcs55.andestech.com
- (10.0.1.155) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.56; Wed, 2 Dec
- 2026 08:46:59 +0800
-Received: from swlinux02.andestech.com (10.0.15.183) by ATCPCS34.andestech.com
- (10.0.1.134) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.1.2507.39; Wed, 2 Dec
- 2026 08:46:58 +0800
-From: CL Wang <cl634@andestech.com>
-To: Linus Walleij <linusw@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-CC: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
-        <linux-gpio@vger.kernel.org>, <devicetree@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <tim609@andestech.com>,
-        CL Wang
-	<cl634@andestech.com>
-Subject: [PATCH v2 2/3] gpio: atcgpio100: Add ATCGPIO100 GPIO driver
-Date: Wed, 2 Dec 2026 08:46:35 +0800
-Message-ID: <20261202004636.1969718-3-cl634@andestech.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202004636.1969718-1-cl634@andestech.com>
-References: <20261202004636.1969718-1-cl634@andestech.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22D8D60A2618
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22D8D60A2618
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lfLR3JD7
+Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-53664b4860bso133446061cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:47:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796172462; cv=none;
+        d=google.com; s=arc-20260327;
+        b=n6wvw+g7UUKW49pCrnWu8hNkV90arXLf830BIC4DF7xx67bRvJ5Lv2Nb9/QrL9P1mf
+         0wEvOVunX9RN+NT1gChMHs7U5GipLms1mwUnqaJOfhAmjkQsy9uy+cKTrsp7fiYjscr9
+         TNkhOxGLAloWy0RIro+a96m4aiNso8wVj8hkjj5hJtk2uOCJx+KWGtmv51YYdbZWdE7t
+         TOp7w6BGUS2TUqgEm4ItZdYnoyFJSj//OmV1cTtcbrq4gzAR35QJDx/mXDFWAb3EOYAd
+         sWLq0lnQEXp2JerfiyGAT5/EBh/EH6x6Zt62CZT4Clan0GrvOXyUc12SYsTpG6s1SMCE
+         K7Qw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
+        fh=1ACTzqVIR66L2uz6zS6HqmMmC2oHaeisKzU/Lox8DEw=;
+        b=FeFOUIlV0jktWNJV8EwWAys2a+4sq0gzOY+0PBSWELoivo0NSYTI2WZUrLNLCtUpxn
+         aCVwIibLGnq2a9MjgHeFBXGByhRD2kFNwq6wp3foF4vIL3/qIKen/hUei7RvyVAQbcwi
+         rEmFCwJS5v3qlcseEuGaVPNusU0ftEVLEkSS5qp7/BN7xhZoU8OsWC/EtYs/712eAKhn
+         5DHe0jVAJMqZKqiwXczPHEol2qk5KbcqDJ6Ek80zZCUJu1dcmWhQF9mo1MTJJa6BbMt0
+         WuZhQENKPBydYotvfExn7e9g1jQzP7load6SfFxx3c62/kOMMyv3uBmQJlDjPXBvsF76
+         CFJQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796172462; x=1796777262; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
+        b=lfLR3JD7G/FbAQ7Q25enRieQFR7gz+UMv0Fk9NIeZgvUC6sLQYnQ24x5Z7eqEjzWq5
+         UxdVl2ryP+ph8tEqy1edIVxhibALr+NxCbSaamfQccRn1yoOaSbOFujv9MRwpb9nQdpZ
+         Yvz5savWuCto8R+UpXIlreSeve2yjN+CxzKaVvJEVDn6KWT3pMTRu9iq1b47s2DcLcKw
+         cHh9cDxQQNTPmdkvY5VQ0sQsGHxzA0JA0w/ZXIqX6OKCTvDTqO8htZ6oz7d5KS8KFW6j
+         oBwjAXn32KTdyOHaKSg1NQwMUOo5i7seAqsp0OiZ1D0PqN3o/yHi5ovIX+wWz7dNiOya
+         ct/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796172462; x=1796777262;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=llJhTPL6z2c1LttEehaDMUJcS2Du3M5DHNEi8f+xCLM=;
+        b=uc0CR2xSn+xICc24Xrl6iF2uIRsVCeAVB8j+bnqQ5III3/koFykyWTkzc2URVkyKGC
+         R85T84Zh4AJWL+SHEupIspoEB8UHLQg6iCPuQ9dCQbSzDY8WZM6ITe+QJ7NL7Yqp5376
+         p43xTYvNkpdRkuEijeiuqVrkIzB6rohsUmVwqGArL5nmNzQs7P2UtrsmDgWGD4wVn7sE
+         0hlVGj8Y0oCUq1OeNOFHn5wvmUK3x8wigjfNa78TSBcl2acooVa/pumdqGWH3Da2uazP
+         Ls7xc+I5hO3ZwvcSM+GY7HAmwKpgnowN5IES6PPsWfAk0ngPBWuKHQfr3giGLI5jVRoq
+         HB6A==
+X-Forwarded-Encrypted: i=1; AL+hErEpE++kZukNa+twdMgexgeQi+UrufsEl5+gOVWcXs/pCtoBGYHcPkAlGQTqlmYMi5NbidoVKJ7n/ijYk/s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1U2KvSdJx26XE3MY23l40rm6ANpiZzYEWCGxy75qXhWJ6NWY/
+	gmi19PzeAsgiBo2vSVmggWag+1ed27PZHBconBh9qAdNFq2CSk2wFoSqGKQZli+xscjjDbSL7tJ
+	GkPhZDOV0hdVM4xk6y5IGkl/cBZOtJEE=
+X-Gm-Gg: AZFdTZf5FW1AJcvLasZvXI2FzdlmzZ2O/GQzOtfM0LiuRNXTmsuXx6GEWeFdnaAJteR
+	mV+t3k67d0nYgOZHIkTpevY8kjGDZJ/yWc8izHVh6mbksYwxKLkSax2Hkh0UZdiXsrYIcHqcoYf
+	leq7BrOVBfUzzyITsrpyXTlYa2wQoJ49i71DQG0HAXh6NSJxFr++a0D8tGAc+L2Dk5UvgeUQRpO
+	iWLQs4dBCfBEuPcSnzNCFJXHyPK4p7mxJElCd9KsKlqgs5TsfOtpvn/ZLmJiBieBqhAHiQbM5vn
+	6NvqEv6hWgqchJthFAKAMIrHGlD8nU8S1Mbisj+DniiWtpc29JzdJtje8sck32VLDSuAtim6O9d
+	yXHa77C1/V//kcRzIsJqczUxKHxPevO1L3lE61c/qXRu46qnT7Oj0U2MnD3QufEANauz1l9Rjib
+	2vpkder/wT2uFGJ8SFkhwN2w==
+X-Received: by 2002:ac8:6906:0:b0:551:53f5:7e4f with SMTP id
+ d75a77b69052e-55d76a269eamr645222151cf.22.1796172462067; Tue, 01 Dec 2026
+ 16:47:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,714 +105,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: ATCPCS33.andestech.com (10.0.1.100) To
- ATCPCS34.andestech.com (10.0.1.134)
-X-DKIM-Results: atcpcs55.andestech.com; dkim=none;
-X-DNSRBL: 
-X-SPAM-SOURCE-CHECK: pass
-X-MAIL:Atcsqr.andestech.com 6B20kxx1074139
+References: <awT8prWsj11TBdmP@nvdebian.thelocal> <63eb7b6e-e0a8-4443-a434-0301ed59beae@amd.com>
+ <CAPM=9txheaE3=fp7=n4fYh-xshxOm+Tv=eQn9wvHVAc-b1JKDQ@mail.gmail.com>
+ <79d62f9a-cea8-4149-a673-7ef86942410d@amd.com> <20261127125753.GS246011@ziepe.ca>
+ <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com> <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal> <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal> <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+In-Reply-To: <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+From: Dave Airlie <airlied@gmail.com>
+Date: Wed, 2 Dec 2026 10:47:28 +1000
+X-Gm-Features: Aa3M54qmUPEoBGH-IsZUx4oBESfv_rPJJ2QJl1jfdsOqORh1OzgdLVC_fx7cFcA
+Message-ID: <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+To: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: Alistair Popple <apopple@nvidia.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, 
+	=?UTF-8?Q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+	Simona Vetter <simona.vetter@ffwll.ch>, Matthew Brost <matthew.brost@intel.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Dongwon Kim <dongwon.kim@intel.com>, 
+	Kevin Tian <kevin.tian@intel.com>, Xu Yilun <yilun.xu@linux.intel.com>, 
+	Karl Mehltretter <kmehltretter@gmail.com>, Baolu Lu <baolu.lu@linux.intel.com>, 
+	Felix Kuehling <felix.kuehling@amd.com>, Alex Deucher <alexander.deucher@amd.com>, 
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev, 
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>, 
+	Sagi Grimberg <sagi@grimberg.me>, linux-nvme@lists.infradead.org, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org, 
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com, treding@nvidia.com, jhubbard@nvidia.com, 
+	chaitanyak@nvidia.com, Leon Romanovsky <leon@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add driver for the Andes ATCGPIO100 GPIO controller.
+On Tue, 1 Dec 2026 at 23:25, Christian K=C3=B6nig <christian.koenig@amd.com=
+> wrote:
+>
+> On 12/1/26 10:33, Alistair Popple wrote:
+> > On 2026-12-01 at 19:11 +1100, Christian K=C3=B6nig <christian.koenig@am=
+d.com> wrote...
+> >> On 12/1/26 08:13, Alistair Popple wrote:
+> >>> On 2026-12-01 at 15:05 +1100, Dave Airlie <airlied@gmail.com> wrote..=
+.
+> >>>>> The problem is I can't figure out how to build that low level API.
+> >>
+> >> Seconded.
+> >>
+> >> I can give you quite a bunch of requirements based on what the high le=
+vel DMA-buf API and uAPI has on functionality and based on what I have seen=
+ on use cases in the wild.
+> >
+> > I think a bunch of requirements would be helpful, because they've kind =
+of been
+> > scattered across threads at this point and I concluded it was kind of i=
+mpossible
+> > to build given the constraints.
+> >
+> > In particular the one thing that PCIe P2P, IOMMUFD, KVM, etc. all need =
+is the
+> > physical address. That is the vendor agnostic thing below but providing=
+ that has
+> > been consistently NACKed and I can't see how you can make any low level=
+ API work
+> > without having the physical address.
+>
+> Yeah good point, let's start with that one. There are multiple problems w=
+ith using physical addresses.
+>
+> First of all a physical address is only what the CPU can see, but there a=
+re a lot of use cases where you need to access resources the CPU can't reac=
+h. For example hidden device memory or even system memory where the CPU int=
+entionally has no address for because of digital rights management reasons =
+etc... Taking a look at all the use cases I have seen I would say that DMA-=
+buf actually contains more non CPU accessible resources than CPU accessible=
+ ones.
+>
+> Then especially for PCI a physical address is only halve the information =
+you need. The importer can also need additional info to stitch together the=
+ TLP, like SH, snooping bit, atomic access ops etc....
+>
+> Then there is the reason that we have seen a tremendous amount of cases w=
+here importers abused the physical address and/or struct page pointer which=
+ was unfortunately accessible through the SGT. To be honest I can't count t=
+he number of CVE entries given to such bugs.
+>
+> There are some use cases for KVM for example which need physical addresse=
+s, but to be honest they look like corner cases.
+>
+> Ideally even the exporter shouldn't work with physically addresses I thin=
+k. For example even when you have a PCI P2P API which fills in your mapping=
+ it should work with PCI BAR, offset and length and and not a physical addr=
+ess into the BAR.
+>
+> > I know in the past you've suggested passing all the importer context th=
+rough to
+> > the exporter, but that is also a complete non-starter. It lets arbitrar=
+y drivers
+> > implement the mapping wrong and likely get all the life-times, which be=
+long to
+> > the importer, wrong. So until we can solve that I'm not really seeing m=
+uch of
+> > way forward here.
+>
+> WOW, wait a second. With the exception of the old interface which pins th=
+ings down the lifetime of the mapping belongs to the exporter and not the i=
+mporter!
 
-This controller supports:
- - Up to 32 GPIOs
- - Input/Output modes
- - Debounce configuration
- - Interrupt generation
- - System suspend and resume
+I think this is clearly where the divide is. I'm with Christian here,
+the exporter allocate the resource, then it owns the lifetime of the
+resource. In order for it to have complete ownership of the lifetime
+of the resource it needs the ability to remove the resource from other
+users (i.e. importers). If the exporter wasn't to free some pages, it
+should have all the information necessary to do so but traversing a
+list of places the object has been imported and a method to forcible
+unlink it from that side.
 
-Signed-off-by: CL Wang <cl634@andestech.com>
----
-Changes in v2:
-  - Dropped unused <linux/mod_devicetable.h>.
-  - Added local variable "struct device *dev" to hold "&priv->pdev->dev"
-    for better readability.
-  - Used devm_kzalloc_obj() instead of devm_kzalloc().
-  - Used devm_kzalloc_objs() instead of devm_kcalloc().
-  - Dropped redundant comments.
+This directly conflicts with Jason's idea that I'm not giving
+exporters the importers iommu_domain. I think we have to break this
+deadlock to move forward.
 
----
- drivers/gpio/Kconfig           |  16 +
- drivers/gpio/Makefile          |   1 +
- drivers/gpio/gpio-atcgpio100.c | 628 +++++++++++++++++++++++++++++++++
- 3 files changed, 645 insertions(+)
- create mode 100644 drivers/gpio/gpio-atcgpio100.c
+I think I'm still with Christian though. I think you need to export a
+"dma-buf" with a list of supported both platform and device specific
+types that it can be imported into.
 
-diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
-index 55e4280029d8..ad768976ff6c 100644
---- a/drivers/gpio/Kconfig
-+++ b/drivers/gpio/Kconfig
-@@ -194,6 +194,22 @@ config GPIO_ASPEED_SGPIO
- 	help
- 	  Say Y here to support Aspeed AST2500 SGPIO functionality.
- 
-+config GPIO_ATCGPIO100
-+	tristate "Andes ATCGPIO100 GPIO support"
-+	depends on ARCH_ANDES || COMPILE_TEST
-+	select GPIOLIB_IRQCHIP
-+	select GPIO_GENERIC
-+	help
-+	  Say Y or M here to build support for the Andes ATCGPIO100 GPIO
-+	  controller.
-+
-+	  This IP block provides up to 32 general-purpose I/O pins with
-+	  configurable direction, pull-up and pull-down bias, edge and level
-+	  triggered interrupts, hardware input debounce and wakeup support.
-+
-+	  To compile this driver as a module, choose M here: the module
-+	  will be called gpio-atcgpio100.
-+
- config GPIO_ATH79
- 	tristate "Atheros AR71XX/AR724X/AR913X GPIO support"
- 	default y if ATH79
-diff --git a/drivers/gpio/Makefile b/drivers/gpio/Makefile
-index 88f748846e60..5a0abff4c91b 100644
---- a/drivers/gpio/Makefile
-+++ b/drivers/gpio/Makefile
-@@ -40,6 +40,7 @@ obj-$(CONFIG_GPIO_AMDPT)		+= gpio-amdpt.o
- obj-$(CONFIG_GPIO_ARIZONA)		+= gpio-arizona.o
- obj-$(CONFIG_GPIO_ASPEED)		+= gpio-aspeed.o
- obj-$(CONFIG_GPIO_ASPEED_SGPIO)		+= gpio-aspeed-sgpio.o
-+obj-$(CONFIG_GPIO_ATCGPIO100)		+= gpio-atcgpio100.o
- obj-$(CONFIG_GPIO_ATH79)		+= gpio-ath79.o
- obj-$(CONFIG_GPIO_AXIADO_SGPIO)		+= gpio-axiado-sgpio.o
- obj-$(CONFIG_GPIO_BCM_KONA)		+= gpio-bcm-kona.o
-diff --git a/drivers/gpio/gpio-atcgpio100.c b/drivers/gpio/gpio-atcgpio100.c
-new file mode 100644
-index 000000000000..bc6b16bc9bb8
---- /dev/null
-+++ b/drivers/gpio/gpio-atcgpio100.c
-@@ -0,0 +1,628 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Andes ATCGPIO100 controller driver.
-+ *
-+ * Copyright (C) 2026 Andes Technology Corporation
-+ */
-+
-+#include <linux/bitfield.h>
-+#include <linux/bits.h>
-+#include <linux/clk.h>
-+#include <linux/dev_printk.h>
-+#include <linux/err.h>
-+#include <linux/find.h>
-+#include <linux/gpio/driver.h>
-+#include <linux/gpio/generic.h>
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/irq.h>
-+#include <linux/irqchip/chained_irq.h>
-+#include <linux/math.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/types.h>
-+
-+#define REG_CONFIG			0x10
-+#define REG_DATA_IN			0x20
-+#define REG_DATA_OUT			0x24
-+#define REG_CHAN_DIR			0x28
-+#define REG_CHAN_PULL_EN		0x40
-+#define REG_CHAN_PULL_TYPE		0x44
-+#define REG_CHAN_INT_EN			0x50
-+#define REG_INT_MODE0			0x54
-+#define REG_INT_MODE1			0x58
-+#define REG_INT_MODE2			0x5c
-+#define REG_INT_MODE3			0x60
-+#define REG_CHAN_INT_STATE		0x64
-+#define REG_DEBOUNCE_EN			0x70
-+#define REG_DEBOUNCE_CTRL		0x74
-+
-+#define CONFIG_PULL_OPTION		BIT(31)
-+#define CONFIG_INT_OPTION		BIT(30)
-+#define CONFIG_DEBOUNCE_OPTION		BIT(29)
-+#define CONFIG_DEBOUNCE_CTRL_CLK_SEL	BIT(31)
-+#define CONFIG_DEBOUNCE_CTRL_MASK	\
-+	(CONFIG_DEBOUNCE_CTRL_CLK_SEL | GENMASK(7, 0))
-+#define CONFIG_DEBOUNCE_MAX_CYCLES	256
-+#define CONFIG_PULL_TYPE_UP		0
-+#define CONFIG_PULL_TYPE_DOWN		1
-+#define CONFIG_CHAN_NUM_MSK		GENMASK(5, 0)
-+#define CONFIG_CHAN_NUM_GET(x)		FIELD_GET(CONFIG_CHAN_NUM_MSK, x)
-+
-+#define INT_MODE_TYPE_REG_OFFSET(gpio)	(REG_INT_MODE0 + (((gpio) >> 3) << 2))
-+#define INT_MODE_TYPE_SHIFT(gpio)	(((gpio) % 8) << 2)
-+#define INT_MODE_TYPE_MASK(gpio)	\
-+	(GENMASK(2, 0) << INT_MODE_TYPE_SHIFT(gpio))
-+#define INT_MODE_LEVEL_HIGH		2
-+#define INT_MODE_LEVEL_LOW		3
-+#define INT_MODE_EDGE_NEGATIVE		5
-+#define INT_MODE_EDGE_POSITIVE		6
-+#define INT_MODE_EDGE_DUAL		7
-+#define INT_MODE_REG_NUM		4
-+
-+#define ATCGPIO_CHAN_NUM_MAX		32
-+
-+/**
-+ * struct atcgpio_context - Registers saved across system suspend
-+ * @data_out:      Channel data-out register
-+ * @dir:           Channel direction register
-+ * @pull_en:       Channel pull enable register
-+ * @pull_type:     Channel pull type register
-+ * @int_mode:      Channel interrupt mode registers
-+ * @debounce_en:   Channel de-bounce enable register
-+ * @debounce_ctrl: De-bounce control register
-+ */
-+struct atcgpio_context {
-+	u32 data_out;
-+	u32 dir;
-+	u32 pull_en;
-+	u32 pull_type;
-+	u32 int_mode[INT_MODE_REG_NUM];
-+	u32 debounce_en;
-+	u32 debounce_ctrl;
-+};
-+
-+/**
-+ * struct atcgpio_priv - Private data structure for ATCGPIO100 controller
-+ * @chip:            Generic GPIO chip, also provides the register lock
-+ * @pdev:            Pointer to the platform device
-+ * @base:            Base address of the controller registers
-+ * @ctx:             Registers saved across system suspend
-+ * @int_en:          Shadow of the channel interrupt enable register
-+ * @extclk_rate:     Frequency of external clock for debounce calculations
-+ * @pclk_rate:       Frequency of APB bus clock for debounce calculations
-+ * @irq_parent:      Parent IRQ number connected to the interrupt controller
-+ * @chan_num:        Number of GPIO channels supported by the hardware
-+ * @pull_option:     Indicates hardware support for pull-up/down resistors
-+ * @int_option:      Indicates hardware support for interrupts
-+ * @debounce_option: Indicates hardware support for input debouncing
-+ */
-+struct atcgpio_priv {
-+	struct gpio_generic_chip	chip;
-+	struct platform_device	*pdev;
-+	void __iomem		*base;
-+	struct atcgpio_context	ctx;
-+	u32			int_en;
-+	unsigned int		extclk_rate;
-+	unsigned int		pclk_rate;
-+	int			irq_parent;
-+	unsigned char		chan_num;
-+	bool			pull_option;
-+	bool			int_option;
-+	bool			debounce_option;
-+};
-+
-+static u32 atcgpio_read(struct atcgpio_priv *priv, unsigned int reg)
-+{
-+	return readl(priv->base + reg);
-+}
-+
-+static void atcgpio_write(struct atcgpio_priv *priv, unsigned int reg, u32 val)
-+{
-+	writel(val, priv->base + reg);
-+}
-+
-+static void atcgpio_update_bits(struct atcgpio_priv *priv, unsigned int reg,
-+				u32 mask, u32 val)
-+{
-+	u32 tmp;
-+
-+	tmp = atcgpio_read(priv, reg);
-+	tmp = (tmp & ~mask) | (val & mask);
-+	atcgpio_write(priv, reg, tmp);
-+}
-+
-+static u64 atcgpio_calc_cycles(u32 clk_rate, u32 debounce_us)
-+{
-+	if (!clk_rate)
-+		return 0;
-+
-+	return DIV_ROUND_UP_ULL((u64)debounce_us * clk_rate, 1000000);
-+}
-+
-+static int atcgpio_set_debounce(struct atcgpio_priv *priv,
-+				unsigned int gpio,
-+				unsigned int debounce_us)
-+{
-+	unsigned long flags;
-+	u64 ext_cycles, pclk_cycles, cycles;
-+	u32 ctrl_val;
-+	u32 active_users, current_ctrl;
-+
-+	if (!debounce_us) {
-+		gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+		atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(gpio), 0);
-+		gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+		return 0;
-+	}
-+
-+	pclk_cycles = atcgpio_calc_cycles(priv->pclk_rate, debounce_us);
-+	ext_cycles = atcgpio_calc_cycles(priv->extclk_rate, debounce_us);
-+
-+	if (pclk_cycles && pclk_cycles <= CONFIG_DEBOUNCE_MAX_CYCLES) {
-+		cycles = pclk_cycles;
-+		ctrl_val = CONFIG_DEBOUNCE_CTRL_CLK_SEL;
-+	} else if (ext_cycles && ext_cycles <= CONFIG_DEBOUNCE_MAX_CYCLES) {
-+		cycles = ext_cycles;
-+		ctrl_val = 0;
-+	} else {
-+		gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+		atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(gpio), 0);
-+		gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+		return -ENOTSUPP;
-+	}
-+
-+	ctrl_val |= (u32)(cycles - 1) & GENMASK(7, 0);
-+
-+	gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+
-+	active_users = atcgpio_read(priv, REG_DEBOUNCE_EN);
-+	current_ctrl = atcgpio_read(priv, REG_DEBOUNCE_CTRL);
-+
-+	active_users &= ~BIT(gpio);
-+	current_ctrl &= CONFIG_DEBOUNCE_CTRL_MASK;
-+
-+	if (active_users && current_ctrl != ctrl_val) {
-+		atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(gpio), 0);
-+		gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+		return -ENOTSUPP;
-+	}
-+
-+	atcgpio_update_bits(priv, REG_DEBOUNCE_CTRL,
-+			    CONFIG_DEBOUNCE_CTRL_MASK, ctrl_val);
-+	atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(gpio), BIT(gpio));
-+
-+	gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+
-+	return 0;
-+}
-+
-+static int atcgpio_set_pull_type(struct atcgpio_priv *priv,
-+				 unsigned int gpio,
-+				 bool pull_type,
-+				 bool pull_en)
-+{
-+	unsigned long flags;
-+
-+	gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+	if (pull_en) {
-+		atcgpio_update_bits(priv, REG_CHAN_PULL_TYPE, BIT(gpio),
-+				    pull_type ? BIT(gpio) : 0);
-+		atcgpio_update_bits(priv, REG_CHAN_PULL_EN, BIT(gpio),
-+				    BIT(gpio));
-+	} else {
-+		atcgpio_update_bits(priv, REG_CHAN_PULL_EN, BIT(gpio), 0);
-+	}
-+	gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+
-+	return 0;
-+}
-+
-+static int atcgpio_set_config(struct gpio_chip *gc,
-+			      unsigned int offset,
-+			      unsigned long config)
-+{
-+	struct atcgpio_priv *priv = gpiochip_get_data(gc);
-+	unsigned int debounce_us;
-+	int ret = -ENOTSUPP;
-+
-+	switch (pinconf_to_config_param(config)) {
-+	case PIN_CONFIG_BIAS_DISABLE:
-+		if (priv->pull_option)
-+			ret = atcgpio_set_pull_type(priv, offset, 0, 0);
-+		break;
-+	case PIN_CONFIG_BIAS_PULL_UP:
-+		if (priv->pull_option)
-+			ret = atcgpio_set_pull_type(priv,
-+						    offset,
-+						    CONFIG_PULL_TYPE_UP, 1);
-+		break;
-+	case PIN_CONFIG_BIAS_PULL_DOWN:
-+		if (priv->pull_option)
-+			ret = atcgpio_set_pull_type(priv,
-+						    offset,
-+						    CONFIG_PULL_TYPE_DOWN, 1);
-+		break;
-+	case PIN_CONFIG_INPUT_DEBOUNCE:
-+		if (priv->debounce_option) {
-+			debounce_us = pinconf_to_config_argument(config);
-+			ret = atcgpio_set_debounce(priv, offset, debounce_us);
-+		}
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	return ret;
-+}
-+
-+static void atcgpio_free(struct gpio_chip *gc, unsigned int offset)
-+{
-+	struct atcgpio_priv *priv = gpiochip_get_data(gc);
-+	unsigned long flags;
-+
-+	if (!priv->debounce_option)
-+		return;
-+
-+	gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+	atcgpio_update_bits(priv, REG_DEBOUNCE_EN, BIT(offset), 0);
-+	gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+}
-+
-+static void atcgpio_ack_irq(struct irq_data *data)
-+{
-+	struct gpio_chip *gc = irq_data_get_irq_chip_data(data);
-+	struct atcgpio_priv *priv = gpiochip_get_data(gc);
-+	unsigned int gpio = irqd_to_hwirq(data);
-+
-+	atcgpio_write(priv, REG_CHAN_INT_STATE, BIT(gpio));
-+}
-+
-+static void atcgpio_enable_irq(struct atcgpio_priv *priv,
-+			       unsigned int gpio,
-+			       bool enable)
-+{
-+	unsigned long flags;
-+
-+	gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+	if (enable)
-+		priv->int_en |= BIT(gpio);
-+	else
-+		priv->int_en &= ~BIT(gpio);
-+	atcgpio_write(priv, REG_CHAN_INT_EN, priv->int_en);
-+	gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+}
-+
-+static void atcgpio_set_irq_unmask(struct irq_data *data)
-+{
-+	struct gpio_chip *gc = irq_data_get_irq_chip_data(data);
-+	struct atcgpio_priv *priv = gpiochip_get_data(gc);
-+	unsigned int gpio = irqd_to_hwirq(data);
-+
-+	gpiochip_enable_irq(gc, gpio);
-+	atcgpio_enable_irq(priv, gpio, 1);
-+}
-+
-+static void atcgpio_set_irq_mask(struct irq_data *data)
-+{
-+	struct gpio_chip *gc = irq_data_get_irq_chip_data(data);
-+	struct atcgpio_priv *priv = gpiochip_get_data(gc);
-+	unsigned int gpio = irqd_to_hwirq(data);
-+
-+	atcgpio_enable_irq(priv, gpio, 0);
-+	gpiochip_disable_irq(gc, gpio);
-+}
-+
-+static int atcgpio_set_irq_type(struct irq_data *data, unsigned int type)
-+{
-+	struct gpio_chip *gc = irq_data_get_irq_chip_data(data);
-+	struct atcgpio_priv *priv = gpiochip_get_data(gc);
-+	irq_flow_handler_t handler;
-+	unsigned long flags;
-+	unsigned int gpio = irqd_to_hwirq(data);
-+	unsigned char type_offset;
-+	unsigned char irq_type;
-+
-+	type_offset = INT_MODE_TYPE_SHIFT(gpio);
-+
-+	switch (type) {
-+	case IRQ_TYPE_EDGE_RISING:
-+		irq_type = INT_MODE_EDGE_POSITIVE;
-+		handler = handle_edge_irq;
-+		break;
-+	case IRQ_TYPE_EDGE_FALLING:
-+		irq_type = INT_MODE_EDGE_NEGATIVE;
-+		handler = handle_edge_irq;
-+		break;
-+	case IRQ_TYPE_EDGE_BOTH:
-+		irq_type = INT_MODE_EDGE_DUAL;
-+		handler = handle_edge_irq;
-+		break;
-+	case IRQ_TYPE_LEVEL_HIGH:
-+		irq_type = INT_MODE_LEVEL_HIGH;
-+		handler = handle_level_irq;
-+		break;
-+	case IRQ_TYPE_LEVEL_LOW:
-+		irq_type = INT_MODE_LEVEL_LOW;
-+		handler = handle_level_irq;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+	atcgpio_update_bits(priv, INT_MODE_TYPE_REG_OFFSET(gpio),
-+			    INT_MODE_TYPE_MASK(gpio), irq_type << type_offset);
-+	atcgpio_write(priv, REG_CHAN_INT_STATE, BIT(gpio));
-+	gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+	irq_set_handler_locked(data, handler);
-+
-+	return 0;
-+}
-+
-+static void atcgpio_irq_handler(struct irq_desc *desc)
-+{
-+	struct gpio_chip *gc = irq_desc_get_handler_data(desc);
-+	struct atcgpio_priv *priv = gpiochip_get_data(gc);
-+	unsigned long status;
-+	int offset;
-+
-+	chained_irq_enter(irq_desc_get_chip(desc), desc);
-+
-+	status = atcgpio_read(priv, REG_CHAN_INT_STATE);
-+	if (unlikely(!status)) {
-+		dev_warn_ratelimited(gc->parent, "Spurious IRQ: status is 0\n");
-+		goto irq_out;
-+	}
-+
-+	for_each_set_bit(offset, &status, gc->ngpio)
-+		generic_handle_domain_irq(gc->irq.domain, offset);
-+
-+irq_out:
-+	chained_irq_exit(irq_desc_get_chip(desc), desc);
-+}
-+
-+static int atcgpio_irq_set_wake(struct irq_data *data, unsigned int on)
-+{
-+	struct gpio_chip *gc = irq_data_get_irq_chip_data(data);
-+	struct atcgpio_priv *priv = gpiochip_get_data(gc);
-+	int ret;
-+
-+	if (on)
-+		ret = enable_irq_wake(priv->irq_parent);
-+	else
-+		ret = disable_irq_wake(priv->irq_parent);
-+
-+	return ret;
-+}
-+
-+static const struct irq_chip atcgpio_irqchip = {
-+	.name = "gpio-atcgpio100",
-+	.irq_ack = atcgpio_ack_irq,
-+	.irq_mask = atcgpio_set_irq_mask,
-+	.irq_unmask = atcgpio_set_irq_unmask,
-+	.irq_set_type = atcgpio_set_irq_type,
-+	.irq_set_wake = atcgpio_irq_set_wake,
-+	.flags = IRQCHIP_IMMUTABLE | IRQCHIP_SET_TYPE_MASKED |
-+		 IRQCHIP_MASK_ON_SUSPEND,
-+	GPIOCHIP_IRQ_RESOURCE_HELPERS,
-+};
-+
-+static int atcgpio_init_resources(struct atcgpio_priv *priv)
-+{
-+	struct gpio_generic_chip_config config;
-+	struct device *dev = &priv->pdev->dev;
-+	struct clk *clk_debounce;
-+	int ret;
-+
-+	priv->base = devm_platform_get_and_ioremap_resource(priv->pdev, 0, NULL);
-+	if (IS_ERR(priv->base))
-+		return dev_err_probe(dev, PTR_ERR(priv->base),
-+				     "Failed to get ioremap resource\n");
-+
-+	clk_debounce = devm_clk_get_enabled(dev, "pclk");
-+	if (IS_ERR(clk_debounce))
-+		return dev_err_probe(dev, PTR_ERR(clk_debounce),
-+				     "Failed to get pclk\n");
-+	priv->pclk_rate = clk_get_rate(clk_debounce);
-+
-+	clk_debounce = devm_clk_get_optional_enabled(dev, "extclk");
-+	if (clk_debounce == ERR_PTR(-EPROBE_DEFER))
-+		return dev_err_probe(dev, -EPROBE_DEFER,
-+				     "Failed to get extclk\n");
-+	if (IS_ERR(clk_debounce)) {
-+		dev_warn(dev, "Failed to get extclk: %pe\n", clk_debounce);
-+		priv->extclk_rate = 0;
-+	} else {
-+		priv->extclk_rate = clk_get_rate(clk_debounce);
-+	}
-+
-+	config = (struct gpio_generic_chip_config) {
-+		.dev = dev,
-+		.sz = 4,
-+		.dat = priv->base + REG_DATA_IN,
-+		.set = priv->base + REG_DATA_OUT,
-+		.dirout = priv->base + REG_CHAN_DIR,
-+		.flags = GPIO_GENERIC_READ_OUTPUT_REG_SET,
-+	};
-+
-+	ret = gpio_generic_chip_init(&priv->chip, &config);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to init generic GPIO chip\n");
-+
-+	return 0;
-+}
-+
-+static void atcgpio_init_controller(struct atcgpio_priv *priv)
-+{
-+	struct device *dev = &priv->pdev->dev;
-+	u32 cfg;
-+
-+	cfg = atcgpio_read(priv, REG_CONFIG);
-+	priv->pull_option = !!(cfg & CONFIG_PULL_OPTION);
-+	priv->int_option = !!(cfg & CONFIG_INT_OPTION);
-+	priv->debounce_option = !!(cfg & CONFIG_DEBOUNCE_OPTION);
-+	priv->chan_num = CONFIG_CHAN_NUM_GET(cfg);
-+	if (priv->chan_num > ATCGPIO_CHAN_NUM_MAX || !priv->chan_num) {
-+		dev_warn(dev,
-+			 "Invalid hardware GPIO number %d, forcing to %d\n",
-+			 priv->chan_num,
-+			 ATCGPIO_CHAN_NUM_MAX);
-+		priv->chan_num = ATCGPIO_CHAN_NUM_MAX;
-+	}
-+
-+	if (!priv->extclk_rate && !priv->pclk_rate) {
-+		dev_warn(dev, "Disabling debounce: missing reference clock\n");
-+		priv->debounce_option = 0;
-+	}
-+
-+	if (priv->debounce_option)
-+		atcgpio_write(priv, REG_DEBOUNCE_EN, 0);
-+
-+	if (priv->int_option) {
-+		atcgpio_write(priv, REG_CHAN_INT_EN, 0);
-+		atcgpio_write(priv, REG_INT_MODE0, 0);
-+		atcgpio_write(priv, REG_INT_MODE1, 0);
-+		atcgpio_write(priv, REG_INT_MODE2, 0);
-+		atcgpio_write(priv, REG_INT_MODE3, 0);
-+		atcgpio_write(priv, REG_CHAN_INT_STATE, GENMASK(31, 0));
-+	}
-+}
-+
-+static int atcgpio_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	struct gpio_irq_chip *gc_irq;
-+	struct atcgpio_priv *priv;
-+	struct gpio_chip *gc;
-+	int ret;
-+
-+	priv = devm_kzalloc_obj(dev, *priv);
-+	if (!priv)
-+		return -ENOMEM;
-+
-+	priv->pdev = pdev;
-+	ret = atcgpio_init_resources(priv);
-+	if (ret)
-+		return ret;
-+
-+	atcgpio_init_controller(priv);
-+
-+	gc = &priv->chip.gc;
-+	gc->owner = THIS_MODULE;
-+	gc->set_config = atcgpio_set_config;
-+	gc->free = atcgpio_free;
-+	gc->ngpio = min_t(unsigned int, gc->ngpio, priv->chan_num);
-+
-+	if (priv->int_option) {
-+		priv->irq_parent = platform_get_irq_optional(pdev, 0);
-+		if (priv->irq_parent == -EPROBE_DEFER)
-+			return dev_err_probe(dev, priv->irq_parent,
-+					     "Failed to get IRQ\n");
-+		if (priv->irq_parent < 0) {
-+			dev_info(dev, "No IRQ, interrupt support disabled\n");
-+			priv->int_option = false;
-+		}
-+	}
-+
-+	if (priv->int_option) {
-+		gc_irq = &gc->irq;
-+		gpio_irq_chip_set_chip(gc_irq, &atcgpio_irqchip);
-+		gc_irq->parent_handler = atcgpio_irq_handler;
-+		gc_irq->num_parents = 1;
-+		gc_irq->parents = devm_kzalloc_objs(dev, *gc_irq->parents,
-+						    gc_irq->num_parents);
-+		if (!gc_irq->parents)
-+			return -ENOMEM;
-+		gc_irq->parents[0] = priv->irq_parent;
-+		gc_irq->default_type = IRQ_TYPE_NONE;
-+		gc_irq->handler = handle_bad_irq;
-+	}
-+
-+	platform_set_drvdata(pdev, priv);
-+	return devm_gpiochip_add_data(dev, gc, priv);
-+}
-+
-+static int atcgpio_suspend(struct device *dev)
-+{
-+	struct atcgpio_priv *priv = dev_get_drvdata(dev);
-+	struct atcgpio_context *ctx = &priv->ctx;
-+	unsigned long flags;
-+
-+	gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+	ctx->data_out = atcgpio_read(priv, REG_DATA_OUT);
-+	ctx->dir = atcgpio_read(priv, REG_CHAN_DIR);
-+	if (priv->pull_option) {
-+		ctx->pull_en = atcgpio_read(priv, REG_CHAN_PULL_EN);
-+		ctx->pull_type = atcgpio_read(priv, REG_CHAN_PULL_TYPE);
-+	}
-+	if (priv->int_option) {
-+		ctx->int_mode[0] = atcgpio_read(priv, REG_INT_MODE0);
-+		ctx->int_mode[1] = atcgpio_read(priv, REG_INT_MODE1);
-+		ctx->int_mode[2] = atcgpio_read(priv, REG_INT_MODE2);
-+		ctx->int_mode[3] = atcgpio_read(priv, REG_INT_MODE3);
-+	}
-+	if (priv->debounce_option) {
-+		ctx->debounce_en = atcgpio_read(priv, REG_DEBOUNCE_EN);
-+		ctx->debounce_ctrl = atcgpio_read(priv, REG_DEBOUNCE_CTRL);
-+	}
-+	gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+
-+	return 0;
-+}
-+
-+static int atcgpio_resume(struct device *dev)
-+{
-+	struct atcgpio_priv *priv = dev_get_drvdata(dev);
-+	struct atcgpio_context *ctx = &priv->ctx;
-+	unsigned long flags;
-+
-+	gpio_generic_chip_lock_irqsave(&priv->chip, flags);
-+	atcgpio_write(priv, REG_DATA_OUT, ctx->data_out);
-+	if (priv->pull_option) {
-+		atcgpio_write(priv, REG_CHAN_PULL_TYPE, ctx->pull_type);
-+		atcgpio_write(priv, REG_CHAN_PULL_EN, ctx->pull_en);
-+	}
-+	atcgpio_write(priv, REG_CHAN_DIR, ctx->dir);
-+	if (priv->debounce_option) {
-+		atcgpio_write(priv, REG_DEBOUNCE_CTRL, ctx->debounce_ctrl);
-+		atcgpio_write(priv, REG_DEBOUNCE_EN, ctx->debounce_en);
-+	}
-+	if (priv->int_option) {
-+		atcgpio_write(priv, REG_INT_MODE0, ctx->int_mode[0]);
-+		atcgpio_write(priv, REG_INT_MODE1, ctx->int_mode[1]);
-+		atcgpio_write(priv, REG_INT_MODE2, ctx->int_mode[2]);
-+		atcgpio_write(priv, REG_INT_MODE3, ctx->int_mode[3]);
-+		atcgpio_write(priv, REG_CHAN_INT_EN, priv->int_en);
-+	}
-+	gpio_generic_chip_unlock_irqrestore(&priv->chip, flags);
-+
-+	return 0;
-+}
-+
-+static DEFINE_NOIRQ_DEV_PM_OPS(atcgpio_pm_ops,
-+			       atcgpio_suspend, atcgpio_resume);
-+
-+static const struct of_device_id atcgpio100_gpio_match[] = {
-+	{ .compatible = "andestech,ae350-gpio" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, atcgpio100_gpio_match);
-+
-+static struct platform_driver atcgpio100_gpio_driver = {
-+	.probe = atcgpio_probe,
-+	.driver = {
-+		.name = "atcgpio100",
-+		.of_match_table = atcgpio100_gpio_match,
-+		.pm = pm_sleep_ptr(&atcgpio_pm_ops),
-+	}
-+};
-+
-+module_platform_driver(atcgpio100_gpio_driver);
-+
-+MODULE_DESCRIPTION("Andes ATCGPIO100 GPIO controller driver");
-+MODULE_AUTHOR("CL Wang <cl634@andestech.com>");
-+MODULE_LICENSE("GPL");
--- 
-2.34.1
+Then the importer has to give the exporter the "dma-buf", the type of
+import and a set of meta-data about the type so the exporter can
+create the mapping and track it, so it can clean it up later no matter
+what the importer does. The exporter owns the lifetime of the object
+and all things created from it. The exporter then gives back to the
+importer a result of per-type meta-data.
 
+for dma-buf the import meta-data is the struct device, the output
+meta-data is a mapped sg for  that device.
+for PCI P2P, import meta-data might be just the PCI address of the
+importer, snooping, atomic access?, maybe we validate it can be
+reached, but then we return PCI BAR + offset/length lists.
+for iommufd, import meta-data is the iommu_domain, the exporter maps,
+and hands back the correct table of addresses
+for UALINK, import meta-data is some ualink handle, and the result is
+some other ualink handle.
+
+The common theme being the exporter has enough information to always
+be able to clean up anything it exported.
+
+If neither side gives on this I think it will continue to be stuck.
+
+Dave.
