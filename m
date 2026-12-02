@@ -1,110 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227864;
-	b=Sxl2ejLjoDiLIPakOXHC3dd0o5Ll93dDrxNodeAowlkgADdC8NxT85Uj3GhPyG+OkVwR
-	 j+eNq+75oRUIZc43eNY5M/srCffErVRGRQWFGYK10ZHnl70DveWyzshd38H+ltQQ8Pt98
-	 mHB/I+ePzvLywmNsmX6918oFUnYPmg482+EwWVnbBK+XwuzXbcDcnixNsYkdSMKlq9StN
-	 1kSGlLf7CRr2yQOS4Mg05xEuKnqxjUGayAmgOx5Lv5yC/5qwSBMF8PSJOZVEGydWkhANV
-	 OWvemxktj0nIj4TIKMQvln7KsRJCO3kKcWRbtgoG7r+RdrJI5Ch6vW76ZeshZJgB1Ow==
+	t=1796227883;
+	b=rt3hbUs1EtdwmHVD2ZJusWEfVFMWGTAMoYI0V+0J5OUg5RESGda0XALnJSWayE5/t0jq
+	 4V+epNKABPKVhuGVfgsWpcFNh+J6T5tOOXgRhLhz9aYGZkRrg4voDbB9GeSbTlmwMiUS3
+	 RQvj1VQbSQaKFDeNlJyk3+Iv/2YAtNvB88/AWKEZZDkEX/uuwBm61OKtJdQ4LeM/GMCyL
+	 zTXl+ZQz0tJXW+K9Sxopjvj2wFf+vSdtUl9kxBZ88jFZfvJ14OjR6HpUX12IOQEk1nuIl
+	 Jb5fzWdXJAlOLTBY4DscJUspFD8DaNmyRo/FoPzxoHM17eDIT2PrihZMEVqrvkvQjkw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227864;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=BjUeWKHW1zpmc2OpoOfm/F3WlWuXmWaAYq0Z1DzdcRaa7UYWo+c0s7zZ7UsWQ/OIwa9g
-	 Tj9L5hOXBgRfjdn75Mks7EodG+ZTDWrIdv1jyUhC4/E0GUWKug+4lQXxzeowKqBoDlDJP
-	 Ydy/FU3xE1m5n7sp/dclrX64cqIhiWNZWvb+Uh6R0U1HyZw8LYjtLbLUN9UW9azZx8dlL
-	 CwTM/4vU7IdCr/2tC7aJGNZ3TJ7Vqhj7U36kc3BY88Q2KuqFxnrFfEACsDZK8K3ByJFQT
-	 FzHJgkm5uq6D8N1ZEwmUqr4eHwWtM8fHGgyFwPpOaEv0LpFAZ/trDQ1FYAPXWfiit+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227883;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=69IMlxd1yyzCik/ilOvlhVjJOKvIow1TWfSAjqdXKAs=;
+	b=AyYxNqsQCRC7GRAlai/RIPpw5sfoSra2w/vU7F6f6e6fCLa8yqSiId8T8GAXIGHk7NmY
+	 s7FAPXVMjTG27iGY/6a741Hl97RXzmoJ9ZUxbri9+UvF2x2xAhXC+DoW+LUol65Cx9fjZ
+	 6dXSObII9mRxmvGMGFFhbi27T9yCPbvmBdv6aKzpdWJGAjU/Gt+WyTsQpl56YCX4+Xugj
+	 cNM0rJu2IVsohE2YbUqX1aKN+8teBh2yvJNqQNkzmcWVx4PBWIUu4eE1iSYf3cZdzLLQP
+	 Hzizf9zRtw4pjXzI3+mTU0fTQXiR5HCE/bkOAlUoBGl3WY/5DUbgq/4bVnVcl8YpQ8g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b="t/wqqgwM";
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8t9vcIxs;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JeOO743K;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TkafhMIY;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=SXsGccrT;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59DDE606A330;
-	Wed,  2 Dec 2026 16:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59DDE606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A604606A31A;
+	Wed,  2 Dec 2026 16:11:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A604606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=t/wqqgwM;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8t9vcIxs;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=JeOO743K;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=TkafhMIY
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 5F3A220326;
-	Wed,  2 Dec 2026 16:11:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796227862; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=t/wqqgwM8TgZU5jPJoXS7lNx5n2E7kKUQccgsazl5SlbI7u+XRJCzOECAC+rVFiZfuKmqD
-	OU5Ob8sjFqAxnTM6PPu1+x3T8NX4Ttpnl57iCZxJhNFsMwf+ZmNOpwe/uFi6sEv/HlN8fp
-	LY1Daq33NtNIxymTB55Xr/nDtWhjCBI=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796227862;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=8t9vcIxsntCJvGZ8LVimEAeXL38qAFNVJs2OsiYW+s15vaIJUZh3TBjp5MXDhGt4OQT4ID
-	f3F6/eACpY1wt1Aw==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796227861; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=JeOO743Kr7XQ58/xoT5Vm5xg3ekN0MVQ0BEhPA7GzbWpCO6Sqx7ZTG5A9Vaa/1qs8Kpt2/
-	0rIHn6pLZmAIvyGKXs7syF9cMmjzO23hfIlYxeQdz+S6HW5MyXlXDjn0fqIfaD4eDHPRvF
-	vwffE0J2Q7ZAG4FtiKz/Skoa0oWJKqc=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796227861;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fn9QIu1l2VMpB78QiHyJ2X2MIlQ3VYPs164Wy3Ala/c=;
-	b=TkafhMIYo4YWWZMNCIE8e6EK2VtBG+arsJKEYGWjkcqnOi2cpAW22e17ARoZEqxGkfOBRk
-	xqrbogDP4UQ0w5Bg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id E03D81348F;
-	Wed,  2 Dec 2026 16:11:00 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id /RFkLRRDEGvqTAAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 16:11:00 +0000
-Date: Wed, 02 Dec 2026 17:11:00 +0100
-Message-ID: <877bhrwtm3.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-Cc: perex@perex.cz,
-	tiwai@suse.de,
-	thierry.reding@kernel.org,
-	jonathanh@nvidia.com,
-	linux-sound@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=SXsGccrT
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=69IMlxd1yyzCik/ilOvlhVjJOKvIow1TWfSAjqdXKAs=; b=SX
+	sGccrT/tAM4bT7hazSsgIyqonMWogirMhVJ4XrZfnIeVHm8NeYzJaEDZq4dizwuuh+p9Ml0S8FGQn
+	vOYbTvLcq8txyb4IVoHfX54gpgeWsM7UdCm0fsp4o/XUuiZ9PgOQ1wMShBMKdzPiQVHOSNojkmFGQ
+	DGM/Wu4nePYJ3k4=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xYmvF-002rHk-20; Wed, 02 Dec 2026 17:11:09 +0100
+Date: Wed, 2 Dec 2026 17:11:09 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Fil Dunsky <filipp.dunsky@gmail.com>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Hans Ulli Kroll <ulli.kroll@googlemail.com>,
+	Russell King <linux@armlinux.org.uk>, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: hda: tegra: Fix shortname truncation warning
-In-Reply-To: <20261202135512.3768-1-sreekuttan2156239@gmail.com>
-References: <20261202135512.3768-1-sreekuttan2156239@gmail.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+Subject: Re: [PATCH net-next v6 2/3] net: cortina: Add CS7542 CPU network
+ datapath
+Message-ID: <cd91771e-9117-45c8-8923-039f8af7e6ea@lunn.ch>
+References: <20261202-b4-cs7542-ethernet-v6-0-a8c1905efa9f@gmail.com>
+ <20261202-b4-cs7542-ethernet-v6-2-a8c1905efa9f@gmail.com>
+ <8fc46e0b-0b85-4bad-9c78-58cb5f2dd2d3@lunn.ch>
+ <179617937855.5.11721813140107507027@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,47 +76,31 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spam-Flag: NO
-X-Spam-Level: 
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	FREEMAIL_TO(0.00)[gmail.com];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	ARC_NA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[8];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCVD_TLS_ALL(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <179617937855.5.11721813140107507027@gmail.com>
 
-On Wed, 02 Dec 2026 14:55:12 +0100,
-Sreeraj S Kurup wrote:
+On Wed, Dec 02, 2026 at 05:42:58AM +0300, Fil Dunsky wrote:
+> Hi Andrew,
 > 
-> The shortname truncation check uses '>' instead of '>='.
-> 
-> When the source string length exactly matches the destination
-> buffer size, strscpy() truncates the string, but the warning
-> is not printed.
-> 
-> Use '>=' to correctly detect this truncation case.
-> 
-> Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+> Thanks for the review. The Cortina NI has one MAC_ADDR0 register for
+> octets 0–3 and one MAC_ADDR1 field for octet 4. Each GE port has its own
+> CONFIG2.mac_addr6 field at 0x18 + 12 * port. The vendor driver describes
+> the resulting address as the source for generated pause frames
 
-Applied to for-next branch.  Thanks.
+Pause frames don't really matter what address they use, they never get
+passed the MAC into the network stack. They also use a link local
+distination, the source address is ignored by the receiver. So pause
+will probably work with any random source address.
 
+> and
+> the address for WoL detection.
 
-Takashi
+WoL is going to be messy. Basically, if the user has changed the MAC
+address, you cannot report the MAC supporting magic packet. Or you
+need to somehow give the user a way to know what address it is
+listening for. Maybe just rely on the PHY doing WoL?
+
+	  Andrew
