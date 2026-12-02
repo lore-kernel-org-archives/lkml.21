@@ -1,133 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796235173;
-	b=iZRn9gy64PalADGFOAhhSFKKfMepGVSm0IXTlX7GFbnrHSZIWP06Ujc79xuCrBAiKYJY
-	 uuoALTFwi230K4opqq8DtUrL217pQLdRi5ajVstFfS4+1v7zBJst8PzYQWjyiFdqLEPKJ
-	 x3vlhIAX4PxCv4Q/UkGs8QfhiKGKqg/m0Dat7gzJvL/SQGb4X0wycvoNZoFGEw07YzwRH
-	 S+2QXEHxoNLET9aq5CfjZbVi2vq0319BcH0j0cV6v8SvUGTx8ozwh+fIeYbFsq6nb4bDe
-	 bE4J1PhKi4xLzTQFtAXgmcqtbe3YLo4AbpIVLR77JpF9kWeGIk8vHaq57XjBlYgcvtg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235173;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:From:Subject:To:
-	 CC:References:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=kmJ1pwqCwvpggSHm8eKdWa8LAwM/XIrovpDemVHGt5g=;
-	b=N4sOoYar+TW1mv22bQWkAle8CkiFB4zSItPxQilBtA9Xmj7BNzmjuZ8DRXw/Ssg/NxWV
-	 1wGiA9cbAtl1oDIjSoF25+1fcyaC5JXOfV2mgpJyeeG5ziF0F4X0kF6yyppOHWnCMQwns
-	 3e9MxLHR6KiO2OvNrsXQnPNQvY4j48XEhMwQ+8NDYSVvNyHjlVAOFjsIdJR6teXSvr7bQ
-	 QswbKiUFf8brUVQ7gybi2E0+axwqWTTUKvKwV1YSpnfl838wt0G8y35Y326iEK1JknhQf
-	 6LIdUA7e/1ZIEH/rkQSonfB4sV4SGoL6Nf+4K2G3pquuRlHcH3cMmjdW2hMNVI7BG2A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SuqtLhwi;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796235175;
+	b=jxJ5gJcKFMdwPUD9aW+JbvPTRfWg4CFX5NHVJLtH4HAI+HD2pNUM5SBW2jtVJp1NAkLn
+	 XgVeMckYPcF5RnyG2rs/BLJjRYdTNppyFp7zhrcywW2AhoHFA4janQGHcwf/xbYyBJ4s8
+	 BRjVXISFFfhAHZCqtlTpRID7RNIetVGhtvdFJdN9/+bODTyZ/JRzCLgholcw5TWexrxOo
+	 u/KFihwg7jqM36T1Xj3gbSTSEj7CXVmAoFLdPbc1tJfZ/WZAuuQr+y81Ljx+GGkU9/K14
+	 yLHr43SEHRrZwQNpfq8L9YV+aLMJTxHpUlQQsCC0/0lj5RwZpA0fwO4BZeCByVZRfxw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235175;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=sGu6WoGHrvVNVSwz84VTF5CWasrQwx5NyRQkXRHgtPY=;
+	b=mzMB8a4zWP8DDG3Ny9bclxr5ob6em3MxW93TTowvi2Jr0lWmFgDZcPSuhgeGNi94Y3Cb
+	 OHhq4WnD0ya7SFAhZGXMaZm8DpvL9nlw3kDq+pCfbsL+VcvNkoicJvK0r/mtYOriv+BcP
+	 6DhKo2RaBnIA54UQmURo9zuE/3TqTMyAZwH/4aaxrKQAsLfcofZHvRa2VdQQqvLswQMG/
+	 lhrmYxD2ifYCpT1m0h19DAyLZhH7yeZSCNusYM0PNqWmvuzOPn3zNdUD5rkBgjFOZkEpp
+	 yN2322kH1c2aXGUdr4HBait2tpcA7A6ZF8SgHAledSjjp5PcZMIXpsEpEn48iNePRcA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmA5PdhC;
+	arc=none smtp.remote-ip=209.85.208.172
+Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11008606A6AE
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:12:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11008606A6AE
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8A360A2604
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:12:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B8A360A2604
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SuqtLhwi
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hmA5PdhC
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3ad5529ae64so108482851fa.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:12:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796235173; x=1827771173;
-  h=message-id:date:from:subject:to:cc:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=kmJ1pwqCwvpggSHm8eKdWa8LAwM/XIrovpDemVHGt5g=;
-  b=SuqtLhwi2FwmTa3tdXchZ0WuAB7asejLAhToMazUFiJZ49mSsMC570C/
-   xy8aQq+r+kDLyJonmAwbv4RmMAg+Wr9H9vxnvTdvpOTV6VDhTEHf5xo3T
-   C0oMMLiTIz3qfnoW1A68HZXsZUOL3ECUUV2cFDcDKLoGrrdrmti1ecti3
-   xvYqIOFUzho7rC4lrynyJs/1vW9qcCv/QfOntmF2QEH3Wk9mllurP959/
-   JuSSJqARdCAaC1fcAplAz+J0im1zihd63OplPGjL0o97kaPUksVreezvt
-   MTSMkjPgS9Q+C5sr8IXuLHwR1T+w5cB7e2wJYGN96PCHsyfq+z3nGggv5
-   w==;
-X-CSE-ConnectionGUID: 52Rxz0wnSgOq5i/0b9J21g==
-X-CSE-MsgGUID: OqCm50CwRyug9BUivU912w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5172325"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5172325"
-Received: from fmviesa004.fm.intel.com ([10.60.135.144])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:12:53 -0800
-X-CSE-ConnectionGUID: cnwXZx2DTXi2QrP+DVwsvw==
-X-CSE-MsgGUID: 2JGo1ozTR5qizwRFHpRqog==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13523596"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 10:12:52 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 10:12:52 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 10:12:52 -0800
-Received: from PH7PR06CU001.outbound.protection.outlook.com (52.101.201.40) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 10:12:50 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=F4yVKSj2OrDSbCciXV7GuZZxf8/+Gu2DkKaBVvzylSSoJteHX0qxeeCBcChyrL+OxO5+IVsxwaHb4ZoKS4Hmvg4LYMdZRcmHuiFsLktID3muWFWVwU1+IqH1x/3A35bqe7dHLGWdOSVmHdrYswaQdTn4hijf+LJHOQQwhzFYvHwvuK3ynB9HKfW4wxayY20kjsuzGZMI2VhqVdvX2NQrszbm73Q0UmLH/OKkY+4Qdm58qeA2UfIQu7hJ7VTLCSAXDcEOYWqz1e2sv71mjdYcqs1J1cWLQngRdr0V8wi8H39CpkQJ9gabs+fbu6DJ5ginaUfZVD/F6RmvwKsMEWwScg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=kmJ1pwqCwvpggSHm8eKdWa8LAwM/XIrovpDemVHGt5g=;
- b=F4DwEwO624uTFkQDK5/qUBjGF0MWl4X8KqyZwAO0EgCWwcbToRa8wAND639pyrOSEIrkK02aWpJiDrXzVJP/2EOH+F7PjFcbcWezSCxtehUK6q7/Uzrq0rcreqsN7gVsQeMMLGnJUdMvfBN6XiuD59rK+FTy53VyiQbXZbgBRhCHd0b6zT/RCsYsfoaLSHk/62q0Cu8MZRE3cFBzspHr+5nl7jzv125JtrVh5Qylll2asHhANyDrA9cdB9bMXvVla2xDTpBKYlDPICQ0X/aEuRMPo+dhMzyVGVyBAp5s7ek1rVvzFrb1P52Nokr7oJTDEPTljRkr3ZmhwqwCgEEslg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SA3PR11MB819107.namprd11.prod.outlook.com
- (2603:10b6:806:518::11) by SJ0PR11MB4894.namprd11.prod.outlook.com
- (2603:10b6:a03:2d4::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 18:12:47 +0000
-Received: from SA3PR11MB819107.namprd11.prod.outlook.com
- ([fe80::e8cf:3b9e:d98:ee2]) by SA3PR11MB819107.namprd11.prod.outlook.com
- ([fe80::e8cf:3b9e:d98:ee2%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 18:12:47 +0000
-Message-ID: <0131d36a-c5f2-4c3e-8559-998ef25f5efd@intel.com>
-Date: Wed, 2 Dec 2026 10:12:45 -0800
-User-Agent: Mozilla Thunderbird
-From: "Chang S. Bae" <chang.seok.bae@intel.com>
-Subject: Re: [PATCH 1/2] x86/fpu: Allow restoring signal frames with larger
- xstate_size
-To: Andrei Vagin <avagin@google.com>, Borislav Petkov <bp@alien8.de>
-CC: <linux-kernel@vger.kernel.org>, <criu@lists.linux.dev>, Thomas Gleixner
-	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Dave Hansen
-	<dave.hansen@linux.intel.com>, <x86@kernel.org>, Alexander Mikhalitsyn
-	<alexander@mihalicyn.com>, "H. Peter Anvin" <hpa@zytor.com>
-References: <20260929232621.3745312-1-avagin@google.com>
- <20260929232621.3745312-2-avagin@google.com>
-Content-Language: en-US
-In-Reply-To: <20260929232621.3745312-2-avagin@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: PH1PEPF000132EC.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:518:1::31) To SA3PR11MB819107.namprd11.prod.outlook.com
- (2603:10b6:806:518::11)
+        d=gmail.com; s=20260707; t=1796235173; x=1796839973; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=sGu6WoGHrvVNVSwz84VTF5CWasrQwx5NyRQkXRHgtPY=;
+        b=hmA5PdhCWZbIUDYKZYD6uRxuJwfcu/0dpM1J1d33QiEfhNJ7KrOojtg34S+nJXJSrH
+         7S9wa6vA8tT8VJeJXVomzHb1Vb6KPvQQ+cMk+7u90Rzzn/kMuwsqpnrPFCkDYxTDcAs3
+         tHANwxffVL05SchrO2r8VsDcd4yev+Tetm7FmLFukqfCtm5STpNXL9N99oZK9Cf5reHq
+         tGmSZMbjPLZzXg/wn3GwZXXxRPWekyzTEJ42EoGz0tt0ZJhDJCr4xNgr+ISooAkX6iJ3
+         eEa29xJToeIxMraPyPv3Bm//fVobjgJFSYNKMrtMc6PTVJVuHutsrWzo7E/RblVL/l6n
+         GEKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796235173; x=1796839973;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sGu6WoGHrvVNVSwz84VTF5CWasrQwx5NyRQkXRHgtPY=;
+        b=a4CoR2tfEU5zC7mC2dEIAm3yvdhbAOENVWX4GxjfAJhIRXKd5LxGftSWdFowqqgygH
+         RYrbj65Uc0kAdzJPMG54gD7bzJRLIOguKkYaz+fOQNSwSdBE4OyeCWY+vQxdxE0EykIa
+         WuQbWSLHjU3trodGfBsaF8JoUKxF4Slt81EEU2tL0uPHqTE3cu/MxWX0Uw7Hl14zMhJu
+         z9awPvlRl55HpF0rEjCQAlBBGUeDL/jopw5ofiAOkz1NZOfRJjGrXi6Mwn/4eHjjxanR
+         T4Es0f8TeC7Ud5onJTHdVIdYXPxPt1efWUhiuXxPZArhlCblznfMLefKe7LJVJE4wXHf
+         yZ6Q==
+X-Forwarded-Encrypted: i=1; AL+hErG1MUxnTN7jymOgwI1lNws42ysszY636+Luwhotb5PMvYCH0HDw8tx59u6sy5KTqbFwlO6FUQ1LvFengAo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98XFQcCinqgWSJoUKO0e2kdJbE91cT8RZmMF8+ScajCn+Evrg5
+	WpqWBDXLuEb22ddAACMtEz1i/0cPn5ogomYlxseaxg9kCCFpSnxPDgI+
+X-Gm-Gg: AZFdTZfNUg6JzcyJUzxqu1gKSPAiH8a5V55bhWsRKeWesMiQm8+Hz56+B7cF83PxIWU
+	v9Yw2byOFJiyKBgZHJmTRY4aSb2N3faVCP2Epenp79vOaGa4ierVFn5yL0k4yzl9MqaGXizIVxL
+	ul7AVyQAtLy5CGYN6Gni/688zmJpCHnd8fyLh41LgT6QOl4vwbMHC5kfOSXZBcMqhQCz3evgTg6
+	EjSzAB/bu5FEccrZUGOErT3I0J8HKgwBiE55qzIflf2Uhy1qyOXM7p5YBHnJUy3L+6kUerKAsBE
+	jWu3yhYpZk7BGw6QtKljaDJr3Ri0s4TLE86Gz4wpT6m03BsMp5BIankXTFqXZiePv3o6lYq7bER
+	YFgA0kvdleKFB6bWC4qneyq9VC5U8zFNpy39TyIcpW+xYcdydzaqgCYKmYzmkKaETHZS1RAKu4a
+	ZWipPTzvISYN7J+16hrgvSPg7V5LQiuXyeUNRvtHKbfEZU2iAPMRnBF+Cie8BCcJqBfXkow6AxK
+	thWKLAC+UPSYfPJLkrOUARN5ecleI6Wn21YIJaVMrL131qo7gy0RxBCHlDuyO3zVEZ5J5yC40qp
+	Onoatj0PgjlP0tRFM5t1x6V2QjR10TxWtsdppbpDckChjP734vcDc1v32/9Y210cyg==
+X-Received: by 2002:a05:6512:3c8e:b0:5c0:c5e:3ca with SMTP id 2adb3069b0e04-5c1bc7f974bmr13066039e87.37.1796235173355;
+        Wed, 02 Dec 2026 10:12:53 -0800 (PST)
+Received: from v-nix (static.209.21.27.37.clients.your-server.de. [37.27.21.209])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c36b51dcffsm850790e87.55.2026.12.02.10.12.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:12:52 -0800 (PST)
+From: Lee Volkov <voilthuman@gmail.com>
+To: Takashi Iwai <tiwai@suse.com>,
+	Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Lee Volkov <voilthuman@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 2/2] ALSA: usb-audio: Reuse active sync endpoint format for implicit feedback
+Date: Wed,  2 Dec 2026 21:10:13 +0300
+Message-ID: <20261202181013.145045-3-voilthuman@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261202181013.145045-1-voilthuman@gmail.com>
+References: <20261202181013.145045-1-voilthuman@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,151 +100,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SA3PR11MB819107:EE_|SJ0PR11MB4894:EE_
-X-MS-Office365-Filtering-Correlation-Id: c1d97693-bee0-40d7-64de-08df509fde8c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|7416014|376014|23010399003|366016|1800799024|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261021121427099003|261022105027099003|261022075727099003|261022115727099003|261028144727099003|261026121527099003|261026140227099003;
-X-Microsoft-Antispam-Message-Info: VFQaq2utbKSX2OYARvWJc1EOgM4WTMc4zUB+OokfOZr0pi+HH+tN48pJnhsXgSEfqgRdZMA1p//RsmD2XEdXL/wKNEVRg26QX/xSQiOAIKthAyDUEiT/MdOSa+dgvsg7aIh+33c1P5evCGEpdo2VEbgp3P+KenWqmebclXKrByrOBdbZUA00dFl71TZ11B5x8epShICDqSV5FNuzKLctMSRaLGvWbop+bCbMyAh4lJi9wCm8DuVdNwoYNEseiUagQwaDCq98Pj5gRCVUnRHwCUW6yG/0PO0z0b0Y3kehfyKZdhboYERDpSZLmh8SBPGc6+tWFZC5ngG10EvpeMXcZC3L5d88U7pHY3A9a7BcTAL4aJF+2rDNGf0jyT0sPwJR7NFSR2bQSBmKH5zTt8ieaSe0Lc3qejRPLhM37lpTSNLwn+LaQpaf7vIZKQ/+5Ael1KooFZnn/zlgTLt5URtZUwgERlEK77CmTxbebJjfntIJmXro0vIcNuua4CsmbiFHN73qQNKeXRlBUhbMDSxPMSqPmJ6O8SqEKHEX4nB1dEN4zSwnDvScMO/IDVVXO8fM0t13LDk2MpyzY46nvvCrCB5/eQ0KQScwSVs4i5Gp7B28KdbRSHuCCjcwPHb5/+WlYEVygYsR23Ss3IAGdWfiaFn5hntd98tKGCYJjurcGDI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA3PR11MB819107.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(23010399003)(366016)(1800799024)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261022115727099003)(261028144727099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?THJWOTh1OXAzcHY0VXRIZktUbVYzMTB5OEdVeGNFY29rQXg4blhCUU5qQStO?=
- =?utf-8?B?bDZBazhtRUhjUmI5eUl6aXNxRlE3UEpNV3cvR25LTkdRV1BCNS85UDB5VTkr?=
- =?utf-8?B?bW4yeG5aYW5YSDFCMTBjR3ZCUWRoOVdxRTRlK2RDVDFUQXRzM3k0UlRjVzJq?=
- =?utf-8?B?dUpPdFhuR3JXZ3lLWG02UDRKaGRGckY0OHlEOFlKeW1pNnYzY0krdUF5bGI0?=
- =?utf-8?B?VUNwVVdRZUgrQVZzQmJFMkoySXI1aGFwSFlHSzhkQ2JkeFNDcUFRcTVWYjgv?=
- =?utf-8?B?bklwNndVSG5hS0NRcmlURk5SdytnTHBSalNHeXovOFp3OS9zSzdDTDQ0Mkp1?=
- =?utf-8?B?bzA0d1JraTlUOGtSOWNaVmJQYTJ3VkRmTUhDWmJReEJxVm12RnZTR2JzcVJv?=
- =?utf-8?B?ZWQyYk1xa2hrdm1EaEkvamhnZ1FmUkt1YVhtWUJVQjBGTm5STnJTQy9KTXBR?=
- =?utf-8?B?U1A2K1VuamxBRVYvWjZaQjFvUTgrWGpUczg3dWM5NGQxbHU2cExxRHY4VEJI?=
- =?utf-8?B?VG41L2N5LzBBUWN1SzZCdXZMTDNmVW5pT2dhOWw1NWltcDVYSDBRSjNPK1Yv?=
- =?utf-8?B?SE9hWGVWaVJSQlZYcHhBR1diWEpOYUNnazhBNUdOeldwaXdTUWNpT2NyZE02?=
- =?utf-8?B?TUlWdmxDQVF1bHphcU5GSkhBci9QeXBaY01JYmJKYUJIUVpSSmpkRXMrQlVT?=
- =?utf-8?B?dE55RVBteGtwZDlCZGwzUXA2WFdwbjJlNDdETUJTT2orWURMTktZUHdEMXVL?=
- =?utf-8?B?TzB6eUxDQ2tUZERHbDhUT2oyQ2RSNlpWbHBzaHJKY25rMHVtTDdLSzlSYXdo?=
- =?utf-8?B?bzh1NkFXWHljSHVqOXYxVzhuYWkxUTRzdnNwb21PMXo3cXhCb1EwT1hIemd2?=
- =?utf-8?B?dlRYQ3FNb3pFanR6azdXb2ZwZmJsVjZkVXBpNjJpNTQ5K3F0SUJGcUVENkE2?=
- =?utf-8?B?TldCVUxSazhnR2Mva04yNWN4akhVTlF6WEZvUlVFVURiMi9sRHo1RFZ1eU13?=
- =?utf-8?B?aW5IemdGWCtDS0FndXF4alZXTUZ3NXNxSVoxVnlIODYvdVpuaXRzNVcwREJo?=
- =?utf-8?B?OU9Xa0VtM1BJcW56dUdWc1R0V3lBZ0tWTmtDdFBBY0ZBM3pmY24ySjF5b2lX?=
- =?utf-8?B?S29FYlNvZE1DZXNqbWNnSTMzNkV2emN2TXVpUmNhMnlvbExnZlZHdTY4Mk5m?=
- =?utf-8?B?ZDl3N2Z2dEpkeTliTSszckpNSHdQUS91Y2FHbHFwQ0pqL0gzSEU3RWxpb0lI?=
- =?utf-8?B?NTNDaG5ZNnJ1b0toK0VTNklSVE5LYkZ4OTVGd2RiRE5IM2hCK1lFUzlqSU84?=
- =?utf-8?B?OFdUOWpicHgrWkd4aE1FNmUvV3dvb05oU1JSRmlpVTVTb0huL3FHRGRSd2x3?=
- =?utf-8?B?cE5KOVl0dE1DTkIzRk8wRGtoa3ZIQzkyVHE2TWxFelp4dlJjQVpvRmlqRDBW?=
- =?utf-8?B?YitISFlibTRlS2VScWh5T0xvRXVWcEpuZ2RJdEJZVXRQU3U2RGJVYVQ2SVJL?=
- =?utf-8?B?Zy9qRkZzWXpYTDFXWlpPeDA0VmdydjJaTzRSa2UzY0ZxR1JlcG9Zb3RXZGtZ?=
- =?utf-8?B?OGRUMDVXdU1FaTRsQTJUeXpRZ3dtcEJLejlkUmRHekloWlppVkNXck1KMERa?=
- =?utf-8?B?ZG5hUURKUjZCdS9zUDg2MDZiai9DaWtHREVvTCs2T1lvaXByM3FwYnVhTHNO?=
- =?utf-8?B?Zzd1eFpQRlRZUEFUTEE3VFNiOE95dCtpZktHN3ZIbUZMU2RadHVreHFhOUpD?=
- =?utf-8?B?MG9uY0NqR1lNMXJWd2NMR1E5blZkNy9TdUVRNE5DVGxOTE5EeS9IeHMxcnhO?=
- =?utf-8?B?Y2YrRUtST1FMcXd2MGpSL08wQmpyNlI3STJnMEJzVmdpYytrZE5lTUNlRmN0?=
- =?utf-8?B?cXYrSjNyeTFpU2lvNXFnKzBnMFJxeTc3dzBCRjFPQXh1N1c5c2RCYkkwbmZK?=
- =?utf-8?B?dnNSL0s0NlZ3T3FiQ0JjZjV1dStQaVAzK2h5QWkvR1IrQk1pUTh6Q2gvdWty?=
- =?utf-8?B?S0hPVllac3ZIZVA2WTd1bWhCWkloZ2E1cDYycFNrckNIRjgySEYxbUQ1S21n?=
- =?utf-8?B?SVVPYU5XbWhETGg3aEE4TW5HeUxVTENpUzNBeDBQOHhDeE16dmJZQVRJVWcr?=
- =?utf-8?B?UUJlRzBzWFNoN3lYT3pLbHlYaFZkRXhucUVQK21aT252OS9tT3lEcVZKVGpn?=
- =?utf-8?B?NXhHQWgrSkRVdGYxWE5lTHU2cWMrbVF0b0hTbGxqd2FSRUhsZVREYlB1TUdN?=
- =?utf-8?B?OTZIdFpkU2xXcTlHOEZUMEt6OVh0Yi9uWmxVMWtEU1hZU2Y0aGNKN2tKamlp?=
- =?utf-8?B?cEhKbXJQbCsxbDhQKzJHM2FKU0FoL2tjR0RFNXdKdEw0MHkyMCs4Zz09?=
-X-Exchange-RoutingPolicyChecked: faLTyeaRtlZHtXwePo/WGYatKRGD1rzZfgFUmNW8QrWH38pTsNizXmaDjYNB618KNrR2W9vgDgpG3wRX38NfVyIwxvj3R66xxUXCgyzc8nSTrP6th0Dv1qCYu+Pnr5DbJDETNXnHqh3kKn8bQLV72cqxEh5cjOUhvxaoG/i7MT9c0lhlNYpmwwpjHDN8we7vjOGzzXFnwg0AOVKYJcI3G/Z30VU1dgEE81TYGbN7DyBrw7PAbvCdbaH1jP8pbhgQaHMbcFNAexpQCj3Tr2KIFWh3RTu5rxepR6NvgcdCfZhSEz/jrxF1U47ONqoOk6GY9jLPtqK9I7VDaYfTJbjdlA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: c1d97693-bee0-40d7-64de-08df509fde8c
-X-MS-Exchange-CrossTenant-AuthSource: SA3PR11MB819107.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 18:12:47.4350
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 0X2AidXNTvRfLU2C+z1LRPZP/nq92OkjGpTs4neqrP/3BESPcmewH8naQtOridrQB/Uzw8jK+xUMMd2w961AyBaPplcoarWt+CQBt9BP7qQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR11MB4894
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On 9/29/2026 4:26 PM, Andrei Vagin wrote:
-> check_xstate_in_sigframe() currently enforces that fx_sw->xstate_size in
-> the signal frame must not exceed the current task's fpstate->user_size.
-> This prevents checkpoint/restore tools (such as CRIU) from migrating a
-> process that was saved on a CPU with a larger set of enabled xstate
-> features to a CPU with fewer features, even if the process did not
-> actively use any of the unsupported features.
-> 
-> Commit fd14edd82077 ("x86/fpu: Pre-fault only required size of xstate
-> buffer") introduced validation in check_xstate_in_sigframe() to
-> calculate the required buffer size from the intersection of
-> fx_sw->xfeatures and fpstate->user_xfeatures, and to shrink
-> fx_sw->xstate_size to that required size.
-> 
-> Remove the fx_sw->xstate_size > fpstate->user_size check so that signal
-> frames with a larger xstate_size can be restored when all active
-> features are supported. Because fx_sw->xstate_size is no longer bounded
-> by fpstate->user_size before reading the trailing FP_XSTATE_MAGIC2
-> marker, check for unsigned overflow when comparing fx_sw->xstate_size
-> against fx_sw->extended_size and use get_user() instead of __get_user()
-> when reading FP_XSTATE_MAGIC2.
+On devices where implicit feedback shares a capture endpoint with
+multiple altsettings (such as Solid State Logic SSL 12, where 16/12ch
+capture altsets support up to 96 kHz and 10ch Altset 3 supports up to
+192 kHz), opening capture on a non-first altsetting (e.g. Altset 3 at
+48 or 96 kHz) and then starting playback triggers a failure:
 
-I think this patch does three pieces of things:
+snd_usb_find_implicit_fb_sync_format() scans subs->fmt_list from the
+first entry and picks Altset 1 because it also matches the rate and
+channel-agnostic check, ignoring that the shared sync endpoint is
+already open in Altset 3. snd_usb_endpoint_open() then rejects the
+mismatch in endpoint_compatible() and fails playback with -EINVAL
+("Incompatible EP setup for 0x81").
 
-  1. __get_user() => get_user()
-     Looks like 22a78a25438d2 ("Merge __{get,put}_user() removal branch")
-     has already made in mainline
-  2. Tighten the validation to reject untouched dynamic states as below
-  3. Then, relax the checker to allow a larger sigframe as explained
-     above
+Look up the live sync endpoint with snd_usb_get_endpoint() under
+chip->mutex first; if it is already opened with a compatible
+cur_audiofmt, reuse that active audioformat directly instead of
+selecting a conflicting altsetting.
 
-Logically, the stricter validation (2) prepares the ground for the
-relaxation in (3). Would it make sense to split these changes?
+Fixes: 5d15f1eb4560 ("ALSA: usb-audio: Choose audioformat of a counter-part substream")
+Cc: stable@vger.kernel.org
+Signed-off-by: Lee Volkov <voilthuman@gmail.com>
+---
+ sound/usb/implicit.c | 24 +++++++++++++++++++++++-
+ 1 file changed, 23 insertions(+), 1 deletion(-)
 
-> When allowing a larger xstate_size, the kernel must still reject the
-> signal frame (resulting in SIGSEGV) if the XSAVE header (xstate_bv)
-> marks any unsupported feature as active. On the direct restore path,
-> XRSTOR raises #GP if any bit in xstate_bv is 1 while the corresponding
-> bit in XCR0 is 0, but this does not cover dynamically enabled features
-> (such as AMX XFEATURE_XTILE_DATA) that are enabled in XCR0 while
-> disabled for the task via MSR_IA32_XFD and fpstate->user_xfeatures.
-> Because __restore_fpregs_from_user() masks xrestore_mask (EDX:EAX) with
-> fpstate->user_xfeatures before executing XRSTOR (as kernel-mode XRSTOR
-> must not trigger an XFD #NM trap), XRSTOR would ignore XFD-disabled
-> components and silently drop their active state.
-> 
-> Therefore, explicitly validate in check_xstate_in_sigframe() that
-> xbuf->header.xfeatures (xstate_bv) only contains features present in the
-> intersection of fx_sw->xfeatures and fpstate->user_xfeatures. A
-> concurrent user-space modification of xbuf->header.xfeatures between
-> this check and XRSTOR cannot compromise the kernel: the restore mask
-> (EDX:EAX) is derived from the kernel copy of fx_sw and masked with
-> fpstate->user_xfeatures, so XRSTOR will either fault with #GP (if a bit
-> outside XCR0 is set) or ignore any bit not enabled in the restore mask
-> without touching its memory area or raising a kernel-mode #NM.
-...
->   
-> +		/*
-> +		 * Reject XFD-disabled features present in XCR0 that XRSTOR
-> +		 * would otherwise ignore when masked out of EDX:EAX, as well
-> +		 * as any other active features not in xfeatures. Concurrent
-> +		 * user-space changes after this check cannot affect the kernel
-> +		 * because XRSTOR is masked with xfeatures.
-> +		 */
-> +		if (xstate_bv & ~xfeatures)
-> +			return false;
+diff --git a/sound/usb/implicit.c b/sound/usb/implicit.c
+index bd4d569a8..56fb87345 100644
+--- a/sound/usb/implicit.c
++++ b/sound/usb/implicit.c
+@@ -3,6 +3,7 @@
+ // Special handling for implicit feedback mode
+ //
+ 
++#include <linux/cleanup.h>
+ #include <linux/init.h>
+ #include <linux/usb.h>
+ #include <linux/usb/audio.h>
+@@ -16,6 +17,7 @@
+ #include "card.h"
+ #include "helper.h"
+ #include "pcm.h"
++#include "endpoint.h"
+ #include "implicit.h"
+ 
+ enum {
+@@ -462,7 +464,8 @@ snd_usb_find_implicit_fb_sync_format(struct snd_usb_audio *chip,
+ 				     bool *fixed_rate)
+ {
+ 	struct snd_usb_substream *subs;
+-	const struct audioformat *fp, *sync_fmt = NULL;
++	struct snd_usb_endpoint *ep;
++	const struct audioformat *fp, *sync_fmt = NULL, *active_fmt = NULL;
+ 	int score, high_score;
+ 
+ 	/* Use the original audioformat as fallback for the shared altset */
+@@ -475,6 +478,25 @@ snd_usb_find_implicit_fb_sync_format(struct snd_usb_audio *chip,
+ 	if (!subs)
+ 		goto end;
+ 
++	/*
++	 * If the shared sync endpoint is already open in a compatible format,
++	 * reuse that active audioformat instead of picking another altsetting
++	 * and failing endpoint_compatible() later.
++	 */
++	scoped_guard(mutex, &chip->mutex) {
++		ep = snd_usb_get_endpoint(chip, target->sync_ep);
++		if (ep && ep->opened && ep->cur_audiofmt &&
++		    match_endpoint_audioformats(subs, ep->cur_audiofmt,
++						params_rate(params),
++						params_channels(params),
++						params_format(params)))
++			active_fmt = ep->cur_audiofmt;
++	}
++	if (active_fmt) {
++		sync_fmt = active_fmt;
++		goto end;
++	}
++
+ 	high_score = 0;
+ 	list_for_each_entry(fp, &subs->fmt_list, list) {
+ 		score = match_endpoint_audioformats(subs, fp,
+-- 
+2.55.0
 
-I think this makes sense though, let me make sure the implications:
-
-For migration, I remember you mentioned a #GP makes the failure 
-explicit. With this change, however, migration could instead fail 
-through silent state resetting, without a #GP. Then, this looks like 
-effectively establishing silent state loss as the behavior for this type 
-of migration failure going forward.
-
-If so, perhaps better to document this limitation when migrating from a 
-CPU with more features to one with fewer features, including the 
-possibility of state being silently reset instead of #GP.
-
-Another aspect discussed previously was whether userspace could avoid 
-this failure. I suppose one option would be to introduce another 
-arch_prctl() command to let userspace request fpstate expansion 
-explicitly, without #NM from the first touch, which sounds crazy. So you 
-dropped this option, correct?
-
-Thanks,
-Chang
