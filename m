@@ -1,122 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233532;
-	b=AxlTMhvDXCtJnqiygIgPGnLxqS1XIG8KayUwnJj5g2v1ZLh2G/CdW6mc9baj4atUaeFz
-	 n/zl+pFJNkSJV3ljL+hYZ6iPH82ihb+rCBNkjO1fr1nK8RpqUap34BOlzqFOA0crB1nG8
-	 raIqF6qbOtY87ToVUgR7f26/mDxAlOOtGAarQRGsl1MIWZbybFKFMk8Ngu1W2fHbsOCSB
-	 qBpwXS0sIr6u3B0O/SwYK0iKpPMhDEwQRd1Pm5BT/1tCPS7sJGnCjdzOl3n4oRrEoSSL/
-	 jl8RwHjvuEhZTY9+v1Smjts5tu1WbS+9tMUzJNcza88P3cPHuMbI3AxsKI4memgMJqA==
+	t=1796233552;
+	b=viBU6Rx1G25fgN2i30ZWnAduP96PhWO/tw4Ie9Xmj+gw8tk3RfM2Y0Wam4S52o8smlyI
+	 ybNc6LFD2OGeCUXzUE+VT9MkBhkjoW63SON7hDWcUUyEhvnSBSUFw1w2tKxfl5bp7jNzd
+	 1NSfwmfRuLaz/DDem3BvuXWgWsQxiw9FaDipNw87ibnc9M9YqOm6cSuPij6Z8Kx0bAaZA
+	 7sgtS/5AWsi3QKvOKCMG3XsJ458WvvtsCHpyLOc6JEzhf7gGuMId1lhhLSi0qnSUPE6ZP
+	 3eYP4lcBQmEzB8xV/DmmMbfCllLQfGtAQ3V35li/Dt1KcIi/2dvOtH/2SVOVH/VOdQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233532;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=/HCnfct9IyxqDpBPd74+CXnE4R6N3C8fwGo026I2bCI=;
-	b=ndnpiv9z7hZ2AzhkVkghqTuKkkTnRhccrfIgcciTYxdqac9pR/3p/uhUq+Q4wfaYnGRn
-	 YTzwp6XmabhueTyj1ndLNVvsTAtI6lWoLsiy7MMrV3/0lsqIE4VT4EaJI8pWiqq6rfwSx
-	 6CZfZVq89cyZCzzk/KaFqF0Hc0FZq7wRpf4nMRUBnOIcbK3ylt60myaU3/gM9OTWTK9TA
-	 Xnyy5ndpGtJA0BXzllMXqflA2QqLQ1SkLOrZeZ9Br5xx8PQhcH2VmbqCAn+1EfiqgkUWn
-	 pd5pOHDE2bCcHZjp5FATUaLCpthnC+DY+Eya7ougTRqz4edzKzLM0RmbS0bMNXKuhTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233552;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Qt1wtWi4gYAOh74rBWZtIY+mSCA1tO7jaNVGome2aes=;
+	b=jGiZRWb3SQ8RQ2Z6spq/vrqa0pMZ9e6Q0dhDYACho3+4rhkF+PCznk8JYlV8Q0YV03tV
+	 QdBS4oHj+KZMhhS2tTjgAfNpPBbJXd8EGjiLlvo9X6WvsuDefz5dvTkBDxrOFmEu1Tv8W
+	 TM+OBJIfAr7Gi3u963oPRMEV4t2PkCpvZ9q0E3JILDHVghLvUdgGiPObphqphOZuyDGiY
+	 bbDvI5heEi9AMa6kyDX9SedPwdE/QXCkdPmzXrjIrQYqpTbkcjsSa6U0/NWKVXTx0qMex
+	 NIRMJecPFT1Img/QP7Itl3qnT7fXCEGQBQ9sRKadxvyqGJQ7L4RANM6Ymjzwvc4PDvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7BaYnKR;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Sn7bCIp8;
+	arc=none smtp.remote-ip=95.215.58.69
+Received: from mta1.migadu.com (out-69.mta1.migadu.com [95.215.58.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08DD606A333
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:45:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08DD606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A182606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A182606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o7BaYnKR
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a2153c8525so107244385e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:45:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796233530; x=1796838330; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/HCnfct9IyxqDpBPd74+CXnE4R6N3C8fwGo026I2bCI=;
-        b=o7BaYnKRZZ72fVSyIWGcPWaF4J6rloFtaDmVtUzJAyCBu+NZqdmb63FP5LnuTz+6cQ
-         BDmOoTxZaMdRdUgf1X5QiXfNOE88W6GHKfzAnKaX/LXGo1zXgOSR64PVmu0D2I9eBL+Z
-         ALnXm6GwWsUZ7DXy5hzPkG/I1X+EtpGXefLapSBQaRvKhSCY/z/Rba7zrWTKU1SbQ4Ix
-         mMFDtJI2ujb0lCPBYUIXNz2PwGo3zGj6+VpELiHz3D3ae7jHJDevxTgFe/6gBxAbFl6s
-         V2+4VVD3eC29uUKq0GRF3y+7v84dpO7PjYyprU3XyNpE7zoPu8K4ygDQxkZLC4vtM5u/
-         v0SA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233530; x=1796838330;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/HCnfct9IyxqDpBPd74+CXnE4R6N3C8fwGo026I2bCI=;
-        b=GF2VDHy13+MiUNger9BZM52o0Bpjnu/XE4zCV+DOsEUnhBrGrCQVbAh5Td6xdKJDNe
-         DMiG+0G74OQxJbBNXB7d8gUfTubelcb4YesagEB08Je+D3oIGREDkeTwP2rANiuUxPSA
-         /Qntl6aK952YYgfGvIUzi7dPz7QyLYKUOFCAX4AbY1hzxqzwLzL9LWlp0Vuy8c3S41uZ
-         c9Tc1bE2WN+AGrZ2uScdsl2kfMSLJi1nCo/7Q3FVOdxyTycRrS2afcc2yc+5guy2sqCo
-         KwIfClZXu+8HRtGc3PYRKdKg8syF4PZvslgxBunOEXFuyzttME3EcY0FjN/LS2hD8XvV
-         ztqg==
-X-Forwarded-Encrypted: i=1; AL+hErEnVv7obO1EFT5sRk1rkllCOGGWv34alm/5nB44kWyMwfpcW4gKj945CTwK9bbFZ1Et9JsHhOp9I7kWplk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9No2MCvIhqB8MvPZxCweY9YW1XmRNhBQFYSTS46sEOPFNPCLnf
-	owBhbynEjplsAgPQJMElb+3em1Cj90X4hVlNrblcsPdVviqcrtGa78+q
-X-Gm-Gg: AZFdTZfp5mPYQVEPllJJiTtC54vmzKw6U2Mp5+y7s38wdruumzCV5uSGXQc5XjpNfUj
-	Oxa7Ld2sazEGCX4H+B0oh4F/b9U6SfUObk2IRtuj8uJJKwsE1pyLVYLely9eXsvIEA0O6GCwO1b
-	3fo5l/++pAvIE6luw62GIiRr1Y87Sm6uXxRXkUui/LTfqUWLUQbsHGZ8u3wQytzlbN02oO5lLcB
-	NJzwexY4O2iQe7MuFwUmi4LM3XaX96hlDTeMHZ4PR3gbUrY0UqWNtlYkp6HtMhadvHus9EPzfgQ
-	4N50gT925psBG7eVd8G9oxJuESU6qPfV5uhAEe5V9fV4hB3fin8UT/GX3kh+n11Q+8MERGNsjby
-	Ng1bPGpIxcCdDM/SZTL1ozL+yCsrURk4mRjjMCd3Rr+ZGx9WxjQGkcJuEVtO3qPuhrnb8i3eXTe
-	Dy+JS/ptguy/tldkkvi1QQNJGrOg/iqHqjAhAzhPXCESppCTbFL9IvIGwGjs/MsziVomUL8KLvL
-	ba1W1nmd9OFmDzVvBjwDanUXxNvhhiSv3gc3buhTRwC3reF0vxUhO9UdV7M/X8xuyDE2QYrdq17
-	JVnLYRHlSoCNXX4V+v3BRyb68URJi5YpuKa8VZIdskcRRjvr7RUnVWo2ls95wF2U
-X-Received: by 2002:a05:600c:4504:b0:4a1:9078:911 with SMTP id 5b1f17b1804b1-4bb888284d7mr841005575e9.31.1796233530119;
-        Wed, 02 Dec 2026 09:45:30 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe0032c82sm4056485e9.1.2026.12.02.09.45.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:45:29 -0800 (PST)
-Date: Wed, 2 Dec 2026 17:45:28 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: James Houghton <jthoughton@google.com>, Andrew Morton
- <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Arnd
- Bergmann <arnd@arndb.de>, Sean Christopherson <seanjc@google.com>, Paolo
- Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, Jens
- Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>, Thomas
- Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
- <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert
- Ou <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>,
- Chris Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh
- Nguyen <dinguyen@kernel.org>, Simon Schuster
- <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann
- <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, Eduard
- Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>,
- KP Singh <kpsingh@kernel.org>, Matt Bobrowski <matt@bobrowski.net>, Peter
- Zijlstra <peterz@infradead.org>, Arnaldo Carvalho de Melo
- <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Steven Rostedt
- <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>,
- linux-mm@kvack.org, linux-arch@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user
- accesses without an mm
-Message-ID: <20261202174528.6b8c9ee5@pumpkin>
-In-Reply-To: <aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-13-jthoughton@google.com>
-	<aefad044-af59-4c91-8b38-89237392ef64@kernel.org>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Sn7bCIp8
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fneg7UIhi5PiyDJ9XzEvz4+GJMcODKihSLBHRTu7Lfo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796233549; v=1; x=1796838349;
+ b=Sn7bCIp8pMYl98MyNB0sidkKh30CVx9eEt1EYv89Sg1Ay2foeV4FtOnDNg1bnsdZ6dz2SMkE
+ ElbFnHCRYiuDtxaghWd98WB7FzmNRruy/fcGEFug21qpJ6kHZkReTNqYpx61TV409rG2Nk5akQm
+ uBzd95nnpQ32TdjgxPyHeC9c=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id afecfe00cd6a4e07;
+	Wed, 02 Dec 2026 17:45:49 +0000
+X-Mizu-Trace-ID: afecfe00cd6a4e07
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <9729e9b8-bd6a-483c-a8f9-86fbc3b557a7@linux.dev>
+Date: Wed, 2 Dec 2026 09:45:46 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,45 +58,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH rdma-rc] RDMA/rxe: Bound MR copy and flush chunks to MR
+ pages
+To: Andrew Stellman <bugs@stellman-greene.com>,
+ Zhu Yanjun <zyjzyj2000@gmail.com>,
+ "yanjun.zhu@linux.dev" <yanjun.zhu@linux.dev>
+Cc: Li Zhijian <lizhijian@fujitsu.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261128140840.59003-1-bugs@stellman-greene.com>
+From: Zhu Yanjun <yanjun.zhu@linux.dev>
+In-Reply-To: <20261128140840.59003-1-bugs@stellman-greene.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 17:10:38 +0100
-"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-> Le 02/12/2026 =C3=A0 03:39, James Houghton a =C3=A9crit=C2=A0:
-> > __copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-> > access_ok(): they rely on the caller having called it earlier. That
-> > earlier check may have happened in a different context, e.g. KVM checks
-> > a guest's memory slots when they are set up, and then accesses them
-> > through __copy_{from,to}_user() from whichever task happens to run the
-> > vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-> > these accesses.
-> >=20
-> > Add uaccess_should_fail(), which combines the NULL current->mm check
-> > with the existing should_fail_usercopy() fault injection, and use it in
-> > place of should_fail_usercopy() in __copy_{from,to}_user() and
-> > __copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-> > should_fail_usercopy(), so only add the NULL mm check there, rather than
-> > start injecting failures that some of its callers don't expect, e.g.
-> > __wp_page_copy_user() warns if the copy fails twice.
-> >  =20
->=20
-> Instead, shouldn't we try to get rid of this unchecked user accesses=20
-> completely ? Linus started already to try and get rid of __get_user()=20
-> and __put_user() completely. Shouldn't we continue in that direction ?
+在 2026/11/28 6:08, Andrew Stellman 写道:
+> From: Andrew Stellman <astellman@stellman-greene.com>
+>
+> A fast-reg MR can use 4 KiB pages on a 64 KiB-page kernel, with each
+> MR page in its own page_info entry. rxe_mr_copy_xarray() limits each
+> chunk to the end of the system page, not the end of the MR page, so a
+> copy that crosses an MR-page boundary continues in the same system
+> page instead of moving to the next page_info entry.
+> rxe_mr_flush_pmem_iova() has the same bound.
+>
+> Limit each chunk to the end of the MR page when MR pages are smaller
+> than PAGE_SIZE. For MR pages of PAGE_SIZE or larger the bound is
+> unchanged.
+>
+> On arm64 with 64 KiB pages (QEMU TCG, mainline 7cd8495c0f16), a
+> test-only hook built an MR by hand with two 4 KiB pages at offsets
+> 0x1000 and 0x3000 of two different system pages and called
+> rxe_mr_copy() for 32 bytes starting 16 bytes before the MR-page
+> boundary, checking that the last 16 bytes came from or went to the
+> second MR page. Without this patch, both the read and the write check
+> failed. With it, both passed, and they failed again with it reverted.
+> A 32-byte read within one MR page passed on all three builds. The
+> flush path was not run.
+>
+> The issue was found by Claude Opus 5.5 running Quality Playbook, an
+> LLM-driven code review tool:
+> https://github.com/andrewstellman/quality-playbook
+> The fix was drafted with OpenAI GPT-6 (Codex) and this changelog with
+> Claude Opus 5.5, and both were reviewed by me.
+>
+> Fixes: 12985e5915a0 ("RDMA/rxe: Fix iova-to-va conversion for MR page sizes != PAGE_SIZE")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 
-That and the abuse of those functions for accesses to 'dodgy' pointers
-to kernel memory.
-I think bpf does some, if the pointers are dodgy then what you read is
-garbage and IMHO you shouldn't be doing it.
-I think the problem is that it allows arbitrary code be added at random
-places in the kernel - where nothing has checked that the types match
-at all.
+Thank you very much. Although this commit does not add variable page 
+size support to RXE,
 
-David
+it does address the NVMe issue you mentioned. I have no further 
+comments. LGTM!
 
->=20
-> Christophe
->=20
+Reviewed-by: Zhu Yanjun <yanjun.zhu@linux.dev>
+
+Zhu Yanjun
+
+> ---
+> A reproducer is available on request.
+>
+>   drivers/infiniband/sw/rxe/rxe_mr.c | 8 ++++++--
+>   1 file changed, 6 insertions(+), 2 deletions(-)
+>
+> diff --git a/drivers/infiniband/sw/rxe/rxe_mr.c b/drivers/infiniband/sw/rxe/rxe_mr.c
+> index 13cb28d3916f6e..258f8524ef06b4 100644
+> --- a/drivers/infiniband/sw/rxe/rxe_mr.c
+> +++ b/drivers/infiniband/sw/rxe/rxe_mr.c
+> @@ -333,12 +333,14 @@ static int rxe_mr_copy_xarray(struct rxe_mr *mr, u64 iova, void *addr,
+>   		unsigned long index = rxe_mr_iova_to_index(mr, iova);
+>   		struct rxe_mr_page *info = &mr->page_info[index];
+>   		unsigned int page_offset = rxe_mr_iova_to_page_offset(mr, iova);
+> +		unsigned int chunk = min_t(unsigned int, PAGE_SIZE,
+> +					   mr_page_size(mr)) - page_offset;
+>   
+>   		if (!info->page)
+>   			return -EFAULT;
+>   
+>   		page_offset += info->offset;
+> -		bytes = min_t(unsigned int, length, PAGE_SIZE - page_offset);
+> +		bytes = min_t(unsigned int, length, chunk);
+>   		va = kmap_local_page(info->page);
+>   
+>   		if (dir == RXE_FROM_MR_OBJ)
+> @@ -519,12 +521,14 @@ static int rxe_mr_flush_pmem_iova(struct rxe_mr *mr, u64 iova, unsigned int leng
+>   		unsigned long index = rxe_mr_iova_to_index(mr, iova);
+>   		struct rxe_mr_page *info = &mr->page_info[index];
+>   		unsigned int page_offset = rxe_mr_iova_to_page_offset(mr, iova);
+> +		unsigned int chunk = min_t(unsigned int, PAGE_SIZE,
+> +					   mr_page_size(mr)) - page_offset;
+>   
+>   		if (!info->page)
+>   			return -EFAULT;
+>   
+>   		page_offset += info->offset;
+> -		bytes = min_t(unsigned int, length, PAGE_SIZE - page_offset);
+> +		bytes = min_t(unsigned int, length, chunk);
+>   
+>   		va = kmap_local_page(info->page);
+>   		arch_wb_cache_pmem(va + page_offset, bytes);
+
+-- 
+Best Regards,
+Yanjun.Zhu
 
