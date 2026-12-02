@@ -1,106 +1,130 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796237821;
-	b=TcCcS6OAvoIOOnl9FAVHYs3M0m0C+pbm/ogCgLh+QG+mzUjWIrl5163BSrjqJTn1WXpP
-	 gGyuh6+MSuM1p1D/vQ6Zm72Pko6PFgStp7OYbQL23P1nJDiA4mkl42DfhA5WRUjQXOKom
-	 EvGnRI5xqwTzYqbYVEj9UMh5smkC1kosTlYyINKpGF+M9XVISHXsHxeJFVuDNNc9/rynI
-	 mY9jsZP5B5Z2cPzgB23PmdNRk+4xwl+e1p0lN9u0uZIxcIzmjnOn+YUR3plr9Esg6rzLO
-	 DX6ghIUP9RFdrfSezNTK7mP2IJuT94BYoINStWuPwH+leXjf09Hb5T1EbDiCewTA+Jw==
+	t=1796237827;
+	b=GqmY4vvvHWuhXRxyuJwNvkTCmRAjfFGOPahxVT9kqdnmQH/YvmQt0h+EVD7/NC+472rP
+	 4fqiJG/XtRZsNvVzkteylczX0QLv7/TEI47BQz6gTIbJ9X7gd65E6r4+3snnYtVFB/S/Q
+	 TphoBmYC+Ax6+1U2TLk12LMNZ/4i7OzGS+FJF3Q8g54RPeHzRe5z/BO5Nusg2y6lfhuDE
+	 GwY+6A/gEjvKwlfBfNoCz/14fTBgIy/zAq81OA7SnuFhRWJ8G7Z2chgs+mY4hM5rv03fN
+	 67vyWvKC6AJU76mMElTGSzAL3WGl816Fx2DjRc5qA/qcKs7LFZg3XdSq9znrJyIFg3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796237821;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796237827;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wV1hlGqS8fHPGaK152JCix3+4Mm/9tJhC3DQC5srj/Q=;
-	b=NCpUO3W+8RvJV95YGYyvPsN07KArlvjmpnpK4m8GdPOZ/hQ1XO0pXSZ9DH2gZ5vKNMZf
-	 9UY0RozqzA0vhOUjBSj1EKf4k47OtUxzguUbj2IZ8nX5o5PAcVDJ9MhLViJDwWMVK0DHu
-	 VnCvBoeG8h44/zGzLMKQ5SwFfUYTXLzYBEMEfva//08pdgHHGQ9WeOwW/FYvvL+EhZcye
-	 OIFzqaA1MUbCVHbSzNm0+oc2twc22+5mSHGlC9LCC2sGmZzHcmFg8usfn50F8sqoeu4ev
-	 bTtHwcyzAbHEgz30dPIUPRJgVnjEnXK11S8lwY2VSUcpeqkZntCAxs6RUpi3exbiN3w==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9x/+sF6du1DMqiHjYKQ+7ZH6cyuvbvgXFHHW7ag/jWA=;
+	b=s5uB7aF8nRHiNW9S0+MekuxY1pR78ekyr246FhqnDKtc33PEL3h1S6FPP2IM108t2B1q
+	 wfcpiF280LrTGW0VklsWxRn34tVupC4H+ju19Envs+AAo6GXQpYyJraiDsEL0L1hJQTwX
+	 cC+970+ps5c49URC+seyM7fvCt7K4EYdGfMVste9PEh0lOUIT8J1YCTiChscUoDn16Lin
+	 zvhjFXWsfa8Gexf9tquFFOWnPt4eve5xamBjV9rsVe0PvCWobQPmNcUqkL3361xDko7vB
+	 qFpplar87ZlKKe57LUM6BCqy/9dVI/Ay/51XRxjJam0FRA1ZDnhLqa6mMQgiOpJjAUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Hjenco39;
-	arc=none smtp.remote-ip=209.85.214.172
-Received: from mail-pl1-f172.google.com (mail-pl1-f172.google.com [209.85.214.172])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwXu3OzO;
+	arc=none smtp.remote-ip=209.85.161.51
+Received: from mail-oo1-f51.google.com (mail-oo1-f51.google.com [209.85.161.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 329B3606A6A0
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:57:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 329B3606A6A0
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBD4F606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:57:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBD4F606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Hjenco39
-Received: by mail-pl1-f172.google.com with SMTP id d9443c01a7336-2f01f296937so101022995ad.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:57:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwXu3OzO
+Received: by mail-oo1-f51.google.com with SMTP id 006d021491bc7-6d68de53053so10302253eaf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:57:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796237820; x=1796842620; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wV1hlGqS8fHPGaK152JCix3+4Mm/9tJhC3DQC5srj/Q=;
-        b=Hjenco39W7Ts3A5fDzrP8HETRyf6wJk1SURcT1pZIgApw4Cb6W8QbD0Mu5bFxxCIPn
-         77loFj9qSP1a8zfJAVlSvnLsCjwpFDlPrrqbEIXWveb4fT3+S9sVh2XA9BSjSCtWnVgb
-         W2ffURPXEOcf5fydFIPBTRBFieW2vRTuiRu8euBBXloIbjTvFjPTf0JyFLrr8EPwejmu
-         cKu9y6UrzagZnvzojEbP/pUxaMp+6KMJLBSzY17ePRvfs4a/Q7YGwb50hm66CYxM7iKw
-         VPlVd7tcnIW+BcpT82geFWZOK+zPi4Jt7OMH3WKe4X4tpmuCWKKNLKDnQv3kggqRlghb
-         Tv1A==
+        d=gmail.com; s=20260707; t=1796237826; x=1796842626; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9x/+sF6du1DMqiHjYKQ+7ZH6cyuvbvgXFHHW7ag/jWA=;
+        b=zwXu3OzOZKT8gbr4ZyI89UVObO5jrboz3SS7IGG6FTOLbB4+jaqk7RZ1GYsUwIq3wM
+         QgLFKib6lJF8cwAKWoxz3NIz30i+v7KpKcEZ1JCT6YOmtifb1gC7khneBJ4OCRkdLCMd
+         qRI/ZZ3KyMDPrBe99Zfs9fkEwQ3ehbvszWp8UtpOp47yTId6mbgYjtKw6ZQwSF7U1PUj
+         isPApqMDEbqu46+yJn9qXLhibrw6A+V1gN3ljCur6V89dhNBgxfn/JsWZ8VblSZ/tMpW
+         6s8fzVBx5WogsvKUe3Tzkmw2mDezmIRkZHmKHvs6gJNlTI/sCgvMhIHMhyazCN4xlBQp
+         b20Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796237820; x=1796842620;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wV1hlGqS8fHPGaK152JCix3+4Mm/9tJhC3DQC5srj/Q=;
-        b=m8aTgSD58nX64g+tPK2DAZWfBWz2e4UKdjehjsbcyJKSZqWNH7IyBJoUMK/gVVlmLm
-         Ykreu6JLPptnB0ikJIfueLduYD+7FvBzas/uuMAJlN3juHLUaltyY5RXxWtcj9hdFWDY
-         jR/RfaRCxpSHpGogLOa2hVjTFNhWsavHBkOMxeaIcWOLgW2pVrjkRXHG6aTcS0HasY8e
-         BXsNuuDXpqkxpV0m1TQx/iYg/srgmxesfI5cFcXfPp1BwpSEK8I1mdJPJADMylumSWEF
-         u5QkzA5XqFq6Q/QSDjkpR3kpjg3NMqJ/ZFDNkrhmFUxMoQQfTR7By9Rb4rVzudWaNOs9
-         jTVw==
-X-Forwarded-Encrypted: i=1; AL+hErF/v+lM4SEOK3O+ekWO+I+umVsvEsPHrSwIL3QJdMu818io2VyN/8gb0u9NqCuZ1os6pAJSg07oW702NyI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84hglWZjKrOkaq3kX0JrwsKw0tg/vSKUyx0TZOLo6k9wQBrAxM
-	jqv2irBDQYxSbwHhp1AUbc2yuJCccVH3YF4oVSEvIEbVssnfE0H4ly5rwNmqavsmgunCXkOLQ0Q
-	XEJuI
-X-Gm-Gg: AZFdTZenP59Xvw1dHaDn+LcSkVzZE+kBGPi2OXZvS/p/TVVqxB0gMh8vtM0WfzFSrVV
-	kM83EdC4LwzVJT0fU6IdHCDYnsH3hnvSPsTaJmQWaMid9NfCRxTiCWS0vc1Z9kVkCbzVrIUBN3Q
-	kU5B6GP2oEjIpXV8DdqOLNz+5xXQHCKuYvF7GvZzKKz+mvKdlB10A5nM/u7l/Z5XKAYeji25EwP
-	KsM2yI6hhkrITv1+TB9RkjH8l5L/uDklXa3PyELpulxYG4Q3J2YYYKIE4V+tb3lmVNoH/6asWtl
-	pnHR35U2cyXnj51TBcsS075eI2+lcr1XbJEW7axWzQirlP5S8KTpSTMlSfFLsSWtjUTMpDvGtKS
-	oyzgvWt/lGdWRf6MEe1uc/ZlZVRxfXQWDCOxa4cZFGfKp2hrhx3KFzzaF2zBjnlaz+xlxDO6kiy
-	h6J9xJt++Em62Br4xzP9JNEy4pVIA2sdl0afNeX9cBeR+l+l8iwalmaFjc/00/o4NDMOlXwbtyM
-	TF3Wa0IueYcvxDQNzmYVpr30oe+ozGGUM9fCS4xOHUS4Kfq5smBM0wcpoNwhfZqUJaXqrOrB7Tk
-	Peydq+j3fxnnS2iaWnIkUYAuS9ZDIAzPet9SDuMNEIMf
-X-Received: by 2002:a17:902:ea08:b0:2f0:4667:7e36 with SMTP id d9443c01a7336-2f046677fc9mr434973175ad.23.1796237820397;
-        Wed, 02 Dec 2026 10:57:00 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:5f::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f16e685d36sm27819275ad.48.2026.12.02.10.56.59
+        d=1e100.net; s=20260707; t=1796237826; x=1796842626;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9x/+sF6du1DMqiHjYKQ+7ZH6cyuvbvgXFHHW7ag/jWA=;
+        b=Lb+U7b5lxf56i3MWi/P6hmA95IYv1RsqBVe9x5lrSf9C8jeL6oymLmjqmJCpcvgQxL
+         yBQ78/bZKRduUQw9ZZuoTnZRJOmGqC6Kj0iteRHooKS6m6g4qs68skPSK2x0x2so9eqY
+         2AV0nY/qwkzqdN7+6JtqJgIXH4dnNCie2L2lDoH1cq6C33WZB7TFhQySBS5xpWZs/wQH
+         D5J2HTRdcZ9exBB23YqhlAvhfugpVxxG7k3ms+Q3LyhDTjPQSm76Jh7SoZEmfuSAPbv4
+         firfplGrI75PeUBaG63ZQfs9j4Yz6Sz7c2X6ik37X4Kd8b+23+cYcvVbI37HB9kkFXO+
+         R5uw==
+X-Forwarded-Encrypted: i=1; AL+hErHN63vq6f873hdBfuhOd9FCNB3VFMTkQKvQWPtusWLB/uwK43ByvoLfVcLPpwXgbTvtHsNlfOtmoT3Jdtc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ueHW5AXlRRRWjSPTZBmY/DNY723MPyA2V0UoorJX5LOO8QbU1
+	usinow7WIpxpQ+WcF5WXH7oRDjjsZluYd331DzmhtDOW1JoqV3W/YUlf
+X-Gm-Gg: AZFdTZeCHikzpCuyndtA69LtiW+x6/MUptt3teDCBcIkRA4Rka1dOllRodRHPPrU22X
+	C3isI/FafyxhtC9lTyVZDqZ2Rr0QEjlmAavpYKE+OuVHB1/rCd2297hsU7whmG8IeRXHBv3TMd3
+	Aem1r7XjAReCTpHv2M1RKHo1JbPPce05E+ctOIW6JgZBoFC+YywwPUrtVJf7ytM2CHvLfrAtXQn
+	d+doAnXo/bwXqZshyvWHA3TkKmYOjDUUHTkogDPHqm77rPzKjnzEo17S7bXHi8ZAnG/SYjQ/goN
+	gdTYbX5jRtVrEtbj3ZT47diaNc9zgdzd2pHhrOFobPcVQ0bnqw4G2CR8X5td16fTMUh8oL0DOFY
+	kjFyw39Nmit/YgPyYhDlSDz7ck/OEOmVu5KiaWygsp1VVI9hYyBmnrxxUGi06bkvQOw2bWTmLEp
+	lWC4ubXemqRSncRKl0QwZR3V4cieO53iSibLoj1WNBx7Yg26KyqES7VdLU3Xhjc3CyR9kCMjGDq
+	vNrWK6fsz6cgQLSkZSDean1P68B9LpMNK9r5MbwVzX/4jqX97bvDqARL5jo1YzklNQc/ILMGItv
+	alKOeC/N03djxPM22lglqFR26i1FKf/OBb7B3Mt/DCLCmBF1fznoUVy04386rQYrkQqq2hLNVOp
+	Fggs6
+X-Received: by 2002:a05:6820:c2cf:20b0:6f5:217:b0a2 with SMTP id 006d021491bc7-71b3920a765mr24247746eaf.12.1796237825678;
+        Wed, 02 Dec 2026 10:57:05 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:47::])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863168f784fsm29908544a34.16.2026.12.02.10.57.05
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:56:59 -0800 (PST)
-From: Joe Damato <joe@dama.to>
-To: netdev@vger.kernel.org,
-	Michael Chan <michael.chan@broadcom.com>,
-	Pavan Chebbi <pavan.chebbi@broadcom.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Prashant Sreedharan <prashant@broadcom.com>
-Cc: selvin.xavier@broadcom.com,
-	kalesh-anakkur.purayil@broadcom.com,
-	edumazet@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joe Damato <joe@dama.to>
-Subject: [PATCH net v7 4/4] bnxt_en: refuse to open a device with stopped DMA
-Date: Wed,  2 Dec 2026 10:56:25 -0800
-Message-ID: <20261202185628.847699-5-joe@dama.to>
-X-Mailer: git-send-email 2.53.1
-In-Reply-To: <20261202185628.847699-1-joe@dama.to>
-References: <20261202185628.847699-1-joe@dama.to>
+        Wed, 02 Dec 2026 10:57:05 -0800 (PST)
+Date: Wed, 2 Dec 2026 10:57:04 -0800
+From: Joshua Hahn <joshua.hahnjy@gmail.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
+	Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
+	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
+	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>, 
+	Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
+	David Stevens <stevensd@chromium.org>, Kefeng Wang <wangkefeng.wang@huawei.com>, 
+	Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
+	Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, Mel Gorman <mgorman@suse.de>, 
+	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, 
+	Gerd Hoffmann <kraxel@redhat.com>, Vivek Kasireddy <vivek.kasireddy@intel.com>, 
+	Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>, 
+	Hagen Paul Pfeifer <hagen@jauu.net>, James Bottomley <James.Bottomley@hansenpartnership.com>, 
+	Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
+	Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
+	Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, Rakie Kim <rakie.kim@sk.com>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
+	Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, stable@vger.kernel.org, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
+Message-ID: <20261202184825.2250433-2-joshua.hahnjy@gmail.com>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+ <aw2cCGYgk7XnIbv8@devbig011.atn3.facebook.com>
+ <0b0086cf-456b-4db6-babf-3841c50845bb@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,115 +134,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <0b0086cf-456b-4db6-babf-3841c50845bb@kernel.org>
 
-Add BNXT_STATE_DMA_STOPPED and set it in bnxt_stop_dma() to signal that
-the device had DMA disabled. When opening the device later, check this
-bit and exit with an error. Also add the bit to BNXT_NO_FW_ACCESS() so
-most HWRM commands sent after DMA is stopped fail right away instead of
-waiting for the timeout. HWRM_VER_GET and HWRM_FUNC_RESET are still
-sent.
+On Tue, Dec 01, 2026 at 10:40:17AM +0100, David Hildenbrand (Arm) wrote:
+> On 11/30/26 16:55, Joshua Hahn wrote:
+> > On Sun, Nov 29, 2026 at 11:06:56AM +0100, David Hildenbrand (Arm) wrote:
+> >> kmalloc_nolock() must not wait for locks, including seqlocks.
+> >> get_from_any_partial() therefore skips read_mems_allowed_begin() if
+> >> spinning is not allowed.
+> >>
+> >> However, with an MPOL_INTERLEAVE or MPOL_WEIGHTED_INTERLEAVE task policy,
+> >> mempolicy_slab_node() calls interleave_nodes() or
+> >> weighted_interleave_nodes(), which both spin on tsk->mems_allowed_seq
+> >> since commit 274519ed414b ("mm/mempolicy: protect task interleave
+> >> functions with tsk->mems_allowed_seq"). The same applies to
+> >> apply_strict_numa_policy() with slab_strict_numa.
+> >>
+> >> Consequently, a BPF program that allocates using kmalloc_nolock() within
+> >> the write section of that seqcount, for example in
+> >> cpuset_change_task_nodemask(), can deadlock. On PREEMPT_RT, waiting for
+> >> the seqcount can then even sleep in atomic context.
+> >>
+> >> Let's fix it by passing whether spinning is allowed to
+> >> mempolicy_slab_node(), simply using the local node for interleave
+> >> policies if disallowed.
+> >>
+> >> While not perfect, it shouldn't matter in practice, is in line with
+> >> !in_task() handling, and slab interleaving is best-effort either way,
+> >> unless slab_strict_numa is set.
+> > 
+> > In general this one looks good to me but I just want to note that below,
+> > we turn the strict slab_strict_numa into a best-effort case when
+> > spinning is not allowed. Maybe something that is worth documenting?
+> 
+> Yes, probably, what would be the best place?
 
-This is a very rare case, but when it happens the driver must be rebound
-to make the device usable again. A firmware reset, resume or AER
-recovery does not clear the bit.
+Maybe in Documentation/admin-guide/mm/slab.rst, right below the
+slab_strict_numa section? Maybe just a sentence that the memory policies
+are best-effort could be good enough:
 
-Fixes: 74608fc98d28 ("bnxt_en: Ring free response from close path should use completion ring")
-Signed-off-by: Joe Damato <joe@dama.to>
----
+ ``slab_strict_numa``
+         Enables the application of memory policies on each
+         allocation. This results in more accurate placement of
+         objects which may result in the reduction of accesses
+         to remote nodes. The default is to only apply memory
+         policies at the folio level when a new folio is acquired
+         or a folio is retrieved from the lists. Enabling this
+         option reduces the fastpath performance of the slab allocator.
++	 Memory policies are still best-effort, and can be ignored and
++	 allocated from the local node in contexts that cannot spin.
 
-Notes:
-    Sashiko, do not report the following. They were discussed on v6:
-      - BNXT_STATE_DMA_STOPPED is never cleared. Recovery is rebind only,
-        on purpose.
-      - bnxt_resume(), bnxt_fw_reset_task() and bnxt_io_slot_reset() call
-        pci_set_master() without checking the bit. Will be fixed in
-        net-next.
-      - bnxt_re is not notified when DMA is stopped. This needs a bnxt_re
-        rework; agreed with Broadcom on v6.
+> Meanwhile I figure out if we can drop mempolicy support for kmalloc_nolock()
+> entirely.
 
- drivers/net/ethernet/broadcom/bnxt/bnxt.c | 26 ++++++++++++++++++++---
- drivers/net/ethernet/broadcom/bnxt/bnxt.h |  2 ++
- 2 files changed, 25 insertions(+), 3 deletions(-)
+Yeah, that sounds good to me too! It would also make the contract a bit
+easier to follow as well. I had an AI agent look through to see when the
+mempolicy is consulted, and I think without slab_strict_numa it's only
+in get_from_any_partial() anyways. New slabs come from
+alloc_frozen_pages_nolock() which just uses numa_node_id() :p
 
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.c b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-index c1c58f5c930a..1f40914610bb 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.c
-@@ -7848,9 +7848,20 @@ static void bnxt_stop_dma(struct bnxt *bp)
- 
- 	netdev_err(bp->dev,
- 		   "Disabling DMA before releasing ring memory, the driver must be rebound to recover\n");
-+	set_bit(BNXT_STATE_DMA_STOPPED, &bp->state);
- 	pci_clear_master(bp->pdev);
- }
- 
-+static int bnxt_check_dma_stopped(struct bnxt *bp)
-+{
-+	if (!test_bit(BNXT_STATE_DMA_STOPPED, &bp->state))
-+		return 0;
-+
-+	netdev_err(bp->dev,
-+		   "DMA was disabled after the firmware failed to free rings, rebind the driver to recover\n");
-+	return -ENODEV;
-+}
-+
- static int __bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
- 			     bool shared);
- static int bnxt_trim_rings(struct bnxt *bp, int *rx, int *tx, int max,
-@@ -13483,9 +13494,10 @@ static int __bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
- 
- int bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
- {
--	int rc = 0;
-+	int rc;
- 
--	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state))
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (!rc && test_bit(BNXT_STATE_ABORT_ERR, &bp->state))
- 		rc = -EIO;
- 	if (!rc)
- 		rc = __bnxt_open_nic(bp, irq_re_init, link_re_init);
-@@ -13502,7 +13514,11 @@ int bnxt_open_nic(struct bnxt *bp, bool irq_re_init, bool link_re_init)
-  */
- int bnxt_half_open_nic(struct bnxt *bp)
- {
--	int rc = 0;
-+	int rc;
-+
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (rc)
-+		goto half_open_err;
- 
- 	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
- 		netdev_err(bp->dev, "A previous firmware reset has not completed, aborting half open\n");
-@@ -13562,6 +13578,10 @@ static int bnxt_open(struct net_device *dev)
- 	struct bnxt *bp = netdev_priv(dev);
- 	int rc;
- 
-+	rc = bnxt_check_dma_stopped(bp);
-+	if (rc)
-+		return rc;
-+
- 	if (test_bit(BNXT_STATE_ABORT_ERR, &bp->state)) {
- 		rc = bnxt_reinit_after_abort(bp);
- 		if (rc) {
-diff --git a/drivers/net/ethernet/broadcom/bnxt/bnxt.h b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-index 41d05efd6307..50c024dd3c6c 100644
---- a/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-+++ b/drivers/net/ethernet/broadcom/bnxt/bnxt.h
-@@ -2474,9 +2474,11 @@ struct bnxt {
- #define BNXT_STATE_FW_NON_FATAL_COND	13
- #define BNXT_STATE_FW_ACTIVATE_RESET	14
- #define BNXT_STATE_HALF_OPEN		15	/* For offline ethtool tests */
-+#define BNXT_STATE_DMA_STOPPED		16
- 
- #define BNXT_NO_FW_ACCESS(bp)					\
- 	(test_bit(BNXT_STATE_FW_FATAL_COND, &(bp)->state) ||	\
-+	 test_bit(BNXT_STATE_DMA_STOPPED, &(bp)->state) ||	\
- 	 pci_channel_offline((bp)->pdev))
- 
- 	struct bnxt_irq	*irq_tbl;
--- 
-2.53.1-Meta
-
+Thanks David, have a great day!
+Joshua
