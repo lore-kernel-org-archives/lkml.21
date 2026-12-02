@@ -1,63 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224729;
-	b=Z7bZ8SxNBjokECfNsuVSSXN5z+pavMx+oRVE/GtTO3y5M/7KNxMjdKRA95cB2o2LPPIT
-	 D+fwPeEVAaERI43CdipO9CvRA9IitTa3WDaYCM8IZc+2DYAZvNl+wRIMUPERdABy7SPNC
-	 YmygQCUKFyR/n/RWN6p/wmtNfZOBRBryzTWzW+xhURoVl+zKBvb/m4zF52Afrsuujy+kt
-	 b5kqhtwVZgR1hRJBxz1mV4J61vO9WVWXNUvoL2EGDHD14FW8jAkdR9ItwzFnE+Pl9hqLv
-	 dnEi2erdFLNl8C4MBY+jOui+wy8bWB0ABWxhJ5lGoC8wLb3UcI2lMOZy+NJytiH74JA==
+	t=1796224811;
+	b=3flvT83+yoX2yyKA/l0M4s9X0JH47x638GXtism8SLEJ6zS/5j2DItM0a3wT/mX8ru9u
+	 S70liVNM8jY9dVERzFrOze3cnWP0nvp8/ZTBSnmuNANEwPQkWsNIUwqqTc9+k+yWqE9BZ
+	 KuSuMQpHrKchnid2jniqrY3V1YWXWuS9g9P4zjC3wWHZXdbQV3cIWmznCrU02sstnfQSt
+	 pKD+zeOig6XRfr/3iwzXI2vYghse5wisuxVqFhIrNHUQgAl9w2/x0h0e6oBhs5o7FbZm3
+	 R5nlQGjxtR7fMKmnRQLKx+qWA6USUbHASdNVcBuOMuq6GrxbTP9DToFTItAk/KkURTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224729;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=cggN8tudyiMpWp6rEu+/nARvv9t1cJCGpcejymUciAo=;
-	b=Z2WaEPyZxwZRX1pXcjZ7L3ZmPe6ouYYoexfsLfbaGTjcQFBPkgyvIywhyRCHtNju0oWZ
-	 O9UHb61+Fua/g30sP4JuXbMcOBWMOYmbeEntEGwdD7q1N6RRqvToEYVuc7w99zkQRIGct
-	 PljMzN723vZXWfeU2SzKsbgdbN8XwgcXqSVw4hdF7wn9lsFgFF+qiEJXITJH9pJKncW0F
-	 7Ts74ZSzVcYZLeAuE3YKLl9MQXLymXbMLVr1JVOyKyaUTBeUAe4uBnR1GE7UKRRWefFX2
-	 ypPGv5GpYYd2evZg3Gha94ghY3k22rTBeb0AfzIJJR6qYGb6NPlH8iAWk6TY/bemQkg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224811;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 User-Agent:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=90VK8HpU1+5jwCqscyjMZf42ZUVKmX96sLibHPxX06E=;
+	b=klmEsxTv4+jRVeGzEwATF1jU6qdk9lPI3TdErGPiDiIsyGxTVu29Zr/WQs5Y/nSjTuT8
+	 8DXg5DYXTGF9g5r3Nz3t4ysq2yIKEPkpfXJi2YEfiK5TJ0RFSOF0ebEeNTZH+uqWfqHWn
+	 guwSX/IZbEKSHoraanPPdNyI4AvAOXej0X8elvIgYjavDqc2w/YoSwbNqG69Ycdo9hxT2
+	 0Z7v6wFUreZeDuwCWDN2+9MOMFx4hDOJZpAOw/OtX1L5hsgXqWpGkIPttOpyiWVSrKlu1
+	 pI3b22PBlVmY2PEvLWeVIeImnR3II75Z5y41OILR7vlXWq357tEb+JmPE7gLfhjVY7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JV6VAgro;
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 490AB606A31A;
-	Wed,  2 Dec 2026 15:18:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 490AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp+MGft6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F20A6606A31A;
+	Wed,  2 Dec 2026 15:20:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JV6VAgro
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=cggN8tudyiMpWp6rEu+/nARvv9t1cJCGpc
-	ejymUciAo=; b=JV6VAgrozWgc2vnasNAfwVja6aSaW4oj48iDuvwxtxplnwL7Xw
-	RVBGxlUuAss2Jl7wEt7M1drGdpCyxc/m9KUckJkFTJPKNXHOIQ24jClJlIaWgiZg
-	aNHtWCFnzKjFTSZpr65iZ7tKK19q1p4wjfVL6FLC215g9Qmtro11yLeJs=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXkjbRNhBrBawdAQ--.1275S2;
-	Wed, 02 Dec 2026 23:18:41 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Hans de Goede <hansg@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-	linux-input@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v5 1/7] Input: novatek-nvt-ts - add transport ops abstraction
-Date: Wed,  2 Dec 2026 23:18:41 +0800
-Message-ID: <20261202151841.700519-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <f85b712f-fd3d-4637-9734-459cc23a020f@kernel.org>
-References: <20261202091015.4003538-1-xiaqinghuan@mail.ustc.edu.cn> <f85b712f-fd3d-4637-9734-459cc23a020f@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dp+MGft6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EA7081F000C1;
+	Wed,  2 Dec 2026 15:20:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796224810;
+	bh=90VK8HpU1+5jwCqscyjMZf42ZUVKmX96sLibHPxX06E=;
+	h=From:To:Cc:Subject:Date;
+	b=dp+MGft6JH+KvpBxMbl+tv2Mnw9Cwex36DQdvPRgtwyuANZWZBiVvasxWyzXvxlcp
+	 FYzalsjCe0kQ6L6lE7QiZnqWlcwuAzx1HW9+mJXNHoMJezJWKZUlRU8wAaHHiS0h34
+	 oLbWEazzHVmhf5Leftv77fvBAuqtBjkOoo5h8fPysBzxcTHYfAO4ZAxMinJOliSnRU
+	 tAAWYdxJ/QzLINQO8v/LLlPSCGGf5tChVt+q6RU2QzdZspQiLVgIcq0DO4PFdX8rVf
+	 uOdCGGj/OX2B9MwXH2oKm6/7T8DhfsCohm2pgtVpWRz7Yl1xc8zlGXbKg+Eb1r9SJk
+	 aS2e/mKjs62WA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Cao Ruichuang <create0818@163.com>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests/ftrace: Support multiple error positions in ftrace_errlog_check()
+Date: Thu,  3 Dec 2026 00:20:06 +0900
+Message-ID: <179622480672.618733.5201288220652463257.stgit@devnote2>
+X-Mailer: git-send-email 2.43.0
+User-Agent: StGit/0.19
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,44 +63,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgAXkjbRNhBrBawdAQ--.1275S2
-X-Coremail-Antispam: 1UD129KBjvdXoW7Jw43ArWxAw4rtFWDGFy8Krg_yoWDurcE93
-	4DJa4fJ3Wqya109F48Xr4YkrWSga4UtrZrtFWDXw12kry8Grs5Za4qgrs3JF1fXrs8C3ZF
-	yF4Yva48ZF13WjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
-	9fnUUIcSsGvfJTRUUUbVxYjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
-	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
-	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
-	cI8IcVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
-	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
-	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVW8JVWxJw
-	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkI
-	wI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr
-	0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY
-	17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcV
-	C0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY
-	6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26F4UJVW0obIYCTnIWIevJa
-	73UjIFyTuYvjxU2-txDUUUU
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKJcrgAQsi
 
-Prepared with an LLM assistant; I verified every claim below.
+From: Masami Hiramatsu <mhiramat@kernel.org>
 
-You are right, five versions within one day was too fast; sorry
-(today alone v3/v4/v5 went out at 03:40Z/06:14Z/09:10Z per my Sent
-Items log).  I will stop the quick respins.  No v6 is queued; from
-here on a new version only goes out with a substantive change.
+Update ftrace_errlog_check() to accept multiple '^' error position
+markers in the command string and succeed if the caret position
+reported in error_log matches any one of them.
 
-DT side: I withdraw the two dt-bindings patches (4/7 and 6/7) and will
-not resubmit them on their own.  They are still listed as "new" in the
-DT queue (patchwork series 1229165, patches 15045554 and 15045556), so
-if an explicit state marker is needed, tell me how you want it and I
-will do that instead of another post.  Any bindings update will only
-reappear together with the next driver-side version.
+This is a remedy for the previously submitted filter error position
+fix patch [1], which corrects the reported caret position in the
+kernel filter parser and updates tracing-error-log.tc accordingly.
+Because newer ftracetest suites are also run against older kernels
+that do not have the parser position fix, allowing a test case to
+specify both the new and old caret positions (with a comment
+explaining why) preserves backwards compatibility without weakening
+other tests.
 
-Before the next version I will, as local validation:
-  1. run the series against the actual NT36536 panel on my board
-     (probe, register access, and input events via evtest);
-  2. run dt_binding_check/dtbs_check on the bindings patches;
-and report both in the cover letter.  No timeline promised; the next
-post comes when both are done.
+[1] https://lore.kernel.org/linux-trace-kernel/179323794702.740114.679129900715570251.stgit@devnote2/
+
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+ tools/testing/selftests/ftrace/test.d/functions |   22 +++++++++++++++++++---
+ 1 file changed, 19 insertions(+), 3 deletions(-)
+
+diff --git a/tools/testing/selftests/ftrace/test.d/functions b/tools/testing/selftests/ftrace/test.d/functions
+index 826141e299e5..80c0cf3d5e2d 100644
+--- a/tools/testing/selftests/ftrace/test.d/functions
++++ b/tools/testing/selftests/ftrace/test.d/functions
+@@ -191,9 +191,11 @@ FUNCTION_FORK=`(if grep '\bkernel_clone\b' /proc/kallsyms > /dev/null; then
+                 echo kernel_clone; else echo '_do_fork'; fi)`
+ 
+ # Since probe event command may include backslash, explicitly use printf "%s"
+-# to NOT interpret it.
++# to NOT interpret it. Multiple '^' markers may be specified when older and
++# newer kernels report different error positions; matching any one succeeds.
+ ftrace_errlog_check() { # err-prefix command-with-error-pos-by-^ command-file
+-    pos=$(printf "%s" "${2%^*}" | wc -c) # error position
++    local command rest head pos N
++
+     command=$(printf "%s" "$2" | tr -d ^)
+     echo "Test command: $command"
+     echo > error_log
+@@ -201,7 +203,21 @@ ftrace_errlog_check() { # err-prefix command-with-error-pos-by-^ command-file
+     grep "$1: error:" -A 3 error_log
+     N=$(tail -n 1 error_log | wc -c)
+     # "  Command: " and "^\n" => 13
+-    test $(expr 13 + $pos) -eq $N
++
++    rest="$2"
++    pos=0
++    while true; do
++        case "$rest" in
++            *^*) ;;
++            *) return 1 ;;
++        esac
++        head=${rest%%^*}
++        rest=${rest#*^}
++        pos=$((pos + ${#head}))
++        if [ $((13 + pos)) -eq "$N" ]; then
++            return 0
++        fi
++    done
+ }
+ 
+ # Helper to get the tracefs mount point
 
