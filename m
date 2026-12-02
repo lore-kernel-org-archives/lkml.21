@@ -1,90 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202875;
-	b=r4u6spstcH4lnuBuwTF6/hNayfOQWwPjLWf0WNxPI+4ulTSY21Rvm+07nocPHBh8cbzY
-	 x1sTtrWzSxMKYDcREjLmQC8q2nHWh9lT7qeH6Vy+fjiWQw8aKJZsTrgiEa82d4n57qCn3
-	 2q8smDOAos36LJqZnM0T7W8/R0Op7YO1h46Tc9h1zLAiS5X3OOSuaeedFUV4/JXptf/b0
-	 rPNlDN0Xx1qiDeQ2IAu55+uR+/XILhW4y2ticnJVBecOycTjxjjC01QK6dc/2UykDB8lP
-	 /8L5NSx92AixcGsh64JyMmYRBl9WPFLXrWQRiuzZxN3gqyCutmCM4VTrPJJ9jctOLww==
+	t=1796202922;
+	b=KBi0i5CJLqcAgfhb7Ez+c7mXvyRlg0YF3szFa+6K8fELIX5pvWMsAitfoaE2GjkfqKNa
+	 COR1d5NlQWZL+1agxUJz1W+Joahj7Vtg3rUHoVwCHshvdeq1RG9CVuRkQgDrO0NdGGzTb
+	 skPTQ90j9zgcE6iV0Rv24R4JeTWCYpJsxHMPQ8PLwaSApVIOXuLWdSihYBx8G6l4JXol1
+	 cPMr7HIhMbEKE9udgqPCFUIhOX+0wCQc8YSLH8+Bl65BN46r6P9Evx2VEedD7Px3Z48Zx
+	 O7ilM/zqrFG2QV2QWdE7RPE1EiJ93EghS5DtiOuA0lmmV8Hj87HF22C2iSEvf7DyaSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202875;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202922;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
-	b=jnbsf/3kkT4sPnP1P+16SbkMr30W5RUstogYBtcLxCRJaKfs/uYkDJriZRqJBURx4uRJ
-	 NjibV3YDYdP184i0mvGEEdVT3zorpqO9dTHqb0rZw7sEFBCMpcKPLz0uY8jMD+4yUBaZ4
-	 A5n9O5lwLBtwAheSUpxCSCR53n5YLAE8RR4hMs51u9Zzh7AnFHmLNUakWkilfLqdqrPVS
-	 04b15R2WaAdUK1V176pWXSEtuNiXknc4pyu6NiVAlK6ZeijZLnQSPapsGg+BVIHOp8Q9+
-	 VAKpYCD0jJWNLjKCWY1vA57ISlnAmkStG8Otewc+yW7PVsmVbBWCsYcgxKKiUBa/CuQ==
+	bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
+	b=XX5QfUu7bdVvvZgfExo2aLb9C0DHtGUZNApBo4AuE39RJUtT3HvzpDWjPDUfTjjJsJOd
+	 5tGq0DPCtT+fNV5+iQtIUvTd8e2MxJmaoFbwjiXTJVuAVeodR9DUk8shjZTbpD9TyfjGb
+	 06xmhSVV33nAG29/PaKB2eFEAW0ybEOyOSmgewQAXGVIXC4hNXGH37udQWQb2debCEfAo
+	 m4e1wrM2FeO+GE4IbXB7HbgWavjtKhkTTCYB762QJ2v09/ddYGrkDH2mteG9j8Duinh8e
+	 OzKyPe1wKXFfRShFp33R+2QQsrdrvm7W+k9J+Zajdb7f/AlLxlxfjnpyaskIYChN+wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IAT+zUKB;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fk/x9yFM";
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D13606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:14:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D13606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839AF606A32A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:15:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 839AF606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=IAT+zUKB
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb61185057so80584485e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:14:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fk/x9yFM
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b5ae415f7fso1031333b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:15:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796202873; x=1796807673; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+        d=gmail.com; s=20260707; t=1796202922; x=1796807722; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
-        b=IAT+zUKBgxahSVpFSVzzJzfjOnw5+sNDzlij41mDQn43mYSs1Qoyu2AQv1Xo2Qtow5
-         5EUGCnmSpis9X77hseTNJYATIcMIGFF27WLJHzfLPYRmhTFYkOjKBFzmXlp1yz088cLU
-         rApRC6xNNf2drmB5gOKAzelnjkLfHPuNlK5pD8KPUr4H5ThTr8cq4AU4BKhSwJppGVRW
-         U68rwUcYRPA3cJqxgAqDiy4uIoY65SzGiMsdkE0jvXAm1rFIxbFTErLu3WDuz/FKJ2R7
-         x9PEoYPIBcLUoe7KDE431bPQm98HF3NZCBqqXphl1jZ7z43isxasKUDHuJ1ZzbLglpeN
-         uZZQ==
+        bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
+        b=Fk/x9yFM9CaQheigiTA07YmTkIhalzqE3U+fpTxTJ7NZmYdFms7qpU4Mm+B1HoJXqR
+         M+BR4nSb/6Z5AE4v8tkGyC1+hRpFKgcqzBsbRJSpKdLWuTvfLKp8WdjLei3cOtD2F22+
+         lAFooYx+IqEgKLRBCBvd414C7n4p+pRZHGIhiyCNvKhxCKJ+nwP6bX5it8GSxDlB00Em
+         MilK2oFqsEwoygss+XIWhUby0FIBxtD6f45KnfoD5Zts9nByLCkOXrDyNDAMPYeSpQpV
+         UyjaSxZM6COPZly+29wSO5xu/VeVmWyWr5Il+C/qA23RFE6YcGQSL3/nlGCqZ1DKITI/
+         h10w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202873; x=1796807673;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=MegnQdgRjedNFEPD81wR6urSqCZtoQO2n3JVxpr0Qq4=;
-        b=ck3fusLx32NH7Knz00dKxxW7LSG4fwhiJd4x4GiFBCZO6t4bcYvmQd9cL/aV+kKDkh
-         Psp+M1AZPKyyNQtNm/9K+pnn7xgy++EYX2wqkBo30+RcTIR0jzxXw9OoRF1a+mlsrW/X
-         Vn7eH+/3EqQrv2NcvXyLqYfXcEa711mXgtkeKsDAt2tqXgOB6GBAa+N/1CJmcjY13YWb
-         f6G0yX/Sjs21Ehf+v8FcxrzpZD5BtXsJZGATCLYlEJpdq8MzD3Wgai7Lh44+wGpxozzC
-         90C2ogRqs9dLbp3f8K3RMJOKGiXM13JjWi2ox2niyXLMXxn5dh08M6aMWzuarLvIi6ri
-         airg==
-X-Forwarded-Encrypted: i=1; AL+hErHDdR8CLXFnMdPDVcCSpzL+JKe/A2IU1C6QQabiCzY+mg/70S1rEspPlwRk9r3IosvpDNSywQJqIKcLMRw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Zkr/gcHO6erPY39rOMj64hHy10dh4aAkQb0EpyB4UiUKnFZm1
-	zGlZzZs4toySpGmmk70sYZXnDwjVZbDYMt1I5E7aZjj8ZABI978PeyesbTixDO87zYsu/SGcpJi
-	6ELui
-X-Gm-Gg: AZFdTZcSCTtfKtGwMC2wMIHzdpkz3m2vLUB2LzNafMcSMUkdhBLDlrCCyLzimslFWBH
-	NzPehEiXLSq6Ufn99hB+Pp1WL1gXMo5gOm4g+HaIbDOwni0WJgqHUyKMKNBwmQ/2XTCshrP6Wgw
-	60Kr+qMVnYMvkNtFu7zdMRzRNEBs1GjSIBPEyWEr5ycQd+3hygL50uEEnBBEjNzolpEkXdgPtKD
-	+IlcPMnMFDtRD6PtHjnDPIFOgs4xbpszCI8QzLv2Mf7MwXL4Zh4wi7E3ACdgZj1XbhylLbf8axo
-	pFxOsp5I8Wz3PixH2DkKCbq3rFGp3UJ3g46zH/L8O93Qj5b3xW60k6C+khyIxRnbD9FwlHSeIhX
-	/Kr6n9fJ3S1jDvYommYxSoxs+ADvrOEVrHy4QyvMqGtsLt81BcLSZBcFQ1lyCL5zJ+68lkou8I0
-	Y0a47eSvKSdZK0WP8jbD2BwtShmvSkn8VT3FGsYYnS7aShhxEYNJ3ipJHD+VtUvnU17MHy4vNve
-	XC9q1OsKOrpuUf0+kZgLaS4tx1BhZiA6qTfp9CH3O0eEAMjKBs1HtJvxurgXK9SKisDySAVxwKK
-	RTNeP3HOjbC97UpDBCkhNn0ASgTIXKv3HpFGWpgQeOI2hHdjqr8NGjCmEH2qYcko2UZnl95jiP6
-	wdlxMPMnm9kwD4yPd
-X-Received: by 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bb88822642mr902654015e9.31.1796202873192;
-        Wed, 02 Dec 2026 01:14:33 -0800 (PST)
-Received: from ?IPV6:2a02:3033:27e:6449:f0e2:6233:74e1:8263? ([2a02:3033:27e:6449:f0e2:6233:74e1:8263])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbbaeb1e4csm361589785e9.13.2026.12.02.01.14.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:14:32 -0800 (PST)
-Message-ID: <ef625d7b-2cd8-44d1-84cb-bbe5545b6ec6@suse.com>
-Date: Wed, 2 Dec 2026 10:14:30 +0100
+        d=1e100.net; s=20260707; t=1796202922; x=1796807722;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
+        b=i1QvyGXkbvYKVLwtOPueTn0q4vBaiMV+kh41lgpEdZAWHjmC9pXfdTI31xgXYpEwGk
+         2tWrOSxcc0TEsvIj72HZQcyz/7Kq+sKpcJjPZaN0qCjtORooYzcaUSZA3FTdCBppfGzX
+         gnC7AE/JAR5Mn3zsFqfaQbjd1PTU9XykvYWV47dMRh+ZPdxnMxFFj4ugyUdTZMvgbQxD
+         Yuy3y+YnqtipOgHsoh2wS5k55rnQpvurrDDn+DIQSLWyhw1oJEnBBDZ6bC6AQkGu9Um5
+         VuX1GFQO4OX+/CmOMDqlf/FdWzYvaoXMH5YSsAEd9GaH+neCHe17XEOWmXtnc0tTXrgq
+         9IWw==
+X-Forwarded-Encrypted: i=1; AL+hErGSunvwTJ96P0vZdABHqrFJMGd3ESeKWZUL+YOu8yeeLTz2o/TLVskKkvzzF43QidD3qXloS98wDWdiJZA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Mq7L8KQXH0MuheG3jJWQfoMSG0VpLVpzbranSjTXkkYbLmoPB
+	IGqAeEDCckpG9XtDB7Ut+eSTj9UC2yNSOvVyYk2neT85Oi/4aHzcBU3Tie2txw==
+X-Gm-Gg: AZFdTZfg1EKcNdkKYcNfr1PYWeNYHdo4Cj8amAY1CIb70bMe8ZHe1VkRCTfl5CcZvQ3
+	kTVOQDL4T3bgLq2jsYp+mFQlai8NeHA/YscTs1ItodhlxjhyFk6WlHHolJzBcgtNA44s/89ijVU
+	8dMvKQKuiKgTKbqp5/F15+tc5bxRHJ5o5ez5975HXU36c60EdPPW32NYr884AVfoT1NoFl1WVwy
+	acnatXVXZT4QznbJ7XxB9vlaOwago2KXI31v0vSSwFKVtUpYuJItSLWiqnwcn9SI58RiMJF/Rdw
+	yYswVH6PjJFTSpO4K/EWp6cuPA34tmJz+wcQwUfhHNbc6VYxGywScqx/Y4Yqf9vzr3Q/1Ckf35q
+	3fSKU3wjLe0opEYfpAeE1zF9OtjpAA3RWOaImgn/HBPDNIGt7HK0X5hXXZdEYQz08vJIELWQxhT
+	RfJBCMu1FHn18SgFhd2OOJ8pXRW4CCCNTfiv93igkCa37XNREOQPVoef/3vBTRH2jPt3hQHz6q6
+	XKASg6XT22iH81F3H8wD5hxd/zoEY8ipZl9ewGw1NnfpRO43r5yMuvWRcBoGoQyu8lb3kjiA8CE
+	ljC7oGiqaU5SzuFC2XPf3N5veAj1E4Ysbzrkm0710TlAIEwGQGVfgFWN9FsZybg0MgnwzV+g
+X-Received: by 2002:a17:903:32ca:b0:2e9:5c29:9955 with SMTP id d9443c01a7336-2f03f1e871amr657542705ad.4.1796202921704;
+        Wed, 02 Dec 2026 01:15:21 -0800 (PST)
+Received: from security.datascience.hku.hk ([175.159.181.20])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f070a12491sm174572085ad.8.2026.12.02.01.15.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:15:21 -0800 (PST)
+From: Yu Junzhe <junzheyu1@gmail.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: linux-block@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [BUG] blk_update_request: NULL integrity complete_fn on loop via dm-crypt integrity:none
+Date: Wed,  2 Dec 2026 09:15:17 +0000
+Message-ID: <20261202091517.367-1-junzheyu1@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,64 +100,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] usbnet: don't lose rx mode updates that arrive during
- set_rx_mode()
-To: Mahdi Yari <m.yary16@gmail.com>, andrew+netdev@lunn.ch,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com
-Cc: netdev@vger.kernel.org, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261202060513.660741-1-m.yary16@gmail.com>
-Content-Language: en-US
-From: Oliver Neukum <oneukum@suse.com>
-In-Reply-To: <20261202060513.660741-1-m.yary16@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+Hello,
 
+I am reporting a NULL-pointer dereference in blk_update_request() on a
+successful REQ_INTEGRITY read. The request flag is set by dm-crypt
+"integrity:<bytes>:none" and the request completes on a loop queue that
+never registered an integrity profile.
 
-On 02.12.26 07:05, Mahdi Yari wrote:
-> usbnet_deferred_kevent() tests EVENT_SET_RX_MODE, calls the
-> minidriver's set_rx_mode() and only then clears the bit. set_rx_mode()
-> may sleep in a control transfer. If the rx mode changes meanwhile,
-> usbnet_set_rx_mode() sets the bit and requeues the kevent, but the
-> trailing clear_bit() wipes that request, so the rerun finds the bit
-> clear and the new filter is never sent.
-> 
-> This was observed on a machine in real use: an OpenWrt router whose LAN
-> port, an ASIX AX88179A (0b95:1790) on cdc_ncm, is bridged with a WiFi
-> AP. After boot or a USB replug, WiFi clients could not reach hosts
-> behind the USB port. The bridge enables allmulti and promisc while the
-> first SET_ETHERNET_PACKET_FILTER is in flight, and usbmon shows that
-> request as the only one, without promisc:
-> 
->    S Co:1:009:0 s 21 43 000e 0000 0000 0
-> 
-> so the adapter keeps dropping unicast for other MACs. Setting promisc
-> by hand afterwards (ip link set eth1 promisc on) sends 000f and fixes
-> it. The cause was found by reading usbmon traces and the code, with
-> the help of an AI coding assistant (Claude), which also helped write
-> and test this patch.
-> 
-> Reproducing it needs no kernel changes: add the cdc_ncm port to a
-> bridge, replug the adapter (or reload the usbnet modules) and watch
-> usbmon for "s 21 43" requests. The race does not hit every time.
-> 
-> Clear the bit with test_and_clear_bit() before calling set_rx_mode(),
-> so a request made while it runs is handled by the requeued kevent.
-> test_and_clear_bit() is fully ordered, so set_rx_mode() reads the
-> netdev flags only after the bit is cleared. No retry is lost: the bit
-> was already cleared whether or not set_rx_mode() succeeded.
-> 
-> Tested with that reproducer on the same hardware (Intel Atom x5-Z8350,
-> AX88179A on cdc_ncm) running OpenWrt 25.12.5, kernel 6.12.94, with
-> this change backported. In runs where the race hit, the unpatched
-> kernel never sent promisc (4 of 4 module reloads) and bridged traffic
-> failed. With the fix the requeued kevent sent it (3 of 3 reloads, 2 of
-> 2 replugs) and bridged traffic worked. Not run-tested on net and not
-> tested with kernel selftests. On net, usbnet.o builds with W=1 for
-> allmodconfig and allyesconfig without new warnings.
-> 
-> Fixes: 1efed2d06c70 ("usbnet: add a callback for set_rx_mode")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mahdi Yari <m.yary16@gmail.com>Acked-by: Oliver Neukum <oneukum@suse.com>
+Summary
+=======
+
+On 6.6, blk_update_request() does:
+
+  if (blk_integrity_rq(req) && req_op(req) == REQ_OP_READ &&
+      error == BLK_STS_OK)
+          req->q->integrity.profile->complete_fn(req, nr_bytes);
+
+blk_integrity_rq() tests only rq->cmd_flags & REQ_INTEGRITY. The same
+unguarded call is in blk_complete_request().
+
+dm-crypt "integrity:16:none" sets on_disk_tag_size. crypt_integrity_ctr(),
+which requires an underlying DM-DIF-EXT-TAG profile, runs only for AEAD
+or an integrity IV, so "none" loads on a plain loop device. On a read,
+kcryptd_io_read() clones the bio onto that loop device and
+dm_crypt_integrity_io_alloc() calls bio_integrity_alloc(), which sets
+REQ_INTEGRITY. Loop never calls blk_integrity_register(), so
+q->integrity.profile is NULL and the completion faults at offset 0x18.
+
+Affected
+========
+
+Same PoC (loop + dm-crypt integrity:16:none + read), KASAN, 2026-11-30:
+
+- Crashes: 6.6.163, 6.1.193, 5.15.226, 5.10.275
+  (RIP in blk_update_request, KASAN range [0x18-0x1f], profile pointer 0)
+- Does not crash: 7.4-rc5, 6.18.65, 6.12.119
+  (crypt table loads, 32 reads return, no oops)
+- First seen on 6.6.144 (campaign crash 7b701911f170e96193541cff13ccd4729c7fc5b6)
+- v6.11 removed struct blk_integrity_profile
+  (e9f5f44ad372 "block: remove the blk_integrity_profile structure").
+  On 6.12 and later, integrity:N:none also leaves tuple_size at 0, so
+  the read is not tagged REQ_INTEGRITY.
+- Files: block/blk-mq.c, drivers/md/dm-crypt.c
+- Config: CONFIG_BLK_DEV_INTEGRITY=y, CONFIG_DM_CRYPT=y, CONFIG_BLK_DEV_LOOP=y
+- Needs CAP_SYS_ADMIN
+
+Crash excerpt (packaged PoC, Linux 6.6.163 #1, ksoftirqd)
+==========================================================
+
+KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
+CPU: 1 PID: 21 Comm: ksoftirqd/1 Not tainted 6.6.163 #1
+RIP: 0010:blk_update_request+0xa5d/0x1190
+Call Trace:
+ <TASK>
+  blk_mq_end_request
+  blk_complete_reqs
+  handle_softirqs
+  run_ksoftirqd
+ </TASK>
+
+A self-contained reproducer creates a loop device, loads one dm-crypt
+table ("aes-cbc-plain … integrity:16:none") over it, and preads the
+mapped device. I can send the Docker/QEMU package or test a patch.
+
+Thanks,
+Yu Junzhe
+FuzzAnything <fuzzanything@gmail.com>
