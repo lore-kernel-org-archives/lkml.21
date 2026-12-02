@@ -1,88 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234858;
-	b=ZOsu7uDxh6xiqSwe5Wx6MQNh2RYBg2F1VwYjsfAPUQla7WuuPorntG3i8ZZuuNuIz7gM
-	 Nh9xi6p3Y8BVxZvaJPXljB8CmhojO1mPddpiI3NVI3XisDSVB9bIdC/J4o86zancAjxoU
-	 +AC4IBWw9or4qtAYp0XckF3BygYoJI8gL8CRyqzfjjPReArpzFn5vTyhlePtbJX8ALdcV
-	 OwJxFpg9cB0o03MIM81b1pp6Y7+Sx6uwGoLq1eSnS6Wsu8i/EdsD0A0cddzXw0XnYSv8V
-	 ulBdVEDOnW9VcjoaSIPVBuEzyK+BWLCQ4QJjnjhAcVQ6KwMXcBgmjBJtSP4b/36TRWA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234858;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
-	 To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=s6JdsReaKDLp7Z3PQFFAjhDDwEcmmu0H7ORkpWtC8z8=;
-	b=r7WkP3IZQmUmmtPFAisEl2vFPwl6aZBEdpgcEAHDgDv/1/0fxCZKdy2iD6IQE+PcGkRS
-	 dmHBjgSCvyjoEl37TjYABJfwSZZVe0SwvqYGXl/GLvHtSKaENrxg1rbTGJuD+lmsW9O1s
-	 VwxKtIsg4Pmddqg9V5/ywaMmjX+Wn/DQxh4Gx75zdvEk/YOE4Yg73UqJjREVhUKpX/3WL
-	 sq/A5oyDdFxmT6KJYdG8+UcePwrbByPcF+kdFVpMSnKgwhfnGuB2N7xWKiKbU/BiZF+Pi
-	 jHcwHePAMjiITvgD0IJb3Rg1cbJUKwGVMb+QGpvOqDQdvpYaZvYVVMHW5CGHidOVi9A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=konsulko.se;
-	spf=none smtp.mailfrom=konsulko.se;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=W5i5mLks;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=iWCBr7Ei;
-	arc=none smtp.remote-ip=46.30.211.244
-Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796234863;
+	b=AQvPLpre7rMdNa6l+3MOb9A4Hs2RAN3FIgJ70/U89yuYeDa9YlwAKoGAR1WssbqE5UDw
+	 HqUgUzWdsakfdX0iRcXTJNAYuj/eEPi0y8w9I/CZvlHqAiYyvctT4WIjrBgB4mZzQL4Fh
+	 RSv41BOg626y8DQJJ7tjzkBU3Wf1CDGQEPEgisKLIcVgsLc4AyuBAKFOCq3+4dg/TJo9x
+	 esZqKMamAZb1tc8uyYPE3SAl6qnxR+jegdjg9PzThK9P5IwqiPeY9uPT3w+lYRwmAxF1M
+	 L0uTwA8QskEg0j2FGEkaPRyzkabxac4yBpTR8V5xH9stpDz207YlEaVVQkB0VRdWS6w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234863;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=QVslJpLZva28iWjxK0IdLDZCzCOEKpJikU189i2tO5w=;
+	b=eLka/iMC80Wo7jw0paF/ya5031ahCF9+NA5HTrf+7yc3tlTrvH956T6MPP18jU6Iudwg
+	 86mjBIDee/ONCZD5MYb8mbV2ZcWy6hoOVfDEsQmuXekgjy+DHoSMqJIfGDXUrrB+dMjlG
+	 YMZNeO0iX4N+UH5eUo+/Rr221+svSEMymx19aditMRrVaGWxHRj3kvm/QAX5t0/NZnDpK
+	 PJKmjY2iwiuBVRbtb25qu4l1g3RMNvWS1hyhCk7wLyaGbZXg6hmcemIUhT9pXL8Vq1DCl
+	 spAWw1ZDqeFQug7N+djet748Lc2h/2hysU1YFDYITWSljTAljSdIv3k8AYd8zptN4Yg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=meCaSVDh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 184F5606A693
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:07:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 184F5606A693
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2F0606A680
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:07:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F2F0606A680
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=W5i5mLks;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=iWCBr7Ei
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796234854; x=1796839654;
-	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:content-type:mime-version:references:in-reply-to:
-	 message-id:date:subject:cc:to:from:from;
-	bh=s6JdsReaKDLp7Z3PQFFAjhDDwEcmmu0H7ORkpWtC8z8=;
-	b=W5i5mLksR/8fQcqyEUFgo4Nqv8UQ0nejrkhI787Xrvv2kTfTgqygpwX98Z6lHdGSFRYhrc/v0oTfH
-	 hWZtAscGrhQQEKydqmnXceio49NGF9k8FTmeycYzXOGvg52U/yTgJlO2gqvuo0v5kv/kwdKVENlyeH
-	 oO2mI0Uu5OdipSpKjLMja+RdFrrWo6GOOwet4T+0t4UtCZKMrBDgh8ssUGz0b4MvC2aAJUmLbpnd+Y
-	 Hky8/K29ASejSieuBeXNnbSQOprLfd6iv5KnNL9jhy1BYBFEn1TklCT8lwmvkADf4vApTtPvMonjan
-	 wp4OabCNNDo4JreghBQrZZ2e0/TbPEA==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796234854; x=1796839654;
-	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:content-type:mime-version:references:in-reply-to:
-	 message-id:date:subject:cc:to:from:from;
-	bh=s6JdsReaKDLp7Z3PQFFAjhDDwEcmmu0H7ORkpWtC8z8=;
-	b=iWCBr7Eiif/k48BUO8l3JNmQVRliWD13p2cmOQ7L8hwICXc3LBZ+aN8itzRMRf4FW3CLkAoMJ1saI
-	 V20vM3iAA==
-X-HalOne-ID: 3e000450-ee7b-11f1-b0a1-2383db88516b
-Received: from localhost.localdomain (c-5eea5fec-74736162.cust.telenor.se [94.234.95.236])
-	by mailrelay1.pub.mailoutpod2-cph3.one.com (Halon) with ESMTPSA
-	id 3e000450-ee7b-11f1-b0a1-2383db88516b;
-	Wed, 02 Dec 2026 18:07:33 +0000 (UTC)
-From: Vitaly Wool <vitaly.wool@konsulko.se>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Yury Norov <yury.norov@gmail.com>
-Cc: Jens Axboe <axboe@kernel.dk>,
-	Burak Emir <burak.emir@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: Re: [PATCH 1/2] rnull: support 64K pages
-Date: Wed,  2 Dec 2026 19:05:30 +0100
-Message-Id: <20261202180530.825141-1-vitaly.wool@konsulko.se>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <axAy76kn7CqAU8vQ@yury>
-References: <axAy76kn7CqAU8vQ@yury>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=meCaSVDh
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b4efdc8c20so81254317b3.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:07:41 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796234861; cv=none;
+        d=google.com; s=arc-20260327;
+        b=MXIsHOpIdEXsy4b9cFTp9fHPY8H9WRaZR+3VCzBkVNIIyNke8Ui+BxUx794sJuwGiB
+         uvQz8DnZf+l3x/GBKT58EaQq3vicRDxdCj3LSvlZjJlGTLZNFfjJZ2kQlHyvmUicvts5
+         Wjoy6KwK5TeiHbUGHF7tZmOzQPoSnLNiQo4xTWt+/+nCLl9owM9BmssJVe1H3A6bVQWU
+         bIstFy5yu84haR2VUxCvr5qivszdgwECju/T0VGwCHPGX0DZNlIYrmJd83TXha9y6I10
+         aPx0IA1BtB9noVTJ0/sUvpn+YIbt7yVA6aFUQtp9DytgDde+xliw9oJKbabsZGUNUAR3
+         sHBQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=QVslJpLZva28iWjxK0IdLDZCzCOEKpJikU189i2tO5w=;
+        fh=F/vq+tnCr8EQBDklQnCrJlwaurNIg+xgfBINQKnP8Qs=;
+        b=aReyNEvo+LMm9rEeOacyP0/FdiEg+7R56fXRhkk6rtQk90Txh75knqdO/y+w+lgyzl
+         jLyhr7MFDjFlpjMcnfXrdqsN3Kti8VJYqeOkr1QT2dYXF8STP8gi16IP6XGARRaQy3ZY
+         14l/gfGW3bfdQyvFya0r1Jjs3fTH3sIw1zDo1/P33WAB39/vdfL32ibZ0SWnLqt0x7yu
+         SXt3ZePM+ERRDekx4WleqZAZIU3jd72H3/Mmp2RptkNSrIissNNTvMKb56IRHb/pJAeH
+         3Yro0V3YbRlzAfKPFMDAL36k3K8KO2cfWg39J/0YDT45CzwkIVObF6Go48uIEVS+tKEN
+         /SiA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796234861; x=1796839661; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=QVslJpLZva28iWjxK0IdLDZCzCOEKpJikU189i2tO5w=;
+        b=meCaSVDhXD64c9B5ZfZWjMcJs9BhDQjEulIbPYUI3f5L0ivIQTfnJzMYcIb5qRDdgs
+         r5/c/yeLFm3Z+bUSqQINtQm67LV6iji+pC/q02g0NNYHry8nw+0zBUVfZUF8rcqCZsCi
+         w4OhTXgTVapPMpebP7/mZe671hu6IeEwtnbOuxgi/cy4TwST4oYPbDfjIOi2onlUSKDV
+         mpnJOOwAo7uBUVmqbDS38hcUNz56qNixyHL//2CN2NskC7aZhQT/a8vZj/tcHfcxpzgq
+         4eVkeI9ThUfjCSymWfjMTb4uw3JcCTLEzIs4Rh7tJmtcq7VRDwrOLOKjZNmVHL5kTRM0
+         LHKA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234861; x=1796839661;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QVslJpLZva28iWjxK0IdLDZCzCOEKpJikU189i2tO5w=;
+        b=deIhYuW6gp2pxRXfrUZXPoYNySfAWaMFyuf3KeT3PMuiFqgxF7j7rMno3XctHz4cuR
+         hsoash5Kg0gdpFx8yrAgbh5UB+qSgvWRi0OBIBv7XztKg7hY/Wm90nLXMnbRrvo7mZJ7
+         ADccACkvhCNNsv4YRSBaiZIRoNvP9uZEx5jh/4dUsKSeGMigluBOHiD1CdJu9Ut3AraR
+         rK0IniP1OMHogDgS0zUhlt5tLgQFANy0EoMz2s1OAEvE0ncoPuerSsdnc8mPVyf3pxdy
+         xzMT48jngKOAWJehiafuKx2fmecSgL9nw9Q2541ldq0UdFCDhK2UhDzKfAZqK1ZCexxE
+         2btA==
+X-Forwarded-Encrypted: i=1; AL+hErH0arv++7iPoUbHfuckJdIyEDEfg5rG2P7H8Hqv9LZb/ZI1ybfHRArZ8ZHNnrXllsB7i9yKs1Bb78LVie4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+GIl8hfydxVV/eeqjrsLmckH64mZR+9J/Tv9gHRg9ExqQOqPu/
+	ghcNEX9SiNS+HsehEmyT/iIur1XqsY5Gv7Fb7CLs2aMMyk2xyH83A9yfNHK2PLcvCrsBoyD5hKi
+	uODj7a0Vdc9iLw6YbTrxXCEiXuu/qLXU=
+X-Gm-Gg: AZFdTZcdmu0Uaz06GL/X2CzW/EA2dlfrFqFmUJ7WKLXwbTWvipSaZUIgsfvSOp+Wuyu
+	2FI+RYKJXMtZVW9NMpuriF4TxLh8BVxJYBN3c4rNlmZ4d+Q/EZLl/++JIEz5PNanaKc+GN+oU92
+	6s+kB2h/yiPF7Qe/xttBpvv1CvZKTPXlFFeYDspTqaNLBQ2hdok8lLGqpHdzgkdesPinIaL63jr
+	j1ZKbXDFWx9gXR4MBQroM1BNylPOZIPJScsxmFo5vpckA9HAghvAv7kUX3iD2M1ketyyom9icnl
+	aBZYaEbwCkqPl7AjPR7Eue5zQ9IYmX+yP8fqxOZ4eyjPeWXnKUQBf0cY7qyrW0LUvFiWY4b9FIJ
+	0ZJ2SO0sLwfIpDIumua3UJc4ORxHgaPKCLiTIsQ==
+X-Received: by 2002:a05:690c:f0d:b0:8b4:ca74:6f6b with SMTP id
+ 00721157ae682-8b5204ab28dmr173919367b3.36.1796234861023; Wed, 02 Dec 2026
+ 10:07:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,44 +104,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261125134013.2692510-1-congnt264@gmail.com> <20261202162158.GJ43081@kernel.org>
+In-Reply-To: <20261202162158.GJ43081@kernel.org>
+From: =?UTF-8?B?Tmd1eeG7hW4gQ8O0bmc=?= <congnt264@gmail.com>
+Date: Thu, 3 Dec 2026 01:07:29 +0700
+X-Gm-Features: Aa3M54ql2XiVa18Tr5Ex1IRMSVEuNMozWhmKjoNiQRO6vLmp1H-vi74uHI953fk
+Message-ID: <CAJpJ=GuJiOSNL0xrhuYMDnWygdX882g3bvHarZf6ApiN6c0RCg@mail.gmail.com>
+Subject: Re: [PATCH] leds: sgm3140: Put the child node reference on success
+To: Lee Jones <lee@kernel.org>
+Cc: Pavel Machek <pavel@kernel.org>, Luca Weiss <luca@lucaweiss.eu>, linux-leds@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-<snip>
-> > A `BitmapVec` keeps up to `usize::BITS` bits inline and allocates its
-> > storage with `bitmap_zalloc()` beyond that. A bitmap embedded in a
-> > structure that is allocated anyway, with a maximum length known at
-> > compile time, then needs a second allocation and a pointer to follow,
-> > or `unsafe` code that wraps an array with `Bitmap::from_raw()`.
-> > 
-> > Add `BitmapArray<WORDS>`, an owned bitmap of up to `WORDS` words of
-> > bits stored inline, which never allocates and dereferences to `Bitmap`
-> > like `BitmapVec`.
+On Wed, Dec 2, 2026 at 11:22=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
+>
+> On Wed, 25 Nov 2026, Cong Nguyen wrote:
+>
+> > sgm3140_probe() gets the LED child node with device_get_next_child_node=
+(),
+> > which returns it with its reference count raised. The error path puts t=
+he
+> > reference, but a successful probe returns before reaching that code, so=
+ the
+> > reference is never dropped. The v4l2 flash sub-device takes its own
+> > reference on the node, and the LED class device only stores the pointer=
+,
+> > so nothing else needs the probe's reference after probe returns.
+> >
+> > Put the reference before returning success.
+> >
+> > Fixes: cef8ec8cbd21 ("leds: add sgm3140 driver")
+> > Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> > ---
+> >  drivers/leds/flash/leds-sgm3140.c | 3 ++-
+> >  1 file changed, 2 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/drivers/leds/flash/leds-sgm3140.c b/drivers/leds/flash/led=
+s-sgm3140.c
+> > index 107d02c3137f..5bc21b192d74 100644
+> > --- a/drivers/leds/flash/leds-sgm3140.c
+> > +++ b/drivers/leds/flash/leds-sgm3140.c
+> > @@ -273,7 +273,8 @@ static int sgm3140_probe(struct platform_device *pd=
+ev)
+> >               goto err;
+> >       }
+> >
+> > -     return ret;
+> > +     fwnode_handle_put(child_node);
+> > +     return 0;
+> >
+> >  err:
+> >       fwnode_handle_put(child_node);
+>
+> Why not simply:
+>
+> -       return ret;
+> -
+>  err:
+>         fwnode_handle_put(child_node);
+>         return ret;
+>
+> --
+> Lee Jones
 
-> BitmapArray is a tautology. Bitmap is already an "array of bits". So
-> unless you're talking about 2d bitmaps, the name is wrong
+Hi Lee,
 
-Well, this is a theological thing in some sense. One may argue that a
-bitmap is a _vector_ of bits, so BitmapVec is also a tautology. I would
-prefer we didn't go into that rabbit hole.
+That is what v3 does. It drops "return ret;" and the redundant goto,
+so success falls
+through to the common err: label that puts the node once:
+https://lore.kernel.org/r/20261127071831.136694-1-congnt264@gmail.com
 
-> > +/// ```
-> > +/// use kernel::bitmap::BitmapArray;
-> > +///
-> > +/// let mut b = BitmapArray::<2>::new(100)?;
-> > 
-> This is simply wrong. On my 32-bit box this wouldn't work, for sure.
-> Check how DECLARE_BITMAP() works in C. It doesn't take the number of
-> words. The same holds for every other bitmap function. That's on
-> purpose, because one of the main goals of the API is to decouple the
-> data structure from machine specifics.
+Please take v3 instead of this version.
 
-This is a good point indeed, we'll rework this patch to be rid of
-machine specifics. With that said, this patch came as a preparation for
-the fix to rnull, and as far as I know, rnull doesn't even build for
-32-bit ARM.
-
-(We may want to fix that, right @Andreas?)
-
-Med vänliga hälsningar/Best regards,
-Vitaly
+Thanks,
+Cong
