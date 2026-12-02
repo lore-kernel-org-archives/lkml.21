@@ -1,68 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176386;
-	b=t2u2OW3npD24pGIfglTlC5VsFo/B9uVz/s0YTH3Z8e9vg99uULk+QrLoxcmsBtVLVlft
-	 FsXKfWeoCcmRCqXuDjL+L1mwbwZGEeU55e+/69qKc4itkNCWR4IGCOIf/DZwLr1UMU1e6
-	 91fEZLD2D11DMmf6QVfb+P60fnDcxY7gfb655TDblYxHSvTjwKF5Ahhy6e2l6flTjN9g1
-	 y+4LSouUJgJqnXX8umjvjHsDV8CySUdsfGCjQxn/3V72dSmMev0fJMbvESq/2Hu3Y2ldv
-	 paGGvpuwWbYehd+gVYrZcUiK/4ex1tZWaZlBGzvd7ASzvfgrw/giA+VsXZPDphIEtqg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176386;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=HovSXyhpCXHNQrRQasodPPXWKuYBeADfJUNITBB03qQ=;
-	b=giGnlwnD/jOL3ibJgevQ8eyv4curLpm1+ti2hj5WJYt9ixKdVpqYfPbau+OXZCIetuC/
-	 teK4obAG6qznhp4jLQrlOYm26G5MDj6+Zdrk8DW/nonZbs+MYIY0oj4JND1S/IFKcYbcC
-	 UwDQQcNJjK8hWdvIK0z/lF4b47EmD1WsC7vdeI0z8v2j89u9yOUd3U0/vBretWBuI1R+U
-	 GGmSpqs0D5V+gXayVdGuGlLhxUpXm8higQ9qNbW6KauOJFULDX5XuOtnhcYiwBSVPTgy2
-	 QOJKMBsqH7tDNhYMXNKCebzJlDGcWy1cYEsHQOYruTcw5+eYlDm3YJKG/xAyixVH56w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dINxgqr+;
-	arc=none smtp.remote-ip=198.175.65.9
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.47
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796176391;
+	b=roJz00CfD/R0jKW8pO4A4iA2uhG2IYbMBym1+a2J/oriB4pelJocRmYCiE7f35jG42ED
+	 mVTicPm2e0YYbhh/SBpq+Sg/yQoKmXPCUarxPZQGe35BdOtppqg7hRraEZpY4lf3ONz3x
+	 F6nLjgMg/pLfj6rtq0XJrUoK1pLKLCSS13jI+apJZdP6ukVRAV590E8uBU3UUA67AIhwF
+	 hvcnafkXaC1tuYNAwYqGvY32MjvF8HxCsWtDgRsJHpi2lNjgFiyzNWSdCSFu8KnUM9/p7
+	 c6sCAvJypwjp9LpXQ4Wdnn67jCNxk9D8L1WUfsvYmw19xhkwt8Isv/r1BqrUNTvoVww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176391;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=hXPAu1aRMQSOgKBERseBWjubY41H2OEnmOVkOzBi0eU=;
+	b=Lond+eELFEtGOmSvpsE9fkM6198tZpBUUsf4/AVPD6kvuBmimnT6TaNq3B3xcoyRObR5
+	 hZH7D5TQBJmgiF9vukINZqeMADwBPAfjrU8FG0Nxd4L/CVMGcKAYNQi7Hz2R6uxfWxbwr
+	 5vwlNd5y0+J3EeTFu/XJOnQh2SZRjDHzFXjRsYlAkNIM/93YX2TaCYrG+ESO56ks1Cncp
+	 SlihmOJVtz6FE+ULDIZhSKBSr0J3DZZ02ziCmWTXzr6d1utrKnLAm5Ksb19x/40aAS7I3
+	 GL6EtAbc6LSvbTiGhBJeIUoMNAyyJMfTYEg9x7aO8XaPPwTBuyq0duKaOAqTkbWS2Qw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kyktcp4K;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.217.47
+Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com [209.85.217.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A27D606A31A;
-	Wed,  2 Dec 2026 01:53:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A27D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 479DE606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:53:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 479DE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=dINxgqr+
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Kyktcp4K
+Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-78fb1fb9508so9759623137.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 17:53:11 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796176390; cv=none;
+        d=google.com; s=arc-20260327;
+        b=aWS/LBQLSP6F4f4JoIX+dDBKUYH0bTPuFG4nebgpp/nsONwdHWiisTSjMjBnKR3KJi
+         1IOH34dmKXXbpDw/hsj61eSAapBX7MO8X0Mh0CMY/40vKpW8cTwPrzgsxr3jE56hKOkZ
+         P1+2FEMY/wHDlx/MI38ITD6Ao+OmqKaSLuvkX8nWXDoqjblrvu+gwRP3uK5E79BuXUcQ
+         BxhX5rUadzHU4c3RVbaGoWJrnST5BrjWYsnwaSTNTN+sUyiVhoa6xZzHjVlFmFYgvtFD
+         GE9+bbk6MCZCX+arvMieNpZmSA8O7uLA6m1/mQyNBjOYn9o+c8wrSt6pht5DDvV04tJj
+         yJGA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=hXPAu1aRMQSOgKBERseBWjubY41H2OEnmOVkOzBi0eU=;
+        fh=ULgemhppC8HrdFFu7B5waLh1feGTGqqIf1GCAIiOKN4=;
+        b=cmnQ+3B4JuNgxqnHoYiLQDHD2c2G+v1YDxLo3Y4Juz2Ii2DBEcQEK3trkfO0YqDda0
+         NMKbrW2q+dbwEXJW4zsDzadcgvA61fP1TedFa7sQR9e8SKP0sjXErGu1V43qt208AGoR
+         3MISysjbGFqsHGNJW7La9n6i3zeJ5UtVzGI4PesBteyYduSGnAXzLRy8GGrI7GkfEJ/I
+         5OpmRDnKI23LFovn+pJXvOhtZQDIQGLiZRAh9VknLEM/v0DxMp6dDUwYfekzTOGClU6u
+         lDci6gNHzp9THqnblGA3AV2o5XXPROry9uGk8SLxKudMknmL/zmCjGTCtrEkyENFkMNF
+         1uMw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796176387; x=1827712387;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=HovSXyhpCXHNQrRQasodPPXWKuYBeADfJUNITBB03qQ=;
-  b=dINxgqr+GDF5htB9thpLO4F/MEopg2uhZV8W+MraCHCz+tFnErbLFzoP
-   2GwsQqBFaCadj0CWU9zACVr798bqxAeQKPciDappZbZ6/Bt9RsJGFMIkX
-   pQ7Pmy6t01c0lEwY4ZnEp2O7HQJ8EiED+jI3zO75KjhNbRRGFQ266du6m
-   5Gf3V6suPelQFHerWgvRIEzqVfjwmaDbyFGnwfLcab0YX4EyBbDMn94GV
-   7ciaxWkyDeGJYcFnOzb1iMqBJKwtJfv/arX7hZYwGn5jfyGQ64doZ4lRV
-   Lsr/dJVf+Qss3flzN4YwhM+lpGUKqnIyiiwbALgygcWUBfOQNau/zxjFL
-   A==;
-X-CSE-ConnectionGUID: Uftk6Cp3S2eCY0N5gGU9AQ==
-X-CSE-MsgGUID: Nr+x3hDpRkqvtY9mTtCP6A==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4985201"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4985201"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 17:53:06 -0800
-X-CSE-ConnectionGUID: oO11bRS7RWWj+/dV+e6tOg==
-X-CSE-MsgGUID: wSaj19JJTDG2uFbFim1jwg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4844641"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 17:53:00 -0800
-Message-ID: <392a079e-3148-4154-973b-7b1f319c8fb5@linux.intel.com>
-Date: Wed, 2 Dec 2026 09:52:57 +0800
+        d=google.com; s=20260707; t=1796176390; x=1796781190; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hXPAu1aRMQSOgKBERseBWjubY41H2OEnmOVkOzBi0eU=;
+        b=Kyktcp4KSUWmYE5qNkJNRbPQFAnfElF8p/aHeFj8tJl89+0s/T+BPIjLHguFqV9+6G
+         Ub55AC9BguTS4G1Cte1GoV0EgJ1OZSnwCkHE7Kyryg+4wUNfT6guOnN0vIF6sZQcCeDt
+         O0jFscRGlyWJsZuQkkosPP9wZUwDiWcR3hunISB9G70kww19StcBQZ7CH9oBD+wFXl8h
+         91E+zRtkmfy4NKfhP6yfBeP0iLfMo16Jfwavx9ZZTOKV/SSb8FEoszfVtVUnMkrArWRD
+         tP5w43KfghhJhTtBKuzB7BmiTjDWNP1PD0gHIm5QWzZ7ZOB9dz5vceITQoG9bahVmPJ7
+         1xCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796176390; x=1796781190;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hXPAu1aRMQSOgKBERseBWjubY41H2OEnmOVkOzBi0eU=;
+        b=sY7ouJCD8zW3cWav1YHY/3+hJLJ5Oqifd8HQClPaMb2YSpmCgqUaaanBCQuzXACEs7
+         GR/Yij1aMUiZ7lx21NWeNL2mci3cTJxMysuj45AwRTG5Dr27KP1cRn9I4qN5f4KQ/nSW
+         3OTqDWez2MXEIn6Jg39P5eKrOaDp6Pd2p6aphPjpClz6hOcs/A7mN3K8mkfqs3mk70oy
+         JlZ0DQw+vUoDLXsY0dUlXELKZ0ijAbwoW6+U5zBdx+KO+cdVwV1AG+ZwcFKy5dJiZTUR
+         +TlrztGHhSH7ovsNzMwUcJ/2SilVhAVocRUMUM0q6ik0Qgi/SfuBRxbae+WY2TFRAOz0
+         Q/5g==
+X-Forwarded-Encrypted: i=1; AL+hErEztqvGew9g29WN6JAUv2166yrJuF4Rf7jFN8Ws34WucsJ8CnT1bE7nD+mt3pb/mVp/0rhcqtKHMF97Hfo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+XcWxNS1HcsLesaFjTznmH5QeTfKmQOHJWDkkvZ9IVPYMX2LcA
+	MfqUoU/j8w2jIQ7qwq41oDB32j3vE8PXZh0FWt4GBdTST322k1mqm4j6OKdOx5yo45jL3CSP5El
+	iOFS3HtE6oIy5pXYegTUwl6JSW0kuO7wB6xTNk7rk
+X-Gm-Gg: AZFdTZf/M/XBEqrjpQj3iTcvSuPA/jnVBCm82EMmgadOFZA/Q2BSTFrYYVsZ7ngfHEq
+	OdzF6PNoWbFWhPb68wtvP1/rUsl69snnL4zKHreYx0UH1J3iB1nqghxZIyNQnOPpad7nS9g1oiu
+	728Irc3R7TwFhe7b9zD+gg2QsaWjFgLERNGRh9UlandxtUGSmAKm/bSE2nigXhqKYL1DHKH3VZ2
+	o+BesV4fpUfxTGsliIpKaiS51QJ1DZO0+7ht7V3GkCKjSlRr4YlVxQyd1adTrPAWb+CRUcHxAud
+	eLlMu2gudL+FouUyyVtBJdSuZh1sKVimS0WKvj/8AXx48vMyt+IfG/C0qk5elgTHXGubpVaDBBe
+	MAUHWMN62eF3SYisibx1wQ7ABT4u2sVqkmHFh0dr11FutSQbp8f9ElEtln/FnRhVyWNxvK3g3wS
+	ta+4bLiElwFX9h
+X-Received: by 2002:a05:6102:c09:b0:7cb:91a5:7cb1 with SMTP id
+ ada2fe7eead31-7d6dba425f9mr20886400137.39.1796176389733; Tue, 01 Dec 2026
+ 17:53:09 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,272 +105,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] perf/x86/amd/core: Handle overflows of counters
- stopped by a throttle
-To: Oancea Catalin <john3@mailbox.org>, Peter Zijlstra
- <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>
-Cc: Kan Liang <kan.liang@linux.intel.com>, Mark Rutland
- <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Thomas Gleixner <tglx@kernel.org>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Ravi Bangoria <ravi.bangoria@amd.com>
-References: <20261201163432.44692-1-john3@mailbox.org>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <20261201163432.44692-1-john3@mailbox.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261125221911.1425213-1-elkin@google.com> <6afabd96-1888-43d2-9ccb-73ca6702a004@kernel.org>
+ <CAC_6YktVNFdtDLsNHgPEy-8_2YfZ42mUsuXJ6OKkm=T7zFnxHg@mail.gmail.com> <53788190-634b-4766-99ea-92f1b54c0964@kernel.org>
+In-Reply-To: <53788190-634b-4766-99ea-92f1b54c0964@kernel.org>
+From: Elkin Cruz <elkin@google.com>
+Date: Tue, 1 Dec 2026 17:52:58 -0800
+X-Gm-Features: Aa3M54oDy7ynyiuZlo810zT2C4ts40GNxIXV3C1nWkcnFAoG6DJTzOupXcdZEWA
+Message-ID: <CAC_6Yku6CwKcKVzCskXKVtbzLf1nA8-f+OFZEobyBAriugfa9g@mail.gmail.com>
+Subject: Re: [PATCH] mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Zi Yan <ziy@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+On Thu, Nov 26, 2026 at 3:23=E2=80=AFAM David Hildenbrand (Arm)
+<david@kernel.org> wrote:
+> For the code here, couldn't we do something like
+>
+>         if (addr < vma->vm_start ||
+>             addr + HPAGE_PMD_SIZE >=3D vma->vm_end )
+>
+> ... not sure if we'd have to care about overflows.
 
-On 12/2/2026 12:34 AM, Oancea Catalin wrote:
-> amd_pmu_v2_handle_irq() reads PerfCntrGlobalStatus once, handles the
-> overflows of the counters which are set in cpuc->active_mask and warns
-> about every status bit which is left over:
->
->   New overflows for inactive PMCs: 2
->   WARNING: arch/x86/events/amd/core.c:1031 at amd_pmu_v2_handle_irq+0x86e/0x9a0
->   Call Trace:
->    perf_event_nmi_handler
->    nmi_handle
->    default_do_nmi
->    exc_nmi
->
-> Throttling stops the whole event group, so perf_event_overflow() can
-> stop counters which the loop has not reached yet. When both events of a
-> group overflow in the same NMI and the first one is throttled:
->
->   amd_pmu_v2_handle_irq()
->     status = 0x3
->     counter 0: x86_perf_event_set_period()
->                perf_event_overflow()
->                  perf_event_throttle_group()
->                    x86_pmu_stop(leader)    clears active_mask bit 0
->                    x86_pmu_stop(sibling)   clears active_mask bit 1
->     counter 1: not in active_mask, skipped
->     status = 0x2                           warning
->
-> The overflow of the sibling is not handled. Its period is not set up
-> again and its status bit stays set, because only the handled bits are
-> acknowledged.
->
-> An unprivileged task can trigger this with perf_event_paranoid at its
-> default of 2: open a group of two sampling events with short periods
-> (raw event 0x76, exclude_kernel, sample_period 20000 and 20011) on the
-> task itself and spin in user space. With six such tasks the warning
-> shows up within seconds.
->
-> Take a copy of active_mask before the loop and walk the counters which
-> were active on entry. For a counter which was stopped in the meantime,
-> update the count, clear the status bit and set up the next period as
-> before, but do not deliver a sample, as the event is throttled.
->
-> x86_pmu_handle_irq() and the Intel handler skip such a counter in the
-> same way. They do not warn, and they are not changed here.
+Sorry for the belated reply.
 
-Could you please fix the same issue on Intel platforms with a separate
-patch? We need to avoid the deviation on AMD and Intel platforms. 
+I have checked with help of an AI agent and they argue that
+vma->vm_end is exclusive
+(addr + HPAGE_PMD_SIZE =3D=3D vma->vm_end). Thus ">=3D would reject the
+last PMD/PUD of every aligned VMA with VM_FAULT_SIGBUS", so it has
+to be >.
 
+I can send a new v2 if you want with:
 
->
-> Observed on v7.4-rc5-25-g19cc08c1a6a6 in a KVM guest (virtual
-> PerfMonV2 PMU, KASAN and lockdep enabled), not on bare metal. An MSR
-> trace of the guest shows the sequence above: status 0x3, a write to
-> counter 0, both event selects disabled, no write to counter 1. With
-> this change the trace shows counter 1 being written in the same NMI
-> after the two disables, and the warning did not trigger in five runs
-> from fresh boots.
->
-> The problem was found with syzkaller. An AI coding assistant (Claude
-> Code) was used in the analysis and in writing the reproducer and the
-> patch.
->
-> Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
-> Signed-off-by: Oancea Catalin <john3@mailbox.org>
-> Cc: stable@vger.kernel.org
-> ---
-> v2:
->  - Reworded the comment at the second active_mask test as suggested by
->    Ravi Bangoria. No change to the code.
->  - Changelog: say that x86_pmu_handle_irq() and the Intel handler have
->    the same gap and are not changed here (Ravi asked about them), and
->    name the commit and the runs of the new test.
->  - Tested again on v7.4-rc5-25-g19cc08c1a6a6.
->
-> v1: https://lore.kernel.org/all/20261124211146.61378-1-john3@mailbox.org/
->
-> Notes for reviewers, not for the changelog:
->
-> Testing was done only in a KVM guest (-cpu host on a Ryzen 9 7945HX host
-> running 6.12.107, so KVM's virtual PMU), with KASAN, lockdep and HZ=1000.
-> I have not run this on bare metal or on a non-debug kernel, where the NMI
-> is much faster and throttling harder to reach.
->
-> On 19cc08c1a6a6 without the patch the reproducer below triggered the
-> warning in 3 of 3 runs from fresh boots (2 as root, 1 as uid 65534), 27
-> seconds each. With the patch: 0 of 5 (3 as root, 2 as uid 65534), no
-> other warning. The last 5 seconds of every run were traced (MSR events).
-> In the patched runs a counter which was stopped while a lower one was
-> handled and which had an overflow pending was reloaded in the same NMI
-> each time, 25603 times in total, and never left for later.
->
-> A caveat for anybody who tries this in a KVM guest: the highest guest
-> counter in use sometimes did not count at all here, also for a plain
-> counting event. A run in which that happens cannot warn. The numbers
-> above are from runs whose trace shows both counters overflowing.
->
-> Not verified: that the counts of the sibling are exact after it is
-> unthrottled. I did not compare them with expected values.
->
-> x86_pmu_handle_irq(): tested on the same commit with clearcpuid=perfmon_v2
-> (so amd_pmu_handle_irq() is used). The sibling's overflow is skipped
-> there too, without a warning; a later NMI picks it up, or it is still
-> pending when the task is scheduled out.
->
-> Intel handle_pmi_common(): tested on an i7-14700T (bare metal, P-cores)
-> with the same commit and a debug print. The stopped sibling is skipped
-> there too. Its status bit is already acked, so no later PMI handles it,
-> and it does not sample again until the event is rescheduled. Details of
-> both tests are in my reply in the v1 thread.
->
-> This applies to mainline and to tip perf/urgent (67b34211a9eb). In tip
-> perf/core the first hunk's context differs: 86a52e8d105f ("perf/x86: Mark
-> perf_sample_data __uninitialized") changed the declaration next to the
-> one added here.
->
-> The Fixes: commit was checked by test: with the same config and
-> reproducer, 9734e25fbf5a warns (2 of 2 fresh boots) and its parent
-> ca559503b89c does not (0 of 3, 90 seconds each). 9734e25fbf5a is in v6.16
-> and later. I did not test the stable trees.
->
-> The kernel .config is the syzkaller one I fuzz with; I can send it.
->
-> ---- repro.c ----
-> // Reproducer for "WARNING in amd_pmu_v2_handle_irq" (New overflows for inactive PMCs).
-> // Reduced from a program found by syzkaller.
-> //
-> // Each worker opens a group of two hardware sampling events on its own task,
-> // both with a short fixed period, enables them and burns CPU in user space
-> // for a moment, then exits. NPROC workers do this in a loop.
-> //
-> // Build: gcc -O2 -static -o repro repro.c        Run: ./repro   (stop with ^C)
-> #define _GNU_SOURCE
-> #include <linux/perf_event.h>
-> #include <string.h>
-> #include <sys/prctl.h>
-> #include <sys/syscall.h>
-> #include <sys/wait.h>
-> #include <unistd.h>
->
-> #define NPROC 6
->
-> static int ev(unsigned long long config, unsigned long long period, int group)
-> {
-> 	struct perf_event_attr a;
->
-> 	memset(&a, 0, sizeof(a));
-> 	a.type = PERF_TYPE_RAW;		/* CPU hardware counter */
-> 	a.size = sizeof(a);
-> 	a.config = config;
-> 	a.sample_period = period;	/* short fixed period: many interrupts per tick */
-> 	a.sample_type = PERF_SAMPLE_IP;
-> 	a.disabled = 1;
-> 	a.exclude_kernel = 1;		/* what an unprivileged user may ask for */
-> 	return syscall(SYS_perf_event_open, &a, 0 /* this task */, -1 /* any CPU */, group, 0);
-> }
->
-> static void once(void)
-> {
-> 	volatile unsigned long n;
-> 	int leader = ev(0x76, 20000, -1);	/* 0x76: CPU cycles */
->
-> 	ev(0x76, 20011, leader);
-> 	prctl(PR_TASK_PERF_EVENTS_ENABLE, 0, 0, 0, 0);
-> 	for (n = 0; n < 30000000; n++)
-> 		;
-> }
->
-> int main(void)
-> {
-> 	int i;
->
-> 	for (i = 0; i < NPROC; i++) {
-> 		if (fork())
-> 			continue;
-> 		for (;;) {
-> 			pid_t p = fork();
->
-> 			if (p == 0) {
-> 				once();
-> 				_exit(0);
-> 			}
-> 			waitpid(p, NULL, 0);
-> 		}
-> 	}
-> 	pause();
-> 	return 0;
-> }
-> ---- end of repro.c ----
->
->  arch/x86/events/amd/core.c | 17 ++++++++++++++++-
->  1 file changed, 16 insertions(+), 1 deletion(-)
->
-> diff --git a/arch/x86/events/amd/core.c b/arch/x86/events/amd/core.c
-> index 49b6b8fce566..3efcdff2f47b 100644
-> --- a/arch/x86/events/amd/core.c
-> +++ b/arch/x86/events/amd/core.c
-> @@ -958,6 +958,7 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
->  	struct cpu_hw_events *cpuc = this_cpu_ptr(&cpu_hw_events);
->  	static atomic64_t status_warned = ATOMIC64_INIT(0);
->  	u64 reserved, status, mask, new_bits, prev_bits;
-> +	DECLARE_BITMAP(active, X86_PMC_IDX_MAX);
->  	struct perf_sample_data data;
->  	struct hw_perf_event *hwc;
->  	struct perf_event *event;
-> @@ -994,8 +995,15 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
->  	/* Clear any reserved bits set by buggy microcode */
->  	status &= amd_pmu_global_cntr_mask;
->  
-> +	/*
-> +	 * perf_event_overflow() can throttle and thereby stop the whole group.
-> +	 * Walk the counters which are active now, so that a pending overflow
-> +	 * of a sibling stopped that way is still consumed.
-> +	 */
-> +	bitmap_copy(active, cpuc->active_mask, X86_PMC_IDX_MAX);
-> +
->  	for_each_set_bit(idx, x86_pmu.cntr_mask, X86_PMC_IDX_MAX) {
-> -		if (!test_bit(idx, cpuc->active_mask))
-> +		if (!test_bit(idx, active))
->  			continue;
->  
->  		event = cpuc->events[idx];
-> @@ -1014,6 +1022,13 @@ static int amd_pmu_v2_handle_irq(struct pt_regs *regs)
->  		if (!x86_perf_event_set_period(event))
->  			continue;
->  
-> +		/*
-> +		 * Group was throttled in an earlier iteration; re-arm the
-> +		 * counter without delivering the sample.
-> +		 */
-> +		if (!test_bit(idx, cpuc->active_mask))
-> +			continue;
+        if (addr < vma->vm_start ||
+            addr + HPAGE_PMD_SIZE > vma->vm_end )
 
-Did I miss something? Why to skip the sample delivery for the overflowed
-siblings? 
+Or "addr >=3D vma->vm_end || vma->vm_end - addr < HPAGE_PMD_SIZE"
+if you prefer the defensive wraparound fix.
 
-Thanks.
-
-
-> +
->  		perf_sample_save_brstack(&data, event, &cpuc->lbr_stack, NULL);
->  
->  		perf_event_overflow(event, &data, regs);
->
-> base-commit: 19cc08c1a6a650f8e54c0461ff198be6448f425d
+Thanks,
+Elkin
