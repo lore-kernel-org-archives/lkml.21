@@ -1,64 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232028;
-	b=5ag4n/6FjkUikQmfHQq1FvTULr3M6Ya5fiJi3hcFWAMyvPmJD06yhdU3kxzm/HOiXn52
-	 DhWW6O0+3Z5VgKOqJ0e46Ag8lpgbEdQSne/zRNMj5DyWRNIX+xFtidavya3mQ+A/cw2CT
-	 rw+/undp8IJzwLCVuaQ006UdTA4dTLO/C5fVuuAIVpMqsLNGYpU3QVpZ4nNz6cVCT2RWj
-	 EQPt4llMce3tVTLg/EhfPj7/3FcCmQ9kgLBCxjSE7GHmjgBzS4Tply1FWw5ZAofsLP/1B
-	 eWv67nTVAopEBH74hJM3/xkcaj+cMfYhwUNZjA1DJ2HJvpLKBT3VjPcpjF8pTZV41CA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232028;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=p8bx+AiwDblYvU85aKe1zBxuoKV3ozDq+HQkQM2ydag=;
-	b=iWNSW+wHn2dKnTatbeGVttAfs38V76LVdqvE6BoXQDQvT4pYfE6VzP/LxiC2vyPp9qt3
-	 JZSsDMSIvV0fpCbAIcJzKoJ1za0lJ7zUrATM1noEWT2YbkrvcZMk2VQTvMyPrbxkTg4h3
-	 wz97PFJuoZ4oz/xrJVd7igI6awMiqp5xfXHU2R+g9A49BPGxCcnTUXE4KwfZJb34ltbmV
-	 qnxxO9lxuyrpXs4VIKmV/72qjlksNIPgsZ+xa6cO1u0bV0yJFa+Qab88DeZW2hHrej9pb
-	 3GkFiVtSjgLBlHvP/RE/1f3nU9tJg5jMU/Hy6BDvAGbft9YZZM6sYsa1vjXv0341nqQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gD/p4t66";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796232067;
+	b=E0krXBnYtdpwqSnhEWXIU0qipAwSjbOevVjVFiNmV5yLlGo7mQZGp7k73Ok65MeJAF/i
+	 rbZ29Hbw6VOSMrrmcdXIv5IUIPvTx+E7GWT1SEOaEXAaO4lQMLeT/mmaKck33KlQUK7yC
+	 fvGXLleN9XevkRFgVU9Ia1FfMKaZ1ZOeSg0GklCaPHCevjsDr26IXdj1N5ro8MukmqWnH
+	 tCTGa0aeYsALk3nxTAev+dHv1gMBuVn8+9618UMpXnsC9DafAXCrllrFrDjJ1vUqEkV84
+	 XAE/ls3id7Vfnwhq2unVB+a7WeQUUV+fx9gAuhBgD5WLBu1K/Bl14y44GpVLTXapkfg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232067;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Spm2dwAHT5V1AIIyxi5jMOEkWppZtSuNWRQZkICivlE=;
+	b=P7/Jfz1PLtek9SIlf/SoCQtjrtfAdcCafgWh9JZPEDW7ucKEZ9dAEMUSSGBMTSHW+ul9
+	 lFy0UjUqJ3r3JgRihjcaNvksbWG203sFDa9UYXqY/ljY9gxxXKcNRUHNY8V4buUUQK4PU
+	 b+WHMDnPAj9a49tLsPFh6bIEQACfuTrUZbqtWfwKSXb9DvXNmf2cL4Jma5MEgq54nG8If
+	 ZeivpfTtOo18rNleQi8e432sck2NoSjXQxySWM1Gp2Skk6c7flKMR4ZQfEKsp/kHjSuRC
+	 qBnnQPvMDyv5VPDAIJYuNOqY7uGIFU7crqjiEiM4HF5s6193Ti3cR36q13SJuWfpXwQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=TiNllCY7;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.44
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011044.outbound.protection.outlook.com [52.101.70.44])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 21049606A322;
-	Wed,  2 Dec 2026 17:20:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1718E606A31A;
+	Wed,  2 Dec 2026 17:21:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1718E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gD/p4t66
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1617A1F000C1;
-	Wed,  2 Dec 2026 17:20:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796232027;
-	bh=p8bx+AiwDblYvU85aKe1zBxuoKV3ozDq+HQkQM2ydag=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gD/p4t66xI+k5Pc8VuCw9miTBJLZ4yv0CYGvnrsdu+AS1Qxf2+to5mVVM6h25HSu6
-	 gSV+rC+p9qOtwzLi/TNeaYn8j2++20+mLIwaa/qtnA6WCdjng63p9cPNJU4dVdhn9d
-	 V5EVyV5GwP+Jw3ouXPizRiRNJ49/EcUsjl06mG+5+LBJ3EdKxedhfXgI3Oj08wkmHO
-	 vaJrBIRkA19dsHsTCw+LgUK8apuqDz2q6p8rnu6JIdnQeDKBRrs19WjfR7CqZAdNlF
-	 JcOG7vQMtzKrCB5R5p5f1hwAtJzOK6buy0wzcQKNwaNercJmIzy4QQpQ6PF30hoeqO
-	 mIlVk/p19SxbQ==
-Date: Wed, 2 Dec 2026 17:20:21 +0000
-From: Lee Jones <lee@kernel.org>
-To: Vasilij Strassheim <v.strassheim@linutronix.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Andrew Lunn <andrew@lunn.ch>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Eric Dumazet <edumazet@kernel.org>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	mfd@lists.linux.dev, Martin Kaistra <martin.kaistra@linutronix.de>,
-	Benedikt Spranger <b.spranger@linutronix.de>
-Subject: Re: [PATCH net-next v5 7/9] mfd: soce: Add SWIP core driver
-Message-ID: <20261202172021.GC98551@kernel.org>
-References: <20261120-devel-vstrassheim-soce-dsa-ml-v5-0-5de9225715e6@linutronix.de>
- <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=TiNllCY7
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=kWo0uc9Bn8B7qZ6LhOR+8kFQXviMx0+dY8A9RMelKmN/3fTrREl9SDlE/6m3L1IemAGNJtjWCOd0Z3vvqZBLt4jtBZvqMr9Cc+l7Sjjcq4H6g8AEW87h9aCbK5eC4Lcbxbq/SM5qx/pv2qPBEGyUYsQ7hvDh/HagE1YiveE/7M3HLksNKX70EEHNqlvnjcjSg52ORM9Q1afFdENwkAYmnXe6mmJD9klUhVeuxnsqWJcyqhKGMigvz/shcs9nZ/0cB844Pw8z/VXCJpfDMg+WAQbYo5yE1BqhN2sVuHwJk9jfHDd5wN9GgDmM5dU3w4ieonEan+wr6TYKd3iLACYVJA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Spm2dwAHT5V1AIIyxi5jMOEkWppZtSuNWRQZkICivlE=;
+ b=MmRvb0OspopdAyHJfDnx0x5ok2xEItHb/kjT8asKXTn18a9s0dHdhLCABhgAv5UNSFAmZvh3frj1JGOezD5NRvZ8tPnndxH3iRinZhgOwMhOPPSz/9r2rAQveS6/kcQxiBSOEl+4vVPzo5qtvFse0yTHdGqka86kvUFXEcVgkhIyKh7vmBSIVRSneni2RWZ5G2tdaBjXK1aPihtpF1fO9rWr4nVh7NmpAWByuGIcryp03LdOeOrW30I5XRf/oSvMvJbnqlRBLTuPyG6mY1FkALCjrEB0RXyKS+XxS4PIT0H2DGEFaWcN3ul1cyZEsIVcOaqHJr9fuHT/ngXyAvEToA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Spm2dwAHT5V1AIIyxi5jMOEkWppZtSuNWRQZkICivlE=;
+ b=TiNllCY7JzDzab3hPGT5KnzajiLWjnmE6XelJwbw7h8FqVHpwnp9r7BJn5jwfKViYciCJSPxz9aavThYLAzjVOfn1O8LOo56bzIOi7fMbOC3/EdNjy+afpqdKL9cT4JpTb6iNgZgi6DMSo++u6dH86mPoC9DJkaYCeYizUw+XLfLKjxwiGc5mA9oVj08slIoHhCwBWIXVe9Ame3J9ftPkdF7zKkOV8nqkJNmOW/PpF3tnyRUsRdhC+C3EQQn4G9Q+lbIa7AOh9Xr8jFRGC+346nUpe9aqiiKJBO4xbamfm0x6EMWevts/6s5dam+qqjcwMNPtmK2Sy6jqW7w0niRLQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by GV2PR04MB009179.eurprd04.prod.outlook.com (2603:10a6:150:3b7::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 17:21:02 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 17:21:02 +0000
+Date: Wed, 2 Dec 2026 11:20:51 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Lee Jones <lee@kernel.org>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>, Fabio Estevam <festevam@gmail.com>,
+	Frank Li <Frank.Li@nxp.com>, Jacky Bai <ping.bai@nxp.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	NXP S32 Linux Team <s32@nxp.com>, Linus Walleij <linusw@kernel.org>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Mehmet Fide <mehmet.fide@screeningeagle.com>,
+	Gary Bisson <gary.bisson@boundarydevices.com>,
+	linux-gpio@vger.kernel.org, imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 04/12] pinctrl: imx: Propagate DT parsing errors in
+ imx_pinctrl_probe_dt()
+Message-ID: <axBTc8gxNjfjytW-@SMW015318>
+References: <cover.1796203691.git.lee@kernel.org>
+ <de2872a5a06de4bb480cbbc0b284f7327844f397.1796203691.git.lee@kernel.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <de2872a5a06de4bb480cbbc0b284f7327844f397.1796203691.git.lee@kernel.org>
+X-ClientProxiedBy: PH8P221CA0019.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:510:2d8::8) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,158 +105,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261120-devel-vstrassheim-soce-dsa-ml-v5-7-5de9225715e6@linutronix.de>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|GV2PR04MB009179:EE_
+X-MS-Office365-Filtering-Correlation-Id: c3d4235f-f49d-4e7e-8e82-08df5098a39a
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|19092799006|56012099006|261021121427099003|261102123227099003|261021123027099003|261026140227099003|261022105027099003|261028144727099003|10067099003|261009223027099003|18002099003|22082099003|11063799006|4143699003|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	ejf6ot95GO43FSOxMT+TnlrmtzWpzy2i3XX3Cf9av8NRJKxocAZZJDj71ItWqSufusHOs0tg/l7xBq8RN77ZvrhjU20SGfe8NixS9bROVGwPcf4vEeYwnt2NEzxasGhxotfEQnUbtFmjAn1HAbfgrNSScnUAVJ03NtM3TtUcehZHcVoYsaoKl6tKNAdH4BnwzJLHhYKGMd3XrFVzq4tOdTU6z1FMh5TD95E2M9gbDh3CyZMXw0rMsvF+gruc3jAkM0bcEIpflE7+Pl4VNGxazMeE9RejU/vhO1cUMEfc0x84SxmrZEofMX313FXvvoKwGof6uSKlkPtSrPj73QK6aNgNGQWHxPSrZzQSDIXd0eNd2XTYV+qsucJ3GsjMv19PU9rs//YAntCMSV4mqdYIoc0F2ACXMxFPCcAdN4ht/L0Dm7e4Z82coSLDvPvAcGD87q4rVu6VxBVWBmCiBo2loAK/cQvcd3jWk/No68a2LJVdtN+DWGUNbvJecJeA+/QIh9fx3Mzuv4XEFY/fh2fd5cOZ11XqF/Wa+ou1wkjhw354FqhrJ8tjmJJ3Fbn7StHaMgO36bN3QtcTJnatMbuYsQ9pbDzBmqV04x14J/YicXE=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(19092799006)(56012099006)(261021121427099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022105027099003)(261028144727099003)(10067099003)(261009223027099003)(18002099003)(22082099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?+sfABvNBIDm12pKVePfgJ7d9ybmSvTcUs0RUYXREdgt2btq2tUkkr+EkwPAO?=
+ =?us-ascii?Q?99RcsUt7p0ogqggN/R9Nxx/eI0mxXz77qBgTP2WHeBR6c7A8y8Z+W7Rrp8lE?=
+ =?us-ascii?Q?Fh5Nb4fWlc0VulvvGtID9/59F1NphjwF6PoN2K3TuLYk7doPHI5hmHQ0I6Tn?=
+ =?us-ascii?Q?AcF9gCsqll/rvg07aQUY4Lx2hR6NR49NOmn98lJDGOyZyX69a3H3ZDKIuRDQ?=
+ =?us-ascii?Q?Bxwg+6PQlLdhqTbSxyKUoxx+cmmDQ5QY+F9HIxUTP8Ux3XaDCfZN6TqGu6Xl?=
+ =?us-ascii?Q?j2j4p37Opw4jMy7KzcNUcbfIe3e+GkFA0Ocdi2Nodlnd+mQ0wlAOHzl9qAhf?=
+ =?us-ascii?Q?myHw+kDrf5vdqsMUnBUQxZukpDHvHnNVckQw0oNhjQSNwiKWv0Uq/M4ZLwZz?=
+ =?us-ascii?Q?4K8NcbHyUu49KhylOkidtLHj0tpaogRbJSDJprHsKSy5tBVh2DY9iStB4UvW?=
+ =?us-ascii?Q?jo+w7/3suNHMGh/73iWIkKyvrX9G7ScmTffIdETzG79QdD0LExpdiMGd4yVn?=
+ =?us-ascii?Q?vP0Gzm/FSwKsRiiZVpdWP2vGhCcmBYzvnoKbC3feAN5lX3uko7JuAhDQOWpY?=
+ =?us-ascii?Q?VnuJ6EhQyy7y6ZwfL7TX0v+XqhNrklvLLvQYW5DOMYigrjugg6q99w7qX4U7?=
+ =?us-ascii?Q?+XGgki7YMpJVfRNcVpRaTl3OxvmNtaif+nKtlIZBHp1O8H643p7piVDffIhc?=
+ =?us-ascii?Q?MIXf/NgmFgoX/ugooC9mVCGW059q7zqNhFHc4f4JXcX8dWuRtBUSb6Ccld3W?=
+ =?us-ascii?Q?qftXbl4vqLkQ4G3xC+1nUazjsC553dYs4N6n4XCpWI8UDYQnBBQIp5zzpHei?=
+ =?us-ascii?Q?ZgcU8E1MPKFQmvfwpZMVnZPRxjpLnRpJCW28qqHs0lJDoQoLx45sIFRLEgi/?=
+ =?us-ascii?Q?InPjhKrZop1X5yrpb4F39+H2Xygu9WhQT0kSQ/8dV0P81uziXV+vj41qO9pd?=
+ =?us-ascii?Q?XPgkoKd1SrmTBaeC4KFA3AdVq1zB4bXTiEbbHPTEbOGbmb4lSj00Igg2Giky?=
+ =?us-ascii?Q?Hy5fr/o/Xltnr9mCzWko6ULvOSgZ0orolhlLWoamH0xTtZxDcF/Rv0qp+mQn?=
+ =?us-ascii?Q?Bkud1u4wz8h5tNfd7LY6GQDmWjM/pEzvrIT8WTSSCcPlqFL5Exyf4eHy3JCN?=
+ =?us-ascii?Q?ORShZ93oEgOdWYCNNLmGVfcraWU7PPmbqCQAjXSt12w7XoWv+kjrgfl+1WQH?=
+ =?us-ascii?Q?jqpWgwLeucGiklIo2QsFr12O1+JlfvJM4UspB8CAwx7xuy7SxNuraEWbiWLD?=
+ =?us-ascii?Q?4Fr3lyj584hT5juGS9ZOH7pfMn6SNkeI9VVowXmaKlFCGAflU7cKm2TpYf0l?=
+ =?us-ascii?Q?DXUSw1JcHTTWxg053H4IPJLqjuYCEOnikcuWDPjnD1XbkPu5T4rQ1zWPhiXG?=
+ =?us-ascii?Q?vcYCygiAd5QLMFvwN98rYQO5eMvl0lhTzQ6BeR4yYA9reWDZIyYnBN/kFexv?=
+ =?us-ascii?Q?qz3doDmPfVmVe66HlCx1RWPi3+xP+cXGEqtz0RkQ/qAAmLu1ysBIPZIcU/Rb?=
+ =?us-ascii?Q?d8NbkZkd1oDY2rfm3ssgnQy2aEbs4basr6aaMYFvqTJrZNSXheagUJ5kjqaC?=
+ =?us-ascii?Q?33KAUjTTBhMPalcRH90hRjOvMcgfdpdopwGG8zoF4nwL2wk0l/QF3iEwaDb6?=
+ =?us-ascii?Q?cfIClESNmZmDDDOOpASjEtr3WMsba5hn12N/2H64g1eFRA6P+Vdnp64pKBGC?=
+ =?us-ascii?Q?hWcja5uVHxHgLXtI0iD7q3prOvFXfvk3v4rWQdBuhKzjFAKm1qvBvGg97B9H?=
+ =?us-ascii?Q?FKI5BfKf+1nqzHwZXacBIkmgvtEcTbBiBsYAxi3zUx+2yx5q013/?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: c3d4235f-f49d-4e7e-8e82-08df5098a39a
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 17:21:02.2109
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: k6jrefdXDNfwoLRzLsGvNndcqFPrpVUUNWqi0g8CADshrPXBkiJ1oQ3D2hWc0VvhLkh8VTAQ2oT+aOx8f6DIlL/tYjIIuWv7OOUmlHvgKtGHfVBBvfb0hqCHx1iIHMZ2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV2PR04MB009179
 
-On Fri, 20 Nov 2026, Vasilij Strassheim wrote:
-
-> Add an MFD parent driver for SoC-e SWIP FPGA IP cores.
-> 
-> Validate the core version before populating the addressed switch, MDIO,
-> and MDIO mux child devices from Device Tree.
-> 
-> Signed-off-by: Vasilij Strassheim <v.strassheim@linutronix.de>
+On Wed, Dec 02, 2026 at 09:29:58AM +0000, Lee Jones wrote:
+> imx_pinctrl_parse_functions() inserts each group descriptor into
+> pctl->pin_group_tree before calling imx_pinctrl_parse_groups() and
+> ignores the return value of imx_pinctrl_parse_groups().  Likewise,
+> imx_pinctrl_probe_dt() ignores the return value of
+> imx_pinctrl_parse_functions().  If a device tree group node is malformed
+> or a memory allocation fails, partially initialised group descriptors
+> with NULL data pointers remain registered in the radix tree and cause a
+> NULL pointer dereference when the pinctrl core or debugfs accesses the
+> group.
+>
+> Parse each group before inserting it into pctl->pin_group_tree and
+> propagate errors from imx_pinctrl_parse_groups() and
+> imx_pinctrl_parse_functions().  Return 0 when a function node has no
+> groups so boards with empty controller nodes continue to probe as
+> before.
+>
+> Fixes: e566fc11ea76 ("pinctrl: imx: use generic pinctrl helpers for managing groups")
+> Closes: https://sashiko.dev/#/bug/linux-70c60bc4-5868-4c94-b1bb-7073f7a3316c
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
->  drivers/mfd/Kconfig          |  9 ++++++
->  drivers/mfd/Makefile         |  2 ++
->  drivers/mfd/soce-swip-core.c | 76 ++++++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 87 insertions(+)
-> 
-> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
-> index 87ed55c155f0..ff3378e928fd 100644
-> --- a/drivers/mfd/Kconfig
-> +++ b/drivers/mfd/Kconfig
-> @@ -1291,6 +1291,15 @@ config MFD_QCOM_RPM
->  	  Say M here if you want to include support for the Qualcomm RPM as a
->  	  module. This will build a module called "qcom_rpm".
->  
-> +config MFD_SOCE_SWIP
-> +	tristate
-> +	depends on OF
-> +	help
-> +	  Support for memory-mapped SoC-e Ethernet switch IP cores implemented
-> +	  in FPGAs. These devices integrate an Ethernet
-> +	  switch, an MDIO controller, and an MDIO bus selector.
-> +	  This is selected if Ethernet switch functionality is configured.
-> +
->  config MFD_SPACEMIT_P1
->  	tristate "SpacemiT P1 PMIC"
->  	depends on ARCH_SPACEMIT || COMPILE_TEST
-> diff --git a/drivers/mfd/Makefile b/drivers/mfd/Makefile
-> index f8101d2a9ce9..9f4d2ccc3a24 100644
-> --- a/drivers/mfd/Makefile
-> +++ b/drivers/mfd/Makefile
-> @@ -302,6 +302,8 @@ obj-$(CONFIG_MFD_QNAP_MCU)	+= qnap-mcu.o
->  obj-$(CONFIG_MFD_RSMU_I2C)	+= rsmu_i2c.o rsmu_core.o
->  obj-$(CONFIG_MFD_RSMU_SPI)	+= rsmu_spi.o rsmu_core.o
->  
-> +obj-$(CONFIG_MFD_SOCE_SWIP)	+= soce-swip-core.o
-> +
->  obj-$(CONFIG_MFD_UPBOARD_FPGA)	+= upboard-fpga.o
->  
->  obj-$(CONFIG_MFD_LOONGSON_SE)	+= loongson-se.o
-> diff --git a/drivers/mfd/soce-swip-core.c b/drivers/mfd/soce-swip-core.c
-> new file mode 100644
-> index 000000000000..2f7d966eeab2
-> --- /dev/null
-> +++ b/drivers/mfd/soce-swip-core.c
-> @@ -0,0 +1,76 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +
-> +#include <linux/bitfield.h>
-> +#include <linux/io.h>
-> +#include <linux/module.h>
-> +#include <linux/of_platform.h>
-> +#include <linux/platform_device.h>
-> +
-> +#define SWIP_CORE_VERSION_OFFSET		0x0000
-> +#define SWIP_CORE_VERSION_VERSION_MASK		GENMASK(31, 24)
-> +#define SWIP_CORE_VERSION_SUBVERSION_MASK	GENMASK(23, 16)
-> +#define SWIP_CORE_VERSION_REVISION_MASK		GENMASK(15, 0)
-> +#define SWIP_MIN_CORE_VERSION			0x24
-> +#define SWIP_MIN_CORE_SUBVERSION		0x01
-> +
-> +static int swip_check_version(struct device *dev, void __iomem *base)
-> +{
-> +	u8 subversion;
-> +	u16 revision;
-> +	u8 version;
-> +	u32 regval;
-> +
-> +	regval = readl(base + SWIP_CORE_VERSION_OFFSET);
-> +	version = FIELD_GET(SWIP_CORE_VERSION_VERSION_MASK, regval);
-> +	subversion = FIELD_GET(SWIP_CORE_VERSION_SUBVERSION_MASK, regval);
-> +	revision = FIELD_GET(SWIP_CORE_VERSION_REVISION_MASK, regval);
-> +	if (version < SWIP_MIN_CORE_VERSION ||
-> +	    (version == SWIP_MIN_CORE_VERSION &&
-> +	     subversion < SWIP_MIN_CORE_SUBVERSION))
-> +		return dev_err_probe(dev, -ENODEV,
-> +				     "unsupported core version %02x.%02x.%04x\n",
-> +				     version, subversion, revision);
-> +
-> +	dev_info(dev, "SoC-e IP core version %02x.%02x.%04x detected\n",
-> +		 version, subversion, revision);
+>  drivers/pinctrl/freescale/pinctrl-imx.c | 22 ++++++++++++++--------
+>  1 file changed, 14 insertions(+), 8 deletions(-)
+>
+> diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
+> index 0a825f58448f..b1114dce3485 100644
+> --- a/drivers/pinctrl/freescale/pinctrl-imx.c
+> +++ b/drivers/pinctrl/freescale/pinctrl-imx.c
+> @@ -658,7 +658,7 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
+>  	func->ngroups = of_get_child_count(np);
+>  	if (func->ngroups == 0) {
+>  		dev_info(ipctl->dev, "no groups defined in %pOF\n", np);
+> -		return -EINVAL;
+> +		return 0;
 
-Please remove this noise.  Only log errors and warnings.
+I think it is correct to allow empty groups, but need seperate patch for
+it.
 
+>  	}
+>
+>  	group_names = devm_kzalloc_objs(ipctl->dev, *group_names, func->ngroups);
+> @@ -679,6 +679,10 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
+>  		if (!grp)
+>  			return -ENOMEM;
+>
+> +		ret = imx_pinctrl_parse_groups(child, grp, ipctl, i++);
+> +		if (ret)
+> +			return ret;
 > +
-> +	return 0;
-> +}
-> +
-> +static int swip_probe(struct platform_device *pdev)
-> +{
-> +	struct device *dev = &pdev->dev;
-> +	struct resource *res;
-> +	void __iomem *base;
-> +	int ret;
-> +
-> +	res = platform_get_resource(pdev, IORESOURCE_MEM, 0);
-> +	if (!res || resource_size(res) < sizeof(u32))
-> +		return -EINVAL;
-> +	base = devm_ioremap(dev, res->start, sizeof(u32));
+>  		mutex_lock(&ipctl->mutex);
+>  		/*
+>  		 * FIXME: This should use pinctrl_generic_add_group() and not
+> @@ -687,8 +691,6 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
+>  		radix_tree_insert(&pctl->pin_group_tree,
+>  				  ipctl->group_index++, grp);
+>  		mutex_unlock(&ipctl->mutex);
+> -
+> -		imx_pinctrl_parse_groups(child, grp, ipctl, i++);
+>  	}
+>
+>  	return 0;
+> @@ -718,7 +720,6 @@ static int imx_pinctrl_probe_dt(struct platform_device *pdev,
+>  				struct imx_pinctrl *ipctl)
+>  {
+>  	struct device_node *np = pdev->dev.of_node;
+> -	struct device_node *child;
+>  	struct pinctrl_dev *pctl = ipctl->pctl;
+>  	u32 nfuncs = 0;
+>  	u32 i = 0;
+> @@ -743,16 +744,21 @@ static int imx_pinctrl_probe_dt(struct platform_device *pdev,
+>  		pctl->num_groups = of_get_child_count(np);
+>  	} else {
+>  		pctl->num_groups = 0;
+> -		for_each_child_of_node(np, child)
+> +		for_each_child_of_node_scoped(np, child)
 
-This driver doesn't actually do anything.
+This one fix difference problem, need seperate patch to fix it
 
-Have you investigated 'simple-mfd'?
+Frank
 
-Doesn't of_default_bus_match_table already do what you need?
-
-Alternatively, since the DSA switch is the primary function of this IP
-block the switch node can simply be the top-level device and either call
-devm_of_platform_populate() itself, or have the MDIO and mux sub-blocks
-sit alongside it under a 'simple-mfd' parent.
-
-> +	if (!base)
-> +		return -ENOMEM;
-> +	ret = swip_check_version(dev, base);
-> +	if (ret)
-> +		return ret;
+>  			pctl->num_groups += of_get_child_count(child);
+>  	}
+>
+>  	if (flat_funcs) {
+> -		imx_pinctrl_parse_functions(np, ipctl, 0);
+> +		return imx_pinctrl_parse_functions(np, ipctl, 0);
+>  	} else {
+> +		int ret;
 > +
-> +	return devm_of_platform_populate(dev);
-> +}
-> +
-> +static const struct of_device_id swip_of_match[] = {
-> +	{ .compatible = "soce,swip" },
-> +	{ }
-> +};
-> +MODULE_DEVICE_TABLE(of, swip_of_match);
-> +
-> +static struct platform_driver swip_driver = {
-> +	.probe = swip_probe,
-> +	.driver = {
-> +		.name = "soce-swip",
-> +		.of_match_table = swip_of_match,
-> +	},
-> +};
-> +module_platform_driver(swip_driver);
-> +
-> +MODULE_DESCRIPTION("SoC-e multifunction switch IP device driver");
-> +MODULE_LICENSE("GPL");
-> 
-> -- 
-> 2.39.5
-> 
-
--- 
-Lee Jones
+>  		i = 0;
+> -		for_each_child_of_node(np, child)
+> -			imx_pinctrl_parse_functions(child, ipctl, i++);
+> +		for_each_child_of_node_scoped(np, child) {
+> +			ret = imx_pinctrl_parse_functions(child, ipctl, i++);
+> +			if (ret)
+> +				return ret;
+> +		}
+>  	}
+>
+>  	return 0;
+> --
+> 2.56.1.911.g883d8bcb20-goog
+>
+>
