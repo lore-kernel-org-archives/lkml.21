@@ -1,63 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197097;
-	b=pMa4GMPjE6OtX8HnpxNPqHDQdMNqkvwvKpxpzFoeLEBEaUlcDnd4YYYaCYYyG1rkTZ9w
-	 jt06b+3C6khkm7Y74mCS7tYkCSUpv7Txm90oRXQGWMwFFHUU22JsyFhRZPypAx7SKwRfb
-	 p/Ecztj4Evyyc8Hyhz1qtR6IUQV6n6s3IFkf+sI3cJR8DGXARkDCnC6h8I6guxWaak93d
-	 elg6BWBXb6xLfiNpUUL6fGudYPG3tSWSIxUjqAMTqgBctfhuF4116uxAWzYF+D3ln5uCw
-	 aj/9VwM2PlzZJHiGEdb1SorNjyMJljcPSKFpL7knsue2u2IsaLP77kSwErlLb4lwWjw==
+	t=1796197115;
+	b=45SNghsHuVzviQZJMGpD1n+6jx8xsL7PYlXy3pmqpYrmV+JAGgPIqr0S06jHk07DLT50
+	 6zU4/gVWJW1mJlPkny79Na/pNTmjktfiUsJA7yij3tL+M+TJPj3HJaIIItwoU5sO9MgCo
+	 o9D8VZUksYDh3I5U7qAMttWXZw/1GSbUftpzSwjYd0Phv9Tmt6A+khBkfcft4cjMYC5WR
+	 QhQk+Qv9oyoFKU2VcZEhiOg4jvfBfbVJIW8BHT62OQGWrKifF6k/OBU+ZhxVCP64ac7c6
+	 9wa9xq4jpsPKX7fw4OLBJUMGV847ug/bwfdkHZ1MUXEX/M01WU1mn3izpvK6gxF8DWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197097;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8kISoQtHjYh1G35QsIAmmashlIkKNPI44Khi+ntes9o=;
-	b=gb/Xr2YtivZedqBK6e0PxrmCXHY1jlKHbrY7JkKaXh5w8+xhpI99XORCmHR6tUVBWsy8
-	 PqdY0oPhWWscs44M+M3kGrwlQKIpQiW46/RL/P1HFLloVt//AcEsgs3opoA4kNOmwnibn
-	 EilKYJ7lJVckGyfcEpTjNLPG1Yt33KKUTKwnFdWzCbPtElDTu3lCa7Tw+nwVKSGCs2L1/
-	 5AHcq7SBOuQKAvwf1ZBm/Lkawzkz8HfJtEdTA72bQgRUM22+HjmMDlkOi0zposPG2giUg
-	 yas3pkmZ8iV3ONcJQ20fR74KTzLvHSo/wFBSx6SYAEvzWlwKZLj+Qbdc6KSTFkGdLAQ==
+	bh=pfuBG6t/fMavWnUztJyM46wEon0ik38DjrJ4IX2gXJE=;
+	b=Lg3KJve1+tV4RbkYRce5kluOmDOa+4Pc2/g0m981ASLXA1d8Fq0XxpLiLcHhXVpyJ6mq
+	 /MmXftzy3z1rY4hUa55yYnhN720Rhx2LDldKYoCK4dUHTaLuMH1nUubElQgMpa3UIlTPL
+	 WyOYYub/UfKXp1h6UsD6ykq2rEpNrzwORzQxT1Nd4QSkLZwv2OOnYspwuQjjYLSFE8FKH
+	 ReOR/1RBD08rC3VzCTY1zMYu7OiYJYD/ai+qYgCNge4NwassEjcuqMbpv08z23qsh4SkU
+	 gBrSDyCgP1d2OIHRSjWOwR8VRQ+maFCxrdfBcbKlkTPRRfoYFGLY3w83k0wHAM2iRWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=h2oonD+P;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6AC0606A31A;
-	Wed,  2 Dec 2026 07:38:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AC0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gP5p/xwX";
+	arc=none smtp.remote-ip=209.85.215.174
+Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9D3C606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:38:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9D3C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=h2oonD+P
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gP5p/xwX
+Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd60c5da24cso7505832a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:38:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=h2oonD+P4zPuw8cVAW4Dkpo6JHLqi7sp/v67lw8lelmVbL5V4QQmevfg/gvRDNSHgtoXMaNPH2Olf
-	 QaFBWSnQsUhxVNUQkIlzQ6SJZX1e0LIBPSLigIKIIKVQdM2rY75bgWuist36mYoDIyzHSaFq1RKQpd
-	 jauI+st+9mgfUb1A=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b0fcae48ac-939a2;
-	Wed, 02 Dec 2026 15:38:13 +0800 (CST)
-X-RM-TRANSID:2ee96b0fcae48ac-939a2
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from FHD-W7400297 (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b0fcae37aa-c5a14;
-	Wed, 02 Dec 2026 15:38:13 +0800 (CST)
-X-RM-TRANSID:2eea6b0fcae37aa-c5a14
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org,
+        d=gmail.com; s=20260707; t=1796197114; x=1796801914; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pfuBG6t/fMavWnUztJyM46wEon0ik38DjrJ4IX2gXJE=;
+        b=gP5p/xwXAafowaUNu+mn6vmlYnvM2+/tFZOfkd5f8GlL8SWO+aXhIus4ZTH3Erl+pv
+         Q73G1XEqKHMKf4/8E+/dq4rRt+tsA/9hdIw6BDmUCe2qFucaK4QTsJOuDNVzzQ8fwlO0
+         4PSPJftAbNH1dPeQaajudYUOUscy/jAbTx2ryoN8AplNjRHrpfxRZi+N/w1r7dzKaDBH
+         stf+JgO0o6t0jx04EVYhx0DT+w/57mAY80pntOlGIy2AmusyN5+FVhJf5gHY8uCCnrBk
+         42s1+H8fVbXpfmmBAYSL/VmRhZxgy8d9NV01yDzq7VLkak2FIl15+UtTniF/3oMnIRIX
+         TX7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796197114; x=1796801914;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pfuBG6t/fMavWnUztJyM46wEon0ik38DjrJ4IX2gXJE=;
+        b=V/mSAjnaVWY6xYY0aMq6At9cyOZUnGRHczeX7TO5rOeWrX3RTpFq5BCxWaKbamYCri
+         VWv7X3Y31H4ynFsm3Y8VvjF4PeBbpA1Yr2G3qIR7sO4LrGIcgZ6dbC9HPwq/wbHnMCKV
+         3HYD/1tgjB8jooGNGKt4D28QvP19X9uQ8l2rYQBtGCN4Gb1GHFuS7Pl2qPB3dvPghkye
+         s/LmSyMwx7GxyCUqor0Pcsi7vTmfS5ThyOd6GvhUo/l/rPtam0HQdJQBE5lBydBkuqVJ
+         dtJARgN/RsXih3JLVl/WXgqhdfjkwT5Pk4KhDHqgmXEGNK2IApKyxUH7mY8C3d0Amv8b
+         Uyuw==
+X-Forwarded-Encrypted: i=1; AL+hErFQh6jD4rH2qAes8a1R7g3YxYTdNZ+oEgiVjhn3FZHKhyVTtSuDm5Co7/DyyvTAx9Dg9QqjQNF65K6qI+w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+IEC28QymGSjbPPYsf/OB2yKPj/MjHdhWwPKYJDlN2niwjhdZU
+	tMnXOQMk+T35VXmjfQmuztJ7TAmekyuxxS9MSnQHSGY5VIq9iK1mL9AX7CCCS0oa1yU=
+X-Gm-Gg: AZFdTZd1uqa0NwxywME+mffmRtFqS633J4V+cyZ2wLnOQO3YTUaUghWimoB40JOuf/v
+	FsXUYsuguHCrdtxkfK+YbRt+rGPygxYl+riZnFTU3oMub+ehjI1z/sJJYZZROgVViDuy4B+J0SV
+	0yESe/Cpmsr3WaTzDkQtM+ZtnkvZh0KBt/7L7MDWi/UN2T3s2AyMZ6p6V5zU3vfP1CI4oZgGWWg
+	7V3Lh+NfsSqtQ/swFWSZf6jhPbVUet07b1qLR69+ejLrpStC2AIfekL0rGNl1lz0n74ONfqhTXG
+	BrPvkWMWDMy0yeKZngCaPCQggxSuoVZiICWvBSALY13cBCpFNUSgaxlssEcfhZbfUW2U+TmLVWd
+	VOvM2IG7Tqwd9WqH13J7jaWglhxtpNsaWvGdlSpZnFElVPJKLwruZtYfzm/3WqQ9clpy+LLWPhY
+	oHZvp5pfiQvPhtDXsHHR0jb7OQcNQ8Sk+ERUBgjTz2ZZaKbo7hH1iJ+8byqTAx+D45IeMtskkbi
+	2hQx38AW8UAIXZwFbHTtTS//AfMoIlISpCD76q45MBNPLfdGq/E63KsKm+V9ZE822Sjw8OmhgDb
+	NspxQvSxQPP9sZTZkmZMOBi6Dxr93RoFH36+vYjUCz/imtivnS/1sty+6FddqlP+4e36UIbk1P0
+	sx/9gfEg9tTco6cSdmCFwZVx3DWZRvYR+yK20dDcnDln+slYTzlLzFydLZML2AlCLxNbpewZGSD
+	1GhU5hb3sL5phVhV6N5PjivA==
+X-Received: by 2002:a05:6300:670e:b0:3e0:f07d:a73 with SMTP id adf61e73a8af0-4014bc5576fmr44363127637.33.1796197113771;
+        Tue, 01 Dec 2026 23:38:33 -0800 (PST)
+Received: from LAPTOP-3B99V33A ([240c:c983:10:3f3:204f:902a:c2ed:bb15])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c272sm21655566b3a.19.2026.12.01.23.38.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 23:38:33 -0800 (PST)
+From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+To: antonio@openvpn.net,
+	ralf@mandelbit.com,
+	sd@queasysnail.net
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] Input: keyboard: use scnprintf() for the physical paths
-Date: Wed,  2 Dec 2026 15:38:11 +0800
-Message-ID: <20261202073811.1447-1-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
+Subject: [PATCH net] ovpn: fix use-after-free in ovpn_peer_release()
+Date: Wed,  2 Dec 2026 15:38:22 +0800
+Message-ID: <20261202073822.702-1-luob87709@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,99 +105,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The keyboard drivers compose the physical path of their input devices as
-"%s/input0" from serio->phys, which is a 32 byte string, into buffers of
-the same size.  The composed string can reach 39 bytes, so it does not
-fit: the path is informational and truncating it is acceptable, but the
-call sites do not say so.
+ovpn_peer_release() schedules ovpn_peer_release_rcu() via call_rcu() and
+then immediately calls netdev_put(peer->ovpn->dev, &peer->dev_tracker).
+Because ovpn_peer_release() can run in preemptible process context (for
+example from ovpn_nl_peer_del_doit()), the caller can be preempted between
+call_rcu() and netdev_put().  If an RCU grace period elapses and
+ovpn_peer_release_rcu() frees peer in the meantime, netdev_put() reads
+freed peer->ovpn and accesses freed peer->dev_tracker:
 
-Because -Wformat-truncation is enabled for W=1 builds and COMPILE_TEST
-configurations turn the warning into an error through CONFIG_WERROR,
-these files do not build today, for example:
+  BUG: KASAN: slab-use-after-free in ovpn_peer_release+0xc6/0xe0
+  Read of size 8 at addr ffff8881047a5000 by task ovpn_repro/104
+  Call Trace:
+   ovpn_peer_release+0xc6/0xe0
+   ovpn_nl_peer_del_doit+0x299/0x600
+  Allocated by task 104:
+   ovpn_peer_new+0x52/0x690
+   ovpn_nl_peer_new_doit+0x3d6/0xe50
+  Freed by task 98:
+   kfree+0x2e7/0x510
+   rcu_core+0x68c/0x1de0
+  Last potentially related work creation:
+   __call_rcu_common.constprop.0+0x7b/0x270
+   ovpn_peer_release+0x45/0xe0
 
-  drivers/input/keyboard/xtkbd.c:80:55: error: '/input0' directive output
-    may be truncated writing 7 bytes into a region of size between 1 and
-    32 [-Werror=format-truncation=]
+Move netdev_put(peer->ovpn->dev, &peer->dev_tracker) into
+ovpn_peer_release_rcu() before kfree(peer).  This keeps the netdev
+reference held until all RCU readers have finished, avoids accessing peer
+after call_rcu(), and remains synchronized with ovpn_cleanup()'s
+rcu_barrier().
 
-Use scnprintf(), the helper that expresses a bounded, truncation tolerant
-write, so that the files build warning free and the intent is visible at
-the call sites.
-
-No functional change.
-
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Fixes: 80747caef33d ("ovpn: introduce the ovpn_peer object")
+Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
 ---
- drivers/input/keyboard/lkkbd.c     | 2 +-
- drivers/input/keyboard/newtonkbd.c | 2 +-
- drivers/input/keyboard/stowaway.c  | 2 +-
- drivers/input/keyboard/sunkbd.c    | 2 +-
- drivers/input/keyboard/xtkbd.c     | 2 +-
- 5 files changed, 5 insertions(+), 5 deletions(-)
+Found by static call-chain audit and reproduced on v7.4-rc4 (same code in
+v7.4-rc5 / current master) in QEMU x86_64 with CONFIG_KASAN=y,
+CONFIG_NET_DEV_REFCNT_TRACKER=y, and preempt=full using a kretprobe
+scheduling-delay helper on call_rcu().
 
-diff --git a/drivers/input/keyboard/lkkbd.c b/drivers/input/keyboard/lkkbd.c
-index f5c2267a2..5a7141719 100644
---- a/drivers/input/keyboard/lkkbd.c
-+++ b/drivers/input/keyboard/lkkbd.c
-@@ -624,7 +624,7 @@ static int lkkbd_connect(struct serio *serio, struct serio_driver *drv)
- 	memcpy(lk->keycode, lkkbd_keycode, sizeof(lk->keycode));
- 
- 	strscpy(lk->name, "DEC LK keyboard", sizeof(lk->name));
--	snprintf(lk->phys, sizeof(lk->phys), "%s/input0", serio->phys);
-+	scnprintf(lk->phys, sizeof(lk->phys), "%s/input0", serio->phys);
- 
- 	input_dev->name = lk->name;
- 	input_dev->phys = lk->phys;
-diff --git a/drivers/input/keyboard/newtonkbd.c b/drivers/input/keyboard/newtonkbd.c
-index e60d1181d..675d744a9 100644
---- a/drivers/input/keyboard/newtonkbd.c
-+++ b/drivers/input/keyboard/newtonkbd.c
-@@ -75,7 +75,7 @@ static int nkbd_connect(struct serio *serio, struct serio_driver *drv)
- 
- 	nkbd->serio = serio;
- 	nkbd->dev = input_dev;
--	snprintf(nkbd->phys, sizeof(nkbd->phys), "%s/input0", serio->phys);
-+	scnprintf(nkbd->phys, sizeof(nkbd->phys), "%s/input0", serio->phys);
- 	memcpy(nkbd->keycode, nkbd_keycode, sizeof(nkbd->keycode));
- 
- 	input_dev->name = "Newton Keyboard";
-diff --git a/drivers/input/keyboard/stowaway.c b/drivers/input/keyboard/stowaway.c
-index eade05542..a33166241 100644
---- a/drivers/input/keyboard/stowaway.c
-+++ b/drivers/input/keyboard/stowaway.c
-@@ -79,7 +79,7 @@ static int skbd_connect(struct serio *serio, struct serio_driver *drv)
- 
- 	skbd->serio = serio;
- 	skbd->dev = input_dev;
--	snprintf(skbd->phys, sizeof(skbd->phys), "%s/input0", serio->phys);
-+	scnprintf(skbd->phys, sizeof(skbd->phys), "%s/input0", serio->phys);
- 	memcpy(skbd->keycode, skbd_keycode, sizeof(skbd->keycode));
- 
- 	input_dev->name = "Stowaway Keyboard";
-diff --git a/drivers/input/keyboard/sunkbd.c b/drivers/input/keyboard/sunkbd.c
-index 5a0020827..0c0179a1c 100644
---- a/drivers/input/keyboard/sunkbd.c
-+++ b/drivers/input/keyboard/sunkbd.c
-@@ -271,7 +271,7 @@ static int sunkbd_connect(struct serio *serio, struct serio_driver *drv)
- 	sunkbd->dev = input_dev;
- 	init_waitqueue_head(&sunkbd->wait);
- 	INIT_WORK(&sunkbd->tq, sunkbd_reinit);
--	snprintf(sunkbd->phys, sizeof(sunkbd->phys), "%s/input0", serio->phys);
-+	scnprintf(sunkbd->phys, sizeof(sunkbd->phys), "%s/input0", serio->phys);
- 
- 	serio_set_drvdata(serio, sunkbd);
- 
-diff --git a/drivers/input/keyboard/xtkbd.c b/drivers/input/keyboard/xtkbd.c
-index c0b4978a8..256a2b703 100644
---- a/drivers/input/keyboard/xtkbd.c
-+++ b/drivers/input/keyboard/xtkbd.c
-@@ -77,7 +77,7 @@ static int xtkbd_connect(struct serio *serio, struct serio_driver *drv)
- 
- 	xtkbd->serio = serio;
- 	xtkbd->dev = input_dev;
--	snprintf(xtkbd->phys, sizeof(xtkbd->phys), "%s/input0", serio->phys);
-+	scnprintf(xtkbd->phys, sizeof(xtkbd->phys), "%s/input0", serio->phys);
- 	memcpy(xtkbd->keycode, xtkbd_keycode, sizeof(xtkbd->keycode));
- 
- 	input_dev->name = "XT Keyboard";
+Validation:
+- scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
+- W=1 KASAN build of drivers/net/ovpn/peer.o: 0 warnings, 0 errors
+- Patched QEMU regression: 100 peer delete iterations (224 call_rcu()
+  preemptions), 0 KASAN reports.
 
+ drivers/net/ovpn/peer.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/ovpn/peer.c b/drivers/net/ovpn/peer.c
+index 2067825..366e618 100644
+--- a/drivers/net/ovpn/peer.c
++++ b/drivers/net/ovpn/peer.c
+@@ -352,6 +352,7 @@ static void ovpn_peer_release_rcu(struct rcu_head *head)
+ 	 * perform it in the RCU callback, when all contexts are done
+ 	 */
+ 	dst_cache_destroy(&peer->dst_cache);
++	netdev_put(peer->ovpn->dev, &peer->dev_tracker);
+ 	kfree(peer);
+ }
+ 
+@@ -366,7 +367,6 @@ static void ovpn_peer_release(struct ovpn_peer *peer)
+ 	ovpn_bind_reset(peer, NULL);
+ 	spin_unlock_bh(&peer->lock);
+ 	call_rcu(&peer->rcu, ovpn_peer_release_rcu);
+-	netdev_put(peer->ovpn->dev, &peer->dev_tracker);
+ }
+ 
+ /**
+-- 
+2.43.0
 
