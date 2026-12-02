@@ -1,55 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200320;
-	b=kYBwKr87p26H+june5+4WRWyEZF1KRqz+s/EkvawlV/lje4HKCRs2CmV61L3wC9hwhdB
-	 eGM9otar50lvftHmU7ZYD4f/fnWqj09hE0fwZ8E9HiyRc0KY8r3fiaqlnvgmJJm2DCsIE
-	 aioq22kZt5I7V2GqsiuI8n7J2V1yANXlhn6T+kF7dG6cNsxXlMKI7ZXcdxuYr/8wY02uD
-	 5IDtmCr+/68+YIaoDjCb23e/+BbFmIqBpNVa/e0/f3ZH77os0fZ2kq6ALVKK8o23tJT1c
-	 BdZwse8eJZVJW1rdWxmFKPJnGRQ617/3xtIDzSp351Kb4a19fHiW8Dav0qoEjZzSATg==
+	t=1796200326;
+	b=GRUZEwc5IfVnbuszc7yVkHQwacXeOos6tjX5KJUjXy/o1Ml9ear4HxxQkbdcvcyFZmYy
+	 9hi+7G4+ob+Faod0rVw8TsUN6Koeg8kv8rvO+JFp1eC8yrggcIdfmhcxkRZe3CBr4sxFE
+	 v4aslQbiEzgHVnG3gSp/IgMz75nmlAT2HvZEusmuxQ90Fr785YYlwbTmq1mCI8Pb169jF
+	 2gFAOS6cCbr3vH08bhfJvlCPVSskd7tErThuv/tzR9p8NKJf6eMNPVWzewi7ORSbhC076
+	 KgMn8eB8JpFIi494w+af4gREaOanrP/notV/V1H9tjA86JEpu8Qpq3XnKznHt22aCCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200320;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=XAS5g8j4ZqkaKQy+XdiVxpH8hPQSBBPMFemKi/jRjFk=;
-	b=Tnx2mwYoZhDdFokJZlqenQuSUZLu1k8L0wy6lp6fx352afyK47gJNpuqYGL3zj8m4xf2
-	 0VFd3sApFpTMa2kZBYcPC608RCYMbL5T0vD9xPefALX/OLtmT7t530lSXDoXnIuVgVY/+
-	 Us7fXxo5NzPTwJ9idqNS8KNeAMks7Ux2e8NBSa/vop8WRIsLTHMmGjkHhSVLP/gec2oD8
-	 SsfyGigSEcybrr8dCDoV9Ge+Ltymj79eJZUVC7T8L568+W03wTRbLyabg3NX6/sr97nBx
-	 MwtvtseHDjVP+5/48NKGB3rtF4Hajlo44v1IHmzuHrZCsl/zk5eobQt+DH/MEMVRDfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200326;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=dTc0ozh9CewEQeFwYFabIQ1hi1tzB6bgFje1Qhz6JQ8=;
+	b=ELRpTMajtlBFiN6zamYN7qbMaoCVqGLjHqjqT8UeEjZeoIkhMsaij5Ah8nRMy9S3/a0d
+	 cucB/WlD41Dtp2sWx7sq2P/s7ti/XIyp+msLh1AtNwGasWqUWWtzNocaNmmBRHto9/E8y
+	 sD3zas7Tpo5106ByRlcjdX7dyziJXetLN0sLfnAxKhYBa/svAYKBzV78fzGCYB4e4SAfy
+	 OnQsQ89qp9lhG7t9e9JWHOyw5DOMnP/k02LRfMc1d4ZD2nNFChG6TUr7u32k+4swy332Q
+	 XnbWBOB7Be40YqqHCqpkb23Bh1oZBX41SgZcTTixLo56fF8eAnS9r+jowHq1NDq5lhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gT7ReSZ9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=r1L8ZVj1;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=A13s+kzF;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=r1L8ZVj1;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=A13s+kzF;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 737FC606A31A;
-	Wed,  2 Dec 2026 08:32:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63B81606A32E;
+	Wed,  2 Dec 2026 08:32:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63B81606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gT7ReSZ9
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 898131F000C1;
-	Wed,  2 Dec 2026 08:31:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796200320;
-	bh=XAS5g8j4ZqkaKQy+XdiVxpH8hPQSBBPMFemKi/jRjFk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gT7ReSZ9AhfPWaTO/Mgon7cc4yu4YVRxuWacp/tot270sxftHFi4lx/cZNDuh0tq4
-	 YFlQ4TkxAOfCFL44x7gKeVJZUS0nJTIX9ycSyGdIueK2ZMUWnK0PpcLA6H+havnoST
-	 dw8X797wGdiKevOlMTiv+rwMbwAmkEFNuLW8no/jE3yH/xanfxWTOpAJthwt6FLtVE
-	 ZRfQT7WikhdFP52P9xYfg7ndHmxmW8x7xud2u5wKdvVNVBzkrdTiqMx8H5ZXxYjhV5
-	 WYBdpQhE96lNvDSqspNDbo+i0cL2vX+D9xMVgV+Uks+tefQYEqSJWSx3LvKQ/PFTk0
-	 wzTQP4uNTQPBg==
-Date: Wed, 2 Dec 2026 09:31:51 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Lin Tzu Yang <rongh7426@gmail.com>, linux-gpio@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH] gpio: virtuser: fix one-byte overflow in lookup entry
- key show
-Message-ID: <5xeemdsqdvgung2nkjnhdciumwgxcgacoczshlvfou7sd56avm@inwosodccfml>
-References: <20261201024151.872725-1-rongh7426@gmail.com>
- <CAD++jLnVDDdvEYbV_Uh3RJ33VZzZrik35viTA42+in93b3NAxw@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=r1L8ZVj1;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=A13s+kzF;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=r1L8ZVj1;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=A13s+kzF
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 98A0322252;
+	Wed,  2 Dec 2026 08:32:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796200324; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dTc0ozh9CewEQeFwYFabIQ1hi1tzB6bgFje1Qhz6JQ8=;
+	b=r1L8ZVj1ZJhUiawKRZoNikFxsyEJJSfNVKQn81dxOvPiwJoVjcO4HmjAuXWDrmntd3jRN1
+	aTn5KTRBP93FC2KwaCBHFnZYkCZYIl8aeolzCZmXDS0D8v0E4ZKBgcnx27a/5kL5amyJel
+	8Et+RZ6QqBHaJmB/W0577Fh52FPOixk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796200324;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dTc0ozh9CewEQeFwYFabIQ1hi1tzB6bgFje1Qhz6JQ8=;
+	b=A13s+kzFuZq+J8HM9cseVFiJv8T76qKFmWl5FmVBrud3OWR8+FGzV/wuw1zKVI+jATTs/k
+	v1g+QJoAT0ynfzCg==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796200324; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dTc0ozh9CewEQeFwYFabIQ1hi1tzB6bgFje1Qhz6JQ8=;
+	b=r1L8ZVj1ZJhUiawKRZoNikFxsyEJJSfNVKQn81dxOvPiwJoVjcO4HmjAuXWDrmntd3jRN1
+	aTn5KTRBP93FC2KwaCBHFnZYkCZYIl8aeolzCZmXDS0D8v0E4ZKBgcnx27a/5kL5amyJel
+	8Et+RZ6QqBHaJmB/W0577Fh52FPOixk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796200324;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dTc0ozh9CewEQeFwYFabIQ1hi1tzB6bgFje1Qhz6JQ8=;
+	b=A13s+kzFuZq+J8HM9cseVFiJv8T76qKFmWl5FmVBrud3OWR8+FGzV/wuw1zKVI+jATTs/k
+	v1g+QJoAT0ynfzCg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4E33F13505;
+	Wed,  2 Dec 2026 08:32:04 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id cDgICoTXD2vGcAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 08:32:04 +0000
+Date: Wed, 02 Dec 2026 09:32:03 +0100
+Message-ID: <87wlpsxev0.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: Munique Feitoza <muniquefeitoz4@gmail.com>
+Cc: Jaroslav Kysela <perex@perex.cz>,
+	Takashi Iwai <tiwai@suse.com>,
+	linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ALSA: usb-audio: Fix Mic Capture Volume resolution for WebCamera 32e6:9221
+In-Reply-To: <20261201183231.34279-1-muniquefeitoz4@gmail.com>
+References: <20261201183231.34279-1-muniquefeitoz4@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,44 +110,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAD++jLnVDDdvEYbV_Uh3RJ33VZzZrik35viTA42+in93b3NAxw@mail.gmail.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
 
-On Tue, Dec 01, 2026 at 10:14:51PM +0100, Linus Walleij wrote:
-> Hi Lin Tzu,
+On Tue, 01 Dec 2026 19:32:31 +0100,
+Munique Feitoza wrote:
 > 
-> On Tue, Dec 1, 2026 at 3:42 AM Lin Tzu Yang <rongh7426@gmail.com> wrote:
+> The WebCamera (32e6:9221) reports Mic Capture Volume with range 0..6144
+> (0..24 dB) and resolution 1, triggering:
 > 
-> > The key attribute of a lookup entry is a configfs simple attribute, so
-> > its store callback accepts up to 4095 bytes and keeps them in
-> > entry->key. The show callback then prints it with
-> >
-> >         sprintf(page, "%s\n", entry->key ?: "");
-> >
-> > With a 4095-byte key this writes 4095 characters, the newline and the
-> > terminating NUL, 4097 bytes in total, into the 4096-byte page buffer.
-> > KASAN reports it as a slab-out-of-bounds write in vsnprintf() when the
-> > attribute is read back.
-> >
-> > Use sysfs_emit(), which is bounded by PAGE_SIZE. A key of that length
-> > is truncated in the output instead of overflowing the buffer.
-> >
-> > Tested in an arm64 QEMU/KVM guest with KASAN: before this change,
-> > writing a 4095-byte key and reading it back triggers the KASAN report;
-> > with it, the read returns 4095 bytes and there is no report. Normal
-> > keys and the other entry attributes read back unchanged.
-> >
-> > Fixes: 91581c4b3f29 ("gpio: virtuser: new virtual testing driver for the GPIO API")
-> > Cc: stable@vger.kernel.org
+>   Warning! Unlikely big volume step count (=6144), linear volume or
+>   wrong cval->res?
+>   [5] FU [Mic Capture Volume] ch = 1, val = 0/6144/1
 > 
-> Oh come on, a small bug in testing code does not need to
-> go into stable!
->
+> Add QUIRK_FLAG_MIC_RES_384 for 0x32e6:0x9221 so the mixer uses a 384
+> resolution step (16 steps of 1.5 dB across 0..24 dB).
+> 
+> Signed-off-by: Munique Feitoza <muniquefeitoz4@gmail.com>
 
-FWIW it would probably been picked up by Sasha's automated system
-anyway, at least this is my experience with anything containing Fixes:.
+Applied now.  Thanks.
 
-Bart
+
+Takashi
