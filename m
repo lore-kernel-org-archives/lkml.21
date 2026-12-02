@@ -1,71 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179687;
-	b=J7hZx4VdkcwnAaEaJVI/GvFUA+p2UXX5srEDXhQyIK2LE8MopdmmRR1jP/XGdLolWYZF
-	 j8t8TfjIGDkHVh8kFvB6pgnr3LffLF5/bnhenT/YLukBzY0Bka1LTFz2fYwxuO8rwg5kc
-	 zpkWOVhTMiLcoCa6N10ssrHTS4sDKhtXEnyH8Coj9pZG7+TRLaKMXEbHNrywvvTdiAC4t
-	 N29gcGvTnP7BzX+NmaQMriULVZWoumE6pkme96UWYjXl+kmXjwA8j2HVQS+045r4b1kqW
-	 xA2xyOHyfrZ4Nj/Bb0L/mauMSPh4+juFcCy0FH6WOj/Ujbzul8mayxxkBNm+V3rxPXQ==
+	t=1796179748;
+	b=47bngKFy30IPn/2i21KK2czm99ecxJuI2xUtZEgY2gNU4DaU08mQAtbIT8jJ0cdYCdiF
+	 7ltzZQl9vF/Mwf+A0iBz/vaw3eU3lNtJHo1pdLXC08dvV3zAR4ZIiCkLDpgGIBkr1zOBK
+	 c7aD7SzhFP9g+8qGkTBXrKoBSNGCEGdO7eiCp8yXILbDSzCxgYbSvho2TVlTlJMPyfRRr
+	 N2ckVae8J/YbSJ41cxPF89GsMIF4rjwWid7dM9v03JIMGXe49BIguh46uw8JUeY7CYw1l
+	 VldxGrEJM6pgt5gYHVei9wDKBK8Gx7zPOgZ2J9a9tKrB/i1k5rBztlQ9pvYQBBXCbxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179687;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=kJPDHxyNT5GthAAyvQlf4/1yzgy4FKp3dWEOBqIvCes=;
-	b=pt96lsZMFdIP0t5CtayKlHYnoSAgVdcBMxOGNsPfAzdqltRC6Gkzwyt3M96R4cOLHpYJ
-	 Kgx5d+aeSjJAniHAS7SR7vt/yRrsLWZ9a4CPWHmG7C5t30+tsXqvv7p/v7RCGpJwQbgGX
-	 gTtW1T6ZL8BCMZTf1wpmlO4XBjqzTqQr4uFMvMRJX8gpwcOorUdW7YE5Qj+qeYX3U2Q+J
-	 7PL3y9iKh2P856WsgJ0P7sDFeVGOSD021S+c2i8ywY69ilp+VPvEWO6DgB1PtRJo659ob
-	 bw4HXW45/IdqgJS2//lXrIpp2qNeEaaJB3+MDW38zlSdcos6KT7DMeyc8ETXm0HiWiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179748;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
+	b=CnAGxbQIaA9CXTAVQI8sHaG+KowaBU8D8AEvpfId+IOdA6p73enzVjKt5b5qk8Qb6TUH
+	 9IpMeDN786hIbCA+kZSW1phPqTXZsOGC45IdGL2wEDGZXj8ryoI1isFLi7Snbz7td6lWc
+	 D5myE8DgVPDMnA6IEpHVvatFhd4bsgkcwidI6p0ZyWQ6/PONuAVcvaOwpfoL+0k5ntgWK
+	 sBX3biPgi5hYRWKkhcVi+ajQRT5mzaZE8ST4TDBBCsG8kXBlNegrO7+gANYg7LKbgrwuT
+	 zTtLsfqFQgG02p4IwoFvKSfFVMsc2xyvXQrkJpl7sIyLATiDeZTG1ofVsXGDI5Qui3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=MGG4DQq7;
-	arc=none smtp.remote-ip=54.254.200.128
-Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gy0iOyn5;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D272606A339;
-	Wed,  2 Dec 2026 02:48:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D272606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3766606A687
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:49:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3766606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=MGG4DQq7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796179612;
-	bh=kJPDHxyNT5GthAAyvQlf4/1yzgy4FKp3dWEOBqIvCes=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=MGG4DQq7n9ckhGuKDJjpNPJ7xvti7L4M7hboBykr1Q/R3VksSB+CBntMioVq4g0UU
-	 2TANEpmWAFfEtXIjKlyBOCkNyT6I3nUgDs/0Ntc3T5AhgA9jJr9Joc6+RmhQ/wk6BO
-	 PK757s0Ii0OpDOEfk+WpGP9fDy7EpC5ck/9xVMMs=
-X-QQ-mid: zesmtpgz6t1796179595t958d8fd2
-X-QQ-Originating-IP: c0GXp+HVaj9/x2OONFKyeukqIAeJaXNW9aNS9KRh+xU=
-Received: from PEC004119 ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 10:46:33 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 3746742859750206221
-EX-QQ-RecipientCnt: 11
-From: Haowen Tu <tuhaowen@uniontech.com>
-To: broonie@kernel.org
-Cc: shenghao-ding@ti.com,
-	kevin-lu@ti.com,
-	baojun.xu@ti.com,
-	sen@ti.com,
-	lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Haowen Tu <tuhaowen@uniontech.com>
-Subject: [PATCH] ASoC: pcm3168a: Require an exact SCKI ratio in provider mode
-Date: Wed,  2 Dec 2026 10:46:31 +0800
-Message-ID: <487FD383F47F371D+20261202024631.2659493-1-tuhaowen@uniontech.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Gy0iOyn5
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so130872425e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:49:06 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796179745; x=1796784545; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
+        b=Gy0iOyn5J8bvQytmbZEqVPD8xoQnMdF/36CReqvF6hzQDipSuQmKYU4CkLKixaP2WO
+         a6NtVpZBxCJEbu62E0f406yBOcNXONpgDeju9bcpVh9x733+4ZcK9PIdyH6L26OIEgbL
+         5xhvNOsJZytzQNQMoaumTXXPhY+nBN2MpBJi7+y2AwMLCohsS2u6batZX/QJLJbNiGqe
+         c/B3CPsWZQ2b7K6xno2KtCPgP20XklAnPKUJ/QjfE2I6n+jmwzTYZZ1LcNJH1J6r3Mz5
+         m/WGpm2TuyKqYtvUWpMqYkDbRU5SsmIoTWQUkEjwuuC1ABOacBURElQebOEPX8DltQ4s
+         8jbA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796179745; x=1796784545;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+VX6o4yWv1zjpUfnPPQ2Gr5215d8sODKmGqMb+9yanw=;
+        b=jeUURBNf4ts9S/ttYyDbKQrF2NNokZSx41QCpyN2tsgEUl8nwdEWQ6I9+ZzYrcMx8b
+         TOF997HNL/V+KhVGFqUVeWTfzv73qGyFEy8Hreh8Crl8AntUvUUT2EEyQf2zUNknwJrr
+         e3LaDuXIcbCRdUi0bayzo5CrKxHVV/Be7vowzE1mvDm2GTXgyFI02SVr+Yx2KeZ52A6k
+         6nQUIvzb9icQUs9iIigHopIDOX0Oya9ACoH2hbZobuLQsAQNNklqk1W04OLSO3ifu+k5
+         a3QN5SdGmP7uaGt5wDg9JaHjiWRL3F3Ab3TECgvZAPUujGMRUipDHlHYyJs6wPk9aB45
+         r8IQ==
+X-Forwarded-Encrypted: i=1; AL+hErHRAfbBfy+yQ3ig5REs/UrK6q8Ft8hApM2/Ve2mTwlIiVhuU0mzdF4gYuNqoYWsIqrtjhAwIM3acyfoZyI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+XjL2CvJexEBlrz7W/Vv1/Pvc+P1mHzv8bmdoRTyKN/l1QZYh
+	tPiAW0X6Wd+uT/ZBCweRV5X+bMHxXuodp4PgAfmgwavBPi0Iydejx1ae
+X-Gm-Gg: AZFdTZePP1jmO5sx/lLhNIWia/jMNB2fZpUjnBrbdO5ppxgv5C/kv11j+w+v0mFUkHK
+	uAdo9UWStoVs65+WqkRA80QoWfAuvAf1WgJtKwCTEE62lMsDXmWs94ls1RmCPXjH0/cPbhWF61Q
+	BPrHyy5uA+hy8bfbWF/OJI9B88jyW86N0do8wjEQvq6UDWLgwckHGDrOhE1r9224MKJ4Jw1K1Rr
+	SpJrym9OkhBaKopUVq14Dy4AuQn50vtNJg13s/45m6hQosjuc3goTMor4uKzN25WGJW79p16119
+	T62Rc/j8BGL7Zq5/0qtihfjMdv11eEdnWzBszYw6XEa0zy3Zs/CJwgT5t1lnWf4oZitFEhx7ZXx
+	8cX3mZD86G3Nrhh7Y08k/iDx0/oi0r4GgvjNOjolaM+sBCSW+PbwWVkYRrv5VsrMCchbHl0AZD7
+	1biqCDk1cw1iOmPefiFIz2aB7d7/gI4iXd2Yx0JalCPDhtxLR+3Q1QKu4FS6T464gP4dl+4tMag
+	FsN2waycXngSb6BkW1jpLu/zVXQqK9i73jGHJVBPSDMxrc7WR2d9RuOnm7geRIZZOHPwBhZSF/T
+	NXqjn1od9jX1+iy46lHl9UD/dtRcMgJ06NXMvGbsRZVFn4UUcxt30+ni8pkGj05N9e1lHhoyVZI
+	ot6wnDOnott+F3zwnsUDltWkgFrYxhiUgpdgzmD7VeOW7uiocTTPz9JKdsoLseKkUTYUML1VlT8
+	z2vF0KT1GfVAjUf62u1bPydPhRin9/fZ87bkrg/f7TF1Ab3GPfSVHG41CbkCidepNn9pE=
+X-Received: by 2002:a05:600c:468b:b0:4ab:cc03:7f60 with SMTP id 5b1f17b1804b1-4bb8881b511mr796344035e9.18.1796179745354;
+        Tue, 01 Dec 2026 18:49:05 -0800 (PST)
+Received: from MacBook-Pro-von-Karl.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb9065744esm613193065e9.1.2026.12.01.18.49.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 18:49:04 -0800 (PST)
+Date: Wed, 2 Dec 2026 03:49:02 +0100
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: tglx@kernel.org, peterz@infradead.org, linux-kernel@vger.kernel.org, 
+	mingo@redhat.com, juri.lelli@redhat.com, vincent.guittot@linaro.org, 
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, 
+	vschneid@redhat.com, kprateek.nayak@amd.com, paulmck@kernel.org, boqun@kernel.org, 
+	shuah@kernel.org, kees@kernel.org, viro@zeniv.linux.org.uk, brauner@kernel.org, 
+	jack@suse.cz, oleg@redhat.com, bestswngs@gmail.com, xmei5@asu.edu, 
+	xujiakai24@mails.ucas.ac.cn, linux-mm@kvack.org, linux-fsdevel@vger.kernel.org, 
+	linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH v2 00/13] sched/mmcid: fixes for execve, mode switches
+ and affinity
+Message-ID: <aw-G53yuwO8BNjZH@gmail.com>
+References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,69 +105,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MpvVxjO9l39xGKnfxRTMOwtYvfnxweykotVXgCnCAF1owte6C+MpjUe9
-	+K69ARDTSDnMwMkqZFVfMD3uUCAzNNxcJyg3ZYcMTpO9Zh6MqKckQYcBseQJOhaxgvyFPI5
-	k2Z7Pg2EmGK8NsKEYM0QSSQ0nUdwx9xMvWcl0aWhIQAsTI/uUQDG+Xml9WYHlbwrfokrcdC
-	cGpASzwtRqSKAGyeCV77SqnfebYj5P86gD0qvFXHkRNMu9TEeuBAeDJwldz6gszyHULnV5c
-	Sg3/AvxqIjfhZwaXF55RBYWweWXn+V/3EhgbglZzda9mQsZyAp70fImBaM0AfarH9Xm/TzW
-	DAE8dGjilgVP3xq0AyNq/1ZVo/ugI3aWGcks5Y44kQ3MQmIhjTQ45UW4lkE6xvPoJ0K85DU
-	c3har3uHe7yg3BaDgRSmgFnnvg8Nq9oOPslQAbnLjnlSPDOdGIDZ+NpPhsuq0VvgCWU46Ei
-	BOslzTEO4nhvEK0rafBBkylubz68++Sd4U2M5eksbmiqgZpPO+uitnf4MYX8zVEaI8PrIWg
-	wWIMjOcFIzI07cNxdBrNbztfZXJeb/Di/SRSJtvCxDm9IaM1AKci/fgqOTcdjRbmTkNkExV
-	SRaV16AUKbJGCUnooIZwkd9tU9r614057dY0TKCqK2HyjTOKVP887uOukHAlgUxqhDmfT22
-	kIQ8Dx9hD2vjzsFsclsynneJHQE5gtdzVUDnIOZpw7utHbDNfpgUCMwXQ0r02Apb4dVl/Hd
-	u0QZB6zkZ19znziYB+oNsLjsWb0ywY5CfC/sU1LZiVRAehRds5WG8EgWSMD3K7aHnGFaqyo
-	0vxUfZYnuOiUVwQr+UjEBVUCBk3IaDqUFPisafH7oKsQrCzeqkx+CnaklcqdEvfDussDzWM
-	1MU28jHeySRihS0la0DTH5ZRnqY2l355IAqqKJcuEzHD3MqdiuYGLU3XQdEo9WAOsZDWRs2
-	Er6onQ+i9x/YFGTjGtyeSt87Uaa+jpu7+3xNxylw8H3qUIwCc1/aDQF7HxY2bfcNTfWJVTo
-	vPAqrPK7a87QC9S7/7Yku/hllntuKxHB4yvwKJ7ROcswDn+2Pk
-X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 
-pcm3168a_hw_params() divides the configured system clock by the sample
-rate and uses the truncated quotient to select the hardware divider.
-For example, 12.3 MHz and 48 kHz give a quotient of 256, so the driver
-accepts the parameters and selects a divider that produces 48046.875 Hz.
+On Tue, Dec 01, 2026 at 07:27:48PM +0100, Mathieu Desnoyers wrote:
+> Mathieu Desnoyers (13):
+>   sched/mmcid: Move the execve() hooks into exec_mmap()
+>   sched/mmcid: Add the allowed CPUs of each joining task to the mm
+>   sched/mmcid: Serialize joins and exits with affinity changes by
+>     pi_lock
+>   sched/mmcid: Give no concurrency ID to user workers
+>   selftests/rseq: Test the concurrency ID after a failed execve
+>   selftests/rseq: Test the concurrency IDs across ownership mode
+>     switches
+>   selftests/rseq: Test the upper bound of the concurrency IDs
+>   selftests/rseq: Test an affinity change by another process during
+>     execve
+>   selftests/rseq: Test the concurrency IDs after the affinity is widened
+>   selftests/rseq: Test two race windows of the concurrency ID mode
+>     switches
+>   selftests/rseq: Test the last user after an affinity change during
+>     execve
+>   selftests/rseq: Test the concurrency IDs with an io_uring SQPOLL
+>     thread
+>   selftests/rseq: Test the concurrency IDs after clone3() into a wider
+>     cpuset
+> 
 
-Match the system clock against the sample rate multiplied by each
-supported divider so that fractional ratios are rejected before the
-interface register is programmed.
+Two minor non-functional nits:
+- In 02/13, mm_alloc_cid_noprof(mm, p) still takes an unused @p
+  parameter.
+- In 03/13, sched_mm_cid_remove_user() adds lockdep_assert_held(&t->pi_lock),
+  whereas sched_mm_cid_add_user() does not.
 
-Fixes: a9b17a638af5 ("ASoC: pcm3168a: Add driver for pcm3168a codec")
-Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
----
- sound/soc/codecs/pcm3168a.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Tested the full v2 series on edf8ee401674 in x86_64 KVM across KASAN and
+PREEMPT_RT kernels (both with PROVE_LOCKING=y), on 2 and 4 vCPUs, plus
+W=1 (fs/exec.o, kernel/sched/core.o) and CONFIG_RSEQ=n build checks:
 
-diff --git a/sound/soc/codecs/pcm3168a.c b/sound/soc/codecs/pcm3168a.c
-index 11fd948ecd27..8049daa3a876 100644
---- a/sound/soc/codecs/pcm3168a.c
-+++ b/sound/soc/codecs/pcm3168a.c
-@@ -441,7 +441,7 @@ static int pcm3168a_hw_params(struct snd_pcm_substream *substream,
- 	struct pcm3168a_io_params *io_params = &pcm3168a->io_params[dai->id];
- 	bool provider_mode, tdm_mode;
- 	unsigned int format;
--	unsigned int reg, mask, ms, ms_shift, fmt, fmt_shift, ratio, tdm_slots;
-+	unsigned int reg, mask, ms, ms_shift, fmt, fmt_shift, tdm_slots;
- 	int i, num_scki_ratios, slot_width;
- 
- 	if (dai->id == PCM3168A_DAI_DAC) {
-@@ -461,10 +461,10 @@ static int pcm3168a_hw_params(struct snd_pcm_substream *substream,
- 	provider_mode = io_params->provider_mode;
- 
- 	if (provider_mode) {
--		ratio = pcm3168a->sysclk / params_rate(params);
-+		unsigned int rate = params_rate(params);
- 
- 		for (i = 0; i < num_scki_ratios; i++) {
--			if (pcm3168a_scki_ratios[i] == ratio)
-+			if (pcm3168a->sysclk == pcm3168a_scki_ratios[i] * rate)
- 				break;
- 		}
- 
--- 
-2.50.1
+- All five mm_cid_*_test selftests pass with zero failures (on 4 vCPUs,
+  mm_cid_bound_test cases 4 and 6 skip because they require >= 8 CPUs;
+  case 5 io_uring SQPOLL passes).
+- CLONE_VM / vfork() allocation-failure injection, lock-wait signal
+  tests, and ptrace SIGSEGV-suppression tests all pass with valid
+  mm_cid and no kernel or lockdep warnings.
 
+Tested-by: Karl Mehltretter <kmehltretter@gmail.com>
+
+I was assisted by an LLM agent.
+
+Thanks,
+Karl
