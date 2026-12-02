@@ -1,65 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240598;
-	b=lEzd5xXMErszIFE3IU8INbcyt/4Bj7DOusv4StSmuVi/emwKlJdPvBpLMCI//CtAJIKf
-	 MkWs7NrJhYs6gLL58vFORu1RsGpE4xP39M3yeXrGXuKbs3CfdgCq1/tx5APfZbUyigXN2
-	 1cXV2zMMD1J84PfulJ3Att0KaQTRSNksGESRnsKQ+Do9JobAS2UZW2T+ZYUbQsDBMzu6T
-	 lbEiG2B8FwlPVXUdK6c1HnN+pNWlcjTMYliiz4Su+L/dDm3yueT8cO7zm+mHCXnCdVnqL
-	 8m2rqcjrW317BgdtNN6+lefiUvqBBiM/PbgWTMCPvAmLInOjAVEw1/Ck4tqulanvQFg==
+	t=1796240609;
+	b=ycz+d54TSnKPXDyIWCq79FRNU6PPlGhoVcTICCfOoiQpytjQm2eSdBgqvfa7iGAWU9Rl
+	 WWMnbP+7SOITsXogNeKf+zgr+R7erdE6FQgvYtVRwjxSJfZUNcvCXUAHdwYhlSGDLVq4Z
+	 RYAIzpxLdsdNAbrWLFbnnhb2PhYsDImLJuvguylmJCgkybQG7Rvv97IXhc1ngLmqR+OA1
+	 pOuh+pakVjf+jSfYc0zDsU0WwsoALMkP7LN+VP/p4PTwLWpHVYmdKVQM+uRO1/S6o9zDD
+	 Fmmoln1dhigmG4DRqfPalbPd9gHFlkb0fvKl3mjoZNOgiKjkoUn5xgenMe2r3WfYLCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240598;
-	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
-	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
-	bh=pbk+ucaQnz1whkn7ZHljkObc5q7N59TUpbh7NemYfUU=;
-	b=oGCr2WjtfA3rTCH5rVFoqmY3XIFCNZ8f4du8h352csbmSn4YfebDu/Q0hXQP/6Y6q8cc
-	 i2tYxzoRH9Ecy9GDBry+SD6QHsmcqYxzJg0ulE3vb49i9OgSethv2ISvsHm8pAArcIJtZ
-	 6dK8AB26nvXLhi3wMPA41BvYYDDxFDhUDxvIEkE2Zcyd5EpqR1yTzGP7yD7+SEOxDQTb1
-	 CSJNGuVL/0KVNRnppzQ9ewTmypw3DDhTc5HzeM7NZ5DD5ED8RXa5LfqD6XtFucFodsa6t
-	 qjzaw8K7PVNFtvzbTFn5KCCzsLAxVz0+8Wf6Cm3wY+PXXB+G1yrFUliaLkiaCLgc6hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240609;
+	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:Subject:Cc:To:From:References:
+	 In-Reply-To;
+	bh=8q5ZcRPPxjSQ83dRF/Iwuay7wxqGRGMHIXLzO0vg8e4=;
+	b=RQas27EnhjLl774ztY7fxtdh4wITa2Y3kTeQCIut7+UEGTP4PYs6JFO0xWlgQUVtt1b0
+	 dm8v/hUWahBrX2BFDufXVY8Fxs/hysmJfD4G+V84Ofo/lZ9UNmgifZC0spvPlfO+MAjaP
+	 DI5tCGfLtfVMPkcdEPKZybJ0C1W4Gxd0iltlL0goYiShOrSJCPyNCSvqkHeZyf6JEoVzr
+	 jPKH9YQuUCz5J4bKEuwPM+BW34gwDYL19VjlTLS5dquUSpp8GUev4LF253ba4zeYrl4oY
+	 GA95EB3GOGUZ6ZR1vLxrr26EM5xkQnTI4sKnkxeEzi7qFWMFXIqN+T2dyo0NjQXdy4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lwn.net;
-	spf=pass smtp.mailfrom=lwn.net;
-	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=K5D7BcHE;
-	arc=none smtp.remote-ip=45.79.88.28
-Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImeHZOdr;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6D8606A322;
-	Wed,  2 Dec 2026 19:43:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F6D8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13A4C606A322;
+	Wed,  2 Dec 2026 19:43:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=K5D7BcHE
-DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 35D4540904
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
-	t=1796240597; bh=pbk+ucaQnz1whkn7ZHljkObc5q7N59TUpbh7NemYfUU=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=K5D7BcHEGmc7Wp10B1NyXXf1TvBq0HIDGukFwiQIIn+dXjCoI5pdhmGwdQVvQg9hB
-	 0Q/eG7t6RYO0JSYY5yrrvM9Gg0aV1LybpQIwTrU8wdLHklLjxkiYmGL9wzM9ciKk6/
-	 o/VMI5y10RDfIdNnr38Jl9r6LyXmwjbJtWoRn+oX9ssOV5ZVnEC/tL+wBIfBHixWF1
-	 /mvoHD2EdB6xqWqiJMwliYvtM9QDWghHn9nF46mKVpy7WcwuV5D1+7kpiewMre6rI2
-	 T4hJ2+LwphKdAWYaWPfspFuS+RDuV9jv2BeLEh4xuPellLSibBTm9tEmOXQNpAWvnT
-	 Uk1/BK3HaBuYA==
-Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by ms.lwn.net (Postfix) with ESMTPSA id 35D4540904;
-	Wed,  2 Dec 2026 19:43:17 +0000 (UTC)
-From: Jonathan Corbet <corbet@lwn.net>
-To: Akiyoshi Kurita <weibu@redadmin.org>
-Cc: Akira Yokosawa <akiyks@gmail.com>, Shuah Khan
- <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, Akiyoshi Kurita
- <weibu@redadmin.org>
-Subject: Re: [PATCH v1] docs/ja_JP: translate submitting-patches.rst (patch
- body)
-In-Reply-To: <20261128050834.865751-1-weibu@redadmin.org>
-References: <20261128050834.865751-1-weibu@redadmin.org>
-Date: Wed, 02 Dec 2026 12:43:16 -0700
-Message-ID: <87h5gvbh9n.fsf@trenco.lwn.net>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ImeHZOdr
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC5251F000C1;
+	Wed,  2 Dec 2026 19:43:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796240608;
+	bh=8q5ZcRPPxjSQ83dRF/Iwuay7wxqGRGMHIXLzO0vg8e4=;
+	h=Date:Subject:Cc:To:From:References:In-Reply-To;
+	b=ImeHZOdrdX4k7K06I1yDu+69aiKEIOtNZVTSxE94upWIrz0dqD9loGMCiAkCfvlc6
+	 nz0OplM3z6QO0fLodTgCFFowCMcph4cmiIQF252fGtAXCO40pWyMYWKRDga3YUJ//4
+	 TtTD/EMAp3Sbu7jkADDXAXgG/JKhDueuvX3M8PgDc6j0Cg0EdRbwFCbwpts/56lYiU
+	 yAcPy6E5X0DVLMl2zVNCWDP69ZgYROatrLwwOjbxQphSArIYIKf+mXioPVOWC3fM2T
+	 nYqB4PhMbsr4G+CGlCSoqGCDiJ+5/g074/GBeQD+TB3qr2mc3T53AxGOptD/FVNM4M
+	 4ODiUNd7YNLbw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,23 +48,51 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 20:43:18 +0100
+Message-Id: <DNAI5F6XWB5A.2O96MY414QORZ@kernel.org>
+Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
+Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
+ <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
+ <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
+ <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
+ <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
+ <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
+ <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
+ <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
+ <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
+ <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
+ <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
+ <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
+ <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
+ <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
+ <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
+ <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
+ <ljs@kernel.org>
+To: "Gary Guo" <gary@garyguo.net>
+From: "Danilo Krummrich" <dakr@kernel.org>
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+ <20261127224928.1511382-2-xinmengs@nvidia.com>
+ <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+ <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
+ <DNAGVAA2FOQ9.2YUR6RCA7UZM5@garyguo.net>
+In-Reply-To: <DNAGVAA2FOQ9.2YUR6RCA7UZM5@garyguo.net>
 
-Akiyoshi Kurita <weibu@redadmin.org> writes:
+On Wed Dec 2, 2026 at 7:43 PM CET, Gary Guo wrote:
+> So there's no need to actually do read/write at arbitrary position? The e=
+xisting
+> helpers added feel like it's needed.
 
-> Translate the sections describing the From line, explanation
-> body, backtraces in commit messages, and commentary into Japanese.
->
-> Preserve the original patch examples and reStructuredText markup.
->
-> Signed-off-by: Akiyoshi Kurita <weibu@redadmin.org>
-> ---
->  .../ja_JP/process/submitting-patches.rst      | 112 ++++++++++++++++++
->  1 file changed, 112 insertions(+)
+Access at a specific offset is needed, but forward traversal suffices. We d=
+on't
+need an arbitrary-position API.
 
-Applied, thanks.
+> But if vfio can work with the diff above that you have, I think that's
+> reasonable addition to unblock the series (with `#[inline]` added, that i=
+s).
 
-Also, thanks Akira, as always, for reviewing these!
-
-jon
+I did check nova-vgpu and the existing C drivers and I think this should be
+sufficient, yes.
