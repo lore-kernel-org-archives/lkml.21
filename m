@@ -1,88 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210958;
-	b=lWOtE9FSGJgyRq61skRVUpoYRzG5h70qzkLnnflcuqFzYh0t0dKGNqDVRDPW8gb3v+Gg
-	 cBu+Zj/k+FlV2H6mLTmcDHGhDJ/M+jnZ4U7NB0dtoZMlONtwnEvTCrnJsEzYHyPQgCsaI
-	 sDOOToZnTh6rJ1xniUfAmi7BC1QseVHAw2dbWBrcAkPtXntiN+lT+Fzz1ZLZ16fxhA3IK
-	 qz3pU4pJxQcS0KXyZwrkQBh1zaeId78j+tvw00OL1bOQq6utX6cDhQjYwYQJPJCOKhuKr
-	 EtcYxX9PrGKeTU/uCkK8Rl+EU9sXHzc4tNlUDbVCHex6OU5Dj74BCdcVlwgEr5xEFvA==
+	t=1796210966;
+	b=Y7eKUYDLCyDkw/z/N9Es400/1gB/qZWdP0NhU7fEBJvQ1WLEIZ6sBQAqK5ZeFpazYt4s
+	 1Z74ynmi/qyz4rzlQZKix8Q7uQgtSRJ2P3bUPrqK43wLXODee3ZzgHeTge7s/LzvirmhG
+	 hEgxE/w8ZlpUFW2SrOdc1w2yH0MP6vDSiiBXm9yaOqRhfxYGv23lEZr6Bu6R1s3tXsUPK
+	 XlzhEd0DGc948Y4sXdaeMEDijP5ppt5pNMallHoGRmSxbo46fedxWCrFJQP/Uih++wnSv
+	 H2RugMHfVw7m1wIaT2tjD6pt7UoNfhS9g7QnxZmofsM7TjNUo0wgVQgMOLf0SyEardA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210958;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210966;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=8iUqX04NnvFSBERDtrvpbaG68K/PocNLYFQXAChqwr8=;
-	b=U5MF6Gkup7Em0DmUICZ59By+W14//l9N+FZh2kkK+CYChhaaJ/4a2QwOVp3O6b2NYvKi
-	 PvImentCHlLbpem/vSSz5IBsjp5uaJIw71njmB91XZIZYpUicI0bw6DkeIjQKY7o+8uu6
-	 L4kkXhmCJqIMZoXQieupyxwANeKoLOyZNEtwlq+Wy5pnlULec7ldvlvE2ZD9gmS4HvKBK
-	 onKh5y0QOlEvU4oFOQ5gOq9Iqz2fnGdhfXvllKltPIl7XAdA2hOHMk5HHY1OpUfPIJh1P
-	 m9NH86HYqCCMswJRQEPqyrf8lhAxKEyBdLRyKkbpC25PROACjyS/4MwRzVTtIRFXgwA==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cKDkMlZ2x1XU7Ye7rhheqGA7Jz9RH6t+PXgzPGaX+Ac=;
+	b=Hgodunb1EjteH4IMhEc8qOrBqjK0koeVeSq/5fkuHI04R4Adhwm8b0XaVqviPfIS5VN3
+	 Rm/uzJQLbQwzimoojyjqPwf6ii1hV+ys4xqQDwKuDPa2ZHKsdltlentl/El6WZ1sAV7Wj
+	 xJyxxsE7ONz1U4bUwUDy/26cheu7Es+OjbX/1ssg5U+3jvBIyDgM4SVCP1dk3vKL5APa5
+	 i4bDWpj2SzMQXK18yczAZUpV/xB4hTHkvEuwZiab9B5P/De/EvXlFoYXzKqKd8xwNViAD
+	 O0Tod/TmflSRNlPq/6E9/ulxJA/QOSCeOt7ASAk9aaJWdriAwheh8PMVe3A6n6EsFZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUxRNQfK;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSOYUGrt;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FBD606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:29:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87FBD606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FDF1606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:29:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FDF1606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUxRNQfK
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so119587745e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:29:18 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BSOYUGrt
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so118376675e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:29:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796210957; x=1796815757; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=8iUqX04NnvFSBERDtrvpbaG68K/PocNLYFQXAChqwr8=;
-        b=WUxRNQfKTcxGc1UyiEaMGMajTcepgmou5x3dQ2WpR7sLMeRL0lBzlNOQb7/WoPfQrF
-         JAg9kVfXGMjr2/vato0rid3GR5jWFMII8So75vZiWKHYfY6kkkmyO7TE+euyj/cV5vVZ
-         btO569QsvnIy48zpiVS9MaqzS2NpPzDNMP+Wr+SXUbq/Knjb/yO1LcscLEMhjqOsMrbt
-         zUWnUO+fHefzX3xqkwmu9hEP8uOvG/f4AuuIwUbnxyq9Jotrto6A6TxiFt/MasvqFft1
-         02AJFN1LmaSCvr0hyND8Om9Nyfd2+S7EAocaMaq6niF8qpGHgoQF7ZKG7Zya/u2hAITK
-         uVFA==
+        d=gmail.com; s=20260707; t=1796210965; x=1796815765; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cKDkMlZ2x1XU7Ye7rhheqGA7Jz9RH6t+PXgzPGaX+Ac=;
+        b=BSOYUGrtW9ZXW1CjA4xxX0z4L64iop5gIe2kOC2dZLA0xwoPBlFuTyikAGXhjIzGx4
+         jFHiKqwDq3T1h4SYDR+INGu2jNo+5Ef3mH9Q47atZ1rhCBh690Zn7ahUTkmj3LVEcC7l
+         51zO58qcVaEcloA7u7xjd5OpV5gM0+iluAS8qyVOO8QH/Msur/XBEQv0h6lEmMTu2eeB
+         9xEn4C0yV5OJ1NxnP2ciF8KTccpmpizvD8OJNF2FNB0uixmiTuKv2GmVsukXjObhnNiG
+         Pd7RMsmM4ux1ifF79PONIbDFayv+O4R0MoI0IKfws9dmF97B8H5rl1BpohItKkWZGAFM
+         9HzQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796210957; x=1796815757;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=8iUqX04NnvFSBERDtrvpbaG68K/PocNLYFQXAChqwr8=;
-        b=PEmeoeXDUn6buHM8UVLnrp1necsfFbaAQnTV4UpicB3t0zWW+yNdamCVAD4k4XCeKk
-         VfZSC3pUHEmFwuqDJ/RVepuswUuEI14d4Ts61vLfTeviQXKrixrfpxGNST5h6XJ7uCLA
-         SUFk0E5BIoPfGxsWByNGCbpMIGdgNohQ9zDAXh+zO1o3/HiWdwEAfTsd6DJC9ZWcgq6G
-         +BT255DgRtkMpopuVW/D7b+mTyvk9SRC5assUcCJ1i4onVFZTtUnrCFKoOL1Ovx3VdSY
-         Zj0WkkO+2iaV52niI4KzxILqrY8h2Vc6D9FMwYdMCa/mtVHEQmzpTPbxFB7qYoDQExKV
-         dsQg==
-X-Forwarded-Encrypted: i=1; AL+hErFmr+K/FOswFbHXPdwQPKohDt6yjqEjmdQzYbjlh7y92yxjWBK118ay6VP2UesRq4thxOJSDyr0qe3LGb0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Lqqe5yVQBuIEaAr+gHn4KY3WJQMRJfAMQxl1ejiNyhV0wO0pY
-	+6ZllBxdb9jjkNa63zoeHequIV4G3oVU0CGaBU6vurmF6OLXQd1Bz3mcEkuLaA3V
-X-Gm-Gg: AZFdTZclIUtUkxTLm0acNLz7o2HdllRvX5UNkXPE1IaSwOkoCjfaUYPeYu7WZdt9p3g
-	1bW9f3LcKZwin6gCh1nom4q/TqTZ0IDv29tUOrK+Ziv3bGMtKL0Ajapu5CYzZEPYJo3GZCZ+mJx
-	8WR35OyHHYp+ZqRNYJ97XHBX3oS9Z4g6fUnSDBeUfvVVuLuj0Z1Y9Sesibvxvbms2ox3W0g4d0F
-	SeTTN2yO36ORag8X+Gn8AmJrJ7E+ewl78K4NW121wRDyaAUVZvb1vxIe1aXmrBe+9eS15aXOs7V
-	hbmzEfObj4kFWFNgI2JT40obp1Y6m//9yJHtk7lciT1m3Don0SPvGhy+mbl/uNFDSV5RqU1FIgN
-	R+Tyc4zBiKvEypY1jESgKphu8IB5PwoQTERoUjamNWSFqTMB2sspLnbYG4ifHcnLygHkxCpciwx
-	rz+xIth/oGuf5C5HUe7n0n5njkXjNypOakSSvN1V7gnXlubWRlSecDvpOiyG86+bPyaH/hbMoiv
-	HvXtNgfTbhneOko/c5XX9xOhfIYPnYqPH7DEZDFlKNf3mgoZptoXaCxQ0rBk6QtMY5U1PACDepU
-	166LKf6BSoFDlQ5Vdb+K5OhKEolMfZ3LKpPiuy8UkGlvqoioR9sZ7s0=
-X-Received: by 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bb88938dc9mr833667805e9.31.1796210956790;
-        Wed, 02 Dec 2026 03:29:16 -0800 (PST)
-Received: from [192.168.1.22] ([83.231.69.9])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9846sm1260899665e9.11.2026.12.02.03.29.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 03:29:16 -0800 (PST)
-Message-ID: <2b517f05-7c9c-46f9-b7e2-609ffeb23cd9@gmail.com>
-Date: Wed, 2 Dec 2026 12:29:15 +0100
+        d=1e100.net; s=20260707; t=1796210965; x=1796815765;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cKDkMlZ2x1XU7Ye7rhheqGA7Jz9RH6t+PXgzPGaX+Ac=;
+        b=KkvcVB99nKxwgErjpgBiXKlSHS8vIdxF9Mea+lXJJvmsVBcIOVXFtzbrc7i6Z34YHY
+         ld4vjs1UaeI28uyzMitXgNess+JPYbc8bEtOEtC/J77CSDkAcP3NmwXYerXdz+OHCBeK
+         lUETayAqfckubkxeXRE3FaofrtV6ITIcMcKeRExCE54hcV0Yfr7Zh7c6bsZ6olHigs8S
+         JKd8ZRf31q/dVYdYFxy7dO7shRvurD/6EXzQuMR2ajChxWe9jLXb9cbRjEWhemaEq7x0
+         WqhvsGpcwXOYrH1GqS/CpnnsG7dRzT++Rhm0ZO3hM1kgHg5yCaQ/Gw5AVAeCwo9Igw04
+         fSWQ==
+X-Forwarded-Encrypted: i=1; AL+hErHjf5DXCmB79IlEu6O3hzeUTyP6ffLKqO7LFU7ajHdCcLTMcPiEKEbTY88owXgEYowbNnCmfOx5Vf+GoEU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/V8S9P5oCNxB5bR9zN3KYExVnKc4fLypanRDC24YlUEARh1acr
+	56rwyyB6u2lsC0vBkCOakyCWGNRWLbFPukDzFeS6/g1i5uasAPQlZaNuvNfVRQJK
+X-Gm-Gg: AZFdTZdTx4CbnzfL2/TTc0B86BB+aOM5HBR4k1fdS7VoctPcQxXlyAy+l9FWJKPmCju
+	9fGa+CeXxZ/HZCxwuxx0tAoB0SkwnpOJjbCxNRIUkMEldhZp1MztY/FfarD86MSPKZ5oswLXPNk
+	ha9LWSa8UJuXLabANJn/0YE05CXYhEA3tIpyJULMbq6sCs7NHM/TONSex+PsfRT/xj5OZHz/uQ8
+	QErTjzAu0PEHXuRLuf93EO8VWoNNSU4MSE8vpHH/OIHRLOgUYZRpD87yZVNbDQVZIlB//oyyXoY
+	WYCZhVjpHhJbZ/TvvEODoaF2Pte+ZSs/rscFXkNMACgzemrHiTLMbG2M9or4DP0bqVZBxxm5UvJ
+	BD/p/iU7+wqkNLsLUtbesjiPyru+fkJ7QHrbZAYmJ29GyjIEk8VDInrmAkNLM3O2ckIBec2svEm
+	mEWV78Wpb679veWKNqE0ZCJy1uKz1SIz0iUe6HyGVfXSzaBlSIEsIb4Lv4aKTLXDWaFzwpCGiGH
+	OpXzcOyPlvYfclKcPKIfhowTcyvpCZKIUfdZPw1OZWBtARtUuHx2PJt10ARFp/+4AvLknW4wZ//
+	71EoO6eFXpiNVArhAuDYtA5ay/VxUI1emarkqWeKVwKIiqjqfYH+K9Vt544WJdXu
+X-Received: by 2002:a05:600d:18:b0:4bb:be79:2d with SMTP id 5b1f17b1804b1-4bbbe79011fmr224230255e9.12.1796210964608;
+        Wed, 02 Dec 2026 03:29:24 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm1057474105e9.5.2026.12.02.03.29.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 03:29:24 -0800 (PST)
+Date: Wed, 2 Dec 2026 11:29:23 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Thomas =?UTF-8?B?V2Vpw59zY2h1aA==?= <linux@weissschuh.net>
+Cc: Willy Tarreau <w@1wt.eu>, linux-kernel@vger.kernel.org, Danish Khateeb
+ <danishkhateeb03@gmail.com>
+Subject: Re: [PATCH v2 2/4] selftests/nolibc: split out the structure member
+ compatibility checks
+Message-ID: <20261202112923.127f38d2@pumpkin>
+In-Reply-To: <20261202-nolibc-fcntl-v2-2-651ff5781baa@weissschuh.net>
+References: <20261202-nolibc-fcntl-v2-0-651ff5781baa@weissschuh.net>
+	<20261202-nolibc-fcntl-v2-2-651ff5781baa@weissschuh.net>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,42 +100,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/3] mm/slub: two small cleanups and a small fix
-To: Sang-Heon Jeon <ekffu200098@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>, Harry Yoo <harry@kernel.org>,
- Vlastimil Babka <vbabka@kernel.org>
-Cc: Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>,
- David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org,
- Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
-References: <20261201165256.1286791-1-ekffu200098@gmail.com>
-Content-Language: en-US
-From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
-In-Reply-To: <20261201165256.1286791-1-ekffu200098@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: quoted-printable
 
-On 12/1/26 5:52 PM, Sang-Heon Jeon wrote:
-> Hello,
-> 
-> While reading the slab code, I found two small cleanups and a small fix.
-> 
-> Patch 1 removes the always-true check in calculate_sizes().
-> 
-> Patch 2 uses kmem_cache_alloc() in bootstrap() instead of
-> kmem_cache_zalloc().
-> 
-> Patch 3 copies only the requested size in kvrealloc() instead of
-> ksize(p) bytes.
-> 
-> These are *really* not urgent, so it is totally okay to respond after
-> the firefighting is over.
+On Wed, 02 Dec 2026 08:29:47 +0100
+Thomas Wei=C3=9Fschuh <linux@weissschuh.net> wrote:
 
-all LGTM:
+> A future test will add more similar tests.
+>=20
+> Factor out a helper to validate that two structures have compatible
+> members.
+>=20
+> Signed-off-by: Thomas Wei=C3=9Fschuh <linux@weissschuh.net>
+> ---
+>  tools/testing/selftests/nolibc/nolibc-test.c | 30 +++++++++++++++++-----=
+------
+>  1 file changed, 18 insertions(+), 12 deletions(-)
+>=20
+> diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing=
+/selftests/nolibc/nolibc-test.c
+> index a924d53260fd..fce755ffed14 100644
+> --- a/tools/testing/selftests/nolibc/nolibc-test.c
+> +++ b/tools/testing/selftests/nolibc/nolibc-test.c
+> @@ -58,6 +58,18 @@
+>  #define SINT_MAX_OF_TYPE(type) (((type)1 << (sizeof(type) * 8 - 2)) - (t=
+ype)1 + ((type)1 << (sizeof(type) * 8 - 2)))
+>  #define SINT_MIN_OF_TYPE(type) (-SINT_MAX_OF_TYPE(type) - 1)
+> =20
+> +#define struct_members_identical(_member, _left, _right) ({				\
 
-Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
+Maybe put the member parameter last?
+I might have called them (struct_1, struct_2, member).
+Those variables don't need protecting with a leading _ ...
 
--- 
-cheers,
-jose a. p-a
+> +	bool different =3D false;								\
+
+... but, in theory, that one does.
+(Clearly the calls are very limited.)
+
+David
+
+> +											\
+> +	different |=3D sizeof((_left)._member) !=3D sizeof((_right)._member);		\
+> +	different |=3D offsetof(__typeof__(_left), _member) !=3D				\
+> +		     offsetof(__typeof__(_right), _member);				\
+> +	different |=3D !__builtin_types_compatible_p(__typeof__((_left)._member=
+),		\
+> +						   __typeof__((_right)._member));	\
+> +											\
+> +	!different;									\
+> +})
+> +
+>  /* will be used to test initialization of environ */
+>  static char **test_envp;
+> =20
+> @@ -1903,22 +1915,16 @@ int test_time_types(void)
+>  	struct timespec ts;
+> =20
+>  	if (!__builtin_types_compatible_p(time_t, __kernel_time64_t))
+> -		return 1;
+> +		return __LINE__;
+> =20
+>  	if (sizeof(ts) !=3D sizeof(kts))
+> -		return 1;
+> -
+> -	if (!__builtin_types_compatible_p(__typeof__(ts.tv_sec), __typeof__(kts=
+.tv_sec)))
+> -		return 1;
+> -
+> -	if (!__builtin_types_compatible_p(__typeof__(ts.tv_nsec), __typeof__(kt=
+s.tv_nsec)))
+> -		return 1;
+> +		return __LINE__;
+> =20
+> -	if (offsetof(__typeof__(ts), tv_sec) !=3D offsetof(__typeof__(kts), tv_=
+sec))
+> -		return 1;
+> +	if (!struct_members_identical(tv_sec, ts, kts))
+> +		return __LINE__;
+> =20
+> -	if (offsetof(__typeof__(ts), tv_nsec) !=3D offsetof(__typeof__(kts), tv=
+_nsec))
+> -		return 1;
+> +	if (!struct_members_identical(tv_nsec, ts, kts))
+> +		return __LINE__;
+>  #endif /* NOLIBC */
+> =20
+>  	return 0;
+>=20
+
