@@ -1,120 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230181;
-	b=fwt4YmpeWzd33aw5uSHUcsVNzn5u4nZX5XycvaP4IJpkcvePUlwuCiJbjMKFsolBwTAu
-	 oU12tEKfPlCZ6AYHwychG67xzfl8K9K02jRow5KGF4b1yrA1hehPMB2P2phs32CYS38fZ
-	 /20DzcHXnsl+0gxAVnrpLsd3OlEYPY8Gyq58VzO/gJGmajbZsdtTY9M1wgXNNQ8uz0kU6
-	 GSkDS7MpO4uG7ZaH0XPaviBbOxf92B0fOscs1C2bKHr18B15aLMBZnOnTxDDfhcZTLACh
-	 DRmnL+5XrlvR7tTKr3jUMUq/BGzsiVnC5VIC+vAysXoI1MVhnh27uPoKph6lIXtVSug==
+	t=1796230186;
+	b=o4Nc3CRUvACJE4pLmN22iytyp+uR38Im3ykFbIcNYwmcHAivJAmWYeFhFqkwwg5NN3mP
+	 IErzIdNt3Nbn9nkLjZsVegiaXAn0OE7b/Y5IjJrahNwJiiKviA2jBfAmzPO3D4iAedwRx
+	 wBSJbSdRur7q84MhnQnCpK028bbZk7xsOiJtNny1fMfbFge/WTVVC3gh8iawE5hZa3ncP
+	 nkEHaQrpSUJDtUmdkqtmxZzgV4RTEwYFWB+HKJP5qYW+zWTG/kU1uRVuDmR6dHZidEeSl
+	 tpsNRj/tKxN3gtjN0+dGNsAXJWMVA7ut/TFTae1rq0dHxV5Wrz6GI/3F/pcTbf8qlaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230181;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 From:To:Cc:Subject:Date:Message-ID:X-Change-ID:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DrQvCf9GeR6HFiNUdoUnPJv2iaiTiT/ik1Ex5ZEyhls=;
-	b=3QszTwJalEUQ/OI6kgVCDHKr9kogUJBKqCh/DojkJWj44vzFZpXqv05YW9VPiHuCzx99
-	 Lo+ALMvNON6CKF6jTQHl9DgzXSNOW9miCoUGfc6gv1RSZXeZn6MZtXYYzt5QzBt/H0Ure
-	 gxD807XEMyHAn83ynoPMDefs/thihK9qyg42ouQtWtNKw70SNHxzWzf5Nu9hSMPpSNqWr
-	 7o6pFVSLXOttMCKyuqaEvxH5MbIrgKcgS0CyNk3LEl382nd2aq254Z5gyY26BI5OJOzrV
-	 WH5C2ueKgrduRSoEdkzAIdWsFoWz8lWkBXHKOD5RQ+cgVai8CRsKMJmH8rqmgb0rXYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230186;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=kbD4YolacKX9bmTW2kdkykGB8mMraAyvaWadW0+0rco=;
+	b=DlX3ihR3mnpbtyBpBQVI2FV30TmWFTNGKFmxR372E9HvdXUqrByGw8zC8gfDDiDWS8W7
+	 3p8ooxSi9n3r7/CaMPb7dDW5nmspqCX6Vtk8h+ALtGdwz4GhtBpJbxaTegBd4+0a/k3tj
+	 9jlNsq3H4ALwJ54xQ/6pbygLU/XKhEiKEe0IwdbgI25ZM7Ld2d3P8zFLqzDkBOCF80M+H
+	 3dqHs4ZW4yOA5hjJXBfcjI7NoRWQQA2b2GZin2dUW7bmDp6mqw8rk0/U/847VFbCY1bDR
+	 4RXiXnlnlqUd/j9tLJnb9ychlEHntWFqLU4/DZmXPdwyfDcLeCDa2Vb15eBwdMBx42w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=fjZwM42z;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=mwVD00lm;
-	arc=none smtp.remote-ip=202.12.124.140
-Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SNA+pMUf;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 959E1606A33C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:49:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 959E1606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2AD7606A323;
+	Wed,  2 Dec 2026 16:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2AD7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=fjZwM42z;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=mwVD00lm
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id 2405213003E8
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:49:40 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 11:49:40 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm1; t=1796230179; x=1796233779; bh=Dr
-	QvCf9GeR6HFiNUdoUnPJv2iaiTiT/ik1Ex5ZEyhls=; b=fjZwM42zWhKQE2kR0L
-	KQPY7Y4nDudVZmZbnpAJYZPXaIm55wqpAxFofdgNtwvtO8x2tubuN15cqBRv5Y+f
-	wgs441y9MXpwOWDHdRdnpVeYie5mLii3nmWe4skB2RnhdMgRIxkdqwSx1EfwDXMj
-	/FzCVPjZsWEshr6sXq4hIM4YlMBrtR6u9aFgt+NGQzmP744QNyMLtwmC/PH+ZOoW
-	qPZHkmCMxlmnvhSIfk+nzqTMo583PL/9Ktk13kpn/sLJgsVVWH3cmpRcYgxUJJTs
-	6EM5kgg7SS0mDLohmOchRCzxQj6fTJn2KUNSZ6kZr9ebIr0XFgrVfLWV6XrXWEqS
-	8Irg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796230179; x=1796233779; bh=DrQvCf9GeR6HFiNUdoUnPJv2iaiT
-	iT/ik1Ex5ZEyhls=; b=mwVD00lmK7jNgdEWcjz9Ab/ENjjGMX+xv1E8KULvvufa
-	68nLfg+YgltQrzXrNie9/RJeh+3dAshfRj4gQyfoqrBDxTh0LrvgZMTRFCL/K3dY
-	mbyWOVaKDOVic9CWlQkQAx+fQP7WamKL8WUfaivHOnzBO6HDeqJabjUe5OgTXm2F
-	wLkPMksnyeg17Ig/CtsejfU3ZdFSFYCESWemIomaVI7jnon5N8VuOv9vtHzIZHvW
-	DPkOdEJINyKOSaXxMmdM38//GTjL63RMGTQnkUaF9Do8sxuDtfTcZ2/POiEjvope
-	Zxg8J0vkS8dyMrl7VxxjJzIC54L35lj4IN1bh+wEsg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796230179; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:pSBX3K2d7oiskjWlN6SLO99GGykLIkcyKrQTHI2NMW+qA5t
-	8ooOFLZOpIj8V2KfmmQZVC3zktRI5dOfj8iynJHUd0TPVjXdN+q+krUjDG9AAH43
-	fdy7hvEE377yUYNIpOJ8BUIPaLfIFMCMSLJlOCOWV+dj29iYj82c27Kklrqs1SSk
-	swpoqtQZ8Xa8+IKGbvzbvq7KJ1Br0f4HpgIuNkZu/CKyJoQu1sob9UrgJrVpHHRv
-	+oXhla70Hc7oZoYFCSR7kQc2vuv34KExy7N5GEjv2eFEZzx76ng76OiGlSfLV5g0
-	FKsMSD9N4cpFaS8vj7cBSjCjNeXnYLwsbwFaTdw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:M3xvpUaUpDgP/fEcuDD7Y9/L97bt5LTYJse4muZmVZQ=:iW0uugWSqT4lvh97COzuu4WBELD1dCkYqklXzrmbl3I=;
-X-ME-Sender: <xms:IkwQa_lOmkYcqP6jsEFw68vVbPGYwETjdDIDrpr61z6dlfs-NOq6cA>
-    <xme:IkwQa9opwknbZTVYyUm6ZX9sm-xrSQRhoWqH0nNdqh7tPYsdFetQE8BRpsglBhlCV
-    pQsjYc1QdmLDRif52nAaCJJY396F-LFINwS_UqcBvd3jU8JjcPR-r6Tzg>
-X-ME-Proxy-Cause: dmFkZTFsPHJuP/iWXf5AD1ukVGLJ9GLBeGZlKmZ6DUZU8wCLm/Ea+vh2IggC04fs30aKX5
-    wRRfd/5gYGhHPDwu1SYnvFROHLookB0DmMxiTy6SpXMfPmRXehS+LQ5Gw5foLgoALNx0Ka
-    s/e47Clkv5N+wZ5CnwL2+JwvkjLHTCNpFuaMa/UDJdgWKfbq3A/71s7IP+Ke5XhEPp3yj3
-    R5z7XnB1oUNd9ugSwCY0BKkRB491VTDSD/GzoTpLkPJUYCLGaJadoG6DaCAFtaCQdM50d6
-    r3PTE/Q+vwivE2h0uYtkZc1doY9xPQ89AHVtGD9cBmyibDuiM3jAX6OetjanuZq6lK4lm+
-    fxCVLoyGgzF/1pwkljm61S5h20HNqDm8twSFH7cYigY+fcH6Vr8F2uo3+PtlU3SyryAUbM
-    U4rwWldPwVR6ZrAmRPJipfjt5EEiZS5X0J/uW5te/AZdHC3Zs2JLqjhpmY3Jn33UbkfjM2
-    eMGRyiOkTAKV7jh/JzdvAFsPvaD1XpIrFck+n2lWuZ+vvNN1pxd1iSImbNIvLwC5WRPzI8
-    COBMjxTvOz1zmNg5tNTrEaa52y7WqPJOUuzOYmXObMzCJMOapgWult3CB26HjJ77YOBS0d
-    GF+uDkWBhLdViB4xeZebE+8J1O7UAHWA9NXwmW0ffIYdo8b2RhqxI6v0RQfw
-X-ME-Proxy: <xmx:IkwQa7JGK4n4UjfTJ7jZ92OCRvfvF8FxDx7zcA9DGHmve40OYjMRUA>
-    <xmx:IkwQaxYK18-jbcIkGQSXllC8WSEFAE_BO8s7WKiawQ0UuHOAOpGO6Q>
-    <xmx:IkwQa1_rKv373LKJujkiVAd7hBoYibU-iiglE6IOxUbqIiLNZCYoUg>
-    <xmx:IkwQa6b_AEdbWPyiuc1XfZXL11Jo57JiWk40GhmWEVRvZvo7MOgPKQ>
-    <xmx:I0wQa8j2lps2wgbf1Zi4Lb46sMwKtb97eLFyLd22gBQA1y5X7dK1VFpX>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id CF00FB6006E; Wed,  2 Dec 2026 11:49:38 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
-From: Josef Bacik <josef@bacik.io>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>
-Cc: Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev,
- linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH 0/2] kernfs: fix two races in __kernfs_new_node()
-Date: Wed, 02 Dec 2026 16:45:13 +0000
-Message-ID: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
-X-Change-ID: 20261202-b4-kernfs-new-node-cfcf607114b4
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SNA+pMUf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796230185; x=1827766185;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=kbD4YolacKX9bmTW2kdkykGB8mMraAyvaWadW0+0rco=;
+  b=SNA+pMUfa/JaufF4J0TWkDsS2UZhpeY2wYWEio1gDV5v4W0oemnuxtYk
+   U3e0itOFRuJYRjPonU82wuXAP9gfChF69W4JUXSeUOk3k9MZ70PKL3QGb
+   okqFzvzustXlnkR1Rcc0TSEVVjFpYM4MiHZu7OoqhRmwib+bUtGFwIHxQ
+   cRwTyVcj4Qca9HBwiEYDuIArbkJwR8OIb/2GvyOh73l0lzhPFrIoORzig
+   NiPJfwws81SAm2b0beMQp7QwcoFwOmVznZXYGoDONSNuB0NMgjZ+fB8Tm
+   PVI5P3gzojuZ1sBT8AKTNaWWtmdjdEGtKxMe6i3lgLQJST/uE79+X4vzm
+   Q==;
+X-CSE-ConnectionGUID: ugaMUF3MQw2WvI0Jol2C+A==
+X-CSE-MsgGUID: K3yP+GI/QOeufHopU/XjlQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5059360"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5059360"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:49:44 -0800
+X-CSE-ConnectionGUID: 6VVC+TIZTVqVbWV5RhRZuA==
+X-CSE-MsgGUID: gK9SnnE2RmyruNepWzBtyg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13811462"
+Received: from skuppusw-desk1.jf.intel.com (HELO [10.24.80.125]) ([10.24.80.125])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:49:43 -0800
+Message-ID: <51cf33f1-d25e-4525-b597-732c1fad81bd@linux.intel.com>
+Date: Wed, 2 Dec 2026 08:49:43 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,32 +72,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5] PCI/PME: Resume Catlow Lake Root Ports on PME with PME
+ Status clear
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
+ x86@kernel.org, "H . Peter Anvin" <hpa@zytor.com>,
+ Mika Westerberg <mika.westerberg@linux.intel.com>,
+ "Rafael J . Wysocki" <rafael@kernel.org>, linux-pci@vger.kernel.org,
+ linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Lukas Wunner <lukas@wunner.de>, "bhelgaas@google.com" <bhelgaas@google.com>
+References: <20261103193136.2410148-1-sathyanarayanan.kuppuswamy@linux.intel.com>
+ <avsyp3TXjgj8km7T@wunner.de>
+Content-Language: en-US
+From: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+In-Reply-To: <avsyp3TXjgj8km7T@wunner.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello,
+Hi Bjorn,
 
-kernfs_find_and_get_node_by_id() can find a node in the idr while
-__kernfs_new_node() is still setting it up, and after its error path has
-freed it.  Patch 1 sets the deactivated bias before the node goes into
-the idr, and patch 2 frees the node with kernfs_free_rcu() on that error
-path.
+Gentle ping on this one.  It has Rafael's Acked-by and Lukas's
+Reviewed-by, and there are no open comments.  Could you consider it
+for v7.5?
 
-Each bug reproduced in QEMU with KASAN, lockdep and kmemleak only with
-added delays, plus a forced failure for patch 2, and the same runs are
-clean with both patches.  kernfs_test and the cgroup test_core,
-test_kill, test_pids and test_freezer selftests pass.
+On 11/16/26 08:43, Lukas Wunner wrote:
+> On Tue, Nov 03, 2026 at 11:31:36AM -0800, Kuppuswamy Sathyanarayanan wrote:
+>> Intel Catlow Lake PCH Root Ports do not set PME Status in the Root
+>> Status register when they generate a PME for their own hotplug event.
+>> The PME interrupt itself is delivered.  PMEs from devices below the Root
+>> Port are reported correctly.
+>>
+>> PME and hotplug share the same interrupt.  When a hotplug Root Port
+>> runtime suspends to D3hot, pciehp disables hotplug interrupts and relies
+>> on PME to resume the Port.  On a hot-add the Port signals PME, but Root
+>> Status stays clear.  pcie_pme_irq() then returns IRQ_NONE.  pciehp_isr()
+>> also returns IRQ_NONE because hotplug interrupts are disabled.  The Port
+>> stays in D3hot and the new device is never enumerated.
+>>
+>> Mark the affected Root Ports with a new PCI_DEV_FLAGS_PME_UNRELIABLE
+>> flag.  If such a Port interrupts while not in D0 and PME Status is
+>> clear, pcie_pme_irq() resumes the Port.  pciehp re-enables hotplug
+>> interrupts on runtime resume, and pciehp_check_presence() finds the new
+>> device.  pciehp itself is unchanged.
+> [...]
+>> Suggested-by: Lukas Wunner <lukas@wunner.de>
+>> Link: https://lore.kernel.org/linux-pci/ara-_IPXV_i90if1@wunner.de/
+>> Signed-off-by: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>
+> 
+> Reviewed-by: Lukas Wunner <lukas@wunner.de>
 
-This is against vfs.fixes, since the recent kernfs fixes went through
-Christian's tree, and it applies to mainline as well.  Thanks,
+-- 
+Sathyanarayanan Kuppuswamy
+Linux Kernel Developer
 
-Josef
-
----
-Josef Bacik (2):
-      kernfs: deactivate a new node before publishing its id
-      kernfs: RCU free a new node that was already in the idr
-
- fs/kernfs/dir.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
----
-base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
-change-id: 20261202-b4-kernfs-new-node-cfcf607114b4
