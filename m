@@ -1,90 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=139.138.61.253
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186744;
-	b=H4OL5ODqQnJnM0U4sZ9fbuI+/JUnuS/q+qGU9ILl6uFVo0FK+MRxJ2OWAJqd7mcOP+MX
-	 DmeStWTzcPwU3VwzPgdj0eoxH+JLs1UrGZRwQs3Zy8bqqbCuo/8p9XuZYwbWkvOG5UZjr
-	 xNeVPWmAw/7c7aDan0vcLg9z1OPC2XMLAMyLDYcJAFnNDkycI2vh5a01K59DbtM/ze8UL
-	 35UPkuo7FC8fNSsYZGfhb2IL6vu56aU5CxBMQdwr1KE93HmPhKTdHZu6is6PAjq6xG58b
-	 MSiDHDiHZkwJxx6dOXumpFfT3BAFEYSDJ8F33JxHSa5WOCwjeXU5OBaKjNiDqekEPsQ==
+	t=1796186775;
+	b=XXaVvtESgJCnSxWThguz2NJmU1rC3aPwNDamEqG79azIlW4CQovUZ+CtFQRH0eZOQIYz
+	 a1QCM7h6iSwFzMPoUmXWVneBOY3gFPYG2vZqvqEEVBIngCJur7ZPNGlobHmX/ujO5jIYv
+	 OAC9SuotfeD06llHqHLjDEBw846TTFYjnI4SbNj97pPsV1RxQLFYFU58sD1PcmNdz3/2h
+	 QlzdLZXQfx/uDXtLqlSw3egCVucsGepFNzxI+9DaGnhUG4ixb4kXMlQGQ9q8j0vJ1Sg2c
+	 0aOnca13i8hGyqlb/CuCs+BbFYmObBaOuAzfh43wZghsynqHylSgHBqEVEMylpUEuoQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186744;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:Received:Received:Received:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=rCUsgw0n8r2jjnAi+qmNUE26vY0kHKW+BQybsuAMs+I=;
-	b=lA6UiXqb7VnPxFM3OYUFQc/T5eE7dd+6PdzmO2YGW35Q7p+AVVb2mGLvax2Y426chTfn
-	 fzjS//QlPdG/WB0ya9SY21TXDDUcceIURS9fZwOwLpTY2MPnLpuRCNrpjxjMS+nk8jYml
-	 wRVS9RtJp+BCHNQJ0EAWB55LJ3lt8lpgGHi9Sf1L5k1ZDhAtcYEmX1qwjbflTclb12Uq3
-	 3Eih8Q4LOd960KH2DbXPzZZ89kKeZkZsdg5/r3PZn39C5Es/6RamcLXKBwrQn5lY2bKSt
-	 b2ObGTAjlC1DqQN0ybeYB1kPLWK9afzMpchK/I0OT8wkuA4a0XowRKwfOyZTifybeCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186775;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jwGvTGU76cMFt4q0FGypKpIueuILB9GcLcrke9sGByI=;
+	b=SGYCCA0w81NbPfKnhSC9Jn+aPGiKEczhbSJ2f5k473Or9k5DOaY4ewwm51XbqtJVwVMn
+	 AEv2nHpP4frmR/CUh8pkmB9b8+1EyV++Fa28cJoI3uFqtr9GRRbw4E/nljQDquh7cjlAv
+	 iZs9UXESWzCW6Ui/EyeVXsS6SJ6Ip1AC9Ho9v57amvlwvNzz7ghiZS2d6LBznrIok1/lR
+	 /CLGJK2rJtU4s2fb3z/IrW4vhfPLjG5tJvKZhSI+sjoEtLErFRZwKYg/OON74MUUHjVtw
+	 Uve8i/dZwsIcWiI2p01DHxYBfwh9V6Ne6l7atokTZLhgpVZ+JHMzqGTIPJEv2NY9B1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fujitsu.com;
-	spf=pass smtp.mailfrom=fujitsu.com;
-	dkim=pass header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Yf9EjtNL;
-	arc=none smtp.remote-ip=139.138.61.253
-Received: from esa8.hc1455-7.c3s2.iphmx.com (esa8.hc1455-7.c3s2.iphmx.com [139.138.61.253])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cbjj5xpZ;
+	arc=none smtp.remote-ip=185.70.43.103
+Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE692606A322;
-	Wed,  2 Dec 2026 04:45:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE692606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=fujitsu.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fujitsu.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A65C606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:46:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A65C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=fujitsu.com header.i=@fujitsu.com header.a=rsa-sha256 header.s=fj2 header.b=Yf9EjtNL
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
-  d=fujitsu.com; i=@fujitsu.com; q=dns/txt; s=fj2;
-  t=1796186742; x=1827722742;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=2CCLcXc+oc2RNp/jpz67z5fyOgoobi4Xf3mFHIFIKco=;
-  b=Yf9EjtNLqzLn3/Ft2a7pfSEDlrhczWmabxa+bCCaXl2+nMrgnnVmZt10
-   5Q80KOWfWdeJa8/YDMVi2F3euLZd9b3P8ZWiQryQ/HNI7GHz56zJqtXLp
-   ePCdWkOi4YS2yFbrVVX953NOp/am0hHj0HyCC7595Fxv6T3KQGtAa0jR9
-   cvsHUUDa+U2yAKXQeU5apBNbIxm1kH+bHYRF4ycVAth+ixrtIQ94JGvZE
-   pLn7ofnTAKT1HPizGGgRrv+/mTCj6ZbHFuLLPSvnCSypJwR77OON1MwDi
-   z0TujdtqDkYTknDnFAQw+tkv/7uBTczQSC9h7241Qiq5BE0+L4BR9wZWn
-   Q==;
-X-CSE-ConnectionGUID: /97gwTkSQZaP1X/gXgfiIw==
-X-CSE-MsgGUID: To0wbyJrQIStsj3F8cOkQw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="251879389"
-X-IronPort-AV: E=Sophos;i="6.27,246,1786978800"; 
-   d="scan'208";a="251879389"
-Received: from gmgwuk01.global.fujitsu.com ([172.187.114.235])
-  by esa8.hc1455-7.c3s2.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 13:45:34 +0900
-Received: from az2uksmgm1.o.css.fujitsu.com (unknown [10.151.22.198])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by gmgwuk01.global.fujitsu.com (Postfix) with ESMTPS id BE16EC023FD;
-	Wed,  2 Dec 2026 04:45:34 +0000 (UTC)
-Received: from az2uksmom2.o.css.fujitsu.com (unknown [10.151.22.203])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by az2uksmgm1.o.css.fujitsu.com (Postfix) with ESMTPS id 7EC3A8D828A;
-	Wed,  2 Dec 2026 04:45:34 +0000 (UTC)
-Received: from FCCLS0092175.localdomain (unknown [10.8.229.201])
-	by az2uksmom2.o.css.fujitsu.com (Postfix) with SMTP id 863191400F30;
-	Wed,  2 Dec 2026 04:45:22 +0000 (UTC)
-Date: Wed, 2 Dec 2026 13:45:22 +0900
-From: Kohei Enju <enju.kohei@fujitsu.com>
-To: Steven Price <steven.price@arm.com>
-Cc: kvm@vger.kernel.org, kvmarm@lists.linux.dev, 
-	Catalin Marinas <catalin.marinas@arm.com>, Marc Zyngier <maz@kernel.org>, Will Deacon <will@kernel.org>, 
-	James Morse <james.morse@arm.com>, Oliver Upton <oliver.upton@linux.dev>, 
-	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Joey Gouly <joey.gouly@arm.com>, 
-	Alexandru Elisei <alexandru.elisei@arm.com>, Christoffer Dall <christoffer.dall@arm.com>, 
-	Fuad Tabba <tabba@google.com>, linux-coco@lists.linux.dev, 
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, Gavin Shan <gshan@redhat.com>, 
-	Shanker Donthineni <sdonthineni@nvidia.com>, Alper Gun <alpergun@google.com>, 
-	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>, Emi Kisanuki <fj0570is@fujitsu.com>, 
-	Vishal Annapurve <vannapurve@google.com>, WeiLin.Chang@arm.com, Lorenzo Pieralisi <lpieralisi@kernel.org>
-Subject: Re: [PATCH v5 00/11] KVM: arm64: CCA: Prepare Realm memory management
-Message-ID: <aw-gmEGDyoOgs5ek@FCCLS0092175.localdomain>
-References: <20261130142534.219108-1-steven.price@arm.com>
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cbjj5xpZ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796186772; x=1796445972;
+	bh=jwGvTGU76cMFt4q0FGypKpIueuILB9GcLcrke9sGByI=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=cbjj5xpZIceiVi0ymXqrUaR/o7F6uYUyI1qIWwsBjTXbvpJeAe833cl8A4APIqDac
+	 kxGzlYhSpHnaOtgvAKSz35O4XBmoNyCxKEfJJI2KgvlSFokv6n856jjI292StBP9y+
+	 VHtcz9ICXS9mtWnf/VV3XtqWQ+pJLMxbnBwLsP9qVhHGk3NmVtnHzekO20gAyPUhWR
+	 tz+dYZBWFaLOTLy1EfLPnGKotV+SCzWJ1thfxcUZeEzOmiMx/ztPvhW5qtGgewsao/
+	 zavs1UDA55FFDxi3Bz7uVldW/cKCt2GxR/0stfIdGij2JqhcATGisIBreKoqNAr+xN
+	 nUOqfxHcNgyxg==
+Date: Wed, 02 Dec 2026 04:46:07 +0000
+To: Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, Fuwei Xie <12313607@mail.sustech.edu.cn>
+Subject: Re: [PATCH] platform/x86: huawei-wmi: Set battery charge thresholds through \SBCM
+Message-ID: <rHLpQpoXra-MOXt8YTeO3MnrlzC_7i3yQsP2cpqcX9We-1ncgcBUqMZPB2rzqOtuvN9GF_qIyWdxlI27FKvwvPrXPGQ4AeTLd964KQTYmKA=@protonmail.com>
+In-Reply-To: <gR5eRejUrFL8r_avvKgYV4tymr9pYj-ekkfPoBHzguyCAh2rG-LABv8fUn0FjEhllk4xzDNyBE259vwg4vEwTaM6mRM0VoBKNB2lV3c5kNU=@protonmail.com>
+References: <20261112-huawei-wmi-charge-mode-v1-1-89974ab1e859@protonmail.com> <gR5eRejUrFL8r_avvKgYV4tymr9pYj-ekkfPoBHzguyCAh2rG-LABv8fUn0FjEhllk4xzDNyBE259vwg4vEwTaM6mRM0VoBKNB2lV3c5kNU=@protonmail.com>
+Feedback-ID: 19860221:user:proton
+X-Pm-Message-ID: 3481bacfb3e32a3befd5990c1b8c0b2b48c22b9f
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,36 +65,30 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130142534.219108-1-steven.price@arm.com>
+Content-Transfer-Encoding: quoted-printable
 
-On 11/30 14:25, Steven Price wrote:
-> This series adds the memory management plumbing for CCA, building on the
-> basic RMM support [1]. Thanks to everyone who reviewed and tested the
-> earlier versions.
-> 
-> The patches introduce internal Realm VM state, prepare Realm stage-2
-> setup and teardown, and provide RTT mapping and invalidation helpers.
-> Realm memslots are restricted to the lower half of the IPA space because
-> the protected and shared halves alias each other. The final patch
-> connects the helpers to KVM's stage-2 MMU operations.
-> 
-> This is the memory management portion of the larger Realm host series.
-> Realm descriptor creation, REC entry and exit, activation, and the new
-> uAPI follow in the integration stack. This series alone does not enable
-> Realm creation.
-> 
-> The integration branch [2] includes Realm creation, REC entry and exit,
-> and the remaining host support on top of this series. The MM branch [3]
-> contains just this series.
+Hi Hans, Ilpo,
 
-Hi Steve,
+Another gentle ping on this patch.  It still applies cleanly to the
+current for-next (6fc627bda235) and review-ilpo-next (f09fec5a32d4);
+huawei-wmi.c hasn't changed since I sent it.
 
-I've tested the v5 integration branch on our real hardware, and I
-haven't seen any issues so far.
+Fuwei's power profile  series, now at v5 [1], is meant to go on top of
+it and will be rebased on it once it lands. This patch doesn't depend
+on any of the series' changes, so taking it first would mean only one
+rebase. Fuwei has also tested the fix, adapted to the new
+huawei_wmi_cmd(), on an NbF-XX: writing 75/80 moved the EC out of
+smart-charge mode and charging stopped as expected. I ran v4 of the
+series plus the adapted fix on my CREM-WXX9  [2] and got the same
+thresholds and EC mode.
 
-For the series:
-Tested-by: Kohei Enju <enju.kohei@fujitsu.com>
+Is there anything you'd like changed, or would you prefer a v2?
 
-I'd also like to review the series if time permits, but unfortunately
-I've only had enough bandwidth for testing so far :D
+[1] https://lore.kernel.org/all/C155DF63B372E25F+20261201144116.357623-1-12=
+313607@mail.sustech.edu.cn/
+[2] https://lore.kernel.org/all/Lctt9fo-NsAMla3nd_ry-cvQMz3Wpihli4EPJZgRd3m=
+bK7TZIOmd7Nx6H-dC9C0kT5NU0QaNOdNi8LfG7ZGDQUDT4bnteKs5ooIT_piOFYU=3D@protonm=
+ail.com/=20
+
+Thanks,
+Eren
