@@ -1,96 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225526;
-	b=AWTbDGxeX+tJujpk5OpPoxtL4LLx9ylmtGpuU/YYIaRkX377mxLck0qAaOkl1vSdPw2T
-	 ZtZXkuvtraKmURG5+WWaFqLI6dP3BPAtA0iF0umxcz2krDWyGV8PQEV81jOJZlY2NqZRd
-	 8GafUZeSI4zZplT3Ak1L74Gg52lFOmwav3jrPHrjNsraO1UOUVi8yVJ8dkQlxCFjpwPio
-	 U9HRnpXWuYiDScv7dZDeoqm2fkGFN0K0xNEY1E+8pZM4z5f9jbdekn84q5OK6x9AvcCsb
-	 ZqxOs+Ak5Afx8ms7BVsbq7l20J6oaJ5rM7yUVS2JRSSx8NcEtOGJipPjZ9BHhorazlg==
+	t=1796225572;
+	b=NBbla5Jk03jDGOFbzUQeTDbVGRYqZ9GciQgmSYGhcfCNa9uTMAQ0yTKW7hJ2KzbkIaJD
+	 hnpcgiJauztkV7fR4StMg3+m/3I4PiJTT7kvaJrTawmUNCpV4wP7ytO6LZmjiNC292eU9
+	 MIbb/h3Y4cfrXTNVRP4UJ9zgeyULrXDYzcu3k0BGUBf1yb5aIJok+P1b7jQwbysyxeACV
+	 Y99j9Eb1gJCcs4x677FLkAAc+W+U1j3qBVyygu4ZbXJCdez3NaSai+3nRmuNRN+USHM5s
+	 nk5gLaceyp9vvjgGxpBfWsqf6KVQrBbBAMqN46AMA0ZuRMSQCznjRVUwG3TM5aVR+8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=wLlOt5BqAudSBvCLwms4UVeNEtVGtQJzGXsy/KkAsNQ=;
-	b=rE7vn112pZAwNf1tA0VZCr1JmLcXYm1rgy7VuAM80ho0miB+jUds0sn2exBklVf6nYeg
-	 AKpdkckgR4NVX8wpEvDXnd2UudqiYFz5ZiuclsN/Qq2jIu83S2ENnnXBJ/nIar4/mh35l
-	 OyHSOAthSvCl8Y7VQjI+zC5V3vvMul1gf/PbWDg5ufF2InZBOwB0JDlgjri3FgIuxOTTB
-	 WnEnD90GHXVnlRl0r9OusHwFflb9WxN4xyjUNHt+eZPXonHMCkDeBLARFyVXcsu2t3MgI
-	 lxYTp041EFrT1+UyRghPrsFE9WzW+u7g++q9WJEXp6zsaOWAzobjYzDC8ZC0mL0p5/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225572;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=jP6b7TpfEFH0Su8VEue+WEMFG26AcqFfaPYWI5kpYeg=;
+	b=aQTi3dQqtPUpa/itJEgAIsCs8RVjd0npllNxF1yoxSc1aWS+pr4FTeLofpTbEkPe8qr7
+	 IQ8DG5yIdJ3lKnBeCH36nAuxAGCHdfZFmZoYIoUAnsOtVjQ4i4cHEK/8vpADV3xq2V8SF
+	 XamETon0Wv1apOjSfQMJYrdkZxgy1RiG3S2s7jPk6gDZ+x6V6HmrmShUO84yDYUdgGsTy
+	 eckkZQOo2kDP5sFaLstEAuhPFgg1RVsIJGsze46j3ADCJHKIfgHOQEE45bYEquJYvJSNb
+	 afAmvQyOYW/oHZVq2ctNJ2g4rVwtGEI4Bb1icd70cDMDF+BUbgekhbtoWU6WoecQLag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g+dp/QUl";
-	arc=none smtp.remote-ip=74.125.82.173
-Received: from mail-dy1-f173.google.com (mail-dy1-f173.google.com [74.125.82.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fvHVAbP/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9CA8606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:32:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9CA8606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9277A606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:32:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g+dp/QUl
-Received: by mail-dy1-f173.google.com with SMTP id 5a478bee46e88-3866a784546so18317132eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:32:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796225525; x=1796830325; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wLlOt5BqAudSBvCLwms4UVeNEtVGtQJzGXsy/KkAsNQ=;
-        b=g+dp/QUlXYqCGFGm6gPKQ4nVC9oTMYuwIin2lcvQF4EsnyahCHCfXEXsE0Rmx5NiQg
-         AY/sMcBjStf6G6N40rHDfRx4PGY6z0IB/OQRBDYLYg5hG6Uk2wnuY2SpbsOG6/Shz4je
-         vprBUF4J02+LCe4SUb4vTGTfYitbqZedNbhRVsB/4qSdzcBgIR5zKDPqD+eXH6t2FkcH
-         s0kkFIdUK90NvgF5Tn0Oco/nFRKga02KxwPY45KRTzcjlehd9zaPlzLhWcRNtOQFkd6G
-         nDerg6cSpYT9VMDm1kdpH7LUjb77kKP+N06vBXI1JEpOK1q85PwxSyuqHCW2p5PshD2A
-         YzSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796225525; x=1796830325;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wLlOt5BqAudSBvCLwms4UVeNEtVGtQJzGXsy/KkAsNQ=;
-        b=crUAYFPAYyF9vUopumJMXJcP9dx2HCR4K7aW6FZ2hDus2qtK6mJ04y9LQOLDHKilUw
-         /TfRyIxu4KUlkgbSY/DZ4cWkuYnZ9iYi8F8Ry8JzUKsVK1woV5VpYl45mfEIgRqt2k/3
-         tntKNp4OHo53aLw9sKkG4BGsutTQ4IyYXTFiJGKDAbbxB9Jq1zryauFjqm+Msh38Ssqz
-         3qgzlJ4TlD0JeqT9r0I+dyzqFXoxXRBBEQEuEVRGQNk4YgO41RPbWCZRb1wM2eF2rBCH
-         LP2NtxzZpCSUbQWHjhj1jQWdeGtPn+1+U2emY9PdiTPtoMYVpG/+dY2gJdsj+gjVWNhB
-         5zxQ==
-X-Forwarded-Encrypted: i=1; AL+hErGAMm7ozernuDHaosbk5CbtEKmb/GgGx+076ufScC1AXdOORtkcQ3O5XJLr4eb6ZzI6Md58mDo217CNkwY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Uzbv8GVEjf5/MeREDWbekcrL7VVNu2IqljrUY1i9ecSSFCjYl
-	qrTz+mG+JQY02Sl9bhykLUXMDRVgBksBMmQK9aETUjW8Qv18NeYkAN6F3fg0xw==
-X-Gm-Gg: AZFdTZdTJIqTqnTgKT166mhQ3M9wO6wqKBX7NmRFAxqj+c59/umomCs8R7TU7Lrim8K
-	E/M8kLxiQhMJZ/54trbar341rMzUOF20O/VBueqkkg1DvyTbCHSl+Vm4VXinUrXU36PAm3RQNeP
-	0TVQ7Atzn7KKs13D+w2iwdeXowRS6+N+Pyf9xqenI8s0PmgZcuVkfm7lGSO7xtRzkgupxt+1169
-	kq8QrtVegIP+uPXqNLQauueIzox5lt4+XnG6Hlt+TK0lizAaQZQ1oSqKltRSr/x07ZDCKhVBAOd
-	78NkB7IljVEE3eAyNR0WWnf4pE95U1XUU0FMOFJxb7wwrVNFJJu/qwqSqJXbFu5nhyS3E6iLhVJ
-	hm9PLFV3/hNBy1BdSZ1EpJw3wr9wv7OyiANizUgLKSNYA0qGxBYzkwU4qj2DT2Oq6c3OlrbiWnI
-	HkrhYyo0pkFebVwoLbaKmzl88u0RFnjtpfqPms9ps32lYRZIcXMEkjZ6gDodi0xUQqBAEUoYNQa
-	qUSxnwBdzjXzFg0hP2sJSZEr1dQiIFO3fWwk6Sh16qwK8ILYSjMkAj3a5LcpuyIieG7vsgOubGd
-	3lgVyPhpceryQYpM+STsEawZ0lSkXIyLp8jXTek2d0+F6N8dJ5+oVuU7KgFcWeQ2E155FLwc03G
-	LnVv6WW+P+POYqg==
-X-Received: by 2002:a05:693c:60d4:b0:369:fe81:a575 with SMTP id 5a478bee46e88-3857111f203mr49152198eec.35.1796225524324;
-        Wed, 02 Dec 2026 07:32:04 -0800 (PST)
-Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7fc3sm106507398eec.8.2026.12.02.07.32.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:32:03 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
-	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
-	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: rppx1: Validate and process a copy of the parameters buffer
-Date: Thu,  3 Dec 2026 00:31:37 +0900
-Message-Id: <20261202153137.701735-1-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fvHVAbP/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E25B61F0092B
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:32:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225571;
+	bh=jP6b7TpfEFH0Su8VEue+WEMFG26AcqFfaPYWI5kpYeg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=fvHVAbP/yRwu4gNDnYqBxwVq099Orx3W0dXJjy7F/GLkeDk+HknAl3xA5Tnl9I94S
+	 4AnmG87Gt/Q3PgNSt3KVJmX9dGzNLmr2rphV5gyAbqp8yyF5g1hc3/CXpYx+dNOmiq
+	 ElhMFsnSSdZTdqQ6fbyFM0vyaSDkH2ZHUL2Eu6YOtwnI1eRswiZmbY039mJ9nI3KlQ
+	 CY6YDF8X8CxsqjBEdeNP1d7GNMp2qQdX8zUoKwe0eQHb4VXxr2xwoZIzByOx0iJlH/
+	 Jo+1h9k8VUPG1wRpoNqO9R4Gbiyk+8Pyr0jtxVVaQLH9tK8OMEF0YfzJkQAx0O1Ewm
+	 Q7KaqKopu+VIw==
+Received: by mail-lf1-f53.google.com with SMTP id 2adb3069b0e04-5c10dc41270so13644573e87.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:32:51 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErE18YymT/TsN4221kwE6Y+Rev3srn1q+dYVBXIv2l60AhtklBwXDX3dm37DHLXOFhg8Uk+nktK5ckLuzKA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+NFem8l3opAmg88VDjJpW/ZPXuN/OjsPG80l5h5HS2/n6ynLSu
+	mdjho+5V+B8HATbay/iKDrQVQMnu2x/Uqg6XoFaWuU6PBgbA/DT2AZkMOvtY9JWMTVt9M6kcHHp
+	BCZnWpUZcP9nFXMKds9xSwQ3ZpWkOMYg=
+X-Received: by 2002:a05:6512:3401:b0:5c1:5b62:8bc8 with SMTP id
+ 2adb3069b0e04-5c36e6c053cmr690540e87.35.1796225570267; Wed, 02 Dec 2026
+ 07:32:50 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,123 +59,140 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20260923022511.24932-1-navonjohnlukose@gmail.com>
+In-Reply-To: <20260923022511.24932-1-navonjohnlukose@gmail.com>
+From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+Date: Wed, 2 Dec 2026 16:32:37 +0100
+X-Gmail-Original-Message-ID: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
+X-Gm-Features: Aa3M54ryO3QosdUtvG0CwahBBXQqgXRtHl0cvtbiWFt3TkbYaHO9PdIuNRW3NfQ
+Message-ID: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
+Subject: Re: [PATCH] PCI/PM: Skip the suspend_noirq config save if runtime-suspended
+To: Navon John Lukose <navonjohnlukose@gmail.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
+	"Rafael J. Wysocki" <rafael@kernel.org>, Mika Westerberg <mika.westerberg@linux.intel.com>, 
+	Mario Limonciello <Mario.Limonciello@amd.com>, linux-pci@vger.kernel.org, 
+	linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: multipart/mixed; boundary="0000000000000d84390661a85b3b"
 
-rppx1_params() validates the parameters buffer in place and then walks
-it again to process the blocks. The buffer comes from a vb2 queue that
-supports VB2_MMAP and VB2_DMABUF, so userspace can keep a mapping and
-modify the content while the driver is using it.
+--0000000000000d84390661a85b3b
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Everything that was validated can therefore change before it is used.
-The loop in rppx1_params() reads data_size again on each iteration and
-advances by a header.size that it reads again, so a larger data_size
-makes the driver read past the end of the buffer, and a header.size of
-0 in a block that is not handled keeps the loop from advancing.
-v4l2_isp_params_validate_buffer() itself reads data_size more than once.
+On Wed, Sep 23, 2026 at 4:25=E2=80=AFAM Navon John Lukose
+<navonjohnlukose@gmail.com> wrote:
+>
+> pci_pm_suspend_noirq() saves config space unconditionally when the driver
+> of the device has no PM callbacks, which includes unbound devices.  If
+> such a device is runtime-suspended, the bridge above it may be in a
+> low-power state with the link down.  Depending on the platform, the
+> config reads then either hang the CPU or return all ones, which overwrite
+> the snapshot taken at runtime suspend and are written back to the device
+> on resume.
 
-The other users of the v4l2-isp helpers, rkisp1, mali-c55 and c3-isp,
-copy the buffer first and only use the copy. Do the same here.
+In the first place, there was a time when unbound PCI devices were
+never runtime-suspended.  There even are comments in the code to that
+effect.
 
-Fixes: b562e72bdb98 ("media: rppx1: Add framework to support Dreamchip RPPX1 ISP")
-Cc: stable@vger.kernel.org
-Signed-off-by: Hyeonjun Hong <hyeonjunhong330@gmail.com>
----
-How this was found and tested:
+This must have changed at one point, I'm not sure when.  [Which means
+that the comments mentioned above are stale and need to be updated.]
 
-- Found by comparing the callers of the v4l2-isp helpers, with the help
-  of an LLM (Claude). Same review pass as
-  https://lore.kernel.org/all/20261202151718.694973-1-hyeonjunhong330@gmail.com/
-  but independent of that series.
-- I do not have R-Car hardware. Tested only in a userspace model that
-  compiles the unmodified function bodies of rppx1_params() and the
-  v4l2-isp validation helpers with AddressSanitizer, while a second
-  thread flips data_size in the shared buffer.
-  Before: heap-buffer-overflow READ of size 2 right after the buffer,
-  in v4l2_isp_params_validate_buffer(), within the first second. I
-  could only reproduce it at -O0; at -O1 the compiler merges the reads.
-  I have not checked how many reads the arm64 kernel build ends up
-  with.
-  After: 400 million iterations without a report.
-- Compile tested for arm64 with W=1.
-- Not tested on hardware.
+But if they are now allowed to runtime-suspend at least sometimes, it
+is better to simply runtime-resume them upfront during system suspend
+because dealing with suspended unbound devices during system suspend
+(or hibernation for that matter) and resume properly would require
+more work than just avoiding to save their config spaces.  Which means
+something like the attached patch (please test).
 
-This conflicts with "[PATCH 0/7] Introduce v4l2-isp reset buffers",
-which changes the same function. I can rebase on top of it if that
-series goes in first.
+> Skip the save if the device is runtime-suspended, as pci_pm_freeze()
+> does, since pci_pm_runtime_suspend() has already saved the config space.
+> Use pm_runtime_status_suspended(), because runtime PM is disabled by the
+> noirq phase and pm_runtime_suspended() would always be false.
+>
+> Fixes: 931ff68a5a53 ("PCI PM: Restore config spaces of all devices during=
+ early resume")
 
-The copy is allocated per call to keep the fix local to rppx1_params().
-The other drivers allocate it once in buf_init; that would need a
-change in how rcar-isp and rppx1 share the buffer, which I can do in a
-follow-up if preferred.
+No, it's not this one.   This commit is from March of 2009, before the
+introduction of runtime PM.
 
- .../platform/dreamchip/rppx1/rpp_params.c     | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+> Cc: stable@vger.kernel.org # v6.19+
+> Signed-off-by: Navon John Lukose <navonjohnlukose@gmail.com>
+> ---
+> Found on a Lenovo Yoga 83KF (Arrow Lake-H).  A driverless O2 Micro SD
+> reader at 57:00.0 with power/control=3Dauto lets its root port 00:1c.0
+> runtime-suspend to D3hot.  The port then swallows the ECAM reads in
+> pci_save_state(), and the forward-progress watchdog raises a fatal machin=
+e
+> check at the ECAM load in pci_mmcfg_read().
+>
+> The same port returns all ones for CF8/CFC reads.  A local quirk hid the
+> reader's extended config space so the save did only those reads, and it
+> was tried once on each kernel.  The unpatched kernel still died, and the
+> patched one resumed with no "restore config" writes for the reader.
+>
+> !pci_dev->state_saved would only work for one cycle per boot, because
+> pci_restore_state() clears it and pci_pm_runtime_suspend() does not run
+> again for a device left in RPM_SUSPENDED.
+>
+> Stable starts at v6.19 because the fix relies on a2f1e22390ac2 ("PCI/ERR:
+> Ensure error recoverability at all times").  Older trees still return
+> early from pci_restore_state() when state_saved is false, so a backport
+> there also needs "pci_dev->state_saved =3D true;" on the skip path.
+>
+> Tested on 7.2.5 with the root port in D3hot, three suspend/resume cycles
+> in one boot.  The unpatched kernel dies on the first.  W=3D1 and sparse
+> clean.
+>
+>  drivers/pci/pci-driver.c | 10 +++++++++-
+>  1 file changed, 9 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
+> index e16aa59dd..bdc8bad57 100644
+> --- a/drivers/pci/pci-driver.c
+> +++ b/drivers/pci/pci-driver.c
+> @@ -915,7 +915,15 @@ static int pci_pm_suspend_noirq(struct device *dev)
+>                 return pci_legacy_suspend_late(dev);
+>
+>         if (!pm) {
+> -               pci_save_state(pci_dev);
+> +               /*
+> +                * The bridge above a runtime-suspended device may be in =
+a
+> +                * low-power state with the link down, which makes the de=
+vice's
+> +                * config space inaccessible.  pci_pm_runtime_suspend() h=
+as
+> +                * saved it already.
+> +                */
+> +               if (!pm_runtime_status_suspended(dev))
+> +                       pci_save_state(pci_dev);
+> +
+>                 goto set_unknown;
+>         }
+>
+> --
+> 2.55.0
+>
 
-diff --git a/drivers/media/platform/dreamchip/rppx1/rpp_params.c b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-index 44b0c2e673b7..241b92366a9d 100644
---- a/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-+++ b/drivers/media/platform/dreamchip/rppx1/rpp_params.c
-@@ -5,6 +5,8 @@
-  * Copyright (C) 2026 Ragnatech AB
-  */
- 
-+#include <linux/slab.h>
-+
- #include <media/v4l2-isp.h>
- #include <media/videobuf2-v4l2.h>
- 
-@@ -49,13 +51,20 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 	if (ret)
- 		return ret;
- 
--	cfg = vb2_plane_vaddr(&vbuf->vb2_buf, 0);
-+	/*
-+	 * The buffer is shared with userspace, which can modify its content
-+	 * at any time. Validate and process a copy.
-+	 */
-+	cfg = kmemdup(vb2_plane_vaddr(&vbuf->vb2_buf, 0),
-+		      vb2_get_plane_payload(vb, 0), GFP_KERNEL);
-+	if (!cfg)
-+		return -ENOMEM;
- 
- 	ret = v4l2_isp_params_validate_buffer(rpp->dev, vb, cfg,
- 					      rppx1_ext_params_blocks_info,
- 					      ARRAY_SIZE(rppx1_ext_params_blocks_info));
- 	if (ret)
--		return ret;
-+		goto out_free;
- 
- 	/* Walk the list of parameter blocks and process them. */
- 	block_offset = 0;
-@@ -63,7 +72,6 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 		const union rppx1_params_block *block =
- 			(const union rppx1_params_block *)&cfg->data[block_offset];
- 		struct rpp_module *module;
--		int ret;
- 
- 		block_offset += block->header.size;
- 
-@@ -107,13 +115,16 @@ int rppx1_params(struct rppx1 *rpp, struct vb2_buffer *vb, size_t max_size,
- 			dev_err(rpp->dev,
- 				"Error processing RPPX1 block type: 0x%04x\n",
- 				block->header.type);
--			return ret;
-+			goto out_free;
- 		}
- 	}
- 
- 	/* Trigger update of shadowed registers after frame is done. */
- 	write(priv, RPPX1_RPP_HDR_UPD_REG, RPPX1_RPP_HDR_UPD_REGS_GEN_CFG_UPD);
- 
--	return 0;
-+out_free:
-+	kfree(cfg);
-+
-+	return ret;
- }
- EXPORT_SYMBOL_GPL(rppx1_params);
+--0000000000000d84390661a85b3b
+Content-Type: text/x-patch; charset="US-ASCII"; name="pci-pm-no-driver.patch"
+Content-Disposition: attachment; filename="pci-pm-no-driver.patch"
+Content-Transfer-Encoding: base64
+Content-ID: <f_mx6a4mf40>
+X-Attachment-Id: f_mx6a4mf40
 
-base-commit: 62dfd7c0e599b6f02392b117ee77a070796ad765
--- 
-2.34.1
-
+Rml4ZXM6IDg5NGY0NzVmODhlMCAoIlBDSS9QTTogUmVpbnN0YXRlIGNsZWFyaW5nIHN0YXRlX3Nh
+dmVkIGluIGxlZ2FjeSBhbmQgIVBNIGNvZGVwYXRocyIpCi0tLQogZHJpdmVycy9wY2kvcGNpLWRy
+aXZlci5jIHwgICAgNCArKy0tCiAxIGZpbGUgY2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAyIGRl
+bGV0aW9ucygtKQoKLS0tIGEvZHJpdmVycy9wY2kvcGNpLWRyaXZlci5jCisrKyBiL2RyaXZlcnMv
+cGNpL3BjaS1kcml2ZXIuYwpAQCAtNzM2LDYgKzczNiw4IEBAIHN0YXRpYyBpbnQgcGNpX2xlZ2Fj
+eV9yZXN1bWUoc3RydWN0IGRldmkKIAogc3RhdGljIHZvaWQgcGNpX3BtX2RlZmF1bHRfc3VzcGVu
+ZChzdHJ1Y3QgcGNpX2RldiAqcGNpX2RldikKIHsKKwlwbV9ydW50aW1lX3Jlc3VtZSgmcGNpX2Rl
+di0+ZGV2KTsKKwlwY2lfZGV2LT5zdGF0ZV9zYXZlZCA9IGZhbHNlOwogCS8qIERpc2FibGUgbm9u
+LWJyaWRnZSBkZXZpY2VzIHdpdGhvdXQgUE0gc3VwcG9ydCAqLwogCWlmICghcGNpX2hhc19zdWJv
+cmRpbmF0ZShwY2lfZGV2KSkKIAkJcGNpX2Rpc2FibGVfZW5hYmxlZF9kZXZpY2UocGNpX2Rldik7
+CkBAIC0xMTE0LDggKzExMTYsNiBAQCBzdGF0aWMgaW50IHBjaV9wbV9mcmVlemUoc3RydWN0IGRl
+dmljZSAqCiAKIAlpZiAoIXBtKSB7CiAJCXBjaV9wbV9kZWZhdWx0X3N1c3BlbmQocGNpX2Rldik7
+Ci0JCWlmICghcG1fcnVudGltZV9zdXNwZW5kZWQoZGV2KSkKLQkJCXBjaV9kZXYtPnN0YXRlX3Nh
+dmVkID0gZmFsc2U7CiAJCXJldHVybiAwOwogCX0KIAo=
+--0000000000000d84390661a85b3b--
