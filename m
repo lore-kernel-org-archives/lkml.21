@@ -1,58 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.164
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204248;
-	b=vBPPYQkyfKUyAwchVGkntwd49rit9RDgitiANiFGtwmKxCXq1JoVPNy7K10o9xtw2hrf
-	 NqUOC82CZM+yZQI8ZJGL9ORSiHC8TJt+TR/aLrYUrQZmBCUrQHbZ0ZCxKEr0Ii6LwPZ/b
-	 3Jq89zi4wMbAS5u9aae/8RqymqPBB1jH4FnoN3uFO3GDXmy4h3ufMcm12FMUvLGvgojhL
-	 lxsr+LssBn/XaaIkacUk5DC40AokkKu7bwbC4fQZoVjp5bk3/nrmUkvjpY3T1oGanvYdw
-	 kS7AFBp3Hu9q6YyOl0eCSKc5vg9IYzX1HtlFGVPNI7kvKX6fec3DA+zKqExP1bJAANQ==
+	t=1796204259;
+	b=NeSm5DApTuemmQkYJcOvF/8XW/g3gz6EpBUHNDyDLBrdApMbXO9q1N7+zwuiCTXuzwPj
+	 ASXFZaGs/gI5x6VaSf/QXVwbV9JYJtfGrShmYJneSGiAsD1E/Zy3k6MyGi1GTNodOLvxi
+	 eVuZSB9pt7Bcugb+u89535gd0PM7rQfOctGoF0ah7SdVuTbiKtgnCCUeqX6AOSU76yTyj
+	 w2dgzFHsyJKBI5ZpbrVaT9zgHrI84Up8loFkP526ixDIFckxcQu/8nsbViwPE8ThlOxjq
+	 sKbqwszPo/U58vGnCgIWZXKX9KEKRYIBNn6nKwjBsC9nrlwZaTwpuiMXh72J31PnRjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204248;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=zD7HRHmFDRR0eCef9A3a14Jf6qExzTTX4Xappx3Ox90=;
-	b=5JTxUNG8JKTXVcOVsJON8Omb0kKGmXgJvx26MFUf0KjP1AsJdLo7A8JZFZ/cnyJaOUxk
-	 hsdoZuNudESY4I9T49tqeDb2Uo42o2380KdE6JlnOpFQ0+tibjqX2/Zm6rgWDKLtKep2O
-	 OG6A7WHlyGN14MLJ0lu3yXVZTDOZdL6FxSnidEPpjljm+JLxP8wbvtW+wWrrCREuRVJiA
-	 /O54lVsUq52MU+qAC5UvGaWocNcaQJQkixOLYJQd6WAlbNy+85TLRwvdb5U2VXVCyQC4O
-	 YD1PabqRBn+9CrLn8YkjD0FObuC3U4YeZRkNVIH7NshbDsIEUJHFEdRkbM/lkQFt1lQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204259;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=HmAN//DK/U4i+R6NVp7ZC4uZpisn2JxwdVnXRkpUtAQ=;
+	b=V+OxlJhG3iD2OC+rsy9dbs/XtgFhhPT3t8AGZwNTgITXkSazhGHqP73rWImrzjN5++9X
+	 C+e1M/2T5YCW3Eu1cncWB86iF+NWGgCPSAmaUcnoAH0hd331LrtKG1Oxu+SCcRnwSn2Dm
+	 nNlK9fFH1LSVP2oTAe+fZTkY7+eLvWeB9ZSg1KzdZ7YsK4Q/EyE7JvnfVSqddjCmVACn1
+	 jWZJ+aprRUZcw2UhtkOh+HyPNWg+yGD4eIJTTKktjsaI7kVedzTmSjQZRqiLDzk7Hcrjh
+	 ElPOoalxGo+msPD0d+tqLpLIyOUTeXbjKd79wACMW7CTkLC8YuPMiPjSq7pXJh8AfsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wss1+Bfy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=ECfFWCr2;
+	arc=none smtp.remote-ip=91.218.175.164
+Received: from mta0.migadu.com (out-164.mta0.migadu.com [91.218.175.164])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CE90606A325;
-	Wed,  2 Dec 2026 09:37:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFE3E606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:37:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFE3E606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Wss1+Bfy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 426DB1F008A0;
-	Wed,  2 Dec 2026 09:37:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204247;
-	bh=zD7HRHmFDRR0eCef9A3a14Jf6qExzTTX4Xappx3Ox90=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Wss1+BfyzaqlV0BlcyLW/johNgphjwUcvE0+k4ZArlqNWO7vaAj6xQUJ875dmn6bc
-	 b8ezJfpll8sMlfd0UvVstzno+oFd3OZUfnH3mJ6myYgquxGu4x9Jz3bImghEeMs2RE
-	 i4wQRALIBEEEg8PRtd92DOn3+n+MpZGxk2OdiK7HtsMFOYDubENwvtaoPDkUaNOMgj
-	 k5hcg7jyWlAqrtes8cPwFYNnwTMv59LvvmKtNhY1AbB/j2NiIwiRtiM58c+6zReysn
-	 BRXZeiLUrwOnK9FJYdLmqaKTWzrlhPzl8NXSHNrqlf9oTGRptcCsJ7Wj2G0WhDXfRZ
-	 2KluWmExoeMYA==
-Date: Wed, 2 Dec 2026 10:36:39 +0100
-From: Joel Granados <joel.granados@kernel.org>
-To: Linus Torvalds <torvalds@linux-foundation.org>
-Cc: Kees Cook <kees@kernel.org>, Alexey Gladkov <legion@kernel.org>, 
-	David Laight <david.laight.linux@gmail.com>, Wen Yang <wen.yang@linux.dev>, 
-	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-fsdevel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH RFC 1/9] sysctl: Add struct ctl_table_tmpl as a distinct
- template type
-Message-ID: <aw_Z0mTMuhQb7W2w@hobbes>
-References: <20261126-lklm-sysctl-ctx-flatarray-v1-0-d7fc9cc9b03e@kernel.org>
- <20261126-lklm-sysctl-ctx-flatarray-v1-1-d7fc9cc9b03e@kernel.org>
- <CAHk-=wir6u-wFF8+V6DZTqJUsgvRrSpkZ_FV9QcK58G-b1N7bA@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=ECfFWCr2
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=kp6LulVeqT+56i7+zaQh9Il62VI3Q/VDZ8MzZJEj3Rg=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796204255; v=1; x=1796809055;
+ b=ECfFWCr2mIhDWNvnAFqGABVvPWTLIGKWMeLqP7jVfQa9m8FkB19NsL6f6Kzes+rKT4KBV8Hy
+ 30x2lXyr7cRvN64lTub15aq0GAOFMJIZnqqogmZuXeSmEhePQMkv2iKB7u5QeZE0KtViAuwpSlT
+ tAgWssMZhkWSqI56Y+BSp40jka8f4MkdcacuBA1r8RLVsOZBwpbeIcZW79n/xuQTmHv+Mn9k3MF
+ AcRxY59XyGls7WKvUry3j92a4FZ62DmdyszqeQbG28v9QR5E39xeRZNS01StmvGPYBg9uLBfyNI
+ 4AMdVUpN3/HKU63q/i2VrcbwVA2RzUWNDvtYR58S/vPBQ==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 88a102169f687c89;
+	Wed, 02 Dec 2026 09:37:35 +0000
+X-Mizu-Trace-ID: 88a102169f687c89
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 17:37:32 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 19/25] docs/zh_TW: process: sync coding-style.rst with
+ the English original
+Message-ID: <aw_m3FqQFOEu5GVi@wyuan.org>
+References: <20261123110217.170025-1-chenyou910331@gmail.com>
+ <20261123110217.170025-20-chenyou910331@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,105 +69,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="shzvw6gp52lynawk"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <CAHk-=wir6u-wFF8+V6DZTqJUsgvRrSpkZ_FV9QcK58G-b1N7bA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123110217.170025-20-chenyou910331@gmail.com>
 
+On Mon, Nov 23, 2026 at 07:02:10PM +0800, Chen-Yu Yeh wrote:
+> The translation is marked "update to
+> commit 323fa4b9608b ("Documentation: Fix syntax of kmalloc_objs example
+> in coding style doc")", but that commit only touched the memory
+> allocation examples.  A comparison against the current English text
+> shows the rest of the file never picked up a number of earlier changes:
+> 
+> - add the loop braces example from
+>   commit 1dbba2cf30c9 ("Documentation/CodingStyle: Add an example for
+>   braces")
+> - add the 80-column wording from
+>   commit bdc48fa11e46 ("checkpatch/coding-style: deprecate 80-column
+>   warning") and drop the old "strongly preferred" sentence
+> - add the boilerplate kernel-doc paragraph from
+>   commit e5880f95a979 ("docs: process: discourage pointless boilerplate
+>   kdoc") and use the doc_guide reference and tools/docs/kernel-doc as in
+>   the original
+> - drop the net/ comment style removed by commit 82b8000c28b5 ("net: drop
+>   special comment style")
+> - add the EditorConfig paragraph from commit 5a602de99797 ("Add
+>   .editorconfig file for basic formatting") and the clangformat
+>   reference from commit e3b10a02ca2f ("Docs: Move clang-format from
+>   process/ to dev-tools/")
+> - add the function-like macro guidance from
+>   commit 6813216bbdba ("Documentation: coding-style: ask function-like
+>   macros to evaluate parameters")
+> - use <linux/dev_printk.h> as in commit c04639a7d2fb ("coding-style.rst:
+>   trivial: fix location of driver model macros") and add the dev_dbg
+>   guidance from commit 5c7944ca7b13 ("coding-style: Add guidance to
+>   prefer dev_dbg")
+> - point to array_size.h, stddef.h and minmax.h instead of kernel.h as in
+>   commit 197bbebd2581 ("docs: Update documentation to avoid mentioning
+>   of kernel.h")
+> - translate section 22 "Do not crash the kernel" from
+>   commit 1cfd9d7e43d5 ("coding-style.rst: document BUG() and WARN()
+>   rules ("do not crash the kernel")")")
+> - use the talk title "Kernel CodingStyle" from
+>   commit 775a445d9a63 ("coding-style: fix title of Greg K-H's talk")
+> - remove a duplicated overflow sentence in section 14, link
+>   memory-allocation.rst through its label instead of the zh_CN path,
+>   and render "zeroed array" correctly
+> - retranslate sentences whose meaning had drifted: the "deliberately
+>   broken" example, the trailing whitespace and patch series note,
+>   accessor functions, dev_dbg()/VERBOSE_DEBUG, the inline maintenance
+>   trade-off and the "!!" construction for bool
+> - restore the English inline literals (double-indenting, help
+>   readability, one err bugs, classes, ...) and the English convention
+>   block in section 16, each followed by a Chinese rendering
+> - fix cntusr(), GW-BASIC and Dennis M. Ritchie
+> - localize terminology (屏幕→螢幕, 嵌套→巢狀, 操作符→運算子, 補丁→修補程式,
+>   協議→協定, 設備→裝置, 分配→配置, 優先級→優先順序, 體系結構→架構, ...)
+> 
+> update to commit 323fa4b9608b ("Documentation: Fix syntax of
+> kmalloc_objs example in coding style doc")
+> 
+> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 
---shzvw6gp52lynawk
-Content-Type: text/plain; protected-headers=v1; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-Subject: Re: [PATCH RFC 1/9] sysctl: Add struct ctl_table_tmpl as a distinct
- template type
-MIME-Version: 1.0
+Nice job!
 
-On Thu, Nov 26, 2026 at 09:04:40AM -0800, Linus Torvalds wrote:
-> On Thu, 26 Nov 2026 at 03:47, Joel Granados <joel.granados@kernel.org> wr=
-ote:
-> >
-> > +/* Template version of struct ctl_table. Used for registering ctl_tabl=
-e templates */
-> > +struct ctl_table_tmpl {
-> > +       struct ctl_table t;
-> > +};
->=20
-> So I really don't like members named 't'.
->=20
-> I see why you are doing it, but maybe you aren't aware that we already
-> enabled ms-extensions, and you can actually use *unnamed* structs in
-> templates.
->=20
-> So you can do
->=20
->     struct ctl_table_tmpl { struct ctl_table; }
->=20
-> and that gives you a new type that you can use without any "t." kind
-> of thing, but is still distinct from 'struct ctl_table".
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
-That looks cleaner; I'll try to use it for the V1.
+Thanks.
 
->=20
-> Note: being unnamed is very convenient in some situations, less so in
-> others. If you actually then want to access not the individual fields
-> (which is very easy), but get from the template to an actual "struct
-> ctl_table", you'd have to use some explicit helper wrapper, something
-> like
->=20
->    static inline struct ctl_table *template_to_inner(struct ctl_table_tmp=
-l *a)
->    { return container_of(&a->procname, struct ctl_table, procname); }
->=20
-> or whatever.
->=20
-> Honestly, right now you seem to do something really ugly: you have
-> that 'template', but then you hardly ever *use* it as anything but a
-> top-level interface, and you turn it into a 'struct ctl_table *' very
-> early. And that looks like it's done exactly to avoid the whole
-> messiness with the 't' member - but it also measn that internally that
-> "template" has lost almost all meaning, and it looks like a regular
-> ctl_table.
-
-I used the ctl_table_tmpl type as a way for the caller to signal the
-type of registration. I agree, it is superficial. And the caller already
-signals it buy using the template registration function.
-
->=20
-> Maybe that's fine. But it feels like the template is less of a real
-> template than just a wrapper that is only used at the top-level
-> wrapper and then never again. That does *not* work well if you were to
-> add a few extra fields to the template (that is then *not* in the
-> struct ctl_table. because they are only used to set it up). Hmm?
->=20
->               Linus
-
-Thx for the review.
-
-I'll either remove the template altogether and just have a ""context"
-registration function that accepts two ctl_table and inits the context
-or I'll make more use of the template in sysctl core as I might have
-missed an advantage to having the template within the sysctl core.
-
-Best
-
-
---shzvw6gp52lynawk
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQGzBAABCgAdFiEErkcJVyXmMSXOyyeQupfNUreWQU8FAmsP5pMACgkQupfNUreW
-QU+3ewv/ZF8UXw+ghOokDd4QECIvblmO2MzsVAUWRrEYPSoc9PhjL3EAggfdHfaV
-+Lo7TAY3mStJ22HvZaSIpeuLxhguTXVx1V8CacDHIXxDYY5QdvItOK2bQRKu/khD
-NwqEsjFcUM9BwtcCha552EC2YRqPlMSr+uFTnLH8uf2gsdu0gkg96gfYIgof+9Lb
-N6xJza0KHtGIyt5+50worlLqwhjm3ZJxXlzGKM87b13GkMdGWwP7Qtly+M112ArK
-Ww8gil0peJpZ5W11AWd6SZOrztvdAgMKwAXyWcDnmYzQJLX+aqHUFPf+lDTnHS/A
-1RkFkAxLBHKilZvCuwvJIPY/oF4tJdpIeAt77gauM38W26E/8ewko2SEzQ0B2dMn
-GGHW3q1JkNfM9DMt5XPTyYTEMJstIIYdt+6DJqAEu8XjkGwD99yAsqvJl+7M6y7w
-JBEMmmYVYiHaY3tB5bjFXg+5l8Hrqmt1j1VXLu8XEAsxG4348mcM0XzeSG585z96
-QVZrg5+X
-=c/KX
------END PGP SIGNATURE-----
-
---shzvw6gp52lynawk--
+> ---
+>  .../zh_TW/process/coding-style.rst            | 286 +++++++++++-------
+>  1 file changed, 185 insertions(+), 101 deletions(-)
