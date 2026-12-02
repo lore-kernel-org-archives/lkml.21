@@ -1,92 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.202
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225928;
-	b=cMbPxxpL4vs5U00p7M6sriQI3p+J4utVYX5XnnGPs20czGuaSGSFXg1DxiQQ5eqQPJwE
-	 yQjQS6VvIPrXhrgGurrOoiSPNEqXEqXDVEJiRXnDBXlP9G62BS7ESJAoDpsh127BFAH06
-	 jJx6FKWvWJ4AeLXHw6kQE9EMoaTb7Ckq3r3gDx8tM4F1NUzOd8KwBm2yQnDVhwZ7OajLo
-	 c49Iv/2kgCiJMnlGDcUYRcJ1LRqpsPz/jZNVLI/LO+xTundYY9EbW+kjfCNVTtOqDQBNq
-	 v/CMbUW46kYiy6U/JZhiW7Gs3g3JkiOFWKzN3jmkE1CcRP1jHXte990ngVosFw7vOOQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225928;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=fostsS8RWajumsOqEfAt9k6wsMmtU9XAcCGcD7z4Dt0=;
-	b=OfRBr6b/rYTvbUh9XsHDemLmK86lw6TJyWaUJ9Cffm9qSAOAIzk6QlChwk75G5h7OW1z
-	 3PKh7UP3qsVppGIxwq0fHFk0p3NJ/8vKEvACJP2cT/N3NqRsDP9BBTfz/BOZj7NIsU1k8
-	 CliV6ZyCABOitiZ+NsdPZlhpAdx1PYunQ/MF6MAnEU9up8oemHnL015cGRuAdF4dsdsw7
-	 vNLhNZ8m3jKv7NzTpkiRBepJCHdGuF7UWuXhaD/Pgv+4OthnRjINpbPxXszUtK2ziV7mv
-	 asMrFTC3AHxzRo+axfJv5n7DKHxCzjkhrKDvzyIYuwbPk2cDQJ6jjJIy8e65nwRYQVg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dc+1ey46;
-	arc=none smtp.remote-ip=91.218.175.202
-Received: from mta0.migadu.com (out-202.mta0.migadu.com [91.218.175.202])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796225925;
+	b=5rPRnd813AcNobh3GsvcUCv75CXywg6Y4vJ0l7JRs/khHFj0CaOEuAsuK2cJSOVw6s8S
+	 n7tiLh7ttgy93AnXwXOCeSaodV9oz04RR59tEtoP81EYwI1hR8/fRaLmBQD4HxdeSsIhw
+	 jBdm88OhGYWBvsikOZ6NSf9hbW6Gxb3surJ9O2DE4rcn8ynr2OWD+fielGrPLvDXz4wCI
+	 R0RHVc4cqqQ7m7CyB91+qZD4uVy4aerfXWHps18htxGmfp8LH9GG2U8wj2cqnFnrQPvlS
+	 Bfz0bHIiXIJLse9L++SGtd4iamPrcsnojoOP6y2IsFRnZbh0+gMffmzEt1XDxEJHWmw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225925;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=E3UcOLxaLt8+2Rkncb4NJ5kY6F/hH1e1siBc5XCsW9Q=;
+	b=hY/U3aasTlme+vsrvy+S61CK+sF8sgbBWAOmPHLd02/xU1L+obqKfLprwvox56n+ibo0
+	 +tHPe6uoJ9RAs9Cr72LzEwgyYJ+v08TFPIn7cs+pN1n59MWh0vC5ga+KWXfDDmMO4enon
+	 M9kFayG0/WwO/h63jmWn7Jt8g85xnTTqEZWKMZ+9V5MtOWHeQd4d+D6ayvBdkh46R1DSy
+	 XDPNSZw8qWzx58sHe/ayA4K1huiAIz04+aDjzVJV+Ite8El+W0ciXw01X65rkm/XGKFDn
+	 vxIpnRijamnCGUvE+nKw8y3JIdSYLYJ9lev9q77OhTYvdZwUo0uDPAtLEjWxGvYgDHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=InV7urlW;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.70
+Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010070.outbound.protection.outlook.com [52.101.46.70])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3533606A335
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3533606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22068606A682;
+	Wed,  2 Dec 2026 15:38:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22068606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Dc+1ey46
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Rixp4i8VGXrqRuN6maU4Px5ONTi0DXwMur0osUJeAbE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796225925; v=1; x=1796830725;
- b=Dc+1ey46nIOh9cugxsksAWb519o+6B9xQmGA2lrRIuS/l8XX51PhAMWrQuW/8/fBuVnjTYR9
- 4aul48nc+lDNWZqSFXFwZQNdhYDbNmJtbZ/tx84WVtjDlnES1Z2GEmyL1Y3NO3aHoJMnfN5zV1e
- dYk53P3Am9RFRha9kmDN979I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f4ad8306cf21f47e;
-	Wed, 02 Dec 2026 15:38:44 +0000
-X-Mizu-Trace-ID: f4ad8306cf21f47e
-X-Migadu-Flow: FLOW_OUT
-From: Leon Hwang <leon.hwang@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Shuah Khan <shuah@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 4/4] selftests/bpf: Test perf event and multi-probe link creation logs
-Date: Wed,  2 Dec 2026 23:37:39 +0800
-Message-ID: <20261202153739.57959-5-leon.hwang@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202153739.57959-1-leon.hwang@linux.dev>
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=InV7urlW
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ahD20N7WQZhvWeHnrOoBv5zzisw0Tz7hDmi4YFFI59rupOiyAivADrWJ3ySp5GGerPBV2cjlCLmMfSZ0gkxvfr6Rn0/e0oaLBHfDSDdGRyn9kj4jR1H8ChbqRYbwfp3kYlYiCJxrIWHyZS3C8E5QJoR7eCB7aj0N6sEipdhcDhjYE87PUzE9UVn6WoB3TLwC7QuAF0uNZ6oH2mUK14bApQ9RY0JZfi8vqo+FSnsSVfmuJI0wwmPBnGC2BLtoo1KlH6DUwYZzDt7/NtrwOL/JzaIglk2WR7dd9U90qYs3Lqf5NMft3a5WsNvoTwyHWjJIyNUnAU/IKpFCsBP82Kd9cw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=E3UcOLxaLt8+2Rkncb4NJ5kY6F/hH1e1siBc5XCsW9Q=;
+ b=aLCQ33TNwV7iZemUVh9STofWILpq9dLvR6NUjoCDTKSMbGWD8P6GkBRyCctmw655FYa0R5h3BH3xAgcovXmrLNRv6GmJFXmppTHwBHeIlV6qmZaa5JZ525J0JtyiTIJ4LZ+VVbNVaHCdqvlN7/D5xjj6doH2u6CntiWAPHYe2v5lqhjjX7e8sFuv5HkQF5NAgXSf+al1KMIrDGcQlRKM26AYodMqIavAKls1gbe5pS9J9XmSD4VmIAAU0FW05MZg5PzRG62Ldrd7Nlnq/tKOxUec0FPzjFa+WQxG03sihvLGQgT4jFNWbj+hYYCWFgVAg9z2KvHSZYFL5ANYucdgbQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=E3UcOLxaLt8+2Rkncb4NJ5kY6F/hH1e1siBc5XCsW9Q=;
+ b=InV7urlWp6lD/Bi60vyA4gam3fDOa43Jpj0FPrVsNUY877YFYmc3TyVHQaf8v2RH34NBYOg7JAw7n94Q2UKCfXPqik+kq8L4ZIXvncYUIg/kwAbyallTeQvLM1iJbcpXotk/bMbiI/ZmM3o+DNnnyGNOpGaJ1paAnYg9rLIFdsfHcFbOPYdiOcWF6rxRqCSrxaRkU7LyVjEojKRa6TYtEk0ZbSRYri0s2z/M3BGdxBos6uh+RFRxidN0hVI9mTBJ42YAtkoVKQy9hhSdHGBUeuhtCIOzZQWrslbuiMc3nM4ZHKkGScs8QoehAJPSZgiAlSA2OqNuU4AUdx1oITJFLQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12) by PH7PR12MB6419.namprd12.prod.outlook.com
+ (2603:10b6:510:1fd::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 15:38:41 +0000
+Received: from CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
+ ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 15:38:40 +0000
+Date: Wed, 2 Dec 2026 11:38:39 -0400
+From: Jason Gunthorpe <jgg@nvidia.com>
+To: Marek Szyprowski <m.szyprowski@samsung.com>
+Cc: Bryan O'Donoghue <bod@kernel.org>,
+	Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+	iommu@lists.linux.dev, linux-media@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org, kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
+	Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+	Leon Romanovsky <leon@kernel.org>,
+	Sibi Sankar <sibi.sankar@oss.qualcomm.com>,
+	Honglei Huang <honghuan@amd.com>, prakash.gupta@oss.qualcomm.com,
+	Alex Williamson <alex@shazbot.org>,
+	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+	Abhinav Kumar <abhinav.kumar@linux.dev>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+Message-ID: <20261202153839.GD868208@nvidia.com>
+References: <20261127115849.2780625-2-m.szyprowski@samsung.com>
+ <nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+ <20261127142912.GK114472@nvidia.com>
+ <dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+ <20261127172626.GQ114472@nvidia.com>
+ <jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
+ <0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
+ <21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+ <20261130195457.GW114472@nvidia.com>
+ <e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
+X-ClientProxiedBy: YT4P288CA0030.CANP288.PROD.OUTLOOK.COM
+ (2603:10b6:b01:d3::12) To CHBPR12MB731189.namprd12.prod.outlook.com
+ (2603:10b6:610:33d::12)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,103 +118,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|PH7PR12MB6419:EE_
+X-MS-Office365-Filtering-Correlation-Id: 38b07157-55c3-42a7-b0d5-08df508a5723
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|7416014|376014|23010399003|10067099003|11063799006|56012099006|261021121427099003|261102123227099003|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	IPIJw2paJbVwT0nW4IaGFzzy1aj0DaqVkgCk294F1jR4qb39zDFYGIrGgAEb/J07+6iYceCkvI0HrIYUYhr1Jg6bzRJCbcr4lpNsdAOykoTrp6oaJamIN1eNYTQd+wnETi2s15+yCOcXj9D4hWHRjk9xBX5S6ctcUBXwBlg4H3t4PtJW+pa/xhMNhCJbDzARkl74AOzi6l2CH2UhXwKW4jloRmOhtEqek/VTeIry/7wTxdLVKXkXGkztAyubD4AVkEUziLdBiyzpNiNBT4CJWXrquwN7Ls6BaBTJEpMscMx2RGDmJWnr67ez0X7fRwSEwkNugaSFloZGgJ/lSJkmg5EbqiitpurlDtScNrhjaE48sI2mUNC4351Oe/Fm30p6T3Ruo4QGU5/1Yg2oAKvfIMulAGRuqI/JStC1LMxVr8H7M6WD9Ka+jdTQ/CBjCf5KOkXZgOimV8s52lPB2FRRs4qONdGc2AHhWoVe9B+ICWj6rZuFDvg470ScIrGKDe59RGtG1bWX32zJJoqsVsV/JdB09TaQF2RJeQCn+dztElJJQdZkwCUFlPVle20Ib5A0sIspalXMkfoAQIGht2Z+49SifJCodR1SJaj0PO+TgB0aXEmf/mVqU3J9RULsonRpHBIMByZNOxBDkyo+x00yYukOZSVE5yC5n6jA3ORjGWA=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(23010399003)(10067099003)(11063799006)(56012099006)(261021121427099003)(261102123227099003)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?eU5EMGFwYkg1aDduak42WnltUitRQzhNb3hYc21sQ05mbzZ1TzM3b0l2b2sw?=
+ =?utf-8?B?VUc5bU1QVWVGd0JiQUo3Q0JveVF6ZUNqcEdsSnJ2UVB6V3VCeHpkcWxGZklX?=
+ =?utf-8?B?WTZ2YXlkdDZINm1ibEpkMmExOFNiRGdKY3k2ZFFPQjBNN1hyUUtMbHVtd0lH?=
+ =?utf-8?B?ZE5MV25EZjlwcDlLRTIwK0RWRUttN21sdTlxWW5uY1NINnRXSkhLbXNyWEIz?=
+ =?utf-8?B?UGVkbHNsQ1J6eU50a3NtRXpTNVJyY3BlaUQ3QUpPNy96b1h4QjBZUkh4NmF2?=
+ =?utf-8?B?ZDE3cGFzM2I4MlZzZmU5MmkweUh6c1U1OVlJSjl0dTN5TXhLU1FqaHkwekM1?=
+ =?utf-8?B?Z3htUVQxRnpBSzNwTnJUVEd0K3dnM1Fkbno5VDhTRFdIUWR6U0xKVkhsVHNr?=
+ =?utf-8?B?RnF3blNYWTZrRzQwNit0c0E5ZlJmNGdNWGhZWWZvVURKd29jdWtpN2Q1MXdr?=
+ =?utf-8?B?WnlTd0Z1aVZZV21CbWlHeHIxL1pzdWRacC9neFZaNWdHQVcxVEp2THA3VWdJ?=
+ =?utf-8?B?bDJDRVZWU2hySG9wNGwrdWh5bU9NSkp6REE1ZnM0VXFmUVlmdU14UHA3TWdl?=
+ =?utf-8?B?U25SbjFQRjJkSUk4ejJBNFBUc01ibFVXNjhBZkZ4d3lyV0tsQVQzWDJIaTMr?=
+ =?utf-8?B?eHdvZkdHaHlKM0NvWlIvbnJsbVVPZU5vMzlMNEN5Zkw4cDU3OTlWWE1GVE54?=
+ =?utf-8?B?WWlQRTJieHhRN1ZMRHVMU3lhMk00VzB1eHVFUkY2WUZuOWI1VzZsNzFVendP?=
+ =?utf-8?B?MmFIckFxZkt4SDUxUHBzUWd1bE9GbGNsS0t6eUwwamU0b09aT2VXdm5MdXh2?=
+ =?utf-8?B?OW1MMnJrczVKTTBJVFpldllRcWNVbmJSaHFVaTA4czh6ZjFIenI0S1JubXN3?=
+ =?utf-8?B?WjBCdzlURlRMR0lOenNLVWNMNjZjTWZTQ09oT2cvUk1XOG9oOVJJQUpaN0xy?=
+ =?utf-8?B?bHFSSFd1b2ZZRFF1dmFWdDlVTTJTSllnVllPTWprdEZLYjB0TWpTRmVCNHN1?=
+ =?utf-8?B?N1ZvZHRRTVhVNUhkZk1sRExxaEdIUTh5czNFS1FtVlJCZFpBV0VZV0F6U1Ev?=
+ =?utf-8?B?Y1JSTFprb2RlYXUyeG9vNUdvdEwzTzl3eTg4MmVWN0pnM0pPTkZsWk9yZjQ1?=
+ =?utf-8?B?U1JTcDV6SjBXWDdMelNaZHFIOThydXJ1MFBOVzhYSGFQWDJBZWpoa1ozcVkv?=
+ =?utf-8?B?azhzUVMxYkNZN1ZZOElhV0ZrWDVjeXI2SWllZmY4a3dtZndCZmp1a0tMMzNK?=
+ =?utf-8?B?cW5YZEFaNDQwTkFKQTU1L0VJeXZwVnJvTDdWZi9KODlQUWxvRGJJMjNpbWl5?=
+ =?utf-8?B?L0dnVm1BM05VclhOOFlJbGVFckswSS9Xd1NSdVBLdHhncS9EV3VBZjhCdStM?=
+ =?utf-8?B?VEhYa0lFSWhXNEluTVEwbU03QUI3MTZkZVY3SS9oUFltUE42bm4xeXJPcmR3?=
+ =?utf-8?B?TWRmdDF4M1VXUVZPQ2Vqc3RSc0tLLzdVdjh1SWkvQWpLcjh3M0lOc1hPU3NX?=
+ =?utf-8?B?UEpWT1hRZUpvM3lLaFVzbHBPK2d6UFhneHM1TjNSYUlRYkg5YTJwK1JYUlN2?=
+ =?utf-8?B?SFZUVWFPMm5NazJsM3ZCcXdGTVlrSy94WEdvVzdsRjYvaElONXkvK1d1VXN1?=
+ =?utf-8?B?TUJ3TzViYVZVZzRrK2hyZEJ3eElTV2lUc3ozKzdncEVVS3ZzQjBiNHZZaWpL?=
+ =?utf-8?B?Z3dZM3FpL24zTWlKRzJsaDUxT09MQTZWNlJxTWdjQWR3THlCYUVWMHZIOFZz?=
+ =?utf-8?B?R3NDMnQ5MmhQRGNqVU9XZSs5a2dFRVFSa3JLWlYrQmptWGZjSXBTbThXVnVv?=
+ =?utf-8?B?ZDUwZmpuWEtlcStuRW9GMWV4ZnhFcC9mVFZUOUJtMHViQXd1cXFMb2JtZENp?=
+ =?utf-8?B?NWxHWW9EMllhVEhRTjlJWGVsdG1Pc1k2YXFySG9Bb2NOVUxxZ01yaVlGY1lp?=
+ =?utf-8?B?c2lXQVhwQ1J6aVovY2kxbXFRMjluSWpweE1hNG9xN2dqMzlJa3VXcTBoR3pp?=
+ =?utf-8?B?TXpnOWpoeHF0eUpqUDBHYlcyWGdYdW4wRHhmanlDNEhLMVc2TWxOWWVvcXpH?=
+ =?utf-8?B?NHREZDlTbUxXMXBhdjFIUExMK2k1Mm5oTHRSWStRSHpKNUppTktUbDhGNkpy?=
+ =?utf-8?B?dzdmek8wckpCZWRxUnQ0M0hzaHR3MXE5K0NsZ3hPa3JsM2ovdUJKNzJzSUc1?=
+ =?utf-8?B?YVFQNk9wL1pHVHJGTEN2N1lVS2J1cE05V2RHdEJrOWJMenpkMnNZT3ZGQWxz?=
+ =?utf-8?B?SzMzVVZHekxSaEpobmUvcWYxUlRLcy9vMWFic3dtQTRrVmZWNjhlY0RyT2c0?=
+ =?utf-8?Q?3PMEfGrJ9JnQxpjSYL?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 38b07157-55c3-42a7-b0d5-08df508a5723
+X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:38:40.8823
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 99SSj2IoN5gh4CM87paYom3CbpHvRS7W5a8MAw2bw5ludj/pk1HETB87sI020rvE
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB6419
 
-Check the link creation log for a perf event program with an invalid
-target fd and a tracepoint program targeting a software perf event.
+On Wed, Dec 02, 2026 at 04:16:18PM +0100, Marek Szyprowski wrote:
 
-Exercise kprobe multi attachment without symbols or addresses and
-uprobe multi attachment without a path. Check the errno, diagnostic
-text and reported log size for each failure.
+> >>         /*
+> >>          * We're using some static addresses that are not accessible by VDE
+> >>          * to trap invalid memory accesses.
+> >>          */
+> >>         shift = iova_shift(&vde->iova);
+> >>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
+> >>                             0x70000000 >> shift);
+> > Is this HW or software that is motivating this carve out? I was never
+> > clear on that..
+> If I got it right, the addresses below 600M have special meaning for the hw,
+> so it is the driver role to avoid putting generic buffers there. IMHO it is
+> not strictly a HW limitation and I'm not sure if the early mentioned
+> device-tree based approach is the right way of solving this.
 
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
----
- .../selftests/bpf/prog_tests/link_log.c       | 46 ++++++++++++++++---
- 1 file changed, 39 insertions(+), 7 deletions(-)
+Is it a special meaning the driver setup and programmed in or a
+special meaning hard wired into the HW
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/link_log.c b/tools/testing/selftests/bpf/prog_tests/link_log.c
-index 8a05d6c48d9b..73a5e876ea2b 100644
---- a/tools/testing/selftests/bpf/prog_tests/link_log.c
-+++ b/tools/testing/selftests/bpf/prog_tests/link_log.c
-@@ -21,6 +21,15 @@ static const struct link_log_case {
- 	  { .iter.len = sizeof(union bpf_iter_link_info) }, -EINVAL, "iter_info_len" },
- 	{ "cgroup", BPF_PROG_TYPE_CGROUP_SKB, BPF_CGROUP_INET_EGRESS, NULL,
- 	  { .cgroup.expected_revision = 2 }, -ESTALE, "revision" },
-+	{ "perf_event", BPF_PROG_TYPE_PERF_EVENT, BPF_PERF_EVENT, NULL,
-+	  {}, -EBADF, "Invalid target_fd" },
-+	{ "tracepoint", BPF_PROG_TYPE_TRACEPOINT, BPF_PERF_EVENT, NULL,
-+	  {}, -EINVAL, "Prog type must be BPF_PROG_TYPE_PERF_EVENT" },
-+	{ "kprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_KPROBE_MULTI, NULL,
-+	  { .kprobe_multi.cnt = 1 }, -EINVAL, "Exactly one of kprobe_multi.addrs" },
-+	{ "uprobe_multi", BPF_PROG_TYPE_KPROBE, BPF_TRACE_UPROBE_MULTI, NULL,
-+	  { .uprobe_multi = { .cnt = 1, .offsets = (const unsigned long[]){ 0 } } },
-+	  -EINVAL, "uprobe_multi.path must be set" },
- };
- 
- static void run_test(const struct link_log_case *test)
-@@ -30,7 +39,8 @@ static void run_test(const struct link_log_case *test)
- 		BPF_EXIT_INSN(),
- 	};
- 	struct bpf_link_create_opts opts = test->opts;
--	int prog_fd, fd, btf_id, cg = -1;
-+	int prog_fd, fd, btf_id, target_fd;
-+	bool close_target_fd = false;
- 	LIBBPF_OPTS(bpf_prog_load_opts, load_opts,
- 		    .expected_attach_type = test->attach_type,
- 	);
-@@ -53,15 +63,37 @@ static void run_test(const struct link_log_case *test)
- 	if (!ASSERT_OK_FD(prog_fd, "bpf_prog_load"))
- 		return;
- 
--	if (test->type == BPF_PROG_TYPE_CGROUP_SKB) {
--		cg = test__join_cgroup("/link_log");
--		if (!ASSERT_OK_FD(cg, "join_cgroup"))
-+	switch (test->type) {
-+	case BPF_PROG_TYPE_CGROUP_SKB:
-+		target_fd = test__join_cgroup("/link_log");
-+		if (!ASSERT_OK_FD(target_fd, "join_cgroup"))
- 			goto out;
-+		close_target_fd = true;
-+		break;
-+	case BPF_PROG_TYPE_TRACEPOINT: {
-+		struct perf_event_attr attr = {
-+			.type = PERF_TYPE_SOFTWARE,
-+			.config = PERF_COUNT_SW_DUMMY,
-+			.size = sizeof(attr),
-+		};
-+
-+		target_fd = syscall(__NR_perf_event_open, &attr, 0, -1, -1, PERF_FLAG_FD_CLOEXEC);
-+		if (!ASSERT_OK_FD(target_fd, "perf_event_open"))
-+			goto out;
-+		close_target_fd = true;
-+		break;
-+	}
-+	case BPF_PROG_TYPE_PERF_EVENT:
-+		target_fd = -1;
-+		break;
-+	default:
-+		target_fd = 0;
-+		break;
- 	}
- 
- 	opts.sz = sizeof(opts);
- 	opts.log_opts = &log_opts;
--	fd = bpf_link_create(prog_fd, cg < 0 ? 0 : cg, test->attach_type, &opts);
-+	fd = bpf_link_create(prog_fd, target_fd, test->attach_type, &opts);
- 	if (fd >= 0)
- 		close(fd);
- 
-@@ -69,8 +101,8 @@ static void run_test(const struct link_log_case *test)
- 	ASSERT_HAS_SUBSTR(buf, test->msg, "log");
- 	ASSERT_EQ(log_opts.true_size, strlen(buf) + 1, "true_size");
- 
--	if (cg >= 0)
--		close(cg);
-+	if (close_target_fd)
-+		close(target_fd);
- out:
- 	close(prog_fd);
- }
--- 
-2.55.0
+And what is the special meaning anyhow?
 
+Answering those questions will be important if asking Robin to add a
+reserved allocation to dma-iommu.c
+
+Who builds HW that should work with Linux and gives special meaning to
+IOVA anyhow :( :(
+
+Jason
