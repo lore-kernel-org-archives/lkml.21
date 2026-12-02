@@ -1,89 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.28
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796248366;
-	b=WJ8KVXYgK/98qH+tngWcDl9X5xuVR4r3wzk73p59wjEzNZF3JztH28es2ULxo3l0ZNQb
-	 Np2remGAPUI1LbGiNY1uWulw3iX0zEzKqVYI3xwSo/lDLtobNqVFKuHI+XoGVSg+/mM1V
-	 0KMx22pO2R8o8EZNEXHRKBDqn2CBbOW8zxOZInZ++3brOpm1984pFB/WIYXaZ+FnYwyG3
-	 95tvGzQpftEJgnL2mPGq8T/h5bqa4ydcG1/QD43ZUTF2N4Z20KDkks4xTfpXvCmo2psXp
-	 G64gPekLFtAyPWDdQtmtEfPkal1JWAN2cs6d++QiwBO8m+aCKaQly7bJKSxNYZhz+bw==
+	t=1796248374;
+	b=JvYJvUpWhypbEjUiCEu36qULbNTqeywYccxrOQUdVDIQuCmQQQvu3xSzbraDOIXGVCbP
+	 zarP/1rOf1+stZEBW6NZ1IOB/O+k9u17n75sy96qPFHWC3QWQnyDUWkQncqQ9yD/LmWrw
+	 0h+T9+cAVV9Cs/JAyOR43FkUhJ4HmVJ2UWlv/blFrMZEL8gRuYwS9JPlEsTij5bvqv/kY
+	 KzPdbi+1OYPqIIhprVULunA1XHfUl4Xviqpa9XQr0m9VndVWH4kCrA+plDMhl43TvMwFa
+	 FCO3dffKBphvBjBrCcHeYN5fw9CLDtLLT1wH7n2LS2ZZEz7X8+StPaNCmPuIK/F6Swg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248366;
-	h=Received:DKIM-Signature:Received:Content-Type:
-	 Content-Transfer-Encoding:From:To:Cc:Subject:Date:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=KXyaevE51AQ2/L2fVd1Lovk1lyfbWC2bP0YutlrVFJQ=;
-	b=P0zRmFvCDXN196+QuxDy5U1UZHybT2bc8hadFgEorF1yEOGeNOg43mtyXB92hCnU2OoX
-	 ftM5OsYEu+RKAl5zpniDtaKoGBd80IQggVgKwg3x/IlVoLbv++BoRpU9bFiNx7I3Gr24w
-	 JUeZSNo7yvlct7O9uTaaE/EKXnFUDbUXXuhRJxoTaa1govV6gh5xyTaXIdrfYjuuCa3QC
-	 L75VdcEfZev2PKJsos0pydMqi4HZPUxalMqUP3e6h/kigQjZkHJH4Bli6zuu0qiCwn4FG
-	 SDOmMh4ijRyI6IKIzj4sBrRvYi/dAYMuQxZS9I5OQUDtQJXV3Am9wn+iDus+KvtrqIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248374;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=x35Bjp6xp1lspojsJYKLPjchTFLhXVgZEmlrCdGW4Gs=;
+	b=fjlCnQ5lBt7SPimvZfXIW/fhfihiXW4QJ/+XWrBuxIipU2HZhAFZbiW4dBbqQzFyT4b4
+	 0OBUxxc1m88j7WtlBTkhOrYRuZATWXyVj+5T7UNzsZpDYdgjnFaPe0Wjf5jWArPa0DMm4
+	 3GmyzASYSji9l6YwLzHQfw26A2pjTl2OhrMFVAs0KxNesPAWdw0eX8Tb0jKIxYlcBz3ys
+	 BnDPojcCVU+lCTjDvsaLN5HSmwJJyQA/VXhWDOyYuS1rjfGwJjYZsuKDMaMwWLy47Hu/o
+	 Nro95pJMRBz9H29OI6KOqFiDUylIe2gC6FBm0aZd9zY7cd0mg8d8oE3c6nOuxLsV7zg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="XD/0PhLO";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=v6BPj1JP;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.28
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011028.outbound.protection.outlook.com [52.101.65.28])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E960D606A681;
-	Wed,  2 Dec 2026 21:52:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C213606A332;
+	Wed,  2 Dec 2026 21:52:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C213606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XD/0PhLO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796248365;
-	b=jYoHucqtTbEjcol8jMYVzqBdfunGJGd+UUX+gv7chGDxqf36EeTQOIMYHSbtSazaZWv4
-	 PfBYPjBDoJC2piAxMwrHXP+me3FMRTAXKvi+rx9CLMmI+/F403c2gqZ1w4j+gO+6ThUMt
-	 GMYfGP8mT8kcfDLdDbjnES9aQSZd4MjCWx0ebvaojCHeKnFhLa6CPCMno9QJn+8sedWPW
-	 rehoiV8PxJgzgJmSlZusWEQekgtDMGNrF/UvuGsEMgoVI9qnMBSugup/jtBMCqpUtmAWs
-	 XgUhj9yKZWkukvE+o+o6OQ81wvJGUtj1fI5HksMyOWLA+jLdkhH8Ki6heLN3EsgtOXw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796248365;
-	h=DKIM-Signature:Received:Content-Type:Content-Transfer-Encoding:From:
-	 To:Cc:Subject:Date:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=KXyaevE51AQ2/L2fVd1Lovk1lyfbWC2bP0YutlrVFJQ=;
-	b=2KGvZ/rmEmRurp/BN8HPbjwLZj92SypnTuLBV4lwZkvSzrqIkXOhTdvtoyJpBtIeKE9V
-	 EdAl4wjrRAuUeMFyu6/NogpCRwOi+Ocvi4KbDR/320rJtMr0M42j6JtvErssEvKIfXTra
-	 x5R3DUJ8akz/jek8U/GUlucQSoLhvJw/UzgnizVbE0Un8DBNfsw3Yu0hxWlsCOlt+46YG
-	 IGz4FGMyH0xHhUZwSBWubOA7AmYd50ldH5q/kBHzcYjNVpKOSX2VhMc4BzkDAQZKMLPVw
-	 4jx7OB+gJS5djJe6hBIdUOudFVgMZPcRUJqQO8gPtGm4IN/0bEUPUBU3+bBnDvQwjaw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D9D971F0089B;
-	Wed,  2 Dec 2026 21:52:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248365;
-	bh=KXyaevE51AQ2/L2fVd1Lovk1lyfbWC2bP0YutlrVFJQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:Reply-To;
-	b=XD/0PhLOGTeOpD5xpitlws9YsafnfXV7wqe8eeE2MI7T+K/pU2r1MeMs9PAVZnl9u
-	 hssvbU5Jk5ktLsEShHGolxX5n9x0LhR8NwTtGVeJRZfyF3YdYuOYOTGEwX4OwGj7ls
-	 m97KXKAUUHvGPckz47JwXNGYPZEWp6gSlflG8HjAYcaxnEWzOEpFbGGeCdt3yBZ8bF
-	 86l8Q4W/UmaLS/G1ZK6ej5I3Km3ZQ2/bIxj2xOxlbROHZr2pNCGnwp1uje70Nxz+aa
-	 WfMgPUEQbRW08jWFE2WqpkimgYBG8W4JxKeRTkPibjybZ0TXEK+ot8R6XITTdP7P6G
-	 RqFdUJ96pgdfA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 62B144F69C;
-	Wed,  2 Dec 2026 21:52:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=v6BPj1JP
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ac9ZNME0V/JflgNg9kP8ECB8OkyUAUDX5DEbYIWXJjoNko/rHWg0A6NGftR6vylYxCHjv2oU3aNzPa00fNdGzo9cOODw/nJ6CY1urfVFb96CEcNpcOWPwpM9bI9CL0sDNXNga7xw1ciEUi1F5vKfMsJXq+ai/GsC6S1jCNj2yImCLrObbmEByWDgx9AQoRb4kNcuZFNDi2yOk2Pc7AIRj0cOnuPPYkenrR0I6STo/Ug2Ajglzgb4uedl8z3iAHCw/2XVBdqcX00Jwi6Z26tSGu8dzur/zQHpZm1lG8NUpt2HycZh0amX6s7ekDH3+aOExxPVR4DSLyQWM0XZDLbJYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=x35Bjp6xp1lspojsJYKLPjchTFLhXVgZEmlrCdGW4Gs=;
+ b=fWmTYwHGuMI7GWr0BvHCg3535ZQQn4aJYzOxWNjFbMv+fAMq/k6iHDAleaLd11l3htmjbTb3Mku+PMUmTBiiLD/dGQZ1Do/MUr1K2c8yQ28z3JbLUeWPUWyGgu2O97FUe5RKZ7tutLxcFTnAVUAjDkVuoCCYMLlhxuOoFzOKLfAACfMadpgt2Ucc6OEvDN8uvnggGHIMWXzfRgT1hN8/BoPZn4ZtioT6JoD3tiQB107bhe7uDGAOdNtIPgmCRwkjHv5i7Bg42BIrFjkuqz5koff6chtkR4P9pR9maKkiFC8esT69HRPHJL1Y4+W/l8jseTeavczFgs8X3fZUORHYyQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=x35Bjp6xp1lspojsJYKLPjchTFLhXVgZEmlrCdGW4Gs=;
+ b=v6BPj1JPz4tjedQopaE/Fa+Mhzyp8PXFAfH9wTfzk1MwKmy+w3hptaCA3jZaLdPc4wbK6tOgGTFOi40+cLKWX4HQpcyY/VX8NTPikrn0jizxGn9PPYxa0Rgf8LDQCxwIrInPO5YZ6883M02FWL6Z/zeX0hAEPCu9MXpMOmq3qnTHqeCG5PlRSWMWHv5aabPLb1kVJQDu4FC4D4xgTAtlAnPBcGy6CIOvag/auCyY73oclCU+Mo91Q1+y6UntF+dSY/Y+piavVUrzoA8XTACDKEOyPsHxdH1fC4A+DKDW/zKs6uaKmcOTxKokTtDfo71NjxQYMhe2ZC2FEE3OM+DrgQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by MA6PR04MB720532.eurprd04.prod.outlook.com (2603:10a6:250:53::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 21:52:51 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 21:52:51 +0000
+From: Frank.Li@oss.nxp.com
+To: Sascha Hauer <s.hauer@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrej Picej <andrej.picej@norik.com>
+Cc: Frank Li <Frank.Li@nxp.com>,
+	kernel@pengutronix.de,
+	Fabio Estevam <festevam@gmail.com>,
+	Teresa Remmet <t.remmet@phytec.de>,
+	Jan Remmet <j.remmet@phytec.de>,
+	Shawn Guo <shawnguo@kernel.org>,
+	devicetree@vger.kernel.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	upstream@lists.phytec.de
+Subject: Re: [PATCH] arm64: dts: imx8mm-phyboard-polis-peb-av-10-etml1010g3dra: Fix display glitches
+Date: Wed,  2 Dec 2026 16:52:45 -0500
+Message-ID: <179624836196.64645.13130705600517624608.b4-ty@b4>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261127093953.3541816-1-andrej.picej@norik.com>
+References: <20261127093953.3541816-1-andrej.picej@norik.com>
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-From: Mizuno Miotsuki via B4 Relay <devnull+founder.crepuse.com@kernel.org>
-To: dmitry.torokhov@gmail.com
-Cc: krzk+dt@kernel.org, linux-input@vger.kernel.org, 
- linux-kernel@vger.kernel.org, icenowy@aosc.io, conor+dt@kernel.org, 
- robh@kernel.org, devicetree@vger.kernel.org
-Subject: [PATCH v5 RESEND 3/3] Input: add Nsiway NS2009 resistive
- touchscreen  driver
-Date: Wed, 02 Dec 2026 21:45:21 +0000
-Message-ID: <179624792144.94024.9548528515524512270.ns2009-v5-resend-3@crepuse.com>
-In-Reply-To: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
-References: <179624792144.94024.11185562601429753102.ns2009-v5-resend-0@crepuse.com>
-X-Mailer: b4 0.16.0
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: CPBP307CA0010.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:1::9)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,335 +109,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=9878;
- i=founder@crepuse.com; s=20261012; h=from:subject:message-id;
- bh=TDCTyGDEUKd8X8csU6CJK+bDq8VurdV+ZeVGdvYWx+w=;
- b=owGbwMvMwCUmds2G2fVJ/hLG02pJDNkCk4Vi3lj3p5S+dWn6csLkh91Xtydm0xNcnxipCmwKm
- jdFp/pjx0QWBjEuBksxRZbZouzlh5pXXJs7ockOZg4rE8gQaZEGBiBgYeDLTcwrNdIx0jPVNtQz
- NNIx0DFm4OIUgKmeLMPwP+TvXv0JVrHTmnxUo/LVdz1v+WRUn1c64Uz2zuZjnv/dHBkZdjRdmdv
- rarOqy//fEckJ078ck2ZV6il+fG+GbHLStB1RrAA=
-X-Developer-Key: i=founder@crepuse.com; a=openpgp;
- fpr=9B150777C283A8D69D90823E16D63C0345E46FA4
-X-Endpoint-Received: by B4 Relay for founder@crepuse.com/20261012 with
- auth_id=1166
-X-Original-From: Mizuno Miotsuki <founder@crepuse.com>
-Reply-To: founder@crepuse.com
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MA6PR04MB720532:EE_
+X-MS-Office365-Filtering-Correlation-Id: ec086b21-26fd-48c4-fdda-08df50be9c97
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|19092799006|7416014|376014|366016|1800799024|23010399003|261009223027099003|18002099003|22082099003|10067099003|56012099006|261102123227099003|11063799006|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+ ofj5fwKn9TErYRWedBWDfQYH3a2GIrRt/w31JIaeIHPSix/N6TV9M5mv+hHlXAo0i0WT0hwRB4M4nLurr5is++vijZl4w1KKlQE5y373frMWAkm7kuAEVjvqcFhAm4jLw+ZkXFi4LfOAjfrjzRFrnulnic8uYgrrGmzEtu36tG2EKtG5MrG50MvcJ34twL6Fa/ZBFl0UhW2/ScsfGJrjlBURYuKYXFVf9JeM9YaWWRYJqypd97miEZ1hbX2sDf2YdomJHmBvJJxQPcycqjcVCpReMR+blbbLIvDYw2vu1ZUvibBRufGseAy6IghmRCE60ba/gjvNkMPZOpQoBCJJRiqeZUrEjsIXMsa9b8Yw1rokx8UT/kcr+3/mqOpGJUin7ju9Bm/fOwTe9MImSmlmMjhE1T4tyIkRiRKHuptBGBY9/l4slP5hiyq6khZRxdOqTIXRst57A2eBBXBeb5+8DNa8tWpoZiocXJHb4te0KpYJ1zSDtkWTpxYhUjk7kR4hjJQR53TIwkgjNm3QhYl3E6Mgct9gVlD6nmggrGE73N1/XQ7JYw7hX5pCszquKYUTtF3v1VFEgvlXfdtOJpfJYnnqufsRP/14s5Jj9Uzrdx48ej5ZAzvO7PV4hzmKD3nEqC8agm0XN2xTXTbmuBKVwcLGFfN3oia9HvkZhxd0R+Y=
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(7416014)(376014)(366016)(1800799024)(23010399003)(261009223027099003)(18002099003)(22082099003)(10067099003)(56012099006)(261102123227099003)(11063799006)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?TDk3OEh6dEp1MVhwczlHRWo2SWhzNzQvaWpYYXVGbEw3Vmk0dUNMc3JaaS9L?=
+ =?utf-8?B?Qnp3MEoyREdUNjAzTVQzSjNOZWJ2cEs2TS9qOHZPMklEbEJqYXRRWm52WFN6?=
+ =?utf-8?B?LzJuTFVRdjNxZ2I0LzNOZWtVcDRRdjJKRWZnbEdWSlVhS3FoRmF3NlVHUjl6?=
+ =?utf-8?B?MVFWTWlFRUtxVGhaSkltV3JReVJHcDNxNE1SaUZMSHV0VnBvMHBDYzBrbXBG?=
+ =?utf-8?B?TnNkQmRxYUFySlZpWFdCVHJ5TFVHOW9lcmhVY0Yzb1JZTWVDRlBjNWhqclFH?=
+ =?utf-8?B?NW1PN09QdndNNWtRY2ZUZEFGRm5ONWdkZFpGcmpHU2pHc01UNVhuZ3hzMTNm?=
+ =?utf-8?B?QXJhN2wrRTBkbVN0c0pGYmtWdjR0MW5PMU1BKzlJY0hTRlQvYWFKdGhxZlJw?=
+ =?utf-8?B?NkI1RElCWkJVZEZsb0lHeGRuRi9LdXluYXhsdUN6Wk42ZVFnZlZabnkraVZx?=
+ =?utf-8?B?bTgxT3ZNcC9yeUI1bkVpMGZtYXVzN1pzUWFLMFE1Yk5LcERwTlJuTDlYamI5?=
+ =?utf-8?B?LzRtWk9nMXFvQ2RIVEs0QWtuc1FWYzdZZ25ZUGJPZWJjQjNGN1hXa3VOeWNG?=
+ =?utf-8?B?dUFMQmNWK2ErRE4wZGJiMDJTMUZURCsyS1F1VkJaQ2kzM0tGQWk5MGRtY0Za?=
+ =?utf-8?B?djRVZUlNRnBDTEdmblVpSEZnTWIzRTZJRitqMEtKZUlWajF5amRxRlRrMlE1?=
+ =?utf-8?B?ZjlOeSs5bDdUNnAzbTBTYTFYRmhDeDZIbmlNM29UVWZBSjRFV0gvUllhZGpZ?=
+ =?utf-8?B?YURleDVYMElLREpsQmdsWG5McUlKMWxRcmpiWXNxdlYrcDNCSU9FVzliTU4w?=
+ =?utf-8?B?RXdiYU9VWW5SZ285NExBV2lzZHZBYUZ0aFJsb3k0ZjhuNG5pbFVXYmVQdXF4?=
+ =?utf-8?B?QndQTGV5VnpUd1Y3YS9zMXlvdzlMRzZHRTJhQmg2OWFLVHJkbk9qdEpVZFBD?=
+ =?utf-8?B?VE5JN01sM2tsQVRqc1VOZWxzTHpoUE5TZmpXaUc3MkZ6a0JiYmN6cDJzVlh1?=
+ =?utf-8?B?YzR2bmY2RlBKeUVCQVExSGNOY3hoZFBQTXRGSU53NUpNT293Wko5MmxNSVh2?=
+ =?utf-8?B?bG04S3lROEZuRGNHRllidnhTcHBaYlpiL29BZ2ZFR2NiQ2ZLQnFzTFh4N2Fk?=
+ =?utf-8?B?b0lFVXZZbzV6Q0ZaejhjaDBaVVRBUm9WQXJRb1VwRnJWN3Z1a09yS3gxbXBm?=
+ =?utf-8?B?c0VncXIzQmkvN0hjM1BFNnRSK1Z6VDk1U1FWemJrbFplZ1k5bjhmTG1qR0VD?=
+ =?utf-8?B?U05qYzNJSWJ3Z0ZydTNkTmdHUVFyZHY0SnVkd3dwNW0zVXJSQ1hacSt2RUg5?=
+ =?utf-8?B?b0Q0TUgzdlIrTjhNenJlT2o0UnZtdWNNTFZsNE5obVNoeXRUN3RmMEEzQjJO?=
+ =?utf-8?B?ZnRSRmNHZXhNM1BFNDUrdGZBUHp6SFVOWTIrNnl5SVRBYnRlUWlTSnZlNGJV?=
+ =?utf-8?B?bXJJVW5ycGp4a05XeEpYMHVjSEVsbVpiUWVCZCtPTnErZ0wzekFmOUhPM0pW?=
+ =?utf-8?B?bDRzNitWc1J6akZyL0lJWjNRT2x3Qzl6NGswMHFMRFZ6eHFqZThDMjRCTkxV?=
+ =?utf-8?B?WWtUeWNlTVdnWUtFekxWOHZVdFM4U24wMFFtZGNvWm53VlhCWGdEZUJKK2JM?=
+ =?utf-8?B?S3Q2QnFwNExsL0xtSGV2UVM3eVRTTkNSSS9KK014Sjc2MXdkOHFJVForYWdu?=
+ =?utf-8?B?b0NOWHVoWDBkbWVoMU9IczZJVUJBUnc1NUwyaUJ5d0prYUhCK0FsRGo4QytL?=
+ =?utf-8?B?OUdOeVJ0UDZFcnhjNmVJbTdZalBOb1FsWkc5dkk2c3ZvaldBd2NOTUhEL3N2?=
+ =?utf-8?B?VHJ3OTdXSmJQSm9oZTRtcGlxTktPeWgzQlFYYUxkajdJR1BWN3MyVFpRSlZw?=
+ =?utf-8?B?MTRNUFhLcEFaUjJWRnJFRVZiUVJWbXBWYS9CeG5iTTRaUWlqaExneTlFVUVh?=
+ =?utf-8?B?aFBOYzVsSE5VUlB6WkFLNWI1ZDExUXF6Qk1ocXdtWTEyeWkrTUVpMy9kTVVW?=
+ =?utf-8?B?UDVRVXhTQlI3anFGNXZaSFRpUm4wNWlkOENwems0KzMrVGpBRW85eG1VdkJ5?=
+ =?utf-8?B?NzE0TXFZaXZ6YlhVTlJkU2YrbkI2dXFiT2wxVVB4SWRudytOUjRpS3VZaGo1?=
+ =?utf-8?B?Sk9TN2dFU0NtNXUySVptcGhudXhzbzN1cGlZREh0K0dEZkJNZjl5SnIvVzEy?=
+ =?utf-8?B?bFROSmo4Y3NTZGpRZmdEcSt3NUhuMXozWVFFUkhFWUg5aTE1STVJUkJjYWZD?=
+ =?utf-8?B?RTJhS1ZrRW5hNkJ1YmRGSmpaWWJzYTVnVlpNQ3NleGZpc1RNTThDeHNBeGlz?=
+ =?utf-8?B?MEtvK2ZscmpkQTNBbmJVME1uVFgvbWUrbnYvT29JVGhwRUErbTh3bnBGRXJv?=
+ =?utf-8?Q?sy3lKBlXnO+OQH2jOPuKkF4ev9PstAKmlBSq5?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: ec086b21-26fd-48c4-fdda-08df50be9c97
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:52:51.1787
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: iEDhXL4qLM7T80sYOYmSZWF/a3+U9lwLsNFqf8mU0RGPlGMsVHs2ErZV18FGqOUMoyZi7MxxGaT/+/7V1d8BnMzAeo9U4HovMWZhmrLwgiKlcMKz7gpdfAmVGQg0vKMo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA6PR04MB720532
 
-From: Mizuno Miotsuki <founder@crepuse.com>
+From: Frank Li <Frank.Li@nxp.com>
 
-Add a polling driver for the NS2009 four-wire resistive touchscreen
-controller, derived from Icenowy Zheng's original implementation.
 
-Read 12-bit X, Y and Z1 samples every 30 ms. Validate the two-byte response
-and its zero padding, discard incomplete samples and release contact on
-read errors. Report touch state on every valid sample so input-core state
-resets cannot strand a held contact. Apply common touchscreen transforms
-and a configurable raw Z1 contact threshold.
+On Fri, 27 Nov 2026 10:39:53 +0100, Andrej Picej wrote:
+> The SN65DSI83 bridge derives its LVDS clock from the DSI clock. When the
+> LCDIF pixel clock is exactly the same as that LVDS clock (72.4 MHz),
+> the panel randomly shows line glitches after a display start. A DSI
+> clock slightly above the nominal 434.4 MHz makes the glitches appear on
+> every start.
+> 
+> With the DSI clock at the nominal 434.4 MHz and the pixel clock at
+> 72.375 MHz, no glitches were seen in 50 display starts.
+> 
+> [...]
 
-Acquire VDD and an optional external VREF. Enable supplies when input is
-opened and disable them after polling stops. Preserve an outstanding
-reference if disable fails so reopening cannot accumulate references;
-retry cleanup after input unregisters.
+Applied, thanks!
 
-Touch reporting and input lifecycle tests passed on an UNIHIKER M10 V1.2
-using the real shared vcc_io regulator. Tests used a registration-name-only
-validation module and a temporary live-DT supply property. The shared rail
-remained always-on; no electrical power switching is claimed.
+[1/1] arm64: dts: imx8mm-phyboard-polis-peb-av-10-etml1010g3dra: Fix display glitches
+      commit: e48b1154d47862dcd6bee3ec4fd07ed51d872a80
 
-Signed-off-by: Mizuno Miotsuki <founder@crepuse.com>
----
- MAINTAINERS                        |   1 +
- drivers/input/touchscreen/Kconfig  |  10 ++
- drivers/input/touchscreen/Makefile |   1 +
- drivers/input/touchscreen/ns2009.c | 230 +++++++++++++++++++++++++++++++++++++
- 4 files changed, 242 insertions(+)
-
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 696f2badc49c..e282c02ec13f 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -19472,6 +19472,7 @@ M:	Mizuno Miotsuki <founder@crepuse.com>
- L:	linux-input@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/input/touchscreen/nsiway,ns2009.yaml
-+F:	drivers/input/touchscreen/ns2009.c
- 
- NTB AMD DRIVER
- M:	Basavaraj Natikar <Basavaraj.Natikar@amd.com>
-diff --git a/drivers/input/touchscreen/Kconfig b/drivers/input/touchscreen/Kconfig
-index 9b9ae8ac3f7f..d4cdf1a7e057 100644
---- a/drivers/input/touchscreen/Kconfig
-+++ b/drivers/input/touchscreen/Kconfig
-@@ -691,6 +691,16 @@ config TOUCHSCREEN_MTOUCH
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called mtouch.
- 
-+config TOUCHSCREEN_NS2009
-+	tristate "Nsiway NS2009 touchscreen controller"
-+	depends on I2C
-+	help
-+	  Say Y here if you have a resistive touchscreen using the Nsiway
-+	  NS2009 controller connected over I2C.
-+
-+	  To compile this driver as a module, choose M here: the module will be
-+	  called ns2009.
-+
- config TOUCHSCREEN_NOVATEK_NVT_TS
- 	tristate "Novatek NT11205 touchscreen support"
- 	depends on I2C
-diff --git a/drivers/input/touchscreen/Makefile b/drivers/input/touchscreen/Makefile
-index bfd9de83389d..c5fc2062d7cf 100644
---- a/drivers/input/touchscreen/Makefile
-+++ b/drivers/input/touchscreen/Makefile
-@@ -68,6 +68,7 @@ obj-$(CONFIG_TOUCHSCREEN_MIGOR)		+= migor_ts.o
- obj-$(CONFIG_TOUCHSCREEN_MMS114)	+= mms114.o
- obj-$(CONFIG_TOUCHSCREEN_MSG2638)	+= msg2638.o
- obj-$(CONFIG_TOUCHSCREEN_MTOUCH)	+= mtouch.o
-+obj-$(CONFIG_TOUCHSCREEN_NS2009)	+= ns2009.o
- obj-$(CONFIG_TOUCHSCREEN_NOVATEK_NVT_TS)	+= novatek-nvt-ts.o
- obj-$(CONFIG_TOUCHSCREEN_HP600)		+= hp680_ts_input.o
- obj-$(CONFIG_TOUCHSCREEN_HP7XX)		+= jornada720_ts.o
-diff --git a/drivers/input/touchscreen/ns2009.c b/drivers/input/touchscreen/ns2009.c
-new file mode 100644
-index 000000000000..9d9af1dc9542
---- /dev/null
-+++ b/drivers/input/touchscreen/ns2009.c
-@@ -0,0 +1,230 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * Nsiway NS2009 resistive touchscreen controller
-+ *
-+ * Copyright (C) 2017 Icenowy Zheng <icenowy@aosc.xyz>
-+ * Portions derived from silead.c:
-+ * Copyright (C) 2014-2015 Intel Corporation
-+ */
-+
-+#include <linux/i2c.h>
-+#include <linux/input.h>
-+#include <linux/input/touchscreen.h>
-+#include <linux/module.h>
-+#include <linux/property.h>
-+#include <linux/regulator/consumer.h>
-+
-+#define NS2009_POLL_INTERVAL_MS		30
-+#define NS2009_MAX_12BIT		0xfff
-+
-+#define NS2009_READ_X_LOW_POWER_12BIT	0xc0
-+#define NS2009_READ_Y_LOW_POWER_12BIT	0xd0
-+#define NS2009_READ_Z1_LOW_POWER_12BIT	0xe0
-+
-+/* Historical driver default; boards may override via firmware properties. */
-+#define NS2009_DEFAULT_PEN_DOWN_Z1	80
-+
-+struct ns2009_data {
-+	struct i2c_client *client;
-+	struct touchscreen_properties prop;
-+	struct regulator_bulk_data supplies[2];
-+	unsigned int num_supplies;
-+	bool supplies_enabled;
-+	u16 pen_down_z1;
-+};
-+
-+static int ns2009_read_data(struct ns2009_data *data, u8 command, u16 *value)
-+{
-+	u8 raw[2];
-+	int error;
-+
-+	error = i2c_smbus_read_i2c_block_data(data->client, command,
-+					      sizeof(raw), raw);
-+	if (error < 0)
-+		return error;
-+	if (error != sizeof(raw))
-+		return -EIO;
-+	/* The 12-bit result is left-aligned; the remaining bits must be zero. */
-+	if (raw[1] & 0x0f) {
-+		dev_err_ratelimited(&data->client->dev,
-+				    "invalid sample for command %#02x: %02x %02x\n",
-+				    command, raw[0], raw[1]);
-+		return -EIO;
-+	}
-+
-+	*value = (raw[0] << 4) | (raw[1] >> 4);
-+	return 0;
-+}
-+
-+static void ns2009_poll(struct input_dev *input)
-+{
-+	struct ns2009_data *data = input_get_drvdata(input);
-+	u16 x, y, z1;
-+	int error;
-+
-+	error = ns2009_read_data(data, NS2009_READ_Z1_LOW_POWER_12BIT, &z1);
-+	if (error)
-+		goto read_error;
-+
-+	if (z1 < data->pen_down_z1)
-+		goto release;
-+
-+	error = ns2009_read_data(data, NS2009_READ_X_LOW_POWER_12BIT, &x);
-+	if (error)
-+		goto read_error;
-+
-+	error = ns2009_read_data(data, NS2009_READ_Y_LOW_POWER_12BIT, &y);
-+	if (error)
-+		goto read_error;
-+
-+	/* The input core filters repeats and may independently clear key state. */
-+	input_report_key(input, BTN_TOUCH, 1);
-+	touchscreen_report_pos(input, &data->prop, x, y, false);
-+	input_sync(input);
-+	return;
-+
-+read_error:
-+	dev_err_ratelimited(&data->client->dev,
-+			    "failed to poll touch data: %d\n", error);
-+	/* An unreadable sample must not leave an active touch stuck down. */
-+release:
-+	input_report_key(input, BTN_TOUCH, 0);
-+	input_sync(input);
-+}
-+
-+static void ns2009_power_off(void *arg)
-+{
-+	struct ns2009_data *data = arg;
-+	int error;
-+
-+	if (!data->supplies_enabled)
-+		return;
-+
-+	error = regulator_bulk_disable(data->num_supplies, data->supplies);
-+	if (error)
-+		dev_err(&data->client->dev, "failed to disable supplies: %d\n",
-+			error);
-+	else
-+		data->supplies_enabled = false;
-+}
-+
-+static int ns2009_open(struct input_dev *input)
-+{
-+	struct ns2009_data *data = input_get_drvdata(input);
-+	int error;
-+
-+	if (data->supplies_enabled)
-+		return 0;
-+
-+	error = regulator_bulk_enable(data->num_supplies, data->supplies);
-+	if (!error)
-+		data->supplies_enabled = true;
-+	return error;
-+}
-+
-+static void ns2009_close(struct input_dev *input)
-+{
-+	ns2009_power_off(input_get_drvdata(input));
-+}
-+
-+static int ns2009_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct ns2009_data *data;
-+	struct input_dev *input;
-+	u32 value;
-+	int error;
-+
-+	if (!i2c_check_functionality(client->adapter,
-+				     I2C_FUNC_SMBUS_READ_I2C_BLOCK))
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "required SMBus block read is unavailable\n");
-+
-+	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->client = client;
-+	data->supplies[0].supply = "vdd";
-+	data->num_supplies = 1;
-+	if (device_property_present(dev, "vref-supply")) {
-+		data->supplies[1].supply = "vref";
-+		data->num_supplies++;
-+	}
-+
-+	error = devm_regulator_bulk_get(dev, data->num_supplies, data->supplies);
-+	if (error)
-+		return dev_err_probe(dev, error, "failed to get supplies\n");
-+
-+	error = devm_add_action_or_reset(dev, ns2009_power_off, data);
-+	if (error)
-+		return error;
-+
-+	input = devm_input_allocate_device(dev);
-+	if (!input)
-+		return -ENOMEM;
-+	data->pen_down_z1 = NS2009_DEFAULT_PEN_DOWN_Z1;
-+	if (device_property_present(dev, "touchscreen-min-pressure")) {
-+		error = device_property_read_u32(dev, "touchscreen-min-pressure",
-+						 &value);
-+		if (error)
-+			return dev_err_probe(dev, error,
-+					     "failed to read touchscreen-min-pressure\n");
-+		if (!value || value > NS2009_MAX_12BIT)
-+			return dev_err_probe(dev, -EINVAL,
-+					     "touchscreen-min-pressure must be 1..4095\n");
-+		data->pen_down_z1 = value;
-+	}
-+	input_set_drvdata(input, data);
-+
-+	input->name = "ns2009_ts";
-+	input->phys = "input/ts";
-+	input->open = ns2009_open;
-+	input->close = ns2009_close;
-+	input->id.bustype = BUS_I2C;
-+
-+	__set_bit(INPUT_PROP_DIRECT, input->propbit);
-+	input_set_capability(input, EV_KEY, BTN_TOUCH);
-+	input_set_abs_params(input, ABS_X, 0, NS2009_MAX_12BIT, 32, 0);
-+	input_set_abs_params(input, ABS_Y, 0, NS2009_MAX_12BIT, 16, 0);
-+	touchscreen_parse_properties(input, false, &data->prop);
-+
-+	error = input_setup_polling(input, ns2009_poll);
-+	if (error)
-+		return dev_err_probe(dev, error, "failed to set up polling\n");
-+
-+	input_set_poll_interval(input, NS2009_POLL_INTERVAL_MS);
-+
-+	error = input_register_device(input);
-+	if (error)
-+		return dev_err_probe(dev, error,
-+				     "failed to register input device\n");
-+
-+	return 0;
-+}
-+
-+static const struct i2c_device_id ns2009_id[] = {
-+	{ .name = "ns2009" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, ns2009_id);
-+
-+static const struct of_device_id ns2009_of_match[] = {
-+	{ .compatible = "nsiway,ns2009" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, ns2009_of_match);
-+
-+static struct i2c_driver ns2009_driver = {
-+	.driver = {
-+		.name = "ns2009",
-+		.of_match_table = ns2009_of_match,
-+	},
-+	.probe = ns2009_probe,
-+	.id_table = ns2009_id,
-+};
-+module_i2c_driver(ns2009_driver);
-+
-+MODULE_AUTHOR("Icenowy Zheng <icenowy@aosc.xyz>");
-+MODULE_DESCRIPTION("Nsiway NS2009 resistive touchscreen controller");
-+MODULE_LICENSE("GPL");
-
+Best regards,
 -- 
-2.56.0
-
-
-
-
-
+Frank Li <Frank.Li@nxp.com>
