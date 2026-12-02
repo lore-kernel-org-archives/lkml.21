@@ -1,95 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170216;
-	b=2feyPY0qnigezW9ExxwrlmAX95MKqplrI/fqFLQO5UGYbogbDrV35un1Mjt9Le9UifyD
-	 jfol6Xui2NrPbrY70ZNPwfOVsMWVXzTcgInNMUXR3jxxF5hkOWgC9VnjUrI7CKIo2SlL8
-	 Me2lrWzN/qK5wL33z/0YIGHX18tP4kXe3hOdcZymz2OvYyqq73rmGPGLlTMODyMX+ozYo
-	 WWecEPC/7kN2bADHSzp8Uu1EvOLq9YI4qfczoBQ+lcuyZVLlav/NIhuG2etm8aNiaE9uA
-	 IJjt5tCMf9PL3oS+ZXtwUrxyByGeAon+xnXpqY5s3HEs/BFjxdBqXQNmRtepiVD9Q9A==
+	t=1796170217;
+	b=cuuAPM0188casJsJoOE3lYMYnsgitGqYkMsNmSKaa8CUZxBvsp+mchmUx/kiLJysOQqX
+	 oeEAsTBanJoD6OQFGiUykWnbJO1ACVHLd7ZWhjD1U1O4KnRI2sBlOgIDGKn6osPKvzQEj
+	 12TyyxRsAdslQX2KngjgzEPVtETHxRUjnUdncQge88wKSQvtsp38VP5R+TQNZf9G/cLMP
+	 sxdPo7ZQQqJiuyyK9iq2pnAGQ0lioD7KapWeKvXbPy+jUYsufV44xBI17ExcELTU4z0Vx
+	 TTdY0ipvGCkRGd2mjwlZQUhujig0w6K74XkbSZI64wocJnutvKZx/SQn2VVvYV8SlDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170216;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=VKu5zzZhdcw3Tv8rTURaD3NnoaxPTIGwX383ipZZWEA=;
-	b=HGTuqtmRFQRP0fHzVT1TKH0VhfzCKRq9e2tsYthMsyCQCiJkfeKfoPYZxubC6IxQrz+Y
-	 tpbp8T7F1ECMrdg9NOpMB1BKuTMgU08l1M426PgPJ5QEC2PwkM35Vb7pAfWjWHQcIg1V8
-	 1aTAqaWh1Gk0Enl+1hLkw1ae7eKXbuCF6gptE2Ey0dqGrVKErxqo48szgqiKOI651r6tS
-	 2beRHhtOCGMcDSFloSEg/pg256iYvVguKqmBUc+OZzvDfThGU2xGb59oYXNX1dctkwErP
-	 gZRROL92fhYzA5VLPNJUkOflTtKd+6BI22T8eL9DA+7HCUvwqu7RtuJTfBwEun2LG0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170217;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=qDeX6A96/xPMKd23sxI6z2c95SqQ580LfIiOLpXStl0=;
+	b=rOn5CXJLK3B9wn85Loe5AYK4l5DrLhd3k9NN92MKJ8gJkeGWao0jeTjPk73lkfHEPEsV
+	 YmKg3jgreCLE/TisL0e1xVrGNwdaMwe/aXLrcN5yLX45WaetvFpx7kPAmEDtlCrZhbpq8
+	 OAavB+85F7e3EscJ35/jikVj6B2At8KJRxiELPXY3JD4ne3OgCT5RFsRM2mniR9pA3S7S
+	 kRAXmhJCTzhay6Rj6fVOeH0B3GJ93pWmJOGRQSnjs5tY6OnqQzjwZ9+Pa4CLJuBgEdH3n
+	 xvEJPbEkd5Q7NNL86aqdzf0j6bZYHLZxpMP2kBAQb5BnM+MnByCtDxkFAI3UmSN31yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXEkGhZN;
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="BiR4v31/";
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE676606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE676606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0BB9606A325;
+	Wed,  2 Dec 2026 00:10:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0BB9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sXEkGhZN
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b54096b2d0so3039416a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:10:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BiR4v31/
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796170215; x=1796775015; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VKu5zzZhdcw3Tv8rTURaD3NnoaxPTIGwX383ipZZWEA=;
-        b=sXEkGhZNjoVoAC3IA9F1atUqv9zwxElGT1x9BoTxSOrOaIsnlswkYkd4DDwAuGnbWL
-         +A78/rYwQU90XTDBIoAVST26tJ7f56xOQyUE/+JKWa26r5Jb44NO0u3WsRRu3opeumXf
-         nh89Y1YCaVSQDAAHYW7IIrtVtxsL0qt8MjWk76ggG1DjZ44zEx9id/0XnFSXlRHBy6nB
-         0eVVNtVAXuSpjb83s3dF4mQyxIUlA920C6yom7ViTs3MdvJTYoEze4a5GAViF+bSiZQh
-         bHGVK7z1UyN9//z/9KdKKB9DCQtop/93Onn1gD3AJsNAIqTSur10xss2xPx7p+fl2F1T
-         4EZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170215; x=1796775015;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VKu5zzZhdcw3Tv8rTURaD3NnoaxPTIGwX383ipZZWEA=;
-        b=MYsX/GDQmKyi1u5BnMCb0VrBNBTLzTYHDZ+2vq3Lc7UzII6+766I0ITVTKI4zA5FTW
-         mSAHJSETaRzcMPOyzB6pJ8E/moOQyNOWhimfqaE0kQlRaFH6LxomYtPLgIJNZ5cI2jpb
-         I4xvASMOTznWH0oRllJTe56l979zBMMHbTLv1CvLNUe1esM/la3eiWShz1j+ihABCKIr
-         9COGnmS7Igv0ccG01mYfeaF8cewlh34BH2X/Q8IjnEiwd3vhtQJKQf+30+5BuAawKrnX
-         O4W8CwLueWlU2PkjcqIR/QB8HHJfhkmleAOn/ypW1GfIMZZWD+xlW5mFUvJk7M4iCbqo
-         R59Q==
-X-Forwarded-Encrypted: i=1; AL+hErFMhJ+sUEtOdARc7+E3XADjI5Xv8VAxPdJ729s61Dw5hvoD9T8fNYq1lj47I2PsR916Qg46a+O7JUgX9sY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z81wPe8R9tCTKEL3RFgKcyIjkjWZ52VS+FFSgwc4LhGVCiR6ZKI
-	QxYrf9NV7w1CNnBxGOZkwcGSRREV+aN6YSeQ61DIqEwtWE5b9ZyWFbzZ
-X-Gm-Gg: AZFdTZcKzIkCxGHiH+0Eea2i2WipG64rTKWtipyIEU8r3xYbaVEQ3pJU/bftdSGd6xJ
-	CA7embnqTQkhVj3CwhKc9dyzqfaBHy4shGQDXtr08xvcC6JptCtB3lOVtEBlIe6ruo9O57jmizJ
-	/BNhqhQ9pcPm5EluwZQsNbJy4JPcIuGb9+UC7XA3DHpOcgFMHhLK88AHJHDIjzNCXJudD+K31e0
-	HEikey4pXyJt92S5wKOhdU7YYwpAPK0Zci9mEV9FQuXYmbxPyYoOENupqv40tnNTuK2w+uX1yCt
-	RG2SipDnSrZt76Uf4VKFPbe7KYH5o+qjtQtTodQm+CW7F80bEqXkhYNQVGVBOmsUUo3C5TOS9Um
-	7VlvYxdjsMdlGZ0Y0RHAmu3fo6YPknEkQpWiCApYWx8LjdbbbcKYfhc4j0rAB6OrybbvaxYrNXj
-	CAYXDQXdZxItWYZgqUSgP6qyTVJiIEQ5kpycLRXlcVObd1yTLh1Bc0pK8zbg9ro/USLngYPkct2
-	k5Q0Jn31mGjZZk2S8VY08PeaBkHn8JDpZNe9lOI7te0KnoUFDm+l2WKh3EQ5MxUGMXLwt07Wy8R
-	VKnI9JJhaxexipkeXQ==
-X-Received: by 2002:a17:90b:258e:b0:3b4:fd89:5f99 with SMTP id 98e67ed59e1d1-3b4fd896a22mr23934679a91.17.1796170214702;
-        Tue, 01 Dec 2026 16:10:14 -0800 (PST)
-Received: from localhost ([27.122.242.71])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b4b3c71192sm44234600a91.5.2026.12.01.16.10.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 16:10:14 -0800 (PST)
-Date: Wed, 2 Dec 2026 09:10:11 +0900
-From: Hyunchul Lee <hyc.lee@gmail.com>
-To: Hongling Zeng <zenghongling@kylinos.cn>
-Cc: linkinjeon@kernel.org, liubaolin12138@163.com, ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: Re: [PATCH v5 2/6] ntfs: roll back the size update when the
- attribute lookup fails
-Message-ID: <aw9h4xSFE9uxTUyR@hyunchul-PC02>
-References: <20261201111321.747420-1-zenghongling@kylinos.cn>
- <20261201111321.747420-3-zenghongling@kylinos.cn>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796170216; x=1827706216;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=qDeX6A96/xPMKd23sxI6z2c95SqQ580LfIiOLpXStl0=;
+  b=BiR4v31//A//BK3Ez4hM4gEUqvmVpvpg5FMl9i+BcY7x6ccC4U27GICr
+   BomGopoxDbh5FeQjDIv/3Ib0Vr9mcoBF5jkd3tgls+C5p275wsJBCRKbm
+   J2gopBk9qPAqLWzZ0hcYTcRX4FxUYH7TKaff+UuqUAHc+gNJNYs59nBOq
+   Nr6FNXBZIgACIqG5twQo42Xv0fLTspx2TYs9KhVsOWfkSVsBeALCjCvm0
+   /4v5sqV7i+bYt7qLqoGM/980qBqqyrhueEUeiIqGhoLB71GOMUgU3j1EU
+   Rg6LV4R7Jh+W5GX31XkekX1hQ/+u9PAtkIbJjz++Cf2EntzK3Yvh4HcVT
+   g==;
+X-CSE-ConnectionGUID: ND9ShwjyRhybGHNOxpR5CQ==
+X-CSE-MsgGUID: 01FMoWx2ToaYlHYARCL2JQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4967862"
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="4967862"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:10:15 -0800
+X-CSE-ConnectionGUID: G+x98cReTQ2wmn6AN5r7zw==
+X-CSE-MsgGUID: rHsjCZVATiG1DrJo6lzSyw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
+   d="scan'208";a="13247506"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.108.12]) ([10.125.108.12])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:09:58 -0800
+Message-ID: <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
+Date: Tue, 1 Dec 2026 16:09:55 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,46 +73,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261201111321.747420-3-zenghongling@kylinos.cn>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
+ set_memory/change_page_attr core
+To: "Mike Rapoport (Microsoft)" <rppt@kernel.org>, linux-mm@kvack.org
+Cc: =?UTF-8?Q?Adrian_Barna=C5=9B?= <abarnas@google.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Andy Lutomirski
+ <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+ Borislav Petkov <bp@alien8.de>, Brendan Jackman <brendan.jackman@linux.dev>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ David Hildenbrand <david@kernel.org>,
+ Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Huacai Chen <chenhuacai@kernel.org>,
+ Ingo Molnar <mingo@kernel.org>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Lorenzo Stoakes <ljs@kernel.org>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>, Michal Hocko <mhocko@suse.com>,
+ Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
+ Peter Zijlstra <peterz@infradead.org>, Russell King <linux@armlinux.org.uk>,
+ Suren Baghdasaryan <surenb@google.com>, Thomas Gleixner <tglx@kernel.org>,
+ Vasily Gorbik <gor@linux.ibm.com>, Vlastimil Babka <vbabka@kernel.org>,
+ Will Deacon <will@kernel.org>, linux-arch@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-riscv@lists.infradead.org, linux-s390@vger.kernel.org,
+ linuxppc-dev@lists.ozlabs.org, loongarch@lists.linux.dev, x86@kernel.org
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-> +/* Undo the deferred size update like ntfs_write_rollback() does. */
-> +static void ntfs_inode_rollback_enlarge(struct inode *vi,
-> +		struct ntfs_inode *mrec_ni, s64 new_data_size,
-> +		s64 old_data_size, s64 old_alloc_size)
-> +{
-> +	struct ntfs_inode *ni = NTFS_I(vi);
-> +	bool stream = ntfs_inode_is_named_stream(ni);
-> +	unsigned long flags;
-> +	s64 current_data_size;
-> +	int rollback_err = 0;
-> +
-> +	if (stream)
-> +		truncate_setsize(vi, old_data_size);
-> +
-> +	mutex_lock(&mrec_ni->mrec_lock);
-> +	read_lock_irqsave(&ni->size_lock, flags);
-> +	current_data_size = ni->data_size;
-> +	read_unlock_irqrestore(&ni->size_lock, flags);
-> +	if (current_data_size == new_data_size) {
-> +		/* Free only what the write allocated. */
-> +		s64 keep = max(old_data_size, old_alloc_size);
-> +
-> +		if (ni->allocated_size > keep)
-> +			rollback_err = __ntfs_attr_truncate_vfs(ni, keep,
-> +					keep);
-> +		if (!rollback_err && ni->data_size != old_data_size)
-> +			rollback_err = ntfs_attr_set_data_size(ni,
-> +					old_data_size);
+On 11/26/26 03:14, Mike Rapoport (Microsoft) wrote:
+> x86's implementation is the most versatile and most battle tested and as
+> such it is the best base for the generic implementation: it preserves large
+> mappings when it can, it splits when it must, it handles the direct map
+> alias, it serializes against itself and it sanity checks the result. The
+> others are catching up one bug at a time 😉
 
-I think this part can be extracted into a helper so that both this 
-rollback path and ntfs_write_rollback() can share it.
+This is so sad. It's such a mess. :)
 
-Other than that, this series looks good to me.
+To be honest, I wonder if we should just start fresh. Use the x86
+implementation to build a nice set of comprehensive tests and then try
+to build a new, generic set_memory from scratch.
 
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
 
--- 
-Thanks,
-Hyunchul
