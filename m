@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=116.202.128.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199000;
-	b=cLDzEyGzvad89i7Cfwo2ISr0TxxLrcPeZTCqqp9o5p9QCRmmSwwws3uonpfD5elyBFdY
-	 Do+Qc05tdpPi3GvpmCHzNo540VHxdDYocaCycRk33Cuxuc7Hk4kTO8P2zuFQMBTpxVnXM
-	 E1bEL6Y6XSNYMDeHOTYEs5Az/+Ub2W0uI4CNe0qw2yn9ZBziyq1k7aLixKeJW1989Kwpu
-	 Bqryk7Qc3JXJXHXtoM5Qvhv1MBqK2BJgGmBCfzP9uYBoepd7a5fm1/bC4O4q6HlVyF8cu
-	 qTjtCV2cYqTNlpVoxnEnNumf9G3xMhoidGzIQYTQurcPsAJpAf1pPooZLpt/wIc04pA==
+	t=1796199045;
+	b=Nzno76eP/VsMIh5dQvg8DTOh75qbBF+iSq1dIEcv7FG8l6anUY9Xzn325WgFTJCzX86a
+	 q3nerJiDLZ3/1W4sjVcWi0Lf07DB6H8YyuSYkZrAITK70o7BazJCob2yt9CJk/xfQXLC6
+	 7bqnY/KPDD/L/e/2DeumXRyRrwzPQaQM4wnFFg8j9YarYM1dsPzEX2rzV2EsS4TzpIvbt
+	 EG071qmehNDJxIEHi2JLise+eN/52l4zdMA7923olZcZaidMoE03sHojUO5ApCC7M87ei
+	 aIjzVrV/4YrRmjj/sQ6P6qMPrJnjyVG/A0fEV+zSv/Q0jZByKGuiBy5eN79cmxeAf5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199000;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199045;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=/CAT/u4oO98UBAgsQRmS/dLEcEJN8dG7XPO3VS7iBhI=;
-	b=2U6ShOZgIfkIHTbXpj6PU6st+X73SX1Bi6tTVWi7x/vTW6RhxZaV2YvH/oTVt6e0gN6W
-	 +wrXjsg3tAI2f+fSL4fQQbOrUvxXn6O7nMg4m6ogH3/VN9Ro88hR4rn/60R1cC8xEMpgK
-	 /598preVYpSfeAc8MI5jECy/uISKlCz9fGBc4TNgnHTXoqPlBgwopvxcXXQJkRB8py7M2
-	 4RbTpkdzBG3Uiu1VQ7ei6SA1StXi/3mnhKmIw6K8y3EQzFz8eFtwU2KlGMp4tyktUOnID
-	 kqFiJqzzOovFQ7e+SiSyWQhgUC8/Ecv0yA6DlWPEo30uY8zV3ZzvYXCq4v52wx5ncbA==
+	bh=8wRRBrWTjO92/F3+dLPnT1RVhMvtp0YE3nUrX8YGzc4=;
+	b=pAMrBikijognwF27LTe2nAMrCv35URFz3bypwGbRjN6192firOj1CD0pEdQvovT9DY3X
+	 cvf+XcY0beOYph8VH/xFtlcm9dh1rjeqdxjZK3Jr6sWpJ1L3DQ6j0NmkN+rrJ9x93oVge
+	 b5aeDoIM4mfuCAWGYGhXtYGg26jeXVm1wOdj3LO31c4ahS78Cccyj5N8rNqisqv/wF7GT
+	 ca25dCh1b7snm2A//FpxuiVHAg0m5ZyAd1G22IVzq8wlcXbwItg8jmJY8rR2SkYeGt53T
+	 yGYaKFllAvmHdsOSXttBNb9GfYQXOY8PZ5fCTZD25ffeVPfj4+AkNJC+HR+nf5MH+Yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=freeshell.de;
-	spf=pass smtp.mailfrom=freeshell.de;
-	dkim=pass header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=Pn+J90rz;
-	arc=none smtp.remote-ip=116.202.128.144
-Received: from freeshell.de (freeshell.de [116.202.128.144])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Yi8hDS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C2C4606A31A;
-	Wed,  2 Dec 2026 08:09:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C2C4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=freeshell.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=freeshell.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BBB7606A31A;
+	Wed,  2 Dec 2026 08:10:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=freeshell.de header.i=@freeshell.de header.a=rsa-sha256 header.s=s2025 header.b=Pn+J90rz
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=freeshell.de;
-	s=s2025; t=1796198956;
-	bh=/CAT/u4oO98UBAgsQRmS/dLEcEJN8dG7XPO3VS7iBhI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=Pn+J90rzCM86Ww4uUQrq4JOLpp5tQ7HS9rBPeugII57lLNZE7r2gsEWxjjbxNgdx/
-	 jSI7VTOiSm7Q2K8p/cBACHW971QECZvB0fKLDuPP+yAZfEYsJpbsStrm2nGimPRY2K
-	 imAee6/+B9GJGYAmOW0vMTYArjphgOSCg4aQFSCAdbHups3GJQredHheRipqHHzfy9
-	 n95S0Bv9H8ZBwQMEcsQD5lCvpfHHF3F+h1VbFDMaQwIABB1J2eFtLsqGjBBWfvBxrC
-	 mhVSLdhdJ1BZomiWmmcfKOrYOZuZPxdGcgaQd1cPoUgJyBdYIw/3jkqyeHmdaHj6q9
-	 JAegKMiJQwKiQ==
-Received: from [IPV6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc] (unknown [IPv6:2605:59ca:364f:d400:1b91:6b30:22c2:fffc])
-	(Authenticated sender: e)
-	by freeshell.de (Postfix) with ESMTPSA id E1702B220FC3;
-	Wed,  2 Dec 2026 09:09:13 +0100 (CET)
-Message-ID: <485f9dc4-e958-4b7d-ba45-3ae0294c6f01@freeshell.de>
-Date: Wed, 2 Dec 2026 00:09:05 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k2Yi8hDS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D0A521F000C1;
+	Wed,  2 Dec 2026 08:10:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796199045;
+	bh=8wRRBrWTjO92/F3+dLPnT1RVhMvtp0YE3nUrX8YGzc4=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=k2Yi8hDS56SbICjj20jMTLaiuieM4DJZMe/zT5P70+yUYOhFBQY6zlhdNayH7LN3D
+	 8r1JsPC7h7Dz9+2MHghcNwC89e+527BRfNK5GnhdXmKgyc7Q4vwmPfBUjyipp2UD7l
+	 0j4XRHMJ18C2jR+KbgfqBvCUuPUGy+qaPAcLnoseDD6PDIiGo0JMzz62VRoMR03DvH
+	 hpKWGgU7/t1HXvpCkWmZ8QLD78h0axBV1bjUxLVJOwPDuGLZgWqiu/XSlCc0ih1cUT
+	 AmNYC+Pl1/OHGZTVU+mwVG6DaE1tDjdMGkpglCW8OgYqzR0HjPgeFTem8zg5LsJTPi
+	 GKBib47XcMZEQ==
+Message-ID: <38a454d0-1568-453a-a5ef-3cb49ce3843b@kernel.org>
+Date: Wed, 2 Dec 2026 09:10:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,147 +52,136 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/2] riscv: dts: spacemit: mark K1 boot nodes
- bootph-pre-ram
-To: Yixun Lan <dlan@kernel.org>
-Cc: Hung-Chun Tseng <alan.tseng.cs@gmail.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Alexandre Ghiti <alex@ghiti.fr>, devicetree@vger.kernel.org,
- linux-riscv@lists.infradead.org, spacemit@lists.linux.dev,
- linux-kernel@vger.kernel.org
-References: <20261024092558.143621-1-alan.tseng.cs@gmail.com>
- <20261124231909-GKB245721@kernel.org>
- <311a1481-0849-4865-88f4-636f13c2c6dc@freeshell.de>
- <20261202023146-GKA26959@kernel.org>
+Subject: Re: [PATCH 25/32] mm/mempolicy: don't wait for mems_allowed_seq in
+ kmalloc_nolock()
 Content-Language: en-US
-From: E Shattow <e@freeshell.de>
-In-Reply-To: <20261202023146-GKA26959@kernel.org>
+To: "Gregory Price (Meta)" <gourry@gourry.net>,
+ "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Hugh Dickins <hughd@google.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
+ Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Harry Yoo <harry@kernel.org>, Jann Horn <jannh@google.com>,
+ Yang Shi <shy828301@gmail.com>, Zach O'Keefe <zokeefe@google.com>,
+ Song Liu <song@kernel.org>, David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
+ SJ Park <sj@kernel.org>, stable@vger.kernel.org,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-25-f66094116801@kernel.org>
+ <179606232333.412063.9827468608746549903.b4-reply@b4>
+ <658d4809-6d38-4c0e-b432-bb9ae8dd0c08@kernel.org>
+ <31bb0227-4545-40c0-a6b7-a5a8445eac2b@kernel.org>
+ <5f6a8c3c-1bd3-48ff-bfd2-acaff2ed477c@kernel.org>
+ <179613360848.412063.4518613320510841501.b4-reply@b4>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <179613360848.412063.4518613320510841501.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-Hi Yixun,
-
-On 12/1/26 18:31, Yixun Lan wrote:
-> Hi E Shattow,
+On 12/1/26 15:00, Gregory Price (Meta) wrote:
+> On 2026-12-01 12:58 +0100, David Hildenbrand (Arm) wrote:
+>> On 12/1/26 12:44, Vlastimil Babka (SUSE) wrote:
+>> > On 12/1/26 10:39 AM, David Hildenbrand (Arm) wrote:> On 11/30/26 19:12,
+>> > Gregory Price (Meta) wrote:
+>> >>>
+>> >>> Should we just blanket ignore mempolicy when spinning is not allowed?
+>> >>> If another mempolicy gets added later we have moles to whack.
+>> >>
+>> >> Yes, that's what we get for merging half-baked things like kmalloc_nolock().
+>> >>>
+>> >>> I think then this just becomes a slub.c-only change where we ignore
+>> >>> mempolicy is spinning isn't allowed and always prefer local.
+>> >>>
+>> >>> That also makes the behavior consistent - no-spin = no policy.
+>> >>
+>> >> I'm not sure if that's preferable. @Vlastimil, @Harry what are your thoughts on
+>> >> this?
+>> > 
+>> > I think it's fine. kmalloc_nolock() are usually bpf allocations from
+>> > tracepoints/probes that do their own thing not related to the main code
+>> > and its policies. Preferring local makes more sense for them anyway? And
+>> > if they get remote allocations, the bpf programs will just be a bit slower?
+>> 
+>> Cool, could one of you take care of handling this in slab code then? Would be
+>> appreciated :)
+>> 
 > 
-> On 16:49 Tue 24 Nov     , E Shattow wrote:
->> Hi Yixun,
->>
->> On 11/24/26 15:19, Yixun Lan wrote:
->>> Hi Hung-Chun, 
->>>
->>> On 17:25 Sat 24 Oct     , Hung-Chun Tseng wrote:
->>>> On the SpacemiT K1 the BootROM loads the next boot stage into SRAM, and
->>>> that stage sets up DRAM. This series marks the nodes it needs for that
->>>> bootph-pre-ram: the SoC clocks, UART, boot media and the two I2C buses
->>>> in k1.dtsi, and the board EEPROM (which holds the DRAM configuration),
->>>> the PMIC rails and the SPI NOR in the board files.
->>>>
->>>> The vendor confirmed that the BootROM itself does not access the
->>>> EEPROM [1]. It is tagged because bootph-pre-ram covers the phase that
->>>> sets up SDRAM, and DRAM cannot be trained without it.
->>>>
->>>> Testing: all K1 DTBs build, and dtbs_check is clean for them with and
->>>> without this series.
->>>>
->>>> I used Claude to help read the U-Boot SPL and the device trees. I
->>>> checked the changes and ran dtbs_check myself.
->>>>
->>>> Changes in v3:
->>>> - Reword both commit messages to describe the hardware instead of what
->>>>   an SPL does, and drop the U-Boot paragraph from patch 1 (E)
->>>> - Tag i2c2 in k1.dtsi too, as every K1 board has the EEPROM there
->>>> - Tag eeprom@50 on the OrangePi RV2 and R2S, missed in v2 (Sashiko)
->>>> - Drop the Assisted-by tags, see commit 1e035297ffda
->>>> - Keep E's Reviewed-by on both patches, as the changes are the ones
->>>>   discussed on v2
->>>> - Link to v2: https://lore.kernel.org/all/20261017180141.3477743-1-alan.tseng.cs@gmail.com/
->>>>
->>>> Changes in v2:
->>>> - Tag i2c8 in k1.dtsi instead of in every board file (Yixun)
->>>> - Rebase onto the spacemit dt-for-next branch
->>>> - Link to v1: https://lore.kernel.org/all/20261012235624.77993-1-alan.tseng.cs@gmail.com/
->>>>
->>>> [1] https://lore.kernel.org/all/20261021083425-GKA125937@kernel.org/
->>>>
->>>> Hung-Chun Tseng (2):
->>>>   riscv: dts: spacemit: k1: mark boot-critical SoC nodes bootph-pre-ram
->>>>   riscv: dts: spacemit: mark K1 board boot devices bootph-pre-ram
->>>>
->>> I'd not put this series on hold, we generally could address other
->>> remains of issue/improvement later. so with
->>>
->>> Reviewed-by: Yixun Lan <dlan@kernel.org>
->>
->> With regard to mainline U-Boot use of devicetree-rebasing there is a
->> robust method in U-Boot build system for overrides such that we may
->> adopt these proposed changes there before they are accepted in Linux.
->>
-> Yes, I'm aware of this, and that's fine by me
-> 
->> With changes-requested all addressed for v4 I expect the shape of this
->> will be good and it is not holding back anything in Linux kernel. The
->> hold is only due having to ask for what the closed-source BootROM is
->> doing and waiting for this confirmation now instead of having access to
->> see its code directly. There are intellectual property warnings
->> published by SpacemiT prohibiting reverse-engineering the BootROM so it
->> cannot be expected to proceed any more quickly than asking and waiting
->> for a reply.
->>
-> I don't fully understand your concern here, neither bootph-pre-ram nor
-> the Device Tree will be used by BootROM, there is no dependency between them..
-> 
+> still recombobulating from the holiday, but yeah I can.  Vlastimil let
+> me know if you've already poked at it.
 
-There should be a confirmed description in device tree of everything
-that BootROM code is capable of interacting with. Much of it is already
-there and there is no "bootrom" hint as such to commit to the source
-tree. BootROM hardware is proprietary so we should prioritize this and
-get it done while we have access to SpacemiT vendor to answer these
-questions.
+I haven't, feel free to. Thanks!
 
-Additionally, and not in-place-of, we tag all of these BootROM-adjacent
-nodes as pre-ram because that is an accurate description for peripherals
-configured by a SpacemiT K3 SoC BootROM which does not set up DRAM.
-Logically everything this BootROM touches at runtime is pre-ram hardware.
-
-I have made the mistake of describing this in the confusing view of what
-the SPL could expect:
-
-1. It matters not at all if BootROM *uses* device tree, because *BootROM
-is hardware*.
-
-2. It also does not matter *what* the initial SPL does actually, be it
-U-Boot or something else, or if it ever does things that BootROM does
-not (DRAM setup).
-
-3. The application of bootph-pre-ram is *not limited to* the
-BootROM-affected configuration. However it is the starting point and we
-have access to a vendor willing to answer questions, let's do that now
-and get on with the rest of it.
-
-In the theoretical situation of unlimited SRAM and no need for DRAM then
-I would still want that all the peripherals that BootROM touches
-described with pre-DRAM hints, and a record of conversation on to the
-mailing lists or commit log and/or vendor documentation for a clear
-identification of what is possible to be touched by BootROM just prior
-to the initial SPL code execution.
-
-My concern (summarized) is we should identify clearly all of the
-potential peripherals, clocks, everything that BootROM might touch, and
-also as a matter of how this affects Linux source tree to then give this
-all the pre-DRAM hint for device tree description.
-
->> If you would like to abandon the approach I suggest of considering the
->> effects of BootROM peripheral configuration as a hardware environment
->> needing device tree description and bootph-pre-ram hints for
->> constrained-memory SPL, then that topic can also be discussed. Please be
->> clear what your expectations are, thanks!
->>
-> As my knowledge, the bootph-pre-ram property is used by the filtering mechanism
-> (via fdtgrep) of U-Boot's Device Tree to retain necessary nodes in the SPL phase.
-> You can check final result spl/u-boot-spl.dtb.
-> 
-
--E
