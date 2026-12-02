@@ -1,78 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211609;
-	b=xS/biOJe4MvqCHzNtCloqf3fUyWbqZADIzHH+NKeW9HPn9a2u0wEsrWXnJhiqoooMhQi
-	 FK0iCGzg4V137dgs/N3B4yNP87YN9la4YSu+SehG/uZ77/RwmmuWskCaFJAzIw9x7+Ix8
-	 sOcT5Mgk7hktiwCVIGC3uxG8/Uh6BLWkKzdhlpaawBVoQh0pJY9B7ONNJ02p6j8tTXT8O
-	 W2tzSdYtbgGuj9TKN3ooIlPJYFqKAODx7+ZSMif9QY1KVVgefFhiKZyLEw65ARO/odnYk
-	 mpcTSvmQBHuZuehhrIS3Uv/ahXFafuLLWeAdFTNLg6lNjcdmivrJIu4SXu3DqvqetHA==
+	t=1796211663;
+	b=ljoGE2R+xOytJP7diviyugdvqS+MLCaIdTXRlKbKt7/hRyiU9Po3PB/3pGG2gshBoB0S
+	 7e8VKhEySaNi6peRGu/i/SFwDEM0wx6KbVEwh/KQCVcs9zEi+Mq+Rki6I76sMm2mS53BD
+	 g8wllT96iXrTXwbA0qbeOytWCQvHLfpxJftDht2QOgKa00VGEuVozd1oVyTldI6cDVjni
+	 FBTMviWlN016mkJ8AF3XrSIN4e4J/Rj8Za0iozhBP6c3kMOpHD2WIlfrjyZTJbDuoVJJC
+	 A4msvD3thBzRMndiT2/Fcp9hx41Dw1UIJbhhUVBSBUn/Mst6F1mc2Q0ngzE1U8wo6bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211609;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=OLWrgbrRS2X0XZDUobYSH/pRZss8JV96u5Q3xBf1NOs=;
-	b=uopAC/7urEcJbj4j1FGda1TeP4OhniHdzPy/57JTnjAAzy5ZXbzM+RddQ8n0pu7nF6St
-	 9/zx6jn8/EKiyMUCiOt0A6Ee3NQO5Dhd4KR37w7lCErf29ug0iPvsnOUt+0qIwyfe6yi8
-	 Kutly6tpSEH7Oqja4G2c9af8yTGljKdoaL8UjPY9+EzcKphZ59uyX/43zc+nJTqg+qasv
-	 K/hAMxnJXOvW6GZD2dHSlAjc0it3te9yns2ka2NN2OIOy+N0uqaD65CdHdriA1TjlyFyY
-	 50DblxIxXLrFaO6rPibiCTy+yCjHcu4tLFQhsN5KyZyvXf5e0SkbWqkxvOthdKaZM7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211663;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-PGP-Key;
+	bh=dUkByFxYNi5rAIhZIcFjRiGIWXtp2onrsAQb/l/xaAs=;
+	b=gW1kMDcSGZdIEN6ZmcxtFZFEFKUs/FAwNwgbMq7dePK0xXeKYb8fbLX/OWy6eZ7I+Dz+
+	 ib8cqTgwRbCR0UKEzO8iWNWNDQqyIKnLXT5tvTNc0H9RghpVXs4JE8dL1NEd8tybi1pna
+	 UpMrZHiRnKvD7BoHZIxHJ+IZ7wPdtM4bN32dIn2RkssfikUPWLrCumIX0+d/2zGJvGEI5
+	 T4ZVrtZMqvwGcJ0TmpvIR/lBhNMXSVVYIC6lOyUW2lcizHOUNBl0ZJ9mEQqnkt7DwKAqo
+	 R04AC8unWyrpHU0JkAUzvXQYxRM+NF6eYZiX5LGUzf5kgx3+Gw10UetDh3hxAdJO1bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=EYOw4SgS;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4CfQvWz;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5582E606A31A;
-	Wed,  2 Dec 2026 11:40:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5582E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C6DB606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:41:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C6DB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=EYOw4SgS
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796211607;
-	bh=D4CSAVvSkD7VPRfVMeeKcdFUfvl6j7HAy4oIGTAfnns=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=EYOw4SgSyeuwJIo0eiISU9qVfAoOtC29Otwa0iPqL3F/tge/7ToXmXALcjzl0sA60
-	 6bwKPe5+fJ0YsgnPdMz6VKl3dGiXc+cDdSPh3pxrt7uj78sbGAP9KNAxsn1awqik/m
-	 EXcsoF2GfFz3uB/oG0bdrH7gN+ubZCblZh8rVID8OPZWngF4sC9sgBTKo9JQc0WvFf
-	 zl4t1n7tGjTk45bQ0h/2VS1Gtd7rMFxTkpohcSKs6uE9diM0V7wt5ofFgg/rFrav0G
-	 1Dt9+fRAG/BWNpo9WwcNunJLycnRa2zMVf8Jsu7MR6WJ8JEbGpD0dd3yejWzt7Ubm3
-	 tcqbsEv9+zaLQ==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id 787B917E0967;
-	Wed, 02 Dec 2026 12:40:06 +0100 (CET)
-Date: Wed, 2 Dec 2026 12:40:02 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Tvrtko Ursulin <tursulin@ursulin.net>
-Cc: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand
- <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?= <christian.koenig@amd.com>, Philipp Stanner
- <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
-Subject: Re: [PATCH v3 2/2] drm/sched: Eliminate NOP dependencies at
- insertion time
-Message-ID: <20261202124002.6b38bd91@fedora1.home>
-In-Reply-To: <0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
-References: <20261202-panhtor-dep-skip-v3-0-81c141ee0461@collabora.com>
-	<20261202-panhtor-dep-skip-v3-2-81c141ee0461@collabora.com>
-	<0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y4CfQvWz
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-cdb2e0062bbso4765174a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:41:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796211662; x=1796816462; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dUkByFxYNi5rAIhZIcFjRiGIWXtp2onrsAQb/l/xaAs=;
+        b=Y4CfQvWzguYi/FjmQ1Zi6WQCnj5nLc5Y80SJ58HsUPiGdVJLb8m3SxRUrkyoYBOPyU
+         YujPvj3xnrAjyndl58VdsaWwKxeDj/d1s7F/7028Td2nDymXBzmCQbuelrhtCGVaCzsl
+         pgPTY1IDn6o7x9c/g0yWEFOi9OY4N/c7ZjjvDA2LNzEqESbebzX5i0lV2K9BUkfPQACK
+         tuMb2IPxZ277JzzhD9ErKGEcB4+lVbb6ewWw0nqjywa2ijD+uIj9sEXT9dR1V9NgpsFY
+         pEhIKnbXpvyrqgD/wx09X82uiJ2uMAAL5CtCqI6+HAgHCX2VSVgLdRGKX7YVxwpa0s6R
+         DECg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796211662; x=1796816462;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dUkByFxYNi5rAIhZIcFjRiGIWXtp2onrsAQb/l/xaAs=;
+        b=GSk0p+IHIad6LJpyz5fDVZd1wLWbyofrZubNZz6/OPBfoR0mPTQnjQA/5RFGeY72se
+         PNeBW81swANs5Ge4KfKytWWBteKJO0wA6J64CUeigXC2NK6+pACW5ptS3wWjIyqf2Q+Q
+         1Rla6i3jVC6WuMEUvZ3yjnWuiECAfK7wC9dZwDoLDuJ6SaSuRg0Ki7fqiD19cOZv/V3h
+         kBjQ/HqfLAxw/2AxXfkbrZKtisIlu3rz+4FNngLgLGfwfiLnoccOOeplVVurwun5iDhf
+         qHH36oxS+jZ6Jb/tr9Fu7QTIzwdoYBVCf+Vhv0s3zNXy9lpqHvwgYadbmw+BAFcoiyK3
+         9lTg==
+X-Forwarded-Encrypted: i=1; AL+hErFA2J0gm5qgANM18uhLkL5Yv4v1NmwwEhGQTTDElvqYPYSF2MVpKoBGiYLU/cCRFRaIaaZMuY621B1KQZw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Qp/mgPnDEkaoF2J99zmFYhV4hNcWAnb768BN2s8WBDd2dkA7u
+	llsF+Jyx9NRsXXm1s609TkrV0/CYwfvXFDSOOQVrnser+FLZiVnCh3th
+X-Gm-Gg: AZFdTZdLp+Y/e6SGw8345sffix73eS5xckp/LzYuSxxt7F14HRt6cvsXx3V9A3lgWv8
+	3r+3GE2h45aceDENSqNQKRR2U/jLX7IR6ixtMRHRP2zCFadGLL42OiSxRcNhFVkv6WNSDjyyx4I
+	22l7trNHNDcyRjyufRKaJB1jxn237VloKYNXKVNMJoxYk81sC8sRr2biEhwI8EGobIldlL+qYGo
+	YUGVRarGdE5IkBISg51rYnVx6smbnYB5U05wf5OyJtJFL1Nn7FXhEKoH2o+zCSc7Cko8iRGhS14
+	h+UnBqwlvsyTgW6CdDuFo6ZAIH8/lEkBP3A7DHyD3lPu2s8CGReCZFAVKUoSSqC8kMRiuOcSU3V
+	hokeDJ7kJjweEEmw7CoMYkU/3EKlX2mpvFpSmtoJtEZ4ExBRcjgQOWw7//h9qjRnezgBSCopCsE
+	j23j1AQyvwYhZdKoSbFBeuNov0A9daF/wARMgBCPT7eFlgXj+qwX4BokVMxMPcnRXOoUGwGKPir
+	9fUx8OEMB6DxEesApaSrrlmn8W6r91NPa0yx216InPokCCnDSfhr2rDcU1VhAN1VVj2Isx7TRTC
+	O6jPagUdaS0h/lNMrCLFgBzfN6KT6iFh2ECpiOjRKRQYlHsu+W0SZfU97qvH8tcC
+X-Received: by 2002:a17:90b:5303:b0:3b4:41a8:7850 with SMTP id 98e67ed59e1d1-3b441a87c7bmr35543642a91.6.1796211662219;
+        Wed, 02 Dec 2026 03:41:02 -0800 (PST)
+Received: from gmail.com (gia.grisge.info. [67.230.185.89])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b405ecbd0bsm65285647a91.15.2026.12.02.03.40.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 03:41:01 -0800 (PST)
+Date: Wed, 2 Dec 2026 19:40:54 +0800
+From: Gris Ge <cnfourt@gmail.com>
+To: Mattia Rombi <mattyro96@gmail.com>
+Cc: Andreas Haerter <ah@foundata.com>, Felix Fietkau <nbd@nbd.name>,
+	Lorenzo Bianconi <lorenzo@kernel.org>,
+	Ryder Lee <ryder.lee@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	stable@vger.kernel.org, Shayne Chen <shayne.chen@mediatek.com>,
+	Sean Wang <sean.wang@mediatek.com>,
+	Ming Yen Hsieh <mingyen.hsieh@mediatek.com>,
+	Devin Wittmayer <lucid_duck@justthetip.ca>,
+	Stella Liu <yu-ching.liu@mediatek.com>,
+	Leon Yen <leon.yen@mediatek.com>, linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH] wifi: mt76: mt7925: fix NULL dereference in CSA worker
+Message-ID: <axADv8ay6IjAzhR1@gmail.com>
+References: <20261025140123.12056-1-cnfourt@gmail.com>
+ <20261106055710.222567-1-ah@foundata.com>
+ <179620767096.34185.3417221790955648382@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,73 +109,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Z2Z+q7R9NwzMhjQU"
+Content-Disposition: inline
+In-Reply-To: <179620767096.34185.3417221790955648382@gmail.com>
+X-PGP-Key: https://keys.openpgp.org/vks/v1/by-fingerprint/48FD6FAE515A77B48436821C8789567B8715CEBC
 
-On Wed, 2 Dec 2026 09:11:02 +0000
-Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+--Z2Z+q7R9NwzMhjQU
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> On 02/12/2026 09:00, Boris Brezillon wrote:
-> > All dependencies get added through drm_sched_job_add_dependency() or
-> > variants that call drm_sched_job_add_dependency() internally. At this
-> > point, the job is already attached an entity, and we can do the
-> > same-entity check there, so we don't insert the fence in the XArray in
-> > the first place.
-> > 
-> > Note that we keep the elimination logic in
-> > drm_sched_entity_add_dependency_cb() too, because dependencies returned
-> > by ::prepare_job() could also potentially be coming from the same
-> > entity.
-> > 
-> > Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
-> > ---
-> >   drivers/gpu/drm/scheduler/sched_entity.c |  8 +-------
-> >   drivers/gpu/drm/scheduler/sched_main.c   |  5 +++++
-> >   include/drm/gpu_scheduler.h              | 20 ++++++++++++++++++++
-> >   3 files changed, 26 insertions(+), 7 deletions(-)
-> > 
-> > diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-> > index 03e68b4102d5..39419b3ac552 100644
-> > --- a/drivers/gpu/drm/scheduler/sched_entity.c
-> > +++ b/drivers/gpu/drm/scheduler/sched_entity.c
-> > @@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
-> >   	struct dma_fence *fence = entity->dependency;
-> >   	struct drm_sched_fence *s_fence;
-> >   
-> > -	if (fence->context == entity->fence_context ||
-> > -	    fence->context == entity->fence_context + 1) {
-> > -		/*
-> > -		 * Fence is a scheduled/finished fence from a job
-> > -		 * which belongs to the same entity, we can ignore
-> > -		 * fences from ourself
-> > -		 */
-> > +	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
-> >   		dma_fence_put(entity->dependency);
-> >   		return false;
-> >   	}
-> > diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-> > index 85a49e219837..5f123a5e39ff 100644
-> > --- a/drivers/gpu/drm/scheduler/sched_main.c
-> > +++ b/drivers/gpu/drm/scheduler/sched_main.c
-> > @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
-> >   	if (!fence)
-> >   		return 0;
-> >   
-> > +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
-> > +		dma_fence_put(fence);
-> > +		return 0;  
-> 
-> I thought we could be braver and unwrap, snipping at the root much more 
-> than just the plain fences. As written it is not super exciting, but I 
-> am also not saying the two have to come together. It can be considered 
-> as a follow up.
+On Wed, Dec 02, 2026 at 11:34:30AM +0100, Mattia Rombi wrote:
+> On Fri, Nov 06, 2026 at 05:57 UTC, Andreas Haerter wrote:
+>=20
+> The aftermath was the same as yours: WiFi never came back, the reboot
+> hung on services that ignored SIGKILL, and the machine needed a forced
+> power-off.
+>=20
+> I have no reproducer and have not run the patch, so no Tested-by.
+>=20
+> Thanks,
+> Mattia Rombi
 
-Just sent a new version introducing a
-drm_sched_job_add_dependency_unwrapped() helper so drivers don't have
-to do that manually. Sorry for the fast iteration rate BTW, but I
-oscillate between mesa and kernel a lot these days, and every time I
-leave something unfinished on the kernel side it tends to rot and
-eventually fall through cracks, so I thought this time I'd try to push
-this through as fast as possible, especially since there seems to be no
-controversy on the proposed changes. Please let me know if you want me
-to slow things down a bit.
+Hi Mattia Rombi,
+
+I have a consistent remote reproducer script using CSA(don't want to share =
+out
+publicly) and confirmed the fix of panic. And also have been used this patc=
+h on
+my laptop since I posted, never panic again.
+
+Hopefully we could get some maintainer review soon.
+
+Best regards!
+
+--=20
+Gris Ge
+
+--Z2Z+q7R9NwzMhjQU
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEESP1vrlFad7SENoIch4lWe4cVzrwFAmsQA78ACgkQh4lWe4cV
+zryb5hAAy5nCsKnia7DWk+RQFccDftIu20cmprZKCtuLIDTM8kId9GEBSDMH6hNr
+EfrZRGfqKI/iEBKvO6roOh1pn/knJ6LdaSGtCqvvf8yBxLyRuSeN5GJNc0xEEEL6
+zhiSXJvCjMBHp71VYphV+U4E5jQJCTFYLFDVGGYLQWrUzZ1wVn6lHcbmLGU1GMOr
+NrT3vcDlSpYERb1DCfK+u7plgk6esYMw+hIqG2p/bqclLs6EZbSGXcGrPxWsdeQY
+GPg2slF51Pzng5ZSP/SWldD2z6Qz+teB0+Km+XN2GjBqFFDiioPwx1hjTtAaNg/Y
+kvzMRzw7qDXFFxYZ3u5Qsj7c5v3J9iObG/D8/ar4xiNYNSlVz1xklAmFac31dO9D
+LkDzraCxa32CI0GRZQZ7KaZjyHcUaaSKAieIITCyN0R4nCUFH/sNaNAPqdXpyZ9k
+MG4xFzHqMhxqri9o7Nqda6Ls9vSlexN4Z/L/fJktBFauuH/6hwRDPhFt/NIB/Lfe
+VkzjM2obk3w5tXUsptYLjd+1HFx/xPYoV7mVqeExAPWsi6ZtdWDigArZskgCfTPe
+iSUCUQdfzsVQHSBAJa8NVPXZthxRjYf3pd9LdRfYrHNCvazMJRacpNB5FGUNNCM/
+Ec2mxTUg80yYlkGmB+KdEKbOl1uXTSOaG3fzY4z5vWAmoH/mbcQ=
+=pPaB
+-----END PGP SIGNATURE-----
+
+--Z2Z+q7R9NwzMhjQU--
