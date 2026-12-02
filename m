@@ -1,61 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245804;
-	b=ael/lAWGBb+oYph0ygMKWw/2lQGjSWCgB3BTTQRpmB1UaXfAGqZnvOnPk3E+F7Bd/6pq
-	 HCgMQnT/JC+cQwddCjk9HJzNwtTZig9XexICsnnMwb6AWbvDp58llu5kg7OY3MOp4a4oP
-	 PrNgNRcNCOqhHBEWNW/shA255uV1zAxn73pPDzJrmKgJi4hA9qZa0xTqP66v2k1DMjpaa
-	 gqfxH63Js32UjGYQj9gCaPUEHZKxS/b0W5/jIReNRQrPz3vgOlqMeQs+mqto3C2vrGeYF
-	 1EUhE20eJiB+6kBk/QusYiE8AqrFAhZ6p9ulFh9/WwELhxOlherROYoLiiENJOywGsQ==
+	t=1796245862;
+	b=I8mowDzWK+aOQc5bBzMMn2ib8w49ZtLFtv23zyxLCwANorzmjrN/gGjfk9rVcNXeofUw
+	 iiJy7V52D3aMY5P8Tf65NLzigb0CCHRMw8tcwbv0myplX1kC82qMSIyv0biUDhv9mrsfY
+	 jpAs+nuSxkRn1rkXNpODwMdySePPdSqvt0dV3RFvdu9AJTUmu1RmxGIBS7eOg42c6ZqY4
+	 EI2qiMrjvAy7WeoqTeGply+OKZ6nzdck+rHaOeKjqQL6bhb3nw2HmYYw+QcZqhxRHsPlf
+	 bf7yKByiakV5JzjkMM13WrpgV73TNY7kzxcGKYGupZw/q/0nn5MLa+O7NzRYjcJKDTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245804;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=90497KvXwCwJm9ylcuRMDBuIuL0xD0yb2GwS3IUiifA=;
-	b=UHiyChsQWw9R+j+O/s75sr0AMc5yZsYhf/DVnnyynNx+iHl8PlW3f+xZRt8P2jce/GZU
-	 J0yRZ4FdYzaFgC9dq/7PeCnn9mAJHZ/QNPJvRr7ZEj7mR9qrGdG83zJhDBmIN4sp0GhNg
-	 9pDlzsL43gjG/aK1nkIvpMb5PuhBUDqX1970ZtpmTVYsiWkavZQm3yeInD7/8fw+BVOoS
-	 0qH/nsxaSQV+1POM81Nkq0joUoNkrMedEdtl/hgmf4Lo4R6lKCkUshMTtrh2JPMACxTax
-	 yHN3wuoDG1RzaKrqyUNkJn8ZpdhyldM9xZ67GP+g9d6XswkazR74DMsrtI900pM8kCg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245862;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=wiveLyHMb78y6DYTTda1LhH/Qg1M02Y/E4fY5jjFkyg=;
+	b=kjsE9CFm2itnq2/QP+lO3kQ7WGDgucpqJq0hCM+OMGO8k9VWK/4aahvEuWjy5yGEFN+W
+	 Cs3vtTWNfPyF0U6xTg2z3PeYso0zuL3fnHgU9ILVJhy42eh4XknPkc3+4k+0v/AFF7aTJ
+	 /kYZdkjF5+O80dYKdd6HUuyzaPmZyAvsYAZ+nHi+9BafzHEHOg9dGdDubxPNRRkCjzDpU
+	 vJ3VA8nPsxxrHJjgs7y/nwnVE+qXyE130djLLIggcy/nb6smS9H2Zh+1pqz0beAKzG73R
+	 bcblL/lKGC93m3MSfKotRN1+vhrrUoS5ViDwVAwXguH1wuP/6KOSWGQtHQW/rFhRjSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpDEHpAo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UUsyIJke;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489E7606A322;
-	Wed,  2 Dec 2026 21:10:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 886CA606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:11:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 886CA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpDEHpAo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DE8EB1F00893;
-	Wed,  2 Dec 2026 21:10:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245803;
-	bh=90497KvXwCwJm9ylcuRMDBuIuL0xD0yb2GwS3IUiifA=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=gpDEHpAoMiprCBHz7HJzUV0plVZ8Ux0myDVp465Xa9EkLqJPnQO1D9ifEX1XI193t
-	 ZTVOR/qXQru/dUF13+h6oJV0AemnYojG5mwPFXQYpm3YbtqkDPNeZzMA2Cqw8Kryn+
-	 yjZoJj2aDXngOOp69CWezojTuTInxU1oAH+vSsjPqrRnOFmBFmb3gy+HcbowmpTvc7
-	 vaAsuHsHlI4nRL6kahN4gM19VKV7DYFMLlFLYkOw/a9edkWCY7A4PiDsRxB9fRYHXw
-	 f6nQc4g6BSxuqyaOs1FmY6AYXYcoCQnwdarsG+Qtfz3lwFqLHaPtMJyg0SZTnRG1rm
-	 tqILwOWbW9/Ig==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id A219CCE0FA2; Wed,  2 Dec 2026 13:10:03 -0800 (PST)
-Date: Wed, 2 Dec 2026 13:10:03 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Joel Fernandes <jfern@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Josh Triplett <josh@joshtriplett.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Shuah Khan <shuah@kernel.org>, rcu@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] rcutorture: Run TREE03 priority-boost and
- forward-progress tests separately
-Message-ID: <e01f5660-ce6c-4323-bdb9-3b124259dd3b@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261202170448.2675647-1-jfern@kernel.org>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=UUsyIJke
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796245861;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=wiveLyHMb78y6DYTTda1LhH/Qg1M02Y/E4fY5jjFkyg=;
+	b=UUsyIJketd6uxHMPOglQD6QTeDRd9YCNdP6LCD4W8Bk1deNBf2Yl0Ldg4ntOQwJnKJytxg
+	xtEvpdPXg6HSvNio+CM/jabVIEBqlTb9jP+0kFK94YCgNIr+zZZezs4L2k3qJXQk1i4nE/
+	mdtuccT6l5KXnN9R/gOaMiTERubA8tc=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-510-wjMoUkTDN6ewCVEHWMPbBQ-1; Wed,
+ 2 Dec 2026 21:10:56 +0000
+X-MC-Unique: wjMoUkTDN6ewCVEHWMPbBQ-1
+X-Mimecast-MFC-AGG-ID: wjMoUkTDN6ewCVEHWMPbBQ_1796245854
+Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7C39718301B1;
+	Wed,  2 Dec 2026 21:10:53 +0000 (UTC)
+Received: from poros-thinkpadp16vgen1.tpbc.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D6434B83;
+	Wed,  2 Dec 2026 21:10:49 +0000 (UTC)
+From: Petr Oros <poros@redhat.com>
+To: netdev@vger.kernel.org
+Cc: Petr Oros <poros@redhat.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@google.com>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Arkadiusz Kubalewski <arkadiusz.kubalewski@intel.com>,
+	Alexander Nowlin <alexander.nowlin@intel.com>,
+	intel-wired-lan@lists.osuosl.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v2 0/2] ice: DPLL init fixes for E810 timing boards
+Date: Wed,  2 Dec 2026 22:10:43 +0100
+Message-ID: <20261202211046.3007751-1-poros@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,99 +85,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202170448.2675647-1-jfern@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-On Wed, Dec 02, 2026 at 12:04:45PM -0500, Joel Fernandes wrote:
-> The priority-boost test holds a reader in an RCU read-side critical section for
-> up to test_boost_reader_ms of CPU time, which can hold a grace period open for
-> seconds. This interferes with RCU's forward progress testing causing OOM
-> errors.
-> 
-> This commit therefore runs TREE03 with only priority-boost testing by setting
-> rcutorture.fwd_progress=0, and add TREE11, a copy of TREE03 with only
-> forward-progress testing, by setting rcutorture.test_boost=0.  Add TREE11 to
-> CFLIST so that both are run by default.  This costs one additional scenario
-> however it prevents modifying new and existing tests which lowers risk of test
-> regression.
-> 
-> Signed-off-by: Joel Fernandes <jfern@kernel.org>
+Two fixes for E810-C timing boards the driver's static pin tables were
+not written for, seen on a board whose netlist has no PCA9575 clock mux
+and whose CGU reports more pins than the tables describe. The first
+layout is a reference design of its own, Intel ships it as the
+E810_C827_SyncE_SFP_SEC NVM configuration.
 
-Good as a workaround, and has the benefit of being simple enough for
-the upcoming merge window.
+Patch 1 keeps the DPLL registration alive when the PCA9575 clock mux is
+missing. Today the lookup fails and the driver gives up on the whole
+DPLL, so userspace loses both devices and every pin.
 
-Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
+Patch 2 stops the SMA and U.FL wrapper setup from indexing the input
+and output arrays at fixed positions when the driver has already fallen
+back to generic pins, where those positions can lie past the end of the
+arrays.
 
-> ---
->  .../selftests/rcutorture/configs/rcu/CFLIST    |  1 +
->  .../rcutorture/configs/rcu/TREE03.boot         |  1 +
->  .../selftests/rcutorture/configs/rcu/TREE11    | 18 ++++++++++++++++++
->  .../rcutorture/configs/rcu/TREE11.boot         |  9 +++++++++
->  4 files changed, 29 insertions(+)
->  create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11
->  create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-> 
-> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-> index 98b6175e5aa0..44a3d6e24d8e 100644
-> --- a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-> +++ b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-> @@ -1,6 +1,7 @@
->  TREE01
->  TREE02
->  TREE03
-> +TREE11
->  TREE04
->  TREE05
->  TREE07
-> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-> index 90318591dae2..0c2c8beba4cd 100644
-> --- a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-> @@ -6,3 +6,4 @@ rcutree.kthread_prio=2
->  threadirqs
->  rcutree.use_softirq=0
->  rcutorture.preempt_duration=10
-> +rcutorture.fwd_progress=0
-> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11 b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
-> new file mode 100644
-> index 000000000000..2dc31b16e506
-> --- /dev/null
-> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
-> @@ -0,0 +1,18 @@
-> +CONFIG_SMP=y
-> +CONFIG_NR_CPUS=16
-> +CONFIG_PREEMPT_NONE=n
-> +CONFIG_PREEMPT_VOLUNTARY=n
-> +CONFIG_PREEMPT=y
-> +#CHECK#CONFIG_PREEMPT_RCU=y
-> +CONFIG_HZ_PERIODIC=y
-> +CONFIG_NO_HZ_IDLE=n
-> +CONFIG_NO_HZ_FULL=n
-> +CONFIG_RCU_TRACE=y
-> +CONFIG_HOTPLUG_CPU=y
-> +CONFIG_RCU_FANOUT=2
-> +CONFIG_RCU_FANOUT_LEAF=2
-> +CONFIG_RCU_NOCB_CPU=n
-> +CONFIG_DEBUG_LOCK_ALLOC=n
-> +CONFIG_RCU_BOOST=y
-> +CONFIG_DEBUG_OBJECTS_RCU_HEAD=n
-> +CONFIG_RCU_EXPERT=y
-> diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-> new file mode 100644
-> index 000000000000..fcb164650a22
-> --- /dev/null
-> +++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-> @@ -0,0 +1,9 @@
-> +rcutorture.onoff_interval=200 rcutorture.onoff_holdoff=30
-> +rcutree.gp_preinit_delay=12
-> +rcutree.gp_init_delay=3
-> +rcutree.gp_cleanup_delay=3
-> +rcutree.kthread_prio=2
-> +threadirqs
-> +rcutree.use_softirq=0
-> +rcutorture.preempt_duration=10
-> +rcutorture.test_boost=0
-> -- 
-> 2.54.0
-> 
+Both are tested on an E810-T with the mux present, with the mux hidden
+from the driver, and with the generic pin path forced, and on the board
+above, where both DPLLs now lock.
+
+A follow-up for iwl-next derives the generic pin names from the pin
+classification the firmware reports, so such boards get addressable
+pins instead of ambiguous numbers.
+
+Resending directly to netdev. The series went through review on
+intel-wired-lan and collected tags, but was never picked up.
+
+Changes since v1:
+- repost to netdev, no code change
+- review tags collected in the patches
+
+Link to v1:
+https://lore.kernel.org/all/20260917190258.3239282-1-poros@redhat.com/
+
+Petr Oros (2):
+  ice: fix DPLL registration on boards without the SMA clock mux
+  ice: skip the SW pin description on boards with generic DPLL pins
+
+ drivers/net/ethernet/intel/ice/ice_dpll.c | 33 +++++++++++++++++------
+ 1 file changed, 25 insertions(+), 8 deletions(-)
+
+
+base-commit: 7c13d5d5afb4ba2e8634fe5aa0a9f2bca235cb4b
+--
+2.56.1
+
