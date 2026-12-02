@@ -1,63 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249377;
-	b=Khiwl0VV9utOo1u7PycW8OVLuYSf32VjQvE9cXQDsjgOVLtLpYZ9s1Gg4ft14I2TBC3o
-	 jjv3pFG0MPC8ojI6s7Qjddnx+dtQVOO1qKQO5ugzp1x+AWtJ7IpIjQvLgB5FvQLudP3vy
-	 4zkxOyqiDkGoemLQg6l+10sZSefF6sQ1GhBtihBRopeNPZ284XSfItzFNi+rCf1kgIo5b
-	 KGfNWhkiBtkELElW1L+cN+0HZj4J/kVBk4swln/69O0k8Mkh1Kxb3Y9IC8avl5hlkG0iI
-	 NeXdFsPxvNA7OCf1SL8r04Ya4K1jypIBHuPA0PA+ITKVeeMLZoGJ/EGwNQrVTe1dNNQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249377;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=M/uCkSTQQJE4Lsn/54JwwPdlJFlGzPVhCrtiST8ILRk=;
-	b=LcpM70mo+wrNfYBZjAHbdPNugHhhrF9hrz0Pr/NtCn2clXCU0486JZuTqt9aOwN6Q+/k
-	 7XIm53MXjwTPsxgRpNRlnw7CbkynP8EpEeLHeF0B/Wh0sYyl5Hsj+h1ZFJdn6Vrp2fI1e
-	 kv79rz+qPVp3Tk0iIpSz3KJ3606kjkxmAbNRyawSmsJwyTTCMVJW7GRfbsSKBC1SZ1HOq
-	 8pDErXMhq3QeYJAtYV5defAjX0ZNcRD9p+HZUXYkB0WBmnH7301bFCN7ioXBIpPTylDqf
-	 G82pro+80h0qbGKGyk12zHsmqxo0Z/mKXFzNI7BMs/0rgSig5Esx97juABFmSDgIvCA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tqCDb2JB;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796249478;
+	b=uQePJQwJLDVbjpCJ9fK4uUrJQVecfLYAOWXlDHfqTz507T4eoDPgDB49Gf63pI6RQ7aP
+	 uRI5ZatzqkYPaW98tYzfiZDDWm5uosmOeSDwXFm/9sWupIEpaUe5UQKvDA7P4aLrwU3Nk
+	 +DsMM5u0iZ5yQFFdSPI0PMFSQhoufCFPKBZ5gg6MIAUs3rF3ykig6x/W8zPLEGuyZIrRG
+	 v7x7+MTaLyaDGv33NAHtuTKbtIYqsAFzmxBClrou7dBfuSq+0yqCSAwzfONO7RN9tEhPk
+	 llKNQ4YBi5QZ8sxu/fJq7FqTN4kDD4InPNl+9M9CaFVaPatxwZcjCNQQoWH2nsqoyDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249478;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=LEaOPScAKj0LXbH2S/7sOxK55wYrzxGYHr3IKcbpvWU=;
+	b=UbmhL0TGn11r50A15xCafRYHfWAc4IwRNliPBFByfGM21e/+7qJ0RrOj0HUXPNaFISSd
+	 wEeAqHOciQp2aPDdR2ioN5lP0+Mk7IeVhb0Gc4h7BqUkfrUB8rcb+mQVhgS8AHazTLi8X
+	 QJhuP1llemPdsBgnUQD/xc3JEPdVu6mPe6+d7GfVrp7KJ1+j6JtGHGwxdUia4QJonUWNY
+	 /UYAMVuQLBLA+ZfkJqd/+WBYleJL8EudpXka51dOffXYRiSGh+TbKjth3uZ2Ua0h6kZQQ
+	 27yhVSVPH2eTn/vGcfrj3u0HYgWxTj3istvKlUl5hu8jUlQHpMHKS/hZEZC3dxFWC0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Cir0mWHq;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C68606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:09:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10C68606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E08D606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:11:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E08D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=tqCDb2JB
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 7FD611A18D2;
-	Wed,  2 Dec 2026 22:09:35 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 4E9F06075F;
-	Wed,  2 Dec 2026 22:09:35 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id A076511EA1D19;
-	Wed, 02 Dec 2026 23:09:28 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796249370; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=M/uCkSTQQJE4Lsn/54JwwPdlJFlGzPVhCrtiST8ILRk=;
-	b=tqCDb2JByTPeVydELaKMCTQ+XYxdb5+8vAOnopZUGd5uJbFZH8pbAC1U/i6KwjaJGjTbWn
-	efchV6VWVcXxwnsVfGamsH3UZMc9B5XEOocC4EHvG3EoE/Rt0T78wEplezdmNEtcfH3SBE
-	dlGxiEFXpRi2Vn1ZyKofQoeNyp11zMA/r9CjWcSQ5iya4GfPX0JJJek0wcMt0myO6i7G3L
-	OPIfZ36yJc2bN30jAv+YmfBdR7fVuJDHzfEELjYRwcrvnoJe91tEh565/xMepp1HpapjJ9
-	MufU7My8TMpi/sbBTTYBuhsIP61ZVue34rrkgY7PF26LoUpg0hlHB9mwXNC9QA==
-Date: Wed, 2 Dec 2026 23:09:28 +0100
-From: Alexandre Belloni <alexandre.belloni@bootlin.com>
-To: Adrian Hunter <adrian.hunter@intel.com>
-Cc: Frank.Li@nxp.com, billy_tsai@aspeedtech.com,
-	linux-i3c@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i3c: mipi-i3c-hci-pci: Skip Intel bus instance whose SCL
- is not muxed
-Message-ID: <179624936049.689635.10182677577537654860.b4-ty@b4>
-References: <20261127072355.26331-1-adrian.hunter@intel.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Cir0mWHq
+Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
+	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 3A18A205BD6;
+	Wed, 02 Dec 2026 23:11:05 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796249465;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LEaOPScAKj0LXbH2S/7sOxK55wYrzxGYHr3IKcbpvWU=;
+	b=Cir0mWHqJAe5Ejg9m2ngR5/9z9GlvAAzAfPMBC6qwoFS8m7+V12XeuCw3x91PxZo5rMEDY
+	rW3Cn5JuuuWsiKQjEgepQESb1AUEFbS8OuklxNmrsSovKWVWG23m/3UlxyEdeaskgXUu34
+	trc6AOPLR5tCT3ozj2P1JSphQMRVQ3Md6+gRC480YjRxWdBu+JXKRFm1QKP2/8Gdi3BBoy
+	qOn/P6Ek4/9MHSl/KTu8MNHser4UxCM1J0YDT1exDKiByv8f9yb5+Ze5e8c1RZ9sjKUWou
+	UytDFEaDcbwzMAD/XWwDvWogYnsHwjh13hyDmIRCvScpa6ohsE69NiztFDKowQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1796249465;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=LEaOPScAKj0LXbH2S/7sOxK55wYrzxGYHr3IKcbpvWU=;
+	b=R2paVBAxHi9/M42ykwSZlfSgSttL3vysydXKFlG0uDGA5oEKHD8WXUdZRPDIOYAz0yTGnL
+	ctsY5WU6y4DiPBKTRddk5+htrowLT3GtjXoquypgz4zw223lc/VmITwpT6smJqs6aYbO6v
+	gBF+/oIM+R9Lu7lHeT+59tniXiSxrTXGPZsmk2CS2y+DmNPgqNXoMm0f5+ds1eZ5lCdoNN
+	TMiHtXTI/sBPw41ydsv8qR4Ni7982ldHrEATrQhub94YK7l4B++ntrVkzyyeqPd7zhi2sq
+	2NAWI/IzYLwKwpQvISDEOstnUN5tmbd2jHC/4SyXrBDmkNgRhlJQpIoDnHgmJQ==
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1796249465; a=rsa-sha256;
+	cv=none;
+	b=Dnz48DDnLEGpg/dZtIAlzqtY/X7t3It5MH9Cu1l3ZYxvbREVAy4jd2g1A4GbVCvo5ALxsR
+	UxAbVYRWTexCD9GVP/VHvVrNnWmpV5AgDlzHXCL0Iyg3uxgw8VwIy80QPSMjs40M6ffN6k
+	EE3F6jOR1CXWdYh6WlcF9yXgmUjlIO4OGfxyksI63SGGl6w56d8bRDvNJcbI3olq59g/L7
+	q6bGv86q4QuPlUirLmsR1+Deo7quPBRpkBG367N4ZZl1ejXimE4WUBuFXUYzWtIe4uFcaX
+	8Llb3UMSkoZlCIawYunOIBUfyLUmkU4eLi3LU8DVumj+UT3GE7Ue6sgg3kAZqA==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=l.stach@pengutronix.de
+Received: from dude02.red.stw.pengutronix.de ([2a0a:edc0:0:1101:1d::28])
+	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
+	(envelope-from <l.stach@pengutronix.de>)
+	id 1xYsXZ-002Zjf-0N;
+	Wed, 02 Dec 2026 23:11:05 +0100
+From: Lucas Stach <l.stach@pengutronix.de>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>
+Cc: Russ Weight <russ.weight@linux.dev>,
+	driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	kernel@pengutronix.de
+Subject: [PATCH 1/2] firmware_loader: document missing "firmware-invalid" error
+Date: Wed,  2 Dec 2026 23:11:03 +0100
+Message-ID: <20261202221105.943808-1-l.stach@pengutronix.de>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,30 +93,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261127072355.26331-1-adrian.hunter@intel.com>
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
 
-On Fri, 27 Nov 2026 09:23:55 +0200, Adrian Hunter wrote:
-> Intel LPSS I3C PCI functions may expose a second bus instance even when
-> it is not pinned out on the platform.  When the instance's SCL pad is not
-> muxed to the controller, the mipi-i3c-hci driver still creates a device
-> for it and probe eventually fails:
-> 
->   i3c intel-lpss-i3c.1: i3c_hci_process_xfer: timeout error
->   mipi-i3c-hci intel-lpss-i3c.1: probe with driver mipi-i3c-hci failed with error -110
-> 
-> [...]
+Commit a066f906ba39 ("firmware_loader: Expand Firmware upload
+error codes with firmware invalid error") added the new error
+code, but failed to update the testing sysfs documentation
+accordingly.
 
-Applied, thanks!
+Signed-off-by: Lucas Stach <l.stach@pengutronix.de>
+---
+ Documentation/ABI/testing/sysfs-class-firmware | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-[1/1] i3c: mipi-i3c-hci-pci: Skip Intel bus instance whose SCL is not muxed
-      https://git.kernel.org/i3c/c/72e48f3a2dbd
+diff --git a/Documentation/ABI/testing/sysfs-class-firmware b/Documentation/ABI/testing/sysfs-class-firmware
+index 44ca1b78a0e1..0a7dcd771041 100644
+--- a/Documentation/ABI/testing/sysfs-class-firmware
++++ b/Documentation/ABI/testing/sysfs-class-firmware
+@@ -29,8 +29,9 @@ Description:	Read-only. Returns a string describing a failed firmware
+ 		where <STATUS> will be one of the status strings described
+ 		for the status sysfs file and <ERROR> will be one of the
+ 		following: "hw-error", "timeout", "user-abort", "device-busy",
+-		"invalid-file-size", "read-write-error", "flash-wearout". The
+-		error sysfs file is only meaningful when the current firmware
++		"invalid-file-size", "read-write-error", "flash-wearout",
++		"firmware-invalid".
++		The error sysfs file is only meaningful when the current firmware
+ 		upload status is "idle". If this file is read while a firmware
+ 		transfer is in progress, then the read will fail with EBUSY.
+ 
 
-Best regards,
-
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
 -- 
-Alexandre Belloni, co-owner and COO, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+2.47.3
+
