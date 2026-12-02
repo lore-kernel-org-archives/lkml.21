@@ -1,123 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796193812;
-	b=t6MBWe1x7B+ZFQzeG6sIDf7142q2uF9NphWSdhIQzcMqKgE9V/U5uC7JrBhkm9JCZqWL
-	 k9PtXsF9umprdTRtamsyIi45nYXY7cIvCQ8BP8t65TK2xTlNUEVsGqk77QVdERoo5K8i1
-	 lx9oX7ZdJW6Q7QKS94euju9LZvf+tHtHdUc5fW3ZOlZowBNsybK222rJnVmxcHUI91+mZ
-	 R24piukejY9ulfMZ6IRAB6qYNKdw9f8bmHmjpD+QF9Y8XfijjOyzLV3RTzSEVLnWXSrgw
-	 6p4YCMck9HgLBCiL4RNs3D5zJjWvYaR2jQuZPFiVu5dF/aZsSuh2kNM7GYujziwqOYA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193812;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TJZBSLT3HpgxjZ4qx2NXpZx5nSEKqnl0DNY3CyIlI5o=;
-	b=4baXHRco551dEBVidTS7MifEH2QDrptiQAZOmBmk4G1b5YllcRpXsKFFKQ8fKfrO+pDh
-	 75ZXjmn0XGApxhIQnHlLj17i6TbbctqawZFc4PRCD0yxWxPBdh76jsK/tc3b4JB5LBeVD
-	 Ol7bJvWxngzIGVIOD7PnPTaiGHchgLeS6xlveBUncNWfVmKwZ44O6hgErVIXTKdfpQ5+2
-	 THfidKDv2c+/HVT4EJufiUCZnUpRzjg6yV7YK5U6QUmWO+Ci2d6twOcvGENf1dWPxGvQV
-	 YFew1L6rw6qxEKsDmeJ/EA4+LqF4f84KZWu4913s41NXt5VdpMdtMljpdA3IUwUIkXA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=who-t.net;
-	spf=pass smtp.mailfrom=who-t.net;
-	dkim=pass header.d=who-t.net header.i=@who-t.net header.a=rsa-sha256 header.s=fm2 header.b=CJI5tFNg;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Mkr55Pa7;
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.0
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796193916;
+	b=ZlEtGkytVxRDkICO0VaJ3rVCwibwGWmUR8y3CHhHw4joPQN0NRg9HGJoNGt4ri42l1sO
+	 CAQxv1EAtkzclHrS3truJjAmSK1YzTauJKX7SGr87JzJz8ONnu/yJToldt31uNzAVijlV
+	 0FTEBaOKh9vVT99gEk0+FkAmNRogefkIksKvqucfQhz3U3w4cnhp6znd5Q0+XkQmI1pa4
+	 doxEQCpYCYdDQNmVjZDcz+QWHnZGqGEvXA2drlqb9E3ig7cu6Ddk1ZMpzq6NP60EkCO6/
+	 Y1zm33BHvpK4Zy4IvVomeua/ZPIsa3rU5wZpBC5kOm/zGmMsnNzsbyeGVTaCeYOyCgA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193916;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=46gwbpDYncoGuCYncUW+q9pv7sCP65ohD5Vj8S5ELkI=;
+	b=E6za9jzwbdYzm05jM330JIeqJgw6tCgSu9/BJAkxycYlBXPECEw+SZbQUhFPFcMe3geI
+	 qyzdvWB/WXlXeoIH1i0z+5tKfP/FMpgJM5mz+XaPVDM4AhiluaXR8dNdroAav3d1Czn5a
+	 2pNBlZUANjsBogPXyFe9HNPG35bMfUQvmDnqds+FX479IGe9p3vML1q4uasxe6zTcpLwB
+	 Rq4rsqN4Z+BNNvG+ZpFDOQpSVDt1ih7ZlivYsaopGXVnkgVUYc1Wxmcqz7ysrT7ipiKGy
+	 8rnl9Z0uqDNKTf9j5U4eLmHShisd+vkA/OCrfmC5+uRMgfionPN7HVWm6lS92kqbZ+g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yjm5xHPv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.0
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013000.outbound.protection.outlook.com [40.93.201.0])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB42B606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:43:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB42B606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=who-t.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=who-t.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 263CC606A325;
+	Wed,  2 Dec 2026 06:45:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 263CC606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=who-t.net header.i=@who-t.net header.a=rsa-sha256 header.s=fm2 header.b=CJI5tFNg;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=Mkr55Pa7
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id E38867A00E8
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:43:29 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 02 Dec 2026 01:43:29 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=who-t.net; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm2; t=1796193807; x=1796280207; bh=TJZBSLT3Hp
-	gxjZ4qx2NXpZx5nSEKqnl0DNY3CyIlI5o=; b=CJI5tFNgbNCqx9x6b1doqSIh92
-	+budqgykAya2rxVZqcm5bcLbs0ZSEvAXpSCKm28clSlp6kZtgXhRBhUmwL/lmV5O
-	A0l/B2/N0251dgMOirGohTwPFfy6X37cKU8ywruvAKi3mf+PI6l1QA+YLCQ2SE2Z
-	LySJLYMoKeLJiXkRFu3+GIEMWCKKdEv5tqRJ7WTGDKx2dpfyblXBHoZpSmb54fBy
-	WijET60Nd1n4qbvWf2NcyKRJ//CV5Th3d+O9Ntp7pE25pVRSmyzHs4Cz8QkyO/9r
-	zVXx9hnx0GaV3SbjstvwlvhbgdUpA1jtGRJAXDSx89k2c0vNqRgCcA75rdQQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796193807; x=1796280207; bh=TJZBSLT3HpgxjZ4qx2NXpZx5nSEKqnl0DNY
-	3CyIlI5o=; b=Mkr55Pa7eaHNi/Wnkv3ydzw8OWbzwQqXzP2X313fy+cOSMiZFyR
-	XzRrItLAIgP8ChuVBc/YzArRJWvWlkq3aNe/7Im7yG8NzojPQ5aNklW1EtYh3TMi
-	y5cDnZJauTQ8UVmybHZqCab4d0fmJUqm7bQiI9OEBgLoMkiV+y9EqgUxhMY913n9
-	n+NDHMNOI0Vk3fP8qzvK6uqTHaZil7xL+8enKbbHDy3KDn46qipk2hUWC7Ag3WPD
-	sFVLPu2F7YpbSsvVIb8yDB15LSWmrFxX9MCFiULrvyITI6AzA45rYS56JLnfZ8yx
-	4ftf3qTlpA/0Gzt6W/wrff85k9aDjbGdwCw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=who-t.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796193807; d=who-t.net;
-	mf=PHBldGVyLmh1dHRlcmVyQHdoby10Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:RImqdBnKLIX1fr2a2aqt8XJLfo/8kTSJN5YKAcDkzpi9aw4
-	9XVGEvBnEgvcXsh8lNAcgW8/g2CfUDklq8O6BOlpK1cMHEXTXX6Ni15/n2tk5sOu
-	TkRh6DRP2nsp5Gp6JDV5OkRDFYudR5EpeANzsZkMCtvleU63nldrI+7Z70jd5FG4
-	gDEiCHWhHEWxBXX82h02dVTNojBUys5sV6CG5jDluET5FQOdGwJS1/CBp3yagjoY
-	jkqLE1IX1RY3e3n68o1lLjlJhY070xGjeqQjCY+ppwaETwANvtg+fGQXLWb5Obc/
-	9/bQsIYWM8OlyJ1LQh0oTPRBWSRpqROM1n3gBOg==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:1O+TnUPye8H11g2IGns+qiMGg+HjVA9qQEbaE7MYA8g=:i4KVbaxcdlRUJ/CY3+H0Rl35dffJAYHcuiVmhCshYqM=;
-X-ME-Sender: <xms:D74Pa3rt2W7B70sjH_fiy7v9liYA5ySKICab8PFf47SDp2CA9qXVKA>
-    <xme:D74PaxP4u1SaK8dOrd0jWnvfxANJJ7I2ubD_OAa5DIwY7E0lzdWHmBiLbRjjbHCoy
-    sGwj2y1sRuJsa3z8TGYDo4Y8d9dq-ZNfStCkO0zHK5xnJAQZAiAa6ei>
-X-ME-Received: <xmr:D74Pa4hF6QKJZJQFaf-Q-k3uzW7d9FhQETM8bfgYWdort68nHgPYOA>
-X-ME-Proxy-Cause: dmFkZTEPeprUHldk8tSc9YPRZfxI2ypWuEU2TgqporPSS2nsOpqllHsSHcXUXYI8f+7uq+
-    BTvdilnDeTo5hYTUwkOhfrWB81hMEyesz2TEHtNbETuMM+jiFObIk27gY4kCY8fRzJVE2w
-    t0dYXq8t4K6/G0Y24FkIR0Jo5jWMz3ZAwysFnqauONanNL2lkaCE0CvnDEcCz7OIapbQ68
-    tpj6rSEZLbJ97kTiD+ZNrgWtYcWzI5ujI7rYLLa1Pj2iIbLye0ZpVBYm4wX2bk0xz7ikO+
-    xLbC8e44qw27tTqEXBph7Jvllt/v3Zor0zNqthrPl0Z+G+fjZO6Ci1YJO+1dI76iIe0+iR
-    7/l/8uqC8B7+TaVWE+Nd9a3fw9O/HZzrL4OJf2aL7MD7No5pRCQFoNhp2w7CsByp/YtgZV
-    sSJQDSLmra9aS5ASw/zIGs9EideE4cxLd5A8cQTT1gttHBosXUYLVdjNIo42h43ibBxP0T
-    PBCEmNswZnCFafFvgstjMsT3C2Jl7mUEjJ4T6q7TjbkoJO2o2sO38+lnBKgwI/k5vBtaa/
-    GcvYlpVlARZNM1PFyNyiOe1bijQaJ7zYmjkCRUOujb/2umb6KRkAxYOq9+ar/6QshVRtzf
-    d9JvA0+AOHF6vcF/dstb6GuGBFiBTeE1rr7ie++LvUnIQs9UNPK5b8rCGz7Q
-X-ME-Proxy: <xmx:D74Pa9ZKCxxhYNjqimLCKMUhq9uylzYzi8B48BZunmVPqyFAUEuxaA>
-    <xmx:D74Pa0iyDurd-vmpHmCA1pj8JpYONCPr-UKLRuqSSkNNTMYuEclmfw>
-    <xmx:D74Pa3atAy6NFo4G3aMbvdVohdwUxESbzt3QcogB6e-s0uylpz8qBg>
-    <xmx:D74PayN_986NfyCs5QTKifkYlr9f5ulGVFMZr3yVNeNWHPzIkEmpWQ>
-    <xmx:D74Pa2sbK_fcaN_CxNfVvnXUY2DY0p1vMe4zip2WVPvl2Q6W6UV2hem6>
-Feedback-ID: i7ce144cd:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 01:43:22 -0500 (EST)
-Date: Wed, 2 Dec 2026 16:43:18 +1000
-From: Peter Hutterer <peter.hutterer@who-t.net>
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Siarhei Vishniakou <svv@google.com>, Jiri Kosina <jikos@kernel.org>, 
-	Benjamin Tissoires <bentiss@kernel.org>, Ping Cheng <ping.cheng@wacom.com>, 
-	Jason Gerecke <jason.gerecke@wacom.com>, Jason Gerecke <killertofu@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>, Henrik Rydberg <rydberg@bitmath.org>, 
-	linux-input@vger.kernel.org, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/3] Input: add ABS_TWIST event code
-Message-ID: <aw-3US5YGXayXGbj@frog>
-References: <20261126024337.4168845-1-svv@google.com>
- <20261126024337.4168845-2-svv@google.com>
- <awfJCmpYAxF5uUfm@google.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=yjm5xHPv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Xi+bGo/qPlR//4DB4jT5JvyVVHKgyQuNLTcFP96aCygOUqPfwAWx5Er8vFkChWMsH3QD+W8fA7+eYF1wiehbNpkz9axMT784thVp4I41MFwGcnPrfHN/7W33D10ialr2U0ZSBGzM9kafOpXzy1fvH/q9KdZk9NB4sCHWuNlD2nVfyKOQACC6btj509qFF8aqEuMzrv1oA6DO8/QeeAYfOyWLuQmqrEyNwMdGSK32R52Hxn90JT/qw28IrWmE2iGwN95T4i7LHZf4E2rroI+c0bz//Gp5wWiRuK5sN6LVyVu1tbyYPkdd55Wo1LWOloLtuoKrV8xOd9zFaFtTFxtX3A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=46gwbpDYncoGuCYncUW+q9pv7sCP65ohD5Vj8S5ELkI=;
+ b=MQpccenjNVKXl8LBy6yiX/iVl6QrTqOUwEFpgIZ/CSGPzmEjI1glgY93qbjGtt54aQH4hYymWYWUQ6ptEltiXiXNHihPMYRkVVnqw0CR/ANAINrVPUClAb6beFEfwIOQ9FzTpLtuINfZQRhcnrk3e/WFtIaAy/ynoMBMlQLOXcLFOjn2UoaeOnfNPa4OmoJC5JMlZYzMr2NaKi60aBEQVm+Mk6vd+igZYmE4H+T2+6XKD+x7My27bA/tIQDh/bU/BPlBKYKr4a1gx70TQZNzPCiiIemxeLlfbGe10x4RM2CYLTMvv4MRUDjb10dqB9b0nvI7WnKDa4EAgvnsvRaWEw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=46gwbpDYncoGuCYncUW+q9pv7sCP65ohD5Vj8S5ELkI=;
+ b=yjm5xHPvp7pyd5cfyWrj9yS/3qFFUgr7QxXWqfJa4oySF+AaSjwblkT5M4SALMJ8+JHBt4D0CyqG8Wp3yT7mVDFmB2IHAbTu8aHZWWTHe5ctFUVWTV9dMBfEkUh4l22EK85AyQW3vDFkf/xiB/a0afAZAJFWB8WTlDuBUR+5Hms=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com (2603:10b6:930:20::17)
+ by CH3PR12MB9396.namprd12.prod.outlook.com (2603:10b6:610:1d0::8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 06:45:12 +0000
+Received: from CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2]) by CY5PR12MB6252.namprd12.prod.outlook.com
+ ([fe80::ab00:d77:6014:64a2%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 06:45:12 +0000
+Message-ID: <d6cff6e3-d8d4-4612-a08e-365bc36ce3aa@amd.com>
+Date: Wed, 2 Dec 2026 12:13:57 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] soundwire: bus: use pm_runtime_get_if_active() in
+ sdw_handle_slave_alerts()
+To: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>, vkoul@kernel.org
+Cc: broonie@kernel.org, yung-chuan.liao@linux.intel.com,
+ Sunil-kumar.Dommati@amd.com, venkataprasad.potturu@amd.com,
+ Syed.SabaKareem@amd.com, Mario.Limonciello@amd.com, Richard.Gong@amd.com,
+ linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201082651.3700713-1-Vijendar.Mukunda@amd.com>
+ <89ff4a51-4346-4013-b645-4bcc8643509c@linux.dev>
+Content-Language: en-US
+From: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
+In-Reply-To: <89ff4a51-4346-4013-b645-4bcc8643509c@linux.dev>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5PR01CA0135.INDPRD01.PROD.OUTLOOK.COM
+ (2603:1096:a01:1d5::12) To CY5PR12MB6252.namprd12.prod.outlook.com
+ (2603:10b6:930:20::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,142 +100,287 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <awfJCmpYAxF5uUfm@google.com>
-
-On Wed, Nov 25, 2026 at 09:53:31PM -0800, Dmitry Torokhov wrote:
-> On Wed, Nov 25, 2026 at 06:43:35PM -0800, Siarhei Vishniakou wrote:
-> > Some styli can report the rotation along their long ("barrel") axis.
-> > This is typically referred to as "twist".
-> > 
-> > Unlike ABS_MT_ORIENTATION (which describes the 2D alignment of the
-> > contact ellipse on the surface, analogous to stylus azimuth/tilt
-> > projected onto the surface), twist captures the roll of a tool around
-> > its own longitudinal axis independently of tilt or azimuth.
-> > 
-> > In the HID usage pages, twist is already supported as HID_DG_TWIST
-> > (0x000d0041). However, this usage is not reported to userspace via the
-> > evdev interface today, since there is no MSC_SCAN equivalent for axes.
-> > 
-> > Peripheral OEMs get around this today by mapping this axis to other axes
-> > like ABS_Z or ABS_RZ. This is not a valid way to report twist.
-> > 
-> > As a result, userspace programs that would like to support twist must
-> > account for the various ways specific OEMs map this, since there is no
-> > generic axis for this.
-> > 
-> > Unify this behaviour by introducing a new axis, ABS_TWIST (0x1d). This
-> > axis applies to single-pointer devices (such as styli), as opposed to
-> > per-slot multi-touch devices (which would use an ABS_MT_* axis).
-> > 
-> > Document ABS_TWIST in event-codes.rst with its value semantics:
-> > clockwise-increasing when viewed down the tool's major axis toward the
-> > surface, 0 aligned toward the top (-Y, north) of the interaction surface
-> > matching HID_DG_TWIST, supporting either non-negative [0, maximum] or
-> > signed [minimum, maximum] full-revolution ranges, and resolution in
-> > units/radian.
-> > 
-> > Signed-off-by: Siarhei Vishniakou <svv@google.com>
-> > ---
-> > Changes since v1:
-> > - Moved ABS_TWIST directly below ABS_SND_PROFILE in event-codes.rst
-> >   (Dmitry).
-> > - Expanded event-codes.rst documentation with precise value semantics:
-> >   clockwise-increasing direction viewed down the barrel toward the
-> >   surface, 0 aligned toward the top (-Y, north) of the surface,
-> >   non-negative [0, 360) and signed [-180, 180) ranges, wraparound
-> >   behavior, and distinction from ABS_MT_ORIENTATION (Dmitry).
-> 
-> I'd like Peter (CCed) to take a look at this too...
-
-thanks for the CC
-
- 
-> >  Documentation/input/event-codes.rst    | 23 +++++++++++++++++++++++
-> >  drivers/hid/hid-debug.c                |  1 +
-> >  include/uapi/linux/input-event-codes.h |  1 +
-> >  3 files changed, 25 insertions(+)
-> > 
-> > diff --git a/Documentation/input/event-codes.rst b/Documentation/input/event-codes.rst
-> > index 77a6c9b3956d..4f03dcacbd55 100644
-> > --- a/Documentation/input/event-codes.rst
-> > +++ b/Documentation/input/event-codes.rst
-> > @@ -247,6 +247,29 @@ A few EV_ABS codes have special meanings:
-> >      An event is emitted only when the selected profile changes,
-> >      indicating the newly selected profile value.
-> >  
-> > +* ABS_TWIST:
-> > +
-> > +  - Used to describe the rotation of a tool (such as a stylus) around its own
-> > +    major (barrel) axis. Unlike ABS_MT_ORIENTATION (which describes the 2D
-> > +    orientation of a contact ellipse on the surface), ABS_TWIST reports the
-> > +    tool's roll around its longitudinal axis independently of tilt or azimuth.
-> > +  - Values increase for clockwise rotation and decrease for counter-clockwise
-> > +    rotation when viewed looking down the tool's major axis toward the
-> > +    interaction surface (e.g., from the eraser end of a stylus toward the tip).
-> > +  - A value of 0 corresponds to the tool's neutral reference orientation (e.g.,
-> > +    its primary barrel button or flat edge) facing toward the top (-Y, north)
-> > +    of the interaction surface.
-> > +  - The range reported in struct input_absinfo may be either non-negative or
-> > +    signed. A non-negative range ([0, maximum]) covers [0, 360) degrees.
-> > +    A signed range ([minimum, maximum]) is centered at 0 and covers
-> > +    [-180, 180) degrees.
-> > +  - Unless the hardware only supports a restricted angular range, the
-> > +    [minimum, maximum] range spans one full revolution and wraps between
-> > +    maximum and minimum.
-> > +  - If the resolution is non-zero, the twist data is in units/radian. If the
-> > +    resolution is zero, userspace may assume the full [minimum, maximum] range
-> > +    represents one full revolution.
-
-from what I remember about the tilt axes on some tablet devices they are
-happy reporting i8 ranges (-128/127 and -90/90 are popular iirc) without
-units and we have to quirk them for each device. What we ended up doing
-is quirking them to the available degrees, so -64/64 is a 0-centered
-range of 64 degrees. 
-
-I'm suspicious that something like this will happen for twist as well,
-though I don't really have any good idea how to fix it - we *probably*
-end up putting heuristics in userspace for the full i8 range to be 360
-degrees and anything else being degrees off center? Time will tell, I
-don't have enough hardware to confirm how often this will occur, and
-maybe this isn't as much of an issue for rotation as it is for tilt.
-
-Either way, not sure we can do much about this. This patch is
-Acked-by: Peter Hutterer <peter.hutterer@who-t.net>
-
-Cheers,
-  Peter
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CY5PR12MB6252:EE_|CH3PR12MB9396:EE_
+X-MS-Office365-Filtering-Correlation-Id: 64004e8e-2a68-4da1-05f0-08df503fd054
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|18002099003|22082099003|10067099003|56012099006|260925022911599003|260925021911599003|260925021311599003|261028144727099003|261026140227099003|261026121527099003|261102123227099003|261021121427099003|261021123027099003|261022075727099003|261022105027099003|261009223027099003|261009221227099003|4143699003|5023799004|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	ldXrEYKFrXQaMXr0bExiBDzUGN2yEBOdEV+yAOwn+ysXNOsJuln1RUOqw42bBu2USpCB05ZOl7yOnDeuL4HNWPVJ9kMBdFRofpfPYB20ENAP75KTTH7Jak/jzkJPTx7XDQ15vd7q0FbOe45ZMHTEO/c4L4MrE3Hkn8OpABoNmIvJYmyIFCGJby8qcMuIuWWX+WvFhsuXN4p6GapppYLAkS2wFzalmDHVMVMKqX7/rsD4GKylNXxlsArPmrUzvxBDYGgA+Z2oSi7QyZ2rC5MRBUEZSso8HSSUi6HLBw18THme22TUBO39CwzLfjSiDZd+ArRsTE0rhsX3ZHF4RQnNfPiySjQIpYQ1CatzzzUkRmisvB/OAeMHBC46UUfoYevgUz+NhnWhENGCDGC7/ty7E3T4y1EDkQQv2tRnm1vso6Y7MAuNN8W3s4kEL5bRQETfbf1L4a7oRoih21eLmkqCKy7fB2mJA5phF5N+Mu40gnksIzM4xhqUtNWbNSuNEnd0DCGgIXF7VRtCN3w8Pb548sSv8slZiDkbyHaRZ9Dlp8yYarOSnDwPUsBlVulAXVkjikkykPLjuv72ymcSSBeN2Cck/z0YarGfqUP9W5KEmCY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY5PR12MB6252.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(18002099003)(22082099003)(10067099003)(56012099006)(260925022911599003)(260925021911599003)(260925021311599003)(261028144727099003)(261026140227099003)(261026121527099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022075727099003)(261022105027099003)(261009223027099003)(261009221227099003)(4143699003)(5023799004)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?My9RMittbER0dkVndHZPY1k5NFR3SDhubStxclVsOWd4NXFmL0NDVExlbThN?=
+ =?utf-8?B?WVVCd1ltU21qMGxkTlRGQzA4QTF0Zk12TjBXM0s5Zng1NkgveGdlMXM1Z0Fh?=
+ =?utf-8?B?cGRNMWtxWU9LTGNpRXVtV3FtZTdqWTUrQ0o4OFIxVk5jNGRJTkFMQ08zbHRD?=
+ =?utf-8?B?dkwrY1lTdzFSRGR1RlhQVXpSQ000QXRHOHdMbGhhZG50b1dHMHVFTnpibWJF?=
+ =?utf-8?B?YTlKNWpoYlNuaFpzaGd3WlpOc1U4alc1VXRITDZscmprbURwRzJMR3h0OTRz?=
+ =?utf-8?B?R2F4bVBiaGJtc3pXc1NMeGg4TnRJNXlZNXNKT09Ta3J3OUFTN1FZbFVDenND?=
+ =?utf-8?B?OWIzNzJJNDV2QnMyV1F5ZDNIeVQrUFE2TU4xSFlvQzRLVnFLWkE0QXNCVm13?=
+ =?utf-8?B?ZU5WTWdSS3JKdUlrOVNudGV0dWkvbHZ4T3dqaXZocld0eDAyTmtMZWNqdVpZ?=
+ =?utf-8?B?b3ZKQUNDN2VxMjUyOFNPb0pYdFpwdFVPZkQ0VUk0THFPRWFKdUhlU08rbExh?=
+ =?utf-8?B?RWh3VlpXb25MS01wSGZyL0dVQ0wvMEV2bmlHN20rL3dXSXNURlVHeXVadFV4?=
+ =?utf-8?B?S3ZpL1FMVVZuditPUkhIRy9qdzlkZFo2WFAwcmRKRGNlRy80Ty83OG14YXBa?=
+ =?utf-8?B?M1dzYStXREtqaDNPQ05JT3JSczFOd0hoRytHSEJCWUhPQUxUYmNZeFo2VVR2?=
+ =?utf-8?B?VU4zOUxwb2Y1L0VZYVZzUWFLY3F2NTRUaGZIRThYVVFweG9DQUUwVTRrZ25r?=
+ =?utf-8?B?elFnYzRzQ1VlNDdRdCtzU2NuL01xQ29JZE9zZXZpMFZWRXU0aXlXYXVpV0o0?=
+ =?utf-8?B?QTROcmltUTk3TmJCUVdtMDE5eFp0WWRLektXcUpONWkwdEh2OEFjT1N3TXZm?=
+ =?utf-8?B?bUNLL2pxUG52STNDZGw2Z3pybk5WWFlzUEZsQk90Wk53aGpJK0J0VUVMcHNJ?=
+ =?utf-8?B?Ukd2NG43YTRqTnRLT3M4Mld0cEZRZ1BaZWUvVWIwUS9PdnRCQWc3V2JKRDNZ?=
+ =?utf-8?B?VnpRR1hyQlk0V0hmd0htaTFQdXh4V3Q3YWxLRkxLWjRMdGpDbC9uMzZmV1Jq?=
+ =?utf-8?B?RW5SMVp2MTErS3l3Y3hpYllxTHZxYzBhTmF6N2RZWWhUQ3hDRnIvU002aFdM?=
+ =?utf-8?B?RDVMZG9wMFdLQnp5VWsxbm5Pa3FVK3hwNDMzY09YcDYyTWJzaXovYzU4ZnAx?=
+ =?utf-8?B?TFJVaWtrZjNqUFpIVkM1RkhDTDJHQzRFU3pEUmF2T3l0c3NPUDJiUTltS1I3?=
+ =?utf-8?B?b0J6OXkzUXVjclIxTnhSOENtUFhqbXhqRWpOajBpdDNGQ3I2a2M4RjM5b3J2?=
+ =?utf-8?B?RnJsQit5VDJ3NXVaTzczM2dGMFdBaXFoQjBuTElEd3J0bkZNZ3Y5TWNtelhN?=
+ =?utf-8?B?a1ZMR0lZV3ZZZFBhanRjcmxCTDZyN0tNeDRyZ2NPdWJkWmtzb0EwN1NHbkJi?=
+ =?utf-8?B?N0ptS2VFNUM2M2ZaMG82QVpIUXJSeXpqdndXYW1VRTB3b2plSkFjWnh3VmFp?=
+ =?utf-8?B?Qi9JZVFnbzNuZ1BxSGdrd3VFMUtXZWVFVU1JM2c3SFF4c2NLWG1sb0YyTG5E?=
+ =?utf-8?B?ZW5YZDVDV3JlY0laK2FwTUhEd2VtWnJZczR0TTlTM09oMldETEhSUDJLMm8x?=
+ =?utf-8?B?NjdieDcrdHNRMnViMXh0bzBwVXlHNTBaMWVFOHY2MUdhVnh6QVJmbnhiaFRY?=
+ =?utf-8?B?MUtTTm1HTTVNWEkzdytHdUlSdFg0bE9JSmlyOTJmMmV6M3dPOUE2bUtQTFdS?=
+ =?utf-8?B?TytlSVh5Zk9DSkNmQTJwRUJpUU5ZVXVrZ2ZtME96YWFXbTE0Z3lHcFhSWERL?=
+ =?utf-8?B?U2JSVGpEV2k2V1owRXZFd2oxMUpKdUd0WkV0a0tsc2ppZVB2SUhsVCtQaTZP?=
+ =?utf-8?B?RHRDKzVrSDJFVDFCM2R6cmhhYWUwdWQ1VFJMUjRtUWdOUXBQVGE2YUVhV3Zr?=
+ =?utf-8?B?OEU1ZFRMYUNkQjE1QlVGOXYvbXZHTWRsUXRnSVJlZ3A5S2hBcTViV2pvQlhs?=
+ =?utf-8?B?eit3dlVHSDRGUlN2RUpkekovS0xnRkdPY3lhZlNBbHg3UlEvNjIyaHRsa1hS?=
+ =?utf-8?B?bVBjODRQVE11NTU2VUlzQmdiWXlDTUMybkRXdUZQQVluRldpRDNVSHN6SUVw?=
+ =?utf-8?B?RUF0S2dLMmVaQ29wUlprQUd1S081WjZJeXRTZWptK1pMRE5nSmJNQkovckZD?=
+ =?utf-8?B?ckM0SnJkcFBwcnlwdnBmVzEzSlU1OTZPdzJ4MmRiVU9VQi9VZkg4R0dUaUw2?=
+ =?utf-8?B?a1lnd2ZhUWFkdVFKbE0wZnNBeWZSdFNwaTk4TGV5amFUT3ROQnJaVXlTcUdL?=
+ =?utf-8?B?OGVtbnlHN3lIeFg4emNpOHdXRmREc3RGRC9hek1JeWozTnVUclM1QT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 64004e8e-2a68-4da1-05f0-08df503fd054
+X-MS-Exchange-CrossTenant-AuthSource: CY5PR12MB6252.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:45:12.0752
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: /rqXm4TsH5+OlqUT1unv46FWUHjOifJsr87BqV/4G7rNkOFccvuO0SIi5sJRWlO5e3JT02ABnH7KfrrWTZkIIg==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB9396
 
 
-> > +
-> >  * ABS_MT_<name>:
-> >  
-> >    - Used to describe multitouch input events. Please see
-> > diff --git a/drivers/hid/hid-debug.c b/drivers/hid/hid-debug.c
-> > index f44e6e708404..2e9ff8a3b2cf 100644
-> > --- a/drivers/hid/hid-debug.c
-> > +++ b/drivers/hid/hid-debug.c
-> > @@ -3518,6 +3518,7 @@ static const char *absolutes[ABS_CNT] = {
-> >  	[ABS_HAT3Y] = "Hat 3Y",		[ABS_PRESSURE] = "Pressure",
-> >  	[ABS_DISTANCE] = "Distance",	[ABS_TILT_X] = "XTilt",
-> >  	[ABS_TILT_Y] = "YTilt",		[ABS_TOOL_WIDTH] = "ToolWidth",
-> > +	[ABS_TWIST] = "Twist",
-> >  	[ABS_VOLUME] = "Volume",	[ABS_PROFILE] = "Profile",
-> >  	[ABS_SND_PROFILE] = "SoundProfile",
-> >  	[ABS_MISC] = "Misc",
-> > diff --git a/include/uapi/linux/input-event-codes.h b/include/uapi/linux/input-event-codes.h
-> > index 4217950e5d16..d4ed115fdeca 100644
-> > --- a/include/uapi/linux/input-event-codes.h
-> > +++ b/include/uapi/linux/input-event-codes.h
-> > @@ -892,6 +892,7 @@
-> >  #define ABS_TILT_X		0x1a
-> >  #define ABS_TILT_Y		0x1b
-> >  #define ABS_TOOL_WIDTH		0x1c
-> > +#define ABS_TWIST		0x1d
-> >  
-> >  #define ABS_VOLUME		0x20
-> >  #define ABS_PROFILE		0x21
-> 
-> -- 
-> Dmitry
+
+On 12/1/26 22:44, Pierre-Louis Bossart wrote:
+>
+>
+> On 12/1/26 9:26 AM, Vijendar Mukunda wrote:
+>> sdw_handle_slave_alerts() calls pm_runtime_get_sync(&slave->dev) which,
+>> when slave->dev is not in RPM_ACTIVE, calls rpm_resume() on the slave.
+>> rpm_resume() propagates synchronously up the parent chain: slave->dev ->
+>> bus->dev -> manager->dev. If manager->dev is in RPM_SUSPENDING at that
+>> point, rpm_resume() blocks on dev->power.wait_queue waiting for the
+>> suspend to complete.
+>>
+>> This creates a deadlock: the manager's runtime_suspend callback is 
+>> blocked
+>> in cancel_work_sync() waiting for the alert work to finish, while the 
+>> alert
+>> work is blocked in pm_runtime_get_sync() waiting for the manager's
+>> runtime_suspend to complete.
+>
+> Can I ask why the manager doesn't disable the interrupts before 
+> initiating a runtime pm_suspend and presumably stopping the clock?
+>
+> It's a known design feature btw with the clock stop, once you start 
+> the transition you want to go all the way. If there is indeed a jack 
+> or something, the device can keep the data line high to resume.
+>
+> I am not sure if there's any merit is requesting a resume that could 
+> be done with the regular wake from clock stop?
+
+The fix in bus.c is generic and applies to all SoundWire managers.
+Even when a manager disables interrupts early in its suspend sequence,
+there is still a timing window where:
+
+1. The slave asserts ALERT; the IRQ fires and the alert work is queued.
+2. The manager transitions to RPM_SUSPENDING and runtime_suspend calls
+    cancel_work_sync() to drain the work.
+3. The in-flight alert work reaches pm_runtime_get_sync(&slave->dev),
+    which propagates rpm_resume() up to the manager — blocking on
+    dev->power.wait_queue because the manager is in RPM_SUSPENDING.
+
+cancel_work_sync() and pm_runtime_get_sync() deadlock on each other.
+In theory this can occur on any SoundWire manager that calls
+cancel_work_sync() inside runtime_suspend.
+
+As per our understanding, the fix returns early from
+sdw_handle_slave_alerts() in that window to break the deadlock and
+calls pm_request_resume() so the alert is re-serviced after the
+manager reaches RPM_ACTIVE.
+
+This was originally identified during the AMD SoundWire driver series
+review and the bus.c fix was proposed as the resolution:
+
+https://sashiko.dev/#/message/9466c3c5-50f7-4566-9ff4-3d7d8aa4491f%40amd.com
+
+The issue has not been observed in practice on AMD platforms.
+Intel's cdns_update_slave_status_work() follows the same pattern,
+so the exposure is not AMD-specific.
+
+@Vinod, @Pierre-Louis: given that this has not been observed in
+practice and the clock-stop wake mechanism handles most scenarios,
+would you prefer to keep this fix or revert to the original
+pm_runtime_get_sync() path?  We are happy to defer to your guidance.
+
+>
+> we've gone back and forth on the use of pm_runtime_resume_and_get(), 
+> it was great until we reverted most of my changes.
+>
+> see e9537962519e ("soundwire: bus: Fix unbalanced pm_runtime_put() 
+> causing usage count underflow")
+
+Acknowledged.  The revert `e9537962519e` notes that the previous
+use of pm_runtime_resume_and_get() caused a usage count underflow
+because pm_runtime_put() was called unconditionally even when
+pm_runtime_resume_and_get() returned -EACCES (which does not
+increment the counter).
+
+The current implementation addresses this explicitly: have_pm_ref is
+set to true only when pm_runtime_resume_and_get() returns >= 0, and
+pm_runtime_put_autosuspend() at io_err: is guarded by have_pm_ref.
+The put is never called on an error path where no reference was
+taken.  This is precisely the conditional-put pattern that the
+revert commit described as the requirement for safe use of
+pm_runtime_resume_and_get().
+>>
+>> Fixes: aa79293517b3 ("soundwire: bus: fix io error when processing 
+>> alert event")
+>> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+>> ---
+>>   drivers/soundwire/bus.c | 60 +++++++++++++++++++++++++++++++++++++----
+>>   1 file changed, 55 insertions(+), 5 deletions(-)
+>>
+>> diff --git a/drivers/soundwire/bus.c b/drivers/soundwire/bus.c
+>> index 15c66effbf4f..5dc3598eb85f 100644
+>> --- a/drivers/soundwire/bus.c
+>> +++ b/drivers/soundwire/bus.c
+>> @@ -1667,15 +1667,60 @@ static int sdw_handle_slave_alerts(struct 
+>> sdw_slave *slave)
+>>       u8 buf, buf2[2];
+>>       bool parity_check;
+>>       bool parity_quirk;
+>> +    bool have_pm_ref = false;
+>> +    bool have_mgr_ref = false;
+>> +    struct device *mgr_dev = slave->bus->dev->parent;
+>>         sdw_modify_slave_status(slave, SDW_SLAVE_ALERT);
+>>   -    ret = pm_runtime_get_sync(&slave->dev);
+>> +    ret = pm_runtime_get_if_active(mgr_dev);
+>> +    if (ret == 0) {
+>> +        /*
+>> +         * Manager is not RPM_ACTIVE (RPM_SUSPENDED, RPM_SUSPENDING, or
+>> +         * RPM_RESUMING). Return early to avoid I/O on potentially
+>> +         * inaccessible hardware and to prevent a deadlock: if the 
+>> manager
+>> +         * is in RPM_SUSPENDING, its runtime_suspend callback may be 
+>> blocked
+>> +         * in cancel_work_sync() waiting for this work, while this work
+>> +         * would block in pm_runtime_resume_and_get() waiting for the
+>> +         * manager to complete its suspend.
+>> +         *
+>> +         * Request an async resume so the deferred alert is 
+>> re-serviced:
+>> +         * - RPM_SUSPENDING: pm_request_resume() sets 
+>> deferred_resume so
+>> +         *   the manager resumes immediately after its suspend 
+>> completes;
+>> +         *   on resume the peripheral re-asserts the alert via the 
+>> first
+>> +         *   PING frame and the interrupt fires again.
+>> +         * - RPM_RESUMING: pm_request_resume() is a no-op (device 
+>> already
+>> +         *   resuming); after the manager reaches RPM_ACTIVE, the 
+>> peripheral
+>> +         *   re-asserts the alert via the first PING frame.
+>> +         * - RPM_SUSPENDED: pm_request_resume() triggers an async 
+>> resume;
+>> +         *   after resume the peripheral re-asserts via PING.
+>> +         *
+>> +         * When the SoundWire link fully powers off (e.g. D3 or 
+>> equivalent),
+>> +         * the peripheral loses power and its alert state does not 
+>> survive;
+>
+> that statement isn't quite right, in theory for runtime_pm you *do* 
+> want the ability to exit from clock stop. It's only in the system 
+> suspend that it's ok to lose an alert and request the peripheral state 
+> when the user restarts the device.
+
+Agreed, the comment is imprecise.  For runtime PM the peripheral
+retains its state via the clock-stop wake mechanism and the alert is
+re-asserted after the manager resumes; pm_request_resume() is
+therefore actively useful, not merely harmless.  Losing alert state
+without recovery is acceptable only in system suspend (S3/S4) where
+the peripheral may be fully powered off.  We will update the comment
+to make this distinction explicit.
+>
+>> +         * pm_request_resume() is unnecessary but harmless.
+>> +         */
+>> +        pm_request_resume(mgr_dev);
+>
+> what happens if you don't do this? My take is that the clock stop wake 
+> will be used.
+>
+For wake-capable CLK_STOP_MODE peripherals, agreed — the wake
+mechanism triggers a resume and the alert is re-serviced.
+
+The gap is non-wake-capable CLK_STOP_MODE peripherals.  Without
+pm_request_resume(), the manager completes its suspend, the clock
+stops, and nothing triggers a resume — the manager stays in
+RPM_SUSPENDED and the alert goes unserviced indefinitely.
+pm_request_resume() sets deferred_resume=true so the manager
+resumes immediately after runtime_suspend returns, restarts the
+clock, and the peripheral re-asserts the alert in the first PING.
+
+For POWER_OFF_MODE and CLK_STOP_BUS_RESET the bus reset on resume
+clears the peripheral's SCP state, so the alert is lost regardless;
+pm_request_resume() is harmless but not needed in that path.
+
+>> +        dev_dbg(&slave->dev, "Alert deferred: manager not active\n");
+>> +        return 0;
+>> +    }
+>> +    if (ret > 0)
+>> +        have_mgr_ref = true;
+>> +    /*
+>> +     * ret < 0 (-EINVAL): PM is disabled (CONFIG_PM=n or 
+>> disable_depth > 0).
+>> +     * Proceed without a manager reference.
+>> +     */
+>> +
+>> +    ret = pm_runtime_resume_and_get(&slave->dev);
+>>       if (ret < 0 && ret != -EACCES) {
+>>           dev_err(&slave->dev, "Failed to resume device: %d\n", ret);
+>> -        pm_runtime_put_noidle(&slave->dev);
+>> -        return ret;
+>> +        goto mgr_put;
+>>       }
+>> +    if (ret >= 0)
+>> +        have_pm_ref = true;
+>> +    /*
+>> +     * ret == -EACCES: PM is disabled on slave; proceed without a
+>> +     * slave reference, consistent with the original -EACCES exemption.
+>> +     */
+>>         /* Read Intstat 1, Intstat 2 and Intstat 3 registers */
+>>       ret = sdw_read_no_pm(slave, SDW_SCP_INT1);
+>> @@ -1861,8 +1906,13 @@ static int sdw_handle_slave_alerts(struct 
+>> sdw_slave *slave)
+>>           dev_warn(&slave->dev, "Reached MAX_RETRY on alert read\n");
+>>     io_err:
+>> -    pm_runtime_mark_last_busy(&slave->dev);
+>> -    pm_runtime_put_autosuspend(&slave->dev);
+>> +    if (have_pm_ref) {
+>> +        pm_runtime_mark_last_busy(&slave->dev);
+>> +        pm_runtime_put_autosuspend(&slave->dev);
+>> +    }
+>> +mgr_put:
+>> +    if (have_mgr_ref)
+>> +        pm_runtime_put(mgr_dev);
+>>         return ret;
+>>   }
+>
+
