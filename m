@@ -1,52 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.60.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244455;
-	b=X/U60tGTqIN4PLm5Tmfzrk2qpnsnRqvD67Gzxt6Dc4EDP4Vo1Qv8QTJrdJGLwNIFsS/j
-	 9aqh3NnsnxiybQ03uYv0XoLn5kxRa1o8K3yyGAEPp29e9fWcrKPM/he1iuScse+fCSqQA
-	 QDIkWTomvQy9iaHGLxTY31EKgUF/A3KpD1vA8+RI2MfdlLW7OfEi8pDEDu3Y3qPCC1FoO
-	 hZ08WTYE4/FmiAsihd/sFlruIzJbBwXmz3plKkP9VHIqHXIv5ezq3yGxdZrbVhk4x4pwx
-	 upcYx2x/TokJW3f3tMImDClbyPbV5+klB5In6shCqNWUB0vvQd1503QkmTP23fzRGHg==
+	t=1796244509;
+	b=BbWl0PDTp88oCZoJgMoNA6i77/vgUByV64dfa1WDXasdK95gUS1Y7r5C0GtuQl84zCqo
+	 odXn/g3bioW3lDFWk1tPgBm8iUMjqqfeZvJecOAKmZ5YgmS7VthaPaVbk1R0pY4o6sUtZ
+	 CqcIRq4cz0vSz2vA4oTil7N16uMKcny66dxsUMottDHp7T1RIofWlPbTYbpctEgCsOCJS
+	 vfrAU9s6TZaOFO8t14v7eTN+vcI4hIdk50zcKCWweEvb/dUL5GBk562meqR/sxTczedRF
+	 zFvD1LrLmzrarFnFGpJa3NZSElwdp8k+cRwD1X/NO3erj85Np+3uy6DMOQ9yrPB6psg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244455;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=4R39EuFPHQx0cTUlSGKP6YnfBPp7r31Mc96zLywZ4Ys=;
-	b=V32odkghde2eKi69dbEbyKUqxPl2m5z4UtndKL3D1oUQ0wMZYVV8oVgJsMoYpUII9tdG
-	 Erj8JMGer+vrz+Ytzdxh/AsycEiQvy8SXJPfUT8W37xwJZy0t71Zl0+m6BF+0S493jCqu
-	 rSgw/3Lt38vXElgQlceJ17VjNIONnQqajaddwFYG2zWFDQhoWYtEdu+7jEJXBJHO//n+w
-	 nd31jPsbUO0fgHuBl30/6HPwF+FuuBHX7EHde+MSqyIaGXPBFlkd8P+rGk/Pce66uuipt
-	 4+mDPUYO0OSTt39uN63JJxXEOFphPx80rYiUL17lTp33ckuYcY/TIdEoBRhKVRqJsjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244509;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:To:From:
+	 Subject:Cc:X-Mailer:References:In-Reply-To:
+	 X-Last-TLS-Session-Version;
+	bh=0ZEIK4RNnNKVupMmvpkM5OctAh5Z578I2NqId+NYOF0=;
+	b=sDFR6wJmHKvwT310S9bLCWRdVYxxM6Lczk6+nKgrvTg21M9dHUSrVSL5sVwo5lKqJ/iz
+	 Vn/aQO+h2y76FIyc4WhRPKeDyTs+yzAqfN31qUoPBoVkv0IB1KjUoKwwoXuwrhpsu2Z9q
+	 A+5OhRnvy9EafH0UZwhdcSrsQCsaJJix2aw/iBX5L0i4E4fyRJ/N2CltwkCPSiyZN+kSe
+	 68wIf6Its3O5P7HdQNMyLeSU7Yd3WnbguZKg97eUrO4V5zDdZgI//JARCClaUTJgQ/iFC
+	 IDNh3Ernzcq2xNttmCgMv60CRvQH43nFMrkuTeIzBHau5qx0kXBxUjUrCpkhkeSvO0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=corp.free.fr;
-	spf=pass smtp.mailfrom=corp.free.fr;
-	dkim=pass header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=tJvebl1T;
-	arc=none smtp.remote-ip=212.27.60.169
-Received: from rcs.proxad.net (rcs.proxad.net [212.27.60.169])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=a3XGLsRG;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC74606A322;
-	Wed,  2 Dec 2026 20:47:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC74606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=corp.free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=corp.free.fr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C3FE606A32C;
+	Wed,  2 Dec 2026 20:48:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C3FE606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=corp.free.fr header.i=@corp.free.fr header.a=rsa-sha256 header.s=rcs header.b=tJvebl1T
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=corp.free.fr; s=rcs;
-	t=1796244445; bh=REPUmJvX6xvxwQGon47wevCFzGkjqjkHdWGXTrPAME8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=tJvebl1T3JpKWjwACJFH4vZoQwTGWuXHSqj9MxFpqafUc4iW2DqQNZGjSIfuLedJ6
-	 uZJNHcferMUJuJbXNBM3htF6ZvDWjc13dT4Ib/eBDnwBRVkjImZP34nepuhl6Lx2+H
-	 /4yhlVvfrJDIG0h4oQMYFs+QU6Of7dmIMV2dp42ok1v+Q3XXPI55v/8CEZ1NdYCgXq
-	 tM0AAeKjThT3en6mPXascVQU3PKGFequNl/TCkl9zuYggvQns/49deUF7CodIERoGT
-	 33879WjWWU5iICbW3uSQOSySr+P0aDSLNFBNfGvHTXEEh9XsUaTCea61qF3NurVXm9
-	 wzd3yZvi7RJRA==
-Received: from [0.0.0.0] (unknown [213.228.1.188])
-	by rcs.proxad.net (Postfix) with ESMTPSA id 8DDAC44C00EE;
-	Wed,  2 Dec 2026 21:47:23 +0100 (CET)
-Message-ID: <fa6f8511-ce1b-42f1-b057-a5d60a767290@corp.free.fr>
-Date: Wed, 2 Dec 2026 21:47:22 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=a3XGLsRG
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 5649C4E41846;
+	Wed,  2 Dec 2026 20:48:25 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 071226075F;
+	Wed,  2 Dec 2026 20:48:25 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2B70E11EA1BDE;
+	Wed, 02 Dec 2026 21:48:11 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796244500; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=0ZEIK4RNnNKVupMmvpkM5OctAh5Z578I2NqId+NYOF0=;
+	b=a3XGLsRGS2YxEXWAL3zc5IfWqBkjXv2Lgw9Qmn4sGysZVpTgWwnt8SdvShHdgnQ9cixr69
+	qbdjNNARMTrpdtBlTbX1oLgbYgXdDf0p8U2Jxt45W28Dq2LOO+GqswPCZVVCDs8q8ML29k
+	3wWy3d24KdEVcjcZZIO+gJZEJZkRh+wH1sltLHqYnm/LPSPSXCwCNOINZHwHHthPbTwN2X
+	MQF+KjKh7YDtuiAu/7gQhXOYsNaPDbXfCXieUfjaIS+vj/XIOB4nz/36GwWvmPAA4dai45
+	t0ECtIXiH2cwDi9WJTWGGSid7Wt2yGJ+vh3l6wiCXtSRnZBdY0Y+fdQYRjS+Pw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,61 +59,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v3 00/12] psp: introduce socket-less associations
-To: Todd Bert Freed <toddfreed@meta.com>, Matthieu Baerts <matttbe@kernel.org>
-Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
- Andrew Lunn <andrew+netdev@lunn.ch>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
- <bjorn@kernel.org>, Boris Pismenny <borisp@nvidia.com>,
- Cosmin Ratiu <cratiu@nvidia.com>, Daniel Zahka <daniel.zahka@gmail.com>,
- Donald Hunter <donald.hunter@gmail.com>, Dragos Tatulea
- <dtatulea@nvidia.com>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Jamal Hadi Salim <jhs@mojatatu.com>,
- Jiri Pirko <jiri@resnulli.us>, Leon Romanovsky <leon@kernel.org>,
- linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-rdma@vger.kernel.org,
- Mark Bloch <mbloch@nvidia.com>, Paolo Abeni <pabeni@redhat.com>,
- Pedro Tammela <pctammela@mojatatu.com>, Saeed Mahameed <saeedm@nvidia.com>,
- Simon Horman <horms@kernel.org>, Tariq Toukan <tariqt@nvidia.com>,
- Wei Wang <weiwan@google.com>,
- Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
- Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
- =?UTF-8?Q?Asbj=C3=B8rn_Sloth_T=C3=B8nnesen?= <ast@fiberby.net>,
- Qingfang Deng <qingfang.deng@linux.dev>,
- =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@redhat.com>,
- Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, David Ahern <dsahern@kernel.org>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- Hangbin Liu <hangbin.liu@linux.dev>
-References: <20261124221758.3230929-1-toddfreed@meta.com>
- <290defad-73c4-48e7-992f-2f34e9520bd9@kernel.org>
- <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-Content-Language: en-US
-From: Alexandre Cassen <acassen@corp.free.fr>
-In-Reply-To: <CADh2yMwjRdyiJ=EWVa8ayq7bWi2Kij0qVM607S8ur9D9a6TVZA@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 21:48:10 +0100
+Message-Id: <DNAJJ36A1DGA.1NG018837Z919@bootlin.com>
+To: "Sasha Levin" <sashal@kernel.org>, <stable@vger.kernel.org>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+Subject: Re: [PATCH 6.18] Revert "drm/rockchip: dw_hdmi_qp: remove
+ now-redundant call to drm_connector_attach_encoder()"
+Cc: "Andy Yan" <andy.yan@rock-chips.com>, "Thomas Zimmermann"
+ <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, "Greg Kroah-Hartman"
+ <gregkh@linuxfoundation.org>, "Maarten Lankhorst"
+ <maarten.lankhorst@linux.intel.com>, "Simona Vetter" <simona@ffwll.ch>,
+ <dri-devel@lists.freedesktop.org>, <linux-rockchip@lists.infradead.org>,
+ "Sandy Huang" <hjc@rock-chips.com>, "Maxime Ripard" <mripard@kernel.org>,
+ "Samuel Holland" <samuel@sholland.org>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>, <linux-arm-kernel@lists.infradead.org>,
+ <linux-kernel@vger.kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261129232003.1013697-1-samuel@sholland.org>
+ <2026-12-01-1-daily-reply-0008@kernel.org>
+In-Reply-To: <2026-12-01-1-daily-reply-0008@kernel.org>
+X-Last-TLS-Session-Version: TLSv1.3
 
+Hello Sasha, Samuel,
 
+On Wed Dec 2, 2026 at 2:48 PM CET, Sasha Levin wrote:
+>> As a result, in v6.18.65, the connector is never
+>> attached and HDMI output on RK3588 is broken.
+>
+> Queued for 6.18, thanks.
 
-On 12/2/26 8:34 PM, Todd Bert Freed wrote:
-> Thanks for the heads-up. I've applied both, and the two series are
-> compatible, and can be applied in either order. All of the conflicts
-> are additive.
-> 
-> Is there some kind of change I can make, that allows both to be
-> exercised in CI? I don't think so, but please let me know if so.
+I hadn't seen this earlier, sorry about that. Thanks for reporting and
+taking action.
 
+However I'm not sure reverting this commit is the right thing to do. Here's
+why, and the alternative I'd consider.
 
-thanks Todd for your action, let me know if I can make something on my side.
+First, I wondered why this commit has been added to stable in the first
+place, being not a fix. Because it is a dependency for applying a following
+fix, I guess (0259bf47f8f78297777c12f10e11c869fef51616 apparently)?
 
+The reverted commit comes from a series of 41 patches [0] where:
 
->> Before sending a new version, please ping me to know what to put in
->> place there.
-> 
-> Will do. There will be a v4 of this series in the next couple of days.
-ack. a v4 is planned my side too for the end of week.
+ * patch 1 adds a call to drm_connector_attach_encoder() in common code,
+   to avoid the need to call it from 40 different drivers
+ * patches 2-41 remove the same call from those 40 drivers, one by one;
+   the reverted patch is one of them (patch 30)
 
--- Alexandre
+So this means there are 39 other patches doing the same oneliner change,
+potentially needing to be reverted as well, in case their drivers have
+similarly conflicting fixes.
+
+So an alternative option would be instead taking patch 1, aka commit
+dcad6dd16e87 ("drm/display: bridge-connector: attach the encoder to the
+created connector"), so that any of patches 2-41 won't regress, if applied
+to sable branches.
+
+In other words: all of patches 2-41 do depend on patch 1, even thoug they
+apply cleanly without. So when taking any of them, I think patch 1 should
+be taken as well.
+
+I'm available for any further clarifications that might be needed.
+
+[0] https://lore.kernel.org/lkml/20260423-drm-bridge-connector-attach_encod=
+er-v2-0-2ae6ca69b390@bootlin.com/
+
+Luca
+
+--
+Luca Ceresoli, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
