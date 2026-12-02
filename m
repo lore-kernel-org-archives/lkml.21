@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179213;
-	b=b9iWiyDc4xcbRVxpgwHsWyMYB3ehgMmLS/9yYpFkTwHqfyYUc389aCzTVNoYfwj9cR/7
-	 AjfXCAj5depczFgkaBvnTUfyE9O+3R4WFwTHMQbg7qEAqo9erKgqBt6Qhi/++XdiMfUVB
-	 JbE8AKZ78hk4PmyjoD3qtGEmUXqAmWUCqIKIgqiWi0abcmgjsfVgx2q6WPA+7WJ+7k7PF
-	 5Qavi/FbzIC7zyrbJdR1Zx9SOcUoyvrp7I0+uh/d4ixvDOyLrGXAtXAvQHRtilLOHx3qn
-	 t4Glllz7ILOTFz1WRwWASU+l8Jt85UxqnXIrC1VNwoU/Veh21BZfibXeY0DeEJ/NlWw==
+	t=1796179216;
+	b=JdVwFOJBOvKOYcnuXpJYd4sQrDhEZYQvkW1jRidMFEK5hrlMr9iNs8MKbKV//TKyvA/X
+	 poUdbPfJ10412vA886Wn07PiMU4gxzbTXdPOVTCBQf+pX6EORPOzk1IGkK61e5U4s/Jwp
+	 QaRWzUbGqSFf7vT/FDW5lvGG/jeOoNQOcC5AE+37Stpq5bJaLDA4ojdG97bJkH8hnC2ab
+	 QcYk9OSV/GjdHFWBGeLbUrNi8D4HInrrX6qZTs279mv/FZEfcEHt14Oc42p+KZrdMF4kt
+	 CB5AzgWqfQFXdSNc0gPPzD8BUVkDGDQg3djOmr20R/yw01og1wYZzm5+LO+/z5nimFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179213;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=MxmCwdVjh0D6lgfz0UFz/aotWsmNx7B4zfUxb2G85E0=;
-	b=tFyYZ1fBlotMCXGmRak3aVp2fnvLFZW7piUX0aC2QpkMOS2d9AFNTCMqW28PWokH1OhR
-	 YdCg01Xlp/6wPy/mSiV5flq56s4k+mIpl8sigHbvXuC4KUFxnpb3aQpBAjUHRRQFSqygR
-	 qaBoC6i1FAU4e5wAAxngg5RYzG/khgKsb2Ost3nR5XAy5gYIzPvY9lJfIwnElryzWqrhg
-	 4usf9t3Vye1bLt5dqA/R14h4E4WT977isYx6MrTwnPPZfdXE0LJHL5v4RgTtIE3UG3qvl
-	 925rc32gas2/m95zyoMKfMAyJbACugODxzZdaNM1Cu7HHlNFV/OLB9TprCRd1GOZirQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179216;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=XDZn7x0yFqhxbE3WOoJKCEF+N+rdU8rV1PrrmR+lhUM=;
+	b=xiAYJqqS+Gf0By6hcdKQgd4MxFOBX8p4lUw4ypKu3NRFaXR3sY61LQAcNppn/gXkSA0C
+	 ocDdfHVUeOm6gxiqKqOCL3zv+tkzYAuu85/Qkk1dvXSFdqT4URWrucSo/vysQVKMrx8Zc
+	 gVJyni/lm9jp/PtVTuIjULOGFTL95ssXEgJfF+6QteY8ckHvNC61YU6Gm4BPvCxdpfdJ2
+	 uv78pSP0EwzzO/RkE1X5ouv2JaD5UGnccPc0qMvyPfsVjdWg1bR8xnuB0ixj2MkGnnRDm
+	 TjTo+QJ3M4D+PxdvsViSa4QDSXgYMqz22pLzhLS0M5K2vZDKKOy1UIv1BMxRYFUwL9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=btfT+rst;
-	arc=none smtp.remote-ip=95.215.58.143
-Received: from mta1.migadu.com (out-143.mta1.migadu.com [95.215.58.143])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqUQ2OTw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C17C606A6A9
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C17C606A6A9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE3D3606B7CE;
+	Wed,  2 Dec 2026 02:40:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=btfT+rst
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=zKU9CQQVN3T7IMET2xDluMn9DO+v3uu9XN2/gUoQCzs=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796179210; v=1; x=1796784010;
- b=btfT+rstZ/Uppw5uhAwYMozNV2z58UB3dQIa588EVaMoO9QuFYnJlqgRTmJtyiReZ8q57q78
- UfHkUGQgNnPEv/T41V/HMBlcJr3PxAm6Dcy8lz/Dh7kqDdT+KE9dbjIP2uzdIfc6SToPUEJPVrd
- buFbiYZ1UqW19z6+kUpOyWDg=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0398d00fc27f573a;
-	Wed, 02 Dec 2026 02:40:09 +0000
-X-Mizu-Trace-ID: 0398d00fc27f573a
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <37360523-462d-42f0-98e0-cf45d4646398@linux.dev>
-Date: Wed, 2 Dec 2026 03:40:08 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iqUQ2OTw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EBFF1F00893;
+	Wed,  2 Dec 2026 02:40:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796179216;
+	bh=XDZn7x0yFqhxbE3WOoJKCEF+N+rdU8rV1PrrmR+lhUM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=iqUQ2OTwnr5Iji+fWZI+PkCdEx7WNTgKgmllSgZj2G8ATxN9xixu7M6b3c0WhrgsH
+	 BABwxM94u5ynpdp5rWJJK8jXYHO4HeIvsQQdhDrZqaSDpLufUFTm11BwTAzK5ghedJ
+	 XTT1Itp6r2u85vIuCV2ylhlAiR1kFW0JOrI3QU3K+7acWWZgo7mzX9RnJX7L5I5+TX
+	 05p8BOoYOV7Qna4l6UP6Rt77voyxo5iR9D5tYktbjE22Q0gCfd8mqakZkl3CuwVDxv
+	 uDps+afHYLrpMF7IGUo2qZ8HqjIMhgoj++I7QfHqMNXAMuGVNdE1BQC0Zb6SgLAceb
+	 M3gr7kM14jyxA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34878380821E;
+	Wed,  2 Dec 2026 02:40:16 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,132 +53,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/3] platform/asus: asus-wmi: Fix NULL deref and integer
- handling in asus_wmi_evaluate_method_buf()
-To: Bartu Alev <bartualev@gmail.com>,
- Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
- <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
- <20261202-asus-wmi-eval-buf-v1-1-640c12d437dc@gmail.com>
-Content-Language: en-US
-From: Denis Benato <denis.benato@linux.dev>
-In-Reply-To: <20261202-asus-wmi-eval-buf-v1-1-640c12d437dc@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] tap: do not take consumer_lock in tap_sock_destruct()
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179617921474.1132066.3701624530643818552.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 02:40:14 +0000
+References: <20261126090306.3416278-1-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261126090306.3416278-1-zhangjiayi1014@gmail.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: willemdebruijn.kernel@gmail.com, jasowangio@gmail.com,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mst@redhat.com, 847807867@qq.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ syzbot+a2220efe757ca2a7358d@syzkaller.appspotmail.com,
+ syzkaller-bugs@googlegroups.com
+
+Hello:
+
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
+
+On Thu, 26 Nov 2026 09:03:06 +0000 you wrote:
+> syzbot reported an inconsistent lock state for the consumer_lock of the
+> ptr_ring of a tap queue:
+> 
+>   WARNING: inconsistent lock state
+>   inconsistent {IN-SOFTIRQ-W} -> {SOFTIRQ-ON-W} usage.
+>   (&r->consumer_lock#4){+.?.}-{3:3}, at: tap_sock_destruct+0x13b/0x330
+>   {IN-SOFTIRQ-W} state was registered at:
+>     ptr_ring_consume include/linux/ptr_ring.h:363 [inline]
+>     ptr_ring_cleanup include/linux/ptr_ring.h:700 [inline]
+>     tap_sock_destruct+0x13b/0x330 drivers/net/tap.c:444
+>     __sk_destruct+0x85/0xb70 net/core/sock.c:2386
+>     sock_wfree+0x254/0x7f0 net/core/sock.c:2754
+>     [...]
+>     llc_rcv+0x4d5/0xa70 net/llc/llc_input.c:112
+>   Call Trace:
+>     tap_sock_destruct+0x13b/0x330 drivers/net/tap.c:444
+>     __sk_destruct+0x85/0xb70 net/core/sock.c:2386
+>     tap_put_queue drivers/net/tap.c:179 [inline]
+>     tap_release+0x2fc/0x450 drivers/net/tap.c:517
+> 
+> [...]
+
+Here is the summary with links:
+  - [net] tap: do not take consumer_lock in tap_sock_destruct()
+    https://git.kernel.org/netdev/net/c/b0d3ff0f5a22
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
-On 12/2/26 00:31, Bartu Alev wrote:
-> acpi_evaluate_object() reports AE_OK and leaves output.pointer NULL when
-> the evaluated WMI method returns no object at all, but
-> asus_wmi_evaluate_method_buf() dereferenced the pointer in
-> switch (obj->type) unconditionally, causing an oops during probe via
-> asus_wmi_custom_fan_curve_init() -> fan_curve_check_present() and on
-> writes to pwmN_enable via fan_curve_enable_store().
->
-> The ACPI_TYPE_INTEGER case also stored the firmware's u32 reply in the
-> signed int err. A value with bit 31 set therefore aliased a negative
-> errno (0xffffffff became -EPERM) and any other value leaked out as a
-> positive number: a DSTS reply carrying only ASUS_WMI_DSTS_UNKNOWN_BIT
-> (0x2), seen on ASUS hardware for unsupported device IDs, was returned as
-> +2 through fan_curve_enable_store() on writes of 2 and 3 to pwmN_enable,
-> which sysfs treats as a successful write. fan_curve_check_present()
-> swallows the error at probe, so only the NULL dereference is fatal
-> there.
->
-> Treat a missing object as -ENODATA, decode integer replies via u32 and
-> map ASUS_WMI_UNSUPPORTED_METHOD and 0xffffffff to -ENODEV, matching
-> asus_wmi_get_devstate(), and any other integer to -ENODATA. A survey of
-> 102 ASUS DSDTs and the SMM path of a recent model found unsupported
-> methods answering 0xfffffffe or 0 rather than no object or 0xffffffff,
-> so both defects are latent rather than observed in the field.
->
-> Fixes: 0f0ac158d28ff ("platform/x86: asus-wmi: Add support for custom fan curves")
-> Cc: stable@vger.kernel.org
-> Link: https://lore.kernel.org/all/228df241-da5e-49cb-b29f-6b9158557f55@gmail.com/
-> Signed-off-by: Bartu Alev <bartualev@gmail.com>
-> ---
->  drivers/platform/asus/asus-wmi.c | 26 +++++++++++++++++++-------
->  1 file changed, 19 insertions(+), 7 deletions(-)
->
-> diff --git a/drivers/platform/asus/asus-wmi.c b/drivers/platform/asus/asus-wmi.c
-> index 552080ff5be25..4f74fdfd7a0c2 100644
-> --- a/drivers/platform/asus/asus-wmi.c
-> +++ b/drivers/platform/asus/asus-wmi.c
-> @@ -478,6 +478,7 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  	struct acpi_buffer output = { ACPI_ALLOCATE_BUFFER, NULL };
->  	acpi_status status;
->  	union acpi_object *obj;
-> +	u32 retval;
->  	int err = 0;
->  
->  	status = asus_wmi_evaluate_method_locked(method_id, &input, &output);
-> @@ -492,6 +493,15 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  
->  	obj = (union acpi_object *)output.pointer;
->  
-> +	/*
-> +	 * acpi_evaluate_object() reports AE_OK with a NULL buffer when the
-> +	 * method returned no object at all.
-> +	 */
-> +	if (!obj) {
-> +		err = -ENODATA;
-> +		goto out_free;
-> +	}
-
-Hi and thanks for improving this code! I leave my review below.
-
-
-This code, after applying the patch reads as this:
-
-if obj is null and no memory is allocated go to deallocate memory of obj.
-
-I understand that you are preparing for patch 2 and the __free conversion
-here... but probably converting it into __free right away would have been
-better.
-
-You can still split it up, but patches need to have coherent code, if you
-really think the dual patch is the way to go rename out_free into
-asus_wmi_evaluate_method_err and move it below the kfree and
-that way the will be coherent again.
-
-> +
->  	switch (obj->type) {
->  	case ACPI_TYPE_BUFFER:
->  		if (obj->buffer.length > size) {
-> @@ -506,15 +516,16 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  		memcpy(ret_buffer, obj->buffer.pointer, obj->buffer.length);
->  		break;
->  	case ACPI_TYPE_INTEGER:
-> -		err = (u32)obj->integer.value;
-> -
-> -		if (err == ASUS_WMI_UNSUPPORTED_METHOD)
-> -			err = -ENODEV;
-> +		retval = (u32)obj->integer.value;
->  		/*
-> -		 * At least one method returns a 0 with no buffer if no arg
-> -		 * is provided, such as ASUS_WMI_DEVID_CPU_FAN_CURVE
-> +		 * ASUS_WMI_UNSUPPORTED_METHOD (0xfffffffe) and 0xffffffff
-> +		 * mean the device or method is not implemented. Any other
-> +		 * integer, such as the 0 some methods return when called
-> +		 * without an argument, is not usable data either.
->  		 */
-> -		if (err == 0)
-> +		if (retval == ASUS_WMI_UNSUPPORTED_METHOD || retval == ~0U)
-> +			err = -ENODEV;
-> +		else
->  			err = -ENODATA;
->  		break;
->  	default:
-> @@ -522,6 +533,7 @@ static int asus_wmi_evaluate_method_buf(u32 method_id,
->  		break;
->  	}
->  
-> +out_free:
->  	kfree(obj);
->  
->  	if (err) {
->
