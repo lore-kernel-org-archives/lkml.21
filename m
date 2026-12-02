@@ -1,82 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215820;
-	b=Q0JSZHKw9JdAwVoF7DD6fUhlapIR6hzvTwYDCjgVqb6fHtbl7rtvtY/5inmTtsjWUAv0
-	 4I+hu7oBGsvE7F1EsZ4igdqwDVjqBzvjBE4p00edJHuDxg1WbdR6oZOOz9dTtb8oCaZFP
-	 oPlu7PpmHdleoxcBXI7gszPh6WVccvTMGTh3wUYhD46WZVLsR/wvFt5PBI3WnQPKR2jDw
-	 QotNfZeq6ojTkwhDA2ItcYEW1n/ui/o1kMfiJl//D1u+q46RBOGZ5aZ81UhBdGdulsSH0
-	 +UwDZW7Ky1zL+Owq1IarMBXDJ1s/+0U2hF3fKeaxugMLB43grQgt4Z4Lw3KfbOubtuw==
+	t=1796215826;
+	b=n+nuXX7L5ekzLTBIh1tZ9QUA3vNK4vQ+UG2Ag4V6KSlpG6aihogKJJT9Pcy1n6o3jW7l
+	 8IrGbXxPI3RjJ/gdZyub3f01YVlAMo8hxDqEmO3445zE7VUlvwj5C0vFN6eqNl2OnH5fd
+	 HYsiDMuDsio4Ec4r7sYI7zhcklOTKeWq15Y3hSRY347Zer01ihgrCxd0MHNHrKM1eJFTs
+	 JuTidSB3IIylWBtySAZ59t9+lalCw6TREN86iFRdtbcxGssOBloJFZ0ezp50bXCRMnd9t
+	 ljLZA+4FoyifMNGYDmGTT+p0iKNAU/ZvG6Zp/o1edNKZcgq9tlWbGcZcOK+ITtWHM1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215820;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=YGgWiWqUCkNf54mE65Z3mEZU1Nr/9h7ys6a+ju76g6Q=;
-	b=XyKj0qIQ9c9hZfN8de/wkg0ZZPpCaGLsz1N0ZKGH1+LqYDjyge0jthy8p5VE7A0QU3JT
-	 DRCr0i321GNvKufLhAmhivtASlhpQ1oeabdBV/BIJpJg20ulKcun3/dww5JYq6ZnO6biO
-	 DN8oUKKSyByjFSPuwIlbx9+7fGiRTxT2ZJdFHROZ6KbN44HZl/hsJs5PHYPndjZwdAs2M
-	 FODfKT0YEzHi4YzqmKh0Nxt+rSuQTwS54GZRMzSWJbn6l/JI+71Gr9YiQKpLmkpAMQbl2
-	 gspx5urGCBCJA9GjtjJMPfXgRYhuhvdjzLK7qRmHB/75m/DNz+SBoVDgk20J2lu03bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215826;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
+	bh=Z8bSPbufXAb5F4vbkDn2+rW3p46u07FhqdsrDJmn0lg=;
+	b=AiflQzAekkbyYzSST75jZ0KvX4ygw1NuScSkydh5pVjKKr0sifx90PZzt5SHLE9+WQS4
+	 qVyfYL2S/MjpNIICCOvNjCYiCB93J6+tRu1+KeVQHEbJEOU7fNQlNusjkzMADUnG0blz5
+	 mudhHldOTuKdutuQ173qQbqYRGMXdoL+vX5ZmYztwdyePvhnkV2nnlC/R/h7LBDEiJSrW
+	 G0VGrv2NyYpbQg7Es1CP4c84WgUsSNaOB4ej1sxCSdwJGP7XZsnL/BZNskp4Uvt7NvawL
+	 Lc4HoS4BTj/DfPQMt6WRoY5NmM2lSO7+87UH4SSR3np69u1/kZh4xQX/EHm2Mzt4SrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OgtsnAR1;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLahSCIh;
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4818F606A322;
-	Wed,  2 Dec 2026 12:50:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4818F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C5B8606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C5B8606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=OgtsnAR1
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AMwsF198978;
-	Wed, 2 Dec 2026 12:49:58 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=YGgWiW
-	qUCkNf54mE65Z3mEZU1Nr/9h7ys6a+ju76g6Q=; b=OgtsnAR10SPFen3bY+tBBN
-	QH+Xue+A3/5W+nu/kBzN9Ijho/xp74a1kY1gbQG8Yo6K1rPDr9mmlF8W8VyOhLJ3
-	x5Aw747g1Dj7Y4sgKwqPKAKmwY1f41DCkJ3K2+g+/XS31bo2Qg89kQKWJSGWlyRP
-	y5x5UFkON3g9rSVJzCvEnIrn0gDdTzbd9phXc/0KKQC6vwmKTeYdfNA71KBfrx+B
-	vxn3Gr/bXN4o2/KTVjv2bzQcaxwXe8kjl54tY4D0Wv0NWyjPMK8Yyju2w2xZIcWq
-	Y6Q/G1VsxCY2NX0f0WQ5z25is6Z0ZHQhWgK/dO8t9oK/fp3WYiIhpnXXJNeLvoEg
-	==
-Received: from ppma11.dal12v.mail.ibm.com (db.9e.1632.ip4.static.sl-reverse.com [50.22.158.219])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7mckhxva-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:49:57 +0000 (GMT)
-Received: from pps.filterd (ppma11.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma11.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BWXSw2799591;
-	Wed, 2 Dec 2026 12:49:56 GMT
-Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
-	by ppma11.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9v5w51nh-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 12:49:56 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (smtpav06.fra02v.mail.ibm.com [10.20.54.105])
-	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2Cnqnb53084558
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Wed, 2 Dec 2026 12:49:52 GMT
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id C848F20049;
-	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
-Received: from smtpav06.fra02v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 3BEFB20040;
-	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
-Received: from [9.111.163.220] (unknown [9.111.163.220])
-	by smtpav06.fra02v.mail.ibm.com (Postfix) with ESMTP;
-	Wed,  2 Dec 2026 12:49:52 +0000 (GMT)
-Message-ID: <16969941-ef6f-4929-ade6-c3315017d8e0@linux.ibm.com>
-Date: Wed, 2 Dec 2026 13:49:52 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nLahSCIh
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4b52fcb410dso6094488f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:50:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796215825; x=1796820625; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Z8bSPbufXAb5F4vbkDn2+rW3p46u07FhqdsrDJmn0lg=;
+        b=nLahSCIhAEAEaVGXtl2+GJ6ch3JDek350tILsNhELJBcmW117Vp1YJhlVKNoGI58nC
+         q6mmVUjlYQLOWHKPobFMfGjT/2lod3C8DGh0NYzl4pq2C8a6HajVAyMk+VLl/XIKeWhT
+         8FxvAEVuXx9uL2zn8WMyXZuBtIFu3OZ+IIh0BAQoCAtb+8shOwSYw0B6b49lhN/j9z9/
+         +WIRurGBiDRXFnYUrpgWh79FrvIovw14ZDeimeN60ekHrOE0UGquglg3mzGq1szJgkX5
+         Z/r8VqlGvn2ZymWiXB41nczIVQZQV8rQsRHJNgkpKvpIogOy1jEykgF36barML0w0Vby
+         J53w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796215825; x=1796820625;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Z8bSPbufXAb5F4vbkDn2+rW3p46u07FhqdsrDJmn0lg=;
+        b=C/CUI5dM/g5XgKKIT+mTlXtC2kRqFRKNCusnZKcLFVUS46fvXlTBUB9vqbSoWn7QGq
+         ymXIP/DQ0oWbBkCagF9+lSPoUGLfLutfWo4llfBY7bOsDsnYZhFVTFLDhp48vCxCfjUy
+         3gG7GCdx9UlkQHtRsEqqUqtF38emZOYJ+j/npGs8DvDh69oyay9OHKW/gAniF1QYGwBO
+         SEmEktF8IcLvU/qq5E0/rsw2IxOYAmV8aLh7rnuWUsWh3B+pMOTO2Tyqkpg9wUj12KSB
+         CPfMCBqPH00O+FtRF9jYLsr4tI6lhhZiHJLrn+5DmZGM6NqwqwWRvw09naUSAX26HRAA
+         z8oQ==
+X-Forwarded-Encrypted: i=1; AL+hErGU8kmRh50jLDdMmcwqRUFFKXrQHiy1zw+y+9q7tuvtnNIpAq/qTpE7dT7npuPNhSqcfFuk6Ypb0SV7rvo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QZRvTMKb4hDMiuqArPaD669lyGPlbKFVfV6Zpde1PVHUircR7
+	pgGoNEah5HiMXAf/dFsjCIGas8h0kCm4rTumZsJg+g8OLsEEUOkRguvm
+X-Gm-Gg: AZFdTZfPftVRnbKkb0OSUdcGbQEL4vBkQrLg8WS/o7gwckdIrbOBbtaP4FcNTJM07iE
+	Fn6ZEjCJ59dSUjZRh1CzHYP9sKhXkR6BPwAFdm+rLJZWD7kTDC6nGNXxSWijDcWG2R8LHZE9359
+	ReB6TVte+CoU2s5+I0VuVtw2pqogOayrtcY8BjQS5enkr4yspZi+f/++I8DMJ1MtXPe1YakCbKL
+	3qzEcYkt2Q1mxzPHiUKKBQ7gPt53ChYjBvA5JsLzco90IsVmLWFixu8pburQ4P42PkpbWxT0BK1
+	3BV26tPll0Z15qGCQ69PQ3Zrmm7q1myCLEyMzbRPcDmUWiQZBsSXpap/uMlV/xgBrUVKBRIWfwD
+	Yvelh02+1IjHh0a8N8cdhaTq/84x56wvgtlig74HsFuySqV25xhAFAk0W/dYTWmYwZkHx957hJ2
+	jLq19ukO19LCGxMcE6z8oMRA86ag/93xMjFLC5QNOOGmzlsnDTrGHMj87wzM4ItGp7hp+cBS7i+
+	5opMUQuoS+CIHRDyVuqi8AzI4jL17rpADynrielRF6RjVoakh20ItMV30eM0OtdSozDeO58+528
+	lauN8lrjFx1pxpclGA193FRpnpj8TugloSonKRMnwkT+GOLHg+yqGlVDm78=
+X-Received: by 2002:a5d:588f:0:b0:4a8:f1a5:efb7 with SMTP id ffacd0b85a97d-4aa545e25b5mr88930099f8f.9.1796215824845;
+        Wed, 02 Dec 2026 04:50:24 -0800 (PST)
+Received: from [10.185.59.198] ([95.179.249.152])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm53198070f8f.54.2026.12.02.04.50.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:50:24 -0800 (PST)
+From: Oarora Etimis <oaroraetimis@gmail.com>
+Date: Wed, 02 Dec 2026 13:49:53 +0100
+Subject: [PATCH v2 2/2] drm/vkms: skip planes that have no framebuffer
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,68 +91,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net v3 0/2] net/smc: do not reuse the DMB of a nocopy
- device
-To: hexlabsecurity@proton.me, Jakub Kicinski <kuba@kernel.org>,
-        "D. Wythe" <alibuda@linux.alibaba.com>,
-        Mahanta Jambigi <mjambigi@linux.ibm.com>,
-        "David S. Miller" <davem@davemloft.net>,
-        Sidraya Jayagond <sidraya@linux.ibm.com>,
-        Paolo Abeni <pabeni@redhat.com>, Eric Dumazet <edumazet@kernel.org>,
-        Dust Li <dust.li@linux.alibaba.com>
-Cc: Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>,
-        Julian Ruess <julianr@linux.ibm.com>, netdev@vger.kernel.org,
-        linux-s390@vger.kernel.org, Wenjia Zhang <wenjia@linux.ibm.com>,
-        linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Tony Lu <tonylu@linux.alibaba.com>, Wen Gu <guwen@linux.alibaba.com>
-References: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
-Content-Language: en-US
-From: Alexandra Winter <wintera@linux.ibm.com>
-In-Reply-To: <20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX357qE5k4XpSM
- 5UUwjhRQFLdt1lXTVvwmm25EggFdWE9RfXXresHTCwijxY2SlhksX6gNPc6nqF2OQmJc8y4H4o/
- 6/9i8NR7ZAm4SMfcSCU1OUGA7OnePFI=
-X-Authority-Analysis: v=2.4 cv=MtfHeGae c=1 sm=1 tr=0 ts=6b1013f5 cx=c_pps
- a=aDMHemPKRhS1OARIsFnwRA==:117 a=aDMHemPKRhS1OARIsFnwRA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
- a=R1lugKwx1Gr7YwjEsuIA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1MCBTYWx0ZWRfX+jJieMjbHdU6
- f5LhEgS+xWXtE4S7NjR5vvbEZUt3ZTd/vmhOOw6qHix32nNhNgmcNq66PN+MAFdsxwfqwnctf71
- fLwMHDTgfkAxC78bpcssYJ6/zDXm5ROyvLJTvfjxM1J/1kod2E8b7XsmFNWB24eLsifGtEgBpQq
- vYNEL/bQng0uWTT3LLATyVjqKh5vw5qYxn+w06cXhNur09XWJvguZyHebQdXlN0RpiXHXEIBrQH
- hNWXBW0/PINSrKVW641x4H+x+L+Fl3KrW9BV3Wj5o/ReDPR2m96nHz+QL6wf7P6bQbDS9a3i6xl
- BShXiKdf1kM+floZqTqOcBzjHaAjK/+LpwjD3CmfOeNWE0//uZQcLyVL4a08a/8ApfMyRv9Bl9F
- eq1OJ97ebldRk4Rec7m+XiOhopvjNn6FsFNGgZc8Bkff486KfYzclpL3MOqyODarfR6N4fcEZyO
- +IWy7PUFOpbzdXN4QyA==
-X-Proofpoint-GUID: gsn5H8bH-MA7v6drTov1uXAbjj4K3ebO
-X-Proofpoint-ORIG-GUID: 47MA1XizfMZSp3MW7ZHcnO4lvut6hr2n
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 bulkscore=0 malwarescore=0 spamscore=0 phishscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 suspectscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
- definitions=main-2612020050
+Message-Id: <20261202-vkms-cursor-ci-v2-2-210aae7dd3d7@gmail.com>
+References: <20261202-vkms-cursor-ci-v2-0-210aae7dd3d7@gmail.com>
+In-Reply-To: <20261202-vkms-cursor-ci-v2-0-210aae7dd3d7@gmail.com>
+To: Louis Chauvet <louis.chauvet@bootlin.com>, 
+ Haneen Mohammed <hamohammed.sa@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Melissa Wen <melissa.srw@gmail.com>, Oarora Etimis <oaroraetimis@gmail.com>, 
+ Helen Koike <helen.fornazier@gmail.com>, 
+ Vignesh Raman <vignesh.raman@collabora.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>
+Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
 
+A visible plane with no framebuffer has no mapping, so check_iosys_map()
+rejects the whole frame. Leave such planes out of active_planes.
 
+Signed-off-by: Oarora Etimis <oaroraetimis@gmail.com>
+---
+ drivers/gpu/drm/vkms/vkms_crtc.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-On 28.11.26 16:05, Bryam Vargas via B4 Relay wrote:
-> - No ISM paragraph in the cover: the series does not touch ISM.
+diff --git a/drivers/gpu/drm/vkms/vkms_crtc.c b/drivers/gpu/drm/vkms/vkms_crtc.c
+index 019d7bc90cdc..3f98fac7ce92 100644
+--- a/drivers/gpu/drm/vkms/vkms_crtc.c
++++ b/drivers/gpu/drm/vkms/vkms_crtc.c
+@@ -133,7 +133,7 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+ 		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
+ 		WARN_ON(!plane_state);
+ 
+-		if (!plane_state->visible)
++		if (!plane_state->visible || !plane_state->fb)
+ 			continue;
+ 
+ 		i++;
+@@ -148,7 +148,7 @@ static int vkms_crtc_atomic_check(struct drm_crtc *crtc,
+ 	drm_for_each_plane_mask(plane, crtc->dev, crtc_state->plane_mask) {
+ 		plane_state = drm_atomic_get_new_plane_state(crtc_state->state, plane);
+ 
+-		if (!plane_state->visible)
++		if (!plane_state->visible || !plane_state->fb)
+ 			continue;
+ 
+ 		vkms_state->active_planes[i++] =
 
-Thanks for pointing out in your v2 reply that 2/2 is `about a DMB that
-is not unregistered`. [1]
-Looking at 2/2 I think it actually affects ISM connections as well. I
-have commented on v3 2/2
-
-Link:
-https://lore.kernel.org/netdev/20261128151356.1410299-1-hexlabsecurity@proton.me/
-[1]
+-- 
+2.56.1
 
