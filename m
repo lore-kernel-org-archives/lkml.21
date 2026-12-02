@@ -1,81 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182535;
-	b=MUh9B4+W1mCZUtiqbLNAVvSm8ow/vBTBL74FPva+86seAMedgQShDfjYbzKcLhscEV5Y
-	 /v9q/dYUmvLprSjE4NlI+Ljk3+h+aMZITg2QMv+ucYo0o89Gm2D01Sf263g3YERWg1bSK
-	 h/lfHtUApZqud7Fxr6he5hL7gJUZEMV1eC5ees6VxQn8xNjUFhi7j1vhr1Ah32KbFhL0i
-	 u1kv7KU9EkXrLpEPDIjudDLvykwg1GcftNuqi3x9U6zMouakd/wuzi7AeiXPZI+2oCs/v
-	 wUIiOtShm/WAAKQS8cTpI9QZAKCY5Tj/8fQzqWHawc3RMw0aBOHlt2Xpctr57mNIRxQ==
+	t=1796182536;
+	b=suQQHGHZc2wlOFCDU65+m4W4Pz9IYQz1YIhUCjlrDP6l7rlmWZfe6+bUk6lhM5/2/mQ4
+	 E9hOSEYkp32JhafzRzqHVB8XkhVV7p4OW9llVCqsQ0zn5HD5FBPAwkw2Rn+uCf6RtFVpr
+	 XkGPD0grNERKBqiJIvEEemBXfDjbKMSSueVfUGEly+v1W4Yn6PcXXYxNZWxfYLELiVJL4
+	 h/s+DK8YpQmoH4Wk0zTVpptCFIYSI/WIHJWxTU5fiTdZCPIvyX9Fx7IbYApiQ9zyglX2q
+	 uQkU4hjXkN0cGJlYZfcMf3z/c3BXblwTOizZ8ac7CAZbyTVajw6BaKhZQWt9s0f0Kjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182535;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=62BlqcrArhUDLgJOtobf4YoYO2dlT6IRE4tmeUPbpAI=;
-	b=u1+sWe47rxP/+pV6mOcEUjjjfJ9y+FG3KwOmhRrAwHziXvPeaKXeBPB/9nIby3lWr78d
-	 Br566SQiYI1a5fkwQ9PpoN5xl6o1fyH4OZcoMz7lsJyzgdNy18varUAUsQmMIL5khwdkU
-	 oQLT/zPBpqCeCuddBvyttxHf16Q7IA7EJUgaO6hhfLZbpqGWofxjP9RnVDkhbJEV0eD4y
-	 iu+ObviYJwAICBzbqO4+sySCcwKOBSwyGzxTWgKUYHqUOKaJccm+KbcZY2pyfyJsz7B8z
-	 vyAhJxDDzzIjuJfzhjUGbKRX71rz9Fd9VilMUnwNiFTacFeom9/jNKGgmZdYUxhcgQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182536;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=smLebVQ1MitWp2zFD8eC/4Z7mvPA9wdeS/1Xgr9Yf8Q=;
+	b=OL2mMWCRZUpYLXsDsfzczJzepwnXz6hhHSwxi0UK5vNQVbPYG1dW6fuzp97Rcs27g6PN
+	 GsqxOzAakZ0i5aOFuVeUwMjZyGNHNG7QCvajPu8hopC+i78DtOwaA5EN+5FHa/lAjc5aO
+	 skCDxFbXKdUh5oX9qeyLccMyJxlYuRAeefWBrPWunlTKuhCQhEqtAUaQ6NhRjQNwIGkam
+	 k2uQgwiOf7pRByUlN2T+yG3QNavBUe2xnhGLrLJBwpkngHZ5VkfExCo0tO/QHyjbW1O7K
+	 9ws4dV4aCKyiOZnyOnXxDPK3Jg/nSDE2fJYpntCC4DmbW3S6ZSMf+5SCRzVCzMdZ4Hg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b="K5/Rb8s6";
+	arc=none smtp.remote-ip=113.46.200.216
+Received: from canpmsgout01.his.huawei.com (canpmsgout01.his.huawei.com [113.46.200.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D604606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:35:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D604606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-385d8a00598so21665183eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:35:34 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796182533; x=1796787333;
-        h=mime-version:content-transfer-encoding:content-type:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=62BlqcrArhUDLgJOtobf4YoYO2dlT6IRE4tmeUPbpAI=;
-        b=1OybtzrSoJhbzjay1pN+OiuWmXZtFWg0pWeeZAlVkkzdcDtbWdSJkZPgS8h/XGDiKm
-         fecHbHViokLQSfQU/seGk1hmn/9lSkfDNGmcmXG9RrZYPldrhvJ5z/wrPdyDfnYMTMMX
-         rK6tOk+PGGPb5NayirgHrqsZjrcBxLZt+qazxPWyVLB2Lmce0fjMFPWnusEG5sOrH4VB
-         YHxOhoQEM/y05Ky7Y4PdkTS6Qs7P4VyFZWnDHVTGnPq38y55W3CIgjOsat2nyK1Q2NNB
-         uPdwudSLKXs5R2VyNQyQM7gc/T6mCxhW6wjf1ymvE5RRA3H0VilCimIKJUuP7fE+ey0c
-         eXGg==
-X-Forwarded-Encrypted: i=1; AL+hErFhP4E778rjb5lchDEgdZBGNi/JBR3Vvnrsn8cAZ1wa7tzeIewVAag1p64g2AQ7vMwMKmHGsPuA+0amDpo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9yNq6E3UwOqk9NfNaQovDwTEBmcoaEhxU0wR7/I8+YhpedLg5E
-	MZTjB0p0nDmxwkGgwWAKAYTh961pyH9UqCOKli/jucCTmLqxyMiNqF26
-X-Gm-Gg: AZFdTZdVVtwAWtvljLxdQ+P/ZoHwDrag4ONi4srhHYzk1nTdQYvr4iZIOnmZ2WRPmzf
-	8dBBoGC5smYLBc7mfYaNFldvESHPJ+4lOugvUA6Yo4thsnm7XxdkP2Q8s6AFPCHlCu4zGYgmHSh
-	JN7W4l/sUwoB0smffCPZDTgiiS1y4pehxq26yMGlQd0KU1rjAKm/7BRKeBZO5AL0TnH02V+s1Ox
-	HTjCshfIe+sqF448FmfUlq4J0WFeiiFKoKkVZQBf4nFur7/vKJEe9bqQxGqPdMvstDWvuvCvxka
-	FS9HphRhoSze6gCcan1DvEjcT/O0hfDeJTZmgGOFffem8PN2QDZb3oD5WSo2rQ/axlUNfkmbFa5
-	j2KxV/nPKdWlAorc+oK2S2iLAyaWDB/It8PjJLm4HGUZcS8lCg7PYIEG6jrzqPLIQBVgx1yk1ug
-	YLTO8tHaOBAurfyfQuhl0TW0xNFcnVgQvhubE3RuR03GpGrWOKZAXO7fmskYO0/GkD24GZTcaTs
-	2w9PFJ73pgw7G5++unoMw4dH7bEGmEylBzFkwMWKcBryCEURKF5auRMEVQdubpeHQXssBTIgS4f
-	KsmHGNwo6aS++OChwdY1K8Tyf8EZppKIG/RJmmVvviDhTGzkV/QO9ROvHSBjDVRmA3Kwz4VIGh3
-	4U5oepYYGY9jqzqFMFiwsua81ruFsAuPvVSo1OiP6Yw==
-X-Received: by 2002:a05:7301:1402:b0:375:ed63:5f12 with SMTP id 5a478bee46e88-3856fe564admr43014177eec.22.1796182532938;
-        Tue, 01 Dec 2026 19:35:32 -0800 (PST)
-Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([2602:feda:f396:ed8a:f338:df8e:3c22:7d62])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385672ce402sm107256702eec.16.2026.12.01.19.35.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:35:32 -0800 (PST)
-From: Hongyu Xie <xiehongyu1@kylinos.cn>
-To: Shuah Khan <skhan@linuxfoundation.org>, shuah@kernel.org,
- valentina.manea.m@gmail.com, gregkh@linuxfoundation.org
-Cc: i@zenithal.me, bgmerrell@novell.com, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- syzbot+b6f11035e572f08bc20f@syzkaller.appspotmail.com,
- syzbot+a7edecbf389d11a369d4@syzkaller.appspotmail.com,
- syzbot+bfa320b67fcbe2583c6f@syzkaller.appspotmail.com
-Subject: [PATCH v4] usbip: vhci_hcd: time out unanswered unlink requests
-Date: Wed, 02 Dec 2026 11:35:26 +0800
-Message-ID: <179618252653.6035.16935625331395123264@kylinos.cn>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 610A5606A323;
+	Wed,  2 Dec 2026 03:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 610A5606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=K5/Rb8s6
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=smLebVQ1MitWp2zFD8eC/4Z7mvPA9wdeS/1Xgr9Yf8Q=;
+	b=K5/Rb8s62/vzLb/lOLKYnW7Yy21e53peGJN5F8IeuHYqkw2vDANWp4UIATiqjYtXbrGavhZkf
+	sCkvzRrdy5QlrS201Cyd86Nr9hq0pPQyh0wwSgkFNH636nvYCBBvWtMeB8Px47/lZaA9C02oMu/
+	lPpbvV5CCjlc4zTJ66BM8eE=
+Received: from mail.maildlp.com (unknown [172.19.162.223])
+	by canpmsgout01.his.huawei.com (SkyGuard) with ESMTPS id 4jfNfV2y8wz1T4GK;
+	Wed,  2 Dec 2026 11:34:26 +0800 (CST)
+Received: from kwepemo100017.china.huawei.com (unknown [7.202.195.215])
+	by mail.maildlp.com (Postfix) with ESMTPS id C702340577;
+	Wed,  2 Dec 2026 11:35:25 +0800 (CST)
+Received: from [10.67.120.228] (10.67.120.228) by
+ kwepemo100017.china.huawei.com (7.202.195.215) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 11:35:25 +0800
+Message-ID: <733904f1-d3ad-4dec-a2c0-9ab01fb42bf0@huawei.com>
+Date: Wed, 2 Dec 2026 11:35:24 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,537 +62,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ACPI: platform: Assign names to MEM resources from _DSD
+ "reg-names"
+To: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
+CC: <linuxarm@huawei.com>, <linux-acpi@vger.kernel.org>, <lenb@kernel.org>,
+	<linux-kernel@vger.kernel.org>, <zhanjie9@hisilicon.com>,
+	<prime.zeng@hisilicon.com>, <wanghuiqiang@huawei.com>, <xuwei5@huawei.com>,
+	<ouyiyong1@huawei.com>, <dengtao44@huawei.com>, <tangbin55@huawei.com>,
+	<mojunjun4@huawei.com>, <wuzhanlong@h-partners.com>
+References: <20261105030450.1946871-1-yubowen8@huawei.com>
+ <CAJZ5v0hJh+DiWhFOUTGqK20FEP-n1uW7n0RbJqyEZqyH-wBUjg@mail.gmail.com>
+From: "yubowen (H)" <yubowen8@huawei.com>
+In-Reply-To: <CAJZ5v0hJh+DiWhFOUTGqK20FEP-n1uW7n0RbJqyEZqyH-wBUjg@mail.gmail.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems100001.china.huawei.com (7.221.188.238) To
+ kwepemo100017.china.huawei.com (7.202.195.215)
 
-When the TCP connection stays open, vhci_urb_dequeue() queues a
-CMD_UNLINK PDU and waits for the peer to send RET_UNLINK (or
-RET_SUBMIT) before giving the URB back.  If the peer stops replying,
-usb_kill_urb() hangs forever.  When that happens in hub_event() or
-hub_port_init(), the hub holds address0_mutex and device locks,
-wedging the rest of the USB stack (second attach, usbfs, udev).
 
-syzbot reports this in three bugs:
-  INFO: task hung in hub_port_init
-  INFO: task hung in hub_event
-  INFO: task hung in usbdev_release
+在 2026/11/20 20:56, Rafael J. Wysocki (Intel) 写道:
+> On Thu, Nov 5, 2026 at 4:05 AM Bowen Yu <yubowen8@huawei.com> wrote:
+>> ACPI _CRS resources carry no names, so platform_get_resource_byname()
+>> always fails for ACPI-created platform devices -- it skips any resource
+>> whose name is NULL. This prevents drivers shared between Device Tree
+>> and ACPI (via PRP0001) from using byname resource lookup.
+>>
+>> Add a new helper, acpi_platform_set_resource_names(), that reads the
+>> "reg-names" string array from _DSD and assigns names to MEM resources
+>> in the order they appear in _CRS. This mirrors the Device Tree
+>> "reg-names" property semantics. This property is optional, if absent
+>> the behavior will be unchanged.
+>>
+>> Tested on arm64 by injecting an SSDT through the initrd table upgrade
+>> mechanism that describes a PRP0001 test device with three MMIO
+>> resources and a matching "reg-names" package: a test driver using
+>> platform_get_resource_byname() resolved all three regions, and
+>> /proc/iomem shows the assigned names:
+>>
+>>    f0000000-f0000fff : reg0
+>>    f0001000-f0001fff : reg1
+>>    f0002000-f0002fff : reg2
+>>
+>> Signed-off-by: Bowen Yu <yubowen8@huawei.com>
+> This is essentially an ACPI specification extension that would be
+> Linux-specific and introduced without asking the ACPI Specification
+> Working Group for feedback.  Let alone documenting it properly.
+>
+> I'm not going to apply this, sorry.
+>
+>> ---
+>>   drivers/acpi/acpi_platform.c | 37 ++++++++++++++++++++++++++++++++++++
+>>   1 file changed, 37 insertions(+)
+>>
+>> diff --git a/drivers/acpi/acpi_platform.c b/drivers/acpi/acpi_platform.c
+>> index 80ea7121744d..61f04eacc2f0 100644
+>> --- a/drivers/acpi/acpi_platform.c
+>> +++ b/drivers/acpi/acpi_platform.c
+>> @@ -108,6 +108,39 @@ static unsigned int acpi_platform_adjust_resources(struct acpi_device *adev,
+>>          return count;
+>>   }
+>>
+>> +static void acpi_platform_set_resource_names(struct acpi_device *adev,
+>> +                                            struct resource *resources,
+>> +                                            int count)
+>> +{
+>> +       const char **names;
+>> +       int mem_count = 0, mem_idx = 0;
+>> +       int i, num;
+>> +
+>> +       /* reg-names is optional; skip entirely if not present in _DSD */
+>> +       if (!fwnode_property_present(acpi_fwnode_handle(adev), "reg-names"))
+>> +               return;
+>> +
+>> +       for (i = 0; i < count; i++)
+>> +               if (resource_type(&resources[i]) == IORESOURCE_MEM)
+>> +                       mem_count++;
+>> +       if (mem_count == 0)
+>> +               return;
+>> +
+>> +       names = kcalloc(mem_count, sizeof(*names), GFP_KERNEL);
+>> +       if (!names)
+>> +               return;
+>> +
+>> +       num = fwnode_property_read_string_array(acpi_fwnode_handle(adev),
+>> +                                               "reg-names", names, mem_count);
+>> +       if (num == mem_count) {
+>> +               for (i = 0; i < count; i++) {
+>> +                       if (resource_type(&resources[i]) == IORESOURCE_MEM)
+>> +                               resources[i].name = names[mem_idx++];
+>> +               }
+>> +       }
+>> +       kfree(names);
+>> +}
+>> +
+>>   static void acpi_platform_fill_resource(struct device *parent,
+>>                                          const struct resource *src,
+>>                                          struct resource *dest)
+>> @@ -194,6 +227,10 @@ struct platform_device *acpi_create_platform_device(struct acpi_device *adev,
+>>                                  acpi_platform_fill_resource(parent, rentry->res,
+>>                                                              &resources[count++]);
+>>                          }
+>> +
+>> +                       acpi_platform_set_resource_names(adev, resources,
+>> +                                                        count);
+>> +
+>>                          acpi_dev_free_resource_list(&resource_list);
+>>                  }
+>>          }
+>> --
+>> 2.33.0
+>>
+>>
+Hi Rafael,
 
-Record a per-request deadline (5 s) on struct vhci_unlink and arm a
-per-device watchdog timer with timer_reduce() so newer unlinks cannot
-postpone an older deadline.  Re-arm or cancel the timer as unlinks
-complete via RET_UNLINK or RET_SUBMIT, and tear down the connection via
-VDEV_EVENT_ERROR_TCP if any request expires.  Stop the timer with
-timer_delete_sync() on connection cleanup and timer_shutdown_sync()
-before VDEV_EVENT_REMOVED on controller stop.
+Thank you for taking a look. The ACPI core was the wrong place for
+this. Let me restate the problem.
 
-Close three races on the same paths:
-- Search both priv_rx and priv_tx in pickup_urb_and_free_priv() so
-  vhci_cleanup_unlink_list() and vhci_recv_ret_unlink() reclaim URBs
-  whose CMD_SUBMIT is still on priv_tx.
-- In vhci_recv_ret_submit(), leave priv on priv_rx and keep the
-  watchdog armed across blocking payload reads, freeing priv and
-  unlinking the URB under vhci->lock -> vdev->priv_lock right before
-  giveback (and use the same locking in vhci_recv_ret_unlink()).
-- Copy seqnum/unlink_seqnum under vdev->priv_lock in
-  dequeue_from_unlink_tx() so vhci_complete_unlink_locked() can free
-  completed unlink entries immediately.
+PRP0001 lets a device be described by its Device Tree binding, with
+the binding properties carried in _DSD (see
+Documentation/firmware-guide/acpi/enumeration.rst, "Device Tree
+namespace link device ID"). Drivers written against such bindings
+use by-name lookups, but ACPI has no native notion of named
+resources. For IRQs this has already been adapted:
+platform_get_irq_byname() resolves "interrupt-names" from _DSD into
+the Interrupt() resources of _CRS via fwnode_irq_get_byname()
+(ca0acb511c21, d4ad017d6345). platform_get_resource_byname() has no
+counterpart yet: drivers like m_can whose bindings require reg-names
+cannot be supported at all.
 
-Reproduced and verified with usbipd exporting g_serial on usbip-vudc
-and usbip attach through a SIGSTOP'd TCP relay: deauthorizing the
-device hangs indefinitely in usb_kill_urb() without this patch, and
-returns cleanly after the 5 s watchdog tears down the link with it.
+I see two ways out:
 
-Fixes: 04679b3489e0 ("Staging: USB/IP: add client driver")
-Reported-by: syzbot+b6f11035e572f08bc20f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspotmail.com/bug?id=3D58aef18c1ad93d87652f24a0bc=
-7a74b6d98ac710
-Reported-by: syzbot+a7edecbf389d11a369d4@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspotmail.com/bug?id=3D7ff8ae4abed51ff2354c1addb6=
-64143ec26ca588
-Reported-by: syzbot+bfa320b67fcbe2583c6f@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspotmail.com/bug?id=3D048da78aba1a3a6139509492b2=
-be505b2d223762
-Link: https://lore.kernel.org/all/1d6db53d-07ab-46ad-adc4-d09c95b2c83f@mail.k=
-ernel.org/
-Signed-off-by: Hongyu Xie <xiehongyu1@kylinos.cn>
----
-Changes in v4:
-- Search priv_tx as well as priv_rx in pickup_urb_and_free_priv().
-- Keep priv and unlink_timer live across blocking payload reads in
-  vhci_recv_ret_submit(), and hold vhci->lock -> vdev->priv_lock around
-  priv removal and urb unlink in both RET_SUBMIT and RET_UNLINK paths.
-- Copy seqnum fields under priv_lock in dequeue_from_unlink_tx(), drop
-  vhci_unlink::completed, and free completed unlinks immediately.
-- Link to v3: https://lore.kernel.org/r/179579060266.47199.145527074732926831=
-59@kylinos.cn
+1. rework v1 to only affect PRP0001 devices, filling resource names
+    at device creation time only for devices described by a DT
+    binding;
+2. keep the ACPI core out of this and resolve the name at lookup
+    time, in platform_get_resource_byname() itself -- this may not be
+    as clean as the IRQ update since the resource concept is
+    different in ACPI and DT, so it would be guarded by
+    is_acpi_device_node() and nothing would change for OF.
 
-Changes in v3:
-- Use timer_reduce() and re-arm to the earliest remaining deadline.
-- Clear matching unlinks when RET_SUBMIT completes the URB first.
-- Use timer_delete_sync() on cleanup and timer_shutdown_sync() before
-  VDEV_EVENT_REMOVED in vhci_stop().
-- Link to v2: https://lore.kernel.org/r/179577001740.23588.175989404245058093=
-86@kylinos.cn
+Either way this would be documented next to "Named Interrupts" in
+enumeration.rst.
 
-Changes in v2:
-- Add regular-setup reproducer and test details to the commit message.
-- Link to v1: https://lore.kernel.org/r/20261006125652.10296-1-xiehongyu1@kyl=
-inos.cn
+Would one of these approaches be acceptable?
 
- drivers/usb/usbip/vhci.h     |   9 +++
- drivers/usb/usbip/vhci_hcd.c | 102 ++++++++++++++++++++++++++++++++
- drivers/usb/usbip/vhci_rx.c  | 111 +++++++++++++++++++++++++----------
- drivers/usb/usbip/vhci_tx.c  |  26 ++++----
- 4 files changed, 205 insertions(+), 43 deletions(-)
-
-diff --git a/drivers/usb/usbip/vhci.h b/drivers/usb/usbip/vhci.h
-index 5659dce1526e..56383469736d 100644
---- a/drivers/usb/usbip/vhci.h
-+++ b/drivers/usb/usbip/vhci.h
-@@ -11,6 +11,7 @@
- #include <linux/list.h>
- #include <linux/spinlock.h>
- #include <linux/sysfs.h>
-+#include <linux/timer.h>
- #include <linux/types.h>
- #include <linux/usb.h>
- #include <linux/usb/hcd.h>
-@@ -44,6 +45,9 @@ struct vhci_device {
- 	struct list_head unlink_tx;
- 	struct list_head unlink_rx;
-=20
-+	/* watchdog for unanswered unlink requests */
-+	struct timer_list unlink_timer;
-+
- 	/* vhci_tx thread sleeps for this queue */
- 	wait_queue_head_t waitq_tx;
- };
-@@ -65,6 +69,9 @@ struct vhci_unlink {
-=20
- 	/* seqnum of the unlink target */
- 	unsigned long unlink_seqnum;
-+
-+	/* timeout deadline in jiffies */
-+	unsigned long expires;
- };
-=20
- enum hub_speed {
-@@ -124,6 +131,8 @@ extern struct attribute_group vhci_attr_group;
-=20
- /* vhci_hcd.c */
- void rh_port_connect(struct vhci_device *vdev, enum usb_device_speed speed);
-+void vhci_rearm_unlink_timer_locked(struct vhci_device *vdev);
-+void vhci_complete_unlink_locked(struct vhci_device *vdev, __u32 seqnum);
-=20
- /* vhci_sysfs.c */
- int vhci_init_attr_group(void);
-diff --git a/drivers/usb/usbip/vhci_hcd.c b/drivers/usb/usbip/vhci_hcd.c
-index 39e8faf4c18c..0c6859bbbecb 100644
---- a/drivers/usb/usbip/vhci_hcd.c
-+++ b/drivers/usb/usbip/vhci_hcd.c
-@@ -19,6 +19,9 @@
- #define DRIVER_AUTHOR "Takahiro Hirofuchi"
- #define DRIVER_DESC "USB/IP 'Virtual' Host Controller (VHCI) Driver"
-=20
-+/* Timeout waiting for RET_UNLINK before tearing down the connection. */
-+#define VHCI_UNLINK_TIMEOUT_MS	5000
-+
- /*
-  * TODO
-  *	- update root hub emulation
-@@ -846,6 +849,95 @@ static int vhci_urb_enqueue(struct usb_hcd *hcd, struct =
-urb *urb, gfp_t mem_flag
- 	return ret;
- }
-=20
-+static bool vhci_unlink_next_deadline(struct vhci_device *vdev,
-+				      unsigned long *expires)
-+{
-+	struct vhci_unlink *unlink;
-+	bool found =3D false;
-+
-+	lockdep_assert_held(&vdev->priv_lock);
-+
-+	list_for_each_entry(unlink, &vdev->unlink_rx, list) {
-+		if (!found || time_before(unlink->expires, *expires)) {
-+			*expires =3D unlink->expires;
-+			found =3D true;
-+		}
-+	}
-+	list_for_each_entry(unlink, &vdev->unlink_tx, list) {
-+		if (!found || time_before(unlink->expires, *expires)) {
-+			*expires =3D unlink->expires;
-+			found =3D true;
-+		}
-+	}
-+
-+	return found;
-+}
-+
-+void vhci_rearm_unlink_timer_locked(struct vhci_device *vdev)
-+{
-+	unsigned long expires =3D 0;
-+
-+	if (vhci_unlink_next_deadline(vdev, &expires))
-+		mod_timer(&vdev->unlink_timer, expires);
-+	else
-+		timer_delete(&vdev->unlink_timer);
-+}
-+
-+void vhci_complete_unlink_locked(struct vhci_device *vdev, __u32 seqnum)
-+{
-+	struct vhci_unlink *unlink, *tmp;
-+	bool changed =3D false;
-+
-+	lockdep_assert_held(&vdev->priv_lock);
-+
-+	if (list_empty(&vdev->unlink_rx) && list_empty(&vdev->unlink_tx))
-+		return;
-+
-+	list_for_each_entry_safe(unlink, tmp, &vdev->unlink_rx, list) {
-+		if (unlink->unlink_seqnum =3D=3D seqnum) {
-+			list_del(&unlink->list);
-+			kfree(unlink);
-+			changed =3D true;
-+		}
-+	}
-+	list_for_each_entry_safe(unlink, tmp, &vdev->unlink_tx, list) {
-+		if (unlink->unlink_seqnum =3D=3D seqnum) {
-+			list_del(&unlink->list);
-+			kfree(unlink);
-+			changed =3D true;
-+		}
-+	}
-+
-+	if (changed)
-+		vhci_rearm_unlink_timer_locked(vdev);
-+}
-+
-+static void vhci_unlink_timeout(struct timer_list *t)
-+{
-+	struct vhci_device *vdev =3D timer_container_of(vdev, t, unlink_timer);
-+	unsigned long expires =3D 0;
-+	unsigned long flags;
-+	bool expired =3D false;
-+
-+	spin_lock_irqsave(&vdev->priv_lock, flags);
-+	if (vhci_unlink_next_deadline(vdev, &expires)) {
-+		if (time_after_eq(jiffies, expires))
-+			expired =3D true;
-+		else
-+			mod_timer(&vdev->unlink_timer, expires);
-+	}
-+	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-+
-+	if (!expired)
-+		return;
-+
-+	dev_info(hcd_dev(vhci_hcd_to_hcd(vdev_to_vhci_hcd(vdev))),
-+		 "peer did not reply to an unlink request within %d msecs\n",
-+		 VHCI_UNLINK_TIMEOUT_MS);
-+
-+	usbip_event_add(&vdev->ud, VDEV_EVENT_ERROR_TCP);
-+}
-+
- /*
-  * vhci_rx gives back the urb after receiving the reply of the urb.  If an
-  * unlink pdu is sent or not, vhci_rx receives a normal return pdu and gives
-@@ -968,6 +1060,11 @@ static int vhci_urb_dequeue(struct usb_hcd *hcd, struct=
- urb *urb, int status)
- 		/* send cmd_unlink and try to cancel the pending URB in the
- 		 * peer */
- 		list_add_tail(&unlink->list, &vdev->unlink_tx);
-+
-+		unlink->expires =3D
-+			jiffies + msecs_to_jiffies(VHCI_UNLINK_TIMEOUT_MS);
-+		timer_reduce(&vdev->unlink_timer, unlink->expires);
-+
- 		wake_up(&vdev->waitq_tx);
-=20
- 		spin_unlock(&vdev->priv_lock);
-@@ -1029,6 +1126,8 @@ static void vhci_device_unlink_cleanup(struct vhci_devi=
-ce *vdev)
-=20
- 	/* give back URB of unanswered unlink request */
- 	vhci_cleanup_unlink_list(vdev, &vdev->unlink_rx);
-+
-+	timer_delete_sync(&vdev->unlink_timer);
- }
-=20
- /*
-@@ -1143,6 +1242,8 @@ static void vhci_device_init(struct vhci_device *vdev)
-=20
- 	init_waitqueue_head(&vdev->waitq_tx);
-=20
-+	timer_setup(&vdev->unlink_timer, vhci_unlink_timeout, 0);
-+
- 	vdev->ud.eh_ops.shutdown =3D vhci_shutdown_connection;
- 	vdev->ud.eh_ops.reset =3D vhci_device_reset;
- 	vdev->ud.eh_ops.unusable =3D vhci_device_unusable;
-@@ -1267,6 +1368,7 @@ static void vhci_stop(struct usb_hcd *hcd)
- 	for (rhport =3D 0; rhport < VHCI_HC_PORTS; rhport++) {
- 		struct vhci_device *vdev =3D &vhci_hcd->vdev[rhport];
-=20
-+		timer_shutdown_sync(&vdev->unlink_timer);
- 		usbip_event_add(&vdev->ud, VDEV_EVENT_REMOVED);
- 		usbip_stop_eh(&vdev->ud);
- 	}
-diff --git a/drivers/usb/usbip/vhci_rx.c b/drivers/usb/usbip/vhci_rx.c
-index a678e7c89837..1c1066b5115b 100644
---- a/drivers/usb/usbip/vhci_rx.c
-+++ b/drivers/usb/usbip/vhci_rx.c
-@@ -9,38 +9,48 @@
- #include "usbip_common.h"
- #include "vhci.h"
-=20
--/* get URB from transmitted urb queue. caller must hold vdev->priv_lock */
--struct urb *pickup_urb_and_free_priv(struct vhci_device *vdev, __u32 seqnum)
-+static void vhci_log_urb_status(struct urb *urb, __u32 seqnum)
-+{
-+	int status =3D urb->status;
-+
-+	usbip_dbg_vhci_rx("find urb seqnum %u\n", seqnum);
-+
-+	switch (status) {
-+	case -ENOENT:
-+		fallthrough;
-+	case -ECONNRESET:
-+		dev_dbg(&urb->dev->dev,
-+			"urb seq# %u was unlinked %ssynchronously\n",
-+			seqnum, status =3D=3D -ENOENT ? "" : "a");
-+		break;
-+	case -EINPROGRESS:
-+		/* no info output */
-+		break;
-+	default:
-+		dev_dbg(&urb->dev->dev,
-+			"urb seq# %u may be in a error, status %d\n",
-+			seqnum, status);
-+	}
-+}
-+
-+/* Caller must hold vhci->lock and vdev->priv_lock. */
-+static struct urb *pickup_urb_and_free_priv_from_list(struct vhci_device *vd=
-ev,
-+						      struct list_head *head,
-+						      __u32 seqnum,
-+						      bool log_status)
- {
- 	struct vhci_priv *priv, *tmp;
- 	struct urb *urb =3D NULL;
--	int status;
-=20
--	list_for_each_entry_safe(priv, tmp, &vdev->priv_rx, list) {
-+	lockdep_assert_held(&vdev->priv_lock);
-+
-+	list_for_each_entry_safe(priv, tmp, head, list) {
- 		if (priv->seqnum !=3D seqnum)
- 			continue;
-=20
- 		urb =3D priv->urb;
--		status =3D urb->status;
--
--		usbip_dbg_vhci_rx("find urb seqnum %u\n", seqnum);
--
--		switch (status) {
--		case -ENOENT:
--			fallthrough;
--		case -ECONNRESET:
--			dev_dbg(&urb->dev->dev,
--				 "urb seq# %u was unlinked %ssynchronously\n",
--				 seqnum, status =3D=3D -ENOENT ? "" : "a");
--			break;
--		case -EINPROGRESS:
--			/* no info output */
--			break;
--		default:
--			dev_dbg(&urb->dev->dev,
--				 "urb seq# %u may be in a error, status %d\n",
--				 seqnum, status);
--		}
-+		if (log_status)
-+			vhci_log_urb_status(urb, seqnum);
-=20
- 		list_del(&priv->list);
- 		kfree(priv);
-@@ -52,6 +62,36 @@ struct urb *pickup_urb_and_free_priv(struct vhci_device *v=
-dev, __u32 seqnum)
- 	return urb;
- }
-=20
-+/* Search priv_rx and priv_tx; caller must hold vhci->lock & priv_lock. */
-+struct urb *pickup_urb_and_free_priv(struct vhci_device *vdev, __u32 seqnum)
-+{
-+	struct urb *urb;
-+
-+	urb =3D pickup_urb_and_free_priv_from_list(vdev, &vdev->priv_rx, seqnum,
-+						 true);
-+	if (urb)
-+		return urb;
-+
-+	return pickup_urb_and_free_priv_from_list(vdev, &vdev->priv_tx, seqnum,
-+						  true);
-+}
-+
-+static struct urb *find_urb_by_seqnum(struct vhci_device *vdev, __u32 seqnum)
-+{
-+	struct vhci_priv *priv;
-+
-+	lockdep_assert_held(&vdev->priv_lock);
-+
-+	list_for_each_entry(priv, &vdev->priv_rx, list) {
-+		if (priv->seqnum =3D=3D seqnum) {
-+			vhci_log_urb_status(priv->urb, seqnum);
-+			return priv->urb;
-+		}
-+	}
-+
-+	return NULL;
-+}
-+
- static void vhci_recv_ret_submit(struct vhci_device *vdev,
- 				 struct usbip_header *pdu)
- {
-@@ -61,8 +101,9 @@ static void vhci_recv_ret_submit(struct vhci_device *vdev,
- 	struct urb *urb;
- 	unsigned long flags;
-=20
-+	/* Keep priv and unlink_timer live across blocking payload reads. */
- 	spin_lock_irqsave(&vdev->priv_lock, flags);
--	urb =3D pickup_urb_and_free_priv(vdev, pdu->base.seqnum);
-+	urb =3D find_urb_by_seqnum(vdev, pdu->base.seqnum);
- 	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-=20
- 	if (!urb) {
-@@ -101,6 +142,11 @@ static void vhci_recv_ret_submit(struct vhci_device *vde=
-v,
- 	usbip_dbg_vhci_rx("now giveback urb %u\n", pdu->base.seqnum);
-=20
- 	spin_lock_irqsave(&vhci->lock, flags);
-+	spin_lock(&vdev->priv_lock);
-+	pickup_urb_and_free_priv_from_list(vdev, &vdev->priv_rx,
-+					   pdu->base.seqnum, false);
-+	vhci_complete_unlink_locked(vdev, pdu->base.seqnum);
-+	spin_unlock(&vdev->priv_lock);
- 	usb_hcd_unlink_urb_from_ep(vhci_hcd_to_hcd(vhci_hcd), urb);
- 	spin_unlock_irqrestore(&vhci->lock, flags);
-=20
-@@ -123,6 +169,7 @@ static struct vhci_unlink *dequeue_pending_unlink(struct =
-vhci_device *vdev,
- 			usbip_dbg_vhci_rx("found pending unlink, %lu\n",
- 					  unlink->seqnum);
- 			list_del(&unlink->list);
-+			vhci_rearm_unlink_timer_locked(vdev);
-=20
- 			spin_unlock_irqrestore(&vdev->priv_lock, flags);
- 			return unlink;
-@@ -152,11 +199,13 @@ static void vhci_recv_ret_unlink(struct vhci_device *vd=
-ev,
- 		return;
- 	}
-=20
--	spin_lock_irqsave(&vdev->priv_lock, flags);
-+	spin_lock_irqsave(&vhci->lock, flags);
-+	spin_lock(&vdev->priv_lock);
- 	urb =3D pickup_urb_and_free_priv(vdev, unlink->unlink_seqnum);
--	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-+	spin_unlock(&vdev->priv_lock);
-=20
- 	if (!urb) {
-+		spin_unlock_irqrestore(&vhci->lock, flags);
- 		/*
- 		 * I get the result of a unlink request. But, it seems that I
- 		 * already received the result of its submit result and gave
-@@ -165,16 +214,14 @@ static void vhci_recv_ret_unlink(struct vhci_device *vd=
-ev,
- 		pr_info("the urb (seqnum %u) was already given back\n",
- 			pdu->base.seqnum);
- 	} else {
--		usbip_dbg_vhci_rx("now giveback urb %u\n", pdu->base.seqnum);
--
- 		/* If unlink is successful, status is -ECONNRESET */
- 		urb->status =3D pdu->u.ret_unlink.status;
--		pr_info("urb->status %d\n", urb->status);
--
--		spin_lock_irqsave(&vhci->lock, flags);
- 		usb_hcd_unlink_urb_from_ep(vhci_hcd_to_hcd(vhci_hcd), urb);
- 		spin_unlock_irqrestore(&vhci->lock, flags);
-=20
-+		usbip_dbg_vhci_rx("now giveback urb %u\n", pdu->base.seqnum);
-+		pr_info("urb->status %d\n", urb->status);
-+
- 		usb_hcd_giveback_urb(vhci_hcd_to_hcd(vhci_hcd), urb, urb->status);
- 	}
-=20
-diff --git a/drivers/usb/usbip/vhci_tx.c b/drivers/usb/usbip/vhci_tx.c
-index 32e6fabccf72..17e53b1137cb 100644
---- a/drivers/usb/usbip/vhci_tx.c
-+++ b/drivers/usb/usbip/vhci_tx.c
-@@ -166,34 +166,38 @@ static int vhci_send_cmd_submit(struct vhci_device *vde=
-v)
- 	return err;
- }
-=20
--static struct vhci_unlink *dequeue_from_unlink_tx(struct vhci_device *vdev)
-+static bool dequeue_from_unlink_tx(struct vhci_device *vdev,
-+				   unsigned long *seqnum,
-+				   unsigned long *unlink_seqnum)
- {
--	struct vhci_unlink *unlink, *tmp;
-+	struct vhci_unlink *unlink;
- 	unsigned long flags;
-=20
- 	spin_lock_irqsave(&vdev->priv_lock, flags);
-=20
--	list_for_each_entry_safe(unlink, tmp, &vdev->unlink_tx, list) {
-+	unlink =3D list_first_entry_or_null(&vdev->unlink_tx,
-+					  struct vhci_unlink, list);
-+	if (unlink) {
-+		*seqnum =3D unlink->seqnum;
-+		*unlink_seqnum =3D unlink->unlink_seqnum;
- 		list_move_tail(&unlink->list, &vdev->unlink_rx);
--		spin_unlock_irqrestore(&vdev->priv_lock, flags);
--		return unlink;
- 	}
-=20
- 	spin_unlock_irqrestore(&vdev->priv_lock, flags);
-=20
--	return NULL;
-+	return unlink;
- }
-=20
- static int vhci_send_cmd_unlink(struct vhci_device *vdev)
- {
--	struct vhci_unlink *unlink =3D NULL;
-+	unsigned long seqnum, unlink_seqnum;
-=20
- 	struct msghdr msg;
- 	struct kvec iov;
- 	size_t txsize;
- 	size_t total_size =3D 0;
-=20
--	while ((unlink =3D dequeue_from_unlink_tx(vdev)) !=3D NULL) {
-+	while (dequeue_from_unlink_tx(vdev, &seqnum, &unlink_seqnum)) {
- 		int ret;
- 		struct usbip_header pdu_header;
-=20
-@@ -201,14 +205,14 @@ static int vhci_send_cmd_unlink(struct vhci_device *vde=
-v)
- 		memset(&msg, 0, sizeof(msg));
- 		memset(&iov, 0, sizeof(iov));
-=20
--		usbip_dbg_vhci_tx("setup cmd unlink, %lu\n", unlink->seqnum);
-+		usbip_dbg_vhci_tx("setup cmd unlink, %lu\n", seqnum);
-=20
- 		/* 1. setup usbip_header */
- 		pdu_header.base.command =3D USBIP_CMD_UNLINK;
--		pdu_header.base.seqnum  =3D unlink->seqnum;
-+		pdu_header.base.seqnum  =3D seqnum;
- 		pdu_header.base.devid	=3D vdev->devid;
- 		pdu_header.base.ep	=3D 0;
--		pdu_header.u.cmd_unlink.seqnum =3D unlink->unlink_seqnum;
-+		pdu_header.u.cmd_unlink.seqnum =3D unlink_seqnum;
-=20
- 		usbip_header_correct_endian(&pdu_header, 1);
-=20
---=20
-2.32.0
-
+Thanks,
+Bowen
