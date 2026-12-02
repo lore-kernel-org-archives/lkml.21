@@ -1,107 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222622;
-	b=EaRc7k4Udtip4Rsws1YJ9KngkBwGBccG3mhzgQFtzF9igCcr9v/nRJ+k6Z10m3biea3/
-	 PGMXa2SPyWZi4Vhl6vpYZ+MuPubFx0TRyhqyb0dmC5P4YJLfqVFHO6WLkDHMhDggIO4id
-	 ClW5Why0xzmA/XSIfUSRLaSe+n0bee669dZP+NvqLUMeTf6zBzRymb9AsbblOgRwfWEoc
-	 GPqFFW5JLzfKuLPMdMmppTnjq2x1oN8HN4ScrRQn6fZJzGd7DbfjOUPewu1e6sxZgonDW
-	 dQgcTGMG+djEIfJoIRn/18lHqnsIwQhBw683rAyAiaJpG8xMhbi+hoE0xNuk25JTRRQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222622;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ouFPTWJhXr8TTmjO4pfxOnzGc0miXfirhT0XeCsCiFY=;
-	b=SG0OLCQLUy+l9s5zSOH4hWG+yRgVESDQrWYmJdtcHTbvMctDcvh/QD4PniluIfW7Agfa
-	 /3B0ja8VfCroMV8FHb4lmjUeSO60u4/qyaW7WsY+Fu2zzEuXFwg1I9b9LTbPAiQjaHnUw
-	 6QvHLRHY7hacNAfj3g+4mLOpcOKlYf7BOjTsjlIW+A/rSTs7NjyabzOoH8R6VwvFL/nH6
-	 jXG/9YpnW6H1KZzH4PvBKXmg7xGUpUwGlZ4KscFDuRp6i7kUkwQP58z8qbYxzjeyYRi+k
-	 wbpPqswpMNi1TU5K+H44tnMe3sA6rxFWSr1l8pqvWF+QgmUPOhOZTtgFAMQyFHSDDxQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DJL090x/";
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796222632;
+	b=UXBpcre9kB42CHvbzwsKGdd1GaRne2CRVW3p7d0izJ7JgCgk6cWXr9ygDGAZ8MVX0xw/
+	 ajrUTvu7UTzcsEO/3bgPG/mbpIHMVN3oZPEhxEEntxBgb5NkTbbsGYSQbGYUmLk3E1GWi
+	 0RCJ/SD071Dgff+N1yD7mrfaAsQlDq/ItRSfoBU6QEhRyDotogM1aJjJf4hQmIqZ7GKuH
+	 zIscjRrmb8jN2hANtOMY7qY+Y1EMCgUppZ30H2GnXdrM5aP4f7V/MRdlaZaXJFeU4+ogO
+	 KVMpyBH90LuWwAlQwR1d9z6VKS+Q4NroUmcmzXFIFOnNHeQu10SLHXvSUae5+RX48/Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222632;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
+	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
+	 Received:Received:Received:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=E48r38vGXCYEgE4gFR19t/IVxtKdbsdXYzX0aLhX26A=;
+	b=PDK3K4M3sFKgfiUm2tcJdA7s52V75frJoNMf7lODnQ809Qzs9eOItyNYyfkynTT0VRHs
+	 FY7kFpiZJWe6JqSFSIyG/SzMH/V52wWgjTQTfiEIoF+e04dDQ5NJgXr38uY6dhylRmbl7
+	 HwW2LD9yyeK8rF5MYSaTc6yotWZfWhxaZP0epVaIf+XcTPN35XJMQ5puUwZpmEQIXlEaq
+	 VkZ7qQm2Wgx99SzuOsKo/hWd4CO74+iJzKlQ1aGo9ss+9tfpZoAU78+onHU9SVsGBU/QB
+	 clXnRNbLKTGNgeJhy/94Pq1vpcmV3URNUJ1WEHgwSBe+2KsWvXb6M4sSowkWTLfY7OA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=ti.com;
+	spf=pass smtp.mailfrom=ti.com;
+	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=SD+1a8gG;
+	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Hktz92wD;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A99606A6A6
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:43:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97A99606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0A5606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:43:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B0A5606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DJL090x/
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3ae417eb235so113109861fa.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:43:41 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=SD+1a8gG;
+	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Hktz92wD
+Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
+	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ESICP2930671;
+	Wed, 2 Dec 2026 08:43:35 -0600
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	proofpoint-05-2026; bh=E48r38vGXCYEgE4gFR19t/IVxtKdbsdXYzX0aLhX2
+	6A=; b=SD+1a8gG7pgICCs5V8pEwmahpkvfKkzZBFe+kP3Em3mZcINUflGan+dNQ
+	6+oHOgGj+A6lzE9SIfk9FF3m0MlM2RDwLBRgn0m2UIFEoacDkl71C2j5bvHdjN03
+	M8V9nSNHaR3jiUQwG6d6qoVo2vviyT0xXrCW0CLpTenKH0P5j+x1oVTQ8NLhrniD
+	49ry6Vx9O5FeLJ9GAjGQHfgKh+dcdO2NxLiNEfpsY8DcKMbnsjAnnAOguz1hsoBk
+	FOokCDQwftvLwPlY6qGRz2qV7aEK0lsUIE8SN3G/OJxD4Ttb/T+6U3JRcuB4wq0R
+	QpB2+xtWD5wDOpNYZ/GoJ9MrjwGgg==
+Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011035.outbound.protection.outlook.com [52.101.57.35])
+	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jamr4rar2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 08:43:35 -0600 (CST)
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=f2l7egyT9L01OSSH3M0HMtLu1fZWHfFZAe0cQyGLxHXZKZKWkHtRttyT7OcgZTRN9Xz0sUVKWGUCgbJSPyKN65eoPB/W/bTJSjePbpdcXxZMwm4Tn2iexu12KnLwg6afT4aRK4aTGoarofuLOZVXYxUvSVH9bTHyppWEibXD0ahu7qaf4CDxuCkhYSL4AhimqeYbsFeIjYDz6mFtuFGzDqed8XIIIOCu2C45kOyqP1wCfW6fT5JZXhipXB6318JEyY4rxzc2L1ivSR/qPVvqqyRxk37iiU5xFSDJwrAaa6D02ZbPRdnvVedI26lM2XMjKXxxXfRRKFOo9Wur9b0VOQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=E48r38vGXCYEgE4gFR19t/IVxtKdbsdXYzX0aLhX26A=;
+ b=vXzg+F1ufNdueD3hYMzpP9nuDPJouTx6huXXeKaYXv99EzQR57rYJ8H+0OkW+ddnPRwirH0GzCGyfBta+jLUqEOqTSVqr5tUF5qorY2NSQnp9KK87t3j8pOAeIb9K9wg6zlS/cxUzDx3UzF41XMqd2fE/ekamETd4BCedJaSFoQUoP9/X4XuWRTgl2PrWCcK8wVeFXEYOhqHiV0fCMflKcXJj3RIteK5plEPs6SPjeh8l8lqMLp9W29304MK7h2KnAqsKs4wRuJ14j5fUSSjb6YeoLxdJsAabIfwtwEJ/QKUJH+NjBrk7bJ2ppmilnBDkc6H8GDHbDS9p5B6cQF7Iw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 198.47.23.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
+ dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ dkim=none (message not signed); arc=none (0)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796222620; x=1796827420; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ouFPTWJhXr8TTmjO4pfxOnzGc0miXfirhT0XeCsCiFY=;
-        b=DJL090x/c38FooQzsO5kgGTWiPR4pkCtvOXGU1rnbzv5Fzp5VunW7Oy6GUImcUdyS4
-         3TLHELkqDlSGn8I8NOx4ZQfWtOl3a4co4c7gqS3cFx27ZiRf6tsDS5azxGeK7+aHICIW
-         +snm27GLjdJ1n5o4lI8cBJO/la1JvCCU3cfRiy2Gzn8TE66NX8FbAINiC0WtWmHwKU3a
-         0/GB4Ze7lbAhqlFbYA4vvzsW610vC5DwjeSZ0BhD8I34WY8hFjV1/yCshnvlAeIgWE9W
-         86evGdbTxU40Po0Stlm9JrhOPP6gEU0wPRSKCAaPI0/9sXSnXoEirI8Yn7HaZSvlc71f
-         Rfdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796222620; x=1796827420;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ouFPTWJhXr8TTmjO4pfxOnzGc0miXfirhT0XeCsCiFY=;
-        b=HnVjDuuxR9lD+tBorPDzisvz22RIZQhurMJjXrHaZIHbXfY9yg+NE4wZWs6JjtRq9S
-         vug+3DntP4Qcz1cvclt1JwWKabXCvtt36cryLkczKgZK/JDZec2vXxQ83fIF6l6nkcY6
-         zc0qqF7p00wRfyQl3OpPFdotZHpre7b0L4k82Ck6KOkjf16S1RZMEd6X+I02Xxhd1ZtS
-         ZzbXOMgkJ44R5zL1HwzGDw7AcpVWcE+fCNBUXA/3fgS5+9VAqsBgYLyArK5xbD47CocQ
-         vU5U63YnN97ULIDEkA8W1fttXf+7vl+rBRcdOlag7iRTBUT2TCSv9YlBf/xBq+C6zCR7
-         iv5A==
-X-Forwarded-Encrypted: i=1; AL+hErGeCVTo440ZYfKbvtBOpCrh9A01yL08JvF+dr5bmRnZcI+7wlCNB04M0TnbPNKVUqSgHJX06Zp/41uz3t4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8TESXMxRcBiU8GAmj6h9k1G/o/brZni2rxwiJIvk/8zDUz7YK9
-	C94qnBqA450E7ccAdT3ujQicfQIr7RHUCEn+KFQE2BHa81HSqjWb+0Ss
-X-Gm-Gg: AZFdTZfPOnssnqCpaA/8kGcnhWaJqEiFTdN5PPmp2YwmKnCLHEYH4xny1jFF2m8FHA1
-	HgOj6JUE9crO/hhBGQzanaw//Qi0G/2XRfgUyB2insvUJwlmM3osUEqNNDyeqiun/UTecM2oIb8
-	N9NXerWKh3X56qtikI8FCMTnOaj1nBygx8un0IlW5x4E4jOxsM1G/ODJNtpjxQCmNU0EsL5CRCK
-	BHI+S9iSBOYnuTd7quHmhYuZO5g3TnvHNGiHo/Nstm2LOzUiy36yxFoIz6UlcgGSJSs2tXvxS0C
-	Td3hvpamzNitsewJUU68CnB/gnkAxLiFfxeOseISNjm/Kd2XaCyocHH43WGm2KePZWy3S4CbhQu
-	AbXm2ByNuKHK04wqUCjyxmyr7l92xBTLw+BRs4YYqJX2DpRefwecaJCRbfFM5mI1JTcbc+NeN9p
-	Jm2a8rDdiC/H9Ep2qguQBePArlxeBk5xtu3EAyRMS0sYT/P5MD3q9CzMEGBuWDTFCjBOqmwVfKZ
-	nq83W/xSeqirsNvaWaQN8ePgySKIygl20Ko9a9c6EGMZtg7mVRzTjt3a1biATM43QY01h76dvop
-	cbtVVi1lbW4rZZPVqkSBzk2VFP7oAZ4ygpdD5VryREak4OA=
-X-Received: by 2002:a05:6512:3f03:b0:5c1:4552:26cc with SMTP id 2adb3069b0e04-5c1bc7ff787mr11989378e87.40.1796222619746;
-        Wed, 02 Dec 2026 06:43:39 -0800 (PST)
-Received: from NB-6746.corp.yadro.com ([188.243.183.76])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd017708sm9585066e87.35.2026.12.02.06.43.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:43:39 -0800 (PST)
-From: Artem Shimko <a.shimko.dev@gmail.com>
-To: andrew@lunn.ch,
-	hkallweit1@gmail.com,
-	linux@armlinux.org.uk,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	maxime.chevallier@bootlin.com,
-	pavel@ucw.cz
-Cc: Artem Shimko <a.shimko.dev@gmail.com>,
-	linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-leds@vger.kernel.org,
-	netdev@vger.kernel.org
-Subject: [PATCH net-next v8 3/3] net: phy: dap8211r: add PHY LED control support
-Date: Wed,  2 Dec 2026 17:43:26 +0300
-Message-ID: <20261202144329.3167956-4-a.shimko.dev@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
-References: <20261202144329.3167956-1-a.shimko.dev@gmail.com>
+ d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=E48r38vGXCYEgE4gFR19t/IVxtKdbsdXYzX0aLhX26A=;
+ b=Hktz92wDVSZn2loDX7FO73Nw7h062U7ShNBiKWuPSTWdhtqt7qTycGa4QZLZNee1zhlizwLj8XuWkeu4auiNKLWIeYx+ti55sEWBskYIKH96aexZs42jk8Tky1RGxGz89BXgJGV7N/T9DcsYlTw122a3A8SEbXYvBzQJO0MlP6Q=
+Received: from BL1PR13CA0107.namprd13.prod.outlook.com (2603:10b6:208:2b9::22)
+ by PH0PR10MB4696.namprd10.prod.outlook.com (2603:10b6:510:3d::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 14:43:31 +0000
+Received: from IA0PEPF00000038.namprd03.prod.outlook.com
+ (2603:10b6:208:2b9:cafe::67) by BL1PR13CA0107.outlook.office365.com
+ (2603:10b6:208:2b9::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
+ Dec 2026 14:43:30 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=ti.com;
+Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
+ 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
+ client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
+Received: from lewvzet201.ext.ti.com (198.47.23.195) by
+ IA0PEPF00000038.mail.protection.outlook.com (10.167.249.69) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:43:29 +0000
+Received: from DLEE202.ent.ti.com (157.170.170.77) by lewvzet201.ext.ti.com
+ (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 08:43:01 -0600
+Received: from DLEE213.ent.ti.com (157.170.170.116) by DLEE202.ent.ti.com
+ (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 08:43:01 -0600
+Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE213.ent.ti.com
+ (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
+ Transport; Wed, 2 Dec 2026 08:43:01 -0600
+Received: from [10.24.50.209] (uda0490799.dhcp.ti.com [10.24.50.209])
+	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2EgwxM654551;
+	Wed, 2 Dec 2026 08:42:59 -0600
+Message-ID: <8336078a-4214-44a5-b576-7ee274afe87d@ti.com>
+Date: Wed, 2 Dec 2026 20:12:57 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,332 +133,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 21/22] firmware: ti: ti_sci_rm: Move rm ops into its
+ own file
+To: Beleswar Padhi <b-padhi@ti.com>, <nm@ti.com>, <kristo@kernel.org>,
+        <ssantosh@kernel.org>, <afd@ti.com>, <vigneshr@ti.com>,
+        <u-kumar1@ti.com>
+CC: <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+        Praneeth Bajjuri <praneeth@ti.com>
+References: <20261029181147.266771-1-b-padhi@ti.com>
+ <20261029181147.266771-22-b-padhi@ti.com>
+Content-Language: en-US
+From: Sebin Francis <sebin.francis@ti.com>
+In-Reply-To: <20261029181147.266771-22-b-padhi@ti.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PEPF00000038:EE_|PH0PR10MB4696:EE_
+X-MS-Office365-Filtering-Correlation-Id: a271982e-07cb-4e11-d3a3-08df5082a1c7
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|4143699003|18002099003|6133799003|261009223027099003|3023799007|13003099007|22082099003|56012099006|10067099003|261021123027099003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022113327099003|261022105027099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info:
+	W8OjrVZ1OUfmTcSwKL+0JPm6Vl3NREYNxt1KRrMHys7EsQtsq7oI1V5xT1fHD+jEgf5HO/qon/3yxKSiXvau6Zrf7Gn52bNJbxzAMluKsp8jzNYnvdjBNBkN8BFgj06qPI4UnhjZrKckq3QEvKvZh7FSu5WWwdIoYniMix7HeoYaIX83IylILeTqf026TZhSLm2pUrVDmJYaomSTBHF/Pzo+3VTxeivminjPrIeUvk6jZFp/CGY/tUojEOqnHWmLAvONmCPmNkj4dSuAu/81Ud9BPdJKKvfohMwmkb6I7+lNsRB4QjvWOea8ZvTTmm++YgQjHTooiN3oSBlHzUpKYqUuxn2g90NblW766WGPIOo05os7BGM57eUmk3ItWus+UoyAyz+ty7dMeisKpQsXAwL5cW2MPzKUKFPcH/gj1dxMS07OfAoeC98TnLuR1uAOQu6MAMS7DfciCb60yKEUUWbVKi0FAwZotRidrT7nZrtJ/7iI1mm7wu+j9j9NiU6JwDqp8A1ao36FxTP7IzgLuXr1tpESBMDMt3io5ADz5ziPPQBOdFVrlYn1hVxkzJ4opOuJFrABUNWih9AuehFpuVQiAzZaNnCv2jMAH1P0TRUhUt1TbC79YydxTB3wb2CBkzyADAAsHqZRU44E5D9n1RLAmJ33S8Ll57+MMBAHvYU=
+X-Forefront-Antispam-Report:
+	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(4143699003)(18002099003)(6133799003)(261009223027099003)(3023799007)(13003099007)(22082099003)(56012099006)(10067099003)(261021123027099003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022113327099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	XMqVP6/BoynNlAievT2taNFqn6DkZ+H+PRbxxyjpVbQUVPVcgfOfpzKEfqvRDwPB/zfzU7VPqgjjOv5WVRX9Yda/3zqdNCcmMtzdJGO6nLACo5y5Ah3LNneePVZa7yBtdWbB1/MGSTzmcdPPRa0yaDeaAAtZRWMYeeEm9tmRjwfApci8RKQt2LlRji5BTCimuHbkQ+cMrL4hUR/GB3djJjLFMu/eADobbSB7sTV50RElkAAQiLDiDbawp2sITwo1NzJ7gxRz8KESvFFPiWFWmviX5X5nz0j7ChnToe0nRRDFDnPfIadZZ5oO+hJYPp4NUPkFEqN3xQXP+9aXZwPHDm7He+BizkPw+0V4H2iII/zgtTbuWtqAjKZuh6k2xrw+Zn7CfkMWvkhrjFwV60fHtGyF9KTDxo+CCZuDDB3Xxv2Crs/yOgY7HBgHag64icXi
+X-Exchange-RoutingPolicyChecked:
+	i0d7t6rikqSrFHrlM8S5ZCFpwyh1sh1CirLdCFxW1TjbnIDhST5hS72E1eacNv/JjpJmWQv8B8bWNWitCV8qVD1rlCDhyQqdjgLbk9s4ZSuStp2HqJlyGTBBe3XafZsNrW+750Rv3krzthbjyoJaWNwIxpjbmxjxhk8BzqqzDi/e+2B3x4tEMnOjMtgTONGp8xoRVbBWxOaeTZKb9OEURTmpJcYcsDzE5dFZ+S1fzFrlBcJK5yvHlyxbMFLIkDcfFDjx+UIhBGXP1AZB9CKtD9QtdRS9PPDdZVOGdjlByAXnPakin6xk7KGwuAkC7I0kt9N2pu1O2GYvsigop2eEfw==
+X-OriginatorOrg: ti.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:43:29.8821
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: a271982e-07cb-4e11-d3a3-08df5082a1c7
+X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	IA0PEPF00000038.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR10MB4696
+X-Authority-Analysis: v=2.4 cv=QpLLTlyd c=1 sm=1 tr=0 ts=6b102e97 cx=c_pps
+ a=MvJzBjTJNBx6A1eu3kpgJw==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
+ a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
+ a=sozttTNsAAAA:8 a=PT4hp-opKmKVc2IOAUQA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: Srmpw1eWnhyO3v4_g96JGaw_cCSLuIHY
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX1EcdZpOGthGM
+ 4La1jr6A+u+0c3WmnuXx2odSD71RhCUr+WRmQOIOxKmqYwMbbA6GVe3MXytwU9+pdl5m015tTle
+ eeeYk+Y+shFgYNr6XGZkDL2M6I7RKRE=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX4rcWwLE8rdwB
+ kDnsct6EnEQNRXy7AdRRtA2t2bIcGTlns7u5Wfax2U7KSVN4veheRAF/R3eGbfr3HBJDoGF7mjz
+ HUPLapIv0kBXN0kbhu4Tk8hzvOIXSlZHmXIhjpsUyALKWbPlIGJ1F6amV48OkLvdqdN/cvZHO0m
+ BOumzjN6RyFQItFkdVIuPuRMy9BtGzVgfTUR6avSZspKb/jdR5bSeaf2V/rOGxTIDgGmYfe+Gos
+ jMtafZyI0iA3Ibv5cO16oeJDddl0dBS3K7Inlnh0aXVi1jrbD9ouz3qttl6q18bKfKGhnXe3DMM
+ PSw7SuwrkSA3YU/qNuE5eRwJJZlD3y9NYvnQD6jGaAc04moqg070nHvGVz8LY8/gTeg2zFguSeB
+ 23CTHlmKjLcGa2ihPPVUkEzNxRQK8W1QWF4/GTbmWfRXXnNdzN9Hd31g0UE137aks3AtWOEU2dN
+ ORgvXRi/ai5FI09WsEw==
+X-Proofpoint-GUID: Srmpw1eWnhyO3v4_g96JGaw_cCSLuIHY
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501 clxscore=1015
+ adultscore=0 impostorscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020058
 
-Add support for hardware-controlled LEDs and brightness on the DAP8211R
-PHY. The chip exposes three LEDs that can be programmed to react to link,
-speed, duplex, and TX/RX activity or be driven via the force mode.
 
-Add the dap8211r_write_ext() helper to access extended registers via the
-PHY indirect access registers, and implement callbacks for:
-led_brightness_set(), led_hw_is_supported(), led_hw_control_set(),
-led_hw_control_get().
+Hi Beleshwar,
 
-Signed-off-by: Artem Shimko <a.shimko.dev@gmail.com>
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+On 29/10/26 23:41, Beleswar Padhi wrote:
+> From: Andrew Davis <afd@ti.com>
+> 
+> Extract the resource management operations related functions and
+> services from ti_sci_core.c into its own file. This breaks down the
+> single large file into smaller logical files for better readability
+> and maintenance.
+> 
+> Signed-off-by: Andrew Davis <afd@ti.com>
+> Co-developed-by: Beleswar Padhi <b-padhi@ti.com>
+> Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
+> ---
+> v3: Changelog:
+> 1. None to this patch.
+> 
+> Link to v2:
+> https://lore.kernel.org/all/20260930160607.2674980-22-b-padhi@ti.com/
+> 
+> v2: Changelog:
+> 1. Include headers: <linux/bitmap.h>, <linux/of.h> and <linux/slab.h> to
+> be able to build ti_sci_rm.c standalone for arm32 platforms like
+> keystone.
+> 
+> Link to v1:
+> https://lore.kernel.org/all/20260929201746.4078803-22-b-padhi@ti.com/
+> 
+>   drivers/firmware/ti/Makefile      |   1 +
+>   drivers/firmware/ti/ti_sci.h      |  20 +
+>   drivers/firmware/ti/ti_sci_core.c | 875 +---------------------------
+>   drivers/firmware/ti/ti_sci_rm.c   | 910 ++++++++++++++++++++++++++++++
+>   4 files changed, 936 insertions(+), 870 deletions(-)
+>   create mode 100644 drivers/firmware/ti/ti_sci_rm.c
+> 
+> diff --git a/drivers/firmware/ti/Makefile b/drivers/firmware/ti/Makefile
+> index bbfe73587a3c7..7d9c2a73bf5a6 100644
+> --- a/drivers/firmware/ti/Makefile
+> +++ b/drivers/firmware/ti/Makefile
+> @@ -4,4 +4,5 @@ ti_sci-y			:= ti_sci_core.o
+>   ti_sci-y			+= ti_sci_clock.o
+>   ti_sci-y			+= ti_sci_device.o
+>   ti_sci-y			+= ti_sci_pm.o
+> +ti_sci-y			+= ti_sci_rm.o
+>   obj-$(CONFIG_TI_SCI_PROTOCOL)	+= ti_sci.o
+> diff --git a/drivers/firmware/ti/ti_sci.h b/drivers/firmware/ti/ti_sci.h
+> index 7a707c632276e..e8d6589eec0e9 100644
+> --- a/drivers/firmware/ti/ti_sci.h
+> +++ b/drivers/firmware/ti/ti_sci.h
+> @@ -112,6 +112,7 @@ struct ti_sci_info {
+>   	int users;
+>   };
+>   
+> +#define cl_to_ti_sci_info(c)	container_of(c, struct ti_sci_info, cl)
+
+This is not used outside ti_sci_core.c so should we move there?
+
+Sebin
+>   #define handle_to_ti_sci_info(h) container_of(h, struct ti_sci_info, handle)
+>   
+>   /* Generic Messages */
+> @@ -906,6 +907,16 @@ struct ti_sci_msg_req_manage_irq {
+>   	u8 secondary_host;
+>   } __packed;
+>   
+> +/**
+> + * struct ti_sci_irq - Description of allocated irqs
+> + * @node: Link to hash table
+> + * @desc: Description of the irq
 ---
- drivers/net/phy/dap8211r.c | 270 +++++++++++++++++++++++++++++++++++++
- 1 file changed, 270 insertions(+)
-
-diff --git a/drivers/net/phy/dap8211r.c b/drivers/net/phy/dap8211r.c
-index 1fe20efd394d..c6d18312c8c3 100644
---- a/drivers/net/phy/dap8211r.c
-+++ b/drivers/net/phy/dap8211r.c
-@@ -12,6 +12,7 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/bitops.h>
- #include <linux/errno.h>
- #include <linux/ethtool.h>
- #include <linux/kernel.h>
-@@ -57,6 +58,56 @@
-  */
- #define DAP8211R_DEFAULT_DEL_SEL	0xD
- 
-+#define DAP8211R_LED_ID_0		0
-+#define DAP8211R_LED_ID_1		1
-+#define DAP8211R_LED_ID_2		2
-+
-+/*
-+ * LED_COMCON force mode bits, per LED:
-+ * bit 2 - FORCE_EN (enable force mode for this LED)
-+ * bit 1:0 - FORCE_MODE: 00 = OFF, 01 = ON, 10 = blink mode1, 11 = blink mode2
-+ *
-+ * Only ON/OFF is supported.
-+ */
-+#define DAP8211R_LED_COMCON		0xA00B
-+#define DAP8211R_LED_FORCE_MODE_EN	BIT(2)
-+#define DAP8211R_LED_FORCE_MODE_MASK	GENMASK(1, 0)
-+#define DAP8211R_LED_FORCE_MODE_ON	FIELD_PREP(DAP8211R_LED_FORCE_MODE_MASK, 1)
-+
-+#define DAP8211R_LED_FORCE_EN(idx)	(DAP8211R_LED_FORCE_MODE_EN << 3 * (idx))
-+#define DAP8211R_LED_FORCE_ON(idx)	(DAP8211R_LED_FORCE_MODE_ON << 3 * (idx))
-+#define DAP8211R_LED_FORCE_MASK(idx)	(DAP8211R_LED_FORCE_MODE_MASK << 3 * (idx))
-+
-+#define DAP8211R_LED_0_CON		0xA00C
-+#define DAP8211R_LED_ACT_BLINK		BIT(13)
-+#define DAP8211R_LED_FULL_DUPLEX	BIT(12)
-+#define DAP8211R_LED_HALF_DUPLEX	BIT(11)
-+#define DAP8211R_LED_TX			BIT(10)
-+#define DAP8211R_LED_RX			BIT(9)
-+#define DAP8211R_LED_LINK_1000		BIT(6)
-+#define DAP8211R_LED_LINK_100		BIT(5)
-+#define DAP8211R_LED_LINK_10		BIT(4)
-+
-+#define DAP8211R_LED_LINK		(DAP8211R_LED_LINK_10	| \
-+					DAP8211R_LED_LINK_100	| \
-+					DAP8211R_LED_LINK_1000)
-+
-+#define DAP8211R_LED_SUPPORTED_TRG	(BIT(TRIGGER_NETDEV_LINK)	| \
-+					BIT(TRIGGER_NETDEV_LINK_10)	| \
-+					BIT(TRIGGER_NETDEV_LINK_100)	| \
-+					BIT(TRIGGER_NETDEV_LINK_1000)	| \
-+					BIT(TRIGGER_NETDEV_TX)		| \
-+					BIT(TRIGGER_NETDEV_RX)		| \
-+					BIT(TRIGGER_NETDEV_HALF_DUPLEX)	| \
-+					BIT(TRIGGER_NETDEV_FULL_DUPLEX))
-+
-+#define DAP8211R_LED_SUPPORTED_MASK	(DAP8211R_LED_ACT_BLINK		| \
-+					DAP8211R_LED_FULL_DUPLEX	| \
-+					DAP8211R_LED_HALF_DUPLEX	| \
-+					DAP8211R_LED_TX			| \
-+					DAP8211R_LED_RX			| \
-+					DAP8211R_LED_LINK)
-+
- static const int dap8211r_internal_delay[] = {0, 150, 300, 450, 600, 750, 900,
- 					      1050, 1200, 1350, 1500, 1650, 1800,
- 					      1950, 2100, 2250};
-@@ -87,6 +138,31 @@ static int dap8211r_read_ext(struct phy_device *phydev, u16 reg)
- 	return ret;
- }
- 
-+/**
-+ * dap8211r_write_ext() - Write extended register
-+ * @phydev: PHY device structure
-+ * @reg: Extended register address
-+ * @data: Data to write
-+ *
-+ * Writes a PHY extended register using the indirect access method.
-+ *
-+ * Return: 0 on success, or negative error code
-+ */
-+static int dap8211r_write_ext(struct phy_device *phydev, u16 reg, u16 data)
-+{
-+	int ret;
-+
-+	phy_lock_mdio_bus(phydev);
-+	ret = __phy_write(phydev, DAP8211R_EXT_ADD, reg);
-+	if (ret < 0)
-+		goto out;
-+
-+	ret = __phy_write(phydev, DAP8211R_EXT_DATA, data);
-+out:
-+	phy_unlock_mdio_bus(phydev);
-+	return ret;
-+}
-+
- /**
-  * dap8211r_modify_ext() - Modify extended register bits
-  * @phydev: PHY device structure
-@@ -114,6 +190,196 @@ static int dap8211r_modify_ext(struct phy_device *phydev, u16 reg, u16 mask, u16
- 	return ret;
- }
- 
-+/**
-+ * dap8211r_led_brightness_set() - Modify the LEDs common control register
-+ * @phydev: PHY device structure
-+ * @index: LED index
-+ * @value: ON/OFF value for force mode of the LED
-+ *
-+ * Clears the LED control register, enables force mode and sets the LED to
-+ * ON/OFF state. Force mode will be disabled when hardware LED control is
-+ * requested.
-+ *
-+ * Return: 0 on success, -EINVAL for an invalid LED index, or a negative error code
-+ */
-+static int dap8211r_led_brightness_set(struct phy_device *phydev, u8 index,
-+				       enum led_brightness value)
-+{
-+	u16 set, mask, led_reg;
-+	int ret;
-+
-+	switch (index) {
-+	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
-+		mask = DAP8211R_LED_FORCE_MASK(index);
-+		set = DAP8211R_LED_FORCE_EN(index);
-+		led_reg = DAP8211R_LED_0_CON + index;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (value != LED_OFF)
-+		set |= DAP8211R_LED_FORCE_ON(index);
-+
-+	ret = dap8211r_write_ext(phydev, led_reg, 0);
-+	if (ret)
-+		return ret;
-+
-+	return dap8211r_modify_ext(phydev, DAP8211R_LED_COMCON, mask, set);
-+}
-+
-+/**
-+ * dap8211r_led_hw_is_supported() - Check if the requested LED rules are supported
-+ * @phydev: PHY device structure
-+ * @index: LED index
-+ * @rules: Bitmask of requested netdev trigger rules
-+ *
-+ * Validates the requested combination of rules which can be represented in the
-+ * hardware register.
-+ *
-+ * Return: 0 on success, -EINVAL for an invalid LED index,
-+ *         or -EOPNOTSUPP if any requested rule is not supported by the PHY
-+ */
-+static int dap8211r_led_hw_is_supported(struct phy_device *phydev, u8 index, unsigned long rules)
-+{
-+	switch (index) {
-+	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	return (rules & ~DAP8211R_LED_SUPPORTED_TRG) ? -EOPNOTSUPP : 0;
-+}
-+
-+/**
-+ * dap8211r_led_hw_control_set() - Write the LED control register
-+ * @phydev: PHY device structure
-+ * @index: LED index
-+ * @rules: Bitmask of requested netdev trigger rules
-+ *
-+ * Disables force mode and translates the requested trigger rules into
-+ * the corresponding bit positions of the LED control register and writes
-+ * the resulting value to the PHY.
-+ *
-+ * Note that the ACT_BLINK bit (13) must be set together with TX/RX rules,
-+ * otherwise the LED will not blink on traffic if no other rule (such as
-+ * link or duplex) is active.
-+ *
-+ * Return: 0 on success, -EINVAL for an invalid LED index, or a negative error code
-+ */
-+static int dap8211r_led_hw_control_set(struct phy_device *phydev, u8 index, unsigned long rules)
-+{
-+	u16 led_mode = 0, led_reg;
-+	int ret;
-+
-+	switch (index) {
-+	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
-+		led_reg = DAP8211R_LED_0_CON + index;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	if (test_bit(TRIGGER_NETDEV_LINK, &rules))
-+		led_mode |= DAP8211R_LED_LINK;
-+
-+	if (test_bit(TRIGGER_NETDEV_LINK_10, &rules))
-+		led_mode |= DAP8211R_LED_LINK_10;
-+
-+	if (test_bit(TRIGGER_NETDEV_LINK_100, &rules))
-+		led_mode |= DAP8211R_LED_LINK_100;
-+
-+	if (test_bit(TRIGGER_NETDEV_LINK_1000, &rules))
-+		led_mode |= DAP8211R_LED_LINK_1000;
-+
-+	if (test_bit(TRIGGER_NETDEV_RX, &rules))
-+		led_mode |= DAP8211R_LED_RX | DAP8211R_LED_ACT_BLINK;
-+
-+	if (test_bit(TRIGGER_NETDEV_TX, &rules))
-+		led_mode |= DAP8211R_LED_TX | DAP8211R_LED_ACT_BLINK;
-+
-+	if (test_bit(TRIGGER_NETDEV_HALF_DUPLEX, &rules))
-+		led_mode |= DAP8211R_LED_HALF_DUPLEX;
-+
-+	if (test_bit(TRIGGER_NETDEV_FULL_DUPLEX, &rules))
-+		led_mode |= DAP8211R_LED_FULL_DUPLEX;
-+
-+	ret = dap8211r_write_ext(phydev, led_reg, led_mode);
-+	if (ret)
-+		return ret;
-+
-+	return dap8211r_modify_ext(phydev, DAP8211R_LED_COMCON,
-+				   DAP8211R_LED_FORCE_EN(index), 0);
-+}
-+
-+/**
-+ * dap8211r_led_hw_control_get() - Read the current LED configuration
-+ * @phydev: PHY device structure
-+ * @index: LED index
-+ * @rules: Pointer to a bitmask where the current rules will be stored
-+ *
-+ * Reads the LED control register and translates the hardware bit
-+ * positions back into the corresponding netdev trigger rules bitmask.
-+ *
-+ * Return: 0 on success, -EINVAL for an invalid LED index, -EOPNOTSUPP if the
-+ *         current hardware configuration cannot be represented in rules, or a
-+ *         negative error code
-+ */
-+static int dap8211r_led_hw_control_get(struct phy_device *phydev, u8 index, unsigned long *rules)
-+{
-+	u16 led_reg;
-+	int led_mode = 0;
-+
-+	switch (index) {
-+	case DAP8211R_LED_ID_0 ... DAP8211R_LED_ID_2:
-+		led_reg = DAP8211R_LED_0_CON + index;
-+		break;
-+	default:
-+		return -EINVAL;
-+	}
-+
-+	led_mode = dap8211r_read_ext(phydev, led_reg);
-+	if (led_mode < 0)
-+		return led_mode;
-+
-+	if (led_mode & ~DAP8211R_LED_SUPPORTED_MASK)
-+		return -EOPNOTSUPP;
-+
-+	if (!!(led_mode & DAP8211R_LED_ACT_BLINK) !=
-+	    !!(led_mode & (DAP8211R_LED_RX | DAP8211R_LED_TX)))
-+		return -EOPNOTSUPP;
-+
-+	if ((led_mode & DAP8211R_LED_LINK) == DAP8211R_LED_LINK) {
-+		__set_bit(TRIGGER_NETDEV_LINK, rules);
-+	} else {
-+		if (led_mode & DAP8211R_LED_LINK_10)
-+			__set_bit(TRIGGER_NETDEV_LINK_10, rules);
-+
-+		if (led_mode & DAP8211R_LED_LINK_100)
-+			__set_bit(TRIGGER_NETDEV_LINK_100, rules);
-+
-+		if (led_mode & DAP8211R_LED_LINK_1000)
-+			__set_bit(TRIGGER_NETDEV_LINK_1000, rules);
-+	}
-+
-+	if ((led_mode & DAP8211R_LED_RX) &&
-+	    (led_mode & DAP8211R_LED_ACT_BLINK))
-+		__set_bit(TRIGGER_NETDEV_RX, rules);
-+
-+	if ((led_mode & DAP8211R_LED_TX) &&
-+	    (led_mode & DAP8211R_LED_ACT_BLINK))
-+		__set_bit(TRIGGER_NETDEV_TX, rules);
-+
-+	if (led_mode & DAP8211R_LED_HALF_DUPLEX)
-+		__set_bit(TRIGGER_NETDEV_HALF_DUPLEX, rules);
-+
-+	if (led_mode & DAP8211R_LED_FULL_DUPLEX)
-+		__set_bit(TRIGGER_NETDEV_FULL_DUPLEX, rules);
-+
-+	return 0;
-+}
-+
- /**
-  * dap8211r_config_init() - Initialize PHY
-  * @phydev: PHY device structure
-@@ -202,6 +468,10 @@ static struct phy_driver dap8211r_driver[] = {
- 		.config_aneg	= genphy_config_aneg,
- 		.suspend	= genphy_suspend,
- 		.resume		= genphy_resume,
-+		.led_brightness_set	= dap8211r_led_brightness_set,
-+		.led_hw_is_supported	= dap8211r_led_hw_is_supported,
-+		.led_hw_control_set	= dap8211r_led_hw_control_set,
-+		.led_hw_control_get	= dap8211r_led_hw_control_get,
- 	},
- };
- module_phy_driver(dap8211r_driver);
--- 
-2.43.0
-
