@@ -1,54 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178615;
-	b=ITMvBtx1yFmmc4O9o4YecEiUCl3YaQ/x9937BGFYHMONOf2eLaeTTmq91PrSsnw2HXEN
-	 tIpWb6fSdTaIHYEPr04txnhp8PMLjkWMZwkeaJXA17lX/D7z/K+CJeUPxOGS8dDauJ17+
-	 Gb/0YvUGRZcAM3K0/lZ0OYhA5MPpMLo4zqoPRb8SmIcQLpUDtqtoMMh3aPm4ilAdyZL8D
-	 U1NJCL/tRsSTg9ZjgmPbFQxGNBCJ1DAsphpGbrJz3PaFzscW03jcsFWPFB5httI/OSFB5
-	 O+1So+wz1Ot1l8ugGC231cOU91HaK1Ol6cjXK0SSzxlB2h/EWT83upios6zCCK9g0YQ==
+	t=1796178685;
+	b=ZSSbQ4sTlxwkHAs8IYjn6L9gpPifMcc8vbz7RdkM87z4fBOSh/2xvDvMudQTTs0YUJIg
+	 8Q9rAHtMuy5TN/f9r2wd1XBGBhh9p3qBAQE/FgZ9HKSXH3MkFucPWOFLZBMzC5BYmq275
+	 sUJ3SCoDJQ0j2sQ1rkhTnXhDSOESycVD7LYFnQpWMr2VMyCc/vLjjP30Y9Z3GZz7mIZDk
+	 qkyRjejMOnqxZv4M5FgNJaNEvuqfizfaaOZJWa5cW0nJjoGCA05HOHia53ygFe6XRHvHx
+	 b5/im44h3w3EP0nCfx+zBtmLWyhN/P2hEpND3Uu88vmANal98i5iYM3wrFm+sINXlWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178615;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=vK+Rf18hEATAR5611tvNvWRVWLEy+8oTTlEj/GZ66BA=;
-	b=bMbLaqkfPYtHxMArTOFWKfj34MSgjDmQcslSZamdyEV6oBkgYmeqATS3u5N7JlNDKiNA
-	 uJywWaDbbC1es81vEifuLP0HoXb/crU1iIF6aWgej4wH/PhFNI44K3j8fevY3aVQ48r7u
-	 7kzlVekDGk+lk8OGI+7VJPji/5ZMdDK2mo1UW0ZszvLTHmh1cfL3Ftyzp4PDWEeNPiiYt
-	 KjqfKF+DBgjuJz4qSdsXHOnUo0w+o3RUaDgRtCjJO3NZP3j4lKg9TAu0FFaLTJvKu2yHM
-	 msHnh7BunlPMKsz1bxcfvpMVF16eapSPNtVYxaCySdretCx9DtvOuty/WYZO9tDuYHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178685;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=pxAZfa/aphxvG6KK+8lvWhL4BkbYOgmmqK0Zc6qDff8=;
+	b=AIRafjCXNzs633uNmpwN+iOb96+uVnLEpKFQnWGYsKrvHMUL8obDfHMU1u19DJ8ECcyh
+	 VnQI5HRwEX323+RlNgkcpl2yAiCyDjBuSnzp5GV//Af8c/lo1Xb8tBkVW8hJsUXGzuGG7
+	 OOkY4H3+66LMkJ2F8UUcDQVafu+fATasIY9nHa386uhZPwjYLyASPIcmZH7TTu0O+HZ/7
+	 dBt4UcEMA37G8B6pAZBKCMiW0364wY9QL0sX6kXm6trH8MwDiqwpvzMPWZTOFMKUeZ2Vc
+	 d9ZaIKwqP+iEWRL6Qu9xyCrZVxLk6VqugfCJjV9WUGOYD7heKKDNhXHOLEOvqB2ITYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZNoW0tv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GPphyqlj;
+	arc=none smtp.remote-ip=115.124.30.131
+Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C13D4606A68C;
-	Wed,  2 Dec 2026 02:30:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D213A606A691
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:31:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D213A606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SZNoW0tv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2BE401F0089A;
-	Wed,  2 Dec 2026 02:30:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796178615;
-	bh=vK+Rf18hEATAR5611tvNvWRVWLEy+8oTTlEj/GZ66BA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SZNoW0tvdtbO/flQrkMzVOJykxJqJXvi+t6sm19Q1Zr88KD/EBUKyP2vNX6ndmFtr
-	 0nZKd7X+S4WHVJkR891AWV+lSNPMj+RFZP0mBx0kuLz7olSGHCt+GoMIa06UYIMVag
-	 fTlxrgmhO+oDhWRSiF5CXQwFn5z1SGmgIzMELGcn47F02uXIDBO4e8MtuxRaqQjgpe
-	 raJxZ6IFa6M6FeFjZjLGTE4RP5EejtEwE/blLMWYFURB8mosJQ4uDYV78CY7xq1AV9
-	 hTO73+qtmgohWi0/fpDRn0HljaqCErb+IcvXZms7z/MBDaFmQIOfBadsdNvl+TWo7n
-	 ovK8kfRzIckHA==
-Date: Wed, 2 Dec 2026 02:30:13 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Laveesh Bansal <laveeshb@laveeshbansal.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] crypto: adiantum - Use the ChaCha library
-Message-ID: <20261202023013.GC2427638@google.com>
-References: <20261201080825.56171-1-laveeshb@laveeshbansal.com>
- <20261201080825.56171-3-laveeshb@laveeshbansal.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=GPphyqlj
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796178678; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=pxAZfa/aphxvG6KK+8lvWhL4BkbYOgmmqK0Zc6qDff8=;
+	b=GPphyqljUZa77BpFSJeZreTcjDlFuuAgd45OA7lQ/O9CHV0URGgZQBE0m5moH7qkXWIMEaSPc9CvRY8G5De9vADvlB8gTCc9bZGqnZA6Zlpkiz+rdokJRrfNdcQ5eQ2N3Zsi6R9nIdwrEFeVkHpNwO0Qh7HrNrYnzK9eGF6XqTE=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R101e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045144198;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=8;SR=0;TI=SMTPD_---0XG5m3eU_1796178677;
+Received: from 30.221.133.171(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XG5m3eU_1796178677 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 10:31:17 +0800
+Message-ID: <3cab44e0-feff-45b4-8565-32e25dbc0da2@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 10:31:16 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,65 +53,127 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201080825.56171-3-laveeshb@laveeshbansal.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/2] iommu/amd: Optimize IRT cache invalidation for nested
+ VM workloads
+To: Sairaj Kodilkar <sarunkod@amd.com>, joro@8bytes.org,
+ vasant.hegde@amd.com, suravee.suthikulpanit@amd.com, will@kernel.org,
+ robin.murphy@arm.com
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261113095017.1835921-1-guanghuifeng@linux.alibaba.com>
+ <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
+From: "guanghuifeng@linux.alibaba.com" <guanghuifeng@linux.alibaba.com>
+In-Reply-To: <9bb63df8-29b5-4b0c-9758-3fbbdb61dd06@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 12:08:25AM -0800, Laveesh Bansal wrote:
-> diff --git a/crypto/adiantum.c b/crypto/adiantum.c
-> index 5e16d2c4699b6..a78bf9f8d6145 100644
-> --- a/crypto/adiantum.c
-> +++ b/crypto/adiantum.c
+Hi Sairaj
 
-Maybe add <linux/unaligned.h> for the new use of get_unaligned_le32(),
-rather than relying on a transitive inclusion.
+Thanks a lot for running the tests and for the Tested-by.
 
-> +/* The IV is the 24-byte nonce followed by the 8-byte stream position. */
-> +static void adiantum_xchacha_init(struct chacha_state *state,
-> +				  const u32 key[CHACHA_KEY_WORDS], int nrounds,
-> +				  const u8 iv[XCHACHA_IV_SIZE])
+Your numbers actually point at an important detail: the flush path
+taking 172546 ns *including the COMPLETION_WAIT* means IRT caching
+was ENABLED in this run (amd_iommu=irtcachedis not set). In that
+configuration iommu_flush_irt_and_complete() still issues
+INVALIDATE_INTERRUPT_TABLE + COMPLETION_WAIT, so the lookup is indeed
+a tiny fraction -- and this patch deliberately keeps that behaviour
+byte-for-byte identical, it only drops the redundant list walk.
 
-Both callers use a starting stream position of 0.  The
-'iv = nonce || stream_pos' packing is an unnecessary holdover from
-crypto_skcipher.  Perhaps simplify this to take just the 24-byte nonce,
-and make it assume that the starting stream position is 0?
+The primary target of this patch is the *cache-disabled*
+configuration (amd_iommu=irtcachedis). There, the function returns
+early:
 
->  /*
->   * Given the XChaCha stream key K_S, derive the block cipher key K_E and the
-> @@ -96,34 +101,26 @@ struct adiantum_request_ctx {
->   * get indirectly by encrypting a buffer containing all 0's.
->   */
->  static int adiantum_setkey(struct crypto_skcipher *tfm, const u8 *key,
-> -			   unsigned int keylen)
-> +			   unsigned int keylen, int nrounds)
+     if (iommu->irtcachedis_enabled)
+         return;
 
-keylen is never actually used.  Now that this function is no longer
-installed directly as skcipher_alg::setkey, it would make sense for it
-to take 'const u8 key[CHACHA_KEY_SIZE]' and no keylen.
+so no command and no COMPLETION_WAIT are issued at all, and the
+search_dev_data() walk becomes the *only* remaining cost of the
+whole function. On the reported system the dev_data list has grown
+to 4334 entries, making that walk 22-33 us of pure waste on every
+nested VMRUN/#VMEXIT that toggles AVIC. This patch removes 100% of
+it, not 0.2%.
 
-> +			u8 buf[CHACHA_BLOCK_SIZE];
+So both measurements are correct and consistent -- they are two
+points on the same O(N) curve:
 
-Should add __aligned(sizeof(long)), like lib/crypto/chacha.c has.
+   - your setup: short list (~tens of entries) -> 373 ns
+   - reported setup: 4334 entries -> 22-33 us
 
->  	if (round_up(stream_len, CHACHA_BLOCK_SIZE) <= req->cryptlen)
->  		stream_len = round_up(stream_len, CHACHA_BLOCK_SIZE);
->  
-> -	skcipher_request_set_tfm(&rctx->u.streamcipher_req, tctx->streamcipher);
-> -	skcipher_request_set_crypt(&rctx->u.streamcipher_req, req->src,
-> -				   req->dst, stream_len, &rbuf);
-> -	skcipher_request_set_callback(&rctx->u.streamcipher_req,
-> -				      req->base.flags, NULL, NULL);
-> -	err = crypto_skcipher_encrypt(&rctx->u.streamcipher_req);
-> -	if (err)
-> -		return err;
-> +	if (bulk_len) {
-> +		adiantum_xchacha_init(&state, tctx->stream_key, tctx->nrounds,
-> +				      rbuf.bytes);
-> +		adiantum_stream_xor(&state, tctx->nrounds, src, dst,
-> +				    stream_len);
-> +		chacha_zeroize_state(&state);
-> +	}
+The list is append-only (alloc_dev_data() only does llist_add(),
+there is no llist_del()/kfree() in the driver, and dev_data is kept
+across unplug on purpose), so its length grows monotonically with
+SR-IOV VF churn and hotplug.
 
-The calculation of stream_len should be moved into the new if statement.
+There is also a second win that applies to *your* configuration as
+well: v2 removes the search_dev_data() call in
+amd_ir_set_vcpu_affinity() too. That path is a use_vapic capability
+check, not an invalidation, so it is unaffected by irtcachedis and
+saves one O(N) walk on every AVIC vCPU affinity update regardless of
+the cache setting.
 
-- Eric
+Thanks again for the hardware validation -- it is much appreciated.
+
+Best regards,
+Guanghui Feng
+
+
+在 2026/11/25 13:34, Sairaj Kodilkar 写道:
+> On 11/13/2026 3:20 PM, Guanghui Feng wrote:
+>> This series optimizes the AMD IOMMU interrupt remapping table (IRT)
+>> cache invalidation path for nested virtualization workloads.
+>>
+>> When IOMMU AVIC is enabled, every nested VM entry/exit that switches
+>> interrupt routes between guest and remapping modes calls into
+>> iommu_flush_irt_and_complete().  A reported workload with 4334 device
+>> entries shows median lookup latencies of 22-33 us per invocation due
+>> to a linear search_dev_data() walk, even when IRT caching is disabled
+>> and the lookup result is unused.
+>>
+>> Patch 1 moves the device lookup after the irtcachedis_enabled early
+>> return, eliminating the unnecessary walk when IRT caching is off.
+>>
+>> Patch 2 caches the device data pointer (resolved at IRQ allocation
+>> time) in struct amd_ir_data and threads it through all IRTE update
+>> paths: guest-mode toggle, affinity change, IRQ enable/disable, and
+>> IRTE free.  The amd_irte_ops interface is extended to carry the
+>> pointer, eliminating all search_dev_data() calls at runtime.
+>>
+>> Both patches preserve DMA-alias invalidation, command ordering,
+>> locking, and completion-wait semantics when IRT caching is enabled.
+>>
+>> Guanghui Feng (2):
+>>    iommu/amd: Skip device lookup when IRT caching is disabled
+>>    iommu/amd: Reuse device data for IRTE cache invalidation
+>>
+>>   drivers/iommu/amd/amd_iommu_types.h | 10 ++--
+>>   drivers/iommu/amd/iommu.c           | 73 ++++++++++++++++-------------
+>>   2 files changed, 48 insertions(+), 35 deletions(-)
+>>
+> 
+> Hi Guanghui,
+> 
+> Thanks for the patches. I ran a few tests to measure their impact.
+> 
+> Setup: 12 VMs, each with 32 vCPUs and one passthrough NVMe device. Each
+> VM runs a small nested (L2) guest that executes CPUID in a loop, which
+> toggles AVIC for every nested VMRUN/#VMEXIT.
+> 
+> At a 1:1 pCPU:vCPU ratio, averaged across the 12 VMs:
+> 
+>    search_dev_data() lookup:            373.4 ns
+>    iommu_flush_irt_and_complete():   172546.1 ns  (including the
+>                                                    COMPLETION_WAIT)
+> 
+> So the lookup is about 0.2% of the flush path. The completion wait is
+> the main bottleneck here, and the overall gain from this change is
+> minimal for this path.
+> 
+> The change is still valid, though. It removes a linear walk of the
+> dev_data list and the may help other places in the driver that call
+> search_dev_data().
+> 
+> Tested-by: Sairaj Kodilkar <sarunkod@amd.com>
+> 
+> Thanks,
+> Sairaj
+
