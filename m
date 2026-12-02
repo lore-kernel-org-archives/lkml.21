@@ -1,63 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214927;
-	b=d3TmRZMGYlR3qTjObF+kI9b5S1OwSv7q3Rea2a6bveKOvMJA/nfD37tbVbSt+xL4+ygj
-	 hQudPBnws3rX9LbhDhoUtemZl+ovu7DnjJLoerD7e5nqkyJdwsWMlEKgmc8SHVFmjYdIW
-	 wPuMhsrKsziV6aAAxkSux3YpSLE/9ptshsMH6rNENNQQ2ak8+FlF2XZ4rBqZPtBbRPeW4
-	 pK29l0MthefuGgb5i/0SVkiC9fz5+CBrlSskyifsQjyWM/VnXuOv7km2jr9WpQlx9vWPx
-	 5ONeFKlHtRwAq3Xuq2djZFcbynjuk9UhEYpR7tj9M7cP8uN4kytApfSAIFIfXvyVsRw==
+	t=1796214931;
+	b=ybhct/9Kr7f1ARNw4hDJ7EfuBSMi8usm438TUR+O0IUgGO6C6pmpmuKQpfK7a4OEwUav
+	 m4PeFeAzC1QbTx5FbjkWy6WSMe95G0F/SGG7y5eUH8XUL7WZMyDoQc9JDfzpneFbMykj1
+	 8nQFZtYEO7ABH8cklZJgE3f837hkQNN1f1cGbAJqG2b3lprVdtwiaBYi/OwTwNNmyjxrE
+	 ZWRF/uISiIgy05wNveRrCyqaTtN66qBZlzjKbLisZBEWASAPJHi7tsdVfBVx57zWkKKh6
+	 h3BhQ6lF0uNobvc6ZQJwEQk7yTGqtoB7lzuCrgdmEH7DZiO4xCMRczm1ad7uz0RcW2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214927;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=w81uNgqMMrWKkyaL7dUzyRba4DGv7FkWKGxcpbVuxCc=;
-	b=YkFTjRfD5TDRR8lAsFj7RXtocvYoE9onwFxvsIWFJl/6f1vcDNS68An9jnXhTuUo3srd
-	 SGcAvUJq+FB81hzkwRpl+NUIIyaLyQdJOAsSP96AqS3eNz4YFssHLhiNX/2t687qPX2fg
-	 79ddB25VLOXiELtEL50mQJCfSPFsyoYLviYcSpByyT3bWuOdegxZqdUJj2KfjKvPyCXgZ
-	 19ZAub4FvTg/ohikNNkDeMn3jscxSG4FEeZYWJ59Id4AVc2JBrBV6n93H1ZjXL+6G/Qa6
-	 5d8CS39Vlf6GpQd0rj82tc458vMaQuasdfJsT+YxGGsQLIDd1H//ZKDSB3jesjPtzaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214931;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=DDrwaBwXQifPQUxgMqpHyVQamvqgKcX5EOe00GB8+sM=;
+	b=tis64sJ6oGDdpbOpuqAMeE63UrPSjYR81j5j3duYpznJyTkUWeOdFoKpFa/1Z7gMScKj
+	 t41gN/GrLs2IOJtciOHQTFn4Sa7N6l38v+zqrnSZCLePKcE8dXJ+kXcfHyqGVJ2t7SlAd
+	 4C1CthV/1tdDIH/TlalV1/kUzJPAnmWat17H0rtlN3BIAFo7DZmcwBP8zbckdEVVvS9KP
+	 3/cSUEv6v0M/8GvYk4OaiPKs2Qm0plXi3zTaV/CGfa7CZ1MmLEXveH4woo9q6u4D8fc0d
+	 P2UqAGq+jD/DzYm6YYPK5241QEsPwrcB1iEQ3eAcyKij7xGf+Do3KUW/zmvN5IOZuCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNXg2gLE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=huaqin.corp-partner.google.com;
+	spf=pass smtp.mailfrom=huaqin.corp-partner.google.com;
+	dkim=pass header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hNtR9za1;
+	arc=none smtp.remote-ip=209.85.214.170
+Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B3FB606A323;
-	Wed,  2 Dec 2026 12:35:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D05606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01D05606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=huaqin.corp-partner.google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaqin.corp-partner.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gNXg2gLE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D11401F000C1;
-	Wed,  2 Dec 2026 12:35:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214926;
-	bh=w81uNgqMMrWKkyaL7dUzyRba4DGv7FkWKGxcpbVuxCc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=gNXg2gLEmJ3wrXgJNoI6gBceEUszKIoKhBTEBGMTkXW2zwMsUq9YyvQcYcN/yimbh
-	 b/Ty27XvwnW1xLy5gC4FxX1cmWLK5bI73XB2fVIbpkJvQ9gDDpgmx9u1Hn7kSQqKHp
-	 HxfXfF+zX7FbOJ8z07BK7J66k9UqDVdP3/AhJ/K8+gDsbjouAqH3Y7a+N5HfQXXLCp
-	 Sy6n2ZD8D6eFjuK9M5FieIy3vYOkUPaCIpbmej5dLmljrNVL9hK3eGtaLTEulVaGr9
-	 +9OnB7QCYWtVK2xbXhhiXHKBbRssBzsUPx59HbMmsQYZo+eUU7YtFYgF4YbWkw99Ql
-	 0Wz2RZeQhb+fw==
-From: Jiri Olsa <jolsa@kernel.org>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hNtR9za1
+Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f02f04a426so98279805ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:35:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707; t=1796214930; x=1796819730; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=DDrwaBwXQifPQUxgMqpHyVQamvqgKcX5EOe00GB8+sM=;
+        b=hNtR9za1TlUnJJywxX8xndK6/KR4lDEhOQUpCXU7CTHCrDgGTioNbS73Xp7AUQ91Sk
+         h+a01jl8MjMcUiTFXjjkrC3VwhyOdF1Ad1WXuLTGe3bBI3XhniyxgZE3EbpUbfNmqKax
+         RJ1QQZnBl4oJe2Et2p0aSRQKWbv2ZQvZgLIrMFvmj89afCSNvY9WNLBIma36NnreQRct
+         wA/aRrI6zVgXhpfhG2CLcuqY8yd02ZyDyiAqs68Xd8QL+dGFhFvhtD9Me8l5iyS/4IYv
+         VJ7WnjqkC/NpGtz9Q8qdoIvBSnp/rsB85/+mPOa+xdYhhPdkfHVi6QqhBUVLGBEsgQ/8
+         CDdA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796214930; x=1796819730;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DDrwaBwXQifPQUxgMqpHyVQamvqgKcX5EOe00GB8+sM=;
+        b=bNedKNV/fZp0B+QHRQ6LsA631xsN0wW4syrQGdJwXhDmIisXbtUKrvPpFNgv14KlM0
+         zb1W6FCsYyR6vahi2tazhX3u2K6x0DLRORBwfEyFV273eBk3LFGEsE5VNH0ouKyAZj1/
+         cP+lE0KjGeEPmdmc2KeA5f9QOw9GB6m1GMM9fLczQ5S9u/1KExiXujTC6cbyNto6w8sd
+         6lSY8GD9vGGaSqiE9tJ19i7HVBKe52x2Klq4S4bkPrMckmnfQRSTQEZ+W3pDbo5OLJrg
+         9u5mDdXAcOHCwdvSBYXtRwpBFIA0TZJQL67WW9SOc/mR2bOsTIn7ZVkGWNyRxuEcInMO
+         txIw==
+X-Forwarded-Encrypted: i=1; AL+hErGuxZpqBXiBZlreq3JFClt99vJ4Uesy468wYM743dmZHO3xcpvZyzDdE+L9XvsXJj4xky3+DXRE/NPfF+c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96MYlKrlJdg/YNp/dRqev/pvlXkU9t2PDEOZMWgEgle40FBlye
+	oumi7YAic0v7rfUkB/fy70PYaz0lTGEIpSV/wx+2+FeJLEnNbLgjScf2PMBN3JhKBE4=
+X-Gm-Gg: AZFdTZcUQEYXCpKERcPk1SsUs2VFysy+nbnsi5wIO2ZxkffowK3efqnZHoEvICiwEWj
+	l7SET+R9HUCWaHqrWlfg2IeE9rTDmlHBT3/5/Qvx22+9iciz7OcK/I7F6qXiaKqY3KR2JQePzNQ
+	3L7+nRMGJQ0ZWPtD5siwAUpRYO7CylSLQxCh7P/0Q+qCnDUrO9ZD4ArAOMGeleCxq2co9NG6VkG
+	5zwzE8s4fRk79PHPOp9YRdvJiwESkWa7MEMRwbw4e9YkCcc+KaiAaKhK5VdgV+L3he+UYmoRE/K
+	U3zR9AQ+DFmEdAPeuTmZostkeJmCPTIeO8E5QNPuSO+rhNhl3+Vu2j5u972J5yKqfoxg86bmDTQ
+	WCQFP4xgeHqUhyxbrvXFPwrVjo6ZwjjJHwmXsdf3Sgr4e+jed5NeXqWXUeEl9s79F7TpRnHIX7R
+	+5LNkWx3uHXCu1H2VKLYWFuKfFTOTK8CXWBw9QCJNKSTkB9j+AI44A/hTFryvOsFkyiw0Y2/ELY
+	5YHLL9WPbTG3pvBkUR8fHPjKVDC7fAfX5ZZtGmq08xl+X/rMCQV2qbCkFvWboRG8XK49SDijcv5
+	dEZS0ipxLIv2SJm1EbKIqp0MF9JHrB4JZXxxbOqWdUYWRYYRgeP7kND7BLpx2O0=
+X-Received: by 2002:a17:902:ec8a:b0:2ef:e25e:e13c with SMTP id d9443c01a7336-2f03efb015amr443922425ad.5.1796214930213;
+        Wed, 02 Dec 2026 04:35:30 -0800 (PST)
+Received: from zjn.huaqin.com ([103.117.77.128])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm200500925ad.76.2026.12.02.04.35.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 04:35:29 -0800 (PST)
+From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
+To: intel-gfx@lists.freedesktop.org
+Cc: jani.nikula@linux.intel.com,
+	rodrigo.vivi@intel.com,
+	joonas.lahtinen@linux.intel.com,
+	tursulin@ursulin.net,
+	airlied@gmail.com,
+	simona@ffwll.ch,
 	linux-kernel@vger.kernel.org,
-	x86@kernel.org,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>,
-	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH RFC bpf-next 28/31] selftests/bpf: Add kprobe multi inline strict test
-Date: Wed,  2 Dec 2026 13:30:32 +0100
-Message-ID: <20261202123035.10335-29-jolsa@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org>
+	Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+Subject: [PATCH] drm/i915/panel: anchor to highest vrefresh fixed mode without a VRR reference
+Date: Wed,  2 Dec 2026 20:35:23 +0800
+Message-Id: <20261202123523.1181723-1-cengjianeng@huaqin.corp-partner.google.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,121 +102,64 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add inline_strict test for kprobe multi link with
-BPF_F_KPROBE_MULTI_INLINE_STRICT flag:
+From: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
 
-  - the attach fails when the flag is used without
-    BPF_F_KPROBE_MULTI_INLINE flag
-  - the attach fails for function with inlined instance that can't
-    be attached, and the log names the function and the instance
-  - the attach succeeds for function with all the inlined instances
-    attached and link's fdinfo shows no skipped instance
+intel_panel_fixed_mode_vrr() picks the fixed mode whose vrefresh is
+closest to the requested one. When the pipe is newly enabled, or when a
+seamless update has no compatible reference mode, there is no
+vrr_ref_mode to constrain the choice, and the closest-vrefresh pick
+happens to select a fixed mode from a different pixel clock family on
+panels with non-VRR-compatible fixed modes. The pipe is then anchored on
+that lower clock family.
 
-Signed-off-by: Jiri Olsa <jolsa@kernel.org>
+Since VRR can only extend the vblank to lower the effective refresh
+rate, a later seamless switch to a higher vrefresh cannot be done from
+that anchor: the pixel clock differs, so the switch requires a full
+modeset and the panel blinks.
+
+Instead, when there is no vrr_ref_mode, anchor on the highest vrefresh
+fixed mode of the requested resolution, so that every lower refresh rate
+stays in the same clock family and can be reached by stretching the
+vblank. The seamless switch to the higher refresh rate then no longer
+needs a full modeset.
+
+Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
 ---
- .../bpf/prog_tests/kprobe_multi_test.c        | 82 +++++++++++++++++++
- 1 file changed, 82 insertions(+)
+ drivers/gpu/drm/i915/display/intel_panel.c | 21 +++++++++++++++++++++
+ 1 file changed, 21 insertions(+)
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-index 761cd7fe63ac..f3eb95261c7a 100644
---- a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-+++ b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-@@ -1326,6 +1326,86 @@ static void test_inline_fails(void)
- 	kprobe_multi_inline__destroy(skel);
- }
+diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm/i915/display/intel_panel.c
+index 81e638d0c7b3..3a6ed5c5a8d8 100644
+--- a/drivers/gpu/drm/i915/display/intel_panel.c
++++ b/drivers/gpu/drm/i915/display/intel_panel.c
+@@ -115,6 +115,27 @@ intel_panel_fixed_mode_vrr(struct intel_connector *connector,
+ 		    !is_vrr_compatible(fixed_mode, vrr_ref_mode))
+ 			continue;
  
-+/* With strict flag all the inlined instances need to be attached. */
-+static void test_inline_strict(void)
-+{
-+	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts);
-+	LIBBPF_OPTS(bpf_link_create_opts, lopts);
-+	const char *partial[1] = { "bpf_kprobe_multi_inline_partial" };
-+	const char *syms[1] = { "bpf_kprobe_multi_inline_inner" };
-+	struct kprobe_multi_inline *skel = NULL;
-+	unsigned long sites[INLINE_MAX];
-+	int cnt, saved_error, prog_fd, link_fd;
++		/*
++		 * Without a vrr_ref_mode (pipe newly enabled, or a seamless
++		 * update without a compatible reference) always anchor at the
++		 * highest vrefresh mode of the requested resolution. VRR can
++		 * only stretch the vblank down, so picking the closest mode
++		 * would anchor the pipe to a lower clock family, and a
++		 * subsequent seamless switch to a higher vrefresh would need a
++		 * full modeset and blink the panel.
++		 */
++		if (!vrr_ref_mode) {
++			if (fixed_mode->hdisplay != mode->hdisplay ||
++			    fixed_mode->vdisplay != mode->vdisplay)
++				continue;
 +
-+	cnt = get_inline_sites(syms[0], sites, INLINE_MAX);
-+	if (cnt == -ENOENT) {
-+		test__skip();
-+		return;
-+	}
-+	if (!ASSERT_EQ(cnt, 2, "inline_sites_cnt"))
-+		return;
++			if (!best_mode || fixed_mode_vrefresh >
++			    drm_mode_vrefresh(best_mode))
++				best_mode = fixed_mode;
 +
-+	skel = kprobe_multi_inline__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "kprobe_multi_inline__open_and_load"))
-+		return;
++			continue;
++		}
 +
-+	prog_fd = bpf_program__fd(skel->progs.test_kprobe_inline);
-+
-+	/* strict without inlined */
-+	opts.syms = syms;
-+	opts.cnt = 1;
-+	opts.inlined_strict = true;
-+
-+	skel->links.test_kprobe_inline =
-+		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline, NULL, &opts);
-+	saved_error = -errno;
-+	if (!ASSERT_ERR_PTR(skel->links.test_kprobe_inline, "strict_no_inlined"))
-+		goto cleanup;
-+	ASSERT_EQ(saved_error, -EINVAL, "strict_no_inlined_error");
-+
-+	lopts.kprobe_multi.syms = syms;
-+	lopts.kprobe_multi.cnt = 1;
-+	lopts.kprobe_multi.flags = BPF_F_KPROBE_MULTI_INLINE_STRICT;
-+
-+	if (!inline_link_fails(prog_fd, BPF_TRACE_KPROBE_MULTI, &lopts, -EINVAL,
-+			       "Strict flag needs to be used with inline flag."))
-+		goto cleanup;
-+
-+	/* function with inlined instance that can't be attached */
-+	opts.syms = partial;
-+	opts.inlined = true;
-+
-+	skel->links.test_kprobe_inline =
-+		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline, NULL, &opts);
-+	saved_error = -errno;
-+	if (!ASSERT_ERR_PTR(skel->links.test_kprobe_inline, "strict_partial"))
-+		goto cleanup;
-+	ASSERT_EQ(saved_error, -EINVAL, "strict_partial_error");
-+
-+	lopts.kprobe_multi.syms = partial;
-+	lopts.kprobe_multi.flags = BPF_F_KPROBE_MULTI_INLINE | BPF_F_KPROBE_MULTI_INLINE_STRICT;
-+
-+	if (!inline_link_fails(prog_fd, BPF_TRACE_KPROBE_MULTI, &lopts, -EINVAL,
-+			       "Function bpf_kprobe_multi_inline_partial has inlined instance "
-+			       "that can't be attached, bpf_kprobe_multi_inline_test4+"))
-+		goto cleanup;
-+
-+	/* function with all the inlined instances attached */
-+	opts.syms = syms;
-+
-+	skel->links.test_kprobe_inline =
-+		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline, NULL, &opts);
-+	if (!ASSERT_OK_PTR(skel->links.test_kprobe_inline, "strict_attach"))
-+		goto cleanup;
-+
-+	link_fd = bpf_link__fd(skel->links.test_kprobe_inline);
-+	ASSERT_EQ(get_fdinfo_cnt(link_fd, "kprobe_inline_cnt"), cnt, "kprobe_inline_cnt");
-+	ASSERT_EQ(get_fdinfo_cnt(link_fd, "kprobe_inline_skipped"), 0, "kprobe_inline_skipped");
-+
-+cleanup:
-+	kprobe_multi_inline__destroy(skel);
-+}
-+
- /* Run all the tests for attaching to inlined functions. */
- static void test_inline_subtests(void)
- {
-@@ -1344,6 +1424,8 @@ static void test_inline_subtests(void)
- 		test_inline_fails();
- 	if (test__start_subtest("inline_module"))
- 		test_inline_module();
-+	if (test__start_subtest("inline_strict"))
-+		test_inline_strict();
- 
- 	free_inline_btf();
- }
+ 		if (is_best_fixed_mode(connector, vrefresh,
+ 				       fixed_mode_vrefresh, best_mode))
+ 			best_mode = fixed_mode;
 -- 
-2.56.1
+2.34.1
 
