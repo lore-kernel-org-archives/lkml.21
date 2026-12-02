@@ -1,109 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221066;
-	b=F3/QGsTYVPlPmmJ/qG3xk6lSn5MxyownUJIqalyQEbk56xxbnxcdYitspxyIBb0R6iCe
-	 LENsVmvbvXi3t+QikLLLK61T8l002sXchG8eA+8AW2y8zzJM7cVPfRuLoSYQYOHMNV795
-	 f2+hL+VFARwIDISJ80o+HhKoaL2OTz6kLCGwYOcRQIUUMRzujpujclDCnot7iC0xlpwRf
-	 FzE2OXRCv5Uow1sz7olQzBGYZFq+FO0ehrOp6YPDAhY3D3xahe5boRGsdJlP4LfoGy0Nd
-	 eigJsKC8XSc8bhlFQut7Q/YMT9Uh+8jWSaFdYFJYAckUA0miUd1o1N2xuA440BOA3Gw==
+	t=1796221098;
+	b=guSUvi53lG3vRqVKKsHtDxtO9s9qJe3r3Xno0k+/dDY03yvjUVTsZOCV5oonOM3Buhra
+	 cbbduAfs5ylszUagoB7wYd7A1WidSiN9DJrK4JAz0bgyg9e7rVMZNq3AZoGwpd+9rXFVP
+	 favwQBCXv8Vvm1rF8oTr/NN6hV1sebOPSoR7b/UPeMY55vsEHs39sfmemzqur/sS6w+rN
+	 EsSILySK5deRudd+wIZ5SxJBdH7zIans51oYoUAsqrmfN85CQbE/pWEwoO0hLHTIqEweN
+	 77OPXzeBwSNOjVnh1XVzOaWaCaiw8GhiIXpVUG9UJ9UbnnAC0+IaF7u5zZiLbxGZkMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221066;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Rspamd-Server:X-Rspamd-Action:
-	 X-Spam-Flag:X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id;
-	bh=D+KOl7JzE4gHyBddDryctOBYKhNjGcc7Nl1QROyK+Rk=;
-	b=FQO2AlMG9kuvlEyGiC6MlrMC8SkqxX8JaDmMfxfO4JLm+27e6iaLxKoqbeZjOmnEJqWR
-	 zi/gvcxbrlJKZp1Hi67RCb7gnXnqoFfgRxjVP9TrX822qiT3nCjCHPWgw07o1F03mfU7o
-	 RKrLaGzHFTT0c7IJoEOfz929ZOhtKLiz/IcO9CVyQPSzGM0HFyGhyA4Zpkg7IFjfkGExk
-	 6LhM1pf9fWoM4lcBHYdIHFZYmIFHm2vSZ6a2qI23px3XT06WK/pemk6CqbJRwISq+DMX4
-	 QVmH39Ximvm1A3pHX1qQuHk9GHHHTBRI1FMvxJKzHPndSNAVLEPbhefwm7eDTaMMMDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221098;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=8xKtRs6j6pKnn9za5KaVL5L8MnigKmbEXKwMjmx0/Is=;
+	b=zaSG1+EYqRVYQEsqamH8nfKUapqINnk84rAREjGno2EiJds3VM7aDZk2FSWcxcVzJHKO
+	 SxycEwDQwKPake4auuYUFZkfLFHwgHZeF34vY/ozrySpAJjYprI9pPBlLHpCGYLqr3PS4
+	 AiJDkUsC+yyYbIfSiM6Ri2a9OMpz87ufRKDz2WRWWjaYI15LqznIZE/25EkVl/9wP7txL
+	 VTRTuvJgrXOryCJ0+jZKXdO6o3i8e7AmC4huMG4Aiu/4MxiJTIU5hz6ks+VSCp9LFjqKV
+	 TAXYsII1IAXPVMNtMl85bN5ZP4VZOtJ8P638UCulPrHTabybIXGY9kJUWcZPHBgpJaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=AzbmvhD7;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kYsCAfq5;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rvWUWi6K;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8O4QAIAT;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=BNnDKyp5;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4292606A32D;
-	Wed,  2 Dec 2026 14:17:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4292606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18AB606A31A;
+	Wed,  2 Dec 2026 14:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18AB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=AzbmvhD7;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=kYsCAfq5;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=rvWUWi6K;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=8O4QAIAT
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 628A422220;
-	Wed,  2 Dec 2026 14:17:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796221063; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=D+KOl7JzE4gHyBddDryctOBYKhNjGcc7Nl1QROyK+Rk=;
-	b=AzbmvhD75pgAQFsS9EPgU7k079a61zSI4Mo7cDueNyqrVT5hbAZj60cSgazXhxzz1KGacY
-	+0rgOJmXUwZ5U8sldlX4VuzoY0AXPPeYu0VQ6K0d+8eSbVg+bjlMOGBZ9NoG+jnNr+jsFW
-	uVeNTezKvjERaRvVjDANE5I0w01ahFQ=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796221063;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=D+KOl7JzE4gHyBddDryctOBYKhNjGcc7Nl1QROyK+Rk=;
-	b=kYsCAfq56ANFxos99BZT2NY7xGaKMhDB3cdlMHuNM2uxOyU9e8FDxUqKx4TPcyyoDtHKqr
-	aBklqnvxz2zlA2Cw==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=rvWUWi6K;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=8O4QAIAT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796221062; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=D+KOl7JzE4gHyBddDryctOBYKhNjGcc7Nl1QROyK+Rk=;
-	b=rvWUWi6KBHAUpyMrtLWiRC8HeNha9stovbNWZ+9/Rm+eQPW55kwPeWOx74VHjG1+rmOgOR
-	sM/x8cQGA82Wp0lNUutadcqjaWQleI8QHv9g2ic4g6mv+zar51t5w57L2LhM6iAF6yWUnq
-	AWQGJiDGVa4QB0zwca+eE0dVb+7ScIU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796221062;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=D+KOl7JzE4gHyBddDryctOBYKhNjGcc7Nl1QROyK+Rk=;
-	b=8O4QAIATKX0ExkPP8BbLS3wHQevkVJUu3ZmjK6E0nHLSrtF3lB3q99XPbLCv/8MP6XjYFN
-	fGA39vqprsmLfdAw==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3834C1348F;
-	Wed,  2 Dec 2026 14:17:42 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id 6a6kBYYoEGtUVQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:17:42 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id CFF0D8D3B8; Wed, 02 Dec 2026 15:17:41 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:17:41 +0100
-From: Jan Kara <jack@suse.cz>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
-	Jan Kara <jack@suse.cz>, linux-ext4@vger.kernel.org
-Subject: Re: [RFC PATCH v2 10/22] ext2: Test PAGE_SIZE at run time in the
- rec_len conversions
-Message-ID: <mgm3ubpd53wti5mob57bwgxwmx5mchtizqozhxkhu2w7wjwykm@q7ov347bhuwq>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
- <20261202031533.1665444-11-ericcurtin17@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=BNnDKyp5
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3D5861A0343;
+	Wed,  2 Dec 2026 14:18:15 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id B33A832;
+	Wed,  2 Dec 2026 14:18:12 +0000 (UTC)
+Date: Wed, 2 Dec 2026 09:18:11 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra
+ <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
+ <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
+ <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] x86/unwind: Recover the fgraph return address behind
+ a rethook
+Message-ID: <20261202091811.47c419ff@gandalf.local.home>
+In-Reply-To: <20261202001852.71375-1-evanfengff@gmail.com>
+References: <20261202001852.71375-1-evanfengff@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,100 +64,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202031533.1665444-11-ericcurtin17@gmail.com>
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo,docker.com:email,suse.com:email]
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spam-Score: -13.01
-X-Spam-Level: 
-X-Rspamd-Queue-Id: 628A422220
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Stat-Signature: bm9boy8w3wsbfpakbj5sgs8mc5yjzkwc
+X-Rspamd-Server: rspamout05
+X-Rspamd-Queue-Id: B33A832
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/g9/QTwxJMFISENR1oqF/CjyY6WTJqalI=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8xKtRs6j6pKnn9za5KaVL5L8MnigKmbEXKwMjmx0/Is=; b=BNnDKyp5c9Smlmp6+opR/89/lo1ob7rOXvHrb8KfloAN4AQVEZdU8AMwYo6wq0wXiV/fiIAiCm/xZ8DK+9Mlt5wuZ5tCYhze2vbbH1W+qOWhE5ApmLpRW4+wJn5VjNZFXXak+89bc2coAIsBHrVdg2Y8NZAFFOGUzfJvTTleC7Q=
+X-HE-Tag: 1796221092-487466
+X-HE-Meta: U2FsdGVkX1+wcIQDPjyu0nisAuNyMeZjxfcVsT8U9cHed1TOMgRHShPATfPpRilkCnIZ1F0CJG1tNwYxjilN+wcBOBzGUDTNr8i2EMVhKW8qn/U6dbXa6jTvwE9B19YkqrGgsYeB3ev9vTLxcxuvzqNzr3nlOcvz5cDUM4tkcbD/ZA6MWtN16YIb5AQqoTSz6OqQBXW2E7ww7r2xArmtXMMF8uKz6Eygk0RWhkrMmNdfbCz05hNu/09CPNu4HVgSfLTVYSnleM+p3wgPtRAylewa52HE8NaWYVdnVDEiAf5uV53VdS4wUPgRN+DfVT9mdftYKEvB24QKL9A1GsrdB+YK8fGlGxNPlIr6StGy0+KaTB/H/W+il9bY66lgv1zZ+E/Me8i0SmcEBukVTkM0EQUKLl5tX/Kb09kdBBm/rN0=
 
-On Wed 02-12-26 03:15:13, Eric Curtin wrote:
-> From: Eric Curtin <eric.curtin@docker.com>
-> 
-> With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-> constant, so it cannot be used in #if.
-> 
-> Replace the #if (PAGE_SIZE >= 65536) blocks in ext2_rec_len_from_disk()
-> and ext2_rec_len_to_disk() with ordinary C conditions. The compiler
-> still removes the dead code when PAGE_SIZE is constant.
-> 
-> No functional change for compile-time page sizes.
-> 
-> Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+On Tue,  1 Dec 2026 16:18:52 -0800
+Yifan Feng <evanfengff@gmail.com> wrote:
 
-Looks good. Feel free to add:
+> unwind_recover_ret_addr() asks ftrace_graph_ret_addr() and then
+> unwind_recover_rethook() for the original return address. That works
+> when the function graph tracer hooks the return of a function after a
+> kretprobe did: the stack has return_to_handler(), the shadow stack of
+> fgraph has arch_rethook_trampoline() and the rethook node has the
+> original address.
+> 
+> When the kretprobe hooks the return last, the stack has
+> arch_rethook_trampoline() and the rethook node has return_to_handler().
+> Nothing translates that address, so the stack trace ends there:
+> 
+>   => rw_verify_area
+>   => vfs_read
+>   => return_to_handler  
+> 
+> This happens when the kretprobe is registered before the function_graph
+> tracer or an fprobe exit handler is enabled for the same function. It
+> also happens in the other order when the function is reached by a tail
+> call from a traced function, like ksys_read(): the rethook node then
+> has the return_to_handler() of the caller.
+> 
+> Translate the address found in the rethook node with
+> ftrace_graph_ret_addr(), and repeat, at most 10 times, while that
+> gives the rethook trampoline again. Do it in unwind_recover_rethook(),
+> so that the unwinding from pt_regs gets it, too.
+> 
+> Fixes: 19138af1bd88 ("x86/unwind: Recover kretprobe trampoline entry")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 
-Acked-by: Jan Kara <jack@suse.cz>
+Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
 
-								Honza
+This should go via the x86 tree.
+
+Thanks,
+
+-- Steve
 
 > ---
->  fs/ext2/dir.c | 16 +++++++---------
->  1 file changed, 7 insertions(+), 9 deletions(-)
+> v2: the loop stops after 10 rounds, as asked by Steven Rostedt.
+> v1: https://lore.kernel.org/r/20261125210905.33319-1-evanfengff@gmail.com
 > 
-> diff --git a/fs/ext2/dir.c b/fs/ext2/dir.c
-> index 5de32c221a83..267f071188b4 100644
-> --- a/fs/ext2/dir.c
-> +++ b/fs/ext2/dir.c
-> @@ -40,21 +40,19 @@ static inline unsigned ext2_rec_len_from_disk(__le16 dlen)
+> QEMU: function_graph, fprobe exit and kretprobes on vfs_read()/ksys_read() in 6 orders, stacktrace trigger in rw_verify_area(): complete in 0 of 6 before, 6 of 6 after. kprobes kunit and ftrace selftests (kprobe, dynevent, ftrace) give the same results.
+> Found and written with the help of an AI coding assistant.
+> 
+>  arch/x86/include/asm/unwind.h | 12 ++++++++++--
+>  1 file changed, 10 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
+> index 7cede4dc21f0..b12e1556085c 100644
+> --- a/arch/x86/include/asm/unwind.h
+> +++ b/arch/x86/include/asm/unwind.h
+> @@ -108,9 +108,17 @@ unsigned long unwind_recover_rethook(struct unwind_state *state,
+>  				     unsigned long addr, unsigned long *addr_p)
 >  {
->  	unsigned len = le16_to_cpu(dlen);
->  
-> -#if (PAGE_SIZE >= 65536)
-> -	if (len == EXT2_MAX_REC_LEN)
-> +	if (PAGE_SIZE >= 65536 && len == EXT2_MAX_REC_LEN)
->  		return 1 << 16;
-> -#endif
->  	return len;
->  }
->  
->  static inline __le16 ext2_rec_len_to_disk(unsigned len)
->  {
-> -#if (PAGE_SIZE >= 65536)
-> -	if (len == (1 << 16))
-> -		return cpu_to_le16(EXT2_MAX_REC_LEN);
-> -	else
-> -		BUG_ON(len > (1 << 16));
-> -#endif
-> +	if (PAGE_SIZE >= 65536) {
-> +		if (len == (1 << 16))
-> +			return cpu_to_le16(EXT2_MAX_REC_LEN);
-> +		else
-> +			BUG_ON(len > (1 << 16));
+>  #ifdef CONFIG_RETHOOK
+> -	if (is_rethook_trampoline(addr))
+> -		return rethook_find_ret_addr(state->task, (unsigned long)addr_p,
+> +	/*
+> +	 * The rethook and the hook of ftrace_graph can sit on top of each
+> +	 * other in any order, and more than once after a tail call. Stop
+> +	 * after 10 rounds in case a lookup keeps giving the trampoline.
+> +	 */
+> +	for (int i = 0; i < 10 && is_rethook_trampoline(addr); i++) {
+> +		addr = rethook_find_ret_addr(state->task, (unsigned long)addr_p,
+>  					     &state->kr_cur);
+> +		addr = ftrace_graph_ret_addr(state->task, &state->graph_idx,
+> +					     addr, addr_p);
 > +	}
->  	return cpu_to_le16(len);
+>  #endif
+>  	return addr;
 >  }
->  
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+> 
+> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+
