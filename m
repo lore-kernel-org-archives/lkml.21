@@ -1,65 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231523;
-	b=DLiCN1cXyfGGGlbiTGkLywfKMlGPgsH555dkdbxWVzmxrtSjvTd4POu0Ock4CBzmRW5r
-	 1eQEKL9SdQp2PVyiigSb7hbi08KFhrnMAyCw6DV/A42Qv2crxTFezXZYi0IaQMkz6CKqP
-	 L+QjXz+NwJWeQgPd8E5l4kiyGbYYLC/nbaAhsCzE3qPApPj7ZxonEpFXjAj2cuhTs6heg
-	 /exSZxAKZKdKfiX/hvGIAeg9es1/KRq3lbDDAsqBOKPXY3XkrDKMcVGSa5zjeghKBHFbN
-	 pyVfHesfmWlbatr/tiB6MNM3yHS7ij2iIkG9j4rhw80i0z4/W6a93vLK29HK7XeP5mw==
+	t=1796231532;
+	b=J92xn/qTVFVTYYhZXY8W/hiw9MrcjWjItUpviF2dVFyxPXhvvIh0MdoHQMtumWvz/kiq
+	 Oi8xLhGc/u4vwDY3gCXmODqOHU4WiP1lZJaN/3qnhsGSZDVmvVOVOYKZGXEUrjxJMKYYU
+	 7kcL7/J6icP2pwYUcZIFA2SP2kUybQD+rLO+hkU/5UcRvUj9IkTUDdOJOguJnMoHWWxp4
+	 6K+nDpNHPbT1CLpTW81Daw+k4tFr0jqHlyQ+kWN1PYHOivRshawfi1+Jah9odQtnVHmUd
+	 f/0Es6wM58jg7WxqG6hX3lMPS//wWbxESCLtqG47WT/XTZE6tJK4QPVv4WufV9zEE0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231523;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=6hkX7dY/HM4A8LuXvW5Jk2n8fqRTqWKmVEFg/i/ABIc=;
-	b=kuQXn3+ObTcdvOGs5svkvDeoasHHdTKxK5IL2mk/uS92yzT1ncyHI47facoyMAMzvbTo
-	 XQkGWoUTGsDi6h4C4QPa623ct+jNxPWV2XuKczPPj8im/KO8DAMjGtjki6/yowOwzTSgd
-	 L4fwL1fC6WRABOGROXvdD5iveYOWlHpChyKYNq/VBiasE7nYWDVVZNItiJWj5B4/KDorm
-	 C9hue8lrwZ2sV3XJQP3YEdpnorHSQus10WrN+qW3KIUzqSyM9UPCd7VaHVmi46Zri8QYE
-	 TrpnZhCA2aRC3ENbysWRyd8HkINq/nW5xGpMT4azr7hj/wZpKQ3o5GCugjnKpTikksQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231532;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=pYUVs/Du88F4RvpjlFJR1YyLhB2EIfSuHcYVmBx+NiU=;
+	b=PS+8mBJ5ZivRQIq7l6W7ljTK3rZ/X6iq209x24BHkaTVgH+1xSzd7ISuxBvrVnZfReBU
+	 YFS9Zag1YqOnUHX6yrAIaYtgRXBVy23ctd3dMcLdYPOOpBl0i9+2f4Z2TO+qEDTETVnme
+	 tYe98+bOavnvuxTVaNVRmYK1c3UkkuqGACvsLNaRjmnvLWYd1Ia3tapVxMaq6fEBTLbfL
+	 5FqxpV585FJpfM1E6TIFUuCCeO/W34GtjFrX7ktO3PFgSg+ycrmBRcsdrg3JWo3b4UBmR
+	 CplG+pVn3v8m1liYl3+BxqjpiMeP14I9uGYvp1BekwUVizcEieRLObnQTHq08k8ZFpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="R/A/mwtR";
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTzvWdgj;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36C11606A31A;
-	Wed,  2 Dec 2026 17:12:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36C11606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33D86606A327;
+	Wed,  2 Dec 2026 17:12:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=R/A/mwtR
-Received: from omf17.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 3BD031C3AE3;
-	Wed,  2 Dec 2026 17:11:58 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf17.hostedemail.com (Postfix) with ESMTPA id 127D817;
-	Wed,  2 Dec 2026 17:11:51 +0000 (UTC)
-Date: Wed, 2 Dec 2026 12:11:50 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: song@kernel.org, linux-kernel@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org,
- linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org,
- bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org,
- tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org,
- catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com,
- mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org,
- palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org,
- kernel-team@meta.com
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-Message-ID: <20261202121150.15e37fc8@gandalf.local.home>
-In-Reply-To: <undine-1796219381766788557-2cd50063816d16a4@undined.local>
-References: <20261201042201.3199928-1-song@kernel.org>
-	<undine-1796219381766788557-2cd50063816d16a4@undined.local>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JTzvWdgj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 859B91F00897;
+	Wed,  2 Dec 2026 17:12:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796231532;
+	bh=pYUVs/Du88F4RvpjlFJR1YyLhB2EIfSuHcYVmBx+NiU=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JTzvWdgjHWfDKeRQrHTkEMZiRD0B/ddfW8ugC5gw4BEa4QscdL/RuVVgDPRms5BnD
+	 wIJdOYmEzmVItQb32PAGmuilqrd+VwnHFxLJrDlL+UaFurp+dfeGHw4XcFNnIQuBhp
+	 O4qQ0//kX9O4FMN1jK6Yp6tl0jYEihUuuNp/W/upfRyVVYqJax9vXHiVN6eDuc5czg
+	 CqQa0VOV6DGTnH4Apc7ohC51zRVsOQkHVUJelf5LAH1b8RLq9tb9VwddkrA+SqpbfS
+	 56W12YPOKxPA/kNKJLDVC7AyP0hqEpw5jQl/tQavNcGUFFXLNm2d37Mqc/h3G+bmZD
+	 741OVN4dSXNeQ==
+Date: Wed, 2 Dec 2026 17:12:05 +0000
+From: Lee Jones <lee@kernel.org>
+To: Stefan =?iso-8859-1?Q?D=F6singer?= <stefandoesinger@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Ulf Hansson <ulfh@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Agustin Santiago Isasmendi <isasmendi.agus@gmail.com>,
+	Navid Ghahremani <ghahramani.navid@gmail.com>,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-phy@lists.infradead.org
+Subject: Re: [PATCH 2/6] mfd: zx297520v3: Add socsys to the mfd host driver
+Message-ID: <20261202171205.GB98551@kernel.org>
+References: <20261120-zx29usb-v1-0-b0433258e51b@gmail.com>
+ <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,33 +67,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: aumesp5qus6icxxdr5fbn3zny8wucrak
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 127D817
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/I9orv3ODgPdqgkbrSoWI1G5xtk9eTO5M=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=6hkX7dY/HM4A8LuXvW5Jk2n8fqRTqWKmVEFg/i/ABIc=; b=R/A/mwtRaBdvyU+cB4bgKAi7sEfgEFxV/cX6dEK3ImUozcE4u/ntn+bSTD1WnQY5tNjHcgdz9Ray+iF5vS4CY85RJhIR5jDifnOyaq2cDXGGbAaLjuS9QqQ44wocYU4aYkyg7+/kJNi1STnYrKkGVcLOaLlHHC3FaU4dE8WVG48=
-X-HE-Tag: 1796231511-709100
-X-HE-Meta: U2FsdGVkX1+QVsedUy7e53rD0l1D/CsVDsU7yPgYE/X4cAWVBK+siMt5RBvzzB5h6F1jLvBnRzlsjz2GIZ66AGEc5sObykStFZ6u/3dDNXZh6FMhZoiblTkdvBoLxfOT0pluCJHesDGws54gh0QGPsOmER/ZqACJghBr4OdV8KHPBDe/1hif8URNPegVHuCnICOcJgnpIDePwsi7kCXM8mKLsIuNB18KCwR0AgkRSMB+/ISCW6+vOLpIr+ik357Imx8OcLOQEkKsiLOVxxwqKfyPYla71TmcdjTerSrhwOp8d0oGKVuUDfwiWJS1LzDUcQ0UnjDQKGwtcSA2jFETtKAbayFNf8u1
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261120-zx29usb-v1-2-b0433258e51b@gmail.com>
 
-On Wed, 02 Dec 2026 22:49:41 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On Fri, 20 Nov 2026, Stefan Dösinger wrote:
 
-> More importantly, there is a structural maintainability problem.
-> It is impossible to know in advance whether a `static inline` helper
-> function will actually be inlined or generated as standalone code.
-> Unlike `noinstr` on x86, there is no compile-time check tool
-> (such as objtool) detecting - across different architectures -
-> calls from a function marked `notrace` to a function that is
-> traceable.
+> This patch adds the parts of the zx297520v3 socsys controller, that can
+> be exposed via established driver APIs to the MFD host driver, so that
+> drivers in the respective subsystems can consume them. For now these are
+> a reset controller for Ethernet and maybe more, and a power domain
+> controller for USB, GSM and possibly a cryptographic engine.
 > 
-> So, I am opposed to making global semantic changes before such tools
-> are in place.
+> Signed-off-by: Stefan Dösinger <stefandoesinger@gmail.com>
+> 
+> ---
+> 
+> This series does not contain a driver for the reset child, as
+> implementing Ethernet is beyond the scope of the series and needs other
+> prerequisites (namely pincontrol).
+> ---
+>  drivers/mfd/zte-zx297520v3-crm.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
+> 
+> diff --git a/drivers/mfd/zte-zx297520v3-crm.c b/drivers/mfd/zte-zx297520v3-crm.c
+> index 7c29a860be3f..3d542e3dd7b8 100644
+> --- a/drivers/mfd/zte-zx297520v3-crm.c
+> +++ b/drivers/mfd/zte-zx297520v3-crm.c
+> @@ -23,6 +23,7 @@ enum zx_device_type {
+>  	TYPE_TOPCRM,
+>  	TYPE_MATRIXCRM,
+>  	TYPE_LSPCRM,
+> +	TYPE_SOCSYS,
+>  };
+>  
+>  static const struct mfd_cell zx297520v3_topcrm_cells[] = {
+> @@ -42,6 +43,11 @@ static const struct mfd_cell zx297520v3_lspcrm_cells[] = {
+>  	MFD_CELL_NAME("zx297520v3-lspreset"),
+>  };
+>  
+> +static const struct mfd_cell zx297520v3_socsys_cells[] = {
+> +	MFD_CELL_NAME("zx297520v3-socsys-reset"),
+> +	MFD_CELL_NAME("zx297520v3-socsys-power"),
+> +};
 
-Could simply add a config to make all inline nops. If you really need
-something inlined, you use __always_inline.
+Where are the drivers for these?
 
--- Steve
+>  static int zx297520v3_crm_probe(struct platform_device *pdev)
+>  {
+>  	struct device *dev = &pdev->dev;
+> @@ -77,6 +83,11 @@ static int zx297520v3_crm_probe(struct platform_device *pdev)
+>  					     "Failed to deassert reset control\n");
+>  		break;
+>  
+> +	case TYPE_SOCSYS:
+> +		cells = zx297520v3_socsys_cells;
+> +		num_cells = ARRAY_SIZE(zx297520v3_socsys_cells);
+> +		break;
+> +
+>  	default:
+>  		return -ENODEV;
+>  	}
+> @@ -88,6 +99,7 @@ static const struct of_device_id of_match_zx297520v3_crm[] = {
+>  	{ .compatible = "zte,zx297520v3-topcrm", .data = (void *)TYPE_TOPCRM },
+>  	{ .compatible = "zte,zx297520v3-matrixcrm", .data = (void *)TYPE_MATRIXCRM },
+>  	{ .compatible = "zte,zx297520v3-lspcrm", .data = (void *)TYPE_LSPCRM },
+> +	{ .compatible = "zte,zx297520v3-socsys", .data = (void *)TYPE_SOCSYS },
+>  	{ }
+>  };
+>  MODULE_DEVICE_TABLE(of, of_match_zx297520v3_crm);
+> 
+> -- 
+> 2.56.1
+> 
 
+-- 
+Lee Jones
