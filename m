@@ -1,75 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=85.214.127.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233043;
-	b=MdiMHGlPxhCWArGQmP1aoJJRrKVpcdZHmY1MwWuhulp/ix/sX+Q7sxuEYpMf35kQOoMW
-	 NyG4QXwYFs1yB16Z9RbxuwmkGfppgLIbWCCevGyG7xGWdzkXOo5eM2L9A8lzoBOW5fC8m
-	 7oKG0Q6w1BN40FbKcciJcFxJvKAfvJ16H+UDlGeMtYfZGEihKKn4HhUozFelrV3t9mjy/
-	 FaBONymT+kIR/GLT2kNHpef5TCx3xW6PP18kMm0VJVOU5b3udJ7QxVNbD6Sv7Nj/Z/3Jd
-	 HtNqSM0tx9orONRl0ix7oPeoa1CqbBBu8an9uYhoO2OP3yzoHcHEt0ub8oZkJc3Q62w==
+	t=1796233071;
+	b=ASOHgePO71Ao6RVlGR2EGvq/09jcMdNKa3KElggRGercQ6EkyQOxMO4X/tkV2Zd5WA5a
+	 qwxzwikr/f2bVA6bVP6XizOA+b1QiKtlVA3cZRlM3ZXeUq0ks4pSUtB63Hm0nnqjaH1pW
+	 1vU4BZzC8/bj/wnNC8M6dr6ut68QRfsQNZGCfVf3Ct2ZoxLE/0DOggsIgs+RxflPj4rSt
+	 cwgp3gylZf9lqpTqHwIQlhj9z387yfAAzdR9HV38XGePKJAShnlhVJo1I7gJgPZJnCE25
+	 GCpjwue6MEIExBkuRapX7QYznszEVBN8v5BJ7/tEC714RfoUBGrFpklfLU0bzK4LuvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233043;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=NYGv0xumUBCwRinQWBaGhsQXzMFlGxTRnP7H8PwcV40=;
-	b=TAYMwur81Zng4alpUdX4UmOCb2amWoQGfnCATJSEEKAyCxbXjdZ11kxMlT1+PlBr0cAZ
-	 yvFjEURPnp7UDR95TUslY6uirdMM+OCLr0ToI9jzXDIqY20u0TuvAN//Y6yLFSWznRT7t
-	 XR3O4+90X2lxvJ+TzyJWeGJYawVEX2SycgNKO18kssvDfLu/YMyd2wfraC7Muyqt75IAo
-	 Hibu38QgaFEOiRpJCGI56Pv3CfP0zkYhZsDuNXr1o+mNoMiJkWWFBHCveHoNw9cI7tY1G
-	 vYzjbd5ZLWYNwvBM2rl9lMsa1vo+SsU0X95rZgGprTnASj+b1zdD+SXNhu4xe2/D+hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233071;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+	b=Mb99O9PGD223F+XuYB+pLKoAAZYz/bP8ItWuRn1szl7bje1rMH0DRbU79BRi7FoAtP9k
+	 oMvz6jd79xe5PeeEO+eWwH+SGnQxYDbNN/SL9jGRjVFk/Gg/SiFIq3yP/L5MXo3lOvF8D
+	 rItcO17LSBZTgzznRNufk/GsQ7q7Kbsp7TzAY4fS8JIm3bzqiIqqWnfs9hsHIMLz3JmaF
+	 HobuOb1bQKW2z13GD1mCLWgrx7nllr+Kn3Z1EkUmJKf+oVRY6bOGRw9L+itkguw0Sdnpf
+	 mgQRt6aWlHWXiqEmPYeauIEM1/7mNlATKOmRcRyMFHuP5gfTEo2hdTgef+HtVI01leQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=szelinsky.de;
-	spf=pass smtp.mailfrom=szelinsky.de;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=R+KPpuAL;
-	arc=none smtp.remote-ip=85.214.127.56
-Received: from szelinsky.de (szelinsky.de [85.214.127.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linuxfoundation.org;
+	spf=pass smtp.mailfrom=linuxfoundation.org;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VwxSFcXR;
+	arc=none smtp.remote-ip=209.85.210.54
+Received: from mail-ot1-f54.google.com (mail-ot1-f54.google.com [209.85.210.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8E7B606A325;
-	Wed,  2 Dec 2026 17:37:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8E7B606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=szelinsky.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=szelinsky.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3B74606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:37:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B74606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=temperror header.d=szelinsky.de header.i=@szelinsky.de header.a=rsa-sha256 header.s=mail header.b=R+KPpuAL
-Received: from localhost (localhost [127.0.0.1])
-	by szelinsky.de (Postfix) with ESMTP id 248A7E83854;
-	Wed, 02 Dec 2026 18:37:16 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=szelinsky.de;
-	s=mail; t=1796233036;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=NYGv0xumUBCwRinQWBaGhsQXzMFlGxTRnP7H8PwcV40=;
-	b=R+KPpuALu6YOkwCh6M/H6gct9QsmxDA2fEYf1ekQFmh4DaUPSJeBRL+VdHDOjd1rxKaYe3
-	bLSttrFAKFduadRVEm+PqoPONuYGgo34fftN7gnuL5MNGSlz8m/cRUGuu8MJGX3Z+Is1AN
-	xagKx92EbJrlywI/MM6kYTmIHrEATGVhbiEybPRqyx9hUSEnIQik//x9WrJxR6dpJaQHtO
-	cMjnXEQ1v5rcmSF/8wYa6Ihp49cchnJBgnuA3pytjJGT65BgnNkF8Nq/nTUdSfnUDR9cpC
-	Ff+Ap+QyEFInD+itMt196LtCEHsi8n11+d24bi0FVbfmyoPi5vWF4QUxA3c5bw==
-X-Virus-Scanned: Debian amavis at szelinsky.de
-Received: from szelinsky.de ([127.0.0.1])
- by localhost (szelinsky.de [127.0.0.1]) (amavis, port 10025) with ESMTP
- id yBgjyqitB1on; Wed,  2 Dec 2026 18:37:16 +0100 (CET)
-Received: from p14sgen5.lanhh (dslb-088-070-183-026.088.070.pools.vodafone-ip.de [88.70.183.26])
-	by szelinsky.de (Postfix) with ESMTPSA;
-	Wed, 02 Dec 2026 18:37:15 +0100 (CET)
-From: Carlo Szelinsky <github@szelinsky.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	=?UTF-8?q?Marek=20Beh=C3=BAn?= <kabel@kernel.org>,
-	=?UTF-8?q?=C3=81lvaro=20Fern=C3=A1ndez=20Rojas?= <noltari@gmail.com>,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/3] leds: class: Fix the LED name in the debug message after registering
-Date: Wed,  2 Dec 2026 18:37:08 +0100
-Message-ID: <20261202173708.207875-1-github@szelinsky.de>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-239056@kernel.org>
-References: <sashiko-outbox-239056@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=VwxSFcXR
+Received: by mail-ot1-f54.google.com with SMTP id 46e09a7af769-84a248254f4so7713715a34.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:37:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linuxfoundation.org; s=google; t=1796233069; x=1796837869; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+        b=VwxSFcXRc7QiivAHeYTmkESO8e98AWG35c6iBUgwKCkxmbSFIrEnWacZOu1Y4B36hW
+         eSv3om0RgVjzSP7mgIz6vTQB5QXy4qVOKhSROrGUYKTs9v5vrd8ogu2DB+Dwy9wMwWat
+         Brj6+pTyqQjp6eBr5JNdeznSmSKZ3n7zdYD5M=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796233069; x=1796837869;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=fFL1O6KUVbehrm1jQC7N/adLY83cbOPMdoxSDqhlq1Y=;
+        b=rkSKblyDxotx1B9Az2wi9yTHaxRLrYc0KgkKvgzBsaPrF2YFtQTbXr/wLF7dNlZ86m
+         xmo1a4JzvQ4nkcvfIH4PiDDPuNAw05sA5ya+QHgQXNDTe2S88kbOKp/SnK0UFqwOOhCh
+         BASKvoxuj58ryiWWNJPEIgim97D0Jokzw2cXisIx6I3p/NihmpGWE7Gl+J3JemLb5LUc
+         qWmjYbjO7Z2MSzi6wzZmE47jwYf7jaDSalciVpSSYzotpbniwGEWqL1rf+S1l8oIj0t0
+         bVHlluFxKWwDOsmm+0PlSssbDiPQUSmUBEKPK4SNl31oW7eLg+6BCb6PWpnl59w7ahrF
+         5gOw==
+X-Forwarded-Encrypted: i=1; AL+hErFer+O8Oy/Sr7r61mJ7s4f8x2A6gD/mb3nWmZQPrrCRUyh6d5Z5i1+2gCAuzVZSxmQ+RnshD7ljDAcdZSc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8m054cSAOy6JTVlwOsb9MCM+73mXnJyEgozYXWWMk1R9tbXCf1
+	FeEvxMuwGtjshfz2I/bvZEiSgxO+Okvvfjjvn5uKPOOq5yBVhwhYhtVyowrgw7bAZJwGup1usNs
+	2EvxPvHs=
+X-Gm-Gg: AZFdTZdcAGN/DtX7IeFJ93qS7f/K4PEFjfB3pQOFa1lBOEruF3heWVSiiSCgGZgseJa
+	us+i+cccPI9GxsUPKmDqhBMI4H4ulriQuH3zdJ5gzxqAe57vknFAxknWti7Wh35vcrvwZzux+qs
+	ug2byNuuvmPVxcD+Wi0/nfZdo9+FtYZcZrjNQnuxnDhnnx5mm+KNzcU6EO45WZHJP63dZJFvNEd
+	YIWNvZJpIpNwqL7TAMqhanbg/G25PDBnzPAkh/zIH85ShSFLB9+Tfu7ZmszhqyELrc+j/G1pzTT
+	/rWz80VlCw7onPCW2VXpi/F9yOzRGkVpI1dy22HgiaxA9dgcVXZ1ds3HYRZF04UlI4N/BrbZNYD
+	eOhK3Or1IXpPwVlj7cFUBbiuNyRu90gxxEXQBWOZaWWxk+toBluE7ljc4yLinUtOhtRwUjl8H8f
+	cUuzAlpYsp0UnmrakjuTo1+ySQ+x8R3dV6JinHBvciOTSYfFs9CoEZaZdyLGA1iOonODfmqiWn4
+	gO2nmbTWo4z81oGpbZTDEclfQxa9o6PwTpCUJZOYIx/fdBBrrdYogFgiYU0qrt8nFjEiVgjZdBk
+	hl1pmjrEwaGtuRBCgNkpOHUnLUvpCOezYS2tjic=
+X-Received: by 2002:a05:6830:2309:b0:7f6:ec23:7956 with SMTP id 46e09a7af769-863152f7039mr44215653a34.2.1796233069627;
+        Wed, 02 Dec 2026 09:37:49 -0800 (PST)
+Received: from [192.168.1.128] ([38.15.57.99])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-86316910337sm28533173a34.23.2026.12.02.09.37.44
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 09:37:49 -0800 (PST)
+Message-ID: <7f316b69-1910-4ec6-87df-0be4db05e362@linuxfoundation.org>
+Date: Wed, 2 Dec 2026 10:37:33 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,14 +90,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] selftests/ftrace: Remove non-existent CONFIG_RESERVE_MEM
+ from config
+To: Steven Rostedt <rostedt@goodmis.org>,
+ "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Shuah Khan <shuah@kernel.org>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-kselftest@vger.kernel.org, Shuah Khan <skhan@linuxfoundation.org>
+References: <179547315291.329986.16935545207857031949.stgit@devnote2>
+ <20261124091833.3c3d705d@gandalf.local.home>
+Content-Language: en-US
+From: Shuah Khan <skhan@linuxfoundation.org>
+In-Reply-To: <20261124091833.3c3d705d@gandalf.local.home>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Sat, 28 Nov 2026 21:56, sashiko-bot@kernel.org wrote:
-> This problem wasn't introduced by this patch, but can led_trigger_read()
-> call down_read() on led_cdev->trigger_lock before it is initialized [1]?
+On 11/24/26 07:18, Steven Rostedt wrote:
+> On Tue, 24 Nov 2026 07:32:32 +0900
+> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+> 
+>> From: Masami Hiramatsu <mhiramat@kernel.org>
+>>
+>> CONFIG_RESERVE_MEM does NEVER exist in Kconfig. The reserve_mem= boot
+>> parameter and reserve_mem_find_by_name() are built unconditionally in
+>> mm/memblock.c, and persistent ring buffer instances via trace_instance=
+>> do not require a separate Kconfig option either.
+>>
+>> Remove the non-existent CONFIG_RESERVE_MEM=y entry from the ftrace
+>> selftest config fragment and the boottime test README.
+>>
+>> Fixes: e666e6528359 ("selftests/ftrace: Add generic boot tracing test framework")
+>> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> 
+> Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+> 
+Masami, are you taking this through your tree or do you want me to
+pick this up?
 
-Right, but this is not from this patch, and it is already fixed in
-for-leds-next by c7536e916bb3 ("leds: class: Initialise trigger_lock
-before exposing sysfs attributes").
-
-Carlo
+thanks,
+-- Shuah
