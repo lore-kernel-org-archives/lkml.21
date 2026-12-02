@@ -1,98 +1,104 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246918;
-	b=swz3WL9PCw8UZ9jrATgpAYpLosMPZR1JjO8OaumDD0BODyxeOozgItA1XLBBxOP5C4Fc
-	 KMVAXeoAFx420zI0HLMFnR64CIzEeaRrYsMOT3QsvAc/3Azm7MXCs5+HL658WPmylgtlT
-	 +p+3oY1nceU43gjLxzX/JBDZ674mpveNMbkMzSBQsXU5BAEjZFMzaIoLsBcwrQcz9ko2J
-	 Q2DLdjvdH0LKuBWIrcsUpZw1IqQvj3TLK4sWq306vg5mzD1EA2iZfCMSams3pzbI77zSn
-	 StlFstXNjQpLlaZC2Lsx6jPkGAd+I/3erurEchNderCttybh5kd1BKmnfrey+gD0NLw==
+	t=1796246928;
+	b=CFZ+csaJbK4gmZLccPhBl4twqAPcP16brjM0RbmyL7gKDMppNPYkL1KEwYJx+2Tw9tFt
+	 FQl7kijvBa0s8wJuEAAaUQ9x1BVytSBbrRUjBLnm+W2dzfz6C+CcV/Pr2zL4BnJi1qTWn
+	 oV1KF1gWwQzyoIfJLivEJpxYrC2bkjKREfebvKtjZvV3hJjHvKkebRB9Z19+QDCNxu7hP
+	 5Z0Nny/zoKYMn48KzEnE4qG1DA3nBsymFsnAKbDEdmh0t5ID1SVjT2bFrml5JWG05Qvzo
+	 wj4JluU/Vjb8Rt97dE+WlxkVa5nCuaElB9lWNFS3/+vySW6dWCJwzwxh7hzPC5/txWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246928;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=0kGzKR5c5Y/5hdkPgSTssq5XehHAnfR41JGYw5+5GQA=;
-	b=x8V0oGpNlErawJMDWQWI6KCuFLcT2gCrSGN5/zvR6v1Yy4qgFjEIb/PPAdDCud9KS2ty
-	 b/lbbuH8Ql/VjZioYQ68T4ygZ4c4KDllYBnWuNuCozlD+DyUjgXLmhsLpI+Uv07gI3Bax
-	 4440abZwuOAtY8FGGxtsFIg0eotNynAnK4uadcL1Y0VfPX0uf70klOgYQ10qQnCseQXJV
-	 LhP4KANRzaZrLKG1qJCF6tvcw7LlHxvreIEP/h91d5tYacJp3NghKQ4tpbGjei7T+3PNq
-	 KBm9zdZEgohCtrHNK95PlCcdtwFDoEk6zW/R8FcwzGW65LdUrrNILZ94e8rzRwaL5BA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=4u/J+qpPnKdHrBz8vz8ftbE83ej1C7At6HBzaqmSroY=;
+	b=a1xlUQF5uhdbSrl/gp7v/dWdykpFzVdJnvX59tNoFMDms/UKZ4TjwQ2KZ+8TzLLfyHR4
+	 ntmthBx6ePaGUllnuGiV1DZVoo1CO8HV0Zd0howVN/VgqM6zUqY1Obetaojik1t/uvRZ3
+	 L5GQ/USpbGC1TFGFmDtiiGVDsloua1Pwbt9mTktNDMYkxr79v31ur1IP4K0qLmRsS5Mnq
+	 r6Fn1daq/IdzEA93DHu3rk44wjvz1N4aMDFizX7LgFKVXwDdbtPOuAaDLnRx8Episl6wo
+	 Hr7Rk+Tsg2UOaZNKK4EnWdj5TbgFXJdHgv3PYyA/ZVrLGMSXxAtb6amV/8KRqd7Cnzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UXemscwb;
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1OOjeih;
 	arc=none smtp.remote-ip=209.85.128.43
 Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BC6606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:28:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45BC6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5F39606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:28:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5F39606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=UXemscwb
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so105836215e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:28:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=s1OOjeih
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a207b02a2cso97844465e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:28:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796246917; x=1796851717; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=0kGzKR5c5Y/5hdkPgSTssq5XehHAnfR41JGYw5+5GQA=;
-        b=UXemscwbq/k/7qSVRTsi3G4E+VT9uLo8IhBRmarztoni76iw/QPrMwUUgJNcuvlBzC
-         nRiT0gtu3h7vqip7BNlIzP/07R8eJcOQETzQfu1QUMZoLnE9qIqlmqLaYI5/BvmOUYOP
-         O4qDhKq/NLP4uqsFWpefk8h/PQ4Pw7SD2Pc/YHnTKllk7wIynDZ7+m1L1kv06s6m5TUZ
-         RLMw4mk5GHrpFIHImse8VdrUG8yCuka4nElqg2lUus+SvviNGZJTzIHna+3XHmc9LB0B
-         aJTPX2CBNPc0Kt89U9YNNGifh7Sr3Piipfu94goq63PF6i04GQhopsWKdIAWM3P74LBc
-         MJXA==
+        d=gmail.com; s=20260707; t=1796246926; x=1796851726; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4u/J+qpPnKdHrBz8vz8ftbE83ej1C7At6HBzaqmSroY=;
+        b=s1OOjeihYsOw54VDSb/Y/hJdRzsZ7z9wUb1fqnvd0BpMkBNjSrTxr9vkCNdVBODd+r
+         9K1GytsHRJnsmqLS2mXAHVE0mGWniXeiNao4/p4rE3VQE+YEiQwfU0XgVAexKuvWK8PW
+         KyHdymA/ugByore40Lrv7t8lsSLNb2cml0yDTHmlorHvci7Dmch9oI33a7zeZLmUWy+J
+         d/wjLdhyfyK2Vkn7iecOrgeaUD6its7lFKriTqBpu4Q9ZgSASg1rm2Ge/pFfgzY0xmZR
+         wKF13IwQIgGnXMdVGzvHMbeeIS+xPHGuOVidCIGcWacuKA1e4g+UVUNUf6CSK8PxEeMw
+         ZlBA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246917; x=1796851717;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=0kGzKR5c5Y/5hdkPgSTssq5XehHAnfR41JGYw5+5GQA=;
-        b=Tezq/hkb8tr2Slmo9CrcnTcAVYrOz4sEACpaST0eTaz7VMxOGaXhzDoYBnTy5gTBh6
-         YNDd6WMQI0fA0jCdJswQ/2V1cZgtylQ44DQD1g2y15O0pNOxNEnuSAin4ZJo/tqPAhH/
-         ociUfhY44Dx45Uhu/Kd7zBvlWXsex7Q/pgk9yI4oAE4KbfF4SvVn6qxfs02WpsrmoaeF
-         7m2XsIXb/x03ApzSUDDAA+bUKj7RRcxR3UxBo0zSVN8FrfoRI8RxEwH6MbfnHTsNh/5I
-         M3yz4pUF5yRyoBBGCd3keGLydpYP8QMMPJkj8qESzac9aBpGWxpQU7skeseHFg5LtqD2
-         zP5w==
-X-Forwarded-Encrypted: i=1; AL+hErFxg0+1iX2Lg4/XjDKz2h57JFRzPV9jZ7ckAkgDwZVZg1CVKC0sJZMlf+OwQKvnMVlfO1au6AyjTyvUbcs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+Q0JirmwgzTv7Dxe9bBcOtOImXrgtRG6JasLKEWrMO5U+FoSf3
-	P/9QZwlFRDYbXdorT4GGUo+nE9EN5/7UYDAgZEqP08L4Fs77iP/SF38GWDBkOtCnBUU=
-X-Gm-Gg: AZFdTZeYw0QVfJzgy/pyuTj1z+lzpkpCvnVBQ0eSgkU1gpMO/kNq87ZIJsuGG72Dbsg
-	FSoGxDqPXdaXImG6kuhEuKbrXNRSxNGSVyBhtgIXMLg5QKGLTZw1XfOaZ0uehObnrXQghdd+wZc
-	joEYRy4GzLEOKxrkyYFYQ20A2OgtzWP5OsI6MSXZCUhLdd9ai5koloTf08MA+BrKjOq/3ed2ObL
-	7ZWroui7d7BybfNlrFUY1KDfeayspB/1Jxa4a2IuYRTuQo9gVdxOUyxynp0Ma5IIF+N6vPYWpzD
-	2OtNv1hKXNB+xFU7YXThj74dL1ORhyMFf5fCMpXq7ReHTPK1iAK+M94h2n2cpgbCPoY4nrs9v0s
-	1HyMny4oXNMegUtDyUPpSlQd4QOJLMPV1dUkAY4U/DhN+/Cp8Y/Vu+oZwvB55l5dbFY1mvXrOVs
-	OYO4S/MAEB8joTY/nKFlO0JJJ44YtOUvpK+Mnj/5d4jI9aPEYgoI34gJfqtBezgwoc4su7aen0s
-	+qzj4QiMvlg0qcZp7KxChewhd2PLFkLVt+cQVFcr3v/OalO7Tg1Q1SfPAhJWr43EOSzqu+O/dtB
-	rIo1URyMzXv/QBeOkXYiPLZjpdpd4QVeJTxJ4c4=
-X-Received: by 2002:a05:600c:1d86:b0:4bb:6a5a:7824 with SMTP id 5b1f17b1804b1-4bb8892099amr871415905e9.30.1796246916603;
-        Wed, 02 Dec 2026 13:28:36 -0800 (PST)
-Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a2f98sm17598715e9.9.2026.12.02.13.28.35
+        d=1e100.net; s=20260707; t=1796246926; x=1796851726;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4u/J+qpPnKdHrBz8vz8ftbE83ej1C7At6HBzaqmSroY=;
+        b=cXCTh/Mqf+4NDEylTUWlE7akkP1qGq+nkAjxFqNpYypmnaKsGwEkVR/NKI8iYlu+6l
+         ru+fUBhLoAWtUJATX/PE7eNJ6+L4OzJFYRkOzkeSoYxeACdEnNB7TV4uQaPX/kiZ34op
+         rhZXojLnt3kevYwHwBxIRXEuKtX94fwNU2gy1CUhz7xrkB1CxggcolzbgLm7IpEIJWH6
+         0dpcGBhx3PZ+aWYh6SgdHvYagaABoNKeAafE3PKSt3rn9suW1o4LIOmU3klLq2cTK+Lj
+         Pmm7EJwp0JnEbucSUfYyUQIZ5eu4uVd+d4R+zScVdVTD/lJOe5d2/Nd7Ic5p6xctY7JF
+         rEZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHV4rTncMghSNO7FqmYfAAXkRJYFg500/pRxBadO6s543urizzinS5EjtRu9/Jpu0z7N4E3O1oHdvDuoA4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bxy4bDAH0r/odLddltfMihfu4roGji7q7NwL7y5BoVWf/fRKz
+	dSeoZYcDc4brirLL645iFbP59rWIpzid7msAcBoUZosrL1eem3nlSCNi
+X-Gm-Gg: AZFdTZf2/ujdCkaO8VGg3GdxgRXjAU3xSV2X8HNa1iFG529ogUSVehiCrACsfbwmgvf
+	4WpjIpQN7dBvPpOXsKOuTtmxuA/yZBpZef2lHIgoU9PHI9grFf3UPbK12qZQy5gOHUvdHs3q0Yx
+	nWDOWlYBbnTuOEvzPxmaSM/Od63eEOnPkR7cCd58N+vwizGP5k9k/0BOzvdO5LbP1krAZSRz7h7
+	iWM5TnM0qKPceuSViibu7j/UKxM6wQpV2XCpx1XdIG36I8KeVRW1GNwbcoG22Y4SHXSgqDFO4C6
+	PlRL1Q/d14aclVdIURgVnjs53pdll2G+Xat9IxT/eEok+fWb2zG/+CrIok3hTPJCYRx3XgmUj/e
+	SSjv4W5bzUh0t6pBOmubo3JWWs/muo3yUdiztFpHi72nsDDnzkt3ovUY8p9zoD6Q+NrinLyPlyq
+	3cS95ohn9eJMST/BhjGecui7a3Lruty7HlI4syxlah3f75idWcSfd+qrADRLQYU0R9aCn5ndyFd
+	ATkYDo47WhzrirTVg5ONK1f31ZOIxfoqPAmhIGgffaWNf1VFSHZcAM+MMsNfL2J3TQ1he+yPoKY
+	V2JVYKrKcDSZ3ugWvpYTmF7X/jwM7JXpmXRYRSO31Lu/uCUEcE+VDvkxbrsuPmgR7dsTdppAd1Y
+	ToNxFfT0gZ3d/8IoI1/g5HV/WOxmLTR8Ko1kpnopcxfLI6JcUvFOOI/5OgUcxoAGmzcBXKfKnYt
+	Y31utA+iDdg8ct
+X-Received: by 2002:a05:600c:1d03:b0:4bb:6118:4f57 with SMTP id 5b1f17b1804b1-4bb888130cfmr933938955e9.18.1796246926108;
+        Wed, 02 Dec 2026 13:28:46 -0800 (PST)
+Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net (lfbn-ncy-1-251-132.w83-194.abo.wanadoo.fr. [83.194.94.132])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00daf7fsm16659225e9.13.2026.12.02.13.28.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:28:36 -0800 (PST)
-Date: Wed, 2 Dec 2026 22:28:34 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: Joshua Hahn <joshua.hahnjy@gmail.com>
-Cc: David Hildenbrand <david@kernel.org>,
-	David Rientjes <rientjes@google.com>,
-	Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	LKML <linux-kernel@vger.kernel.org>, Chris Mason <mason@kernel.org>
-Subject: Re: [PATCH 01/10] memcg-v1, oom: do not sleep in worker contexts
-Message-ID: <axCNgqe_sdvlbQFk@tiehlicka>
-References: <20261202095450.296675-1-mhocko@kernel.org>
- <20261202095450.296675-2-mhocko@kernel.org>
- <20261202191536.565275-1-joshua.hahnjy@gmail.com>
+        Wed, 02 Dec 2026 13:28:45 -0800 (PST)
+From: Romain TISSERAND <romain.tisserand@gmail.com>
+To: Chen-Yu Tsai <wens@kernel.org>,
+	Maxime Ripard <mripard@kernel.org>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Samuel Holland <samuel@sholland.org>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	dri-devel@lists.freedesktop.org,
+	linux-sunxi@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/sun4i: dsi: set the connector orientation from the panel node
+Date: Wed,  2 Dec 2026 22:28:42 +0100
+Message-ID: <20261202212844.3032693-1-romain.tisserand@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261101203406.1360656-1-romain.tisserand@gmail.com>
+References: <20261101203406.1360656-1-romain.tisserand@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,92 +108,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202191536.565275-1-joshua.hahnjy@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed 02-12-26 12:21:55, Joshua Hahn wrote:
-> On Wed, Dec 02, 2026 at 10:53:54AM +0100, Michal Hocko wrote:
-> > From: Michal Hocko <mhocko@suse.com>
-> > 
-> > SVA device faults at the limit of a v1 memcg with the OOM killer
-> > disabled can leak a css reference, or cause a use-after-free of the
-> > memcg.
-> > 
-> > handle_mm_fault() enables the memcg OOM handling for FAULT_FLAG_USER, so
-> > a failed charge can leave a css reference in current->memcg_in_oom. On
-> > VM_FAULT_OOM the caller has to drop it in pagefault_out_of_memory(). But
-> > iommu_sva_handle_mm() sets the flag for faults that it handles in a
-> > kworker, and never makes that call. The pointer stays on the kworker,
-> > and fork copies it to usermode helpers without a reference:
-> > 
-> >     kworker                            usermode helper
-> >     =======                            ===============
-> >     iommu_sva_handle_mm()
-> >       memcg1_oom_prepare()
-> >         css_get()
-> >         current->memcg_in_oom = memcg
-> >     call_usermodehelper_exec_work()
-> >       dup_task_struct()
-> >                                        handle_mm_fault()
-> >                                          css_put()
-> >     iommu_sva_handle_mm()
-> >       handle_mm_fault()
-> >         css_put()
-> > 
-> > Fix this by explicitly avoid oom_disabled path for workers. This would
-> > simply fail the charge and bail out without triggering the oom killer
-> > same as if this happened outside of #PF handler.
-> 
-> Hi Michal, I hope you are doing well. Thank you for the fix!
-> 
-> This was a fun fix to review because I wasn't entirely familiar with how
-> v1 handles OOMs when the killer is disabled, so I got to learn about
-> this mechanism.
+Hi,
 
-Thanks for the review. Yes, this feature is quite tricky because it has
-loose ends quite far away and a unusual worker context change while
-sleeping inside a worker makes this hard to spot.
+Gentle ping on this one, sent a month ago. It still applies as is on
+today's drm-misc-next.
 
-> The fix looks good to me, thanks!
-> Reviewed-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-> 
-> And I also reproduced the issue and saw that I would get a KASAN
-> slab-use-after-free before, but no such error with this patch applied.
-> I don't have easy access to real IOMMU or SVA devices, so I wrote a
-> module to exercise the path that you note in the commit. It just
-> mimics iommu_sva_handle_mm().
-> Tested-by: Joshua Hahn <joshua.hahnjy@gmail.com>
-
-Yes, this is the most trivial way to trigger that. Thanks for trying.
-
-> > Fixes: fc36479db74e ("iommu: Add a page fault handler")
-> > Cc: stable
-> > Reported-by: Chris Mason <mason@kernel.org>
-> > Signed-off-by: Michal Hocko <mhocko@suse.com>
-> > ---
-> >  mm/memcontrol-v1.c | 3 ++-
-> >  1 file changed, 2 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/mm/memcontrol-v1.c b/mm/memcontrol-v1.c
-> > index b7f286888507..f2391eea4e0d 100644
-> > --- a/mm/memcontrol-v1.c
-> > +++ b/mm/memcontrol-v1.c
-> > @@ -1100,7 +1100,8 @@ bool memcg1_oom_prepare(struct mem_cgroup *memcg, bool *locked)
-> >  	 * victim and then we have to bail out from the charge path.
-> >  	 */
-> >  	if (READ_ONCE(memcg->oom_kill_disable)) {
-> > -		if (current->in_user_fault) {
-> > +		if (current->in_user_fault &&
-> > +				!(current->flags & (PF_WQ_WORKER|PF_IO_WORKER))) {
-> >  			css_get(&memcg->css);
-> >  			current->memcg_in_oom = memcg;
-> >  		}
-> > -- 
-> > 2.56.1
-> > 
-> > 
-
--- 
-Michal Hocko
-SUSE Labs
+Thanks,
+Romain
