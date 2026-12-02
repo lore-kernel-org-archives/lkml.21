@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.40.28.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.31
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238265;
-	b=JDSIfSCEQyeFqYOFvQ/FBOBVpq4TvusOHzYcxOHV+BAkq1UnUm/go+Y4hGaVM6u3K70f
-	 5r0Svuhfq4t186rEZcojr8bGI8WJU5GfDuaAapAZM3Po1MLR6qN3YEBR5jC46u1iYzSZH
-	 eYprYFc4YDKd/WJ05GxkCvyE7/zqYJEx+QTzlGcfTNFoBQphpYxyiupTAKvN1zlSaC9N9
-	 ngZbqHj++38GbPuZsIjODM831SyXYLMYpjcCZz5qFqGP++GBlhAHHNMk4lzZk3qvNkxQB
-	 7S+Qa4PQ/CH5uJq1Kmexwo6nGo8+RQH7acsV2LAoVJsjT36A1z21cDUKlZR6toqPZFA==
+	t=1796238274;
+	b=2HTuJtMxU9JegbhIYJyqJI680ko6uVga8n2L4/HzIkf9uwDwQk6kViE+5cI+AvezrMYA
+	 IhV+uG+XWzShskYCmIiKDH8wY8tN6F0/6OsNsVvO+UcsrJ0EDOEfxSBk1/XJ4898rU/MZ
+	 K9fKg/orD0hsbEfblrI7qqqI671OrTOSSRG+pH0kI8gQoBZMa8AjL92Jif1+4JukGEGSK
+	 2IsqvgIr82Cvdj7NlySEQFWh/X8DXRTgevt0OXZ37KP++8jwaSX4VWRtKIuNWaHSCIjgG
+	 MnRN079mAwZQyPSoqIuTP0L97LPN3aKNl01Oxq7fYeEVKDmvDllRrWCJFY33RxRVD3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238265;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:Message-ID:From:
-	 To:Cc:Subject:References:In-Reply-To:User-Agent:Content-Type:
-	 MIME-Version:Content-Disposition:X-Virus-Scanned;
-	bh=ixzllDO5WgJo/HGlLc6LFRCaM/xFnVnndOC0+IKqb1A=;
-	b=JyMhcg6EvYxYOJUecxJThnu4eBczK0vxC9/5TOizGHdEM1hOOpNcOh5eBzaxqDpCx9iq
-	 ZXlo05YjVJTdHucmS0Xo+Qa2ETkXHZwxhQIJur6z/EZbxyeYRHmF6n0CPLHWc96K/tPxC
-	 2yRtFyoKwSjrqA2tTw663LCzmZ/MMbnlgOEn3ejTcjzV1pBNyDo4dOvDo2sbd4D9tylz4
-	 3riMd5I6xEbt5Ujp0IPjYblYmmWWNtRRmTt8fXvbTUcmAzdBHh8fIOvjurIKV9PRuu/W5
-	 2FRBNalCeMVKN0oukJ3qJfd+TUYqtbiqV/zuW43lqOWuQvz0+k4lMj6/euLLjrW00IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238274;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5fejnh0+B06aLR8cBh/ruXoBoa92CUaKTZBCyrOA6lg=;
+	b=vd7v6khQQ2/krPzPqO6zYyAdX0NefXGrZdntxLEOzcbUGEs2GzT5taOGZWfu48ci2YsL
+	 G7el+v9e7ykVElNaxl6zhbAU9cfWHo/msU4mErrK+YVte6wU9KP3TQeCrQ1FrEr5ctkUL
+	 0hfTc3m8ZgYO19xZKqmc5w3rSbMZq0OxX8OvE4AkoX8imLV3OINUOBcnrwbDsMuYqYicl
+	 gjGInEUO0paw6bo/wwMrNYdtT4t3yUNrpINgD0QFygOo0HHlAU+1tlafb3tJCgzFi0zpF
+	 EMDka95h1fkbtrJHzP5PhDkeewMscr50o1hDzRz74N1A710YJf4WKTOXlf/BRimVLzw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=rfdeck.de;
-	spf=pass smtp.mailfrom=rfdeck.de;
-	dkim=pass header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=aCVwdocJ;
-	arc=none smtp.remote-ip=188.40.28.6
-Received: from www226.your-server.de (www226.your-server.de [188.40.28.6])
+	dmarc=pass header.from=pm.me;
+	spf=pass smtp.mailfrom=pm.me;
+	dkim=pass header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=i9oaPjnn;
+	arc=none smtp.remote-ip=79.135.106.31
+Received: from mail-10631.protonmail.ch (mail-10631.protonmail.ch [79.135.106.31])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96956606A322;
-	Wed,  2 Dec 2026 19:04:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96956606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=rfdeck.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rfdeck.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 543EE606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:04:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 543EE606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pm.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pm.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rfdeck.de header.i=@rfdeck.de header.a=rsa-sha256 header.s=default2609 header.b=aCVwdocJ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rfdeck.de;
-	s=default2609; h=MIME-Version:Content-Type:In-Reply-To:References:Subject:Cc:
-	To:From:Message-ID:Date:Sender:Reply-To:Content-Transfer-Encoding:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=ixzllDO5WgJo/HGlLc6LFRCaM/xFnVnndOC0+IKqb1A=; b=aCVwdo
-	cJ6y3qet//G4KtsZLBfljvN/wtJ30wxBNvLyO+S3WAU2nnoBaKUR3KSiaYaPQRTI3QIcqk7VbnF98
-	L2JuLPz1v5bobQ+xkEcgPS/ex4gJ2kzYhijBPoAPFmHaMwJrxMs8C251Z7wuz+IP6muiWy5gOf0ix
-	UmI0jB4ZhLzW+/W8n+JqoXAMQmMKTgfWV+4cphyUp63B2i0cQoQamBJzkLnZy0NhNMK2VANB9QRrC
-	7wj5S2rA6PzmPoQ4m56wp7ieEUPr7ArtszszQMGxHd/4sbNxMjZ7B8KmeeDyq0rZtRr71r8t53c0D
-	ALUKFU5XhsOuHqqLpMsKlQ+TqhPA==;
-Received: from sslproxy05.your-server.de ([78.46.172.2])
-	by www226.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96.2)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xYpcr-000P3R-3B;
-	Wed, 02 Dec 2026 20:04:22 +0100
-Received: from [192.168.0.34] (helo=mail.your-server.de)
-	by sslproxy05.your-server.de with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.96)
-	(envelope-from <martin@rfdeck.de>)
-	id 1xYpcr-000E3I-24;
-	Wed, 02 Dec 2026 20:04:21 +0100
-Date: Wed, 02 Dec 2026 20:04:21 +0100
-Message-ID: <20261202200421.Horde.qgST9rORkW577-FQM0YuRZU@mail.your-server.de>
-From: martin@rfdeck.de
-To: Luka Gejak <luka.gejak@linux.dev>
-Cc: Ahmet Zeren <niko3x@proton.me>, Ping-Ke Shih <pkshih@realtek.com>,
- linux-wireless@vger.kernel.org, Bitterblue Smith <rtl8821cerfe2@gmail.com>,
- linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count
- and NO_ACK of injected frames
-References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me>
- <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me>
- <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev>
- <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me>
- <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev>
- <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de>
- <-RKOZlishhO6gG57mhaFLSgPTjmn_0O7YttBfVOiUO97-bH5BXEztFwPYHGXXhJsSEMaPomUhd00yt_5eO2IRgkd0ama4DWb5dNo8DiW2oc=@proton.me>
- <179621860550.102138.11851901145907170904.rtw88-v3-monitor-followup@linux.dev>
-In-Reply-To: <179621860550.102138.11851901145907170904.rtw88-v3-monitor-followup@linux.dev>
-User-Agent: Horde Application Framework 5
-Content-Type: text/plain; charset=utf-8; format=flowed; DelSp=Yes
+	dkim=pass (2048-bit key) header.d=pm.me header.i=@pm.me header.a=rsa-sha256 header.s=protonmail3 header.b=i9oaPjnn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pm.me;
+	s=protonmail3; t=1796238266; x=1796497466;
+	bh=5fejnh0+B06aLR8cBh/ruXoBoa92CUaKTZBCyrOA6lg=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=i9oaPjnnWeJfEfXSEsh2jjAV6hrpzYXJt6EmFEakufTTHZLegSJ6x62qH5uYtsXOt
+	 XVRMf20Z/Lw6/Mq+nxbxq5QYpWoRxwzDw/VaZhO2NRjqvwvqZZDsvqtSl9CH7vQ7NV
+	 q4dfHN8wUBaJSZSQdr/0yPu8H4tOPaFbIRIVRGMpU16p1Z+WohLbHiy1W1LUXnOPJH
+	 BWGT7rNc1KDUOMPaINZXBAuI8HH9LLOfCL/0c/xCXV96SK5hNrfi8d98qN/EF2IUT2
+	 AwgS0FwULHoYP9+mjljDPMdOCVbH+R/PxZR1gfYASOcGAfMbZ8NPpf7DBI0t24tBZr
+	 uLAZF5xKxNsAA==
+Date: Wed, 02 Dec 2026 19:04:19 +0000
+To: "dlan@kernel.org" <dlan@kernel.org>
+From: Ioannis Karazournias <i.karazournias@pm.me>
+Cc: "adrian.hunter@intel.com" <adrian.hunter@intel.com>, "ulfh@kernel.org" <ulfh@kernel.org>, "long.wan@linux.spacemit.com" <long.wan@linux.spacemit.com>, "troy.mitchell@linux.spacemit.com" <troy.mitchell@linux.spacemit.com>, "alan.tseng.cs@gmail.com" <alan.tseng.cs@gmail.com>, "ikerpedrosam@gmail.com" <ikerpedrosam@gmail.com>, "linux.amoon@gmail.com" <linux.amoon@gmail.com>, "tgamblin@baylibre.com" <tgamblin@baylibre.com>, "legoll@online.fr" <legoll@online.fr>, "linux-mmc@vger.kernel.org" <linux-mmc@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-riscv@lists.infradead.org" <linux-riscv@lists.infradead.org>, "spacemit@lists.linux.dev" <spacemit@lists.linux.dev>
+Subject: Re: [PATCH RESEND v2 0/8] mmc: spacemit: Improve clock and tuning logic
+Message-ID: <-z5xd_HsUdN3D5AoSe6L2ChKIVbJGceyyEPhqCXDcEcQ9-rsH93JkHzH75EZ1H0Q_6w-B8c6OuaFx8YaVYTt5Cp7-7lKK9Ogb7eiiUrtEAs=@pm.me>
+Feedback-ID: 157843342:user:proton
+X-Pm-Message-ID: f4be033c8ff86c1dcec812850bb806bf6ac98aee
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,47 +61,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Disposition: inline
-X-Virus-Scanned: Clear (ClamAV 1.4.6/28199/Wed Dec  2 07:27:10 2026)
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-Luka Gejak <luka.gejak@linux.dev> wrote:
-> In the drv_config output, ch is the change mask and bit 6 (0x40) is
-> the channel change. If that bit is missing after the second start, we
-> could try forcing the channel configuration at open.
+Tested on the Orange Pi RV2 (SpacemiT K1) with its onboard AP6256
+(BCM43456) SDIO WiFi on sdhci1 (fixed 1.8 V vqmmc, "default" pinctrl
+state only), on v6.18 under OpenWrt.
 
-It is missing. Stock modules (Ubuntu 7.0.0-43), tracefs, the monitor
-as the only interface on the phy; RTL8814AU, the RTL8812AU gives the
-same sequence:
+I hit the same two crashes while bringing up the WiFi: the 32-bit
+access to SDHCI_HOST_CONTROL2 faulting in probe (fixed by 3/8), and the
+NULL pinctrl state in the voltage switch path (fixed by 1/8).
 
-   #1 down/up, set freq 5180 80 5210   (1143 beacons in 30 s)
-      drv_start
-      drv_config ch:0xffffffbd  2412 MHz
-      drv_config ch:0x40        2412 MHz
-      drv_config ch:0x60        5180 MHz, 80, center 5210
-      drv_config ch:0x2         5180 MHz, 80, center 5210
-   #2 down/up, set freq 5180 80 5210   (0 beacons)
-      drv_stop
-      drv_start
-      drv_config ch:0xffffff9d  5180 MHz, 80, center 5210
-      (set freq creates no drv_config)
-   #3 down/up, set freq 5200 80 5210   (1139 beacons)
-      drv_stop
-      drv_start
-      drv_config ch:0xffffff9d  5180 MHz, 80, center 5210
-      drv_config ch:0x60        2412 MHz
-      drv_config ch:0x60        5200 MHz, 80, center 5210
-      drv_config ch:0x2         5200 MHz, 80, center 5210
+With this series applied the card enumerates as UHS-I SDR104 at
+204.8 MHz, brcmfmac loads its firmware, and AP mode on 5 GHz VHT80 runs
+at ~220/260 Mbit/s down/up over about two hours of testing. The SD card
+on sdhci0 keeps working at SDR104.
 
-So after the second start rtw88 never gets a channel change: the
-drv_config from ieee80211_hw_conf_init() leaves out CHANNEL, POWER and
-SMPS unless the chandef differs from the one mac80211 kept, and
-rtw_ops_start() doesn't program a channel itself. rtw_ips_pwr_up()
-does call rtw_set_channel() after rtw_core_start(), so doing the same
-in rtw_ops_start() looks like the simplest fix. I'll try that on both
-adapters and report back.
+One hang was seen with an earlier build that capped the SDIO clock at
+50 MHz (34 MHz actual); it has not happened again since the cap was
+removed.
 
-This is also the report I sent separately:
-https://lore.kernel.org/r/20261201205032.Horde.Z7ChCCtVnG0Kme7KFHo6v7B@mail.your-server.de/
+Tested-by: Ioannis Karazournias <i.karazournias@pm.me>
 
-Martin
 
