@@ -1,106 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223361;
-	b=dZQQJXh56SPupQ2+OT91RCYZoiGsc3KAxPseIXu/AB+6V6bBGJ9URsKNPKWjoSYK5VmL
-	 pS4lQklp2KmcPo6aDzlU3I633BPUVi05wrl1kw61LAJYAS7vAQKKYIS0g7Lkzh5YHJxfH
-	 Ep0zdMDmTvCpbrTXkREzktwnfqtU67ZLzYzDFftknSyZIHEaaQ5EfPgwMZ1Qv5RkE8F+l
-	 jCdJJVoBWZ4RjujYQBlecz5/pafRjgmvnjWKYUT6zrnDXVl5OrUFHqavfpsb90KOGh3t3
-	 kjIkGdxT8IvV83nTwhwDAhwpV4V2dDnJwih7Zj/Ne8Y20LelzwwwWuW+yQnRcfAUWRA==
+	t=1796223362;
+	b=h7b2pHQVLfHyt/4hWIdBka0nQVMwQC+kbYkjNRQOziTRxzOg2XTODwdkaXmKvIRg7AI3
+	 Y+3TyQOW4vLfZqL5Bex9rrWyPgDk0mVMGu4ZNVSsPbqv9SMpXyJF28oLLEnccdB0/29TV
+	 +CJxvRlFQY8TioSIsMEd8IbuaF0hfu8BG2WXvOMD/nx0S8Z3ESVj4tSfAosG2obIoWyWJ
+	 pRJ7K0WP159Dd87YodQ4/PVUDLYiaYwnomCkQdcWm2UYj21izWd1EdxiPGDbT6vmJW9IP
+	 QBG1UMmo+NX5qhXocRJgRWFyPIga0qpDU4qai2yDxu2LO/rRL/MA4H4rk8Wt/c8V95g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223361;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223362;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=gSzxJt3YDEIx5Aq+bJrD7B25pB1N4fnHpqju5FlLAlA=;
-	b=KB1odiUQyAxrBX8jOs0NZmSrcTKFywg+dYJleh86UBmgTB/1arnwy08gxpeZSPmIWs/3
-	 i+VcAsq+5+w8IBGGe4vOUGu+Qk+w+fpPErun2oQX/4QcDmThRAIppJiJPPJoXMhN6jYy8
-	 Yug0ZO7HZOHg+L1Wzin1bV+Tt98f2O5vK9mx2pzSUC5Aq/ejVu282iNQ9Nl3BU2ny29gL
-	 rwyyuqJiKivzqcEBQ1Tn27ZxqzkXEm+a2hQZnq99sNrsBHvkG+yFUzux9CGOWxEV5CY2l
-	 kDWJ0L0d41vv81WET9As5Rl7cZQB/H3okA4GEh7zCJTQJNJblTxPj27wvj1kv8UsfIg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/AjsvfSoIAcI+oxzvGlaDXg8V0CI240JTvO64vxYZHQ=;
+	b=U/4Nto3biP5blii9hnmOPRtgEqE5SjIpoDyv0PQp7ZK1W6zIee6daSs4UmfAm9bvF1Lw
+	 CziHvQCxG2/AcYA7nEejwZawgXlqu2kHt8wfsTufSxZ4UBVc31Q25jsVgqMMhyU8VS4u6
+	 WbHqY0gI2DKLuaTv07JbHkC7oSolgO4WJWvGGu+jY7kGa0RlVJyIfz42auWkpZH9nZwiW
+	 NLQivyHHW1X81yFSO2GfpE9sC8FKeswj/8byJmBwCRGEUNvbPglAPANv/FmEix/qrKfDG
+	 kpSQZNXPJRmr6MeWj5/1AuWFUWkzmovj8XKO4T9lM1CqWVBF2z1nWhkj17N5+4r2/ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ivTsJxpR;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k769iEzJ;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BDB606A32E
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:55:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BDB606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62735606A33A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:56:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62735606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=ivTsJxpR
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so136290575e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:55:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k769iEzJ
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f1713db53aso1649725ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:56:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1796223358; x=1796828158; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=gSzxJt3YDEIx5Aq+bJrD7B25pB1N4fnHpqju5FlLAlA=;
-        b=ivTsJxpRTrfsdbVJ3rT+wDMvtRGeeql9qkjoLKU22c6109hyRQCT3gLtQZWVfxcnWf
-         7wkRdKwxAFMkUrsTY1O4IeeLToxF0mGmLBe/mBL/29cgoC2gBXWmeCiaVS7ipg9K6+kb
-         xZPdLHbd1VriQoC2JqqZcwkAicBa24BhlZ60uT0Agj0vZ5pXHDFVIrgEqIpPkiQYh5Pp
-         SaYc99oMMsN15zwAj5JfrQfZc1+I3W9j4EO+G2cTtMbK5keEtfZq5i1ypS6tM4VQJxrY
-         kTuyZaFrBAUKWHc6utkzAPCJXFIj6cS1Rb9YrbPrw06+53UblK2UuagHyjGB/U3r13f9
-         HAQw==
+        d=gmail.com; s=20260707; t=1796223362; x=1796828162; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/AjsvfSoIAcI+oxzvGlaDXg8V0CI240JTvO64vxYZHQ=;
+        b=k769iEzJRK2aeOa+4iSHkBe8Ke1udAMFLgElV2ix4M/nZE74geb5wdhFY9yApagzOq
+         8T5jJOU8cDA8mFKxeiRqiBEmg5PkUc7uFKv6uOgk0Uze62CrWg9LaNcObxIgXKBznT9W
+         65plKQf5EQqQDkkXG8CJexRskN/COrPvZKV11XcX5r6z5qGon1qVH+DSuiUaUHXQqdpj
+         XKMclV7QWu8e2v+aaY4UCRzt81Wz9WaKZbTRzGQbCOCYBpRhaa4+jsyL/idYRreopUIX
+         emXD1PWMncFCLGOgS6DfX71zTaOV5xXo63Y815cyfayLV5mREitpfdHY9vUveJmAAYTS
+         JP2w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796223358; x=1796828158;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=gSzxJt3YDEIx5Aq+bJrD7B25pB1N4fnHpqju5FlLAlA=;
-        b=Wz9eHqNx4VQkitrRR+Fa+Zk33ouvpwphz2NV7cLgMMOBuxy70vhlwz4bRpZadC+e+c
-         O0SHVbx5MbL2lw5WyroOADFfqKmOFPPyUvqW2fTz51v/xCCdgKyra24KKSZd84x8acfm
-         ere1TQWzziXXc3ki7ilrT3t1vZC4vLb9eZsDyL8+WIX/50Mvtp4k2ZlAm2dvHX5uDOkf
-         /idPdnANIE0OKvvpjfsfZuIOyHbGKSgWB0Kd5Ij/J+bnBOjl4fYQz/wet/SK2Ktr6eS6
-         1/ux9Fv6D7dzlrd/tekYorH88gEp3coUnQXUBO93PEUyc3BA/T2SNOw3QP0DTqxAphvg
-         hmnQ==
-X-Forwarded-Encrypted: i=1; AL+hErHP3t6AFvaXfqcD19GxGSc6nNkWF0DB8lVXf6W0i5x8MbaHv4of1SFtgtUEZ1DevZkDtoGmLrU4aKZJbyM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+b+2qL7FYxk7LZcZJ6I9BT/FxodTYnYJQ4ZfhC/4LSe3R6a457
-	klK4bUVa6ZFmGGo54gUYfwDmD3P9ae1+Nxk/RpwZss4lK+Djet9nHlzMcXWEwmCBeR4=
-X-Gm-Gg: AZFdTZfV+w1Q8KOTIpNkY4fKUZ/qEFv7irCHulsfgMfheQeT9khmHlQUopjMeLL/9Tk
-	J0k/QFsvY2wiPwREag+dqkLU0BMP1IvYHa+qq14Rx2LFJA2mOIw/kxkOvX4Id48GLMG2OSrnLM7
-	6HpwmAQnwrFkqMk4tzHguXBHFtrvhUazOloospjWYCfQzwFkNGLNaWw2Mc5UccRqDVvrB6QFk1z
-	GB+9nbyKTpxMKNTjrXuDpJX60Y/SLp5Wzul8BjvryvUQZlkuYHR5Si1U+/wFFvADpRrtHefrLfS
-	eR5IegPPNols3IYJOUvnldkZWNUrLGt9Z7giVblMQKZdVDmzL+wgh/bxU5cFOsLGtLTj9NiwycB
-	lmoKTi/QQrjQu7CGSdzzxbBNjMjYLNHdWovfllWX5ChkffRJRoUnWKFBJt6CS+GiEnKCzef3MKL
-	iEVLOkgiZg5z1yrpw4ltljsLrLJ8UkRqFLW1w6wudnqKs3woe1e47KflBDB7yOZfXyDzwEGDQJG
-	WV3V4s67wkr/QC0ljneO7DRqD4BWpUA9v4NWBCQtRy8Eu0q0tgPSUn6jujssg2kJmhhKy4CwPFZ
-	RTRUbobjNk4xzv3VPR3foVvNE7BVVSLboY4W
-X-Received: by 2002:a05:600c:3b88:b0:4a1:e672:5721 with SMTP id 5b1f17b1804b1-4bb8880789dmr914657495e9.13.1796223358014;
-        Wed, 02 Dec 2026 06:55:58 -0800 (PST)
-Received: from localhost ([128.77.52.125])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853368d3sm1062366795e9.1.2026.12.02.06.55.56
+        d=1e100.net; s=20260707; t=1796223362; x=1796828162;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/AjsvfSoIAcI+oxzvGlaDXg8V0CI240JTvO64vxYZHQ=;
+        b=T2L9ftKiug6sELQOPLgBBXpq+SM/XRsQFBILlO/2J+C3ftN8x6XST6q5T5P55+a7TL
+         1KNZfPDu2PuCxRCVfYvq80S63M4/YiW27vGJ4FVNieoC51mI2f8Lui2z/XZu+utPkq2t
+         xkNxa3h9j1WWjFYHjqHv7O7bRufhws2+8uNSIiAWbOR0+aJjYVZK4GAUgfJvb8fbECRr
+         ISEyus+nITwurybDA0xApgoinY/v/sSaW+ICYwRAuemLzAVP6ArPsjugWHxkGi/PLYEH
+         GqfoTgw+35OpDxJqp12tfVFAOh4m5z7c52t9lR7jhRi9pLKqlNyYb0bFnLkB4K8IPdWk
+         N9XQ==
+X-Forwarded-Encrypted: i=1; AL+hErG9B5nEm6MQSOPrWzmxztf9wmlAk7fKaascC5lGl0REpW12h3rNbi/I0FIm9XKCWO31BRsvUbLWPQlN3XY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KBysv+4xYDkLi8wj69ZuZrgT3Wu35aEqAgn0gJd2H9EVWC4sE
+	mcPJJY6mKyQnevh27UC2BhEo2B0a7FijkEfQ4Qrn4wao8Noi2malfTby
+X-Gm-Gg: AZFdTZePXTB8CRugfBTbDOpAr1TFr3Dk3N2kr9+l5ZGJ2mQXbaHjv+Vwyo/gTpPPjmc
+	OwGSrEL+0hYcp1XZcE0nFv56hvTBI8INoaPmUSr9Vn8w+4qePl0PNyC0xQR5/J00LUei0oHwkhK
+	EGMTHLZ+tn/Z3f1kdRPDKxgxwbx6gHcgARn15M8PYAkzmidRyDT5qFY8KG31dvN86llpnV+e2LK
+	MDFdZPsonV4voh5/Xfc6j4D2rK2bDN7Q4OkZVHtD3rNn16s9AFTh1eshcLJdxjWa7Ddwo7LjjEE
+	UXOtxRY3rTV+z6L81sR47PTlwUTO8N6/9oCn9YYbUXTy6M3pox2VwgeHTIZFNdelZ045qP+Y+lW
+	wueHGnnLf2gLN6L8crKluZ5K6Ow/zujQ4qKtdXkci6Kv/WIHQsN00JkRs0+wmDZ7ZWLknT3s5AL
+	3LYAIO2mZ0NWj4pbvEkc/vDn3Y0aoYp0+IKxSu9U42eZBR25yD037THg1mMrEd3QCfW9GKjUOUp
+	AvhFAT8fkcAIe4X5tg420OdAPfssmctPy5bhWAkj3uxuRdLMJO8NlkFQLOoGNFc7IEqrA9HbDZf
+	n85s0mE5IpE6626u85fGASCToRjctXNkgSs33Tk+AL473RyGsbiF8Wf5vSpqgfxh76SffC7Enys
+	jgtUscb/NbQmaSKiQ+768ndvutUlp3cLsLD3CmLaIf8ROASzWGt9DHzJvFESg1Xl6i7ASDys1Jm
+	B93v38blK+yhIYAavh2gv6mgg8BZZJofcHGyBOuOb5/n2tcYQpvFvW5+cxLR8gUM0LgRxkqun5k
+	w==
+X-Received: by 2002:a17:902:e847:b0:2e9:6468:2005 with SMTP id d9443c01a7336-2f03f117acfmr655214035ad.2.1796223361526;
+        Wed, 02 Dec 2026 06:56:01 -0800 (PST)
+Received: from cachyos-aura ([2409:40f3:1401:f75f:3f:38d6:378a:6978])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f14fc8csm200323295ad.74.2026.12.02.06.55.57
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:55:57 -0800 (PST)
-Date: Wed, 2 Dec 2026 15:55:52 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Jason Gunthorpe <jgg@nvidia.com>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
-	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, rodrigo.vivi@intel.com, 
-	cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
-	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
-	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, jarkko@kernel.org, zohar@linux.ibm.com, 
-	yeoreum.yun@arm.com, aneesh.kumar@kernel.org, dave.jiang@intel.com, 
-	nik.borisov@suse.com, sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
- specification and generated files
-Message-ID: <axAlm15gTqRk45XI@FV6GYCPJ69>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-2-jiri@resnulli.us>
- <179573913907.519186.8407997114208887089.b4-review@b4>
- <aw16t1hwXcT89wRd@FV6GYCPJ69>
- <20261130203538.GB114472@nvidia.com>
+        Wed, 02 Dec 2026 06:56:01 -0800 (PST)
+From: Navon John Lukose <navonjohnlukose@gmail.com>
+To: Christian Loehle <christian.loehle@arm.com>
+Cc: "Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] cpuidle: teo: Keep the tick when intercepts predict a short idle period
+Date: Wed,  2 Dec 2026 20:25:53 +0530
+Message-ID: <20261202145553.33595-1-navonjohnlukose@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <6d47fcee-f243-419e-9326-788cc90eeb2c@arm.com>
+References: <20261202082511.1475746-1-navonjohnlukose@gmail.com> <6d47fcee-f243-419e-9326-788cc90eeb2c@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,196 +102,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130203538.GB114472@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-Mon, Nov 30, 2026 at 09:35:38PM +0100, jgg@nvidia.com wrote:
->On Mon, Nov 30, 2026 at 03:00:38PM +0100, Jiri Pirko wrote:
->> Nothing in this series takes a GUID. The referenced github all_2
->> branch does, for now: its evidence-get carries over configfs-tsm's three
->> attributes as optional request fields,
->> 
->>   service-provider?: string(1..128)
->>   service-guid?: binary(16)
->>   service-manifest-version?: uint(..u32-max)
->> 
->> all three or none, taken only by a device whose evidence caps have
->> the service flag. That is the GUID from userspace selecting an
->> opaque blob that you doubt. Perhaps we can do this differently:
->
->I would like this mess to either all be in the AMD YAML, probably
->in a form like this
->
->Or somehow more directly standardized into something actually usable
->by a generic collector.
+On Wed, 2 Dec 2026 12:37:32 +0000, Christian Loehle wrote:
+> thanks for the patch, I think it makes sense.
+> Do you mind just dumping the state counts / duration deltas, IMO that
+> would be more readable.
 
-Agreed. With the objects below nothing needs the three fields, so I
-will take them and the service flag out of the base family. If an
-SNP provider turns out to need a knob of its own, it goes into its
-YAML.
+Sure. Stock -> patched, summed over all 16 CPUs per second of wall time.
+Residency is the share of total CPU time spent in the state. above
+counts stays shorter than the state's own target residency, below
+counts stays long enough for the next deeper state's (381 us for C1,
+3144 us for C2).
 
->
->> As I understand the SVSM side, a guest under an SVSM has two
->> reports. The PSP's has the challenge as REPORT_DATA. The SVSM's has
->> SHA-512(challenge || manifest) there, the manifest being either the
->> table of all services or one service's own, which is what the GUID
->> selects. Same structure, different binding, so two formats, as you
->> say.
->
->Yeah, since the nonce calculation changes it fails my proposed test of
->'can check the signature' because you can't validate the nonce without
->knowing about the ||
->
->> For a guest under an SVSM that has a vTPM, device-get would list:
->> 
->>   id  class
->>   0   signed      the PSP's report
->>   1   signed      the SVSM's report over all services
->>   2   auxiliary   the services manifest, which 1 binds
->>   3   signed      the SVSM's report over the vTPM
->>   4   auxiliary   the vTPM's manifest, its EK public area,
->>                   which 3 binds
->>   5   cert-chain  the certificate table
->
->OK, it seems reasonable and this gets rid of the GUIDs right? We
->basically hard wire a couple of the choices into the kernel and offer
->them as id #?
+The machine has 16 CPUs without SMT: 6 P-cores, 8 E-cores and 2 LP
+E-cores. The pipe and timer loads ran on the cores named below; all
+other CPUs, the LP E-cores included, only saw background activity.
 
-Right, no GUID crosses the uAPI. The kernel has a table from service
-GUID to format, reads the services manifest once to learn which
-services this SVSM has, and lists an object pair for each one it
-knows. A service the kernel has not heard of is not listed until it
-gets a line in that table.
+Idle, display off, 7 stock / 8 patched interleaved rounds of 100 s
+(one noisy stock round was dropped), the same runs as the changelog
+numbers:
 
+         entries/s       residency %       above/s         below/s
+POLL     0.3 ->    0.3   0.00 ->  0.00    0.0 ->   0.0    0.2 ->   0.2
+C1     139.6 ->  110.8   3.06 ->  0.21    0.3 ->   0.3   43.1 ->  30.6
+C2     121.5 ->  104.8   3.27 ->  2.57   11.4 ->   7.8   12.8 ->   8.6
+C3     472.2 ->  501.8  92.99 -> 96.59  115.4 -> 118.2    0.0 ->   0.0
 
+Periodic loads, 6 interleaved rounds of 45 s each.
 
->
->> each with its format; the last two classes are on the branch, not
->> in this series. The caller names a report and its manifest by ID in
->> one evidence-get. The kernel maps GUIDs to formats and learns which
->> services are there from the services manifest, so no GUID crosses
->> the uAPI and a new service is a line in the kernel's table.
->
->How does userspace understand which ID is which of the three signed
->evidences? I don't think we should make ID uABI?
+Pipe wakeups every 1.5 ms, writer and reader on E-cores 7 and 9:
 
-The ID is not uABI. It only names an object of this device's listing
-for the call that collects it, and userspace picks an object by what
-the listing says of it, never by a number it knows in advance.
+         entries/s       residency %       above/s         below/s
+POLL     2.8 ->    5.0   0.00 ->  0.00    0.0 ->   0.0    2.2 ->   4.2
+C1     117.3 ->  303.9   2.24 ->  0.88    3.0 ->   4.5   34.9 -> 140.3
+C2    1490.2 -> 1452.4  13.52 -> 12.79   36.3 ->  60.7    2.7 ->   2.7
+C3     286.2 ->  292.5  83.90 -> 85.98   57.0 ->  57.3    0.0 ->   0.0
 
-You are right that my listing does not say enough, though. The PSP's
-report differs by format, but the SVSM's two reports have the same
-class and the same format. I would let a report name the object it
-binds:
+Pipe wakeups every 2 ms, writer and reader on E-cores 7 and 9:
 
-  id  class       format                  binds
-  0   signed      snp-report
-  1   signed      snp-svsm-report         2
-  2   auxiliary   svsm-services-manifest
-  3   signed      snp-svsm-report         4
-  4   auxiliary   tpm-ek-public
-  5   cert-chain  snp-cert-table
+         entries/s       residency %       above/s         below/s
+POLL     2.3 ->    3.3   0.00 ->  0.00    0.0 ->   0.0    2.0 ->   2.8
+C1      81.4 ->  196.1   1.57 ->  0.59    2.1 ->   4.4   28.4 -> 108.3
+C2    1060.7 -> 1041.9  13.14 -> 13.01   10.1 ->  10.1    2.1 ->   2.4
+C3     285.4 ->  263.6  85.00 -> 86.11   59.5 ->  51.6    0.0 ->   0.0
 
-The format names are placeholders. The manifest's format then says
-which service a report is for, and userspace also learns which two
-objects it has to ask for together. Userspace that wants the vTPM's
-report looks for the signed object that binds a tpm-ek-public one.
+Pipe wakeups every 2.5 ms, writer and reader on E-cores 7 and 9:
 
+         entries/s       residency %       above/s         below/s
+POLL     3.3 ->    3.9   0.00 ->  0.00    0.0 ->   0.0    3.1 ->   3.6
+C1      90.6 ->  145.6   1.71 ->  0.41    3.2 ->   4.0   29.0 ->  66.2
+C2     874.0 ->  871.8  13.32 -> 13.29   12.2 ->  11.4    2.5 ->   2.9
+C3     303.9 ->  291.5  84.69 -> 86.02   62.7 ->  63.9    0.0 ->   0.0
 
->
->> For the default I'd say the objects come in the provider's order of
->> preference, so generic userspace takes the first signed one whose
->> format it knows. Would that do, or do you want it explicit?
->
->That seems OK, as long as we can manage that code wise. The reason I
->suggested offering a default is so the driver can have some kind of
->natural order defining all the evidence it supports and not contort
->itself into a specific ordering to make id 0 something particular.
+Pipe wakeups every 3 ms, writer and reader on P-cores 2 and 4:
 
-Code wise it is the order of the provider's object table, nothing
-more. The rule is "the first signed object whose format you know",
-not "ID 0", so a provider only has to put its signed objects in
-order of preference among themselves and is free with the rest. If
-some provider cannot live with that, a flag on one object can be
-added then. But is it needed?
+         entries/s       residency %       above/s         below/s
+POLL     4.8 ->    3.3   0.00 ->  0.00    0.0 ->   0.0    3.6 ->   2.7
+C1      93.0 ->  148.5   1.86 ->  0.48    3.7 ->   2.8   30.7 ->  80.2
+C2     749.1 ->  731.3  13.31 -> 13.19   12.1 ->   8.8    3.0 ->   3.1
+C3     293.1 ->  282.6  84.50 -> 86.01   63.6 ->  60.4    0.0 ->   0.0
 
+Timer wakeups every 2 ms on P-core 3:
 
+         entries/s       residency %       above/s         below/s
+POLL     3.5 ->   10.5   0.00 ->  0.00    0.0 ->   0.0    2.8 ->  10.2
+C1      87.2 ->  146.4   2.05 ->  0.45    4.0 ->   2.9   31.1 ->  70.4
+C2     568.5 ->  550.2   7.42 ->  7.20    6.3 ->   7.4    3.5 ->   3.3
+C3     295.0 ->  294.2  90.14 -> 91.95   61.3 ->  58.1    0.0 ->   0.0
 
->
->> >> +            # The longest the object gets; a blob this long always holds it.
->> >> +            max-length: uint
->> >> +            # A signed object's challenge lengths: each entry is one length,
->> >> +            # or a range from min-length to max-length.
->> >> +            challenge-lengths[8]?:
->> >> +              # A single length.
->> >> +              length?: uint(1..4K, bytes)
->> >> +              # The shortest of a range.
->> >> +              min-length?: uint(1..4K, bytes)
->> >> +              # The longest of a range.
->> >> +              max-length?: uint(1..4K, bytes)
->> >
->> >The comments should be more prescriptive on how userspace has to
->> >handle this. I guess if length appears then that length must be used,
->> >otherwise within the range described by min/max length
->> >
->> >But I wonder if this is worth some additional schema support to define
->> >a tagged union?
->> 
->> What if we just simply drop length and just have min-length and
->> max-length? Then min-length==max-length is just a special case.
->
->Makes sense to me
+Under the periodic loads C1 is entered more often and its below count
+rises because a wrong C1 pick now ends at the next tick and teo selects
+again, instead of lasting until the next timer. below counts stays
+rather than time, and about half of the C1 stays reach C2's 381 us, so
+the count goes up while C1 residency drops by a factor of 2.5 to 4.5
+(mean C1 stay 3.0-3.8 ms -> 0.45-0.52 ms).
 
-Ok
+If any other measurements would help, I can run them.
 
-
->
->> >> +  # Extends banks of the MR by digests, as TPM2_PCR_Extend.
->> >> +  mr-extend:
->> >> +    type: action
->> >> +    fd-access: read-write
->> >> +    optional: true
->> >> +    request:
->> >> +      # The MR to extend, by the ID mr-get lists.
->> >> +      id: uint(..u32-max)
->> >> +      # For the banks to extend, each once, in any order.
->> >> +      mr-values: record
->> >> +    reply:
->> >> +      mr-generation: record
->> >
->> >The comment should say that mr-values must include exactly every bank
->> >inside the MR, not more or less.
->> 
->> A subset is meant. v1 wanted every bank, and review of it brought up
->> DRTM, which may extend only one bank while several are active:
->
->That sounds aweful, I suppose the issue is DRTM/IMA may not have the
->loadable modules for every algorithm till after the initrd starts.
->
->But how does the verifier make any sense of this when there is a gap
->in the extension? Does the TCG log include the hash algorithms that
->succeeded?
-
-The verifier replays each bank on its own. An extend entry of the
-journal carries the digests of exactly the banks it extended, so a
-bank's replay takes the entries that name it and skips the others.
-A bank that was left out of an extension therefore has no gap in
-its own sequence, it just has fewer entries than another bank.
-
-Sergii, feel free to jump in here as this was your suggestion. Thanks!
-
-
-
->
->> >But AMD seems to pass them through 'auxblob' in tsm_report, so there
->> >should be a certificates API here to get them. SPDM also has them
->> >detached from the evidence.
->> 
->> I'd not add an op for them. An evidence object has a class, and the
->> full branch adds cert-chain beside signed and event-log, so certificates
->> could be listed by device-get and read by evidence-get like the log is.
->
->OK
->
->Jason
+Navon
