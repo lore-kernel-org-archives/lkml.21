@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183579;
-	b=xn53+mpcDtzQNLE5Jd9bMBRurUVxY7saSAMBVIFzK8OwfdO25w7GWOKOQokqTdnAswKs
-	 K7GvVSkUS623FfJz/ub0jjmEfA4DX+sM0xuXpUuglfkCqdNz4LjtgjFQKBfYt8eAHBIhH
-	 YmYc13PLM6eP8Yk7HI+iItihgNeZpp5lEVWGHWAMrji9TFFRH6TmlKRg54mZ3g89Q5wKz
-	 EUYKh7e+pF5Hrmf3VZdJq3P9yBXAxVpYA/u5AcKST6ntlnVN/e1A3cbZSsIyZfxj38Omg
-	 OtKzsh+187/rsfIPsNb05RnZ/id//0PfpAgS78wKrUwnMsPDbLK8VkgEeuZUkcjpLCw==
+	t=1796183580;
+	b=h/ulRj9+Ws/foTCnt/z8FGGaPrfnaSIOkT7J9isEn3URPFWJYM0G9UVn4UkAhwFeErvR
+	 xda40kKMmrTJqLOFaIZPoEK7bDes7KQYjU2K5+eMgF5i6tqnxFg8VVU8KnHzWFfL7eAXu
+	 yuacCZJRWTk1Sg24M7vXI9v2F3sQC4iPISoiUsgvKN+L7OhFFTX9EI1nHJA74TKB/hhBr
+	 LXqnOBZFyjafRxypLJwxXFVjkfFM+rKxXm5XEy02vUIWaZB/rF499Hv174M+HEubQqaP1
+	 LsU5qo2QvbFYDh9AwMwuM03cYCpMFeyVk8aC7t//c+dPnxPkXcr0qDGrC19Ybd+VXbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183579;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183580;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=96sPDoM2WFRn7eCMZ2SWVt51STmGiMZ7UF+TKRGoO8M=;
-	b=xo3ZTYtqwV5KYwgbIKoeRikqEXy5CE9IW/msqhh3ZvRxW9w72EWosZoGC41BaeIEdcL0
-	 MGgTL1yjTD44pOiZXqomarFA36wIWGNpLyWNBtCpVraJWvOGcZw0shIYXpGiLZNmNQnp4
-	 6Ns6TujkMr0zRMsryU+zjlPn9aqFvb/hvUce3xcbKCmPPSyMxviPMMit1cRMBthwsMuCq
-	 0C2Hq4hiXdq3g9fA5w5cY6j8mfUX3RgKQGuiHbk+WKzRks4HfhOxLQqxYHQ1Jibyf3yrG
-	 T4QjPIi13pPtvncndsiKWugjywsgPEKexJcsBHEi3VlcWTeGTYhtmPNs7A8+DyC6s+g==
+	bh=4POsbxb8q5Vps/ldkjIiSnO2/HxorhYeBnuKJaMdDwE=;
+	b=aVZKl3e93tapcGHDMqVSyvMuWLlXNecTSSstu68S1yfGTfI85yum+u3vtLuX7x2AaQNU
+	 9rvE6BbbDIUfcxCK4+BGiD0eUEGF234KHVDdsiPkY5VMjNkbzG3tY6vr39mOaGKlRniEk
+	 BSMAb4luxIFbJdmk/ozy5KHyyrTtg72rDBGAk+hbm1A7XWIDI0fxWLhRXn93JfsSXKDrB
+	 KMhCy4F2p2H8BRFFneP2e7DoGkX0lb/ZeHjW7dyW2J8PE9t/vVLAblH7UsNbg0fn3KdyN
+	 g3NmnKEKhiHXiYMCOzs/ES5s9K4u1RSAHiZf6Sw7cWkl04fUmdqfGbWvRdu9IOMAE2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="kwRBAWh/";
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y6PhMXkr;
+	arc=none smtp.remote-ip=209.85.215.200
+Received: from mail-pg1-f200.google.com (mail-pg1-f200.google.com [209.85.215.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839DF606A697
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:52:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 839DF606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46B37606A690
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:53:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46B37606A690
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kwRBAWh/
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f053f95aadso113961575ad.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:52:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Y6PhMXkr
+Received: by mail-pg1-f200.google.com with SMTP id 41be03b00d2f7-cdd97f89731so7449229a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:53:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796183579; x=1796788379; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=96sPDoM2WFRn7eCMZ2SWVt51STmGiMZ7UF+TKRGoO8M=;
-        b=kwRBAWh/QKBi9lxfoyF8iuYhOYa/ra7SHGtCEUftRCq0Ytyc8WjhEUOkXjklPVrGve
-         112WnDzhbX1KvSqvt5/ru1Ssl8ZXmKQRp92v0lNJz/X/pb++ba4GRjf0ZxW+jwk3vjkp
-         n424FMg7KIvR2MwSGfJWd3Q/JrwMWykQwtUPt2bH8ljPnJpw3DgUBiU9wgSGDwPFBdUX
-         FsKcvj6PLHSobHommSfFgPtg6t1RP3wMeSY4PBYL4QHoNvZz8dbMj4ldwy1pmnOwtL8N
-         HK3xMx0UWoGCWaDO2PbtPIsex6TJI8EzN2HTcIeqkfaWSBuDrZj8gluf69aWikKgxTja
-         L0Zw==
+        bh=4POsbxb8q5Vps/ldkjIiSnO2/HxorhYeBnuKJaMdDwE=;
+        b=Y6PhMXkrzxEK8nh8+4f7eCPzPFIB3myZs+klPq6C6P4AzFIeAM8W6+cBC3jOnJKNu/
+         irgzL3kCdfPu7JvYPSYRQfoxsAUy4h8W/T5IhLsvAaWLNP/gchwMpvgVVcS/A5wbINMP
+         EwznTX1lANPTlth+cP2oICQh1CR477fYJLLbZghVsFcKLDhXXyQJHPD56L1u7WSXCwbo
+         l2gSQR/bHu96ja7+pwFdY+fp9M0qNcozQTc/j2QKZpj1L+Lg7TauHK7jTf1YXXbRL/5M
+         z0PXCTi2AkCfHJl+Lapt5j08+tuLgz8alnan3tMnNvSkgRptEUke2iGd5nm0cg1sQ5xz
+         tYcA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796183579; x=1796788379;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=96sPDoM2WFRn7eCMZ2SWVt51STmGiMZ7UF+TKRGoO8M=;
-        b=1p16LcjLqWH9BpLEAdHa4enfGsx8eSMXoUWWu1nw19w2yV+KNfe99g35eXisHhnGvw
-         pSchFjRdohxbeN6pg+VRtRLGlJgBpkhx2+DqvVSPooz/4Xhy5fD3oQxD8aw53+uQBQ5w
-         J1qq/ShX/bUKWvcA2g2osg6PeJtivSGJFAf0tSU/5FJ6U5Ftw3HCmSJBRR7VOe5l19ya
-         MCcN6mYQSzV04fD+LiqPR771JUlV0WEx9uK/iyiiDs5Pomgy0va/U804BP9wAZUR8qwR
-         wgAysA9uQeT+F/t/pRdihz90Mz/dgBk7QEjtzdCGJiQvqB84Fm5Uav17l5QZJhV64GRn
-         8hzA==
-X-Gm-Message-State: APuU4Z+Gfmo5UZY08NPE1DmUUh9fWa/yzLiCjshwX4HrrGaG2r/66zvK
-	/NeuXz+IfISzfAd25c+YXdEcMzoAe3g110atcGiKPPIQk8A0gq9+mOpvgGtS/nfa2BK6kQgJbmA
-	a7i5g/x2BxE17jRwg2i/hM9FcZSaIVVGdd9hlpVDRNxC0fd2uE+otuIL6YJAgYO7hOiizEgL1Ci
-	uIvzdbXEU1crthU76uySJlDrRSFGA8CLoc+qhjpRafePZ06LJm
-X-Received: from plge8.prod.google.com ([2002:a17:902:cf48:b0:2e9:5b68:4b7d])
- (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a17:902:dac6:b0:2e3:1bb4:6121
- with SMTP id d9443c01a7336-2f03f177052mr360398725ad.49.1796183578358; Tue, 01
- Dec 2026 19:52:58 -0800 (PST)
-Date: Wed,  2 Dec 2026 03:52:39 +0000
+        bh=4POsbxb8q5Vps/ldkjIiSnO2/HxorhYeBnuKJaMdDwE=;
+        b=ZnO86pJw/EZ9C2NF7DDmtYwnowByR7rQ8hUnCKu2pyJQtKP9TkMniYDk4Qm1lpEK6b
+         43/gBrXng8bcaMpxmGE3NwHryGBI08T/RmgkfLi9CqbhmdYos3c7IB3+0jCO+V83CbEj
+         wfT0sVbt65ZpRAXaH4HbyDH0hIlEL/zvPDlAqdocck44oAm5C9A8J3smmNL5WT9iU78N
+         eZuowlIQWoqOQVNzWBHc+I0WNE0MI8lq5NBgvcCr5VmDdXvm54hrnktudjY+oQx6+yYW
+         JXSd83PinxM0a/lsiF9qMR9V1ZMozcQ3UZv1EpDo53F3nLxCG7kb7xsOety2K97TXVqb
+         C9UQ==
+X-Gm-Message-State: APuU4Z8D4GMtAG3aGedvJG7Rh7GGcqioLsaEa2kb4KSNUr5K0mgNNSTW
+	0Dfg9FRMN4aKITSTgXWhbYH8zDE0/gCN4ZF27/mufH99nHSD93h55M84Pt+joPrzIqXvKgj1zd2
+	JWB5jTV9iTWHqnTScmV7QtZwNewZTdo3tbdu5bZxGrUIo/AynRSJ697WnoHVUp76AZccspbrR/5
+	GFSk8QzvSTlem8vRGhzPGfhekqp9zfdeeywBdgEnHaP1JnpALw
+X-Received: from pfbbk22.prod.google.com ([2002:aa7:8316:0:b0:8a2:1bc3:8884])
+ (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:e083:b0:3dd:a196:ffcf
+ with SMTP id adf61e73a8af0-4014e25b74dmr31498884637.31.1796183579156; Tue, 01
+ Dec 2026 19:52:59 -0800 (PST)
+Date: Wed,  2 Dec 2026 03:52:40 +0000
 In-Reply-To: <20261202035248.1210026-1-jstultz@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,16 +80,16 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202035248.1210026-1-jstultz@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202035248.1210026-12-jstultz@google.com>
-Subject: [PATCH v34 11/14] sched/proxy: Detect cycles in proxy walks earlier
+Message-ID: <20261202035248.1210026-13-jstultz@google.com>
+Subject: [PATCH v34 12/14] sched/deadline: Try to handle dl bandwidth properly
+ with proxy blocked-waiter activations
 From: John Stultz <jstultz@google.com>
 To: LKML <linux-kernel@vger.kernel.org>
-Cc: Hui Su <sh_def@163.com>, Kayra Cizmeci <kayracizmeci@gmail.com>, 
-	John Stultz <jstultz@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Thomas Gleixner <tglx@linutronix.de>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Valentin Schneider <vschneid@redhat.com>, 
-	Suleiman Souhlal <suleiman@google.com>, Andrea Righi <arighi@nvidia.com>, 
+Cc: John Stultz <jstultz@google.com>, Andrea Righi <arighi@nvidia.com>, 
+	K Prateek Nayak <kprateek.nayak@amd.com>, Juri Lelli <juri.lelli@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Thomas Gleixner <tglx@linutronix.de>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Valentin Schneider <vschneid@redhat.com>, Suleiman Souhlal <suleiman@google.com>, 
 	Johannes Weiner <hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>, 
 	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
 	Zimuzo Ezeozue <zezeozue@google.com>, Waiman Long <longman@redhat.com>, 
@@ -97,34 +97,35 @@ Cc: Hui Su <sh_def@163.com>, Kayra Cizmeci <kayracizmeci@gmail.com>,
 	Joel Fernandes <joelagnelf@nvidia.com>, Qais Yousef <qyousef@layalina.io>, 
 	Xuewen Yan <xuewen.yan94@gmail.com>, kuyo chang <kuyo.chang@mediatek.com>, 
 	hupu <hupu.gm@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
-	"zhidao su (Xiaomi)" <soolaugust@gmail.com>, "Shubhang Kaushik (Ampere)" <sh@gentwo.org>, kernel-team@android.com
+	"zhidao su (Xiaomi)" <soolaugust@gmail.com>, Hui Su <sh_def@163.com>, 
+	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>, kernel-team@android.com
 Content-Type: text/plain; charset="UTF-8"
 
-From: Hui Su <sh_def@163.com>
+Andrea raised an interesting point that with the proxy-exec
+sleeping owner enqueuing logic (added later in this series)
+we could confuse the deadline bandwidth calculations.
 
-Proxy execution follows blocked_on relationships to find a runnable lock
-owner. A cycle in that chain can make find_proxy_task() loop indefinitely
-while holding rq->lock.
+The case is when a task blocked on a lock owned by a sleeping
+owner is enqueued on that sleeping owner and off the runqueue,
+then when the owner wakes up, we enqueue all the waiters onto
+the same rq as the owner.
 
-Use Brent checkpoint state directly in the real owner walk. Cycle detection
-reuses the owner resolution already performed by that walk and requires no
-separate preflight traversal. The checkpoint, power, and span state are all
-invocation-local.
+With earlier fixes in this series, we do now call
+migrate_task_rq() when this occurs, but the migrate_task_rq_dl()
+implementation will bail when task->__state != TASK_WAKING.
 
-Keep the existing owner == p wakeup-race handling ahead of cycle detection.
-Unlike a sequence-marker approach, this adds no task_struct or runqueue
-state and requires no activation-time reset.
+So following K Prateek and Juri's suggestion[1] soften this a
+bit so that we catch the case where a is_blocked task which is
+also !task_on_rq_migrating() is changing cpus. Fixing it before
+we add the sleeping owner handling.
 
-Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-Signed-off-by: Hui Su <sh_def@163.com>
-[jstultz: Minor tweaks to work with hard MAX_PROXY_CHAIN_DEPTH limit,
- and shortened the commit message.]
+[1] https://lore.kernel.org/lkml/faec8c94-0837-430b-ba60-00fa4a8a5eb4@amd.com/
+
+Reported-by: Andrea Righi <arighi@nvidia.com>
+Suggested-by: K Prateek Nayak <kprateek.nayak@amd.com>
+Suggested-by: Juri Lelli <juri.lelli@redhat.com>
 Signed-off-by: John Stultz <jstultz@google.com>
 ---
-v34:
-* Dropped bit of the commit message referencing an older cover letter
-  as suggested by Kayra Cizmeci
-
 Cc: Peter Zijlstra <peterz@infradead.org>
 Cc: Ingo Molnar <mingo@redhat.com>
 Cc: K Prateek Nayak <kprateek.nayak@amd.com>
@@ -153,52 +154,35 @@ Cc: Hui Su <sh_def@163.com>
 Cc: Shubhang Kaushik (Ampere) <sh@gentwo.org>
 Cc: kernel-team@android.com
 ---
- kernel/sched/core.c | 18 ++++++++++++++++--
- 1 file changed, 16 insertions(+), 2 deletions(-)
+ kernel/sched/deadline.c | 14 +++++++++++++-
+ 1 file changed, 13 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index 6f5e1a896ee41..e324ff189fc00 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -7125,6 +7125,9 @@ find_proxy_task(struct rq *rq, struct task_struct *donor, struct rq_flags *rf)
- 	__must_hold(__rq_lockp(rq))
+diff --git a/kernel/sched/deadline.c b/kernel/sched/deadline.c
+index dfae08625342e..f444cf31089eb 100644
+--- a/kernel/sched/deadline.c
++++ b/kernel/sched/deadline.c
+@@ -2656,8 +2656,20 @@ static void migrate_task_rq_dl(struct task_struct *p, int new_cpu __maybe_unused
  {
- 	struct task_struct *owner = NULL;
-+	struct task_struct *cycle_checkpoint = donor;
-+	unsigned int cycle_power = 1;
-+	unsigned int cycle_span = 0;
- 	bool curr_in_chain = false;
- 	int this_cpu = cpu_of(rq);
- 	struct task_struct *p;
-@@ -7135,6 +7138,12 @@ find_proxy_task(struct rq *rq, struct task_struct *donor, struct rq_flags *rf)
- 	for (p = donor; p->is_blocked; p = owner) {
- 		struct mutex *mutex = p->blocked_on;
+ 	struct rq_flags rf;
+ 	struct rq *rq;
++	bool proxy_blocked = false;
  
-+		if (cycle_span == cycle_power) {
-+			cycle_checkpoint = p;
-+			cycle_power <<= 1;
-+			cycle_span = 0;
-+		}
+-	if (READ_ONCE(p->__state) != TASK_WAKING)
++	/*
++	 * With proxy-exec we may have woken a sleeping lock owner, and are
++	 * activating the blocked waiters that were enqueued upon the owner.
++	 * These tasks' are still blocked, and not TASK_WAKING, but we still
++	 * need to handle the migration logic to keep the bw sane.
++	 * So make sure we don't bail out early if we are is_blocked and
++	 * !task_on_rq_migrating()
++	 */
++	if (sched_proxy_exec() && READ_ONCE(p->is_blocked) && !task_on_rq_migrating(p))
++		proxy_blocked = true;
 +
- 		if (!mutex) {
- 			clear_task_blocked_on(p, mutex);
- 			goto activate;
-@@ -7240,8 +7249,13 @@ find_proxy_task(struct rq *rq, struct task_struct *donor, struct rq_flags *rf)
- 			goto resched_idle;
- 		}
++	if (READ_ONCE(p->__state) != TASK_WAKING && !proxy_blocked)
+ 		return;
  
--		/* Limit the depth we'll proxy to avoid cyclic deadlocks */
--		if (++chain_depth > MAX_PROXY_CHAIN_DEPTH) {
-+		/*
-+		 * Check for cycles, and worst case limit the depth
-+		 * we'll proxy to avoid cyclic deadlocks
-+		 */
-+		cycle_span++;
-+		if (owner == cycle_checkpoint ||
-+		    (++chain_depth > MAX_PROXY_CHAIN_DEPTH)) {
- 			if (curr_in_chain)
- 				return proxy_resched_idle(rq);
- 			__clear_task_blocked_on(p, NULL);
+ 	rq = task_rq(p);
 -- 
 2.56.1.911.g883d8bcb20-goog
 
