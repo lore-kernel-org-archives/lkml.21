@@ -1,45 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202573;
-	b=0m2ZSX8qe9R1AurR1om4vIOQ27QnOzT5ItS95werNSahiVmNhpe8aqHRJ88c26H3zVDM
-	 koiUY1Z1fOcwHozFTN6uUq7oq6/pt5B7ikpriJYRHVJtN+6BTvTZNjvuRYePg/iTUE2Hr
-	 uFKwVy7NkREQMn79zh3zu18Kcu3N9Po+wRMb32OHb0IsyyAmRT+rZkgzQzly5d/Dj7Mww
-	 uuOpBQNP/1g1uA2oEwLw8KpKiQy7g4svxrdGFe4bNRlf8uLPB36Ezw26tR+jMyRde7nZX
-	 1wc4IlGsUn5+I8WZs/d1l+nIcd/Isi07VeHu/JM4MRfMyQqw2WwhBRjAAt4Q3YsQXpg==
+	t=1796202576;
+	b=rlUhcfCXhDlBI8nL5ZzkR0forGHhxWf5V4GxtQV63fHrOq81c79pKOkwe88YO0a5Sfww
+	 L/alabxMHVsUEdqtu3n2NMrQpEx1ROU8go3+zPlIBtvS4NHSHsjNiuwtf0MgCO8y8fBUm
+	 Mr2KVSlUQlwj0Vnp6fZmD9Wl9iA7C6KnzPNg39nQpRqExr0iE7+6W/mXUPED7GLPJQIG9
+	 2MGQ+RAC1R/lTZRZe09aXRpO+0IEASlOLDp5psGlbBc2SQZh2X4dDXG/s8/7Wscj4H7By
+	 8W5kGWa+WZ7x7T3m2uAB9AhN3QwfpAWmp9oT40rlKTW4P2EjGVTiFKblZRgNUS8Tpcw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202573;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202576;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=JFcr4VTnEHkQAgBmaE21oR7holR3X+Gjr2fAZ5FRpng=;
-	b=kNGpQLXdpMT3BQuVB6PYoqAWBt1cJKVKs1Li2NLUN5j3YW3dBfVlRP1mYZKYiSLBrCvj
-	 Q9cH3pbR3GLWOHFhByYd7fFi8GhGoa8ykalqKyIpi76JWcGdDETRRXxBCJbCJzp+1tbXp
-	 cwD+FTnNwPms+tF5Q5lla++9WGfPxpQ2klvwO1yOIQlws3KwmbMNhf2mXjyN1HEJV7W2b
-	 2LHXCrkfdzcrw4ZZerKnVFXAdYO3hNpkhmrH7iM8HF4zGmDKVxVENk7h7JYMSOj+XSybi
-	 aqZ30zvF8Lyk5KN+MP9FM7Qm40OQ3FTRq/kUVlJ6i7IGlytuSR1jKHNFhIL/zXpuU/g==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=fnZv6m97LEjq3TlcsDs04NE40QgDl/S4wx8NoFGAFrM=;
+	b=BhypwOT4JDJvhuKrt+2Ny6cbqjK69ujPIvvRhnh9ZatZvxECD5zM8xwkYKfdAtJNj8W1
+	 IfSdXUMcDs8miYZl4CWHoXEy+9vSxHfUCx0O+Ag94Uvi0dXdMAd+huS8FxAeDcOD613oG
+	 s4JLhuNu1iLr0L/K/aDKluIQbp8wFmQe4DYLkOFxBi+OuBnju6UEWvJTcroshs41fxJrg
+	 gEXfgAdDGcBruOIY4DMWW9WhB5Fd/IbdJMwuamSJHDPtefIfHoojAyS1bMdfFnL81JarW
+	 Vu52wxIZcZyZe5+FKU+a2CzGPlMwxj2EEmlkOKoPkiSAEpFCj3WmtcAu2NgZ2pelZrw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail.ustc.edu.cn;
 	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=a+S6N4ix;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=RuAMG0qY;
 	arc=none smtp.remote-ip=202.38.64.46
 Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 76F20606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:09:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F20606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DECB4606A329;
+	Wed,  2 Dec 2026 09:09:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DECB4606A329
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=a+S6N4ix
+	dkim=pass (1024-bit key) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=RuAMG0qY
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=JFcr4VTnEH
-	kQAgBmaE21oR7holR3X+Gjr2fAZ5FRpng=; b=a+S6N4ixjQ4Xh2oToWpfWi6QDG
-	KElYi1z8AOOvyws1JtvB2H6ohPHBsNQ3un6oCSNyMzplDS/oZcnGS6/A6klEWWMy
-	igqmTKZZ9EGB/jPr9JX/Bx2QddRmJFFye0L8OTdSTnUKGqRx9W2ub9G4oubQOx5F
-	ug9bO710VwYFfTQ14=
+	Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=fnZv6m97LEjq3TlcsDs04NE40QgDl/S4wx
+	8NoFGAFrM=; b=RuAMG0qYK2fTtXw1Rnm794TuA6tc2YdpR/9+K2an0GyIeYsQH5
+	eIlk9s8ARQUm4cqPrqGKWL9V8OcSxJKc0qVzl+UTJmT4mqNDhFuIwIt9UNLdSR+b
+	4vFHMe1mfgY1BAPEJbCFJKZAVmL8mUxbAMHAZ1jqDeD1RJkK1PNkDwCq0=
 Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHST434A9rIyQcAQ--.752S2;
-	Wed, 02 Dec 2026 17:09:11 +0800 (CST)
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgDHST434A9rIyQcAQ--.752S5;
+	Wed, 02 Dec 2026 17:09:20 +0800 (CST)
 From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
 To: Neil Armstrong <neil.armstrong@linaro.org>,
 	Jessica Zhang <jesszhan0024@gmail.com>,
@@ -49,11 +50,14 @@ Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Thomas Zimmermann <tzimmermann@suse.de>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/4] drm/panel: novatek-nt36536: add 40/24 Hz modes, fix lifecycle
-Date: Wed,  2 Dec 2026 17:09:07 +0800
-Message-ID: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v3 3/4] drm/panel: novatek-nt36536: power off on any prepare failure
+Date: Wed,  2 Dec 2026 17:09:10 +0800
+Message-ID: <20261202090911.3987891-4-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
+References: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,54 +68,78 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgDHST434A9rIyQcAQ--.752S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7KFW3tF47ur1rZFyUZF13Arb_yoW8Gry5pr
-	Zxtr9IkFWDA3y2yan3A3WxWFWfAa1IyF9rJF45Ca4UZ3WUuFZ0ya93G34YqF98Krs7ZFnx
-	tFnrJFykua4DAa7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUkvb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
-	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
-	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUGVWUXwAv7VC2z280aVAFwI0_Gr0_Cr
-	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JMxkF7I0En4kS14v26r1q6r43
-	MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr
-	0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8ZwCIc40Y0x0E
-	wIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJV
-	W8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAI
-	cVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x07j0HqcUUUUU=
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAwsT
+X-CM-TRANSID:3pYKCgDHST434A9rIyQcAQ--.752S5
+X-Coremail-Antispam: 1UD129KBjvJXoW7tF48ur4fWw4UZrW5tw1UZFb_yoW8Zw4Dpr
+	4fWr90yrWkX395tFZFy3WxZF15Zan7tFyfKFWkGasrCwnIva1j9r1ktw15WFWYgryxJ3Wa
+	gFsFyr98uFWSkrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPCb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI
+	8067AKxVWUWwA2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF
+	64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVWDJVCq3wA2z4x0Y4vE2Ix0cI8IcV
+	CY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv
+	6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c
+	02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r15McIj6I8E87Iv67AKxVW8JVWxJwAm72CE
+	4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lFIxGxcIEc7CjxVA2Y2ka0xkIwI1lc7
+	CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l
+	x2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14
+	v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IY
+	x2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87
+	Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI
+	43ZEXa7IU8q0P3UUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAzsQ
 
-Changes in v3:
- - patch 1: reorder the 40 Hz mode so the list stays highest to lowest
-   (120/60/40/30/24); patches 2-4 are unchanged since v2
-Changes in v2:
- - patches 2-4: add Fixes: and Cc: stable, the bugs are in the driver
-   since it was merged in v7.3
- - patch 4: state in the commit message why the guard is not moved into
-   drm_panel_enable(): that function is void and "prepare never called" is
-   indistinguishable from "prepare failed", so panels whose bridge ops do
-   not call drm_panel_prepare() would be skipped as well
+prepare() only undid the power-up when the initialisation sequence
+failed. Failures of the picture parameter set, the compression mode
+commands or the backlight enable were ignored, leaving the panel powered
+with a wrong state and -- for the backlight -- with the error swallowed.
+Use a single power_off label for all error paths and also check
+dsi_ctx.accum_err after the batched MIPI writes, as those helpers only
+record their error there.
 
-The 40 Hz and 24 Hz modes were measured on the panel. The lifecycle fixes
-are build-tested and boot-tested on one board using this panel, not on
-others.
-*** AI-assistance disclosure ***
-Prepared with the help of an LLM coding assistant. The author reviewed
-every line, checked each claim against the source tree and ran the gates
-quoted above; the design decisions and any errors are the author's.
+Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c | 19 ++++++++++++++-----
+ 1 file changed, 14 insertions(+), 5 deletions(-)
 
-
-Qianhui Xu (4):
-  drm/panel: novatek-nt36536: add 40Hz and 24Hz modes for CSOT
-    PP8807HB1-1
-  drm/panel: novatek-nt36536: finish setup before attaching DSI devices
-  drm/panel: novatek-nt36536: power off on any prepare failure
-  drm/panel: novatek-nt36536: reject enable when prepare failed
-
- drivers/gpu/drm/panel/panel-novatek-nt36536.c | 74 +++++++++++++++----
- 1 file changed, 58 insertions(+), 16 deletions(-)
-
+diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+index 7aa26796e2a90..e372e346d8b77 100644
+--- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
++++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
+@@ -100,18 +100,27 @@ static int novatek_prepare(struct drm_panel *panel)
+ 	ret = ctx->desc->init_sequence(&dsi_ctx);
+ 	if (ret < 0) {
+ 		dev_err(dev, "Failed to initialize panel: %d\n", ret);
+-		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+-		regulator_bulk_disable(ARRAY_SIZE(novatek_supplies),
+-				       ctx->supplies);
+-		return ret;
++		goto power_off;
+ 	}
+ 
+ 	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
+ 	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
+ 	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
+ 	mipi_dsi_msleep(&dsi_ctx, 28);
++	ret = dsi_ctx.accum_err;
++	if (ret)
++		goto power_off;
++
++	ret = backlight_enable(ctx->backlight);
++	if (ret)
++		goto power_off;
++
++	return 0;
+ 
+-	return backlight_enable(ctx->backlight);
++power_off:
++	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
++	regulator_bulk_disable(ARRAY_SIZE(novatek_supplies), ctx->supplies);
++	return ret;
+ }
+ 
+ static int novatek_off(struct mipi_dsi_multi_context *dsi_ctx)
 -- 
 2.53.0
 
