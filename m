@@ -1,109 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220999;
-	b=kOsWHYm8QfO4IiBz5OR/uOhPIfth4u/gwb1s//TkceZJhOkDNpCu+m21u4NdBfuVymg2
-	 jtRi0MbkCASNN+6oZsKzfLLa9fsJOH6rBEX9I4fgeccb63wRKouNIt5lTuAKfIdfRF/jz
-	 p7bRHq0v+riX5SbL5mbJenTEZMM8DZFXmSpbXhiE8IEVTiaq9vTKH4wppnNnRxMKiQfnj
-	 lF+XwTquaxtwQOj2zL6wtY/GkFP4jU3QxzVZUxWfJjVNZTbyhKWCjxq0JdQIYSq1qtOhg
-	 /apxfgstrteBnwlTWIj3BmAVEIypHbtbGfRg1MCZPMDWiJ4tJWLmgcUtKyB7qs15O4A==
+	t=1796221005;
+	b=gsd0cQ3qI3U6ySvMTRQzdCRQ9Zq9uWH18Pb41P/zylfc36zJzFFxKUsCVdJSicpwqdoo
+	 F36KjwVvgbeACz7Vb8UugTMoVN+ZO5JWsCAWHuvLyN5IWdkwntr9nqMYOcfL2sXLVCw61
+	 WbUqrRqdX4o0bu0jkhqnjPbFZzLkafWiDrKx5O36NI7osmLYDT3ISqfM5gR+5epsDcuEf
+	 HfyfRE3+4+CrN4oYqHSCRconkkXtdq+RZk5SIth7TFq1bzf9WU4oK8IiuqUeC+4uJ3AI1
+	 PtleGmXL1ZOGuVBePQ2lcDWL4zKLSWjJ6zKjsTFzgfkjfunaJgDAwYmbhtiwaLCqcVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220999;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Spam-Level:X-Rspamd-Server:
-	 X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:X-Spam-Score;
-	bh=lppfGvCGwR3WnaFuFiqJ6Ri1hMRkbSeKY65pL9suphc=;
-	b=NapQXMS/yNcU6TFcffL3zgVN/1SxntheiERKBaK7HfZEIdMuqdJu4cEujcfUJqFtyAvg
-	 ICD7rGQmjdedU6eKtNfU7lgETD9FPxybh3I/1Aw2gpz8CB6PjCFBt3xo9sGDrhorKZCHG
-	 GOIsqU6XOcmGyglLqgp9V0QS723FAObbS5k4xMQVI4G+TNSVrYP/0cwDZyAynl7RpXF2/
-	 G124UvK6/JInVKuKrQFvC0uMiM2mMbrchnOWfay7+hrZxwbDi9gRRgPDWQhPlfVJO1cNi
-	 +CzIgOUaHLxvA1olij7vaP9o8J7syhU2QW5tu7XAqf2U7opp41n8W8gsJXJMwuPi3Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221005;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=nwyS5uf3fye1EWmEdT3jodJraPQDTCsMg8HeD94+3o0=;
+	b=Lwkk3cWjLujx50hG4VBA++ZBty9WJDOpRUy0RvzFQHQnEw2bbtwQbY/a89IQ7YvpEXq1
+	 H4hgvXMEszcxfxmsckVSrwtCDQTn7fK6dgM8hVyo1muA1lTzz3pbnlwswD5n47AoNgu3P
+	 u/VOwuPnLRCrNkHbXudcTTeIOaMgrAC+X9HvxnDHO+cB9+YxBZa6HwLWjq1gFtoLqIoGJ
+	 BI5oZb5eMfylaSGfZ6DdsaAH5oeMBMkFPfckvIkvCQM6I491GH/8/9r7VlKkLjVeRdJL1
+	 J1XLulOJzLcKcWW3/u6zTNEjzaXj6DR4/NIkXBMp/WK0Q2muEH/8n6s5syPg3Zbwp5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="F6/fVbjH";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=HscdHniH;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=g06G6GS0;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=tGD0LEIM;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkZOHL+7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 938D7606A31A;
-	Wed,  2 Dec 2026 14:16:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 938D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8056606A332;
+	Wed,  2 Dec 2026 14:16:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=F6/fVbjH;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=HscdHniH;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=g06G6GS0;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=tGD0LEIM
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 5D72D22571;
-	Wed,  2 Dec 2026 14:16:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796220990; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lppfGvCGwR3WnaFuFiqJ6Ri1hMRkbSeKY65pL9suphc=;
-	b=F6/fVbjHt8fojrfAUCGnl15+tamzHIFXJPculsV2mIz5pMA15u4POIrukVv0V1C9vixlFn
-	OqSfNnnNeWBF21z6Ln76Hb1EvrrhyXmrHF85UHN7r+bpZC8I/YzZ6NQ7WJLBwSst2jT7nJ
-	aN3i8HHNdOQTCOfA9/bru8GFzi1wt44=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796220990;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lppfGvCGwR3WnaFuFiqJ6Ri1hMRkbSeKY65pL9suphc=;
-	b=HscdHniHymaWa8Ww4yfhdpk9HjC2xhuuq5tC4w8QoCqVvQKHH98rz8l/BJj4QcdxDCQD9G
-	JG7ux+DqaiarMPCA==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=g06G6GS0;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=tGD0LEIM
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796220989; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lppfGvCGwR3WnaFuFiqJ6Ri1hMRkbSeKY65pL9suphc=;
-	b=g06G6GS0+/YKfp1ua0itVSQrGBIfUn2aozksmoyTuYi9LpIp7X7gDwjLebXU9qJmQ1iM+h
-	Q25or3a+Em1zRLe3WAoZTCVDYApDYnp1rUHdJ8FGUTM2iTwD4a+eEsbuZpQve0utaIyYNA
-	7zGoaLh1xkFMMBGHyiDX+5Jqx364vcM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796220989;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=lppfGvCGwR3WnaFuFiqJ6Ri1hMRkbSeKY65pL9suphc=;
-	b=tGD0LEIM9K0Rdy0Hs4LRUp8y93ND6bieSISiah9LpBKMzx+Y3TKoLouzz+0dknOSbDgAh0
-	d93hc/xg/yoQ2gCA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 34D301348F;
-	Wed,  2 Dec 2026 14:16:29 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id HPWTBD0oEGtyVAAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 02 Dec 2026 14:16:29 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 82C768D3B6; Wed, 02 Dec 2026 15:16:24 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:16:24 +0100
-From: Jan Kara <jack@suse.cz>
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
-	Jan Kara <jack@suse.cz>, linux-fsdevel@vger.kernel.org
-Subject: Re: [RFC PATCH v2 08/22] isofs: Use PAGE_SIZE_MAX for
- zisofs_sink_page
-Message-ID: <fd6pkejw2f3zzbxtbwlcs6fw2rwwfw47hqbh2drlyrwo27vlr5@ov7dcryb2xer>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
- <20261202031533.1665444-9-ericcurtin17@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RkZOHL+7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E4D331F00929;
+	Wed,  2 Dec 2026 14:16:42 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221004;
+	bh=nwyS5uf3fye1EWmEdT3jodJraPQDTCsMg8HeD94+3o0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=RkZOHL+745sLcT+E82DSppfjv4ikOYKuMvi9BU3XaDHOO6fMty1I4JD7qXJ8FPEKZ
+	 P5PHdUPdHMXIda8X1O378QFb2iS7zV7MtsGms6vC3Ro71LTbMyjzzcNUxeZMnb28uP
+	 ZOB0ZwtVCLCRVMqgy5r4JRyWB9APjq3SiqzxEU5DDIRaMvtJvQBMAMgiDDEZ0oiz6v
+	 Jn8qm35qtHfhuYwf01dyA8L4MwVCLebe6AWp3s55S6WPnOXOq1GGMKj/H9EvWXyoCv
+	 a6v0Dvxu/7DnqL8EILToGUUrKJTiGPdWmtkpMQfQ/YG6MU8bWPPVVRnkF5yPvqfsMO
+	 8QPeJJgLwNV/w==
+Date: Wed, 2 Dec 2026 14:16:40 +0000
+From: Lee Jones <lee@kernel.org>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Pavel Machek <pavel@kernel.org>,
+	=?iso-8859-1?Q?Andr=E9?= Apitzsch <git@apitzsch.eu>,
+	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] leds: rgb: ktd202x: allocate the LED array for the
+ chip's LED count
+Message-ID: <179568526384.32537.11533501956407076839@kernel.org>
+References: <20261125125719.2565828-1-congnt264@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,77 +61,91 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261202031533.1665444-9-ericcurtin17@gmail.com>
-X-Rspamd-Queue-Id: 5D72D22571
-X-Spam-Level: 
-X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_COUNT_THREE(0.00)[3];
-	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	ARC_NA(0.00)[];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
-	MISSING_XM_UA(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,suse.cz:dkim,suse.cz:email,docker.com:email]
-X-Spam-Score: -13.01
+In-Reply-To: <20261125125719.2565828-1-congnt264@gmail.com>
+X-AI-Review-Draft: <20261125125719.2565828-1-congnt264@gmail.com>
 
-On Wed 02-12-26 03:15:11, Eric Curtin wrote:
-> From: Eric Curtin <eric.curtin@docker.com>
-> 
-> With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-> constant, so it cannot size the static zisofs_sink_page[] array.
-> 
-> Size the array with PAGE_SIZE_MAX so that it can absorb a full page for
-> any supported page size.
-> 
-> No functional change for compile-time page sizes.
-> 
-> Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+On Wed, 25 Nov 2026, Cong Nguyen wrote:
 
-Looks ok. Feel free to add:
-
-Acked-by: Jan Kara <jack@suse.cz>
-
-								Honza
-
+> ktd202x_probe() allocates chip->leds[] with one entry per LED child node.
+> The allocation helper sets chip->num_leds to that count, but probe then
+> overwrites it with the number of LEDs the chip supports (3 for KTD2026,
+> 4 for KTD2027).
+>
+> If the firmware describes fewer LEDs than the chip supports,
+> ktd202x_chip_in_use() reads entries past the end of the allocation each
+> time a brightness is set.
+>
+> Allocate the array with the number of LEDs the chip supports, and set
+> chip->num_leds right after the allocation, because the helper only sets
+> the counter on compilers that support __builtin_counted_by_ref. Entries
+> without a firmware node stay zeroed.
+>
+> Fixes: 0ebdb7210943 ("leds: Add ktd202x driver")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 > ---
->  fs/isofs/compress.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/isofs/compress.c b/fs/isofs/compress.c
-> index 2d23abaeb874..66cc6e36526c 100644
-> --- a/fs/isofs/compress.c
-> +++ b/fs/isofs/compress.c
-> @@ -23,7 +23,7 @@
->  #include "zisofs.h"
->  
->  /* This should probably be global. */
-> -static char zisofs_sink_page[PAGE_SIZE];
-> +static char zisofs_sink_page[PAGE_SIZE_MAX];
->  
->  /*
->   * This contains the zlib memory allocation and the mutex for the
+> Changes in v2:
+> - Set chip->num_leds explicitly after the allocation. v1 relied on
+>   devm_kzalloc_flex() to set it, but on compilers without a working
+>   __builtin_counted_by_ref() the helper does not set the counter, so
+>   num_leds stayed 0 and probe failed with -EINVAL.
+>
+> v1: https://lore.kernel.org/r/20261124095707.3852724-1-congnt264@gmail.com
+> ---
+>  drivers/leds/rgb/leds-ktd202x.c | 9 ++++++---
+>  1 file changed, 6 insertions(+), 3 deletions(-)
+>
+> diff --git a/drivers/leds/rgb/leds-ktd202x.c b/drivers/leds/rgb/leds-ktd202x.c
+> index f1822281c3e6..bfb28c38ba14 100644
+> --- a/drivers/leds/rgb/leds-ktd202x.c
+> +++ b/drivers/leds/rgb/leds-ktd202x.c
+> @@ -533,6 +533,7 @@ static int ktd202x_probe(struct i2c_client *client)
+>  {
+>  	struct device *dev = &client->dev;
+>  	struct ktd202x *chip;
+> +	unsigned long num_leds;
+>  	int count;
+>  	int ret;
+>
+> @@ -540,10 +541,14 @@ static int ktd202x_probe(struct i2c_client *client)
+>  	if (!count || count > KTD202X_MAX_LEDS)
+>  		return dev_err_probe(dev, -EINVAL, "Incorrect number of leds (%d)", count);
+>
+> -	chip = devm_kzalloc_flex(dev, *chip, leds, count);
+> +	num_leds = (unsigned long)i2c_get_match_data(client);
+> +
+> +	chip = devm_kzalloc_flex(dev, *chip, leds, num_leds);
+
+Shouldn't the array only be as large as the number of LEDs actually
+defined in the firmware ('count'), rather than over-allocating for
+unused channels?  Looking at the driver, 'chip->num_leds' is used both
+as the hardware channel limit in ktd202x_add_led() and as the array
+bound in ktd202x_chip_in_use() and ktd202x_probe_fw().
+
+Why not keep 'chip->num_leds' as the actual number of allocated LEDs
+('count'), and check the hardware limit against
+i2c_get_match_data(client) during probe?
+
+>  	if (!chip)
+>  		return -ENOMEM;
+>
+> +	chip->num_leds = num_leds;
+> +
+>  	chip->dev = dev;
+>  	i2c_set_clientdata(client, chip);
+>
+> @@ -558,8 +563,6 @@ static int ktd202x_probe(struct i2c_client *client)
+>  	if (ret)
+>  		return ret;
+>
+> -	chip->num_leds = (unsigned long)i2c_get_match_data(client);
+> -
+>  	chip->regulators[0].supply = "vin";
+>  	chip->regulators[1].supply = "vio";
+>  	ret = devm_regulator_bulk_get(dev, ARRAY_SIZE(chip->regulators), chip->regulators);
+> -- 
+> 2.25.1
+>
+>
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Lee Jones
