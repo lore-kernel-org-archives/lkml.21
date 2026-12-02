@@ -1,94 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181437;
-	b=YeTq7b0qz84bZ/j2QYdbeQgPj2hLG/8rFD7DtizA7ThaFW1dhO2SpSqXmyW/FuzJrJ2n
-	 h1mCLu6ZG2JnwBnfQbvFkdz06kB9Fs2xBHM6sMtizh4TdK58HjzOwJD3c1CoUbL19gIRP
-	 SWXCYDIZO1Jno6v0HNGdYJtNg5mbJjZKRWMXrcFe9wxNVdHaNNH4xhN48xeha8eYNejjo
-	 KrY12OduRv+tHkTjr40Qekf1nrAV46ppwradw3kUBkowF5NUEMe2E0t0krefEdtcIRTSC
-	 ad0dkLVC8t4esi936FG/+pft6KkpSF0b7qLuCi3WqRCGFH56qCGyyWo//zpNDneX1Fg==
+	t=1796181432;
+	b=OyhfxJIf2BpulhKUlDi+yQxyDYnY7YSFcuSvAEHR9GTCKoHXWGu/qBXNnokyh3bErD7Q
+	 tLB9pXWvNWKiP3CmB4Eg7AeqxvJyW0GxgpkG5+/nEY/YZPwpi+T5NLKn3s7f586vwTvuu
+	 6rhKVMlNMLzarN7PLfCwUhSdEJsK3lkQcDgolBPFZR7uRJYn/Ix9oPko3Mbj2vU8qpws0
+	 Xw/NbO4K0VIPzdx52eGgZ0HPjfgIVFLS6YoeoBz5HIpsLkJOgnu6X4MDUQSGMJNspwuwv
+	 6TmsPrHgRKs1QfGcEJvhPH4A1KhlOZjo/8wYZGbyuJiXuO2YGccA1fNTrpRMmz+QcSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181437;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181432;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=uRKVFexIHbeOvAJX+/xV62ZC0/ShH6eFI+m0GfOc2zY=;
-	b=fRqiSAPPZgd/D8sCME7uBSJvv5B+BuYfJwq+iaPbtwq/RuWDwYRG7ABy9KoEjU0hDrwd
-	 PMgcTb4cdPkokeXR5FSVMfiUgi/lD1X5jIJIm/ciKmbugOC9wNhSjLsToGD5x6eonlocx
-	 Je1XIuuajx/HjrTdMBnn4F7d0x/vCntCG46la7x2olKrwIx7gPiRog7EIox2DNIAsF6iz
-	 SHHgOG7E8T1aiIdnzexlWhQ+aOYDfQM5hBpkZNiqNfMzHk9eTxgdEfGYDy0+QiBq1D1j7
-	 D6dv0qtwPxP+KOZ+aT4UTfkrxguHKKIcaaUzI0tdZqvXzIkjxmbtzHetTLDhnM6ttxQ==
+	bh=mZQVyr58FLeZrJT4c2eA1afU4lT521vudEi1NTFyPk4=;
+	b=Q+foAzXfqqTfRT08dIzldyORjkJMEZw/7sWUQgjqKqREoAee/oiieIAEsJxQORWKJM/6
+	 nvpFQtYsQvw4+gLk0u/VyCc2duo8WJs5Dyic3qBuP/sU/jLwUGVj7qN1RzNsx178hr6dj
+	 LTEfuxNY6skf7epOv4bvMepNu4/XvrxIugW4MAu71tOxtErCbhbMq+n1oHN3LYGRbMkJD
+	 wPC4l3HkFPNfPi5yVHURl59M4vDqTl/XwoT8qClNWJSAz+Pj/TsxgT0f43uzHOK92IwpA
+	 Po2hQO5nnnaUFcMHEZsRnIrooGyMpan7hPqgPgXbArDhxnllN/2nUzZZDcvHMyKjRYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwBq6RQF;
-	arc=none smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QVpHNreN;
+	arc=none smtp.remote-ip=209.85.221.53
+Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A523860A2622
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A523860A2622
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BC6260A261D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BC6260A261D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mwBq6RQF
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a9be758734so7949271f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QVpHNreN
+Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a357b1c649so7060115f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181435; x=1796786235; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181430; x=1796786230; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uRKVFexIHbeOvAJX+/xV62ZC0/ShH6eFI+m0GfOc2zY=;
-        b=mwBq6RQFWRhaGLu8evhSt6VKT4Wi+240EqJfDm13ApRFepdzM0zSPLsX/NSSe1BAFK
-         mxvtrsYnk8kVFU2HUviWlml44CBScWg5CAtFF+pdeYEYdB8BmvpN3laNBgAZk0CtIPst
-         AVtKvsT5wwu3+sHGkcp+MgE2ds967U1FgGtbcPbIz4mu4UI8rN6UIrXe4bZ8kKMT/iWq
-         H4T+Lgh/5Jr0fwaW/IUfcHXI6P5lbfXC9KR41B7nDs7yqNQMLGZCKK4x+5Y6ClVmVDnl
-         9wI9T9RQnrDcsvRinNU24tqsZqHPmPHihAt1QwjwWGBj4YnG6hDKHr32zTS8/2sN6Z8I
-         8fZw==
+        bh=mZQVyr58FLeZrJT4c2eA1afU4lT521vudEi1NTFyPk4=;
+        b=QVpHNreNERjdKcsmUi1SjBA5gHZA9QjTQW46K3k7jPs+S5fpB270TmS50HzyrfNnd9
+         18gTuJq0Q2aaLCpi+Z+AuoVxEbLLbG2VCwF5VCaR3nkS4Sjw8d3akFhOy2iOuvsLr/MO
+         iEeDcfoxhROYwUtms74Mj7b/Hu4Q3pcJy9Ot/ZHFXH1rbiQGZDCZafX/y+ihnz2qFve8
+         dJ49uT9t4MHjzFs7sXMqMQfIwhMFItnEAIzYXT2xc+e8rySjsgLTqWq9haGonHdbRicu
+         AWjc66Ans1WTGuW7cpXsw8ddZ03dJdc8Z0jeMWVzl8t8WUz/3oaAbkVLn+bx86x25EWL
+         ntxQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181435; x=1796786235;
+        d=1e100.net; s=20260707; t=1796181430; x=1796786230;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uRKVFexIHbeOvAJX+/xV62ZC0/ShH6eFI+m0GfOc2zY=;
-        b=t+W5tZnMj8Kjcwj7SZG5gqF/gsA5/0ZyS49zTgNkGMJxQ/9W1BiBWKxoBFMPcvWZ5A
-         ruNmrGXeQ4s4FN5CmX5qtuRLq1bP4kRJnqyejTgQywdOC9EhxqybfAdb9U9esbNsMyRy
-         K1paZi3AkSYcXKGwsPWXtPQJiP629bPahZ2Kyina+D07NmlVuHOo+Tmrinkq7bV0yy/Z
-         J6G8YrxQ0iDb524wrs1q9ewifB6KKwYCGe3S/snw2GswjVlm4tN6YrS0cYrjyStmIiW1
-         nOcPSYFeuPgBzWd/BPFhNetucC5UBFWVzX8wpm+0SA90bVSBLFaih2fYS7Hveqa9vTy5
-         60wg==
-X-Gm-Message-State: APuU4Z+HukT83Bh01cicX4s7CHJt+/RwIZ+nw1OmwOYCAxE4Y9ip4Pzf
-	8wwTklLnjq4gPG/Yu9jQtcWgNQeDHyKPgs0escrVhSZ9f1SB3lHyuyE4rcKhiD8wqeLzZUVH
-X-Gm-Gg: AZFdTZdpRcFUI3kmjeiRCUmg8tM/mAPo7oJydZ74P25GYAW3c7mo5J9AUB6AiuFbNG/
-	4S8igrc6zl+KLelTR4eUXqAW52SkfRvScJmL08vgx43Tvr+6ag3Qelj+LDAEltZJ/9cERhpT0/5
-	hpaXYIZh3FC3ySLgGi6mBJv4/8tFYpGlph6rW6xEvtRx5wLgzhWpNLYV4D/cLyZbFh1bGAhXvhK
-	wD/snwbJ0ch4XJ/E6OY7sR7IynNTR1LfuO5SVpm2iiVqR2HvZjTh0rDq5W0+/Bwv+VlZotkS0md
-	rn/xtHNVBzSzS7p3Ybe1+roPJQs1+bhGgLaEP4qMkyR8SwwOud9VcsbBh71wRBCFco5FEcb3m1q
-	kxVlC3kI4tlQqqBf44IRWYVRQopTLBzUOq64mZH1OEHPfh6GnO+pUbAHiK/XcxmABs7eJ/zl/Zz
-	hrabAThR6xgPOK30Q2jp3/uaDsPDPxvFQ6SS1BCYqgmdh6/9GB1iE377NDwx+YVn/l8dMeAdxxi
-	VO+rtWuJUCPnCyVHa1BtoQTUT4wjP+W14lFQO3DEaLCUbw+WqLOIVpDRk+VTEThU6M6vdFg5iOf
-	gUyemxUW+1I37O/Dg9H4XTSpFf8WPhJtwVw+zw==
-X-Received: by 2002:a05:6000:4205:b0:4a5:a777:b5d5 with SMTP id ffacd0b85a97d-4c0c6c33d55mr30451760f8f.55.1796181435212;
-        Tue, 01 Dec 2026 19:17:15 -0800 (PST)
+        bh=mZQVyr58FLeZrJT4c2eA1afU4lT521vudEi1NTFyPk4=;
+        b=21hnwW6CHnW5vAkzMxjclEv+trn9A4WO4Kry4pcAhrQ3ulNP37XeOOBQ7ZGVmSkJkf
+         mXoJ7ndPcpiKcSnmFgYXFLDLlccDJp8cssuwm2GsuLoqngbhj2+bLGlRz5gbk+W0axJd
+         lxBdpiZ68PQfSLvnL1OYLdnjFU+inhBVNFrbslEHS7FjoK7XR58pwf0jVKK7neR4tWhc
+         fFGKq6zlSma/MGkpMb/qqOoeyawki6mekukQlcXplKdNY3CB3cfQLDgaHQGgdYvxAbIN
+         lpysfGfeIKUOwqZ1AHEoy3p7IvYnWSZQDVDu4I7UkbgdEH3UcVs25OcWbD16n1EuuNOt
+         28HQ==
+X-Gm-Message-State: APuU4Z+SUbwQmIvX5lNcKIi8oKuF1by5f+r2e7N9n00Euqml6mQ5DluL
+	kUbVkfHrZmTto1gSFFX2zPHOrUIGCRx4y9omGVY/8gv6p1RkFMy8lgCzdT35CK1BCJnIRwjH
+X-Gm-Gg: AZFdTZdnk0SrSf6Ky1NBna9eGSpSoUcw9WAxCLKXnGi3XKSMzC+0o3fzwx6FAwpC27G
+	ET5FWay5wISDaRijlVl7VHEmuUJriBTJdRofx9+6JSrqOBPznpVjD6XwTm8WC6E72x3KcEepU8g
+	ZOD84TiLQlP6l4vuGxJo8UeeyCyLJJ5UGWfF74gg/scNB4M3Q1gxG4+DZIG33VJkgZfy/9icld8
+	yp1VBYWYkIvPve/dq1vFAxAMJUqFMofeGwCxJ356vlrgxASgfQ6RG+2OcHgkP58uLxoZhrJ5eMh
+	PipXUfVZWo6RxKtXmiF6Vv/oo63c1T0DP1cdLkvQ3chVqZKZ0OP9q26y1kptDFwm/tKgqsUiELU
+	QrNIb5OGDOvCtkiJBGluRDamv/8nRN3E3cZozXCeLE9jHEbUgLnqtXMtqheV8nsm9kEPUVpeLL+
+	5l0vK7xwxX6cviqsvnZnJjcTjkzFlnUHhCBTc5JlwRLac93grf1ThzTArrc3WEwSw7HB8ACRYqb
+	5QuVS0Y+B6LmXwKkBY33Q6PHfAJo5FlheDigAJVuGcOB1+J5HtMdf+qb00YT5XVa5XpWVLtMq1w
+	qnyIYd3gD4eOGxPkk9//Mc9GmTcW4TflU3Yfvw==
+X-Received: by 2002:a05:6000:2902:b0:4ba:e268:831a with SMTP id ffacd0b85a97d-4bae2688342mr49340793f8f.6.1796181430419;
+        Tue, 01 Dec 2026 19:17:10 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.12
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:14 -0800 (PST)
+        Tue, 01 Dec 2026 19:17:09 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Philipp Reisner <philipp.reisner@linbit.com>,
-	Lars Ellenberg <lars.ellenberg@linbit.com>,
-	=?UTF-8?q?Christoph=20B=C3=B6hmwalder?= <christoph.boehmwalder@linbit.com>,
+	=?UTF-8?q?Roger=20Pau=20Monn=C3=A9?= <roger@xenproject.org>,
 	Jens Axboe <axboe@kernel.dk>,
-	drbd-dev@lists.linux.dev,
+	xen-devel@lists.xenproject.org,
 	linux-block@vger.kernel.org
-Subject: [RFC PATCH v2 08/13] drbd: Use PAGE_SHIFT_MIN in preprocessor checks
-Date: Wed,  2 Dec 2026 03:16:29 +0000
-Message-ID: <20261202031647.1690622-9-ericcurtin17@gmail.com>
+Subject: [RFC PATCH v2 06/13] xen/blkback: Size indirect_pages for the largest page size
+Date: Wed,  2 Dec 2026 03:16:27 +0000
+Message-ID: <20261202031647.1690622-7-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
@@ -105,64 +103,59 @@ Content-Transfer-Encoding: 8bit
 
 From: Eric Curtin <eric.curtin@docker.com>
 
-With arm64 boot-time page size selection PAGE_SHIFT is not a
-compile-time constant and cannot be evaluated by the preprocessor.
+With arm64 boot-time page size selection PAGE_SIZE is not a
+compile-time constant. MAX_INDIRECT_PAGES depends on the number of
+segments that fit in an indirect frame, which depends on the guest page
+size, so it cannot size the indirect_pages array in struct pending_req.
 
-Check the AL extent/bitmap block relationship in drbd_actlog.c and the
-DRBD_MAX_BIO_SIZE limit in drbd_int.h against PAGE_SHIFT_MIN, so that
-the build fails if the assumption could be violated by any supported
-page size.
+Add SEGS_PER_INDIRECT_FRAME_MIN, computed with the largest page size
+(the fewest segments per frame), and MAX_INDIRECT_PAGES_MAX derived from
+it, and use that for the array. Check the maximum against
+BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST in xen_blkif_alloc().
 
-Drop the "ambiguous BITS_PER_PAGE" #error from drbd_bitmap.c. It
-compared a macro against an expression of PAGE_SHIFT in #if, which can
-no longer be evaluated, and it only guarded against a conflicting
-definition of BITS_PER_PAGE in other headers.
+No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/block/drbd/drbd_actlog.c | 2 +-
- drivers/block/drbd/drbd_bitmap.c | 4 ----
- drivers/block/drbd/drbd_int.h    | 2 +-
- 3 files changed, 2 insertions(+), 6 deletions(-)
+ drivers/block/xen-blkback/common.h | 7 ++++++-
+ drivers/block/xen-blkback/xenbus.c | 2 +-
+ 2 files changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/block/drbd/drbd_actlog.c b/drivers/block/drbd/drbd_actlog.c
-index b3dbf6c76e98..086b8efce9ae 100644
---- a/drivers/block/drbd/drbd_actlog.c
-+++ b/drivers/block/drbd/drbd_actlog.c
-@@ -277,7 +277,7 @@ bool drbd_al_begin_io_prepare(struct drbd_device *device, struct drbd_interval *
- 	return need_transaction;
- }
+diff --git a/drivers/block/xen-blkback/common.h b/drivers/block/xen-blkback/common.h
+index f5890b3f1df9..14c244aa8807 100644
+--- a/drivers/block/xen-blkback/common.h
++++ b/drivers/block/xen-blkback/common.h
+@@ -65,6 +65,11 @@ extern unsigned int xenblk_max_queues;
  
--#if (PAGE_SHIFT + 3) < (AL_EXTENT_SHIFT - BM_BLOCK_SHIFT)
-+#if (PAGE_SHIFT_MIN + 3) < (AL_EXTENT_SHIFT - BM_BLOCK_SHIFT)
- /* Currently BM_BLOCK_SHIFT, BM_EXT_SHIFT and AL_EXTENT_SHIFT
-  * are still coupled, or assume too much about their relation.
-  * Code below will not work if this is violated.
-diff --git a/drivers/block/drbd/drbd_bitmap.c b/drivers/block/drbd/drbd_bitmap.c
-index 65ea6ec66bfd..7d715dcaf982 100644
---- a/drivers/block/drbd/drbd_bitmap.c
-+++ b/drivers/block/drbd/drbd_bitmap.c
-@@ -473,10 +473,6 @@ void drbd_bm_cleanup(struct drbd_device *device)
- #ifndef BITS_PER_PAGE
- #define BITS_PER_PAGE		(1UL << (PAGE_SHIFT + 3))
- #define BITS_PER_PAGE_MASK	(BITS_PER_PAGE - 1)
--#else
--# if BITS_PER_PAGE != (1UL << (PAGE_SHIFT + 3))
--#  error "ambiguous BITS_PER_PAGE"
--# endif
- #endif
- #define BITS_PER_LONG_MASK	(BITS_PER_LONG - 1)
- static int bm_clear_surplus(struct drbd_bitmap *b)
-diff --git a/drivers/block/drbd/drbd_int.h b/drivers/block/drbd/drbd_int.h
-index 48b45c3142f7..2db7f596a68d 100644
---- a/drivers/block/drbd/drbd_int.h
-+++ b/drivers/block/drbd/drbd_int.h
-@@ -1261,7 +1261,7 @@ struct bm_extent {
-  * A followup commit may allow even bigger BIO sizes,
-  * once we thought that through. */
- #define DRBD_MAX_BIO_SIZE (1U << 20)
--#if DRBD_MAX_BIO_SIZE > (BIO_MAX_VECS << PAGE_SHIFT)
-+#if DRBD_MAX_BIO_SIZE > (BIO_MAX_VECS << PAGE_SHIFT_MIN)
- #error Architecture not supported: DRBD_MAX_BIO_SIZE > BIO_MAX_SIZE
- #endif
- #define DRBD_MAX_BIO_SIZE_SAFE (1U << 12)       /* Works always = 4k */
+ #define MAX_INDIRECT_PAGES \
+ 	((MAX_INDIRECT_SEGMENTS + SEGS_PER_INDIRECT_FRAME - 1)/SEGS_PER_INDIRECT_FRAME)
++#define SEGS_PER_INDIRECT_FRAME_MIN	\
++	(XEN_PAGES_PER_INDIRECT_FRAME / XEN_PFN_PER_PAGE_MAX)
++#define MAX_INDIRECT_PAGES_MAX \
++	((MAX_INDIRECT_SEGMENTS + SEGS_PER_INDIRECT_FRAME_MIN - 1) / \
++	 SEGS_PER_INDIRECT_FRAME_MIN)
+ #define INDIRECT_PAGES(_segs) DIV_ROUND_UP(_segs, XEN_PAGES_PER_INDIRECT_FRAME)
+ 
+ /* Not a real protocol.  Used to generate ring structs which contain
+@@ -353,7 +358,7 @@ struct pending_req {
+ 	struct list_head	free_list;
+ 	struct grant_page	*segments[MAX_INDIRECT_SEGMENTS];
+ 	/* Indirect descriptors */
+-	struct grant_page	*indirect_pages[MAX_INDIRECT_PAGES];
++	struct grant_page	*indirect_pages[MAX_INDIRECT_PAGES_MAX];
+ 	struct seg_buf		seg[MAX_INDIRECT_SEGMENTS];
+ 	struct bio		*biolist[MAX_INDIRECT_SEGMENTS];
+ 	struct gnttab_unmap_grant_ref unmap[MAX_INDIRECT_SEGMENTS];
+diff --git a/drivers/block/xen-blkback/xenbus.c b/drivers/block/xen-blkback/xenbus.c
+index 8d0ff8fcac22..d2d51fe6081d 100644
+--- a/drivers/block/xen-blkback/xenbus.c
++++ b/drivers/block/xen-blkback/xenbus.c
+@@ -174,7 +174,7 @@ static struct xen_blkif *xen_blkif_alloc(domid_t domid)
+ {
+ 	struct xen_blkif *blkif;
+ 
+-	BUILD_BUG_ON(MAX_INDIRECT_PAGES > BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST);
++	BUILD_BUG_ON(MAX_INDIRECT_PAGES_MAX > BLKIF_MAX_INDIRECT_PAGES_PER_REQUEST);
+ 
+ 	blkif = kmem_cache_zalloc(xen_blkif_cachep, GFP_KERNEL);
+ 	if (!blkif)
