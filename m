@@ -1,75 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170828;
-	b=NKRXczA5ZBC0aJPUJmWBrinHCQYuw4UnHMTNhe06H+RMhiSji5M89Yiv3QGtzpT2kb9v
-	 YkRdhL2dTthTxuy0BN9B7UxBOLh2Fe0O17z6+mcfPpQTEAivzsvW4esML/8RN4a3thaOY
-	 u8wD7VpIfbo2T4a9uO+0KKizKOmHJH7PTGBQyhgIA/BabJdf8tQwjDX/+f8leu/JUdHfw
-	 X4NiKYBL0EoQeJE4i0et3DCZ4BoyADu4QEV0zP7//0dLGoWS6nzbCz/dJhWo5iGbDjyXb
-	 OvUCtfCALUUPHuJ7gK7ynO1JzB0FbOjiGpKylVY7OhmTnxOo2xf2PqFV9touF4o+7dQ==
+	t=1796170829;
+	b=XYuozk3gaUSadQp4hH5qM4fEOuqIyb2hMbQKi/m7GhjePMPMJ7LmvTesLBXCp628aAYi
+	 KddTO1c++LZ1mTDM7RcU3gNr2S0HdP9w/BrzaUcKXCq3ZMLEWR9X43jtSm4YAZ+1u/SPw
+	 gbr8L92G/B4qePUmq2WRkFl0MnaU0VSH7Ipv504Xoj/wnvOgpkY9stPCcFZWyPtCUW/fp
+	 atyYmdRsnvhonQPX5o895ZD7FX3avh6SNyvN9rTwviDrbYSuN6Wj6jN0iV4pksWh5VmkF
+	 F/t1sql1QU5p/65/vkwfumoBtv5/f7zZKvw0cbOf0NijlBHYVHCZ3ANNNOMrL29Z1+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170828;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170829;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=;
-	b=YemUiihKNDYJQuxtvZVk3UP59OhcUSKMgp0ZaeAPS3xdSEGxlVv/0hXFSWjPLSrLWwwt
-	 hQ1TzSHnsGImjtFYGuxNEsngOfzyrEVt1oZWx8bxWwccS9vTcUuCjXbCi31b9EwUnPFoo
-	 zsrXvrHrbyo6rICxeIVGLBZVJAcqt/61Pw5lQ0KlnW+l1jQGR4ZBLwi+DFLJzr/5jpvJu
-	 +ejjdHYnJULLpC199H17ULa53MqHYpk5NjGxFFn4CfDkeY1E76V1Xrsiap+Dmb8Jqy9y+
-	 Bnut8JFHGXO9F6//dZXfxGSPWcmm05nbfhECxl7dKEkoymzpDlkzydN2QU+iRJThsBQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=6diwxPt/WpiIAVXK9jyHzKkWOK5hCDcregGoPkKQwio=;
+	b=P0AuGuEeYOELadnCoCXTssMZX/+aerZzVQzUKMQjNE2VQs7kdl7PISiHRwoMbHshTDy6
+	 ZaEun4tCjkDZlvLqv29vAULTYVnk8Jusd4UDV2sVSxdpts+qh6rDTgIEjSgHranB7UBkY
+	 pKP3mRoM9IEcPpYM6VDKA97jhslVDckr5L6pLsSzRWln8gsYUEC6skx9zOlwOiu45SRA9
+	 WwjTqiNhM/qsvMhpTj0yz8QPmynX3oEJ0DH5+d2CyvIw+BQgy1XOkYKiFvV4aHydq5XpB
+	 j09fxvulZ1Hguj1RO9kyUNSJIrNvGXuD8qiS1GSLHhQcpbwL1MSa175S60/3KQIQsxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H3+YkLmB;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XiM94Um8;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33952606A32A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD2A960A2630
 	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:20:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33952606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD2A960A2630
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=H3+YkLmB
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd97f89731so7331849a12.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XiM94Um8
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a3e706b5dfso7980805f8f.2
         for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:20:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796170827; x=1796775627; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=;
-        b=H3+YkLmBjhV3tCLlguuuLh153Gk+UtpjUg1TetJRYn0cnoQFxfs9NKiAo+LDNB8Y4C
-         CHRi09rJrAJ9UbNz6to7qwN49YRyRadcO4v3+oIzZvAZAFhRfoIwRzt2cpU9IRJuvN3A
-         TJYzYFB5Q8iFgytjyiwFJ/5ZeRDKvLyGN+p1LQmR3QO8pq3OT5nHa9h+M31pShysbJBF
-         IjZCfxxZYUmxK0upgpOYoyyqjKrfMxwSYWSXsQmwlKSzbPrNRiDtG29IfbEUcIn/NW+h
-         xP52b/37KpjQy8hIzAq2c++reaEoicSFXjwU81N4TvUSj6J6hZT0X1NqAqrC3MlbOqJn
-         p/XA==
+        d=gmail.com; s=20260707; t=1796170827; x=1796775627; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=6diwxPt/WpiIAVXK9jyHzKkWOK5hCDcregGoPkKQwio=;
+        b=XiM94Um8F1NgL4RCX8eA073skpJnpHs916c2a6YQftmRYNWrHVuZT+MX0EM0aA3VZC
+         4DUs1xzBmGUMLq80S3l6NNuT9PBuvREqnkSxquwmNGF+8DOqsOIZipGjEE/l1IyGjQMW
+         /ibfe//s1ITVRk8fkhX6TPZK1MmiLQrKnESNkmVPkSZ4Ja1XkoQw+pvmNSLnYUZFRJLC
+         aCTWTTzrYKAtsaTo1WCFVz9sTQQ9eWJtntdHo1S+RV2SWCAIka2tcfGqZREB85Vy1LJQ
+         gOOKz+WyTxt4eyaU97lK5KuLD58GEo101yDUgdhJHlRvCA8XLGdxzXVvCpFsGr2bdeKA
+         5ksw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796170827; x=1796775627;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=OOTR7VVik+8d3AWLEzzmeQhvJPXVL7UuzYPEGX1b5Kg=;
-        b=ooVFj/bdkY2jQDwabtluHm8Ey/+Ep1qclqI5UFA7Fe5HgBAtrcZz75No/KtUUHZZuN
-         XgNENZ/Xr1GjQhj4W4A3/sOKDMPzaSmxt5aoW/YU5kc7hCW/21Dmk1dY6q69hRtN6Ru5
-         5C1aRh6AilC1edSaVtwC0E6+RqxZjXmfJKW9OnQPJC9AdumDbgAa3l3qYunxO8HqKMTs
-         trvJyOAGdvreULfr28Vh5l6WgWz5gL3DphKbLGJbXmwRACRRdmukS3EkZ8hKSVEvejaC
-         ja28C4lfzJlcpZU9pl1x5piF64v4TMfIe6SlVZr2vPup9FblrF+d+BvlkjKFSQRG2qbo
-         uaBQ==
-X-Forwarded-Encrypted: i=1; AL+hErHN/WTUolrrM+UbCtukLfkIm2m84TP2GCLq8QPjBXE2XbudGAkvU4x6pf6t61sjZONeH9pHSQMT0bWZ5No=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+c0+flF/edfu/JSdkJvSmdXyc2kQj1eF1aEUmRrm1s4jrddpxL
-	igJqXgPy/QGpx0n535jDp+grB7Va2LN+V2xt6NDdV0a3ZJbQzdg/rYOM5DwFJvEoaSoE7UWuPt8
-	eTO149kCef5FJLCqa53S7Z91JYg==
-X-Received: from pfbld1.prod.google.com ([2002:a05:6a00:4f81:b0:88f:f68e:660b])
- (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:a4a:b0:3fa:c74c:756c with SMTP id adf61e73a8af0-4014e45e611mr30249926637.35.1796170827061;
- Tue, 01 Dec 2026 16:20:27 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:19:45 +0000
-In-Reply-To: <20261202001946.1226273-1-suseendranb@google.com>
+        bh=6diwxPt/WpiIAVXK9jyHzKkWOK5hCDcregGoPkKQwio=;
+        b=Zx9WTx5OQN9F8yNDqDg8BxPMpgIGIBYBFvwGK8+5aHB2uCxIZmRKG7DR718FOp7rHx
+         kud3tPNmwWMFaQoRUfAEtp8TDkbJMZc6yPWS4WBFo7fuxmJOn4SDQ+GmPWiynX/8vv+v
+         Vhi7tFImvGyPgtAwhdCNYjcqlIU+8WULYqGgmz/nQYVUjFCgZsZhG/nn1M4yfhxedAtS
+         YC/BKetT4Z+Kb8CqSF7nKeDklKZZZmbblEriJzQb5NMhuWCVcdqpdFn3gotDUGMx1k77
+         g0Mwydh02UbSTT+qyoRv/UtSGiB30jahbWA20p41CRlqe7OoIKtzhYx5I+Ps/UeBbkUd
+         0gBQ==
+X-Forwarded-Encrypted: i=1; AL+hErH6llkrlJNv1PDrKSBvj9OxzdhIYNTYxZOIw6IzRIeDzDqpyh1ThdEx4xn4P3hAfPvsXGc6h9XdRmnGP/c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ZlODfjKZm0kKri/6LX4cotE1kk5y3Hvlk+jKolLIVSG/CvKYm
+	9gqynnfL9w39xM1PA9O2AvxUDZnrBSqCwVraVaEY/wSKphw9F9qsZi4f
+X-Gm-Gg: AZFdTZcTW0A7ccQVfT/8IcKacz2Ept63kNjHtPvg+4Gxnu4JbAlyhUGYv4InUGmtNr/
+	8h2eHFDN9LRINP2+Hwu1NKgSwxHJE0hU8uekjgSzDq7WQ9zDyy3o1fcNuHyAU4BnhI2wtUZ81vI
+	sfVqUaiL0H+/40LRKn3gKJz0KRA8lz2FyGNCe51jitceXEms3rhSEqJjXr/F6pzHJKIz8umZcg5
+	Yn9YD4shVIPwW+GOOQ2JZD4XBmbHLJleimZdduL6FeRKLfWeiqQvMFaWrOKCmpo8vkBFD9MAGpE
+	9Kp74gq6IXloH2QxLiE8ynPFjQciHVzf9KWfh2bOSFAr5FOti1n/9gcGqbBs0ouW9WZo/eUrNVU
+	Zf7JUUnSfvpLT5UkBQO8z0H4qFykzhj+x4c2TWwEE6PRjJQc6/P0aUjOHsJPNyTcd5pw/nwAjpH
+	gRSENKh6sQvGJiD63Ps/UAfhqcYYhDh6r24CU03twcjvsOOjbOZ2DQ2ULElwCurOF5FtAPCdMJa
+	TbwDSlQhKap9C/nYllV0xeW53rE9GPXnIjPUOyNLlV1N2zCyERCPmQnQ41miXh0NMEQNDcT2Waz
+	kJlnJuKLEzq36SsRWDNjAWAulsI5fAey39MV0el4m6xXIv9Wn8Vnqxb+8zKHKWYkOv9x9r+CBy4
+	=
+X-Received: by 2002:a5d:64c4:0:b0:48e:7b12:ac9f with SMTP id ffacd0b85a97d-4abb5fa17f2mr79774278f8f.40.1796170827142;
+        Tue, 01 Dec 2026 16:20:27 -0800 (PST)
+Received: from vlw-PC.. (static.18.103.245.188.clients.your-server.de. [188.245.103.18])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b9add26sm73933670f8f.44.2026.12.01.16.20.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 16:20:25 -0800 (PST)
+From: Vladimir Bely <vlwwwwww@gmail.com>
+To: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>
+Cc: Abel Vesa <abelvesa@kernel.org>,
+	Stephan Gerhold <stephan.gerhold@linaro.org>,
+	Nikita Travkin <nikita@trvn.ru>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] arm64: dts: qcom: msm8916-samsung-a3u-eur: Enable external cap for MICBIAS1
+Date: Wed,  2 Dec 2026 03:20:23 +0300
+Message-ID: <20261202002023.441356-1-vlwwwwww@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,111 +102,47 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202001946.1226273-1-suseendranb@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202001946.1226273-11-suseendranb@google.com>
-Subject: [RFC PATCH 10/11] x86/kaslr: avoid placing kernel in carvable high
- memory when extmem= is set
-From: Suseendran Bhaskaran <suseendranb@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
-	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
-Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
-	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
-	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
-	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
-	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
-	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
-	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
-	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
-	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
-	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	nvdimm@lists.linux.dev, x86@kernel.org, 
-	Suseendran Bhaskaran <suseendranb@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Cold-boot extmem= switches early memblock allocations bottom-up, placing
-direct-map page tables right above the uncompressed kernel image.
-Physical KASLR scans all RAM without checking extmem=, so placing the
-kernel above 4 GiB lands the image and page tables inside carvable high
-RAM -- breaking 1 GiB contiguity, preventing a clean max carve on
-secondary nodes, or causing fixed-size carving to fail with -ENOMEM.
+The Samsung Galaxy A3 (2015) uses an external bypass capacitor on
+MICBIAS1 (matching the downstream vendor devicetree). Without
+qcom,micbias1-ext-cap, MICBIAS1 noise drowns out AMIC1/AMIC3 capture
+(noise floor ~1850 vs ~55 with the property enabled, tested on
+SM-A300F).
 
-Prefer physical KASLR slots below SZ_4G on cold boot when CONFIG_EXTMEM
-is enabled and extmem= is set, falling back to mem_limit if no slot
-exists below 4 GiB. KHO bootmem placement and virtual KASLR are
-unchanged.
+Enable qcom,micbias1-ext-cap on &pm8916_codec.
 
-Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
+Signed-off-by: Vladimir Bely <vlwwwwww@gmail.com>
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 ---
- arch/x86/boot/compressed/kaslr.c | 30 ++++++++++++++++++++++++++----
- 1 file changed, 26 insertions(+), 4 deletions(-)
+Changes in v2:
+- Drop patches 2/3 and 3/3 (SM-A300F binding and separate DTB) per
+  Nikita Travkin's review -- SM-A300F is hardware-identical to SM-A300FU
+  for DT purposes and should reuse msm8916-samsung-a3u-eur.dts.
+- Collect Reviewed-by from Konrad Dybcio.
 
-diff --git a/arch/x86/boot/compressed/kaslr.c b/arch/x86/boot/compressed/kaslr.c
-index 290153818d0f..73c672d6f2ae 100644
---- a/arch/x86/boot/compressed/kaslr.c
-+++ b/arch/x86/boot/compressed/kaslr.c
-@@ -33,6 +33,7 @@
- #undef _SETUP
+v1: https://lore.kernel.org/linux-arm-msm/20261129001334.988276-1-vlwwwwww@gmail.com/
+
+ arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
+index 906d31f1ea..7c889ab7b1 100644
+--- a/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
++++ b/arch/arm64/boot/dts/qcom/msm8916-samsung-a3u-eur.dts
+@@ -109,6 +109,10 @@ &mdss_dsi0_out {
+ 	remote-endpoint = <&panel_in>;
+ };
  
- #include <asm/kexec_handover.h>
-+#include <linux/sizes.h>
- 
- extern unsigned long get_cmd_line_ptr(void);
- 
-@@ -74,6 +75,7 @@ static unsigned long get_boot_seed(void)
- #define MAX_MEMMAP_REGIONS	4
- 
- static bool memmap_too_large;
-+static bool extmem_cmdline;
- 
- 
- /*
-@@ -271,6 +273,9 @@ static void handle_mem_options(void)
- 
- 			if (mem_size < mem_limit)
- 				mem_limit = mem_size;
-+		} else if (IS_ENABLED(CONFIG_EXTMEM) &&
-+			   !strcmp(param, "extmem") && val && *val) {
-+			extmem_cmdline = true;
- 		}
- 	}
- 
-@@ -823,11 +828,28 @@ static unsigned long find_random_phys_addr(unsigned long minimum,
- 
- 	/*
- 	 * During kexec handover only process KHO bootmem areas that are known
--	 * not to contain any data that must be preserved.
-+	 * not to contain any data that must be preserved. On cold boot with
-+	 * extmem=, prefer slots below 4 GiB so neither the kernel image nor
-+	 * bottom-up direct-map page tables land in carvable high RAM, falling
-+	 * back to mem_limit if no usable slot exists below 4 GiB.
- 	 */
--	if (!process_kho_entries(minimum, image_size) &&
--	    !process_efi_entries(minimum, image_size))
--		process_e820_entries(minimum, image_size);
-+	if (!process_kho_entries(minimum, image_size)) {
-+		unsigned long orig_gb_huge_pages = max_gb_huge_pages;
-+		u64 orig_mem_limit = mem_limit;
++&pm8916_codec {
++	qcom,micbias1-ext-cap;
++};
 +
-+		if (extmem_cmdline && (u64)minimum + image_size <= SZ_4G)
-+			mem_limit = min_t(u64, mem_limit, SZ_4G);
-+
-+		if (!process_efi_entries(minimum, image_size))
-+			process_e820_entries(minimum, image_size);
-+
-+		if (!slot_max && mem_limit != orig_mem_limit) {
-+			mem_limit = orig_mem_limit;
-+			max_gb_huge_pages = orig_gb_huge_pages;
-+			if (!process_efi_entries(minimum, image_size))
-+				process_e820_entries(minimum, image_size);
-+		}
-+	}
- 
- 	phys_addr = slots_fetch_random();
- 
+ &touchkey {
+ 	vcc-supply = <&reg_touch_key>;
+ 	vdd-supply = <&reg_key_led>;
+
+base-commit: dde0308a2f8867806a444df1fdd7e685b1c56d5b
+-- 
+2.43.0
