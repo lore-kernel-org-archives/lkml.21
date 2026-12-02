@@ -1,55 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796188624;
-	b=sJwTJU15jMor3Cdj4EPv737ObhLHJgEET0xHLW59GB9I3U//FmKtRaSknPi3ZPk7omG0
-	 8Qokzv/k0AZnFWHp+RdAHk9Ff8Tz7TGuxUP5cT1/68ETwbAzLsm+cIFHxSTu9HZ64b6/Z
-	 7l7y3BudONZai8iBRRiAWztOmwU3Rv8HIqUmCR9Yb5gfMdYMlmycZ/UnRO9KdWcaB0ZsA
-	 Od4CnaQbbo63uNBJhCFWno6JgFBiL90FoUiTjD4f9lsI+pqDMu/kJsqnRsvuOLloQeTWM
-	 yUj7f95Rn5apzJP/GqsuVtXehHaNh1LIBH92jW58rg2nDcvr0T6BQ9s7qQJ1vw0kM6Q==
+	t=1796188739;
+	b=OpFEQvpl8/luiW/uAiiQmrDvUQIbA6mqFxKgaz47QtrUh+T/P1UHrmTrXEkNWb0esPUC
+	 JCIyYE5b1ywQ379M48J5l88kopdlmKvd5rvB+M4V2kuVjYINOG1KSUaqkQpwqahWXewZC
+	 URV1hg2XE+o0B8KnCafaPIZ/LEE5Ep9iUi+eqOPKN39rWqO+kweUKcd/Ot1WKapcwxfNX
+	 fSBA5ugVVN/oEgxzb5MTYduuiWc0isMc8wBMf1wsVbuhYYXDyOMFOfHjS9h7NNfzTV7Co
+	 VNpCUtIJM4F/ge/rtiXA3t7vP203UG6pPPUZlvRlakyrC1ec3Cg/6mV8/gHAGPrOa7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796188624;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=kmgD6jyUlPj2PFvD3/+oogqxWdC0GgQFyfHVMwwVz8Y=;
-	b=YepbCcKdPeMH7p4WcGWObBc7ud+fTW34cn1oHerq4E1itz9n/3Qw6MsZIcidWGycSroJ
-	 IzLbMn12Vz6gBxoYV+go3B8vNYS6klFQOHWnusyJrGmQ1Y1euRrshY7RqFrcyo490cW/a
-	 anIy9e+zGJmisrnb0G/yo6jheE+gXhK6+2tY4//DZJ1ODR2ec8vMbWwbJoyx6YCpEYsaw
-	 YruFDXutTVOkr7KC1lycOKQgUn5UUnObRcI+W1yGB1Kk+hUst0DS4fPP7mWmJu09xIkD3
-	 ipfOMr42o3SHTwfm3xmb2/+KCIdJm3/ZlhRC6y3uQcRezbjzfn6LNWk/eMEMdv+JOvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796188739;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=O83upfrSgL29LGTm2PsM+HtJe6fSw7M6fRrFt6WuQUM=;
+	b=KjhbOStDx4VeDTQHFBG0rReKYdS93S3mvsTs2hEiaM102ZE+PgDlXTf9jDyQpR3LzGCH
+	 06A7WaTszbmiCqEI99599k5ICqWOHLpFBwZ4awS8zlZUiqUj3Q2tfiV8Dwt4F+FfwVIta
+	 i1GuUymrYzcX/EqBqxlOLhrs3gIF0GTERXsCspjFq8T1Vw/aQNgPwHxcdI7IdEcm+aruy
+	 Fks6/fradf74UzoGOkivFP3sOHKRdR4M/FETaL+qiW4q2mSV69ApTPIKGw5XM6rrJLqkb
+	 DZhjVaFysCLTMWAcIwXkvchdf36D/iBUclr9QpRZ1oxG1nFXBvf/3dAddzzRqaCCbaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvkIF5Yy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g1zgEhXA;
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2DD3606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:17:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45F9F606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:18:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45F9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LvkIF5Yy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 49B7A1F00899
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:17:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796188624;
-	bh=kmgD6jyUlPj2PFvD3/+oogqxWdC0GgQFyfHVMwwVz8Y=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=LvkIF5Yytkem5zTYhn+mvHyc6wnpg1Mf4J+kshAzeyb8uNOg8k/x/k/82o7qHdqhy
-	 H3qIeRI9/ajHLPzZvabA2m5qQ7baweanfiRzN9E7s3uxbdJf3Et0Zi5XaLhSncdR71
-	 JA8IgYI2V/DGAiyokdNu4upmBz0yIKhHQeA7uckxLFlm7aTN2p02+v4kusC/2gQZam
-	 QZtEa4hBauAaZQOSaxre7rEhWLiLKrBaoQOBP+jc498A7NqU+kLV4LTdKSCjGC0zfe
-	 909U9lM4Ixjn2ZZnHmStj4qKjArMQF6/tKcT4SyxPaMR0AYGRXtrDq0A+10J+LAnVJ
-	 L6QygbbsPtlnw==
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4395d31228so2192793166b.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 21:17:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHApjZ6FEPnrA0fCEiWAztzR912F9G+xLpT5L0Q6NRU71FwkdFL6p6U6qDzY7f1XKbVDFrHWZR1fR8EfNE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/T1fWGDJIQBvhQduX0QvNvpO689VnoNFSvIfxsYxF51aPiLOfI
-	yktGVJRjKVSinDp40lgs8WQPI5o25rYCvzjPxq8VLZ9aV/bEnAHu+XW1dnNM50AjRaMuWLWNB0U
-	nOVcysgY8YmPqKkIf2wEUQIRxYwGu//4=
-X-Received: by 2002:a17:906:7c2:b0:c50:f0fe:438a with SMTP id
- a640c23a62f3a-c513a5e2526mr2641772066b.8.1796188623270; Tue, 01 Dec 2026
- 21:17:03 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=g1zgEhXA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796188739; x=1827724739;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=O83upfrSgL29LGTm2PsM+HtJe6fSw7M6fRrFt6WuQUM=;
+  b=g1zgEhXAatMEot6pTWnUUcmnGfaT8r0c9/0XtcBwmI2QJjOJxhYEnCWY
+   SAKpS+eRrw82bi5VEKJcB2Ft5fU0gexJbABSjAQuvyoAj5ZSwBjjUy8Ng
+   nldihVTsie9nnM97zh4rOCVQpXEzSvly5wgZ8QBkqO5i25+Ka5KF9Pa5T
+   GSXA9TzT001RuidJ6wsj4vKEgZWEoBVg1hF1YTbRkyNlgPbBGcWZlFl10
+   dViEmxwQy7gFIHGd3BLfqiM5yYsjwV357slG4pttzLBbmBlXv+hCq58JI
+   HuQwufHRkqvFbrOJKksWQF4AgTh/AFmj0tRLTiXEbewECjUx5UVnHOdqZ
+   A==;
+X-CSE-ConnectionGUID: tTpZLjmpSHuXi5dnJkUd5A==
+X-CSE-MsgGUID: l13WiwP8QKejOz+leJfiew==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5195377"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5195377"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 21:18:58 -0800
+X-CSE-ConnectionGUID: oIHhJjbiSeyK7D7BJpzrEw==
+X-CSE-MsgGUID: nsJlziUzTMS+9VZ29o2Dmw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13253259"
+Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
+  by orviesa005.jf.intel.com with ESMTP; 01 Dec 2026 21:18:55 -0800
+Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xYcjz-00000001ecH-09sh;
+	Wed, 02 Dec 2026 05:18:51 +0000
+Date: Wed, 2 Dec 2026 13:17:54 +0800
+From: kernel test robot <lkp@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>, intel-xe@lists.freedesktop.org,
+	dri-devel@lists.freedesktop.org
+Cc: oe-kbuild-all@lists.linux.dev, Carlos Santa <carlos.santa@intel.com>,
+	Ryan Neph <ryanneph@google.com>,
+	Natalie Vock <nat@pixelcluster.dev>,
+	Arun Pravin <arunpravin.paneerselvam@amd.com>,
+	Matthew Auld <matthew.auld@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	linux-kernel@vger.kernel.org,
+	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v4 04/33] drm/ttm: Introduce ttm_pool_alloc_iter for
+ __ttm_pool_alloc()
+Message-ID: <20261202123921.h04h8tRp-lkp@intel.com>
+References: <20261201234915.3305331-5-matthew.brost@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,53 +93,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125182703.1694998-1-yosry@kernel.org> <20261125182703.1694998-3-yosry@kernel.org>
- <aw8AaM0HwfvUINaL@seanjc-mac.roam.internal> <aw8B4sRhtLpqM9mF@google.com> <aw9cgai0_KE3pV55@seanjc-mac.roam.internal>
-In-Reply-To: <aw9cgai0_KE3pV55@seanjc-mac.roam.internal>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 21:16:51 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zOznZstNRN5xQY2S+EcUXk-1_Btd4K5TWOztPh8iH6FMA@mail.gmail.com>
-X-Gm-Features: Aa3M54oyi5_f4gKegteivGOrrvA5zaj2WDmRB-yAM4tWR8NaxPydTPpf2zwB31w
-Message-ID: <CAO9r8zOznZstNRN5xQY2S+EcUXk-1_Btd4K5TWOztPh8iH6FMA@mail.gmail.com>
-Subject: Re: [PATCH 2/3] KVM: x86/pmu: Always defer PMU reprogramming on SVM
- nested transitions
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201234915.3305331-5-matthew.brost@intel.com>
 
-> > > I strongly prefer we fix the immediate SRCU issue and then do the more agressive
-> > > cleanup.  I don't want to get into a game of whack-a-mole with stable@ backports,
-> > > e.g. if it turns out there's a flaw with always deferring updates.
-> >
-> > Yeah I figured you might prefer this (and called it out in the cover
-> > letter).
-> >
-> > >
-> > > IIUC, it would be this?
-> >
-> > Actually what I had was more localized, in kvm_pmu_handle_event(). It's
-> > consistent with kvm_pmu_trigger_event(), and avoids hiding other bugs.
->
-> Well, kvm_pmu_trigger_event() is very different, as it's used from the fastpath
-> run loop and we explicitly want to support that.  For kvm_pmu_handle_event(),
-> its caller(s) really should acquire SCRU.
->
-> I'm not opposed to a more precise fix, though if we go that route, I'd vote to
-> make it *extremely* precise, e.g. put it in svm_leave_nested() or something.
->
-> > I think we generally don't want to hold the SRCU read lock more than
-> > needed?
->
-> Eh, only if we care about letting flows run in parallel.  I suppose it's possible
-> userspace would configure memslots and/or I/O buses concurrently with restoring
-> vCPU state, but I doubt it's a high priority.
->
-> > I can add this as patch #1 in the series for a stable fix, not sure if
-> > you'd prefer that we keep it anyway or revert it later in the series:
->
-> If we go with a precise fix, revert it.  If we smack all of KVM_SET_SREGS, leave
-> it there.
+Hi Matthew,
 
-I will take your KVM_SET_SREGS patch (and add your SoB), I tested it
-and wrote a changelog for it.
+kernel test robot noticed the following build warnings:
+
+[auto build test WARNING on drm-tip/drm-tip]
+[also build test WARNING on next-20261130]
+[cannot apply to drm-xe/drm-xe-next drm-misc/drm-misc-next daeinki-drm-exynos/exynos-drm-next drm/drm-next drm-i915/for-linux-next drm-i915/for-linux-next-fixes linus/master v7.4-rc5]
+[If your patch is applied to the wrong git tree, kindly drop us a note.
+And when submitting patch, we suggest to use '--base' as documented in
+https://git-scm.com/docs/git-format-patch#_base_tree_information]
+
+url:    https://github.com/intel-lab-lkp/linux/commits/Matthew-Brost/drm-ttm-pool-Allow-backing-off-reclaim-at-the-beneficial-order/20261201-154843
+base:   https://gitlab.freedesktop.org/drm/tip.git drm-tip
+patch link:    https://lore.kernel.org/r/20261201234915.3305331-5-matthew.brost%40intel.com
+patch subject: [PATCH v4 04/33] drm/ttm: Introduce ttm_pool_alloc_iter for __ttm_pool_alloc()
+config: x86_64-rhel-9.4 (https://download.01.org/0day-ci/archive/20261202/20261202123921.h04h8tRp-lkp@intel.com/config)
+compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261202/20261202123921.h04h8tRp-lkp@intel.com/reproduce)
+
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261202123921.h04h8tRp-lkp@intel.com/
+
+All warnings (new ones prefixed by >>):
+
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'pool' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'tt' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'ctx' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'alloc' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'beneficial_order' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'gfp_flags' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'order' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'page_caching' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'allow_pools' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'p' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'pool' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'tt' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'ctx' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'alloc' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'beneficial_order' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'gfp_flags' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'order' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'page_caching' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'allow_pools' not described in 'ttm_pool_alloc_iter'
+>> Warning: drivers/gpu/drm/ttm/ttm_pool.c:830 struct member 'p' not described in 'ttm_pool_alloc_iter'
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
