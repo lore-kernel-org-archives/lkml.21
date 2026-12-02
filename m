@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239621;
-	b=kCmyEY8V+VDf28uoQK2YDug0kCi6ZjVADKz/oSHRhi0QFEP6srMPfPOUSBOyrkFTxOx/
-	 4gi/PYbq6r+bIxPqODilygbX7VZaixFreEEwA+YdW7s5UeUZNt7+QscwX+0dvi3u7Ge0I
-	 6/GrnpYTz/gv8JR60SdeOkEFuRXmf2dyb4taMo5U/dokE0WBLRXPbtLWum+gPZDzJCEPu
-	 1pQ4igEimYR4Ek8VnmaAwXzdC6BY06lKqU8ntlGQ6mLPVLCqfN0D7sURpgwaTh4IYSlPf
-	 dtBKiaeYByIO/2ERvE5W6AmSSKWGOwhye7QG2qxvNr49WGnYg3hNHDPaBFraWIurlgQ==
+	t=1796239664;
+	b=EUpeH1jg6bIAbU298WrdjxP1lIKre4jJrb2Yf+iiYttvJyF0/VezHrt291gAv3UbOGgU
+	 yOrHKo9YSDxR2WeSN51w1e6QAB2OQ6itbsHRw4XEjX5anzpzZuc3pD+X4kp2RsBr3Cv3J
+	 G6Y0lbCueRMEId31n4hL8iMxtaBpi6qsLzZOP485wZeHtsh9piKPSCp5imC1x8ebrLxgH
+	 6JpHhdv5gMgQcx7twflaoX+lsM8zTHOizM/UupKK1lOQ50hgPgX+KV9JvdmgQIIx68pnD
+	 g7YnguwyOO9JRK3JF8JCN5UBYca6ZPl4UCkIMUYNbTHeZ54QfUO/ldBwCiFGXdGsqtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239621;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UDG7rQA1YW+C5ueP0zc1Km7HWHA24N4OSlURFJU8JyY=;
-	b=I8rj3B3AkLVIK/fdzWqpaF92W2jmc7Qym4PqCBPw8Dwdi6SfM8U/R1dne4oqFB0mZoMY
-	 Uv/BGmj6DDw81UddTKczLsDYvd+/hiINC/yYABMMjB7BDT2eT05qoO2ED8DWHs5G97JTu
-	 ly+q50QWqoCDI4/2w42RqLDbYt/gMNDt+X5fI4NbIJL0HABjtmWuZZakHVGOJV7Pikr8G
-	 4ODMCt8h4RLGlnEtlieAptgbBN9l1vAWN8QT5sUwHyzFCF47IiaohplLqdo1nnDYGsWBT
-	 OygZhDB1nUoYAzmJKageedkGCkQDjtBtgrB7j/HnKxP1rqZnMTQKZcqQsN2zb+9Ppug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239664;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=;
+	b=Nuuvh11K1UZsuxv3ThJKrq8ckAYOBgRjsQd+i4ii+pJ7AeLvCL9bvhfxE0to2UiukSOi
+	 GYoUYcJqScFRp7so1Sit1j6w+3zi2y2cNGtmeLNzt1j11y0VsllBVrvKPVMEsMVWrb6kK
+	 gv67VNNfXSwVTYxjoqOq70lUAqBt+25s3o6glWfpYLLve2N/gXjo6SYyADkbQF7R7DzUd
+	 M1n7877NcZ6YVyrCVmH03SdnSdYFZXZH81tvAdormsTr+9JdQTfgRgvfk1laRC0RaRD6y
+	 nO4NJS8u4HuiWvaF87Se0NpRhOW0u8Bb02gj0TKYoH9I7Ph/Q2ooSN9QspbR2dewG2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PQiDb4Ee;
-	arc=none smtp.remote-ip=79.135.106.29
-Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE;
+	arc=none smtp.remote-ip=185.226.149.37
+Received: from mailtransmit04.runbox.com (mailtransmit04.runbox.com [185.226.149.37])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8565A606A33B;
-	Wed,  2 Dec 2026 19:27:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8565A606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E3C2606A322;
+	Wed,  2 Dec 2026 19:27:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E3C2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PQiDb4Ee
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796239617; x=1796498817;
-	bh=UDG7rQA1YW+C5ueP0zc1Km7HWHA24N4OSlURFJU8JyY=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=PQiDb4EeeagiSo0olQMExw+ZE+Vd3+6lx0MFR7tRbaAFRwjQ3h3tuL89TBqllOPrW
-	 xKo3OVGcfFIqhtrU/V1DqzKVv2OXPSI/OFtwBKBCfxWi0t4f1TwLbN9fc3eVsSfgw6
-	 y+xqvlEobTs25DGoDz1++pjMl/bpQON1HfD6hyWOXeuosFjHNdLPFXVRMNnn9wYluj
-	 K8sa34v1+icd953cjmgqdwtqTwnEPlnd+Gqd/msYGb6T880VbPaMyqnDmmGteUMeAk
-	 Ym5tHcqOWspS4wjtR9wknL4qwmNb4ykTvyHIGukpnm4JGlTDCHRoZFrJOy1FzKQOnc
-	 w1F1RkD9iXHpQ==
-Date: Wed, 02 Dec 2026 19:26:51 +0000
-To: bengris32@protonmail.ch
-From: Roman Vivchar <rva333@protonmail.com>
-Cc: Sean Wang <sean.wang@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andy Teng <andy.teng@mediatek.com>, linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH 4/4] pinctrl: mediatek: mt6797: Add EINT support
-Message-ID: <_vFb3r5kDATAykHHhW5Wad0nnzJc1mpx6XP-qFW3i924QTbZLO7I1dc6ssUnA0cCJLgwLDTTboyLm0Sdxm2Ib4UlQCGDraKgZDtqERSFpP4=@protonmail.com>
-In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-4-86e87235fcb8@protonmail.ch>
-References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch> <20261202-mt6797-pinctrl-improvements-v1-4-86e87235fcb8@protonmail.ch>
-Feedback-ID: 173184497:user:proton
-X-Pm-Message-ID: 02ef3cf7af74b9b3fc50f8beee0d611b18e39e9b
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=IHui9OrE
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit04.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYpz1-00FnsZ-Dr; Wed, 02 Dec 2026 20:27:15 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:References:
+	Cc:To:Subject:From:MIME-Version:Date:Message-ID;
+	bh=RLCal/gOCmgRqlMyTN60xYIfihrXcPmaT1Ktl4uOdK4=; b=IHui9OrE9FLwZZIuShS+NUdwn+
+	XrAnpf5JMENx1okHgR+sylqLlYifJQajtcTGy3F2LkC9mCS83IZw9KN5GJpuAIiIHSoxpMjc4k0eW
+	qRs1p73hM7cvhnMhic7XgIk27St/lruaDyrlkrPiafjdxpJnRSawrx5aPZ4LmoF6fsyzyq/4OvuCC
+	0zF3qAfmYThFytNXdNjXoMaDSmNdqUO/Bo++hZfnxpr26fFGKkP6DSQy4YnZGCtOGKCWWea9Ha2YC
+	XHW8ypWj9dfEckHZnu7AJEB9H0jMVT3q4Aw96n4kHvyXUoYvGwfyomTBla95RzO0u6cRTHFOwIm71
+	jkxLtZdQ==;
+Received: from [10.9.9.74] (helo=submission03.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xYpy4-0008Uv-CD; Wed, 02 Dec 2026 20:26:56 +0100
+Received: by submission03.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xYpxr-00Gtsl-LR;
+	Wed, 02 Dec 2026 20:26:03 +0100
+Message-ID: <dfab1b84-d45f-462f-9dd2-1b7636709019@rbox.co>
+Date: Wed, 2 Dec 2026 20:26:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,42 +66,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+From: Michal Luczaj <mhal@rbox.co>
+Subject: Re: [PATCH net-next v8 4/7] vsock: add a netlink command to assign
+ the g2h device to a netns
+To: Bobby Eshleman <bobbyeshleman@meta.com>
+Cc: Stefano Garzarella <sgarzare@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+ Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ Xuan Zhuo <xuanzhuo@linux.alibaba.com>, =?UTF-8?Q?Eugenio_P=C3=A9rez?=
+ <eperezma@redhat.com>, Shuah Khan <shuah@kernel.org>,
+ Randy Dunlap <rdunlap@infradead.org>, Donald Hunter
+ <donald.hunter@gmail.com>, Eric Dumazet <edumazet@kernel.org>,
+ George Zhang <georgezhang@vmware.com>, Andy King <acking@vmware.com>,
+ Dmitry Torokhov <dtor@vmware.com>, Willem de Bruijn <willemb@google.com>,
+ virtualization@lists.linux.dev, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, sargun@sargun.me,
+ jlinbox@meta.com
+References: <20261130-vsock-guest-ns-v8-0-5fff852d325b@meta.com>
+ <20261130-vsock-guest-ns-v8-4-5fff852d325b@meta.com>
+ <c43c3882-00da-4f21-b80a-306abed6ca5f@rbox.co>
+ <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+Content-Language: pl-PL, en-GB
+In-Reply-To: <aw82s6uxP1KqEKnf@devvm29614.prn0.facebook.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wednesday, December 2nd, 2026 at 6:47 PM, Ben Grisdale via B4 Relay <dev=
-null+bengris32.protonmail.ch@kernel.org> wrote:
+On 12/1/26 22:05, Bobby Eshleman wrote:
+> On Tue, Dec 01, 2026 at 05:19:31PM +0100, Michal Luczaj wrote:
+>> Are you sure a lockless (sk_lock-wise) reset is the right approach? I was
+>> hoping we could "reuse" vsock_g2h_reset_unreachable() from v7 to finally
+>> fix all those lockless transport resets. With this version, instead, we're
+>> introducing more lockless socket state writes.
+>>
+>> thanks,
+>> Michal
+> 
+> I definitely agree with that goal. But since the lockless resets are a
+> broader vsock issue (virtio_vsock_reset_sock(),
+> vhost_vsock_reset_orphans(), vmci_transport_handle_detach()), I'd like
+> to treat them as pre-existing for this series and fix socket state
+> handling across vsock in follow-up patches.
+> 
+> Long term I agree with using lock_sock(), but in this series AFAICT it
+> mostly just prevents an inconsistent state that doesn't affect the user
+> much (mid-sweep RX RST resulting in TCP_CLOSING instead of TCP_CLOSE, w/
+> ECONNRESET). I'm just not sure I see a big enough win to justify the
+> extra complexity of iterator functions, the extra mutex, etc...
+> (additional ~75 lines of code) for this series in particular.
 
-> From: Ben Grisdale <bengris32@protonmail.ch>
->=20
-> The MT6797 EINT controller supports 192 external interrupts. 174 of
-> these are routed to GPIOs, though EINT70-EINT72 are unusable as noted
-> in the EINT table of the MT6797 functional specification [1].
->=20
-> Among the GPIO EINTs, only EINT0-EINT15 provide debounce registers [2],
-> sharing the same debounce time configuration as MT6765. The functional
-> specification also marks EINT16 as debounced, but there is no debounce
-> register for it.
->=20
-> The EINT signals for the EINT0-EINT16 pins are only routed to the
-> controller when they are set to their dedicated EINT function (mode 1).
-> The other GPIO EINTs are routed to the controller by default in GPIO
-> mode (mode 0).
->=20
-> In addition to the EINTs wired to GPIOs, 12 EINTs are wired internally
-> to the PMIC, the C2K modem and SSUSB. Define virtual GPIOs for these
-> after the last real GPIO (GPIO262-GPIO273), as they have no physical
-> pin. The remaining EINTs marked as "RESERVED" [1] are not included.
->=20
-> Add the EINT number of each pin and describe the EINT hardware. Also
-> use the Paris PM ops, which handle EINT wakeup sources during suspend.
->=20
-> Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
-nal-docs/docs/MT6797_Functional_Specification_V1_0.pdf [1]
-> Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
-nal-docs/docs/MT6797_Register_Table_Part_1.pdf [2]
-> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
-> ---
+Ah, ok. I get your point. Let me know if you'll be following up on this
+locklessness or I should give it a try. I just hope my questions were not
+taken as an attempt to put more work on you.
 
-Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
-)
+Thanks,
+Michal
