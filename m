@@ -1,87 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254423;
-	b=hV0ShEkOfh4wfStCvuH6B8jW9ecCptEW6IeA1glhhgZZJswMmDg4m9vTDWSIHm5gnXq3
-	 HRAMikP/M/ISAz7GL+bE2gS3gdqdWsXzW0vAPX1x0vGw7MCb7vGTIeVAmkNzMppwckppf
-	 wgf17OI7fy/YsV9w6Fs6XZtk0UCS7NS+mSVTs6qbbQbYZJbtpO/gWMh9nXhtclAhJ6i13
-	 fafgTAuYgdy0knbzXBBaHn7ReZStwWyQeS3sP7tNoziVeTiMsP6/6+QzQyJepZPytuU7u
-	 W+IkUwqIZw4k5cG84BekRxVbEVJN8cf3wPxMEyOT0yd5seoi3MNcyxCUdbwSCTJzrrg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254423;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=T61GGnjRIC+whH0BQHZZnxiL3MgYGavPqP2qFOgRzaY=;
-	b=vLV39qyQIRTZT2cu0/dR4dGr1Oc+93+CiGWK7swWPbk7QzRcGYYF9m2GD35dC74i5sdj
-	 J9b33VUfLDzFtMycL06+oI7jl6beVn2KIE2rYNUKBE2SacOuVDEcinql6bO841b9Hmg8d
-	 vMwj+L6/lwm6tcl6Nzhl4NnfbzWThASuUQvPN79ngO0he5UF32zskTHY//CFSmhyK2ad3
-	 glnO/snot2Ru2S1k2B4oOckCUypKpgJAYZvPWDR4wB0rjdFk+sFfbdS70/R4inJyMAAjz
-	 Uyx6ZXShnE6TUihZb2CMQoWP8Y9UfRmWSSgn/r5YfH71L6ndUGTKbwv7fgC/EHejFkg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qqq+exmF;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.181
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796254496;
+	b=J3+jEAaSicgtd2J/b4Fc4YHj4kEiKo9mvZ0Zc0OlsRr+V32PigW9bpq6vvAigvRUDvHa
+	 lticrOkKy9ImwqzqxNx6WXAHBeY37u8KgyQo2+77RaHkvBQf1S+Toa91OrZos1pO6ABs1
+	 fhUj+D9HM8sjXOvo5NQGkV8o8E3tdsGmcz2JaRPOHpOxzPbqVYO9xKCQenjRP9qmUqP8d
+	 32CX1e7WChHNujWgfX5ii8OH3RqerwNCKCbd+gvMM8MTDVEW6E0f8yKxFZX3eK0M40TRe
+	 b/jU025ah2pRcx4Vc6Kyqk0JwUYevCVnRwtv7snCQy1RGJomZkgPL/6pSz2nEfR0vHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254496;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
+	b=0/n/JVGtp8JJpSGA64wnGtK9E8tQzoKIwfsEdYeX46LGz98kCAhVeuVaby20669L8leu
+	 CaVYqL5vedY9JO86HJhWyYPNyQprgQGYl6qzzF89OuGd4cFYKFzxNtUiAqQEC1y10ktW+
+	 2+OWTyaqgrtTXXeu72tKnThICx3q9wdCLr/fFicnx40qTzlSY81MJ3CLO01YSufGl7I3K
+	 tXsX3BrUqzD3M0xSUS47vjlTGLO4qBG1j111p67gxTLZtcdjz/b6NTy4uJhbrUehLiECV
+	 k+iOOVfukmzT6lzCl2/MK9p+KRurTZas+af/XTnymStlGtFdedEnsvnAiK+8Mphcg0g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b54Atl0V;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.181
+Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30278606B288
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:33:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 30278606B288
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4F9606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:34:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C4F9606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Qqq+exmF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b54Atl0V
+Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5eac319a6c2so9174091e0c.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:34:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796254495; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z6Iw5f4/Zo5f4r7ND8kmM3Emc1Fr0rdqzmhKPYcULCBVTOX+UsGHBvGnNTVlScGLmz
+         osll+fBF/0+twwdO16YTUamYEI4mFdmoAd55MM6dMbGSGx0nvlkErn0kjbXXC1oYeMCd
+         AKZ2bGdKqk4I/sG17x7KPGT8zIf/DOS0lsbMsr7XAHuUf0KAautzXm2aeha9bbe47d+Y
+         sJ9iAtlwd01gfjVK9BPOM0+9pVheTdppSEA9d0gpB9zNe7UlG0lE+Qx60xcOND6BDfy9
+         LMbXYYhh0bJbSGeWHoyXeAQPXuyrrp7X+kPVtNiXO2AkuOKDp+G5KmFTKKPvQbi70sV3
+         3GMA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
+        fh=Cp2LMs6sqSVtQdk61PV5P6EKRwycFKgTvS7bjrN6nWg=;
+        b=dHvT5F8GbBosfzuXNbBwc2tlfQq4zYCNyrRGod7tXSGe/YUuVDyF3XlTWHe7CMDQBb
+         LKFM2FUg+CSWdFifhw57gEi1ORAtUVkV2sJNykRraboK9mSNjPtGvXunzcjZ5zsBA1Tk
+         NxPZ6/WwCaD5WGJ2Ftyuji2uiP0nc9V6A06b321iCCgA6rcRGpz486rgVCBTnMZggOQT
+         vtcL49sjJrboCIDnImRJl4r3lJ4myA71oDQq5idQFhkPqMc9K4xuHPe/uwDRv1ajyLOk
+         9cb5y8AlYK+DHCRzI31Y/8g8sQ+C4gVUDkdvZbI4cX7kiPTG04DqSmQN1eXA5pOwXQDK
+         worg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796254423; x=1827790423;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=T61GGnjRIC+whH0BQHZZnxiL3MgYGavPqP2qFOgRzaY=;
-  b=Qqq+exmFJhC8tQrSfQ2ap/2TQ+OJO8hTzYTY3dLDk+AAB+Vj9MRj+n6k
-   LXl2suI5KYAb+gplKZf2EPvCYHi8qbvNxPXcTbZ4zPa5d6Gq9LcRU7MHl
-   ElwE0zPTZWLeR/hSs6dnQ4H8+wpK665E2RdOuYOChSlzFGJGqd/yHNyu3
-   nwj/uCEGPy1mcdEzLVpNu3K0jn7Gk1vicD2RnXLUIj4V+f3Jyoiuw1g5t
-   o9Ds6RHf/hZvhyQZaI+2p/vjCJ+QkSx0dpr8o0E1hsfbH2X6x5pkmMpy+
-   6+0O3Qb3Z9r3F1YNpxL0LQX8Q0uTBAGfv2Hs++9pmUnUK8dbk3uGOrwvU
-   g==;
-X-CSE-ConnectionGUID: HSSKQW16SHet+7IpE6z6Aw==
-X-CSE-MsgGUID: h8x7ERlgQ+qW7ZeHllYsSw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203303"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203303"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:31 -0800
-X-CSE-ConnectionGUID: lAhw3vsIQDKNVUVM8a40KA==
-X-CSE-MsgGUID: aBg3GVCfSjmZJeuOimSULA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13484108"
-Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:30 -0800
-From: Matthew Brost <matthew.brost@intel.com>
-To: intel-xe@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org
-Cc: Carlos Santa <carlos.santa@intel.com>,
-	Ryan Neph <ryanneph@google.com>,
-	Natalie Vock <nat@pixelcluster.dev>,
-	Arun Pravin <arunpravin.paneerselvam@amd.com>,
-	Matthew Auld <matthew.auld@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v5 29/36] drm/xe: Use IOVA-based DMA mapping for eligible tt BOs
-Date: Wed,  2 Dec 2026 15:33:16 -0800
-Message-Id: <20261202233323.3743190-30-matthew.brost@intel.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
-References: <20261202233323.3743190-1-matthew.brost@intel.com>
+        d=gmail.com; s=20260707; t=1796254495; x=1796859295; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
+        b=b54Atl0VyNw5BiNNa3Z5IivnhSl4fIsOCNKwrjvKal6Hgs/7TTrr1kbwf9P6JOrGFa
+         lnlnGOmZHYtZknBM0Jk7tOHM/BXPe5hk9WnFpsux7qy4l+88X8n8iQMqHzH/1JvYYb7z
+         bmUQNtoKNzs5Vtm9EeGhrkgEbgrMV9rAvnnWoCVvEo6w3eP1MIV63LXyYkY+cl6hF0Vy
+         OOnniK/U+ypsyqyll+brIW9HtRq5dPpDB3w5bjtbfApOpTfcOdiRc0py5/j/GMA8kDZK
+         yGC8ZjhkTJ5O8wZo+zKRSqWlS0N76NX8l259gRfis4wq1g7QjYP6nCbVTgmS/yUkVa8w
+         v0IQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796254495; x=1796859295;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
+        b=gYUUD1AN8BSRFMalKjlz648iRIEon0+NGpwM1IewrLRFNL7+uCc/ZCiIIT0jZjNOpV
+         NzlryoAazStKr+L2Ht4ciuEneTXDzMcyGe2kETi2duWjzoKQOhNQc/iimxkItqxjRCqh
+         ekQS4dIdjYSQiDbno1QmXNC3/lNguucP3NJC0Or+YltnNcqB2VxIRRTBDVhOxFTi5XUB
+         ySJAQ0TQMo/7/9PQvjpwvkiVUL3fdhFVDbCPwK2RIFn7M/3arPsZcyJZoz1SquQd6BqD
+         uA5MV+3Wu/kU30DVwohe8JRUMvGa/HNwvMZaWAl9PilZXckLchKXXbc0JpP96XhjxyLg
+         D5oA==
+X-Forwarded-Encrypted: i=1; AL+hErHN8/xE18g8tlps37RXdaEpbVbPQoTsDEgwUJBU7sk/GLj2Fartg1dIWJI82yo0i07rHpYQTQihESrg2iA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9ns14vH7igvlfsndtTMrPh1jR/UAfRR871o/u4GDzMAs+nfGoS
+	gQdBPVzOijichXMyNBO5UxrHlNTHeC2w4V7hbUeCWTXYxldhhmukHDrFP4KmRW0vQ1dID4MVMbM
+	ShH1TJ3+0+liTN+LPkSwbBmIbCFFRZX4=
+X-Gm-Gg: AZFdTZexk9RYzpWKSsPrj0ujuhRA7/OYMoHHgUwlUxQk4enE99+kKtktAzaxzzPeEyW
+	h7dxC933d6gzkYH3l4jmYCaoSlJiF9C0BHBhJGjV1dDhjYPvnDFLSrspDUIgtlDlHj/VRULIqI6
+	AFL31i3gw8kHFfcrvNl/HOHfmg9i5M2s1SkI3sgxbtxzZFpId829r3buH1Uv3w6ySWWKQpKrODX
+	xEV4wnB6Zj6GU10t6S84JxC619SVdDVnU19GIzS+qmPLdWjijlSoL4OEDFw1LxglwqsFEmZNG7B
+	KYlFDh+nuQk40mmFAgljpg+bV1drVa2ualWqa9kHU/pHoz+eUF4ro9LEVCTjMYlGoYnuVskzjIY
+	obQQJSgGN3b0LQIuLMYY1srNScJFXonaalVx3+T6y8baG/Jzif6N0xKt8NhtlJWwKScYUdK1qyf
+	dhM8GdvDvrhfV7a21aCQ==
+X-Received: by 2002:a05:6122:1823:b0:5ec:3e18:a8fa with SMTP id
+ 71dfb90a1353d-5ee8af737e8mr30541405e0c.20.1796254494861; Wed, 02 Dec 2026
+ 15:34:54 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,671 +102,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+From: Christopher Griffin <christophergriffin05@gmail.com>
+Date: Wed, 2 Dec 2026 17:34:44 -0600
+X-Gm-Features: Aa3M54qTptSAwpDj1gFVTGiYJr63_iiM3XYmc32XLNglWTnzmm2VBRHdtmN3L9w
+Message-ID: <CAKobHXAUZmEwOqNe8hjt34aXfTrqw4n9xBgYJ46JvgcVVQCZ0A@mail.gmail.com>
+Subject: Re: [PATCH ath-next 0/6] wifi: ath12k: fix MLO capability
+ advertisement and peer association
+To: hangtian.zhu@oss.qualcomm.com
+Cc: Jeff Johnson <jjohnson@kernel.org>, Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
+	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>, ath12k@lists.infradead.org, 
+	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add support for mapping a ttm_tt's pages using the IOVA-based DMA API
-(dma_iova_try_alloc()/link()/sync()/unlink()/free()) as an alternative
-to the scatter-gather list. An IOVA mapping is a single contiguous DMA
-range, which is cheaper to walk and program than an sg list.
+Hi Hangtian,
 
-Whether the IOVA API can be used depends on the IOMMU mode, so
-eligibility is decided once per tt at xe_ttm_tt_create() time and
-recorded in struct xe_ttm_tt::iova_eligible. To keep the scope limited,
-only device BOs that are neither GGTT-mapped nor pinned
-(XE_BO_FLAG_PINNED) are eligible: dma-buf imports manage their own
-mapping, GGTT BOs are mostly pinned kernel BOs, and pinned BOs are not
-evicted by xe_bo_pci_dev_remove_all(), so their IOVA state could
-outlive the device's IOMMU group on hot-unplug.
+I tested the series on QCN9274 as a non-AP MLD across chips, which may
+be useful since the posted tests are on WCN7850.
 
-The IOVA reservation is taken when the tt is DMA mapped and released
-when it is unmapped, so it never outlives the device. xe_tt_map() calls
-xe_tt_iova_reserve(), which allocates the range with
-dma_iova_try_alloc() and sets xe_ttm_tt::use_iova, then
-xe_tt_map_iova() links the tt pages (one folio at a time) and syncs the
-IOTLB. xe_tt_unmap_iova() destroys both the mapping and the reservation.
-If dma_iova_try_alloc() fails, the tt transparently falls back to the sg
-list, which remains the default. xe_tt_map()/xe_tt_unmap() dispatch
-between the IOVA and sg backends, and xe_bo_dma_unmap_pinned() learns
-about the IOVA case.
+Setup: an IPQ9574 access point (Arista C-460) with three QCN9274 hw2.0
+cards on PCIe, joined into one hardware group by a WSI ring in the
+device tree, so one wiphy with 2.4, 5 and 6 GHz radios. I applied all
+six patches to the ath12k in OpenWrt's backports 7.2 (Linux 6.18.60).
+Only one hunk did not apply: the wifi7/hw.c hunk of 2/6 for a hw_params
+entry that tree does not have. QCN9274 hw2.0 gets
+mlo_max_simul_links_by_num_radios = true. The station was an MLD on the
+5 GHz and 6 GHz radios (two chips), associated to a third-party Wi-Fi 7
+AP MLD over OWE.
 
-Consumers that walked the sg list via xe_res_first_sg(xe_bo_sg()),
-including xe_ggtt_map_bo(), now go through the new xe_res_first_tt()
-helper, which initializes either an IOVA cursor (xe_res_first_iova()) or
-an sg cursor depending on the tt's mapping mode.
+Results:
 
-v4:
- - Shuffle around dma_iova_try_iova/link/sync/unlink/free to be unplug
-   safe (Auld)
-v5:
- - Reword commit message (Sashiko)
- - Rebase on 3 unrelated fixes flagged by Sashiko
+- Advertisement. In the Association Request's Basic Multi-Link element,
+the unpatched driver sends MLD Capabilities 0x0000 and no EML
+Capabilities. With the series it sends MLD Capabilities 0x0022 (max
+simultaneous links 2, from the three radios) and EML Capabilities
+0x406b (EMLSR supported). Writing 0 to mlo_max_simultaneous_links
+and eml_capa_present takes effect on the next association: MLD
+Capabilities 0x0020, no EML. The AP lists the station as STR and
+EMLSR capable with the defaults, and as neither with 0/0.
 
-Cc: Carlos Santa <carlos.santa@intel.com>
-Cc: Ryan Neph <ryanneph@google.com>
-Cc: Natalie Vock <nat@pixelcluster.dev>
-Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
-Cc: Matthew Auld <matthew.auld@intel.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
-Cc: Maxime Ripard <mripard@kernel.org>
-Cc: Thomas Zimmermann <tzimmermann@suse.de>
-Cc: David Airlie <airlied@gmail.com>
-Cc: Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
-Signed-off-by: Matthew Brost <matthew.brost@intel.com>
----
- drivers/gpu/drm/xe/tests/xe_migrate.c |   6 +-
- drivers/gpu/drm/xe/xe_bo.c            | 343 ++++++++++++++++++++++++--
- drivers/gpu/drm/xe/xe_bo.h            |  18 +-
- drivers/gpu/drm/xe/xe_ggtt.c          |   2 +-
- drivers/gpu/drm/xe/xe_migrate.c       |  14 +-
- drivers/gpu/drm/xe/xe_pt.c            |   2 +-
- 6 files changed, 333 insertions(+), 52 deletions(-)
+- Throughput, iperf3 TCP, 4 streams, 30 s, both links at 160 MHz. In
+the same boot with the same driver, changing only the debugfs values,
+uplink was 2.15 and 2.16 Gbit/s with the defaults (two runs) and
+1.75 Gbit/s with 0/0. The unpatched driver gave 1.83 Gbit/s in an
+earlier boot. Downlink was about the same in all cases: 2.1 to 2.3
+Gbit/s average, about 2.5 Gbit/s steady. The AP split its downlink
+across both links whatever we advertised, so I read the uplink gain
+as coming from 4/6's peer-assoc link counts. With 6 GHz at 320 MHz
+and 5 GHz at 160 MHz: 2.50 Gbit/s up and 2.54 down (2.7 to 2.8
+steady).
 
-diff --git a/drivers/gpu/drm/xe/tests/xe_migrate.c b/drivers/gpu/drm/xe/tests/xe_migrate.c
-index eba991e28af0..045629c6d6da 100644
---- a/drivers/gpu/drm/xe/tests/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/tests/xe_migrate.c
-@@ -255,7 +255,7 @@ static void xe_migrate_sanity_test(struct xe_migrate *m, struct kunit *test,
- 	if (xe_bo_is_vram(pt))
- 		xe_res_first(pt->ttm.resource, 0, xe_bo_size(pt), &src_it);
- 	else
--		xe_res_first_sg(xe_bo_sg(pt), 0, xe_bo_size(pt), &src_it);
-+		xe_res_first_tt(pt->ttm.ttm, 0, xe_bo_size(pt), &src_it);
- 
- 	emit_pte(m, bb, NUM_KERNEL_PDE - 1, xe_bo_is_vram(pt), false,
- 		 &src_it, XE_PAGE_SIZE, pt->ttm.resource);
-@@ -387,12 +387,12 @@ static struct dma_fence *blt_copy(struct xe_tile *tile,
- 	bool dst_is_vram = mem_type_is_vram(dst->mem_type);
- 
- 	if (!src_is_vram)
--		xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
-+		xe_res_first_tt(src_bo->ttm.ttm, 0, size, &src_it);
- 	else
- 		xe_res_first(src, 0, size, &src_it);
- 
- 	if (!dst_is_vram)
--		xe_res_first_sg(xe_bo_sg(dst_bo), 0, size, &dst_it);
-+		xe_res_first_tt(dst_bo->ttm.ttm, 0, size, &dst_it);
- 	else
- 		xe_res_first(dst, 0, size, &dst_it);
- 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index 878a1b0e7dac..e2a725c790d8 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -6,6 +6,8 @@
- #include "xe_bo.h"
- 
- #include <linux/dma-buf.h>
-+#include <linux/dma-mapping.h>
-+#include <linux/iommu-dma.h>
- #include <linux/nodemask.h>
- #include <linux/nospec.h>
- 
-@@ -17,6 +19,7 @@
- #include <drm/ttm/ttm_backup.h>
- #include <drm/ttm/ttm_device.h>
- #include <drm/ttm/ttm_placement.h>
-+#include <drm/ttm/ttm_pool.h>
- #include <drm/ttm/ttm_tt.h>
- #include <uapi/drm/xe_drm.h>
- 
-@@ -439,6 +442,40 @@ struct xe_ttm_tt {
- 	struct ttm_tt ttm;
- 	struct sg_table sgt;
- 	struct sg_table *sg;
-+	/**
-+	 * @iova: IOVA state describing the single contiguous IOVA mapping of
-+	 * the tt pages. Only valid when @use_iova is true.
-+	 */
-+	struct dma_iova_state iova;
-+	/**
-+	 * @iova_eligible: Whether this tt may use the IOVA-based DMA API
-+	 * instead of a scatter-gather list. A policy decision taken once at tt
-+	 * creation time and stable for the lifetime of the tt.
-+	 */
-+	bool iova_eligible;
-+	/**
-+	 * @use_iova: Whether this tt currently holds an IOVA reservation and
-+	 * is therefore DMA mapped using the IOVA-based DMA API instead of a
-+	 * scatter-gather list. The reservation is taken when the tt is DMA
-+	 * mapped and released when it is unmapped, so that it never outlives
-+	 * the device's IOMMU domain (see xe_bo_pci_dev_remove_all()).
-+	 */
-+	bool use_iova;
-+	/**
-+	 * @iova_linked: Whether the tt pages are currently linked into the
-+	 * IOVA mapping. Only meaningful when @use_iova is true.
-+	 */
-+	bool iova_linked;
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+	/**
-+	 * @iova_dma_pages: Per-order count of DMA-mapped pages this tt
-+	 * accounted into xe->mem.dma_mapped_pages[] for its IOVA mapping,
-+	 * recorded at link time so the unlink can apply an exactly matching
-+	 * decrement without re-walking tt->pages (which TTM may mutate, e.g.
-+	 * during defrag). Counter ownership stays isolated in xe_bo.c.
-+	 */
-+	unsigned long iova_dma_pages[NR_PAGE_ORDERS];
-+#endif
- 	/** @purgeable: Whether the content of the pages of @ttm is purgeable. */
- 	bool purgeable;
- };
-@@ -487,6 +524,52 @@ static void xe_tt_account_dma_pages(struct xe_device *xe,
- }
- #endif
- 
-+/*
-+ * xe_tt_account_iova_add - account one freshly linked IOVA folio
-+ * @xe: the xe device
-+ * @xe_tt: the xe_ttm_tt being mapped
-+ * @order: page order of the linked folio
-+ *
-+ * Add the folio's 2^order pages to xe->mem.dma_mapped_pages[order] and record
-+ * the same amount in @xe_tt so xe_tt_unaccount_iova() can later subtract an
-+ * exactly matching count without re-walking tt->pages.
-+ */
-+#if IS_ENABLED(CONFIG_DEBUG_FS)
-+static void xe_tt_account_iova_add(struct xe_device *xe,
-+				   struct xe_ttm_tt *xe_tt, unsigned int order)
-+{
-+	unsigned long chunk = 1UL << order;
-+
-+	xe_tt->iova_dma_pages[order] += chunk;
-+	atomic_long_add(chunk, &xe->mem.dma_mapped_pages[order]);
-+}
-+
-+static void xe_tt_unaccount_iova(struct xe_device *xe,
-+				 struct xe_ttm_tt *xe_tt)
-+{
-+	unsigned int order;
-+
-+	for (order = 0; order < NR_PAGE_ORDERS; order++) {
-+		unsigned long pages = xe_tt->iova_dma_pages[order];
-+
-+		if (pages) {
-+			atomic_long_sub(pages, &xe->mem.dma_mapped_pages[order]);
-+			xe_tt->iova_dma_pages[order] = 0;
-+		}
-+	}
-+}
-+#else
-+static void xe_tt_account_iova_add(struct xe_device *xe,
-+				   struct xe_ttm_tt *xe_tt, unsigned int order)
-+{
-+}
-+
-+static void xe_tt_unaccount_iova(struct xe_device *xe,
-+				 struct xe_ttm_tt *xe_tt)
-+{
-+}
-+#endif
-+
- static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
- {
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-@@ -499,16 +582,6 @@ static int xe_tt_map_sg(struct xe_device *xe, struct ttm_tt *tt)
- 	if (xe_tt->sg)
- 		return 0;
- 
--	/*
--	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
--	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
--	 * create new ones, e.g. when an exported dma-buf moved out to system
--	 * is migrated back to TT by begin_cpu_access(): such a mapping would
--	 * outlive the device's IOMMU group and crash on unmap.
--	 */
--	if (drm_dev_is_unplugged(&xe->drm))
--		return -ENODEV;
--
- 	ret = sg_alloc_table_from_pages_segment(&xe_tt->sgt, tt->pages,
- 						num_pages, 0,
- 						(u64)num_pages << PAGE_SHIFT,
-@@ -543,28 +616,207 @@ static void xe_tt_unmap_sg(struct xe_device *xe, struct ttm_tt *tt)
- 	}
- }
- 
--struct sg_table *xe_bo_sg(struct xe_bo *bo)
-+/*
-+ * xe_tt_iova_reserve - Reserve the IOVA range backing a tt's DMA mapping.
-+ *
-+ * The reservation is taken when the tt is DMA mapped rather than when it is
-+ * created, so that it is always released by xe_tt_unmap_iova() while the
-+ * device's IOMMU domain is still alive. A tt whose reservation outlived
-+ * pci device removal would hit a NULL iommu group in dma_iova_free().
-+ *
-+ * Return: true if @xe_tt holds a reservation on return, false if the caller
-+ * should fall back to the scatter-gather path.
-+ */
-+static bool xe_tt_iova_reserve(struct xe_device *xe, struct ttm_tt *tt)
- {
--	struct ttm_tt *tt = bo->ttm.ttm;
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
- 
--	return xe_tt->sg;
-+	if (xe_tt->use_iova)
-+		return true;
-+
-+	if (!xe_tt->iova_eligible)
-+		return false;
-+
-+	if (!dma_iova_try_alloc(xe->drm.dev, &xe_tt->iova, 0,
-+				(size_t)tt->num_pages << PAGE_SHIFT))
-+		return false;
-+
-+	xe_tt->use_iova = true;
-+	return true;
-+}
-+
-+/*
-+ * xe_tt_map_iova - DMA map a tt using the IOVA-based DMA API.
-+ *
-+ * Link all of the tt's pages into the IOVA range reserved by
-+ * xe_tt_iova_reserve(), one folio at a time, and sync the IOTLB once at the
-+ * end.
-+ */
-+static int xe_tt_map_iova(struct xe_device *xe, struct ttm_tt *tt)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+	struct device *dev = xe->drm.dev;
-+	unsigned long num_pages = tt->num_pages;
-+	unsigned long i = 0;
-+	size_t mapped = 0;
-+	int ret;
-+
-+	if (xe_tt->iova_linked)
-+		return 0;
-+
-+	while (i < num_pages) {
-+		struct page *page = tt->pages[i];
-+		unsigned int order = ttm_pool_page_order_nodma(page);
-+		size_t len = PAGE_SIZE << order;
-+
-+		ret = dma_iova_link(dev, &xe_tt->iova, page_to_phys(page),
-+				    mapped, len, DMA_BIDIRECTIONAL,
-+				    DMA_ATTR_SKIP_CPU_SYNC);
-+		if (ret)
-+			goto err_unlink;
-+
-+		xe_tt_account_iova_add(xe, xe_tt, order);
-+		mapped += len;
-+		i += 1UL << order;
-+	}
-+
-+	ret = dma_iova_sync(dev, &xe_tt->iova, 0, mapped);
-+	if (ret)
-+		goto err_unlink;
-+
-+	xe_tt->iova_linked = true;
-+	return 0;
-+
-+err_unlink:
-+	if (mapped) {
-+		dma_iova_unlink(dev, &xe_tt->iova, 0, mapped,
-+				DMA_BIDIRECTIONAL, DMA_ATTR_SKIP_CPU_SYNC);
-+		xe_tt_unaccount_iova(xe, xe_tt);
-+	}
-+	/*
-+	 * Drop the reservation as well: a failed map leaves no DMA mapping
-+	 * behind, and the reservation must not outlive the device's IOMMU
-+	 * domain on a teardown path that never calls xe_tt_unmap().
-+	 */
-+	dma_iova_free(dev, &xe_tt->iova);
-+	xe_tt->use_iova = false;
-+	return ret;
-+}
-+
-+/*
-+ * xe_tt_unmap_iova - Unlink a tt's pages and release its IOVA reservation.
-+ *
-+ * Both the mapping and the reservation are torn down here so that no IOMMU
-+ * state survives beyond the tt's DMA mapping. The eviction performed by
-+ * xe_bo_pci_dev_remove_all() therefore drains every reservation while the
-+ * device is still bound to its IOMMU domain.
-+ */
-+static void xe_tt_unmap_iova(struct xe_device *xe, struct ttm_tt *tt)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+
-+	if (!xe_tt->use_iova)
-+		return;
-+
-+	if (xe_tt->iova_linked) {
-+		/*
-+		 * Unmap with attrs 0 (matching the sg unmap path) so that the
-+		 * CPU copy-back sync is performed for non-coherent or bounced
-+		 * (SWIOTLB) mappings, even though the link was done with
-+		 * DMA_ATTR_SKIP_CPU_SYNC.
-+		 */
-+		dma_iova_destroy(xe->drm.dev, &xe_tt->iova,
-+				 dma_iova_size(&xe_tt->iova),
-+				 DMA_BIDIRECTIONAL, 0);
-+		xe_tt_unaccount_iova(xe, xe_tt);
-+		xe_tt->iova_linked = false;
-+	} else {
-+		dma_iova_free(xe->drm.dev, &xe_tt->iova);
-+	}
-+
-+	xe_tt->use_iova = false;
-+}
-+
-+/*
-+ * xe_tt_map - DMA map a tt, using IOVA when available and sg otherwise.
-+ */
-+static int xe_tt_map(struct xe_device *xe, struct ttm_tt *tt)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+
-+	/*
-+	 * Once the device is unplugged, xe_bo_pci_dev_remove_all() has dropped
-+	 * (or is about to drop, under each bo's lock) all DMA mappings. Don't
-+	 * create new ones, e.g. when an exported dma-buf moved out to system
-+	 * is migrated back to TT by begin_cpu_access(): such a mapping would
-+	 * outlive the device's IOMMU group and crash on unmap.
-+	 */
-+	if (drm_dev_is_unplugged(&xe->drm))
-+		return -ENODEV;
-+
-+	/*
-+	 * An already sg-mapped tt keeps its sg mapping: taking an IOVA
-+	 * reservation here would establish a second, redundant mapping.
-+	 */
-+	if (!xe_tt->sg && xe_tt_iova_reserve(xe, tt))
-+		return xe_tt_map_iova(xe, tt);
-+
-+	return xe_tt_map_sg(xe, tt);
-+}
-+
-+/*
-+ * xe_tt_unmap - Undo xe_tt_map().
-+ */
-+static void xe_tt_unmap(struct xe_device *xe, struct ttm_tt *tt)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+
-+	if (xe_tt->use_iova)
-+		xe_tt_unmap_iova(xe, tt);
-+	else
-+		xe_tt_unmap_sg(xe, tt);
- }
- 
- /**
-- * xe_tt_sg() - Return the DMA scatter-gather table backing a ttm_tt.
-- * @tt: The ttm_tt to query.
-+ * xe_res_first_tt() - Initialize a resource cursor over a ttm_tt's DMA mapping.
-+ * @tt: The ttm_tt to walk.
-+ * @start: Start of the range, in bytes.
-+ * @size: Size of the range, in bytes.
-+ * @cur: The cursor to initialize.
-  *
-- * Like xe_bo_sg(), but takes the ttm_tt directly. Used by the defrag copy
-- * path which needs the old (source) tt's sg table without a backing xe_bo.
-+ * Initialize @cur to walk the DMA addresses backing @tt, transparently
-+ * handling both the IOVA-based mapping (single contiguous range) and the
-+ * scatter-gather list fallback.
-+ */
-+void xe_res_first_tt(struct ttm_tt *tt, u64 start, u64 size,
-+		     struct xe_res_cursor *cur)
-+{
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+
-+	if (xe_tt->use_iova)
-+		xe_res_first_iova(&xe_tt->iova, start, size, cur);
-+	else
-+		xe_res_first_sg(xe_tt->sg, start, size, cur);
-+}
-+
-+/**
-+ * xe_bo_sg_is_contiguous() - Check if a BO's DMA address space is contiguous.
-+ * @bo: the BO to check (must have a valid tt mapping, i.e. !xe_bo_is_vram())
-+ * @len: required contiguous length in bytes
-  *
-- * Return: The sg table, or NULL if the tt is not currently mapped.
-+ * Returns true if the first @len bytes of the BO are mapped to a contiguous
-+ * DMA address range. An IOVA-mapped tt is a single contiguous range by
-+ * construction, so only the sg fallback has to be walked.
-  */
--struct sg_table *xe_tt_sg(struct ttm_tt *tt)
-+bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len)
- {
-+	struct ttm_tt *tt = bo->ttm.ttm;
- 	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
- 
--	return xe_tt->sg;
-+	if (xe_tt->use_iova)
-+		return xe_tt->iova_linked && xe_bo_size(bo) >= len;
-+
-+	return drm_prime_get_contiguous_size(xe_tt->sg) >= len;
- }
- 
- /*
-@@ -779,6 +1031,30 @@ static struct ttm_tt *xe_ttm_tt_create(struct ttm_buffer_object *ttm_bo,
- 		}
- 	}
- 
-+	/*
-+	 * Eligible BOs are DMA mapped using the IOVA-based DMA API, which
-+	 * yields a single contiguous IOVA range instead of a scatter-gather
-+	 * list. Only evictable device BOs that are not GGTT-mapped qualify:
-+	 * dma-buf imports manage their own mapping and GGTT bindings are
-+	 * programmed directly from the sg list.
-+	 *
-+	 * Pinned BOs are excluded because they are invisible to the eviction
-+	 * done by xe_bo_pci_dev_remove_all(): a BO pinned in XE_PL_TT (e.g. a
-+	 * page table on integrated) keeps its mapping until the BO is
-+	 * destroyed, which may happen long after the pci device was removed
-+	 * (an open drm file outliving a hot-unplug). Releasing IOVA state at
-+	 * that point would dereference a NULL iommu group.
-+	 *
-+	 * The IOVA range itself is reserved when the tt is DMA mapped and
-+	 * released when it is unmapped, so it never outlives the device;
-+	 * dma_iova_try_alloc() may still fail there, in which case we
-+	 * transparently fall back to the sg list.
-+	 */
-+	xe_tt->iova_eligible = ttm_bo->type != ttm_bo_type_sg &&
-+		!(bo->flags & (XE_BO_FLAG_GGTT | XE_BO_FLAG_GGTT_ALL |
-+			       XE_BO_FLAG_PINNED)) &&
-+		use_dma_iommu(xe->drm.dev);
-+
- 	return tt;
- }
- 
-@@ -827,7 +1103,7 @@ static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
- 	    !(tt->page_flags & TTM_TT_FLAG_EXTERNAL_MAPPABLE))
- 		return;
- 
--	xe_tt_unmap_sg(xe, tt);
-+	xe_tt_unmap(xe, tt);
- 
- 	ttm_pool_free(&ttm_dev->pool, tt);
- 	xe_ttm_tt_account_subtract(xe, tt);
-@@ -836,6 +1112,19 @@ static void xe_ttm_tt_unpopulate(struct ttm_device *ttm_dev, struct ttm_tt *tt)
- 
- static void xe_ttm_tt_destroy(struct ttm_device *ttm_dev, struct ttm_tt *tt)
- {
-+	struct xe_ttm_tt *xe_tt = container_of(tt, struct xe_ttm_tt, ttm);
-+	struct xe_device *xe = ttm_to_xe_device(ttm_dev);
-+
-+	/*
-+	 * No IOVA state may survive until here: a tt can be destroyed long
-+	 * after the pci device was removed (e.g. an open drm file outliving a
-+	 * hot-unplug), at which point the device has no IOMMU domain left and
-+	 * any dma_iova_*() call would dereference a NULL iommu group. The
-+	 * reservation is instead released by xe_tt_unmap_iova().
-+	 */
-+	xe_assert(xe, !xe_tt->use_iova);
-+	xe_assert(xe, !xe_tt->iova_linked);
-+
- 	ttm_tt_fini(tt);
- 	kfree(tt);
- }
-@@ -1827,7 +2116,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 	/* Bo creation path, moving to system or TT. */
- 	if ((!old_mem && ttm) && !handle_system_ccs) {
- 		if (new_mem->mem_type == XE_PL_TT)
--			ret = xe_tt_map_sg(xe, ttm);
-+			ret = xe_tt_map(xe, ttm);
- 		if (!ret)
- 			ttm_bo_move_null(ttm_bo, new_mem);
- 		goto out;
-@@ -1857,7 +2146,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		(!ttm && ttm_bo->type == ttm_bo_type_device);
- 
- 	if (new_mem->mem_type == XE_PL_TT) {
--		ret = xe_tt_map_sg(xe, ttm);
-+		ret = xe_tt_map(xe, ttm);
- 		if (ret)
- 			goto out;
- 	}
-@@ -2047,7 +2336,7 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		if (IS_VF_CCS_READY(xe))
- 			xe_sriov_vf_ccs_detach_bo(bo);
- 
--		xe_tt_unmap_sg(xe, ttm_bo->ttm);
-+		xe_tt_unmap(xe, ttm_bo->ttm);
- 	}
- 
- 	/*
-@@ -2168,7 +2457,7 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
- 		if (lret)
- 			return lret;
- 
--		xe_tt_unmap_sg(xe, bo->ttm);
-+		xe_tt_unmap(xe, bo->ttm);
- 		ttm_bo_move_null(bo, new_resource);
- 	}
- 
-@@ -2603,6 +2892,8 @@ int xe_bo_dma_unmap_pinned(struct xe_bo *bo)
- 					  DMA_BIDIRECTIONAL);
- 			ttm_bo->sg = NULL;
- 			xe_tt->sg = NULL;
-+		} else if (xe_tt->use_iova) {
-+			xe_tt_unmap_iova(ttm_to_xe_device(ttm_bo->bdev), tt);
- 		} else if (xe_tt->sg) {
- 			xe_tt_unmap_sg(ttm_to_xe_device(ttm_bo->bdev),
- 				       &xe_tt->ttm);
-@@ -4327,7 +4618,7 @@ dma_addr_t __xe_bo_addr(struct xe_bo *bo, u64 offset, size_t page_size)
- 	if (!xe_bo_is_vram(bo) && !xe_bo_is_stolen(bo)) {
- 		xe_assert(xe, bo->ttm.ttm);
- 
--		xe_res_first_sg(xe_bo_sg(bo), page << PAGE_SHIFT,
-+		xe_res_first_tt(bo->ttm.ttm, page << PAGE_SHIFT,
- 				page_size, &cur);
- 		return xe_res_dma(&cur) + offset;
- 	} else {
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 48298a372e70..871d1aa1425c 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -573,21 +573,11 @@ void xe_bo_dev_init(struct xe_bo_dev *bo_device);
- 
- void xe_bo_dev_fini(struct xe_bo_dev *bo_device);
- 
--struct sg_table *xe_bo_sg(struct xe_bo *bo);
--struct sg_table *xe_tt_sg(struct ttm_tt *tt);
-+struct xe_res_cursor;
-+void xe_res_first_tt(struct ttm_tt *tt, u64 start, u64 size,
-+		     struct xe_res_cursor *cur);
- 
--/**
-- * xe_bo_sg_is_contiguous() - Check if a BO's DMA address space is contiguous.
-- * @bo: the BO to check (must have a valid sg table, i.e. !xe_bo_is_vram())
-- * @len: required contiguous length in bytes
-- *
-- * Returns true if the first @len bytes of the BO are mapped to a contiguous
-- * DMA address range.
-- */
--static inline bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len)
--{
--	return drm_prime_get_contiguous_size(xe_bo_sg(bo)) >= len;
--}
-+bool xe_bo_sg_is_contiguous(struct xe_bo *bo, size_t len);
- 
- /*
-  * xe_sg_segment_size() - Provides upper limit for sg segment size.
-diff --git a/drivers/gpu/drm/xe/xe_ggtt.c b/drivers/gpu/drm/xe/xe_ggtt.c
-index 86fc3d186fc8..53fcd26d3f8b 100644
---- a/drivers/gpu/drm/xe/xe_ggtt.c
-+++ b/drivers/gpu/drm/xe/xe_ggtt.c
-@@ -919,7 +919,7 @@ static void xe_ggtt_map_bo(struct xe_ggtt *ggtt, struct xe_ggtt_node *node,
- 	if (!xe_bo_is_vram(bo) && !xe_bo_is_stolen(bo)) {
- 		xe_assert(xe_bo_device(bo), bo->ttm.ttm);
- 
--		for (xe_res_first_sg(xe_bo_sg(bo), 0, xe_bo_size(bo), &cur);
-+		for (xe_res_first_tt(bo->ttm.ttm, 0, xe_bo_size(bo), &cur);
- 		     cur.remaining; xe_res_next(&cur, XE_PAGE_SIZE))
- 			ggtt->pt_ops->ggtt_set_pte(ggtt, end - cur.remaining,
- 						   pte | xe_res_dma(&cur));
-diff --git a/drivers/gpu/drm/xe/xe_migrate.c b/drivers/gpu/drm/xe/xe_migrate.c
-index 5b40405aaba9..03f14e4ed9fa 100644
---- a/drivers/gpu/drm/xe/xe_migrate.c
-+++ b/drivers/gpu/drm/xe/xe_migrate.c
-@@ -1451,16 +1451,16 @@ static struct dma_fence *__xe_migrate_copy(struct xe_migrate *m,
- 		return ERR_PTR(-EINVAL);
- 
- 	if (!src_is_vram && src->mem_type != XE_PL_STOLEN)
--		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo), 0, size, &src_it);
-+		xe_res_first_tt(src_tt ? src_tt : src_bo->ttm.ttm, 0, size, &src_it);
- 	else
- 		xe_res_first(src, 0, size, &src_it);
- 	if (!dst_is_vram && dst->mem_type != XE_PL_STOLEN)
--		xe_res_first_sg(xe_bo_sg(dst_bo), 0, size, &dst_it);
-+		xe_res_first_tt(dst_bo->ttm.ttm, 0, size, &dst_it);
- 	else
- 		xe_res_first(dst, 0, size, &dst_it);
- 
- 	if (copy_system_ccs)
--		xe_res_first_sg(src_tt ? xe_tt_sg(src_tt) : xe_bo_sg(src_bo),
-+		xe_res_first_tt(src_tt ? src_tt : src_bo->ttm.ttm,
- 				xe_bo_ccs_pages_start(src_bo),
- 				PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
- 				&ccs_it);
-@@ -1830,9 +1830,9 @@ int xe_migrate_ccs_rw_copy(struct xe_tile *tile, struct xe_exec_queue *q,
- 
- 	ctx = &xe->sriov.vf.ccs.contexts[read_write];
- 
--	xe_res_first_sg(xe_bo_sg(src_bo), 0, size, &src_it);
-+	xe_res_first_tt(src_bo->ttm.ttm, 0, size, &src_it);
- 
--	xe_res_first_sg(xe_bo_sg(src_bo), xe_bo_ccs_pages_start(src_bo),
-+	xe_res_first_tt(src_bo->ttm.ttm, xe_bo_ccs_pages_start(src_bo),
- 			PAGE_ALIGN(xe_device_ccs_bytes(xe, size)),
- 			&ccs_it);
- 
-@@ -2039,7 +2039,7 @@ struct dma_fence *xe_migrate_vram_copy_chunk(struct xe_bo *vram_bo, u64 vram_off
- 	xe_assert(xe, !range_overflows(sysmem_offset, size, (u64)sysmem_bo->ttm.base.size));
- 
- 	xe_res_first(vram, vram_offset, size, &vram_it);
--	xe_res_first_sg(xe_bo_sg(sysmem_bo), sysmem_offset, size, &sysmem_it);
-+	xe_res_first_tt(sysmem_bo->ttm.ttm, sysmem_offset, size, &sysmem_it);
- 
- 	while (size) {
- 		u32 pte_flags = PTE_UPDATE_FLAG_IS_VRAM;
-@@ -2250,7 +2250,7 @@ struct dma_fence *xe_migrate_clear(struct xe_migrate *m,
- 		clear_only_system_ccs = true;
- 
- 	if (!clear_vram && dst->mem_type != XE_PL_STOLEN)
--		xe_res_first_sg(xe_bo_sg(bo), 0, xe_bo_size(bo), &src_it);
-+		xe_res_first_tt(bo->ttm.ttm, 0, xe_bo_size(bo), &src_it);
- 	else
- 		xe_res_first(src, 0, xe_bo_size(bo), &src_it);
- 
-diff --git a/drivers/gpu/drm/xe/xe_pt.c b/drivers/gpu/drm/xe/xe_pt.c
-index 0e0bf428df0f..42b3fb544861 100644
---- a/drivers/gpu/drm/xe/xe_pt.c
-+++ b/drivers/gpu/drm/xe/xe_pt.c
-@@ -887,7 +887,7 @@ xe_pt_stage_bind(struct xe_tile *tile, struct xe_vma *vma,
- 			xe_res_first(bo->ttm.resource, xe_vma_bo_offset(vma),
- 				     xe_vma_size(vma), &curs);
- 		else
--			xe_res_first_sg(xe_bo_sg(bo), xe_vma_bo_offset(vma),
-+			xe_res_first_tt(bo->ttm.ttm, xe_vma_bo_offset(vma),
- 					xe_vma_size(vma), &curs);
- 	} else if (!range) {
- 		curs.size = xe_vma_size(vma);
--- 
-2.34.1
+- Stability. Module reload over the running driver, six associations,
+eight 30 s runs: no WARN, no oops, no ath12k error.
 
+Side note, not about this series: with the station split over two
+chips, device_dp_stats counts "Frame OOR" on both chips during downlink
+runs (805 to 3,394 per 30 s run with the series; about 12,900 in one
+unpatched run). TCP retransmits follow it. I have not looked further
+yet.
+
+Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
+
+Tested-by: Christopher Griffin <christophergriffin05@gmail.com>
+
+The test runs and this report were done with Claude, an AI coding
+assistant, on my hardware.
+
+Thanks,
+Christopher
