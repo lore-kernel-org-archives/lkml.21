@@ -1,88 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207621;
-	b=S3VlBFRmhyrrDVpJZhaRUEVeBr7vK598Zt1rRnUj0xyn86CrgajvKHddowO7KTeiVe3X
-	 B7KsOBecc4hsgJxaneDQOnQ5xgWQA/pcRlBnkRLEdj5ani7bOQyOqRyGu6JFk34e9JqOV
-	 WG/YMslILjf2FaZ/lvIf6xTedhBpmyeXmy6m220jPpqfLvMHkNTHBWX5hP1VQpZGtQK/B
-	 R5+f4avfPdcxuiJhpdmrbC9oVm1Ele8hDgiuIqsnwPPYFrd//LsttNAWfOphcDY9MRIok
-	 OxRI7o32n0a4EJxJspHgy4bkGmXice21FR8L26fX0BdbYfU+4QlCFbuV8lhd/Kggqdw==
+	t=1796207661;
+	b=5kSQT0VLo7xK9H51stQJlht5ZEi0kFDkY9hz2PV+9Wp0Iikd3Jd8Av8Cax7rNRc8W7tc
+	 3PZZ0rF8/nCWXRuf7zr3LWCVKpPvgNa+Qa2HA4dwSTV6A7ANahC6FR0WhK4fUee41HBJq
+	 1kU8Bkr0BKETvcGYoDY6BBbXP5mgoOVkFuRY6t8T7Y+gFDvya73K7US6PothH01tqDUKr
+	 YwY6Wug+pXhq+DYqFnzeTfutAm+SBDMCEPk8Oa5JO4Hqd2RvC3fgNXeXtWpK2VVHPHDv0
+	 heNcpa7xAxwKJdv9mpf3ldrVO5l4TId8WgD3XD+0yKy5JqfoK16AK6HR2kihaioDV1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207621;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=6sN+wBudeHMhp7jJZe0WGf6Wl2yCN5YefxBoIxTs7JA=;
-	b=ftVMUkcT8yo5K/d1HYi1lJBmtQ3wp3As2NoOQkBT2mjPVlnOxuqZfpnIJpHrpieF2lcr
-	 ISq7ZA/V9g7tweXOKHs/be8I8G288HxfsxWj0psgNga6wPXoA4NzE3MmwuYFw8dFU89+j
-	 VpmkS/g6JtxFlcwAKUnDvR1UXkFGgjrhe72HDiYj6mG9fOehyynbhp+LbDPokrqA1nZ8p
-	 +KCQyrq/qcj1nNmy5GBiLX7/qqfSo/8QzSqlOqeTyqKJwer7ijNgDDhCTvRKjKvsAyVMz
-	 cSSSxx5GlTw+5JcwrbRguDFMCmx3lqEpdzhwEVwGrL+gb5UaEgakpI0z/6Q3P/M/5/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207661;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=EGXbTkZQ4EXXJvGRiRekSejYYkwW+xyjTUP1UJt0szU=;
+	b=cfGeKza99CRsecMo5GmNKW8dbbk6ManwgQl695XzWnMhHHaBV2+OnxIr8YioZoQtc1af
+	 b7pooL+0LjlEwS+od5bOr8B1LWziIMBJtFU1yUSU5DMwWHAC61GkQxJCsJXiNXahJjE/9
+	 sL3LLTuciV2KhF+GmrLAlIK5mTrAU+3JhJtMpzxzdt6TYO3Y1GtKkjeNcyzr0E1syOt63
+	 nI9Zhimjtn7acU47ZaW6Sg52yjXJrWQmVvSVaMNfqMw0MFBQ2lLYiQ+pa16AwIltu5Tte
+	 fn2oNdXg0p64U+Ti/iN4wpO9SbEzjJgMZNy2j2oiLNPmihAc7UjBz1r8IK0hFg/tzdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=njv0LoG5;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=aheymans.xyz;
+	spf=pass smtp.mailfrom=aheymans.xyz;
+	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lJAAuUfj;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 244D5606A31A;
-	Wed,  2 Dec 2026 10:33:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 244D5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31D69606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:34:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31D69606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=njv0LoG5
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=6sN+wBudeHMhp7jJZe0WGf6Wl2yCN5YefxBoIxTs7JA=; b=njv0LoG5WV1Oob1SIV1BXB+Sq1
-	opo8Rc2Yw5FlI777MG9PtIVdwsmfHhijFpFqcCGrtlTVexOyteVuZyIerREbQ9Gl6eAr/S8dEWqD0
-	HAcGx5LNiGwqxkhtOXycNY6qiRiPiFQTWYEgabD/KVomgxvfj4YkGEiDnG3WpGVhuoaG/jFPlreKQ
-	U0xxLMVSjl8Fv8quVj7FyRTUwJ9EIeAOEATmAU+o/W/Jj0+NTOv9mL+nXL429i0rex6/5JUnWnZZs
-	5CgAukK0RU4TsCamoRYBXtbs/341y+cBi1ackqVvuAVvY0g/6oo+t3iK3mHlkCT3bn/HEr6+Bx9Nr
-	g9JXW6yw==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYheS-0000000CATB-3Ylp;
-	Wed, 02 Dec 2026 10:33:29 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 7C460300428; Wed, 02 Dec 2026 11:33:27 +0100 (CET)
-Date: Wed, 2 Dec 2026 11:33:27 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Namhyung Kim <namhyung@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Athira Rajeev <atrajeev@linux.ibm.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Leo Yan <leo.yan@linux.dev>, Dmitry Vyukov <dvyukov@google.com>,
-	"Steinar H . Gunderson" <sesse@google.com>,
-	Stephen Brennan <stephen.s.brennan@oracle.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	linux-perf-users@vger.kernel.org, bpf@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=lJAAuUfj
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so10715392f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:34:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207659; x=1796812459; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=EGXbTkZQ4EXXJvGRiRekSejYYkwW+xyjTUP1UJt0szU=;
+        b=lJAAuUfj8gLH8YA30yD9/KVoSRzUCE/lDOeaTp1adp7LUZb0QLMBU8eS692r+h0jXz
+         avreXoWE5xqKWss3WADQn+Qymm6ABoyr9yhjQQrrzrnUcmpp+0VwrgT8vLyzUN3tQ1Qn
+         InKWVJ0u5dpW5BxigLZn9H68+noFDXEYxX+w+uEaZgU8PoRfjVr7tioSV8suK4k0ZdTl
+         pKc4pfMgulsLJu/2nOqvr5sDqTdAqNGM/ARVGyv47wYIW3PNWn8TC087vKg9I02BB5HV
+         bfT+ZPgozMkHWIFrWXZvFFm1elMccp64VoqssQlR245x7GzgUIXKoYNUw/nEWN0F4OnO
+         fXBg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207659; x=1796812459;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=EGXbTkZQ4EXXJvGRiRekSejYYkwW+xyjTUP1UJt0szU=;
+        b=gla/KfuM8GorMglb/Rz+I93iiJ9eAPJW4nRgqihvSVizoZZg1jCPty24ceYW1TQBBt
+         1yajJzf0MePht+i5tO1oF8KyWPZmxvyU/ysG9TjHy+A7c4GTYMqp5MTvAiKoHYRLrFSQ
+         nwCqH3cvM+75E3DsXr8NB99fRscvyAeVfx1SJ/hg/U7mX+CezF04tvYsGRZfqE4fO8pH
+         kjV63Ok3e7CXbx4IvK+lHEVOyzB/D9w93ooCxOxVNtvnt7EPc6XCX0B63+gUeyv0vIba
+         JbzP+0c3lnvGUAdcGupoGSGmJWOrpcRJseEEohVV021Q0uhh6SznnxpAHz53r2LfFYC/
+         u8vQ==
+X-Forwarded-Encrypted: i=1; AL+hErHjG/ODTb6Q5vhy5YZAHZ4zIY3mJGXHNguNQLbJQscBPhiRqTdPgjgzDMkPCoXnZRIyLW+xEBvHqllWovs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PWNIwuJYjI4J49FuBrFT2sglkG1V/QrF4xKV4lTPYJwx58PST
+	kOQjKW8kPVEJlr/+qRI/7eiGmUXgPZPaNcMEhAdYE6XVAwSESMg7w4Uev0XoG2EYOA4oHvqEBCJ
+	4Pwfz2SI=
+X-Gm-Gg: AZFdTZcO5SfcKGAMcoPkokt6+rzqYFOcXZsTsL2ukgW8h3mS8g5wnvk+RXHU04FoOZS
+	05xgJYpPY2DjbkNXU2e6/CBBIx+8njJEgie6jzF8VAO6mhVml5a9buq/wVILk974zkBtDXQq1Pm
+	dHeHyf3XoY9HGi3qFTn1VTF67YdxH2Osmm2w+KEEsiSvlW1piXxbqyGK89ufD07lnurm9CU03js
+	o8/bUs7PsbdY2HoAnYVRfjHSBhbHcuV5+M6Y2lEa8c6k960OXFzRVpAAuJhy2yf0yegQ8c+92E0
+	Yw72D5ms7lelxzxUF1rmMbzt4x0z7FnVmzn566IJ2p2g8v7nqxD2YY5c7UGz5L8ge9lPoMy/oJK
+	Kw6qklFedhDivGYrF1fvcLrWaO6ZTV6osB5Mq1ks8jlk08lSe4GnxlyJoeEd3YXCwomkrv42BBd
+	xvaAER9jzcGTOR8ykfbD3XYpaADr4G77CgLsUNBB4uoESGJzv19gfgJJxc3GWpO8hHFbP8aV3uw
+	iWHPDixGrW19VMYBsl9cuWigeyvZRDdmPen3Gyjy/ebhUvtNG+Kidhxv7c08XkO+gO5b6dE+xnz
+	5QGrbKSFYAD101MjIjPeh8QFRM4xZJTWGWZ3t8esm8i0Vo2Wr8XZ3ihSy4rxnL4ovs79kQfM/Q9
+	R09FwaSZ78o0SX1BthTOGprJQEmhomtrAmSQC2GreFXY+OfsLZjHSFxeX9TRhdXs+CBKQBSWVdc
+	XBc4bPJ6cuvNdqs8VjFSQDw7PrkY3gsPVIltdOqGh6/vnP0z61hMl2rao2QR4lSI4qDg==
+X-Received: by 2002:a05:6000:2dc7:b0:4a5:bb9f:9c3c with SMTP id ffacd0b85a97d-4abb4c7ac0dmr88885398f8f.53.1796207658881;
+        Wed, 02 Dec 2026 02:34:18 -0800 (PST)
+Received: from localhost (2a02-1810-b422-d400-cd2f-cdf9-6b2a-3429.ip6.access.telenet.be. [2a02:1810:b422:d400:cd2f:cdf9:6b2a:3429])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm78473354f8f.58.2026.12.02.02.34.18
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:34:18 -0800 (PST)
+From: Arthur Heymans <arthur@aheymans.xyz>
+To: Conor Dooley <conor@kernel.org>
+Cc: linux-wireless@vger.kernel.org,
+	Johannes Berg <johannes@sipsolutions.net>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	devicetree@vger.kernel.org,
+	Ulf Hansson <ulfh@kernel.org>,
+	linux-mmc@vger.kernel.org,
+	Solomon Peachy <pizza@shaftnet.org>,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 03/19] perf/uapi: Add BUILD_ID_OFFSET sample types to
- UAPI
-Message-ID: <20261202103327.GG2883950@noisy.programming.kicks-ass.net>
-References: <20261125005108.1020003-1-irogers@google.com>
- <20261125005108.1020003-4-irogers@google.com>
- <20261125132512.GB2668804@noisy.programming.kicks-ass.net>
- <awdW_Al_OhIVCimV@google.com>
- <20261130193846.3582553-1-irogers@google.com>
- <20261201081435.GD2883950@noisy.programming.kicks-ass.net>
- <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
+Subject: Re: [PATCH wireless-next 07/10] dt-bindings: net: wireless: add XRadio XR819
+Date: Tue, 02 Dec 2026 11:33:30 +0100
+Message-ID: <20261202103330.1-reply-conor@aheymans.xyz>
+In-Reply-To: <20261201-stoop-dilation-9eb0563bdd6c@spud>
+References: <20261119175002.458988-1-arthur@aheymans.xyz>
+	<20261119175002.458988-8-arthur@aheymans.xyz>
+	<20261119-cyclic-shoplift-fde1709c7180@spud>
+	<20261201083900.1-reply-conor@aheymans.xyz>
+	<20261201-stoop-dilation-9eb0563bdd6c@spud>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,68 +112,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAP-5=fUoXm-5=8-Oy4ri=v44+5LZF7Yrbj37QS_VE-By6-PApQ@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 09:10:49AM -0800, Ian Rogers wrote:
+On Tue, Dec 01, 2026 at 06:20:57PM +0000, Conor Dooley wrote:
+> > should the chip's supplies and clocks still be
+> > described as optional properties on the child node?
+>
+> I think that's probably a good idea.
 
-> > > Which aspect is the main objection here -- the 8-bit/56-bit packing,
-> > > the per-sample deduplication in the kernel, or repeating build IDs per
-> > > sample instead of a sideband mapping?
-> >
-> > Like I just replied; I don't see why we need it at all; we already have
-> > buildid in the mmap sideband data. That is sufficient to reconstruct at
-> > post processing.
-> 
-> The point of having build ID + offset in samples is to avoid needing
-> MMAP2 sideband and /proc synthesis altogether -- with a symbol server /
-> debuginfod, samples carry everything needed to symbolize without
-> tracking every process's address space.
-> 
-> Relying on MMAP2 sideband only gives new mappings; for system-wide
-> profiling, perf still has to crawl /proc/<pid>/maps for every existing
-> task at startup and record every subsequent mmap/fork across the
-> machine, even for processes that are never sampled. On large
-> consolidated servers that overhead is substantial:
-> 
-> - For infrequent system-wide events (e.g. bus lock), synthesizing and
->   recording all system-wide mmaps dwarfs the cost and size of the
->   actual samples.
-> - Even for high-frequency events like cycles, on a large server with
->   lots of consolidated work we see over half of perf.data consisting of
->   mmap events, and that share keeps growing as more work (including
->   guest VMs / containers) is consolidated onto larger machines.
-> - On a loaded machine, just allocating the procfs inodes to scan
->   /proc/<pid>/maps at perf startup can trigger memory reclaim and
->   latency spikes -- worst when you are profiling a machine because it
->   is already under stress.
-> 
-> So build ID + offset samples make sense today for infrequent
-> system-wide events (like bus lock) and for profiling machines under
-> stress without an upfront synthesis storm (reusing the kernel's
-> existing stack_map_get_build_id_offset() helper via defer_callchain).
-> 
-> Longer term, for general profiling this also lets us optimize sideband
-> overhead by running two events -- one with build ID + offset and one
-> with raw virtual addresses -- starting with build-ID samples while
-> lazily synthesizing mappings in the background, then switching over to
-> compact virtual-address samples once mappings are ready.
-> 
-> Given those use cases, is your objection specifically to the packed
-> table encoding in v4 (where a simpler UAPI layout could work), or to
-> having build-ID + offset samples in perf at all?
+Thanks Conor, I'll add the optional clocks and supplies to the binding
+in v3.
 
-Bah. So realistically buildid *never* changes vs the frequency of
-samples. Adding buildid into samples is utterly insane from that
-perspective.
-
-Additionally, the whole buildid thing is an utter shitshow when trying
-to do it from sample context.
-
-So I really don't want buildid from sample context. It doesn't make
-sense on so many levels.
-
-I would much rather invest in better means of doing that initial setup.
-Eg. would it help to have UNMAP events for executable mappings (that
-contain the buildid of what was)?
+Regards,
+Arthur
