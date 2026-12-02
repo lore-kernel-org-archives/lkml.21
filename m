@@ -1,105 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.180
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183084;
-	b=a/yH7RAq+zDPQVlE9BThsYejY2YYzqAO+KfS2nMK2WnsRdQMAnGmyMzKVD4rezmDb4wY
-	 RZucoZ+DpcLWJEb82EfJczBwr5AOn88j0E7fiL3GwCtboGXaiMA2VE9s2VkUqDhI/zom8
-	 ofZH13UL/w3xucaF6bGhWL2UzcvCXHpGKGSBut+3KtIbWD2zpzyWwAkR6EcDrWf131y33
-	 P8W3NyBlpNmTNYnJOpJ5Byxj2IfM+MeE/BOfWGHkYoWRykVc914b7nxnUwH/mA1Vcjf0o
-	 3uh/j4bmzU/rZQJRQH4Q7pJ0/9q1nNTfa6iSC1nDREM3orvkf4JzjzjP+WURq49TGYg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183084;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=2ajnt6dCraem2fYvRFqQqWOc0b+bTZqKCtzsQkE8F3I=;
-	b=hAV3D9IAtcdQjRqf1vFH25KWyU+zg1I0Ub/1vt3h1kr6gES03R3UzJSHIMj8Q3LnvY/u
-	 H6ZjyQO+dzeT6Wvq40u+Z7Fnp+ExlYbrFJu6V7YOOTkNAxJk0Gm5zxUo2KbwD3ekZS2/W
-	 00W+KyZkhdPbYD2QufEWJ1l97OH6fpVpgPQXNwV+N6I8Mi3ARcq7bM6D05hUPiWYPYinS
-	 cDNnEipvfqnX82QmxnaRRdgjPWe3XM3ZoHxKYN970cEw86IHxS66UZVPRil4aDKmvYS0r
-	 AaPiepEm9NIASI+gbhZ81KB48d485fkQBtoDqTBLdLd/+VgeaOWL2VpHlQK67F3FyNQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8rPtty+;
-	arc=none smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796183146;
+	b=YrjadLLcCJQ/3nMKcUfCqOU+/PSOig5Eoc8kJ3TjHePSHNdn6pKwCSyi/OgLLXrsVi6t
+	 zrjy5Sm4boOeSt+RglMTkUMkLs2ZqqoWEtijbQD3BCf/SZRotFkjK6G5IbKfEY81OB5tC
+	 z3hSlurzmHGhvH3sPHaW6HSoHqJpkYNX7nJsZnSgc2D4jyVtdIKzax67z7ChqvqqSk6D1
+	 6WxIv7/O8YF9+3LHGQNODLSQp8HI9eemI7cY/LiYR98XC8my0BDWNXq1JiGYuOUROO3tm
+	 vWSYnXwPramduYMGKjIrmMbvQwu8YvS2XxZBgxGo+l0KFyuAAEuig3kWcQLS57eDNow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183146;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
+	b=dwA0BejlD4MIm5+7EIGmsxg1Uv9EqfANJ53bz0Jmmg51gyahEEtdI0O7GTg0OHf75ApZ
+	 2eDr853tV/ZlmceCi0F2izYIXmjd6Xsj6pDpJqvVGmEugcNXF+ZUIqF8Ce0qSZ2E1JSTP
+	 VFTZ/EG+Nf2Hz2I580SNzrUMk9emVFshiwL3gPcNztKHr3EtWecpX9qiNAYUgMRZyEjiE
+	 12MErjB7zTuUgN2B0icNkS/SB5nhizDO936QutIDIhtpeOgaBvAAExzlumdRADx1Lwsd7
+	 dq0h1lSQiBCjtW8juRFoHx2NpdLzdJ6KNYBK8BUOcrH1iZ1HaDSAfqCIXiXCLHZMJLg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6myc+4c;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F412606A325;
+	Wed,  2 Dec 2026 03:45:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U6myc+4c
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796183146;
+	b=W8PBj7g2aW4IRV/cpZqf+A4P3Q3q9Wx4RNQE/Tjwq3ouJdvN7uIBGYoje/3p5I/LFfpN
+	 hECaveL6OWw71pJn6nDyQuAjBRKwF1g8uBcdJQcwJLVao5n4Dlty2c2tAPshp33bPQ3HB
+	 vTcyxsHW0yA3fwHkVhnfk5ZTgEKksXW0gKYN/CqT+iYzTPvt1tsoizaFPBN5F7eAK9uKV
+	 mG7ZC4+9OrPfp3zc1Vvk4186wGUIwM1fAd0AW1oFZj1EnRb//hksmp+Hxk3FeoUfU8icD
+	 0oixCc3I1alVRQ3qt/3YzlsvEPgq9S9mYP0qGv5kkKG+9s46yOkzurtqSHeF+52vIqQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796183146;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
+	b=Y8zHpJGwxxNizA7pxGWG21xrUJ19NI23yJMDbrwiYlxSXhnMljYDoggQqgfdWWtK+lK1
+	 5CjygSPArr72FW9orUueQvPD6TQ/6KeNDdfJOU7ugb8U6rj3qvulT6wSon6FciJbmHjNb
+	 oxinwdtyny5fFNHY9/q4h0lrxuHuIpq3GPjw0bP/q0fAMeGIv+L3hK924aN0mOyubeEpW
+	 qMuSBRG8P1zfOTbyFIWkOIOxeeRvIKN3qAKIBxhUqRdKq3SODAhbMkA+wGM8TsuWFNW1M
+	 cfAaYVDr3hsFcypEVxJoLn8KUSMGhB2ix7GPoQUhtYJC/1hwNJfFJ6uRJ1sLwZdsqvA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9DBA606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:44:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9DBA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8rPtty+
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b360828905so118706747b3.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:44:43 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796183083; x=1796787883; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2ajnt6dCraem2fYvRFqQqWOc0b+bTZqKCtzsQkE8F3I=;
-        b=m8rPtty+HjczKOu0y/8upjANy6GB9tOfl8Ucpy+rJ7DAqAz+0C2Atc5VQUe++JDVRy
-         wxxLkrCYSXKZymMXyCSE06avk4zEn9VrrJpLKrTIXR5QZp0UC+4MrXf7ozjhvUorSzRC
-         QaJ92wfe34KPALEiZXhUcsMrr2TRfVJJ7RGGl31SmDd/6pd5oJfM7+453AmGeiEHXGLF
-         pSnoouj4nNyUiP7bkqxTKe65n6s7AZmb39jli3r3GRgOdVRmoa5NhXJAumsQZbju3pXU
-         1JhDCIQ+XfMMEmh/5AUdll6q26Ih65ZOJLdOOnHXd2UXbGUgpXlqA/w0C7POwTsdX6EH
-         dm5A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796183083; x=1796787883;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2ajnt6dCraem2fYvRFqQqWOc0b+bTZqKCtzsQkE8F3I=;
-        b=bKqZX9P5sMi9TVfSwGlBcKfhMb424LQaCS06xgBaYSssOweD3MFiARzhVqHCIYQi/y
-         l4cqpa9Iz0B9/YKijHYb8Wp4Mn34oqVfDJTnI79vnHlWoU+P5CXLNobKcwAUbdlzvULv
-         0lg6UaAvjPHimib6jipKff3rZe5yNViXLl1IwTTz2mpS1BDOK2mgTC1qouYYA4y9eD6t
-         J/vgfJ0Irkwd7mUuDa7m65CmAnK1XNFVOnYd4iRkZjYCrmrjbydKd053PT6cgOoDSnfX
-         sRWiUbTsE5OmhmAJ2V/PRwG48zBDRoiFKKWGzZZr9rmtDhcU2jjQA6lRMPPeUJnSSHV5
-         21XA==
-X-Forwarded-Encrypted: i=1; AL+hErEmffpfMLpqheQMu9bcuC+I2186dZFQhT6G8J3VMOt7jHnbHq/1dbc5zVieRue/OW81BK/HWnqEYTPt/EY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9EZE2jhS1+WEwo5F5yxrgbvGvLqTo0DUaD31DbqInbx5TrGIth
-	7Mgc8/O9/0NbCV0pKr9TXzJq16KbVc/y53uRTlIPhndAMQ0H6ES0gRl+
-X-Gm-Gg: AZFdTZfpgd03pCggnLDa2CZYKyn/UhmifESoJVrdwTc+D3L6VMWf6nc4xZI/Cxu33W5
-	+8faGeh+VZ8YjsD/Orxp4Xa3h3F+JO0prMua5+49euh5AB+6LWy1MyPQjfHtI+GeDA1NPOXAffN
-	M2vToun0uQKfyfVngdnj8yeC63uTrdpR0+mOMklFbNIg49IAZnnkrdlt/gqU8bkwyGMt47igx8n
-	pf+if9Q5GQidpbZe+NHxc9bU8n8cxlTtI1WrejDwzititTy9nE39J6LEK/7LAPrGY0l03oaPHe8
-	2436q56CXIyNZcukvSgpA7EgoIPG71UFAHnlNnYerSKBTx/uO/eyodZs7dNIjRYPhXTQB74wjMT
-	i+SFiNqmI6EJ1tjbMbhQVTmk8kSeTD3l/WftE3TAqab+CFwUfXhYm3UTIFEW6Km8P4RB05Ba2f1
-	0gzBnFKPSQsTswQoDdX11Tmtth1krgtN3JMpw0C6iyQTIL+Ra7YGtvr5cFgyvaStBgLetTItrxs
-	y19se6sXlN+3FXUU6ARMXgW6Piy5D122OHcm1UHVfWkeK22TKYGXmN9E1uj4Nf7GSCizQY/muuY
-	I3B7a9TQv2KTyrHlChIYfrXHa5kyNV2ocATaPSZ5WHPUiXGeO7DJBBRKhriEesPyR3IsPR2rUpU
-	eaSYiU2QL5D4/gdqtc5geU82dISddsnLoZBMDVDafnQtnhSZ2
-X-Received: by 2002:a05:690c:448c:b0:8b4:d84d:cb72 with SMTP id 00721157ae682-8b52047e764mr144041507b3.54.1796183082927;
-        Tue, 01 Dec 2026 19:44:42 -0800 (PST)
-Received: from zeppelin-x.sky (dhcp-9-244-177-183.gobrightspeed.net. [9.244.177.183])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5202cb0b0sm155679487b3.23.2026.12.01.19.44.41
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:44:41 -0800 (PST)
-From: Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>
-To: Ananthu C V <ananthu.cv@oss.qualcomm.com>
-Cc: vincent.guittot@linaro.org,
-	sudeep.holla@kernel.org,
-	gregkh@linuxfoundation.org,
-	rafael@kernel.org,
-	dakr@kernel.org,
-	viresh.kumar@linaro.org,
-	zhanjie9@hisilicon.com,
-	pierre.gondois@arm.com,
-	linux-kernel@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	rafael.j.wysocki@intel.com,
-	okerixx@gmail.com
-Subject: Re: [PATCH v3 0/2] sched/cpufreq: fix schedutil's boost frequency handling
-Date: Tue,  1 Dec 2026 22:44:35 -0500
-Message-ID: <20261202034437.39897-1-felipe.infante.de.castro@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20260929-schedutil-boost-frequency-handling-v3-0-68de169498c7@oss.qualcomm.com>
-References: <20260929-schedutil-boost-frequency-handling-v3-0-68de169498c7@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id E342C1F0089A;
+	Wed,  2 Dec 2026 03:45:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796183146;
+	bh=zKjHzUtNhuxk/BMwE/IBsZ3hs61DJjRAs7wFkzicb/U=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=U6myc+4cmJ/YpyA1KF9RWKMbjIg0GfsbiiJzXYcLplYe75wvLjqC6RQI+a3yqGAml
+	 fenMkuJOqgKfjr+gt1UeJ34blrWkyRp/qHePpDzfTc9KTmlwKjNWLiCYiDs/28DnUm
+	 OwfIUcUdHvHZG9DFwPlT7BE/YFvZ8w4tVJIDcdzZLu0OJkSrEp+yRAW/PpETlvYe3a
+	 n4uKyIHhqrsBNQ4LJMOyM6iAACY4zyT0P3DLWnuurdGj7gOHsdkXB9RgQXaIy28LBD
+	 SoibJRaDum/Lu+frtVem0n+7KTqtLMSfYD8cfDhLxE6E4GTBW6aOyIHkqLqc9nQAyG
+	 lPI68eChZRPeA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 5F9AD4F237;
+	Wed,  2 Dec 2026 03:45:40 +0000 (UTC)
+From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
+Date: Tue, 01 Dec 2026 21:45:40 -0600
+Subject: [PATCH v2] fbdev: cirrusfb: Fix overflow in the video memory check
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,29 +82,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261201-c4-n053-v2-1-e18ac50a32cf@illinois.edu>
+X-B4-Tracking: v=1; b=H4sIAGOUD2sC/2WNQQ6CMBREr0L+2pq2gBRX3sOwqO1HviEtaaHRE
+ O5uwaWZ1UvezKwQMRBGuBYrBEwUybsM8lSAGbR7IiObGSSXFyGEZKZijtclk02rtLKKy1ZDtqe
+ APb2PpXv347g8Xmjmvb4bA8XZh89xlcTu/a8mwXKwqrFv6pJX5kbjSM5TPKNdoNu27Qv0qf29s
+ wAAAA==
+X-Change-ID: 20261112-c4-n053-2798a8d8029a
+To: Helge Deller <deller@gmx.de>
+Cc: linux-fbdev@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Helt <krzysztof.h1@wp.pl>, 
+ Andrew Morton <akpm@linux-foundation.org>, stable@vger.kernel.org, 
+ Zijie Zhao <zijie4@illinois.edu>, Weidong Wang <weidongw@illinois.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796183140; l=4627;
+ i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
+ bh=GP8rfyilCv/Jq6gP4gNVpBBKvDVaQb2EoN2cbSAXEko=;
+ b=ClCKsH0FquEGidipy7anFU5zZLmxNvoYINj36+7vwOrJCO+CWdbJ35He1B8NoePyrE60ZeLaB
+ LQYJA6/sdBdC0OrkkX7MCgb7ea9cp8d1YiOKXN5HNMAJbPQotNAuBT7
+X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
+ pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
+X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
+ auth_id=1449
+X-Original-From: Weidong Wang <weidongw@illinois.edu>
+Reply-To: weidongw@illinois.edu
+Content-Transfer-Encoding: 7bit
 
-Hi Ananthu,
+From: Weidong Wang <weidongw@illinois.edu>
 
-A data point from a first-generation Snapdragon X part:
-Microsoft Surface Laptop 7 15", Qualcomm
-X1E-80-100, scmi-cpufreq, kernel 7.3.6.
+cirrusfb_check_var() raises xres_virtual to xres and then checks
+xres_virtual * yres_virtual against the video memory in 32-bit
+arithmetic. fb_set_var() checks the product for overflow, but only for
+the values passed in, before the driver raises xres_virtual. A mode with
+xres 65536, xres_virtual 640 and yres_virtual 65536 passes that check,
+becomes 65536 x 65536 here, and the product wraps to 0, so the mode is
+accepted on a 4 MiB card. The framebuffer console then draws far past
+the end of the video memory mapping.
 
-policy4 and policy8 list a 4012800 kHz boost step above 3417600. With
-boost enabled:
+Reject an xres_virtual above 16384 and a yres_virtual above 65536, which
+keeps the product below 2^30, and cap the yres_virtual the driver picks
+for -1 ("use highest possible virtual resolution") at the same limit.
+The yres_virtual limit is above 16384 because at 1 bpp a 4 MiB card
+holds 52428 lines of 640 pixels, which the driver picks today.
 
-  - schedutil never requests more than 3417600;
-  - the performance governor requests 4012800 and the firmware grants
-    it: a pinned loop runs 17% faster (the ratio of the two
-    frequencies), Geekbench 6.7.1 single-core goes from 2518 to 2839;
-  - cpuinfo_avg_freq reads 3417600 throughout;
-  - after boost is written back to 0, scaling_max_freq and
-    cpuinfo_max_freq stay at 4012800 until a reboot.
+Found by an AI code review agent. Reproduced on x86_64 under QEMU with
+-vga cirrus (GD5446, 4 MiB), KASAN and video=cirrusfb:noaccel: the mode
+above was accepted and fbcon faulted in cfb_imageblit(). With this patch
+it is rejected, and 1024x768x8 and 640x480x1 with yres_virtual -1
+(640x52428) are still accepted.
 
-So the symptoms match what the series describes. I can test a revision
-on this machine if that helps.
+The reproducer, fix and changelog were drafted with AI assistance
+(Claude), then reviewed and tested by the submitter.
 
-Assisted-by: Claude Fable 5.2
+Fixes: 09a2910e5464 ("cirrusfb: check_par fixes")
+Cc: stable@vger.kernel.org
+Cc: Zijie Zhao <zijie4@illinois.edu>
+Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+---
+Tested on v7.4-rc1 (05441d697f7f), x86_64, KASAN, QEMU/KVM -vga cirrus
+(GD5446, 4 MiB), video=cirrusfb:noaccel. FBIOPUT_VSCREENINFO:
 
-Thanks,
-Felipe
+                                       unpatched           v2
+  65536x128x8, virtual 640x65536       accepted as         rejected
+                                       65536x65536, fbcon
+                                       faults, panic
+  640x480x1, yres_virtual -1           640x52428           640x52428
+  640x200x8, virtual 16384x200         accepted            accepted
+  640x200x8, virtual 16385x200         accepted            rejected
+  1024x768x8                           accepted            accepted
+
+No KASAN/UBSAN reports with v2; checkpatch clean. The code is the same
+in linux-next. The reproducer is not attached (AI-found issue, see
+security-bugs.rst) and can be shared on request.
+
+Changes in v2:
+- Bound xres_virtual (16384) and yres_virtual (65536) instead of doing
+  the multiplication in 64 bits, as suggested by Helge. yres_virtual
+  gets the higher limit so that 1 bpp modes that work today still do.
+- Cap the yres_virtual the driver picks for -1 at the same limit.
+- Fixes: 09a2910e5464, which added this check (pointed out by Sashiko).
+- Shorter changelog.
+- Link to v1: https://patch.msgid.link/20261112-c4-n053-v1-1-1e45ef75304c@illinois.edu
+---
+ drivers/video/fbdev/cirrusfb.c | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/video/fbdev/cirrusfb.c b/drivers/video/fbdev/cirrusfb.c
+index 2693b5cc053f..8e6fca3b2fed 100644
+--- a/drivers/video/fbdev/cirrusfb.c
++++ b/drivers/video/fbdev/cirrusfb.c
+@@ -527,6 +527,10 @@ static int cirrusfb_check_pixclock(struct fb_var_screeninfo *var,
+ 	return 0;
+ }
+ 
++/* keep xres_virtual * yres_virtual below 2^30 */
++#define CIRRUSFB_MAX_XRES_VIRTUAL	16384
++#define CIRRUSFB_MAX_YRES_VIRTUAL	65536
++
+ static int cirrusfb_check_var(struct fb_var_screeninfo *var,
+ 			      struct fb_info *info)
+ {
+@@ -579,7 +583,8 @@ static int cirrusfb_check_var(struct fb_var_screeninfo *var,
+ 		var->xres_virtual = var->xres;
+ 	/* use highest possible virtual resolution */
+ 	if (var->yres_virtual == -1) {
+-		var->yres_virtual = pixels / var->xres_virtual;
++		var->yres_virtual = min(pixels / var->xres_virtual,
++					CIRRUSFB_MAX_YRES_VIRTUAL);
+ 
+ 		dev_info(info->device,
+ 			 "virtual resolution set to maximum of %dx%d\n",
+@@ -588,7 +593,9 @@ static int cirrusfb_check_var(struct fb_var_screeninfo *var,
+ 	if (var->yres_virtual < var->yres)
+ 		var->yres_virtual = var->yres;
+ 
+-	if (var->xres_virtual * var->yres_virtual > pixels) {
++	if (var->xres_virtual > CIRRUSFB_MAX_XRES_VIRTUAL ||
++	    var->yres_virtual > CIRRUSFB_MAX_YRES_VIRTUAL ||
++	    var->xres_virtual * var->yres_virtual > pixels) {
+ 		dev_err(info->device, "mode %dx%dx%d rejected... "
+ 		      "virtual resolution too high to fit into video memory!\n",
+ 			var->xres_virtual, var->yres_virtual,
+
+---
+base-commit: 05441d697f7f9a927264f4058cbbc6a03dfcac9d
+change-id: 20261112-c4-n053-2798a8d8029a
+
+Best regards,
+--  
+Weidong Wang <weidongw@illinois.edu>
+
+
