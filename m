@@ -1,96 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181343;
-	b=FnaOcgPAKj+NvMbQuF8KL+uwRB5pFC32F25ruIHjyacBZ4IvfPFr9APuG0/PceVleRmt
-	 M235yY6JeNmmJpdeC+S9N8ly9RR3OXx0em6mx9PzqxDwDlc6fNGXfNtXx5gg1gl8UX2an
-	 +9cM68pHR95vk5ntuEFJ/CM/W1+NHMpJdMbHEg4OFwqfeVFH/jJXtkREdiv7rRD9pEhGo
-	 4kqFmQ1CkXsTPajApLJQ9zUKgTGjkhsbhAJxWEApFKbADHPjVBlCr4cJYJL4XyXovY+/C
-	 AgMkufXGtpOXxflUukYCQYAaRo7luX60fDby2s6QWDCyCVpdfPzw6A4DrPgpioMZZ+A==
+	t=1796181345;
+	b=dDg3mIYxLw/4VeuQEE2YvHqd1oZDNevuHSF6Plhxe5C2SeqboHlbJx8+AMSaktAi0GAj
+	 YBzmAiJovMygyihcytCWTF19O6/Jeo7LscLXpTqlDZ9s7CvWAuqr4hDV5CegVoE7N1LHn
+	 UArU/ogvl6xxrIA43vmj4VvL99osr5DLlUfPXb5Xeyqt46hJcazXhre1rabCMIO0v1Xgq
+	 ffqTm2A5O790t5JE9bZSxoYKYjF5h5F76aK4yTe2okzgvSzX6PK5pvlM+YXhOIJA9BnRq
+	 hSQkKHazqBEKovvnef1XAKac4bvxbOi8Chepe+bbe0FElp65nkNX98cyfovuuc1c2yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181343;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181345;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=aW9mPM/5RR1qyjGS0roSX7SmO1V3F9Ye6hQOwR2kpTY=;
-	b=2MCViEpjmd/IUy4zahuRACEHyU1RomeqTzMyT1VtpOKX+CSC7xTwEoafdfMNElO3QJ8+
-	 1IKLsjXsY3UUabqlPZJ7tnCtZy52ZcVPjJxTr+07QmXehu2lY8vkn2B6K3FMZ2UxQq4Gl
-	 xCR4J+yTihF3IA0yh5TF0UiZ3bgXhw0AFnIm3S6BamNXXxA2yn+MVZvlfWhBiMt7dzCmo
-	 ZWyJW8/ntjU8U2DV8kDuP0fFmeWglKdSCNlGx9xjFnsAz65MqsW47THsK+y517zPs/CbM
-	 Bau3WYW8VXCgWMJkqpnlBVzviz5goYFqzb1OJG/S8kMF5SfWnSQZj+k8yXHGeBUlbWA==
+	bh=tN1RXXyqYDHY9ld0yVRuF3toORW8vYiLLgaOT51XP9U=;
+	b=UPtrULgK6Lcvh0DEwGpgCa8tadHA3U/bgKyZMfxD2UgobPQVCd6lNNiPcfGNf5ocPvtY
+	 nwy63U1Lpevjx0wOsTSPm0Z19bW/fyiBIqTrsqXd/iqHVQhZqqXZG5hXgMlsVgH8Du8IT
+	 0ief+8OVD+UMyeq5QMwS1FqND3GBSLg742OxQ2aoKb04xbVeP3EMC76gI0nR+Si89O3Qg
+	 VFu4QdOqZC4vPT4bAKJmdLbmS3oSDFNQh0f2DGIiA2PgsiBDs5mdYtXIGnMpYh8jncSg2
+	 l3ivbuaUebm1vdFYCYWM9ZhuncHhFsJ0mg3Fq/qBubehoaH5+2QOwnIth8u61nESEeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUrKrBdp;
-	arc=none smtp.remote-ip=209.85.128.50
-Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="USY/8lcA";
+	arc=none smtp.remote-ip=209.85.221.42
+Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D966C606A33A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D966C606A33A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0ACD4606A68D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0ACD4606A68D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FUrKrBdp
-Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so130980995e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:42 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=USY/8lcA
+Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4a357b1c649so7059839f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181341; x=1796786141; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181343; x=1796786143; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=aW9mPM/5RR1qyjGS0roSX7SmO1V3F9Ye6hQOwR2kpTY=;
-        b=FUrKrBdpJUN1Sqf3DORNc0nd6btMuZSyKzZrsI/TsFbZExv417miGokrV6PCU8wlh6
-         aT13vtF4kq+v2XK40hPJNa99t/CsdLxh8i6W3ov33uCANv4EWy+lU33dDSUnWcw6pFXp
-         0cm0BQoJsMmimtYqffkze5c5jyMdy6HdROwHZMdbm3m9dABtfMdDnuqbBUNYB/FQKrLn
-         mICGdXXJJptbhZl21RqPzvbfJrSPv+tVXARrPs3+B6ZoKJgw40zzpqdW4uMiS3ikrlMl
-         OwswhV/TvloC5gMAZaalvb8kkeaHm7zKcgdvxTRtAs+NoRaiAkCch0l4xsEVR4dJZQE6
-         GUHQ==
+        bh=tN1RXXyqYDHY9ld0yVRuF3toORW8vYiLLgaOT51XP9U=;
+        b=USY/8lcAoyf5krVieZE10ObII2Yxifenab15oI7EZervYxMOa5SwPbs1hDTp/JyQn/
+         r7gU57wwLNgB2mDHywzYH2a0E7Pb8bn9hfXyeiB8j7WZtzzqz+p247Ndv/G4WQrC96zo
+         DGSz9ArrHLIednJdD+DKyUNMaiN0UkXqzjl2dnh+5xXLthbVLTu8KuijrZXNgiR7bPjP
+         j+ir5fzzbJXUXhB9ZW55ZwZy8LPbi4y2Ga8E/ZaxTftSdOY6KEIfg7u7rnFtF91p+QJV
+         gxSvXPtNmWTy2bHerMXmC0upIrs+TNtRIrwLOuny5BWedN3h1xhB4FGsVmDzIfL/vTm0
+         hqJQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181341; x=1796786141;
+        d=1e100.net; s=20260707; t=1796181343; x=1796786143;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=aW9mPM/5RR1qyjGS0roSX7SmO1V3F9Ye6hQOwR2kpTY=;
-        b=Gab3LvQ5OxfmcVapCOjvqFbho4jFcGqfeycqed1I+agTHrxYVJ6P7p+z1DRyDKQ56X
-         uf4ET1M5F1wSzU1PNdLh+vM0ANXTkBoCToow7sW13gGTCoNfjryAxvg5rmMtG2S13iyE
-         oCcOkazYdeU5T4R/yt0cHoltS/ZN6AhBeTwfa4xD+Z2MuAmwcm4jSJI5fsHgZpDYUS6D
-         MGQrBYwYkNYPqXxO7dE6gxr7+yjxWRERDigADGU5Os/nYAroOnw+MjSmBJX6PSyluOOA
-         nDVY2477oSA7p0maQTCf1PpSm3ijQhJXr1RBviDO+1FcdU2ameF16Z7xrCB/sAvs/t6f
-         eklg==
-X-Gm-Message-State: APuU4Z9Exvci8I3ElYR18Epm0vHsFYqsW6xI2AIVf7Nz7p9mJ/Npm2eA
-	eTQ7REHUC/3jqMuwzlFi5wHGUodIp3UeZxlGsXKw6axzcopZrecHcy/7aoA/FE9wq6tTrxXj
-X-Gm-Gg: AZFdTZcjb6LcPvPH6UEyUuLTxTDts3tMiGmiCXw2wbB4NQ9uWvPuhX/TmsdME7KebEI
-	ykKog1F3Tz/HiW7IvblsRNwQC40QhIhDYQkpYtCc3gS/vprgTAa+RH491kEjOM2EefUiEoBJWU9
-	W1xpOMNQmwYDr++FAeElz1RGbUwVOBpaclRaodVRgzK/O8WSr8HC0hPLzcdms/cUnsv2xQH3oa2
-	yTybub116Qz+DqUjcLQoX01sOrZghBGi0QH3mv251Kf2zyLHF9Fr4sc05D+QnqekShtNx1X/vqZ
-	9GjvRLnwPmjfjSbozmE0Ce0LbS0tq8uA4SmCoL9M/ic2B6UJ7eiquSKId19AJqRzbSVjtyttQbS
-	XhauEr2j2rSEcV/ikOO/1mJQuKoFmOVrxzzVm9vhrL/d+4REoUjUkBvLOrcLg6P7itXmWSK5Jcb
-	cejuG5UrqnYyQR9k/PeNcGv2Wdac1TiAx+TYQ9tvuE5/o7sOmF0g6vPtPb8bNvYk7jPGN4rgU82
-	NxRvN7wJtXykAILp4nTWQ+k/EP2E4vssLU69z35brSLCnjdUrJWRZlI84kX9rq3zS1g3DmzscCK
-	fu80jaTi1a9qvO84NDqNVk18bWYk8+XzXlODDA==
-X-Received: by 2002:a05:600c:8b85:b0:4bb:d8f0:2090 with SMTP id 5b1f17b1804b1-4bbd8f021demr2806525e9.16.1796181341276;
-        Tue, 01 Dec 2026 19:15:41 -0800 (PST)
+        bh=tN1RXXyqYDHY9ld0yVRuF3toORW8vYiLLgaOT51XP9U=;
+        b=absJXl3YxNPLi6XP94Y+jF9aWUew9UlrhQ7x/WyvMr/OK+OHUfun6FlUiDir3gssV0
+         pEc2QU+JhBiyrGbj7oqPDaWNUhsfPVwKwOPoNg0R3BLM6PV2o4Pe8vSjSNUh7SCSsGyj
+         sJtO7hhHC8vsWMpdF3FXsC0egXR05+BmoI7ZIvX1UQ0I5uZum44R1SnJ1qxa6XgPqC/L
+         2HOjbkAK8tERW8uN2W0/gcGSh+eG1m/i5+/FFT+Jx6JstJV8Rk/kVfJXqDNVmbTexcqj
+         hwHA+M2+aELjAcwsLVld7/QYk11F9Cr/aha+rOxF+mDsMPxRSNc/+NQEJek/nfEYLzQw
+         MpvQ==
+X-Gm-Message-State: APuU4Z/iA1nZNN9WcuTZHgDWtfAgSsQ/KEO2SVPMcCW2F8y75Fns4xgg
+	O7C4gEFTUO041KKTN0TW779ZtsTH+aVLRyE4XJ/TxNOpsEwO5dTlcfU81ugBmTKiKlrxO4XY
+X-Gm-Gg: AZFdTZebSerD1F5mt7UTu28qYt8KGLvVAI5HswdAb7Yxhgk6MFaB7IJvvBUiIJK/4MT
+	UAv2GClqbIJWzq2+VP68RT88PGEaqewLFquJeEcuSDhe/24wHhio1D8O/V3IwBqIYSJp9ZKv8BW
+	SEd/7rQe9O83N5nEWbFSVmjpJH4toM6NygP8ZyqdxTQyE9l9Octm7aRdgkoROVylab9kz6ERBAX
+	2KuE1TvTZnfUNYsTpr2/UCATt5ATeVtNMeP6rkr2E57/HdRCpq4OFcQK+sjk1XqtuiSJ8I0U+rA
+	TYbeyCDvsmOSTIz4hVNE2R623kZaJiY+VuBR+7AG7uRIyiekDnZ1q+VsXp+fXez6I6lTehbpIeL
+	8HuARmbFwLNEbkD9/PEjxhnrl4iR/XDftHp/EkbgeCoIPTzyqAEJDEavM6Fu3633OG64nBJxe0C
+	frpESndDcOIiTzy/YaJu4CuvPRglLkQyU5yr7I4VYzPjykDcx08WDIgVuQ2uM7gvnMuSWZfjWxO
+	EMMiMP2FkxOEG0g7ZEI/GZHHxXsOQnlsnNP2SzuXBXXLDHi+ALzqnDsYS2P96DR0xxlJrFO6kew
+	A8ZH5HEbNMCeDR8a7yTXZM/Aa2lp5gHdpPzx6w==
+X-Received: by 2002:a05:6000:470c:b0:491:ed89:a38f with SMTP id ffacd0b85a97d-4abb04b0a94mr71583899f8f.23.1796181343310;
+        Tue, 01 Dec 2026 19:15:43 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.39
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:15:40 -0800 (PST)
+        Tue, 01 Dec 2026 19:15:42 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Tony Luck <tony.luck@intel.com>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	x86@kernel.org,
-	Ben Horgan <ben.horgan@arm.com>,
-	Dave Martin <Dave.Martin@arm.com>,
-	James Morse <james.morse@arm.com>,
-	Babu Moger <babu.moger@amd.com>,
-	Drew Fustini <fustini@kernel.org>
-Subject: [RFC PATCH v2 02/22] fs/resctrl: Define the kernfs_ops as page-size variables
-Date: Wed,  2 Dec 2026 03:15:05 +0000
-Message-ID: <20261202031533.1665444-3-ericcurtin17@gmail.com>
+	Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>,
+	Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev
+Subject: [RFC PATCH v2 03/22] ocfs2: Use PAGE_SIZE_MIN/MAX for the page-count limits
+Date: Wed,  2 Dec 2026 03:15:06 +0000
+Message-ID: <20261202031533.1665444-4-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
 References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
@@ -108,44 +105,60 @@ Content-Transfer-Encoding: 8bit
 From: Eric Curtin <eric.curtin@docker.com>
 
 With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so it cannot initialise .atomic_write_len in a static const
-struct kernfs_ops.
+constant, so it cannot be used in #if or in the macros that size arrays
+in struct ocfs2_write_ctxt.
 
-Define rdtgroup_kf_single_ops and kf_mondata_ops with
-DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(), which keeps them const for fixed
-page sizes and initialises them from the run-time PAGE_SIZE before any
-initcall otherwise.
+In aops.c, use PAGE_SIZE_MIN for OCFS2_MAX_CTXT_PAGES, since the
+smallest page needs the most pages per cluster, and PAGE_SIZE_MAX for
+OCFS2_MAX_CLUSTERS_PER_PAGE, since the largest page holds the most
+clusters. In dlmcommon.h, replace the #if that selected DLM_HASH_PAGES
+with a conditional expression, since the value is only used at run time.
 
 No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- fs/resctrl/rdtgroup.c | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ fs/ocfs2/aops.c          | 6 +++---
+ fs/ocfs2/dlm/dlmcommon.h | 8 +++-----
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/fs/resctrl/rdtgroup.c b/fs/resctrl/rdtgroup.c
-index 57ab090072c2..68f45ee82ff8 100644
---- a/fs/resctrl/rdtgroup.c
-+++ b/fs/resctrl/rdtgroup.c
-@@ -329,16 +329,17 @@ static ssize_t rdtgroup_file_write(struct kernfs_open_file *of, char *buf,
- 	return -EINVAL;
+diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
+index 4acdbb70882c..8c549de9035e 100644
+--- a/fs/ocfs2/aops.c
++++ b/fs/ocfs2/aops.c
+@@ -663,13 +663,13 @@ int ocfs2_map_folio_blocks(struct folio *folio, u64 *p_blkno,
+ 	return ret;
  }
  
--static const struct kernfs_ops rdtgroup_kf_single_ops = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct kernfs_ops,
-+					rdtgroup_kf_single_ops, {
- 	.atomic_write_len	= PAGE_SIZE,
- 	.write			= rdtgroup_file_write,
- 	.seq_show		= rdtgroup_seqfile_show,
--};
-+});
+-#if (PAGE_SIZE >= OCFS2_MAX_CLUSTERSIZE)
++#if (PAGE_SIZE_MIN >= OCFS2_MAX_CLUSTERSIZE)
+ #define OCFS2_MAX_CTXT_PAGES	1
+ #else
+-#define OCFS2_MAX_CTXT_PAGES	(OCFS2_MAX_CLUSTERSIZE / PAGE_SIZE)
++#define OCFS2_MAX_CTXT_PAGES	(OCFS2_MAX_CLUSTERSIZE / PAGE_SIZE_MIN)
+ #endif
  
--static const struct kernfs_ops kf_mondata_ops = {
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR_CONST(struct kernfs_ops, kf_mondata_ops, {
- 	.atomic_write_len	= PAGE_SIZE,
- 	.seq_show		= rdtgroup_mondata_show,
--};
-+});
+-#define OCFS2_MAX_CLUSTERS_PER_PAGE	(PAGE_SIZE / OCFS2_MIN_CLUSTERSIZE)
++#define OCFS2_MAX_CLUSTERS_PER_PAGE	(PAGE_SIZE_MAX / OCFS2_MIN_CLUSTERSIZE)
  
- static bool is_cpu_list(struct kernfs_open_file *of)
- {
+ struct ocfs2_unwritten_extent {
+ 	struct list_head	ue_node;
+diff --git a/fs/ocfs2/dlm/dlmcommon.h b/fs/ocfs2/dlm/dlmcommon.h
+index 58b28dfa8d34..6e16291586b5 100644
+--- a/fs/ocfs2/dlm/dlmcommon.h
++++ b/fs/ocfs2/dlm/dlmcommon.h
+@@ -18,11 +18,9 @@
+ #define DLM_LOCK_RES_OWNER_UNKNOWN     O2NM_MAX_NODES
+ 
+ #define DLM_HASH_SIZE_DEFAULT	(1 << 17)
+-#if DLM_HASH_SIZE_DEFAULT < PAGE_SIZE
+-# define DLM_HASH_PAGES		1
+-#else
+-# define DLM_HASH_PAGES		(DLM_HASH_SIZE_DEFAULT / PAGE_SIZE)
+-#endif
++#define DLM_HASH_PAGES \
++	(DLM_HASH_SIZE_DEFAULT < PAGE_SIZE ? 1 : \
++	 DLM_HASH_SIZE_DEFAULT / PAGE_SIZE)
+ #define DLM_BUCKETS_PER_PAGE	(PAGE_SIZE / sizeof(struct hlist_head))
+ #define DLM_HASH_BUCKETS	(DLM_HASH_PAGES * DLM_BUCKETS_PER_PAGE)
+ 
