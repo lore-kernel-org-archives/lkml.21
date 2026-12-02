@@ -1,69 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210967;
-	b=Iv1TDY7Dq4cTNx4Zhnd8JS8gSVuVhPKCOuQuS5QATLWBOhsWUTdB94OPQXQjzLWq4TIX
-	 FLkj1xBQ6L0GF6Nm+0EdMJs1ng2E3Rr+H3xxK+JvqSxHl+qHOkEQIhOP53MOnqzoXxM4U
-	 U9wORFhGhtDXjl59JdLtlut2LXeMc8ltvmJoU4a/WN6vwwp7iuuaQExCx6LMue9E7TpXA
-	 feg3ySlc4GJablcW1MF91x1j2icPM2MtrdWzcv4fCltdJLxIEh6Ju9BkWok96x8sz/9DN
-	 bXh8WNc6KSqHTLiec/hV8r8o8+K5v2tJKWpvLfanKyKbwO82Uf3csN/mkhkC2jves9g==
+	t=1796210985;
+	b=XzDhxd3/H8ipPJWpTkIFfW833jQcEgHKD4fP2yeTgGpmnmOHVrbDA2yiHMJKf/Nv3rlc
+	 YjBZoAR5Dd2zyG/3jM++MWVBbZjYlJQ7IXq/Ii67StwjCgEHHvmVvZkZlrneD3ZufuMI/
+	 +l0nnVoXMVNCyd6Vw+Yb/DpYOWHmdhXfkMha59z7cNbz8+jIFmTpA5lWiy2zNsh+6Ei+/
+	 qQYv9LYt9lO5t5KwkinocuL6P4Mskv2g7GfD14whorKShMvHO3e0UKPuhVtC/wfhwW1tx
+	 c0PLc+sx1uFdbSu0EXQ9C8bEtgtWma7gCtlugMwQ1QF9kL+NWDes4seucHaaVXDpL6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210967;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
-	bh=lZ0sMPTK4VAYWx3B455B8pYG+VOMKTdi5Q3topTnSDo=;
-	b=O9mdOLpJsNyHZIWYkSCmwDV28/9Fpk9EUB7e5rUZk9rLNpcn+3M8oDdBFTVJr2jS8kbc
-	 Tp3m1ApvWu2IHPb54cznXJh2GX6xVUidNOxBTZBWqO1Uc6JDxVVcOaMT0DIu6dWwr6hJI
-	 tD6XVjYngT/2wCcj/eX/MvzTtGNArz51BP7WXpS/3c/zL+p4cw8dME2vZjkN1BesEWgiO
-	 JKBcRVjQF78tvmk1QN9EkQ/zF53CIHsjCQF2mFHkWClOtEEiIwvQ6Gn4uCci8oXaI7WPO
-	 Xo9Wo+cJnZPeW9qACsO/+AwYPHy8S+GiQICcKtuaWul/jdOPHhZDrOZw1c4CHdbW3qQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210985;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=XTBD0f9iOC54+RJmXvMLURutRcsRQSvk2LFyT8LGOgE=;
+	b=uCmRYh+IHlxCmmBoglfdHCAn84QpzqHiDzbemzf+BMhb5/nI7SXKBqjIfeVt2Yl+Z20J
+	 9t1nkidKiHj0dlFStRRaHKw8gh7xyXlqNhYViZM3ZsvbZ2vor3rQMXk7ONC1ZL3ksuDK3
+	 eC6gaK+BDU0YFXjhW9/CShPq93Nk9MtolJBgWa69BSrkwjzVUB4mN8ok7JgtjErO1P9nG
+	 FJTZZZ3sRtQzy5LfzymVtk4GDxU9/K9nvvhBiIn6yzbmzOwbi8QBp2b4cTgQVOC5f7G60
+	 h5x2qY8d9uHx+nG6DUwbzKf8aH2S4yQWkNFbFRVYs+rZWyGZmJtBhtabezMaI5rxZKg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kJxZPjne;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=mail.sdu.edu.cn;
+	spf=pass smtp.mailfrom=mail.sdu.edu.cn;
+	dkim=pass header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=aW57yOgf;
+	arc=none smtp.remote-ip=45.254.49.198
+Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B25C2606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:29:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B25C2606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CFAA606A325;
+	Wed,  2 Dec 2026 11:29:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CFAA606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mail.sdu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.sdu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=kJxZPjne
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id C7C6FC2AC48;
-	Wed,  2 Dec 2026 11:29:35 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D4A376075F;
-	Wed,  2 Dec 2026 11:29:24 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id E7E1A11EA288B;
-	Wed, 02 Dec 2026 12:29:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796210964; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 in-reply-to:references; bh=lZ0sMPTK4VAYWx3B455B8pYG+VOMKTdi5Q3topTnSDo=;
-	b=kJxZPjnefQFf9Eomcf7LslDJbLWjzX2mUsw7c7WeuR/6itwgJAE1BlKiTkKqiF0oHyLqi4
-	jDvwAmiuvBflMgL8d7Sq+AelbI4hXaG0+J5efxFzdd9z7BwGZIajRWophn8yjPpjPy7cvK
-	c9MkmtL0pw6zhMgOYsZNgrc+GzfM0VAxgdcXtObQZ+eWHY4KIiH3Y2GJueSosfq3vgmkMB
-	Af6Zk0qBRSzeCMPJnxv6X5bPSXaqIWILzF/Qfe2h18E+0p0n7kZWx7jKEZj2WENSdhAKeI
-	G0lneCRDTFyDk6pGfckkdkssnGt0Twb0UwM4mYSymv3MuNn6zEC63BRS8hWyhQ==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: Arina Kharlamova via B4 Relay
- <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org>
-Cc: Pali =?utf-8?Q?Roh=C3=A1r?= <pali@kernel.org>,  Greg Kroah-Hartman
- <gregkh@linuxfoundation.org>,  Jiri Slaby <jirislaby@kernel.org>,  Gregory
- CLEMENT <gregory.clement@bootlin.com>,  arina.kharlamova@mbzuai.ac.ae,
-  linux-kernel@vger.kernel.org,  linux-serial@vger.kernel.org
-Subject: Re: [PATCH] serial: mvebu-uart: do not leave a stale port behind
- when probe fails
-In-Reply-To: <20261201-v08b-v1-1-add40eb9ffee@mbzuai.ac.ae> (Arina Kharlamova
-	via's message of "Tue, 01 Dec 2026 23:19:52 +0400")
-References: <20261201-v08b-v1-1-add40eb9ffee@mbzuai.ac.ae>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Wed, 02 Dec 2026 12:29:20 +0100
-Message-ID: <874icvor8v.fsf@bootlin.com>
+	dkim=pass (1024-bit key) header.d=mail.sdu.edu.cn header.i=@mail.sdu.edu.cn header.a=rsa-sha256 header.s=default header.b=aW57yOgf
+Received: from lgs.. (unknown [101.76.249.61])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 56d4c0574;
+	Wed, 2 Dec 2026 19:29:38 +0800 (GMT+08:00)
+From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+To: florian.fainelli@broadcom.com,
+	tglx@kernel.org
+Cc: bcm-kernel-feedback-list@broadcom.com,
+	radu@rendec.net,
+	cernekee@gmail.com,
+	linux-mips@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH] irqchip/bcm7038-l1: Fix potential stale handlers on probe failure
+Date: Wed,  2 Dec 2026 19:29:37 +0800
+Message-ID: <20261202-85cdeb22ca-irqchip-bcm7038@mail.sdu.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,27 +58,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa236846e3b03a1kunm933d63c957fb2a
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDSB5LVkNNGEwYSEgdTU5OGlYeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlKS0pVTE1VSU9CVU1KWVdZFhoPEhUdFFlBWU9LSFVKS0lITk
+	NDVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=aW57yOgftKodcfZXfbjHh0k5eVZJpkfMTbikgCTArpC8a8VGUNkmslt8unxfF4ebjXAN79N89RUEGtWIf9Yhion1JmOEL9iHS8qKCsJ34ymqNAeV8WOeGvDu+1u5e2U6DbnKPlSI02nEzS4CSHgpTavsgsrdpt4QjePemIn7mvU=; c=relaxed/relaxed; s=default; d=mail.sdu.edu.cn; v=1;
+	bh=XTBD0f9iOC54+RJmXvMLURutRcsRQSvk2LFyT8LGOgE=;
+	h=date:mime-version:subject:message-id:from;
 
-On 01/12/2026 at 23:19:52 +04, Arina Kharlamova via B4 Relay <devnull+arina.kharlamova.mbzuai.ac.ae@kernel.org> wrote:
+IRQ-domain creation can fail after the per-CPU parent handlers have been
+installed. Freeing the controller without clearing those handlers leaves
+them referencing freed storage.
 
-> From: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
->
-> mvebu_uart_probe() stores the devm mapping in mvebu_uart_ports[] before
-> it gets the clock and the interrupts. If one of them fails or defers,
-> devres unmaps the registers and frees the private data, but the static
-> port keeps membase, mapbase and private_data.
->
-> mvebu_uart_console_setup() only checks membase and mapbase. When
-> another port registers the console first, for example with
-> console=ttyMV1 and ttyMV1 still waiting for its clock, the setup
-> callback uses the stale port and accesses the unmapped registers.
->
-> Keep the mapping in a local variable and store it in the port only
-> after the last step that can fail before uart_add_one_port().
->
-> Fixes: 68a0db1d7da2 ("serial: mvebu-uart: add function to change baudrate")
-> Signed-off-by: Arina Kharlamova <arina.kharlamova@mbzuai.ac.ae>
+Track each installed parent IRQ and detach its handler before releasing
+the controller. Also unwind partially initialized CPU resources.
 
-Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
+This issue was found by our static analysis tool under development.
+
+Fixes: 5f7f0317ed28 ("IRQCHIP: Add new driver for BCM7038-style level 1 interrupt controllers")
+Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+---
+ drivers/irqchip/irq-bcm7038-l1.c | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/irqchip/irq-bcm7038-l1.c b/drivers/irqchip/irq-bcm7038-l1.c
+index 54a8557ef557..5cf1fd8e8b3b 100644
+--- a/drivers/irqchip/irq-bcm7038-l1.c
++++ b/drivers/irqchip/irq-bcm7038-l1.c
+@@ -48,6 +48,7 @@ struct bcm7038_l1_chip {
+ };
+ 
+ struct bcm7038_l1_cpu {
++	unsigned int		parent_irq;
+ 	void __iomem		*map_base;
+ 	u32			mask_cache[];
+ };
+@@ -267,6 +268,7 @@ static int bcm7038_l1_init_one(struct device_node *dn, unsigned int idx,
+ 	if (of_property_read_bool(dn, "brcm,irq-can-wake"))
+ 		enable_irq_wake(parent_irq);
+ 
++	cpu->parent_irq = parent_irq;
+ 	irq_set_chained_handler_and_data(parent_irq, bcm7038_l1_irq_handle,
+ 					 intc);
+ 
+@@ -408,7 +410,7 @@ static int bcm7038_l1_probe(struct platform_device *pdev, struct device_node *pa
+ 			if (idx)
+ 				break;
+ 			pr_err("failed to remap intc L1 registers\n");
+-			goto out_free;
++			goto out_unmap;
+ 		}
+ 	}
+ 
+@@ -440,12 +442,18 @@ static int bcm7038_l1_probe(struct platform_device *pdev, struct device_node *pa
+ 		struct bcm7038_l1_cpu *cpu = intc->cpus[idx];
+ 
+ 		if (cpu) {
++			if (cpu->parent_irq) {
++				irq_set_chained_handler_and_data(cpu->parent_irq, NULL, NULL);
++				synchronize_irq(cpu->parent_irq);
++				if (of_property_read_bool(dn, "brcm,irq-can-wake"))
++					disable_irq_wake(cpu->parent_irq);
++				irq_dispose_mapping(cpu->parent_irq);
++			}
+ 			if (cpu->map_base)
+ 				iounmap(cpu->map_base);
+ 			kfree(cpu);
+ 		}
+ 	}
+-out_free:
+ 	kfree(intc);
+ 	return ret;
+ }
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
