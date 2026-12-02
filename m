@@ -1,67 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203905;
-	b=gUAF7gyRWV4TFWbW8LeZ9jlUPyuLklP3y3HuCIYjzhJWOcynr/3yHnhF7c+8iseGyJLN
-	 46cA+xXD38KhdUvXowaRJN5Dfxcc/R7e43PMRD9IX86wXOEEbKpSc2KQgTo56XtH/QCjr
-	 wO++6WyOOjcJjUhN/J98FfYITmbSXfXI8CLMdbtZtfCeePqL+LvBaxUgOYyHDdcZgvseD
-	 gdRtE93ZnxEQBaTffXZ2AXlnRvP+iCABPwEAUjT71J3RManAlvtw4Hkl3XlPZy0T/MAiW
-	 FbbfAFwRNqCvx8ro3ca1w1XyTCmOcDz0wWul9LhoD369HL2EUCFYVkbmw2zgl8LHSOw==
+	t=1796203908;
+	b=HecVwVmSB7Fn+w0hd6UebFT9lWIfpSEF9B3ZA4c4WLrRHN3PAj2S86IPYNY91tyXQPAm
+	 se855SJ6ghD4R5ZWDSvBreEnar7nxZ/YMIN5//1HSkxeX85klp5hFT95bUS+K2eQ9ZTvC
+	 lD0OjLZuyeQTDNQRuepqWVvO64jljjzLkfFhHsizzrC27xk/ux+ICSP2xDI1x6bLQRO4C
+	 hz+pdb0JXeWDV12/sg6Q/5Hjxt3us/wuGbrQQxrMfGQcmg9KuqzaFb4HJ+7d5qiqak2t6
+	 +2XRyTuAsPXPvSK3KoKJNsda03I/fqB/20eU9G5e8yGgUXFxE3S/0w1JpBHDSk4mPVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203905;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=LL5vfFkkPExfRatN1jOau7oUnJrL8HZy3CyTug0llmY=;
-	b=3FXKeAuRUlAcUKZ8KMFTrehV19vKbBE6btYnyy2KooVOe/7kBNwjp0MwGC4uQnl8APmX
-	 3W+idQo2G/KkzB7vzwtZAn7ubHid7BWojTuqmMhGkLBrzOQ8b73pyCkpHnWjLv6qYn9hM
-	 i3j49XHAsV1hasWHKXX/NdDf32nvroc+d6fZGsrwuexwu6MAH1PePPK9WQULlQle7u+br
-	 B9Ld7g5W76bhYty/89FeLul2Mg3hvSXLLlfKg0GJI1r8bCj597U+LwQrNIoEJCZAxZLqf
-	 diBooWjDVrIf9oqNeEWWTBYOpXPA22SdeZVtxuVRAqSnf5uJPX8dNJltUQfZl1KjA3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203908;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=PPtCIMSFLsaXAXXE5STZMnRoSUFlovOtndt3s+jOD30=;
+	b=qyRF0rx4nrNvT1OQ63NRgJFfuHh353MFMvVhv0TAtrL+R6vPdqFeV3ieRvFJOBlgYLhz
+	 kp9l3B5a1FHBFRfz/KrZ8/N7eEoNQeXsBculo1wAY4390yH1DlFIQ/kYV3h4Bqes5Ywyu
+	 UCENjMdW3BW8gBiTEIJSw4+2f+N+5SDD3S6CdCXbTY46qhtXBQW3I/645btBXC2JcXSdX
+	 6B6RqXgf1vMFXyWxqcQeFr/l2O5eM9FJTNE1INPM1SzFb4si0US0JrhfUP0yia+0s1K/Z
+	 LriXz0c1rMyASbV5HE61NLobPJo6L9cEtozfHNLQXSRYTvNLZT0s8Pez8BsKJrEQWbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FTB/EAmj";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbhKimI7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C407606A33E;
-	Wed,  2 Dec 2026 09:31:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C73606A329
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:31:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FTB/EAmj
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 959151F00923;
-	Wed,  2 Dec 2026 09:31:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bbhKimI7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 53EE21F00927;
+	Wed,  2 Dec 2026 09:31:47 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203905;
-	bh=LL5vfFkkPExfRatN1jOau7oUnJrL8HZy3CyTug0llmY=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=FTB/EAmjhTt790MPxzxynZWYiGoRWHlmIdSWwHJHnOacbu387NZeXBkc08V2aIMk7
-	 xVHYCW9SgJs/zaaxUkk3cd0Qwh4Wp4NYOc8jucsJOo9Kz+dikhzHfGLnwU7cCL4LdB
-	 9i1lrqxZjxr4RUIxy6oMOEbRR2KSAjYDIuf68jih4nbqvcqHsmf+F1gsIbxFI+Hzu/
-	 Oe1/RrzzjdlUI5UJzDcEC5icicZKuyOKMzdIEuPkVLwimzGyjAqSlalV8BbkirqQCB
-	 9iwD21PnJpkXr+btYcDSy7NTBqeHJfHghMv/lM6m8Zr99Uyt6QL1ta6pI0Pli5AwrL
-	 NVOpS2LgI5OnQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Shawn Guo <shawn.guo@linaro.org>,
-	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 02/12] pinctrl: imx: Validate pin_id in imx_pinctrl_parse_pin_mmio()
-Date: Wed,  2 Dec 2026 09:29:56 +0000
-Message-ID: <3ff7bc09afe8aee89aa7ddc76acd1a0cf4e1dc87.1796203691.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796203691.git.lee@kernel.org>
-References: <cover.1796203691.git.lee@kernel.org>
+	s=k20260515; t=1796203907;
+	bh=PPtCIMSFLsaXAXXE5STZMnRoSUFlovOtndt3s+jOD30=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=bbhKimI7ecQesHdtP2zin0z49nyZQwEYOYPdh4kjVHx1FWTfE1PpcLTc1AIHW2Da0
+	 bnaOBAnnUzHlXOmiH76UXgG3Ulr8u46csI4oEWil1MUhFdrOMw+GiM/cKte3a5iD18
+	 ++jhgUNTJ9PiaUTS1HQUxRno+iE9OwFEn1g8LIb6O7NMLDXs3APxy2Z7rH6EYn5w9C
+	 nJx1suMRLlUwjVmjUOxdquj7kOpMevC5fD8SRZ/x9CjSrtJV5meQKcVyKD6BnbbKcb
+	 cExQ886DfWCNPQ4zIwQJBVlWNX/fDjyzSwE5iShLAPgqhDcNG2mLCtr9xwnKRbSG1r
+	 psS8TBgayGjfQ==
+Message-ID: <05adc31c-71f6-420d-93f5-81a117c7f0ee@kernel.org>
+Date: Wed, 2 Dec 2026 09:31:46 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,97 +51,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/1] misc: fastrpc: fix for v7.5 (set 2)
+To: Greg KH <gregkh@linuxfoundation.org>, srini@kernel.org
+Cc: linux-kernel@vger.kernel.org
+References: <20261201232434.537327-1-srini@kernel.org>
+ <2026120257-shopper-slingshot-c921@gregkh>
+From: Srinivas Kandagatla <srini@kernel.org>
+Content-Language: en-US
+In-Reply-To: <2026120257-shopper-slingshot-c921@gregkh>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-imx_pinctrl_parse_pin_mmio() derives *pin_id from mux_reg / 4 or
-conf_reg / 4 and uses it directly to index ipctl->pin_regs[*pin_id] and
-info->pins[*pin_id] without bounds checking against info->npins.  If a
-device tree entry specifies an out-of-range register offset or sets both
-mux_reg and conf_reg to 0 on a SoC without ZERO_OFFSET_VALID (making
-conf_reg == -1 and *pin_id == 0x3fffffff), this results in an
-out-of-bounds memory access.
 
-Validate that *pin_id is less than info->npins and return -EINVAL on
-invalid entries.
 
-Fixes: e16415313c9b ("pinctrl: imx: move hard-coding data into device tree")
-Closes: https://sashiko.dev/#/bug/linux-b67db85c-1fa1-4c97-9932-88c575b568f2
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pinctrl/freescale/pinctrl-imx.c | 32 ++++++++++++++++++-------
- 1 file changed, 24 insertions(+), 8 deletions(-)
+On 12/2/26 9:19 AM, Greg KH wrote:
+> On Tue, Dec 01, 2026 at 11:24:33PM +0000, srini@kernel.org wrote:
+>> From: Srinivas Kandagatla <srini@kernel.org>
+>>
+>> Hi Greg,
+>>
+>> Here is a fastrpc fix for v7.5, Could you please queue this for v7.5.
+>> The branch is based on char-misc-linus.
+> 
+> You mean 7.4-final, right?  Not 7.5?
+I meant 7.4 final, looks like i had a typo.
 
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
-index ebcce9aeac8c..0a825f58448f 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx.c
-+++ b/drivers/pinctrl/freescale/pinctrl-imx.c
-@@ -502,15 +502,16 @@ static const struct pinconf_ops imx_pinconf_ops = {
- #define FSL_PIN_SHARE_SIZE 20
- #define FSL_SCU_PIN_SIZE 12
- 
--static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
--				       unsigned int *pin_id, struct imx_pin *pin,
--				       const __be32 **list_p,
--				       struct device_node *np)
-+static int imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
-+				      unsigned int *pin_id, struct imx_pin *pin,
-+				      const __be32 **list_p,
-+				      struct device_node *np)
- {
- 	const struct imx_pinctrl_soc_info *info = ipctl->info;
- 	struct imx_pin_mmio *pin_mmio = &pin->conf.mmio;
- 	struct imx_pin_reg *pin_reg;
- 	const __be32 *list = *list_p;
-+	unsigned int id;
- 	u32 mux_reg, conf_reg;
- 	u32 config;
- 
-@@ -527,7 +528,14 @@ static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
- 			conf_reg = -1;
- 	}
- 
--	*pin_id = (mux_reg != -1) ? mux_reg / 4 : conf_reg / 4;
-+	id = (mux_reg != -1) ? mux_reg / 4 : conf_reg / 4;
-+	if (id >= info->npins) {
-+		dev_err(ipctl->dev, "Invalid pin id %u in node %pOF\n",
-+			id, np);
-+		return -EINVAL;
-+	}
-+
-+	*pin_id = id;
- 	pin_reg = &ipctl->pin_regs[*pin_id];
- 	pin->pin = *pin_id;
- 	pin_reg->mux_reg = mux_reg;
-@@ -547,6 +555,8 @@ static void imx_pinctrl_parse_pin_mmio(struct imx_pinctrl *ipctl,
- 
- 	dev_dbg(ipctl->dev, "%s: 0x%x 0x%08lx", info->pins[*pin_id].name,
- 			     pin_mmio->mux_mode, pin_mmio->config);
-+
-+	return 0;
- }
- 
- static int imx_pinctrl_parse_groups(struct device_node *np,
-@@ -611,10 +621,16 @@ static int imx_pinctrl_parse_groups(struct device_node *np,
- 
- 	for (i = 0; i < grp->grp.npins; i++) {
- 		pin = &((struct imx_pin *)(grp->data))[i];
--		if (info->flags & IMX_USE_SCU)
-+		if (info->flags & IMX_USE_SCU) {
- 			info->imx_pinctrl_parse_pin(ipctl, &pins[i], pin, &list);
--		else
--			imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin, &list, np);
-+		} else {
-+			int ret;
-+
-+			ret = imx_pinctrl_parse_pin_mmio(ipctl, &pins[i], pin,
-+							 &list, np);
-+			if (ret)
-+				return ret;
-+		}
- 	}
- 
- 	return 0;
--- 
-2.56.1.911.g883d8bcb20-goog
+--srini
+> 
+> confused,
+> 
+> greg k-h
 
