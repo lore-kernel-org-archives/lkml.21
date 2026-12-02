@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796185214;
-	b=CkteYYm1a+FKBSxMO38HbMfYRcn1O/tft+TUPBIHNKnZF3K6nV+4txjzTPx495TUv3Tu
-	 4fR0tzXWzmede4XlCTm1K6fAJblZYDFjsBon8HrMQU9IcE2yc6MpooQOhCKs4LNJazEMT
-	 cqZR62ceBPLjZrqHhDIb40/1DNKs32/OyBJX6/s71zxtTiAT5yCGryAa2ho8DqxI1uqWy
-	 qQb5SBkjduFZeJTrc1Zkg9yzazy5bClqbSxTe2zK0RuM96K7RcBYcthuDMoH9Gr6Bh1MB
-	 kYULx/01ephsn71oIEdqbir3jD/n59QB8bOslFel3LRoYJu87Z3pXZ+Tz8XQbpTH8jw==
+	t=1796185210;
+	b=4DjvZB92IIqmfLXKDOtHrxD6D3DsMm4sQLdRhWxeV8Ee3ote7ulZw3KOi3vc0wfsqG6P
+	 W3Qja3ki9brkJbucfG3i268iklGhO1xsXhnfI55wLs2l6Od3mwxZMh8t20vi//MIzqYnp
+	 slBeMv4PF5wLegV3wcpsSBnmI1JGilJxr/GWZPyx5kUrMOqKTbFskJPanG6bsqpK6k12u
+	 rFyKKLXZRNfQmTWKtcSKFU7B6VthgZgwa86uMlTVcTUIWy6z2MQ73JA+POanEp9Xiyrsu
+	 smrNe+vQ/zN95kl475fdMUWTPv6Xa1mk39cMokcKf4qIhBRtu6wUaEaY3CWGaXnTXNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796185214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796185210;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=+u6oYntXOnHkVW0OHmS3W/2OYpPCcglbqxHSxRuEP8E=;
-	b=wA081ZRu8J2mxUen4/Smcczd+86PnYqT0C6EABRzcKxgP8ALQjkPXUocGYFfTceVAUgU
-	 zOO7aK9IJwPhuf0pMIC8fltcnvHabiuKYS+UqYFVcgTcjaqNd1kKd9TX+UM9ZmlZkuuYA
-	 KZs/texMVti5GyocAW6fRxfG03Ay36VpNvf6aN27aMXykR+p7+1E06bKLc+xTDx9xm7cB
-	 pVyqjq611YaOIa1dvx1bGtQ9EvHlkFkAkoVj17alequx1wjBezCJQ4va1Igj5ne8eGrqO
-	 /jGF0gBCbe5rzOnktu+FilzmbmXXJXmpyyb2jr3z5Uh14BFFuOGsKfotgZozzKoqM2A==
+	bh=GIxuZUpDLO+1mxiKLTRO/6NNECZUHT3YL45SVUn2YEY=;
+	b=bydPn4Lh0Y1gJXOlHfaGK/ynI7wFzAzfZpMTvXXOFE0cJWn5rdNpDa1pcFU30s4ByCbV
+	 28SiSfSX7nmz3AGHLa7HH0KaQh3mwL7qEt4r7mpKjcpQY6e5kXr9/s068g6VIIu+IUQux
+	 EmnF87+deaFHMlHdSUESLejPVsVLeqPQLUTp1n03L1W3zLOwoYWBR53033guaq/ZDdze9
+	 YB3gyu+wmuKDvSNNCv2GDr+EsxnYyPYZ0nsQ39MS0LLM+rpgYO+pvWTY/mtneMd6mf8cb
+	 hRBjjSqZK3Qha0i24dzbFHl3+NXCYxoBwQYF71BHNDOvr54ws5fmPHNsICRQhU3qwBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgDGOC2Q;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Hx/8E3Iy";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD8E606A334;
-	Wed,  2 Dec 2026 04:20:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FFB7606A31A;
+	Wed,  2 Dec 2026 04:20:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RgDGOC2Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D3301F0089C;
-	Wed,  2 Dec 2026 04:20:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hx/8E3Iy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B775A1F000C1;
+	Wed,  2 Dec 2026 04:20:09 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796185214;
-	bh=+u6oYntXOnHkVW0OHmS3W/2OYpPCcglbqxHSxRuEP8E=;
+	s=k20260515; t=1796185209;
+	bh=GIxuZUpDLO+1mxiKLTRO/6NNECZUHT3YL45SVUn2YEY=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=RgDGOC2QRr2UomXU8pfrNmdM+LqTVhOxKOm45O1noEnRbcHIWsZb1+2JyBv190FrZ
-	 yW0Urnld4ETtHT+nNh42qGYu8sZr8PbcHRwTEJ39kHEXOholFuj42niIwckVAzUjI+
-	 ktJFfazbpkMuYs1BilzMd8TrsxMWXoIi6U/KsANA4juN26TD3itdZmPasWTLgjVxA+
-	 nL8emhJb9Pc7wXUX4Jon43UXvr8B8K13dYAN2S2uwxhikCtEzepKJ2/5c/DMkjUnjc
-	 Z3JhZT1EtwvNAADN1ymS+EbJcAU0vCoVUe9KELUCGUtiwxgIoBDZHcCD4/7GW3pu1v
-	 7QBzVa2DpT4CA==
+	b=Hx/8E3Iy7jMDYTSznqjSySdOlbWIKc+8UTHkVid/556VeBf/RF/dNxVUwzoQDt6gu
+	 jgt4PANlZ0GzOihHVgYB1HLrN4PG8o8VDElSF8a5YzHiViIKHn2VnprWJ3zrCVC1Dx
+	 wz7vo2UWQtrBKDxzFzT3WLn6OcNaz7zLlA9cpuquSCsz/o7XE+tZ2khJwZxmwSwhRO
+	 iX+eOwpB1YWPDJfOZTzlOWAHg/SQCFsitTKs0FJlwSf4TTCwWxzkkoSO2sC3hvIXw1
+	 MFKKDDH2QycNheIIdP1gVtnaQSqtKHWGTTvg6kT3OOEeK0cMFliPFQ9iJ63CNdVTTZ
+	 AEW9YC32H6Qug==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 34789380821E;
-	Wed,  2 Dec 2026 04:20:14 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id AE8A9380821E;
+	Wed,  2 Dec 2026 04:20:09 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,49 +54,37 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v10 0/2] genetlink: Reject joining multicast groups no
- family owns
+Subject: Re: [PATCH v4] net: ethtool: do not call get_regs() for zero-length
+ dumps
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179618521274.1177297.9955269623305489966.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 04:20:12 +0000
-References: <20261127032246.2886407-1-anilkaushikwireless@gmail.com>
-In-Reply-To: <20261127032246.2886407-1-anilkaushikwireless@gmail.com>
-To: Anil Kaushik <anilkaushikwireless@gmail.com>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, idosch@nvidia.com,
- willemb@google.com, nicolas.dichtel@6wind.com, jacob.e.keller@intel.com,
- jiri@resnulli.us, fw@strlen.de, martineau@kernel.org,
- v3rdant.xiang@gmail.com, aliceryhl@google.com, linux-kernel@vger.kernel.org,
- nhorman@tuxdriver.com, shuah@kernel.org, linux-kselftest@vger.kernel.org
+ <179618520824.1177297.893368562944452137.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 04:20:08 +0000
+References: <20261127072348.5277-1-25031212351@stu.xidian.edu.cn>
+In-Reply-To: <20261127072348.5277-1-25031212351@stu.xidian.edu.cn>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: andrew@lunn.ch, kuba@kernel.org, davem@davemloft.net, edumazet@kernel.org,
+ pabeni@redhat.com, netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ horms@kernel.org, byu@xidian.edu.cn, wencheng@xidian.edu.cn
 
 Hello:
 
-This series was applied to netdev/net.git (main)
+This patch was applied to netdev/net.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Fri, 27 Nov 2026 03:22:44 +0000 you wrote:
-> genl_bind() lets any user join a multicast group ID that no family owns.
-> A family registered later can get that ID, and the socket stays a member
-> without a capability check. Patch 1 makes genl_bind() return -ENOENT for
-> such an ID. Patch 2 adds a selftest for it.
-> 
-> v10:
-> - In the selftest, unload drop_monitor only after the test loaded it,
->   and ignore a missing modprobe, so that a skip cannot become a
->   failure (Sashiko).
-> - Say in the skip message and the commit message that kernels before
->   v6.17 skip the checks, as they have no fixed nsfs inode (Sashiko).
-> - Decode only the membership bytes the kernel copied (Sashiko).
-> - Patch 1 is unchanged.
+On Fri, 27 Nov 2026 15:23:48 +0800 you wrote:
+> ethtool_get_regs() passes the user-supplied regs.len to the driver
+> unchanged, including zero.  A zero-length dump has nothing to fill in,
+> but the driver callback still runs and may use that length for its own
+> I/O.  A zero-length transfer cannot move any data, and some transports
+> report a warning for it, which becomes a denial of service when
+> panic_on_warn is set.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v10,1/2] genetlink: Reject joining multicast groups no family owns
-    https://git.kernel.org/netdev/net/c/6671b690dd5e
-  - [net,v10,2/2] selftests: net: test joining genetlink groups no family owns
-    https://git.kernel.org/netdev/net/c/aa98cde56c48
+  - [v4] net: ethtool: do not call get_regs() for zero-length dumps
+    https://git.kernel.org/netdev/net/c/0d39bf812678
 
 You are awesome, thank you!
 -- 
