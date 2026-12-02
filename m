@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254412;
-	b=wMOGfOSq7t7U85ViFQ4+2SBoqATKhHT0undU/KZoK465jXC4qPb4IH6YMmb7pZfpGu2A
-	 8gCOLP1kHJdqDab7oVmc8K5AcFcF0phcKpOCNMpN48EXLNCUL2HwGw2MvI/tRHiRAmED+
-	 p162A2DbNnfn4h72/bFlKYe48OHcO4TcH1q79hRhC7uRmOi6xEwgBsLnyhoTnI9jBvlyz
-	 jwR6fciFSJhpu2RLNgUKPx/DqZlIpKaO7UV6sQh54Kp87HO23ms1SphwH2lmnoBP1ZBYN
-	 56GMa59uOSDbjpIsc3lZkENz8ib33XRkrxwSTJJ53ttLmia/UYBzKn8xjlilBaA5xbw==
+	t=1796254413;
+	b=qDFpP89tCnEgSJ5ghZRds0d6B2CCVhXchtokrXwqIKVPJDIK6BYvKzW3VUMf0tHZxHry
+	 ZbmxsiF5oFuEAp4XX76hMRpBOJlsCorZVQzOnvHCMCQZS+EojZD5QJ4BUWrfPe8CInqwv
+	 tqN4u8yCDsGg9n3wQdpOVj72dlnl1QHp8SlLC+9JfpA1P/ocodLQ0mzpKhL1Fi+rApBtS
+	 mNwD3uLk3RhR1CwNiXFrjVA4rQi4hagUbSzMsB+9DZoIHqhfEJtdbIXrssNuEaKL+tfTv
+	 WXKaw6jzLbR9b/JlCQ8lQPt9jsQCBqDXVEbG6k4bHB/WoJ5DHBFJE6lBtDSuWkCngqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254412;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254413;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=m6swycl5GbI90d9rZ97gde7qfhiiVFG5ShkQHSsPJPM=;
-	b=1/lJX4EbOetNdfO1dlXNchTjkVxs9hd9RoGzhPKFD3mPf+Q3oeI6K5lARVv7L65oAPOM
-	 zDVTgdathndegrdKXofjy1G6akPsKpqnO1BRR9VkuAUbSt9i0uge8p9AcY9nUxZEnXoZr
-	 3AyeN/p/6K+jomfcJwEtnDYp0vc6mK+PXHt9rfWEzF+UxxRrgakpc+mjXWZJjV5sT6wdZ
-	 vyIOJ6ReS1fkasu1sLNTlJ2JcmpHgXMCSSWwDUqAZABicLt7VOhoaMKD9vUuA00DztM2A
-	 a2wySPcd9+oxg996wr0Vn8bXHWiAPaxqM+URka5IV1dJrVKSOhQv8Q042b0Gruyq7kA==
+	bh=NkW3r5IueYFJSRvesEd5xpPdtpA7T5qTuyho9KH0tYk=;
+	b=zgJ624d9WGGOZUkDo+MQjaGO1AnbAatKPl+O0hIeKkTjbfyB0NvxUmpUjd4W41CuEbzo
+	 VzixeC55jPbLUEChizjeDXUlNHxOMXzpqyCfIZuwHdA/D+aqk+bbCQ2IlY2NgPi++zd3o
+	 4chMHjEJVpE6CXZ4rrDjPVBkY39XkbdZTVoeHn+BnuLKITyrJrByCFSvgyYykRAbTT8g2
+	 uJ/dxdFZIPe1zlqXF5yKU2U6CN+O7Ze8R202JLvTPvSNZUCRHWkM/kB7piwwx11aVEBn7
+	 4Ial2xPA73mrHsXhv95HHVoHSOHrUYVIFgInA2mRrWRgR+Y7NPQVuAivz1WE/PvW01A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kVpsG3Cf;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c9UoSpyj;
 	arc=none smtp.remote-ip=192.198.163.17
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E23AD606A68A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:33:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E23AD606A68A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46618606A6B6
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:33:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46618606A6B6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=kVpsG3Cf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c9UoSpyj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796254412; x=1827790412;
+  t=1796254414; x=1827790414;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=m6swycl5GbI90d9rZ97gde7qfhiiVFG5ShkQHSsPJPM=;
-  b=kVpsG3CfjOIO2cg63CwqlBu96tZEokhpF8bnryn2ohPSjISQyNqLtXrA
-   dIRsHR+abD3BlU6TGgtGUbmyVSY9GFLUVyCAs7toygBIUJPFCbSl6GKa5
-   a2uK97tsYNe4rBlqWwq02qc9HlECGwQmz3to7P+NW8xYHSRd7CvFmm8Cv
-   W22AKo76raQCgedzlvBDYgWgrR+VWqWDjyAaJbNHQlOgcWWZDyczg9CIT
-   A0jTTcBGQBRzQTEBCeAJttgjQyNPOZBqGemL+ejdVGtx2VgmiAMAPry1+
-   H5qKw1PtO8IcsGair7lHcvIOZ2uUBJuyXtwr0uUoGwhlSIe9IzwHi388H
-   w==;
-X-CSE-ConnectionGUID: 1mSUdE37T7u1kM7nl0BK3g==
-X-CSE-MsgGUID: X/Gor46xSYuDBTJMRw067w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203135"
+  bh=NkW3r5IueYFJSRvesEd5xpPdtpA7T5qTuyho9KH0tYk=;
+  b=c9UoSpyjN7Bu4k5lsxKeS6Py8ywPS8bTydOlbkv86DGLsQy2MJgEC75z
+   b8WeDnJ5llIlfiCGSRDGt8NvVHmYqwON68qMxCRgcgBNjC215L4IJDfop
+   YklPkJl/0rOHzGMvDyFO919eIoHmNIDMaXU2klb423Q3drhZ95KRZC3Yl
+   +VHwFd8zkQY6Y3jYamL8yu5as4o+/LQcfGd2ByOQIy05bZJmAp6KeMG/s
+   IPvMqNrD0cNg4kpwesVeL8hp13LMLUAZ/IB/SoXDpjAOj7sOASrwIu5QG
+   u3cFOpPK2khrHZYFJJNbX/pCFvzRZDWT3iP7gubug5xzE20VVqVJ91omj
+   A==;
+X-CSE-ConnectionGUID: W4gTF1HMRQ6lg7Pn9g8LGQ==
+X-CSE-MsgGUID: sm9Teje5QsG2JIYhilTzAw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203168"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203135"
+   d="scan'208";a="5203168"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:29 -0800
-X-CSE-ConnectionGUID: 5eAumEegSdSXBLYmwiOuaw==
-X-CSE-MsgGUID: vEjw2MtZQIW9vx2Qg8Ve4A==
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:30 -0800
+X-CSE-ConnectionGUID: NrtwtrE3R4yTN52UsRva+g==
+X-CSE-MsgGUID: otpXQo8GSNWzKwMKE5otOQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13484048"
+   d="scan'208";a="13484062"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:28 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:29 -0800
 From: Matthew Brost <matthew.brost@intel.com>
 To: intel-xe@lists.freedesktop.org,
 	dri-devel@lists.freedesktop.org
@@ -75,11 +75,10 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
-	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v5 09/36] drm/ttm: Bound page (re)allocation per defragmentation move
-Date: Wed,  2 Dec 2026 15:32:56 -0800
-Message-Id: <20261202233323.3743190-10-matthew.brost@intel.com>
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
+Subject: [PATCH v5 14/36] drm/xe: Track BOs backed at a sub-optimal page order
+Date: Wed,  2 Dec 2026 15:33:01 -0800
+Message-Id: <20261202233323.3743190-15-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -95,34 +94,45 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A defragmentation move reallocates an object's backing at the device's
-beneficial order and harvests whatever the allocator cannot upgrade from
-the old tt. For a very large object this can reallocate (and have the
-driver re-copy) the entire backing in one move, which is expensive and
-can stall concurrent work for an unbounded stretch.
+Add per-device tracking of BOs whose backing TT pages were allocated
+below the pool's beneficial order, as reported by the
+TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag (read via
+ttm_tt_is_beneficial_order_failed()). These BOs are future candidates for
+a defragmentation pass that reallocates their pages at the beneficial
+order.
 
-Add an optional per-move byte budget so a large object can be upgraded in
-slices across successive moves. Plumb a new
-ttm_operation_ctx::defrag_bytes_remaining through to the pool allocator:
-only pages actually (re)allocated at the beneficial order are charged
-against it; pages harvested (borrowed) from defrag_old_tt are free and do
-not count. Once the budget is exhausted the allocator stops upgrading and
-completes the new tt by harvesting the remainder of the old tt as-is,
-marking the tt sub-optimal (TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED) so the
-driver re-queues it and a later move resumes the upgrade. The slices
-already upgraded come back as free already-beneficial harvests on the
-next pass, so each move spends budget only on new forward progress.
+Add a mem.defrag sub-struct (lock, list) to struct
+xe_device and a defrag_link to struct xe_bo, initialised at BO create
+and device init. Membership is updated from xe_bo_move() via
+xe_bo_defrag_update(): a BO is added when it is a populated, needed,
+non-pinned ttm_bo_type_device object flagged
+TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED, and removed otherwise. BOs are also
+removed on pin, on purge, moved to dontneed, and at destroy.
 
-The allocator decrements the budget as it allocates and writes the unused
-remainder back on success, letting the caller compute how many bytes were
-actually spent. A value of 0 means unlimited (upgrade the whole object in
-one move), preserving the previous behaviour. This is only consulted on a
-defragmentation move, i.e. when defrag_old_tt is set.
+Only ttm_bo_type_device BOs are tracked.
+
+Defragmentation is disabled on VF platforms requiring CCS save/restore
+(IS_VF_CCS_NEEDED, a static platform check that, unlike IS_VF_CCS_READY,
+does not change during probe), where reallocating BO backing would
+interfere with CCS metadata migration (currently broken for VF
+migration);
+xe_bo_defrag_supported() gates such BOs out of the tracking list.
 
 v4:
- - Allow suboptimal to be NULL (Niranjana)
- - Reject defrag_bytes_remaining less than zero (Niranjana)
- - Move num_pages outside of loop (Niranjana)
+ - Drop defrag count in favor of only defrag sets reclaim bits
+ - Call xe_bo_defrag_update on CPU fault (Niranjana)
+ - Add comment about dma-resv to __xe_bo_defrag_remove (Niranjana)
+ - Hook pin/unpin tracking into xe_bo_(un)pin_account() so display fb
+   pins are covered (Sashiko)
+ - Leave list membership untouched on a failed move (Sashiko)
+ - Only update on CPU fault when the fault populated the tt, and skip the
+   lock for already-linked BOs (Sashiko)
+ - Gate on static IS_VF_CCS_NEEDED rather than IS_VF_CCS_READY
+v5:
+ - Drop mention of count in commit message (Sashiko)
+ - Try not to contend on defrag list lock on CPU faults (Sashiko)
+ - Make sure FB pin works with defrag (Sashiko)
+ - Only update defrag list on successful move (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -138,235 +148,368 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 103 +++++++++++++++++++++++++++++++--
- include/drm/ttm/ttm_bo.h       |  14 +++++
- 2 files changed, 113 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/xe/xe_bo.c           | 142 ++++++++++++++++++++++++++-
+ drivers/gpu/drm/xe/xe_bo.h           |   1 +
+ drivers/gpu/drm/xe/xe_bo_types.h     |   6 ++
+ drivers/gpu/drm/xe/xe_device.c       |   2 +
+ drivers/gpu/drm/xe/xe_device_types.h |  14 +++
+ drivers/gpu/drm/xe/xe_sriov_vf_ccs.c |  17 +---
+ drivers/gpu/drm/xe/xe_sriov_vf_ccs.h |  23 +++++
+ 7 files changed, 188 insertions(+), 17 deletions(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index c60be4a013f1..79538d776dde 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -92,6 +92,11 @@ struct ttm_pool_dma {
-  * @dma_addr: Pointer to the next tt dma_address entry to populate if any.
-  * @remaining_pages: Remaining pages to populate.
-  * @tt_caching: The requested cpu-caching for the pages allocated.
-+ * @defrag_bytes_remaining: Byte budget for newly (re)allocated pages on a
-+ * defragmentation move, seeded from ttm_operation_ctx::defrag_bytes_remaining.
-+ * Pages harvested (borrowed) from the old tt are free and do not count; once
-+ * this drops to zero the allocator stops upgrading and harvests the remainder.
-+ * On completion it holds the unused budget. 0 means unlimited (no defrag cap).
-  */
- struct ttm_pool_alloc_state {
- 	struct page **pages;
-@@ -99,6 +104,7 @@ struct ttm_pool_alloc_state {
- 	dma_addr_t *dma_addr;
- 	pgoff_t remaining_pages;
- 	enum ttm_caching tt_caching;
-+	s64 defrag_bytes_remaining;
- };
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index ff5610ba4b74..98c0b32e9543 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -585,6 +585,9 @@ static void xe_bo_account_unpin(struct xe_bo *bo)
+ 		xe_ttm_tt_account_add(xe, bo->ttm.ttm);
+ }
+ 
++static void xe_bo_defrag_update(struct xe_bo *bo);
++static void xe_bo_defrag_remove(struct xe_bo *bo);
++
+ /**
+  * xe_bo_pin_account() - Pin a bo and account its pages for the shrinker
+  * @bo: The buffer object to pin.
+@@ -598,6 +601,7 @@ void xe_bo_pin_account(struct xe_bo *bo)
+ {
+ 	ttm_bo_pin(&bo->ttm);
+ 	xe_bo_account_pin(bo);
++	xe_bo_defrag_remove(bo);
+ }
  
  /**
-@@ -796,6 +802,7 @@ static void ttm_pool_alloc_state_init(const struct ttm_tt *tt,
- 	alloc->dma_addr = tt->dma_address;
- 	alloc->remaining_pages = tt->num_pages;
- 	alloc->tt_caching = tt->caching;
-+	alloc->defrag_bytes_remaining = 0;
+@@ -612,6 +616,7 @@ void xe_bo_unpin_account(struct xe_bo *bo)
+ {
+ 	xe_bo_account_unpin(bo);
+ 	ttm_bo_unpin(&bo->ttm);
++	xe_bo_defrag_update(bo);
  }
  
- /*
-@@ -910,8 +917,13 @@ static int ttm_pool_harvest_page(struct ttm_tt *old_tt, unsigned int order,
- static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
- 				      struct ttm_tt *old_tt, pgoff_t off,
- 				      pgoff_t *cursor,
--				      struct ttm_pool_alloc_state *alloc)
-+				      struct ttm_pool_alloc_state *alloc,
-+				      bool *suboptimal)
- {
-+	unsigned int beneficial = ttm_pool_beneficial_order(pool);
-+	pgoff_t bnr = 1UL << beneficial;
-+	pgoff_t num_pages = off + alloc->remaining_pages;
-+
- 	/*
- 	 * @off is always an old-tt chunk head here, never a tail page. This
- 	 * holds because:
-@@ -936,6 +948,20 @@ static int ttm_pool_harvest_remaining(struct ttm_pool *pool,
- 			return order;
- 		nr = 1UL << order;
+ static void update_global_total_pages(struct ttm_device *ttm_dev,
+@@ -1112,6 +1117,7 @@ void xe_bo_set_purgeable_state(struct xe_bo *bo,
  
-+		/*
-+		 * Only report a sub-optimal backing when a chunk we cannot
-+		 * upgrade (out of budget/prealloc) sits in a beneficial-order
-+		 * aligned region that fully fits in the tt: that region could
-+		 * have been upgraded with more budget. A chunk below the
-+		 * beneficial order is expected for the unaligned tail (the last
-+		 * partial beneficial-order region) and for already beneficial-
-+		 * order harvests - neither leaves real defrag work, so they must
-+		 * not flag the tt for re-queue.
-+		 */
-+		if (suboptimal && beneficial && order < beneficial &&
-+		    round_down(off, bnr) + bnr <= num_pages)
-+			*suboptimal = true;
-+
- 		r = ttm_pool_harvest_page(old_tt, order, off, alloc);
- 		if (r)
- 			return r;
-@@ -978,6 +1004,7 @@ struct ttm_pool_alloc_iter {
- 	struct ttm_tt *defrag_old_tt;
- 	unsigned int beneficial_order;
- 	gfp_t gfp_flags;
-+	bool defrag_capped;
+ 	bo->purgeable.state = new_state;
+ 	xe_bo_set_purgeable_shrinker(bo, new_state);
++	xe_bo_defrag_update(bo);
+ }
  
- 	/* Mutated as the loop walks the orders. */
- 	unsigned int order;
-@@ -989,6 +1016,44 @@ struct ttm_pool_alloc_iter {
- 	struct page *p;
- };
+ /**
+@@ -1161,6 +1167,115 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
+ 	return 0;
+ }
  
-+/*
-+ * Defrag move budget exhausted: the upgrade can make no further progress this
-+ * pass. Snapshot @defrag_capped is set only when a byte budget was in force at
-+ * entry.
++/**
++ * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
++ * @xe: The xe device
++ *
++ * Initialize the list and lock used to track BOs whose backing TT
++ * pages were allocated at a sub-optimal order.
 + */
-+static bool ttm_pool_iter_defrag_exhausted(const struct ttm_pool_alloc_iter *it)
++void xe_bo_defrag_init_early(struct xe_device *xe)
 +{
-+	if (!it->defrag_old_tt)
-+		return false;
-+
-+	return it->defrag_capped && it->alloc->defrag_bytes_remaining <= 0;
++	spin_lock_init(&xe->mem.defrag.lock);
++	INIT_LIST_HEAD(&xe->mem.defrag.list);
 +}
 +
 +/*
-+ * Complete the new tt by harvesting the rest of the old tt as-is (borrowing its
-+ * pages, including any still below beneficial order). Never fall back to in-lock
-+ * reclaim for the shortfall - that would reintroduce the stall we preallocated
-+ * to avoid. Only re-queue (flag) the tt when the harvested remainder is
-+ * genuinely sub-optimal; if every remaining old chunk was already at beneficial
-+ * order the move fully upgraded the object.
++ * xe_bo_defrag_supported() - Whether background defragmentation is usable
++ * @xe: xe device instance
++ *
++ * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
++ * platform that requires CCS save/restore this interacts badly with CCS
++ * metadata migration (which is currently broken for VF migration), so disable
++ * it there: gate BOs out of the defrag list and skip the up-front reclaim
++ * backoff that assumes a later in-place upgrade. This is a static platform
++ * check so the answer can't change during probe, after BOs have been
++ * allocated or tracked.
 + */
-+static int ttm_pool_iter_harvest_rest(struct ttm_pool_alloc_iter *it)
++static bool xe_bo_defrag_supported(struct xe_device *xe)
 +{
-+	pgoff_t off = it->tt->num_pages - it->alloc->remaining_pages;
-+	bool suboptimal = false;
-+	int r;
-+
-+	r = ttm_pool_harvest_remaining(it->pool, it->defrag_old_tt, off,
-+				       &it->old_cursor, it->alloc, &suboptimal);
-+	if (r)
-+		return r;
-+
-+	if (suboptimal)
-+		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
-+
-+	return 0;
++	return !IS_VF_CCS_NEEDED(xe);
 +}
 +
- /*
-  * Defrag move: reuse an already beneficial-order chunk from the old tt at this
-  * offset rather than reallocating it. Harvest whatever order the old chunk has
-@@ -1096,7 +1161,7 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
- 			r = ttm_pool_harvest_remaining(it->pool,
- 						       it->defrag_old_tt, off,
- 						       &it->old_cursor,
--						       it->alloc);
-+						       it->alloc, NULL);
- 			if (r)
- 				return r;
- 
-@@ -1157,6 +1222,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		gfp_flags |= GFP_HIGHUSER;
- 
- 	it.gfp_flags = gfp_flags;
-+	it.defrag_capped = it.defrag_old_tt && alloc->defrag_bytes_remaining > 0;
- 
- 	/*
- 	 * Keep chunks self-aligned (an order-k chunk at a 2^k-aligned offset):
-@@ -1172,6 +1238,18 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	for (it.order = ttm_pool_alloc_find_order(start_order, alloc);
- 	     alloc->remaining_pages;
- 	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
-+		/*
-+		 * Out of defrag budget: harvest the rest of the old tt as-is and
-+		 * stop (the tt is re-queued if the remainder is still
-+		 * sub-optimal).
-+		 */
-+		if (ttm_pool_iter_defrag_exhausted(&it)) {
-+			r = ttm_pool_iter_harvest_rest(&it);
-+			if (r)
-+				goto error_free_all;
-+			break;
-+		}
++static bool xe_bo_needs_defrag(struct xe_bo *bo)
++{
++	struct ttm_buffer_object *ttm_bo = &bo->ttm;
++	struct ttm_tt *tt = ttm_bo->ttm;
 +
- 		/* Reuse an already beneficial-order chunk from the old tt. */
- 		r = ttm_pool_iter_reuse_old(&it);
- 		if (r < 0)
-@@ -1202,6 +1280,15 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 				goto error_free_all;
- 		}
- 
-+		/*
-+		 * Charge a newly (re)allocated chunk against the defrag move
-+		 * budget. Harvested chunks borrow the old tt's pages for free
-+		 * and never reach here.
-+		 */
-+		if (it.defrag_capped)
-+			alloc->defrag_bytes_remaining -=
-+				(s64)(1UL << it.order) << PAGE_SHIFT;
++	xe_bo_assert_held(bo);
 +
- 		it.alloc_count++;
++	return xe_bo_defrag_supported(xe_bo_device(bo)) &&
++		ttm_bo->type == ttm_bo_type_device && tt &&
++		!xe_bo_madv_is_dontneed(bo) &&
++		ttm_tt_is_populated(tt) &&
++		ttm_tt_is_beneficial_order_failed(tt) &&
++		ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT &&
++		!xe_bo_is_pinned(bo);
++}
++
++static void xe_bo_defrag_add(struct xe_bo *bo)
++{
++	struct xe_device *xe = xe_bo_device(bo);
++
++	xe_bo_assert_held(bo);
++	xe_assert(xe, xe_bo_needs_defrag(bo));
++
++	/*
++	 * Under the dma-resv lock only the dying-BO path in the worker can
++	 * unlink @bo without it, so an already-linked BO needs no locking.
++	 */
++	if (!list_empty(&bo->defrag_link))
++		return;
++
++	scoped_guard(spinlock, &xe->mem.defrag.lock) {
++		if (list_empty(&bo->defrag_link))
++			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
++	}
++}
++
++static void __xe_bo_defrag_remove(struct xe_bo *bo)
++{
++	struct xe_device *xe = xe_bo_device(bo);
++
++	/*
++	 * dma-resv optional version, should only be directly when BO being
++	 * destroyed
++	 */
++
++	guard(spinlock)(&xe->mem.defrag.lock);
++	if (!list_empty(&bo->defrag_link))
++		list_del_init(&bo->defrag_link);
++}
++
++static void xe_bo_defrag_remove(struct xe_bo *bo)
++{
++	xe_bo_assert_held(bo);
++
++	if (list_empty(&bo->defrag_link))
++		return;
++
++	__xe_bo_defrag_remove(bo);
++}
++
++/**
++ * xe_bo_defrag_update() - Update defrag list membership for a BO
++ * @bo: The buffer object
++ *
++ * Add @bo to the device defrag list when it is a ttm_bo_type_device BO resident
++ * in XE_PL_TT with a populated TT whose pages were allocated at a sub-optimal
++ * order (ttm_tt_is_beneficial_order_failed()) and it isn't pinned. Otherwise
++ * ensure it is removed from the list.
++ */
++static void xe_bo_defrag_update(struct xe_bo *bo)
++{
++	xe_bo_assert_held(bo);
++
++	if (xe_bo_needs_defrag(bo))
++		xe_bo_defrag_add(bo);
++	else
++		xe_bo_defrag_remove(bo);
++}
++
+ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 		      struct ttm_operation_ctx *ctx,
+ 		      struct ttm_resource *new_mem,
+@@ -1413,6 +1528,14 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
+ 	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
+ 		bo->lru_stamp = jiffies;
+ 
++	/*
++	 * On failure TTM restores the BO's previous backing (for a defrag move
++	 * only after we return, while bo->ttm is still the new tt), so leave
++	 * the defrag list membership untouched.
++	 */
++	if (!ret)
++		xe_bo_defrag_update(bo);
++
+ 	return ret;
+ }
+ 
+@@ -1529,6 +1652,15 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
+ 	if (lret > 0) {
+ 		xe_ttm_tt_account_subtract(xe, bo->ttm);
+ 		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
++
++		/*
++		 * The pages are gone, so a tracked BO no longer needs defrag.
++		 * This shrinker purge path frees pages without going through
++		 * xe_bo_move(), so drop any stale defrag list entry here. Ghost
++		 * bos are never tracked, so guard for real xe bos.
++		 */
++		if (xe_bo_is_xe_bo(bo))
++			xe_bo_defrag_remove(ttm_to_xe_bo(bo));
  	}
  
-@@ -1251,14 +1338,22 @@ int ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 		   struct ttm_operation_ctx *ctx)
- {
- 	struct ttm_pool_alloc_state alloc;
-+	int ret;
+ 	return lret;
+@@ -2171,6 +2303,8 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
+ 		list_del(&bo->vram_userfault_link);
+ 	mutex_unlock(&xe->mem_access.vram_userfault.lock);
  
--	if (WARN_ON(ttm_tt_is_backed_up(tt)))
-+	if (WARN_ON(ttm_tt_is_backed_up(tt)) ||
-+	    WARN_ON(ctx->defrag_bytes_remaining < 0))
- 		return -EINVAL;
- 
- 	tt->page_flags &= ~TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
- 	ttm_pool_alloc_state_init(tt, &alloc);
-+	alloc.defrag_bytes_remaining = ctx->defrag_bytes_remaining;
++	__xe_bo_defrag_remove(bo);
 +
-+	ret = __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
-+
-+	/* Report the unused defrag budget back to the caller. */
-+	ctx->defrag_bytes_remaining = alloc.defrag_bytes_remaining;
- 
--	return __ttm_pool_alloc(pool, tt, ctx, &alloc, NULL);
-+	return ret;
+ 	kfree(bo);
  }
- EXPORT_SYMBOL(ttm_pool_alloc);
  
-diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
-index 22d12fea6f3c..4ab67d6a926e 100644
---- a/include/drm/ttm/ttm_bo.h
-+++ b/include/drm/ttm/ttm_bo.h
-@@ -223,6 +223,20 @@ struct ttm_operation_ctx {
- 	 * NULL for non-defrag operations.
- 	 */
- 	struct ttm_tt *defrag_old_tt;
+@@ -2245,9 +2379,14 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
+ 	int err = 0;
+ 
+ 	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
++		bool populated = tbo->ttm && ttm_tt_is_populated(tbo->ttm);
++
+ 		err = xe_bo_wait_usage_kernel(bo, ctx);
+-		if (!err)
++		if (!err) {
+ 			err = ttm_bo_populate(&bo->ttm, ctx);
++			if (!err && !populated)
++				xe_bo_defrag_update(bo);
++		}
+ 	} else if (should_migrate_to_smem(bo)) {
+ 		xe_assert(xe_bo_device(bo), bo->flags & XE_BO_FLAG_SYSTEM);
+ 		err = xe_bo_migrate(bo, XE_PL_TT, ctx, exec);
+@@ -2689,6 +2828,7 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
+ 	bo->ttm.base.funcs = &xe_gem_object_funcs;
+ 	bo->ttm.priority = XE_BO_PRIORITY_NORMAL;
+ 	INIT_LIST_HEAD(&bo->pinned_link);
++	INIT_LIST_HEAD(&bo->defrag_link);
+ #ifdef CONFIG_PROC_FS
+ 	INIT_LIST_HEAD(&bo->client_link);
+ #endif
+diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
+index 6a1ae07d2904..4ec3a2dbaf68 100644
+--- a/drivers/gpu/drm/xe/xe_bo.h
++++ b/drivers/gpu/drm/xe/xe_bo.h
+@@ -231,6 +231,7 @@ void xe_bo_unpin_external(struct xe_bo *bo);
+ void xe_bo_unpin(struct xe_bo *bo);
+ void xe_bo_pin_account(struct xe_bo *bo);
+ void xe_bo_unpin_account(struct xe_bo *bo);
++void xe_bo_defrag_init_early(struct xe_device *xe);
+ int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
+ 		   struct drm_exec *exec);
+ 
+diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
+index beae25d3ad4b..dc5b12316bf0 100644
+--- a/drivers/gpu/drm/xe/xe_bo_types.h
++++ b/drivers/gpu/drm/xe/xe_bo_types.h
+@@ -78,6 +78,12 @@ struct xe_bo {
+ 	struct ttm_bo_kmap_obj kmap;
+ 	/** @pinned_link: link to present / evicted list of pinned BO */
+ 	struct list_head pinned_link;
 +	/**
-+	 * @defrag_bytes_remaining: Byte budget for newly allocated pages during
-+	 * a defragmentation move. Only pages that are actually (re)allocated at
-+	 * the beneficial order count against it; pages harvested (borrowed) from
-+	 * @defrag_old_tt are free and do not. When the budget is exhausted the
-+	 * pool allocator stops upgrading and completes the new tt by harvesting
-+	 * the remainder of @defrag_old_tt, marking the tt sub-optimal so the
-+	 * driver can resume on a later pass. The allocator decrements this as it
-+	 * allocates, so on return it holds the unused budget (which the caller
-+	 * can use to compute how many bytes were spent). A value of 0 means
-+	 * unlimited (upgrade the whole object). Only consulted when
-+	 * @defrag_old_tt is set.
++	 * @defrag_link: link into @xe_device.mem.defrag.list for BOs whose
++	 * backing TT pages were allocated at a sub-optimal order. Protected by
++	 * @xe_device.mem.defrag.lock.
 +	 */
-+	s64 defrag_bytes_remaining;
++	struct list_head defrag_link;
+ #ifdef CONFIG_PROC_FS
  	/**
- 	 * @resv: Reservation object to be used together with
- 	 * @allow_res_evict.
+ 	 * @client: @xe_drm_client which created the bo
+diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
+index 781324ef950d..67d648833030 100644
+--- a/drivers/gpu/drm/xe/xe_device.c
++++ b/drivers/gpu/drm/xe/xe_device.c
+@@ -549,6 +549,8 @@ int xe_device_init_early(struct xe_device *xe)
+ 	if (err)
+ 		return err;
+ 
++	xe_bo_defrag_init_early(xe);
++
+ 	xe->preempt_fence_wq = alloc_ordered_workqueue("xe-preempt-fence-wq",
+ 						       WQ_MEM_RECLAIM);
+ 	xe->rebind_wq = alloc_workqueue("xe-rebind-wq", WQ_UNBOUND, 0);
+diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+index f00fc544d21c..0d09cb5bd2d5 100644
+--- a/drivers/gpu/drm/xe/xe_device_types.h
++++ b/drivers/gpu/drm/xe/xe_device_types.h
+@@ -324,6 +324,20 @@ struct xe_device {
+ 		 */
+ 		atomic_long_t dma_mapped_pages_svm[NR_PAGE_ORDERS];
+ #endif
++		/**
++		 * @mem.defrag: Tracking of BOs whose backing TT pages were
++		 * allocated at a sub-optimal (smaller than beneficial) order.
++		 *
++		 * Such BOs are candidates for a future defragmentation pass that
++		 * tries to reallocate their pages at the device's beneficial
++		 * order. Only ttm_bo_type_device BOs are tracked.
++		 */
++		struct {
++			/** @mem.defrag.lock: Protects @mem.defrag.list. */
++			spinlock_t lock;
++			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
++			struct list_head list;
++		} defrag;
+ 	} mem;
+ 
+ 	/** @sriov: device level virtualization data */
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
+index a54138461f44..40ede31107dc 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
++++ b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
+@@ -272,21 +272,6 @@ int xe_sriov_vf_ccs_register_context(struct xe_device *xe)
+ 	return err;
+ }
+ 
+-/*
+- * Whether GuC requires CCS copy BBs for VF migration.
+- * @xe: the &xe_device instance.
+- *
+- * Only selected platforms require VF KMD to maintain CCS copy BBs and linked LRCAs.
+- *
+- * Return: true if VF driver must participate in the CCS migration, false otherwise.
+- */
+-static bool vf_migration_ccs_bb_needed(struct xe_device *xe)
+-{
+-	xe_assert(xe, IS_SRIOV_VF(xe));
+-
+-	return !IS_DGFX(xe) && xe_device_has_flat_ccs(xe);
+-}
+-
+ /*
+  * Check for disable migration due to no CCS BBs support in GuC FW.
+  * @xe: the &xe_device instance.
+@@ -345,7 +330,7 @@ int xe_sriov_vf_ccs_init(struct xe_device *xe)
+ 	xe_assert(xe, IS_SRIOV_VF(xe));
+ 
+ 	if (!xe_sriov_vf_migration_supported(xe) ||
+-	    !vf_migration_ccs_bb_needed(xe) ||
++	    !xe_sriov_vf_ccs_needed(xe) ||
+ 	    !vf_migration_ccs_bb_support_check(xe))
+ 		return 0;
+ 
+diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
+index e1034d852104..572cd2c42702 100644
+--- a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
++++ b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
+@@ -34,4 +34,27 @@ static inline bool xe_sriov_vf_ccs_ready(struct xe_device *xe)
+ 	IS_SRIOV_VF(xe__) && xe_sriov_vf_ccs_ready(xe__); \
+ 	})
+ 
++/**
++ * xe_sriov_vf_ccs_needed() - Whether GuC requires CCS copy BBs for VF migration
++ * @xe: the &xe_device instance.
++ *
++ * Only selected platforms require VF KMD to maintain CCS copy BBs and linked
++ * LRCAs. Unlike xe_sriov_vf_ccs_ready(), this is a static platform property,
++ * valid from probe onwards and independent of whether CCS save/restore was
++ * actually set up.
++ *
++ * Return: true if VF driver must participate in the CCS migration, false
++ * otherwise.
++ */
++static inline bool xe_sriov_vf_ccs_needed(struct xe_device *xe)
++{
++	xe_assert(xe, IS_SRIOV_VF(xe));
++	return !IS_DGFX(xe) && xe->info.has_flat_ccs;
++}
++
++#define IS_VF_CCS_NEEDED(xe) ({ \
++	struct xe_device *xe__ = (xe); \
++	IS_SRIOV_VF(xe__) && xe_sriov_vf_ccs_needed(xe__); \
++	})
++
+ #endif
 -- 
 2.34.1
 
