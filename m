@@ -1,80 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238031;
-	b=yUpt1sYD/p7nr/d4VcempcG7xj9SRWxSD7QfnmOvtlSMaXhzNzpBVwayg+wmyMTdiJCc
-	 0KrpOC2Ok3+n0LbuKYY/k9IsVwNeVyFgh4vaE7eIlk2s/G4afHjY5lVP6NoyuP/OSoKK/
-	 HCF5Sa3Js0o7iycj5J0rKOZkLLOmcG453nzlWgjO77uxt/7NXJmlGPoc4r2o/iLE4Ls3v
-	 ME0nO9KebuoZkk0Zoar43wKmsHivG8hPDhERfKB+0eXdbq3KA3JxT3s5QNUv2x7UrHbNr
-	 VcWtgKybPBrCimpcRW6zgX4GoHgYFyyMjml6IIqreRMoJjEQp/uy9ejYbzczPZWAgZw==
+	t=1796238080;
+	b=44MMi1IBHwgec40g/9Bmheh+U5yOWY+vucQ4IHm0gXz6XqMbMtEJ6qqQjitCDIm8hBBZ
+	 zNXvsdWDCRp7M+oJvqR3dIz/Q8kTP1jsRGzSoyThmHnu+D6CT83Hx7cNKhgwX05T6rGMh
+	 Y6TNGgVg2ZNyYW5dA7Hje9v8Lq/X15HwfiGodpuwxiHGee0rqpMwmm/xbcwEzrwe/Pk0I
+	 jLEfIrSgMWhwmJI3xy79U6pxTjzOud49kZjKN7r6rxaXhwxJZ32wnpemVUtRADroZVc+k
+	 dNjPkoCb5JQ7zgfVB0ty2B2Pzp46f4Jdn08a7lY3Pdl+M9VpeiXHsBApjv/FsWZq6rw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238031;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=OHAt7TuuTklri+IMHsVyWdcso8toHileBdNzm6qY0Dg=;
-	b=WMmbeblIFlpxbeOv51zrNSYtZlw7MOVjVd80vO2GYwxhcc/nQRP8wKSfN4Y4eg1Puv8F
-	 5T55hZSrsUXeVCkm6AshtQe7cAe/37W7ZlMarx0XWD52r3GUjfJ6xihbp+P2IwGPPaoUY
-	 qagnZGYT4jfJXCGh/XAzguuE/zoS2msOars8cP60HUpIf6kl4EVxK7GJgYWYrtVPLOrW1
-	 KI913BA7V6Q1zo874xtPdQXSCGI0CSv2YJgQzqLsGRMqxxPrzvDYx1E+WM+TAO0CyXIj3
-	 ikLZ+aJ6APMQuFdJ2RVfpVqe157fUGxZY69P372NZOKfiNh4oNRrXR/xpRH25LXnyQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238080;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
+	b=AOJ89Lv3SOhMUa1Ankl4vzTbhocZ0PITwsizFOZ0lIdnXsYduzlmHDDYkvVerkgsaW1l
+	 y7sqEhiBR/WQtewNXL6xm35xQFHvOOdPJCQNNOqsRohBsYoWDTWdeuXByyok4vltCyt/S
+	 M3S7Gu1UAAVpqc6XLx7HmIDiVT3Y3IHM3nD4dv2non1PstaKtA+Wb56qFFDI1hHCFOzwb
+	 sfbONV8DI3uHFqLj+qPTDvtqkcwqqtHoGsYxeE70UGVjx41jMbSIiwpPjhKgmJeDDV/G4
+	 GII997vY1ay0Y5iEfAU4x+vptj+jt4GxfCrSVejPfEid88/WaS6F3pFS96nukAwhaQQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DYafc1aI;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ihzy5sD/";
+	arc=none smtp.remote-ip=209.85.208.182
+Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B5E0606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:00:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B5E0606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D213F606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:01:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D213F606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DYafc1aI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796238030;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=OHAt7TuuTklri+IMHsVyWdcso8toHileBdNzm6qY0Dg=;
-	b=DYafc1aIIsiNveKhny0FsydBY1wO+Ag+NFcZtTNPUC8ImMkon1o8FjbzXKZN7xm8+2iTaZ
-	VNqQwgUTub9cvvkfhJhv/RJ7sHLiKF4yOyC9kRrMl0n7YDRReVPWNhIWWyPbnKEFhsx277
-	dDjRJ7BX6uL4T2QbyFr1fDPvnXPsnJ8=
-Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-111-ByPmiu33OeyhHFKMePq2aQ-1; Wed,
- 2 Dec 2026 19:00:25 +0000
-X-MC-Unique: ByPmiu33OeyhHFKMePq2aQ-1
-X-Mimecast-MFC-AGG-ID: ByPmiu33OeyhHFKMePq2aQ_1796238024
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 3F98018736B8;
-	Wed,  2 Dec 2026 19:00:24 +0000 (UTC)
-Received: from llong-thinkpadp16vgen1.rmtusnh.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 94A1D7DE;
-	Wed,  2 Dec 2026 19:00:22 +0000 (UTC)
-From: Waiman Long <longman@redhat.com>
-To: Bjorn Helgaas <bhelgaas@google.com>
-Cc: linux-pci@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ihzy5sD/
+Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so107897291fa.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:01:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796238078; x=1796842878; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
+        b=Ihzy5sD/ei3axl8BAnhnchBIpfxRs88RgAm1TZTgiXln06eVSsumxwJsJe6qeaKq/j
+         xBfUSHCQr4Ozf4uC0xakUy6VcfXBsIOH+fK1UYsNIw2V0uPluycSYpBw9lVZPforw2Dk
+         zWlv77G9E67wOXiDIMpzBsh/ZY1Qa1fRlPUZ8dP80jyS/Ki4IRtvn8IVBhRHAgF9axLD
+         4zhqaE7qvY/3cQXVLdvPaT6E/CTgQ78Z/gEE9AV3dv0DvLUSv37ba4rsMbf0pF3c1tD4
+         i+rIQMkJaDRRYLSdPpVlFHZLraYZBh4zMx1k5jUv+9Zi43yLpKnIZiT7B4ikhU6jNfHu
+         OMkg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796238078; x=1796842878;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
+        b=ZQ0FSHSnG93WfgHKlz8L+SYZKQhD/u8U85BXuGKgoErY9nFL//CN8wuhKJm9GS+PQk
+         8FulKICaulYf+DHraeT6/BQTW/yLwq2b02mHCenr1oFawWIWM7GdLoYqGjSwil8t7VeB
+         R7MOlYoEvsFWqBAIQelMddHb080Jq+D5wGALho47KBxBk3hzRIMpMOs/Deh6BqJ7fKZd
+         HdPZekvHXhv8u1X8V4aqE7MnNTOQcJZwS+GSfynhC0750F110bar2y3XnftegjDVFGOo
+         e2AKHgjsG9fno/CV2op9N776o5dovqVheTfQ5uQqi8ysYSiONyvIJDe4JdS3xd2bA50L
+         1RVQ==
+X-Forwarded-Encrypted: i=1; AL+hErHLS2CLMmaU2eGHPNzCeSojDppUOfw51GhzYEeS9sH3MkwmTraf+ddKN/X7bH8jiF3sexrFaDay4x3dTpQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8jECYpjFcPnqdQ1Ys2A1A2g/+w2vlm7wbNKjgAqyC3kzr3j5HX
+	3+Ib19QL4D0KMvdX56zzzvozwErRGurzhq9Xs10wlr1kQ6AVJWaPGTuA
+X-Gm-Gg: AZFdTZcm339+97UkY7A4ItsqOC+R1qoEdLCqd8Ef1ucvZHbYlYMYjUIQHeVAhwUAd1/
+	E5KTjJ4m3FCvrs0eQNKRT3lmDP+0mQeqOfUmATpl6WZ89OUxhWL1KHhqB1U3z/oMWwMg4eN3gxq
+	zQuEtsEhXml0kA1UJfLF5lQEq7bnBhCdf/AZFNPTpd/0z6JtfLTy481uKpbERrO1UNBJqOanl1f
+	NmX6tkwWrQVmVhIOkp8BKb71WP7Rp7IeZ+7ODCRl+are0WLh4aW4m1qz55KEIXOER2AchEVqKa9
+	MF1laUSDS0//Id97XuECIwn8ywiVKMWKNtLBWxEacknJ6CcM0VWY7GbMXn2lbrecFtO9wXnAUGe
+	MopjAwf2jczLaYHabGgOFoDHL1NfXnB0RjBtGNZEWLAKhYusZFExPn9hgg6oLP8VFcyI3kx/yII
+	5CXwSnKdM37uGRJvjTnKWD1stZ0/DVT4V98QjK50WVhNv23wcZB0JxhO+49jfweTOGelZCPiHtw
+	Jpyq8fYKDkiTMPkVGUo8DZbPfiaXSbSj4/vXeCc6Cj7PejjticVUaMfJ3GkXtGUSIcneDFQdJtI
+	4gQdzz190k/rAOu2S0jBYoMec285HkYm
+X-Received: by 2002:a05:651c:a1ab:b0:3ae:7dfe:c212 with SMTP id 38308e7fff4ca-3ae7fa07f62mr113900801fa.17.1796238077845;
+        Wed, 02 Dec 2026 11:01:17 -0800 (PST)
+Received: from archlinux ([109.95.34.84])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae80536a6asm104851871fa.26.2026.12.02.11.01.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 11:01:17 -0800 (PST)
+From: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+To: gregkh@linuxfoundation.org,
+	vaibhav.sr@gmail.com,
+	mgreer@animalcreek.com,
+	johan@kernel.org,
+	elder@kernel.org
+Cc: greybus-dev@lists.linaro.org,
+	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tejun Heo <tj@kernel.org>,
-	Jinhui Guo <guojinhui.liam@bytedance.com>,
-	Waiman Long <longman@redhat.com>
-Subject: [PATCH RESEND v4 1/2] PCI: Suppress false positive lockdep warning in pci_call_probe()
-Date: Wed,  2 Dec 2026 14:00:06 -0500
-Message-ID: <20261202190007.1852337-2-longman@redhat.com>
-In-Reply-To: <20261202190007.1852337-1-longman@redhat.com>
-References: <20261202190007.1852337-1-longman@redhat.com>
+	Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+Subject: [PATCH] staging: greybus: audio: add missing newlines to sysfs_emit()
+Date: Wed,  2 Dec 2026 21:00:48 +0200
+Message-ID: <20261202190048.30966-1-andrii2014hatsuk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,86 +101,74 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
 
-local_pci_probe() and hence pci_call_probe() can be called recursively,
-e.g. when vmd_probe() calls .probe() for devices in the new hierarchy
-below VMD or a PF .probe() enables VFs and calls .probe() for them. If
-the recursive calls are done indirectly via workqueue kworker, a lockdep
-recursive warning like the following can be produced.
+Sysfs show callbacks should return values terminated with a newline.
+Add missing trailing newlines to sysfs_emit() formats in
+audio_manager_module.c, as reported by checkpatch.pl.
 
-  ============================================
-  WARNING: possible recursive locking detected
-  7.1.0-rc6-test+ #1 Not tainted
-  --------------------------------------------
-  kworker/52:1/1593 is trying to acquire lock:
-  ffffc9001498f708 ((work_completion)(&arg.work)){+.+.}-{0:0}, at: start_flush_work+0x3e9/0x9a0
-
-  but task is already holding lock:
-  ffffc9001498fd10 ((work_completion)(&arg.work)){+.+.}-{0:0}, at: process_one_work+0xd4c/0x1390
-
-  other info that might help us debug this:
-   Possible unsafe locking scenario:
-
-         CPU0
-         ----
-    lock((work_completion)(&arg.work));
-    lock((work_completion)(&arg.work));
-
-   *** DEADLOCK ***
-
-This is a false positive warning due to the limitation on the number
-of distinct lockdep keys allowed. The same lockdep key is used when the
-INIT_WORK_ONSTACK() macro is called in pci_call_probe(). So when a work
-function queued by pci_call_probe() calls into pci_call_probe() again
-and another work function is queued and flushed, the lockdep warning
-will be displayed. This can be suppressed by registering a dynamic key
-and used it whenever the current task is a wq kworker.
-
-Dynamic lockdep keys are limited finite resources and they should be
-used only when really necessary.
-
-Signed-off-by: Waiman Long <longman@redhat.com>
+Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
 ---
- drivers/pci/pci-driver.c | 17 ++++++++++++++++-
- 1 file changed, 16 insertions(+), 1 deletion(-)
+ drivers/staging/greybus/audio_manager_module.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/drivers/pci/pci-driver.c b/drivers/pci/pci-driver.c
-index 2748ca22e9cf..57c52dd292ea 100644
---- a/drivers/pci/pci-driver.c
-+++ b/drivers/pci/pci-driver.c
-@@ -417,8 +417,21 @@ static int pci_call_probe(struct pci_driver *drv, struct pci_dev *dev,
- 		error = local_pci_probe(&ddi);
- 	} else {
- 		struct pci_probe_arg arg = { .ddi = &ddi };
-+		struct lock_class_key key;
-+
-+		/*
-+		 * A nested pci_call_probe() via a work func will produce a
-+		 * false positive lockdep recursive locking warning. Use
-+		 * lockdep_register_key() to provision a dynamic key to
-+		 * suppress this warning when the current task is a wq kworker.
-+		 */
-+		if (current->flags & PF_WQ_WORKER) {
-+			lockdep_register_key(&key);
-+			INIT_WORK_ONSTACK_KEY(&arg.work, local_pci_probe_callback, &key);
-+		} else {
-+			INIT_WORK_ONSTACK(&arg.work, local_pci_probe_callback);
-+		}
+diff --git a/drivers/staging/greybus/audio_manager_module.c b/drivers/staging/greybus/audio_manager_module.c
+index dc90cc2d2..5737f2a32 100644
+--- a/drivers/staging/greybus/audio_manager_module.c
++++ b/drivers/staging/greybus/audio_manager_module.c
+@@ -75,7 +75,7 @@ static void gb_audio_module_release(struct kobject *kobj)
+ static ssize_t gb_audio_module_name_show(struct gb_audio_manager_module *module,
+ 					 struct gb_audio_manager_module_attribute *attr, char *buf)
+ {
+-	return sysfs_emit(buf, "%s", module->desc.name);
++	return sysfs_emit(buf, "%s\n", module->desc.name);
+ }
  
--		INIT_WORK_ONSTACK(&arg.work, local_pci_probe_callback);
- 		/*
- 		 * The target election and the enqueue of the work must be within
- 		 * the same RCU read side section so that when the workqueue pool
-@@ -445,6 +458,8 @@ static int pci_call_probe(struct pci_driver *drv, struct pci_dev *dev,
- 		}
+ static struct gb_audio_manager_module_attribute gb_audio_module_name_attribute =
+@@ -84,7 +84,7 @@ static struct gb_audio_manager_module_attribute gb_audio_module_name_attribute =
+ static ssize_t gb_audio_module_vid_show(struct gb_audio_manager_module *module,
+ 					struct gb_audio_manager_module_attribute *attr, char *buf)
+ {
+-	return sysfs_emit(buf, "%d", module->desc.vid);
++	return sysfs_emit(buf, "%d\n", module->desc.vid);
+ }
  
- 		destroy_work_on_stack(&arg.work);
-+		if (current->flags & PF_WQ_WORKER)
-+			lockdep_unregister_key(&key);
- 	}
+ static struct gb_audio_manager_module_attribute gb_audio_module_vid_attribute =
+@@ -93,7 +93,7 @@ static struct gb_audio_manager_module_attribute gb_audio_module_vid_attribute =
+ static ssize_t gb_audio_module_pid_show(struct gb_audio_manager_module *module,
+ 					struct gb_audio_manager_module_attribute *attr, char *buf)
+ {
+-	return sysfs_emit(buf, "%d", module->desc.pid);
++	return sysfs_emit(buf, "%d\n", module->desc.pid);
+ }
  
- 	dev->is_probed = 0;
+ static struct gb_audio_manager_module_attribute gb_audio_module_pid_attribute =
+@@ -103,7 +103,7 @@ static ssize_t gb_audio_module_intf_id_show(struct gb_audio_manager_module *modu
+ 					    struct gb_audio_manager_module_attribute *attr,
+ 					    char *buf)
+ {
+-	return sysfs_emit(buf, "%d", module->desc.intf_id);
++	return sysfs_emit(buf, "%d\n", module->desc.intf_id);
+ }
+ 
+ static struct gb_audio_manager_module_attribute
+@@ -114,7 +114,7 @@ static ssize_t gb_audio_module_ip_devices_show(struct gb_audio_manager_module *m
+ 					       struct gb_audio_manager_module_attribute *attr,
+ 					       char *buf)
+ {
+-	return sysfs_emit(buf, "0x%X", module->desc.ip_devices);
++	return sysfs_emit(buf, "0x%X\n", module->desc.ip_devices);
+ }
+ 
+ static struct gb_audio_manager_module_attribute
+@@ -125,7 +125,7 @@ static ssize_t gb_audio_module_op_devices_show(struct gb_audio_manager_module *m
+ 					       struct gb_audio_manager_module_attribute *attr,
+ 					       char *buf)
+ {
+-	return sysfs_emit(buf, "0x%X", module->desc.op_devices);
++	return sysfs_emit(buf, "0x%X\n", module->desc.op_devices);
+ }
+ 
+ static struct gb_audio_manager_module_attribute
 -- 
 2.56.1
 
