@@ -1,47 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207941;
-	b=ti+c85vt+yB+MPWSdHcG8gkeZR7wOU9Ip0Jrp2G/45PShjrxaY58K58uSqanJEgwhOlK
-	 uJyyHEuI8Y3mAnXsNme17xuhXP1JtJ/4MBc9ZITTs+QugUYUE/9cOaHOdoVcBvNRfiB46
-	 yGiU2C8zVr1lQ9lrJtVWpb6SX0DDGUrxuF/vwYa9NSCsnKUNuv0Snc0NgUjizIwDsgN0s
-	 oWmkDCXZk8bDHPcUOJ2BogmeyN9S8Vs3TT5ZqwEWfZfI4o/ah6Lbf1Lq+azHaE7E1hJ9w
-	 wSCFcdrVn3yDJzaCPKiZ87SZDipXVuCV4u0K8TYNNdnaM0uxV1R2se+nTqvUqAcvH7w==
+	t=1796207942;
+	b=20fo4qYMq5PFHGGufc1i8RBKASSONC1Dq174b6czxr9oTBcT9lxm2gxv0WXcCpVr0rTM
+	 uCh8GF0fvmttly7x9Zva0gICq/iRG3SjtJ/QJehxetpMG5I+K6JfrWKsY9TzFIgvFc8wN
+	 3X7zFApmLZlRT9ckRkpL+XtOdTXTnji6C0n4N3Mb6MOdgmF+SGJljvrEGRV//9zpR3rgP
+	 HOjrmhRk2/lJIUW0buPTssEYgjPlzxOCaDlk1Dr6bMJWcUzkL1hQpb7sxLjIU7cFvatYH
+	 smGB/u0eSg27Px6sJzlAvqOUjQgLSOoEgEBFEQRWeduR0XkG+7Qs5Wl4BWn/DkVUTuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207941;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xMbqETS4fscA+6/tC3HrzO1T42tgBypoSlronNmTUz8=;
-	b=OS++SdNROiTDW/1ifvspTiTycII3DGiyH5gAmX9TB1cNbglAq+RdElw5mFOQRWCp+RBF
-	 rGCWGs8CMBBBiRry20y2Qt8Z0msxbzeZK1RlqjW8fenU45vQXpeX2hUkwUdYB6DEWpEEz
-	 ua8zgdmMcVyV9vRw4TwVxoNWscPJ+kQ/GQgsizHKilIyiONn4hulakMl+k/GALWzvJuKx
-	 w1d1bSAdQJ4dcb/W1Snkej/QQVQoBLEblkwNWAkNsd9GBzFmqrp1Z95syNN58EGNK2iBc
-	 x3NQt3AVWourK+Lw2hMC/G1TkxMJUQbKYB8iIJpvJ9eU4jGCmIu3xgBT+nUOJOfHtjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207942;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+	b=QGGtStnUySM4U+aijVnYvu44N3fDZxRIV8f1mgOfCWtXaAe0rNTprgE3EEeimquao0Zj
+	 3f58mcoBvjx3LkrqpkvgfD+MWfJiEMmHKGQ3hGsP4mAWbleWX4usgFgJW5x3XPs+HoSRy
+	 HRVfB8gPh47DVM2k0btDIZOL3bkW+QZ5f8IRhAihie0nppgVxPgG7DxcVqRDqvBMyyBvJ
+	 DA8C4u8KWZCq9LSRqYSqVCoRtOhBh64zxzzW4Ao6Kk85ozeAxlvJy/v1Ftmh39jp0Ki99
+	 C2e79OD/S0e5lwxODMSViY95hSA9AeF3LmiWP4q0Fcca87QtfONrKM2qVA9o4oTit2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STn1f84P;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=jclark.com;
+	spf=pass smtp.mailfrom=jclark.com;
+	dkim=pass header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T49g1jyL;
+	arc=none smtp.remote-ip=74.125.82.42
+Received: from mail-dl1-f42.google.com (mail-dl1-f42.google.com [74.125.82.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C851606A327;
-	Wed,  2 Dec 2026 10:39:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D383C606A68C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:39:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D383C606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jclark.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jclark.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=STn1f84P
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760331F00A15;
-	Wed,  2 Dec 2026 10:38:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796207940;
-	bh=xMbqETS4fscA+6/tC3HrzO1T42tgBypoSlronNmTUz8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=STn1f84PoggrJF/aO2/+dA4sr637B4CLYSPLt/kRXzMPhPA9byeBgmn+TNN819oe/
-	 1q1F4egAaCJUcoA7/G+KJirO6fiSL1uJd0A0wuxNbLCftI+8KF819fE9FFwNbC1Wuh
-	 O9eZ/ZsBLBXjYwh1z470aUAYMzOnvRyC87R8vCcvKE4/ynwfy5qQYDgOdtLE1J624o
-	 Rq3gu4npzYacZaWWOOr0xbzjECYC2EUmL0i6WBDNQXwR9z+zdkF1s7Vh5Jf79Gty8o
-	 T0SuujK2kFfty+T0tPZcOi0HhEdIzLPfTxMfjBzVP5ecWO3aajdFtuBfKthBjn1YRR
-	 zg9nJuMMdhM9w==
-Message-ID: <428f86e0-de8a-4fa7-95ab-46f68bbecd4c@kernel.org>
-Date: Wed, 2 Dec 2026 11:38:56 +0100
+	dkim=pass (2048-bit key) header.d=jclark-com.20260707.gappssmtp.com header.i=@jclark-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=T49g1jyL
+Received: by mail-dl1-f42.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so7710012c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:39:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=jclark-com.20260707.gappssmtp.com; s=20260707; t=1796207940; x=1796812740; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+        b=T49g1jyLL/Hyuu/EprX4ybLWXmJAlWaCpQfOIRN9f/lSmj+RJgLFiEgI9vp8Vemext
+         igKMJftl2mgbp7JOuCgGN1Hnc0CPyjTRrvAPLMXeE8A+7wZH+50okGprZbirI3ul8Y65
+         0+H/hKQeJ7tuxWpXAdmT0rBxcoEKEwGeNNjxks9cDfoSWcAMNa1omYiGQK30gdS0EO1Z
+         sL8oACEzQOZ3XnAuoYnd6YM5xJ/Mi8bzh7OqvcB+/d3eXP+xL87hDhnTZ+DWuBiHJ9j9
+         BJEs+0tHbmsAHSnj5b392/cqwTPHV1XgNQDWFAkgO2Iqjj13fYYCDFHl+H2ZmSwlymbi
+         XpeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796207940; x=1796812740;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9Jnx+CB8Xf6i5KGRYDYpLtnxiB51uDnJMr0z3mV0DCU=;
+        b=tbilhNbhOp9qaeXfWr5woXKnCoccscAPqdIH3KmY12QVilYpODOgd1TSOXrL+5h8/x
+         bhOKn5PhCg3uolUmLuzDJ+tOfizej0LnIs+Z+Avs/pS524Ai1L015CBC7vsjGqXjMo1d
+         +eo8nLMQjBnNjMTtrQoxDBjHpnYVQyYOHNTUgHCQZMHBo3qVu3uLaRI9+LyA5iKtCG3/
+         xh3K6PxhS8TyN6hVa5vlpQ9nipuI7LwcvBZnQ581jGInW2uA2lUSsQrztOTRX0UAswG4
+         ysmN2X5jlO8U7CjAvv596e2hX3cU2iRFH72x76Ih2s+t4XdWQtzsCSfb/N3YSCR2nZ1V
+         8QCg==
+X-Forwarded-Encrypted: i=1; AL+hErF2oAj6CzPXqQ1wYj+B2uc+s6Yr7rMiL1UjsQB4gT29ZeIlOLqr3Dy/sSi4/2mmuXmnhT0qRMpwO4ahwYk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ue2tq8J1e+L6xdpR2b7l1OvU5xPXfJAGen3pIfojz19MPJlSP
+	3GhpyDox2WyuRCv/2s29svuWQKavSwARns6P9une/+/HGxshAvOTU0j5yEX2t7NcLQ==
+X-Gm-Gg: AZFdTZf4YCOX1gvPVjNK5lh50EULkCtwsNUAo6JSRusdofzRuJG2KrW8AuexdCH5AJA
+	ZWsJHop8H7kwNMTKZwdsnj4LuM/YyhMWFaozOmmYOeVPsNjyyOx31S5539nfkIdDFVfHAXaEYHn
+	/H/A536iGHenG6Zmm4YWwAiLW/WaCsA7NwPcPTp40ebo0rj5nkl7l6CthoOu+aVa27xHpJjJEoJ
+	Z2sR5UGk8fYgQvv61MGNPBkEim+jc4dLh8B3UOlJASn4wMFTRc8NtNlN0lw4IaBRi3DScfuVp8K
+	46Cq/vYDAdNy/QZkGjTM8Do9Q+s0DfdUvDp0HOjvi/nxEgyY552ftV6cOakwcjSEJpnrWqdCioH
+	ti2ClDGJlE1et4mMvPlkZxJyP61UVncGzttPlVJmwvZgqsjBOLvCsdE4Opm3cVXkIU0em2w+2V5
+	IqQ3My0cavJhSAZvggE5s9ZdBU9bHQqrM2mPQdqHMhLdvbb2boc8pReMenKmGlvtwSEC+u5CRch
+	y0Vort4LimzVU+BUPb6wcNRnFnC3UDO7L+kgP0atO9B2OmvrIm1gDZegVYVtA7w7FmiMi/9d3nj
+	oTNyRsmuD5I/cUEnnWu0FMBWq4+FmCCCmIRNIiAZnzB3jZ/lhJ0z5dF6L+WesvkR5Y0Z2scTXnR
+	ZCft70RHudj5qQJt4Iw==
+X-Received: by 2002:a05:7300:e9cd:20b0:387:2d4d:596e with SMTP id 5a478bee46e88-3872d4d5a9emr3714965eec.38.1796207939833;
+        Wed, 02 Dec 2026 02:38:59 -0800 (PST)
+Received: from cantal.lan ([58.136.75.118])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38707b612cbsm58172718eec.4.2026.12.02.02.38.55
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:38:59 -0800 (PST)
+From: James Clark <jjc@jclark.com>
+To: Arnd Bergmann <arnd@arndb.de>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>
+Cc: Thorsten Leemhuis <regressions@leemhuis.info>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Frank Li <Frank.Li@nxp.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Matthias Kaehlcke <mka@chromium.org>,
+	Robert Nelson <robertcnelson@gmail.com>,
+	soc@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64 platforms"
+Date: Wed,  2 Dec 2026 17:38:53 +0700
+Message-ID: <20261202103853.3885406-1-jjc@jclark.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,76 +108,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/6] w1: Synchronise thread teardown with netlink
- callbacks
-To: Lee Jones <lee@kernel.org>, Evgeniy Polyakov <zbr@ioremap.net>,
- David Fries <David@Fries.net>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-References: <cover.1796204137.git.lee@kernel.org>
- <40c82de262ee4eaf8609b99520fc6861206f37d4.1796204137.git.lee@kernel.org>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <40c82de262ee4eaf8609b99520fc6861206f37d4.1796204137.git.lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 02/12/2026 10:36, Lee Jones wrote:
-> When __w1_remove_master_device() stops dev->thread via kthread_stop(),
-> a concurrent w1_cn_callback() that already holds a reference on dev can
-> still call wake_up_process(dev->thread) after the kthread task_struct
-> has been freed, causing a use-after-free.  In addition, draining queued
-> netlink commands via w1_process_cb() during teardown can execute
-> W1_CMD_SLAVE_ADD or W1_CMD_SEARCH after the master has already detached
-> all slaves, re-attaching a slave and leaving dev->refcnt permanently
-> non-zero.
-> 
+This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
+on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
+This exposes a bug in onboard_usb_dev, which loops in deferred probing
+for about 90 seconds during boot, and systemd goes into emergency mode.
 
-Best regards,
-Krzysztof
+A fix for onboard_usb_dev has been posted [1] but has not yet been
+reviewed. Revert this commit until the bug is fixed.
+
+Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
+Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
+Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
+Signed-off-by: James Clark <jjc@jclark.com>
+---
+I am sending this revert at the request of Thorsten Leemhuis, the Linux
+kernel regression tracker (see the last Link: above).
+
+Tested on a BeagleY-AI: with this revert on top of
+v7.4-rc5-48-g693c2e04e3f1, it boots normally.
+
+ arch/arm64/Kconfig           | 1 -
+ arch/arm64/Kconfig.platforms | 2 ++
+ 2 files changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/arch/arm64/Kconfig b/arch/arm64/Kconfig
+index 9b08b2457a55..dc4292f29a7f 100644
+--- a/arch/arm64/Kconfig
++++ b/arch/arm64/Kconfig
+@@ -196,7 +196,6 @@ config ARM64
+ 		if DYNAMIC_FTRACE_WITH_ARGS
+ 	select HAVE_SAMPLE_FTRACE_DIRECT
+ 	select HAVE_SAMPLE_FTRACE_DIRECT_MULTI
+-	select HAVE_SHARED_GPIOS
+ 	select HAVE_BUILDTIME_MCOUNT_SORT
+ 	select HAVE_EFFICIENT_UNALIGNED_ACCESS
+ 	select HAVE_EXIT_THREAD
+diff --git a/arch/arm64/Kconfig.platforms b/arch/arm64/Kconfig.platforms
+index 49dcd7be82ce..c52dc955df5f 100644
+--- a/arch/arm64/Kconfig.platforms
++++ b/arch/arm64/Kconfig.platforms
+@@ -37,6 +37,7 @@ config ARCH_APPLE
+ 	bool "Apple Silicon SoC family"
+ 	select APPLE_AIC
+ 	select APPLE_PMGR_PWRSTATE if PM
++	select HAVE_SHARED_GPIOS
+ 	help
+ 	  This enables support for Apple's in-house ARM SoC family, such
+ 	  as the Apple M1.
+@@ -336,6 +337,7 @@ config ARCH_QCOM
+ 	select GPIOLIB
+ 	select PINCTRL
+ 	select HAVE_PWRCTRL if PCI
++	select HAVE_SHARED_GPIOS
+ 	help
+ 	  This enables support for the ARMv8 based Qualcomm chipsets.
+ 
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+-- 
+2.56.1
+
