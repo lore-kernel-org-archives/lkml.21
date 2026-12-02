@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235476;
-	b=a49WkAythtYMOYbQTJWaqTGrmKvagofO7VxdTK5mfRdCM625Aeyru2Dg37OufYrQxOML
-	 slEz8iHD1GIn4PNgmF3slW8uX0vSzXlAENLqMjs/txPvWyEtaCLz2V9wtc7Ir9yuIuI4t
-	 YxPOcw3Z/1OiyGY8dTzwgKh2+S+yAVhKSR/iDjxp+PPHUKfy7UOBprkabmNTiyp3LPOhX
-	 s0HruWKZ+PAssH9REkQEMQHJ2H679WHIn5MinFqhjb7tES0JKH/3fu8F2lUulBsquxi8R
-	 S4oehzxqPdLXXv64F5sXWv0Y+AjkOl1dBvRvgmNSuXe2PEVqmX+1/dNB1h9craQ0u2Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235476;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZSrXqySfpgGhWKkTJ31FPlxhohLO6z/f8nRuXadeYfY=;
-	b=Sxx4fPkIVstgikxc7i7DmzYn31pooY5fDk5gSnqqfrv1FtbodicqDRSlU5Jkyob9bxRV
-	 lLcmCNQRNmK655ldxRpNJR5VgC4PgJ7wP2V1sfTJgCvoXd0atvmLlNBUyxHXN8eTqSTf1
-	 /O25b7fxUzSx6o8kHGw20/EFDVpWSAL93PWddopmfmGEVPL8pQE/Lvn5ZP7fyiitU2pj+
-	 wAx6HSTGjo3MIgEb/ThEuOKQLmi8jJWWtPvTafVLKB6BjbpfgPAcDMNs7HTVSJWxEI7w3
-	 np79chBeGDqVclpdAhHoeW3c12NHugqsxOTD8DpvRAWL7V1Jo/hXMqZgSmZ50Ho5MtA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJbLrl3u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796235524;
+	b=dUlcDooSacj4KJJNmDE1T2s0sNQv4UEd/KdF4jsyr9UvbgTTFt5DJOR7JPRU14+KovMl
+	 xXVN/FjJJPAET+HugdvRSnatEueLhEfgE51NurmCLgaqv2T3c2xriBt42SIzJEbSrmXH5
+	 8YLtXSaDbm03dkdS3ItiOhVXH3qN1wonA2hGGuTErF7rCR5IekOY/aqXdeZMD+lP6lO86
+	 e0+h0OUMPxv3WW+Xq+XiIgrkr1vQe65gY2Z0/1Z63rPtktO325hzQmC+DeqeVT6L9Gcq+
+	 6d7mbXSjrQxPtFVvNJ7+i/wTwR1z72+UsK4E787eni/vflmMW/Wh8To1zS9Q0PxyZ8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235524;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
+	b=lxlhwTpdpRF9PeyXfiTBe156wmCwN3buPl7pHMVNuE86KzNygYQgzsLgh2JBKEK+eggF
+	 9XD1dIr0rGpy2Lp0ursOTxKrS+uy625HsAutOe1lJa9bhNa/85sf2GakIaXqBciICS25g
+	 8lbRBxO/YNEMAm8UK5MXyQ0NH0q9jXAwR5/yMTXzO0jDdqPhoXedLhd/+NhId0OCBT8wy
+	 Fsn/225v+mmEFTwV3LbUhYBXJ1Rfj1oeHCxITKLRdFHRFgr8WMil1Nvq4aEoCG3rfktaz
+	 HxcGtpQAKtFn0TmANNuRF9jd1JPJHmsSvndpQ90f2YrWC4KrquRVLTofYl3zjvfdqow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZomvRtwx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE960606A322;
-	Wed,  2 Dec 2026 18:17:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A40E1606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A40E1606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oJbLrl3u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1C7BD1F00893;
-	Wed,  2 Dec 2026 18:17:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796235476;
-	bh=ZSrXqySfpgGhWKkTJ31FPlxhohLO6z/f8nRuXadeYfY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oJbLrl3uYVuZwCg1fYrr9h4tM3A1CNLSbJCPHfF+OUL7KryKw0zroaicnG9WY/DC2
-	 3Hspm5iNGAdNuo4oXAlx2OsQucX86dDN9VQ20DPrJp6LmRYNt5I3sPDUpeHK4GDOeL
-	 j1MeE/7S912wWHZ/jJlSgcFkdu/s+/QQUPAC3B6Dr3d4OGhCJ/b1+zpqD+UdTpnt93
-	 lo7t8iKTRTPgcqugZyXiHWxQvnfHuHV0sMtQhCrNoDXqfG3goO7DIMHpli38SmnkFs
-	 57JEtzElik5qBp2li0y4V+/U9SgSuUVnWCSZrUSGRVrULC/g/FM1LEnqiRj038P6CO
-	 YbPjj4HQnwcvw==
-Date: Wed, 2 Dec 2026 18:17:51 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
-Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org, Jonathan Cameron <jic23@kernel.org>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	linux@analog.com
-Subject: Re: [PATCH 12/16] dt-bindings: iio: frequency: Add AD9523-1
-Message-ID: <20261202-hardwired-cabdriver-797a7d18a61b@spud>
-References: <20261130-iio-ad9523-fw-v1-0-9aee15b7a7a2@analog.com>
- <20261130-iio-ad9523-fw-v1-12-9aee15b7a7a2@analog.com>
- <20261130-vindicate-sitter-469f8822d728@spud>
- <aw_wbiQ2qDMBuqHx@nsa>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZomvRtwx
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f04fab527eso100524975ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:18:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796235523; cv=none;
+        d=google.com; s=arc-20260327;
+        b=D+EUNFLnnig2xVQam44H8AsEwZ8LWZeMj0ETtvXCagi6rp/xxCyuPwAi5z6TyeGfVA
+         S+V5hEDOeWNsEWKkMynpQgbHWZgFPceeVBtpTDxwwRUoT+8fq9bEgXWtjNx9ZFnKttyt
+         dYdY/G1Xa37zXLzKbZdL827waOWzgVHjOnpu2wTLvhiGgX3uHrvdqVnOsJOk24zqmgXG
+         uQ2ikPI8DISHvr2JBPfvMDH0sQS3cTSrS8oAqq3IoaI1E+7MnmQE4gielcEeV61feHA+
+         BCBFJ+DE00MT3Uvd+PURD1wWU2J3AsaIvmUAv2DzEQuUMeQjeyg0jAYfIxuRvLvdGFka
+         UFWg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
+        fh=Ff8sAqe6u5KqFuryxFuOCMT6F/aLTxkNZ79GA2vEOZE=;
+        b=p5StSYFmn6VPyab8DWkEMRGDOzrbnRQX8hc7wUXk7hrD9lkVEKK5bv1Cd1FMqAKA2B
+         4d9oiaHO48ou2s7L50mKdU50/v1u0fFZHqVWHJWKwhgoVxI0xQJOqdFAgXXN9jkptdBe
+         9uyf89XJyajne5a7rZ3VTZSGlRNlKqb2qTDYI++psGxXcTS+FlxZrY3/bZWzCsUevs/E
+         ozR+XqM9AbZcpYRWzYhO2MsEi6Y4w/xXHKmXsOHRiV4FigptmHnIMwjp832ZfNz2gkGr
+         zcn4h8BGNZ1XaMIrEWjLiv3tusH2ZYo0b5LkZhnAmonidVR7h4lvR7Tf1My7jLxpfiSm
+         1U4g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796235523; x=1796840323; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
+        b=ZomvRtwx9PIjXjMVgP5Pm3ythXqto64XH/H9271CVH0t5O32BuQqLIXIIxhpmzlTF/
+         1Aq17GNvFoXk2Ny4Q0j1qXHLHhKwxlpwLV/0yz8dKrD0mxSHMFIkehCI/VOG1rACli4D
+         IiDUShFqNL2TJHRsx6/+Qm5WW4B02k3vaapjpuPULfyKghPA4mBlGDE3Yp+AHBSILoNR
+         r1SOrfaxjMfdc/eag1QQbtp5CJzkR7GvS4rNxkk1SE36Wsx6+knd6RVMRlkIJUYv+PQC
+         LKIz8uTUfCnYuseXeoqacTig4UeRSC4XiuEkBOs2ua7vX3flJFGKdUUeHUrBfswBFmQC
+         ezIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796235523; x=1796840323;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=I80boK6LcCbCI2TG5w+UbqGaQ6K3TeM891mlNjjwWuQ=;
+        b=gcrMgoT1u3m1lE9Umrj95yruK6Tnu8PIU9/YCr/19MBTHMaXRpf+RUzl4s+vRM4pJ9
+         KQR/IPilp4IOas8BOfbuHRS43j2F5wAiGe8IRW44jiCKjZMw3M0+4X+da4HH11wHvMtZ
+         L7KNjpGBX0d7yuVBybzVCloueBt0K+jahuuYcxvyhOZcmkCzyYIyhuxBmS4JYASatpET
+         /gxbEPiMvIZbHiZUKdPA/u2ajAnpD0qXC1ZewStLth7PpXCSE0At03Dw2TsoPF0epZwL
+         VZzySUHsy9cdAJj2a6ThlFz23xk5LZpdmjPpAYjBDfq6H5QC7U4E99pDC2w/MTsZwa56
+         +eLA==
+X-Forwarded-Encrypted: i=1; AL+hErGB3WZS26QUPFKpO+kcVWg6jiPfk4qzR7pYDuevIXAODWRlvKuVeFLEkJFnIuuHnnJPuMWr6vDt02/k8Vg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/oHJhuY4cpiwVdgay5+L0QWCgwpO7gg+C+du1hJ1sDMytyE/Yg
+	0pZ2qTGCjoPTvorUSMmQehWLBDzkYi1c4sSYXwX0PuE52Kh1Tv9cKMnqND3uY3f1pByjwdQytyd
+	MwVUk1ws4+K5T221YIYgr3g0l8BZDQzA=
+X-Gm-Gg: AZFdTZfnc0NcqPgw3xnc1nWyGHYRnrBdR7/MMqCru9Bbx34idiAGyj+5VxAhKs+VF3H
+	CIMD/suBc7in06UD+B7SMqQk58xlr+HvpmtsybJ526ZQdrhnyvf4dIfLSY5o+bhs0SXrvZCqNbT
+	DqPCCxJs8T7nVSqRRfKrTVI8tGZvQVCPAmM3Y2cxqPUtLW5g+gjoPGg2aKodHUR/5lCyNzzo3Jh
+	htHQTSJNJn7VfWI4cE847qD3JNS0Qu2qWAjq1qDoT3TQFng9WLiTMLrOofkYXmQ+xP0bgl8L795
+	/EojPlgKw4G770xPqRtxHA4a0G4Q/iGYRlOdKlZ2slJTcGou3ILx8R5oNcvHrnT1lV47Kt14T8B
+	7GzNUfa3I934hrTaGsYwCP9MbV45oMTUXy8xR
+X-Received: by 2002:a17:902:ec8a:b0:2f0:446d:30cb with SMTP id
+ d9443c01a7336-2f0446d312emr467209525ad.15.1796235522902; Wed, 02 Dec 2026
+ 10:18:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,92 +104,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="oG13OltfLlsgtcpo"
-Content-Disposition: inline
-In-Reply-To: <aw_wbiQ2qDMBuqHx@nsa>
-
---oG13OltfLlsgtcpo
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
+References: <20260902-07-k3-sdhci-fix-v1-6-b15c5d0f64fd@kernel.org>
+ <20260907155300.1411173-1-alan.tseng.cs@gmail.com> <CABdCQ=Mi3M8vGCYjURicNWy-Bh22qN199jOdHA5rEfTzui2b_A@mail.gmail.com>
+ <CACwt7EYh9+MZHC7Qn910iOxvnjd42u_NoSX3+YpjQCxCxtY=6Q@mail.gmail.com> <20261201063004-GKE27669@kernel.org>
+In-Reply-To: <20261201063004-GKE27669@kernel.org>
+From: Iker Pedrosa <ikerpedrosam@gmail.com>
+Date: Wed, 2 Dec 2026 19:18:00 +0100
+X-Gm-Features: Aa3M54r4yLPLy-QIEHzBUGv5ej7KEmocitB8oHaHM9aXm5MMBZp26dziP8WqDtY
+Message-ID: <CABdCQ=P6ZxREgBDfdFyuW7TMuuXJLB-PJ9Ry7z0J=7Rv+Vo2Kg@mail.gmail.com>
+Subject: Re: [PATCH 6/7] mmc: sdhci-of-k1: Improve RX tuning window
+To: Yixun Lan <dlan@kernel.org>
+Cc: alan <alan.tseng.cs@gmail.com>, adrian.hunter@intel.com, ulfh@kernel.org, 
+	long.wan@linux.spacemit.com, linux-mmc@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 11:29:57AM +0000, Nuno S=E1 wrote:
+El mar, 1 dic 2026 a las 7:30, Yixun Lan (<dlan@kernel.org>) escribi=C3=B3:
+>
+> Hi
+>
+> On 19:58 Sat 19 Sep     , alan wrote:
+> > On Tue, Sep 15, 2026, Iker Pedrosa wrote:
+> > > A jump from a minimum window size of 3 to 50 delay codes is quite dra=
+matic.
+> > > Could you clarify how 50 was chosen? Is there a specific hardware spe=
+cification,
+> > > phy datasheet recommendation, or test dataset across multiple boards =
+that
+> > > justifies this exact number?
+> >
+> > 50 is not my number; Yixun would need to answer where it comes from. Wh=
+at
+> > I can add is what the vendor driver does. In SpacemiT's sdhci-of-k1x.c
+> > (bianbu linux-6.6), the defaults when DT says nothing are:
+> >
+> The 50 number is a configuration suggested from vendor, which should work
+> for all boards, it's still an value derived from statistics, not caclulat=
+ed
+> precisely..
 
-> >=20
-> > > +  adi,pll2-m1-frequency-hz:
-> > > +    description:
-> > > +      Output frequency of the VCO divider M1, which feeds all output=
- channels.
-> > > +      M1 divides the VCO frequency (2940 MHz to 3100 MHz) by 3, 4 or=
- 5, so the
-> > > +      valid ranges are 588 MHz to 620 MHz, 735 MHz to 775 MHz and 98=
-0 MHz to
-> > > +      1033.33 MHz. It sets the frequencies the outputs can provide a=
-nd,
-> > > +      together with the PFD frequency, the PLL2 feedback divider the=
- loop
-> > > +      filter is designed for.
-> > > +    minimum: 588000000
-> > > +    maximum: 1033333333
-> > > +
-> > > +  adi,pll2-m2-frequency-hz:
-> > > +    description:
-> > > +      Output frequency of the VCO divider M2, which can feed output =
-channels 4
-> > > +      to 9. The VCO frequency divided by this value must be 3, 4 or =
-5. If not
-> > > +      present, the M2 divider is powered down.
-> > > +    minimum: 588000000
-> > > +    maximum: 1033333333
-> >=20
-> > I note that these properties are exceptional in that they don't have a
-> > comment noting that they depend on hardware characteristics of the
-> > board.
-> > Why are these not computable?
->=20
-> So the above is a bit like (a bit more complex though:
->=20
-> https://elixir.bootlin.com/linux/v7.4-rc2/source/Documentation/devicetree=
-/bindings/clock/fsl,plldig.yaml#L30
->=20
-> M1 and M2 are the VCO output dividers, and the M1 frequency is what fixes
-> the VCO frequency. Changing the VCO requires recalibrating it, and both
-> the VCO and the M dividers are shared by all outputs, so they can only be
-> set at startup. Every output is then M1 (or M2) divided by an integer, so
-> these properties define which output frequencies the board can provide,
-> depending on whatever is consuming these clocks. Depending on M, that's
-> one of three frequency ranges.
->=20
-> Basically, the internal dividers are fixed and not exposed, so the
-> frequency plan has to come from somewhere else. On SoCs it often comes
-> from u-boot (and linux just dumps in the clk_summary), which is not the c=
-ase
-> here.
->=20
-> I know we could model pll2-m1 and pll2-m2 (and maybe the VCO) as clocks,
-> but I'm not sure that would make things simpler: we would need
-> assigned-clock-rates to fix these dividers at startup, and there's still
-> the IIO case, where the device is not a clock provider.
->=20
-> Anyways, I agree these properties are a bit on the limit of what makes
-> sense for DT, but I believe there's still a case (and precedent, which
-> does not make it right of course) for them.
-
-I find the problem here isn't so much the property itself, it's the lack
-of a comment noting what it depends on or why it should be used. You've
-provided a lot of that info here in this mail that I think needs to move
-into the binding.
-
---oG13OltfLlsgtcpo
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxBgzwAKCRB4tDGHoIJi
-0rSmAQCGMftYEeBcGd7aS0gejZyZRTQIxpAvN6T4BpXCD15yDQD+NbuJ1liLSXPG
-cl4iLIQMTn7OxKUuvQRf1Ug+4BJj+QI=
-=M6Ub
------END PGP SIGNATURE-----
-
---oG13OltfLlsgtcpo--
+Thanks for the clarification. The vendor's explanation of how 50 was
+chosen addresses my concern.
