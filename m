@@ -1,61 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230238;
-	b=YyPpOpCm/812b+OEoDcriQOBx74B+zwCB57IfM5p49+260fdf5vGXXV6hpOkBD8Y5Kmz
-	 dcj41XpHmErxJgb5iSk/tgbBQ11Bd3mXi9OgOKtL66HYrHZ48jXgQb1T8LKqq3hY+t/4u
-	 h/+UfBK4qsnVuiRO8VcUaKI3PnVrdDWe83gpW3fidarK/CRu9SaA/tY3WmzLspSDE2cFf
-	 q24E2Hcme8/Af8SknVtT0Hk0Y5l2/u5aWEsYDJ47OUbOsQ+0gELhvqOOhH5YN4VZ2QJPg
-	 Ibq3U5mPglqwaCprmiElyWQVkQC7nZWsbI8LxNBcKb8w2yakBm0Yti9ZUi/zZGakdwg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230238;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=3up3qPRpRShHIibHGbwZoExlQW/R98LloUSGEdJGWAU=;
-	b=PeNNYKoJh+SGSA8jXPdmcW2PF2Ezg4UJ0wKx6XE1LebHSd/oTLrI70PtTq1c268SZwco
-	 ws+D/59klxhDnWvXtJoyOT85iwAhV9X6yw5O8TNwedXMTuPLgnAnS7hXgEvrWMhRymvqH
-	 9YpZn3BTPEAa70cKOoTDMEv/vjG8EyfQ+KGO0gEprbvNlHVVMykYulMKqjooMDF/a2J2N
-	 oLgY/qw+BFHxsoznMOJdl2qau0pW1dh6EuHhUH0Bi9OINpN1CEnGTxpQWwRRl+m+kMkCQ
-	 WyyIBB8RKynv60AYGDzxVO2ZeQOivWaaM6o667SX5mJJiTlOQPz05N07xmFP0d13zGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctxqtumc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.57
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796230282;
+	b=VmzxxOXsgLe3FHPSYJ0LtQoECa0y/OO5MrleV7zcFpmX+NF/17RRlEVUR8yvjmJbZlsf
+	 DswmunoxiS3qu9H4W56wNOEXM0u8pBeGFBYxGuC0qwKqhcAyu4WJPaksExCqjuvtiYPbk
+	 isV44pM+vQBhhyUTXKo1c0fumVagWIdXFmToDq/8RboYbUqnPAZNi48j9E50I+n16wdaO
+	 ZCkj6/9a1SO2Q3rakwQTR26b0TPPxV37W7vJPiaJEq3qn2wimzo6724XO3sSWqvEiKQx3
+	 ua4enASdp/l6vn0snCbAuSQ6R1Rg9fqI2ay+vN4HQDavwaVbgg6CnnY31ZpYQOvtF+A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230282;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=TwvtqIJkB8e/ds9orISuILar56/D410XKrcuGVrub5Y=;
+	b=tTSWBw6ZybHq5lzKFahwsvRr3TTpsUx8mvgdTGnKdncAr93BalVs0Jl62xs/LtGlXpCq
+	 mw7Y5xGfSfvOyKD5rYZC44yf0t/rv0gGWhvP+LA8Hnyh1XX97g2tAl9fq3D8mWH/vfLMf
+	 o47PJiupZlzeYmX+9JCefeQO/JoDnVKmj45uUfXuogMf3bWIrjgOq3URSBBFeLN+fsxTn
+	 OBg8A9+9KTfrGvgdm5LMHBICT9m1Mg8FbsU0tEQKRsGCUBJBj3m/z9oARWFquRz/8jQwd
+	 l1zarjLUFAxSg3QGViSvt2rt6yPeAHXY6b7qFlHycQLUwB6OfVrVJrs3UtciUXIq++A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=uh++6nZC;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.162.57
+Received: from PA4PR04CU001.outbound.protection.outlook.com (mail-francecentralazon11013057.outbound.protection.outlook.com [40.107.162.57])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91FAE606A339;
-	Wed,  2 Dec 2026 16:50:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41368606A323;
+	Wed,  2 Dec 2026 16:51:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41368606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ctxqtumc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CE961F0089A;
-	Wed,  2 Dec 2026 16:50:34 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230238;
-	bh=3up3qPRpRShHIibHGbwZoExlQW/R98LloUSGEdJGWAU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ctxqtumcGm1Y2SIXL08LK/vX5e2Jjw4tqqOMPRHR629G8jcGTCNXdJVb5pzVcSSAf
-	 w0FLQ3H/VFaGEhqDUcsxJw4qznmdfQjPfBnLebGnnc3zvpWOVdDonyryPm8IWLkkwn
-	 CvjJ/w5cigAHVqiSmMZSSPQyRHYsWhibbOV2aQ3Zz13nnCId8y+esBOvyM/A0FZIqr
-	 6otke5zpW8lEpKODHWYZfQN6KYVY71jU12lJ9rIiD6/xIIUtbjt8DT3bGNRaChNGnU
-	 DzSeOQJ+cM0X+5Yvk5tqNT3RtwMlsmwgc6cqmYswyFwVImgn4GIKHM9aKXVF/XrEqE
-	 94tDFheJ/1QBg==
-Date: Wed, 2 Dec 2026 16:50:32 +0000
-From: Lee Jones <lee@kernel.org>
-To: sajattack@postmarketos.org
-Cc: Pavel Machek <pavel@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Nikita Travkin <nikitos.tr@gmail.com>,
-	Alexey Min <alexeymin@minlexx.ru>, David Heidelberg <david@ixit.cz>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Nikita Travkin <nikita@trvn.ru>, linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	phone-devel@vger.kernel.org, ~postmarketos/upstreaming@lists.sr.ht
-Subject: Re: [PATCH v8 4/4] leds: aw2013: Add AW2027 support
-Message-ID: <179622740097.84330.8400831410006108725@kernel.org>
-References: <20261126-aw2013-aw20xx-rename-v8-0-b6960baa102c@postmarketos.org>
- <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=uh++6nZC
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=fKYLAXy4ltnSWANnfuC3G0XvsJ3Px76ehnSbolpNuFTXtIaxcPdca5zEa28hpL00v5xjnx485ONTy+6hs38Fp1gw6GCjmwTOb/DD2Kz/mtEMN10g8Ua8efTbE1GxmK0Os6oGxUmcA4jzk9U1c6TFoIMTfZ1rdwy6tY2KKI3iLwWjdCoJHctdgSx4Hj12Ev6QEW9lupMzwlQgHF5/CS7+IvbbvDwztpgBXy0enLi6Do/2/85IoFc5nE1BmiGI15KBI+Zeor+FLpZrzFfwSE+DWX4OYBCs0RODxK3PvO8pvieeKygjfbxZjyFLaiMlDk3zbsVSQ+EqF4/ZRZJFfWP0pA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=TwvtqIJkB8e/ds9orISuILar56/D410XKrcuGVrub5Y=;
+ b=XWutSP91OY3o4Udu4K4iJegtdDQ9l6q2KtiI5XlM92GV/54BcYIOrlqyG2Ohj1qTL7SNLMzd0TnP7EwuCZ6HwjQpZIAx589Pd+jwZNwzxYa9eztg/q+afn4ReAEGsgHEvOGBRRhhBF15drxJbzKcuj6pvhQKDaKGhMuROgbAVqDRGD3noKrH2eq8gBXKBeMZyyL2Is56GUQ0Fil/OcI9acrkhvVZm2Wb5m118Fvd1TuLejb90eGUVOPs5twIg/BbyoKneOAMHnE3zJv7dRsHJp9muCQoK2IGLVEpLqWF3JwKSHQOz559YHY1KhDpYzQxW5a5L2Muc3rh3pEbZrRR6w==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=TwvtqIJkB8e/ds9orISuILar56/D410XKrcuGVrub5Y=;
+ b=uh++6nZC6+eM6O96Gz1r4u/D1a9DQbgmllGVkumo8VX6BqYKYMdEzWANcFQE1jxi9IPivNvtd3cFzpdCTLf/MJWUn96ToYZtB91WfsSCHp2jKYyetRWSvSR/RGMUu3kaxfOyqXELXa7NGZTIzyyY5VoMX62a3FQCjtffZiAnEcHUDMgLz4W7NHPVpKQheCAnlUy3yjPjVm8bX80elZ1tYKQpQ2qFAnfRgx10Pe7eP/lgoaubmKDWT16A7Gvnti5F3njbG/gkf/NSnZAcIerPRHukyYSNyachWvzrnXr6AtEG3bldsTqXjnSleXVN7QG5w59ahjOCIvUgv8xopbjCJw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PAXPR04MB8560.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 2 Dec 2026
+ 16:51:18 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 16:51:18 +0000
+Date: Wed, 2 Dec 2026 10:51:08 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Angelo Dureghello <angelo@kernel-space.org>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
+	Greg Ungerer <gerg@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>, Angelo Dureghello <angelo@sysam.it>,
+	Frank Li <Frank.Li@nxp.com>, linux-m68k@lists.linux-m68k.org,
+	linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org,
+	imx@lists.linux.dev, Sashiko AI Review <sashiko-bot@kernel.org>
+Subject: Re: [PATCH 09/10] dmaengine: mcf-edma: fix wrong error handling
+Message-ID: <axBMfL8qPz2QfTd_@SMW015318>
+References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
+ <20261201-wip-ks-stmark2-dma-fix-v1-9-99748ff19937@kernel-space.org>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-wip-ks-stmark2-dma-fix-v1-9-99748ff19937@kernel-space.org>
+X-ClientProxiedBy: PH7PR17CA0040.namprd17.prod.outlook.com
+ (2603:10b6:510:323::26) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,379 +98,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
-X-AI-Review-Draft: <20261126-aw2013-aw20xx-rename-v8-4-b6960baa102c@postmarketos.org>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB8560:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 1521c25d-a9a9-4b95-b119-ea713db3923f
+request-id: 23796876-81df-435e-9741-08df50947c4a
+X-MS-Office365-Filtering-Correlation-Id: 23796876-81df-435e-9741-08df50947c4a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261028144727099003|261102123227099003|261026140227099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	ePL/cWOxVFoW1ZSlPdMNb8h/a1Fpr9wfarwbSO3Ijm+9ZS5bY3Z/pqzw4rYD6mm5rzSlBVMPnk3HH8P8HlGM2orkwcxZlss92Ko+/EzHhWWBYTanjIH37kRyx46SmhJVJaZQVLaMHB1FkwgpwM7elb++ASxpL5lQNg+WsGxQTZSA4b8XOojfDD5L//miZ2s/ydjwD1pzQpkl4DWjHBILm5KbRRWeQgbW92vGhsP84vBKJsYYkyo59D/g/qkjhlEeDzQaTQ8IfS8yDx+MpYWeSvM2NSxfzZaTgyreMOhd4RDWV5ZVjIadW5cztqMkUuETdlnaSLeOIHt/qN/ZAoCquLfV/sDzHpUVcBT/hx44gfnQavO2rq53cCy1NWbFNdEI5u/o9KGnnuVjIcv2r8gdlgOd8ESjEtVh2QHkjEvYSxiw2E7+K41QGJ/CDf5Ywx4C7I6hfrUM+TGf1M49VAgHvboXKIjm31eut6X3UQLVrWD/noT0260A+xnvTyAY+QgvUpOqTeRs+17toYe8+jUIC6MY1rqEX17ivgJ+0tHOUP2uTUx2mLKqwPiFATbjvTSE/QZiy5lxWQ+1J1fReTExr5n2QZ1PM9Fsft3LYYT9pwI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?ugAYYpTu3zqLD95PT08Ee5+Dfd0pbqas5cyZCO4UUVr0XyKxS5F60C14HuBU?=
+ =?us-ascii?Q?q8oP2G5DzEUECqopO69Smv/W5Xx134Q63xWpN/P58kvjzkZowRFmCiQUt44F?=
+ =?us-ascii?Q?8oak9aD4QH97UNc4utdrqwvuDsBSF2xeGaX/k0YkJKoA4JVVBkD5/Nc4To1m?=
+ =?us-ascii?Q?99YztgjRPvunu7jU53skf3Mx1Lc5LJ5WTLBZgaAmYbm1/io/97Y1ctzMQDfe?=
+ =?us-ascii?Q?4vbFTLRvtdiUUrTJCM9t7KNEjzDw/JpHjUzXVa8hABMkHBpakNaxHHP8KPQH?=
+ =?us-ascii?Q?BIkDcDNEMEBBlm6Xo2olWaXghbuaghXsYurjxk+K4pBZRDYbEHn4yr0OU9nN?=
+ =?us-ascii?Q?F5PqUTUJFaxU2py4FygISSjfUYxJXOeTUd+IXsE+3ZlpOXz/0OlVu+OsP/D+?=
+ =?us-ascii?Q?b5wZAxOdiOTU87eezDqnP90myNXH2yV4wVoViiJtgY0v0JYctRqDbLm8GZxT?=
+ =?us-ascii?Q?xMCHBA5pmEu0UocGWIbAkzNNNnMdYHri20aPzESQ6CUftW2D4zKFdNU9MPLT?=
+ =?us-ascii?Q?L/aWtIYa2laaiw1z8abUuDCaHT3+Q9lBJnv56K9dJdbzulOhw0K7pWaag9Di?=
+ =?us-ascii?Q?4HhWbwUgLPI4ShTsiRHryrj0bkxevMVvxtj3sd1/8Fpv3CbIhDGLffJKS0tj?=
+ =?us-ascii?Q?PzcFWnn3uy79wr8xGX8NS36PWMBc3Dd3H59JumcLyRTrSjI1q/ivVdbGSsHd?=
+ =?us-ascii?Q?Rn5FqivtvkQQ3VzsOQf0gMdC98jcavS3AK2C9D26zL1s86iiJa/8Aj/EWKrA?=
+ =?us-ascii?Q?gYLklPpAp6gHBjE7yMvO8k/znDPO6p1n4RNEehLgyyB9GSlJNgvPJaeKqN20?=
+ =?us-ascii?Q?6p3rtI9nr102Og873rc8x+pPhesm9sOTAI1eEWL9FL80Td4muLweqM1zDahZ?=
+ =?us-ascii?Q?23a60ilLC0pPrXCcTFLISbnwwNEl7644lISZWUxGFXFKLHkuQhPx3+5/PBg6?=
+ =?us-ascii?Q?QBT1yy2gHLhu4wjShIOIvogbzKGefAepML0muNA/FB3Gm84gf5X/rjas8S0v?=
+ =?us-ascii?Q?9SepILhFNL3MiCoqTo9zKO8oUs6sKOimEMfAnKY9Rv4MLwbiXhfN3yE+Klk1?=
+ =?us-ascii?Q?Mayb2GEGuVPgSJAGcDZ7zt3bYWm5/zMW/n0icA3AuKubcMluwoUR8na7KwVB?=
+ =?us-ascii?Q?vYrmTNy6jhNBDTlNBS6D03OaNRa/33Oep1lKSJ3o9BbfEyxKNXkSNSEwwJOZ?=
+ =?us-ascii?Q?4t1pG0JFCr1FuX7S1Sw/USmL4QpJJV7WGe+8b+xdmICcbVtxQDxEwNopDpqp?=
+ =?us-ascii?Q?ud9hg+CyfxHhwBvcbzIGoJylvJD/p0T2WF3uZJ+H1OCzuKB15nswzhpVEitC?=
+ =?us-ascii?Q?JYI0Y7oQwAd/hYGxdSzda2nLdsh2aqPJm+JLyKwZUgYelc4knyIazvjockUv?=
+ =?us-ascii?Q?PjYdcxj8Zk7tV/Vv59wQeDX9wN5ujYwK8vR224eOSGn/MxEWgAR58QtGpZgx?=
+ =?us-ascii?Q?Pd6hMCFg+MHyEvwjn2oGt/7mXRB6rR4jdqXZ9Tovnj8qYlGcqnQ7hU9YJkW0?=
+ =?us-ascii?Q?FOSYNtDnrGR+ezu2z7K0V9C1WUZ3gH5nNM1/sbVyVeZlrfhpqCpWgLs70hXE?=
+ =?us-ascii?Q?5xz+lorkjVPhMkcwFJXGv9mmxe04hWtc+VeRSLLbTIEcTlWifOoMa+c9jZdI?=
+ =?us-ascii?Q?M24FHro9Wg8DR9n9gXHgYmJdLjj2I/MDLruT1GF6QwCRdP2ow2NdwfXr2vFZ?=
+ =?us-ascii?Q?wGcv2uqrlrz4dTOgG/zUhQ0eFLqqQw8ZkGcANPqvZRGskoyJ3YoHRiw3uAuE?=
+ =?us-ascii?Q?DS97izhU541CFN+rjFMrL+C2v3MFFNxETbKAdvh3lxcv6CO8y+VD?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 23796876-81df-435e-9741-08df50947c4a
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 16:51:18.2654
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: kONdMT83+V+/56JmX3LFOEQd+kXjI3thlUiHylVlLJWAvpOBKHd+J8vcpE9GMNdmSAeU6UOmRtnhiiXZG3QCOJ3mIXRmKoRM1kq9Mit7Qo+scZrZXEahPmRD2HCIiuK4
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8560
 
-> From: Paul Sajna <sajattack@postmarketos.org>
+On Tue, Dec 01, 2026 at 11:40:20PM +0100, Angelo Dureghello wrote:
+> [You don't often get email from angelo@kernel-space.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
 >
-> The AW2027 is basically the same as the AW2013.
+> Fix wrong error handling on error interrupt.
+
+can you talk a little more detail. such as previous code miss check high
+32 bit channel. Fix it by add check errh beside errl.
+
+Frank
+
+
 >
-> It differs in:
-> - the max current (30mA rather than 15)
-> - the number of current levels for colour-mixing (16 rather than 4)
-> - the supply voltage max
-> - the charge indicator (unsupported by our driver at this time)
->
-> The max current register (imax) also moves from LCFG to GCR2, and the
-> selectable current levels for colour-mixing (LCFG_CUR) take their place.
->
-> The current driver implementation provided here sets the global imax to
-> it's maximum, and scales each led to the closest value using the local
-> imax. It's the best result achievable short of adding custom sysfs
-> entries and mucking up the linux interfaces.
->
-> Comparison of all AW20XX chips https://www.awinic.com/en/productCompareList?id=47&ids=1022,74,96,75,72,71,928,927,73,76,578
-> AW2027 datasheet: https://doc.awinic.com/doc/202507/77b87097-27bf-48cd-af9b-9b615064c1e1.pdf
-> Vendor driver: https://www.awinic.com/en/driver/AW2027DNR/454
->
-> Reviewed-by: Nikita Travkin <nikita@trvn.ru>
-> Signed-off-by: Paul Sajna <sajattack@postmarketos.org>
+> Reported-by: Sashiko AI Review <sashiko-bot@kernel.org>
+> Link: https://sashiko.dev/#/patchset/20260907134037.1855408-4-gerg@linux-m68k.org?part=1
+> Fixes: e7a3ff92eaf1 ("dmaengine: fsl-edma: add ColdFire mcf5441x edma support")
+> Signed-off-by: Angelo Dureghello <angelo@kernel-space.org>
 > ---
->  drivers/leds/leds-aw2013.c | 180 ++++++++++++++++++++++++++++++++++++---------
->  1 file changed, 145 insertions(+), 35 deletions(-)
+>  drivers/dma/mcf-edma-main.c | 23 +++++++----------------
+>  1 file changed, 7 insertions(+), 16 deletions(-)
 >
-> diff --git a/drivers/leds/leds-aw2013.c b/drivers/leds/leds-aw2013.c
-> index 7fe7e9dae903..246f6ac1fd15 100644
-> --- a/drivers/leds/leds-aw2013.c
-> +++ b/drivers/leds/leds-aw2013.c
-> @@ -1,5 +1,5 @@
->  // SPDX-License-Identifier: GPL-2.0+
-> -// Driver for Awinic AW2013 3-channel LED driver
-> +// Driver for Awinic AW20XX 3-channel LED drivers
-
-Can you convert this to a C-style comment please?
-
->  #include <linux/i2c.h>
->  #include <linux/leds.h>
-> @@ -20,13 +20,15 @@
->  #define AW2013_GCR 0x01
->  #define AW2013_GCR_ENABLE BIT(0)
->
-> +#define AW20XX_GCR2 0x04
-> +
->  /* LED channel enable register */
->  #define AW2013_LCTR 0x30
->  #define AW2013_LCTR_LE(x) BIT((x))
->
->  /* LED channel control registers */
->  #define AW2013_LCFG(x) (0x31 + (x))
-> -#define AW2013_LCFG_IMAX_MASK (BIT(0) | BIT(1)) // Should be 0-3
-> +#define AW2013_IMAX_MASK (BIT(0) | BIT(1)) // Should be 0-3
-
-Here too.  Not sure how this slid through.
-
->  #define AW2013_LCFG_MD BIT(4)
->  #define AW2013_LCFG_FI BIT(5)
->  #define AW2013_LCFG_FO BIT(6)
-> @@ -51,6 +53,16 @@
->
->  #define AW2013_TIME_STEP 130 /* ms */
->
-> +/* AW2027-specific defines */
-> +#define AW2016_23_27_33_CHIPID 0x09 /* vendor shared same chipid between several chips */
-> +#define AW2027_REG_MAX 0x7f /* copied from vendor driver, but only up to 0x3F is documented */
-> +#define AW2027_LOCAL_IMAX_MASK GENMASK(3, 0)
-> +
-> +#define AW2027_GLOBAL_IMAX_15MA 0
-> +#define AW2027_GLOBAL_IMAX_30MA 1
-> +#define AW2027_GLOBAL_IMAX_5MA  2
-> +#define AW2027_GLOBAL_IMAX_10MA 3
-> +
->  struct aw2013;
->
->  struct aw2013_led {
-> @@ -60,16 +72,91 @@ struct aw2013_led {
->  	unsigned int imax;
->  };
->
-> +struct aw2013_chipdef {
-> +	u8 chip_id;
-> +	const struct regmap_config *regmap_cfg;
-> +	u32 default_imax;
-> +	u32 local_imax_mask;
-> +	bool gcr2_imax;
-> +	unsigned int current_levels;
-> +	unsigned int current_max_ua;
-> +};
-> +
->  struct aw2013 {
->  	struct mutex mutex; /* held when writing to registers */
->  	struct regulator_bulk_data regulators[2];
->  	struct i2c_client *client;
->  	struct aw2013_led leds[AW2013_MAX_LEDS];
->  	struct regmap *regmap;
-> +	const struct aw2013_chipdef *cdef;
->  	int num_leds;
->  	bool enabled;
->  };
->
-> +static const struct regmap_config aw2013_regmap_config = {
-> +	.reg_bits = 8,
-> +	.val_bits = 8,
-> +	.max_register = AW2013_REG_MAX,
-> +};
-> +
-> +static const struct regmap_config aw2027_regmap_config = {
-> +	.reg_bits = 8,
-> +	.val_bits = 8,
-> +	.max_register = AW2027_REG_MAX,
-> +};
-> +
-> +static const struct aw2013_chipdef aw2013_chipdef = {
-> +	.chip_id = AW2013_RSTR_CHIP_ID,
-> +	.regmap_cfg = &aw2013_regmap_config,
-> +	.default_imax = 1, /* 5mA */
-> +	.gcr2_imax = false,
-> +	.local_imax_mask = AW2013_IMAX_MASK,
-> +	.current_levels = 4,
-> +	.current_max_ua = 15000,
-> +};
-> +
-> +static const struct aw2013_chipdef aw2027_chipdef = {
-> +	.chip_id = AW2016_23_27_33_CHIPID,
-> +	.regmap_cfg = &aw2027_regmap_config,
-> +	.default_imax = 3, /* 6mA */
-> +	.gcr2_imax = true,
-> +	.local_imax_mask = AW2027_LOCAL_IMAX_MASK,
-> +	.current_levels = 16,
-> +	.current_max_ua = 30000,
-> +};
-> +
-> +/**
-> + * aw2013_microamp_to_imax() - Finds the closest current step to the given microamp
-> + * @microamp: Desired current in microamps
-> + * @cdef: Chip definition
-> + *
-> + * Return: The closest current-step to the given microamp, rounded down
-> + * and limited by the max current step possible for the chip.
-> + */
-> +static inline u32 aw2013_microamp_to_imax(u32 microamp, const struct aw2013_chipdef *cdef)
-> +{
-> +	u32 max_current_step = cdef->current_levels - 1;
-> +	u32 closest_current_step_floor = (microamp * max_current_step) / cdef->current_max_ua;
-> +
-> +	return min_t(u32, closest_current_step_floor, max_current_step);
-> +}
-> +
-> +static int aw2027_set_global_imax(struct aw2013 *chip)
-> +{
-> +	return regmap_update_bits(chip->regmap,
-> +				 AW20XX_GCR2,
-> +				 AW2013_IMAX_MASK,
-> +				 AW2027_GLOBAL_IMAX_30MA);
-> +}
-
-I very much dislike abstraction for the sake of it.
-
-Just use regmap_update_bits() directly from the call-site.
-
-> +static int aw20xx_set_local_imax(struct aw2013 *chip, struct aw2013_led *led, u32 imax)
-> +{
-> +	return regmap_update_bits(chip->regmap,
-> +				 AW2013_LCFG(led->num),
-> +				 chip->cdef->local_imax_mask,
-> +				 imax);
-> +}
-
-As above.
-
->  static int aw2013_chip_init(struct aw2013 *chip)
+> diff --git a/drivers/dma/mcf-edma-main.c b/drivers/dma/mcf-edma-main.c
+> index 281919f59612..60940c891409 100644
+> --- a/drivers/dma/mcf-edma-main.c
+> +++ b/drivers/dma/mcf-edma-main.c
+> @@ -42,29 +42,20 @@ static irqreturn_t mcf_edma_err_handler(int irq, void *dev_id)
 >  {
->  	int ret;
-> @@ -81,11 +168,25 @@ static int aw2013_chip_init(struct aw2013 *chip)
->  		return ret;
->  	}
->
-> +	if (chip->cdef->gcr2_imax) {
-> +		/*
-> +		 * AW2027 supports 4-step global imax, and also a 16-step control for limiting
-> +		 * individual current per LED. This doesn't map to the single value the
-> +		 * devicetree provides super well, so set global imax to maximum, and
-> +		 * local imax to whatever gets us closest to the value in the devicetree.
-> +		 */
-> +		ret = aw2027_set_global_imax(chip);
-> +		if (ret) {
-> +			dev_err(&chip->client->dev,
-> +				"Failed to set maximum global current: %d\n",
-> +				ret);
-> +			return ret;
-> +		}
-> +	}
-> +
-> +	/* AW2013 only supports 4-step individual current per LED */
->  	for (int i = 0; i < chip->num_leds; i++) {
-> -		ret = regmap_update_bits(chip->regmap,
-> -					 AW2013_LCFG(chip->leds[i].num),
-> -					 AW2013_LCFG_IMAX_MASK,
-> -					 chip->leds[i].imax);
-> +		ret = aw20xx_set_local_imax(chip, &chip->leds[i], chip->leds[i].imax);
->  		if (ret) {
->  			dev_err(&chip->client->dev,
->  				"Failed to set maximum current for led %d: %d\n",
-> @@ -291,9 +392,9 @@ static int aw2013_probe_dt(struct aw2013 *chip)
->  		init_data.fwnode = of_fwnode_handle(child);
->
->  		if (!of_property_read_u32(child, "led-max-microamp", &imax)) {
-> -			led->imax = min_t(u32, imax / 5000, 3);
-> +			led->imax = aw2013_microamp_to_imax(imax, chip->cdef);
->  		} else {
-> -			led->imax = 1; // 5mA
-> +			led->imax = chip->cdef->default_imax;
->  			dev_info(&chip->client->dev,
->  				 "DT property led-max-microamp is missing\n");
->  		}
-> @@ -303,17 +404,12 @@ static int aw2013_probe_dt(struct aw2013 *chip)
->
->  		mutex_lock(&chip->mutex);
->  		chip->num_leds = ++i;
-> -		if (chip->enabled) {
-> -			ret = regmap_update_bits(chip->regmap,
-> -						 AW2013_LCFG(led->num),
-> -						 AW2013_LCFG_IMAX_MASK,
-> -						 led->imax);
-> -			if (ret) {
-> -				mutex_unlock(&chip->mutex);
-> -				return ret;
-> -			}
-> -		}
-> +		ret = aw20xx_set_local_imax(chip, led, led->imax);
-
-Why is this being written unconditionally when 'chip->enabled' is false?
-Since aw2013_probe() just reset the chip and leaves it disabled, won't
-the first aw2013_chip_enable() call (for instance when a default trigger
-activates during devm_led_classdev_register_ext()) reset the chip again
-and overwrite this register via aw2013_chip_init() anyway?
-
->  		mutex_unlock(&chip->mutex);
-> +		if (ret)
-> +			return dev_err_probe(&chip->client->dev, ret,
-> +					"Failed to set maximum current for led %d\n",
-> +					led->num);
->
->  		ret = devm_led_classdev_register_ext(&chip->client->dev,
->  						     &led->cdev, &init_data);
-> @@ -332,18 +428,18 @@ static void aw2013_chip_disable_action(void *data)
->  	aw2013_chip_disable(data);
->  }
->
-> -static const struct regmap_config aw2013_regmap_config = {
-> -	.reg_bits = 8,
-> -	.val_bits = 8,
-> -	.max_register = AW2013_REG_MAX,
-> -};
->
->  static int aw2013_probe(struct i2c_client *client)
->  {
->  	struct aw2013 *chip;
-> +	const struct aw2013_chipdef *cdef;
->  	int ret;
->  	unsigned int chipid;
->
-> +	cdef = device_get_match_data(&client->dev);
-> +	if (!cdef)
-> +		return -ENODEV;
-> +
->  	chip = devm_kzalloc_obj(&client->dev, *chip);
->  	if (!chip)
->  		return -ENOMEM;
-> @@ -355,9 +451,10 @@ static int aw2013_probe(struct i2c_client *client)
->  	mutex_lock(&chip->mutex);
->
->  	chip->client = client;
-> +	chip->cdef = cdef;
->  	i2c_set_clientdata(client, chip);
->
-> -	chip->regmap = devm_regmap_init_i2c(client, &aw2013_regmap_config);
-> +	chip->regmap = devm_regmap_init_i2c(client, chip->cdef->regmap_cfg);
->  	if (IS_ERR(chip->regmap)) {
->  		ret = dev_err_probe(&client->dev, PTR_ERR(chip->regmap),
->  				    "Failed to allocate register map\n");
-> @@ -390,7 +487,7 @@ static int aw2013_probe(struct i2c_client *client)
->  		goto error_reg;
->  	}
->
-> -	if (chipid != AW2013_RSTR_CHIP_ID) {
-> +	if (chipid != chip->cdef->chip_id) {
->  		ret = dev_err_probe(&client->dev, -ENODEV,
->  				    "Chip reported wrong ID: %x\n",
->  				     chipid);
-> @@ -403,21 +500,28 @@ static int aw2013_probe(struct i2c_client *client)
->  		goto error_reg;
->  	}
->
-> +	mutex_unlock(&chip->mutex);
-> +
-> +	ret = devm_add_action(&client->dev, aw2013_chip_disable_action, chip);
-> +	if (ret)
-> +		goto error_reg_no_mutex;
-> +
-> +	ret = aw2013_probe_dt(chip);
-> +	if (ret) {
-> +		dev_err_probe(&client->dev, ret,
-> +			      "Failed to parse devicetree\n");
-> +		goto error_reg_no_mutex;
-> +	}
-> +
->  	ret = regulator_bulk_disable(ARRAY_SIZE(chip->regulators),
->  				     chip->regulators);
->  	if (ret) {
->  		dev_err_probe(&client->dev, ret,
->  			      "Failed to disable regulators\n");
-> -		goto error;
-> -	}
+>         struct fsl_edma_engine *mcf_edma = dev_id;
+>         struct edma_regs *regs = &mcf_edma->regs;
+> -       unsigned int err, ch;
 > -
-> -	mutex_unlock(&chip->mutex);
+> -       err = ioread32be(regs->errl);
+> -       if (!err)
+> -               return IRQ_NONE;
 > -
-> -	ret = devm_add_action(&client->dev, aw2013_chip_disable_action, chip);
-> -	if (ret)
->  		return ret;
-> +	}
-
-Why move regulator_bulk_disable() after aw2013_probe_dt()?  If a default
-LED trigger activates during devm_led_classdev_register_ext() inside
-aw2013_probe_dt(), aw2013_chip_enable() will enable the regulators a
-second time and then disabling them here will leave the regulator
-enable count out of sync with 'chip->enabled' or cut power to an active
-LED when the last reference is dropped.
-
+> -       for (ch = 0; ch < (EDMA_CHANNELS / 2); ch++) {
+> -               if (err & BIT(ch)) {
+> -                       fsl_edma_disable_request(&mcf_edma->chans[ch]);
+> -                       iowrite8(EDMA_CERR_CERR(ch), regs->cerr);
+> -                       fsl_edma_err_chan_handler(&mcf_edma->chans[ch]);
+> -               }
+> -       }
+> +       unsigned int ch;
+> +       u64 err;
 >
-> -	return aw2013_probe_dt(chip);
-> +	return 0;
+>         err = ioread32be(regs->errh);
+> +       err <<= 32;
+> +       err |= ioread32be(regs->errl);
+>         if (!err)
+>                 return IRQ_NONE;
 >
->  error_reg:
->  	regulator_bulk_disable(ARRAY_SIZE(chip->regulators),
-> @@ -426,10 +530,16 @@ static int aw2013_probe(struct i2c_client *client)
->  error:
->  	mutex_unlock(&chip->mutex);
->  	return ret;
-> +
-> +error_reg_no_mutex:
-> +	regulator_bulk_disable(ARRAY_SIZE(chip->regulators),
-> +			       chip->regulators);
-> +	return ret;
->  }
->
->  static const struct of_device_id aw2013_match_table[] = {
-> -	{ .compatible = "awinic,aw2013", },
-> +	{ .compatible = "awinic,aw2013", .data = &aw2013_chipdef },
-> +	{ .compatible = "awinic,aw2027", .data = &aw2027_chipdef },
->  	{ /* sentinel */ },
->  };
->
-> @@ -446,5 +556,5 @@ static struct i2c_driver aw2013_driver = {
->  module_i2c_driver(aw2013_driver);
->
->  MODULE_AUTHOR("Nikita Travkin <nikitos.tr@gmail.com>");
-> -MODULE_DESCRIPTION("AW2013 LED driver");
-> +MODULE_DESCRIPTION("AW20XX LED driver");
->  MODULE_LICENSE("GPL v2");
->
-> -- 
-> 2.56.0
+> -       for (ch = (EDMA_CHANNELS / 2); ch < EDMA_CHANNELS; ch++) {
+> -               if (err & (BIT(ch - (EDMA_CHANNELS / 2)))) {
+> +       for (ch = 0; ch < EDMA_CHANNELS; ch++) {
+> +               if (err & BIT_U64(ch)) {
+>                         fsl_edma_disable_request(&mcf_edma->chans[ch]);
+>                         iowrite8(EDMA_CERR_CERR(ch), regs->cerr);
+> -                       mcf_edma->chans[ch].status = DMA_ERROR;
+> +                       fsl_edma_err_chan_handler(&mcf_edma->chans[ch]);
+>                 }
+>         }
 >
 >
-
--- 
-Lee Jones
+> --
+> 2.56.1
+>
