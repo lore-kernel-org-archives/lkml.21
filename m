@@ -1,47 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199317;
-	b=XhM64udOKuaInYyHPySw+ED7doAw9YJKWrFHHwP46yfq0dXTjC1esKxCr0M8uR8ZxCSo
-	 H5SMTbGI2EQDzGUwJ5aN1X9OMhJl93yoLZGlDxJI0u8Xd+8LGKaRGZgW5IStc5MzeNaoH
-	 rNWn8Ol+kb9WKcunEm4Ua6jPyHn5AU0/wUr3M57a04gwQVCegb7ac2kqSwsMk8qfO1sJO
-	 NcxCg2vI2JQTL6vtTG6DjOjfJp/opx2Zul1K/tj9it7PfKTS+IJzKKoQUKzIxT0Xzn9b1
-	 FkxOsnVSxia1VvZOrWK9K2hVNCkgAc9D5uF8PZUYbICjgyxSuv924GcKAr9M1rAGNgA==
+	t=1796199323;
+	b=P3P1LP9fWifSGoEKjL708Hx5EjOS+zEWOsDOvqcsmAqRURLz6Q5ZN4z9X3eiYGH/vkKv
+	 C4Uv0WWT7lI2hPrEmewtlH65Zg7jx8pCaNCNchsW6zfeYmqFlvGjJHfA8ipkmPTPVQL0T
+	 Q2BGA9QQ4LBR0FT28IdBPBjV2N46TWfqpbOphUhveu5HqD0oIAChwvaS3DZeu6olynuQo
+	 bcCR7ShNy5ipzJy3VPqoslK2ibBOVU5UgNbsKjGmu/rHOuXm8YKg/jvaVvqnr5BP2PFkM
+	 h0pIVmHTeV3cD//spx0tdnIVqIsAIyEXIJEZK2MniOvqka7ZSGChuiNXL9G9Ve1NPfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199317;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TyIkgymwlElC/w0nJrUpRNROkpkPpJzZocZd71uTOeM=;
-	b=bJ+Pw9LpG4m/TrWcz3vp52b+iJdmJWj0JRa1vTH8uJOUvfawaxYfKZz7p5XeIOk11Cn9
-	 hos+LpPWVEuJ5u2wjALPwbQCutLp/JmlM32a0MZMVp1XWYH0RptzNxgnGMIPDGNvWyESS
-	 ps1zOscjnTZd3akVaDP3E1j0Zd45OHfuEPfhPTxtu5HBTftkQHqi8cTwlyDU9qFyp1EA7
-	 hmlbqfMkD2U5yjq5k/sIAKb+FvHsGZDRoMFtcLi9t1K/YFA59vjCytUoAZWcfa5o5SeL3
-	 f/6qp8YAt934CYSAA/FFpKmiKfORcCxP+8r8jle3WbfYzBkx/kv+j37dQVG7GIHaV7A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199323;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=2k5f5npwtRLIaghvOUOmjD3I1TCwuUuxAZpwcCs+caU=;
+	b=qM4wuK8XceDrug+DbE1jLjEEuR/2F3ul6bMCHTY/1mVSuzj7KU0J0kEIa5EG0Sq1kUsz
+	 X7l7HKsyHxZD5TWAUQ9b/0GUKXwoZRqO9g+nwrmYJjvo4ZKtqEerLpQAVbt7g4BYTpFyc
+	 PsTV5KMUyjrGieJyutvl5PkyGPhWdezrTJpCI0ZO07EqgQqvvwtcNA/VhR6H52msNSYFb
+	 n5J6DSL0LuZkVffa8UKg8pWo1aJP+qkrV2O4tSD0tGZF/tvqjx3oVNDFzmNqKAo3pv+Ka
+	 +UwyuZEG1HsyQ13mzpP1desGCUxv5M3w7eMfKAuINHlir1W4kMxy6wvQ2tSSJCK+wqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5pohuPB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nw6pers2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DWBaT+Ol;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF2D6606A33E;
-	Wed,  2 Dec 2026 08:15:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DF35606A329
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DF35606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d5pohuPB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B14A1F0089C;
-	Wed,  2 Dec 2026 08:15:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796199317;
-	bh=TyIkgymwlElC/w0nJrUpRNROkpkPpJzZocZd71uTOeM=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=d5pohuPBTHwEFkOgF/VF9KN+aBL5cB50JgV8zSuDayqz7UdB/fLDBn83IDMCeg/SJ
-	 84nQ6fa5377nICVHlZNXxU3eNINpwFSc3jJMHi5H1Z0PUGL4pXgqdxmktCaU1AbpAb
-	 XoiJsShnRKde+QzRJ+QRieD1192EgpJzWVKnrBX9bIYrAVboSzhubYEuUv5efQ5qb5
-	 DFM2kj/R8qvNcG+XiFPNxSzk0AKnZ3gGUF/35x2JaFRMdd0DdLE//tPW78BsBlBOLX
-	 6sngIhI39zKIlQCWktNvmKYvvCSJLhgCJaDlbJFNfnKzkBivhbLpFb0f/fKOHVJCOb
-	 XxpNi//c+L+Kw==
-Message-ID: <c774f09d-9704-4da7-880d-21b6ac3d5983@kernel.org>
-Date: Wed, 2 Dec 2026 09:15:12 +0100
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nw6pers2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DWBaT+Ol
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26p90p3684769
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 08:15:21 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	2k5f5npwtRLIaghvOUOmjD3I1TCwuUuxAZpwcCs+caU=; b=nw6pers2fbBRmJ69
+	LtV5HfX9miH6nmHWum5yPGRJoeSLC6swPsyqcpqd1To46AzWIFvPTaZlVCMetW82
+	Xr4dTgNLcKT5iwoQnoF5YNNhq25xE5gi6b0dGgglxnbfABvaElXNYckHtLG8XgBI
+	0yPA7+nJ32FTXnkthijdwaN2EowdIX/2HM87gU5Y2ejkYRW8jpVT7DVqlBsE7kki
+	0Rfbgs24n+gJzb22p111pNHHQfr/Jt6wm3Yfj/zB0WD5veL7RnQaBtxdv7CLG/pl
+	MnEWl0Gp/XSCsu6X5wbS5RrMqUJAvwsnsOhjzTF6c1IsE+9lD803jAeci0ifuWYM
+	t7nsAw==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4k1ahe0-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:15:21 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b56c696405so6627408c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:15:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796199320; x=1796804120; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2k5f5npwtRLIaghvOUOmjD3I1TCwuUuxAZpwcCs+caU=;
+        b=DWBaT+OlWL+XaHIBB1i3RbnPC8+oZyQNKnv1IayAT6spOFMYfmDPXzYcjnfm6/heAn
+         Z4Ri1CH1uCNgdWr0H9Dx4Dp40uiPupLQ2ypKiAOky0sYuQujd94pjn4OzerbnzDaYeQj
+         MuB7HBqLLKseaaZdFtkWvpDC6OmwKoSo7AtdpR5TlxkelkKNdDslkaoalQe2d5UkPXeR
+         MRjSTuoWaqG6wYU0UCDNMSBQpDXkpb4ZjYLkS45ajQk9Do+qbchCbsW7DkLIFS87thG+
+         vxV8RdxHuvqaeRh+OGE9VfovHT6CxgToEVoD6q6UvYP7jutub97qGgdMKVnxFq+YXoPm
+         NoUQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796199320; x=1796804120;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2k5f5npwtRLIaghvOUOmjD3I1TCwuUuxAZpwcCs+caU=;
+        b=knyb8wPTs2GK+ZHIuXX0coAi8U1Hca5ehGlCLEHwar87bzfw8cYCPFSuvOSo1cnLKF
+         gW6mDz0JaCZfJ9UPA5kEYzBuLGSNWghcW9HWJ6syvTUUeKVxp3Z6YBGJ7aYfHFFBZ7H+
+         4YCREs0KPmGoUJtB4gMH6ROL76FM8AeYBdTtF2PSWMQ2Cr39NP0hX2jeT8loLH/ll2Dm
+         pcyv/QPvowIuUYl0jW+q3DjaLkkzNYeA2uFLBVb4dFY7C0s44N+NEuhu2eAbK2DsuXpe
+         sIJICjXnwib1EIt7gOKauWco/g6CulgsyQrt8VXCQb53HdGpQp8mGWxKNuxd3G+egj4Q
+         ra9w==
+X-Forwarded-Encrypted: i=1; AL+hErHaN74rLqGBEEG/YB46qYQ1X0p+KB4w2iE/UDVsH2j8fiWHV0xvbluHXAbLpmx+GEbitwmTYBjT5HzjYpw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/xyCjUzXuW5HKUKm/r7+YbhrLAt7GP0ZftSbe7EsRyIMYWJGOv
+	v8tOfdCvdQKHVwRMPKD2SJwPmAjnT8e3RWtn3DVpt8OwecFwNUrV8yHfPTCHQ5lzNuzwSw4lT7m
+	PkP6h2WJ0tIZwzedaOnm/f+VdUB7r9kCq0yNgScLKnV062Uzj9yr1B2yTyx9s5qS5gq4=
+X-Gm-Gg: AZFdTZccVAHl7mxFsuELVispt8i9HpvUKqlOPgUyp6AUjRlsgwBFMCH89y/vvSD+fHH
+	JGpQKSQ36wgcSzgWxOxc+9qpTESk56RYxELH7AQQx5goRSIqZUHbm1hFsG9JOHXqpGtjkATg7iN
+	8f8tScpsncBxXEg9ZKyqxRXfTVlmBqotXuY5iVwfWq3WKt9abM/0OyRfW8jXFVrw3NdI0fzxZst
+	PCSR8uiz7Vq7Tyypp0uLPRD7G5C/MiR48OvrwyJObxumHq/afc3XlnU6jT7g8Bq0vhRUamRxIbz
+	QqgqdGLjHTNia1QPLReizfwMtlMzbqECJ3wOjqOhHFJggx29bFrsuvUWAfNze7MomF3HM6KUSkh
+	WpGEMy2FovpqtSV8o+Ps4c9DHjxTIjYQECeC/0A3DRnjhPPrzy0VLqJgRr4gfdO/r5WEbLoaV8b
+	KcSTKBGP8Kdg==
+X-Received: by 2002:a05:701a:cccd:20b0:1ab:aaf3:389d with SMTP id a92af1059eb24-1b5568234c2mr38548450c88.1.1796199319788;
+        Wed, 02 Dec 2026 00:15:19 -0800 (PST)
+X-Received: by 2002:a05:701a:cccd:20b0:1ab:aaf3:389d with SMTP id a92af1059eb24-1b5568234c2mr38548405c88.1.1796199319139;
+        Wed, 02 Dec 2026 00:15:19 -0800 (PST)
+Received: from hu-ggoripar-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm88145403c88.4.2026.12.02.00.15.13
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 00:15:18 -0800 (PST)
+From: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 13:44:59 +0530
+Subject: [PATCH v2 2/3] arm64: dts: qcom: hamoa: Add opp-level for UFS gear
+ speed
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,110 +116,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/3] veth: earlier txq wake and stop under
- backpressure
-To: Simon Schippers <simon.schippers@tu-dortmund.de>, netdev@vger.kernel.org
-Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
- <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Tim Gebauer <tim.gebauer@tu-dortmund.de>,
- =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
- "Michael S. Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- John Fastabend <john.fastabend@gmail.com>,
- Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
-Content-Language: en-US
-From: Jesper Dangaard Brouer <hawk@kernel.org>
-In-Reply-To: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-2-e2fe4cbce19d@oss.qualcomm.com>
+References: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com>
+In-Reply-To: <20261202-b4-ufs-qcom-multi-gear-scaling-v2-0-e2fe4cbce19d@oss.qualcomm.com>
+To: Manivannan Sadhasivam <mani@kernel.org>,
+        "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+        "Martin K. Petersen" <mkp@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: Nitin Rawat <nitin.rawat@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org,
+        Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>,
+        Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+X-Mailer: b4 0.16.0
+X-Proofpoint-GUID: OhQ00kIoghou_t2k5bwpmgNjWucWVfPq
+X-Proofpoint-ORIG-GUID: OhQ00kIoghou_t2k5bwpmgNjWucWVfPq
+X-Authority-Analysis: v=2.4 cv=F5DC5ahN c=1 sm=1 tr=0 ts=6b0fd399 cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=EUspDBNiAAAA:8 a=IWAy4dvJcaJ83IugCMUA:9 a=QEXdDO2ut3YA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX8+DjhEu83Z/U
+ Dqfw6iwDgQR7FGl6E2mSDiznh87lmoUvov1KykqiJxPA82Keit0DI+JEIggsRaQUryfBKZEgUFG
+ GaP0SWmQpaH5FnrGxVBxO2uiWJrLaRUnZF87cmKRG3v39/Jx5eMramy6RIR7/TeLSaQwDmO3dtM
+ iPVszYAYIuOvIK/Mh62IGjq7ZK7UXEeJ/A68mp7+pZzQplM9dNDA1w3LW/m+KguRZkKNu6uJxx3
+ 2dJ/VDskC5lXURdxtxlmMIoqEaedTU0QKpL8JUzYj6iyGHTpBBgzAB1C5fHUpzZh9YuZK+eZkF8
+ 3l2Shfjwo3S432tE1Wxw5KwVZ+Sy2ssl272rBf7WsikaCKD0vn8U3QM2Fupgnh26y61HA6zGkmo
+ BYwdJVdsapO9MX5DoCY+Sq1HKrk49Yf122l6CSJR0iwc0ahsRy6+HIf4VU9pxLnthDyL6fBx0cV
+ ZNqKdcJve/DA6z5oH4A==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMiBTYWx0ZWRfX5hxAI4Dv34xx
+ 1D+oVRo5k33em7p6rA82sCXLqRuxIQPTkjrEhlS1unmC9oVrxJ6QtkGa2SAj34OJP2alsu1kAE5
+ hFZzW3CLt3Ye8xQ266drcRsb0IYBPcE=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ spamscore=0 suspectscore=0 malwarescore=0 lowpriorityscore=0 impostorscore=0
+ phishscore=0 priorityscore=1501 adultscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020032
 
+Assign the appropriate UFS HS gear speed levels to each OPP frequency
+entry in the device tree, enabling proper per-frequency gear
+scaling (G1 at 75MHz, G3 at 150MHz, G5 at 300MHz).
 
+Reviewed-by: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+Signed-off-by: Nitin Rawat <nitin.rawat@oss.qualcomm.com>
+Signed-off-by: Giri Prasad Goriparthi <giri.goriparthi@oss.qualcomm.com>
+---
+ arch/arm64/boot/dts/qcom/hamoa.dtsi | 3 +++
+ 1 file changed, 3 insertions(+)
 
-On 11/25/26 16:23, Simon Schippers wrote:
-> While working on the veth BQL series [1], I noticed that veth was
-> sometimes faster with BQL enabled than without it. Debugging this showed
-> two reasons, both in how veth handles a full ptr_ring since commit
-> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce
-> TX drops"):
-> 
-> - With BQL, the completions inside the NAPI loop wake the txq in the
->    middle of the poll. Without BQL, veth_poll() wakes the stopped peer
->    txq only at the end of the poll. The wake raises NET_TX_SOFTIRQ on the
->    consumer CPU, which then refills the ring from the qdisc itself
->    instead of consuming. Patch 2 wakes the txq in the middle of the poll,
->    so that the producer refills the ring on its own CPU. Patch 1 adds
->    PTR_RING_BATCH, which sets the wake point.
-> 
-> - With BQL, veth_xmit() stops the txq after a successful produce.
->    Without BQL, it stops the txq only after a produce has failed, so
->    every refill ends with NETDEV_TX_BUSY and a requeue, which adds up to
->    many requeues under a flood. Patch 3 stops the txq as soon as the
->    ring is full, with a __ptr_ring_check_produce() right after the
->    produce, as in my tun patch [2].
-> 
-> Here are some highlights for the whole series against net-next, with
-> fq_codel on a veth pair with GRO on and TSO off, so that all traffic
-> takes the NAPI ptr_ring path, as with an XDP program on the peer. In a
-> virtme-ng VM on isolated host CPUs at a fixed frequency, 95% confidence
-> intervals over 50 boots per kernel, 40 boots for two senders:
-> 
->    one sender, threaded NAPI     net-next        series
->    pktgen, 64 byte UDP           1078122 pps     +24.8 +-0.5%
->    iperf3 TCP                      32682 Mbit/s   +1.4 +-0.6%
->    iperf3 UDP, 64 byte               362 Mbit/s   +1.4 +-0.5%
-> 
->    two iperf3 senders, one queue
->    TCP, softirq NAPI               25798 Mbit/s  +51.9 +-0.8%
->    TCP, threaded NAPI              22480 Mbit/s  +15.0 +-1.2%
->    UDP, threaded NAPI                701 Mbit/s  +15.2 +-0.5%
-> 
-> With a single sender and softirq NAPI the consumer runs on the sender's
-> CPU and the ring does not fill. iperf3 stays within 0.4% there, and
-> pktgen is 1.8% slower, which I could not separate from a shift of the
-> code layout, see patch 3. No other regressions were found.
->
+diff --git a/arch/arm64/boot/dts/qcom/hamoa.dtsi b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+index 443c1a5c212d..71c8a428de51 100644
+--- a/arch/arm64/boot/dts/qcom/hamoa.dtsi
++++ b/arch/arm64/boot/dts/qcom/hamoa.dtsi
+@@ -3946,6 +3946,7 @@ opp-75000000 {
+ 						 /bits/ 64 <0>,
+ 						 /bits/ 64 <0>,
+ 						 /bits/ 64 <0>;
++					opp-level = <1>; /* HS-G1 */
+ 					required-opps = <&rpmhpd_opp_low_svs>;
+ 				};
+ 
+@@ -3958,6 +3959,7 @@ opp-150000000 {
+ 						 /bits/ 64 <0>,
+ 						 /bits/ 64 <0>,
+ 						 /bits/ 64 <0>;
++					opp-level = <3>; /* HS-G3 */
+ 					required-opps = <&rpmhpd_opp_svs>;
+ 				};
+ 
+@@ -3970,6 +3972,7 @@ opp-300000000 {
+ 						 /bits/ 64 <0>,
+ 						 /bits/ 64 <0>,
+ 						 /bits/ 64 <0>;
++					opp-level = <5>; /* HS-G5 */
+ 					required-opps = <&rpmhpd_opp_nom>;
+ 				};
+ 			};
 
-Nice results, and a careful test setup.
+-- 
+2.43.0
 
-A note for others who test veth with a local sender. In my own veth
-tests, the socket send limit can be the bottleneck, before the
-ptr_ring or the qdisc. The test then measures the socket limit, not
-the veth backpressure. So if you want to test the qdisc or the
-ptr_ring, first make sure that one of them is the bottleneck.
-
-veth does not orphan the skb. A local skb is charged to the sending
-socket (skb->truesize in sk_wmem_alloc). Its destructor releases the
-charge: sock_wfree() for UDP, tcp_wfree() for TCP. This happens only
-when the skb is freed, or orphaned in ip_rcv_core() on the peer. So
-every skb in the qdisc and in the ptr_ring counts against the sender's
-socket.
-
-The limits are:
-  - UDP: SO_SNDBUF, default net.core.wmem_default, max net.core.wmem_max
-  - TCP: net.ipv4.tcp_wmem, and TCP Small Queues via
-    net.ipv4.tcp_limit_output_bytes
-
-The default wmem_default is 212992 bytes, defined as
-256 * SKB_TRUESIZE(256). Each skb counts with its truesize, not its
-packet length. Even a 64-byte UDP packet uses at least
-SKB_TRUESIZE(256), so at most about 256 skbs fit. Larger packets fit
-fewer. That is the size of the 256-entry ptr_ring alone, before the
-qdisc holds anything. pktgen skbs have no socket, so pktgen is not
-affected.
-
---Jesper
-
-> With two senders and softirq NAPI, TCP through fq_codel was 36% slower
-> than with noqueue. With this series the gap is 2%.
-> 
-> The measurement setup, the test scripts, the isolation of the host CPUs
-> and the benchmark runs, were done with Claude Code (Claude Opus 5.5).
-> The scripts are in [3].
-> 
-> [1] https://lore.kernel.org/netdev/20260612083530.1650245-1-hawk@kernel.org/
-> [2] https://lore.kernel.org/netdev/20260803183641.96882-1-simon.schippers@tu-dortmund.de/
-> [3] https://github.com/simoschip2000/veth-txq-wake-bench
