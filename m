@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796224220;
-	b=o4u7d1sqwf2urPvJZ8jxhmpDNKJ50gwOOgzOqETxlIAUB1zHGyexYyII5nw7n0VBYUrl
-	 3OGqUDMEX3hz7xQzF+8hE+RApcHnKhpi2BgRVtqoJznRzcotDPkrMG1ZEsIpocxD38N8L
-	 ibswcjzq941xNds+teb226LFMe93IrDK2dmFy7xJuYN8EB8brR73aAI1Ff2esgwlzDL96
-	 ntXm3VA4R2Y/0TCc9f3pthNc+VCNjXriTXb1U1eXWDiJ8mcoF+4OhH3Dpya7llcC28bPB
-	 5+YeJFkwV/FTqlOChGEL0c5o+RexVntIxfPh/8VNkzrNSjDFHtKKoKrIdXo59YWMIzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224220;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=aKqqjgODRrDU4cCNOB15T6a4MCphiWzHer9gL1lHiOs=;
-	b=EmVHyI054bvpujIIYOFsd4M4sIbFY8C+1cfULvJRPGixXtwGAttcdDSub/MLChoqc14y
-	 8gMJhCblscvuSNL+te9MXZYoXX70hn0S0aDf2Tfc7FdE6gD5kElMNCswo5yvfHrOZ/MGx
-	 TyKTM5DRIGDUHo9CTn4eHozWWOr+ZOIrn2pdx502aWFKuj2lCc4jFDEdZ1TGAmAQKC2t4
-	 l1QCTNh7syML5C+hKVFT102WXiY/x092Z5/cYal+T0qZ6Le8nBqjqCIQfIsaXEULlAK3j
-	 5cUri07tfI1UTdXz1O7fhvIDqUifFah+kIMtR7/KpRkXNldp0JKHSCaBrvcYtLkKqWA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQgNmepA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.43
-Received: from mail-ot1-f43.google.com (mail-ot1-f43.google.com [209.85.210.43])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796224223;
+	b=idN/gS+RLX7z6zCj1DCly7mQ3IEDJLJII3cUaNxxr8iqFqyXMdDICs3vzSNVWu+kjuX9
+	 UX3S3ehvuId1L5rNh4B2zS7TjhF4d1KYvUE1l+cvKv48JUYlKUZpGgyhyudCAPRu0TII6
+	 cc3mnMq8Kalg0uGtk/6syflEWMBsfCg2jJth8XkLh5ErTxIbksyEwbLGz2/fdZp9w93RD
+	 Ilz1TrJIeZvx97BzmTHsOp0O1KDAP6tyGHMlmXJabFdBmE8CT1XUYrCApRaFaar0KGoNi
+	 jfYvlUYbWSOHtf959x3sx7G8a2V0Y0NrHOk8B/dOqcacMHdZmRNY5mKazc5Z3e4rs/g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224223;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=dyx9X2abr5gnJHvwGcmcAPljnEUB94YUS2kcqeSe8LU=;
+	b=lkaSuHlWDWXD8lQQ0TWb1dUQ3qORlH5sQXemdNRwbaAbllA+RbQvAaYU2tlBEpgE1w7G
+	 H+r/AgruULAUN36Pc+vfGdnkhEfA3IVk+dX/leZZ1GaAi94SZUdfFuAsorP1Lgeks8x7G
+	 dKvF0GmoHPcbgt3jqwM2TqRwqYjmL2TTv9lrYJavGiy9L+Mg+Bx1i9zzGWkSrhou6B0+I
+	 Y2ONFC/xPt+h9Rp1xwfWEC0S4y692KldiXexNf5b5/Wd5wymux5v6EPObFNGbn/uPopru
+	 Bzl5vzNmzoyPDrBjmDRzDN5zIcTx6Ktt8FS7gOWiIYYFeO2frb1dXKiN/7PRCT1KVlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=plBiiIFO;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6004F606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:10:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6004F606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 850DC606A329;
+	Wed,  2 Dec 2026 15:10:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 850DC606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SQgNmepA
-Received: by mail-ot1-f43.google.com with SMTP id 46e09a7af769-84a248254f4so7615572a34.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:10:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796224219; cv=none;
-        d=google.com; s=arc-20260327;
-        b=hJJsdpufk21fTDH/NT6S5V6nknb3kcS505yh8b+LlALS8XJFthpMuVUAH9JgztoS9B
-         +mAa4ZyXiV1rs5IfsU02lewQNsNQ2wWBN9Cl5mgEinWl6oa63TvQS9bEyDnArKwv3Urm
-         V4A7NuV7SQF0UwOabMluH6+ISu/3TYdlNEAXLheMg8wiK6bc/JTr+7q5fWpTsbRI8oUi
-         361JnCDVHyyUOBI0BI/7z1W/ckXNZBRf9EM9IFS8MYl/8HRrpz54GpxuitqBmIO3vegO
-         CpXaN8UoB7abgAXJn9ReR15q5RRD/NIrjw+dOL/+nTIQd9vcijiDu0RnGrVS45V5ur3N
-         8HIw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=aKqqjgODRrDU4cCNOB15T6a4MCphiWzHer9gL1lHiOs=;
-        fh=CyDG/oU32K0XCsQZillc1Cs826T86Q5KHiPRKNFRDAw=;
-        b=bFb25PtTSrtUN/oQ16+QtJc7k8usWEn+GJ8zOFVO7tTVDiI9eBVzj4i901Sou7+Fxz
-         fdlhknEpIi8h4f1GCQ8KGITq7+nZlTNl/RF8JUG8M/uevRrrLhay6lKKH8Lqk6BmQAJM
-         yiPpmkArvPig7ZqiqUPXdB9U66rFd+jllxVU8frCqlpPnlC4HujIUsD4IjDUDpS8FwQZ
-         fDIcK/p72Gs5rH+8QA0IFg6UOSpCPnmfJ/LrAS2Tk98r/jKHWJsgpbqUQPDQEk02JPW2
-         MXWNJQZ1zC4MdXBEKQkTRpTlhPHakIHzOMEgva9jn5TcPO6SH3MAPRC8L8+gw7e/D4jP
-         OW7g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796224219; x=1796829019; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aKqqjgODRrDU4cCNOB15T6a4MCphiWzHer9gL1lHiOs=;
-        b=SQgNmepA5NslO9zmmn3BIPvgRbeJnJayfk6UCmsVt2pOjxUibf9JatyUbRB7hnCJl/
-         cD2p195yYc76DB8ltu/+FdUwY8v7s7bXxM/8YDo8rqufFkBJYH6H0kP5pW0vma6lWl1D
-         C746jL4yrURHz7WHmIwX/wO21t5xcLeSgWaqMQOGlUY/7nMvJvzGTgzRHg0MAgCnn3Dr
-         d+wrP6caKeENFQvmuPCs5ApeVCemGHmoJGbVSPq99MVlwVxvRd+jWu/yzdmAUhugQKhk
-         Si7IVI9nQ01bQ/M2jgUjccKW6qLMBkDxyKciK9d2Y/FL+ZZy5s5twoJTfH/u6IER8m2r
-         Q1ng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796224219; x=1796829019;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aKqqjgODRrDU4cCNOB15T6a4MCphiWzHer9gL1lHiOs=;
-        b=GOD2Kthi+JF4HKfney7E1HRaWuxDqOkddGC4dkiy1ICH0k0pGUTNgfvwj7y59LEFLp
-         HTLAyp2RMz21zW4n2T4obiOQQoip73NIebRYalQmOIS47cCYwYT/UaZlmnCqDJwz8grF
-         6CSGeSnaQ6hB7iogZUE4hjS7iw6KSrEg22Y8OilipgCl7w6tVUU6IMa3bWaGqZLBXX78
-         ABdQavXGI7m5OAgtCqNhan3SznSALpzyg9o0MUh91VzI+VAwKFNzlR733MDTNxUopv1U
-         sMuwv7HBJtsnePyCIghIhVeX59Go0DW3zJOJZZo+HVwrJ7jQbjb2MXHPQ/J1OuUPgnC3
-         fcFQ==
-X-Forwarded-Encrypted: i=1; AL+hErGyGK7lt/gV3pkOrfe2K9m4hbf46a7/YMd3O1cQ9CMxN2ZhNYgRY73qk827kTBtAZ9+yQqlPr9jsH7f20c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+4vFULBJryf4CD7ynBsHqxagD5qNSP4P1LfxpXI5HFoAnuIZ2s
-	2RnWhZpsZRJ5X4eyvUk0wjum25xE6ysvfrptGzTt6c/dV7Feld7tYCqzQRLQ9S/2iFkQ4iqFqsB
-	Dix1NiHC96s1qzpNWqVPo2Vlf+WFNfDlt+/EpYPE=
-X-Gm-Gg: AZFdTZcxT/ntw9GgzHbLx89g6FHeV1sVXLU6CwzaepullaYr1t3teeGRO0oG2lhSGZL
-	3EMquXmsE5VolicTEWCZ1UiSKZDdSjJSmoupCOFFbwwXIE0c6xN88YXNfXaU6N0r3TtKcwTdhZc
-	gpnA2Dq98R4dDTz/lz8+0uziiOs0BoAeFSlw9fW3OquKbgVRYx7exvNl0q4klGbp2nqvb3vJWzW
-	c8I525YI1rGLItfgE0aGf6kg6n6KRo8yYXoJkusjZZMcIiYB5Df/pS/CmlL70Jcd0SKmQUKvxJf
-	cNJqRFRa3MZNUfzPlyYM/pkzeLwuZ0kgdD5kHtO/LdCjjlyMl3gD9UXQEZV1qSdhEVx4Cfm4Bi4
-	4QfrFsX6OqeChtWB3+0DehJEVe5lmS8EWSdEyknc=
-X-Received: by 2002:a05:6830:2705:b0:844:ec25:c7f2 with SMTP id
- 46e09a7af769-863159323dfmr44442872a34.13.1796224219212; Wed, 02 Dec 2026
- 07:10:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=plBiiIFO
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 1B96DC01336;
+	Wed,  2 Dec 2026 15:10:32 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 18B286075F;
+	Wed,  2 Dec 2026 15:10:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4768811EA1BF8;
+	Wed, 02 Dec 2026 16:10:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224218; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=dyx9X2abr5gnJHvwGcmcAPljnEUB94YUS2kcqeSe8LU=;
+	b=plBiiIFOjApBQTT0TnDIMbPWyF51/OzqrdQRyfrJlOCi3VsvldAPqKcECQ7ijfOosLRw6j
+	EettoYV1C1He+cUSvMZjcKxaYtHB6FEVgYmOq9hRoIzoCCAC90Nvl35NFZWRlWkti8JLa0
+	PBJbdMzeY7rvy7yn8dODeBaF1VuBBVSksfgr21CkCxQlGTsTPXXCzcrlASTcU9N0/iH6Mm
+	bT4Ji/6SGsYl3HwZ83OxFirqVgCrMeEG9a1f6W3H+w4yIfDB3iBXXnRldVZ7lJZ6/jzDKz
+	6YtKyw6kofnwJetElanhJ1cDLwI/9E/rEuCB6JbxB5dXu1E7uy52kRDueW/m1w==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:55 +0100
+Subject: [PATCH v2 10/22] phy: cadence-torrent: drop diag_tx_drv from DP
+ voltage coeff
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,48 +64,163 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202145543.121935-1-himanshu.bakshi478@gmail.com> <axAzp_ANsU0bbCqv@stanley.mountain>
-In-Reply-To: <axAzp_ANsU0bbCqv@stanley.mountain>
-From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-Date: Wed, 2 Dec 2026 20:40:06 +0530
-X-Gm-Features: Aa3M54rw-ZRGKJrOSwAEktZDuoC_zYGSAvGQ_rSTCAcQ0ISGFRQzrx_Y-oOhq_8
-Message-ID: <CAGLmz9L4JCvb5chc2kyO2ZWRHQARYRZc7AnyL_mUzHMiw83zyg@mail.gmail.com>
-Subject: Re: [PATCH v1] staging: sm750fb: add hardware-accelerated color
- imageblit support
-To: Dan Carpenter <error27@gmail.com>
-Cc: sudip.mukherjee@gmail.com, teddy.wang@siliconmotion.com, 
-	gregkh@linuxfoundation.org, linux-fbdev@vger.kernel.org, 
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-10-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 
-Hi Dan,
+The DRV_DIAG_TX_DRV register is always written with the same value
+(0x0003) regardless of the voltage swing / pre-emphasis combination, so
+the diag_tx_drv member of the DisplayPort voltage coefficient structure
+only ever held a single constant and carried no information.
 
-You are really mistaken. I developed this entire code all on my own.
-For reference, I took inspiration from aty video driver and I studied
-Sm750 SiliconMotion documentation.
-If there is any way that will clarify that I did not take any help
-from an LLM, please let me know.
+Remove the diag_tx_drv member and write the constant directly at the
+call site, which also shrinks the coefficient table. Along the way, the
+structure and table are renamed to tp_dp_vltg_coeff and
+tp_dp_vltg_coeff_table for consistency with the rest of the driver.
 
-Thanks and Regards,
-Himanshu Bakshi
+No functional change intended.
 
-On Wed, Dec 2, 2026 at 8:35=E2=80=AFPM Dan Carpenter <error27@gmail.com> wr=
-ote:
->
-> On Wed, Dec 02, 2026 at 08:25:43PM +0530, himanshu bakshi wrote:
-> > From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-> >
-> > Add a hardware-accelerated function for color imageblit and dispatch
-> > imageblit operations to the monochrome or color implementation based
-> > on the source image depth.
-> >
-> > Signed-off-by: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-> > ---
->
-> This feels like an AI fix where the prompt is find a TODO and implement
-> the code...  We're not accepting AI code in staging.
->
-> regards,
-> dan carpenter
->
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ drivers/phy/cadence/phy-cadence-torrent.c | 66 ++++++++++++-------------------
+ 1 file changed, 25 insertions(+), 41 deletions(-)
+
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index d626e3780cf6..28627bd23445 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -445,9 +445,7 @@ static const struct cdns_torrent_vals *cdns_torrent_get_tbl_vals(const struct cd
+  * coefficients, for particular voltage swing and pre-emphasis level. Values
+  * are shared across all physical lanes.
+  */
+-struct coefficients {
+-	/* Value of DRV_DIAG_TX_DRV register to use */
+-	u16 diag_tx_drv;
++struct tp_dp_vltg_coeff {
+ 	/* Value of TX_TXCC_MGNFS_MULT_000 register to use */
+ 	u16 mgnfs_mult;
+ 	/* Value of TX_TXCC_CPOST_MULT_00 register to use */
+@@ -458,53 +456,40 @@ struct coefficients {
+  * Array consists of values of voltage-related registers for sd0801 PHY. A value
+  * of 0xFFFF is a placeholder for invalid combination, and will never be used.
+  */
+-static const struct coefficients vltg_coeff[4][4] = {
++static const struct tp_dp_vltg_coeff tp_dp_vltg_coeff_table[4][4] = {
+ 	/* voltage swing 0, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x002A,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
+-		 .cpost_mult = 0x0014},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0012,
+-		 .cpost_mult = 0x0020},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x002A}
++	{
++		{ .mgnfs_mult = 0x002A, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0014 },
++		{ .mgnfs_mult = 0x0012, .cpost_mult = 0x0020 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x002A },
+ 	},
+ 
+ 	/* voltage swing 1, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x001F,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
+-		 .cpost_mult = 0x0012},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x001F},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x001F, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0012 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x001F },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	},
+ 
+ 	/* voltage swing 2, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0013,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x0013},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x0013, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0013 },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	},
+ 
+ 	/* voltage swing 3, pre-emphasis 0->3 */
+-	{	{.diag_tx_drv = 0x0003, .mgnfs_mult = 0x0000,
+-		 .cpost_mult = 0x0000},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF},
+-		{.diag_tx_drv = 0xFFFF, .mgnfs_mult = 0xFFFF,
+-		 .cpost_mult = 0xFFFF}
++	{
++		{ .mgnfs_mult = 0x0000, .cpost_mult = 0x0000 },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
++		{ .mgnfs_mult = 0xFFFF, .cpost_mult = 0xFFFF },
+ 	}
+ };
+ 
+-
+ static void tp_reg_base_init(const struct tp_data *tp_data, u32 block_offset,
+ 			     struct tp_reg_base *ctx)
+ {
+@@ -1420,11 +1405,10 @@ static void tp_dp_set_voltages(const struct tp_data *tp_data, const struct tp_li
+ 		tp_reg_set_bits(reg_base, TX_DIAG_ACYA, TX_DIAG_ACYA_HBDC_MASK);
+ 
+ 		tp_reg_write(reg_base, TX_TXCC_CTRL, 0x08A4);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].diag_tx_drv;
+-		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, val);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
++		tp_reg_write(reg_base, DRV_DIAG_TX_DRV, 0x0003);
++		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].mgnfs_mult;
+ 		tp_reg_write(reg_base, TX_TXCC_MGNFS_MULT_000, val);
+-		val = vltg_coeff[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
++		val = tp_dp_vltg_coeff_table[dp->voltage[lane]][dp->pre[lane]].cpost_mult;
+ 		tp_reg_write(reg_base, TX_TXCC_CPOST_MULT_00, val);
+ 
+ 		/*
+
+-- 
+2.56.1
+
