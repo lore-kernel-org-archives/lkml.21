@@ -1,99 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796205496;
-	b=vrwSEASK2qLg4w6EP5RUHSkWUc4QulqhFJCP95o+DR32CJdK1tzlR6B246qbTAS0CfVT
-	 279G1cJ7RyTUsE9a1U4mXLNkKanXrcnZ5XxfzCvpsATkKYz1RqDUndNhtltXcA6s+Janf
-	 i63mNCZCP3yDEhNEvzpcoNE1Cm5MM/PLpWG5A0pXIyQpprL53eknZZmw6OZ3DUFw2AyPI
-	 cjB2dXT03ycC+5BlcqAVYFvEz3nV4UcBpb0NJyAE9zhrMue5O/s/PfTs8C5hBy9POjOdD
-	 reUhAIHXwTv00LmGCe8GyCeoddx8THbh7+rVTwp9acxyOcNL6xKMY2I7Dk6rG2G6EUQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205496;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=s32fiL/SwPzWyLddv1JbLbAHuY1lme6B+hZgVMUIhVA=;
-	b=UjML3UImyoRNJyRFBIZRAW8o+ODRiLoocTurh16CTKhPP5q+liBa27b4ScBbgUW4NYQs
-	 8NRKs5d9TDz6Y46xkVOa3xdUP2ZRaWADM7skYirnwBDy17MeqoSqI0oBx7WIZgDtzCY+e
-	 2ohpQjISmmMstxh08pXI68gxhOUxMIyxPWosP61H8vcDRHvtpO2UjQHl/5pihXEvMDkdk
-	 zOZytHZAhyMvp48lABLzZG39qGv0UCUsk89ZmzqI0hUgnWO8m3n3A2Hcq/5pTNYdCPE72
-	 Hi5vHQ1NKUXnSSnG8GSgxv0g75SEfwPb1Zod9G+X8uFv6Et6o9clI8FPo7r+ZBpttIQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnvxx4bQ;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.171
-Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796205499;
+	b=QuQK3LvliJ6A44ppEe8TCfL/R7VyJC6pCobQKlzNSYpZ2IhHwta8nvKn59TD5BVKXINx
+	 hzY12fz2fE32QXhc6l4ISkyyexPV+2q8pGIKYBd6ERrgHx/LhATWYc0CYJR/armn9AsTH
+	 juisGo1WpJD/g3ALb7FS2k5fxOmR7BNtuEgLr+E3UeQ/NHNF09ebCeljt/3srWaAe9Sv5
+	 r2E3g68Xitrf9Nyx26D3lWs78q8CebDN5hBoA1NIoO/YatwMx/cAcrMm6bvxadAjQfMPR
+	 Fq1C8t618CWqBN9C72HLfMot/ZxNKPoK/Z2SDNm3CjoV8LB1IubA9ek1Q4N87xt7Kbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205499;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=zPJZbZ7zVd4b8owIZy7+0FBO6wLliDa7zWr12+MpDkw=;
+	b=Jt6U3H8kxOdvbVggyws1crr2bg4uDAxyUT4UlrU4F8w4GChEr5E90AjfosMnW3FcmfQN
+	 WjaYc+8jHaVbeWhtqCNQMKUd0zLk9QMuWy5IZ+bSJzloUn4g4+0Zl3E0GtkApk2cVroET
+	 a9+ha6ep5jGdHPNmfexk/0PZISnPDDev/Yf+39NaRJIR5JWh4DvQnwexQ44h96p42OVgr
+	 bZdBlnXZ/u+XmHqRYTe9YMdzSiOHqlmj2iMIW8q1odyOzGukeP6UIf99qo5brE1CAPwoW
+	 OBh5E0txHmXFAUsvpgFDUcBzvpgGil4fLU1kwbr1XpXCrabq2IdOJXrhplxMJHtb4LQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZJvWdMoW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74229606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74229606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EA79606A339
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:58:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qnvxx4bQ
-Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f02f04a426so97360135ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:58:16 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796205496; cv=none;
-        d=google.com; s=arc-20260327;
-        b=k7VJumGMeMEZvcpnID6zAfC9UPDRMfLqYzYPaIBFdVOv9VyH1vOAsCBles0Jikx3J1
-         lWDCrJAvn/gP4Xh3q6nG3Vn1RZYJJtNdo07wb0jfiU4m8SiA/dRuFTvTaOM+azVDMPqh
-         7yK0DJKLGu5lCM7YzWghRjZlkNxfeX3XL3uqSY5/qqkI9VOvjBHc/kIu5X37bhof0BZy
-         xUAu3M0WUZtZom7F5LS9arn4s5b6buoi1OlpPPmEGLmu+VTpE2rFKJs9zQWWp/iFacB/
-         uCtGVsSZMm+6ZsQmghgBKIfOMxuXCgUgPbAuOPbyN5tzhLGkp0276Bg9djfL8S/GD3Qn
-         H1VQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=s32fiL/SwPzWyLddv1JbLbAHuY1lme6B+hZgVMUIhVA=;
-        fh=IBkT72v2WylRicMNrBn+1ZrCr9jJO7kIvg6j02EVlcI=;
-        b=I7l8YRNccaiHtZvydjErnRQHpkm1KMdCzgXN5vXA7EOj5ut9Dj65b6fYzHbcrRaTA+
-         X2rOTUdc6OIoEihMs83Y5Nse/GlrHl1uHUm5Dg8s86zbirk3VrMyYvTvk7I9VnFUTEg2
-         xqL1PXTAZPeIJUAiyy/i+Csb2MYPilKP/UuCUg5oBDk+VNldsohaxeEyytHvJ+hI36xU
-         9h6TcoXrK8cTcQppqTpCfyJhsieUfDcwjRfIbauDMxyfwohdII8Uzme64ykApOWFg7B3
-         T7T+5TTpeuUG7z8MLRCyEsT4XRm7trMDwZa7tdtoOZBgzAhzmE15AABZ+YRRcE0fqhKE
-         3U5A==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205496; x=1796810296; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=s32fiL/SwPzWyLddv1JbLbAHuY1lme6B+hZgVMUIhVA=;
-        b=qnvxx4bQS60TKP4sjQNSFkpaXDj/lvEsDKS4RrI4aKW1Qezjp5xVB2nEt20xpTb7zL
-         viBUp/jIEMCeBz2Ve0+Djjbm69NSgjz4WUT2tuiAmGP6CNDwQxKJT9UDOizASwECOuHW
-         PAwSVOrWbPn1Smjbss6iVw3jD+KZrKl8rBDWcoRGVRDVcbts1l7mK/xhyDpk8vhncbgR
-         gQNMS7ad57RGcHYlW9xVh30k288z1nQXy9/bOzmO1T1y7I465kEZwsLdcUmj/Adq5Pys
-         n/oh2nyyYaNZnpcmNxEx/+JiZrRpEZLkDp4UdCkxw/JiBB4ZnQimKBp5obloZZOE2tMP
-         db5g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205496; x=1796810296;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=s32fiL/SwPzWyLddv1JbLbAHuY1lme6B+hZgVMUIhVA=;
-        b=rrkJj4YY8U4Zfs23Sr9V2ACR0h+n7aS7JKTzfHjxle2PskbhFt2Z8Zdd2w6fjtrO70
-         ONdGz2k3SRede4w2pjSWav++uXgMsjMC5Ulbb2+EVBFkHDf8etPi6fJ81r3JkCxInju+
-         q28dhwfoY7O0JmnAmBJNQFfF6z9JMF6A7+je1etRRj8BszL7bQxQRDlglWHeQoKUDPkE
-         WmWLS//6133/PkVzlWdekeJHA8M1wL+5SZgmu0M8Kx17BjBdjw3wG80e+WJ5t8dVP3lQ
-         mgd3VkxehWnDcSAD4n1pfQ9PED1hmm5pxIvS7mpdLzAe+5Pp5lKwPkAhB1S8Fh4gEeEQ
-         oySw==
-X-Forwarded-Encrypted: i=1; AL+hErFz8+Its3gJ/VdSWs2+T40WYTOyFfcSqJi6hHGJJJ8HDsK9uH3axGa3zwncWX+g2O0R9A/KLkcSupp1r1I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8TuSvrcfAwnkpPowcbF3bevbLqTYWQF2Rl396RbqYsJStz9UKG
-	EbGuMbkff5Y52ZocAGyBhbu3otlzZkvS0DhqCQ2xYfgR0VEd9Kb/V7NvC2JprZQwqcWsS5v/kLx
-	NtVyOLyjUU87SB2T/H6KqM7VDIpRNmIg=
-X-Gm-Gg: AZFdTZcd+9UP3h1jHTss1S+qT0+Bamr0PFbzMfeDLRw7C3iHG/lgiWwuMSxUOkERLrx
-	nhlYYw3Pi0a8PJa8z2lLaJRtNuuYwawB/SQOw3DprQG5YdP///T4Lv5jO96axDePHlxximZBwbd
-	9e42F0z9Ura24attzdewuhzk122+O7+porpNXqJG6zyT4yE08/Iq6PA0A0dmAC3CiTXINdvbaeS
-	8q6EaGFix1BKXsXeNh8IUAicFvps4o4K5YsXD+HinEOBfOaffowyTBbLummRkw8PPFD9Ur++v9R
-	gkhzFMsrg16RZORDTrrU9p8kHQmR3EK71ggqLMQ0Dfge+EiI6hBVZ2J3EUUOHgZ2yBZeQHITFY/
-	ITT0m2se2oqgpiMPHavJURSmjuif4er8NGt8V
-X-Received: by 2002:a17:902:e5c5:b0:2ed:a96:8a03 with SMTP id
- d9443c01a7336-2f03f27e77amr381917095ad.55.1796205495615; Wed, 02 Dec 2026
- 01:58:15 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=ZJvWdMoW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2E0151F00932;
+	Wed,  2 Dec 2026 09:58:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796205498;
+	bh=zPJZbZ7zVd4b8owIZy7+0FBO6wLliDa7zWr12+MpDkw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZJvWdMoW6UX2ktDADHUJsVT/2Ym/3rbBNdVzqsH+t/gqBClq7h1gPY6GuwKVR9tfa
+	 XxXVtu0PySk5GLFL+dlxdfSoA7RrINf3nw/yQlY5iLRYqcPU7I5crd/GgmkbCtK/ML
+	 QXhn4wvJb4PuZ48i4aRE4PXn2sJmYH+xlHltmRyE=
+Date: Wed, 2 Dec 2026 10:58:16 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Rosen Penev <rosenp@gmail.com>
+Cc: Srinivas Kandagatla <srini@kernel.org>, linux-kernel@vger.kernel.org,
+	egc112@msn.com
+Subject: Re: [PATCH v2] nvmem: brcm_nvram: don't cut NVRAM data shorter than
+ its header length
+Message-ID: <2026120244-cobalt-violet-de41@gregkh>
+References: <20261129215551.20747-1-rosenp@gmail.com>
+ <b5ecfda4-4cf1-43c0-9e90-81a1fa8c9906@kernel.org>
+ <CAKxU2N9N7O782LnKFc7qB1XUc0UK96AiwcFVwGm6WMb1r0XF2w@mail.gmail.com>
+ <2026120217-jumble-deluge-0ea0@gregkh>
+ <CAKxU2N8LBAqtROLKSUpBPXiEKyG2NLnZQyNGM1yjiRKZsKWFEw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,21 +59,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125222513.1446099-1-elkin@google.com>
-In-Reply-To: <20261125222513.1446099-1-elkin@google.com>
-From: Iker Pedrosa <ikerpedrosam@gmail.com>
-Date: Wed, 2 Dec 2026 10:58:03 +0100
-X-Gm-Features: Aa3M54qstH1U86bNjSZOvrW-mBfnbHDpN1OfwC5dvturBIQ8TL9PM22hkv7-_20
-Message-ID: <CABdCQ=O8dim1zLQOjpubjUWw_c_gtr60mKejtc9KpiSEHbdz6g@mail.gmail.com>
-Subject: Re: [PATCH 0/3] drm/sitronix: st7920: fix SPI DMA buffer, unplug
- guard, and row address
-To: Elkin Cruz <elkin@google.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	llvm@lists.linux.dev, irogers@google.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAKxU2N8LBAqtROLKSUpBPXiEKyG2NLnZQyNGM1yjiRKZsKWFEw@mail.gmail.com>
 
-Series looks good.
+On Wed, Dec 02, 2026 at 01:52:34AM -0800, Rosen Penev wrote:
+> On Tue, Dec 1, 2026 at 11:37 PM Greg Kroah-Hartman
+> <gregkh@linuxfoundation.org> wrote:
+> >
+> > On Tue, Dec 01, 2026 at 08:09:43PM -0800, Rosen Penev wrote:
+> > > On Tue, Dec 1, 2026 at 5:55 AM Srinivas Kandagatla <srini@kernel.org> wrote:
+> > > >
+> > > >
+> > > >
+> > > > On 11/29/26 9:55 PM, Rosen Penev wrote:
+> > > > > brcm_nvram_copy_data() sizes the data by stripping trailing bytes that
+> > > > > equal the last byte of the region. NVRAM content itself ends with NUL
+> > > > > bytes, so when the region is padded with 0x00 instead of erased 0xff,
+> > > > > the loop also strips the end of the content. Since
+> > > > > commit a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
+> > > > > the header length is checked against that size, and such NVRAM is now
+> > > > > rejected. On an ASUS RT-N16, whose CFE pads NVRAM with zeros:
+> > > > >
+> > > > >   brcm_nvram 1dff8000.nvram: NVRAM length (2600) exceeds data size (2596)
+> > > > >
+> > > > > Extend the data to the length in the header when that fits in the
+> > > > > mapped region. The buffer still covers every byte the parser reads,
+> > > > > so the out-of-bounds protection is kept.
+> > > > >
+> > > > > Fixes: a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
+> > > >
+> > > > CC Stable missing.
+> > > Is that seriously it? The bots will backport it anyway.
+> >
+> > Maybe, maybe not.  You are taking a chance we will not do it unless cc:
+> > stable is really there.
+> I think all my commits with Fixes: tags have been backported. Even
+> some without. I'll resend just in case.
 
-Reviewed-by: Iker Pedrosa <ikerpedrosam@gmail.com>
+You got lucky, AND you did not get any notification if things failed to
+apply properly.  That's why the documentation says you HAVE to put a cc:
+stable if you want it backported.
+
+thanks,
+
+greg k-h
