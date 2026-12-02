@@ -1,71 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174007;
-	b=jBSKwdrO+FcuA0sLmXl5R9Iqjwb0ylMoWStB8jizcGCI/K/9ZPRurfaBPRTjryKR1FTQ
-	 aW7i4DQFxSxIt9Mrf2xxbxhN+GEVWLMwvNcJ6WMJv76FTBD5R6h/UT4vlNcFyLjBenJFa
-	 4I6d/4GzArFhDU0XyzjM8bjA9QNEV2CPOlfi/N1i+isXX7epPuQqn8WjYZ67h/a6ErFVt
-	 TlM+8JjZxnrBP3l5HGX61SMqz+g0nQ4sK5PMdw0yOYsB/0ae1UXj+guJ82BgumNILljpJ
-	 gRnHAmIszSOz+MM0UG+3hDN6VKkKoXqlDROmV1x6CtaHOHHPzyGFaMppWDA45vlfSig==
+	t=1796174050;
+	b=RzzzF5VdDDIdFKZ6VS8xYh9pmjZ8hl7W4YaJEhzVnaR2NfCCQNbujMKIn/iHJjzz29xw
+	 FBXGbX1HVjebAPYOvP8mPFMAjaz+gZJYyoawx0Mm5cri3bpLPM6qv9IlE2K3VGk9GTR7J
+	 AweBCA5FEgU27HgBe0DCAnZaiKgJMHrNPZuz8T+FqLNFHBL8gr2q/isa3krUMDQzn0fEu
+	 tgv+ythSWIGpBv9be7FPhRoLA2CTeKlQB8ugmFP4nNAhHCXIg1+oKDsb5kSwDoHRMTR1L
+	 6CggDs0xAU+BtJe0fJwq2G/tx7zFI0j1BgvgNf15AW9gpIv2FlNK+ZX+iLg7EtzheZg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174007;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fOlvshP/YcFsjcW7SJ5A5bn4Yu0bR1Gj+VKTnVrOK5I=;
-	b=RYRTd/3s/LTRwVgffbihIJgNx5dVyTb/Iqc79tuSiniAM3WcM9lT1h3wuPRPGQTBK+hO
-	 Jw4SrYgVjXteZqf67plHn6Ex6NxLwB+uu7jt9CcWEUT+CosXS08TG84NCUMoWXPODLv62
-	 3NGLFVafU1ae2Sb/tYXkrST7t0/Bhf64ta3F4m0N+Z1yLbpjXOIa+KTCqANxDAJufXALE
-	 kzVovtHoGnNCOe3Z+AcNG4blmFn4YxL+L9Upel+m4cvPmaO43gKZk80sL0JmqLvjRwp1g
-	 8ikfdd68X18Q1yuxNa4OqdmIZYSYWrFRGa4It7X5p/rh3RCzC/xVS3issQIKi4GdgpA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174050;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=xtxNDuxabYczVsqsPUxgU8lx6srpTLfk7vRvTwB+o0I=;
+	b=hdqNVGHzZaUnsupG9sdLnyurtfxVI9cUj27VpZ2RI6LHR2XIAmsT9XfaF/C2gC/XOdrx
+	 78JQWDtuZL2gfrAvPYu/pBgP9SBZSQsOATtKeCpL4csWn4yxWfq6zzUoCyotphJLacE/9
+	 hMh/lmxSvzWubm32Ke0T0Y6AuO88v2E2OLnf/UIeFCvwHT6k/Dzd9KdWe54vrxlsC4I8Z
+	 oWhSA7j6fwa7dBUvg0yKGpCnEQuRdDFDZKAQ4a63uOy0Hx3pyStVmk52HBZZRvX6fHXZQ
+	 4moGf8GqsAvDBrJIv4CGNuSgA3TybIkYZvMyrVM0BQqTzOz+ogLwRbESpYT69YmjzJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLrK0rZO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wic1xoI3;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFB9606A323;
-	Wed,  2 Dec 2026 01:13:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05A6D606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:14:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05A6D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BLrK0rZO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5504E1F00893;
-	Wed,  2 Dec 2026 01:13:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796174006;
-	bh=fOlvshP/YcFsjcW7SJ5A5bn4Yu0bR1Gj+VKTnVrOK5I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BLrK0rZONvzZ6ckaO6HJrKlaFW8GqdcgzN3qZHbZJQgWs+9YZBb0pHy6ddxUNIDOw
-	 0Q33Ultuf7PYcLpUz2dK25cAdse7mGKvbvEYsFm7eTrC5LRsb5ZiV8s2/yjkcfkafO
-	 mY6WXyo6PEGcuCR70bBUoPr9dek7hqT3zCI9of1RKbzuSNVJV1mLudRM32WnPh6kSj
-	 w4RYkdeRw80ONuKVA92/vRsEtKAV4FUvlnSYFqYTS5VFGuTivb1DF/CkcLzT+FvxX+
-	 J2zP6WlwYw8EfRhfHjG2vHblYfSfonxtcB8K3YGI0zFSnGcmaJ1ZEd7Pozk8MgLQSl
-	 cmzI8fneb00kA==
-Date: Tue, 1 Dec 2026 17:13:25 -0800
-From: Oliver Upton <oupton@kernel.org>
-To: Colton Lewis <coltonlewis@google.com>
-Cc: Marc Zyngier <maz@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>,
-	Joey Gouly <joey.gouly@arm.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Zenghui Yu <yuzenghui@huawei.com>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	James Clark <james.clark@linaro.org>,
-	Alexandru Elisei <alexandru.elisei@arm.com>,
-	Mingwei Zhang <mizhang@google.com>,
-	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
-	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	kvm@vger.kernel.org, linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v10 15/33] KVM: arm64: Construct mdcr_el2 in a local
- variable in kvm_arm_setup_mdcr_el2()
-Message-ID: <aw9wtWT-fnfK8UDP@kernel.org>
-References: <20261119185215.632334-1-coltonlewis@google.com>
- <20261119185215.632334-16-coltonlewis@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wic1xoI3
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so115673225e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 17:14:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796174048; x=1796778848; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=xtxNDuxabYczVsqsPUxgU8lx6srpTLfk7vRvTwB+o0I=;
+        b=Wic1xoI3POJcwhl5VqJClmPBW5+CqXbOPP/6NB1TO+vl2Nf7qno5djWwDKJwFLS1mI
+         5cjrqlCjLVZMbzQWhIIKEXkAeDalf3DmmTqb/zWcIP9cMUzmSm4ILSkuV56iL7yVOPun
+         5R0jIVsa7Q6iQ+gJSltybqUVJxohQ1IOJFTQOmXEus0Q2gDI6JQVCb4tFBbsAV6IkGpb
+         CUPs92GMaOKYKr6xgfMTsacLn04JAfOjyeaMObACKr052z+cfEYgzjTObkh21ukG8un9
+         VxQ1WSeKoGdymTANpvSUEkX+lpevdQs84pj9zkhxee4+LKx2IU8x1RYF9YP6cIQuYlCX
+         fMww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796174048; x=1796778848;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xtxNDuxabYczVsqsPUxgU8lx6srpTLfk7vRvTwB+o0I=;
+        b=Aaeq4uJHtZa5C944JQjqraSH+/dwIWlrw8c0Eh8M1Nd33MYkmLcbxsWFxxlI2gj7sg
+         P6nZhaX32674Z+kkJJoGFjkpYi4q7pUk89eKYgoo+AOZdTUT2y2CwGozbIAYyUkHmQf7
+         5Y66G3ok6lwTqJUUxHX7dBwKc9gHGUx3U3KmLi4Fak7u2dFR724viYD5AuKsj68ajQYd
+         s0UCA68W6P3EIKnDIsJVJU/z/G7ni+TTG1fNo1WZwL3p/Zp3Hk5ncV4UfeaS2rxAupMk
+         QAmxytmXXld7TWQ7NgDopav9yblsaHMbDIoQs2AUAtT65FAuzX/SUGPQTiL5GHZKK48+
+         9aQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGJvfUl3TQtXyjlcwjto2aqUo/b4S18bZZ6P2AEGHiiEQUtopbvxyCCZO5VceXSKq+3fO8NLs5+tKog+ec=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9A1asmDH3Nt0qrDsqL5g/SckXm2+jux8bovDCANxegWYgD4oF1
+	ETezQVwFuwQxPk2pBW9fPZ1gfNeVCGPx7HOigNpoxeGuyQ0e1nav1o/U
+X-Gm-Gg: AZFdTZdLSqvFcfkdhYDR3Jyd3Z5yMgCkneztVJ4Xbzby6jpUKRZ8oduZgGr9gh76LDd
+	c98mXAYnvd9qjezBTaNoOSEJMo/7eworStFOzsbpU+4iH4aw+UsEDxus98tANiGsDjP+c9jC9wM
+	a/z9e7WWXm/8NQhpHDF980TocmPg3JJ6/YDBIpuQXZkBpTih1cvojrgtrhIhpgWi35SE+pJxc3d
+	ftQRs4dBCzkLNqyPR+EvAVQI1XwkpY785Lrf1I3u/3uoA+DlcYJi60xU/zpGyRbE1W6WL0UPELJ
+	YQg6AWR5x/nh3coOyQCLTAKcwdVVMKh1dplbojb3JsS1Tz3RLR6PIb95VE7iFSc3EyvedEAP72e
+	JZnGDMKQMGo/zmYofaSf1vi1rBjwb/GXMm6brnoSLuqXVp09KUwwYgT3g14xnD+TMdf5eL+XH+g
+	1uS24/a28Hjg8FsUaTGeHpC1o+ATn5P0IO7iz2xUnTc0+a25yZ1IRg2uGm19dMZDA7ECu9fHMnz
+	G4ciGk/CTQsr01YS2O4CcTq5d5loVUR1guWr7VcFr2cBX23NPWdQ5R2XN6xG9ogtQkPqeCUEIJz
+	8AR8BASF5vlvNynFtF/rr6r9XbT7soP18TDm1RPoL45zIqyJoDUvuDANYZCN7qSUhuqsyE5ceX4
+	9jCELOO+HdXbmIudCkNbhXhJh30pCgBYdGNeWbsLy77RDLXCvlk4ICtndvmoGPSJUc/CCEaRRkf
+	O54zAUXx0VB92iLicwRm2Y0BvKLFnrB4LtobK11IgTwGI8HQJTM0l4hKbtjf77+Cl8LfU=
+X-Received: by 2002:a05:600c:4e4c:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bb88938d2dmr720292215e9.32.1796174048171;
+        Tue, 01 Dec 2026 17:14:08 -0800 (PST)
+Received: from MacBook-Pro-von-Karl.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b09bsm1940811905e9.4.2026.12.01.17.14.07
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 17:14:07 -0800 (PST)
+Date: Wed, 2 Dec 2026 02:14:05 +0100
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Gabriele Monaco <gmonaco@redhat.com>
+Cc: Wen Yang <wen.yang@linux.dev>, Nam Cao <namcao@linutronix.de>, 
+	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v8 04/14] rv: Disarm HA timers on the storage free path
+Message-ID: <aw9wgJEnSZE9U6eT@gmail.com>
+References: <cover.1793900349.git.wen.yang@linux.dev>
+ <0ab3632933008e028855e158b4b978881a2715dc.1793900349.git.wen.yang@linux.dev>
+ <20261130044335.31832-1-kmehltretter@gmail.com>
+ <a2ae62be718eb7401d19a4fd3b70a8e54198ec54.camel@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,125 +103,41 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261119185215.632334-16-coltonlewis@google.com>
+In-Reply-To: <a2ae62be718eb7401d19a4fd3b70a8e54198ec54.camel@redhat.com>
 
-On Thu, Nov 19, 2026 at 06:51:57PM +0000, Colton Lewis wrote:
-> Construct the new MDCR_EL2 value in a local variable before writing it
-> once to vcpu->arch.mdcr_el2. This avoids exposing intermediate states in
-> vcpu->arch.mdcr_el2 to interrupt or NMI handlers that may inspect it,
-> and simplifies upcoming Partitioned PMU modifications to MDCR_EL2.
+On Tue, Dec 01, 2026 at 08:30:03AM +0100, Gabriele Monaco wrote:
+> > da_monitor_destroy() also needs rcu_barrier() after this loop so
+> > in-flight da_kfree_cb() callbacks finish before teardown returns.
 > 
-> Signed-off-by: Colton Lewis <coltonlewis@google.com>
+> In theory, yes, but I believe that's only relevant for RV monitors as kernel
+> modules, since after return they can be removed at any time.
+> 
+> Currently, we do not support that.
+> It doesn't hurt to rcu_barrier() unconditionally here, but I'd say we can have
+> some cleaner and common solution once we support monitors built as modules.
+> 
+> Or am I missing something else here?
+> 
 
-Is this actually necessary? The number of PMCs is fixed for the lifetime
-of the VM.
+I was thinking about disable followed by re-enable.
+
+Storages already unlinked by da_destroy_storage() are no longer in
+da_monitor_ht, and synchronize_rcu() does not wait for their da_kfree_cb()
+callbacks to run. 
+
+If a timer is still armed on one of those storages, re-enabling clears
+ha_mon_destroying before da_kfree_cb() cancels it, so the old timer can fire
+and report a violation in the new session.
+
+I reproduced this with nomiss using rcu_nocbs=all and delays in
+da_destroy_storage() and da_kfree_cb().
+
+A timer from before disable fired after re-enable, and rcu_barrier() in
+da_monitor_destroy() stopped it.
+
+Your dead flag would have prevented that. But with init-once timers and
+unconditional cancel on free, da_monitor_destroy() still needs rcu_barrier().
 
 Thanks,
-Oliver
+Karl
 
-> ---
->  arch/arm64/include/asm/kvm_nested.h |  2 +-
->  arch/arm64/kvm/debug.c              | 27 +++++++++++++++------------
->  arch/arm64/kvm/nested.c             |  6 +++---
->  3 files changed, 19 insertions(+), 16 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_nested.h b/arch/arm64/include/asm/kvm_nested.h
-> index 0f899addafa8b..a1ad046428a2d 100644
-> --- a/arch/arm64/include/asm/kvm_nested.h
-> +++ b/arch/arm64/include/asm/kvm_nested.h
-> @@ -90,7 +90,7 @@ extern void check_nested_vcpu_requests(struct kvm_vcpu *vcpu);
->  extern void kvm_nested_flush_hwstate(struct kvm_vcpu *vcpu);
->  extern void kvm_nested_sync_hwstate(struct kvm_vcpu *vcpu);
->  
-> -extern void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu);
-> +void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu, u64 *mdcr);
->  
->  struct kvm_s2_trans {
->  	phys_addr_t output;
-> diff --git a/arch/arm64/kvm/debug.c b/arch/arm64/kvm/debug.c
-> index f4d7b12045e8f..89c9fb0cfeee2 100644
-> --- a/arch/arm64/kvm/debug.c
-> +++ b/arch/arm64/kvm/debug.c
-> @@ -37,38 +37,41 @@ static int cpu_has_spe(u64 dfr0)
->   */
->  static void kvm_arm_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  {
-> +	u64 mdcr;
-> +
->  	preempt_disable();
->  
->  	/*
->  	 * This also clears MDCR_EL2_E2PB_MASK and MDCR_EL2_E2TB_MASK
->  	 * to disable guest access to the profiling and trace buffers
->  	 */
-> -	vcpu->arch.mdcr_el2 = FIELD_PREP(MDCR_EL2_HPMN,
-> -					 *host_data_ptr(nr_event_counters));
-> -	vcpu->arch.mdcr_el2 |= (MDCR_EL2_TPM |
-> -				MDCR_EL2_TPMS |
-> -				MDCR_EL2_TTRF |
-> -				MDCR_EL2_TPMCR |
-> -				MDCR_EL2_TDRA |
-> -				MDCR_EL2_TDOSA);
-> +	mdcr = FIELD_PREP(MDCR_EL2_HPMN, *host_data_ptr(nr_event_counters));
-> +	mdcr |= (MDCR_EL2_TPM |
-> +		 MDCR_EL2_TPMS |
-> +		 MDCR_EL2_TTRF |
-> +		 MDCR_EL2_TPMCR |
-> +		 MDCR_EL2_TDRA |
-> +		 MDCR_EL2_TDOSA);
->  
->  	/* Is the VM being debugged by userspace? */
->  	if (vcpu->guest_debug)
->  		/* Route all software debug exceptions to EL2 */
-> -		vcpu->arch.mdcr_el2 |= MDCR_EL2_TDE;
-> +		mdcr |= MDCR_EL2_TDE;
->  
->  	/*
->  	 * Trap debug registers if the guest doesn't have ownership of them.
->  	 */
->  	if (!kvm_guest_owns_debug_regs(vcpu))
-> -		vcpu->arch.mdcr_el2 |= MDCR_EL2_TDA;
-> +		mdcr |= MDCR_EL2_TDA;
->  
->  	if (vcpu_has_nv(vcpu))
-> -		kvm_nested_setup_mdcr_el2(vcpu);
-> +		kvm_nested_setup_mdcr_el2(vcpu, &mdcr);
-> +
-> +	WRITE_ONCE(vcpu->arch.mdcr_el2, mdcr);
->  
->  	/* Write MDCR_EL2 directly if we're already at EL2 */
->  	if (has_vhe())
-> -		write_sysreg(vcpu->arch.mdcr_el2, mdcr_el2);
-> +		write_sysreg(mdcr, mdcr_el2);
->  
->  	preempt_enable();
->  }
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 4d83281a7a28b..b80d90ede9004 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -2237,12 +2237,12 @@ void kvm_nested_sync_hwstate(struct kvm_vcpu *vcpu)
->  				 MDCR_EL2_TDCC	|	\
->  				 MDCR_EL2_TDOSA)
->  
-> -void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu)
-> +void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu, u64 *mdcr)
->  {
->  	u64 guest_mdcr = __vcpu_sys_reg(vcpu, MDCR_EL2);
->  
->  	if (is_nested_ctxt(vcpu))
-> -		vcpu->arch.mdcr_el2 |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
-> +		*mdcr |= (guest_mdcr & NV_MDCR_GUEST_INCLUDE);
->  	/*
->  	 * In yet another example where FEAT_NV2 is fscking broken, accesses
->  	 * to MDSCR_EL1 are redirected to the VNCR despite having an effect
-> @@ -2252,5 +2252,5 @@ void kvm_nested_setup_mdcr_el2(struct kvm_vcpu *vcpu)
->  	 * trap MDSCR_EL1.
->  	 */
->  	else if (!cpus_have_final_cap(ARM64_HAS_FGT))
-> -		vcpu->arch.mdcr_el2 |= MDCR_EL2_TDA;
-> +		*mdcr |= MDCR_EL2_TDA;
->  }
-> -- 
-> 2.56.1.708.g77570a6a1d-goog
-> 
