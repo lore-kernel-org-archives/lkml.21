@@ -1,51 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205284;
-	b=QFNlS9fCDBYR3EF+vXcXFYh2IvwW7guP76dubS7yHe1KeIYDcEUNtiRoIarQhylRS+fj
-	 digOqt+SVXn+xPzYYXTY4L8gP6RTZy8yn3G3K/qmwCWIiZ7WWNmTe3inhitzDB4LQsEGw
-	 +QFNFEcaIHJTZoqOpa7LArUgq2lF1Ix6M1i3Bwod45V/NUlSZhC32CXZYFOlsBOtnqhvK
-	 DrGuu2fPlasYriNKbt9fEXqP9LuaDG5ShmHqyPXsg2iRqfdpm7R4TSi4brH2sWvtfmsI9
-	 fG0BA8QzluxrBzRLkZBVcX/0he4h+6aRPsfZ8gyoJs9MflcD4XxY7LW/AwjDBxHGOGw==
+	t=1796205297;
+	b=TXbGRP0xlUBQ7gyXRDknNxuEPiuD/TK8nfwu2+BIH0pHWx5xxgemJRPKGLhSVuyunHDU
+	 p35Xp13HaimOZDm9FY4W0ZbIf9oQ9WNoRtB2HcLhdMQO95nHXBaWVRWGMEq3DYwnBs+xt
+	 YFEXObBf9FIgyULlFh7/R1786zYW98HqneORRbgXfpX6P74YU4gMrcl6mWs4P+SwofiOY
+	 THjY9MJyYLqBQLb1H0g9CrDDU308A5GiGE4M9PfwJv+rlfTdw1+AMqx8V4vkBkNTCShMt
+	 siV98Gdei8KDw5pl+7Y2apQefo0sY39BzBvc6ovEgcNnNVZnlL//Amq7tS50aA0iiYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205284;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=m4RECwAggg/TyT8pV5JP/DdvBHIlROOXcCKplBR0MDI=;
-	b=Geyxt5wc1jc1nvJ+GxbTsbUxRO8K4U1g2E0SR7H3Qn5zH/wdDovL1ieZT7tWk2iim1ml
-	 LhJafU6KAD8/PYJ2oMizjwk7KZ5jbU41xkiV6ali3GuPVNYQU2krme49LJ/hyBOuUpq+h
-	 I14bYVrqxYiixwRq1DrhazOgiAw97mE0Zp/JsVxicFzZtpDfhX1Efvu1OVHuI166l7NgZ
-	 6YvbnSaYmET6J9NdH61GYn5ogDBdryz3OOS/3K91HKqvc6oRCBifXffSqjCG8kWmJeYZk
-	 6+/7P7lalLayzBGYh3d0oFPjJLjahn4DLTo+hHv4ycdk03smZjNWAYY5LmYpJ3/bLuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205297;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=e5SSuiJoOdB8hf4HH+0HtwYuui8b626VoJDwCwDttEQ=;
+	b=S3r1HoKsrCnY8LkpKTffWisyzakQmYncaJn19Fg/WK8V02EV+Idax9H/DCQp6zlmVrGm
+	 PzFXtYdgbumXbmVfiLGry0Ycv3poTTozGeumTSokvDPbT9yGsYcI1qA9OTJClKPYmrCs9
+	 V3HsPfxMhtep6ATpjT7z5K+uSpi4tBYc2EXJ83OWr8eYLM8218CaS8muUnJMzCjf50R1Q
+	 z58NhCNph0g8v3Ob/m88p3WM8zi/r4XSDDdnRws14UM+nQ6jAFxEssIU1H5PNRaUlM94U
+	 bXvwevfnqDXDH/BqvS3xGUcSBezUl96tlKUMUTrfh2rar1t0jz8ohU0LE9j5ZtVQYPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.zgclab.edu.cn;
-	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
-	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b="O25/gG8C";
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EA268606A322;
-	Wed,  2 Dec 2026 09:54:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA268606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=O25/gG8C
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=m4RECwAggg/TyT8pV5JP/DdvBHIlROOXcCKplBR0MDI=; b=O25/gG8CME0lh
-	uYdiIhOBnOcjwBbZFY/M+6KulgKnW4kGwTnb+p3elm4Zkv6RAJJb8urI2r7RrKOk
-	q9CIJhjApCuTtOFwlnpwSvmBAtVbX0PYHqFzqShuWecJ7ukds4HxYh4678tuZ574
-	Nw20TIxBRqKZK69e2yZVeNQwo+vKlw=
-Received: from qaic_v2_final.eml (unknown [58.206.202.11])
-	by web4 (Coremail) with SMTP id ywQGZQBXEwHR6g9r9QN0Ag--.23707S2;
-	Wed, 02 Dec 2026 17:54:25 +0800 (CST)
-From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
-To: Jeff Hugo <jeff.hugo@oss.qualcomm.com>, Carl Vanderlip <carl.vanderlip@oss.qualcomm.com>
-Cc: Oded Gabbay <ogabbay@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, Christian König <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>, linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v2] accel/qaic: hold dma_resv lock when mapping imported buffers
-Date: Wed, 02 Dec 2026 17:53:54 +0800
-Message-ID: <179620523445.1748.9890336734113660703@mail.zgclab.edu.cn>
+	dmarc=fail header.from=kernel.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.43
+Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D53C606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D53C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so11757498f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:54:56 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796205295; x=1796810095;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e5SSuiJoOdB8hf4HH+0HtwYuui8b626VoJDwCwDttEQ=;
+        b=aatI5uWD7zMbfzAM/G3D2fvDQDFQjYnYZmKyPmWrVWeNW5orlwszg7ay1lKSbwdd2E
+         5IWqd9FGLcUrytEsfBVKfh/LDLhv+tZEBQOW8Q/lBBo8iLSNlbBrqdXMU3DvN6V9iudh
+         Y5rROxRpq3LDA54i4pVFXBD2Q8ufqr3552EOQcZO2bpLD48Iw3f/JEaTD1e+Xm393bfi
+         DEUor0kEXV98KhfWAEgn+mvoUvrjrhvW3Lhyou13hz6EwLXjSRxeTCuelwanCTJ6dL5G
+         dv9JuLSl6SCXAhcGPN+aLAC0i306SaUm2zuq9DCH/xoIOsvH3QPWYhQvEKG1GvuYeHZ7
+         QZsw==
+X-Forwarded-Encrypted: i=1; AL+hErHpBQlwfYm1dgJ63DkyIXjsrzhde0pz2M4JtGv5eXtVxtqm1PR+OtY0V3BD1BP79zGWsQcDkWuAhkXfLLo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z82GmAlMHX3O9/kS9SDDLxv9fOGBIRxG/Gg94jKcYd/xy7idEmS
+	7glAdfHFBobkfnG2WQR7vxCa3mTSZBFPGHdj0kGbSJUZZ1ZN4Pw3+5YY
+X-Gm-Gg: AZFdTZdnOjYwVrLfSk79EzH4iHsUx++v6mrEaqQTbFqMr6HHuaN/g9HhoBQ2k2/f5hE
+	sD1G7sb3uO7fqBIJKFLossKZIzP6jFcJvV1HPI/JrRvshnfAgqg3F3E5WhEQvQBOfV8JXZr7Os5
+	Qet4i+rRPe/iDhz7XfTQ2Ibf2Wswe7R0KKy4usegQbmVaExP0cM4kFIUNxbtH9MI3yeyz2pB/jF
+	FM4NAeoQuIeMFAfiAPqkFt+6m/YoT7pXS4JkWvGs3YOgP8s+SEZqIeq8dtKp05VSK/iKR8pFgG9
+	XnGFVkqHbY0PsNHDP6Q7YcOWCmO7f4JAMgqPV0DBwZitb5Z/zRCSXpXkSkbYTxOGQ13NpH6D2EN
+	2yqovxuRGs35ed6zZ9PpuzyC6sJEtHfG6eqeRMXe1nSfC2LJf9N1xzNu1CL8vkf3IB66K3cBO6p
+	+u8EMMiJejaZxb9yztveENFy233SdYfiV5hQ0fWZGwAjok07mnvZLxbWweXw0ziF9VK5S1CyO53
+	ClWavVkFaZ8kIY7FQHtUiMIH8XrCDhGLnUDhW8ZditnJeq+e2MMdL6omvqyCVcVFuJb9AVZ+RVz
+	+D4UeslzubtSSULLtq1An6dH59oxB6ZF9NBwpg0=
+X-Received: by 2002:a05:600c:8287:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bb887e064dmr795143845e9.1.1796205294793;
+        Wed, 02 Dec 2026 01:54:54 -0800 (PST)
+Received: from tiehlicka (nat2.prg.suse.com. [195.250.132.146])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853b216esm1148433885e9.12.2026.12.02.01.54.53
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:54:54 -0800 (PST)
+From: Michal Hocko <mhocko@kernel.org>
+To: David Hildenbrand <david@kernel.org>
+Cc: David Rientjes <rientjes@google.com>,
+	Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	mhocko@suse.com,
+	Andrew Morton <akpm@linux-foundation.org>,
+	<linux-mm@kvack.org>,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: [PATCH 0/10] assorted oom fixes
+Date: Wed,  2 Dec 2026 10:53:53 +0100
+Message-ID: <20261202095450.296675-1-mhocko@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,75 +84,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:ywQGZQBXEwHR6g9r9QN0Ag--.23707S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7ZF15Gry8CrW7tw43tF1fWFg_yoW8uF4UpF
-	WFgr9rCrZ0qrWUZFWUZ3yUGr1Y9w4Yk345uF4DJa4fZFn8WrnIqr18KFnxAFn8Wr9rAF90
-	vr17uwn3ur9rAF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPqb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2kKe7AKxVWUXVWUAwAac4AC62xK8xCEY4vEwIxC
-	4wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7
-	IYx2IY67AKxVWUXVWUAwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4U
-	M4x0Y48IcVAKI48JM4IIrI8v6xkF7I0E8cxan2IY04v7MxkF7I0En4kS14v26r1q6r43Mx
-	kIecxEwVAFwVW8uwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s02
-	6c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw
-	0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvE
-	c7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14
-	v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x
-	07bF18QUUUUU=
-X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAQQJD2sP2tohsQAAs3
 
-qaic_prepare_import_bo() maps an imported dma-buf with
-dma_buf_map_attachment() and qaic_unprepare_import_bo() unmaps it with
-dma_buf_unmap_attachment().  Those are the locked variants: the dma-buf
-locking convention requires importers to hold the buffer's reservation
-lock when calling them, and both assert it via dma_resv_assert_held(),
-i.e. lockdep_assert_held() on attach->dmabuf->resv.
+Hi David,
+these are assorted oom related fixes. There is nothing super critical in
+there but the patch1 is using a potential UAF for oom_disabled (v1 only
+feature) situations so I've marked it for stable explicitly.
+All these are based on Chris Mason's reports so thanks for those!
 
-qaic calls both without holding the reservation lock, so on a
-lockdep-enabled kernel every slice attach/detach against an imported
-buffer trips the lockdep assertion (a WARNING with a backtrace).
+Patch9 depends on
+https://lore.kernel.org/all/20261113-mason-migrate-et-al-fixes-v2-1-50a2ed382b61@kernel.org/
+which should be already sitting in the Andrew's queue.
 
-Use the dedicated dma_buf_map_attachment_unlocked() and
-dma_buf_unmap_attachment_unlocked() helpers, which take the reservation
-lock around the map and unmap calls.
+I would still appreciate second pair of eyes on these patches before
+merging so please take a look David Rientjes and Ben on those oom
+related and I would appreciate Johannes input especially on memcg
+specific and the reclaim specific ones.
 
-Fixes: ff13be830333 ("accel/qaic: Add datapath")
-Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
----
-
-Changes in v2:
-- Use dma_buf_map_attachment_unlocked() and
-  dma_buf_unmap_attachment_unlocked() instead of open-coding
-  dma_resv_lock()/dma_resv_unlock() (suggested by Jeff).
-
- drivers/accel/qaic/qaic_data.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/accel/qaic/qaic_data.c b/drivers/accel/qaic/qaic_data.c
-index ee35e13091b3..1fd24418f6f4 100644
---- a/drivers/accel/qaic/qaic_data.c
-+++ b/drivers/accel/qaic/qaic_data.c
-@@ -895,7 +895,7 @@ static int qaic_prepare_import_bo(struct qaic_bo *bo, struct qaic_attach_slice_h
- 	struct sg_table *sgt;
- 	int ret;
- 
--	sgt = dma_buf_map_attachment(obj->import_attach, hdr->dir);
-+	sgt = dma_buf_map_attachment_unlocked(obj->import_attach, hdr->dir);
- 	if (IS_ERR(sgt)) {
- 		ret = PTR_ERR(sgt);
- 		return ret;
-@@ -936,7 +936,7 @@ static int qaic_prepare_bo(struct qaic_device *qdev, struct qaic_bo *bo,
- 
- static void qaic_unprepare_import_bo(struct qaic_bo *bo)
- {
--	dma_buf_unmap_attachment(bo->base.import_attach, bo->sgt, bo->dir);
-+	dma_buf_unmap_attachment_unlocked(bo->base.import_attach, bo->sgt, bo->dir);
- 	bo->sgt = NULL;
- }
- 
+Thanks a lot!
 
