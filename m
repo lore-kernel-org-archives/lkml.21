@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170740;
-	b=uEOqiXUsLmneCrbTj3Wknj7d27m7nivDNguySut8wHuAAINaCJYDkrW1qDZRmkj+t4SV
-	 0F0W3jxaYZ6KzGxQJzledTYPMP9JxdMZ8IaFV3ktzk1akg/MJ0RVXBjJuocgh0/Dudn8l
-	 LGNKfHri4Ok/AnMI1yJtkBH1j6HciH8z+fTiahYA4QBCK1hPMqvBnh46FXUwXgGTdx6Bu
-	 a7gOI9FsbJJwnYzCoI0LUB2HqgxdvfBLbys7WkU/NrwheLgZbxbw6oc2OKDEDE6bEoGP9
-	 MF3A8ldubkl0JYnWZ29r46/EJEKfTr0sE9IMEBShUTUwp7GW6Gagp8NFQUJq3AjgNWA==
+	t=1796170799;
+	b=K3AJ6ljkOgeR/IlLWgwWqMgpNHiUbr2j/mnXpNL4ywnNeodsixjKOBnUYwmKW5tor4tN
+	 JVOKbIGdgYigGMr88ihXANmPdfbdt94bl8Hgjq2MawHtCPWf9aduBwAX/+mJPQ4BHbatA
+	 n2QrQeTbjjMJCTO0DJkkRUHaZ5QLKiDH+jyQeV54CpV0U6EWY4nhsds5a0m9Nl4PdWtdP
+	 umthtBx5xr8dQhMsqc89JglauxSglAeN7XgbxWCfHRO7Ba7OYAYxmbXM7xbMvup4A3rNW
+	 24EujS8Z7Gqh6E0hmAWKyfRaBcqSw1uQkOVlKDeUqDbgg+Ez3Mc3MVH3vomezEEdbdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170740;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796170799;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7bOkrj0Sb2XtjVLjv++X4TYgssspWZuw3ZbOJC8/EXY=;
-	b=iUo9FDOl/alDs7hEt7mEaUg02PcE+BrWgCeoG24BcKpsage5kDKvQDWxcM1ml8trT5AJ
-	 o1/wze2orMJU/q4Th3HFh8A+Xa+BbiDK8yvCkmodx064r7BO1IlBYIngJ6Svhbkc1jHvA
-	 rbvdqi1BUW0ptnAeV3He2tSYR8mfQEJo7BqslCRnkDuKy/PgbOKaeLd/lZVwIlvjEsIaR
-	 nZ/0HByqHi7l6jsWFdIemk2C78kNcGXIVQEGEOXzlIQSS2j1QgqM7fdc9FRgvX2+gWFxx
-	 QNBLFQ8fuqaSTGvDpUP/mj2ZpQmgTNrYx/fQGannRhuo+vIkWRNSmOJFRXDVQzhw5mA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+	b=oeqQKyY+5ydlYspeIP9/B+TjQWxm+tGxqUTnRf+Z0gEN/UmWbkxXJlsYZRNLHbpAYztd
+	 HjdHjpYTezr4U88Cqwu5eCH40Xy/mmLGJr+b1GJ0gs2iP2IAP3FSom2vFIcHcPHk6SZyi
+	 TzEcHHr0aObk9mAumCPZG0vhRkngLPNei+9JrCpVRHqZKVBLuTB5eFCScuLz6GVDRSslO
+	 olr1M4eHqLMrqrGSCx0VF6k/etF4UQ75bUpCGxrnn9IJFiP3FekytwcsemOnyRgMJK7Jq
+	 pTmMT+AZWHppBnzOvDb4g4VNVUcEgYRPPlNFaHBkJsGDfNEybw1IPY4xM2vonR+RKqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJ8wXngQ;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hXkeXBzX;
+	arc=none smtp.remote-ip=209.85.210.197
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6BE5606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:18:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6BE5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18A91606A320
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:19:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18A91606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--suseendranb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aJ8wXngQ
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-9496577d4c4so1397152885a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:18:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hXkeXBzX
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8b647bbf8a9so11132003b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:19:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796170739; x=1796775539; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7bOkrj0Sb2XtjVLjv++X4TYgssspWZuw3ZbOJC8/EXY=;
-        b=aJ8wXngQzUfsxyGiRYuRnV2RZPEbTQ8Saa1TJGD3NXWtFW5UnTcWTDcL6qfaM+3WCa
-         lHekoT3y/IL9HMUo4+p8PiAR/2FpnzGsDrZocpLuWbhySn9NE/HEj5vr2rmFkCAiO9gx
-         E5v5C2P+WhtAuTEFXT56FUBfiaHu3Ino9wBPklmOWA5Md7BPZyRmfrc8c0QFvEFKML29
-         KypZeSk4SXZHJPC27n+975NfseWSQ5CdDa40UcFhlkoqBqhoR5NwxZYAJwiCkykWElta
-         hO7fLeW6e0hRq/RQ7xeu0mFqUr/ZOuBp+un15PcFkksxRuQq8ZoLDWU9oKIN85AaR0yH
-         f2HA==
+        d=google.com; s=20260707; t=1796170798; x=1796775598; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+        b=hXkeXBzXtC8D4RZo5x0Zs1MePHlLxWaCpNYrHqV4HemxIvmWvxdBKe3Bp36lIjkZ57
+         sgTkMOY1dsYVFn/6Woh1YpKXrcaO51oj1JMmRtYcKcz8GvBJbgonY41LZdNDNvuKOfy2
+         jdiKxUPf7AC8+Beq0Ty8LhbVyhPKGEEUFBDsDMUYwN5TiEwmz26Klga0iOxOaS371jBY
+         tJPTO/HLm7vw3lbDRod1rc5t0wOqSSYOn/NUyDVyk2ruzJ8lgjKaKvcfiRw1ROgZbkc6
+         gLh12lDnUiikSv8asKt8pTr27P+sNOZc8EbVEw83PQ3+ZgcaJPPZRReuCDmEohmAKMwA
+         c6HQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796170739; x=1796775539;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7bOkrj0Sb2XtjVLjv++X4TYgssspWZuw3ZbOJC8/EXY=;
-        b=pjW3seCecM7C9/hKyMC/u0SMuYfekJ/taB+uMUoQ4FYUu+CfyyjdKQrU9+dVzkWorm
-         lWI677DPEy2F3h28M8FvVYIzgwX+gdHZEUhWINHKyoufUo72fFHCl03uujnc6WDqqy1l
-         BYv6nd6Sh7olDQXdRBQZwHnnVfIucq+SQyEos3g57GcjFK3w4iA6utF6/QuXbcl3omQ5
-         HtQ7BupiifHNv2PSq9lPyNW9JNqiaChTMTQu27XNtq+2/Hl3izzSblcT/p4mGWzptZXS
-         ASFPBsynhc9a8RqDjWObZzDx4oBj5L5hSEFg374YM88QJA/1JeaVYeAmNaU4VIdsLPQp
-         VYQw==
-X-Forwarded-Encrypted: i=1; AL+hErFxm16g++UN3/B8Zbk0JMP2/IA4CG+eVs6Lc7AYNBECZnwmEqHcWVxUX3FPGnKstELYRdJZWnOoIdA6Duc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9/PlouI073wGeLJyhWk0dwBI22udIuFVnNYXnE1DxhCt3pG6Ej
-	SMXY1KvchzYNx456m9ygLJMKnRh6cYt5/abDboG67aLQfce8dExeJk0k21m15dDy
-X-Gm-Gg: AZFdTZfw8Rk7qU3EZXQLfVC6EKAtAXZv1FOmMOFSUPS8+kNq+xZCtxGD4A6L00+XuNp
-	912frqFU3aqqZSYQN1cumuWRPiDueFEbULrXRnfspjKd3DEICiAWm/rqktgMUhsGsawRTTDwlZT
-	lDigK9gs0vazvObt+gF8UI5vRpGv0ESQ3ZGf5s9OIhL1NcJbPrRh2okHcIDV4pX3bFB4AwDPe7S
-	FwyW3w2K2Jg48mb70rIu2YSgEEXHgvhiWmFjSjNqiNNl/1PTRiTuXwZrK4ByF+Tu9TAcbHtYQhI
-	dONSXDwZ6mbJaEFgF/YBwbSs3S3YLzW5V/uO2KmdHochTuTQuTdbIidD6b0PcloKbffCPAGE36e
-	GYkNrRRNNx4tYNpuY+GwuomHD3nLaEP9bjNpWmdtqp152DKLA2Mjp8Gjxe9PnSHBecYQKxlfNgy
-	DWxEb1kQTCHJ1Xtz+tosV6tnuFlDdZ8Sxlw+wqXdUNGsU5o/+GCSYEV3Y0T4c/wJyJEk80RWBmc
-	fW+h3kyeN+Wg4nTOiDYk9fSAgnt2pdpcgZO57XGkh3e9Yq/ZiET7XAEbCaCMO3On61Dp1+Vtj9+
-	im2OBO/0rOlMU4sYYN54AU4MbleSUEWs99lb73zY2tmrfsqfnaXcRyzMEdHPDwP/tP8FqTUloQj
-	vlF7LNp5xz71TyMwJZVp+tBmpzxpAdKcKrOuq5A==
-X-Received: by 2002:a05:620a:84c8:b0:949:6c43:5381 with SMTP id af79cd13be357-949ba8193cemr6293541585a.1.1796170738714;
-        Tue, 01 Dec 2026 16:18:58 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949ca98d9d6sm2750985885a.18.2026.12.01.16.18.57
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 16:18:58 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v2] x86/unwind: Recover the fgraph return address behind a rethook
-Date: Tue,  1 Dec 2026 16:18:52 -0800
-Message-Id: <20261202001852.71375-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+        d=1e100.net; s=20260707; t=1796170798; x=1796775598;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Hv98t1Fb91UVL1RlN+9jTo1Nuc2GltKfxtYHxVzYacU=;
+        b=Zaoab7vYUt4Ceu3Fp/x/G2i880XHDTDd7w/IiYL9rUYaXfT/2zHMzCPVUzTP73tRHG
+         rOq7J0HYNz4qhNgNrvxKOK116QfijFyGshF+Stmi2yX9G6WNmFYVw6GkXCwWSnFpjbgE
+         t6B7cUS0vOSR9ZfbsLWs6SPZAkW2oB5n9PZN4eA8I6SqorbKQOPr+AuxNA8UZsCapNup
+         FyIpV2Ni/XR3JoCwbAFqERF6eLHtuqFDYJ5pTQ67w1QUFUBjfSPFQOd4f4Y4MW4RruW8
+         cDxSHOI60N24WnOln6BunvrgMxTJt/jPKe0qjafW2QcjYCtEJ4Y4307G/nrKOxwvXf5N
+         9CYw==
+X-Forwarded-Encrypted: i=1; AL+hErHWhV6uD2BTqfi2qJ7FDivPRdN8GiddLlxiZF10cwWbaRxSbjJDoglYtJkzhCn+sPJ/5blfDArvwYcqMkI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9k492TM5td8cgkN/Ju1c/kw12PKNJVlzDK8wlKrzGKYOaa1wxh
+	O3oNcceakirdbjm4QLNFtU79VsAfCqb/6ApSITnhT2gNPpysUNAxP0nAALiFB93AWIlPqr9KdIh
+	UQlsivJA/zFjhwLVRmTojuYt4ew==
+X-Received: from pfob25.prod.google.com ([2002:aa7:8719:0:b0:8a0:91b7:e7b9])
+ (user=suseendranb job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:493:b0:3db:4e0a:df51 with SMTP id adf61e73a8af0-4014b65da7dmr43226017637.22.1796170798131;
+ Tue, 01 Dec 2026 16:19:58 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:19:35 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,73 +75,227 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202001946.1226273-1-suseendranb@google.com>
+Subject: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
+From: Suseendran Bhaskaran <suseendranb@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
+	Dan Williams <djbw@kernel.org>, David Hildenbrand <david@kernel.org>
+Cc: Alexander Graf <graf@amazon.com>, Alison Schofield <alison.schofield@intel.com>, 
+	Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Changyuan Lyu <changyuanl@google.com>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang <dave.jiang@intel.com>, 
+	David Rientjes <rientjes@google.com>, Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>, 
+	Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+	"Liam R. Howlett" <liam@infradead.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Michal Hocko <mhocko@suse.com>, Oscar Salvador <osalvador@suse.de>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>, 
+	Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka <vbabka@kernel.org>, 
+	Will Deacon <will@kernel.org>, kexec@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-cxl@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	nvdimm@lists.linux.dev, x86@kernel.org, 
+	Suseendran Bhaskaran <suseendranb@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-unwind_recover_ret_addr() asks ftrace_graph_ret_addr() and then
-unwind_recover_rethook() for the original return address. That works
-when the function graph tracer hooks the return of a function after a
-kretprobe did: the stack has return_to_handler(), the shadow stack of
-fgraph has arch_rethook_trampoline() and the rethook node has the
-original address.
+Many server workloads need a portable, NUMA-aware way to carve out large
+aligned regions of DRAM at boot -- keeping only a modest pool of System
+RAM per NUMA node for the host kernel while handing the rest off to
+external memory consumers outside the buddy allocator and boot vmemmap.
+Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
+across KHO live updates, /dev/pmemX block devices backing fsdax
+filesystems, and other driver-managed memory pools.
 
-When the kretprobe hooks the return last, the stack has
-arch_rethook_trampoline() and the rethook node has return_to_handler().
-Nothing translates that address, so the stack trace ends there:
+Today there is no portable way to establish that split at boot across
+x86_64 and arm64:
 
-  => rw_verify_area
-  => vfs_read
-  => return_to_handler
+ - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
+   absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
+   dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
+ - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
+   For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
+   node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
+ - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
+   ~16 MiB/GiB of boot struct page arrays upfront and preventing
+   ZONE_DEVICE or driver-managed attachment.
+ - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
+   after early allocations (and boot RAM cannot be offlined on arm64).
 
-This happens when the kretprobe is registered before the function_graph
-tracer or an fprobe exit handler is enabled for the same function. It
-also happens in the other order when the function is reached by a tail
-call from a traced function, like ksys_read(): the rethook node then
-has the return_to_handler() of the caller.
+Design
+------
+This series adds CONFIG_EXTMEM and a single boot parameter:
 
-Translate the address found in the rethook node with
-ftrace_graph_ret_addr(), and repeat, at most 10 times, while that
-gives the rethook trampoline again. Do it in unwind_recover_rethook(),
-so that the unwinding from pt_regs gets it, too.
+  extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
 
-Fixes: 19138af1bd88 ("x86/unwind: Recover kretprobe trampoline entry")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-v2: the loop stops after 10 rounds, as asked by Steven Rostedt.
-v1: https://lore.kernel.org/r/20261125210905.33319-1-evanfengff@gmail.com
+  <nid>|all    target node, every node with RAM, or any node if omitted
+  <size|max>   bytes to carve (multiple of <align>), or "max" for all
+               available aligned RAM above 4 GiB and keep=<size>
+  <align>      power-of-two alignment >= section size (default: 128M on
+               4K/16K pages, 512M on 64K pages)
+  keep=<size>  minimum System RAM to leave uncarved on the target node(s)
 
-QEMU: function_graph, fprobe exit and kretprobes on vfs_read()/ksys_read() in 6 orders, stacktrace trigger in rw_verify_area(): complete in 0 of 6 before, 6 of 6 after. kprobes kunit and ftrace selftests (kprobe, dynevent, ftrace) give the same results.
-Found and written with the help of an AI coding assistant.
+The idea of extmem= is a software-defined, NUMA-aware counterpart to EFI
+Soft Reserved memory that feeds existing DAX and libnvdimm drivers rather
+than introducing a workload-specific allocator:
 
- arch/x86/include/asm/unwind.h | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ 1. Early boot switches pre-NUMA allocations bottom-up (and prefers
+    cold-boot x86_64 physical KASLR slots below 4 GiB), then carves
+    aligned ranges per NUMA node right after SRAT/DT parsing -- before
+    NODE_DATA, vmemmap, or KASAN shadow allocation -- leaving at least
+    keep=<size> of System RAM on each node.
+ 2. Before SMP bringup, carved ranges are unmapped from the direct/linear
+    map so runtime ZONE_DEVICE mapping and hotplug work unchanged.
+ 3. Each carved range is split out of System RAM in /proc/iomem and
+    published as a neutral "extmem" platform device:
+    - dax_hmem binds it by default as device_dax (honoring 1 GiB PUD or
+      2 MiB PMD alignment without zeroing memory; dax_hmem.region_idle=1
+      leaves the DAX region unallocated for daxctl reconfiguration).
+    - Alternatively, unbinding hmem and binding ramdax via driver_override
+      exposes /dev/pmemX block devices for fsdax filesystems.
+ 4. Across KHO kexec, extmem preserves its region table in a small KHO
+    subtree and revives the exact same physical ranges before
+    kho_memory_init_early() marks unpreserved RAM allocatable.
 
-diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
-index 7cede4dc21f0..b12e1556085c 100644
---- a/arch/x86/include/asm/unwind.h
-+++ b/arch/x86/include/asm/unwind.h
-@@ -108,9 +108,17 @@ unsigned long unwind_recover_rethook(struct unwind_state *state,
- 				     unsigned long addr, unsigned long *addr_p)
- {
- #ifdef CONFIG_RETHOOK
--	if (is_rethook_trampoline(addr))
--		return rethook_find_ret_addr(state->task, (unsigned long)addr_p,
-+	/*
-+	 * The rethook and the hook of ftrace_graph can sit on top of each
-+	 * other in any order, and more than once after a tail call. Stop
-+	 * after 10 rounds in case a lookup keeps giving the trampoline.
-+	 */
-+	for (int i = 0; i < 10 && is_rethook_trampoline(addr); i++) {
-+		addr = rethook_find_ret_addr(state->task, (unsigned long)addr_p,
- 					     &state->kr_cur);
-+		addr = ftrace_graph_ret_addr(state->task, &state->graph_idx,
-+					     addr, addr_p);
-+	}
- #endif
- 	return addr;
- }
+Series layout (11 patches)
+--------------------------
+ - Patches 1-2: Fix 4 GiB clamping and memblock flag handling in
+   multi-range CMA search, then factor that range picker into memblock
+   so CMA and extmem share one implementation (plus memblock tests).
+ - Patches 3-4: Pre-SMP direct/linear-map unmap helpers on x86_64 and
+   arm64.
+ - Patch 5: Core extmem= parser, per-node carving, /proc/iomem split,
+   and "extmem" platform device registration.
+ - Patch 6: dax_hmem binding for "extmem" devices with per-region
+   alignment.
+ - Patches 7-9: Fix ramdax devres teardown and probe validation, then
+   support binding "extmem" devices via driver_override.
+ - Patch 10: Keep cold-boot x86_64 physical KASLR below 4 GiB when
+   extmem= is set.
+ - Patch 11: KHO kexec preservation and revival for carved regions.
 
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
--- 
-2.39.3 (Apple Git-146)
+Note on staging: patches 1, 7, and 8 are self-contained prerequisite
+bugfixes included here so the RFC applies and runs cleanly as one series;
+happy to send them separately for review if that is preferred.
 
+Validation
+----------
+Tested on akpm/mm-new (872ceec1e3ca) + this series with zero kernel
+warnings on bare-metal x86_64 (2-socket, 240-CPU Xeon Platinum 8581C,
+768 GiB total, 2 NUMA nodes) and arm64 (64-CPU Ampere Altra, 256 GiB):
+
+ - Carving and vmemmap savings (extmem=all:max:1G:keep=32G):
+   * x86_64: carved 701 GiB (350 + 351 GiB), retaining 33.1 / 32.3 GiB
+     System RAM per node; boot reserved memory dropped 12.20 -> 1.25 GiB.
+   * arm64: carved 223 GiB; boot reserved memory dropped 4.84 -> 1.03 GiB.
+ - Direct/linear-map unmap and alignment:
+   * On x86_64, unbinding hmem (or booting with dax_hmem.region_idle=1)
+     dropped DirectMap1G by exactly 701 GiB; a 32 GiB, 128 MiB-aligned
+     carveout straddling 1 GiB boundaries dropped 31 GiB DirectMap1G +
+     1 GiB DirectMap2M with zero 4 KiB fragmentation.
+   * dax_hmem enforced 1 GiB PUD alignment on x86_64 and capped to 2 MiB
+     PMD on arm64; hugetlb_cma=2G coexisted cleanly on both.
+ - Driver handoff and KHO kexec:
+   * Verified hmem <-> ramdax switching (ext4 -o dax=always on /dev/pmemX)
+     and bare-metal KHO kexec byte-for-byte preservation on both
+     architectures.
+
+Example output on the 2-node x86_64 host with extmem=all:max:1G:keep=32G:
+
+  dmesg:
+    extmem: carved [0x00000008c0000000-0x000000603fffffff] (358400 MiB) on node 0
+    extmem: carved [0x0000006880000000-0x000000c03fffffff] (359424 MiB) on node 1
+
+  /proc/iomem (above 4 GiB):
+    100000000-8bfffffff : System RAM
+    8c0000000-603fffffff : External Memory
+      8c0000000-603fffffff : dax0.0
+    6040000000-6075ffffff : System RAM
+    6080000000-687fffffff : System RAM
+    6880000000-c03fffffff : External Memory
+      6880000000-c03fffffff : dax1.0
+    c040000000-c077ffffff : System RAM
+
+Things I would like feedback on:
+--------------------------------
+
+ 1. Driver binding: extmem registers neutral "extmem" platform devices
+    matched by dax_hmem by default and claimable by ramdax via
+    driver_override (like e820_pmem and pmem-region). Does this match
+    DAX/nvdimm expectations?
+ 2. Direct map lifecycle: patches 3-4 unmap carved ranges pre-SMP so
+    runtime arch_add_memory() / arch_remove_memory() stay untouched. Do
+    x86 and arm64 maintainers prefer this over teaching runtime hotplug
+    to split/overwrite boot mappings?
+ 3. Syntax and alignment: any concerns with the extmem= syntax or with
+    requiring at least sparsemem section alignment (128 MiB on 4K/16K
+    pages, 512 MiB on 64K pages)?
+ 4. x86_64 physical KASLR: patch 10 prefers cold-boot physical KASLR
+    slots below 4 GiB (keeping virtual KASLR unchanged) to avoid
+    splitting a node's carved region around a random high kernel
+    placement. Would x86 maintainers prefer this, or accepting split
+    extmem regions around high KASLR slots?
+
+Based on akpm/mm-new (872ceec1e3ca).
+
+Suseendran Bhaskaran (11):
+  mm/cma: clamp multi-range search to 4G and honor memblock flags
+  mm/memblock: factor out multi-range contiguous reservation helper from
+    CMA
+  x86/mm: add early direct-map unmap helpers for boot carveouts
+  arm64/mm: support unmapping boot carveouts from the linear map
+  mm/extmem: add architecture-neutral external memory subsystem
+  dax/hmem: bind extmem platform devices with per-region alignment
+  nvdimm/ramdax: manage bus and DIMM allocations with devres
+  nvdimm/ramdax: harden probe checks and select NUMA_KEEP_MEMINFO
+  nvdimm/ramdax: support binding extmem platform devices
+  x86/kaslr: avoid placing kernel in carvable high memory when extmem=
+    is set
+  mm/extmem: preserve carved regions across KHO kexec
+
+ .../admin-guide/kernel-parameters.txt         |  23 +
+ Documentation/core-api/kho/abi.rst            |   5 +
+ MAINTAINERS                                   |   8 +
+ arch/arm64/mm/init.c                          |   3 +
+ arch/arm64/mm/mmu.c                           |  56 ++-
+ arch/x86/boot/compressed/kaslr.c              |  30 +-
+ arch/x86/mm/init_64.c                         |  87 ++++
+ arch/x86/mm/numa.c                            |   3 +
+ drivers/dax/Kconfig                           |   2 +-
+ drivers/dax/hmem/hmem.c                       |  27 +-
+ drivers/nvdimm/Kconfig                        |  15 +-
+ drivers/nvdimm/ramdax.c                       | 135 +++---
+ include/linux/extmem.h                        |  21 +
+ include/linux/kexec_handover.h                |   6 +
+ include/linux/kho/abi/extmem.h                |  55 +++
+ include/linux/memory_hotplug.h                |   4 +
+ include/linux/memregion.h                     |   1 +
+ kernel/liveupdate/kexec_handover.c            |  31 ++
+ mm/Kconfig                                    |  12 +
+ mm/Makefile                                   |   4 +
+ mm/arch_numa.c                                |   3 +
+ mm/cma.c                                      | 102 ++---
+ mm/extmem.c                                   | 424 ++++++++++++++++++
+ mm/extmem.h                                   |  29 ++
+ mm/extmem_kho.c                               | 188 ++++++++
+ mm/memblock.c                                 | 120 +++++
+ mm/mm_init.c                                  |   2 +
+ mm/mm_init.h                                  |  17 +
+ tools/testing/memblock/Makefile               |   2 +-
+ tools/testing/memblock/main.c                 |   2 +
+ tools/testing/memblock/mm_init.h              |  23 +-
+ .../testing/memblock/tests/alloc_multi_api.c  | 103 +++++
+ .../testing/memblock/tests/alloc_multi_api.h  |   9 +
+ 33 files changed, 1373 insertions(+), 179 deletions(-)
+ create mode 100644 include/linux/extmem.h
+ create mode 100644 include/linux/kho/abi/extmem.h
+ create mode 100644 mm/extmem.c
+ create mode 100644 mm/extmem.h
+ create mode 100644 mm/extmem_kho.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.c
+ create mode 100644 tools/testing/memblock/tests/alloc_multi_api.h
+
+
+base-commit: 872ceec1e3caf227655a58f7407a9c8493dcf56f
