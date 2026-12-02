@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221156;
-	b=xDGii3o1stGyXd2ZKSqgt/sxA/eXMDKL7orSaYIy0qFCm70ZlRBto1qqw+N+0Cyr2IqA
-	 TCMtH7tAG+LdPT7YwktcHVjjjaLV0/BjJinKsWMAI+lLPVWNamzmJtwetSPrDv9YOLl+R
-	 HgtSOMDVSSOfjIfS7Iv5BPqGMKqu+MoNY4smBlmLe78thHjahF7yWrprCp0PZbdM95K+T
-	 MpPAzpH2QmRCniluWoBpQ7zgcGCLQChz/8vCFwID9fPhoo4T0Zlntizc4JwYuX7+UElEa
-	 /d/71KI1/r9h1BXRq8m6Efi2XT0139tCCmC/srzcSX4ocmXQacwFybzQ/FfmwBiVrhQ==
+	t=1796221235;
+	b=tAgPr3SGaemw9/K1SNm11tt2fLddzNQA0QdHD54gci44/SZHnE3v+XR6Sfu4OLOQY/bu
+	 wWzcLIfs1qJfTAaicpmZP+lCDHyGFCkYS1bU9EAmJiPv4J3tcedp0OrZ8Ukf4Il6B3gqa
+	 qUFzfNYYksada+5j2om8W1HnchFbjzPf0fpTkn7fZYs2p9zEOPs8ujwPn75BgS4oPv1dI
+	 ojJ+YpTJyL3IvSj2y/Cm0qsuH5Hm6mPGLYfAj1k2CUWa0yRTOofZO9C9TCTQF7heb1YB3
+	 heaiQglDKeMf+dKqDrL516ZCDKVr4YPAraSHfIq8UsM3uMMTEQsVUmFiEE/Ly51J0vg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221156;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=3KnJk3cEI2S/c9guvsVXdPaDfJIHbOtrwjK5wfwXSGs=;
-	b=RTgAFZsFAC/W0JWlRz2eg/dU3bdRffgR7ODJQis3LByKWKvhGosjK4t4S/DyKArjlNbR
-	 TqwpYpIaifywzYQG7u7pTrVLvaCqL/4ltTkgdHT8AIaKY3VZpgGw5Z40o9BIwa386tQOD
-	 0gHQbC9SH0hO+VNx5CWl/ht3Gw3Gu/ShwEqVHcIilSQEhgSpAGObmlQCGs4tNBYDtHxLb
-	 YRUA8zy+aN3BQfgqLvVT53YSrlE0Xu3P893yODVRu80+8sIQbehpzc4hnx8IzgYib8By/
-	 URr0HP8rUo14mFMiIcHH6j+6BtnS6ajW/PkrzHwqYqQaWYUeA1COzjuz4ERiIzTJ8Iw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221235;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Message-ID:Date:
+	 MIME-Version:Subject:To:Cc:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=aITgGFHb7vqFRIWncBPxlw+PNWmfzQsE8DvJ+GZ0rE8=;
+	b=Ttkl7v4Asyp4/vyk6QksPCUtl9k/KzswivmKw3Z+lyNrOC3D/eFTa9JBJigVeLytTSNt
+	 1uBisFKcDYEmQ0tlkr7+bO//GsUOV8Qrcmn9VCyiNj0TQCklHxffD8G3M2El702aap1Jr
+	 fynwVMzGdzzBxUBU8AwS3uGYiPJ3SAwkD/jcw+pOL3eR8eE1+PqW3mjL4tN7xIZnPYMHP
+	 0Payrg5rkAxDS8aXqzSJgy3VpqC9T+M0tBP/6jQv2ahIFN+hzw1hBqdR7L30XTe2kPw0u
+	 N6IqDBqUnmBntnFHbf5huNnoRUNOJP4Ce1zntSrF/Dwx56DqG+ZicTP8YTdFxcqj54w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzaiKxCU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=posteo.net;
+	spf=pass smtp.mailfrom=posteo.net;
+	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=VYxq3jkn;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 049E6606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17021606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:20:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17021606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FzaiKxCU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 03A421F000C1;
-	Wed,  2 Dec 2026 14:19:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221155;
-	bh=3KnJk3cEI2S/c9guvsVXdPaDfJIHbOtrwjK5wfwXSGs=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=FzaiKxCU6Tnxn74ZKFU3eJmpS82sGn95aeOLrui5CqPItkZ0mX0d3r6nsU0xHYC6C
-	 bLXccEuGXquyIoYi6QQ6q8DGlU5xEQeCLG6vwx9vof3Sa3sBUBQ6HNywirJioewO3i
-	 6W7rScLYzfbp28Enns4gldHGD2x+a+LKe89vbr0uk/z9V1qi84wI14nd7uiqoGprPj
-	 4DjzIFOiewP2Ttx6n0qUtmpmFaafE99rb8KXdN4HgEBW4NShrFzRIOaFEfL1FQ1YuO
-	 BqaRgUJccavIVuMTIOF6QL/RydLPLZgc+LntAhH3lhJWg3YvqUgkakSecmoGv+1Des
-	 CkhX78A3HM4mQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org, Ilia Snezhkov <iasnezhkov@gmail.com>
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
- linux-mediatek@lists.infradead.org, linux-arm-kernel@lists.infradead.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261125234820.94635-1-iasnezhkov@gmail.com>
-References: <20261125234820.94635-1-iasnezhkov@gmail.com>
-Subject: Re: (subset) [PATCH] mfd: mt6358: fix MT6358_AUD_TOP and
- MT6358_MISC_TOP interrupt status bit shifts
-Message-Id: <179622115226.66568.18272975177999238744.b4-ty@b4>
-Date: Wed, 02 Dec 2026 14:19:12 +0000
+	dkim=pass (2048-bit key) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=VYxq3jkn
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id B8F3E240101
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:20:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
+	s=1984.8680eb; t=1796221231;
+	bh=aITgGFHb7vqFRIWncBPxlw+PNWmfzQsE8DvJ+GZ0rE8=;
+	h=Message-ID:Date:MIME-Version:Subject:To:Cc:From:Content-Type:
+	 Content-Transfer-Encoding:From;
+	b=VYxq3jknRPQ1E1AJmMw980fhJRdibSerBDQG70ags/WixroT+0dQkcbdgoiyMfFEj
+	 iWjs3szWxi7vK2my41ylrJCJUxEkVSafr39Ww9cXG9nhg+UoVIA7fC6n58aIkcvQfI
+	 jP6U1gesdWfKCNmoaN3sXJZ4nPNn4zSLbdsePr21ARXJQE4HHfuSalV/sH2KcaayBY
+	 NSxqDgaa7nEYLx995ypz4Db/kWRJNQPuujtUnFx3RjKwjZdWJ+m6xsmA8eV0uIy44d
+	 sdA8uSY3RONa4eqQkG+8Wd8IDHnDpKcdHq8l/hAKkv2k1B+BHgTPEeqGHV6b9NaI0g
+	 cce+OXPqAZtpg==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jffzx0xFsz6v4F;
+	Wed,  2 Dec 2026 15:20:29 +0100 (CET)
+Message-ID: <7e0b5ab7-8422-4953-90de-6e70a1f05f70@posteo.net>
+Date: Wed, 02 Dec 2026 14:20:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,27 +61,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Subject: Re: [PATCH v3 00/13] arm64: add Synaptics SL2610 SoCs and RDK boards
+To: Jisheng Zhang <jszhang@kernel.org>, Rob Herring <robh@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Linus Walleij <linusw@kernel.org>,
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-clk@vger.kernel.org,
+ linux-gpio@vger.kernel.org
+References: <20261130170352.12853-1-jszhang@kernel.org>
+Content-Language: en-US, fr
+From: Richard GENOUD <richard.genoud@posteo.net>
+In-Reply-To: <20261130170352.12853-1-jszhang@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
 
-On Wed, 25 Nov 2026 23:48:20 +0000, Ilia Snezhkov wrote:
-> In enum mt6358_irq_top_status_shift, MT6358_AUD_TOP immediately follows
-> MT6358_HK_TOP (5), assigning it bit 6 and MT6358_MISC_TOP bit 7.
+Hi Jisheng,
+
+Le 30/11/2026 à 18:03, Jisheng Zhang a écrit :
+> Add initial support for the Synaptics SL261X SoCs and corresponding
+> RDK boards.
 > 
-> On MT6358 and MT6366 hardware, TOP_INT_STATUS0 leaves bit 6 reserved
-> (corresponding to XPP_TOP on MT6357); AUD_TOP is bit 7 and MISC_TOP is
-> bit 8, matching MT6359_AUD_TOP = 7 in include/linux/mfd/mt6359/core.h,
-> MT6357_AUD_TOP (7) in include/linux/mfd/mt6357/core.h, and MediaTek's
-> downstream MT6358/MT6366 MFD headers.
+> The SL261X SoCs include five pin-to-pin compatible SoCs: SL2611, SL2613,
+> SL2615, SL2617, and SL2619.
 > 
-> [...]
+> Only reset, pinctrl, clk/pll, uart, gpio, i2c, spi, i3c are included in
+> this series. The support for Ethernet, USB, SDHCI, CAN, DMAC, XSPI will
+> be submitted after this series is merged.
+> 
+> Since this series may be split once got acks from maintainers. So a
+> consolidated MAINTAINERS update will follow once the subsystem series
+> have merged, avoiding overlapping changes to the Synaptics entry.
+> 
+> Hi Linus Walleij, Conor,
+> 
+> I didn't split the series in this version, because the same syscon node
+> exports reset, pinctl and clk, so I want to collect some acks before
+> split.
+> 
+> And query one question: the reset IDs, clk IDs header files are
+> needed by both pinctrl/reset drivers and soc dtsi/dts, so I'm not sure
+> how to split the series, any suggestion is appreciated.
+> 
+> Thanks
+> 
+> since v2:
+>   - fix a typo in "GPIO54" offset, 0x887c instead of 0x87c
+>   - adopt Philipp suggestions into reset-sl2610.c
+>   - put sl2610-syscon.c into mfd/ instead of soc/synapitcs/
+>   - dt coding style fixes
+>   - Drop bootargs
+>   - Split the binding file
+>   - move i2c timing properties to board dts
+> 
+> since v1:
+>   - rebase on latest rcN
+>   - drop some patches which have been merged
+>   - let the "gbl" node export pinctrl/reset/clk devices with
+>     MFD_CELL_NAME()
+>   - use <linux/platform_device.h> instead of <linux/mod_devicetable.h>
+>   - adopt some coding suggestions from Uwe
+>   - Use 0 and 1 to select normal and strong pull-up on 10-bit pads
+>   - collect Acked-by tag
+> 
+> 
+> Jisheng Zhang (13):
+>    arm64: kconfig: let ARCH_BERLIN cover Synaptics arm64 SoCs
+>    pinctrl: berlin: use u16 instead of u8 for the offset
+>    pinctrl: berlin: enable module build support
+>    pinctrl: berlin: add optional pinconf support
+>    dt-bindings: soc: synaptics: add SL2610 system controllers
+>    soc: synaptics: add SL2610 system controller support
+>    reset: add Synaptics SL2610 reset controller support
+>    pinctrl: berlin: add Synaptics SL2610 pin controller support
+>    clk: berlin: add Synaptics clock controller helpers
+>    clk: berlin: add Synaptics SL2610 clocks and PLLs
+>    dt-bindings: arm: berlin: add Synaptics SL2610 SoCs and RDK boards
+>    arm64: dts: synaptics: add SL2610 family SoCs
+>    arm64: dts: synaptics: add SL2610 family RDK boards
+> 
+>   .../bindings/arm/marvell,berlin.yaml          |  20 +
+>   .../synaptics/syna,sl2610-avio-syscon.yaml    |  44 +
+>   .../soc/synaptics/syna,sl2610-cpu-syscon.yaml |  58 ++
+>   .../soc/synaptics/syna,sl2610-mcu-syscon.yaml |  97 +++
+>   .../soc/synaptics/syna,sl2610-soc-syscon.yaml | 104 +++
+>   arch/arm64/Kconfig.platforms                  |   4 +-
+>   arch/arm64/boot/dts/synaptics/Makefile        |   5 +
+>   arch/arm64/boot/dts/synaptics/sl2611-rdk.dts  |  16 +
+>   arch/arm64/boot/dts/synaptics/sl2611.dtsi     | 476 +++++++++++
+>   arch/arm64/boot/dts/synaptics/sl2613-rdk.dts  |  16 +
+>   arch/arm64/boot/dts/synaptics/sl2613.dtsi     |  12 +
+>   arch/arm64/boot/dts/synaptics/sl2615-rdk.dts  |  16 +
+>   arch/arm64/boot/dts/synaptics/sl2615.dtsi     |  46 ++
+>   arch/arm64/boot/dts/synaptics/sl2617-rdk.dts  |  16 +
+>   arch/arm64/boot/dts/synaptics/sl2617.dtsi     |  46 ++
+>   arch/arm64/boot/dts/synaptics/sl2619-rdk.dts  |  16 +
+>   arch/arm64/boot/dts/synaptics/sl2619.dtsi     |  44 +
+>   .../boot/dts/synaptics/sl261x-rdk-common.dtsi | 137 ++++
 
-Applied, thanks!
+I don't see those files in the series.
+https://lore.kernel.org/lkml/20261130170352.12853-1-jszhang@kernel.org/
+It seems it stops at patch 10/13
 
-[1/1] mfd: mt6358: fix MT6358_AUD_TOP and MT6358_MISC_TOP interrupt status bit shifts
-      https://git.kernel.org/lee/mfd/c/c46eed35cbf5
-
---
-Lee Jones [李琼斯]
+Is it just me?
 
