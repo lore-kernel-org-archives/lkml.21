@@ -1,60 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171522;
-	b=BqNpsnsQ3nnMdHWwRO5HDFM55wpDd2zuMhPtz63qfc7qZ/7ZbqX+eFCJIUQHz2WMAzCl
-	 YgdYy9Bg1xvTLeDKy+t4RAJMLk2b6Y+IfGya0dlI33TfshkSEJX3/iJMRPu049RzBV6tJ
-	 rD+E5HV8fku3dFdbn835078gE5zO9R7kIQXgmU2aM35gDBBp/XmunYwD4tycNyEAwqhS1
-	 /rYmZwJ0hLA7nhowKb//ODaNe1QDJCd5WhHyYkWf/1dvO3BB9SCFqjKXuEPcrUYu1K1ge
-	 n3awN44DfWsoyF+QwNCERcMoTSjdEkc7CJDadbeddHXSxbEwYcbAjwwQnWZZ5tlhTfw==
+	t=1796171530;
+	b=Ikrt8jX1KGcuO7jkmmlAOaY8gag1gBT7ZH1LCHubQdIcuegIOK3eAtsSZjcLlKrQTyR1
+	 2eSI8so4PdzDD7WFQoIyJnnmhyiyVrEFVbzC6RiX9gyvLy+sdjrXTTj9S3v2RXj6T/TfM
+	 gX2UOrWMFfDkmHMF1U9xmGtqq6LH1oMnPuUUKvn3j5l7CWSCOdXEG4/dgUnOOg2Z1gT2D
+	 vaQxBDiIusvTXHoABi6F+IDQjDmgMVwkJYMB2aAdkoi7kNjWQbntZHKADfGtBWY7dhkB0
+	 C+EiDT9YGiiY1G/yaflCuajNiSvdaX1NSYG3pbipVY2lC8eLxa/iNjZkfF0LQJh3Wvg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171522;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=AGFdsZgE09ReSA/+R9JKsT9bAbSax2vv33jjEU+K0Cg=;
-	b=g2AlD7etOa084/SBWlKVYRnZUpwauLjmscCrDbIRKpONm7Dwdqxf62NnhoQGVgNqCfDo
-	 d3u2Phf4Kuew74ijven1Gj8r9nnGZ0hElDqGArTm79uXf4S9wOIiY9BSnqb/nHpqghKdr
-	 3Ao8MQTi+zCLcUVX8eQizW0vVK8lRkh4tEZv2CmTVZp1t3DJjkUuUOBP65pFEOlHlmDMp
-	 2MfZWoqjPIefe6LIMnBs9SvFgKdhinsXijXbH/e/B4Wa28UejSlskZ27amX8b6Bzt3lBC
-	 Yi69l1SjrdzpBqVF/Hftc+RzJ7n34CO0osyg4kKjI+f+AdAsGRS6dFxYIMtE+3ZuwYg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171530;
+	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
+	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
+	 References:In-Reply-To:Accept-Language:Content-Language:
+	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=uIbYk5vgWDND0ktG3IQjJrTDJNlEGP4gYn64nhIsIOE=;
+	b=fA8Jnest2zR/+bHWsfw1JVYZOayQ5+bWvR80xjAGESA5iDLg4uZTo5KHcg0Hl4OIcrXp
+	 9tSo+KHYNWjCf01szvsrpMsNY/O97grIVzQUig5YD2DR1BIYodoi+ouzbtc/2W8oNuf+C
+	 y6yqaQx2KBw6QqgUdy0/MgWWuevK360iNzCtrkoiC3y1QPKbWdB0DvUn4Xk6DFhFTO+Dh
+	 i3VQSegPahSqVW57LuWPdUDlelw/P/qtpZ+XFSbfDoAJGyihDxQdu9dO2G8u+aSYXQGC7
+	 fR7QdinKwnBDY2YGZuFuSstNY9Xmf65+X+9gWwlKw8xRv44MCErE52VYngUxBLi1TiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail.ustc.edu.cn;
-	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
-	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="JvP/8zTn";
-	arc=none smtp.remote-ip=202.38.64.46
-Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2C11A606A31A;
-	Wed,  2 Dec 2026 00:31:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C11A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
+	dmarc=pass header.from=realtek.com;
+	spf=pass smtp.mailfrom=realtek.com;
+	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=rGEaXhN2;
+	arc=none smtp.remote-ip=211.75.126.72
+Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2054E606A33D;
+	Wed,  2 Dec 2026 00:32:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2054E606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=JvP/8zTn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=AGFdsZgE09
-	ReSA/+R9JKsT9bAbSax2vv33jjEU+K0Cg=; b=JvP/8zTnMm4ehwOE88JFVuHAL7
-	XoRrD8Bg3l3uQYGC4fUAaHSdHG21Ghmy3BDKQZdIi+EbeSF5XU7bzUn133aeMdsk
-	IsA3MuC5R3GWmB/uc471SxOrFAK9jbYSu7lVC1yaMkvY7Im+ratvYEi3y3K9m2w1
-	sYznMQFLrfKoQfFbo=
-Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
-	by mailimap2024 (Coremail) with SMTP id 3pYKCgBn0yf6Zg9rXXwZAQ--.1995S2;
-	Wed, 02 Dec 2026 08:31:54 +0800 (CST)
-From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
-To: srini@kernel.org,
-	broonie@kernel.org,
-	lgirdwood@gmail.com
-Cc: robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] dt-bindings: sound: qcom,sm8250: document widgets
-Date: Wed,  2 Dec 2026 08:31:54 +0800
-Message-ID: <20261202003154.1321334-1-xiaqinghuan@mail.ustc.edu.cn>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=rGEaXhN2
+X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6B20W0Al8505021, This message is accepted by code: ctloc85258
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
+	t=1796171520; bh=uIbYk5vgWDND0ktG3IQjJrTDJNlEGP4gYn64nhIsIOE=;
+	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	b=rGEaXhN2RkMyT8NL/LMYjOsaUgpj5CzMD6z4rUsbMgSZyjfHT67X8LbmRKWL4iyXn
+	 CaAAgnqmZfjLeS5O4Phi3ySM4jmsp9P7Yfu5gqkkOTutl0aqON3mNpSX+e624Is+Jb
+	 DPduLlh6+lJ/xKxO4SVcGKmY2noXXSf8c4ejcRv1czPWrJgVo7Lco3tmLNPJZNVBGR
+	 qXrnAuTdIz7eP2fBHQwLHtA8AjqpddX3l0VaokrWpiTtK8Z9KSQ+z02hJcxhMWpEUt
+	 HwBoYmS9uRr/EbNKbAKx8rVTcVrusNrAIQFg5gtK5gb/v9VJbf1heUb3rSK0CHLmPJ
+	 Z8f0faz4PwAbg==
+Received: from mail.realtek.com (rtkexhmbs02.realtek.com.tw[172.21.6.41])
+	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6B20W0Al8505021
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
+	Wed, 2 Dec 2026 08:32:00 +0800
+Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
+ RTKEXHMBS02.realtek.com.tw (172.21.6.41) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Wed, 2 Dec 2026 08:32:00 +0800
+Received: from RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef]) by
+ RTKEXHMBS06.realtek.com.tw ([fe80::eeeb:c765:ca73:5eef%10]) with mapi id
+ 15.02.2562.056; Wed, 2 Dec 2026 08:32:00 +0800
+From: Ping-Ke Shih <pkshih@realtek.com>
+To: =?utf-8?B?6qeBU3dhcG5pbCBTaGluZGXqp4I=?= <shindeswapnil028@gmail.com>
+CC: "kvalo@kernel.org" <kvalo@kernel.org>, "linux-wireless@vger.kernel.org"
+	<linux-wireless@vger.kernel.org>, "linux-kernel@vger.kernel.org"
+	<linux-kernel@vger.kernel.org>
+Subject: RE: [PATCH v2] wifi: rtw88: pci: Enter IPS before PCI_D3hot on
+ shutdown
+Thread-Topic: [PATCH v2] wifi: rtw88: pci: Enter IPS before PCI_D3hot on
+ shutdown
+Thread-Index: AQHdfkqiMSKqgMfCjEihl7+O2EnjArdHViYAgAAfj4CAAXR5kA==
+Date: Wed, 2 Dec 2026 00:32:00 +0000
+Message-ID: <bc00453adf884bd8b07e95d20d3c8aa1@realtek.com>
+References: <20261127004822.8536-1-shindeswapnil028@gmail.com>
+ <20261127083729.7030-1-shindeswapnil028@gmail.com>
+ <785613e4-0412-4292-83d9-87f8ecd12579@RTKEXHMBS06.realtek.com.tw>
+ <CAJEWX79QX5VPS5pwg7dc52F03fr+u_R-AuE5M8p3S=eW1G2fBQ@mail.gmail.com>
+In-Reply-To: <CAJEWX79QX5VPS5pwg7dc52F03fr+u_R-AuE5M8p3S=eW1G2fBQ@mail.gmail.com>
+Accept-Language: en-US, zh-TW
+Content-Language: zh-TW
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,63 +86,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:3pYKCgBn0yf6Zg9rXXwZAQ--.1995S2
-X-Coremail-Antispam: 1UD129KBjvJXoW7tw1fuFWDWw1DJw4rKryDKFg_yoW8Aw1fpa
-	93CrnrKF9rtr1fu3yIqr1xC3yfZFn7Aa15tF98X34UtFn0q3WSqr1akw15WF15ArykGas8
-	WFW3WrZ5tr13CF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUvCb7Iv0xC_Zr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
-	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
-	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
-	C2z280aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xv
-	F2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r
-	4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kI
-	c2xKxwCY1x0262kKe7AKxVWUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbV
-	WUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF
-	67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42
-	IY6xIIjxv20xvEc7CjxVAFwI0_Jr0_Gr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF
-	0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Jr0_GrUvcSsGvfC2Kf
-	nxnUUI43ZEXa7IU8fpnPUUUUU==
-X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAACsh
 
-The Qualcomm sound card common parser (sound/soc/qcom/common.c:198)
-reads the "widgets" property via snd_soc_of_parse_audio_simple_widgets(),
-and qcom,apq8016-sbc-sndcard.yaml already documents the same property
-with the same wording.  The qcom,sm8250 binding (which also covers
-sc7280/sm8450/sm8650/sm8750 sndcards) never gained it, so sound cards
-that declare widgets fail dtbs_check with "'widgets' does not match any
-of the regexes: '.*-dai-link$', '^pinctrl-[0-9]+$'".
-
-Document the property with the non-unique string array type, mirroring
-the qcom,apq8016-sbc-sndcard.yaml declaration.  No DT or driver change.
-The patch has no dependency on any other change, so it is sent alone.
-
-Found while auditing a qcom,sm8750-sndcard board.
-
-Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
----
-*** AI-assistance disclosure ***
-This patch was prepared with the help of an LLM coding assistant.  The
-author reviewed every line, checked every quoted claim against the tree,
-and ran the gates recorded in the send report; the design decisions and
-any errors are the author's.
-
-diff --git a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-index 1536fcd96..1745a8844 100644
---- a/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-+++ b/Documentation/devicetree/bindings/sound/qcom,sm8250.yaml
-@@ -73,6 +73,10 @@ properties:
-     $ref: /schemas/types.yaml#/definitions/string
-     description: User visible long sound card name
- 
-+  widgets:
-+    description: User specified audio sound widgets.
-+    $ref: /schemas/types.yaml#/definitions/non-unique-string-array
-+
- patternProperties:
-   ".*-dai-link$":
-     description:
--- 
-2.43.0
-
+6qeBU3dhcG5pbCBTaGluZGXqp4IgPHNoaW5kZXN3YXBuaWwwMjhAZ21haWwuY29tPiB3cm90ZToN
+Cg0KPiBJIGxlYXZlIGl0IGNvbXBsZXRlbHkgdXAgdG8geW91ciBqdWRnbWVudCB3aGV0aGVyIDI4
+ZjQyNmY0ZWY5NCBpcyBzdGlsbA0KPiB3b3J0aCBrZWVwaW5nIGluIHJ0dy1uZXh0IGZvciBnZW5l
+cmFsIHJ0dzg4IFBDSSBzaHV0ZG93biBjbGVhbmxpbmVzcyBvcg0KPiBiZXR0ZXIgZHJvcHBlZCBz
+byBydHc4OCBzdGF5cyB1bnRvdWNoZWQgb24gUlRMODcyM0RFLg0KDQpUaGFua3MgZm9yIHRoZSBu
+b3RlLiANCg0KRHJvcHBlZC4NCg0KRm9yY2UgdXBkYXRlIHJ0dy1uZXh0LCBhbmQgYWRkIHRhZyBy
+dHctbmV4dC0yMDI2LTEyLTAyLWRyb3Atc2h1dGRvd24taXBzDQphcyBhIGJhY2t1cC4NCg0KUGlu
+Zy1LZQ0KDQo=
