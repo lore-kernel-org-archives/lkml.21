@@ -1,70 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240991;
-	b=o0CwVrHXS0y8JQA+DF/LD2QeZ0OIyTOKD2OKfZOxiqrJh3xUr2Ob23IcbwlsyIql8h++
-	 3mQy7S35z4N/niw04XzsNunTnfk2H3eywueIfqHwy8GBv922iZ0KoFlbpZMx/96bRMRSU
-	 kV186E+VVXriqHaNwEBRSQzEQtVWE2qKt2Kv8VHwoCj22Nkd0/wX5oDsX6CUmw30mQ/Zu
-	 vDfGJhvY59BWMQfuIIvwv9De+Xt6ODFkq2fszXeBKlfXCAjsHQ5ha2n2whLNEs/FORa1k
-	 bAfbayJyHLcjPSyHHRn8NxmV5TPe0GButeSHEdqZ2bAL8ELJURrobd3WwzGImgSnpwQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240991;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dc9AYZuDwsjfpr9kzqOW6Qi+eVzEabiM8Ygb3/D2K+M=;
-	b=IsP0/iwe7X4d+YuCXlnd/S0bOL69tgXCwwTwYr6MypkYbF4JNF4+0mdy7GFMG1DbXjhn
-	 gf6lbp6Ben7Ggoi/9xzmPhB4NGkTEVVT4ERdLiEdizLvyayz7zD6C+72icoUpfVl9D7ZP
-	 qlybJeDN/PHktqWEit9s7uHPsu5HFffWOzGcCcPVGAOCMyivscPX16Xp67tksBbF01zHD
-	 LooO9LyIy3DXQ1nvWx/ZAJi7eDmjNdf/O578TPJgb+mvAKqRk5mB42IrDG/jwjWHrckkZ
-	 mdU+NUcyR3nhoiPK/RjPUsqzYpR9E3sXYr1PY9JDOQroCQuW+t0WhArLfiJ3PIJJCOw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6L9NeVi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.10
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796241025;
+	b=HYytuP6veBv40uidIDf5cdl7vmPryGc3mGGaf0NUwg8BKa+d+wgZ04bS1aOVJuGHpZhF
+	 Bo3I5UzZw8FPaS876jCwlA2wBbGrnfcWsLlvdVkfvwt+fa8oRa8QRKOZzEcnBjSh6PW5u
+	 gXfI1pwXQodluPX3c9PHYu7ktWRpAYqKaM/jD4q0mX1BaHHhV8SYZh3HTGAOKv3fUPZCh
+	 3peGz4OLcUyTo/puPM43tSb+X2n5V4pZ95tG15yBBVWrwnfHoxzPRHkqjvm9KmPWA30y8
+	 v2qbeqTThj7CDLY5LoIDZvTxj8OAFvJrtTehMIlRhxJKDD3YVHgxkRk8mPY80tJRIgw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241025;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=3sEC5mZoSm9xmtMfd62IiwRKc54oBbfGJPNxdznPXlE=;
+	b=mzzl5M2xHyBgB5T9xupiMnYzrXdrF9/BejkypiNe0c5mX+LsRxjt8n23DfKGfk53+Fy6
+	 URbGHwaZEBRAkBLC3dtbEXKEwjYRJKP3+9WVzxcwmmvHpUdUf/o+xn3V+tneBJxzIhRl6
+	 PfLEYvtq8c6HcX8a/VBiWuOIzMiApR8ipgVNwaY7Ux2Du0yqV5CsVVtIcWWhCWErEGolJ
+	 vBHTK2XdqKRDdAZvAhvt3s+nP7u5i/KAYHz0FxYwLGHuf+SILKUVIvFOsjecTx0tudVR/
+	 Y+d+fMzou5KpCfe3AGWcbIfitSRDwDvLC6LUfFR9X/SjYiLugtxK7sNDylHExFn7lFQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9mCxv8W;
+	arc=fail smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E7C5606A32D;
-	Wed,  2 Dec 2026 19:49:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA0A606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:50:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFA0A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G6L9NeVi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C8FD11F00893;
-	Wed,  2 Dec 2026 19:49:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796240991;
-	bh=dc9AYZuDwsjfpr9kzqOW6Qi+eVzEabiM8Ygb3/D2K+M=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=G6L9NeVi8Pmy9jSjt8RpfVnMWD3eNhFhSHfT7ZYeMXHw+E6iGBlo+sYYjQpfUIBrv
-	 vUkghEimGM+O2DmHOn+0boivdtNK4MhmYfa7p6ydO3KfhmNe8N6rCuVcFe1KDEJ4/c
-	 RZX4rwGIMqDP52d4k+Cd1aorsykx03pFzxVwNh0G0vRdZ01xXKb8CuSTTFGOyJTzdP
-	 LIJ3OfdA/ypsRdKzqiTQmKSfpSwzdCRARORgFsTR8DXC7u38asoTmCMkk/jViebfoy
-	 Bk8zmP0EUSiTQvFPlDg1RT2T6HpR7l+ZqledQXvrptjdGdRnu5a611OBU16JjH8heE
-	 /FWNxg+tdKjvw==
-Date: Wed, 2 Dec 2026 19:49:38 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: "Liam R. Howlett" <liam@infradead.org>, 
-	Vlastimil Babka <vbabka@kernel.org>, "Borislav Petkov (AMD)" <bp@alien8.de>, 
-	Cenk =?utf-8?Q?Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, Zhang Peng <zippermonkey@icloud.com>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Andrew Morton <akpm@linux-foundation.org>, 
-	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Nhat Pham <nphamcs@gmail.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, 
-	Mel Gorman <mgorman@suse.de>, Sasha Levin <sasha.levin@oracle.com>, 
-	Ingo Molnar <mingo@kernel.org>, Peter Xu <peterx@redhat.com>, Hugh Dickins <hughd@google.com>, 
-	Axel Rasmussen <axelrasmussen@google.com>, Johannes Weiner <hannes@cmpxchg.org>, 
-	Michal Hocko <mhocko@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Thomas Gleixner <tglx@kernel.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] mm/rmap: don't defer TLB flushes when unmapping
- lazyfree folios
-Message-ID: <axBw6dh91lciMtgG@gremlin>
-References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
- <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T9mCxv8W
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796241025; x=1827777025;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=3sEC5mZoSm9xmtMfd62IiwRKc54oBbfGJPNxdznPXlE=;
+  b=T9mCxv8WEkON/DaXZvltGdIU42jTNhfRpcod2/9DTs8UdnGyMr5MFdrH
+   lnJBQEQ3gzaKD3eas1YJQ3fLUZ89dM3KjQa2RcWtGkfr2VUiPrhAas+IM
+   XCkZjSKw/NlvjRXeNYdi+EYydocmxMhyPX9wD03x7PlbIEz8h5opKWp/J
+   L513L+MGD9M7paqFJoLnW/NCpf9qgkvnuMU1mxW2fRAV+VAWXVRj9OlcF
+   Co5T8b/M5byxfkjM2hgdG2TQpjR6I13dAPwhPOVEiwYozflCU6qwSXvzc
+   aTYctvyhejhw3taD42N1SWU9brpBUuQUP74jjkHJLadaSv+P156ms5wja
+   g==;
+X-CSE-ConnectionGUID: HhwKkqq6ToqbymoDfsd9Fg==
+X-CSE-MsgGUID: aaBKt10KQfqVlhDRmhzFLw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5063271"
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="5063271"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:29:54 -0800
+X-CSE-ConnectionGUID: 5YzWDsBfQvCoDqL0ekZhKw==
+X-CSE-MsgGUID: pv5ZiNcAQP+u+D9/UDRkWg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
+   d="scan'208";a="13539369"
+Received: from orsmsx901.amr.corp.intel.com ([10.22.229.23])
+  by fmviesa004.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:29:54 -0800
+Received: from ORSMSX902.amr.corp.intel.com (10.22.229.24) by
+ ORSMSX901.amr.corp.intel.com (10.22.229.23) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 11:29:53 -0800
+Received: from ORSEDG901.ED.cps.intel.com (10.7.248.11) by
+ ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 11:29:53 -0800
+Received: from SA9PR02CU001.outbound.protection.outlook.com (40.93.196.26) by
+ edgegateway.intel.com (134.134.137.111) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 11:29:53 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=VShxKLpR4yxQiDemP+F4PAQNfxpNGtDQmBLnr7znnNMlrVmawrE31cNaydwrh7EdpbEkwwNvCPzmLhicn6+BRHf2fdZKhskyTOCXgitT/hrahzAZp5NS9tktzbUEK7g8UR0VxXQQB7gNBcQkxvii2FLffT/ZRrgSRQ2vXt3bFH8Fcp/smWZyKnYypB+EnNvACWhmX9OiuPjCDMLrrzJ1cFlfkWv006ZgVLUP5UXPf+K3hHqYxTAQJfc3ZSAjV6VVrye1OE0ADAemSPzPS1VyRqc5Aw28hQOrsg/nNWRA2UXvwvQeLt38Kl3Be1bN9BFifnHg/ATZhoX+ypNP1ll1WA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=pQNN53DCXgwQ87znJxmTowDjsU5R4smJ3kLPVHegxEY=;
+ b=wirYTRveX2yrDB43Ul5oHC75Y15BKPAAHjdhzWzQ3C9OH28tgKjhaqv+FZ6fjSPTCRfHETgzOeHsONAFO1EcPPuQLxQgPpxKlSDBwWs4cbkRfZAX35rSpSsPw1thwtHvIVwL1QuiFMDYGPU4yebHDdvROni0xdkzUlr93ZI62qWAd5SgSODYBSv5SCPQ02ks3qWvb/ztZIdAtL65hk2cJKhvuZOyCTCZtlfv+7TEp3ldEh/716q6fnUYAeaexp236V2vNiHSm0+GifCX7e7uazdOpaAAgP0KuHkeEJ5m2bOMiskG8jgcD456OFMeveqMJN0tmt4QdiudBoyaiQ4N1Q==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com (2603:10b6:303:5d::14)
+ by IA6PR11MB284697.namprd11.prod.outlook.com (2603:10b6:208:5eb::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 19:29:50 +0000
+Received: from MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315]) by MW3PR11MB4684.namprd11.prod.outlook.com
+ ([fe80::2f5a:96ce:f7e4:c315%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 19:29:50 +0000
+Date: Wed, 2 Dec 2026 11:29:47 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+	Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+	<arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	<linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+	<thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v4 27/33] drm/xe: Add per-device dependency scheduler for
+ IOVA defrag finalize
+Message-ID: <axBxq5EvPZ-DQNZk@nvishwa1-desk>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-28-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201234915.3305331-28-matthew.brost@intel.com>
+X-ClientProxiedBy: PH8PR02CA0011.namprd02.prod.outlook.com
+ (2603:10b6:510:2d0::10) To MW3PR11MB4684.namprd11.prod.outlook.com
+ (2603:10b6:303:5d::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,133 +141,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-file_folio_flush-v2-1-994d587aec8e@kernel.org>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW3PR11MB4684:EE_|IA6PR11MB284697:EE_
+X-MS-Office365-Filtering-Correlation-Id: 57108684-6c57-4a24-7f82-08df50aaa206
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261102123227099003|261022105027099003|261021123027099003|261022075727099003|261028144727099003|261021121427099003|261026121527099003|261026140227099003;
+X-Microsoft-Antispam-Message-Info: V+covq12rFDfqiLK210tbsup7i0+IaMjy/XoXCMR8CGnGZU13/hY2TbA6IDqH4HdQZmhe/XJXTm97hBLd1csS/ulXIA81MXm9oGrTRG+ClknpvPfvzDgV/yw7TOZAtnXHAm8M/FiXsfvLNTZwCX/Szr/qC+3ZiPZHihnD4CfiiND1GuuLlwl/4v9P1crsS+tDkmsSc1PqwYUf8QxT5yuozqUcXhK2kIjepfwOBIQ8+Zv0K+0Vtk0OfAJWjJ7q+9BqR2OE5WpZF4QyrCkHFOWRPIht/P/gGTilAdlMrA210P1pezXJEhxc1SGyGvYQJC5lJIaHNTB6AAsgGyZ5r1/bJ2Pwf6bUxtv+T0QcEBM/mX+EjcpunN37/ZzRM8Szoq7/HD6MpMLydS1lKhkz+5OUlSwdHKpBL/Q8QjLfd0cJgLgrouPZsiQR/nvEYVQDrsBT0DilP4ywdz9aQFVHx9VGBgIFPy92xIsPbCGVprGZM6qqcKKqX4mGlCBDuBQGaApEnLTI3QdZ6I1hJI7g9GuBuxWREjsXoaOazid1RkTSNkoMB5+w2Hr0clddkG/73Xgjj41pOwJAZIBQBzjp5tuS/UEkIa2UgNzObQ2+omPfS2LZlPUXe6HT+6Pkoh9Xqgz3ciDp6g27gYLwPfo73d52KyHnxqEyPmlgImwfDpQ7Wc=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW3PR11MB4684.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261021123027099003)(261022075727099003)(261028144727099003)(261021121427099003)(261026121527099003)(261026140227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?OQ91DRZ8ThEP1zilbOzkjw1EcNqfPfXliQEq90RCpTRpR8PYEirKD09JjA?=
+ =?iso-8859-1?Q?L1vqRlU8k6g2rzrGeo7MBL+b1iDyhB3ngDylpcNGUFLqqri90pKKAKZBGj?=
+ =?iso-8859-1?Q?X8ELofncX0BAjYixJKf7QH27gYJZ1Qn1T8r6+x0w7lf6fScxm/1QxDGcH0?=
+ =?iso-8859-1?Q?0+1ridtk7IcpBFq/KyNQN6sUMWf0WKlnm71vQZj1DdLvivx9v/Ffxe4ZFP?=
+ =?iso-8859-1?Q?S1XdP8B22c4ZYd3xI6YEbA3TVmNp1eCwFlANOHizZwLDl8KvF7ZHvYFnJt?=
+ =?iso-8859-1?Q?KI7CtnwqEZ0I30f8cOUbeTjb0hQRLKN3U/DKwTWtguhyR84nEkZIePLQST?=
+ =?iso-8859-1?Q?8nELP2DNCYJ9lIHP+lmMHLRKdR8ZiAv1BibiYwgmy0IipsonO+F1RIb4k3?=
+ =?iso-8859-1?Q?84u+na99gVKmLy8iupwxlfWhxbk7DFrgLVz55vcD0RdqenGG5DVGK0BF9s?=
+ =?iso-8859-1?Q?6UQbk5AYxF1ONJ/XNes9VW+EHXH4CarSOTdKGVJAJAFvzQ/SeeLr/zB5rm?=
+ =?iso-8859-1?Q?ylzfvXbxX8KcH3osxYvK5oh3+PBl55AUINfxI8YWEhaTy9c3kmLBedjPfZ?=
+ =?iso-8859-1?Q?wTgLrttkrZOv5/xAnIdujEe0ira4Ms1UfvAeS78+E/wSYOK4zj1L0ot5VM?=
+ =?iso-8859-1?Q?MUOv+YUKdFvygK3JmEUYfu2ZBt5etMWyUZevCWk5R2Wj72wQhMr0JiNYG2?=
+ =?iso-8859-1?Q?gd1liHWnHjHpLt8dpb4AvxZcbLMmmGLWIxKW5PkD4SUiD6tsHyrGLfbPQJ?=
+ =?iso-8859-1?Q?vtkxetmTd+zurq2HmzqBdYzw978OBdQZRDHL4TXDvYpxkZr4kxptpvVmKL?=
+ =?iso-8859-1?Q?RkWSUdcZITz/gNtSMn6pCiPz+HzZlquKBr4IRerdB9D4a28UkIyn5+Ws2o?=
+ =?iso-8859-1?Q?diEUtqNbWuyxJudTBU7DcrUc8jEPrBT7q4TthXNsGb9Q8INNjNd6H4n5CZ?=
+ =?iso-8859-1?Q?Tak/smGYknfBTyDdN3DlL+HCJfDgJXLoiMAGE3anN0ENxhkHf6tqgit+CN?=
+ =?iso-8859-1?Q?3eYZNg4gMjV+YcvhKmW8HzbdGA+OlK+u8zRic02gph9DEeD4Gp8T9LQlxf?=
+ =?iso-8859-1?Q?UQ0RDs6uD7bIyd8UqHq4N+39yItX+mftgwjipvpAUlPITWszAfBGyaL4NQ?=
+ =?iso-8859-1?Q?aMXuNbtDy/BwCzsd7sN0zYHuf3aId9yLjRqbohrXp5DpCSfVPqJebLw0Tm?=
+ =?iso-8859-1?Q?lKlm1MpWxcMgnv2wSEpvOFyV5hA+10J0V0pYBWfa87hmwnJMWahZ/DXVRX?=
+ =?iso-8859-1?Q?bB8N/1/S0DWxuXgpYlUJOijzerIZB97THFY3luM9iLEjrNusouStIk/PLh?=
+ =?iso-8859-1?Q?QHYwN72qkTpeWWjiyjvg9rH+2O1X2ofa+V1NwM3WFffWzk7eJcWRX8L2kW?=
+ =?iso-8859-1?Q?iSmkbk90wBfNSTefVROO2gcJdgsiVsXAUHgQU20jHZwTDoUIw3iUhdoYJc?=
+ =?iso-8859-1?Q?oh1ZNiBznJfAsi902cE49VrQREyTa6L/TjNFx/NWcerhEYKnhbp1AMqCcI?=
+ =?iso-8859-1?Q?YPTx56jPmTuqR5p3ZhEoMhCcKK3+nhL9JzxWWdhUNo5YcyHpKUJVL2Nbl0?=
+ =?iso-8859-1?Q?lyy46P1UP6BwnBbTI+xfI2hhmGBNfJM8ke22SphttUBlYrUcVF7NZu+6ff?=
+ =?iso-8859-1?Q?EDi1xHugEdyOyAGwIAdVsCE3h4KRkIB80L21t5E35r1edUZS5W394Y53yJ?=
+ =?iso-8859-1?Q?KkhovW5g9wegp+hPNc09l3bRPl2dUtrK3QZ3alZ9JwsGTuPHrjaXvHtqsM?=
+ =?iso-8859-1?Q?v6ZvM1JY3RwKzKqRwgJce3D55kpvAeCfUYrkJxMPK8cn3E0NZGgLQ4w+H5?=
+ =?iso-8859-1?Q?sFHl6iG/e58+thZw685vHhLSwmn/rSg3zEKxEEfNG71+JXF0O803?=
+X-Exchange-RoutingPolicyChecked: kLxOo+b6ELcdE68g6S13WysruUqcsyxXQd0o4IWc+dkMl8bqsvtoKa6N8T6MXXi8Qh73Ju9qtwcNf6wS6W77GNeuuDI8Z6iNkJvUMvs8l4MVReK8vrf6VI+Iq/OYv1b4GHF/q45NHq4ATOwj5R/LVDIR7WdFHjgzwTUfBtSFEnKgfMJ5pyuvrnxJEarWQzSTp8jxCLjPBQgRDAJXaWxoNL+TT4CYlBnhp9ERjsDYUtp+7SyGVDqU+gtmWZfDv1agSJn/syAtj0aCNqRYeB1wsurs9yr2JqWjyFbG+Ak5KwpJiK1Ygu6P3JjtlgqcjCAwhav83HVRfiHw5zf+jT5bsQ==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 57108684-6c57-4a24-7f82-08df50aaa206
+X-MS-Exchange-CrossTenant-AuthSource: MW3PR11MB4684.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 19:29:50.5394
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: vC5gV2jrTMFZQyV858sgvZ/ERGV+TumUB+H8Z+upD10z3DdIKGNjALYGdk3F9r33Xd1iy37EEocCIcPKk6dPouN1OccWvY+sZ3dkrW4ZrkvWzmS/QX6JfMNZa5JOKohc
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA6PR11MB284697
+X-OriginatorOrg: intel.com
 
-On Tue, Dec 01, 2026 at 05:25:05PM +0100, David Hildenbrand (Arm) wrote:
-> When reclaim discards a lazyfree folio, it clears the PTE but delays the
-> TLB flush. Until flushed, mapping a new folio into the now-none PTE
-> can leave some CPUs still reading from the old folio while others
-> already write to the new folio.
+On Tue, Dec 01, 2026 at 03:49:09PM -0800, Matthew Brost wrote:
+>A future patch performs the destination DMA mapping of a defrag move in
+>two stages when the BO is IOVA mapped: a temporary contiguous mapping of
+>just that changed pages used for the GPU copy, followed by a post-copy
+>finalize step that tears that mapping down and links the new backing
+>into the (transferred) IOVA reservation. The finalize step must run only
+>after the GPU copy it depends on has completed, so it is dispatched as
+>an xe_dep_job.
 >
-> This is hard to trigger in practice and would mostly look like a weird
-> use-after-free bug in an allocator that uses MADV_FREE, but it can be
-> reproduced reliably with three threads pinned to different CPUs:
+>Add a per-device xe_dep_scheduler dedicated to these finalize jobs,
+>created in xe_bo_defrag_init() (after the migrate contexts are up) and
+>torn down in xe_bo_defrag_fini(). No users yet; the job itself is added
+>in a later patch.
 >
-> (1) Thread A populates the pages, MADV_FREE's them and then
->     MADV_PAGEOUT's them.
-> (2) Thread B reads all pages to keep TLB entries cached and verifies the
->     content of pages published by thread C.
-> (3) Thread C waits until mincore() indicates that a page is no longer
->     present, writes a new value to it, and publishes it to thread B.
+>v4:
+> -Gate dep scheduler creation on use_dma_iommu (Niranjana)
 >
-> Thread B can then read the old value after the new folio was mapped and
-> the content updated.
->
-> One way to handle it would be adding conditional flushes to
-> do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY and
-> UFFDIO_MOVE ... essentially anywhere we install new anonymous folios,
-> which would mean that these places flush quite frequently on concurrent
-> reclaim.
->
-> To perform targeted flushes, we'd have to keep some PTE markers behind,
-> which is also rather nasty and not an easy fix.
->
-> So let's not defer the TLB flush for lazyfree folios, which includes
-> folios in VM_DROPPABLE mappings.
->
-> To avoid flushing if the folio was redirtied or has additional
-> references, perform all non-deferred TLB flushes only once we know that
-> we won't restore the PTEs, right before removing the rmap.
->
-> The downside is that we no longer batch TLB flushes when discarding
-> lazyfree folios, which harms performance, but is the right thing to do
-> for now.
->
-> Fixes: 854e9ed09ded ("mm: support madvise(MADV_FREE)")
-> Cc: stable@vger.kernel.org
-> Acked-by: Zi Yan <ziy@nvidia.com>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Assisted-by: LLM
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 
-Lazyfree seems like yet another silly edge case thing we shouldn't have done (or
-maybe should have done better :)
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
-But anyway, LGTM so:
-
-Reviewed-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-
-But see below, claude came up with a thing about contpte when restoring PTEs.
-
-> ---
->  mm/rmap.c | 14 ++++++++++++--
->  1 file changed, 12 insertions(+), 2 deletions(-)
+>---
+> drivers/gpu/drm/xe/xe_bo.c           | 19 +++++++++++++++++++
+> drivers/gpu/drm/xe/xe_device_types.h | 10 ++++++++++
+> 2 files changed, 29 insertions(+)
 >
-> diff --git a/mm/rmap.c b/mm/rmap.c
-> index 038435994b99a..7459722d22d9f 100644
-> --- a/mm/rmap.c
-> +++ b/mm/rmap.c
-> @@ -2218,6 +2218,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
->  	struct mmu_notifier_range range;
->  	enum ttu_flags flags = (enum ttu_flags)(long)arg;
->  	unsigned long nr_pages = 1, end_addr;
-> +	bool flush;
->  	unsigned long pfn;
->  	int ptes = 0;
+>diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+>index f1cacef7064d..993c26b6e809 100644
+>--- a/drivers/gpu/drm/xe/xe_bo.c
+>+++ b/drivers/gpu/drm/xe/xe_bo.c
+>@@ -28,6 +28,7 @@
+> #include <trace/events/gpu_mem.h>
 >
-> @@ -2243,6 +2244,7 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
+> #include "xe_device.h"
+>+#include "xe_dep_scheduler.h"
+> #include "xe_dma_buf.h"
+> #include "xe_drm_client.h"
+> #include "xe_ggtt.h"
+>@@ -1554,6 +1555,10 @@ static void xe_bo_defrag_fini(void *arg)
+> 	struct xe_device *xe = arg;
 >
->  	while (page_vma_mapped_walk(&pvmw)) {
->  		nr_pages = 1;
-> +		flush = false;
+> 	disable_delayed_work_sync(&xe->mem.defrag.worker);
+>+	if (xe->mem.defrag.iova_sched) {
+>+		xe_dep_scheduler_fini(xe->mem.defrag.iova_sched);
+>+		xe->mem.defrag.iova_sched = NULL;
+>+	}
+> }
 >
->  		/*
->  		 * If the folio is in an mlock()d vma, we must not swap it out.
-> @@ -2329,11 +2331,17 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
->  			 * architecture must guarantee that a clear->dirty
->  			 * transition on a cached TLB entry is written through
->  			 * and traps if the PTE is unmapped.
-> +			 *
-> +			 * If we don't defer the flush, we flush only once we
-> +			 * know that we won't restore the PTEs below. We never
-> +			 * defer the flush for lazyfree folios: if we discard
-> +			 * them, the PTE will be none, and a page fault could
-> +			 * map a new folio while stale TLB entries still exist.
->  			 */
-> -			if (should_defer_flush(mm, flags))
-> +			if (!folio_test_lazyfree(folio) && should_defer_flush(mm, flags))
->  				set_tlb_ubc_flush_pending(mm, pteval, address, end_addr);
->  			else
-> -				flush_tlb_range(vma, address, end_addr);
-> +				flush = true;
-
-Hmm it's like 'should defer' or 'should defer a little bit' :)
-
-But I can't see how the 'slight' delay does any harm and as the commit msg says
-you avoid unnecessary flushes.
-
-Claude mentioned something though it says this exit case the 'not restore PTEs'
-one can make contpte_set_ptes() restore a previously non-cont block as cont,
-leaving non-cont TLB entries overlapping new cont ones.
-
-So it's a question of whether the hw tolerates that or not.
-
->  			if (pte_dirty(pteval))
->  				folio_mark_dirty(folio);
->  		} else {
-> @@ -2392,6 +2400,8 @@ static bool try_to_unmap_one(struct folio *folio, struct vm_area_struct *vma,
->  			add_mm_counter(mm, mm_counter_file(folio), -nr_pages);
->  		}
->  finish_unmap:
-> +		if (flush)
-> +			flush_tlb_range(vma, address, end_addr);
->  		folio_remove_rmap_ptes(folio, page, nr_pages, vma);
->  		if (vma_test_any_mask(vma, VMA_LOCKED_MASK))
->  			mlock_drain_local();
+> /**
+>@@ -1593,6 +1598,20 @@ int xe_bo_defrag_init_early(struct xe_device *xe)
+>  */
+> int xe_bo_defrag_init(struct xe_device *xe)
+> {
+>+
+>+	if (use_dma_iommu(xe->drm.dev)) {
+>+		struct xe_dep_scheduler *iova_sched;
+>+
+>+#define XE_BO_MAX_IOVA_DEFRAG_JOBS	16	/* Picking a reasonable value */
+>+		iova_sched = xe_dep_scheduler_create(xe, NULL, "xe_iova_defrag",
+>+						     XE_BO_MAX_IOVA_DEFRAG_JOBS);
+>+#undef XE_BO_MAX_IOVA_DEFRAG_JOBS
+>+		if (IS_ERR(iova_sched))
+>+			return PTR_ERR(iova_sched);
+>+
+>+		xe->mem.defrag.iova_sched = iova_sched;
+>+	}
+>+
+> 	return devm_add_action_or_reset(xe->drm.dev, xe_bo_defrag_fini, xe);
+> }
 >
-> --
-> 2.56.1
+>diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
+>index f9fd40197a96..07aa84888d4a 100644
+>--- a/drivers/gpu/drm/xe/xe_device_types.h
+>+++ b/drivers/gpu/drm/xe/xe_device_types.h
+>@@ -42,6 +42,7 @@
 >
-
---
-Cheers, Lorenzo
+> struct drm_pagemap_shrinker;
+> struct intel_display;
+>+struct xe_dep_scheduler;
+> struct intel_dg_nvm_dev;
+> struct xe_cpu_bind;
+> struct xe_ggtt;
+>@@ -348,6 +349,15 @@ struct xe_device {
+> 			 * @mem.defrag.worker, in milliseconds.
+> 			 */
+> 			unsigned int interval_ms;
+>+			/**
+>+			 * @mem.defrag.iova_sched: Dependency scheduler used to
+>+			 * run the post-copy IOVA finalize job for defrag moves
+>+			 * of IOVA-mapped BOs. The job tears down the temporary
+>+			 * copy-step IOVA mapping and links the new backing into
+>+			 * the (transferred) reservation once the GPU copy that
+>+			 * its dependencies gate has completed.
+>+			 */
+>+			struct xe_dep_scheduler *iova_sched;
+> 		} defrag;
+> 	} mem;
+>
+>-- 
+>2.34.1
+>
