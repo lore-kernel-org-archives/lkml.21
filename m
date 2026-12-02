@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217346;
-	b=3ac5PE0IxtysXNFV0+vEeqI3223737A/2ifMpDnuj/xIYMDlJbE931N1JQxl70d/pYQD
-	 Wrx70MWM+ec7ZZj9NFynTl5hsACG8qrc91Z6PF66HTTMtuQZSbUnV1AVz2lF6Lr9UUfnc
-	 ldvSFU6WnacxQottzUrOD9o7pyHKfEeqNxaNXrViOtGoyfatzdC64CamUx8J+nHw2/Ii6
-	 dqZHTp7+dbqVPoS8RYLjybuwPOS/4ILZzBrjRKFOuKMzyGx01s/IgU4szUG5ljfnzfIvJ
-	 gJoEEotkW88Xl9ouAaOSO0u/n6ZCJeqteGkIlgXv0Kt8k7PexToFIThSEdY1OFyo/0Q==
+	t=1796217364;
+	b=Z4GxgZGmkoAVaMrq6e7J5XAPVIVpgKMn8OQC/JNUeuReh8EAfuFnyUdsa/fYe/GX6Vxm
+	 QPaHKZd6cN5WXjYy5ZeBCAaHia7Jg8q6mwprucYLlgrunT62tVvr4KohpAi8/6y2I9z+8
+	 8cN475LSSq9ogLjQxmeZCHXPSkfHeu1KIu+5h7aJiXln/3IHdl9IboXC8d/xq7Qg0hLxR
+	 tCWow0Hxy+x7PHkHlk/ysXW2WGaqVfP01CuLHHlV4ArOWknnTnhAVsN3xG5IVbo3BeuNI
+	 mu3hGMk2ZtXxJC7Md6gb1AYNyavHz17PeXjgjuBx6LUFRsmCoaBJnHKKv0VtbUuSYJQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217346;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=vXaSDRE3D1oUuALzf4bgIitxuN/Bigl6WDOo494VIsE=;
-	b=ub5Szx9j7sljnaUXlDEAgijRN+B1VSObNEaWWr/kTn57UXC++Q08PdeciwlLpQQ0r1lm
-	 nT4Az+wEQ5NfqoEcyrnbyTw3lIIwioLN01j9jMM+evkDOthX+lsTl1nJr2u3MxdQfQSL1
-	 Ij7jH/fiNPYlK2Qc0kFQ9fPOPOcGTbdBL6TWRietg+Qotq0cAd2plxsXbXi29Uh8K/Vxu
-	 YNw2H358qmLnmZhykDLd37/WfkcYq9iVtYBWd7AKOJSi8AhKwZF4l2L8TEMdpZGLNgmOm
-	 ZDZlZAcgMtVJwPPIfv3dsOMXE6S/OSQmwGUMy9tL8+FQUvLx1zH714iYq8DwCUrRq7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217364;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aU8p3AEAsjWUCvRGPNmx1FDVvzpA8qLo7557pUOFlWo=;
+	b=CSwzQ1vLAOVmDXVUhF6DDzNJ+au8yiA6+a4QRiTJrE5bDWW+OqIJZxyN2g+m9C5XBiUI
+	 6ZIJW27ut366RnfXh0dT1z8/RVTAn++/r3NErQOBKktXbt8g/cSAc+bw4Y5knVqZLOK8C
+	 viNXrH7U1WEn4Cr7eZI2Xhmzv/KuKnor0C9qmdwM5URGjXXeiim3tv8QZFMIYfaRxACue
+	 7bRbJS+Ntw+qb7wCeJJ14NQz8IL+kF13ojZtT/TnKnZlwj6Z1iotrejZcenf4LyaXOsdA
+	 8JSMMewnwArBepH7YTkPai4TvAkDi90W8A6E8a1e8P16O7Hsi7E6/kuF7qmaj3zsASg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YYAu3/lZ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJZHiU4G;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9E6F606A31A;
-	Wed,  2 Dec 2026 13:15:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AEC5606A323;
+	Wed,  2 Dec 2026 13:16:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YYAu3/lZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kJZHiU4G
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796217346;
-	b=qrgM7KwOF8CVMHoj0ERWr+9w+1PEG9az3XSCQrqkTtORIIA/6nrbiRn1WewRtsERVsQ5
-	 7jhLRoVGj+7gXdbRUXrjcKSRXb2P8IWL5WInTddj/fQlXnCHsxqkOXbNppaEcj26Saz2j
-	 BCSpBZH1I2qe3pnwH1hpH0VdGKZpDIM8FJ/0V2k/IIaQ1I2isTMV4Y2/U4+7eRLOUrgTb
-	 5DK9bZ+3NruxkMaPRkI3a5GW7ZAKOow/5dq0+BlJVpBR4RW95YvKFybE9T9R8qDSeYqFd
-	 UXOhKwIX2YbczXo2IJ2mIUFGWPcXyOaVbeFQAeUi1ZRui41K94XDfkBqsdoj5ZKKGrA==
+	t=1796217363;
+	b=lgmZT7vgjLbny8RPg9l+PaoY61ugbhHu037M4KdcrgkuEtQksDlCE+ZELB+ttk+vF3nU
+	 DLIvc0IyrQ+6GqkJP5r65mMILQrG1yXNC3MTcNb7Pp0wrVIQ7o6dbOQU0kB/jLjPfYJmV
+	 IrbvyZJTCe2apATj62BOieCOfSWpQChsu1fE/9gaqC5jLPjghnHZdJqJK2OzDkosnt9Y6
+	 7i8/15pINDurT/5fqbgLXDAG/xnKCzVnrzALcBTg/IXIKKQDjScX7VqMbcD0Qz7n9xm5E
+	 Kc/7YjK74iEtUZiC034hnki9MXVpAJfkM4G8AObRiJr9Z6doS6APvjeGhpojRoie7Kw==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796217346;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	c=relaxed/relaxed; t=1796217363;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=vXaSDRE3D1oUuALzf4bgIitxuN/Bigl6WDOo494VIsE=;
-	b=uXJUJ5uZsWvUVl7nr/QzmVjqObHtXzNglEfEwaXpYxJdJWu3fB1JCd+gq4EY1ngBOoFz
-	 xRh5UB0oAblLisSIEsXcox1hjGsokJaJB5EbCaPN4GT79CjRc6FWuNqaeiShacLUO2B6N
-	 9fgSBvkbsZiE5FiCKbq+UM3E3Asj67n5j+5oAq3y08prV3x2Y0XGHRoyBb5lcPyFBOh39
-	 vVA6YiTMi2WPfsp6KbBLBOrQaj6OhN9atmpB500QvReCSFvNbBxYVPSYvR1zWZlrRHC+A
-	 bDyPGJociGhEbd8VLm9KxB/1JDllVZquQVSJCo5PLalPxnVEBY/TJkikgAXoVg1xlNQ==
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=aU8p3AEAsjWUCvRGPNmx1FDVvzpA8qLo7557pUOFlWo=;
+	b=buyHPrHXh3XjhuxUjhx6CJvoDFy+L+Xc0oWWQ88sPQBcTbzTT2f0gJtYP3EKPGD7z4V9
+	 iEX0ddWePG46LiuC+KijrfBx0tgSyQhocSMcNmurzSHKrqgwKwHj3b0cwnfj3NCh/v8GP
+	 j+FYgiYLPyCh27172kMxSGz5dQmXF4yCngJD1pg9tasDBdX0nJiMwA0KiHwNCxFMChTud
+	 y9H1qw7Caq7ea8gH6AIfmSUQ0V5FGwU55+cyMsInHmmmbtoyUHYY/7Qxt1cbDv5VvnOAB
+	 36yh0/twwN6w4qDm1YaAuekSTIlp+CuPvkK3qE4C5XZB2lQ8Fg0mMXKoKtOWUXMKZoA==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1CFD61F000C1;
+	by smtp.kernel.org (Postfix) with ESMTPS id B08191F0089A;
 	Wed,  2 Dec 2026 13:15:46 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217346;
-	bh=vXaSDRE3D1oUuALzf4bgIitxuN/Bigl6WDOo494VIsE=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=YYAu3/lZQUvgLbNKStesPhdArpEjOgsRp5//UH2QmOL1tTqEtyz9M5u5eYpdLDpI9
-	 nYTru4+TD/vaM99/p9YKn7NhNi5IpPWeo8983afjzsYCkw43x6g3xbz4PV9nRk1OCx
-	 7Tmx2zF+sFia6/Cv9PgzOWGL6hfDdwnXtfRNW7pJUlkEdtysDRCP3ympDPuzmuY5Xv
-	 UdN3q9AQO4yW59yAM9gRchalMcFUfyybaYtX32ALeguWQ3WA9p0tAfh9g9dRGnNsqf
-	 yiYGvviI3/SKoucr/4PoHbCBD3RUEiC4rn8uutIQ0gtVLjB3PzQuykJ0mSTsrhp9Qg
-	 nAtsnqWfAq3Uw==
+	s=k20260515; t=1796217363;
+	bh=aU8p3AEAsjWUCvRGPNmx1FDVvzpA8qLo7557pUOFlWo=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=kJZHiU4GTcfhNbMXNRyj0nRdSik5t0kdD6fMmZGfzRRlJcOxWy0Sz+3ehYifeqKrL
+	 7IoAaspvqopgPPkySVEKbleSAER0jAxHdab8v/7nfl1ZQLfMaELoCKX/j9f6G4kswi
+	 EcrAsiVuTCge1zZXUbdeycwYIeSX22t1onFtIH/VN9MKIwRAJZV7NGw3EkaQ7kp7G/
+	 hl2NG/DVxYzrrgLWMeEQvzCsOKUqIxCp35mkdY+e9dxwBOYl0hVXcuHJWrT3U18cVC
+	 ssTc6508it4rR55+qz4W+MG+oEYNzDQTewbRpcHEhEE1EcDGLp7vYz+5udTjNTxKQK
+	 Llf75fbPsg8AA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8E1364F400;
-	Wed,  2 Dec 2026 13:15:45 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 3DB9C4F40C;
+	Wed,  2 Dec 2026 13:15:46 +0000 (UTC)
 From: Mike Bazov via B4 Relay <devnull+mike.bazov.gmail.com@kernel.org>
-Subject: [PATCH bpf-next 0/4] bpf: Per-task recursion follow-ups for
- struct_ops and PREEMPT_RT
-Date: Wed, 02 Dec 2026 15:15:12 +0200
-Message-Id: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
+Date: Wed, 02 Dec 2026 15:15:16 +0200
+Subject: [PATCH bpf-next 4/4] selftests/bpf: Expect marked programs to drop
+ B on PREEMPT_RT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,10 +84,9 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOAZEGsC/z2MSwrDMAxErxK0rsB2P4tepXThj5wYgm0kNw2E3
- L1OF9kMvBnmbSDEiQSewwZMS5JUcgd9GcBPNo+EKXQGo8xD98BY5rl8PxW5obRSBZUJ3txvSrt
- rgP6rTDGtf+cLXI2YaW3w7ouzQujYZj8dzlN19LDvP33Gd5WNAAAA
+Message-Id: <20261202-followup-rt-stops-v1-4-22562be9ddb0@gmail.com>
+References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
+In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
 To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
  Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
 Cc: Martin KaFai Lau <martin.lau@linux.dev>, 
@@ -104,69 +102,118 @@ Cc: Martin KaFai Lau <martin.lau@linux.dev>,
  JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
  linux-kernel@vger.kernel.org, Mike Bazov <mike.bazov@gmail.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217344; l=2508;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217344; l=3736;
  i=mike.bazov@gmail.com; s=gmail-20261116; h=from:subject:message-id;
- bh=LYxjXKso8vz5vL4N3stbN0Xb7QeLkysGdklOIHIpvv0=;
- b=oLJELre06w+oLqZu4D8j2FtJpAHMt1oHW2jOTRb5XSNCaCyz2RvFrw/tseGUfrFnTLtm+yuJL
- 6M0+dR+VKG/CIKmJqawtrg70NYwBoFFDjiZ5bENlXQ9BjE0YodTVq10
+ bh=a2D9SgQ63Hx41NxkazNXVVNX5pT9XqK9V/kPWElo2b8=;
+ b=QqVrcFl7BARtvyzXWDbckl1QrZIW8q0Jwy5aZ3nd0Ulr4/roRoNxJqAHlHvVLaaWWF2C+9ZMi
+ w0nSWXYrIOSB6I/3nKexeJA8LFWZOLzO9hUkOKQ733dqS4CXFQ2k7Ca
 X-Developer-Key: i=mike.bazov@gmail.com; a=ed25519;
  pk=Rr9fagn0pNA+bs8tgc6DXZpRAhl/maU6BeqkttIR7DA=
 X-Endpoint-Received: by B4 Relay for mike.bazov@gmail.com/gmail-20261116
  with auth_id=1544
 X-Original-From: Mike Bazov <mike.bazov@gmail.com>
 Reply-To: mike.bazov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Two follow-ups to "bpf: Check recursion per task for preemptible
-programs", per Alexei's review [1].
+From: Mike Bazov <mike.bazov@gmail.com>
 
-Patch 1 fixes an existing hole: a struct_ops program with a private
-stack can be the target of a tail call, which enters it past the
-trampoline and its recursion check. The caller is a struct_ops program
-of the same op without a private stack, so it has no recursion check,
-and two tasks on one CPU can run the target on the same private stack.
-Such a program is now refused as a prog array element.
+On PREEMPT_RT a program with per-CPU state stays preemptible, and its
+per-CPU counter refuses B's run while A is preempted inside it. Expect B
+to be dropped in the subtests of such programs there. In
+two_dispatchers, B's own run of the first dispatcher is dropped too, and
+B reaches the handler through the second one, which has a counter of its
+own, and runs it inside A.
 
-Patch 2 keeps marked programs preemptible on PREEMPT_RT: instead of
-disabling preemption, a per-CPU counter refuses another run of the
-program on the CPU, and the refused run is counted as a recursion
-miss.
-
-  1. bpf: Refuse struct_ops programs with a private stack in prog arrays
-  2. bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
-  3. selftests/bpf: Test private-stack struct_ops progs in prog arrays
-  4. selftests/bpf: Expect marked programs to drop B on PREEMPT_RT
-
-Testing, x86-64, with and without PREEMPT_RT:
-
-With the series, private_stack_tail_call and the trampoline_preempt
-subtests pass on both; timer_cb skips on PREEMPT_RT, as before. Without
-patch 1, private_stack_tail_call fails: the program with a private
-stack goes into the prog array. On PREEMPT_RT without patch 2, the nine
-subtests of marked programs fail: B runs after A instead of being
-dropped. Without PREEMPT_RT, test_progs shows no new failures.
-
-[1] https://lore.kernel.org/bpf/DN9PF7JVRP7H.262PMB9O02SBG@gmail.com/
-
+Signed-off-by: Mike Bazov <mike.bazov@gmail.com>
 ---
-Mike Bazov (4):
-      bpf: Refuse struct_ops programs with a private stack in prog arrays
-      bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
-      selftests/bpf: Test private-stack struct_ops progs in prog arrays
-      selftests/bpf: Expect marked programs to drop B on PREEMPT_RT
+ .../selftests/bpf/prog_tests/trampoline_preempt.c  | 35 ++++++++++++++++++----
+ 1 file changed, 30 insertions(+), 5 deletions(-)
 
- include/linux/bpf.h                                | 33 +++++++++++----
- include/linux/filter.h                             |  7 ----
- kernel/bpf/arraymap.c                              |  1 +
- .../bpf/prog_tests/struct_ops_private_stack.c      | 34 +++++++++++++++
- .../selftests/bpf/prog_tests/trampoline_preempt.c  | 35 +++++++++++++---
- .../bpf/progs/struct_ops_private_stack_tail_call.c | 49 ++++++++++++++++++++++
- 6 files changed, 138 insertions(+), 21 deletions(-)
----
-base-commit: 23eac23279b6c114ad70a176b6dd546e88a981f8
-change-id: 20261202-followup-rt-stops-02dc25401b3d
+diff --git a/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c b/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
+index 8708239fed5..0234e5dec51 100644
+--- a/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
++++ b/tools/testing/selftests/bpf/prog_tests/trampoline_preempt.c
+@@ -5,6 +5,7 @@
+ #include <signal.h>
+ #include <sys/prctl.h>
+ #include <sys/syscall.h>
++#include <sys/utsname.h>
+ #include <unistd.h>
+ #include <test_progs.h>
+ #include "trampoline_preempt.skel.h"
+@@ -31,8 +32,21 @@ enum { NO_PERCPU, PERCPU_MAP, PERCPU_VAR, THIS_CPU_PTR, CPU_ID };
+ enum expect {
+ 	B_RUNS,		/* B runs the program while A is preempted inside it */
+ 	B_AFTER,	/* B runs the program after A has left it */
++	B_DROPPED,	/* B can't run the program while A is inside it */
+ };
+ 
++/*
++ * On PREEMPT_RT a program with per-CPU state stays preemptible, and a per-CPU
++ * counter refuses another run of it: B, which would run it after A, is dropped.
++ */
++static bool preempt_rt(void)
++{
++	struct utsname u;
++
++	/* The version of a PREEMPT_RT kernel says so, see init/Makefile */
++	return !uname(&u) && strstr(u.version, "PREEMPT_RT");
++}
++
+ /* What threads A and B share */
+ struct ctx {
+ 	struct trampoline_preempt *skel;
+@@ -162,10 +176,21 @@ static void run_subtest(const struct subtest *t)
+ {
+ 	struct bpf_prog_info info = {};
+ 	__u32 info_len = sizeof(info), zero = 0;
++	enum expect expect = t->expect;
+ 	struct ctx c = {};
+ 	sigset_t oldset;
+ 	pthread_t ta, tb;
+-	int err, fd;
++	int err, fd, misses = 0;
++
++	/*
++	 * B's own run of A's program is dropped. In two_dispatchers B still reaches
++	 * the handler through the other dispatcher, which has a counter of its own,
++	 * and runs it inside A.
++	 */
++	if (expect == B_AFTER && preempt_rt()) {
++		expect = t->handler ? B_RUNS : B_DROPPED;
++		misses = NR_ROUNDS;
++	}
+ 
+ 	c.skel = load_progs(t->prog, t->prog_b, t->handler, t->percpu);
+ 	if (!c.skel)
+@@ -203,21 +228,21 @@ static void run_subtest(const struct subtest *t)
+ 	ASSERT_OK(c.err_a, "worker_a");
+ 	ASSERT_OK(c.err_b, "worker_b");
+ 	ASSERT_EQ(c.skel->bss->sig_err, 0, "sig_err");
+-	if (t->expect == B_RUNS && !c.overlaps) {
++	if (expect == B_RUNS && !c.overlaps) {
+ 		/* B never preempted A inside the program, so nothing was tested */
+ 		test__skip();
+ 		goto out;
+ 	}
+-	ASSERT_EQ(c.overlaps, t->expect == B_RUNS ? NR_ROUNDS : 0, "overlaps");
++	ASSERT_EQ(c.overlaps, expect == B_AFTER ? 0 : NR_ROUNDS, "overlaps");
+ 	ASSERT_EQ(c.skel->bss->runs_a, NR_ROUNDS, "runs_a");
+-	ASSERT_EQ(c.skel->bss->runs_b, NR_ROUNDS, "runs_b");
++	ASSERT_EQ(c.skel->bss->runs_b, expect == B_DROPPED ? 0 : NR_ROUNDS, "runs_b");
+ 	if (t->handler)
+ 		ASSERT_EQ(c.skel->bss->stack_corrupt, 0, "stack_corrupt");
+ 	fd = bpf_program__fd(bpf_object__find_program_by_name(c.skel->obj, t->prog));
+ 	err = bpf_prog_get_info_by_fd(fd, &info, &info_len);
+ 	if (!ASSERT_OK(err, "prog_info"))
+ 		goto out;
+-	ASSERT_EQ(info.recursion_misses, 0, "recursion_misses");
++	ASSERT_EQ(info.recursion_misses, misses, "recursion_misses");
+ out:
+ 	trampoline_preempt__destroy(c.skel);
+ }
 
-Best regards,
 -- 
-Mike Bazov <mike.bazov@gmail.com>
+2.43.0
 
 
