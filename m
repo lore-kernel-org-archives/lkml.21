@@ -1,118 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197201;
-	b=yDIUiC0+Of0dpiRnlWYbVc9wRb1pjRT2vb+R/YclzgRPSevqIx6j0CJix3odFRsFFh/d
-	 CSMfnu0jIJufO0Q54nsHH6yBumUud11G4KbymUPnw0xq+gfgEwLW1lvLiT/3DixImCcRi
-	 aTrPYPBSSLyR/tgtxT8Q7LM01AsLjdt3Koju8/qr04wZxIvCP0Hsrt/kCn8lhT9J1b1Sy
-	 w09piXBqw8Bcg7bfUNRfp6UvzxKLqv2mmtnOucbAf9OB3qjdAKzx91UaGa32RZuvCG4UE
-	 2QaX5Q6T36lsbePlQCWFzq2vhgGKnd/x3ZKYPyJttbfri1DZ8FdoqXBCGKpuF5hyCww==
+	t=1796197313;
+	b=5azxw91VVuxnU35gS2djeG9c96RA0sBYGp+9LpoKIxF+1ST3OL+dekvuRMhGZ+/gtIjq
+	 Fp0+/dORQs2iFqkrKBtYC5N6zjWKCQffGrbQ6bZx/mPNHPRK72dEC/KHp5SfbWv3RAw+B
+	 i+07WwG8eiPnaqvkHUWWsaxBYjovlN0yoPVOrDKfPw/6gOUVFe2QvXaWyGavLP6d8WRVU
+	 qBmtpnCXw9jCniQ3V7hHvbXShSuxxweGx9n1AtxbYKIFM9RsEl/6onHQ2Gh4QIgLqRDs4
+	 2aJQyEwiddfaEAVn4AyR7gbA+uS7e9pwGj4SxxC0aXlTk3w6DFvCXN/mkmov5xQO1TQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197201;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=vI3jzeYr761fTT6lDIL/2wk6JMrMWzkfU2LWuCSB5gE=;
-	b=hhV7/uitA/RWHEuhjRb5vLN8gmfPRoUSeMpW4udF4R6rC83az1RabRcnAvc3m9rW8BAy
-	 ABUbltZTBDOflIRm2L87LaULAia7phEf209E1B5kuT8UO3QfU7JsaxlnFSkz2X1ySFzLB
-	 2PoPiA92Ojel/FtTPDGK4ernfaKnQmzircWlrgMMvf3vBjEcnu46d3jNSACObeoUKeQm0
-	 1oBW+mPc7zjWWiigpb0g9aDRyzRYRNEOCpSqjB4Erp4FljjEC3zM/7HQefoyNXmbIWuh3
-	 TgCSjhR3R7n5iRlcT6fRVCu6AfXlTjVjuzo3HnNqOD0ZmPUmk1ZEcS3YO5a+MdJUluQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197313;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=4e74GHYuGBhcL9/p5rF/Ydw01J34WLmmoq1J+BXaUuE=;
+	b=hWfJM0saJax3M9z7TzMfYeRgvnfibuKWPehpYpLzpdQmWdN/86QYxlHGUvwf34UJtdmR
+	 3iw7xQnH682ck4P7NTFtRrW5mO49aT0RILmngNsRKLOmVT4GOpbricPrzbsvVWXvKSLN8
+	 gJfMAHdTEiAHyn2myzhdpNF4mG/S3KNfr4Oc/tY/95LJay6DWbtfXkDY4EMM4hai78/Ff
+	 UEf/pGbmu9IZ+ytZheBwLk1Q91gu/VS79hOJF+p3FK4ZVtIbHx05AZYHQcRYvgGcx2928
+	 Ov7X6hglmrtIL01UgDrRwP1Y53ksm/1H4Lv9ONVwdwUPaYIHM+dQfoFFg2RhwoHzTyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm3 header.b=FlYVbmTp;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=iiobbpij;
-	arc=none smtp.remote-ip=103.168.172.149
-Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kKXJvJ+0;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0547606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:40:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0547606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BD36606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:41:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7BD36606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm3 header.b=FlYVbmTp;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=iiobbpij
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.phl.internal (Postfix) with ESMTP id BCC6DEC0563
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:59 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 02:39:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm3; t=1796197199; x=1796283599; bh=vI3jzeYr76
-	1fTT6lDIL/2wk6JMrMWzkfU2LWuCSB5gE=; b=FlYVbmTpBRvli4qp+JEHRaAR5M
-	WRbvHvghdWWJIlb0EiFEg4JOmX0mj+F4RBwoe3t+0ytI9Jr1mmIHbF0+SqiebH2g
-	9tCTbMtSc3r593JQTNq9152TbaelhixLK69nhR/tjZERbI+WroV6bhInZF/TBueG
-	dkfDalU3mj/YWES8rRtfykVGA4axK+6q2Pqw9w91pIXo51f9fEK9+opnfWKCi+0D
-	qtnjN5hMnUD0vj2FqA3bJULhlCSB2XEUfgsMgYl+6loyk3jtTtRGiBvufADA1HA7
-	HNDv1Z3gombdEggp1vRY6fqjpx6AS7e3hFYaQfJF3GHKw3d1H3VLp6gkmF5w==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796197199; x=1796283599; bh=vI3jzeYr761fTT6lDIL/2wk6JMrMWzkfU2L
-	WuCSB5gE=; b=iiobbpijBMXg06oH0u/dYhNujEbWIM6u+f6aRJX675aFGlCCa2N
-	7RWmnlcJGTC3n4DSkAWG5VPSDiAuZFv++mLeDZJL7+XL/bVcw+5brA03oUoxGvpz
-	lt3B8JVI0saE4k4pBqPMg24WJejiF1Y2UEVuo0rPI+RN/0cyKEkMNNwzHH0pNo3D
-	IHw2oV9J672DEhp62Ady33gds9eTvm1grGINLcrzLoRdVlyB8nbq29N+M7MJ0TmS
-	bzazkWmKyG1v7K8i3BqWajzXywLdHPR12zCFLeyTuKsJmlWwaKYQK+vWq+AdvU74
-	KpYkijFL3mCka5d2W44raHQTGMCEuHZ/pog==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796197199; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:FW5NytCvDA+P4kosnbVYy+/7YP0Scyd+AZarxXoMaurXWIr
-	njrj1wVNH8BUWnvbi0Wg2KkpXDj3ePZyDXwrn+NC2ID3yoOHAe+hkk7LDFX0GhFt
-	5JdR9ri/nXd51FH4PH3i9VoJUAfdyBBq5FIzMXB32HZ/eAZY9g4EpQEX8db1r038
-	JvV99UBVe+pyIHiZOtzTJgSKTYX1AjwC/6Qp+BUQPC+hHoTIGM7iUze0E9WaR34z
-	8UkR5mbjzOFL0j7fNWlS+Q9jBWsbJE+KN+vBxYZufjen3jzVZP54g6TKlR57yXRa
-	ZArIMwyafIuwpOtKZDc3xCXU/v1yvJ1dr8eOASA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:W/KAZ9ntKsoWSDbOft8LxOoh2ZKmQnNJ8i6DsUgAn1w=:1eGNpZpDNPp2jimKje6cFuJsy92LCdFvmZlwWun59OQ=;
-X-ME-Sender: <xms:T8sPa3NGkrHl5sd8DCXJWu6hFmSEzwbJ43kLLz95-FCRxTl_bgesow>
-    <xme:T8sPa-qcQcB6e8aR66UrrDSybmr_Y_zo6_eVZR_J6YEXCgsualUMAqbctAY86W4Ar
-    xGX7qalU5V2mRSljHt1_BifD3I5k4RKiwESTXs7QMQw9E5J>
-X-ME-Received: <xmr:T8sPa6Luj9xEvekmPU_sBOnBGh0cD1qniln8CVMMfnagCkZNoonew9eVHlXrlG8DzMDt3lcxbAdn-AkqQzdTIZs4>
-X-ME-Proxy-Cause: dmFkZTEY5EPOQKN+6YYZDx56BYjDQyfoyhSHNY21BzGNR+ieT2BFWxZTVz7R4vvHZALrjU
-    FukT4g66vX0aAsgWA6czMou9jsrglrOuHCqkIowns8ggtOmr+l0xw9C42AYj1RY0LMm2gV
-    TpjaTN6S8fAiF0xZwa6se/leqNZgRF16bAnWkHi2wN48N67jo28NaQZvw2+zhuqcnHbeDt
-    p6qhoC7ZiJSKQGsyz0DXFCRxlEyDaDCXx4SxK22hKLDs7ZcnzVW1dsUqeOt2JEvutswl2U
-    CFAuSLlmULy4chV4faFXJsE/8vcxAqXyBqwXpv5ehS5pTOrbucSOz66R6Pb1Nr2AEhYrNc
-    xJl0SG+RbzoC26Sz+idth3+hoyhthJaVA9mX2a6NMeypb48WSsdVsiM7QPxyL/MxXg4WJw
-    vr5eWhB8AfVsA6pgeR9Nt10zfW0zmE0jDVmtglyYCuglfmd1LGPnpbBlBTCqE/xoyYoAne
-    S8bIYWDJ3yaAwmCrbxUrGNK8qSoskX40EiqZt3tWdUGWr/lJmM2UVqDG6EwUcTNPfIzfGl
-    BqnhLiWCPKwGIQGXKOMKT6c8JDVPgWGkn8FEDBCs8owJHkykFiv18ZM+7pZro6OaZk/Jqk
-    mCr+6LOxx9dWKHabkkCnYM633C7Bwp7zWbSEpW5r9x2nPWInEHG5LiozvQPQ
-X-ME-Proxy: <xmx:T8sPa10azFC8qWmCX6vCyHptEA7PjZBxaDQSz-KRvHAuQ5erWDQOpQ>
-    <xmx:T8sPazUVyoG2zBnq3Bi6pFZU5FPf3VvxL9K-cEx_Thegjxnb72eRZA>
-    <xmx:T8sPawztdIV5eENRjCXBjveZ-CW-KYSdwI6MEw9XgVIAwXmZZmLezQ>
-    <xmx:T8sPayw-PO5T6OKHOjMWrIofMANXfq3NarBx0Rs6w2q_Yi6mpnFIcA>
-    <xmx:T8sPa0YynJMHmdHMML4wMkkEizpQ6gwJ4hRKf0M35J5b0zKHkpq0T5AO>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 02:39:58 -0500 (EST)
-Date: Wed, 2 Dec 2026 08:39:56 +0100
-From: Greg KH <greg@kroah.com>
-To: Farhad Alemi <farhad.alemi@berkeley.edu>
-Cc: Johan Hovold <johan@kernel.org>, Alex Elder <elder@kernel.org>,
-	greybus-dev@lists.linaro.org, linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [BUG] KASAN: slab-use-after-free Write in gb_operation_put_active
-Message-ID: <2026120245-dizzy-viable-a3b7@gregkh>
-References: <CA+0ovCje8GSjic0UWa0ahm6EvYuUB_7j7zv0eRoFjdwUt2D+tQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=kKXJvJ+0
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B274eDf4176986;
+	Wed, 2 Dec 2026 07:41:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=pp1; bh=4e74GHYuGBhcL9/p5
+	rF/Ydw01J34WLmmoq1J+BXaUuE=; b=kKXJvJ+0rODShhY/OEjuUZEwXPIJ6FTcy
+	73dS72EySp1lT1mmUWqDZVaeaBBFD09GGiv7NUIzuhjTzVGOMkT3XSfwI2GU1oN7
+	q/RIUUPhyXDwc4Vk4bPppUY3tGUbqmuurkI/1TzkVWxbNMZZE7VDnZiP4l/nEMPw
+	VmQIZUMVu9lhWZfOabjH/DrXTa4+U807TCUQizb3MdoqX7fGqKZm8tqV/ChN5PhE
+	gS7um3lB94eNzhWlSpY2wpyz89BlSgxWQTUY61QTN9K7TCl4AdcWDKkqzvRatNfg
+	69WNgqUCUkn51N86jlTCSC4l0Qrm9aoVtL8YVoeLeuxMDCe7x5LQA==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf40pdh-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:41:28 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26nT5i1627082;
+	Wed, 2 Dec 2026 07:41:27 GMT
+Received: from smtprelay06.fra02v.mail.ibm.com ([9.218.2.230])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq31xd-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 07:41:27 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (smtpav02.fra02v.mail.ibm.com [10.20.54.101])
+	by smtprelay06.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B27fMRR39453030
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 07:41:22 GMT
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 185A22004F;
+	Wed,  2 Dec 2026 07:41:22 +0000 (GMT)
+Received: from smtpav02.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7E48820043;
+	Wed,  2 Dec 2026 07:41:14 +0000 (GMT)
+Received: from shivang.com (unknown [9.67.68.246])
+	by smtpav02.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 07:41:14 +0000 (GMT)
+From: Shivang Upadhyay <shivangu@linux.ibm.com>
+To: linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+Cc: maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
+        chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        jpoimboe@kernel.org, peterz@infradead.org, shivangu@linux.ibm.com,
+        ardb@kernel.org, will@kernel.org, sv@linux.ibm.com,
+        joe.lawrence@redhat.com, song@kernel.org, mingo@kernel.org,
+        mbenes@suse.cz
+Subject: [PATCH v3 01/11] objtool: Make symbol offsets section relative in linked objects
+Date: Wed,  2 Dec 2026 13:10:48 +0530
+Message-ID: <20261202074059.899491-2-shivangu@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202074059.899491-1-shivangu@linux.ibm.com>
+References: <20261202074059.899491-1-shivangu@linux.ibm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,15 +96,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CA+0ovCje8GSjic0UWa0ahm6EvYuUB_7j7zv0eRoFjdwUt2D+tQ@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzMCBTYWx0ZWRfXwnUXnOg831Dx
+ tB0FrQXLGLCSx69pkBXM/HfYmR09OD37UPNmIWIwtI0NOewaNOxWsYOT/NyBchKAGZlGD14LT5v
+ 9mFhQFsaODutBJfqOJdYTHKKogQvmkg=
+X-Proofpoint-ORIG-GUID: 3jkzqexTM3Z9JJUux6T9cvWviLM4rZV9
+X-Proofpoint-GUID: YEYU2qdEfK4sUk3_0WiCTeyoxsOV-IOe
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b0fcba9 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8 a=CXId2ynP7Skk0cepb4sA:9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzMCBTYWx0ZWRfXz0iuEzEsdSq/
+ J/K/CTKRx7Wc9B/kVO8HGM99wsAVYyZSO7fnd+X4NIDnm8Zu2dcOWYeN74uGEcWrKB2sC8M7+nO
+ T+5zZaVSMjm/u0DhA8i7XkCGuqCDY7wTFHzJ3udUBhC/uLSMLCKqUoyEJ7lr3e+04edEVEd9r1x
+ 5JBx0+kwrEYamVk99X+MdUzBkgh9IEyALOQBySpS+IE6pES/uYf7SSnevv5YAVJvQnAU7pfBoyH
+ VDQ+2ByUwwtn7D5VrXzwDb6shxn806bYpUhk/sshbaPV1M9+rQGeRUoPkjcVs9iQvRIHVDpyqQI
+ N58jVHERHJjoxQ9gVPZB/G1FNXy22VPhNjzOVaUxo0QX3NWf1pipeYFvjeX+FtBKkLTDZVbfrrQ
+ E+1AyldnKW0RwLyq5LsgCdafD3d4wWpR7iQ7iN6CIqdF5jd5xpNM7x42j+x3EeqPRtvmg/dQToM
+ dL4nkgJd2zRM3eMOzHA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1011 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020030
 
-On Tue, Dec 01, 2026 at 01:12:34PM -0700, Farhad Alemi wrote:
-> Hello,
-> 
-> We are reporting the following crash (reproducer attached):
-> Linux version 7.4.0-rc5-00048-g693c2e04e3f1
-> Build Config: UpstreamAppArmorKASAN (KASAN + UBSAN, panic_on_warn=1)
+objtool expects symbol addresses to be offsets from the start of their
+section, but in linked object files they are absolute. Subtract the
+section's address when it is non-zero to get the section-relative
+offset.
 
-Great, send a patch if you wish to resolve this.
+Signed-off-by: Shivang Upadhyay <shivangu@linux.ibm.com>
+---
+ tools/objtool/elf.c | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/tools/objtool/elf.c b/tools/objtool/elf.c
+index a791f4ea6ec1..493cb9f21dde 100644
+--- a/tools/objtool/elf.c
++++ b/tools/objtool/elf.c
+@@ -522,6 +522,12 @@ static int elf_add_symbol(struct elf *elf, struct symbol *sym)
+ 		elf->num_files++;
+ 
+ 	sym->offset = sym->sym.st_value;
++
++	// If section address is given (ex. linked objects), Remove it from
++	// symbol address.
++	if (sym->sec->sh.sh_addr)
++		sym->offset -= sym->sec->sh.sh_addr;
++
+ 	sym->len = sym->sym.st_size;
+ 
+ 	__sym_for_each(iter, &sym->sec->symbol_tree, sym->offset, sym->offset) {
+-- 
+2.56.1
+
