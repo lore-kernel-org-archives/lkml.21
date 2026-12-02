@@ -1,45 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214134;
-	b=S7UK4LDz2E0tAX86Zso8NUkWIQsMgbUCESiMi+7msfjhS645T+P1JRAWxeUbsoNeFOMz
-	 zUEJr6QQz/7x2QQvbNYzaWtRy36Wm6pM0j1Dh+h0TwIS0OMyytdn8B/sMGyd2t8WL0Tt7
-	 mmkvXLU/XDKiaHtYcByGOb/qQ9oIHlhR7JL+SbFjNHJ7d6qjnrTY78L0ZOgLn/lUySNR5
-	 ABfZCUCa3iqlylYXlq4TDdlKprzNLe3JosuKRMbN2dthuPkTcgZVcFeAV/rZyXimmhErb
-	 MI3f87JUeytdSN2NHv0DeEPQJRK4lmYv/HkjEOtYuN4P6Fs/4NkJUeC0bpZz05Ov7Pg==
+	t=1796214199;
+	b=a/bgzoAG9mPwfAEOYHBuptgFB7CTAtB95YANu6Jk9Ok0/q2dOcJ2YJahuq0EZtkFxTC7
+	 26RQ5iyqkKXWb+IjCVQajsSy4nqdijheS1kmJzdSCPDI3G1ONCmFT8xocIc75dlg55gFA
+	 L+BUI8hybTfrSS1YqCdM9ccinZlgrI6gzmZURqG1pYQHyA3HSfCHJxqSMaOj3T7W7dIpx
+	 PdJKaupohYb0C+RrQv/fKGLPZP+PSCYGnbP+GAI38Khj5qFKRxs+C5bKeNVMtmfkJkSFD
+	 4krJcWGQVRfxAxxM2qpdyaFS6lAIGm4d2yOatpcz1i78bD2WHzy9BsmHMQO0NHOXa8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214134;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=Ejvj49m7ZYgEtqJec+RIWSwG5tatzuEAOjabz830rko=;
-	b=0cDBX/slsMsw3p+gO5cwyCZ6XgIu3S17ucAY8BCoxUm4Grb6h4ucjjhar6TdvHqLrtWH
-	 +leK69YGo9eHDQ2QIEi59tQzDEobp5pWkl52NyU3Mkf5XkW2/U02c15c42GzZeWp7SW74
-	 nPnM4Uxmoqv4wsRScPPvoqvHvxLqi+3gIt/v81kpldoqgDOteWDdaKHh09j5OMB0i8EXg
-	 mApYYpb9vvgvOboBI9iC85/WZf0EFt5jQHxV6EGyHgGB+xr+fQ/51u5UDG5kDjuI/fX/m
-	 0hHwF/CcWGNWQTp1vrL8wKwVLT5/njbzRNTbzDrDqX/9544Kvn+GlvvzVtHNmDHOmQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214199;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=uX9WNjYLpTIgw5w/syyFnZrff7JRIx1muJf0sZtoenY=;
+	b=jTqp3+sYDfuXifgVzoC+BVz2MJfcKKuVFh75nR773j0gU8uZVjpx9iNU1ZtDpMM2IYfc
+	 I3aJg6DRVDWBpKlhM+Hp98mgm4J9oN+/UsFYYLaOQA+CV0ZNLTQBnEGJihKMFVWsLpJKX
+	 /nAx733owyGBkvFIQkUKkklqqb5WrIFSimSREGtCHf9tcfvN8gibHD7bjP70XO14juuT1
+	 YXNB7ZglNh+xqpzyfuvoHZpdAXkjFRJ9mLVKVQv/RIxZk1zqoaCh7dpYV6t14GfhCAhID
+	 ecxVoVeZPVqt6YORs8oXmp+LFRd4tjoQPPY+hgE7r2QOZYhOgdmDluFfhBn3N3MewnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjnsUqqf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qIXgW9aU;
+	arc=none smtp.remote-ip=95.215.58.152
+Received: from mta1.migadu.com (out-152.mta1.migadu.com [95.215.58.152])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9B7B606A322;
-	Wed,  2 Dec 2026 12:22:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 870E8606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:23:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870E8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjnsUqqf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1E4A71F000C1;
-	Wed,  2 Dec 2026 12:22:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214133;
-	bh=Ejvj49m7ZYgEtqJec+RIWSwG5tatzuEAOjabz830rko=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=IjnsUqqfvazazd65alArsQnIr5WQyqiajd19Jqt80IWjk4g7vZ0i+ZLjCtE+faGpe
-	 Lkr8l+q2d9p56VDwTI+2E3Y/iOioRSq1qOq6N7XJ4eEMM2Q1sXpKQgURL09BY46y2c
-	 /USS3yu8pTeTVIBaI1oUNJiYI6xA8dZ5Wuu+L0LqvS5n4QljtSPyLH8xswaJJXkYYa
-	 s8VLw2ygzNlfAs+kpnZG4I+3Eaa8+VWZe+K7lPYysMj3koDCdI3NDQncVw9ythmw/f
-	 buBXvyaeIIMe6effELYo+3O/fNLqcQ1TleIoUSBSnCBNBjWePizH0Y7GOYR58nhWzY
-	 r5t85KFXV1CZg==
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=qIXgW9aU
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=QZhOa9vZ1NuTXdy+FDn4p5/oFObkitExjVFO1yRLun0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796214196; v=1; x=1796818996;
+ b=qIXgW9aUg/OZJPLyqobTa5+pNaDRNJMv0iosbw9jv099Ei6ZMI5yPQbI0roAgy0ax3zo/Bub
+ DWRTG59Fq1IczuLukriHNxmgB3+b10WPE9oQXpVWyyjUUlwdVckVcNkup5zEcToaq1VIacw5EdH
+ e2iAE72mO5Jg8WcJNM2lM1kE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 2ef2b86f5786bcc0;
+	Wed, 02 Dec 2026 12:23:16 +0000
+X-Mizu-Trace-ID: 2ef2b86f5786bcc0
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 12:23:09 +0000
+From: Akhilesh Patil <akhilesh.patil@linux.dev>
+To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
+	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
+	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
+	u.kleine-koenig@baylibre.com
+Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
+	akhilesh@ee.iitb.ac.in
+Subject: [PATCH v2 0/2] iio: chemical: Add driver and bindings for acd10
+Message-ID: <cover.1796211342.git.akhilesh.patil@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,153 +66,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re:Re: [PATCH] bus: mhi: host: Only expose controller sysfs
- attributes on the controller device
-From: Manivannan Sadhasivam <mani@kernel.org>
-To: Slark Xiao <slark_xiao@163.com>
-Cc: Manivannan Sadhasivam <mani@kernel.org>, 
- Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
- linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <30037a03.15b5.1a23470762a.Coremail.slark_xiao@163.com>
-References: <20261111115659.11943-1-slark_xiao@163.com>
- <826c1746-137b-4a5a-968e-8e0449a25e78@oss.qualcomm.com>
- <3cb75687.54e4.1a1ed794488.Coremail.slark_xiao@163.com>
- <ca6de262-80e3-4c38-8f3c-122712d3f54d@oss.qualcomm.com>
- <179614644105.121678.8972170254912502442.b4-reply@b4>
- <30037a03.15b5.1a23470762a.Coremail.slark_xiao@163.com>
-Date: Wed, 02 Dec 2026 17:52:06 +0530
-Message-Id: <179621412688.121678.17368488975674313839.b4-reply@b4>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=5662;
- i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
- bh=vCceCqJ4gajq2xokTlGqJiXjXekookJqF+nP/2dAb5U=;
- b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEA1ynHS7s3n8gXyTXSF4mheppC7INJl6An67O
- O4heODDOniJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxANcgAKCRBVnxHm/pHO
- 9aulB/sGybSmQEIe0Z9gDknZTHN1SlM+kt6AxTeNpMKglopfo2StBlekkjQZ/W/kT4stbaZ+EqM
- xqxBPZkQzo3MOmSpMUrpuMXg7nBWcih/qPWpOhk/587SVpBrUgY+N0fJu/iMPpPG6ak8ZVsiD56
- DRELjLjWUd/M2DwPpxw8k7IV0usGwXJiXJmGSgbNuHBrp9V1s+2VDe4+NhVVlMY4x8oPpUNOC8X
- 5C7hKCCiihJn/ZneBUlOJusWmZb8CGrRQ+TQ860e8BUJ9Re1IiGmflhTvC/8/XzXewOr4MtFpYW
- R1ZZu5Bs/ygw7s6ZulBS1rr+c2vnyGk7ajll0lPwFWPf/b8h
-X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
- fpr=C668AEC3C3188E4C611465E7488550E901166008
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-On 2026-12-02 09:48 +0800, Slark Xiao wrote:
-> 
-> At 2026-12-02 01:34:01, "Manivannan Sadhasivam" <mani@kernel.org> wrote:
-> >On 2026-11-20 09:45 -0700, Jeff Hugo wrote:
-> >> On 11/18/2026 12:05 AM, Slark Xiao wrote:
-> >> > 
-> >> > At 2026-11-14 02:42:46, "Jeff Hugo" <jeff.hugo@oss.qualcomm.com> wrote:
-> >> >> On 11/11/2026 4:56 AM, Slark Xiao wrote:
-> >> >>> The serial_number, oem_pk_hash and soc_reset attributes are registered
-> >> >>> through mhi_bus_type.dev_groups, so the driver core creates them for
-> >> >>> every device on the MHI bus.  MHI client devices (the per-channel
-> >> >>> devices such as mhi0_DUN or mhi0_MBIM) are also MHI bus devices, so
-> >> >>> each of them ends up with its own copies of these files even though
-> >> >>> they all operate on the same mhi_controller:
-> >> >>>
-> >> >>>     $ ls /sys/bus/mhi/devices/mhi0_DUN/
-> >> >>>     driver  oem_pk_hash  power  serial_number  soc_reset  subsystem  uevent
-> >> >>>
-> >> >>> This is wrong for several reasons:
-> >> >>>
-> >> >>>     - The attributes describe the controller, not the channel.  Their
-> >> >>>       callbacks all dereference mhi_dev->mhi_cntrl and read BHI registers
-> >> >>>       or issue a controller-wide SoC reset, so writing soc_reset through
-> >> >>>       mhi0_DUN resets the whole device while looking like a per-channel
-> >> >>>       operation.
-> >> >>>     - oem_pk_hash reports failures with dev_err(dev, ...), so a single
-> >> >>>       failing controller produces one log line per registered channel
-> >> >>>       device instead of one.
-> >> >>>     - Userspace has no way to tell which copy is authoritative.
-> >> >>>
-> >> >>> Move the attributes off the bus and attach them to the controller
-> >> >>> device only.  mhi_register_controller() now installs the group via
-> >> >>> mhi_dev->dev.groups before device_add(), while the channel devices
-> >> >>> created by mhi_create_devices() are left untouched.  No functional
-> >> >>> change for the controller device; the files stay at the paths listed
-> >> >>> in Documentation/ABI/stable/sysfs-bus-mhi.
-> >> >>>
-> >> >>> Note that trigger_edl was already handled this way, through an explicit
-> >> >>> sysfs_create_file() on the controller kobject, which is why it never
-> >> >>> appeared on the channel devices.
-> >> >> I agree with the rationale, but this does appear to change uAPI. Are you
-> >> >> sure no one is using these on the channel devices?
-> >> >>
-> >> >> -Jeff
-> >> > Hi Jeff,
-> >> > For oem_pk_hash and serial_number, all interface returns same value.
-> >> > I think there is no need to keep these interfaces under the channel
-> >> > devices.
-> >> > 
-> >> > For soc_reset, it write the register directly and it works for the entire
-> >> > device rather than a single channel.
-> >> > 
-> >> > So I think there is no problem to remove them.
-> >> 
-> >> These are uAPI. The golden rule of the kernel is that we do not break 
-> >> userspace. It does not matter that their existence is a "bug", if there 
-> >> is userspace using them, then we must keep them.
-> >> 
-> >
-> >That's certainly true.
-> It seems unrealistic to expect an MHI  contributor to prove that there are
-> no users utilizing it at the user level. I can't guarantee that there isn't someone
-> using the interface under channel device. Instead, I believe the original
-> submitter should clarify the intent behind this design. Unfortunately,
-> the original submitter seems to be unreachable.  His email is no longer
-> valid.
-> 
+This patch series adds support for Aosong ASAIR acd10 CO2 (Carbon
+dioxide) sensor driver in IIO subsystem. 
 
-He is no longer working with Qcom. But judging from the code, I would assume
-that exposing these attributes from controller devices were an oversight.
+Patch 1: Adds bindings for this hardware
+Patch 2: Adds driver code for acd10 under drivers/iio/chemical
 
-> >
-> >> I could agree with you assessment that having these items on the channel 
-> >> device is a mistake (and I do), but that does not change the rule.
-> >> 
-> >> So far you have not provided any data to say that userspace is in fact 
-> >> not using these, and therefore removing them would have no impact.
-> >> 
-> >> Without that analysis, I am sorry to say I am uncomfortable proceeding 
-> >> with this change.  Mani is free to ignore my concerns and apply this 
-> >> patch at his own risk.
-> >> 
-> >
-> >No. I didn't suggest dropping the sysfs attributes from the channel devices
-> >altogether. Since these channel attributes are ABIs, they need to be documented
-> >in 'obsolete' directory in the ABI documentation first with a proposed removal
-> >version and then the existing entries in 'stable' needs to be tweaked to be
-> >controller specific. And then we can remove the channel specific attributes
-> >only after the proposed kernel version.
-> >
-> >But now I'm really thinking if it is worth doing or not.
-> >
-> >- Mani
-> >
-> In fact, as a long-term contributor and user of MHI, I have never utilized the sysfs
-> interface under the channel. Additionally, nearly half of the devices that support
-> MHI are products from Foxconn. I haven't heard of any demand for such usage
-> from factories, ODM manufacturers, PC vendors, or end users. While I cannot
-> represent all products, this does reflect some genuine feedback regarding MHI
-> products.
-> 
+Why new driver under iio/chemical ?
+I have checked existing chemical drivers from iio/chemical.
+Many of the drivers are for other vendors and are I2C based with
+different register layout. They do not match with serial interface of
+acd10 co2 sensor. ags02ma is the same vendor, but it is an I2C based 
+with a different protocol. There are few drivers with serial
+interface - scd30, pms7003, sps30, and mhz19b. however their framing,
+command positions, padding, checksum calculation, supported commands, reply etc,
+all differ from acd10. Given the above differences from existing drivers,
+it is my judgement to add a new driver for it.
 
-No matter what, stable ABIs are meant not to be broken. But there is a process
-for marking them obsolete and removing them, which I quoted in my reply.
+Quick overview of acd10: 
+- This is CO2 sensor based on NDIR technology.
+- Can measure CO2 concentration up to 5000ppm
+- Supports serial interface over UART with 1200 baud rate. 
 
-> I have to say that during use, seeing these extra enumerated ports really makes
-> me feel uncomfortable( I am not quite sure if I might be a bit obsessive).
-> 
-> If you still have a  plan to fix this, please let me know.
-> 
+Datasheet: https://www.es.co.th/Schemetic/PDF/ACD10.PDF
 
-Sorry, I don't have a plan to fix it now. I have more boiling issues to fix than
-this ;)
+Protocol: 
+acd10 defines 4 types of UART frames - read co2, get software version,
+get instrument number and set single point calibration.
+Frame format: fixed header, length of data, command code, Actual data,
+checksum. Response from the sensor follows same format. 
+Total length of each tx and rx frame for 4 commands is fixed and defined in
+the datasheet. Driver uses this information to write and read from
+sensor for each command over serdev interface.
 
-- Mani
+Testing: 
+Driver is tested on Texas Instruments am62x sk board with sensor
+connected on UART5 on 40pin IO expander. Additional 3.3 to 5v
+bidirectional logic translator is used to interface with 3.3v IOs of
+am62x. Values are read using iio sysfs interface. Also I have blown into
+the sensor to observe sensor output increase due to CO2 in my exhale.
+Waveforms for read co2, get sw rev and get ins num commands are
+validated on logic analyzer. 
 
+Slight deviation from datasheet: 
+For command get software version, datasheet mentions frame length of 16
+bytes including D11 reserved, however it is observed that sensor sends
+15 bytes with length field 0xb (11 bytes of data), but actual data is 10
+bytes. Hence, this is handled in the driver.
+
+Scope of this series:
+Driver supports reading co2, getting sw version and instrument number(serialnumber).
+As sensor serial protocol is fairly simple, I have intentionally kept receiver
+implementation simple. Single point calibration and preheat implementation is left for
+future contributions and are maked as TODO items in the driver file.
+
+Changes in v2:
+- Fixed possibility of buffer overflow in acd10_receive_buf() by doing bound checks.
+- Added regulator support in driver.
+- Added missing MODULE_DEVICE_TABLE() for loadable kernel modules.
+- Dropped device.h from include files.
+- Initialized all enum acd10_cmds members explicitly.
+- Used __must_hold markings for acd10_serdev_transfer() mutex usage.
+- Protected functions acd10_get_sw_rev() and acd10_get_instrument_num() with mutex lock.
+- Defined and used ACD10_FRAME_START_IDX and ACD10_FRAME_FIXED_CODE_IDX wherever applicable.
+- Removed obvious comments from acd10_serdev_transfer().
+- Used dev_dbg() instead of dev_info() wherever applicable to avoid more bloated kernel logs.
+- Mapped instrument number to standard IIO ABI serialnumber and added sysfs attribute code to export it.
+- Used guard() instead of scoped_guard() inside acd10_read_raw()
+- Arranged _probe function's local variables as per reverse xmas tree convention.
+- Used sizeof(*drv_state) instead of sizeof(struct acd10_state) inside _probe function.
+- Used dev_err_probe() to handle err during probe wherever applicable.
+- Clean up of devm_iio_device_register() call from _probe function.
+- Added section "Why new driver" in cover letter of the patch series.
+- Link to v1: https://lore.kernel.org/linux-iio/cover.1795326744.git.akhilesh.patil@linux.dev/
+
+Akhilesh Patil (2):
+  dt-bindings: iio: chemical: Add aosong acd10
+  iio: chemical: acd10: Add driver for ACD10 CO2 sensor
+
+ .../bindings/iio/chemical/aosong,acd10.yaml   |  34 ++
+ MAINTAINERS                                   |   7 +
+ drivers/iio/chemical/Kconfig                  |  10 +
+ drivers/iio/chemical/Makefile                 |   3 +
+ drivers/iio/chemical/acd10.c                  | 389 ++++++++++++++++++
+ 5 files changed, 443 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
+ create mode 100644 drivers/iio/chemical/acd10.c
+
+-- 
+2.47.3
 
