@@ -1,108 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242592;
-	b=xGnijGPIc9djFMGYfol0V/rnVz7DHuRFbAnZZiDUVg0oI+Fg/yeXMHFubAinIT53LTt1
-	 8K7iM+fs+9G8CzCM10b2IHZx4xsWPldmEyabwZ4Xmz5q9F7K5QWCsC2ceUZjns+QnynZ9
-	 wIHDBkqbk1Lr3QBtASAp+bltkWwi8NRzgHcldBVNxIhdPnbUJG4J5Ci1FutCHOGK9mTKP
-	 bXgVP3aBUncIJ5i9Saahx8wYmejiBBiOvPWWrxU9UBYZqwWyxGKpGxD8QxUnl6crdY6Fh
-	 pb5YoKpVf2ZUzBkTYkn5GmPfCUHmaaCrA9SABm1H0TnTclX5ixy2vPiQ9dyw+TCx3Rw==
+	t=1796242605;
+	b=TaGTB4UesxBkFrbZYXB8knjV5cSYCNHLN+ifOncp7VaSnH5xFeIRl4mxbrRRS5JLMgpS
+	 zJDg+AM6MKjhQeizc+NKCJ+oxUm043jQTrWlsa7scBDK4/I9tKlEEPQ89RBC14SyawAi4
+	 Jvag8E8aEiED6vVlVIvvIcYxqvy4urCP7IEiAq7rlk/E+2XIUGQZe+8yo8JM77MP5eNxi
+	 eD5qE1Stx5oMP7dyTEacq+gIt7U8xi1cYl/C0EDpYau7+v0D1c0JvHizuTv+4Le9+UUTT
+	 Q03twhyk+SiULl3Fik/Pb2qzhs70Hrs0s5y/BBXilc/K/onSD27AZOb52JxJikJYBxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242605;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-	b=Bnwym6fFz/7LiQWVbR5FGVnOHT8x9pCbh37la+rK9egxVI36W3XhwI76oEU4TVhVaX76
-	 F5U5rv7X1o+9/l5kHR9RDN394JyVMPEdBsHM6NJ9wlmAjCgVgpN3frXJo5ykM5Iphmkqd
-	 5Y/3UVxR5jUT3DeNY/aRHiYUxEEZN6oXcJEbzemQ7aXxnDiWhSgS1uOVZIgF95MF24oKr
-	 1hrOFPKHh8YdojrRdUu6P2KC+nQ+BqDN7qrikW5CAN5MR9Cv6isHYE70G1wiW3bvhVE+n
-	 shpmvWO3jkLjiLlANGjaK8kLsOD/4kKwL9YpyO3FgiY6GSjmO7p0geEB5f5MtDXTQtg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=hyaLhioGSBuv7s9pB9iat3LppU8lx8aYn/SBsMDpK48=;
+	b=cKSZF6xTjTNRGo556ssj/6Fp1j+40d6z9Ta6vL8G2leQuNbNLQJifHpVcJN3tJWdYyjI
+	 2QuyPlB4sykKpWkQsEuogo/nTlFAD7hz+SX1tdSdypZFBhMPKDSowo4XcoPvSCmWbxV77
+	 ZuohLuqlaIVTmULo+zcIKjvHUPs3J5wHsEhfUoIz1u/wSQFmmX0LmZnLGeuYkoN8Tlot+
+	 4YEEYucTyEjWGZxJRmpUYT4iJScKmN9Ssbq7JytDtWf4M/uGpITONem6Dy2P5sPI5+FRN
+	 zhbi9ko2GLu1wZ5T1n7jNRhEIOXyCunGSpAN0GNOImq0nv8q9tK/3YpjdQuuQSqTVOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ilthQ40q;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L3AGhBdH;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF3060A2621
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACF3060A2621
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4382606A332
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:16:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4382606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ilthQ40q
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f04ad2c46dso80609595ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:16:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L3AGhBdH
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so141792895e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:16:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796242590; x=1796847390; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796242603; x=1796847403; darn=vger.kernel.org;
         h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-        b=ilthQ40qctJLv289XKHtjSFwY71BZzAzPnbTHsWO/7TCDuxrADMKEUDd1K+G679Z2p
-         R3xHjqYPXZfJJ2undMH8U5E3AAKe6eNV4nKXn3U2QloPSf010ZRgJO48zCuWXnZCnF1R
-         vK7zhFl52Sl5t5xChMemwJTY7Z+SJ6CSu6Q1UAS5tNQ5EpZfhjpzcWPly4eS1P907adJ
-         yC/reldvosbfHXCclB9fba2eNxtTY8tEF1MTYZ7bGW4QFqcGmanG6pWSl5PUbXKR+4Tw
-         s313f5r2OPVdxI8GmCacoaSSqYLD3/bFnCBYbpCYRBZoCK+peQMxyi71MvH56kXHF0xm
-         noGQ==
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=hyaLhioGSBuv7s9pB9iat3LppU8lx8aYn/SBsMDpK48=;
+        b=L3AGhBdHHr8McDkDJwp6rppHP4JkuSVXWBtkVjJnqqLkYpnugE5n4UPI5XuPErTf3L
+         9bIK+V75D3yqoUwrZcMK0/6pUbzPUM7WRKFe3TkNgepgM8ht738o9JPC+fv5S0A4pdSc
+         oKSqOj4pNkbydVrNuqhJapnYQuaXvaczRh7qmgLD/yWAbnUVXNUXlO9kN53G0D42rv+t
+         jLVEtc9iQ0rAoYd+lxcEh92on1xIg5snZK0UXMg7TDrz2OO7tVBLpyBTKJCeprbMRPYT
+         5EqxXtMHQuyDgzVH+u3W+liYuWxmjqETz81VrIn8Pihqa7eqPQ8WCLdnxqLZl4R9+hK6
+         f75Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796242590; x=1796847390;
+        d=1e100.net; s=20260707; t=1796242603; x=1796847403;
         h=in-reply-to:content-disposition:content-type:mime-version
-         :references:mail-followup-to:message-id:subject:cc:to:from:date
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=0dInoXB9sRw319l/BFACsS/7JgK/RAH7inWs3YFAHUY=;
-        b=xJeIrw9/hMK5yt4PBdiv8EHet5+V0Ydm6rdFI0MCxd8n+9w6CSNMy5hz9seRRUjwIx
-         t/boMOHewh0cKzbK1QRq0VJBGPgwgbFzVDpjz9maXMEQkEWvP8kW7S8wZZOr2BYS0gxx
-         SuU+3ogKQcbcAQ1o3FO56awVa6R8PJLVXz0Xy05+73wcCjDjhU/sS/kMvecD+mlkdGWF
-         /vmT93lpUMNwPs2xzVVjIkx08QFa1PtfobgBMUkMIPeLb+wIjBCjT15jWr9WpXGtWjIc
-         5vzQllCKOKYLyp7U70Z62xvgnoD61F+Ac1lJJqY4EkWFU0ogmfGLfFnHHggeXctJf4tR
-         YA1g==
-X-Forwarded-Encrypted: i=1; AL+hErHUX5PriE7n/h/iqEuuVV7ycst7Mpxh3LMhyqmB808IeNGPJwNjTy3HLQ91dzUT5gQfu45KcJ/oqPgCaWI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+wq/BjW9mujd5pU8DXCp7K/Ghqq6iaYcrDsmgErMMyK2qGsFBW
-	836R65dFnjtUhy1F4U0GAafQIIKN/DRusLv5rpmUbVBDDARhVvQ7S417dVwpzuK59oA=
-X-Gm-Gg: AZFdTZde8F2kVasW2HCd5suDPE4wpxhWBVl1i/Fj9x0lnsc+siTV8q8xGtAsPGnxezP
-	/hQShny8d4KnUPOe1ZsveyKhsEUw6FrPpKN41hm7rdNVGfYHdxqHFnxWuXenNxhjmDEgPX52EE+
-	V07dHFYha6nrwFF6PQnhM1VTFTMvdAxsF7BZAF+KemRqniXcbCTZWzzSfieO/ABQ/T8nPaxjmcA
-	Eqte5ThbA55uj1hCzmGTKjoY+4HzlTOLIZmnWDc84x9oY8UyJlQ6OFJ6+lloaZwsrNP2QP/3PH5
-	gox1H+mOuHE+1wyZZqwX9VF5J7kwBj5fYmfYWgIDhciwcc0uym5mifjsW1908JJ9cak6otgE/ah
-	Iq+bmLFO3D63/g3xgaHBoTGjFmxO4j8UXBe5YDfPcD8HN62o94vGuo8yCL06LtPqS+FdOIYLdai
-	kA8FlgbxgJDusbKWyKgRQyyek9N+Dd3zZMlbqKrdFo/tCD8j8Pg5pw/w5Hs/RIe0m4woITHZ+CB
-	vG/fb5xUeIExraxTjKj+6W5ga9kR9/c4G8aDiMP6FSAGL8FB0EHADlhSCs/51D8IP1PEYthIhW5
-	m/h0lMncA89WUecdKDAYcBIgTYoBRXiPoQ9LGP3P0Q==
-X-Received: by 2002:a17:902:f550:b0:2f1:9311:2da6 with SMTP id d9443c01a7336-2f193112eafmr3072325ad.59.1796242590515;
-        Wed, 02 Dec 2026 12:16:30 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:74::])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f15beedb08sm40884095ad.51.2026.12.02.12.16.29
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=hyaLhioGSBuv7s9pB9iat3LppU8lx8aYn/SBsMDpK48=;
+        b=EV+iIg1cCYcVWnt3gxADVB3cDjBXmnxqcCmBGibfi4LrbtSTW3roIZkh3uoNrafjiU
+         HDoExivYCiepeso8LA972TCuv4FeP8zG0w8H5PZdLQnPJD+VroAkd47lr8L+t7tECVkF
+         N3fg9U2bl987uTfAG4FnPcd7kvynWBwzqHZZoGNJSZfNZjsrVisihaLTBaYUCHgenxR6
+         8FE83Y32s4TR+VlUxFREvVP4jn891SoBUXywPGQQZd+br6t8t7D/6pM86nGKJnwp1SXi
+         I93UOx7OT/B4r6rRD3Ym2q2BdBLvkihlTk+DsAFz5JiPwm07W695jGYLLsKMC0fLbhmL
+         M01g==
+X-Forwarded-Encrypted: i=1; AL+hErEnIja4iRhG4Y3lZM3JE1BN5WvsTS9oNRZgUtl86WAXj6AkYt9/F8NX1mXGm1ZRjrY1PUvAsES58GwCW9o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8qdr8GLAdiP8GRw58/IYdKZ0pvsff+xmv3otl9EyxqSW2i4Fdm
+	eSKMVfMczF4/T8PcFZ6DB+X2ZJLgiw6goIll7fP3wpWnjMgsYhBuQenXc4WolOST5A==
+X-Gm-Gg: AZFdTZf9lkNnLfFoDAdl+TSxU1QEgM8DMSZnvbzZyGlRfpjMlqx1PZV36bYgcpQ7MFf
+	gLTrp3KA5dNwlhPCnzwVisXMOCaf+YHaTjnxFI4AJOUbM1lVJDa/RoDShbXBqvxHKVSIpFkUkj6
+	cdFWuS3Jku9Ty3PiyfzU1umlH/kDGJqe2qsZivBuHPJrEdJjk6G36DEBBs7v925FwTHKg+EexMu
+	k3CjgXV6SrtWENMX9OCpgOQ0etGRoNnJND5qysbgwRQpDozoT+FUjGvLUs2S3MNdqsroyWArd4M
+	3sPXN3rVnry4Aq4xCocdhHReF3zwsgn6Yp1VO6en8RC11N1zcWWb084Cpw04XHi17UTiH+RtPSH
+	TISF2LJquwnqxuOrOeXZhwdHuwQBOB7VcniFzA2Tkvt2tRvy/BRLNhwDjbSWvbvigJY5939OK8Z
+	Vwm+C9pFYYRtOWod3HRSworn4EsmWXX+kxL5XXLPhvyNDh+QCd71DVPND7dmJKHII63tvtLZif0
+	v//D15lHiXCCuYLF/Qs04uj4jcVxB/SUemzFaEtIWlU8TL2lufGcRRs1jfLbqpCPseZkVkncC1u
+	f9Tq3n+A2itioyFNCSWAVSo5M+GIjggThMNc7AbmLnF1tQ9vOQDK+B2hmykaUq04BbqNnztxhz/
+	E8qIyHH/TWc7/VoZked8v
+X-Received: by 2002:a05:600c:37ca:b0:4bb:ddef:1587 with SMTP id 5b1f17b1804b1-4bbddef15a2mr19030375e9.6.1796242602280;
+        Wed, 02 Dec 2026 12:16:42 -0800 (PST)
+Received: from google.com (0.182.34.34.bc.googleusercontent.com. [34.34.182.0])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab69bf680fsm91018916f8f.14.2026.12.02.12.16.41
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:16:29 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:16:29 -0800
-From: Joe Damato <joe@dama.to>
-To: Antonio Quartulli <antonio@mandelbit.com>
-Cc: netdev@vger.kernel.org, saeedm@nvidia.com, tariqt@nvidia.com,
-	mbloch@nvidia.com, leon@kernel.org, dtatulea@nvidia.com,
-	cratiu@nvidia.com, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	ast@kernel.org, daniel@iogearbox.net, hawk@kernel.org,
-	john.fastabend@gmail.com, sdf@fomichev.me,
-	linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v2] net/mlx5e: Prefetch the packet a few strides
- ahead in the linear MPWQE path
-Message-ID: <axB8nZYhDtPe4Ixk@devvm20253.cco0.facebook.com>
-Mail-Followup-To: Joe Damato <joe@dama.to>,
-	Antonio Quartulli <antonio@mandelbit.com>, netdev@vger.kernel.org,
-	saeedm@nvidia.com, tariqt@nvidia.com, mbloch@nvidia.com,
-	leon@kernel.org, dtatulea@nvidia.com, cratiu@nvidia.com,
-	andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
-	kuba@kernel.org, pabeni@redhat.com, ast@kernel.org,
-	daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
-	sdf@fomichev.me, linux-rdma@vger.kernel.org, bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-References: <20261104195241.1883539-1-antonio@mandelbit.com>
+        Wed, 02 Dec 2026 12:16:41 -0800 (PST)
+Date: Wed, 2 Dec 2026 20:16:38 +0000
+From: Vincent Donnefort <vdonnefort@google.com>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+	Joey Gouly <joey.gouly@arm.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Quentin Perret <qperret@google.com>,
+	Martijn Bogaard <martijnbogaard@google.com>,
+	Steffen Eiden <seiden@linux.ibm.com>, Fuad Tabba <tabba@google.com>,
+	kvmarm@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 1/3] KVM: arm64: Check PGD alignment when creating a
+ pVM
+Message-ID: <axB8ptdWt6bzPQ7t@google.com>
+References: <20261105075606.367005-1-fuad.tabba@linux.dev>
+ <20261105075606.367005-2-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,71 +110,95 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261104195241.1883539-1-antonio@mandelbit.com>
+In-Reply-To: <20261105075606.367005-2-fuad.tabba@linux.dev>
 
-On Wed, Nov 04, 2026 at 08:52:41PM +0100, Antonio Quartulli wrote:
-> Without cache injection (DDIO/SDCI), the first accesses to a received
-> packet's headers and skb_shared_info are DRAM misses, and the
-> net_prefetch() in mlx5e_skb_from_cqe_mpwrq_linear() is too late to hide
-> them. This caps the packet rate of a queue.
+On Thu, Nov 05, 2026 at 07:56:04AM +0000, Fuad Tabba wrote:
+> From: Quentin Perret <qperret@google.com>
 > 
-> In the linear striding RQ path a packet takes one stride and the device
-> fills the strides in order, so the packet MLX5E_RX_PREFETCH_DIST (4)
-> strides ahead is known without its CQE: prefetch its headers and page,
-> and the line its skb_shared_info will use if it has the length of the
-> current packet, as in bulk flows. That line matters when every packet
-> becomes its own skb: TCP inside an ovpn UDP tunnel gains 34% with it and
-> 4% without.
+> Martijn reported a hypervisor crash when providing pKVM with an
+> undersized PGD allocation. Indeed, although the size of the PGD
+> allocation at EL2 is not under host control, a smaller host-side
+> allocation can lead to providing pKVM with a misaligned PGD, which will
+> cause the guest stage-2 init to fail in a bad way. Specifically,
+> guest_s2_zalloc_pages_exact() expects a successful allocation from
+> hyp_alloc_pages(), which can only happen if the pool has been pre-filled
+> with a physically aligned high-order page.
 > 
-> AMD Ryzen 9 9950X, ConnectX-5 Ex, one RX queue on a dedicated CPU,
-> MTU 1500, mean of 3 runs:
+> In order to guarantee allocation success in this path, check the
+> host-provided PGD alignment early on.
 > 
->                                    before       after
->   UDP 512B flood, pktgen         2.52 Mpps    3.44 Mpps   +36%
->   TCP, 1 stream                  44.6 Gb/s    48.0 Gb/s    +8%
->     NAPI CPU cycles/packet            1334          715   -46%
->   XDP_DROP reading the packet,
->     NAPI CPU cycles/packet             409          280   -32%
->   XDP_TX, NAPI CPU cycles/packet       829          554   -33%
-> 
-> With the change, the XDP packet rates were limited by the sender, so
-> cycles per packet are compared.
-> 
-> Suggested-by: Alexei Starovoitov <ast@kernel.org>
-> Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+> Fixes: 60dfe093ec13 ("KVM: arm64: Instantiate guest stage-2 page-tables at EL2")
+> Reported-by: Martijn Bogaard <martijnbogaard@google.com>
+> Signed-off-by: Quentin Perret <qperret@google.com>
+> [Fuad: Returned -EINVAL and moved the check ahead of hyp_alloc(), with
+>  the other input checks in __pkvm_init_vm(). Cast pgd_hva for its __kern
+>  type, updated the comment, and pointed Fixes: at the commit that
+>  initialises the guest's pool from the PGD.]
+> Signed-off-by: Fuad Tabba <fuad.tabba@linux.dev>
 > ---
-> v2:
-> - prefetch the packet MLX5E_RX_PREFETCH_DIST strides ahead instead of
->   looking at the CQE ahead (Alexei); no CQE peek, RQ state bit or wq.h
->   helper any more, and it also works with CQE compression (with it on:
->   UDP floods +26%, TCP +6%, where v1 did nothing)
-> - also prefetch the skb_shared_info line, guessing the length from the
->   current packet: without it, TCP inside a VPN tunnel (one skb per
->   record) gained 4% instead of 34%
-> - XDP numbers added; XDP_DROP without touching the packet is unchanged,
->   and the XDP packet rates were capped by the sender (12-16 Mpps), so
->   cycles per packet are quoted
-> v1: https://lore.kernel.org/netdev/20261103235823.536706-1-antonio@openvpn.net/
+>  arch/arm64/kvm/hyp/nvhe/mem_protect.c | 2 +-
+>  arch/arm64/kvm/hyp/nvhe/pkvm.c        | 8 ++++++--
+>  2 files changed, 7 insertions(+), 3 deletions(-)
 > 
-> Notes:
-> - Distance: with v1, 4, 6 and 8 were within 3% of each other.
-> - The prefetches are issued before the stride ahead is synced for the
->   CPU; if the device hasn't written it yet (low rate), they are wasted.
-> - No prefetch for the first 4 strides of a WQE.
-> - Measured on one system only (Zen 5 desktop, no cache injection,
->   CX-5 Ex); numbers from DDIO/SDCI systems and CX-6/CX-7 would be
->   welcome.
+> diff --git a/arch/arm64/kvm/hyp/nvhe/mem_protect.c b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+> index d4c332a918035..5b624b1ab32e8 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+> +++ b/arch/arm64/kvm/hyp/nvhe/mem_protect.c
+> @@ -186,7 +186,7 @@ static void *guest_s2_zalloc_pages_exact(size_t size)
+>  {
+>  	void *addr = hyp_alloc_pages(&current_vm->pool, get_order(size));
+>  
+> -	WARN_ON(size != (PAGE_SIZE << get_order(size)));
+> +	WARN_ON(!addr || size != (PAGE_SIZE << get_order(size)));
+
+Instead of adding to the WARN_ON, perhaps we could
+
+if (!addr)
+    return NULL;
+
+>  	hyp_split_page(hyp_virt_to_page(addr));
+>  
+>  	return addr;
+> diff --git a/arch/arm64/kvm/hyp/nvhe/pkvm.c b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> index fc0475f0877d1..03e530e15b4a2 100644
+> --- a/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> +++ b/arch/arm64/kvm/hyp/nvhe/pkvm.c
+> @@ -892,8 +892,8 @@ void teardown_selftest_vm(void)
+>   *
+>   * host_kvm: A pointer to the host's struct kvm.
+>   * pgd_hva: The host va of the area being donated for the stage-2 PGD for
+> - *	    the VM. Must be page aligned. Its size is implied by the VM's
+> - *	    VTCR.
+> + *	    the VM. Must be aligned to its size, which is implied by the
+> + *	    VM's VTCR.
+>   *
+>   * Return 0 success, negative error code on failure.
+>   */
+> @@ -924,6 +924,10 @@ int __pkvm_init_vm(struct kvm *host_kvm, void __kern *pgd_hva)
+>  
+>  	vm_size = pkvm_get_hyp_vm_size(nr_vcpus);
+>  	pgd_size = kvm_pgtable_stage2_pgd_size(host_mmu.arch.mmu.vtcr);
+> +	if (!IS_ALIGNED((unsigned long)pgd_hva, pgd_size)) {
+> +		ret = -EINVAL;
+> +		goto err_unpin_kvm;
+> +	}
+
+With this, map_donated_memory_noclear() is really just calling
+__pkvm_host_donate_hyp(). Could we remove it?
+
+Also, I wonder if it isn't better to first have
+
+pgd = kern_hyp_va(pgd_hva);
+if (!IS_ALIGNED(pgd....))
+
+to avoid casting a __kern annotated variable?
+
+>  
+>  	hyp_vm = hyp_alloc(vm_size);
+>  	if (!hyp_vm) {
+> -- 
+> 2.47.3
 > 
->  .../net/ethernet/mellanox/mlx5/core/en_rx.c   | 32 +++++++++++++++++++
->  1 file changed, 32 insertions(+)
 
-FWIW, I was looking at the same issue on a CX7 machine and started to cook up
-a patch very similar to yours, but ultimately got distracted and didn't think
-such a change would be palpable to the maintainers :P
-
-I probably won't be able to test this for a few days, but I am very happy to
-this code making its way into the driver! Thanks for doing this.
-
-If I get a chance to test before this is applied, I'll reply with CX-7 data.
-
-Reviewed-by: Joe Damato <joe@dama.to>
+-- 
+Vincent
