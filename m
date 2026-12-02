@@ -1,70 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796190088;
-	b=UItnXKrs1NrDDCfbyecG/2FmJ+enm64Ln4+nRkrJbCvcx4VidvwD4i3b6jEw9op5Xom4
-	 tGHkkt8mSfXdBHZ8oKHL2ty58ayN++P8UmQDcRF2ZcGL7unLV0y8wmP/aed3J7pcBXm7y
-	 v9/GkaOzH/Kwkh4MYRf5BTbHqk+9JTALJ3WKlYiGy6c9K8CmROBcPlGFFIwxTOEwFA64e
-	 pnWl5zELngrWtvE4nocPmOOJWnP+ZI+MEetxTxXEpyLpYNLqCac0gsJiqR3PsBXvMKMHF
-	 jPVZN6NHqqbhnH56RsxlizGphMJg+xRZ/yYwmZolrB6Fhobc6+9Ny4a4xuyzmF9rU3g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190088;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=702adxf53D8Gn8V2lB+Ap/rsVzYgtTO/7vp9yElqAXM=;
-	b=wWW0wPAuudVRhqjJ/is+jjs5g5CK+g7jcNOR4jSKf5GOFRSebTCQ+XwhGiUk7l6w4cjn
-	 qTPMtkGlwzB/4M+tIO2JY6b7rAxRMPwuedzjQb/lx5D2+a6B1nPeNvkPK4qRTBrtTfe0l
-	 Ipxa9HgitzjT2IK47ijZXQA9gQRBCNSH9qKZXfRDN26jyfBtukmJoA3BbvWOTsVtEGrvb
-	 N72OBS6p8yUB8rrfLqhNPsSrjoaIFibvoyWd5KFljHmLFDNfrDE9imMhS70TfK9jK/a5K
-	 vK1HO8J3Wj5N78RNt5D18QIGbkS+Jyc7qSmNun4lIcPS6+0FPUEGrdFPlZNCkd6Pt0A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.33
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796190180;
+	b=K6lpuJ0MT/cmW7b0RzMqFX/hkfG5oBTZJkACNuRnjlbSqq+Hf2XxtNWuvVUgGjqhZc3O
+	 s2/GrbP6a/XZcUWBeyDZCS9xoYodFyXUroxCU9Z7BhWBZJpVeUKe90boQFI49e9S1XjWe
+	 ANdV1GTuaeo2cy0ZEQ5TjCbViS9GzsbMWlQKKbnyGVlKgVK8I70DLpvzimkwY2b2kkff4
+	 zPMZHSihRvNN5h2jMo6TRFdvUY3sQZrQq9bGIUXDlJESG9fUOAncdBKSv+24udbkQ6KFM
+	 ZeMnwZpiqBeBDkif2QSJ1M2Kg+4oO0KDe7RgNVcD9KxeMPqDoAmaDPQBmLaVf2sYvZg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190180;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
+	 Subject:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=L8WkIWMH/ek7tOZAHEepAX65vLCucHiyfBLQwTgf6hU=;
+	b=cRSksCshkjlCzpUWuR9Q71NW2UCQM+DmakLE+g58HMiDYSVS8YGunMUc3r9cIZAiks+H
+	 CWTCFtX8MindLGccx5UzLlvHF4hOmrPjgm/SuZ2T0FY0JpvH9CO9wmGP5KSOUE1hlS9U9
+	 OKBdu090dz/GEdqzLKKWh2VZi3Y8nMadSSoXReefczE+cMeDgLp6tZ6ahqvfVRZwzdoKN
+	 Jb8lKgY8E2BGF6yFtof5Rh+MLe9ym9D+wdhM0Yuxl+0fDN1i255CSNh7Ln6BmhuEL7OCP
+	 Tkl/czyoQ75qVihyv+/nsCV3bTuxFp548ZqZxOz8YCcdzQYevaOrP2BY1ucq8FW52qw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=myJ4SMgI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.33
+Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012033.outbound.protection.outlook.com [52.101.43.33])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8AAD1606A334;
-	Wed,  2 Dec 2026 05:41:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8AAD1606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: ff6becb8ee1211f19a56ed5b684f684d-20261202
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:5c9bea80-b60c-4074-9408-4be290f5e3a9,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:b4314d590689ecf1f592f25044a7153a,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:-3,IP:nil,URL:1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:
-	0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: ff6becb8ee1211f19a56ed5b684f684d-20261202
-X-User: zenghongling@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <zenghongling@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 983466193; Wed, 02 Dec 2026 13:41:18 +0800
-From: Hongling Zeng <zenghongling@kylinos.cn>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com,
-	liubaolin12138@163.com
-Cc: ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Hongling Zeng <zenghongling@kylinos.cn>,
-	stable@vger.kernel.org,
-	Baolin Liu <liubaolin@kylinos.cn>
-Subject: [PATCH v6 3/6] ntfs: read initialized_size under size_lock in the iomap paths
-Date: Wed,  2 Dec 2026 13:41:09 +0800
-Message-Id: <20261202054112.1138977-4-zenghongling@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261202054112.1138977-1-zenghongling@kylinos.cn>
-References: <20261202054112.1138977-1-zenghongling@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18DC606A691;
+	Wed,  2 Dec 2026 05:42:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18DC606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=myJ4SMgI
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=xiZABP10mL22LCF1XlApOHgoSoAYjy2ir11BJmaKm5Q1TIuhpjYIi/42v4NEB1jHZHMmf3qzWITJ5AejzSlYoC764CFs3SvvTgSTSXnFNY/6fCnzLqYQSVvum+m/uZd6p8v1MO+O1yjsqjf4PgZv4OYcJLqhZL05D8cqw0AivDOJahGOFADyLcFERnt0eKEQ2bzRcrFcVFq6IU2DhCnuszqsGFH7utu10Ua6D0dv3YPZFSXb7NOL2EvdjXl0wOL1siDGarNnkOwTwrbqq88KmAd4afK7+7Ir2T/RDSZgUlBKFFZhQP+5aG4OvW+p2x7nBs4g7TeVB+kmqrfyFQoFNw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=L8WkIWMH/ek7tOZAHEepAX65vLCucHiyfBLQwTgf6hU=;
+ b=tVKWMzIe4ph6XJtocoPu1H3TgHa9nAiIagdSRGWy73gSsEO7/XbWqNYtOj5ZQ2XYM6WCaSUf2chL5QbGB6/nZFCsnZzDo9b3NkuHiEXkvj15Kn3C1EvARFPc8ON8KqGrVbbOmZVkyOonvv6Dw/b9FsWAej1WObDwspCNFJqAue/xA1PRXqVKEfw68d1/zmv1ddedAzJCJ2HALyvSKY8u22TWdalLOhtO92WSXkKManLur2y36QSgIstK/LuNDbTm/ZcOXSWYEo5EeJP1VKYKJxXDIwPsF2NOoSpYwSSh5uQnfDRwg5K16pZB2netorR/ScGxr2Ld4xA48kWoDBOX1g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=L8WkIWMH/ek7tOZAHEepAX65vLCucHiyfBLQwTgf6hU=;
+ b=myJ4SMgImx3NFmW4TjbG1uJ28OlbSxhBXT5KllxHvcbrCCGL6m8jTb9JH174DycmKhQjg3qbYbZqnCEUYMPU8c9YO/NTda9yoyav+hmX3t6Vh0FZma1RkTU1mKDB5qHCkiUQnWmfXXbGgbvBSsl9NCIeffI9qmiWZ6Rz4cObO+Tz9LlkIQgprYvnIiJUpigjXS2y1ummWDdYgOu40DMrpeHyc0/B/z2Mi96lu0vWiiw9ohsatlQyoZ3e56zDsIpWKIhYAvlkcNZdypVtGvhdXjsj7chjBMcQC08CwXQQI6e4lGasObvIWxv6qDuu661ZqxqxkhoLaAkueon2nXBRxA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN7PR12MB6862.namprd12.prod.outlook.com (2603:10b6:806:265::22)
+ by CY8PR12MB7339.namprd12.prod.outlook.com (2603:10b6:930:51::22) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
+ 2026 05:42:56 +0000
+Received: from SN7PR12MB6862.namprd12.prod.outlook.com
+ ([fe80::32e3:f2df:4b2d:fc11]) by SN7PR12MB6862.namprd12.prod.outlook.com
+ ([fe80::32e3:f2df:4b2d:fc11%4]) with mapi id 15.21.0662.007; Wed, 2 Dec 2026
+ 05:42:56 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 14:42:47 +0900
+Message-Id: <DNA09VB693QI.3P9XBN1XA5SJM@nvidia.com>
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: =?utf-8?q?Agust=C3=ADn_Pereira?= <agustin.pereira.ro@gmail.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [RFC PATCH] gpu: nova-core: gsp: add RM alloc/control/free RPCs
+ and client/device API
+References: <20261202015357.153058-1-agustin.pereira.ro@gmail.com>
+In-Reply-To: <20261202015357.153058-1-agustin.pereira.ro@gmail.com>
+X-ClientProxiedBy: TY4P286CA0103.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:405:380::13) To PH7PR12MB6858.namprd12.prod.outlook.com
+ (2603:10b6:510:1b4::20)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,198 +100,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN7PR12MB6862:EE_|CY8PR12MB7339:EE_
+X-MS-Office365-Filtering-Correlation-Id: d8157198-6487-46d4-7c97-08df50371d67
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|10070799003|23010399003|261026121527099003|56012099006|10067099003|5023799004|261021121427099003|261022105027099003|261026140227099003|261022113327099003|261028144727099003|261102123227099003|11063799006|261009223027099003|18002099003|22082099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	WY4jHgXVfELQM7slO29W2adu/5xGWcSKOaE26aQ0sTis/tioDP5bMIEraRIICggpDEggKHvdrFCfSCtCid3HTJ08ByHg/c2AwASnkk/x9969QLIWZDedQXHfvCxuq7jLuCnmwmddL1jg/O98jTPeBHWuQ6kMbiFf6Dx1b+Tlgmfi3SC+LY29q6uFfeD8sfx/P2QwOlDJrgwk6csi5gwHOaqKVApkyaOhq/9Q5w2x5+E7noH1TXd3Eci7rGu9DQxc1K6PJsyF/W2jYYf1UyR4MzFtD1pZRmfsbETHBC7FOePrLBvmrdHJuFkw6JrMKRyFyOBEx82I7KHMILQGutVqeQNMKGXJuFkCFAy8OozshyRwiZoru7ADeEbsn+47I9dH3iITyUdTIJo+fhW2x9JYKwUTeJfssBYnxTPMQ5h4MdHNwg7k8deW6pmvw/o7YPx10oW8J6wmNP4NkTH5/Ikrj86d6WC9fm+qOQh6oXsJ/0TGXIIChOtQx44WFE/M2+/zXPXgtBqXcZubN4wFm4IJRzNdFk6Ucra9OpoxOE03kMBpNey2zRKwR9DqpzYcZm651MCpPK9HsgHDo610gV1AZ8hAR4/TS81jS2Se9dl7owWr22TwkCp8as5bJxa2gEx+WAtppTn3yqQOszloyJVC0VQNXmH2hzOlhVRpYRHtcBU=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB6862.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(10070799003)(23010399003)(261026121527099003)(56012099006)(10067099003)(5023799004)(261021121427099003)(261022105027099003)(261026140227099003)(261022113327099003)(261028144727099003)(261102123227099003)(11063799006)(261009223027099003)(18002099003)(22082099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?QWJOSklXUGN0NE5UbW0rWTN2VkFVNUZieFhNWVF0bXdHMHkzZkpINEdxY3pp?=
+ =?utf-8?B?bXJ3aDMycWFHSnlqMGtEMDNkMmFqdVlSY1JLQjMvTUFCYVBqU0VIaTRXV2RB?=
+ =?utf-8?B?bUE3dmFocitwRGcxRXVKejhPbFVBSlp5SFdvYUlWWHRQakwvaXkvY0FLRDEr?=
+ =?utf-8?B?d1RtQlE1ak9hSUhHaTlCbTIxZGNTM3psdjN3bEtnSmoxa1FSdGMyd2l4Nlh4?=
+ =?utf-8?B?N090UmpZR2dGRDVoOS91R0cwMmE1K0JrbXBTbUdaQWNIV2FlbHU4eTkrZnMr?=
+ =?utf-8?B?NjIwOEZxSTk5Qk8rdEl0YTNZMmUyS3hWaldpdk9OejBtdDh3UmtTL040d2Jo?=
+ =?utf-8?B?aGwzRlFaUW41VUR0cWUzZ0daQTVxbE9yT2JLa05KUWVuMGs2RG56dVlvbjFz?=
+ =?utf-8?B?elVJdy8zamlob2tOWk9WTUhFRlFjTkxBcG9iRlJNa3VsV2Q4bmNNUlBsQUJn?=
+ =?utf-8?B?UHo2bmZuSGo3WDI2aGYxUU5LVEd0NzdidkJRZnB2ellBNUFUTzF6U0pVU1RK?=
+ =?utf-8?B?WGF6UkllMUMwRGMrM1lYSmxtVkk5L25CdUtCczdzanpoVHk0MEplL2FVaDZp?=
+ =?utf-8?B?aENFb1ZyYWF1ZFkvQzFHdnA1OEl6K2lxUVNNcjBxVDNTYUs2STQ4cFJWeUh1?=
+ =?utf-8?B?RXhyVUNwbk5zY0tUK1AzRkV4VFJKb1RHb0w0Nk9OcmhZeW1lcEdQcVRjVkND?=
+ =?utf-8?B?MXNMWG1IMDUrQWUxNnlrWkpTS1RLZXVjMXkra2F2Ri9CTm9uU0lXdWViMVVF?=
+ =?utf-8?B?RFRjeWppWWV2czlDdXNQdTJRc0cxVC9CdTNpZkE0Q2NlamRqMVc3OURqSS9Y?=
+ =?utf-8?B?eit2Nk9uMWhPYXByZ0p3TWVGMGgvRlFsOFZnQ2c5bzg4aWNkb0M5VHJGQmkx?=
+ =?utf-8?B?TTFCT0cvSnB6QUxHbXJFSnlzb0R3V3pURFhDUHN4Qi9hNHByVkpic1BQeWNp?=
+ =?utf-8?B?aGR3U0h1T2xyYmNDTUlFdklNRzNHdEp3UFNTVWJIQ0RlbDhsNmwzMldYaS9n?=
+ =?utf-8?B?MEwvQVNnTTJaZmxtb09LamsxUU00ZDdaMlZwVGp6LzUzU0plemRTUXdNdTMy?=
+ =?utf-8?B?VG1CSm9UQi9DbHU5NGxrRm10Q3R0S2hhSWkzN1pUOEN0aFpGVWFPYWtCbFFw?=
+ =?utf-8?B?aFM1cHowWnlEV1l1Q0IwZ2pydGVDT29JNmQ3eUxoUUFpZk44VWNMb0ZGOEhh?=
+ =?utf-8?B?UklQcEJiZ3E4L2JZV0xnYlhGMHM1SzdlOUIzbGVMa3NKV2c3Z1VzVndFU1Jy?=
+ =?utf-8?B?SjB1WmljeVJ4RWdnUHZISkJ5b1M4dk1qSXlIbDBkejkxaFdUL0RmTGV5LzIw?=
+ =?utf-8?B?L2t1cG1NQm5FNHFFK3MzelBKallEekhnaG5MOWFiZS9LeXRVbDg3VnhKR2pa?=
+ =?utf-8?B?RDRyWVZRVDRzbll0K1l3U3FwS0xZeGRyWmhuakMyUnRSQUMySVk3WDF0Y2dI?=
+ =?utf-8?B?VXQwcmtySkYyc1lWWUhFR3NlaWswSURRTlNRdkoxV3RFRnl2cTc1NFkrakFD?=
+ =?utf-8?B?b3hXVHRSbWhkdUMvUTMvNmk4ekRMU1B0MXVOMVR3YVRiNmdTaENMS2ZmMmRp?=
+ =?utf-8?B?ZGE4dHZiSGxzems5MTVld2ExOVlMT1B1QlFrbE9iNnVBRlRTVk5NTDJ0bm9O?=
+ =?utf-8?B?cjRvTEQ3QXpoNXpSY096UVRFSktkZXlSZCtHVkJpcmN2K0VDUXVTcTlQTUtW?=
+ =?utf-8?B?T2h4ak01N3g1TkdmclZlU2xZTEExVUNmUkRzcWpyS1RUdW5MZnArNjlwOTV1?=
+ =?utf-8?B?S1NzZmJCM1J2YTlDV21ZdVBNaTNKUjBHT2V6anRQdGlGekcwQVlDL3h4QllJ?=
+ =?utf-8?B?VTRHZDgrMTNIaTh5YmJwOEh5L0pNNzI4b0I5MGxUdDBVRmgvb2ovdEhqWldy?=
+ =?utf-8?B?Z1JySW5UT25mSllnWDBNRlVXck1JcUt4bTRaSzBmWmRZZGIwVGFBYjFEUThv?=
+ =?utf-8?B?VHNlc0JKODNNT0Mxekc5d2FFVnpoUVZRTmVLSWdCMTRkYUNlc2JQcTl2NmNz?=
+ =?utf-8?B?clRmSXBOKzU2QVlXVkRnRzl4V1hWT01oaFYzYVNqNDRicDBhSFRHR0krbkVq?=
+ =?utf-8?B?eHNQZGxaUktEamd5eEhLUlAwZ1BsMEZIL2VEM240Wnl4RzZRNGVjYjd0SWdo?=
+ =?utf-8?B?c0RhWWp4aTJ4ckNFVEJlUS9QZStwVVA3MHV2Sm9GYjJLOEx1TjFMZHI5Vk45?=
+ =?utf-8?B?cUROQUtJUWJVZ21qdlhxL004bmVIZmIya3oyOW1Ud1BJR2F4Y2lwUEczZjI4?=
+ =?utf-8?B?THNManFqV3RwMUlFWGkzQ0hhOUxDaUo5cFRKTXhMUkZwSno5TVZwaERBcWlt?=
+ =?utf-8?B?b2lOaytpMXlOdmQ2aEgrVDJGZVRCOUJ0UFh1VC94U296aGFDbHUrNG94SjR2?=
+ =?utf-8?Q?oWyVSrUOWg26rt79Oz9GSLX1P0Asv5lTgGfuvIYk0DA25?=
+X-MS-Exchange-AntiSpam-MessageData-1: SwT+FMv4raRJtA==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: d8157198-6487-46d4-7c97-08df50371d67
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB6858.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 05:42:56.4566
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 2f+3V8Beg0jkBUf6lGBYZLse3g337lMja/BmxzUaDNRh57x01T4XPp+w6fK6COq364YtUyFvkeBO6c5VLcJUgA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB7339
 
-The iomap read paths read ni->initialized_size without size_lock.
-ntfs_read_iomap_begin_non_resident() reads it twice in the length
-adjustment condition and once more in round_up(), so a concurrent
-update in between lets the condition pass with one value while the
-length is computed from another, which can yield a length matching
-neither boundary.
+On Wed Dec 2, 2026 at 10:53 AM JST, Agust=C3=ADn Pereira wrote:
+> Nova-core currently supports only fixed boot and teardown GSP RPCs
+> (`SetSystemInfo`, `SetRegistry`, `GetGspStaticInfo`, and
+> `UnloadingGuestDriver`). Higher-level GPU subsystems such as FIFO, GR,
+> and CE engines require allocating, controlling, and freeing GSP-RM
+> objects arranged in a client -> device -> subdevice hierarchy.
+>
+> Implement the GSP-RM object RPC layer and RAII handle abstractions:
 
-Read initialized_size once under size_lock in the resident clamp,
-the non-resident unwritten mapping, the length adjustment,
-ntfs_iomap_put_folio_non_resident() and the bio completion path
-ntfs_iomap_read_end_io(), so each decision is made on one value.
-In ntfs_read_iomap_begin_non_resident() the unwritten mapping
-decision and the length adjustment share that snapshot, so the type
-and the length of a mapped extent cannot be decided against different
-initialized_size boundaries.
+The RPC API is deprecated as we are switching to GMC.
 
-The buffered write and direct I/O paths read initialized_size
-unlocked too, when deciding whether the head or the tail of a newly
-allocated cluster has to be zeroed first. The mmap write fault path
-can extend initialized_size while holding neither the inode lock nor
-the MFT record lock, so snapshot the field under size_lock there as
-well.
+>
+> - Add the r570.144 firmware definitions (`rpc_gsp_rm_alloc_v03_00`,
+>   `rpc_gsp_rm_control_v03_00`, `rpc_free_v03_00`,
+>   `NV0000_ALLOC_PARAMETERS`, `NV0080_ALLOC_PARAMETERS`, and
+>   `NV2080_ALLOC_PARAMETERS`) and wrap them in firmware-independent
+>   types in `gsp::fw::commands` with compile-time layout assertions and
+>   `RmStatus` (`NV_STATUS` to kernel `Error`) conversion.
+> - Expose `MsgFunction::GspRmAlloc` and implement typed `CommandToGsp` /
+>   `MessageFromGsp` commands (`RmAlloc`, `RmControl`, and `RmFree`) in
+>   `gsp::commands`, draining echoed reply payload bytes so the command
+>   queue does not warn on unprocessed data.
+> - Add `gsp::rm` providing `RmHandle`, an `IdPool`-backed
+>   `RmClientIdAllocator` for handle allocation and recycling, and RAII
+>   handles (`RmClient`, `RmDevice`, `RmSubdevice`, and `RmObject`) whose
+>   Rust lifetime hierarchy enforces child-before-parent `FREE` teardown.
+> - Wire `Gsp::alloc_client()` into a `CONFIG_NOVA_CORE_SELFTESTS` probe
+>   self-test and add KUnit unit tests (`nova_core_gsp_rm`) covering
+>   handle encoding, allocator growth/recycling, `RmStatus` mapping, and
+>   RPC wire serialization/reply decoding.
+>
+> Testing:
+> - Compiled `drivers/gpu/nova-core.o` and `drivers/gpu/nova-drm.o` with
+>   `LLVM=3D1 W=3D1 CLIPPY=3D1` (`CONFIG_RUST=3Dy`, `CONFIG_NOVA_CORE=3Dm`,
+>   `CONFIG_DRM_NOVA=3Dm`) under both (`CONFIG_NOVA_CORE_SELFTESTS=3Dy`,
+>   `CONFIG_KUNIT=3Dy`) and (`CONFIG_NOVA_CORE_SELFTESTS=3Dn`,
+>   `CONFIG_KUNIT=3Dn`) with zero warnings.
+> - Verified formatting with `rustfmt --check` and patch style with
+>   `scripts/checkpatch.pl`.
+> - Not tested on NVIDIA GPU hardware (live GSP `GSP_RM_ALLOC` / `FREE`
+>   self-test execution remains to be verified on hardware); KUnit tests
+>   were compile-tested only.
+>
+> This change was drafted with the assistance of an AI coding assistant
+> and must be reviewed and signed off by the human submitter.
 
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Reported-by: Hyunchul Lee <hyc.lee@gmail.com>
-Link: https://lore.kernel.org/r/awfxvg7w_i49JxBv@hyunchul-PC02
-Cc: stable@vger.kernel.org
-Signed-off-by: Hongling Zeng <zenghongling@kylinos.cn>
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Reviewed-by: Hyunchul Lee <hyc.lee@gmail.com>
----
- fs/ntfs/aops.c  |  3 +++
- fs/ntfs/iomap.c | 39 +++++++++++++++++++++++++++++++--------
- 2 files changed, 34 insertions(+), 8 deletions(-)
-
-diff --git a/fs/ntfs/aops.c b/fs/ntfs/aops.c
-index d0d1a8402bc4..82d3ebbc0972 100644
---- a/fs/ntfs/aops.c
-+++ b/fs/ntfs/aops.c
-@@ -24,10 +24,13 @@ static void ntfs_iomap_read_end_io(struct bio *bio)
- 	bio_for_each_folio_all(iter, bio) {
- 		struct folio *folio = iter.folio;
- 		struct ntfs_inode *ni = NTFS_I(folio->mapping->host);
-+		unsigned long flags;
- 		s64 init_size;
- 		loff_t pos = folio_pos(folio);
- 
-+		read_lock_irqsave(&ni->size_lock, flags);
- 		init_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, flags);
- 		if (pos + iter.offset < init_size &&
- 		    pos + iter.offset + iter.length > init_size)
- 			folio_zero_segment(folio, offset_in_folio(folio, init_size),
-diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
-index cbc02715aab5..5b531fe39b90 100644
---- a/fs/ntfs/iomap.c
-+++ b/fs/ntfs/iomap.c
-@@ -17,11 +17,14 @@ static void ntfs_iomap_put_folio_non_resident(struct inode *inode, loff_t pos,
- {
- 	struct ntfs_inode *ni = NTFS_I(inode);
- 	unsigned long sector_size = 1UL << inode->i_blkbits;
-+	unsigned long flags;
- 	loff_t start_down, end_up, init;
- 
- 	start_down = round_down(pos, sector_size);
- 	end_up = (pos + len - 1) | (sector_size - 1);
-+	read_lock_irqsave(&ni->size_lock, flags);
- 	init = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, flags);
- 
- 	if (init >= start_down && init <= end_up) {
- 		if (init < pos) {
-@@ -88,6 +91,7 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
- 	loff_t i_size;
- 	u32 attr_len;
- 	int err = 0;
-+	unsigned long irqflags;
- 	char *kattr;
- 
- 	base_ni = ntfs_base_inode(ni);
-@@ -106,8 +110,10 @@ static int ntfs_read_iomap_begin_resident(struct inode *inode, loff_t offset, lo
- 		goto out;
- 
- 	attr_len = le32_to_cpu(ctx->attr->data.resident.value_length);
-+	read_lock_irqsave(&ni->size_lock, irqflags);
- 	if (unlikely(attr_len > ni->initialized_size))
- 		attr_len = ni->initialized_size;
-+	read_unlock_irqrestore(&ni->size_lock, irqflags);
- 	i_size = i_size_read(inode);
- 
- 	if (unlikely(attr_len > i_size)) {
-@@ -200,6 +206,8 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 	struct ntfs_volume *vol = ni->vol;
- 	loff_t vcn_ofs;
- 	loff_t rl_length;
-+	loff_t initialized_size;
-+	unsigned long irqflags;
- 
- 	vcn = ntfs_bytes_to_cluster(vol, offset);
- 	vcn_ofs = ntfs_bytes_to_cluster_off(vol, offset);
-@@ -231,7 +239,10 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 			iomap->type = IOMAP_HOLE;
- 		iomap->addr = IOMAP_NULL_ADDR;
- 	} else {
--		if (need_unwritten && offset >= ni->initialized_size)
-+		read_lock_irqsave(&ni->size_lock, irqflags);
-+		initialized_size = ni->initialized_size;
-+		read_unlock_irqrestore(&ni->size_lock, irqflags);
-+		if (need_unwritten && offset >= initialized_size)
- 			iomap->type = IOMAP_UNWRITTEN;
- 		else
- 			iomap->type = IOMAP_MAPPED;
-@@ -256,9 +267,9 @@ static int ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
- 
- 	if (!(flags & IOMAP_ZERO) &&
- 			iomap->type == IOMAP_MAPPED &&
--			iomap->offset < ni->initialized_size &&
--			iomap->offset + iomap->length > ni->initialized_size) {
--		iomap->length = round_up(ni->initialized_size, 1 << inode->i_blkbits) -
-+			iomap->offset < initialized_size &&
-+			iomap->offset + iomap->length > initialized_size) {
-+		iomap->length = round_up(initialized_size, 1 << inode->i_blkbits) -
- 			iomap->offset;
- 	}
- 	iomap->flags |= IOMAP_F_MERGED;
-@@ -383,6 +394,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 	struct runlist_element *rl, *rlc;
- 	bool is_retry = false;
- 	int err = 0, map_err = 0;
-+	unsigned long flags;
- 	s64 vcn, lcn;
- 	s64 max_clu_count =
- 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
-@@ -511,9 +523,14 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 		iomap->flags = IOMAP_F_NEW;
- 		if (lcn <= LCN_HOLE) {
- 			loff_t end = offset + length;
-+			loff_t initialized_size;
-+
-+			read_lock_irqsave(&ni->size_lock, flags);
-+			initialized_size = ni->initialized_size;
-+			read_unlock_irqrestore(&ni->size_lock, flags);
- 
- 			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size)) {
-+					end < initialized_size)) {
- 				loff_t z_start, z_end;
- 
- 				z_start = vcn << vol->cluster_size_bits;
-@@ -527,7 +544,7 @@ static int ntfs_write_simple_iomap_begin_non_resident(struct inode *inode, loff_
- 			if ((!err || err == -EPERM) &&
- 			    max_clu_count > 1 &&
- 			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size)) {
-+			     end < initialized_size)) {
- 				loff_t z_start, z_end;
- 
- 				z_start = (vcn + max_clu_count - 1) <<
-@@ -581,6 +598,7 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 	s64 vcn, start_lcn, lcn_count;
- 	bool balloc = false, update_mp;
- 	int err;
-+	unsigned long irqflags;
- 	s64 max_clu_count =
- 		ntfs_bytes_to_cluster(vol, round_up(length, vol->cluster_size));
- 
-@@ -622,16 +640,21 @@ static int ntfs_write_da_iomap_begin_non_resident(struct inode *inode,
- 		if (flags & IOMAP_DIRECT ||
- 		    ntfs_iomap_flags & NTFS_IOMAP_FLAGS_MKWRITE) {
- 			loff_t end = offset + length;
-+			loff_t initialized_size;
-+
-+			read_lock_irqsave(&ni->size_lock, irqflags);
-+			initialized_size = ni->initialized_size;
-+			read_unlock_irqrestore(&ni->size_lock, irqflags);
- 
- 			if (vcn_ofs || ((vol->cluster_size > iomap->length) &&
--					end < ni->initialized_size))
-+					end < initialized_size))
- 				err = ntfs_dio_zero_range(inode,
- 							  start_lcn <<
- 							  vol->cluster_size_bits,
- 							  vol->cluster_size);
- 			if (!err && lcn_count > 1 &&
- 			    (iomap->length & vol->cluster_size_mask &&
--			     end < ni->initialized_size))
-+			     end < initialized_size))
- 				err = ntfs_dio_zero_range(inode,
- 							  (start_lcn + lcn_count - 1) <<
- 							  vol->cluster_size_bits,
--- 
-2.25.1
-
+Are you even reading what you send, let alone understand it? I'd be
+thankful if you could stop sending patches.
