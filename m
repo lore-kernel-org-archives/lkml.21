@@ -1,68 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796189200;
-	b=muCOcT6jHFiuHLrueaNbhcFyToV32drejkGlS8xptLA8nHpAqwkGDEb2yYWvLdzqEbEF
-	 j7ZaRT4Jdl8+K9OjDqjlLyJuzAdh+R4qi6RF7U0pt829bOfcKqtEqR1gqudYUBoY1M8oz
-	 +lCSMdwaeMXw8TCOOZqUbgpBCeEICrl1ZTHzoQFnNLb4aMP8vbPBQhdt52LYqjLZVqP57
-	 Y3dXr1eFoOBR3yet1KD5xr73M6uZV9LO38zzeSyPMAIDl+/OpNPTaDo0n1FRfSK17q0SH
-	 eN08rQ63AVg1c80Sww/PM2qKR2cp0F4nQZL2bpKuTzBF9nT9nNft3h7hVKQRp0mLT1A==
+	t=1796189264;
+	b=JWosoCdtSzgYb5xnkIn1nt5l8tJgctAihafikvYci47CD8HH+EENRoCsa4CWQvtv/0or
+	 oCg4hJToYdy52/BvGfysXcCVgaYgoiWJChcFAxg/Hh6ipyo+Eu+bOy1vsbYGb8AFQgHd2
+	 aDtq3ycO4Y4KrYznoCo02xIrHE3nvzX/gUJihpA68ZteuRwZczH5G5IAKanYsndzAWi4E
+	 gEHwd1BtGTCs+RBJBDgpP8DD8vn2Ir2iQmc7WUc0AM9E8y02KAq4BylTxGDCUt10pvm64
+	 zx3HxXCxzd8ZXNoNtXzbSgWk/OEd+1j/fTgd/HG0U09SnNVLj4sIjtTp9JCYy/+pujQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796189200;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=9o2n/9hwXwbv9r2kRy6z+Q7zJPvILMC/KjTc53Rm+yU=;
-	b=kbeZcJ/9fnpo8vOEf2m7vQhn/qTPhIXuDxgC+Qflq9s6tO/U26mvbMRWNGBeMtJvnAV6
-	 xrvTiYx2YXc4VZ6x96YkfyBkeKk8RTcEW8SMxPOKcd2qfGPp7oHMa/rLIeyhKAEjvz6a6
-	 j7N0306OBrS6gUjKjDmUdeQIvBqbkwrai8cxlDt16s5LcOnom4QzP6nkxkF2/HjYav6N4
-	 CLkRmFW9GF9z9oEJm5f/qmsV3yK1k3FwVPs0vx+ircVqj7iMrhw/uGTTrcrGo89wTamJ8
-	 bWCYZjrqtqjUYPaDj9AGC8pAKIQWGlSZzB8heqoHM3LB7jTZ0exsieF8mTfWxYzWkSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796189264;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=KutT4P++Ujhqx1TsgA+ryZwLNEEaS7L0C4P4yI5VcOA=;
+	b=se6wVP6GTkbHCR+7OR/BDGG02pjtuBRPWnJpRUKF4L6gKus1mmSm2g47uFeurpFcxENA
+	 QbWHCvnlg5MC66w2nPV8UgaCKobitw3uvrf/MMo6QZp4uTKD3yX7IF3oVtUtZH9NQpU0r
+	 bN/L5TRyiogwAbnY5NYRno1XfytPe9ULbe5tXlYB7gzhBA8Nd5FL4dIpwafJhcvewWN9p
+	 DuY5UvmSzNkUkRW3Gyng1jOlWxzBcOia1GfW8v0W6m9CGFNblLTnrk/dQqS+8QS1gf5q0
+	 +0805XOQEJYXCfZJEjEal/Voaxr7ujTHGIX+ExrdNV0AOUTgSGDIfWhMcxLePuJhZ3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4x2xhJB;
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hj2Nz5uq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCEC1606A31A;
-	Wed,  2 Dec 2026 05:26:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCEC1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C0D606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:27:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=R4x2xhJB
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796189201; x=1827725201;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=9o2n/9hwXwbv9r2kRy6z+Q7zJPvILMC/KjTc53Rm+yU=;
-  b=R4x2xhJBxw4KEvSksWBSR0bdOi8aQH0gkC74p0Kqst46pPSC3RE2CUKy
-   8JVIbGqkEqI6uuD10rilHWBVEHCaHQ7VU1yBO9UZg9fX+3D/x/rt57oH4
-   +0TzqJJkgRwAOrpMj1eD6YLjUHCSDSHMwSAhLKSjTo68Rq5/jti/FKr3G
-   0T7McT/YYJcSP6iff8eZ0X0bmvUrsL6r03bF45HlGGDboYwIz+zly/4Vd
-   erJFfMMJ6esk/dX/A4Lvu9BxynwjEFtEoAkRvDlfq4HzcyebHzaWmhWa5
-   WJVIf7HxiWnYSr/uVgNW4ecwDcqCOIqkuKJmIkiRDdV2M/m35NEVr6VTi
-   w==;
-X-CSE-ConnectionGUID: 7O7q9YzZRQ2Y4RhQR9sxrQ==
-X-CSE-MsgGUID: 0omugRq5QKmye/t6DOjqBQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5003066"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5003066"
-Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 21:26:38 -0800
-X-CSE-ConnectionGUID: +scv0qONRHS9DRqLKkVSow==
-X-CSE-MsgGUID: E2VHaf2gQgutq4RhV1U1vQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13422891"
-Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 21:26:32 -0800
-Message-ID: <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
-Date: Wed, 2 Dec 2026 13:26:29 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hj2Nz5uq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC3531F00933
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:27:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796189263;
+	bh=KutT4P++Ujhqx1TsgA+ryZwLNEEaS7L0C4P4yI5VcOA=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=Hj2Nz5uqYtqyhjCl6SFRtaSBO27no49k7pJ/XAleVBNI8me5g3KQ/Y1LFAp+0Q0Vx
+	 csmlwlgo/h7hq6AjkKpLb9+lnYbuc0ZX9e/YRHua4mM3zC04aYk0bD8g+v2Qj86G2W
+	 kKeJkX9YhLPL3hClm/xnxPQ9igTZJgY2OqFkvf5YM5ptNzSKkTApp660nF9fsMP97e
+	 eW1tGftNq+6YyeaXC4CrrhSNN+zHStGinyq4pTLBO3jQX91BmhKYeT/9O28w1+lt8z
+	 PRAH5A19PV0cuNPfolY4VXned22Mrhns4n1IMQsCnCZHQrbEl/CNnAv5BxfSNtuIz4
+	 IT4xbNNU7kcoA==
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso82740366b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 21:27:43 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGrnmk0twRTktyBWyPr5H+Kdtoc5NSfjSWw/lZajoRawAPz9RMGQWDe4OcZ5PKptDFUs5yDqsIFYwW6z7s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+BvJPQTfbd/5EW1tdrCviK7C0xRnbKbMJzragupgQjiccOGoi6
+	X27z1wykuApaLUtaY+hDj1nZI/iJDCUK1/5A1rxj3M7hGfCUgqPFwV3CAoG1T3KEfCFCfl7gTIT
+	ozkuZ3Mnrr1k7vp4yDkeuZu10/YWVcZlCbq0T7K+DZQ==
+X-Received: by 2002:a17:906:390c:b0:c51:214f:760 with SMTP id
+ a640c23a62f3a-c513a9aa575mr2192932566b.33.1796189262759; Tue, 01 Dec 2026
+ 21:27:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,101 +59,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Sean Christopherson <seanjc@google.com>,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
- Adrian Hunter <adrian.hunter@intel.com>, James Clark
- <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>,
- x86@kernel.org, Mingwei Zhang <mizhang@google.com>,
- linux-perf-users@vger.kernel.org, kvm@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261201171413.2289887-1-yosry@kernel.org>
- <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal>
- <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal>
- <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
- <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
-Content-Language: en-US
-From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-In-Reply-To: <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <CAKEwX=NXSwSiuY65EV5nqFocMLd6-afsiJfgy_ahB2v_MDmcng@mail.gmail.com>
+ <CAKEwX=O2McF-gyqJT2a8R5q79+QABCPjULrcjC2CC0v8TnXxJw@mail.gmail.com>
+ <CAMgjq7DE4EbeUOrqys1kCjqc8Cte4x+7=T3p0RW_AonRn3_hBA@mail.gmail.com> <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
+In-Reply-To: <CAKEwX=OTDDASS5oWpLV1NMDDbymrUqnXimOSE23TMotUBBhqLg@mail.gmail.com>
+From: Chris Li <chrisl@kernel.org>
+Date: Tue, 1 Dec 2026 21:27:31 -0800
+X-Gmail-Original-Message-ID: <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
+X-Gm-Features: Aa3M54o1PHtnuMKGJI7okXFTLLSmQg702DnRd1Lz7o22_B6QmZyb7hf_33_8htg
+Message-ID: <CACePvbVFCmj6X0ya-2VcBTf0x9ifYA4EPd_wAhE5bEy8T+7GTw@mail.gmail.com>
+Subject: Re: Virtual Swap Sync
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Kairui Song <ryncsn@gmail.com>, "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Baoquan He <baoquan.he@linux.dev>, 
+	Michal Hocko <mhocko@kernel.org>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Barry Song <baohua@kernel.org>, 
+	YoungJun Park <youngjun.park@lge.com>, Chengming Zhou <chengming.zhou@linux.dev>, 
+	"Lorenzo Stoakes (Oracle)" <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
+	"Vlastimil Babka (SUSE)" <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	=?UTF-8?Q?Suren_Baghdasaryan=EF=BF=BC?= <surenb@google.com>, 
+	Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Gregory Price <gourry@gourry.net>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Jonathan Corbet <corbet@lwn.net>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Tejun Heo <tj@kernel.org>, 
+	=?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Kunwu Chan <kunwu.chan@linux.dev>, 
+	Meta kernel team <kernel-team@meta.com>, Linux Memory Management List <linux-mm@kvack.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, 
+	"open list:CONTROL GROUP - MEMORY RESOURCE CONTROLLER (MEMCG)" <cgroups@vger.kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rik van Riel <riel@surriel.com>, Wei Xu <weixugc@google.com>, 
+	Yosry Ahmed <yosry@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-
-On 12/2/2026 12:32 PM, Yosry Ahmed wrote:
-> On Tue, Dec 1, 2026 at 7:39 PM Mi, Dapeng <dapeng1.mi@linux.intel.com> wrote:
->>
->> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
->>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
->>>> On Tue, Dec 1, 2026 at 3:50 PM Sean Christopherson <seanjc@google.com> wrote:
->>>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
->>>>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
->>>>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may set
->>>>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Intel,
->>>>>> through __intel_pmu_enable_all()).
->>>>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs, no?
->>>> If I am reading the code correctly, perf_event_nmi_handler() ->
->>>> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed on
->>>> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
->>>> called in the done label even if status is clear), but I might be
->>>> mistaken.
->>> That feels like a perf bug?  I would expect perf_load_guest_context() to prevent
->>> trying to enable perf events.
-> IIUC, perf not clearing PERF_GLOBAL_CTRL after
-> perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
-> here to begin with:
-> https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
+On Mon, Nov 30, 2026 at 4:26=E2=80=AFAM Nhat Pham <nphamcs@gmail.com> wrote=
+:
+> Ah I see. It's logical footprint, but enforced on an allocation/used
+> basis rather than mapping (i.e address space reservation, which
+> existing vm.overcommit modes regulate).
 >
->> perf_load_guest_context() schedule out all host events, and
->> perf_event_nmi_handler() should early return and don't touch any PMU MSRs
->> if active_events is 0. While the issue is that active_events currently
->> doesn't really track the active events as what it intends. Instead, it
->> seems to track the created events regardless of it's active. This is a perf
->> bug.
->>
->> It's intended to clear GLOBAL_CTRL MSR before calling
->> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
->> perf_load_guest_lvtpc().
->>
->> It looks the better way to fix this issue is to make active_events really
->> track the active events (increase/decrease active_events in
->> x86_pmu_add()/x86_pmu_del()).
-> If active_events is always 0 while the guest LVTPC is loaded, then we
-> can probably drop guest_lvtpc_loaded, right?
-
-I think so.
-
-
+> I think swap sizing is still the wrong interface for this. IMHO, it's
+> a crude emulation, with some downsides:
 >
-> Having perf clear GLOBAL_CTRL when no events are active (e.g. in
-> perf_load_guest_context() and in the NMI handler) would also let KVM
-> drop the MSR write completely. It seems like that's what Peter and
-> Sean initially expected based on the discussion linked above
+> Say the desired logical memory limit is 4GB. We have 2GB of physical
+> memory limit, so we emulate that by setting swap size to 2GB. Now say
+> I have a hot file cache of 1GB, and 3GB of cold anon. That should be
+> allowed, but you'd thrash prematurely or OOM because you can only
 
-Currently GLOBAL_CTRL keeps enabled for all counters by default even though
-there is no active event. Whether a single event is enabled depends on its
-EVENTSEL "enable" field. GLOBAL_CTRL is usually used to ensure all counters
-are enabled or disabled simultaneously. 
+I think you and Kairui have different requirement and assumption in mind.
+You seem to want the maximum compression. (Max memory savings).
+Kairui's usage case cares about the consistency serving quality by
+limiting the total amount of swap (a bounded performance penalty
+caused by swap). My read is that, page faults have a much higher
+access latency than RAM. He is trading less memory saving for more
+consistent run time behavior. The compression ratio is determined by
+the workload, which lacks consistency from a job scheduling
+perspective; he does not want a high compression ratio if it causes
+too many page faults in the worst-case scenario, which would impact
+serving performance. It is OK to OOM there, because if you have too
+much swap, your worst-case performance is trashed anyway. In this case
+the solution is to increase RAM not increase the swap limit.
 
-In theory, it can work by making perf_load_guest_context() clear
-GLOBAL_CTRL, but it won't be a simple change and could break current x86
-perf convention. It may cause some corner issues.
+Both requirements can be valid use cases.
 
-IMO, making active_events really track active events could be the simplest
-and straightforward way to fix this issue.
-
-Thanks.
-
-
+> offload 2GB of anon, and compressed anon + 1GB of uncompressed anon +
+> 1GB of file cache does not fit in that 2GB limit. If we can just
+> compressed a bit more all would be good, but this requires knowing
+> apriori compression ratio to properly set this limit right.
 >
-> Anyway, either of the above seems like it may be a more intrusive fix
-> for stable, but if Sean/Peter think it's fine then it works for me
-> too.
+> It also limits the offloading potential of the system. On a system
+
+Yes, that is the desired behavior for him because you two have
+different constraints.
+
+> that relies on proactive guest-side reclaim to overcommit VMs, we
+> could have offloaded 3GB, but instead had to stop at 2. This adds up.
+>
+> Unironically host-wide memsw is correct semantics here: physical
+> memory usage + anon offloaded ("swap"), but irregardless of split. I
+> think this calls for a new interface. If we're going to design
+> interfaces, why not go for the right one?
+
+I see different usage requirements; there is no right or wrong there.
+
+> >
+> > I really want to know more about the Android case here too, does
+> > Android set a limited zram size for a similar reason?
+>
+> Zram just presents itself like a physical swapfile, so I don't think
+> there's even an option to make it unlimited?
+
+It is just an example, the goal is to discuss the desired behavior he
+wants from the swap system. He does not want it unlimited. You do,
+that is a different requirement.
+
+Chris
