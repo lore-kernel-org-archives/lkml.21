@@ -1,72 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241664;
-	b=aOkb+faBrFPdiKGZxgOBEaeRrHUd+j6i0H3vqASXU58nRz3yDJWKui2SVvI4OTVEQm/Q
-	 zhoQbsefhHIUQYyz3nNFU+5BNMEEAPpwUr1tTpj9V80j+vGXXB95RJNMRibvTrJfGw4/W
-	 AS9ekBdPEA7oI1cZrGfO/r9RsujW5viW8DcGFK1rXK9ZNC1Lvt3qRE7JhwRMsPWmXTUE/
-	 CaaB6f5XOc+gKLVh0oYtdvRKQQdyinujGvExnt8Upet3M1ezNqjsGoYkcYyhhEAgZPEL1
-	 EXGBQ+x25AcKTlxlr5GXqmkH/ONAoNd4CKylta1XqtWBgJu29ihndlrvLHSotu/uyng==
+	t=1796241676;
+	b=U7/Y7DI1RcKo+rLQKyYXjL205nY4Km4/ssmFfqyr0AfIYSqsQyv6ehwy0YK2tNQ0PWXy
+	 xu6OWDJw2qN8K0KX1uvDc4fBCOYinJnK/ehMFcNkX4sH80dMz3TWzRscRjOAxZjQsGxuK
+	 lImZnC9WcujIlsxM6wtRzV+kwADD0wrCRZw2CORQnqvsFXyGu963S/KkWhlnQBr0+BEJk
+	 SJbbSpUPgdpCb/VW3XLYDXnne7opz/f3epNet/h8kbUTij50zUM6RKlrICflzNdGqBbP+
+	 7YPLXDxilZ+rKxRkg4WIb/KO5+gzPTdbV3oUKvV1qpYq9KAL7DvDH5zJk+9/WrCMq1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241664;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
-	b=KzPv2NipG+k00MkVle4XF8dPTHPGR1xUAeqoctSuHLMSfQGY0+ZNuhgbAeukKY79+ZdV
-	 7JMnz7/WOQzTPty4PLEU3z1em+nRj6GWqPNLaVSKPmfGYAfw4PfDvV03snDsmxrM1zuG3
-	 PoDVkMUpjXNj5J+MluBXEM7ezpdjOzfZfJ7wQIA34yqPIjbM4bBP8Ha6sFMcmRd2q9bHi
-	 QpNbEP0MTbELa4lWELDe2pMUAEMH52CTvpdNt7sUUV3p48XCrHj0zPHONZGHokLxNEgrh
-	 XQKrRKD61w2SbcuI/mS7dObY4VALxOdOBarW9LvK2uzbHza0KGEP9CNWq7G23Kd+Jug==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241676;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=mde9/7bQgTWIZN9mCUpMWkPL111cesnWbfBUi/D/3iI=;
+	b=GFHJA3FbFyttMP1pnDNiO74uEcz4OsmTGQ+x+ubgOy4wG7gChFfzZv0ZVkMBAudvoxJl
+	 4t3TKJobLtHBFnjo1iZEL+2snAuGMZxRdasp0+Ho+3IRebVXwY9D2k0EiZfl7XMTGCcWL
+	 GNy3qLxTDTaEuTqmYoIiN6apWA/YvllSoc4voFQAwrdBL5YWEG9fOSCOcd2eqki+Whpm0
+	 5Ui46BZu5FZioki7aO5BVFKHmSgz3wg0qMytobVC7STntY1sy462f7qM/aMLURUtO+P/c
+	 FQTmyPA9Up2UX0zD1BumEcGIMx3ZC5rf26LFdVeQUzbVro/9yN6z4hRCj08eN3jnKIw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--elkin.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="flXYcrS/";
-	arc=none smtp.remote-ip=74.125.82.70
-Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=B9CXUVjn;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F791606A680
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F791606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elkin.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58B84606A322;
+	Wed,  2 Dec 2026 20:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58B84606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=flXYcrS/
-Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b597143a81so3900818c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:01:03 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796241662; x=1796846462; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
-        b=flXYcrS/gr04hSP4iuQynU8uiVAWu+7Xg2ZlApYsOjW5vUzL+wKMykYnQ1E5Q9+UTf
-         7l543W3iaHeDoBc5mpPQvApxr1vK4i7L2SVzi7gTiDyzepGWQKSR/O/9xLPU20659O4c
-         99tGSWlNZ4tiJeT8C0zSm+3xqmPyDwSye6RV8Salf+Q3++8wks29pelDvT7AHUNbT1TE
-         kylemvFh07ttGWO5W/Ro5BU7r0sdR/T5KNyVi2cUUPN4xvCBmks+d1oTzXp4S5XzKV2C
-         xv2norx3AUZOEX6lltBj5gwMJHazMYiW7kJmcxLP6bkjVd2Ueqa9Mh8yP8mnP+YPUIpp
-         iPFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796241662; x=1796846462;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YiRvF1s0GCc1BgrAYAx8Qf65ajxChE7F/tmt/tg0EcA=;
-        b=EUNnqFP8II+S809kmDseYl/lB/SwCvFskzsvqJoc1J7Zvz2fTF7CGF+FvucW1I3SBA
-         sSUk8V4Ca1rYr0mXQSqK26M1JRLf8QZCCXRh6iQoyQoELElzB4XxuVKqq2qnZf23Y1Z+
-         LlyaZrrGbiO+xGV5lv8H9cifZPcMDEwf+1fO49BtnW1Lao0XwerWpYlaYinZ3l0F9Mjw
-         giTqYk4fiXEM30cMPJMJrkgyY1TNV9x/HVitYvxcksprQYLMKxt61CqsYHMDs6V4DLTt
-         ygTPR8BxmJczvDVq4f14QWL73ogB6580t7G704oWeJh4TpCTezI3pynuOvv26wCn7Rhs
-         k5Ow==
-X-Forwarded-Encrypted: i=1; AL+hErHrGYVPbD6Ht1IkRf5bqRKlZxEjNdkEtdRwkmIaB29O3Zia1hH4ZKju3DGNfJHEvq/QIA1L3u4um6bOp4g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/zMkxRlekfwq2WOAtzzTgFb+pO+ApFYuNI8xVJzug/hheATiP1
-	jQmwJ34kwZW+OMRt7khfPJyNV9KCi0pLM1AmcZlt2+QPUWskG7HDxPaSaZJ6ntdRBJIjOyudWAg
-	8Zg==
-X-Received: from dlbpt5.prod.google.com ([2002:a05:7022:e805:b0:1b5:9bda:4c97])
- (user=elkin job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:f8c:b0:1b3:a89c:c456
- with SMTP id a92af1059eb24-1b55689eab5mr51516173c88.6.1796241661968; Wed, 02
- Dec 2026 12:01:01 -0800 (PST)
-Date: Wed,  2 Dec 2026 20:00:56 +0000
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=B9CXUVjn
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 3E8AD40B2D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1796241675; bh=mde9/7bQgTWIZN9mCUpMWkPL111cesnWbfBUi/D/3iI=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=B9CXUVjn6mOJ1Do5cW1JFS5eeYFX9RBZ99dpCmPhLTeIB9PkBjuhri6TB4vfg2aDX
+	 7KPheN4U9N/Zt83s+AwlT2bLYLUO5DNWeXsSfQXGNkX0PN9Jbo2hjpGddqDH67XENE
+	 vMt5TDUv3limdSNkD7pYVMguizFUJ60kwsjv7F/U1/XcpUorLQfaWMXQUX2373Pm3k
+	 nHjSZ5FOntuJ/eRX1cTWVLCOuadGUmyF8Lr9Ll8nFNIrxxZGkbpeUIPVcKZZpsmjJs
+	 wIHpia1YygGra10lbcN/ivFIl/6ZSK+bAWFgVyK5VApnOXS5niO3Smcsx3+LTLMSt0
+	 tv7TSl8LYJBFg==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 3E8AD40B2D;
+	Wed,  2 Dec 2026 20:01:15 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Weijie Yuan <kernel@wyuan.org>, Shuah Khan <skhan@linuxfoundation.org>,
+ Randy Dunlap <rdunlap@infradead.org>
+Cc: workflows@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] docs: submitting-patches: use git switch to create
+ branches
+In-Reply-To: <ardqGdjnd7kC1B-E@wyuan.org>
+References: <ardqGdjnd7kC1B-E@wyuan.org>
+Date: Wed, 02 Dec 2026 13:01:14 -0700
+Message-ID: <87qzfza1v9.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,70 +67,45 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202200056.3555477-1-elkin@google.com>
-Subject: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd() and insert_pud()
-From: Elkin Cruz <elkin@google.com>
-To: David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
-	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
-	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, irogers@google.com, 
-	Elkin Cruz <elkin@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain
 
-insert_pmd() and insert_pud() currently check only that addr lies within
-[vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
-mapping fits below vma->vm_end.
+Weijie Yuan <kernel@wyuan.org> writes:
 
-All current in-tree callers already validate VMA end alignment/bounds,
-so no existing user triggers this. Harden both helpers defensively by
-requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
-addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
+> From: Weijie Yuan <wy@wyuan.org>
+>
+> Git has been promoting "git switch" since git.git commit 328c6cb853d7
+> (doc: promote "git switch"), and the command is no longer experimental
+> as of Git 2.51.0.
+>
+> Suggested-by: Nguyen Duc Thinh <ducthinh100812@gmail.com>
+> Signed-off-by: Weijie Yuan <wy@wyuan.org>
+> ---
+>  Documentation/process/submitting-patches.rst | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>
+> diff --git a/Documentation/process/submitting-patches.rst b/Documentation/process/submitting-patches.rst
+> index 4c28a239e8cb..63a5550bd490 100644
+> --- a/Documentation/process/submitting-patches.rst
+> +++ b/Documentation/process/submitting-patches.rst
+> @@ -866,7 +866,7 @@ automatically include the base tree information in your submission by
+>  using the ``--base`` flag. The easiest and most convenient way to use
+>  this option is with topical branches::
+>  
+> -    $ git checkout -t -b my-topical-branch master
+> +    $ git switch -t -c my-topical-branch master
+>      Branch 'my-topical-branch' set up to track local branch 'master'.
+>      Switched to a new branch 'my-topical-branch'
+>  
+> @@ -882,7 +882,7 @@ notice that it will have the ``base-commit:`` trailer at the very
+>  bottom, which provides the reviewer and the CI tools enough information
+>  to properly perform ``git am`` without worrying about conflicts::
+>  
+> -    $ git checkout -b patch-review [base-commit-id]
+> +    $ git switch -c patch-review [base-commit-id]
+>      Switched to a new branch 'patch-review'
 
-Signed-off-by: Elkin Cruz <elkin@google.com>
----
+I found this languishing in my docs folder ... applied now, apologies
+for the delay.
 
-Changes in v2:
-- Simplify checks to addr + HPAGE_{PMD,PUD}_SIZE > vma->vm_end
-  (per David Hildenbrand).
-
-v1: https://lore.kernel.org/r/20261125221911.1425213-1-elkin@google.com
-
-This came up from a new Clang static analysis check for kernel bug
-classes. The fix is entirely a hardenning change :).
-
-Thanks,
-Elkin
-
- mm/huge_memory.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index e167c9ea4609..bea537e9c7c3 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -1630,7 +1630,7 @@ static vm_fault_t insert_pmd(struct vm_area_struct *vma, unsigned long addr,
- 	spinlock_t *ptl;
- 	pmd_t entry;
- 
--	if (addr < vma->vm_start || addr >= vma->vm_end)
-+	if (addr < vma->vm_start || addr + HPAGE_PMD_SIZE > vma->vm_end)
- 		return VM_FAULT_SIGBUS;
- 
- 	if (arch_needs_pgtable_deposit()) {
-@@ -1771,7 +1771,7 @@ static vm_fault_t insert_pud(struct vm_area_struct *vma, unsigned long addr,
- 	spinlock_t *ptl;
- 	pud_t entry;
- 
--	if (addr < vma->vm_start || addr >= vma->vm_end)
-+	if (addr < vma->vm_start || addr + HPAGE_PUD_SIZE > vma->vm_end)
- 		return VM_FAULT_SIGBUS;
- 
- 	ptl = pud_lock(mm, pud);
--- 
-2.56.1.911.g883d8bcb20-goog
-
+jon
