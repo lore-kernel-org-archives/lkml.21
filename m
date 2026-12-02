@@ -1,78 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796181549;
-	b=F6Mgg+3IWJSi+F+cenFaCCO+V8N3PETfmIiHCICcwu8dqAGfoghoQfQ5kWQOqk0Lgaar
-	 nJbuzev4XN5h6YjT+UZEciv0AgDWMxrn9mhZTfIPfX+BYPyhSqlknhn2F2IfOMNlatY9x
-	 3Y0NhpnzSHy47Kpr+K/wjLikSJXm7XRVafq+L7p76S214tRogbMKnOEQlont5yr/1Q6+V
-	 W9RvhGMfGDFRND3omuPbGxdxvHAziyRRisrtqYmZMZQ3pYmcFyteaQf/5QUvrna0I6F6E
-	 nWEO6Ye0egqA9ZJzRphR1HTfKQ7gCvsSQA9bfoaYgNdDUChBD7fjJMTtkhoJIcjtp6Q==
+	t=1796181567;
+	b=hArYMMOfAN1+Q1O1SSa3I5KgGzekkoWlz10fEnxtfLzf+IRT1Ld7E4YkujpEah8721yy
+	 1A1EAZEVhYcY+EizDZX5jt+sBXiR4NHqL7xn2Um43kqPGsSVCYlaBb5wporSnfKkd7mvS
+	 dzUE2ckxqcT77Eh9xl5SOwu54f8hmxTNInhkV/IK4ke9fGOSd8vDA7NLg/Wh64xk7hmWK
+	 qmf822924JWOKLzAei9gSee73ExA1aG84DOT0QDbugJmSA9btNADRMsWBLkU3Yn9kkxm5
+	 e/xjjEOOUv2NdMfI5MrlZDXIXUj2tuwVJG8qtu7nQ2MPKzHHEnFkOfCaUsa4ioq/97A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181549;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181567;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SbDenylm6hWFBj8pg5tj1Zv6noG0Vpidu5ukQwTmm8Y=;
-	b=qsBEBZeNVmkaHr3k7rOJMOlH/2B7q+1Sduo8356TinhEWfmx0EcLc9IxJUPiVI2A80l7
-	 Mv4Dyrro4j/GFSeURESS9/r5CkF7Xpce6Wetp7lli+LkwAqPhpIR60U3uWD6WrxC/+5yB
-	 vByNKpWPgz+Wlapmb6jiI3Tkh4yx/nvm/zFZd9+tENhXvHPxU+YFnmitxl00tZHElxAfY
-	 Pz/sU3AfTbxtZSpHiLhl2Y2KinwR8BtyeSUQqROQ86MfKURciVOfKhxW65sNHMB3K/doG
-	 NoAqh3In+X7BRMclOXRUy+e0wHIt6GUMdmmcK86mOn1M9MHHmfJRn38cS6ma0QrU/eQ==
+	bh=+uLe/vTG5kFiF1pZ5qVil0iLyPq+MuEMM/yP03lYSxI=;
+	b=IqA0ez7/LOH1/s3VA4SC8toDN+T+WuUhIDFahtu1zbFoXIuab0hvny6CAaeuu8FuJhWT
+	 d6f/jjWpXUYs9k5X5xz80nxWeGoHs1ic2UEeeWFqzCqh1WzQ38rS4n+WTmwPjp6cehZFm
+	 icbRF0bjsGjbwhgiwrlpumfvLpytTlKZr2K4RJf5A1mxL9H9x5uwLmsyAEG3vB0AsYWsL
+	 /OFZQL5uIQXatsWrBbl+6r4Iyrw6GVBMQ58Z7P/QooJZvqGnCzY5XEN4vCry0vM63QuGK
+	 Gqv6fUwuqA51VMMVkb9uiQc3E57U3UWWkxCZA7gs6a4aHFyAhyXMVhnbGA2YV2/5W/g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4o2Z1US;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Unc0JCvw;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B920606A332;
-	Wed,  2 Dec 2026 03:19:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D7B2606A68A;
+	Wed,  2 Dec 2026 03:19:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k4o2Z1US
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Unc0JCvw
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796181549;
-	b=OSof7Rh/5Vm6fZdS8AcALGECQiDAeQgDHT7XUL7dwdRn3FnTf6kQkLB/3WSr8psmZ5Tp
-	 Mc07QoAOU1gcbd4F3mbF/mSU1/4PqOPf1fD3YRxQI74Ok3UmW8YmpNvez0X/tVOV2RjuE
-	 eeD4bMjbZiZXHq6fisopb8tsg6b+t/U4NoCCUS1krb2BsM/phRPHNuMgth+Te9X/j0Kuw
-	 23IZ1E20DaY5+QImF70nK7dLe9+rjCK7fjtlJy9VYkzkfl0AMcLc6McaT26iFmr0ERhTy
-	 g0FPdKExtNM3yQyPKILLPYguPgqgXnyKxhs2SMLJYDSdrYjFmIU77dqXvRGpoItSghg==
+	t=1796181566;
+	b=GHz61t5b4sS3kcKhB1vOF92PaTrmkLPP9bK+znpc4otXaZwcV8ifTTatwlHULUp7I7ve
+	 TdB5+ppC/mPFDZe0+yafYxGn6CtNRFPg39tER7YTrXdjyGVlCwvYlcbUdAoxB2ltRGc6G
+	 VQGwHteULdha1kfsZWiW0yEYk9pSB72FRC2gFEWL+cl0Yup+izhown6PRFrSmWAngbOp/
+	 SqJDTFqTZj6nfMFP0W7sJX2t08qsojSflJFcsYb5ZOjRwm+9Q7kSKFDph6O6Oa0IXRZtx
+	 A6mTo1+hvzRjvNznAZzqBFNt4R2KG3dsIdK68v3toxEQ8euUb4KT6KYtYK1eWosME4Q==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796181549;
+	c=relaxed/relaxed; t=1796181566;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=SbDenylm6hWFBj8pg5tj1Zv6noG0Vpidu5ukQwTmm8Y=;
-	b=EkXVJKK5idVFeiy0f3aCLUFV6gcoJsMegy5QNXXxZpveO9483oh39gFaxiKMLRDkXKEt
-	 P7kZjrM/oiXQSVXAGFuqM7qbVMsYXSMvSvEGMyTnSvG/GomHQ0YJeRGYBT6Y5j0JvYnxm
-	 B3bfAAHcP4QBzAdpIeTaswvVGx6gutzrEeUYOouEjR993HKiZN9/KVjUYgG7Nj1SSGBi7
-	 AgnNKn3Gz7RnOrfzOPrf7380AvcHgRryIZzQ+3PWJMamxmSqgqz9ahkumS3s8WalhInm8
-	 J7QACD+BDypuJCQU8oh8LG/HckeLfpfyuvVRz0LDgneFnQ5CanJwY2vAwSpeTP8Umgw==
+	bh=+uLe/vTG5kFiF1pZ5qVil0iLyPq+MuEMM/yP03lYSxI=;
+	b=b9eHHvbf1fnDNKuzSknY9fICFsjGHhejJwGHSH+yYKe0L63t0dF2fEOYfhEbYa+kPea1
+	 WLutmnJNl51roXq5ebTTBQmqkcVc91gTeUqX3W5aKR1OFlR5d1Cw965tM1Xfx7WCXp73o
+	 pipa04hPG9Bex9cAhmbzHGk2cYcY06Vvt/EVRWefAVpMMIkQol5FIpXTd9xbVOpJ1gxZZ
+	 xztWFhp3TjlH3M451TlVSkEmJvND7NG/OdJA9VRy/h0tIw3hK0pOr8ec0G0/z6L8lwK7R
+	 RPs6h+fGtzNxf5gzv+FnMnbEwOXZ0CKQ6wO0zdptVby6Iyr2U00cVZVEZp8EpSJOUhw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 4F2F31F000C1;
-	Wed,  2 Dec 2026 03:18:58 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E2DCC1F00899;
+	Wed,  2 Dec 2026 03:18:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796181549;
-	bh=SbDenylm6hWFBj8pg5tj1Zv6noG0Vpidu5ukQwTmm8Y=;
+	s=k20260515; t=1796181566;
+	bh=+uLe/vTG5kFiF1pZ5qVil0iLyPq+MuEMM/yP03lYSxI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k4o2Z1USriHD4sso0ILMqI5splmd3jw46CQWjoaC+OSNxk2ILRFFhtdfEffCmK4AE
-	 40w5/HOHkFkRJCWD2vB9Ih31irK0ozYPb7rlqg1MfPYitR32MxfUepIfI6/djAss0U
-	 wAVvc25qxo2ww6RAHzLQAJ10uIItrlepSD+qUKOaY/rJiHsEQTGG8OngEIr7oOgqei
-	 k5tCCfHLF/LLloDfMCheJThRGFc26Qk85TpY6QHxWK/lQMZ+NNog8LU9SXyiW4kwaG
-	 IwubH1VUEdmvGsl8tr9+/kd0chr7tDkY9WYQ6M1QiexjT6OHkpqJ3qtEUllkB1dyx/
-	 Fn2db+rZD17+g==
+	b=Unc0JCvwDOOly1XjweDVg9gia5W/wv6MiG2qFIQYu7s+zXTsQBi3ND8Xv6MC2Gbc2
+	 RJxLAhxrOpUsQTufTfiFB+As0ExKOebtGhbBMu/VhSXUiumTP4zh+GAoXVXaARMKB3
+	 cvzpK31SZ6cvgJQ+CN6lTqBluSXgLWNZ8EDC4iMYWntWsqnJM0TNsEu9JVje6Mr49v
+	 GrvOX4Lweg3qxpHKRhsvrEZZuTk37+Img5Q/EP/rxfKTUJPWkJJ7XS4zwK8RpjDNgU
+	 Nehfp1rUzQlPqKKjuWxF8iYdKw2hx9jaMSZAX3/UvwPDsdZJGf+n8ysT9RO213yhpQ
+	 bZG0JAR2N/1Yg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id CDC674F20B;
-	Wed,  2 Dec 2026 03:18:57 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 78EBD4F21B;
+	Wed,  2 Dec 2026 03:18:58 +0000 (UTC)
 From: Hermes Wu via B4 Relay <devnull+Hermes.wu.ite.com.tw@kernel.org>
-Date: Wed, 02 Dec 2026 11:18:56 +0800
-Subject: [PATCH v3 2/9] media: v4l2-ctrls: add the DV RX audio type control
+Date: Wed, 02 Dec 2026 11:19:00 +0800
+Subject: [PATCH v3 6/9] media: i2c: it6625: add I2S audio capture DAI
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +83,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-upstream-it6625-alsa-i2s-v3-2-4747dd34b30c@ite.com.tw>
+Message-Id: <20261202-upstream-it6625-alsa-i2s-v3-6-4747dd34b30c@ite.com.tw>
 References: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
 In-Reply-To: <20261202-upstream-it6625-alsa-i2s-v3-0-4747dd34b30c@ite.com.tw>
 To: Hermes Wu <Hermes.Wu@ite.com.tw>, 
@@ -97,11 +97,11 @@ Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
  Liam Girdwood <lgirdwood@gmail.com>, linux-sound@vger.kernel.org, 
  linux-api@vger.kernel.org, Hermes Wu <Hermes.wu@ite.com.tw>
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181536; l=5492;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796181536; l=26017;
  i=Hermes.wu@ite.com.tw; s=20241230; h=from:subject:message-id;
- bh=BvVHfTVyfQs3FF4xyPQlxiWQD/fyeHwm+PdvWj8oY2g=;
- b=pcMPED7iM0FD73Guw3SXI7hXmLcCEnwqjj2SBgBuw4Jqwo6T3dihXb4yFKzwcfxTsr7uNsUcN
- 5kAadXqAVnKDO/srXkgsO8PqiASus5bLhb/XNi7+gw84iVZOlwwHqE+
+ bh=pjYSFhP+KPgJvlvUFw9ERQHCU73QhCEb9uINERlvDDI=;
+ b=z+1D/33ZLHQZMLbHMHO7ne3m7bqbrlG07f/odjdxdZGCqOTgeZ6D3CxScXIfvyG8bP3SSJoCl
+ pvqRhu0fc0gCC+hRfUCuFLCpBSmSuTm7sOJb04DBL/uCjoCKvDNpQ5c
 X-Developer-Key: i=Hermes.wu@ite.com.tw; a=ed25519;
  pk=qho5Dawp2WWj9CGyjtJ6/Y10xH8odjRdS6SXDaDAerU=
 X-Endpoint-Received: by B4 Relay for Hermes.wu@ite.com.tw/20241230 with
@@ -112,126 +112,787 @@ Content-Transfer-Encoding: 7bit
 
 From: Hermes Wu <Hermes.wu@ite.com.tw>
 
-An HDMI or DisplayPort receiver can pass on linear PCM, compressed audio
-in IEC 61937 format, high bit rate (HBR) compressed audio, or one bit
-(DSD) audio. Userspace capturing that audio needs to know which kind it
-is, for example to decide whether the samples can be played as PCM or
-must be passed through to a decoder.
+IT6625 and IT6626 decode the HDMI audio stream and pass it through to an
+I2S output. The bridge drives the bit and frame clocks and uses standard
+I2S framing with 16, 20 or 24 valid bits in 32-bit slots. None of this
+is host-configurable: 0x6B-0x6E only report the stream being output.
 
-Add a standard read-only menu control, V4L2_CID_DV_RX_AUDIO_TYPE, to the
-DV control class with these four values. It describes how the audio is
-carried, not the codec: the codec of compressed audio is identified by
-the IEC 61937 data.
+Register an ASoC component with one capture DAI when the device node has
+'#sound-dai-cells'. The DAI accepts only what the bridge currently
+outputs: single-stream, non-3D LPCM at 32 kHz to 192 kHz, S32_LE with the
+valid bits reported through msbits, and 2 channels per connected I2S
+data pin (from 'ite,i2s-data-lanes'), up to 8 channels. startup pins
+these values, and hw_params, prepare and the start and resume triggers
+check them again against the latest observed status.
+
+The I2S clocks are not guaranteed to keep running at a constant rate
+when audio is lost, muted or changes format. Any observed change of the
+audio status, and any status read failure, therefore stops a running
+capture with an XRUN. A paused stream whose audio changed is still
+released, and then stopped with an XRUN: refusing the release would
+leave it paused, where a blocking read waits indefinitely. Changes are
+observed on the audio-change, video-change, 5V and AV-mute events, and
+every 200 ms while a capture stream is open, to catch changes that raise
+no event.
+
+The V4L2 audio controls are updated from the same status sample. The
+bridge can report audio before the video signal is stable or the
+sampling-frequency code is valid, and may raise no further event once
+they are. After an event that leaves audio present without a valid rate,
+the status is therefore checked again every 200 ms, up to 15 times, also
+when no capture stream is open.
+
+The component is registered without devm and unregistered first in
+remove. Unregistering waits for open capture streams to be closed, so no
+DAI callback can run while the rest of the driver is torn down. Unbind
+therefore blocks while a capture stream is held open.
+
+The driver still builds without ASoC: the audio code is compiled out
+when SND_SOC is disabled.
 
 Signed-off-by: Hermes Wu <Hermes.wu@ite.com.tw>
 ---
- .../userspace-api/media/v4l/ext-ctrls-dv.rst       | 25 ++++++++++++++++++++++
- drivers/media/v4l2-core/v4l2-ctrls-defs.c          | 12 +++++++++++
- include/uapi/linux/v4l2-controls.h                 |  7 ++++++
- 3 files changed, 44 insertions(+)
+ drivers/media/i2c/Kconfig  |   1 +
+ drivers/media/i2c/it6625.c | 613 +++++++++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 599 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst b/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
-index 17e18bf6536c4b60caedea57df20a56d33a036fa..2f3bb5d20bb7055905f37999c8ecce39d2e8db82 100644
---- a/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
-+++ b/Documentation/userspace-api/media/v4l/ext-ctrls-dv.rst
-@@ -169,3 +169,28 @@ enum v4l2_dv_it_content_type -
- ``V4L2_CID_DV_RX_AUDIO_PRESENT (boolean)``
-     Detects whether the receiver receives audio from the source. This
-     read-only control is applicable to HDMI and DisplayPort connectors.
+diff --git a/drivers/media/i2c/Kconfig b/drivers/media/i2c/Kconfig
+index 162b8ea02601893a54541d9714453ded1d73b89a..80b6a2850b819cf41fd44386e04f194ec1e53cfc 100644
+--- a/drivers/media/i2c/Kconfig
++++ b/drivers/media/i2c/Kconfig
+@@ -1402,6 +1402,7 @@ config VIDEO_IT6625
+ 	tristate "IT6625 HDMI to MIPI CSI bridge"
+ 	depends on VIDEO_DEV && I2C
+ 	depends on OF
++	depends on SND_SOC || !SND_SOC
+ 	select CEC_CORE
+ 	select HDMI
+ 	select MEDIA_CONTROLLER
+diff --git a/drivers/media/i2c/it6625.c b/drivers/media/i2c/it6625.c
+index 6ff5a5574b379c217138500887a041563158845a..5cb8b15ea8f7024ae4c463b045bca3edd902326a 100644
+--- a/drivers/media/i2c/it6625.c
++++ b/drivers/media/i2c/it6625.c
+@@ -30,6 +30,9 @@
+ #include <media/v4l2-dv-timings.h>
+ #include <media/v4l2-event.h>
+ #include <media/v4l2-fwnode.h>
++#include <sound/pcm.h>
++#include <sound/pcm_params.h>
++#include <sound/soc.h>
+ #include <uapi/linux/it6625.h>
+ 
+ static int debug;
+@@ -112,6 +115,15 @@ MODULE_PARM_DESC(debug, "debug level (0-3)");
+ 
+ #define AUDIO_INFO_LEN 4
+ 
++/* I2S capture DAI */
++#define IT6625_AUDIO_MAX_LANES 8
++#define IT6625_AUDIO_MAX_CHANNELS 8
++#define IT6625_AUDIO_MAX_RATE 192000
++/* status re-check period while a capture stream is open */
++#define IT6625_AUDIO_REFRESH_MS 200
++/* re-checks after an event that left present audio without a valid rate */
++#define IT6625_AUDIO_SETTLE_POLLS 15
 +
-+``V4L2_CID_DV_RX_AUDIO_TYPE``
-+    (enum)
+ #define REG_IF_LATCH_HB 0x6F
+ #define REG_IF_DATA 0x70
+ #define REG_EMP_DATA 0xA0
+@@ -348,6 +360,35 @@ struct it6625 {
+ 	int if_snapshot_err;
+ 	/* set just before complete(), to disambiguate timeout vs. capture */
+ 	bool if_snapshot_done;
 +
-+enum v4l2_dv_rx_audio_type -
-+    Reads how the source sends the audio that the receiver receives. It
-+    describes the kind of audio stream, not the codec of compressed
-+    audio. The value is only meaningful while
-+    ``V4L2_CID_DV_RX_AUDIO_PRESENT`` is set. This read-only control is
-+    applicable to HDMI and DisplayPort connectors. Possible values are:
++	/*
++	 * ASoC capture DAI state. audio is written with both it6625_lock and
++	 * audio_lock held, so either one is enough to read it. Everything
++	 * else below is protected by audio_lock, which is taken with
++	 * spin_lock_irqsave() because .trigger runs in atomic context. It is
++	 * never held across I2C, V4L2 control, ALSA core or work-sync calls.
++	 */
++	spinlock_t audio_lock;
++	/* last published audio status sample */
++	struct it6625_audio_info audio;
++	/* bumped on any observed audio status change and on read failures */
++	u32 audio_gen;
++	/* the open capture stream, or NULL */
++	struct snd_pcm_substream *audio_substream;
++	/* audio_gen and stream accepted by the open capture stream */
++	u32 audio_accepted_gen;
++	struct it6625_audio_stream audio_accepted;
++	bool audio_running;
++	/* stream shutdown in progress: queue no new work */
++	bool audio_block;
++	/* refresh work runs left to follow a rate that is still settling */
++	unsigned int audio_settle_polls;
++	/* component registered by probe, unregistered first in remove */
++	bool audio_registered;
++	/* number of connected I2S data pins, from ite,i2s-data-lanes */
++	u8 audio_lanes;
++	struct work_struct audio_xrun_work;
++	struct delayed_work audio_refresh_work;
+ };
+ 
+ /*
+@@ -969,21 +1010,132 @@ static int it6625_s_ctrl_detect_hdmi_5v(struct v4l2_subdev *sd)
+ 				hdmi_5v_power_present(it6625));
+ }
+ 
++static bool it6625_audio_stream_equal(const struct it6625_audio_stream *a,
++				      const struct it6625_audio_stream *b)
++{
++	return a->fs_code == b->fs_code &&
++	       a->channels == b->channels &&
++	       a->type == b->type &&
++	       a->multi_stream == b->multi_stream &&
++	       a->is_3d == b->is_3d &&
++	       a->i2s_wl == b->i2s_wl &&
++	       a->out_if == b->out_if;
++}
 +
-+.. flat-table::
-+    :header-rows:  0
-+    :stub-columns: 0
++/*
++ * Any change of the status bits or of the stream description, and every
++ * read failure, invalidates an accepted capture stream: the I2S clocks are
++ * not guaranteed to keep running at one rate across such a change.
++ */
++static bool it6625_audio_changed(const struct it6625_audio_info *old,
++				 const struct it6625_audio_info *new)
++{
++	return !new->read_ok ||
++	       new->read_ok != old->read_ok ||
++	       new->vid_stable != old->vid_stable ||
++	       new->present != old->present ||
++	       new->avmute != old->avmute ||
++	       !it6625_audio_stream_equal(&new->stream, &old->stream);
++}
 +
-+    * - ``V4L2_DV_RX_AUDIO_TYPE_LPCM``
-+      - Linear PCM audio.
-+    * - ``V4L2_DV_RX_AUDIO_TYPE_IEC61937``
-+      - Compressed audio carried as IEC 61937 data, for example AC-3 or
-+	DTS. The codec is identified by the IEC 61937 data itself.
-+    * - ``V4L2_DV_RX_AUDIO_TYPE_HBR``
-+      - High bit rate compressed audio, carried as IEC 61937 data in HDMI
-+	High Bit Rate audio packets.
-+    * - ``V4L2_DV_RX_AUDIO_TYPE_ONE_BIT``
-+      - One bit audio (DSD).
-diff --git a/drivers/media/v4l2-core/v4l2-ctrls-defs.c b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
-index 579b2d297cc8246dddb4e8d4ab74aed1e6084744..05e8e781d964c488f3f8ce941c10b8474609e86f 100644
---- a/drivers/media/v4l2-core/v4l2-ctrls-defs.c
-+++ b/drivers/media/v4l2-core/v4l2-ctrls-defs.c
-@@ -491,6 +491,13 @@ const char * const *v4l2_ctrl_get_menu(u32 id)
- 		"No IT Content",
- 		NULL,
++/*
++ * Sample the audio status and publish it. The read and the publication
++ * both happen under it6625_lock, so concurrent refreshes cannot publish
++ * out of order.
++ */
++static void it6625_audio_refresh(struct it6625 *it6625)
++{
++	struct it6625_audio_info info;
++	unsigned long flags;
++
++	guard(mutex)(&it6625->it6625_lock);
++
++	/* keep the last stream description if audio is absent */
++	info = it6625->audio;
++	it6625_read_audio_info(it6625, &info);
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	if (it6625_audio_changed(&it6625->audio, &info)) {
++		it6625->audio_gen++;
++		if (it6625->audio_substream && it6625->audio_running &&
++		    !it6625->audio_block)
++			schedule_work(&it6625->audio_xrun_work);
++	}
++	it6625->audio = info;
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++}
++
++/*
++ * Selecting the published sample and writing both controls happen under
++ * the control handler lock, so a stale sample never overwrites a newer one.
++ */
++static int it6625_audio_update_ctrls(struct it6625 *it6625)
++{
++	struct it6625_audio_info info;
++	unsigned long flags;
++	int ret;
++
++	v4l2_ctrl_lock(it6625->ctrl_audio_present);
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	info = it6625->audio;
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++
++	ret = __v4l2_ctrl_s_ctrl(it6625->ctrl_audio_sampling_rate,
++				 it6625_audio_info_rate(&info));
++	if (!ret)
++		ret = __v4l2_ctrl_s_ctrl(it6625->ctrl_audio_present,
++					 info.present);
++
++	v4l2_ctrl_unlock(it6625->ctrl_audio_present);
++
++	return ret;
++}
++
+ static int it6625_s_ctrl_audio(struct v4l2_subdev *sd)
+ {
+ 	struct it6625 *it6625 = sd_to_6625(sd);
+-	struct it6625_audio_info info = {};
++
++	it6625_audio_refresh(it6625);
++
++	return it6625_audio_update_ctrls(it6625);
++}
++
++/* audio is present but its rate is not valid yet. Caller holds audio_lock. */
++static bool it6625_audio_settling(struct it6625 *it6625)
++{
++	lockdep_assert_held(&it6625->audio_lock);
++
++	return it6625->audio.read_ok && it6625->audio.present &&
++	       !it6625_audio_info_rate(&it6625->audio);
++}
++
++/*
++ * Update the audio controls on a status event. The chip can report audio
++ * present before the video is stable or the sampling-frequency code is
++ * valid, and may raise no further interrupt once they settle, so keep
++ * re-checking for a while in that case.
++ */
++static int it6625_audio_event(struct it6625 *it6625)
++{
++	unsigned long flags;
+ 	int ret;
+ 
+-	scoped_guard(mutex, &it6625->it6625_lock)
+-		it6625_read_audio_info(it6625, &info);
++	ret = it6625_s_ctrl_audio(&it6625->sd);
+ 
+-	ret = v4l2_ctrl_s_ctrl(it6625->ctrl_audio_sampling_rate,
+-			       it6625_audio_info_rate(&info));
+-	if (ret)
+-		return ret;
++	/*
++	 * Load the budget and queue the work in one section, so the work
++	 * can't be queued again after it has used up the budget.
++	 */
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	if (it6625_audio_settling(it6625)) {
++		it6625->audio_settle_polls = IT6625_AUDIO_SETTLE_POLLS;
++		schedule_delayed_work(&it6625->audio_refresh_work,
++				      msecs_to_jiffies(IT6625_AUDIO_REFRESH_MS));
++	}
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
+ 
+-	return v4l2_ctrl_s_ctrl(it6625->ctrl_audio_present, info.present);
++	return ret;
+ }
+ 
+ static int it6625_v4l2_sd_ctrl_update(struct v4l2_subdev *sd)
+@@ -994,7 +1146,7 @@ static int it6625_v4l2_sd_ctrl_update(struct v4l2_subdev *sd)
+ 	if (ret)
+ 		return ret;
+ 
+-	return it6625_s_ctrl_audio(sd);
++	return it6625_audio_event(sd_to_6625(sd));
+ }
+ 
+ static int it6625_enable_stream_locked(struct it6625 *it6625, bool enable)
+@@ -1227,6 +1379,9 @@ static void it6625_irq_format_change(struct it6625 *it6625)
  	};
-+	static const char * const dv_rx_audio_type[] = {
-+		"LPCM",
-+		"IEC 61937",
-+		"High Bit Rate",
-+		"One Bit",
-+		NULL,
-+	};
- 	static const char * const detect_md_mode[] = {
- 		"Disabled",
- 		"Global",
-@@ -722,6 +729,8 @@ const char * const *v4l2_ctrl_get_menu(u32 id)
- 	case V4L2_CID_DV_TX_IT_CONTENT_TYPE:
- 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:
- 		return dv_it_content_type;
-+	case V4L2_CID_DV_RX_AUDIO_TYPE:
-+		return dv_rx_audio_type;
- 	case V4L2_CID_DETECT_MD_MODE:
- 		return detect_md_mode;
- 	case V4L2_CID_MPEG_VIDEO_HEVC_PROFILE:
-@@ -1182,6 +1191,7 @@ const char *v4l2_ctrl_get_name(u32 id)
- 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:	return "Rx IT Content Type";
- 	case V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE: return "Rx Audio Sampling Rate";
- 	case V4L2_CID_DV_RX_AUDIO_PRESENT:	return "Rx Audio Present";
-+	case V4L2_CID_DV_RX_AUDIO_TYPE:	return "Rx Audio Type";
+ 	int ret;
  
- 	case V4L2_CID_FM_RX_CLASS:		return "FM Radio Receiver Controls";
- 	case V4L2_CID_TUNE_DEEMPHASIS:		return "De-Emphasis";
-@@ -1407,6 +1417,7 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
- 	case V4L2_CID_DV_TX_IT_CONTENT_TYPE:
- 	case V4L2_CID_DV_RX_RGB_RANGE:
- 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:
-+	case V4L2_CID_DV_RX_AUDIO_TYPE:
- 	case V4L2_CID_TEST_PATTERN:
- 	case V4L2_CID_DEINTERLACING_MODE:
- 	case V4L2_CID_TUNE_DEEMPHASIS:
-@@ -1687,6 +1698,7 @@ void v4l2_ctrl_fill(u32 id, const char **name, enum v4l2_ctrl_type *type,
- 	case V4L2_CID_DV_RX_IT_CONTENT_TYPE:
- 	case V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE:
- 	case V4L2_CID_DV_RX_AUDIO_PRESENT:
-+	case V4L2_CID_DV_RX_AUDIO_TYPE:
- 	case V4L2_CID_RDS_RX_PTY:
- 	case V4L2_CID_RDS_RX_PS_NAME:
- 	case V4L2_CID_RDS_RX_RADIO_TEXT:
-diff --git a/include/uapi/linux/v4l2-controls.h b/include/uapi/linux/v4l2-controls.h
-index 52124b7acdeab787978029aa49ea75d0ad4cc534..942a1df3057e3e49c9111f6a27ec1883d964bf64 100644
---- a/include/uapi/linux/v4l2-controls.h
-+++ b/include/uapi/linux/v4l2-controls.h
-@@ -1303,6 +1303,13 @@ enum v4l2_dv_it_content_type {
- #define V4L2_CID_DV_RX_IT_CONTENT_TYPE		(V4L2_CID_DV_CLASS_BASE + 102)
- #define V4L2_CID_DV_RX_AUDIO_SAMPLING_RATE	(V4L2_CID_DV_CLASS_BASE + 103)
- #define V4L2_CID_DV_RX_AUDIO_PRESENT		(V4L2_CID_DV_CLASS_BASE + 104)
-+#define V4L2_CID_DV_RX_AUDIO_TYPE		(V4L2_CID_DV_CLASS_BASE + 105)
-+enum v4l2_dv_rx_audio_type {
-+	V4L2_DV_RX_AUDIO_TYPE_LPCM	= 0,
-+	V4L2_DV_RX_AUDIO_TYPE_IEC61937	= 1,
-+	V4L2_DV_RX_AUDIO_TYPE_HBR	= 2,
-+	V4L2_DV_RX_AUDIO_TYPE_ONE_BIT	= 3,
++	/* the audio rate is only valid while the video is stable */
++	it6625_audio_event(it6625);
++
+ 	if (no_signal(it6625)) {
+ 		if (sd->devnode)
+ 			v4l2_subdev_notify_event(sd, &it6625_ev_fmt);
+@@ -1245,7 +1400,7 @@ static void it6625_irq_format_change(struct it6625 *it6625)
+ 
+ static void it6625_irq_hdmi_audio_change(struct it6625 *it6625)
+ {
+-	it6625_s_ctrl_audio(&it6625->sd);
++	it6625_audio_event(it6625);
+ }
+ 
+ static void it6625_get_timings(struct it6625 *it6625,
+@@ -1318,11 +1473,13 @@ static void it6625_irq_avmute_change(struct it6625 *it6625)
+ 	u8 avmute;
+ 
+ 	val = it6625_read_byte(it6625, REG_RX_STATUS);
+-	if (val < 0)
+-		return;
++	if (val >= 0) {
++		avmute = (val & B_RX_AVMUTE) ? 1 : 0;
++		v4l2_info(sd, "AVMute change to %d", avmute);
++	}
+ 
+-	avmute = (val & B_RX_AVMUTE) ? 1 : 0;
+-	v4l2_info(sd, "AVMute change to %d", avmute);
++	/* AV mute makes the audio unusable for capture */
++	it6625_audio_event(it6625);
+ }
+ 
+ static void it6625_dispatch_int_status1(struct it6625 *it6625, int int_sts1)
+@@ -2008,6 +2165,373 @@ static int it6625_v4l2_init_controls(struct v4l2_subdev *sd)
+ 	return 0;
+ }
+ 
++/*
++ * I2S capture DAI. The firmware decodes the HDMI audio stream and passes it
++ * through to the I2S output, which it drives as bit and frame clock
++ * provider: standard I2S framing, 16/20/24-bit data in 32-bit slots. None of
++ * this is configurable, so the DAI only accepts streams matching the
++ * currently observed audio and stops a running capture when that changes.
++ */
++
++/* valid bits per 32-bit slot, 0 if unsupported */
++static unsigned int it6625_audio_wl_bits(u8 i2s_wl)
++{
++	switch (i2s_wl) {
++	case I2S_WL_16BIT:
++		return 16;
++	case I2S_WL_20BIT:
++		return 20;
++	case I2S_WL_24BIT:
++		return 24;
++	default:
++		return 0;
++	}
++}
++
++static unsigned int it6625_audio_max_channels(const struct it6625 *it6625)
++{
++	return min(2U * it6625->audio_lanes, IT6625_AUDIO_MAX_CHANNELS);
++}
++
++/* can this audio status be captured? Pure check, callable in atomic context. */
++static int it6625_audio_check(const struct it6625 *it6625,
++			      const struct it6625_audio_info *info)
++{
++	const struct it6625_audio_stream *s = &info->stream;
++	u32 rate = it6625_audio_fs_to_rate(s->fs_code);
++
++	if (!info->read_ok || !info->vid_stable || !info->present ||
++	    info->avmute)
++		return -ENODEV;
++
++	if (s->out_if != AUD_OUT_IF_I2S || s->type != AUD_TYPE_LPCM ||
++	    s->multi_stream || s->is_3d)
++		return -ENODEV;
++
++	if (!rate || rate > IT6625_AUDIO_MAX_RATE)
++		return -ENODEV;
++
++	if (s->channels < 2 || s->channels % 2 ||
++	    s->channels > it6625_audio_max_channels(it6625))
++		return -ENODEV;
++
++	if (!it6625_audio_wl_bits(s->i2s_wl))
++		return -ENODEV;
++
++	return 0;
++}
++
++/* is the accepted stream still current? Caller holds audio_lock. */
++static int it6625_audio_validate_locked(struct it6625 *it6625)
++{
++	lockdep_assert_held(&it6625->audio_lock);
++
++	if (it6625->audio_gen != it6625->audio_accepted_gen)
++		return -EPIPE;
++
++	return it6625_audio_check(it6625, &it6625->audio);
++}
++
++static void it6625_audio_xrun_work(struct work_struct *work)
++{
++	struct it6625 *it6625 = container_of(work, struct it6625,
++					     audio_xrun_work);
++	struct snd_pcm_substream *substream = NULL;
++	unsigned long flags;
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	if (!it6625->audio_block)
++		substream = it6625->audio_substream;
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++
++	/* .shutdown drains this work before the substream goes away */
++	if (IS_ENABLED(CONFIG_SND_SOC) && substream)
++		snd_pcm_stop_xrun(substream);
++}
++
++/*
++ * Catch persistent audio changes that raise no interrupt while a capture
++ * stream is open, and follow a rate that is still settling after an event
++ * for at most IT6625_AUDIO_SETTLE_POLLS runs.
++ */
++static void it6625_audio_refresh_work(struct work_struct *work)
++{
++	struct it6625 *it6625 = container_of(to_delayed_work(work),
++					     struct it6625, audio_refresh_work);
++	unsigned long flags;
++	bool rearm;
++
++	it6625_s_ctrl_audio(&it6625->sd);
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	/* every run uses up one re-check of a settle budget */
++	if (it6625->audio_settle_polls)
++		it6625->audio_settle_polls--;
++	rearm = (it6625->audio_substream && !it6625->audio_block) ||
++		(it6625->audio_settle_polls && it6625_audio_settling(it6625));
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++
++	if (rearm)
++		schedule_delayed_work(&it6625->audio_refresh_work,
++				      msecs_to_jiffies(IT6625_AUDIO_REFRESH_MS));
++}
++
++static struct it6625 *dai_to_6625(struct snd_soc_dai *dai)
++{
++	/* the I2C client data is the V4L2 subdev */
++	return sd_to_6625(snd_soc_dai_get_drvdata(dai));
++}
++
++static int it6625_dai_startup(struct snd_pcm_substream *substream,
++			      struct snd_soc_dai *dai)
++{
++	struct it6625 *it6625 = dai_to_6625(dai);
++	struct snd_pcm_runtime *runtime = substream->runtime;
++	struct it6625_audio_info info;
++	unsigned long flags;
++	u32 gen;
++	int ret;
++
++	it6625_s_ctrl_audio(&it6625->sd);
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	if (it6625->audio_substream || it6625->audio_block)
++		ret = -EBUSY;
++	else
++		ret = it6625_audio_check(it6625, &it6625->audio);
++	info = it6625->audio;
++	gen = it6625->audio_gen;
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++	if (ret)
++		return ret;
++
++	ret = snd_pcm_hw_constraint_single(runtime, SNDRV_PCM_HW_PARAM_RATE,
++					   it6625_audio_fs_to_rate(info.stream.fs_code));
++	if (ret < 0)
++		return ret;
++
++	ret = snd_pcm_hw_constraint_single(runtime, SNDRV_PCM_HW_PARAM_CHANNELS,
++					   info.stream.channels);
++	if (ret < 0)
++		return ret;
++
++	ret = snd_pcm_hw_constraint_mask64(runtime, SNDRV_PCM_HW_PARAM_FORMAT,
++					   SNDRV_PCM_FMTBIT_S32_LE);
++	if (ret < 0)
++		return ret;
++
++	ret = snd_pcm_hw_constraint_msbits(runtime, 0, 32,
++					   it6625_audio_wl_bits(info.stream.i2s_wl));
++	if (ret < 0)
++		return ret;
++
++	/* recheck: the status may have changed while installing constraints */
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	if (it6625->audio_substream || it6625->audio_block)
++		ret = -EBUSY;
++	else if (it6625->audio_gen != gen)
++		ret = -EPIPE;
++	else
++		ret = it6625_audio_check(it6625, &it6625->audio);
++	if (!ret) {
++		it6625->audio_substream = substream;
++		it6625->audio_accepted = info.stream;
++		it6625->audio_accepted_gen = gen;
++		it6625->audio_running = false;
++	}
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++	if (ret)
++		return ret;
++
++	schedule_delayed_work(&it6625->audio_refresh_work,
++			      msecs_to_jiffies(IT6625_AUDIO_REFRESH_MS));
++
++	return 0;
++}
++
++/* also called on rollback after a successful .startup */
++static void it6625_dai_shutdown(struct snd_pcm_substream *substream,
++				struct snd_soc_dai *dai)
++{
++	struct it6625 *it6625 = dai_to_6625(dai);
++	unsigned long flags;
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	it6625->audio_block = true;
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++
++	cancel_delayed_work_sync(&it6625->audio_refresh_work);
++	cancel_work_sync(&it6625->audio_xrun_work);
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	it6625->audio_substream = NULL;
++	it6625->audio_running = false;
++	it6625->audio_block = false;
++	/* the cancel above also stopped a rate that is still settling */
++	if (it6625->audio_settle_polls && it6625_audio_settling(it6625))
++		schedule_delayed_work(&it6625->audio_refresh_work,
++				      msecs_to_jiffies(IT6625_AUDIO_REFRESH_MS));
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++}
++
++static int it6625_dai_set_fmt(struct snd_soc_dai *dai, unsigned int fmt)
++{
++	if ((fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK) != SND_SOC_DAIFMT_CBP_CFP ||
++	    (fmt & SND_SOC_DAIFMT_FORMAT_MASK) != SND_SOC_DAIFMT_I2S ||
++	    (fmt & SND_SOC_DAIFMT_INV_MASK) != SND_SOC_DAIFMT_NB_NF)
++		return -EINVAL;
++
++	return 0;
++}
++
++static int it6625_dai_hw_params(struct snd_pcm_substream *substream,
++				struct snd_pcm_hw_params *params,
++				struct snd_soc_dai *dai)
++{
++	struct it6625 *it6625 = dai_to_6625(dai);
++	const struct it6625_audio_stream *s;
++	unsigned long flags;
++	int ret;
++
++	it6625_s_ctrl_audio(&it6625->sd);
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	ret = it6625_audio_validate_locked(it6625);
++	s = &it6625->audio_accepted;
++	if (!ret &&
++	    (params_rate(params) != it6625_audio_fs_to_rate(s->fs_code) ||
++	     params_channels(params) != s->channels ||
++	     params_format(params) != SNDRV_PCM_FORMAT_S32_LE))
++		ret = -EINVAL;
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++
++	return ret;
++}
++
++static int it6625_dai_prepare(struct snd_pcm_substream *substream,
++			      struct snd_soc_dai *dai)
++{
++	struct it6625 *it6625 = dai_to_6625(dai);
++	unsigned long flags;
++	int ret;
++
++	it6625_s_ctrl_audio(&it6625->sd);
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	ret = it6625_audio_validate_locked(it6625);
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++
++	return ret;
++}
++
++/*
++ * Atomic: only the published status is consulted. A loss that no refresh
++ * has observed yet is handled by the refresh that observes it.
++ */
++static int it6625_dai_trigger(struct snd_pcm_substream *substream, int cmd,
++			      struct snd_soc_dai *dai)
++{
++	struct it6625 *it6625 = dai_to_6625(dai);
++	unsigned long flags;
++	int ret = 0;
++
++	spin_lock_irqsave(&it6625->audio_lock, flags);
++	switch (cmd) {
++	case SNDRV_PCM_TRIGGER_START:
++	case SNDRV_PCM_TRIGGER_RESUME:
++		ret = it6625_audio_validate_locked(it6625);
++		if (!ret)
++			it6625->audio_running = true;
++		break;
++	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
++		/*
++		 * A refused release would leave the stream paused, and a
++		 * blocking read on a paused stream never returns. If the
++		 * stream became stale while paused, release it and stop it
++		 * with an XRUN instead.
++		 */
++		it6625->audio_running = true;
++		if (it6625_audio_validate_locked(it6625) &&
++		    it6625->audio_substream && !it6625->audio_block)
++			schedule_work(&it6625->audio_xrun_work);
++		break;
++	case SNDRV_PCM_TRIGGER_STOP:
++	case SNDRV_PCM_TRIGGER_SUSPEND:
++	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
++		it6625->audio_running = false;
++		break;
++	default:
++		ret = -EINVAL;
++		break;
++	}
++	spin_unlock_irqrestore(&it6625->audio_lock, flags);
++
++	return ret;
++}
++
++static const struct snd_soc_dai_ops it6625_dai_ops = {
++	.startup = it6625_dai_startup,
++	.shutdown = it6625_dai_shutdown,
++	.set_fmt = it6625_dai_set_fmt,
++	.hw_params = it6625_dai_hw_params,
++	.prepare = it6625_dai_prepare,
++	.trigger = it6625_dai_trigger,
 +};
++
++static struct snd_soc_dai_driver it6625_dai = {
++	.name = "it6625-i2s",
++	.capture = {
++		.stream_name = "Capture",
++		.channels_min = 2,
++		.channels_max = IT6625_AUDIO_MAX_CHANNELS,
++		.rates = SNDRV_PCM_RATE_32000 | SNDRV_PCM_RATE_44100 |
++			 SNDRV_PCM_RATE_48000 | SNDRV_PCM_RATE_64000 |
++			 SNDRV_PCM_RATE_88200 | SNDRV_PCM_RATE_96000 |
++			 SNDRV_PCM_RATE_128000 | SNDRV_PCM_RATE_176400 |
++			 SNDRV_PCM_RATE_192000,
++		.formats = SNDRV_PCM_FMTBIT_S32_LE,
++	},
++	.ops = &it6625_dai_ops,
++};
++
++static const struct snd_soc_component_driver it6625_component = {
++	.name = "it6625",
++	.endianness = 1,
++};
++
++/*
++ * Registered without devm so that remove can unregister it first: that
++ * waits until every open capture stream is closed, so no DAI callback
++ * runs once the driver starts tearing down.
++ */
++static int it6625_audio_register(struct it6625 *it6625)
++{
++	int err;
++
++	if (!IS_ENABLED(CONFIG_SND_SOC) ||
++	    !of_property_present(it6625->dev->of_node, "#sound-dai-cells"))
++		return 0;
++
++	err = snd_soc_register_component(it6625->dev, &it6625_component,
++					 &it6625_dai, 1);
++	if (err)
++		return dev_err_probe(it6625->dev, err,
++				     "failed to register audio DAI");
++
++	it6625->audio_registered = true;
++
++	return 0;
++}
++
++static void it6625_audio_unregister(struct it6625 *it6625)
++{
++	if (IS_ENABLED(CONFIG_SND_SOC) && it6625->audio_registered)
++		snd_soc_unregister_component(it6625->dev);
++
++	disable_delayed_work_sync(&it6625->audio_refresh_work);
++	disable_work_sync(&it6625->audio_xrun_work);
++}
++
+ static void it6625_regdump_print(struct seq_file *s, const u8 *reg_buf)
+ {
+ 	seq_puts(s, "     0x00 0x01 0x02 0x03 0x04 0x05 0x06 0x07 0x08 0x09 0x0A 0x0B 0x0C 0x0D 0x0E 0x0F\n");
+@@ -2274,9 +2798,49 @@ static int it6625_parse_endpoint(struct it6625 *it6625)
+ 	return ret;
+ }
  
- #define V4L2_CID_FM_RX_CLASS_BASE		(V4L2_CTRL_CLASS_FM_RX | 0x900)
- #define V4L2_CID_FM_RX_CLASS			(V4L2_CTRL_CLASS_FM_RX | 1)
++static int it6625_parse_audio(struct it6625 *it6625)
++{
++	struct device *dev = it6625->dev;
++	struct device_node *np = dev->of_node;
++	u32 lanes[IT6625_AUDIO_MAX_LANES];
++	int count, ret;
++
++	it6625->audio_lanes = 1;
++
++	if (!of_property_present(np, "ite,i2s-data-lanes"))
++		return 0;
++
++	count = of_property_count_u32_elems(np, "ite,i2s-data-lanes");
++	if (count < 1 || count > IT6625_AUDIO_MAX_LANES)
++		return dev_err_probe(dev, -EINVAL,
++				     "ite,i2s-data-lanes needs 1 to %u entries",
++				     IT6625_AUDIO_MAX_LANES);
++
++	ret = of_property_read_u32_array(np, "ite,i2s-data-lanes", lanes, count);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to read ite,i2s-data-lanes");
++
++	/* channel-pair to data-pin mapping is not supported yet */
++	for (unsigned int i = 0; i < count; i++) {
++		if (lanes[i] != i)
++			return dev_err_probe(dev, -EINVAL,
++					     "ite,i2s-data-lanes must be <0 1 ... n-1>");
++	}
++
++	it6625->audio_lanes = count;
++
++	return 0;
++}
++
+ static int it6625_parse_dt(struct it6625 *it6625)
+ {
+-	return it6625_parse_endpoint(it6625);
++	int ret;
++
++	ret = it6625_parse_endpoint(it6625);
++	if (ret)
++		return ret;
++
++	return it6625_parse_audio(it6625);
+ }
+ 
+ static int it6625_check_device(struct it6625 *it6625)
+@@ -2350,6 +2914,9 @@ static int it6625_probe(struct i2c_client *client)
+ 	init_completion(&it6625->if_latched);
+ 	INIT_DELAYED_WORK(&it6625->hpd_delayed_work, it6625_hpd_delayed_work);
+ 	INIT_WORK(&it6625->polling_work, it6625_polling_work);
++	spin_lock_init(&it6625->audio_lock);
++	INIT_WORK(&it6625->audio_xrun_work, it6625_audio_xrun_work);
++	INIT_DELAYED_WORK(&it6625->audio_refresh_work, it6625_audio_refresh_work);
+ 
+ 	if (client->irq) {
+ 		err = devm_request_threaded_irq(&client->dev, client->irq,
+@@ -2434,6 +3001,13 @@ static int it6625_probe(struct i2c_client *client)
+ 		goto err_clean_debugfs;
+ 	}
+ 
++	/* may bind a waiting sound card, so everything must be set up */
++	err = it6625_audio_register(it6625);
++	if (err) {
++		v4l2_async_unregister_subdev(sd);
++		goto err_clean_debugfs;
++	}
++
+ 	if (client->irq)
+ 		enable_irq(client->irq);
+ 	else
+@@ -2442,6 +3016,12 @@ static int it6625_probe(struct i2c_client *client)
+ 	return 0;
+ 
+ err_clean_debugfs:
++	/*
++	 * Events dispatched by the probe control update or a debugfs reader
++	 * may have queued it. Disable rather than cancel it: a reader still
++	 * running until the debugfs removal below must not queue it again.
++	 */
++	disable_delayed_work_sync(&it6625->audio_refresh_work);
+ 	v4l2_debugfs_if_free(it6625->infoframes);
+ 	debugfs_remove_recursive(it6625->debugfs_dir);
+ 	cec_unregister_adapter(it6625->cec_adap);
+@@ -2469,6 +3049,9 @@ static void it6625_remove(struct i2c_client *client)
+ 	struct v4l2_subdev *sd = i2c_get_clientdata(client);
+ 	struct it6625 *it6625 = sd_to_6625(sd);
+ 
++	/* first: waits for open capture streams to close */
++	it6625_audio_unregister(it6625);
++
+ 	v4l2_debugfs_if_free(it6625->infoframes);
+ 
+ 	if (client->irq)
 
 -- 
 2.34.1
