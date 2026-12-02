@@ -1,57 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212930;
-	b=KxBXxXQ/+rj3149TOSgJ6ppWmZzmoYCah43IZr17qZXh1Lu1zu9a1ZlNX6kWcfGmDWax
-	 ElP2e47zDr2lm2wyH1rPyMB8K38e7Tsl1U9XY5nKIOa1B+XS/IHS42cMiMCjdgmGVqqZi
-	 KgDOzkaPTs4YEFqTgSss1ZSzSCqBNaX5vtb6R4deQdu43FY7WhflZtNTn1KSWki+29I0s
-	 4rbWNbH12Z9JhIu+T0+CalLEepCyZ8WG2iAKrI/0yGasRfGtoSLICdIjYadQyP5tkMFoJ
-	 OOvB8Dror3U7RbVDcAjsxSEhLnFbJm/q0i0qwkV2efb/QCxFzzyBx02tMC4RvZ+mw5Q==
+	t=1796212939;
+	b=SOOP6bQgTGUhh2wK636cuExxrWaBjDeXKmmyfNt82wmNSNvLceNxaTAXEBJYwIbSuEw8
+	 lw4P7Cwex0IJ/vOswWYJJr97DX7IVGqlZKzErTKC9SILAIt6+0SPI1wkkXdnz0w4twusI
+	 SxSUqmvnuAg5R2piLRO9t6bdgkQSIQ9oKTUVlUq0WaQ0VcXk5GBjLvUlyw3cocJBveIi2
+	 GZk6PXMD46aIMfcy/6VPbb1+D8aWn4HFIF1m8vNuvtqkNKUB+Afr7e1wzibG2vDjuM+6c
+	 R4428L2ocVMRTRBMbdTspwE82TL5FZl5VfIL2WpY8n0TQVFsa7o3Gvq0GUKSLTDRIsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212930;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=ge3H/+/UrSWO/nc3aYOCvWic45oO6mm7JagOhGpSddM=;
-	b=bBbzqQYuPeHTaB0M9SQe4zNdPpNodMSGoUIdhuI8Cjwu4jh5T5qdD71p9fBs2dbTtdWm
-	 KbHNkuGu2W5rskPYaK2mC7w07g9sEDLjohcAgU4WQ46nCbY+/ulJc5kK4xvMwLgOD5/Ws
-	 ff2mt6Y4JPPNIk3RWsU1ctVQAKIhZUdJoCmxBvqy0gLSOKwh3zFs2vq6Zf3kEfB7ZmTpL
-	 XhLZGxpqsWO2xGnU8u5lcffo4/wl9gi7iyqrnllLIpxBqYMpf5nsHyhiSogo+5d9RCZeV
-	 aVIZnudWtDBMNhZUyKZNRqBNRQIsCo0SaCBxvAMuHGrfqycnlx6iK0M8fmy8y0RSyaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212939;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=pk9AOllbShKb11u5q6IZMYeBOuHUm1ZHlkEj5zW8fkc=;
+	b=0/8QAViE8hnC4WF5ImH171v/egnWEhCzDfuCo1FaT4b7SiK9M+2k15LWSwOGBHVTUaKV
+	 hpuIpvIxFF7A3R5I7CiDYb2EXF7kvh0JwFVALnbhlQDA+2T5JoxQf8yzW1rrC6d1n2VeR
+	 pDqIlDUhlySK7UKoZPVXBUA5+ZpIOOt+qXnbKcnNERjBzzsvjA3MTBUXgQMXmm0HW+7w7
+	 ovXqlDw4Kh8eEqmG3cK0/kMCdI854rKsUcxsl6c4AQ2stny9xa9f8dPUVynliRvfbJcSW
+	 4dIZwApSE+//ks4gtE94VqxLg8gfuUiJZ3FjpwPAptjcyoNQREvkdV0MvWw+2U4sDFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvqZlACU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYe+zUUv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F183606A687;
-	Wed,  2 Dec 2026 12:02:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DE1D606A680
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:02:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvqZlACU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E351F00899;
-	Wed,  2 Dec 2026 12:02:09 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oYe+zUUv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 074141F000C1;
+	Wed,  2 Dec 2026 12:02:19 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796212930;
-	bh=ge3H/+/UrSWO/nc3aYOCvWic45oO6mm7JagOhGpSddM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=MvqZlACURb0+ur3QFm7kAN5+KYvTSxuz8+94km1YVOMBGC4n0jZBVGy1YFkBTr9Yr
-	 gsTfx5aawRkpbB3bNbk5B7GidzLdvf5OtMCIW3Iwg/eccSlLrHR6WZiZgSe1uRzEEv
-	 VtTkWKM3oRx0gtkvgMNRuuOcB+UJbAP9gEtX/jVPW/z356C47KNgrRIl5LlwoMLiux
-	 MHm6QtBY7BepL6vqr3azu0BHKuhknmyQZjfpn8tw6D29yZ8OFOMCUqdFJaRu/O1h42
-	 7aoUiXj7LuDR+ybi5B+q7we3U2MSN+25jmKlhpZp0ZXzsAYm0AVRmHGxpA4pRLKeDd
-	 ZnVKGNnRglbZg==
-Message-ID: <sashiko-outbox-245652@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
- in x25_kill_by_neigh()
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Martin Schiller" <ms@dev.tdt.de>
-Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-In-Reply-To: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
-References: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
- <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 02 Dec 2026 12:02:09 +0000
+	s=k20260515; t=1796212939;
+	bh=pk9AOllbShKb11u5q6IZMYeBOuHUm1ZHlkEj5zW8fkc=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=oYe+zUUvSMFtHpPd4suT+iBFqRkfwf12Hwwa3QKN9zNAlm7KN00uAVNs20+VFwrb6
+	 ees+BZuErDZquknHGv9uxWXUX5F+eg3Tf/rM3LddlIzxGGrbT6ZQirusOGGVtF6Pvi
+	 QorlTm+JdSlHIlN7H3zPiwfYseF/fouXbJFV6EsT7VhlDuXsJynb8ihyhnjxPyxJNE
+	 kvwz0vkg8P9hoAnws40dkHDnz2JkS5yENK3EShug9cFSXSvzlNqdPOaEQA/Pny+9Ug
+	 jk8knvo+jJrLnLAYsgIEAcP/mxRRrm09yNlymEW/LpUPIKqS5m5MD98HP9KUoXfU6I
+	 SGhNnTXfMIj3A==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xYj2O-000000065p1-3HzN;
+	Wed, 02 Dec 2026 12:02:16 +0000
+Date: Wed, 02 Dec 2026 12:02:16 +0000
+Message-ID: <86ecbzyjp3.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Linus Walleij <linusw@kernel.org>
+Cc: Jie Feng <hjf3108@gmail.com>,	Florian Fainelli
+ <florian.fainelli@broadcom.com>,	Ray Jui <rjui@broadcom.com>,	Scott Branden
+ <sbranden@broadcom.com>,	Broadcom internal kernel review list
+ <bcm-kernel-feedback-list@broadcom.com>,	Russell King
+ <linux@armlinux.org.uk>,	William Zhang <william.zhang@broadcom.com>,	Anand
+ Gore <anand.gore@broadcom.com>,	Kursad Oney <kursad.oney@broadcom.com>,
+	=?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+	linux-arm-kernel@lists.infradead.org,	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] ARM: bcm: support more than two CPUs on BCMBCA
+In-Reply-To: <CAD++jL=Rf2jg85g75fbW-RC_=6JhPB3KaqWij436VwvkaWSX7Q@mail.gmail.com>
+References: <20261123142203.3860616-1-hjf3108@gmail.com>
+	<20261123142203.3860616-3-hjf3108@gmail.com>
+	<CAD++jLmHRkL7Zmw7VrV-UFo14nwgMTLB3UVA15vn9JWsvrXQfw@mail.gmail.com>
+	<CABOQOSWT8pFPEECEfH6oR9yQT1_-_QU-okJGOGgdm_k9G=Ft6g@mail.gmail.com>
+	<CAD++jLnfgAk3=G1vwZfGshs=89akrwrMEPAqy=PJOOG8gH168w@mail.gmail.com>
+	<CABOQOSVMBQHnZRzr38pe8we9QReYgPvx5v3=JgxGwy4LyeJAGA@mail.gmail.com>
+	<CAD++jL=Rf2jg85g75fbW-RC_=6JhPB3KaqWij436VwvkaWSX7Q@mail.gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,70 +79,67 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: linusw@kernel.org, hjf3108@gmail.com, florian.fainelli@broadcom.com, rjui@broadcom.com, sbranden@broadcom.com, bcm-kernel-feedback-list@broadcom.com, linux@armlinux.org.uk, william.zhang@broadcom.com, anand.gore@broadcom.com, kursad.oney@broadcom.com, rafal@milecki.pl, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Medium] net/x25: missing X25_KILL_FLAG check in
-  x25_process_rx_frame()
---
+On Tue, 01 Dec 2026 15:26:06 +0000,
+Linus Walleij <linusw@kernel.org> wrote:
+>=20
+> On Tue, Dec 1, 2026 at 3:49=E2=80=AFPM Jie Feng <hjf3108@gmail.com> wrote:
+>=20
+> > > Yes? And it wakes up the secondary core targeted by that IPI,
+> > > right?
+>=20
+> > And all the other secondary cores too. arch_send_wakeup_ipi_mask(CPU1)
+> > wakes up CPU2 and CPU3.
+>=20
+> Aha OK that's unfortunate :(
+>=20
+> > I tested what you had suggested, write
+> > secondary_startup_arm into the mailbox before the IPI and the router
+> > crashed on boot up.
+> > The reason is because irq-gic's gic_cpu_map is 0xff, so IPIs get sent
+> > to all CPUs. I am not sure how to solve this without a holding pen, or
+> > bypassing irq-gic directly writing to the GIC registers.
+>=20
+> Actually I think it is 0xfe when we get here.
+> irq-gic.c initializes each gic_cpu_map[] entry to 0xff, but CPU0 then
+> discovers its own interface bit from the banked GICD_ITARGETSR0=E2=80=937
+> registers and clears it from every other entry.
+>=20
+> But yes it has the same effect that IPIs from CPU0 will get broadcast
+> to CPU1, 2, 3. The idea is for CPU1 to mask itself from the mask
+> once it starts, and if the IPI has the effect of sending a broadcast
+> to all three secondary CPUs this causes problems of course :/
+>=20
+> We ask Marc Zyngier what is going on here and how
+> to fix it.
+>=20
+> Marc is there a good way to direct IPIs to a specific CPU for
+> secondary CPU startup in the arm,cortex-a7-gic? Or do we need
+> to use the "pen" method of putting the three CPUs to a spin wait?
 
-commit c78b5f40e4fa8e2412e3a3fc71a271972e1bbfc0
-Author: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
+The main issue here is that this is using the GIC driver to talk to
+CPUs that the GIC driver doesn't know about yet, and this results in
+the wrong behaviour. Not exactly surprising.
 
-net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
+We avoided this particular pitfall on arm64 by not using interrupts at
+all for our "spin-table" method, and instead relying on data being
+written at specific addresses with a WFE/SEV pairing.
 
-This commit replaces lock_sock() in x25_kill_by_neigh() with the socket
-spinlock, deferring x25_disconnect() via X25_KILL_FLAG and a proto
-release_cb when the socket is owned by user context.
+I think your best bet is to generate the SGI as a raw access to the
+GIC, without involving the driver. This also means that this code must
+know about the matching of the GIC view of a CPU and the CPU you
+actually want to boot (the equivalent of gic_cpu_map[]).
 
-> diff --git a/net/x25/x25_in.c b/net/x25/x25_in.c
-> index e47ebd8acd21b..297acfdbfb05d 100644
-> --- a/net/x25/x25_in.c
-> +++ b/net/x25/x25_in.c
-> @@ -450,7 +450,12 @@ int x25_process_rx_frame(struct sock *sk, struct sk_=
-buff *skb)
-> =20
->  int x25_backlog_rcv(struct sock *sk, struct sk_buff *skb)
->  {
-> -	int queued =3D x25_process_rx_frame(sk, skb);
-> +	int queued;
-> +
-> +	/* Serialize against x25_kill_sock() like the softirq receive path */
-> +	spin_lock_bh(&sk->sk_lock.slock);
-> +	queued =3D x25_process_rx_frame(sk, skb);
-> +	spin_unlock_bh(&sk->sk_lock.slock);
-> =20
->  	if (!queued)
->  		kfree_skb(skb);
+Thanks,
 
-[Severity: Medium]
-Should x25_process_rx_frame() also bail out when X25_KILL_FLAG is set?
-
-When a socket is owned by user context, x25_kill_sock() only sets
-X25_KILL_FLAG and leaves x25->state and x25->neighbour intact until
-x25_release_cb() runs.  However, release_sock() drains sk->sk_backlog via
-__release_sock() -> x25_backlog_rcv() -> x25_process_rx_frame() before
-invoking sk->sk_prot->release_cb():
-
-net/x25/x25_in.c:x25_process_rx_frame() {
-	struct x25_sock *x25 =3D x25_sk(sk);
-	int queued =3D 0, frametype, ns, nr, q, d, m;
-
-	if (x25->state =3D=3D X25_STATE_0)
-		return 0;
-
-Because x25_process_rx_frame() does not check X25_KILL_FLAG, frames
-queued on sk->sk_backlog before X25_KILL_FLAG was set still run the
-state machine for the dead call.  For example, a backlogged
-X25_CLEAR_REQUEST or X25_CLEAR_CONFIRMATION frame calls
-x25_disconnect(sk, 0, ...), clearing x25->neighbour and setting
-sk->sk_err =3D 0, so x25_release_cb() then skips
-x25_disconnect(sk, ENETUNREACH, 0, 0) and clears X25_KILL_FLAG, losing
-ENETUNREACH (and without commit a2f4e558b645 ("net/x25: re-check
-x25->neighbour after re-acquiring the socket lock"), allowing
-x25_recvmsg() -> x25_check_rbuf_owned() -> x25_write_internal() to
-dereference a NULL x25->neighbour).
+	M.
 
 --=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-x25-kill-b=
-y-neigh-v3-0-7f05bdff15b1@dev.tdt.de?part=3D1
+Without deviation from the norm, progress is not possible.
