@@ -1,93 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233868;
-	b=CQex51dIfXZ1C2AAqirgphJOfzve1J9r+J24+tdb9CoEeIffEGTncKOFArmkFAegMjXE
-	 +ARNDtlLYFNEqfTYN6A1ACVhJEtDXKcbZYGwlQR5SVW7BuKqLXbKEr5+Wr/umzZeNthJj
-	 TIx5ZCEiLI7Ge9AZbhjFb7a7klt3Hhuaz49kpYEEgm0Exp6E+mIoqkGHrbKuu5k93q34W
-	 qwIAzc13xwXanxZXhBN480jt2EjL3ZToEYRSkE1wD6UB6vokit8De0EfzdmY1leL2g++D
-	 1v2ajVecq00TInV6Nw72g+/nFoaDpuV5xPSzOlow+U0afvYBQoZiFzPMRJ0NcvblxiA==
+	t=1796233951;
+	b=AvbzDiTxWrqh17UNGDzrAyrieOstVfDOwGlGanuWbpeoQl1NpZxqfEA8CgzcjcoxjqWh
+	 tyfM6yCZGWEGFVAZfKGmH5S4ibYvnp1FU9Ne99u5kxKarh90ZX0fVRshUiljBOQydCuP2
+	 2jECVQ28dpqwbRf+FtnxeYNr9KY0UJx2SJn1Vmuwsfm8pDfDJsPReFIzBDcHT041Tpmmi
+	 Vwq1Ah+7mP5Ju30ZVbXwoPaXcoQnOchk32U+viIEgJgiLtQQitGIqUh4OSZ6yDmuqhfET
+	 qY9go2wPseeoJG1hcilvQtnT4XXoQI5/BUfpF2ns/8h2DMZV3x2uECeeUBaI/Qll5tA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233868;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233951;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=o/CTlF/i3MmvrOhIsYrSeMJHrlcnRXNY2igRqXLW11Y=;
-	b=OVLDGmY7hmCGuGyQQZ3fIleU3KyUFvNvCo0lpnllcW5oDukdKspF6K0QI3ktdAy06OGJ
-	 9Gug/qH2gvYFlUi2qgqN4F+Zrs5Dv7lJ43BzuSqwZVETubCaCFfUgipWwq7CcLkmBA4Zm
-	 QxOCtDZ2KDS0/jJqo3Q2Np1Nnhce7ehAjGn+o7b8OPjaOPSVRoYS7htUf+jPLCg75b9hK
-	 EHEHprI1Pdf0E77MR4Zq4LSBa24FWZG0hw9TvMPJODPGFXGhR+Qj5lvaFDxsu4zxtqSNs
-	 zPZdfgcAaqiU1n2hcbXDst8oQrCIgzFAcGiTGJoa2HQlMoXbZmlqJiL2QufO+GnKS5g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=2AuuiYEK3zl29YToIIOqWYj64GGMX53LA7BzILtnKXo=;
+	b=GJUhOHvaICuCJDMPhw1SeHHvjjWw9uZliiwolCZUjRo88PWoSXkLkg22lmkWjr8DYckE
+	 tr+R1UfiztQi25kKHbWl2IQBHkd3o3nvpl944NodMts3fcYI+IZbDPQpCnkeF9sOrikB/
+	 oMOlKCdgV8pbsjVuGRONxkGwoGDpXdOADumEQJ1CulB88eZrmn8QlNmVn40+yM3hz8Yq3
+	 mNOPsx+cvGdGG2AE7yHcxO7G+2Frjw1GfBJ60gtzR3daShmtFeErk/p5Hwep27drxb5lf
+	 vIsV1lf6sreoA2GBHiJAaIzDw8NMeDsFmUcJIfIm4ZMpzqjpQOtGR+QCGxyCgpRiM+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dama.to;
-	spf=none smtp.mailfrom=dama.to;
-	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KxJLlI4p;
-	arc=none smtp.remote-ip=209.85.216.50
-Received: from mail-pj1-f50.google.com (mail-pj1-f50.google.com [209.85.216.50])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zXqkWDPv;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8905606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:51:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8905606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71BD606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:52:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71BD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KxJLlI4p
-Received: by mail-pj1-f50.google.com with SMTP id 98e67ed59e1d1-3b0e0e65adbso5966587a91.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:51:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zXqkWDPv
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso2069763eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:52:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796233862; x=1796838662; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=o/CTlF/i3MmvrOhIsYrSeMJHrlcnRXNY2igRqXLW11Y=;
-        b=KxJLlI4pUpaYJFg2LXoShojI++kWdAGyeT+wlp43IOXCOVqADCuxPGByLaYhC8jcmg
-         uj3NyubcjY91jBeYdls1fPzyqtMdzx+m7fFkPgJXJc1hB52ET3lpUO+4nEOXEPJrQfa/
-         HG65JZc8340Fyyb3GwaHATp1NPXH8AjRpw92Utwqz/5B4SJ0Gm8s8/E7ThckKXUqN5dl
-         A4fTtA96xrDp2JcJnX+EFwBqZlKCWqrR3Szg3z08o5DyGhIDPpQmEnQCDcMO/wLq08eN
-         2hb5FcwsnUSehCWUXUCTFEOJ8xPYtJd0itHWFE+vyjtibe3Oodyc4L5yDGs7ibMzvKp7
-         qZfw==
+        d=gmail.com; s=20260707; t=1796233950; x=1796838750; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=2AuuiYEK3zl29YToIIOqWYj64GGMX53LA7BzILtnKXo=;
+        b=zXqkWDPvbN3V31NAdik4Kk7iR5R7o7QZHATLhr6vq5Alu81TQl+GArp78woePhU3u5
+         Ook9bptjIfY4qeKpv1FFbZVUb1Jm4+0qQEQIPQLjQUKNDd4F4EgUqHuexLssfqbPc4vl
+         GqBaVl9yLAbfvoefGaXWDjRu+dETAamCUp1gwMxmFBffF/RrOhsHDFn17j4jOVkBJSlo
+         YwZa7tndE0iAjvIeJz5l7MjAZvZZNBRc6aXxO6HCktl2Gi6+jscTZ9F1Z/doz4yxgZPy
+         WjllwrCYxdUKgU3JSFjmsX0NQBl59YSDeXeMFMv4FNsh/05NEUFmqmYjSABggZUoTHeY
+         cH9w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233862; x=1796838662;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o/CTlF/i3MmvrOhIsYrSeMJHrlcnRXNY2igRqXLW11Y=;
-        b=xp1W1wqJydnNK/cfBYeOFHSZIehWLRxMG5Nt/gmfkkDWj/4SnQLUnkcU/3jIRdgBkS
-         2TivRm4Dzl3mKYgOfFXI3JWzDFdq/KLWRUZBXUHg0bGDlEpAaA1nf5JunrjQFOCC5hkz
-         TKQ5fQCCKlW5rmy8+wS8HNA/Ix6ldY4+nTGqOK9pRgnGBFJJcQ5k0XbY/c7Gca1HSsFC
-         wbIAENEV2PqA++1dKIXdpj8syupSpJlEV50kKplTDDQSF+Yhpz/+03ZXAoMPjLd0Ov3e
-         0yYqxqhRZ6354Kj5xW1DYKdqMUX0epkTgQVgNeM1hyK5U8hn4A1dtepOfWxY5mM3XMA1
-         7fsA==
-X-Forwarded-Encrypted: i=1; AL+hErE/g0yfxGt7meI/1L76rFtgFZpO0FlzBgJLuKRT44AvjavU1XSAwsV0KFKdIk2Kwz1yJzi0g7PmeFepeD8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8mHyLERZwETmvBo435s+Y9j2rbEVKhAqWGe+a9RqmJqDvdq05A
-	l2bWv+RGsk8nVf+9HXCbJqdeQ+c+ZUaGVcNgXspt8rNBT2q5akoxu3ubtVCGyp3cm74=
-X-Gm-Gg: AZFdTZeX4ykkhucHa+hc8DfL/Lf0kgkqudKJuide7QOVlCqd45iEEPgYI+WoSCQOHBI
-	7IXSQSNg3jqgO07m5bDLH+9FHpTWoTMIHvUtS7WKmlR+vFg2bKXMPeoXPf5l7HbYuU19uM761a7
-	Bkn/6M6DvS28bQWq1WXTyWM+DGIotNvqFND2xPT+89vUs9qHkvVUTO1BDJbByYBMOzs7TfnixIE
-	r8dRwc3VPAi46Gze/zASv2R+XnfdoawmOiM6GCHerJLzWYrbi8HLcazSQIzKpxi8rcrsGWJ6GOV
-	7UPlUtOm/f6tfZr8rZ0N5hdjl+gEAaWstDhGF/PIefDsmellDAg/BFv1dwLRdpIFf+AI8HIMJxf
-	3JXM5cWV+gWPxCai7d4/MPmgxnd5RiHMOzgRqls10Jr01LTDsZl/oMXRlyIEqRD4sUsdSzaXin+
-	aEydNprEnTqNoIBP+rcayc2cJQIbn+uGf3LMrnDjvEsnGBDm6dF1ZUa/WP+1Fir/ArthZyoGxgU
-	h7xFonVAp1tXIL7xmmiEgRn+ySL+5kLathEsqr5jm9O94ZFj1PrdFhPeOruD4fUYvr/gSvTDmI4
-	gB5ybaT5ji42BeQ/u6UgwQrAqt80zyDDutuRjOtP
-X-Received: by 2002:a17:90b:2d8a:b0:3ab:189b:6981 with SMTP id 98e67ed59e1d1-3b41c953639mr40918828a91.48.1796233861768;
-        Wed, 02 Dec 2026 09:51:01 -0800 (PST)
-Received: from localhost ([2a03:2880:2ff:6::])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c764a033sm224219a91.1.2026.12.02.09.50.59
+        d=1e100.net; s=20260707; t=1796233950; x=1796838750;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=2AuuiYEK3zl29YToIIOqWYj64GGMX53LA7BzILtnKXo=;
+        b=zXYQQJp/lSSmPBPzzRR+ffJiITD0v7aEA/ebZjJ3K4vpBDFQhb68Zg2n7KLJUWfxab
+         /KSHe10Nxj6bdLcFhUDm9UtKUjRltf2AVuK6aGSdvuEcFbTPTEkxZqqeqrAmstwnqigV
+         KzuH3pXfbeoYiRk1w2pX5f4I8/lAuPyxhqonQP3Vq3ZQLw9vm7tsRB7GxijiTcar6bgJ
+         Qg5ZTZud0XQvZoxnFNxIw6/IdMKOawsT58zw8uXePNg7/1DfzOO9SOvFdVWjvQqZWkL7
+         ZnrjX6AHM3jz1IMb8Kf3z0H76TTy0NT8rCL5ezS5zWaaAQOsi3nVh+jI06sEY2AmMoXU
+         u/0w==
+X-Forwarded-Encrypted: i=1; AL+hErHRsxnDhgKwvuROVhGu/7YffUetqbyQDvvYjg3BAKqW8sn0Oy+PFHUpqyn3Gke+1R10FJ/4vHULkcFqbnY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9fnXyvlh9dXcxTapMlTYNVfb8Dqhq8DN6SPydQ9Rg3Ad+jng0Y
+	Bqd/2YtxUChbbS5+K2hah1ULtTfv771NPyB8pQdq9LU0aU/BCnj6AbHL
+X-Gm-Gg: AZFdTZf1Oowvb0tgDGDA1vfYt9Fj2LuxN9FHlU18A9L3pqXyEjt1aUp3CjrQPFaD52G
+	a+XtieL5yGClH6Pu082m3KXDSJV8cb6W6cCil/67gTU8KiSgnLI3F52rL6xePaXiYN+9H8+z97F
+	y/5CFWZ/i6bHotFVcpWfMc9CIr8YkCj032sWEAjUxftAMITxn8BSMYLEoztgc8bN2CZCOhXoe2O
+	bJLBf7lQlhLtxOp+/wyap8Iz6wFnQosdWd3Zgf4kQsPEImsZ9+Trl+M3NyZj8iYUw/I+G3+p+vy
+	xY9k/3h1MADS3jvLMsK+U4aO85Dh+qi1koDTpIr6TIFBHXUe3I7alCbpSQYt8Mr1pon9HoO8piu
+	HJkuCRzxQ9mLH29zUwbT/WS7n3YrKPknCOX2gEjx97N1Tewc7HyDicBGNZ/MPNI6NnVtHIVYjny
+	0QCExqV8r3w2e/iyCWcfk7YMdiJsVTl0dkAjCP82dbeaeV4SJtzjkVnTT9xFt5SiMTdzVP9QPiB
+	Ot3eHk1IKGl6cNmm3FVmWd3MhGPGDXrufXryGoq52jnh6rjVaSFnpXvcjSBXhV5slJYTqWk9rE5
+	VU4ug9PAMpIrjO2fRdHgyzv0eU8daq9wvwBUy9NtFYmfvjMQMNF+aMC0
+X-Received: by 2002:a05:7300:ce93:b0:36c:a44c:1763 with SMTP id 5a478bee46e88-386bbfa6402mr26355416eec.32.1796233949786;
+        Wed, 02 Dec 2026 09:52:29 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567cafec4sm132811616eec.26.2026.12.02.09.52.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 09:51:00 -0800 (PST)
-Date: Wed, 2 Dec 2026 09:50:59 -0800
-From: Joe Damato <joe@dama.to>
-To: Robin Murphy <robin.murphy@arm.com>
-Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
-	iommu@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] iommu/dma: Skip iova_to_phys() on unmap when unneeded
-Message-ID: <axBag6aO+xKKnWBG@devvm20253.cco0.facebook.com>
-References: <20261202153325.2819538-1-joe@dama.to>
- <38e90198-68c0-4cb3-959b-4f4c7759a18d@arm.com>
+        Wed, 02 Dec 2026 09:52:29 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Oleg Nesterov <oleg@redhat.com>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+d608d486bd3b7062bafc@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH] proc: use pid_has_task() in proc_inode_is_dead()
+Date: Wed,  2 Dec 2026 17:52:10 +0000
+Message-ID: <20261202175210.4123870-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,40 +98,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <38e90198-68c0-4cb3-959b-4f4c7759a18d@arm.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 04:36:27PM +0000, Robin Murphy wrote:
-> On 02/12/2026 3:33 pm, Joe Damato wrote:
-> > iommu_dma_unmap_phys() looks up the physical address of every mapping
-> > with iommu_iova_to_phys() before unmapping it.
-> > 
-> > This is unneeded for a coherent device that does not use a swiotlb.
-> > Skipping this saves a page table walk.
-> > 
-> > iommu_dma_sync_single_for_cpu() already skips the walk for these
-> > devices, so do the same in iommu_dma_unmap_phys().
-> > 
-> > For these devices the WARN_ON(!phys) is no longer reached, so unmapping
-> > an IOVA that is not mapped no longer warns there. CONFIG_DMA_API_DEBUG
-> > still catches this class of driver bug.
-> 
-> Thanks Joe!
-> 
-> Acked-by: Robin Murphy <robin.murphy@arm.com>
-> 
-> Although now I've made the mistake of remembering we have the higher-level
-> dma_dev_need_sync() thing as well, and starting to wonder how much that now
-> might effectively cover these conditions both here and for
-> iommu_dma_sync_single*()...
+proc_inode_is_dead() tests whether the pid still has a task by reading
+pid->tasks[PIDTYPE_PID].first with a plain load. The list is changed
+with RCU list operations when the task is released, so the read races
+with detach_pid() when a /proc/<pid> dentry is put while the task is
+released. KCSAN reports:
 
-I see what you mean. I did not know about that before, my bad.
+  BUG: KCSAN: data-race in detach_pid / pid_delete_dentry
 
-Your call: I would be happy to send a followup cleaning up all of those sites
-to use dma_dev_need_sync once the patch above is applied
+  write (marked) to 0xffff888101d47270 of 8 bytes by task 6239 on cpu 0:
+   __hlist_del include/linux/list.h:1045 [inline]
+   hlist_del_rcu include/linux/rculist.h:599 [inline]
+   __change_pid kernel/pid.c:413 [inline]
+   detach_pid+0xb1/0x1a0 kernel/pid.c:426
+   __unhash_process kernel/exit.c:141 [inline]
+   __exit_signal kernel/exit.c:206 [inline]
+   release_task+0x67e/0xba0 kernel/exit.c:267
 
-or
+  read to 0xffff888101d47270 of 8 bytes by task 7384 on cpu 1:
+   proc_inode_is_dead fs/proc/base.c:2067 [inline]
+   pid_delete_dentry+0x30/0x50 fs/proc/base.c:2076
+   retain_dentry fs/dcache.c:913 [inline]
+   finish_dput+0xd8/0x1d0 fs/dcache.c:1033
+   dput+0x43/0x50 fs/dcache.c:1073
+   proc_invalidate_siblings_dcache+0x1e6/0x2c0 fs/proc/inode.c:143
 
-If you prefer, I can send a v3 as a single patch that cleans up the existing
-sites and inserts the call in unmap.
+The race does not cause a functional problem. If the reader still sees
+the task, pid_delete_dentry() keeps the dentry, and pid_revalidate() or
+proc_flush_pid() drops it later. proc_task_readdir() uses the same
+helper and can at worst list an empty directory once, as noted in
+commit d855a4b79f49 ("proc: don't (ab)use ->group_leader in
+proc_task_readdir() paths").
+
+Use pid_has_task(), the helper other lockless callers use for this
+check. It tests the list with hlist_empty(), which reads the head with
+READ_ONCE().
+
+Fixes: 13b41b09491e ("[PATCH] proc: Use struct pid not struct task_ref")
+Reported-by: syzbot+d608d486bd3b7062bafc@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d608d486bd3b7062bafc
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+The syzbot report is still in moderation and has not been sent to the
+lists; the Closes: link shows it.
+
+Tested in QEMU with a test program that forks short-lived children
+while other threads stat, open and read /proc/<pid> of those children
+(KCSAN report filter set to these functions): without the patch 2 of 5
+instances reported the race within 10 minutes; with the patch none of
+10 instances did (two of them stopped earlier with an RCU stall from
+the load, which also happened without the patch). The kernel was
+fe6ff8d5d675; fs/proc/base.c there is the same as on master.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ fs/proc/base.c |    2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/fs/proc/base.c b/fs/proc/base.c
+index 7685660..c40b47a 100644
+--- a/fs/proc/base.c
++++ b/fs/proc/base.c
+@@ -2064,7 +2064,7 @@ out:
+ 
+ static inline bool proc_inode_is_dead(struct inode *inode)
+ {
+-	return !proc_pid(inode)->tasks[PIDTYPE_PID].first;
++	return !pid_has_task(proc_pid(inode), PIDTYPE_PID);
+ }
+ 
+ int pid_delete_dentry(const struct dentry *dentry)
+-- 
+2.53.0
+
