@@ -1,62 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796191752;
-	b=QbF9ssxxnUGPRF+fi90bVnOqh8GYjXxpndWKKrzcZPE1htd+C4M2pZ7oA+K6xDBA3Ij+
-	 /mHiBJC/Bd4rPOH8OlAMSmDQmFZRHTmlj8wF6PHnPeTSBAEDtnwfw2ZUF6mLGQWuXkS6Q
-	 ZCttmOD6dJrSQ26Jas/3LZzKeV1Z9FRkcH+DVAr7edmz7/AQeSNQsRgL/AIPNDBm0VYaJ
-	 zlHtTs+o/Wam4i+cMAPydcgjH4XBGU90c676C1iB1udEXSXpdogChe3W9bYI3PEkscrBk
-	 t1T0hX/j09iU+eQxDVJub3k6JZsUlgntcG9v5kCmtzyMhhM3O5SkCw/sQZMYR+4XvGQ==
+	t=1796191756;
+	b=CjOvtcAoFICOvobguAk9IyK7ZCIrHkv56JEjGFIMmmJHFp9oFzOag4z1P7pGP5KdEDVi
+	 uFRfrOsPG9eH0mA6O6xc2LdmNDcA3CcE/sGCclaCLjVKwn+o+L9OLfRJNzhvWduw5cqvu
+	 AhVoS2E57DGEbcOIxkj4VBJYh4E6IDK/65GDCgVwxEUboe2v7sddVD5/DzdJwumXIMOsk
+	 +RNWxXtfazCSylcFgWbEps53JEIGiFfIrhUxnjxqlVzo8ekmOLgvQ15KoZ7KLbQpbg3pr
+	 7P0ZV3CFB/guLe7oc8aM6OmIxGBHUvnY/4dLkxOkPFYs/+/VnSQSEe+3jSc9q4qPU1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191752;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=68ymNJNAGM8fLVBtqYGgnllUWRRO+jLLjznTFweBPPg=;
-	b=HTAFzEU1/ZU+kBLLoRaGlQqCDDv3vZySLYjUGoPNDb9BJD3SvGnBKu8OMRE+1z8m62EK
-	 +vfJLtYvXxIsZZzrOe14wm4jKU/wCXNBnDY4vVYZHpWBv3Sbg+5m9fuUgbyyFSVTMqj6i
-	 ytcEn5QhggrmeFiasOdlCozU1GvyYsUPF7Ob8YZjXPypLQVFT+BN8loTKTH6PZG23lJot
-	 7eGmiAt6jnhPcIatMvQJZDiHmrHUH5to6Q76Gh3Mr6AoYcutLCicw/nLDinwCkx9IEc9B
-	 4i6aeFHoQzTHzOWshEpiwW0UPbga4vibvMljBNRFVA3beaTzJ7GVDIn4tPUgrvVWKYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191756;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=n7/xgP8oHCXbHz/ksq0hmo3GBrxmer5ps0XmzqfBmhA=;
+	b=ANYKMXhQgcnqE3b1Q1duT4y7aokItpNy0J5llpaI0dgwIZZXOoOER8XipXrT0039Orhz
+	 tg0XjwjE/hvzXnDtxCDvYMPNzlcTunQgjOvmI2xEfI/DqeQj0NMD9nGslPL84b9BYznjV
+	 hrhtAMa/poQAheabpXTuAYRcWigGICmjAtlv0hawfVz3yIZZX0/V0I2sOk1VMRiVQrQEA
+	 nlO5JjZ0lg3mLKz76RsprAsCbBXyyfmacyzL47GHJs4rA49vyYRMmSe5AAd13KS5DyHYf
+	 7Rud45nnbSOyicU/Sv5l0Rpc8k5C9U8bjjTlWR2lLGLWb7SJT4M0eMVG1xFzirtyFXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mRuZ+tP3;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wJHoKz3K;
+	arc=none smtp.remote-ip=209.85.128.46
+Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C97E606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:09:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C97E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 397FF606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:09:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 397FF606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mRuZ+tP3
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=68
-	ymNJNAGM8fLVBtqYGgnllUWRRO+jLLjznTFweBPPg=; b=mRuZ+tP3kD1Y3H4fq0
-	fF32X1q1kPU38GwE2vi1LZjrM8qBAAvkbWx4zAel46eirvhbQgVu0321ha01vCKk
-	rR3G5o1KuGPYe92GV3C/XlUciSmU4sgjrCGj5L6zhLOK0l2Nyvf/vSz9QUybRdzD
-	5aHwxjgJNxB+SmD/OReFk8dQw=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgB386LhtQ9r1eeKJQ--.59150S2;
-	Wed, 02 Dec 2026 14:08:35 +0800 (CST)
-From: Haoxiang Li <haoxiang_li2024@163.com>
-To: brauner@kernel.org,
-	dlemoal@kernel.org,
-	jlayton@kernel.org,
-	jack@suse.cz,
-	chaosman@ontika.net,
-	viro@zeniv.linux.org.uk,
-	benquike@gmail.com,
-	matthias.goergens@gmail.com
-Cc: linux-kernel@vger.kernel.org,
-	Haoxiang Li <haoxiang_li2024@163.com>
-Subject: [PATCH] qnx6: Release the MMI superblock buffer on mount failure
-Date: Wed,  2 Dec 2026 14:08:32 +0800
-Message-Id: <20261202060832.4082777-1-haoxiang_li2024@163.com>
-X-Mailer: git-send-email 2.25.1
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wJHoKz3K
+Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4b467581b98so116909655e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:09:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796191755; x=1796796555; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=n7/xgP8oHCXbHz/ksq0hmo3GBrxmer5ps0XmzqfBmhA=;
+        b=wJHoKz3KWteuVH7giV3/5Cpa7MdkjSO10GURsh9CNi75W0eewWzQK5DVrxDTqFMs8c
+         yX54CIO/Qk/Vp5Y5XcAzNwYeB+cLsadZ6oS+hStaYTl7HzAT3cKI9yzzEAFXYnutyu6N
+         qMzUogP/a7fhFJ0xZ1YYq+Bj/mZoEiA0xnz5GAGDGwhEQGr1H/uQs6CBNXxjwlfxE/4w
+         NCsNsNoEslBhxRLOLoZ2VfYgq96ikJeBB4YPKbmRu24wL0a4Bm9tEixlPLGl/qrCXWR7
+         nzfZ12eIUI3SjkeoqlOSIJQvxoxTLVnQ0CPowOcVZLel0PKBNcgaeWpKjXqe+oQWNOCv
+         kqQQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796191755; x=1796796555;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=n7/xgP8oHCXbHz/ksq0hmo3GBrxmer5ps0XmzqfBmhA=;
+        b=M5EehWdodReQh62sBp2lN4JsfxKdu7uafBX9FghWan0+pSi9IKwVvKC3kFRStvGs93
+         zaG3K3qGrJTDJPMJnvRM4kOnJTKgSp9Q3KJTvNFD4pTGpJIoV6SlsZw2QfmIfdsdubUt
+         gDkA97/UjuBPzyWF4QvsYJ6ynuYGHZwOuyQ9bYfBZrnJ3kXi4yCnzVm2I4EtNmRPv+5D
+         b2cZGR+LI3dR960qvPfUmMHiPay5jtHoeU6KcBx92GICMZOs9D4ttJLWc57TIjwyOlXz
+         Jd9pV8jijsvOWSNzCClgVTDK82jbtnvciC5JjrUO1SXvSqz5mQ+LI71kiFJNzaaRfUVx
+         CX7w==
+X-Forwarded-Encrypted: i=1; AL+hErH4WYLQBXaRvJoxu6JDxWokBlqnq0zp2g1GoCLGb/lZICpvuQSm5b7o84o2K4m0aP2mq7d7MI44XzjP3CM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/+zhEw+DC46tO/H2QDSHCMqB7HY3/H7K18G05rPHihS2Z6A8XW
+	AKfFGvqkOFfbDYN2rNOENx4Z21SCp6ZZmoQ2tcyCPRSzn/Wpi1mH6tLF
+X-Gm-Gg: AZFdTZehEoLfoG4ucGs2QbTQkzRSG56Ne1dse/uGNkRVhylBCuzdvrd91KeOIG3wfQN
+	BmePJwBi7JcML4xBH2oE71igiluU2Vof86d4OqRCLr+n2fjVUJdXTSCJ2iPh25w6HuK/QkJ3lc1
+	MngaNft2lRYeSxREvb93bQtgATE08BHO6bCucCs8bX5k2VufDtGaBOV7vSpAOabYJABfrfqIj5n
+	mR8JsWKou/JYoVNLE9YXzW6boX37FknGKFOldTpVVMi0sLXPKNP6T6p9U3qB+Ao/gAdk5CfIR/7
+	qHc33UrUzkUViQgxpzEUZGO0swJ4tV2F7pOMUizAxsURazomuuhP1bh9cez3Gs+ZIsnBg0qNruh
+	xkuM9pX7UWLLr3qy7XEqZXROmXBU7bEE6505mh+bfoVvhHulwrlr5ihdUdGqso3eD4tz2iR7yxv
+	2kYlsdEuImQb7R6SA16OoCn3wZtnHCP6768xUj6ZoyO73f1hBpP0qk7U5NMzP602V9PUki2rxSc
+	dsCHj8ZlRpwLrcmHGX8LIdKKyXO28s8iDrdG2I5/dRyN78kl5DG4tQfMEIEXOw+6M5BLF35uAkA
+	dYKXcawOYVHsgI3g9vFVEJIF1pHI7WWRWko3s6mOt6cVw4IOQGDyKuQ9zRTHke8QnUuEwgggUXu
+	yRaFewcKpR0ENx307pajTxFK+btOrDABMenr3UyKH6g5hjNIAlw4abj3WDp08oNR215+TqBueLD
+	jCi8+hd1L201FLT5YFBdq+AVMQJrQIB2JZDw==
+X-Received: by 2002:a05:600c:a55:b0:4a1:992f:d0e7 with SMTP id 5b1f17b1804b1-4bb889234a7mr744973085e9.16.1796191754463;
+        Tue, 01 Dec 2026 22:09:14 -0800 (PST)
+Received: from unknown748F3CBA5068 (dynamic-2a02-3100-b32d-7d01-e9ad-246b-fa87-5267.310.pool.telefonica.de. [2a02:3100:b32d:7d01:e9ad:246b:fa87:5267])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm738319875e9.0.2026.12.01.22.09.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:09:13 -0800 (PST)
+Date: Wed, 2 Dec 2026 07:09:11 +0100
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Thomas Gleixner <tglx@linutronix.de>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
+	Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Song Liu <song@kernel.org>, Yonghong Song <yonghong.song@linux.dev>, 
+	Jiri Olsa <jolsa@kernel.org>, Emil Tsalapatis <emil@etsalapatis.com>, 
+	Ihor Solodrai <ihor.solodrai@linux.dev>, Amery Hung <ameryhung@gmail.com>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R . Howlett" <liam@infradead.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
+	Swaraj Gaikwad <swarajgaikwad1925@gmail.com>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, bpf@vger.kernel.org, linux-mm@kvack.org, 
+	linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH v3 0/2] bpf, mm: Avoid allocator deadlocks on
+ PREEMPT_RT
+Message-ID: <aw-1ou1al3d9BiSG@gmail.com>
+References: <20261202023506.35176-1-kmehltretter@gmail.com>
+ <DN9YC72FH4X6.2K5BIJGDYC6HB@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,56 +113,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgB386LhtQ9r1eeKJQ--.59150S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7CFW8Cr45Gr17ZF48trW7twb_yoW8Xr1rpF
-	sIkFWUWr4ktr18tay0gFn5Xa4ft3Z8uaykGF48Jws0vF1rXr40q348KrW7W3y8WrZ2gFyS
-	qFWvkF129Fy5CFDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0piMGQDUUUUU=
-X-CM-SenderInfo: xkdr5xpdqjszblsqjki6rwjhhfrp/xtbC7gRFs2sPteS69AAA3n
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <DN9YC72FH4X6.2K5BIJGDYC6HB@gmail.com>
 
-qnx6_mmi_fill_super() stores the active superblock buffer in
-qs->sb_buf after releasing the inactive buffer. If subsequent
-validation or root setup fails, qnx6_fill_super() leaks the active
-buffer because both local buffer pointers remain NULL.
+On Wed, Dec 02, 2026 at 04:11:47AM +0100, Alexei Starovoitov wrote:
+> On Tue, Dec 01, 2026 at 06:35 PM Karl Mehltretter <kmehltretter@gmail.com> wrote:
+> > locks. This is deliberately a conservative RT-only guard rather than an
+> > attempt to classify tracepoint contexts; non-RT is unchanged.
+> 
+> It's not. Patch 1 adds new failures on !RT.
+> 
+> >  - Is !preemptible() in can_spin_trylock() on RT an acceptable tradeoff?
+> 
+> No.
+> Pls do not send stuff straight out of LLM that you don't understand.
+> 
 
-Assign qs->sb_buf to bh1 after qnx6_mmi_fill_super() succeeds,
-allowing the existing error path to release the active buffer
-without introducing additional cleanup logic.
+Sorry I tried to revisit this after the stalled v2 discussion and got it
+wrong.
 
-Fixes: 5d026c724220 ("fs: initial qnx6fs addition")
-Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
----
-I noticed that Hui Peng previously submitted a patch addressing the
-same issue, but with a different fix. I think the fix can be done
-in a simpler way with reusing the existing cleanup logic, so I submit
-it separately.
+Thanks for the review.
 
-Previous patch:
-https://lore.kernel.org/all/20260930081947.511613-4-benquike@gmail.com/
----
- fs/qnx6/inode.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
-
-diff --git a/fs/qnx6/inode.c b/fs/qnx6/inode.c
-index 6de49333acad..81d74d32bac9 100644
---- a/fs/qnx6/inode.c
-+++ b/fs/qnx6/inode.c
-@@ -316,10 +316,11 @@ static int qnx6_fill_super(struct super_block *s, struct fs_context *fc)
- 
- 	if (qs->s_mount_opt == QNX6_MOUNT_MMI_FS) {
- 		sb1 = qnx6_mmi_fill_super(s, silent);
--		if (sb1)
--			goto mmi_success;
--		else
-+		if (!sb1)
- 			goto outnobh;
-+
-+		bh1 = qs->sb_buf;
-+		goto mmi_success;
- 	}
- 	sbi = QNX6_SB(s);
- 	sbi->s_bytesex = BYTESEX_LE;
--- 
-2.25.1
-
+Karl
