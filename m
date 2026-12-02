@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255938;
-	b=KW3+xnjahKFA5xnz/dfLMwj8RUg4uq4+GWdLwTBFDmgTAPcdgODKQDvMiNi29o80GZxq
-	 2KkhaiyooCrTBQ5vaKY/ZT1rz6GE7xpCKNC0lR6+0oMWqpgbaaImFBK5JJibggCYK/qyu
-	 1weUy389FzLFqx7hoAI2NuJ62Ke5QsVoSmXw7sjMI36fYQ97pVm7WvL2EzLoZkk69xcws
-	 kV4wt5zzS0U6u8GseyC6goU8DscW3L/HqcG/deVOliPvsI14FLyoMDmuaQP2Mhdd80SsF
-	 GmfMripnbloQS5SyE+qMrObRX0i/S5aYt7zecUFWwyskGFv81nRSln6+KlrfqezzXUw==
+	t=1796255940;
+	b=Z+F3maP/Niou4yvIIdtYPsd5NIZj/fQMEIhtzvUdAecIb6q14EFyUxduDrm/xzQwYSll
+	 L4+ZzOWs0+9L1LkBGhBkwV4+lE3fneJ59f8kzCg4Z1PCCvTQ4lkaRXnYVnByaUwuKV23B
+	 zudrIxPMduKUY9VgixjZEaAAv0PdZVKMGQwvGGZLWYt3fGv2HF3QS88uvYbk1foguiwJv
+	 KyUpjl6ySpkmpUfjbvuXN9GULzbZ+f9aJOta3SheEpcfqa0c1d1d4dr4skExP3BLff/kE
+	 2bX72EVjail5Vt2966O1kEpLUsIV1ju5hJMAp9JscLto99SglpWMdRmVIho+0cVBmBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255938;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255940;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=I4jvYzkg+BCQ+KC91UH3bAFQVkF2xX9JjeEzdMhj9iM=;
-	b=NMPwSDD5KS7V7P4H4pNI29tKEAu22pMhYGDFRn2rS4P1v8rrZ63rcBgIHlDGoBwCabZa
-	 9c9jZKkeNoU1N45C+zifKERSdmJoOhkhTbPFz4oF9vjYVpU7A+mACoJqFmKeEzh8+A3ny
-	 9Wdlyia+F3OtGyHm5gvj0xImc4p4hKZNFPyPqeMywX0sUPTJ+zgjEM1d9JWc7+IqYdC0I
-	 bO55VyvVx+fPWED1lbx0k2RQjctSpZBfDJVqKObEyAyYcus/tNVbJkwPsQWRxIW9CFCSn
-	 vZiSx/6ltPq1Vf0oQRlyfEcqbw8sM0zEU5RFslrfNPRIZbtfw5DKiyQOCf1b2PnxFzA==
+	bh=pgNKE6hxkar7nwXnDJP/BYJ98NCn+qBXMtQYkx2veew=;
+	b=t5yqm5R7rs5dBsCPIK+yD8/LSb0MyhkqPDhq/t6p0RqtdA9uFuGBB16Kq+QQ/l9wUJ1B
+	 Cyg9dw8UatfPm4v2t/Uo55kEI8ryY2BLhP8+svMyRZqUkTvs9g8VcOAEY97+rPEmzO+94
+	 GgkEC3SsF5EG6KPbNqDxq3mQuTam5KAImdtID0Va0OhcdjQZltvRvvxx9YmNTicqQ1R7j
+	 iGiGRzaSEIWOL2JQzs4Yk+pbqEEef5phTtacuPwQT3lghabRhZEoAHfQybsBOqBLnRx9N
+	 11SBHxChn5mlQ46GaFkMEDnBTB5tFATtCO0Qxq7d0MLLxLEKBc4RNfXiCjh3XvSn3ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pt7KhU1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msBMzWTx;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DB24606A685;
-	Wed,  2 Dec 2026 23:58:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 252D3606A337;
+	Wed,  2 Dec 2026 23:59:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Pt7KhU1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A7711F00919;
-	Wed,  2 Dec 2026 23:58:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=msBMzWTx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D42891F00924;
+	Wed,  2 Dec 2026 23:58:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796255938;
-	bh=I4jvYzkg+BCQ+KC91UH3bAFQVkF2xX9JjeEzdMhj9iM=;
+	s=k20260515; t=1796255939;
+	bh=pgNKE6hxkar7nwXnDJP/BYJ98NCn+qBXMtQYkx2veew=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Pt7KhU1CHDoPFDoO7grGLamZa1Aecj1AYCzYvxPj6FJwk9cxNqum/g0HOM2grVnUk
-	 7W+IXWbn2ra8vSvsWCA0cHiCKyHyzRWURNfePtyDpLxVH/qI+JG6PkIJKK9TIILu7n
-	 WV6MBeBoHo3RSXNIcw0CjPDgLHoVrU4GxSkJ+fnYGxwq0ADtx9rnaEA8o4/I7/nZJf
-	 Xu0djkMgJEMf9jkd0lrEaXNNm32G5utcyyC8/hvCUBy5qkB3eWriSZ19bZuF0xjlx1
-	 U6S5KbKQmJcNtgBNfRjTfV6qFgTBRCmqW8iXLGDSd+gxwgfxAG6P4ZOose1FVgp/1U
-	 /xON2Wbb6/RKw==
-Subject: Re: [PATCH net-next v18 12/15] net: dsa: realtek: rtl8365mb: make
- L2/LUT access work on family D
+	b=msBMzWTxDhqpVbfFCkRPwmx56ZJAtp5Ju4feBnjHwH2MHO8cvWU0KMSyjl8mMx0CF
+	 dAnSxAFdvMMLL9gIc0CITFlg/FyxEqcMABPG2EJU2MUUeX61gebLS8CFVD/ugpak03
+	 Q72aERO1nU6/CZNaXUAHyxFS4HuAjiezRMyl4UQGWJRSQgDssdU/pDHd60y0hMDmhR
+	 +/xy+sWi00qUljEUzCgb4xq1YbRIcQ9+GmdyM3qY90cCtwHDrdV06C4jEOIAKlmbSv
+	 V2iXyYdtYn8CJFYjpDbz6xurMfHphz6ZOzZHIQLFIvcymyMWIjCeqGAsmA6hqm4fIt
+	 +l1j60k+2sQzw==
+Subject: Re: [PATCH net-next v18 15/15] net: dsa: realtek: rtl8365mb: add
+ support for RTL8367S-VB
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,10 +51,10 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Wed, 02 Dec 2026 23:58:56 +0000
-Message-ID: <179625593670.3146.11868077435288266826@kernel.org>
-In-Reply-To: <1853c3a0-72e6-4780-b115-43952a504cc0@yahoo.com>
-References: <1853c3a0-72e6-4780-b115-43952a504cc0@yahoo.com>
+Date: Wed, 02 Dec 2026 23:58:58 +0000
+Message-ID: <179625593840.3146.575037186266569071@kernel.org>
+In-Reply-To: <925fb208-e8fa-410c-84ed-1b8e2a2b0757@yahoo.com>
+References: <925fb208-e8fa-410c-84ed-1b8e2a2b0757@yahoo.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -74,182 +74,59 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] On family D, the undo_pbfid error path in
-  rtl8365mb_port_vlan_filtering()…
-- [Low] On family D, rtl8365mb_setup() now adds each port's own bit to
-  its port isolation (forwarding) mask, for both user ports and CPU…
-- [Low] The kernel-doc of rtl83xx_port_bridge_join() and
-  rtl83xx_port_bridge_leave() in drivers/net/dsa/realtek/rtl83xx.c still…
+- [Low] Claim: the kernel-doc for struct rtl8365mb_family_info in
+  rtl8365mb.h says '@jam_table: family-specific initialization jam…
 
 --
 
-net: dsa: realtek: rtl8365mb: make L2/LUT access work on family D
+net: dsa: realtek: rtl8365mb: add support for RTL8367S-VB
 
-This patch updates the rtl8365mb table and L2 code for family D
-(RTL8367S-VB): its LUT entry layout, its table access field widths, and
-its lack of an EFID. It uses the family D port-based FID registers to put
-ports of an offloaded VLAN-unaware bridge in FID 1, and it enables the
-lookup-hit isolation fallback with self bits in the isolation masks. It
-also limits max_num_bridges to 1 without advertising fdb_isolation.
-
-Closes: https://github.com/openwrt/openwrt/pull/19644#issuecomment-6708118180
+This patch adds the RTL8367S-VB (chip ID 0x6642, version 0x0010) to the
+rtl8365mb chip table. It also adds rtl8365mb_family_d, which wires up the
+family D callbacks from the earlier patches in the series. Family D leaves
+jam_table unset, so switch setup runs no init jam sequence for it.
 
 > diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
-> index 5b07cb850d8cb..663c9640b776b 100644
+> index 207f59a30d175..4ef1a5b0f1d57 100644
 > --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
 > +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
 
 [ ... ]
 
-> @@ -2512,15 +2539,84 @@ static int rtl8365mb_port_vlan_filtering(struct dsa_switch *ds, int port,
->  		goto undo_set_framefilter;
+> @@ -845,6 +861,24 @@ static const struct rtl8365mb_family_info rtl8365mb_family_c = {
+>  	.qos_set_untag_pcp = rtl8365mb_c_qos_set_untag_pcp,
+>  };
 >  
->  	if (rtl8365mb_is_d(priv)) {
-> +		bool bridged = !!dsa_port_bridge_dev_get(dsa_to_port(ds, port));
-> +
-
-[ ... ]
-
->  		mutex_lock(&priv->vlan_lock);
->  		ret = rtl8365mb_d_vlan_4k_refresh_ivl(ds, port, vlan_filtering);
->  		mutex_unlock(&priv->vlan_lock);
->  		if (ret)
-> -			goto undo_egress_mode;
-> +			goto undo_pbfid;
-
-[ ... ]
-
-> +undo_pbfid:
-> +	if (rtl8365mb_is_d(priv) &&
-> +	    dsa_port_bridge_dev_get(dsa_to_port(ds, port))) {
-> +		/* Restore the opposite PBFIDEN/PBFID state */
-> +		if (vlan_filtering) {
-> +			(void)regmap_update_bits(priv->map,
-> +						 RTL8365MB_D_PORT_PBFID_REG(port),
-> +						 RTL8365MB_D_PORT_PBFID_MASK,
-> +						 RTL8365MB_D_UNAWARE_BRIDGE_FID);
-> +			(void)regmap_update_bits(priv->map,
-> +						 RTL8365MB_D_PORT_PBFIDEN_REG,
-> +						 BIT(port), BIT(port));
+> +static const struct rtl8365mb_family_info rtl8365mb_family_d = {
+> +	.family = RTL8365MB_FAMILY_D,
+> +	.ext_config_forcemode = rtl8365mb_d_ext_config_forcemode,
 
 [Severity: Low]
-Did the hardware always hold the "opposite" state before this call?
+This isn't a bug, but rtl8365mb_family_d is the first initializer that
+leaves jam_table NULL and jam_size 0. The kernel-doc for struct
+rtl8365mb_family_info in rtl8365mb.h still describes both fields as
+always present:
 
-When a port joins a bridge that already has vlan_filtering=1,
-rtl8365mb_port_set_efid() has already applied the final state:
+ * @jam_table: family-specific initialization jam table
+ * @jam_size: number of entries in @jam_table
 
-rtl83xx_port_bridge_join()
-  rtl8365mb_port_set_efid(priv, port, 1)
-    br_filtering = br_vlan_enabled(br);   /* true */
-    enable = efid && !br_filtering;       /* false, PBFIDEN stays clear */
+There is no runtime problem. The only user, rtl8365mb_switch_init(),
+already checks for NULL and is bounded by jam_size:
 
-dsa_port_bridge_join() then syncs the attributes while dp->vlan_filtering
-is still false:
+	if (fi->jam_table) {
+		for (i = 0; i < fi->jam_size; i++) {
 
-dsa_port_bridge_join()
-  dsa_port_switchdev_sync_attrs()
-    dsa_port_vlan_filtering(dp, true)
-      rtl8365mb_port_vlan_filtering(ds, port, true)
+Should the kernel-doc say that jam_table is optional and may be NULL, the
+same way qos_set_untag_pcp is marked optional in that struct?
 
-rtl8365mb_d_vlan_4k_refresh_ivl() can fail here, for example with an I/O
-error in rtl8365mb_d_vlan_4k_set_ivl() when this port flips the
-switch-wide IVL state. In that case undo_pbfid sets PBFID=1 and PBFIDEN
-on a port in a VLAN-aware bridge. The port never had that state, before
-or after the call.
-
-The DSA join rollback clears it again:
-
-DSA_NOTIFIER_BRIDGE_LEAVE
-  rtl83xx_port_bridge_leave()
-    rtl8365mb_port_set_efid(priv, port, 0)
-
-Learning is already enabled by then, though. Frames arriving in that
-window could create dynamic entries in SVL FID 1.
-
-Could the undo restore the PBFID state the port actually had before the
-call, instead of assuming the opposite of vlan_filtering?
-
-> +		} else {
-> +			(void)regmap_update_bits(priv->map,
-> +						 RTL8365MB_D_PORT_PBFIDEN_REG,
-> +						 BIT(port), 0);
+> +	.vlan_4k_read = rtl8365mb_d_vlan_4k_read,
+> +	.vlan_4k_write = rtl8365mb_d_vlan_4k_write,
 
 [ ... ]
 
-> @@ -3665,12 +3868,16 @@ static int rtl8365mb_setup(struct dsa_switch *ds)
->  
->  	/* Configure user ports */
->  	dsa_switch_for_each_port(dp, ds) {
-> +		u32 iso_mask = upports_mask;
-> +
->  		if (!dsa_port_is_user(dp))
->  			continue;
->  
-> +		if (rtl8365mb_is_d(priv))
-> +			iso_mask |= BIT(dp->index);
-> +
->  		/* Forward only to the CPU */
-> -		ret = rtl8365mb_port_set_isolation(priv, dp->index,
-> -					   upports_mask);
-> +		ret = rtl8365mb_port_set_isolation(priv, dp->index, iso_mask);
-
-[Severity: Low]
-This isn't a bug, but on family D the user port mask now also contains
-the port itself. The "Forward only to the CPU" comment above no longer
-describes the mask. The same goes for "Forward to all user ports" on the
-CPU port mask further down, which now also contains the CPU port.
-
-Only the commit message explains the self bit. With it, a same-port LUT
-hit counts as inside the mask and is still dropped. Without it, the
-lookup-hit isolation fallback enabled in rtl8365mb_d_lut_init() would
-flood the frame.
-
-Could a short comment here, or above rtl8365mb_port_set_isolation(),
-explain why family D needs the self bit and why it does not hairpin
-frames?
-
->  		if (ret)
->  			goto out_teardown_irq;
-
-[ ... ]
-
-> diff --git a/drivers/net/dsa/realtek/rtl83xx.c b/drivers/net/dsa/realtek/rtl83xx.c
-> index ad42c05d0a88d..cfe7d42ae9602 100644
-> --- a/drivers/net/dsa/realtek/rtl83xx.c
-> +++ b/drivers/net/dsa/realtek/rtl83xx.c
-> @@ -602,7 +602,8 @@ int rtl83xx_port_fdb_add(struct dsa_switch *ds, int port,
->  
->  	/* Bridge ports use bridge.num as EFID, while standalone ports use
->  	 * EFID 0. FDB entries for the CPU port follow the bridge EFID due
-> -	 * to assisted learning.
-> +	 * to assisted learning. Chips without an EFID in their L2 table
-> +	 * (RTL8367S-VB) ignore it in l2_add_uc().
->  	 */
->  	efid = db.type == DSA_DB_BRIDGE ? db.bridge.num : 0;
-
-[Severity: Low]
-This isn't a bug, but the FDB comments now mention RTL8367S-VB, while
-rtl83xx_port_bridge_join() and rtl83xx_port_bridge_leave() in the same
-file still describe EFID behaviour:
-
- * This function handles joining a port to a bridge. It updates the port
- * isolation masks and EFID.
- ...
-	/* Use the bridge number as the EFID for this port */
-	if (priv->ops->port_set_efid) {
-		ret = priv->ops->port_set_efid(priv, port, bridge.num);
-
-and on the leave path:
-
-	/* Revert to the default EFID 0 for standalone mode */
-	...
-				"failed to clear EFID on port %d: %pe\n",
-
-On family D, rtl8365mb_port_set_efid() does not write an EFID. It sets or
-clears port-based FID 1 (PBFIDEN/PBFID) depending on the bridge's VLAN
-filtering state. It returns -EOPNOTSUPP for bridge numbers above 1.
-
-Should the bridge_join/leave kernel-doc and comments be updated too?
+> +	.qos_iprio_to_hw = rtl8365mb_d_qos_iprio_to_hw,
+> +	.qos_hw_to_iprio = rtl8365mb_d_qos_hw_to_iprio,
+> +};
 
 [ ... ]
 
