@@ -1,97 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195846;
-	b=f7Eu/cA+R6J35MqPgCQBBRntVTda5oC07GfBjwiaAnwMDMD6IYRJRQ2VnyXj1WQGRknL
-	 jfHGGCg1cne6fs1N/3CgndPco32mMyGQoBdFtKRKtUFgu3PM2+1wJucVd3Ll+0BTA9EbG
-	 gvJbwU5UyM+ULXAZ5noqvXGjWXURmmExgeImMojaseUi/0yyBg+YEXEDJP2o3IRkqNjne
-	 nOJ2I+2sGE2BQn6X7TmIqWR9hIfKuZxIJlkhTOsXVOKCewC4JjiFxHBV2C/quluGMpfeo
-	 BusiIP2VhWPMeDrlYwXqLyqDgSQllMTshaKUcQjnyUinn61by35MfFRin5X7g7kZv7g==
+	t=1796195863;
+	b=dXUqbkUETH14qc4ysqGDyhARjc9Dpp5PF7K+pCaWGjeYIvSFNoHsG6dxfMX4JiwpWNiq
+	 XjznezU/S27cis0Wzl+V0J8r6FFfrO1S5w0EMr6hKwzqp2/bpUohbJmxEV1ePx63IQXvB
+	 YpPyzVbwefq3iJW1xCD19mRibSbBA5ZT/t9aMxvB4UKWetNToGw0Bq98OMzB68G73hYy6
+	 aiIPEYimHH5k6lBWUAFZpN4tOH6pdeqvPlGgZJnmlTiuDhf+JHHPgRSVGyOAkjCbTPQXI
+	 Fj/wdTduyeUTylwbyr4RJ1/su/aS3umDclPWfpkTO8rVp8JNIZAE88901ajwyzre1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195846;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=25H3wB57cl6pvLnXgGRATye7hcZBtcwKhW2XQs3vvfg=;
-	b=jL1uoWKu1zIv4rpKZex4NG9DcphofdNc72SMDBp0Y8/7I/eCY8CMAmoOEQfLgu22cD8j
-	 egxg5O8ylIRhZvNp6tqsxHpMdQ1Ejwhav1+Q4xkrPAkS2H327gf9WNqmeoE9EmqYYhdBp
-	 ZCvQUlvNzmM5kZGJZ3lWsCyG/wiOYY5ZUvBjHoiUe5pcwIWp/ZEb9GcRAiK5RU2fovFGg
-	 qE23l6iSuIhGWUcXjKlPE+XKVUuyNUkuQm0EB+axZDukcdmYecDy9fEpOX2jLFz/64k+h
-	 9u9hbBrf4C8dwl7B2VMTP4iAzHWMxgUK1wl/JSj9e5/vGBb5a7H3q5OVvxoCw/YWcaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195863;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ayZ5l8ghNjAD66XfJz/FiOm1+5gr/xiCh8SB/nUoZiQ=;
+	b=cV7QyWay2cTanntEckrALVxUWaiTVDB4+aDkmmn5UHIdMOBrxpB+6GQp+kDxGa/ypCc2
+	 6Q8pA8r/CV3ReUUQGXV6GFfumjN/Mv1aTscCzy+c/4ioXK1QIiRfDO22fzPxfqUh93bH+
+	 FNQmnzzUdteivSfJTMTP9bEZvSYSltmF4Y4J4inYwG39wavbmzInme3J0lfISLC/8jNWD
+	 LB+ICsqMDmJVIZhhwfpGaFwqbgEj4rL4QIoevSf+aPfXFe6aoOxClUyBnA06YQclpjrut
+	 UKcKtDarkFx5AhOlgew60WhuG0j0lhpZM3upmeHmqo5Ce2UJjPDcGmqgK7lMSLsGlMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fP2znSK+;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=none header.from=konsulko.se;
+	spf=none smtp.mailfrom=konsulko.se;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=EbuzkYNf;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+n1lFCIw;
+	arc=none smtp.remote-ip=46.30.211.244
+Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E57FC606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:17:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E57FC606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CDAB606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:17:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CDAB606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fP2znSK+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796195845;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=25H3wB57cl6pvLnXgGRATye7hcZBtcwKhW2XQs3vvfg=;
-	b=fP2znSK+18F5mtHfYTyAFVzF2qred7zcPqra+GKoGrrxGoZrBjjTyIqGLe3O2MLDEruiwi
-	mFc/Lfj2ifnOT7RlxOAEGftnSh4LZf208OZBFDC3DqkO0FxSA4zagVC/cE5FSg8S1Fi6A/
-	Is9lJ9niHU1+R/mppN47iopYOoYObwI=
-Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-392-9o5KEgUVNky7B9JF07NONA-1; Wed,
- 2 Dec 2026 07:17:20 +0000
-X-MC-Unique: 9o5KEgUVNky7B9JF07NONA-1
-X-Mimecast-MFC-AGG-ID: 9o5KEgUVNky7B9JF07NONA_1796195837
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 162CC1828B28;
-	Wed,  2 Dec 2026 07:17:17 +0000 (UTC)
-Received: from poros-thinkpadp16vgen1.tpbc.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 526191806D1B;
-	Wed,  2 Dec 2026 07:17:11 +0000 (UTC)
-From: Petr Oros <poros@redhat.com>
-To: netdev@vger.kernel.org
-Cc: Petr Oros <poros@redhat.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Aleksandr Loktionov <aleksandr.loktionov@intel.com>,
-	Simon Horman <horms@kernel.org>,
-	Michal Swiatkowski <michal.swiatkowski@linux.intel.com>,
-	Grzegorz Nitka <grzegorz.nitka@intel.com>,
-	Paul Menzel <pmenzel@molgen.mpg.de>,
-	Wojciech Drewek <wojciech.drewek@intel.com>,
-	Marcin Szycik <marcin.szycik@linux.intel.com>,
-	Martyna Szapar-Mudlaw <martyna.szapar-mudlaw@linux.intel.com>,
-	Ivan Vecera <ivecera@redhat.com>,
-	Alice Michael <alice.michael@intel.com>,
-	Jacob Keller <jacob.e.keller@intel.com>,
-	Jesse Brandeburg <jbrandeb@kernel.org>,
-	Patryk Holda <patryk.holda@intel.com>,
-	Rinitha S <sx.rinitha@intel.com>,
-	Aaron Ma <aaron.ma@canonical.com>,
-	intel-wired-lan@lists.osuosl.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v7 4/4] ice: use a VLAN agnostic multicast promisc rule pair for PF VSIs
-Date: Wed,  2 Dec 2026 08:16:40 +0100
-Message-ID: <20261202071642.2527605-5-poros@redhat.com>
-In-Reply-To: <20261202071642.2527605-1-poros@redhat.com>
-References: <20261202071642.2527605-1-poros@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=EbuzkYNf;
+	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=+n1lFCIw
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796195857; x=1796800657;
+	d=konsulko.se; s=rsa2;
+	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
+	 subject:cc:to:from:from;
+	bh=ayZ5l8ghNjAD66XfJz/FiOm1+5gr/xiCh8SB/nUoZiQ=;
+	b=EbuzkYNfM9vbnnT7lzIzFXbgQ15h0CAXarZ0nrq3Q4hsfCvLMslICj0wo498PdYYvEYCnFD4uxJlx
+	 8dwuxBa9g+5lUR65QEwJ9+CI8EEJqehcH1AOO8qJZ3q6y1EmRevyZ8uL0GNOl41iq+Qv6qaRiVHtgu
+	 eMv0ZLWcmtm/mFlM78T9fc9G5cR9hjh0vKdA6dd5Xv2z+ir3kxCu+13bFvSszT9vJ/uFiDyW0nVTxv
+	 fx/zwMbZc/6ldbmmrZPIm5ndufNIiuc5Au2gLmqVEzNMQXH0UOmV+jegA1I4NYQ1XTN9zKiEPG4auu
+	 lqu+2YRnsBB3mNR1Tj5cWZT4ebSvE5w==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796195857; x=1796800657;
+	d=konsulko.se; s=ed2;
+	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
+	 subject:cc:to:from:from;
+	bh=ayZ5l8ghNjAD66XfJz/FiOm1+5gr/xiCh8SB/nUoZiQ=;
+	b=+n1lFCIwM4CXoV0krcpuJChrRDUaqyqK4i4OxYwHrott6HoKPIdGhcOWMFAx39W+KroftVEj3QepI
+	 Fd/sMaXDA==
+X-HalOne-ID: 71ea76d5-ee20-11f1-998f-23805aedcc77
+Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-215.cust.tele2.se [90.129.126.215])
+	by mailrelay4.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
+	id 71ea76d5-ee20-11f1-998f-23805aedcc77;
+	Wed, 02 Dec 2026 07:17:35 +0000 (UTC)
+From: Vitaly Wool <vitaly.wool@konsulko.se>
+To: Jens Axboe <axboe@kernel.dk>,
+	Andreas Hindborg <a.hindborg@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	rust-for-linux@vger.kernel.org,
+	linux-mm@kvack.org,
+	Igor Belousov <igor.b@beldev.am>,
+	Vitaly Wool <vitaly.wool@konsulko.se>,
+	"Claude Opus 5 . 5" <noreply@anthropic.com>
+Subject: [PATCH v2 1/2] rust: page: add guarded pages
+Date: Wed,  2 Dec 2026 08:17:22 +0100
+Message-ID: <20261202071723.120957-2-vitaly.wool@konsulko.se>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202071723.120957-1-vitaly.wool@konsulko.se>
+References: <20261202071723.120957-1-vitaly.wool@konsulko.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,419 +97,360 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-An allmulticast or promiscuous PF VSI with VLANs is subscribed to
-multicast with an ICE_SW_LKUP_PROMISC_VLAN rule pair for every VID, and
-each rule takes an entry of the switch lookup table (FLU), which has 32K
-entries for all PFs of the device. A port of a vlan_filtering bridge is
-allmulticast, so a wide trunk (vid 2-4094) over several such ports
-overruns the table. Firmware then rejects Add Switch Rules with ENOSPC,
-the trunk of the last port is only partly installed, and the default VSI
-(DFLT) Rx rule fails to install when a port turns promiscuous:
+From: Igor Belousov <igor.b@beldev.am>
 
-  ice 0000:5c:00.1: Failed to set VSI 14 as the default forwarding
-                    VSI, error -5
-  ice 0000:5c:00.1 ens1f1: Error -5 setting default VSI 14 Rx rule
+A reference counted `Page` can be shared through `ARef`s, but its data
+can then only be accessed with byte-wise atomic operations, and there is
+no way to look up a page lock-free the way brd_lookup_page() does.
 
-Subscribe PF VSIs with the VLAN agnostic pair (ICE_SW_LKUP_PROMISC, vid
-0) only. Drop the per-VID handling from ice_vlan_rx_add_vid() and
-ice_vlan_rx_kill_vid(), and stop clearing the multicast rules in
-ice_eswitch_resync_uplink(), whose queued sync now reconciles them. The
-pair matches multicast on every VLAN. VLAN pruning still limits what it
-delivers to the VLANs of the VSI, and with pruning off, as for the DFLT
-holder, it delivers on every VLAN. The subscription now follows
-IFF_PROMISC and IFF_ALLMULTI in one place, so clearing allmulti no
-longer unsubscribes a promiscuous VSI unless another VSI holds the DFLT
-rule, and a failed DFLT install does not remove it. As before this
-patch, nothing retries a failed promisc step on its own. The service
-task skips a VSI that has only ICE_VSI_PROMISC_CHANGED set, so the retry
-comes with the next filter sync that an rx mode change or the end of a
-switchdev session starts. ice_set_promisc() adds the Rx and the Tx rule
-one at a time, so a rule left by an earlier failure does not keep the
-other one from being added.
+Add a `Guarded` page kind for a reference counted page used as plain
+memory, such as a page holding the contents of a RAM disk:
 
-A trusted VF that holds the DFLT rule no longer gets through it the
-multicast on VLANs the PF is not a member of, because the promisc recipe
-has a higher priority than the default one. It keeps what its own
-multicast promisc rules match.
+- `Page::alloc_guarded()` allocates a zeroed `Page<Guarded>`;
+- `Page::lock_data()` takes a bit spinlock in the page's `private` field
+  and returns a guard that releases it. While held, the guard gives
+  access to the data of the page as a slice, so a page that is shared
+  through `ARef`s can be read and written with plain memory accesses,
+  such as the bio segment copies. This gives a page a lock of its own at
+  no memory cost;
+- `Page::try_get_raw()` takes a reference from a possibly stale pointer
+  with `get_page_unless_zero()`, for lock-free lookups like
+  brd_lookup_page(). This is sound because a `struct page` is never
+  freed, even once its memory is. The caller must confirm that the page
+  is still the one it looked up before it uses the reference.
 
-The overrun was observed on a machine in real use, and the allmulti
-problem was found by the Sashiko review of v4. The overrun reproduces on
-an E810-C (FW 8.1.1, ICE COMMS package 1.3.55.0) without kernel changes:
+A `Page<Guarded>` only dereferences to `Page<Base>`, not to
+`Page<Shared>`: the safe operations that access the data of a page
+otherwise, such as `with_page_as_sysmem_local()`, or that hand the page
+to someone who could, such as `vm_insert_page()`, cannot be applied to
+it. So the lock cannot be bypassed, and `lock_data()` is safe.
 
-  for p in $P0 $P2 $P3; do
-          ip link add br-$p type bridge vlan_filtering 1
-          ip link set br-$p up
-          ip link set $p master br-$p
-          bridge vlan add vid 2-4094 dev $p
-  done
-  ip link set br-$P0 promisc on
+Add Rust helpers for `get_page_unless_zero()`, `bit_spin_lock()` and
+`bit_spin_unlock()`.
 
-With the per-VID pairs a trunked port took 12292 FLU entries, the third
-bridge vlan add failed part way and the promisc on logged the errors
-above. With this patch a trunked port takes 4104 entries, all three
-trunks fit with 20387 of the 32768 entries free, and the DFLT rule
-installs. The FLU numbers come from a test-only debugfs file that issues
-Get Resource Allocation (AQ 0x0204). Also tested with multicast to
-joined and unjoined groups on member and non-member VLANs, with promisc
-and allmulti changed in every order, with VLANs added and removed while
-allmulticast, with a trusted promiscuous VF, and with the DFLT install
-made to fail by a test-only change. Also tested with a trusted VF in
-allmulticast over its VLANs while the PF was allmulticast, which still
-receives all of its multicast. No kernel selftests cover this.
-
-Fixes: 1273f89578f2 ("ice: Fix broken IFF_ALLMULTI handling")
-Fixes: 43fbca02c2dd ("ice: fix lost multicast packets in promisc mode")
-Reviewed-by: Ivan Vecera <ivecera@redhat.com>
-Signed-off-by: Petr Oros <poros@redhat.com>
+Signed-off-by: Igor Belousov <igor.b@beldev.am>
+Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 ---
-v6:
-- No code changes. The message says that nothing retries a failed
-  promisc step on its own and what starts the retry (Sashiko review of
-  v5).
+ rust/helpers/bit_spinlock.c |  13 ++
+ rust/helpers/helpers.c      |   1 +
+ rust/helpers/page.c         |   5 +
+ rust/kernel/page.rs         | 235 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 254 insertions(+)
+ create mode 100644 rust/helpers/bit_spinlock.c
 
-v6: https://lore.kernel.org/all/20261130132107.1177185-5-poros@redhat.com/
-v5: https://lore.kernel.org/all/20261127085714.1207361-5-poros@redhat.com/
-v4: https://lore.kernel.org/all/20260708125755.706263-2-poros@redhat.com/
-v3: https://lore.kernel.org/all/20260701133601.2118382-2-poros@redhat.com/
-v2: https://lore.kernel.org/all/20260622113428.2565255-2-poros@redhat.com/
-v1: https://lore.kernel.org/all/89efbea9831175e6f57e9fe8557f7a0e48e050b7.1781786935.git.poros@redhat.com/
----
- drivers/net/ethernet/intel/ice/ice_eswitch.c |   8 -
- drivers/net/ethernet/intel/ice/ice_main.c    | 232 ++++++-------------
- 2 files changed, 77 insertions(+), 163 deletions(-)
-
-diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
-index e91f126bc8a67d..36b5612d51f31f 100644
---- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
-+++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
-@@ -20,14 +20,6 @@ static void ice_eswitch_resync_uplink(struct ice_vsi *uplink_vsi)
- 
- 	while (test_and_set_bit(ICE_CFG_BUSY, uplink_vsi->state))
- 		usleep_range(1000, 2000);
--
--	/* VLAN changes during the session may have added these */
--	ice_fltr_clear_vlan_vsi_promisc(&pf->hw, uplink_vsi,
--					ICE_MCAST_VLAN_PROMISC_BITS);
--	ice_fltr_clear_vsi_promisc(&pf->hw, uplink_vsi->idx,
--				   ICE_MCAST_PROMISC_BITS, 0);
--	uplink_vsi->current_netdev_flags &= ~IFF_ALLMULTI;
--
- 	clear_bit(ICE_VSI_ESWITCH_UPLINK, uplink_vsi->state);
- 	set_bit(ICE_VSI_PROMISC_CHANGED, uplink_vsi->state);
- 	set_bit(ICE_VSI_UMAC_FLTR_CHANGED, uplink_vsi->state);
-diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-index 3230ee88fafcba..6816f260b004d0 100644
---- a/drivers/net/ethernet/intel/ice/ice_main.c
-+++ b/drivers/net/ethernet/intel/ice/ice_main.c
-@@ -269,21 +269,18 @@ static bool ice_vsi_fltr_changed(struct ice_vsi *vsi)
-  */
- static int ice_set_promisc(struct ice_vsi *vsi, u8 promisc_m)
- {
--	int status;
-+	unsigned long bits = promisc_m;
-+	int status, bit;
- 
- 	if (vsi->type != ICE_VSI_PF)
- 		return 0;
- 
--	if (ice_vsi_has_non_zero_vlans(vsi)) {
--		promisc_m |= (ICE_PROMISC_VLAN_RX | ICE_PROMISC_VLAN_TX);
--		status = ice_fltr_set_vlan_vsi_promisc(&vsi->back->hw, vsi,
--						       promisc_m);
--	} else {
-+	for_each_set_bit(bit, &bits, BITS_PER_BYTE) {
- 		status = ice_fltr_set_vsi_promisc(&vsi->back->hw, vsi->idx,
--						  promisc_m, 0);
-+						  BIT(bit), 0);
-+		if (status && status != -EEXIST)
-+			return status;
- 	}
--	if (status && status != -EEXIST)
--		return status;
- 
- 	netdev_dbg(vsi->netdev, "set promisc filter bits for VSI %i: 0x%x\n",
- 		   vsi->vsi_num, promisc_m);
-@@ -303,20 +300,30 @@ static int ice_clear_promisc(struct ice_vsi *vsi, u8 promisc_m)
- 	if (vsi->type != ICE_VSI_PF)
- 		return 0;
- 
--	if (ice_vsi_has_non_zero_vlans(vsi)) {
--		promisc_m |= (ICE_PROMISC_VLAN_RX | ICE_PROMISC_VLAN_TX);
--		status = ice_fltr_clear_vlan_vsi_promisc(&vsi->back->hw, vsi,
--							 promisc_m);
--	} else {
--		status = ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--						    promisc_m, 0);
--	}
-+	status = ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
-+					    promisc_m, 0);
- 
- 	netdev_dbg(vsi->netdev, "clear promisc filter bits for VSI %i: 0x%x\n",
- 		   vsi->vsi_num, promisc_m);
- 	return status;
- }
- 
-+/**
-+ * ice_vsi_wants_mc_promisc - check if the VSI needs the multicast promisc rules
-+ * @vsi: the VSI
-+ *
-+ * Return: true if the VSI needs the multicast promisc rules.
-+ */
-+static bool ice_vsi_wants_mc_promisc(struct ice_vsi *vsi)
+diff --git a/rust/helpers/bit_spinlock.c b/rust/helpers/bit_spinlock.c
+new file mode 100644
+index 000000000000..5c59632bd171
+--- /dev/null
++++ b/rust/helpers/bit_spinlock.c
+@@ -0,0 +1,13 @@
++// SPDX-License-Identifier: GPL-2.0
++
++#include <linux/bit_spinlock.h>
++
++__rust_helper void rust_helper_bit_spin_lock(int bitnum, unsigned long *addr)
 +{
-+	if (vsi->current_netdev_flags & IFF_ALLMULTI)
-+		return true;
-+	if (!(vsi->current_netdev_flags & IFF_PROMISC))
-+		return false;
-+	return ice_is_vsi_dflt_vsi(vsi) ||
-+	       !ice_is_dflt_vsi_in_use(vsi->port_info);
++	bit_spin_lock(bitnum, addr);
 +}
 +
- /**
-  * ice_vsi_sync_fltr - Update the VSI filter list to the HW
-  * @vsi: ptr to the VSI
-@@ -332,6 +339,8 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
- 	struct ice_pf *pf = vsi->back;
- 	struct ice_hw *hw = &pf->hw;
- 	u32 changed_flags = 0;
-+	bool dflt_err = false;
-+	bool promisc_changed;
- 	int err;
- 
- 	if (!vsi->netdev)
-@@ -399,91 +408,65 @@ static int ice_vsi_sync_fltr(struct ice_vsi *vsi)
- 		goto exit;
- 
- 	/* check for changes in promiscuous modes */
--	if (changed_flags & IFF_ALLMULTI) {
--		if (vsi->current_netdev_flags & IFF_ALLMULTI) {
--			err = ice_set_promisc(vsi, ICE_MCAST_PROMISC_BITS);
--			if (err) {
--				vsi->current_netdev_flags &= ~IFF_ALLMULTI;
--				goto out_promisc;
--			}
--		} else {
--			/* !(vsi->current_netdev_flags & IFF_ALLMULTI) */
--			err = ice_clear_promisc(vsi, ICE_MCAST_PROMISC_BITS);
--			if (err) {
--				vsi->current_netdev_flags |= IFF_ALLMULTI;
--				goto out_promisc;
--			}
--		}
--	}
--
--	if (((changed_flags & IFF_PROMISC) || promisc_forced_on) ||
--	    test_bit(ICE_VSI_PROMISC_CHANGED, vsi->state)) {
--		clear_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
--		if (vsi->current_netdev_flags & IFF_PROMISC) {
--			/* Apply Rx filter rule to get traffic from wire */
--			if (!ice_is_dflt_vsi_in_use(vsi->port_info)) {
--				err = ice_set_dflt_vsi(vsi);
--				if (err && err != -EEXIST) {
--					netdev_err(netdev, "Error %d setting default VSI %i Rx rule\n",
--						   err, vsi->vsi_num);
--					vsi->current_netdev_flags &=
--						~IFF_PROMISC;
--					goto out_promisc;
--				}
-+	promisc_changed = test_and_clear_bit(ICE_VSI_PROMISC_CHANGED,
-+					     vsi->state);
-+	if ((changed_flags & IFF_PROMISC) || promisc_forced_on)
-+		promisc_changed = true;
++__rust_helper void rust_helper_bit_spin_unlock(int bitnum, unsigned long *addr)
++{
++	bit_spin_unlock(bitnum, addr);
++}
+diff --git a/rust/helpers/helpers.c b/rust/helpers/helpers.c
+index ab8d38b43117..0dc7a587f43c 100644
+--- a/rust/helpers/helpers.c
++++ b/rust/helpers/helpers.c
+@@ -44,6 +44,7 @@
+ #include "barrier.c"
+ #include "binder.c"
+ #include "bitmap.c"
++#include "bit_spinlock.c"
+ #include "bitops.c"
+ #include "blk.c"
+ #include "bug.c"
+diff --git a/rust/helpers/page.c b/rust/helpers/page.c
+index 313a3a3b30b7..071de61112af 100644
+--- a/rust/helpers/page.c
++++ b/rust/helpers/page.c
+@@ -47,3 +47,8 @@ __rust_helper int rust_helper_page_to_nid(const struct page *page)
+ 	return page_to_nid(page);
+ }
+ #endif
 +
-+	if (promisc_changed && (vsi->current_netdev_flags & IFF_PROMISC)) {
-+		/* Apply Rx filter rule to get traffic from wire */
-+		if (!ice_is_dflt_vsi_in_use(vsi->port_info)) {
-+			err = ice_set_dflt_vsi(vsi);
-+			if (err && err != -EEXIST) {
-+				netdev_err(netdev, "Error %d setting default VSI %i Rx rule\n",
-+					   err, vsi->vsi_num);
-+				vsi->current_netdev_flags &= ~IFF_PROMISC;
-+				set_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
-+				dflt_err = true;
-+			} else {
- 				err = 0;
- 				vlan_ops->dis_rx_filtering(vsi);
--
--				/* promiscuous mode implies allmulticast so
--				 * that VSIs that are in promiscuous mode are
--				 * subscribed to multicast packets coming to
--				 * the port
--				 */
--				err = ice_set_promisc(vsi,
--						      ICE_MCAST_PROMISC_BITS);
--				if (err)
--					goto out_promisc;
--			} else if (ice_is_vsi_dflt_vsi(vsi)) {
--				/* still the default VSI, so subscribe it */
--				err = ice_set_promisc(vsi,
--						      ICE_MCAST_PROMISC_BITS);
--				if (err)
--					goto out_promisc;
- 			}
--		} else {
--			/* Clear Rx filter to remove traffic from wire */
--			if (ice_is_vsi_dflt_vsi(vsi)) {
--				err = ice_clear_dflt_vsi(vsi);
--				if (err) {
--					netdev_err(netdev, "Error %d clearing default VSI %i Rx rule\n",
--						   err, vsi->vsi_num);
--					vsi->current_netdev_flags |=
--						IFF_PROMISC;
--					goto out_promisc;
--				}
-+		}
-+	} else if (promisc_changed) {
-+		/* Clear Rx filter to remove traffic from wire */
-+		if (ice_is_vsi_dflt_vsi(vsi)) {
-+			err = ice_clear_dflt_vsi(vsi);
-+			if (err) {
-+				netdev_err(netdev, "Error %d clearing default VSI %i Rx rule\n",
-+					   err, vsi->vsi_num);
-+				vsi->current_netdev_flags |= IFF_PROMISC;
-+				set_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
- 			}
-+		}
++__rust_helper bool rust_helper_get_page_unless_zero(struct page *page)
++{
++	return get_page_unless_zero(page);
++}
+diff --git a/rust/kernel/page.rs b/rust/kernel/page.rs
+index 969dd6752841..50a965917190 100644
+--- a/rust/kernel/page.rs
++++ b/rust/kernel/page.rs
+@@ -16,6 +16,10 @@
+         code::*,
+         Result, //
+     },
++    ffi::{
++        c_int,
++        c_ulong, //
++    },
+     io::{
+         Io,
+         IoCopyable,
+@@ -29,6 +33,7 @@
+         AlwaysRefCounted, //
+     },
+     types::{
++        NotThreadSafe,
+         Opaque,
+         Ownable,
+         Owned, //
+@@ -178,6 +183,7 @@ impl PageKind for RefCounted {}
+ /// - `Page<Base>` is a page for which nothing is known beyond its validity.
+ /// - `Page<Shared>` is a page whose data is initialized and not referenced by Rust references.
+ /// - `Page<RefCounted>`, or just `Page`, is a page that is managed by the page reference count.
++/// - `Page<Guarded>` is a reference counted page whose data is only accessed under a lock.
+ /// - `Page<Frozen>` is a uniquely owned page that references cannot be taken to.
+ /// - `Page<Exclusive>` is a uniquely owned page whose data follows standard Rust aliasing rules.
+ ///
+@@ -709,6 +715,235 @@ pub fn with_page_as_sysmem_local<T>(
+     }
+ }
  
--			/* pruning can be off even without our DFLT rule */
--			if (vsi->netdev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
--				vlan_ops->ena_rx_filtering(vsi);
--
--			/* disable allmulti here, but only if allmulti is not
--			 * still enabled for the netdev
--			 */
--			if (!(vsi->current_netdev_flags & IFF_ALLMULTI)) {
--				err = ice_clear_promisc(vsi,
--							ICE_MCAST_PROMISC_BITS);
--				if (err) {
--					netdev_err(netdev, "Error %d clearing multicast promiscuous on VSI %i\n",
--						   err, vsi->vsi_num);
--				}
--			}
-+		/* pruning can be off even without our DFLT rule */
-+		if (!(vsi->current_netdev_flags & IFF_PROMISC) &&
-+		    vsi->netdev->features & NETIF_F_HW_VLAN_CTAG_FILTER)
-+			vlan_ops->ena_rx_filtering(vsi);
-+	}
++/// A [`PageKind`] for a reference counted page whose data is only accessed under a lock.
++///
++/// Like a [`Page<RefCounted>`], a [`Page<Guarded>`] is managed by the page reference count and
++/// shared through [`ARef`]s. Its data, however, can only be reached through [`Page::lock_data`],
++/// which takes a bit spinlock in the `private` field of the page. Since that lock serializes all
++/// accesses to the data, the data can be accessed through plain Rust references while the lock is
++/// held, see [`PageDataGuard::with_slice`] and [`PageDataGuard::with_mut_slice`].
++///
++/// A [`Page<Guarded>`] only dereferences to a [`Page<Base>`]. Thus, the operations that access the
++/// data of a page in other ways, or that hand the page to someone who could, such as mapping it to
++/// user space, are not available for it. This is what makes [`Page::lock_data`] safe: the lock
++/// cannot be bypassed.
++///
++/// A [`Page<Guarded>`] suits a page used as plain memory that is shared between threads, such as
++/// a page holding the contents of a RAM disk.
++///
++/// # Invariants
++///
++/// For a [`Page<Guarded>`]:
++///
++/// - The page was allocated by [`Page::alloc_guarded`]. Its allocation is managed by the page
++///   reference count, and the reference count is non-zero.
++/// - The data of the page is initialized.
++/// - The `private` field of the page is only accessed as the bit spinlock of
++///   [`Page::lock_data`], and the data of the page is only accessed while holding that lock.
++pub struct Guarded;
 +
-+	/* promiscuous mode implies allmulticast */
-+	if (promisc_changed || (changed_flags & IFF_ALLMULTI)) {
-+		int mc_err = 0;
++impl private::Sealed for Guarded {}
++impl PageKind for Guarded {}
 +
-+		/* a failed DFLT install leaves the netdev promiscuous */
-+		if (ice_vsi_wants_mc_promisc(vsi))
-+			mc_err = ice_set_promisc(vsi, ICE_MCAST_PROMISC_BITS);
-+		else if (!dflt_err)
-+			mc_err = ice_clear_promisc(vsi, ICE_MCAST_PROMISC_BITS);
-+		if (mc_err) {
-+			netdev_err(netdev, "Error %d syncing multicast promiscuous on VSI %i\n",
-+				   mc_err, vsi->vsi_num);
-+			/* retried by the next sync, with the allmulti change */
-+			vsi->current_netdev_flags ^=
-+				changed_flags & IFF_ALLMULTI;
-+			set_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
-+			if (!err)
-+				err = mc_err;
- 		}
- 	}
- 	goto exit;
--
--out_promisc:
--	set_bit(ICE_VSI_PROMISC_CHANGED, vsi->state);
--	goto exit;
- out:
- 	/* if something went wrong then set the changed flag so we try again */
- 	set_bit(ICE_VSI_UMAC_FLTR_CHANGED, vsi->state);
-@@ -3702,17 +3685,6 @@ int ice_vlan_rx_add_vid(struct net_device *netdev, __be16 proto, u16 vid)
- 	while (test_and_set_bit(ICE_CFG_BUSY, vsi->state))
- 		usleep_range(1000, 2000);
- 
--	/* Add multicast promisc rule for the VLAN ID to be added if
--	 * all-multicast is currently enabled.
--	 */
--	if (vsi->current_netdev_flags & IFF_ALLMULTI) {
--		ret = ice_fltr_set_vsi_promisc(&vsi->back->hw, vsi->idx,
--					       ICE_MCAST_VLAN_PROMISC_BITS,
--					       vid);
--		if (ret && ret != -EEXIST)
--			goto finish;
--	}
--
- 	vlan_ops = ice_get_compat_vsi_vlan_ops(vsi);
- 
- 	/* Add a switch rule for this VLAN ID so its corresponding VLAN tagged
-@@ -3720,22 +3692,7 @@ int ice_vlan_rx_add_vid(struct net_device *netdev, __be16 proto, u16 vid)
- 	 */
- 	vlan = ICE_VLAN(be16_to_cpu(proto), vid, 0);
- 	ret = vlan_ops->add_vlan(vsi, &vlan);
--	if (ret)
--		goto finish;
--
--	/* If all-multicast is currently enabled and this VLAN ID is only one
--	 * besides VLAN-0 we have to update look-up type of multicast promisc
--	 * rule for VLAN-0 from ICE_SW_LKUP_PROMISC to ICE_SW_LKUP_PROMISC_VLAN.
--	 */
--	if ((vsi->current_netdev_flags & IFF_ALLMULTI) &&
--	    ice_vsi_num_non_zero_vlans(vsi) == 1) {
--		ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--					   ICE_MCAST_PROMISC_BITS, 0);
--		ice_fltr_set_vsi_promisc(&vsi->back->hw, vsi->idx,
--					 ICE_MCAST_VLAN_PROMISC_BITS, 0);
--	}
- 
--finish:
- 	clear_bit(ICE_CFG_BUSY, vsi->state);
- 
- 	return ret;
-@@ -3764,46 +3721,11 @@ int ice_vlan_rx_kill_vid(struct net_device *netdev, __be16 proto, u16 vid)
- 	while (test_and_set_bit(ICE_CFG_BUSY, vsi->state))
- 		usleep_range(1000, 2000);
- 
--	ret = ice_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--				    ICE_MCAST_VLAN_PROMISC_BITS, vid);
--	if (ret) {
--		netdev_err(netdev, "Error clearing multicast promiscuous mode on VSI %i\n",
--			   vsi->vsi_num);
--		vsi->current_netdev_flags |= IFF_ALLMULTI;
--	}
--
- 	vlan_ops = ice_get_compat_vsi_vlan_ops(vsi);
- 
--	/* Make sure VLAN delete is successful before updating VLAN
--	 * information
--	 */
- 	vlan = ICE_VLAN(be16_to_cpu(proto), vid, 0);
- 	ret = vlan_ops->del_vlan(vsi, &vlan);
--	if (ret)
--		goto finish;
--
--	/* Remove multicast promisc rule for the removed VLAN ID if
--	 * all-multicast is enabled.
--	 */
--	if (vsi->current_netdev_flags & IFF_ALLMULTI)
--		ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--					   ICE_MCAST_VLAN_PROMISC_BITS, vid);
--
--	if (!ice_vsi_has_non_zero_vlans(vsi)) {
--		/* Update look-up type of multicast promisc rule for VLAN 0
--		 * from ICE_SW_LKUP_PROMISC_VLAN to ICE_SW_LKUP_PROMISC when
--		 * all-multicast is enabled and VLAN 0 is the only VLAN rule.
--		 */
--		if (vsi->current_netdev_flags & IFF_ALLMULTI) {
--			ice_fltr_clear_vsi_promisc(&vsi->back->hw, vsi->idx,
--						   ICE_MCAST_VLAN_PROMISC_BITS,
--						   0);
--			ice_fltr_set_vsi_promisc(&vsi->back->hw, vsi->idx,
--						 ICE_MCAST_PROMISC_BITS, 0);
--		}
--	}
- 
--finish:
- 	clear_bit(ICE_CFG_BUSY, vsi->state);
- 
- 	return ret;
++impl Deref for Page<Guarded> {
++    type Target = Page<Base>;
++
++    #[inline]
++    fn deref(&self) -> &Self::Target {
++        // SAFETY: `Page` is transparent over `struct page` for all page kinds, so the pointer cast
++        // is valid. `Base` has no invariants in addition to the ones of `Page`, which hold for
++        // `self`.
++        unsafe { &*ptr::from_ref(self).cast() }
++    }
++}
++
++/// The bit of `page->private` that [`Page::lock_data`] uses as a bit spinlock.
++const GUARDED_LOCK_BIT: c_int = 0;
++
++impl Page<Guarded> {
++    /// Allocates a new guarded page.
++    ///
++    /// The page is always zeroed. That is, `__GFP_ZERO` is added to `flags`.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use kernel::page::Page;
++    ///
++    /// let page = Page::alloc_guarded(GFP_KERNEL)?;
++    ///
++    /// let data = [0xdeu8, 0xad, 0xbe, 0xef];
++    /// let mut buf = [0u8; 4];
++    /// {
++    ///     let mut guard = page.lock_data();
++    ///     guard.with_mut_slice(|s| s[..4].copy_from_slice(&data));
++    ///     guard.with_slice(|s| buf.copy_from_slice(&s[..4]));
++    /// }
++    /// assert_eq!(buf, data);
++    /// # Ok::<(), kernel::alloc::AllocError>(())
++    /// ```
++    #[inline]
++    pub fn alloc_guarded(flags: Flags) -> Result<ARef<Self>, AllocError> {
++        let flags = flags | __GFP_ZERO;
++
++        // SAFETY: Depending on the value of `gfp_flags`, this call may sleep. Other than that, it
++        // is always safe to call this method.
++        let page = unsafe { bindings::alloc_pages(flags.as_raw(), 0) };
++        let page = NonNull::new(page).ok_or(AllocError)?;
++        // INVARIANT: The page was just allocated with `alloc_pages()`, so it is managed by the
++        // page reference count, and we hold a reference. We allocated with `__GFP_ZERO`, so the
++        // data of the page is initialized. The page allocator clears `private` when it hands out
++        // a page, so the lock starts out released, and the page is newly allocated, so nothing
++        // else accesses its `private` field or its data.
++        // SAFETY: We just successfully allocated a page, so we own the reference count returned
++        // by `alloc_pages`, and we transfer that reference to the new `ARef`. Since `Page` is
++        // transparent, we can cast the pointer directly.
++        Ok(unsafe { ARef::from_raw(page.cast()) })
++    }
++
++    /// Attempts to take a reference to a page from a raw, possibly stale pointer.
++    ///
++    /// Returns a new reference on success, or `None` if the reference count of the page had
++    /// already dropped to zero, i.e. if its last owner released it.
++    ///
++    /// This allows a lock-free lookup, such as `brd_lookup_page()`, to turn a page pointer it
++    /// loaded into a reference without knowing whether the page is still alive. A caller that
++    /// gets a reference checks that the pointer is still published where it was loaded from, since
++    /// the page may have been freed and reallocated in the meantime.
++    ///
++    /// # Safety
++    ///
++    /// - `ptr` must have been obtained from a [`Page<Guarded>`], for instance with
++    ///   [`ARef::into_raw`]. Unlike most kernel objects, a `struct page` is never freed: only the
++    ///   memory it describes is, once its reference count drops to zero. So it is safe to operate
++    ///   on the reference count through a pointer that was once validly obtained, even if the page
++    ///   has been released since.
++    /// - The page may have been freed and reallocated to another user since, who may manage it by
++    ///   other means than the page reference count, and who may use its `private` field and its
++    ///   data in any way. Thus, the caller must not use the returned reference other than to drop
++    ///   it until it has confirmed that the page is still the [`Page<Guarded>`] it looked up.
++    #[inline]
++    pub unsafe fn try_get_raw(ptr: NonNull<Self>) -> Option<ARef<Self>> {
++        // SAFETY: By the safety requirements of this function, `ptr` points to a `struct page`.
++        if unsafe { bindings::get_page_unless_zero(ptr.as_ptr().cast()) } {
++            // INVARIANT: The reference count was non-zero, so the page is managed by it, and we
++            // just took a reference. The caller confirms that the page is still a
++            // `Page<Guarded>` before it uses it otherwise than by dropping it.
++            // SAFETY: We just took a reference to the page, which we transfer to the `ARef`.
++            Some(unsafe { ARef::from_raw(ptr) })
++        } else {
++            None
++        }
++    }
++
++    /// Returns a pointer to the `private` field of this page.
++    #[inline]
++    fn private_ptr(&self) -> *mut c_ulong {
++        // SAFETY: `self.as_ptr()` points to a valid `struct page` by the type invariant. Taking
++        // the address of a field neither reads nor writes it.
++        unsafe { &raw mut (*self.as_ptr()).__bindgen_anon_1.__bindgen_anon_1.private }
++    }
++
++    /// Locks the data of this page.
++    ///
++    /// Spins until the bit spinlock in the `private` field of the page is released, then takes
++    /// it. The lock is released when the returned guard is dropped. As with any spinlock,
++    /// preemption is disabled while it is held. Bit spinlocks are not tracked by lockdep.
++    ///
++    /// While the lock is held, the guard gives access to the data of the page as a slice, see
++    /// [`PageDataGuard::with_slice`] and [`PageDataGuard::with_mut_slice`].
++    #[inline]
++    pub fn lock_data(&self) -> PageDataGuard<'_> {
++        // SAFETY: `private_ptr()` returns a valid pointer, and by the type invariant, the field is
++        // only accessed by this lock.
++        unsafe { bindings::bit_spin_lock(GUARDED_LOCK_BIT, self.private_ptr()) };
++        // INVARIANT: The lock was just acquired.
++        PageDataGuard {
++            page: self,
++            _not_send: NotThreadSafe,
++        }
++    }
++}
++
++/// The lock on the data of a [`Page<Guarded>`].
++///
++/// Created by [`Page::lock_data`]. The lock is released when the guard is dropped. While it is
++/// held, the guard gives access to the data of the page as a slice.
++///
++/// # Invariants
++///
++/// The guard holds the lock of [`Page::lock_data`] on `page`.
++#[must_use = "the lock is released immediately when the guard is unused"]
++pub struct PageDataGuard<'a> {
++    page: &'a Page<Guarded>,
++    _not_send: NotThreadSafe,
++}
++
++impl PageDataGuard<'_> {
++    /// Runs `f` with the data of the locked page as a slice of [`PAGE_SIZE`] bytes.
++    #[inline]
++    pub fn with_slice<T>(&self, f: impl FnOnce(&[u8]) -> T) -> T {
++        self.page.with_page_mapped(|ptr| {
++            // SAFETY:
++            // - `with_page_mapped` maps the page at `ptr` for `PAGE_SIZE` bytes for the duration
++            //   of this closure, and the slice does not escape it.
++            // - By the invariant of `Guarded`, the data of the page is initialized.
++            // - By the invariant of `Guarded` and the type invariant, nobody else accesses the
++            //   data of the page while we hold the lock, and it is only written through
++            //   `with_mut_slice`, which takes `&mut self` and thus cannot run while this shared
++            //   borrow of `self` exists.
++            f(unsafe { core::slice::from_raw_parts(ptr, PAGE_SIZE) })
++        })
++    }
++
++    /// Runs `f` with the data of the locked page as a mutable slice of [`PAGE_SIZE`] bytes.
++    #[inline]
++    pub fn with_mut_slice<T>(&mut self, f: impl FnOnce(&mut [u8]) -> T) -> T {
++        self.page.with_page_mapped(|ptr| {
++            // SAFETY:
++            // - `with_page_mapped` maps the page at `ptr` for `PAGE_SIZE` bytes for the duration
++            //   of this closure, and the slice does not escape it.
++            // - By the invariant of `Guarded`, the data of the page is initialized, and safe code
++            //   can only write initialized bytes through the slice.
++            // - By the invariant of `Guarded` and the type invariant, nobody else accesses the
++            //   data of the page while we hold the lock, and `&mut self` makes this the only
++            //   access through the guard.
++            f(unsafe { core::slice::from_raw_parts_mut(ptr, PAGE_SIZE) })
++        })
++    }
++}
++
++impl Drop for PageDataGuard<'_> {
++    #[inline]
++    fn drop(&mut self) {
++        // SAFETY: By the type invariant, we hold the lock.
++        unsafe { bindings::bit_spin_unlock(GUARDED_LOCK_BIT, self.page.private_ptr()) };
++    }
++}
++
++// SAFETY: By the type invariant, a `Page<Guarded>` is managed by the page reference count.
++// Incrementing it via `get_page()` keeps the page alive at least until a matching `put_page()`,
++// which frees the page when the count reaches zero.
++unsafe impl aref::RefCounted for Page<Guarded> {
++    #[inline]
++    fn inc_ref(&self) {
++        // SAFETY: By the type invariant, `self.as_ptr()` points to a valid `struct page` with a
++        // non-zero reference count.
++        unsafe { bindings::get_page(self.as_ptr()) };
++    }
++
++    #[inline]
++    unsafe fn dec_ref(obj: NonNull<Self>) {
++        // SAFETY: By the function safety requirements, the caller relinquishes a reference count
++        // on the page. Since `Page` is transparent, we can cast the pointer directly.
++        unsafe { bindings::put_page(obj.cast().as_ptr()) };
++    }
++}
++
++// SAFETY: A `&Page<Guarded>` proves that the reference count is non-zero, so it is okay to obtain
++// an `ARef<Page<Guarded>>` from it.
++unsafe impl AlwaysRefCounted for Page<Guarded> {}
++
+ // SAFETY: By the type invariant, a `Page<RefCounted>` is managed by the page reference count.
+ // Incrementing it via `get_page()` keeps the page alive at least until a matching `put_page()`,
+ // which frees the page when the count reaches zero.
 -- 
-2.56.1
+2.39.5
 
