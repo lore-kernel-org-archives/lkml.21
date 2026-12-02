@@ -1,109 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181416;
-	b=rcuTbvJiCDMMK0keQKpUy22XHR0jmWqVwtS01VND0zg/Y6eW1jqYkLhqdk4ETXr54+cR
-	 qk/MBNe3XtkFSBPjE9YBJfbc8K7Ctk3MhmyV+ko2E9CPPtkhoLoalVmzSTpqCWHZ6nY/7
-	 4vazSSIsBgDhA0UEdrAFSoTFhW3qtsYUxWcHX0yBf4w5J0s8zDCNPzlBd4ze4mk7KKIwm
-	 tzVnv3xs8KplsbC2BE5eG9hnS+DvZSaBH0qA27HeyYVYvZs3FQdW7snqX7ISZAuQJy+0j
-	 vjJLhYN8eefMkfmbzyGFFm6cucgIFo7IG/d6rLsw0f/Zky8nK6rhEDCaFzdsexnN+5w==
+	t=1796181418;
+	b=DwWiq76QIzCPyz3MBcgVYjQstiUUlTqBKlEFb4/1BMW+NTBtNxXkg9yv+qoONVkKC12Y
+	 kE2tLVlNsGQwRUiZ6ixNyZ8ziNYTkzw3/3U4aPfIWcAbvF/NLQr+ZYnfcFXlaN9YIOzLF
+	 y/3WtqMqK6va/h3GjJlmWLzjSCLCdGmkFQxkSmeuzb/9D9WCBdCeXN138Z/P2/aIqRvVb
+	 ZBmx1KKW5g+TyKq2mSwGB9zUbmaglLr+1mB2GID+1VoTOcwJSG8ExtGBNr7upP1EAD53H
+	 8pBUNh/aDitJ6YUK6mbbwtsUH8oNyUcNOYrJCz7vATf8iMqbCKT9di67kJWvjmQ5yqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181416;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181418;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=o4aFxtN1PpPaThkfTv9Jq4w5XHb+qDVLS/k9Yn1QV04=;
-	b=1CGNogdUZdZpMJaDzpOVm9+/ZG1QDF/KkLggV1gCrnT0ZsYdnhvt3Ng4+i/CWPJ0wN06
-	 e/UBXx+/1Mt1QIdGuHDIbc4gV/ZZxaPdnd1PppSlk/cn1+/yjLvoToZknbzEqLpJAwsp3
-	 AxiI4w7ZMZTe6aCxWn7V7SAZcXYIaoEsFL5+EsHlMtPg+GuVyIGit9tQ5QHgJNaFg3yFU
-	 0RtNFvpJE+pIXd3/dDmSvxfWRlL2SGHJWk/vnWIAeQnRnPW96gEiOeZhBA5zBjwM/j+bi
-	 Vxg2rt/fqLmN7H5bEXIJs1JVDRhir/u1RkvROSqS3w3URIMquVVP3xxvmXiseCNZ4QQ==
+	bh=Ed3N9zyaXsZuSZ+s0kRI7YOE/OnX2663gR24hGK9AUg=;
+	b=n1U4RyxpyYX7JZ3EIBBZ8WyVmmLKwfGpxhFNw4jOcmZ2LCRYAPBqsIKu6gXjrjQahLB3
+	 yW18f+R9IhZOs/tvNB0rIfXCmy8Ql/Zz9VJPK0ATsBp61z/EQCHpdCsAPoz9PR7ApUR6q
+	 TF9bNSE18rYOZijFle+GzUvnUygbxq0bGKv23AAw20RP3YbatMFBdrRMqX5aNLKmyKK7e
+	 FbNVrT5gNSGPr2gQfpjSUiZ+pczBDa3LMYMaKKeJpbM0XAAZrMTzokhrvK+GgRCV6b913
+	 B7lzKhLTVpIr5ktc6t3suWBXZQXP9ykL/jmP3V0ZOo/vrWB0nBQZZlNf1UuSb1XEsIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Es2Y8eCG;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=agW5jOyA;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F143606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F143606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76CA3606A6B3
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76CA3606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Es2Y8eCG
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2157628f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=agW5jOyA
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so7539626f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181414; x=1796786214; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181417; x=1796786217; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=o4aFxtN1PpPaThkfTv9Jq4w5XHb+qDVLS/k9Yn1QV04=;
-        b=Es2Y8eCGirweUOrV/q/sNry8qukJu8+gnip2wnqYTZ3RMKjwpu97GWdfb/W/FN575m
-         N2zhqCaoPlC1g790awW989XmMnVL1YDf48FMpaD8JgoGsRGoGTyod7DS4rg949IG8tWb
-         wJ4rQ962b/VKJLroREy4iUrkWInPy1rU3uPtYsYyCjT9dSIwpBdPx6SB1POdwHQKn6+B
-         ZIQJKRJEhbWUaaGP6Zwykvk7WmDoXwsyRld51PWkZK6B7y20cu1tRMyrIO20eraM0cX3
-         YKKwsoXz78yuaZE4/wHjJq6+wiYY+dgynMm+Z5qVnhXCT0WfCeAtemwGUqeY1h2aNxc9
-         FyeQ==
+        bh=Ed3N9zyaXsZuSZ+s0kRI7YOE/OnX2663gR24hGK9AUg=;
+        b=agW5jOyAiC/Qx7mRfLyj7SMGO/4jS/9ysOwNZtTCP3oNex0GCeT9c7LzOjpgZGtRga
+         7TOuxPGjWchGUN7wfc8MzV7KMv50fQvqsfue2ASJXn2uVO3D8UP1T9Oz6aEPP42/e6l7
+         Xb7ebinYEnM7oqUIbyofgWkPg1ebe8s6hABxvVsJW5CXSXl1CAqDH4A7DODMn5LX8IFa
+         lsY3Kn4SzjPv1N8eJHe7JlFWFJrORJU5JjVKeC6lE8bd3OXV4+SPAEca6DeviAZeaPIW
+         3b/c9JeveZI7NEh/nypdoPXLYj9GxejaRK+iPF255tF1oHtHKYYE0k6wl8PloLxpR2zX
+         h40Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181414; x=1796786214;
+        d=1e100.net; s=20260707; t=1796181417; x=1796786217;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=o4aFxtN1PpPaThkfTv9Jq4w5XHb+qDVLS/k9Yn1QV04=;
-        b=G0TyVkA+Jv/IyK8JkTrsTFvdzn0ov1I0XhXYbviLpn3P3+YjKS6Ga3rSqooULuc5Gl
-         AbRb5XvyL4dbPjs+xuSQ4nkeS1HdsgigVD/j6PudtDF6oxgYLNYPf8UWGXO1FKCczIVN
-         /zvYI+FVR522RxTCZ/J8stfsxGhfpGzkyfEK56dGMDqRY/3BA99m/WE/J1rfgEz4fm0R
-         NUjNnY+0BkW69AcZ/Y3Fw1iMLkQwP1LnJg0BEhrvU+QemO304LnW8NgQdwVCekmtWc7I
-         xTcPCYPRL2ufd0lnEbbuqDIlM/p406vEXyKGsOcUUcyeSqzyXSVKsctkBIC9g3KXAR8f
-         v3dw==
-X-Gm-Message-State: APuU4Z8KUvSeieFtf8dap80gLayKCjW+Wa6kaS2hiVgELN5KxN+WAji/
-	DOajnKUiuIl+nkypHIwtj8Gt9THY9PE7JpmDvlgIBb6PAFD5qspAATGB4PaD+yQmlrn5qVLK
-X-Gm-Gg: AZFdTZelOpSYMl/gtHvoJJUOo6rbmLqioiyyHW8ZzOfnMmSxqm594lwtG0nPdiJIU3D
-	sN+hOUpzrnndswliQrxxfJdNywSh9m4taeUJscwW3aM91r29GwRuP307dSOm2Y5zuGl3i4HEnvx
-	QYEYoRTKDKDS3T+ijBM5AvNMcMXI5OgMXZKJpvLRW4jaxR5Nej3F+ur9qON15oPa65GJl513+Dq
-	ZIdLaREfdSbq3BB23KtbE+ITcjv9RyRnzZpgNLWKhPblfUKh+Pz/fMCD9ylMR4aZVukIpuBKxxe
-	IsD5ExcWvW9or/VIOQqjTr7kvYiMerTshqgj3k7qQqAprC0mhWhJtvXUfad5AeC7D89O7cWrpPt
-	C7O9NhpuTAs9LW30MiVyUewcUQxvUDhzNcbYul4yl1j4DXccs2IsRYXL4ma3DPkaKXS4FqxmV/w
-	iiT0rT5yNLkEg+F4W1WLIMX+p5UQlH4Fkdec4c8i5QdEpxrfa4NpFrarGcFuLEg8xgpgOIlyR6M
-	LpBrAbI0FkVh+VwCLdYr1eGmgAg1ggH3RVxy1K7V6aY7XoAaV5hOec5lQzlHKbtmJfadizxcqon
-	4CvajrU3J52xbDiSYKkHV3ZuIsAaJ63tUAIefw==
-X-Received: by 2002:a05:6000:616:b0:4a6:e1ed:771 with SMTP id ffacd0b85a97d-4abb5db73c9mr86703863f8f.34.1796181413539;
-        Tue, 01 Dec 2026 19:16:53 -0800 (PST)
+        bh=Ed3N9zyaXsZuSZ+s0kRI7YOE/OnX2663gR24hGK9AUg=;
+        b=O+atrELXPoyUq2Un+bgYBB69TIHctODHl3NlA4GPhnqex/MR7v8GA+VrKamMk1Bo8K
+         1PvchaeClR0BxRP4aUXrmhgNvmFf9MKDuMOhvczihlGj4qygmnorhAone+8f/01YZ4C5
+         PHjEqjlu0P+HtRwfp68KyTUlnCh9s/2kbBs1SCzy+Laxw2u87EJNnr9RtxqNabO0N1g3
+         K663lRg4MaNy5Arafv5vH+bNdeCaaaZzaypiwCTgjUlfcEGHC191T4PlhnoZlnrN34D4
+         +s+NkPimAjj/1pKNf73RtgnFli0XHhqTW0AC9aexYMo/a0590A+TUcJ1HRt6ehgg1Jo6
+         XK1Q==
+X-Gm-Message-State: APuU4Z9yUfTAu1GTiRdDltsk9rZsJ0vQN7rhGwlDq3oLcfy90zw7wxlv
+	yG1dTCBKQuu1cQ5ckLQeqqckV6xcvP2/la1/QnomkPa6OqeunVy0yEAsCP2EpavAbnhvO30U
+X-Gm-Gg: AZFdTZcRA3FKdqWK9jINY0bAMSvvYjGy/hycQi72IeY4otVvH3mNjax3YDh5fXn7tAM
+	jZNPpOGu22WOb37D04+hTncAOVmMTY5yZ6nDm9enjIhm5/PlU2qm0+/gFneFt9Od34MOXW/e18Z
+	yNVSQZuEx5bWXB+uOIreq33yMtkmZrP0TWen1ZrBG64yXCwtLm/uFbIu2fumQYiEaL1IUdLZeA+
+	/kZ0aGDT2z1u0HZZfrxlgrYO3FlqzTGgLTsrP3H98tnp7qMPLa1bM8vqhLfYrOSbCqfo12e7RtX
+	jCJkQv28IZLPSutedXb3av89V9Kop6i4yg2gx1syZYxph0Jqnh5YxHBa3q8XUN3z7yJPR4rlyH2
+	hP62UNF8Rb+xsLDthaqoUYTlrFpL+h80AfY4JQWxnZhtgqNs8iS5dbS5x2/sjHsikQwmMvZ7qbQ
+	xBHX1t5jefo/QNxwUBoZ2xFhJ3TbC0Qu7LLEr+H0W2N2EMQsFNelMbTZz5puGF39PgCKE3tYpQD
+	Gl7Kzx3tYVO3MAKLhUjDQztXGs8dsuAiakuarixSH8x1c3hqjfOR+JC9Y326dph59NqyYfdApdb
+	KOnV5n30WIQQ49czt/ZS5myihx9+iRSUg2/Axg==
+X-Received: by 2002:a05:6000:2288:b0:4ab:1d39:92cb with SMTP id ffacd0b85a97d-4abab6de737mr70550861f8f.2.1796181416596;
+        Tue, 01 Dec 2026 19:16:56 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.16.51
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.16.54
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:16:53 -0800 (PST)
+        Tue, 01 Dec 2026 19:16:55 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	"Juergen E. Fischer" <fischer@norbit.de>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Martin K. Petersen" <mkp@kernel.org>,
-	Varun Prakash <varun@chelsio.com>,
-	Oliver Neukum <oliver@neukum.org>,
-	Ali Akcaagac <aliakc@web.de>,
-	Jamie Lenehan <lenehan@twibble.org>,
-	Finn Thain <fthain@linux-m68k.org>,
-	Michael Schmitz <schmitzmic@gmail.com>,
-	Lee Duncan <lduncan@suse.com>,
-	Chris Leech <cleech@redhat.com>,
-	Mike Christie <michael.christie@oracle.com>,
-	GOTO Masanori <gotom@debian.or.jp>,
-	YOKOTA Hiroshi <yokota@netlab.is.tsukuba.ac.jp>,
-	Matthew Wilcox <willy@infradead.org>,
-	Juergen Gross <jgross@suse.com>,
-	Stefano Stabellini <sstabellini@kernel.org>,
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
-	linux-scsi@vger.kernel.org,
-	open-iscsi@googlegroups.com,
-	xen-devel@lists.xenproject.org
-Subject: [RFC PATCH v2 01/13] scsi: core: Add dma_boundary_page for page-size DMA boundaries
-Date: Wed,  2 Dec 2026 03:16:22 +0000
-Message-ID: <20261202031647.1690622-2-ericcurtin17@gmail.com>
+	Miquel Raynal <miquel.raynal@bootlin.com>,
+	Richard Weinberger <richard@nod.at>,
+	Vignesh Raghavendra <vigneshr@ti.com>,
+	linux-mtd@lists.infradead.org
+Subject: [RFC PATCH v2 02/13] mtd: mtdswap: Initialise mtdswap_ops with a page size variable
+Date: Wed,  2 Dec 2026 03:16:23 +0000
+Message-ID: <20261202031647.1690622-3-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
@@ -120,372 +103,40 @@ Content-Transfer-Encoding: 8bit
 
 From: Eric Curtin <eric.curtin@docker.com>
 
-With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, so scsi_host_template instances, which are static const,
-cannot set .dma_boundary = PAGE_SIZE - 1.
+With arm64 boot-time page size selection PAGE_SIZE is not a
+compile-time constant, so it cannot be used in the static initialiser
+of mtdswap_ops, whose .blksize is PAGE_SIZE.
 
-Add a dma_boundary_page flag to struct scsi_host_template. When set,
-scsi_host_alloc() uses PAGE_SIZE - 1 as the DMA boundary, taking
-precedence over .dma_boundary. Convert the drivers that used PAGE_SIZE -
-1 (aha152x, cxgb3i, cxgb4i, dc395x, dmx3191d, fdomain, g_NCR5380,
-iscsi_tcp, mvumi, nsp32, nsp_cs, qlogic_stub, qlogicfas, stex and uas)
-to use the flag.
+Define the structure with DEFINE_GLOBAL_PAGE_SIZE_VAR(), which
+initialises it at boot when the page size is not fixed and is an
+ordinary static initialiser otherwise.
 
-Fix the remaining compile-time uses. In ncr53c8xx and sym53c8xx_2, test
-PAGE_SIZE_MIN in #if and size the m_pool h[] array from PAGE_SHIFT_MAX.
-In sym_hipd.h add SYM_MEM_CLUSTER_SHIFT_MIN/MAX and
-SYM_MEM_CLUSTER_SIZE_MIN, and clamp SYM_CONF_MAX_QUEUE against the
-smallest cluster size. In xen-scsifront, size the shadow arrays and the
-gref array from PAGE_SIZE_MAX and PAGE_SIZE_MIN, and set can_queue in
-scsifront_probe() instead of the static template.
+No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/scsi/aha152x.c              |  2 +-
- drivers/scsi/cxgbi/cxgb3i/cxgb3i.c  |  2 +-
- drivers/scsi/cxgbi/cxgb4i/cxgb4i.c  |  2 +-
- drivers/scsi/dc395x.c               |  2 +-
- drivers/scsi/dmx3191d.c             |  2 +-
- drivers/scsi/fdomain.c              |  2 +-
- drivers/scsi/g_NCR5380.c            |  2 +-
- drivers/scsi/hosts.c                |  4 +++-
- drivers/scsi/iscsi_tcp.c            |  2 +-
- drivers/scsi/mvumi.c                |  2 +-
- drivers/scsi/ncr53c8xx.c            |  4 ++--
- drivers/scsi/nsp32.c                |  2 +-
- drivers/scsi/pcmcia/nsp_cs.c        |  2 +-
- drivers/scsi/pcmcia/qlogic_stub.c   |  2 +-
- drivers/scsi/qlogicfas.c            |  2 +-
- drivers/scsi/stex.c                 |  2 +-
- drivers/scsi/sym53c8xx_2/sym_hipd.h |  9 ++++++---
- drivers/scsi/xen-scsifront.c        | 12 ++++++++----
- include/scsi/scsi_host.h            |  7 +++++++
- 19 files changed, 40 insertions(+), 24 deletions(-)
+ drivers/mtd/mtdswap.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/scsi/aha152x.c b/drivers/scsi/aha152x.c
-index d751dc8093cc..fe5b334ec456 100644
---- a/drivers/scsi/aha152x.c
-+++ b/drivers/scsi/aha152x.c
-@@ -2954,7 +2954,7 @@ static const struct scsi_host_template aha152x_driver_template = {
- 	.can_queue			= 1,
- 	.this_id			= 7,
- 	.sg_tablesize			= SG_ALL,
--	.dma_boundary			= PAGE_SIZE - 1,
-+	.dma_boundary_page		= 1,
- 	.cmd_size			= sizeof(struct aha152x_cmd_priv),
- };
+diff --git a/drivers/mtd/mtdswap.c b/drivers/mtd/mtdswap.c
+index 7b20e49d5a25..469902a4d397 100644
+--- a/drivers/mtd/mtdswap.c
++++ b/drivers/mtd/mtdswap.c
+@@ -1472,7 +1472,7 @@ static void mtdswap_remove_dev(struct mtd_blktrans_dev *dev)
+ 	kfree(d);
+ }
  
-diff --git a/drivers/scsi/cxgbi/cxgb3i/cxgb3i.c b/drivers/scsi/cxgbi/cxgb3i/cxgb3i.c
-index 69de9657f7cb..d6eccebf4578 100644
---- a/drivers/scsi/cxgbi/cxgb3i/cxgb3i.c
-+++ b/drivers/scsi/cxgbi/cxgb3i/cxgb3i.c
-@@ -95,7 +95,7 @@ static const struct scsi_host_template cxgb3i_host_template = {
- 	.eh_device_reset_handler = iscsi_eh_device_reset,
- 	.eh_target_reset_handler = iscsi_eh_recover_target,
- 	.target_alloc	= iscsi_target_alloc,
--	.dma_boundary	= PAGE_SIZE - 1,
-+	.dma_boundary_page = 1,
- 	.this_id	= -1,
- 	.track_queue_depth = 1,
- 	.cmd_size	= sizeof(struct iscsi_cmd),
-diff --git a/drivers/scsi/cxgbi/cxgb4i/cxgb4i.c b/drivers/scsi/cxgbi/cxgb4i/cxgb4i.c
-index 42676627c3af..8545cce3cb8f 100644
---- a/drivers/scsi/cxgbi/cxgb4i/cxgb4i.c
-+++ b/drivers/scsi/cxgbi/cxgb4i/cxgb4i.c
-@@ -113,7 +113,7 @@ static struct scsi_host_template cxgb4i_host_template = {
- 	.eh_device_reset_handler = iscsi_eh_device_reset,
- 	.eh_target_reset_handler = iscsi_eh_recover_target,
- 	.target_alloc	= iscsi_target_alloc,
--	.dma_boundary	= PAGE_SIZE - 1,
-+	.dma_boundary_page = 1,
- 	.this_id	= -1,
- 	.track_queue_depth = 1,
- 	.cmd_size	= sizeof(struct iscsi_cmd),
-diff --git a/drivers/scsi/dc395x.c b/drivers/scsi/dc395x.c
-index 5a4f2713dcfa..8738122907cf 100644
---- a/drivers/scsi/dc395x.c
-+++ b/drivers/scsi/dc395x.c
-@@ -3942,7 +3942,7 @@ static const struct scsi_host_template dc395x_driver_template = {
- 	.cmd_per_lun            = DC395x_MAX_CMD_PER_LUN,
- 	.eh_abort_handler       = dc395x_eh_abort,
- 	.eh_bus_reset_handler   = dc395x_eh_bus_reset,
--	.dma_boundary		= PAGE_SIZE - 1,
-+	.dma_boundary_page	= 1,
- };
+-static struct mtd_blktrans_ops mtdswap_ops = {
++static DEFINE_GLOBAL_PAGE_SIZE_VAR(struct mtd_blktrans_ops, mtdswap_ops, {
+ 	.name		= "mtdswap",
+ 	.major		= 0,
+ 	.part_bits	= 0,
+@@ -1485,7 +1485,7 @@ static struct mtd_blktrans_ops mtdswap_ops = {
+ 	.add_mtd	= mtdswap_add_mtd,
+ 	.remove_dev	= mtdswap_remove_dev,
+ 	.owner		= THIS_MODULE,
+-};
++});
  
+ module_mtd_blktrans(mtdswap_ops);
  
-diff --git a/drivers/scsi/dmx3191d.c b/drivers/scsi/dmx3191d.c
-index d6d091b2f3c7..c6ef207ec816 100644
---- a/drivers/scsi/dmx3191d.c
-+++ b/drivers/scsi/dmx3191d.c
-@@ -51,7 +51,7 @@ static const struct scsi_host_template dmx3191d_driver_template = {
- 	.this_id		= 7,
- 	.sg_tablesize		= SG_ALL,
- 	.cmd_per_lun		= 2,
--	.dma_boundary		= PAGE_SIZE - 1,
-+	.dma_boundary_page	= 1,
- 	.cmd_size		= sizeof(struct NCR5380_cmd),
- };
- 
-diff --git a/drivers/scsi/fdomain.c b/drivers/scsi/fdomain.c
-index b5766f752cdd..06cc2384e225 100644
---- a/drivers/scsi/fdomain.c
-+++ b/drivers/scsi/fdomain.c
-@@ -508,7 +508,7 @@ static const struct scsi_host_template fdomain_template = {
- 	.can_queue		= 1,
- 	.this_id		= 7,
- 	.sg_tablesize		= 64,
--	.dma_boundary		= PAGE_SIZE - 1,
-+	.dma_boundary_page	= 1,
- 	.cmd_size		= sizeof(struct scsi_pointer),
- };
- 
-diff --git a/drivers/scsi/g_NCR5380.c b/drivers/scsi/g_NCR5380.c
-index 41731a7304dd..95ad0b0fbfa7 100644
---- a/drivers/scsi/g_NCR5380.c
-+++ b/drivers/scsi/g_NCR5380.c
-@@ -702,7 +702,7 @@ static const struct scsi_host_template driver_template = {
- 	.this_id		= 7,
- 	.sg_tablesize		= SG_ALL,
- 	.cmd_per_lun		= 2,
--	.dma_boundary		= PAGE_SIZE - 1,
-+	.dma_boundary_page	= 1,
- 	.cmd_size		= sizeof(struct NCR5380_cmd),
- 	.max_sectors		= 128,
- };
-diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
-index e8361ba65564..108940d2e230 100644
---- a/drivers/scsi/hosts.c
-+++ b/drivers/scsi/hosts.c
-@@ -511,7 +511,9 @@ struct Scsi_Host *scsi_host_alloc(const struct scsi_host_template *sht, int priv
- 	/*
- 	 * assume a 4GB boundary, if not set
- 	 */
--	if (sht->dma_boundary)
-+	if (sht->dma_boundary_page)
-+		shost->dma_boundary = PAGE_SIZE - 1;
-+	else if (sht->dma_boundary)
- 		shost->dma_boundary = sht->dma_boundary;
- 	else
- 		shost->dma_boundary = 0xffffffff;
-diff --git a/drivers/scsi/iscsi_tcp.c b/drivers/scsi/iscsi_tcp.c
-index 9260b1c9b0e0..31dcef428df8 100644
---- a/drivers/scsi/iscsi_tcp.c
-+++ b/drivers/scsi/iscsi_tcp.c
-@@ -1038,7 +1038,7 @@ static const struct scsi_host_template iscsi_sw_tcp_sht = {
- 	.eh_abort_handler       = iscsi_eh_abort,
- 	.eh_device_reset_handler= iscsi_eh_device_reset,
- 	.eh_target_reset_handler = iscsi_eh_recover_target,
--	.dma_boundary		= PAGE_SIZE - 1,
-+	.dma_boundary_page	= 1,
- 	.sdev_configure		= iscsi_sw_tcp_sdev_configure,
- 	.proc_name		= "iscsi_tcp",
- 	.this_id		= -1,
-diff --git a/drivers/scsi/mvumi.c b/drivers/scsi/mvumi.c
-index 91c2db697c69..f984ec25b5d5 100644
---- a/drivers/scsi/mvumi.c
-+++ b/drivers/scsi/mvumi.c
-@@ -2177,7 +2177,7 @@ static const struct scsi_host_template mvumi_template = {
- 	.eh_timed_out = mvumi_timed_out,
- 	.eh_host_reset_handler = mvumi_host_reset,
- 	.bios_param = mvumi_bios_param,
--	.dma_boundary = PAGE_SIZE - 1,
-+	.dma_boundary_page = 1,
- 	.this_id = -1,
- 	.cmd_size = sizeof(struct mvumi_cmd_priv),
- };
-diff --git a/drivers/scsi/ncr53c8xx.c b/drivers/scsi/ncr53c8xx.c
-index 5369ca3fe4fd..dc010e65fe73 100644
---- a/drivers/scsi/ncr53c8xx.c
-+++ b/drivers/scsi/ncr53c8xx.c
-@@ -184,7 +184,7 @@ static inline struct list_head *ncr_list_pop(struct list_head *head)
- */
- 
- #define MEMO_SHIFT	4	/* 16 bytes minimum memory chunk */
--#if PAGE_SIZE >= 8192
-+#if PAGE_SIZE_MIN >= 8192
- #define MEMO_PAGE_ORDER	0	/* 1 PAGE  maximum */
- #else
- #define MEMO_PAGE_ORDER	1	/* 2 PAGES maximum */
-@@ -221,7 +221,7 @@ typedef struct m_pool {		/* Memory pool of a given kind */
- 	int nump;
- 	m_vtob_s *(vtob[VTOB_HASH_SIZE]);
- 	struct m_pool *next;
--	struct m_link h[PAGE_SHIFT-MEMO_SHIFT+MEMO_PAGE_ORDER+1];
-+	struct m_link h[PAGE_SHIFT_MAX-MEMO_SHIFT+MEMO_PAGE_ORDER+1];
- } m_pool_s;
- 
- static void *___m_alloc(m_pool_s *mp, int size)
-diff --git a/drivers/scsi/nsp32.c b/drivers/scsi/nsp32.c
-index 98550c73d8a0..b73dc38a0d03 100644
---- a/drivers/scsi/nsp32.c
-+++ b/drivers/scsi/nsp32.c
-@@ -270,7 +270,7 @@ static const struct scsi_host_template nsp32_template = {
- 	.sg_tablesize			= NSP32_SG_SIZE,
- 	.max_sectors			= 128,
- 	.this_id			= NSP32_HOST_SCSIID,
--	.dma_boundary			= PAGE_SIZE - 1,
-+	.dma_boundary_page		= 1,
- 	.eh_abort_handler		= nsp32_eh_abort,
- 	.eh_host_reset_handler		= nsp32_eh_host_reset,
- /*	.highmem_io			= 1, */
-diff --git a/drivers/scsi/pcmcia/nsp_cs.c b/drivers/scsi/pcmcia/nsp_cs.c
-index ae70fda96ae9..ecd40c9f82f6 100644
---- a/drivers/scsi/pcmcia/nsp_cs.c
-+++ b/drivers/scsi/pcmcia/nsp_cs.c
-@@ -87,7 +87,7 @@ static struct scsi_host_template nsp_driver_template = {
- 	.can_queue		 = 1,
- 	.this_id		 = NSP_INITIATOR_ID,
- 	.sg_tablesize		 = SG_ALL,
--	.dma_boundary		 = PAGE_SIZE - 1,
-+	.dma_boundary_page	 = 1,
- 	.cmd_size		 = sizeof(struct scsi_pointer),
- };
- 
-diff --git a/drivers/scsi/pcmcia/qlogic_stub.c b/drivers/scsi/pcmcia/qlogic_stub.c
-index 5d8a434d3f66..d3f543703b9b 100644
---- a/drivers/scsi/pcmcia/qlogic_stub.c
-+++ b/drivers/scsi/pcmcia/qlogic_stub.c
-@@ -75,7 +75,7 @@ static struct scsi_host_template qlogicfas_driver_template = {
- 	.can_queue		= 1,
- 	.this_id		= -1,
- 	.sg_tablesize		= SG_ALL,
--	.dma_boundary		= PAGE_SIZE - 1,
-+	.dma_boundary_page	= 1,
- };
- 
- /*====================================================================*/
-diff --git a/drivers/scsi/qlogicfas.c b/drivers/scsi/qlogicfas.c
-index 8f05e3707d69..929e25ea928e 100644
---- a/drivers/scsi/qlogicfas.c
-+++ b/drivers/scsi/qlogicfas.c
-@@ -197,7 +197,7 @@ static struct scsi_host_template qlogicfas_driver_template = {
- 	.can_queue		= 1,
- 	.this_id		= -1,
- 	.sg_tablesize		= SG_ALL,
--	.dma_boundary		= PAGE_SIZE - 1,
-+	.dma_boundary_page	= 1,
- };
- 
- static __init int qlogicfas_init(void)
-diff --git a/drivers/scsi/stex.c b/drivers/scsi/stex.c
-index d4899816f7dc..988f2c3dee96 100644
---- a/drivers/scsi/stex.c
-+++ b/drivers/scsi/stex.c
-@@ -1484,7 +1484,7 @@ static const struct scsi_host_template driver_template = {
- 	.eh_abort_handler		= stex_abort,
- 	.eh_host_reset_handler		= stex_reset,
- 	.this_id			= -1,
--	.dma_boundary			= PAGE_SIZE - 1,
-+	.dma_boundary_page		= 1,
- };
- 
- static const struct pci_device_id stex_pci_tbl[] = {
-diff --git a/drivers/scsi/sym53c8xx_2/sym_hipd.h b/drivers/scsi/sym53c8xx_2/sym_hipd.h
-index aa365e8ba66f..4f17d91215cb 100644
---- a/drivers/scsi/sym53c8xx_2/sym_hipd.h
-+++ b/drivers/scsi/sym53c8xx_2/sym_hipd.h
-@@ -142,6 +142,8 @@
- 
- #define SYM_MEM_PAGE_ORDER 0	/* 1 PAGE  maximum */
- #define SYM_MEM_CLUSTER_SHIFT	(PAGE_SHIFT+SYM_MEM_PAGE_ORDER)
-+#define SYM_MEM_CLUSTER_SHIFT_MIN	(PAGE_SHIFT_MIN+SYM_MEM_PAGE_ORDER)
-+#define SYM_MEM_CLUSTER_SHIFT_MAX	(PAGE_SHIFT_MAX+SYM_MEM_PAGE_ORDER)
- #define SYM_MEM_FREE_UNUSED	/* Free unused pages immediately */
- /*
-  *  Shortest memory chunk is (1<<SYM_MEM_SHIFT), currently 16.
-@@ -165,9 +167,10 @@
- #define	SYM_CONF_MAX_START (SYM_CONF_MAX_QUEUE-2)
- #endif
- 
--#if	SYM_CONF_MAX_QUEUE > SYM_MEM_CLUSTER_SIZE/8
-+#define SYM_MEM_CLUSTER_SIZE_MIN	(1UL << SYM_MEM_CLUSTER_SHIFT_MIN)
-+#if	SYM_CONF_MAX_QUEUE > SYM_MEM_CLUSTER_SIZE_MIN/8
- #undef	SYM_CONF_MAX_QUEUE
--#define	SYM_CONF_MAX_QUEUE (SYM_MEM_CLUSTER_SIZE/8)
-+#define	SYM_CONF_MAX_QUEUE (SYM_MEM_CLUSTER_SIZE_MIN/8)
- #undef	SYM_CONF_MAX_START
- #define	SYM_CONF_MAX_START (SYM_CONF_MAX_QUEUE-2)
- #endif
-@@ -1158,7 +1161,7 @@ typedef struct sym_m_pool {
- 	int nump;
- 	m_vtob_p vtob[VTOB_HASH_SIZE];
- 	struct sym_m_pool *next;
--	struct sym_m_link h[SYM_MEM_CLUSTER_SHIFT - SYM_MEM_SHIFT + 1];
-+	struct sym_m_link h[SYM_MEM_CLUSTER_SHIFT_MAX - SYM_MEM_SHIFT + 1];
- } *m_pool_p;
- 
- /*
-diff --git a/drivers/scsi/xen-scsifront.c b/drivers/scsi/xen-scsifront.c
-index b37657953245..d00306670734 100644
---- a/drivers/scsi/xen-scsifront.c
-+++ b/drivers/scsi/xen-scsifront.c
-@@ -68,10 +68,14 @@
- #define VSCSIIF_MAX_LUN             255
- 
- #define VSCSIIF_RING_SIZE	__CONST_RING_SIZE(vscsiif, PAGE_SIZE)
-+#define VSCSIIF_RING_SIZE_MAX	__CONST_RING_SIZE(vscsiif, PAGE_SIZE_MAX)
- #define VSCSIIF_MAX_REQS	VSCSIIF_RING_SIZE
-+#define VSCSIIF_MAX_REQS_MAX	VSCSIIF_RING_SIZE_MAX
- 
- #define vscsiif_grants_sg(_sg)	(PFN_UP((_sg) *		\
- 				sizeof(struct scsiif_request_segment)))
-+#define vscsiif_grants_sg_max(_sg)				\
-+	DIV_ROUND_UP((_sg) * sizeof(struct scsiif_request_segment), PAGE_SIZE_MIN)
- 
- struct vscsifrnt_shadow {
- 	/* command between backend and frontend */
-@@ -96,7 +100,7 @@ struct vscsifrnt_shadow {
- 
- 	/* Requested struct scsi_cmnd is stored from kernel. */
- 	struct scsi_cmnd *sc;
--	int gref[vscsiif_grants_sg(SG_ALL) + SG_ALL];
-+	int gref[vscsiif_grants_sg_max(SG_ALL) + SG_ALL];
- };
- 
- struct vscsifrnt_info {
-@@ -117,8 +121,8 @@ struct vscsifrnt_info {
- 	struct vscsiif_response	ring_rsp;
- 
- 	spinlock_t shadow_lock;
--	DECLARE_BITMAP(shadow_free_bitmap, VSCSIIF_MAX_REQS);
--	struct vscsifrnt_shadow *shadow[VSCSIIF_MAX_REQS];
-+	DECLARE_BITMAP(shadow_free_bitmap, VSCSIIF_MAX_REQS_MAX);
-+	struct vscsifrnt_shadow *shadow[VSCSIIF_MAX_REQS_MAX];
- 
- 	/* Following items are protected by the host lock. */
- 	wait_queue_head_t wq_sync;
-@@ -781,7 +785,6 @@ static const struct scsi_host_template scsifront_sht = {
- 	.sdev_configure		= scsifront_sdev_configure,
- 	.sdev_destroy		= scsifront_sdev_destroy,
- 	.cmd_per_lun		= VSCSIIF_DEFAULT_CMD_PER_LUN,
--	.can_queue		= VSCSIIF_MAX_REQS,
- 	.this_id		= -1,
- 	.cmd_size		= sizeof(struct vscsifrnt_shadow),
- 	.sg_tablesize		= VSCSIIF_SG_TABLESIZE,
-@@ -924,6 +927,7 @@ static int scsifront_probe(struct xenbus_device *dev,
- 
- 	snprintf(name, TASK_COMM_LEN, "vscsiif.%d", host->host_no);
- 
-+	host->can_queue   = VSCSIIF_MAX_REQS;
- 	host->max_id      = VSCSIIF_MAX_TARGET;
- 	host->max_channel = 0;
- 	host->max_lun     = VSCSIIF_MAX_LUN;
-diff --git a/include/scsi/scsi_host.h b/include/scsi/scsi_host.h
-index daaf1247673f..d293e41a4f9c 100644
---- a/include/scsi/scsi_host.h
-+++ b/include/scsi/scsi_host.h
-@@ -431,6 +431,13 @@ struct scsi_host_template {
- 	 */
- 	unsigned long dma_boundary;
- 
-+	/*
-+	 * Set to use PAGE_SIZE - 1 as the DMA boundary. Unlike a fixed
-+	 * @dma_boundary this tracks the run-time page size. Takes
-+	 * precedence over @dma_boundary.
-+	 */
-+	unsigned dma_boundary_page:1;
-+
- 	unsigned long virt_boundary_mask;
- 
- 	/*
