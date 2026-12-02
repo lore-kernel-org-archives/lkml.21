@@ -1,63 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214333;
-	b=REEgCYbUlevCrh7FXd4f6F+/AiJmg6WHopC/IuzrX709Y0PwYvVKelEvu9E7Q0cJLuYf
-	 sXYyqyHhmvt0MiTXK3UPiKdjjeFc38sGsyab+YOgzqupvbW7WKGW/bqp73GhCWblwrH6Y
-	 mypz9LQNPqS4hoPURQRliss3kiGn7+wri79pNiQ7a7wLBqZ+kTr5pvBtF9Xj2x0geOfOf
-	 zs/kFUO431hnoUaArhQzVeridrJQ6aA02hyjmplYGDXn3oVP8DNuvH+Z/tq+jmSrJySY4
-	 o4dWIk4+1iGIXonGBMbkbs4QLM8JEJTiDtZWT/vw5MawnOj/KVnl1WpgZTURHfTXJ5A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214333;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VhcTwqTAeyIXPxBMI9WD7PFAo6O7hbreuiSvdfWB68U=;
-	b=WczCBc3Ra2PzU0h9LLLjh3ccUTTPFw9Hy/ZaSAmUA1ykq2ZjwzTF/R5GQgsVyYJU7Hvz
-	 X3kDHBpj01ddPvuKU8UFRxepJ3bao3J+FEvq2BL1r7PjZWg2wlg2+b5ZYtZ9jFfc0dlPC
-	 BB1Iw7d8jikHOP84+6Egzvv3eiOkVOlpGjQ/LGpQAuhFk9i7REsT8s13FdVL/xUUZNpLK
-	 y6I3moh3PcM8sQWAyJHWO+iTmYwN7o5HxLQ7W4tXOnc8fZzJmdCqX9UiY7D6xRpjvIngw
-	 4XDZZJNT56x5wXHtJ6468gKQcAX15oh3x+g9RJ6ppn2ukv1v9Dzjy6PSyvgWtc71Hzw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZsX752b8;
-	arc=none smtp.remote-ip=95.215.58.52
-Received: from mta1.migadu.com (out-52.mta1.migadu.com [95.215.58.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796214341;
+	b=RQyXOsmqa/Lub5OCb4mz37tpUmlMLZH6VxWPSrkViL8Dh9rMIZBx4Iblyfe3ib9YXc9R
+	 Jc+gSr3zvcWhPjvBcMOzyndr6Jvb0Eq16NDKnwhpfhwlnG7MGs4B5wTsqKwj7z+bT5svM
+	 61wwbWlUcbPAml5gj3B+K4QgDKyUzdTL53ru8HcrGKcD4PV/77rXcmt3VCB9BWt8dOH5y
+	 K9WZ8Tm/5w0TrfzjAUy18n+M40CKQG5ImyacYGjAUemoGnzTOhvHjDwkl70spmY0PCTLx
+	 BQKanKnGgF+MzggVmu/jbeR/wONvU3SRrw354GNHe0ejywJvXvah6K9bSl+TIQACjyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214341;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
+	b=1Tub6A0g3yI+PnCNbAMF0aDjaMTcjzQDSX6bsF7GP8ONVwC0CRtoWVnuvlrH+cDq9xlx
+	 9cAejjRzM4LvELcLahhpaxJvmhxN2ZFzLF4pGOOfZPwg0Ttjw0Eg3k2+a/H6YiYFV6LjX
+	 Mfw9ysEe2albCnCJLukqkUXTfs7NDBN7C8qOisiol785u5CVEwnjPo22Jz1HnIGNXurgC
+	 VP/NFy046mSxdlVRigv4RKzmAa4py5B91Wq4q3G06SZAB3jhPAT5BM4umGfTETTH0aVKO
+	 rxMzlDniDn6VsthAtUM3tAV4wD77yuxMWEotP18SfmaysvCIn0THmQG2rn69/dHaDTQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RJVGDmor;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Qt+2a1Rd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3CEE606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:25:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C3CEE606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D69606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:25:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D69606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ZsX752b8
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7ZfrAp+LbMEEq3sn6h8bVlPUQgsqT7ATgudYng7Kd0E=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796214331; v=1; x=1796819131;
- b=ZsX752b86dpph4BpsQ6TpIqSmJ3fXo3QU/ANy0hDdaE8/jmcgfzqWx4BwDVLzndFO4aFBPen
- LmjhzVVbGTKKvQ2Pesfj59IkQWwd/gUknU2Krf57eBBCtmE0TYwQ1k2cKlSyidwrqD25IGLo1H4
- zUBBx6AkE13ooUStOydoDFjs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 603bbef00f5a6a1b;
-	Wed, 02 Dec 2026 12:25:29 +0000
-X-Mizu-Trace-ID: 603bbef00f5a6a1b
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 12:25:22 +0000
-From: Akhilesh Patil <akhilesh.patil@linux.dev>
-To: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, maxwell@maxwelld.cc,
-	u.kleine-koenig@baylibre.com
-Cc: linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: [PATCH v2 2/2] iio: chemical: acd10: Add driver for ACD10 CO2 sensor
-Message-ID: <8aad2c61de154bd9ffc82aa94747da6fa8333687.1796211342.git.akhilesh.patil@linux.dev>
-References: <cover.1796211342.git.akhilesh.patil@linux.dev>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RJVGDmor;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Qt+2a1Rd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796214339;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
+	b=RJVGDmorOZSIxiPDvChD4olMlZkHcS4gYgO6sLyHZfbLXal6UxR4rlGTMFngdh5oLKyWOv
+	Q/3LUE7f4XoItJmbAemHvhwF7loVQd19yxuQFKY+c+RZApwEPpQkEbQhA1QQIdIMeA5po7
+	UvaQZCheC92G/OXaoubr8y9StDtac6o=
+Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
+ [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-35-KI8603IiMD-F8AqCz4yfpw-1; Wed, 2 Dec 2026 12:25:38 +0000
+X-MC-Unique: KI8603IiMD-F8AqCz4yfpw-1
+X-Mimecast-MFC-AGG-ID: KI8603IiMD-F8AqCz4yfpw_1796214337
+Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c50b0de2139so898738066b.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:25:37 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796214337; cv=none;
+        d=google.com; s=arc-20260327;
+        b=spLr/uvrycqm/OsCsqfwd342PheWiDt4ciduqynAPH/smcQG0y2O2O9phAQX2OgQMT
+         RkTJgjaZIwBEtf0my5KjVcQk2daABeiMg6hMOKGjp4M78gvoUUzaPfr3L1pnd1z2glfh
+         L9OPuDAf4WqHuxcvyUsqUHCrlgz6ULrDqqZgUZLVRROBBYjyIHiWZemW375bDxbPXrcW
+         q+72xIbpap/FkHsZQyxK9LXZanWlF7Lc7O5ukJN+KPt/1vSA9bgSGgQWEd1wRbne7T6b
+         rebgii7LLMwMF57jsFOBh4+FSqdIuaVZTgWuAGAiXs9PR4aSUEMBwQHIXO37lV851Ofb
+         XYhA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
+        fh=jGYyBo+n14UbOnL8xkQ2h9Q6VLWO1+QHxul2I32rsvk=;
+        b=RunasWE7ru25vI442RPCFKAkiLACkXWTViHb9gjkBudhf76cKENj1h7ADiPKk7YDj3
+         a5K5CEX9c1ypqmBnnObAYFRoqIN+1dkQtAelNIRuwmAxIDtWVdGUjF56mVuVC1zt6gwX
+         cSzEc55F0yVfWABRh12S1fdIdreGH4hlCQxAxyUqKmi/ciuqR1dzoE0FL5Vpdtd+AnYH
+         drUch8rHh3wPowgRRWJPgIr43JXdQtk5gWUxyAAdag2+5R9QN0hTN9SBGAe439Esz0zH
+         xb7iuIbAv/RWNx7Fl7ZOTGKu43iG8Q9dvpHnwX1GMWyfM2C6bI6PuE8TkDTJaVy5ZphQ
+         43Kg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796214337; x=1796819137; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
+        b=Qt+2a1Rd7iqj1T++bYbmzCZmhu5BO3VVrNN4kqGQInZpAuvZtGHSzOC9XpGaQSLazD
+         yD7NNtLkShKTf1z3Kpsm6tY3lrVNIHRU4L5vue1NsBblQiASpggWPvFS8OtXDNLCX6zv
+         eR3DYgr6wMyB/H2x2XChQe6f4Clmtac8YHtlDTcozbb8s8YmMVdXTdbVROpkRHaoz+7s
+         i89uyikHAYu0knSfU1h83T2G8p6LkqVfc8kkGvfe935fLhg/WcGfS+7w5/cwiZxuUwGH
+         OWE0eYSYlcyD4ce6a1g8COb6E2wS7RQ7pKXlJcz9+5xoPg7CIQq2MOOK777vktJaRXuI
+         6wEA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796214337; x=1796819137;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
+        b=kLkzy82noibl2AfeeOp+hQ2/iyY7892cqKLdsADXlEEtVJsh65WhSonNALZfryB3fh
+         Ey1ome/XRgkiPoiLN/UAK4uaZMnbI9IkqaiBTo2g6dFYW1KI878WOYx4zPVOj7EBFUNu
+         xZZBOV/43IvXJ5mNDzdm/7ZEAF+TZToMM+2Z7LFQKefZXx+f3gXyxQIt/tbKJ3VSqPGN
+         1C7H7aMcYEc+A6jNN4an4xNelYIVLvM/qbGaZowKpY8Wm0uPs8yb7vg5ERYuTx1bIBae
+         C7w+hqwBmoNICMU8SLtXBF8B0jaSVWke5gN1MuKaA/vOXt8wOJFEGjfEY5WqUdryfG/M
+         sEOQ==
+X-Forwarded-Encrypted: i=1; AL+hErGclRs7SRBGnM+4vTqg7Jhve6pwJN7RexZOI9gU+0Y8Db+ypbzuhH/dUVro0t720WrebpMmsJSK4BDdKdk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pzNTgjg1AfCFkhFRtqWrgNxwUec0SDnjmo+ZqIjkoUlRwe9wG
+	W30KDNfG9D1UMad3TTP59/J+Dgj32xTLu4o1Ng6G9SO/jsxhKMHKYs5qIdj6XU5y+qkRXAVIU41
+	LOPQCjhMNbdJ4yBZW6I/1y8Sj2SNXV0Jsl15ZSqQZnx2nL8+WNhoqpqxJgWQvrMJgQACpzeGq2s
+	k/QAB9B8yojp/jezhZylnkr3RThsQYKqcETyJOyWVkJhIoxU0u
+X-Gm-Gg: AZFdTZcVhFJkl3ay34pIZpv3BjiQEAOlKPj959vmgAR/N1WoEl3FUmn0fkC3ZjyQuex
+	dOvN/Tb3+gT3zTu9wmzX5vBvdW1AKC1k/r8w+rH9FaLlkDHCgWSOS0JusI3ebnOlxrInkvKJPuv
+	0fYPMk8ptTGVkeKYsk+1CK1VNLbrrtWZwtH3GxiqvxTfaIAln1HitRuqxNczB7xg6fvDJYejCmo
+	wOxK8NYsDxJ5Vmd
+X-Received: by 2002:a17:906:d0cc:b0:c50:48b8:22bf with SMTP id a640c23a62f3a-c513aad45e3mr2499887866b.36.1796214336757;
+        Wed, 02 Dec 2026 04:25:36 -0800 (PST)
+X-Received: by 2002:a17:906:d0cc:b0:c50:48b8:22bf with SMTP id
+ a640c23a62f3a-c513aad45e3mr2499884266b.36.1796214336262; Wed, 02 Dec 2026
+ 04:25:36 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,475 +125,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <cover.1796211342.git.akhilesh.patil@linux.dev>
+References: <axAE9uEUKpfsus8Q@sirena.org.uk>
+In-Reply-To: <axAE9uEUKpfsus8Q@sirena.org.uk>
+From: Brian Masney <bmasney@redhat.com>
+Date: Wed, 2 Dec 2026 07:25:24 -0500
+X-Gm-Features: Aa3M54qKKuuXb1eW4XXzoz4zSNE_96Wy9FOqBKhRbCHMdY7dzTVRUpbeg6RNSwo
+Message-ID: <CABx5tqJ=AOigmM1FXW1yn7mQVV0g2QpyQV+4z2EXDrzP4RE6Tw@mail.gmail.com>
+Subject: Re: Missing signoff in the clk tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, linux-kernel@vger.kernel.org, 
+	linux-next@vger.kernel.org, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add driver for Aosong ASAIR ACD10 carbon dioxide sensor.
-Use serdev interface to communicate with sensor over UART.
-Implement read co2, get software revision, get instrument number
-commands.
++ Angelo
 
-Tested on TI am62x sk board on UART5 with 1200 baud rate.
+On Wed, Dec 2, 2026 at 6:46=E2=80=AFAM Mark Brown <broonie@kernel.org> wrot=
+e:
+>
+> Commits
+>
+>   6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_clk_clean=
+up_pllfhs")
+>   a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into mtk_clk_re=
+gister_pllfhs")
+>   2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using set/clr re=
+gs")
+>   4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock ops to mtk=
+_pllfh_data")
+>   7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set/clr regs=
+")
+>   b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization delay definit=
+ion")
+>   efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off sequence=
+s")
+>   696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register offsets")
+>   e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related symbol na=
+mes")
+>   294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 system/base cl=
+ocks and resets")
+>   dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 dt-binding=
+s into MT8186")
+>   833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 dt-binding=
+s into MT8186")
+>   09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 dt-binding=
+s into MT8186")
+>   3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 compatible=
+s")
+>   cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cells' requi=
+red for MT8195")
+>   1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cells' requi=
+red for MT8192")
+>   51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cells' requi=
+red for MT8186")
+>   24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top clock IDs")
+>   8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP clock IDs")
+>   afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen IDs")
+>   3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID")
+>   dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
+>   8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
+>   336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask width")
+>   351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask width")
+>
+> are missing a Signed-off-by from their committers
 
-Signed-off-by: Akhilesh Patil <akhilesh.patil@linux.dev>
----
- MAINTAINERS                   |   7 +
- drivers/iio/chemical/Kconfig  |  10 +
- drivers/iio/chemical/Makefile |   3 +
- drivers/iio/chemical/acd10.c  | 389 ++++++++++++++++++++++++++++++++++
- 4 files changed, 409 insertions(+)
- create mode 100644 drivers/iio/chemical/acd10.c
+Hi Angelo,
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index e8f06145fb54..a5d70cd11dda 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -3743,6 +3743,13 @@ S:	Supported
- W:	http://www.akm.com/
- F:	drivers/iio/magnetometer/ak8974.c
- 
-+AOSONG ACD10 CARBON DIOXIDE SENSOR DRIVER
-+M:	Akhilesh Patil <akhilesh.patil@linux.dev>
-+L:	linux-iio@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/iio/chemical/aosong,acd10.yaml
-+F:	drivers/iio/chemical/acd10.c
-+
- AOSONG AGS02MA TVOC SENSOR DRIVER
- M:	Anshul Dalal <anshulusr@gmail.com>
- L:	linux-iio@vger.kernel.org
-diff --git a/drivers/iio/chemical/Kconfig b/drivers/iio/chemical/Kconfig
-index b22afa1f6d59..2bbf49135997 100644
---- a/drivers/iio/chemical/Kconfig
-+++ b/drivers/iio/chemical/Kconfig
-@@ -5,6 +5,16 @@
- 
- menu "Chemical Sensors"
- 
-+config ACD10
-+	tristate "Aosong ACD10 CO2 gas sensor"
-+	depends on SERIAL_DEV_BUS
-+	help
-+	  Say Y here to build Aosong ASAIR ACD10 CO2 (carbon dioxide)
-+	  sensor driver.
-+
-+	  To compile this ACD10 driver as a loadable kernel module,
-+	  choose M here: the module will be called acd10
-+
- config AOSONG_AGS02MA
- 	tristate "Aosong AGS02MA TVOC sensor driver"
- 	depends on I2C
-diff --git a/drivers/iio/chemical/Makefile b/drivers/iio/chemical/Makefile
-index 2287a00a6b75..2187f596728c 100644
---- a/drivers/iio/chemical/Makefile
-+++ b/drivers/iio/chemical/Makefile
-@@ -3,7 +3,10 @@
- # Makefile for IIO chemical sensors
- #
- 
-+CONTEXT_ANALYSIS_acd10.o := y
-+
- # When adding new entries keep the list in alphabetical order
-+obj-$(CONFIG_ACD10)	+= acd10.o
- obj-$(CONFIG_AOSONG_AGS02MA)	+= ags02ma.o
- obj-$(CONFIG_ATLAS_PH_SENSOR)	+= atlas-sensor.o
- obj-$(CONFIG_ATLAS_EZO_SENSOR)	+= atlas-ezo-sensor.o
-diff --git a/drivers/iio/chemical/acd10.c b/drivers/iio/chemical/acd10.c
-new file mode 100644
-index 000000000000..a77dde636ea7
---- /dev/null
-+++ b/drivers/iio/chemical/acd10.c
-@@ -0,0 +1,389 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * ACD10 CO2 gas sensor driver
-+ *
-+ * Copyright (c) 2026 Akhilesh Patil <akhilesh.patil@linux.dev>
-+ *
-+ * Datasheet:
-+ * https://www.es.co.th/Schemetic/PDF/ACD10.PDF
-+ *
-+ * TODO additional features:
-+ *	1) single-point calibration feature.
-+ *	2) Sensor preheat wait feature.
-+ */
-+
-+#include <linux/array_size.h>
-+#include <linux/bits.h>
-+#include <linux/cleanup.h>
-+#include <linux/completion.h>
-+#include <linux/dev_printk.h>
-+#include <linux/errno.h>
-+#include <linux/iio/iio.h>
-+#include <linux/iio/sysfs.h>
-+#include <linux/iio/types.h>
-+#include <linux/jiffies.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/regulator/consumer.h>
-+#include <linux/serdev.h>
-+#include <linux/string.h>
-+#include <linux/sysfs.h>
-+#include <linux/types.h>
-+#include <linux/unaligned.h>
-+
-+#define ACD10_SERIAL_BAUDRATE		1200
-+#define ACD10_SERDEV_TIMEOUT		msecs_to_jiffies(500)
-+#define ACD10_FRAME_START		0xFE
-+#define ACD10_FRAME_FIXED_CODE		0xA6
-+#define ACD10_FRAME_START_IDX		0U
-+#define ACD10_FRAME_FIXED_CODE_IDX	1U
-+#define ACD10_FRAME_DATA_LEN_IDX	2U
-+#define ACD10_FRAME_CMD_CODE_IDX	3U
-+#define ACD10_FRAME_DATA_START_IDX	4U
-+#define ACD10_FRAME_DATA_LEN_MAX	11U
-+
-+struct acd10_state {
-+	struct serdev_device *serdev;
-+
-+	/* Lock to acquire during CMD/RESP sequence */
-+	struct mutex lock;
-+	struct completion buf_ready;
-+
-+	/* Single buffer to hold tx and rx data */
-+	u8 buf[16];
-+	u8 buf_idx;
-+	u8 rx_expected_len;
-+
-+	u8 sw_rev[16];
-+	u8 inst_num[16];
-+};
-+
-+enum acd10_cmds {
-+	ACD10_CMD_READ_CO2 = 0,
-+	ACD10_CMD_CAL = 1,
-+	ACD10_CMD_READ_SWREV = 2,
-+	ACD10_CMD_READ_INS_NUM = 3,
-+};
-+
-+struct acd10_cmd_info {
-+	u8 cmd_code;
-+	u8 tx_frame_len;
-+	u8 tx_data_len;
-+	u8 rx_frame_len;
-+};
-+
-+static const struct acd10_cmd_info cmd_info[] = {
-+	[ACD10_CMD_READ_CO2] = {
-+		.cmd_code = 0x01,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		.rx_frame_len = 9,
-+	},
-+
-+	[ACD10_CMD_CAL] = {
-+		.cmd_code = 0x03,
-+		.tx_frame_len = 7,
-+		.tx_data_len = 2,
-+		.rx_frame_len = 5,
-+	},
-+
-+	[ACD10_CMD_READ_SWREV] = {
-+		.cmd_code = 0x1E,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		/*
-+		 * Note: datasheet says sw rev response is D1-D11 with D11 reserved.
-+		 * However, sensor actually sends only D1-D10 (10 bytes).
-+		 * Hence, rx_frame_len is 15 and not 16.
-+		 */
-+		.rx_frame_len = 15,
-+	},
-+
-+	[ACD10_CMD_READ_INS_NUM] = {
-+		.cmd_code = 0x1F,
-+		.tx_frame_len = 5,
-+		.tx_data_len = 0,
-+		.rx_frame_len = 15,
-+	}
-+};
-+
-+static u8 acd10_get_checksum(u8 *buf, u8 len)
-+{
-+	u8 checksum = 0;
-+
-+	for (u8 i = ACD10_FRAME_FIXED_CODE_IDX; i < len - 1; i += 1)
-+		checksum += buf[i];
-+
-+	return checksum;
-+}
-+
-+/*
-+ * Do transfer based on command and fill drv_state->buf with received data.
-+ * Caller of this function should use mutex drv_state->lock.
-+ */
-+static int acd10_serdev_transfer(struct acd10_state *drv_state, enum acd10_cmds cmd)
-+				 __must_hold(&drv_state->lock)
-+{
-+	struct serdev_device *serdev = drv_state->serdev;
-+	struct device *dev = &serdev->dev;
-+	int ret;
-+
-+	/* Prepare transmit buffer along with checksum and send over serial */
-+	drv_state->buf[ACD10_FRAME_START_IDX] = ACD10_FRAME_START;
-+	drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] = ACD10_FRAME_FIXED_CODE;
-+	drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] = cmd_info[cmd].tx_data_len;
-+	drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] = cmd_info[cmd].cmd_code;
-+	drv_state->buf[cmd_info[cmd].tx_frame_len - 1] =
-+		acd10_get_checksum(drv_state->buf, cmd_info[cmd].tx_frame_len);
-+	drv_state->buf_idx = 0;
-+	drv_state->rx_expected_len = cmd_info[cmd].rx_frame_len;
-+	reinit_completion(&drv_state->buf_ready);
-+
-+	ret = serdev_device_write(serdev, drv_state->buf, cmd_info[cmd].tx_frame_len,
-+				  ACD10_SERDEV_TIMEOUT);
-+	if (ret < 0)
-+		return ret;
-+	if (ret != cmd_info[cmd].tx_frame_len)
-+		return -EIO;
-+
-+	/* Wait till we receive expected number of bytes for sent cmd */
-+	ret = wait_for_completion_interruptible_timeout(&drv_state->buf_ready,
-+							ACD10_SERDEV_TIMEOUT);
-+	if (ret < 0)
-+		return ret;
-+	if (!ret)
-+		return -ETIMEDOUT;
-+
-+	if (drv_state->buf[ACD10_FRAME_START_IDX] != ACD10_FRAME_START ||
-+	    drv_state->buf[ACD10_FRAME_FIXED_CODE_IDX] != ACD10_FRAME_FIXED_CODE) {
-+		dev_err(dev, "RX frame invalid\n");
-+		return -EIO;
-+	}
-+
-+	if (drv_state->buf[ACD10_FRAME_DATA_LEN_IDX] > ACD10_FRAME_DATA_LEN_MAX)
-+		return -EIO;
-+
-+	/* Validate command echo in the frame received from the sensor */
-+	if (drv_state->buf[ACD10_FRAME_CMD_CODE_IDX] != cmd_info[cmd].cmd_code)
-+		return -EIO;
-+
-+	if (drv_state->buf[cmd_info[cmd].rx_frame_len - 1] !=
-+	    acd10_get_checksum(drv_state->buf, cmd_info[cmd].rx_frame_len)) {
-+		dev_err(dev, "Checksum error\n");
-+		return -EIO;
-+	}
-+
-+	return 0;
-+}
-+
-+static int acd10_get_sw_rev(struct iio_dev *indio_dev)
-+{
-+	struct acd10_state *drv_state = iio_priv(indio_dev);
-+	struct device *dev = &indio_dev->dev;
-+	int ret;
-+
-+	guard(mutex)(&drv_state->lock);
-+
-+	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_SWREV);
-+	if (ret)
-+		return ret;
-+
-+	memcpy(drv_state->sw_rev, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-+	drv_state->sw_rev[10] = '\0';
-+
-+	dev_dbg(dev, "Software revision: %s\n", drv_state->sw_rev);
-+
-+	return 0;
-+}
-+
-+static int acd10_get_instrument_num(struct iio_dev *indio_dev)
-+{
-+	struct acd10_state *drv_state = iio_priv(indio_dev);
-+	struct device *dev = &indio_dev->dev;
-+	int ret;
-+
-+	guard(mutex)(&drv_state->lock);
-+
-+	ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_INS_NUM);
-+	if (ret)
-+		return ret;
-+
-+	memcpy(drv_state->inst_num, &drv_state->buf[ACD10_FRAME_DATA_START_IDX], 10);
-+	drv_state->inst_num[10] = '\0';
-+
-+	dev_dbg(dev, "Instrument number: %s\n", drv_state->inst_num);
-+
-+	return 0;
-+}
-+
-+static size_t acd10_receive_buf(struct serdev_device *serdev,
-+				const u8 *data, size_t len)
-+{
-+	struct iio_dev *indio_dev = serdev_device_get_drvdata(serdev);
-+	struct acd10_state *drv_state = iio_priv(indio_dev);
-+	size_t consume = len;
-+	int i = 0;
-+
-+	while (drv_state->rx_expected_len && consume > 0 &&
-+	       drv_state->buf_idx < sizeof(drv_state->buf)) {
-+		drv_state->buf[drv_state->buf_idx++] = data[i++];
-+		consume -= 1;
-+		drv_state->rx_expected_len -= 1;
-+	}
-+
-+	if (drv_state->rx_expected_len == 0) {
-+		drv_state->buf_idx = 0;
-+		complete(&drv_state->buf_ready);
-+	}
-+
-+	return len;
-+}
-+
-+static int acd10_read_raw(struct iio_dev *indio_dev,
-+			  struct iio_chan_spec const *chan,
-+			  int *val, int *val2, long mask)
-+{
-+	struct acd10_state *drv_state = iio_priv(indio_dev);
-+
-+	switch (mask) {
-+	case IIO_CHAN_INFO_RAW: {
-+		int ret;
-+
-+		guard(mutex)(&drv_state->lock);
-+
-+		ret = acd10_serdev_transfer(drv_state, ACD10_CMD_READ_CO2);
-+		if (ret)
-+			return ret;
-+
-+		*val = get_unaligned_be16(&drv_state->buf[ACD10_FRAME_DATA_START_IDX]);
-+
-+		return IIO_VAL_INT;
-+	}
-+
-+	case IIO_CHAN_INFO_SCALE:
-+		*val = 0;
-+		*val2 = 100;
-+		return IIO_VAL_INT_PLUS_MICRO;
-+
-+	default:
-+		return -EINVAL;
-+	}
-+}
-+
-+static ssize_t serialnumber_show(struct device *dev,
-+				 struct device_attribute *attr,
-+				 char *buf)
-+{
-+	struct acd10_state *drv_state = iio_priv(dev_to_iio_dev(dev));
-+
-+	return sysfs_emit(buf, "%s\n", drv_state->inst_num);
-+}
-+
-+static IIO_DEVICE_ATTR_RO(serialnumber, 0);
-+
-+static struct attribute *acd10_attrs[] = {
-+	&iio_dev_attr_serialnumber.dev_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group acd10_attrs_group = {
-+	.attrs = acd10_attrs,
-+};
-+
-+static const struct iio_info acd10_info = {
-+	.attrs	  = &acd10_attrs_group,
-+	.read_raw = &acd10_read_raw,
-+};
-+
-+static const struct iio_chan_spec acd10_channels[] = {
-+	{
-+		.type = IIO_CONCENTRATION,
-+		.channel2 = IIO_MOD_CO2,
-+		.modified = 1,
-+		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW) |
-+				      BIT(IIO_CHAN_INFO_SCALE),
-+	},
-+};
-+
-+static const struct serdev_device_ops acd10_ser_ops = {
-+	.receive_buf = &acd10_receive_buf,
-+	.write_wakeup = serdev_device_write_wakeup,
-+};
-+
-+static int acd10_probe(struct serdev_device *serdev)
-+{
-+	struct device *dev = &serdev->dev;
-+	struct acd10_state *drv_state;
-+	struct iio_dev *indio_dev;
-+	unsigned int baudrate;
-+	int ret;
-+
-+	indio_dev = devm_iio_device_alloc(dev, sizeof(*drv_state));
-+	if (!indio_dev)
-+		return -ENOMEM;
-+
-+	indio_dev->name = "acd10";
-+	indio_dev->channels = acd10_channels;
-+	indio_dev->num_channels = ARRAY_SIZE(acd10_channels);
-+	indio_dev->info = &acd10_info;
-+
-+	serdev_device_set_drvdata(serdev, indio_dev);
-+
-+	drv_state = iio_priv(indio_dev);
-+	drv_state->serdev = serdev;
-+
-+	init_completion(&drv_state->buf_ready);
-+	ret = devm_mutex_init(dev, &drv_state->lock);
-+	if (ret)
-+		return ret;
-+
-+	ret = devm_regulator_get_enable(dev, "vcc");
-+	if (ret)
-+		return ret;
-+
-+	serdev_device_set_client_ops(serdev, &acd10_ser_ops);
-+	ret = devm_serdev_device_open(dev, serdev);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "ACD10: serial device open failed\n");
-+
-+	baudrate = serdev_device_set_baudrate(serdev, ACD10_SERIAL_BAUDRATE);
-+	dev_dbg(dev, "baud rate set to: %u\n", baudrate);
-+	if (baudrate != ACD10_SERIAL_BAUDRATE)
-+		return dev_err_probe(dev, -EIO, "baud rate expected: %u, got: %u\n",
-+				     ACD10_SERIAL_BAUDRATE, baudrate);
-+
-+	serdev_device_set_flow_control(serdev, false);
-+	ret = serdev_device_set_parity(serdev, SERDEV_PARITY_NONE);
-+	if (ret)
-+		return ret;
-+
-+	ret = acd10_get_sw_rev(indio_dev);
-+	if (ret)
-+		return ret;
-+
-+	ret = acd10_get_instrument_num(indio_dev);
-+	if (ret)
-+		return ret;
-+
-+	return devm_iio_device_register(dev, indio_dev);
-+}
-+
-+static const struct of_device_id acd10_of_match_table[] = {
-+	{ .compatible = "aosong,acd10", },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, acd10_of_match_table);
-+
-+static struct serdev_device_driver acd10_driver = {
-+	.driver = {
-+		.name = "acd10",
-+		.of_match_table = acd10_of_match_table,
-+	},
-+	.probe = acd10_probe,
-+};
-+module_serdev_device_driver(acd10_driver);
-+
-+MODULE_AUTHOR("Akhilesh Patil");
-+MODULE_DESCRIPTION("ACD10 CO2 gas sensor driver over serdev interface");
-+MODULE_LICENSE("GPL");
--- 
-2.47.3
+Can you take care of fixing these and send an updated pull? I have a
+clk-mediatek topic branch with just that pull from you and I can
+easily rebase it.
 
+Brian
