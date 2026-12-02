@@ -1,65 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796193355;
-	b=4EUXTi9s+mcexVynStVJ2BvjKpIioPABnXuD4SyK9WnuWRaU3EBZRFoAPXZw17u/mhAR
-	 1fB6TDxx2e8i6fUnBZ5yHsSytaKGNHdPpIm8HG2ImIu8mg0BqKoUU99Khq2ZqWleu8h6n
-	 LLhieO6nF14pj59YLDYo8wl6eG2Seuy72cqI91HL38YI5LMLq4aGzTKrJDX4uKTMcK451
-	 +T25YwQAyNs81Vrr/XutNFwz/lAVpYFCvBjmVc3O8yn9LOpdCaZx06z663f4Wqm26fN6C
-	 4xunEUtrEwaAZcxEgPPLiEmq4X3B3PhiIBKeYlyUHUxaewlBU539T9HYiKJDq7NR6WQ==
+	t=1796193362;
+	b=QtwweFIR6L3nyTUnkbJ5YhO3XL6Cvnf8XCbW0g4EZOffRqaxSg5qyM00Rhpyq8rHhKtq
+	 gCriwc9/nmL4yJowpViLmZmJ6GTl5BE5AFq6L81ga829zwv+c75pjO9PYgXWbaSW02WdL
+	 nugy/7F4aAIJwM8Hk8d4qzqXPWfMtkiAmqtJd6icbnH6rWxKo8jil02VKhK0lODhPvcEq
+	 +KMZR+8mbBvX4r3bRpfE5ngx3Gzg3YOGCkcZi5JBkRoWaIP652NA/nhEgZErrfys24nRG
+	 XDkoGyJMr/dSucEA43DtM89MzQrdetZSciSZSj6bbfr3eYZhWgsnvpM1ZYJw8/vinSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193362;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
 	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
-	bh=4CfRCISKaUfvlxADLmdA9mSe+FQm0MkTvyy26GOlOBg=;
-	b=3c000Q8pBZ9/wSF9Hs69dV+C9G4s1Csz8WKNvKGRuR7rZlSNnPI8KmbCrmEitybS9+U6
-	 6mH1tBr+vC+P874fEhgs81dOezXYNw24BWrl6xdr2ay0P4LQugCxP4YKCAjqFhCwuUEaR
-	 i2CQnC/YnR89DT3/k9j+LS16PGZIWF2nhrPur3Z0JaofW7XDXbkFFlvQsqvIYPWFUImU5
-	 9JU130qxO9/ZOFVeY1yNl2vvMZoGm8N3Q/gMEhMmIX4dyzV3SzVwo1mib3oI/SFZyi/JT
-	 7+V4YqQOHmIKk+KRfLgDoXULwuZJE9lf/J1xaTc6Qr94mkhtXr7WjJX+tzVx62H2dyQ==
+	bh=XP3vHlLMKnJ9BwlNRsQKN6dvDJ5XXc4W4CC9uIk+R7s=;
+	b=09OtcrnuLjaDu7bz0MPn6NssnT21O5/USd8ZEYkGd1BJNBbPjBurJLg2UEK1nN0d7e2A
+	 6rVQ6l1ds6Y0BpcuviRgnMoFtZnjvyVzRoI+peFG9+dJfOwuk80VLAD2jGPpJp6Io2UdT
+	 /kYxI0sxpp9yHpzkAP3HxaAW0tfWTEMWXCxbEVwSzMROyQEuIcpSo5V8dOTxxNDS6FrFz
+	 D3+sDpfcrhQZrFp6Fm3Sple93UEHkByYe44vXlFEK1S2srMXBIVY3i4TVQBzmBJEUFUNR
+	 TuTurzID5eouYBC7QmoHrn5o4jIC/bREcP4stSGii/TDzJ66ifbZeMHhOWV44fAlLaw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=imgtec.com;
 	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=IOkWs9mj;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=XyFuzoXm;
 	arc=none smtp.remote-ip=91.207.212.86
 Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9179606A32F;
-	Wed,  2 Dec 2026 06:35:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9179606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8632A606A680;
+	Wed,  2 Dec 2026 06:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8632A606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=IOkWs9mj
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=XyFuzoXm
 Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
-	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B25E9kC3267371;
-	Wed, 2 Dec 2026 06:35:23 GMT
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6B25E9k93267371;
+	Wed, 2 Dec 2026 06:35:19 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=4
-	CfRCISKaUfvlxADLmdA9mSe+FQm0MkTvyy26GOlOBg=; b=IOkWs9mjyQK5Ziexn
-	aRscnI/o3zSB55tY54gsoBaDpMu0bdWdfy6/ZpPr3z0ur9hb6u4XpOb03i4ZLkTK
-	nUUmWXdZzqY9/k7PgNZSSHGYT6Zmte7cSxGgL1nghqxKYXAfu6gVv32Naaa2eV1R
-	IOXK41S3BRZdPXnUPfHF0HRarBe7sYYSTtWo4ZXUcznu5KH6p/Vm7hPR2AHVBlii
-	bO+CXW5Vj0cMsmKnk7zyD5GVRmLw+nMjczuP5033qLAMdeoIuZdDguJX9r1j5oSE
-	WVLIgO/3JNVc1E4cmPE8O6bP/j/ZilLxGbGt4Prwo6ekTj/Xa9MKp78kT4V7FtXy
-	4BVNg==
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=X
+	P3vHlLMKnJ9BwlNRsQKN6dvDJ5XXc4W4CC9uIk+R7s=; b=XyFuzoXmP1gS5YDy7
+	hro/l/EVfiXM8sPV5tv8sLBgWTVRvy8CRD2KwrxJByw2npymX0+TwAchFcIcWhWa
+	Kr2Wib28YYFxGotIgYDwW+5VOqOoZ4PXD2vNDha6gG5MA7DDaR6LOjU5d2oFBSic
+	EzUGJPw/Bg3szmAib3fSVVALoR9oxMtVBIbp6ugY7zuzvyXjFaaqac5pZdZLFHPU
+	i67Sq2wgsYju95DT5tXKqt9bEzSPUc+xZ3PaClb77xIF2JQnf0JsOn6OkVUh/zJL
+	IXXTJPJrmma/vXkEXoiMxOP2KPlsvlYHffVGle+4XFKIFuJnx1o5gpVuYCNDVEw0
+	a5vOg==
 Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utp7w-1
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4j7p3utp7s-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Wed, 02 Dec 2026 06:35:22 +0000 (GMT)
+	Wed, 02 Dec 2026 06:35:19 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.10.203) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 06:35:20 +0000
+ 2026 06:35:16 +0000
 From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Wed, 2 Dec 2026 08:34:47 +0200
-Subject: [PATCH v2 6/6] drm/imagination: Avoid loop in configure_seg_mmu()
+Date: Wed, 2 Dec 2026 08:34:45 +0200
+Subject: [PATCH v2 4/6] drm/imagination: Release firmware after init
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,7 +71,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261202-b4-commonize-fw-segment-loading-v2-6-45fd5153c040@imgtec.com>
+Message-ID: <20261202-b4-commonize-fw-segment-loading-v2-4-45fd5153c040@imgtec.com>
 References: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
 In-Reply-To: <20261202-b4-commonize-fw-segment-loading-v2-0-45fd5153c040@imgtec.com>
 To: Alessio Belle <alessio.belle@imgtec.com>,
@@ -92,107 +92,450 @@ To: Alessio Belle <alessio.belle@imgtec.com>,
 CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
         <linux-kernel@vger.kernel.org>, <linux-riscv@lists.infradead.org>,
         <linux-hardening@vger.kernel.org>,
-        Alexandru Dadu <alexandru.dadu@imgtec.com>
+        Alexandru Dadu
+	<alexandru.dadu@imgtec.com>,
+        Matt Coster <opensource@mtcoster.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796193309; l=2620;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796193308; l=15719;
  i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=mH864ocXZNC25WYs2lKkZEbtfIlEtPaodCWW6jSS8bw=;
- b=RJojihqbzHzJpc9jLLjm/qcIzBEyqZtSCvhqlIz6lzalmVmQKUbsNEDoGh2RChyEqiJOAfFGo
- B00MiOPu7O0Bhla9qe/DGxITx6O0V2cZrh3ykxxudNKQCfecvKk4Rsd
+ bh=yoYh5AVWWBNNNmgt9oNgEPEY6jAY7RALXqCFOhJlaLE=;
+ b=swk3NiayCSLfYbMHVY5J5uOZP25iW2tjL74DwWyhcMc1ZRiHgGn4wbblUV3BHYlB/e5/wv7i7
+ vVv/ffrgjE2BjivRMNqTBrUxlvQ1jARyKguywc1qEKKnLWlXZUkfbsO
 X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
  pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Proofpoint-ORIG-GUID: Dl7kmacXnrT3k8DhirEWUHlpO_Izcj7d
-X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fbc2a cx=c_pps
+X-Proofpoint-ORIG-GUID: CfWmOl8t3fiCbKA7KFxAUhlmefKJ7z3E
+X-Authority-Analysis: v=2.4 cv=HItWhYtv c=1 sm=1 tr=0 ts=6b0fbc27 cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=4EFqt8Tv61wA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
- a=r_1tXGB3AAAA:8 a=RsU-mexvXcnqIS9unQEA:9 a=QEXdDO2ut3YA:10
+ a=r_1tXGB3AAAA:8 a=lS121WGtQZ6s-174XoMA:9 a=QEXdDO2ut3YA:10
  a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-GUID: Dl7kmacXnrT3k8DhirEWUHlpO_Izcj7d
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfX8xrzzX/7KX3s
- Zoi6h0hCpOC3WPxSJK43vSEpTjFZB2qbE7oozO9EEFHlKvK6jQd7LREQoQZTU2/XWhkLOV+TqCq
- bDwGFgb7tG+327A605CZZugN+Bzczlcgq/awPA8+nmxuVYEK0wxeG1BbY9aQ1iDtd9kNtgCqByu
- iKzLShTS55seu5qkkoricPbgkEY+D0lXTgNdtA8XVp+szSJFwf987whDWLsRHMG6O0U0XlgEukR
- fba9ycOfhzjjM5K+J2Gwhu1uZhszD8EqNPO9dkjo2ipCVnAuMHziiGW6Ecu+Y4j6dgdmot/el/x
- 2t7Ux0ZOrsxmh7IbnP1Ik3qmEBmoaeT42TWjHv9lCXtKCAkrVntd+nZB+ykHmBy3KyM3VXxanU4
- S3WZrqSkOHqtJNpR2hJQ5UJbno5Or20vOdoxZRhUECSY4nqt8Xab59yKT93+1vjUutLOTF+3Fk0
- CFj0Qw9awoxEwTFcR8Q==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfX88sKFQV7oaoh
- n81PGFwt5Q1fgVN0DQUfKTJHKUrqIjueSfEiUpgO/ENnTQepG9cPYTvGIFMEM/aAQOiqhNkP9Hs
- rXwOq4mTL01iNQ18EAgVPl058UU3Mlc=
+X-Proofpoint-GUID: CfWmOl8t3fiCbKA7KFxAUhlmefKJ7z3E
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfX47YjfVkbyfIy
+ OW7539SFtO6R1wpUfwoi53OjxTMuBHMFLpNIRQM7tisr1jR52e1RT3KnAOkFx5SZhzNeah3DvY9
+ NhxC+uYC5L8jPcVvNefys9Hxc5Z+K9WcArwvuFpu5Dt9zwxC4pZbmfV8AcrsVNrAyyirVeCYokO
+ KhpAbS1RFEgqBM7nLfupbzftr+BZE0Ff3YRh+gxi6E5hX5N/sk5y7STZ+LLAhna+kLjhoGvnzav
+ HXtuPGRZQLuQAROGJ5xoie89sTEASV+hzYK/gl1KiX9y3SaapPvNMfTrULU5+pUCWZ4HLG7gSIT
+ YZ4n0qqCh5r355f+S90bNi1N87fFORhZcJUZoFR0q3PwTzvCGUax4MUIS2yeRi0QQu40AzlBkNI
+ ka11pKY+DoJbIo9nf1rjyLypfGFrTegbi3oyhBz1JcNxi1/iTO1Dskn44M+DU/oFzGPBWnXA8Jm
+ l8whciHjpTskiixn9+g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNSBTYWx0ZWRfXwBpRljMGo9oB
+ MOdNLKs0DLyBJWyNH8jISfcmzxNJzxVFHN1gNowl38WVVHqeRIDgok+B6hT8jzYg3SUdU5JyH3P
+ Du+9+3fFuJbo5m4p2hyrTF+Pd0PywV8=
 
-From: Alessio Belle <alessio.belle@imgtec.com>
+From: Matt Coster <matt.coster@imgtec.com>
 
-Use recently added API to directly find the one section the code is
-looking for.
+There's no need to keep a struct firmware instance around after the
+initial firmware load, as we've already copied everything we need out of
+there during processing.
 
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+Signed-off-by: Matt Coster <matt.coster@imgtec.com>
 Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
 ---
- drivers/gpu/drm/imagination/pvr_fw_meta.c | 50 +++++++++++++++----------------
- 1 file changed, 24 insertions(+), 26 deletions(-)
+ drivers/gpu/drm/imagination/pvr_device.c   | 61 ++++++++++++++++--------------
+ drivers/gpu/drm/imagination/pvr_fw.c       | 11 +++---
+ drivers/gpu/drm/imagination/pvr_fw.h       | 15 ++++----
+ drivers/gpu/drm/imagination/pvr_fw_info.c  | 11 +++---
+ drivers/gpu/drm/imagination/pvr_fw_meta.c  | 13 ++++---
+ drivers/gpu/drm/imagination/pvr_fw_mips.c  |  5 ++-
+ drivers/gpu/drm/imagination/pvr_fw_riscv.c |  4 +-
+ 7 files changed, 66 insertions(+), 54 deletions(-)
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-index 53143a6ad2ca..92f54c846169 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
-@@ -353,32 +353,30 @@ configure_seg_id(u64 seg_out_addr, u32 seg_base, u32 seg_limit, u32 seg_id,
- static void
- configure_seg_mmu(struct pvr_device *pvr_dev, u32 **boot_conf_ptr)
- {
--	u64 data_seg_gpu_addr =
--		pvr_fw_obj_get_gpu_addr(pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj);
--	u64 seg_out_addr_top =
--		ROGUE_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
--						ROGUE_FW_SEGMMU_META_BIFDM_ID);
--
--	pvr_for_each_fw_section_desc(pvr_dev->fw_dev.metadata, desc) {
--		/*
--		 * FW code is using the bootloader segment which is already
--		 * configured on boot. FW coremem code and data don't use the
--		 * segment MMU. Only the FW data segment needs to be configured.
--		 */
--		if (desc->segment == PVR_FW_SEGMENT_DATA) {
--			u32 seg_id = ROGUE_FW_SEGMMU_DATA_ID;
--			u64 seg_out_addr = data_seg_gpu_addr;
--
--			seg_out_addr += desc->alloc_offset;
--			seg_out_addr |= seg_out_addr_top;
--
--			/* Write the sequence to the bootldr. */
--			configure_seg_id(seg_out_addr, desc->base_addr,
--					 desc->size, seg_id, boot_conf_ptr);
--
--			break;
--		}
--	}
-+	const struct pvr_fw_section_desc *data =
-+		pvr_fw_get_section_desc(pvr_dev, PVR_FW_SECTION_PRIVATE_DATA);
-+	struct pvr_fw_object *data_obj =
-+		pvr_dev->fw_dev.mem.segments[PVR_FW_SEGMENT_DATA].obj;
-+	u64 data_gpu_addr = pvr_fw_obj_get_gpu_addr(data_obj);
-+	u64 seg_out_addr = data_gpu_addr + data->alloc_offset;
-+	u32 data_base_addr = data->base_addr;
-+	u32 data_size = data->size;
-+
-+	/*
-+	 * FW code is using the bootloader segment which is already configured on boot.
-+	 * FW coremem code and data don't use the segment MMU. Only the FW data segment
-+	 * needs to be configured.
-+	 */
-+
-+	seg_out_addr |= ROGUE_FW_SEGMMU_OUTADDR_TOP_SLC(MMU_CONTEXT_MAPPING_FWPRIV,
-+							ROGUE_FW_SEGMMU_META_BIFDM_ID);
-+
-+	/* Write the sequence to the bootloader. */
-+	configure_seg_id(seg_out_addr,
-+			 data_base_addr,
-+			 data_size,
-+			 ROGUE_FW_SEGMMU_DATA_ID,
-+			 boot_conf_ptr);
+diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/imagination/pvr_device.c
+index 0c4832d2cce1..aa9a117c0038 100644
+--- a/drivers/gpu/drm/imagination/pvr_device.c
++++ b/drivers/gpu/drm/imagination/pvr_device.c
+@@ -350,14 +350,6 @@ pvr_build_firmware_filename(struct pvr_device *pvr_dev, const char *base,
+ 			 gpu_id->v, gpu_id->n, gpu_id->c, major);
  }
  
- static void
+-static void
+-pvr_release_firmware(void *data)
+-{
+-	struct pvr_device *pvr_dev = data;
+-
+-	release_firmware(pvr_dev->fw_dev.firmware);
+-}
+-
+ /**
+  * pvr_request_firmware() - Load firmware for a PowerVR device
+  * @pvr_dev: Target PowerVR device.
+@@ -365,11 +357,11 @@ pvr_release_firmware(void *data)
+  * See pvr_build_firmware_filename() for details on firmware file naming.
+  *
+  * Return:
+- *  * 0 on success,
++ *  * A pointer to the loaded firmware on success,
+  *  * Any error returned by pvr_build_firmware_filename(), or
+  *  * Any error returned by request_firmware().
+  */
+-static int
++static const struct firmware *
+ pvr_request_firmware(struct pvr_device *pvr_dev)
+ {
+ 	struct drm_device *drm_dev = &pvr_dev->base;
+@@ -380,7 +372,7 @@ pvr_request_firmware(struct pvr_device *pvr_dev)
+ 	filename = pvr_build_firmware_filename(pvr_dev, "powervr/rogue",
+ 					       PVR_FW_VERSION_MAJOR);
+ 	if (!filename)
+-		return -ENOMEM;
++		return ERR_PTR(-ENOMEM);
+ 
+ 	/*
+ 	 * This function takes a copy of &filename, meaning we can free our
+@@ -396,14 +388,12 @@ pvr_request_firmware(struct pvr_device *pvr_dev)
+ 	drm_info(drm_dev, "loaded firmware %s\n", filename);
+ 	kfree(filename);
+ 
+-	pvr_dev->fw_dev.firmware = fw;
+-
+-	return devm_add_action_or_reset(drm_dev->dev, pvr_release_firmware, pvr_dev);
++	return fw;
+ 
+ err_free_filename:
+ 	kfree(filename);
+ 
+-	return err;
++	return ERR_PTR(err);
+ }
+ 
+ /**
+@@ -701,40 +691,55 @@ pvr_device_info_validate(struct pvr_device *pvr_dev)
+ static int
+ pvr_device_gpu_init(struct pvr_device *pvr_dev)
+ {
++	const struct firmware *firmware;
+ 	int err;
+ 
+ 	err = pvr_load_gpu_id(pvr_dev);
+ 	if (err)
+ 		return err;
+ 
+-	err = pvr_request_firmware(pvr_dev);
+-	if (err)
+-		return err;
++	firmware = pvr_request_firmware(pvr_dev);
++	if (IS_ERR(firmware))
++		return PTR_ERR(firmware);
+ 
+-	err = pvr_fw_load_metadata_and_device_info(pvr_dev);
++	err = pvr_fw_load_metadata_and_device_info(pvr_dev, firmware);
+ 	if (err)
+-		return err;
++		goto out_release_firmware;
+ 
+-	if (PVR_HAS_FEATURE(pvr_dev, meta))
++	if (PVR_HAS_FEATURE(pvr_dev, meta)) {
+ 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_META;
+-	else if (PVR_HAS_FEATURE(pvr_dev, mips))
++	} else if (PVR_HAS_FEATURE(pvr_dev, mips)) {
+ 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_MIPS;
+-	else if (PVR_HAS_FEATURE(pvr_dev, riscv_fw_processor))
++	} else if (PVR_HAS_FEATURE(pvr_dev, riscv_fw_processor)) {
+ 		pvr_dev->fw_dev.processor_type = PVR_FW_PROCESSOR_TYPE_RISCV;
+-	else
+-		return -EINVAL;
++	} else {
++		err = -EINVAL;
++		goto out_release_firmware;
++	}
+ 
+ 	err = pvr_device_info_validate(pvr_dev);
+ 	if (err)
+-		return err;
++		goto out_release_firmware;
+ 
+ 	pvr_stream_create_musthave_masks(pvr_dev);
+ 
+ 	err = pvr_set_dma_info(pvr_dev);
+ 	if (err)
+-		return err;
++		goto out_release_firmware;
++
++	err = pvr_fw_init(pvr_dev, firmware);
++	if (err)
++		goto out_release_firmware;
++
++	err = 0;
++
++out_release_firmware:
++	if (err)
++		pvr_fw_free_metadata_and_device_info(pvr_dev);
++
++	release_firmware(firmware);
+ 
+-	return pvr_fw_init(pvr_dev);
++	return err;
+ }
+ 
+ /**
+diff --git a/drivers/gpu/drm/imagination/pvr_fw.c b/drivers/gpu/drm/imagination/pvr_fw.c
+index 2a5dcd9aeed7..4e082f83cff0 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw.c
++++ b/drivers/gpu/drm/imagination/pvr_fw.c
+@@ -466,6 +466,7 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
+  * pvr_fw_process() - Process firmware image, allocate FW memory and create boot
+  *                    arguments
+  * @pvr_dev: Device pointer.
++ * @firmware: Firmware to process
+  *
+  * Returns:
+  *  * 0 on success, or
+@@ -473,11 +474,10 @@ pvr_fw_destroy_structures(struct pvr_device *pvr_dev)
+  *  * Any error returned by pvr_fw_object_create_and_map().
+  */
+ static int
+-pvr_fw_process(struct pvr_device *pvr_dev)
++pvr_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware)
+ {
+ 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
+ 	struct pvr_fw_mem *fw_mem = &pvr_dev->fw_dev.mem;
+-	const u8 *fw = pvr_dev->fw_dev.firmware->data;
+ 	const struct pvr_fw_section_desc *private_data;
+ 	u8 *fw_code_ptr;
+ 	u8 *fw_data_ptr;
+@@ -572,7 +572,7 @@ pvr_fw_process(struct pvr_device *pvr_dev)
+ 		goto err_free_kdata;
+ 	}
+ 
+-	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, fw,
++	err = pvr_dev->fw_dev.defs->fw_process(pvr_dev, firmware,
+ 					       fw_mem->code, fw_mem->data, fw_mem->core_code,
+ 					       fw_mem->core_data, fw_mem->core_code_alloc_size);
+ 
+@@ -743,6 +743,7 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
+ /**
+  * pvr_fw_init() - Initialise and boot firmware
+  * @pvr_dev: Target PowerVR device
++ * @firmware: Firmware to load
+  *
+  * On successful completion of the function the PowerVR device will be
+  * initialised and ready to use.
+@@ -754,7 +755,7 @@ pvr_fw_heap_info_init(struct pvr_device *pvr_dev, u32 log2_size, u32 reserved_si
+  *  * -%ETIMEDOUT if firmware processor fails to boot or on register poll timeout.
+  */
+ int
+-pvr_fw_init(struct pvr_device *pvr_dev)
++pvr_fw_init(struct pvr_device *pvr_dev, const struct firmware *firmware)
+ {
+ 	static const struct pvr_fw_defs *fw_defs[PVR_FW_PROCESSOR_TYPE_COUNT] = {
+ 		[PVR_FW_PROCESSOR_TYPE_META] = &pvr_fw_defs_meta,
+@@ -783,7 +784,7 @@ pvr_fw_init(struct pvr_device *pvr_dev)
+ 	if (err)
+ 		goto err_mm_takedown;
+ 
+-	err = pvr_fw_process(pvr_dev);
++	err = pvr_fw_process(pvr_dev, firmware);
+ 	if (err)
+ 		goto err_mm_takedown;
+ 
+diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
+index 51acefde73ee..45b38d9072a1 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw.h
++++ b/drivers/gpu/drm/imagination/pvr_fw.h
+@@ -18,6 +18,9 @@ struct pvr_file;
+ /* Forward declaration from "pvr_vm.h". */
+ struct pvr_vm_context;
+ 
++/* Forward declaration from <linux/firmware.h> */
++struct firmware;
++
+ #define ROGUE_FWIF_FWCCB_NUMCMDS_LOG2 5
+ 
+ #define ROGUE_FWIF_KCCB_NUMCMDS_LOG2_DEFAULT 7
+@@ -169,7 +172,7 @@ struct pvr_fw_defs {
+ 	 *
+ 	 * Load and process firmware image.
+ 	 * @pvr_dev: Target PowerVR device.
+-	 * @fw: Pointer to firmware image.
++	 * @firmware: Pointer to firmware image.
+ 	 * @fw_code_ptr: Pointer to firmware code section.
+ 	 * @fw_data_ptr: Pointer to firmware data section.
+ 	 * @fw_core_code_ptr: Pointer to firmware core code section. May be %NULL.
+@@ -182,7 +185,7 @@ struct pvr_fw_defs {
+ 	 *  * 0 on success, or
+ 	 *  * Any appropriate error on failure.
+ 	 */
+-	int (*fw_process)(struct pvr_device *pvr_dev, const u8 *fw,
++	int (*fw_process)(struct pvr_device *pvr_dev, const struct firmware *firmware,
+ 			  u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr,
+ 			  u8 *fw_core_data_ptr, u32 core_code_alloc_size);
+ 
+@@ -357,9 +360,6 @@ struct pvr_fw_mem {
+ };
+ 
+ struct pvr_fw_device {
+-	/** @firmware: Handle to the firmware loaded into the device. */
+-	const struct firmware *firmware;
+-
+ 	/** @metadata: Metadata loaded from firmware headers. */
+ 	const struct pvr_fw_metadata *metadata;
+ 
+@@ -456,7 +456,7 @@ extern const struct pvr_fw_defs pvr_fw_defs_meta;
+ extern const struct pvr_fw_defs pvr_fw_defs_mips;
+ extern const struct pvr_fw_defs pvr_fw_defs_riscv;
+ 
+-int pvr_fw_init(struct pvr_device *pvr_dev);
++int pvr_fw_init(struct pvr_device *pvr_dev, const struct firmware *firmware);
+ void pvr_fw_fini(struct pvr_device *pvr_dev);
+ 
+ int pvr_wait_for_fw_boot(struct pvr_device *pvr_dev);
+@@ -560,7 +560,8 @@ pvr_fw_obj_get_object_size(struct pvr_fw_object *fw_obj)
+  * between the types defined above (and in pvr_device_info.h) and the ABI types
+  * defined in pvr_fw_info.h.
+  */
+-int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev);
++int pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
++					 const struct firmware *firmware);
+ void pvr_fw_free_metadata_and_device_info(struct pvr_device *pvr_dev);
+ 
+ /* Util functions defined in pvr_fw_util.c. These are intended for use in pvr_fw_<arch>.c files. */
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_info.c b/drivers/gpu/drm/imagination/pvr_fw_info.c
+index b0f2dad91fc3..06e175779436 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_info.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_info.c
+@@ -229,9 +229,9 @@ pvr_fw_info_header_validate(struct pvr_device *pvr_dev,
+ }
+ 
+ static const struct pvr_fw_metadata *
+-pvr_fw_load_metadata(struct pvr_device *pvr_dev, size_t *device_info_offset_out)
++pvr_fw_load_metadata(struct pvr_device *pvr_dev, const struct firmware *firmware,
++		     size_t *device_info_offset_out)
+ {
+-	const struct firmware *firmware = pvr_dev->fw_dev.firmware;
+ 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
+ 	const struct pvr_fw_layout_entry *layout_entries;
+ 	const struct pvr_fw_info_header *header;
+@@ -314,6 +314,7 @@ pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_info_ptr)
+  * pvr_fw_load_metadata_and_device_info() - Load firmware metadata and
+  * initialise device information
+  * @pvr_dev: Target PowerVR device.
++ * @firmware: Firmware to load from.
+  *
+  * This function must be called before querying device information.
+  *
+@@ -322,13 +323,13 @@ pvr_fw_get_device_info(struct pvr_device *pvr_dev, const void *device_info_ptr)
+  *  * -%EINVAL if firmware validation fails.
+  */
+ int
+-pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev)
++pvr_fw_load_metadata_and_device_info(struct pvr_device *pvr_dev,
++				     const struct firmware *firmware)
+ {
+-	const struct firmware *firmware = pvr_dev->fw_dev.firmware;
+ 	const struct pvr_fw_metadata *metadata;
+ 	size_t device_info_offset = 0;
+ 
+-	metadata = pvr_fw_load_metadata(pvr_dev, &device_info_offset);
++	metadata = pvr_fw_load_metadata(pvr_dev, firmware, &device_info_offset);
+ 	if (IS_ERR(metadata))
+ 		return PTR_ERR(metadata);
+ 
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_meta.c b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+index 9cbeb226527a..8b231df27a60 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_meta.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_meta.c
+@@ -239,7 +239,7 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
+  * process_ldr_command_stream() - Process LDR firmware image and populate
+  *                                firmware sections
+  * @pvr_dev: Device pointer.
+- * @fw: Pointer to firmware image.
++ * @firmware: Pointer to firmware image.
+  * @fw_code_ptr: Pointer to FW code section.
+  * @fw_data_ptr: Pointer to FW data section.
+  * @fw_core_code_ptr: Pointer to FW coremem code section.
+@@ -251,16 +251,18 @@ meta_ldr_cmd_config(struct drm_device *drm_dev, const u8 *fw,
+  *  * -EINVAL on any error in LDR command stream.
+  */
+ static int
+-process_ldr_command_stream(struct pvr_device *pvr_dev, const u8 *fw, u8 *fw_code_ptr,
++process_ldr_command_stream(struct pvr_device *pvr_dev,
++			   const struct firmware *firmware, u8 *fw_code_ptr,
+ 			   u8 *fw_data_ptr, u8 *fw_core_code_ptr,
+ 			   u8 *fw_core_data_ptr, u32 **boot_conf_ptr)
+ {
+ 	struct drm_device *drm_dev = from_pvr_device(pvr_dev);
++	const u8 *fw = firmware->data;
+ 	struct rogue_meta_ldr_block_hdr *ldr_header =
+ 		(struct rogue_meta_ldr_block_hdr *)fw;
+ 	struct rogue_meta_ldr_l1_data_blk *l1_data =
+ 		(struct rogue_meta_ldr_l1_data_blk *)(fw + ldr_header->sl_data);
+-	const u32 fw_size = pvr_dev->fw_dev.firmware->size;
++	const u32 fw_size = firmware->size;
+ 	int err;
+ 
+ 	u32 *boot_conf = boot_conf_ptr ? *boot_conf_ptr : NULL;
+@@ -438,7 +440,7 @@ configure_meta_caches(u32 **boot_conf_ptr)
+ }
+ 
+ static int
+-pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
++pvr_meta_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
+ 		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
+ 		    u32 core_code_alloc_size)
+ {
+@@ -455,7 +457,8 @@ pvr_meta_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	configure_seg_mmu(pvr_dev, &boot_conf);
+ 
+ 	/* Populate FW sections from LDR image. */
+-	err = process_ldr_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr, fw_core_code_ptr,
++	err = process_ldr_command_stream(pvr_dev, firmware, fw_code_ptr,
++					 fw_data_ptr, fw_core_code_ptr,
+ 					 fw_core_data_ptr, &boot_conf);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
+index 619bc844447b..db89a9bc50a9 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
+@@ -9,6 +9,7 @@
+ #include "pvr_vm_mips.h"
+ 
+ #include <linux/err.h>
++#include <linux/firmware.h>
+ #include <linux/types.h>
+ 
+ #define ROGUE_FW_HEAP_MIPS_BASE 0xC0000000
+@@ -30,7 +31,7 @@ pvr_mips_fini(struct pvr_device *pvr_dev)
+ }
+ 
+ static int
+-pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
++pvr_mips_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
+ 		    u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
+ 		    u32 core_code_alloc_size)
+ {
+@@ -44,7 +45,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	dma_addr_t dma_addr;
+ 	int err;
+ 
+-	err = pvr_fw_process_elf_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr,
++	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
+ 						fw_core_code_ptr, fw_core_data_ptr);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
+index c59716870677..a88a2b87f61e 100644
+--- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
++++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
+@@ -69,7 +69,7 @@ struct rogue_riscv_fw_boot_data {
+ };
+ 
+ static int
+-pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
++pvr_riscv_fw_process(struct pvr_device *pvr_dev, const struct firmware *firmware,
+ 		     u8 *fw_code_ptr, u8 *fw_data_ptr, u8 *fw_core_code_ptr, u8 *fw_core_data_ptr,
+ 		     u32 core_code_alloc_size)
+ {
+@@ -78,7 +78,7 @@ pvr_riscv_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
+ 	struct rogue_riscv_fw_boot_data *boot_data;
+ 	int err;
+ 
+-	err = pvr_fw_process_elf_command_stream(pvr_dev, fw, fw_code_ptr, fw_data_ptr,
++	err = pvr_fw_process_elf_command_stream(pvr_dev, firmware->data, fw_code_ptr, fw_data_ptr,
+ 						fw_core_code_ptr, fw_core_data_ptr);
+ 	if (err)
+ 		goto err_out;
 
 -- 
 2.43.0
