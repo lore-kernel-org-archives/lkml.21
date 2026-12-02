@@ -1,58 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216131;
-	b=fMtFWpVwGNrhIf56+Qz000mCoTqJTLSap8jYgkVMGCCwTAWWU3crybJnjNYn/ToHXyWK
-	 p5jgWwwb7zC4qjV1xWhDZJXAEFo8XB+thiJaTccVLG7gNPtrrEWpi2clxe7/A+ZcNePSY
-	 7cbNlaP1uBGpVsP+6kn1dRzRjUL40n/KkDZLfptuMQkWZN5PLt07D7z2Boax4X9w7J57o
-	 gtmcdBk4GiFMpZ+rEK3t/9uHfCTuTyP9UdrW06tYlqsAeiQ/6i/8cuP3W5atd0qoW2sDq
-	 qwIVqXPNTTZiPjpiNe96tsbKcJZBb07HUc6TiTfDdpvyaMHnhtRv2TzhmPL0svPWwuw==
+	t=1796216151;
+	b=XN3n8W8WmGYbxFlSjJJwCKUkZYT6brXBKuUTJlCD26i2fQ5yaITMeIvA1pki5hM9tmu+
+	 CyWdSdWe8/elkeXjj3481umm6E8Gt9utXkAYW03BooVlBQPw8scQ+W++YpGa6gfjaaqdj
+	 SFz9jIOn0XXXtjTbg12yZmwYEcnL7d1EsMhLNQCSetIINoPHwXfG3BK7IBfv6EJLfTZV8
+	 rbg6XaXfV1D0JXhRVs8W7UMwk7rkc0LMgdDKVR6IC9ggVD8LhPs3UHKBU8YhLeDyNQiiO
+	 DYxjBCDAtJ8OqA6CVgPS/+Jq97NEAVYIN6BDDjiKILjqv+E6PsvNPBiJopT8Iavm9WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216131;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=TCEf3nJBK9Lk15plCHN0vdyd2+G0oduJg5ZJtJaYnzY=;
-	b=K4qzeVi099kH2fdzQh5oiXTPP7kP8i++/YXaJvqSFhICPkFghVzrHueuz1PDE0ATAPti
-	 7S4m0ipPU/xV5IFPkiJwt2/usLWrk58TwTARq9NWEyPfr1KTdWgkkppQElnl05M230Gae
-	 opvF4R4ZfHM3dHhtU1QsGF1jtcXx1dxtTMZzEQe4giOVAp0o6lDFPyn7oN6+m3iHfJ36E
-	 phkgaF6EkiBt18V6sWbospH+0emaDTrOq5G0kkUKrPyYQ0WHsSoTj4UEsGejhUe8VWVvg
-	 shSRhWIN8lxSMCLK46xJEEuHVQI8qF8SxXMdHDE3RFwKTSR5Ex1D8WGK18/jo49ohzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216151;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=I2jA4TzyMV7NC2zojb1MjSfkEgs1LRbjWneU4vkZnfo=;
+	b=DCyXLprwU0kJawSX/CQV1mAQn+jHuPMiVFiGi3QNexAPbQ6DIf65UMdxyczQPlQbYCuS
+	 8/zMp7y10wuPJIDi9yM4Jo3zK2hwfD3SRZbeuLX4FtdnXU9yvE4EuAmYgajixGOl4zS3f
+	 r0KtdP5ia/mTnW0YrgQyJNZk+8Ah1VO/dKqapuJjhI2cC1a/fVzDB9bKtmNnpzPfHQoAG
+	 /gvKsFptTggp/h4pD0L90rdLEOK1bz6yxFdv1QByXFLZVUJ42jgyQ2nhjF62g3/V23rxn
+	 SUqp34LOuBVyuKzHl3KotN6FdY+F/xu1OIGSdXkKerxuxGfHaJrmuaqRW/utlYh/4NA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XUSIFb1E;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=A1lvbiMA;
+	arc=none smtp.remote-ip=79.135.106.102
+Received: from mail-106102.protonmail.ch (mail-106102.protonmail.ch [79.135.106.102])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58AB5606A332;
-	Wed,  2 Dec 2026 12:55:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58AB5606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10B8F606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:55:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10B8F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=XUSIFb1E
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796216129;
-	bh=kk+SHk9mTOjFoTS+9q1+6e38urXhXVPYHD5lA3Fg55o=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
-	b=XUSIFb1EEvNDRgLqfYjpdPW82cyWaXcDo54TK+i/XPtRL3UwoCnnJr59klQ9IejUt
-	 uBxdfNMdjeHBbp+Y282LK40imzrQwpTQGnLIVVJdg5sUu9TzxMq2mOPVmGeddLhJlu
-	 KgaqHu8ZPeBQawat/iSTMts7fm/0DEQqNwVuN3X+9wQjMzUdrQvT79ItGV0Ci0KFoi
-	 BlxRDwSoHKw3gz9pqiprMFfwBIFaYCwrF6ZZp7+M+pOBUl0e0RzZff6WVstjhlByif
-	 iEOOnN2QK9XNC2x6xp+o/jgy0oEdjPQ9pW6/7oLnFME8ZwqP14dfTLM0KmRGPgct0N
-	 APTdK6TEFcfHw==
-Received: from yukiji.home (unknown [100.64.0.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: laeyraud)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id EE61817E0A61;
-	Wed, 02 Dec 2026 13:55:28 +0100 (CET)
-From: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
-Date: Wed, 02 Dec 2026 13:55:08 +0100
-Subject: [PATCH 3/3] usb: xhci-mtk: add MT8189 remote wakeup support
+	dkim=pass (2048-bit key, unprotected) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=A1lvbiMA
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796216148; x=1796475348;
+	bh=I2jA4TzyMV7NC2zojb1MjSfkEgs1LRbjWneU4vkZnfo=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=A1lvbiMA26R8vA/IbQDTWFkoGjsncjCluJdIy3OC3X6jnrg1Qmcxeb7TEKa9AvM+y
+	 LfuOZNC5+ouzS04KWgvnFn8HYbgt/7CidEZv6bm7frgZL/QeeQBN5mAMn2OyizOjue
+	 aFzxiHqz+t6l0x0gpYJg5hUAJWik+SR8F7d841ICVZmdU+QHuRYSUEShnuKowaLLKC
+	 fsSjD39Hcy5OIfAjVLUO6Ql7UJF53OD1+wn69ZczMNNH4j+nqbLAY23RA8jYW+RVcB
+	 FFZR+khTC/KC0Q9+Oyz4nisUYW4ixwX1kG/6BfcxycMZxvI+UOpT4YpiNFos+R34Cj
+	 An5LgXSpzBfWA==
+Date: Wed, 02 Dec 2026 12:55:44 +0000
+To: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+From: Turritopsis Dohrnii Teo En Ming <teo.en.ming@protonmail.com>
+Cc: "ceo@teo-en-ming-corp.com" <ceo@teo-en-ming-corp.com>
+Subject: USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root Access Without Login
+Message-ID: <mQl36hl2hbIZ3cmkN9Tkr6oYF9fpv4RKO2y0qF6zmeKJWIXsojQ-KH1422h5Rsn97NLWABMiwH5YG4vOK9LyzNKAoEyTFIq4Axs6LahKyUg=@protonmail.com>
+Feedback-ID: 39510961:user:proton
+X-Pm-Message-ID: ae59731428648a0fd9174e365527434537ca8476
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,83 +61,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-mt8189-add-usb-support-v1-3-5749ab20ec84@collabora.com>
-References: <20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com>
-In-Reply-To: <20261202-mt8189-add-usb-support-v1-0-5749ab20ec84@collabora.com>
-To: Chunfeng Yun <chunfeng.yun@mediatek.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Mathias Nyman <mathias.nyman@intel.com>
-Cc: kernel@collabora.com, linux-usb@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>, 
- Mingjin Ge <mingjin.ge@mediatek.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796216126; l=1677;
- i=louisalexis.eyraud@collabora.com; s=20250113; h=from:subject:message-id;
- bh=brUDzx5RGJLEedSt33UcCGdWZXDTRix4LcANZKteGJI=;
- b=+hfVdEIo0/wqiavQBth+aWC9L01ZHD8LWs1wY4hTgpc3Wvhu9tdPFzuDT8FMaNSSLPMckxV6D
- f0Zbs9tQ2GDAL4dlhr10882zxDM0f8CerHXMpu4WbhTd/TZIz77AM9A
-X-Developer-Key: i=louisalexis.eyraud@collabora.com; a=ed25519;
- pk=CHFBDB2Kqh4EHc6JIqFn69GhxJJAzc0Zr4e8QxtumuM=
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-From: Mingjin Ge <mingjin.ge@mediatek.com>
+Subject: USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root A=
+ccess Without Login
 
-Add specific register definitions and handling to support
-remote wakeup for the MT8189 SoC.
+Good day from Singapore,
 
-Signed-off-by: Chunfeng Yun <chunfeng.yun@mediatek.com>
-Signed-off-by: Mingjin Ge <mingjin.ge@mediatek.com>
-[Louis-Alexis Eyraud: reworded title and description, modified
-SSUSB_UWK_V1_10 value to match MT8189 mediatek,syscon-wakeup
-parameter value from bindings]
-Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
----
- drivers/usb/host/xhci-mtk.c | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+Here is an article which I would like to share.
 
-diff --git a/drivers/usb/host/xhci-mtk.c b/drivers/usb/host/xhci-mtk.c
-index 122104eea048..45ec1e98c287 100644
---- a/drivers/usb/host/xhci-mtk.c
-+++ b/drivers/usb/host/xhci-mtk.c
-@@ -96,6 +96,10 @@
- #define WC0_IS_P	BIT(12)	/* polarity */
- #define WC0_IS_EN	BIT(6)
- 
-+/* mt8189*/
-+#define PERI_WK_CTRL0_8189	0x0
-+#define WC0_IS_EN_P_89		BIT(18)
-+
- /* mt8192 */
- #define WC0_SSUSB0_CDEN		BIT(6)
- #define WC0_IS_SPM_EN		BIT(1)
-@@ -129,6 +133,7 @@ enum ssusb_uwk_vers {
- 	SSUSB_UWK_V1_4,		/* mt8195 IP1 */
- 	SSUSB_UWK_V1_5,		/* mt8195 IP2 */
- 	SSUSB_UWK_V1_6,		/* mt8195 IP3 */
-+	SSUSB_UWK_V1_10 = 110,	/* mt8189 IP all */
- };
- 
- /*
-@@ -381,6 +386,11 @@ static void usb_wakeup_ip_sleep_set(struct xhci_hcd_mtk *mtk, bool enable)
- 		msk = WC0_IS_EN_P3_95 | WC0_IS_C_95(0x7) | WC0_IS_P_95;
- 		val = enable ? (WC0_IS_EN_P3_95 | WC0_IS_C_95(0x1)) : 0;
- 		break;
-+	case SSUSB_UWK_V1_10:
-+		reg = mtk->uwk_reg_base + PERI_WK_CTRL0_8189;
-+		msk = WC0_IS_EN_P_89;
-+		val = enable ? msk : 0;
-+		break;
- 	case SSUSB_UWK_V2:
- 		reg = mtk->uwk_reg_base + PERI_SSUSB_SPM_CTRL;
- 		msk = SSC_IP_SLEEP_EN | SSC_SPM_INT_EN;
+Article: USB2Shell Linux Kernel Flaw Lets Malicious USB Devices Gain Root A=
+ccess Without Login
+Link: https://thehackernews.com/2026/12/usb2shell-linux-kernel-flaw-lets.ht=
+ml?m=3D1
+Date of article: 1 Dec 2026
 
--- 
-2.56.1
+Thank you.
+
+Regards,
+
+Mr. Turritopsis Dohrnii Teo En Ming
+Targeted Individuals Singapore
+Government-Induced Schizophrenia, Government-Induced Health and Medical Pro=
+blems (aka Slow Kill), and Government-Induced Extreme Poverty for the Past =
+20 Years (Government Persecution)
+Why is the Government SOOO ADAMANT, INSISTENT AND PERSISTENT about maintain=
+ing Absolute and Total CONTROL over all of my Android (Linux) phones for th=
+e past 20 years???
+2 Dec 2026 Wednesday 8.51 pm Singapore Time
+
+
+
+
 
