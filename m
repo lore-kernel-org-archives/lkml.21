@@ -1,65 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201405;
-	b=XA6uUWSQtLQ5lhejgSkeDvWBVwNwDi2QVoVVyRBnMU9vX0upoLNLDaKQEBdIwSNYMBYx
-	 47ij4pwTe7WXQefIe/uNqP0Cl5DpvVwo79cG/UYuEGFglRr2uj7cNASrcLhr5bxOaaZ1j
-	 ogtk76ePG84pFLQJxh7WSvKKWWpZKDJd5AKOy/skanqkDW8VlIv0sX3M/9vdSZ88dP6lE
-	 mrKFW0IjDQO5BLMcBd6hHqZFT84m68ndibDQ6KMr0HwNnRbVZ9NalR/WlSVpUQhM37ReH
-	 7SmRw3ZSrTuXwRV1a+QhIlbOXgyfH5AGkbNSQ+nfD9cRXoxnw/RWL7wyiCJh/0rJPHw==
+	t=1796201401;
+	b=vWD/LGoUq7znKGeWWkZRkiu2JdA/kQS8sCZaI354M+lLE3e7EJDVxX41Cv4cTPesc9JH
+	 zWxL/RAAAXGi5n8IJMF0Jsb7bm+zMxgBWz4xh+TUWh7ZQplOpprSYlNOgfBOyjlOnzHcn
+	 EzfwvBtN75lyacSqFFHoC41+Zff1NhcD2Mke7VsOgYTH5M7ECf5RVS/7ZS/T1kQc0qebB
+	 mGeXgkRE8GQ0nhq4sY6TFBcSqfes3wOb01S28wXv6FbxPOV+wqmDOctfgVB2sEUFgq/dG
+	 72yw/P+DjFD+PChlHu3kW0IUsRv8buYyD5j/DyzCYqCZ73w1+7BrFaCtEFrx7KPpiBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201405;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=G/wrHGmbJ4mZDrfqbFbVYi5SdXFWrwwpqUdrHh5LVOQ=;
-	b=VM8UUkuzkFbAw8nQlSOCbbrJLx6raLyua9cTUJpbQjynEZIyabeijNQqJSx96GIIPuEQ
-	 vbzN2X0ut5GNiectR/QILvAHfUNtNBspyX8AER5fKZpvsY6KCqoZ9FDSXMdI5gkdANPWD
-	 fYSBYgZFGw6xbMWU9kXE6Tm2omsiPmB7zmwkE8FZAzRyHhBcO7QAcfbMOfQzCO9Lu6rx2
-	 vbTRLDkUywcOpic9kXl1fBy1phiF7SjzhcVLpgyb6C1mp4sDoX19CRIBwmcp+M4rbyNIe
-	 UE1ViH6DWBKuU2r2VM8ZKfJYkrTTfINkfw99uyzTfvgYvrAbw6YoyMOmLxYnizG0blA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201401;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=OBb+mok3MIAVIeir7Bh8kEU7lMvkVyzQTMtlqs5XMOI=;
+	b=muWuXyxtKAftXlxJvwVHLThNCDCV1V4T3vtAfs93QDS3b5BLUXO0Mhj5yv6yfa+1KmgD
+	 Vofuibfav7ykI4xiWSynflV+DGWSxv4SXuOQzspG8fFJFJN5Fn5FcKyA5VHo48Jfx6IDs
+	 wLneFI7MXN5wk/2iz3uc9lbhCvI0ku+VQewcXrOX0cneLhazRPKrw0ZbpzxFX1B7qVYQM
+	 8P2iQCI8evneY5MgRKUdAmqtIoNdLZn3oOPZU9MhmMIWFqCynt0TExJ8mlsB1yt01D5uS
+	 apkNBuMYphD7hS3+tA2K6w6/mPFXFR+Avt0KFV3Y4xFYkxiXrwrDmhr1mVJxkswzwjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=abLi8W0X;
-	arc=none smtp.remote-ip=91.218.175.58
-Received: from mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChOsT7vk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B142606A6A2
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:50:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B142606A6A2
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D9A3606A68F;
+	Wed,  2 Dec 2026 08:50:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=abLi8W0X
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3oSbnH4PFciA/wCaaSQyKJnfd7VUpFEM3dflPxFN7M8=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796201400; v=1; x=1796806200;
- b=abLi8W0XUAvyVF1iieHmESQkd/RvuyOktmw/PplzuYo9cyglR1FOcDITdf98XbhQMczo8Li3
- 0GuCjpEOBF23eKo+tBfY/WFJ1Lt1W1mmP9Q8x3fTQ+638sxZSNsbr5DJQAf45ZYvqZEGJl32zYz
- PlcbJNChsoXWviY6rXEtTAA0whp2pq/ghyskAe4dWDfLdHyf1MFLg/fqy2qInpTQAQ8Z/8bXtAN
- SrGMJNo1Syqe4qdNHOSXzljgtMktwU2gwycTUjQyJiQPPovyNPFb3v9w0ruT3F0bQ0T+jlwPex2
- uIyszuPkyWckAtcuMNdQooiKCK8UC6nY7V1XXjE5TFjTg==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 194ea43061da2726;
-	Wed, 02 Dec 2026 08:50:00 +0000
-X-Mizu-Trace-ID: 194ea43061da2726
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 16:49:56 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 12/25] docs/zh_TW: process: sync email-clients.rst
- with the English original
-Message-ID: <aw_btB1wPBjGrIHY@wyuan.org>
-References: <20261123110217.170025-1-chenyou910331@gmail.com>
- <20261123110217.170025-13-chenyou910331@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChOsT7vk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7854C1F00899;
+	Wed,  2 Dec 2026 08:49:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796201401;
+	bh=OBb+mok3MIAVIeir7Bh8kEU7lMvkVyzQTMtlqs5XMOI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ChOsT7vkTHUJGXCLmn8liwcMXp3MevsMffluqW+LbvhaLQ4Ip6U80w0PrBb9CIT9H
+	 FfwZ3vs04b6tyveXEED5iADG2/d2X0O0W3y/eQqdh5reRpcHQ/aZ81xrXjd2/tkzRM
+	 st9eUR+IQgVlEvj9siOXl31l/TTfyhzmzisLh54w76FTAJ3h4L3B/3NVXnAiyQuYA+
+	 IATy0+ZhGR/unrCuzAbCsIsLSZJ/FFtVotgiiVYM2L3g2DhmGnuIRygO0/5U63ekKY
+	 NVUS9tIrNT34B7cfWE9JlAlxZ/uACZ/Bz9B7mNAVBgi96nns1Ll0TKNAVrtyO2smP6
+	 lU2hp2OvoWTWg==
+Date: Wed, 2 Dec 2026 08:49:56 +0000
+From: Lee Jones <lee@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Tom Zanussi <tom.zanussi@linux.intel.com>,
+	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 2/2] tracing/synthetic: Bound dynamic string copy to
+ reserved length
+Message-ID: <20261202084956.GP90630@joneslee-mac.roam.internal>
+References: <20261201142918.1849179-1-lee@kernel.org>
+ <20261201142918.1849179-3-lee@kernel.org>
+ <20261201173925.1bda8445@gandalf.local.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,42 +62,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123110217.170025-13-chenyou910331@gmail.com>
+In-Reply-To: <20261201173925.1bda8445@gandalf.local.home>
 
-On Mon, Nov 23, 2026 at 07:02:03PM +0800, Chen-Yu Yeh wrote:
-> The translation is marked "update to commit 4971ca2007e3 ("docs:
-> process: email-client: add Thunderbird "Toggle Line Wrap" extension")",
-> but it never picked up commit 7fe7de7be828 ("Docs/process/email-clients:
-> Document HacKerMaiL") or the IMAP comment alignment from
-> commit 91031ca349ee ("docs: improve comment consistency in .muttrc
-> example configuration").  A comparison against the current English text
-> brings it in line with the full current original:
+On Tue, 01 Dec 2026, Steven Rostedt wrote:
+
+> On Tue,  1 Dec 2026 14:29:07 +0000
+> Lee Jones <lee@kernel.org> wrote:
 > 
-> - add the missing HacKerMaiL (TUI) section
-> - restore the omitted "find the button for your main dropdown menu"
->   step in the Thunderbird section
-> - keep text/plain, format=flowed, enabled/disabled, mutt and the
->   youracc@server.something placeholder as literals, as in the original
-> - align the "IMAP" comment in the .muttrc example with the original
-> - fix mistranslations: "apply" (適用於→套用), "does not work" for
->   Gmail, "graphical user interface" and a typo in the Claws section
-> - localize terminology (保存→儲存, 擴展→擴充套件, 點擊→點選, 禁用→停用,
->   連接→連線, 查看→檢視, 會話→討論串, 內聯→行內, 回車換行→CRLF)
+> >  static unsigned int trace_string(struct synth_trace_event *entry,
+> >  				 struct synth_event *event,
+> >  				 char *str_val,
+> >  				 bool is_dynamic,
+> >  				 unsigned int data_size,
+> > +				 u16 max_len,
+> >  				 unsigned int *n_u64)
+> >  {
+> >  	unsigned int len = 0;
+> > @@ -442,14 +453,13 @@ static unsigned int trace_string(struct synth_trace_event *entry,
+> >  
+> >  		data->as_dynamic.offset = struct_size(entry, fields, event->n_u64) + data_size;
+> >  
+> > -		ret = fetch_store_strlen((unsigned long)str_val);
+> > -		if (ret <= 0) {
+> > +		if (!max_len) {
 > 
-> update to commit 4971ca2007e3 ("docs: process: email-client: add
-> Thunderbird "Toggle Line Wrap" extension")
+> Why not just make this into:
 > 
-> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+> 		if (!is_dynamic || !max_len) {
 
-Readed again, looks good.
+Thanks Steve.
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
+I agree with your review comments and will follow-up shortly.
 
-Thanks.
-
-> ---
->  .../zh_TW/process/email-clients.rst           | 78 ++++++++++---------
->  1 file changed, 42 insertions(+), 36 deletions(-)
+-- 
+Lee Jones
