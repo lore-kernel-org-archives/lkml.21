@@ -1,71 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178420;
-	b=O61amDa8UcqS+Youx6/wD0qSzXjxBqOrZ7CwhezhlF3qAQCf310qGpiWZxXqcqUQtAKw
-	 hmdl8roNggftw5+CmtUIuMMadsJrN/yAyCYwSE99+7UjsX5dDwokaVO4AMFjqvVhDdu9r
-	 9Yf+qbDJKYduj54rRV35tep2mP2CUnL21dBRjI0JBLlChqElmY93amWY/AH8TJ4Kyi3uT
-	 HGtX65Gt3m5bSEkoI3b+ADB//FlxBPiCnkPWsShxGH67/OmCP1kTCteBsWBEhowoyW7gt
-	 8J8G00ZZ1W4YTKRpc0vzGexu7Cv1xazE8goldVmQlUyZgkFjLqYj3Dy452noiK/pPxg==
+	t=1796178478;
+	b=e9ghzdQSsYDyYVhjWSpT465nuyU33aZfo53VkB7tywcnypq1d0TKLBg6jZAOddcJhdTw
+	 LUQiEDYZer6PofDbvVyUUZCmwr83KDGqR8UCyfIfAx4gDJybH1TfWyc0axwaSwBXx+HKd
+	 rZf1swOQFVs6aiin4Dy2TH4beElYgUtKxpq4j4gYLxnAwJda/VjXNPcNnL/f+pS3sXjYQ
+	 tqpC5+SvL20R5AsDosv753nRF5981Q9fQ0JI9+I3A1xzTyr0aGaEtQOcaIRNtIfPd6xlt
+	 hw3//5kxpxbczi6YJUF9jJjJsXB7cj66eb4XkNZ/j0WBqL86om7cUYxpcOyN0fQbGDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178420;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Ab8DKjtO06fFbzDNvJdC6pIpViJnFwB483qAxPJeuIk=;
-	b=TRJnV3et8gJHntDeRq42nDjmN08tFmPbPmOYAMwNMXFjdh2uF6ymXx7w4AKuMmRiUk6p
-	 g7QcVM6ADFdI9zlb7rzkHXf3KkvukgTGrzoUSWQVet7g2DNby5THGS7v6WZDuChyK5z20
-	 n91zZbqUqunZGPVpsyzkeplS9rgYYA4XXQ44rly2fT8c0gVDKgH7D3I+rNrDHFYbpyXtb
-	 zogGNwn+MvVb8NKxieUlGefbsuNKi3MfhYESCn2cQMuGfvOAfSXoLcSS+vsC5b9oe82ux
-	 mBgCws+xHdX6TN9FZrDZqfGydna5+px+7VVv9I8j1zj2jjHu4Z7Ez/wMTWJIwPx7tTA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178478;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=HtinyaDsPBhkKMLuWPgT5c6b91lTGYyj8mx4Gw3c5zI=;
+	b=bXLFY6hCNJa2mulfGHdf5mPtu+me083n+K7Y9+MkD3TIeJzOr7ADfSwRhmhJGSXbyjwo
+	 uZhbFCU0rr/X/sSc7qfMkIJoBZmn3KfUCUykov2AtS9JaQJH2NAbKAeOZjKPYOPb3Q3Hk
+	 k/lRWNzPVGkE9YfxDZX7pkPrFU0cPmTqYPgkBW4GdvKmBp2Py6jD7O0chzul7S67iV8c4
+	 3q2+2i7zO1Mnf4F8V2gYBa+kFe1d4VjeQjzozXg9Kk4R7G6e76lo8jHbsjQm/RpfeKNH2
+	 pHRnzxHcVkWhYrF+omdFSEL7x+Z0MeY2SsDbcZXs1ps80Lc9tUL4qQCdURK8Zf6JcuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideasonboard.com;
-	spf=pass smtp.mailfrom=ideasonboard.com;
-	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sG49d4fG;
-	arc=none smtp.remote-ip=213.167.242.64
-Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6CA6606A31A;
-	Wed,  2 Dec 2026 02:26:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6CA6606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=sG49d4fG
-Received: from killaraus.ideasonboard.com (M106072015001.v4.enabler.ne.jp [106.72.15.1])
-	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 0E606C13;
-	Wed,  2 Dec 2026 03:24:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
-	s=mail; t=1796178258;
-	bh=Atxbboq+usR8L+zv6IARSkRgHIbARp6EB4eVG+GuD/I=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=sG49d4fGmZ38gZffp7/7KBqSxHxJyOGUDlynjjmwq9ZM1xLMw8VA8N9ExWfGVfoRt
-	 qORU5mT0VN0TuSiF6PlSrK0BPcAuHPGm0zE+DMiOf1idivvoa3Hg+eOTM2wrhgjLBu
-	 wjv61aMMLi6U5wr2az2MhEfKCdsr7zi72nzpNChM=
-Date: Wed, 2 Dec 2026 11:26:52 +0900
-From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Paul Elder <paul.elder+renesas@ideasonboard.com>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
-	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org, linux-media@vger.kernel.org,
-	Phong Hoang <phong.hoang.wz@renesas.com>,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v4 00/13] media: rcar-fcp, vsp1: Enable on R-Car X5H
-Message-ID: <20261202022652.GA372687@killaraus.ideasonboard.com>
-References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
- <CAMuHMdVeX=6DCLv5GZo1UFU2Nn1Y4zGxCMovxyQGefO+JpuZ8w@mail.gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 187AB606A325;
+	Wed,  2 Dec 2026 02:27:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 187AB606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jfM9Q1wT3z1rrZc;
+	Wed,  2 Dec 2026 10:27:38 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.252])
+	by mail.maildlp.com (Postfix) with ESMTP id 645D94056D;
+	Wed,  2 Dec 2026 10:27:53 +0800 (CST)
+Received: from ultra.huawei.com (unknown [10.90.53.71])
+	by APP3 (Coremail) with UTF8SMTPA id _Ch0CgCHjP8ngg9rQwEQGg--.2592S3;
+	Wed, 02 Dec 2026 10:27:53 +0800 (CST)
+From: Pu Lehui <pulehui@huaweicloud.com>
+To: =?UTF-8?q?Bj=C3=B6rn=20T=C3=B6pel?= <bjorn@kernel.org>,
+	bpf@vger.kernel.org,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Puranjay Mohan <puranjay@kernel.org>,
+	Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	Pu Lehui <pulehui@huawei.com>,
+	Pu Lehui <pulehui@huaweicloud.com>
+Subject: [PATCH bpf-next v2 1/4] riscv, bpf: Fix forward jump offset calculation during JIT passes
+Date: Wed,  2 Dec 2026 02:32:34 +0000
+Message-Id: <20261202023237.3775024-2-pulehui@huaweicloud.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202023237.3775024-1-pulehui@huaweicloud.com>
+References: <20261202023237.3775024-1-pulehui@huaweicloud.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,95 +77,229 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <CAMuHMdVeX=6DCLv5GZo1UFU2Nn1Y4zGxCMovxyQGefO+JpuZ8w@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_Ch0CgCHjP8ngg9rQwEQGg--.2592S3
+X-Coremail-Antispam: 1UD129KBjvJXoW3Gw1Dtr4xWr4xuFW3JFykGrg_yoW3JryrpF
+	s5Cr1fArZ0qr1YqF4Utan8ZFyaya1DWw43GrykCrWxCFW2vr1rJ3WYkw4Y9as8Cry8ur18
+	Zrs0vr13uw1DXrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUm014x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jr4l82xGYIkIc2
+	x26xkF7I0E14v26ryj6s0DM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
+	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UM2
+	8EF7xvwVC2z280aVAFwI0_Cr1j6rxdM28EF7xvwVC2z280aVCY1x0267AKxVW0oVCq3wAS
+	0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2
+	IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0
+	Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kIc2
+	xKxwCY1x0262kKe7AKxVW8ZVWrXwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWU
+	JVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67
+	kF1VAFwI0_GFv_WrylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY
+	6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0x
+	vEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVj
+	vjDU0xZFpf9x0pRlJPiUUUUU=
+X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
 
-On Thu, Nov 12, 2026 at 02:37:46PM +0100, Geert Uytterhoeven wrote:
-> On Mon, 9 Nov 2026 at 14:34, Paul Elder wrote:
-> > This series is based on Geert's
-> > "topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-v4-rebased" branch [0].
-> > A branch including this series is available here [1].
-> >
-> > This series enables the FCPV{B,I,D} and the VSP{B,I,D} blocks on the Renesas
-> > R-Car X5H SoC.
-> >
-> > This has been tested on an Ironhide with the vsp-tests test suite [2].
-> >
-> > Full summary:
-> > /dev/media0 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media1 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media10 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
-> > /dev/media11 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
-> > /dev/media12 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
-> > /dev/media13 (VSP2-I): 157 tests: 150 passed, 0 failed, 7 skipped
-> > /dev/media14 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > /dev/media15 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > /dev/media16 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > /dev/media17 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > /dev/media18 (VSP2-B): 127 tests: 116 passed, 0 failed, 11 skipped
-> > /dev/media2 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media3 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media4 (VSP2-D (a)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media5 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media6 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media7 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media8 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> > /dev/media9 (VSP2-D (b)): 114 tests: 99 passed, 0 failed, 15 skipped
-> >
-> > The last patch checks the device revision and prints it, which is useful
-> > for debugging but is unnecessary processing for driver operation so it
-> > is marked as DNI as well.
-> >
-> > In v3, most of the patches have become DNI because they depend on wip
-> > cpg and mdlc driver work. The non-DNI patches are targets for immediate
-> > upstreaming though.
-> >
-> > In v4, thanks to Geert's new rebased branch, all the clocks and power
-> > domains that were in DNI limbo have now graduated from DNI status.
-> >
-> > [0] https://git.kernel.org/pub/scm/linux/kernel/git/geert/renesas-drivers.git/log/?h=topic/rcar-x5h-ironhide-scmi-cpg-mdlc-remapping-v4-rebased
-> > [1] https://git.ideasonboard.com/epaul/linux/src/branch/epaul/v7.4-rc1/x5h/vsp/fcp
-> > [2] https://git.ideasonboard.com/renesas/vsp-tests/src/branch/epaul/fix
-> >
-> > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
-> 
-> Thanks for the update!
-> 
-> > Changes in v4:
-> > - Change the clocks in the dt nodes to use SGD1 instead of SGD4. (see
-> >   patch 1 for details)
-> > - Removed "clk: renesas: r8a78000: Add clock for FCPV and VSP for SCP FW SDKv4.36"
-> 
-> And it still works without providing these clocks because the fcpv
-> and vsp2 drivers do not manage clocks, right?
+From: Pu Lehui <pulehui@huawei.com>
 
-That patch added the SGD4 clocks as fixed clocks. 
+Running the no_limits/dump selftest on RV64 fails to converge within
+NR_JIT_ITERATIONS (32) passes. The test generates ~560k instructions
+with dense short forward branches that fail to settle in time.
 
-On X5H, the FCPV uses both the SGD1 and SGD4 clocks. The documentation
-doesn't tell what each clock is used for, but the FCPC documentation
-indicates that SGD1 is the AXI clock and SGD2 (FCPC uses SGD2 while FCPV
-uses SGD4) the APB clock. I assume SGD1 is the AXI clock for FCPV as
-well, and SGD4 the APB clock (for register acceess).
+In build_body(), ctx->offset[] is updated immediately after emitting
+each instruction. When rv_offset() computes a forward jump, the source
+offset reflects the current pass while the target offset still holds the
+previous pass's value. This cross-pass mismatch inflates forward jump
+distances by the cumulative shrinkage of preceding instructions,
+allowing only a small batch of branches to shrink per pass. Similarly,
+epilogue_offset() mixes the current ninsns with the previous pass's
+epilogue offset.
 
-On previous generations, we only listed the MSTP clock in DT, as
-documentation didn't mention any other clock. It may be that the
-functional clock was used for both AXI and APB, but it may also be that
-the APB interface used a different clock that can't be gated separately
-from the AXI clock.
+Fix this by keeping the previous pass's offset intact in ctx->offset[]
+while emitting the current instruction. In rv_offset(), use
+previous-pass offsets for both source and target on forward jumps, and
+current-pass offsets on backward jumps. Also replace epilogue_offset()
+with rv_offset() targeting the end of the program. With this fix,
+no_limits/dump converges in 2 passes.
 
-So for X5H, we decided to keep a single clock in DT, and list the SGD1
-(AXI) clock there. SGD1 and SGD4 can't be controlled separately, so
-listing both SGD1 and SGD4 would create complexity for no gain (as far
-as I can tell). It would also cause failures with current SCP firmware,
-which reference-counts those clocks separately. The SGD4 clock is
-therefore not used in DT any more.
+Furthermore, extend ctx->offset[] to prog->len + 1 entries and record
+the start of each instruction directly instead of shifting the array
+afterward for bpf_prog_update_insn_ptrs().
 
-The situation is similar for VSP.
+Fixes: 2353ecc6f91f ("bpf, riscv: add BPF JIT for RV64G")
+Signed-off-by: Pu Lehui <pulehui@huawei.com>
+---
+ arch/riscv/net/bpf_jit.h        | 13 ++-----------
+ arch/riscv/net/bpf_jit_comp32.c |  5 ++---
+ arch/riscv/net/bpf_jit_comp64.c |  5 ++---
+ arch/riscv/net/bpf_jit_core.c   | 31 +++++++++++++------------------
+ 4 files changed, 19 insertions(+), 35 deletions(-)
 
-What's your opinion on this design ?
-
+diff --git a/arch/riscv/net/bpf_jit.h b/arch/riscv/net/bpf_jit.h
+index dbe1ac8cd0de..3603bbfcb120 100644
+--- a/arch/riscv/net/bpf_jit.h
++++ b/arch/riscv/net/bpf_jit.h
+@@ -78,8 +78,6 @@ struct rv_jit_context {
+ 	u16 *insns;		/* RV insns */
+ 	u16 *ro_insns;
+ 	int ninsns;
+-	int prologue_len;
+-	int epilogue_offset;
+ 	int *offset;		/* BPF to RV */
+ 	int nexentries;
+ 	int ex_insn_off;
+@@ -133,13 +131,6 @@ static inline void emitc(const u16 insn, struct rv_jit_context *ctx)
+ 	ctx->ninsns++;
+ }
+ 
+-static inline int epilogue_offset(struct rv_jit_context *ctx)
+-{
+-	int to = ctx->epilogue_offset, from = ctx->ninsns;
+-
+-	return ninsns_rvoff(to - from);
+-}
+-
+ /* Return -1 or inverted cond. */
+ static inline int invert_bpf_cond(u8 cond)
+ {
+@@ -228,8 +219,8 @@ static inline int rv_offset(int insn, int off, struct rv_jit_context *ctx)
+ 	int from, to;
+ 
+ 	off++; /* BPF branch is from PC+1, RV is from PC */
+-	from = (insn > 0) ? ctx->offset[insn - 1] : ctx->prologue_len;
+-	to = (insn + off > 0) ? ctx->offset[insn + off - 1] : ctx->prologue_len;
++	from = (off >= 0) ? ctx->offset[insn] : ctx->ninsns;
++	to = ctx->offset[insn + off];
+ 	return ninsns_rvoff(to - from);
+ }
+ 
+diff --git a/arch/riscv/net/bpf_jit_comp32.c b/arch/riscv/net/bpf_jit_comp32.c
+index a9e0bd5cc81d..a32fb59b74e9 100644
+--- a/arch/riscv/net/bpf_jit_comp32.c
++++ b/arch/riscv/net/bpf_jit_comp32.c
+@@ -787,8 +787,7 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	const s8 *arr_reg = bpf2rv32[BPF_REG_2];
+ 	const s8 *idx_reg = bpf2rv32[BPF_REG_3];
+ 
+-	tc_ninsn = insn ? ctx->offset[insn] - ctx->offset[insn - 1] :
+-		ctx->offset[0];
++	tc_ninsn = ctx->offset[insn + 1] - ctx->offset[insn];
+ 
+ 	/* max_entries = array->map.max_entries; */
+ 	off = offsetof(struct bpf_array, map.max_entries);
+@@ -1305,7 +1304,7 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct rv_jit_context *ctx,
+ 		if (i == ctx->prog->len - 1)
+ 			break;
+ 
+-		rvoff = epilogue_offset(ctx);
++		rvoff = rv_offset(i, ctx->prog->len - 1 - i, ctx);
+ 		emit_jump_and_link(RV_REG_ZERO, rvoff, false, ctx);
+ 		break;
+ 
+diff --git a/arch/riscv/net/bpf_jit_comp64.c b/arch/riscv/net/bpf_jit_comp64.c
+index a7a7d2f9da85..dfea7d24155e 100644
+--- a/arch/riscv/net/bpf_jit_comp64.c
++++ b/arch/riscv/net/bpf_jit_comp64.c
+@@ -342,8 +342,7 @@ static int emit_bpf_tail_call(int insn, struct rv_jit_context *ctx)
+ 	 * if (index >= array->map.max_entries)
+ 	 *	goto out;
+ 	 */
+-	tc_ninsn = insn ? ctx->offset[insn] - ctx->offset[insn - 1] :
+-		   ctx->offset[0];
++	tc_ninsn = ctx->offset[insn + 1] - ctx->offset[insn];
+ 	emit_zextw(RV_REG_A2, RV_REG_A2, ctx);
+ 
+ 	off = offsetof(struct bpf_array, map.max_entries);
+@@ -1962,7 +1961,7 @@ int bpf_jit_emit_insn(const struct bpf_insn *insn, struct rv_jit_context *ctx,
+ 		if (i == ctx->prog->len - 1)
+ 			break;
+ 
+-		rvoff = epilogue_offset(ctx);
++		rvoff = rv_offset(i, ctx->prog->len - 1 - i, ctx);
+ 		ret = emit_jump_and_link(RV_REG_ZERO, rvoff, true, ctx);
+ 		if (ret)
+ 			return ret;
+diff --git a/arch/riscv/net/bpf_jit_core.c b/arch/riscv/net/bpf_jit_core.c
+index 138e9fa90963..91b14945d3f2 100644
+--- a/arch/riscv/net/bpf_jit_core.c
++++ b/arch/riscv/net/bpf_jit_core.c
+@@ -24,19 +24,24 @@ static int build_body(struct rv_jit_context *ctx, bool extra_pass, int *offset)
+ 
+ 	for (i = 0; i < prog->len; i++) {
+ 		const struct bpf_insn *insn = &prog->insnsi[i];
++		int start_ninsns = ctx->ninsns;
+ 		int ret;
+ 
+ 		ret = bpf_jit_emit_insn(insn, ctx, extra_pass);
++		if (ret < 0)
++			return ret;
+ 		if (offset)
+-			offset[i] = ctx->ninsns;
++			offset[i] = start_ninsns;
+ 		if (ret > 0) {
+ 			i++; /* skip the next instruction */
+ 			if (offset)
+-				offset[i] = ctx->ninsns;
++				offset[i] = start_ninsns;
+ 		}
+-		if (ret < 0)
+-			return ret;
+ 	}
++
++	if (offset)
++		offset[i] = ctx->ninsns;
++
+ 	return 0;
+ }
+ 
+@@ -142,14 +147,14 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	if (prog->aux->jits_use_priv_stack && alloc_priv_stack(prog))
+ 		goto out_free_hdr;
+ 
+-	ctx->offset = kvzalloc_objs(int, prog->len);
++	ctx->offset = kvzalloc_objs(int, prog->len + 1);
+ 	if (!ctx->offset)
+ 		goto out_free_hdr;
+ 
+ 	if (build_body(ctx, extra_pass, NULL))
+ 		goto out_free_hdr;
+ 
+-	for (i = 0; i < prog->len; i++) {
++	for (i = 0; i <= prog->len; i++) {
+ 		prev_ninsns += 32;
+ 		ctx->offset[i] = prev_ninsns;
+ 	}
+@@ -159,12 +164,10 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 		ctx->ninsns = 0;
+ 
+ 		bpf_jit_build_prologue(ctx, bpf_is_subprog(prog));
+-		ctx->prologue_len = ctx->ninsns;
+ 
+ 		if (build_body(ctx, extra_pass, ctx->offset))
+ 			goto out_free_hdr;
+ 
+-		ctx->epilogue_offset = ctx->ninsns;
+ 		bpf_jit_build_epilogue(ctx);
+ 
+ 		if (ctx->ninsns == prev_ninsns) {
+@@ -236,17 +239,9 @@ struct bpf_prog *bpf_int_jit_compile(struct bpf_verifier_env *env, struct bpf_pr
+ 	prog->jited_len = prog_size - cfi_get_offset();
+ 
+ 	if (!prog->is_func || extra_pass) {
+-		for (i = 0; i < prog->len; i++)
++		for (i = 0; i <= prog->len; i++)
+ 			ctx->offset[i] = ninsns_rvoff(ctx->offset[i]);
+-		bpf_prog_fill_jited_linfo(prog, ctx->offset);
+-
+-		/*
+-		 * bpf_prog_update_insn_ptrs() wants the start of each insn, so
+-		 * shift ctx->offset[] by one and get insn 0 from the prologue.
+-		 */
+-		for (i = prog->len - 1; i > 0; i--)
+-			ctx->offset[i] = ctx->offset[i - 1];
+-		ctx->offset[0] = ninsns_rvoff(ctx->prologue_len);
++		bpf_prog_fill_jited_linfo(prog, ctx->offset + 1);
+ 		bpf_prog_update_insn_ptrs(prog, ctx->offset, jit_data->ro_image);
+ 		goto out_free_ctx;
+ 	}
 -- 
-Regards,
+2.34.1
 
-Laurent Pinchart
