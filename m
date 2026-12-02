@@ -1,47 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796243356;
-	b=pHn2lkvx0UJHN8q60CZHXIfdd36b8HLLSFuDLz4hGcXmf72Fkxnq4EWv1rWzjYeSwvym
-	 yLW04nztzBnYYS8JP9wkrMh+dGUMrMtGHVx7ukgqr8CotDNzUUzI1fXXvSvS+6yuisar5
-	 8xl5oauj/sCJU+tz7OqKiMapSLPqqSiN0X5zdubZ5Z7qAsXo8SQNDTTqgiwIFoNm6I4sF
-	 /zghlhYhap3m7MsqDJJu2Lz14tZw6KflkZaMFsqFt5R9TNX4HvldvCy7aCyExVwvWDATv
-	 1mRDvbggJPNOxtxAtoIg6yQZrW/8AHfhxZCj5AQlXZgqb6Ou9Fw8FHVsfES2HavfCQw==
+	t=1796243378;
+	b=IvegQyEwuPZAKU9v1fBiOsrmbvYJbovjgJ1+fkiwd7b5aIi9iSP+bezprnbSasoapJXz
+	 HGzA5zotWvmIJNMnsJMUvsLzgzo8Lf7jVDfjGtbX6ecMfHy1nj3vVGUHPLeSJl7oDQJan
+	 +J/fbMMMm5plGxEPf7iSQpBGECJ4z7yvd6Xu475CTQcy8pXv9z2DucRcrrVktSa4YUYdf
+	 j6vU5FSxDJO0pOmUaa+E4sBU30TRc89UmKeqNnW2zEn+J3iwdvxI/EPGxoP7t01nU7rE1
+	 TxXgJDRGUcrsY+xzpX5HKsSebN9uuMx/PTfMoRs8mBdMgGsr5a4vmYDbMQEP1SluJxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796243356;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=WnpTB8H3JRJtbuJfI0QMw8RzB7mfJWHD1Kk/5lbV0dQ=;
-	b=jnxSeGMZQ81HH6Zn7Xl1REL46i0wk+RQL0uKcJo5cv1YjSE/rY3s7IqW5MvU2BL2SXpI
-	 nT1wxIn56IcCgF5IeKNQJzMunl6Xi49NayTAhvnJ6XPJjYhcXVQUmtyTua4AIkoW0gjG0
-	 vvShs7Aq3rI8XfYd7RNcHpCBf1OXSRrbm1hyf3lLd2cO7nq5/35MMI9E/20bA3Psh3ET0
-	 srw7mMMKSAcKbG40nirw2gKnn1lzuefbRp4WYWMFZLhzz1cwMeu+mWf7rAe7FHQLyeaZJ
-	 wxgATr7lJ5MuMY9Bh60QOn2F8rTxZKvndwLd2WUSJ8KyANyU3HYblg++m8TFik9hRpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796243378;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=IjJ4c1jbNLZuoSXXRse977HaxkkPrrNxWd2YZlW82OQ=;
+	b=5TO5455WAbrlIQ9KyIsB49biSpmzv2jljLKiZD52Dvr3B7zha3IFkASF6x/7i5ubz9pu
+	 Qi6MD7rNoplZrvasRSx7q8ZtCB6O9MvgSPSET7fE+43aTXXfuLC4MHhaSbPAC9h0Qlo6f
+	 NbbnmxY43wy/bPUOI9YlDpAZRTkC9ma3lJApxo8dDcYXhjAI5g9TSBcaKYmm2z5MN7e+a
+	 YGE6m2uq3eZioHWiP0BfhMTrQ6RCWoc0bhy+KOjF53Ck2SzpQ8u3585d2KSgwI5MqSXmG
+	 eKJPCsS+yYciS+iNaHMWetk2l+PDZ63X31xOptzi98sO5Wz0Q4/LRArRmDLuQdxxbrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhGKEwgV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hyr2mPI7;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 953F0606A338;
-	Wed,  2 Dec 2026 20:29:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26404606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:29:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26404606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GhGKEwgV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D39EF1F000C1;
-	Wed,  2 Dec 2026 20:29:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796243355;
-	bh=WnpTB8H3JRJtbuJfI0QMw8RzB7mfJWHD1Kk/5lbV0dQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GhGKEwgV+8iSlRw7UKhxgarvFxH+dRjQDxCqxz4mKrqOk7yPI3dpLxQRmhPfWeRY7
-	 615grqi+D4hZ2Pqk4SXAC7Jru8HPkMU9rkUSCxdD6btK8pY4ytjo5izUU7cqWrBW5D
-	 hUj3io88VYH6TAz2+3Bhdd5EvsmF1bbB6FBreANdOOFslrofG0zSrLCBWhso0pGV/G
-	 QOcgDvo54pD/W/UnjWINbfgJB30b5RBB9C7OYbKovZjrXEq3yG3ThUiJInohAjBgec
-	 7Hz18eQq0VBkDPGpX1JaulXKKaPz7fQt4F/HuP7kmWAXYeB3qUCC/TRZ4H+hAXRnSS
-	 xWegXIfm70v/Q==
-Message-ID: <3294d763-12eb-4648-9664-24049712e5fa@kernel.org>
-Date: Wed, 2 Dec 2026 21:29:08 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hyr2mPI7
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6ba1e22ff4dso16318355a12.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:29:37 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796243376; x=1796848176; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=IjJ4c1jbNLZuoSXXRse977HaxkkPrrNxWd2YZlW82OQ=;
+        b=hyr2mPI7xy9kwa58SUcUY5kDLtpnFtERoxEbRyzCvRo4Db+W2GU7l/XkracDmqZ48e
+         UHpfvt1impG1XlABnRsIvDZ1ddGboMcMdzrYTaP/0evsx23n3FtdlpjTZpQ81HYeMuws
+         H5gYDp1m6qSR+psjnNpNJyT3ttxtkIwf2ITQBXV7JF4h4vZ395LAmNwEjfAhqu3joTe9
+         oAfcAzApxosgjrMkYxCjo8k3WfFTKsw/CWmPx9ZDmJRSoeji4QD6ualT9JdsxfIBn5py
+         vde69RuNt5DDMp8zG+QrQg8us8PHFIRYj8XVPNFeeKUWKmfA+qT280T9jrFhpmYC3/zc
+         mm5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796243376; x=1796848176;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=IjJ4c1jbNLZuoSXXRse977HaxkkPrrNxWd2YZlW82OQ=;
+        b=eiIvBQpHZHThCJG5AMxjrpfHsd0EMGtIoLr4szUK0mDDIdk/eDut4Rd1lzfTQyPWh4
+         T8C4KkoMiCaVSIVfYWbt2HMQL3bRgjtxlGubuo0QpUj917qlyJ6O0RpOI3bS7m7iW61/
+         BQP5JOf7xZQwz2BRi/ZXpiZAnEyGisvOswG9No4wnFlFkAv0h93tOFI3cBhxGEQK6wQl
+         H+1HnlYLlnGM+FLKvN6JG/hPFbm/1xFIQI8aDPASYsA+uM3pvVlELQqsmyiOQe42OL/d
+         1ybZiovwkVwEMnDxNuHYZduhOt/xs00qP38HkS+BD7moHaj614j75JQeemHqFjH2/RdC
+         dSEA==
+X-Forwarded-Encrypted: i=1; AL+hErHo+FbvD/eXPslLKnwnVsbtaCu5XZwimLj6Dv+6EOuAXpGnuZyc3mkERHka/KLsKC8kCcRKDPoBQIJB1zc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kwPxjoQF5ecFy/ko6rHWzb0VCHEyumsaZIiTZd0OaD27UqUIM
+	5wsbiv05cJtwXgSteAYnUSexkjBwPs1uJba6v8Bsqn50h/LwIt2Nbvbw
+X-Gm-Gg: AZFdTZdPEvrd6iao2vIKEksHV84Lmeqc5d4WyV1TCf+k28PLEiA7UddkBMVhr9sWbZo
+	ZANcNYMw/LjdhE1ZM18HiSwQYfa+DQRl1BEURCsvZSg3aShoZZrhhpmQ0ijz2YtvJlb/iVcJWcn
+	wvPKAeTfJsyquB5nHuru66oLQUCXDytN/qPg/W/BNFB7pHCqXvZ8SWm4q6vGmwlp0fF3LxEVSdV
+	K6z3HZy1dqGVlpEhTVgi7to40O/RmynVTUFRZM8SBN0hCke3Mzg8+ozsYY9mn+WKIkWCUd0Od//
+	f/sP4TeO/ZDquG+Kb6R6s0FR7Tj/PZ+oSRSpH37iBFQpUaXqI0B0MNKEfVbuDkrIsMkTVWQEzbz
+	xdzUupWXfTYrE0t8vKSX86osDPdFHtccA6c4CDF9clJubyE0vME4+uMBM2ITz03vKxX5M29YwbW
+	cM16DWRNOSqZl9CebozsdZ+fZcJ2+XJ9XQUMP8cHDXFMykXgSFck/khuiPx7Ny7QjYwg2NZZ2+w
+	m9aeYPECDk8FTFkYlEhOkYUHWag8IDec4076inSVuzvsXwiH+hmiMYJezMc8C1rdbvxIHFmGDmd
+	TaZzd3I+0et4HohuvpMUMLPcM/TH+0MEjruXRdb8GmkqlW8=
+X-Received: by 2002:aa7:da51:0:b0:6af:a64f:bd44 with SMTP id 4fb4d7f45d1cf-6ba37ee193dmr23011065a12.45.1796243376569;
+        Wed, 02 Dec 2026 12:29:36 -0800 (PST)
+Received: from localhost.localdomain (luna.k.pl. [193.239.59.185])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba36e362bdsm17092163a12.5.2026.12.02.12.29.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 12:29:36 -0800 (PST)
+From: Kyrylo Biryuk <illofspeed@gmail.com>
+To: dlemoal@kernel.org
+Cc: dm-devel@lists.linux.dev,
+	agk@redhat.com,
+	snitzer@kernel.org,
+	mpatocka@redhat.com,
+	bmarzins@redhat.com,
+	shinichiro.kawasaki@wdc.com,
+	hare@suse.de,
+	hare@kernel.org,
+	song@kernel.org,
+	yukuai@fygo.io,
+	magiclinan@didiglobal.com,
+	xiao@kernel.org,
+	john.garry@linux.dev,
+	abd.masalkhi@gmail.com,
+	linux-block@vger.kernel.org,
+	linux-raid@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH 0/1] dm-table: dm-zoned refuses md RAID1/RAID0 as its regular device
+Date: Wed,  2 Dec 2026 21:29:34 +0100
+Message-ID: <20261202202934.665284-1-illofspeed@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <27d958f1-4ecf-4d54-9dbc-51fd11840625@kernel.org>
+References: <20261201121037.366367-1-illofspeed@gmail.com> <27d958f1-4ecf-4d54-9dbc-51fd11840625@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,85 +113,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] mm/huge_memory: check VMA end bounds in insert_pmd()
- and insert_pud()
-To: Elkin Cruz <elkin@google.com>, Zi Yan <ziy@nvidia.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- irogers@google.com
-References: <20261202200056.3555477-1-elkin@google.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261202200056.3555477-1-elkin@google.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/2/26 21:00, Elkin Cruz wrote:
-> insert_pmd() and insert_pud() currently check only that addr lies within
-> [vma->vm_start, vma->vm_end), without verifying that the full PMD or PUD
-> mapping fits below vma->vm_end.
-> 
-> All current in-tree callers already validate VMA end alignment/bounds,
-> so no existing user triggers this. Harden both helpers defensively by
-> requiring addr + HPAGE_PMD_SIZE <= vma->vm_end in insert_pmd() and
-> addr + HPAGE_PUD_SIZE <= vma->vm_end in insert_pud().
-> 
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
+On 12/2/26 07:49, Damien Le Moal wrote:
+> Strictly speaking, the zone size is *also* an I/O boundary. BIOs are always
+> split to not go over a zone boundary.
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Thanks, you're right. I reworded it in v2 (sent in this thread): the
+point is that the gcd() of a zone size and a regular device's I/O
+boundary need not be a zone size.
 
--- 
-Cheers,
-
-David
+Thanks,
+Kyrylo
