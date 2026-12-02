@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.10
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796193545;
-	b=NlWrU1wjMpI8vUIdF1WlorTPR/bkuHQHTyDqWGMOagm7rtoCk9RV4tLv8NBdgfHyGx16
-	 +1jniDYA5WjlL5ggGdH7n9Z9VkszCqUZyQk8M4WzXWN8OM3UjZo6DeO8GhRPKPx+ORuSd
-	 z0uzhfmG9oFTqEV6v7IAVfhbvk3NVDGrN/rkg0YWz7rhCwWkqsfTlqj1O8dO4XxP3vY1O
-	 aGrKQKMcfWJx2rIzYZuJ7uwVl7U3mfv2HiBl3xYp4QQbsZN3UuVJ1j9+7LnNGDJ4vGCRX
-	 Ttb3TmdqDZB6co7nCbdEp5sz1y9KJ2ExfJkLfjv5orIXmVrilvnuYzQk/z6ZHfK1h6w==
+	t=1796193570;
+	b=pJjogfpaFDyFwrmC3GUqqhE6EeUTSNkkpMcLu772V8umOW9RQphcDOcg78L+4Dbg2tHx
+	 10tlkG/dz1+XbDPmdkcO5V7GjzM4cispCBQJKg2Oy3HG/fAYmIBTDKt5b48H+mDu5bbfO
+	 KYIjGtgvcwzrf4no+juVY6KlRf/HtqgLWCShpvSbwVe63LRWZMDjUcqecXo6CtUnkxOVw
+	 x/+SaOej78OCXUB3DHXuVY8WldbJ49kMkCOaufXtliN15m85DSSkhx9k3QsnLC8EfC8I6
+	 ZqhDcWA0LMhs7zECwoIBbtcd69Dm9WLY0YzH8eLMZl/flsSPo7ROraCcpXAs9eykj1Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193545;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ez2wCbqR6eXwjbYzbTVfZu40L9AcwH+1hwAEsZpvEwk=;
-	b=iJs5/faJNgoNQK84qH6pqHVnZyIiemX2LdF6ThC7Wp+kp28wtIoLWC4nb424Zf2D6TlW
-	 obLiHP/GK7bYtzu764K8gNvrAeVpsBw7reKrpiaACGUHdP0MUGuDV0At4hiBuU6F2SvaT
-	 AJVQ9e5cmNiQw7A+1OKQ7PLfLk1Llo/vLLvpiCCB0D1AjjIhFISQfrw3PEFGve9mU9UAl
-	 WXjrNkrVNeKu2HYIGhoj5Z4jzh8Minz5sDucWtdxzYn3jhAayl5iqGR11khDOoIeYja9V
-	 LsL2uA+5utBhOaGSyJyt2F2sTPsWB0nlCBMNvR/MqY//ejsJ5BB1XtJ5xiSz1ICJL1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193570;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=8Fa0vuRE7clAlgA2LcmXWHt+PsGrDsm37tHwPwey7/M=;
+	b=GQ6Gs3tQr5lB+UCx0v10bNg/pp+39vsIM3jNievpAjbC2oON93DMRnfSW5nKn7OnuuTZ
+	 WkPtuRwrE6SphXiosVqkqKTZgPsUnfoQuhcnfrPZAl2+zEJqGPFMjSVoIpJEYG8kva9QI
+	 iO/FwFkmgPxh5GUO2qcICFRptN0kHAltWqzoj7NJhZGua1F5Xbp9UbvfysI1yWbKYcCYW
+	 kYGJke5QhKVq2l7WTx4kRI4SCc4rng6VeZAoVHHCVYyji3QopetQywxizM0v0nnvKBfhb
+	 ntIkXZaGBhZ/hUM21TPlUH64f4mstTedsxwNE00jEVBjZyGrFixluVMVdBmtMmh6n2g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeiY9epp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pgPrbNpT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.10
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011010.outbound.protection.outlook.com [52.101.52.10])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49D52606A333
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:39:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8F1606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B8F1606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SeiY9epp
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796193544;
-	b=RUoJI1tyGJU3HsTCDjb1rMO6f1NdjxcjpUf8R+/miZGWgRW/AgQGjRTf1TdhTY9n1Zic
-	 18DrfNCh7+U/NPIBQoOJPXtxhEGMx/JR8wQLpsKFqAuxDaCrgHW7+F+20ve7ZWEm9faIp
-	 kl2DtoIIAPTUrWtfEUq/kFs6MbHnLfHtU5pWKPRoJ8BGNDzk4xuzG2QbOAM72Vk83JbZr
-	 dqOixT2F/yBXzCZIH7sjfbWG4qH5i/KySCiKgdx+m9Y8d0oqW1zcmQJOLbpI0hN2lYiqG
-	 yG+VNhpdgJUFf8EcLqnr6rRGxiSK/e2xvDLm7c7vAEBxcP5fbxaa31s8mNNhnpr+wqw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796193544;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Ez2wCbqR6eXwjbYzbTVfZu40L9AcwH+1hwAEsZpvEwk=;
-	b=RNdKxUusEvQVnuG+u61ahsgMB7IAtOanEcYJrzKhUcew9ELzRr+4ZzKMxIPxnBoCVFpT
-	 NAU/b6WbE6UPRA1PZXq2/VePaB+EBTzszcmINye+DMKtI6QatUhBDSAKzcIvOx64ALkIE
-	 seDzLFGtSPBlfTW4SIEabXmUlU1hWh8fxcz/lKpNnIP0+xXopgnki5yvqryuxJhj/vfNV
-	 M6szW/ZiRPP5GNPbt1YcCPSZLmb7qbUUBOVoQljj9ho8kbCU3VDkLZgmUzHBlT1oIUqlQ
-	 vCBAT8e4oUCOib83+nUEvPrIBV7XYo2ZO8hgK2hZFwp9jd7GH/Vx7sBv9HMRbaKJ2eg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id D2C2E1F00896;
-	Wed,  2 Dec 2026 06:39:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796193544;
-	bh=Ez2wCbqR6eXwjbYzbTVfZu40L9AcwH+1hwAEsZpvEwk=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SeiY9eppOygOJd4dSZI2lpwbrWzqitulLTqvHgVcEPjo4Y1ONclbtSITH/bk+WJVW
-	 RPttL2VlBZTbrYtD97fcQfYfHIaU71PJ+x2HiyU5xFN3XqDWAWQISs79MrVPV/LpXj
-	 GakO9guVVcov7yui+zLZpVmGi3SSND+ukbXeWJ2Kje3SxDiSYY7PQqEbeFL+qFnRuL
-	 rhijlYH9VBiAcV3bGqn320XFMtsnNxCkVdRuiBCnzJI+k2gPdZAXqrQ0UirX5J+75/
-	 sGgm6DiaUrDwXaykvSHmC52DjbYKeG9G41GabRu825gyU1wLnIGDN2TkUWEQTD9X9t
-	 OX69Fr4sYCC7A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2CFAD4F2AA;
-	Wed,  2 Dec 2026 06:39:00 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 09:38:58 +0300
-Subject: [PATCH] drm/amdgpu: count FRAME_CONTROL in the gfx ring frame and
- IB sizes
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pgPrbNpT
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=bONyO8LIKuRkeV4cByA9//BpGrmnrUJMNjK71Nzz87JgNEwZNJRULkAhN3GZYR2oLyOVc6wkcCcrri/LwsrcdZLksrPPjlR6XnmiL4sWa4sUZrod/5jNeh1Jma3keV5HqE9a9PYgsAgTE0QZugo9RDSUt1HNZ0iwxLwsHmxyO1VewkK62ubSnVP7VCoGvNDqlVZdSnypQcuXeL089jmhPu9tyU8mS8bpDvWI6KT8HgTIX0EOlVnbsB+Kpal9PkBSUxVXDBnMN14ZAL9J+p7mMWQWwzB9nhu+Y+7F+nfOskheCsrCx/CzCblojH4RBiOVqy+wE3nQ1sw/kTddKfSEew==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=8Fa0vuRE7clAlgA2LcmXWHt+PsGrDsm37tHwPwey7/M=;
+ b=YCUbfhfst8bD/rUusCgOSqiWrDUax2fQwIoGjpxzYdkp0Goyg3i7NkOAixCKBCXmDdt1kqiexmbT6M6WQVp0XsmA9KW6XICLF30ldfMLgcmm/YgvsXARf8hYA3kYV7PmU/k7WRWHX1/RktyLC+p4hhOY3F7mAry+8+7EYklL+CXJFhSFpvVZy/ukmzinTR7e+zyN0VpE5sQKxg0QnOvNxI4uI4c+a3CWkrap/KfuR3vX74JW+FvvT0WPxyZ423+NBrGFqtyUaJKZVf9gWAALjp71DJUaOTjzWbYCd2dcrei7D+qgYAUZsye+WVF24BWEwUtZQ7SuxMDXGBTwL/03Wg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=8Fa0vuRE7clAlgA2LcmXWHt+PsGrDsm37tHwPwey7/M=;
+ b=pgPrbNpTkTtdun45K47IQ0KOJXBvQbtqTJoTA6p7qbhVpFbNS9PI9NfHSc/m3j82IEA94XpsR9ODguvR81ifSsxEa/HVkTJxSJk89uZKhqHKKLyFmctBxWmvIAaS/97Ba0Jt0+6uuYnLUdrpHmvM+l9Wl0n209zF3UKr4ZQFuc4=
+Received: from BL3PEPF0000021D.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:20f:fc04::63a) by CH0PR12MB8529.namprd12.prod.outlook.com
+ (2603:10b6:610:18d::5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
+ 2026 06:39:23 +0000
+Received: from BL6PEPF0006C3DF.namprd02.prod.outlook.com
+ (2603:10b6:20f:fc04::a0a) by BL3PEPF0000021D.outlook.office365.com
+ (2603:10b6:20f:fc04::63a) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.11 via Frontend Transport; Wed, 2
+ Dec 2026 06:39:23 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ BL6PEPF0006C3DF.mail.protection.outlook.com (10.167.249.234) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 06:39:23 +0000
+Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 00:39:23 -0600
+Received: from [10.136.42.27] (10.180.168.240) by satlexmb08.amd.com
+ (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
+ Transport; Wed, 2 Dec 2026 00:39:15 -0600
+Message-ID: <40553a43-a60a-45c0-bc36-68f6df72d33a@amd.com>
+Date: Wed, 2 Dec 2026 12:09:09 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,229 +101,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-gfx-frame-cntl-v1-1-a3a8891e01ed@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwqDQAwF0K2E+20gBlt0tiJ++MhoQKdlphRB3
- HuhZwHnQrHsVhDoQravF38lBKorwryNaTX2BYGgos9aRXmNJ8c8HsZz+uy8yNRq18hDWkFFeGe
- Lfv7DfrjvHzUam9lgAAAA
-X-Change-ID: 20261202-gfx-frame-cntl-d0b829405080
-To: Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Huang Rui <ray.huang@amd.com>, Luben Tuikov <ltuikov89@gmail.com>, 
- Pierre-Eric Pelloux-Prayer <pierre-eric.pelloux-prayer@amd.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796193539; l=9764;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=9XZPj5+bMRCLPMwd3rvQFzEWpiuz1vrxwbH5Dde+Wl8=;
- b=MOXqlAwUSsVfB0agwRuhj1twpOBqRmIjFWCgZvt6rzChvXUaqMR7N+DvXx0T/EuzFRSV1/P06
- p/SLBEBM2k+AsY/Etug8GvDaSRmXdqkFwBACG7RXMHaCj3m2WBEumG1
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v34 08/14] sched/proxy: Invoke migrate_task_rq() on
+ proxy-migration
+To: John Stultz <jstultz@google.com>, LKML <linux-kernel@vger.kernel.org>
+CC: Yu-Ting Tseng <yutingtseng@google.com>, Peter Zijlstra
+	<peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Thomas Gleixner
+	<tglx@linutronix.de>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
+	<vincent.guittot@linaro.org>, Valentin Schneider <vschneid@redhat.com>,
+	Suleiman Souhlal <suleiman@google.com>, Andrea Righi <arighi@nvidia.com>,
+	Johannes Weiner <hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
+	<rostedt@goodmis.org>, Zimuzo Ezeozue <zezeozue@google.com>, Waiman Long
+	<longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>, "Paul E. McKenney"
+	<paulmck@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Qais Yousef
+	<qyousef@layalina.io>, Xuewen Yan <xuewen.yan94@gmail.com>, kuyo chang
+	<kuyo.chang@mediatek.com>, hupu <hupu.gm@gmail.com>, Zhan Xusheng
+	<zhanxusheng@xiaomi.com>, "zhidao su (Xiaomi)" <soolaugust@gmail.com>, Hui Su
+	<sh_def@163.com>, "Shubhang Kaushik (Ampere)" <sh@gentwo.org>,
+	<kernel-team@android.com>
+References: <20261202035248.1210026-1-jstultz@google.com>
+ <20261202035248.1210026-9-jstultz@google.com>
+Content-Language: en-US
+From: K Prateek Nayak <kprateek.nayak@amd.com>
+In-Reply-To: <20261202035248.1210026-9-jstultz@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 7bit
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3DF:EE_|CH0PR12MB8529:EE_
+X-MS-Office365-Filtering-Correlation-Id: 730a487d-1a10-4e2d-b5c6-08df503f00ad
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|56012099006|261022075727099003|10067099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	kXxYTblEvT8JYxqYTAubBsC5L8ZyfOWzqhyS3kT0OnRuxv9DXZfbn9LjVrJ3CkhMnfvoSLMZXtu6OX6P/HuklBHo3yEelQKgcKtrZGCyYwRmDgqRikKuPIQ/rSMJTR8m11BeSjLw9aTaKmSmP7P+4I64wEssFEKhJ+OAhiMug26dNLThZuGWu3n0XDMxQ2Qup6qRDYPPaQGUDvSAlfZHJ8txal5FbLqLEyusQvEK4nsTnMwrbI+1pahw5LFhyGSRXBj+uvKGLij//sddl/7ucNB5Ic3YM6gMLBnXP7DQZfgp8sXfdk+/+C00P6DY5tsQXHRLGIpL9xMPPqPig2l0yJTtX2TG93K2RKll8ziGGPvX/95ZPv7XNUxfbdI6Lusx2iepqa46JmoE2+hkteDM7/3o+cfVdQLIjOs3hBleXCSokPRX5y1GlAVTAPP7zfaU0pbiR1dZRRjDpBWxsVopXXv/CDRcBy+eG50gtg9M+XH3ToOjjiuqXHWuuCZH2LTA0I0S2oUTjVfXQE3Ik0363+Eixda8wGBQgfgM8bJ5HHq+ennwBsJPfOCsoaJEQ4QzOoUuxAC/+t6ptmp/qjtVrOYvciSNCgGK5BtQXYmq8NH0vkfWsIuivxFrVZ6VWDuDUdiR/8982xZFPY+X3yuXi0zolFaZVvr8ii6Wz/nGUViNpuebUauGPGGnky8xGAWTHXzVsWWAXQo/bY1WQrjblA==
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261022075727099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	KVSMVNmwzecTxoAhzLJYMd0gx7wxVYXCEwn/Kh8LYXWcu0wc5kwZD6l0iCUppy3Fb9rk69MDw+HnD5fIPl2ZfyDdhoVWJ/K8eeXGZAOzSRGyxVHnrW6yWh4og7WBQu1JaVjr2niXs9DzMX7H2WXv9NId5msgWcwWGEJClU7KeZQ0mbD5cf8zu7ho6bDDu0943RgWZhcI3ublMVodSg7J851hYojNXYF2Fp2ie0H+lAmBD5Y93vf+QJZMbwEcsBrmbrEsuRZWdvxeyHpO4Lwwv3/b+W/g/Z3mUIWPIcgjqcWO7v14PCd5cElFIOxHSQTIRSibNhG0UbTnZ5iPvxh+kRed9FK2JZ+GsfSgvJf/4dw7zC+xF/uoAmWHOgr6m7rRKXrkiEj0+Lopk7h5vugUjcFfPrBAqpCenJvqyEUy1B1Rg+ZNCxYnjEVCbpQ3jQNk
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:39:23.4015
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 730a487d-1a10-4e2d-b5c6-08df503f00ad
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BL6PEPF0006C3DF.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR12MB8529
 
-From: Eren Özen <erenozen@protonmail.com>
+Hello John,
 
-On rings with emit_frame_cntl, amdgpu_ib_schedule() writes a
-FRAME_CONTROL start before the first IB and an end after the last one,
-and whenever AMDGPU_IB_FLAGS_SECURE changes between two IBs of a job it
-writes an end and a start back to back. Each FRAME_CONTROL is 2 dwords
-on gfx9, gfx10, gfx11 and gfx13, but neither the gfx emit_frame_size
-nor emit_ib_size of these rings counts them. Userspace sets the secure
-flag per IB (amdgpu_cs.c copies the IB flags unchanged), and nothing
-requires the IBs of a job to agree, so a job that switches the flag
-often enough between its IBs writes more than amdgpu_ring_alloc()
-reserved for it.
+On 12/2/2026 9:22 AM, John Stultz wrote:
+> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> index 6a9fec7a26f67..863f4e3a2051f 100644
+> --- a/kernel/sched/core.c
+> +++ b/kernel/sched/core.c
+> @@ -3444,6 +3444,16 @@ void relax_compatible_cpus_allowed_ptr(struct task_struct *p)
+>  
+>  #ifdef CONFIG_SMP
 
-On gfx9, one job of 63 NOP IBs that alternate the flag makes
-amdgpu_ring_commit() report "writing more dwords to the ring than
-expected!". A job of 192 such IBs, the gfx limit, needs up to about 1740
-dwords, while the reservation and max_dw are 1024. With the default
-sched_hw_submission of 2 the gfx ring holds 2048 dwords, so such a job
-can overwrite commands of another job that is still in flight
-(inferred, not tested).
+I think it is more cleaner to take set_task_cpu() out of CONFIG_SMP
+block since UP will just do a redundant __set_task_cpu() ...
 
-Count 4 dwords for the start and end in emit_frame_size, and 4 more per
-IB in emit_ib_size for the end and start of a switch. The worst cases
-become 208 + 192 * 8 = 1744 dwords on gfx9 (also for the gfx9 software
-rings used with MCBP), 1741 on gfx10, 1765 on gfx11 and 1699 on gfx13,
-so raise the max_dw of these gfx rings from 1024 to 2048 (otherwise
-amdgpu_ring_init() WARNs). With the default sched_hw_submission of 2
-that makes each gfx ring 16 KiB instead of 8 KiB.
+>  
+> +static void __do_migrate_task_rq(struct task_struct *p, unsigned int new_cpu)
+> +{
+> +	if (task_cpu(p) != new_cpu) {
+> +		if (p->sched_class->migrate_task_rq)
+> +			p->sched_class->migrate_task_rq(p, new_cpu);
+> +		p->se.nr_migrations++;
+> +		perf_event_task_migrate(p);
+> +	}
+> +}
+> +
+>  void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+>  {
+>  	unsigned int state = READ_ONCE(p->__state);
+> @@ -3493,15 +3503,11 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
+>  
+>  	trace_sched_migrate_task(p, new_cpu);
+>  
+> -	if (task_cpu(p) != new_cpu) {
+> -		if (p->sched_class->migrate_task_rq)
+> -			p->sched_class->migrate_task_rq(p, new_cpu);
+> -		p->se.nr_migrations++;
+> -		perf_event_task_migrate(p);
+> -	}
+> -
+> +	__do_migrate_task_rq(p, new_cpu);
+>  	__set_task_cpu(p, new_cpu);
+>  }
+> +#else /* CONFIG_SMP */
+> +static inline void __do_migrate_task_rq(struct task_struct *p, unsigned int new_cpu) {}
+>  #endif /* CONFIG_SMP */
+>  
+>  #ifdef CONFIG_NUMA_BALANCING
+> @@ -6929,6 +6935,7 @@ static inline void proxy_set_task_cpu(struct task_struct *p, int cpu)
+>  	 * was previously runnable.
+>  	 */
+>  	wake_cpu = p->wake_cpu;
+> +	__do_migrate_task_rq(p, cpu);
+>  	__set_task_cpu(p, cpu);
 
-Tested on a Ryzen 7 5800H (Cezanne, GC 9.3.0) with one job per IB
-count on the gfx ring, every other IB secure. Before this change every
-job of 53 to 63 IBs made amdgpu_ring_commit() report the error (larger
-jobs were not submitted on that kernel); with it, no job of 1 to 192
-IBs did. The same jobs without secure IBs stayed clean on both kernels.
-No WARNs at boot, the gfx ring is 16 KiB (debugfs amdgpu_ring_gfx is
-16396 bytes), and the IB tests in debugfs amdgpu_test_ib pass. gfx10,
-gfx11, gfx13 and the gfx9 MCBP software rings are not tested.
+... and just convert this to use set_task_cpu().
 
-Fixes: 0bb5d5b03f78 ("drm/amdgpu: Move to a per-IB secure flag (TMZ)")
-Fixes: f77c9aff85ca ("drm/amdgpu: Fix per-IB secure flag GFX hang")
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
----
-An alternative is to limit the secure-flag switches per job in
-amdgpu_cs and count only that limit. Rejecting mixed flags outright
-would break RADV, which does not set the flag on its postamble IBs, so
-a secure RADV submission can already switch once. I chose the static
-count because the ring has to be sized for the worst case anyway, but I
-can rework it if you prefer a limit.
+We get the consistent sched_migrating traces to follow this task
+and if I'm not mistaken, all the checks in set_task_cpu() should
+be safe when called from all the proxy contexts after Andrea's
+fixes the.
 
-The test kernel also carried three unrelated amdgpu compute ring
-patches.
+>  	p->wake_cpu = wake_cpu;
+>  }
 
-I found this with an AI coding assistant while reviewing the ring frame
-sizes. A small test program that triggers the message is available on
-request.
----
- drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c |  8 +++++---
- drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c |  8 +++++---
- drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c |  8 +++++---
- drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c  | 16 ++++++++++------
- 4 files changed, 25 insertions(+), 15 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
-index b28dd5eaf1bb..fb87fd059b3f 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v10_0.c
-@@ -4680,7 +4680,7 @@ static int gfx_v10_0_gfx_ring_init(struct amdgpu_device *adev, int ring_id,
- 	irq_type = AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
- 	hw_prio = amdgpu_gfx_is_high_priority_graphics_queue(adev, ring) ?
- 			AMDGPU_GFX_PIPE_PRIO_HIGH : AMDGPU_GFX_PIPE_PRIO_NORMAL;
--	return amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq_type,
-+	return amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq_type,
- 				hw_prio, NULL);
- }
- 
-@@ -9724,8 +9724,10 @@ static const struct amdgpu_ring_funcs gfx_v10_0_ring_funcs_gfx = {
- 		8 + 8 + /* FENCE x2 */
- 		2 + /* SWITCH_BUFFER */
- 		8 + /* gfx_v10_0_emit_mem_sync */
--		2, /* gfx_v10_0_ring_emit_cleaner_shader */
--	.emit_ib_size =	4, /* gfx_v10_0_ring_emit_ib_gfx */
-+		2 + /* gfx_v10_0_ring_emit_cleaner_shader */
-+		4, /* FRAME_CONTROL start and end */
-+	.emit_ib_size =	4 + /* gfx_v10_0_ring_emit_ib_gfx */
-+		4, /* FRAME_CONTROL end and start when the secure flag changes */
- 	.emit_ib = gfx_v10_0_ring_emit_ib_gfx,
- 	.emit_fence = gfx_v10_0_ring_emit_fence,
- 	.emit_pipeline_sync = gfx_v10_0_ring_emit_pipeline_sync,
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-index 16b211174c8d..24495d07fd6a 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v11_0.c
-@@ -1247,7 +1247,7 @@ static int gfx_v11_0_gfx_ring_init(struct amdgpu_device *adev, int ring_id,
- 	irq_type = AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
- 	hw_prio = amdgpu_gfx_is_high_priority_graphics_queue(adev, ring) ?
- 		AMDGPU_GFX_PIPE_PRIO_HIGH : AMDGPU_GFX_PIPE_PRIO_NORMAL;
--	return amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq_type,
-+	return amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq_type,
- 				hw_prio, NULL);
- }
- 
-@@ -7047,8 +7047,10 @@ static const struct amdgpu_ring_funcs gfx_v11_0_ring_funcs_gfx = {
- 		22 + /* SET_Q_PREEMPTION_MODE */
- 		8 + 8 + /* FENCE x2 */
- 		8 + /* gfx_v11_0_emit_mem_sync */
--		2, /* gfx_v11_0_ring_emit_cleaner_shader */
--	.emit_ib_size =	4, /* gfx_v11_0_ring_emit_ib_gfx */
-+		2 + /* gfx_v11_0_ring_emit_cleaner_shader */
-+		4, /* FRAME_CONTROL start and end */
-+	.emit_ib_size =	4 + /* gfx_v11_0_ring_emit_ib_gfx */
-+		4, /* FRAME_CONTROL end and start when the secure flag changes */
- 	.emit_ib = gfx_v11_0_ring_emit_ib_gfx,
- 	.emit_fence = gfx_v11_0_ring_emit_fence,
- 	.emit_pipeline_sync = gfx_v11_0_ring_emit_pipeline_sync,
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-index c06fa6b9b299..48bb10bba677 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v13_0.c
-@@ -998,7 +998,7 @@ static int gfx_v13_0_gfx_ring_init(struct amdgpu_device *adev, int ring_id,
- 	sprintf(ring->name, "gfx_%d.%d.%d", ring->me, ring->pipe, ring->queue);
- 
- 	irq_type = AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP + ring->pipe;
--	r = amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq, irq_type,
-+	r = amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq, irq_type,
- 			     AMDGPU_RING_PRIO_DEFAULT, NULL);
- 	if (r)
- 		return r;
-@@ -5524,8 +5524,10 @@ static const struct amdgpu_ring_funcs gfx_v13_0_ring_funcs_gfx = {
- 		5 + /* HDP_INVL */
- 		8 + 8 + /* FENCE x2 */
- 		8 + /* gfx_v13_0_emit_mem_sync */
--		2, /* gfx_v13_0_ring_emit_cleaner_shader */
--	.emit_ib_size =	4, /* gfx_v13_0_ring_emit_ib_gfx */
-+		2 + /* gfx_v13_0_ring_emit_cleaner_shader */
-+		4, /* FRAME_CONTROL start and end */
-+	.emit_ib_size =	4 + /* gfx_v13_0_ring_emit_ib_gfx */
-+		4, /* FRAME_CONTROL end and start when the secure flag changes */
- 	.emit_ib = gfx_v13_0_ring_emit_ib_gfx,
- 	.emit_fence = gfx_v13_0_ring_emit_fence,
- 	.emit_pipeline_sync = gfx_v13_0_ring_emit_pipeline_sync,
-diff --git a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-index c343224423d3..7b90715a2060 100644
---- a/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-+++ b/drivers/gpu/drm/amd/amdgpu/gfx_v9_0.c
-@@ -2355,7 +2355,7 @@ static int gfx_v9_0_sw_init(struct amdgpu_ip_block *ip_block)
- 		/* disable scheduler on the real ring */
- 		ring->no_scheduler = adev->gfx.mcbp;
- 		ring->vm_hub = AMDGPU_GFXHUB(0);
--		r = amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq,
-+		r = amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq,
- 				     AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP,
- 				     AMDGPU_RING_PRIO_DEFAULT, NULL);
- 		if (r)
-@@ -2373,7 +2373,7 @@ static int gfx_v9_0_sw_init(struct amdgpu_ip_block *ip_block)
- 			ring->is_sw_ring = true;
- 			hw_prio = amdgpu_sw_ring_priority(i);
- 			ring->vm_hub = AMDGPU_GFXHUB(0);
--			r = amdgpu_ring_init(adev, ring, 1024, &adev->gfx.eop_irq,
-+			r = amdgpu_ring_init(adev, ring, 2048, &adev->gfx.eop_irq,
- 					     AMDGPU_CP_IRQ_GFX_ME0_PIPE0_EOP, hw_prio,
- 					     NULL);
- 			if (r)
-@@ -7631,8 +7631,10 @@ static const struct amdgpu_ring_funcs gfx_v9_0_ring_funcs_gfx = {
- 		8 + 8 + /* FENCE x2 */
- 		2 + /* SWITCH_BUFFER */
- 		7 + /* gfx_v9_0_emit_mem_sync */
--		2, /* gfx_v9_0_ring_emit_cleaner_shader */
--	.emit_ib_size =	4, /* gfx_v9_0_ring_emit_ib_gfx */
-+		2 + /* gfx_v9_0_ring_emit_cleaner_shader */
-+		4, /* FRAME_CONTROL start and end */
-+	.emit_ib_size =	4 + /* gfx_v9_0_ring_emit_ib_gfx */
-+		4, /* FRAME_CONTROL end and start when the secure flag changes */
- 	.emit_ib = gfx_v9_0_ring_emit_ib_gfx,
- 	.emit_fence = gfx_v9_0_ring_emit_fence,
- 	.emit_pipeline_sync = gfx_v9_0_ring_emit_pipeline_sync,
-@@ -7689,8 +7691,10 @@ static const struct amdgpu_ring_funcs gfx_v9_0_sw_ring_funcs_gfx = {
- 		8 + 8 + /* FENCE x2 */
- 		2 + /* SWITCH_BUFFER */
- 		7 + /* gfx_v9_0_emit_mem_sync */
--		2, /* gfx_v9_0_ring_emit_cleaner_shader */
--	.emit_ib_size =	4, /* gfx_v9_0_ring_emit_ib_gfx */
-+		2 + /* gfx_v9_0_ring_emit_cleaner_shader */
-+		4, /* FRAME_CONTROL start and end */
-+	.emit_ib_size =	4 + /* gfx_v9_0_ring_emit_ib_gfx */
-+		4, /* FRAME_CONTROL end and start when the secure flag changes */
- 	.emit_ib = gfx_v9_0_ring_emit_ib_gfx,
- 	.emit_fence = gfx_v9_0_ring_emit_fence,
- 	.emit_pipeline_sync = gfx_v9_0_ring_emit_pipeline_sync,
-
----
-base-commit: 38541b3d475e3eac453e1064014d5d4356383075
-change-id: 20261202-gfx-frame-cntl-d0b829405080
-
-Best regards,
 -- 
-Eren Özen <erenozen@protonmail.com>
-
+Thanks and Regards,
+Prateek
 
