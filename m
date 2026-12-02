@@ -1,72 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796249217;
-	b=x2QlkcL0TLqmFjRxY3d23IV1He01PB8IOkQ/5riDinzGrCQJdk+TCWOnWe9b+s9lXw3z
-	 BPaO9tgZ44uhtGMmcKRU/fWA3YRW61uX03iKtL4/OrpRzi9P17cnupukzvOD9m1IbmBbx
-	 yvA/rBYEgYRteDWP+edg0IfigQuHNNKg4amUOc85/14kFPA+JycYNnsiwbGd1H5b5nR/S
-	 ZS1WfeBTsZsQvlAj3mtSTuxzvjlW3fTZ42vXnw1lYTaY5u0D4Kvhr9Wb9laFwcqjw4Z82
-	 EBr/5TtPTc5GCpEhsu4xjWVRNfOPI0ufmzcv8WpcxJtviviL5v+OMDCaqJWUNAzk3zg==
+	t=1796249343;
+	b=AS4XpPJclN4Q1ZDSljNc5ESLlnm33V6mLNzGxMPtrhMZfINrMnlfEJRgZ8Z4MwUCNbx1
+	 4Y1g3DXl6Qu3G5ZbSQy93MjHNLBCzYfEhCDitc9fnkKnod6YMLJeMeg4KzCcfkATW9b6i
+	 DDQkgovN/AUiLATGXF+cJTlJuyWPV7TiuYajyOg61/SSBBLKwVt+8iuUmGHbFsD9To73a
+	 oGhIX2NlRCPwd5KCkny4e9DqnwEDznYvbgldceJR2gF/xSGUNURosrIUkciOXRN+deS/y
+	 gCg1Aj9r0DQcLEbjDomzvlMEkxD+iiZ7XEAASyINMy53xLO0iElUwsHEut4dFTSlizw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796249217;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796249343;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=7/X4UY650YyXsY8x2SZiNDElY509v5hkMmWsqeZwDWQ=;
-	b=OiD15knPWtNiPkMmSiYKqp3AkMe1FpNZ+pfRn45t6MIVnmsbamjSoOo6X1lQYtT9FsC2
-	 a/U43kmvDsz66rwCLRZ2TS4U6u+q4QO1RuttiGDETVAfo3W89hOFv6wva4z8CQgO8gEYL
-	 zCh2JI12rlgJZxd889GXYuQR7FRIGhEGjiNxzuK9LPF2Vy7IbLx0KodkHeI/4E3VRRJ0q
-	 yHmEZaAcxvbqwOacuh8/2aJMvrzd6p3K8vwqK4EMC9hdHIWO4u1DGVanAhohipQdyTVVB
-	 dORIxT1PKbN5A8AAfGseKV9lf8HoKCzhG+90pmMXtmlJLHbvlT4SY5TdC4v7WNBvvLQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
+	b=m/Q1sodxwTjt4C5ygIU3fPsQALzrM7msRDXWqIGQJtw6GubVPxufpf87PijpOLZSA9zS
+	 N6uAiR/aW2jO61tliPWj7Qgs5zH6ucKud6wMxmSJl3+S6/sTa1ZZa7jVaBUqQu2kmckmF
+	 lUI3HA8ZgG3KPwSIjmLxNYzvDbLiSHhwtTXhEDi6GXXlyziqDWUFnrsrPa4eRjWQjkl4P
+	 0Nu3H0YZkNoe5mBAKNiev9KetEnasw4fHzLKRL4Gs7AJ0GQQEb/U4oODfg35+RZuQAOxT
+	 S9pRJTEkmPHGV6lyJIaQwetL3Du0AnG81ocnzOw7+Oa/edMajopS3WFDd4icKiX07iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthies.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iw9dkvdg;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7SBo7vH;
+	arc=none smtp.remote-ip=209.85.128.178
+Received: from mail-yw1-f178.google.com (mail-yw1-f178.google.com [209.85.128.178])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C94EA606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:06:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C94EA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthies.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94C5B606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:09:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94C5B606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iw9dkvdg
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-3846d5f54c1so14894446eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:06:56 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i7SBo7vH
+Received: by mail-yw1-f178.google.com with SMTP id 00721157ae682-8b51871c5c4so2589227b3.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:09:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796249216; x=1796854016; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7/X4UY650YyXsY8x2SZiNDElY509v5hkMmWsqeZwDWQ=;
-        b=iw9dkvdghepKp3iZVa2RyIbHjpVFCfB5SbQ4dYi8ycYfzIqGyVLyc9SY0AZsch+/KO
-         g7cINRvkLCSg3EnKW6wYSLatdLvgkvfWvNV/m9pCobxzVi0bKTnR+S6P4zfBg9NqylvN
-         Hge6vn5Z6OqKTZoeLdP3/fTdgwUX3hNpHDwBVfGd+FMU6j0Z3TcmWgSoAV+50CzOGbYS
-         iQWmf9TtySuRMgzfP93dMhEb/6up4hCMfQ7FuDqbthuww3XbmSRczyZIpHUo7iHhi5QH
-         8BhoYiINFz3CYyW5UH7VdH2Os/S1PvN1/9KMqHToTdwbBFHdMIGV8VoQCLOq1bZsxEfG
-         lEiQ==
+        d=gmail.com; s=20260707; t=1796249341; x=1796854141; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
+        b=i7SBo7vHknxiMyJRTAR66XDAS7FgVvP1K/+grP7rUCgBipbiZGjS9CDGeZBsIJTPTR
+         6l7FerK7fFf/6UXdgOIqYdIKuMt7PSc8MrRkQOFEOSPrMrPU7uzudGGkN9rDwQsUKtxp
+         1xADHhCr+AdytC4IVE4MOTXLPQSdgjaeFGfM8+XiehjCKjBZ5eAmgq/r2r2CKQ4C8vIu
+         sKeQp2hFplawCbenB/1XNwDpNM93J/M7ptXdLsNDOMC7qb4BRsGyfKKhslS7cNeU76m9
+         GOJNFWUlYc6yfSzoHevf5kzAcVSsSxH2JJqLxBG9kdzh9awGZlFzqQ9kv0BXBWGNCFS5
+         90Uw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796249216; x=1796854016;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7/X4UY650YyXsY8x2SZiNDElY509v5hkMmWsqeZwDWQ=;
-        b=D6ac19kGwhhK6rswmtVwynDgjet4A25bi+cFPp8ZxEaUracTd5asm5GJAPH9ofKHbl
-         pV4MCvHhDNWFFB0kPqT8dMnj8WDbEzoUQTvXt4kaVUV9TSUo2MSsiLM3vUachJ95hPlh
-         Zn680JE50AxL0FKS0nu3Bscs7EV4uOYT2ufKodO+BRdtpYVJNNo1hOHy4r+pKGyDVlrT
-         RZntR2LtBFj4asFcd1p58fhEmOHXN1VMjYDBKV3TrTAtX3GQ99s7Jvn7up3T+0iWZOjD
-         nbNoxlNnTmhz/UdcyA7w0n+bKs/36lHrjW+goOLzy8UTO91syCNn5aZk4fY72cEDr+fO
-         M3NA==
-X-Forwarded-Encrypted: i=1; AL+hErHtAbtYXf5oZAbdFDvC+x13Fd25dSKkiMZT0g/pMda05x3nfeLSkZDXShlFqFoFy7EaFhz6WkY5Ea76GYE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8pMzboI0PokKcNd1u6Pt4G9IPeEBySkTt33MwIpMh/w1HVLI7B
-	30KEUQP/211fQAnmghymMojalxXUhRDhldDMbVb9b/CJAxUelxbIzxH2nwzMugzjlDbNb08yAw0
-	aDmGZMw==
-X-Received: from dybla7.prod.google.com ([2002:a05:7301:1a87:b0:381:610e:404b])
- (user=jthies job=prod-delivery.src-stubby-dispatcher) by 2002:a05:693c:60d7:b0:386:a01f:a31e
- with SMTP id 5a478bee46e88-386a01fa8a5mr40499320eec.29.1796249215343; Wed, 02
- Dec 2026 14:06:55 -0800 (PST)
-Date: Wed,  2 Dec 2026 22:06:49 +0000
+        d=1e100.net; s=20260707; t=1796249341; x=1796854141;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bJXqcOy14U1kKLB6YZUVJyaOt0NjPjfwbJv2Hd7NCqg=;
+        b=o6RtcUB0yogpyE58NuEKseb9zYy43X682QJk3QVckxW4plN//EYX971fyUwqAx39bP
+         DI4ROS30F8eMLmwjuyhZwdQ/1M/rBBizZh6JTEBnXAUrd3K3/gFVGYHrRgjhIg5VAsf+
+         +xX8PGiWD+/993lpiKzvG8YKDw6shEevoeuCCFmN45xdByZKC0SGCo0VrGx5VNl2L9OJ
+         0sDVpkjhtFQ2OLi08zPtGOXWqss49QD8I0DxOdxtD5aM/SPo6GSv+QkWHSd6Xd7KHog1
+         fEUKweSOuPvauSAr4D0H375NQoMLeBX0bMiQLVux3H7uqZXFi0Atl9+41iKZU8AyIKt4
+         bmUA==
+X-Forwarded-Encrypted: i=1; AL+hErGwOs9Emq7FAgTrLH967oGqMgYg2lmaD1JYkJ+xjh7ozQJCxdp4WREPxmoPRsAVEYjP5KDGjkNh2eSeCAs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9t+5Sp7MBi7pK5ueuxpIA5eFynYHu0AqaLoNAV6ooadTHBwj5h
+	HZGKhW2PZpz2EiFspJx0nJN81jsKKdzOZO77nPqZJPB+1CN4bF2SkP7+
+X-Gm-Gg: AZFdTZcPhf0WoAZf4muV7MNMDhwclMitK+pl78eiOK3pGBD0a+O2BxPQqpiJQDzxmHI
+	GS8WpnLFU7u4rtc1/rvNn3tAUAWPWVLQyjU8KBvTorhGDuJMfzn/VsADHivZ2aVEsFcZVcpNXqj
+	2uh5MyJ1i1OCGtDDGQA3u4s0XHufro/6Px6Mk1/u1nPAPiBXhiEPkFwN7UyJRAsazs7waLZXOeK
+	peRzOYaGS4dbbO4l7OzKx9s0Dc5Umh3mgpp4PJk1p1SDC7HSkUiIvaHmjbqHD7pjg3+luVqkunN
+	66UZJyGiZlNGPx4QayNkjPOeS0jXSmPgDWci0WlOhTBp7uZNAohIH92ePsZAeJdy2jVmP8yajLm
+	ZmnnWpyXYK0cVlCKIffYT8DMBuZ4l56Ftr2hlz9dG18LK6LjdESyrsq1l3a3CAOApKxbbBBgUEQ
+	2TSo5bfQxQcTjCOCjv5z+/TB/zqLjEXYl9drPhZ83dPVjodB9ftasVP4H0Msgbacmpox0dDKmHc
+	LGjLjnvpF2xCd1aokg57h6sO09Jm1SO/8HFZkIfS9uzN6w6+Ue1ospgA3cdMVMStQxn7EikXdEz
+	66ZCeb3Q4Le70ooHA7fpshaM5Rk3kvn1SUO07wJC9A1hhjDaXuBDZ5f5Ny6GYIOd84fPXai6kVg
+	eU8oDZTn5GDQSu8NPkNS7/MhC7VyiR58yWXQPEdrR7BqvVGg=
+X-Received: by 2002:a05:690c:c4f9:b0:8b1:533a:e19 with SMTP id 00721157ae682-8b5f636af91mr874687b3.35.1796249341409;
+        Wed, 02 Dec 2026 14:09:01 -0800 (PST)
+Received: from DESKTOP-CCCBR7P.localdomain (99-107-70-189.lightspeed.miamfl.sbcglobal.net. [99.107.70.189])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b520c5b6f7sm164826497b3.9.2026.12.02.14.09.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 14:09:01 -0800 (PST)
+From: Liam Georgiou <epikman20@gmail.com>
+To: Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>,
+	linux-media@vger.kernel.org,
+	linux-staging@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Liam Georgiou <epikman20@gmail.com>
+Subject: [PATCH] media: atomisp: Removed unused custom V4L2 control IDs
+Date: Wed,  2 Dec 2026 17:08:48 -0500
+Message-ID: <20261202220848.76736-1-epikman20@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,81 +98,64 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202220649.4142702-1-jthies@google.com>
-Subject: [PATCH v1] usb: typec: ucsi: Enable notifications before registering connectors
-From: Jameson Thies <jthies@google.com>
-To: Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Benson Leung <bleung@chromium.org>, Andrei Kuchynski <akuchynski@chromium.org>, 
-	Jameson Thies <jthies@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-During ucsi_init(), the UCSI driver registers each connector and queries
-its initial status before sending SET_NOTIFICATION_ENABLE to enable
-connector change notifications. If a port's connection state changes
-after its connector is registered but before notifications are enabled,
-the PPM does not latch the connector change in CCI and the event is
-lost, leaving the port in a stale state.
+Removed IDs:
 
-Move SET_NOTIFICATION_ENABLE before registering connectors so the PPM
-latches any connector changes in CCI during port registration. Keep
-ucsi->ntfy unset until all connectors are registered so early interrupts
-are ignored without sending ACK_CONNECTOR_CHANGE, leaving the change
-in CCI for the read_cci() check at the end of ucsi_init() to handle once
-registration completes.
+  V4L2_CID_ENABLE_VFPP
+  V4L2_CID_ATOMISP_CONTINUOUS_MODE
+  V4L2_CID_START_ZSL_CAPTURE
+  V4L2_CID_EXPOSURE_ZONE_NUM
+  V4L2_CID_ATOMISP_SELECT_ISP_VERSION
 
-Signed-off-by: Jameson Thies <jthies@google.com>
+This works towards the "Remove/disable custom v412-ctrls" TODO Items
+"
+* Remove/disable custom v4l2-ctrls
+"
+
+Nothing was using the IDs so I removed them.
+So they are currently missing
+if it is perferred I can come back and re-add
+them and just comment them out.
+
+Signed-off-by: Liam Georgiou <epikman20@gmail.com>
+
+Date:      Wed Dec 2 16:47:12 2026 -0500
 ---
- drivers/usb/typec/ucsi/ucsi.c | 21 ++++++++++-----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ drivers/staging/media/atomisp/include/linux/atomisp.h | 6 ------
+ 1 file changed, 6 deletions(-)
 
-diff --git a/drivers/usb/typec/ucsi/ucsi.c b/drivers/usb/typec/ucsi/ucsi.c
-index 9e453d216c16..ced04c2b66bb 100644
---- a/drivers/usb/typec/ucsi/ucsi.c
-+++ b/drivers/usb/typec/ucsi/ucsi.c
-@@ -2126,6 +2126,13 @@ static int ucsi_init(struct ucsi *ucsi)
- 	for (i = 0; i < ucsi->cap.num_connectors; i++)
- 		lockdep_register_key(&connector[i].lock_key);
+diff --git a/drivers/staging/media/atomisp/include/linux/atomisp.h b/drivers/staging/media/atomisp/include/linux/atomisp.h
+index 7d7f57c2d..18a0c9684 100644
+--- a/drivers/staging/media/atomisp/include/linux/atomisp.h
++++ b/drivers/staging/media/atomisp/include/linux/atomisp.h
+@@ -855,8 +855,6 @@ enum atomisp_burst_capture_options {
+ #define ATOMISP_RUN_MODE_MIN			1
+ #define ATOMISP_RUN_MODE_MAX			3
  
-+	/* Enable all supported notifications */
-+	ntfy = ucsi_get_supported_notifications(ucsi);
-+	command = UCSI_SET_NOTIFICATION_ENABLE | ntfy;
-+	ret = ucsi_send_command(ucsi, command, NULL, 0);
-+	if (ret < 0)
-+		goto err_unregister;
-+
- 	/* Register all connectors */
- 	for (i = 0; i < ucsi->cap.num_connectors; i++) {
- 		connector[i].num = i + 1;
-@@ -2135,20 +2142,12 @@ static int ucsi_init(struct ucsi *ucsi)
- 	}
+-#define V4L2_CID_ENABLE_VFPP			(V4L2_CID_CAMERA_LASTP1 + 21)
+-#define V4L2_CID_ATOMISP_CONTINUOUS_MODE	(V4L2_CID_CAMERA_LASTP1 + 22)
+ #define V4L2_CID_ATOMISP_CONTINUOUS_RAW_BUFFER_SIZE \
+ 						(V4L2_CID_CAMERA_LASTP1 + 23)
+ #define V4L2_CID_ATOMISP_CONTINUOUS_VIEWFINDER \
+@@ -867,16 +865,12 @@ enum atomisp_burst_capture_options {
+ #define ATOMISP_VFPP_DISABLE_SCALER		1
+ #define ATOMISP_VFPP_DISABLE_LOWLAT		2
  
- 	/*
--	 * Set ucsi->connector before enabling notifications. A connector
--	 * change event can be handled as soon as the notifications are
--	 * enabled below, and ucsi_connector_change() indexes into
-+	 * Set ucsi->connector before setting ucsi->ntfy. A connector
-+	 * change event can be handled as soon as ucsi->ntfy is updated
-+	 * below, and ucsi_connector_change() indexes into
- 	 * ucsi->connector, so it must not be NULL at that point.
- 	 */
- 	ucsi->connector = connector;
+-#define V4L2_CID_START_ZSL_CAPTURE	(V4L2_CID_CAMERA_LASTP1 + 28)
+ /* Lock and unlock raw buffer */
+ #define V4L2_CID_ENABLE_RAW_BUFFER_LOCK (V4L2_CID_CAMERA_LASTP1 + 29)
+ 
+-#define V4L2_CID_EXPOSURE_ZONE_NUM	(V4L2_CID_CAMERA_LASTP1 + 31)
+ /* Disable digital zoom */
+ #define V4L2_CID_DISABLE_DZ		(V4L2_CID_CAMERA_LASTP1 + 32)
+ 
+-#define V4L2_CID_ATOMISP_SELECT_ISP_VERSION	(V4L2_CID_CAMERA_LASTP1 + 38)
 -
--	/* Enable all supported notifications */
--	ntfy = ucsi_get_supported_notifications(ucsi);
--	command = UCSI_SET_NOTIFICATION_ENABLE | ntfy;
--	ret = ucsi_send_command(ucsi, command, NULL, 0);
--	if (ret < 0)
--		goto err_unregister;
--
- 	ucsi->ntfy = ntfy;
+ #define V4L2_BUF_FLAG_BUFFER_INVALID       0x0400
+ #define V4L2_BUF_FLAG_BUFFER_VALID         0x0800
  
- 	mutex_lock(&ucsi->ppm_lock);
-
-base-commit: 9357829ac604c28510b71b154cb6630af81226ff
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.53.0
 
