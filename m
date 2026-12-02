@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248324;
-	b=1Uo9BbPmiM77TRXbn/H5uHrpkA9sST7iw4ZFkhmC+VRx+y8CgMCdZFmhYoDl8xP850JT
-	 d+0aJ0ZrVDq7hasdG9ISke0kG/Ys0wtZw+HUdDLZjcJtNv3HJankVXmM0rPpEuH9hsw3i
-	 YkwYxGxgB2COwvfCqe5SK8w+W4DiiNvqD2pcBTuMImgackqHqx0pzL9URO8gOadbHC2Mm
-	 hE3EMu8VjyXyCt/ncY4bDl12ly025WnFCB1oqUkseqt8ma/XNE5zOq/ymsV9GxPh7QEmW
-	 sKGcMwT6AcHm+fc/NNyFBaxjbBD7pkOYkIjXPTUPoRcENuEHSd+BdZBEfZ2X9Myczlw==
+	t=1796248325;
+	b=4z8pxTw3YX2Yt87vwsqJ1FbSl33LpuCzkdDJAdAPWAWhs+TSRPj/tvzr6WsJ8AqYZWPv
+	 qm84O+BMkAjqy0cNDnWjn6EmzxOATdD17Bje6y8rPitxAyNN/Zd7gVupc1TKuW4t8s8TE
+	 xAlsRZC4h+2KZKG3lMrW/CUQ5tYkJUrL5SRmLCAp/dOWnj9QQdZqTeZf6FXcRpoOfIhqB
+	 GWz4bfqpS3fk0D8qBrcZqJrKOAPvabYhYr93Fagg0NqUy+ez29GfbkaT0OrlRZKPFD43R
+	 sDH43aZsF9yVBn/nVZBbjrZmQYAad+QygWs41ZY+CNjOf7tCGiXJRvTeq4alp2CmrQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248324;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248325;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=q5xEYZuJJfFEMFcWZEKIvwj5BDhY0iEovC2vFazw4OA=;
-	b=4CsxAEIqWp3T47j2GM5bVIcDfGyu1laFdm2ioHWmVDabWNBp/Myljq9ZWiCyyoI8nnx5
-	 YlSWNyciJ/diVHz1emcVcC8hTF6ox6hU6tUk4FsQRbdz/YzvJdYwdwIBBXz269ONFBuCo
-	 S+80v47G5g+f99pPnpR0vnCpEV0uopzjf+oy/oALHQUT/rewXIDh1qxlQH2SJH3NpIuOp
-	 4Om/8/8cjKCZ0aDlYBK44nP9EgBtZ3kjDnj5x+4blYBAkSDvO+bBQ63YnQwX+/T0n7Vvi
-	 2OKP/ojCqEa/YIYcbrFVrIyBQg6bGavLcNu0wdJYLvwfXyUA/ClvZnXGz/ErJwmScOQ==
+	bh=r0BlYbQd8aVQFfwM+DeFfSj5ejrfxZp/A3OpbelldJ4=;
+	b=dbXG568cFP341yEFQ/UVP1EvqIgrbp69Yl/BOlYmmrQWWtvygXyVLSn02V73DainGV7J
+	 b5lhE9fPeMWyFiYhmuHkXbYkZQTDX05WlJCAk4iAlRzkLpe3FUn1fVLk0X0NBt4aO5a7u
+	 JcZPHYfWIVZupE21LrrL0UUmZ/izT3RVH5WXSts+Qggx9nvVA3Yv/F0ln31AJEvyq7qPY
+	 1ERjgoHzrVit71CH8Gz6lV195Xynf2oe7srzzm38z2GWbFxt6VI/DQHh9CfPdV5mDsSxU
+	 YrRLv4nYX7gvt1drgpuv//foEPFDQqmYWUQkbXqOiHw0csRboFTnfwJuEjy+K33rghA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P0YKPFEb;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lmmkrxU9;
 	arc=none smtp.remote-ip=192.198.163.10
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0EC2606A33D;
-	Wed,  2 Dec 2026 21:52:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0EC2606A33D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236F6606A33C;
+	Wed,  2 Dec 2026 21:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 236F6606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P0YKPFEb
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=lmmkrxU9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796248324; x=1827784324;
+  t=1796248325; x=1827784325;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=q5xEYZuJJfFEMFcWZEKIvwj5BDhY0iEovC2vFazw4OA=;
-  b=P0YKPFEbltet/SbNkBX5e1Qsxx2ShNAIzILsPsErxQ76MH+dL/opQLOn
-   UaRoUkVGADAiiNwmTpuP0LVGEM3CHc5Q/c/DUirpFbZaDqifVoj9SfRVP
-   W3uFM+imaOQRK1BR2cfGuPAB1bSJ27W/7u+A7FYq4Fk0/1v8ry1r+eXTa
-   IUFIFP+stUlOZrVMBO3POQp3x+/ibn8dLZoLOEX667YgzZpT2W90Hj1DH
-   fFZ9L3UDT/v3sX24L3d5TMCoZJTWJbBkkeVbqKB+Af0wunA2shRD2OvMM
-   I90NjCoXZ08fpTiTtU3lm+I5MSt9kNd0liLrbESfZUcPH08B5uUV+KGJ0
-   Q==;
-X-CSE-ConnectionGUID: //QukUGYT/u1A1j4/3H58Q==
-X-CSE-MsgGUID: QDQEAVndTfeK7PYXZ7lX5w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5075544"
+  bh=r0BlYbQd8aVQFfwM+DeFfSj5ejrfxZp/A3OpbelldJ4=;
+  b=lmmkrxU9ma1a2KpVPktBJ1eSX5zaQIjl1oChRTpTO1MhqiOgdFLzScc5
+   9GOeKgyJejtEqOSTGh9hv+ik1FyxjSHOwPrTvVevbkfVx8rQf6VjBaCz1
+   1slwNWQpsa2C+rV2hPvZJT4tQ6bCf1yBzylVuZuHKMQYM4+URWb4goRbh
+   unkCGE6oG2DlQ3YiDJ99DN5UAhiECmambslMvB3rq6zJfka9AuE/eiMiY
+   s47O7LDWKey7z4L7TZXhA/Yl8x6vjnFn4OP3cSTRzBCnsjl8tSV59OKiB
+   SsxO1LLEVemnLu+lD6jdm9yi5Zak5rFPcZhdcqZgM7nXJMhs/BQxURI4Q
+   g==;
+X-CSE-ConnectionGUID: 0+EE6/8sSRiPIhfnVlrrFQ==
+X-CSE-MsgGUID: Xc6hJpuPSBO4acipQXbcZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5075550"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5075544"
+   d="scan'208";a="5075550"
 Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 13:52:03 -0800
-X-CSE-ConnectionGUID: jRjShUwfQe+hH0IVk9pOBA==
-X-CSE-MsgGUID: M5+KYnyiQ0yCCzXgUHYYqA==
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 13:52:05 -0800
+X-CSE-ConnectionGUID: Fkz9fzRfRq+GJ4FkJw8GLg==
+X-CSE-MsgGUID: 8Qm9r+J9TcGSvpoYC2OVAg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13449909"
+   d="scan'208";a="13449920"
 Received: from chang-linux-3.sc.intel.com (HELO chang-linux-3) ([172.25.66.174])
-  by orviesa005.jf.intel.com with ESMTP; 02 Dec 2026 13:52:04 -0800
+  by orviesa005.jf.intel.com with ESMTP; 02 Dec 2026 13:52:05 -0800
 From: "Chang S. Bae" <chang.seok.bae@intel.com>
 To: linux-kernel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org
@@ -71,9 +71,9 @@ Cc: x86@kernel.org,
 	dave.hansen@linux.intel.com,
 	shuah@kernel.org,
 	chang.seok.bae@intel.com
-Subject: [PATCH v2 2/6] selftests/x86/xstate: Pre-allocate ptracee XSAVE buffer
-Date: Wed,  2 Dec 2026 21:24:24 +0000
-Message-ID: <20261202212428.1341014-3-chang.seok.bae@intel.com>
+Subject: [PATCH v2 3/6] selftests/x86/xstate: Validate XSTATE_BV in ptrace test
+Date: Wed,  2 Dec 2026 21:24:25 +0000
+Message-ID: <20261202212428.1341014-4-chang.seok.bae@intel.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261202212428.1341014-1-chang.seok.bae@intel.com>
 References: <20261202212428.1341014-1-chang.seok.bae@intel.com>
@@ -88,77 +88,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Currently, the ptrace test does not handle XSAVE buffer allocation
-failures in the child process. But such a failure can lead to an
-unexpected exit path, complicating error handling.
+The ptrace test does not currently validate XSTATE_BV in the XSAVE
+header. Add a check for it.
 
-Instead, allocate the buffer in the parent process so that an error is
-caught before forking the child.
+Depending on the CPU's init-state tracking, the bit may remain set even
+when the component is in its init state. So only require the bit to be
+set when the expected state has it set.
 
 Signed-off-by: Chang S. Bae <chang.seok.bae@intel.com>
 ---
- tools/testing/selftests/x86/xstate.c | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+V1 -> V2: Relax the test to be aware of the XSAVE legacy behavior
+---
+ tools/testing/selftests/x86/xstate.c | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
 diff --git a/tools/testing/selftests/x86/xstate.c b/tools/testing/selftests/x86/xstate.c
-index a740b190b6712..35375057e1b44 100644
+index 35375057e1b44..61cb3327fc4f4 100644
 --- a/tools/testing/selftests/x86/xstate.c
 +++ b/tools/testing/selftests/x86/xstate.c
-@@ -236,6 +236,8 @@ static void test_context_switch(void)
- 	free(finfo);
- }
+@@ -62,6 +62,7 @@ static inline void load_init_xstate(struct xstate_info *xstate, struct xsave_buf
  
-+static struct xsave_buffer *stashed_xbuf;
-+
- /*
-  * Ptrace test for the ABI format as described in arch/x86/include/asm/user.h
-  */
-@@ -247,14 +249,8 @@ static void test_context_switch(void)
-  */
- static inline void ptracee_touch_xstate(void)
+ static inline void copy_xstate(struct xsave_buffer *xbuf_dst, struct xsave_buffer *xbuf_src)
  {
--	struct xsave_buffer *xbuf;
--
--	xbuf = alloc_xbuf();
--
--	load_rand_xstate(&xstate, xbuf);
--	load_init_xstate(&xstate, xbuf);
--
--	free(xbuf);
-+	load_rand_xstate(&xstate, stashed_xbuf);
-+	load_init_xstate(&xstate, stashed_xbuf);
- }
++	memcpy(xbuf_dst->header, xbuf_src->header, XSAVE_HDR_SIZE);
+ 	memcpy(&xbuf_dst->bytes[xstate.xbuf_offset],
+ 	       &xbuf_src->bytes[xstate.xbuf_offset],
+ 	       xstate.size);
+@@ -277,6 +278,18 @@ static bool validate_ptracer_xstate(pid_t target, struct iovec iov,
+ 		failed++;
+ 	}
  
- static bool validate_ptracer_xstate(pid_t target, struct iovec iov,
-@@ -335,6 +331,10 @@ static void test_ptrace(void)
- 	pid_t child;
- 	int status;
- 
-+	stashed_xbuf = alloc_xbuf();
-+	if (!stashed_xbuf)
-+		ksft_exit_fail_msg("unable to allocate XSAVE buffer\n");
++	/*
++	 * Depending on the CPU init-state tracking, XSTATE_BV may remain set
++	 * even when a component is in init state. So, only check the bit is set
++	 * when the expected state is non-init.
++	 */
++	if (!(xstate.mask & get_xstatebv(xbuf)) && (xstate.mask & get_xstatebv(expected))) {
++		printf("#\tnot ok\tXSTATE_BV\n");
++		failed++;
++	} else {
++		printf("#\tok\tXSTATE_BV\n");
++	}
 +
- 	child = fork();
- 	if (child < 0) {
- 		ksft_exit_fail_msg("fork() failed\n");
-@@ -358,6 +358,8 @@ static void test_ptrace(void)
- 	wait(&status);
- 	if (!WIFEXITED(status) || WEXITSTATUS(status))
- 		ksft_exit_fail_msg("ptracee exit error\n");
-+
-+	free(stashed_xbuf);
- }
- 
- /*
-@@ -391,8 +393,6 @@ static inline void sig_print_fail(char *msg)
- 	sig_print(msg);
- }
- 
--static struct xsave_buffer *stashed_xbuf;
--
- static void validate_sigfpstate(int sig, siginfo_t *si, void *ctx_void)
- {
- 	ucontext_t *ctx = (ucontext_t *)ctx_void;
+ 	if (validate_xstate_same(xbuf, expected)) {
+ 		printf("#\tok\txstate area\n");
+ 	} else {
 -- 
 2.53.0
 
