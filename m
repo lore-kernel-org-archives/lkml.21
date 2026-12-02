@@ -1,93 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.99
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226038;
-	b=CZA0RWg3ZBDYnoVuVGw9pABx4Iae15mmZSFvInWG1knDHSR6hL8X38liLCyOBIw8nWPD
-	 Sla+XCGOdiOet5niNbphho3DTADrDWBcHcrOrlZUDE3uHqEQYLTcWCHkNqTmEMsKr44xq
-	 ZM+qr49ql1e7/xhrdO3A1Oivu2kaJYaZO6UMEoD6cYdQSUA4kpDCalfSfJ1KxLmWtqIBM
-	 yZkoFlKVa3wPMwrW2Ixp3y+MY45GShOmbRlIq2+59pvk4peGJzOU5UUopP4X+5h0dLIJT
-	 qCEJfMq7/j+eW9k8zCW3TcvkvyTbR8cRNAvTD8j0Xlles0T/kJnZLr9KFYBYsBlxKlQ==
+	t=1796226067;
+	b=uLF/vWRlKH3b54D15SmROZ/Wm3L4g5FU/w68v8hRtgH8Uuh97Fik++Hd9fWsN9DiXq7N
+	 pBiO186+XJnVcIqVlm0h0SGWpTE1zxBeNJnkxX6iv7ZyOcFCMXubreqcHiZQKBOB/iP2J
+	 /IDZMN7zxhfEI8MU/zhdOc7lOnASY2p8oAUybftWEW7+9ymVu8SJkcl+wWP2I2r03BZeO
+	 9yDHUNK9v5pL/ngkK/Xw9Kkb/KqRtDw+uPJ2uJH5gaZeSzuPdFFhPeWd8rXMv7+JthEh2
+	 APfQHeJ00YHdQ0CWNsef7yikt0cMN+oJ39Zg6MEaT4g51OkFjlp0Fytm0KVjip7UTsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226038;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=q4tFh6yShJVbNzFdELsFS40dNnpfMyxE159AmcOZSfg=;
-	b=cWlZIUoxC2fGD5YALb2azGq1+SSktHad9DMtS+N1+1+7oenEJBxHy4u2jE7Y6loN9WqL
-	 N9XOV8XMeYdyPKhxekOIXtSEEQZlMo7XM/NWrUEukHrLNx68LJUugJF2QIf11d5vFNMtE
-	 B430ODOJFJOQPDEv3pchdFun/PWemQF4PClDgXu1Gt1cRks42gwRP02EBjly/lR4O3tsp
-	 yhw4fBvhwfuP8Mp5kNtYUSYh1hWhscsrLFzonXgHoLr/8rmvPKXwPyiSADFrPPPEvonZ4
-	 E/iZsaZJZ1+AKOJx5S4kX6EzCABiGX8k3+EOkJ+sFb0N9PGpxGozeqVKj8z6UGG9Y+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226067;
+	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=qgxrdAJNPhG/szU3ArgHiniaUvSbNdJ9mbx6TypJOZ4=;
+	b=WbuyFxbibNoxCB/iBBvX9BBypZ+DHjF10hTxIPLFTcLwwzNVekX8R7NgWkWsc1itGMa4
+	 FxFlTlwZTPKuF683hSw6nR9BdHimyCGaQk/tYYpZah3daTPeBEYZA55zxlwKuZ5V7ahl2
+	 co7w1fCYkCdzJZRU8VSg2RpbgykjWFTVt0PMol29sR0IyCl96Jt9NyWew/z4nUfzKoTLX
+	 Ar13yN/DF07QZuvuSRZIIMZ0/sKSrRRiRAWf9w9Fj+n5HEUH1kdH94W7Xp+EX6pVuffJ2
+	 +pqAGGw6YJK0ycasN6uSkhBQ9Kq8F9vxUQnESgF1n0yeTtkHHD3hETqyyuGeaEMltRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rowland.harvard.edu;
-	spf=fail smtp.mailfrom=g.harvard.edu;
-	dkim=pass header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=H7OeYwk+;
-	arc=none smtp.remote-ip=209.85.219.47
-Received: from mail-qv1-f47.google.com (mail-qv1-f47.google.com [209.85.219.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.93.99
+Received: from dggmsgout11.his.huawei.com (dggmsgout11.his.huawei.com [124.71.93.99])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC8A3606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:40:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC8A3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rowland.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=g.harvard.edu
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rowland.harvard.edu header.i=@rowland.harvard.edu header.a=rsa-sha256 header.s=google header.b=H7OeYwk+
-Received: by mail-qv1-f47.google.com with SMTP id 6a1803df08f44-9212a5a66f8so106596026d6.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:40:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=rowland.harvard.edu; s=google; t=1796226037; x=1796830837; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=q4tFh6yShJVbNzFdELsFS40dNnpfMyxE159AmcOZSfg=;
-        b=H7OeYwk+ZCpO64RQPAjFgVA9m1P579XTpbxE+oa9AVFpzuJ4Lz5aYJV5+eZwYGjhO0
-         1qCHLaTvykde7ehFOMPF8scJ1ZDR8FsgdLzeyOd+BegHiExyOmx/GIAIp4sw6WmL3lk9
-         ZoBxhK2uk9cdVSIoJSR0cmFRmlaJXXCW6Gg48NIbRnRakrNzDOVSpTEB7ssoV/9YUYlu
-         G57a0q4BpU3aetRm3caAAstcU+0rlN+9HjQRz2porDB7kOAB0vS0toCFDaj0C8w/Sqni
-         EHo/gyCigLNeZ/aMp+pCJ2XY4585+U4iOo/VesxF5oQkz8TUYDzWzk5DW/ICdL/Gmb2i
-         Ub4w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796226037; x=1796830837;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=q4tFh6yShJVbNzFdELsFS40dNnpfMyxE159AmcOZSfg=;
-        b=AuHzhFL2kEFmbe9Onm14BbzJrXLHZALWXrnzmxtulRsbiP66yUqCB76nwxYKAlDIMc
-         0mfgIxpGBfEqD9QHb92c35lk5Rg1+4tXvKnT7vn/6mM1A0dJq+FYs+uAtbD/5IB3hszq
-         lDjOAoFQxe9vPBnxJ+gamAN9ACoLCORvHnJQLhhrzLxK0G/hEBUM3+sV7aP882+f49tn
-         m0Jy3OzgIbmE1fXoEU90XY6LOhdDOxH3o97e5Ah90f2+SrxUmK5IfcJI782uStnLSRMu
-         ZvIHDpCUHo0MrpCXwTgz1coFP8oppnt5XTNhqmZKgBmKvSysBZ4qzDPrFzJzdqLbuf8B
-         LReg==
-X-Forwarded-Encrypted: i=1; AL+hErFNUyO5ujBq5xCizo2186rhq6FHw42R39GoxZC9VPU+q/1I7Sbxsb3pQT3bs07YoZZq8k7K30DHlNvIxpY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9SwksILa3FwDYB03AHFb/H12OnNbX+ghDbiXs1TJ1SbgM+4Q3x
-	Bytugkii+gjWhU8ZW/jfTokIIzrtYqNF76lv4ocsAazFl+TaKA8qXoRiLBumRpCnng==
-X-Gm-Gg: AZFdTZfDeOOyFfoCPhtoMA2Asr84EBEHZ8swSJ1ltcEJiuqNwn7x+pf/Un5QxvABzI5
-	QqD5tZvo1Cnx+KFj+9+xVZvdtsLMUDJBGbP7duYSoscfC36GSuKDsHLA+NOQhUgveduOmiczq6q
-	R5d7Wb/uBVUG+lufV72eZevrBomtZkRJCBIIQ73BL7Nw2swHwv/vp6P/1khlp6rvU7Quj75rZeQ
-	vF3P2NjF05ZvAQ+GAesz9h5eE+Z71edSBQFt9zEWpvN/tBjWXTHzy/H2gqV0GL+LtE3L4/wYZeU
-	venZvLxi1IZ6NC+Y41ZgS/z0Ts/rs9UjfSTLcqj1dlbePySLLBaz9YIcylDcZfW6cwxycxtkR0E
-	OM7XjnOiAWwiCeBfhq5rpnKzmGcIjXtTkir4KtEycw8o18vN51SrkZ028xoo3Q87M0FGVN1NaHr
-	cluCw7au2fZfoK8OH4/QONv+SrYASektAPavlOERq1IL7exo/IOC5bItyW4zjF7pmmgMR/9cduJ
-	tqnBBJoH1ZPdDms4MOqnqQ3XqpqzUXk3YKTcZlAFAcsK7ON0NASlbCA0j+f4DzZgcTp62JfK7EG
-	CN5PJPC0J6YGjLWUISQRnZVxASXY5A0oawLIOAX51td0pD8=
-X-Received: by 2002:a05:6214:320f:b0:921:3541:ed1a with SMTP id 6a1803df08f44-9213541f3eemr698653646d6.32.1796226036485;
-        Wed, 02 Dec 2026 07:40:36 -0800 (PST)
-Received: from rowland.harvard.edu ([140.247.181.15])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349d383asm352252106d6.22.2026.12.02.07.40.35
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 07:40:35 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:40:33 -0500
-From: Alan Stern <stern@rowland.harvard.edu>
-To: Artem Dinaburg <artem@trailofbits.com>
-Cc: gregkh@linuxfoundation.org, mathias.nyman@intel.com,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] usb: core: reject SG URBs longer than their
- scatterlist
-Message-ID: <c8227ea3-c381-4d38-bfc9-bc8311a87436@rowland.harvard.edu>
-References: <20261202041214.97186-1-artem@trailofbits.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEE5A606A31A;
+	Wed,  2 Dec 2026 15:41:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEE5A606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.198])
+	by dggmsgout11.his.huawei.com (SkyGuard) with ESMTP id 4jfhmW3hMGz1c0p8;
+	Wed,  2 Dec 2026 23:40:43 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id 70AB740561;
+	Wed,  2 Dec 2026 23:41:01 +0800 (CST)
+Received: from localhost.huawei.com (unknown [10.67.174.243])
+	by APP4 (Coremail) with UTF8SMTPA id gCh0CgCHwvEMPBBrPGq3Gg--.16731S4;
+	Wed, 02 Dec 2026 23:41:01 +0800 (CST)
+From: Xu Kuohai <xukuohai@huaweicloud.com>
+To: bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>
+Subject: [PATCH bpf-next 2/3] bpf: Change dirty tracking from packs to chunks
+Date: Wed,  2 Dec 2026 15:13:48 +0000
+Message-ID: <f827fa79d579e2eec234a0ae031ba917f8539f69.1796223449.git.xukuohai@huawei.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1796223449.git.xukuohai@huawei.com>
+References: <cover.1796223449.git.xukuohai@huawei.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,78 +68,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202041214.97186-1-artem@trailofbits.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:gCh0CgCHwvEMPBBrPGq3Gg--.16731S4
+X-Coremail-Antispam: 1UD129KBjvJXoW3Jw15tr48CryrZw17Zr4UCFg_yoW7KF4fpF
+	4Dtw1jk3yjqa13Krn3Z3y7Gr4aqFs3tF4DXFWfKa4rZ3W3Wr98Kry8KayFyr1Yka45Z3y5
+	AryUCFyIgayDWaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPYb4IE77IF4wAFF20E14v26rWj6s0DM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28IrcIa0xkI8VA2jI8067AKxVWUXw
+	A2048vs2IY020Ec7CjxVAFwI0_Xr0E3s1l8cAvFVAK0II2c7xJM28CjxkF64kEwVA0rcxS
+	w2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8IcVCY1x0267AKxV
+	WxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
+	GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx
+	0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWU
+	JVW8JwACjcxG0xvY0x0EwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
+	WUtVW8ZwCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E
+	14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_Jw0_GFylIx
+	kGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAF
+	wI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r
+	4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07UCZXrU
+	UUUU=
+X-CM-SenderInfo: 50xn30hkdlqx5xdzvxpfor3voofrz/
 
-On Tue, Dec 01, 2026 at 11:12:14PM -0500, Artem Dinaburg wrote:
-> A bulk or interrupt URB that uses a scatterlist can request more bytes
-> than the scatterlist covers. usb_sg_init() copies its caller's length
-> into transfer_buffer_length without comparing it to the scatterlist,
-> and usb_submit_urb() does not check it either. xhci-hcd queues TRBs
-> until the requested length is reached; after the final entry it
-> continues from the last DMA address and length, so the controller
-> transfers data outside the mapping. A USB device can cause this
-> mismatch.
-> 
-> Reject such URBs in usb_submit_urb() so that every HCD is covered. The
-> existing scatter-gather check is skipped when the bus has no SG
-> constraint, as is the case for xHCI, so sum the entry lengths for every
-> SG URB and keep the maxpacket check conditional.
-> 
-> Found and fixed with AI assistance.
-> 
-> Suggested-by: Alan Stern <stern@rowland.harvard.edu>
-> Fixes: 86065c2719a5 ("xhci: don't rely on precalculated value of needed trbs in the enqueue loop")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Artem Dinaburg <artem@trailofbits.com>
-> ---
-> v2: Move the check from xhci-hcd into usb_submit_urb(), as suggested
-> by Alan Stern.
-> v1: https://lore.kernel.org/r/20261201202438.32470.9674.04-xhci-sg-length-patch@trailofbits.com
-> 
-> Tested on mainline 19cc08c1a6a6 in QEMU (q35, KASAN): an emulated
-> storage device that makes the driver submit an SG URB longer than its
-> scatterlist now gets -EINVAL from usb_submit_urb(). 1 GiB direct I/O
-> over usb-storage and UAS on xHCI, usb-storage on EHCI, and xHCI with an
-> Intel vIOMMU showed no regressions. Built with W=1 on mainline and
-> usb-next.
-> 
->  drivers/usb/core/urb.c | 15 +++++++++++++--
->  1 file changed, 13 insertions(+), 2 deletions(-)
+From: Xu Kuohai <xukuohai@huawei.com>
 
-Acked-by: Alan Stern <stern@rowland.harvard.edu>
+Currently, predictor dirty tracking in the pack allocator is per pack.
+Even if all chunks allocated for a cBPF program are clean, a flush is
+still triggered if they come from a dirty pack.
 
-> diff --git a/drivers/usb/core/urb.c b/drivers/usb/core/urb.c
-> index ae0d61b5081f..2a3b317f2de8 100644
-> --- a/drivers/usb/core/urb.c
-> +++ b/drivers/usb/core/urb.c
-> @@ -493,13 +493,24 @@ int usb_submit_urb(struct urb *urb, gfp_t mem_flags)
->  			urb->iso_frame_desc[n].status = -EXDEV;
->  			urb->iso_frame_desc[n].actual_length = 0;
->  		}
-> -	} else if (urb->num_sgs && !urb->dev->bus->no_sg_constraint) {
-> +	} else if (urb->num_sgs) {
->  		struct scatterlist *sg;
-> +		u64 sg_len = 0;
->  		int i;
->  
-> -		for_each_sg(urb->sg, sg, urb->num_sgs - 1, i)
-> +		for_each_sg(urb->sg, sg, urb->num_sgs, i) {
-> +			sg_len += sg->length;
-> +
-> +			/* Some HCDs need whole packets in every entry but the last */
-> +			if (urb->dev->bus->no_sg_constraint || i == urb->num_sgs - 1)
-> +				continue;
->  			if (sg->length % max)
->  				return -EINVAL;
-> +		}
-> +
-> +		/* Don't let the HCD transfer past the end of the scatterlist */
-> +		if (urb->transfer_buffer_length > sg_len)
-> +			return -EINVAL;
->  	}
->  
->  	/* the I/O buffer must be mapped/unmapped, except when length=0 */
-> -- 
-> 2.55.0
+So switch dirty tracking from packs to chunks by maintaining a dirty
+bit for each chunk. The dirty bits are initialized to 1 when the pack
+is newly added, and cleared when memory is freed back to the pack while
+pack->arch_flush_needed is false.
+
+The pack->arch_flush_needed flag is cleared at flush time, so dirty bits
+are not changed during the window between the flush and the next free.
+But the stale dirty bits in this window are harmless. Even if a cBPF
+filter is allocated a dirty chunk, no flush is triggered as long as
+pack->arch_flush_needed is false.
+
+Signed-off-by: Xu Kuohai <xukuohai@huawei.com>
+---
+ kernel/bpf/core.c | 73 +++++++++++++++++++++++++++++++++++++++++------
+ 1 file changed, 64 insertions(+), 9 deletions(-)
+
+diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
+index f43c512d3cc5..51818dd5ad50 100644
+--- a/kernel/bpf/core.c
++++ b/kernel/bpf/core.c
+@@ -1153,6 +1153,7 @@ struct bpf_prog_pack {
+ 	struct list_head list;
+ 	void *ptr;
+ 	bool arch_flush_needed;
++	unsigned long *dirty_map;
+ 	unsigned long bitmap[];
+ };
+ 
+@@ -1201,16 +1202,19 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_jit_fill_hole_t bpf_fill_ill_ins
+ 	struct bpf_prog_pack *pack;
+ 	int err;
+ 
+-	pack = kzalloc_flex(*pack, bitmap, BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT));
++	pack = kzalloc_flex(*pack, bitmap, 2 * BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT));
+ 	if (!pack)
+ 		return NULL;
++	pack->dirty_map = pack->bitmap + BITS_TO_LONGS(BPF_PROG_CHUNK_COUNT);
+ 	pack->ptr = bpf_jit_alloc_exec(BPF_PROG_PACK_SIZE);
+ 	if (!pack->ptr)
+ 		goto out;
+ 	bitmap_zero(pack->bitmap, BPF_PROG_PACK_SIZE / BPF_PROG_CHUNK_SIZE);
+ 
+-	if (static_branch_unlikely(&bpf_pred_flush_enabled))
++	if (static_branch_unlikely(&bpf_pred_flush_enabled)) {
+ 		pack->arch_flush_needed = true;
++		bitmap_fill(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
++	}
+ 	if (!bpf_jit_mem_is_rox()) {
+ 		bpf_fill_ill_insns(pack->ptr, BPF_PROG_PACK_SIZE);
+ 		set_vm_flush_reset_perms(pack->ptr);
+@@ -1228,11 +1232,48 @@ static struct bpf_prog_pack *alloc_new_pack(bpf_jit_fill_hole_t bpf_fill_ill_ins
+ 	return NULL;
+ }
+ 
++static bool bpf_pack_chunks_are_dirty(struct bpf_prog_pack *pack, unsigned long pos,
++				      unsigned int nbits)
++{
++	return find_next_bit(pack->dirty_map, pos + nbits, pos) < pos + nbits;
++}
++
++static unsigned long
++bpf_pack_find_area(struct bpf_prog_pack *pack, unsigned long pos, u32 nbits, bool clean)
++{
++	unsigned long dirty_pos;
++
++	while (pos < BPF_PROG_CHUNK_COUNT) {
++		if (clean) {
++			/* Find the next window that starts at a clean chunk */
++			pos = find_next_zero_bit(pack->dirty_map, BPF_PROG_CHUNK_COUNT, pos);
++		} else {
++			/* Find the next window that holds a dirty chunk */
++			dirty_pos = find_next_bit(pack->dirty_map, BPF_PROG_CHUNK_COUNT, pos);
++			if (dirty_pos >= BPF_PROG_CHUNK_COUNT)
++				return BPF_PROG_CHUNK_COUNT;
++			pos = dirty_pos - nbits + 1;
++		}
++
++		pos = bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, pos, nbits, 0);
++		if (pos >= BPF_PROG_CHUNK_COUNT)
++			return BPF_PROG_CHUNK_COUNT;
++
++		dirty_pos = find_next_bit(pack->dirty_map, pos + nbits, pos);
++		if (clean == (dirty_pos >= pos + nbits))
++			return pos;
++
++		/* Resume at the first dirty chunk, or move to the following window */
++		pos = clean ? dirty_pos + 1 : pos + nbits;
++	}
++	return BPF_PROG_CHUNK_COUNT;
++}
++
+ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool was_classic)
+ {
+ 	unsigned int nbits = BPF_PROG_SIZE_TO_NBITS(size);
+ 	struct bpf_prog_pack *pack, *fallback_pack = NULL;
+-	unsigned long pos, fallback_pos = 0;
++	unsigned long pos, dirty_pos, fallback_pos = 0;
+ 	void *ptr = NULL;
+ 
+ 	mutex_lock(&pack_mutex);
+@@ -1270,16 +1311,23 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+ 		if (!static_branch_unlikely(&bpf_pred_flush_enabled))
+ 			goto found_free_area;
+ 		/*
+-		 * cBPF reuse of a dirty pack triggers a flush, so prefer a
+-		 * clean pack for cBPF. eBPF never flushes, so steer it to a
+-		 * dirty pack and keep clean packs free for cBPF.
++		 * cBPF reuse of a dirty chunk triggers a flush, so prefer
++		 * clean chunks for cBPF. eBPF never flushes, so steer it to
++		 * dirty chunks and keep clean chunks free for cBPF.
+ 		 */
+-		if (was_classic ^ pack->arch_flush_needed)
++		dirty_pos = find_next_bit(pack->dirty_map, pos + nbits, pos);
++		if (was_classic ^ (dirty_pos < pos + nbits))
+ 			goto found_free_area;
++
+ 		if (!fallback_pack) {
+ 			fallback_pack = pack;
+ 			fallback_pos = pos;
+ 		}
++
++		/* Find clean chunks for cBPF or dirty chunks for eBPF */
++		pos = bpf_pack_find_area(pack, dirty_pos, nbits, was_classic);
++		if (pos < BPF_PROG_CHUNK_COUNT)
++			goto found_free_area;
+ 	}
+ 
+ 	/* No preferred pack found */
+@@ -1299,6 +1347,7 @@ void *bpf_prog_pack_alloc(u32 size, bpf_jit_fill_hole_t bpf_fill_ill_insns, bool
+ 	/* Flush only for cBPF as it may contain a crafted gadget */
+ 	if (static_branch_unlikely(&bpf_pred_flush_enabled) &&
+ 	    pack->arch_flush_needed &&
++	    bpf_pack_chunks_are_dirty(pack, pos, nbits) &&
+ 	    was_classic) {
+ 		struct bpf_prog_pack *p;
+ 
+@@ -1351,8 +1400,14 @@ void bpf_prog_pack_free(void *ptr, u32 size)
+ 
+ 	bitmap_clear(pack->bitmap, pos, nbits);
+ 
+-	if (static_branch_unlikely(&bpf_pred_flush_enabled))
+-		pack->arch_flush_needed = true;
++	if (static_branch_unlikely(&bpf_pred_flush_enabled)) {
++		if (!pack->arch_flush_needed) {
++			/* Clean the stale dirty_map if the pack is clean */
++			bitmap_zero(pack->dirty_map, BPF_PROG_CHUNK_COUNT);
++			pack->arch_flush_needed = true;
++		}
++		bitmap_set(pack->dirty_map, pos, nbits);
++	}
+ 	if (bitmap_find_next_zero_area(pack->bitmap, BPF_PROG_CHUNK_COUNT, 0,
+ 				       BPF_PROG_CHUNK_COUNT, 0) == 0) {
+ 		list_del(&pack->list);
+-- 
+2.47.3
+
