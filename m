@@ -1,111 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796216585;
-	b=VA7ysKQlB6apZ6rCsR70yMoH2Mk+Fo5DgqS40TaNSIW8+Fs6ZnWhTAUH/kgVjQ6TNnc4
-	 u5UpJcXaEIkbKwRZyDpIdVebW4zziAW9U8p5PZh3pgQXYPem1xjylL5wqLiAOjrhMc21b
-	 Wkk3MHWeS8leWCuel/YOwHZ7k3bqx+G4XJQ4a7sk9XUNSyEXIxiNt286di0pdtPkR7U8M
-	 myYOknPsXJR8QcRdr553xdR1MsfHIP4Sd3n6CDZk3EH3/xGRppiAChcvaGXzxRhvTMNUC
-	 MF9YuEvLdmmAn71ZOwRsMfg4ECt3XLSMz6lLz0An333Ev6eJR7Go7pATuKFhfTQuZDw==
+	t=1796216631;
+	b=Et6l2udIwdmctwOwuMszrZS+OIjwYYZWA9UwpogEPABzgdfDobEQBzcfMyzImdFBFn1G
+	 oz/WzNdu9767oyCbN1Po3VBZ9FSoX3TqA7ZxE9E155JOKpFBIhM1taUfXPq/KHF54Xu+s
+	 CTcm7Gnse0mYfAqyGC7MMX92soYlMJLIp3gbbcDaRAaDagoFPWo6PQfJG7CJFGY2nLzXs
+	 YiWl6F+GUFbhvsdS+3tZV2qn4qfH1dot2Y/3RI9S6Ur1Kkq51FNtNlVJpWlyUf0s1POmL
+	 3hSOlXMOFv7qFPlpb9LAx6S+p9Dx4ZRDIdmeVpGjrlhGO+RpUWEQuvsuU5Lo2FIdfRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796216585;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=;
-	b=vSmEQSv7536Ccr5d5DJp87uTpfoiEhiaQ0IwWM9ZwGxKNrSaDHS+zC7wely/8e93G01q
-	 5tmXtODwX4QiQoSN9gNaXaJDrW3GpHXxgCsDyd94ogpmhnNntJAYkOGSptWrsrJOPWV9k
-	 tmfB70Ok84v6IKVeG0BsjMr3lQRZXToibRuHN5nrH7HCz99geumV/PsYbSMSs3aAtW8nh
-	 biffz+L6idloriqc74tvolcAWHOXEpwg9HvzO8JZKsjv1USkQ2mG6XCePxcwdZNqcO7E2
-	 j80v8hUyHYxEdI0SI0tFHzFv4kKWF4LRqDBXUQjRJptU5P3NJOs+kSxZaqwLsd9q5OA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796216631;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
+	b=JRKa0gB2q6/wrSl8tGC3OsXrFWdToZc/d0JeKymLMdz2NLEbUp2f7DYI26MtUYu1yZ47
+	 UfZTJ5gXIqqpp9X5WVF/2CE1sZOXjzEmbo81EHsImc1jo+fiL68OP6R196qGthXugz+uP
+	 4pa9ibn1BzumRrikVwQVGHFNasovfHgLLTeyDlO4EMSyuP6H8btcvZvKraoBdPFnGGIQW
+	 hcZoSNzuuQvMD5lfhR8kh67rkQEWdDfiyeomlLamunc+MWlslxWGi0XHrd+3pVJCIxFPm
+	 6+QP4x+o5fWNUsViZ80pgIW/eXsdKMJ5Gu5E8agrmrI2/xYam2pnunSvEnjsxwzyC5w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arndb.de;
-	spf=pass smtp.mailfrom=arndb.de;
-	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R;
-	arc=none smtp.remote-ip=103.168.172.142
-Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jurbanowicz.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onqj8OzX;
+	arc=none smtp.remote-ip=209.85.218.69
+Received: from mail-ej1-f69.google.com (mail-ej1-f69.google.com [209.85.218.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E81A606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:03:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E81A606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05CF1606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:03:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05CF1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jurbanowicz.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=DrxqxdiZ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=v+AKyt3R
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailflow.phl.internal (Postfix) with ESMTP id 7F9571380103
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:03:03 -0500 (EST)
-Received: from ams-imap-03 ([10.64.2.23])
-  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 08:03:03 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1796216560;
-	 x=1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=
-	DrxqxdiZnilK1FP0mAQBHZGKlgYgweqhQn6Ra/EefmZxyRdArW4QkTEbamBg6VKD
-	UtKUn32ryP2c8JW8aZtEYv/VdjV0SZ2X7ysG8XbFnwyIOSUg1CQ/w/fvqIXvlKDG
-	SxNmS50JoRWOmTc/X//xoevjUB0s+nlmsMd8EBVUS1BRh7DksT34MRR+sR8KhFAB
-	OjcHs8qgMA8THVpwe5nY+o96LvV9z32NI2onpe+/CCozsXlIrzH5zGisnPtDFwCh
-	eH3mQBlE//9h6m0q/tnaGtMJ/m69FOmFjaRWjBd3BRaIFACoegSO0SDTggG8o9H/
-	8IHZE6xUDIFy7Gsj94HQvg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796216560; x=
-	1796223760; bh=9/IJK9IQi2sMfSUf13p3tXoXfvY7TZQPpcMg/xNGjpI=; b=v
-	+AKyt3RqZPc+f+5l2d4pjV+aiH5hBMHhgmPLtvu231uKIOHg4slOcTNeTkH9FIu8
-	b+SM3tmSZnpKt3Ep4BCRxeOoODYdKOL/tz9dfxdAtWB5+Vf1bX7l/CiLvUfNXpjn
-	6CVnIUNoMF6OiDEBT8e+6roCpXtg5hzfzUhlRQSN/239TXxOPcpk1f1v0951Vq5Y
-	/1KyFZOfUXRjmLvjWYgFnXaN1zupWJJaGu6wBScy79FUMbr9VBooh3uS6rWDbXvE
-	4il1mf+aAX8Y4mYXBZyGZj6GsafK+5rw104ilcXA11vszsgm95fz3l4s1tZH/r72
-	8gNC/6AOUKArre/K/t3OQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=arndb.de a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796216560; d=arndb.de;
-	mf=PGFybmRAYXJuZGIuZGU+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:n3WnWrkg74w1qd7+ct/+5yXDsVaCiKUYebowY+1iz997S/c
-	RYDB/OKrxU3ihYdOsfaxUtPX4WzQCW+vH0CV0lzFtq3qVlTpKdWhy1OH601b+/5F
-	/D2zIz2uHWMdhAzSMK9M8ZjEwIT2PzuIBiSH/I8m4oNXnQqxGX9BmzQMf3eoKVfg
-	D26LPbcPW7bhsOBtIsZSE1j9RTPLpoWmMGLc8XjXeHDueKnrem51Kv/p2HqBPCFF
-	F88NtNPD3UeUv1qCluBKeQx9clEbg4PA7BVK+JzHiqfQJENmpf7x8z+2xRrEy7UA
-	MjglQbpnH8fA8iujnVvEZoqIVlc05Z6jRxI6CxA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:jCLoQLoV5MS6Nd4eYahFuc7OtU+ezT8n0HGoIeKAnIw=:m9RlZYhnmQfg6KfBh7/KkP96RGAP/CmkWNXlaOZ6EjA=;
-X-ME-Sender: <xms:4xYQayNbckU3AVmBOglDa_82Eq22SZBgsMIktwfVXxPK-32hd8-X2A>
-    <xme:4xYQa7wTZYniiV4ke37p6zgE9rzCCsZQhwJR-jE2N8Mo_DIEn1XjPc8dWVPonR0p1
-    DKJpRT-JOWxCnU-QvmcqeYpuh2wdLrbsOtnD33U0XYG2F4NEZTPxsQH>
-X-ME-Proxy-Cause: dmFkZTE6rcEl3VN3Sh7oFHz0l8U3C7nldpd1EAl+fQ3vs0OZn7tKs5ADtsxPCtsJrlFXh/
-    uu4YQR2I3vxboxosuASTQ5Sug04uc+2lxedqCMkivctIYEPbBQaP26vEeqyM3Tic5/XG0t
-    ouS5XAsMwdK/36nUgnpCVKwcfmNhcBndwdjFB/9WDLI04KjTn1C5fo/m/I9u921w2phGpv
-    4IYJcttnPR6X27UrGVFlwU9gyhiAAy0bjZZhwNdydjt3Dt/NuP5r23oTuTxVEPUP4yo/Y0
-    EMUKs1HTGxa4ucSaOoliX52Bn2+q/+1j9X4wSO/slHZZAcIuDbBI1qf3Mn43KrbFZvL+BS
-    AuYKT1xYeDoFrMDVNnRqvSLu8z420/g+DCcKHTWtqeJ8vJqmJdGZrD8D9Q94KYIJLnJEYN
-    N9J2CaSsqygg6dqBCzk66T+Y9dmV2J6iGuuoICYDKvJvxho0VCw+Z2hcfV835Icm0iHH7Q
-    bmXRbPcd11OhX0HoNR8Res4r37BCLXX0Xx8cDNjskSu6iR1afQp0Gdz3zZZZMKH+PgAdzE
-    gvrOxzVydVfhPtEPeYV/z22CVU7DwvQzJ0a4DZr5OqRGh6VuEkyrKMboOb6B15Y4HKPQno
-    EstLGJbYQf/WDvXdj6WHU+tvcfaejaoC+SLCWs7nBeB0vE32kiqXBn88An8A
-X-ME-Proxy: <xmx:6RYQa74YB1TC9NXATHassoP3YYdLIqfwjnqCQUWulOX8aqlvAiBpiA>
-    <xmx:6RYQa_Js3JFpdskpGlRWBgeXH81_r1oa7gL2hmpo8j2WwyHOrsKQEg>
-    <xmx:6RYQa7nGnA65yvnoVQ3P8TCoEsDNJvXNrhaF9wuNXEGCM6MxnU89tA>
-    <xmx:6RYQa9X8a0EtcfSq7_zzHC3ypStKPYXixrH2xoqvLRDeq7K2os4mvg>
-    <xmx:8BYQa4pLYL7V_axr4ux7uPhIWYaPTYAOpHt51ncqIaerSt0lLAYxmYQc>
-Feedback-ID: i56a14606:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id E664732A0099; Wed,  2 Dec 2026 08:02:26 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onqj8OzX
+Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c505ee610feso1059867866b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:03:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796216629; x=1796821429; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
+        b=onqj8OzXDnpkHd0JAHlWOG3+oOgKEYdnIJPZ2x8QS+jgzZZ3s1U2xvHNjgiceRf9mV
+         251AQrktVafRhdOKAoS78eTFYDOhIR3m8JlrIzFqVjMi3YIWkiuPM2Edi9rKJ886oTqZ
+         sfo1l55JksexBAqD6th+ujzbE+GKnG0JgkXvh8rEsl4U9fVbaROGDNH+orVm/GsLwxPv
+         PivL4/W1A3Qnv4/tYbyM2yjl4H3u2PAqQKPlxPhFQebGp8VRiKn65i+2+bxWjO5azcmj
+         /V3GZqSJFQt+6vi4aByUMC9enB6Ukxs9h1i9r8IaaLgVmQZIZfwAjAXwkdsUxHWYJJng
+         ydag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796216629; x=1796821429;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VrZzO1TnnqF25/Ep3IvVf/TxYyhu3T1jzJNgGkAbmiQ=;
+        b=sXp+x4mBmgiGxMOywdnH99VyIL7z361IdhOA8Iq+62+5+g6dCCnvo/a1w64ZPvvRRT
+         Ft8DesVrc1pm7Z7+8Sf8pujRqu4AccCRJcGSJ/Z++D+a/WJm0p0rxwYbNtrJ3oCXDmBm
+         POtiE2zxgtSVIEzZ5mrzvN2krKBFUktJKjoG7vrOn9mruIHLnEA5Mp/A5htJpphN4HVm
+         4abRdXEyxdcxKyeBc+R4HxLL3/cn8e/fRRTqsaDSPppLFZXVSyPI5GWpwsWNaSaUEoDp
+         At6Vmcf4/c5Pg+KcXPu9AS5S7tgWtVqk9dHDJzp31geZSqm8eEssKG01Ymp1Y/j/VyuA
+         /HLw==
+X-Forwarded-Encrypted: i=1; AL+hErFVpuArVVJGAItGEcJszkAYiKDulwrsFwVNyJcjI9lMWrOrjx3m2aEViNWmSIH9MKByatgN7esSvQI1lG0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+F31RynPGBSDZP4qJK4QyUVo0IGRR2vaNwxTghtLI7Pl2maO/I
+	Hy8Ssc3E/c/cKagKWqiU9Rq78QIu4wnrLaRlwMaNeDe1b4jQeOvnfY2XBSIBNq86GTGwLd/ln2t
+	e0LBjYNF6tYkM2f4OcD0PwXHCiA==
+X-Received: from edcob24.prod.google.com ([2002:a05:6402:ca18:b0:6b8:94f9:d813])
+ (user=jurbanowicz job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6402:4028:b0:6bb:2a86:1a58 with SMTP id 4fb4d7f45d1cf-6bb2a86201emr19234479a12.43.1796216629145;
+ Wed, 02 Dec 2026 05:03:49 -0800 (PST)
+Date: Wed,  2 Dec 2026 13:03:24 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,73 +75,63 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ThreadId: Aosl1Dtb0UaR
-Date: Wed, 02 Dec 2026 14:01:46 +0100
-From: "Arnd Bergmann" <arnd@arndb.de>
-To: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>,
- "James Houghton" <jthoughton@google.com>,
- "Andrew Morton" <akpm@linux-foundation.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Sean Christopherson" <seanjc@google.com>,
- "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
- "Jens Axboe" <axboe@kernel.dk>,
- "David Hildenbrand (Red Hat)" <david@kernel.org>,
- "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
- "Borislav Petkov" <bp@alien8.de>,
- "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
- "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
- "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
- "Albert Ou" <aou@eecs.berkeley.edu>,
- "Madhavan Srinivasan" <maddy@linux.ibm.com>,
- "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
- "Dinh Nguyen" <dinguyen@kernel.org>,
- "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
- "David Sterba" <dsterba@suse.com>, "Daniel Borkmann" <daniel@iogearbox.net>,
- "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
- "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
- "Peter Zijlstra" <peterz@infradead.org>,
- "Arnaldo Carvalho de Melo" <acme@kernel.org>,
- "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
- "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
- Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-Message-Id: <a611a1a5-e20f-4ff1-aeb1-520a307e6d30@app.fastmail.com>
-In-Reply-To: <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
- <20261202023920.595207-7-jthoughton@google.com>
- <DN9Y8L5AIGLD.W827PTR0U1KG@gmail.com>
-Subject: Re: [PATCH v2 06/12] bpf: Don't read user memory without an mm in tracing
- helpers
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202130324.1739821-1-jurbanowicz@google.com>
+Subject: [PATCH] media: i2c: ov5675: Use fwnode_graph_get_next_endpoint()
+From: Jacek Urbanowicz <jurbanowicz@google.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
+	Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Antti Laakso <antti.laakso@linux.intel.com>, 
+	Hans de Goede <johannes.goede@oss.qualcomm.com>, 
+	Daniel Scally <dan.scally@ideasonboard.com>, Hans Verkuil <hverkuil+cisco@kernel.org>, 
+	Ricardo Ribalda <ribalda@chromium.org>, linux-media@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+	Jacek Urbanowicz <jurbanowicz@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed, Dec 2, 2026, at 05:07, Alexei Starovoitov wrote:
-> On Tue, Dec 01, 2026 at 06:39 PM James Houghton <jthoughton@google.com> wrote:
->> +	/*
->> +	 * Tracing programs may run in any context, including kernel threads
->> +	 * and exiting tasks, which have no user memory to read. That's not a
->> +	 * kernel bug, so fail before the user copy helpers warn about it.
->> +	 */
->> +	if (unlikely(!current->mm))
->> +		ret = -EFAULT;
->> +	else
->> +		ret = copy_from_user_nofault(dst, unsafe_ptr, size);
->
-> The nofault helpers exist for callers that run in any context.
-> v1 had the check inside the helpers. That was the right place.
-> Nack to v2.
+Commit c409dea36f00 ("media: i2c: ov5675: Wait for endpoint") replaced
+fwnode_graph_get_next_endpoint() with fwnode_graph_get_endpoint_by_id().
+fwnode_graph_get_endpoint_by_id() requires the remote endpoint to
+resolve to an available device.
 
-Looking through it all again, I agree with this now, as it simplifies
-the rules. If {copy_from,strncpy_from,strnlen}_user_nofault()
-silently fail on !current->mm, a couple of patches in this series
-are no longer needed, and James has checked the remaining users
-for correctness.
+On the Redrix Chromebook, the ACPI _DSD graph for OVTI5675 references
+IPU0 port 1, while IPU0 defines port 2. Because port 1 does not exist,
+fwnode_graph_get_endpoint_by_id() returns NULL.
+v4l2_fwnode_endpoint_alloc_parse() then returns -EPROBE_DEFER on every
+probe attempt, and the sensor fails to bind.
 
-     Arnd
+Restore fwnode_graph_get_next_endpoint() at the start of
+ov5675_get_hwcfg(). On systems that use ipu-bridge,
+fwnode_graph_get_next_endpoint() returns NULL until the driver attaches
+the software node, so probe defers as before. This change restores
+camera probing and capture on Redrix Chromebook hardware.
+
+Fixes: c409dea36f00 ("media: i2c: ov5675: Wait for endpoint")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jacek Urbanowicz <jurbanowicz@google.com>
+---
+ drivers/media/i2c/ov5675.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/i2c/ov5675.c b/drivers/media/i2c/ov5675.c
+index a86f7af7798d..3d83a142dc7f 100644
+--- a/drivers/media/i2c/ov5675.c
++++ b/drivers/media/i2c/ov5675.c
+@@ -1182,8 +1182,12 @@ static int ov5675_get_hwcfg(struct ov5675 *ov5675)
+ 	if (!fwnode)
+ 		return -ENXIO;
+ 
+-	ep = fwnode_graph_get_endpoint_by_id(fwnode, 0, 0,
+-					     FWNODE_GRAPH_ENDPOINT_NEXT);
++	/*
++	 * Do not use fwnode_graph_get_endpoint_by_id(). Some Chromebooks ship
++	 * broken ACPI tables where the remote-endpoint port does not match
++	 * the host port, so the remote availability check fails.
++	 */
++	ep = fwnode_graph_get_next_endpoint(fwnode, NULL);
+ 	ret = v4l2_fwnode_endpoint_alloc_parse(ep, &bus_cfg);
+ 	fwnode_handle_put(ep);
+ 	if (ret)
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
