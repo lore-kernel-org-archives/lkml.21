@@ -1,136 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=192.198.163.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
-	t=1796191622;
-	b=BVtiMJFQMN2nzj9uH4Jr3BAXgzBYFZJvOPPRjx9P791ZST8Mj7AFwnjm441TuiWpGpwz
-	 hhcUafGAC4XkAlfHhPyH/k+hrrZKPduildlced0k8rA6HB7gNtEBh4brvXsnUiDtH42Kk
-	 2CIIJJrhKkphZIcJ1oU3miknyQMRZ4QFd3WuN/zzcpFwo7iCwjLNwAlpMzdWZ1wDrmbjd
-	 1xl+r4HtgBvhEg+akVgOTH54OzNtEySxg6LpKZ154Kw5KaxUp3Fl6nEdqXicrWkPWwlRZ
-	 xj+qItwgnlhyZdxQn7zbrpPwRHLmZYoJJLwhx8+Leebt8/2708MKVTXysFI1TuaN7Kg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796191622;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=3gBxKb9VT41EEg0EralRXPufgFcEP5R3B8Fg/TrhdCQ=;
-	b=QR23eGtwQrnyrZHsR/DpbMoTOUodsCIbOU1NGjtVK81a2htvXJs4y+1EpgkQJWbSU5VJ
-	 lS4tUADYqFtl1BAhu//HICemSOF0+/IVjwNU0t4bFAqmr2rrpe2VhNGBOvvTM4CQ3MFmf
-	 lgIdtPuIAmGMRD6Ksf74kdRHblMn9TZ7KbY0ILkiLqN8Q7NQN0YFRKIVqh6uolNjtoPU8
-	 xZcAWGi0ErbOpNBNNn0ZxA106JINaO9gcuvSroSzs4dyXMOfQb7j7WNuDwMOcdXv5b2Po
-	 e7adx7M+gaA0N0pE9TCPnWLMYUAyxbwk2pkId9zlv2LcTCc/U/8pU1XEBbqre2jI0cw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SEtJAF2k;
-	arc=fail smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796191623;
+	b=ptOmpRSvNjXaqlg0EFmfp8fuNS/XZ9jpTaeEHkPh734iUKZuXcR7/tmYN/8hDEsDYOqo
+	 ZdrK/Ts4DMVl3uUQ/g4CGC5fS3siCI8lMqoCwCu4TRoJ9/5q07v2w11IFfaTKSVuVbz2r
+	 eaIRL5lG+Gs6+6qgG1TUsPxfTG9PMqEqV88jOBvfA0CLWurb9cfzTTMN+nBcqYoW2+cS6
+	 FAb9lGdVzA62LFFitRce4jGOOh/81+K/0Ak+S1ceLW1/ABSY4ZkdTcMkeMmf9kcj23oOe
+	 Wt8RQx9gL4XW/Fdb2IcrPEj4DtOzojGln0XjNRPPeWTYE0GbiDo0JT4+Ya76AJuhKrw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796191623;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=bQt0VAep183rvNFyOIMILbV4nARwBAql9nHmAR0gqVs=;
+	b=0yiSDDiQLrIqC317AXzf5OUbBbGDUG1MFSblgQuNww9c/wdGn4FJSTBhM7b5rQMchTC4
+	 R7clMSo0U0CXhzUAZeOt6iZubRMPUyBJ26pJx1MxAxn+YI7eLEfchLY6l1MPeEaBqcjwe
+	 nGdXm1uc2c7W9gIugnMog6sw2wmNqF5cDLMjOg3MQdq+cXiXzakA+YRLkGrDTS9zrDjya
+	 UFZn665PNQVC4PKsL38eUx5kNBFtg0lZC0BOuhbNOWOkijHcDPFrJkXZixYDNDko6+T32
+	 HpTTjvCk0zraov1dzCojFw7Bksz4gbd45tdF1FSV0qbq/aYYj3cguNa0VGdv3kyfwwQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCfGDQKl;
+	arc=none smtp.remote-ip=209.85.210.176
+Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0A9A606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:07:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0A9A606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F3E2606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:07:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F3E2606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SEtJAF2k
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xCfGDQKl
+Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b58d6f67a5so6327372b3a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:07:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796191623; x=1827727623;
-  h=date:from:to:cc:subject:message-id:references:
-   content-transfer-encoding:in-reply-to:mime-version;
-  bh=3gBxKb9VT41EEg0EralRXPufgFcEP5R3B8Fg/TrhdCQ=;
-  b=SEtJAF2k9P4oqDEmgcREljF4jrS5jKph16kGrws/0ege18dlkPmaqOiC
-   FFSW0xxS07V3qkPtqOLt0k4kZdqXNKt+gno+f8yLx1kaa+HQeVhbpsrqa
-   fBzwOmAAah3fXsjRK6OrBPzgr3uOAFaFd/yP7RnHtSfAx4Fjs8dYFP+Xz
-   khHwvbYRHfnW0uWW6v2jsW/4rEC/p+/6NPVrPMJZGzYACoU5P+hYpSPRm
-   3Cw4i3vgajO8vv3UFC8cljysTXD4z+NnW29FOzN8fbOqnyvD7SQlwq+w1
-   6YZaOYM4Xb/CxDWJixXfXHzt/rYFSMl3AZPqFj9czZnkckWR4X8FZrtdK
-   Q==;
-X-CSE-ConnectionGUID: r0SjoyyhRd6wmY9bxdijPg==
-X-CSE-MsgGUID: VGIzWx9ZSm6F44cx+N3JxQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5114726"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5114726"
-Received: from orviesa010.jf.intel.com ([10.64.159.150])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 22:07:01 -0800
-X-CSE-ConnectionGUID: tccTtOxpTbmZy63cSmSOeQ==
-X-CSE-MsgGUID: NKoDQXBAQGulRmI9CS8SwQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4889508"
-Received: from fmsmsx903.amr.corp.intel.com ([10.18.126.92])
-  by orviesa010.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 22:07:00 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 22:03:26 -0800
-Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 22:03:26 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.21) by
- edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 22:03:25 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NbSzVz4tA8N1UIhxy50LObSbM5jMsPh90nScXUnqP45T+xsuA48rQ0E+pHWMUjU39emcG4Z8W15jorn63cNGgorqM5+VWxAqVwH4phbCdll8HbFQl3mhtbsvAfDjcfp8FKapVcBAPJfFyO+H9uEiE4y5kKgkRVppkwAp70uci4wshwIxhQ9ADl8xYCFL6i1j5ZPK0WZzM6ALxi4tk1ymzbTogGm5hYpt9Y1z2xVRdql/mpicR7m/rOYH55F/sHl/5Ir5VTCvVQxScz9RtJuq5hxbv0OJz2LklNvm7zFWuO1ildabxP5onFdijtx4Jl9Frhv5iaHO53Kv9EoR9KCXog==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=tWFlrbXAe2+6vyQZwP4aP7D+Oz0Noi2HdPfWk2eFsps=;
- b=tPUjuXCxr3VAgVfFwJFS18EDp59mzRu9WTdEI3nAawd71XFoV8BQEXMWDNqLc2RVEn6K3phLFiXJNLrvXhahaxUONwjKUDffUGd2iqhy/YvOSH8CkETCU+T0fyy1XaqBbpk50aQ1NiI2iwgBRZfp0Di0iArVlMudvUniOyTxVQ6VXPdy1DbcNVdW9bD7HjIaMd9DIIAZVHRn0kz15NoJDMBVIUywLwBKiWd7yB+Y45m7WNSoh9JU0eL44Q5EH6A9C2hdIxrcKJ5UM2XA+/oUhbHovhTfPcv6kVT8AmWWPPRYETNiQyW0OhpfC2zsp3H6GO7zqV1li8+AEXL0CdbTOw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from MN2PR11MB4677.namprd11.prod.outlook.com (2603:10b6:208:24e::23)
- by CH0PR11MB5236.namprd11.prod.outlook.com (2603:10b6:610:e3::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 06:03:23 +0000
-Received: from MN2PR11MB4677.namprd11.prod.outlook.com
- ([fe80::5b69:f9a9:3a17:ceb9]) by MN2PR11MB4677.namprd11.prod.outlook.com
- ([fe80::5b69:f9a9:3a17:ceb9%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 06:03:22 +0000
-Date: Tue, 1 Dec 2026 22:03:19 -0800
-From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-To: Matthew Brost <matthew.brost@intel.com>
-CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
-	Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
-	<arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
-	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	<linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
-	<thomas.hellstrom@linux.intel.com>
-Subject: Re: [PATCH v4 05/33] drm/ttm: Support defragmentation moves
-Message-ID: <aw-0p_i1ygM38gyY@nvishwa1-desk>
-References: <20261201234915.3305331-1-matthew.brost@intel.com>
- <20261201234915.3305331-6-matthew.brost@intel.com>
-Content-Type: text/plain; charset=iso-8859-1; format=flowed
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261201234915.3305331-6-matthew.brost@intel.com>
-X-ClientProxiedBy: SJ0PR03CA0182.namprd03.prod.outlook.com
- (2603:10b6:a03:2ef::7) To MN2PR11MB4677.namprd11.prod.outlook.com
- (2603:10b6:208:24e::23)
+        d=gmail.com; s=20260707; t=1796191623; x=1796796423; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=bQt0VAep183rvNFyOIMILbV4nARwBAql9nHmAR0gqVs=;
+        b=xCfGDQKlUwLO2wc9aIDkq/n1CovHVqA2aJFX21dK2UQ8q1IO3MOdojuE5zzzvgiuSY
+         hdxidp9zYrJyWO/1q7RbjgnuF7PFtIfR752vcAec79gBINrVQnJEYPTfLFyFSMPwk9G4
+         2hm8884gqgtH7sG8bexe6Q/MpauonqAzc4QdN34fJ17PuuRWBTaSFNR0GqZrHBq1PyiF
+         SPfNnsZwgzfRBpPM7q+kSEJ4fKyf6Ykys4Y/nGaEgFIq+rYjE7U//WvjVGrCFw5r7u93
+         Vj2ND7x7jLrQtpwJ/2u+kIW8GPc49j4wBQZG1olFIBgt6yj3PPS4m5/0XUH777utwLqR
+         xXOQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796191623; x=1796796423;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=bQt0VAep183rvNFyOIMILbV4nARwBAql9nHmAR0gqVs=;
+        b=dTUVWLXTKk0WN7hGTy1c0Ozc9rufFkt7Dyn7zyXTOSG4me5E02ZnZcrIlFKErsFtRk
+         78MjoRfpwltKFkothgW1rB50ZI2FGMDrFLZJ1GKPl4OgTu4P+j4HFWPYk3M/5/HwPdti
+         f90yaH7mvK+D3Pe3jRFoyOvPrlLVvTnECCc0cR8F2K6wmiRJHVIwhWroA2KMhlB6w/mW
+         Uz5ZFeBtXsr4uMg5BaK8vKKnRfsgWNew+AtazeOoz8QeWhaWGv8zCRZYrjscKLHuOA5o
+         FrXzokNftvmbtL5ax0TzVqnsy/TjH5Bb4mOwLYOiX3N7f1exG1Y5hqOOY5BxKodQRLds
+         6jzA==
+X-Forwarded-Encrypted: i=1; AL+hErFYyYf67emPEtLH02mmsMg/V0EQoZTYfGkZ4ZUK/ovQ57bTp28Ma7PPi2GQ5w/BgeySj3FeYQaXrXIewr0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/swTf60ytH49mL8DCm411kzomRg8s58aHqU3vDvuEca46S0DUu
+	G9OJRIHUJg746KTh2ycbq94DZkFgJ1e2Gd11q7YGvZoMdSpw1zHU8Ekd
+X-Gm-Gg: AZFdTZf1J40aYUEYyhZNFfDZBl03ohyNlxC+yUT7w9LLK38tu5HoO7p85EiRDsOS2DJ
+	apgSYQHMA3aCQjTiFp4cduCJivEgxL6wgc2s1pzrj2CySpydkyhZZ7Ea/tAiEurxYMBzcs1RoUY
+	CxVJhAOVe5uW6O8lw+42v/JvqgJ36Xy9a+/Y+gJ6w20wsUHgrmLeGldUvmLpaoUCrLndRLp/9VW
+	fOUg2GlQhwmqzXoSwifvFpTj80QyNskDBFqb8oQJ9WGn8hFdWz7nJy1KFAAwpTvcvhsocIOeXfz
+	cHWYpGe1EWJp2144r8KPDCpDVX3+gfTjlMBiCyNAK4RdRQf/8RJg9II/rJxGOHi634PBXW822o3
+	RoqJ+HlxJPZlKVso0hCd7ZPG+2BuRdxbzb1htfoviAEWFZstaPaMbmUhCM/VnDZgy3ZbTQxnb20
+	prgKWhIwWFb/x+aHwOzXHsXsnCbwAZJn3TRc3F8iCYaW7mFr08YsvF8aFHy23XIm2TLmM0hKSTE
+	T7iKmgNBZgYX83foIf14gUeFElY5PwJ+XGQ4QnNteRE5EH6nQBZKRvDGVfR2L68FudfBKpDV/P6
+	km4KQOEsKy7ckuu818peeml3B0tgOuqIuFK9Hp+GcC5rDCacmVYd4TUDXb8PgRpn3ZWn9cKcP7d
+	vAOVRkT+Zkg0W8MhGU/nq2oCAt4AASOzEvnKHOH0sksTZokidhZnTCrgj4hEj/gmfNMPaPEPbLm
+	cWMqfHxzxGyXXRaDXgMsOiYA==
+X-Received: by 2002:a05:6a00:39a3:b0:8a0:59d2:7d41 with SMTP id d2e1a72fcca58-8c87dcdf45cmr40309577b3a.56.1796191622569;
+        Tue, 01 Dec 2026 22:07:02 -0800 (PST)
+Received: from LAPTOP-3B99V33A ([240c:c983:10:3f3:204f:902a:c2ed:bb15])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8cc4eb26293sm17592371b3a.16.2026.12.01.22.07.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:07:02 -0800 (PST)
+From: "Bin Luo (University of Electronic Science and Technology of China)" <luob87709@gmail.com>
+To: stf_xl@wp.pl,
+	johannes@sipsolutions.net
+Cc: linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] wifi: rt2x00: prevent txstatus_timer rearm during USB uninitialize
+Date: Wed,  2 Dec 2026 14:06:52 +0800
+Message-ID: <20261202060652.976-1-luob87709@gmail.com>
+X-Mailer: git-send-email 2.51.0.windows.1
+In-Reply-To: <20261126065132.971-1-luob87709@gmail.com>
+References: <20261126065132.971-1-luob87709@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,374 +100,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MN2PR11MB4677:EE_|CH0PR11MB5236:EE_
-X-MS-Office365-Filtering-Correlation-Id: 53fa9bdf-5ab5-405c-9a80-08df5039f8b7
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|22082099003|10067099003|56012099006|261022075727099003|261026140227099003|261026135527099003|261026121527099003|261026130827099003|261022105027099003|261021130227099003|261021133027099003|261022113327099003|261021135927099003|261021121427099003|261021123027099003|261022115727099003|261102123227099003|261028144727099003|261009223327099003|261009221227099003|261009220027099003|261009223027099003|261009221727099003|11063799006|4143699003|5023799004|18002099003|6133799003;
-X-Microsoft-Antispam-Message-Info: U6eF0WK+nCdbgrsETQ0A7vorGEcvKwP3qUPhqn+5X2qGXFt2bmKRlGAh3XJ6WCnvNj0tzW4Vn1agzP1F/x7HOpwvwOTE2PNpZgy5MawzpoLNGcCrn5keRj6SKh8H2JGf4KqugMPfqtmm42LmO+lsI2B3Pf8Uje6bMeDbbG6hGA19D25sAPNiQymKtBiprIc/4+L6s/GwR1V4RbgUKLvVXhIxqrJczgsZBuwuP8PoV0gaeYTZo/xjTGFPOj9U/MBbfBqMMTwkQ+OVNg4Fp1aWl05fA83yC7G1N8ScTORP/rWG1P0ykZsnW0PuVc037ykLOrjna4HZDBhcP2FN56wdFi5vbBnAIqyu5+S0Eb9Ld0aD0BOyrkRETabJlTt00NYvanOpAKEjZR6K/jWNKkGfJBfe6OT8RdZQRni8TNJlh6nx5wBOfdIhWhawcoGVlE49DCYQj7vK+3lsUm0U7DwGSLwPFUEcvUdmTG1DCudT6MHlD2fviQdAABUho+McPRYqAYqpo8c46jdlG8zumdKp9cYvYH+lOR4a2y3vqVa+bPpAt/0cyEvdDovWGkLOspNza1Y37wd+2n3yrr0hHTDSGC5Vc+uuo5yzv8gwe445TB8K/urBtGD6rO9cI4X0lPfqJXuVefBYqQaWQK7F8PgbrK78wFqBUFZ/NiTN20pVOYY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN2PR11MB4677.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(22082099003)(10067099003)(56012099006)(261022075727099003)(261026140227099003)(261026135527099003)(261026121527099003)(261026130827099003)(261022105027099003)(261021130227099003)(261021133027099003)(261022113327099003)(261021135927099003)(261021121427099003)(261021123027099003)(261022115727099003)(261102123227099003)(261028144727099003)(261009223327099003)(261009221227099003)(261009220027099003)(261009223027099003)(261009221727099003)(11063799006)(4143699003)(5023799004)(18002099003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?3E2Cin6dMj8A/7XZMZG//QF+XLVT7aq2bTLwj6AkGnqXzxq7U+k8aWdjFa?=
- =?iso-8859-1?Q?vpZrjJSLDXg5F1e+9gQeDKu9pgCYObD7lOmnxeipmXmoA9WXdaHaZrLo2u?=
- =?iso-8859-1?Q?7JBSPgJLi9SYCW1PAALRp3bKTNmSQoxjqzePq2vLpX51VZ3XMh2kAUTHg1?=
- =?iso-8859-1?Q?2ATwGIbupFzb2mn9xp28saFlEcsQQFXkXB00BPoi1wZ8cHWD4pR5fqUjyU?=
- =?iso-8859-1?Q?Ml3CS6XCU+Rb8hwnqiLCcIY0n2g7mbdPn1A9cOQNS/Olt8ltotTRkCGwk1?=
- =?iso-8859-1?Q?IgkMtc42MczQjV9ibMLf5F8ZdhLAEnruihzlBot3144wgLQoszonX2vn+N?=
- =?iso-8859-1?Q?U824uIuoRgn8jbmTsL6nAXEPCTQQ4KzkITZh5GtJVaGR1z4c/8KhFahHM2?=
- =?iso-8859-1?Q?G4KqflwiE0OQKWzKuFLjs2H/YNYI5d8YJEDs1WYt9NnaHBXgA+5usekW+O?=
- =?iso-8859-1?Q?mkQL+MJT0vJwDEVh3je4JXdYtPiIQ0fh0Xmz6CG5iQBKLfjCxkL7kBWkNQ?=
- =?iso-8859-1?Q?I8dQ8atWmXeQ/NPWc7bvau7QaFstEobkSIkd0DgGN5xgMkWXtg4GXhEqYF?=
- =?iso-8859-1?Q?KdocpXK1eNsVeRddcsbgVm4eRN7J2sVKZhL/vAzUywXL0TJT2Vn0BQspBW?=
- =?iso-8859-1?Q?NjZziU8UOaNDQ6ZgKE8DsJxU23O9dCvIVwYM9bhtsYi8Iq8j/C4RnHmxTV?=
- =?iso-8859-1?Q?vK0ypgfM8XY76Z17K5czyql7BwrdFnf/Z84k//VMebbHb3W0XAs1JUcAXM?=
- =?iso-8859-1?Q?5fxn6Qdf7s6DIuy8+3DjZP6gOnPzxT2jrg7n7wZs2UaqgHYliIU430VP3d?=
- =?iso-8859-1?Q?mwT0p/W1sKEMwZfOCR7ynTDyQAfCBt4pNjNJlGbMjKi95pdBhW6ln9/J7O?=
- =?iso-8859-1?Q?0QD4mB3YiO/coICvAZlaqMwZPifRPmk91HnCOUXg3KhcnRrdUyZ/Fn9SO8?=
- =?iso-8859-1?Q?eD+yZC3MuCfvxcuNl7w2QFUkS8b2oyrhvM+0nkoA1hQeKHGLM8LMidZTkO?=
- =?iso-8859-1?Q?l8yu/60ieZ84OMGaELd0B5DGfJ4N0bMTWCREUGb52h2VWSvpdoe9xRX5or?=
- =?iso-8859-1?Q?9cdeEV7uDgNF1bC7IIo1m5rW0eKIZr1vm23Jf3X3M7MnxrmKhy6mL+AWh/?=
- =?iso-8859-1?Q?LIo1MhU/mKUux3PEIftYXVqmoS9PU2KYxbKC0K8tC5f4InPwv3oPovn06o?=
- =?iso-8859-1?Q?Uu6MxyDh10xfQN1Zat71qk4NhdctcIHFVtsRAgh7/YsCosxUGgNHMbGJVM?=
- =?iso-8859-1?Q?Dv2b/Oa7QmAWEN7BOpsafWneiT4oXJI/MSyqFZHdTfeA8jq4R/HxC6JSsm?=
- =?iso-8859-1?Q?pqndGs8ymwKIT1gYgTg7eCZrlM9cVepk7pnRRo4Z/5LivNho4e3c6V5NR4?=
- =?iso-8859-1?Q?5/3/Ru88LnaitmHWMeh9Jc5Rn9PftiKGGEg0g57yOKYey3Wdyr+NW3sUtc?=
- =?iso-8859-1?Q?ODb4mRnZIUiLPvnnTpWYhn7jTHef+wDtHDKaKUuiK1tG+DlQYzJGpBTsgp?=
- =?iso-8859-1?Q?j5TWSNnz959yeSIwwCl3EA4o5eBgAWmNhGfgW6wytDCG9XMHEwtVdXGIGH?=
- =?iso-8859-1?Q?b/JbnZWwKL6QDDxku//eAcWwktrd/vEQ9de2wudL0JCPzUTpHUctqsjOjj?=
- =?iso-8859-1?Q?r5/GiqQA9Pjh9FpND8GU7X76ic3Vz2fhaIgY90ZPQmCCZPACueAj/M0tVR?=
- =?iso-8859-1?Q?iKIp95Ub7Nbi+IaNr3DRQLJcQ9zKOjziRbz7bERwmmKsCLFgPPP2TigAvD?=
- =?iso-8859-1?Q?kNxiTCdc3XmJ3w2sueDMZNwbwG5P4PA2B8iC8GvaW2B7glaW5QkBOeMu9n?=
- =?iso-8859-1?Q?IcnrrL/3/W4J8Pl2686b2pjtyEjhVPSUpaoQHQfO4DYkG1n82Sag?=
-X-Exchange-RoutingPolicyChecked: CyeMfeo+wcMPTiUFpd7BiBCFWbpi5hKJG8bUkUmzAV0sR+CblIwUjgnV4/lqLEObvMSMpPyi+kPa1O74AToLYoncv2wcfxsa2VSzr/zcL0uEnAWoqkgim/Vv8+fkvSXz7rUKdt3d92/lUt5+hQLse57L8Nc4rtHxuLAKepCvOMYtjHkJ/wr8F+T3wLdLBM4cclMhCt1aYbPGm3OyUPGyC5yHi5XnuwY9ATgp7Bo1XT8mdfRaqIsNTww+PFaA4oBRZ1KK5oPgoRbyfEA8QpyIdZo+MRw/QnWFK3rGaI2JM6Y89ONNC03MESNm0ScbQKOMK7Svq7sylwkQinC13LIHfg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 53fa9bdf-5ab5-405c-9a80-08df5039f8b7
-X-MS-Exchange-CrossTenant-AuthSource: MN2PR11MB4677.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:03:22.8683
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: O4NHFq65ZGXmW6Z/6M5vFRzZ6aTaZ2W/2DsxQxccU+Sz+qbtv9LQ65EzffG0FQFo8UHgVpKxlQNwYrjmBmJcdCI7pxovebDQn1IVZ8/vGh08act8U6OYF50y1jZF2I6C
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR11MB5236
-X-OriginatorOrg: intel.com
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 03:48:47PM -0800, Matthew Brost wrote:
->Add infrastructure to let a driver re-back an already-resident BO with
->fresh pages (e.g. at a more beneficial order) by reusing the normal move
->machinery.
->
->Add ctx->defrag, which makes ttm_bo_validate() skip the "current
->resource already compatible" short-circuit so a move is forced even when
->placement is unchanged. In ttm_bo_handle_move_mem(), when defragging a
->populated BO, stash the old tt, create and populate a fresh one
->(allocating new backing), and hand the old tt to the driver move
->callback via bo->defrag_old_tt for copying. On success the old tt is
->unpopulated and freed; if populate or the move fails, the freshly
->allocated backing is discharged and the BO is restored to its original
->tt and placement.
->
->The old tt is handed off through bo->defrag_old_tt (reservation-lock
->protected) rather than the operation context. The pointer describes BO
->state for the duration of the move, so keeping it on the buffer object
->is better layering and lets ttm_bo_move_accel_cleanup() pick it up.
->
->Because a defrag move commonly fails (beneficial-order pages are often
->unavailable) and then leaves the BO untouched on its original backing,
->defer ttm_bo_unmap_virtual() for the defrag case until the new backing
->has been populated and the move is about to commit. Ordinary moves still
->unmap up front. This avoids needlessly zapping and refaulting every
->userspace mapping on the common failure path where nothing moved.
->
->Teach ttm_bo_move_accel_cleanup()'s ghost path about defrag: instead of
->tearing the move's source tt down synchronously, hand bo->defrag_old_tt
->to the ghost object so it is kept populated until the copy fence signals
->and then unbound and destroyed asynchronously, while the BO keeps its
->new tt. This lets a driver pipeline defrag teardown behind the GPU copy
->rather than blocking on it.
->
->This is driver-opt-in and a no-op unless ctx->defrag is set.
->
->v4:
-> - Single unmap (Niranjana)
-> - Warn on defrag_old_tt in TTM memcpy (Niranjana)
-> - comment around -ENOMEM in ttm_pool_iter_lower_order (Niranjana)
-> - warn on defrag in ttm_bo_bounce_temp_buffer (Niranjana)
->
->Cc: Carlos Santa <carlos.santa@intel.com>
->Cc: Ryan Neph <ryanneph@google.com>
->Cc: Natalie Vock <nat@pixelcluster.dev>
->Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
->Cc: Matthew Auld <matthew.auld@intel.com>
->Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
->Cc: Maxime Ripard <mripard@kernel.org>
->Cc: Thomas Zimmermann <tzimmermann@suse.de>
->Cc: David Airlie <airlied@gmail.com>
->Cc: Simona Vetter <simona@ffwll.ch>
->Cc: dri-devel@lists.freedesktop.org
->Cc: linux-kernel@vger.kernel.org
->Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
->Assisted-by: LLM
->Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+(Resending in plain text so it reaches the mailing lists.)
 
-Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Hi Stanislaw,
 
->---
-> drivers/gpu/drm/ttm/ttm_bo.c      | 90 ++++++++++++++++++++++++++++---
-> drivers/gpu/drm/ttm/ttm_bo_util.c | 18 +++++--
-> drivers/gpu/drm/ttm/ttm_pool.c    | 10 +++-
-> include/drm/ttm/ttm_bo.h          | 17 ++++++
-> 4 files changed, 123 insertions(+), 12 deletions(-)
+On Wed, Dec 2, 2026 at 12:39 AM, Stanislaw Gruszka wrote:
+> On Thu, Nov 26, 2026 at 02:51:32PM +0800, Bin Luo (University of Electronic Science and Technology of China) wrote:
+> > rt2x00usb_uninitialize() cancels rt2x00dev->txstatus_timer before
+> > calling cancel_work_sync(&rt2x00dev->txdone_work). Because
+> > rt2800usb_work_txdone() calls rt2800usb_async_read_tx_status() and
 >
->diff --git a/drivers/gpu/drm/ttm/ttm_bo.c b/drivers/gpu/drm/ttm/ttm_bo.c
->index 53c68e29ebc2..a32b78c80989 100644
->--- a/drivers/gpu/drm/ttm/ttm_bo.c
->+++ b/drivers/gpu/drm/ttm/ttm_bo.c
->@@ -125,49 +125,119 @@ static int ttm_bo_handle_move_mem(struct ttm_buffer_object *bo,
-> {
-> 	struct ttm_device *bdev = bo->bdev;
-> 	bool old_use_tt, new_use_tt;
->+	bool defrag;
-> 	int ret;
+> This is under condition:
 >
-> 	old_use_tt = !bo->resource || ttm_manager_type(bdev, bo->resource->mem_type)->use_tt;
-> 	new_use_tt = ttm_manager_type(bdev, mem->mem_type)->use_tt;
+>   if (rt2800_txstatus_pending(rt2x00dev))
 >
->-	ttm_bo_unmap_virtual(bo);
->+	/*
->+	 * Only the BO that is the actual defrag target (moved in place via
->+	 * ttm_bo_validate(), evict == false) is being defragmented. The same
->+	 * ctx->defrag is threaded into evictions triggered while allocating
->+	 * that target's new backing (ttm_bo_evict_alloc()), so guard against
->+	 * an unrelated victim BO (evict == true) being misclassified as a
->+	 * defrag move and needlessly reallocating its backing.
->+	 */
->+	defrag = ctx->defrag && !evict && new_use_tt && bo->ttm &&
->+		 ttm_tt_is_populated(bo->ttm);
->
-> 	/*
-> 	 * Create and bind a ttm if required.
-> 	 */
->
-> 	if (new_use_tt) {
->+		struct ttm_tt *defrag_old_tt = NULL;
->+
->+		/*
->+		 * For a defrag move, stash the current populated tt and force a
->+		 * fresh one to be created and populated (at beneficial order).
->+		 * The old tt is handed to the driver move callback to copy the
->+		 * contents from, and freed once the move completes.
->+		 */
->+		if (defrag) {
->+			defrag_old_tt = bo->ttm;
->+			bo->ttm = NULL;
->+		}
->+
-> 		/* Zero init the new TTM structure if the old location should
-> 		 * have used one as well.
-> 		 */
->-		ret = ttm_tt_create(bo, old_use_tt);
->-		if (ret)
->+		ret = ttm_tt_create(bo, old_use_tt && !defrag_old_tt);
->+		if (ret) {
->+			if (defrag_old_tt)
->+				bo->ttm = defrag_old_tt;
-> 			goto out_err;
->+		}
->
->-		if (mem->mem_type != TTM_PL_SYSTEM) {
->+		if (defrag_old_tt || mem->mem_type != TTM_PL_SYSTEM) {
-> 			ret = ttm_bo_populate(bo, ctx);
->-			if (ret)
->+			if (ret) {
->+				/*
->+				 * Discharge the freshly allocated backing and
->+				 * leave the BO on its original tt/placement.
->+				 */
->+				if (defrag_old_tt) {
->+					ttm_tt_destroy(bo->bdev, bo->ttm);
->+					bo->ttm = defrag_old_tt;
->+				}
-> 				goto out_err;
->+			}
-> 		}
->+
->+		bo->defrag_old_tt = defrag_old_tt;
-> 	}
->
-> 	ret = dma_resv_reserve_fences(bo->base.resv, 1);
-> 	if (ret)
-> 		goto out_err;
->
->+	/*
->+	 * Only tear down mappings after populate succeeds, as population can
->+	 * commonly fail during defragmentation moves.
->+	 */
->+	ttm_bo_unmap_virtual(bo);
->+
-> 	ret = bdev->funcs->move(bo, evict, ctx, mem, hop);
-> 	if (ret) {
->-		if (ret == -EMULTIHOP)
->+		if (ret == -EMULTIHOP) {
->+			/*
->+			 * A defrag move targets the BO's current placement and
->+			 * must complete in a single hop. A driver requesting a
->+			 * bounce here is unsupported: restore the original
->+			 * backing and fail the defrag rather than retrying the
->+			 * multihop with ctx->defrag still set, which would
->+			 * misclassify the bounce as another defrag move and
->+			 * overwrite/leak bo->defrag_old_tt.
->+			 */
->+			if (unlikely(defrag)) {
->+				WARN_ON_ONCE(1);
->+				ret = -EINVAL;
->+				goto out_err;
->+			}
-> 			return ret;
->+		}
-> 		goto out_err;
-> 	}
->
->+	if (bo->defrag_old_tt) {
->+		ttm_tt_unpopulate(bo->bdev, bo->defrag_old_tt);
->+		ttm_tt_destroy(bo->bdev, bo->defrag_old_tt);
->+		bo->defrag_old_tt = NULL;
->+	}
->+
-> 	ctx->bytes_moved += bo->base.size;
-> 	return 0;
->
-> out_err:
->-	if (!old_use_tt)
->+	if (bo->defrag_old_tt) {
->+		/* Failed defrag move: restore the original backing. */
-> 		ttm_bo_tt_destroy(bo);
->+		bo->ttm = bo->defrag_old_tt;
->+		bo->defrag_old_tt = NULL;
->+	} else if (!old_use_tt) {
->+		ttm_bo_tt_destroy(bo);
->+	}
->
-> 	return ret;
-> }
->@@ -339,6 +409,10 @@ static int ttm_bo_bounce_temp_buffer(struct ttm_buffer_object *bo,
-> 	struct ttm_resource *hop_mem;
-> 	int ret;
->
->+	/* We shouldn't be bouncing temp buffers during a defrag */
->+	if (WARN_ON(ctx->defrag))
->+		return -EINVAL;
->+
-> 	hop_placement.num_placement = 1;
-> 	hop_placement.placement = hop;
->
->@@ -1090,7 +1164,7 @@ int ttm_bo_validate(struct ttm_buffer_object *bo,
-> 	force_space = false;
-> 	do {
-> 		/* Check whether we need to move buffer. */
->-		if (bo->resource &&
->+		if (bo->resource && !ctx->defrag &&
-> 		    ttm_resource_compatible(bo->resource, placement,
-> 					    force_space))
-> 			return 0;
->diff --git a/drivers/gpu/drm/ttm/ttm_bo_util.c b/drivers/gpu/drm/ttm/ttm_bo_util.c
->index 8c5de3a0506f..21a25048d64d 100644
->--- a/drivers/gpu/drm/ttm/ttm_bo_util.c
->+++ b/drivers/gpu/drm/ttm/ttm_bo_util.c
->@@ -161,7 +161,7 @@ int ttm_bo_move_memcpy(struct ttm_buffer_object *bo,
-> 	bool clear;
-> 	int ret = 0;
->
->-	if (WARN_ON(!src_mem))
->+	if (WARN_ON(!src_mem) || WARN_ON(bo->defrag_old_tt))
-> 		return -EINVAL;
->
-> 	src_man = ttm_manager_type(bdev, src_mem->mem_type);
->@@ -653,10 +653,22 @@ static int ttm_bo_move_to_ghost(struct ttm_buffer_object *bo,
-> 	 * bo to be unbound and destroyed.
-> 	 */
->
->-	if (dst_use_tt)
->+	if (bo->defrag_old_tt) {
->+		/*
->+		 * Defrag move: @bo already points at the freshly allocated,
->+		 * beneficial-order tt that the move copied into. Hand the old
->+		 * tt (the move's source) to the ghost so it is kept populated
->+		 * until @fence signals and then unbound and destroyed, instead
->+		 * of being torn down synchronously. @bo keeps its new tt.
->+		 */
->+		ghost_obj->ttm = bo->defrag_old_tt;
->+		ghost_obj->defrag_old_tt = NULL;
->+		bo->defrag_old_tt = NULL;
->+	} else if (dst_use_tt) {
-> 		ghost_obj->ttm = NULL;
->-	else
->+	} else {
-> 		bo->ttm = NULL;
->+	}
->
-> 	dma_resv_unlock(&ghost_obj->base._resv);
-> 	ttm_bo_put(ghost_obj);
->diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
->index 5b0a21a1f0c2..0480d5f58069 100644
->--- a/drivers/gpu/drm/ttm/ttm_pool.c
->+++ b/drivers/gpu/drm/ttm/ttm_pool.c
->@@ -875,9 +875,17 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
-> 	 * pages. Record it so the driver can later try to defragment the object
-> 	 * back to beneficial order.
-> 	 */
->-	if (it->beneficial_order && it->order == it->beneficial_order)
->+	if (it->beneficial_order && it->order == it->beneficial_order) {
-> 		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
->
->+		/*
->+		 * If we are defragmenting, we only want beneficial_order, so
->+		 * any failure is treated as -ENOMEM.
->+		 */
->+		if (it->ctx->defrag)
->+			return -ENOMEM;
->+	}
->+
-> 	it->order--;
-> 	it->page_caching = it->tt->caching;
-> 	it->allow_pools = true;
->diff --git a/include/drm/ttm/ttm_bo.h b/include/drm/ttm/ttm_bo.h
->index cd3d3980dbce..c5205b8e8f10 100644
->--- a/include/drm/ttm/ttm_bo.h
->+++ b/include/drm/ttm/ttm_bo.h
->@@ -135,6 +135,16 @@ struct ttm_buffer_object {
-> 	 * reservation lock.
-> 	 */
-> 	struct sg_table *sg;
->+
->+	/**
->+	 * @defrag_old_tt: Used internally during a defrag move to hand the BO's
->+	 * previous, populated struct ttm_tt to the driver's move callback so
->+	 * that it can copy the contents into the freshly allocated
->+	 * beneficial-order backing. Set by TTM, consumed by the driver; the old
->+	 * tt is freed (or restored on failure) by TTM once the move completes.
->+	 * Protected by the reservation lock.
->+	 */
->+	struct ttm_tt *defrag_old_tt;
-> };
->
-> #define TTM_BO_MAP_IOMEM_MASK 0x80
->@@ -194,6 +204,13 @@ struct ttm_operation_ctx {
-> 	 * reclaim/compaction before falling back to a smaller order anyway.
-> 	 */
-> 	bool beneficial_reclaim_backoff;
->+	/**
->+	 * @defrag: Defragmentation pass. Attempt a move even when the bo's
->+	 * current resource is already compatible with the requested placement,
->+	 * so that the backing store can be reallocated at the pool's beneficial
->+	 * order.
->+	 */
->+	bool defrag;
-> 	/**
-> 	 * @resv: Reservation object to be used together with
-> 	 * @allow_res_evict.
->-- 
->2.34.1
->
+> which should be false at this point, or I missed something?
+
+Thanks for the review!
+
+I tested this on an unmodified v7.4-rc4 kernel in QEMU using dummy_hcd +
+raw_gadget emulating an RT2872 USB device (with kprobe tracing), and
+rt2800_txstatus_pending(rt2x00dev) does indeed remain true when
+rt2x00usb_uninitialize() runs.
+
+Here is why it stays true on both sysfs unbind and physical USB disconnect:
+
+1. rt2x00lib_remove_dev() clears DEVICE_STATE_PRESENT and calls
+   rt2x00lib_disable_radio() -> rt2x00queue_flush_queues(rt2x00dev, true) ->
+   rt2x00usb_flush_queue(queue, true).
+2. Unlike rt2x00mac_flush(), rt2x00lib_disable_radio() does not set
+   DEVICE_STATE_FLUSHING (and rt2x00mac_flush() returns early once
+   DEVICE_STATE_PRESENT is cleared).
+3. Without DEVICE_STATE_FLUSHING, rt2800_entry_txstatus_timeout() uses the
+   2000 ms timeout, whereas rt2x00usb_flush_queue() only loops
+   10 * msleep(50) = 500 ms before returning with "Queue 0 failed to flush".
+4. Any TX entry whose bulk-OUT URB already completed within ~1.5 s without
+   a TX_STA_FIFO report (or even a bulk-OUT URB cancelled by
+   rt2x00usb_flush_entry() with ENTRY_DATA_IO_FAILED set, since
+   rt2800_txstatus_timeout() does not check ENTRY_DATA_IO_FAILED) is not
+   drained during the 500 ms flush, leaving Q_INDEX_DMA_DONE != Q_INDEX_DONE
+   (rt2800_txstatus_pending() == true) when rt2x00usb_uninitialize() runs.
+
+Here is the observed trace on unmodified v7.4-rc4 during sysfs unbind right
+after a TX bulk-OUT URB completes without a TX_STA_FIFO entry:
+
+  [   31.778597] ieee80211 phy0: rt2x00queue_flush_queue: Warning - Queue 0 failed to flush
+  [   31.780458] ieee80211 phy0: rt2800usb_tx_sta_fifo_read_completed: Warning - TX status read failed -2
+
+  rt2800usb_repro-84 [003] ... 31.778300: rt_flush_out:     (rt2x00queue_flush_queue <- rt2x00usb_flush_queue)
+         pr/ttyS0-42 [000] ... 31.779332: rt_timer_cb:      (rt2800usb_tx_sta_fifo_timeout)
+         pr/ttyS0-42 [000] ... 31.779341: rt_read_async:    (rt2x00usb_register_read_async)
+  rt2800usb_repro-84 [003] ... 31.779845: rt_uninit_in:     (rt2x00usb_uninitialize)
+  rt2800usb_repro-84 [003] ... 31.779913: rt_kill_urbs:     (usb_kill_anchored_urbs)
+  rt2800usb_repro-85 [000] ... 31.780198: rt_fifo_cb_in:    (rt2800usb_tx_sta_fifo_read_completed) urb_status=-2
+  rt2800usb_repro-85 [000] ... 31.780531: rt_pending_ret:   (rt2800usb_tx_sta_fifo_read_completed+0x171 <- rt2800_txstatus_pending) ret=0x1
+  rt2800usb_repro-85 [000] ... 31.780567: rt_fifo_cb_out:   (rt2x00usb_register_read_async_cb <- rt2800usb_tx_sta_fifo_read_completed) ret=0x1
+  rt2800usb_repro-84 [003] ... 31.781440: rt_kill_urbs_out: (rt2x00usb_uninitialize <- usb_kill_anchored_urbs)
+
+Runtime testing also highlighted two additional details worth addressing in v2:
+- At stop_reading: in rt2800usb_tx_sta_fifo_read_completed(), when
+  usb_kill_anchored_urbs() cancels the URB with -ENOENT, stop_reading: sees
+  rt2800_txstatus_pending() == true, re-sets TX_STATUS_READING, and returns
+  true to resubmit the killed URB (which fails with -EPERM and leaves
+  TX_STATUS_READING stuck set, e.g. across suspend/resume).
+- In rt2x00usb_uninitialize(), usb_kill_anchored_urbs() runs before
+  hrtimer_cancel(&rt2x00dev->txstatus_timer), so a timer firing in between
+  can submit a fresh async TX_STA_FIFO URB after usb_kill_anchored_urbs()
+  has returned.
+
+Would you prefer that I send a v2 that also guards stop_reading: with
+DEVICE_STATE_INITIALIZED and kills anchored URBs after stopping
+txdone_work/txstatus_timer, or would you also like rt2x00lib_disable_radio() /
+rt2800_txstatus_timeout() adjusted to flush pending TX entries faster?
+
+Best regards,
+Bin Luo
