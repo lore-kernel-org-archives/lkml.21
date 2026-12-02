@@ -1,70 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=188.68.63.162
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796206271;
-	b=jqQrdHQ3Mn/3v28rV6eYBk2MGsZYMO3DhGaVOQNPR+iY0Zw1KM8JPYd4nUV8Rq1eXhBI
-	 AoD2Fhid7nkKOkY4czs/gBk9kTyxcevT6Rd9Y8j8QSKIemptAF51AXYiQXCSzqXlcmhlq
-	 wM3m1ivIfGD80Or4VFoJYUsVrYvr1FCbSXn8XJU56GcuJakcQH43wzVt08MUsywyXrzkr
-	 6LCaa7weWbyEZQVu7hjzYlvZymLKCmLuBsNmnRfwxWpgWbzycVpbIbC3benoCmRSDcHP0
-	 f+nAbEZ036+SQxQGntXuZ7EJM0jtOpj/VDRvVFfJpjE43/2mFnhS3azlPLWRGG1dvPw==
+	b=p8Gc30pxyhgIe+9MXMHx+G/4M5nACGNCBMLMro3mmefCDO8zO+PuHOfKK0V2xY7UUuLP
+	 cYCBa6unUE/xIcmzsU7dQTaPbJPrWbcPV3jSknM+5ZkjY97Q3N6AhjNRFjqGtcolPcvqC
+	 e8Qi7DXWCqu4mSaRpIOUOg3q48TABA/EYJbU/O0j/pTUeP1BwdjPA5J/o2cxIy/ctG0BC
+	 TaC4Rt59pPdYaeRKEKZo4BW/G6db6L/JDoN/n6NvxSzemb/hvQhfOCXTxCgVIRSK+Juf4
+	 YFLo/v4G6tSnx/S3eDoJmGs2H0yL66/ml3uAQPprmb6Oo5FosV7AORYiGGJqx8FiPgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796206271;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received-SPF:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:From:Content-Language:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-PPP-Message-ID:X-Rspamd-Server:
-	 X-Rspamd-Queue-Id:X-NC-CID;
-	bh=tuBZgOzZhwkZERIhteRVm/EoENwCxuGVZT4DGG0KnCA=;
-	b=Fhw8OHqWWDfqMkSwFhVtKtoMumNSSTYwn7sAOWZAiFSxOoIpsaW77QYTrFyVit9eZBvj
-	 2zj4msgOnAVwg+Dl/H2mzTyFF2nIKuuwTDwqYPVRQPl6L1Sg5oPij25vTUtYwNGq5o9ge
-	 Q+56hsNDYU9W+9iJlQwOUdHN9/rza2n4ERdRpT+xFgORn3ozO2FfRVz6VFm8PTJ9EknVY
-	 SErfI9ym81uUnP11z+6RkSU8u/i1eMcaw7IolGhVDBe8hCSb/jXZrsHEWlj6WKyYLiSDG
-	 theTWSWJLpiAMFZAvDwxn8nkyRzzE5PSxudbNRnvHIJ1O9OYlmkeioMubPn6ax1tEBA==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=KvNEfCJ5vmed7JblC6CzGlYveYQBbcRCKMVX1I/zrtM=;
+	b=bJ23YzaeWQE8EQZv3ODCeDG/lgmBsE8ePgq6bc3l5E9rmLVwviEqwOls3z6g+zekwmkZ
+	 HE99IEB189ZN95IXE/hSLp2jFwtn8odu1nIn62sbz1IoLEf63fQSjUX+RF1PmixNJFHc3
+	 0f5EEmrmW01FHQ2eFd25vKf1C3MBhM/STfzCz90NPNJ7i/WftijQE+GMvjyBXAFm/7ZAO
+	 MVfn1ydlIZIp3zylhpF7Kzzk7aDZPK//p8UowMIC3Gm99MsZL10/EfXJ9HyLOclltDS3A
+	 l+3KhC1s/YNBW7KahGRQ9WOFyHEuhYpKug69lPdGVpTrmB2QWUZMUAQwo7PKr+OO+UQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=leemhuis.info;
-	spf=pass smtp.mailfrom=leemhuis.info;
-	dkim=pass header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit;
-	arc=none smtp.remote-ip=188.68.63.162
-Received: from relay.yourmailgateway.de (relay.yourmailgateway.de [188.68.63.162])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="dZZfHZB/";
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC3B60A5BCD;
-	Wed,  2 Dec 2026 10:11:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC3B60A5BCD
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=leemhuis.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=leemhuis.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84B7160A5BFC
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:11:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84B7160A5BFC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=leemhuis.info header.i=@leemhuis.info header.a=rsa-sha256 header.s=key2 header.b=VJwDRjit
-Received: from mors-relay-8201.netcup.net (localhost [127.0.0.1])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh4WW2z45n4;
-	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=leemhuis.info;
-	s=key2; t=1796206240;
-	bh=1dh3s0BHd1Ih4FUoV3js23g+mj1Sd825yYUVZyhqnmc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=VJwDRjith/ustDQZr7zqb7qSh4kiN1Ra4DUAWtAauE+m/SjLj7I3EdedmXsZyiL9m
-	 CH/H7Zd/VaXV6ILLmSUskNNl4MqZNkjbHQ9iSqvTYTojEjIG8b8toA2Q6rE+81skAG
-	 iy3mjjEi2p8l1V9z0FfAuhIkTPrn4Zcti9cWYO9IuQNbtOUHpP/AoSQs5mnUtN+lB7
-	 oN2BgquUzXddITknqc7POQTINOBk9BAxFSJ9hlKnvLb+R+BklL5QJa/Qd0h1yrFMyN
-	 tAxF44iXcIZqbHhWoDHsOuZ3+XZ5ZUO8BIi2gxlInqR/v25SF/FXzxO3/SUqMnI3Wb
-	 duDRuWSqXpYXg==
-Received: from policy02-mors.netcup.net (unknown [46.38.225.35])
-	by mors-relay-8201.netcup.net (Postfix) with ESMTPS id 4jfYRh3mctz4DQq;
-	Wed,  2 Dec 2026 11:10:40 +0100 (CET)
-Received: from mxe9fb.netcup.net (unknown [10.243.12.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (P-256) server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by policy02-mors.netcup.net (Postfix) with ESMTPS id 4jfYRf5159z8sgw;
-	Wed,  2 Dec 2026 11:10:38 +0100 (CET)
-Received: from [IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f] (unknown [IPv6:2a02:8108:8984:1d00:a0cf:1912:4be:477f])
-	by mxe9fb.netcup.net (Postfix) with ESMTPSA id 396E15F9D2;
-	Wed,  2 Dec 2026 11:10:32 +0100 (CET)
-Authentication-Results: mxe9fb;
-        spf=pass (sender IP is 2a02:8108:8984:1d00:a0cf:1912:4be:477f) smtp.mailfrom=regressions@leemhuis.info smtp.helo=[IPV6:2a02:8108:8984:1d00:a0cf:1912:4be:477f]
-Received-SPF: pass (mxe9fb: connection is authenticated)
-Message-ID: <1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info>
-Date: Wed, 2 Dec 2026 11:10:30 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dZZfHZB/
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4c84abcb7bdso1534390f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:11:11 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206270; x=1796811070; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KvNEfCJ5vmed7JblC6CzGlYveYQBbcRCKMVX1I/zrtM=;
+        b=dZZfHZB/6XNh8i1S1g2aYSdgHqBcVEo9kwRTTh4SRPTzqAVFAeJKwgXFSCj91/9H94
+         mqix9DxzyqwhNoNKtg5kn7hThCk/pcsa5Ys7s9ZuavWJYDbw8qNzinSFRXj/iWybNZLo
+         oi8deFSW/54G/oFTvuiJdFma8PTGV4+vpL5cpfSwIGMtAqaC4qcOUzcelxqcDIDXas3B
+         ve1ZOtpE7nx9364QZzNdLcP2rPIgRDaLfAxWqbxPKcjISSwrPeuGmI2DpJ686yVI2CJV
+         E1byXu3qSQIWAOoxIDEsP2Tq3mvFA4UNHPL2VBbPBDGaFkwcVabqegtxA0Nbeggl6HC/
+         bECA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206270; x=1796811070;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=KvNEfCJ5vmed7JblC6CzGlYveYQBbcRCKMVX1I/zrtM=;
+        b=dBX1T2GIrUL2D9iL0J/IybVnxFWV4iRrErUy9F8WyASMy3bNQ5RAGS1vzDVHc0Hp92
+         /a6RwBPy3963aq/eDQZ10un7fywDeeObO6l+GGDG5xDUjBeVcr3seHWWPkRE4dLQa4vg
+         o0GEaFFwDp7pSxlb0waBVDlEJTOE94A6ZoPRmuldabzpcUJOJ6Lj9LVaf4dpvFvkg2Ur
+         doOoRoVpGQOzCwZvcaDC2HItDrwq+ouH7D0zTMyaAc+YarDfsHm12vM1/LDYzQCHuqXy
+         +otBqaEGbuvmoEHqHEkYjGw56ExAn/eUSspauUEvG+Wh2Bxozu3ziOUv5ixiTLQuj/gM
+         xYPA==
+X-Forwarded-Encrypted: i=1; AL+hErHbPfVAjzUMGmL+3mrAXLzP0DSbTbVC62zmCS8Cvm/THyOMAuubmROTHScuxkgJJ0x/t2N89SSsOt8CH24=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9iWs0hCfrPewi+xUeF1tOUYIxROz39g0F6zpRey2GHuTQ1EuGW
+	OeW6T/HibuQwqwRFYBKLHuRUd4+FtdouloDu2BKR5rikVJk/+Dg1JUjw
+X-Gm-Gg: AZFdTZct+nOdOvNaWzNijGBNzDRzGGEz12gBzvgF5AukIxZQzsksYTrabPv2d2UCiJ2
+	ODWr4eRjdxb2YyuiSkTvsTMp6MqWKjoQq5Ql7VDjHqjD16HNpTp77GgsYJIe8viXPzn9gAYq8MZ
+	40GAZeTHT5aXd3ZpbZtrJSR+EfgL/dBSiAOcn7lD5DYKvZTvRWlkk3Q6kj2z+3zKdEfO18E3x8I
+	OKa5cputmV/Kph2+PPHcqOgj8xbx3nWOjnf+R405tF3lgc/bGhNZ72Rg+4zM2y5H5QOJgcckSQ9
+	cXQuCfAAhovi080eqHyLprnevZh8dUTgCCfEDVZyaYL6Yp98cYOEbeyjeTOHGjtvMbg7RvobrV/
+	D1Jk/vMmJkxAcRZ6Kihiyiq5UtBdVaIo+9HyeplnNgFpAM5+6XQLiNE4hqZHXu1bz0HQaVFADoK
+	2RCyUhH6BuZfDQ7Xz78+u6zzFA8b7LWv8utLPp+nYt1ClwGAw1f+do+xTePg2QMwb/0hMKJlGnv
+	vcd7X8G5EG87nrJJLDFCSWiXHarfz4/nyVsaL0r9ZqF+AprkK6319tiuJOn7HLVnC0aLvltUoeY
+	H0Q2vv7DJrv1mE3Dg6Fw5FxIrApxSFLGCKausDT4WBHm8TVcctkiF3bJLYLv8oHuldQ=
+X-Received: by 2002:a05:600c:3b9e:b0:4a1:cf60:dcc3 with SMTP id 5b1f17b1804b1-4bb88820687mr901268145e9.29.1796206269841;
+        Wed, 02 Dec 2026 02:11:09 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm899268965e9.0.2026.12.02.02.11.08
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:11:08 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: [PATCH v15 35/35] crypto: amlogic: keep the bus clock enabled
+Date: Wed,  2 Dec 2026 11:10:36 +0100
+Message-ID: <20261202101036.116145-15-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261202101036.116145-1-jnieto.alaber@gmail.com>
+References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+ <20261202101036.116145-1-jnieto.alaber@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,52 +110,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 2/2] usb: misc: onboard_usb_dev: don't defer probing
- after the device is configured
-To: James Clark <jjc@jclark.com>
-Cc: Alan Stern <stern@rowland.harvard.edu>,
- Matthias Kaehlcke <mka@chromium.org>, Johan Hovold <johan@kernel.org>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Bastien Nocera <hadess@hadess.net>, Arnd Bergmann <arnd@arndb.de>,
- Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
- Douglas Anderson <dianders@chromium.org>,
- Robert Nelson <robertcnelson@gmail.com>, linux-usb@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
- regressions@lists.linux.dev
-References: <cover.1794018128.git.jjc@jclark.com>
- <e0e60a57c500ffbdb6addc268d41b7dcc4cf6c4a.1794018128.git.jjc@jclark.com>
- <6c9a5589-914f-4330-b3cc-4ccd7d82fb59@leemhuis.info>
- <2026120143-earplugs-cyclic-e886@gregkh>
- <9a10ba9d-d6b1-4d85-9b38-eb1e2acba09b@leemhuis.info>
- <20261201115842.3173386-1-jjc@jclark.com>
- <2026120147-snuff-praying-afca@gregkh>
-From: Thorsten Leemhuis <regressions@leemhuis.info>
-Content-Language: de-DE, en-US
-In-Reply-To: <2026120147-snuff-praying-afca@gregkh>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-PPP-Message-ID: <179620623285.800880.4385033503100878381@mxe9fb.netcup.net>
-X-Rspamd-Server: rspamd-worker-8404
-X-Rspamd-Queue-Id: 396E15F9D2
-X-NC-CID: qCoKpFAGaM9HKXJ9R//oG3yhREiXYj79/2Eme2oz9/+ByeMH/Z0=
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 13:41, Greg Kroah-Hartman wrote:> On Tue, Dec 01, 2026 at
-06:58:42PM +0700, James Clark wrote:
->> On Tue, Dec 01, 2026 at 12:53:09PM +0100, Thorsten Leemhuis wrote:
->>> See "On the BeagleY-AI, this results in a probe loop, which has broken
->>> booting since commit f918e3804498 [...]" quoted above, which is a
->>> 7.4-rc1 commit.
->>
->> That's right. The bug in onboard_usb_dev is old, but the regression is
->> new: the BeagleY-AI boots with 7.3 and stops booting with 7.4-rc1
->> because of f918e3804498.
->>
->> Maybe the best solution at this point is to revert f918e3804498.
-> 
-> That's fine with me, it's not a USB patch :)
+The crypto node lists a clock (clk81 on GXL/G12A/AXG, the system clock on
+A1/S4) and the binding requires it, but the driver stopped claiming and
+enabling it.  Relying on the bootloader or on the clock being marked
+critical is fragile, so get and enable the clock from the device tree
+again.
 
-James, given that we get closer to -rc6 and you seem to known how to
-submit patches, could you be so kind to submit such a revert?
+The clock has a single entry and no clock-names, so devm_clk_get_enabled()
+is called with a NULL connection id.
 
-Ciao, Thorsten
+Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
+---
+ drivers/crypto/amlogic/amlogic-gxl-core.c | 8 ++++++++
+ drivers/crypto/amlogic/amlogic-gxl.h      | 4 ++++
+ 2 files changed, 12 insertions(+)
+
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
+index 18c1edad9475..02d831ae2e1b 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-core.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
+@@ -9,6 +9,7 @@
+ 
+ #include <crypto/engine.h>
+ #include <crypto/internal/skcipher.h>
++#include <linux/clk.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/err.h>
+ #include <linux/interrupt.h>
+@@ -236,6 +237,13 @@ static int meson_crypto_probe(struct platform_device *pdev)
+ 	if (IS_ERR(mc->base))
+ 		return PTR_ERR(mc->base);
+ 
++	mc->busclk = devm_clk_get_enabled(&pdev->dev, NULL);
++	if (IS_ERR(mc->busclk)) {
++		err = PTR_ERR(mc->busclk);
++		dev_err(&pdev->dev, "Cannot get/enable core clock err=%d\n", err);
++		return err;
++	}
++
+ 	err = meson_allocate_chanlist(mc);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
+index 2a298763b99b..122578fd0ab0 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl.h
++++ b/drivers/crypto/amlogic/amlogic-gxl.h
+@@ -12,6 +12,8 @@
+ #include <linux/crypto.h>
+ #include <linux/scatterlist.h>
+ 
++struct clk;
++
+ #define MESON_DECRYPT 0
+ #define MESON_ENCRYPT 1
+ 
+@@ -105,6 +107,7 @@ struct meson_pdata {
+ /*
+  * struct meson_dev - main container for all this driver information
+  * @base:	base address of amlogic-crypto
++ * @busclk:	bus clock for amlogic-crypto
+  * @dev:	the platform device
+  * @chanlist:	array of all flow
+  * @flow:	flow to use in next request
+@@ -113,6 +116,7 @@ struct meson_pdata {
+  */
+ struct meson_dev {
+ 	void __iomem *base;
++	struct clk *busclk;
+ 	struct device *dev;
+ 	const struct meson_pdata *pdata;
+ 	struct meson_flow *chanlist;
+-- 
+2.47.3
+
