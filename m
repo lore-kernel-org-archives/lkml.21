@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796187554;
-	b=h26Cuob0NoSTQNZPVdVsVMDISv1oGAIAer4KlDU/Vd1ufLadYKsj5yPxOdlfQdsz/EEQ
-	 Z4uM3c0DfMyTQ3B2EB0vji+mvcjkDBZ2DYNxLY5ewMPEB2A4VdmOdx5G8BIydvN94x23V
-	 uNA4Ut2WEcHhx0731bU2hDSJP6YHEa+4V6iI9cwgIhW+RQJ4gzCTGhUl2Yn5Tf1kJVLql
-	 l24csH1Jmo8xS0ePfeWo/qejq0AsvHKGNhtQ6mtjpaQLaWGnGsLAhAHc5qEjEfGXOOksA
-	 LvorokXxUSdhanhJG2HE+rgZrOeGwyoshfp0JSloA1uaNrBmqPtVo+RXDDPSJRWYSYA==
+	t=1796187558;
+	b=Ia8XUHUBbA4458EF51CdDRVHv59xhpf49xS4xB7P/EYL749aMjkr8guON2rJm9Yuv2Gh
+	 TyCf2lo55eKf756nE0eQLB42tInaPFspC6jh3lDM/en2gyh4TAQSyGJhI8kJVyoFPiMKK
+	 Qv0YPO6X/54MB0B7cJJMjEDQq8fmU1vl0kud737GJA7GCTUu6v++YMELTIbHr7nrNM9Gn
+	 0263gY8C+EoNavSqxHbdoTHPXkU3MBrriT9ayUOJGUfM8Na6zy+4tg2kNH/AKpnSGPGim
+	 Esj0qBNCc1WNw4ZUB4oxdCuiQcbVAZUCuzhirvW4s/Gbtvo9+OYxoRle8pnwsGJgLmQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796187554;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=iFOEaCm9MEOGQ91TVVmWorwd+S5Ihy2tMx8B7TjPSw4=;
-	b=vHW1j/+04zOIFbKL424mgWQYUavoPO8qkaHD1i/UCKCm3RADZ3Z5qn1MAPWKO9BA4+6r
-	 qMXdtiaB5z8U3qqPeKd9vJ/tc0/r7bqmvcIecQNm9tq83DXNh8l0HmJRwuyUlA+Z+lti2
-	 CerFKs40qGRvFCRKmtzfVeyiYEbpP7sXP+dN86a3pj6xLEyxNkS5O9RQjtJ1bPilh1Ozo
-	 kA7JovbEDIVHFXcKkcyZKSPhDFHfq/6VE0uuYBm2MI3IfmcwyBh3hDuL9+fFokF8CmWRe
-	 dSKARvKMewYJU2h/kj+9r26GN+CVZX+DUmmb+yso1+leKsZOe3DArSV7f+/wy94I64Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187558;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=psu4jehkK8GcplfUd8PTIFzS11noXmWXL0WbgB0+uQs=;
+	b=iflF3RJmKpdaJeLM7wgKZUXuge7kaNfvpu7Co2AY96ZlFJVptTUHSXl06Cr9NC2Wqmgo
+	 YfgS3Wh7/kffMVAjWs99ay1yZMUHKzJMGRKs3qXJABPZGOn0I7wi+T2pWQDH0mHp5fDcr
+	 0G/pmj47kHXztdFY3eBqeC/eEvfWEXZcNuFI3HAOCGl10jaNgxATBmn6rdbnYQlwKy2Ju
+	 L6wXylpPyqehL2BDfczjbjqkqU72Jdt88GVgeEEpHnGhr8aCYTlfmihSLWjyXc39UuupL
+	 hyHjJfVuFuczioSqHDVrlml1ipdC36pdHtjx8wJTil9gDYLhB7Zw+67gnuKLQa3I3Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Ec1vkbJZ;
-	arc=none smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1AVEb74;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DC2D606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:59:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DC2D606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAFC1606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=Ec1vkbJZ
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4e18369c8so76403387b3.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:59:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1796187553; x=1796792353; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=iFOEaCm9MEOGQ91TVVmWorwd+S5Ihy2tMx8B7TjPSw4=;
-        b=Ec1vkbJZQUkYi6nwpdjxJvzkMGZPNqFqs8Pk+WW6gdCgEjiiHFI+v9+wUlfLxemq+2
-         YWZWn390mUfm9StDCkR9Q01UKus57qFSNTk9AcaXbhhMbGUVX8gt1NZoWqSE+IsvBSrF
-         P7/Az0GBEIGIdnUQ4XFn7D8GePQIwkD82RuI0=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796187553; x=1796792353;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=iFOEaCm9MEOGQ91TVVmWorwd+S5Ihy2tMx8B7TjPSw4=;
-        b=t8un6/klUQ39CLfkQifqF2EZpf5sX6uOYF8FAzA3iRwQJ0xHdZQ0f5iuf1/bHKsqap
-         ULXvgaJ5SYHrOa3epEWjwfzt/GNMtYWV45ZefkSSKMgCwSDoF7ZCqTKE0mB/D/BSRBbs
-         5I+kyOmlzTNSlowoEXefiDwzs8Aguf7mN8WzmuxWVYfkZ9vZDuFy1MaAJF66qrPLyogw
-         r2cEEeaAsl/JwvSPx4PaMzZVZ3Pwq9L/irMJJ+qQEvDdgSbj/BPTBmVZx0NG2EkbhKZQ
-         OLOUOjiFKcVaZzJKZ3/qeBUb2tp0CYVAbrwTyfXTgI2NwtO7Wn3HupKrDeGDxpHdbkpB
-         +2DQ==
-X-Forwarded-Encrypted: i=1; AL+hErEMh7di+jpngse1MRZBwua0u9WUX9IAHxYmp+Fq65ngMC8olgZsTTQ0saBHAm0X7yDQou6yEuzdVDowW54=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Lkp8lwIeVOUXvEiMjRKsk/1DqKAtDX/g+4ScQCPHRihMmUUMU
-	0M7vh0CPgbUiTPZHE/AQVSXLmKYj0bWRhFYMgw/933PUMQooUT01hOi56Ejd/ZSHV54=
-X-Gm-Gg: AZFdTZfz1ZV7jPpCjK/QxsXauDnZmhOfm+JgagaplWzUyeLFBKgc3OWyk2TKAWGLTa0
-	i0+QJooM9f9NxrhnRVVVN3L9siwwbawlSMQsjQo77YmjeFANCXqBe4CTKjogyjXJMOObiNtphkg
-	VxC3ZsmnKc8Q+gLEaarnaW+6gGoQrCsKtxd5ftWmD7UA5Peu4clEoqW+dzwsyeEE5WttX4hHa4s
-	JbQy56wWDME/DK1jQgwg9Fx+gRxtZcQkyy3gl9xqzdEcZYK71QBKjZuiw0hXx3mQzlV9zRo5XuR
-	WE89krMahKuw0+CtUH0JKQg3JuQpq5dExzll6cyyZJNTXOtwtxyYY3jbqtYxxuW+1xTtOOKynaA
-	A9B9hCip2vNLfPBbv8e5KErJ85LLP+jzAK2fNvIbJfw9eLQG+WS4hyj788536qpfeYNfyArJqWy
-	b1DtqWKJbMmmeyLmBXZF9ErdpOL1rlSj0sifwR1+R9DkvOEHmYgxJsQhH7kXUnydc8wXQFJFlBF
-	xt0M3Psu5xKZE15GD/gsTfzsZwp4wr3NKmtOV+j1KjA7j9+hzD4C8YyR8n+QlE65xochq7+WbEc
-	9dCTQLRX+gGhDzLKQOXSgtDY0DIl9YOpS8weR1JL8RXqOVOay/BNaBlmq9ePWJJMVpzwFVJYMBc
-	wZQ9M0TaEzWWyzB4/6POISTdwmEV7L9kdFMYJq+IxMrY3Sd/PJAvXvuXX76zpSaVGCOt8ColVSh
-	1Tv7aqWbeqXkT+PsOPbN/0NuY58D5EHIW2piT/t8aGK5YO/tidsjZMpYPHTRKC8tfl0SDSfWn5d
-	nlH64OvmRzmPeftx+SLNvg=
-X-Received: by 2002:a05:690c:b99:b0:8b4:da1a:8f6e with SMTP id 00721157ae682-8b520436e71mr141332737b3.17.1796187553161;
-        Tue, 01 Dec 2026 20:59:13 -0800 (PST)
-Received: from [172.20.0.3] (c-73-207-185-9.hsd1.ga.comcast.net. [73.207.185.9])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5db89abafsm10372467b3.0.2026.12.01.20.59.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 20:59:12 -0800 (PST)
-Date: Tue, 01 Dec 2026 20:59:09 -0800
-Message-ID: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] mm: use softleaf_migration_mkreadable() in
- change_protection()
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: Muchun Song <muchun.song@linux.dev>,
-    Oscar Salvador <osalvador@suse.de>,
-    David Hildenbrand <david@kernel.org>,
-    Zi Yan <ziy@nvidia.com>,
-    Baolin Wang <baolin.wang@linux.alibaba.com>,
-    "Liam R. Howlett" <liam@infradead.org>,
-    Nico Pache <nico.pache@linux.dev>,
-    Ryan Roberts <ryan.roberts@arm.com>,
-    Dev Jain <dev.jain@arm.com>,
-    Barry Song <baohua@kernel.org>,
-    Lance Yang <lance.yang@linux.dev>,
-    Usama Arif <usama.arif@linux.dev>,
-    Kiryl Shutsemau <kas@kernel.org>,
-    Lorenzo Stoakes <ljs@kernel.org>,
-    Suren Baghdasaryan <surenb@google.com>,
-    Vlastimil Babka <vbabka@kernel.org>,
-    Shakeel Butt <shakeel.butt@linux.dev>,
-    Pedro Falcato <pfalcato@suse.de>,
-    Jann Horn <jannh@google.com>,
-    linux-mm@kvack.org,
-    linux-kernel@vger.kernel.org,
-    Tal Zussman <tz2294@columbia.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W1AVEb74
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674E31F00A25
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:59:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796187558;
+	bh=psu4jehkK8GcplfUd8PTIFzS11noXmWXL0WbgB0+uQs=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=W1AVEb74fAqTzU9+VE4nC8U7wXk0U3bex9KU6bU1opF8quNA3XBfo282ePUIRdbBE
+	 BAySvtFTyoEVPQidPN3s8Ajny19RD5DtIJAiVdabmvAhAoMZhFRL03HGYDtN31r5xP
+	 /gFtVCeN5MIdI1TX0WZ+cpsJn/6PtxJGwzOIPvoygKgqQg4d7fmhgJI8374cykigZi
+	 aZFajuXh0dX9S0jOHOpnb2G5KlWy+gwow/v6s2ovNqmLyf9rC/yqLa+wFMzVm71SXx
+	 9/kwieyUxpzJDVxjq7xyTQGqAujdc7ytPwwkv8Fxkm+V9XDkS+P2I8nZ3c8oB/C+mf
+	 Q7RcHmVQKq3JQ==
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5188e17487so1059975166b.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:59:18 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGIFQJYqH08dlfMo3jlgStU121WLSxGIBVFULa6k84dlUrgg469DNbJhVW+B4V/jKYYIyEzBvyhCYkSXO8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rghsYmCdQgb8uLxkDrUx4JBRe4rka4xaI+8MJ8eIdLzyJaiQO
+	XBB2nMKUTZpRK4Yraw9m+tNtL/tDbx3rGqQ3cn8B3M8jPUsJ+NvOHmOBVy3VCpvlRk/Xikj3McT
+	GIa+G/R7Hjjf9QAkBi0fWq13JSAd4xPY=
+X-Received: by 2002:a17:906:994f:b0:c4c:eb16:b567 with SMTP id
+ a640c23a62f3a-c513aac2425mr2300856066b.19.1796187557233; Tue, 01 Dec 2026
+ 20:59:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,107 +59,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CAKEwX=PmXNgxfaKSGD8NvpMx68pyvH5HU6cTKRKFXZh8nK6Yuw@mail.gmail.com>
+ <CAO9r8zPqGhpkwXaWj4Odxf0Pd4aLpMEyctnGqYLerVbyjHU6LQ@mail.gmail.com> <CAKEwX=PPfqKKDFUPSoxEqnbjywCJzXdNzUS8HcC7PgYVsHtM7g@mail.gmail.com>
+In-Reply-To: <CAKEwX=PPfqKKDFUPSoxEqnbjywCJzXdNzUS8HcC7PgYVsHtM7g@mail.gmail.com>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 20:59:05 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zND4+r5WhixfvSfdYQ51GX+2m0G6E=e8Xf1nivvr91woQ@mail.gmail.com>
+X-Gm-Features: Aa3M54rUap2NYe4sqSNXVg39OgkAOfAP-CCs7-Mq_skikFn67rWdhSjHY_QfI5s
+Message-ID: <CAO9r8zND4+r5WhixfvSfdYQ51GX+2m0G6E=e8Xf1nivvr91woQ@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Nhat Pham <nphamcs@gmail.com>
+Cc: Alexandre Ghiti <alex@ghiti.fr>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, 
+	Kairui Song <kasong@tencent.com>, Kemeng Shi <shikemeng@huaweicloud.com>, 
+	Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>, 
+	Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
+	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-change_protection() downgrades a writable migration entry to a readable
-one in change_softleaf_pte(), change_non_present_huge_pmd() and
-hugetlb_change_protection(). Each of them open codes the same choice:
-the new entry is readable exclusive if the folio is anonymous, since a
-writable anon migration entry implies AnonExclusive, and plain readable
-otherwise.
+On Tue, Dec 1, 2026 at 8:40=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wrote:
+>
+> On Tue, Dec 1, 2026 at 9:33=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wro=
+te:
+> >
+> > On Tue, Dec 1, 2026 at 7:33=E2=80=AFPM Nhat Pham <nphamcs@gmail.com> wr=
+ote:
+> > >
+> > > On Tue, Dec 1, 2026 at 11:17=E2=80=AFAM Yosry Ahmed <yosry@kernel.org=
+> wrote:
+> > > >
+> > > > On Tue, Dec 1, 2026 at 9:57=E2=80=AFAM Alexandre Ghiti <alex@ghiti.=
+fr> wrote:
+> > > > >
+> > > > > When an anonymous folio is reclaimed, workingset_eviction() store=
+s a
+> > > > > "shadow" (the eviction cookie) in the swap slot so that a later s=
+wap-in
+> > > > > can be recognised as a refault and, if the refault distance is sh=
+ort
+> > > > > enough, the page can be re-activated. This is how anon workingset=
+/refault
+> > > > > detection has worked since commit aae466b0052e ("mm/swap: impleme=
+nt
+> > > > > workingset detection for anonymous LRU").
+> > > > >
+> > > > > zswap writeback breaks this in two independent ways:
+> > > > >
+> > > > >   - Over-count at writeback: the shrinker allocates a buffer foli=
+o in the
+> > > > >     swap cache, and the allocation path counts that folio as a re=
+fault.
+> > > > >
+> > > > >   - Lost eviction cookie at reclaim: adding the buffer to the swa=
+p cache
+> > > > >     overwrites the slot's shadow, so the original cookie is lost;=
+ when the
+> > > > >     buffer folio is finally reclaimed a fresh, inaccurate cookie =
+is minted
+> > > > >     in its place.
+> > > > >
+> > > > > This series preserves the shadow within zswap itself, without any=
+ new
+> > > > > swap-table or swap-slot state. At writeback, instead of erasing t=
+he freed
+> > > > > zswap entry, the captured shadow is parked in the zswap tree in i=
+ts place,
+> > > > > so it outlives the writeback buffer folio.
+> > > > >
+> > > > > Finally, the refault evaluation is moved out of the swap-cache al=
+locator
+> > > > > into the swap-in callers, so allocating the writeback buffer is n=
+o longer
+> > > > > miscounted as a refault.
+> > > >
+> > > > I admittedly did not look at the individual patches yet, but this
+> > > > seems to be too invasive. I also wonder how this would interact wit=
+h
+> > > > incoming vswap and swap tiering work. Seems like it would become a
+> > > > generic problem whenever we need to move a page between swap tiers,=
+ we
+> > > > have to allocate a folio in the swap cache, but we want to keep the
+> > > > shadow intact and avoid reactivation.
+> > >
+> > > Yep. We rely on swap cache as the synchronization point, so
+> > > unfortunately it will be a problem for all form of backend transfer
+> > > down the line.
+> > >
+> > > >
+> > > > Seems like both problems can be fixed if we can teach the swap cach=
+e
+> > > > about a folio being added for paths other than swapin? Patch 1 read=
+s
+> > > > like it does this, but seems like we still need patch 3 to keep the
+> > > > shadow alive inside zswap on writeback. I think patch 1 only moved =
+the
+> > > > refault out of the swap cache but kept allocating a new shadow?
+> > > >
+> > > > I wonder if both problems can be tackled at once if we handle this
+> > > > within the swap cache, and if the implementation would be simpler.
+> > >
+> > > Porting this solution to vswap kind of gives you the generic solution
+> > > that you're interested in.
+> > >
+> > > In vswap world, we add a per-swap-cluster array for the backend. So
+> > > instead of moving the shadow to the zswap tree during writeback, we
+> > > will move the shadow to that array instead (and everything else in
+> > > this patch series stay the same). That is plenty generic - it will
+> > > work for all form of backend transfer mechanisms that rely on swap
+> > > cache as the synchronization point.
+> > >
+> > > (I'm not sure if we'll have enough tags in 32 bit systems though -
+> > > might have to add a type field for that setup).
+> > >
+> > > So basically, this is another reason that you kind of need vswap for
+> > > efficient and sound backend transfer :)
+> >
+> > I agree that vswap provides a better place for this, but I honestly
+> > don't like shoving the shadow into the zswap entry in the meantime.
+> > Would this be cleaner / more generic if it's done within the
+> > swapcache? We can always move it to vswap later as needed.
+>
+> What do you mean by "within the swap cache"? The swap table slot that
+> used to hold the shadow now carries the swap cache folio, so we can't
+> really store it there. I guess we can tinker with the folio's fields?
+> Not sure if that's cleaner though...
 
-PAGEMAP_SCAN's write-protect path needed the same downgrade, so
-softleaf_migration_mkreadable() was added to leafops.h for it. Let's use
-it in change_protection() too. Each site still handles the soft-dirty
-and uffd bits itself as before. hugetlb_change_protection() only looked
-up the folio for this choice, so its local goes away.
-
-The other places that choose between readable exclusive and readable
-migration entries, such as try_to_migrate_one() and
-__split_huge_pmd_locked(), carry over the exclusive state of the page or
-of the old entry rather than downgrade a writable one, so they are left
-alone.
-
-No functional change intended.
-
-Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- mm/huge_memory.c | 7 +------
- mm/hugetlb.c     | 8 +-------
- mm/mprotect.c    | 7 +------
- 3 files changed, 3 insertions(+), 19 deletions(-)
-
-diff --git a/mm/huge_memory.c b/mm/huge_memory.c
-index 4fc888ddfb69..ce028838bdba 100644
---- a/mm/huge_memory.c
-+++ b/mm/huge_memory.c
-@@ -2704,16 +2704,11 @@ static void change_non_present_huge_pmd(struct mm_struct *mm,
- 
- 	VM_WARN_ON(!pmd_is_valid_softleaf(*pmd));
- 	if (softleaf_is_migration_write(entry)) {
--		const struct folio *folio = softleaf_to_folio(entry);
--
- 		/*
- 		 * A protection check is difficult so
- 		 * just be safe and disable write
- 		 */
--		if (folio_test_anon(folio))
--			entry = make_readable_exclusive_migration_entry(swp_offset(entry));
--		else
--			entry = make_readable_migration_entry(swp_offset(entry));
-+		entry = softleaf_migration_mkreadable(entry);
- 		newpmd = softleaf_to_pmd(entry);
- 		if (pmd_swp_soft_dirty(*pmd))
- 			newpmd = pmd_swp_mksoft_dirty(newpmd);
-diff --git a/mm/hugetlb.c b/mm/hugetlb.c
-index 367c93f851d5..f1e0ed41af09 100644
---- a/mm/hugetlb.c
-+++ b/mm/hugetlb.c
-@@ -6831,16 +6831,10 @@ long hugetlb_change_protection(struct vm_area_struct *vma,
- 		if (unlikely(softleaf_is_hwpoison(entry))) {
- 			/* Nothing to do. */
- 		} else if (unlikely(softleaf_is_migration(entry))) {
--			struct folio *folio = softleaf_to_folio(entry);
- 			pte_t newpte = pte;
- 
- 			if (softleaf_is_migration_write(entry)) {
--				if (folio_test_anon(folio))
--					entry = make_readable_exclusive_migration_entry(
--								swp_offset(entry));
--				else
--					entry = make_readable_migration_entry(
--								swp_offset(entry));
-+				entry = softleaf_migration_mkreadable(entry);
- 				newpte = swp_entry_to_pte(entry);
- 				pages++;
- 			}
-diff --git a/mm/mprotect.c b/mm/mprotect.c
-index ef4e7188e24d..e1c4f8fca4e8 100644
---- a/mm/mprotect.c
-+++ b/mm/mprotect.c
-@@ -221,16 +221,11 @@ static long change_softleaf_pte(struct vm_area_struct *vma,
- 	pte_t newpte;
- 
- 	if (softleaf_is_migration_write(entry)) {
--		const struct folio *folio = softleaf_to_folio(entry);
--
- 		/*
- 		 * A protection check is difficult so
- 		 * just be safe and disable write
- 		 */
--		if (folio_test_anon(folio))
--			entry = make_readable_exclusive_migration_entry(swp_offset(entry));
--		else
--			entry = make_readable_migration_entry(swp_offset(entry));
-+		entry = softleaf_migration_mkreadable(entry);
- 		newpte = swp_entry_to_pte(entry);
- 		if (pte_swp_soft_dirty(oldpte))
- 			newpte = pte_swp_mksoft_dirty(newpte);
-
-base-commit: 4bffe3da0065e60f45a0b96f7460e5e7f7d2b63a
--- 
-2.56.1
-
+Hmm yeah.. I honestly wonder if we should table this (patch 3
+specifically) until vswap lands. More motivation for landing vswap :P
