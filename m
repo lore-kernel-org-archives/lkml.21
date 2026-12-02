@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206163;
-	b=ihJjqyUg+b4Fzq0usai/VB0LzHXRl2UmqFMlG9/K3OG2Go4WOBaSoZJoLE242D49CvUO
-	 4SfY6X4JBz3KpvALKzkGix5NzQGFVHeiNvaE9GxgCS8OTF6vod8Y8n4O7tEW0A8JvryOq
-	 bkJb3l1iw6k+O9lEGaV5G6Y8ehWiV8hhp0h4KAsD6Jh9N5TQHLi0f5mGkosi2EcClFvyH
-	 TmJ+/TUxyB/O1Uv7e2+PM80lEMQd9dTIUpx8a/z2mKTbqoYge4nMpibiae4+4K3PVjGvo
-	 7TAeeo3VYwZgDakLRG4JwxTAXN3q85q/bIFIMQrkfGZsckYQqwFM2Jgeb2EVT/eAzEw==
+	t=1796206166;
+	b=I1x97tlSjjBY6h+SffLJCIb7lDO5Yg6I5JA2Efj9+7iPGHJlVNve0bEh7uwlidLc8VRr
+	 Aobbu8HOzQzYoupjOIQohyuiJ+iORyB9LTfJOF0vqt7YhhEzmaeB9oSf9ltgyl0lcalPy
+	 fCPQOPMmVrg13rlees+IRhKSjqGqcxFmhseJfPKd1UfJyK95Ph6IK6bC/OxdeaGyDaIJf
+	 PGf6pQJRtjCnOBIX1yEvL44uyoKd58IMhSuNt/f9ly5Z42ph9wj0WNJ6sWfLrXysEA0tS
+	 6BsovZjMwdFgDSusXmn8umDxlVDh9a0dBIGCs0gNO7Vw9v2lEg7KGfeK8L90X5NLcMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206163;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206166;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zJqOaaKbzJ36tgo7bXApWTOu4MFK/dN4umE17yZgREU=;
-	b=1YHr3MsBB2jwpBlF5hvqnJX+lgFi2iVC17u/+Mk5JBij9NbZOtPyfB8Ch9NdYbLquiXA
-	 EmWaZY7ALKZuUhQEXYHO40Ue8h5nXUcks7xuMifX9ilEaUa5t5LNKcthEvbvov4qf3M24
-	 c33bltj/0jY9QJfxbibG8hd6jFnifCx2GOAUJGbbmJvxA5mhTD9Zp6Awwr0rTgoAJJkcV
-	 +yd+2vu9wyVT2vJmtrjQk/JI+geAkjW91ARm8MTaSKr6wdWpIoyTDZ+S1a7kDa4VUSG1X
-	 Bue08yMZCr1a9BtI7fWb9IZtotRh8tv3EInA/jLV8AU6AwHn6V4MTDnJTeFadvbn2IQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=iZOwwMj86VpS8N/Qwq08PlBIcB2Qoyq2wz7u+yfKCoE=;
+	b=ZRN5FoAPCxkxdML24bAMrTBO61oLIHYy0R1KKdsxikYpS6gYdWV+302AnNNUaYjVN6v5
+	 Alueu5zUqHSqCq8QfF1s3WNYEHw6kH4A/N8+Av8d+SRhSOff1P3taT/Kp4IbqyZ9BIwzw
+	 N6HVZ2KpRRtZBnc9B0eE5IDorzdK2EXcEgrmJ5LBve2JJNFpNB55x3E2LqGUc3Dk6Z9Z3
+	 TZYkfcL9f2NeRJ1tRc3Z8VYLsDwyibMilaAcAphKsyi5cDfTO9BDA1MJkG2rN6z9UH7qE
+	 XyZ5HEKkB7dShEWTnm2LUaNaK4rYvDqZQGuS1nrN+CRpP8/llG0rgL+KiYWJZtcXEDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmkDWBRO;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SprGQykH;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A45D606A33E
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:09:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A45D606A33E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CF9D606A6B3
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:09:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CF9D606A6B3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cmkDWBRO
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386c336eab8so10428172eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:09:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SprGQykH
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386c4d2e2ccso13391142eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:09:26 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206162; x=1796810962; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zJqOaaKbzJ36tgo7bXApWTOu4MFK/dN4umE17yZgREU=;
-        b=cmkDWBRORrqrj4dgYCLnHTw6+ILdWQctiF+cQHsUfpLmWDPae02JNrZ7nwsLx2/Vjf
-         KzQFKunf6w5ejGWXX+K9piUnL1ysmUUybQ+UCq+Y4EuSPqnNVCJj1GuWZOdqAd/hzyW0
-         /pkT7g8wx9W2OE8r3WisL01NSWNSbqOZH2/XjjPaxAqNNMz2qBmriyv9JoRie7R97Med
-         7qQiknxWQ/6SFcEtvS8wopn8rEt9Gx0+70kgDRbFoastE5B51r8nmsS7url2qC7Ao4VM
-         Ts8Ih1karTA5ZbYbZM0NCUmO+VLp0Yg7bSmfU4d3Ul6TXegWUUdljhd7RBbJLpPvcVah
-         422Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206162; x=1796810962;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796206166; x=1796810966; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zJqOaaKbzJ36tgo7bXApWTOu4MFK/dN4umE17yZgREU=;
-        b=NPN2NBD9O1Zji5ISWFbmNo9lsKxgBiXPEYuXZde9hIWGr5d4d3YjEEAWwo2beDM2BH
-         MGPUgCxYvzUF36j+I6ePv8PBwsGwwsT0tWJZhhOM/qnW6i6eqJwhNoTZKy5KUWiUEtQC
-         3sO7YtYBX1NNPLZhDbpjKGICNPNbwQSeXHiQK5HDlNidWm/NLN/pnu5XRw6e9ZX/Nq11
-         tLQmGT6nP8C2egAPga3n4n1gD2/v/Fr7jTa1+N6NXk1olBleP8rTCJvMlR1r9X/zX238
-         5lGMco5LAHEpu4ConTqyPPX3pX96wBYJLRWiUcVp8vGxdAZ2rkeFZPImeoQbMduxX9NT
-         gXcg==
-X-Forwarded-Encrypted: i=1; AL+hErHNS3nyQym+0BdOQcdpaPQYVQGcr+aLBhsVuR4cyBtAYmEiwzq7frvnEHELuV3FceCJDeJBcl6TcbxlHzY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/X9EETgMR84l+y4o8I7h0kY6fDWegmS+hjNTP+a3bqgJkK6W6P
-	fUSebYrqnyL2oTauwBFHV75vI+o1hsZjLaJlITb7b1PoBrE4KPuOk6s=
-X-Gm-Gg: AZFdTZeUGBVjVcTD2ZlJbj4HigUqBZPEogCp/QGEN9HEQgouFtEAxYFM/mwD7usNHv4
-	2xFYuhRnE1eOzLsJu82JWfD2T0WHZFzGcvC3cCRNNUW6TQhRMAOaIcqEjj67eLirkWAeBRa9lSl
-	/i3n3I/kDHr5KdbB83VH3YoQqHAB2cEHe01Gz2KmgaDpXv92kKI8VL+z0hzjffgy7FNaz31SuFm
-	kVaFNwL42pyP8NJ1J0NfseQyQ5N33IediuKtC5PyR5TNZnbGKJ1QHd4dh5s9kNOyKypXMdDtn3h
-	lChDK/FNvC55eir6/oiLhmRtf5yi4loh8erbdWwwCs8Z2muDwp1Ovhm0paNkjvD7tpEj2w7JPeQ
-	ae0jBd0t5Q0W86dSl5zBd8JX6t88Mpzo9IXdRHgJ+dYVreMTYjtCRcJgIZ/21FUiDiQhVE/4ddY
-	u+SJX8BqNaGnI3bEfqb57ZFPoExmYZnH4kkztPhjwPFHkZSNXVjjtShvpQTqdJwD0WqKPwFPMsh
-	hg/j+NqEF75aDx9rPbWBLpbj0Lxpgq+Ix36GxDAnKxmYsH82Isl9QdZpsKQyOpMYJzDBKnNfpTN
-	O0VtEa930tKopB3Ahyaa42GdNL6FNJ5Y7XKlRg5WXdp1N/xszwIw3CxVJn0PL3xminF7JJ5mkkK
-	a2cSAniNjd70YJA==
-X-Received: by 2002:a05:7301:5098:b0:381:5fe2:a079 with SMTP id 5a478bee46e88-3856c6b010amr39485767eec.1.1796206162416;
-        Wed, 02 Dec 2026 02:09:22 -0800 (PST)
+        bh=iZOwwMj86VpS8N/Qwq08PlBIcB2Qoyq2wz7u+yfKCoE=;
+        b=SprGQykHEV+QWSty3goFpUaGK77p1sTy6MtuwOBPA9xk8Tx8dFemn87RbaX511urD1
+         iLwPZV98yXsoiEXrD11FHBN2W7ansSHU9BqkF+wCi4QqRiwhMITynQCIj0n/lhCm57la
+         IZsKymsqeNeOt24jNSbQ9IbI8TyNuzJZg2DlVw4dxp1lXqUrEnQwZbldBX8zRIcuVzKg
+         N9fk4ABVqJdpFXGeU4bTwRcpIlENHFEbMO4ar85SYnKRKuXh6/gv0DiGEZL0GbOzo/Rc
+         e/QMNKtzEJ4Hq7whG6tgejpDGQNCK5SYMYS4GIgJ3Tk2ZqHxLMACSwbBZakBdVWhDz8s
+         aq7g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206166; x=1796810966;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=iZOwwMj86VpS8N/Qwq08PlBIcB2Qoyq2wz7u+yfKCoE=;
+        b=T35JiTIEjcvXlXpws7W8g16xq89NkGqROqAxSWhJyUfQ4UT1cNIVLnq+sGfg1f7A7T
+         CX+LFWsHRcys2O1VtZj5M2J0tOH5TX3bJwfDDfzpuUACeCKgEigXlHgXFLIBweXw+gKG
+         4OUFiuEhbsb6fOXVSGAnfR1EEamPF10bscgRGfPtUclA9xz/cYqFX0XVSE9WjUH2jI8a
+         P1FrJtpXj15C74Fui3DdxJyNY6EMMIKGEO9+jzDOUsnMHBmMqvd5PENuRrwAL24N7DGy
+         m3M6GtW6BALSWr4w4OwXynKtrB0gnuUHNqfQoqzfftnQYmMPmQ/u5g9o0wPLElNjnKxb
+         wMHQ==
+X-Forwarded-Encrypted: i=1; AL+hErF5Dxv5Ig4iB/0Q+mA+BZyWFyKcPkhgqA+NJgxgGYNfthMc8eu8hpUORRkDAGi9B9SBKtuFvllC6aUditc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Daum8b2R6xqWm+o9TYsQ7cQ2hvlLskm0nRdXwG01JNqiIeC9C
+	JLY/tJ537lT683KXMKtXmkL/OIiq1Y4vc05tU6Fh4fKYI1SmA5xBdq4=
+X-Gm-Gg: AZFdTZcItDcBIpq1I39GJzcghmYXfivJA9sZOIm+qh3r/FpoDgm20xHqqz9LIG7FVWS
+	8UAX7W6nTH8Z8DQ+6s6cR/+gocKIPyILUwa3RukSIUjSsWHexZbe//ULKSWoaWqAWbC09LaCGgw
+	Dc33U/2WULHvw4W39zMuGbINRbENYuSIFRAjpFKrBrpBJ2d/Lxu3zxuel6SdlpmWjGj9g3u9nI+
+	DUVMwnxEK/P3pLIFN3+GxMfugXQfJ68HbYz/nz8O0jO4zBxXhC9peMZBUoalHdUxTYyVq7FV/8o
+	QtDRDlWTS6IIDACZ+AyVFJFTuAiFss0xDQU6uIDaeo9mr8LJMiGyU3ZgwSRl+O+zZVPNCLMEPc9
+	zUxiC2IpAaES2gjfE2CPhRwzLuZ32qQiTcq7+dwr/ntKkXi7WOOU/iYDWuQhvSfM8Z6GdJ0I1Ff
+	VF6cqpOuq4FX/OR4jrmAsiNSBV5Tj6yM+w72Ok6+Kz9Tog+QSlOT46N8q7h1Qmf4HAonW61IewJ
+	1EyhaUAJcsthH6LX9pz5w2T1+s+WyqvkYjrTKK6Jib5OjEhVu/mI4QwCuDo419t20Ek1Gyvpd01
+	A+nWmLNXy6Wws4gee1T5iy/LzjzitOx5kVSDb3Pzvw9kvlCY15zsXViQHlpdrM8rKq8z
+X-Received: by 2002:a05:7300:c00c:10b0:387:2fe5:907b with SMTP id 5a478bee46e88-3872fe590bcmr2581586eec.21.1796206165597;
+        Wed, 02 Dec 2026 02:09:25 -0800 (PST)
 Received: from localhost.localdomain ([2406:3003:2002:639c:cd04:33e8:ca6f:ad5e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm134764015eec.5.2026.12.02.02.09.19
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm134764015eec.5.2026.12.02.02.09.22
         (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 02:09:21 -0800 (PST)
+        Wed, 02 Dec 2026 02:09:25 -0800 (PST)
 From: Yige Jiang <yigejiang86@gmail.com>
 To: Suzuki K Poulose <suzuki.poulose@arm.com>,
 	Alexander Shishkin <alexander.shishkin@linux.intel.com>
@@ -88,10 +88,12 @@ Cc: Yige Jiang <yigejiang86@gmail.com>,
 	coresight@lists.linaro.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 0/3] coresight: Fix fwnode reference leaks on probe failure
-Date: Wed,  2 Dec 2026 18:09:17 +0800
-Message-ID: <20261202-coresight-fwnode-v3-0-0a96d911fa55@gmail.com>
+Subject: [PATCH v3 1/3] coresight: tpdm: Fix fwnode reference leak on probe failure
+Date: Wed,  2 Dec 2026 18:09:18 +0800
+Message-ID: <20261202-coresight-fwnode-v3-1-0a96d911fa55@gmail.com>
 X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261202-coresight-fwnode-v3-0-0a96d911fa55@gmail.com>
+References: <20261202-coresight-fwnode-v3-0-0a96d911fa55@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,38 +105,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The CoreSight core releases the destination fwnode references acquired
-during platform data lookup when registration fails or the device is
-unregistered. Move the lookups in TPDM, TNOC and TPDA after the other
-probe steps that can fail. TNOC and TPDA also return the trace IDs they
-allocated if lookup or registration fails.
+coresight_get_platform_data() takes a reference to the destination
+firmware node of each output connection. The core drops those references
+on registration failure or when the device is unregistered. Device
+resource cleanup alone does not release them.
 
-Changes in v3:
-- Group the three patches in one thread following James Clark's feedback.
-  No code changes from v2.
-- Review: https://lore.kernel.org/r/b83bfb3d-d654-4b99-8ed5-ddbbf90fa6e1@linaro.org
-- v2 was posted as three separate threads:
-  https://lore.kernel.org/r/20261126-coresight-v2-58e559131f2f@gmail.com
-  https://lore.kernel.org/r/20261126-coresight-v2-9e483a5f35a7@gmail.com
-  https://lore.kernel.org/r/20261126-coresight-v2-e1077abdea61@gmail.com
+tpdm_probe() can return before registration if driver data allocation,
+MMIO mapping, dataset setup or device name allocation fails. Move the
+platform data lookup after these steps so every successful lookup
+reaches coresight_register().
 
-Changes in v2:
-- Rebase the TPDM fix on the CoreSight next tree.
-- Add separate TNOC and TPDA fixes following the review of v1.
-- v1: https://lore.kernel.org/all/rc-b1-20261110-vc-178-2d9055f946c8@gmail.com/
+Static analysis flagged the TPDM error paths.
 
-Testing on the v2 code: the baseline and patched TPDM, TNOC and TPDA
-objects built on arm64 with GCC 14.2.0 and W=1, without warnings.
-No hardware or runtime tests were performed.
-
-Yige Jiang (3):
-  coresight: tpdm: Fix fwnode reference leak on probe failure
-  coresight: tnoc: Fix fwnode reference leak on probe failure
-  coresight: tpda: Fix fwnode reference leak on probe failure
-
- drivers/hwtracing/coresight/coresight-tnoc.c | 22 +++++++++++++--------
- drivers/hwtracing/coresight/coresight-tpda.c | 29 ++++++++++++++++++----------
+Fixes: b3c71626a933 ("Coresight: Add coresight TPDM source driver")
+Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
+---
  drivers/hwtracing/coresight/coresight-tpdm.c | 11 ++++++-----
- 3 files changed, 39 insertions(+), 23 deletions(-)
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/hwtracing/coresight/coresight-tpdm.c b/drivers/hwtracing/coresight/coresight-tpdm.c
+index 8464edbba2d45efa5ba041dae70149a946c20465..f4b879bfca1a153f50012757e1b078605fa87944 100644
+--- a/drivers/hwtracing/coresight/coresight-tpdm.c
++++ b/drivers/hwtracing/coresight/coresight-tpdm.c
+@@ -1408,11 +1408,6 @@ static int tpdm_probe(struct device *dev, struct resource *res)
+ 	struct coresight_desc desc = { 0 };
+ 	int ret;
+ 
+-	pdata = coresight_get_platform_data(dev);
+-	if (IS_ERR(pdata))
+-		return PTR_ERR(pdata);
+-	dev->platform_data = pdata;
+-
+ 	/* driver data*/
+ 	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
+ 	if (!drvdata)
+@@ -1448,6 +1443,12 @@ static int tpdm_probe(struct device *dev, struct resource *res)
+ 	desc.name = coresight_alloc_device_name("tpdm", dev);
+ 	if (!desc.name)
+ 		return -ENOMEM;
++
++	pdata = coresight_get_platform_data(dev);
++	if (IS_ERR(pdata))
++		return PTR_ERR(pdata);
++	dev->platform_data = pdata;
++
+ 	desc.type = CORESIGHT_DEV_TYPE_SOURCE;
+ 	desc.subtype.source_subtype = CORESIGHT_DEV_SUBTYPE_SOURCE_TPDM;
+ 	desc.ops = &tpdm_cs_ops;
 
 base-commit: b7d7462c7f973b65de511db6bebb99fb29946ed8
