@@ -1,52 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796252100;
-	b=3/OxLrk1tugx71c7SFhgxFsx8+QmDbHhskH/965chhoD4ZijuT9QYOBYVrV2lwTzWN9o
-	 EsXZTfVF4zs2+AnNRhrSSwtwjS/w+sOfctMVC7dE9pMnbD2dN8zvAYbddybB2TPMP20xU
-	 VbFomMm/jdk4u+oVW1aZJaomj4t0HWOeBc1BMnHmV0emiVKq/joG3Ek9/V95g7dl+fq6u
-	 OwJaRLkr1Pgm9KmkDr5FBkU/y3cUWHthcIzZ1a63WL4/l3W3wfm1VcB1R7n4srXz7xMdq
-	 TPfqog+G1N4rvq5Yr3gad904fLDt8xx2ECSeHUFZw+ozHeuRnmJehTdQFZesTmqKSIg==
+	t=1796252108;
+	b=l8W5HqXdP7FMcMBMt6l9unSeoki27MrhtgoehUwZuCZJMzI6rRAKmnR7zctNmcUJuw87
+	 BvXZG7zve0yFmBdOyDpOVY2o/zSjA+Iy5RYKCqnyhZqbjILj5NY7CP+mbnXfG/jCQQfk7
+	 0eJn9QIVOB3KFj3QOGYBfhoVpAsvEHadtzEjtVbOpSqWHgOOP4bC+bpzHR6nqne8chcY1
+	 QTybyqFhgCpC6KAweu3LxdONg1G1QJ/PtkxyXy4Y18FzsF96FgXN0SUWFCSlMBlQwlnoP
+	 ViVGsP0jC6pWEhhdejZXKNWbYkjPrhtRaGA3eE48N0RzEF6IS+LtrhrYI9rQ4ewY1hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796252100;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hhgn6+c5OLT1aBVV9yGo0o0bTWp+0dXh9z4gvZcUQQE=;
-	b=Jvu9xWBoOBbdVAj95WJGCUvQMOePYhkeeHQ3ujF3YUkQ3YcI7dEurJ/Sh79fov1p8Rr8
-	 0IXgTKNkMwLDw+T4d5w4jGvTu1+62q0x/gyBztlGv+85+z6gCUpSMbz8erVO7piOMf7hP
-	 wRRqn7++Sd4ndl92slKoZXutyLYBVifZX1DDIYs92WgLyP225LcfF+pQthOBnkFejDUos
-	 oNuYrIGQ4pcBKCZHDy4QS62W/lKtwPIVCZwrX8tAWs6eH7VsDf1R76dtqcG1jHzsHa9w5
-	 6vzn1FiBQlJOuwQsQJdp4G6w/LTk1OFcCviDM4EUF/Dg3W2Ji20HqwvibHwDJCPfDAw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796252108;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:Auto-Submitted:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	b=GIcL7v5AW/2PlMdu/TSqsYQ8x9DkBCRxnNAEsgJL7gHBXJ/LGahGmSMaQz6Rx+iNjhIJ
+	 lLzMmG/EUrF73p1aUwsYsphfooYqCq8wrq8LqSAYEj2lW/EL/uGlqFGyI/glYUkbmH2qk
+	 CPlBAe36nrYkEztx1cowmob7GYUWN93ZKntHSnVD9QLqpP1alZQNTfeKvxURTFPp8zdIt
+	 A6OVnttIQ+lbp2QEZUGCY6hvLsNKEtLJrR999jbyEcDD14OBYSVrxifkMzgYbahCOFgos
+	 HNyWqifQySGR00TQ+VErlRaEWx2lM0zL9yGXMVY5TPguQFR0oo6g/4rHhDi/6xVRM3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgpsJ+SW;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OW4a+G51;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52009606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:55:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 396B8606A322;
+	Wed,  2 Dec 2026 22:55:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HgpsJ+SW
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 54D151F00893;
-	Wed,  2 Dec 2026 22:54:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OW4a+G51
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B0151F00897;
+	Wed,  2 Dec 2026 22:55:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796252099;
-	bh=hhgn6+c5OLT1aBVV9yGo0o0bTWp+0dXh9z4gvZcUQQE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=HgpsJ+SWs9ebI7U7RydphZFN97v1pJLIQdT62oiRPvUkZLxZcbUGI8bb5klcRhFDH
-	 ypBW+d5N7Rj+WYHgOEi6I2hWdLzkuxuqA7huWydVZlo9D64C6QurWLplXTrcmVq1nU
-	 mY9/VQh8z0Yxx5XdZ4vQKGtfMUtI4/WYlnHR4/PxR2jrJK5a7RvSPa8EDNcAJaT9/d
-	 CskMyCTQDuhMRO8U8cnXb8RkKu1Aahyug89u5BntVbog1YjtmUhI5MahCLJaC0hpG9
-	 0eKv+2vre9FlWQ6JsTxe3PRpvgDe7WRPcuQL4GbPdlWJlUK/6vs3t7/ObTQtOgESy9
-	 bCNt6DNV6j6DQ==
-Date: Wed, 2 Dec 2026 14:54:57 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Zhao Gongyi <zhaogongyi@bytedance.com>
-Cc: peterz@infradead.org, tglx@kernel.org, mingo@redhat.com, bp@alien8.de, 
-	dave.hansen@linux.intel.com, x86@kernel.org, hpa@zytor.com, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/unwind/orc: Read the CS slot without KASAN checking
-Message-ID: <axChL0Zz1JvUSIGf@jpoimboe>
-References: <20261130125820.37165-1-zhaogongyi@bytedance.com>
+	s=k20260515; t=1796252108;
+	bh=oj2zs7YpNjut+Fle9NDI2/nVbuq1xcuWOh/20pAlrQ0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=OW4a+G51g4a5x6v/6ewAR+bVi4079PoQwdqe+HGOfMOiqHb8tq6kZoejyuzY8VmyO
+	 cdOprN7kwNcvX/uDjGMlI5HgI0uDm/smzznr5LyPqIPCUaFfkHMQM3COw++0gzzNHU
+	 vt3FrK0t65XfcwjPEvgfJASuIAuSbw7M3kVe1aQaBEJ+Bz9RzObhZttQOSmlDnNvVN
+	 sF+ly1ONIarrXsW+j4tj+azLnAIhF7tb4ccrvrz6peXSTk2imryH/qqB4q6E/70kR6
+	 MXS4ihkoEthIaCTZItGxnRh6LyeYmdeKg3TWsQPPoEYgFPU9JaYij//1tXglExmbHb
+	 hlbalcvNbFonQ==
+From: netdev-bot+sinfo@kernel.org
+To: Florian Fainelli <f.fainelli@gmail.com>
+Cc: netdev@vger.kernel.org, Andrew Lunn <andrew+netdev@lunn.ch>,
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>,
+ Jijie Shao <shaojijie@huawei.com>, Simon Horman <horms@kernel.org>,
+ Runyu Xiao <runyu.xiao@seu.edu.cn>, David Yang <mmyangfl@gmail.com>,
+ Herbert Valerio Riedel <hvr@gnu.org>, Danny Kukawka <danny.kukawka@bisect.de>,
+ Mugunthan V N <mugunthanvnm@ti.com>,
+ Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
+ linux-kernel@vger.kernel.org, Manuel Lauss <manuel.lauss@gmail.com>
+Subject: Re: [PATCH net v5 00/10] net: au1000: Bug fixes
+Date: Wed, 02 Dec 2026 22:55:06 +0000
+Message-ID: <179625210658.3305.5241814955438861041@kernel.org>
+In-Reply-To: <20261202224957.3043478-1-f.fainelli@gmail.com>
+References: <20261202224957.3043478-1-f.fainelli@gmail.com>
+Auto-Submitted: auto-generated
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,70 +69,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261130125820.37165-1-zhaogongyi@bytedance.com>
 
-On Mon, Nov 30, 2026 at 08:58:20PM +0800, Zhao Gongyi wrote:
-> The end-of-stack check in unwind_next_frame() calls user_mode(), leaving
-> the recovered CS read instrumented by KASAN. Commit e504e74cc3a2
-> ("x86/unwind/orc: Disable KASAN checking in the ORC unwinder, part 2")
-> converted other recovered register reads to READ_ONCE_NOCHECK(), but
-> left this read unchanged. Best-effort unwinding can visit poisoned slots
-> within a valid stack range.
-> 
-> Reading /proc/<pid>/stack has reported a two-byte stack-out-of-bounds
-> read at this check:
-> 
->   BUG: KASAN: stack-out-of-bounds in user_mode [inline]
->   unwind_next_frame
->   arch_stack_walk
->   stack_trace_save_tsk
->   proc_pid_stack
-> 
-> Read the CS slot with READ_ONCE_NOCHECK() as well. Use the word-sized csx
-> member to satisfy the macro's size requirement, and test its low two bits
-> to preserve the x86-64 user_mode() predicate. The existing stack range
-> checks remain in place.
-> 
-> Fixes: ee9f8fce9964 ("x86/unwind: Add the ORC unwinder")
-> Signed-off-by: Zhao Gongyi <zhaogongyi@bytedance.com>
-> Link: https://syzkaller.appspot.com/bug?extid=d081d4f4ee906c359975
-> ---
-> Testing:
-> - Built baseline and patched unwind_orc.o on d430c96a291a with GCC 12.2,
->   KASAN_GENERIC, KASAN_STACK and UNWINDER_ORC; no compiler diagnostics.
->   Disassembly confirmed the nocheck CS read, NULL check and low-bit test.
-> - Built and booted baseline and patched kernels on 8bf5d77a8edacc under
->   x86-64 QEMU/KVM with identical embedded configs and KASAN stack
->   instrumentation. Five sampled proc-stack dump symbol sequences matched
->   between the two kernels.
-> - In a 300-second QEMU/KVM run per kernel with the same workload (48
->   churn threads, 12 readers), the baseline logged a two-byte KASAN
->   stack-out-of-bounds read in unwind_next_frame() via proc_pid_stack();
->   the patched kernel logged no KASAN report during that run.
-> - The target task and the ORC entry that produced the recovered regs
->   pointer were not captured, so why the read hit a redzone is not
->   diagnosed here.
-> 
->  arch/x86/kernel/unwind_orc.c | 4 ++--
->  1 file changed, 2 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/x86/kernel/unwind_orc.c b/arch/x86/kernel/unwind_orc.c
-> index 6407bc9..8469a25 100644
-> --- a/arch/x86/kernel/unwind_orc.c
-> +++ b/arch/x86/kernel/unwind_orc.c
-> @@ -494,8 +494,8 @@ bool unwind_next_frame(struct unwind_state *state)
->  	/* Don't let modules unload while we're reading their ORC data. */
->  	guard(rcu)();
->  
-> -	/* End-of-stack check for user tasks: */
-> -	if (state->regs && user_mode(state->regs))
-> +	/* End-of-stack check, following the other ORC stack access rules. */
-> +	if (state->regs && (READ_ONCE_NOCHECK(state->regs->csx) & 3))
+Hi!
 
-The fix itself is fine, but the comment is worse, please leave the
-original comment intact.
+This is an automated message. This series looks like a fix, but its
+commit messages seem to be missing some information:
 
+ - How the issue was discovered, e.g. hit in production, hit during
+   development, syzbot report, manual code inspection, LLM or static
+   analysis tool scan.
+
+ - Whether the issue was actually triggered, or is only theoretical
+   (e.g. found by LLM and not proven at runtime). If it was triggered
+   please include the symptoms, like the stack trace or kernel messages.
+
+Please do not repost the series just to address the above. Instead,
+reply to this email with the missing information, so that reviewers
+can take it into account.
+
+*IMPORTANT*: If you do repost (for other reasons) - please include
+the relevant info in the cover letter or commit messages.
 -- 
-Josh
+The evaluation is done by an LLM so it may be wrong, if you think
+that is the case please reply and explain.
