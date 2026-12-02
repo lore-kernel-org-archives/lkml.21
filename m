@@ -1,97 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.10
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.21
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796193570;
-	b=pJjogfpaFDyFwrmC3GUqqhE6EeUTSNkkpMcLu772V8umOW9RQphcDOcg78L+4Dbg2tHx
-	 10tlkG/dz1+XbDPmdkcO5V7GjzM4cispCBQJKg2Oy3HG/fAYmIBTDKt5b48H+mDu5bbfO
-	 KYIjGtgvcwzrf4no+juVY6KlRf/HtqgLWCShpvSbwVe63LRWZMDjUcqecXo6CtUnkxOVw
-	 x/+SaOej78OCXUB3DHXuVY8WldbJ49kMkCOaufXtliN15m85DSSkhx9k3QsnLC8EfC8I6
-	 ZqhDcWA0LMhs7zECwoIBbtcd69Dm9WLY0YzH8eLMZl/flsSPo7ROraCcpXAs9eykj1Q==
+	t=1796193635;
+	b=lrlkAMkwsVT1O5R5TlN8/ovc+vaE48kRJupTCb81Ghc3Ezd084+EhDKihbPafC7jVGRx
+	 RYznFFsEKLtyKGNbHCSimTSS5X1XahuJjW2ulX57jMuY7Vl98yekmGubWGyko/FFGL+/n
+	 7uDB31uAtcUP7S/4I4/V2SqQcNlumM58//hNCknokgLIsLv2N04ltyHmqSOEbhpHf9yBD
+	 aI6gDxpHXivaEEi8Zzs9AqRnR1LHQ8oUqDBe1qc1F2S0ypBKDwRt7a+ZO2ONR3iVMPNIe
+	 GxsBeNpazaPd1dEEEzCB1A51jXcjQ+NzV3CE/pcVklWBXrDiQYN85HUkifQ7v3FT60A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796193570;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796193635;
 	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
+	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
 	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
 	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
 	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=8Fa0vuRE7clAlgA2LcmXWHt+PsGrDsm37tHwPwey7/M=;
-	b=GQ6Gs3tQr5lB+UCx0v10bNg/pp+39vsIM3jNievpAjbC2oON93DMRnfSW5nKn7OnuuTZ
-	 WkPtuRwrE6SphXiosVqkqKTZgPsUnfoQuhcnfrPZAl2+zEJqGPFMjSVoIpJEYG8kva9QI
-	 iO/FwFkmgPxh5GUO2qcICFRptN0kHAltWqzoj7NJhZGua1F5Xbp9UbvfysI1yWbKYcCYW
-	 kYGJke5QhKVq2l7WTx4kRI4SCc4rng6VeZAoVHHCVYyji3QopetQywxizM0v0nnvKBfhb
-	 ntIkXZaGBhZ/hUM21TPlUH64f4mstTedsxwNE00jEVBjZyGrFixluVMVdBmtMmh6n2g==
+	bh=C+kkZYJv/Tq39VtXRSiXuq0/nkkdFmGtTs46gy353hk=;
+	b=Y0mauKBGHHFm/gEark5h278PFMKDD57AHuP5uUlGCgRdA2tdaFax0g5Cnc89POqGjWlw
+	 0a1NLtN3AfEDjFLph212tYtjpcqshIeJrxveVwe5IiLHU7fD0RTALBgFiVKUtJE89GzK7
+	 JXQFPgYUkmgVRMaRw+nbYFn5cxhD9DqyHz1OTNXmQxFquWMv5E8qedD2KjpRH3w3uehVn
+	 wkt6hLYAAgXC3zI3cQPEPqM6z/Cn6t8VxKUlmhp0Y4wGOBNCPgAHEg0Xqg4nSSTfpKLlC
+	 ugr3igHSYqK+pT7lxR43r2IqXwDJYykhsOY/sB2i6p9s0HBodzME/XaDRb71z1Y/ucw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pgPrbNpT;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.10
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011010.outbound.protection.outlook.com [52.101.52.10])
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cadxVRTc;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.21
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010021.outbound.protection.outlook.com [52.101.85.21])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B8F1606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:39:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B8F1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC5C6606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:40:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC5C6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=pgPrbNpT
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cadxVRTc
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=bONyO8LIKuRkeV4cByA9//BpGrmnrUJMNjK71Nzz87JgNEwZNJRULkAhN3GZYR2oLyOVc6wkcCcrri/LwsrcdZLksrPPjlR6XnmiL4sWa4sUZrod/5jNeh1Jma3keV5HqE9a9PYgsAgTE0QZugo9RDSUt1HNZ0iwxLwsHmxyO1VewkK62ubSnVP7VCoGvNDqlVZdSnypQcuXeL089jmhPu9tyU8mS8bpDvWI6KT8HgTIX0EOlVnbsB+Kpal9PkBSUxVXDBnMN14ZAL9J+p7mMWQWwzB9nhu+Y+7F+nfOskheCsrCx/CzCblojH4RBiOVqy+wE3nQ1sw/kTddKfSEew==
+ b=fEoaRgujY0OB4RATvQGL2L6XY9wgYP+o8NnYffw0CNEhDIt7yBeuEmqp+Cym1TGmzDqPYR1lmVG6vF7qup3hJYdIxgnurxkgbcQ2RzM1J4DiirLg8PmIyzJpb4huLEpzXmmedXCJed0Ogkwqld9+NaS5l1NzkXijuv0+33GXIEWTmNjYLxlePisCgXr9s5lcWmPJrgQ+LvW7WNxKarAMiJL7BN9PSL9y2MnNVZCjzb55g2Lx+81jn5a0vOPsRYPKnpAJM9unTwVv/B1MnO9RdYxgsvKBuq+wkdoSpYa/FblI/T5vhE3ewTSA9D3x4Qg8WulLQqJDTSKdLN2nn1FoOw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=8Fa0vuRE7clAlgA2LcmXWHt+PsGrDsm37tHwPwey7/M=;
- b=YCUbfhfst8bD/rUusCgOSqiWrDUax2fQwIoGjpxzYdkp0Goyg3i7NkOAixCKBCXmDdt1kqiexmbT6M6WQVp0XsmA9KW6XICLF30ldfMLgcmm/YgvsXARf8hYA3kYV7PmU/k7WRWHX1/RktyLC+p4hhOY3F7mAry+8+7EYklL+CXJFhSFpvVZy/ukmzinTR7e+zyN0VpE5sQKxg0QnOvNxI4uI4c+a3CWkrap/KfuR3vX74JW+FvvT0WPxyZ423+NBrGFqtyUaJKZVf9gWAALjp71DJUaOTjzWbYCd2dcrei7D+qgYAUZsye+WVF24BWEwUtZQ7SuxMDXGBTwL/03Wg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ bh=C+kkZYJv/Tq39VtXRSiXuq0/nkkdFmGtTs46gy353hk=;
+ b=F/y2KqiVgWQAg0ZdTv9dkgsg2F1EDEE0R1l0k+s7VEQZSA6w+DhxQm7up8zXkZuEr95V9r7JW7dJrJ9wXy6dSGe3caO9cTColo8mMETsMXvSYweEDsqOLKSjQ8tr06x1CH30lCyf91y1NwEyO9Up1BKTqdUcktZYvbS1xfXzFqRbU4B/fQfDQ2uvx8J2ql9pq5j8i21UbcBJ5yjSaxa5d07hUpTZVG7z4MCJI1P3ZOXC3/a/GIdLPfUjTN6HuI08OfiEt2ubo5kQ5wTmGfIGL6EDElPpBC3dFH0U0Otv8uZO934yHHnoiCF0w+KNmL6lXx38lKZZZbAf64252i52vQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=8Fa0vuRE7clAlgA2LcmXWHt+PsGrDsm37tHwPwey7/M=;
- b=pgPrbNpTkTtdun45K47IQ0KOJXBvQbtqTJoTA6p7qbhVpFbNS9PI9NfHSc/m3j82IEA94XpsR9ODguvR81ifSsxEa/HVkTJxSJk89uZKhqHKKLyFmctBxWmvIAaS/97Ba0Jt0+6uuYnLUdrpHmvM+l9Wl0n209zF3UKr4ZQFuc4=
-Received: from BL3PEPF0000021D.NAMP221.PROD.OUTLOOK.COM
- (2603:10b6:20f:fc04::63a) by CH0PR12MB8529.namprd12.prod.outlook.com
- (2603:10b6:610:18d::5) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.12; Wed, 2 Dec
- 2026 06:39:23 +0000
-Received: from BL6PEPF0006C3DF.namprd02.prod.outlook.com
- (2603:10b6:20f:fc04::a0a) by BL3PEPF0000021D.outlook.office365.com
- (2603:10b6:20f:fc04::63a) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.11 via Frontend Transport; Wed, 2
- Dec 2026 06:39:23 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- BL6PEPF0006C3DF.mail.protection.outlook.com (10.167.249.234) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 06:39:23 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 00:39:23 -0600
-Received: from [10.136.42.27] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 00:39:15 -0600
-Message-ID: <40553a43-a60a-45c0-bc36-68f6df72d33a@amd.com>
-Date: Wed, 2 Dec 2026 12:09:09 +0530
+ bh=C+kkZYJv/Tq39VtXRSiXuq0/nkkdFmGtTs46gy353hk=;
+ b=cadxVRTcSykprj6kMES677QIooYWCmEJn+wtHFhs3rxIJ0DZp8Or8p+uJr10j9T2TfqCHPHN/dnI2Gsqxex/61fFbvQGOsnbv8eMyGXaU7nZyFOlzo+hkhACGr4xDrAG1jmqGSf2m9O5/gx8BDi4D+MoUqSkMbpg4GJDmi0ct5Xss1QjOtETsDLhDWLI71GsfXPkmslZumOTahHMCJ+3NO+g4goAgDlbAGAteE/g/Vl4GeHWy6+FZ9piS4SsBa6CI9l169AbEXQYH1xy/XKJyAcPZX2BfTEfDCPtYKJaRp7FhZnYquPFfGlFIcfqXyfWEMvjhysFNj1iuM2QL3jZWg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com (2603:10b6:8:ce::10) by
+ CH3PR12MB8548.namprd12.prod.outlook.com (2603:10b6:610:165::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 06:40:29 +0000
+Received: from DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa]) by DS0PR12MB6413.namprd12.prod.outlook.com
+ ([fe80::e82a:6673:4142:37fa%5]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 06:40:29 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 15:40:25 +0900
+Message-Id: <DNA1I02AUXVG.K5N004AKVIPB@nvidia.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>, "Zhi Wang"
+ <zhiw@nvidia.com>, <nova-gpu@lists.linux.dev>,
+ <dri-devel@lists.freedesktop.org>, <linux-kernel@vger.kernel.org>,
+ "dri-devel" <dri-devel-bounces@lists.freedesktop.org>
+Subject: Re: [PATCH 11/14] gpu: nova-core: falcon: select the BAR2 engine ID
+ for framebuffer DMA
+From: "Eliot Courtney" <ecourtney@nvidia.com>
+To: "Alexandre Courbot" <acourbot@nvidia.com>, "Eliot Courtney"
+ <ecourtney@nvidia.com>
+X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
+References: <20261130-falcon-v1-0-cb94f87b5674@nvidia.com>
+ <20261130-falcon-v1-11-cb94f87b5674@nvidia.com>
+ <DN9GSKM18HPE.36D9QF5TUJHN2@nvidia.com>
+In-Reply-To: <DN9GSKM18HPE.36D9QF5TUJHN2@nvidia.com>
+X-ClientProxiedBy: TYCP286CA0284.JPNP286.PROD.OUTLOOK.COM
+ (2603:1096:400:3c9::15) To DS0PR12MB6413.namprd12.prod.outlook.com
+ (2603:10b6:8:ce::10)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,124 +106,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v34 08/14] sched/proxy: Invoke migrate_task_rq() on
- proxy-migration
-To: John Stultz <jstultz@google.com>, LKML <linux-kernel@vger.kernel.org>
-CC: Yu-Ting Tseng <yutingtseng@google.com>, Peter Zijlstra
-	<peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, Thomas Gleixner
-	<tglx@linutronix.de>, Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
-	<vincent.guittot@linaro.org>, Valentin Schneider <vschneid@redhat.com>,
-	Suleiman Souhlal <suleiman@google.com>, Andrea Righi <arighi@nvidia.com>,
-	Johannes Weiner <hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt
-	<rostedt@goodmis.org>, Zimuzo Ezeozue <zezeozue@google.com>, Waiman Long
-	<longman@redhat.com>, Boqun Feng <boqun.feng@gmail.com>, "Paul E. McKenney"
-	<paulmck@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Qais Yousef
-	<qyousef@layalina.io>, Xuewen Yan <xuewen.yan94@gmail.com>, kuyo chang
-	<kuyo.chang@mediatek.com>, hupu <hupu.gm@gmail.com>, Zhan Xusheng
-	<zhanxusheng@xiaomi.com>, "zhidao su (Xiaomi)" <soolaugust@gmail.com>, Hui Su
-	<sh_def@163.com>, "Shubhang Kaushik (Ampere)" <sh@gentwo.org>,
-	<kernel-team@android.com>
-References: <20261202035248.1210026-1-jstultz@google.com>
- <20261202035248.1210026-9-jstultz@google.com>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <20261202035248.1210026-9-jstultz@google.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL6PEPF0006C3DF:EE_|CH0PR12MB8529:EE_
-X-MS-Office365-Filtering-Correlation-Id: 730a487d-1a10-4e2d-b5c6-08df503f00ad
+X-MS-TrafficTypeDiagnostic: DS0PR12MB6413:EE_|CH3PR12MB8548:EE_
+X-MS-Office365-Filtering-Correlation-Id: de9ea416-d9b3-43cc-101b-08df503f279c
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|1800799024|23010399003|4143699003|11063799006|261009223027099003|22082099003|18002099003|56012099006|261022075727099003|10067099003|261026121527099003;
+	BCL:0;ARA:13230040|376014|23010399003|366016|10070799003|1800799024|10067099003|56012099006|11063799006|261021123027099003|261021121427099003|261009223027099003|261102123227099003|261026121527099003|18002099003|22082099003|4143699003;
 X-Microsoft-Antispam-Message-Info:
-	kXxYTblEvT8JYxqYTAubBsC5L8ZyfOWzqhyS3kT0OnRuxv9DXZfbn9LjVrJ3CkhMnfvoSLMZXtu6OX6P/HuklBHo3yEelQKgcKtrZGCyYwRmDgqRikKuPIQ/rSMJTR8m11BeSjLw9aTaKmSmP7P+4I64wEssFEKhJ+OAhiMug26dNLThZuGWu3n0XDMxQ2Qup6qRDYPPaQGUDvSAlfZHJ8txal5FbLqLEyusQvEK4nsTnMwrbI+1pahw5LFhyGSRXBj+uvKGLij//sddl/7ucNB5Ic3YM6gMLBnXP7DQZfgp8sXfdk+/+C00P6DY5tsQXHRLGIpL9xMPPqPig2l0yJTtX2TG93K2RKll8ziGGPvX/95ZPv7XNUxfbdI6Lusx2iepqa46JmoE2+hkteDM7/3o+cfVdQLIjOs3hBleXCSokPRX5y1GlAVTAPP7zfaU0pbiR1dZRRjDpBWxsVopXXv/CDRcBy+eG50gtg9M+XH3ToOjjiuqXHWuuCZH2LTA0I0S2oUTjVfXQE3Ik0363+Eixda8wGBQgfgM8bJ5HHq+ennwBsJPfOCsoaJEQ4QzOoUuxAC/+t6ptmp/qjtVrOYvciSNCgGK5BtQXYmq8NH0vkfWsIuivxFrVZ6VWDuDUdiR/8982xZFPY+X3yuXi0zolFaZVvr8ii6Wz/nGUViNpuebUauGPGGnky8xGAWTHXzVsWWAXQo/bY1WQrjblA==
+	gg66aSw/vVSdP4z8oUcBOIVqbxgDzXpnHu+oyRgwJMI7mjMeHWOdNe7Pv3M04U/Ap5OvyLU3kujsjr+UOUiiMSjeb7Aejdd7fOerMP84Btc7rd6V17ZCGjAyMDRDipVXdVJ87Ze1JLzv2wzP9jnf4kud74mViIUF/ARor+vcdP/F4Uy7514PGs7oKxeO71vZid/POQSW3fIEtiWzo9BBcM27dRAc+b5cSl/HBr5pFh9JZiPtkAEO2q2wUfurDQP5w+GZyvmYNVZmOImegOfuw6mKw5HkObzZ2o7cgkjHz5bbAB6GzFP0DvKra93aU+nQZyrdkzoSYNiKhq1YBDq23A6TX2l69a1qG6FIDKJUP0180egQL0Eck7PwXYn6kEK8DPND36AWfdtSkZsNt9Q/xyQfax6agabXgQyeu7oS72Ua+pkebTOdKIhEQuzrmhJAAeuHyA/qRd+7Ar5hclEF00AhRgz0YGBhWn34leJ6UsohJmHtxU0hAXk0VQHeyQfx5VDFBI7CpPjya1M6mEzU+aX3R13v0yoiYz6MuXOoZqUb4tDuKe8kQC3QHJqPr39aQZHkbOUkaPXV8jqnhJDAWkfCBJwjTsUhblwJz8j16uthZ/pTzZMJMpgoaPjzIQIS91ODVlc+h1ILr8lcMSV7qbfGXFaINkwmyrF9HFRCrcw=
 X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(1800799024)(23010399003)(4143699003)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(261022075727099003)(10067099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB6413.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(23010399003)(366016)(10070799003)(1800799024)(10067099003)(56012099006)(11063799006)(261021123027099003)(261021121427099003)(261009223027099003)(261102123227099003)(261026121527099003)(18002099003)(22082099003)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
 X-MS-Exchange-AntiSpam-MessageData-0:
-	KVSMVNmwzecTxoAhzLJYMd0gx7wxVYXCEwn/Kh8LYXWcu0wc5kwZD6l0iCUppy3Fb9rk69MDw+HnD5fIPl2ZfyDdhoVWJ/K8eeXGZAOzSRGyxVHnrW6yWh4og7WBQu1JaVjr2niXs9DzMX7H2WXv9NId5msgWcwWGEJClU7KeZQ0mbD5cf8zu7ho6bDDu0943RgWZhcI3ublMVodSg7J851hYojNXYF2Fp2ie0H+lAmBD5Y93vf+QJZMbwEcsBrmbrEsuRZWdvxeyHpO4Lwwv3/b+W/g/Z3mUIWPIcgjqcWO7v14PCd5cElFIOxHSQTIRSibNhG0UbTnZ5iPvxh+kRed9FK2JZ+GsfSgvJf/4dw7zC+xF/uoAmWHOgr6m7rRKXrkiEj0+Lopk7h5vugUjcFfPrBAqpCenJvqyEUy1B1Rg+ZNCxYnjEVCbpQ3jQNk
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:39:23.4015
+	=?utf-8?B?RmQ1ZnNVMFBPeEhUa2pZSFJlS2xWK093TnB2RHpKTzJiOUE5b1JqN1FuNUFp?=
+ =?utf-8?B?UVdCaUo0aTFyRXVadzYvNXBMdzBWeUw1a1NkWG80MWgxcE12MnJDelJDNzJ4?=
+ =?utf-8?B?eHFkVncrc2hOejE0TndQZkM5MDdQNWZ6djFCd1kzOHJXTkxNMkRTaS80U25i?=
+ =?utf-8?B?QXVYVzhMSDR1QUxQWnV1blRBcFMzZGtPRlM3aVhBbktFTXZqS05wL05jeEd0?=
+ =?utf-8?B?anlGN01teTQ3cW5jZEt5Y203RmdqbkFUR0lBdnNYenJtcllvckg2SU1vMm9D?=
+ =?utf-8?B?bmxseWZmT2lsVXJURzVrWGtwcGNQMWxQR1dId00zVUFBYWt3bTM0ekhhcHAw?=
+ =?utf-8?B?dlJ4MXQxZGFNejlBZTh3MGFIYk8rTFN2SE5vc0wvNXp0S2Y3bTM5TnN3eHBv?=
+ =?utf-8?B?OWlhaGoyOGROVDdLbHphejFNSUFoSU05NHBNZ2VQaDNCRDM1VzVjSEJJRkxD?=
+ =?utf-8?B?VmhqbnYvMmI5b25nVWk2RHJjK2o3WGFIemliYlRpUTB6aEs3aC8wUXlqZG4r?=
+ =?utf-8?B?S2RrOGUzdGdxdEdYM3Z2blZxVk5PSXRveDZpeDhYdDBEdXU1ZVhQbXg1aDRY?=
+ =?utf-8?B?M2FNSXRWVFgxT3VUY1VWUUYvbUlnR3lVTGpsNTV2Z0NxOG5UdExoRmgwOXNP?=
+ =?utf-8?B?L25zTU0zRnBqNVB5OVJiRjlNMENRNjRHdm9uYXRsVlFYWDBQMWlIbG1wV0xL?=
+ =?utf-8?B?OXVsSkI2dTh1L0Z5ZXBSNmZBMXlUK0lkQlNrcE5MUk05Ym12MmhtbGxLTDVo?=
+ =?utf-8?B?M01MNU9wWEZlaEwyRmt6M0Vua2pTNkI3Ukg2ek9ub2VOSVQxOEJzUXVlcTQv?=
+ =?utf-8?B?RUJCek83TmlmMHN6eCtVVlVrazUwZURlNTh5WlBranFXVTh2L09ydzRCYSs1?=
+ =?utf-8?B?dTNIeW9XbUduN1VxNVdBT1VnMG9wMngyQXVUcUFDMHl5Z1NxR1lLSDdNVDFh?=
+ =?utf-8?B?VUludmZKZGF3cjVzc25RcWV4Y0hZYW9vY2huRE54M2YxcThIYWNJcHl0eUFw?=
+ =?utf-8?B?WVBGNnNLVWVhTVlENXNyL21vTW45dEVSVzhuaVdjai9IcUFmRGd4dE0zTCtL?=
+ =?utf-8?B?MHIwUVRvT2tGU0xGZDV2K0FnUmdQZUY2dTRramhtK3FNbWwxazJpMkhHaGk1?=
+ =?utf-8?B?aE9FbW1wckRyQmE5QlJmdjlkNzd4eEJiNHI5SlJkL0JxTXRhcTVLWmhTN3pC?=
+ =?utf-8?B?TGUxTnRaNHYxdE4vWTBxdlY4akhybHJ0SU5UZ2hwYVh5WnFQTTJJRHk3aWlW?=
+ =?utf-8?B?L2x4RVZJMmVyOTMvSHhNY3BKQVVTbHNiUmtGNFBtaUhMWHVFR0tNQUlvZ3Ar?=
+ =?utf-8?B?TDJLOWtqTHBEQWxZYlFwZzFWeDZUdnZncVZiR2ZrQmJqUWN5by92MElzZmxC?=
+ =?utf-8?B?M1ZDVTVIajBrR2hROG5qUkVZTmlaT1pkeU1aWGM0QjNMSGYyMVgyUElIa0Fk?=
+ =?utf-8?B?L3ZTOFg1WlB0WU1DRVR6L0Y4UnJhYm16TW51SmREVXVDcFJiUFFyV3FQWU5U?=
+ =?utf-8?B?cU5tdGFpWE9VTzNoZTc0YmVEU21KOXhjUDRqN3RDVWJvcnJncjBsUmtXNGtm?=
+ =?utf-8?B?MVdIRFJRcjdOZEhQNzhVVG9sd09hR0pRd0s5N2R5MDdaQ1hHMUNRTlkrT3pt?=
+ =?utf-8?B?L09jUk9qdWlBdEdUSTl4VnE4dUxnQ0ZpUVpyNWZOb3VWVGs1WWc4aVBLWWFh?=
+ =?utf-8?B?V1VoL0EzUEUvU3U2K2RDT3lWYnNJSmhXcjRtRlhuWHlnOC93Y1IzUG9MaUY4?=
+ =?utf-8?B?UGxYSVY5OTZaalo3VU5rSCtzM1I2aTZGd2xyTnBmaVU1eHJyc2hueEdacFpv?=
+ =?utf-8?B?cjVRa3hTQU5xWGorODdmUnpLMWRsN2dmTG1VZEFlaG1zb0xKMHFaeUZOS3di?=
+ =?utf-8?B?NWtQZUVMbkpUSi94c2F3UjEwdWwrbnZGV3hTUzNHUlZOVFYzYnh2cUd2UTA2?=
+ =?utf-8?B?QWROUnNmM3pXaDFUWnMxRDQ0UG1yN0M0ODZTMkpnS2dKc0N2NXRCSk9YWEZo?=
+ =?utf-8?B?ZmVSZlQ3UXhtWEFPYVFMeTFLTWM1Z1puTEN6Q1o0OSs1VVQ4UDdaUWczRGRO?=
+ =?utf-8?B?ZmsxTFBFWnFpbDU3YSsyY2hFSkQ2UG9GZ1NaYW9ObzJiYi9sTTVyeDFNTlBy?=
+ =?utf-8?B?TFRxampxbWl3NTJxVWdsRGFOdFBsOHNuSzdXRXBsb3lwL3N6blE3dEI4YkNs?=
+ =?utf-8?B?dmpzZytGRkNOSXB2cnRJcGhCV0thTnhLdkp0UGNCMGhDdUlZWEVJQXhQVXZq?=
+ =?utf-8?B?cGhoc29tYVpLUks0ZmF2d2hSQzRWUGxJTnJjV0JKZ3FkeXphVWRHNDB2Z3lF?=
+ =?utf-8?B?Z2Y4NXdMaVlSVEFCdzN2MHg4N3Rod2E0MGtqd1cvRVNSTnZ3cGRqSWUvc095?=
+ =?utf-8?Q?ZcFzB/ORMv77X0Z+0g5DZMnb20nZ0limkGEEbl8aBJlT2?=
+X-MS-Exchange-AntiSpam-MessageData-1: bfbszzaNRO5pQg==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: de9ea416-d9b3-43cc-101b-08df503f279c
+X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB6413.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:40:28.9914
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 730a487d-1a10-4e2d-b5c6-08df503f00ad
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BL6PEPF0006C3DF.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR12MB8529
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: tGLIkweDV4naLjUwVdBG9ehGlE/rFpEmBTpPbqq3qC3rKGkq7jMxFJvQjFO6Yd84QucY+Ls6PYR8hAObgr6yZA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8548
 
-Hello John,
+On Tue Dec 1, 2026 at 11:26 PM JST, Alexandre Courbot wrote:
+> On Mon Nov 30, 2026 at 6:28 PM JST, Eliot Courtney wrote:
+>> From: John Hubbard <jhubbard@nvidia.com>
+>>
+>> When Open RM loads a binary from the framebuffer into a falcon by DMA,
+>> it selects BAR2 as the MMU engine ID of the transfer, in the falcon's
+>> FBIF_TRANSCFG register. Nova-core's definition of the register has no
+>> field for the engine ID, so the DMA transfer code has no way to select
+>> one.
+>>
+>> Add the field, and select the BAR2 engine ID for a DMA transfer whose
+>> source is the framebuffer.
+>>
+>> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
+>> [ecourtney: match on `FalconSegmentSource`, which replaced `FalconDmaSou=
+rce`]
+>> [ecourtney: set TRANSCFG target and engine ID together in one `match`]
+>> Signed-off-by: Eliot Courtney <ecourtney@nvidia.com>
+>> ---
+>>  drivers/gpu/nova-core/falcon.rs | 37 ++++++++++++++++++++++++++--------=
+---
+>>  drivers/gpu/nova-core/regs.rs   |  2 ++
+>>  2 files changed, 28 insertions(+), 11 deletions(-)
+>>
+>> diff --git a/drivers/gpu/nova-core/falcon.rs b/drivers/gpu/nova-core/fal=
+con.rs
+>> index 0a375394f71a..fe6a84509d09 100644
+>> --- a/drivers/gpu/nova-core/falcon.rs
+>> +++ b/drivers/gpu/nova-core/falcon.rs
+>> @@ -160,6 +160,19 @@ pub(crate) enum FalconFbifMemType with From<Bounded=
+<u32, 1>> {
+>>      }
+>>  }
+>> =20
+>> +bounded_enum! {
+>> +    /// MMU engine ID under which the falcon's FBIF issues a DMA transf=
+er.
+>> +    ///
+>> +    /// A kernel driver should select `Bar2Fn0`. (Only GPU firmware sel=
+ects `Own`.)
+>
+> This says that the kernel driver should always select `Bar2Fn0`...
+>
+>> +    #[derive(Debug, Copy, Clone)]
+>> +    pub(crate) enum FalconFbifEngineIdFlag with From<Bounded<u32, 1>> {
+>> +        /// The engine ID of PCI function 0's BAR2.
+>> +        Bar2Fn0 =3D 0,
+>> +        /// The falcon's own engine ID.
+>> +        Own =3D 1,
+>> +    }
+>> +}
+>> +
+>>  const PFALCON_REGION_SIZE: usize =3D SZ_4K;
+>>  const PFALCON2_REGION_SIZE: usize =3D SZ_4K;
+>> =20
+>> @@ -434,19 +447,13 @@ fn dma_wr(
+>>          // Declare `dma_obj` here so it lives long enough for transfers=
+ to
+>>          // complete.
+>>          let dma_obj;
+>> -        let (dma_base, fbif_target, len) =3D match src {
+>> +        let (dma_base, len) =3D match src {
+>>              FalconSegmentSource::Sysmem(data) =3D> {
+>>                  dma_obj =3D self.dma_stage(data, src_offset)?;
+>> =20
+>> -                (
+>> -                    dma_obj.dma_address(),
+>> -                    FalconFbifTarget::CoherentSysmem,
+>> -                    u32::try_from(data.len())?,
+>> -                )
+>> -            }
+>> -            FalconSegmentSource::Framebuffer { base, len } =3D> {
+>> -                (base, FalconFbifTarget::LocalFb, len)
+>> +                (dma_obj.dma_address(), u32::try_from(data.len())?)
+>>              }
+>> +            FalconSegmentSource::Framebuffer { base, len } =3D> (base, =
+len),
+>>          };
+>> =20
+>>          // DMA transfers can only be done in units of 256 bytes. Comput=
+e how many such transfers we
+>> @@ -480,8 +487,16 @@ fn dma_wr(
+>> =20
+>>          self.pfalcon
+>>              .update(regs::NV_PFALCON_FBIF_TRANSCFG::at(0), |v| {
+>> -                v.with_target(fbif_target)
+>> -                    .with_mem_type(FalconFbifMemType::Physical)
+>> +                let v =3D v.with_mem_type(FalconFbifMemType::Physical);
+>> +
+>> +                match src {
+>> +                    FalconSegmentSource::Sysmem(_) =3D> {
+>> +                        v.with_target(FalconFbifTarget::CoherentSysmem)
+>> +                    }
+>> +                    FalconSegmentSource::Framebuffer { .. } =3D> v
+>> +                        .with_target(FalconFbifTarget::LocalFb)
+>> +                        .with_engine_id_flag(FalconFbifEngineIdFlag::Ba=
+r2Fn0),
+>
+> ... and yet it only selects it for a framebuffer segment source.
+> Shouldn't this be unconditional? Or what justifies this difference?
 
-On 12/2/2026 9:22 AM, John Stultz wrote:
-> diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> index 6a9fec7a26f67..863f4e3a2051f 100644
-> --- a/kernel/sched/core.c
-> +++ b/kernel/sched/core.c
-> @@ -3444,6 +3444,16 @@ void relax_compatible_cpus_allowed_ptr(struct task_struct *p)
->  
->  #ifdef CONFIG_SMP
-
-I think it is more cleaner to take set_task_cpu() out of CONFIG_SMP
-block since UP will just do a redundant __set_task_cpu() ...
-
->  
-> +static void __do_migrate_task_rq(struct task_struct *p, unsigned int new_cpu)
-> +{
-> +	if (task_cpu(p) != new_cpu) {
-> +		if (p->sched_class->migrate_task_rq)
-> +			p->sched_class->migrate_task_rq(p, new_cpu);
-> +		p->se.nr_migrations++;
-> +		perf_event_task_migrate(p);
-> +	}
-> +}
-> +
->  void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
->  {
->  	unsigned int state = READ_ONCE(p->__state);
-> @@ -3493,15 +3503,11 @@ void set_task_cpu(struct task_struct *p, unsigned int new_cpu)
->  
->  	trace_sched_migrate_task(p, new_cpu);
->  
-> -	if (task_cpu(p) != new_cpu) {
-> -		if (p->sched_class->migrate_task_rq)
-> -			p->sched_class->migrate_task_rq(p, new_cpu);
-> -		p->se.nr_migrations++;
-> -		perf_event_task_migrate(p);
-> -	}
-> -
-> +	__do_migrate_task_rq(p, new_cpu);
->  	__set_task_cpu(p, new_cpu);
->  }
-> +#else /* CONFIG_SMP */
-> +static inline void __do_migrate_task_rq(struct task_struct *p, unsigned int new_cpu) {}
->  #endif /* CONFIG_SMP */
->  
->  #ifdef CONFIG_NUMA_BALANCING
-> @@ -6929,6 +6935,7 @@ static inline void proxy_set_task_cpu(struct task_struct *p, int cpu)
->  	 * was previously runnable.
->  	 */
->  	wake_cpu = p->wake_cpu;
-> +	__do_migrate_task_rq(p, cpu);
->  	__set_task_cpu(p, cpu);
-
-... and just convert this to use set_task_cpu().
-
-We get the consistent sched_migrating traces to follow this task
-and if I'm not mistaken, all the checks in set_task_cpu() should
-be safe when called from all the proxy contexts after Andrea's
-fixes the.
-
->  	p->wake_cpu = wake_cpu;
->  }
-
--- 
-Thanks and Regards,
-Prateek
-
+I think you are right and we can set this unconditionally.
