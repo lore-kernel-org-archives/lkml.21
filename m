@@ -1,92 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181396;
-	b=VHY9ZCc2tUD+syFZCZvjV0Oh+7BOIX+CEIKDCjGLKqZheSAVBDmlqUHz7K0phMLJnVfD
-	 Hi9McvuNxN1BiKSrDKeoFAG8eu50vRlFfEuys76ovGrUInnoRy+x22JuG9JivJEDvfbbj
-	 Jc0gqYw0J51nNUO3kLgqTQWKC+8+kzUtTkrnmslH3zTSZKlx93Zw5FmFG/M5d3TsdH8xF
-	 JrUneUa7MfVpxwmT6sh+++dD6GsVEhokUGACtA4i9NU2OtgWFVoNzmwlPL2QgnPSANw+D
-	 fnDh5iwttH7HGQE+GAUOBgGP2hil/Odio9JjNPqJHUSoSl/0MBh13Lo1KDdFaxZysqw==
+	t=1796181411;
+	b=3cL5p7Vc4EZ4n7EJL8MUC+U4laaFt/VMkyKyPrUpsbbS25fpYRQbqNvDb43XobkCxdN/
+	 juF7gkaqrtbwk75MIIRpk10dx6YhwlviVE4OqkE+wYhWyHlTggLnnoPxZfzGkiOkHuTTn
+	 mhGRHlIaOadRPsfnmhSeV++jZUR6kYadVrTDwmcODEO7MdoF/XnHJ3ml2ymNtwHIVI6Xh
+	 W2VnJeSJfmelDyuKvfNnStA7ooaps1tLHVldLQxZJxzWAUApWzpILN/dN3OGQ2c6/qWmS
+	 X0htwfrdneqUlCLvZfwgJLAVQpCKn8gPxh3krohFVyj9FoHeVc2klAe4/qKdVO0cvNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181396;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181411;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0gZjnFlwLNiXwDAD5EDzBZ1+USfRsOPXFxNc1xOO9sI=;
-	b=EG+zpVWhTmM5WPAOY7H33OLkAJKrY74C/jSOuoyyQ+dwCjBhy2mPxEGEaNKSLFNRfAuB
-	 L2Jluxb6QulnPaJ091eeoTTFpRqbgaeqtS7d1juRbXkFMKP7qGSci2vcLFbf6YJDNzBam
-	 Te6sJ3i4XbAUDz0Lf9xEOLzdXJrqUgEotUhMqfDguAAHmknwTcQlBOTK5/P0cpLUX9EBt
-	 +yOiaHBNiKAUuksFD5uqsWvK/EbfORScgG5byTbAmesTt22YCQuPwEmP0OGKBJQBwSPIb
-	 cDSskAMBDJsxmcmd08wN345K2GQEwh5CRQVhWZl5oY4FSRYrMl99MEvf8glWN0z5GiQ==
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+	b=UFkvmEtCPlxFqXT4Rz7KeUGgVSJ3UHjdQOsYRMTNs2SujAkZYZGwXAfGU1zAY9OXEPdi
+	 AznF1v8mIoMnppk/F0Cq1Shc92i982jE+BNLhp3FxKspvTAN41+Ik/S1rktHwhl8n+30K
+	 uEw/HR4SDgFEe6qpxqg5zY8va/VwsghOpJX5PM15Fdz/FbyEu+6lAFRRYkSnBiuYOmw9a
+	 Kf/0/mOm+v2AKetEXZfEhZbl38o5q1L5Ujv/jWqfejXGvNGdAknV5NuFlOZdni7YZhh4H
+	 KHkCI2ulzdUiw6hHESc93KNCOeZgttMXkstxaPLIhLrww4lX+8MoePx1k6K4y2tllMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEyPMR02;
-	arc=none smtp.remote-ip=209.85.221.53
-Received: from mail-wr1-f53.google.com (mail-wr1-f53.google.com [209.85.221.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wbqZRlOm;
+	arc=none smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3629760A2621
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3629760A2621
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 395CD606A336
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:16:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 395CD606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tEyPMR02
-Received: by mail-wr1-f53.google.com with SMTP id ffacd0b85a97d-4a5024b3c28so7539556f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wbqZRlOm
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so63867625e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:16:50 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181394; x=1796786194; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0gZjnFlwLNiXwDAD5EDzBZ1+USfRsOPXFxNc1xOO9sI=;
-        b=tEyPMR0239mHWNaFr+aXXJcD9pvTyyy7ZzYbUVpaAYjfCE40ETuzh+9BaeJHwVVMPm
-         08y8ZsrQHImw26kZzbvaZk/M2NnFQc8baUKZaJPLv9bM7AGOBTJ92u2TJotRPyu6ImX+
-         Suj2RHIhshswguEAgi6O5plVpFcjYLsqAuDR0nuXhhJZFWlylL9GmGm0DoAqQ6zSCnYT
-         jESF3wHES5YMFUZ99a4Nzbml9jZfTRIF9eqnyQiw7C3Jbb47By+tHc0KjLc7hMszckIw
-         i1TELkp4SyvnknLfpcknM8fuPxMjEbUJE0hG/ZkPNr4HamCVGCaeXo7n/YrMHwvbqTJx
-         GWgA==
+        d=gmail.com; s=20260707; t=1796181410; x=1796786210; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+        b=wbqZRlOmGI3Et/7Kde11goBqZoshwgqX+8fTQbLkysREZXL4xsNuVjQxcroAIsWioG
+         UaL1OfZrGCXkNL+w8/jrGBZVmv0HPLED12RitroPe2A31tT1qptBXIu6bwWAG0wtkrQn
+         eSvi74Gc2KVf/0ELZOoQAS0pB0iOd9hw5MtTC43VuGtZ1UrLaL8YPFcM12gI1fp5j92Z
+         sHi1Tx+c5wCPWvYHx8JtlUx/GEMQjubQIbX4t3OHGLrVFEDzgRFFtTSTtkk/vP3V6N52
+         cmzE4ZY3wqviFHheaU0W/GOuo3pN2I3i5eA489rAnSfYvjS8co7XqndaaNM7TV3e4XmP
+         hDeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181394; x=1796786194;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0gZjnFlwLNiXwDAD5EDzBZ1+USfRsOPXFxNc1xOO9sI=;
-        b=sKv+gbN0vSVU0pKwOZoY10IN0u3ZDeHotzzpQ89xtMT01Pm+KgoRh3QNYphHsm+BRE
-         ZuP8ld+AIQSb+DZAeZASmQuL8eG4k18MATFTokbrC5dT353Ays6RSvbpc1BzvrbDONRw
-         BPWqhT1VRDoL4477oYQ6GdDf0Usay+DOHZNQe/q/ibeqJArbPiGSjgdNw3CgMgz/q8Xr
-         nVsHdXJ3V38p3XRmL8FVuCvoD0jraQN+0C+QxMe8mbgA5NF5e2VfZcZuKxSeXHu6NOKD
-         mukPhqxLrlTs3oQ95rLVX6tiDeDsG0SZychlUFhm33gHCS+Tm0qgrdtyNq5SC12eqF3X
-         Hlpg==
-X-Gm-Message-State: APuU4Z8Dyjod3sacsnK/gWoH1TZ+OxIRVs0pR9ckU7/6GKmBbrxCTNIe
-	1jGdWW35O/UsAmJu66sixBFmt190pHOzQkL5Gwm6T4MzRBr+toMYX/0HHsrD4cdeh48CI/YY
-X-Gm-Gg: AZFdTZdnUlz6xzlx6w9jTNfV1iMcxDta6hH11nyVR0kjsOXJzN0gHz5KuWo+77U5PvF
-	FQLBppY21VxUQf+wadp2V/A1Vrk9Q1xHcnQXW4MMPOIkspgF47rTU6i2wTeYH6kom3okBYEWlMT
-	wqpI/IAo3xw79UYD9n8yEcfZMbmEusz9bSuIzqKUT9Yu+lWK9p4oeHgVDAPu4Llur6LjLINpg5H
-	3H89zqRMez9NCLSXETpDt3vSvsR9SPBL7Cnf8JTYy9AcTMxIldlOGDKtSZtG9yTAAoDc8yfhl7k
-	3vjTawJZiV0B1TMekj8J6CDnC1rEQIF964TX+a7HdcP3Aouz0q2Sq60hrWzSNcLJ3OsPZdAjxR3
-	OwqB91JqPsFnRQ3le6rY5d5lGHInBBD53p2vE7kAedaFK0y/LkWKRs47PX4XR7+VSrof9l6yclO
-	o53ZGOBsXyxRDVRJIzNUq9bCgATbM3KJWD/G5gVRIdxz9+zKNzEgPl9EeVClWc1O8w5supFhbQb
-	lxIXZO2TKtsuESycKuyAwrSZmJRTSJI1pJDXj4jruui7LcMNcafejRrT6KpXp/DhJETr2YthY3K
-	5AA4U0VEFsVpBTaA/5uHJspmZMRHnip5onv72Q==
-X-Received: by 2002:a5d:5e01:0:b0:492:2b36:a149 with SMTP id ffacd0b85a97d-4aa59ffe3c1mr89132032f8f.25.1796181394536;
-        Tue, 01 Dec 2026 19:16:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796181410; x=1796786210;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=anbj8MIubAtaiBl0sEyXuUkhPEE+I0s4nxPUThhwesI=;
+        b=KIYKwSy5ke+KcvEmaHWcK+YMAbuHRwX13Oq8KPv44sb9XqQ3j5EqNp+BntIDZmlEdf
+         +3xNlsigPcjFuGvjzKGLX/a4j1CJY/TagHFSwpT5UBFOYm7N8JVMCGA219JemLMLRX1E
+         9RaKTHOYNWt2giAJNY5BtVjio5JtFvJo6JDStF83QIZDEenWnL+omwgaC7m6V3VM9f/y
+         fo0E/iKsJC39YqdBIh4VA7gkj9v3W4Jvs5S9U0W+EZGr6Hs+cHc376MpgeC4muM/y7ZL
+         vKVx2+06o6lTm79F4KT8zV6TeSQPfwQ1YlNtsik/9za0Toh65OQfO1WCXyWPFeWoW5hi
+         8kgQ==
+X-Gm-Message-State: APuU4Z+R5XtBVPU4NDhkW9GTavzQlEyw5Wz3rpjRE8pa2Ba8e8iNva7h
+	WZMFVfN2OJ1swZS1ibKdFTxyTukYWuKmQeQ2OplXwxKCBID3XIO2o1EUVfuzAmUQatJT18Z+
+X-Gm-Gg: AZFdTZePfISIXF1JUJYypusqm+0D7n8y7lmwzawM914sXLNUbENTXmQoe194qDq0JBT
+	9yLRIpPM11c6YDHJHhkjEinIBAlGKXC6zG6Xqiu5vOXvedIK7pHyiKtYQF4GlJ10XG9Nks8ECw+
+	bKvqORsPAGFLYJrNyGZWkKp88lpz/o3QEi3ceSTtfENtk4H+bSfNxsduewYY9bFoRSRp2YN1wu8
+	KyxENMAE1h7cJ1U1TrN67pp5u/0oo05hEO08A1tEAu7xbe8DKkcwnlQMsF5i7rL0M+DoF4yWQ2w
+	hDHsALsUVIIQa5W1EnJr/055wcoRsDM4mp942t5ujlzd93FGZ0PEpkGqFggAM9IgKh0r1nDACQd
+	APtV6HPJIZF80b3oebOf1q2V7hntxLrEBPP29uYBxmqEBhcVLK08MxacWBFifhfShL19xFVosl8
+	GJVD3BtTVUkwojFb7lHCME/YV166eKsNk2pt01TcvLYmfzNij92Z0kYW7HsK6/Nyrmt63YBvTUu
+	mq0GheihcoQ7njT7holq6Qf/VL+SKBvg4GenN2KoTcFa+hCXY/7Uex4MML4xcGmV46P8zgZXFLF
+	z9kUYd+CMpcvm8ZphJi87WUpeIA2CbWLKOITMw==
+X-Received: by 2002:a05:600d:8402:b0:4a3:5a91:5f61 with SMTP id 5b1f17b1804b1-4bb88806287mr629318895e9.14.1796181409549;
+        Tue, 01 Dec 2026 19:16:49 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.16.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.16.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:16:34 -0800 (PST)
+        Tue, 01 Dec 2026 19:16:49 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
-Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	OGAWA Hirofumi <hirofumi@mail.parknet.co.jp>
-Subject: [RFC PATCH v2 22/22] fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size buffer_head arrays
-Date: Wed,  2 Dec 2026 03:15:25 +0000
-Message-ID: <20261202031533.1665444-23-ericcurtin17@gmail.com>
+Cc: Eric Curtin <eric.curtin@docker.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	cgroups@vger.kernel.org,
+	dm-devel@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-block@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-ide@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-mtd@lists.infradead.org,
+	nvdimm@lists.linux.dev,
+	v9fs@lists.linux.dev,
+	virtualization@lists.linux.dev
+Subject: [RFC PATCH v2 00/13] block/storage: Prepare for boot-time page size selection on arm64
+Date: Wed,  2 Dec 2026 03:16:21 +0000
+Message-ID: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,78 +105,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Ryan Roberts <ryan.roberts@arm.com>
+From: Eric Curtin <eric.curtin@docker.com>
 
-MAX_BUF_PER_PAGE is derived from PAGE_SIZE, so with boot-time page size
-selection it cannot be used to size an on-stack array.
+This series is part of the boot-time page size selection work for arm64,
+posted as RFC [1]. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y, PAGE_SIZE,
+PAGE_SHIFT and PAGE_MASK are variables chosen at boot with arm64.pagesize=,
+so code that needs a compile-time constant (array sizes, struct layouts,
+static initialisers, BUILD_BUG_ON(), case labels, #if) has to use the new
+PAGE_SIZE_MIN/PAGE_SIZE_MAX limits or a run-time value instead. For fixed
+page sizes both limits equal PAGE_SIZE, so behaviour should not change.
 
-Add MAX_BUF_PER_PAGE_SIZE_MAX, the value of MAX_BUF_PER_PAGE at
-PAGE_SIZE_MAX, and use it for the bhs[] arrays in fat_alloc_new_dir(),
-fat_add_new_entries(), __fat_alloc_clusters() and fat_free_clusters().
+The patches here convert block, MD, NVMe, SCSI, ATA, MTD and MMC code. They apply on top of the core series
+[1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
+of each other. Patches authored by Ryan Roberts come from his v1 [2],
+updated for v7.4-rc5. The full tree is at:
+  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
 
-No functional change for compile-time page sizes.
+Testing: allmodconfig with the option enabled builds cleanly on arm64
+with all of these applied, and the defconfig kernel boots to userspace
+with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+this series is not otherwise exercised on hardware.
 
-Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
-Signed-off-by: Eric Curtin <eric.curtin@docker.com>
----
- fs/fat/dir.c                | 4 ++--
- fs/fat/fatent.c             | 4 ++--
- include/linux/buffer_head.h | 1 +
- 3 files changed, 5 insertions(+), 4 deletions(-)
+Tool use: these conversions were prepared with an LLM coding assistant
+(opencode with Claude Sonnet), driven by build errors and followed by an
+automated review pass. I have not hand-audited every patch, so please
+review with that in mind and tell me where you would prefer a different
+approach for your subsystem.
 
-diff --git a/fs/fat/dir.c b/fs/fat/dir.c
-index 0cebcaf82426..3923d68153dd 100644
---- a/fs/fat/dir.c
-+++ b/fs/fat/dir.c
-@@ -1184,7 +1184,7 @@ int fat_alloc_new_dir(struct inode *dir, struct timespec64 *ts)
- {
- 	struct super_block *sb = dir->i_sb;
- 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
--	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
-+	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
- 	struct msdos_dir_entry *de;
- 	sector_t blknr;
- 	__le16 date, time;
-@@ -1251,7 +1251,7 @@ static int fat_add_new_entries(struct inode *dir, void *slots, int nr_slots,
- {
- 	struct super_block *sb = dir->i_sb;
- 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
--	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
-+	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
- 	sector_t blknr, start_blknr, last_blknr;
- 	unsigned long size, copy;
- 	int err, i, n, offset, cluster[2];
-diff --git a/fs/fat/fatent.c b/fs/fat/fatent.c
-index 2d10a815a579..1b2d925656fb 100644
---- a/fs/fat/fatent.c
-+++ b/fs/fat/fatent.c
-@@ -510,7 +510,7 @@ static int __fat_alloc_clusters(struct inode *inode, int *cluster, int nr_cluste
- 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
- 	const struct fatent_operations *ops = sbi->fatent_ops;
- 	struct fat_entry fatent, prev_ent;
--	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
-+	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
- 	int i, count, err, nr_bhs, idx_clus;
- 
- 	lock_fat(sbi);
-@@ -616,7 +616,7 @@ int fat_free_clusters(struct inode *inode, int cluster)
- 	struct msdos_sb_info *sbi = MSDOS_SB(sb);
- 	const struct fatent_operations *ops = sbi->fatent_ops;
- 	struct fat_entry fatent;
--	struct buffer_head *bhs[MAX_BUF_PER_PAGE];
-+	struct buffer_head *bhs[MAX_BUF_PER_PAGE_SIZE_MAX];
- 	int i, err, nr_bhs;
- 	int first_cl = cluster, dirty_fsinfo = 0;
- 
-diff --git a/include/linux/buffer_head.h b/include/linux/buffer_head.h
-index f8782b719026..dbf1948950af 100644
---- a/include/linux/buffer_head.h
-+++ b/include/linux/buffer_head.h
-@@ -42,6 +42,7 @@ enum bh_state_bits {
- };
- 
- #define MAX_BUF_PER_PAGE (PAGE_SIZE / 512)
-+#define MAX_BUF_PER_PAGE_SIZE_MAX (PAGE_SIZE_MAX / 512)
- 
- struct page;
- struct buffer_head;
+[1] https://lore.kernel.org/all/20261201015240.1017259-1-ericcurtin17@gmail.com/
+[2] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
+
+Eric Curtin (8):
+  scsi: core: Add dma_boundary_page for page-size DMA boundaries
+  mtd: mtdswap: Initialise mtdswap_ops with a page size variable
+  mmc: mmc_test: Allocate the scratch buffer with the test buffer
+  md: Remove compile-time PAGE_SIZE use in md, dm and bcache
+  zram: Remove PAGE_SIZE use in preprocessor conditionals
+  xen/blkback: Size indirect_pages for the largest page size
+  null_blk: Size the nullb_page bitmap for PAGE_SIZE_MAX
+  drbd: Use PAGE_SHIFT_MIN in preprocessor checks
+
+Ryan Roberts (5):
+  nvme: Check the DSM range buffer against PAGE_SIZE_MIN
+  dm: Initialise swap_bios from the runtime PAGE_SIZE
+  virtio: Handle boot-time PAGE_SIZE in balloon, blk and 9p transport
+  ata: sata_sil24: Use flexible arrays for the command block SGEs
+  mm: Use PAGE_SIZE_MIN/MAX where a compile-time constant is required
+
