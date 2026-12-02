@@ -1,113 +1,137 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=198.175.65.9
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
 	t=1796191775;
-	b=sMmmRLtu3PhZMZkYInFIbeFbp3WdkmqEZ/vjZ89ZpFBfCoXIWZ1vRtvoHb1XziFI6C8x
-	 /rjv32CqSEKuzxbTcttysCd/PQLoVBvjWhwFSdC7mTDr0Y67EGGE2OL+cAPkxlG2HtYBR
-	 fj8SVpUXZ0WYLECBGHi3PJ8qyxFit0O7L7K+6K9WLOle+iLUB0g+3rA1LelZDXOlNr84H
-	 1eMRZOZqkITR0//7XF7s9c2YggO/XwmCJHMdapM+7DEXAlEiWRMhYGjdo+KsZH1OU6zsC
-	 h+U3uHyiyhgSskG7RZqEP4FpIoQInnbmQoQOo6fjEZmdDSMlVDlgn/PCCIJ6t0RztSw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=5ZKX4MR3Os49UWu8T+/EJ7GoTWshQhyjP6UT/kIY34wegFW6mNpeFE61EKV91PZ1dmOb
+	 pvKQOsCpuPgp24dDxYI2UuDRsf6CWYLKYOz4GDstQGNqqrie5TueNcaOdIyCaGET+glIT
+	 1D6rk78PtnsJg+fSQVXzavZAgpcCnJjA3hFFkvco5J9MvffIkDpbZqNEO6l0s+/C49omx
+	 xOnjACePvh8673wY1yPGWq1bQ7YzPdu/Ufxp31Tw84XkaIKF8iEDGIHeRF8XtgCGullXk
+	 BCjgttiSx4qdgbae9fzsW6/O1AY4nQ9UtPjpNgF+XnH8g32rGOsgkWF+kmbv65UwoRQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796191775;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=6VxbtPPCBtGly8Cga0G0FgU3rFDvpr01D7p88cVxt5w=;
-	b=F9m5xkU3qtJRiuvOlBkvW24xDsXXutiaM34cRV1fUuSdH1I5WSXku9rgy62VSPxlBziL
-	 L94FNdQ3sYPFYsud/xyoh2Tq/wewAdMpTc3154HGsOwzHWTuy38ICedz2wfQAMECZ4Kap
-	 ZRT5IRgu65O8s4UuC7Ed2eDz8gbKef4I4NCkSyO7DofH8dxP3o/jT0QDCMZZBVp6faSow
-	 y6O71sorjCiUbbwiHhfxvYEaRjETZlaEyanXq0I5uOu5IE9Ov0CSrvHj1XFbiujXFM76R
-	 lXCMDKfL9ImX3ImXTmNJWI21ID0TGP/0voS1emXWxQrpuxadcBZZxKCvfH5TU0FGHIA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eOftoGmc;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GwmCJ92B;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
+	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
+	 References:Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-LD-Processed:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
+	bh=ZAjPX1iNCyYG72wXb30lbCjxPLOBYD6jCGTBH+edaFM=;
+	b=OFm8AnoGBpKt3SL1XTrILfbwD6LmcI6EkqgS2mbt/WSpiTQSrGm++Cu+0ZM5DKrO0kdp
+	 Jbpfe9Pg3Jzez7RB44paEtnja4nJdsuakQW6VTwm4P8gP2v8ua+IhGw2bOw5dIb8f8ZPj
+	 Ah/4Ni0KlbKLMsfPDai1UiSWp4W5bn2dCkU+3+cWLs4JuU1EAyR5SDryuqAqb+WrZiUDu
+	 VjNiNCoD68e1JgEY0IS+h8rWNAhJpPEG6n1iOY9F0BWClEW6SLsm6OWoW+RFNAMF9kjfw
+	 uiabV7TSfEXWmIjmtzoNma2nbbnrmCxYOTS1OFFzpf2PWPkZ/2ysGqgzrkr1Mw/Uj3w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bklRYDhu;
+	arc=fail smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F814606A69A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA264606A69C
 	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F814606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA264606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=eOftoGmc;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GwmCJ92B
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22uLJG3302500
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 06:09:33 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	6VxbtPPCBtGly8Cga0G0FgU3rFDvpr01D7p88cVxt5w=; b=eOftoGmcgVT0cBQp
-	sxxNmVFG86o7KCntp3bLgFymIDwQNlkulkeDvNqR5qrk3js5CZ9uDiSnjiQKT/Lb
-	4d+i6Qo/XvxYgRk2NWURTWA7z0KEII/7go/t4NM9jx49h63wzQ7+Ii/AJNgl+2lg
-	wdEnJp5EmUG/DZxqoinl3GodzFr4qxc1lrAd7dgevciZfHi+B1b8FQ7nrdQZVgf3
-	wulR6RxTtbgxeixPeB1vbWq1sRNSnZXMqJvNTF19B7ckH5JSgBGhHyzCCPxhdKPS
-	s4FkvU6hBIKxSaNd7Nl0EzyyEPEJ2O1pkD7AAnn3LljzlJTY8zk0+U8Gnjgodv8I
-	IbbsQw==
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9hytm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:09:33 +0000 (GMT)
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-383ec96a7deso15021138eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:09:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=bklRYDhu
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796191772; x=1796796572; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=6VxbtPPCBtGly8Cga0G0FgU3rFDvpr01D7p88cVxt5w=;
-        b=GwmCJ92B3rvysqCnt7a055qYFji0vylx1iBjRmGmVHTHffOZ4QdQ2inVjw8xeq4e53
-         9yLN1ZEIuh1yfcxlgc3iKlhP6kd/Xj8itpATzEoqH+F3+z9yqoPCXHvp/mUwInNl/Jrz
-         lTiOUkKyoFFRaQSV2/16/2G6preZktjnDL+J+gB7yytP6pAyhpjVoWa8YWwYjmr+YAxn
-         ZCV5msBMGqd9NNhIyy3GdoLD0u9Vamd7hrZm18cTt7GXXxgh75IL2yfuDE46tfzQYmBF
-         2Y4kxZy1KIk1RQW/1pfmWK0dEH5oXyft2qcQHtAM87tRzuCA2/0kcC+FJ3yvCh6NJx27
-         SmYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796191772; x=1796796572;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=6VxbtPPCBtGly8Cga0G0FgU3rFDvpr01D7p88cVxt5w=;
-        b=pOwldelcM3dtgUTyuwcvghpx0T+g4FzSSi35S5073zdxu6GG64zl2AQSG8vkjgaB0L
-         bagSBpLykTfUi+XHNy/KDnyVxUIe1HTn35Za21XZSEM8PcDQxq5wUb6YRZxXzBeLMbM/
-         PzlvDVHFrL+EOcyrtqrXKKKHVnUUNBBsRnbBpjuArajRnNUJcHtgCUory3AP8LhT7e8H
-         t5M2QiPeEXITfLxG3zdyRG6vaChrDlkMkMGy0OMb1rJlFQRPhLCr+cNT99KXYsje4sck
-         gAwYx9jGJ8gbFU6vd8T5Pa0bM6L67rGWDHR9SCH3DVVX0GvEy50O3Xx8W6InJzOEVOzG
-         gEsw==
-X-Forwarded-Encrypted: i=1; AL+hErFYHuT/lJA4gYKLRA4H/ahwkdN1WNt5ug9ameZ+YZ6h/KeX01XHGaba3FayVCNQTenR43rGG3f6Umawpgs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6UU8xDk25/3t2jKkr19tNghDSyFJbQGoUDgC7QWoaocP4EtTz
-	p7NpfqeCHs6YY7FMrQiC/FoH0D26dom8dSno7Z7j2gsAwMuPRFWPFvwyzomjAZ+THKytdcQh1Ft
-	ybCcQTZPJk3ctJ8zfxzHe7KCKXSHRu5KpHVcEUe14iuGUNFPNQxYS/7cytThCME694ig=
-X-Gm-Gg: AZFdTZfK4E5BTUseZCuomrwui+IQsm3B4zN1Jia40Nx3zfcJ2mdzX7UvZzPb5VfyYwp
-	0lzttgifyylDvdki3QI6so6dEpdz25wqReBIINNK6pylUD2EQZv2HQi3/S6y6ilVr0G2XCIHJ/c
-	BjwOqEscV+bILdq28V1Ggv2xtMP7eseTm78wZON4ZZlDqtvy0Meqxy63BZwurbqSEafW9VVeRw/
-	bx3NEDXyRQsoS/o+ppJaVnlhTQWOaS00zWZum5nwEgcHVLSOQBClYyBbvRbkZKcL2UCqEA1WC4j
-	XMvQVJq8TH/2zyt3u2pwFT8FK/p620Vzoi3N9Zg3psRzFdBy+gB1LDA5iiTzmHIMuVUzUddQEoB
-	jDO8Ue9BqA076g5Dtmz55qtVI/sSm/LLo9WIiqR8JAkNJ5WET/TY04yyaLkHPYm17sfv1J/R8Zl
-	BgvuR3QeDWiaCLD8N9qffrUhJY
-X-Received: by 2002:a05:7301:5093:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-386992b3f3bmr34959822eec.38.1796191772357;
-        Tue, 01 Dec 2026 22:09:32 -0800 (PST)
-X-Received: by 2002:a05:7301:5093:b0:36a:31b2:8643 with SMTP id 5a478bee46e88-386992b3f3bmr34959798eec.38.1796191771797;
-        Tue, 01 Dec 2026 22:09:31 -0800 (PST)
-Received: from hu-kangyang-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd46c5sm145065345eec.11.2026.12.01.22.09.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:09:31 -0800 (PST)
-From: Kang Yang <kang.yang@oss.qualcomm.com>
-Date: Tue, 01 Dec 2026 22:09:16 -0800
-Subject: [PATCH ath-next v5 07/12] wifi: ath10k: remove now-unused
- driver_recovery completion
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796191774; x=1827727774;
+  h=date:from:to:cc:subject:message-id:references:
+   content-transfer-encoding:in-reply-to:mime-version;
+  bh=ZAjPX1iNCyYG72wXb30lbCjxPLOBYD6jCGTBH+edaFM=;
+  b=bklRYDhuhND8zbGPGERahFwLDHWlzyuI2n/hsKH7kai/A4Db1Ch6b+da
+   h5pMpKa+2DmYzuwzwsiUdNrCJhq0IAkiExUq4jJvB7Dj8lYo/FBmbW4YE
+   h3RcnJos/+bv235RVSYIYirid2pc5gvQt1XxK8PUIU8M/ABkM64ylyAy8
+   sFLrZ/PH+O8YqfuZX0Yh5uDvF1g3rNOTKwdpsgl7Rt3pvUmEuRqrmNFdc
+   7buuYfkpyeFFX6JevCzlN1jJfk7eC1Xa0cBTlP81NNJ1Y0c8xTSN25Xts
+   UPGpfFJ9JNshl1+g3Ydjzu+UjYyVzVdtuJeVv5jxGMOUq1Z+4M4df64JJ
+   A==;
+X-CSE-ConnectionGUID: O90OIKqWQU2zqZwIWgEoUg==
+X-CSE-MsgGUID: vulaUBxTQOiVdXv3R+36OA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5005999"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5005999"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 22:09:34 -0800
+X-CSE-ConnectionGUID: 6v3XP9QXQG+A6Or3DNP+Ug==
+X-CSE-MsgGUID: qxIviEYuQny8oo/CWSsOeQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13423934"
+Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
+  by orviesa002.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 22:09:33 -0800
+Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
+ fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 22:09:32 -0800
+Received: from fmsedg903.ED.cps.intel.com (10.1.192.145) by
+ FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 22:09:32 -0800
+Received: from BL2PR02CU003.outbound.protection.outlook.com (52.101.52.19) by
+ edgegateway.intel.com (192.55.55.83) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Tue, 1 Dec 2026 22:09:31 -0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=h1U0XBtE91lNKqkp0BUA2t9nKmbRUlHe2JtpY3mLO6kmL9/l61dIpzHwu1K+YNIibq9dup/B7zF+acQIsPlB91x37I1g7wG68UFkcmYz5fxOZFnDzqN5/FpY66LlAQZOyi6xOR+eCItarAvToeLqH4cpbfezbRDgDpEaWLOrAnjSZm2taqOSnhhzjHA42CKwUBOPgk2qSvqOqJgA/skyc5BRUDNJfwz2udq0sQYnksS7uV1XPd29wI0vx9OPhfhc3JxmaZftvwstMzBycT6E5MOkySjbVXU2G8HP2qJWewz2md0BueJZnY6cSsNYprZnKLPlSBP9WHbh+7Ngr/G/gw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=dOlnaonaE8OnU3RCzBLIadL0yKPOJg9Xk5BEuxFb+6Q=;
+ b=PSobPGM5sfXhlRNit847peUJ0IHtwOFPYO2AQiimZNv1PcAy5O+u0LKI9lZaT2Jm+gThtTRN4Y6eKTJaQMyxeqTZBy963g1KWnp1R1wHqWGHxxYWgc+xc2WliycQs0/pmCu8UHW4sHM/UQ7psPsnnXLQ9FWE0RoQBjpuj1zgWZ7SiKcksDw2Z3k5eYo3X1C8Az89hcXxFnlLVvanRECwjZsc+xlZMmJebpL6TBzwyeJfCv09aldNxitWmqEPt99EVT8sBR5N6ZwESAV+xUVAe4f8MrhLjfF+LgiFbVA0e/lVTo69jTaJl8g+vQu5JT9vSoVU2t8Zz2z+pJxH1rOy0g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
+ dkim=pass header.d=intel.com; arc=none
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=intel.com;
+Received: from MN2PR11MB4677.namprd11.prod.outlook.com (2603:10b6:208:24e::23)
+ by CH0PR11MB5236.namprd11.prod.outlook.com (2603:10b6:610:e3::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 06:09:22 +0000
+Received: from MN2PR11MB4677.namprd11.prod.outlook.com
+ ([fe80::5b69:f9a9:3a17:ceb9]) by MN2PR11MB4677.namprd11.prod.outlook.com
+ ([fe80::5b69:f9a9:3a17:ceb9%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 06:09:22 +0000
+Date: Tue, 1 Dec 2026 22:09:18 -0800
+From: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+To: Matthew Brost <matthew.brost@intel.com>
+CC: <intel-xe@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+	Carlos Santa <carlos.santa@intel.com>, Ryan Neph <ryanneph@google.com>,
+	Natalie Vock <nat@pixelcluster.dev>, Arun Pravin
+	<arunpravin.paneerselvam@amd.com>, Matthew Auld <matthew.auld@intel.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+	<mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	<linux-kernel@vger.kernel.org>, Thomas =?iso-8859-1?Q?Hellstr=F6m?=
+	<thomas.hellstrom@linux.intel.com>
+Subject: Re: [PATCH v4 06/33] drm/ttm: Add fault injection for
+ beneficial-order allocation failures
+Message-ID: <aw-2DkFaklS8HylQ@nvishwa1-desk>
+References: <20261201234915.3305331-1-matthew.brost@intel.com>
+ <20261201234915.3305331-7-matthew.brost@intel.com>
+Content-Type: text/plain; charset=iso-8859-1; format=flowed
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261201234915.3305331-7-matthew.brost@intel.com>
+X-ClientProxiedBy: SJ0PR03CA0002.namprd03.prod.outlook.com
+ (2603:10b6:a03:33a::7) To MN2PR11MB4677.namprd11.prod.outlook.com
+ (2603:10b6:208:24e::23)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,141 +141,202 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261201-recovery-v4-v5-7-f980968eec16@oss.qualcomm.com>
-References: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
-In-Reply-To: <20261201-recovery-v4-v5-0-f980968eec16@oss.qualcomm.com>
-To: Jeff Johnson <jjohnson@kernel.org>,
-        Loic Poulain <loic.poulain@oss.qualcomm.com>,
-        Baochen Qiang <baochen.qiang@oss.qualcomm.com>
-Cc: Jeff Johnson <jeff.johnson@oss.qualcomm.com>,
-        linux-wireless@vger.kernel.org, ath10k@lists.infradead.org,
-        linux-kernel@vger.kernel.org, Kang Yang <kang.yang@oss.qualcomm.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796191762; l=3614;
- i=kang.yang@oss.qualcomm.com; s=20260921; h=from:subject:message-id;
- bh=iW277X+oKdHGOWxJ/uDADp/Ua/f9kL0SpOHKT9Ryu2A=;
- b=zly35C6azX6D8IXl0ijmWs8FkcQ4yZbf+Cg9VQ2mnW1SDtLiBcPoJG49/7ScHQG8LK1/mhhqs
- DKxZNnrAz50DU8v+VVgUIxkti5+XxwqWGJXtbn9yHm0AUHyXrYh+DHZ
-X-Developer-Key: i=kang.yang@oss.qualcomm.com; a=ed25519;
- pk=qz684ZqyU2kfjPKl3UVYeUcHg1oCLfFIhi0n3vK+MFk=
-X-Proofpoint-GUID: B1ZxGSe-MGDto6C7gChhxKRuPEwg64nD
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX1sff4z6O/SEd
- 96LyzVZ0z4KLxBqif0CqFN2e/TkEt9sd0SIz2N1e4PEk4K/zrf4QzHx65Zd2GqROTgN4xbGUvKX
- Rj7MWLWg79i5XxbOA99jvtzoKTITmMM=
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0fb61d cx=c_pps
- a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=HZkGnB099KwaTsmUmn8A:9 a=QEXdDO2ut3YA:10
- a=bBxd6f-gb0O0v-kibOvt:22
-X-Proofpoint-ORIG-GUID: B1ZxGSe-MGDto6C7gChhxKRuPEwg64nD
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX7RaGTxs9UEuj
- 0CNRyEapWb81ybO866IHR8lBYLvu1qQL7EpSCRd4c+6jsppUv2NPWodBepcIbNYm+UYuRuMjVda
- fuWB6m4RQQLxjhs07JqusMKjMuQFMzkrrcjlO1+EcL01ZzQBwmwHGj6D+Dd84fkmqEk+7g5G8m/
- 8LWouNKIYi2j0RS/j/Ow/A/My3wh+qsXZF/XWdUdBVJpno3sZZINoG1m3qQ/OOGdzsOUWvvneCf
- npi4qhkuDCYqhGkXrbKjg2PsqBXG3kO+6+skOj8j+L9NeO7TwU3QzEHtL+yjvW3ZHCum9L7VqQp
- KHfM1FWiy8rX+O/Jbtki5ptkduxmnker/UspW9Vcl4ap0Sna9SYW5Q27827tZ/P0LhKW0SqCHr/
- ReMX8V9v8lk+wfWFgLGdHNslYiN6rVl0VpvFznUF+HcU/jtO9BZMD7NbZeimy2goZ11k9MQQLAK
- Bb+bNIz/tBDhyRy0kYg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
- malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020024
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN2PR11MB4677:EE_|CH0PR11MB5236:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1a79eab7-8b54-45be-0efc-08df503acee7
+X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|1800799024|376014|7416014|23010399003|22082099003|10067099003|56012099006|261026140227099003|261026121527099003|261022105027099003|261021121427099003|261021123027099003|261102123227099003|261028144727099003|261009223327099003|261009221227099003|261009220027099003|261009223027099003|261009221727099003|11063799006|4143699003|18002099003|6133799003;
+X-Microsoft-Antispam-Message-Info: M8oU6gebseiNrZsxa2eGpJxNH814wLJ9UssrkQxNyPCKL1RQx7v1q1NYZDyQTWAp34bkruMM2FEyAhiAWiQVqsoDu+Xmh61CkIgj87HDMyw9IMNxK/I5Hy5e/HhqeEMuAAnxCnwUcNfUTOGpPYujk6xUONBdu/LznbxH+JdofHA9MdP4VlS5Id5WdO3UPc5wdYtUFCT4yZ8sHDxV5VPBDSTJY2geK+Agr7GBN4NvuljTQgfj/NlOtaazdpiXsQZIR+ILl51q/SM3G7w3wZJmCw8Zgz7enDcZGpovZYvcQe7BxO4EHFWsBBQ5Z/zMViu9Fy/J4P8HgWKbLUjguyWwjTueqfRCEIV0Wr+4SHRAW3ENCcuQS6GOnf1RFE8l7Mh7CS1njndw3bVUWEqkmj4xVfnaTwXBLk26uK4s+sKyEp+NcWyFFJM9xzH+wv0Gz0R7ntvPR4qiA785Dd5953HzY4+t9V+D099YzMyv0PleEqN+zqgT38akdfTaxL2MSkMcVzHeFWIMsZbQjyME3sP7aqdyemxXTIF1OKHmAaQC412BUX5tUc39yBKTFczplKKuG8AP1OdEJiqq4Qev7OFK49c+gJyQwyIw22XiTD/ODOtOqcAg9pEtZA7XfZFt93Kiw8uLMb0ZfY0OGIPyupeoW3o0tfOzeXz8+b8NofoPhC4=
+X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN2PR11MB4677.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(7416014)(23010399003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261026121527099003)(261022105027099003)(261021121427099003)(261021123027099003)(261102123227099003)(261028144727099003)(261009223327099003)(261009221227099003)(261009220027099003)(261009223027099003)(261009221727099003)(11063799006)(4143699003)(18002099003)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0: =?iso-8859-1?Q?dFsc3am9syKYYtzSVsWCVQP7rkMHux2ra/+38gJ3/lnfioWyp+W4S7vYMc?=
+ =?iso-8859-1?Q?BLtsD8tZQkA0sl0Ahdzh6aOk0TYbqKnCwjoEp+/n07FwHYHE9G/HVbewHc?=
+ =?iso-8859-1?Q?U0ZCFrrRrfXnUlyfQL+YnipXm5xk4AeMBxAPjs/zp3g0oE2HMmGaZEblzD?=
+ =?iso-8859-1?Q?pARj1mgvxL0h7NSZhZlOafDRENZG0fc3eroXVIvd0UXo6OBkUFqaXhUSwv?=
+ =?iso-8859-1?Q?HHv8Axi0so9718mn90SEWKsgcWXe00PN5NyXUcxuLSllPWyHfWH4YrdwBc?=
+ =?iso-8859-1?Q?rM4ReN+X5XvPLRGScEiQOA2yJMf9DUDzc/I0l0KHXjXY52r4Fe6PCnhbjy?=
+ =?iso-8859-1?Q?e4cg40XIdBoJQ2wZoNodTwxlGXgH2EQ/BC311EwOUPOw05XLUooRSCiPPO?=
+ =?iso-8859-1?Q?4HP36pv5lumeXwdI3r/+6XYbw33kpey+ixxuhohshuE4P9WsaCeU+/dKB1?=
+ =?iso-8859-1?Q?vwiNtwav7GheNb4MA1UN8Nn7aZpZGoF78i/BR5aDoub3MUwDe/m2jCAZN0?=
+ =?iso-8859-1?Q?3OszHFnzoasN2UoGYmzpk7lTwXrHmsG2+M9Qf8FlNhGYmTxiI1rIFWkMa3?=
+ =?iso-8859-1?Q?3YyVfExlEwTzXpKiSfzhgae2MLefMGWzIP9ucOKsjALwc2hI7HHLjCVWyo?=
+ =?iso-8859-1?Q?u1dx43fTMgx+L58usDpPB5+fcfzlVFJZMxhKomZVZGTM2k9P23mcpbA/wq?=
+ =?iso-8859-1?Q?d+uqkFxtNJZKtNuiALWpL9RPMROcBjwGr47eHDlfdl6QU1RcJSD46Bibb6?=
+ =?iso-8859-1?Q?b9/sCdviY1h+hWe/YhLIg5/ftt1Jsa2RkBMnxM8IcMDj4fp/VlmPtZseB0?=
+ =?iso-8859-1?Q?o4R1vdpHLB6jnSO9EiEZKyjA1wyb1Xvz+cbGswc8YipJahQAKVr/aBFlsd?=
+ =?iso-8859-1?Q?FAgGUhO52GbWD/RcU96THgfLbdQ9i6xhu88Q7K3Hu0dZwT8zQ8DwT/RoXN?=
+ =?iso-8859-1?Q?ht1Lx/zPQ489udmZGphhWN10OM7MEEFq3TwvDEGL7R1NRubDo6Y1wzZHIy?=
+ =?iso-8859-1?Q?KVnkxWqszfhmwYBqxTJgXqSAgzoGd7uCz1QH8GOYZuA6UrrT+3VJkTO21V?=
+ =?iso-8859-1?Q?0ucFZ6xciT1USyqh7A+6OyVv2/LC50geV1KvG3ay095U4A6am1YvnleiJp?=
+ =?iso-8859-1?Q?HTRMnVTo8q1kUaoYNvkgMWf4FWh1rt27j1CFnd6MRRw1s/0Iy99i9AZX6l?=
+ =?iso-8859-1?Q?UG9PQz/Y7/j7MVQa8XeG/EghKIDeGf93O//zfyWKaLopquYBKu7zuYDXgZ?=
+ =?iso-8859-1?Q?PBS0Hfh3CfS32PzHTFRghdU6m5OF5K4atAr+ZiW142WdPe2GTosZ1CnvG/?=
+ =?iso-8859-1?Q?ifc71P96oaGXamvxwJmtcfBRjhjIGWiXH8Dx8QOoJ1kY6uxBDO7CzxDTw2?=
+ =?iso-8859-1?Q?/lQ5Huxahd4iEOShu9bv1lM448qZO0BwxZwRCA50Ryf3EtAlz+vEkh7n3u?=
+ =?iso-8859-1?Q?rsn5bAa+u0IUd9H9mAQagukqI7u3uRim2sZaivzACZLGB2E4rfA9uHdr4T?=
+ =?iso-8859-1?Q?Fg6ZZDnOuHfVviNS4WFZPtmwb/LFjHRQpv2W38n6ahLI9MaM8nLwWACV+t?=
+ =?iso-8859-1?Q?t54hnwnJz9+GxY9GEzSua3r/i0kldiLvbZ3zB+ElwEcJYt4L8RPj7QsOPt?=
+ =?iso-8859-1?Q?Zwy2wPYA6WGj4d4mlO9mEKHzOETKw3qyBVyhD2j5gbcpO0DzzYLiEKVrP+?=
+ =?iso-8859-1?Q?qDUhJOpylK2zBl9IEX5cijEQvEPPhQFePMs5OWrJbSymNOo8LpayjXVeOk?=
+ =?iso-8859-1?Q?JmOKsV3AtU6YuRuf76LAXXSLGVF27kYuNNc6m7vPfg7ZntjG92dzoG1azn?=
+ =?iso-8859-1?Q?6GzveuGLUDHvP9SCtA1tY0uMaLr3fF64X8A0m1snmQuXhkeglaAy?=
+X-Exchange-RoutingPolicyChecked: O4skMqmRj1D4HFbfKPgm/Da2EHhhLnSEjc7MmoUzK/11vc9k5U6Kwae0FTi4aT+BPJ/742zxAgqJNPBv/1DkH04UB+AVR/K0UIZnsFg41p+Cbp0zR5sRT6Ja0RF99NlHKzo5jPuwRu7p43+110S1VablKVuzTvg6L0nkMcjutm2GFoCJmf7pjQ36mzHgaSJawRuNAsCVPeNDZ6GgEpzMPE2905rsq175QXKYBy8CLG9UCosHqq5K4iaWGUx3G3Dw3SMXDZV9FQ3RqBo5vWtn3p2j1HoP26WCpO/QlN1GJX/zotoGfavHgziK9IAKbFXzNhxFwI7ocx7b5tv+uatDfg==
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1a79eab7-8b54-45be-0efc-08df503acee7
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR11MB4677.namprd11.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:09:22.1182
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: p3EfRTYJX14bVmnqqnpmEyULnmS2OV3FKm6bjRZ1P3Fxc5idWjLV+ra6JYukdLHca4FNoO0MTBcXHP95dvi/zYKu+Bk2jJLXgoGZChB2uAwD6hHnbq0pnZrtoTO68yj2
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH0PR11MB5236
+X-OriginatorOrg: intel.com
 
-The recovery monitor no longer waits on driver_recovery, leaving the
-SNOC remove path as its only remaining user.
+On Tue, Dec 01, 2026 at 03:48:48PM -0800, Matthew Brost wrote:
+>Add a beneficial_order_fault_inject debugfs fault attribute, mirroring
+>backup_fault_inject, that forces allocation at (or above) the device's
+>beneficial order to fail in __ttm_pool_alloc(). When triggered, both the
+>pool take and the system page allocation are skipped for that order, so
+>the allocation falls into the existing lower-the-order path that sets
+>the TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag (and bails out with
+>-ENOMEM for defrag moves).
+>
+>This lets the TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tracking and the
+>driver-side defrag path be exercised deterministically, without having to
+>drive the system into real memory fragmentation to provoke a sub-optimal
+>backing.
+>
+>The knob is registered at
+>/sys/kernel/debug/ttm/beneficial_order_fault_inject and compiles out
+>when CONFIG_FAULT_INJECTION is disabled.
+>
+>Cc: Carlos Santa <carlos.santa@intel.com>
+>Cc: Ryan Neph <ryanneph@google.com>
+>Cc: Natalie Vock <nat@pixelcluster.dev>
+>Cc: Arun Pravin <arunpravin.paneerselvam@amd.com>
+>Cc: Matthew Auld <matthew.auld@intel.com>
+>Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+>Cc: Maxime Ripard <mripard@kernel.org>
+>Cc: Thomas Zimmermann <tzimmermann@suse.de>
+>Cc: David Airlie <airlied@gmail.com>
+>Cc: Simona Vetter <simona@ffwll.ch>
+>Cc: dri-devel@lists.freedesktop.org
+>Cc: linux-kernel@vger.kernel.org
+>Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
+>Assisted-by: LLM
+>Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+>---
+> drivers/gpu/drm/ttm/ttm_pool.c | 35 ++++++++++++++++++++++++++++------
+> 1 file changed, 29 insertions(+), 6 deletions(-)
+>
+>diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
+>index 0480d5f58069..a117bd9089af 100644
+>--- a/drivers/gpu/drm/ttm/ttm_pool.c
+>+++ b/drivers/gpu/drm/ttm/ttm_pool.c
+>@@ -53,6 +53,7 @@
+> #ifdef CONFIG_FAULT_INJECTION
+> #include <linux/fault-inject.h>
+> static DECLARE_FAULT_ATTR(backup_fault_inject);
+>+static DECLARE_FAULT_ATTR(beneficial_order_fault_inject);
+>
+> /*
+>  * Exposed to ttm_backup.c so a mid-compound subpage can be made to fail
+>@@ -827,21 +828,34 @@ struct ttm_pool_alloc_iter {
+> 	unsigned int order;
+> 	enum ttm_caching page_caching;
+> 	bool allow_pools;
+>+	bool fail_beneficial;
 
-SNOC removal only needs to ensure that restart_work and
-recovery_check_work have stopped before their resources are freed.
-cancel_work_sync() and cancel_delayed_work_sync() already provide
-that synchronization.
+If using kernel-doc for the structure, the fields need documentation.
+With that taken care of,
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 
-Use the work cancellation helpers in the SNOC remove path, then
-remove the unused driver_recovery completion and its initialization
-and completion calls.
-
-Tested-on: QCA6174 hw3.2 PCI WLAN.RM.4.4.1-00288-QCARMSWPZ-1
-Tested-on: QCA6174 hw3.2 SDIO WLAN.RMH.4.4.1-00189
-
-Signed-off-by: Kang Yang <kang.yang@oss.qualcomm.com>
----
- drivers/net/wireless/ath/ath10k/core.c | 3 ---
- drivers/net/wireless/ath/ath10k/core.h | 1 -
- drivers/net/wireless/ath/ath10k/mac.c  | 1 -
- drivers/net/wireless/ath/ath10k/snoc.c | 8 ++++----
- 4 files changed, 4 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/wireless/ath/ath10k/core.c b/drivers/net/wireless/ath/ath10k/core.c
-index c3d1765e852c..6a6a5ea25cb5 100644
---- a/drivers/net/wireless/ath/ath10k/core.c
-+++ b/drivers/net/wireless/ath/ath10k/core.c
-@@ -2631,8 +2631,6 @@ static void ath10k_core_restart(struct work_struct *work)
- 	struct ath10k *ar = container_of(work, struct ath10k, restart_work);
- 	int ret;
- 
--	reinit_completion(&ar->driver_recovery);
--
- 	set_bit(ATH10K_FLAG_CRASH_FLUSH, &ar->dev_flags);
- 
- 	/* Place a barrier to make sure the compiler doesn't reorder
-@@ -3733,7 +3731,6 @@ struct ath10k *ath10k_core_create(size_t priv_size, struct device *dev,
- 	init_completion(&ar->scan.completed);
- 	init_completion(&ar->scan.on_channel);
- 	init_completion(&ar->target_suspend);
--	init_completion(&ar->driver_recovery);
- 	init_completion(&ar->wow.wakeup_completed);
- 
- 	init_completion(&ar->install_key_done);
-diff --git a/drivers/net/wireless/ath/ath10k/core.h b/drivers/net/wireless/ath/ath10k/core.h
-index 3e4d19289de1..74a1a6567bbb 100644
---- a/drivers/net/wireless/ath/ath10k/core.h
-+++ b/drivers/net/wireless/ath/ath10k/core.h
-@@ -1061,7 +1061,6 @@ struct ath10k {
- 	} hif;
- 
- 	struct completion target_suspend;
--	struct completion driver_recovery;
- 
- 	const struct ath10k_hw_regs *regs;
- 	const struct ath10k_hw_ce_regs *hw_ce_regs;
-diff --git a/drivers/net/wireless/ath/ath10k/mac.c b/drivers/net/wireless/ath/ath10k/mac.c
-index 576262d0ab6d..b79f12103d3a 100644
---- a/drivers/net/wireless/ath/ath10k/mac.c
-+++ b/drivers/net/wireless/ath/ath10k/mac.c
-@@ -8183,7 +8183,6 @@ static void ath10k_reconfig_complete(struct ieee80211_hw *hw,
- 		ath10k_info(ar, "device successfully recovered\n");
- 		ar->state = ATH10K_STATE_ON;
- 		ieee80211_wake_queues(ar->hw);
--		complete(&ar->driver_recovery);
- 
- 		if (ar->hw_params.hw_restart_disconnect) {
- 			list_for_each_entry(arvif, &ar->arvifs, list) {
-diff --git a/drivers/net/wireless/ath/ath10k/snoc.c b/drivers/net/wireless/ath/ath10k/snoc.c
-index 8f171ab6f4de..1ec58ec1029b 100644
---- a/drivers/net/wireless/ath/ath10k/snoc.c
-+++ b/drivers/net/wireless/ath/ath10k/snoc.c
-@@ -1916,10 +1916,10 @@ static void ath10k_snoc_remove(struct platform_device *pdev)
- 
- 	ath10k_dbg(ar, ATH10K_DBG_SNOC, "snoc remove\n");
- 
--	reinit_completion(&ar->driver_recovery);
--
--	if (test_bit(ATH10K_SNOC_FLAG_RECOVERY, &ar_snoc->flags))
--		wait_for_completion_timeout(&ar->driver_recovery, 3 * HZ);
-+	if (test_bit(ATH10K_SNOC_FLAG_RECOVERY, &ar_snoc->flags)) {
-+		cancel_work_sync(&ar->restart_work);
-+		cancel_delayed_work_sync(&ar->recovery_check_work);
-+	}
- 
- 	ath10k_snoc_free_resources(ar);
- }
-
--- 
-2.34.1
-
+> 	struct page *p;
+> };
+>
+> /*
+>  * Acquire a single page for the current order, leaving it in @it->p (NULL on
+>- * failure). Tries a same-order pool page, then a fresh system allocation.
+>+ * failure). Tries a same-order pool page, then a fresh system allocation. Fault
+>+ * injection can force the beneficial-order paths to "fail".
+>  */
+> static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+> {
+> 	struct ttm_pool_type *pt;
+>
+>-	/* First, try to allocate a page from a pool if one exists. */
+> 	it->p = NULL;
+>+
+>+	/*
+>+	 * Fault injection: pretend allocation at (or above) the device's
+>+	 * beneficial order failed, forcing a sub-optimal backing. Exercises the
+>+	 * beneficial_order_failed tracking and the driver defrag path without
+>+	 * driving the system into real fragmentation.
+>+	 */
+>+	it->fail_beneficial = IS_ENABLED(CONFIG_FAULT_INJECTION) &&
+>+		it->beneficial_order && it->order >= it->beneficial_order &&
+>+		should_fail(&beneficial_order_fault_inject, 1);
+>+
+>+	/* First, try to allocate a page from a pool if one exists. */
+> 	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
+>-	if (!it->p && pt && it->allow_pools)
+>+	if (!it->p && pt && it->allow_pools && !it->fail_beneficial)
+> 		it->p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
+>
+> 	/*
+>@@ -849,7 +863,7 @@ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+> 	 * this also disallows additional pool allocations using write-back
+> 	 * cached pools of the same order.
+> 	 */
+>-	if (!it->p) {
+>+	if (!it->p && !it->fail_beneficial) {
+> 		it->page_caching = ttm_cached;
+> 		it->allow_pools = false;
+> 		it->p = ttm_pool_alloc_page(it->pool, it->gfp_flags, it->order,
+>@@ -866,6 +880,9 @@ static void ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
+>  */
+> static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
+> {
+>+	bool at_beneficial = it->beneficial_order &&
+>+			     it->order == it->beneficial_order;
+>+
+> 	if (!it->order)
+> 		return -ENOMEM;
+>
+>@@ -875,7 +892,7 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
+> 	 * pages. Record it so the driver can later try to defragment the object
+> 	 * back to beneficial order.
+> 	 */
+>-	if (it->beneficial_order && it->order == it->beneficial_order) {
+>+	if (it->fail_beneficial || at_beneficial) {
+> 		it->tt->page_flags |= TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED;
+>
+> 		/*
+>@@ -886,7 +903,10 @@ static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
+> 			return -ENOMEM;
+> 	}
+>
+>-	it->order--;
+>+	if (it->fail_beneficial)
+>+		it->order = it->beneficial_order - 1;
+>+	else
+>+		it->order--;
+> 	it->page_caching = it->tt->caching;
+> 	it->allow_pools = true;
+>
+>@@ -1623,6 +1643,9 @@ int ttm_pool_mgr_init(void)
+> #ifdef CONFIG_FAULT_INJECTION
+> 	fault_create_debugfs_attr("backup_fault_inject", ttm_debugfs_root,
+> 				  &backup_fault_inject);
+>+	fault_create_debugfs_attr("beneficial_order_fault_inject",
+>+				  ttm_debugfs_root,
+>+				  &beneficial_order_fault_inject);
+> #endif
+> #endif
+>
+>-- 
+>2.34.1
+>
