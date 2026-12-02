@@ -1,103 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796213142;
-	b=CRa9zskY9XgtlSeMd8q79Kq6iRIlFwltPlT/NdsxbbrdiKnzpKmBpaxp9vyLGWfSEEqT
-	 kTIysGaWQTvz9g2VTCxvzeaVABSUFk7S1ptuiHzYAMvL69yMTlPW8vlLptuSX9knMHdax
-	 47ab7RpwTPETi2WM7nKMxEYSbsrLItm+TSl5ve59Sp1vEhqiFHbPqEVm7UQVW++0flVPT
-	 v2v+/wCXy0TWKEPIYO0wxSRBYEzOwSHFSv1ycjp9yFmdcZ9foArWDSilZFin3B0h03S0i
-	 ExHd3NjYhnG2Es92vs/SYlJiJqbWsN13HHBL8c9f/HhXzw5Ro1mK4szb121kUzfeDDw==
+	t=1796213143;
+	b=kwDoQsLJX+gioPLnK9qdEwSnZfSnR+q9ccH663j79vsNPgddwaEYHOeOriYLn9eVWEje
+	 swQuLmvIBcJwAAynGKyxDbqHytnnBgpP5yWjr/oFv3EHQjIOnsn9hxpNHyixk4yxXlWNr
+	 xw6wsD+kivAmcEUlCM9uXetrUXacYm+BSoreos60WlplNbddM3s7sV3LPmNj2eAFV8xdo
+	 iZHVF8la0LSwHRplBxcUs/bF+0scKf41t0Lnu9RpngKjbJvWDOVz2XsoxeXRysxd8IAw+
+	 otJ2VCgMs/OKhhXyiTzwEyIIH/ZflSVZMesnr/0E4hNsyOvIjH9CsSgmeJmw1E2oNQQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213142;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213143;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 Received:MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:
 	 Cc:Content-Type;
-	bh=DkfRfvGLdreRY43ngvNYaRoaBoGeyvdswNXsDR+3dHc=;
-	b=0lg3PTUk7YRGNcP0W5I4n8OkdCHQ7r5gXOJx/almIT7/4jl4BPpQK49dxJgfuMuJRvad
-	 PBwytgmxbbdpMiQQZjbjwSwVrJwIFCZFXkw3XmqiPAN1yZZr20ZGIPHH4K2s1dO3ERNJD
-	 mXJhC2V0xSXa72mb+Su7oVOnN5ipFHWysFUN6KLtcbwqkaYc/rlBReagrPhcYGfi7H7Rr
-	 xWORpXoGlxU6uYm5MPrCgFSNpnjiMF9HmuYZuMOWdk1CyGhX4d/rt1hS0yRRqqFUa2PeP
-	 2l55gWnhfmu/9aolh9psc7TE8fkNDBYwbcSQknUv2kon6D03qLaVygl50xAjhnWI3tw==
+	bh=SWWZu6p6+wKJZDrcJTkPC8C6jaow1qWCRDiw8ossKh0=;
+	b=Vo/kmEpLM9Cim/xS/s/h/VKeXcfNpjsZwXfRpEqGeXr9KRY4EAp+zenQniMgmc+w/jZS
+	 +gqIL2t89+mzeeD4pfSod2sCXaWgDI/uQ7Di/FjF0oYc4uYtrSsPKrD1DGq+p7LrjG/IW
+	 qcKZGEPl+JQlKtBoIhocGN8znJ8mWXHX91Z1akT2/4Ow1FCMCIzox657K/ThRAvGYPAK0
+	 DxSKSTQqA39ABBC3JS1fkwUstUzVu/p1b4zgpBL0vIlAUMprfmqOVlWRch28wQecujAlm
+	 HQCURQordRXBTdcSaoRPj0UdmgUaFYciKL9nhJt4Faf5eFm4UvrG4Y0W2jdx4PaxxdA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ctt6f+oq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIDz5b8g;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.41
+Received: from mail-lf1-f41.google.com (mail-lf1-f41.google.com [209.85.167.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0CFF5606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:05:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0CFF5606A31A
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B782606A681
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:05:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B782606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ctt6f+oq
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3ae25dcbd81so125127851fa.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:05:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796213140; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIDz5b8g
+Received: by mail-lf1-f41.google.com with SMTP id 2adb3069b0e04-5c07c7306e1so10616587e87.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:05:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796213142; cv=none;
         d=google.com; s=arc-20260327;
-        b=Uy/gb/rRg2O610wldNYDNOZNXbcS79rrnacz8O0J+zqA7MhpeU5v2BX+RayCpcTyoN
-         6YrPoNXSYGwiN93iiMu05S5xhg0cWIoEtztRZYDi0ioJ77UzZJ6+yLAq5ULqVD6r42+L
-         z2JdZ8wTCM4eQc5khZjYqnfofXqTM5VJTG+OSI7Rt9s3+kyCTCd1gJocyPzdBMBohaSq
-         XoF3bgTjO72/bWS/mVSI3mMqe43horK4o04fZL3fxfin+bIY2eC4IzDZIFAUumYm4XNf
-         Of0yIrmD1lS0O7evf9Kpx4sLaGPgysPkmeLiFEjDqUyeMRIxX9GYRU81WL5CXypvxBfs
-         kQzA==
+        b=I6m0xiapdpA3rUcsF5dVUYqVOE+8mTNrsQcAr2PEAAW5yjc+lF7gJtYttZ6OskGWW5
+         zeHf4duL9Wq5sB9TtkAm6FVGfRl00Wf3tc5zEAVrH+hEAt/REWl2SOP199c0iX2PQmjC
+         RBSMgC15DpXQTc6Frbvzg8MHPdB4xg/sSNRRWrmXwApMhjWMqjAVE+lc9nEOlEi1PEru
+         jUh84ZZkPGCZjUhZnJz/jZpHRZPR4uPqm7n9gWhy7WpmA3C7RCc5Zse9b8ROiA0+5bKD
+         Vjzb9bODaMWOYC0SCVOoOb3fRUyRYvNri+bWVxtpWYz61z6zqiezrwguFk1R6jinejOI
+         RXCQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=DkfRfvGLdreRY43ngvNYaRoaBoGeyvdswNXsDR+3dHc=;
-        fh=eFyDP8UyRo38KMI8h9l3dSbIeiunS3q8lCf7CrDE97c=;
-        b=pP9odRGGAdMyNvuBcvVY477D9j7BiK89UjBT8O3fJF0NRx6vxCavb4sYkW95Tl8+mY
-         4EZ1baSb721Bsy206hmBYR8nAXUFZjIdOTP/QEooGSTd6tEccR7k29xQWT9cmWm+YTW/
-         PznDqsQIqvKduL6LG7U2s7mU/8VxO9V4AIgMzDG4nHCViRAPd0lKaN0SVyb/aaD/K8hL
-         TM+zTdDFNCWsg3OsWsxeeviE6YV4qhUk6UJ0I2gLAHcVGCRzmvKfQ15Oq84NPMg8f2cn
-         vht8h7UYTt9qjYwRf35COsiWP1ybBevV86l6XU1rCSzzs/Blp0R/zgburlYHelNTsULc
-         ia6A==;
+        bh=SWWZu6p6+wKJZDrcJTkPC8C6jaow1qWCRDiw8ossKh0=;
+        fh=y0PaOid56M1ZS9yjCHMVl5ujtNYRzcv95Rgx0fhfWrE=;
+        b=nl7PWPhbCELHG8Exxs6AxyPNmjmUqwI9CcAVX2Vtc6x5m9KyzNM9ePrx1EkZX5Zl/J
+         KqCDXofyy2ssXE3D6ARCXFuX2qHxjwjQ/zahw1VW8s0gHAoFk3by8wJg+e+FC1G9bnVt
+         dLbsS9/DZ+kRScVKnLvtjNREI5dxslQ4RA1eBaqm0Bc0MR8jDJcLeEPv8kQAWCl66aMP
+         +gIbBXSU58yXiPEStCeNyof1j3rXgYjRa6s8lKVuNbwdPtRt5hbKHbpHpWyv/ccvcukc
+         aU6dHAfeDbZj4TME/ECmRU9WUcqNdHHEnHKzltkdJ52yaeIHnjr0QygvOktKvDWHIbJp
+         jPcw==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796213140; x=1796817940; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796213142; x=1796817942; darn=vger.kernel.org;
         h=content-type:cc:to:subject:message-id:date:from:mime-version:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DkfRfvGLdreRY43ngvNYaRoaBoGeyvdswNXsDR+3dHc=;
-        b=Ctt6f+oqFNPSIUMMreNSw7ntl3AnOT/vm25rMFCXDerETb6toqPlzS9EQkaXU0x7Hz
-         dPgtJu4ihquRPMblBuCN5mJXiy/X+Qai8quK1PVKILM0Kp1he0l4L9cwN5xk1sek1ybX
-         CZ56Zrl0fsRY0Sl8daO12RRoDKjLaz5LdxAmMr2Q1TGgqS2JAWAJyeBzwzJCKiPPKUC1
-         Y5Bm9A+nnhFWDsDZxbwRgPHSUmsab9gn20Nxs7+TDn6e2krXbOq12Z9iN1byMJpINruU
-         8UhTKwKZIHympsGvfOHI1h2UONix9exykR47lXW2UMwhXgtK5ub/q2oTwgEKE4fm14yZ
-         kE/w==
+        bh=SWWZu6p6+wKJZDrcJTkPC8C6jaow1qWCRDiw8ossKh0=;
+        b=SIDz5b8gKq9InUEKYwHCwkk4tcHvEYWA4XvDHJ7ElmGbBSuXfSSmOzU5CaqcbxRW0d
+         0VS/Hlas/jrKG5YxKgR8YpuvCxYO1Lf49EVmi5QnQsP+c/zl6gxV2FzapKOFnVlOhi8z
+         NDWoTbLnrz3t5uKH6Kh4ghIov0Q4gZ4dALsmYMvuuLdjOxO3Iq0DVPwSCjBxHQ3Pe5VE
+         EkEhKnSSt9DdGK0zPfAwDaTz40VYRe81WpWUwKZqOeU4CMwVP7KgWA+bruo7+bLZkKXU
+         GSFJUZJZWMPfyaZIvSI72Y5LoJb2IjI73rAcGGWMf9S7ln1ZHBt+2ulGMXvbt/7EDtMH
+         V3cg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796213140; x=1796817940;
+        d=1e100.net; s=20260707; t=1796213142; x=1796817942;
         h=content-type:cc:to:subject:message-id:date:from:mime-version
          :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=DkfRfvGLdreRY43ngvNYaRoaBoGeyvdswNXsDR+3dHc=;
-        b=ZLH6TktLPzNb4CegjK9PD4Cvi3wAyLJFqGr0xTOTU7+mXmQ7oH0Ld5g5EEEDetqFNh
-         WLB515kRBKYmjNTIJQiW5a1jVPIUfotbWyXBjYtz4A998xCDC1Z2Y9ll1BEzltxI37I2
-         PsoNroMGxUrrZ3fQdH65rUERFWBVHh54jAcRh3KGrGbgi/e0nnI20lASJ+D9ME8udDId
-         xNOGvb4meAJzcwe5aFDQ2duwDvkS1urxfIiuxCMCFF57BszMawoYeY9wxhRy08i+vBi/
-         H7B3AErws55TbGrpkdizZKJUtSW7YXu0oZtHDOjNgswt9nWfIMPV2sxJnaeO707ttQyM
-         yHpg==
-X-Forwarded-Encrypted: i=1; AL+hErEIkgE7aiAwS6RhQqCF1xENJXh3RYJrE14Ur/loukSRdvnd2lA6JCabGhXxuWGI+uR+1LV4fzWOtKick/4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+rbTQj41KenlsoumP31/nKR1UWIAPpwXiQJUIbzZg+fysv3EUI
-	nN7fof5IYdxYyjRQWrzeKyqh4TGvke3jX/gOfiDd1qLM9vo1KFyq4RX11ksn9MSEZ2xYGuNm1n4
-	nnWW8jbp7gQASTTD/Ci5qc04D++0IgWtCZH/6lizsgqGZ
-X-Gm-Gg: AZFdTZdcIwuh1c7SUhYi6/Nx3AELfDRyvcg+XtkTKDC//vNDly2rI6Babaa76YzwikO
-	N1yNI0UKdvfQ+euEv+vX667JvHEAVE+TuibJAmVgyGfOXEO65uIrFYywhIyYmERlHWU4ilhr8Tt
-	1twhfrwcp/TCn5qLXdwUjfhYvUeI2gU7aczTIdXGkK9tnFr1czr+kN93PXvI6LvaOIJ/KKgVgFm
-	9X1SSGS0S2HcVz/N9CWnu2UX2HtGsyLqNuU5ZB7rCKDSew/0HHwIqVBm6s8KfIWgqy766ov+lze
-	5ijdpKJNp02wqabnmQeg6UALjR+3OMX1MJAkv7QN1GUWrtN5cUMJA0JjG+AzAF1Fd/cn8R5B1no
-	U6XZBHsnHJSZXwH7qlGR4P1+/CDoa0QKsZ+xAwMGW1i1nBSmzhcVaBcXCKOWuEzZ/Q8rvLQU6hC
-	LRmjE+bO4KYwgIC3uKjEixfJX1hNXoTv0LMNlulDle4na3JRvrYaIEXVl7twE9NhgtkxXH+Kte8
-	PK4IaAn1eMsLYImqsVTwns=
-X-Received: by 2002:a05:651c:50e:b0:3aa:fd7d:6164 with SMTP id
- 38308e7fff4ca-3ae7fa96a1cmr119377411fa.25.1796213139997; Wed, 02 Dec 2026
- 04:05:39 -0800 (PST)
+        bh=SWWZu6p6+wKJZDrcJTkPC8C6jaow1qWCRDiw8ossKh0=;
+        b=phC2a1ichsQnXeUA1rmmfQIB43B1uOG+EMZYWmJDo7BxMEiUfvDUVVI7CRC3iFqSoO
+         2NS9uZ2v66uiqqC+T3mP2UZIdpcfkkZzH1NXoOOfC+6BFzRHrK5MUcl2cJ8MvNlIkPT0
+         w5Do/fmLlWNxXWPHxXRCFFUh7r/mbj9KVMl3hW+G6/IBh8fJu5uPF14QokkSmz8rnuF/
+         6PfmFFgFnLBRQBn0FugrbjQsJ0YfQAU18P9VfzWGZtmDWIIXaozctnBa7zGIAPc8vGNB
+         ORv/i33JTEotGCyME2mLuLL9riWTec/u+tinYNZCVpgHaatfKnTdO5mpC6OqLuok8hyg
+         /BGw==
+X-Forwarded-Encrypted: i=1; AL+hErGgk5S3mJTE1KbpnKRg4kN5zFzmgmqLXM0yCcVuEHD397FVdKf9WWAi8X3VaV32iH5DGTOxJNGs0O1ZwPg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QYYCIOPYGzVKM08FGPNM4tugGETiJzVshc9N9NmuZqjt6EAxn
+	cgyoNfbpIYzSD7FuHnVGDjHqVV1fvsMamqIXIbvnzfVIG+MwnlTf0OjmqqVD5eh1EF8rXG/RE0T
+	LVdTpBt9dy8bauFe2fjimqUlgDAIcqh0=
+X-Gm-Gg: AZFdTZdCtgJF8RUKpmwgtWIS3dq3DOK6rU3Yv49+MZRGjk6ClDiWTIIb+UrSe/B8EsJ
+	5TNSPp4V8PnbUxDh62dzzFOpg+2neIZeCt0AHbpCU3M9FCG0mqPHhJebukziz0wWC3hkdlS5oNY
+	OE/c7lRziry2xknUfPax100ImTC5j0YiKFbV2G3ZnApbA3G+5KGxQw7kjrbvhUyo5bf2S56ZwyP
+	p+yQud6r52hcudyjX5s3qxfKFDyBOjE/a7pfZHhs9Pow9gSnGGyV5cpTe0SH88svStBmlDaIsm8
+	sahgM1SxoWTZJSF1E8eAKFwhkXP8zCTah9l8H3yrXfetXbHBZocPAGE3a91CPMBf0bN+2N1KAcM
+	ccjgybTNix+jG3Hrmuyy9Aksx++SjYX+Mye7zShpTObdwhO3CMMums/kmIDm1KyBKELW3kKn118
+	IDLg6TZaCOoh3PlvLJ9zN6V4jDScwl/4Zof0vGV5Vepz8UHMbXbcWgA3Gv57BzR0IXfKPuOJeMl
+	NyaOl4LedWvofcSz8uOMCs=
+X-Received: by 2002:a05:6512:23a0:b0:5c1:ace3:1297 with SMTP id
+ 2adb3069b0e04-5c1bc7f96dbmr12166047e87.30.1796213141573; Wed, 02 Dec 2026
+ 04:05:41 -0800 (PST)
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 12:05:38 +0000
+ HTTPREST; Wed, 2 Dec 2026 12:05:40 +0000
 Received: from 1087654160852 named unknown by gmailapi.google.com with
- HTTPREST; Wed, 2 Dec 2026 12:04:38 +0000
+ HTTPREST; Wed, 2 Dec 2026 06:04:39 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,10 +108,11 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 From: bin luo <luob87709@gmail.com>
-Date: Wed, 2 Dec 2026 12:05:38 +0000
-X-Gm-Features: Aa3M54qwIaHy3F8lYvAsym66spokJDSC8IIYd67W-D-ngCeMaBB7DJpgd_nM8GA
-Message-ID: <CALa7h7HH42NPvqrKW_Dn55rGWO7CbG4E+yqVN6AdD=whY8078g@mail.gmail.com>
-Subject: [PATCH v2 1/2] wifi: rt2x00: set DEVICE_STATE_FLUSHING in rt2x00queue_flush_queues()
+Date: Wed, 2 Dec 2026 12:05:40 +0000
+X-Gm-Features: Aa3M54rKi1lcAZVzSOXEVndxMrvetvYZtyuaD5TTVEwRuNyWFdyfxkXRb1fO29w
+Message-ID: <CALa7h7GuK1OD30BieD1LRfy7e2D8kgyE1mhGY6t1LXQ+UYB64Q@mail.gmail.com>
+Subject: [PATCH v2 2/2] wifi: rt2x00: prevent TX_STA_FIFO URB resubmission on
+ error and teardown
 To: stf_xl@wp.pl
 Cc: johannes@sipsolutions.net, linux-wireless@vger.kernel.org, 
 	linux-kernel@vger.kernel.org
@@ -120,63 +121,142 @@ Content-Type: text/plain; charset="UTF-8"
 From: Bin Luo (University of Electronic Science and Technology of
 China) <luob87709@gmail.com>
 
-rt2x00lib_disable_radio() flushes all queues via rt2x00queue_flush_queues()
-before teardown and uninitialization, but unlike rt2x00mac_flush() it does
-not set DEVICE_STATE_FLUSHING.
+Two TX_STA_FIFO polling issues remain on URB failure or if a TX queue
+fails to drain before rt2x00usb_uninitialize():
 
-Without DEVICE_STATE_FLUSHING, rt2800_entry_txstatus_timeout() uses the
-2000 ms timeout while rt2x00usb_flush_queue() only waits 10 * 50 ms
-(500 ms).  As a result, any TX entry whose bulk-OUT URB completed without
-a TX_STA_FIFO report (or was cancelled by rt2x00usb_flush_entry(), since
-rt2800_txstatus_timeout() gates entry into rt2800_txdone_nostatus()) is
-not drained during disable_radio(), printing "Queue 0 failed to flush"
-and leaving rt2800_txstatus_pending() true when rt2x00usb_uninitialize()
-runs.
+1. In rt2800usb_tx_sta_fifo_read_completed(), a non-zero urb_status (such
+   as -ENOENT from usb_kill_anchored_urbs() or a bus error on disconnect)
+   jumps to stop_reading: and runs the rt2800_txstatus_pending() race
+   recheck meant for normal completion.  When TX status is still pending,
+   it sets TX_STATUS_READING again and returns true to resubmit the
+   failed URB; if usb_submit_urb() then fails (e.g. -EPERM while killing
+   anchored URBs), TX_STATUS_READING stays stuck set.
 
-Set DEVICE_STATE_FLUSHING around the TX queue flush loop in
-rt2x00queue_flush_queues() so pending TX entries time out after 50 ms and
-are drained before work and timers are cancelled.
+2. In rt2x00usb_uninitialize(), usb_kill_anchored_urbs() runs before
+   hrtimer_cancel(&rt2x00dev->txstatus_timer) and cancel_work_sync() on
+   txdone_work, allowing txstatus_timer to fire after anchored URBs were
+   killed and submit a fresh async TX_STA_FIFO URB.
 
-Fixes: adf26a356f13 ("rt2x00: use different txstatus timeouts when flushing")
+Clear TX_STATUS_READING and return false directly when urb_status is
+non-zero, guard TX_STA_FIFO timer/URB rearming with
+DEVICE_STATE_INITIALIZED, and cancel txstatus_timer before
+usb_kill_anchored_urbs() as well as after draining txdone_work.
+
+Fixes: f421111b5e69 ("rt2x00: rt2800usb: rework txstatus code")
+Fixes: 6232c17438ed ("rt2x00: avoid introducing a USB dependency in
+the rt2x00lib module")
 Signed-off-by: Bin Luo (University of Electronic Science and
 Technology of China) <luob87709@gmail.com>
 ---
 Changes in v2:
-- Per Stanislaw Gruszka's review, fix the original issue by setting
-  DEVICE_STATE_FLUSHING in rt2x00queue_flush_queues() so TX queues drain
-  before teardown cancels work/timers, and move the separate TX_STA_FIFO
-  URB error/teardown handling fix into patch 2/2.
+- Split into a separate patch with its own description per Stanislaw
+  Gruszka's request.
+- Clear TX_STATUS_READING and return false directly when urb_status != 0
+  in rt2800usb_tx_sta_fifo_read_completed() instead of jumping into the
+  stop_reading: race-window recheck.
 
 Validation:
 - scripts/checkpatch.pl --strict: 0 errors, 0 warnings, 0 checks
-- W=1 KASAN+LOCKDEP build of rt2x00queue.o: 0 warnings, 0 errors
-- QEMU KVM (v7.4-rc4, KASAN+LOCKDEP) with dummy_hcd + raw_gadget
-  emulating an RT2872 USB device: both sysfs unbind and physical USB
-  disconnect drain Queue 0 within ~50 ms (rt2800_txstatus_pending() == 0)
-  with 0 "Queue 0 failed to flush" warnings.
+- W=1 KASAN+LOCKDEP build of rt2800usb.o and rt2x00usb.o:
+  0 warnings, 0 errors
+- QEMU KVM (v7.4-rc4, KASAN+LOCKDEP) tested both standalone (when Queue 0
+  fails to flush) and together with patch 1/2 across sysfs unbind and
+  physical USB disconnect: 0 killed-URB resubmissions, 0 warnings,
+  0 KASAN, 0 Lockdep.
 
- drivers/net/wireless/ralink/rt2x00/rt2x00queue.c | 4 ++++
- 1 file changed, 4 insertions(+)
+ drivers/net/wireless/ralink/rt2x00/rt2800usb.c | 16 ++++++++++++----
+ drivers/net/wireless/ralink/rt2x00/rt2x00usb.c |  8 +++++++-
+ 2 files changed, 19 insertions(+), 5 deletions(-)
 
-diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c
-b/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c
-index 4b84249..3900ef3 100644
---- a/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c
-+++ b/drivers/net/wireless/ralink/rt2x00/rt2x00queue.c
-@@ -1058,9 +1058,13 @@ void rt2x00queue_flush_queues(struct rt2x00_dev
-*rt2x00dev, bool drop)
+diff --git a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
+b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
+index 15de3db..0327785 100644
+--- a/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
++++ b/drivers/net/wireless/ralink/rt2x00/rt2800usb.c
+@@ -99,8 +99,8 @@ static bool
+rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
+ 	if (urb_status) {
+ 		rt2x00_warn(rt2x00dev, "TX status read failed %d\n",
+ 			    urb_status);
+-
+-		goto stop_reading;
++		clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
++		return false;
+ 	}
+
+ 	valid = rt2x00_get_field32(tx_status, TX_STA_FIFO_VALID);
+@@ -118,7 +118,8 @@ static bool
+rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
+ 	if (rt2800_txstatus_timeout(rt2x00dev))
+ 		queue_work(rt2x00dev->workqueue, &rt2x00dev->txdone_work);
+
+-	if (rt2800_txstatus_pending(rt2x00dev)) {
++	if (rt2800_txstatus_pending(rt2x00dev) &&
++	    test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
+ 		/* Read register after 1 ms */
+ 		hrtimer_start(&rt2x00dev->txstatus_timer,
+ 			      TXSTATUS_READ_INTERVAL,
+@@ -126,7 +127,6 @@ static bool
+rt2800usb_tx_sta_fifo_read_completed(struct rt2x00_dev *rt2x00dev,
+ 		return false;
+ 	}
+
+-stop_reading:
+ 	clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
+ 	/*
+ 	 * There is small race window above, between txstatus pending check and
+@@ -134,6 +134,7 @@ stop_reading:
+ 	 * here again if status reading is needed.
+ 	 */
+ 	if (rt2800_txstatus_pending(rt2x00dev) &&
++	    test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags) &&
+ 	    !test_and_set_bit(TX_STATUS_READING, &rt2x00dev->flags))
+ 		return true;
+ 	else
+@@ -142,6 +143,8 @@ stop_reading:
+
+ static void rt2800usb_async_read_tx_status(struct rt2x00_dev *rt2x00dev)
+ {
++	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags))
++		return;
+
+ 	if (test_and_set_bit(TX_STATUS_READING, &rt2x00dev->flags))
+ 		return;
+@@ -164,6 +167,11 @@ static enum hrtimer_restart
+rt2800usb_tx_sta_fifo_timeout(struct hrtimer *timer)
+ 	struct rt2x00_dev *rt2x00dev =
+ 	    container_of(timer, struct rt2x00_dev, txstatus_timer);
+
++	if (!test_bit(DEVICE_STATE_INITIALIZED, &rt2x00dev->flags)) {
++		clear_bit(TX_STATUS_READING, &rt2x00dev->flags);
++		return HRTIMER_NORESTART;
++	}
++
+ 	rt2x00usb_register_read_async(rt2x00dev, TX_STA_FIFO,
+ 				      rt2800usb_tx_sta_fifo_read_completed);
+
+diff --git a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
+b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
+index c9fbc37..8d77cd5 100644
+--- a/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
++++ b/drivers/net/wireless/ralink/rt2x00/rt2x00usb.c
+@@ -745,10 +745,16 @@ void rt2x00usb_uninitialize(struct rt2x00_dev *rt2x00dev)
  {
  	struct data_queue *queue;
 
-+	set_bit(DEVICE_STATE_FLUSHING, &rt2x00dev->flags);
-+
- 	tx_queue_for_each(rt2x00dev, queue)
- 		rt2x00queue_flush_queue(queue, drop);
+-	usb_kill_anchored_urbs(rt2x00dev->anchor);
++	/*
++	 * Cancel txstatus_timer before killing anchored TX_STA_FIFO URBs so
++	 * the timer cannot submit new URBs afterwards, then cancel again
++	 * after draining txdone_work in case an earlier callback rearmed it.
++	 */
+ 	hrtimer_cancel(&rt2x00dev->txstatus_timer);
++	usb_kill_anchored_urbs(rt2x00dev->anchor);
+ 	cancel_work_sync(&rt2x00dev->rxdone_work);
+ 	cancel_work_sync(&rt2x00dev->txdone_work);
++	hrtimer_cancel(&rt2x00dev->txstatus_timer);
 
-+	clear_bit(DEVICE_STATE_FLUSHING, &rt2x00dev->flags);
-+
- 	rt2x00queue_flush_queue(rt2x00dev->rx, drop);
- }
- EXPORT_SYMBOL_GPL(rt2x00queue_flush_queues);
+ 	queue_for_each(rt2x00dev, queue)
+ 		rt2x00usb_free_entries(queue);
 -- 
 2.43.0
