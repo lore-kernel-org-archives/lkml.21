@@ -1,121 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217874;
-	b=eJ0577z0KGsEoInAcrO8xyj0yXOQGfl+bHay23ijIZW9UzrX1YBf+MbQ/Kep9TYk5tv2
-	 WMczrRpLrUsBU55dZcwq0GfxEGoG9lOGOZspM87g6ndOM3oNjUw9Wm6p+BszzYPnzXJaK
-	 eyPY2gH+d1xXNpINqyEEMzCrn/VAdfIpsyW4idEpc+sD1v0ldOBzsbRDQD64EfhZncBQJ
-	 YJlKr0mTe8x+gTuKPgy0IZDX25HeNgi/OmX5aHMju4OyArQx3z8pYUJNYLWf+SyJumxQA
-	 BkTamoTZJCcRscUbJDo2ffyO84Ir9F76WslhP+/U/jf2cVM2vvd6PW1iNiQ5VWTiDYQ==
+	t=1796217906;
+	b=u5ATpPUU+Kq2gADMpix8F84cKnvMUpt7Ct7yyouc2+pHJEETl2MfgkSXcxnF2Wl+J4Ev
+	 jNS/dXTU7BhWnQ2aPqnTGUWaya4B9MTA5BLIAfr0UUhGuk4CI+UFZbRsp3ObNkk5Em5rs
+	 RdrrFLqDgz85Dhm5Hh+HY1sqxjs9PJ456D8b3iZ6QnUowiXDBGrgWZZjudxqCqcjwFH+T
+	 7Lci1SIqdPRGOZNDPr7G/a5Qw+JJ9TYWxJKHK4nGB7yrGV73unUdPAAXhPfzdHDjNZB1l
+	 KZ7OE1HibhRySis+o5VW10QeamTQGC2sdc7vVeXiJ+O6qXbuSrDHtkSk070TRTu10lw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217874;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
-	b=38PywjUjNLGt5/t1OkAXgNbRCL6KG3XijfpT+qPxasoK5WBroCdoB0wqqERyKEAoqRH4
-	 ng43VgZPzFZi40GnDLdI3QIZw8liRsGfC83ceo3yYX/tnrKJLnabYyOgf4HtAdLXL0Odt
-	 o9nbnXq4FpGZtYdX2as90ImYgxKrNfpjmgSM+su3LOWOdFsR+jMbrrXagQ05MO//Zlkar
-	 XufEw8LmPOwSEbCjvYHiG4W9vQ4dcRFdmHPAKWxh5ShmnEnHGHFxdtjh852W4banA2Wlx
-	 SdVOqO9KZqIBFn9ltryfy0kzEm5RNBUWL6ruXXiQKeb4/ISmLzhhtZd7OwXtT6LDbQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217906;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=JYQVqavuCfL5wFvo47NMU+wKB2fF1B1zjOz6Zqblh2o=;
+	b=ChDk2PijtjB9pPFpJNjiojDHEYeROPSKI/9oFuRa1dFa9WhmFqB2NGYQw05yU+H2Ljtu
+	 mkSkJLd5DCEKq9OGMUGXE68opHmVMQn7MlAoRmIii7Bc/bpayhu+JoRFnLsDVfnAWwb2Y
+	 gYtGF1iF4Dnvo/RFuoIEvdeJfmkkZMGWYScQdm5IxTPATfG/Xw5LUhjaBcoJ7p0vSiBek
+	 TvbkhdaWUTGiaHMavFFbWAe2vD1gh2cGxw820TLOwD7zINR1V3K01M+rRzNVuGv/VFte/
+	 /pSmz8D1Qt0lbCqxLxflIw2e+tM/OF7Siy2cgTF9RsfFTk0oEnE2OEwHQoGvmN95NYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H3Hzesvs;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A0XT8wu5;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=ziepe.ca;
+	spf=pass smtp.mailfrom=ziepe.ca;
+	dkim=pass header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=iGACzyWB;
+	arc=none smtp.remote-ip=209.85.160.177
+Received: from mail-qt1-f177.google.com (mail-qt1-f177.google.com [209.85.160.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F859606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:24:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F859606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 713A3606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:25:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 713A3606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ziepe.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ziepe.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H3Hzesvs;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A0XT8wu5
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796217874;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
-	b=H3HzesvsvAloBSaI8AnmSBhi0ob3OPfkMikrlZn8OPuY0ffqkSEFcH/iWMAD8w84iQf29b
-	SDhDPOPyh/MIfj6Zl29GLOA8MhEkHcKd8stE4ydmNv2wbT/eJiNj2SdAMhDTiyarNGjVtg
-	OvxEkgZHA7qnEOXPR1Lhy9hiXj1wr6Q=
-Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com
- [209.85.208.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-57-MdfcGIwrPKefSUpfm86Qvw-1; Wed, 2 Dec 2026 13:24:31 +0000
-X-MC-Unique: MdfcGIwrPKefSUpfm86Qvw-1
-X-Mimecast-MFC-AGG-ID: MdfcGIwrPKefSUpfm86Qvw_1796217870
-Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6b6fb975053so6785478a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:24:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=ziepe.ca header.i=@ziepe.ca header.a=rsa-sha256 header.s=google header.b=iGACzyWB
+Received: by mail-qt1-f177.google.com with SMTP id d75a77b69052e-55c5b6584ceso93616391cf.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:25:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796217870; x=1796822670; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+        d=ziepe.ca; s=google; t=1796217905; x=1796822705; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
-        b=A0XT8wu522ZArPbqmeVpB0M/2rUWS0IpzZP61b2SjSlIDthWXzRIMfA2euWizXpMXA
-         nifEu0tKlYSL346j7vxiF8kgD7VMzeH1c5SEyYIZKzkfmD35RP+IAzt1BMG9dcE7RDwZ
-         N+Jrr3lReESbB5o6CDjBaiZO0kb9ecp1msc/0GqBOUDGGTOi5r63lOGwdCxjM6ciMvvk
-         x+Eo0W6pUuENLlYqsAh70sZmET98+pKPS93ZIHPBxy0JE78pt5Nni+5fN7VCXk5mKEcF
-         rU8lOqSp324bf5Zp+8ymEhwhIVY5JBAHo1nRFVY6ofnU1Il4OOeTELUE7Pb2ZaRkCePz
-         nlWg==
+        bh=JYQVqavuCfL5wFvo47NMU+wKB2fF1B1zjOz6Zqblh2o=;
+        b=iGACzyWBokasSeCeVlY57unUpJY/2op6mKoeWAEn70TiijdOLnF6DWBVaaArUAa6hv
+         qMHQQkakYpH6l1gijlGNr2JHQ7QWL7mwys4DuRoOkObs5+dVYWGasbFOpGO6ZRo0sfM2
+         lrvbtPNWYYWvxQpLPJoZZZjN+tqunOqCmjMHDdMn2ElS5jLgxAXm+6JBXlspICyTY3dm
+         YfTHsG06jgf4lDoCjTG3c8a7o8CiTUaQ8WkmxrqfZdXTCfNifiZDFR9Sr3UZ0taPOB72
+         YgbNr6cd5qh7aZBLTYrb+gpZCfkqZvwRBfJ4OsjucwPFeHIb88ZGww72VmB10jCUiC40
+         iM8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217870; x=1796822670;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1796217905; x=1796822705;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
-        b=HTgdl/AOsaKqcfDnbZn3qi/mjv3dhSwamiTh7sQexVdbzJJ78gVBGJBKLBH0zlZm9L
-         IceYIogCeTm078rMT/w5lbRPM0PxV5KEz3tNplpcqsM+8SUVDo9VrD87vwIWqsJaVwcC
-         SIzHKe9mDnLWa87m+ypKmCzxm/y1TF+udA/xsC1uaCMabb0qYq0G2rUgnCiHWooj9ITH
-         IqynWIi4x+0GpFQa+V6WI51Vwh3SKbzPjyLnZOSepatoYOIPVvFNZJvSk77w+oE2RMN4
-         OmXwbAIEU0vBMuSvgxz42RVYhhGAqvQMpdu5OA7d/ER2+w6eWAYY34Hw8sddbpMUWy0m
-         J16Q==
-X-Forwarded-Encrypted: i=1; AL+hErEX/PEXGKB08oSE0hBu7RNRCS0eRu2EKgJTsmNXxP1hXHx704ePwq3+zsRLkkv4x64qleg5lVkWfqYI7NM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8g2kB14RiA5jz/nwHuUhCnXr3vhTKqitqjM+wfJvnXvfhOU8lC
-	X4GupfaM/O98qqnwNJd3YBI/TtEUf/NrPZoA4i/I9GIvqUuYNSU0bpc1sG8DGGw9Qe2ag3o3LZt
-	JDqu9nKxbrX5uJIXvOv73u3qN2HvbJ6SFLpvPI73CtrF/l9UhoHZaUcvIy4eYKvQ2rg==
-X-Gm-Gg: AZFdTZfdgzVFXzwgwc9LflRH5IjgBP3QMJl1mOI0MBfwrIfLTWlwazyYU+IDfVdRpU5
-	8h4wI41+YVVIswbrXqsJm5G5lTKe74BMppfhEPJeojRooOUBziYHZ2+DEqXVLfg6/5aQlrIrVFg
-	8Vr0Vdx7uN8k2Z95fG352ELRG8woCe804pcAZLNSusOAMjgRUBc2a0wp8KSe441v7LW9B+7IS2/
-	4r7DpFu80AmYjmurOfbiQ3hpQEJnIlToaJ4L+Luo8oz/KJtz3O3uJViICIEM8bWiGdto5MYCe6p
-	DQ2JFi8TwFUwlu40shvGLHDUut0pwOnPoJENyQP+Jd0B1YC78rWcYalSY83KGnYBjl7eOysOQjD
-	7nq004qIZ5kH7ZLL/5C8zeMIn772rjdi71LMDatXwvEeAd041DXmCRlB6J484ZNOmR/fN2XvCyI
-	zfSqYvgPBh0bcyZDeKMWkNqgposXu9wdkRwd9E1hhviIPfX2rPpTC/xs4UlEw13/RzXA8QUUmk1
-	KZZqJrInZZ2qY8EYMl3ivUaGCbfIcBWXTEf8wXkORc6nH2QqkdJ
-X-Received: by 2002:a05:6402:1c08:b0:6ba:bdfe:e47a with SMTP id 4fb4d7f45d1cf-6babdfee5c5mr18549313a12.41.1796217870052;
-        Wed, 02 Dec 2026 05:24:30 -0800 (PST)
-X-Received: by 2002:a05:6402:1c08:b0:6ba:bdfe:e47a with SMTP id 4fb4d7f45d1cf-6babdfee5c5mr18549303a12.41.1796217869669;
-        Wed, 02 Dec 2026 05:24:29 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc6192392fsm721589a12.15.2026.12.02.05.24.28
+        bh=JYQVqavuCfL5wFvo47NMU+wKB2fF1B1zjOz6Zqblh2o=;
+        b=TB0nq5HygC8K5UkGVkzS66rN7M8q0M4GViJ5EaWdw/rh3fYO2Iu6fDqyim1a6a0VAg
+         Y53DMjut4qiM3lpuszEivkZ/neu4dvVT0YFmhFSaN+mtTQXBFgnTAFhOWKKSD6CJ00AF
+         +lkMbRFERzu+WIolcTyGpm89VdOzMJ1dl/+++D6jUUejREDWLIt9X/VVWgbyXi9uP2pl
+         35c454P70SK1mLdw72lkU14QqMmgWAHOUxstctje3V4//Z5gl/41pg76yv5R4hEc8rWa
+         +ik322n/pXSmMSIIbAkqJqzcDGXZO4xUGvQGdLgweNwr/nGdfVtnpQMj8OBYKU7qMqCc
+         mOgQ==
+X-Forwarded-Encrypted: i=1; AL+hErHgri+ikHAy90vSjrkOgvkXbZplVVbKRMRJYSBSzaJn3tOB5BXczg7ScbucEZ8vfQ3vDEEPJuRg2eowJ5s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+k07ZEXmvqiAd1mSbKJV1t3NZGAZhupx70oWv/a6HWRrVP+ZZe
+	yS0z1rfod7pUVxLvG5W/pWnQERERr9fZfxoDOI3JUWLv3JIrN42Z9tfYyVFXhSJxva0=
+X-Gm-Gg: AZFdTZeu0h+RpKWKH1Q4lSUmRrxA+YP5ZkyA9rJhfDG13WX1bTDZRVlgSFQ7yOT88mw
+	rjwF9I8f5pvwwNJ6fwGQid+g1eB4aUXgqdqM1qPgGaSV8bLMLYnb6V6sMNpmRXdmGCIE6xkEinz
+	bolH2cFtQ0/QYvXMZAiBocv/GDPDC7bgaGvto5u+DSKACeHE3/XiJGX9IRRpGEF8x+iZ3Bte2Rs
+	OFniS5/EAjEmXukL6aCs6Z//nPYHyZQRfrceQalUAd3Qm38+w7VUrseJon7VUM7nGSDwKxyvBod
+	LowVdxAvNiJbFtZ2mIWDL0eIHCx1iCPtXsuBRQBC2NJde6kHac+U+9IPpp8gw7MNywvUR9cb89y
+	Kua5Kh09z2nYy4mOMAKuNmZ0/jyPIfb2BNbLNQQP/tGyoDaVQLdmllJl+3dJza7v4kWYShtxF8b
+	bNgRiZ9uYJ7yyyceLhBk4sZ05KaXEuhfTx4fS0RElZCBiD3QOMeyRbS/VMjwb6Izqt9H4GX9EJT
+	zwaxo8sXfTZjGIX0T/3LRasHWBd8fYV4gL2rWiz3Q2AiV2h5QSjgqyaTE0UaT03xXGDsxuauD0Y
+	UorIZQ==
+X-Received: by 2002:a05:622a:428d:b0:55c:54f1:a9fa with SMTP id d75a77b69052e-55d769e7ea5mr761514001cf.30.1796217905063;
+        Wed, 02 Dec 2026 05:25:05 -0800 (PST)
+Received: from ziepe.ca ([142.177.118.84])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55da87b3ba8sm237044791cf.1.2026.12.02.05.25.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:24:29 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Daolong Zhang <dlzhangak@isoftstone.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Viacheslav Dubeyko <slava@dubeyko.com>,
-	ceph-devel@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] ceph: add compression_hint mount option
-Date: Wed,  2 Dec 2026 13:24:27 +0000
-Message-Id: <20261202132427.599967-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <1796092809.6B0E3386.002.4jdlVG5Ycqz5sWq@fangwg01>
-References: <1796092809.6B0E3386.002.4jdlVG5Ycqz5sWq@fangwg01>
+        Wed, 02 Dec 2026 05:25:04 -0800 (PST)
+Received: from jgg by wakko with local (Exim 4.97)
+	(envelope-from <jgg@ziepe.ca>)
+	id 1xYkKV-00000003bBw-1j1e;
+	Wed, 02 Dec 2026 09:25:03 -0400
+Date: Wed, 2 Dec 2026 09:25:03 -0400
+From: Jason Gunthorpe <jgg@ziepe.ca>
+To: Dave Airlie <airlied@gmail.com>
+Cc: Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	Thomas =?utf-8?Q?Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Simona Vetter <simona.vetter@ffwll.ch>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Dongwon Kim <dongwon.kim@intel.com>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Xu Yilun <yilun.xu@linux.intel.com>,
+	Karl Mehltretter <kmehltretter@gmail.com>,
+	Baolu Lu <baolu.lu@linux.intel.com>,
+	Felix Kuehling <felix.kuehling@amd.com>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org, amd-gfx@lists.freedesktop.org,
+	linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
+	linux-rdma@vger.kernel.org, iommu@lists.linux.dev,
+	Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
+	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+	linux-nvme@lists.infradead.org,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	Mina Almasry <almasrymina@google.com>, netdev@vger.kernel.org,
+	Alexey Kardashevskiy <aik@amd.com>, zhipingz@meta.com,
+	treding@nvidia.com, jhubbard@nvidia.com, chaitanyak@nvidia.com,
+	Leon Romanovsky <leon@kernel.org>
+Subject: Re: [PATCH v3 03/24] dma-buf: Add the SGT DMA mapping type
+Message-ID: <20261202132503.GD351887@ziepe.ca>
+References: <eae24bcc-5d49-4f7a-a66b-164e8ff73bdd@amd.com>
+ <aw1S9_aGYflXPzjU@nvdebian.thelocal>
+ <CAPM=9txfgbKW9BN1Uwp0A6a-J35a=uzJf8LwsJ_j3i6nksqtcQ@mail.gmail.com>
+ <aw5yDFk2u_bzMZD8@nvdebian.thelocal>
+ <20f5fb10-b71a-40f9-bbb2-f99b4002bf08@amd.com>
+ <aw6MunWRlt-_MIke@nvdebian.thelocal>
+ <53a32383-4cf6-42ac-bbd5-476e69a3be5f@amd.com>
+ <CAPM=9txYvRT=bdSk5D56W9Wu5+UnfcGz-8Msj+wOns-XNXw1Ww@mail.gmail.com>
+ <20261202013043.GC351887@ziepe.ca>
+ <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,26 +136,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAPM=9tzBhoM0cdGVZ-d1T8Dgxtmh6K-zXGLqz9JcswXtQ66EDQ@mail.gmail.com>
 
-Hi Daolong,
+On Wed, Dec 02, 2026 at 11:41:46AM +1000, Dave Airlie wrote:
+> On Wed, 2 Dec 2026 at 11:30, Jason Gunthorpe <jgg@ziepe.ca> wrote:
+> >
+> > On Wed, Dec 02, 2026 at 10:47:28AM +1000, Dave Airlie wrote:
+> >
+> > > I think this is clearly where the divide is. I'm with Christian here,
+> > > the exporter allocate the resource, then it owns the lifetime of the
+> > > resource. In order for it to have complete ownership of the lifetime
+> > > of the resource it needs the ability to remove the resource from other
+> > > users (i.e. importers). If the exporter wasn't to free some pages, it
+> > > should have all the information necessary to do so but traversing a
+> > > list of places the object has been imported and a method to forcible
+> > > unlink it from that side.
+> >
+> > If you change iommu mappings without telling the driver you will
+> > create data corruption as new mappings can fall to places the device
+> > is still doing DMA.
+> >
+> > The driver MUST be involved in any reclaim/move/revoke process and
+> > DMABUF already has APIs for that. Managing this lifetime is one of the
+> > main things it does.
+> >
+> > I don't like this notion we can trust one side more than the other, it
+> > isn't like the exporter drivers are amazing clean things either. There
+> > is a reasonable level of nannying..
+> 
+> This isn't just about trust, it's about lifetime and ownership. If the
+> exporter owns the resource, the exporter should have all necessary
+> information to invalidate the resource and give it back to the system.
 
-With a compression hint, ceph_osdc_new_request() allocates two ops for a
-direct write but initializes only WRITE before allocating the messages. If
-a message allocation fails, cleanup releases both slots before the hint
-slot is initialized. A slot reused from a sparse read can still contain
-its already-freed extent pointer, so this can double-free it. Please make
-all op slots safe to release before a constructor failure, for both hint
-positions.
+Importers own their DMA mappings and are the only things that should
+ever be touching them. That is the way we expect DMA APIU to be used,
+it is why Rust has the DMA API wrapped with the bound driver concept.
 
-The initial (1, -1ULL) truncate pair also puts the hint before WRITE. In
-the experimental Crimson/BlueStore implementation at Ceph commit
-6d531bf08b7c, a first direct write to a new file can then abort the OSD:
-the hint creates the object, and WRITE queues a truncate to -1ULL, which
-BlueStore rejects. The classic OSD normalizes this sentinel. Please
-preserve the initial no-truncate semantics for Crimson as well, without
-reintroducing the missing-object problem for real truncates.
+It is an extremely abnormal lifetime to suggest that some driver
+should be operating the DMA API of someone elses device.
 
-Thanks,
-Alex
+I don't agree at all that having exporters operating the DMA API of
+importer devices makes any sense from a kernel lifetime perspective.
+
+> > Importers are expected to unmap. I think we have to consider any one
+> > that doesn't to be broken. You can't fix broken with more broken
+> > things like force DMA unmapping and hoping that there is an iommu,
+> > then hoping no corruption happens to crash the system.
+> 
+> But we should allow the exporter to tell the imported to invalidate,
+> wait for a response and then have the exporter free it.
+
+We have that already.
+
+> What the importer does in the invalidate is up to it, but the
+> exporter controls the resource lifetime and any things bound to
+> it. 
+
+Once the exporter asks for it to be invalidated it gets to assume
+nothing is touching it anymore.
+
+There is no reason for it to operate the DMA API of another driver,
+and doing so doesn't give more protections or a better life time
+design.
+
+> If the importer fails to invalidate the resource then that is a
+> clear problem. But an exporter can at least control all the mappings
+> for the resource and tear them down without leaking things.
+
+It really can't. Without an iommu the dma unmap does nothing. If you
+unmap while DMA is still running you risk random corruption from
+future maps.
+
+Choosing to unmap without synchronizing in the HW is an extreme
+dangerous action, and IMHO, accepting this buggy choice should be in
+side the driver that is doing it, not hidden in layers of software.
+
+> > I just saw someone in drivers/media do the most insane thing with the
+> > new DMA API, unbelievable. No matter what we build someone will find a
+> > creative way to abuse it.
+> >
+> > We need to have a 3rd party "Switzerland" if you want to keep this
+> > direction that limits the exposure of either side to the details.
+> 
+> If I had rust for this I'd be happier, but we don't get a
+> switzerland,
+
+Why not? This thread had several offers of some kind of dmabuf related
+mapping library whatever you want to call it.
+
+That's a fine Switzerland.
+
+> but we should at least be speaking in terms of ownership and lifetime
+> of resources and what can reasonable be defended against.
+
+IMHO most of the problem here is the push to make unreasonable and
+difficult design choices because we have to defend against other
+drivers in the kernel. While somehow, against all reason, insisting
+that the exporting DRM drivers should be given the most sensitive
+access of everything.
+
+> Okay maybe on that one we can give in, I do think path + offset/length
+> lists might make sense for things like NVLINK/UALINK though were there
+> is more arbitrary path to the resource than just what is CPU
+> visible,
+
+I think UALINK type devices you want a VRAM offset relative to the end
+point. That gets converted into a fabric address through the fabric
+mapping hardware.
+
+> but maybe dma_addr_t can encapsulate that, but for some things it
+
+No. Do not abuse dma_addr_t for things that do not come from the DMA
+API, I think this has been said many times over the years. :(
+
+> > Even the P2P permitted placement selection shouldn't be open coded in
+> > drivers, this is a bit tricky to do well and none of the DRM drivers
+> > get there.
+> 
+> Because nobody has written the code to do it?
+
+Lack of abstractions in dmabuf to help manage all of this, IMHO.
+
+> > FWIW it is a huge pita to make things work like this inside iommufd
+> > and if it gets messed up then iommufd will explode in a bad way.
+> > It is so much easier to feed through phys_addr_t since we already have
+> > this infrastructure.
+> 
+> It's easier, but you don't respect lifetimes then.
+
+Ridiculous. iommufd can be trusted to honor the existing invalidate
+callback. Far more than we can trust a random DRM driver to operate
+the iommu API correctly.
+
+It is completely lifetime inappropriate for any other drivers to be
+reaching into the iommu_domain object entirely and fully controlled by
+iommufd. It breaks the encapsulation, complicates the code, and
+invites creative abuses from the GPU drivers.
+
+Do not use lifetimes as a justification for this backwards design.
+
+Jason
