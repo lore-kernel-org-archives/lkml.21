@@ -1,54 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228855;
-	b=K/NRMqelj1JSVyNaWK+amlU1O6VSIjmT5oHXD0d2kA1KY6AeN6nzmakXDCFb6eh1u01j
-	 PqTSK1CGuD7mGWL581kc0D+Y6dNucXEnLlsVCEpX97ED03ArDNJyYiFchtzM24T8xCqRv
-	 NZLBZd6kdZ3Y/JmeKa3eVvY8iJBPe4iREe7+V+MMjJuagYY293FS8Q3DWFb4NL5nDKSVg
-	 YFoI3KMfT9KwA3wFrbWdNdzmTnTdTllMnMCnwcjIw+x/yEoj3+kUisTbrB6HQVkAUhAlP
-	 LR+z8Z23gTz+oVNPQF4TbVZ1P+HT2scmuX6KG4BVbvw5QOZYHAwkoobt1iXwdUuyC2Q==
+	t=1796228895;
+	b=x+4q6q0+QqmMm+X8UGLMw+rVRHJacl8OWUin/Kou8Xzb3cFmjOh+D5rzPMAfiggj4Lot
+	 tScCi29PmnVSvCztP960FEJMvsgLhn/cQr8zKCcCB/THFWUh4GGhhKqGy68fAuqGBAZnO
+	 BbEdmaNXb8jisHqt8jGlIcpbdZkRMZXKGvW38Ucd5NHDEbQ3+o4YnqLIi1GZe4rE3QO5Y
+	 NZ5zGn2DSBYfzLEJ1h3vzwHiFiPpWgZzvAytEPSEHKG70nHVOlPI5iHfWeXXu+cpkS3tQ
+	 VijTszTRfs3mz8CLzkFtYNm/bi2QU1HTUXrKpYE6c4mQa6iyuOEtBykPpsO9dhERgxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228855;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=f59geWIj6R1jsLSwTmEgqyjs2Gt67ndT3i9QlHCAPW4=;
-	b=vjEuOU/h1ZPZ8HEf6Bb6VgClYwzVxkimHSw+6UJ6cL6EShzLwlAmbhsBjjdZO/6XEPeN
-	 jWBqwTqcXEz2HJnDq/2sMokY5S3WTm7Nwh/R2ddA7uTxBleC1y+m6YkMvnWu17JFa9Ta6
-	 /GO/iuvL3RmXgQdKu3rYgw9kcaTWIypLyEnm/U/kRfZ7DvXPKxb1EyI7H1OQnGgw6Ud5A
-	 AK0knRQPimmu0Vf+xy05UT55HwpdpekyvHVIXp3BOUVq+2lgeORa6js7bHO8RkfZ0h04t
-	 5FbgYIv8kxpmaNEmfoC/PychadCxghRSfrGBKjev1QDVqJS13StOegQeUTwzsYRjmKg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228895;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:
+	 X-EPHeader:X-CMS-RootMailID:References;
+	bh=hrK/p8z3yX8P1svwyooPoLQIfxCPXNOqDOgFkjL4wSk=;
+	b=jVgFgI6DU1jJsZ2C1GZMgUj9Bs7u4f4r43Xmi5P3iB210mi11CfLENyve/Ya9pR1m+R3
+	 7dNeToTgwhvXUcoX+T+5Uc20xeG7k8INcct8nfXi9T8sRwG5cIe7GHqTcckzah3Hc5P9H
+	 gEuOlw+Hc0Jm5tb3lH6MIp6iowf/dT3FJ9IOhdq2hIvViQn9bJ2vpWzxctUaOhSFPZWOA
+	 1cgXOgHNNHUI4KAAeYRIVOgs5ZPqNT8BWKBBp2cnwC22PPC+45skKFbK8VoIEcNy1PwDZ
+	 69WTBFXRSNpPvRC9qbeOqsPD5Qaew+vh+Lh/CF2ti43xW/4rsK1yP0FzzOnDMqlHN+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYUqj0y2;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=fFHahtd5;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19389606A31A;
-	Wed,  2 Dec 2026 16:27:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DFAA606A31A;
+	Wed,  2 Dec 2026 16:28:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DFAA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CYUqj0y2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 295341F000C1;
-	Wed,  2 Dec 2026 16:27:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796228854;
-	bh=f59geWIj6R1jsLSwTmEgqyjs2Gt67ndT3i9QlHCAPW4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=CYUqj0y2Qi3oBiNs1Mwn5Bu62fodFXzcdejZaI/DTiZ33w6nW+fVJL2zlG73lXP/h
-	 CCZ3RCmyzCfVtYnFhW/D7wXm7K8E6D8ChDTVXlF+8uufg55UdazbOs1E0q4KwxNkOy
-	 9QMFnp+33MsN/JhTvG6K5G/CdoQxXgiKNOqw5vFcpElWFph+bM7oaMWUCBGG6Sk2yB
-	 nxTyrgk0xUsWLlOGlIK4bJBRqBA01XsGh16epc60ZC30zuNbKKy9Nj9QAUI3eifzKn
-	 hkzDqDRc5b2741OXxMtC4Yubg02MD3Y5ttQtcW6RKfrKnH0r2jAgbTMmN5Fv1JAvFQ
-	 xUm5jSdrx7kcA==
-Date: Wed, 2 Dec 2026 17:27:32 +0100
-From: Antoine Tenart <atenart@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: LKML <linux-kernel@vger.kernel.org>, 
-	Linux Trace Kernel <linux-trace-kernel@vger.kernel.org>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>
-Subject: Re: [PATCH v2] tracing: Free all event filters after RCU
- synchronization
-Message-ID: <axBGi_HcpTHAUknd@toolbx>
-References: <20261201155010.3f9d268d@gandalf.local.home>
+	dkim=pass (1024-bit key, unprotected) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=fFHahtd5
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162810euoutp0164923752619439bb2a00effb8ada5eae~tfKjRE8i50985009850euoutp01D;
+	Wed,  2 Dec 2026 16:28:10 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202162810euoutp0164923752619439bb2a00effb8ada5eae~tfKjRE8i50985009850euoutp01D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796228890;
+	bh=hrK/p8z3yX8P1svwyooPoLQIfxCPXNOqDOgFkjL4wSk=;
+	h=From:Subject:Date:To:Cc:References:From;
+	b=fFHahtd5+NFj46icU8n/kMVNBuoUuOE0F3Pqgv0qq4BSdApY4LHLyj/+IfxISCOO4
+	 sqOuiwesyZnjd3W+FkZILL5cJl8TSPCfa9JQNzwsK8AEAwQxu2xlF1tPAwOFM/4E9e
+	 Z7FXKNaINHZu/TpaeP+016L8qUeZOCFeM5haR4I0=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59~tfKi02PNr2380423804eucas1p2I;
+	Wed,  2 Dec 2026 16:28:10 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162808eusmtip27487fe65c63d05be7e4668820dc09101~tfKg8AnhW1198611986eusmtip2p;
+	Wed,  2 Dec 2026 16:28:08 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Subject: [PATCH v9 00/16] drm: starfive: jh7110: Enable display subsystem
+Date: Wed, 02 Dec 2026 17:27:58 +0100
+Message-Id: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,361 +66,453 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201155010.3f9d268d@gandalf.local.home>
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAA9HEGsC/4XSS27cMAwG4KsYWkeFRL0or3qPogs9qFhBxk7si
+	dHBIHevJikSNzaQJSXwI0j8V7bQXGlhfXdlM611qdPYCn/XsTSE8Z54za1mIMBIoSR/GJyUgqd
+	HCiNfaMzcZQANUqIAy1rf00yl/nkzf/1u9VCX8zRf3kascHu9aVYg4IG2AhdcKWlRJIw+y59LO
+	C0v4/2PNJ3YzVvVp+GFPjJUM4JIPppYtHf0n3HXfdurURcfyIGTZj9fb+ZLc2ToZhRBumRbICX
+	cG2ZjgD8yTDMQos5IKtnk9ob9MKQ4NmwznPHGa9IqpLI33KchhT0yXDMsFkfBe6ly3Bu4MeDwp
+	tiMTB6sMjmj+bLL63toZnp+afk7vyeHxbAQb/+neu47Y0uKQSvMxWSbRImRYpvibhc2peiYwSc
+	QbJvbvvt3m4+c1XGc+JBPlT8NF46KTCrBakWqb1sc9Epwm6acE58KH6dM3LqQfEAsZGK/yrbF6
+	1/sugL3TQMAAA==
+X-Change-ID: 20251031-jh7110-clean-send-7d2242118026
+To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
+	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
+	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
+	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
+	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
+	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
+	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
+	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
+	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
+	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
+	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
+	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
+	Sadhasivam <mani@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
+	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
+	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
+	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
+	<cristian.ciocaltea@collabora.com>,  Conor Dooley
+	<conor.dooley@microchip.com>,  Krzysztof Kozlowski
+	<krzysztof.kozlowski@oss.qualcomm.com>,  Byron Stanoszek
+	<gandalf@winds.org>, Owen O'Hehir <oo.hehir@gmail.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=21375;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=pUwfr/oU8n0hA0Gyzq4BQbjC0iwqpoTL5jZ1wPLEQKA=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIt9Z1x81/yyqNSupTqvsi72M0217/uypevVIZ39N
+	n8XLf61saOUhUGMg0FWTJHl7MZoI8l/DE/Ljz/+BTOHlQlkCAMXpwBMZMtlRobD4b4LV3zSSVhQ
+	Feun/dhkgszvh9dVD4tzs/js19ewSlRl+F91RdRk5v2lzzf5qm//ZdkeFSu8euUvpbzW23aWicG
+	qjYwA
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59
+References: <CGME20261202162810eucas1p23142a6a51bbc7676667bdc7641d47d59@eucas1p2.samsung.com>
 
-On Tue, Dec 01, 2026 at 03:50:10PM -0500, Steven Rostedt wrote:
-> From: Steven Rostedt <rostedt@goodmis.org>
-> 
-> The global functions free_event_filter() and ftrace_profile_free_filter()
-> do not wait the full tracepoint synchronization needed before freeing a
-> filter. That is, if a tracepoint was activated and disabled, there could
-> still be an in-flight reading of the tracepoint that accesses the filter.
-> If the filter is freed before that RCU synchronization, it could cause a
-> use-after-free bug.
-> 
-> Most of the filter freeing code uses a delay_free_filter() call or uses a
-> try_delay_free_filter() to wait for the synchronization period to finish
-> before freeing the filters.
-> 
-> The try_delay_free_filter() allocates a temporary list object to use to
-> hold the filters to attach to the RCU and work queue callbacks. If the
-> allocation fails, it simply calls the trace RCU synchronization needed in
-> the function (causing the caller to wait).
-> 
-> Since filters are only created when used there's no reason to create a
-> separate descriptor to hold the RCU and work queue fields. Just add them
-> to the struct event_filter structure and then use the filter itself to
-> add it to the RCU lists for freeing. This means that the
-> try_delay_free_filter() call will always succeed.
-> 
-> Instead of having a separate item and list head descriptor for the freeing
-> of the filters, the event_filter itself is used. For freeing a list of
-> filters, use the first one as the list_head and attach the rest to that
-> filter and send that first one to the RCU function callbacks.
-> 
-> The try_delay_free_filter() is replaced with a free_filter_init() that
-> will initialize the filter->list to be an empty list and send it through
-> the delay logic.
-> 
-> Now update the free_event_filter() and the ftrace_profile_free_filter()
-> functions to use the new free_filter_init() so that their filters wait the
-> necessary duration before being freed. This also removes a lot of code and
-> makes it simpler.
-> 
-> Cc: stable@vger.kernel.org
-> Fixes: a9d0aab5eb33 ("tracing: Fix regression of filter waiting a long time on RCU synchronization")
-> Reported-by: Antoine Tenart <atenart@kernel.org>
-> Link: https://lore.kernel.org/linux-trace-kernel/20261126132830.14992-1-atenart@kernel.org/
-> Signed-off-by: Steven Rostedt <rostedt@goodmis.org>
+This series enables the display subsystem on the StarFive JH7110.
 
-With both this and
-https://lore.kernel.org/linux-trace-kernel/20261202162333.168965-1-atenart@kernel.org/T/
-I could not reproduce the race anymore.
+Merging: everything except the DT patch goes through drm-misc:
 
-Tested-by: Antoine Tenart <atenart@kernel.org>
+  drm-misc                     1-14, 16
+    drivers/gpu/drm/bridge/, include/drm/bridge/, the display bindings,
+    and, as Conor asked, the StarFive SoC drivers and bindings (patches
+    2-4, 12 and 13, which carry his Acked-by), since the display
+    bindings and drivers belong together.
 
-Thanks!
+  Conor's tree                 15
+    The DT patch is included for review and testing only. As Conor
+    asked, I will resend it to him on its own once the rest is applied.
 
-> ---
-> Changes since v1: https://patch.msgid.link/20261201151540.797d15a0@gandalf.local.home
-> 
-> - Remove newly unused function __free_subsystem_filter() (Sashiko)
-> 
-> - Initialize the temporary filter_list variable with kzalloc_obj() (Sashiko)
-> 
->  kernel/trace/trace.h               |   5 +
->  kernel/trace/trace_events_filter.c | 153 +++++++++--------------------
->  2 files changed, 54 insertions(+), 104 deletions(-)
-> 
-> diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-> index ff08474d6e79..0e63332a664c 100644
-> --- a/kernel/trace/trace.h
-> +++ b/kernel/trace/trace.h
-> @@ -1589,6 +1589,11 @@ struct prog_entry;
->  struct event_filter {
->  	struct prog_entry __rcu	*prog;
->  	char			*filter_string;
-> +	struct list_head	list;
-> +	union {
-> +		struct rcu_head		rcu;
-> +		struct rcu_work		rwork;
-> +	};
->  };
->  
->  struct event_subsystem {
-> diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-> index 588215f7252f..9f3040f9a62a 100644
-> --- a/kernel/trace/trace_events_filter.c
-> +++ b/kernel/trace/trace_events_filter.c
-> @@ -1370,11 +1370,6 @@ static void __free_filter(struct event_filter *filter)
->  	kfree(filter);
->  }
->  
-> -void free_event_filter(struct event_filter *filter)
-> -{
-> -	__free_filter(filter);
-> -}
-> -
->  static inline void __remove_filter(struct trace_event_file *file)
->  {
->  	filter_disable(file);
-> @@ -1393,45 +1388,31 @@ static void filter_free_subsystem_preds(struct trace_subsystem_dir *dir,
->  	}
->  }
->  
-> -struct filter_list {
-> -	struct list_head	list;
-> -	struct event_filter	*filter;
-> -};
-> -
-> -struct filter_head {
-> -	struct list_head	list;
-> -	union {
-> -		struct rcu_head		rcu;
-> -		struct rcu_work		rwork;
-> -	};
-> -};
-> -
-> -static void free_filter_list(struct filter_head *filter_list)
-> +static void free_filter_list(struct event_filter *filter_list)
->  {
-> -	struct filter_list *filter_item, *tmp;
-> +	struct event_filter *filter_item, *tmp;
->  
->  	list_for_each_entry_safe(filter_item, tmp, &filter_list->list, list) {
-> -		__free_filter(filter_item->filter);
->  		list_del(&filter_item->list);
-> -		kfree(filter_item);
-> +		__free_filter(filter_item);
->  	}
-> -	kfree(filter_list);
-> +	__free_filter(filter_list);
->  }
->  
->  static void free_filter_list_work(struct work_struct *work)
->  {
-> -	struct filter_head *filter_list;
-> +	struct event_filter *filter_list;
->  
-> -	filter_list = container_of(to_rcu_work(work), struct filter_head, rwork);
-> +	filter_list = container_of(to_rcu_work(work), struct event_filter, rwork);
->  	free_filter_list(filter_list);
->  }
->  
->  static void free_filter_list_tasks(struct rcu_head *rhp)
->  {
-> -	struct filter_head *filter_list = container_of(rhp, struct filter_head, rcu);
-> +	struct event_filter *filter = container_of(rhp, struct event_filter, rcu);
->  
-> -	INIT_RCU_WORK(&filter_list->rwork, free_filter_list_work);
-> -	queue_rcu_work(system_dfl_wq, &filter_list->rwork);
-> +	INIT_RCU_WORK(&filter->rwork, free_filter_list_work);
-> +	queue_rcu_work(system_dfl_wq, &filter->rwork);
->  }
->  
->  /*
-> @@ -1440,43 +1421,25 @@ static void free_filter_list_tasks(struct rcu_head *rhp)
->   * Instead of waiting for it, simply call these via the call_rcu*()
->   * variants.
->   */
-> -static void delay_free_filter(struct filter_head *head)
-> +static void delay_free_filter(struct event_filter *filter)
->  {
-> -	call_rcu_tasks_trace(&head->rcu, free_filter_list_tasks);
-> +	if (!filter)
-> +		return;
-> +	call_rcu_tasks_trace(&filter->rcu, free_filter_list_tasks);
->  }
->  
-> -static void try_delay_free_filter(struct event_filter *filter)
-> +static void free_filter_init(struct event_filter *filter)
->  {
-> -	struct filter_head *head;
-> -	struct filter_list *item;
-> -
-> -	head = kmalloc_obj(*head);
-> -	if (!head)
-> -		goto free_now;
-> -
-> -	INIT_LIST_HEAD(&head->list);
-> -
-> -	item = kmalloc_obj(*item);
-> -	if (!item) {
-> -		kfree(head);
-> -		goto free_now;
-> -	}
-> -
-> -	item->filter = filter;
-> -	list_add_tail(&item->list, &head->list);
-> -	delay_free_filter(head);
-> -	return;
-> +	if (!filter)
-> +		return;
->  
-> - free_now:
-> -	/* Make sure the filter is not being used */
-> -	tracepoint_synchronize_unregister();
-> -	__free_filter(filter);
-> +	INIT_LIST_HEAD(&filter->list);
-> +	delay_free_filter(filter);
->  }
->  
-> -static inline void __free_subsystem_filter(struct trace_event_file *file)
-> +void free_event_filter(struct event_filter *filter)
->  {
-> -	__free_filter(event_filter(file));
-> -	file->filter = NULL;
-> +	free_filter_init(filter);
->  }
->  
->  static inline void event_set_filter(struct trace_event_file *file,
-> @@ -1495,47 +1458,33 @@ static void filter_free_subsystem_filters(struct trace_subsystem_dir *dir,
->  					  struct event_filter *filter)
->  {
->  	struct trace_event_file *file;
-> -	struct filter_head *head;
-> -	struct filter_list *item;
-> -
-> -	head = kmalloc_obj(*head);
-> -	if (!head)
-> -		goto free_now;
-> +	struct event_filter *filter_list = NULL;
-> +	struct event_filter *efilter;
->  
-> -	INIT_LIST_HEAD(&head->list);
-> +	if (filter) {
-> +		filter_list = filter;
-> +		INIT_LIST_HEAD(&filter->list);
-> +	}
->  
->  	list_for_each_entry(file, &tr->events, list) {
->  		if (file->system != dir)
->  			continue;
-> -		item = kmalloc_obj(*item);
-> -		if (!item)
-> -			goto free_now;
-> -		item->filter = event_filter(file);
-> -		list_add_tail(&item->list, &head->list);
-> -		event_clear_filter(file);
-> -	}
-> -
-> -	item = kmalloc_obj(*item);
-> -	if (!item)
-> -		goto free_now;
-> -
-> -	item->filter = filter;
-> -	list_add_tail(&item->list, &head->list);
->  
-> -	delay_free_filter(head);
-> -	return;
-> - free_now:
-> -	tracepoint_synchronize_unregister();
-> +		efilter = event_filter(file);
-> +		if (!efilter)
-> +			continue;
->  
-> -	if (head)
-> -		free_filter_list(head);
-> +		if (!filter_list) {
-> +			filter_list = efilter;
-> +			INIT_LIST_HEAD(&efilter->list);
-> +		} else {
-> +			list_add_tail(&efilter->list, &filter_list->list);
-> +		}
->  
-> -	list_for_each_entry(file, &tr->events, list) {
-> -		if (file->system != dir || !file->filter)
-> -			continue;
-> -		__free_subsystem_filter(file);
-> +		event_clear_filter(file);
->  	}
-> -	__free_filter(filter);
-> +
-> +	delay_free_filter(filter_list);
->  }
->  
->  int filter_assign_type(const char *type)
-> @@ -2377,14 +2326,14 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
->  				char *filter_string)
->  {
->  	struct trace_event_file *file;
-> -	struct filter_list *filter_item;
->  	struct event_filter *filter = NULL;
-> -	struct filter_head *filter_list;
-> +	struct event_filter *filter_list;
-> +	struct event_filter *efilter;
->  	bool fail = true;
->  	int ret = -ENOMEM;
->  	int err;
->  
-> -	filter_list = kmalloc_obj(*filter_list);
-> +	filter_list = kzalloc_obj(*filter_list);
->  	if (!filter_list)
->  		return -ENOMEM;
->  
-> @@ -2413,18 +2362,16 @@ static int process_system_preds(struct trace_subsystem_dir *dir,
->  			fail = false;
->  		}
->  
-> -		filter_item = kzalloc_obj(*filter_item);
-> -		if (!filter_item)
-> -			goto fail_mem;
-> -
-> -		list_add_tail(&filter_item->list, &filter_list->list);
->  		/*
->  		 * Regardless of if this returned an error, we still
->  		 * replace the filter for the call.
->  		 */
-> -		filter_item->filter = event_filter(file);
-> +		efilter = event_filter(file);
->  		event_set_filter(file, filter);
->  		filter = NULL;
-> +
-> +		if (efilter)
-> +			list_add_tail(&efilter->list, &filter_list->list);
->  	}
->  
->  	if (fail)
-> @@ -2623,7 +2570,7 @@ int apply_event_filter(struct trace_event_file *file, char *filter_string)
->  
->  		event_clear_filter(file);
->  
-> -		try_delay_free_filter(filter);
-> +		free_filter_init(filter);
->  
->  		return 0;
->  	}
-> @@ -2646,9 +2593,7 @@ int apply_event_filter(struct trace_event_file *file, char *filter_string)
->  			filter_disable(file);
->  
->  		event_set_filter(file, filter);
-> -
-> -		if (tmp)
-> -			try_delay_free_filter(tmp);
-> +		free_filter_init(tmp);
->  	}
->  
->  	return err;
-> @@ -2702,7 +2647,7 @@ void ftrace_profile_free_filter(struct perf_event *event)
->  	struct event_filter *filter = event->filter;
->  
->  	event->filter = NULL;
-> -	__free_filter(filter);
-> +	free_filter_init(filter);
->  }
->  
->  struct function_filter_data {
-> @@ -3145,7 +3090,7 @@ static __init int ftrace_test_event_filter(void)
->  
->  		mutex_unlock(&event_mutex);
->  
-> -		__free_filter(filter);
-> +		free_filter_init(filter);
->  
->  		if (test_pred_visited) {
->  			printk(KERN_INFO
-> -- 
-> 2.53.0
-> 
+The dc8200 compatible from v7 is already in drm-misc-next, so this
+series is based on drm-misc-next.
+
+This series depends on the PHY series for linux-phy, "phy: Add the
+StarFive JH7110 Innosilicon HDMI PHY" [1], now at v8: the
+jh7110-hdmi-subsystem binding (patch 2) and the vout-subsystem example
+(patch 4) reference the PHY binding, so they need it to pass
+dt_binding_check, and the DT needs the PHY driver at runtime. There is
+no build dependency.
+
+It is also based on "drm/bridge: inno-hdmi: Fix sync polarity, hotplug
+and DDC adapter" [2], which carries the two inno-hdmi fixes that were
+patches 1 and 2 up to v8, plus a third one. Patch 6 does not apply
+without them, so they need to go into drm-misc-next first.
+
+[1] https://lore.kernel.org/all/20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com/
+[2] https://lore.kernel.org/all/20261127-inno-hdmi-ddc-of-node-v1-0-465622e1b7ad@samsung.com/
+
+There are no out-of-tree dependencies: the dc8200 driver, the th1520
+reset controller and the inno-hdmi bridge that the RFC listed as
+prerequisites are all upstream now.
+
+The clk patch that was 14/20 in v4 went in through the clk tree and is
+in v7.4-rc1 (af384d6e0573). The DT patch needs it at runtime for the
+pixel MUXes to follow the PHY.
+
+The dom_vout block holds the display controller (dc8200), the clock
+generator (voutcrg) and the HDMI IP, all inside PD_VOUT. The HDMI IP is
+a single register block containing both the controller and the PHY,
+which are described as separate children because they have separate
+resources:
+
+  - the PHY takes only the 24 MHz reference clock, and provides the
+    pixel clock that voutcrg routes on to the dc8200 pixel MUXes, and
+    the phy the controller uses
+  - the controller takes pclk/mclk/bclk from voutcrg
+
+It is the same Innosilicon PHY that the RK3328 describes as its own
+hdmiphy node; here it shares a register window with the controller.
+
+The parent maps the register block and owns the regmap its two children
+share. Everything in the region sits behind one NoC port whose clock and
+reset gate access to it, inside PD_VOUT, so the vout subsystem node from
+the RFC is back and owns those for as long as any child exists.
+
+Patch 8 adds a .mode_valid platform op to inno-hdmi.
+inno_hdmi_bridge_mode_valid() checks the pixel clock against
+hdmi->refclk, but that clock only exists where a "ref" clock is
+described. The JH7110 gets its pixel clock from the PHY, so refclk is
+NULL and the check was skipped: unsupported modes were advertised, the
+modeset then "succeeded" because the atomic enable path cannot fail, and
+the display stayed blank.
+
+Patch 9 makes the inno-hdmi PHY configuration table optional. The
+JH7110 drives its PHY through a separate driver, so the table only ever
+existed to get past a probe time check, and the pre-emphasis and
+drive-strength writes it fed belong to the integrated PHY the JH7110
+does not have.
+
+Patch 11 makes the HDMI version inno-hdmi advertises selectable. Since
+v7.4-rc1 it advertises HDMI 1.2 for every integration, which caps the
+TMDS character rate at 165 MHz. That fits Rockchip, but on the JH7110,
+which supports HDMI 1.4b, it hid all eight 3840x2160 and 4096x2160
+modes. Rockchip keeps HDMI 1.2.
+
+Patches 5-11 change the inno-hdmi bridge, which the Rockchip
+RK3036 and RK3128 use as well. Patch 6 moves its register access to a
+regmap, Rockchip included. I have no Rockchip hardware, so on Rockchip
+they are build tested only (arm and riscv). A Tested-by would help.
+
+Testing
+=======
+
+Tested on a VisionFive 2 v1.3B using modetest, with the PHY series
+applied.
+
+All 42 modes the sink advertises work, with nothing in dmesg. Pixel
+clocks run from 25.175 MHz (640x480@59.94) up to 297 MHz
+(4096x2160@30), including 3840x2160 and the full 1920x1080 and 1280x720
+rate families.
+
+The four modes the RFC reported as broken work now too: 2560x1440@59.95,
+2048x1080@60.00, 2048x1080@24.00 and 720x400@70.08.
+
+Before patch 8, four of the advertised modes failed: 1680x1050@59.95
+(146.250 MHz), 1400x1050@59.98 (121.750), 1152x864@59.97 (81.768) and
+1280x768@60.35 (80.140). Those pixel clocks are not in the PHY pre-PLL
+table, so clk_set_rate() returned -EINVAL and the screen stayed black
+while userspace saw a successful modeset. They are rejected in
+.mode_valid now; the other refresh rates of those resolutions still work.
+
+The mux the HDMI controller programs in dom_vout_syscon has a DP and a
+DPI branch, and the DT wires the DPI one, so the DP branch was checked
+separately by moving the input endpoint to the DC8200's DP output on a
+throwaway branch. SYSCFG_4 reads 0x4c0b0000 instead of 0x0c0b0000, the
+output is identical to the DPI path and all 42 modes set. Sweeping
+VOUT_HDMI_DP_YUV_MODE over its four values with a mode held shows only
+RGB giving a correct picture, as documented.
+
+Every commit builds for riscv, and the Rockchip inno-hdmi glue also for
+arm.
+
+Notes
+=====
+
+The JH7110 has no central MAINTAINERS entry and maintainership is
+fragmented, so patch 16 adds one for the display subsystem and I am
+happy to help maintain it. The PHY series adds its own entry for the
+JH7110 HDMI PHY.
+
+checkpatch warns "does MAINTAINERS need updating?" on the patches adding
+files, because that entry comes in patch 16.
+
+Thanks to Icenowy Zheng for the dc8200 driver and for explaining how the
+SoC and the display pipeline fit together.
+
+Thanks also to Dominique Belhachemi, who got rid of the vout-subsystem
+wrapper and helped with the testing, to Maud Spierings for testing on a
+Framework 13 panel, to Byron Stanoszek and Owen O'Hehir for testing, and
+to Graham Markall for testing the JH7110 display patches independently
+and writing up the results:
+https://big-grey.co.uk/2026/01/26/testing-starfive-jh7110-display-controller-patches/
+
+Link to v1: https://lore.kernel.org/all/20251108-jh7110-clean-send-v1-0-06bf43bb76b1@samsung.com/
+
+---
+Changes in v9:
+- The two inno-hdmi fixes (v8 patches 1 and 2) moved to a separate
+  series [2], which this one is based on, so all patches shift down by
+  two
+- Patch 14: make tx_rst a local and use
+  devm_reset_control_get_exclusive_deasserted(), called after the
+  clocks are enabled (Philipp)
+- Patch 1: refer to the hdmi-subsystem binding by file name in the
+  example comment, as the file only exists from patch 2 (DT bot)
+- Patches 2 and 4: note the PHY series dependency below the fold
+- Link to v8: https://lore.kernel.org/r/20261124-jh7110-clean-send-v8-0-de92635dd857@samsung.com
+
+Changes in v8:
+- Rebased onto drm-misc-next, which already has the dc8200 compatible
+  (v7 patch 6, applied by Icenowy), so that patch is dropped
+- Everything except the DT patch now goes through drm-misc, and the DT
+  patch is for review and testing only, to be resent separately (Conor)
+- Patch 2 reports hotplug through drm_bridge_hpd_notify() instead of
+  checking bridge.dev, which also covers the bridge being detached while
+  the interrupt is live, and requests the interrupt after the bridge is
+  added; Heiko's Reviewed-by dropped because the approach changed
+- DT: dc8200 and the HDMI controller are disabled in jh7110.dtsi and
+  enabled in jh7110-common.dtsi; dropped the no-op &voutcrg override
+- Patch 11 commit message says which writes it skips
+- Depends on PHY series v8
+- Collected Conor's Acked-by and Owen O'Hehir's Tested-by
+- Link to v7: https://lore.kernel.org/r/20261106-jh7110-clean-send-v7-0-68f7ea9913db@samsung.com
+
+Changes in v7:
+- Moved the hdmi-subsystem and vout-subsystem bindings from
+  bindings/soc/starfive/ to bindings/display/starfive/ (Conor)
+- inno-hdmi: access the registers only through a regmap, the parent's
+  or an MMIO one over the controller's own resource, instead of keeping
+  two register paths (Heiko). Patch 9 is renamed to "Use a regmap for
+  register access" and drops its Reviewed-by and Tested-by tags, since
+  the Rockchip path changed
+- Trimmed the comment in the NULL drm_device fix (Heiko)
+- Collected Heiko's Reviewed-by on patches 1 and 2
+- Rebased onto v7.4-rc1, which has the clk patch and now creates
+  drivers/soc/starfive/ itself, so patches 15 and 16 add their Kconfig
+  entries to its existing menu
+- New patch 14 makes the advertised HDMI version selectable, and the
+  JH7110 advertises HDMI 1.4. The HDMI 1.2 that v7.4-rc1 advertises for
+  every inno-hdmi user hid the 3840x2160 and 4096x2160 modes
+- Link to v6: https://lore.kernel.org/r/20261029-jh7110-clean-send-v6-0-759594e43acf@samsung.com
+
+Changes in v6:
+- Split the PHY patches into their own series (Vinod)
+- New patch 2: the hotplug NULL drm_device guard is split out of "Split
+  probe out of bind" into its own patch (Heiko)
+- inno_hdmi_bind() takes a platform_device, like dw_hdmi_bind() (Heiko)
+- Describe the HDMI PHY node by its resources rather than by the probe
+  cycle, in the commit messages and the Kconfig help (Krzysztof)
+- Rebased onto v7.3, collected tags
+- Link to v5: https://lore.kernel.org/r/20260929-jh7110-clean-send-v5-0-82b4d8e3c6c7@samsung.com
+
+Changes in v5:
+- Rebased onto v7.3-rc5.
+- Dropped the clk patch, applied as af384d6e0573.
+- New patch 13 makes the HDMI_SYS_CTRL register clock source selectable
+  per platform, and the JH7110 selects the TMDS clock. The driver drove
+  the register interface from the system clock for everyone, and a
+  Framework 13 panel flickers continuously that way (Maud Spierings).
+  Rockchip keeps the system clock, so this is a no-op there. This was
+  listed as a known limitation in v4.
+- New patch 1 fixes v_HSYNC_POLARITY and v_VSYNC_POLARITY, which have
+  been swapped in inno-hdmi since the driver was merged. The hardware
+  puts HSYNC in bit 2 and VSYNC in bit 3, and the driver had them the
+  other way round. Almost all CEA modes drive both syncs with the same
+  polarity, so the two writes are indistinguishable and the bug only
+  shows on a mode whose polarities differ - a band of black rows at the
+  top of the screen, vsync_end - vsync_start + 1 rows tall. Reported
+  independently by Dominique Belhachemi, Maud Spierings and Byron
+  Stanoszek, and confirmed against the RK3128 TRM by Icenowy Zheng, so
+  this is a Rockchip fix too.
+- Added a 201 MHz entry to the JH7110 pre-PLL table for a 2560x1440
+  mode Byron Stanoszek runs on a Dell U2711. It is derived the same way
+  as the neighbouring entries (fbdiv 134, /16, VCO 3.216 GHz) but I have
+  no sink that asks for it, so it is untested on my hardware.
+- Moved the hdmi-subsystem binding from bindings/mfd/ to
+  bindings/soc/starfive/, next to the vout-subsystem binding and matching
+  its driver in drivers/soc/starfive/. The mfd/ path was left over from
+  when the driver was called hdmi-mfd; nothing in the series is an MFD
+  device, and it meant one isolated binding patch would have had to go
+  through the MFD tree on its own.
+- The commit message for "Split probe out of bind" claimed a matching
+  inno_hdmi_remove(); no such function exists, so the claim is gone.
+- Dropped Joshua Peisach's Reviewed-by from the PHY driver patch as well,
+  since that patch changed in v5.
+- Dropped Joshua Peisach's Reviewed-by from the binding patches; he said
+  he is not reviewing DT (Krzysztof Kozlowski). It is kept on the driver
+  patches he did look at.
+- Removed a probe-time clk_set_rate() from the PHY driver. It programmed
+  a default rate, and .set_rate writes PHY registers that live in the
+  window gated by the controller's system clock - a clock the PHY cannot
+  hold without creating a probe cycle with voutcrg.
+- Link to v4: https://lore.kernel.org/r/20260915-jh7110-clean-send-v4-0-f0e4fd6f2cc8@samsung.com
+
+Changes in v4:
+- New patch 11 makes the inno-hdmi PHY configuration table optional, so
+  the JH7110 controller can drop the dummy two entry table it carried
+  only to satisfy the probe time check, along with the integrated PHY
+  register writes that table fed (Icenowy Zheng). That table was also
+  acting as an upper bound: inno_hdmi_find_phy_config() runs before the
+  platform .mode_valid and returns early, so its 297 MHz sentinel
+  rejected every mode above that even though the PHY pre-PLL table has a
+  594 MHz entry. Nothing here advertises such a mode, so it was latent.
+- Fixed a v3 regression: CLK_SET_RATE_NO_REPARENT stops clk_set_rate()
+  from reparenting the dc8200 pixel MUXes, so they kept whatever the
+  bootloader had selected and the display stayed black on boards where
+  that was not the HDMI PHY. They get assigned-clock-parents now (Maud
+  Spierings, Dominique Belhachemi).
+- vout-subsystem binding: describe the children by compatible instead of
+  $ref, as qcom,sm8750-mdss does, and show the whole subsystem with all
+  four children in the example (Krzysztof Kozlowski).
+- Dropped the vout-syscon example from starfive,jh7110-syscon.yaml, it
+  is part of the vout subsystem example now (Krzysztof Kozlowski).
+- Renamed the xin24m node to xin24m-clock (Krzysztof Kozlowski).
+- Fixed the HDMI HPD pinmux: it drove the pin high (GPOUT_HIGH with the
+  output enabled) while also reading it as the hotplug input, so HPD
+  could only ever read asserted. It is an input now.
+- jh7110-inno-hdmi: dropped a regmap lookup whose result was never used;
+  inno_hdmi_probe() fetches the parent regmap itself. The commit message
+  claimed otherwise and is corrected.
+- phy: rockchip: dropped two now unused RK3328 spread spectrum macros
+  the v3 cleanup missed. The register write itself moved to the shared
+  helper and is unchanged, so Chaoyi's Reviewed-by is carried over.
+- inno-hdmi: the hotplug handler dereferenced bridge.dev unconditionally.
+  Splitting probe out of bind moved the interrupt request to probe, so
+  an HPD event before the DRM master attaches the bridge would oops.
+  Guarded.
+- Dropped the <linux/mod_devicetable.h> includes (Uwe Kleine-König).
+- jh7110-inno-hdmi: __free(device_node) for the graph lookups, and
+  dropped the redundant negative check on clk_round_rate() (Chaoyi Chen).
+- phy: rockchip: dropped the recalc_rate debug print that the shared
+  helper already emits (Chaoyi Chen).
+- Rebased onto v7.3-rc3.
+- Link to v3: https://lore.kernel.org/r/20260904-jh7110-clean-send-v3-0-484f9ae72715@samsung.com
+
+Changes in v3:
+- Brought back the vout subsystem node and driver, now owning the NoC
+  bus clock, its reset and PD_VOUT for the whole region, with dc8200,
+  the HDMI block, the syscon and voutcrg as its children (Icenowy Zheng).
+- Fixed a hard hang when the bridge is built as a module: the PHY's
+  .is_prepared read a register in the window gated by the controller's
+  system clock, so clk_disable_unused() wedged the CPU before the
+  controller had bound. The op is gone; the framework uses the software
+  prepare count instead. (Marek Szyprowski)
+- The HDMI controller now programs the display mux in dom_vout_syscon
+  from the port graph rather than inheriting whatever the bootloader
+  left, with a phandle to the syscon (Icenowy Zheng).
+- The register access clock is named "pclk" to match the existing
+  inno-hdmi binding, so the generic driver no longer picks up the pixel
+  clock. Previously it held the pre-PLL powered from probe and sized the
+  DDC divider from the wrong rate.
+- Dropped the clk suffixes and the single-entry -names properties from
+  the bindings (Conor Dooley). mclk and bclk keep their names: per TRM
+  5.3 they are the HDMI audio clocks, not module and bus clocks, so the
+  descriptions say that instead.
+- Replaced patternProperties with plain properties in the hdmi-subsystem
+  binding (Conor Dooley).
+- dc8200 gets an SoC specific compatible, and inherits dma-noncoherent
+  from the subsystem bus node, so it validates against verisilicon,dc.
+- Added the pre-PLL entry for the Framework 13 panel and fixed two
+  devicetree whitespace nits (Maud Spierings).
+- select REGMAP_MMIO, CLK_SET_RATE_NO_REPARENT on the dc8200 pixel MUXes
+  so clk_set_rate() cannot reroute them, and inno-hdmi register reads
+  return 0 instead of stack garbage when regmap_read() fails.
+- phy: rockchip: dropped the local pre-PLL lookup wrapper and the 28 now
+  unused RK3328 pre-PLL macros, and restored the VCO debug output, this
+  time in the shared helper so both drivers get it (Jonas Karlman).
+- Rebased onto v7.3-rc1.
+- Link to v2: https://lore.kernel.org/r/20260828-jh7110-clean-send-v2-0-331680c8b9d1@samsung.com
+
+Changes since the RFC:
+- Dropped the vout-subsystem wrapper driver and its binding, along with
+  the patch relaxing the voutcrg binding; genpd handles PD_VOUT per
+  node.
+- Renamed the compatible to starfive,jh7110-hdmi-subsystem, dropping
+  "mfd" as a Linux term (Conor Dooley).
+- Absolute $refs in the bindings, unused example labels dropped, and the
+  examples deduplicated between parent and children (Conor Dooley).
+- Added the .mode_valid platform operation (patch 7).
+- Split the inno-hdmi rework into a mechanical probe/bind split (patch
+  4)
+  and the regmap-from-parent change (patch 5). struct inno_hdmi is no
+  longer exported; no platform glue dereferences it.
+- Replaced the duplicated PHY driver with a shared Innosilicon library
+  and moved Rockchip onto it (patches 11-13).
+- Fixed pre-PLL lock detection, which masked the status read with the
+  register address instead of the lock bit.
+- Fixed a pixel clock refcount underflow: enable returns early on
+  failure while disable tore down unconditionally.
+- voutcrg patch reduced to adding CLK_SET_RATE_PARENT to the two dc8200
+  pixel MUXes.
+- Rebased onto v7.2.
+
+---
+Michal Wilczynski (16):
+      dt-bindings: display: bridge: Add starfive,jh7110-inno-hdmi-controller
+      dt-bindings: display: starfive: Add starfive,jh7110-hdmi-subsystem
+      dt-bindings: soc: starfive: Add starfive,jh7110-vout-syscon
+      dt-bindings: display: starfive: Add starfive,jh7110-vout-subsystem
+      drm/bridge: inno-hdmi: Split probe out of bind
+      drm/bridge: inno-hdmi: Use a regmap for register access
+      drm/bridge: inno-hdmi: Add .disable platform operation
+      drm/bridge: inno-hdmi: Add .mode_valid platform operation
+      drm/bridge: inno-hdmi: Make the PHY configuration table optional
+      drm/bridge: inno-hdmi: Make the register clock source selectable
+      drm/bridge: inno-hdmi: Make the supported HDMI version selectable
+      soc: starfive: Add jh7110-hdmi-subsystem driver
+      soc: starfive: Add jh7110-vout-subsystem driver
+      drm/bridge: starfive: Add JH7110 HDMI controller driver
+      riscv: dts: starfive: jh7110: Update DT for display subsystem
+      MAINTAINERS: Add StarFive JH7110 display subsystem entry
+
+ .../starfive,jh7110-inno-hdmi-controller.yaml      | 120 +++++++++
+ .../starfive/starfive,jh7110-hdmi-subsystem.yaml   |  95 +++++++
+ .../starfive/starfive,jh7110-vout-subsystem.yaml   | 218 ++++++++++++++++
+ .../soc/starfive/starfive,jh7110-syscon.yaml       |   1 +
+ MAINTAINERS                                        |  11 +
+ arch/riscv/boot/dts/starfive/jh7110-common.dtsi    | 117 ++++++++-
+ arch/riscv/boot/dts/starfive/jh7110.dtsi           | 107 ++++++--
+ drivers/gpu/drm/bridge/Kconfig                     |  12 +
+ drivers/gpu/drm/bridge/Makefile                    |   1 +
+ drivers/gpu/drm/bridge/inno-hdmi.c                 | 117 +++++++--
+ drivers/gpu/drm/bridge/jh7110-inno-hdmi.c          | 285 +++++++++++++++++++++
+ drivers/gpu/drm/rockchip/inno_hdmi-rockchip.c      |   2 +-
+ drivers/soc/starfive/Kconfig                       |  34 +++
+ drivers/soc/starfive/Makefile                      |   2 +
+ drivers/soc/starfive/jh7110-hdmi-subsystem.c       |  72 ++++++
+ drivers/soc/starfive/jh7110-vout-subsystem.c       |  82 ++++++
+ include/drm/bridge/inno_hdmi.h                     |  17 +-
+ 17 files changed, 1245 insertions(+), 48 deletions(-)
+---
+base-commit: 56fcba438df5d6c0fbbeb1107fd6f5ff4bd29c20
+change-id: 20251031-jh7110-clean-send-7d2242118026
+prerequisite-change-id: 20261028-jh7110-inno-hdmi-phy-83e5cfa643e3:v8
+prerequisite-patch-id: e78b1dab85d70fa7ec3e551560dfc90891546de9
+prerequisite-patch-id: e3b5adebb535b30ccc1690a000cfab7b1d9d7467
+prerequisite-patch-id: 4a3488cc151ae0e9ef053ea67e8e520520c7df15
+prerequisite-patch-id: a141b181a25039b8ab0f3dd0c8002b62a3c096d2
+prerequisite-patch-id: 997da9a6177a5a3fa159178268371a97a5fc1048
+prerequisite-change-id: 20261127-inno-hdmi-ddc-of-node-67ac9a88fe5b:v1
+prerequisite-patch-id: 7e0bb794370256da4eb714a5ac5f0c57e17c14f6
+prerequisite-patch-id: a7dcf56d841b560a935194898f3d0446b435448a
+prerequisite-patch-id: 5fed207ed069ca6b45cc81810d01fb26f4e5b00f
+
+Best regards,
+-- 
+Michal Wilczynski <m.wilczynski@samsung.com>
+
