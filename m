@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235611;
-	b=XKGixHMtV0bWct4DLdH+1FX+GeuCen8CqQJZyeUYPnhtPtb4dahyB8eZEi0b4rS8RWlt
-	 +X6J7f7sIA+oQqZTA2Z6C4hb+sLPc/1Ftx9Z4LsqbUM5dh2vQGB2+hiMQj93o0JJbbsrr
-	 LwaAtPDOw7OmLaNs7VR18b2b8zy6s6p2wB7CGJTb8qar01l1svokn/bU4PK1gvP7VeyYr
-	 kOjqRgWdPGa16fQZ1kqH5WkWJPbXa+yl4Ha8VVkwuzmBKrMCI57ZfHxz1+jBxQamZvutY
-	 tV73ioYe9a8HXWpPyDaV9jBNGPNIn3RiwfpTC4lnzmJkW1EzNpvUvg6JvIvSziNSfNA==
+	t=1796235606;
+	b=R4RqY9Sw6ok7MXiVG+bdd3mTYka7rATemXibrDL+2FM4m5MkovZqUQMU1mxX2av6f4WJ
+	 IQnkhjRVtpOcvKtNItoQ4un72NnfJmWtfstRJGUjcy9EMBrDGif8RHS343LodcU/j9KEw
+	 775kBq1v0IUzS1g9+HRN+tLssb7bOhVkeO7Dp9d6HL0HpveT8J0AebPkVpb06jpP1st5U
+	 U3xqD+2rLpCtDAcnd1zNJPmKLLEPDFLQmN3lyJyFYKP04ItpG6GLGUVmBXtgNaQuXde54
+	 yyPkBowZJE2lUw42NopUL/LptguKOjyLc+9kk26QORq2o7jTdDi/CUZPjpnIeG4zFJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235611;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer;
-	bh=tb8GXsC+sC0qS663Iez/23M2ITkpc23USiakA5hGMys=;
-	b=Sky1WgJ70n8PXzsDm3diy6kjPL7B2pOQL1DMJ3oC7msD+BFjgrG0qRcP1DUhEABBNIwO
-	 ADPwd4Rxx+XJLV4Rb07IlM1fHkD4S+dvC0xrElWw3srgItHiNn4P9NDZpZWD7mzMcgR7h
-	 OR8rB/wxsnL+8h8+P6L3e9EIe8f/R+NOyhSrJzP14QQCt+JISyCAvyPmWsQjh108fyRjO
-	 QpCxLymVIN5EdcrQDggjJFlYP3HAFWqOMuLWOxAktq4XWCzdOJrii+R4WcVkybP6/1g7d
-	 5OGXTmLj1zvCaUf5F3S+JKAcIi6bVg5t3O8cE8dpux/nLEZMNHrX/Fwyc3rZW/aNGqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=ujAS+9tWUfev9ULs8FODNXZLC00UbStqiVwRrqw5vs8=;
+	b=rJDhxY6E6kFHJDo6FX/IdpPqXF3xyhvMfDN5amd7hS+lek96N4JuKNSfFUlikYyD2Jdx
+	 abmlgntMdn/Vs6y/mAxD0IC3trIdZjKn/ftEzSNwuoWoJ+BtoD0gy5pzImfQ8MQG8Ztz8
+	 H8tf0oTJA/cednj37VCidWOmxC9kMUU4IWrJ2OwuY60TTqtPqm6pxR2Wdfi+PtgCvz/y3
+	 zS8Fo9owuFU2HdHl/GZlLUh+m9Rd9yHteTnb0EtOvR/kI24hIg9qOkOGi+I1Cr548Smg2
+	 OFJQcGBRa+I2TMMTE+djcCWJmkBhxa8gI6QnSifhUZt4BTrm3DL1e/Qx8NLiLQobfSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKLZdjMk;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPlYO1B0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F183606A335;
-	Wed,  2 Dec 2026 18:20:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5A38606A322;
+	Wed,  2 Dec 2026 18:20:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKLZdjMk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 251221F000C1;
-	Wed,  2 Dec 2026 18:20:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kPlYO1B0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3C6391F00893;
+	Wed,  2 Dec 2026 18:20:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796235611;
-	bh=tb8GXsC+sC0qS663Iez/23M2ITkpc23USiakA5hGMys=;
-	h=From:Subject:Date:To:Cc;
-	b=iKLZdjMksZEkmSEZk+pLaSdJSGOYItWK1OT7DLBGIfrBR/dGM2lUkrmLdHlNelrdk
-	 2OsKaW3ObOeH+10hbFTD/r2V9BnthwK2kJ6pCGyMIRcqhf5gYBHEU0N7Dh0Jmph9k/
-	 +HlxEJN8buLP7Apve18IZ33Mv5NK0DLpLpZlu4UDy8jgYdUqqmeGN6UmMGaNwATWtJ
-	 gYjMQLm4Z9mTvK8HseZpkjVRTybySYtf2mnMUs6CYMCAWNdtL7QYEaphAJIoUF9Mao
-	 JtwaNpQe08y7+q/LQd8haQKj/dUOfByphH7fX2+92n4IQj/+982Nek8sp4JdZLMmo9
-	 R1E9vIZAl91+A==
-From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
-Subject: [PATCH 0/4] userfaultfd: fixes for sashiko reports
-Date: Wed, 02 Dec 2026 20:20:05 +0200
-Message-Id: <20261202-fixes-uffd-sashiko-v1-0-a6f5a874334a@kernel.org>
+	s=k20260515; t=1796235606;
+	bh=ujAS+9tWUfev9ULs8FODNXZLC00UbStqiVwRrqw5vs8=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=kPlYO1B0o8oylaF/ro95jFDphIvxfgRdsnXU/Cs0/Cy76P6l1AtTcLqPMLHN093rL
+	 71rIKa9d9CO0rnjoZcW3KaenhaUK//2bX4t+O9mfOU7vVLBV8ae+vvzXEUFNoGvoM2
+	 2obibYap33WkZE2lwLHd67pZXjvuMbQAuPw5IEp3bbYnDS3hRf9ancbZHa+S/NPio7
+	 g3EbZpHHXwv+P5cmQczYyeFzkUjWYTQXGENyeWavBta0i/XQKpKZ04mRXiU7jYkP7W
+	 WSQi6/vxCt/Eq45loXc5RSaSvNSwQXjW3wyL5vr9WV8feIs1D08cxxRfXMhwp9RWp9
+	 bbvpOKDyD1ZNA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 347433808236;
+	Wed,  2 Dec 2026 18:20:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,50 +53,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMwQrCMBBEf6Xs2UVTaQv+inhI0k2zionstkUo/
- XcTexl4w5vZQEmYFG7NBkIrK+dUwJwa8NGmiZDHwtBe2t6UwMBfUlxCGFGtRn5lDM4MV2+6biA
- HZfgR+ltld38crIt7kp/rUzWcVUInNvlYqyw8cTq/rc4ksO8/RNcJoJYAAAA=
-X-Change-ID: 20261202-fixes-uffd-sashiko-fb173c1557eb
-To: Andrew Morton <akpm@linux-foundation.org>, 
- David Hildenbrand <david@kernel.org>
-Cc: Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>, 
- Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
- linux-kselftest@vger.kernel.org, linux-mm@kvack.org, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.16.1-dev
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net] tools: ynl: reject missing regen path argument
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179623560500.2114100.11152965995839062782.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 18:20:05 +0000
+References: <20261125070354.18200-1-zhiqizhangg@gmail.com>
+In-Reply-To: <20261125070354.18200-1-zhiqizhangg@gmail.com>
+To: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Cc: donald.hunter@gmail.com, kuba@kernel.org, davem@davemloft.net,
+ edumazet@kernel.org, pabeni@redhat.com, horms@kernel.org,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
 
-These are fixes for userfaultfd bugs reported by sashiko, plus a THP
-variant of one of them found while looking at the reports.
+Hello:
 
-The first patch closes a race between closing a userfaultfd and uffd
-operations of another userfaultfd of the same mm that can leave a
-writable PTE with the uffd marker bit set.
+This patch was applied to netdev/net-next.git (main)
+by Paolo Abeni <pabeni@redhat.com>:
 
-The next two make UFFDIO_MOVE mark moved zero pages and THPs soft-dirty,
-like it does for other PTEs and for the huge zero page.
+On Wed, 25 Nov 2026 15:03:54 +0800 you wrote:
+> ynl-regen.sh expects -p to be followed by a path.  If -p is
+> passed without an argument, $2 is empty and shift 2 fails without
+> consuming $1.  The option parser then keeps looping on -p until
+> the caller kills the script.
+> 
+> I found the issue by manual code inspection and validated it with:
+> 
+> [...]
 
-The last one makes uffd-unit-tests free the test context when its setup
-fails.
+Here is the summary with links:
+  - [net] tools: ynl: reject missing regen path argument
+    https://git.kernel.org/netdev/net-next/c/c63b67b946fc
 
-Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
----
-Mike Rapoport (Microsoft) (4):
-      userfaultfd: write-lock the VMA before clearing its uffd state
-      userfaultfd: mark zero pages moved by UFFDIO_MOVE soft-dirty
-      userfaultfd: mark THPs moved by UFFDIO_MOVE soft-dirty
-      selftests/mm: free the test context when uffd_test_ctx_init() fails
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
- mm/huge_memory.c                         |  1 +
- mm/userfaultfd.c                         |  5 +++++
- tools/testing/selftests/mm/uffd-common.c | 11 ++++++++---
- 3 files changed, 14 insertions(+), 3 deletions(-)
----
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
-change-id: 20261202-fixes-uffd-sashiko-fb173c1557eb
-
---
-Sincerely yours,
-Mike.
 
