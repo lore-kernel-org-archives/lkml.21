@@ -1,60 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192868;
-	b=h0/h4zyun9M6g8o+G7p7TAjDhrs55b1Ij4K8nPEenut6qe0ofHG19Fc0SbZXtPbM5bNi
-	 M7FQ0Bx/rDqpx6ChS2zrHll1GbAuSQf6bE18hC5jCNLmyE95h1JfA6GdcQbPV5S3iSZu4
-	 yKGw0y5m4OJNc/x3fPOKitKneE3Pp6OlYsV4GW2HMsWtpd0Me9r/1gxiFIxaHb3wkTqXB
-	 fI/kredBcbYOvexT7W2XUKZ8h6P/uMsOWUze1dJ+A09Kx7edefY4jXQ4Xmo+5kNvmIDLu
-	 32NAfbye1mBzKC0CstjetA7briN2zlXQeiQuDlqpX4K6cZuTyBzEG8N35gadghcV63g==
+	t=1796192883;
+	b=1vDO9npLQvOldkD+aYmbV3+ZhJnweclFpLj6wCd4eWhhv9SBfAmUSFd7T16rhCTAef9q
+	 rgVbGHHBtwEzQqXVNfnFssEBay0VqM2no/DfNhNDqXjg9f1QW43pfb/wcKd79LnO/5BBH
+	 lglkdKy4sZJTTq4Rmms8xIjs5aW/tVrY3cPoDnfGv2JYbyZmoMNV/0KcQoPVtXN/7eG8q
+	 qxEpFeY1kZGXRnEWbJyvlMhCLt7km/+f+vKVcgawjppyUZGOZsjfz2Cnr82waIFsU5vlX
+	 rSaBDsP9tp6BALrZ0/i11ckCG8pGWp15xNKXz8HhzR4v4xFoMYTqJSDWdvKMDyY++6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192868;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=AT8YbzANYLbHvkPq32Rte4SyePqJc3LvDJz3vZrEN5o=;
-	b=B+iTQNRpJgfNDoWKW7+2qk0Pz6EyLPtwWuOzILxzpkzIElP2Kum28PKcfUo3ksBafbp7
-	 YylwA3V9IYMnqlVypp9nRks0NT38tPwRs9MKbDtHMJO2IR34Rt9lq5CUrTO0r2/qY/svJ
-	 +Nv/TtwLdZDHFbCve+ZSNnZvEwmSap1+/S4JKsjtF77yBiElVmnucReP8XjAx5DX6zJ3L
-	 qHRRf/DLXK1PTAuAyOamL0ooXIY5m22WY/M3vp+9RFyRdltuBSavNx1Kw91xhyPkLvRLC
-	 PuYMrZ5M0HMoyy7le6ZZKI92an7E+dPPV/a3bVpvRN0svFwMJUM6qilhr+2N1nAPOfw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192883;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=8Me7I/YXngQshK8Z7riMXXM9XJWCXrIiPkIvEkXjRs4=;
+	b=fWxFaBtHkQQsg+z/KINPamwF2YPylbMm/aa3ixE7pD5zE98sOm3adtE5sf5+fh13clQu
+	 ye+HUF8OghZSjgoiR9rJwQVD80oi/Gj25J31XaD8rwBxEtPxHZvBLYyuDFQEQcKFtMj9P
+	 g5P8TNCN5N6Q5KyMmoWEkea/wIf2xJx2WzVPN7S7sJ8ywZnfhUGEfFRNjLo9TE9q7mZw4
+	 zq6qlducFvEOUKBE/SNbD+/VDxZFxjMfYNAoayf45PabYFuYFyCC4IHZaJ5CKTwM5Evcs
+	 AauZG2uxqr6BvL+HBrJmfAp3gn4Hm/p092C2G4Vp6uvFwOhd4c1MBg7EIzVucwepI2A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=linux.spacemit.com;
-	spf=none smtp.mailfrom=linux.spacemit.com;
-	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=yVnRWSAf;
-	arc=none smtp.remote-ip=54.92.39.34
-Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=H6izO4zm;
+	arc=none smtp.remote-ip=113.46.200.218
+Received: from canpmsgout03.his.huawei.com (canpmsgout03.his.huawei.com [113.46.200.218])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F12606A31A;
-	Wed,  2 Dec 2026 06:27:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F12606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6398F606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:28:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6398F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=yVnRWSAf
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
-	s=mxsw2412; t=1796192824;
-	bh=AT8YbzANYLbHvkPq32Rte4SyePqJc3LvDJz3vZrEN5o=;
-	h=From:Date:Subject:MIME-Version:Message-Id:To;
-	b=yVnRWSAfgoi32QTPfjXP5pbKkdLQwp4ELlxs0KWBFXuJFWCEpkcWKsKmMu5nUdS1S
-	 OxOt3UzCwm4sNXUkZSqa7OwNQREctS1nUpv48iFmUAC8J2OIl+hR1zg3mNyacuZf8N
-	 /Iyweye9+u4N4TlLMrDfH4jEoYxToGowXmtme7AI=
-X-QQ-mid: zesmtpgz7t1796192819t4ca0b601
-X-QQ-Originating-IP: ljw6ASjfRgvtBnATKEyu+DQBRs2NZOz14hjISQLE/Ns=
-Received: from [127.0.1.1] ( [120.237.158.181])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 14:26:56 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 13635085942873492102
-EX-QQ-RecipientCnt: 17
-From: Peixin Xie <peixin.xie@linux.spacemit.com>
-Date: Wed, 02 Dec 2026 14:26:36 +0800
-Subject: [PATCH v2] riscv: cpu: Fix incorrect cached machine IDs on
- secondary harts
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=H6izO4zm
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=8Me7I/YXngQshK8Z7riMXXM9XJWCXrIiPkIvEkXjRs4=;
+	b=H6izO4zmsbaPvKukgOXMm6O++NKi7bIBrALz17KtL3WEV/ZIrXXZ9nlvUJN2zRFQc3RBOCU3p
+	QOPlLP9HaLrywQa5SO/4PF3umZneypMs8cxUk//He524BGgrpN8XOdhnWj3ESlpvEABpu4W/ATu
+	RSTZq8suGO6aRkqC3BvI1Mk=
+Received: from mail.maildlp.com (unknown [172.19.162.197])
+	by canpmsgout03.his.huawei.com (SkyGuard) with ESMTPS id 4jfST52PVCzpSw8;
+	Wed,  2 Dec 2026 14:26:33 +0800 (CST)
+Received: from kwepemk200008.china.huawei.com (unknown [7.202.194.74])
+	by mail.maildlp.com (Postfix) with ESMTPS id E52434057D;
+	Wed,  2 Dec 2026 14:27:47 +0800 (CST)
+Received: from [10.67.110.68] (10.67.110.68) by kwepemk200008.china.huawei.com
+ (7.202.194.74) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
+ 2026 14:27:47 +0800
+Message-ID: <fb236d97-a40d-49a7-84d0-5b1e4abedb08@huawei.com>
+Date: Wed, 2 Dec 2026 14:27:46 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,112 +62,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-riscv-marchid-fix-v2-1-df424036f330@linux.spacemit.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX8X07BK2aDGefA/DobaLrJGfdKHBE
- N7dgneP32Tmm0UJBSZR18OiAkUW7rsE+nhQrrHdk4B9YqVzbRDxAoHFRWhtcA17qHmGgmxhSu2
- RclJpNwRK8e68Vz+W6fEiN26irdGwjH347KcRt94/f0RAMN6UZe38+WTw9uZumjMZrKOWx8z1r
- arWdf0CkJLCdc0AAAA=
-X-Change-ID: 20261118-riscv-marchid-fix-3ea3672d1e0e
-To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
- Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
- Yixun Lan <dlan@kernel.org>, 
- Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
- Guo Ren <guoren@kernel.org>, Conor Dooley <conor.dooley@microchip.com>, 
- Charlie Jenkins <thecharlesjenkins@gmail.com>, 
- Inochi Amaoto <inochiama@gmail.com>
-Cc: Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
- linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
- stable@vger.kernel.org, Troy Mitchell <troy@kernel.org>, 
- Peixin Xie <peixin.xie@linux.spacemit.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796192817; l=2271;
- i=peixin.xie@linux.spacemit.com; s=20260727; h=from:subject:message-id;
- bh=q2LdxfaH2ZD6MxKQ9IXdBNQpp4h50bdjb2KyPOd+Ui8=;
- b=1skyGy2z3Fd6rZtcqn9G7Wh9ZFNAhKUNP2HoNHMG98Iz4oUY0/KZszImMgHBcwfolbESv4Mts
- xoIBZjM8NFgBIkJd9kWJsikCmjeFfBkuwFomqwzLB836Z92Ny7Jwf2f
-X-Developer-Key: i=peixin.xie@linux.spacemit.com; a=ed25519;
- pk=jczO0FmEQZBoClfXslkwCsHKDmSRchQ1hQr8W7yiiXg=
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MGQsPUAtswmvK2QjJHuZMDzhjlOU8tVrVXy29dDGrIAwwCGWefW20HdW
-	Uf68uNRdL7Jc4agfKxVToNUiTgT1+j+Vc+fQ8Kpg8fJqzXwZxmiekg9ObtS3s2o4YnTUbDt
-	4tJfa6HuqI99WnJ2uvUCovNI//hfN/PmKwHciSD733TUp2AZcrPPlNk0tVr48hT54t6IAkC
-	a/Dq2//RHb9XwMG8QTxtKf4MnfET6cLsY3YMABxTPmjPC71atBJsuIGEEs5dqZd3Z/PvRM0
-	6dwn7B2mInsRrumjS/ehxFOFPEMny4vZnnPddRziu6f/JgZ2kyO08ZkFSzdWrYtmgLqKe6D
-	wPgzyzQ0oYMaIU6JmOKxYwS48bWtBl62mJGl9FqBc+wJNbxns9h+3QW9b6T6P+MN6HQOEfX
-	EbZGZsZ+hPMRgUFWAy5nzJ3iTzBtl9RMp99PB4aI9fImb+fetIV/MPTH/kflmOO7Z/z6iYw
-	DkRSBw1bvLB5trf9VpQhOw86crqaFUU2ByGj79+QqWuKFZBhdbNAgD5/LXMiXOFWob59jdT
-	d4VHJStgMe0SJEcKxWOXIBMAVvI6cWU3tCt0HuNIfEt7MK2d7wvSq4/Y1DIe9P0omaaoMbg
-	FEOrd1F5v1quHtxDpE2gz8VyHGzMMHcn7USVKPxg+dZpSDkcwDLPGpLO8SRieDjNB6VbKP3
-	Vjje4p58jtY8Y2v43R9mDElPV5vIHFo+JtZ8np8cZxfFRaO1VDSjjQNtZFOhW317TouHgLg
-	i5rMg5LsRJEuxU4fLTroH+Z/KrHkWqBxrY21YO8TkurAZz2hDlBEsSp5dDqgIlXnuOb1Ss6
-	KyuisIZxVVyQRyhI1jmo8wS2WIlnzlLGkAGpRzzZKnG1NgBmzG+DZwHYYQ+bRelAkkB1M93
-	ol6+ySW0ypcLVplGhdfEqH2elhtrGY0t3VT0H8QcdJv8g5IeYLFNiObZtQKMmz8RweBMzzt
-	R6loBi8Q1rXuiBSARSQUaUcPPAOH3sQqvd50H7XBtXxYiGFTqCt/zDqdMJiEUqApgyxAIlY
-	g5ECwJ0iQwgHGlZQ8IbxWy3vqfXCbBGqRf5dKkXdJnkyh3xqv6RdRArfTorLI+9MFNcFowx
-	saMY42xDxbMH4vzpqRHLwXf3fcZyiwhl0EUYEosnr3XgVloKSqCF8V4tz7chrZRWTbKDKhP
-	f0Uw
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] x86/crash: Include Elf64_Ehdr and RAM ranges in
+ elfcorehdr size
+To: Suseendran Bhaskaran <suseendranb@google.com>, Thomas Gleixner
+	<tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov
+	<bp@alien8.de>, <x86@kernel.org>
+CC: "H . Peter Anvin" <hpa@zytor.com>, Andrew Morton
+	<akpm@linux-foundation.org>, Baoquan He <baoquan.he@linux.dev>, Mike Rapoport
+	<rppt@kernel.org>, Eric DeVolder <eric.devolder@oracle.com>, Sourabh Jain
+	<sourabhjain@linux.ibm.com>, Ionut Nechita <ionut.nechita@windriver.com>,
+	Greg Thelen <gthelen@google.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+	<kexec@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+References: <20261201172159.2671514-1-suseendranb@google.com>
+From: Jinjie Ruan <ruanjinjie@huawei.com>
+In-Reply-To: <20261201172159.2671514-1-suseendranb@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
+ kwepemk200008.china.huawei.com (7.202.194.74)
 
-During early ISA-string parsing, the boot hart stores its mvendorid
-and marchid in riscv_cpuinfo. This happens before setup_per_cpu_areas(),
-which copies the static per-CPU data to each CPU's allocated area.
 
-When riscv_cpuinfo_starting() runs on the other harts, the copied IDs
-are already nonzero, so it skips reading their own IDs. As a result,
-secondary harts can retain the boot hart's IDs.
 
-Read mvendorid and marchid unconditionally on each hart, as already
-done for mimpid.
+在 2026/12/2 1:21, Suseendran Bhaskaran 写道:
+> arch_crash_get_elfcorehdr_size() computes the size exported via
+> /sys/kernel/kexec/crash_elfcorehdr_size for kexec_load() with crash
+> hotplug support. Unlike crash_load_segments(), it omits both
+> sizeof(Elf64_Ehdr) and the existing System RAM ranges when
+> CONFIG_MEMORY_HOTPLUG is disabled.
+> 
+> With --hotplug, kexec-tools overrides the elfcorehdr segment memsz with
+> this sysfs value and truncates bufsz if bufsz > memsz, so the loaded
+> elfcorehdr can be silently truncated on CONFIG_MEMORY_HOTPLUG=n systems,
+> and subsequent hotplug updates fail. For example, on a default
+> CONFIG_NR_CPUS=64 kernel with CONFIG_MEMORY_HOTPLUG=n, 64 possible CPUs,
+> and 10 System RAM ranges, crash_elfcorehdr_size reports 3696 bytes
+> (memsz 4096) and CPU offline fails with:
+> 
+>   crash hp: update elfcorehdr elfsz 8192 > memsz 4096
+> 
+> Add arch_get_system_nr_ranges() when !IS_ENABLED(CONFIG_MEMORY_HOTPLUG)
+> and include sizeof(Elf64_Ehdr) so arch_crash_get_elfcorehdr_size()
+> matches crash_load_segments(). Tested with kexec-tools 2.0.32 in QEMU
+> under the configuration above: crash_elfcorehdr_size reports 4488 bytes
+> (memsz 8192) and CPU offline updates elfcorehdr cleanly.
+> 
+> Gemini assisted with code analysis and the QEMU reproducer. All changes
+> and test results were reviewed by the author.
+> 
+> Fixes: a72bbec70da2 ("crash: hotplug support for kexec_load()")
+> Signed-off-by: Suseendran Bhaskaran <suseendranb@google.com>
+> ---
+>  arch/x86/kernel/crash.c | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/arch/x86/kernel/crash.c b/arch/x86/kernel/crash.c
+> index e6f23933a6df2..49bc4bc5ebc0b 100644
+> --- a/arch/x86/kernel/crash.c
+> +++ b/arch/x86/kernel/crash.c
+> @@ -433,7 +433,10 @@ unsigned int arch_crash_get_elfcorehdr_size(void)
+>  	sz = 2 + CONFIG_NR_CPUS;
+>  	if (IS_ENABLED(CONFIG_MEMORY_HOTPLUG))
+>  		sz += CONFIG_CRASH_MAX_MEMORY_RANGES;
+> +	else
+> +		sz += arch_get_system_nr_ranges();
+>  	sz *= sizeof(Elf64_Phdr);
+> +	sz += sizeof(Elf64_Ehdr);
 
-Fixes: e482eab4d1eb ("riscv: cpufeature: Fix thead vector hwcap removal")
-Cc: stable@vger.kernel.org
-Reviewed-by: Troy Mitchell <troy@kernel.org>
-Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
-Reviewed-by: GUO Ren (XuanTie) <guoren@kernel.org>
-Signed-off-by: Peixin Xie <peixin.xie@linux.spacemit.com>
----
-Changes in v2:
-- Collect Reviewed-by tags; no code changes.
-- Link to v1: https://patch.msgid.link/20261118-riscv-marchid-fix-v1-1-6d677fcd5461@linux.spacemit.com
----
- arch/riscv/kernel/cpu.c | 12 ++++--------
- 1 file changed, 4 insertions(+), 8 deletions(-)
+This is consistent with the calculation of the number of PT_LOAD phdr
+sections in crash_prepare_elf64_headers().
 
-diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
-index af84b97af3a1..64c0c83eff76 100644
---- a/arch/riscv/kernel/cpu.c
-+++ b/arch/riscv/kernel/cpu.c
-@@ -197,16 +197,12 @@ static int riscv_cpuinfo_starting(unsigned int cpu)
- 	struct riscv_cpuinfo *ci = this_cpu_ptr(&riscv_cpuinfo);
- 
- #if IS_ENABLED(CONFIG_RISCV_SBI)
--	if (!ci->mvendorid)
--		ci->mvendorid = sbi_spec_is_0_1() ? 0 : sbi_get_mvendorid();
--	if (!ci->marchid)
--		ci->marchid = sbi_spec_is_0_1() ? 0 : sbi_get_marchid();
-+	ci->mvendorid = sbi_spec_is_0_1() ? 0 : sbi_get_mvendorid();
-+	ci->marchid = sbi_spec_is_0_1() ? 0 : sbi_get_marchid();
- 	ci->mimpid = sbi_spec_is_0_1() ? 0 : sbi_get_mimpid();
- #elif IS_ENABLED(CONFIG_RISCV_M_MODE)
--	if (!ci->mvendorid)
--		ci->mvendorid = csr_read(CSR_MVENDORID);
--	if (!ci->marchid)
--		ci->marchid = csr_read(CSR_MARCHID);
-+	ci->mvendorid = csr_read(CSR_MVENDORID);
-+	ci->marchid = csr_read(CSR_MARCHID);
- 	ci->mimpid = csr_read(CSR_MIMPID);
- #else
- 	ci->mvendorid = 0;
+182 >-------/* extra phdr for vmcoreinfo ELF note */
+183 >-------nr_phdr = nr_cpus + 1;
+184 >-------nr_phdr += mem->nr_ranges;
+185
+186 >-------/*
+187 >------- * kexec-tools creates an extra PT_LOAD phdr for kernel text
+mapping
+188 >------- * area (for example, ffffffff80000000 - ffffffffa0000000 on
+x86_64).
+189 >------- * I think this is required by tools like gdb. So same physical
+190 >------- * memory will be mapped in two ELF headers. One will
+contain kernel
+191 >------- * text virtual addresses and other will have __va(physical)
+addresses.
+192 >------- */
+193
+194 >-------nr_phdr++;
+195 >-------elf_sz = sizeof(Elf64_Ehdr) + nr_phdr * sizeof(Elf64_Phdr);
+196 >-------elf_sz = ALIGN(elf_sz, ELF_CORE_HEADER_ALIGN);
 
----
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261118-riscv-marchid-fix-3ea3672d1e0e
 
-Best regards,
---  
-Peixin Xie <peixin.xie@linux.spacemit.com>
+When I implemented crash hotplug on arm64, sashiko also pointed out
+similar issues.
+
+Link:
+https://sashiko.dev/#/patchset/20260918100442.3841135-1-ruanjinjie%40huawei.com
+
+
+LGTM
+Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
+
+>  	return sz;
+>  }
+>  
+> 
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 
