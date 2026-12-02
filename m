@@ -1,141 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796250981;
-	b=10ru8ym91U0fFmN6cwqrBV3AhxxKDIx+/LqgMcIU3HFjnuXISvrHNWPCyzjwYe2gZODX
-	 6v7L62411X3MEnacKrQ6pHS2GHxZsPRnvW5o89cwYvhSssSS7jbpeb17j17kTUqAy61Jm
-	 qy/FaWIzjya2TDzeS9lDR43g1FwwLwUsHeRcXOsuHGmRfGE+OTUBQc439wnZgvfUVckWR
-	 MK9S64opij+IfmIWfTEPOebtegvu1vvPejQbJKMiqiCtB/fnjtWtSdjp2s6S6CfM7Oiua
-	 vY29uz0tUEUCGoqkJsnRnpBxgymkJ3sUg/f0OR8fmafBUNVUa4T4AICBbiwlWj3WcOw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796250981;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:
-	 Content-Language:To:CC:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-LD-Processed:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=Ku9Wel9FN68V23EiMPOFZVc70bBPl6zfvW/PXFG7mvI=;
-	b=l9oS/IM9sZFiGAOI4bRj8uvUxh2ajZMtARBz727+LWV6nV7desc+2uYt3KYQkhxo4mId
-	 u+ActpjvDDnEYmJl13sjYQG9idt74nzb73ctazgPyceHiscEhoSOvkfzxrmf4FvSrY9GR
-	 lMmLwZD/ssblqqWN8dJmddj6CHy5lJR1NlNsx+LYRLC5YvN1PpVvtlXKKBDAcosYh53SV
-	 0F9mUrOMieFDqGaGaJm29XOaPezsCaHNjxFC6bO0lFD5sC0xdRDx/5BuA+7ImbLjfD4x0
-	 bMzEneoOahe9scIc+ZOCKwmdPcFDtCjFhyIQ8r7nbscar7MVyMjMbMGOzJXOOk61LPw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DeNKG0Xz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.43
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796250987;
+	b=14L8KNiryczlXrgWBKk3ZO810c1xIa7fg/MdcWitIETMxnYjiOtb9lR3MHIY+m4YxFGT
+	 NwETYcBNz4yaSOiLnsXBNFClkSa+1VtjrgQRTo7gWR4ydYPTK4sz0iiUpiK03ikGJ3UIt
+	 QNo6I5Tvzsk1Fb+kGO07nJGbWneKlahxfzROiRMwEzzipBzgNZ8kfHfGoJ0asbdNpNjHq
+	 Uz61Z/z2ODYbW4Po/5FAocjglZrYTJL5ZG0QCYniw19UXa5Cf3rwtGCcYpzuJ60QmMDoD
+	 R1GvRl5kgUaJJixnU8hKUUoFLF0uu9DGRWGjW4BepvZOA2BZURA+v04TcUye8w+PqZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796250987;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=QSQ2VKfs13gzlZgBHBkytBABZrnXmv87WW7GbjONTFg=;
+	b=Uzl80Ak7DXc7/zmDrAEcVrCd9nVKYLioEgNJSyuimAUTPipsg2SMc22a33bAnV/Oc2TJ
+	 RCPK6gSeR2Y6j3cEjVnfLwb91jNjMPKnJ1KDSX0gbFvmA3EL8xmtjz060CzF8MZPA6OGL
+	 3Tz0dSLk7wTiFuH3If8E2hi9JXZ48cRzdky3TmncFvdan9BYged8FpuPdGTxrQruAZ2tQ
+	 8wbjSs3fImnN8jixDY39UnufvBrFdmN0hkvnU2m81QKQXnyarQw5sVL3W9pJuhzPrw1Cb
+	 sauEDO/FSE5s6NK/WO4wjXOlyYCwkmL2HVLBhhAhiVmZYWsNGAO7/x83H0fiMlzK+Bg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mQj5F2Ac;
+	arc=none smtp.remote-ip=74.125.224.43
+Received: from mail-yx1-f43.google.com (mail-yx1-f43.google.com [74.125.224.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6437606A336;
-	Wed,  2 Dec 2026 22:36:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6437606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41910606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:36:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41910606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DeNKG0Xz
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mQj5F2Ac
+Received: by mail-yx1-f43.google.com with SMTP id 956f58d0204a3-67be9601f31so11889916d50.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:36:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796250981; x=1827786981;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=Ku9Wel9FN68V23EiMPOFZVc70bBPl6zfvW/PXFG7mvI=;
-  b=DeNKG0XzwdDZfne35hMfzqT76JaRsaC6yhNZ7UYTUR4ITJAeAvKV9RV4
-   GXN9bTOtSvHYLlcrdS3r2IRgWJ7DZx/gNrMRh0uSmKDNMpZKwwtAHmM2K
-   Xw6ASbLcJ9obaQxZbt3phyR04M8sFpX60D7wMWGmNJ+9YZ+XDHXbnf/nJ
-   UCtsVM/n2vXZIVY6wPlLUk9gTSaxgM09sAboVhCS8/K/gPwd6idzkTPND
-   lWsQ1RgK42XWhszWmb5v++v3QhxwsXiXejKCnvycVH/+SuaUgv+/eJ7d0
-   Sgn7MArNOHVzranXV+BrZzFKS+bEnZXCYC6x9a13y3lMqoYswmhWpvtEc
-   g==;
-X-CSE-ConnectionGUID: JVs22HPLQ4uyvkRxPQd+xg==
-X-CSE-MsgGUID: Y0KZ6xLxQHGBWSvtxpW0dw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5188474"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5188474"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:36:19 -0800
-X-CSE-ConnectionGUID: P49ia7B4RPm7z7msd9xwyA==
-X-CSE-MsgGUID: y0YAI//wS+GSvMhghcocnA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13946575"
-Received: from fmsmsx901.amr.corp.intel.com ([10.18.126.90])
-  by fmviesa006.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 14:36:19 -0800
-Received: from FMSMSX902.amr.corp.intel.com (10.18.126.91) by
- fmsmsx901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 14:36:18 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Wed, 2 Dec 2026 14:36:18 -0800
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (52.101.43.49) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 14:36:18 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=swDKVY4Hdi/dHFV3Rwp61jJD95vIc+UEz1XHFJT4IoB4RJb+h2U77B/uQmusi8k2DQS5SCx1FXMj8BlcsVxKENAkhpvh1WUvUyuEnIhAx0k0ZHDj02Z2bLaogJTFCuPnpHRMpPDDozGgZznkfMExKQ9gn0bQjvFMgLmrDPp4Gj0eIIM3uyr3AvNCpoVrICWtHOb9Qai2Q7lcHYmV2TFgRQkrZfkZkhqzXQzUcQvoy0NTbZQh2sEa4WSqncPf0JsGIZiSOw+AbiaJt3kUk8BSbASh5Yy7E7HLWPTvrrtSZhZNAxDfmcR8EjZ8qDnlTEyZxTOHrEzDy5tRvOVf/EVYfw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ku9Wel9FN68V23EiMPOFZVc70bBPl6zfvW/PXFG7mvI=;
- b=gKF1pxlOQfSRp60gaDFnTrTBiMgjjKIlIYXr9spPD1KaJyr7e/NNn7DCqECrUh9atS9e1wr1mhfCm60NmGhap1VdOdiYJAUWWUPSGcXztmiSbkQFWuaTYC1Hu6gPy2anlHLnUnF1/urzolkkIfX1P37l9Oi9x7Q2mgf9bBruYBMXryCDSrKj/1EHfeCk+FJ+PcrG86EYj0bkwzMVhPU7af0I5ZJxZGIjh3AtejznDwIH8lLXm0TWKSCl/mi/wMmFadWbrR7SHQMsJ99Alg+B7WQgVVw2Ft5d1ljg3g4Z1ukoPk+DG9fT+uMU0r9cNMsAeM3yZpAzSLsHv/sDB3I4Uw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CY8PR11MB7846.namprd11.prod.outlook.com (2603:10b6:930:79::14)
- by MW6PR11MB8339.namprd11.prod.outlook.com (2603:10b6:303:24b::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 22:36:15 +0000
-Received: from CY8PR11MB7846.namprd11.prod.outlook.com
- ([fe80::cae0:d05c:b2fc:c395]) by CY8PR11MB7846.namprd11.prod.outlook.com
- ([fe80::cae0:d05c:b2fc:c395%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 22:36:15 +0000
-Message-ID: <2e71e654-93a2-421a-960e-bc0db1025d15@intel.com>
-Date: Wed, 2 Dec 2026 14:36:12 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/3] KVM: VMX: Treat partial support of an entry/exit pair
- as inconsistent
-Content-Language: en-US
-To: Sean Christopherson <seanjc@google.com>
-CC: "Chang S. Bae" <chang.seok.bae@intel.com>, <kvm@vger.kernel.org>, "Paolo
- Bonzini" <pbonzini@redhat.com>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
-	<dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>, Xin Li
-	<xin@zytor.com>, Shivansh Dhiman <shivansh.dhiman@amd.com>, David Woodhouse
-	<dwmw@amazon.co.uk>, Chao Gao <chao.gao@intel.com>, Binbin Wu
-	<binbin.wu@linux.intel.com>, Zhao Liu <zhao1.liu@intel.com>, Jon Kohler
-	<jon@nutanix.com>, <x86@kernel.org>, <linux-kernel@vger.kernel.org>
-References: <20261126022743.4082392-1-sohil.mehta@intel.com>
- <20261126022743.4082392-3-sohil.mehta@intel.com>
- <11528fd2-7045-4184-bf27-b3b115327f7d@intel.com>
- <154d3685-bf48-4d18-a2d9-40f2425fa03c@intel.com>
- <axCQqf_PEixzRKwn@seanjc-mac.roam.internal>
-From: Sohil Mehta <sohil.mehta@intel.com>
-In-Reply-To: <axCQqf_PEixzRKwn@seanjc-mac.roam.internal>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: SJ0PR03CA0286.namprd03.prod.outlook.com
- (2603:10b6:a03:39e::21) To CY8PR11MB7846.namprd11.prod.outlook.com
- (2603:10b6:930:79::14)
+        d=gmail.com; s=20260707; t=1796250986; x=1796855786; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=QSQ2VKfs13gzlZgBHBkytBABZrnXmv87WW7GbjONTFg=;
+        b=mQj5F2AcvWX7uHIahhq+pBx982m0+S/wwXiSrCz4kIMHY//aL/XWduQCwc9V+7U6es
+         qwhkmHkn/Auc0nUbX66jR3Viat+jvu3WLeQnU4n/vN+vF0k83zjbd3sINzzy71v2fEKf
+         qiMZp7XklZAapp46O/mc8BAGONvR9Roqkmka3oTqfmx2FuVAIL2So0QSvmj+TgQcHi02
+         b0iFHww5XyMQTUyOQDqhryRb5H0kAQJWOMPqK6eSS2yRkC+84SnHzZbSOcKlDL2Gr8La
+         8vyGjI4yDqB7DWy+6ReOzboDa8zSjPM8S0CHZBohS32mB8THznoxXXjf+fCdL6TzgQPu
+         dTZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796250986; x=1796855786;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QSQ2VKfs13gzlZgBHBkytBABZrnXmv87WW7GbjONTFg=;
+        b=aHnmUw/6VvI1zSWGM175lVAf8bGX2RH34ktbbMi0ns8qewp2j7laWHfFQ57awPJjdH
+         UTaWjdiGrMC7zKS2mHJNSoNwbJoB1wDOnKzkgLTeVwSR8OhcTmj2THroRLirUmNO7Olt
+         alM52+N1Ghqa9vBeId+O5gaweGFyxnM0BUKIeRjHph3ON6OSv/8y3m3w6ftMwJaoD4Mq
+         cMjSH74IBnmvKGb3DDTsk4l8uHPsKZmfgmhekbSri9089xqQkq/7RiILTqituzUjsFoE
+         2mHcTpP192Vaq+0aRACIHoJQU1SEVpokMf9DFeOSWlGKuXLoQ/V204958GBN5svrADcm
+         C0CA==
+X-Forwarded-Encrypted: i=1; AL+hErF0lqQwvVHVPFmoLPV/5biALW415q6ll+n9NP+0hQ4tkEcAG0skFwv+ZtDczEtVbw3V8IZ+ucBgtn0vyds=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+YrgW0Xa69LLZuKujCmQbzNi67cPcP5o8iNAV1CFXN/fQCVuk6
+	xQK5vB18FCejkeonCUDaEg4334fpvn2jSQpKWRh8q+4x2RFtOCUkzmax
+X-Gm-Gg: AZFdTZf6j2i9xQb+QD8q6sztF+xho0DcjF5pS7uzYiYcucH7P76+pKMHmsvEkktVY9b
+	xAvSw/Y4nEeQlWw7IClt3EQw96p8mh1xzcH7hZ40ZpNw1gmsA+vntEWNfk1DxLnDOZPcJIo/MLe
+	xbSkn/OCo4baXDh3lBPnjb9WBUHj5U2ZsZmjWUmd+d4435xLvK43NQMok7DaMxEzdh023UAYm3C
+	YipqvsG/5CHqPTMjke1jvUYllQpGy09ds/QYpBKvK1wfokIdC5+/t3SN+WlvG4bXbVtvPOFBfem
+	hW6CGZ4G25utTB8B7kr0D1SxDdwkBIJ0+2QDCF2DNJByGsIMccuuMM2HrnyyhYtF7DOr2MVyQk9
+	c945po/6oB1T6FLfCpVvaVtiV2eFF5ljmv++Tftc+2X6Q3ZCeYspMqmtR5zXTBQuFmAumvcI9N2
+	ZujmoCfz4nWo20/7HW9xioYP5WCnMOfn35t8xEWEaRKh0s/Jm1m6UqGZ/HmR5ILXd8y2XfMDadP
+	pgdpxD2orby5gshyvaAS4dc/9KZNfwtZRbRjkoTabVrwePLv6lG/YAcvOzNWEhqq3e+Doglj2Ea
+	PMp4exL+lTG3JWWn4DEPc5jrUyHrMHji6ydFOzwFDtA8Lj9mXpHtCFAQ+4X+gn5O9keHRBZKj2f
+	VvYQ1cahPMPWCird9/QoxzzkJs8nMQ/kdgZO8/HZmx/xHbLRBGwALZaGbOcG01A9a8gYpE0RFAR
+	uhzW1U7cusX3UVQMm+k2A=
+X-Received: by 2002:a05:690e:128c:b0:67d:c122:e5e6 with SMTP id 956f58d0204a3-67df440b767mr17896186d50.31.1796250986197;
+        Wed, 02 Dec 2026 14:36:26 -0800 (PST)
+Received: from localhost (107-220-129-194.lightspeed.chrlnc.sbcglobal.net. [107.220.129.194])
+        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-67eb40514besm2092150d50.22.2026.12.02.14.36.24
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 14:36:24 -0800 (PST)
+From: Matt Turner <mattst88@gmail.com>
+Date: Wed, 02 Dec 2026 17:36:13 -0500
+Subject: [PATCH 07/14] drm/amdgpu: copy the IB contents before formatting
+ the devcoredump
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -145,116 +95,507 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY8PR11MB7846:EE_|MW6PR11MB8339:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7964f3e9-5236-40d3-df98-08df50c4acc3
-X-LD-Processed: 46c98d88-e344-4ed4-8496-4ed7712e255d,ExtAddr
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|18002099003|22082099003|56012099006|261026140227099003|261026121527099003|261102123227099003|261022113327099003|261022105027099003|10067099003|261028144727099003|261021121427099003|261009223027099003|4143699003|5023799004|11063799006;
-X-Microsoft-Antispam-Message-Info: PaNBLWZdsRo0jEZEMnotIhJw0lIu9tYFSXWkmD7oZYIJC+7QLhCNWdKsWCa/4633R6oPdtf7VfDQNiQfb0wz7VS9nM5m0y+f9TAw5Z+poEKJ54HsFmzGvr3he5D8tbakpCpbJx0S7PnHpOgh7BDbBbQ+VcHhzvjxmxyCAG1RWolKQFMcUoy41XBdczO10kDzV74TQtxIA/NnFrYm2fdNR7ra5Mbp9scyx3EWmUsYI2mw0gUe66O6IyuVk7iprMLAyHFZFJ/o+c7nb4+LmRULbySfyV52sYQrS7ZXVx67/OzC6NX3BVFaNfxYfTKVSEt7Ku7x1dnx5kgpcpx4BAsLh8zAzrxLeXFZSzG29bvVbabnQtEpHxHDeSGFk4r07Kjf+kFPrFWtMgb2GEbQj8pXYn74Iz/0Z66YnqFO5634GAtR2ewgT62L0+gYWbIRUZviOQB5Pzc0pN0bx3hGxyaFXSWmeCowb1omeOS8YFHroPuRpP4rDGbTsC/YphLcRz1N1/dEEPEzyrJXbIG1IK3HnW9NrShycatZgzvgKedpLHkc7yYl5JvkU5Hz7lcrxofBJSKhgRCUqJQdSvzYwBSq6Cyzsg/R0qhedNe8OLJ0dzcDrdkI9v5twWqVbC/29DLsjRUjL/DFbk1GYEiXkOm7Bz6NOC6+ywRUecz4rsq7ArY=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CY8PR11MB7846.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(18002099003)(22082099003)(56012099006)(261026140227099003)(261026121527099003)(261102123227099003)(261022113327099003)(261022105027099003)(10067099003)(261028144727099003)(261021121427099003)(261009223027099003)(4143699003)(5023799004)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?OENTNURRSkUvTDhTMzJsWHlKcm4vcDNqdXR5NG5oazNveDFHRDc0c1N0U3p5?=
- =?utf-8?B?S0UrcFBlUmZwaE1UUnBoTkdRNVk1N01mQjFvSWxlVFAvSzZ2Qk9ueU5TcVN1?=
- =?utf-8?B?N092SDltdmI5ZHl0N3prZ1VBMFh1TVJOdkpxelYvSlRhWnBjSUZWNGVqWTBk?=
- =?utf-8?B?dWc0cUM5UndqNzZXSlBEL2k0ZWdFZ0JQb1FDdHZVN055WFhsQnJ1bXN3ZUhT?=
- =?utf-8?B?S1JLVWxabENOZXVxSjRBc00ydE51VEREeVV3REp0ZW1nL3R5MWhMN1A4SVlk?=
- =?utf-8?B?WWpFVXNhenFTZW56OWhJZ3NmMmx2N1ZaSE9CVmVURUVCQWU0RnFRdHF6aUFm?=
- =?utf-8?B?eitLaTRqR0tHMFRpS2g4a1JLSlNPa1E1S2hnSzQ0SDRyR2RLL3ZuTEltNWhG?=
- =?utf-8?B?b0hkc3pQeUVsWWcwelY2UHRQOWI5QWZWYTJlYm9kYkR1VmZiR0hYdU9ZWHdX?=
- =?utf-8?B?LzdrWmVXWkYySnIwSDU4Tzl3VWhTamdoeFVpckFMZ0xJY3U0dnptSUdXSEVX?=
- =?utf-8?B?Q2ZXM0Y3RHN5bzZKZzBObDJjZGxGZDh1SzJaSlBmeE95VUZDZVhYdDZodU1m?=
- =?utf-8?B?Z0xiLys5dzBubU5nVnAvd2NaTFcxamVreDcwMWttbUNDd1VpL1pTUUQwaWlq?=
- =?utf-8?B?dUJTYTVYYWU5ejV1aEVFZVNaSm1ENlRtNkNVMUxjOUJCUmVoWVFhK2RXaVlr?=
- =?utf-8?B?dFEwaG9sYVJmVVoxTkFtdkRJdGtlREgyN1JNRWgrK0EyUHIrZVhkcDAvbzJ0?=
- =?utf-8?B?Mk1RSUpTNk41MThSTzFKYlFUZWloUUZZM1VXUVh1aWdLbXQzdmNBMlkzOUxo?=
- =?utf-8?B?ZTdyZGcxWkYwdndMNHFFTHlTaTQ1dVVWbUxoRmhwUm9LRHdaeXdoOXltVEFv?=
- =?utf-8?B?K3U2T1hiMlJ0aEsxV3FYRllmOHF3bFJhRXZrdW05d0poWDA3N2dZRGIzVVlr?=
- =?utf-8?B?Rm4wL3NBV0pKaGN1a1h3NnVGdkFwQXZWZEVQcXQ5WnZ1NjduQW83aVB0OEMw?=
- =?utf-8?B?SnFVNlFJdG9ONDN4WEI3dWo2RlpNRmVLaDdMM1NHZTh4eWwzTmR3cXFQazRi?=
- =?utf-8?B?VHVWL0lydEVtWjNLYzZ3UTZvRjhDWEZsK0lYWTZtV0lDdDFqR1FnODZPSlRI?=
- =?utf-8?B?cmhoelhhRjZBTS9Md2s1a1gzdTFSL0pmdEplM0NiK1UwNXlQRjJCdk1ySmdl?=
- =?utf-8?B?NFZGbzQ4UkY0V3o1aUZmeFlRNTU2S1NoQ0c4UHgyRjloaEJRbjV4ekxZU21h?=
- =?utf-8?B?OWRtamMwYXBWemN6RUpGTzI2SVVjeGtmUkhVeVZ1R3dqSldTdHNvbzJTdnRP?=
- =?utf-8?B?eDRGalYyVXRMQlZycE9CamlyNWhKSG9RWGNERlhOTDZuekZoczlJM0pGcFp6?=
- =?utf-8?B?OFVlQ3JWQXc0U0M4S09hSzdYeTRrYmtjOG1salp3UHBoWTVFa0xOb3BzVURy?=
- =?utf-8?B?bXF0ak5hNFpVMERaTENzRFE3R0NGenB2YzQvTXQxNGNWTmZOZzk0cmZaNXlx?=
- =?utf-8?B?UHE3RlZMMG9aOGlJM2RjZFRaaWVnN1pyazZPOE5QSWNodEhXeHUwMWV5YllY?=
- =?utf-8?B?a0ZqR2JQVmROR20yVVNBSkFlc1NPb1VrVnNNK1IzRndpcWI3UE8xOUUzcDdz?=
- =?utf-8?B?ZnV2bnZRR3orV1pDNmUxWldONHpncUxZOXdndXdodUNIeDJhQm0wSGNpMnJM?=
- =?utf-8?B?Qk8rWHdZTGcyRDB5dGVDb3FFV2tuM1lCSElpbTBlcmtJSXNFTmFFUzBtdlhZ?=
- =?utf-8?B?bUUyU25JTWpTblZmMzBDY2hKSHR6QjlKSVdQTFBSUG53OXloUGlsdG1Ka3Qy?=
- =?utf-8?B?Q3pwUHVHQkRIb1J6clAzcFJnVklGS2ZWeGgvU0lMRmpvWEZkMU1mOCswMjQv?=
- =?utf-8?B?YXlGamo0NnhjSWlDRFhtdEJqNWMzRFkvSFJ4eitpZVV1Q0J3ZnV2U1dZeWly?=
- =?utf-8?B?c2VZTUdmaDE1enhscDY5RDVMZWNBVUlxa0ozeC8wYUxoQzFnYTRWN2NITGI3?=
- =?utf-8?B?bTdTRjZIaUZVMjRtZmxKNjZKUER6RW15STFYaXhRUnVVOUhDU01JSEFoTzNk?=
- =?utf-8?B?T2VBaURNUHo5ZlQ4cmdEQ093VnIybk1TZW11RmdjNDd3clBxKzBqNFlFZmJJ?=
- =?utf-8?B?R2w5eWdzcndtcHNvSGVwZkxHcG9oY1hXUG85bU1sZGhTNVRjUzA2OGU1dHJj?=
- =?utf-8?B?cjAwaHV5SHZRdTVBZVlZTjhtdVZIZ2puZzV0N1BHQ2hPTlcyaEhyOTR4d2RZ?=
- =?utf-8?B?dDVQbk5WNnkvUUd0akVZYnBuTDViZTBjMGZRaDBqZGpGWTkwRTlPa2dUSUIz?=
- =?utf-8?B?ZkZhcndlMTlmSXNRMnpUU3dkdnJ3azkrS2ZPU1NudXhRMWQ2eEpzUT09?=
-X-Exchange-RoutingPolicyChecked: YPLfuwFd1fd3iaBLGBlhVsi++eipZleb25eLTChZD7gn+yHrv9ShFR1f/JioluzXv8aAU15O4JKff7YdqDj3yJr+OMPUNGdAAjNLVEa18U7/cDa1cpSXlcIAb9UW/BCWLP89LzXq/g8uufyChV1ReclY5ky3NLZulgeL26KlYnRWa25pESPlItRxo8B/CujMymw+W38MxNUbJkmFlkjAV6UJMzd2c5v8w12I4wZCxD3Xa/81hEyJhg+VWk32v8UNBZ7842XAu94lc1XcHPhyI26nrg97WbPUB0cXFvxZrtzFfi07FbIsJ17o2N7nJoS0uuAkhZvojtJdR++DMf4vTg==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7964f3e9-5236-40d3-df98-08df50c4acc3
-X-MS-Exchange-CrossTenant-AuthSource: CY8PR11MB7846.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:36:15.3636
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: m9CH1i6DlUIPelNX9U88mGg/BhEvVAmuhkFYbTKwFimA5ToYfLKPSuOJcOuGSJKIUNz7bJH5Qc04veM30OVN6Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MW6PR11MB8339
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-amdgpu-devcoredump-v1-7-3dfa0e033b97@gmail.com>
+References: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
+In-Reply-To: <20261202-amdgpu-devcoredump-v1-0-3dfa0e033b97@gmail.com>
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Sunil Khatri <sunil.khatri@amd.com>, Trigger Huang <Trigger.Huang@amd.com>
+Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Matt Turner <mattst88@gmail.com>, 
+ Gregoire Pean <gpean@netflix.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=15235; i=mattst88@gmail.com;
+ h=from:subject:message-id; bh=IlelfdI2VfkDyVKsK/WSjJu6d6BH+3rt44X9IDUvghg=;
+ b=owGbwMvMwCW25rVmCc8sv+mMp9WSGLIF5kbwTDc1/nl1Q9HkEyd/ptXdmhGSsu16SsXn/bbrJ
+ MqXv591ouMjC4MYF8NMMUWWuPWKLLPadiz1OS39C2YOKxPIEGmRBgYgYGHgy03MKzXSMdIz1TbU
+ MwQydIziIXJ6DBqZxcWlqUW6aQVFDnn5JYklmfl5xXr5Bal5BekFemmZaSUZGflFxalAI/TyUkt
+ MXR3djAwNTCwdLcycLBxNTZydnQyd3BwdnV2djCzNTQycLR1NXC3NGbg4BWCuEXBj+Gck6ZZwdt
+ 9XlTtTjgeLt9kcv6XotIL1Y/tR903z1c9/tmthZHhsU+NXH17KUbPl47nInurqhmN+v35dTtII6
+ Qqvk2fawQwA
+X-Developer-Key: i=mattst88@gmail.com; a=openpgp;
+ fpr=3BB639E56F861FA2E86505690FDD682D974CA72A
 
-On 12/2/2026 1:42 PM, Sean Christopherson wrote:
+The IB contents are read from inside the formatting function, which
+runs twice: once to size the output and once to fill it. The sizing
+pass does not lock the VM, so it prints a placeholder for every dword,
+and only the second pass reads the BOs and finds out whether an IB is
+readable. Nothing records why one could not be read.
 
-> Rather than
-> get cute with a ternary check, what if we separate the two cases (all vs. nothing)?
-> That would allow us to "fix" the M:N case entirely, i.e. to also handle the case
-> where multiple entry controls are bound to one exit control.  E.g. untested, but
-> this?
-> 
+Copy the IB contents once from the coredump worker before formatting,
+into a buffer per IB along with an error code explaining why the
+contents are missing. Both formatting passes then print the same data,
+and the dump says why an IB is absent. This replaces the ttm_bo_kmap()
+based read from "drm/amdgpu: fix IB content read in the devcoredump".
 
-I tested that this works for FRED's 1:2 (VM-entry control: VM-exit
-control) scenario. I don't think the SDM has a M:1 counterpart but
-future-proofing this seems fine to me.
+The copy only needs a GPU address and a size within one mapping, so
+describe it with a struct amdgpu_coredump_blob, which later changes use
+to copy other ranges of the VM.
 
-> +
-> +/*
-> + * Note, one entry control may be paired with multiple exit controls, and vice
-> + * versua, e.g. if there's one entry control to load guest state, and then two
-> + * exit controls to save guest state and then load/clear host state.  For pairs
-> + * of controls, KVM expects all controls to exist if one of the controls exist,
-> + * so treat a "pair" as consistent if and only if all of its controls are
-> + * supported, or none are supported.
-> + */
->  #define vmx_check_entry_exit_pairs(pairs, entry_controls, exit_controls)	\
->  ({										\
->  	int i, r = 0;								\
-> @@ -2727,7 +2736,11 @@ static u64 adjust_vmx_controls64(u64 ctl_opt, u32 msr)
->  		typeof(entry_controls) n_ctrl = pairs[i].entry_control;		\
->  		typeof(exit_controls) x_ctrl = pairs[i].exit_control;		\
->  										\
-> -		if (!(entry_controls & n_ctrl) == !(exit_controls & x_ctrl))	\
-> +		if (((entry_controls & n_ctrl) == n_ctrl) &&			\
-> +		    ((exit_controls  & x_ctrl) == x_ctrl))			\
-> +			continue;						\
-> +										\
-> +		if (!(entry_controls & n_ctrl) && !(exit_controls & x_ctrl))	\
->  			continue;						\
->  										\
->  		pr_warn_once("Inconsistent VM-Entry/VM-Exit pair, "		\
-> 
+Factor the BO read into a helper that does not allocate and does not
+map the whole BO. VRAM is read through amdgpu_device_vram_access() 4 KiB
+at a time, so that the MM_INDEX/MM_DATA fallback for CPU invisible VRAM
+never keeps interrupts disabled for long. System memory is read one
+page at a time with kmap_local_page() when the kernel's linear mapping
+of the pages can be used: TTM only gives it the caching of the BO on
+x86, and maps decrypted BOs with pgprot_decrypted(), so other BOs are
+read through ttm_bo_kmap() of just the range being copied. BOs whose
+pages are not resident are refused.
 
-This looks good. I'll incorporate it in the next version.
+The copies are freed once the dump is formatted, since reading the
+dump only uses the formatted text.
 
+Suggested-by: Gregoire Pean <gpean@netflix.com>
+Signed-off-by: Matt Turner <mattst88@gmail.com>
+---
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c | 319 +++++++++++++++--------
+ drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h |  11 +
+ 2 files changed, 224 insertions(+), 106 deletions(-)
 
-> Heh, yeah, because multi-line block comments inside of macros straight up don't
-> work.
-> 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+index 4d1b89527545..c3f01acc0e8c 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.c
+@@ -25,6 +25,7 @@
+ #include <linux/devcoredump.h>
+ #include <linux/utsname.h>
+ #include <drm/drm_exec.h>
++#include <drm/ttm/ttm_tt.h>
+ #include "amdgpu_dev_coredump.h"
+ #include "atom.h"
+ 
+@@ -222,38 +223,157 @@ amdgpu_devcoredump_mapping_bo(struct amdgpu_bo_va_mapping *mapping)
+ 	return mapping->bo_va->base.bo;
+ }
+ 
+-static void
+-amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+-			     struct amdgpu_coredump_info *coredump,
+-			     bool sizing_pass)
++/*
++ * Whether the pages of @ttm can be read through the kernel's linear mapping.
++ * TTM only gives that mapping the caching of the BO on x86, and maps the pages
++ * of a decrypted BO with pgprot_decrypted(), so read anything else through
++ * ttm_bo_kmap() as TTM does.
++ */
++static bool amdgpu_devcoredump_tt_linear_ok(struct ttm_tt *ttm)
++{
++	if (ttm->page_flags & TTM_TT_FLAG_DECRYPTED)
++		return false;
++
++	return ttm->caching == ttm_cached || IS_ENABLED(CONFIG_X86);
++}
++
++/*
++ * Copy @size bytes at @offset in @abo to @dst. The caller holds the BO's
++ * reservation. VRAM is read 4 KiB at a time, which bounds how long the
++ * MM_INDEX/MM_DATA fallback for CPU invisible VRAM keeps interrupts disabled
++ * whatever the page size.
++ */
++static int amdgpu_devcoredump_read_bo(struct amdgpu_bo *abo, u64 offset,
++				      void *dst, u64 size)
++{
++	struct amdgpu_device *adev = amdgpu_ttm_adev(abo->tbo.bdev);
++	struct ttm_resource *res = abo->tbo.resource;
++	struct ttm_tt *ttm = abo->tbo.ttm;
++	struct ttm_bo_kmap_obj map;
++	bool is_iomem;
++	int r;
++
++	if (!res)
++		return -ENODATA;
++
++	if (!IS_ALIGNED(offset, 4) || !IS_ALIGNED(size, 4))
++		return -EINVAL;
++
++	switch (res->mem_type) {
++	case TTM_PL_VRAM: {
++		struct amdgpu_res_cursor cursor;
++
++		amdgpu_res_first(res, offset, size, &cursor);
++		while (cursor.remaining) {
++			u64 len = min_t(u64, cursor.size, SZ_4K);
++
++			amdgpu_device_vram_access(adev, cursor.start, dst, len,
++						  false);
++			dst += len;
++			amdgpu_res_next(&cursor, len);
++			cond_resched();
++		}
++		return 0;
++	}
++	case TTM_PL_SYSTEM:
++	case TTM_PL_TT:
++	case AMDGPU_PL_PREEMPT:
++		if (!ttm || !ttm->pages)
++			return -EOPNOTSUPP;
++
++		if (!ttm_tt_is_populated(ttm) ||
++		    ttm->page_flags & (TTM_TT_FLAG_SWAPPED | TTM_TT_FLAG_BACKED_UP))
++			return -ENODATA;
++
++		if (!amdgpu_devcoredump_tt_linear_ok(ttm)) {
++			pgoff_t first = offset >> PAGE_SHIFT;
++
++			r = ttm_bo_kmap(&abo->tbo, first,
++					PFN_UP(offset + size) - first, &map);
++			if (r)
++				return r;
++			memcpy(dst, ttm_kmap_obj_virtual(&map, &is_iomem) +
++			       offset_in_page(offset), size);
++			ttm_bo_kunmap(&map);
++			return 0;
++		}
++
++		while (size) {
++			pgoff_t idx = offset >> PAGE_SHIFT;
++			size_t pg_off = offset_in_page(offset);
++			size_t len = min_t(u64, size, PAGE_SIZE - pg_off);
++			void *src;
++
++			if (idx >= ttm->num_pages || !ttm->pages[idx])
++				return -ENODATA;
++
++			src = kmap_local_page(ttm->pages[idx]);
++			memcpy(dst, src + pg_off, len);
++			kunmap_local(src);
++
++			dst += len;
++			offset += len;
++			size -= len;
++			cond_resched();
++		}
++		return 0;
++	default:
++		return -EOPNOTSUPP;
++	}
++}
++
++/*
++ * Copy a range of GPU memory, which must lie within a single mapping, into a
++ * newly allocated buffer. The VM root PD and the BO behind the mapping must be
++ * reserved by the caller.
++ */
++static int amdgpu_devcoredump_copy_blob(struct amdgpu_vm *vm,
++					struct amdgpu_coredump_blob *blob)
++{
++	struct amdgpu_bo_va_mapping *mapping;
++	struct amdgpu_bo *abo;
++	u64 offset;
++	void *data;
++	int r;
++
++	mapping = amdgpu_vm_bo_lookup_mapping(vm, blob->va);
++	abo = amdgpu_devcoredump_mapping_bo(mapping);
++	if (!abo)
++		return -ENOENT;
++
++	if (blob->va + blob->size > (mapping->last + 1) * AMDGPU_GPU_PAGE_SIZE)
++		return -ERANGE;
++
++	offset = blob->va - mapping->start * AMDGPU_GPU_PAGE_SIZE +
++		 mapping->offset;
++
++	/* amdgpu_device_vram_access() can fail without telling us. */
++	data = kvzalloc(blob->size, GFP_KERNEL | __GFP_NOWARN);
++	if (!data)
++		return -ENOMEM;
++
++	r = amdgpu_devcoredump_read_bo(abo, offset, data, blob->size);
++	if (r) {
++		kvfree(data);
++		return r;
++	}
++
++	blob->data = data;
++	return 0;
++}
++
++/*
++ * Copy the contents of the IBs of the hung job, blocking on the reservation
++ * locks as needed. This runs from the coredump worker, before formatting, so
++ * that both formatting passes see the same data.
++ */
++static void amdgpu_devcoredump_capture_vm(struct amdgpu_coredump_info *coredump)
+ {
+-	struct amdgpu_device *adev = coredump->adev;
+ 	struct amdgpu_bo_va_mapping *mapping;
+ 	struct amdgpu_bo *abo;
+ 	struct drm_exec exec;
+ 	struct amdgpu_vm *vm;
+-	u32 *ib_content;
+-	u64 va_start, offset;
+-	u8 *kptr;
+-	u32 off;
+-	int r;
+-
+-	/*
+-	 * On the sizing pass there is no VM to look up and no BO to lock; the
+-	 * size estimate doesn't depend on whether the IB BOs are reachable.
+-	 * Just emit the per-IB headers (the content is not written anywhere).
+-	 */
+-	if (sizing_pass) {
+-		for (int i = 0; i < coredump->num_ibs; i++) {
+-			drm_printf(p, "\nIB #%d 0x%llx %d dw\n", i,
+-				   coredump->ibs[i].gpu_addr,
+-				   coredump->ibs[i].ib_size_dw);
+-
+-			for (int j = 0; j < coredump->ibs[i].ib_size_dw; j++)
+-				drm_printf(p, "0xffffffff\n");
+-		}
+-		return;
+-	}
++	int r = 0;
+ 
+ 	/*
+ 	 * Lock the VM root PD and every IB BO together in a single drm_exec
+@@ -264,14 +384,18 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 	 */
+ 	drm_exec_init(&exec, DRM_EXEC_IGNORE_DUPLICATES, 1 + coredump->num_ibs);
+ 	drm_exec_until_all_locked(&exec) {
+-		vm = amdgpu_vm_lock_by_pasid(adev, coredump->pasid, &exec);
+-		if (!vm)
++		/* Don't keep an -EDEADLK from a previous pass. */
++		r = 0;
++		vm = amdgpu_vm_lock_by_pasid(coredump->adev, coredump->pasid,
++					     &exec);
++		if (!vm) {
++			r = -ESRCH;
+ 			goto unlock;
++		}
+ 
+ 		for (int i = 0; i < coredump->num_ibs; i++) {
+-			u64 addr = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+-
+-			mapping = amdgpu_vm_bo_lookup_mapping(vm, addr);
++			mapping = amdgpu_vm_bo_lookup_mapping(vm,
++							      coredump->ibs[i].blob.va);
+ 			abo = amdgpu_devcoredump_mapping_bo(mapping);
+ 			if (!abo)
+ 				continue;
+@@ -284,80 +408,47 @@ amdgpu_devcoredump_print_ibs(struct drm_printer *p,
+ 	}
+ 
+ 	for (int i = 0; i < coredump->num_ibs; i++) {
+-		u64 size = (u64)coredump->ibs[i].ib_size_dw * 4;
+-		bool emit_content = false;
++		struct amdgpu_coredump_blob *blob = &coredump->ibs[i].blob;
+ 
+-		ib_content = kvmalloc_array(coredump->ibs[i].ib_size_dw, 4,
+-					    GFP_KERNEL);
+-		if (!ib_content)
+-			continue;
+-
+-		va_start = coredump->ibs[i].gpu_addr & AMDGPU_GMC_HOLE_MASK;
+-		mapping = amdgpu_vm_bo_lookup_mapping(vm, va_start);
+-		abo = amdgpu_devcoredump_mapping_bo(mapping);
+-		if (!abo || !abo->tbo.resource)
+-			goto output_ib_content;
+-
+-		if (va_start + size >
+-		    (mapping->last + 1) * AMDGPU_GPU_PAGE_SIZE)
+-			goto output_ib_content;
+-
+-		offset = va_start - mapping->start * AMDGPU_GPU_PAGE_SIZE +
+-			 mapping->offset;
+-
+-		if (abo->tbo.resource->mem_type == TTM_PL_VRAM) {
+-			struct amdgpu_res_cursor cursor;
+-
+-			off = 0;
+-			amdgpu_res_first(abo->tbo.resource, offset, size,
+-					 &cursor);
+-			while (cursor.remaining) {
+-				amdgpu_device_vram_access(adev, cursor.start,
+-							  &ib_content[off],
+-							  cursor.size, false);
+-				off += cursor.size / 4;
+-				amdgpu_res_next(&cursor, cursor.size);
+-			}
+-			emit_content = true;
+-		} else {
+-			struct ttm_bo_kmap_obj map;
+-			unsigned long first = offset >> PAGE_SHIFT;
+-			bool is_iomem;
+-
+-			/*
+-			 * Map only the pages backing the IB, into a local map
+-			 * object so a kernel mapping held in abo->kmap is left
+-			 * untouched.
+-			 */
+-			r = ttm_bo_kmap(&abo->tbo, first,
+-					PFN_UP(offset + size) - first, &map);
+-			if (r)
+-				goto output_ib_content;
+-
+-			kptr = ttm_kmap_obj_virtual(&map, &is_iomem);
+-			kptr += offset_in_page(offset);
+-			if (is_iomem)
+-				memcpy_fromio(ib_content,
+-					      (void __iomem *)kptr, size);
+-			else
+-				memcpy(ib_content, kptr, size);
+-
+-			ttm_bo_kunmap(&map);
+-			emit_content = true;
+-		}
+-
+-output_ib_content:
+-		drm_printf(p, "\nIB #%d 0x%llx %d dw\n", i,
+-			   coredump->ibs[i].gpu_addr, coredump->ibs[i].ib_size_dw);
+-		if (emit_content) {
+-			for (int j = 0; j < coredump->ibs[i].ib_size_dw; j++)
+-				drm_printf(p, "0x%08x\n", ib_content[j]);
+-		}
+-		kvfree(ib_content);
++		blob->status = amdgpu_devcoredump_copy_blob(vm, blob);
+ 	}
+ 
+ unlock:
+ 	drm_exec_fini(&exec);
++
++	if (r) {
++		for (int i = 0; i < coredump->num_ibs; i++)
++			coredump->ibs[i].blob.status = r;
++	}
++}
++
++/* Print the contents of a blob, or why they are missing. */
++static void amdgpu_devcoredump_print_blob(struct drm_printer *p,
++					  struct amdgpu_coredump_blob *blob)
++{
++	const u32 *dw = blob->data;
++
++	if (!blob->data) {
++		drm_printf(p, "contents unavailable: %pe\n",
++			   ERR_PTR(blob->status));
++		return;
++	}
++
++	for (u64 i = 0; i < blob->size / 4; i++)
++		drm_printf(p, "0x%08x\n", dw[i]);
++}
++
++static void
++amdgpu_devcoredump_print_ibs(struct drm_printer *p,
++			     struct amdgpu_coredump_info *coredump)
++{
++	for (int i = 0; i < coredump->num_ibs; i++) {
++		struct amdgpu_coredump_ib_info *ib = &coredump->ibs[i];
++
++		drm_printf(p, "\nIB #%d 0x%llx %d dw\n", i, ib->gpu_addr,
++			   ib->ib_size_dw);
++		amdgpu_devcoredump_print_blob(p, &ib->blob);
++	}
+ }
+ 
+ static ssize_t
+@@ -370,9 +461,7 @@ amdgpu_devcoredump_format(char *buffer, size_t count, struct amdgpu_coredump_inf
+ 	struct amdgpu_ring *ring;
+ 	int ver, i, j;
+ 	u32 ring_idx;
+-	bool sizing_pass;
+ 
+-	sizing_pass = buffer == NULL;
+ 	iter.data = buffer;
+ 	iter.start = 0;
+ 	iter.offset = 0;
+@@ -503,7 +592,7 @@ amdgpu_devcoredump_format(char *buffer, size_t count, struct amdgpu_coredump_inf
+ 		drm_printf(&p, "VRAM is lost due to GPU reset!\n");
+ 
+ 	if (coredump->num_ibs)
+-		amdgpu_devcoredump_print_ibs(&p, coredump, sizing_pass);
++		amdgpu_devcoredump_print_ibs(&p, coredump);
+ 
+ 	return count - iter.remain;
+ }
+@@ -531,12 +620,22 @@ amdgpu_devcoredump_read(char *buffer, loff_t offset, size_t count,
+ 	return byte_copied;
+ }
+ 
++/* Free the copied memory, which is only needed to format the dump. */
++static void amdgpu_devcoredump_free_blobs(struct amdgpu_coredump_info *coredump)
++{
++	for (int i = 0; i < coredump->num_ibs; i++) {
++		kvfree(coredump->ibs[i].blob.data);
++		coredump->ibs[i].blob.data = NULL;
++	}
++}
++
+ static void amdgpu_devcoredump_free(void *data)
+ {
+ 	struct amdgpu_coredump_info *coredump = data;
+ 	u32 i;
+ 
+ 	kvfree(coredump->formatted);
++	amdgpu_devcoredump_free_blobs(coredump);
+ 	for (i = 0; i < coredump->num_rings; i++)
+ 		kvfree(coredump->rings[i].ring_dw);
+ 	kvfree(coredump->rings);
+@@ -551,6 +650,9 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+ 	if (!coredump)
+ 		goto end;
+ 
++	if (coredump->num_ibs)
++		amdgpu_devcoredump_capture_vm(coredump);
++
+ 	/* Do a one-time preparation of the coredump output because
+ 	 * repeatingly calling drm_coredump_printer is very slow.
+ 	 */
+@@ -563,6 +665,7 @@ static void amdgpu_devcoredump_deferred_work(struct work_struct *work)
+ 	}
+ 
+ 	amdgpu_devcoredump_format(coredump->formatted, coredump->formatted_size, coredump);
++	amdgpu_devcoredump_free_blobs(coredump);
+ 
+ 	/* If there's an existing coredump for this device, the free function will be
+ 	 * called immediately so coredump might be invalid after the call to dev_coredumpm.
+@@ -656,8 +759,12 @@ void amdgpu_coredump(struct amdgpu_device *adev, bool skip_vram_check,
+ 		coredump->vmid = job->vmid;
+ 		coredump->num_ibs = job->num_ibs;
+ 		for (i = 0; i < job->num_ibs; ++i) {
+-			coredump->ibs[i].gpu_addr = job->ibs[i].gpu_addr;
+-			coredump->ibs[i].ib_size_dw = job->ibs[i].length_dw;
++			struct amdgpu_coredump_ib_info *ib = &coredump->ibs[i];
++
++			ib->gpu_addr = job->ibs[i].gpu_addr;
++			ib->ib_size_dw = job->ibs[i].length_dw;
++			ib->blob.va = ib->gpu_addr & AMDGPU_GMC_HOLE_MASK;
++			ib->blob.size = (u64)ib->ib_size_dw * 4;
+ 		}
+ 	}
+ 
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+index 6836f312b3f8..ffcb08428631 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_dev_coredump.h
+@@ -38,9 +38,20 @@ struct amdgpu_coredump_ring {
+ 	u32				ring_index;
+ };
+ 
++/* A range of GPU memory copied into the coredump */
++struct amdgpu_coredump_blob {
++	/* GPU VA with the hole bits masked off, and size in bytes */
++	u64				va;
++	u64				size;
++	/* contents, or NULL with the reason in status */
++	void				*data;
++	int				status;
++};
++
+ struct amdgpu_coredump_ib_info {
+ 	uint64_t			gpu_addr;
+ 	u32				ib_size_dw;
++	struct amdgpu_coredump_blob	blob;
+ };
+ 
+ struct amdgpu_coredump_info {
 
-I wouldn't say it can never work :) call_on_irqstack_cond() does it
-twice with \ at the end of each comment line. But in this case there is
-no compelling reason to do it.
+-- 
+2.56.1
 
