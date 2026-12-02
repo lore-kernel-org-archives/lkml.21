@@ -1,56 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796236782;
-	b=W/wlHovK4juFW5PcVwz74h/uTU340EQDR3tJtZCmJt0x5+qDq3BuWUZnOMU06O5WP5e2
-	 lu4AFYXI6U9csgJFwPQFvEqNJiwLrTdZ8feOrzRxQvPrvcFRIHCouW6NAQK0pWRDqdmEL
-	 4NPiqI0cUn4GGhXjZWVm8hIbpVa38zDPyP5/EVlMAmYbTfOJZbfV/8VbsW3/fAQWvoI5b
-	 DMGdQ+6N6Wz98XbakThYXkU8CG3gBo9qGsQzwTUKGN4DThRCuLW/Jsm4maMzesw0x3WuJ
-	 KLnnkwUTD5M98hFcLvfsIhh3xxW1Ma2BOg6qkRm53ai78kdLk8r3RixT0pnddL+dndg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236782;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=XyQOZCulqGLKMkHHCpLmpaZ2NmJxhdOod2/BbLFcbXM=;
-	b=Dvthjz9zzJRVqe3Aq28KdFacr19MDAHt+Uv8Djc+UX1pWVKXTc4KleX73QVQ0t0yObxO
-	 GHeSmE8BSb+UI7WiozlSFRy4bkRoqTyxR6h2k5ieQW7n+uRXwoYjmGAkwL/IJ0eJ5cR+i
-	 Rk/LtltNo/ZXn5bWEaji+SuZTtn3itERPecaZnG3ScGIXBNcNlxXYGA2j9Ub1wzDGt2IL
-	 siGJuap0Scj7NyY0SarqAqvCxiw44slGSWuSISjZgL5ITp87IiSCNwp8c3qvq9vTRAB+Q
-	 7MkzAlHUCYpWw26F0yyBlMHp9qQE4JCiKl40t7s4rnTPWStn9obGpMAiXNY+UVepp1w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=RximE1ne;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796236852;
+	b=czo+xfTWPOETmTy65krKKcm4b08oKR6gPZNaYNNBF1tagroADKeVOQdxH+MAlhEAyO4V
+	 sN5uzJqfVEo3d3eY+FJRzqTeeVtFPXvtsK6B/ALfenP0HQHpVNHxMWJ4D+Xm9O6bdtPU5
+	 KPOLmijZmG6KnGkay2FvYs1nQOzveXlOaymVlZhhQWCNFZ+vflr4htIdjYWuUQx/y80qN
+	 0eKWrayft95/qKbuQ6MbWMVd6s40dxXMCHriYEbGJMQfVvaTs4Myab3WPYB70bjWv50ld
+	 rWlZE17K0AEWPtfjRUAkuKBCtlyy4KXodQEQRv9m535xWwYvQWwMbAj7mHb5CE8CV9w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236852;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=fP2TffZBgm1nPEwblRvijHtpdM/2N5zwPqddxtKFr7g=;
+	b=TO1RpAhwz1o8ru+vB0OfH6NZ0ivAnBI4nzXLO0zJ9NMzEPQ+HJPVf/d/8cpHgpARB5jO
+	 1GVJKizL18WluUPPmpIuqEesSJNnczw40+EyT6vQTRF6kePfn5NGJ6GTX7VgP7xD4qu+V
+	 7ESy3MYzL5raEQnQYSLH2dfFgkKrOFmCbrnFoMocGTLcRwF8sAJePipN3qTuEJE414HLl
+	 +S8cHPm/wkcFtIkJCCc9yZZufBVqkQIR27763ryiXKeWKR936zvbPVdEB9uhRtwt8Vjr9
+	 J5aRo9SyHEE7lxZhTq9wTyNQZvfyenJwUPk7ZjWYkGqA5J1tI8EIfO/BUJaytg1lw5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="EYNPC/Vo";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBB97606A6BA;
-	Wed,  2 Dec 2026 18:39:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBB97606A6BA
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE1CA606A6AF;
+	Wed,  2 Dec 2026 18:40:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE1CA606A6AF
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=RximE1ne
-ARC-Seal: i=1; a=rsa-sha256; t=1796236461; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=awirtlbD8GYPhSGUfiCt37o3JShQUOyfYSkWUKgTYnV5l27g6zfQEX+CBN+s9e2g1xOi+QXnl531D9zjfIX5e5sxNnC9waJgQCns8BZay+1Hb3GhAfOpI5bf1LWo7/ASlEiawgcamyKbsNnSyV7QSHcTftZkNSeSISbAxrpWCro=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796236461; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=XyQOZCulqGLKMkHHCpLmpaZ2NmJxhdOod2/BbLFcbXM=; 
-	b=IfD7pKFTFAdHDuggS/J8h2j1fXlMx830RExto8m0de5wAMQ5nNMFYIBDVZgMJrv3ABzrF338SICDLc/NeaKEUEAk7eCF+gTR4fODuuxtZKfEGPeT6BGiLQ7ZhPsYTzlDHJChjcnsODAVdDDKteCuIP+KxDPEmM0fuYAP0CCr1FI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=RximE1ne6mIPVUMBSc/o9vhsNNVNrsUXbD79fJszmfYUB6Fap82eyWdGlJsMjGkWbcHB/D15CXRNZ2AwkOqUJWWHNYZOztr7sNyJz49w7KEdvrRKe9Shxx/mBq2giJ52+DyQQYEZpE1mD37lqG+WR75UDPAIZYaPCD0bUwxIuIVgmkXDkUPmG6pzBYh7JP/yLYAWl8YaLJ5cE1zeLIQsQjPSZDQFaTGWg3cUpuQ6Vvrg6sHPRQ3edBZDj8S7Utlww1Rs15xRoRbGaRFkeqloOMQFLJJTM7bwieRGNrKNGEZjjjBImcjpYdBKlanLjm6d48Mw66jKzAYqN6Q39CeR5g==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=XyQOZCulqGLKMkHHCpLmpaZ2NmJxhdOod2/BbLFcbXM=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796236459018623.5373680980473;
-	Wed, 2 Dec 2026 10:34:19 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Thu, 03 Dec 2026 02:33:29 +0800
-Subject: [PATCH v6 13/13] HID: haptic: Add quirk flag for Logitech MX
- Master 4
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=EYNPC/Vo
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 0ECD81A18EC;
+	Wed,  2 Dec 2026 18:40:48 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D3BA96075F;
+	Wed,  2 Dec 2026 18:40:47 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5FE4211EA1CD4;
+	Wed, 02 Dec 2026 19:40:34 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796236842; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=fP2TffZBgm1nPEwblRvijHtpdM/2N5zwPqddxtKFr7g=;
+	b=EYNPC/VoSGSMUdifmocHs4XDuoCo1HIoMWaNKDc8ticD93/JBz2Cj3hyLkm5TkVk1dXK2N
+	vxvN7BVgM3X1DtXqJlTt9AjtREhTfDtpDgys0VE+XRq9i5mppNs1rmNyW2wF2ElAujx4+k
+	KGybjNQqM9Z+1BEBI0sjB9zHA+K815UyHoI3SYf1QynJ0vzoVDv4yRvjy84i5eoZH1wYVQ
+	mxTsvg4YpddWEcFYhwRmhKI33ksFR4ytjp4rxPfjGRrt0IYVB3wwYIZf2LsQfxtmAPIUsm
+	m4XizxBZ9xTZjJ7UsfC1Cp+x703KJCFGu2RSjzyVwYYXSa9N+e5SXLwKFuNvuA==
+Message-ID: <1d7fd36f-12bc-462e-b363-a390cc8453a5@bootlin.com>
+Date: Wed, 2 Dec 2026 19:40:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,60 +62,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
+ multi-descriptor frames
+To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>,
+ andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, mcoquelin.stm32@gmail.com,
+ alexandre.torgue@foss.st.com, Jose.Abreu@synopsys.com
+Cc: netdev@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, lorenzo.bianconi@oss.qualcomm.com,
+ hongmei.xu@oss.qualcomm.com, abhishek.chauhan@oss.qualcomm.com,
+ sarosh.hasan@oss.qualcomm.com
+References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hid-haptic-kmod-v6-13-95a1273b9e40@rong.moe>
-References: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
-In-Reply-To: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+X-Last-TLS-Session-Version: TLSv1.3
 
-The Logitech MX Master 4 is a mouse with haptic feedback. Its report
-descriptor mimics the example in [1], and thus declares Repeat Count and
-Retrigger Period usages.
+Hi,
 
-However, its retriggering functionality is completely broken. When
-filling Repeat Count with a non-zero value, it simply ignores the report
-and plays nothing.
+On 11/25/26 20:25, Sagar Cheluvegowda wrote:
+> dwxgmac2_get_rx_header_len() only reads the split header length (HL)
+> from RDES2 when RDES3.L34T is non-zero. L34T, like all RDES3 status
+> fields other than bits [31:28], is only valid on the last descriptor
+> (LD set). HL, on the other hand, is only valid on the first descriptor
+> (FD set), and the databook's "Header Length Availability in RDES2"
+> table states that HL is available in RDES2[9:0] when FD=1 and LD=0,
+> without any dependency on L34T.
+> 
+> A frame spans multiple descriptors when it is larger than the RX buffer
+> size. This can happen at any MTU, as XGMAC_CORE_INIT_RX sets GPSLCE and
+> WD with GPSL = XGMAC_JUMBO_LEN (16368), so the MAC accepts frames up to
+> 16368 bytes while dma_buf_sz is only 1536 at an MTU of 1500.
+> 
+> For such a frame, the first descriptor has FD set and LD clear, and
+> L34T is not valid there. When it reads as zero, hlen stays 0 and
+> stmmac_rx_buf1_len() falls through to the rx_not_ls path, which counts
+> buffer 1 as a full dma_buf_sz although it only holds the split header.
+> The frame length accounting is then wrong and the skb is built with
+> the wrong data.
+> 
+> Read HL whenever the first descriptor is not also the last one, and
+> keep the L34T check for single-descriptor frames. Also return early
+> when FD is not set, as HL is not defined there. The caller already
+> ignores the header length for non-first descriptors, so this part
+> does not change the current behaviour.
+> 
+> Fixes: 96147375d49f ("net: stmmac: xgmac: Only get SPH header len if available")
+> Co-developed-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+> Signed-off-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+> Co-developed-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
+> Signed-off-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
+> Signed-off-by: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
 
-Add HID_HAPTIC_QUIRK_NO_RETRIGGER for Logitech MX Master 4 to prevent
-the said field from breaking the FF device.
+Reviewed-by: Maxime Chevallier <maxime.chevallier@bootlin.com>
 
-Note that the Logitech Bolt receiver is also matched, as no other
-Logitech device supports HID haptic.
+Thanks for addressing this,
 
-Link: https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/input-haptics-implementation-guide [1]
-Signed-off-by: Rong Zhang <i@rong.moe>
----
- drivers/hid/hid-haptic.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+Maxime
 
-diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index 0b75dff9fcc7..5b276215f72b 100644
---- a/drivers/hid/hid-haptic.c
-+++ b/drivers/hid/hid-haptic.c
-@@ -16,8 +16,15 @@
- #include <linux/types.h>
- 
- #include "hid-haptic.h"
-+#include "hid-ids.h"
- 
- static const struct hid_device_id hid_haptic_quirks[] = {
-+	/* Logitech MX Master 4 over Logitech Bolt receiver */
-+	{ HID_USB_DEVICE(USB_VENDOR_ID_LOGITECH, USB_DEVICE_ID_LOGITECH_BOLT_RECEIVER),
-+		.driver_data = HID_HAPTIC_QUIRK_NO_RETRIGGER },
-+	/* Logitech MX Master 4 over Bluetooth */
-+	{ HID_BLUETOOTH_DEVICE(USB_VENDOR_ID_LOGITECH, 0xb042),
-+		.driver_data = HID_HAPTIC_QUIRK_NO_RETRIGGER },
- 	{ }
- };
- 
-
--- 
-2.55.0
+> ---
+> This fix was split out of the net-next L2 split header series after
+> review of v5, where the multi-descriptor case was pointed out to be
+> reachable with the current GPSL setting and to need a separate fix.
+> The net-next patch will be reposted on top of this once it is in
+> net-next.
+> 
+> v5 of the net-next patch:
+> https://lore.kernel.org/netdev/20261120005243.3724402-1-sagar.cheluvegowda@oss.qualcomm.com/
+> Review comment:
+> https://lore.kernel.org/netdev/179548403438.3135.1804854034587814346@kernel.org/
+> 
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h       | 1 +
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c | 9 ++++++++-
+>  2 files changed, 9 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> index f8ab347f7b5b..0cdc0bc695c2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> @@ -437,6 +437,7 @@
+>  #define XGMAC_RDES3_OWN			BIT(31)
+>  #define XGMAC_RDES3_CTXT		BIT(30)
+>  #define XGMAC_RDES3_IOC			BIT(30)
+> +#define XGMAC_RDES3_FD			BIT(29)
+>  #define XGMAC_RDES3_LD			BIT(28)
+>  #define XGMAC_RDES3_CDA			BIT(27)
+>  #define XGMAC_RDES3_RSV			BIT(26)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> index 6719ac6e395b..ed38aa358642 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> @@ -292,7 +292,14 @@ static int dwxgmac2_get_rx_hash(struct dma_desc *p, u32 *hash,
+>  
+>  static void dwxgmac2_get_rx_header_len(struct dma_desc *p, unsigned int *len)
+>  {
+> -	if (le32_to_cpu(p->des3) & XGMAC_RDES3_L34T)
+> +	u32 rdes3 = le32_to_cpu(p->des3);
+> +
+> +	/* HL is only defined on the first descriptor */
+> +	if (!(rdes3 & XGMAC_RDES3_FD))
+> +		return;
+> +
+> +	/* L34T is only valid on the last descriptor */
+> +	if (!(rdes3 & XGMAC_RDES3_LD) || (rdes3 & XGMAC_RDES3_L34T))
+>  		*len = le32_to_cpu(p->des2) & XGMAC_RDES2_HL;
+>  }
+>  
 
