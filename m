@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206262;
-	b=UHT0NqannNVpwCuhicxiZYfP3TCxlOYvxVUF7JJ3prKV2qbqWSMqcKQYvLeUyJNq/Jkv
-	 sGAv8UnIY/EXqsgncwRjTEBGYQCPfOleeabSvihXjZNIoOQwnNDqnRE79YB97IU6dLQS7
-	 4e12H8te883PcrmPE6fPk6Ww+sg0czYxYOTdaeu5bk61u6tT0gqycpVvBf1FGEM6SHb9H
-	 GfbYVQ82c3pm3E1CD/04cftiR7Qv3FCUXlVc7VbfE1hg62HnxBnjUfH2vCOkenn/UlvUJ
-	 vPLs6gwRKSqKylta6Hd+CSRrdlFYfUyTpucRPWCEtrtSOtN4uPhQWr8QKcVBQ+ZC4AQ==
+	t=1796206259;
+	b=HkY5jilALXrNzEw285JSoXdYZuS3U+ZdKMKiH+1yxJNj9gK89nkMeYfoXhALcN4ELSt2
+	 FHEl3C3y5YZV9+lIlpQfm44cWx5w2PkQHbN+gv29gSABY08MW/rtXbMU48oRBB9OOdcBO
+	 CReejYoCs7++IC26a/jDbzKqPqJHkSHA9u8vOimShUycU/e4xWoGoKcXkLcLw353qwF+O
+	 HnySHWcx00fi7n19ocUAEP0gVG0vpV6Cqr7YSvlbNrdgrwb1E2tgLVDg+2SHvQQdrWjRM
+	 uHNYz+vM+TwSm9LThRXMJJKLowytyzZ6iV878XsX0SnpFHqU6iOwb9szVFTrmByPgFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206262;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206259;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=PyT2m6Y0+C8O2XML8OfZKVxT3ceLrgR+AacBgKhgWu4=;
-	b=QNAaISfWMgsoAd6fe8lSffthhiOq5ZA+MHoxuNflQBIrqs7yQOu/pF1J/5NrVghB2TeO
-	 +wvRI16hsX8dZrDRnNPdg6teNX4IfZ9cJQ6mQF0QtVGSYhc3R1/IYyBY5L3zBidcid6Od
-	 uJMVk92V3XjnOfh9v3goVsSNjrP9AHiwDoRiY05uOuQRVdjmxX02tHsl4dLjzEgTmyJsH
-	 HKTJMeJ+aiNqW5FUktz4enFExCqNd+bDvHAp1gyK2eQtJl+M51mXc79BQoVaAdhO37IX6
-	 HvXCp8jTEy+o7Gs4tMmHszL4hVWanFGJEA4NzWK9sVWbd0uPu9V/PDEL2hmt9btY8IA==
+	bh=XZeii/VW214rh0vsKwtrU2Ok4yszGoZRil5bEJfNkjY=;
+	b=f8EFQJRGGG39tqNj0n/tlYMVb1PzcgSVRWeZg6psE93zLMV3b3yS9OJKwfIh815uX2DN
+	 gZXhsRRQTo1TGlr2/K+MVGQa+ymPwfWBy3ww2JcswHWqfSjyjeDwzsL4ZoEbosv00i74M
+	 KXonmCSPmG3ldNDiIAWTFhsPVScZ7NLQCzfh9MRAb9YD1ltfvuDfJTr6qCidvYkH+QTV7
+	 XLbmJ/EQQQSJ0nAA1/wNL0FEaSSSg6y6qMpSfAHbtmMqJTJNJOeRBLAo9hIrrBvqenPHU
+	 bpVZ9lcV1DgS/1K0XMyS3idncXjg7aRdBfx6QzoSrniIPTllvVWit82NEp/gkBUhHOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ReUoMJFg;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="EfbG/G5s";
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4093260A2630
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:11:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4093260A2630
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDED6606A6AF
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:10:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDED6606A6AF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ReUoMJFg
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bb70074ab2so134291445e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:11:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EfbG/G5s
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb666304fdso117827525e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:10:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206261; x=1796811061; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796206257; x=1796811057; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=PyT2m6Y0+C8O2XML8OfZKVxT3ceLrgR+AacBgKhgWu4=;
-        b=ReUoMJFgbELuDSOZSITytuoUnyMsVVPx8gSw05VkRX5PBKNatN7P+hdMeb8v75cRoO
-         PQI0FGLZDT2O8RUm4j2KcFevefEa9bhfsBBS78qw3bEKFX/e7lB3sFfIaMzMQFGdzh2O
-         rqh4DhWp0bQgbT6gXZuTYYI5Bq9CI9KURXrBVWMUMPwgIPLaXJTZjsjYt3iZieri0E2t
-         3UZx9fe5IyvUS2fdaQaOFMys5EDyOB5Ye1ml963ETlyhOHHMeI9ddNPN/rtmBanx7Sdw
-         2mdmnFPM8bYo7Ak56vzmkgV9KtR+C9QG/sgnMv42aqES4hxN8Ydln7F7qXvDiA8kvLRS
-         7sGQ==
+        bh=XZeii/VW214rh0vsKwtrU2Ok4yszGoZRil5bEJfNkjY=;
+        b=EfbG/G5smTCmK0rLQxAzLRk3Ynb+Ue4vaD1AEtHN7fubgZreyJWw57Je7rY/bRtS0y
+         50VfqTJRumoiIEmj6rtr4gh5yk9MGfxy7fZ0tmv+IlO8mQ75Bw8cAv55VI0nDooCfOO8
+         /zGc5BLhid7C2E+L9iGbXi/WMfCsxXnJCmG5yoWRhfv9kFhco8J/0GQi2IzYT5/ZlF5J
+         rR5TCu7v3dnx/I5Zs5l+r30z3uyZVo6CfIQEXLem9RETNjdodZEqVbRPhFkDUV6i7Q5c
+         3zp5KmbvHDCanK+nMRV8GnWQBFw7DNCYdztN7jjzL3m2NsIm+mUOA0tr9BehqjKK7uUS
+         TLOw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206261; x=1796811061;
+        d=1e100.net; s=20260707; t=1796206257; x=1796811057;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=PyT2m6Y0+C8O2XML8OfZKVxT3ceLrgR+AacBgKhgWu4=;
-        b=zMVjqU7oMAlLoKUGLP+GI8NidWKGc/M2lm+/HMizVRd0e3apDkLcd8T6+2s8VBYLo3
-         m3nUKE5PkBzTab402tx5OmdfSzwQCKGSP4IxwZQ+sQCZBytgIuhJqnHjdIKtTIy31GDM
-         QiGurR3GxlNNLYDtGUNePKHlRDOyYDpFynJ9zfVkaHqFNaq9So494dfyfvfIajkDn24X
-         NKtX3ghahz5ZzVQdLhJJ9/QyeQTzDrsfi/Mw1hAQlR/jfnmB29+tY74DGsawkiodsnkA
-         W5+UGLhvG0ncoeF7Fcyz1vPcnlufP5XTsrp5McATr5a+zjtFMlBeVAYFZZZqti07bCIU
-         MnRA==
-X-Forwarded-Encrypted: i=1; AL+hErGgiR2LbVcufqERkaMp3KB35PLlnWheKhUYOOvaplWkqsGbsguZV99YNAARDrBAocIsTMB34crHTlWvziA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/G7WhNO+f1da8JopJ49cMA04iD1VLvf7TF7uwATazVS1C8AhbL
-	ZqjvD8CdlqLf9eFTzT2+yqEWSX7qnEx9maKHDBZL0NgQhE43D3ec+tQO
-X-Gm-Gg: AZFdTZd89OTfA/lKElR3kvLqtIu4oI1L3M2wpHjOrWbh80pwawJgmOu49VEtwC/4ioH
-	+JwJXEw5hgzR21Jkpoh/fBr17a6OBpbgrmsUkXjCmEIgKKE4hGjTYF2+rVBJercH3fJUhVi6aXV
-	gmppERdiwmLegnlgOd5IbWdonmrbPCtn74S1DjGhBU8Q0mqS00qP4t9V+RSlU69AbGgFMrvidTR
-	QFa5RpOdH2cvKOCfgyQh0YhlUwsRuun6iqmqqY/ZllgPRMolH65axaddRCKoIRVCzxtMiHUDnYy
-	TUSH7f0ANiPGcxmoi6m5WpDTchx3qgYHLuzeqG/QKCiAXlBc5vJ4eUYa6j2pYLOBf5UwVKHIFIc
-	QS519w+gRzap1+H3rcwn5y4K2/YzTD16qTeiqrucPeecvIEbF1EPMhDIeD4nf5xrxJprCaUoTV+
-	IKNWeewXORMd7hQsiSO37fWsaZecYNDq1N67CsCYg59537pgeeKPnAzOVnhJ3WanVlc/GMiTO1/
-	gfLIDVsYl2GBGm7ysqiQB4uvbiQ44x/WLemrViNgMU/vmyhbuDqoNxtI9fDLdAZqbuEoZQBFRKS
-	1JQB9qg9iaFcmA8/DaKSKYbk9jqrT+6W196PbhySAxSOAA==
-X-Received: by 2002:a05:600d:82d3:b0:49f:e701:51c8 with SMTP id 5b1f17b1804b1-4bb8880f0ebmr826062765e9.9.1796206260656;
-        Wed, 02 Dec 2026 02:11:00 -0800 (PST)
+        bh=XZeii/VW214rh0vsKwtrU2Ok4yszGoZRil5bEJfNkjY=;
+        b=bap4+XQI5HO2La1hFf3Sj++Whd8kIpk9ukRL/9e9GPAF3z/hfE+Q29HwBQfWyHp/+s
+         Bzi8N8oqd2MHhiHkvQv9/5oWtP81rsy9NF9iTHrVoLw78aLEkwcONQqrbENtMdWVJ4a4
+         82K7ifHoDOTfWnNnXW/RODPwnzEtXjTbRlu5IFzOiAvB+sXocoU5Sw5Ja570sNwBRIGy
+         JYo0kuMtcfgvlJ46Oyduz5h6O3YZe83yGPVYB0aG4bUAO/Ug+o+TsquPogjXZNxoUaBV
+         zry9hdbIXQNh1Xnjxxyt+r52nONbwvxdxThTEM48LhsoheOiF5CDPIfmgF6V56rQr6lc
+         3WgA==
+X-Forwarded-Encrypted: i=1; AL+hErFt2ExiIYQZYs2/DuxYcFOAE+AlXBfMfuHqLHnLnPExC/z75K1Wz2oM1EaAYhNSF0FtuwR6cNGKQW4eI0Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/T5OxD56M20o8V/2XyTPg7Xdr1QKuXr8ove7KMF8OBuPcCetZJ
+	UfGSrV+unD3HMI+Dvfl8PFsQaPBGklxHZsXlAiXhjguOe7YSvNlazTl/
+X-Gm-Gg: AZFdTZdOvt3bTXcgf8kjPv8M0HPZa3T3grCPnlrCQyLHos997XiGhgQU8I+NNpXum4l
+	MKq8ywsUBR9i4PKvdIVBN2m7H1UycYPcnPgITEfSA2AvUh/4+khokoX7ad2su0y+CLzWAalcWhQ
+	d8oLPQukuuaJ/g8dfspKtdv05HXejuFy/+HmRlIknEmvYbf+Z+GDhZG5IE9M75dH4n8Xp/hcrpB
+	cZeszaKWd+TU0BDvahZ1DEGDhiblZ2pKplCdyOnZjuRXg71lkes39Yfja5J5D+yik+MnzqqCZMh
+	wevNzkxijPz6OrG5vJxsHjvX/7+9ofwWk5jg6SbjqLswLBc3xbh94l1b1Md2UmyLwZyojdDjXX6
+	Ll+xOQchA/4BKfVZQ7ixodeu1REnUzdNZptue+dZTjep79ZjY2NDPulWajBdi+kJ3K2JfO+XaWj
+	U0aAWoNW24pkh+0SdSCDHttBanAlqEso9dMo3BZFQYP7pNnBGB5WEeDB3r2fHJ5fnDfGlxbgs99
+	OBifTrZi3EatDw1RXqKRB23axjdUhCZJ1k71GVOEBwNcIJSiP0qcpwnE4b1PeItG4xIt4JErNP9
+	cxduamyO7Z1XTIkIBoJV3bmVix7jhwU6khe673uy0bLEPg==
+X-Received: by 2002:a05:600c:e553:b0:4bb:9457:3c93 with SMTP id 5b1f17b1804b1-4bb94573c9amr560453265e9.2.1796206257201;
+        Wed, 02 Dec 2026 02:10:57 -0800 (PST)
 Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm899268965e9.0.2026.12.02.02.10.58
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb88402ce9sm899268965e9.0.2026.12.02.02.10.55
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:10:59 -0800 (PST)
+        Wed, 02 Dec 2026 02:10:55 -0800 (PST)
 From: Jose Nieto <jnieto.alaber@gmail.com>
 To: Corentin Labbe <clabbe@baylibre.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -94,9 +94,9 @@ Cc: linux-crypto@vger.kernel.org,
 	Rob Herring <robh@kernel.org>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>
-Subject: [PATCH v15 30/35] crypto: amlogic: fix hasher request completion and DMA context
-Date: Wed,  2 Dec 2026 11:10:31 +0100
-Message-ID: <20261202101036.116145-10-jnieto.alaber@gmail.com>
+Subject: [PATCH v15 28/35] crypto: amlogic: drop redundant A1 platform data
+Date: Wed,  2 Dec 2026 11:10:29 +0100
+Message-ID: <20261202101036.116145-8-jnieto.alaber@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202101036.116145-1-jnieto.alaber@gmail.com>
 References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
@@ -112,181 +112,48 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Address the review findings on the hardware hasher:
-
-  - Return 0 from meson_hasher_do_one_request() after finalizing the
-    request; the crypto engine also completes the request when a negative
-    value is returned, leading to a double completion (use-after-free).
-  - Fetch the request context with ahash_request_ctx_dma(); the tfm
-    request size is reserved with crypto_ahash_set_reqsize_dma() and the
-    state/partial buffers are used for DMA.
-  - Always unmap the partial buffer in meson_kick_hardware(), including on
-    timeout/error.
-  - Guard the request scatterlist mapping against a NULL req->src.
+meson_a1_pdata is identical to meson_g12a_pdata; drop the duplicate and
+reuse
+meson_g12a_pdata for the A1 and S4 match entries.
 
 Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
- drivers/crypto/amlogic/amlogic-gxl-hasher.c | 37 +++++++++++----------
- 1 file changed, 19 insertions(+), 18 deletions(-)
+ drivers/crypto/amlogic/amlogic-gxl-core.c | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/crypto/amlogic/amlogic-gxl-hasher.c b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
-index 710dd413bd51..c8216de20784 100644
---- a/drivers/crypto/amlogic/amlogic-gxl-hasher.c
-+++ b/drivers/crypto/amlogic/amlogic-gxl-hasher.c
-@@ -19,7 +19,7 @@ static int meson_sha_init(struct ahash_request *req)
- {
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
+index c11d7d8250ea..d11319425d5f 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-core.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
+@@ -305,14 +305,6 @@ static const struct meson_pdata meson_axg_pdata = {
+ 	.support_192bit_key = true,
+ };
  
- 	memset(rctx, 0, sizeof(struct meson_hasher_req_ctx));
- 
-@@ -33,7 +33,7 @@ static int meson_sha_update(struct ahash_request *req)
- {
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 	struct crypto_engine *engine = tctx->mc->chanlist[rctx->flow].engine;
- 
- 	return crypto_transfer_hash_request_to_engine(engine, req);
-@@ -43,7 +43,7 @@ static int meson_sha_final(struct ahash_request *req)
- {
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 	struct crypto_engine *engine = tctx->mc->chanlist[rctx->flow].engine;
- 
- 	rctx->final_req = true;
-@@ -55,7 +55,7 @@ static int meson_sha_digest(struct ahash_request *req)
- {
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 	struct crypto_engine *engine;
- 
- 	memset(rctx, 0, sizeof(struct meson_hasher_req_ctx));
-@@ -77,7 +77,7 @@ static int meson_hasher_req_map(struct ahash_request *req)
- 	struct meson_dev *mc = tctx->mc;
- 	int ret;
- 
--	if (!req->nbytes)
-+	if (!req->nbytes || !req->src)
- 		return 0;
- 
- 	ret = dma_map_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE);
-@@ -95,7 +95,7 @@ static void meson_hasher_req_unmap(struct ahash_request *req)
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
- 	struct meson_dev *mc = tctx->mc;
- 
--	if (!req->nbytes)
-+	if (!req->nbytes || !req->src)
- 		return;
- 
- 	dma_unmap_sg(mc->dev, req->src, sg_nents(req->src), DMA_TO_DEVICE);
-@@ -117,7 +117,7 @@ struct hasher_ctx {
- static bool meson_final(struct hasher_ctx *ctx)
- {
- 	struct ahash_request *req = ahash_request_cast(ctx->areq);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 
- 	return !ctx->nbytes && rctx->final_req;
- }
-@@ -127,7 +127,7 @@ static int meson_fill_partial_buffer(struct hasher_ctx *ctx, unsigned int len)
- 	struct ahash_request *req = ahash_request_cast(ctx->areq);
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 	struct meson_dev *mc = tctx->mc;
- 	unsigned int blocksize = crypto_ahash_blocksize(tfm);
- 	unsigned int copy;
-@@ -163,7 +163,7 @@ static int meson_fill_partial_buffer(struct hasher_ctx *ctx, unsigned int len)
- static unsigned int meson_setup_data_descs(struct hasher_ctx *ctx)
- {
- 	struct ahash_request *req = ahash_request_cast(ctx->areq);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
- 	struct meson_dev *mc = tctx->mc;
-@@ -202,7 +202,7 @@ static int meson_kick_hardware(struct hasher_ctx *ctx)
- {
- 	struct ahash_request *req = ahash_request_cast(ctx->areq);
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
- 	struct meson_dev *mc = tctx->mc;
- 	struct meson_flow *flow = &mc->chanlist[rctx->flow];
-@@ -215,10 +215,11 @@ static int meson_kick_hardware(struct hasher_ctx *ctx)
- 					  msecs_to_jiffies(500));
- 	if (ret == 0) {
- 		dev_err(mc->dev, "DMA timeout for flow %d\n", rctx->flow);
--		return -EINVAL;
-+		ret = -EINVAL;
- 	} else if (ret < 0) {
- 		dev_err(mc->dev, "Waiting for DMA completion is failed (%d)\n", ret);
--		return ret;
-+	} else {
-+		ret = 0;
- 	}
- 
- 	if (rctx->partial_mapped) {
-@@ -231,14 +232,14 @@ static int meson_kick_hardware(struct hasher_ctx *ctx)
- 
- 	ctx->tloffset = 0;
- 
--	return 0;
-+	return ret;
- }
- 
- static void meson_setup_state_descs(struct hasher_ctx *ctx)
- {
- 	struct ahash_request *req = ahash_request_cast(ctx->areq);
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
- 	struct meson_dev *mc = tctx->mc;
- 	struct meson_desc *desc;
-@@ -266,7 +267,7 @@ static int meson_hasher_do_one_request(struct crypto_engine *engine, void *areq)
- 	struct ahash_request *req = ahash_request_cast(areq);
- 	struct crypto_ahash *tfm = crypto_ahash_reqtfm(req);
- 	struct meson_hasher_tfm_ctx *tctx = crypto_ahash_ctx_dma(tfm);
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 	struct meson_dev *mc = tctx->mc;
- 	struct hasher_ctx ctx = {
- 		.tloffset = 0,
-@@ -358,12 +359,12 @@ static int meson_hasher_do_one_request(struct crypto_engine *engine, void *areq)
- 	crypto_finalize_hash_request(engine, req, ret);
- 	local_bh_enable();
- 
--	return ret;
-+	return 0;
- }
- 
- static int meson_hasher_export(struct ahash_request *req, void *out)
- {
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 
- 	memcpy(out, rctx, sizeof(*rctx));
- 	return 0;
-@@ -371,7 +372,7 @@ static int meson_hasher_export(struct ahash_request *req, void *out)
- 
- static int meson_hasher_import(struct ahash_request *req, const void *in)
- {
--	struct meson_hasher_req_ctx *rctx = ahash_request_ctx(req);
-+	struct meson_hasher_req_ctx *rctx = ahash_request_ctx_dma(req);
- 
- 	memcpy(rctx, in, sizeof(*rctx));
- 	return 0;
+-static const struct meson_pdata meson_a1_pdata = {
+-	.descs_reg = 0x0,
+-	.status_reg = 0x8,
+-	.setup_desc_cnt = 1,
+-	.hasher_supported = true,
+-	.support_192bit_key = false,
+-};
+-
+ static const struct of_device_id meson_crypto_of_match_table[] = {
+ 	{
+ 		.compatible = "amlogic,gxl-crypto",
+@@ -328,11 +320,11 @@ static const struct of_device_id meson_crypto_of_match_table[] = {
+ 	},
+ 	{
+ 		.compatible = "amlogic,a1-crypto",
+-		.data = &meson_a1_pdata,
++		.data = &meson_g12a_pdata,
+ 	},
+ 	{
+ 		.compatible = "amlogic,s4-crypto",
+-		.data = &meson_a1_pdata,
++		.data = &meson_g12a_pdata,
+ 	},
+ 	{},
+ };
 -- 
 2.47.3
 
