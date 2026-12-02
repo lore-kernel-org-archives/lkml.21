@@ -1,100 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181339;
-	b=DsbchB8XKvMLyf7UwGDKaxIfaFTuirLwR9wuqufbydR9LX6JGri0R7rZANhjllxWXLJ5
-	 vAHsbCLHWbACmpybDX4gfJA2K4Zm1+1GnKS57xQ4WbhukFBis7A5Ogs8oTBgink+9vmqS
-	 bPJ1xvyu1why7PJuWmsh+O13sp0kMsXEa3+qsshc6X2ylBkG+75lvnC+sGtaHMyymE1DR
-	 D+JDynOidle3C90QIv+TUURa+Prk8ABqHAFSA9NtrV1go/5q/krYGtJRfFTRSwbgJ1P92
-	 OG/4WQFiBbYLs5ag/gT3CkPLTGF1mzSiddtD1XdIFxFPsVmjfgl/edGJmZgAfbnnX5g==
+	t=1796181341;
+	b=CMWuFOOAP+JZRGWAIg+7fQ7AYhANw9i5yEb7vLXzDVH95k/ti/WvLUy0v42gkcDAS80G
+	 M5ABgo5SXdCkPYVfIdZqBrzCwEUGA03T0rBQkb5QMtNgpAeyfe/Y26aOr9IKzHRCaeNgj
+	 LOSvld5Zu9m5taYXftvUxBV6Wnxej8KlhGhR7MDgtRal57+/Wd51d5utVAlQuY/7j6uSt
+	 dZpY85khyNpgHd0vXsZOGCvzpFNIdnHjTJSd50FslvVHXrKYZhuMar+2iXlu62AXFF7b4
+	 +EECo1SioukjMIxpIqhVf/1wFbRx3hwuHtVKxABVz3ee2Beyy3Xo3HnZ1kPYfRudHpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181339;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181341;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
-	b=zCrgtY4agTS1vDtM5Kk79dcxNUq9SZUhiLlGeOog1Wu0MnBsXYZh9M2QviuOhOnjYDUD
-	 GMVbbyJqS7KbbajGMlf7MLBugPque5XMef+nMQLpqOMKkS0jo8j9GbfK9kUjCFtfej6YO
-	 1t2ZcyDLzE3+DhdJa7e0qrLw6HnHdWeslgDDqvy8td3Z62jkwi4B8un4yLg6nMV0EMk+R
-	 KISAkXmCYZDGlR+UEoy3bw/B2xZEyDnsV0nzMiZtcgIGc1/TVvuSMi6i99mbFFoHb9YCs
-	 XPcu95zFLYw/SMBjFGq2+xZkBoHG39nEttgbUKyz8PL4X+7gnI2uNN0I3o1RsnAviOw==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gq85Y3uStggTnQ39fROH3aUm3g38jYmh7DqXLPJi784=;
+	b=PbBwUsIyK8RUGKulcwrA4tCNW3FRxDg24ZPrxPfBrZRxXlZo5RoTrloUODtWPw3evZfe
+	 nZ24ZLf5SJaK7IthaCzn0Frbj5jnJRhRqqv9i+/49UuZceg3CHkmK3VS7GvtZe1nOkDI0
+	 hBaADP5Z4Z+/U/A5v8qJK4T35TSw9Du3VTHrgO4s2ygDnK6QtlmNkpdW68t0R4ht0xXm3
+	 v9AKi24rtzaf4AbtjxjD5/3dLS6SJja1/yxC9tAzoGvIj0Yk4x0QOwLuJeLfPlRFSkgBz
+	 FFWCLIyrfOOYhPiWRH1i1o8uHTWgJ24Pj8OqaTZPPzejhjChFiWC1JCrC4loxKUvFdA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSh4IV9k;
-	arc=none smtp.remote-ip=209.85.221.45
-Received: from mail-wr1-f45.google.com (mail-wr1-f45.google.com [209.85.221.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9o1T6wX;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13E17606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13E17606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5008606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5008606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jSh4IV9k
-Received: by mail-wr1-f45.google.com with SMTP id ffacd0b85a97d-4aa5833c263so11963684f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X9o1T6wX
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so8382266f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:40 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181337; x=1796786137; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
-        b=jSh4IV9kw1rQqLhnlXNK+HgI8y6TD7OwBREQqZGHhLF1W3/qH3Y7rqp5gsAyGwm5Qd
-         FRJh6IHACbcFkx0XtLVWcOqvNhIuXGuHZ6eRqMm6HmcnFrL6Sjn9RjmSyXHjnhCYXWhQ
-         oryWIJXJtNsb+SLff0DUnWZQw8Ozc+NcIr2i50GviYZ08hKbtaYAAmAeX9VPOua0bOui
-         9D6Hjux+We0LrZwSDZi5pbbsYFbYwkwWwsfkK87opJnarGlFUcJ2mj54/IF+z+U6QAWL
-         LvW8FTsu/2yz7w8Y8tEoU569gL8KD0QOM6rZ/uHL+OFkMuApmfD1tcYHYQS9e2H24oa/
-         rmVA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181337; x=1796786137;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796181339; x=1796786139; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=kGi0BXqiXtzeJkySPvyRoBCp6pSyJjx7itfRCAdRoBs=;
-        b=PvmWLFxONjJk3sjWo0tkhsnvch2w1pF2V3FFGlROIFSoVA5TC3rQwTr75OoqVcEk//
-         VJv8AAtKdcnqBxdjOAFHwaMa6NTTIsgc/ZbDGEuJTTOXkOXl39xovPPAA9F8RexkeXqZ
-         IBQANsCVDGAYftvWp+kF4FuT6Ec1KjnJZbs6qsGFczs7ebQN0SEUeUP87ce15lZubi1G
-         BoSRHkcyVi9Pqsyy1cAfax4f5azv/P8bhggaQA2HDQ8GgFX33YOcDA35EKKHrjzAS5ni
-         jb+lKXEhb4/ROiyG7/veY6EoIXp7Dd+g44OIaE8isoQ+3Li2xFuz41TWCcJ8D1fUW9D1
-         M+5g==
-X-Gm-Message-State: APuU4Z/v4nOqfDlh3wBOELN3Wbvvpg5Yf7ZWLaCacSEF9S/ifhDzGywJ
-	/PU0T6ISgP5ahOmYatVv3qhzLAiWDAFqfmbuW9w3c8jm94yOzrx6n/f4NPUezQPju8Ne2YnT
-X-Gm-Gg: AZFdTZfrhUsqzD3SSuHf/G+bB1JhDrBX5ccw6s7i7rJK83lx1UXnoVFLKT1m/TvEA51
-	S8rQH6aUzkUMt33hl8M1Fn0WpiPoaKipU677kCFhPkSkf1EaHc1cSPjfmDPvxqNUNb0mtMuTwQY
-	4V8jGQI1gSY8kdiUulqwK3TpGcxfG/I+ayMTqRNNW1MKPYDPjv9H3BDockS37Zlx9FiCzlM5AWm
-	Zlz0U1H0RIcAlFeyV2wt0+lPJWAOIo2qtz1tRPjBg2xrViKG0O9o0r/y9nynUauEVf2XYUzKH86
-	PMyzZ0w5+oOzQJ++5NhE/AT+XTdOx1rH2ssfZvGamc3fMFynFqvqJXy6Hv4b2d5AiHEEYIajKMq
-	Liy4GRCRNEZxWvEiFHwirRcGVp4nLI3YR3eDmTOxCIQAcjCdGfbJ6KvrWOJ330a34Cqruvtbo6i
-	8/cH055pL03So/DQAWmzVIr75AQfv/ADbe82iYHS1f+K8uDsmtZKPlO/m14KKL41o6S4q+kjleM
-	RFxknwdmpBvAxf1FoV1KiHbOv7+2qZOJMp2EPOlsYBY5Oau84TX2uvk4cWyNhofERrSif/4VwyH
-	hiRTlB4OI0TVWd2il6DMOYqN7fD0MO/68qvX3w==
-X-Received: by 2002:a5d:5888:0:b0:48e:4300:c70e with SMTP id ffacd0b85a97d-4abb46bc414mr72657462f8f.46.1796181337234;
-        Tue, 01 Dec 2026 19:15:37 -0800 (PST)
+        bh=gq85Y3uStggTnQ39fROH3aUm3g38jYmh7DqXLPJi784=;
+        b=X9o1T6wXzrmTXyAmq2N2WNWdp3pAXj6wWbfMXSX/DpjywX0k4jCHnqAKemYfqqSh3Y
+         x8E1vwscIqVKxwDFSZyixvw7G+0cA0TekWjvXCvdOa0bFu1xURHqkjuU0/n2oC3XcMs5
+         wO9PRqN+St55B+9QLKIsXVNfYR738LngA66necC20O4qTn70B5RxQzJUI72vGYbUluqN
+         EHdg6EoQog92/z94im107xlkFDFpyto3xmg+AmdEn4m2NjnMADrqLNucjtevEpBENTol
+         Up5t4LETQQNkF4zxaRrNyn84y2UGnhaOreB2lfBWrkV/i2+zs3+rg6aeKraiqtWzoXWq
+         szkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796181339; x=1796786139;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=gq85Y3uStggTnQ39fROH3aUm3g38jYmh7DqXLPJi784=;
+        b=CujVaNWrGbEtTYI5ClxPUfZ+sWeet0Zhw6IWp8Zfogb9PE4hAsNk2BJgRHz7rGTroi
+         K3o7Bn8gJzNBTemgE6HVu2Hf5gD6xY3556Ffr3mLMDm1QKJUZAOfyQJX8xlo+VRSO9rL
+         8/qF3NVuPwq7x+1SyPZoUfyS2yV3ZBXWp1hIyXEqwc2eYFHvgcRvlkSSmpkU0OnKmfu7
+         OP6zN6MCogb7H8nrxyuNLrbVED+yqKCYSyhav+YMb7b10nGsLoOQXRlgTVjcdU2VKS1l
+         uayICoTAwzIMBlFfgFwJ2SO+nP17o8Jbp3wC/CaxEvvDJlzGXip4gR/bODpDSWV5zyLi
+         nU2Q==
+X-Gm-Message-State: APuU4Z8kjS0+9FloXIY4E0zxsyaHoaRmrEbqA62jAgFQnMyx5P4WjglI
+	/h+SF55lKJXVfb3GI/zxaBC+CnOSRa0gePQ0FmV7eNZqedCuVsje5k+N0/JMfWQrBPBansSH
+X-Gm-Gg: AZFdTZeo/tdmkCz42iRREnMYmjhOJj96m1zdH/o8mEcbfsNy9K4daxaqSY8dDuN87b/
+	KMKtJZMRct9VCQwC982fkmNhIT0XS/kVnK7MNCQRbTbo+xA0mhRwXlg+c+RryHxUAuk8MEszUUk
+	eMSjhXr2VGSoueny/0U0sVGQdXg5gj3rRAFuRBHYRRiwi4d8R+WQEqNcPTEuGH1bvLOVxDM+Znw
+	rdqFuvNAIZXcRjNSQskc5jZBia10A/LQg9sO47HMWl3ifRG7pgqcKQJ0BeIqduu4Zfo1IP1KkXN
+	q6BTMx8pVM8R1sJzCNpvpTGIcyE9+LZNS1Citm+n6916H/HFfAwLxE8YS8Z8wGPt7z4Nj2F1ehp
+	mqZFCPLjsuvbS5+0tGWRcSFg5H9vI/HNTGyKy2XiI5Pi7tuVl+hNauMsYPakupy4BDQTOriwl4N
+	Nsb4kO4yGHD3FJnXDP1sGDYe7t9uxsDk5U0VsMl6BtNQycjKDaqZcvwzJ8VgrFoZJUmqv+4tsGS
+	IEQMv4NsnlQ6mQjTSkSGzVueIdb0hj9EfG839OBEAXSS5ihqX0p2+LSB9DBuyuBxfqNOPRr6GAx
+	X9XsvOFgoc88Fh2rMeZqEYkZkoYPOUCGo4yjpg==
+X-Received: by 2002:a05:6000:4b1e:b0:48a:f59f:8b70 with SMTP id ffacd0b85a97d-4abb4c7acf9mr71423755f8f.46.1796181339315;
+        Tue, 01 Dec 2026 19:15:39 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.34
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.37
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:15:35 -0800 (PST)
+        Tue, 01 Dec 2026 19:15:38 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	ceph-devel@vger.kernel.org,
-	ecryptfs@vger.kernel.org,
-	fuse-devel@lists.linux.dev,
-	gfs2@lists.linux.dev,
-	linux-afs@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-btrfs@vger.kernel.org,
-	linux-erofs@lists.ozlabs.org,
-	linux-ext4@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-nfs@vger.kernel.org
-Subject: [RFC PATCH v2 00/22] fs: Prepare for boot-time page size selection on arm64
-Date: Wed,  2 Dec 2026 03:15:03 +0000
-Message-ID: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Subject: [RFC PATCH v2 01/22] smb: client: Use PAGE_SIZE_MIN in the lock element build checks
+Date: Wed,  2 Dec 2026 03:15:04 +0000
+Message-ID: <20261202031533.1665444-2-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
+References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,57 +107,64 @@ Content-Transfer-Encoding: 8bit
 
 From: Eric Curtin <eric.curtin@docker.com>
 
-This series is part of the boot-time page size selection work for arm64,
-posted as RFC [1]. With CONFIG_ARM64_BOOT_TIME_PAGE_SIZE=y, PAGE_SIZE,
-PAGE_SHIFT and PAGE_MASK are variables chosen at boot with arm64.pagesize=,
-so code that needs a compile-time constant (array sizes, struct layouts,
-static initialisers, BUILD_BUG_ON(), case labels, #if) has to use the new
-PAGE_SIZE_MIN/PAGE_SIZE_MAX limits or a run-time value instead. For fixed
-page sizes both limits equal PAGE_SIZE, so behaviour should not change.
+With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
+constant, so it cannot be used in BUILD_BUG_ON().
 
-The patches here convert filesystems. They apply on top of the core series
-[1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
-of each other. Patches authored by Ryan Roberts come from his v1 [2],
-updated for v7.4-rc5. The full tree is at:
-  https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
+Compare the size of the LOCKING_ANDX_RANGE and smb2_lock_element lock
+buffers against PAGE_SIZE_MIN in cifs_push_mandatory_locks(),
+cifs_unlock_range(), smb2_unlock_range() and
+smb2_push_mandatory_locks(), so that the checks hold for every supported
+page size. The run-time clamps that use PAGE_SIZE are unchanged.
 
-Testing: allmodconfig with the option enabled builds cleanly on arm64
-with all of these applied, and the defconfig kernel boots to userspace
-with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
-this series is not otherwise exercised on hardware.
+No functional change for compile-time page sizes.
 
-Tool use: these conversions were prepared with an LLM coding assistant
-(opencode with Claude Sonnet), driven by build errors and followed by an
-automated review pass. I have not hand-audited every patch, so please
-review with that in mind and tell me where you would prefer a different
-approach for your subsystem.
+Signed-off-by: Eric Curtin <eric.curtin@docker.com>
+---
+ fs/smb/client/file.c     | 4 ++--
+ fs/smb/client/smb2file.c | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-[1] https://lore.kernel.org/all/20261201015240.1017259-1-ericcurtin17@gmail.com/
-[2] https://lore.kernel.org/all/20241014105514.3206191-1-ryan.roberts@arm.com/
-
-Eric Curtin (17):
-  smb: client: Use PAGE_SIZE_MIN in the lock element build checks
-  fs/resctrl: Define the kernfs_ops as page-size variables
-  ocfs2: Use PAGE_SIZE_MIN/MAX for the page-count limits
-  ntfs3: Use MAX_BUF_PER_PAGE_SIZE_MAX for struct ntfs_buffers
-  ntfs: Use PAGE_SIZE_MIN in NTFS_WOF_MAX_PAGES
-  nilfs2: Test PAGE_SIZE at run time in the rec_len conversions
-  jfs: Use PAGE_SIZE_MAX to size the metapage anchor arrays
-  isofs: Use PAGE_SIZE_MAX for zisofs_sink_page
-  ext4: Use PAGE_SIZE_MAX for the inline KUnit test data buffer
-  ext2: Test PAGE_SIZE at run time in the rec_len conversions
-  erofs: Make the decompressor bounce buffers flexible arrays
-  ecryptfs: Resolve the PAGE_SIZE cache sizes at cache creation time
-  dlm: Use PAGE_SIZE_MIN in the lowcomms buffer size build check
-  cramfs: Allocate the read buffers at init time
-  ceph: Use PAGE_SHIFT_MIN in the ceph_fscrypt_blocks() build check
-  btrfs: Use PAGE_SIZE_MAX in a static_assert and min_t() for PAGE_SHIFT
-  afs: Use PAGE_SIZE_MAX to size struct afs_xdr_dir_page
-
-Ryan Roberts (5):
-  fuse: Check CUSE and ioctl buffer sizes against PAGE_SIZE_MIN
-  btrfs: Use PAGE_SIZE_MAX and PAGE_SIZE_MIN for compile-time checks
-  NFSv4: Use PAGE_SIZE_MIN to size ACL and xattr page arrays
-  coredump: Use PAGE_SIZE_MIN for the zero-fill buffer
-  fat: Use MAX_BUF_PER_PAGE_SIZE_MAX to size buffer_head arrays
-
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index d272320436b3..dd572b3c2a65 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -2417,7 +2417,7 @@ cifs_push_mandatory_locks(struct cifsFileInfo *cfile)
+ 	}
+ 
+ 	BUILD_BUG_ON(sizeof(struct smb_hdr) + sizeof(LOCKING_ANDX_RANGE) >
+-		     PAGE_SIZE);
++		     PAGE_SIZE_MIN);
+ 	max_buf = min_t(unsigned int, max_buf - sizeof(struct smb_hdr),
+ 			PAGE_SIZE);
+ 	max_num = (max_buf - sizeof(struct smb_hdr)) /
+@@ -2793,7 +2793,7 @@ cifs_unlock_range(struct cifsFileInfo *cfile, struct file_lock *flock,
+ 		return -EINVAL;
+ 
+ 	BUILD_BUG_ON(sizeof(struct smb_hdr) + sizeof(LOCKING_ANDX_RANGE) >
+-		     PAGE_SIZE);
++		     PAGE_SIZE_MIN);
+ 	max_buf = min_t(unsigned int, max_buf - sizeof(struct smb_hdr),
+ 			PAGE_SIZE);
+ 	max_num = (max_buf - sizeof(struct smb_hdr)) /
+diff --git a/fs/smb/client/smb2file.c b/fs/smb/client/smb2file.c
+index 764cfd894ad0..7640e35d44d1 100644
+--- a/fs/smb/client/smb2file.c
++++ b/fs/smb/client/smb2file.c
+@@ -314,7 +314,7 @@ smb2_unlock_range(struct cifsFileInfo *cfile, struct file_lock *flock,
+ 	if (max_buf < sizeof(struct smb2_lock_element))
+ 		return -EINVAL;
+ 
+-	BUILD_BUG_ON(sizeof(struct smb2_lock_element) > PAGE_SIZE);
++	BUILD_BUG_ON(sizeof(struct smb2_lock_element) > PAGE_SIZE_MIN);
+ 	max_buf = min_t(unsigned int, max_buf, PAGE_SIZE);
+ 	max_num = max_buf / sizeof(struct smb2_lock_element);
+ 	buf = kzalloc_objs(struct smb2_lock_element, max_num);
+@@ -457,7 +457,7 @@ smb2_push_mandatory_locks(struct cifsFileInfo *cfile)
+ 		return -EINVAL;
+ 	}
+ 
+-	BUILD_BUG_ON(sizeof(struct smb2_lock_element) > PAGE_SIZE);
++	BUILD_BUG_ON(sizeof(struct smb2_lock_element) > PAGE_SIZE_MIN);
+ 	max_buf = min_t(unsigned int, max_buf, PAGE_SIZE);
+ 	max_num = max_buf / sizeof(struct smb2_lock_element);
+ 	buf = kzalloc_objs(struct smb2_lock_element, max_num);
