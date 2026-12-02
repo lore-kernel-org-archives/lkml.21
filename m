@@ -1,49 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203242;
-	b=YVfTgk1YTo8+/IEHA+QHZn+N/b0/h6hkGpQGnf8gH/jMoZlQEQEIJzleqfLWBxNlgATF
-	 S/VJ57sT70lyfOInxDGJ66B34m/2H/GpzDG5+J8OpEvIKD6mvBgME8OUrsnFAaDDEnVjC
-	 huby75erWQQbRpJmy0BzybJ2SCfjg4fB5L6FOUo9fTQnKAfofw2Id1rhiAs7KedB1SG7x
-	 Z2P/FucpH+KT5az9OmjevWfihiEEREKkNgHuA/89X5K3dgpmcRCwopkA1ImhsGpRP8DRV
-	 TIxRfkRVuBNk2eF+5QYMjn7nLDoBOGJGMAdGnWErvAa8Fj8aLPJbYEblnS8XJLnBi2w==
+	t=1796203244;
+	b=Ncq62p5oxskEcSXJGZKhyx4E0kkpUWiQNojKvi3jgcgFZLSuZPwsZZ+ArcTIOi80uJYK
+	 zUojidAKkolyfP6gZF6dnmfDGsmEcuhN6TVGYOTlRfpm0l15OOBD4NYRacENNuncWCMWG
+	 K+VG1vOHvztdoUwQDx8HAH+Ml3QY/FWBYsNOxF0B+XzPez/5kK6ylsZEcWObLmrfFtcLj
+	 38PFWzVyvjfXVs8vlzncvUskahuaZjxsAHxjoBDvqOjyKYlNALM7K+AhG+/xS5YwDjSGZ
+	 XtoBLgfEdxNcS0kU0q758res2zYHFJ7HGgQ+5u3pvR4F4N40yHhRCRl/4nCGRIW9NVg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203242;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=TVmYjlG97zla6k5cy4Hctc6lBD1GDv9d321oxdqFmrY=;
-	b=TuzYYNlXkCmFuhMkOjhEDOsPk/4XKL+CcEJm3uXds2nx79q5aHjss70+SLCARFW8LzdG
-	 HcKjxV4m+TnFS2bgamiU1ioCkHPYutW3bg76sGu8Yi+s9KPfGCJ96aAzGw8yN6ndnOzAg
-	 /btFe06CehoRkp5lSlzzgNHO68C78nwsnUwPxM+DJFm+ip9RwugFvkaBDFjOPkOTVXA12
-	 iZv/0I6K7ULvDQrNOVFPdadi1gCc4PYKXpjmg5y29OKTFjdJPcjkaFawY593tjIyxEeCQ
-	 OqwwlxRmSTcRGMsE3GMVtnfh+TfEdR1TE/FQwOg+Ri0T2kvxC+rvRJByF8VySfpePmA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203244;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=pvWCpzlqsr0OxQ2nug16PfyLXNE3MvgizQIE/h0/n9k=;
+	b=gpkEir9aeh4ljzTF44QgjP/gvMNST3eaOu43HVKt7t6RJb3xf0miNgBRDAnWeIyzFOko
+	 LS0B3la06EDp+R5+yaYwsNJ2uEEmaWMgI9k4x3GFEFYuB/FPlq9cYS3tnv7UnRPxas4+/
+	 a09hnZ30hGggh7/rsN7fPI5FS1XI8UNw2mDorl2XPcZbRJTCIF0+uZD094nMP8adyoLE8
+	 1j1NzCfiN6TjaKViyJcJzTPJ9zSNA7vhbF0G6Xn1HKw+ADzun3E/tAOxKvLnqVhZ3+1k2
+	 RkOnx+ivknRNnQLowQX46wZii1G/KxV4NV8x+eK1qVvSlTMIU9Qf/r9uGhKF5ehUeRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTGBYaDU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn0x37ZM;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C10A0606A33C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:20:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55599606A685
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:20:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GTGBYaDU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 01F2A1F00929;
-	Wed,  2 Dec 2026 09:20:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jn0x37ZM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 250FB1F00929;
+	Wed,  2 Dec 2026 09:20:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203242;
-	bh=TVmYjlG97zla6k5cy4Hctc6lBD1GDv9d321oxdqFmrY=;
-	h=From:Subject:Date:To:Cc;
-	b=GTGBYaDUfxPTAZStJwJmJEW1+Lnl7i/ewL33XOR1YqhOskMbXxSDgZUQAbsvw1YmW
-	 XCpry3+PGmB+tAD1hFlB4TJvl3PRUhkXufsW2BtwTlsJLp1UNqvQD7MPM1bbVRyt0c
-	 VzLJPVoVXBX4lFptKNWUJkUc27tGLRV/DYdjv35rbIdISJN3pqX5U+luJ+UYIzs/hO
-	 mJ21GtFJB0hN0fSz1Ih8hFoDAkgaLEv5B6p4Uu/ZFqsMW9iFjXMNtPkiYsjBdG1mN7
-	 n7Dts1UqfihRoPkF3idbSSqsdCwHqQdeJhE52sB+I5/fCGG9x4wj1EVJTSOQY/olnO
-	 AoTGHzFgiQOkw==
+	s=k20260515; t=1796203244;
+	bh=pvWCpzlqsr0OxQ2nug16PfyLXNE3MvgizQIE/h0/n9k=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=Jn0x37ZM5oef5Ozb/QRgZoAaoc1K7K2YRV+v7ZghDWy2x+Jg+9X3gIu9pHuKn733u
+	 48Ew5Z8K8OYVAj66LDpVEtTwe9LKYRbC3Sn6R5Mv6+PY5PfnvDApy6pFM7YsYJk7wG
+	 9U5EvSIWvUyFs3a+vUnVvwrGhdFKy8KNf100NT4v+1V21lpunP06GEohsgrLqKp6L9
+	 pxMcj61bnS+TVYCaCz4jO2XXUORaZbG3XmEkNywcns/b1J1cMWTxBahZnIt7IMpwHo
+	 iB+LZ8EzibgEQxwSRp47LNkIeWm/8uo5V95wURJRVeaQmieqBaW6ZDgrvAsgfqoG7/
+	 CIB6oibFFNIVA==
 From: Christian Brauner <brauner@kernel.org>
-Subject: [PATCH 0/2] MAINTAINERS: a few fixes and updates
-Date: Wed, 02 Dec 2026 10:20:22 +0100
-Message-Id: <20261202-work-maintainers-namespaces-v1-0-2844db1bc43b@kernel.org>
+Date: Wed, 02 Dec 2026 10:20:23 +0100
+Subject: [PATCH 1/2] MAINTAINERS: sort the namespaces entry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,36 +54,70 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/03MTQrCQAwF4KuUrM3gVLDFq4iLzDTaKJ2WpP5A6
- d2d0YUukvDC41vAWIUNDtUCyg8xGVMOflNB7CldGKXLGeptvfd54XPUGw4kac7DaphoYJsosmH
- bUeN51zb5QhYm5bO8Pvrx9M12D1eOcyFLI5AxBqUU+/IquPvD3Q93pQrr+gbXpEhUsgAAAA==
-X-Change-ID: 20261202-work-maintainers-namespaces-8da71e387da7
+Message-Id: <20261202-work-maintainers-namespaces-v1-1-2844db1bc43b@kernel.org>
+References: <20261202-work-maintainers-namespaces-v1-0-2844db1bc43b@kernel.org>
+In-Reply-To: <20261202-work-maintainers-namespaces-v1-0-2844db1bc43b@kernel.org>
 To: Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
  Alexander Mikhalitsyn <alexander@mihalicyn.com>
 Cc: linux-kernel@vger.kernel.org, 
  "Christian Brauner (Amutable)" <brauner@kernel.org>
 X-Mailer: b4 0.17-dev-79e7b
-X-Developer-Signature: v=1; a=openpgp-sha256; l=533; i=brauner@kernel.org;
- h=from:subject:message-id; bh=gipAV1zk+ls1npC5Vpa7GCIgCKZ9vIxOHYIoSGW7PIE=;
- b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzP3q8f2eZ2doZiyxfGLt/ZS+vcItJnVSR0vROVWTBf
- QaVycJ+HaUsDGJcDLJiiiwO7Sbhcst5KjYbZWrAzGFlAhnCwMUpABOxbmZkOG2ulv8jnTPo5t1k
- e6fHl/gOnM/bc1xrqvuJsGPLpM6tq2P4w7ErdNas6qSZwV9nbdjq8fbXrQ2OAcKuK2TMlLkyLxX
- GMgMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1510; i=brauner@kernel.org;
+ h=from:subject:message-id; bh=X7Akyh/oaw7i7e6o6MANjzGmbLasWG23cX8wYTfLQFU=;
+ b=owGbwMvMwCU28Zj0gdSKO4sYT6slMWTzP3oywyn2RfJjw85vfSvW17c9XddRfMtI1lf62Y/VX
+ ucWWXAndpSyMIhxMciKKbI4tJuEyy3nqdhslKkBM4eVCWQIAxenAEzk+HZGhvne8iWtEZIFbxSf
+ 7bsbeV6xtFi4Yf9e6Upupk63/cXZfxkZdiv9Zl7e/sl1qgyLwr13IT/N3Q4UzSnqe7MnS8CQ+4s
+ HLwA=
 X-Developer-Key: i=brauner@kernel.org; a=openpgp;
  fpr=4880B8C9BD0E5106FC070F4F7B3C391EFEA93624
 
-The namespace entry was misplaced and it didn't cover everything that
-goes trough our trees. Fix that up.
+Move the entry in front of NAND FLASH SUBSYSTEM where it belongs.
+While at it, sort the file patterns.
+
+No functional changes.
 
 Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
 ---
-Christian Brauner (2):
-      MAINTAINERS: sort the namespaces entry
-      MAINTAINERS: extend the namespaces entry
+ MAINTAINERS | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
- MAINTAINERS | 39 ++++++++++++++++++++++++++++++---------
- 1 file changed, 30 insertions(+), 9 deletions(-)
----
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-change-id: 20261202-work-maintainers-namespaces-8da71e387da7
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..ca6d3e9846a6 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -19250,6 +19250,15 @@ S:	Orphan
+ W:	https://www.cspi.com/ethernet-products/support/downloads/
+ F:	drivers/net/ethernet/myricom/myri10ge/
+ 
++NAMESPACES:
++M:	Christian Brauner <christian@brauner.io>
++R:	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
++L:	linux-kernel@vger.kernel.org
++S:	Maintained
++F:	kernel/pid_namespace.c
++F:	rust/kernel/pid_namespace.rs
++F:	tools/testing/selftests/pid_namespace/
++
+ NAND FLASH SUBSYSTEM
+ M:	Miquel Raynal <miquel.raynal@bootlin.com>
+ R:	Richard Weinberger <richard@nod.at>
+@@ -19262,15 +19271,6 @@ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/mtd/linux.git nand/next
+ F:	drivers/mtd/nand/
+ F:	include/linux/mtd/*nand*.h
+ 
+-NAMESPACES:
+-M:	Christian Brauner <christian@brauner.io>
+-R:	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
+-L:	linux-kernel@vger.kernel.org
+-S:	Maintained
+-F:	rust/kernel/pid_namespace.rs
+-F:	kernel/pid_namespace.c
+-F:	tools/testing/selftests/pid_namespace/
+-
+ NATIONAL INSTRUMENTS SERIAL DRIVER
+ M:	Chaitanya Vadrevu <chaitanya.vadrevu@emerson.com>
+ L:	linux-serial@vger.kernel.org
+
+-- 
+2.53.0
 
