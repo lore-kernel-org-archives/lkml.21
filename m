@@ -1,56 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796236492;
-	b=r0pDSiGVzjvwzlbfHB35oZcHR9r/U5oIxknbkV8cuoiwH1drSvxK0UjEK24QVuC2ypuX
-	 aI7pUG9eE0LjvBqv6cTgNuVZztBIHw21thZc5c5vKfCZTi0oUnGmnaLlGez3M70Iy/AMc
-	 qBBmiFlfHNDsRaxRVEKtdJ3GJeFqL2VUp54HkWZjXY24gj8iDV0PoRUr30P8pK7Hed7N1
-	 rvROnfE3ZeNnu0ZfrEufPm9mesjWy/lQ1gdstCXaSEqxXX/pX6vOTuR/7ZIb+qRtvRvoy
-	 nZJblWcErsNy5HNdr4ps4Ds3JNLLqxsihdsulwB7JsUDRVJsqWG1SLqpImG3O8tRLmA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236492;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-ZohoMailClient;
-	bh=aC060hw/xILixRChv+XpgQLlifQijTt2WbusaIDZDOQ=;
-	b=UvBPVOeUVbFZ6qkLYmy/dZDpEj4m8lkelCKWVPzc5qfiizgz9SvTDIBSs29wcyNrVSg0
-	 yfaW+Z4iGsJHNzuz1dsjcpEhvi+toBofMZNweYyVTwwEqFxbZ7qFtK+oT6JdmdcBQjkJw
-	 audQR1pCeWsPZf2Fbqbja686ZE+feILpZv86qYKhbQ54L0mb96S1wzJrfnM3F3i1s889R
-	 a+v0/hkeuj9ZCvQGj3RY3Z398CWEVUaOswnSI9DGChyBW7PGygQUOd3ZxAhzMCHd29FAG
-	 hp3ntn/hO4XJD282T26oyTvXd1bFHdZsqYUSgmuTvquXAur/Q24tEriDDwFeWA3gNMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=NBfQ1W1i;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.112
-Received: from sender6-pp-f112.zoho.com (sender6-pp-f112.zoho.com [165.173.180.112])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796236517;
+	b=YyC27p0xOh1uf8Ag/azbXqHAxx4gCLTtf8hGLDfeciL1hYW0RCUAxIFTI711cgqWG8r+
+	 YMrgKQgVMRD7s1yXEMFLjs2S84Yccj4fWEvlUWu1TLZEs39YJqptl+dSUsLlBrK9KbK/z
+	 xGd3n9HRGK95kzKbU6459TTU2ezUy5ISRANQ2S+kQqIkf+OXb72unAaYj7GgcSg6vSHzo
+	 UKEUJTJZ7wBXZIeYv5dPxC4H2zA9J0yQ5FaRcPITEfwANzI/lVkxT+eOnoTrHF4mchIi9
+	 TAyVIef5q2wAaxq/azzTNYbEqBaQ+ENC9DlpP+2rxxvB4V6/c0zVvNCtFMmTllA4Dfg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236517;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=Y80bcIw0BuVfu/BvVZPu1bKlZFpxyjk3F7oTRhh9OQY=;
+	b=OZE5+F+wGg/D3yPYCiawzwON2GCZfz9eP/9hVk4YsmZ4mJK97mGpXKaWNi0tZ6CLJ8fs
+	 9rGqOrLhrJw3Q06BsVRKR4DaDie5ACDzQFgltLw8TBWD++m3wzTL47S0x/wg+Rf0L17dn
+	 E0cf6twopXhTmu13qfMZFUe/896bv2oQPhYCQ+leb3WdNy0Vqv0gZGdQOnLKrIpy6HCH5
+	 khoMsUlLrEMiotpzS0E9116IvPA94U8Y0ntShNV+kiG4x9NH3N5vAR4CmrfIZVlYo0fK9
+	 ETBJqwc8PcVOSmmipP6CDAtDLdmkcd3wodK1vjyxrL8CMGh24ugPd55y6HrDbJSCIlQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=p9e8QXFW;
+	arc=none smtp.remote-ip=216.40.44.14
+Received: from relay.hostedemail.com (smtprelay0014.hostedemail.com [216.40.44.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CE81606A68F;
-	Wed,  2 Dec 2026 18:34:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CE81606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D95E606A6A2;
+	Wed,  2 Dec 2026 18:35:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D95E606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=NBfQ1W1i
-ARC-Seal: i=1; a=rsa-sha256; t=1796236433; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=j9fL23tLsFQwk3dsOBwzBRAOkrto1FiUj3+1VRSpJ0zNijl+smCjxZaxDgl/6DRmifss3Ngpf+S7rs4oklwiokP9PdrCKmeaWQbii9Sq5nlfhLhkKIW3U42/zkdL3qUrWT/cqyW2RiQvIMUVETpu5YeTGqcSu7sTV7LrzCgDgVY=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796236433; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=aC060hw/xILixRChv+XpgQLlifQijTt2WbusaIDZDOQ=; 
-	b=Oi+dXyJ33/ncA8EdxFQzcfIqymbjpsn3vVRZb4f4lwhWFz9+c7C+7DQCTzZqd4EW6VQbMX1aHUxyNWQ7fJC/cllsy6wdgQbB9ZxPzo4NnYJAw+4QBK62utj95vUtDrKnrnhsNud4oTiVPIz3lrAJn/8zDyU+Rj6HlbsI2zpEa+Q=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=NBfQ1W1iuQHAVAVTNSC03z1JJFEGWfiLtMEHu+QzrIgWKXvWd0XBkmLBWUot+99IguQoywAX/yMfrqR9lkGHKMGr34GtVqZRSQJ/OYyPCS/xGtvXaQGVRMuartut/gTWvAk+l3F4PSaKY+mOMO2XhYCNTcC4+nOJqW2AImCXzd1qk2zRwTq/IVdzwSDYaSdE0Lvm+1U4zw+I+CdTYPuFAHz/gjMCkitYn/vuHX1wxCjq7E+rkBHjwSmllzghTkHU6aYrru/i5sCZPuy0/jHZxQq4TOdbUqn22KKNhWBnL+ObPV/2wUFU+92c+lx9Zo1KoXlxc5oDNsDjnwd3fMEiTQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=aC060hw/xILixRChv+XpgQLlifQijTt2WbusaIDZDOQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 17962364306688.529239129766324;
-	Wed, 2 Dec 2026 10:33:50 -0800 (PST)
-From: Rong Zhang <i@rong.moe>
-Date: Thu, 03 Dec 2026 02:33:18 +0800
-Subject: [PATCH v6 02/13] HID: haptic: Fix use-after-free when draining
- workqueue
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=p9e8QXFW
+Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay08.hostedemail.com (Postfix) with ESMTP id 858F2140461;
+	Wed,  2 Dec 2026 18:35:13 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id CEB3E20027;
+	Wed,  2 Dec 2026 18:35:11 +0000 (UTC)
+Date: Wed, 2 Dec 2026 13:35:10 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
+Subject: Re: [PATCH 3/3] tracing: Fix deadlock and UAF when rmdir races with
+ backup autoremove
+Message-ID: <20261202133510.4005dcf9@gandalf.local.home>
+In-Reply-To: <179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com>
+References: <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com>
+	<179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,142 +61,312 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=US-ASCII
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-hid-haptic-kmod-v6-2-95a1273b9e40@rong.moe>
-References: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
-In-Reply-To: <20261203-hid-haptic-kmod-v6-0-95a1273b9e40@rong.moe>
-To: Jiri Kosina <jikos@kernel.org>, Benjamin Tissoires <bentiss@kernel.org>, 
- Angela Czubak <aczubak@google.com>, Henrik Rydberg <rydberg@bitmath.org>, 
- Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: Aaron Erhardt <aer@tuxedocomputers.com>, linux-input@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Rong Zhang <i@rong.moe>, 
- stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-ce4c1
-X-ZohoMailClient: External
+X-Rspamd-Server: rspamout04
+X-Rspamd-Queue-Id: CEB3E20027
+X-Stat-Signature: 4g546ycf4j9kddihisqeeytqqgemqm98
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX197Qd5fgYuY514ia/aLnYQQ/QaIg24yhug=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=Y80bcIw0BuVfu/BvVZPu1bKlZFpxyjk3F7oTRhh9OQY=; b=p9e8QXFWUHIWCOfvgjFa0kzI2vPQ/tNVk73kn/oDOhRWLyqthzYkyz/h31tB3jqFlXA/sqmJLqV8yewv6W1mtjbBZV3dy8LpxfPSr8qVT2hccWn0LaQ6pYx7gYAmSxUnqDmSt2CcY6b2+8M+8rXz1x08Kl3IuVIzVcKZZCYFfNI=
+X-HE-Tag: 1796236511-724434
+X-HE-Meta: U2FsdGVkX1/qTUzM8nZbILtkwSHqmEKNQmgZawZv+iJ2lC8vlxj31wqwvzVCO5nR/VgL72oEIWjsfpst8PFGP8RaHkElG7+nUiR4pM59FT26GxZZQzVSYC9PIzvkpVtTmN8TP1qzZkDzKqIbx0gJIYvpilNmQ5LHEDtFkujpfkJeyObtVlkVnjnxqnHgyQJ23MZ3LHGMa7UM2bTvLveb3axJruqNpk6cNsD0psUwN8GtnL4HAxDrH5aniyIjynxE6/D60gcbnczjP0MddmiOeRcZgaZUuCk4FAWRih1KzgniMoI+l7ulezdxx7g9r9ahTJuyxcQK7vMXvw0WFg4ieLBNET+KX5vK
 
-The haptic->wq is destroyed after freeing effects and their report
-buffers, which is too late. If any work is still pending or running
-before the workqueue destruction, haptic_work_handler() will access the
-just-freed contents, causing a use-after-free.
+On Thu,  3 Dec 2026 00:05:42 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-Fix it by destroying the workqueue before freeing haptic resources. The
-allocation sequence is also adjusted to the reverse.
+> Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+> ---
+>  kernel/trace/trace.c |   78 +++++++++++++++++++++++++++++++++-----------------
+>  1 file changed, 51 insertions(+), 27 deletions(-)
+> 
+> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+> index 5914b970b34e..f4aa6c06ee8a 100644
+> --- a/kernel/trace/trace.c
+> +++ b/kernel/trace/trace.c
+> @@ -574,11 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
+>  	tr->ring_buffer_expanded = true;
+>  }
+>  
+> +static int __trace_array_destroy(struct trace_array *this_tr,
+> +				 bool from_autoremove);
+> +
+>  static void trace_array_autoremove(struct work_struct *work)
+>  {
+>  	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
+>  
+> -	trace_array_destroy(tr);
+> +	__trace_array_destroy(tr, true);
+>  }
+>  
+>  static struct workqueue_struct *autoremove_wq;
+> @@ -593,16 +596,6 @@ static void trace_array_kick_autoremove(struct trace_array *tr)
+>  	}
+>  }
+>  
+> -static void trace_array_cancel_autoremove(struct trace_array *tr)
+> -{
+> -	/*
+> -	 * Since this can be called inside trace_array_autoremove(),
+> -	 * it has to avoid deadlock of the workqueue.
+> -	 */
+> -	if (work_pending(&tr->autoremove_work))
+> -		cancel_work_sync(&tr->autoremove_work);
+> -}
+> -
+>  static void trace_array_init_autoremove(struct trace_array *tr)
+>  {
+>  	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
+> @@ -8942,7 +8935,6 @@ static int __remove_instance(struct trace_array *tr)
+>  			set_tracer_flag(tr, 1ULL << i, 0);
+>  	}
+>  
+> -	trace_array_cancel_autoremove(tr);
+>  	tracing_set_nop(tr);
+>  	clear_ftrace_function_probes(tr);
+>  	event_trace_del_tracer(tr);
+> @@ -8972,39 +8964,71 @@ static int __remove_instance(struct trace_array *tr)
+>  	return 0;
+>  }
+>  
+> -int trace_array_destroy(struct trace_array *this_tr)
+> +static int __trace_array_destroy(struct trace_array *this_tr,
+> +				 bool from_autoremove)
 
-Since the workqueue allocation is anyway touched, also drop the prefix
-constant by integrating it into the fmt string. The workqueue's name now
-also uses the input device's kobject name instead of the HID devices's
-descriptor name, as the former is unique and much shorter while the
-latter is prone to name collision and WQ_NAME_LEN warning.
+Nit, but do not do the line break here. Without it, it's only 84
+characters. We live in the 21st century now and we can have lines up to 100
+characters.
 
-Also call __clear_bit(EV_FF, dev->evbit) in the bail-out path to match
-the behavior of input_ff_destroy().
 
-Fixes: 344ff3584957 ("HID: haptic: initialize haptic device")
-Cc: stable@vger.kernel.org
-Signed-off-by: Rong Zhang <i@rong.moe>
----
-Changes in v6:
-- Name the workqueue with the input device's kobject name to fix name
-  collision and WQ_NAME_LEN warning
-  - This can be triggered by the Logitech Bolt Receiver once the
-    following changes are applied
----
- drivers/hid/hid-haptic.c | 30 ++++++++++++++++--------------
- 1 file changed, 16 insertions(+), 14 deletions(-)
+>  {
+>  	struct trace_array *tr;
+> +	bool wait_autoremove = false;
+> +	int ret = -ENODEV;
+>  
+>  	if (!this_tr)
+>  		return -EINVAL;
+>  
+> -	guard(mutex)(&event_mutex);
+> -	guard(mutex)(&trace_types_lock);
+> -
+> +	scoped_guard(mutex, &event_mutex) {
+> +		scoped_guard(mutex, &trace_types_lock) {
 
-diff --git a/drivers/hid/hid-haptic.c b/drivers/hid/hid-haptic.c
-index c20c14bdb3e8..503d332a14f8 100644
---- a/drivers/hid/hid-haptic.c
-+++ b/drivers/hid/hid-haptic.c
-@@ -382,6 +382,9 @@ static void hid_haptic_destroy(struct ff_device *ff)
- 	struct hid_haptic_device *haptic = ff->private;
- 	int r;
+If you have two locks with the same scope, please only use one scoped_guard().
+
+	scoped_guard(mutex, &event_mutex) {
+		guard(mutex)(&trace_types_lock);
+
+It does the same thing without the extra indentation.
+
+
+> +			/* Making sure trace array exists before destroying it. */
+> +			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
+> +				if (tr != this_tr)
+> +					continue;
+> +				if (!from_autoremove && tr->autoremove_queued)
+> +					wait_autoremove = true;
+> +				else
+> +					ret = __remove_instance(tr);
+> +				break;
+> +			}
+> +		}
+> +	}
+>  
+> -	/* Making sure trace array exists before destroying it. */
+> -	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
+> -		if (tr == this_tr)
+> -			return __remove_instance(tr);
+> +	if (wait_autoremove) {
+> +		/*
+> +		 * Wait outside event_mutex and trace_types_lock for
+> +		 * trace_array_autoremove() to finish destroying this instance.
+> +		 */
+> +		flush_workqueue(autoremove_wq);
+>  	}
+>  
+> -	return -ENODEV;
+> +	return ret;
+> +}
+> +
+> +int trace_array_destroy(struct trace_array *this_tr)
+> +{
+> +	return __trace_array_destroy(this_tr, false);
+>  }
+>  EXPORT_SYMBOL_GPL(trace_array_destroy);
+>  
+>  static int instance_rmdir(const char *name)
+>  {
+>  	struct trace_array *tr;
+> +	bool wait_autoremove = false;
+> +	int ret = -ENODEV;
+>  
+> -	guard(mutex)(&event_mutex);
+> -	guard(mutex)(&trace_types_lock);
+> +	scoped_guard(mutex, &event_mutex) {
+> +		scoped_guard(mutex, &trace_types_lock) {
+
+Same here.
+
+
+> +			tr = trace_array_find(name);
+> +			if (!tr)
+> +				return -ENODEV;
+>  
+> -	tr = trace_array_find(name);
+> -	if (!tr)
+> -		return -ENODEV;
+> +			if (tr->autoremove_queued)
+> +				wait_autoremove = true;
+> +			else
+> +				ret = __remove_instance(tr);
+> +		}
+> +	}
+>  
+> -	return __remove_instance(tr);
+> +	if (wait_autoremove)
+> +		flush_workqueue(autoremove_wq);
+> +
+> +	return ret;
+>  }
+>  
+>  static __init void create_trace_instances(struct dentry *d_tracer)
+
+Actually, instead of duplicating the logic, consolidate it to something
+like this. Not tested nor compiled, but I created this on top of this
+patch, so you can fold it into this commit.
+
+diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
+index 842efb5efd22..35ee03a97617 100644
+--- a/kernel/trace/trace.c
++++ b/kernel/trace/trace.c
+@@ -574,14 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
+ 	tr->ring_buffer_expanded = true;
+ }
  
-+	destroy_workqueue(haptic->wq);
-+	haptic->wq = NULL;
-+
- 	kfree(haptic->stop_effect.report_buf);
- 	haptic->stop_effect.report_buf = NULL;
+-static int __trace_array_destroy(struct trace_array *this_tr,
++static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
+ 				 bool from_autoremove);
  
-@@ -392,9 +395,6 @@ static void hid_haptic_destroy(struct ff_device *ff)
- 	}
- 	haptic->effect = NULL;
+ static void trace_array_autoremove(struct work_struct *work)
+ {
+ 	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
  
--	destroy_workqueue(haptic->wq);
--	haptic->wq = NULL;
--
- 	kfree(haptic->duration_map);
- 	haptic->duration_map = NULL;
+-	__trace_array_destroy(tr, true);
++	__trace_array_destroy(tr, NULL, true);
+ }
  
-@@ -411,7 +411,6 @@ int hid_haptic_init(struct hid_device *hdev,
- 	struct ff_haptic_effect stop_effect = {
- 		.hid_usage = HID_HP_WAVEFORMSTOP & HID_USAGE,
- 	};
--	const char *prefix = "hid-haptic";
- 
- 	haptic->hdev = hdev;
- 	haptic->max_waveform_id = max(2u, haptic->max_waveform_id);
-@@ -446,15 +445,11 @@ int hid_haptic_init(struct hid_device *hdev,
- 	haptic->manual_trigger_report_len =
- 		hid_report_len(haptic->manual_trigger_report);
- 	mutex_init(&haptic->manual_trigger_mutex);
--	haptic->wq = alloc_ordered_workqueue("%s %s", 0, prefix, hdev->name);
--	if (!haptic->wq) {
--		ret = -ENOMEM;
--		goto duration_map;
--	}
-+
- 	haptic->effect = kzalloc_objs(struct hid_haptic_effect, FF_MAX_EFFECTS);
- 	if (!haptic->effect) {
- 		ret = -ENOMEM;
--		goto output_queue;
-+		goto duration_map;
- 	}
- 	for (r = 0; r < FF_MAX_EFFECTS; r++) {
- 		haptic->effect[r].report_buf =
-@@ -483,12 +478,18 @@ int hid_haptic_init(struct hid_device *hdev,
- 	fill_effect_buf(haptic, &stop_effect, &haptic->stop_effect,
- 			HID_HAPTIC_ORDINAL_WAVEFORMSTOP);
- 
-+	haptic->wq = alloc_ordered_workqueue("hid-haptic %s", 0, dev_name(&dev->dev));
-+	if (!haptic->wq) {
-+		ret = -ENOMEM;
-+		goto stop_buffer_free;
-+	}
-+
- 	input_set_capability(dev, EV_FF, FF_HAPTIC);
- 
- 	ret = input_ff_create(dev, FF_MAX_EFFECTS);
- 	if (ret) {
- 		dev_err(&hdev->dev, "Failed to create ff device.\n");
--		goto stop_buffer_free;
-+		goto reset_evbit;
- 	}
- 
- 	ff = dev->ff;
-@@ -499,6 +500,10 @@ int hid_haptic_init(struct hid_device *hdev,
- 	ff->destroy = hid_haptic_destroy;
+ static struct workqueue_struct *autoremove_wq;
+@@ -8946,71 +8946,63 @@ static int __remove_instance(struct trace_array *tr)
  	return 0;
+ }
  
-+reset_evbit:
-+	__clear_bit(EV_FF, dev->evbit);
-+	destroy_workqueue(haptic->wq);
-+	haptic->wq = NULL;
- stop_buffer_free:
- 	kfree(haptic->stop_effect.report_buf);
- 	haptic->stop_effect.report_buf = NULL;
-@@ -507,9 +512,6 @@ int hid_haptic_init(struct hid_device *hdev,
- 		kfree(haptic->effect[r].report_buf);
- 	kfree(haptic->effect);
- 	haptic->effect = NULL;
--output_queue:
--	destroy_workqueue(haptic->wq);
--	haptic->wq = NULL;
- duration_map:
- 	kfree(haptic->duration_map);
- 	haptic->duration_map = NULL;
-
--- 
-2.55.0
-
+-static int __trace_array_destroy(struct trace_array *this_tr,
+-				 bool from_autoremove)
++static int try_remove_instance(struct trace_array *this_tr, const char *name,
++			       bool from_autoremove)
+ {
+ 	struct trace_array *tr;
+-	bool wait_autoremove = false;
+-	int ret = -ENODEV;
+ 
+-	if (!this_tr)
+-		return -EINVAL;
++	/* Making sure trace array exists before destroying it. */
++	guard(mutex)(&event_mutex);
++	guard(mutex)(&trace_types_lock);
+ 
+-	scoped_guard(mutex, &event_mutex) {
+-		scoped_guard(mutex, &trace_types_lock) {
+-			/* Making sure trace array exists before destroying it. */
+-			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
+-				if (tr != this_tr)
+-					continue;
+-				if (!from_autoremove && tr->autoremove_queued)
+-					wait_autoremove = true;
+-				else
+-					ret = __remove_instance(tr);
++	if (name) {
++		tr = trace_array_find(name);
++		if (!tr)
++			return -ENODEV;
++	} else {
++
++		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
++			if (tr == this_tr)
+ 				break;
+-			}
+ 		}
++		if (tr != this_tr)
++			return -ENODEV;
+ 	}
+ 
+-	if (wait_autoremove) {
+-		/*
+-		 * Wait outside event_mutex and trace_types_lock for
+-		 * trace_array_autoremove() to finish destroying this instance.
+-		 */
+-		flush_workqueue(autoremove_wq);
+-	}
++	if (!tr->autoremove_queued || from_autoremove)
++		return __remove_instance(tr);
+ 
+-	return ret;
++	/* Return positive to flush autoremove work queue */
++	return 1;
++}
++
++static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
++				 bool from_autoremove)
++{
++	struct trace_array *tr;
++	int ret;
++
++	if (!this_tr && !name)
++		return -EINVAL;
++
++	ret = try_remove_instance(this_tr, name, from_autoremove);
++	if (ret <= 0)
++		return ret;
++
++	flush_workqueue(autoremove_wq);
++
++	return 0;
+ }
+ 
+ int trace_array_destroy(struct trace_array *this_tr)
+ {
+-	return __trace_array_destroy(this_tr, false);
++	return __trace_array_destroy(this_tr, NULL, false);
+ }
+ EXPORT_SYMBOL_GPL(trace_array_destroy);
+ 
+ static int instance_rmdir(const char *name)
+ {
+-	struct trace_array *tr;
+-	bool wait_autoremove = false;
+-	int ret = -ENODEV;
+-
+-	scoped_guard(mutex, &event_mutex) {
+-		scoped_guard(mutex, &trace_types_lock) {
+-			tr = trace_array_find(name);
+-			if (!tr)
+-				return -ENODEV;
+-
+-			if (tr->autoremove_queued)
+-				wait_autoremove = true;
+-			else
+-				ret = __remove_instance(tr);
+-		}
+-	}
+-
+-	if (wait_autoremove)
+-		flush_workqueue(autoremove_wq);
+-
+-	return ret;
++	return __trace_array_destroy(NULL, name, false);
+ }
+ 
+ static __init void create_trace_instances(struct dentry *d_tracer)
