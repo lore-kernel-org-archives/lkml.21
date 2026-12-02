@@ -1,103 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199252;
-	b=gTb+OfUU68dYzCESYqTUpXt/2Z9WzIYBrayw7DraWr0kf04Em/cirx8zmVD7J0obZvIH
-	 9Tpk2+Ydcyk9LlWbLUVpMqtZaKYa19EU4of2tBOSuDkpvif5sdj/FP9eqLkL33h8dQe3h
-	 lMLYZ/A25GVbPv/3PdIA2/NTHZkmY9TjaP8xxp5MIjwUCUNumAE0joWDgAaknmVPi4TGT
-	 OoLU7yu0PvZRaTT8mHbvc7fungOLyVxdwcnrHV25DlnoK9NOfBDD8tBCx6iu3qa+oiXee
-	 L3/W0RtAQVehikLBy4CKKtGaMnIxVuwU72nWMorUTv1FdjdrNQvhlMeTKlTVYaiEREQ==
+	t=1796199260;
+	b=1JZ3ZQYrw1tDI94or+ffl0AiSTEDWHYnqzgEalaT4d46UtcXw3x0eCBi5vYCAuFGSOHa
+	 rloOkmgBr4v9aHakoqOlFJMgaNFwdy00XtsPje9py/hZ/w798hVm+jlKIael3u0Y9LtD5
+	 J0jNsj9OuJunrIM+ib527UPkDBNUGRNnq0mq+bUFd4kx0i7cL+XIthJVVtXf+FQyQCesm
+	 3nZkp4JUKxhuay++P/qvNTunHeift9UOUg0/Qxu/GZSbaa3iL1yIcDH90lkETwAqauLvV
+	 ZMI8n0Re5AJIn0JOa/WaFOnIDufZlzBVjTWa5b2Bc5Vdxhu2oi5C8DUJWvBylBp+N+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199252;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199260;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
-	b=F6xMICgcX2TsmrZFJk1UcRzp3ppPFR6FV8kduoAFQaHvsMv+osfylZhbqTH9Jxq5QEyU
-	 HWBQSxX0JX3jgaz+Cvc4iNe9hPbvEcj3vLlJHlu3TYkRYyAj/4/YE4Wkys8I0UFVCoevV
-	 Ifc3ONtnNivmGyVPBA6gsf6Ns2N9xwHTD7ujlQkqYz7emw8p7ZFY0LcGzFIM4ntVLxqkG
-	 KBH1zFrfJxjxcj1sT6WNOC285+bA7y9gVTNLhYCs3Mwm7gZ8S4UvnWB+e0rzluuzLvPnS
-	 DqhGDxylEMeKUvREQB824sCyVgiGhQSQwgIui0of0H0rhpYtaz0g6xPQT8++CXzDYFQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=8dFqyYK21wUfoKyQ7oHsG9394dPnY4YWNELFavfg/o4=;
+	b=H/7QB528V2KhqLNaFF+bS5e0wHKpfwvJOo+OU/QyuTUKTKvhWovdLuJR4Q/uiHeKSRq5
+	 0fj/JBS2mmYcKjj2jbkRRtKblze6VbPH4z110N9mBiGWfGrHd0buyu3Ags+6Luqybl9HY
+	 EpRdQrn12TGUTAcgPsIJPttlY4XllfNRU3s2DeJmbWEcmucJFp4+eu7D8JQeBtoYOvI74
+	 QRa2CIC05ViTQ3KiWy9vJKZjN2vK7hzsE4AfgJGS922g8EHBovaDQXg9PE+VP1bD6qN0A
+	 AL6M05/ct1/PJ6QKSlzyxR4gb64Qc4quTzaFn/rGU3699hRZdPLSkwLrHPAB1kZm6Mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltSmKCgT;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d1uWNe93;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38728606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:14:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38728606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A4C5606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:14:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A4C5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ltSmKCgT
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b532f8a51eso2478050a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:14:12 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=d1uWNe93
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8a070755c8cso6103887b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:14:20 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796199251; x=1796804051; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
-        b=ltSmKCgTq1ua9NmxqycRE9jD7L6RigQ6ZIZRiiREIHDO9OHTzbnD/tUA5hj/1yaPsy
-         h0+AMQMenddG0jr6XNXHAQq0De/9KvDFypMYYRH93GkxDGzPdKWQ9iohiCN0s1QdVtwA
-         Drn7d3GaGrF3lUJo0szcf8nsHgucK2XrhSvD+NphybOclsC64NNalnm2Taiy5dU62yKU
-         RbtyaAYNF/qa1DxO3uRgQ3DK5uU/l0tNlVJ8/fZbDsHn4z/YNAwFz4LiqJQqnLkVmgMW
-         1+AroPdBVjfdXstqt3fuzfw/YuNtpTqi5mZGLxrRAy3ovjc6W5xkjfVytqD4oRasbXlT
-         /Rrw==
+        d=chromium.org; s=google; t=1796199259; x=1796804059; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=8dFqyYK21wUfoKyQ7oHsG9394dPnY4YWNELFavfg/o4=;
+        b=d1uWNe935j9d/CGPBKFTcrp6dmf7m7xTQJDVXb6agnanD+ygkYZtOcfa5O0YTnLxLf
+         7ZV0RJJ0XHNDUqpdLT8/mNVDqOkVqlfIGaabO4cd6REX5X8SNyJ4gCUHSbNtbMvlevOH
+         HNtKxusn6TgAkbZ7MUEdlZ8hv+mptU965wP4o=
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199251; x=1796804051;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=vRV7ZG51lA6iA/YBE5uFRZfuZBFJi0NKD1mjlcQaeF8=;
-        b=dLuSdCgScd8GirXb+NPikyb6MG0Yk67nhDc8rqTgpM6sakOdS8HOrQAxY5kqr/LCjv
-         ywzcji7On9+qY35BEb5ZQxI3nTougAVO4ticOrSXGwUKNLapDDauFR6S3510N6o0Sx73
-         3Ea/FPnbHgm8uQEbN/DHGveHJYu6V3xSadytguY7xdMqVyLuwWjmYvS1+M7SS3qf1k1E
-         Q6t1NsK7tlYOOWD6Bo1awsUKqjLHPia8/5UzJ1VGahVscxaBlsQMVYbDoo8HHTzIN+6s
-         CdCweiyU3tkS7st2wxr0EFcvGo4Cp3xkPZyLk3UebBLz6ijQoK5hSq3hwIIr28HHztgp
-         DvCQ==
-X-Forwarded-Encrypted: i=1; AL+hErGNqfXZXI/yBlXNRRXzn0jGSLXHT3u2ElCoO9V5IOghDtPz/bngb38/+Lu80qF5sqZzvr841L+OKuYYIPA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+TN3iMGQFh0/jmXQxwbWxrr9U97IOeLq9nv56XaNBJBBvI7XMK
-	Elu6ls7OnEYq/Z3qxmI3lej0Z0DkcbXBiwmvZPBCmzaUw9h8fIrz5d3y
-X-Gm-Gg: AZFdTZeajG80MgU6wU1rlGGPuBMixGVAz2PEfArvSVRxnwKgpCyKUprs2+ewV/CKyX8
-	i4EfNVs7W4mAK2Qd1q8c2CEXBVEdD6ZKQt9rfQyxuYtr4/RFCm+/fEu6GN3anRqNIx6KOJGdr3H
-	7BBcAvODONjqwxD/vHVJe267IYLIU9NImuKHVQ8fVdrSc4vIcQgYeoIcUBk61/P8noeZ+ZY70J8
-	TqEKeVOCM2GMz6aXAff0ty39+X/RDg0DN3rM4s4ALe8/aFc1CxGbDjpGA5S1FBQ0d/wI4zB++WM
-	yFeQUSEn+Vb0Jt5LnLQIpiFoQnJnNqlXNh3bbk6OfsPzN+YoZycOTkYHOx5lClHztognQvfh2jS
-	vH+uwzKD5SYc7yXFFUrNbebO6pVrMseVzd5Jg0wSRKi44T8kQHZYB1C/XJ2t0XoSI5SwjVhgAqD
-	DeqFJQZRA2CB7bdeX42Shgley0wPIjUwaTGxQwHSjS7/ILs3OuW2gMWI/Z4rlS2F1eCSrVBRnRy
-	YxZJzhRHVsIJq3aqyHjsDaf0XfaLBSr9v7waI3Ut/C+2bMIr1aq9jxruvgQG81uy/gKRr5ehnWQ
-	sWN+L4+hFk1OppUfXrzkxzB84/o1cmpaB9ItFCHrFguo3PmQRqUgkKY5qpy+rDw4M9NbQ2WOp2p
-	WcpsAdIcxbNEyQu6kdnARlmbWj/j+alppibMJH5LWbxiM4tr6OphrBM9Uj1hykHOGVrj4yiVrNw
-	ROpdd1TBycomoyFlrsYSEv7f6cRaavLb/h5m0=
-X-Received: by 2002:a17:90b:3e81:b0:3b3:b92a:aff9 with SMTP id 98e67ed59e1d1-3b41c977019mr35150257a91.56.1796199251259;
-        Wed, 02 Dec 2026 00:14:11 -0800 (PST)
-Received: from localhost.localdomain (c-67-170-60-64.hsd1.wa.comcast.net. [67.170.60.64])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5210be133sm29956405a91.11.2026.12.02.00.14.10
+        d=1e100.net; s=20260707; t=1796199259; x=1796804059;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8dFqyYK21wUfoKyQ7oHsG9394dPnY4YWNELFavfg/o4=;
+        b=C47REBcLRtXkzW4rMds51b36dlSUZuoYfl0fSuqRl8pIl2lYPCD1DnYMVHWuIa6qEi
+         6nkLI9dHV0Z4UpIwAPhtWlla12L5diz2lzC4Gp1lAFj7rcwkfRUw5fPATI7RCOrXehLF
+         8RLn8Sf5SZ6BuLUG0vAxrxmJxg4n6J/pXDU36n7F+A5ewYh3bKFcDEWFHbZUwASZVPq9
+         4RAVAD/pEEbA1NUvu4cJmTbjYQNBnoTN8dIkqxLI4QNGCEnkigIs8qHz1yIoUrp641IN
+         A5eO2VcrqGGWlqaez7PQioQuGRLZRrRt8KybcfakDQeTniFBsxplCZlCoRi5ohEn2Tym
+         H9RA==
+X-Forwarded-Encrypted: i=1; AL+hErFl1r7T6vdxovOiU8+TqexketSwOerRaHroKcgChBP+JOH+WKiWRAxwdsm3M7GYgEpe8hOUmUef2AxSTHI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9DY+Hz1QHFe3RUdvQjhjTxwG0JhrS90mCTYuCf7q5y3agh5Xzd
+	qmydvkvtUr+bG7QUoJ7/XywKPVVd11hPwy4zAeWcstIOsUgz8UkAbeFGXYKSRfj5/A==
+X-Gm-Gg: AZFdTZeNFmZK2g7GDVwccewaGBj0FpHf6xGLeoVTnsjTGeJVQOlKVTTOR45rD1Wlt1n
+	13mBfOwIvw67BmkZjo03XTRKCYbIDY4InSpQ8fqFePG8kP3N19mIdvic3jttLNAkwTid8BP3McZ
+	fan7IGoiTMAbMG6Re5B8sVxc46RoxpD+Viferk+scnwymOkosDXz9IONBU+3TirMP7Mdzr5J+l+
+	WPG5ITtuH91e0e27uJwkQDfsACMHuXG2imNulJWHCDKWYUr6bk7R14Ia+7lud3msMDgmPOddrQE
+	3arb7JLnzjplC5tg42+UuK5LB781VOw8qf7UfRNWXfvrvKZIaPU8Xr6+w8uqskb9J7A6bsz0jIK
+	aFigJ5rguHXDnZYsfdyF8zyjCaJ8JajLZDs6aaV8OnzUsXMv6K1VkVdff+Bt6Kp0JlZ13CWcZha
+	+5Aof0ztHkt1bcdYQ5Xm49K+d1kzHspCrgQ2OgHVj4ChQrB505dagRj1uh3qPkFnq0USBgc+fJg
+	kEXQMfyWY/VzW/v8ngWtYXamWjbfOhgeE8u229PXFrg2gIS/rKOX4QyvtD1jyxISjRrs37LyViC
+	EHIsrgijGvAtae7+hq8e5LAFj9jsxvU8RC1wNqNqq7PI2dDArZ8Eb+AVwOy3nTqo4u4=
+X-Received: by 2002:a05:6a00:8c81:b0:87d:e8a0:2389 with SMTP id d2e1a72fcca58-8cd83960b2amr20088007b3a.21.1796199259646;
+        Wed, 02 Dec 2026 00:14:19 -0800 (PST)
+Received: from google.com ([2a00:79e0:2031:6:8ebb:4c5:27ad:b8d0])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873442863sm21640199b3a.43.2026.12.02.00.14.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:14:10 -0800 (PST)
-From: Gabriel Changamire <gaberashawn@gmail.com>
-To: Kees Cook <kees@kernel.org>
-Cc: Andy Lutomirski <luto@amacapital.net>,
-	Will Drewry <wad@chromium.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Gabriel Changamire <gaberashawn@gmail.com>
-Subject: [PATCH 1/2] docs: proc: document Seccomp_filters in /proc/PID/status
-Date: Wed,  2 Dec 2026 08:13:42 +0000
-Message-ID: <20261202081343.9325-2-gaberashawn@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202081343.9325-1-gaberashawn@gmail.com>
-References: <20261202081343.9325-1-gaberashawn@gmail.com>
+        Wed, 02 Dec 2026 00:14:19 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:14:14 +0900
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Barry Song <baohua@kernel.org>
+Cc: Chris Wiseman <chriswiseman@google.com>, 
+	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
+	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
+Message-ID: <aw_SotsMY3wHiNcQ@google.com>
+References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+ <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,40 +99,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
 
-Commit c818c03b661c ("seccomp: Report number of loaded filters in
-/proc/$pid/status") added a Seccomp_filters line to /proc/PID/status
-in v5.9, but the field was never added to the documentation.
+On (26/12/02 15:04), Barry Song wrote:
+> > zsmalloc registers a shrinker to run automatic pool compaction under
+> > memory pressure.  Because zs_shrinker_scan() calls zs_compact(), it
+> > ignores sc->nr_to_scan and compacts every size class, taking
+> > write_lock(&pool->lock) and per-class locks (dropping them only when a
+> > destination zspage fills or pool->lock is contended).  During active
+> > memory pressure, swap-out allocates concurrently from the same size
+> > classes, so physical pages freed by mid-swap compaction are immediately
+> > reallocated.  Incoming swap-out refills free slots on its own, while
+> > shrinker compaction contends with page faults and swap-out.
+> >
+> > In the RFC discussion, Xueyuan Chen reported compaction stalls up to
+> > 269.68 ms (p95 38.86 ms) on a 12 GB Android device.  Testing on ARM64
+> > QEMU shows that removing the shrinker eliminates mid-swap compaction
+> > churn without increasing active pool memory usage for either zram or
+> > zswap, and cuts zswap page-fault latency under active swap-out:
+> >
+> > ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out):
+> >
+> >                                        Before      After
+> >   Pages compacted mid-swap              2,218          0
+> >   zram mem_used_total (mid-swap)     121.0 MB   120.9 MB
+> >   zram mem_used_total (post-compact) 111.2 MB   110.9 MB
+> >
+> > ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
+> >
+> >                                        Before      After
+> >   Active swap-out pool size           95.9 MB    95.1 MB
+> >   Active swap-out p50 fault          3,262 us   2,414 us (-26%)
+> >   After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)
+> >
+> > For zram, userspace can still trigger compaction explicitly via
+> > /sys/block/zram<id>/compact (zs_compact()), and mm_stat's
+> > pages_compacted now reflects manual compaction only.  For zswap, the
+> > shrinker only reduced pool size after new swap-outs stopped; as
+> > discussed on the RFC thread, reclaim-time compaction hurts active fault
+> > latency without reducing active pool size, and any proactive compaction
+> > interface for zswap can be evaluated separately.
+> 
+> Hi Chris, Xueyuan and all,
+> 
+> Thanks for the patch and the report. Just curious, do we need
+> userspace-triggered proactive compaction
 
-Add it to the example output and to Table 1-2, next to the existing
-Seccomp entry.
-
-Signed-off-by: Gabriel Changamire <gaberashawn@gmail.com>
----
- Documentation/filesystems/proc.rst | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/Documentation/filesystems/proc.rst b/Documentation/filesystems/proc.rst
-index fa7a468e8edf..36a59f38e1c8 100644
---- a/Documentation/filesystems/proc.rst
-+++ b/Documentation/filesystems/proc.rst
-@@ -202,6 +202,7 @@ read the file /proc/PID/status::
-   CapAmb: 0000000000000000
-   NoNewPrivs:     0
-   Seccomp:        0
-+  Seccomp_filters:        0
-   Speculation_Store_Bypass:       thread vulnerable
-   SpeculationIndirectBranch:      conditional enabled
-   voluntary_ctxt_switches:        0
-@@ -288,6 +289,7 @@ It's slow but very precise.
-  CapAmb                      bitmap of ambient capabilities
-  NoNewPrivs                  no_new_privs, like prctl(PR_GET_NO_NEW_PRIV, ...)
-  Seccomp                     seccomp mode, like prctl(PR_GET_SECCOMP, ...)
-+ Seccomp_filters             number of seccomp filters attached to the task
-  Speculation_Store_Bypass    speculative store bypass mitigation status
-  SpeculationIndirectBranch   indirect branch speculation mode
-  Cpus_allowed                mask of CPUs on which this process may run
--- 
-2.47.3
-
+Wouldn't hurt to keep it around, I guess.  But maybe can NOOP it
+in the future (removing zram device attributes is a bit difficult,
+we usually give around 3-5 years of deprecation cooldown period
+before removal.)
