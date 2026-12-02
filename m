@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796255935;
-	b=mSLBn79n9DmKDIm7uTBUOykJedup478Y6PRNN0FdJWK5b5V0ZzM4nDXwJ/M9l9SEn5wv
-	 cergns76I0V3TCUydYVqjb3OnZeYoSpV6wE/TbpjJpDf3YB0LT4AiglBlaHXzZ69FEUgY
-	 JwLcJqFAC+gfMRaGuxjifxkI33oHJ1FRzTh9Bg1ueJzNtUd/sVyxQsGGwp99dTJeRqxRQ
-	 KBALFcyGIPOGvvGQ9XrDFdd0u5ESsS7WYcXMcRhSSSv5V20rkSjcZH20/dIkYhwAn+qkw
-	 RsT0769LnD+z1+V69WQoPUjVya2ynFsg/S9ndVQYBmC4+UjAF3skwpcfto4mdRWrvDw==
+	t=1796255936;
+	b=OFD+lUemJxk28AmsutJmdFlAUGVO4120JfdUOu5G5f/dk83jtkfDH6/bxMHJD/1+Tq8x
+	 R8hbjQOh+CRtREx8Nh8GmXEDmFHu0df5CCkpHusw/wumg+9wQ4h+MB2PSiqPNzxu/z75D
+	 3XM94VyiC1myzDY9q1q7gvzB5e70uluLtpO+Uv1T3Enm/VEMIX0IEVEv4fX+14bW9eT8N
+	 qaaLNn7EUCEepmQztM4HYiqp2FL7kTzw8T+3nyzvOaOxlijlpAbD+u5Kf7DiYE8EaG31x
+	 U79POvPwTr+vRsHLeQlyd/i+L8hIM+4K1stSpyW7wvlsjgVy8TeWuGiEisiavY2J1IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796255935;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255936;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=leuUrmO05l0SdC32ppY1st3huc/D9i7xa6jkorZOXFA=;
-	b=SsehcaqcCUdcToPzg3Tt0ACg2xE6qrR2sNBoHICgpbFBkojvhI8pJyz1QJejRwdlp5Yr
-	 j4cQUWcLIK2uaX7iUi1ACuute+pSGUQLMASFGNY54Y3LLEy/K5yvLFzOUPvYxAk2cN9zs
-	 4Euen46R+t1SIRwDRPNdQ8d4s9ndTy1Dq/mC8AGOjth1FC6pRXPAoVjE5cDfiKeaduW0u
-	 UvmQm/edj7l+N5mTD83mtuGXTPkQJHXk4yaXKf+vCIYQzbPYtsDPoVgHPk2z9Dk7uiAlq
-	 jj657yGUVIBmJwP4J3XLi/ztmB2ifSeexxTZS7g494rH3w7OsS98JtUB0oHT4JLwt+w==
+	bh=v6SXYmiLS8YfpZnU4cjPE7W9aVB0a10oBbR2MrvMm3Y=;
+	b=IkNepi/bKH9/NYjIgAmD9+y5z0fouLox5QlAw8pD8gkRXS76+bTYLxFb+IqlrCZzMHng
+	 VuDTT9KfT76Dn7lCwIkXuiNoi+A4vVOvSZ1Xq2BAnReg7tLqibzzPbArmdgxnSqfp1i0g
+	 z2XJk7yQR7p2glwrWZ/2ulFrnwVQeTdcZq1HbaMxAuWsmP73+Q+SYCm8aATk3BiDIkK7m
+	 s1lputWoscsLODeOpZxgrrJKHYRijE2ZS6OYm+qkKfUTkHAqW/Xm9i43zRl08bFzmia9r
+	 wT+v/hyieND7lHhbC6jtUApq0B+6JWyQku0pLmI2xK/s4Yap5gk33ve0CHzA9EC/V4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVBn0cBH;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhWNeBJW;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2863E606A330;
-	Wed,  2 Dec 2026 23:58:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D53B7606A338;
+	Wed,  2 Dec 2026 23:58:56 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JVBn0cBH
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A4D571F00893;
-	Wed,  2 Dec 2026 23:58:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nhWNeBJW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6073E1F00893;
+	Wed,  2 Dec 2026 23:58:55 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796255934;
-	bh=leuUrmO05l0SdC32ppY1st3huc/D9i7xa6jkorZOXFA=;
+	s=k20260515; t=1796255936;
+	bh=v6SXYmiLS8YfpZnU4cjPE7W9aVB0a10oBbR2MrvMm3Y=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JVBn0cBHkkb8h/vrPRvWYdoNv+a5W6sguLoDaaIXr5JNr4leD7caQxZyods2GPYAL
-	 O89ndUDZ9qVO+bmnDvItfh1COdhia64SpIGTOxMdN8TXJg51PE0wEmdg9cpXY061yx
-	 AO5+0HniAf1GbhIkULAhXfPGvwSQy8NRMOKjPZ+YNkn1/eGGa4Wymxl/R5U9koUmRv
-	 58w4PY0KPqhEXKWrIS3m7QFSJPy0CppPaIpiTDPW7f0Raid/oa1uKU350ScDcrIr6y
-	 vTQP6hEPNyDzjZdAxWaC6OdIMX7bwO98kO2PS/kcCHubTdETQZ/VQc2suYSOIhWtb3
-	 CkYgNOf/Ftijg==
-Subject: Re: [PATCH net-next v18 07/15] net: dsa: realtek: rtl8365mb: add VLAN
- 4k/IVL for family D
+	b=nhWNeBJWejaZBjSM4ME9avKSBd6vQ+h12DydYCBBYHKGkQFv+lnh78cOypZcSk93o
+	 ngBAMGLK+vqa1LGpgNiLbrgU5quYI34C0OLXeRTynrTHZieYvfau5CtzGCL27iEbB/
+	 VJJzz55VITItlR1Au4aBpSDR4VaLK1shCDMHQsUPct+0cjEqLpCnAbIQaByU2mUulh
+	 pgIC/Kg29UXweMT5GVBA1o95z/2HaiO/flPntlzFdXmbIqCgCMURIgTbUW7L+kXCxC
+	 Ex7zfuDKjswO3BrBFVl/pTnP3pqvV9+Pp+/QmVC3027m1V/+NaIYDdfGrACHzqdzxO
+	 wINwem+bFoNnA==
+Subject: Re: [PATCH net-next v18 10/15] net: dsa: realtek: rtl8365mb: add
+ family D SDS13 PCS support
 From: netdev-bot+sashiko@kernel.org
 To: namiltd@yahoo.com
 Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
@@ -51,11 +51,11 @@ Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
  alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
  fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
  o.rempel@pengutronix.de
-Date: Wed, 02 Dec 2026 23:58:53 +0000
-Message-ID: <179625593322.3146.8283656347914128389@kernel.org>
-In-Reply-To: <72a97f84-770a-45a7-bed6-c0f148767730@yahoo.com>
-References: <72a97f84-770a-45a7-bed6-c0f148767730@yahoo.com>
-X-sashiko-severity: Low
+Date: Wed, 02 Dec 2026 23:58:54 +0000
+Message-ID: <179625593492.3146.17769311237884164405@kernel.org>
+In-Reply-To: <61c88068-ea97-4fd2-99d1-cb5abccd0694@yahoo.com>
+References: <61c88068-ea97-4fd2-99d1-cb5abccd0694@yahoo.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -68,150 +68,132 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The commit message says the rewrite is 'a separate function,
-  rtl8365mb_d_vlan_4k_set_ivl(), so that an error path can do a best-…
-- [Low] When a 4K entry read or write fails partway through
-  rtl8365mb_d_vlan_4k_set_ivl(), the rollback loop restores IVL_EN on a…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] On family D, rtl8365mb_pcs_config()
+  (drivers/net/dsa/realtek/rtl8365mb_main.c) skips the…
 
 --
 
-net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
+net: dsa: realtek: rtl8365mb: add family D SDS13 PCS support
 
-This patch adds two-word 4K VLAN table pack/unpack helpers for family D.
-On family D, IVL_EN now follows a switch-wide policy: IVL while any user
-port is VLAN filtering, SVL otherwise. A vlan_4k_used bitmap records the
-populated VIDs, so a vlan_filtering flip rewrites only those entries and
-then flushes L2 on every user port.
+This commit adds family D support to the existing RTL8367S SGMII/HSGMII
+PCS code. The family D CPU SerDes is reached through the indexed SDS13
+window, and SDS_MISC uses a different layout. The family D paths get
+separate tuning tables and their own SDS_MISC setup, and the family D
+SerDes port no longer writes DIGITAL_INTERFACE_SELECT or advertises
+10/100 Mbit/s.
 
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-> index 566c6bc1449af..2f2a1b21e6b2d 100644
-> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
-
-[ ... ]
-
-> @@ -277,6 +325,133 @@ int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+> index 7500ea9b3a627..da0c5f254560f 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_main.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
 
 [ ... ]
 
-> +int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
-> +{
+> @@ -1575,34 +1663,63 @@ static int rtl8365mb_pcs_config(struct phylink_pcs *pcs, unsigned int neg_mode,
 
 [ ... ]
 
-> +	for_each_set_bit(vid, priv->vlan_4k_used, VLAN_N_VID) {
-> +		ret = fi->vlan_4k_read(priv, vid, &vlan4k);
-> +		if (ret)
-> +			goto rollback;
-> +		if (!vlan4k.member || vlan4k.ivl_en == want_ivl)
-> +			continue;
-> +
-> +		vlan4k.ivl_en = want_ivl;
-> +		ret = fi->vlan_4k_write(priv, &vlan4k);
-> +		if (ret)
-> +			goto rollback;
-> +	}
-> +
-> +	dsa_switch_for_each_user_port(dp, ds)
-> +		rtl83xx_port_fast_age(ds, dp->index);
-> +
-> +	return 0;
-> +
-> +rollback:
-> +	/* Best effort: restore IVL_EN on the entries rewritten so far (without
-> +	 * flushing L2 entries). IVL_EN is switch-wide, so before the scan
-> +	 * every entry in use had the old value (!want_ivl) and every entry
-> +	 * below @failed that now has want_ivl was rewritten above. The entry
-> +	 * that failed is included: its write may have reached the chip before
-> +	 * the error was reported.
+>  	ret = regmap_update_bits(priv->map, RTL8365MB_SDS_MISC_REG,
+> -				 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK |
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK,
+> -				 mode == RTL8365MB_EXT_PORT_MODE_SGMII ?
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_SGMII_MASK :
+> -					 RTL8365MB_SDS_MISC_MAC8_SEL_HSGMII_MASK);
+> +				 misc_mask, misc_val);
+>  	if (ret)
+>  		return ret;
+>  
+> -	val = mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
+> -	ret = regmap_update_bits(priv->map,
+> -				 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
+> -				 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
+> -				 val);
+> -	if (ret)
+> -		return ret;
+> +	/* On family D, SDS_MISC configures the SerDes mode directly; id (1)
+> +	 * refers to RGMII port 7 on RTL8367S-VB and must not be overwritten.
 > +	 */
-> +	failed = vid + 1;
-> +	for_each_set_bit(vid, priv->vlan_4k_used, failed) {
-> +		if (fi->vlan_4k_read(priv, vid, &vlan4k))
-> +			continue;
-> +		if (!vlan4k.member || vlan4k.ivl_en != want_ivl)
-> +			continue;
-> +		vlan4k.ivl_en = !want_ivl;
-> +		fi->vlan_4k_write(priv, &vlan4k);
+> +	if (!is_d) {
+> +		val = sds_mode << RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_OFFSET(id);
+> +		ret = regmap_update_bits(priv->map,
+> +					 RTL8365MB_DIGITAL_INTERFACE_SELECT_REG(id),
+> +					 RTL8365MB_DIGITAL_INTERFACE_SELECT_MODE_MASK(id),
+> +					 val);
+> +		if (ret)
+> +			return ret;
 > +	}
-> +	return ret;
-> +}
 
-[Severity: Low]
-What happens if a read or write fails inside this rollback loop? The
-result of fi->vlan_4k_write() is ignored, and an entry whose read fails
-is skipped. Either way, that VID can keep the new IVL_EN value.
+[Severity: Medium]
+On family D, rtl8365mb_pcs_config() now skips the whole
+DIGITAL_INTERFACE_SELECT update. Should it write the EXT0 field instead?
 
-The error is then returned up this path:
+The RTL8367S-VB chip entry describes the SerDes as extint id 0:
 
-rtl8365mb_port_vlan_filtering()
-    rtl8365mb_d_vlan_4k_refresh_ivl()
-        rtl8365mb_d_vlan_4k_set_ivl()
+    { 6, 0, PHY_INTF(SGMII) | PHY_INTF(HSGMII) },
 
-DSA keeps the old vlan_filtering state, so rtl8365mb_d_want_ivl()
-reports the old policy while that VID uses the new learning key. The
-rollback path also does no flush, so dynamic entries learned under the
-temporary key stay in the LUT.
+That is the EXT0 field, bits 3:0 of RTL8365MB_DIGITAL_INTERFACE_SELECT_REG0
+(0x1305). Nothing on the family D path writes that field in SGMII or
+2500base-x mode.
 
-This needs a second management bus error during the rollback, and it
-seems to correct itself:
+The reason given for skipping is that id 1 is the RGMII port 7. That
+argues for writing id 0 rather than skipping the write altogether.
 
-- rtl8365mb_vlan_4k_port_set() recomputes ivl_en on the next membership
-  change for that VID.
-- The next real flip skips entries already at the target value and
-  flushes all user ports.
-- The stale learned entries age out.
+Family C sets up this register in two places: the init jam writes
+{ 0x1305, 0xC000 }, and pcs_config() writes the SerDes mode into EXT1.
+Family D has no init jam table. The register is still used on family D,
+because rtl8365mb_ext_config_rgmii() writes the EXT1 field for RGMII on
+port 7.
 
-The code comment and the commit message also call this best effort.
+Suppose the EXT0 power-on or strap default on some board is not a SerDes
+mode. Could MAC6 then fail to connect to the SerDes and the CPU link stay
+down, even though SDS_MISC has MAC6_SEL_SDS0 and the mode field set?
 
-Would it make sense to at least log a per-VID rollback failure here, so
-that a diverging entry is visible?
-
-> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.h b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-> index 009b12777505c..f6230eb931ef1 100644
-> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
-
-[ ... ]
-
-> @@ -43,4 +47,9 @@ int rtl8365mb_vlan_4k_port_del(struct dsa_switch *ds, int port,
->  int rtl8365mb_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
->  				 struct netlink_ext_ack *extack);
->  int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
-> +
-> +bool rtl8365mb_d_want_ivl(struct dsa_switch *ds, int port, bool filtering);
-> +int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl);
-
-[Severity: Low]
 The commit message says:
 
-    The rewrite itself is a separate function,
-    rtl8365mb_d_vlan_4k_set_ivl(), so that an error path can do a best-effort
-    restore of the previous IVL_EN values (only the internal rollback loop
-    skips flushing L2 entries).
+    The EXT0 field of that
+    register keeps its reset or bootloader value.
 
-Is this accurate? The only caller of rtl8365mb_d_vlan_4k_set_ivl() is
-rtl8365mb_d_vlan_4k_refresh_ivl() in rtl8365mb_vlan.c. The only restore
-is the rollback loop inside rtl8365mb_d_vlan_4k_set_ivl() itself.
+Can a bootloader value survive here? rtl8365mb_setup() calls
+rtl8365mb_reset_chip() before any PCS configuration:
 
-Neither error path in rtl8365mb_port_vlan_filtering() calls it: not the
-undo_egress_mode path added here, and not the undo_pbfid path added
-later in the series.
+    priv->write_reg_noack(priv, RTL8365MB_CHIP_RESET_REG,
+                          FIELD_PREP(RTL8365MB_CHIP_RESET_HW_MASK, 1));
+    ...
+    return regmap_read_poll_timeout(priv->map, RTL8365MB_CHIP_RESET_REG, val,
+                                    !(val & RTL8365MB_CHIP_RESET_HW_MASK),
+                                    20000, 1e6);
 
-Neither rtl8365mb_d_vlan_4k_set_ivl() nor rtl8365mb_d_want_ivl() is used
-outside rtl8365mb_vlan.c anywhere in the series. Could they be made
-static and removed from this header? Otherwise, could the commit message
-be updated to match the code?
+That is a full hardware reset, so it looks like EXT0 will always hold its
+power-on or strap default when rtl8365mb_pcs_config() runs.
 
-> +int rtl8365mb_d_vlan_4k_refresh_ivl(struct dsa_switch *ds, int port,
-> +				    bool filtering);
->  #endif /* _REALTEK_RTL8365MB_VLAN_H */
+The commit message also says it was not verified whether the vendor
+RTL8367D sequence programs this field. The new source comment, however,
+says that SDS_MISC configures the SerDes mode directly, as if that were
+established. It also does not mention that EXT0 is left unprogrammed.
+Could the comment say both of those things, so it matches the commit
+message?
+
+This code is unchanged at the end of the series. The RTL8367S-VB chip
+entry makes this path reachable, and no later patch in the series
+programs EXT0.
+
+>  
+>  	/* Take the SerDes out of reset. The vendor driver does this only
+>  	 * after the SerDes mux and the interface mode are configured.
+>  	 */
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/1383a67b-15e4-4c76-8bbf-65d3cbfa1fc1%40yahoo.com
