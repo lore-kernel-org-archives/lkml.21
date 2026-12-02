@@ -1,191 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796187455;
-	b=bte8eySQrVIyOLHW3IZnpt7bZRtUOlvxmWjevidfuiZotSB708IY+3gURWoQRBfi4bHm
-	 znZQPAdAFJCP5offCU7HMF0VTeXpmACHD3jjV3c2Mf7aAYkceL0eehTfNbpB5NxkFJzFe
-	 W8/a35joAe1ehevRrR2GM9JWfRKmaOcU8swAXQd7yNgGYtx/gz2Edo8Q2E8PJ/OeXLlJI
-	 kQcM4NOz0rGmOJ17UsadaEHe2qOgzP0kwOGfvFdL8c8rAinuq7hZWSJoITyEtZ5a2sKby
-	 O909lhc+YcYOei732AmxZJjmuNF9XAQXclAmjpn8pEOWsLctYKUUCcb4x9UcXrp3Cug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796187455;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=PbBMHZW9AAmwJbvwZzI+aYWf5z5o9abIcKSssz38u4o=;
-	b=nsOyETJpeZnLfAm+Vjjh3O1c+9ETbB1jNZI8vJYFW0DNewcKdb7PzTIGakUZ2L9jgxCq
-	 XKJ/I700eMLj+OmZ2OnvKIbvU9tQHWPXUMiltcQuvwGyXQKtZREM8y+aZDbPxqmTPZ86O
-	 /H7r6IGcmoXnCWrQ7+hEitJdgP8KhotC1wWDQsj8ENLtbLPjkLRIZ1HWQscjNH45xFtDj
-	 O41HlhqSrka8ounyfV1A7yACLWwRz9v3ps7HDj+znDVKSUw8wQ9yNV/1pEBKuZNIS6G2L
-	 zjII0+t6ZP1YiVDPJH1QMJCMCUlpldfobBhp0kxF+1t+AisfJHPDCLDpkcQ++hX4gaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="YVLFy/ER";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.19
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.180
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796187519;
+	b=oKg5s8eOBtKyDQP1FqQBR7jn+FbT1R8JwUPb9Hyy6YJtMIbbq5j1QESRHsfDCzj8Mm7d
+	 0va9ENaJlid96JFRJE35v905Eouo0pUJ52+60bfrDz56GpIhtkQ/N2hcIvQyURd2N+7n2
+	 cMLX5TQEy1acOKFxJ+jOWieX7v/ViGZlReIq9hqs8GNYQOV1A1DG3aKKp8J8iOv5/sEJc
+	 FEHyFU+7TUXgadvmrFJrLCywHwsZ4UtNwvKMu4MnlKdkuZPkOYDrHYrs5falBR5lRW/qQ
+	 m/6MeSk0vvhbzyktIJHBDhKGd+FFHKUZyrnLxM07EUJdldLUN0HG9mHcHd2VFMpGY9Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187519;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=R6TiXRYGSokOf1d8SuL5f+FfDbNr1phzvVHJmxi53is=;
+	b=AXg0jK6fYlqFKwITeiOnt+S6bbBm86bq0vY9Z/N1pq7e2r2CLSSJZhhK3Tc430PuErKv
+	 lDSFi0274IKoRaE1X5ZpcvlpmaSxlQDzdjAbksaVlguFndmhvrqU5JUQP6TCK42smIcac
+	 qr79lyF2dUOc+N948vhmcCJkLMm8hNcbjfmtSTRIRa1AjQdMA/P9xnAvzclOtC1GS8zMq
+	 CZ7wU4vnjXc+rWmU8fVsiGoZhnMVkFrRvEGF2Gs58h9t9droI6v1YNYhPEJTO1np6im3Y
+	 hWVSeIXvsk18GeqdaVsgSGILHKUpgPft0nnYA/LEmRwvURxtBbXyZXRBogaaeQhfewQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="XJwua/IE";
+	arc=none smtp.remote-ip=209.85.210.180
+Received: from mail-pf1-f180.google.com (mail-pf1-f180.google.com [209.85.210.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42796606A325;
-	Wed,  2 Dec 2026 04:57:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42796606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55D66606A32A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:58:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55D66606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YVLFy/ER
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XJwua/IE
+Received: by mail-pf1-f180.google.com with SMTP id d2e1a72fcca58-8b904d10882so5228512b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:58:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796187455; x=1827723455;
-  h=from:to:cc:subject:date:message-id:references:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=PbBMHZW9AAmwJbvwZzI+aYWf5z5o9abIcKSssz38u4o=;
-  b=YVLFy/ERJPyfkqOo/O+s0YM6U4+La3u9Pj8nXPCvnXw5keuTL1nJaAwR
-   FE2Rk1EEokswisosYJG8jCvbyetVP1BOpebeDBZ92Rkh0duxgtg/sNVI7
-   Z70hG3ESMYqfYaEzf/77rvZKk6uXLVSk+N4SKtECYWoKH44JFIbIn4aHx
-   dbdpB6gbr/M7sJfNTtKQjj11UnD8Y+Gi7J24n0nmOu/Rxe3UgjiX0frAd
-   Mx+p/FRCTBXuNFhKM3jb/SXC73CJ+q+5eLIhlGyxMY00u0rjhjz/gk8TC
-   /p3Ige3uWOpCNy1rH6GxgUSXv/fGDitwvqpPPbo5F/cyOSIKQpWAVjLcI
-   A==;
-X-CSE-ConnectionGUID: ZzOR2QFhSSCChwW+dyH+Wg==
-X-CSE-MsgGUID: ULrSd21sRhWxkQtuMtp+IQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5108666"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5108666"
-Received: from orviesa005.jf.intel.com ([10.64.159.145])
-  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:57:35 -0800
-X-CSE-ConnectionGUID: 5YcIemHkQjur5wIpr49Tmg==
-X-CSE-MsgGUID: Q0lm1/aXQqGMwbqSXL9Whg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13248555"
-Received: from orsmsx902.amr.corp.intel.com ([10.22.229.24])
-  by orviesa005.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:57:35 -0800
-Received: from ORSMSX903.amr.corp.intel.com (10.22.229.25) by
- ORSMSX902.amr.corp.intel.com (10.22.229.24) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 20:57:34 -0800
-Received: from ORSEDG903.ED.cps.intel.com (10.7.248.13) by
- ORSMSX903.amr.corp.intel.com (10.22.229.25) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 20:57:34 -0800
-Received: from PH0PR06CU001.outbound.protection.outlook.com (40.107.208.45) by
- edgegateway.intel.com (134.134.137.113) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 20:57:33 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=YR0hOztAVoulnEtBaXtUT7M9JT7qVEcFOrev4yiHWfKaOOkK7Mw0IYH4SwlQHyjiRUzrubQeccJ6VOI1YE7WkqJ6pxWQZXwPGPR5PzTJJ32PLR5AEubNLAss888kH3HfVdpuJsPhRJsC4Xb3NM6m1pUJLIMh5ZusnmZsZt4zEwuYLnaUuMvj5fT4M/SsegADcGpimyNVjLk+PWltRaNvHTU2axrZs0B1ZJCpC3xOE+i7VbZWGXcgT/iAYhSOn6X/FhlLa8cQTGY6kzmI+D/Aoenfp1dz1LJbXoqLprQ+YwtX6tCMiFmOoMf9KbQuSX+fepnH0FcZKgPSS7I+9zimKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=PbBMHZW9AAmwJbvwZzI+aYWf5z5o9abIcKSssz38u4o=;
- b=mX95sdJI8uA1zq4jWwuioDrTuMZLz8mmf6WZSA1X7b2HAyKopXMJHfTeEnlx0EUgfzmC6FJWyPKVFIWn9HVLfOX7+fh0qWtuzNKNt3c1+UL2syJ6yKNuXe/Rv7nCtCKWovzkT2VOa9QId/Gnsd4ecQKFhxSwp/tDcBHHu+ss8pszWlvJiKQ47jY6EaW11q0M2BX140RAj7Qon6cpWf+T8MWW9EGffdnG1aCNYyAgYessJw6UEhuNF7t/uzAmauvu2yKZnJqdovhrCV/YJLEGarXxOvGR556tRYI4fFy37kfH2rWlNW8QwGD4iSb8wUiK34uqmCoyoYn6ZA84oR2PpA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com (2603:10b6:303:9e::22)
- by DM4PR11MB7373.namprd11.prod.outlook.com (2603:10b6:8:103::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 04:57:29 +0000
-Received: from CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225]) by CO1PR11MB4835.namprd11.prod.outlook.com
- ([fe80::d051:d948:c209:9225%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 04:57:28 +0000
-From: "Tian, Kevin" <kevin.tian@intel.com>
-To: Baolu Lu <baolu.lu@linux.intel.com>, "iommu@lists.linux.dev"
-	<iommu@lists.linux.dev>, "x86@kernel.org" <x86@kernel.org>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>
-CC: Jason Gunthorpe <jgg@ziepe.ca>, Kiryl Shutsemau <kas@kernel.org>,
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "yilun.xu@linux.intel.com"
-	<yilun.xu@linux.intel.com>, "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao"
-	<chao.gao@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH v3 5/9] iommu/vt-d: Block GCMD and ECMD while acquired by
- the TDX module
-Thread-Topic: [PATCH v3 5/9] iommu/vt-d: Block GCMD and ECMD while acquired by
- the TDX module
-Thread-Index: AQHdcmB728lL8xYlGkiyC7/RvXQScLc+Nr1wgAF7IwCACZu6oA==
-Date: Wed, 2 Dec 2026 04:57:28 +0000
-Message-ID: <CO1PR11MB483588F92DB2862C80F2311B8C4C2@CO1PR11MB4835.namprd11.prod.outlook.com>
-References: <20261112043054.2664857-1-baolu.lu@linux.intel.com>
- <20261112043054.2664857-6-baolu.lu@linux.intel.com>
- <CO1PR11MB4835F23CDAD5127487B5978B8C432@CO1PR11MB4835.namprd11.prod.outlook.com>
- <c1e39b60-c748-488b-ad2b-f94bf71e2441@linux.intel.com>
-In-Reply-To: <c1e39b60-c748-488b-ad2b-f94bf71e2441@linux.intel.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: CO1PR11MB4835:EE_|DM4PR11MB7373:EE_
-x-ms-office365-filtering-correlation-id: 01f8dc55-1dc9-4467-243c-08df5030c416
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam: BCL:0;ARA:13230040|376014|7416014|1800799024|23010399003|366016|38070700021|10067099003|56012099006|261026140227099003|261022075727099003|261026121527099003|261021121427099003|261022105027099003|261028144727099003|261102123227099003|261009223027099003|261102130727099003|11063799006|22082099003|18002099003|4143699003|3023799007;
-x-microsoft-antispam-message-info: WckE/QTlSOAl06Re/62DvA8NAWaP1XzrxOamSjK4Xh7UY9CytAyEiOJwluuboXHv9CDXkKEEExdpQVgeEDTeA637OqglWX3hWmXc+rzFnS1wSa0Y3jwx4pWuhMmskmCvUxdvywgt2VDnJTCEXqqApXzDEaHLRJ6vr9KJQUGe6plqp9xEDzYDFdcYurHUAUN/JUAtuM+6DKKWeySsKZApoG0pyqohKvynDgrs6wMybVqgJi+D8MHnCr322o9GpbSy5BHXSUdMn4QsDs0Md22JuGLpE9jartgVlR1hIWqUEMju7J4nOH5ENaX09uFK9IQAbRcyrsJSIUtZyJIn75fhJqfKC9uqg+ppMmdQtDoDHYnW1f2cW9MNCSI/8wKDPGhcdQhZTnozszC3elRUhm1Z+2boxOoLB/YFaoPnlWA753/sqvyf2BtnHBuXEHr+fWj2XcpqJjkZRMx+WEjNQ5AR8rQv+mw7bUA0tytAtNBU8fFNExtPbrcjpcE6W4CDe/xolbTncvrRg9arBobNHpcORaVuRHIM0y1zTw6WNAHVtSeCp9EZwZ6va0/ufPq47O0ihTvBZ2njAAblUoqfCHD1QTxpOr7scFPGMGIAAxGV6A7sDtn8fEesFL2EDNNiw9npAY+cVxb0afFIi+quYihg6Dvq0HEavA7/VZeqHvmwuVicIENxZB5A5mfQguDdXorHk0vg0F64kqS6AbHzcOoGhKqcFZ4lqOtyUUg1G5Q2SrY=
-x-forefront-antispam-report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CO1PR11MB4835.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(23010399003)(366016)(38070700021)(10067099003)(56012099006)(261026140227099003)(261022075727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261028144727099003)(261102123227099003)(261009223027099003)(261102130727099003)(11063799006)(22082099003)(18002099003)(4143699003)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0: =?utf-8?B?YXNkUDh3amJhbmFnKzJZUWwvTXhhOHVkRHFobzYyTVNMcE5BM0NBUXRNcGtz?=
- =?utf-8?B?U0s4ME9ta0U5ZktTdkRWNzNHTjZTcVQ5dFVjYWJnaWZtbUdrdHdsVGFTT0da?=
- =?utf-8?B?UWwwVzkrVkIyQzdXdEZxOTNHMVFKYlVWREJVbFU1djNwcTFNSHZIVEh6V2kx?=
- =?utf-8?B?YjhlcXpKb09XWlBEV3J1b01TcGVkTndXS3JKS1NqOUpITWRYa3Bkbmtzbllp?=
- =?utf-8?B?c0trdkpaRGZjMGo0UVk3d1VidlhBNUkvZDYzaE9WMWdNN1Fwa3R1b1lWeHp1?=
- =?utf-8?B?VnlMNjdFekhQaTBzdFFJbWpEU29veTJ6YlJVbjVSWW9XUkNsREY3bUQ3SXRU?=
- =?utf-8?B?R0dIUXBVZGk1SzEvSExoZnAxajl4bnhqWFFiZkFVY0lCYTNNb01qdnJrRGlQ?=
- =?utf-8?B?Tm5nSXRibFk0akNGb2Vsc0xVb3hFRVlSUGRvUWhmaUQ4cUZ5OWFMZnJyeHBx?=
- =?utf-8?B?UkFqVkNoME0va2grVHh0Zzk0SGM1bU9CVGtMb0dENlM3WjVZUmY3S2g0L1BT?=
- =?utf-8?B?c05mWE84VzZUOUFOTk9HcGxtVEU3bllQaVdyMWZJODRPejd1eSttT1YvYk45?=
- =?utf-8?B?cUx4Qnh6cnV2b3hhMFExTUxQY2FGaS9tOCtldEJKTnNpbjBuWUJsOXIvUUZE?=
- =?utf-8?B?YStzeGh5aVhpVU1YbFpWbVFsOHBUTDJqSlI4YU9YVmYzbFMvVnVGTFRING5R?=
- =?utf-8?B?dEdmeW4vU1AxMU1CNmNSMlZjMUx1WlFWcWZ1UjJyWndiZlI0bDVmZkZ3ZDhX?=
- =?utf-8?B?TGNQSlhUdmdWQ0JhNXA4dHhlamcwTmdZS09BL05GakJldWNxQzJSQ3JCTWh3?=
- =?utf-8?B?UHQvZC9wcnQ0WnFGbmVKeklKc2tnSWZxcllLL2pORTc5L2EvREc5c0pNMDlz?=
- =?utf-8?B?QWZtUXJaRHNSZmlmUi9qby9aRFYvZHhxSE5SN3hCSTZ1THJsUCtISlhmbjJj?=
- =?utf-8?B?Sk9ENDNYVXdIWjJVQ0dwU1ZBeEl0Tk5yMjFUV0Q3UnNzOFV5MHJFcmYybDl1?=
- =?utf-8?B?S0lhT2lGYnVMb0gwbUtPVVRacmxUR29EUUY0NkVWVUxWZWdWcHF4aDBmZ1JS?=
- =?utf-8?B?THRZVHJUanpYR0RQYk9hWEUxL1dBTHlXa2NqUFZNY0dvci9zcUlOblEvRG84?=
- =?utf-8?B?ZzdxOExWODBRRy9vL1FwRUd6ZkRYMVpuZHRpaVhyWEhFbkIxcFBIalZoK2N5?=
- =?utf-8?B?VU10VW9iemc2cFdkUDF0VU15bmw1b2FhMml2Si9EUWlFMkNDZ21GZmNOandD?=
- =?utf-8?B?N2lDNFhWOXBhTmNPR0ozTmdrYjZDRWhWYmZKZzB0U2dMOUNQeVRiTzBzTUda?=
- =?utf-8?B?UTZmbVY4TU40aFU2Y1E4SGJwRFBVNFgyZG00c3pNSEF2L3gvaFUvYXY3blh5?=
- =?utf-8?B?SUtpV3ZjUjJ3R1JTSUhWNGV6cHdCenRMcXc5ejh1TzMzSWRMTlVwb0dXSXpp?=
- =?utf-8?B?UGV4aG9rU1NPQXk3OUZIUDJQTmJTc3k1OUp3UWlRVU5BclRMei96MlM2YTEv?=
- =?utf-8?B?UXF2aERkME5QQWRWTUdZdG00S0xOZzZib3R4bUFyT01mOHhaenBteVV1TGR5?=
- =?utf-8?B?VWp2c29CWWY1VldadURBdjgwRmc1VzJYVXU5L2d5L1hEdjNCVWF0cHFvdVRI?=
- =?utf-8?B?ciswcHNhbU9Za3U4blcwa2JRVTlnZjdqejFpYWFpREtGYjVpbHJoNlNGRGQ4?=
- =?utf-8?B?dVBIWExhT3lsT21yaDNYTlRQdzU3RWphT294NDgydzBJZFVsVFUrT24wY1ZX?=
- =?utf-8?B?UUh0K2tBNlpuWk80UXlUNnByd2YzR3RlRzVOcEpiWFBaMmRkU2xMeXZSTCtM?=
- =?utf-8?B?ZjFNMWsyc09QZTBtWVVVNmtZT2JRWjcydk1yTFI4akwydjU2enNjaEVFR21R?=
- =?utf-8?B?UXl6bnFMbnJPeHRGUzh4dGYyYWtIWTNoMHEwTG4zdnp5YnBqK3NaN1JOZjVS?=
- =?utf-8?B?Zzd2dnU3SlpZRzJYYi9Lb3BJQmxVcHFiS3hUMEg2VkFqalRBUmRpWmlubllQ?=
- =?utf-8?B?YTVJQkczZklBYW5STklIMlFrZlJKam82RjR4YWVSMFVvSmJvZThZbUJnYmd0?=
- =?utf-8?B?N3JMY2pHTE8xeWpnaXlDajJKVmJQeW0yLzFRTHpINlhjeXcwNERKaitQTXVW?=
- =?utf-8?B?VWFTL2kxSVVpZjF1UjdCaUZZbkMvWGZlbVF1c01FYVJaSDRsR3dweWFUWXhR?=
- =?utf-8?B?SEdjeWJxaURuYm1sQ01hRFVSaURoT0FtcXhNU1pDcXVRcVhjYkJOWGpMQUVM?=
- =?utf-8?B?QmxPdlp0ZUtkc3B3ZGdrbjdWQmhERG1KU1FVRTlMeVRtNUtzQUxwMWh4VHZ1?=
- =?utf-8?B?VHp3bCtDN2RlRkJFdHpyaDA2aGU2REJHbzJzWC93YTFhemF4VUFOdz09?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+        d=gmail.com; s=20260707; t=1796187517; x=1796792317; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=R6TiXRYGSokOf1d8SuL5f+FfDbNr1phzvVHJmxi53is=;
+        b=XJwua/IEi70DSqbWQPjba503zq2brCb8rtKpHCdkkMCivlo8rlCZLjd2BnFuNhv3KT
+         hbVgS2kkNH4V0yZl6+PZ/nQL/2jYks1AygqulLLRaZZJOmAGPzCgFeBNL6vgmRslkXm5
+         UzeYwe2dnypHYHAoiHFEtUhAMVYi0fXkWaxhDjSQtgYITeqW4B4VPT0cOasvjwu0fZ/b
+         0SMOdkFRygAaWe/xY8g7zzMiNSalmcGnIlFqA2YQvJr3u3h/ecJHUb0AaB8fSsnn2MT+
+         3yC3KBhcQtMKplOuDp2SoCkCOAhJdyBYV6771C3VcMswRrllWbJ9ASMnP6r6KM/GXH48
+         zZFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796187517; x=1796792317;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=R6TiXRYGSokOf1d8SuL5f+FfDbNr1phzvVHJmxi53is=;
+        b=smpfrN+Ccbkd5Jl1gwaQ+oJZsWlpWgvk8FaGf9ok9rkw1eBcFvBM9fSCKMCDkSVFuo
+         CMQyPSjbcQnMs3BOpAzF/7gXpfDx1PZPwZq6n63D3ps05OKJp7T1p2p+bH+EsEpQqMH1
+         UZR7ex+o8BtH5/w5oVTh49w5lO/tIKuB9mGpJfPxlVfnzeleaNOrsU6dWhbJ2EnORqWc
+         Ik+fBSvrqLkAnFWiv39lHCKfeWdLgoE1/7denmaDKMZK+uGhXhLdDpYSEe4Ta1RZvqQW
+         tkeA21wz2dntdnbOygGxlKkwNS5gA4yYv16xD8z5eX0KWuS0dw+elw5OExs0QbtfXYdT
+         uwsg==
+X-Forwarded-Encrypted: i=1; AL+hErG6R1dBupgbjojV2jJiqP9dLgkIqOAn9D0QCnhMMXESx5ZWpZKJgLG9cvXDZ8ZA3RxRffJUTN1YZObIQpQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kZJ85cOFFJD7xNqQ+RmwY/CsS1u7wXmuRq6yu6ckc0BRcKs03
+	GJ3X8OuPXOkZbJYhjD6fWhd3HWvWN6aZW45Lz1kbG54bHI+PjkADFIqgKZFJ1Q0Xx3I=
+X-Gm-Gg: AZFdTZef17H2Y9PuKsSUM04cSOQKVvgja1zqABGlaqcAIYLkzdNy4ABdOVA60lpo/rZ
+	VHMTPHoZxpvaUG5xqou34VRxREwQRxS/FmDSInL+2CmM2TCflBLG51pUC4+Qf/vvK347YgqIVrm
+	ZALunRummhfQJSwM8gLoLEodf0gZ7F6eHm+xjCw3GLrabRj7U1GKooS9ndt417Z0pE6/648sVi+
+	2Q/vd1kS5PSOHpaxpZbBnt4t7XPXbQT/7xIn3CWS4Y4vCK4CF5rBTYEyeTK8CN92NuJmVKhQe5m
+	uo3t/Q/W8IYZbOUCOYWDCO++p2J0gD7UXeOn6m4pgAAanSH4g3NaZ5R7SdIngtd20joZVJYZpxa
+	xxnlbG9nv0uQbHXBFoox6vqyDO0BkLvbHjq8a8TulwIEa4h/Az8DFkwAlM3nBl/WPkaXddmTCZq
+	8d28E6bzgeQeU59UObshKIMGDKSrkU9byr6+/TjFEfBHn9VRa71scyw19I+crLsc/578LybWB6S
+	BKD1bR1TRnxDaj0Ls/tEA+gP42plal3uP8MhpOojPJSSkN4mEycaxRseVvVrOYg8yXhuaoG1+Ac
+	PDwSi6J5tMg3ZZhbRSOTqqhBcQ==
+X-Received: by 2002:a05:6a20:ce1e:b0:408:5b82:aef7 with SMTP id adf61e73a8af0-4085b82b04cmr18529417637.2.1796187517269;
+        Tue, 01 Dec 2026 20:58:37 -0800 (PST)
+Received: from localhost ([2001:19f0:8000:4ce8:5400:7ff:fe0e:e6b2])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6cfebdbasm21125128a12.13.2026.12.01.20.58.36
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 20:58:36 -0800 (PST)
+Date: Wed, 2 Dec 2026 12:58:32 +0800
+From: Inochi Amaoto <inochiama@gmail.com>
+To: Hiago De Franco <hfranco@baylibre.com>, 
+	Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>
+Cc: Chen Wang <unicorn_wang@outlook.com>, linux-pwm@vger.kernel.org, 
+	devicetree@vger.kernel.org, sophgo@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v2 2/3] pwm: sophgo-sg2042: add support for CV1800B
+Message-ID: <aw-j3Bm7XOnikV82@inochi.infowork>
+References: <20261201-milkv-duo-pwm-v2-0-8878b93f0db9@baylibre.com>
+ <20261201-milkv-duo-pwm-v2-2-8878b93f0db9@baylibre.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -195,112 +103,338 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked: eg53Q8oy+dDlSC60WpBmU57tVSlr7Ti5CMDRwNR7DVnOaEj/xA+ctk0p0KVnb03aCJMxBsfqJI/72PhZLJFa+sj3E6Re0h3Rbtu3/YeHriJuZE3iXCl9Z3lJoVnXzkwHfxjSv1d3hwLxB29Trjpp2IKRBi2MlZvM/fu+tuwghIKbKOi8slyBJAzwyUkIrEpONgdAlqQ5aPI/Y6nY2JeRp1dqkQaJjpGzTKwNMDa3HY9EysQlkURV44JAIfHciVf4PcuE47laxITEBpwqEkqPS9vg6Wh2F7L1H+i5KN6jjMMAfjZs6DwYqdIGX+r1u4+71WOj5eaX6rKLKN2FvDav8A==
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: CO1PR11MB4835.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 01f8dc55-1dc9-4467-243c-08df5030c416
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 04:57:28.8047
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: H8Vy3sS92gjuuRkEf+483HZ/mud0s+1oxnOYMiVk+GfzEe/xEAiovMenD7dZuaRQGlTd1WUWQ9gPZ7vEVXVKnw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DM4PR11MB7373
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-milkv-duo-pwm-v2-2-8878b93f0db9@baylibre.com>
 
-PiBGcm9tOiBCYW9sdSBMdSA8YmFvbHUubHVAbGludXguaW50ZWwuY29tPg0KPiBTZW50OiBUaHVy
-c2RheSwgTm92ZW1iZXIgMjYsIDIwMjYgMTA6MTEgQU0NCj4gDQo+IE9uIDExLzI1LzIwMjYgMTE6
-NDkgQU0sIFRpYW4sIEtldmluIHdyb3RlOg0KPiA+PiBGcm9tOiBMdSBCYW9sdSA8YmFvbHUubHVA
-bGludXguaW50ZWwuY29tPg0KPiA+PiBTZW50OiBUaHVyc2RheSwgTm92ZW1iZXIgMTIsIDIwMjYg
-MTI6MzEgUE0NCj4gPj4NCj4gPj4gKwkgKiBjb250ZXh0IChlLmcuIHBlcmYgcG11OjpzdGFydC9z
-dG9wKSwgc28gZG9uJ3Qgc2xlZXA7IGp1c3QgcmVqZWN0DQo+ID4+ICsJICogdGhlIHJlcXVlc3Qu
-DQo+ID4+ICsJICovDQo+ID4+ICsJaWYgKGlvbW11LT50ZHhjX2FjcXVpcmVkKSB7DQo+ID4+ICsJ
-CXJldCA9IC1FQlVTWTsNCj4gPj4gKwkJZ290byBlcnI7DQo+ID4+ICsJfQ0KPiA+PiArDQo+ID4N
-Cj4gPiBpb21tdV9wbXVfc3RvcCgpIGRvZXNuJ3QgY2hlY2sgdGhlIHJldHVybiB2YWx1ZSBvZiB0
-aGlzLiBJdCdzIGEgdm9pZA0KPiA+IGZ1bmN0aW9uLiBTbyByZXR1cm5pbmcgZXJyb3IgaGVyZSBz
-dGlsbCBicmVha3MgdGhlIHBlcmYgZmVhdHVyZS4NCj4gPg0KPiA+IHdlIG1heSBuZWVkIGEgd2F5
-IHRvIGRpc2FibGUgaW9tbXUgcGVyZiBjb21wbGV0ZWx5IGluIHRoZSBhY3F1aXJlDQo+ID4gZnVu
-Y3Rpb24uDQo+IA0KPiBHb29kIGNhdGNoLiBSZXR1cm5pbmcgYW4gZXJyb3IgdGhlcmUgbGVhdmVz
-IGV2ZW50cyB0aGF0IGxvb2sgbGlrZQ0KPiB0aGV5J3JlIHJ1bm5pbmcgYnV0IG5ldmVyIGNvdW50
-LCBvciB0aGF0IGNhbid0IGJlIHN0b3BwZWQuDQo+IA0KPiBJJ2xsIG1ha2UgcGVyZiBldmVudHMg
-YW5kIFREWCBtb2RlIG11dHVhbGx5IGV4Y2x1c2l2ZSBpbnN0ZWFkOg0KPiANCj4gLSBUaGUgaW9t
-bXUgcG11IGNvdW50cyBpdHMgbGl2ZSBldmVudHMgdW5kZXIgcmVnaXN0ZXJfbG9jay4NCj4gLSBl
-dmVudF9pbml0KCkgZmFpbHMgd2l0aCAtRUJVU1kgd2hpbGUgdGhlIElPTU1VIGlzIGFjcXVpcmVk
-Lg0KPiAtIGFjcXVpcmUoKSBmYWlscyB3aXRoIC1FQlVTWSB3aGlsZSBhbnkgZXZlbnQgZXhpc3Rz
-Lg0KPiANCj4gU29tZXRoaW5nIGxpa2UgdGhlIGZvbGxvd2luZyhjb21waWxlZCBidXQgbm90IHRl
-c3RlZCkuIERvZXMgdGhpcyB3b3JrDQo+IGZvciB5b3U/DQoNCndlIGNvdWxkIHNpbXBseSB1bnJl
-Z2lzdGVyIGlvbW11IHBtdSBhdCBhY3F1aXNpdGlvbiB0aW1lPyB0aGF0IG1ha2VzDQp0aGUgZW50
-aXJlIGNhcGFiaWxpdHkgZGlzYXBwZWFyZWQgd2hlbiB0ZHggaXMgYWNxdWlyZWQsIGNsZWFyZXIg
-dGhhbiANCnByZXNlbnRpbmcgYSBjYXBhYmlsaXR5IHcvbyBhbnkgdXNhYmxlIGNvdW50ZXJzLi4u
-DQoNCj4gDQo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2lvbW11L2ludGVsL2lvbW11LmggYi9kcml2
-ZXJzL2lvbW11L2ludGVsL2lvbW11LmgNCj4gaW5kZXggMWJiZmIxYjZmOTA1Li4wOTQ1ZTYzYzkw
-MWEgMTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMvaW9tbXUvaW50ZWwvaW9tbXUuaA0KPiArKysgYi9k
-cml2ZXJzL2lvbW11L2ludGVsL2lvbW11LmgNCj4gQEAgLTY3NCw2ICs2NzQsNyBAQCBzdHJ1Y3Qg
-aW9tbXVfcG11IHsNCj4gICAJc3RydWN0IHBtdQkJcG11Ow0KPiAgIAlERUNMQVJFX0JJVE1BUCh1
-c2VkX21hc2ssIElPTU1VX1BNVV9JRFhfTUFYKTsNCj4gICAJc3RydWN0IHBlcmZfZXZlbnQJKmV2
-ZW50X2xpc3RbSU9NTVVfUE1VX0lEWF9NQVhdOw0KPiArCXVuc2lnbmVkIGludAkJbnJfZXZlbnRz
-OwkvKiBQcm90ZWN0ZWQgYnkgaW9tbXUtDQo+ID5yZWdpc3Rlcl9sb2NrICovDQo+ICAgCXVuc2ln
-bmVkIGNoYXIJCWlycV9uYW1lWzE2XTsNCj4gICB9Ow0KPiANCj4gZGlmZiAtLWdpdCBhL2RyaXZl
-cnMvaW9tbXUvaW50ZWwvZG1hci5jIGIvZHJpdmVycy9pb21tdS9pbnRlbC9kbWFyLmMNCj4gaW5k
-ZXggZjBhYzhjNDMzMTk4Li4xYWUyNzE5OGI5OTkgMTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMvaW9t
-bXUvaW50ZWwvZG1hci5jDQo+ICsrKyBiL2RyaXZlcnMvaW9tbXUvaW50ZWwvZG1hci5jDQo+IEBA
-IC0yNTg4LDEwICsyNTg4LDE1IEBAIHN0YXRpYyB2b2lkIGRtYXJfdGR4Y191bnJlc2VydmVfZGlk
-KHN0cnVjdA0KPiBpbnRlbF9pb21tdSAqaW9tbXUpDQo+ICAgfQ0KPiANCj4gICAvKiBHQ01EIGFu
-ZCBFQ01EIHdyaXRlcnMgY29tcGxldGUgdW5kZXIgcmVnaXN0ZXJfbG9jaywgc28gbm9uZSBpcyBp
-bg0KPiBmbGlnaHQuICovDQo+IC1zdGF0aWMgdm9pZCBkbWFyX3RkeGNfc2V0X2FjcXVpcmVkKHN0
-cnVjdCBpbnRlbF9pb21tdSAqaW9tbXUsIGJvb2wNCj4gYWNxdWlyZWQpDQo+ICtzdGF0aWMgaW50
-IGRtYXJfdGR4Y19zZXRfYWNxdWlyZWQoc3RydWN0IGludGVsX2lvbW11ICppb21tdSwgYm9vbA0K
-PiBhY3F1aXJlZCkNCj4gICB7DQo+ICAgCWd1YXJkKHJhd19zcGlubG9ja19pcnFzYXZlKSgmaW9t
-bXUtPnJlZ2lzdGVyX2xvY2spOw0KPiArCS8qIFBlcmYgaXNzdWVzIGVuaGFuY2VkIGNvbW1hbmRz
-IGF0IHJ1bnRpbWUgYW5kIGNhbid0IGhhbmRsZQ0KPiBmYWlsdXJlLiAqLw0KPiArCWlmIChhY3F1
-aXJlZCAmJiBpb21tdS0+cG11ICYmIGlvbW11LT5wbXUtPm5yX2V2ZW50cykNCj4gKwkJcmV0dXJu
-IC1FQlVTWTsNCj4gKw0KPiAgIAlpb21tdS0+dGR4X2FjcXVpcmVkID0gYWNxdWlyZWQ7DQo+ICsJ
-cmV0dXJuIDA7DQo+ICAgfQ0KPiANCj4gICBzdGF0aWMgc3RydWN0IGRtYXJfZHJoZF91bml0ICpk
-bWFyX3RkeGNfZmluZF9kcmhkKHN0cnVjdCBwY2lfZGV2ICpwZGV2KQ0KPiBAQCAtMjY3Nyw5ICsy
-NjgyLDExIEBAIGludCBkbWFyX3RkeF9hY3F1aXJlKHN0cnVjdCBwY2lfZGV2ICpwZGV2KQ0KPiAg
-IAlpZiAocmV0KQ0KPiAgIAkJcmV0dXJuIHJldDsNCj4gDQo+IC0JZG1hcl90ZHhjX3NldF9hY3F1
-aXJlZChpb21tdSwgdHJ1ZSk7DQo+ICsJcmV0ID0gZG1hcl90ZHhjX3NldF9hY3F1aXJlZChpb21t
-dSwgdHJ1ZSk7DQo+ICsJaWYgKHJldCkNCj4gKwkJZG1hcl90ZHhjX3VucmVzZXJ2ZV9kaWQoaW9t
-bXUpOw0KPiANCj4gLQlyZXR1cm4gMDsNCj4gKwlyZXR1cm4gcmV0Ow0KPiAgIH0NCj4gICBFWFBP
-UlRfU1lNQk9MX0ZPUl9NT0RVTEVTKGRtYXJfdGR4X2FjcXVpcmUsICJ0ZHgtaG9zdCIpOw0KPiAN
-Cj4gZGlmZiAtLWdpdCBhL2RyaXZlcnMvaW9tbXUvaW50ZWwvaW9tbXUuYyBiL2RyaXZlcnMvaW9t
-bXUvaW50ZWwvaW9tbXUuYw0KPiBpbmRleCA2ZGJiNDIxZDgwOTkuLmM4MTBiNDc3NmZkNyAxMDA2
-NDQNCj4gLS0tIGEvZHJpdmVycy9pb21tdS9pbnRlbC9pb21tdS5jDQo+ICsrKyBiL2RyaXZlcnMv
-aW9tbXUvaW50ZWwvaW9tbXUuYw0KPiBAQCAtNDM1OCwxMiArNDM1OCw4IEBAIGludCBlY21kX3N1
-Ym1pdF9zeW5jKHN0cnVjdCBpbnRlbF9pb21tdQ0KPiAqaW9tbXUsDQo+IHU4IGVjbWQsIHU2NCBv
-YSwgdTY0IG9iKQ0KPiANCj4gICAJcmF3X3NwaW5fbG9ja19pcnFzYXZlKCZpb21tdS0+cmVnaXN0
-ZXJfbG9jaywgZmxhZ3MpOw0KPiANCj4gLQkvKg0KPiAtCSAqIFRoZSBURFggbW9kdWxlIG93bnMg
-dGhpcyBJT01NVS4gVGhpcyBtYXkgYmUgY2FsbGVkIGZyb20NCj4gYXRvbWljDQo+IC0JICogY29u
-dGV4dCAoZS5nLiBwZXJmIHBtdTo6c3RhcnQvc3RvcCksIHNvIGRvbid0IHNsZWVwOyBqdXN0IHJl
-amVjdA0KPiAtCSAqIHRoZSByZXF1ZXN0Lg0KPiAtCSAqLw0KPiAtCWlmIChpb21tdS0+dGR4X2Fj
-cXVpcmVkKSB7DQo+ICsJLyogUGVyZiwgdGhlIG9ubHkgY2FsbGVyLCBpcyBrZXB0IG9mZiBJT01N
-VXMgYWNxdWlyZWQgZm9yIFREWCBtb2RlLiAqLw0KPiArCWlmIChXQVJOX09OX09OQ0UoaW9tbXUt
-PnRkeF9hY3F1aXJlZCkpIHsNCj4gICAJCXJldCA9IC1FQlVTWTsNCj4gICAJCWdvdG8gZXJyOw0K
-PiAgIAl9DQo+IGRpZmYgLS1naXQgYS9kcml2ZXJzL2lvbW11L2ludGVsL3BlcmZtb24uYyBiL2Ry
-aXZlcnMvaW9tbXUvaW50ZWwvcGVyZm1vbi5jDQo+IGluZGV4IGU0MGVkMjUzZWFhOS4uZTRkZjFh
-ZWU0ZmNkIDEwMDY0NA0KPiAtLS0gYS9kcml2ZXJzL2lvbW11L2ludGVsL3BlcmZtb24uYw0KPiAr
-KysgYi9kcml2ZXJzL2lvbW11L2ludGVsL3BlcmZtb24uYw0KPiBAQCAtMjc2LDkgKzI3NiwxOSBA
-QCBzdGF0aWMgaW50IGlvbW11X3BtdV92YWxpZGF0ZV9ncm91cChzdHJ1Y3QNCj4gcGVyZl9ldmVu
-dCAqZXZlbnQpDQo+ICAgCXJldHVybiAwOw0KPiAgIH0NCj4gDQo+ICtzdGF0aWMgdm9pZCBpb21t
-dV9wbXVfZXZlbnRfZGVzdHJveShzdHJ1Y3QgcGVyZl9ldmVudCAqZXZlbnQpDQo+ICt7DQo+ICsJ
-c3RydWN0IGlvbW11X3BtdSAqaW9tbXVfcG11ID0gaW9tbXVfZXZlbnRfdG9fcG11KGV2ZW50KTsN
-Cj4gKw0KPiArCWd1YXJkKHJhd19zcGlubG9ja19pcnFzYXZlKSgmaW9tbXVfcG11LT5pb21tdS0+
-cmVnaXN0ZXJfbG9jayk7DQo+ICsJaW9tbXVfcG11LT5ucl9ldmVudHMtLTsNCj4gK30NCj4gKw0K
-PiAgIHN0YXRpYyBpbnQgaW9tbXVfcG11X2V2ZW50X2luaXQoc3RydWN0IHBlcmZfZXZlbnQgKmV2
-ZW50KQ0KPiAgIHsNCj4gICAJc3RydWN0IGh3X3BlcmZfZXZlbnQgKmh3YyA9ICZldmVudC0+aHc7
-DQo+ICsJc3RydWN0IGlvbW11X3BtdSAqaW9tbXVfcG11Ow0KPiArCWludCByZXQ7DQo+IA0KPiAg
-IAlpZiAoZXZlbnQtPmF0dHIudHlwZSAhPSBldmVudC0+cG11LT50eXBlKQ0KPiAgIAkJcmV0dXJu
-IC1FTk9FTlQ7DQo+IEBAIC0yOTUsNyArMzA1LDIwIEBAIHN0YXRpYyBpbnQgaW9tbXVfcG11X2V2
-ZW50X2luaXQoc3RydWN0IHBlcmZfZXZlbnQNCj4gKmV2ZW50KQ0KPiANCj4gICAJaHdjLT5jb25m
-aWcgPSBpb21tdV9ldmVudF9jb25maWcoZXZlbnQpOw0KPiANCj4gLQlyZXR1cm4gaW9tbXVfcG11
-X3ZhbGlkYXRlX2dyb3VwKGV2ZW50KTsNCj4gKwlyZXQgPSBpb21tdV9wbXVfdmFsaWRhdGVfZ3Jv
-dXAoZXZlbnQpOw0KPiArCWlmIChyZXQpDQo+ICsJCXJldHVybiByZXQ7DQo+ICsNCj4gKwlpb21t
-dV9wbXUgPSBpb21tdV9ldmVudF90b19wbXUoZXZlbnQpOw0KPiArCWd1YXJkKHJhd19zcGlubG9j
-a19pcnFzYXZlKSgmaW9tbXVfcG11LT5pb21tdS0+cmVnaXN0ZXJfbG9jayk7DQo+ICsJLyogVGhl
-IGVuaGFuY2VkIGNvbW1hbmRzIHRoYXQgcGVyZiByZWxpZXMgb24gYXJlIGJsb2NrZWQgaW4gVERY
-DQo+IG1vZGUuICovDQo+ICsJaWYgKGlvbW11X3BtdS0+aW9tbXUtPnRkeF9hY3F1aXJlZCkNCj4g
-KwkJcmV0dXJuIC1FQlVTWTsNCj4gKw0KPiArCWlvbW11X3BtdS0+bnJfZXZlbnRzKys7DQo+ICsJ
-ZXZlbnQtPmRlc3Ryb3kgPSBpb21tdV9wbXVfZXZlbnRfZGVzdHJveTsNCj4gKw0KPiArCXJldHVy
-biAwOw0KPiAgIH0NCj4gDQo+ICAgc3RhdGljIHZvaWQgaW9tbXVfcG11X2V2ZW50X3VwZGF0ZShz
-dHJ1Y3QgcGVyZl9ldmVudCAqZXZlbnQpDQo+IC0tDQo+IDIuNTMuMA0KPiANCj4gVGhhbmtzLA0K
-PiBiYW9sdQ0K
+On Tue, Dec 01, 2026 at 11:41:41AM -0300, Hiago De Franco wrote:
+> The CV1800B SoC embeds four instances of a PWM controller derived from
+> the one found on the SG2042 and SG2044 SoCs. The register layout is
+> mostly the same, but there are some differences handled by this patch:
+> 
+> - PERIOD and HLPERIOD are 30 bits wide and PERIOD must be strictly
+>   greater than HLPERIOD. As a consequence, a 100% duty cycle cannot be
+>   represented and the period must be at least two input clock cycles.
+> - The meaning of the POLARITY bit is inverted compared to the SG2044:
+>   0 selects a low default level and 1 a high default level.
+> - A polarity change takes effect immediately, even while the channel is
+>   running.
+> - New values written to HLPERIOD/PERIOD while the channel is running are
+>   only latched after a 0 -> 1 -> 0 sequence on the PWMUPDATE bit.
+> - When the counter is stopped, the pin is parked at the level selected by
+>   POLARITY. Emitting the inactive level would require changing POLARITY,
+>   which would make the polarity read back from the hardware differ from the
+>   requested one, so the driver disables the output instead.
+> 
+
+IIRC, these things are also true on SG2044 except for the point 2. 
+I am not sure whether the difference 2 is due the board design of
+SG2044. I will try to ask for the vendor to confirm it. Besides
+this, I think you should make your change minimum and find how to
+reuse existing code.
+
+Note: Not all the features are used in SG2044, only things that are
+necessary are applied to this driver. In my knowledge, they are
+the same one and should not have too many differences.
+
+Regards,
+Inochi
+
+> Add a dedicated set of pwm_ops for the CV1800B to take these differences
+> into account, and update the module description accordingly. Update the
+> Kconfig entry to describe all the SoCs supported by the driver,
+> including the already supported SG2044.
+> 
+> This was tested on Milk-V Duo with a logic analyzer (GP4/pwm1 ch1).
+> 
+> Signed-off-by: Hiago De Franco <hfranco@baylibre.com>
+> Reviewed-by: Chen Wang <chen.wang@linux.dev>
+> ---
+>  drivers/pwm/Kconfig             |   7 +-
+>  drivers/pwm/pwm-sophgo-sg2042.c | 202 ++++++++++++++++++++++++++++++++++++++--
+>  2 files changed, 200 insertions(+), 9 deletions(-)
+> 
+> diff --git a/drivers/pwm/Kconfig b/drivers/pwm/Kconfig
+> index 729776086879030d206c3f0e65aee51212ff9888..877d5bfa0bb071ff6ca4e57d7835cfd584e81949 100644
+> --- a/drivers/pwm/Kconfig
+> +++ b/drivers/pwm/Kconfig
+> @@ -671,11 +671,12 @@ config PWM_SL28CPLD
+>  	  will be called pwm-sl28cpld.
+>  
+>  config PWM_SOPHGO_SG2042
+> -	tristate "Sophgo SG2042 PWM support"
+> +	tristate "Sophgo SG2042/SG2044/CV1800B PWM support"
+>  	depends on ARCH_SOPHGO || COMPILE_TEST
+>  	help
+> -	  PWM driver for the PWM controller on Sophgo SG2042 SoC. The PWM
+> -	  controller supports outputing 4 channels of PWM waveforms.
+> +	  PWM driver for the PWM controller on Sophgo SG2042, SG2044 and
+> +	  CV1800B SoCs. Each controller supports 4 channels of PWM
+> +	  waveforms.
+>  
+>  	  To compile this driver as a module, choose M here: the module
+>  	  will be called pwm_sophgo_sg2042.
+> diff --git a/drivers/pwm/pwm-sophgo-sg2042.c b/drivers/pwm/pwm-sophgo-sg2042.c
+> index 0b6461172e6ab5819352adfaba40c7bbaf3e7e11..77a9ad695dcc5da5decfe935c0002ec3dfda63ce 100644
+> --- a/drivers/pwm/pwm-sophgo-sg2042.c
+> +++ b/drivers/pwm/pwm-sophgo-sg2042.c
+> @@ -1,21 +1,30 @@
+>  // SPDX-License-Identifier: GPL-2.0
+>  /*
+> - * Sophgo SG2042 PWM Controller Driver
+> + * Sophgo SG2042/SG2044/CV1800B PWM Controller Driver
+>   *
+>   * Copyright (C) 2024 Sophgo Technology Inc.
+>   * Copyright (C) 2024 Chen Wang <unicorn_wang@outlook.com>
+>   *
+>   * Limitations:
+> - * - After reset, the output of the PWM channel is always high.
+> + * - After reset, the output of the SG2042 PWM channel is always high.
+>   *   The value of HLPERIOD/PERIOD is 0.
+>   * - When HLPERIOD or PERIOD is reconfigured, PWM will start to
+>   *   output waveforms with the new configuration after completing
+>   *   the running period.
+> - * - When PERIOD and HLPERIOD is set to 0, the PWM wave output will
+> + * - When PERIOD and HLPERIOD is set to 0, the SG2042 PWM wave output will
+>   *   be stopped and the output is pulled to high.
+> - * - SG2044 supports both polarities, SG2042 only normal polarity.
+> - * See the datasheet [1] for more details.
+> + * - SG2044 and CV1800B support both polarities, SG2042 only normal polarity.
+> + * - On CV1800B the pin is parked at the level selected by POLARITY while the
+> + *   counter is stopped. Emitting the inactive level would require changing
+> + *   POLARITY, so the driver disables the output (input mode) instead.
+> + * - On CV1800B a polarity change takes effect immediately, even while the
+> + *   channel is running.
+> + * - On CV1800B a 100% duty cycle is not representable. It is rounded down to
+> + *   one input clock cycle less than the period.
+> + * - On CV1800B the period must be at least 2 input clock cycles.
+> + * See the datasheets [1] and [2] for more details.
+>   * [1]:https://github.com/sophgo/sophgo-doc/tree/main/SG2042/TRM
+> + * [2]:https://github.com/sophgo/sophgo-doc/tree/main/SG200X/TRM
+>   */
+>  
+>  #include <linux/clk.h>
+> @@ -44,10 +53,14 @@
+>  
+>  #define SG2044_PWM_POLARITY		0x40
+>  #define SG2044_PWM_PWMSTART		0x44
+> +#define SG2044_PWM_PWMUPDATE		0x4c
+>  #define SG2044_PWM_OE			0xd0
+>  
+>  #define SG2042_PWM_CHANNELNUM	4
+>  
+> +#define CV1800B_PWM_MAX_PERIOD	GENMASK(29, 0)
+> +#define CV1800B_PWM_MIN_PERIOD	2
+> +
+>  /**
+>   * struct sg2042_pwm_ddata - private driver data
+>   * @base:		base address of mapped PWM registers
+> @@ -155,6 +168,14 @@ static void pwm_sg2044_set_outputen(struct sg2042_pwm_ddata *ddata, struct pwm_d
+>  	writel(pwmstart, ddata->base + SG2044_PWM_PWMSTART);
+>  }
+>  
+> +static bool pwm_sg2044_get_outputen(struct sg2042_pwm_ddata *ddata,
+> +				    struct pwm_device *pwm)
+> +{
+> +	u32 pwmstart = readl(ddata->base + SG2044_PWM_PWMSTART);
+> +
+> +	return !!(pwmstart & BIT(pwm->hwpwm));
+> +}
+> +
+>  static void pwm_sg2044_set_outputdir(struct sg2042_pwm_ddata *ddata, struct pwm_device *pwm,
+>  				     bool enabled)
+>  {
+> @@ -208,6 +229,171 @@ static int pwm_sg2044_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+>  	return 0;
+>  }
+>  
+> +static int pwm_cv1800b_get_state(struct pwm_chip *chip, struct pwm_device *pwm,
+> +				 struct pwm_state *state)
+> +{
+> +	struct sg2042_pwm_ddata *ddata = pwmchip_get_drvdata(chip);
+> +	unsigned int chan = pwm->hwpwm;
+> +	u32 hlperiod_ticks;
+> +	u32 period_ticks;
+> +	u32 pwm_polarity;
+> +
+> +	/* PWMSTART is set to 1 while the channel is running. */
+> +	state->enabled = pwm_sg2044_get_outputen(ddata, pwm);
+> +
+> +	period_ticks = readl(ddata->base + SG2042_PWM_PERIOD(chan));
+> +	hlperiod_ticks = readl(ddata->base + SG2042_PWM_HLPERIOD(chan));
+> +
+> +	if (!period_ticks) {
+> +		/*
+> +		 * No waveform is configured, so don't report a duty_cycle
+> +		 * larger than the period.
+> +		 */
+> +		state->enabled = false;
+> +		state->period = 0;
+> +		state->duty_cycle = 0;
+> +	} else {
+> +		if (hlperiod_ticks >= period_ticks)
+> +			hlperiod_ticks = period_ticks - 1;
+> +
+> +		state->period = DIV_ROUND_UP_ULL((u64)period_ticks * NSEC_PER_SEC,
+> +						 ddata->clk_rate_hz);
+> +		state->duty_cycle = DIV_ROUND_UP_ULL((u64)hlperiod_ticks * NSEC_PER_SEC,
+> +						     ddata->clk_rate_hz);
+> +	}
+> +
+> +	pwm_polarity = readl(ddata->base + SG2044_PWM_POLARITY);
+> +
+> +	/*
+> +	 * Without a configured waveform POLARITY has no meaning, so report the
+> +	 * neutral default instead of the register's reset value.
+> +	 */
+> +	if (period_ticks && !(pwm_polarity & BIT(chan)))
+> +		state->polarity = PWM_POLARITY_INVERSED;
+> +	else
+> +		state->polarity = PWM_POLARITY_NORMAL;
+> +
+> +	return 0;
+> +}
+> +
+> +static void pwm_cv1800b_set_pwmupdate(struct sg2042_pwm_ddata *ddata, struct pwm_device *pwm,
+> +				      bool enable)
+> +{
+> +	u32 pwm_update = readl(ddata->base + SG2044_PWM_PWMUPDATE);
+> +
+> +	if (enable)
+> +		pwm_update |= BIT(pwm->hwpwm);
+> +	else
+> +		pwm_update &= ~BIT(pwm->hwpwm);
+> +
+> +	writel(pwm_update, ddata->base + SG2044_PWM_PWMUPDATE);
+> +}
+> +
+> +static void pwm_cv1800b_set_polarity(struct sg2042_pwm_ddata *ddata, struct pwm_device *pwm,
+> +				     bool high)
+> +{
+> +	u32 pwm_polarity = readl(ddata->base + SG2044_PWM_POLARITY);
+> +
+> +	/*
+> +	 * POLARITY on CV1800B is the opposite of SG2044: 0 selects a low
+> +	 * default level (HLPERIOD counts low cycles), 1 selects a high
+> +	 * default level (HLPERIOD counts high cycles).
+> +	 */
+> +	if (high)
+> +		pwm_polarity |= BIT(pwm->hwpwm);
+> +	else
+> +		pwm_polarity &= ~BIT(pwm->hwpwm);
+> +
+> +	writel(pwm_polarity, ddata->base + SG2044_PWM_POLARITY);
+> +}
+> +
+> +static int pwm_cv1800b_set_dutycycle(struct pwm_chip *chip, struct pwm_device *pwm,
+> +				     const struct pwm_state *state)
+> +{
+> +	struct sg2042_pwm_ddata *ddata = pwmchip_get_drvdata(chip);
+> +	u32 hlperiod_ticks;
+> +	u32 period_ticks;
+> +	u64 ticks;
+> +
+> +	/*
+> +	 * Duration of High level (duty_cycle) = HLPERIOD x Period_of_input_clk
+> +	 * Duration of One Cycle (period) = PERIOD x Period_of_input_clk
+> +	 *
+> +	 * Different from sg2042, cv1800b has max of 30 bits and PERIOD must be
+> +	 * strictly greater than HLPERIOD. The shortest representable period is
+> +	 * two input clock cycles; reject anything shorter instead of rounding
+> +	 * it up.
+> +	 */
+> +	ticks = mul_u64_u64_div_u64(ddata->clk_rate_hz, state->period, NSEC_PER_SEC);
+> +	period_ticks = min_t(u64, ticks, CV1800B_PWM_MAX_PERIOD);
+> +	if (period_ticks < CV1800B_PWM_MIN_PERIOD)
+> +		return -EINVAL;
+> +
+> +	ticks = mul_u64_u64_div_u64(ddata->clk_rate_hz, state->duty_cycle, NSEC_PER_SEC);
+> +	hlperiod_ticks = min_t(u64, ticks, period_ticks - 1);
+> +
+> +	dev_dbg(pwmchip_parent(chip), "chan[%u]: ENABLE=%u, PERIOD=%u, HLPERIOD=%u, POLARITY=%u\n",
+> +		pwm->hwpwm, state->enabled, period_ticks, hlperiod_ticks, state->polarity);
+> +
+> +	pwm_sg2042_config(ddata, pwm->hwpwm, period_ticks, hlperiod_ticks);
+> +
+> +	return 0;
+> +}
+> +
+> +static int pwm_cv1800b_apply(struct pwm_chip *chip, struct pwm_device *pwm,
+> +			     const struct pwm_state *state)
+> +{
+> +	struct sg2042_pwm_ddata *ddata = pwmchip_get_drvdata(chip);
+> +	bool high = state->polarity == PWM_POLARITY_NORMAL;
+> +	bool running = pwm_sg2044_get_outputen(ddata, pwm);
+> +	int ret;
+> +
+> +	if (!state->enabled) {
+> +		/*
+> +		 * While the counter is stopped the pin is parked at the level
+> +		 * selected by POLARITY, i.e. at the level the waveform starts
+> +		 * with. Emitting the inactive level would require changing
+> +		 * POLARITY, which would make the polarity read back from the
+> +		 * hardware differ from the requested one. Disable the output
+> +		 * instead.
+> +		 */
+> +		pwm_sg2044_set_outputen(ddata, pwm, false);
+> +		pwm_sg2044_set_outputdir(ddata, pwm, false);
+> +
+> +		return 0;
+> +	}
+> +
+> +	ret = pwm_cv1800b_set_dutycycle(chip, pwm, state);
+> +	if (ret)
+> +		return ret;
+> +
+> +	pwm_cv1800b_set_polarity(ddata, pwm, high);
+> +
+> +	if (!running) {
+> +		pwm_cv1800b_set_pwmupdate(ddata, pwm, false);
+> +		pwm_sg2044_set_outputdir(ddata, pwm, true);
+> +		pwm_sg2044_set_outputen(ddata, pwm, true);
+> +
+> +		return 0;
+> +	}
+> +
+> +	/*
+> +	 * Write 1 and then 0 to PWMUPDATE[n] to latch new HLPERIOD/PERIOD
+> +	 * values while the channel is running.
+> +	 */
+> +	pwm_cv1800b_set_pwmupdate(ddata, pwm, true);
+> +	pwm_cv1800b_set_pwmupdate(ddata, pwm, false);
+> +
+> +	return 0;
+> +}
+> +
+> +static const struct sg2042_chip_data cv1800b_chip_data = {
+> +	.ops = {
+> +		.apply = pwm_cv1800b_apply,
+> +		.get_state = pwm_cv1800b_get_state,
+> +	},
+> +};
+> +
+>  static const struct sg2042_chip_data sg2042_chip_data = {
+>  	.ops = {
+>  		.apply = pwm_sg2042_apply,
+> @@ -224,6 +410,9 @@ static const struct sg2042_chip_data sg2044_chip_data = {
+>  
+>  static const struct of_device_id sg2042_pwm_ids[] = {
+>  	{
+> +		.compatible = "sophgo,cv1800b-pwm",
+> +		.data = &cv1800b_chip_data,
+> +	}, {
+>  		.compatible = "sophgo,sg2042-pwm",
+>  		.data = &sg2042_chip_data,
+>  	}, {
+> @@ -296,5 +485,6 @@ module_platform_driver(pwm_sg2042_driver);
+>  
+>  MODULE_AUTHOR("Chen Wang");
+>  MODULE_AUTHOR("Longbin Li <looong.bin@gmail.com>");
+> -MODULE_DESCRIPTION("Sophgo SG2042 PWM driver");
+> +MODULE_AUTHOR("Hiago De Franco <hfranco@baylibre.com>");
+> +MODULE_DESCRIPTION("Sophgo SG2042/SG2044/CV1800B PWM driver");
+>  MODULE_LICENSE("GPL");
+> 
+> -- 
+> 2.47.3
+> 
