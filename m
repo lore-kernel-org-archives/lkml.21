@@ -1,118 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221012;
-	b=LK2NyDpd6JQXq9bhdeBG53fW+pVdk4/DJp44CXjR6jH0mbJV4v4EAN1RfTBqNWFQ0gk4
-	 2cHP/hyvur7Say4RVn5TDPQ7AXjnhzFRwXrfNXlrnBRsRnilMWYYHyrL/eu7/4OnFby7B
-	 LBi64Ma8//9ZS1auVr//TUjw2zaSdq1g3hpq6/5l/q1RhlnTNs1UTB64vPe9FhroMO/eW
-	 NZABhP2IelA7KiBQGYEM7WCZ5n0akyZPuM4rYaAwp2b/tTzw+qB9JPzHIwCbEbAIadyDG
-	 4xR5MDa0MAf4jPet2U3E4qS1D1/N6DjwjRoenHecanryKQIdkalzdWDbPYNFwvJNKvA==
+	t=1796221018;
+	b=wY6prny3UJyZRHoyYE74slcBWwYO92L7VBu0auVxyLg4phN3+bml+OUxJiWxM7SuWrWn
+	 7fcHSLy+N0VeqDsiITZgjAU5GauIx+IZVWQf4Tpv6LJtlzeq6sRVmX4xXm3dmR+sLuK9j
+	 MlcxH2cR5u6jeiqYduPWh3Mjw8JNo+wCCy/eu7glsPRpUFJsTnBXRFTcf2+JACDYsx6Px
+	 yDFYiz5Xwu3tOF9KfEN63zhfuR1lUlJWP3XmQsmzNXEL5rcP5zL+G9UBFQWEEJfCcE4sR
+	 V1fkuAC/1qugoOwBrJIFwAJgUUMGIgeEBy5oAOHANyuYQ4MpTNxDvhDRz2r0iE6GPWA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221012;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221018;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=v06V8QRUXtzs39lGTPKsJBwimvruztjjT2fvrHi4Wi0=;
-	b=tteEY4FG71nnI9hxLh5HWI0F8DUDbXFOEbJikqwAwK3R4ffA/C7wu2hhXu5VdNdDAhaq
-	 n8pR00bSZ0AKrsFfv7dACvTBHNklWfE5AR22viUt8PAbfbBnj2H+XUpYK0OrXLqGN5c8o
-	 Vz8vdytJhAr8k2vqUns3ydDTsk5lMYIO+E8fbchpR+fyvqOnkw5wNnKeV1eWWj7CWeTaa
-	 Z4mWkk/g4AD2Jxs5qyYUX4RT3JQCGd2VzzQ5qWABk1B3iorreqvEvlH4vrSkfEpdlkOnz
-	 7eIEnYDqDQlcLpYELDAYb0vyQtT4jIMkRvuOgRZcJo2evdN8BMt3DFSvp44hT24YhqQ==
+	bh=Txx4RtiBk4B74fdIa2j0oTV+yrQBx8y50oiy9fpXyLM=;
+	b=G/Ensh1YwVcfNcKkfvyCrVApaHvKjsBUmqiRad9tZB90DOmEJ4n8R6/T98ux3lCGv6Xz
+	 LbIbgRL8jg7sS7lEIuKtUvNreeSkLk5F3lj1VUjMyGzIOHfqlQIX39dFBMag6B9bZuAKL
+	 WmtsdKuy92E3z9ozOP3g7bWfhNdVCV3waTqBmQEwpN07LSbXvO1p8K1RasVFiltRSZG8s
+	 +rmbIqR0dEGhliUHHYfWPALFVE5a6c7DggjZZ2qBvC7r7oiRb7buTgKwicPN8vUZfb7Wr
+	 pZTTOzOTpVl5opq6uiiAH92K+5QDsvyanlX1ot2LVwWD7Scr1DoV+DM4ktRcuGKD1bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HOxxopKw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="V/VMAKfB";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nRYo3mWd;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gG11p0Vq;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9553C606A338
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:16:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9553C606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B5160A2606
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:16:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0B5160A2606
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HOxxopKw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=V/VMAKfB
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2CAe4W361318
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 14:16:50 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=nRYo3mWd;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gG11p0Vq
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AmlOf459630
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 14:16:57 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:message-id:mime-version
-	:subject:to; s=qcppdkim1; bh=v06V8QRUXtzs39lGTPKsJBwimvruztjjT2f
-	vrHi4Wi0=; b=HOxxopKwsfysSq5VrDS/Z2eVuW5YV2EvUkgjMaj4NpXdajWFaIb
-	l5aKPOXbuhEidUVNXr5BQ19BJhX5XJ5YVAINerKnCmoU3c4ArwL+lBLPMxagOPKf
-	Nlxwd12qtkZ5VtFecq2pAhgi8pBTs4h0cc0Ghbah7jBMpvjfoC1alA0IdNhL0yc5
-	VqKfieodeGOKnAYHavuw2AxZ3PAfg5ufVOencghebhW2KoKhZrj2FGNjLKIpzTSY
-	Ng/1roQUptR0dOwJr3tlvB/PINqOUmD7O703/s0D/AEBvO6sNYw0azIUe2Vi2PKG
-	E5N04CUqrl3CtMSk5AwY5Q3kBWsalUV2j1Q==
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jak3y0eqj-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Txx4RtiBk4B74fdIa2j0oTV+yrQBx8y50oiy9fpXyLM=; b=nRYo3mWdz8J3gppg
+	fABRrdSYfw7ZUx+KztYde6rOKSiUGofR00sSGfFqL3CwGDLJStjVP1GiR7Vwgy3q
+	9MsljuE0apTEbEB84mZOIuMGklP1UJBCYnYu+QK99HhfDt2q+rWnXb4Mc7gek611
+	nmamBVXcZ/R3E60d/bmRaiOShkLotzOZr1NP/BtDKS0TshJypfXvscY24KdGpbdH
+	x70QOXZufgLRNqhfw5Q7NJQwDd17BOCCYt26VCMstuVbaWKWtIUvYQYO3faAznqd
+	9bMNKGAMwmd+4B1ghZx7+YnWr1NMxoco24pNraGTGSYKQuzRng/63D/LpIBxP9rt
+	eijtaQ==
+Received: from mail-yw1-f197.google.com (mail-yw1-f197.google.com [209.85.128.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jahwjrre8-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:16:50 +0000 (GMT)
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f053f95aadso120051805ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:16:50 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:16:56 +0000 (GMT)
+Received: by mail-yw1-f197.google.com with SMTP id 00721157ae682-8b35b88aa94so171884667b3.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:16:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796221009; x=1796825809; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=v06V8QRUXtzs39lGTPKsJBwimvruztjjT2fvrHi4Wi0=;
-        b=V/VMAKfB8CsQU4L2VGQJzl8Ltt748pzoD2SRlynUqZNuu96TScZJ6dGLoAH829xJtD
-         SAvj/sDSIzgws8CIGsD4PJqHIjIM0ffWFapzPf/EoVkctZp1kMntCZi+JsJ0xQvNzM0k
-         lRvzBgZ8FVyJ0foLYdQfln491yVqPYJDLk+yrgC2vlZDkceSxHZd/DaI+0TC8GJ980kJ
-         vnI7Sm6nT74ZKawNMOYl8h1byX9nh+NmsEt6Yf+tKX0s1Vd0LQS9HFGzeFYIun0gKGUP
-         2LhThkPrjdnnirJ3o0Wc+FAV4CSPoIVYRsQ8864yI9hvOjXLPhlQZ0iu76buyjMu3077
-         evrw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796221009; x=1796825809;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=oss.qualcomm.com; s=google; t=1796221016; x=1796825816; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=v06V8QRUXtzs39lGTPKsJBwimvruztjjT2fvrHi4Wi0=;
-        b=aFBWpqXvr8wNXjIwyjXpuPE+uP7o0EDwfxlIGWDf2M12uTSy2nL1ZqoHEHe1ah7F6c
-         CEDgXSYkv5xmiEioZR0G5s0wkU9HCo0ItwYD2+UtwthTVlxryQls3V90+PkYtABMkrcX
-         5t70zC6WMEHoLzCphl3yQq41vaDOycFFLk6MtU/YuHRMGMZWu2kDM5uW/4mCj/xVhk7f
-         STEtiqbykGnxr9VsKSQXlQqxEIfk8VSaJ81sHMnD50OnGBukyuyvNjS0JaWWpULZ9zGz
-         Z00WpBHNGEyJncCWwHd7ewSMvb/7kN+6uteSzf7rdadxnAkelSOAQbyGtPoCIuMEM0Fz
-         +I8g==
-X-Forwarded-Encrypted: i=1; AL+hErGzRR9aOXtrRSa+7rJ3wmxv9KuUduf+rlelbzSMFtkxuxeJaJkqWl+58tx135PV++bJOyJbLEJQ9AjoOqM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/b2ji5+MLTccndhycOHt0+K4SyneOfHCzLipAN3YX8jlhPKh4O
-	tNiHOhwca+9GUPeBzoA/LvdST/c0lnLmLhKn5fOjkEn105jzC20FeTZYcxLxWkMzyj9Up4vKftA
-	VSSlr0QEPte7kVGtlRPMm/mbeuHgovirYO2J6AvtdKd25LFUHGPW4ZRtJT0/Qfht3hsc=
-X-Gm-Gg: AZFdTZeIO6FPl98xBbdB6u7jepC9b4kuQz7VMybTW4qS049bO+7rTYu++hshho6Sl2p
-	24TpI+u7YQnAnz9s5uM02wlcKJt52H2zKSYYJgqS+Ch2OMrEDsSK1kmUY7ZyuubhdHwZ4cb6gxT
-	cuyEGPpX37yxB8slk+CBCrbm01gLQTb6KQdsjaMpUD2GvB197Dzc6klkkDFW1o3Yp2vKqjvLzmF
-	t4gbpgfV27//cTrUySKrcgSaz53GjsQnGFsqd0xEdDlggW1aqg4zfVQYPXeaDSKV+RNktYdZ+jW
-	iNIfaAhYN7zjBGHBWkbmuK2IAfJMofV507SY3ZK/q+IGQYcicE9u5Bnb/xq7CD1/ycxw1d4xe1U
-	tm75udq5pVyT+XTw3blqdEGnl7jxnbme4TLyOMlPjXBs528RaozUM8vndX4kiswtq5aKIsaZW5p
-	pHa1ceaXhUt6tMDcWym9/JQOv26R305kl+7Qc7NDEy4v5WoMQN6ILN0sU=
-X-Received: by 2002:a17:902:e74c:b0:2ea:778e:8652 with SMTP id d9443c01a7336-2f03f118b18mr407197275ad.14.1796221009468;
-        Wed, 02 Dec 2026 06:16:49 -0800 (PST)
-X-Received: by 2002:a17:902:e74c:b0:2ea:778e:8652 with SMTP id d9443c01a7336-2f03f118b18mr407196945ad.14.1796221008961;
-        Wed, 02 Dec 2026 06:16:48 -0800 (PST)
-Received: from hu-ymg-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f14c8a7281sm54505545ad.61.2026.12.02.06.16.45
+        bh=Txx4RtiBk4B74fdIa2j0oTV+yrQBx8y50oiy9fpXyLM=;
+        b=gG11p0Vq3FuBSDyjD+NxVI/owq5XN/CAzEm5TxupR6cPLPTR0nq3q0cGKMc5xxE8tE
+         nw6ELbBA1fPIbKGVK96nTHUnfeI0jgK5kGdmyLcIde/ySgJnnH02NVHJzk1wggoyV8Q5
+         41aK466X32Ds2hnz3ozahF0O6Hwhl6vmqbig37AunjBfvGCuOgfr6+NGwt3MAKqxTZb3
+         lZW6ImkLrtqaLMuw7UteRE2lwYUmmbyMQ3NRkXzucOy8XqyxRy8w2E1SEjAL8p583Z3z
+         Ouz6/2AgZl/UXSFtNDEiUn42ONZBVGgeMK53w7VdP4vmrHUWxq9GLk7grm9SnTitLa4g
+         NzQg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796221016; x=1796825816;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Txx4RtiBk4B74fdIa2j0oTV+yrQBx8y50oiy9fpXyLM=;
+        b=AGqw+UaM5XXpDP46lcjwIXgz4d+3jOGp+UMUoheCqFGy6dju0rRRiYiuBF31AKTiWP
+         loTLi8eDVveOaj9Djqf5jfvyiimhLKds8dFhkAoTVOEoASmA4POjHyRGpNXp4J/zXVYG
+         b21gyAs2Cj/9QbZCBBedynzusb3NHHBN09QgkI1Ww5sU77afvBcB73gBmSP99VL0/7D7
+         1BCQelSL3F89H9o9AV00WqTK55wrD6gsHg9l4s9+Dg/hIPuleF+jRb3Wm5CLJlj7QUp4
+         qcvqIGvymx0BHIkB1iT4SeiR8N+1QUagT8wRHhtbDnUPRqQzBpz0D/YbpGeuDy+Gake0
+         SAag==
+X-Forwarded-Encrypted: i=1; AL+hErG6vMzVHnjQIuxUefdvBE9LPIYHzAgYKozbQgOMP3T4g9EBA2kpYCT/OfWOcIlhvO0GHAeG+WVPKPDOe7Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9JVDUlotG3NN2fmbtxmxz6kWmyiC5GMislwwxd4Y4VuzAaT7A6
+	4cCXQeW9TVlFwbEbmeBKGcd39PsxV4oYMZ8SQyA1T8EGS2XXfezXrCoEnyx9LL5i0UF8y5Fu12g
+	5mEwF7++61fk485R/nwm65dUaNCk2T8Yx9r9/6NHmOQmpoxGCiiVx0hnH/vbYhKFZyv8=
+X-Gm-Gg: AZFdTZfYeaZNNhJbD/CHNs8XTg3QfVm5MFetocMS+gMKhLEjsxohZjRrBX+Gt2HwSHE
+	PAWNuctLvANGXfjdIb3F1g9Ujn27MaIL5wM+tlbZSIjcCmpYr7iFDDkwJXoHsPiZd8Gjtnf3VxI
+	q3FHfkZj6uveN9nPor/q2FW4sQLS6oXUCHH6208DFzaSEApsXJU0oYFlZ4oJo9QtQR9LAOSpAww
+	g/s9WUQHxpgCjMtTgHM3/cvLapegKVbAW638EC+9M0I1kzx4I0uRHf9Czn+JXfWSPnr1tP+PdD3
+	4CdRTjRdrhIfYiA6AhiVcYPqxA1mv/VxUjDuACxofKOVy0fBdmpQ0oTSmrKCWEkhH+ObQ+ipt/n
+	5pl8DsNKya4NOhS9y+SPsoFDLXJ0rXbEYmV02fzguYx0DghEvRSGJic+QFz62r1aer5OwkMvmXF
+	aC4Q==
+X-Received: by 2002:a05:690c:7209:b0:8b4:ce6e:c4da with SMTP id 00721157ae682-8b52031af04mr153014187b3.5.1796221015937;
+        Wed, 02 Dec 2026 06:16:55 -0800 (PST)
+X-Received: by 2002:a05:690c:7209:b0:8b4:ce6e:c4da with SMTP id 00721157ae682-8b52031af04mr153014047b3.5.1796221015305;
+        Wed, 02 Dec 2026 06:16:55 -0800 (PST)
+Received: from brgl-qcom.local ([2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fec7sm73688041f8f.26.2026.12.02.06.16.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:16:48 -0800 (PST)
-From: Yadu M G <yadu.mg@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Subject: [PATCH v2 0/2] pinctrl: qcom: Add Seca TLMM support
-Date: Wed,  2 Dec 2026 19:46:41 +0530
-Message-ID: <cover.1796221003.git.yadu.mg@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+        Wed, 02 Dec 2026 06:16:54 -0800 (PST)
+From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 15:16:48 +0100
+Subject: [PATCH v2 1/2] dt-bindings: interconnect: qcom: document the RPMh
+ Network-On-Chip interconnect for Seca
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,74 +117,445 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: c5O6ApoVmxSIXfrSdtDe6n6ZZxvUFd6E
-X-Authority-Analysis: v=2.4 cv=NPdAaE6g c=1 sm=1 tr=0 ts=6b102852 cx=c_pps
- a=cmESyDAEBpBGqyK7t0alAg==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-seca-interconnects-v2-1-627c7b0cc232@oss.qualcomm.com>
+References: <20261202-seca-interconnects-v2-0-627c7b0cc232@oss.qualcomm.com>
+In-Reply-To: <20261202-seca-interconnects-v2-0-627c7b0cc232@oss.qualcomm.com>
+To: Georgi Djakov <djakov@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Bartosz Golaszewski <brgl@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+        Tyler Baker <tyler.baker@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=openpgp-sha256; l=10951;
+ i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
+ bh=6izSlMrP5Suq45hR+eFxmrVU0KPKkkWUGgSKVvjrZgo=;
+ b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrEChTHMndFmQhxM92fIEsqwnA+IwKCzHjLDlLo
+ +Kb+QgEi5yJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCaxAoUwAKCRAFnS7L/zaE
+ w9yfEACEYCQknxJQfnPrqPhe5Pp0cQ5zCBrLxzrUKvMB6FJM3NE81noWMY0ZdykK6FnPhZEJBRe
+ HlfwxW7pyC2SbAkVU3TupvRa3Jxi1lA2VMdMOhK/Lw07Dc4CKMQfJMX0hPGbQzmYif4/sproioD
+ PIeA74h8gVQDUdP9AjozRrMREDY64fHbjTx46YqVT+PHBWdynCdhseY8XURK3jhz+ZJ5le9jPbY
+ E5NI7y2pRKGFjDthMQsrxQzvVt7IHQTcEHZaGm9gbxr1aNRzAHJhTmevhrkYhkJsxpUEkn0ZmNX
+ d2Bh3hLVDOPqCKgZcNLjVvsPaOAyeDOC0nbJ8hYkXZb+UWoijJO4onrLMGuGuCYYa3Nm3qoNh0i
+ b4p6E2UfwF2gexNGRR3tk7q3BBw0jNGxuVlDG19zmhHFFobsyUuwTvK4974gXm55kjS2voEEZRl
+ Joaz1haFghvdvmnkwMpT25x46nAP2t9ESb1Q56OO0cXzfil2Rh2JBcnDO7W7dhOBzG9f9qOXeZ8
+ TVER+d3gO5MLABTAHLSXrrhTF2VGU8veYQ5HMyJAFA+nPAE9wdhxbAOU3P14zG4nnVnv+IffOau
+ m0y+tCgFbLcK5f5dwD47Jl/Az65/WgH2E+edAeXfAYIAPPkiAZ/oQ571WKmvRby8XfdYyzPCuBu
+ s3dJAjF836xwZgA==
+X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
+ fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
+X-Proofpoint-ORIG-GUID: xCazU-njkClzi_Ux8beuFFnisZKZWv5t
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX4skF/NEkROF3
+ tennNRwAPI0XrH/GXJ6d7pSQ7ZYl7lXNeC3Nf8WJ2sSMs+xVg2NO+los9isf/wmog5TJSIbwyAI
+ HmmJoaKBvc0+JtWJ/lf+Y4FcrYIigas=
+X-Proofpoint-GUID: xCazU-njkClzi_Ux8beuFFnisZKZWv5t
+X-Authority-Analysis: v=2.4 cv=JLuuIMKb c=1 sm=1 tr=0 ts=6b102859 cx=c_pps
+ a=0mLRTIufkjop4KoA/9S1MA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
  a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=lHObh2IfMKzVuqTG74EA:9 a=1OuFwYUASf3TG4hYMiVC:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX32SJr6Z4wRVF
- g96SbfnsP2aFkzIsVqbCTN1fvjlxoJXHnGSpXBtLli9e2SgSIJUpxDPLyv6vAAsZFvdRlaNKiC/
- G4u/0H37tPYpaiQuw0mE6LwmH1dMMDnoNpHkRPib9Yy0c+/RMlRpw/Iwdozhx2mJkXAT4Qik/VT
- hiHwour/Tuta40H/PYIhgAAyr3SyrbMToZdcZI8FC2NUzXJsowk1h5B7gFgAl8cU76vr7+/bHy0
- /qdWdr3duKRoW4O/Q5QTETg7guawnZUFozVQ19DwQQMbeVkrZcQooR3d1UTJBtYiY1GmBICSoOR
- MmE1DOMVavy5pHYX+azn1YVYua1I/ydswLmivdOtABD0UB5udQibtRlYVQgA7XQkkmJs4FTkG1D
- 41yBpdcmj02lPjmIPD7UoWQaCUil13q7l23rtkilKjuLFeNxnAJX/2nYNUOuFGjDRHR6zE+4rjY
- 7N8pgVpfyDYpQEvC/IA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX+/2PiPY1cCrc
- DsVIXvkvzeucDduKtvZtZ1hisV6MTRAf9N7WNQxlMkEiYdlRY8a/RHEcsidgJvvLFkxNUJJxJrS
- ctFLJHEGe8lViD9Bs4v5WPr401Oe1l0=
-X-Proofpoint-GUID: c5O6ApoVmxSIXfrSdtDe6n6ZZxvUFd6E
+ a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22 a=gEfo2CItAAAA:8
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=3iBkzdyq5BflhM-Rd2wA:9 a=QEXdDO2ut3YA:10
+ a=WgItmB6HBUc_1uVUp3mg:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX1YSi0tCm2B9V
+ mi4beyLpdhfezfVAkojQfMZR11m05KInmWiH4gmDpEA3o6a9va2gfuEBlLdpmA/Y+D9Cg85aiMd
+ ZSyEKsk3YkmqOd4HtMsntHdXKWWu7LhLhYmb8ACpDUnLH/dZfufDSRFqbJ/+uPMkz8d7ZzOaQko
+ VezhFTZJqtzp8R9aA+yOf7MSgmoJ4P5mYG9gjUxCJA50IRRp8ZsUpF+vvScFe8ZulDiNFFZpxXS
+ FpMX0O+JmOpAvBprXcCYH+TljXrfECiVLU7bBpxY++KwOHdXTzPYrv06tqrvwbol2tL7HL1V4SQ
+ +ktK0aKSqcy4TXOCvLpovBjzR/l5Vr0Igf70zTy8Ueugbg3my5hLFe4iYd8gAw+SU3p94Zdxpbt
+ 8rrb+ZJtjC7rlE5HT2g0mhKhU8zrnCrzpYd/v27TNSw7GI3f+aw0YSgckrTFzyOIFpsn2FWvsOu
+ 9BJyZxvSn0yZUVTLZtg==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
- clxscore=1015 malwarescore=0 spamscore=0 bulkscore=0 phishscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ adultscore=0 priorityscore=1501 suspectscore=0 malwarescore=0
+ lowpriorityscore=0 impostorscore=0 bulkscore=0 phishscore=0 clxscore=1015
+ spamscore=0 classifier=typeunknown authscore=0 authtc= authcc= route=outbound
+ adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
  definitions=main-2612020056
 
-Seca is a Qualcomm automotive SoC. On its SecaAU variant, resources of
-several peripherals (clocks, regulators, PHYs, resets) are managed by
-firmware and exposed to Linux over SCMI. Those firmware-managed
-controllers use qcom,secaau-* compatibles, while blocks managed by
-Linux use qcom,seca-*.
+Document the RPMh Network-On-Chip Interconnect of the Qualcomm Seca
+platform.
 
-Add the TLMM pin controller binding and driver for Seca.
+Co-developed-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Signed-off-by: Tyler Baker <tyler.baker@oss.qualcomm.com>
+Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+ .../bindings/interconnect/qcom,seca-rpmh.yaml      | 164 ++++++++++++++++++
+ include/dt-bindings/interconnect/qcom,seca-rpmh.h  | 191 +++++++++++++++++++++
+ 2 files changed, 355 insertions(+)
 
-The Seca SoC device tree will be posted separately, once the
-bindings are in place.
+diff --git a/Documentation/devicetree/bindings/interconnect/qcom,seca-rpmh.yaml b/Documentation/devicetree/bindings/interconnect/qcom,seca-rpmh.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..987bb53ad71820ed10f9cfdf9f25bfbef47a5861
+--- /dev/null
++++ b/Documentation/devicetree/bindings/interconnect/qcom,seca-rpmh.yaml
+@@ -0,0 +1,164 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/interconnect/qcom,seca-rpmh.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm RPMh Network-On-Chip Interconnect on Seca SoCs
++
++maintainers:
++  - Bartosz Golaszewski <brgl@kernel.org>
++
++description: |
++  RPMh interconnect providers support system bandwidth requirements through
++  RPMh hardware accelerators known as Bus Clock Manager (BCM). The provider is
++  able to communicate with the BCM through the Resource State Coordinator (RSC)
++  associated with each execution environment. Provider nodes must point to at
++  least one RPMh device child node pertaining to their RSC and each provider
++  can map to multiple RPMh resources.
++
++  See also: include/dt-bindings/interconnect/qcom,seca-rpmh.h
++
++properties:
++  compatible:
++    enum:
++      - qcom,seca-aggre1-noc
++      - qcom,seca-aggre1-noc-tile
++      - qcom,seca-aggre2-noc
++      - qcom,seca-aggre2-noc-tile
++      - qcom,seca-clk-virt
++      - qcom,seca-cnoc-cfg
++      - qcom,seca-cnoc-main
++      - qcom,seca-hpass-ag-noc
++      - qcom,seca-hscnoc
++      - qcom,seca-mc-virt
++      - qcom,seca-mmss-noc-hf
++      - qcom,seca-mmss-noc-sf
++      - qcom,seca-nsp-data-noc-0
++      - qcom,seca-nsp-data-noc-1
++      - qcom,seca-pcie-cfg
++      - qcom,seca-pcie-data-inbound
++      - qcom,seca-pcie-data-outbound
++      - qcom,seca-system-noc
++
++  reg:
++    maxItems: 1
++
++  clocks:
++    minItems: 1
++    maxItems: 3
++
++required:
++  - compatible
++
++allOf:
++  - $ref: qcom,rpmh-common.yaml#
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,seca-clk-virt
++              - qcom,seca-mc-virt
++    then:
++      properties:
++        reg: false
++    else:
++      required:
++        - reg
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,seca-aggre1-noc
++    then:
++      properties:
++        clocks:
++          items:
++            - description: aggre USB2 AXI clock
++            - description: aggre USB3 PRIM AXI clock
++            - description: aggre USB3 SEC AXI clock
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,seca-aggre1-noc-tile
++    then:
++      properties:
++        clocks:
++          items:
++            - description: aggre UFS 0 PHY AXI clock
++            - description: aggre UFS 1 PHY AXI clock
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,seca-aggre2-noc
++    then:
++      properties:
++        clocks:
++          items:
++            - description: RPMH CC IPA clock
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,seca-aggre2-noc-tile
++    then:
++      properties:
++        clocks:
++          items:
++            - description: aggre EMAC AXI clock
++
++  - if:
++      properties:
++        compatible:
++          contains:
++            enum:
++              - qcom,seca-aggre1-noc
++              - qcom,seca-aggre1-noc-tile
++              - qcom,seca-aggre2-noc
++    then:
++      required:
++        - clocks
++
++  - if:
++      not:
++        properties:
++          compatible:
++            contains:
++              enum:
++                - qcom,seca-aggre1-noc
++                - qcom,seca-aggre1-noc-tile
++                - qcom,seca-aggre2-noc
++                - qcom,seca-aggre2-noc-tile
++    then:
++      properties:
++        clocks: false
++
++unevaluatedProperties: false
++
++examples:
++  - |
++    clk_virt: interconnect-clk-virt {
++      compatible = "qcom,seca-clk-virt";
++      #interconnect-cells = <2>;
++      qcom,bcm-voters = <&apps_bcm_voter>;
++    };
++
++    aggre1_noc_tile: interconnect@1720000 {
++      compatible = "qcom,seca-aggre1-noc-tile";
++      reg = <0x01720000 0x23400>;
++      #interconnect-cells = <2>;
++      qcom,bcm-voters = <&apps_bcm_voter>;
++      clocks = <&nw_gcc_aggre_noc_ufs_0_phy_axi_clk>,
++               <&nw_gcc_aggre_noc_ufs_1_phy_axi_clk>;
++    };
+diff --git a/include/dt-bindings/interconnect/qcom,seca-rpmh.h b/include/dt-bindings/interconnect/qcom,seca-rpmh.h
+new file mode 100644
+index 0000000000000000000000000000000000000000..d72b5d385269e4b576aa3f04b6a112ea237ef08e
+--- /dev/null
++++ b/include/dt-bindings/interconnect/qcom,seca-rpmh.h
+@@ -0,0 +1,191 @@
++/* SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause) */
++/*
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++
++#ifndef __DT_BINDINGS_INTERCONNECT_QCOM_SECA_H
++#define __DT_BINDINGS_INTERCONNECT_QCOM_SECA_H
++
++#define MASTER_QUP_2				0
++#define MASTER_CRYPTO_CORE0			1
++#define MASTER_CRYPTO_CORE1			2
++#define MASTER_CRYPTO_CORE2			3
++#define MASTER_SDCC_4				4
++#define MASTER_USB2				5
++#define MASTER_USB3_0				6
++#define MASTER_USB3_1				7
++#define SLAVE_A1NOC_SNOC			8
++
++#define MASTER_QSPI_0				0
++#define MASTER_QUP_0				1
++#define MASTER_QUP_1				2
++#define MASTER_QUP_3				3
++#define MASTER_UFS_MEM				4
++#define SLAVE_A1NOC_HSCNOC			5
++
++#define MASTER_IPA				0
++#define MASTER_SOCCP_AGGR_NOC			1
++#define MASTER_QDSS_ETR				2
++#define MASTER_QDSS_ETR_1			3
++#define SLAVE_A2NOC_SNOC			4
++
++#define MASTER_EMAC_0				0
++#define MASTER_EMAC_1				1
++#define SLAVE_A2NOC_HSCNOC			2
++
++#define MASTER_QUP_CORE_0			0
++#define MASTER_QUP_CORE_1			1
++#define MASTER_QUP_CORE_2			2
++#define MASTER_QUP_CORE_3			3
++#define SLAVE_QUP_CORE_0			4
++#define SLAVE_QUP_CORE_1			5
++#define SLAVE_QUP_CORE_2			6
++#define SLAVE_QUP_CORE_3			7
++
++#define MASTER_CNOC_CFG				0
++#define SLAVE_PS_ETH_0				1
++#define SLAVE_PS_ETH_1				2
++#define SLAVE_SHS_SERVER			3
++#define SLAVE_AHB2PHY_0				4
++#define SLAVE_AHB2PHY_1				5
++#define SLAVE_AHB2PHY_3				6
++#define SLAVE_AHB2PHY_ETH_0			7
++#define SLAVE_AHB2PHY_ETH_1			8
++#define SLAVE_CAMERA_CFG			9
++#define SLAVE_CLK_CTL				10
++#define SLAVE_CRYPTO_0_CFG			11
++#define SLAVE_CRYPTO_1_CFG			12
++#define SLAVE_CRYPTO_2_CFG			13
++#define SLAVE_DISPLAY_1_CFG			14
++#define SLAVE_DISPLAY_CFG			15
++#define SLAVE_DPRX0				16
++#define SLAVE_EVA_CFG				17
++#define SLAVE_GFX3D_CFG				18
++#define SLAVE_I2C				19
++#define SLAVE_IMEM_CFG				20
++#define SLAVE_MCW_PCIE				21
++#define SLAVE_MM_RSCC				22
++#define SLAVE_NE_CLK_CTL			23
++#define SLAVE_NSPSS0_CFG			24
++#define SLAVE_NSPSS1_CFG			25
++#define SLAVE_NW_CLK_CTL			26
++#define SLAVE_PRNG				27
++#define SLAVE_QDSS_CFG				28
++#define SLAVE_QSPI_0				29
++#define SLAVE_QUP_0				30
++#define SLAVE_QUP_3				31
++#define SLAVE_QUP_1				32
++#define SLAVE_QUP_2				33
++#define SLAVE_SAFEDMA_CFG			34
++#define SLAVE_SDCC_4				35
++#define SLAVE_SE_CLK_CTL			36
++#define SLAVE_TCSR				37
++#define SLAVE_TLMM				38
++#define SLAVE_TSC_CFG				39
++#define SLAVE_UFS_MEM_CFG			40
++#define SLAVE_USB2				41
++#define SLAVE_USB3_0				42
++#define SLAVE_USB3_1				43
++#define SLAVE_VENUS_CFG				44
++#define SLAVE_COMPUTENOC_CFG			45
++#define SLAVE_PCIE_NOC_CFG			46
++#define SLAVE_QTC_CFG				47
++#define SLAVE_QDSS_STM				48
++#define SLAVE_SYS_TCU0_CFG			49
++#define SLAVE_SYS_TCU1_CFG			50
++#define SLAVE_SYS_TCU2_CFG			51
++
++#define MASTER_MM_RSCC				0
++#define MASTER_HSCNOC_CNOC			1
++#define SLAVE_AOSS				2
++#define SLAVE_HBCU				3
++#define SLAVE_IPA_CFG				4
++#define SLAVE_IPC_ROUTER_CFG			5
++#define SLAVE_SOCCP				6
++#define SLAVE_TME_CFG				7
++#define SLAVE_PCIE_DMA				8
++#define SLAVE_CNOC_CFG				9
++#define SLAVE_DDRSS_CFG				10
++#define SLAVE_IMEM				11
++
++#define MASTER_HPASS_PROC_0			0
++#define MASTER_HPASS_PROC_1			1
++#define MASTER_HPASS_PROC_2			2
++#define SLAVE_HPASS_AGNOC_AUDIO			3
++
++#define MASTER_GPU_TCU				0
++#define MASTER_QTC_TCU				1
++#define MASTER_SYS_TCU_0			2
++#define MASTER_SYS_TCU_1			3
++#define MASTER_SYS_TCU_2			4
++#define MASTER_APPSS_PROC			5
++#define MASTER_A1NOC_TILE_HSCNOC		6
++#define MASTER_A2NOC_TILE_HSCNOC		7
++#define MASTER_GFX3D				8
++#define MASTER_HPASS_AUDIO_HSCNOC		9
++#define MASTER_MNOC_HF_MEM_NOC			10
++#define MASTER_MNOC_SF_MEM_NOC			11
++#define MASTER_NSP0_HSCNOC			12
++#define MASTER_NSP1_HSCNOC			13
++#define MASTER_ANOC_PCIE_GEM_NOC		14
++#define MASTER_SNOC_SF_MEM_NOC			15
++#define MASTER_GIC				16
++#define SLAVE_HSCNOC_CNOC			17
++#define SLAVE_LLCC				18
++#define SLAVE_MEM_NOC_PCIE_SNOC			19
++
++#define MASTER_LLCC				0
++#define SLAVE_EBI1				1
++
++#define MASTER_CAMNOC_HF			0
++#define MASTER_DPRX0				1
++#define MASTER_MDP0				2
++#define MASTER_MDP1				3
++#define SLAVE_MNOC_HF_MEM_NOC			4
++
++#define MASTER_CAMNOC_NRT_ICP_SF		0
++#define MASTER_CAMNOC_RT_CDM_SF			1
++#define MASTER_CAMNOC_SF			2
++#define MASTER_VIDEO_CV_PROC			3
++#define MASTER_VIDEO_EVA			4
++#define MASTER_VIDEO_MVP0			5
++#define MASTER_VIDEO_V_PROC			6
++#define SLAVE_MNOC_SF_MEM_NOC			7
++
++#define MASTER_NSP0_PROC			0
++#define SLAVE_NSP0_HSC_NOC			1
++
++#define MASTER_NSP1_PROC			0
++#define SLAVE_NSP1_HSC_NOC			1
++
++#define MASTER_PCIE_NOC_CFG			0
++#define SLAVE_PCIE_AHB2PHY_CFG			1
++#define SLAVE_PCIE_CFG_0			2
++#define SLAVE_PCIE_CFG_1			3
++#define SLAVE_PCIE_CFG_2			4
++#define SLAVE_PCIE_CFG_3			5
++#define SLAVE_PCIE_DMA_0_CFG			6
++
++#define MASTER_PCIE_DMA_0			0
++#define MASTER_PCIE_0				1
++#define MASTER_PCIE_1				2
++#define MASTER_PCIE_2				3
++#define MASTER_PCIE_3				4
++#define SLAVE_PCIE_HSCNOC			5
++#define SLAVE_PCIE_OBNOC_DMA			6
++
++#define MASTER_CNOC_PCIE_DMA			0
++#define MASTER_ANOC_PCIE_HSCNOC			1
++#define MASTER_PCIE_IBNOC_DMA			2
++#define SLAVE_PCIE_DMA_0			3
++#define SLAVE_PCIE_0				4
++#define SLAVE_PCIE_1				5
++#define SLAVE_PCIE_2				6
++#define SLAVE_PCIE_3				7
++
++#define MASTER_A1NOC_SNOC			0
++#define MASTER_A2NOC_SNOC			1
++#define MASTER_SAFE_DMA				2
++#define SLAVE_SNOC_HSCNOC_SF			3
++
++#endif
 
-Changes in v2:
-- Introduce Seca in the cover letter (Mukesh)
-- binding: drop the redundant "bindings" from the subject (Sashiko)
-- driver: no changes; keep Konrad's Reviewed-by
-
-v1: https://lore.kernel.org/r/cover.1795517583.git.yadu.mg@oss.qualcomm.com
-
-This series was prepared with help from an AI coding assistant
-(Claude). It assisted with review on the device tree, bindings and
-driver (formatting and alignment fixes), rewording commit messages,
-and running the validation steps (checkpatch, dt_binding_check,
-dtbs_check and W=1 builds). All changes were reviewed and tested on the
-Seca Ride board.
-
-Yadu M G (2):
-  dt-bindings: pinctrl: qcom: Add Seca TLMM
-  pinctrl: qcom: Add Seca pinctrl driver
-
- .../bindings/pinctrl/qcom,seca-tlmm.yaml      |  135 ++
- drivers/pinctrl/qcom/Kconfig.msm              |   11 +
- drivers/pinctrl/qcom/Makefile                 |    1 +
- drivers/pinctrl/qcom/pinctrl-seca.c           | 1705 +++++++++++++++++
- 4 files changed, 1852 insertions(+)
- create mode 100644 Documentation/devicetree/bindings/pinctrl/qcom,seca-tlmm.yaml
- create mode 100644 drivers/pinctrl/qcom/pinctrl-seca.c
-
-
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
 -- 
-2.43.0
+2.47.3
 
