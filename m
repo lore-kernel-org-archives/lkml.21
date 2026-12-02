@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796233092;
-	b=DtG4qrvr5PjpBI5x0KYnqSd9IqZnMKNFB2/a2gpTF6nOY7uEZ7XeSjC9zyrC4op3phSe
-	 p1yMcctH6EPC+xK0W5iaPjHDnkFZZLPn1zhgySEYQBmyQkpTVUF/o3Tm8Qt4Hiw1g+fYe
-	 24F8pgRMfWy4GWcPasDGFYyRWAJNkebQrbIEv1dAGh3wdrQGdPeaHNSTqxKrtCvX9LKrV
-	 a2L2uoZaMqCEOLcR0FsdyqG/RMEam+X+hO6hBCRgcYurakec3aKBr8FXQLYDKJF/HEfkn
-	 I+ZA8lGL6E3LNaOXsoy8dZDN31tHbQVkzyUunty5RWIMEtiRs67zqedwna9cf2VJumw==
+	t=1796233104;
+	b=ejxyfxv6mWTvExg/VkWtDmAlfL5Zl1Dw9f2sgUNSRQwuEphakuSUiqoLfNlaxjWBEMBY
+	 rKhCPfMFlAHofRj5k+VzOZG9noTXvtOx9Eyk4FoRfLlNcII05AC1mKCv8yyRotW0fE1cd
+	 +LTdM6jgjGCMl4LXyzOaKh2XyXwpJitzXZzZ3s7hpYTcNny5aOD24LDtJcJZrj2Pnkiro
+	 wDouVubpqeObXWXLI1YHXWRemz+uYak2J9KqIo3myWUFrtE2QUV/s8EUvGRwCG91WDNXO
+	 X4IveJGV5+PnzhHPYIK7NRZNKWbQKsBlaW1mgA17G5AplZdsBXyBHdzIAGsk+0uz8Dg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233092;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233104;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rKOWAHd3SnxcHvxjifutVX3OXHU5CVaZzE6wd/g5edg=;
-	b=guHxg7FnmNY7Ul0uhjx1thLv4xiP00jRUr9uPQm/Jyy7EdcLPVtugqv5EcEU1rq5rQZx
-	 CUit5aW1CT0Xl9TaHx6Peihe6WzaE4N6oWynK4lZMF9zracBI1DCue+T4FPbKpBPPUDFR
-	 l6DnWADYHhbYQxgqV4lVuz8Xc3qIh9wDuybqQACvGSOIhSlmpF8ADvjb13vjgr7rToDfc
-	 c9BpR8dlF+/kKOATu/2lLdkOFbm/QqVz8jSyn2vH7/xFTQBWgK6/ULW9PrMv7JouNRUaw
-	 mWNIlgCAu5xxMUbzmcDHu0j2pGhCvgVpM7BpMZrmEaeIpYpu1SChxV0LICnFRmwFZiw==
+	bh=Xb+MryPic9AR1cRzOpHWZVN6Kz9eH9mt4uUME/4uG2c=;
+	b=B2FyHCUhrIl3XsNyA1ItPXniU+rLwoipxMtwAsWaHQyzfpqdT80Z6OVYhUIF+b+wUWdO
+	 KOoLtBsdTXnytThXEl/X1Rjm2hJcw5VjFS01Kusf8ZSbCJ+3nhWBqLY+wGVfDcbr5a7e9
+	 ESF+TYz0k+myvmttbh+6JLTZmATUnTreS9yXcyryxeO/D4Ang6gRVPYtPcY1KKxazbyu9
+	 jBM1/p6PvwWXxT5uvgWUNhSZmB97gPvcf5cTVsFFe1jEagpD8B4tR9FKVfOLYYom9O55l
+	 YT0RLKTu3cbet90ckQ3jXh/KXFn2Cm2birPk0vMuAtnuNlohsE677KvSqOccTekde0Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDgbwZpZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Zve0k/VK";
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFA69606A32F;
-	Wed,  2 Dec 2026 17:38:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6495260A3812;
+	Wed,  2 Dec 2026 17:38:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DDgbwZpZ
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zve0k/VK
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796233092;
-	b=H1CXl0u52WWxt84fWoRWX5higg/eSEl7RyUgGGwvsUEMJ+DrpRdd37tSJEJW43Ty4ER5
-	 RFQMUGccW3d794CthRHAdzXR5RictdLA27ygnQUWf0GuPeEiKAchlJSvQhfiR1c9WQ+Cm
-	 hh25TyZcBw/KI2GpTns4+unoE8O32dblDBTujPPKVofneUinYq+lGng5XhVMYE8yK6bG6
-	 iapG5XG9jlw6mWvpghtqbP7iAx0jeZXXj5ZORjexC+NydWCEb977K0yaLmkXAKWU/Rqc+
-	 xrAoTNb78VKAgykj+5zy2F6JTmGWR12xLs5mcpl/+Z4YiWHr0eIX7x2kkOA3lW8fVVQ==
+	t=1796233104;
+	b=zWbz4BF9/lJc1Hwf5R+CfDKn7wMqW5EhlEE4SPb/km4Dw6TXuNWwTzzh26I7bGUIM+in
+	 Uak1D+pQNeg+G31rXNVfgRdOttQmdYyujJoRCK7wucyoO0XHS27DRye9vrkrf5acD0EaG
+	 rSnYYf4ytiPtFQjobRnlTBV+8bmwFShKr3kOgKYrSPMHP/UBWsTzxn/EP5HMMMmbXEBZC
+	 q67DE1+yBkqdfVlcimnnynN5keFllBozNu/DFEup53HSMiElOAzzeXUENSpdQ52YKp9Yk
+	 W/9JzCae84MRm0QpfGuVfFS8RcxJs5pQxY0vLQCw9pUxwP1jIm06z0CfAOjc5oqXulA==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796233092;
+	c=relaxed/relaxed; t=1796233104;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=rKOWAHd3SnxcHvxjifutVX3OXHU5CVaZzE6wd/g5edg=;
-	b=tES9K7HqnIVePQUfX6qB98nksWbfnxR1Qp6172QS7gGkrk/0ghN3Ug21ueIlLdOuN0Wm
-	 IiQjX6vla0FeGybA+d5W/6AaRXnnpPATisdZcYNXRQVzPYCPsV5DNalD5uZloZ2tzEtCD
-	 ZPLU26V9+Tsh9yc2jWfftikPu5pQAOFCWCC4WYa4we58ALJNhJTPtszBXKoOSy1C6H5PA
-	 dMH4ZYVq3FvfhBwdRFVoTD0jvQ4GS6dZsxsdolq8ce0mahrAemVDI3GRxQD0XlA6aEhu9
-	 1DsHddl6O5+pKmHr9VbroDC3GszsxoB4+XitovndeNMNfas/tllcvhBnzmmMnFGBnSA==
+	bh=Xb+MryPic9AR1cRzOpHWZVN6Kz9eH9mt4uUME/4uG2c=;
+	b=kMNUgQ+hCo9DFPPDA6d83Q2klphzD3tRDGycINaJu9+A0IbtJO7kDCvWeCSl32xw+2Zw
+	 xuhogQGqubWJ/nnuvdvUuyoMKBaKVrzcysEoqXgAmXtSKi+ifg8xjG4dELKdLcpaeXEzH
+	 dIzoh/VkZelMEKZvq/iwYczMQApuOXtapd1L6AJDgnYnqJDE2GrniCKUEA3sFdR3VWrn4
+	 UsgxdtHZy9KzZ57/qltOVnqP5nbxbuiglIVdN582RjFOmDM6lh64dnpLX/ewuouYKg1No
+	 MaIft4tJ/nv56+G1JvCmyfINRp+OJ2fZSO6r+bMTTbVmPCs7m0x2ulIIeXBgFrM5Uxg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 6640F1F00930;
-	Wed,  2 Dec 2026 17:37:52 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 102CD1F00893;
+	Wed,  2 Dec 2026 17:38:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233092;
-	bh=rKOWAHd3SnxcHvxjifutVX3OXHU5CVaZzE6wd/g5edg=;
+	s=k20260515; t=1796233104;
+	bh=Xb+MryPic9AR1cRzOpHWZVN6Kz9eH9mt4uUME/4uG2c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=DDgbwZpZRLkQUd8JapmCqOuRUTzn2l4fNI+VD2swwITPLRlGh+zmLT3x6oT4fZPFO
-	 DISCO2S9VkQyt9Cbm4rZ3nI7VC0UAdpNp1qJ+VTXLDszpTOgSemVdb2rYxjfGkGhCP
-	 oR25j6RSxLQnn/05xnDnuDA/tD/Y5Pu9obgqDyLJyHX13KiBSHj3InfNt/rSn5W++Q
-	 CBS2i28LvEhqNfX8mEBkWOy7mSbL3oxiU1VeVkuj1zlfJeJAYzP4+9W8FX1CNrwqNO
-	 46kPPZmgiNgdGDESU1qTFDNQH8063dE/SGTd3Dnh49VHqK6yqS46KMRFMPDJLXj+Iy
-	 ulhN+kpDtQO0g==
+	b=Zve0k/VKiM+TqHlPJToGpunljCbZS3oDyhRMI/YtgOuoxIf5+IxE3KmkLZsnQFJu/
+	 K+F1t34se8q7f4rKPPPYJSZXvVydfzFTTj/++CR7ZggbBcZ4zC1szah72mrW3xaEeQ
+	 s41qwkkWJND0m1rLt2ClOPpJj3YLZv1UXWAHFvnUiHW9GNyPfOj/N8iWp/J65FZKpG
+	 bRCHiJ31+HpA64oAxiGLg44z/OcWJMDXmM5Uonwbycv6FvG7r9iXRWITACmAGBgzHv
+	 Hgi/TLewAyfLjPnN9N0c40HP1IlHnNUBkTuR2aKd6YpkCPz+qtDkyGW6MGCxtLnI0n
+	 DfhLh5HIfvlJg==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E71404F595;
-	Wed,  2 Dec 2026 17:37:51 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id EEA1D4F5AC;
+	Wed,  2 Dec 2026 17:37:52 +0000 (UTC)
 From: Selvamani Rajagopal via B4 Relay <devnull+Selvamani.Rajagopal.onsemi.com@kernel.org>
-Date: Wed, 02 Dec 2026 09:37:47 -0800
-Subject: [PATCH net-next v13 04/15] net: ethernet: oa_tc6: Move constant
- definitions to header file
+Date: Wed, 02 Dec 2026 09:37:53 -0800
+Subject: [PATCH net-next v13 10/15] net: ethernet: oa_tc6: APIs to
+ customize CONFIG0 settings
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-s2500-mac-phy-support-v13-4-a2908fad2693@onsemi.com>
+Message-Id: <20261202-s2500-mac-phy-support-v13-10-a2908fad2693@onsemi.com>
 References: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
 In-Reply-To: <20261202-s2500-mac-phy-support-v13-0-a2908fad2693@onsemi.com>
 To: Selva Rajagopal <selvamani.rajagopal@onsemi.com>, 
@@ -108,11 +108,11 @@ Cc: Selva Rajagopal <Selvamani.Rajagopal@onsemi.com>,
  Jerry Ray <jerry.ray@microchip.com>, 
  Ciprian Regus <ciprian.regus@analog.com>
 X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233065; l=9580;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796233066; l=8041;
  i=Selvamani.Rajagopal@onsemi.com; s=20260531; h=from:subject:message-id;
- bh=xtgxiPVWTI7IFq8obmMmjlkA1cM2aMZbfqq1DDA4QB8=;
- b=GDEE3u0J/I3aLTgdzSXtk6vgIk1bvkFzEmh4sR2UOcmd6X6S2LoNSPIZH4kCrGMFxdnf2BRa8
- M2g+3VPnCa5BW3K7a0uBsxosxeeuefRZX42HnrtlAwnY+R4Ac7oFhyr
+ bh=K4aMB5PMEnhFzas8zAU3unf6gGY4F4BR6SWFfiNec3o=;
+ b=hky6bHmMzNj/ZDLAvYtJYJa0MKs+isMy2VQejDkEpFZVsLw9GrrDsYi9xpG6gh9ayiHDlKD4o
+ HAkW2Ms+h5+AL+vfWhv8S6Jwq2BtTQ8wxSLgWrIrleePDkV3IwIjxXa
 X-Developer-Key: i=Selvamani.Rajagopal@onsemi.com; a=ed25519;
  pk=5QRdM0HS/LGWWcUZZ9hVfZ+qbPQGZCumcTXOiN7Fyug=
 X-Endpoint-Received: by B4 Relay for
@@ -123,299 +123,217 @@ Content-Transfer-Encoding: 7bit
 
 From: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
-To help other source files within the module share the
-constant definitions, some of the definitions from
-oa_tc6_main.c are moved to a header file. This header file
-is still private to OA TC6 framework.
+Add oa_tc6_tx_credit_threshold_set() to let a vendor driver set the
+minimum transmit credits the MAC-PHY needs before it asserts the
+interrupt.
 
-oa_tc6 structure is also moved to this header file as it is
-needed for other source files that are part of OA TC6
-framework.
+Add the OA_TC6_CONFIG_RX_CUT_THROUGH quirk flag. When set,
+oa_tc6_init() enables receive cut-through before the SYNC bit is set.
+This can't be done after oa_tc6_init(), which sets the SYNC bit.
+The flag is ignored if the MAC-PHY does not report cut-through
+capability.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Existing drivers are not affected: the default credit threshold is
+unchanged and cut-through stays disabled unless the quirk is set.
+
 Signed-off-by: Selvamani Rajagopal <Selvamani.Rajagopal@onsemi.com>
 
 ---
 changes in v13
   - No change
 changes in v12
-  - Removed Author entry in the license banner as this is just
-    moving of definitions from source file to this header file.
-changes in v11
-  - Removed the reference to oa_tc6.c in commit message. It is
-    oa_tc6_main.c now.
-changes in v10
-  - No change
-changes in v9
-  - Added Reviewed tag
-changes in v8:
-  - Merged with latest base version's changes
-  - Added Reviewed tag
-changes in v7
-  - No change
-changes in v6
-  - No change
-changes in v5
-  - No change
-changes in v4
-  - Added MMS values 1 and 12, which are used now
-changes in v3
-  - Moved constant definitions from the source to newly created
-    header file for other sources in the directory to share.
-  - Standard specific defines are moved to Linux common header file
-  - First patch
+  - Moved the TX credit threshold API and the RX cut-through
+    quirk out of the S2500 driver patch.
+  - New patch in v12.
 ---
- drivers/net/ethernet/oa_tc6/oa_tc6_main.c    | 107 +----------------------
- drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h | 123 +++++++++++++++++++++++++++
- 2 files changed, 125 insertions(+), 105 deletions(-)
+ Documentation/networking/oa-tc6-framework.rst | 20 +++++++++
+ drivers/net/ethernet/oa_tc6/oa_tc6_main.c     | 65 +++++++++++++++++++++++++++
+ drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h  |  1 +
+ include/linux/oa_tc6.h                        |  7 +++
+ 4 files changed, 93 insertions(+)
 
+diff --git a/Documentation/networking/oa-tc6-framework.rst b/Documentation/networking/oa-tc6-framework.rst
+index 558dc25038d3..2ce95ae58923 100644
+--- a/Documentation/networking/oa-tc6-framework.rst
++++ b/Documentation/networking/oa-tc6-framework.rst
+@@ -476,6 +476,9 @@ The quirk_flags field supports:
+ 
+ - OA_TC6_BROKEN_PHY: Leave MDIO bus registration and PHY connection to the
+   vendor driver instead of the framework.
++- OA_TC6_CONFIG_RX_CUT_THROUGH: Enable receive cut-through in the CONFIG0
++  register. It is ignored if the MAC-PHY does not report cut-through
++  capability.
+ 
+ A zero value for vend1_mms means no Clause 45 ``MDIO_MMD_VEND1``
+ mapping is requested; it does not select MMS 0. For any nonzero value
+@@ -519,6 +522,23 @@ Zero align receive frame feature can be enabled to align all receive ethernet
+ frames data to start at the beginning of any receive data chunk payload with a
+ start word offset (SWO) of zero.
+ 
++.. c:function:: int oa_tc6_tx_credit_threshold_set(struct oa_tc6 *tc6, \
++                                                   u8 thresh)
++
++Sets the minimum number of free transmit credits that must be available
++before the MAC-PHY asserts the interrupt. The default is one credit
++according to OPEN Alliance 10BASE-T1x MAC-PHY Serial Interface specification.
++
++The thresh argument is the encoded TXCTHRESH field value of the CONFIG0
++register, not the credit count:
++
++- 0: one or more credits (default)
++- 1: four or more credits
++- 2: eight or more credits (OA_TC6_CONFIG0_TXCTHRESH_8)
++- 3: sixteen or more credits
++
++A value above 3 does not fit the field and fails with -EINVAL.
++
+ .. c:function:: int oa_tc6_ptp_register(struct oa_tc6 *tc6, \
+                                         struct ptp_clock_info *info)
+ 
 diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-index 8e86cfde6d1c..341d13c97f91 100644
+index e9e7b4ad3b2c..a60bdb857fa4 100644
 --- a/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
 +++ b/drivers/net/ethernet/oa_tc6/oa_tc6_main.c
-@@ -12,111 +12,8 @@
- #include <linux/interrupt.h>
- #include <linux/mdio.h>
- #include <linux/phy.h>
--#include <linux/oa_tc6.h>
--
--/* Control command header */
--#define OA_TC6_CTRL_HEADER_DATA_NOT_CTRL	BIT(31)
--#define OA_TC6_CTRL_HEADER_WRITE_NOT_READ	BIT(29)
--#define OA_TC6_CTRL_HEADER_MEM_MAP_SELECTOR	GENMASK(27, 24)
--#define OA_TC6_CTRL_HEADER_ADDR			GENMASK(23, 8)
--#define OA_TC6_CTRL_HEADER_LENGTH		GENMASK(7, 1)
--#define OA_TC6_CTRL_HEADER_PARITY		BIT(0)
--
--/* Data header */
--#define OA_TC6_DATA_HEADER_DATA_NOT_CTRL	BIT(31)
--#define OA_TC6_DATA_HEADER_DATA_VALID		BIT(21)
--#define OA_TC6_DATA_HEADER_START_VALID		BIT(20)
--#define OA_TC6_DATA_HEADER_START_WORD_OFFSET	GENMASK(19, 16)
--#define OA_TC6_DATA_HEADER_END_VALID		BIT(14)
--#define OA_TC6_DATA_HEADER_END_BYTE_OFFSET	GENMASK(13, 8)
--#define OA_TC6_DATA_HEADER_PARITY		BIT(0)
--
--/* Data footer */
--#define OA_TC6_DATA_FOOTER_EXTENDED_STS		BIT(31)
--#define OA_TC6_DATA_FOOTER_RXD_HEADER_BAD	BIT(30)
--#define OA_TC6_DATA_FOOTER_CONFIG_SYNC		BIT(29)
--#define OA_TC6_DATA_FOOTER_RX_CHUNKS		GENMASK(28, 24)
--#define OA_TC6_DATA_FOOTER_DATA_VALID		BIT(21)
--#define OA_TC6_DATA_FOOTER_START_VALID		BIT(20)
--#define OA_TC6_DATA_FOOTER_START_WORD_OFFSET	GENMASK(19, 16)
--#define OA_TC6_DATA_FOOTER_END_VALID		BIT(14)
--#define OA_TC6_DATA_FOOTER_END_BYTE_OFFSET	GENMASK(13, 8)
--#define OA_TC6_DATA_FOOTER_TX_CREDITS		GENMASK(5, 1)
--
--#define OA_TC6_CTRL_PROT_REPLY_SIZE		4
--#define OA_TC6_CTRL_HEADER_SIZE			4
--#define OA_TC6_CTRL_REG_VALUE_SIZE		4
--#define OA_TC6_CTRL_IGNORED_SIZE		4
--#define OA_TC6_CTRL_MAX_REGISTERS		128
--#define OA_TC6_CTRL_SPI_BUF_SIZE	(OA_TC6_CTRL_HEADER_SIZE +\
--					(OA_TC6_CTRL_MAX_REGISTERS *\
--					(OA_TC6_CTRL_REG_VALUE_SIZE +\
--					OA_TC6_CTRL_PROT_REPLY_SIZE)) +\
--					OA_TC6_CTRL_IGNORED_SIZE)
--
--#define OA_TC6_CHUNK_PAYLOAD_SIZE		64
--#define OA_TC6_DATA_HEADER_SIZE			4
--#define OA_TC6_CHUNK_SIZE			(OA_TC6_DATA_HEADER_SIZE +\
--						OA_TC6_CHUNK_PAYLOAD_SIZE)
--#define OA_TC6_MAX_TX_CHUNKS			48
--#define OA_TC6_SPI_DATA_BUF_SIZE		(OA_TC6_MAX_TX_CHUNKS *\
--						OA_TC6_CHUNK_SIZE)
--#define STATUS0_RESETC_POLL_DELAY		1000
--#define STATUS0_RESETC_POLL_TIMEOUT		1000000
--
--#define OA_TC6_REG_MMS_MASK		GENMASK(19, 16)
--
--/* Internal structure for MAC-PHY drivers */
--struct oa_tc6 {
--	struct net_device *netdev;
--	struct phy_device *phydev;
--	struct mii_bus *mdiobus;
--	struct spi_device *spi;
--	struct mutex spi_ctrl_lock; /* Protects spi control transfer */
--	spinlock_t tx_skb_lock; /* Protects tx skb handling */
--	void *spi_ctrl_tx_buf;
--	void *spi_ctrl_rx_buf;
--	void *spi_data_tx_buf;
--	void *spi_data_rx_buf;
--	struct sk_buff *ongoing_tx_skb;
--	struct sk_buff *waiting_tx_skb;
--	struct sk_buff *rx_skb;
--	u16 tx_skb_offset;
--	u16 spi_data_tx_buf_offset;
--	u16 tx_credits;
--	u8 rx_chunks_available;
--	bool wait_until_start_valid;
--	bool int_flag;
--	bool disable_traffic;
--	bool prot_ctrl;
--	enum oa_tc6_quirk_flag quirk_flags;
--	struct gpio_desc *reset_gpio;
--};
--
--enum oa_tc6_header_type {
--	OA_TC6_CTRL_HEADER,
--	OA_TC6_DATA_HEADER,
--};
--
--enum oa_tc6_register_op {
--	OA_TC6_CTRL_REG_READ = 0,
--	OA_TC6_CTRL_REG_WRITE = 1,
--};
--
--enum oa_tc6_data_valid_info {
--	OA_TC6_DATA_INVALID,
--	OA_TC6_DATA_VALID,
--};
--
--enum oa_tc6_data_start_valid_info {
--	OA_TC6_DATA_START_INVALID,
--	OA_TC6_DATA_START_VALID,
--};
--
--enum oa_tc6_data_end_valid_info {
--	OA_TC6_DATA_END_INVALID,
--	OA_TC6_DATA_END_VALID,
--};
-+
-+#include "oa_tc6_std_def.h"
+@@ -275,9 +275,29 @@ static int oa_tc6_update_standard_capability(struct oa_tc6 *tc6)
+ 		return ret;
+ 	if (regval & OA_TC6_STDCAP_FTSC_CAPABILITY) /* Timestamp */
+ 		tc6->ftsc_capable = true;
++	if (regval & OA_TC6_STDCAP_CTC_CAPABILITY) /* Cut-through */
++		tc6->ctc_capable = true;
+ 	return 0;
+ }
  
- static int oa_tc6_spi_transfer(struct oa_tc6 *tc6,
- 			       enum oa_tc6_header_type header_type, u16 length)
-diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-new file mode 100644
-index 000000000000..6d3e70afca7a
---- /dev/null
-+++ b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
-@@ -0,0 +1,123 @@
-+/* SPDX-License-Identifier: GPL-2.0+ */
-+/*
-+ * Register and driver related definitions to support
-+ * OPEN Alliance 10BASE-T1x MAC-PHY Serial Interface framework.
++static int oa_tc6_rx_cut_through_enable(struct oa_tc6 *tc6)
++{
++	u32 regval;
++	int ret;
++
++	if (!tc6->ctc_capable)
++		return 0;
++
++	ret = oa_tc6_read_register(tc6, OA_TC6_REG_CONFIG0, &regval);
++	if (ret)
++		return ret;
++
++	/* Set Receive Cut-Through Enable */
++	regval |= OA_TC6_CONFIG0_RXCTE;
++
++	return oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, regval);
++}
++
+ static __be32 oa_tc6_prepare_ctrl_header(u32 addr, u8 length,
+ 					 enum oa_tc6_register_op reg_op)
+ {
+@@ -1629,6 +1649,39 @@ int oa_tc6_zero_align_receive_frame_enable(struct oa_tc6 *tc6)
+ }
+ EXPORT_SYMBOL_GPL(oa_tc6_zero_align_receive_frame_enable);
+ 
++/**
++ * oa_tc6_tx_credit_threshold_set - function to set the minimum number of
++ * free transmit credits needed before the MAC-PHY asserts the interrupt.
++ * @tc6: oa_tc6 struct.
++ * @thresh: transmit credit threshold field value, e.g.
++ *	OA_TC6_CONFIG0_TXCTHRESH_8.
++ *
++ * Calling from probe is recommended to avoid concurrent CONFIG0 updates
++ * during the read-modify-write operation.
++ *
++ * Return: 0 on success, -EINVAL if @thresh does not fit the TXCTHRESH
++ * field, otherwise a negative error code from the register access.
 + */
++int oa_tc6_tx_credit_threshold_set(struct oa_tc6 *tc6, u8 thresh)
++{
++	u32 regval;
++	int ret;
 +
-+#ifndef OA_TC6_STD_DEF_H
-+#define OA_TC6_STD_DEF_H
++	if (thresh > OA_TC6_CONFIG0_TXCTHRESH_16)
++		return -EINVAL;
 +
-+#include <linux/bits.h>
-+#include <linux/ptp_clock_kernel.h>
-+#include <linux/net_tstamp.h>
-+#include <linux/netdevice.h>
-+#include <linux/spi/spi.h>
-+#include <linux/skbuff.h>
-+#include <linux/sched.h>
-+#include <linux/wait.h>
-+#include <linux/oa_tc6.h>
++	ret = oa_tc6_read_register(tc6, OA_TC6_REG_CONFIG0, &regval);
++	if (ret)
++		return ret;
 +
-+/* Control command header */
-+#define OA_TC6_CTRL_HEADER_DATA_NOT_CTRL	BIT(31)
-+#define OA_TC6_CTRL_HEADER_WRITE_NOT_READ	BIT(29)
-+#define OA_TC6_CTRL_HEADER_MEM_MAP_SELECTOR	GENMASK(27, 24)
-+#define OA_TC6_CTRL_HEADER_ADDR			GENMASK(23, 8)
-+#define OA_TC6_CTRL_HEADER_LENGTH		GENMASK(7, 1)
-+#define OA_TC6_CTRL_HEADER_PARITY		BIT(0)
++	/* Set Transmit Credit Threshold */
++	regval &= ~OA_TC6_CONFIG0_TXCTHRESH_MASK;
++	regval |= FIELD_PREP(OA_TC6_CONFIG0_TXCTHRESH_MASK, thresh);
 +
-+/* Data header */
-+#define OA_TC6_DATA_HEADER_DATA_NOT_CTRL	BIT(31)
-+#define OA_TC6_DATA_HEADER_DATA_VALID		BIT(21)
-+#define OA_TC6_DATA_HEADER_START_VALID		BIT(20)
-+#define OA_TC6_DATA_HEADER_START_WORD_OFFSET	GENMASK(19, 16)
-+#define OA_TC6_DATA_HEADER_END_VALID		BIT(14)
-+#define OA_TC6_DATA_HEADER_END_BYTE_OFFSET	GENMASK(13, 8)
-+#define OA_TC6_DATA_HEADER_PARITY		BIT(0)
++	return oa_tc6_write_register(tc6, OA_TC6_REG_CONFIG0, regval);
++}
++EXPORT_SYMBOL_GPL(oa_tc6_tx_credit_threshold_set);
 +
-+/* Data footer */
-+#define OA_TC6_DATA_FOOTER_EXTENDED_STS		BIT(31)
-+#define OA_TC6_DATA_FOOTER_RXD_HEADER_BAD	BIT(30)
-+#define OA_TC6_DATA_FOOTER_CONFIG_SYNC		BIT(29)
-+#define OA_TC6_DATA_FOOTER_RX_CHUNKS		GENMASK(28, 24)
-+#define OA_TC6_DATA_FOOTER_DATA_VALID		BIT(21)
-+#define OA_TC6_DATA_FOOTER_START_VALID		BIT(20)
-+#define OA_TC6_DATA_FOOTER_START_WORD_OFFSET	GENMASK(19, 16)
-+#define OA_TC6_DATA_FOOTER_END_VALID		BIT(14)
-+#define OA_TC6_DATA_FOOTER_END_BYTE_OFFSET	GENMASK(13, 8)
-+#define OA_TC6_DATA_FOOTER_TX_CREDITS		GENMASK(5, 1)
+ /**
+  * oa_tc6_start_xmit - function for sending the tx skb which consists ethernet
+  * frame.
+@@ -1790,6 +1843,18 @@ struct oa_tc6 *oa_tc6_init(struct spi_device *spi, struct net_device *netdev,
+ 		return ERR_PTR(ret);
+ 	}
+ 
++	/* Cut-through bits must be configured before SYNC bit is set
++	 * in CONFIG0 register.
++	 */
++	if (tc6->quirks.quirk_flags & OA_TC6_CONFIG_RX_CUT_THROUGH) {
++		ret = oa_tc6_rx_cut_through_enable(tc6);
++		if (ret) {
++			dev_err(&tc6->spi->dev,
++				"Failed to enable RX cut-through: %d\n", ret);
++			return ERR_PTR(ret);
++		}
++	}
 +
-+#define OA_TC6_CTRL_PROT_REPLY_SIZE		4
-+#define OA_TC6_CTRL_HEADER_SIZE			4
-+#define OA_TC6_CTRL_REG_VALUE_SIZE		4
-+#define OA_TC6_CTRL_IGNORED_SIZE		4
-+#define OA_TC6_CTRL_MAX_REGISTERS		128
-+#define OA_TC6_CTRL_SPI_BUF_SIZE	(OA_TC6_CTRL_HEADER_SIZE +\
-+					(OA_TC6_CTRL_MAX_REGISTERS *\
-+					(OA_TC6_CTRL_REG_VALUE_SIZE +\
-+					OA_TC6_CTRL_PROT_REPLY_SIZE)) +\
-+					OA_TC6_CTRL_IGNORED_SIZE)
-+
-+#define OA_TC6_CHUNK_PAYLOAD_SIZE		64
-+#define OA_TC6_DATA_HEADER_SIZE			4
-+#define OA_TC6_CHUNK_SIZE			(OA_TC6_DATA_HEADER_SIZE +\
-+						OA_TC6_CHUNK_PAYLOAD_SIZE)
-+#define OA_TC6_MAX_TX_CHUNKS			48
-+#define OA_TC6_SPI_DATA_BUF_SIZE		(OA_TC6_MAX_TX_CHUNKS *\
-+						OA_TC6_CHUNK_SIZE)
-+#define STATUS0_RESETC_POLL_DELAY		1000
-+#define STATUS0_RESETC_POLL_TIMEOUT		1000000
-+
-+#define OA_TC6_REG_MMS_MASK		GENMASK(19, 16)
-+
-+/* Internal structure for MAC-PHY drivers */
-+struct oa_tc6 {
-+	struct net_device *netdev;
-+	struct phy_device *phydev;
-+	struct mii_bus *mdiobus;
-+	struct spi_device *spi;
-+	struct mutex spi_ctrl_lock; /* Protects spi control transfer */
-+	spinlock_t tx_skb_lock; /* Protects tx skb handling */
-+	void *spi_ctrl_tx_buf;
-+	void *spi_ctrl_rx_buf;
-+	void *spi_data_tx_buf;
-+	void *spi_data_rx_buf;
-+	struct sk_buff *ongoing_tx_skb;
-+	struct sk_buff *waiting_tx_skb;
-+	struct sk_buff *rx_skb;
-+	u16 tx_skb_offset;
-+	u16 spi_data_tx_buf_offset;
-+	u16 tx_credits;
-+	u8 rx_chunks_available;
-+	bool wait_until_start_valid;
-+	bool int_flag;
-+	bool disable_traffic;
-+	bool prot_ctrl;
-+	enum oa_tc6_quirk_flag quirk_flags;
-+	struct gpio_desc *reset_gpio;
-+};
-+
-+enum oa_tc6_header_type {
-+	OA_TC6_CTRL_HEADER,
-+	OA_TC6_DATA_HEADER,
-+};
-+
-+enum oa_tc6_register_op {
-+	OA_TC6_CTRL_REG_READ = 0,
-+	OA_TC6_CTRL_REG_WRITE = 1,
-+};
-+
-+enum oa_tc6_data_valid_info {
-+	OA_TC6_DATA_INVALID,
-+	OA_TC6_DATA_VALID,
-+};
-+
-+enum oa_tc6_data_start_valid_info {
-+	OA_TC6_DATA_START_INVALID,
-+	OA_TC6_DATA_START_VALID,
-+};
-+
-+enum oa_tc6_data_end_valid_info {
-+	OA_TC6_DATA_END_INVALID,
-+	OA_TC6_DATA_END_VALID,
-+};
-+#endif /* OA_TC6_STD_DEF_H */
+ 	ret = oa_tc6_unmask_macphy_error_interrupts(tc6);
+ 	if (ret) {
+ 		dev_err(&tc6->spi->dev,
+diff --git a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
+index cbc4fd661113..f952322c9f17 100644
+--- a/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
++++ b/drivers/net/ethernet/oa_tc6/oa_tc6_std_def.h
+@@ -140,6 +140,7 @@ struct oa_tc6 {
+ 	struct list_head ttsc_skb_list;
+ 	struct ptp_clock *ptp_clock;
+ 	bool ftsc_capable; /* Timestamp capability */
++	bool ctc_capable;  /* cut-through capability */
+ 	u64 tx_hwtstamp_pkts;
+ 	u64 tx_hwtstamp_lost;
+ 	u64 tx_hwtstamp_err;
+diff --git a/include/linux/oa_tc6.h b/include/linux/oa_tc6.h
+index f34ed8218a7c..35b536741d01 100644
+--- a/include/linux/oa_tc6.h
++++ b/include/linux/oa_tc6.h
+@@ -20,6 +20,7 @@
+ /* Standard Capabilities Register */
+ #define OA_TC6_REG_STDCAP			0x0002
+ #define OA_TC6_STDCAP_DIRECT_PHY_REG_ACCESS	BIT(8)
++#define OA_TC6_STDCAP_CTC_CAPABILITY		BIT(7)
+ #define OA_TC6_STDCAP_FTSC_CAPABILITY		BIT(6)
+ 
+ /* Reset Control and Status Register */
+@@ -30,6 +31,10 @@
+ #define OA_TC6_REG_CONFIG0			0x0004
+ #define OA_TC6_CONFIG0_SYNC			BIT(15)
+ #define OA_TC6_CONFIG0_ZARFE_ENABLE		BIT(12)
++#define OA_TC6_CONFIG0_TXCTHRESH_MASK		GENMASK(11, 10)
++#define OA_TC6_CONFIG0_TXCTHRESH_8		2	/* 0b10: >=8 credits */
++#define OA_TC6_CONFIG0_TXCTHRESH_16		3	/* 0b11: >=16 credits */
++#define OA_TC6_CONFIG0_RXCTE			BIT(8)
+ #define OA_TC6_CONFIG0_FTSE_ENABLE		BIT(7)
+ #define OA_TC6_CONFIG0_FTSS_64BIT_TSTAMP	BIT(6)
+ #define OA_TC6_CONFIG0_PROTE			BIT(5)
+@@ -82,6 +87,7 @@ struct oa_tc6;
+ 
+ enum oa_tc6_quirk_flag {
+ 	OA_TC6_BROKEN_PHY = BIT(0),
++	OA_TC6_CONFIG_RX_CUT_THROUGH = BIT(1),
+ };
+ 
+ struct oa_tc6_quirks {
+@@ -104,6 +110,7 @@ int oa_tc6_read_registers(struct oa_tc6 *tc6, u32 address, u32 value[],
+ 			  u8 length);
+ netdev_tx_t oa_tc6_start_xmit(struct oa_tc6 *tc6, struct sk_buff *skb);
+ int oa_tc6_zero_align_receive_frame_enable(struct oa_tc6 *tc6);
++int oa_tc6_tx_credit_threshold_set(struct oa_tc6 *tc6, u8 thresh);
+ int oa_tc6_mdiobus_read_c45(struct mii_bus *bus, int addr, int devnum,
+ 			    int regnum);
+ int oa_tc6_mdiobus_write_c45(struct mii_bus *bus, int addr, int devnum,
 
 -- 
 2.43.0
