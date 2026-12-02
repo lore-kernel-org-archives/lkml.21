@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796201962;
-	b=LxL6ti1stc/1LcPAdecZBbZcBefBxmfQTO/nkmYu9D6O5qMyeQkwp58N1l5gs19VtblR
-	 Vd18OIWrNB9F+W8QabEYxtFbvP20mDCr3lZQAxxhYKbne74APHw4HXvYV/EZMqqRTtEPx
-	 ++4ddVwjnqnEW66MYLKyHo3a6vhNYntSpljVxJGe7c6daZa1T1qA32rx9uxm8eKuAmfEc
-	 cGAVb31bxp37sSjaE4FxJ5P/0sbHTzLitFiVjdVZfJVpVurrNtH8UtAed9y0A/J/BA8p2
-	 jXW+mg8NNQO++Ta8bNet+m2nnLC5fmf5seTUTwaNKd6rlw2jfWXEV2WrpQJzp/VIvbw==
+	t=1796201958;
+	b=O0nRYgSshyFzxmQ4cbcKmnFqK3hPEOFuh4MEbnBXOlMoaogSp0Hi5fu1zsfubWYtOoxz
+	 5Fc3flICXI4QBId+uxNBpiSj9HVZ047SZABnKYVnGDJYMKg2P+pbF/zKyL4DRlDBr+E7n
+	 81wFbXOOPI0AwIVWWVhbekooyJJsFrVLX9VEXrAeNVOIwwX2Cl6RDUgx3WBvUGS0wqdcc
+	 jzE5dGVOtXxlr1walILdhrcTxuaCMfxkKA99scOIjMYh9cJMdAo+l+PIh4F9fAeDMcncR
+	 otFD97GlQaoVU5ZKOUXZi4O7CfCJa4ed7ehxOSZrZhy5POjsy/DX5doToWlvrbuIoEA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201962;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201958;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iYtfcX+WzHRYTkwu3eEGBws2fviRelhQCa/yMdpwxQw=;
-	b=xuG7xk0yhlH9L9Hi/c/EioFh60V+RVtH/8UejDKCfXpp2X+gbSb3mI0ktw756tWfcgSA
-	 tyNXPpw+FbxBKpOmT213CRu0o5GGno1oIJD/r++xztMw6j0IBth3kErMUajGSuon5f9fZ
-	 vXCdO9D7IeH/OpKXGroLMxC6gmvuvFWGxwMFkVwiI6KlbBjGwbZx+4NFu9DscyNKqD9hl
-	 9UnUqip0Omhs4Mp41tYDsNYlmpS9+KeTzuc/SBLiJQqCi04waVE8nux4RM8pzoJgTi63I
-	 RgstVZnlZq3rgWecpYp+8AV8/TeKRTBFxM4OTdDvs4Jr+jRGTIszWFguwPJXrMBLKJQ==
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=;
+	b=EgZhTojiQPThRgtnGQS2X+YdhwiGOpkg3uTXsNn5QJptx6bWBh7B2dksiv6pTYt3HIyI
+	 O8aRjqnOFES49ypwyhMjc5kGFNv89O/xZt/9aEvwDW/27pR6xxLj952zgbg/o83v24Qpy
+	 C8zSlLQupGm6/jaYj/q4FZs2qOZe44QLsNn6I9T6xKC4VdvNMoBmBR/imV5Wv3utsTviY
+	 9IVEW+21IImBoZIZPKQIoGlX3c1PoqNpb9u6lNBA9ymjOc5/44wMvtXQ7YuPbNkhC4pYz
+	 67QSd81rsQO/nghdae8Uz6hEearqha2+giMIeOikLU8aZL1ZOgXyHybaPofbI+Ovvnw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLRRSPYU;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lShJdac5;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B31C606A323;
-	Wed,  2 Dec 2026 08:59:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1B7A606A33B;
+	Wed,  2 Dec 2026 08:59:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nLRRSPYU
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lShJdac5
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796201962;
-	b=SjGG7VeZ16wApbucQ1acsjIWdSSbwS4CgkrcG6aBY1IgweoJiH7u9pZsGDZcJcTFlRmq
-	 fiC8D/9lRtd3wSwatgMO5+t+UkCwq3AJXdc41BAz5t4wDS2+WIPeXNc2qbPQIUoCBoxTb
-	 Yzz6YGiGYXptdDqI+J9QuMUnXZCMC/wawHgrIJeXe7EOJuObIp612gTKTVcoAnrJe+AXU
-	 h46PCeLb/05RL4ctBMjG8BedBbyP5ZPgu23w2Jd1vnssS3k2qTRSNGeqOhn7qQK9FO3w6
-	 x1vTl+kfl90IY+BoqdNxMfZh4PVF5rFBwYkD7udgmpt654SK7Ly+Kz4ckyytMtEmEBw==
+	t=1796201958;
+	b=jpJpHmfQf2WadLJPaOqVIfa+0GKhtuNlp65z80qOgVCrlh7gSsJ74HqX5UGZSa5arrR/
+	 1TN+tg7/0VMDV++neXwJKu2NijO7N8fkZgKzMXCKWuCyQXr2ImZEtul0EK1D+ca9PUfSe
+	 VhWmL6aYHL9XuDKKzcp4hY3LClTIi09dhbPCeYkeBNvUdCWu6wnh8NAHPTYbXf9Nn1vHf
+	 ByYCylulF1N3GfWBmia2Q/L5EtgvHTJn1pheuHtLazj7I7J+bVE52SyrSBqKsKsBVl19S
+	 vfYwpnN27Mjw0qujQ6UVqz/HkYalFwkvx2Hy66Wcngx2ejtsGfJGIGIjXCcoynz1PMQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796201962;
+	c=relaxed/relaxed; t=1796201958;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=iYtfcX+WzHRYTkwu3eEGBws2fviRelhQCa/yMdpwxQw=;
-	b=WRI8P1Z0aF9D1oGxK5M5vEE2PtLW3Qq0gqc72b5lsiVLzrEX4wu3GvrE1m6aoqEvPJ0K
-	 0p/kVkBAPm+5vvMOuTkmsFiESZyr91FtB+xTQ2iCSl/ysY9eT4W4E7pWDghA3XjiSTPN3
-	 rwniLZzQ6KyQGZi8Q8IjSoEWO5kq/kOVgd48ahZF/hb0IbLkMI4uLNYLr9olI21aIyz9F
-	 CRXZVoighdEwBu2udXOWqGMPjcIC/sL8TolowyJtFQgJwMoGQjy3AupiROg9fXPpkpjP4
-	 IytIPXpI+3ftn0SdxeokgnhiaHBDC/Tq628PtwlT25o/myJpsiMqFQjvRvOGacarGRA==
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=;
+	b=eminXpQSpwsnmK+hyeQhApGKGfcu7KLozth7YdmrwpvkZ8CWlSSAtWNsaB4kSLsV4I2i
+	 uUu8rouJdHSBHQERCb18WbsEAanwUETdk+NOsApZCrx8uSpjdGVWGnkIgc02yV4ryRwJ3
+	 t5e754khCwOpq5vuTfY/wD7sF8A89Mspm4AiN2zff9hI8leucSZ8L3YZN1fXQDnUYk0xx
+	 NBRurYLsWpFshhwlyiErm2c8J7JuCooEA8UQ9x5BqkZrLAI2DkNfurkEg+GOLWHO+Ilk/
+	 teKiKG5Wnv9wBb+nNyn8K7pN5583rHOI5SjGFmNiRT81vsEcFfoTS2o4/NggbxXhJuw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EE2EC1F00924;
-	Wed,  2 Dec 2026 08:59:08 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id C75F21F0089C;
+	Wed,  2 Dec 2026 08:59:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796201962;
-	bh=iYtfcX+WzHRYTkwu3eEGBws2fviRelhQCa/yMdpwxQw=;
+	s=k20260515; t=1796201958;
+	bh=fICU5v15WcyDiX3mXHRjkfHnNBet0eV2N0tX7MHWxt0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=nLRRSPYU1rkRJ9Ky09d0Kukl8Xc/Nhdp8aU2N16XYSeHwE/Fh66zYngp9KQzO3VqT
-	 m9vExt7xmrEpTfFp3N4LJ+T0M83IDJK0ZmkZvc2ScUBU9lTELzjuH5r5dEoO5qmDgW
-	 zd7IKM5uAqmmlSODKo9le0hGuPsCmlwCVE/Os3o2QujrOmV6E4Z3s12GGG6b/r6WPg
-	 O/H1u1LeHG8cqDQm1NkRGb1NAm/HPQxoE6uWrHGVYe+/kcjZlG77ETgWvaRem+D7kp
-	 djjVUyi8oCul2EMNkM8o2OICW60jIlB6y5tQOL9PrNz9O3y5otpH77Ldf/wt2ZS8Vu
-	 bpYxJjbNLQpOQ==
+	b=lShJdac5RZ1GJYf12GusZ1kATtkUXYhvl1lDIcvnRKfjCPYnZ2KVC5bV0cZEooIGi
+	 T23mkxFHit5w45p1tdZB2b3x3iL4XvgbWTy19a5D1VL+guH4w8Vey/MtBFspcVugzF
+	 a0YfHu8dD+OkF5AfzbSqdPDNgGv9NTLjmTT8PjANbepbO5TpZ2UBc4NodwNFRqcGG6
+	 wVWHmLQq0BeH5N5mqJvq4XMQkfrqBi72h9D1xWglEjm69txWROdNuzBpcQMriqvxgp
+	 1+BOfXgDVKCpZmJgSDgb3M0UJy4GAs29r0iktGvZJOPtpz6xGcnBBHbmmo2saYo3hg
+	 dmNztSy0AAIyQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 04E004F348;
-	Wed,  2 Dec 2026 08:59:06 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 553644F338;
+	Wed,  2 Dec 2026 08:59:05 +0000 (UTC)
 From: Jack Wu via B4 Relay <devnull+jackbb_wu.compal.com@kernel.org>
-Date: Wed, 02 Dec 2026 16:59:05 +0800
-Subject: [PATCH net-next v14 6/6] net: wwan: t9xx: Add AT & MBIM WWAN ports
+Date: Wed, 02 Dec 2026 16:59:01 +0800
+Subject: [PATCH net-next v14 2/6] net: wwan: t9xx: Add control plane
+ transaction layer framework
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-t9xx_driver_v1-v14-6-08ebc870ea94@compal.com>
+Message-Id: <20261202-t9xx_driver_v1-v14-2-08ebc870ea94@compal.com>
 References: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
 In-Reply-To: <20261202-t9xx_driver_v1-v14-0-08ebc870ea94@compal.com>
 To: Loic Poulain <loic.poulain@oss.qualcomm.com>, 
@@ -105,11 +106,11 @@ Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
  linux-doc@vger.kernel.org
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796201942; l=23752;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796201942; l=4384;
  i=jackbb_wu@compal.com; s=20260526; h=from:subject:message-id;
- bh=TUWDXy/GOVKQICvIXW1filEvuFGBtuS0J/XagsjUhNY=;
- b=v5tNul3f82PfoWOjnoIlZIrDTS4Y1wSLcuWRVwOSkXzQ3034cs0upQgKxdqiVpRX4JqvYnRDA
- SAZkaQUhRVlBf1EA5RoHiHv+SsVF3hN6LZ4TuHHVN7lxV9mXVbE3IkH
+ bh=shY3kDnZtaEvc4BMt0zSFQSsD5CeUMBH2ILvOLLuGwo=;
+ b=nbvTAmwlbUZ80klkrPkjkOMA6DOtLO/3qUFtJ1MONiy8X8hiH8bdCbyfRbzvEEbqD4mEL2BnY
+ CBs3ecu1jwNBlpmUWju0Dh+iVL5F0KOc1r8QRDv+m5bhiUzdeW7DBIc
 X-Developer-Key: i=jackbb_wu@compal.com; a=ed25519;
  pk=VH1prTWixNl8OEUPPSfII3p46MzJpQN8J3+ecE1tZXg=
 X-Endpoint-Received: by B4 Relay for jackbb_wu@compal.com/20260526 with
@@ -120,700 +121,157 @@ Content-Transfer-Encoding: 7bit
 
 From: Jack Wu <jackbb_wu@compal.com>
 
-Add AT & MBIM ports to the port infrastructure.
+Introduce the control plane and transaction layer framework
+for the T9XX WWAN driver. This patch adds the core data
+structures (mtk_ctrl_blk, mtk_ctrl_trans) and initialization
+entry points that subsequent patches build upon.
 
-mtk_port_wwan_init() only prepares the port object; wwan_create_port()
-is called from mtk_port_wwan_enable(). enable() runs on FSM_STATE_READY
-through the new mtk_port_enable_by_type(PORT_TBL_MD) hook, which enables
-every MD-table port the device marked enabled, internal ports included.
-CCCI_UART2 and CCCI_MBIM get CLDMA1 TXQ(5)/RXQ(5) and TXQ(2)/RXQ(2) in
-mtk_queue_info[].
-
-The implemented WWAN port operations are start, stop, tx and
-tx_blocking. The tx path copies with skb_copy_bits(), handling the
-non-linear skb the WWAN core supplies for writes larger than one
-fragment. One write() is capped at MTK_PORT_MAX_TX_PKT CCCI packets
-(SKB_LIST_MAX_LEN, the HIF queue depth) and anything larger is rejected
-with -EMSGSIZE: every packet after the first is submitted with
-force_send, which bypasses the depth check, so without a cap a single
-write could queue an unbounded number of skbs. The same cap bounds the
-second copy of the message the tx path holds and the number of times
-skb_copy_bits() re-walks the source fragment chain.
-
-The first packet of every write() is depth checked. A blocking write
-waits on the port's trb wait queue for the HIF queue to drop below its
-depth before it submits anything, rather than bypassing the check, so
-blocking writers whose waits are cut short by signals cannot grow the
-queue either. Like the t7xx .tx path, this wait sleeps interruptibly
-under the WWAN core's ops_lock, with no timeout. A blocking write then
-also waits, the same way, for each of its packets to complete, so that
-it returns the modem's TX status.
-
-start() publishes the wwan_port under w_priv.w_lock together with
-PORT_S_OPEN, so the receive path can never see an open port with a NULL
-wwan_port and drop the reply to a command that open made possible.
-
-TX back-pressure is reported through wwan_port_txon()/txoff() rather
-than a .tx_poll operation: a queue-full submit failure pauses the port
-and a per-port tx_complete hook resumes it from TRB completion, so
-poll() sleeps on the WWAN core's own waitqueue - whose lifetime is
-pinned by the open file - instead of a driver waitqueue that
-wwan_remove_port() can outlive. The pause path drops w_lock before
-querying the HIF for queue occupancy, because HIF teardown holds
-trans->submit_lock while the TRB completions it flushes call back into
-the port under w_lock.
+The control plane block (ctrl_blk) starts out with only the
+device back-pointer and an opaque pointer to the transport
+context; later patches add the port layer and FSM hooks to
+it. The actual DMA engine and TX/RX service
+implementations are added in subsequent patches, and
+mtk_ctrl_init() and mtk_ctrl_exit() get their first callers
+there, in pcie/mtk_trans_ctrl.c.
 
 Signed-off-by: Jack Wu <jackbb_wu@compal.com>
 ---
 v14:
-  - mtk_port_wwan_close() clears PORT_S_OPEN itself; ->exit is optional
-    (Sashiko, raised on patch 4)
-  - Comment: a port disable that ends the wait for a submitted skb
-    returns -EBADF
-  - The wwan_port_ops instance is named mtk_wwan_port_ops
+  - No change
 ---
- drivers/net/wwan/t9xx/mtk_ctrl_plane.h      |   4 +
- drivers/net/wwan/t9xx/mtk_port.c            |  24 ++
- drivers/net/wwan/t9xx/mtk_port.h            |  21 +-
- drivers/net/wwan/t9xx/mtk_port_io.c         | 428 ++++++++++++++++++++++++++++
- drivers/net/wwan/t9xx/mtk_port_io.h         |   6 +
- drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c |   8 +
- 6 files changed, 489 insertions(+), 2 deletions(-)
+ drivers/net/wwan/t9xx/Makefile              |  1 +
+ drivers/net/wwan/t9xx/mtk_ctrl_plane.c      | 45 +++++++++++++++++++++++++++++
+ drivers/net/wwan/t9xx/mtk_ctrl_plane.h      | 19 ++++++++++++
+ drivers/net/wwan/t9xx/mtk_dev.h             |  3 ++
+ drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h | 15 ++++++++++
+ 5 files changed, 83 insertions(+)
 
-diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
-index 0bfec975846d..d4ac4627a219 100644
---- a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
-+++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
-@@ -21,6 +21,10 @@ enum mtk_ccci_ch {
- 	/* to MD */
- 	CCCI_CONTROL_RX = 0x2000,
- 	CCCI_CONTROL_TX = 0x2001,
-+	CCCI_UART2_RX = 0x200A,
-+	CCCI_UART2_TX = 0x200C,
-+	CCCI_MBIM_RX = 0x20D0,
-+	CCCI_MBIM_TX = 0x20D1,
- };
+diff --git a/drivers/net/wwan/t9xx/Makefile b/drivers/net/wwan/t9xx/Makefile
+index 0eb5fb1be0e2..65b3c1f70c36 100644
+--- a/drivers/net/wwan/t9xx/Makefile
++++ b/drivers/net/wwan/t9xx/Makefile
+@@ -3,4 +3,5 @@
+ obj-$(CONFIG_MTK_T9XX) += mtk_t9xx.o
  
- enum mtk_trb_cmd_type {
-diff --git a/drivers/net/wwan/t9xx/mtk_port.c b/drivers/net/wwan/t9xx/mtk_port.c
-index 92fc79145285..b305ec9c8fcf 100644
---- a/drivers/net/wwan/t9xx/mtk_port.c
-+++ b/drivers/net/wwan/t9xx/mtk_port.c
-@@ -48,6 +48,8 @@ void mtk_port_release(struct kref *port_kref)
- 	struct mtk_port *port;
- 
- 	port = container_of(port_kref, struct mtk_port, kref);
-+	if (mtk_port_get_ops(port->info.type)->exit)
-+		mtk_port_get_ops(port->info.type)->exit(port);
- 	kfree(port);
- }
- 
-@@ -266,6 +268,10 @@ static int mtk_port_tx_complete(struct sk_buff *skb)
- 				     "Failed to send data: status:%d, port:%s\n",
- 				     trb->status, port->info.name);
- 
-+	/* Locking rule: see struct mtk_port_ops. */
-+	if (mtk_port_get_ops(port->info.type)->tx_complete)
-+		mtk_port_get_ops(port->info.type)->tx_complete(port);
-+
- 	return mtk_port_ch_trb_complete(skb);
- }
- 
-@@ -605,6 +611,21 @@ int mtk_port_ch_disable(struct mtk_port *port)
- 	return ret;
- }
- 
-+static void mtk_port_enable_by_type(struct mtk_port_mngr *port_mngr, int tbl_type)
-+{
-+	struct mtk_port *port;
-+	unsigned long index;
-+
-+	/* READY is reached at most once per bind and FSM_STATE_OFF is
-+	 * terminal, so port->peer_enabled never carries over from an
-+	 * earlier port enumeration.
-+	 */
-+	xa_for_each(&port_mngr->port_tbl[tbl_type], index, port) {
-+		if (port->peer_enabled)
-+			mtk_port_get_ops(port->info.type)->enable(port);
-+	}
-+}
-+
- void mtk_port_mngr_fsm_state_handler(struct mtk_fsm_param *fsm_param, void *arg)
- {
- 	struct mtk_port_mngr *port_mngr;
-@@ -618,6 +639,9 @@ void mtk_port_mngr_fsm_state_handler(struct mtk_fsm_param *fsm_param, void *arg)
- 	case FSM_STATE_OFF:
- 		mtk_port_disable(port_mngr);
- 		break;
-+	case FSM_STATE_READY:
-+		mtk_port_enable_by_type(port_mngr, PORT_TBL_MD);
-+		break;
- 	default:
- 		break;
- 	}
-diff --git a/drivers/net/wwan/t9xx/mtk_port.h b/drivers/net/wwan/t9xx/mtk_port.h
-index e2fee932d082..1383142e154b 100644
---- a/drivers/net/wwan/t9xx/mtk_port.h
-+++ b/drivers/net/wwan/t9xx/mtk_port.h
-@@ -9,6 +9,7 @@
- #include <linux/bits.h>
- #include <linux/skbuff.h>
- #include <linux/types.h>
-+#include <linux/wwan.h>
- #include <linux/xarray.h>
- 
- #include "mtk_ctrl_plane.h"
-@@ -34,8 +35,10 @@
- #define MTK_INFO_FLD_EN		((u16)BIT(15))
- #define MTK_INFO_FLD_CHID	GENMASK(14, 0)
- 
--/* State bits, not locks: callers serialise ->enable(), ->disable() and
-- * open of a port.  The atomic bitops only make a repeated call a no-op.
-+/* State bits, not locks: callers serialise ->enable(), ->disable() and the
-+ * open of an internal port.  A WWAN open comes from userspace: its node
-+ * exists only after ->enable(), and w_priv.w_lock orders it against
-+ * ->disable().  The atomic bitops only make a repeated call a no-op.
-  */
- enum mtk_port_status {
- 	PORT_S_ENABLE,
-@@ -57,6 +60,7 @@ enum mtk_port_tbl {
- 
- enum mtk_port_type {
- 	PORT_TYPE_INTERNAL,
-+	PORT_TYPE_WWAN,
- 	PORT_TYPE_MAX
- };
- 
-@@ -65,6 +69,18 @@ struct mtk_internal_port {
- 	int (*recv_cb)(void *arg, struct sk_buff *skb);
- };
- 
-+struct mtk_wwan_port {
-+	/* w_lock serialises w_port and PORT_S_OPEN against the receive path,
-+	 * and txoff/txon against TX completion.  It is a leaf: the receive
-+	 * path and TX completion can both take it with trans->submit_lock
-+	 * held, during HIF teardown, so it is never held across a call into
-+	 * the HIF.
-+	 */
-+	struct mutex w_lock;
-+	enum wwan_port_type w_type;
-+	struct wwan_port *w_port;
-+};
-+
- struct mtk_port_cfg {
- 	enum mtk_ccci_ch tx_ch;
- 	enum mtk_ccci_ch rx_ch;
-@@ -89,6 +105,7 @@ struct mtk_port {
- 	wait_queue_head_t trb_wq;
- 	struct mtk_port_mngr *port_mngr;
- 	struct mtk_internal_port i_priv;
-+	struct mtk_wwan_port w_priv;
- };
- 
- struct mtk_port_mngr {
-diff --git a/drivers/net/wwan/t9xx/mtk_port_io.c b/drivers/net/wwan/t9xx/mtk_port_io.c
-index 392d2ae54ef5..dd0a8ed4ed79 100644
---- a/drivers/net/wwan/t9xx/mtk_port_io.c
-+++ b/drivers/net/wwan/t9xx/mtk_port_io.c
-@@ -3,8 +3,12 @@
-  * Copyright (c) 2022, MediaTek Inc.
-  */
- #include <linux/netdevice.h>
-+#include <linux/sched/signal.h>
-+#include <linux/wait.h>
-+#include <linux/wwan.h>
- 
- #include "mtk_port_io.h"
-+#include "pcie/mtk_trans_ctrl.h"
- 
- static void mtk_port_put_locked(struct mtk_port *port)
- {
-@@ -20,6 +24,132 @@ static void mtk_port_struct_init(struct mtk_port *port)
- 	init_waitqueue_head(&port->trb_wq);
- }
- 
-+/* Packets after the first carry force_send, which bypasses the HIF depth
-+ * check, so one write() must not exceed one queue depth.  AT commands and
-+ * MBIM control messages are far smaller than that.
+ mtk_t9xx-y := \
++	mtk_ctrl_plane.o \
+ 	pcie/mtk_pci.o
+diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.c b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+new file mode 100644
+index 000000000000..b755b6f03a72
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.c
+@@ -0,0 +1,45 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Copyright (c) 2022, MediaTek Inc.
 + */
-+#define MTK_PORT_MAX_TX_PKT	SKB_LIST_MAX_LEN
 +
-+/* A blocking write waits here rather than have its first packet refused by
-+ * the depth check: a refused packet is freed with its trb and cannot be
-+ * submitted again.  TX completions and port state changes wake trb_wq.
-+ */
-+static int mtk_port_wait_tx_space(struct mtk_port *port)
-+{
-+	union ctrl_hif_cmd_data hif_cmd = { .rx_ch = port->info.rx_ch };
-+	struct mtk_md_dev *mdev = port->port_mngr->ctrl_blk->mdev;
-+	DEFINE_WAIT_FUNC(wait, woken_wake_function);
-+	int ret = 0;
++#include <linux/device.h>
 +
-+	add_wait_queue(&port->trb_wq, &wait);
-+	/* The check takes submit_lock, so it cannot be a wait_event()
-+	 * condition.  An error from it is left to the submit to report.
-+	 */
-+	while (mtk_pcie_hif_cmd_func(mdev, HIF_CTRL_CMD_CHECK_TX_FULL, &hif_cmd) > 0 &&
-+	       !test_bit(PORT_S_FLUSH, &port->status) &&
-+	       test_bit(PORT_S_WR, &port->status)) {
-+		if (signal_pending(current)) {
-+			ret = -ERESTARTSYS;
-+			break;
-+		}
-+		wait_woken(&wait, TASK_INTERRUPTIBLE, MAX_SCHEDULE_TIMEOUT);
-+	}
-+	remove_wait_queue(&port->trb_wq, &wait);
++#include "mtk_ctrl_plane.h"
 +
-+	return ret;
-+}
-+
-+/* Every packet is built before any is submitted: the WWAN core turns a
-+ * partial write into a whole-write failure and userspace re-sends the whole
-+ * message, so a submit that fails midway leaves a prefix on the wire.  It
-+ * cannot be retried here - the skb is freed with its trb - so it is logged.
++/**
++ * mtk_ctrl_init() - Initialize the control plane block.
++ * @mdev: Pointer to the MTK modem device.
 + *
-+ * -EINTR means the skb was already submitted, so that packet counts as
-+ * accepted and the remaining ones are still sent.  A port disable that ends
-+ * the wait for a submitted skb returns -EBADF instead: the write fails and
-+ * the port is removed.
++ * Allocates and initializes the control plane block
++ * associated with @mdev.  Runs once per bind; the allocation is
++ * devres managed and is released at unbind, not by
++ * mtk_ctrl_exit().
 + *
-+ * A non-blocking write is done once its packets are queued: a TX error
-+ * reported later for one of them is only logged by the completion.
++ * Return: 0 on success, -ENOMEM on allocation failure.
 + */
-+static int mtk_port_common_write(struct mtk_port *port, struct sk_buff *src, bool blocking)
++int mtk_ctrl_init(struct mtk_md_dev *mdev)
 +{
-+	u32 packet_size, left_cnt = src->len, cur_pos;
-+	u32 sent_len = 0;
-+	struct sk_buff_head list;
-+	bool force_send = false;
-+	struct sk_buff *skb;
-+	int ret;
-+
-+	ret = mtk_port_status_check(port);
-+	if (ret)
-+		return ret;
-+
-+	if (src->len > MTK_PORT_MAX_TX_PKT * port->tx_mtu)
-+		return -EMSGSIZE;
-+
-+	if (blocking) {
-+		ret = mtk_port_wait_tx_space(port);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	__skb_queue_head_init(&list);
-+
-+	while (left_cnt) {
-+		packet_size = min_t(u32, left_cnt, port->tx_mtu);
-+		skb = __dev_alloc_skb(packet_size + sizeof(struct mtk_ccci_header),
-+				      GFP_KERNEL);
-+		if (!skb) {
-+			ret = -ENOMEM;
-+			goto err_purge;
-+		}
-+
-+		skb_reserve(skb, sizeof(struct mtk_ccci_header));
-+
-+		/* The payload is copied into the driver's own skbs: the core
-+		 * frees its chain as soon as ->tx() fails, and a packet already
-+		 * queued to the HIF must outlive that.
-+		 */
-+		cur_pos = src->len - left_cnt;
-+		ret = skb_copy_bits(src, cur_pos, skb_put(skb, packet_size), packet_size);
-+		if (ret) {
-+			dev_err(port->port_mngr->ctrl_blk->mdev->dev,
-+				"Failed to copy data for port(%s)\n", port->info.name);
-+			dev_kfree_skb_any(skb);
-+			goto err_purge;
-+		}
-+
-+		__skb_queue_tail(&list, skb);
-+		left_cnt -= packet_size;
-+	}
-+
-+	while ((skb = __skb_dequeue(&list))) {
-+		/* mtk_port_send_data() may free the skb, so sample its length
-+		 * while it is still valid.
-+		 */
-+		packet_size = skb->len;
-+
-+		ret = mtk_port_send_data(port, skb, blocking, force_send);
-+		if (ret < 0 && ret != -EINTR)
-+			goto err_submit;
-+
-+		sent_len += packet_size;
-+		force_send = true;
-+	}
-+
-+	return 0;
-+
-+err_submit:
-+	if (sent_len)
-+		dev_err_ratelimited(port->port_mngr->ctrl_blk->mdev->dev,
-+				    "Partial write on port(%s): %u of %u bytes sent, error:%d\n",
-+				    port->info.name, sent_len, src->len, ret);
-+err_purge:
-+	__skb_queue_purge(&list);
-+	return ret;
-+}
-+
- static int mtk_port_internal_init(struct mtk_port *port)
- {
- 	mtk_port_struct_init(port);
-@@ -212,8 +342,306 @@ static const struct mtk_port_ops port_internal_ops = {
- 	.recv = mtk_port_internal_recv,
- };
- 
-+static void mtk_port_get_locked(struct mtk_port *port)
-+{
-+	mutex_lock(&mtk_port_mngr_grp_mtx);
-+	kref_get(&port->kref);
-+	mutex_unlock(&mtk_port_mngr_grp_mtx);
-+}
-+
-+static int mtk_port_wwan_open(struct wwan_port *w_port)
-+{
-+	struct mtk_port *port;
-+	int ret;
-+
-+	port = wwan_port_get_drvdata(w_port);
-+	mtk_port_get_locked(port);
-+
-+	/* mtk_port_common_open() is what sets PORT_S_OPEN, and the RX path
-+	 * tests it together with w_port, so both are published under w_lock.
-+	 */
-+	mutex_lock(&port->w_priv.w_lock);
-+	ret = mtk_port_common_open(port);
-+	if (!ret)
-+		port->w_priv.w_port = w_port;
-+	mutex_unlock(&port->w_priv.w_lock);
-+	if (ret) {
-+		mtk_port_put_locked(port);
-+		return ret;
-+	}
-+
-+	/* WWAN_PORT_TX_OFF persists on the wwan_port across close/open
-+	 * cycles; start every session writable.
-+	 */
-+	wwan_port_txon(w_port);
-+
-+	return 0;
-+}
-+
-+static void mtk_port_wwan_close(struct wwan_port *w_port)
-+{
-+	struct mtk_port *port = wwan_port_get_drvdata(w_port);
-+
-+	/* Clear PORT_S_OPEN under the same lock mtk_port_wwan_recv() holds, so
-+	 * a receive that saw the port open has finished its wwan_port_rx()
-+	 * before stop() returns and the core purges its rx queue.
-+	 */
-+	mutex_lock(&port->w_priv.w_lock);
-+	clear_bit(PORT_S_OPEN, &port->status);
-+	mtk_port_common_close(port);
-+	mutex_unlock(&port->w_priv.w_lock);
-+
-+	mtk_port_put_locked(port);
-+}
-+
-+/* Called for every TX completion: wwan_port_txon() on a port that is not
-+ * paused only wakes waiters that re-check and sleep again, and a driver
-+ * "paused" flag would duplicate the core's TX_OFF bit.
-+ */
-+static void mtk_port_wwan_tx_complete(struct mtk_port *port)
-+{
-+	mutex_lock(&port->w_priv.w_lock);
-+	if (port->w_priv.w_port)
-+		wwan_port_txon(port->w_priv.w_port);
-+	mutex_unlock(&port->w_priv.w_lock);
-+}
-+
-+/* Pause TX after a queue-full submit failure.  The queue may have drained
-+ * between that failure and the txoff below, and that tx_complete is lost, so
-+ * recheck and undo the txoff if the queue is no longer full.
-+ *
-+ * w_lock is dropped for the recheck to keep it a leaf with respect to
-+ * trans->submit_lock.  A tx_complete landing in the gap can only add a txon,
-+ * so TX is never left off with nothing to wake it.
-+ */
-+static void mtk_port_wwan_tx_pause(struct mtk_port *port)
-+{
-+	union ctrl_hif_cmd_data hif_cmd;
 +	struct mtk_ctrl_blk *ctrl_blk;
-+	int ret;
 +
-+	ctrl_blk = port->port_mngr->ctrl_blk;
++	ctrl_blk = devm_kzalloc_obj(mdev->dev, *ctrl_blk);
++	if (!ctrl_blk)
++		return -ENOMEM;
 +
-+	mutex_lock(&port->w_priv.w_lock);
-+	if (!port->w_priv.w_port) {
-+		mutex_unlock(&port->w_priv.w_lock);
-+		return;
-+	}
++	ctrl_blk->mdev = mdev;
++	mdev->ctrl_blk = ctrl_blk;
 +
-+	wwan_port_txoff(port->w_priv.w_port);
-+	mutex_unlock(&port->w_priv.w_lock);
-+
-+	hif_cmd.rx_ch = port->info.rx_ch;
-+	ret = mtk_pcie_hif_cmd_func(ctrl_blk->mdev, HIF_CTRL_CMD_CHECK_TX_FULL,
-+				    &hif_cmd);
-+	if (ret <= 0)
-+		mtk_port_wwan_tx_complete(port);
-+}
-+
-+static int mtk_port_wwan_tx(struct wwan_port *w_port, struct sk_buff *skb, bool blocking)
-+{
-+	struct mtk_port *port = wwan_port_get_drvdata(w_port);
-+	int ret;
-+
-+	if (unlikely(!skb->len)) {
-+		consume_skb(skb);
-+		return 0;
-+	}
-+
-+	ret = mtk_port_common_write(port, skb, blocking);
-+	if (ret < 0) {
-+		/* A teardown DISABLE is force-sent and can fill the queue after
-+		 * the blocking wait saw room: report the port state instead.
-+		 */
-+		if (ret == -EAGAIN && blocking)
-+			ret = mtk_port_status_check(port) ? : ret;
-+		if (ret == -EAGAIN)
-+			mtk_port_wwan_tx_pause(port);
-+		return ret;
-+	}
-+
-+	consume_skb(skb);
 +	return 0;
 +}
 +
-+static int mtk_port_wwan_write(struct wwan_port *w_port, struct sk_buff *skb)
-+{
-+	return mtk_port_wwan_tx(w_port, skb, false);
-+}
-+
-+/* Called with the WWAN core's ops_lock held and sleeps interruptibly.  Port
-+ * disable clears PORT_S_WR and wakes trb_wq before wwan_remove_port() takes
-+ * that lock, so removal ends the wait.
++/**
++ * mtk_ctrl_exit() - Clean up the control plane block.
++ * @mdev: Pointer to the MTK modem device.
++ *
++ * Clears the control plane block pointer. The allocation
++ * itself is managed by devres and freed on driver detach.
 + */
-+static int mtk_port_wwan_write_blocking(struct wwan_port *w_port, struct sk_buff *skb)
++void mtk_ctrl_exit(struct mtk_md_dev *mdev)
 +{
-+	return mtk_port_wwan_tx(w_port, skb, true);
++	mdev->ctrl_blk = NULL;
 +}
-+
-+/* No .tx_poll: it would poll_wait() on port->trb_wq, which lives in a
-+ * mtk_port that wwan_remove_port() lets go of while the file stays open,
-+ * and wake_up_pollfree() is not available to modules.  TX back-pressure
-+ * reaches poll() through wwan_port_txon()/txoff() on the core's own
-+ * waitqueue instead, whose lifetime is pinned by the open file.
+diff --git a/drivers/net/wwan/t9xx/mtk_ctrl_plane.h b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+new file mode 100644
+index 000000000000..16b60eeb0aaf
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/mtk_ctrl_plane.h
+@@ -0,0 +1,19 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
++ * Copyright (c) 2022, MediaTek Inc.
 + */
-+static const struct wwan_port_ops mtk_wwan_port_ops = {
-+	.start = mtk_port_wwan_open,
-+	.stop = mtk_port_wwan_close,
-+	.tx = mtk_port_wwan_write,
-+	.tx_blocking = mtk_port_wwan_write_blocking,
++
++#ifndef __MTK_CTRL_PLANE_H__
++#define __MTK_CTRL_PLANE_H__
++
++#include "mtk_dev.h"
++
++struct mtk_ctrl_blk {
++	struct mtk_md_dev *mdev;
++	void *ctrl_hw_priv;
 +};
 +
-+static int mtk_port_wwan_init(struct mtk_port *port)
-+{
-+	mtk_port_struct_init(port);
-+	port->peer_enabled = false;
++int mtk_ctrl_init(struct mtk_md_dev *mdev);
++void mtk_ctrl_exit(struct mtk_md_dev *mdev);
 +
-+	mutex_init(&port->w_priv.w_lock);
++#endif /* __MTK_CTRL_PLANE_H__ */
+diff --git a/drivers/net/wwan/t9xx/mtk_dev.h b/drivers/net/wwan/t9xx/mtk_dev.h
+index d969a04d4413..fe2cd8c95719 100644
+--- a/drivers/net/wwan/t9xx/mtk_dev.h
++++ b/drivers/net/wwan/t9xx/mtk_dev.h
+@@ -26,11 +26,14 @@ enum mtk_dev_evt_d2h {
+ 	DEV_EVT_D2H_ASYNC_HS_NOTIFY_MD	= BIT(6),
+ };
+ 
++struct mtk_ctrl_blk;
 +
-+	switch (port->info.rx_ch) {
-+	case CCCI_MBIM_RX:
-+		port->w_priv.w_type = WWAN_PORT_MBIM;
-+		break;
-+	case CCCI_UART2_RX:
-+		port->w_priv.w_type = WWAN_PORT_AT;
-+		break;
-+	default:
-+		port->w_priv.w_type = WWAN_PORT_UNKNOWN;
-+		break;
-+	}
+ /* mtk_md_dev defines the structure of MTK modem device */
+ struct mtk_md_dev {
+ 	struct device *dev;
+ 	void *hw_priv;
+ 	u32 hw_ver;
++	struct mtk_ctrl_blk *ctrl_blk;
+ };
+ 
+ #endif /* __MTK_DEV_H__ */
+diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
+new file mode 100644
+index 000000000000..1827cb1d4959
+--- /dev/null
++++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.h
+@@ -0,0 +1,15 @@
++/* SPDX-License-Identifier: GPL-2.0-only
++ *
++ * Copyright (c) 2022, MediaTek Inc.
++ */
 +
-+	return 0;
-+}
++#ifndef __MTK_TRANS_CTRL_H__
++#define __MTK_TRANS_CTRL_H__
 +
-+static void mtk_port_wwan_exit(struct mtk_port *port)
-+{
-+	mutex_destroy(&port->w_priv.w_lock);
-+}
++#include "../mtk_dev.h"
 +
-+static void mtk_port_wwan_enable(struct mtk_port *port)
-+{
-+	struct mtk_port_mngr *port_mngr;
-+	struct wwan_port_caps caps = {};
-+	struct wwan_port *wp;
-+	int ret;
-+
-+	port_mngr = port->port_mngr;
-+
-+	if (test_bit(PORT_S_ENABLE, &port->status))
-+		return;
-+
-+	ret = mtk_port_ch_enable(port);
-+	if (ret && ret != -EBUSY) {
-+		/* A failed ENABLE may still be queued (-ETIMEDOUT), or was
-+		 * refused after it was counted as a user of the queue: queue
-+		 * a DISABLE behind it so the channel does not end up armed,
-+		 * or counted, with no software owner.
-+		 */
-+		mtk_port_ch_disable(port);
-+		return;
-+	}
-+
-+	/* A zero frag_len would make wwan_port_fops_write() loop forever. */
-+	if (!port->tx_mtu) {
-+		dev_err(port_mngr->ctrl_blk->mdev->dev,
-+			"Invalid tx_mtu for port(%s)\n", port->info.name);
-+		mtk_port_ch_disable(port);
-+		return;
-+	}
-+
-+	/* One core fragment is exactly one CCCI packet's payload. */
-+	caps.frag_len = port->tx_mtu;
-+
-+	/* These bits must be set before wwan_create_port(): the device node
-+	 * becomes openable inside it and mtk_port_common_open() rejects a
-+	 * port without PORT_S_ENABLE.
-+	 */
-+	set_bit(PORT_S_WR, &port->status);
-+	set_bit(PORT_S_ENABLE, &port->status);
-+
-+	wp = wwan_create_port(port_mngr->ctrl_blk->mdev->dev,
-+			      port->w_priv.w_type,
-+			      &mtk_wwan_port_ops, &caps, port);
-+	if (IS_ERR(wp)) {
-+		dev_warn(port_mngr->ctrl_blk->mdev->dev,
-+			 "Failed to create wwan port for (%s): %pe\n", port->info.name, wp);
-+		clear_bit(PORT_S_ENABLE, &port->status);
-+		clear_bit(PORT_S_WR, &port->status);
-+		mtk_port_ch_disable(port);
-+		return;
-+	}
-+
-+	/* .start publishes w_port for an opened node; this covers the node
-+	 * nobody opened, which still needs w_port to be removed.
-+	 */
-+	mutex_lock(&port->w_priv.w_lock);
-+	port->w_priv.w_port = wp;
-+	mutex_unlock(&port->w_priv.w_lock);
-+}
-+
-+static void mtk_port_wwan_disable(struct mtk_port *port)
-+{
-+	struct wwan_port *w_port;
-+	int ret;
-+
-+	if (!test_and_clear_bit(PORT_S_ENABLE, &port->status))
-+		return;
-+
-+	/* PORT_S_WR is in the blocking TX wait condition: wake the waiters. */
-+	clear_bit(PORT_S_WR, &port->status);
-+	wake_up_all(&port->trb_wq);
-+
-+	/* w_lock must be dropped before wwan_remove_port(): that takes the
-+	 * core's ops_lock and forces stop(), which is close() taking w_lock.
-+	 */
-+	mutex_lock(&port->w_priv.w_lock);
-+	w_port = port->w_priv.w_port;
-+	port->w_priv.w_port = NULL;
-+	mutex_unlock(&port->w_priv.w_lock);
-+
-+	ret = mtk_port_ch_disable(port);
-+	if (ret)
-+		dev_warn(port->port_mngr->ctrl_blk->mdev->dev,
-+			 "Failed to disable channel for port(%s): %d\n",
-+			 port->info.name, ret);
-+
-+	wwan_remove_port(w_port);
-+}
-+
-+static int mtk_port_wwan_recv(struct mtk_port *port, struct sk_buff *skb)
-+{
-+	/* Drop frames when nobody has the device open: wwan_port_rx() queues
-+	 * without bound and only a reader drains the queue, so accepting
-+	 * unsolicited traffic here would grow the rxq indefinitely.  Both
-+	 * conditions are read under w_lock, which mtk_port_wwan_close() also
-+	 * takes, so a frame accepted here cannot land on a queue the core is
-+	 * about to purge.
-+	 */
-+	mutex_lock(&port->w_priv.w_lock);
-+	if (!test_bit(PORT_S_OPEN, &port->status) || !port->w_priv.w_port) {
-+		mutex_unlock(&port->w_priv.w_lock);
-+		dev_dbg_ratelimited(port->port_mngr->ctrl_blk->mdev->dev,
-+				    "Drop RX for unopened port(%s)\n", port->info.name);
-+		return -ENXIO;
-+	}
-+
-+	wwan_port_rx(port->w_priv.w_port, skb);
-+	mutex_unlock(&port->w_priv.w_lock);
-+	return 0;
-+}
-+
-+static const struct mtk_port_ops port_wwan_ops = {
-+	.init = mtk_port_wwan_init,
-+	.exit = mtk_port_wwan_exit,
-+	.enable = mtk_port_wwan_enable,
-+	.disable = mtk_port_wwan_disable,
-+	.recv = mtk_port_wwan_recv,
-+	.tx_complete = mtk_port_wwan_tx_complete,
++struct mtk_ctrl_trans {
++	struct mtk_md_dev *mdev;
 +};
 +
- static const struct mtk_port_ops *mtk_port_ops_tbl[PORT_TYPE_MAX] = {
- 	&port_internal_ops,
-+	&port_wwan_ops,
- };
- 
- const struct mtk_port_ops *mtk_port_get_ops(enum mtk_port_type type)
-diff --git a/drivers/net/wwan/t9xx/mtk_port_io.h b/drivers/net/wwan/t9xx/mtk_port_io.h
-index 00cac2c019d6..d835204fe42d 100644
---- a/drivers/net/wwan/t9xx/mtk_port_io.h
-+++ b/drivers/net/wwan/t9xx/mtk_port_io.h
-@@ -14,9 +14,15 @@ extern struct mutex mtk_port_mngr_grp_mtx;
- 
- struct mtk_port_ops {
- 	int (*init)(struct mtk_port *port);
-+	void (*exit)(struct mtk_port *port);
- 	void (*enable)(struct mtk_port *port);
- 	void (*disable)(struct mtk_port *port);
-+	/* recv and tx_complete may sleep, but also run from HIF teardown with
-+	 * trans->submit_lock held: they must not take a lock that is ever held
-+	 * across a call into the HIF.
-+	 */
- 	int (*recv)(struct mtk_port *port, struct sk_buff *skb);
-+	void (*tx_complete)(struct mtk_port *port);
- };
- 
- const struct mtk_port_ops *mtk_port_get_ops(enum mtk_port_type type);
-diff --git a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
-index d9b7f5fbe190..aef84cf35b91 100644
---- a/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
-+++ b/drivers/net/wwan/t9xx/pcie/mtk_trans_ctrl.c
-@@ -21,6 +21,10 @@
- 
- /* the number of RX GPDs should be at least two */
- static const struct queue_info mtk_queue_info[] = {
-+	{CCCI_UART2_TX, CCCI_UART2_RX, CLDMA1, TXQ(5), RXQ(5),
-+	 Q_MTU_3_5K, Q_MTU_3_5K, TX_GPD_NUM, RX_GPD_NUM, 0},
-+	{CCCI_MBIM_TX, CCCI_MBIM_RX, CLDMA1, TXQ(2), RXQ(2),
-+	 Q_MTU_3_5K, Q_MTU_3_5K, TX_GPD_NUM, RX_GPD_NUM, 0},
- 	{CCCI_CONTROL_TX, CCCI_CONTROL_RX, CLDMA1, TXQ(0), RXQ(0),
- 	 Q_MTU_3_5K, Q_MTU_3_5K, TX_GPD_NUM, RX_GPD_NUM, 0},
- 	{CCCI_SAP_CONTROL_TX, CCCI_SAP_CONTROL_RX, CLDMA0, TXQ(0), RXQ(0),
-@@ -28,6 +32,10 @@ static const struct queue_info mtk_queue_info[] = {
- };
- 
- static const struct mtk_port_cfg mtk_port_cfg_tbl[] = {
-+	{CCCI_UART2_TX, CCCI_UART2_RX, PORT_TYPE_WWAN, "AT",
-+		PORT_F_DFLT},
-+	{CCCI_MBIM_TX, CCCI_MBIM_RX, PORT_TYPE_WWAN, "MBIM",
-+		PORT_F_DFLT},
- 	{CCCI_CONTROL_TX, CCCI_CONTROL_RX, PORT_TYPE_INTERNAL, "MDCTRL",
- 		PORT_F_DFLT},
- 	{CCCI_SAP_CONTROL_TX, CCCI_SAP_CONTROL_RX, PORT_TYPE_INTERNAL, "SAPCTRL",
++#endif
 
 -- 
 2.34.1
