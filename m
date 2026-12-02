@@ -1,120 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218119;
-	b=T6QqpEAOEy50krP8oKYH7zdX+hW3F+oYcGYZR+qwf098zam/1TYTHSoaOn0+Ofa0JaCB
-	 02GMFvKJqpMljhxMVfh9cZQhYLJDFjvjijEsa2CSyWH8CZOVIQreEyhRP86RwJN0pLIj9
-	 9MxQQZjQgB9tJP/+5tUCc6aDx0c6sxXENnZ0lgC3egaFbojV9recIgETf5u/uZyS1GzID
-	 la2o9cw8mHVCeXx4hh58JynycK8Agcv5q5HS5+Zs++nJ2aEoBHcKiBAUVATdgki2/U1Ko
-	 9jzBVOTAGo2TY8BBsWDUMK08OV03TLD8q3Pzs4kbQB37CI7rCS1jzDktqUlEiJvtWJA==
+	t=1796218112;
+	b=Wfh/tphrpmnaWfhs68f/SgVQgkDUEfQfYTkwcnWQ5j3mbSmJEH4dtmmHk52+bVKoGY1v
+	 SV2Ni4sqnX3ff9rMGf6rmhDlgG28wGfhS4EPmWDQxWsCjzaeYTUaNn90RS+brlm/a9aXG
+	 BPn8eJsIZcN9MDOize/Ol8zNAjkCwaefrLObdNex32Cs4ElBz/Oe85tg7tmqvOy47PlJM
+	 TVWBwfo5cGDIHit1ISJ9NP91p/n/1SvfOS4IXLgnDuWFMIMVlPr9O0CX0b9saexMq0dYK
+	 IsB2krzSF+VBWLvLHFHxvzK5h4cpT+VuPNB/nVgiymjuTFeFc7KkI5pLsMInTXgfriw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218119;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=L8xsdELW9P6ToelDgsjMb5FOozpZEnD6X9h0uLT6bIs=;
-	b=q+kjZE3XYVQvHn28zGiY2IzzH24tMs8GPnUibUuQAUD9ejcRGKZHngEC3x9Pk3ybaNXs
-	 wBRySoNXMlkyt5Pxq0daQdIESrne5D1z/Cb/MrZwNHw+eJRs554nGy2yIVop0TP83Fia0
-	 /dQpfmBBCtzYayQram+xQoIY4rRYAomiyZu84rP6owiNuXLhxJH2HpqI6gFN8mTh4/Mai
-	 v5u+6lfsqW0DnYKcF5Orknl1v8GIircSfoUEHVhHM6x1Spv8rxyzsaDmM+c6dDd7o6NP0
-	 GFPyyKNRAjG+dLSKyoLUllDJxt/LixAEz8fP7AGRiAfy5T42qzwQU0oG1cHnuAChEmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218112;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=vnvwUcudyOqZzdx91bkjs8XTTjpK+y7o3y+7wFXVznc=;
+	b=EosOMfo5kJ3E34MLSozthGurlEPiZ8RlV3dH7kfkVhq316KaUvmz3ShJqTgttBAM5T2I
+	 RN+QCON17evH8E9LkrbSbqhm1qGKj3aE0Qq/DsyZ5BxtlpdXWeDKSmk+MAJLkY8fw131t
+	 t6u2V2Y4AYUIrbxzdP3TaoDc5EwDUMnU0pl49FVp2MvR5PlsPvnStPjo71AeoCX5aUj7f
+	 ooO3cVsespkMgCSpO2znkFQRVSqm5dkh00ywrJsgNvchXgk/HVNIRAR6u0q2A1syIQO46
+	 Djj49/ihDLOdA+Xfqh5y8GuKaeCs4GfYSD4jHC1bDg85YsiQQCw4V3q/TerbzGzKsHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="cczrH/Rq";
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cQ2Lmiim;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R82GR1XQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7511606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:28:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7511606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C343606A31A;
+	Wed,  2 Dec 2026 13:28:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=cczrH/Rq;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=cQ2Lmiim
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796218116;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=L8xsdELW9P6ToelDgsjMb5FOozpZEnD6X9h0uLT6bIs=;
-	b=cczrH/RqHHhcvnJCUGltVwO6pLSb5Paam7D+GNKiCBc+ZOY8IUQjhhpSGLE14hyjuujuHT
-	9I95xMOPjO2cYgn3pssUtNu84MKImCMlB+Wkt8NH08gpNg4F5woP1pJxcWW6p3lNoqx3Dk
-	RFkJ/VrEASdf59IsEZu0MCl7GBZklD8=
-Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
- [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-185-T2OQ9bVDPne0jOltdlI_bQ-1; Wed, 2 Dec 2026 13:28:34 +0000
-X-MC-Unique: T2OQ9bVDPne0jOltdlI_bQ-1
-X-Mimecast-MFC-AGG-ID: T2OQ9bVDPne0jOltdlI_bQ_1796218113
-Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4a204f135ffso67463965e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:28:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796218113; x=1796822913; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=L8xsdELW9P6ToelDgsjMb5FOozpZEnD6X9h0uLT6bIs=;
-        b=cQ2LmiimwxyqGQFNvcgBUpJaO5u/ZFzW7Hc2P4PMvQ3AUF0cgbPmhkKGwm4JANzEMJ
-         fV7a5lBdYyLyIU3AzEVitBlf8N7UJZXDMgfau0DNvsAvGgVmq8oiPAsNpMBW50/q3G7O
-         EGvprsLnet1SP0P+UMw+5dx9z2zD6hidlYptsPDSQtQvXSRJJq+TLQQFyjY2rAlmWapC
-         Jx89bb/vfxqJGhFEoQHH27RtrdYyWFc/aBs73xpTg8KEMcdvbAu7ub9nmXFGMv/YoxYM
-         QBErr5fd2SHQOAsW3NlE+5ufTz8D0pDXPlYzh0dh6Iu7vd64iQG5nLhcHxu5yzuVblw3
-         k5Qg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796218113; x=1796822913;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=L8xsdELW9P6ToelDgsjMb5FOozpZEnD6X9h0uLT6bIs=;
-        b=P03H/FL0PHTsriBGuflHCEJMez3s4Ne857HEqO9jirP5UGTDDvcTUiFF49RCSsLPTe
-         fm7KgOolOTuUrDB0txLUi0p77Nj7ASX+oGLLoJ96uJzuooeBdIRrvufCqFdnktSZQKMy
-         87vElU44rrquSgv9U4/r/gA8yu9GTWLBhfMN8PgoWoUSacYRx+/NfoJP2lY8+u2qtZJ3
-         6SDM2rKRyrV9Vt4IVQ7qKCf+CeW8r2020vS31DIda5kFrpFU82vyRE4AageQbxH61Ws1
-         OwJuK8XR0TWE3HYIdS6RUWRVGu6yNMchM2OlSPO/K6WtSQ5EkanbF/pjp3xuLUsEf9Kl
-         zHVQ==
-X-Forwarded-Encrypted: i=1; AL+hErHEFrlwUJCmnjcTrj9kA+FcDoS8vQZDBjpX+6dpe5JYV69OqQI6OOVUI9v580dupigSRLKiLVJMQgbnNNc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+EuzO2KTpgzfxJBKx1sNAJuclsPgVxFNFE/JJemGACp0tR1Swa
-	labGZP8qU0rl8aD+alDbDr/xkhGbohAtwI1NELScDVT7xEKxCOBUyj+D67kj+WTGhEN/M9a3lLq
-	6DopkKVNblsCtCykCE5NzXnAedNgL/7U6FzUQud9SrQQFCsgFQVwnJtlQJtpu57OymQ==
-X-Gm-Gg: AZFdTZc9+AJO6MbWm3xIwDP4aiHiU2W/jz6kmSxoI8OXamtUhjGcnZzN12buX2bkPS0
-	jHysTuif1+2VGITRQNtClvpIjiD4e0M2EfeOC4cmv8MAEw9bWMz1Gc3aYxyc10x9nx5pGSJuxkD
-	PEvFBQ37xFmL//nr4GIzYFlmS89jhlA8diyflyM3BiRcqCMrEqY2uLlNfMnX9KCiXvRitIF7p+D
-	0x5H1qtHoB4rW49q9w3tAefGhLkxC2l+DM9ljymbx8+8bMuqvhr9NXPwS73Xka3PKmV8pj/3Ftw
-	yHFHX+JZ1D5lf5vrBzkpN2fyHEIfy4PdkF7UB4JfeB6Lg1fkperIkwxrdkDFHSqgBUW+I11nk0Y
-	s+6XGMEiiWriPl4nLboaXK1W+wUDKhr+Sook+4VQAYUvKL46f+ebryvP/h1foJtP2y+EUTqY1G7
-	sS9Tuss4OF76NncA==
-X-Received: by 2002:a05:600c:3b1d:b0:4bb:6991:2330 with SMTP id 5b1f17b1804b1-4bb8881a890mr832902055e9.22.1796218113236;
-        Wed, 02 Dec 2026 05:28:33 -0800 (PST)
-X-Received: by 2002:a05:600c:3b1d:b0:4bb:6991:2330 with SMTP id 5b1f17b1804b1-4bb8881a890mr832901295e9.22.1796218112577;
-        Wed, 02 Dec 2026 05:28:32 -0800 (PST)
-Received: from sgarzare-redhat (ip190-139-192-82.pool-bba.aruba.it. [82.192.139.190])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb8538b2c5sm1064977795e9.5.2026.12.02.05.28.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:28:31 -0800 (PST)
-Date: Wed, 2 Dec 2026 14:28:26 +0100
-From: Stefano Garzarella <sgarzare@redhat.com>
-To: Jia Jia <physicalmtea@gmail.com>
-Cc: Bobby Eshleman <bobbyeshleman@gmail.com>, 
-	"Michael S . Tsirkin" <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>, 
-	Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, Xuan Zhuo <xuanzhuo@linux.alibaba.com>, 
-	Stefan Hajnoczi <stefanha@redhat.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
-	"David S . Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next v6 2/2] vsock/virtio: amortize RX socket locking
- for stream packets
-Message-ID: <axAa3U8J1jviZ0y1@sgarzare-redhat>
-References: <20261127062700.29387-1-physicalmtea@gmail.com>
- <20261127062700.29387-3-physicalmtea@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R82GR1XQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 177871F0089B;
+	Wed,  2 Dec 2026 13:28:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796218111;
+	bh=vnvwUcudyOqZzdx91bkjs8XTTjpK+y7o3y+7wFXVznc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=R82GR1XQPMNsbfwJruRq4273Ts9yQNvKnSIHUYXLRyBBygS0y8YPUhBZecoDWFDm2
+	 kOOqEapMQWleo+UhGbj/AYIQBJ+cONMR2MAAs/a+opFSiOHT1qTvPoibDhAZRDqNjO
+	 KKQRCUbV7Mr51f35CpWysJaVtBFW+N2ZW96ASlfY7RtLKUc8CmNuKzKC4ygjxL8Sov
+	 nBDu/WtqycqpH6LsbiL4JliOeuvCNTMV+ATICV33dYJWLv4gxVIGuytSP3RfQtiY+U
+	 gI5VrH4zr9vkC4IzaEBAN4HViapA2yBORX5RNJ0hA/YpqyA+kjQuHBkw6bGtIetYUa
+	 BaVrfRiZQwGlA==
+Date: Wed, 2 Dec 2026 13:28:26 +0000
+From: Lee Jones <lee@kernel.org>
+To: Jens Emil Schulz =?iso-8859-1?Q?=D8stergaard?= <jensemil.schulzostergaard@microchip.com>
+Cc: Colin Foster <colin.foster@in-advantage.com>,
+	UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Richard Cochran <richardcochran@gmail.com>, mfd@lists.linux.dev,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH 3/4] mfd: ocelot: Add support for the LAN9645x switch
+ family
+Message-ID: <20261202132826.GB43081@kernel.org>
+References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com>
+ <20261123-mfd-ocelot-add-lan9645x-support-v1-3-567d811fe1de@microchip.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,585 +64,658 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261127062700.29387-3-physicalmtea@gmail.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123-mfd-ocelot-add-lan9645x-support-v1-3-567d811fe1de@microchip.com>
 
-On Fri, Nov 27, 2026 at 06:27:00AM +0000, Jia Jia wrote:
->The virtio-vsock RX worker looks up a socket and takes its lock for every
->packet. Retain the connected lookup reference and socket lock across a
->bounded run of STREAM/RW packets for one established native socket.
->
->Reuse the locked socket while packets match the same flow. Finish the
->batch on a malformed packet, flow change, non-RW traffic, or a change to
->the socket state, transport, protocol, sockmap state, or receive buffer
->limits. A connected lookup miss falls back to the existing receive path,
->which can still find a bound socket.
->
->Limit an uninterrupted socket-lock ownership interval to 64 packets and
->64 KiB of payload. The payload limit is one
->VIRTIO_VSOCK_MAX_PKT_BUF_SIZE. Small or zero-length packets still incur
->per-packet work, so an independent packet limit is needed. The 64-packet
->limit uses VHOST_NET_BATCH as a reference; it is a policy choice rather
->than a protocol limit.
->
->Beyond these limits, a larger batch would only further amortize socket
->lookup and lock/unlock operations, while virtqueue work, validation,
->tracing, skb ownership, credit update, and queueing remain per-packet. I
->therefore expect diminishing returns while the uninterrupted socket-lock
->interval continues to grow, but I have not measured larger limits yet.
->
->Only the guest virtio RX worker is changed. The benchmark exercises the
->host-sender-to-guest-receiver direction, where this worker is on the
->receive path. I have not measured the corresponding worker and socket-lock
->overhead in vhost-vsock or vsock_loopback, and they use different worker
->and locking models. Leave those paths unchanged pending separate policy
->and validation. I plan to evaluate vhost-vsock separately as follow-up
->work.
->
->Performance:
->
->These results cover both patches in this series.
->
->Tested on a single-stream vsock connection (one Guest receiver thread on
->CPU0, virtio-vsock IRQ on Guest CPU1, fresh QEMU Guest per state, with 16
->accepted, balanced AB/BA pairs per payload). The host uses vhost-vsock.
->
->For throughput, vsock_perf runs on the host as the
->sender, with a custom single-threaded Guest receiver pinned to Guest CPU0
->using blocking recv(). The table uses a 64K buffer. The virtio-vsock
->IRQ/RX worker is pinned to Guest CPU1. To normalize run times across
->payloads into a bounded, deterministic window and avoid long runs being
->skewed by host background noise or virtualization scheduling jitter,
->transfer sizes scale proportionally with the request size (64B/64M,
->256B/256M, etc.), capped at 2G for 4K-64K. The custom receiver keeps the
->recv() size and count explicit; vsock_perf's receiver uses poll()+read().
->
->End-to-end RX throughput
->(64K Guest recv() size, SO_RCVLOWAT=1; Gbit/s):
->
->  payload  baseline RX  series RX  throughput change (95% CI)
->           (Gbit/s)     (Gbit/s)
->  64B          0.1212      0.2555  +110.81% [+106.99%, +114.70%]
->  256B         0.5551      1.0212  +83.95% [+79.94%, +88.06%]
->  512B         1.0568      1.8761  +77.53% [+73.02%, +82.15%]
->  1K           1.9260      3.1453  +63.31% [+58.58%, +68.17%]
->  4K           3.5175      6.3239  +79.78% [+72.79%, +87.06%]
->  8K           4.1183      5.6867  +38.08% [+31.06%, +45.48%]
->  16K          5.0155      6.8346  +36.27% [+31.12%, +41.62%]
->  64K          5.0541      5.8403  +15.56% [+11.12%, +20.17%]
->
->Fixed-syscall stress test
->(receiver recv() size = sender write size; Gbit/s):
->
->  payload  baseline RX  series RX  throughput change (95% CI)
->           (Gbit/s)     (Gbit/s)
->  64B          0.1435      0.2750  +91.60% [+82.19%, +101.50%]
->       recv() calls (baseline/series): 1048577/1048577
->  256B         0.4218      0.9659  +129.00% [+110.65%, +148.95%]
->       recv() calls (baseline/series): 1048577/1048577
->  512B         0.8062      1.6979  +110.60% [+94.49%, +128.04%]
->       recv() calls (baseline/series): 1048577/1048577
->  1K           1.5116      2.9585  +95.72% [+85.22%, +106.82%]
->       recv() calls (baseline/series): 1048577/1048577
->  4K           2.9234      6.3365  +116.75% [+110.78%, +122.89%]
->       recv() calls (baseline/series): 538537/525565
->  8K           4.0430      7.1193  +76.09% [+69.04%, +83.44%]
->       recv() calls (baseline/series): 276901/264412
->  16K          4.9182      7.7688  +57.96% [+54.40%, +61.60%]
->       recv() calls (baseline/series): 147674/132088
->  64K          5.6683      7.1636  +26.38% [+20.49%, +32.56%]
->       recv() calls (baseline/series): 50615/33343
->
->Signed-off-by: Jia Jia <physicalmtea@gmail.com>
->---
-> include/linux/virtio_vsock.h                  |  23 ++
-> .../events/vsock_virtio_transport_common.h    |  40 +--
-> net/vmw_vsock/virtio_transport.c              |   7 +-
-> net/vmw_vsock/virtio_transport_common.c       | 268 +++++++++++++++++-
-> 4 files changed, 297 insertions(+), 41 deletions(-)
->
->diff --git a/include/linux/virtio_vsock.h b/include/linux/virtio_vsock.h
->index f91704731057e..748633aa0cc81 100644
->--- a/include/linux/virtio_vsock.h
->+++ b/include/linux/virtio_vsock.h
->@@ -282,6 +282,29 @@ void virtio_transport_destruct(struct vsock_sock *vsk);
->
-> void virtio_transport_recv_pkt(struct virtio_transport *t,
-> 			       struct sk_buff *skb, struct net *net);
->+
->+/*
->+ * Initialize a batch to zero before use. A non-empty batch owns @sk's socket
->+ * lock and the reference returned by vsock_find_connected_socket_net(). The
->+ * caller retains both until it calls virtio_transport_rx_batch_finish(). An
->+ * empty batch owns neither.
->+ */
->+struct virtio_transport_rx_batch {
->+	struct sock *sk;
->+	unsigned int pkts;
->+	size_t bytes;
->+};
->+
->+static inline bool
->+virtio_transport_rx_batch_empty(const struct virtio_transport_rx_batch *batch)
->+{
->+	return !batch->sk;
->+}
->+
->+void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
->+				     struct sk_buff *skb, struct net *net,
->+				     struct virtio_transport_rx_batch *batch);
->+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch);
-> void virtio_transport_inc_tx_pkt(struct virtio_vsock_sock *vvs, struct sk_buff *skb);
-> u32 virtio_transport_get_credit(struct virtio_vsock_sock *vvs, u32 wanted);
-> void virtio_transport_put_credit(struct virtio_vsock_sock *vvs, u32 credit);
->diff --git a/include/trace/events/vsock_virtio_transport_common.h b/include/trace/events/vsock_virtio_transport_common.h
->index f1ebe36787c3d..53a4c9ec47dae 100644
->--- a/include/trace/events/vsock_virtio_transport_common.h
->+++ b/include/trace/events/vsock_virtio_transport_common.h
->@@ -88,24 +88,12 @@ TRACE_EVENT(virtio_transport_alloc_pkt,
->
-> TRACE_EVENT(virtio_transport_recv_pkt,
-> 	TP_PROTO(
->-		 __u32 src_cid, __u32 src_port,
->-		 __u32 dst_cid, __u32 dst_port,
->-		 __u32 len,
->-		 __u16 type,
->-		 __u16 op,
->-		 __u32 flags,
->-		 __u32 buf_alloc,
->-		 __u32 fwd_cnt
->+		 const struct virtio_vsock_hdr *hdr,
->+		 const struct sockaddr_vm *src,
->+		 const struct sockaddr_vm *dst
-> 	),
-> 	TP_ARGS(
->-		src_cid, src_port,
->-		dst_cid, dst_port,
->-		len,
->-		type,
->-		op,
->-		flags,
->-		buf_alloc,
->-		fwd_cnt
->+		hdr, src, dst
-> 	),
-> 	TP_STRUCT__entry(
-> 		__field(__u32, src_cid)
->@@ -120,16 +108,16 @@ TRACE_EVENT(virtio_transport_recv_pkt,
-> 		__field(__u32, fwd_cnt)
-> 	),
-> 	TP_fast_assign(
->-		__entry->src_cid = src_cid;
->-		__entry->src_port = src_port;
->-		__entry->dst_cid = dst_cid;
->-		__entry->dst_port = dst_port;
->-		__entry->len = len;
->-		__entry->type = type;
->-		__entry->op = op;
->-		__entry->flags = flags;
->-		__entry->buf_alloc = buf_alloc;
->-		__entry->fwd_cnt = fwd_cnt;
->+		__entry->src_cid = src->svm_cid;
->+		__entry->src_port = src->svm_port;
->+		__entry->dst_cid = dst->svm_cid;
->+		__entry->dst_port = dst->svm_port;
->+		__entry->len = le32_to_cpu(hdr->len);
->+		__entry->type = le16_to_cpu(hdr->type);
->+		__entry->op = le16_to_cpu(hdr->op);
->+		__entry->flags = le32_to_cpu(hdr->flags);
->+		__entry->buf_alloc = le32_to_cpu(hdr->buf_alloc);
->+		__entry->fwd_cnt = le32_to_cpu(hdr->fwd_cnt);
-> 	),
-> 	TP_printk("%u:%u -> %u:%u len=%u type=%s op=%s flags=%#x "
-> 		  "buf_alloc=%u fwd_cnt=%u",
->diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_transport.c
->index 4f9aa9c4c3aa5..9af85712bd387 100644
->--- a/net/vmw_vsock/virtio_transport.c
->+++ b/net/vmw_vsock/virtio_transport.c
->@@ -633,6 +633,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> {
-> 	struct virtio_vsock *vsock =
-> 		container_of(work, struct virtio_vsock, rx_work);
->+	struct virtio_transport_rx_batch batch = {};
-> 	struct virtqueue *vq;
->
-> 	mutex_lock(&vsock->rx_lock);
->@@ -666,6 +667,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> 			/* Drop short/long packets */
-> 			if (unlikely(len < sizeof(*hdr) ||
-> 				     len > virtio_vsock_skb_len(skb))) {
->+				virtio_transport_rx_batch_finish(&batch);
-> 				kfree_skb(skb);
-> 				continue;
-> 			}
->@@ -673,6 +675,7 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> 			hdr = virtio_vsock_hdr(skb);
-> 			payload_len = le32_to_cpu(hdr->len);
-> 			if (unlikely(payload_len > len - sizeof(*hdr))) {
->+				virtio_transport_rx_batch_finish(&batch);
-> 				kfree_skb(skb);
-> 				continue;
-> 			}
->@@ -685,11 +688,13 @@ static void virtio_transport_rx_work(struct work_struct *work)
-> 			/* Force virtio-transport into global mode since it
-> 			 * does not yet support local-mode namespacing.
-> 			 */
->-			virtio_transport_recv_pkt(&virtio_transport, skb, NULL);
->+			virtio_transport_recv_pkt_batch(&virtio_transport, skb,
->+							NULL, &batch);
-> 		}
-> 	} while (!virtqueue_enable_cb(vq));
->
-> out:
->+	virtio_transport_rx_batch_finish(&batch);
-> 	if (vsock->rx_buf_nr < vsock->rx_buf_max_nr / 2)
-> 		virtio_vsock_rx_fill(vsock);
-> out_nofill:
->diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
->index bebf63115b263..34d6864917bc9 100644
->--- a/net/vmw_vsock/virtio_transport_common.c
->+++ b/net/vmw_vsock/virtio_transport_common.c
->@@ -33,6 +33,15 @@
-> #define MAX_COLLAPSE_LEN \
-> 	SKB_MAX_ORDER(VIRTIO_VSOCK_SKB_HEADROOM, PAGE_ALLOC_COSTLY_ORDER)
->
->+/*
->+ * Bound the interval that an RX worker owns a socket lock. One maximum packet
->+ * buffer (64 KiB) bounds payload in one uninterrupted ownership interval.
->+ * Small and zero-length packets need a packet limit to bound per-packet work;
->+ * the 64-packet policy uses VHOST_NET_BATCH as a reference.
->+ */
->+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS	64
->+#define VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES	VIRTIO_VSOCK_MAX_PKT_BUF_SIZE
->+
-> static void virtio_transport_cancel_close_work(struct vsock_sock *vsk,
-> 					       bool cancel_timeout);
-> static s64 virtio_transport_has_space(struct virtio_vsock_sock *vvs);
->@@ -1787,10 +1796,70 @@ virtio_transport_find_socket(struct sockaddr_vm *src,
-> 	return sk;
-> }
->
->+static bool
->+virtio_transport_recv_pkt_set_owner(struct sk_buff *skb, struct sock *sk)
->+{
->+	if (skb_set_owner_sk_safe(skb, sk))
->+		return true;
->+
->+	WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
->+	return false;
->+}
->+
->+static bool
->+virtio_transport_sock_has_psock(const struct sock *sk)
->+{
->+	return (uintptr_t)rcu_access_pointer(__sk_user_data(sk)) &
->+	       SK_USER_DATA_PSOCK;
->+}
->+
->+/* The caller holds sk's socket lock. */
->+static bool
->+virtio_transport_rx_batch_can_continue(struct virtio_transport *t,
->+				       struct sock *sk, u32 len)
->+{
->+	struct virtio_vsock_sock *vvs;
->+	struct vsock_sock *vsk;
->+
->+	vsk = vsock_sk(sk);
->+	vvs = vsk->trans;
->+
->+	/*
->+	 * Keep a connected lookup reference only for the native, established
->+	 * STREAM path. Sockets outside ESTABLISHED can change table membership;
->+	 * a completed or reassigned socket must resume the per-packet path.
->+	 */
->+	if (sk->sk_state != TCP_ESTABLISHED ||
->+	    sk->sk_type != SOCK_STREAM ||
->+	    sock_flag(sk, SOCK_DONE) ||
->+	    vsk->transport != &t->transport || !vvs)
->+		return false;
->+
->+	return (u64)vvs->buf_used + len <= vvs->buf_alloc;
+> The LAN9645x switch is controlled over SPI like the VSC7512, with the
+> serial interface configuration in the General Configuration Block
+> SI_REGS group.
+> 
+> The padding bytes cover the register access time. A read of a register
+> group that is mapped onto a RAM waits while the hardware uses that RAM,
+> so the access time depends on the register and on the traffic. Base the
+> padding bytes on a 2 us access time, as recommended by the chip
+> designers.
+> 
+> A soft reset returns IF_CFGSTAT.IF_CFG to its default of 15 padding
+> bytes, and a read with another number of padding bytes than the chip is
+> configured for returns wrong data. Configure 15 padding bytes before
+> the reset, so the reset status reads correctly both before and after
+> the reset takes effect, and configure the padding bytes for the bus
+> speed after the reset. The reset also returns IF_CTRL to big-endian,
+> which does not affect the poll as the reset register reads zero in
+> either byte order once the reset is complete.
+> 
+> The serial interface configuration and the soft reset register share a
+> target, use one regmap for both.
+> 
+> The General Configuration Block also holds groups for several
+> peripherals such as the GPIO, SGPIO and MIIM registers, and also the
+> FEAT_DISABLE register used by the switch driver. Let the core pass
+> regmap access tables per resource name, and make the switch gcb regmap
+> cover the whole target, so the switch driver keeps its offsets relative
+> to the target, but readable only at FEAT_DISABLE.
+> 
+> The chip top target holds the CuPHY configuration, the GPIO pad
+> configuration, the strapping and the PLL and sensor registers, while
+> the MIIM cell owns CUPHY_COMMON_CFG. Restrict the switch chip_top regmap
+> in the same way to the per port CuPHY status, configuration and LED
+> registers and to the strapping register.
+> 
+> IF_CFGSTAT.IF_CFG holds at most 15 padding bytes on both chips. Fail
+> the probe before the reset when the bus speed needs more.
+> 
+> The SPI modalias is taken from the first compatible, which is the SKU
+> specific one. List every SKU in the SPI device ID table, so the module
+> is loaded for all of them.
+> 
+> Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
+> ---
+>  drivers/mfd/Kconfig       |   2 +-
+>  drivers/mfd/ocelot-core.c | 217 +++++++++++++++++++++++++++++++++++++++++++++-
+>  drivers/mfd/ocelot-spi.c  |  85 +++++++++++++++---
+>  drivers/mfd/ocelot.h      |  18 ++--
+>  4 files changed, 300 insertions(+), 22 deletions(-)
+> 
+> diff --git a/drivers/mfd/Kconfig b/drivers/mfd/Kconfig
+> index 87ed55c155f0..74a5cffbdecb 100644
+> --- a/drivers/mfd/Kconfig
+> +++ b/drivers/mfd/Kconfig
+> @@ -1208,7 +1208,7 @@ config MFD_OCELOT
+>  	  through different interfaces, including SPI, I2C, and PCIe.
+>  
+>  	  Say yes here to add support for Ocelot chips (VSC7511, VSC7512,
+> -	  VSC7513, VSC7514) controlled externally.
+> +	  VSC7513, VSC7514) and LAN9645x chips controlled externally.
+>  
+>  	  To compile this driver as a module, choose M here: the module will be
+>  	  called ocelot-soc.
+> diff --git a/drivers/mfd/ocelot-core.c b/drivers/mfd/ocelot-core.c
+> index 2f53122fb964..e95ac56df37a 100644
+> --- a/drivers/mfd/ocelot-core.c
+> +++ b/drivers/mfd/ocelot-core.c
+> @@ -22,6 +22,7 @@
+>  #include <linux/mfd/ocelot.h>
+>  #include <linux/module.h>
+>  #include <linux/regmap.h>
+> +#include <linux/string.h>
+>  #include <linux/types.h>
+>  
+>  #include <soc/mscc/ocelot.h>
+> @@ -81,6 +82,74 @@
+>  #define VSC7512_PORT_10_RES_START	0x71280000
+>  #define VSC7512_PORT_RES_SIZE		0x00010000
+>  
+> +#define LAN9645X_GCB_SOFT_RST		0x0010
+> +/* Despite its name, this resets the entire LAN9645x chip */
+> +#define LAN9645X_SOFT_SWC_RST		BIT(1)
+> +#define LAN9645X_GCB_FEAT_DISABLE	0x0014
+> +
+> +#define LAN9645X_GPIO_RES_START		0x00004028
+> +#define LAN9645X_GPIO_RES_SIZE		0x00000068
+> +
+> +#define LAN9645X_MIIM0_RES_START	0x00004098
+> +#define LAN9645X_MIIM1_RES_START	0x000040bc
+> +#define LAN9645X_MIIM_RES_SIZE		0x00000024
+> +
+> +#define LAN9645X_PHY_RES_START		0x00010048
+> +#define LAN9645X_PHY_RES_SIZE		0x00000004
+> +
+> +#define LAN9645X_QS_RES_START		0x00008000
+> +#define LAN9645X_QS_RES_SIZE		0x0000004c
+> +
+> +#define LAN9645X_PTP_RES_START		0x0000c000
+> +#define LAN9645X_PTP_RES_SIZE		0x000001f0
+> +
+> +#define LAN9645X_CHIP_TOP_CUPHY_PORT_STAT	0x000c
+> +#define LAN9645X_CHIP_TOP_CUPHY_LED_CFG(n)	(0x0034 + 4 * (n))
+> +#define LAN9645X_CHIP_TOP_STRAPPING		0x0118
+> +
+> +#define LAN9645X_CHIP_TOP_RES_START	0x00010000
+> +#define LAN9645X_CHIP_TOP_RES_SIZE	0x00000134
+> +
+> +#define LAN9645X_TAS_RES_START		0x00014000
+> +#define LAN9645X_TAS_RES_SIZE		0x000002c8
+> +
+> +#define LAN9645X_REW_RES_START		0x00018000
+> +#define LAN9645X_REW_RES_SIZE		0x00001910
+> +
+> +#define LAN9645X_MEP_RES_START		0x00020000
+> +#define LAN9645X_MEP_RES_SIZE		0x00001480
+> +
+> +#define LAN9645X_SYS_RES_START		0x0002c000
+> +#define LAN9645X_SYS_RES_SIZE		0x000012d4
+> +
+> +#define LAN9645X_HSIO_RES_START		0x00030000
+> +#define LAN9645X_HSIO_RES_SIZE		0x000000e4
+> +
+> +#define LAN9645X_QSYS_RES_START		0x00100000
+> +#define LAN9645X_QSYS_RES_SIZE		0x0000a000
+> +
+> +#define LAN9645X_AFI_RES_START		0x00120000
+> +#define LAN9645X_AFI_RES_SIZE		0x00001998
+> +
+> +#define LAN9645X_ANA_RES_START		0x00140000
+> +#define LAN9645X_ANA_RES_SIZE		0x00007468
+> +
+> +#define LAN9645X_VCAP0_RES_START	0x0001c000
+> +#define LAN9645X_VCAP1_RES_START	0x00024000
+> +#define LAN9645X_VCAP2_RES_START	0x00028000
+> +#define LAN9645X_VCAP_RES_SIZE		0x00000468
+> +
+> +#define LAN9645X_DEV_0_RES_START	0x00038000
+> +#define LAN9645X_DEV_1_RES_START	0x0003c000
+> +#define LAN9645X_DEV_2_RES_START	0x00040000
+> +#define LAN9645X_DEV_3_RES_START	0x00044000
+> +#define LAN9645X_DEV_4_RES_START	0x00048000
+> +#define LAN9645X_DEV_5_RES_START	0x0004c000
+> +#define LAN9645X_DEV_6_RES_START	0x00050000
+> +#define LAN9645X_DEV_7_RES_START	0x00054000
+> +#define LAN9645X_DEV_8_RES_START	0x00058000
+> +#define LAN9645X_DEV_RES_SIZE		0x000000b8
+> +
+>  #define VSC7512_GCB_RST_SLEEP_US	100
+>  #define VSC7512_GCB_RST_TIMEOUT_US	100000
+>  
+> @@ -90,6 +159,10 @@ struct ocelot_soft_rst {
+>  };
+>  
+>  static const struct ocelot_soft_rst ocelot_soft_rst[] = {
+> +	[OCELOT_CHIP_LAN9645X] = {
+> +		.reg = LAN9645X_GCB_SOFT_RST,
+> +		.mask = LAN9645X_SOFT_SWC_RST,
+> +	},
+>  	[OCELOT_CHIP_VSC7512] = {
+>  		.reg = VSC7512_GCB_SOFT_RST,
+>  		.mask = VSC7512_SOFT_CHIP_RST,
+> @@ -212,12 +285,136 @@ static const struct mfd_cell vsc7512_devs[] = {
+>  	},
+>  };
+>  
+> +static const struct resource lan9645x_pinctrl_resources[] = {
+> +	DEFINE_RES_REG_NAMED(LAN9645X_GPIO_RES_START, LAN9645X_GPIO_RES_SIZE, "gcb_gpio"),
+> +};
+> +
+> +static const struct resource lan9645x_miim0_resources[] = {
+> +	DEFINE_RES_REG_NAMED(LAN9645X_MIIM0_RES_START, LAN9645X_MIIM_RES_SIZE, "gcb_miim0"),
+> +};
+> +
+> +static const struct resource lan9645x_miim1_resources[] = {
+> +	DEFINE_RES_REG_NAMED(LAN9645X_MIIM1_RES_START, LAN9645X_MIIM_RES_SIZE, "gcb_miim1"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_PHY_RES_START, LAN9645X_PHY_RES_SIZE, "gcb_phy"),
+> +};
+> +
+> +static const struct resource lan9645x_switch_resources[] = {
+> +	DEFINE_RES_REG_NAMED(LAN9645X_GCB_RES_START, LAN9645X_GCB_RES_SIZE, "gcb"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_QS_RES_START, LAN9645X_QS_RES_SIZE, "qs"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_PTP_RES_START, LAN9645X_PTP_RES_SIZE, "ptp"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_CHIP_TOP_RES_START, LAN9645X_CHIP_TOP_RES_SIZE, "chip_top"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_TAS_RES_START, LAN9645X_TAS_RES_SIZE, "tas"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_REW_RES_START, LAN9645X_REW_RES_SIZE, "rew"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_VCAP0_RES_START, LAN9645X_VCAP_RES_SIZE, "vcap0"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_MEP_RES_START, LAN9645X_MEP_RES_SIZE, "mep"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_VCAP1_RES_START, LAN9645X_VCAP_RES_SIZE, "vcap1"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_VCAP2_RES_START, LAN9645X_VCAP_RES_SIZE, "vcap2"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_SYS_RES_START, LAN9645X_SYS_RES_SIZE, "sys"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_HSIO_RES_START, LAN9645X_HSIO_RES_SIZE, "hsio"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_0_RES_START, LAN9645X_DEV_RES_SIZE, "dev0"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_1_RES_START, LAN9645X_DEV_RES_SIZE, "dev1"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_2_RES_START, LAN9645X_DEV_RES_SIZE, "dev2"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_3_RES_START, LAN9645X_DEV_RES_SIZE, "dev3"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_4_RES_START, LAN9645X_DEV_RES_SIZE, "dev4"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_5_RES_START, LAN9645X_DEV_RES_SIZE, "dev5"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_6_RES_START, LAN9645X_DEV_RES_SIZE, "dev6"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_7_RES_START, LAN9645X_DEV_RES_SIZE, "dev7"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_DEV_8_RES_START, LAN9645X_DEV_RES_SIZE, "dev8"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_QSYS_RES_START, LAN9645X_QSYS_RES_SIZE, "qsys"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_AFI_RES_START, LAN9645X_AFI_RES_SIZE, "afi"),
+> +	DEFINE_RES_REG_NAMED(LAN9645X_ANA_RES_START, LAN9645X_ANA_RES_SIZE, "ana"),
+> +};
+> +
+> +static const struct mfd_cell lan9645x_devs[] = {
+> +	{
+> +		.name = "lan9645x-pinctrl",
+> +		.of_compatible = "microchip,lan96455f-pinctrl",
+> +		.num_resources = ARRAY_SIZE(lan9645x_pinctrl_resources),
+> +		.resources = lan9645x_pinctrl_resources,
+> +	}, {
+> +		.name = "lan9645x-miim0",
+> +		.of_compatible = "microchip,lan966x-miim",
+> +		.of_reg = LAN9645X_MIIM0_RES_START,
+> +		.use_of_reg = true,
+> +		.num_resources = ARRAY_SIZE(lan9645x_miim0_resources),
+> +		.resources = lan9645x_miim0_resources,
+> +	}, {
+> +		.name = "lan9645x-miim1",
+> +		.of_compatible = "microchip,lan966x-miim",
+> +		.of_reg = LAN9645X_MIIM1_RES_START,
+> +		.use_of_reg = true,
+> +		.num_resources = ARRAY_SIZE(lan9645x_miim1_resources),
+> +		.resources = lan9645x_miim1_resources,
+> +	}, {
+> +		.name = "lan9645x-switch",
+> +		.of_compatible = "microchip,lan96455s-switch",
+> +		.num_resources = ARRAY_SIZE(lan9645x_switch_resources),
+> +		.resources = lan9645x_switch_resources,
+> +	},
+> +};
 
-Should we remove this, since it will be checked in 
-virtio_transport_inc_rx_pkt() in any case?
+MFD_CELL_*
 
->+}
->+
->+/* The caller holds sk's socket lock. */
->+static bool
->+virtio_transport_rx_batch_can_receive(struct virtio_transport *t,
->+				      struct sock *sk, u32 len)
->+{
->+	if (!virtio_transport_rx_batch_can_continue(t, sk, len))
->+		return false;
->+
->+	/*
->+	 * Sockmap can replace sk_prot and publish a psock without the socket lock.
->+	 * Check both at each packet boundary; a boundary that sees a replacement
->+	 * returns to the existing per-packet path.
->+	 */
->+	return READ_ONCE(sk->sk_prot) == sk->sk_prot_creator &&
->+	       !virtio_transport_sock_has_psock(sk);
+> +static const struct regmap_range lan9645x_gcb_rd_ranges[] = {
+> +	regmap_reg_range(LAN9645X_GCB_FEAT_DISABLE, LAN9645X_GCB_FEAT_DISABLE),
+> +};
+> +
+> +static const struct regmap_access_table lan9645x_gcb_rd_table = {
+> +	.yes_ranges = lan9645x_gcb_rd_ranges,
+> +	.n_yes_ranges = ARRAY_SIZE(lan9645x_gcb_rd_ranges),
+> +};
+> +
+> +static const struct regmap_range lan9645x_gcb_wr_no_ranges[] = {
+> +	regmap_reg_range(0, LAN9645X_GCB_RES_SIZE - 1),
+> +};
+> +
+> +static const struct regmap_access_table lan9645x_gcb_wr_table = {
+> +	.no_ranges = lan9645x_gcb_wr_no_ranges,
+> +	.n_no_ranges = ARRAY_SIZE(lan9645x_gcb_wr_no_ranges),
+> +};
+> +
+> +static const struct regmap_range lan9645x_chip_top_ranges[] = {
+> +	regmap_reg_range(LAN9645X_CHIP_TOP_CUPHY_PORT_STAT,
+> +			 LAN9645X_CHIP_TOP_CUPHY_LED_CFG(4)),
+> +	regmap_reg_range(LAN9645X_CHIP_TOP_STRAPPING,
+> +			 LAN9645X_CHIP_TOP_STRAPPING),
+> +};
+> +
+> +static const struct regmap_access_table lan9645x_chip_top_table = {
+> +	.yes_ranges = lan9645x_chip_top_ranges,
+> +	.n_yes_ranges = ARRAY_SIZE(lan9645x_chip_top_ranges),
+> +};
+> +
+> +struct ocelot_regmap_access {
+> +	const char *name;
+> +	const struct regmap_access_table *rd_table;
+> +	const struct regmap_access_table *wr_table;
+> +};
+> +
+> +static const struct ocelot_regmap_access lan9645x_regmap_access[] = {
+> +	{
+> +		.name = "gcb",
+> +		.rd_table = &lan9645x_gcb_rd_table,
+> +		.wr_table = &lan9645x_gcb_wr_table,
+> +	}, {
+> +		.name = "chip_top",
+> +		.rd_table = &lan9645x_chip_top_table,
+> +		.wr_table = &lan9645x_chip_top_table,
+> +	},
+> +};
+> +
+>  struct ocelot_cells {
+>  	const struct mfd_cell *cells;
+>  	unsigned int num_cells;
+> +	const struct ocelot_regmap_access *access;
 
-Is this a leftover or we really need this check?
+I'm more than a little perturbed by all of these ocelot structs of
+structs, etc.  Surely there's a better way to represent than this?
 
->+}
->+
-> /*
->- * The caller holds sk's socket lock.
->+ * The caller holds sk's socket lock. Return false if socket/source validation
->+ * rejects the packet.
->  */
->-static void
->+static bool
-> virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> 				 struct sk_buff *skb, struct sock *sk,
-> 				 struct net *net)
->@@ -1813,7 +1882,7 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> 	     !vsock_check_source(vsk, &t->transport, &src))) {
-> 		(void)virtio_transport_reset_no_sock(t, skb, net);
-> 		kfree_skb(skb);
->-		return;
->+		return false;
-> 	}
->
-> 	space_available = virtio_transport_space_update(sk, skb);
->@@ -1846,6 +1915,8 @@ virtio_transport_recv_pkt_locked(struct virtio_transport *t,
-> 		kfree_skb(skb);
-> 		break;
-> 	}
->+
->+	return true;
-> }
->
-> /* We are under the virtio-vsock's vsock->rx_lock or vhost-vsock's vq->mutex
->@@ -1863,14 +1934,7 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-> 	vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
-> 			le32_to_cpu(hdr->dst_port));
->
->-	trace_virtio_transport_recv_pkt(src.svm_cid, src.svm_port,
->-					dst.svm_cid, dst.svm_port,
->-					le32_to_cpu(hdr->len),
->-					le16_to_cpu(hdr->type),
->-					le16_to_cpu(hdr->op),
->-					le32_to_cpu(hdr->flags),
->-					le32_to_cpu(hdr->buf_alloc),
->-					le32_to_cpu(hdr->fwd_cnt));
->+	trace_virtio_transport_recv_pkt(hdr, &src, &dst);
+What about instead of indexing into an array of 'struct ocelot_cells'
+wrapper structs and string-matching resource names against a separate
+'struct ocelot_regmap_access' array, we can select the 'mfd_cell' array
+directly with a switch() on an integer provided via .data in
+ocelot_core_init().
 
-Why we are doing these changes in this patch?
+However, the bigger issue: why is the MFD core driver creating 27
+device-specific regmaps (and encoding child-specific register access
+restriction tables like 'FEAT_DISABLE' and 'CUPHY_LED_CFG') on behalf of
+its children in the first place?  In MFD, resources that are not shared
+between multiple children should be initialised by the child drivers
+that actually use them.
 
->
-> 	if (!virtio_transport_valid_type(le16_to_cpu(hdr->type))) {
-> 		(void)virtio_transport_reset_no_sock(t, skb, net);
->@@ -1892,10 +1956,8 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-> 		goto free_pkt;
-> 	}
->
->-	if (!skb_set_owner_sk_safe(skb, sk)) {
->-		WARN_ONCE(1, "receiving vsock socket has sk_refcnt == 0\n");
->+	if (!virtio_transport_recv_pkt_set_owner(skb, sk))
-> 		goto free_pkt;
->-	}
->
-> 	lock_sock(sk);
-> 	virtio_transport_recv_pkt_locked(t, skb, sk, net);
->@@ -1912,6 +1974,184 @@ void virtio_transport_recv_pkt(struct virtio_transport *t,
-> }
-> EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt);
->
->+/*
->+ * Release an active RX batch. A non-empty batch holds the socket lock and the
->+ * reference returned by vsock_find_connected_socket_net(). An empty batch
->+ * holds neither.
->+ */
->+void virtio_transport_rx_batch_finish(struct virtio_transport_rx_batch *batch)
->+{
->+	struct sock *sk = batch->sk;
->+
->+	batch->sk = NULL;
->+	batch->pkts = 0;
->+	batch->bytes = 0;
->+
->+	if (!sk)
->+		return;
->+
->+	release_sock(sk);
->+	sock_put(sk);
->+}
->+EXPORT_SYMBOL_GPL(virtio_transport_rx_batch_finish);
->+
->+static bool
->+virtio_transport_rx_batch_matches(const struct virtio_transport_rx_batch *batch,
->+				  const struct sockaddr_vm *src,
->+				  const struct sockaddr_vm *dst,
->+				  struct net *net)
->+{
->+	struct vsock_sock *vsk = vsock_sk(batch->sk);
->+
->+	/* The connected table is keyed by peer address and local port. */
->+	return vsock_addr_equals_addr(src, &vsk->remote_addr) &&
->+	       dst->svm_port == vsk->local_addr.svm_port &&
->+	       vsock_net_check_mode(sock_net(batch->sk), net);
->+}
->+
->+static bool
->+virtio_transport_rx_batch_can_add(const struct virtio_transport_rx_batch *batch,
->+				  u32 len)
->+{
->+	if (batch->pkts >= VIRTIO_TRANSPORT_RX_BATCH_MAX_PKTS ||
->+	    batch->bytes >= VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES)
+Asking AI for specifics:
 
-Why putting a limit to the total bytes in a batch?
+  Even where regmaps are initialised here, 'gcb' and 'chip_top' are only
+  listed in 'lan9645x_switch_resources' - no other child uses those regmap
+  names because the MIIM and pinctrl children create their own sub-range
+  regmaps ('gcb_gpio', 'gcb_miim0', 'gcb_phy'). If the switch driver owns
+  the 'gcb' and 'chip_top' regmaps (or simply restricts its own access to
+  the registers it cares about), 'struct ocelot_regmap_access' and the
+  access table lookup in MFD disappear completely.
 
->+		return false;
->+
->+	return len <= VIRTIO_TRANSPORT_RX_BATCH_MAX_BYTES - batch->bytes;
->+}
->+
->+static void
->+virtio_transport_rx_batch_account(struct virtio_transport_rx_batch *batch,
->+				  u32 len)
->+{
->+	batch->pkts++;
->+	batch->bytes += len;
->+}
->+
->+static void
->+virtio_transport_rx_batch_process(struct virtio_transport *t,
->+				  struct sk_buff *skb, struct net *net,
->+				  struct virtio_transport_rx_batch *batch,
->+				  const struct sockaddr_vm *src,
->+				  const struct sockaddr_vm *dst)
->+{
->+	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
->+	u32 len;
->+
->+	len = le32_to_cpu(hdr->len);
->+	trace_virtio_transport_recv_pkt(hdr, src, dst);
->+
->+	if (!virtio_transport_recv_pkt_set_owner(skb, batch->sk)) {
->+		virtio_transport_rx_batch_finish(batch);
->+		kfree_skb(skb);
->+		return;
->+	}
->+
->+	if (!virtio_transport_recv_pkt_locked(t, skb, batch->sk, net) ||
->+	    !virtio_transport_rx_batch_can_continue(t, batch->sk, 0)) {
->+		virtio_transport_rx_batch_finish(batch);
->+		return;
->+	}
->+
->+	virtio_transport_rx_batch_account(batch, len);
->+	if (!virtio_transport_rx_batch_can_add(batch, 0))
->+		virtio_transport_rx_batch_finish(batch);
->+}
->+
->+void virtio_transport_recv_pkt_batch(struct virtio_transport *t,
->+				     struct sk_buff *skb, struct net *net,
->+				     struct virtio_transport_rx_batch *batch)
->+{
->+	struct virtio_vsock_hdr *hdr = virtio_vsock_hdr(skb);
->+	struct sockaddr_vm src, dst;
->+	struct sock *sk;
->+	u32 len;
->+
->+	/*
->+	 * Batch only STREAM data packets. Control packets can change connection
->+	 * state or send a reply. Keep SEQPACKET on its existing path: its EOM/EOR
->+	 * record-boundary semantics have not been separately evaluated for batching.
->+	 */
->+	if (le16_to_cpu(hdr->type) != VIRTIO_VSOCK_TYPE_STREAM ||
->+	    le16_to_cpu(hdr->op) != VIRTIO_VSOCK_OP_RW) {
->+		virtio_transport_rx_batch_finish(batch);
->+		goto recv_pkt;
->+	}
->+
->+	len = le32_to_cpu(hdr->len);
->+	vsock_addr_init(&src, le64_to_cpu(hdr->src_cid),
->+			le32_to_cpu(hdr->src_port));
->+	vsock_addr_init(&dst, le64_to_cpu(hdr->dst_cid),
->+			le32_to_cpu(hdr->dst_port));
->+
->+	if (!virtio_transport_rx_batch_empty(batch)) {
->+		/* A post-processing check cannot bound a packet already admitted. */
->+		if (!virtio_transport_rx_batch_can_add(batch, len) ||
->+		    !virtio_transport_rx_batch_matches(batch, &src, &dst, net)) {
->+			virtio_transport_rx_batch_finish(batch);
->+		} else if (!virtio_transport_rx_batch_can_receive(t, batch->sk,
->+							   len)) {
->+			virtio_transport_rx_batch_finish(batch);
->+			goto recv_pkt;
->+		}
->+	}
->+
->+	if (!virtio_transport_rx_batch_empty(batch)) {
->+		virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
->+		return;
->+	}
->+
->+	/*
->+	 * A packet larger than the byte cap must take the regular path. Starting a
->+	 * one-packet batch would already exceed the bound on socket-lock ownership.
->+	 */
->+	if (!virtio_transport_rx_batch_can_add(batch, len))
->+		goto recv_pkt;
+  Even if the regmap creation stays here, we can drop both 'struct
+  ocelot_cells' and 'struct ocelot_regmap_access' by using a switch()
+  (as we normally require for MFD cell selection anyway) and a small
+  helper or switch for the two special cases:
 
-In which conditions this can happen?
+    switch (ddata->chip) {
+    case OCELOT_CHIP_LAN9645X:
+            cells = lan9645x_devs;
+            num_cells = ARRAY_SIZE(lan9645x_devs);
+            break;
+    case OCELOT_CHIP_VSC7512:
+            cells = vsc7512_devs;
+            num_cells = ARRAY_SIZE(vsc7512_devs);
+            break;
+    default:
+            return -EINVAL;
+    }
 
-Thanks,
-Stefano
+  Note also in ocelot-spi.c that 'lan9645x_spi_data' and
+  'vsc7512_spi_data' are being passed through 'of_device_id.data' and
+  'spi_device_id.driver_data' (introduced in Patch 1), whereas our
+  convention is to pass the 'enum ocelot_chip' ID via match data and match
+  on it with a switch() statement rather than piping driver structs
+  through match tables.
 
->+
->+	sk = vsock_find_connected_socket_net(&src, &dst, net);
->+	if (!sk) {
->+		/*
->+		 * A connected lookup miss can still match a bound socket in
->+		 * virtio_transport_recv_pkt().
->+		 */
->+		goto recv_pkt;
->+	}
->+
->+	if (virtio_transport_get_type(sk) != le16_to_cpu(hdr->type)) {
->+		/* Let the regular receive path send the type-mismatch reset. */
->+		sock_put(sk);
->+		goto recv_pkt;
->+	}
->+
->+	lock_sock(sk);
->+	if (!virtio_transport_rx_batch_can_receive(t, sk, len)) {
->+		/* State or receive-buffer failures keep the regular lookup path. */
->+		if (!virtio_transport_rx_batch_can_continue(t, sk, len)) {
->+			release_sock(sk);
->+			sock_put(sk);
->+			goto recv_pkt;
->+		}
->+
->+		trace_virtio_transport_recv_pkt(hdr, &src, &dst);
->+		if (virtio_transport_recv_pkt_set_owner(skb, sk))
->+			virtio_transport_recv_pkt_locked(t, skb, sk, net);
->+		else
->+			kfree_skb(skb);
->+
->+		release_sock(sk);
->+		sock_put(sk);
->+		return;
->+	}
->+
->+	batch->sk = sk;
->+	virtio_transport_rx_batch_process(t, skb, net, batch, &src, &dst);
->+	return;
->+
->+recv_pkt:
->+	virtio_transport_recv_pkt(t, skb, net);
->+}
->+EXPORT_SYMBOL_GPL(virtio_transport_recv_pkt_batch);
->+
-> /* Remove skbs found in a queue that have a vsk that matches.
->  *
->  * Each skb is freed.
->-- 
->2.53.0
->
->
+> +	unsigned int num_access;
+>  };
+>  
+>  static const struct ocelot_cells ocelot_cells[] = {
+> +	[OCELOT_CHIP_LAN9645X] = {
+> +		.cells = lan9645x_devs,
+> +		.num_cells = ARRAY_SIZE(lan9645x_devs),
+> +		.access = lan9645x_regmap_access,
+> +		.num_access = ARRAY_SIZE(lan9645x_regmap_access),
+> +	},
+>  	[OCELOT_CHIP_VSC7512] = {
+>  		.cells = vsc7512_devs,
+>  		.num_cells = ARRAY_SIZE(vsc7512_devs),
+> @@ -225,21 +422,35 @@ static const struct ocelot_cells ocelot_cells[] = {
+>  };
+>  
+>  static void ocelot_core_try_add_regmap(struct device *dev,
+> +				       const struct ocelot_cells *c,
+>  				       const struct resource *res)
+>  {
+> +	const struct regmap_access_table *rd_table = NULL;
+> +	const struct regmap_access_table *wr_table = NULL;
+> +	int i;
+> +
+>  	if (dev_get_regmap(dev, res->name))
+>  		return;
+>  
+> -	ocelot_spi_init_regmap(dev, res);
+> +	for (i = 0; i < c->num_access; i++) {
+> +		if (!strcmp(c->access[i].name, res->name)) {
+> +			rd_table = c->access[i].rd_table;
+> +			wr_table = c->access[i].wr_table;
+> +			break;
+> +		}
+> +	}
+> +
+> +	ocelot_spi_init_regmap(dev, res, rd_table, wr_table);
+>  }
+>  
+>  static void ocelot_core_try_add_regmaps(struct device *dev,
+> +					const struct ocelot_cells *c,
+>  					const struct mfd_cell *cell)
+>  {
+>  	int i;
+>  
+>  	for (i = 0; i < cell->num_resources; i++)
+> -		ocelot_core_try_add_regmap(dev, &cell->resources[i]);
+> +		ocelot_core_try_add_regmap(dev, c, &cell->resources[i]);
+>  }
+>  
+>  int ocelot_core_init(struct device *dev)
+> @@ -251,7 +462,7 @@ int ocelot_core_init(struct device *dev)
+>  	c = &ocelot_cells[ddata->chip];
+>  
+>  	for (i = 0; i < c->num_cells; i++)
+> -		ocelot_core_try_add_regmaps(dev, &c->cells[i]);
+> +		ocelot_core_try_add_regmaps(dev, c, &c->cells[i]);
+>  
+>  	return devm_mfd_add_devices(dev, PLATFORM_DEVID_AUTO, c->cells, c->num_cells,
+>  				    NULL, 0, NULL);
+> diff --git a/drivers/mfd/ocelot-spi.c b/drivers/mfd/ocelot-spi.c
+> index e803d0363e62..6d405627136d 100644
+> --- a/drivers/mfd/ocelot-spi.c
+> +++ b/drivers/mfd/ocelot-spi.c
+> @@ -3,10 +3,10 @@
+>   * SPI core driver for the Ocelot chip family.
+>   *
+>   * This driver will handle everything necessary to allow for communication over
+> - * SPI to the VSC7511, VSC7512, VSC7513 and VSC7514 chips. The main functions
+> - * are to prepare the chip's SPI interface for a specific bus speed, and a host
+> - * processor's endianness. This will create and distribute regmaps for any
+> - * children.
+> + * SPI to the VSC7511, VSC7512, VSC7513 and VSC7514 chips and the LAN9645x
+> + * family. The main functions are to prepare the chip's SPI interface for a
+> + * specific bus speed, and a host processor's endianness. This will create and
+> + * distribute regmaps for any children.
+>   *
+>   * Copyright 2021-2022 Innovative Advantage Inc.
+>   *
+> @@ -40,6 +40,13 @@
+>  #define VSC7512_CHIP_REGS_RES_START	0x71070000
+>  #define VSC7512_CHIP_REGS_RES_SIZE	0x14
+>  
+> +#define LAN9645X_IF_CTRL		0x1c
+> +#define LAN9645X_IF_CFGSTAT		0x20
+> +#define LAN9645X_RESET_PADDING_BYTES	15
+> +#define LAN9645X_REG_ACCESS_TIME_US	2
+> +
+> +#define OCELOT_SPI_MAX_PADDING_BYTES	15
+> +
+>  static const struct resource vsc7512_dev_cpuorg_resource =
+>  	DEFINE_RES_REG_NAMED(VSC7512_DEVCPU_ORG_RES_START,
+>  			     VSC7512_DEVCPU_ORG_RES_SIZE,
+> @@ -50,6 +57,10 @@ static const struct resource vsc7512_gcb_resource =
+>  			     VSC7512_CHIP_REGS_RES_SIZE,
+>  			     "devcpu_gcb_chip_regs");
+>  
+> +static const struct resource lan9645x_gcb_resource =
+> +	DEFINE_RES_REG_NAMED(LAN9645X_GCB_RES_START, LAN9645X_GCB_RES_SIZE,
+> +			     "devcpu_gcb");
+> +
+>  struct ocelot_spi_data {
+>  	enum ocelot_chip chip;
+>  	const struct resource *cpuorg_res;
+> @@ -57,6 +68,7 @@ struct ocelot_spi_data {
+>  	unsigned int if_cfgstat;
+>  	u32 if_cfgstat_si;
+>  	const struct resource *gcb_res;
+> +	int reset_padding_bytes;
+>  	int (*padding_bytes)(u32 max_speed_hz);
+>  };
+>  
+> @@ -74,6 +86,27 @@ static int vsc7512_spi_padding_bytes(u32 max_speed_hz)
+>  	return 1 + (max_speed_hz / HZ_PER_MHZ + 2) / 8;
+>  }
+>  
+> +static int lan9645x_spi_padding_bytes(u32 max_speed_hz)
+> +{
+> +	u32 khz = max_speed_hz / HZ_PER_KHZ;
+> +
+> +	/*
+> +	 * The datasheet gives the maximum SPI clock for a number of padding
+> +	 * bytes as (IF_CFGSTAT.IF_CFG * 8 - 1.5) / access_time.
+> +	 */
+> +	return DIV_ROUND_UP(khz * LAN9645X_REG_ACCESS_TIME_US + 1500, 8000);
+> +}
+> +
+> +static const struct ocelot_spi_data lan9645x_spi_data = {
+> +	.chip = OCELOT_CHIP_LAN9645X,
+> +	.cpuorg_res = &lan9645x_gcb_resource,
+> +	.if_ctrl = LAN9645X_IF_CTRL,
+> +	.if_cfgstat = LAN9645X_IF_CFGSTAT,
+> +	.gcb_res = &lan9645x_gcb_resource,
+> +	.reset_padding_bytes = LAN9645X_RESET_PADDING_BYTES,
+> +	.padding_bytes = lan9645x_spi_padding_bytes,
+> +};
+> +
+>  static const struct ocelot_spi_data vsc7512_spi_data = {
+>  	.chip = OCELOT_CHIP_VSC7512,
+>  	.cpuorg_res = &vsc7512_dev_cpuorg_resource,
+> @@ -142,7 +175,8 @@ static int ocelot_spi_initialize(struct device *dev,
+>  	 *
+>  	 * The last check is for bits 31:24, which define the interface by which
+>  	 * the registers are being accessed. Since we're accessing them via the
+> -	 * serial interface, it must return IF_NUM_SI.
+> +	 * serial interface, it must return IF_NUM_SI. LAN9645x does not have
+> +	 * this field.
+>  	 */
+>  	check = val | data->if_cfgstat_si;
+>  
+> @@ -215,7 +249,10 @@ static const struct regmap_bus ocelot_spi_regmap_bus = {
+>  	.read = ocelot_spi_regmap_bus_read,
+>  };
+>  
+> -struct regmap *ocelot_spi_init_regmap(struct device *dev, const struct resource *res)
+> +struct regmap *ocelot_spi_init_regmap(struct device *dev,
+> +				      const struct resource *res,
+> +				      const struct regmap_access_table *rd_table,
+> +				      const struct regmap_access_table *wr_table)
+>  {
+>  	struct regmap_config regmap_config;
+>  
+> @@ -224,6 +261,8 @@ struct regmap *ocelot_spi_init_regmap(struct device *dev, const struct resource
+>  	regmap_config.name = res->name;
+>  	regmap_config.max_register = resource_size(res) - 1;
+>  	regmap_config.reg_base = res->start;
+> +	regmap_config.rd_table = rd_table;
+> +	regmap_config.wr_table = wr_table;
+>  
+>  	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
+>  }
+> @@ -234,6 +273,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>  	const struct ocelot_spi_data *data;
+>  	struct device *dev = &spi->dev;
+>  	struct ocelot_ddata *ddata;
+> +	int padding, dummy_len;
+>  	struct regmap *r;
+>  	int err;
+>  
+> @@ -249,9 +289,15 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>  
+>  	spi_set_drvdata(spi, ddata);
+>  
+> -	ddata->spi_padding_bytes = data->padding_bytes(spi->max_speed_hz);
+> -	if (ddata->spi_padding_bytes) {
+> -		ddata->dummy_buf = devm_kzalloc(dev, ddata->spi_padding_bytes, GFP_KERNEL);
+> +	padding = data->padding_bytes(spi->max_speed_hz);
+> +	if (padding > OCELOT_SPI_MAX_PADDING_BYTES)
+> +		return dev_err_probe(dev, -EINVAL,
+> +				     "SPI clock of %u Hz needs more than %d padding bytes\n",
+> +				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
+> +
+> +	dummy_len = max(padding, data->reset_padding_bytes);
+> +	if (dummy_len) {
+> +		ddata->dummy_buf = devm_kzalloc(dev, dummy_len, GFP_KERNEL);
+>  		if (!ddata->dummy_buf)
+>  			return -ENOMEM;
+>  	}
+> @@ -262,15 +308,17 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>  	if (err)
+>  		return dev_err_probe(&spi->dev, err, "Error performing SPI setup\n");
+>  
+> -	r = ocelot_spi_init_regmap(dev, data->cpuorg_res);
+> +	r = ocelot_spi_init_regmap(dev, data->cpuorg_res, NULL, NULL);
+>  	if (IS_ERR(r))
+>  		return PTR_ERR(r);
+>  
+>  	ddata->cpuorg_regmap = r;
+>  
+> -	r = ocelot_spi_init_regmap(dev, data->gcb_res);
+> -	if (IS_ERR(r))
+> -		return PTR_ERR(r);
+> +	if (data->gcb_res != data->cpuorg_res) {
+> +		r = ocelot_spi_init_regmap(dev, data->gcb_res, NULL, NULL);
+> +		if (IS_ERR(r))
+> +			return PTR_ERR(r);
+> +	}
+>  
+>  	ddata->gcb_regmap = r;
+>  
+> @@ -279,6 +327,8 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>  	 * This must be done before calling init, and after a chip reset is
+>  	 * performed.
+>  	 */
+> +	ddata->spi_padding_bytes = data->reset_padding_bytes ?: padding;
+> +
+>  	err = ocelot_spi_initialize(dev, data);
+>  	if (err)
+>  		return dev_err_probe(dev, err, "Error initializing SPI bus\n");
+> @@ -291,6 +341,8 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>  	 * A chip reset will clear the SPI configuration, so it needs to be done
+>  	 * again before we can access any registers.
+>  	 */
+> +	ddata->spi_padding_bytes = padding;
+> +
+>  	err = ocelot_spi_initialize(dev, data);
+>  	if (err)
+>  		return dev_err_probe(dev, err, "Error initializing SPI bus after reset\n");
+> @@ -303,12 +355,19 @@ static int ocelot_spi_probe(struct spi_device *spi)
+>  }
+>  
+>  static const struct spi_device_id ocelot_spi_ids[] = {
+> +	{ .name = "lan96455f", .driver_data = (kernel_ulong_t)&lan9645x_spi_data },
+> +	{ .name = "lan96455s", .driver_data = (kernel_ulong_t)&lan9645x_spi_data },
+> +	{ .name = "lan96457f", .driver_data = (kernel_ulong_t)&lan9645x_spi_data },
+> +	{ .name = "lan96457s", .driver_data = (kernel_ulong_t)&lan9645x_spi_data },
+> +	{ .name = "lan96459f", .driver_data = (kernel_ulong_t)&lan9645x_spi_data },
+> +	{ .name = "lan96459s", .driver_data = (kernel_ulong_t)&lan9645x_spi_data },
+>  	{ .name = "vsc7512", .driver_data = (kernel_ulong_t)&vsc7512_spi_data },
+>  	{ }
+>  };
+>  MODULE_DEVICE_TABLE(spi, ocelot_spi_ids);
+>  
+>  static const struct of_device_id ocelot_spi_of_match[] = {
+> +	{ .compatible = "microchip,lan96455s", .data = &lan9645x_spi_data },
+>  	{ .compatible = "mscc,vsc7512", .data = &vsc7512_spi_data },
+>  	{ }
+>  };
+> diff --git a/drivers/mfd/ocelot.h b/drivers/mfd/ocelot.h
+> index 92b5b893ff9b..fa02590a5026 100644
+> --- a/drivers/mfd/ocelot.h
+> +++ b/drivers/mfd/ocelot.h
+> @@ -8,9 +8,14 @@
+>  
+>  struct device;
+>  struct regmap;
+> +struct regmap_access_table;
+>  struct resource;
+>  
+> +#define LAN9645X_GCB_RES_START		0x00004000
+> +#define LAN9645X_GCB_RES_SIZE		0x00000244
+> +
+>  enum ocelot_chip {
+> +	OCELOT_CHIP_LAN9645X,
+>  	OCELOT_CHIP_VSC7512,
+>  };
+>  
+> @@ -23,10 +28,11 @@ enum ocelot_chip {
+>   *			like SPI bus configuration.
+>   * @spi_padding_bytes:	Number of padding bytes that must be thrown out before
+>   *			read data gets returned. This is calculated during
+> - *			initialization based on bus speed.
+> - * @dummy_buf:		Zero-filled buffer of spi_padding_bytes size. The dummy
+> - *			bytes that will be sent out between the address and
+> - *			data of a SPI read operation.
+> + *			initialization based on bus speed, or set to the
+> + *			reset default of the chip around a chip reset.
+> + * @dummy_buf:		Zero-filled buffer of at least spi_padding_bytes size.
+> + *			The dummy bytes that will be sent out between the
+> + *			address and data of a SPI read operation.
+>   */
+>  struct ocelot_ddata {
+>  	enum ocelot_chip chip;
+> @@ -41,7 +47,9 @@ int ocelot_core_init(struct device *dev);
+>  
+>  /* SPI-specific routines that won't be necessary for other interfaces */
+>  struct regmap *ocelot_spi_init_regmap(struct device *dev,
+> -				      const struct resource *res);
+> +				      const struct resource *res,
+> +				      const struct regmap_access_table *rd_table,
+> +				      const struct regmap_access_table *wr_table);
+>  
+>  #define OCELOT_SPI_BYTE_ORDER_LE 0x00000000
+>  #define OCELOT_SPI_BYTE_ORDER_BE 0x81818181
+> 
+> -- 
+> 2.52.0
+> 
+
+-- 
+Lee Jones
