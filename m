@@ -1,56 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.33
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796218523;
-	b=G5J6N9HhGddHVPTZHQnqk0UcR+8ZHuuMOp9LwmcLBDJ2mtomd8mEYUOlQWPHKygJNINY
-	 D/3+ygjly921Ytg8a7BBvi4MrJy8ljhqPspLUVfUG0F6oIuucrRxkhelfq3/92UGGEcr6
-	 iXgBVPgoTmcxV72AfEvTka9qqbiM9Ne33oKIG1/JPNQN/vWzs4PjsU9wQaujOFMmDkRdm
-	 0L9vAqsPSEtBpo2v/FsM73ybiFHCwOvIgGS1RkYTyZh51FFqezLJXAw6WP/MDhYvDTlQZ
-	 7zUQMNFy32kx/bE0lkIbmtKVo6pdllqE9IwhmUcgnB4ztkWcVrNz0vZhBJmE0cmxvhA==
+	b=rRt9ZH09cbAp3sgqMN7zzCXoeuaFs2m+wt2GEt26ZOJfuprFjoKJJaBcjlH70FbbjhX2
+	 AOyYUlqSKtZ7ZfZycCxJD8waLDSfqMIgK14g76XCLvbb4uEeWEjuGMZU+cWUOdCpL/bwG
+	 lVpEDGBZvfaKoEj7EAQjUsVB3iHPRzw/7ZeznoVdyT5FBfrQJdSpQwY5yrTqWm6Qfdskc
+	 iiz71O+Ut2wblS/horPB07HF1MwSus+vroMCowKeMoIvyKpBe5Mbu4nQY/X00CQyxIVof
+	 Zoq2oS7WKUoZQh+ivwVeRMOz3VDKU5Cbl73L/KuH2BSTHi3ByOsQpG0hEhVs5hYU6kw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796218523;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=29+Qb6wt6hfcOpMDq3IaqLSbFdXky4AXg6OPVWkzf0o=;
-	b=auIGMceUgKOakIfLZMvDm/xgbT7+wmBdxjNtAf8Wb61zCjpB+bo3UvnT987GPjvRifgI
-	 /5JHGoI3rYMHaMuBUHbHHnKUjvRB3UEGWfEUR0BSfyedPzM2ky064ZifqwvbVILFy7XUM
-	 i/gALykIBS8Q06yrngnYChoX/bi1TJr6c8CY/IRlvuYeAwA2ZHF6wgMy3wJGwbYU0WZie
-	 r9guafc1It0pDsb9/7UGgcrDAzhbtTXZupZ+mEaSectQWbvRi6oqVcKPQwvGD9/KGeT0Q
-	 SeEUf5JO/Q+kDuAfhDGhn9gxfvTXgro0QUNE3iTaF4VzHZ2jAmi8qU5U4rxrrYd8PWQ==
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=XAXl1TmktbuKeqAPByZ8GS2HntOSMFa6IHWcVdQYdTE=;
+	b=u2F/Hw4TKE7VtZmFEvpF73B2tK8rGfp0+dP1VeO6d9q3WJXq9P5XU4aUVkxZvTlUdaUz
+	 mQganrliC7Y24N+EnlSMKZW7kVZrjC2DMdME4i0dspa7hpfTHH5tXlcD4PcUWLaEEebfs
+	 O9j2F9UUbFt6RAIu6Hge8z4W4xxjk3zWaHwdiwLhSnsKefDkG/wc5Fqm51za0ingFWMP2
+	 Zi86cYk7fKPCBhH21zC7YmwOIlH660aDdO2RbfRU8AUMUGhHRO7HM1n0/msdNFiCfbgms
+	 dgTWYg45t14RdY0pi0qnRJ2KtvRekRTYvvBgM2Ki8yHaoyBaJ4NCBSWIm1KGWPjgMEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwPPTfmE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gD0c98k9;
+	arc=none smtp.remote-ip=91.218.175.33
+Received: from mta0.migadu.com (out-33.mta0.migadu.com [91.218.175.33])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E7C7606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 609DA606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:35:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 609DA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwPPTfmE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EACB1F0089F;
-	Wed,  2 Dec 2026 13:35:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218522;
-	bh=29+Qb6wt6hfcOpMDq3IaqLSbFdXky4AXg6OPVWkzf0o=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=UwPPTfmEvySKprvj9+dyyy0T1P2Sx6WcxhQRm/yZRZFTU0LkR5S9rp77i/fuID50Y
-	 Rj7MVhAhw9s8cz3sXSy+LMdV6SP3PiTocHWfVjafCHgMGze9NZMFHBNmeFN6DNEkOR
-	 GyP3UMBW82bcjQkaZ47GapeB5sxNOpn8CKXB3P+a0IMl9z0Btp55FCYB49EZ7mY8AY
-	 hZltd8Hr/70YKGOuYX4xz1mAO8LxeaQzfflZ7oX8cjLQZnABE3R/O/9iuFEI+GRwc7
-	 CdrNntRtfgL9c8I7IXoOQMOEc0et2aIhj3K1jB8gGtRnZ+CmMkSMNI6VFa3o0E8XsC
-	 r/OXLw7UEGx3A==
-From: Christian Brauner <brauner@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>, 
- Oleg Nesterov <oleg@redhat.com>
-Cc: Avi Weiss <thnkslprpt@gmail.com>, 
- "Eric W . Biederman" <ebiederm@xmission.com>, linux-kernel@vger.kernel.org
-In-Reply-To: <aww3-2LIfZqiIWMK@redhat.com>
-References: <aww3-2LIfZqiIWMK@redhat.com>
-Subject: Re: [PATCH 1/2] signal: fix/simplify .si_signo checks in
- dequeue_synchronous_signal()
-Message-Id: <20261202-klammheimlich-bekehren-infoabend-4a3ae1f0f5b4@brauner>
-Date: Wed, 02 Dec 2026 14:35:19 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=gD0c98k9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=u+tGKTpcH4H+7A1QBpIDgsXnV63qTdltUEnxP1Edw5Q=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796218520; v=1; x=1796823320;
+ b=gD0c98k9wLQDxacThCuQCjupfuiWKl/eVkE3qNXe6GMuqgfwlCgtFoZzEkmG3umNPaDXLkim
+ GJrBdsI4WINWHQS71B8KvcHoIpzPZTAxjb3S/+V6bWcoGkmeZdAYjVgsrXmk9cb+Ihl2lncLbpL
+ ZNd+tl7QOA0MXKIyXoa962TA=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 18b55fc0c4bfb70a;
+	Wed, 02 Dec 2026 13:35:20 +0000
+X-Mizu-Trace-ID: 18b55fc0c4bfb70a
+X-Migadu-Flow: FLOW_OUT
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5c344fc3e3aso6279e87.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:35:15 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHE+/pMepZt/t3YxBTq49gjtXtEZ3XKONZrQqgw7vG1Je+EYbpLsAAG41z3l3P6eWdr+QquiAtZ0BFiR1c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+MS0lvuvwaIAUMDoAzQwq6JZgCcWC2MzTHz9NlQYSvQmB4J5mB
+	vF/OMc6W8aF3NtlA7wPXmRxrJHWVaAdY1nUIys5x3HNpBUD0Kod1asDOLUvJhPw498C5VqvHjNq
+	HhjrVms0IS46qBWx1Ndfencs7+4BOwJi+3NxHC1ad
+X-Received: by 2002:a05:6512:3f04:b0:5bf:f1ea:16cb with SMTP id
+ 2adb3069b0e04-5c36ee48c39mr139757e87.4.1796218514823; Wed, 02 Dec 2026
+ 05:35:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,38 +66,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev-79e7b
+References: <20261125-host_gicv5_fixes-v4-0-0469743c47d8@arm.com> <20261125-host_gicv5_fixes-v4-9-0469743c47d8@arm.com>
+In-Reply-To: <20261125-host_gicv5_fixes-v4-9-0469743c47d8@arm.com>
+From: Fuad Tabba <fuad.tabba@linux.dev>
+Date: Wed, 2 Dec 2026 13:34:38 +0000
+X-Gmail-Original-Message-ID: <CA+EHjTxkGueq44XfaA4Fqxg4eXa01syukXgncy1gJQGXRGhYJw@mail.gmail.com>
+X-Gm-Features: Aa3M54rf92m25g4In9ERYweAbmKRSuIVclEGGeJnpesXev5K7Hs_2NaROsQjsgc
+Message-ID: <CA+EHjTxkGueq44XfaA4Fqxg4eXa01syukXgncy1gJQGXRGhYJw@mail.gmail.com>
+Subject: Re: [PATCH v4 09/13] irqchip/gic-v5: Clean the allocated linear
+ device table size
+To: Sascha Bischoff <sascha.bischoff@arm.com>
+Cc: Marc Zyngier <maz@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Timothy Hayes <timothy.hayes@arm.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Jonathan Cameron <jic23@kernel.org>, 
+	"Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, 29 Nov 2026 15:34:35 +0100, Oleg Nesterov wrote:
-> - Use SI_FROMKERNEL() instead of the open-coded check.
-> 
-> - Pre-calculate the unblocked synchronous signal "mask" to avoid
->   checking .si_signo twice.
-> 
-> - Use siginmask() instead of sigmask() to avoid shift UB if
->   .si_signo >= SIGRTMIN (on 32-bit, or on MIPS where _NSIG is 128).
-> 
-> [...]
+Hi Sascha,
 
-Applied to the master branch of the vfs/vfs.git tree.
-Patches in the master branch should appear in linux-next soon.
+On Wed, 25 Nov 2026 14:40:31 +0000, Sascha Bischoff
+<sascha.bischoff@arm.com> wrote:
+> When the linear device table exceeds the kmalloc limit, the driver
+> caps the DeviceID width before allocation but keeps the original size
+> for cache maintenance. On a noncoherent ITS, this cleans beyond the
+> allocated table.
+>
+> Recalculate the size after capping the DeviceID width.
+>
+> Fixes: 57d72196dfc85 ("irqchip/gic-v5: Add GICv5 ITS support")
+> Signed-off-by: Sascha Bischoff <sascha.bischoff@arm.com>
+> Acked-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
+> Cc: stable@vger.kernel.org
+[...]
+> diff --git a/drivers/irqchip/irq-gic-v5-its.c b/drivers/irqchip/irq-gic-v5-its.c
+[...]
+> @@ -594,14 +594,14 @@ static int gicv5_its_alloc_devtab_linear(struct gicv5_its_chip_data *its,
+>          * kmalloc limits so that the system can chug along with a linear
+>          * device table.
+>          */
+> -        sz = BIT_ULL(device_id_bits) * sizeof(*devtab);
+> -        if (sz > KMALLOC_MAX_SIZE) {
+> -                u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE/sizeof(*devtab));
+> +        if (BIT_ULL(device_id_bits) * sizeof(*devtab) > KMALLOC_MAX_SIZE) {
+> +                u8 device_id_cap = ilog2(KMALLOC_MAX_SIZE / sizeof(*devtab));
 
-Please report any outstanding bugs that were missed during review in a
-new review to the original patch series allowing us to drop it.
+nit: the device_id_cap line only changes whitespace. Better left out
+of stable fix?
 
-It's encouraged to provide Acked-bys and Reviewed-bys even though the
-patch has now been applied. If possible patch trailers will be updated.
+Reviewed-by: Fuad Tabba <fuad.tabba@linux.dev>
 
-Note that commit hashes shown below are subject to change due to rebase,
-trailer updates or similar. If in doubt, please check the listed branch.
-
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: master
-
-[1/2] signal: fix/simplify .si_signo checks in dequeue_synchronous_signal()
-      https://git.kernel.org/vfs/vfs/c/3d9b28bf402b
-[2/2] signal: explain the still_pending check in dequeue_synchronous_signal()
-      https://git.kernel.org/vfs/vfs/c/b6801d3e012c
-
+Cheers,
+/fuad
