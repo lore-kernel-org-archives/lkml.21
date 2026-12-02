@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796226480;
-	b=o5UHcNa2+EMrS8t8o6j84Hg4Fp2a1E9zEp4VVZyNt4wTa6uA9JeOsg3tdoDTQiw1uyW1
-	 MgmYfylaF3OkjNKjOvX1Ql+6IApH9roSghaShiV2HyYZyNDIWV3kRybPjf7JxUqZuGL6q
-	 /L6XXj5oi7N/zwd5qKPN5GoBAm0nADF//UK/AWQcKlMGgpnCshlC+CMGi15hUo5f+Tqe4
-	 xzOwM03LKXWkckREyqzmXkd4++u3OjtKysgIJvDSOOxjQLOc+P2fvLNw/75j/h3O+r4QK
-	 QiQI8HB8aI1f70+J8MXAdqabX2PVJPCfYyGSeSJfapFF3uHql7PsE7DPJQ0kHLQDWzg==
+	t=1796226545;
+	b=14HisGnMc1bHSYT6bb3WvuknPIrCnTdSeaHwIpsPVd+EFnYxzSPDTjPRKTbShRQz3O/k
+	 +deH0SHPK6H0h3isLtHLf/7THsNDCdTE2zzmqEObzdEJsr5BXPFlFsYq9iLdLfek9mMuH
+	 0sMoPJCIKDwKblZRW7ekYF9tU46mx0oLXwxxen5sEcEULXqqxegcOkUxiOTbA53cixZxy
+	 QVcjkw67+A5fs1wQvi0nnAdN+M7UdoVGRZBTsBcU8PtIiZGW6cKCnUCM0oiv0/kgCyxYU
+	 rUs7NRSCpTIXT2AeQs5o1IEO2EIuLFvYHJ4z0hpHE6IWK0EVf24BT2wiptnvSnkM6xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796226480;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=m7+xJ+TLw0nfHogOVNz1l0bpHdbP7lacd2TPvehS5I0=;
-	b=voF3Kw/QNY46dLbJuxMoBY+SfSLdajSSMJBBgRWoQMBWkZpcZQ974zkk8bWgnOmU1LJi
-	 7Tzp1HoInQOrG02cASVbnk/TgEwa28JuB38qnFiEIjp5gQl/X8E1rd6pHEy2Usuw77hHm
-	 6D+BaFVVEfaBeqIpPeh46FCDUcbi4shr60JGGZ2UNLHABlF0f+osyHij2Zk5s7vezybcd
-	 eJcWO3xxRPI/ut+C4FOn1RBsFQKXt5TmnqUUfyBWL3dSvE75shKWRvtUcR9jtiQlEvbkn
-	 eqkOSLTZ2zWiN/M0srC1xKVKHQOfQP9Hu32Hac04DQOHiVRqSKCPHrcmM0yW1RNY/CQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796226545;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ynoQTAGFHakogO3+3YUEaCQxb8lZqYhY8i8d1MisLwM=;
+	b=as8WnDzvsHZwNNdOxXAGr9netGtVCblWy+2TN5+TmhmZ1FsvkneXJ7u0woElfJ2dCh2l
+	 QNPhD04WWX0FUd+IC9f85miX/ioJdQYH5vmK+KFQEWc0YSoqG/pef9E7avfJU9RHeHB15
+	 Zd5/R1ZQvxdh2aEPPUswyFThBQULGOfSMKuO2izEJYGjE39zfxochwe1XOYSoQTizkBwA
+	 jl4PKC7eNmhD4A3NPBNpOvkL/yWsa/YuQXENm10UeEwlCtSic32vusXTblDoUyir3t9F4
+	 ziooaa7weO6STFz7wYMS/uqzMKO6UDs3h5urO8owdDnMnOKC7dW91vzKzZzjplUxUsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59A70606A32C;
-	Wed,  2 Dec 2026 15:47:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59A70606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhNkPYpU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455AA606A325;
+	Wed,  2 Dec 2026 15:49:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=t9EbRfTO
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB54B1570;
-	Wed,  2 Dec 2026 07:47:55 -0800 (PST)
-Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 25BB83F7D8;
-	Wed,  2 Dec 2026 07:47:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796226478; bh=PPgOxyglWeEP1P53oMK30oyfIqWsNCm3I6IsH8EIdjI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=t9EbRfTOZEQo1IMAPkf474eKxJ0/mDzCTyKDRYTgrlus1d2QWppdyfFE/OsakHW2w
-	 uh6pmh30bzX4ph9gH53218D5213gRbyNG9yTEH5AbYD/12v6nXrUQ9cCIqu8PLpNnZ
-	 xa92kOaiRmNt4WaFmTV3VacP8t6Ydi/Ub9bQsDEI=
-Message-ID: <e9dff2e8-90fb-4233-b917-1e08e453c0ac@arm.com>
-Date: Wed, 2 Dec 2026 15:47:52 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BhNkPYpU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2013E1F00919;
+	Wed,  2 Dec 2026 15:49:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796226544;
+	bh=ynoQTAGFHakogO3+3YUEaCQxb8lZqYhY8i8d1MisLwM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BhNkPYpU2YpIT7mSYWfvhCQ3JeYZWeFbbi5hz1Pclv54EJJJdIIB8MFQGf0Co0O1M
+	 CRnqtjBZCKSACiISDUfHGcZBG3j9QmvxDwWFkraytxdfP1GmI2+kjNw3dMDbaygboT
+	 bM+q+UQzAcEVDt3QtWh60aU056JSWj43AMIYBO+gO+LBpEOSCCj9tddKVBoMQ47aXG
+	 o25y9QMr+6Dy5dDYBZqras+AXIA5fqMIZeu3Dq4et8SwPfzrNFDgQZVVJjf66uQPjA
+	 GajCksl06IRE5DvHu+3LwdDToRGhUiEUsB7OyHA7MiFELLEkLPxXqZmhH7WAhN6Lqx
+	 toXp8Nia8cf3A==
+Date: Wed, 2 Dec 2026 15:49:00 +0000
+From: Simon Horman <horms@kernel.org>
+To: Suyuan Wang <shyckless@gmail.com>
+Cc: david@ixit.cz, kuba@kernel.org, edumazet@kernel.org, pabeni@redhat.com,
+	davem@davemloft.net, oe-linux-nfc@lists.linux.dev,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net] nfc: only send the SE_IO response to privileged
+ listeners
+Message-ID: <20261202154900.GB36956@horms.kernel.org>
+References: <20261121-nfc-se-io-filter-v1-1-a28b383a6300@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,206 +58,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 0/8] arm64: Unmap FF-A lent memory from direct map
-To: Vincent Donnefort <vdonnefort@google.com>, catalin.marinas@arm.com,
- will@kernel.org, rppt@kernel.org, akpm@linux-foundation.org,
- m.szyprowski@samsung.com, jenswi@kernel.org, robh@kernel.org,
- krzk+dt@kernel.org, conor+dt@kernel.org,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Suzuki K Poulose <suzuki.poulose@arm.com>
-Cc: mark.rutland@arm.com, hch@lst.de, ryan.roberts@arm.com,
- sumit.garg@kernel.org, sudeep.holla@kernel.org, ardb@kernel.org,
- thierry.reding@kernel.org, david@kernel.org, danielmentz@google.com,
- linux-arm-kernel@lists.infradead.org, linux-mm@kvack.org,
- iommu@lists.linux.dev, op-tee@lists.trustedfirmware.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261111110738.872947-1-vdonnefort@google.com>
-From: Robin Murphy <robin.murphy@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261111110738.872947-1-vdonnefort@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261121-nfc-se-io-filter-v1-1-a28b383a6300@gmail.com>
 
-On 11/11/2026 11:07 am, Vincent Donnefort wrote:
-> This series is a follow-up to the discussion that has started here [1].
+On Sat, Nov 21, 2026 at 11:21:13AM +0000, Suyuan Wang wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
 > 
-> When memory is lent to the Secure world via FF-A, CPU speculative
-> accesses from NS to the lent pages can still occur as long as it retains
-> a cacheable mapping to it.
+> NFC_CMD_SE_IO sends an APDU to a secure element and needs CAP_NET_ADMIN
+> (GENL_ADMIN_PERM). The response from the secure element is not sent
+> back to the requester, though: se_io_cb() multicasts it with
+> NFC_ATTR_SE_APDU on the "events" group, and generic netlink lets any
+> user join that group. So an unprivileged user can read every response
+> APDU that a privileged process exchanges with the secure element.
 > 
-> Ideally, lent memory would be "no-map" but that would mean giving up
-> MiBs of useful memory, so let's try to do better with the help of a CMA
-> pool.
+> The response has to stay on the multicast group, because that is where
+> userspace reads it: neard's seeld sends NFC_CMD_SE_IO on one socket and
+> handles the response on the socket it has subscribed to "events".
+> Requiring CAP_NET_ADMIN for the whole group would also hide the device
+> and target events from unprivileged listeners.
 > 
-> On arm64, modifying the direct map at runtime is generally restricted
-> because the linear map defaults to block mapping and splitting blocks at
-> runtime may trigger fatal page fault, unless the CPU implements BBML3
-> or the entire direct map was mapped at page granularity from boot.
-> Forcing last-level mappings system-wide incurs a severe penalty we want
-> to avoid. Instead, this series introduces targeted last-level mappings
-> for designated memory regions, along with a generic "lendable-dma-pool"
-> CMA driver to manage unmapping and remapping on lend/reclaim transitions:
+> So keep the multicast, but filter the receivers: deliver the SE_IO
+> response only to sockets that were opened with CAP_NET_ADMIN in the
+> initial user namespace, the capability that NFC_CMD_SE_IO itself needs.
+> The check uses the credentials of the socket's opener, as
+> do_one_broadcast() does, because se_io_cb() runs in the driver's
+> context; a socket opened by a privileged process still gets the
+> response after the process drops the capability or passes the socket
+> on. Kernel sockets have no file and are skipped. Other events on the
+> group are not affected.
+> 
+> Found with a static analysis tool and checked by hand.
+> 
+> Fixes: 5ce3f32b5264 ("NFC: netlink: SE API implementation")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+> ---
+> Tested in QEMU (x86_64, KASAN) with a test-only NFC driver whose se_io
+> answers from a work item. Four listeners subscribe to "events": root;
+> a socket opened by root that then drops CAP_NET_ADMIN; and two sockets
+> opened without the capability (root without CAP_NET_ADMIN, nobody).
+> Root then does DEV_UP (which adds the secure element), ENABLE_SE and
+> SE_IO.
+> 
+> Before: all four get SE_ADDED and the SE_IO response with the APDU.
+> After:  root and the socket opened by root get both; the two sockets
+>         opened without the capability get SE_ADDED only.
+> 
+> Not tested on hardware (st21nfca and st-nci implement se_io).
 
-This has a lot of conceptual overlap with the ongoing CoCo work here:
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-https://lore.kernel.org/r/20261202095446.2029567-1-aneesh.kumar@kernel.org
-
-Delegating memory to a Secure TEE should be the exact same thing as 
-delegating memory to a CCA guest in terms of kernel housekeeping - a 
-page goes into a different PAS and we can (and must) no longer touch it, 
-that's that. Shared memory is actually in the same boat too, it's just 
-"delegated" from a guest back to the host, and while the guest does 
-still touch the memory in this case, it's still a change of PAS (from 
-Realm back to NS) with a potentially similar degree of linear map 
-manipulation.
-
-I appreciate that there are still differences, like some TEEs only being 
-prepared to share specific fixed ranges of memory, that justify some new 
-DT bindings and/or other specific discovery mechanisms, but beyond that 
-can we please try to converge on a single common abstraction of memory 
-state, rather than have multiple different implementations of the same 
-thing? Not to mention the potential for conflicts - what happens if a 
-CCA guest wants to interact directly with a TEE and tries to delegate a 
-Realm IPA through this standalone dma-pool mechanism?
-
-To me this still looks suspiciously like all the previous 
-vendor-specific "secure heap" proposals in a trenchcoat...
-
-Thanks,
-Robin.
-
-> 
-> 1. memblock:
->     - Introduce MEMBLOCK_PTEMAP to force PTE mappings only for a specific region.
-> 
-> 2. dma-mapping:
->     - Introduce the "lendable-dma-pool" CMA reserved-memory driver, along with
->       generic dma_zap_direct_map() and dma_restore_direct_map() APIs to unmap
->       pages from the direct map and restore them.
-> 
-> 3. arm64 direct map support:
->     - Implement the "lendable-dma-pool" hooks.
-> 
-> 4. OP-TEE support:
->     - Hook OP-TEE dynamic protected memory allocation (tee_shm_alloc_dma_mem()) to
->       dma_zap_direct_map() and dma_restore_direct_map().
-> 
-> Testing:
-> ========
-> 
-> Tested with QEMU v8 using OP-TEE OS (built with CFG_CORE_DYN_PROTMEM=y)
-> under both SMC and FF-A transports [2]
-> 
-> static void dump_direct_map(const char *label)
-> {
-> 	printf("\n=== %s ===\n", label);
-> 	fflush(stdout);
-> 	system("sed -n '/Linear Mapping start/,/Linear Mapping end/p' /sys/kernel/debug/kernel_page_tables");
-> 	fflush(stdout);
-> }
-> 
-> int main(int argc, char *argv[])
-> {
-> 	int heap_fd;
-> 	int dmabuf_fd;
-> 	struct dma_heap_allocation_data data = { 0 };
-> 	size_t size = 1024 * 1024; /* 1MB */
-> 
-> 	if (argc > 1)
-> 		size = strtoul(argv[1], NULL, 0);
-> 
-> 	dump_direct_map("BEFORE ALLOCATION");
-> 
-> 	heap_fd = open("/dev/dma_heap/protected,secure-video", O_RDWR);
-> 	if (heap_fd < 0) {
-> 		perror("open /dev/dma_heap/protected,secure-video");
-> 		return 1;
-> 	}
-> 
-> 	printf("\nOpened /dev/dma_heap/protected,secure-video\n");
-> 	printf("Allocating %zu bytes of protected memory via DMA heap...\n", size);
-> 
-> 	data.len = size;
-> 	data.fd_flags = O_RDWR | O_CLOEXEC;
-> 	if (ioctl(heap_fd, DMA_HEAP_IOCTL_ALLOC, &data) < 0) {
-> 		perror("ioctl DMA_HEAP_IOCTL_ALLOC");
-> 		close(heap_fd);
-> 		return 1;
-> 	}
-> 
-> 	dmabuf_fd = data.fd;
-> 	printf("Successfully allocated %zu bytes! dmabuf_fd = %d\n", size, dmabuf_fd);
-> 
-> 	dump_direct_map("DURING LEND (EXPECT HOLE IN DIRECT MAP)");
-> 
-> 	printf("\nReleasing dmabuf_fd...\n");
-> 	close(dmabuf_fd);
-> 	close(heap_fd);
-> 
-> 	dump_direct_map("AFTER RECLAIM (RESTORED DIRECT MAP)");
-> 
-> 	return 0;
-> }
-> 
-> [1] https://lore.kernel.org/all/20260807-tegra-vpr-v4-7-5510d16af89e@nvidia.com/
-> [2] https://optee.readthedocs.io/en/latest/building/gits/build.html#qemu-v8
-> 
-> Changelog:
-> 
-> v3:
->    - Replace "arm,ffa-lend-pool" and OP-TEE "memory-region" DT binding with generic
->      "lendable-dma-pool" compatible with "linux,cma-default" (Sumit).
->    - move conflict check to flag-setting time in memblock_setclr_flag()
->      (Mike)
->    - Rebase onto v7.4-rc1.
-> 
-> v2 (https://lore.kernel.org/all/20260921110050.3977591-1-vdonnefort@google.com/):
->    - Rename MEMBLOCK_LLMAP to MEMBLOCK_PTEMAP (Mike)
->    - Warn on conflicting MEMBLOCK_NOMAP and MEMBLOCK_PTEMAP flags (Mike)
->    - Drop DT "ll-map" property and mark MEMBLOCK_PTEMAP from ffa_lend_pool_setup() (Rob, Thierry)
->    - Drop "reusable" and "no-map" property checks from ffa_lend_pool_setup() (Rob)
->    - dt-bindings: Document arm,ffa-lend-pool (Rob)
->    - Rework the Optee support with a separate ffa_lend_pool.c file.
->    - use walk_kernel_page_table_range_lockless() for
->      can_set_direct_map_range() to fix folded page table (Sashiko)
->    - Add missing TLB flush in ffa_prepare_lend()
->    - Disable hibernation
->    - Rebase on linux-next (next-20260918) to use the new set_direct_map*() ranges (Mike)
-> 
-> v1 (https://lore.kernel.org/all/20260902104712.2399797-1-vdonnefort@google.com/)
-> 
-> Vincent Donnefort (8):
->    memblock: Introduce MEMBLOCK_PTEMAP
->    arm64: Add support for MEMBLOCK_PTEMAP
->    dma-contiguous: Expose rmem_cma_ops
->    dt-bindings: reserved-memory: Add lendable-dma-pool
->    dma-mapping: Introduce lendable-dma-pool
->    arm64: Introduce direct_map_is_ptemap()
->    arm64: Add support for lendable-dma-pool
->    optee: Add support for lendable-dma-pool
-> 
->   .../reserved-memory/lendable-dma-pool.yaml    |  58 +++++
->   arch/arm64/Kconfig                            |   1 +
->   arch/arm64/include/asm/set_memory.h           |   6 +
->   arch/arm64/mm/dma-mapping.c                   |  71 +++++
->   arch/arm64/mm/mmu.c                           |  22 +-
->   arch/arm64/mm/pageattr.c                      | 121 ++++++++-
->   drivers/tee/optee/protmem.c                   |  48 +++-
->   include/linux/dma-map-ops.h                   |   9 +
->   include/linux/dma-mapping.h                   |  16 ++
->   include/linux/memblock.h                      |   9 +
->   kernel/dma/Kconfig                            |   3 +
->   kernel/dma/Makefile                           |   1 +
->   kernel/dma/contiguous.c                       |   4 +-
->   kernel/dma/contiguous.h                       |  10 +
->   kernel/dma/lendable.c                         | 243 ++++++++++++++++++
->   mm/memblock.c                                 |  39 ++-
->   16 files changed, 630 insertions(+), 31 deletions(-)
->   create mode 100644 Documentation/devicetree/bindings/reserved-memory/lendable-dma-pool.yaml
->   create mode 100644 kernel/dma/contiguous.h
->   create mode 100644 kernel/dma/lendable.c
-> 
-> 
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 
