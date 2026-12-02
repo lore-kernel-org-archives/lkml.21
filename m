@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796208312;
-	b=z+0NzQaabrsdqX2eyq4gem+VnGC8IHj7TE1HsTWFPFYJIt5+mcfe2anfo7sx5BywOSqM
-	 yPSMb/InxFHFjYqx2mYOO8PV0ImQOwa+oExTcxElkFiBEb8TRWrfshBOQJVK21yxYNpKL
-	 Na+eYcsUYJKO8gfyCZtVEDUeO6e4dqxncKBQgjegBd4c6HCKYxSe7mrT1ONmNmnXYbuTq
-	 lEMkfVGFxRBOa0JkrMdj3Sc4QiWT1bFVwhSiFTGF4TROaRXY8KIltjJS8UG6yG0KQqIgi
-	 vrUI8bQXveS/2w/qg2863zVKijjXZdTIAb8Lac4bnzFHiUWlZcutsCmMUqjB1DaOXHA==
+	t=1796208311;
+	b=jb+NlYE67IjM0dy2TCsMAFXAne6paKX8gd2b6E4pkZOT9eoTzPJi7t0enL+p6FqZjbTM
+	 86iJXAun4V2HUInKpD/568ZvK0jgp5uH5LYoOcMgSXX9nlfd9c195JhhdoGgGGNHGlLSr
+	 7zBAQyNks8sGAhPYl+3DflPwIsbQ9/8kvdhk0VYT6EZ/RllYaGPbPu4J3+54i5LTnE7ng
+	 rbLxWU5I+4s18Fvni2QFp1nT4nR+zjJa8yjku9BDw4YFmGFSekAcbhhcWVxBBSXEeZpDW
+	 B6zUwRft9RdRzPv0PlFtz0DMhH/1C3ZdfmIK5rnqlVgQ7jE+3IxC1eY5NZ2tA9nW5Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796208312;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=1pehrSATNGGUSGh/y4BX70Nq5r07orLVICKjEcGjeSU=;
-	b=KuabSUGq6f4NqPlYOGhXPjq6qO/5ec/ELeQDLpNXk1/Qo0KAmyGeMMJef8Zs7qkmwvqN
-	 uQ9MWDVx3CzEwtCZmi5filCIG0HdHdkxZwr53xNIaTLhHiLYf4WjUPUMeBjcDtJL0j2dg
-	 Jn8RefQafyl1D5ENJdEwk4Tk/ZqtLqj+/pw1B5AbpY1lsIMWYFE8s1WeJRHMlkqAVoWq+
-	 aMhlBDcqEOoa2z4ogQMdY/sAYCY2rv8IUkjfzGcpT5b3nE8wEQFu8ka8JdHBWuIm2+Frk
-	 jQmm0/FEZM19FKXwC++FyHYvEHTkfGCXai/my50EY2QRbBEiXj2TVOkb427yjAYzFbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796208311;
+	h=DMARC-Filter:DKIM-Signature:To:Message-Id:X-Lms-Return-Path:From:
+	 Subject:X-Mailer:Content-Type:Date:Mime-Version:
+	 Content-Transfer-Encoding:References:X-Original-From:Cc:In-Reply-To;
+	bh=pfU9Va/FbCUrG4anMWXDek4dxXlZcbc6zeW0/3pJkWw=;
+	b=HGQxxfwpVHFS79gLtRun0n+8qQ9b3K/5kSyPbgznWZgwi/Fo4Yh8CV2fj/TuzrrWwawX
+	 Meoq1oyPg5UPIw+MCkkmPQxaMwAEMK+HbkEgmKeNzEACwfo1DmmIUwnPxIV8vJb7285TR
+	 thANfFPq63nzn3Gd95+zYDsjkp7z/VIYEFV+htx20cSjv72wBUQH8dguvUJaoUPcRl0LO
+	 yWiKqm0qJ9zH5X8e6pI+YwoVK2m5MXqshvaRn74+Sn6H2yevJRu8MF7903IsDVSt4HsDW
+	 mHFhLEfT0P+G+/QAI22Yvg6d4XWWiYAsjN0EUT35eKZRK4qk9sAVpAJpdf/sN0K3bPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=l5ri2Zrh;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=KbttDpTM;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D3A606A33F;
-	Wed,  2 Dec 2026 10:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D3A606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D424606A335
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:45:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D424606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=l5ri2Zrh
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=KbttDpTM
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=1pehrSATNGGUSGh/y4BX70Nq5r07orLVICKjEcGjeSU=; b=l5ri2ZrhLlCTEiNss65KeNOZkL
-	T8Oe0gmh0LgaR2zVuPDPmWQaIeFSi/3TBobesisf1qHReIkB/YBqTCR7BRczjk/EOSrAR/Cxn2kIc
-	poEaxDNnWIl3KcsBjuG/zL22zfk++sn43L3Gfsw3lGu0sYNXJiJc4kvE8eskMjNEv+Q7KtO2gXYlD
-	8t6UpfQGak2ndBp1qGxZ/o02fVyqJRdTE7TZnCMSRfr2iPveyv9gJ3/FDHmjceXD4wmT+tfQReXA0
-	5zWmuH97gNeD6/unjOb2Ka5fQHDJB0HNsJJwdj5NJJgGKV+1wKeHw7WcqulDG+jSYwmAQrTH4XbIa
-	n8gsoOwQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhpc-00000008ZGO-2lz8;
-	Wed, 02 Dec 2026 10:45:00 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id A6B0B300428; Wed, 02 Dec 2026 11:44:56 +0100 (CET)
-Date: Wed, 2 Dec 2026 11:44:56 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: JunYoung Lee <ljyoung04@gmail.com>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] perf/core: Don't expose kernel page sizes to
- exclude_kernel events
-Message-ID: <20261202104456.GH2883950@noisy.programming.kicks-ass.net>
-References: <20261202063433.279947-1-ljyoung04@gmail.com>
+ s=2212171451; d=bytedance.com; t=1796208303; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=pfU9Va/FbCUrG4anMWXDek4dxXlZcbc6zeW0/3pJkWw=;
+ b=KbttDpTMl9CiZJaJxetNeLsE5fsM0FrNiZiQVED3AvXxpup+SRewS3pjX1SvE2KKqYRUGx
+ rJ+UOx3rn7MYKXf/ExdBwpV47Kz8Q241qSfWJ92n4I4Udgz9dwINC6iikgB9PQfFD+amBU
+ +rodQa8FHgvgObOJQ8C1duKHeXcKrQvfPgnuJWAMnPrSAy6JOMhd1nGyXIzeiYA0nCrMHR
+ bNWW8R2Yi+Q38vA4i+oGLurwV5lUi5UohLthzgPADyEVL3BXHGKL4MTykrMCd5BFzSC4gj
+ mclX66aaHKnMzW5daCLeuEqnz+x0xPGCRUhwQxSdJJAOaLeB7+O+9idbYTjiIA==
+To: <longman@redhat.com>, <tj@kernel.org>, <hannes@cmpxchg.org>, 
+	<mkoutny@suse.com>, <ridong.chen@linux.dev>
+Message-Id: <fc2977a8dab92954e1663a161ba6110178f50726.1796202058.git.zhouchuyi@bytedance.com>
+X-Lms-Return-Path: <lba+26b0ff6ad+b62419+vger.kernel.org+zhouchuyi@bytedance.com>
+From: "Chuyi Zhou" <zhouchuyi@bytedance.com>
+Subject: [PATCH 1/2] cgroup/cpuset: Skip v2 sibling checks with an empty exclusive CPU mask
+X-Mailer: git-send-email 2.20.1
+Content-Type: text/plain; charset=UTF-8
+Date: Wed,  2 Dec 2026 18:44:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,129 +60,60 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202063433.279947-1-ljyoung04@gmail.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: 7bit
+References: <cover.1796202058.git.zhouchuyi@bytedance.com>
+X-Original-From: Chuyi Zhou <zhouchuyi@bytedance.com>
+Cc: <linux-kernel@vger.kernel.org>, "Chuyi Zhou" <zhouchuyi@bytedance.com>
+In-Reply-To: <cover.1796202058.git.zhouchuyi@bytedance.com>
 
-On Wed, Dec 02, 2026 at 03:34:33PM +0900, JunYoung Lee wrote:
-> PERF_SAMPLE_CODE_PAGE_SIZE and PERF_SAMPLE_DATA_PAGE_SIZE make
-> perf_prepare_sample() call perf_get_page_size() on data->ip and
-> data->addr. perf_get_page_size() walks the page tables of the current mm
-> (or init_mm) and returns the leaf size (0, 4K, 2M or 1G) of the mapping.
-> The address comes from the sample and is not range checked.
-> 
-> With the default perf_event_paranoid=2, a user without CAP_PERFMON has
-> to set exclude_kernel, because perf_event_open() calls
-> perf_allow_kernel() whenever exclude_kernel is clear. The overflow path
-> then drops a sample only if exclude_kernel is set and user_mode(regs) is
-> false, so it checks the mode of the sampled frame, not the sampled
-> address. A user-mode frame can still carry a kernel address: a hardware
-> data breakpoint on the memory operand of an indirect "jmp *mem" traps
-> after the jump, so the user-mode trap frame already holds the kernel
-> jump target in RIP. data->ip is then a kernel address and its page size
-> is written into the sample.
-> 
-> Reading back the leaf size of chosen kernel addresses is a KASLR oracle.
-> As an unprivileged user (uid 65534, no capabilities,
-> perf_event_paranoid=2) this located the kernel image base and the bases
-> of the direct map, the vmalloc area and vmemmap in about one second,
-> matching the values root can read. Reproduced on v6.12.118 and on a
-> v7.2-rc5 based kernel.
-> 
-> The same unchecked address can also hang a CPU on x86-64. The espfix
-> PMD entries are not writable, so pmd_bad() is true for them. For an
-> address in the espfix area pte_offset_map() rejects the pmd, prints
-> "bad pmd" and returns NULL, and perf_get_pgtable_size() retries. The
-> entry never changes, so the retry never ends, and it runs with
-> interrupts disabled. With the same unprivileged setup this flooded the
-> console with "bad pmd" messages and produced soft lockup and RCU stall
-> reports with the CPU stuck in this loop.
-> 
-> Make perf_get_page_size() return 0 for an address at or above
-> TASK_SIZE_MAX when the event has exclude_kernel set. Such an event is
-> not allowed to profile the kernel. Events with exclude_kernel cleared
-> passed perf_allow_kernel() at open time and still get kernel page sizes,
-> and user addresses are not affected.
-> 
-> Also make perf_get_pgtable_size() return 0 for a bad pmd instead of
-> retrying. pte_offset_map() rejects a bad pmd every time, so the retry
-> cannot make progress, also for events that may profile the kernel.
-> 
-> The problem was found, and this patch drafted, with the help of an AI
-> coding assistant (Claude).
+validate_change() skips the sibling walk on v2 only for members whose
+exclusive CPU mask stays empty. It still scans siblings when a partition
+root has no explicit exclusive CPUs or when a cpuset clears its mask.
 
-This is a cumbersome long Changelog for what is essentially a simple
-patch.
+An empty exclusive CPU mask can neither intersect a sibling's exclusive
+CPUs nor contain a sibling's nonempty allowed CPU mask. Only the top
+cpuset is memory-exclusive on v2, and it has no siblings.
 
+Skip the walk whenever the trial exclusive CPU mask is empty. For a
+partition root, compute_trialcs_excpus() still accounts for CPUs held
+by siblings when computing the effective exclusive mask.
 
->  kernel/events/core.c | 23 ++++++++++++++++++++---
->  1 file changed, 20 insertions(+), 3 deletions(-)
-> 
-> diff --git a/kernel/events/core.c b/kernel/events/core.c
-> index 4ab3919ac..8c93d4bac 100644
-> --- a/kernel/events/core.c
-> +++ b/kernel/events/core.c
-> @@ -8698,6 +8698,14 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
->  	if (pmd_leaf(pmd))
->  		return pmd_leaf_size(pmd);
->  
-> +	/*
-> +	 * pte_offset_map() rejects a bad pmd (for example an espfix entry)
-> +	 * every time, so the retry below would loop forever with interrupts
-> +	 * disabled.  Report size 0 instead.
-> +	 */
-> +	if (pmd_bad(pmd))
-> +		return 0;
-> +
->  	ptep = pte_offset_map(&pmd, addr);
->  	if (!ptep)
->  		goto again;
+Suggested-by: Ridong Chen <ridong.chen@linux.dev>
+Link: https://lore.kernel.org/r/825c0c94-8565-4c4c-82c7-9c0f5872e6a9@linux.dev
+Signed-off-by: Chuyi Zhou <zhouchuyi@bytedance.com>
+---
+ kernel/cgroup/cpuset.c | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-This is a separate issue and should therefore be a separate patch.
-
-> @@ -8711,7 +8719,7 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
->  	return size;
->  }
->  
-> -static u64 perf_get_page_size(unsigned long addr)
-> +static u64 perf_get_page_size(struct perf_event *event, unsigned long addr)
->  {
->  	struct mm_struct *mm;
->  	unsigned long flags;
-> @@ -8720,6 +8728,15 @@ static u64 perf_get_page_size(unsigned long addr)
->  	if (!addr)
->  		return 0;
->  
-> +	/*
-> +	 * Do not reveal kernel mappings to an event that may not profile the
-> +	 * kernel.  The overflow path checks user_mode(regs), not the sampled
-> +	 * value, and a user-mode frame can still carry a kernel address, for
-> +	 * example after a data breakpoint trap on an indirect jump.
-> +	 */
-> +	if (event->attr.exclude_kernel && addr >= TASK_SIZE_MAX)
-> +		return 0;
-> +
->  	/*
->  	 * Software page-table walkers must disable IRQs,
->  	 * which prevents any tear down of the page tables.
-> @@ -8968,12 +8985,12 @@ void perf_prepare_sample(struct perf_sample_data *data,
->  	 * but the value will not dump to the userspace.
->  	 */
->  	if (filtered_sample_type & PERF_SAMPLE_DATA_PAGE_SIZE) {
-> -		data->data_page_size = perf_get_page_size(data->addr);
-> +		data->data_page_size = perf_get_page_size(event, data->addr);
->  		data->sample_flags |= PERF_SAMPLE_DATA_PAGE_SIZE;
->  	}
->  
->  	if (filtered_sample_type & PERF_SAMPLE_CODE_PAGE_SIZE) {
-> -		data->code_page_size = perf_get_page_size(data->ip);
-> +		data->code_page_size = perf_get_page_size(event, data->ip);
->  		data->sample_flags |= PERF_SAMPLE_CODE_PAGE_SIZE;
->  	}
-
-I'm thinking this is doing things at the wrong level. If exclude_kernel
-then neither data->addr nor data->ip should be kernel to begin with.
-You're now randomly fixing up one consumer of that data.
-
-
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index fb6359d72b68..d2337f817568 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -805,14 +805,11 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
+ 	    !cpuset_cpumask_can_shrink(cur->effective_cpus, user_xcpus(trial)))
+ 		goto out;
+ 
+-	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
+-
+ 	/*
+-	 * On v2 an unchanged, empty exclusive CPU mask cannot conflict with
++	 * On v2 an empty exclusive CPU mask cannot conflict with
+ 	 * a sibling's CPU masks. Only the top cpuset is memory-exclusive.
+ 	 */
+-	if (cpuset_v2() && cs_is_member(cur) && !xcpus_changed &&
+-	    cpumask_empty(trial->exclusive_cpus))
++	if (cpuset_v2() && cpumask_empty(trial->exclusive_cpus))
+ 		goto valid;
+ 
+ 	/*
+@@ -820,6 +817,7 @@ int validate_change(struct cpuset *cur, struct cpuset *trial)
+ 	 * overlap. exclusive_cpus cannot overlap with each other if set.
+ 	 */
+ 	ret = -EINVAL;
++	xcpus_changed = !cpumask_equal(cur->exclusive_cpus, trial->exclusive_cpus);
+ 	cpuset_for_each_child(c, css, par) {
+ 		if (c == cur)
+ 			continue;
+-- 
+2.20.1
