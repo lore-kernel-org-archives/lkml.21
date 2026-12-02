@@ -1,87 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254686;
-	b=ClKCo7nMAKKJ/KRt3r/1GgRHd7pFS6fRqB5aPDQFftjpuEUqbnFi3mWz8bP5WgYzPalq
-	 SX6ecSKVHkEBC1oPmV+s9X84lYDz2SHFuYL4HPyIpTrJYWwuoYwkYvap6cad9XDFcVVrb
-	 T0qVSUTyeiGzZ5EyV5Na7DTpiQjvXRBhVnhbErAzK/ZZWPhVG7Xg5B14qECKC0I36mcm0
-	 P4svnFwsl+sAoaaFd0P7Z8WChcaSuiH1FqyPIStktF28SnjR1cX/PslOEyu45iLCX4HrD
-	 QLf40vyOIS49KJjF+V5lr8B+75TgELkRH5c7+wvBpQaNbUDDjRrPErV5WQBp80Mg70g==
+	t=1796255015;
+	b=J4C9VOREeArqgwXfVfBgoh35Ht9TeYX85OaWUgHoAUD/oa8PE01Xcd04lv4GotbZn791
+	 rltni5uyP8Uaj55P+v2CoT4lFMscfjWgA18dQDpnz4NedXpFyqtuDrkDGl0FLX2FyCO3j
+	 C0qj7YOOqjqDETavuHyVb+6vZ8cFWt3ECDSEevOj4rFLyTy2ZH/QlZmCzWmurB6wsQge0
+	 zy2QT0SzUyvuEhm65WuIsbm9F/Dlj5RqyrbhVy8UKDpcwWU3tbMmm8YLjUllpQZgKjb2M
+	 b89Mdo78GJwrkvw4pZ/D51ROVnQsHFdd7J7pQoOwBMpGKmYnzDL6MuNe9TALityNWNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254686;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:X-ME-Sender:
-	 X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:
-	 From:To:cc:Subject:In-Reply-To:Message-ID:References:MIME-Version:
-	 Content-Type;
-	bh=IuyqdzHiRQn7/BJnBB5uxTIHzAyy+pKNifpiY2x8iVo=;
-	b=tRQJekbdKGRLbM4M6sownZ3OsSP0fYnVq9MoX+JqeGnF9hsRYD0Xb0YgE5rtHKBv1U9U
-	 HA/FdV5Dzpr8eaABijq/3aSotqHRyw0836u7R0U9Nyj1wNmZo9qLl4NcUSQMzuA4ZAf14
-	 7dISsfxZS9j5yBrxbQF+UZ8s4PuWCLYTFV2M+HCoBUrN981zDXN6Wthz6m5c3R9JcjNvV
-	 XPNnr1ygRGMdlf+OhBEtt76ChuWaIHWlG6Wzz/lCRwmJVI6kU2IegPfXPDh+B9dYw+Qjw
-	 hBjYyfngxfeuX6sDWYkzMPTbqWCqIPmiuAuXrVZjA5Bs5t2sOcGHaaQeGuoSDHNQcaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796255015;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0hk7GYO51rrEKwUlRVsYQMxpiq8YiuTxtkeXRZ+Z4EI=;
+	b=hPus2ioSbBoviIFLCmBOYjw7joO2iuRrBzdAd/PHHyVWxkNYWNPRWZqT7PnzBUIRMJnx
+	 oz8+N50lwaZ6l4xK2SHl8w2FGHBqEByyifewMcJyOuW+Gw6hBm0qohV05s6lAOphkOe3/
+	 yULbmamcaCozc/2f9IyI/6AnJyq0OtHWssP6ntDvrJswKNuMg+qQZbfqb21YydRnORxAf
+	 gh49DMbLd9H6ilXoQ1DZfueXUQWTzn8jlGd1ofGXOqt+JSF7vNJjl+bgXGSnCIg255+4/
+	 9OxvyxqibWHzPzdXij7m9oFFoPCrIUEafl3MGUe4T+xOI1zMQmf6iSdxneyCKYMuAOA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=none smtp.mailfrom=linux-m68k.org;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=B+IPXNJH;
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpOklHmV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C642C606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:38:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C642C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux-m68k.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEB05606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:43:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=B+IPXNJH
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id D614DEC032B;
-	Wed,  2 Dec 2026 18:38:04 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 18:38:04 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
-	1796254684; x=1796341084; bh=IuyqdzHiRQn7/BJnBB5uxTIHzAyy+pKNifp
-	iY2x8iVo=; b=B+IPXNJHMe9E54m6BC3kEQcVBy+vtDU48hRpEXgXtiHjGXfUiLL
-	zyJMN88U1X3+U2veaD6+kJ+FxiOWBHBlVHlblmFnyQHHb3YouqY/tAPYTMpeK00f
-	MYmzCKpDUpCFlrfGNqzBG/UpiThGfF8zQfDNQdA4MuoCHH3I+BgCNQ8QfGsdTpWr
-	1Am7vMzIkwPOEXAQVqU7juR4P3iA+UiuDbZcJdrWZLD5WNvpjY7/SSQUuO/Zm6Xm
-	gYrjnjEN+e/PMr79x1Cx1qulVlDoUZIE+ejm1baFqy9mhkEYVLZXLu9H/kbmw5Eg
-	3y96e5RtBwMYTauE4y1kZhspafaY9hL80kw==
-X-ME-Sender: <xms:3KsQa89Pi5fR0ZEwJvdCEfFc13GiufR7xQXiqfJdSlYBHd7B6UtwVg>
-    <xme:3KsQaygD-Z2ppr2eFkQlxFX27mEMnL0tQdXvtfiWN2qWhR1W_TPaOYES7c6y4q3vz
-    U4thoRvi1mHmj4qVvqMwTUmMyadBkBTEE0m4vC4VJtexMjIr8imhWnb>
-X-ME-Received: <xmr:3KsQa8d9_UEDz5WTJYbTaVKyVkT9CRIqlse3M9CEV2RPinaQRqO8qdKCGWN2Hp-ngHmhuFHcbhyvHcG6CCG-iguj035MRT5zdY4>
-X-ME-Proxy-Cause: dmFkZTGY62qdCF/crOJ/DdMWe0p9+X6c/IPcJYnsFKZZ27EXaBJlfx6eqzK752Gk8GLTFn
-    ncjazDZw6EFpNA+meJzfD0qn85qDbPaMwsn24ncDuVtX67T++K2i52gemdNd2Z2TVKIWAz
-    99avA1TU8I+hBDr9VhhKwcPrNp6sjNWlH5OU1ibjkTPX3SSPD1zat4Xbqt56q5L8XY6SAu
-    ZzjQm1p8nXIlc/lt8PDm6YbJoo40XEXNdBn/pRbhu+kM14gIqnuQqf4HY/YzF5gznDz5ea
-    iBg12x/zF3ZRGjW9CsrsH4GZ9Ca9fJMFaj/8qqcqBwas+z7Z+EAaVIQisUa8mPuk7fBWta
-    UlOLzHRRFQfKHYtMhubjNBuGx3fYlqnrrwXvUC0PXc7jVQwcA54i6o3Fp1hPyJglO9p0ga
-    jzfzVRtWSS3XPa+eDFhIzFd5yvFz2KEfu7zvEG0q5W3vj3pCE5EnKP5eZIRe4Hg0dHP4ph
-    VQ1O1/Lk15o8my1NVpKMHA/ZZ58UsBq31G6zC5YJdUSn32yd7SAnHk31v9Tir8/mBGBSuE
-    CRnqj0ZpH5dkaGwFikmMQeR9UvXwpvjFVHQM6vFrKvpLdQy3FXH0IM9yf/sQwgNDz1yQBW
-    L5k3IWNiMXzHlZvy26NK8JCKnkBjlbAHO2VM3Kq/L+TNSzDgTIyIUuwfAytA
-X-ME-Proxy: <xmx:3KsQa5ql-as7qwaR2K-9SflHbdmlgb3k2NAF4DnC6b2ys7O-ApPGfQ>
-    <xmx:3KsQaxDy9kEMQIxi8v0Kpk48Hy00mElBD-1pOJmTOsiJ33SqJPDzPw>
-    <xmx:3KsQa2ZXjBU3U76HdntQo2pgbcg3dDswywLf3OZwn8EvEYRja8seDA>
-    <xmx:3KsQa05tYezkZLxD4JHHQ6Wco0tsihCDOKSE60Y0mPcWrcm14xh3CQ>
-    <xmx:3KsQa3-QJdcZmYOpUjACDDKtEYi4uS-tozEgnEvlZKfCiArn31R7oRGK>
-Feedback-ID: i58a146ae:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 18:38:02 -0500 (EST)
-Date: Thu, 3 Dec 2026 10:38:03 +1100 (AEDT)
-From: Finn Thain <fthain@linux-m68k.org>
-To: Artem Novak <artem122novak@gmail.com>
-cc: Geert Uytterhoeven <geert@linux-m68k.org>, linux-m68k@lists.linux-m68k.org, 
-    linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] m68k: add Zstandard-compressed vmlinux target
-In-Reply-To: <20261202073219.96697-1-artem122novak@gmail.com>
-Message-ID: <ddde06b9-bcf9-f4e4-1837-aeca2fc78e06@linux-m68k.org>
-References: <20261202073219.96697-1-artem122novak@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QpOklHmV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6BC261F000C1
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:43:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796255015;
+	bh=0hk7GYO51rrEKwUlRVsYQMxpiq8YiuTxtkeXRZ+Z4EI=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=QpOklHmVNvbeGI76Tr8Kvz2MabV9A1S6AqLocZ3C28UYUuG+BwvY+gMqqefFIy93v
+	 Q7JjNTXJikcV8Wn4ZZnLZhziRdPSzwUy6B6BkB72vCAsdCnzoYV3qSE6JIUxZxgbLb
+	 WLrPdPY2eWdffthHQ3bs7nC/sAiTSHIFKC5frz31He3S4yY60DGqmQ/DFVqhAlfiv7
+	 CPJ/7UUwcHqyoYP9F7UL0VKlY1aSD6Wr+A/DzBjSoTF8j7yE7+ZaLa5E1WZd2RFX6+
+	 jlBz91Z6wc7kBzEbCD0f+3kLE/Tt9KlQavIdwAB3hzdIRN05OtX+NkKevPDqHSOblt
+	 Yf486DwOlRndw==
+Received: by mail-dl1-f48.google.com with SMTP id a92af1059eb24-1b5adf7eacdso3564581c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:43:35 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFuDZH7SV/001YOnqzMQ8hGPDBe3Zs7INvD6UEIdLu8Pjbz59eyYoPvcjy5eckdeoX5eF/sGfMv5YBmJ+I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/b+8CuAzc+NlUSu1DMxFpGS/I2tb1Gk43I902GtvL8zNijowCM
+	Hdt+9rrqsCMwhf0aCf5pIwn/wsbesEV0WM0LSc7urO77hjQpcfpXiT8MeKLNTURPpyiWL3Zhya/
+	mYVmSN7ECmrFMVvCjvy3Jc8DPdN6C/w==
+X-Received: by 2002:a05:701b:4555:20b0:1a2:2da2:b278 with SMTP id
+ a92af1059eb24-1b556894b6emr45050081c88.14.1796255014976; Wed, 02 Dec 2026
+ 15:43:34 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,73 +59,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+References: <20261119022523.2767735-1-haoxiang_li2024@163.com>
+In-Reply-To: <20261119022523.2767735-1-haoxiang_li2024@163.com>
+From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Date: Wed, 2 Dec 2026 23:43:21 +0000
+X-Gmail-Original-Message-ID: <CAAOTY_80=7vY9Xy_s5VKnqmmXLSqok+RJB=5Ejn2Wtq=oe7aow@mail.gmail.com>
+X-Gm-Features: Aa3M54pL7pcEHPIsXjY94MFlUMWAz8Hq2qoxO3nkUHEzO1cmdWn7JO-m2Taa30s
+Message-ID: <CAAOTY_80=7vY9Xy_s5VKnqmmXLSqok+RJB=5Ejn2Wtq=oe7aow@mail.gmail.com>
+Subject: Re: [PATCH] drm/mediatek: dp: Unregister child devices on probe failure
+To: Haoxiang Li <haoxiang_li2024@163.com>
+Cc: chunkuang.hu@kernel.org, p.zabel@pengutronix.de, airlied@gmail.com, 
+	simona@ffwll.ch, matthias.bgg@gmail.com, 
+	angelogioacchino.delregno@collabora.com, granquet@baylibre.com, 
+	dmitry.osipenko@collabora.com, rex-bc.chen@mediatek.com, 
+	amergnat@baylibre.com, ck.hu@mediatek.com, dri-devel@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
+Haoxiang Li <haoxiang_li2024@163.com> =E6=96=BC 2026=E5=B9=B411=E6=9C=8819=
+=E6=97=A5=E9=80=B1=E5=9B=9B =E4=B8=8A=E5=8D=882:25=E5=AF=AB=E9=81=93=EF=BC=
+=9A
+>
+> If PHY initialization fails after the audio codec device has been
+> registered, mtk_dp_probe() returns without unregistering the audio
+> device. Later failures during eDP AUX bus setup, panel linking or
+> bridge registration also leave the PHY device registered.
+>
+> Add error labels to unregister successfully registered child devices
+> in reverse order before returning the probe error.
 
-On Wed, 2 Dec 2026, Artem Novak wrote:
+Applied to mediatek-drm-fixes [1], thanks.
 
-> Add an optional vmlinux.zst target for building Zstandard-compressed
-> m68k kernel images.
-> 
-> Follow the existing vmlinux.gz and vmlinux.bz2 targets, including
-> stripping vmlinux when CONFIG_KGDB is disabled, and add the
-> generated artifact to CLEAN_FILES.
-> 
-> Signed-off-by: Artem Novak <artem122novak@gmail.com>
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
+log/?h=3Dmediatek-drm-fixes
 
-With which bootloader did you test your patch? How shall reviewers test 
-it?
+Regards,
+Chun-Kuang.
 
+>
+> Fixes: e71a8ebbe086 ("drm/mediatek: dp: Audio support for MT8195")
+> Fixes: 214a0944e664 ("drm/mediatek: dp: Use devm variant of drm_bridge_ad=
+d()")
+> Signed-off-by: Haoxiang Li <haoxiang_li2024@163.com>
 > ---
->  arch/m68k/Makefile | 13 ++++++++++++-
->  1 file changed, 12 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/m68k/Makefile b/arch/m68k/Makefile
-> index 0abcf994ce55..27086950e7ae 100644
-> --- a/arch/m68k/Makefile
-> +++ b/arch/m68k/Makefile
-> @@ -124,7 +124,18 @@ else
->  	$(KBZIP2) -1c vmlinux >vmlinux.bz2
->  endif
->  
-> -CLEAN_FILES += vmlinux.gz vmlinux.bz2
-> +vmlinux.zst: vmlinux
-> +
-> +ifndef CONFIG_KGDB
-> +	cp vmlinux vmlinux.tmp
-> +	$(STRIP) vmlinux.tmp
-> +	$(ZSTD) -19 -c vmlinux.tmp >vmlinux.zst
-> +	rm vmlinux.tmp
-> +else
-> +	$(ZSTD) -19 -c vmlinux >vmlinux.zst
-
-A compression level of 19 would be infeasible on m68k hardware as it's too 
-expensive to uncompress it. Compared to level 1, level 19 costs about 30x 
-the CPU time (measured on this IA32 laptop, with huge caches relative to 
-68040).
-
-Recall that any bootloader needs sufficient RAM for the dictionary, the 
-uncomressed kernel image, plus an initrd, as well as whatever overhead is 
-imposed by the loader operating system. So your code probably won't work 
-on small systems (anything with less than about 32 MB of memory).
-
-$ f=vmlinux ; zstd -1 -c < $f | ( time zstd -M1M -dc ) | cmp - $f
-
-real    0m0.089s
-user    0m0.037s
-sys     0m0.000s
-$ f=vmlinux ; zstd -19 -c < $f | ( time zstd -M8M -dc ) | cmp - $f
-
-real    0m2.835s
-user    0m0.049s
-sys     0m0.005s
-$ f=vmlinux ; zstd -19 -c < $f | ( time zstd -M7M -dc ) | cmp - $f
-/*stdin*\ : Decoding error (36) : Frame requires too much memory for decoding 
-/*stdin*\ : Window size larger than maximum : 8388608 > 7340032 
-/*stdin*\ : Use --long=23 or --memory=8MB 
-
-real    0m1.404s
-user    0m0.002s
-sys     0m0.000s
-cmp: EOF on '-' which is empty
-$ 
