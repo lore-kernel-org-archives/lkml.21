@@ -1,107 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796201813;
-	b=Q6IlMqv0VcSpEbWGsjeCsAKOxPB57ABtJ5cSy45ffA0vQOBOmZWLam8bwsJPvDAIOriK
-	 kkfT2Jw41ezkitXjBx36c9zVWl25GBvIom/WdLKMbswpW4Wdxn9nZE+2YbrewEcd4Z+4v
-	 /d1CF/q8sIwErDX2UBmp8XeTunUiTFQ9rG86YoAwzPZ97PtB+GhNyCHUSuIIK0DSNti26
-	 QWniw+2pPd68BfYaywm5JgqCB5ifaTfjxlQ4kM6PPF75jdKDwDyr6djv8jv229WFRHktw
-	 P4ZYr2E0dKoHdRYQHktZHA08QePPC8aDZCKViJ/KlsNlbK6Ln8On1W/f+zM+S3xy8zA==
+	t=1796201816;
+	b=2J8byo2t9yuQEC82bSUQ4HSPKOCzr0t6MNivWgcHDNDPRNMumgzW1ijmVHJPZAuKKGhE
+	 tdqOCWgqQErkZ7Q5PxwtaDBwIB8qAjw4vpTb/P/pmW88TY29twj9WZF+m+mwxdhRM/m6k
+	 OnTUfTOVE++wFO+w3SV4SZcrxOnNfp1IJd2FTHtfvxZMYOd9li8DyEdVH3Ti1E2bLxqKP
+	 EMmLU9cbIx3rdIOj13ZOfkISxND7f1IptlP0SDU56qT8slOXVTkXU2ajvfn51ZKVBUHgK
+	 bYIWSsJ3dSSSCuULqU8hrESKBX+GzBWbckk7TX8rTMCWoIn0Y3RfOaUPiByeysATReA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796201813;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
-	bh=z5hMgQ2VcgGfRWA5RF78aAoWhDvhOp7WMySjBpUTvqk=;
-	b=GUBW41sftNlJ05FJExrkGdQvZYgSyaYKEVk4mn2dhg0CfCMMSKS7tK/QfxILAXIQPB39
-	 fLp3LmPrU5ESv9AIOAlA0XjWHoiHj8aSOIr7KLbizQj3l2nfA09WmCC209Vd5SfN+kqRd
-	 1Qdqkb+iDEVTGgCF8szVnMrmRavWOpUM0eWFpvdcoDRgPlgWUe1x1sAJ3rrgxk+dhQsZS
-	 biHHdn05rb3hHqnWeBkdychaDiJuclAGBjYdgWGSuI9OT2BZDmrxUJWLSEExUD8R7K3yB
-	 dOe1i7KRWiO2yKF5aBmZGRyZGAR2QCIcC5uujJrkB+2iuexBkzMT0657zMKEbtTTbVg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796201816;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=EFqi8zUEYOBDhw1LW/q65ZlXnaWk/rCtcg24n3k5y08=;
+	b=uPYG2SBT7MMb/6sX7L5cigVGvJZ7glRAuNEcDLG/PgNQQet2hmLhNg2GSCe2J1tMKIuw
+	 rGJNvBS0bSPxmpl8fTHBdd5nX8DQ5YdV9a0i9YATAETsYig8NaYqzXNrQ8cGWjMAMQ48j
+	 vG782VESmAd5y3XPZhv4IFhMJuW+l4fvrTKW7AlDeKcgtYHdYwFAb0e0EDP1BjMM4gBRS
+	 gxbykf/PduPxJfAQ/nR1NoqEScO2kPVl8GPmS4RKy7NNz1Tf1GzkTG0oHSoN0M/JHCRSz
+	 Wjn0mxy4WsRT3DtmoB4GXnW9dMbg6FRgRAEH2E1oDxHkXEhq7OKHEPdgo1CqWlQaiPg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Di0kudC1;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=x26hX+Xa;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Di0kudC1;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=x26hX+Xa;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w;
+	arc=none smtp.remote-ip=95.215.58.86
+Received: from mta1.migadu.com (out-86.mta1.migadu.com [95.215.58.86])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC72D606A32F;
-	Wed,  2 Dec 2026 08:56:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC72D606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 248E3606A333
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 248E3606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Di0kudC1;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=x26hX+Xa;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=Di0kudC1;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=x26hX+Xa
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 15F621FB64;
-	Wed,  2 Dec 2026 08:56:51 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796201811; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z5hMgQ2VcgGfRWA5RF78aAoWhDvhOp7WMySjBpUTvqk=;
-	b=Di0kudC1c14jfCgiALe1uo4ouoQe7A5uIv5vClVT7P0489gU9BS0ooQ07+zwFH9tHfXTbz
-	gLm2beBhW57rCvLRX5P7qv/A1AHuErhzI7MDM5URfwmnOzYdHtmPiXVt6HC5TIJWBlx1Ft
-	SjjCP6lvtPlCPMBUhmLQX9Jum3BfS3o=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796201811;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z5hMgQ2VcgGfRWA5RF78aAoWhDvhOp7WMySjBpUTvqk=;
-	b=x26hX+Xas5wjXhtPJujd8iKe2JBhg8dpshGQQCTDYPkbUbbdyaNBZu7JIoIGFADK8B1oZP
-	4jXRnBvWJXIKoICA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1796201811; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z5hMgQ2VcgGfRWA5RF78aAoWhDvhOp7WMySjBpUTvqk=;
-	b=Di0kudC1c14jfCgiALe1uo4ouoQe7A5uIv5vClVT7P0489gU9BS0ooQ07+zwFH9tHfXTbz
-	gLm2beBhW57rCvLRX5P7qv/A1AHuErhzI7MDM5URfwmnOzYdHtmPiXVt6HC5TIJWBlx1Ft
-	SjjCP6lvtPlCPMBUhmLQX9Jum3BfS3o=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1796201811;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=z5hMgQ2VcgGfRWA5RF78aAoWhDvhOp7WMySjBpUTvqk=;
-	b=x26hX+Xas5wjXhtPJujd8iKe2JBhg8dpshGQQCTDYPkbUbbdyaNBZu7JIoIGFADK8B1oZP
-	4jXRnBvWJXIKoICA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id BF9C713505;
-	Wed,  2 Dec 2026 08:56:50 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id j6NjJFLdD2s+CwAAD6G6ig
-	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 08:56:50 +0000
-Date: Wed, 02 Dec 2026 09:56:50 +0100
-Message-ID: <87ik1cxdpp.wl-tiwai@suse.de>
-From: Takashi Iwai <tiwai@suse.de>
-To: Hanxiang Xu <xuhx@hust.edu.cn>
-Cc: Takashi Iwai <tiwai@suse.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] ALSA: core: serialize card->devices operations with a re-entrant devices lock
-In-Reply-To: <20261202100602.1-1-xuhx@hust.edu.cn>
-References: <20261202100602.1-1-xuhx@hust.edu.cn>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XGPEaE+w
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=5HG6WME14fsPnA9rhLNXbSGz2oLDpXzNuaf98+3YOaE=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796201813; v=1; x=1796806613;
+ b=XGPEaE+wwoctbtZI2ImwLEBg2zc6Ph5UttCqTenHkdD0dOaCkI1d575X2a6jdOfF7ZqGopGo
+ 4sD9jDn43EFJePpx3/QEsDTez1bjVhZNWbocXg8WFROFBFOXsh7vTrujTbPqq6pb2xBEnCPaAoa
+ vk1smd/MO+fc1BdKmn1MlURE=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id bccf2a15e139ae63;
+	Wed, 02 Dec 2026 08:56:52 +0000
+X-Mizu-Trace-ID: bccf2a15e139ae63
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <f1deab93-4259-402b-869b-50cedb555e2f@linux.dev>
+Date: Wed, 2 Dec 2026 16:56:34 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,53 +57,195 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-Spamd-Result: default: False [-12.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	MID_CONTAINS_FROM(1.00)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCPT_COUNT_FIVE(0.00)[5];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[hust.edu.cn:email,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -12.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 00/15] sched: introduce for_each_process_rculock and
+ for_each_thread_rculock
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Michal Hocko <mhocko@suse.com>,
+ "Paul E. McKenney" <paulmck@kernel.org>, Steven Rostedt
+ <rostedt@goodmis.org>, Josh Poimboeuf <jpoimboe@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ Oleg Nesterov <oleg@redhat.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ye Liu <liuye@kylinos.cn>
+Cc: David Hildenbrand <david@kernel.org>, Miaohe Lin <linmiaohe@huawei.com>,
+ Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, =?UTF-8?Q?G=C3=BCnther_Noack?=
+ <gnoack3000@gmail.com>, Lorenzo Stoakes <ljs@kernel.org>,
+ SJ Park <sj@kernel.org>, Gregory Price <gourry@gourry.net>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
+ rcu@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-security-module@vger.kernel.org,
+ rientjes@google.com, shakeel.butt@linux.dev, xu.xin16@zte.com.cn,
+ chengming.zhou@linux.dev, will@kernel.org, boqun@kernel.org,
+ frederic@kernel.org, neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com,
+ josh@joshtriplett.org, urezki@gmail.com, juri.lelli@redhat.com,
+ vincent.guittot@linaro.org, tony.luck@intel.com, reinette.chatre@intel.com,
+ x86@kernel.org, paul@paul-moore.com, jmorris@namei.org, serge@hallyn.com,
+ pavel@kernel.org, lance.yang@linux.dev, mhiramat@kernel.org,
+ pmladek@suse.com, longman@redhat.com, mathieu.desnoyers@efficios.com,
+ jiangshanlai@gmail.com, qiang.zhang@linux.dev, dietmar.eggemann@arm.com,
+ bsegall@google.com, mgorman@suse.de, vschneid@redhat.com,
+ kprateek.nayak@amd.com, mark.rutland@arm.com, Dave.Martin@arm.com,
+ james.morse@arm.com, babu.moger@amd.com
+References: <20260921092101.89285-1-ye.liu@linux.dev>
+ <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
+Content-Language: en-US
+From: Ye Liu <ye.liu@linux.dev>
+In-Reply-To: <7842535e-ae71-4de3-b16d-14d55b514df5@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026 03:06:02 +0100,
-Hanxiang Xu wrote:
+Hi Peter,
+                                                    
+Friendly ping on this series (v4, 15 patches), posted on Sep 21.
+                            
+Per your earlier request, the combined kernel/ patch has been split
+into per-subsystem patches. The only pieces that still need sched-tree
+attention are:                                    
+                                   
+  - patch 1: introduce for_each_process_rculock() / for_each_thread_rculock()
+    in include/linux/sched/signal.h
+  - patch 10: convert kernel/sched/ iterators        
+                                      
+Everything else has been reviewed by its respective subsystem
+maintainers/reviewers, e.g.:
+                                                        
+  - Reviewed-by: Oleg Nesterov <oleg@redhat.com>   (mm, kernel, rcu, lib)
+  - Reviewed-by: Paul E. McKenney <paulmck@kernel.org>   (rcu)
+  - Acked-by: Steven Rostedt <rostedt@goodmis.org>   (tracing/fgraph, unwind)
+  - Reviewed-by: Günther Noack <gnoack3000@gmail.com>   (landlock)
+  - Acked-by: Michal Hocko <mhocko@suse.com>,
+    David Hildenbrand <david@kernel.org>,
+    Miaohe Lin <linmiaohe@huawei.com>   (mm)
+
+Could you please take a look at patches 1 and 10 when you get a
+chance? No rush.
+
+
+在 2026/10/12 16:22, Ye Liu 写道:
+> Hi, Peter
 > 
-> The card->devices list is manipulated with no serialization:
-> snd_device_free() does list_del() and kfree(dev) while
-> snd_device_disconnect_all() walks the list dereferencing every entry,
-> so an independently removable sub-driver racing a card disconnect makes
-> the walker read freed memory or advance through LIST_POISON2 and Oops.
+> Friendly ping on this series, posted three weeks ago. You previously
+> requested splitting the combined kernel/ conversion into per-subsystem
+> patches, which has been done in v4.
+> No rush — just want to make sure this is on your radar.
 > 
-> Add a devices_mutex to struct snd_card and take it in
-> snd_device_new()/snd_device_free()/snd_device_disconnect()/
-> snd_device_register()/snd_device_register_all()/
-> snd_device_disconnect_all()/snd_device_free_all().  The lock tracks its
-> owner so the legitimate re-entrancy keeps working: disconnect callbacks
-> run under the lock and may themselves call snd_device_free() for
-> sibling devices (the sequencer sub-driver remove path).
+> Thanks,
+> Ye Liu
 > 
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+> 在 2026/9/21 17:20, Ye Liu 写道:
+>> From: Ye Liu <liuye@kylinos.cn>
+>>
+>> Introduce for_each_process_rculock(), for_each_thread_rculock() and
+>> for_each_process_thread_rculock() macros that combine the existing
+>> iteration macros with scoped_guard(rcu), so that the RCU read lock
+>> is automatically acquired before iteration and released when the
+>> loop exits — including via break, goto, or return.
+>>
+>> The rest of the series converts manual rcu_read_lock()/
+>> rcu_read_unlock() and guard(rcu)() pairs across mm/, kernel/, fs/,
+>> lib/ and security/ to use the new macros.
+>>
+>> Suggested by Michal Hocko for the oom_kill path [2].
+>>
+>> Signed-off-by: Ye Liu <liuye@kylinos.cn>
+>>
+>> ---
+>> Changes since v3 [4]:
+>>   - Fix patch 5 (cpu/hotplug): title and commit message incorrectly
+>>     said "thread iterator" and "for_each_thread_rculock" while the
+>>     code converts for_each_process() to for_each_process_rculock().
+>>
+>> Note: Patches 4, 11, and 13 received automated reviews from sashiko-bot
+>> in the v3 thread [4] that were verified as false positives:
+>>
+>>   - Patch 4: claimed the folio lock is dropped before collect_procs(),
+>>     leading to a NULL deref on folio->mapping; the lock is held in all
+>>     call paths.
+>>   - Patch 11: claimed mixing goto/scope-based cleanup in
+>>     alloc_retstack_tasklist(); the goto free label handles memory
+>>     cleanup, not lock management.
+>>   - Patch 13: claimed mixing goto/scope-based cleanup in
+>>     __set_oom_adj(); goto err_unlock manages oom_adj_mutex while
+>>     scoped_guard(rcu) manages the RCU read lock — different resources.
+>>
+>> Changes since v2 [3]:
+>>   - Split the kernel/ patch into per-subsystem patches, as the
+>>     combined patch could not be applied (Peter Zijlstra, Steven
+>>     Rostedt).
+>>   - Move changelog below the --- separator so it is excluded from
+>>     the commit message (Lorenzo Stoakes).
+>>   - Indent loop body in macro definitions to show scoped_guard
+>>     scope (Lorenzo Stoakes).
+>>
+>> Changes since v1 [1]:
+>>   - Rename macros from *_rcu to *_rculock, as suggested by Steven
+>>     Rostedt and acked by Thomas Gleixner, to avoid confusion with
+>>     existing *_rcu() list iterators that expect the caller to hold
+>>     the RCU read lock.
+>>   - Improve the comment on for_each_process_thread_rculock() to
+>>     document that 'break' only exits the inner loop and 'goto' is
+>>     needed to exit both loops (Thomas Gleixner).
+>>   - Rename the stale 'unlock:' label to 'out:' in hung_task.c, as
+>>     noted by Günther Noack.
+>>   - Clarify in patch 4 that page_pgoff() is safe outside the RCU
+>>     read-side critical section (SJ Park).
+>>   - CC all relevant maintainers on every patch (Lorenzo Stoakes).
+>>   - Drop the mm: prefix from patch 1, as the macros are in
+>>     include/linux/sched/signal.h (Michal Hocko).
+>>
+>> [1] https://lore.kernel.org/all/20260904083001.553587-1-ye.liu@linux.dev/
+>> [2] https://lore.kernel.org/all/20260813092933.562028-1-ye.liu@linux.dev/
+>> [3] https://lore.kernel.org/all/20260907081334.1152889-1-ye.liu@linux.dev/
+>> [4] https://lore.kernel.org/all/20260911075800.491472-1-ye.liu@linux.dev/
+>>
+>> Ye Liu (15):
+>>   sched: introduce for_each_process_rculock and for_each_thread_rculock
+>>   mm/oom_kill: convert process/thread iterators to for_each_*_rculock
+>>   mm/ksm: convert process iterator to for_each_process_rculock
+>>   mm/memory-failure: convert process iterator to
+>>     for_each_process_rculock
+>>   cpu/hotplug: convert process iterator to for_each_process_rculock
+>>   freezer: convert thread iterator to for_each_thread_rculock
+>>   hung_task: convert process/thread iterators to for_each_*_rculock
+>>   locking/lockdep: convert process/thread iterators to
+>>     for_each_*_rculock
+>>   rcu: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   sched: convert process/thread iterators to for_each_*_rculock
+>>   tracing/fgraph: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   unwind: convert process/thread iterator to
+>>     for_each_process_thread_rculock
+>>   fs: convert process/thread iterators to for_each_*_rculock
+>>   lib: convert process iterator to for_each_process_rculock
+>>   security/landlock: convert thread iterator to for_each_thread_rculock
+>>
+>>  fs/proc/base.c               |  4 +---
+>>  fs/resctrl/rdtgroup.c        |  8 ++------
+>>  include/linux/sched/signal.h | 26 ++++++++++++++++++++++++++
+>>  kernel/cpu.c                 |  4 +---
+>>  kernel/freezer.c             |  4 +---
+>>  kernel/hung_task.c           | 11 ++++-------
+>>  kernel/locking/lockdep.c     |  4 +---
+>>  kernel/rcu/update.c          |  4 +---
+>>  kernel/sched/core.c          |  3 +--
+>>  kernel/sched/debug.c         |  4 +---
+>>  kernel/trace/fgraph.c        |  8 ++------
+>>  kernel/unwind/deferred.c     |  3 +--
+>>  lib/is_single_threaded.c     |  5 +----
+>>  mm/ksm.c                     |  4 +---
+>>  mm/memory-failure.c          | 16 ++++------------
+>>  mm/oom_kill.c                | 20 +++++---------------
+>>  security/landlock/tsync.c    |  8 ++------
+>>  17 files changed, 55 insertions(+), 81 deletions(-)
+>>
+>> --
+>> 2.25.1
+> 
 
-This change conflicts with your other patch?
-Manage your own patches better at first.
+-- 
+Thanks,
+Ye Liu
 
-
-Takashi
