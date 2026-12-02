@@ -1,110 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202802;
-	b=v07XAMyUNMAkG5hI1hcfv1Nr8VBqUH5ym6T659WPnZBV9+1BOJSQkZqhNVKZVufOuHOV
-	 y1fDWijqLy7SPMsvXKmUX1DkUXJrd/in1BkrgaT3QK8YjNca1k+CzNRqxFyUw6Y5gxZ8G
-	 NjvYexeWeGsueU8U0uIDBLLOnICJAcjpl5rbQ36u+VtKx0b1x6gq5DtUT42he41/pNOSu
-	 UfaQpaG3AOmsnXCtlBEJ1X+smLaMY3jfRxsr4wzR2LXN3F1tvY6QCnawpL0QYigsqxpTT
-	 BfwbbxioWknNwzewKnSteOlofvSdYFNzZdCProD6UBOIUz1O47hDLMcDnrjs4RNahHQ==
+	t=1796202811;
+	b=vGP+/EX6l+zaJYtCYjap63jwyMPVkBmBqpwBM+d30vx8Ww4QnMCuBI0SJJSKqi/w7wHb
+	 PInXTF1xuu6QPMJbqUa7yH5/WBic4mY/acjHv0Ak2Ea8l1fgrtGnta2mZp7SIGkiazaQO
+	 m1pUG8rTRAkJESg01Wdwv0vGbTIy4eYxR6eaLa5jMtaeN4GGng6fdJtQevQozMOAN5XyG
+	 xE1ePiEy0P5BTuvumHCm5h1IfZZG7EYlf/aqeHDT+UTCaxxiu30hLKeXk37o3+ksL5AFF
+	 tbKhXjtwxP4BHFjJM0r2D1ANQUdSSAdycergcgktcAC1Q/jmzbdSW0Q/UHNj0KWozJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202802;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=7AM9anHABUyjW01W2EkvUFMeeU47wKCwrYw4qy5GYPM=;
-	b=Qa37etD/H1T/IItqy/7qem2rT6yAa6GWhtfcxt+BD8s7cZgQCy0DWDhqLjeTdZmo/pZo
-	 gs2WBavJ1z6aGMpoUdwNoCBWn5lsNtBiM4n4F1rvKUCbOzz8t27VSnIvQRi9KG6ZVKVWD
-	 qUExth9KxO7OJEZiWXajZH9j+GJv+TjOJg7oCm0en9Pjh+UzdnpXnob5CBe92zwYkt+aG
-	 YkZHf2RqXlOOJC5cKa7PZJsrw1tu6KmQ0LLWPzd3GosCMVPvbZKkOr/U3bqeJmlS7dmFH
-	 vn0HS0H9Wt6JLD2uo51Xu4Zehe+ZLndbMBquDXdpnAd6zm7nok3813oQdGHbRojEXtQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202811;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=xecblcuC48nN3M+Lx+PTZ0eWAWYcO9PhzVt9/3dDn2Q=;
+	b=GskZWfNtIzQMxQGdLHNLDx1PdPcp3U4ordVPgKRp3ay9LJd2DbxZkm9iS3XbcIaXcRGX
+	 f3eXlL+n2YKIznJNQiLsO0WjpH5T1+PYykrzM5SwTTAJBCElmbt4osPViYfZPnhe0gn1w
+	 Vs2XL7nXcRxEFgg81OjI0yI3e+LWPaBbUFSJSERYklvknbV26Qz34mijnhY8hh/A7gGEo
+	 1ymaiuCeonuVJ/oNBJDSvBrUEkAqXOYDEZlaH2fFHPpjABgSiYJoOj9AZ4tCG/QlMn4w9
+	 aymamkaggVWnB6Fh1R8jOEhJXQ2bZyedq+DCSLPsD5HEiItgGM5Bz3I2k4qc6vpl5ig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozJYyfC1;
-	arc=none smtp.remote-ip=209.85.216.51
-Received: from mail-pj1-f51.google.com (mail-pj1-f51.google.com [209.85.216.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh+ZEWdT;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C59D7606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C59D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97A45606A323;
+	Wed,  2 Dec 2026 09:13:31 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ozJYyfC1
-Received: by mail-pj1-f51.google.com with SMTP id 98e67ed59e1d1-3b567ae3d54so1995125a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:13:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796202801; x=1796807601; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=7AM9anHABUyjW01W2EkvUFMeeU47wKCwrYw4qy5GYPM=;
-        b=ozJYyfC1Xbfn9VDMmKBTf6ULB9S3q+Vj+eu5REfW2+mMIPiUxN8yx88ld862f+CQMp
-         q/amGqGGxTYjiOFn26fehmQJO483zc8rdXWBJEAj1iCWNK/t80a5d7IAy1mW3pJrmm4r
-         GfgUyVnhZTLZl5bsWb8m0oa910rnRdm2055RkX7Oiz3O74+UAerOBonuohPIeTQ1tPg8
-         OWfqWA+OJ++6QGZGAKQEYu2qQ2ueDqw4YQZHkjS/KCAhq5MzHfZzn+BKRaQioogQpcPC
-         p24owKvEifcFBC3XwZE4nwW4si86O8+ZVuhZW3MbFJPOcKDsraqlRb0Yu9mYnfBfajVx
-         lLPQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202801; x=1796807601;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7AM9anHABUyjW01W2EkvUFMeeU47wKCwrYw4qy5GYPM=;
-        b=NInnIl1fNv4rR35m6uUgQ9BDIhYdN6AITwYStC8YbPkXzoT4QwnsIFJqA8hv/qj0j5
-         JUsGE0xyJT6GO2g9eWIMYSaIsoyQPspWG4NwWxNk8oWrzniJB4BEbigAWns7d2Sdbfvp
-         q7Jo9u3ipcljqcZMPL4QbUfemk/xyfi3UYjtINpfY6QfA6X2tg7ImLr/876jLApeTxKI
-         Qt47xRLFxHtUPz3yM5NBAKtsIcyPr1DVTiDhURz+XYcjXnTCgu9p+7qnrmg9Gdq99oMA
-         5DbLzVF544Xsg5G3glDHZAxJwkc09z243QZ9vn9SBs/MklFtzX8O2MJ5xHsIQWFzDB2F
-         GfuA==
-X-Forwarded-Encrypted: i=1; AL+hErHc5pSNB68MqVOHwbulPLF6fj4VbosnUFttufPBZ1XuX3Kg6dw4XdxCh1k9HOnaNf6BE+MKMvDmndv3sy4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/QvdoFrXlvyWZDCR66dH5vqaI7C+GBX4N61rJ5JhSLUbwi/mKJ
-	6a8ynE64AurAvfP6m3vXzpPSvuPFWlRqBEUpvUqQiE0erI60+akbejKm
-X-Gm-Gg: AZFdTZfSSERrGrU0iERop2gMpKL9vqe0AM36K+FectZo99n3ybq5B8qh+pkPo9KRMx3
-	C0VvuZNNL6VSrAqwD7QAyqWh+ZVhD6YuBjISxgl+FIluSPIv03MZ8G833/XKJrJUDUME9kwOEpe
-	Y3rj4VLMUE91SUrS2ho1liS3hQng+qGAoYmnVn8xgAFwGQbiiv8NBqxEafuQMe6CX3sOKvAiApM
-	tmPN7YMobyHGk4wrQeCrVj1CvrEx7VFNnSjZAYQk+WNbEpJ0jCRlJwdWnG3VjdLly1NhWS8wh3K
-	Zcz538e6MYQ7kpBtNOq35gaqYH/Ai6OyXEl2J9VCNIhwQoi5iJ1ovLEhjnu5a+LLDWVS4LPG+ML
-	iCMdIrLHlVm9NosHVHprI48AhdjC0z2C30cZAFT3XjVCyMymKUA9/HY33JrV2NOK8fr0lp8zYBA
-	87o/1Yrl7jZbTG3plheHYb8Rf67iSSjnKD9CATgejV9qSMdC8NqJxt4ai5DS9S/g+xcqVmpg9tn
-	GT2jusZDL+CkfOMzqnewbcf6urHk+/04n1cHnsE1Ss9121yfYKIH1xMr+nh9I9FS56EYZ+7l7Ez
-	3TFVgC9uXsxn5aZlhZB/x17lfxAa5VtgyxcWAhU5HBcYJF54alA/yknsuw==
-X-Received: by 2002:a17:90a:e7d0:b0:3ab:2737:3392 with SMTP id 98e67ed59e1d1-3b41c95fa25mr39527699a91.53.1796202801044;
-        Wed, 02 Dec 2026 01:13:21 -0800 (PST)
-Received: from mi-OptiPlex-7060.mioffice.cn ([43.224.245.234])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm65347467a91.16.2026.12.02.01.13.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:13:20 -0800 (PST)
-From: Wen Jiang <jiangwenxiaomi@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	linux-mm@kvack.org
-Cc: Barry Song <baohua@kernel.org>,
-	Ryan Roberts <ryan.roberts@arm.com>,
-	Dev Jain <dev.jain@arm.com>,
-	Anshuman Khandual <anshuman.khandual@arm.com>,
-	David Hildenbrand <david@kernel.org>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Leo Yan <leo.yan@arm.com>,
-	Xueyuan Chen <xueyuan.chen21@gmail.com>,
-	Mike Rapoport <rppt@kernel.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Alexander Graf <graf@amazon.com>,
-	kexec@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	Wen Jiang <jiangwen6@xiaomi.com>
-Subject: [RFC PATCH 4/4] mm/vmalloc: page align huge vmalloc sizes
-Date: Wed,  2 Dec 2026 17:12:12 +0800
-Message-Id: <20261202091212.363755-5-jiangwenxiaomi@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
-References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kh+ZEWdT
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DD241F00930;
+	Wed,  2 Dec 2026 09:13:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796202810;
+	bh=xecblcuC48nN3M+Lx+PTZ0eWAWYcO9PhzVt9/3dDn2Q=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=kh+ZEWdTmxlj2/EkqZehK65h0RC4xV5zV10UkA5BMWI6sHIXElK8YDsJN2goLzBPn
+	 R/AxcJPHdc8q2+ntFXR9Xpj0W+DvFvd67bNLcshvyoAdjbVjzi5ZFx41NkWkY7blXt
+	 /+97OaB6q+Lam7iCHqmf4VTAyrPgZ0IFmMlwa3mTTR6mS6Xczdr6ure5r+o8Ze9dsy
+	 5tFizwFqMkBz9HDkIz35sffwNvcjPPI4auNd3Too55pIcISJlZMw1LkUMziPIsLTjE
+	 pRTalK3M1T1WsKJls7BCQwclyOmd+oMdh6elCKem3QT+JXNTSELPBtgtmearCBP+gX
+	 x8L6bi6wao9pQ==
+Message-ID: <sashiko-outbox-245253@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net] net: stmmac: remove STMMAC_DOWN
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Zxyan Zhu" <zxyan0222@gmail.com>
+Cc: linux-rt-devel@lists.linux.dev, bpf@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201091256.3000677-1-zxyan0222@gmail.com>
+References: <20261201091256.3000677-1-zxyan0222@gmail.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 09:13:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,49 +58,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Wen Jiang <jiangwen6@xiaomi.com>
+Thank you for your contribution! Sashiko AI review found no new issues
+in this patch, but noticed 1 related pre-existing issue it does not
+introduce:
+- [Critical] net: stmmac: use-after-free in stmmac_xdp_xmit() [1]
+--
 
-__get_vm_area_node() rounds the size of a huge vmalloc area up to its
-mapping size, e.g. a 2.1MB kvmalloc() on arm64 reserves and backs 4MB,
-wasting almost 2MB of memory. The rounding was needed because each
-huge page allocation filled a whole block, so the page count had to be
-a multiple of the block size.
+commit b3472c0c67723fdc6361e7e9ee949e73296b5d41
+Author: Zxyan Zhu <zxyan0222@gmail.com>
 
-Now that the allocation falls back level by level and each level only
-asks for whole blocks that fit the remainder, the tail of an area can
-be backed by smaller blocks or base pages. Round the size up to
-PAGE_SIZE only. The alignment of the area is unchanged, as it is
-passed separately.
+net: stmmac: remove STMMAC_DOWN
 
-Keep the rounding for VM_REQUIRE_HUGE_VMAP, which must be backed by
-huge pages entirely.
+This commit removes the STMMAC_DOWN state flag so interrupt handlers can
+continue clearing interrupt status during a reset, and replaces the
+remaining checks in stmmac_xdp_xmit() and stmmac_xsk_wakeup() with
+STMMAC_RESETING.
 
-Suggested-by: Barry Song <baohua@kernel.org>
-Assisted-by: LLM
-Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
----
- mm/vmalloc.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+Link: https://lore.kernel.org/netdev/20240327110142.159851-1-cathy.cai@unis=
+oc.com/
 
-diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index 5edc6bd20969b..f5d9f61892b2a 100644
---- a/mm/vmalloc.c
-+++ b/mm/vmalloc.c
-@@ -3313,7 +3313,10 @@ struct vm_struct *__get_vm_area_node(unsigned long size,
- 	if (WARN_ON_ONCE(in_nmi() || in_hardirq() || softirq_count()))
- 		return NULL;
- 
--	size = ALIGN(size, 1ul << shift);
-+	if (flags & VM_REQUIRE_HUGE_VMAP)
-+		size = ALIGN(size, 1ul << shift);
-+	else
-+		size = PAGE_ALIGN(size);
- 	if (unlikely(!size))
- 		return NULL;
- 
--- 
-2.34.1
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c b/drivers/=
+net/ethernet/stmicro/stmmac/stmmac_main.c
+> index a685ce4638f61..7f7be965604e0 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/stmmac_main.c
+[ ... ]
+> @@ -7150,7 +7129,7 @@ static int stmmac_xdp_xmit(struct net_device *dev, =
+int num_frames,
+>  	int i, nxmit =3D 0;
+>  	int queue;
+> =20
+> -	if (unlikely(test_bit(STMMAC_DOWN, &priv->state)))
+> +	if (unlikely(test_bit(STMMAC_RESETING, &priv->state)))
+>  		return -ENETDOWN;
+> =20
+>  	if (unlikely(flags & ~XDP_XMIT_FLAGS_MASK))
 
+[Severity: Critical]
+This problem wasn't introduced by this patch, but can stmmac_xdp_xmit() and
+stmmac_xdp_xmit_back() hit a use-after-free and NULL pointer dereference
+[1] when racing with XSK pool setup?
+
+CPU0                                  CPU1
+stmmac_xdp_enable_pool()
+  stmmac_disable_tx_queue()
+    netif_tx_stop_queue(txq)
+    __free_dma_tx_desc_resources()
+      kfree(tx_q->tx_skbuff_dma)
+      tx_q->dma_tx =3D NULL
+                                      stmmac_xdp_xmit()
+                                        __netif_tx_lock(nq, cpu)
+                                        stmmac_xdp_xmit_xdpf()
+                                          tx_q->tx_skbuff_dma[...]  <-- UAF
+                                          stmmac_get_tx_desc()      <-- NULL
+
+stmmac_disable_tx_queue() stops the netdev TX queue and frees the queue's
+DMA descriptor ring and tx_skbuff_dma array without setting
+STMMAC_RESETING.  Because stmmac_xdp_xmit() and stmmac_xdp_xmit_back() lock
+the TX queue without checking netif_tx_queue_stopped(nq), a concurrent XDP
+transmit proceeds into stmmac_xdp_xmit_xdpf() after the queue's descriptor
+resources have been torn down.
+
+[1] https://sashiko.dev/#/bug/linux-036a9552-9d2b-427c-9ba1-a4c73d79872e
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201091256.3000=
+677-1-zxyan0222@gmail.com?part=3D1
