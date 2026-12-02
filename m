@@ -1,105 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.36
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796223745;
-	b=N8+T0658HNwatl6G2CsrkuM00wTi73U+kHOL25sZ1eYJ264hp2HwEzQ13F9OkvA9x4dN
-	 pxT7QmbHYU7M8AVzlfPfb6qPkfGXD6uRYUfY3WUV+RJHUfU/efLOuAEl0XLOHhmdR+gtB
-	 dTdFCMpB5071LHNSiVAfbi/lKIMOKKJ4HEue/FNnjS97k3mYVgG/1PK+TqVvaGo6iBKzq
-	 Yu74zI9jc1x5DP6Uz28nXakUv7/KG84EPw6et6qQKcEDIbWbDm8sxEylIxseQvCsWoXXq
-	 Uvn3Cdg4wn6QyJYmgMvWRe/idjlZxT2QXAVPvWQ80qlkKI7hAcmsDIJ6ia4nN9YLhAA==
+	t=1796223758;
+	b=4qcKKXkJgjjUc14DSBI9ABE/7p9HUodTi3r8GEAM4Ks45LVKKCRa6LijcxD4QNfbhYN0
+	 NtrOw5nwsVAFYSsqb30bPGKTvL/kZnViGc0EHrJlmUFCIwXQBZP2MsUVDT9TeDgW7/U9g
+	 V8iWYyhubHB3g3j3Gc5DgaCB/IhkYblfRFFAdW/MNPQAw4L1Fah8bS7cmG9z6hyWlfCN1
+	 gBJcZY2oKJIr5/T6435B3q2ZtlNIHbZBCAiPPH7fuErRanDzk9AZmqqzy6YgSTUxslQD9
+	 H5gm42ICRF9OKPQnwmYukMyphkhohgWereJ9ebmbd123ZliCmxaKNbTXe8SD4S5qAiA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223745;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3SnNNgwLGOhd4zP/T/ulkxSbuIZuxQgn/2+23O/c3Ns=;
-	b=YLWsKJX2Zo3HChIgydbr+xohTbTZOoAWyJRtcgz/SLUDgYquZbTQnPDaGE9R/Sj/qT1r
-	 Y2VTFR0JNPLFvU008pqs+kRyW5hBXTt654PNevqD8je4xwTwc6TdfiHPeGpc+C1q9+BeT
-	 h3rnjrRFPQqHbURJxwvtfQoqFkb/HIlBEO8zFZ5N6BxKZTXI2s84aFixVjlaoN9oEE+An
-	 Q5yss2HFXSMEuH/OXY/oJewtix+Ecj+F4KgtZHZjwytLYTeil85i+oFtik36aPCPEufVC
-	 xhy9/GZNVIIKlTQn7/AxXJJAuA4zR+XpeE/WpruS9F4rUJUNSW9+k/1G5a6DqlXqccQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=NxJN9Gcpo0ClbrtcaIJ5jJzWASj4BbTKDJZFm99t9js=;
+	b=zYJXa1/feQsCZw52qFJgHh10nIDByephm/9EH4poDU3f50Eik3aHbF+NKTxQ4xIW/Cxp
+	 f5ZrHPeczJ4F8Hnk9UPGKmlhG9DzDkmKb8hE2Hb0MyxQKCxnfD57+BI1TW8cSRrB8ibOC
+	 WeyLUi+wzy9yeL17mnngzx7PDIhZwR+cSrcYR8hs+65ii68oD5LpGVFQUGekF4nOIlOoU
+	 EX9u+5wEB0t5WVqJ9El+04d4TMu7ZJ57t3KzQ52mYfF3PAy2lMg4jrBsDK+MTPDmsAWB7
+	 yO5e905E+ESGnIm03XXv3MabPpaVMrVi9at9+7Vc2bmBiM+oysoFh0ZZAbd5n1zrfCw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oko6BXwk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.36
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012036.outbound.protection.outlook.com [52.101.48.36])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=brainfault.org;
+	spf=none smtp.mailfrom=brainfault.org;
+	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=lc0jT5qE;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3860606A31A;
-	Wed,  2 Dec 2026 15:02:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3860606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14DAD606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14DAD606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=oko6BXwk
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=cTEUFQgkJD6/qJuTEwJfNmmZ9d5+gM4tOiiKrppsxgMQCept8BRmqS2d6rhOT0ILbFh6CgG62FH3fEjUh7U0xRGpaZlX1hJGdtkLG0nxACUBRhdU6X4Gk5EGB2FEdeRpxqIOBLhCbV8k2pv7Vx+p0XewjYh7POMlWMT+H0m8VnoxFKhHMtu+UCDq9cxRPCAaLwG/oGzQ0zS0jd077spcTTYwT7pC9FpRwJDmm6u5kjF3WYWvSjO1YTzZQzbAEsBrv8fxJBvTfLqAunuf3TIzJ1vA3MzvNNXCkblQ3Pjdhxzee6ikTg/JdvymsHey2LI8tm0tr7Rj41MrmgTV12xlAA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3SnNNgwLGOhd4zP/T/ulkxSbuIZuxQgn/2+23O/c3Ns=;
- b=jou8267IbjhGNS6B4N4Z8uF42rlhkkgW5HO8iE/h3DP5jP8zZbGM3DnWPFfYWI1bRaeK9L7wC9ZF/i1cY/EPoZtMdrwnRQhUeneXadqUpi19I3R0ah+w4k0n5xT+NHBzXDxkWmI58sS/Tm/8itDED3u8GW5XCAh+ni8owVuz/S1jpLEPCbsqbDbB43j0a68sarv5TlDCynJ65mNEircplBkc1MB6naGorKY3fTLY4bRGAlsTfT/rY56PvPlOkovTxfiOE2885KcEY9RcVDitAl2xT5ToRFNi4uUc2LRdk7s8+LLAnXw1jzk7/v/KZ3H2HduTxKh0taIeHOFK/j99kA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3SnNNgwLGOhd4zP/T/ulkxSbuIZuxQgn/2+23O/c3Ns=;
- b=oko6BXwkK1cqkojDRdZqGHvlgHZvrmTQKstWa7BTIg0EW5lgBv6600ui3q8sRJskl3If5oX3pPSKWxjBvl1SjzMPNIxaliOWxSh9W5r3BuLLPeBknduGQmzNkleUk0Vhg3DA6M+SuS4xEAmbYtpMaWtZKcclsaKYJPNFaOYepHUErUNVxVN7gxmZ/8JbdMgYs+IvyVYh8ZeFNB+I6FZx2UCWpseBe41ASKCr8qDXVpChDVhc2IptzUs+wX6UeYQuvzpoCgKd0yxoZk9Zdfv93VgXYYdQIOpYjPHCPjoq0UkO7PHQaE7stwf9rME2qclaQB6vijcLCsK7KRIPmqTBow==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by CH3PR12MB8657.namprd12.prod.outlook.com (2603:10b6:610:172::6) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:02:09 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 15:02:09 +0000
-Date: Wed, 2 Dec 2026 10:02:07 -0500
-From: Yury Norov <ynorov@nvidia.com>
-To: Vitaly Wool <vitaly.wool@konsulko.se>
-Cc: Andreas Hindborg <a.hindborg@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Yury Norov <yury.norov@gmail.com>,
-	Burak Emir <burak.emir@gmail.com>, Boqun Feng <boqun@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-block@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Igor Belousov <igor.b@beldev.am>,
-	"Claude Opus 5 . 5" <noreply@anthropic.com>
-Subject: Re: [PATCH 1/2] rust: bitmap: add BitmapArray
-Message-ID: <axAy76kn7CqAU8vQ@yury>
-References: <20261202092332.136789-1-vitaly.wool@konsulko.se>
- <20261202092332.136789-2-vitaly.wool@konsulko.se>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202092332.136789-2-vitaly.wool@konsulko.se>
-X-ClientProxiedBy: BN0PR04CA0094.namprd04.prod.outlook.com
- (2603:10b6:408:ec::9) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=lc0jT5qE
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so11819633f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:02:36 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796223755; cv=none;
+        d=google.com; s=arc-20260327;
+        b=eIj/26e5Zbdi8setUhTyARvzc7oPcbaMTVLNK2HrWy8jXTrMHoeoFIbtLRL2/517fk
+         S+0NalifC0DwOYbJOdr1XVRU3YX9s72pzFsudEWnuk5FRd+x59aUjm7wYYcUA6xpJlpE
+         lmT4jMeI4EGzuZ5/RtCLSzAGrAmM3dcXa/B9e3BsE0gW08wMZz7KBOpWe1vu+8wZfBz+
+         9b6knjOk1Q5rner14lWswPNl1knq/3Zv629Kioa3aiNn/kWbu7xFEVna7wLzRyOGCuLj
+         Dqn5F2ovbxHaxcDpmW8sCroMN3Kef3eZPvMaZEXEvn2p30CGOdss16GmrZBVy9+y4rcb
+         /mIA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=NxJN9Gcpo0ClbrtcaIJ5jJzWASj4BbTKDJZFm99t9js=;
+        fh=kH9f59CPjLsyqKeVgaNy83rqBaViJfh4tMSJYk9K5wE=;
+        b=VVNSY72TiRgRKhEZfXrKdXlnE/5cAU3XQWaDFXgS1cKbDxJLbfS8IIg7HGEjVQ/dJs
+         7UNE0V40bwsTY6Vyp4TVCbODPBfuaOy817lOXyR7PvDlnzdaBo/7p4E3a+NrUHhFZEyb
+         szZKw/Cl7eWWPNS2OK0ahik+w6coX9cDKC4KCaRrTWwwbuRak4Akk0S1ygEwzdJwe8IQ
+         W8t9p9LgQZ6FmIZmMx1LO5kYEkAlLTEYObB+2ex8kcVmEaWE3GJMFO6fivFXyuSbMc8y
+         osBaEgWW00S0nPV1hIdlJNpuT98tgOlzN64CRPWM63aiN17glf6YBD8CgrXd0jr1ZuNk
+         tCdg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=brainfault.org; s=google; t=1796223755; x=1796828555; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=NxJN9Gcpo0ClbrtcaIJ5jJzWASj4BbTKDJZFm99t9js=;
+        b=lc0jT5qECYv0Dmt7em93KZ9mXXXpdXZndHUM0hnUvAJSx/BPAk/jL/MJLXXEMTTslR
+         BQuTmCjrERhGOdh2iB2uEPk+4Pk8IujkbMGEoT5dnR1W7MFQEsCtXkBEYGRuf00ATlYP
+         +uDgP1SXSKAPBPR71bk/DDRq0qIVEq8fIwij11cDk7tWFXgH177yjeM694uo1+POfg7t
+         80yNYwYkdgfSbBXylME5630YW+0cVoI+SHkNk0KI+BRUKzzRxNCpxUPn2I+GOFNvsa2f
+         ylfIRK4SNowSWyVInrquwg3f+AcQelz3GqnpH1/VVarsWU5J+gXGfPTKW1dB7+4nPvtd
+         vtAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796223755; x=1796828555;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=NxJN9Gcpo0ClbrtcaIJ5jJzWASj4BbTKDJZFm99t9js=;
+        b=jnDofra70779z/E8DX7zofh1lLjrRXWaaSSSt3LjrAkSSzy41LpznC0ehKF0XDA5L3
+         wrqNqLScD/ImQXfH+lb7k3JWSqDYkLB9UeAQrbPjNZCSnGnf8kYsvCDVcEMAaMfbkv2l
+         CKyyP1VXNaXqY3QnfArCw9YMpk6L0In0yT6vU680GyrrED7fK++pEK1uJbmdmW39OOCy
+         cpniXs7tV0Ld8IHIDV2p3dJFSHfQTZqSO11j3y30w7ra9UpEI0ZLY27uyghX1yNFj851
+         lNRoWx229rqogWURY7tT54mH6im/UkDbTtjBm3xsAkLNvsifFrvYNV0xhJvOw6W5cibO
+         WoQg==
+X-Forwarded-Encrypted: i=1; AL+hErHJysDNX9eLtmdW/j88ZXIgNYqh012nfxY60R5VVWEYlDrlOf9e1P4oNvqdSY4MvtkbZ1QUcxpusux2CPk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8IhSeMX95z8IaEqtriUIHwf1Ct1JUOrzBLX1IqS2A0anHUmzcA
+	JXDfZQ4ZVuaKA89ehpB28IAjQPh/yhMGFi95uGHY5UYPZ9/nmGxBMkkzxL/Bd3tfSNfYVRRlGak
+	dPYsoMwCksDzteKkpHvNGwHlcNbWkwpK3q12H64qvlw==
+X-Gm-Gg: AZFdTZelAVSn2MrQOFKGynjbK0ztuQL2CvWZE61O52xUmQtH7aq6zgfhPERH3lSj8EA
+	SSbf68XNRR4UvlhAbX7JrJr6ZFEHYVWrhIcijWSSTAjnJ4GDbHFZblXO0VQEPZFBRsDo4TcuI/1
+	4bl3yal5X18qY+Q852SdRmldlsphrFRVHq3UJcqEPQEsgpyYhkUkkLHqD581DUvkTiVfbG3e8he
+	AL3Xs/76L6OUnWOMYwq5ZwZzQCpipYwqtDnIpwyLmeKaCIGRZjocjVj5YeHUu7Uyb8IM119+c6H
+	pB2cYSVmNBvCls4wXBTsKqTbxQ6mN6XvGsVhfIqDyXjhbj8zhL4dCL5gkpcdpFZ4aYnuGoFhDBT
+	s/+FAsL9FWvLkQR6kIEgx4cH+IokSpGhBwWNvwit/2Sdho/ULLsK/tNnD8PmjSDi1MX1jaPhgnO
+	TZz5J7WVkAHETHn539DTUupBfhx1jNSlHyvTBwRoVOpe9tt5mY8bIl
+X-Received: by 2002:a05:600c:8906:b0:4bb:a60e:a316 with SMTP id
+ 5b1f17b1804b1-4bba60ea355mr400135305e9.12.1796223755158; Wed, 02 Dec 2026
+ 07:02:35 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,224 +105,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|CH3PR12MB8657:EE_
-X-MS-Office365-Filtering-Correlation-Id: a43c15c1-b0aa-44ac-6551-08df50853d0b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|376014|7416014|10070799003|23010399003|366016|6123799006|4143699003|6133799003|18002099003|22082099003|3023799007|11063799006|56012099006|261028144727099003|261026121527099003|261026140227099003|10067099003|261021121427099003|261022105027099003|261102123227099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	4th2lH+R8EJ2C/Fj1ecaWx3EcObSJwPDjln098L8imwQU6sDIMYV8vvm8eaYPISgXEXelCj/GxTwVkJ6uUogeExsTyvU641FRj4aj2yPCMllDGdAdtaDAwCUid9a/INALYZuIhZ5bWpxF5+bnW1wQ8YY474Xo5XLD6s5nwNbBZ1MsEyyp6dELjn3Sg0E9dgc5vJ9fArBid+SA39RT4aB8U63dbv0PG8Ql28hvbpJKU8hEz5pmeN7utLy23/wUba5xd26MH5IoYf4tEhvDGCid0V746zGx0dIeyUlCljxqTaRtTzUv/DXxzTFq+2iY/uvLcQ69nN/bbeAHRUmd1QW0MjG1YpJBNoDJOqaDOX/f1TSabCkn0IDdFcZBhxtz/rTCzpvj+EJScwQpAuta7m0IEB2+x9Q56QeF50YCYKDZXduEWQYNUnsdTfEUGoINcsueeTnPhGCH7c+0Y9Fv4HC0PBz6T923pa86GTgA2gi8Pp+48r6ufzUd3Q3rUVbSLEKByLziPeVkaUdCzB+6Fi2kSxratRfvbU9EsHSCE1InmxphJosm/mjSKT0NtjWhd+xVX+l4TtxmCJ6RbnoeOBmiK2L5W0oMQ3E6/8p5sqZasjnwI1+zTTk2tIecyJNseBSWjEdM8023QR3iqtIYnSC+LWp7iImwa5OdG4H76v4ows=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(376014)(7416014)(10070799003)(23010399003)(366016)(6123799006)(4143699003)(6133799003)(18002099003)(22082099003)(3023799007)(11063799006)(56012099006)(261028144727099003)(261026121527099003)(261026140227099003)(10067099003)(261021121427099003)(261022105027099003)(261102123227099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rCgqEIbgCObZpfYxWd9joS66Ut7BI9Z7blrNyyqCkJf5f59R7dr7uP8L2OLY?=
- =?us-ascii?Q?XbpQwLcXbCBUBuEktCz90v8ST8PqrZwcxRbxPt/yla3JXL38skrJkvjWVKPh?=
- =?us-ascii?Q?9DP1SusghrrOiAftNmzjUp8VkeDQ4XxYXaeaDneL40yFdijFKBWYQOBMfz0J?=
- =?us-ascii?Q?1gfyoLX0P3zmE4d66RLhv8Hew+8Rci5tMTaf9vHc+yy62g2hdDnmsF3C+9ki?=
- =?us-ascii?Q?xaFvOBEtzRSIW5t5YJUXOuW110cxSc3K4F0eNvO7y+rFGW33AdPqo8MgGVQ+?=
- =?us-ascii?Q?lpt3T+4qKjdSXU4P2UIBKtsPhS1q4AKrphAesWtUVWgMGh3mImN8baRDiUcZ?=
- =?us-ascii?Q?SHNyCkKgPSOKyoPVrn1xjABzSSJeXNqteBq4gv5uhL1LgMhOkaWF/frOmrhN?=
- =?us-ascii?Q?5BcFhG6SbcgL+xPYeAn4rSWNi0+YwI+zc9vodq7CTvQCMAgzO0QKTCh9r1rL?=
- =?us-ascii?Q?yCtaoxNHCiAlgA2uQvb3m84nvaK+aITyxJWkPVZ2GKoQ1ZnG+o8Cf7VNUy7k?=
- =?us-ascii?Q?EjqrrW4iwq0FLweYkjskbzZhTyRPEVGxRUvi6cSwUKpId1pkNwE+Bo0DfLcX?=
- =?us-ascii?Q?T2U1FJnfxU96WnpuqLhivbJMDO9At3lgu0CQeDUUZaxm5cvwuIRD90+I0Mpr?=
- =?us-ascii?Q?UKOcElf2litNgftA5eTOjgJYnJiJy9lXh1p6RTij72y1jX4fp3Jp3+w4LvXl?=
- =?us-ascii?Q?MistmqJ177MooGHIVpTrdEU9X0Pkk0SjHtHR04Mc99E0ShT2LN/ZScWpeNOZ?=
- =?us-ascii?Q?C6euDgbjy3u1FOF2mXWehervJYag9/cZ7CvZXd/eECf0xufdnJuz31Y3WQ6X?=
- =?us-ascii?Q?zGxw5u14aPdJgua/hfM2IiyVGOh8x7MouCGsd1admeCdAx1bOVz5oJ0I7QoK?=
- =?us-ascii?Q?iYp6tbsKIXHjhWCiQ56aFkAib6veNLmvplVcIp9jJ+llisXI3B39Eckz3+Vf?=
- =?us-ascii?Q?R+EfHE+c3s4Us9VcV+MUZ4uPdvqwK/PwRn7HEfeSYWioWqgVmKwwGIUWI8M+?=
- =?us-ascii?Q?YSJI5o4ECpWbt+wU0dyhr1mpRy+k0NfQ0s7kqaj8CbkiUYRgv7LQY+KCkYlR?=
- =?us-ascii?Q?J3kH/QmPlTNQabdTl3O1F2XuRSk6h4F5IdApBf/ct8FDjK8A2pzTASno6/3+?=
- =?us-ascii?Q?N15blHVBkTmjkqK5Gg/Kc19OYcpcSK4yHIJpX/a0tzkctMwL5fs6Q8bGnF37?=
- =?us-ascii?Q?Pp4/6H7EoYRxaEiJistefNGmLu+4orJMrusopuPz7NP8J4MzrSQlykk8vUu2?=
- =?us-ascii?Q?afhhMQae3MO3oqKCjjwuoiDaDw86iv9m4nwoDZ6TOLANQCu5Z+rBqWuCyn5I?=
- =?us-ascii?Q?joUQxZUWpQPWddZJV66Pjip7TPiU4mzbkNiRW+O1Su0cjt9Oj5zJHu91EVM3?=
- =?us-ascii?Q?UsZTnAlU68CI30PMWlm58156xxsZ+FVT2uy/f+UVNCtFGq2W/e3siOL6m72T?=
- =?us-ascii?Q?s84b7LhyyzZXMq4shiRq7yYc2P7jKyXoBau3m6vHoTGm9kCrDjfJQ6EOTKrv?=
- =?us-ascii?Q?qQ0EPjKKj45l0OxLEuD+VVFpo97l+gegkfMtDDIpEveFXGWNkjotDCrySLhz?=
- =?us-ascii?Q?Y2QeKVLov+sS73AsRqHL0dvieHqwSVVU/SNCNzC75THrHqiONQCSiNJ0JWhX?=
- =?us-ascii?Q?HX6rDJOktPINr/eDnyLEJx1t+9Ky6I1MorqBDO71n3b9rhyh/ZYvsRJI6U8o?=
- =?us-ascii?Q?cDqgGLiWLyxk63LggPr8SSktzmDSvINLECbSo05fdyoOxXqxKDXrytFIuK5q?=
- =?us-ascii?Q?vV4SRwjJvoOo7wBvjl7ATptudpDFHkmVc5h2a27Qk2Gycynw6Nnq?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a43c15c1-b0aa-44ac-6551-08df50853d0b
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:02:09.8195
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: OFDxc/2RNCc5sm4jFrppqy6TfWwii7dvlaNMN+Dsumr+1ynsHf+bUJV0W9KoFUGzZ6xulj96UjRWX9Cd7yx4bg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH3PR12MB8657
+References: <20261130082259.2524917-1-anup.patel@oss.qualcomm.com>
+In-Reply-To: <20261130082259.2524917-1-anup.patel@oss.qualcomm.com>
+From: Anup Patel <anup@brainfault.org>
+Date: Wed, 2 Dec 2026 20:32:23 +0530
+X-Gm-Features: Aa3M54ohKKMbiLYjtcBM-4WKM6wEW-f9LV2taddxhhc6t-FmvqV5pK4-tAw3JtE
+Message-ID: <CAAhSdy2HJwvuGQ61juYE1ni=vgXVXApTuHJNwTi0DAqtqNEGuw@mail.gmail.com>
+Subject: Re: [PATCH] RISC-V: KVM: Sanitize TLB on both previous and next host CPU
+To: Anup Patel <anup.patel@oss.qualcomm.com>
+Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
+	Atish Patra <atish.patra@linux.dev>, Andrew Jones <andrew.jones@linux.dev>, 
+	Paolo Bonzini <pbonzini@redhat.com>, kvm@vger.kernel.org, kvm-riscv@lists.infradead.org, 
+	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	Yaxing Guo <guoyaxing@bosc.ac.cn>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 10:23:31AM +0100, Vitaly Wool wrote:
-> A `BitmapVec` keeps up to `usize::BITS` bits inline and allocates its
-> storage with `bitmap_zalloc()` beyond that. A bitmap embedded in a
-> structure that is allocated anyway, with a maximum length known at
-> compile time, then needs a second allocation and a pointer to follow,
-> or `unsafe` code that wraps an array with `Bitmap::from_raw()`.
-> 
-> Add `BitmapArray<WORDS>`, an owned bitmap of up to `WORDS` words of
-> bits stored inline, which never allocates and dereferences to `Bitmap`
-> like `BitmapVec`.
+On Mon, Nov 30, 2026 at 1:53=E2=80=AFPM Anup Patel <anup.patel@oss.qualcomm=
+.com> wrote:
+>
+> Currently, KVM RISC-V only sanitize TLB on the next host CPU after
+> VCPU migration but the VCPU might have left stale TLBs on the previous
+> host CPU which may affect other VCPUs of the same Guest.
+>
+> To address the above issue, sanitize TLB on previous host CPU before
+> the VCPU runs on the next host CPU. This can be achieved by introducing
+> per-VCPU sanitize TLB mask where each VCPU sanitizes TLB before running
+> if current host CPU is set in it's sanitize TLB mask. The VCPU must also
+> kick other VCPU of same Guest after setting previous host CPU in their
+> sanitize TLB mask.
+>
+> Co-developed-by: Yaxing Guo <guoyaxing@bosc.ac.cn>
+> Signed-off-by: Yaxing Guo <guoyaxing@bosc.ac.cn>
+> Signed-off-by: Anup Patel <anup.patel@oss.qualcomm.com>
 
-BitmapArray is a tautology. Bitmap is already an "array of bits". So
-unless you're talking about 2d bitmaps, the name is wrong
- 
-> Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
-> Tested-by: Igor Belousov <igor.b@beldev.am>
-> Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
-> ---
->  rust/kernel/bitmap.rs | 91 +++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 91 insertions(+)
-> 
-> diff --git a/rust/kernel/bitmap.rs b/rust/kernel/bitmap.rs
-> index 610d565535cc..7d7bd40e2e2b 100644
-> --- a/rust/kernel/bitmap.rs
-> +++ b/rust/kernel/bitmap.rs
-> @@ -8,6 +8,7 @@
->  
->  use crate::alloc::{AllocError, Flags};
->  use crate::bindings;
-> +use crate::error::{code::EINVAL, Result};
->  #[cfg(not(CONFIG_RUST_BITMAP_HARDENED))]
->  use crate::pr_err;
->  use crate::ptr::Alignment;
-> @@ -320,6 +321,96 @@ pub fn fill_random(&mut self) {
->      }
->  }
->  
-> +/// An owned bitmap of up to `WORDS * usize::BITS` bits, stored inline.
-> +///
-> +/// Unlike [`BitmapVec`], it never allocates, so it suits bitmaps whose maximum length is known at
-> +/// compile time and that are embedded in other structures. See [`Bitmap`] for available methods.
-> +///
-> +/// # Examples
-
-You need it to embed in a structure? Why don't you show how it works
-in the example? Maybe even add pahole output to convince me that you
-did it right...
-
-> +/// ```
-> +/// use kernel::bitmap::BitmapArray;
-> +///
-> +/// let mut b = BitmapArray::<2>::new(100)?;
-
-This is simply wrong. On my 32-bit box this wouldn't work, for sure.
-Check how DECLARE_BITMAP() works in C. It doesn't take the number of
-words. The same holds for every other bitmap function. That's on
-purpose, because one of the main goals of the API is to decouple the
-data structure from machine specifics.
-
-Just look at the implementation and see how much work has been done
-to keep bitmaps working smoothly across the different word lengths.
-Sorry, but strong NAK.
-
-But not a NAK for the idea of embedded long bitmaps. I would first
-experiment with something like Bitmap<100>.
-
-This should look like;
-
-        struct Device {
-            my_bitmap: Bitmap<100>,
-        }
-        
-And from pahole perspective, should be the full analogue of 
-
-         struct device {
-            unsigned long my_bitmap[2];
-         };
-
-on your 64-bit machine.
+Queued this patch for Linux-7.5
 
 Thanks,
-Yury
+Anup
 
-> +/// assert_eq!(100, b.len());
-> +/// b.set_bit(3);
-> +/// b.set_bit(99);
-> +/// assert_eq!(Some(3), b.next_bit(0));
-> +/// assert_eq!(Some(99), b.next_bit(4));
-> +/// assert_eq!(Some(99), b.last_bit());
-> +///
-> +/// b.clear_all();
-> +/// assert_eq!(None, b.next_bit(0));
-> +///
-> +/// assert!(BitmapArray::<2>::new(129).is_err());
-> +/// # Ok::<(), Error>(())
-> +/// ```
-> +///
-> +/// # Invariants
-> +///
-> +/// `nbits` is at most [`BitmapArray::CAPACITY`] and at most [`BitmapVec::MAX_LEN`].
-> +pub struct BitmapArray<const WORDS: usize> {
-> +    /// Storage of the bitmap.
-> +    words: [usize; WORDS],
-> +    /// Length of this bitmap.
-> +    nbits: usize,
-> +}
+> ---
+>  arch/riscv/include/asm/kvm_host.h |  4 ++++
+>  arch/riscv/kvm/tlb.c              | 29 +++++++++++++++++++++++++----
+>  arch/riscv/kvm/vcpu.c             |  2 ++
+>  3 files changed, 31 insertions(+), 4 deletions(-)
+>
+> diff --git a/arch/riscv/include/asm/kvm_host.h b/arch/riscv/include/asm/k=
+vm_host.h
+> index d705b538875d..bdce08ca4b10 100644
+> --- a/arch/riscv/include/asm/kvm_host.h
+> +++ b/arch/riscv/include/asm/kvm_host.h
+> @@ -9,6 +9,7 @@
+>  #ifndef __RISCV_KVM_HOST_H__
+>  #define __RISCV_KVM_HOST_H__
+>
+> +#include <linux/cpumask.h>
+>  #include <linux/types.h>
+>  #include <linux/kvm.h>
+>  #include <linux/kvm_types.h>
+> @@ -186,6 +187,9 @@ struct kvm_vcpu_arch {
+>         /* ISA feature bits (similar to MISA) */
+>         DECLARE_BITMAP(isa, RISCV_ISA_EXT_MAX);
+>
+> +       /* Sanitize TLB host CPU mask */
+> +       cpumask_t tlb_sanitize_mask;
 > +
-> +impl<const WORDS: usize> BitmapArray<WORDS> {
-> +    /// The maximum length of a `BitmapArray` with `WORDS` words.
-> +    pub const CAPACITY: usize = WORDS.saturating_mul(usize::BITS as usize);
+>         /* Vendor, Arch, and Implementation details */
+>         unsigned long mvendorid;
+>         unsigned long marchid;
+> diff --git a/arch/riscv/kvm/tlb.c b/arch/riscv/kvm/tlb.c
+> index 2ae34632cdcb..cfff35d0173e 100644
+> --- a/arch/riscv/kvm/tlb.c
+> +++ b/arch/riscv/kvm/tlb.c
+> @@ -207,11 +207,32 @@ void kvm_riscv_local_hfence_vvma_all(unsigned long =
+vmid)
+>
+>  void kvm_riscv_local_tlb_sanitize(struct kvm_vcpu *vcpu)
+>  {
+> -       unsigned long vmid;
+> +       struct kvm_vcpu *tvcpu;
+> +       unsigned long i, vmid;
+>
+> -       if (!kvm_riscv_gstage_vmid_bits() ||
+> -           vcpu->arch.last_exit_cpu =3D=3D vcpu->cpu)
+> -               return;
+> +       if (!cpumask_test_cpu(vcpu->cpu, &vcpu->arch.tlb_sanitize_mask)) =
+{
+> +               if (!kvm_riscv_gstage_vmid_bits() ||
+> +                   vcpu->arch.last_exit_cpu =3D=3D vcpu->cpu)
+> +                       return;
+> +       }
 > +
-> +    /// Constructs a new [`BitmapArray`] of `nbits` bits, all clear.
-> +    ///
-> +    /// Fails with [`EINVAL`] if `nbits` is greater than [`BitmapArray::CAPACITY`] or than
-> +    /// [`BitmapVec::MAX_LEN`].
-> +    #[inline]
-> +    pub fn new(nbits: usize) -> Result<Self> {
-> +        if nbits > Self::CAPACITY || nbits > BitmapVec::MAX_LEN {
-> +            return Err(EINVAL);
-> +        }
-> +        // INVARIANT: `nbits` was checked above.
-> +        Ok(Self {
-> +            words: [0; WORDS],
-> +            nbits,
-> +        })
-> +    }
+> +       /*
+> +        * The VCPU might have left stale TLBs on the previous host CPU s=
+o
+> +        * mark previous host CPU in the tlb_sanitize_mask of other VCPUs
+> +        * and force VM-exit for other VCPUs using kvm_vcpu_kick().
+> +        */
+> +       if (vcpu->arch.last_exit_cpu > -1 && vcpu->arch.last_exit_cpu !=
+=3D vcpu->cpu) {
+> +               kvm_for_each_vcpu(i, tvcpu, vcpu->kvm) {
+> +                       if (tvcpu =3D=3D vcpu)
+> +                               continue;
+> +                       cpumask_set_cpu(vcpu->arch.last_exit_cpu,
+> +                                       &tvcpu->arch.tlb_sanitize_mask);
+> +                       kvm_vcpu_kick(tvcpu);
+> +               }
+> +       }
 > +
-> +    /// Returns length of this [`BitmapArray`].
-> +    #[allow(clippy::len_without_is_empty)]
-> +    #[inline]
-> +    pub fn len(&self) -> usize {
-> +        self.nbits
-> +    }
+> +       /* Clear current host CPU from the tlb_sanitize_mask */
+> +       cpumask_clear_cpu(vcpu->cpu, &vcpu->arch.tlb_sanitize_mask);
+>
+>         /*
+>          * On RISC-V platforms with hardware VMID support, we share same
+> diff --git a/arch/riscv/kvm/vcpu.c b/arch/riscv/kvm/vcpu.c
+> index 570b6864e94c..1fe48918f524 100644
+> --- a/arch/riscv/kvm/vcpu.c
+> +++ b/arch/riscv/kvm/vcpu.c
+> @@ -107,6 +107,8 @@ static void kvm_riscv_reset_vcpu(struct kvm_vcpu *vcp=
+u, bool kvm_sbi_reset)
+>
+>         vcpu->arch.last_exit_cpu =3D -1;
+>
+> +       cpumask_clear(&vcpu->arch.tlb_sanitize_mask);
 > +
-> +    /// Clears all bits of this [`BitmapArray`].
-> +    #[inline]
-> +    pub fn clear_all(&mut self) {
-> +        self.words = [0; WORDS];
-> +    }
-> +}
-> +
-> +impl<const WORDS: usize> core::ops::Deref for BitmapArray<WORDS> {
-> +    type Target = Bitmap;
-> +
-> +    #[inline]
-> +    fn deref(&self) -> &Bitmap {
-> +        // SAFETY: `self.words` is an initialized array that holds `CAPACITY >= nbits` bits,
-> +        // `nbits <= MAX_LEN` by the type invariants, and the array lives as long as the returned
-> +        // shared borrow of `self`.
-> +        unsafe { Bitmap::from_raw(self.words.as_ptr(), self.nbits) }
-> +    }
-> +}
-> +
-> +impl<const WORDS: usize> core::ops::DerefMut for BitmapArray<WORDS> {
-> +    #[inline]
-> +    fn deref_mut(&mut self) -> &mut Bitmap {
-> +        // SAFETY: As in `deref`, and the returned borrow of `self` is exclusive.
-> +        unsafe { Bitmap::from_raw_mut(self.words.as_mut_ptr(), self.nbits) }
-> +    }
-> +}
-> +
->  impl Bitmap {
->      /// Set bit with index `index`.
->      ///
-> -- 
-> 2.39.5
+>         kvm_riscv_vcpu_context_reset(vcpu, kvm_sbi_reset);
+>
+>         kvm_riscv_vcpu_fp_reset(vcpu);
+> --
+> 2.43.0
+>
