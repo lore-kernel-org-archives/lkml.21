@@ -1,91 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217324;
-	b=Ud4A/kDC2VOy0wNIxNUkhoV2f0WCo9bTSRwkX7q7+F29ZDxvwrSjhQY+9rFf7ka46V5J
-	 3MckXs0khpGuaoXXLSYln8bTKCGKNQ96jHhrYULEnZp7Py5BMXsn1rKlZC55d1c7vPllA
-	 tbzAghqbUJLTw+jPyjCsB1tsTlH3kQZtYwauHN4lOFiOlM7JUD7m7jDiDyqb9oVcy/KXK
-	 Ib0aruPW2Ws87pdgDCmcqR57Yrc2hJIa4EVmNllBGtVPO+9gnwnfvGjqPEAxgkvAx0Myp
-	 XQM4juHxs297Fmc6W7K5dfWUQWuJINFSOwchPNuTI+xmTJX2O9/VFD9hLEP4COK59ig==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217324;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bGXUEV63m6jz/W1mvuQQXqUKJZkEtzCTXaYlmedWIgU=;
-	b=GtfRG+aA6dQfqWA5YGiT7DTPtTliF/hxMN1l+ZEvRjRtRGKsomlBncidqiWojlKgJUxN
-	 YPGcakGAt9aNvHpElRe2ZRfcTd6y3CWOeg28zooL5NC8Lxvp6DlPBxAeQP5mkTsuv7GgO
-	 JndAw9H1o8NYCBTxdPoDwGl2hNXwIT7tHgo5LKZ6nQfXPNXbeYcefCa981NMiWDZDmKAy
-	 wYxCNsCjst7u0qdW89Bu1Mql3ks4+FgKK49xQT4oRo9vqFgfMhKKl/LBRZK0TFrM1PkfF
-	 FKJc/dTmt2nq+KXU5jRKiGppvUcKb0E08tddpfrmcTQPmuaaD9Qyhhrrr+oGliYmB6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGm7QUj6;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796217349;
+	b=vo6PM8owSqvd92hQF90Yq00iw1ni12Tv2ECJU+MS+uJquioyxkVsiJ9kOSy64v34ehj+
+	 ieUENqwWgo6EoMtVnyIrHzGuS+VGSNWPNNnpMuBKIDj0p//ReABpANeiE+s/SkfYhx81n
+	 NZHr1sgP8EYqC6QWMTkOtjqx74Pyy9B0p4BZKqwzIvAo5T6Dku3Y1vwEusZmN31tmUREC
+	 BFqp33MWzM0edk/PCKoIz65L5JD9XPJSHF8ID17uZ2ENbrsPYyfvCTkISN7Za79i/Esmf
+	 MVRq0+Y96sloLynRbJtxO7DmYZzVy/SlF3+R/6k9HWeSysno1x+WdnyP6XQraH+adDg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217349;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5YF7WVD6r0arNqZQXi6iz8ck8TLUqhQb7RK8GGDUl3Q=;
+	b=chf/3VspuZMw+Sx3J3Qsgf0J28UXoKWdp/ROHen+dwqVNR+uYRixuXONL2Wlm4R6Kfxb
+	 vq/Db3DzmpgdnZeZ2FQzzvsysPlr1ABgEa/Z0pFeetHoG3WbaGOGmCQX0fhV/UKzsHi+G
+	 TX+8mj8I/g+F4QzEzRvFRNScg2lwV9SoZ9HBwVL/a1B3mwdmZ9WJiIgfrrBuLH9+iqMho
+	 qgU7s+HLYHl57Ep5dTIXojthFLqHW9yOhmr+Ti12uSWfVQMses0Xgcnf0ctiNJmtj/m5/
+	 ycew9JopVvqpKOSSAgwJ6+zWAMiYUEnIkOEjUVtpJv4+YAKaT+3UvNpmhcKvVHTuW5A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LroyEoWB;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 269A2606A329;
+	Wed,  2 Dec 2026 13:15:48 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LroyEoWB
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796217348;
+	b=2zSqQi6fLTurbAx8Nb4pj98qJSKRMyIh/51YWOYUejLW4Et2K1UFGQ4Hqj6b2QaDhK3/
+	 fYbxuOs0TU6WOaWS/TTbs4EbRp9LAhInTTPRXk+F9SuoEut6l0BYtsfit0XDqlENsdmpH
+	 yaNJifZqSZA1K5yk8A6zKPWjE27QZmFbCgYvp4Hy+g2y8wbiWwwCaQv69015ih3RFj+zU
+	 A6201nwfYRpAOUm3qroj0xK4YKzzfgUXP0mf1D4UO1DzkZ43aFlrhHQxaTj5b0gdjUncI
+	 2j6OAjz6F6AYGM1kBR8wzQfz3TBbqCEUST4JHVVWrMgeK0c34U4LtOq+frCCGrnntIQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796217348;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=5YF7WVD6r0arNqZQXi6iz8ck8TLUqhQb7RK8GGDUl3Q=;
+	b=JpZ6Mu9leLIFxGV/66SFpDxbvwz4F2UDppq1Kwwjw9kuh8K1ApHZzFrcHM7/YnrTa4oF
+	 EBEbO21atTa9aeTOM51O5qyWUoSsKxY9/kSczRfvgS8dwKJztvzw+VMAj1dxoX9ysxGtJ
+	 4oSuVTzFjZZ4q7C5Ec0G87bl907coo6V9wZomJw7qdDafHs8qFYztcHJGfog4Y+5rcPQL
+	 lq2SDHPed4aPb15Df70JOOsLwJnwsCP1wzOsTQlZ+NOcS92xDCLue9vLQZhtwXCuyOQIX
+	 L1sHT8mNTRDyY1W66S6SxyueNKQzgccjr+9y0+8XAjNKnif4xKIKjWn9YDWIKtEZ+ig==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DA62D606A337
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:15:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA62D606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KGm7QUj6
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4a5b2be99a8so101325385e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:15:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217322; x=1796822122; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=bGXUEV63m6jz/W1mvuQQXqUKJZkEtzCTXaYlmedWIgU=;
-        b=KGm7QUj61TTbZ7+wba/NcSOoNr3SqKqIYm/QhoYGctV+O/w+10WGPiwhuL7xDMjeBe
-         FPIL88sL11Z/FX7Se37JAswGy0nxxdaFGRa7o8Jyeitz/1gLqg2VqS7VlbGhtOttYwYG
-         ZV4aLEBuTCKAp7/nC4V66fbl3Zp1xwgi2t+DTTWnLO9fIKKevsOwGF/dkVxbxqeQnMck
-         D4PGunl2FqOE0e4LMDkfpeU1PSVmzVAQgsXmx2Gz2dvml20jqp1nR3Bg+jL+1weI5Mmu
-         VRztMv+eNrN8hKO7vtDbaxih9o7y/2csmT/md72MkSo9xF/BCS+jX8jWE/UpojbabKmX
-         EQmA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217322; x=1796822122;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bGXUEV63m6jz/W1mvuQQXqUKJZkEtzCTXaYlmedWIgU=;
-        b=Syw3cVaJ9G6v9yrE2IxKIMEYyGQ9jpEA/xpuzxKTDM3JdzQnsy8uj/qv1NoppDxMfq
-         ubTT8Qs5BynMKyYdv88b+tfNEYKGq13KfEuFbEouwrPgfTQXflJZuQuJDsmcHihTCAwv
-         v8gYdIB5ifpobkYZQJozPO9h1lMk8xU9OkkFCNxMbJ/4TDhE2z9NnUwQHEr/EvAFI6Yx
-         MSJw700KDEa9XM2fJK75wuoX+EOPDtAP0meniQM3C/pLLdsdZu/aqN64xXRlIAHZnxoS
-         sk9oys5+CaNyASq44ADjkMaezD4IjT+817Y092zCa68pVtMpkYixwAn0KSRcNSaw4G91
-         So4Q==
-X-Forwarded-Encrypted: i=1; AL+hErGPTFIut/LrMbUfp/FGe0Ged+Fs04xHcFOoWfLvCQinkPB1GL3Ao2HbVL+ug9N61X9IDufDy86vCcTcIAQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9QrBxi5cjnQzXynEzeKZrT6Vj4AuwwlOkt48A0SNYp7+zjh9+U
-	pbqVLn8vBvam8zEjW9AAgiXUovRK7pfSgBgICj06ImUSRdnoNwy8c0ie
-X-Gm-Gg: AZFdTZcwt6ttQk6qYLPvDYxi2eQ7Fjhx/UH/HDvbunQVhhU+u3ltkn7PSgTt448jfJc
-	l5w32x0g1dq/EkhN7umQeCy76ENByjTTKNNh7pbc8wWT37D5bPMno/I2Mln3MW3+7CmQb3EiSD3
-	BRANBFMiq5+/uyJUpc3vn4zETrT9RZgr3D/AZkVfzx6ACwt6TzTZ3PJyZn5Jiw6+e6YIWaCduWE
-	9cLdfVypZfj3SiOumG/9ppenoXK/KCdzIQWPo6yq6WWhhWKoDoXjElT7mKfXgDB3HnzgAcVkog7
-	CR/5lkOLuW9XIE/UnDaU9DgdLUZahpyTyDKxm1HB/h0lg0i3O3/0ZYukhhVKdctQ9vN2uxfOuCk
-	Cusf+n3RvEWX/CGzZcSvPqDScpQInLjhwHtDI/G/edEbvzw69qG/uSSPUCYyVDBEtpvYaD2hXYS
-	olbjIEnNBk/zVQNhnfJieDrUZeHicyoXAImWyQqyEuN5uQ384L6dnVCg3bREgMZqiTVn22QgSUG
-	VjUJHU72yeJ9500Q2fTT/O4dnmJOvBK8B4FrCUUiBCttiVPWuaKWxd1++iDy9Yv555ErCS08m11
-	LC+aAxj/eLYtS18bsWcOEFZ7LbzDYeqMSsgxI1IttntVD8SiAvoYoA==
-X-Received: by 2002:a05:600c:6290:b0:4a3:59c9:a743 with SMTP id 5b1f17b1804b1-4bb8882a21amr746134275e9.27.1796217322076;
-        Wed, 02 Dec 2026 05:15:22 -0800 (PST)
-Received: from center.. ([131.189.143.225])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb85399d52sm1025596225e9.6.2026.12.02.05.15.21
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:15:21 -0800 (PST)
-From: Orgad Shaneh <orgads@gmail.com>
-To: tsbogend@alpha.franken.de
-Cc: linux-mips@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Orgad Shaneh <orgads@gmail.com>
-Subject: [PATCH v2] MIPS: OCTEON: keep the second MIX, TWSI and SMI on CN66XX
-Date: Wed,  2 Dec 2026 13:15:20 +0000
-Message-ID: <20261202131520.3630987-1-orgads@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	by smtp.kernel.org (Postfix) with ESMTPS id 392781F00896;
+	Wed,  2 Dec 2026 13:15:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796217348;
+	bh=5YF7WVD6r0arNqZQXi6iz8ck8TLUqhQb7RK8GGDUl3Q=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=LroyEoWBRqJ8DdtjTASkUxdofa1PnlD3/Yih4jpoM5uLqoRAi+8BMWPQr7UI8BNaa
+	 NDy6v6zi8kCANlaphtaarknjM0ljN6aKwo2bo1cZYdDUJRS+YTqygLy8B19+TNUmUf
+	 YCe8stu51HutBVy0Mq4E/Qa5bjdqIAkAPnuVc+PtE6dyiTqfEZZDjqthj7jTZK71zE
+	 G6/JJ9QgBuNZU27/SNCg9HgVro20+1+8Zau3frusS2D1jUrn9MBayaDHhq9zOs6XUs
+	 ZLrmBbTFc7EH3xEx5GRMhoNOyDzgxVcHpLpDl+zODpZ5t5IWrb8GS2MyViHeJ+PrtM
+	 zBb0A4KmLQLMA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B9B6A4F3F1;
+	Wed,  2 Dec 2026 13:15:45 +0000 (UTC)
+From: Mike Bazov via B4 Relay <devnull+mike.bazov.gmail.com@kernel.org>
+Date: Wed, 02 Dec 2026 15:15:13 +0200
+Subject: [PATCH bpf-next 1/4] bpf: Refuse struct_ops programs with a
+ private stack in prog arrays
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,64 +83,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261202-followup-rt-stops-v1-1-22562be9ddb0@gmail.com>
+References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
+In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
+To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
+Cc: Martin KaFai Lau <martin.lau@linux.dev>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ Steven Rostedt <rostedt@goodmis.org>, 
+ Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Mike Bazov <mike.bazov@gmail.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217344; l=1345;
+ i=mike.bazov@gmail.com; s=gmail-20261116; h=from:subject:message-id;
+ bh=Wa1r9ZiQ4SmqYMS6e15HHxwusc7JyIPGILpYpyrFLZg=;
+ b=JHBy3h561h1fPxDjEcViYV7pWi+NkV4ulwz7YauCBb8ckegh0pCgTFKFzc/ZrMtVD8Badtot4
+ PTCcg9CMBihB564YHo0KTLTvlqlWgW8tLmAHHWdPIneKFFj5OMLF4dY
+X-Developer-Key: i=mike.bazov@gmail.com; a=ed25519;
+ pk=Rr9fagn0pNA+bs8tgc6DXZpRAhl/maU6BeqkttIR7DA=
+X-Endpoint-Received: by B4 Relay for mike.bazov@gmail.com/gmail-20261116
+ with auth_id=1544
+X-Original-From: Mike Bazov <mike.bazov@gmail.com>
+Reply-To: mike.bazov@gmail.com
+Content-Transfer-Encoding: 7bit
 
-octeon_prune_device_tree() keeps two management ports (MIX), I2C buses
-(TWSI) and MDIO buses (SMI) on CN63XX, but not on CN66XX, which has two
-of each as well. There the prune deletes mix0, mix1, twsi1 and smi1: no
-management port is probed, and /dev/i2c-1 and the second MDIO bus are
-gone.
+From: Mike Bazov <mike.bazov@gmail.com>
 
-Add CN66XX to the three lists.
+A struct_ops program gets a private stack only if the subsystem requests
+one, and then its trampoline runs it with a recursion check, so two runs
+of it on one CPU never share the stack. A tail call enters the program
+past the trampoline. The caller is a struct_ops program of the same op
+and has no private stack, since a program with a tail call gets none,
+so it has no recursion check: two tasks on one CPU can be inside it and
+both tail-call into the target, which then runs twice on the same
+private stack.
 
-Signed-off-by: Orgad Shaneh <orgads@gmail.com>
+Refuse a struct_ops program that uses a private stack as a prog array
+element.
+
+Fixes: 5bd36da1e37e ("bpf: Support private stack for struct_ops progs")
+Suggested-by: Alexei Starovoitov <ast@kernel.org>
+Signed-off-by: Mike Bazov <mike.bazov@gmail.com>
 ---
-v2:
-- No code change. The commit message is shorter and no longer cites
-  the vendor SDK kernel, whose lists are the same as mainline's.
-- Sent on its own; v1 was 2/2 of a series with an unrelated PKO fix:
-  https://lore.kernel.org/r/20261201042313.3010724-3-orgads@gmail.com
+ kernel/bpf/arraymap.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-Tested on a CN6635 (CN66XX) board with a 7.3.7 kernel: both TWSI and
-both SMI buses probe, /dev/i2c-1 is back, and mgmt0 and mgmt1 exist.
-A CN6335 (CN63XX) board is unchanged.
-
-Applies to torvalds/master and mips-next, where this file is the same.
-An LLM helped write this patch.
-
- arch/mips/cavium-octeon/octeon-platform.c | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
-
-diff --git a/arch/mips/cavium-octeon/octeon-platform.c b/arch/mips/cavium-octeon/octeon-platform.c
-index f53c983..37313dd 100644
---- a/arch/mips/cavium-octeon/octeon-platform.c
-+++ b/arch/mips/cavium-octeon/octeon-platform.c
-@@ -785,7 +785,8 @@ int __init octeon_prune_device_tree(void)
- 		return -EINVAL;
- 	}
+diff --git a/kernel/bpf/arraymap.c b/kernel/bpf/arraymap.c
+index 508706d0c36..564a736275a 100644
+--- a/kernel/bpf/arraymap.c
++++ b/kernel/bpf/arraymap.c
+@@ -1044,6 +1044,7 @@ static void *prog_fd_array_get_ptr(struct bpf_map *map,
+ 		return prog;
  
--	if (OCTEON_IS_MODEL(OCTEON_CN52XX) || OCTEON_IS_MODEL(OCTEON_CN63XX))
-+	if (OCTEON_IS_MODEL(OCTEON_CN52XX) || OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+	    OCTEON_IS_MODEL(OCTEON_CN66XX))
- 		max_port = 2;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN56XX) || OCTEON_IS_MODEL(OCTEON_CN68XX))
- 		max_port = 1;
-@@ -831,6 +832,7 @@ int __init octeon_prune_device_tree(void)
- 	/* I2C */
- 	if (OCTEON_IS_MODEL(OCTEON_CN52XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+	    OCTEON_IS_MODEL(OCTEON_CN66XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN68XX) ||
- 	    OCTEON_IS_MODEL(OCTEON_CN56XX))
- 		max_port = 2;
-@@ -863,6 +865,7 @@ int __init octeon_prune_device_tree(void)
- 		max_port = 4;
- 	else if (OCTEON_IS_MODEL(OCTEON_CN52XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN63XX) ||
-+		 OCTEON_IS_MODEL(OCTEON_CN66XX) ||
- 		 OCTEON_IS_MODEL(OCTEON_CN56XX))
- 		max_port = 2;
- 	else
+ 	if (prog->type == BPF_PROG_TYPE_EXT ||
++	    (prog->type == BPF_PROG_TYPE_STRUCT_OPS && prog->aux->jits_use_priv_stack) ||
+ 	    !bpf_prog_map_compatible(map, prog)) {
+ 		bpf_prog_put(prog);
+ 		return ERR_PTR(-EINVAL);
+
 -- 
-2.47.0
+2.43.0
+
 
