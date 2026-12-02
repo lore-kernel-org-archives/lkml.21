@@ -1,47 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225500;
-	b=MxULvl4iIM9nDxDp0ux8fyXlwFMymMWYeki/FE8XVnTl4tXn1rJuF3vxq+qIkytJMY/T
-	 9ZTfNXXnMV5wdZY/F9ddcMGPG+57kjoyU+uZ2adR6nUovM62Dxl7IWR/6GYjC663zXYWf
-	 xLAplrllo6GpvcyPL3Dhs0/YUXSLTV+z9saPho+xX+IvTad4TnN3pRvlcKsf0A2zTwEkc
-	 KeYfTmtqpyHtSzWRftSygNbc5Blm/RyS1uBwOKMnzbLKz8H5xg342lArlPNTQbcHogLLG
-	 iH9rctKXmhPVKbhzLzXI55QuO6nwO+uTE3m/q2D/y2eZUDVzs7wi8lXX6SzdflmMHuQ==
+	t=1796225505;
+	b=emQOcjJMyoX6brnWLczJf0hISk02OId6wo7HTaG35NgYBdWLb5/oEFDe3++73MMHGOPg
+	 hcXBWSAxZ35GQ9WG8UfPBd5YB7w46x71dIJ3tOKm6STufiG6Lv2vV4lfESHEf0L0KN+CT
+	 3bOkFy0Isb0pDO/ya+J/4nnwy8pgWrf7fTz6JVK6MAfBnaxydodPUJs99pySWiilCHnsX
+	 qosmZbJ3F6gHrsCEeLG29XajVAdx3VYyVHVEoFOWX2UFF5xaNhDRykeQbmP9GNVzc0c3G
+	 3gvModKPBV3RXPT4SonLGrE/9npSkxtHCeqMkK26dlqGciwhZXyWa91xGXIeSzFTUqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225500;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ENIUhC217ytplc5Sa/fWo6OGslU03R+YScs6T8sySSU=;
-	b=hs1vplJHCzrhn+RWmIStyrFnCDS8pEAshYWA301TOUHTcJHb+jbEnyzjzTlJYe0yQbdJ
-	 tk/2gVpBge1s12Bt8vsShyTQtGlFIWmXMM1xLq3wwnJ+0w19bVUvubOWMzyx7kpKoqHhn
-	 8p+8+Jl9rH4CH+DLHYaV0z4r1/wDF3f1dX2GqdKQiNBECV8SyQzVIM71/1jMUlYHPXuhc
-	 jyrOnnIhFBgzpIhH86LSOEXeCM3gc8wJeuhUdpOIzLLRMScrXLozsiaHDGRnKcGKmL3V/
-	 XKbPQe63g1ItaWUn5lh0AsgcyP9A+lh3sg4tBP9jC4oU4wpJAzDQ6B1iN9cSmzdK1jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225505;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7rrPAWP0sgIaHVmJ4hUzkedx7p7lZSb7DEX5RQi0QhE=;
+	b=ct2YUIp/EWGvE1Jj2N1gY74+KLsFPu7j9EdZwH5W/EUzfbfi5cj1ZUbkVtpG3qM/Sf0w
+	 ncF5EDOKI6+IUzWqHnv/sf6Z0w16850z6Ei2rxuSZAiwTLpFDhkopTv9AZX6rzf8LlsPN
+	 Jxgq5+Y3GD8RWunE1NNWFM3Dd9BNZRzYAWyUzefsZD+oK0WO/sc/2RcI6Xvb1zkFCfA0U
+	 sx3fcKCswbxYPAYlUN7Kze1dKB9aonTLsVplyw2txGe1k+Uq3EMXiQFWRcn7tXt8jmw9w
+	 dJB6QlLfG4j5Kj1C4e9ioxjss0Fe3L1+P6esYfZ09oJxBzTANTHmHDsfxwpI4+AOvhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRI3Q8rE;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pZQVIcJT;
+	arc=none smtp.remote-ip=74.125.227.132
+Received: from mail-pj2-f4.google.com (mail-pj2-f4.google.com [74.125.227.132])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9F1A606A31A;
-	Wed,  2 Dec 2026 15:31:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64FA9606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:31:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64FA9606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JRI3Q8rE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F7761F00897;
-	Wed,  2 Dec 2026 15:31:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225500;
-	bh=ENIUhC217ytplc5Sa/fWo6OGslU03R+YScs6T8sySSU=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=JRI3Q8rEvnNNMfVMap+E8hfYVXOrOCbgTsZtvBYlQFqRKE9iZ8XpT8Gla7gbw8aWf
-	 IJTy0siYprdGKeimSm5xjCpxjiG/furlQrHmFlmMUkPitrmknxroR6k05Ty71PlZyb
-	 TTMN7AjGy2V8VM+/0/krSfd88Bkyl8B41p6kAFQLl5C6fsdaiI3eXWXDh4605z/+R/
-	 iPSSLBCK9wtTpxR21NDkqsxFPd210irUpGEucO+lNWtx0EqHy71CB6WKtjUhXbdWgf
-	 pBmyLk3xU0mr2rnebJMsAga4XSdeSK6KEu9WG3mt2HzGQiuraFp89PNDdMrmFGHuuX
-	 Zq8A9PZPi6SbQ==
-Message-ID: <d643f040-29e2-4ef9-865e-af1b9f5cf76b@kernel.org>
-Date: Wed, 2 Dec 2026 16:31:11 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=pZQVIcJT
+Received: by mail-pj2-f4.google.com with SMTP id d9443c01a7336-2f066a193bbso75971885ad.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:31:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796225505; x=1796830305; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7rrPAWP0sgIaHVmJ4hUzkedx7p7lZSb7DEX5RQi0QhE=;
+        b=pZQVIcJTrK2UWyJj1yeILFbbJ7TlN59eglVYJZcES/lKV65oc8fqSicNh/awM6+MYW
+         W2VBLEpMnyoz6X7rtI1uz1MHtXt2htDiw6N7I/VsHvBwbXDcWm/dLCJTbyT0QFmAcgZ9
+         glgTHlbNOxyR0xstfKSSh9RJjfCCLIk3Paixv3SLPVOb0j7meWx4tgq07L0ujcKTWUh3
+         3vehIg3nOmJUMOpfH7M3xinG4VwxbinFOX8uLxet1FGvHrZ3YlqaIW1i1xo+KP+NuGSi
+         nizksCy4Dxf6Cu0pDNA1015Xmd7D6opkPAAvrw9hpVPRwfeo5jDXIywU3ZtfGYsxqCvg
+         XpfQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796225505; x=1796830305;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7rrPAWP0sgIaHVmJ4hUzkedx7p7lZSb7DEX5RQi0QhE=;
+        b=LIwORh8ZIwTTl7BP7OmFkTRcO6Kfpn0Ts7s/RKYDSRbF98oq4plbKI5MzJ1bNtuxWj
+         PHm+FgA3qC1ltPK+Grn3AHRh+QJG/q4G0iqPCa2WC03+BWp2PfCGuJ3SSofhRJw7vZxm
+         DcUTryBffx11KB4T3t12g149cULQWupGW6NjF0QT3v2+qCiR0LR9h2JN3xEhGoLdEK+g
+         4YTuhJNS75CruaZ+2zPR/SN7EOOBn8jszGYUs2cZnEEjUeyR2jF9THJ1am3z+LrbyXUa
+         msAXV8dxT4BWcgAPK02CSb+ExIWp0PqYlCRBvAPFhphG3xc++QvOcBRktvtaBcOAbQXd
+         +gtw==
+X-Forwarded-Encrypted: i=1; AL+hErHMCU+821Lz3ZsjB0KTuts7wNSLe0/gRyJq8UxrtIUV24qX6LdZeS6+6Z0bkwrby3l3/XfdB3NNb1dohVk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5v/cLmUe/L/BPbADrLwlJLlIK1mUcJG1v9QZ2t+Y+tXSLqK8i
+	gG2jVZj8wydmdSc5xoTzAeUc3EW2IuGn77GY7ty5PsihOJb/mtobvbdY
+X-Gm-Gg: AZFdTZciSxZMruwx9O55PKVETglGumd19e3LOH7yQ97aXJczC1rAzy8npUzZndc9u4o
+	LDLRju02++gfucWgDj12NhjwUkfrukyFkXLSGmv8w8tJA8VLcmIEtxTIcsXdTf0kIETiGt/Hc3o
+	j5bILe7/cPddYMprXJO4dSC6UPYK6EJR4SzqDKtkKul7xskgpWig4ca5eP57p+ZAF5B+72FbVgF
+	AeZvzJe654d6/1TBFOJf+lDSv4vd16+XC/K8MIlC2TEJ05BDME57C1P1FQPwVDlNH9GBXWppsGY
+	SoZqABopW+J6KthUtouCZrxfqmffrpr80fV7yLsHE7P7XJUrwulEZRwwsHhBBtxn7i5/GZTCiou
+	SbTS9ZnDjLo24dOnms5caW/1kBBKsVmHlnPJ8du5McNY1ybRxb59fSFbzBnEjShzAfI/N047f+6
+	tr0yOL9S6YKjf4DElc58t4ETaWEwkiqxMt0RM4DwQrswLCqUsEISP6q3UfF/QXKpuyeLxhf8qWL
+	RZZx9lxRDtyqkdsN+zwVebh/cjWKypd6qOOUwSkIzBi9fAdn53f52KAkw7SBBSgWCy17X6v/yRW
+	xQtvyja3uAPh3q9BABwWsohL
+X-Received: by 2002:a17:903:98b:b0:2df:aed3:2ac0 with SMTP id d9443c01a7336-2f03f1cf5ccmr463440355ad.10.1796225504461;
+        Wed, 02 Dec 2026 07:31:44 -0800 (PST)
+Received: from xbp14 ([240e:46c:2000:2eef:b7d7:5fb0:82e0:7c14])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f18fcd93f4sm255925ad.59.2026.12.02.07.31.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:31:43 -0800 (PST)
+From: Jialin Wang <wjl.linux@gmail.com>
+To: david@kernel.org
+Cc: akpm@linux-foundation.org,
+	brendan.jackman@linux.dev,
+	hannes@cmpxchg.org,
+	khalid@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-mm@kvack.org,
+	mhocko@suse.com,
+	surenb@google.com,
+	vbabka@kernel.org,
+	wjl.linux@gmail.com,
+	ziy@nvidia.com
+Subject: Re: [PATCH] mm: compaction: skip DMA-pinned folios during isolation
+Date: Wed,  2 Dec 2026 23:31:15 +0800
+Message-ID: <20261202153115.273095-1-wjl.linux@gmail.com>
+X-Mailer: git-send-email 2.56.0
+In-Reply-To: <5cda167e-4e2b-4267-b6df-a85242684de7@kernel.org>
+References: <5cda167e-4e2b-4267-b6df-a85242684de7@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,140 +106,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 14/32] mm/huge_memory: split huge zero PMDs on unshare
- faults
-To: "Gregory Price (Meta)" <gourry@gourry.net>
-Cc: Hugh Dickins <hughd@google.com>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>,
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>,
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Ying Huang <ying.huang@linux.alibaba.com>,
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-cxl@vger.kernel.org, linux-rt-devel@lists.linux.dev,
- SJ Park <sj@kernel.org>, Chris Mason <mason@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-14-f66094116801@kernel.org>
- <179613309561.412063.10046964756705914254.b4-reply@b4>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <179613309561.412063.10046964756705914254.b4-reply@b4>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 14:51, Gregory Price (Meta) wrote:
-> On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
->> FAULT_FLAG_UNSHARE breaks COW without making the mapping writable.
->> Unlike FAULT_FLAG_WRITE, it must leave write protection in place so
->> that a later write still faults.
->>
->> A read-only long-term pin can trigger an unshare fault on a huge zero
->> PMD. do_huge_zero_wp_pmd() treats it as a write fault: it marks the
->> replacement THP dirty, makes it writable if the VMA allows writes, and
->> drops any UFFD write protection.
->>
->> Consequently, a later write no longer faults, which, for example,
->> bypasses UFFD write protection.
->>
->> Let's fix it by returning VM_FAULT_FALLBACK for unshare faults, so the
->> caller splits the PMD. The PTE fault path already handles unsharing
->> while keeping the mapping read-only and preserving UFFD write protection
->> and soft-dirty state.
->>
->> This has low urgency, as it requires a read-only long-term pin of a huge
->> zero PMD. No need to CC stable.
->>
->> Fixes: 1ced09e0331f ("mm: allocate THP on hugezeropage wp-fault")
->> Reported-by: Chris Mason <mason@kernel.org>
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
-> 
-> I continue to think UFFD is the un-gift that keeps on un-giving :[
+On 2026-12-01 18:48 +0100, David Hildenbrand (Arm) wrote:
+> On 12/1/26 16:46, Jialin Wang wrote:
+> > Migration fails while a folio is pinned, so isolating it during compaction
+> > wastes CPU. Currently, isolate_migratepages_block() only checks for extra
+> > references when folio_mapping() is NULL (anonymous folios not in the
+> > swapcache). Folios with a mapping are not checked, including:
+> >
+> > - shmem folios allocated by cudaHostAlloc() via
+> >   mmap(MAP_SHARED | MAP_ANONYMOUS) and pinned by the NVIDIA driver
+> >   with FOLL_PIN | FOLL_LONGTERM;
+> > - shmem/memfd folios pinned by VFIO with FOLL_PIN | FOLL_LONGTERM [1];
+> > - other folios that can be long-term DMA-pinned, such as swapcache
+> >   folios, ramfs folios, and file-backed folios pinned read-only
+> >   (without FOLL_WRITE).
+> >
+> > During direct compaction and kcompactd runs, compaction repeatedly
+> > isolates these pinned folios, unmaps them via rmap, flushes TLBs, fails
+> > migration, and restores the mappings. On GPU hosts with lots of pinned
+> > memory and heavy high-order allocations, this makes direct compaction
+> > very slow and keeps kcompactd at 100% CPU for long periods.
+> >
+> > Skip these folios early in isolate_migratepages_block(). To avoid
+> > hurting other workloads:
+> >
+> > - Do not change cc->alloc_contig (such as CMA and virtio-mem).
+> > - Only target FOLL_PIN, not every extra reference (such as FOLL_GET or
+> >   short-lived pagecache references). Checking for any extra refcount
+> >   could skip normal pagecache folios during read(), or folios with extra
+> >   references that can still migrate (such as AIO ring folios).
+> > - Add a helper folio_likely_dma_pinned() instead of calling
+> >   folio_maybe_dma_pinned() directly. For folios without _pincount, it
+> >   uses folio_expected_ref_count() so a folio mapped many times (around
+> >   GUP_PIN_COUNTING_BIAS, i.e., 1024) is not always treated as pinned.
+> > - Check folio_is_longterm_pinnable() so we do not skip folios in areas
+> >   where long-term pinning is not allowed (such as ZONE_MOVABLE and
+> >   MIGRATE_CMA). Any pin there must be short-term.
+> >
+> > Also move the !folio_test_lru() check right after
+> > folio_get_nontail_page(). It makes sure folio_mapping(),
+> > folio_likely_dma_pinned() (which may call folio_expected_ref_count()),
+> > and the anonymous refcount check only run on LRU folios. If a page is
+> > freed and reused as a non-LRU or typed page, we will not inspect its
+> > non-LRU fields or risk hitting folio_expected_ref_count()'s
+> > WARN_ON_ONCE().
+> >
+> > Benchmark results (8GB VM, 4 vCPUs, 5120MB of 4KB shmem pages pinned with
+> > FOLL_PIN | FOLL_LONGTERM, 50 x 2MB GFP_TRANSHUGE allocations per trial,
+> > with fragments memory, mean over 3 trials) [2]:
+>
+> But what about short-term pins that are long gone until you actually try migrating?
 
+Hi David,
 
-You're not alone brother ... :)
+Good point. Right now we have no way to tell short-term and long-term
+pins apart on a folio, since FOLL_LONGTERM is not tracked after pinning.
+So a short-term pinned folio would also be skipped here.
 
+I think skipping a folio that is DMA-pinned at isolation time is still a
+reasonable trade-off for regular compaction:
 
--- 
-Cheers,
+1. Regular compaction (direct compaction and kcompactd) is best-effort.
+   It mostly runs in MIGRATE_ASYNC or MIGRATE_SYNC_LIGHT mode with
+   ignore_skip_hint = false, and already skips some migratable folios
+   (such as writeback or dirty folios under ISOLATE_ASYNC_MIGRATE) to
+   avoid wasted work. Also, the existing anonymous folio check right
+   below already skips on any extra refcount, including short-term pins.
 
-David
+2. Unlike writeback (where MIGRATE_SYNC can wait in
+   folio_wait_writeback()), migrate_pages() does not wait for FOLL_PIN;
+   it only retries in a tight loop. Looking at the possible cases for a
+   pinned folio:
+   - If the pin lasts a long time (e.g., long-term pins or slower I/O),
+     skipping it is clearly better than isolating, unmapping, failing
+     all retries, and remapping.
+   - If the pin is short but happens very often on the same folio,
+     skipping it is also reasonable because migration is still likely to
+     fail.
+   - If the pin is short and rare, compaction is unlikely to hit it
+     often. Even if it gets skipped once, the pin will likely be gone
+     on the next scan, and compaction can just move on to other blocks.
+
+Your question also made me realize I should probably limit this check to
+(mode & ISOLATE_ASYNC_MIGRATE) (i.e., cc->mode != MIGRATE_SYNC), just
+like the writeback check below. That way, direct compaction and
+kcompactd still get the benefit, while full MIGRATE_SYNC compaction
+(such as /proc/sys/vm/compact_memory) will still try to migrate
+short-term pinned folios.
+
+What do you think? Would adding (mode & ISOLATE_ASYNC_MIGRATE) (or
+further limiting this to shmem/swapbacked folios) address your concern?
+
+--
+Best regards,
+Jialin
