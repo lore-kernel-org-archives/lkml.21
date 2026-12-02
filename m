@@ -1,129 +1,188 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.186.91
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796222632;
-	b=UXBpcre9kB42CHvbzwsKGdd1GaRne2CRVW3p7d0izJ7JgCgk6cWXr9ygDGAZ8MVX0xw/
-	 ajrUTvu7UTzcsEO/3bgPG/mbpIHMVN3oZPEhxEEntxBgb5NkTbbsGYSQbGYUmLk3E1GWi
-	 0RCJ/SD071Dgff+N1yD7mrfaAsQlDq/ItRSfoBU6QEhRyDotogM1aJjJf4hQmIqZ7GKuH
-	 zIscjRrmb8jN2hANtOMY7qY+Y1EMCgUppZ30H2GnXdrM5aP4f7V/MRdlaZaXJFeU4+ogO
-	 KVMpyBH90LuWwAlQwR1d9z6VKS+Q4NroUmcmzXFIFOnNHeQu10SLHXvSUae5+RX48/Q==
+	t=1796222645;
+	b=HCyXV8JfPS5zgOAxfwHZAuC6PFe6JdB8nj/0uegCpmvvxUkBicYby1cJSe7vYKD3xQy3
+	 ZwaMq2VhAI9L3DFM0nfXg0Ce/Myy+bdV0VHO3ZoBS0wrQCo6t+IOs3EV0tKwAczavIl1p
+	 imRBG/fh4ZWlUudQBramRtZGvAslQUXO3GycQnlM8Xsuct8j19awoSIJvuVtWHsfF6JCR
+	 rvLdsu9Fm7KCfqtyrJB6mI3P7tloiMiCse0P/Nle/t4zqW4Zg8e2dd77b2xVnmthkXNEE
+	 +umIbbqGe+QFknkjTB14K/8tfeF7wk2v2d6pTIW/ioOitDGYqkz4g2H3MrWxSBiaKzg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222632;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222645;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:X-SEPP-Suspect:Received:Received:Received:Received:Received:
+	 Received:X-MS-Exchange-Authentication-Results:Received-SPF:Received:
+	 Received:Authentication-Results-Original:Received:Received:Date:From:
+	 To:CC:Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-CodeTwo-MessageID:
+	 X-CodeTwoProcessed:X-EOPAttributedMessage:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-Microsoft-Antispam-Untrusted:
+	 X-Microsoft-Antispam-Message-Info-Original:
+	 X-Forefront-Antispam-Report-Untrusted:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-SEPP-CCCVersion:
+	 X-MS-Exchange-SkipListedInternetSender:
+	 X-MS-Exchange-ExternalOriginalInternetSender:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	 X-SM-ruleversion:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
 	 X-MS-Exchange-CrossTenant-Id:
 	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
 	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
 	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=E48r38vGXCYEgE4gFR19t/IVxtKdbsdXYzX0aLhX26A=;
-	b=PDK3K4M3sFKgfiUm2tcJdA7s52V75frJoNMf7lODnQ809Qzs9eOItyNYyfkynTT0VRHs
-	 FY7kFpiZJWe6JqSFSIyG/SzMH/V52wWgjTQTfiEIoF+e04dDQ5NJgXr38uY6dhylRmbl7
-	 HwW2LD9yyeK8rF5MYSaTc6yotWZfWhxaZP0epVaIf+XcTPN35XJMQ5puUwZpmEQIXlEaq
-	 VkZ7qQm2Wgx99SzuOsKo/hWd4CO74+iJzKlQ1aGo9ss+9tfpZoAU78+onHU9SVsGBU/QB
-	 clXnRNbLKTGNgeJhy/94Pq1vpcmV3URNUJ1WEHgwSBe+2KsWvXb6M4sSowkWTLfY7OA==
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=suo6PtGWMG2cz+1qXDMSr4zpXWO/UyU2LCYn7mQgG5g=;
+	b=LlNRUXuQb+nN08QoIB4C2+0/duHCDkiR0btnE3r2lnLGxofzxz7Ziu4XHoFi1wbhTAya
+	 loHLCa2GRX0TBGfTJ0/7sNnUsOom514IfIdxU23f5hAfd/rV6LXkmkqYtqECKJscgdXBL
+	 Tci5uT3brNULGX+L/BOStrBJsBleJKQ/sO/1j3PDY0nEpC2w9JPWLSJW6WWeqMMW7HPVh
+	 hcb/MUZ6X+nOwROTUeu5CGEU0oDImfgVj4LdS8kmgoY6Zozr56ZoJbS3LFXdVhtSx6kUz
+	 QLB71FYgssamEnQ5/NWXkb/vO39oZWOiOYF2BWP3gP7iKM7/yqE+7P7fO3It6YRrgxg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=SD+1a8gG;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Hktz92wD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.154.28
-Received: from mx0b-0002e601.pphosted.com (mx0b-0002e601.pphosted.com [148.163.154.28])
+	dmarc=pass header.from=duagon.com;
+	spf=pass smtp.mailfrom=duagon.com;
+	dkim=pass header.d=duagon.com header.i=@duagon.com header.a=rsa-sha256 header.s=selector1 header.b=S5Yk5eXS;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.186.91
+Received: from ZRAP278CU002.outbound.protection.outlook.com (mail-switzerlandnorthazon11020091.outbound.protection.outlook.com [52.101.186.91])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B0A5606A32F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:43:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B0A5606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FF84606A31A;
+	Wed,  2 Dec 2026 14:44:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FF84606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=duagon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=duagon.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=SD+1a8gG;
-	dkim=pass (1024-bit key) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=Hktz92wD
-Received: from pps.filterd (m0374956.ppops.net [127.0.0.1])
-	by mx0b-0002e601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ESICP2930671;
-	Wed, 2 Dec 2026 08:43:35 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=E48r38vGXCYEgE4gFR19t/IVxtKdbsdXYzX0aLhX2
-	6A=; b=SD+1a8gG7pgICCs5V8pEwmahpkvfKkzZBFe+kP3Em3mZcINUflGan+dNQ
-	6+oHOgGj+A6lzE9SIfk9FF3m0MlM2RDwLBRgn0m2UIFEoacDkl71C2j5bvHdjN03
-	M8V9nSNHaR3jiUQwG6d6qoVo2vviyT0xXrCW0CLpTenKH0P5j+x1oVTQ8NLhrniD
-	49ry6Vx9O5FeLJ9GAjGQHfgKh+dcdO2NxLiNEfpsY8DcKMbnsjAnnAOguz1hsoBk
-	FOokCDQwftvLwPlY6qGRz2qV7aEK0lsUIE8SN3G/OJxD4Ttb/T+6U3JRcuB4wq0R
-	QpB2+xtWD5wDOpNYZ/GoJ9MrjwGgg==
-Received: from bn8pr05cu002.outbound.protection.outlook.com (mail-eastus2azon11011035.outbound.protection.outlook.com [52.101.57.35])
-	by mx0b-0002e601.pphosted.com (PPS) with ESMTPS id 4jamr4rar2-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 08:43:35 -0600 (CST)
+	dkim=pass (1024-bit key, unprotected) header.d=duagon.com header.i=@duagon.com header.a=rsa-sha256 header.s=selector1 header.b=S5Yk5eXS
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=f2l7egyT9L01OSSH3M0HMtLu1fZWHfFZAe0cQyGLxHXZKZKWkHtRttyT7OcgZTRN9Xz0sUVKWGUCgbJSPyKN65eoPB/W/bTJSjePbpdcXxZMwm4Tn2iexu12KnLwg6afT4aRK4aTGoarofuLOZVXYxUvSVH9bTHyppWEibXD0ahu7qaf4CDxuCkhYSL4AhimqeYbsFeIjYDz6mFtuFGzDqed8XIIIOCu2C45kOyqP1wCfW6fT5JZXhipXB6318JEyY4rxzc2L1ivSR/qPVvqqyRxk37iiU5xFSDJwrAaa6D02ZbPRdnvVedI26lM2XMjKXxxXfRRKFOo9Wur9b0VOQ==
+ b=dOhGD7Wq7xYdlJ0g11jNbasUDMqOgOJN7Boc7gs69h90SymmHzUtDMjtXpV7Ru+KosVx089RjekEqUR6+E8gKe+5I9l593Oa8gV+luhxIvOlGPjUMAAjW4gbE7MvGsZqCwj9f9utb3ejKQ0bg+njv9GcgGNmMLWOVIRi5BTO9OJXHP3uoSGRvdCOGyH2EtXRkImOY4P0gUlkl86bzX41xHZPSevGoNAQeDbi6jFZUBWnM+80yN3+lVN4QfWtA3Ao8HChcE5eASFqa3LKJhSXHWhuDNgYjFiCa0sSrPF5aU7o6cux9lt5tv4LIBrtsmshWQQ6e5IWQqPG6dk9CQChWw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=E48r38vGXCYEgE4gFR19t/IVxtKdbsdXYzX0aLhX26A=;
- b=vXzg+F1ufNdueD3hYMzpP9nuDPJouTx6huXXeKaYXv99EzQR57rYJ8H+0OkW+ddnPRwirH0GzCGyfBta+jLUqEOqTSVqr5tUF5qorY2NSQnp9KK87t3j8pOAeIb9K9wg6zlS/cxUzDx3UzF41XMqd2fE/ekamETd4BCedJaSFoQUoP9/X4XuWRTgl2PrWCcK8wVeFXEYOhqHiV0fCMflKcXJj3RIteK5plEPs6SPjeh8l8lqMLp9W29304MK7h2KnAqsKs4wRuJ14j5fUSSjb6YeoLxdJsAabIfwtwEJ/QKUJH+NjBrk7bJ2ppmilnBDkc6H8GDHbDS9p5B6cQF7Iw==
+ bh=suo6PtGWMG2cz+1qXDMSr4zpXWO/UyU2LCYn7mQgG5g=;
+ b=iwoMBoT0tKGwEuYga9ZLLlcs+NzQ413etl5Oc4KsyEmsJ8XdRspc5gPqgOkPfIyGEraU5zMJN/OMNPiP+WiDHEmiWaDjGxkwoB4uCVonCVAVU307gXK/rQcf2C1vwT+v+UB8/NX+WwRsGN4C2KAsNhIPQOVUuUErV1aoJ9Y7G7XlmHQqC9A6i2IwngKCEuw3FaDyVaV+R+sLQqYfIsSBSbhDYPL0s6vUoejnKmdaNeu54/HSgz7GQXGLxqPcJ0O4/DthuCkE7RyEpRN4FZfWNCXqSC4lCG0lPLnmhZXHFt1T+dzK0cXG1QAPKy54NDgoxD+bLMp+VRq5M+ChhQJi4A==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.195) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
+ 40.93.85.16) smtp.rcpttodomain=davemloft.net smtp.mailfrom=duagon.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=duagon.com;
  dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=duagon.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=E48r38vGXCYEgE4gFR19t/IVxtKdbsdXYzX0aLhX26A=;
- b=Hktz92wDVSZn2loDX7FO73Nw7h062U7ShNBiKWuPSTWdhtqt7qTycGa4QZLZNee1zhlizwLj8XuWkeu4auiNKLWIeYx+ti55sEWBskYIKH96aexZs42jk8Tky1RGxGz89BXgJGV7N/T9DcsYlTw122a3A8SEbXYvBzQJO0MlP6Q=
-Received: from BL1PR13CA0107.namprd13.prod.outlook.com (2603:10b6:208:2b9::22)
- by PH0PR10MB4696.namprd10.prod.outlook.com (2603:10b6:510:3d::22) with
+ bh=suo6PtGWMG2cz+1qXDMSr4zpXWO/UyU2LCYn7mQgG5g=;
+ b=S5Yk5eXSjPvk+ZYU7Z/dqXMEloFwRzZEroHz1nbk1gpkL8jsZlY0caWWWHhbeJR90Q+U/o/7tv6tRwtGs1VlqkFzInUT24fBHAGwnv1O7OWLaYGahl9KYwCTyqPNn+PZZN9F0aCn7gifaduNtDWNzW9nnqy7HRrF9Uh8wn+CSY0=
+Received: from PR3P193CA0011.EURP193.PROD.OUTLOOK.COM (2603:10a6:102:50::16)
+ by ZR0P278MB0122.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:18::14) with
  Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 14:43:31 +0000
-Received: from IA0PEPF00000038.namprd03.prod.outlook.com
- (2603:10b6:208:2b9:cafe::67) by BL1PR13CA0107.outlook.office365.com
- (2603:10b6:208:2b9::22) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
- Dec 2026 14:43:30 +0000
+ 2026 14:43:57 +0000
+Received: from MI3PEPF00008483.eurprd02.prod.outlook.com
+ (2603:10a6:102:50:cafe::3d) by PR3P193CA0011.outlook.office365.com
+ (2603:10a6:102:50::16) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
+ Dec 2026 14:43:56 +0000
 X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.195) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.195; helo=lewvzet201.ext.ti.com; pr=C
-Received: from lewvzet201.ext.ti.com (198.47.23.195) by
- IA0PEPF00000038.mail.protection.outlook.com (10.167.249.69) with Microsoft
+ is 40.93.85.16) smtp.mailfrom=duagon.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=duagon.com;
+Received-SPF: Pass (protection.outlook.com: domain of duagon.com designates
+ 40.93.85.16 as permitted sender) receiver=protection.outlook.com;
+ client-ip=40.93.85.16; helo=ZRAP278CU002.outbound.protection.outlook.com;
+ pr=C
+Received: from hz-deliver01.de.seppmail.cloud (2a01:4f8:a0:13df::219) by
+ MI3PEPF00008483.mail.protection.outlook.com (2603:10a6:298:1::6a) with
+ Microsoft SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:43:54 +0000
+Received: from hz-glue05.de.seppmail.cloud (unknown [10.11.0.47])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by hz-deliver01.de.seppmail.cloud (Postfix) with ESMTPS id 4jfgVt4FDvz4vVH;
+	Wed,  2 Dec 2026 15:43:50 +0100 (CET)
+Received: from hz-glue05.de.seppmail.cloud (unknown [172.18.0.6])
+	by hz-glue05.de.seppmail.cloud (Postfix) with SMTP id 4jfgVt3rz3z1yFn;
+	Wed,  2 Dec 2026 15:43:50 +0100 (CET)
+X-SEPP-Suspect: 99f19e66d19e4ded8e7cf6688912579b
+Received: from hz-scan07.de.seppmail.cloud (unknown [10.11.0.49])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits))
+	(No client certificate requested)
+	by hz-glue01.de.seppmail.cloud (Postfix) with ESMTPS id 4jfgVt2nrfz236B;
+	Wed,  2 Dec 2026 15:43:50 +0100 (CET)
+Received: from hz-scan07 (localhost [127.0.0.1])
+	by hz-scan07.de.seppmail.cloud (Postfix) with SMTP id 4jfgVt1v1RzmtD;
+	Wed, 02 Dec 2026 15:43:50 +0100 (CET)
+Received: from hz-m365gate03.de.seppmail.cloud (unknown [10.11.0.36])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by hz-scan07.de.seppmail.cloud (Postfix) with ESMTPS;
+	Wed, 02 Dec 2026 15:43:48 +0100 (CET)
+Received: from ZRAP278CU002.outbound.protection.outlook.com (mail-switzerlandnorthazlp17010016.outbound.protection.outlook.com [40.93.85.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature RSA-PSS (4096 bits) server-digest SHA256
+	 client-signature RSA-PSS (2048 bits) client-digest SHA256)
+	(Client CN "mail.protection.outlook.com", Issuer "DigiCert SHA2 Secure Server CA" (not verified))
+	by hz-m365gate03.de.seppmail.cloud (Postfix) with ESMTPS id 4jfgVp6wz1z21Qt;
+	Wed,  2 Dec 2026 15:43:46 +0100 (CET)
+Received: from LO4P123CA0125.GBRP123.PROD.OUTLOOK.COM (2603:10a6:600:192::22)
+ by ZR5P278MB1810.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:af::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:43:42 +0000
+Received: from AM7PEPF00000056.EURPRD83.prod.outlook.com
+ (2603:10a6:600:192:cafe::1) by LO4P123CA0125.outlook.office365.com
+ (2603:10a6:600:192::22) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 14:43:42 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 20.79.220.33) smtp.mailfrom=duagon.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=duagon.com;
+Received-SPF: Pass (protection.outlook.com: domain of duagon.com designates
+ 20.79.220.33 as permitted sender) receiver=protection.outlook.com;
+ client-ip=20.79.220.33; helo=de1-emailsignatures-cloud.codetwo.com; pr=C
+Received: from de1-emailsignatures-cloud.codetwo.com (20.79.220.33) by
+ AM7PEPF00000056.mail.protection.outlook.com (10.167.242.42) with Microsoft
  SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 14:43:29 +0000
-Received: from DLEE202.ent.ti.com (157.170.170.77) by lewvzet201.ext.ti.com
- (10.4.14.104) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 08:43:01 -0600
-Received: from DLEE213.ent.ti.com (157.170.170.116) by DLEE202.ent.ti.com
- (157.170.170.77) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 08:43:01 -0600
-Received: from lelvem-mr06.itg.ti.com (10.180.75.8) by DLEE213.ent.ti.com
- (157.170.170.116) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 2 Dec 2026 08:43:01 -0600
-Received: from [10.24.50.209] (uda0490799.dhcp.ti.com [10.24.50.209])
-	by lelvem-mr06.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2EgwxM654551;
-	Wed, 2 Dec 2026 08:42:59 -0600
-Message-ID: <8336078a-4214-44a5-b576-7ee274afe87d@ti.com>
-Date: Wed, 2 Dec 2026 20:12:57 +0530
+ 15.21.662.0 via Frontend Transport; Wed, 2 Dec 2026 14:43:41 +0000
+Received: from ZRAP278CU002.outbound.protection.outlook.com (40.93.85.20) by de1-emailsignatures-cloud.codetwo.com with CodeTwo SMTP Server (TLS12) via SMTP; Wed, 02 Dec 2026 14:43:41 +0000
+Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
+ signed) header.d=none;dmarc=none action=none header.from=duagon.com;
+Received: from ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:34::6) by
+ ZR5P278MB008323.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:100::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:43:38 +0000
+Received: from ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::30b2:3be9:48ab:c354]) by ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM
+ ([fe80::30b2:3be9:48ab:c354%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 14:43:37 +0000
+Date: Wed, 2 Dec 2026 15:43:24 +0100
+From: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>
+To: Andrew Lunn <andrew@lunn.ch>
+CC: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
+	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+	linux-kernel@vger.kernel.org,
+	Filip Jensen <dev-Felipe.Jensen@duagon.com>
+Subject: Re: [RFC net-next 1/2] net: ethernet: add MEN Z87 driver
+Message-ID: <axAujKD53Aqv1u96@MNI-190>
+References: <20261201154009.83819-1-dev-josejavier.rodriguez@duagon.com>
+ <20261201154009.83819-2-dev-josejavier.rodriguez@duagon.com>
+ <0ea1ef07-4296-4ca9-b963-996e514f03c1@lunn.ch>
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <0ea1ef07-4296-4ca9-b963-996e514f03c1@lunn.ch>
+X-ClientProxiedBy: PAZP264CA0189.FRAP264.PROD.OUTLOOK.COM
+ (2603:10a6:102:236::25) To ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM
+ (2603:10a6:910:34::6)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,145 +192,595 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 21/22] firmware: ti: ti_sci_rm: Move rm ops into its
- own file
-To: Beleswar Padhi <b-padhi@ti.com>, <nm@ti.com>, <kristo@kernel.org>,
-        <ssantosh@kernel.org>, <afd@ti.com>, <vigneshr@ti.com>,
-        <u-kumar1@ti.com>
-CC: <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-        Praneeth Bajjuri <praneeth@ti.com>
-References: <20261029181147.266771-1-b-padhi@ti.com>
- <20261029181147.266771-22-b-padhi@ti.com>
-Content-Language: en-US
-From: Sebin Francis <sebin.francis@ti.com>
-In-Reply-To: <20261029181147.266771-22-b-padhi@ti.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: IA0PEPF00000038:EE_|PH0PR10MB4696:EE_
-X-MS-Office365-Filtering-Correlation-Id: a271982e-07cb-4e11-d3a3-08df5082a1c7
+X-MS-TrafficTypeDiagnostic:
+	ZR0P278MB0523:EE_|ZR5P278MB008323:EE_|AM7PEPF00000056:EE_|ZR5P278MB1810:EE_|MI3PEPF00008483:EE_|ZR0P278MB0122:EE_
+X-MS-Office365-Filtering-Correlation-Id: 58b12aae-301c-4bee-c109-08df5082b072
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|366016|376014|52116014|23010399003|1800799024|5023799004|11063799006|4143699003|6133799003|261009223027099003|3023799007|22082099003|18002099003|56012099006|10067099003|261021121427099003|261021123027099003|261102123227099003|261102130727099003|261022075727099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003|38350700014;
+X-Microsoft-Antispam-Message-Info-Original:
+ uOGzIKHGQiTeVQmo0ENXEgcsO2iQj6oSBuL6r15AOnMMJ1AfyBMtYWUQb6wLkurJeYWe6czu58dfx+oRFtNkuTqXcsJpmwI9JXq1ZcwBTmfFqWq3nVEVUz7eBtk6j0sQStmyTOXTJhwRA0elpAWw5svThRCISP4NjbU7vSEnLw+MsARewG1xILwaSv82g4S56ydJzgE3YwoYb5dJLZlTa1hE/kuDQZFK6M6j4QIljvFwfrym6tIUfY1TSieB42vIaimdQ/ZcQ8BtgUPLk025POW0OgDijcpzhsXQO6qDZHVm0vQ/RDASbpXAK45jwIpo61uS0qcll+weuzo27V5WOPpyhlmlGC1q7F6mX/y4QB00EhLhdXj6844e8026NjjhZkpmYneKjRM1z+dzwGtbYDjcxTOucpmSw2HVzPRYvWqaHOSJAgZR4/Y0OAQY9xZu1gBWTj3PNfHIvlt7ACcu0AiSbLxsTKc4DvwzwU+kq91q6Q5BIImg1YK3c9k+eHuwP7sbBfb8tijh/XJ+pxdx7S0lcOxZwbgthTE5DyVjnGGFJHH0Ie327BA8ikKNbGm/fAEsFwFjyNuyzjkFYhLFXG4oenoqEj0/cgM55i24oVIL/XqDjpXMcVYrBlof+QqzDXsu9+Zw5jrqGYPpm9Knybj3fOFWsBWMbYzkWCsFeQZQJZf3MOlIRy5zU6nNDZjbsNUGt/L/b/aGW1fzLgiRafjivoL+Hs43fbNib+jDtIw=
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZR0P278MB0523.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(52116014)(23010399003)(1800799024)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(3023799007)(22082099003)(18002099003)(56012099006)(10067099003)(261021121427099003)(261021123027099003)(261102123227099003)(261102130727099003)(261022075727099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003)(38350700014);DIR:OUT;SFP:1102;
+X-Exchange-RoutingPolicyChecked: WhPzEEHS0cOTWAbpeprK8p6ZfbMEaS+zTpqQIsKbLXyr5XJkkTaum71CKWXdouPkoZclikOPJ+hX8pd/LIY/0aA1sn/4kxCxBBf+XLCizjgOR5LDvjRSGweNOK6oiCmLeXtkgMU5TSe5B45j+O85ltT7yAs8IOUgGpllG53Lgx9NL42XCb5RnzDkb65KAL1e4DVNcy7aCyjQQlde2+f1NRAFtyVqohTC0OjAkZ92Ao0Cp+DF/iJWUEGBcoaV6fzCwL0ceZKtevQ4WNkwqgIefzHDEL5kHcIRIEbajJyZERNy/P1bl9vmffs24rXQzWrShJHLXto2HGTZpEl4f5HuZA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR5P278MB008323
+X-CodeTwo-MessageID: b6378450-f835-4d0d-a0a1-5ac61c653f2c.20261202144341@de1-emailsignatures-cloud.codetwo.com
+X-CodeTwoProcessed: true
+X-EOPAttributedMessage: 1
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ AM7PEPF00000056.EURPRD83.prod.outlook.com
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+ 05cce932-7797-4523-afdf-08df5082a61f
+X-Microsoft-Antispam-Untrusted:
+ BCL:0;ARA:13230040|14060799003|82310400026|35042699022|376014|36860700016|1800799024|23010399003|5023799004|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|3023799007|56012099006|10067099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|261102130727099003|261028144727099003|261102123227099003|261026140227099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info-Original:
+ gb4CPLfRqaI9CIW0CLAxblhN1nFb45m8WsOA+EPDwmiUxY1MDHjeHk37T5JdfKL2f9g9ZwTqbfJz3eTHGNEL9MlO+uwfJjiyNFdgW3uDromsuxw3s66MrOy7U+2NLItSS9C1/Usy3X/G6plp2qXCh1YnwZAZ94e2cEHbJUgg3KPN00WkClXNwgFxN4ERVSBuKNe0nfEIU1ZPtDjVp/9Zs7/BXMrHI5FwDMSc9SLU1OkryPb5S4WNMElKauAQq3sBTe7/ayNm3Igwx+BQ/RuKsTHroTlhOtgDDfz+uWcx+cp9K18PKlBitKN1mE6H47Tx3Tsm7UveLBoPsI3uQI8C9j2vOqR+saFFxZrTv8z7wlBaRgL5B6Qtbs8lrsF6mdp3SQ2HYVsnV8S6q5RqeWt/AtKPvhKj6CJfravYrXFr6Q2k3mWBN82xr/yCIGPXhsk98+KlhEaCfSLthxaz0aiN4WT9UhCb6QA+KdOoZ4jbP6VA+QhnulEZDFwFWQrIZ7P0USx5Wa5mcimFVGnjkOrQcOK7QWm8Y4rtedQ3LLJF9DlEIHzc0QV+HXV7pQ7r9E+VQY5O89COULEYGsobZydV+anxRYqBFYVD8EmzAI1e9oTNzxnFBZqcEmuXQeZGH8UGqWj/7pdlfICUa+QXFYeo1OUR7X6QpLRgbXixoKZLTX+TqXvXI1g+1OS+5teM8MR96XIxgxiK3HijCOLJd7LP3w==
+X-Forefront-Antispam-Report-Untrusted:
+ CIP:20.79.220.33;CTRY:DE;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:de1-emailsignatures-cloud.codetwo.com;PTR:de1-emailsignatures-cloud.codetwo.com;CAT:NONE;SFS:(13230040)(14060799003)(82310400026)(35042699022)(376014)(36860700016)(1800799024)(23010399003)(5023799004)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(3023799007)(56012099006)(10067099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(261102130727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR5P278MB1810
+X-SEPP-CCCVersion: 2026-11-17T09:39:28+01:00 93ee4c03
+X-MS-Exchange-SkipListedInternetSender:
+ ip=[40.93.85.16];domain=ZRAP278CU002.outbound.protection.outlook.com
+X-MS-Exchange-ExternalOriginalInternetSender:
+ ip=[40.93.85.16];domain=ZRAP278CU002.outbound.protection.outlook.com
+X-MS-Exchange-Transport-CrossTenantHeadersStripped:
+ MI3PEPF00008483.eurprd02.prod.outlook.com
+X-MS-PublicTrafficType: Email
+X-MS-Office365-Filtering-Correlation-Id-Prvs:
+	291a9175-d631-40e8-3a74-08df5082a8e1
+X-SM-ruleversion: 2.1.0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|1800799024|376014|36860700016|4143699003|18002099003|6133799003|261009223027099003|3023799007|13003099007|22082099003|56012099006|10067099003|261021123027099003|261026121527099003|261102123227099003|261021121427099003|261028144727099003|261022113327099003|261022105027099003|261026140227099003;
+	BCL:0;ARA:13230040|36860700016|1800799024|35042699022|376014|23010399003|82310400026|10070799003|5063699009|56012099006|261022075727099003|261102130727099003|261021121427099003|261102123227099003|261021123027099003|261026140227099003|261022105027099003|261026121527099003|261028144727099003|10067099003|261009223027099003|18002099003|22082099003|5023799004|11063799006|4143699003|6133799003|3023799007;
 X-Microsoft-Antispam-Message-Info:
-	W8OjrVZ1OUfmTcSwKL+0JPm6Vl3NREYNxt1KRrMHys7EsQtsq7oI1V5xT1fHD+jEgf5HO/qon/3yxKSiXvau6Zrf7Gn52bNJbxzAMluKsp8jzNYnvdjBNBkN8BFgj06qPI4UnhjZrKckq3QEvKvZh7FSu5WWwdIoYniMix7HeoYaIX83IylILeTqf026TZhSLm2pUrVDmJYaomSTBHF/Pzo+3VTxeivminjPrIeUvk6jZFp/CGY/tUojEOqnHWmLAvONmCPmNkj4dSuAu/81Ud9BPdJKKvfohMwmkb6I7+lNsRB4QjvWOea8ZvTTmm++YgQjHTooiN3oSBlHzUpKYqUuxn2g90NblW766WGPIOo05os7BGM57eUmk3ItWus+UoyAyz+ty7dMeisKpQsXAwL5cW2MPzKUKFPcH/gj1dxMS07OfAoeC98TnLuR1uAOQu6MAMS7DfciCb60yKEUUWbVKi0FAwZotRidrT7nZrtJ/7iI1mm7wu+j9j9NiU6JwDqp8A1ao36FxTP7IzgLuXr1tpESBMDMt3io5ADz5ziPPQBOdFVrlYn1hVxkzJ4opOuJFrABUNWih9AuehFpuVQiAzZaNnCv2jMAH1P0TRUhUt1TbC79YydxTB3wb2CBkzyADAAsHqZRU44E5D9n1RLAmJ33S8Ll57+MMBAHvYU=
+	7XaLXRuKWVoDomKJDE9b29F3dKmaGbdyjxxUOcwU3tyEAp9MgOIcAi5mbt3QuzeVqwZPV/4ZQgDMlq6YRJhIuGp9TosVvZqCaz2DzrVGA4Xo7Ib5UgTthPP8ZcI3TkrwdVjTrUlQ6ygSuQWXzapbtepWemEGCm8vTGy9ydRL3a+7CYGvrbVCGSqJMV/tq/+GpqpFx0YVGk62KrUBJ2+N5j9FG02hXgppc1TVcBBuROxkQ2DM6OponvGI50zr/tCGFpkRiqa14LOwNLadBtdPdm2JdUrcS+nvCXcQwjwuJwLqg3AEv0A+63Dty23xBdc3Sxue9xNGEP4ye10LS7VclM1zSnTGdcCyco8MMILgfdPlmHoMQ8wOmEzjYaj0b3qLWHjaOlZM4K8q21uzb7VwSy9K18KPUpUYsWgCJo06uK9SayHFldgSotYdUUpE8pZn2UM1GCX8T7k5g2/jcxpo/gBW1pfAHSPxTg43rDwVe5u452yPmPtDg6Q4n8ubyYxru8QiM+nP1uqJzTeos8NpVokfR1EG/9zj+8LOw8V1syIxxORFPUBeLsqQ/SXXaaBWhRihmwYna7lNfupgJ7jo/cHpdDfEowiJDLJf2fmTZqsTwnvrNFfisx1YdlsFx1AdyuqeeIXsMb1tY6Go72PNzK5kR8rpZ9GWncc2UO89NjpLw/uZSRyOspBdQ0QxPvGRJ+5L3zvYXVZEiXDpljkvzen+CCRFnWf0v56WbBWyRFr7iATY93oxu19j9TJy975uWkxn3redmE5oUdH12gAWpzzVIGlaDFlNB5YhkCTZzLsureVIo8dya4JOzlhWImG0
 X-Forefront-Antispam-Report:
-	CIP:198.47.23.195;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet201.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(1800799024)(376014)(36860700016)(4143699003)(18002099003)(6133799003)(261009223027099003)(3023799007)(13003099007)(22082099003)(56012099006)(10067099003)(261021123027099003)(261026121527099003)(261102123227099003)(261021121427099003)(261028144727099003)(261022113327099003)(261022105027099003)(261026140227099003);DIR:OUT;SFP:1101;
+	CIP:2a01:4f8:a0:13df::219;CTRY:CH;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278CU002.outbound.protection.outlook.com;PTR:mail-switzerlandnorthazlp17010016.outbound.protection.outlook.com;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(35042699022)(376014)(23010399003)(82310400026)(10070799003)(5063699009)(56012099006)(261022075727099003)(261102130727099003)(261021121427099003)(261102123227099003)(261021123027099003)(261026140227099003)(261022105027099003)(261026121527099003)(261028144727099003)(10067099003)(261009223027099003)(18002099003)(22082099003)(5023799004)(11063799006)(4143699003)(6133799003)(3023799007);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	XMqVP6/BoynNlAievT2taNFqn6DkZ+H+PRbxxyjpVbQUVPVcgfOfpzKEfqvRDwPB/zfzU7VPqgjjOv5WVRX9Yda/3zqdNCcmMtzdJGO6nLACo5y5Ah3LNneePVZa7yBtdWbB1/MGSTzmcdPPRa0yaDeaAAtZRWMYeeEm9tmRjwfApci8RKQt2LlRji5BTCimuHbkQ+cMrL4hUR/GB3djJjLFMu/eADobbSB7sTV50RElkAAQiLDiDbawp2sITwo1NzJ7gxRz8KESvFFPiWFWmviX5X5nz0j7ChnToe0nRRDFDnPfIadZZ5oO+hJYPp4NUPkFEqN3xQXP+9aXZwPHDm7He+BizkPw+0V4H2iII/zgtTbuWtqAjKZuh6k2xrw+Zn7CfkMWvkhrjFwV60fHtGyF9KTDxo+CCZuDDB3Xxv2Crs/yOgY7HBgHag64icXi
-X-Exchange-RoutingPolicyChecked:
-	i0d7t6rikqSrFHrlM8S5ZCFpwyh1sh1CirLdCFxW1TjbnIDhST5hS72E1eacNv/JjpJmWQv8B8bWNWitCV8qVD1rlCDhyQqdjgLbk9s4ZSuStp2HqJlyGTBBe3XafZsNrW+750Rv3krzthbjyoJaWNwIxpjbmxjxhk8BzqqzDi/e+2B3x4tEMnOjMtgTONGp8xoRVbBWxOaeTZKb9OEURTmpJcYcsDzE5dFZ+S1fzFrlBcJK5yvHlyxbMFLIkDcfFDjx+UIhBGXP1AZB9CKtD9QtdRS9PPDdZVOGdjlByAXnPakin6xk7KGwuAkC7I0kt9N2pu1O2GYvsigop2eEfw==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:43:29.8821
+	2cwbTe5eGd2Wm2gH+JGg5C6UM0tN4YdlayWPKQxRZXocnKuayyvabnrzT2gTNaY9XOsO9LEYjaPfKHNowkwMUBMY2ictbATjG2Y5vnu+BduSHyRbxfLJOYSQJS57vJieTkSikuPAkKSpDwD5eljTtPflKBd3hoaoA1V25xKeC9wAfkieRCC6VnAnk4YmBJu17vGSzCZWM1AYrpNH8mTNsN6lfATzqovovXXXaJrrsTV+3TDuSh5HxOijaj4O2GJFwH3aEdoVpyoMJtOkpgejhgQewYryCzfuqAiaZDOTUg/4WBZf2wASqkADpf4PQ4gBpf1pIo7QpnB/n2ZXU7Sns28GvBiPMG88Ge2wHAXVm8Y5WNEppawxZepyYQ0R5I/A1FAYovqqAdccvKH3GiGu7dstoiLHsXbdgzvhuaAEU3sE6Dt1Utc1GxhIefFPkefb
+X-OriginatorOrg: duagon.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:43:54.5249
  (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: a271982e-07cb-4e11-d3a3-08df5082a1c7
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.195];Helo=[lewvzet201.ext.ti.com]
+X-MS-Exchange-CrossTenant-Network-Message-Id: 58b12aae-301c-4bee-c109-08df5082b072
+X-MS-Exchange-CrossTenant-Id: e5e7e96e-8a28-45d6-9093-a40dd5b51a57
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5e7e96e-8a28-45d6-9093-a40dd5b51a57;Ip=[2a01:4f8:a0:13df::219];Helo=[hz-deliver01.de.seppmail.cloud]
 X-MS-Exchange-CrossTenant-AuthSource:
-	IA0PEPF00000038.namprd03.prod.outlook.com
+	MI3PEPF00008483.eurprd02.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Anonymous
 X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR10MB4696
-X-Authority-Analysis: v=2.4 cv=QpLLTlyd c=1 sm=1 tr=0 ts=6b102e97 cx=c_pps
- a=MvJzBjTJNBx6A1eu3kpgJw==:117 a=f+v6EHfkeJbVwR46tk4DMg==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=jwouBfj2j3NM8CExmVVE:22 a=VwQbUJbxAAAA:8
- a=sozttTNsAAAA:8 a=PT4hp-opKmKVc2IOAUQA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: Srmpw1eWnhyO3v4_g96JGaw_cCSLuIHY
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX1EcdZpOGthGM
- 4La1jr6A+u+0c3WmnuXx2odSD71RhCUr+WRmQOIOxKmqYwMbbA6GVe3MXytwU9+pdl5m015tTle
- eeeYk+Y+shFgYNr6XGZkDL2M6I7RKRE=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1OCBTYWx0ZWRfX4rcWwLE8rdwB
- kDnsct6EnEQNRXy7AdRRtA2t2bIcGTlns7u5Wfax2U7KSVN4veheRAF/R3eGbfr3HBJDoGF7mjz
- HUPLapIv0kBXN0kbhu4Tk8hzvOIXSlZHmXIhjpsUyALKWbPlIGJ1F6amV48OkLvdqdN/cvZHO0m
- BOumzjN6RyFQItFkdVIuPuRMy9BtGzVgfTUR6avSZspKb/jdR5bSeaf2V/rOGxTIDgGmYfe+Gos
- jMtafZyI0iA3Ibv5cO16oeJDddl0dBS3K7Inlnh0aXVi1jrbD9ouz3qttl6q18bKfKGhnXe3DMM
- PSw7SuwrkSA3YU/qNuE5eRwJJZlD3y9NYvnQD6jGaAc04moqg070nHvGVz8LY8/gTeg2zFguSeB
- 23CTHlmKjLcGa2ihPPVUkEzNxRQK8W1QWF4/GTbmWfRXXnNdzN9Hd31g0UE137aks3AtWOEU2dN
- ORgvXRi/ai5FI09WsEw==
-X-Proofpoint-GUID: Srmpw1eWnhyO3v4_g96JGaw_cCSLuIHY
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 spamscore=0 bulkscore=0 priorityscore=1501 clxscore=1015
- adultscore=0 impostorscore=0 lowpriorityscore=0 phishscore=0 suspectscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020058
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZR0P278MB0122
 
+Dear Andrew Lunn,
 
-Hi Beleshwar,
+First of all, thank you for your answer. I really appreciate
+all your suggestions.
 
-On 29/10/26 23:41, Beleswar Padhi wrote:
-> From: Andrew Davis <afd@ti.com>
+On Tue, Dec 01, 2026 at 07:27:10PM +0100, Andrew Lunn wrote:
+> > +static void z87_ethtool_get_drvinfo(struct net_device *dev,
+> > +				    struct ethtool_drvinfo *info)
+> > +{
+> > +	struct z87_private  *np = netdev_priv(dev);
+> > +	unsigned long flags;
+> > +
+> > +	raw_spin_lock_irqsave(&np->lock, flags);
+> > +
+> > +	strscpy(info->driver, np->model_name, sizeof(info->driver));
+> > +	strscpy(info->bus_info, dev_name(&dev->dev), sizeof(info->bus_info));
+> > +
+> > +	raw_spin_unlock_irqrestore(&np->lock, flags);
 > 
-> Extract the resource management operations related functions and
-> services from ti_sci_core.c into its own file. This breaks down the
-> single large file into smaller logical files for better readability
-> and maintenance.
+> Why is locking needed here? I don't know of any other driver which
+> does this.
 > 
-> Signed-off-by: Andrew Davis <afd@ti.com>
-> Co-developed-by: Beleswar Padhi <b-padhi@ti.com>
-> Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
-> ---
-> v3: Changelog:
-> 1. None to this patch.
+> > +static const struct ethtool_ops men_z87_ethtool_ops = {
+> > +	.get_drvinfo		= z87_ethtool_get_drvinfo,
+> > +	.get_link_ksettings	= phy_ethtool_get_link_ksettings,
+> > +	.set_link_ksettings	= phy_ethtool_set_link_ksettings,
+> > +	.nway_reset		= phy_ethtool_nway_reset,
 > 
-> Link to v2:
-> https://lore.kernel.org/all/20260930160607.2674980-22-b-padhi@ti.com/
-> 
-> v2: Changelog:
-> 1. Include headers: <linux/bitmap.h>, <linux/of.h> and <linux/slab.h> to
-> be able to build ti_sci_rm.c standalone for arm32 platforms like
-> keystone.
-> 
-> Link to v1:
-> https://lore.kernel.org/all/20260929201746.4078803-22-b-padhi@ti.com/
-> 
->   drivers/firmware/ti/Makefile      |   1 +
->   drivers/firmware/ti/ti_sci.h      |  20 +
->   drivers/firmware/ti/ti_sci_core.c | 875 +---------------------------
->   drivers/firmware/ti/ti_sci_rm.c   | 910 ++++++++++++++++++++++++++++++
->   4 files changed, 936 insertions(+), 870 deletions(-)
->   create mode 100644 drivers/firmware/ti/ti_sci_rm.c
-> 
-> diff --git a/drivers/firmware/ti/Makefile b/drivers/firmware/ti/Makefile
-> index bbfe73587a3c7..7d9c2a73bf5a6 100644
-> --- a/drivers/firmware/ti/Makefile
-> +++ b/drivers/firmware/ti/Makefile
-> @@ -4,4 +4,5 @@ ti_sci-y			:= ti_sci_core.o
->   ti_sci-y			+= ti_sci_clock.o
->   ti_sci-y			+= ti_sci_device.o
->   ti_sci-y			+= ti_sci_pm.o
-> +ti_sci-y			+= ti_sci_rm.o
->   obj-$(CONFIG_TI_SCI_PROTOCOL)	+= ti_sci.o
-> diff --git a/drivers/firmware/ti/ti_sci.h b/drivers/firmware/ti/ti_sci.h
-> index 7a707c632276e..e8d6589eec0e9 100644
-> --- a/drivers/firmware/ti/ti_sci.h
-> +++ b/drivers/firmware/ti/ti_sci.h
-> @@ -112,6 +112,7 @@ struct ti_sci_info {
->   	int users;
->   };
->   
-> +#define cl_to_ti_sci_info(c)	container_of(c, struct ti_sci_info, cl)
+> Ideally you should use phylink, not phylib. The API is better, you are
+> less likely to make the errors everybody else does with pause, WoL,
+> EEE etc.
 
-This is not used outside ti_sci_core.c so should we move there?
+I had the doubt of using phylink or phylib, I used phylib because I thought
+it would fit better with how my driver is implemented but I can study how to
+move from phylib to phylink.
 
-Sebin
->   #define handle_to_ti_sci_info(h) container_of(h, struct ti_sci_info, handle)
->   
->   /* Generic Messages */
-> @@ -906,6 +907,16 @@ struct ti_sci_msg_req_manage_irq {
->   	u8 secondary_host;
->   } __packed;
->   
-> +/**
-> + * struct ti_sci_irq - Description of allocated irqs
-> + * @node: Link to hash table
-> + * @desc: Description of the irq
----
+> 
+> > +const struct ethtool_ops *z87_get_ethtool_ops(void)
+> > +{
+> > +	return &men_z87_ethtool_ops;
+> > +}
+> 
+> Global function vs global structure. I would keep it KISS and just
+> make men_z87_ethtool_ops global.
+> 
+> > +/* Generic BD accessors */
+> > +
+> > +static inline void z87_bd_set_addr(const struct z87_private *np, struct z87_desc *desc, u32 addr)
+> > +{
+> > +	WRITE_ONCE(desc->addr, cpu_to_le32(addr));
+> > +	/* ensure DMA ordering */
+> > +	dma_wmb();
+> 
+> Getting the memory barrier correct is not simple. So they should not
+> be hidden in include files. Please put them in the C code where they
+> can be seen and reviewed easily.
+> 
+> > +struct z87_i2c *z87_i2c_alloc(struct device *dev, unsigned long addr)
+> > +{
+> > +	struct z87_i2c *i2c;
+> > +	int ret;
+> > +
+> > +	i2c = kzalloc_obj(struct z87_i2c);
+> > +
+> > +	if (!i2c)
+> > +		return ERR_PTR(-ENOMEM);
+> > +
+> > +	// Initialize z87_i2c stuff
+> > +	i2c->base_addr = addr;
+> > +	i2c->i2c_bug = 0;
+> > +
+> > +	// Prepare i2c adapter
+> > +	i2c->adapter.owner = THIS_MODULE;
+> > +	i2c->adapter.dev.parent = dev;
+> > +	i2c->adapter.algo_data = &i2c->algo_bit;
+> > +	snprintf(i2c->adapter.name, sizeof(i2c->adapter.name),
+> > +		 "I2C adapter at %s", dev_name(dev));
+> > +
+> > +	// Prepare i2c bit-banging functions, parameters and private data.
+> > +	i2c->algo_bit.setsda = z87_set_sda;
+> > +	i2c->algo_bit.setscl = z87_set_scl;
+> > +	i2c->algo_bit.getsda = z87_get_sda;
+> > +	i2c->algo_bit.getscl = z87_get_scl;
+> > +	i2c->algo_bit.udelay = 10; /* Recommended for SMBus */
+> > +	i2c->algo_bit.timeout = usecs_to_jiffies(1000);
+> > +	i2c->algo_bit.data = i2c;
+> 
+> Is this an existing open cores I2C bus master? Or is it specific to
+> this device? I'm just wondering if the whole thing exists somewhere
+> else and you just need to instantiate the driver.
+>
+
+It is specific to this device. There is no i2c controller behind it so I
+cannot use i2c-ocores, it is just a simple SMBus bit-bang register.
+
+> > +/* Typedefs */
+> > +static int z87_open(struct net_device *dev);
+> > +static int z87_start_xmit(struct sk_buff *skb, struct net_device *dev);
+> > +static irqreturn_t z87_irq(int irq, void *dev_id);
+> > +static int z87_close(struct net_device *dev);
+> > +static void z87_tx_timeout(struct net_device *dev, unsigned int txqueue);
+> > +static int z87_poll(struct napi_struct *napi, int budget);
+> > +static void z87_pass_packet(struct napi_struct *napi, unsigned int idx);
+> > +static int z87_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd);
+> > +static void z87_hash_table_setup(struct net_device *dev);
+> > +static int z87_ether_gen_crc(const u8 *data);
+> > +static const struct board_config *z87_get_board_config(struct mcb_device *mdev);
+> > +static void z87_load_mac_addr(struct net_device *dev);
+> > +static int z87_alloc_rx_bd(struct net_device *dev);
+> > +static void z87_free_rx_bd(struct net_device *dev);
+> > +static int z87_hw_stop(struct net_device *dev);
+> > +static int z87_hw_start(struct net_device *dev);
+> 
+> Don't do this. Put the functions in the correct order so they are
+> declared before they are used. That allows the compiler to inline, so
+> you get better executable code.
+> 
+> > +static int z87_change_mtu(struct net_device *netdev, int new_mtu)
+> > +{
+> > +	if (new_mtu < ETH_MIN_MTU || new_mtu > ETH_DATA_LEN)
+> > +		return -EINVAL;
+> 
+> If you set netdev->max_mtu and netdev->min_mtu, the core will do this
+> validation for you.
+> 
+> > +static void z87_regdump(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	struct z87_desc tx_desc[Z087_TBD_NUM];
+> > +	u32 cur_tx, dty_tx, cur_rx;
+> > +	unsigned long i = 0;
+> > +	u32 tmp = 0;
+> > +
+> > +	/* Snapshot software TX state; hardware may still update descriptors. */
+> > +	spin_lock_bh(&np->tx_lock);
+> > +	cur_tx = np->cur_tx;
+> > +	dty_tx = np->dty_tx;
+> > +	cur_rx = READ_ONCE(np->cur_rx);
+> > +
+> > +	spin_unlock_bh(&np->tx_lock);
+> > +
+> > +	netdev_info(dev, "(netdevice '%s') base Addr: 0x%08lx\n",
+> > +		    dev->name, dev->base_addr);
+> > +
+> > +	while (z87_reginfo[i].addr != 0xffff) {
+> > +		tmp = z87_read32(dev, z87_reginfo[i].addr);
+> > +		netdev_info(dev, "%s   0x%08x\n", z87_reginfo[i].name, tmp);
+> > +		i++;
+> > +	}
+> > +
+> > +	z87_phy_regdump(dev);
+> > +
+> > +	netdev_info(dev, "cur_tx 0x%02x, dty_tx 0x%02x, cur_rx 0x%02x\n",
+> > +		    cur_tx, dty_tx, cur_rx);
+> > +
+> > +	if (READ_ONCE(np->msg_enable) > 0) {
+> > +		netdev_info(dev,
+> > +			    "------------------ TX BDs: -------------------\n");
+> > +		for (i = 0; i < Z087_TBD_NUM; i++) {
+> > +			tx_desc[i].flags = READ_ONCE(np->tx_desc[i].flags);
+> > +			tx_desc[i].addr = READ_ONCE(np->tx_desc[i].addr);
+> > +
+> > +			netdev_info(dev,
+> > +				    "%02lx STAT: 0x%04x LEN: 0x%04x  ADR 0x%08x\n",
+> > +				    i,
+> > +				    z87_bd_get_flags(np, &tx_desc[i], 0xffff),
+> > +				    z87_bd_get_len(np, &tx_desc[i]),
+> > +				    z87_bd_get_addr(np, &tx_desc[i]));
+> > +		}
+> > +
+> > +		netdev_info(dev,
+> > +			    "------------------ RX BDs: -------------------\n");
+> > +		for (i = 0; i < Z087_RBD_NUM; i++) {
+> > +			netdev_info(dev,
+> > +				    "%02lx STAT: 0x%04x LEN: 0x%04x  ADR 0x%08x\n",
+> > +				    i,
+> > +				    z87_rbd_get_flags(np, i, 0xffff),
+> > +				    z87_rbd_get_len(np, i),
+> > +				    z87_rbd_get_addr(np, i));
+> > +		}
+> > +	}
+> > +}
+> 
+> This seems like debug code. It should not be in a mainline driver.
+> 
+> > +static void z87_load_mac_addr(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	u8 mac[ETH_ALEN] = {0, 0, 0, 0, 0, 0};
+> > +	struct sockaddr addr;
+> > +	int res;
+> > +
+> > +	z87_load_mac(dev, mac);
+> > +
+> > +	if (is_valid_ether_addr(mac)) {
+> > +		netdev_info(dev,
+> > +			    "using MAC %02x:%02x:%02x:%02x:%02x:%02x from registers.\n",
+> > +			    mac[0], mac[1], mac[2], mac[3], mac[4], mac[5]);
+> 
+> This driver seems to be quite verbose. Generally, there is maybe one
+> call to netdev_info() in a driver. Consider change some of these to
+> netdev_dbg(), or removing them.
+> 
+> > +static bool z87_rx_bd_errors(struct net_device *dev, unsigned int idx)
+> > +{
+> > +	const u16 rx_err_mask = OETH_RX_BD_OVERRUN | OETH_RX_BD_INVSYMB |
+> > +		OETH_RX_BD_DRIBBLE | OETH_RX_BD_TOOLONG |
+> > +		OETH_RX_BD_SHORT | OETH_RX_BD_CRCERR |
+> > +		OETH_RX_BD_LATECOL;
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	u16 rx_err_flags;
+> > +
+> > +	rx_err_flags = z87_rbd_get_flags(np, idx, rx_err_mask);
+> > +	if (!rx_err_flags)
+> > +		return false;
+> > +
+> > +	if (rx_err_flags & OETH_RX_BD_OVERRUN) {
+> > +		netdev_warn(dev, "*** RX: overrun[%u]\n", idx);
+> 
+> These sorts of prints can spam the log, act as a DoS, if they can be
+> triggered from a remote device.
+> 
+> > +		DEV_STATS_INC(dev, rx_over_errors);
+> 
+> The counter should be sufficient.
+> 
+> > +static int z87_hw_stop(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	unsigned long flags;
+> > +	int res;
+> > +
+> > +	/* already stopped by a previous failed attempt (napi disabled, phy stopped) */
+> > +	if (test_bit(__Z87_HW_DEAD, &np->state))
+> > +		return -EIO;
+> > +
+> > +	spin_lock_bh(&np->tx_lock);
+> > +	set_bit(__Z87_DOWN, &np->state);
+> > +	spin_unlock_bh(&np->tx_lock);
+> > +	netif_tx_disable(dev);
+> > +
+> > +	netif_carrier_off(dev);
+> > +
+> > +	if (dev->phydev)
+> > +		phy_stop(dev->phydev);
+> 
+> It seems like z87_hw_start() always assumes there is a PHY, or it
+> errors out. So there is no need for the test.
+> 
+> > +static int z87_hw_start(struct net_device *dev)
+> > +{
+> 
+> > +	res = z87_phy_init(dev);
+> > +	if (res < 0) {
+> > +		netdev_err(dev, "*** PHY Initialization failed!\n");
+> > +		return res;
+> > +	}
+> > +
+> > +	phy_start(dev->phydev);
+> 
+> 
+> > +static int z87_probe(struct mcb_device *mdev,
+> > +		     const struct mcb_device_id *id)
+> > +{
+> > +	const struct board_config *cfg = NULL;
+> > +	struct net_device *dev = NULL;
+> > +	struct z87_private *np = NULL;
+> > +	void *mem_virt_dma = NULL;
+> > +	dma_addr_t mem_hw_dma;
+> > +	struct resource *mem;
+> > +	int res = -ENXIO;
+> > +
+> > +	cfg = z87_get_board_config(mdev);
+> > +	if (!cfg)
+> > +		return -EOPNOTSUPP;
+> > +
+> > +	/**
+> > +	 * mdev->inst is defined in a per-board basis, so lets check
+> > +	 * if there are more devices that defined for the board. In that
+> > +	 * case, something is wrong.
+> > +	 */
+> > +	if (mdev->inst >= cfg->num_devs) {
+> > +		return dev_err_probe(&mdev->dev, -EINVAL,
+> > +				     "detected more devices than configured for board: %s",
+> > +				     cfg->board_name);
+> > +	}
+> 
+> Does something actually go wrong if there are more?
+
+Yes, It could crash as it tries to access to an array index that does not exist. However
+I am pretty sure this condition hardly could happens so I just could remove it.
+
+> 
+> > +	 * if more than one Z87 ethernet core is implemented in one PCI function
+> > +	 * on one chameleon FPGA, the device port is important for distinct ethernet
+> > +	 * device identification during interface renaming via systemd/udev. We start
+> > +	 * counting at 1 to have a constant naming scheme; 0 is omitted during renaming
+> > +	 */
+> > +	dev->dev_port = mdev->inst + 1;
+> 
+> This often goes wrong, if the module can be unloaded, or the device
+> unbound and bound again. We also see LLM generated patches changing
+> code like this, because in theory, it cover wrap around and then bad
+> things happened. The fact it will take years does not stop the script
+> kiddies using the LLM from submitting the patches.
+
+mdev->inst is not a counter, it is a value read by MCB from chameleon table and it
+identifies the physical Z87 core in the table. It is constant and stable across module
+reload and unbind/bind. I guess the comment could lead to mistake so I will just rewrite it.
+
+> 
+> > diff --git a/drivers/net/ethernet/men/z87/men_z87_phy.c b/drivers/net/ethernet/men/z87/men_z87_phy.c
+> > new file mode 100644
+> > index 000000000000..355eca9a3409
+> > --- /dev/null
+> > +++ b/drivers/net/ethernet/men/z87/men_z87_phy.c
+> > @@ -0,0 +1,673 @@
+> > +// SPDX-License-Identifier: GPL-2.0-only
+> > +/*
+> > + * Copyright (c) 2026 duagon Germany GmbH
+> > + *
+> > + * See MAINTAINERS file for support contact information.
+> > + */
+> > +
+> > +#include <linux/mii.h>
+> > +#include "men_z87_main.h"
+> > +#include "men_z87_hw.h"
+> > +#include "men_z87_phy.h"
+> > +
+> > +/* timeout to wait for reply from MII */
+> > +#define MII_ACCESS_TIMEOUT	10000
+> > +
+> > +/* The expected values for a Micrel KSZ8041 PHY in the PHY Identifier Register #2 (PHYIDR2). */
+> > +#define PHY_ID2_KSZ8041_1	0x1512
+> > +#define PHY_ID2_KSZ8041_2	0x1513
+> 
+> The MAC driver should not care about what the PHY is. phylib drivers
+> driver the PHY, the MAC driver should not touch it.
+> 
+> > +static int z87_mdio_read(struct mii_bus *bus, int addr, int regnum)
+> > +{
+> > +	struct net_device *dev = bus->priv;
+> > +
+> > +	return __mdio_read(dev, addr, regnum);
+> 
+> Pointless wrapper.
+> 
+> > +static int dp83822_conf_led(struct net_device *dev, u16 val)
+> 
+> Sorry, but no. The PHY driver should export the LEDs via
+> /sys/class/leds.
+
+Understood. I would like to agree on this approach. 
+
+PHY driver dp83822 already implements the mechanism to handle LEDs
+in the correct way using DT nodes. My hardware (FPGA) is a PCI device
+that typically runs on x86 so there is DT node for the PCI function,
+the MCB devices or the PHYs yet.
+
+Another solution could be transforming of_phy_led()/of_phy_leds()
+functions on phy_device to fwnodes thus my driver just could create
+a subnode describing leds.
+
+Please could you help me with that? which could be the best approach?
+
+Anyway, both are out of scope of this patch series so for V2 I will just
+remove the LEDs handling.
+
+> 
+> > +static void z87_adjust_link(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	struct phy_device *phydev;
+> > +	bool changed;
+> > +	int res;
+> > +
+> > +	phydev = np->phy.phydev;
+> > +
+> > +	if (!phydev)
+> > +		return;
+> > +
+> > +	changed = (np->phy.link != phydev->link);
+> > +
+> > +	if (phydev->link) {
+> > +		if (changed ||
+> > +		    np->phy.speed != phydev->speed ||
+> > +		    np->phy.duplex != phydev->duplex) {
+> > +			/*
+> > +			 * Reconfigure the MAC when relevant parameters change.
+> > +			 */
+> > +			np->phy.speed = phydev->speed;
+> > +			np->phy.duplex = phydev->duplex;
+> > +			res = z87_set_duplex(dev, phydev->duplex);
+> > +			if (res < 0) {
+> > +				netdev_warn(dev, "half duplex not supported. link down\n");
+> 
+> Something is broken if you get asked to do half duplex and it is not
+> supported.
+> 
+> > +int z87_phy_register_mdio(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	struct mii_bus *bus;
+> > +	int ret;
+> > +
+> > +	bus = mdiobus_alloc();
+> > +	if (!bus)
+> > +		return -ENOMEM;
+> > +
+> > +	bus->name = "men-z87-mdio";
+> > +	bus->read = z87_mdio_read;
+> > +	bus->write = z87_mdio_write;
+> > +	bus->parent = np->parent;
+> > +	bus->priv = dev;
+> > +
+> > +	snprintf(bus->id, MII_BUS_ID_SIZE, "phy-%s", dev_name(np->parent));
+> > +
+> > +	if (np->phy.phy_addr >= 0 && np->phy.phy_addr < 32)
+> > +		bus->phy_mask = ~BIT(np->phy.phy_addr);
+> 
+> This condition should never happen. If it does, something is broken,
+> and you probably want to error out.
+> 
+> > +int z87_phy_unregister_mdio(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +
+> > +	if (np->phy.mdiobus) {
+> 
+> Can this be false?
+> 
+> > +		mdiobus_unregister(np->phy.mdiobus);
+> > +		mdiobus_free(np->phy.mdiobus);
+> > +		np->phy.mdiobus = NULL;
+> > +	}
+> > +
+> > +	return 0;
+> > +}
+> > +
+> > +int z87_phy_connect(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	struct phy_device *phydev;
+> > +	int ret;
+> > +
+> > +	phydev = mdiobus_get_phy(np->phy.mdiobus, np->phy.phy_addr);
+> > +	if (!phydev) {
+> > +		netdev_err(dev, "PHY not found at MDIO address: %d\n",
+> > +			   np->phy.phy_addr);
+> > +		return -ENODEV;
+> > +	}
+> > +
+> > +	ret = phy_connect_direct(dev, phydev,
+> > +				 z87_adjust_link,
+> > +				 np->phy.phy_interface);
+> > +	if (ret) {
+> > +		netdev_err(dev, "Unable to connect PHY: %d\n", ret);
+> > +		return ret;
+> > +	}
+> > +
+> > +	np->phy.phydev = phydev;
+> > +
+> > +	/* Limit to the actual MAC capability */
+> > +	phy_set_max_speed(phydev, SPEED_100);
+> 
+> Do the PHYs actually support > 100Mbps? Generally, this is not
+> needed. Occasionally you see a Fast Ethernet device using RGMII,
+> because the PHYs can be cheaper, but it is not common. In that case,
+> calling phy_set_max_speed() does make sense.
+> 
+> > +int z87_phy_disconnect(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +
+> > +	if (np->phy.phydev) {
+> 
+> Can this be false?
+> 
+> Kernel code generally does not have such tests. If z87_phy_connect()
+> works, you know you have a PHY, there is no need to do this test. If
+> z87_phy_connect() fails, z87_phy_disconnect() should never be called.
+> 
+> So we don't like defensive code like this, it hides bugs.
+> 
+> > +	/* disable powerdown mode */
+> > +	reg_val = phy_read(dev->phydev, MII_100_BASE_TX_PHY);
+> 
+> The PHY driver should do this. If it does not, something is broken in
+> the PHY driver.
+> 
+> > +static int z87_phy_reset(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	u8 phy_addr = np->phy.phy_addr;
+> > +	unsigned int wait_cnt = 1000;
+> > +	s16 reg_val;
+> > +	int res;
+> > +
+> > +	phy_read(dev->phydev, MII_BMCR);
+> > +	z87_read32(dev, Z087_REG_MIISTATUS);
+> 
+> All this code should go. Let phylink/phylib drives the PHY.
+> 
+> > +int z87_phy_ioctl(struct net_device *dev, struct ifreq *ifr, int cmd)
+> > +{
+> > +	if (!dev->phydev)
+> > +		return -ENODEV;
+> > +
+> > +	return phy_mii_ioctl(dev->phydev, ifr, cmd);
+> 
+> There is a helper which does the dev->phydev test. However, is that
+> even possible?
+> 
+> > +}
+> > +
+> > +void z87_phy_regdump(struct net_device *dev)
+> > +{
+> > +	struct z87_private *np = netdev_priv(dev);
+> > +	const char *link_type;
+> > +	s16 dat = 0;
+> > +
+> > +	netdev_info(dev, "----- MII Registers -----\n");
+> > +	netdev_info(dev, "instance\t\t\t0x%02x\n", np->instance);
+> > +	netdev_info(dev, "PHY ADR\t\t\t0x%02x\n", np->phy.phy_addr);
+> 
+> With the ioctl handler, you can use miitool(1) to dump the PHY
+> registers.
+> 
+> 	Andrew
+
+Regards,
+
+	Javier R.
