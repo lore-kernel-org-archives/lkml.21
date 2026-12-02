@@ -1,56 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221545;
-	b=IwxM+3/Wo2FDgfa8RbIAfxIzyNMQaYXO6BcR864b8YonOCihuAWeYtFFyaWiaZqXZFq4
-	 oHaoJZsuHI8vOzPfoL9j5YZptoiD1IrYeibXXiNsch1wPRuTnwTVTEfaU2LmX+IFbIehq
-	 hD/q7qFvdKCZrekNAHIdxRPPTEWLCKZC+D2MOMhek+xiD2Ax0RCLa0t+o6Hjs3vGyA2NH
-	 0LNz1Gl40oxBPVxjbjG2VYS9Bin11PYLfDgHtCpXbEpXjNK7csaMbu9DJowW1JvoAwh8m
-	 Y8bsVXfg6Og3N1rEOxJCPFTmur4GVimLdkyo+0qAGTOF9MTn4rsh+7oxMXon8oRWh+w==
+	t=1796221563;
+	b=JxYBBF2EQZMhoxQlLiJsLi+yMXBGweoEiZFWgb2XghYJZB9KTdbuTBVwZhPYtzLA9bVL
+	 TmjmF7YyWQIxLK0dKBjhTfchvuk6k2NJcVsb1RFZkCW+i+uhpP5MF49m00OhkA4TrWpDm
+	 /bJLfK/wHMe9Fd1nL75gCA3DHAKn8NFDfgHjiTeM4PhFD18yNzQUVmtF0NKdbwgszp3g1
+	 qY029xSV2B+SzwZx2mUyWK0WjgXKD4Tjt+Fhxfc9PB6SdXsQ0QRyzUeZpJ/xeYBarWFYv
+	 RHpeYxAKqMWdLzGnLKVzW2zx+7oYq9Q5royA2PwyAxgjp1YzDEWc5jzQqXwbCJVbbxQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221545;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221563;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=nyrK0wOxAOymUo40etV9xD9FtXQO4fIjQ37U/Oyt4S4=;
-	b=MmK3HayyFr8m0BRfr2AP/VVd2OKWrq+g/TeAHtIW92ApMzUq+x34BmY6HEDX+M40B6cm
-	 Xu5FEFdEzL7jHlvjRe45eIlANdqIE16AVu4rZgx1Yvh7QkE9UzDgCAI0cWa/HKyCSWg/I
-	 HiSIzPi2gmhBOIwulqRPE0NcoPXdFq8uV9fvRQmJ0TyfSoQ+NwM8T4eB/bqBKWRZR0ddN
-	 4UqG59WDo1nZLKrqLiAhPyogZVkPqrLJTtwUnW2m85IFIDJfqvwCq+UBHBl6qWNa32m/d
-	 hK6v6KYzNPZkerrtqfZyUz5BZgSj1w3CysDWd0V7CnAcjH5WAhTeKIIkm9LwAQEoCIQ==
+	bh=EBXS29/qFXj92SYfr6OIM5iJyozWpRYP5ELhtcDY9og=;
+	b=YtHYPOL2Uw0xfGzVMFTct1/HFlMI1Pq0JSby3c50kuN6y2DZkB3cHasud/WuuATmWJo+
+	 IKw6U3izDbrf7sHcDBfnExQEoEvPgIfshWr/lGTK5r1SjerHSePjlOHSse18Q5HWwBW9U
+	 +wsIryQUmYShR+PaIbiCQFbutthyoBqQGqD4vZf3q3SAnWqXoD+G8vdFQDQTs/bxCvG9I
+	 k0+ZiigpxcnXiGZQLgAB5VWQR57cwx26loS2OL44Gb4EgXxBFxOjkBdgDaPhgsFLf+MAJ
+	 kaqnsjDL/PTZ1bocpYNluDAGhXgVVTCnjWWxydEXBR+Nxjt21MzvrCe1EwF39+tyrVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQJRlZJL;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=layeZGmp;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECD5606A32D;
-	Wed,  2 Dec 2026 14:25:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 511A4606A31A;
+	Wed,  2 Dec 2026 14:26:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TQJRlZJL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F063E1F00935;
-	Wed,  2 Dec 2026 14:25:44 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=layeZGmp
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D4CA1F000C1;
+	Wed,  2 Dec 2026 14:26:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221545;
-	bh=nyrK0wOxAOymUo40etV9xD9FtXQO4fIjQ37U/Oyt4S4=;
+	s=k20260515; t=1796221562;
+	bh=EBXS29/qFXj92SYfr6OIM5iJyozWpRYP5ELhtcDY9og=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TQJRlZJL6ST0BAwVi1yaG/QqiudbhLFJzc9HnZcADdAYq3QpN0VGiHu91gf4mbnX3
-	 HwMZHA73hzyfP6xn01f9zC7D746QxCTEG+JleouAZJ5YE/Difo7+MNO8Trf6L5Amsl
-	 72AX+iqkPIfzFlCuKjHgf4fuYjc5n7NTU99+LAS7F0T90m6LCNSQYamR5mk37IaIep
-	 y4TzVT8V/7D9P42g1IeggGlC59oIpYDgGsC8Qvs3d6CQU+eAidg8p3MvXYuXbTZhao
-	 BrUrRXWppY6mG3RRKmAG8qSuiDekjlmVmaQWHquiVxntIQmcF61jCvOTB0x0lE78yV
-	 wdIyqYC9rqBOg==
-Date: Wed, 2 Dec 2026 15:25:42 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: "Thomas Richard (congatec GmbH)" <thomas.richard@bootlin.com>
-Cc: Lee Jones <lee@kernel.org>, 
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>, Werner Gartner <Werner.Gartner@congatec.com>, 
-	mfd@lists.linux.dev, linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org, 
-	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
-	Markus Haberlander <markus.haberlander@rosenberger.com>
-Subject: Re: [PATCH v8 00/11] Congatec Board Controller: Add storage devices
- support
-Message-ID: <axApzd_cVguO1VWn@zenone.zhora.eu>
-References: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
+	b=layeZGmpKL99Ef3UInW7r0TTsiBiL7kHRgh/50HcX/i31dvYHCCLqRiKv2ZPFxKja
+	 COrknNsYvJ66V4rNmotfBTm17JVH+lp1m2Pm442ND9rECIn3o7xVipo7O+j8nRm+Fs
+	 vGNsWGFa0kLkMXBtAAo+Lf7kkeFQAcAsn/LZ5TGNvWjNanHUpaPC8I3yoGwUDr0w9z
+	 BASq68kkC4hKRMMs//SAxzGeiByoocEzuNm4vcFa3xHdyYNcOrT7cmQRjXHjCBcMsp
+	 ls0rLmaW9O1wl6oBFx2j4k1p8uqbddKwZq0yv60dw+eFInaIPBms5c8VbYPAXwbTcT
+	 l/9SeJTDKMJpw==
+Date: Wed, 2 Dec 2026 15:25:58 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Ronald Claveau <linux-kernel-dev@aliel.fr>
+Cc: Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, 
+	Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-phy@lists.infradead.org, dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
+Subject: Re: [PATCH v6 02/13] dt-bindings: soc: amlogic:
+ meson-gx-hhi-sysctrl: Add #phy-cells
+Message-ID: <20261202-nostalgic-cherry-caiman-e0b82e@quoll>
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-2-5ccdf57a6cf5@aliel.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,33 +66,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261130-cgbc-i2c-storage-devices-support-v8-0-83734a668a98@bootlin.com>
+In-Reply-To: <20261201-meson-drm-create-hdmitx-phy-v6-2-5ccdf57a6cf5@aliel.fr>
 
-Hi Thomas,
-
-> Lee Jones (1):
->       i2c: cgbc: Propagate hardware errors when polling read status
+On Tue, Dec 01, 2026 at 09:12:50PM +0100, Ronald Claveau wrote:
+> The HDMI TX PHY found on GXBB, GXL, GXM and G12A SoCs is controlled
+> through registers of the HHI system controller and has no resources of
+> its own. Instead of describing it as a child node, let the HHI system
+> controller act as the PHY provider, so that the HDMI TX controller can
+> reference it with "phys = <&sysctrl>". The PHY itself is instantiated
+> by the meson-gx-hhi-sysctrl driver as an auxiliary device.
 > 
-> Markus Haberlander (1):
->       i2c: cgbc: Fetch the status of a write transfer
+> Add the "#phy-cells" property (const 0) and forbid it for the other
+> system controller variants. Add it to the example.
 > 
-> Thomas Richard (congatec GmbH) (9):
->       mfd: cgbc: Fix use of negative error code as valid session handle
->       i2c: cgbc: Use real I2C bus names
->       mfd: cgbc: Add I2C platform data
->       i2c: cgbc: Use plateform data to get bus ID and adapter name
->       mfd: cgbc: Use PLATFORM_DEVID_AUTO for child device registration
->       i2c: cgbc: Add support for fixed frequency buses
->       mfd: cgbc: Add virtual I2C bus support
->       mfd: cgbc: Add virtual storage devices on the virtual I2C bus
->       i2c: cgbc: Register known I2C devices on the bus
+> The HDMI TX PHY registers differ between SoC families, so the driver
+> needs to know which family it is running on. Add SoC-specific
+> compatibles (amlogic,meson-gxbb-hhi-sysctrl, amlogic,meson-gxl-hhi-sysctrl,
+> amlogic,meson-g12a-hhi-sysctrl) to select the PHY variant.
+> 
+> Signed-off-by: Ronald Claveau <linux-kernel-dev@aliel.fr>
+> ---
+>  .../soc/amlogic/amlogic,meson-gx-hhi-sysctrl.yaml       | 17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
 
-How are we going to merge this series?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-While we agree, can I take patch 2 and 11 through fixes? They
-look to me independent from the rest.
+Best regards,
+Krzysztof
 
-Thanks,
-Andi
