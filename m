@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796217564;
-	b=rxmJZEnVINfTPi0y3peJE8Y1BT0WP+upOkoF2VZimj8Atp0ocnS1Pvh9/uEkiUYXbmFs
-	 VLuhVRDGwK1N7lk1rKaMzvPL7BdRLQ9UmNIDudAu4kU9hN8XkFHds29ue8cPQlOQvGEHV
-	 nGOpYfGdDYkiwmyDT0HOcaokJSjQrZy73qeP7wN/IYQt6bahsrVvOhSx+FUBkSDrcpCFn
-	 zqcJEJ7ECnybaBb8X7nWg2hfhqj3Za49ULTwTa6fxR5SOVlWOVNH+yMo2eU2SVqPgu0KI
-	 TZ13xUXpBMFfHKCsRO9Q9Q8/Bg/zg+eYU2EXlydauPa6l8uzCiekJzbTuoQKVBjQoqA==
+	t=1796217568;
+	b=RHRZab9Bs9Bov4bWKKAWjOMy38kaHr0OG1yjwz5l6CzGZix3G+7sLFRtBY2YfBqAL6Ux
+	 4y81ILd+mXo77gMyFrpuvipJYLaQXJn5mhAJRFxMyEdPZB97V9cs+BisBVG/jXSDdWIIn
+	 A/AiLzl8NruYi6O3FY6VXKC42rnwIi51vMKkhJZ7JfgZPm72KA6jWh0lIxbJ1VOBCTHKU
+	 4f5qZ6PafBdR+skaNDJzyYxCz3r+xcE7rtBZEB1xQYsYvGTfKoXraVbhkit/iO7LcQ/tf
+	 fIO3vxoUXbsx4p1IMDR3rhX6ad+Qyr1IBBboGhxLwThf5Gaod9m6cFDe1aHkGAfpNpw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217564;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217568;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=gIeR6l7PQ1q1uh5T4yulTl8kOnAww9bfKCyAwMOm4G8=;
-	b=Cd+oxzN6YnCr4n95oDkvzzu2G17I5Csp24Y+KiTfgKVm0xoAVRCKZ6qM50lCdq6BAk5H
-	 Fkb/Q8rtc+dIVYA/NpHs12vdcsM/v2dJRTiHeNyt65A13konY+vIib+IhghjuXOKiWCIM
-	 uSYSP3Z4orIgIve+Gvfmgc78vLgUM5s3sxnfsapdCHenVcoGXB4DHPRABNn7ASEbUzghl
-	 kQ9bwALEkAUtvDXGRu6LhuKu7eqO53M9+ITiKCXc1ZEL1ZUtpvlgzIG/jHZgcVf5AGFB3
-	 66PQEIhTfNsYncDW/WNwc1ZhHbNBJ1mi1RNE8ie5oUsxXqrPr2aQLMDDS9Z3ZIlHTQw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jaxEm6A2Lz3Z1LvSzEmhrov7ju9LzNrxeWicKFrJCug=;
+	b=MzBDi/sPIXdExd8KkRcz0lkJ26SLhdTsPaGrW60uBtqpyCQcznim/65Iwt0oiwvBrfJF
+	 DV/8qnI2Rz4fi/IKByXh+DndrINZSJu7e+ACmEfsRCBErKzhQ9B6ARcrvpxq8nx3xx5SE
+	 nyO3Y3p/wFSndGVgmgbnJINMN2xB3BFc+EYkGvdJ8AAFlAlhBvOKhVwZUT0N0+eLbEWdS
+	 8LkMwybYPhnpXWlgHVLwdKPOy2vViQ8NEOQn6uO5S/KDFGNQjnc+0vFQKqrTFLFJtJJgl
+	 2CWGYV6w3TNesP+EI7NlkJHZEW0uEYsEuctHzHlY7wsbCTOoX6zQbZPN1fOw5v+DYDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=isslab.korea.ac.kr;
 	spf=none smtp.mailfrom=isslab.korea.ac.kr;
-	dkim=pass header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PZWnefHK;
-	arc=none smtp.remote-ip=209.85.215.172
-Received: from mail-pg1-f172.google.com (mail-pg1-f172.google.com [209.85.215.172])
+	dkim=pass header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZygLomFw;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F9C8606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:19:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F9C8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DE4E606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:19:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DE4E606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=isslab.korea.ac.kr
 Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=isslab.korea.ac.kr
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=PZWnefHK
-Received: by mail-pg1-f172.google.com with SMTP id 41be03b00d2f7-cdb1199bfd8so6156077a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:19:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=isslab-korea-ac-kr.20260707.gappssmtp.com header.i=@isslab-korea-ac-kr.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=ZygLomFw
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so2378024a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:19:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1796217562; x=1796822362; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=gIeR6l7PQ1q1uh5T4yulTl8kOnAww9bfKCyAwMOm4G8=;
-        b=PZWnefHKK3zgeBvwRQfDJDwNlpd7gOLgD4/5ViPy/6SGFdOJweldB22VoMxJq+K4Ty
-         jZCTF6ve8UJC8s1NfdgyPG4Fiyt/nOeFpsy6K4Bbkxop2T4nwWtIqWjjb3ZeMitO1LxI
-         zkSHmUsU6kIOzrOfPcaOcBkE0t2//wpBNqENLlzDYGmBrHKNmS5cLKMFNOOVCU3srQJQ
-         J/2Nm2xLFz5lNj3VeiisP09PlT260sR/exxvP9g70WZiqCEuP08Ex4BBPK9Z8vQpyxQX
-         fk+ykAXYg/sl8JBQwda+rsGIEWltUMEWotbpEY6bd/qUIkcnWCzL33atrk+iD4Vilk9n
-         Mq9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217562; x=1796822362;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=isslab-korea-ac-kr.20260707.gappssmtp.com; s=20260707; t=1796217567; x=1796822367; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=gIeR6l7PQ1q1uh5T4yulTl8kOnAww9bfKCyAwMOm4G8=;
-        b=NWPuVDVCKYAsGcfW/2mc2UiIYq/lSPyl1Rjx7i3FvOHUN6YxigfnyPe6pXatzKiO2+
-         tGXRj41UT5zPrRa8yvUZ0OdFztFCIsE5Nx9OYoD+YgGb9P8oKSC0KFNoNuBZhZmrnf/z
-         Uu+/CEmGore7+AbiDuC64ZZfIwjb1B6jo5eOkkG7OabmqFPCB7xMAU0PXPZUSFmS/aAU
-         QFS1F3EB4sQgfxaw4NBMdVgiWfyCXGEOv0JS69VOEBoWv28zLqBYmdoMfyj4GFYtGtp8
-         fUI1eyZtpR8RUvGvs+kGAJ8WpLAfa9c8h9OsBpe5Dw/PNWhxpMOrMIpz5vusnHCsTGZL
-         HuXQ==
-X-Forwarded-Encrypted: i=1; AL+hErH9HIkklbIWj2ECz5Tyz/Z3ebOdaGQGXWsRizKAT7CqpnxThMjhmWrMaA0osh8oMZ8tK/JoqJeyA8/T038=@vger.kernel.org
-X-Gm-Message-State: APuU4Z92Iac30+XicqMitYdLRypiXkfEGQdxQbqthSZb5fAKLs8f67Tm
-	Ghjmg/HshMF/ppklxGYnl+nl7plwFmMxOdXrR9AHLAlmt9Gs7M6+0ll5zG99rRS8BHw=
-X-Gm-Gg: AZFdTZcTmuPPAYhhqDzBCpf9CTGL3v/hSySED2neRJ0PFdbKqxxh44pznCpu0g+7YsR
-	GYAYEi2akmGDRNy4xncv5uWgPkaBiCS/lHZ8q3B/qzRSGY8/+emYejcg8/LqsrYmaHekW6MjHy8
-	RuMJCC3Ksf9lCbz9UHWhWpG+knTBamfI/ePr2FTqZvMg1aPcm6yHXSKjZoMktWg2MQVhzmM/vx/
-	gRXRLC8ssy2twvNHxJD4Ar0z/WF8TKMXgvmGJds18wmR3zdrZp1bI/3smH5hJ3pBLTEldp6ZE63
-	Zg7KplJRDRw2RsL8NV8Xor1jI26JGKd7afpcJ5IS+ZQGdtPz8fj7qWyxnTXsbWOqj8URTHIU3tP
-	NC1CDZpCu5uI9y8OBOfQFfz3/8lkOoKXGMJoMdXeM0chatMaQT4DTRXB0K7AAdFd6QHSS1nLipW
-	BGVvsSBQ3L9do6v1NXmDZo0uzYQJjsc9PkCJmCpVbg0kanFBKezMRPTm4i0+DhYurpwAcF9aK3N
-	INi2TpSXd+yx3Knfzp0K+4WKkT4bWcTiOtUpvMv7EKPl/4jTlKi/ywcFyup4bR2dzaA9UK1Mbl3
-	hdCRQCKZTMirTVLgYl31LLxmG9wulcAFR5imJqYz27XvQTXheZXwsQpbxg54F4XASkJcagsAu61
-	ytboctG20XqJxJI9DwVjv/TSysjgei2YD+JVNsA==
-X-Received: by 2002:a17:90b:3a4d:b0:3b4:52b:4dd with SMTP id 98e67ed59e1d1-3b41c9c0507mr41942333a91.65.1796217561974;
-        Wed, 02 Dec 2026 05:19:21 -0800 (PST)
+        bh=jaxEm6A2Lz3Z1LvSzEmhrov7ju9LzNrxeWicKFrJCug=;
+        b=ZygLomFwQAcDl0h1oziAYDlaLtHxcci5mlZMvL28xMOLJtLk+ufuoWQWQRQ6KHDrGk
+         /HekMPElkGrrG9kPtUAGur30UwzrZu7a0HmTxOHw8NtXUx625YCZ46E/6nc0niK6DMfJ
+         5fgLm0UWxdEy1LDhkMIKsguD9n+MbYipKHZ9+ozRC59LIm9Bl6ho3CK571t6Na3lJ2M8
+         BpEi86vIssPrSroEj0J5zlQqB9QO/AFlK6uq8mdhQ0/mGNfQaGjjbLekekqa4bGsPj1p
+         UG9IVCb0wJfS+BupYugvnkbNIbOlNsYRX1yOz/QLUsmvhMGRP4jrVG92vcnVT743xGmi
+         nghw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217567; x=1796822367;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jaxEm6A2Lz3Z1LvSzEmhrov7ju9LzNrxeWicKFrJCug=;
+        b=nt9nIq4AF0Q2snaD3qwaqcHNLr0sqjsvetEJZJflCEkrERJWI9iYx+0kRDUWn8HW++
+         HI0TLzQ+udlVlggAD74CgZXmSllodAx4Tm9up6pReBKh99V85vrIAbjQFBb2szHgcvzr
+         e7HhEaUrffZ7Mm7gsG2W41DRC1oaa92EaFAV8rHA4sD426c1qvIE9cZje7NRQFGoGz9L
+         MtqENFTXBpJi9tduM67Yr8yGFgzoEZSIonOSMfBt41bfU5i+Q7Guj59BzRy2msHIIxGz
+         y4WTZhh4ouhg/QI7mPNtLO65bhgP49xsfY6q6L8Wr224axqu+gXScAHyOHYsYqdDZQ7a
+         b7Lg==
+X-Forwarded-Encrypted: i=1; AL+hErGFIrh0jTBSdtjLseVWLEvFOa/z3Ucrp8UfXWbuGR73xLf/HkDAKzhE5/MHDYLfolZO8OYbxxVqvfeoo60=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9YsOCfybe8Jn+iqAg4lE0EMH3Qr7BKUsJTCrTwBhn2xPgztoDX
+	7pT7WJqaUAe9+gJ3QPndmEtGEa7lVeMJ5ZyMO7T6Rtn3csWNC4fN6NyqtJbLinw9KrA=
+X-Gm-Gg: AZFdTZfue71n/u4v0KtEa9i9f39gLRHSn8xuY2CUoG9tFl6uiXn80yWnME1Wk3wWsyF
+	h4aSGqygySB2zIqdrkkwavZK7dXEf37wm5/PDcdGk/WAmklBlS5iDnxIrbjdFaWJHBJLEut4onr
+	cBlce5yKku/rThktx9GSFNwglcqu74OACNWR3ODtvZ9ORlCxCHU26QGbjwQqqn/OeKjBwAkcbpg
+	MuOK61RFTanZwVEstRpir6f5fK3FpZ6JXHHzhLZ/dgNqA1yYY1qqiE7Y9kVSz29tRLPy9tCCvyT
+	LJDlL8nJwJ8UVL/ZO+5HkeEXfTk5Qa8qEZRqv9pYG4LUEfSHi6vd2UE2FFJEXspBnaP2bKgZZKV
+	IqxksrLAtEkiA67KB2OXtVb00rl+AepNvrZK4+nnx1PWOLuYKBkrB2q5wlXiPpdTOWsHFRanSWa
+	QoFyxWn098SLxMGhwARqZQGW6KmSI9n17Dt+O20BMQ2d8q6YIXF6JAjZZmrdHgaSI0XDIqE1lB6
+	hFefJjaII4f1xXu70At9UrSYY9+CzLi4gPFbtchZsaZ7J0hKjE6ds8fGI8BvEJdg5yYEd/e0p4b
+	x2gwcXXUtlcANB728YFScQljw7XbS9IcGwm63dJg6j3zlctuwLw2jCAwvmal92ZPk3KEVJDl3PE
+	THBklTDx9vBN3blDsgxp7vMMNrD6akwlBDP3J6Q==
+X-Received: by 2002:a17:90a:e7d0:b0:3ac:929e:691 with SMTP id 98e67ed59e1d1-3b41c8d5a52mr38628593a91.17.1796217566697;
+        Wed, 02 Dec 2026 05:19:26 -0800 (PST)
 Received: from localhost.localdomain ([2406:5900:1044:110c:692b:79be:9ef5:6ca5])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm64821740a91.3.2026.12.02.05.19.19
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b40f4312dfsm64821740a91.3.2026.12.02.05.19.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 05:19:21 -0800 (PST)
+        Wed, 02 Dec 2026 05:19:26 -0800 (PST)
 From: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
 To: hch@lst.de,
 	kbusch@kernel.org,
 	sagi@grimberg.me
 Cc: linux-nvme@lists.infradead.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v4 0/2] nvme-tcp: do not refer to a timed-out request after completing it
-Date: Wed,  2 Dec 2026 22:19:07 +0900
-Message-ID: <20261202131909.2556796-1-yhlee@isslab.korea.ac.kr>
+Subject: [PATCH v4 2/2] nvme-fabrics: do not leave a timed-out command's id resolvable
+Date: Wed,  2 Dec 2026 22:19:09 +0900
+Message-ID: <20261202131909.2556796-3-yhlee@isslab.korea.ac.kr>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202131909.2556796-1-yhlee@isslab.korea.ac.kr>
+References: <20261202131909.2556796-1-yhlee@isslab.korea.ac.kr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,178 +102,150 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-When a command times out while the controller is not LIVE,
-nvme_tcp_timeout() completes it in place: it stops the one queue the
-command was on and ends the request, which frees its bio and hands its
-command id back to the tagset.
+nvmf_complete_timed_out_request() ends the request with
+blk_mq_complete_request() and not through nvme_try_complete_req(), which
+is the only place the host advances the generation counter that
+nvme_find_rq() checks against an incoming command id.  The id goes back
+to the tagset while the controller may still answer it, so the next PDU
+the transport receives for that id resolves onto a request that is no
+longer in flight.
 
-Two references to that command outlive the completion, and they are
-independent of each other:
+Stopping the queue first is not a barrier.  SHUT_RD does not discard what
+the socket has already received, and read_sock() does not look at the
+shutdown state.  A queue that never went live is not stopped at all:
+in-band authentication runs inside nvmf_connect_admin_queue() before
+NVME_TCP_Q_LIVE is set, and nvme_tcp_stop_queue_nowait() reaches
+__nvme_tcp_stop_queue() only if test_and_clear_bit(NVME_TCP_Q_LIVE)
+succeeds, so such a queue keeps a healthy socket and a running io_work
+until the next connect attempt.
 
- - the queue's send references - queue->request, and the links on
-   send_list and req_list - which only the send path drops, and the
-   send path is what stopping the queue just shut down;
+One response for the abandoned id is enough.  With the preceding patch
+applied, a capsule response for it resolves onto the request and
+completes it a second time:
 
- - the command id itself, because nvmf_complete_timed_out_request()
-   ends the request with blk_mq_complete_request() rather than through
-   nvme_try_complete_req(), which is the only place the host advances
-   the generation counter nvme_find_rq() checks against an incoming id.
+  [   16.906252] Oops: general protection fault, probably for non-canonical address 0xdffffc0000000031: 0000 [#1] SMP KASAN NOPTI
+  [   16.916384] KASAN: null-ptr-deref in range [0x0000000000000188-0x000000000000018f]
+  [   16.917528] CPU: 1 UID: 0 PID: 26 Comm: kworker/1:0H Not tainted 7.4.0-rc4-N1SKR3-00743-g4236649415e0-dirty #37 PREEMPT(lazy)
+  [   16.919364] Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+  [   16.921368] Workqueue: nvme_tcp_wq nvme_tcp_io_work
+  [   16.922203] RIP: 0010:blk_mq_complete_request_remote+0xce/0x800
+  [   16.923119] Code: c1 ea 03 80 3c 02 00 0f 85 05 06 00 00 48 b8 00 00 00 00 00 fc ff df 4c 8b 63 10 49 8d bc 24 8e 01 00 00 48 89 fa 48 c1 ea 03 <0f> b6 14 02 48 89 f8 83 e0 07 83 c0 01 38 d0 7c 08 84 d2 0f 85 61
+  [   16.925806] RSP: 0018:ffffc900001bf7c8 EFLAGS: 00010203
+  [   16.926596] RAX: dffffc0000000000 RBX: ffff88800b8cc000 RCX: 1ffff11001719821
+  [   16.927735] RDX: 0000000000000031 RSI: ffff88800b8cc000 RDI: 000000000000018e
+  [   16.928856] RBP: 1ffff92000037efd R08: 0000000000000001 R09: 0000000000000000
+  [   16.929917] R10: ffffc900001bf65f R11: 0000000000008000 R12: 0000000000000000
+  [   16.930980] R13: dffffc0000000000 R14: ffff88800bae7000 R15: 0000000000000018
+  [   16.932048] FS:  0000000000000000(0000) GS:ffff88811d763000(0000) knlGS:0000000000000000
+  [   16.933266] CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+  [   16.934127] CR2: 00000000004474b0 CR3: 000000000985c002 CR4: 0000000000770ef0
+  [   16.935201] PKRU: 55555554
+  [   16.935621] Call Trace:
+  [   16.936009]  <TASK>
+  [   16.936352]  ? __asan_memcpy+0x3c/0x60
+  [   16.936953]  ? __pfx_blk_mq_complete_request_remote+0x10/0x10
+  [   16.937818]  nvme_tcp_recv_skb+0x7f8/0x60b0
+  [   16.938551]  ? __pfx_nvme_tcp_recv_skb+0x10/0x10
+  [   16.939200]  __tcp_read_sock+0x1ab/0x810
+  [   16.939727]  ? __pfx_nvme_tcp_recv_skb+0x10/0x10
+  [   16.940340]  ? __pfx___tcp_read_sock+0x10/0x10
+  [   16.940930]  ? __local_bh_enable_ip+0xa7/0x120
+  [   16.941523]  ? lockdep_hardirqs_on_prepare+0xdc/0x190
+  [   16.942182]  nvme_tcp_try_recv+0x15f/0x520
+  [   16.942723]  ? __pfx_nvme_tcp_try_recv+0x10/0x10
+  [   16.943374]  ? reacquire_held_locks+0xdd/0x200
+  [   16.944013]  nvme_tcp_io_work+0x320/0x730
+  [   16.944630]  ? __pfx_nvme_tcp_io_work+0x10/0x10
+  [   16.945281]  ? lock_release+0xc6/0x280
+  [   16.945808]  process_one_work+0x8d0/0x1b50
+  [   16.946390]  ? __pfx_process_one_work+0x10/0x10
+  [   16.947020]  ? lock_acquire+0x18d/0x300
+  [   16.947560]  ? lock_is_held_type+0x8f/0x100
+  [   16.948109]  ? __pfx_nvme_tcp_io_work+0x10/0x10
+  [   16.948711]  worker_thread+0x528/0xeb0
+  [   16.949217]  ? __pfx_worker_thread+0x10/0x10
+  [   16.949780]  kthread+0x300/0x400
+  [   16.950220]  ? __pfx_kthread+0x10/0x10
+  [   16.950720]  ret_from_fork+0x52e/0x780
+  [   16.951254]  ? __pfx_ret_from_fork+0x10/0x10
+  [   16.951859]  ? __switch_to+0x572/0xdd0
+  [   16.952399]  ? __pfx_kthread+0x10/0x10
+  [   16.952937]  ret_from_fork_asm+0x1a/0x30
+  [   16.953549]  </TASK>
+  [   16.953960] ---[ end trace 0000000000000000 ]---
 
-One patch each.  1/2 is byte for byte the patch posted as v1 and has not
-changed since.  2/2 is new in this version: it replaces the
-queue->rd_enabled gate that v2 and v3 used with a generation advance,
-for the reasons below.  Either patch can be applied or reverted without
-the other, but they close different halves of the same hole, so both are
-marked for stable.
+With this patch the same response is refused instead:
 
-Our continued audit of this path is what moved the second half onto the
-command id rather than onto the queue.  Three receive paths resolve an
-incoming id - nvme_tcp_process_nvme_cqe(), nvme_tcp_handle_r2t() and
-nvme_tcp_handle_c2h_data() - and all three go through nvme_find_rq(), so
-advancing the generation closes them together, while a per-queue receive
-flag closed them only for a queue that had gone live.
+  nvme nvme0: request 0x0 genctr mismatch (got 0x0 expected 0x1)
+  nvme nvme0: got bad cqe.command_id 0x0 on queue 0
 
-Two notes on scope:
+Three receive paths resolve a command id through nvme_find_rq(): the
+capsule response above, nvme_tcp_handle_r2t() and
+nvme_tcp_handle_c2h_data().  The R2T one needs nothing unusual on the
+wire.  nvme_tcp_try_send_data() deliberately does not advance
+req->data_sent on a request's last payload send, because that would race
+the receive path completing it, so a fabrics command whose payload goes
+out in a single send still has data_sent == 0 with data_len == 1024 after
+it has been sent in full, and a stale R2T at offset 0 for the full length
+passes both of nvme_tcp_handle_r2t()'s length checks.  The request goes
+back on req_list and the send path walks the bio the completion freed.
 
- - nvme_tcp_stop_queue_nowait() already clears NVME_TCP_Q_IO_CPU_SET and
-   queue->tls_enabled outside the NVME_TCP_Q_LIVE test, so a queue that
-   never went live has those two reset while its socket stays up.  That
-   is mainline's behaviour today, and neither patch changes it or relies
-   on it; it is not part of what either patch fixes.
+No conforming target answers a command twice or sends an unsolicited R2T,
+so each of these was reproduced by making the target send that one PDU.
+The controller is a remote peer; nothing on the host has to cooperate.
 
- - 2/2 is not the "nvme: reject completions for requests that are not in
-   flight" proposal [1], which added an MQ_RQ_IN_FLIGHT test inside
-   nvme_find_rq() and was not applied.  That one rejects on the
-   completion side, from the request's current state; 2/2 advances the
-   generation on the timeout side, so the id the controller was told to
-   use simply stops matching.  That also answers the objection raised
-   there - a reused tag turns in-flight again, and then a bogus
-   completion cannot be told from a real one - because a reused tag
-   carries a new generation.  And R2T and C2HData are not completions,
-   so they were never in that proposal's reach.  The same distinction
-   applies to "nvme: bump genctr when cancelling a request" [2], which
-   advanced the generation in nvme_cancel_request() for a PCIe
-   controller posting completions after the host stopped waiting, and
-   was not applied either.
+Advance the generation where the host gives up, under the same quirk test
+nvme_try_complete_req() uses.  A retry is a new dispatch through
+nvme_setup_cmd(), which recomputes cmd->common.command_id from the
+current generation, so retries are unaffected - including the in-band
+authentication retries on a queue that never went live, which still
+recover in one command timeout.
 
-2/2 touches a helper two transports use.  Everything below was measured
-on nvme-tcp; nvme-rdma was not tested.  The generation advance 2/2 adds
-sits in nvmf_complete_timed_out_request() itself, which nvme-rdma reaches
-from nvme_rdma_complete_timed_out() in the same state - the queue
-stopped, the request about to be ended without passing through
-nvme_try_complete_req() - so it applies there identically; that part is
-read from the source, not measured.  nvme-fc does not use this helper.
+What this does not cover: a controller with NVME_QUIRK_SKIP_CID_GEN gets
+no generation at all, but nvme_try_complete_req() skips those too and the
+quirk is set only for PCIe devices, which do not reach this helper.  The
+generation is four bits wide, so sixteen completions of the same tag
+bring it around; that bound is pre-existing.  And nvme_cid_to_rq(), used
+by nvme_tcp_recv_data(), still checks nothing - it is only reachable once
+nvme_tcp_handle_c2h_data() has accepted the PDU, which is the check this
+restores.
 
-2/2's Fixes: tag names the commit that factored the helper out, because
-that is the point from which both fabrics transports complete a
-timed-out command through one shared place that does not advance the
-generation.  The deeper origin is commit e7006de6c238 ("nvme: code
-command_id with a genctr for use-after-free validation"), which
-introduced the generation check this relies on; if you would rather the
-tag named that commit, say so and I will respin.
+nvme-rdma reaches the same helper from nvme_rdma_complete_timed_out() in
+the same state, so the advance applies there too; that was read from the
+source, while everything measured here was measured on nvme-tcp.
 
-[1] https://lore.kernel.org/linux-nvme/20261103-nvme-double-cmpl-uaf-blk-mq-v1-1-b10fea474423@igalia.com/
-[2] https://lore.kernel.org/linux-nvme/20260913124053.86565-1-mateusz.nowicki@posteo.net/
-
-v1: https://lore.kernel.org/linux-nvme/20261129031537.1993449-1-yhlee@isslab.korea.ac.kr/
-v2: https://lore.kernel.org/linux-nvme/20261130104426.2140231-1-yhlee@isslab.korea.ac.kr/
-v3: https://lore.kernel.org/linux-nvme/20261201113916.2322397-1-yhlee@isslab.korea.ac.kr/
-
-Sent as its own thread this time.
-
-Changes since v3:
-
-- The receive half is now closed by advancing the command id generation
-  where the host gives up on a command, not by turning a queue's receive
-  off.  v2 cleared queue->rd_enabled in nvme_tcp_stop_queue_nowait(),
-  outside the NVME_TCP_Q_LIVE test; v3 moved that clear inside it.
-  Neither placement can be right, because the flag cannot separate the
-  two things that have to be separated.  Outside the test it also
-  silences a queue that never went live, and that is where in-band
-  authentication runs, so every auth retry lost its answer: with one
-  authentication response abandoned by the target, the unpatched kernel
-  and v1 take one timeout, 10.1 s, and authenticate, while v2 takes
-  three timeouts, 30.2 s, and fails.  Inside the test authentication
-  recovers again, but the queue that never went live is then left with
-  no gate at all.
-
-- Carrying the audit onto that residual is what changed the shape of the
-  fix.  The v3 changelog said a second completion was the worst left
-  behind.  That was measured against a target that never answers a
-  command it has already answered, so there was nothing there to see.
-  With the target made to send one response for the abandoned command
-  id, the residual is a fault on the first attempt.  Four injections,
-  one stale PDU each, same build per arm, nvme_core.io_timeout=10:
-
-                   stale capsule   stale R2T    stale R2T   stale
-                   response        in capsule   out of      C2HData
-                                                capsule
-    unpatched      GPF             KASAN UAF    KASAN UAF   refused
-    v2             clean           clean        clean       clean
-    v3             GPF             KASAN UAF    KASAN UAF   refused
-    1/2 + 2/2      clean           clean        clean       clean
-
-  With 2/2 all four are refused by name - "request 0x0 genctr
-  mismatch (got 0x0 expected 0x1)", then "got bad cqe.command_id" or
-  "got bad r2t.command_id" - and the stale C2HData does not even reach
-  the direction check that was refusing it before.
-
-- The R2T column needs nothing unusual on the wire.
-  nvme_tcp_try_send_data() deliberately does not advance req->data_sent
-  on the last payload send of a request, because that would race the
-  receive path completing it.  So a fabrics command whose payload goes
-  out in a single send - Connect, auth_send - still has data_sent == 0
-  with data_len == 1024 after it has been sent in full, and a stale R2T
-  at offset 0 for the full length passes both of
-  nvme_tcp_handle_r2t()'s length checks.  Payload in the capsule,
-  nothing about the host changed.
-
-- With the generation advance, in-band authentication recovers exactly
-  as on an unpatched kernel: one timeout, 10.05 s, authenticated,
-  connect returns 0, against v2's three timeouts, 30.18 s and failure.
-  The advance does run on that path - it fires on the abandoned auth
-  command, on a queue that never went live - and nothing is refused
-  afterwards, because a retry is a new dispatch through
-  nvme_setup_cmd(), which recomputes cmd->common.command_id from the
-  current generation.
-
-- Three things the generation advance does not do:
-
-  * A controller with NVME_QUIRK_SKIP_CID_GEN gets no generation at all.
-    nvme_try_complete_req() skips those too, so this is the existing
-    policy and not a new hole; the quirk is set only for PCIe devices,
-    which do not reach this helper.  1/2 is unconditional either
-    way.
-  * The generation is four bits wide, so sixteen completions of the same
-    tag bring it back around.  That bound is pre-existing and unchanged.
-  * A response for an abandoned command id now fails nvme_find_rq() and
-    goes to error recovery, where before it was resolved onto the
-    request.  That is what already happens for every other generation
-    mismatch.  nvme_cid_to_rq(), which nvme_tcp_recv_data() uses, still
-    checks nothing; it is only reachable once
-    nvme_tcp_handle_c2h_data() has accepted the PDU, which is the check
-    2/2 restores.
-
-- On the original stimuli the receive-side shape the first Oops came
-  from is closed.  With an already-live I/O queue held for as long as
-  the controller is CONNECTING, the command id the controller holds
-  still resolves onto the completed request 128 times out of 128 with
-  only the send-side half, and 0 times out of 128 with 2/2 as well
-  (nvme_cid_to_rq() keeps resolving, as above).
-
-- Rebased on 7cd8495c0f16.  checkpatch --strict clean.  The six
-  ordinary-path checks pass 54 of 54 across mainline, v7.3.6 and
-  v6.12.118 on three arms - unpatched, v3, and both patches applied -
-  with 0 KASAN reports, 0 warnings and 0 oopses in all nine runs.
-
-Yehyeong Lee (2):
-  nvme-tcp: drop the queue's reference to a timed-out request
-  nvme-fabrics: do not leave a timed-out command's id resolvable
-
+Fixes: 93ba75c90524 ("nvme-fabrics: add a request timeout helper")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yehyeong Lee <yhlee@isslab.korea.ac.kr>
+---
  drivers/nvme/host/fabrics.h | 11 ++++++++++-
- drivers/nvme/host/tcp.c     | 24 ++++++++++++++++++++++++
- 2 files changed, 34 insertions(+), 1 deletion(-)
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
+diff --git a/drivers/nvme/host/fabrics.h b/drivers/nvme/host/fabrics.h
+index caf5503d083329..2e3a4a5af2d44b 100644
+--- a/drivers/nvme/host/fabrics.h
++++ b/drivers/nvme/host/fabrics.h
+@@ -202,10 +202,19 @@ static inline char *nvmf_ctrl_subsysnqn(struct nvme_ctrl *ctrl)
+ 	return ctrl->subsys->subnqn;
+ }
+ 
++/*
++ * This does not go through nvme_try_complete_req(), so advance the generation
++ * here: otherwise nvme_find_rq() keeps resolving the abandoned command id onto
++ * a request that is no longer in flight.
++ */
+ static inline void nvmf_complete_timed_out_request(struct request *rq)
+ {
+ 	if (blk_mq_request_started(rq) && !blk_mq_request_completed(rq)) {
+-		nvme_req(rq)->status = NVME_SC_HOST_ABORTED_CMD;
++		struct nvme_request *nr = nvme_req(rq);
++
++		if (!(nr->ctrl->quirks & NVME_QUIRK_SKIP_CID_GEN))
++			nr->genctr++;
++		nr->status = NVME_SC_HOST_ABORTED_CMD;
+ 		blk_mq_complete_request(rq);
+ 	}
+ }
 -- 
 2.43.0
 
