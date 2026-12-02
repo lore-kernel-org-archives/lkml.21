@@ -1,101 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217176;
-	b=M9TzdEse19FCoE1aIkKx79U7s9IRH01mbHFp+Pv4E6dGA6M4rKa0Obirerdd9v4yZsJY
-	 /ExqUujGqO8BRYQcGOK8uBC32Qv5HwENlOPxNZKfKllg45RVY5Mt9WUl+Kz1EoBbhA4sS
-	 /GwF4L2BiDyH1WlCe2NH84LdPkQ6ZYEes+ncV7kFvIAaGGaqP7t9vAAUblSuU1PmM7RsE
-	 OhmUTC8Kn6gVoFCAZPZjgHnp1Gcnr762mXLB78T4KNnyormvUri6s+SRwWK+fzXFWdXgI
-	 hpdg7Fn6PkugXonhZf7WRYaXNeJG/xGg+Mu2QNTaWERHw7J9m3wibHXVcXO+2qIrA3g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217176;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=dw83R2HLUzipvrSnB7NOSRT1cVwVxkld5v+YfQiPCBU=;
-	b=ubLyOCZOFS4wb1vsXWexRAjsDVj8EHlnwK7RV8gXSGIlLjBaHlxIjrV3FsPfo2z8aZgi
-	 TfZHBt9t/jiTUb1PlMN5P2YEWAL9lxz1fjPy3Vs0P87AKfK6pBclBvrjRvW5yNOwaJSXd
-	 pfnEcdIM98c1DrmUQB72C/Y8ReYT8xELNDO94c8psxmJ+40q/S0+0crEIb2wuWJ0g4J7o
-	 hh8bj8O15GTYWbk3foL448VHKxN3DWgY24CRoppCEbtM7fF/UiagljmXaskkE51vxH4HC
-	 j/0J4pT5fIsTs9QLfHBFuaVXV/mEPs93alc5xmpH3k3QdHCWxUJZMdZD0qNRiJtZ/QQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Je8fFDTV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796217227;
+	b=tUabZl1magDYlXYxYfeRc+66QsNwVlH3YFM0OXSuizXixESzvnYUlC815gqgol4hr0eI
+	 +pAEHh9zkAVoX3oiTegV2DKsTnVk4o9uewcn4yMz+xGWS9443y2VqBUztWFsoC+QB1aWR
+	 l2mm9sbMg9sF+wLC3boPCheWva39br0YulCNNh1Fucjr6+pgRc55GYgscdLQSSjNPxTG1
+	 GsZyh72OieVkaA8Gc8MyUmGaSwXWN9h31pvwdAOgJ6UeHUyZOnwnr2oXlrRD/8pCcm1M+
+	 z+p8t+I+KVwhto4wPYRLuNCtXGHA1VF32Wcar8yMnTu1BY6aif3hCBaL9s4SrxY/TOQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217227;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
+	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type:
+	 Content-ID;
+	bh=z4z5Hd3mLIQ3/pi4Xm4s8fBftP6T7OgqaVboY9foDvo=;
+	b=jvfwehh+2/OUjy7bdA4S8VwuZgS6lrqT+DQQedEnxzwvIjx+j1/+ml+q0tuNg9e/KNFB
+	 EZlwVyPpm1eD/aUaiZgQ+VL8CrPo0mqglbLzNJfrU3whOEVgccK9kuiSVd85KtewwsLRl
+	 w4jzoqED/5qop1ggUwPU/gdRiq5YFHy2I30Z8C1wI/2UDYDHC01MwMw4t9tH3xO42drdK
+	 WAq/TDax0gXZkq+ZET/o8TNX8tToIBTNEDXZdxAaPuTLl3Ion2KcEEB4LREg/tN1nVbr1
+	 mG4Z2YlHSpgjYCUZMdR5kUDVHFcOQD3MTpkvi1I1yXchrNwxmrncJ9F6WZ8LxcxkOng==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SceuVne9;
+	arc=none smtp.remote-ip=198.175.65.18
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B634F606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:12:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B634F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 680F9606A31A;
+	Wed,  2 Dec 2026 13:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 680F9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Je8fFDTV
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b5c0d8a835so39714587b3.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:12:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796217175; cv=none;
-        d=google.com; s=arc-20260327;
-        b=PehCr+MwJ64v++SZA9sM8t91waHGm8SC+MqdPTdSc5XE01Ypzbemaj7VKeNwLiREWN
-         go5VMqrKAzt2TlWXAOOgHG4PXUqtaPrrtgla+KuHrT/Oj+Ukn4ID4i5x6IN1v4ysZVc4
-         mf7rqMjEXfRIF9oTKg908wvfrbJaLgTIrNOSYaqu6uKWa3WpOZRmm+zTSCNrGSA5lytu
-         K26UMxCBARAIibIckaSqnM/+qAi/qBFM6Q1xJPGqcSVF/K/j81ZgtkJVkMNAUWnHO0YN
-         Qc3/LBPtyuWTXTffCngwjgGoIi8GMuZV+rKnVGlOlYCMBiaaVSvs93u7RleIu3bZ7zFK
-         ttBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dw83R2HLUzipvrSnB7NOSRT1cVwVxkld5v+YfQiPCBU=;
-        fh=iYTEPXv8yHt8Fs9K0Sy9rZc6iEfzsmG+LAULX2dcvI4=;
-        b=aoqzlrNwgKQfj759MyMc2cBb4e6gwGnbqRtvTS4sm1DlYhMSejw6pDjFnH4h0NEOio
-         a7XhGZiXbsR8Cb7+F3RRj0VLvq6aVn9olqu2IpYi3ZpYEXUF3/KuixaH0Fhe4gVESzq9
-         uJ9DyI+GobCiixzEC8q6vJd0Hj6YqdDkK234QMMdnKvqjU9igl5EaKsKrxxN0/l5gz0K
-         pBCoD7qKGt8lpYc7lsc2PzT2Fcr6vfgxgOaONvABg3CuH8igX428kZH8MXinWo8Ngjac
-         IqqJiFLvrD3K4AyFBC3Tu+L70062E6vD+E8hoJusZF2I5DYA2DpOYPyKMvUF6Z1Fc1sF
-         tgHw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SceuVne9
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796217175; x=1796821975; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dw83R2HLUzipvrSnB7NOSRT1cVwVxkld5v+YfQiPCBU=;
-        b=Je8fFDTVaQ4zVRmzeP7O3jgXs1sZ3Cuj8kyo3b4cRHzNZABjiVGkfEbk85Y0jwvJFR
-         2Dhj1ODdHoDFTYlTHYXpXbyrdYxLEc5N46l4DAqSs4g20n22pSdSW7rTqOTmUdSYoHAq
-         9zUbqt3Dnn9ywkQwY6uiWVtagF4shp3DDA4nrv/pzYRF2vbfwdGxR1xsOIim4O5/K31J
-         6p6RRKLOp8SR6jUvD9mILFWoiCAIBQbovpHXwyR2K+O4R4FLDuez6i4hwVxmLelSHuh8
-         6d48Z0LTE5do/2QFEbgu67xQBK5rVX5DSEItz+v/O1aGWP/yGS06Wea1K7HSjsJ6ePqo
-         r5IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796217175; x=1796821975;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dw83R2HLUzipvrSnB7NOSRT1cVwVxkld5v+YfQiPCBU=;
-        b=a2picGYyn0OVp31iA3GD+iScquhv14nfCP6jRxUObYJZ0aBboKki+KXwFUdqn1TTNO
-         um8glH+HCmJj/+ahIZTxRWQ3x5k6ho40vCFw8bxCDbZx+DA4Og+Y0Bs8jHxyZD9EWLJn
-         2AnhlhuByZL8hL0Nwli3iLUWtL4SfRuzGmCK2Na1Y56m8AHXuLv5EWv0OTp+hLf/LLMb
-         l3fZEleqCinDHEsn7V2o8Ia9MVprJLtnPatdOBpAj82l2rT0Qv9rQQS2Zi+CcUqWB02C
-         MivUvUNH/xvjZG9aRCVPJkIVKuNAi3AWSCLLr0SOF1rQNO/OjDwublPg2ziTbVDtYArr
-         Y8tg==
-X-Forwarded-Encrypted: i=1; AL+hErFIJCPTA8rxFE5xiRW49nOSz27MtMolV/saO4xrD3MVBGV942l7V/BzOCH9/Ds/St3Z1UkXADQv+q17GCM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ad4tCdEUCAUIk6ukuBE35tWBz4vLcIoKhwvAZJK1ohB0IoYaK
-	FhiEzB1advRusif1b9UOojvbsLIzuicc8/5j/q2ws1AGiPeKaVaS8dAkwNKDmNsqqCsrzYa26GE
-	Gq+Hj/kZWCg1cmiDvlbAvs4LSW8JmjvE=
-X-Gm-Gg: AZFdTZf+es+aUFVMkUP3W3gT/IYpzDgctyU9gMgB1mXgOTeFmk8HramOi2luwjqUBJJ
-	9yc0psYnrw6U+vbNmTmG+DtD2JkXh49h435IbwugpUwbEoXPrknqRjp0x5MNwThypavrwPeB3Ud
-	VaBk7jhCs2upYCN7S6saa/rO1Q7LMqf5a2Sn46oGgq2SnqTzSWvJHEWBcKOfvDJGo8Epx2Px/Mw
-	9b6rp5Lwxg9nrRX7bYlyNH+CP52E+x5f/D/0vJBM+jMmGEqlxhpLj39cAcUKJ1ClA0dT8UE7Y7R
-	eY0Vre8EhGhZQlmjORk83zyWju6XYVhcgUiwT6ChqlS7i5ZRCrNYD7cv3Guq83xBaNDZj9kMEd1
-	Vj7pmNKCNQmw9sGB90ZblkC6fPinaRsEMAr+mL9KvtCg28VH+KAMiETWk2cSQg0Jr/vO0mrnp3E
-	DclSXyVxRivJwXFNZ+FiTljSWs+T++1Krpl/vcvDBGcHrazlFjTLCY4HkvnYBphPUdvC9L
-X-Received: by 2002:a05:690c:e246:10b0:8b4:f24d:b6f1 with SMTP id
- 00721157ae682-8b52043cdf7mr137152267b3.16.1796217174733; Wed, 02 Dec 2026
- 05:12:54 -0800 (PST)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796217227; x=1827753227;
+  h=from:date:to:cc:subject:in-reply-to:message-id:
+   references:mime-version:content-id;
+  bh=z4z5Hd3mLIQ3/pi4Xm4s8fBftP6T7OgqaVboY9foDvo=;
+  b=SceuVne9rWDP89GasYQeSpj+faef2LDzJ0xxOj9hzVOuAQb9Gt/tD83p
+   +gf7Hxc9E9r/olFlMo1WtUOCCZNpBp+0MbitmOK97TmfHAoVqATyCz6T2
+   QP5Na6ITz09mBmuRE/vm5VKkIez/9Hb2+uIv/h611aVdthtM4cXkyPXML
+   I9yYSKrGRFF2WrY1K0jVjYxWcrmbT4jlhn/m8gu+uSJB71nVP2WYVZmR3
+   kV2flmNjMc1oqWG28d+baN+QWNnnTrgCnF0K+lb4jMJIWr33YJTgnXvw8
+   l4xEOOf3JkrNuSDOXUnorjkjPRktw6Ku9V0VAjExct6OOAvcygQZQ/Ka0
+   w==;
+X-CSE-ConnectionGUID: MpUp4nC4R7KFV+5YL9HESA==
+X-CSE-MsgGUID: VwinVyElQNS78A1DMw8vew==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5155368"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5155368"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 05:13:46 -0800
+X-CSE-ConnectionGUID: SP3Wy5flSTi0brM9UUp0Bw==
+X-CSE-MsgGUID: WBpBn+OkRrOs9Qos+WUkJA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="4984510"
+Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.219])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 05:13:41 -0800
+From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Date: Wed, 2 Dec 2026 15:13:37 +0200 (EET)
+To: Qiling Zhu <kmatzkaczor244@gmail.com>
+cc: Mark Pearson <mpearson-lenovo@squebb.ca>, 
+    "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+    Hans de Goede <hansg@kernel.org>, 
+    Henrique de Moraes Holschuh <hmh@hmh.eng.br>, 
+    platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>, 
+    ibm-acpi-devel@lists.sourceforge.net, Lee Jones <lee@kernel.org>, 
+    Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, 
+    linux-leds@vger.kernel.org, vishnuocv@gmail.com, vsankar@lenovo.com, 
+    Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
+Subject: Re: [PATCH v5 5/6] platform/x86: thinkpad_acpi: Detect auto-mode
+ capability via MLCG
+In-Reply-To: <aw_XpBOR3VTN8u6m@ThinkPad>
+Message-ID: <5a82a4a4-eab5-3b68-04ce-f9bde0ce4a2d@linux.intel.com>
+References: <20261130131252.80436-1-kmatzkaczor244@gmail.com> <20261130131252.80436-6-kmatzkaczor244@gmail.com> <1992233b-7204-65c2-191b-ae3c47eda227@linux.intel.com> <aw_XpBOR3VTN8u6m@ThinkPad>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,113 +87,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128124922.3900189-1-hanguidong02@gmail.com> <a576ab33-c2c6-4cf8-b5ad-fd99b2b9abff@bytedance.com>
-In-Reply-To: <a576ab33-c2c6-4cf8-b5ad-fd99b2b9abff@bytedance.com>
-From: Gui-Dong Han <hanguidong02@gmail.com>
-Date: Wed, 2 Dec 2026 21:12:41 +0800
-X-Gm-Features: Aa3M54ojw2IY37vMdKL7bZ0vcWxTrZk2-WhNA3Vu9QycKbtWeuLyTa6O7SehrIA
-Message-ID: <CALbr=LaOMuba+oQ6W7A93VBJB+wSaV7knhL2Axvgi-ao9n6QJw@mail.gmail.com>
-Subject: Re: [PATCH] objpool: fix missing acquire when reading slot->last
-To: "wuqiang.matt" <wuqiang.matt@bytedance.com>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	baijiaju1990@gmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: multipart/mixed; BOUNDARY="8323328-804410615-1796216713=:1052"
+Content-ID: <8e858ff9-6917-07c3-99ab-688460a3ec64@linux.intel.com>
 
-On Tue, Dec 1, 2026 at 6:28=E2=80=AFPM wuqiang.matt <wuqiang.matt@bytedance=
-.com> wrote:
->
-> Indeed, 'obj =3D READ_ONCE()' could be re-ordered before the if-branch. A=
-nd
-> smp_load_acquire() can make sure the correct order.
->
-> Has this issue been reproduced on real hardware? If you don=E2=80=99t min=
-d sharing,
-> what CPU/architecture is it?
+  This message is in MIME format.  The first part should be readable text,
+  while the remaining parts are likely unreadable without MIME-aware tools.
 
-Yes, I reproduced it on ARM64 (Apple M5 Pro via QEMU HVF with -cpu
-host, running Ubuntu 26.04.1 LTS, kernel 7.0.0-43-generic).
+--8323328-804410615-1796216713=:1052
+Content-Type: text/plain; CHARSET=ISO-8859-15
+Content-Transfer-Encoding: QUOTED-PRINTABLE
+Content-ID: <71e52151-b46b-7fdf-af76-3123311607bf@linux.intel.com>
 
-Using a 2-CPU ping-pong test module (2 pre-allocated objects cycled
-between CPU 0 push and CPU 1 pop, checking whether the popped pointer
-matches the expected object for each round), the unpatched code
-returned a stale object (2/5 runs failed within 200M iterations, 3/3
-within 1B). With smp_load_acquire(), 1x200M + 2x1B runs all passed.
-
-Thanks.
-
->
-> Masami, please help review and include this patch into your patch set if
-> it's appropriate to you. Thanks.
->
-> Reviewed-by: Matt Wu <wuqiang.matt@bytedance.com>
->
-> On 2026/11/28 20:49, Gui-Dong Han wrote:
-> > __objpool_try_add_slot() writes slot->entries[idx] and publishes it wit=
-h
-> > smp_store_release(&slot->last, tail + 1). __objpool_try_get_slot()
-> > checks slot->last with plain READ_ONCE() before loading
-> > slot->entries[idx].
-> >
-> > Because idx is derived from head rather than slot->last, there is no
-> > address dependency to order the entry load after the slot->last checks.
-> > On weakly ordered architectures, the entry load can be reordered after
-> > smp_load_acquire(&slot->head) but before the slot->last checks, reading
-> > a stale entry from the previous ring cycle:
-> >
-> >    // Initially: head =3D=3D last =3D=3D k, entries[idx] holds old_obj
-> >
-> >    CPU 0                         CPU 1
-> >    -----                         -----
-> >    // __objpool_try_add_slot()   // __objpool_try_get_slot()
-> >                                  head =3D smp_load_acquire(&slot->head)=
-;
-> >                                  // reordered before slot->last checks:
-> >                                  obj =3D READ_ONCE(slot->entries[idx]);
-> >                                    // reads old_obj
-> >    WRITE_ONCE(slot->entries[idx], new_obj);
-> >    smp_store_release(&slot->last, k + 1);
-> >                                  while (head !=3D READ_ONCE(slot->last)=
-)
-> >                                    // sees k + 1
-> >                                  if (READ_ONCE(slot->last) - head - 1
-> >                                      >=3D pool->nr_objs)
-> >                                    // sees k + 1
-> >                                  try_cmpxchg_release(&slot->head,
-> >                                                      &head, k + 1);
-> >                                  return obj;
-> >
-> > CPU 1 then returns old_obj while new_obj is lost.
-> >
-> > Use smp_load_acquire(&slot->last) in the range check to pair with
-> > smp_store_release(&slot->last, ...). The initial loop condition can
-> > remain READ_ONCE().
-> >
-> > Fixes: b4edb8d2d464 ("lib: objpool added: ring-array based lockless MPM=
-C")
-> > Signed-off-by: Gui-Dong Han <hanguidong02@gmail.com>
-> > ---
-> >   include/linux/objpool.h | 3 ++-
-> >   1 file changed, 2 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/include/linux/objpool.h b/include/linux/objpool.h
-> > index b713a1fe7521..8350302d6e15 100644
-> > --- a/include/linux/objpool.h
-> > +++ b/include/linux/objpool.h
-> > @@ -144,7 +144,8 @@ static inline void *__objpool_try_get_slot(struct o=
-bjpool_head *pool, int cpu)
-> >                * that is equivalent to 'last - head - 1 < nr_objs' as
-> >                * 'last' and 'head' are both unsigned int32
-> >                */
-> > -             if (READ_ONCE(slot->last) - head - 1 >=3D pool->nr_objs) =
+On Wed, 2 Dec 2026, Qiling Zhu wrote:
+> On Tue, Dec 01, 2026 at 03:04:31PM +0200, Ilpo J=E4rvinen wrote:
+> > On Mon, 30 Nov 2026, Qiling Zhu wrote:
+> >=20
+> > > MLCG bit 20 indicates whether the EC supports the auto mode of the
+> > > keyboard backlight (0 =3D manual levels only, 1 =3D auto mode availab=
+le), as
+> > > defined by the firmware.
+> > >=20
+> > > Record it in tp_features.kbdlight_auto, for use when registering the
+> > > auto-mode trigger in a subsequent change.
+> > >=20
+> > > Link: https://lore.kernel.org/r/CABxCQKuEP5wMSstO0MK1MhaqXTKrPhUSN3V2=
+mrE_42j4cXsXZQ@mail.gmail.com
+> > > Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
+> > > Reviewed-by: Rong Zhang <i@rong.moe>
+> > > Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+> > > ---
+> > >  drivers/platform/x86/lenovo/thinkpad_acpi.c | 7 +++++++
+> > >  1 file changed, 7 insertions(+)
+> > >=20
+> > > diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/pl=
+atform/x86/lenovo/thinkpad_acpi.c
+> > > index 764b1efa6..c81f36775 100644
+> > > --- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> > > +++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+> > > @@ -363,6 +363,7 @@ static struct {
+> > >  =09=09TP_HOTKEY_TABLET_USES_GMMS,
+> > >  =09} hotkey_tablet;
+> > >  =09u32 kbdlight:1;
+> > > +=09u32 kbdlight_auto:1;
+> > >  =09u32 light:1;
+> > >  =09u32 light_status:1;
+> > >  =09u32 bright_acpimode:1;
+> > > @@ -5105,6 +5106,9 @@ static struct ibm_struct video_driver_data =3D =
 {
-> > +             /* pair with smp_store_release() in __objpool_try_add_slo=
-t() */
-> > +             if (smp_load_acquire(&slot->last) - head - 1 >=3D pool->n=
-r_objs) {
-> >                       head =3D READ_ONCE(slot->head);
-> >                       continue;
-> >               }
-> >
-> > base-commit: 8d7fe9885c62fc9a95bf55d9db244d9672a8aadc
+> > >  /* EC level that selects the auto mode for the keyboard backlight */
+> > >  #define TPACPI_KBD_LIGHT_AUTO_LEVEL 3
+> > > =20
+> > > +/* MLCG bit that indicates whether the EC supports the auto mode */
+> > > +#define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT 20
+> > > +
+> > >  /*
+> > >   * Cached EC level, including TPACPI_KBD_LIGHT_AUTO_LEVEL.  All stat=
+e
+> > >   * tracking compares EC levels; the auto mode is translated to a
+> > > @@ -5189,6 +5193,9 @@ static bool kbdlight_is_supported(void)
+> > >  =09}
+> > > =20
+> > >  =09vdbg_printk(TPACPI_DBG_INIT, "kbdlight MLCG returned 0x%x\n", sta=
+tus);
+> > > +
+> > > +=09tp_features.kbdlight_auto =3D !!(status & BIT(TPACPI_KBD_LIGHT_AU=
+TO_CAPABLE_BIT));
+> >=20
+> > Why the BIT() isn't in the define?
+>=20
+> I kept it as a plain number to match TPACPI_KBD_LIGHT_AUTO_LEVEL right
+> above it, so that both constants read as integers, but I see the point
+> of having the define carry the mask.  Happy to change it; the result
+> would be:
+>=20
+>   /* MLCG bit that indicates whether the EC supports the auto mode */
+>   #define TPACPI_KBD_LIGHT_AUTO_CAPABLE_BIT BIT(20)
+>=20
+>   ...
+>=20
+>   =09tp_features.kbdlight_auto =3D !!(status & TPACPI_KBD_LIGHT_AUTO_CAPA=
+BLE_BIT);
+>=20
+> I left the name as it is, following DPRC_WWAN_ANTENNA_TYPE_A_BIT and
+> USCS_CAP_BIT elsewhere in the file, whose values are masks too.  If you
+> would rather see a different name, that is easy to do.
+
+I'm okay with keeping _BIT in the name because it seems to be used by=20
+many case in this driver. That being said, "BIT", "MASK", or "ENABLE"=20
+postfixes rarely add any value over just naming what it is about when it=20
+comes to understanding the code.
+
+What they surely do is they make lines longer but some people seem to love=
+=20
+long lines. In turn I'll then be picky about linesplits being done in
+proper places and indentation levels when one wants the pain of long lines=
+=20
+for oneself, I think that's fair. :-)
+
+Some cases may need both BIT() and non-BIT() value, those cannot easily=20
+use BIT() in the define but for other cases placing BIT() already into=20
+the define is preferred way.
+
+> My plan is to wait another week or two for further comments and then
+> send the next version with everything together.  If that timing does
+> not suit you, just say so and I will go with whatever timing works
+> best for you.
+
+We're now on -rc5 week, so please consider sending it before -rc7 is=20
+tagged by Linus (one and half week from now) to give me some time to=20
+(possibly) process it in this cycle.
+
+--=20
+ i.
+--8323328-804410615-1796216713=:1052--
