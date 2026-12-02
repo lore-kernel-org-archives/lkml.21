@@ -1,98 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796176153;
-	b=GGdWit6MdXvJV46WDlH66YURN4vS15mfgjcmvkiVFRnKJVEEwzEmK+UBo1141QENH1AE
-	 y+43fnyGymZuZHlCCc7Ciowhdr0qAm9tIr/WScxIlW6jakcbRXKTzvnDRh01uWWCb1KSB
-	 d1P5BZ4wvhx748Zxo+LKdpCu/Lk8+33uTl04dMCBG8+vmp7aHeXo2bIdh+6jwEoq800Rt
-	 Losg230aIx/gmuCPjsNslHNMeklMHSK7WFRfc+wOnPN5qHYC4UkmVAdXPEHYdpODTC0+M
-	 hNREqBWEU7WEbJnoUAqe8AEMTnsTo/UyOixvtuDbECJlTD98aO1mPyuWsE1iF0j4ueA==
+	t=1796176260;
+	b=tzR7Nxb5n8sMEhryRrMkcttd3ki4TLvPDaTNvRbwVC08S36WPV6GF01Qf8w9vsL70IzP
+	 L1fjo/en+jZJ4WuqGZ0vXCX/wYSBkRre0hKoUP3j4yiOoxlpmq7ZvouroWWqegX3/TsgD
+	 TgRTSs9bQNYgT1Y36gk3z4r3L+i75+Q4jqaYUWyGNpRJLp8B88tVx5waEjTkBRYl+CLxy
+	 CozRdMZ++uuZEMaWUB7wKIJPsqgQMBSHvo2SIuukUEC9COjdBjN7fhhOGCCNyWUEnWk1M
+	 bYBOgxzJ9LeMotjbqckmanOyLHCTpCVWwJ64yc/3MVTEF8YHAQpGz0uFk9ETEtHFJWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796176153;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=8dWmM7JwioU+RiPlChag/Pd9eklcicX0iwHQAUM0Ops=;
-	b=Qze+DHJL2tHXOi6h299CcekwBYvqFq9RVEINXd6eoRUB45CZGfIDV4/+Hgz9msVCRz8x
-	 VUGTtefkhuLOa0mwHIJGICHfetMOFIkC/zAFu34BBL1DeI1l3W/lHQGUiXK0gI+1WNhnW
-	 1gfqgaW63r+XPjufifQ29HlPxr4MrWfi0YTP4cj4Uozy+rFEL5qKWyYf07j56jFE2GN5D
-	 E46bXFt7Qx9zMfTOZkIIHayYYSqEjR2ziNQqlqFp3nFhLv7XY/7FXxt0xzLOWNNYNsNUQ
-	 kiXNEh79zfmEAOEKwzaNjsLclDS0E0Cs2+FkbFp1ylinFSgBRFWM83dGDi8exlIHv/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796176260;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:From:To:
+	 Cc:Subject:X-Priority:X-Mailer:In-Reply-To:References:X-NTES-SC:
+	 Content-Transfer-Encoding:Content-Type:MIME-Version:Message-ID:
+	 X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:X-Coremail-Antispam;
+	bh=y0tkKqdhe8kAhQKKPmKMP5UCQzLuzJCAAwoVPwaBiA4=;
+	b=4MZBAEqKwS4UlzRRdLMlhvWytZJqB5rdofBxRGwcdRpLimJtTJdsoicYsbt+MYHQ1hm4
+	 WxZFYxvIZj4oIqYegyZfsOxNe3nnrzK/XU4vbdcfcBc04e6iXHtBGnY8dNuVZ1s0jEyZV
+	 DXZjGK2VViDYpoDvmiopBPzxwDDbQ6DuP+9f3/j5EW0KHlvcEp4DOB2/XlhX4B34mraza
+	 9dCM8nL0ASbq4NoYEJ721Cj4Sp/KgHpLJW7nTO9Z4KpeGVpgtrDqjN6eiVH1uuykGC5oi
+	 U/a5bZs80xNsHyiXs6imbo5JjaxXw1OKe069/ynaJjX2Lm+wMa5zs54StayKbf+muww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=eby9sCvN;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z+xzaspV;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4493F606A31A;
-	Wed,  2 Dec 2026 01:49:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4493F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FDB9606A31A;
+	Wed,  2 Dec 2026 01:50:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FDB9606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=eby9sCvN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=8dWmM7JwioU+RiPlChag/Pd9eklcicX0iwHQAUM0Ops=; b=eby9sC
-	vNtYBInDxxKaULXVBRhls3sCx9euuq++Wef65ibDENPr1gYXIDBvsY565VeRGUD9SSTHQ4WTUTWCo
-	Dxm+JiYDVyTHDy3DUeRBIXM4zSRLdB+CvazHJBoDNnZle/Jpq8/xAFy5Bmg31e7hz0fdYNqYjy8iw
-	n+bIDu3TH7tekuL5zy97b1lyOSpI/+ZfQ79yEHVvSCOmQW5Ll2SdpwNoeOMcCBXc09VVEgDx2h3xz
-	6grk4P2wjNXrqEcNAqYDGlnJH+67PQXdXYPT6CH/QNnPiqAxzJ0QcDxwEhEaO83LWU5PfLiW6eHqW
-	M3JLAl9hmh5jm8BYt7+dLybgJqXw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xYZSk-00000001jGG-1HN4;
-	Wed, 02 Dec 2026 01:48:50 +0000
-Message-ID: <04f31f21e9fe537a1c0ef9c637186fec803b2b2c.camel@surriel.com>
-Subject: Re: [PATCH 2/2] selftests/exec: test the argument block's in-page
- offset
-From: Rik van Riel <riel@surriel.com>
-To: Brian Witte <brianwitte@mailfence.com>, Kees Cook <kees@kernel.org>
-Cc: Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner	
- <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Lorenzo Stoakes
- <ljs@kernel.org>,  Jann Horn <jannh@google.com>, Helge Deller
- <deller@gmx.de>, Justin Stitt <justinstitt@google.com>,  Daniel Micay
- <danielmicay@gmail.com>, Shuah Khan <shuah@kernel.org>,
- linux-fsdevel@vger.kernel.org, 	linux-mm@kvack.org,
- linux-hardening@vger.kernel.org, 	linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 20:48:50 -0500
-In-Reply-To: <20261023015345.1594514-3-brianwitte@mailfence.com>
-References: <20261023015345.1594514-1-brianwitte@mailfence.com>
-	 <20261023015345.1594514-3-brianwitte@mailfence.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Z+xzaspV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=Date:From:To:Subject:Content-Type:MIME-Version:
+	Message-ID; bh=y0tkKqdhe8kAhQKKPmKMP5UCQzLuzJCAAwoVPwaBiA4=; b=Z
+	+xzaspVDl4wd/sLxCVQqFuYUOS04lgG6fqmUVTH11hEkQdCy8VYvHbZbNodxpmJI
+	Vi4JFX3vK7LmL/b5vXjJNOupMTc7xHQrZlfPqi+KgDA6m70s/slEwzjsRTK3AHly
+	lmSduKkDbdlR/TuenJ/a+gE2lvcAgSXLQHmVtimf6c=
+Received: from slark_xiao$163.com (
+ [2409:895a:3875:a37f:c825:f731:a05a:c3ef] ) by ajax-webmail-wmsvr-40-135
+ (Coremail) ; Wed, 2 Dec 2026 09:50:33 +0800 (CST)
+Date: Wed, 2 Dec 2026 09:50:33 +0800 (CST)
+From: "Slark Xiao" <slark_xiao@163.com>
+To: "Jeff Hugo" <jeff.hugo@oss.qualcomm.com>
+Cc: mani@kernel.org, krishna.chundru@oss.qualcomm.com,
+	loic.poulain@oss.qualcomm.com, val@packett.cool, mhi@lists.linux.dev,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re:Re: [PATCH v3] bus: mhi: host: pci_generic: Update the default
+ autosuspend_delay_ms as 5000ms
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2023.4-cmXT build
+ 20260511(2e539873) Copyright (c) 2002-2026 www.mailtech.cn 163com
+In-Reply-To: <a34090f0-1843-4e04-a3f0-a53a62b1c1fd@oss.qualcomm.com>
+References: <20261021105434.29897-1-slark_xiao@163.com>
+ <a34090f0-1843-4e04-a3f0-a53a62b1c1fd@oss.qualcomm.com>
+X-NTES-SC: AL_Qu2SBP2cuUoo5SmcZekckk4WhuY7WcOyuPkg2YZSc98FuyzCyAAgfXZpB1vP6em1CQ2LoQmGeTt1zv5/XYx/J8h88NqoucuaPpG0R+3TJQ==
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=GBK
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,43 +70,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Message-ID: <33d8aa60.1655.1a2347245e0.Coremail.slark_xiao@163.com>
+X-Coremail-Locale: zh_CN
+X-CM-TRANSID:hygvCgD3t59peQ9rgu5CAA--.5329W
+X-CM-SenderInfo: xvod2y5b0lt0i6rwjhhfrp/xtbC5woXe2sPeWoDYwAA3W
+X-Coremail-Antispam: 1U5529EdanIXcx71UUUUU7vcSsGvfC2KfnxnUU==
 
-On Fri, 2026-10-23 at 03:54 +0200, Brian Witte wrote:
-> Exec a helper, argblock-report, 64 times per case. Each case checks
-> that
-> the in-page offset of argv[0] varies exactly when the stack top
-> chosen
-> by the ELF loader does:
-> =C2=A0- under ADDR_NO_RANDOMIZE: fixed;
-> =C2=A0- by default: random;
-> =C2=A0- a set-user-ID copy under ADDR_NO_RANDOMIZE: random;
-> =C2=A0- that copy on a nosuid mount, under no_new_privs, or in a new user
-> =C2=A0=C2=A0 namespace where its owner has no mapping: fixed.
->=20
-> The tests use the kselftest harness. The fixture keeps the copy in a
-> private temporary directory and removes it on teardown. The copy is
-> owned by the caller, so no privilege is needed.
-
-Given that the kernel does not seem to have any
-selftest for address randomization yet, I think
-it may make more sense to replace this very
-specific test with something that tests more of
-address randomization.
-
-The execed helper could also test that its
-executable got mapped at randomized offsets,
-and for the argument block we could check
-that both the page, and the in-page offset
-are randomized.
-
-Can you re-send the series with this test
-replaced with a generic address randomization
-test?
-
-Also, if someone runs all tests on a kernel
-without address randomization enabled, should
-the test return an error, or should it just
-skip?
-
---=20
-All Rights Reversed.
+CkF0IDIwMjYtMTAtMjkgMDU6MzI6NDMsICJKZWZmIEh1Z28iIDxqZWZmLmh1Z29Ab3NzLnF1YWxj
+b21tLmNvbT4gd3JvdGU6Cj5PbiAxMC8yMS8yMDI2IDQ6NTQgQU0sIFNsYXJrIFhpYW8gd3JvdGU6
+Cj4+IEZvciBzb21lIE1ISSBkZXZpY2VzIGluIHNvbWUgc3BlY2lmaWMgc2NlbmFyaW9zLCB0aGUg
+ZGVmYXVsdCB2YWx1ZQo+PiBvZiBhdXRvc3VzcGVuZF9kZWxheV9tcyBtYXkgbm90IGJlIGVub3Vn
+aCB0byBoYW5kbGUgdGhlIGxhc3Qgd2FrZQo+PiBldmVudCwgcG90ZW50aWFsbHkgbGVhZGluZyB0
+byBkZXZpY2UgdGltZW91dCBvciBsaW5rIGRyb3AgaXNzdWVzLgo+PiBUaGlzIGNhbiBsZWFkIHRv
+IGEgcnVudGltZSByZXN1bWUgZmFpbHVyZSBhbmQgYSBzdWJzZXF1ZW50IHN5c3RlbQo+PiBlcnJv
+cjoKPj4gCj4+ICAgIFsgODc0OS4wODk1NDVdIG1oaSBtaGkwOiBSZXN1bWluZyBmcm9tIG5vbiBN
+MyBzdGF0ZSAoU1lTIEVSUk9SKQo+PiAgICBbIDg3NDkuMDg5NTczXSBtaGktcGNpLWdlbmVyaWMg
+MDAwMDo3MzowMC4wOiBmYWlsZWQgdG8gcmVzdW1lIGRldmljZTogLTIyCj4+ICAgIFsgODc0OS4w
+OTAyMThdIG1oaS1wY2ktZ2VuZXJpYyAwMDAwOjczOjAwLjA6IGRldmljZSByZWNvdmVyeSBzdGFy
+dGVkCj4+ICAgIC4uLgo+PiAgICBbIDg3NTIuOTQwMzI0XSBtaGktcGNpLWdlbmVyaWMgMDAwMDo3
+MzowMC4wOiByZXNldCBmYWlsZWQKPj4gCj4+IEZvbGxvd2luZyBRdWFsY29tbSdzIHJlY29tbWVu
+ZGVkIHNldHRpbmdzIGZyb20gV2luZG93cyBhbmQgdGhlaXIKPj4gc3VnZ2VzdGlvbiBkdXJpbmcg
+Y2FzZSBkaXNjdXNzaW9ucywgdXBkYXRlIHRoZSBkZWZhdWx0IGF1dG9zdXNwZW5kCj4+IGRlbGF5
+IHRvIDUwMDBtcyBmb3IgTUhJIGRldmljZXMuCj4+IAo+PiBGaXhlczogZDM4MDBjMWRjZTI0ICgi
+YnVzOiBtaGk6IHBjaV9nZW5lcmljOiBBZGQgc3VwcG9ydCBmb3IgcnVudGltZSBQTSIpCj4+IENj
+OiBzdGFibGVAdmdlci5rZXJuZWwub3JnCj4+IFNpZ25lZC1vZmYtYnk6IFNsYXJrIFhpYW8gPHNs
+YXJrX3hpYW9AMTYzLmNvbT4KPlJldmlld2VkLWJ5OiBKZWZmIEh1Z28gPGplZmYuaHVnb0Bvc3Mu
+cXVhbGNvbW0uY29tPgpIaSBNYW5pLApETyB5b3UgbWlzcyB0aGlzIGNvbW1pdD8gSXQgc2VlbXMg
+dGhlcmUgaXMgbm8gdXBkYXRlIGFib3V0IHRoaXMgcGF0Y2ggZm9yCmEgbG9uZyB0aW1lLgoK
