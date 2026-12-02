@@ -1,76 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220799;
-	b=qlJ7/lTwagE3oSdempr1fW9wiUr372GSGzR6ztlb2Dgl60NIJRdM8Rxcb5YsxOh0ni+J
-	 e0Gg5SG51BJFU03NMs9U8/5VSwAza5aLn/ffS44soSv/EmvMQrhky2FnTc1caP3y9MwxR
-	 lJPTGBSB0Tneps1d92z/Gt4KflBafS2/d4NOAYs29gePdFRFiJ46meIzy4WjvjNQ8Re6D
-	 T+MRaN90hv+tNonqH5XlgNCDE6eYUTAmsP3xgq/2ibcIhuSCMLmCY0HhVvVAqM7ND2B2j
-	 yym+UifHw1KQNwGvSuWErMyN6IcmRzyi1R0zqMXy1979hWYr3/6RMBzkP6Lskcv9gqQ==
+	t=1796220845;
+	b=ImWjD9xRR/ehB2KMxgM7lLnvhRp+mJgdjiN0f1fDCS1ePAeMpsKxEorUKxvtYDGXmbqo
+	 3r7+x+YE3k5ZXvptjJ4x6HMzSTfUVIYCnEDTam1Uerjn0Ar+qBPMojKfRUFKiBN8yEqhY
+	 LdPIzIHAdVTQiZMjlMRrbsLQAq+TowQeVSAjgcAIrRehor00SJE+FADW7xORJIXpuKVqM
+	 F3uixuvpA5QP8LKVFcaAv/Ir3NBsQzhkMh3E2KWEpCjy7sXLvW9hh+OqPCa14fqjPqJBL
+	 wv/jX9DHbsE0BNa6/rSBvCOdYfGFnq8gzQJKXMyGgUIJwROZ+R0eAYIvROZBjON69Nw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220799;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ujMNOvt1BE0CjLV3cAmr5UGI5DiBLomoLBSrZtCXbfc=;
-	b=Cp3anBBmAqPi6zgZY1nVE2M143FPeabMxKosCOy3b2Hp+5pP9sXXn3j7QciBqaAnW+Fr
-	 QdxuORL+/9RLpygEj/z+w3y0oGC6E95PjR+11ovzwKnFv2X6oPOd/fvMNrP7pqN7vmMUS
-	 CPXUoX+lCbr8Nyx5BPlSvrcQ/QrmKE1mkVFoOaO6AhaBqlSl8oomp1oAfjqwVZY0RSCun
-	 xdqqwloTdq/0tF1495zP++8AJ6BxcYZ+vv+S73Q6Whgnmgu3d8z8jEGjMguDFP7wShRqL
-	 eron5suJ9REaDynl273cK3guqHp6A0rWotpyZnrPIL2W49NTGizmGve2Mw3AqrCKqmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220845;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=LOmA2GRSHDndYmgluNcofRww5Iyvk1d9Xs0K4gK7h9E=;
+	b=UhaA7mtgq77jEG4ylPbpFoV4j8c0p37sCt4Km44yYuh0xwlxdfy5sW2NnaCv5ie1CNW/
+	 dh/VHVIRk2j63Xe11TwA0WfFRN+U2dQ4uwS2tqMZmrYqTwpolhCaO/E+ynY4cekRIdG3a
+	 QvtNmiNs4cATASpmuFq+NqGF7HDe4WITaYZwxZMAXqjUeMACBE40N7jKqo+7uqNThlM+P
+	 VfHonQ36Kwtg7Dw5BfhfTiZ4Il/w93FdG4aeaG9hb2LI/guDQfnrBmwebWqbcCSQAkFAS
+	 fujscv64f4L+mneDgPkiU5xv6Rvp50tHuC/O89psdLHP0v+kP7/gQ5eAnkljLod60gQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=REhmzti3;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URvlpN0+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A025F606A325;
-	Wed,  2 Dec 2026 14:13:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A025F606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43EFC606A32E;
+	Wed,  2 Dec 2026 14:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=REhmzti3
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ujMNOvt1BE0CjLV3cAmr5UGI5DiBLomoLBSrZtCXbfc=; b=REhmzti38d8wt+JdJPoi+InwLB
-	aYgNpcHPBanp4iPE7C+qm+2GFBz4EBegjXPtWrPRtJYmJgd9KeWmFV+vMPPvqr/zRZAcC2Z/arFGy
-	hhU0+NWxwvG2TST4L9K7UqUMbChkypBY2p3FTMRU+HaIMLZgO4r4G24jdPC4ExEHMLgotl6lmDEtK
-	xG3qJBX8dL4KH27OYgREnQBpa6pFjLqBJGtjCYyckgNknEQzGvpvn205DqaECimYNkziF59PuwXif
-	NGIMULFhc6DCrOR/2B+EjOVsP1gKLlObqgqY+RWLD1awDasfkKnydN3aHytpECEQmEhAHW0uxjrQo
-	dHOTOpWQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYl53-0000000CM3d-0Z2E;
-	Wed, 02 Dec 2026 14:13:14 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id C8DBD300428; Wed, 02 Dec 2026 15:13:07 +0100 (CET)
-Date: Wed, 2 Dec 2026 15:13:07 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	Stephane Eranian <eranian@google.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 2/2] perf test: Add filtered event enabled time tests
- to event-times
-Message-ID: <20261202141307.GL2883950@noisy.programming.kicks-ass.net>
-References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
- <254fb7a2a935c44c62654f3eaefbbc73e23b455b.1795589380.git.irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=URvlpN0+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F07681F0089A;
+	Wed,  2 Dec 2026 14:14:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796220845;
+	bh=LOmA2GRSHDndYmgluNcofRww5Iyvk1d9Xs0K4gK7h9E=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=URvlpN0+6sopbIXGU8VwAYng4fuPUiizvYQTDgGSWKsNy3Haut6h8HzHIPqRxR76H
+	 AFqHe7kKH6rsti+fa/qKc8tgA2DeCeGS3XCGFIi0ZKsgW03K3hy/seMbhwFFUDDb9G
+	 FlHOZwrlCHw/Ymh8EixiPDwyCeDpUaBKxXLFYEJI/gRsyqi+iiBVEYPZQaaY1MKjFb
+	 MDU7iQPJG9Gtb75JS4ZS1x4iFr8lgtJ5n8Sma+LEZnR70JeSaqwe0HXjZpQv7yRshM
+	 cdb1Fa++vBeqkn6dYW8xf+Nqft6CNJiCzgkTd9J8PZALcgdmpUMByvECM2IlFfG0DK
+	 pGnxgCP5Oo5ZA==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ linux-omap@vger.kernel.org, mfd@lists.linux.dev, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261124135836.2275740-1-liguangshuo@mail.sdu.edu.cn>
+References: <20261124135836.2275740-1-liguangshuo@mail.sdu.edu.cn>
+Subject: Re: (subset) [PATCH v2] mfd: palmas: Fix potential IRQ action
+ leaks on removal
+Message-Id: <179622084103.65094.11926084451278397450.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:14:01 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,52 +62,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <254fb7a2a935c44c62654f3eaefbbc73e23b455b.1795589380.git.irogers@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Tue, Nov 24, 2026 at 10:52:29PM -0800, Ian Rogers wrote:
-> Extend the "Event times" test suite (tools/perf/tests/event-times.c)
-> with subtests verifying that filtered-out events stay in
-> PERF_EVENT_STATE_ON and do not accrue bogus total_time_enabled:
+On Tue, 24 Nov 2026 21:58:36 +0800, Guangshuo Li wrote:
+> The remove callback deletes the IRQ chip before managed OF children
+> are removed. Their later free_irq() calls cannot find the disposed IRQ
+> descriptors, potentially leaking interrupt actions.
 > 
-> - Task and CPU filtered event times: open a cpu-clock event targeting
->   both the current thread and one CPU, verifying zero enabled/running
->   time when enabled on a non-matching CPU (including the mmap userpage),
->   matching enabled and running times on the target CPU, zero time
->   accrued after migrating away, and matching times across fork()
->   inheritance.
-> - Hybrid PMU filtered event times: on systems with multiple core PMUs
->   (including >2 core types), iterate all core PMUs and verify per-task
->   core PMU events accrue zero enabled time while running on CPUs
->   belonging to any other core PMU.
-> - Multiplexed and group filtered event times: iterate core PMUs and
->   verify flexible events and groups in PERF_EVENT_STATE_INACTIVE
->   (including siblings promoted to group leader on leader close)
->   transition back to PERF_EVENT_STATE_ON on context switch and accrue
->   zero enabled time after migrating to a filtered-out CPU.
+> Use managed registration for the IRQ chip and auxiliary I2C clients so
+> the children are removed first. Manage the power-off handler cleanup
+> as well and drop the remove callback and explicit error unwinding.
 > 
-> Reuse struct affinity from tools/perf/util/affinity.{c,h}, hardening
-> affinity__setup() to retry on EINVAL for large kernel cpumasks, adding
-> affinity__has_cpu(), and returning an error status from affinity__set().
-> 
-> Signed-off-by: Ian Rogers <irogers@google.com>
-> ---
-> v3:
->   - Try PERF_TYPE_HARDWARE with PERF_COUNT_HW_CPU_CYCLES first on
->     non-hybrid systems (perf_pmus__num_core_pmus() <= 1) in
->     open_core_pmu_event() before falling back to raw PMU configs, as
->     spotted by Sashiko on v2:
->     https://lore.kernel.org/linux-perf-users/c41f98313862f6545863598dcde871cfb80aba59.1795582691.git.irogers@google.com/
->   - Loop over candidate configs in open_core_pmu_event() and iterate all
->     core PMUs via perf_pmus__scan_core() in the hybrid and multiplexing
->     subtests to support hybrid machines with >2 CPU types.
+> [...]
 
-Can the perf build system please also mention the various NO_foo flags
-along with the libs it wants that I'm not going to install?
+Applied, thanks!
 
-I always have to grep for a minute before I can build a new perf :/
+[1/1] mfd: palmas: Fix potential IRQ action leaks on removal
+      https://git.kernel.org/lee/mfd/c/3fbd092f9da4
 
-Build command of the day ended up being:
+--
+Lee Jones [李琼斯]
 
-  make NO_SLANG=1 NO_BPF=1 NO_PYTHON_MODULE=1 NO_JEVENTS=1
