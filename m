@@ -1,63 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214898;
-	b=flIGXD63E8VrlsMl+cf9CHe4Yjn+cULz/VcMcl5r5C8uXZnOaiH4vsG1zx3G4Fynu1hc
-	 osPT9yjApxAbrBpwGsIw2JznD6/UVI0Lfntnzwnk2ivBlvqiIcxk38+D1+UzVN4oR0Xel
-	 mICO040nk//+h/c1uKM4mMjhr4E9h4vL/tQLsiBLN9m2v6RQRd1t2aWMqSrdLapDVolGZ
-	 CQNM13uoND0bt5Chjc4yp/mE5MDHq06Cbt/OxvHfuo8vvkuF26PD41x5rqgUN118yjGes
-	 QKli7Z+bGvEms5Vqb5kJRswtertxj49z0ovLMJBcq6BSclVa04/A7JB8sWK+ZPNZWEw==
+	t=1796214903;
+	b=smZUOoyfVCVl40cwLqGBoNNAocB0yrtLB1+o2xsgFFZkiRWPIwUuEL2zdZngIi0feZzV
+	 taWe3N05Es6UoTkb06ge7IgnszEVEMM6FFRzUdpkYNTQ6w3uWKlJUmaHTdWSohGHsI8mw
+	 NDA1ZCl7GSB7nm8MrTH+c4M2HbjnHVBQps36BjOqA1+QmeRShsd5AoFY776YdMHpwfWm6
+	 o/TBn1MCMN3OMko8b2CC9ITtFTs5+eTgWqDpD6pjd3oL36978jC86VipbxzAizspB4pEh
+	 lGP0DAnjHjodVwjikVZAsyknw8pPyHlJB+hP7O+y5JIDE5WE4YTWIn3snXrT4cnJqzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214898;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8SA1+COIanHMlNpUnK4BtGMOcAdk+9gQUNjzIg3w8u8=;
-	b=sIWhPqMU/7urBtRYLTtx58f0mWD0lCu+VXN+q5rCKsW3OUoipN+DzZkW5WrQM22C+CMI
-	 wMidhsbhY4WMAV1PEqshAObQSXgBa6ruZ+z/6TUxDWknoCbxCifPSuD4QfDhmJIM+xUOC
-	 ETjtTpzFRbM6MeDVOyISuUMYgG5l/GeNtTPtiVzN0zFnNf7ZidOBv2A852IEUreW1noHe
-	 otc6Vnq+vThIAcs2kq0eVcSdhUMaG9TZe/Q6dMVa7Eb/pxrY3NTN/h3agwVZyKlU7whY9
-	 b2o2dORrm0L4rVbmwU+FOrckjW1EWU1E3eikSom/EZV0s+BmIfw1Y4c2tynRMtEPy4Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214903;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Ft25AYQEaK5phSXpvI75wxZQessZYrHapNveXjnRekI=;
+	b=1NES4O93BwyvWhchKgXc7RW0igFH9mxw1uz122KrpqtG82qRm4wVUUStC/3FioV/O3kc
+	 lOCJkn0QPMic+eX5XPfPcJbfYg9p+SbMx2EDmpNLQUY+SR7SoW8N2pGClRBEq0VE8SsZN
+	 2TH1um6J+rBcPq1KjkJ6zWYDEUuc00uVd1jMNMQwX4VP3GyrA69RID5MUvuFqkT0X3vLc
+	 sh9VTrg3X1cACYuTyS/Im8OdL+6f33G90VlVjdSodydhakf0nNua2YJsuntgfMOMXbxlT
+	 r2eUQtPdebfLAcBpECiFzMVgo0YgUO6YOoNJ4ic9PRf0dgTns2gGbtzfHzhsA6/hZfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y22uOY1w;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jyI5mM/h";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 553B1606A322;
-	Wed,  2 Dec 2026 12:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F865606A31A;
+	Wed,  2 Dec 2026 12:35:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y22uOY1w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AF681F00896;
-	Wed,  2 Dec 2026 12:34:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jyI5mM/h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4FBA1F000C1;
+	Wed,  2 Dec 2026 12:35:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214897;
-	bh=8SA1+COIanHMlNpUnK4BtGMOcAdk+9gQUNjzIg3w8u8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Y22uOY1whzQrmo0hPjlxQSn6bkKbM8dAV2a9KZ5wPnNEi1OPgTl8CDY2eRPOh4Ane
-	 MAyQHmbsKB6Rrzmk61te+lWwZxCdHgXzDvpyZ737HmMQjkr4aXXxdC1Cj1YNeU3QBr
-	 sFNWtX6e0oKICbBt4L7dQkhBWFbVJOfhNZ+1rCzirOR7wjWjPt8f0LD9aK4EotfKYa
-	 fqxOShvNcWl9//rJroOAhuhxu+ydRmybMT3Ld5Wt5tKfPoxcTdq8cFMvwF7tK26TPF
-	 o30IVFSvHUyiZjgEBsAO4Ur04Z36f5Hm3tAW/O+cj92Euiym+V9RNx6DGTz8GMuX1p
-	 2Niv2UzeI7KSA==
-From: Jiri Olsa <jolsa@kernel.org>
-To: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>
-Cc: bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	x86@kernel.org,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>,
-	Alan Maguire <almagui@kernel.org>
-Subject: [PATCH RFC bpf-next 25/31] selftests/bpf: Add kprobe multi inline skip test
-Date: Wed,  2 Dec 2026 13:30:29 +0100
-Message-ID: <20261202123035.10335-26-jolsa@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
-References: <20261202123035.10335-1-jolsa@kernel.org>
+	s=k20260515; t=1796214903;
+	bh=Ft25AYQEaK5phSXpvI75wxZQessZYrHapNveXjnRekI=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=jyI5mM/hApQfvxYekB/0VqKPGwLwBLV3ivezKNVXkaCtMYCllOUfMxvVtZTsawAaN
+	 33Bgc3Cv08Jg7ctIiL/2jhtLpSCmfVQ0oifhe/PkGjsjD3DkdjHpOCFiQkANz/xHSI
+	 wv0z3xcP4jq/M/Aer6gqXcItHbNlArIIwU0mxOpr6+zfkvUkOHLKhfywzHnZt+IdYZ
+	 6qcV/KKVANPD6vqwvoJIyS9NGkTFzphcjKk9CCEtsCUv0uYvqxHsTJ9axFPV4DoxNj
+	 t3yPSQgHzjjfNQyfZvgAbKMuSh5f7/TPwZ/VhzomdceTgiZxalp2C/TGbSUI5OFGZy
+	 dhYtaQ1EbtkCw==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,147 +49,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/2] bus: mhi: host: Add debug port personality
+ switching
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Hongxing Xu <xing1989093@163.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>, 
+ Jeff Hugo <jeff.hugo@oss.qualcomm.com>, mhi@lists.linux.dev, 
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261113122302.2174-1-xing1989093@163.com>
+References: <20261113122302.2174-1-xing1989093@163.com>
+Date: Wed, 02 Dec 2026 18:04:57 +0530
+Message-Id: <179621489715.121678.14518375286007654310.b4-reply@b4>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3058;
+ i=manivannan.sadhasivam@oss.qualcomm.com; h=from:subject:message-id;
+ bh=cBurJ5GmtxYJpmc/uRy3WndZZo4ZknUTapA6fcgk4F4=;
+ b=owEBbQGS/pANAwAKAVWfEeb+kc71AcsmYgBrEBBzr8mVmWvmlERwtnonxWMvWzGGAi/P18yWI
+ 0wDXPURGwWJATMEAAEKAB0WIQRnpUMqgUjL2KRYJ5dVnxHm/pHO9QUCaxAQcwAKCRBVnxHm/pHO
+ 9W4JB/kBSo6HMYucuq33pVx4GQq4ItoKR4YNveKTuaqoxdMXv+MyAeEjl5bNuuIO1Bildajg8H8
+ eQhb/23J2wzZ1HHfbXEztSot1LKRqW6iDQTtWpqRGHDwWM6A7J2SqJRsz97J5/BpevbfiENEMJ1
+ TNBpDSG0l0jhs518Otx6jUbqF5MpdtQixNS0BHlAOU9jkDQjXkJ5HojqSYzMfgSOVVJowaywPjE
+ GHA7EZfvCK9TFcJoIMT1Ived61TRqehK50InY77+oxoT6j+8imK4kAeeIzHSvgRYQUcmcw6+leG
+ aZf+ReCmqxnpZzM/MMYorhUkiw5iQoCKMtg2LFrkXeucNp6h
+X-Developer-Key: i=manivannan.sadhasivam@oss.qualcomm.com; a=openpgp;
+ fpr=C668AEC3C3188E4C611465E7488550E901166008
 
-Add inline_skip test that attaches function with one inlined
-instance that can be attached and one that can't, and checks the
-second one is skipped.
+On 2026-11-13 20:23 +0800, Hongxing Xu wrote:
+> Modems expose two different sets of MHI channels depending on the product
+> configuration they are running. In the commercial personality only the
+> channels that carry user traffic are usable, so the host must not create
+> WWAN ports for the diagnostic and debugger channels. In the debug
+> personality those channels are active as well and userspace needs a
+> device node for each of them, e.g. one for the diagnostic interface on
+> top of the MBIM and AT ports.
+> 
+> Which channels are usable is a property of the firmware that is running,
+> so the host cannot know it at probe time. It has to be told at runtime,
+> after the device has booted into mission mode. There was no way to do
+> that: mhi_create_devices() unconditionally created a device for every
+> configured channel whose EE mask matched, so the debug channels either
+> always appeared or never did, depending on whether the controller driver
+> declared them.
+> 
+> Add a per-channel debug_only flag and a debug_ports attribute that lets
+> userspace switch the personality. Channels carrying the flag are skipped
+> by mhi_create_devices() unless the debug personality is active, and are
+> created or destroyed when it changes. The flag defaults to false, so
+> existing controllers keep behaving exactly as before and the attribute
+> describes itself as having no effect on a controller that does not
+> declare any debug-only channel.
+> 
+> The attribute is part of the bus-wide attribute group, like the
+> existing controller attributes. That group is applied to every MHI
+> device, including the channel devices created here, so debug_ports_store()
+> accepts a write only from the controller device. A write from a channel
+> device would otherwise tear down the device that is executing the store.
+> 
+> Device creation and destruction cannot be done from the sysfs store
+> directly. The state transitions create and destroy devices on
+> hiprio_wq, and pm_mutex does not exclude them: they drop it before
+> calling mhi_destroy_device() through device_for_each_child(). The
+> request is therefore queued on that same ordered workqueue, which
+> serialises it against the transitions. The store flushes the work before
+> it returns, so the ports are in place when userspace regains control.
+> 
+> mhi_create_devices() is split so that the bidirectional pairing logic
+> has a single instance. mhi_create_device() takes the channel index by
+> reference and advances it past a UL/DL pair, which is what lets
+> mhi_update_debug_devices() walk the channel array without revisiting the
+> second half of a pair.
+> 
+> Signed-off-by: Hongxing Xu <xing1989093@163.com>
 
-Also check the attach fails for function that has no entry and its
-only inlined instance can't be attached.
+NACK to both patches as they are fundamentally wrong. I don't see any sane
+reason to guard any of the currently exposed channels to userspace, certainly
+not DIAG, which you are guarding in patch 2. And the reasoning you gave to Jeff
+were not at all justifying (atleast on why these properties were exposed as
+sysfs attributes).
 
-Signed-off-by: Jiri Olsa <jolsa@kernel.org>
----
- .../bpf/prog_tests/kprobe_multi_test.c        | 102 ++++++++++++++++++
- 1 file changed, 102 insertions(+)
+- Mani
 
-diff --git a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-index 1ff918dd100f..f6556bd9f2d0 100644
---- a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-+++ b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
-@@ -487,6 +487,33 @@ static void test_unique_match(void)
- 	kprobe_multi__destroy(skel);
- }
- 
-+/*
-+ * Get value of the @name counter from fdinfo of kprobe multi link.
-+ *
-+ * The same counters are available also in link info, but we want to
-+ * have fdinfo tested as well and link info has its own test in
-+ * fill_link_info.c.
-+ */
-+static long get_fdinfo_cnt(int link_fd, const char *name)
-+{
-+	char path[64], buf[256], fmt[64];
-+	long cnt = -1;
-+	FILE *f;
-+
-+	snprintf(path, sizeof(path), "/proc/self/fdinfo/%d", link_fd);
-+	f = fopen(path, "r");
-+	if (!ASSERT_OK_PTR(f, "open_fdinfo"))
-+		return -1;
-+
-+	snprintf(fmt, sizeof(fmt), "%s:\t%%ld", name);
-+	while (fgets(buf, sizeof(buf), f)) {
-+		if (sscanf(buf, fmt, &cnt) == 1)
-+			break;
-+	}
-+	fclose(f);
-+	return cnt;
-+}
-+
- static void do_bench_test(struct kprobe_multi_empty *skel, struct bpf_kprobe_multi_opts *opts)
- {
- 	long attach_start_ns, attach_end_ns;
-@@ -949,6 +976,79 @@ static void test_inline_mixed(void)
- 	kprobe_multi_inline__destroy(skel);
- }
- 
-+/* Inlined instances that can't be attached are skipped. */
-+static void test_inline_skip(void)
-+{
-+	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts);
-+	const char *syms[1] = { "bpf_kprobe_multi_inline_partial" };
-+	const char *nosyms[1] = { "bpf_kprobe_multi_inline_nokprobe" };
-+	struct kprobe_multi_inline *skel = NULL;
-+	unsigned long sites[INLINE_MAX];
-+	__u64 cookies[1] = { 8 };
-+	int cnt, i, saved_error, link_fd;
-+	struct ksym *ksym;
-+	bool attached;
-+
-+	cnt = get_inline_sites(syms[0], sites, INLINE_MAX);
-+	if (cnt == -ENOENT) {
-+		test__skip();
-+		return;
-+	}
-+
-+	/* One instance in function that kprobes can attach and one that can't. */
-+	if (!ASSERT_EQ(cnt, 2, "inline_sites_cnt"))
-+		return;
-+
-+	skel = kprobe_multi_inline__open_and_load();
-+	if (!ASSERT_OK_PTR(skel, "kprobe_multi_inline__open_and_load"))
-+		return;
-+
-+	skel->bss->pid = getpid();
-+
-+	opts.syms = syms;
-+	opts.cookies = cookies;
-+	opts.cnt = ARRAY_SIZE(syms);
-+	opts.inlined = true;
-+
-+	skel->links.test_kprobe_inline =
-+		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline, NULL, &opts);
-+	if (!ASSERT_OK_PTR(skel->links.test_kprobe_inline, "attach_kprobe_multi_opts"))
-+		goto cleanup;
-+
-+	link_fd = bpf_link__fd(skel->links.test_kprobe_inline);
-+	ASSERT_EQ(get_fdinfo_cnt(link_fd, "kprobe_inline_cnt"), 1, "kprobe_inline_cnt");
-+	ASSERT_EQ(get_fdinfo_cnt(link_fd, "kprobe_inline_skipped"), 1, "kprobe_inline_skipped");
-+
-+	inline_trigger(skel);
-+
-+	/* Only the instance outside of the nokprobe function is hit. */
-+	ASSERT_EQ(skel->bss->hits_cnt, 1, "hits_cnt");
-+
-+	for (i = 0; i < cnt; i++) {
-+		ksym = ksym_search(sites[i]);
-+		if (!ASSERT_OK_PTR(ksym, "ksym_search"))
-+			continue;
-+		attached = !strcmp(ksym->name, "bpf_kprobe_multi_inline_test3");
-+		ASSERT_EQ(inline_hits(skel, sites[i], 8), attached ? 1 : 0, "inline_site_hit");
-+	}
-+
-+	kprobe_multi_inline__detach(skel);
-+
-+	/* Function with no entry and all inlined instances skipped fails to attach. */
-+	opts.syms = nosyms;
-+	opts.cookies = NULL;
-+
-+	skel->links.test_kprobe_inline =
-+		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline, NULL, &opts);
-+	saved_error = -errno;
-+	if (!ASSERT_ERR_PTR(skel->links.test_kprobe_inline, "attach_nokprobe"))
-+		goto cleanup;
-+	ASSERT_EQ(saved_error, -EINVAL, "attach_nokprobe_error");
-+
-+cleanup:
-+	kprobe_multi_inline__destroy(skel);
-+}
-+
- /* Run all the tests for attaching to inlined functions. */
- static void test_inline_subtests(void)
- {
-@@ -961,6 +1061,8 @@ static void test_inline_subtests(void)
- 		test_inline_attach();
- 	if (test__start_subtest("inline_mixed"))
- 		test_inline_mixed();
-+	if (test__start_subtest("inline_skip"))
-+		test_inline_skip();
- 
- 	free_inline_btf();
- }
--- 
-2.56.1
 
