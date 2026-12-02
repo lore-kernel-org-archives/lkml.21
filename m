@@ -1,104 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.125.188.123
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202194;
-	b=bMvzk+YoQNcuESozZMt9HYvFge6k+8En+nDP5+nDyveeUs2qzBYMCf2cFJqtfPCeIbam
-	 qwG/r8PBuaI5pdnjrrJY1OXaCLSEeUqT0GjISm4ImKEklQPuV1DBmdZ8iWjZmzXcu7vdI
-	 imbTD0xfi4KzK+hrjXc4t5D96imYVjVO7BwigQihOO1wF+0XAJWJjoKVyqDMrgUhTBWST
-	 693B7GQI5Bfl6dglbRvop5Ednwpyj9xJbQhtfhhwvLt+RT91k0SWpIiYNQq1aPX+qOBQL
-	 +73qXaYhZVev3Qy3YaLvvX4pPNz6JwXlqN8RU5dyZ6Ab0RXBFCN4LVpuC3J5bqHwbEQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202194;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:
-	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=ubFP/AhR+vWCtPM+b01/569xFBgeiNopbJXfyFmuTAg=;
-	b=FXJLe2Lx9coxRdmwoxz1SWlXU5gq+H/CnOOJWpGrEYk5NtSFVP22RcFNiKDEHX8ZO5rT
-	 MiJRYXC3ogNE/r3in5vEjV5M7jX9Pi5TvndxdePXeVQiU2KdVGuNO/9q+3EDhGQrN+Nam
-	 4tlGZfHg3+59eqytL1HctPxeYzn0yqh9h+W/TgGoC83jZZbl53BnDNNGAdMeWLOVjepY9
-	 19barSJF1IcOnrW7tZx354pzq+hKvTdhyFDdl6piy5NbO8F9VIycAPIOXVg/j+Mb+8wMx
-	 qAgAgieNkywvR58Y1TfJ5ZsPi0CDSUhnNvJ+8rJjlL5EUnGRzDG6dc4jh+p9RQ3qsGg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=canonical.com;
-	spf=pass smtp.mailfrom=canonical.com;
-	dkim=pass header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=BboVaRoL;
-	arc=none smtp.remote-ip=185.125.188.123
-Received: from smtp-relay-internal-1.canonical.com (smtp-relay-internal-1.canonical.com [185.125.188.123])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796202248;
+	b=H0QyPZI5tXGPNTZ/pbYP6+Qn3mxIqNl5WR7llrAv7a3j5aixZYczDfZS7Jd2srRf/OPA
+	 rFDmALAAXfYfc2Uhj2tANtukRZOl6mNRRL18XeqyMOpVN9gLzpRmRPJrVqMwsmXC1W3FT
+	 deQ+qA5A+uk+ZBsu0uuTtW+jnm7ufLBwFOr6Xg2xI0Wr8L9fKrUhxLfqC16wgsOIzUIks
+	 txdRw/t+QeeQo3I4T0BrPTKrDAXF9Bevgj+OrRF/Ja9W09/FUInuwjlIxxKPgSnV5J1v7
+	 mZ690OrfXjE+6RW4AkbhMhgd4cSivZzKYREfPJ/Ajxjr+/8RSGpCtmxDpP8cR4cHYjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202248;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:User-Agent:Subject:To:Cc:References:Content-Language:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:WDCIPOUTBOUND:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=KTvD+PY6/J40GMrOlvaQvLEmmmf7rmuPEe7codku5fY=;
+	b=BekGYzkcvUa4CjWPQpKjH0BSwrBenFfLn7MPbhT5K3/pxrP2DTyBC33bCWuxFK5nMCz5
+	 00WKuLEiNZYAHaUCUZpSItA0juGZmj7iFFv2vXiehZCtlWiELu8bJhKYCQ9qXQdKWaITG
+	 zewhgSSu7VMnBjutPaYuND5bmYJsv16QnfFt+Zn3dhXpTGYPWNCSbtHx0Vx8Lh2O8tX/u
+	 BxanZwL6YnZ6u+vjAIYCuwCjpiWqPPZm/Lo47xz/hXJl5Gu1PVv/L+HYGV1F4AkzOZF8H
+	 B/CwamumXD6dXPvc0miSKWKXReLjxnvNZG6rFtEjdnjKu+VxVhqwT4CHS4OJv3dAy8g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=wdc.com;
+	spf=pass smtp.mailfrom=wdc.com;
+	dkim=pass header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=laaVqRP8;
+	dkim=pass header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=it+sGEwd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=216.71.154.42
+Received: from esa4.hgst.iphmx.com (esa4.hgst.iphmx.com [216.71.154.42])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9566B606A33A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:03:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9566B606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=canonical.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=canonical.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72A30606A339;
+	Wed,  2 Dec 2026 09:04:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72A30606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wdc.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wdc.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (4096-bit key, unprotected) header.d=canonical.com header.i=@canonical.com header.a=rsa-sha256 header.s=20251003 header.b=BboVaRoL
-Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-relay-internal-1.canonical.com (Postfix) with ESMTPS id A517C3F1B2
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:03:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=canonical.com;
-	s=20251003; t=1796202190;
-	bh=ubFP/AhR+vWCtPM+b01/569xFBgeiNopbJXfyFmuTAg=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version;
-	b=BboVaRoLR0nWkyRM00ME+koNBPi/se8QvmL+MMVLYNW0r0fiyBA2yLSlCgK3hmByY
-	 RZ/WwOkBIlpI+zN6wenR0F155xNcnw3XBpHw6X4a/uTNB/COEfP40WXgeyI0qpANSO
-	 cpfUhg7jPs15VE3TdlkFM8lunlub9VopaoMWokkKtPgg1xos66GEyW1bj8JCKfmJdg
-	 Gj5GqCUzBK2GLwGTuYu3QQiqWmM3MXpqsA3bAPAL//AfvBeBynWQIMGRAdxRP+XwVw
-	 etepv0b1du3NU27NhybwsxgSJ1bi3QwVCjg8b5WDIDA0gh0ev3rjImpKeCHwJqIj5J
-	 DvxFe51p70tQd3DT8Yi3/UK3nzUDVAjid6Ab2BEk8OzFjuKLlqtkTfzubNb8S/MJpa
-	 R7SklaxyCwLyIggYxoPgy5UNyQHlqRX7/qXdB8YhpkKJ4X/TVS73jrlM7v2m88uuO5
-	 SvBJwSoluwWbL2TbOpzZxU5Vj+GBQlRi44nF2EKkmQJtnQg+MfOHQobGXjgHBkC3bC
-	 Kyy5U65OZtkSWkRrVhLb9LzsXArSdlNziFZZQf6daSepOQn2YQberGhWn27QhvfujO
-	 IC2quAqQpj+AejOFn1IikufE/rXRSO2WAUiiy1KYYCYwyeeIxMwqkUrTVBB+uTsyXl
-	 COOza/Zvl/Q69NbYtA5uhk5U=
-Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4ba078abd78so88908735e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:03:10 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202190; x=1796806990;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ubFP/AhR+vWCtPM+b01/569xFBgeiNopbJXfyFmuTAg=;
-        b=RUK5ed/jum5T1Dmmoqzfq8xVCPootvHpCrI/LHQjybtT+rxnMwoXCM9BO9wJ1giclt
-         KuYzpqA+X9r5lpEkcNQoUr47crrhMn9PklCv7QRgTesS4HTpmG7P3itoHhlzH2WAqOUt
-         WyZsDHQavdm/iWD+HiVaZmHpRYOmMPHYdti1Ky5FsOxgFHig/wlNEtq3W53Ab3pGkll9
-         gT0+AQXFtyTJwPrR+07IAckA2awBmNgPdT2hyDX+xJXCMpjOCunaGN9TCI6+n5Ao7bhx
-         1kxyvp96vkdDJHU+o0Kzk10sLe+WfpL3xbgfFSJReVkG2e68Ybfxz+/KFZaGm9E6s6uz
-         uxgg==
-X-Forwarded-Encrypted: i=1; AL+hErFhj3UGAdQZGOiXv+Q/ut8lE8ikVLJje4LfXd9BIkO5MuksNwUBqFaDbL/+hEmP6OpSsAFNWex2Ipt/Zhk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8p02Go00jFotBXzxmgD6aOXxb+qD1g75HTHQUgqEyHObIHbAfs
-	QA4/UfZ810dh3VCFjLwJYNOhVc/fwZJKzS1p88++TwPROe9NM0/1W2+KG+6HqcrZjx39ptVwzxI
-	c//VzvadFHr6udm5l+s1KBtjfyKEJJtuI9x4jeY1m50VPW1VdVpZpdKdHU/1hXfEyYQKB2ex/bd
-	X7fRzVCw==
-X-Gm-Gg: AZFdTZdldBHGPfFZ78MrqXyaW6G2Ou3sHEQx9GOS/F1ZCn0pS72tck0SSSJlW4okRqy
-	ake5F0WB4q4MjGsaQVaxNU6burNXePCr98KH6LEFIou9Cy1RXOmptHBLVBi2JCx/N/WMP06dZpd
-	A79TyJ6p4JF6VWDJguEWqYlUYFhD10R0QCDnnz5t/g2cOLE6inJicIjEhoyWtWMPE0gvGuySF2m
-	6F6LEy/rs1nG4oy/Mw0RMlqGEFo3SgICadBARJG11GfIahunVmDqJyDVrYG5gPG5zgOhlIkttLw
-	QJNhCR4RM814n8KbPNbblc7gN6X8pqbs8p7drl9xLfOeodVacN87yR1EVKg4dRm9T4QsUQa0UrC
-	Vbgx3k7gZ3zMm/I4Jbia88QTH10BgeLhAr4v+uKuG8xTuBvQh0kXl/EY08bAF1uaqGRu4U3+LEe
-	fc9Sf58vwpFhNlbTPy81osOfMglfJn8zx3u3Zq9Y5ThJJ4giFRFu9wlNDEpQiOD7xQW7e/T0PI
-X-Received: by 2002:a05:6000:1861:b0:48d:f99d:a0d3 with SMTP id ffacd0b85a97d-4abb8f8bfaamr82901886f8f.46.1796202190071;
-        Wed, 02 Dec 2026 01:03:10 -0800 (PST)
-X-Received: by 2002:a05:6000:1861:b0:48d:f99d:a0d3 with SMTP id ffacd0b85a97d-4abb8f8bfaamr82901834f8f.46.1796202189588;
-        Wed, 02 Dec 2026 01:03:09 -0800 (PST)
-Received: from t-14 (2a01cb000883230047e89f5bb6ff8494.ipv6.abo.wanadoo.fr. [2a01:cb00:883:2300:47e8:9f5b:b6ff:8494])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm51820139f8f.54.2026.12.02.01.03.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:03:09 -0800 (PST)
-From: Fabrice Derepas <fabrice.derepas@canonical.com>
-To: Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Fabrice Derepas <fabrice.derepas@canonical.com>,
-	linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] media: dvb-core: bound section filter compare to the section buffer
-Date: Wed,  2 Dec 2026 10:03:03 +0100
-Message-ID: <20261202090305.3523178-1-fabrice.derepas@canonical.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=wdc.com header.i=@wdc.com header.a=rsa-sha256 header.s=dkim.wdc.com header.b=laaVqRP8;
+	dkim=pass (1024-bit key, unprotected) header.d=sharedspace.onmicrosoft.com header.i=@sharedspace.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-sharedspace-onmicrosoft-com header.b=it+sGEwd
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=wdc.com; i=@wdc.com; q=dns/txt; s=dkim.wdc.com;
+  t=1796202255; x=1827738255;
+  h=message-id:date:subject:to:cc:references:from:
+   in-reply-to:content-transfer-encoding:mime-version;
+  bh=KTvD+PY6/J40GMrOlvaQvLEmmmf7rmuPEe7codku5fY=;
+  b=laaVqRP8RA/z8WMISjorQ+iDSOd/G5a6OrApbgu9u9u2YwMu6Fs5Cin+
+   81RvavGDXxjXWLxhTLdn6ucFbSQa9GD0yajKLeSl3C20UYlAxstC5yppQ
+   M/+HkYfejZDww0sMcDD2MWjBEmdnvRdYO9cts8AAIVl40/KuS0MIcclsH
+   fgLuLrTX9qBpV4Ys7tbUoHc1YjZVuXIwc3VEMqyGFFPUnbXr148L9dr3V
+   GL541jTCkFVAQkzNa5oZUaXImowUNQQ2KtHcQOIJwkqmqK1wHWzXaID3G
+   Z96p2glqX/tYLv+cwl5BimuMvz9AywjQnOfFUwEMuKR9246gOWwUCwnxe
+   A==;
+X-CSE-ConnectionGUID: /e+UYy5oRKeoQLJ4ndoQPA==
+X-CSE-MsgGUID: HYHCE/IxT/WqVCUfXIOgaA==
+X-IronPort-AV: E=Sophos;i="6.27,246,1786982400"; 
+   d="scan'208";a="158046183"
+Received: from mail-westus2azon11012043.outbound.protection.outlook.com (HELO MW6PR02CU001.outbound.protection.outlook.com) ([52.101.48.43])
+  by ob1.hgst.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES128-GCM-SHA256; 02 Dec 2026 17:04:09 +0800
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DoaFJENdJgC9bYYX96wi4BUsURkmtI1ZruzZIxs9R7BNZH7DDa0pEAtjxnVQECLlKX8QJ8GWLvQIJX35W/WwDLjjPIc20FU88v0hMMTUuV2f64ZhtpAi8qlXEmiztms3Un6721bzWQOj5pbEgqLKE5hsPDImzAv3TRpY9Atn0aKAaJaNtFBFt2PYKn6+tKQTN0regK4pyyZPHqSDRwDtAzV8mmEo+/KnQ/0AeeZo/mgIxwkIP1BOn4V4ogEYzwru3k5A1AuIbHOkkglAurt4MCFUuD+EqkK3PXN6OxGusE2G8n9r/5LzvFpeQcWnccjr7y54Qq0tps+gdtO5K0ccpA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=KTvD+PY6/J40GMrOlvaQvLEmmmf7rmuPEe7codku5fY=;
+ b=kRHKJK/spS6owhGXs+uU63D3AigsDuVA9WQaSHRA0wxNNNLVMUETzTCsOzGVEkFoGNr+FI1JrImjoE/gfBytESoirOdSUnO3u3UpJtieRZYPeWr0uKChEzA60VHZ0+ArpBXlP58gmNY2No5lfl4RmLVKRxllQCnRuqYsIfP3KvhlZjyfD8+XPJSfMLVs7SrU+UVPg46XxXFduIPs7j+xvJFiox0Z+bL+KAnOB+xIJ1ZqhMDssDuH4YF9266o8XMLXWLoUQgCNj4aVRw9k4uqKH1/4mtGyg5f4ChC2iEhN2FMENeGZDMjCmeuyXIjsHj82u+4JfaAumsFV3dg6lM2hQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=wdc.com; dmarc=pass action=none header.from=wdc.com; dkim=pass
+ header.d=wdc.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+ d=sharedspace.onmicrosoft.com; s=selector2-sharedspace-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=KTvD+PY6/J40GMrOlvaQvLEmmmf7rmuPEe7codku5fY=;
+ b=it+sGEwd82P17kULHf9Yz9Bmp0GNETo9bZkjGi+SjP0aPIjPv0MiyD4V54HdUopNL2n7N/wiEC8zYYWJ5y5HtRa6vJ6uA0OSUg1I6ogLvid88FjixwJZozeJc1WLUPUo+kVyAfZgxAkjJCfjQb2pemJA1r4wjnG6n2n9SZ4aIbA=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=wdc.com;
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com (2603:10b6:806:436::21)
+ by SJ0PR04MB10255.namprd04.prod.outlook.com (2603:10b6:a03:400::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 09:03:59 +0000
+Received: from SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825]) by SA6PR04MB9447.namprd04.prod.outlook.com
+ ([fe80::14c6:1c14:485f:1825%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 09:03:59 +0000
+Message-ID: <1a31b958-3c1d-4788-8055-bbfa46ed8684@wdc.com>
+Date: Wed, 2 Dec 2026 10:03:48 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] btrfs: start writeback of relocated data before dirty
+ throttling
+To: Miroslav Cimerman <mc@raidlab.org>, linux-btrfs@vger.kernel.org
+Cc: David Sterba <dsterba@suse.com>, Chris Mason <mason@kernel.org>,
+ Naohiro Aota <naohiro.aota@wdc.com>, linux-kernel@vger.kernel.org
+References: <20261118121631.6644-1-mc@raidlab.org>
+Content-Language: en-GB
+From: Johannes Thumshirn <johannes.thumshirn@wdc.com>
+In-Reply-To: <20261118121631.6644-1-mc@raidlab.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR3P281CA0092.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:a1::12) To SA6PR04MB9447.namprd04.prod.outlook.com
+ (2603:10b6:806:436::21)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,91 +122,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA6PR04MB9447:EE_|SJ0PR04MB10255:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9e2307ed-07c6-45c2-37c6-08df50533020
+WDCIPOUTBOUND: EOP-TRUE
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|376014|366016|23010399003|1800799024|11063799006|10067099003|56012099006|22082099003|18002099003;
+X-Microsoft-Antispam-Message-Info:
+	QxhmoL9NgjYwEdc8Anm+gaQhLb66nWayo/PIeQFMzoBdq1+Z6qEh/2NnQidntm6+Wt8Qi8r7XMcz7rgnsEAwvk/FEcin6UT66sjVnit6YWX2wpV7x6dJ4UjOpKWe2ohK2NC/8mfBg/MZCsmxlPWIXjIP+cSbcbkZ69WerjB7Ge+1yopB04F2mQcJq+mI05iu2S2MTfd3JUIESScr059xXbbR+bcZLdK3xy371FBzmxt3j2vny6ZpOMtKzfuYBCqQBpTQ2juCTuSJnH4Kh0E8Y7QdteQuwPJQ+okl2cUx+dYhwb4U2WN1Ax929EBhhFHWRiP5NFT+JE/sfmbhjm9DSiIYmY9Smq046dXTGEzLdquBAgPwWlXcsXiXc4Xe8fHvmCWV/+O5YpLqwZX7F9kJRpvBZruKMvI7YkFr06eAq/l0+MbcsJnsZ3k0ZOdPEK0zBlEz7ljbggMhbbTJab/3U11uffFITX86oQevA6BMlT3Oqy9izx4iwK+Vg+Ji7yZOY49E2QHxr+Hxs4P5m8niSe1jpNkHVdmNSM7OI9eCrX05YK/q7kRpfrQSgE9TjPSEN39GASSVSiWjSPLt3KGierOJQwPuPn2yvD3LMlzGpRgJHavDAPcfQJ18Is4sXL8qatOHEFGHZp/Q4T2TEOWziMmcvMxMIHDhRspQQkfcWow=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA6PR04MB9447.namprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(366016)(23010399003)(1800799024)(11063799006)(10067099003)(56012099006)(22082099003)(18002099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?U2M1MzlDbU8vaWZ4V01UUUdVbFFaRG0wUHJSQ0VzUDFGYVpNSFphaWhudzR0?=
+ =?utf-8?B?WklUc0kyNkhkcUNiYWh1VFRlM256eTR2a21lVi9SeE40aGEwRDlRSUdOQlRs?=
+ =?utf-8?B?T2VxbC9VbVVzK3ZuKytaR2JRL3liV1Vwa3ZOVzRNdFhxUzRORTI3dTJtYzhj?=
+ =?utf-8?B?c1ZjYTdhbUJFcEJXcHVkZEdhb2tUazNXejZPRENVY094K0IyOU1MRWRUK2tj?=
+ =?utf-8?B?ejRVanRTbW1sUUVNQTBNODltRUUxUXdBUmk2dzhINUNQckwvTHFneSt4TnJq?=
+ =?utf-8?B?QXk1R3BJVy9ENjgrRUZ2UU1zZHIvTEpObExaSFlKRldac2pFbzVRZ2tlTEZ1?=
+ =?utf-8?B?OE9QdmduVzl0L2FTckU4M1djK2ZPNG1ZT2FhcURROUhNREl3aVZZQVBMZEdu?=
+ =?utf-8?B?STBBcngzMHFXditONkJTQkdpM1lrL0xzMm9PeVN1angrSmErOFhXZm51NnNF?=
+ =?utf-8?B?T3lSV3I1djA3MmV5cTVEcytHVU5VZ1FmUDhlUFcyR2svM0xCSzh1K3BDVTUy?=
+ =?utf-8?B?cWV2cmNjWEVyRmZ6NVAwc3Q4bFNQMmRKQ0ZxaUJaVmNja2tvd0ZyOUZtZTIr?=
+ =?utf-8?B?Z2M2ajhwOU5vVkM4bDlZcXVsZ09BMVJ5R05CaDBIbWJRTUxJZ1Flai9JSDZH?=
+ =?utf-8?B?UFZXQ0hNZTQ0dmJYY0xveDZlVWhsUG4vYTdabnNpV3AzT2RqRkQzQkV6QXlW?=
+ =?utf-8?B?RlgwZnM3M2J2UEU0ZUQ5TUF6eFBtSWl2a1BXTG5LdVk4YTFqRXROUHJuNzJ3?=
+ =?utf-8?B?eVVaWUtUM051SklIK3QzM3FVdHNwRmVJbG8zaGt2aGtJQWhQMnJ6OEZhd1pI?=
+ =?utf-8?B?a0JpZVJ1dVR2a0JPODhhcFc5STBTZGMyRVFkTGJlaGZnMHdDbW43M0M5T01U?=
+ =?utf-8?B?aTZtMEcwbjN0MkQzYWxoZDFmSFd1N1RTZTNYUDExaUtrWFVwbHZ0T3NTSDly?=
+ =?utf-8?B?bVhyeG51VkJWTk1XS2JEenRpVWUyOU9EVmpWVXlTZDVzOVJZQ1RyUDRnb00r?=
+ =?utf-8?B?M3RMWXphOXZvQ1dySU1sa2hmU1UzTVNWdW5IczZqMVFoSmZ5MkoyTXZ0U0sy?=
+ =?utf-8?B?R2YrWlloTmZNMndWRTlWazVRL0RiZVc1ZlFPcHZFYjg4dVV2NkovY29zWURZ?=
+ =?utf-8?B?SlFYOGE3S2kxM1piTWJleUVXMkV5YUhhOWRCbFNXNy9qS0E5NXFHZHJPcUlh?=
+ =?utf-8?B?YXN4T0I3TWlmU3RiMlcwdGhYZEtXTSsxMVMxdkpKOEszcnBaUnordzRjRVhr?=
+ =?utf-8?B?UWFYR3VYRWtZVHBoRXY1OG5maTRlTjhsZ1lOUnlpTDRSaHg1NTR0UUQzSEI0?=
+ =?utf-8?B?d202WFBmaFplSURXNE8xTDV0aCtwSzJqYVRveVpPSHE2cm5lbThYZWVXRGtn?=
+ =?utf-8?B?aEF3N0NRK015aWNETG5pMkFjZktBZ2JmUFZmVUpzRnlCYUljOUJRVWY3cjNy?=
+ =?utf-8?B?TG1mVjlpVis0TXZHTWhMMmk5Y0xENjNuR0h2ZG40cGpyWFY3QmtweHdiYVZI?=
+ =?utf-8?B?WE1VbkljQXlNYUpYbndoZnV5TGZWQVZiQ1FPcXJOM3ZHVmZlejE0ZkpHdlE3?=
+ =?utf-8?B?VVlqWUU2TUFOcXVTMUw0cTQ4WTZzL09MeEMyWUlDVHdldUgxWWJ4eGxOZUZI?=
+ =?utf-8?B?NHAydHZsMWl1Y2tEQ24zcDl5OEx1NVgrdlM4V1dyOHgxSE9MandIaXNkSnp1?=
+ =?utf-8?B?dnp4NUxnMmtFMkNrRkJJbDZtZE9YNjVEK0haKzE2bEdFaWdsMFpCTFkyc0pv?=
+ =?utf-8?B?Q0JtVDcyQk83T2thRjRNN1lpbjRIMnl6b3pyRjNGWlZ1V3RMbzRXbVVhLzI1?=
+ =?utf-8?B?N2g2R1BsQXV4L2ZxMklienhBTmY1dk1PSVkraG5LSFY1bUVOTVVTNm1tV3pk?=
+ =?utf-8?B?WDJwTFdDSC9SSVpBL3BpMHFMYjA4cDJiWDRtQ3djbVNOdytqMkV6NGVhRnQ1?=
+ =?utf-8?B?WUVocFJVaExuZy9ncFUwdnVFelVBVjcwV3RCak40b20xaDB3VE9DMHhnaW5h?=
+ =?utf-8?B?ODNHa3N0QmZpRC80Wm1Ic1RuTWlTZ1F4UGk3SGphbUgwNTYyZDZJRS80d25N?=
+ =?utf-8?B?Zzc1L0NTZG5hRVB3QmVlaUkvTjY0UTQxS2VnRi9MS3NWN0g3MXhYMkJOZ2w0?=
+ =?utf-8?B?bXM0VG5aWEExOURUTmh2N0wrUXNTRStDeGdNWElaWFl5cE9HbHZ0VThPRWEw?=
+ =?utf-8?B?YkU2U05WeTBkQURiMmlYZ3ZUVjg4ZmpBNndycndXaXpYblZXSVQ3dVBlRVFD?=
+ =?utf-8?B?TWhZY1drbU1aV0JXV0ZENmNkK1NydGZYbVB4b09kSHI5TUV2RHo1U1pkNkIv?=
+ =?utf-8?B?eEJIYjJkSS9wVlVEbkhPRlJTNUovY21kSVpUYzRvbWZYNjRYMTdCTmt2S3hJ?=
+ =?utf-8?Q?75HUZsFZSwATtGh0=3D?=
+X-Exchange-RoutingPolicyChecked:
+	QwnZBvWHe/euZEJuP99vF1dBZlX7S0mHBOD7Nq6fpRa/owwVVf0KlgLhycRHnUncjGQEOsSVk0kv4HhA3lnV7bGn1RiIyqdxJ14oucotrgzNqrxoJFcY1IbsQv+LkTv1phdyH5uCgYvrnoOmVFlotK2h5CxrlA2Q52MZmqSzVZKLdlknPn+cnzYuP4U3qanGKJcuU17Nii8WwJZjQqfC/rSuecskXa5Vx0BgW11zUB9AsKXKPT8b9hJfZcb3QiB5z7muO9BSCvdfoCIFW8oDhofm3LbdTvs6Af1rOAMZUO4cj9Sde59UP26ccMSj1FZHZ9T9aX2G/aq8a7UvfJhH0Q==
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
+	Sk4EhHXaaJkQOaGLiBibp/oPYIbWDF87cEIMGGI18UdpHyppS9wQ/7G75P+1Tq3VsPL9j05oFKx3vxVGJ2ku17LaUIpgOE0jBt5I4bABzl+U3CNsG41u2WIiORXxXsGusntNlgU3bH1vbB8//ayPOx0g+62gYs7uK4evrSwwiC8QYVUuhL3uaUi/g1w6GkrDsvx0ZeWLmcWL2qOQ/KpYQKdifx7qxfdnxGDVQDs/H9bIWn3xPZRFl8ZZHkg8AHnVemjfXZc6I729gy8ddw4lWUgH0ROKMhjqOEq3kUo3emW/6TRLFd8b7fJ6NGfd+7pTyXxP3mFyAfr/qMekD+2gtPf5mO813lHOJQnvUYxVqcYb/9lKik38A/4DV12O3TOc59ieS411bipnfn/F23iCtboLmzGrEiWK2w3EtJuzznJlLFwY4PhMntgyjD2+m1hMYBz+F11KpAzzqT72+azX2wssYwV9pOx+E+mGINp7Z3LRoA5TJFLxAq+QYerqeYhDGR/T4PftRgpnEznRT5dTiP8uBienmEB1kZSLe/ch1iaLe7EDtXDSyJ/Qgi7WfmjoKeZGOuSZB9R/9/EH+jKvNvC0r4VDnlGDD2HszBWGvp5MkXAYLR/z3VJYXYItp7++
+X-OriginatorOrg: wdc.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9e2307ed-07c6-45c2-37c6-08df50533020
+X-MS-Exchange-CrossTenant-AuthSource: SA6PR04MB9447.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 09:03:59.0847
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: b61c8803-16f3-4c35-9b17-6f65f441df86
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: dMpFwCVN2lK1g9inBt6kgLu6a5gHD99yJK7calF4DBW9Uzier7WlpJZbGgA7583Wy1qnco/45BknKaZHvzSTjXItQOFi8lNUnYLyN+Is/NA=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR04MB10255
 
-dvb_dmx_swfilter_sectionfilter() always compares a fixed
-DVB_DEMUX_MASK_MAX (18) bytes of the current section against the filter:
-
-	for (i = 0; i < DVB_DEMUX_MASK_MAX; i++)
-		... feed->feed.sec.secbuf[i] ...
-
-secbuf points at secbuf_base + secbufp, so the loop reads
-secbuf_base[secbufp .. secbufp + 17]. The section-dump loop in
-dvb_dmx_swfilter_section_copy_dump() only guards the section body
-(secbufp + 2 < limit, seclen + secbufp <= limit, limit <=
-DMX_MAX_SECFEED_SIZE), and a section can be as short as 3 bytes. It
-therefore admits secbufp up to DMX_MAX_SECFEED_SIZE - 3 (4281) with a
-valid 3-byte section, while nothing bounds the fixed-width compare
-against the end of secbuf_base[DMX_MAX_SECFEED_SIZE].
-
-With a 3-byte section placed at secbufp = 4281, the compare reads
-secbuf_base[4284 .. 4298] -- 15 bytes past the buffer and into the
-members that follow secbuf_base[] in struct dmx_section_feed. On x86_64
-those 15 bytes are secbufp/seclen/tsfeedp (6 bytes), 6 bytes of padding,
-and the low 3 bytes of the set() function pointer. The read stays inside
-the vmalloc'd feed array, so it does not fault.
-
-The bytes read are compared against section-match positions 3..17,
-which dvb_dmxdev_filter_start() fills from bytes 1..15 of the userspace
-filter. A local process that both feeds the stream and sets the filter
-can therefore tell from section delivery whether those bytes match a
-value of its choosing, including the low 24 bits of a dvb-core function
-pointer (of which the low 12 are a fixed page offset).
-
-Clamp the number of compared bytes to what is left in the buffer. For
-every section with at least DVB_DEMUX_MASK_MAX bytes before the buffer
-end the behaviour is unchanged. For a short section starting in the last
-17 bytes of the buffer the filter positions past the clamp are no longer
-compared (they previously ran against the adjacent bytes), so such a
-section that was dropped on a spurious mismatch may now be delivered.
-
-Found with AWP (https://github.com/canonical/awp).
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Cc: stable@vger.kernel.org
-Signed-off-by: Fabrice Derepas <fabrice.derepas@canonical.com>
----
-This was first sent to security@kernel.org, where it was judged not to
-be a security issue and I was asked to handle it as a regular bug.
-
-Compile-tested: drivers/media/dvb-core/dvb_demux.o builds clean against
-base b6a9fa34ce41 (Linux 7.4-rc4) with CONFIG_DVB_CORE=y.
-
-The out-of-bounds read was reproduced under clang AddressSanitizer on a
-standalone user-space replica (the struct layout, the section-dump cursor
-loop and the matcher), where secbuf_base[] is a separate allocation so the
-index escape is caught: a 3-byte section at secbufp = 4281 faults one byte
-past secbuf_base[] before the fix and is clean after, with the compare site
-still covered. In the kernel the read runs past secbuf_base[] but stays
-inside the vmalloc'd feed array, so KASAN would not flag it.
-
- drivers/media/dvb-core/dvb_demux.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/media/dvb-core/dvb_demux.c b/drivers/media/dvb-core/dvb_demux.c
-index 290fc7961..498d88836 100644
---- a/drivers/media/dvb-core/dvb_demux.c
-+++ b/drivers/media/dvb-core/dvb_demux.c
-@@ -135,9 +135,16 @@ static int dvb_dmx_swfilter_sectionfilter(struct dvb_demux_feed *feed,
- 					  struct dvb_demux_filter *f)
- {
- 	u8 neq = 0;
--	int i;
-+	int i, n;
-+
-+	/*
-+	 * A short section can start near the end of secbuf_base[]; clamp the
-+	 * fixed-width compare so it never reads past the buffer.
-+	 */
-+	n = min_t(int, DVB_DEMUX_MASK_MAX,
-+		  DMX_MAX_SECFEED_SIZE - feed->feed.sec.secbufp);
-
--	for (i = 0; i < DVB_DEMUX_MASK_MAX; i++) {
-+	for (i = 0; i < n; i++) {
- 		u8 xor = f->filter.filter_value[i] ^ feed->feed.sec.secbuf[i];
-
- 		if (f->maskandmode[i] & xor)
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
---
-2.53.0
+Added to for-next, thanks.
