@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.186
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230525;
-	b=nLn9xVirQbd948btb+CRPrBcxfNW7ll1um/dsxDqUprRGI7IVvxBUHylkVmYuYjsvy39
-	 i9Up47l4Ysl1GiT1aO2kyFDHUIP92nnPxr8nkpgMzTi1Aoy+MT0gj2/nX8/S6HGLbbpGD
-	 D1zWkPR/mWHVOgndG5QQE3C9C9r48z8evqVufDsmBs9Eb81jbhppRdwVguOarXtF1ZLpg
-	 mkifP/ZkcnC4nC1vM+wYonVCzXdS8u9Q2ClOskiXB0l/ELbtTMQJumkbytmbpFg4A9UK4
-	 Lc5FAqTEbQJ6GANZzK+YAfvrjMrkegc//0XmkDzGVS0+MNq4sYoaIqpodiYcNcDWAsg==
+	t=1796230526;
+	b=lNrIz3nop+5do5ulTk6Te2nl7U2CAQHE0jBud3KxGcSCkppdzZLV4KyGe7db3L6WJg3L
+	 tunwNDI8UPxsEuGu6rwCSum/QPnvSemIgunWWBqiWEPF93NdRRzk12lSlrkV7bsR89kFj
+	 z/V9HHNwhCHoQucmGLOIIpqtLhfpC7+7A0HNev7/Wemq2u80yvTWhdErFz/MUr69KGE+y
+	 50g/UhoajMNXOVfW9T5222SF6ARcAvrBAAzBiBSFZnB00lVWMYS+UVY+blEOdT37sNnac
+	 q/1aeKGu6iBnN0L2VWJeF0g609Osc9k+fnwcP2cGRM4Y/KB5LW8v7Gjojf0uKAby8rg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230525;
-	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
-	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
-	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=vxpIVcuN8wvqRIbRuRf/opXbeabLcO8JxmwbeN+M4LQ=;
-	b=Z2Le7jIOwU1kVou0PDtUtQQekPma0aad829wVxGjO07Qt0SNXpBnnTZuY/p0eaTUn7Tp
-	 e6Mj16ecmaZ/hsLhcp6aQhRkLoy8K+FcPiLDMZwtEn9gJp65SVTYdjtwkWFEMzSouD4Vc
-	 4eQeTLR95os4z4Pcj3Pf5bpu6uUfTgpb9hzJmYjYIOuZkR1qmmE4mxE9REuNekNEFtK7K
-	 qgx2Oqa5+G2Mpzxbm24xJGfJxYoZJQV9MLav42cXzksZzT9+pDKy3msfr2Ep1B0SkTAJp
-	 k/+iKXA31MwINYTfjLLdrnAPPz6YCQ1l4qQfsLQLsPYDeIFt9F5KHT7aZWgwY+47eVw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230526;
+	h=DMARC-Filter:Received:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-Rspamd-Queue-Id:X-Spam-Status:
+	 X-Rspamd-Server:X-Stat-Signature:X-Session-Marker:X-Session-ID:
+	 X-HE-Tag:X-HE-Meta;
+	bh=jXVn5GN348qzpvy2IKBKOJzqXP5eGEBoL1FYkPFQrTw=;
+	b=iGiXTvfus2BCdFK7y1w2KRmc2q29jL2Mzq7OPpwIsIaX8aechQqCfppOAXBVywfF8Ttr
+	 YmbFpBTdPvbDBiJ2mb3KU1xwu+VJfEXl0v+nYct0b0b7Ffxp8p3hUjaATGehDiv/4wy6g
+	 fU57ALpgKnN1BeFs4YHKe0GIvo8i0r2JvvYiNNxlj1A4fqbgP+4j+QUnHUvd/nrCZAEGU
+	 XAylDFq3HisWemXVmpDD5NhBdsuLpmP8mWkgI7QFpsLs9tS0vMQtR5rhbB8NzDlpe0iIh
+	 xfge4juUq/l7afQiBccAPJ4DF6Tx6nAOUyWYIt5Vf8TBAYAVK3IBi/5Nwf1zWwSvA0Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=xs4all.nl;
-	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=YWVKd5ld;
-	arc=none smtp.remote-ip=195.121.94.186
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.186])
+	dmarc=none header.from=perches.com;
+	spf=pass smtp.mailfrom=perches.com;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6839606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6839606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=YWVKd5ld
-X-KPN-MessageId: 294a3687-ee71-11f1-b88c-00505699b430
-Received: from mta.kpnmail.nl (unknown [10.31.161.188])
-	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 294a3687-ee71-11f1-b88c-00505699b430;
-	Wed, 02 Dec 2026 17:55:21 +0100 (CET)
-Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
-	by mta.kpnmail.nl (Halon) with ESMTP
-	id 294c1828-ee71-11f1-be6b-00505699693e;
-	Wed, 02 Dec 2026 17:55:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xs4all.nl; s=xs4all01;
-	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=vxpIVcuN8wvqRIbRuRf/opXbeabLcO8JxmwbeN+M4LQ=;
-	b=YWVKd5ldzu9FwNjUzTHCAHQnUPif8CdKpgnY6xF+AtILThOCnaw7l0LlRxaHUT9rcYyEOwXrxj2mq
-	 jg2WUfKR1ah96xJlauK4d3ZeCujXIg78fXSw0kOMbzpBuseHjre+ramglBt83CH69rmvXiICseaJmN
-	 n8N4MrjON5qXAiP2sdNmqzDE5Tx8DGioGjKObfewWMlqfBtiYlkrS+Ok4s6n1c0DsaehHDeP9qbvWK
-	 WfDBgmxqcXL6bU0ayo6981VJkcrUzYb/f3F8O2yNpQijSK73B3hYxjL1LlmKku07YsB1tklZjJ7v43
-	 XuvYFNTX4zZpP8HJ7pS5qJngm+GAt2g==
-X-KPN-MID: 33|nXroYpl46Tk9otwXzB6P6Ks/jhKlYzXlt2fsqfV+t2wzoZ95jIrcJtegqDD0FfS
- OChuA1xw/aB3nZ3+WBBXZ03ocr5EtM326E6/FWSqeSdA=
-X-CMASSUN: 33|LNNBNPCZ4/e9LO8VWh7Dh0dDfFgjqkqf3ATXkqZ5zagb5GSk7sdre8H02ECmCaD
- 0t/RHJOia0a0gtJRqxVzvrg==
-X-KPN-VerifiedSender: Yes
-Received: from cpxoxapps-mh07 (cpxoxapps-mh07.personalcloud.so.kpn.org [10.128.135.213])
-	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 29427fcf-ee71-11f1-acfd-00505699eff2;
-	Wed, 02 Dec 2026 17:55:21 +0100 (CET)
-Date: Wed, 2 Dec 2026 17:55:21 +0100 (CET)
-From: Jori Koolstra <jkoolstra@xs4all.nl>
-To: Shakeel Butt <shakeel.butt@linux.dev>,
-	Christian Brauner <brauner@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>,
-	"T . J . Mercier" <tjmercier@google.com>,
-	Meta kernel team <kernel-team@meta.com>,
-	linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Message-ID: <322304529.3597187.1796230521610@kpc.webmail.kpnmail.nl>
-In-Reply-To: <20261118220154.2965621-2-shakeel.butt@linux.dev>
-References: <20261118220154.2965621-1-shakeel.butt@linux.dev>
- <20261118220154.2965621-2-shakeel.butt@linux.dev>
-Subject: Re: [PATCH 1/6] kernfs: report times and link count from the node
- in getattr
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD69606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9DD69606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=perches.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=perches.com
+Received: from omf04.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 0EB4B1602A6;
+	Wed,  2 Dec 2026 16:55:23 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: joe@perches.com) by omf04.hostedemail.com (Postfix) with ESMTPA id D1CD220024;
+	Wed,  2 Dec 2026 16:55:21 +0000 (UTC)
+Message-ID: <fefefe37b48eaf09859a4206f55257e847c7fd20.camel@perches.com>
+Subject: Re: [PATCH v2] checkpatch: externalize function-like type macros
+From: Joe Perches <joe@perches.com>
+To: HONG Yifan <elsk@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+  Andy Whitcroft <apw@canonical.com>
+Cc: kernel-team@android.com, linux-kernel@vger.kernel.org
+Date: Wed, 02 Dec 2026 08:55:20 -0800
+In-Reply-To: <20261118193921.683813-1-elsk@google.com>
+References: <20261118193921.683813-1-elsk@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,101 +58,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Priority: 3
-Importance: Normal
+X-Rspamd-Queue-Id: D1CD220024
+X-Rspamd-Server: rspamout08
+X-Stat-Signature: iubm4rsh7g5zgu68atme6x4y1qdw8ef6
+X-Session-Marker: 6A6F6540706572636865732E636F6D
+X-Session-ID: U2FsdGVkX18FOg8fO/TKItjyCB4PWTO8SowGMsp7HKo=
+X-HE-Tag: 1796230521-86647
+X-HE-Meta: U2FsdGVkX1+kEfEJxqy/Vnt5LGVSwRM3KQ91v/xrkIl1zWQFwRqWFBfvqzABNyeV4AVMyEppwAEVEZQty3kSiqo945rr/hYH/L0AC8mEm0vPNuWrGyfZ+Ybt1o7A1ZoO8b+PXkMQKgyHDVgVz8sLPQAoZhMTAjiH8U9Ei5giHsikqXDHR2h7y2BZ52ZolZpmNuXk2RhwPM3WAnUmi3yOgPAAclBfHE/YyrWcg7CVGMwuWK3iMvZYFCt/t6Rzaq0JysTnDLwtuprv2SzmtKtquCc7RYz8ke1eMxGVK0egw43vhQXureW+lSAzXpFmQEf12rHUZRQBAXh5lDXqREYfv2iCIkYNWnI8DtfyCgVAjVRfZ/NH20D5o8/8lygZwKgltTSbOXofk+riaqAjiAn08A4ybMiMfbILTnk2h2MZqnEQ8sMaKSHRmtKIOlWg41hESsT8dA769nVKHDF/QoH8634a5nxx/FavgjhEohXTF10=
 
+On Wed, 2026-11-18 at 19:39 +0000, HONG Yifan wrote:
+> tools/testing/selftests/kselftest_harness.h defines FIXTURE_DATA() and
+> FIXTURE_VARIANT() to expand to struct type specifiers
+> ("struct _test_data_##datatype_name" and
+> "struct _fixture_variant_##fixture_name").
 
-> Op 18-11-2026 23:01 CET schreef Shakeel Butt <shakeel.butt@linux.dev>:
-> 
->  
-> getattr and permission copy a node's attributes into its inode while
-> holding kernfs_iattr_rwsem for reading, so several of them can write
-> the same inode at once.  That is safe only because every update of
-> these attributes takes the lock for writing, so they all write the same
-> values.  Commit aa1d058d48f2 ("kernfs: dont take i_lock on inode attr
-> read") relies on this.  Setting up a node's first iattrs from setxattr
-> does not take the lock, but a refresh that misses them writes no times.
-> 
-> The next patches let a directory's times and link count change without
-> that lock.  A slow refresh could then write an old value after a newer
-> one, and stat() could return a stale or torn time or link count.
-> 
-> Make getattr report the times and link count from the node instead of
-> the inode.  Permission checks use neither.  Nothing changes yet, except
-> that a stat() racing a node's first setxattr can report the new times.
-> 
-> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+Acked-by: Joe Perches <joe@perches.com
+
+>=20
+> Because checkpatch.pl does not recognize these function-like macros in
+> $NonptrType or $NonptrTypeWithAttr, annotate_values() parses them as
+> function calls and tags a following '*' as a binary multiplication
+> operator instead of a pointer declarator.  This triggers false-positive
+> errors across kselftests whenever helper functions take pointers to
+> fixture data or variants (over 150 sites in tools/testing/selftests/),
+> for example on commit d2b82fa39fda ("selftests/mm: add a GUP selftest"):
+>=20
+>   ERROR:SPACING: need consistent spacing around '*' (ctx:WxV)
+>   #319: FILE: tools/testing/selftests/mm/gup.c:191:
+>   +		FIXTURE_DATA(gup_test) *self,
+>=20
+> Following scripts/const_structs.checkpatch in commit bf1fa1dae68e
+> ("checkpatch: externalize the structs that should be const"), read
+> additional function-like type macro names from a new companion file
+> scripts/type_macros.checkpatch into $type_macros (named to mirror
+> $const_structs/$conststructsfile and initialized with the built-in
+> typeof and __typeof__ keywords) and use $type_macros in $NonptrType and
+> $NonptrTypeWithAttr.
+>=20
+> Seed scripts/type_macros.checkpatch with FIXTURE_DATA and
+> FIXTURE_VARIANT, and list scripts/*.checkpatch under CHECKPATCH in
+> MAINTAINERS.  Valid pointer declarations and casts no longer emit false
+> SPACING errors, while malformed pointer placement (such as
+> "FIXTURE_DATA(foo)* p" or "(FIXTURE_DATA(foo)*)p") is flagged by
+> POINTER_LOCATION.  Keep typeof and __typeof__ built-in as C/GCC
+> language operators so $type_macros is never empty and typeof() keeps
+> working when scripts/type_macros.checkpatch is missing or empty.
+>=20
+> Signed-off-by: HONG Yifan <elsk@google.com>
 > ---
->  fs/kernfs/inode.c | 32 ++++++++++++++++++++++++++++++--
->  1 file changed, 30 insertions(+), 2 deletions(-)
-> 
-> diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
-> index 53b1a2796e0b..3616161a56cb 100644
-> --- a/fs/kernfs/inode.c
-> +++ b/fs/kernfs/inode.c
-> @@ -162,9 +162,22 @@ static inline void set_inode_attr(struct inode *inode,
->  	inode_set_ctime_to_ts(inode, attrs->ia_ctime);
+> Changes in v2:
+> - Externalize FIXTURE_DATA and FIXTURE_VARIANT into
+>   scripts/type_macros.checkpatch instead of hardcoding them in
+>   scripts/checkpatch.pl, matching scripts/const_structs.checkpatch from
+>   commit bf1fa1dae68e ("checkpatch: externalize the structs that should
+>   be const").
+> - Add scripts/*.checkpatch under CHECKPATCH in MAINTAINERS.
+> - Link to v1: https://lore.kernel.org/r/20261117220522.904290-1-elsk@goog=
+le.com
+>=20
+>  MAINTAINERS                    | 1 +
+>  scripts/checkpatch.pl          | 9 +++++++--
+>  scripts/type_macros.checkpatch | 6 ++++++
+>  3 files changed, 14 insertions(+), 2 deletions(-)
+>  create mode 100644 scripts/type_macros.checkpatch
+>=20
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d738990161bd..b0dca8edb154 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -6264,6 +6264,7 @@ CHECKPATCH
+>  M:	Andy Whitcroft <apw@canonical.com>
+>  M:	Joe Perches <joe@perches.com>
+>  S:	Maintained
+> +F:	scripts/*.checkpatch
+>  F:	scripts/checkpatch.pl
+>=20
+>  CHECKPATCH DOCUMENTATION
+> diff --git a/scripts/checkpatch.pl b/scripts/checkpatch.pl
+> index b8b64f720191..7500e1cf447f 100755
+> --- a/scripts/checkpatch.pl
+> +++ b/scripts/checkpatch.pl
+> @@ -71,6 +71,7 @@ my $codespell =3D 0;
+>  my $codespellfile =3D "/usr/share/codespell/dictionary.txt";
+>  my $user_codespellfile =3D "";
+>  my $conststructsfile =3D "$D/const_structs.checkpatch";
+> +my $typemacrosfile =3D "$D/type_macros.checkpatch";
+>  my $docsfile =3D "$D/../Documentation/dev-tools/checkpatch.rst";
+>  my $typedefsfile;
+>  my $color =3D "auto";
+> @@ -1053,6 +1054,10 @@ if (defined($typedefsfile)) {
+>  	$typeTypedefs .=3D '|' . $typeOtherTypedefs if (defined $typeOtherTyped=
+efs);
 >  }
->  
-> +/*
-> + * Get the link count of a directory: its subdirectories plus two.
-> + * Return false for other nodes and for a directory being removed.
-> + */
-> +static bool kernfs_dir_nlink(struct kernfs_node *kn, unsigned int *nlink)
-> +{
-> +	if (kernfs_type(kn) != KERNFS_DIR || (kn->flags & KERNFS_REMOVING))
-> +		return false;
-> +	*nlink = kn->dir.subdirs + 2;
-> +	return true;
-> +}
+>=20
+> +my $type_macros =3D "typeof|__typeof__";
+> +read_words(\$type_macros, $typemacrosfile)
+> +    or warn "No additional type macros will be considered - file '$typem=
+acrosfile': $!\n";
 > +
->  static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode)
->  {
->  	struct kernfs_iattrs *attrs;
-> +	unsigned int nlink;
->  
->  	inode->i_mode = kn->mode;
->  	attrs = kernfs_iattrs_noalloc(kn);
-> @@ -175,8 +188,8 @@ static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode)
->  		 */
->  		set_inode_attr(inode, attrs);
->  
-> -	if (kernfs_type(kn) == KERNFS_DIR && !(kn->flags & KERNFS_REMOVING))
-> -		set_nlink(inode, kn->dir.subdirs + 2);
-> +	if (kernfs_dir_nlink(kn, &nlink))
-> +		set_nlink(inode, nlink);
->  }
->  
->  int kernfs_iop_getattr(const struct mnt_idmap *idmap,
-> @@ -186,10 +199,25 @@ int kernfs_iop_getattr(const struct mnt_idmap *idmap,
->  	struct inode *inode = d_inode(path->dentry);
->  	struct kernfs_node *kn = inode->i_private;
->  	struct kernfs_root *root = kernfs_root(kn);
-> +	struct kernfs_iattrs *attrs;
-> +	unsigned int nlink;
->  
->  	down_read(&root->kernfs_iattr_rwsem);
->  	kernfs_refresh_inode(kn, inode);
->  	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
-> +
-> +	/*
-> +	 * Other refreshes may store older times or link counts in the
-> +	 * inode at the same time.  Report the values from the node.
-> +	 */
-> +	attrs = kernfs_iattrs_noalloc(kn);
-> +	if (attrs) {
-> +		stat->atime = attrs->ia_atime;
-> +		stat->mtime = attrs->ia_mtime;
-> +		stat->ctime = attrs->ia_ctime;
-> +	}
-> +	if (kernfs_dir_nlink(kn, &nlink))
-> +		stat->nlink = nlink;
->  	up_read(&root->kernfs_iattr_rwsem);
->  
->  	return 0;
-> -- 
-> 2.53.1-Meta
-
-Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
+>  sub build_types {
+>  	my $mods =3D "(?x:  \n" . join("|\n  ", (@modifierList, @modifierListFi=
+le)) . "\n)";
+>  	my $all =3D "(?x:  \n" . join("|\n  ", (@typeList, @typeListFile)) . "\=
+n)";
+> @@ -1066,7 +1071,7 @@ sub build_types {
+>  	$NonptrType	=3D qr{
+>  			(?:$Modifier\s+|const\s+)*
+>  			(?:
+> -				(?:typeof|__typeof__)\s*\([^\)]*\)|
+> +				(?:$type_macros)\s*\([^\)]*\)|
+>  				(?:$typeTypedefs\b)|
+>  				(?:${all}\b)
+>  			)
+> @@ -1082,7 +1087,7 @@ sub build_types {
+>  	$NonptrTypeWithAttr	=3D qr{
+>  			(?:$Modifier\s+|const\s+)*
+>  			(?:
+> -				(?:typeof|__typeof__)\s*\([^\)]*\)|
+> +				(?:$type_macros)\s*\([^\)]*\)|
+>  				(?:$typeTypedefs\b)|
+>  				(?:${allWithAttr}\b)
+>  			)
+> diff --git a/scripts/type_macros.checkpatch b/scripts/type_macros.checkpa=
+tch
+> new file mode 100644
+> index 000000000000..c910a09e2ebc
+> --- /dev/null
+> +++ b/scripts/type_macros.checkpatch
+> @@ -0,0 +1,6 @@
+> +# SPDX-License-Identifier: GPL-2.0
+> +#
+> +# Function-like macros that expand to type specifiers (for example,
+> +# struct types) and take parenthesized arguments.
+> +FIXTURE_DATA
+> +FIXTURE_VARIANT
+> --
+> 2.56.1.708.g77570a6a1d-goog
