@@ -1,45 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234112;
-	b=aR6/OAu9VkqCaiRvy1lPXjQSLXta816I5pr7tL3KQr4CYeAqfi63ibLtclBz5/joqlqG
-	 SpzPVZxuKHWZ0ewRRsxvlQgC5h88jO5BTtCeBAOTyff/No6k4s9X6ZbVhY1AcfpQCYnHx
-	 STMRlIHw77nruRiLG8GU39axU76D9hAs0hV0omfac/z1tI9GlGPJJfP19y3qgkOMu1geY
-	 ZYUYTP5iMHKPEZj/wYIDKhdeEcr/qAPvqE7Hlo819kzTdiOJM5QeE6wTGwnUM3Z3bGOpA
-	 oswC44D44jaBOGoKJTmP7bXCYPRRc20pGEwPkGON0G/1DK+ghWPWHBxhgfIfh+4o1AA==
+	t=1796234125;
+	b=UPLJK0tNmkA/wI/frnRhoSlG1xJUC91vyiIQN8uzvWrGRfodtglvRLmmaVHVQni0VO2N
+	 KHWFJ4YUeDE/WLNh7/8ddSNTIeVLUtUOoUm+KCG15f4rhYjD5WWyq8PqervQQp9qeDxcU
+	 XtLiGCevQ5s0x5hUiqDv9X+2DSx9Y28fbygMrVuP7u7LYb9OhmDAfE3vTzD5g6HqmW1p3
+	 BL9+nIFiz+uqWtrbwDhLOdDugUme9XO2QKtsJBQTkclmqnGLeyslN67BgvL6A3UVg0lvh
+	 cfnYHhsU+bxWCdx1a5IjGwnhpyExWF+p/S1P0D+BdeE/eny6P5i2v+Z4lXN9cZ8OTpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234112;
-	h=Received:DKIM-Signature:Mime-Version:Content-Transfer-Encoding:
-	 Content-Type:Date:Message-Id:To:From:Subject:Cc:References:
-	 In-Reply-To;
-	bh=4GcqlQ1xm6/uoJcUH9kVMVi2YK0Bt1yqxHLsYnD+mzk=;
-	b=5ngeIuPtrKyTUrrE0LMUbd6sLYnzrT4RIvvNti3xq8+blwSdvOZZ7yX9Tbxe6PBaTvb6
-	 /teku2BUhWh7MT9nZEnCDA4dKe+0eUX5Luy97PxZGtvEjUPoF1u8wzIiHUjLKVCc1lMWu
-	 hjdhqsavONain3JroMSp9eDjECD4prvNPRHfMeTTzsemvSbHsvn+A7wuU5bHBHEpCZHu3
-	 YjMCeBU7/c3aGuU7q6fFvo+nF7egf4DWEbz9qNF1ZvhpMAEnp5PdF8xX1dLjgbble3FVv
-	 iCvHI/iHIo5rSiz2f/+2LsNquej4HCRTgAl8EMjDC8USFSSvHdT9j6grwxBZqtfDasA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234125;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+	b=W+FnAr2Ap43pZVbZKZGYHFpOLMwcckBlOT5FBU2aJd8Kaf593fS8b2GYioOi/sCuYjYI
+	 iwzlNcNoyLZPXSUjaugJoMgVcky9Ydc/INsi79czSbe6DverzronVmYOg2EAvPaeJrKn1
+	 urDbalJ+UAodHClKe8Er2tLndgi5qaoNvPcjjHAFEXDmVRYsdtDn2K3j8LbB7qfQBB0TK
+	 7uYZtK0T0HDlFlt62sxTkC2onQ3XzUXnB//eGMOEgur4rPzsSA5ZPClbYafWJBDY8z2pg
+	 yS+wX1U5KpDzRGYYREBm+rFIPB7IGcCvBVs7Gfi7TpO7aTpGwF5kEKvtqRL9gQSjVAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4llxWk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7XbM4F8;
+	arc=none smtp.remote-ip=209.85.221.49
+Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B166606A32C;
-	Wed,  2 Dec 2026 17:55:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 369DD606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:55:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 369DD606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Vb4llxWk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EDFAE1F00893;
-	Wed,  2 Dec 2026 17:55:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796234111;
-	bh=4GcqlQ1xm6/uoJcUH9kVMVi2YK0Bt1yqxHLsYnD+mzk=;
-	h=Date:To:From:Subject:Cc:References:In-Reply-To;
-	b=Vb4llxWksLxYDT890AIeohfgsiWKX5erZnYchNfEKvZW6md2QipLumc5HZf6kvoiY
-	 d5D2lBXJwjafDEGBTEnW5CX0Lip7RqWI5UnAYEm/RMhZoQM5hheqytIU624lE6PK9D
-	 NkUuFr4dVWv+nnWecCnTBup4r/3/A37mHDO82eoOyS0F5PDxrA3OyPRTlifALyda3f
-	 K2kjMhCI4K6ML9Bq1Gykv17YkMYTlGi64sOtrUMw0jcFU47KFEo1JhVl1AqOFm0rDA
-	 r05oXvRD7Qwr5/nnUVB95vhVsXD8lGmyxCiV/2GBxMPihfmQMQgIIShdun74kBqplN
-	 2mRWYswBV4xWg==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G7XbM4F8
+Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a9be758734so8589668f8f.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:55:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796234124; x=1796838924; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+        b=G7XbM4F8xKXbcBBqy/J/V3uMAjl48/fAW3swAoflcS8O55Xy8ya5eg7+fYE3m6rOd7
+         4atpByzLv7DmrjhVdrmRHXaT/0eLGkdFfUqq3dK6ubkaJrqRsAWtEXi7lCZwAsYSIfcb
+         x1FpQU/JqeqCYpkk8HNai3MZlgyCQLD+vBDgvvrn4HuNexD1GEu1joS3HwRoP7g7c1lW
+         Mgl5Utpb3EgFLYxwZ5MXg9TI8jh2zXIqAsmPb7mCzb+5QoNKuvd01Bkhstr0LI/AOBKp
+         iQ77tYUWgA0fhLgekO7zY3WMFiPRUhxVpUdpGWo08tKNWqkj4/83V26PPgH/bEkP+V6A
+         mpWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234124; x=1796838924;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=er6n8NTqcmG9S7zEzjfKVFOQqevfIQ63FthjCWjVPtM=;
+        b=qMfLwwOd9yfMh1Pk7vF3EdVCR5g3uBD6f2MjyRJ0zcqNx9uttDANtnMn8KpMKcuXVp
+         RpE4yubZdxfieGURunt4c4nZe8Ey08mdZO3IqoXArEN/cT9nQ3u4/zj5mq/aLaokvgAu
+         5t8Uk+wfvYzEVxdtf5tnPcZ9ApJfrvNc2AgXkdyUPD1XnLCWR6rmPGwsrOQqi/IwzB/o
+         Tx6tEzW54pGJmbEn4zDhL8fz0aoagOhKLzHkDX5ULriRhWQhGajxh1plngKzl0hq4QQd
+         0/j2KszD7oRZOXmXHgZmi+PR7JR2WTicbyMccZzD/R3FPTPZBo9TzPVRG9IDOK5iizGD
+         TtPg==
+X-Forwarded-Encrypted: i=1; AL+hErFziOYHCbmsvXCLaX3aUt3ypR9d+3rm85z89e7FxYt/aGUgUV/DN/ap8qhirW2IuquqNx0Z8BrsgnHVlmg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+dHpXQLa8Op6jioY/UO4BpQfhw/W5d9A1YEhh5EVwQKEqa8Fj2
+	DvtJ578FP1Op0ODifWB3e0nhJ1JHX4KSmFktlXgJlkNxgnW0Yt0+7rAP
+X-Gm-Gg: AZFdTZc2UPcndYgQt9bGTYRnZyqqiPjMU0fLe9YlTQ53UiBlLothwncgUgsR4moGbso
+	syEwT4y8PvJjG8p+Ph3Jxef04zTfBRH547iwokQOG/XLmZ/zvPIKJdfGvhldLmxcoUWOMpUrANb
+	VJPPCxO098s1KELuGo23R6gMAwN7k/RcpFgYA89iyHacHiiz1HBvxJ2NrvxvNvJfEkpxNzUNGOf
+	H6td+JHw1/QAMpOv3U5bnsGaJS/bh6kSgfgvOl4p+ONGEmOpp1qUWiaLtmyBArybDK3lPUShZg7
+	bDcsgSUGt18OAPGNhsR+6jrGyKHR2AJlqyowVQ9FI0YmZqMYQbOML+9Xq3GiZRd6st9C5vLrfSn
+	huVhuelnCM5EmSsScsgJHpt1iz+9z3vbzKk5P1O9kdUMQnpt+Mw5FbPgBAeLr+l/qQgj0rVVcjQ
+	Lho3/W9SvuGxt2JwKzTfhhiEmE9rPofeOA552glMB1sYwDwDQg4MojUNVNW8QsAE58vX/o7zZpx
+	G0kgvSmGMVAsU3ZS6VXEF9SKNsKwX5wqGFfWMpcK64JV4IQULBgTIXrwWy/BsltOkEonA+65Xnb
+	xZIGO2zeqvSOfc1rNAP2pePfZKN1hEI6GEjbgizUropyN19fN2gw4tTVcN86Jq261k1wgZm5ZES
+	cCtGQYbTqIw==
+X-Received: by 2002:a5d:5887:0:b0:4ac:84c:70df with SMTP id ffacd0b85a97d-4ac085bb48dmr76337620f8f.45.1796234123552;
+        Wed, 02 Dec 2026 09:55:23 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cedd6e042asm137461f8f.41.2026.12.02.09.55.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:55:23 -0800 (PST)
+Date: Wed, 2 Dec 2026 17:55:21 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: James Houghton <jthoughton@google.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
+ <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
+ Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
+ Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
+ Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
+ Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
+ <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
+ <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
+ <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
+ <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
+ Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
+ <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
+ David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
+ <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
+ Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
+ <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
+ Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
+ <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
+ linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
+ kvm@vger.kernel.org, io-uring@vger.kernel.org
+Subject: Re: [PATCH v2 11/12] uaccess: Refuse and warn on masked user
+ accesses without an mm
+Message-ID: <20261202175521.7e07b477@pumpkin>
+In-Reply-To: <CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+	<20261202023920.595207-12-jthoughton@google.com>
+	<20261202123552.32c99eef@pumpkin>
+	<CADrL8HV6W3Tfhd7Ghf4TtQPVioYws7zKfBBws8wQZZOZgi2Qig@mail.gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,245 +126,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 18:55:01 +0100
-Message-Id: <DNAFUIDQJEFT.36BDC1KS4OQZ4@kernel.org>
-To: "Gary Guo" <gary@garyguo.net>
-From: "Danilo Krummrich" <dakr@kernel.org>
-Subject: Re: [PATCH v4 1/5] rust: vfio: add common VFIO device handling
-Cc: "Simon Song" <xinmengs@nvidia.com>, <acourbot@nvidia.com>,
- <kvm@vger.kernel.org>, <rust-for-linux@vger.kernel.org>,
- <nova-gpu@lists.linux.dev>, <linux-pci@vger.kernel.org>, "Zhi Wang"
- <zhiw@nvidia.com>, <alex@shazbot.org>, <jgg@nvidia.com>,
- <yishaih@nvidia.com>, <skolothumtho@nvidia.com>, <kevin.tian@intel.com>,
- <airlied@gmail.com>, <simona@ffwll.ch>, <ojeda@kernel.org>,
- <alex.gaynor@gmail.com>, <boqun.feng@gmail.com>,
- <bjorn3_gh@protonmail.com>, <lossin@kernel.org>, <a.hindborg@kernel.org>,
- <aliceryhl@google.com>, <tmgross@umich.edu>, <jhubbard@nvidia.com>,
- <ecourtney@nvidia.com>, <cjia@nvidia.com>, <smitra@nvidia.com>,
- <kjaju@nvidia.com>, <alkumar@nvidia.com>, <ankita@nvidia.com>,
- <aniketa@nvidia.com>, <kwankhede@nvidia.com>, <targupta@nvidia.com>,
- <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <20261127224928.1511382-2-xinmengs@nvidia.com>
- <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
-In-Reply-To: <DNADDE14I0HB.3TQR1MAEOW81T@garyguo.net>
+Content-Transfer-Encoding: quoted-printable
 
-On Wed Dec 2, 2026 at 4:58 PM CET, Gary Guo wrote:
-> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
->>  rust/bindings/bindings_helper.h |   2 +
->>  rust/kernel/lib.rs              |   2 +
->>  rust/kernel/vfio.rs             | 454 ++++++++++++++++++++++++++++++++
->
-> I'd prefer this to be placed in vfio/mod.rs so it's in the same directory=
- as vfio/pci.rs.
+On Wed, 2 Dec 2026 11:53:43 -0500
+James Houghton <jthoughton@google.com> wrote:
 
-This is independent of this series, but I think we should settle on a conve=
-ntion
-eventually. Originally the convention that is also used here was the predom=
-inant
-one (and it probably still is, I didn't check). We got more of the mod.rs o=
-nes
-recently though.
+> On Wed, Dec 2, 2026 at 7:36=E2=80=AFAM David Laight
+> <david.laight.linux@gmail.com> wrote:
+> >
+> > On Wed,  2 Dec 2026 02:39:18 +0000
+> > James Houghton <jthoughton@google.com> wrote:
+> > =20
+> > > With masked user access (x86-64 and powerpc), mask_user_address() and
+> > > masked_user_*_access_begin() take the place of access_ok(), so the
+> > > NULL current->mm check that the previous patch added to access_ok()
+> > > doesn't cover these paths. =20
+> >
+> > Ugg...
+> > This adds a conditional branch to hot code paths that are pretty much
+> > carefully arranged to not contain one.
+> >
+> > The WARN_ON_ONCE() also add inline bloat (more so on some architectures
+> > than others).
+> > (The same is true for the previous patch.)
+> >
+> > Adding tests to the unusual call paths is one thing, but not to the
+> > normal paths which always run in the context of a system call for a
+> > normal user process. =20
+>=20
+> Thanks David, yeah I think I'll put the checks back into the copying
+> routines and leave them out of access_ok() and the masking routines.
+> Christophe and Dave had similar concerns[1].
+>=20
+> The WARN_ON_ONCE() bloat is real but doesn't seem that high; I
+> measured it[2]. Let me know if those results concern you.
 
-Personally, I prefer the former, but I'd even more prefer consistency.
+Try one of the architectures where it ends up being a real call.
+IIRC x86 manages to use an undefined instruction and then do all
+the work out of line in the trap handler.
+The issue with a real call is that it reduces the number of registers
+the compiler has for the enclosing function.
 
->> +/// The data the driver of a [`Device`] shares with its callbacks.
->> +///
->> +/// Bus-specific operations traits extend this trait.
->> +pub trait Operations: Sized + Send + Sync + 'static {
->> +    /// Data owned by the registration and passed to VFIO callbacks.
->> +    ///
->> +    /// It can borrow resources of the driver's binding for `'reg`. Per=
--device state lives here.
->> +    type RegistrationData<'reg>: Send + Sync + 'reg;
->> +
->> +    /// Data shared by callbacks from the first successful open until t=
-he last close.
->> +    ///
->> +    /// It can borrow the registration data, of lifetime `'reg`, for `'=
-open`.
->> +    type OpenData<'open, 'reg: 'open>: Send + Sync + 'open;
->
-> The lifetime here is confusing. `'open` is actually the lifetime borrowed=
- from
-> `'reg`, and the `'reg` is lifetime borrowed (usually) from the device.
+David
 
-I think it's reasonable if this is read as 'reg is the lifetime Registratio=
-nData
-is constrained by and 'open is the lifetime OpenData is constrained by; sin=
-ce
-OpenData may borrow RegistrationData, we require 'reg: 'open.
-
-With that reading, I think the above shouldn't say "the registration data, =
-of
-lifetime `'reg`" though, as this is misleading.
-
-That said, I can see why you say it is confusing if you read it as "borrows=
-".
-
-In this case we'd probably want something like
-
-	type RegistrationData<'a>: Send + Sync + 'a;
-
-	type OpenData<'reg, 'a: 'reg>: Send + Sync + 'reg;
-
-'a is usually the lifetime of borrowed device resources, so it could also b=
-e
-called 'res.
-
-I'm fine with both; but in case of the latter I'd probably prefer 'res over=
- 'a.
-
->> +#[expect(dead_code)]
->> +impl<Raw, T: Operations> DeviceBase<Raw, T> {
->> +    /// Publishes the registration data passed to callbacks.
->> +    ///
->> +    /// Returns [`EBUSY`] if registration data has been published befor=
-e, so that a device can
->> +    /// be registered at most once.
->> +    ///
->> +    /// # Safety
->> +    ///
->> +    /// The caller must serialize calls for this device. `data` must po=
-int to pinned data that
->> +    /// remains valid until the device has been unregistered or, if reg=
-istration fails, is not
->> +    /// accessed through this device.
->> +    unsafe fn publish_registration_data<'reg>(
->> +        &self,
->> +        data: NonNull<T::RegistrationData<'reg>>,
->> +    ) -> Result {
->> +        // SAFETY: The caller serializes publication, and callbacks onl=
-y read the slot.
->> +        if unsafe { (*self.data.reg_data.get()).is_some() } {
->> +            return Err(EBUSY);
->> +        }
->
-> This looks quite strange.
->
-> I believe this is only here so you can never call `Registration::new()` t=
-wice.
-> But this raises the question on why you'd want the user to create the dev=
-ice
-> first before giving it to the registration.
->
-> I think this should be one of the either approach:
->
-> - Never allow user to create the device directly. Create it inside regist=
-ration
->   and expose it to the user via registration only.
->
-> - (drm approach) If there're some configuration needed on the device befo=
-re
->   registering, create a `UnregisteredDevice` (or `UnpublishedRegistration=
-`)
->   type. It is then converted to a `Registration`.
-
-I think this is fair and in my PoC I did it that way to make it a bit more
-accessible reading it coming from C; I think it should be the former for no=
-w.
-
->> +/// Opaque wrapper around a `char __user *` buffer from a VFIO read or =
-write callback.
->> +///
->> +/// Provides bounds-checked copying of kernel data into the user-space =
-buffer.
->> +///
->> +/// This type cannot be constructed by driver code =E2=80=94 it is only=
- created by the
->> +/// callback trampoline.
->> +pub struct UserBuf {
->> +    ptr: UserPtr,
->> +    count: usize,
->> +}
->
-> No ad-hoc infrastructure for what's supposed to be in uaccess please. Thi=
-s looks
-> like like it should just be `User<[u8]>` (the generic user pointer type t=
-hat
-> integrates with I/O projection); I have that in my plan and I can priorit=
-ize it.
-
-IIRC, I did bring this up previously too. I don't think adding the User typ=
-e
-should be a blocker for this series though.
-
-We should be able to pass a UserSlice in the callbacks and take it from the=
-re
-with UserSliceReader and UserSliceWriter, e.g. with core_read() taking a
-UserSliceWriter as argument.
-
-The only change we need in uaccess is something like this:
-
-diff --git a/rust/kernel/uaccess.rs b/rust/kernel/uaccess.rs
-index f1aecda7a90c..5e95d017b52e 100644
---- a/rust/kernel/uaccess.rs
-+++ b/rust/kernel/uaccess.rs
-@@ -15,7 +15,13 @@
-     ptr::KnownSize,
-     transmute::{AsBytes, FromBytes},
- };
--use core::mem::{size_of, MaybeUninit};
-+use core::{
-+    cmp,
-+    mem::{
-+        size_of,
-+        MaybeUninit, //
-+    }, //
-+};
 =20
- /// A pointer into userspace.
- ///
-@@ -217,6 +223,16 @@ pub struct UserSliceReader {
- }
-=20
- impl UserSliceReader {
-+    /// Returns the current userspace pointer.
-+    pub(crate) fn as_ptr(&self) -> UserPtr {
-+        self.ptr
-+    }
-+
-+    /// Limits the remaining buffer to at most `length` bytes, keeping its=
- current address.
-+    pub fn truncate(&mut self, length: usize) {
-+        self.length =3D cmp::min(self.length, length);
-+    }
-+
-     /// Skip the provided number of bytes.
-     ///
-     /// Returns an error if skipping more than the length of the buffer.
-@@ -449,6 +465,25 @@ pub struct UserSliceWriter {
- }
-=20
- impl UserSliceWriter {
-+    /// Returns the current userspace pointer.
-+    pub(crate) fn as_ptr(&self) -> UserPtr {
-+        self.ptr
-+    }
-+
-+    /// Limits the remaining buffer to at most `length` bytes, keeping its=
- current address.
-+    pub fn truncate(&mut self, length: usize) {
-+        self.length =3D cmp::min(self.length, length);
-+    }
-+
-+    /// Skips the provided number of bytes without writing to them.
-+    ///
-+    /// Returns an error if skipping more than the length of the buffer.
-+    pub fn skip(&mut self, num_skip: usize) -> Result {
-+        self.length =3D self.length.checked_sub(num_skip).ok_or(EFAULT)?;
-+        self.ptr =3D self.as_ptr().wrapping_byte_add(num_skip);
-+        Ok(())
-+    }
-+
-     /// Returns the amount of space remaining in this buffer.
-     ///
-     /// Note that even writing less than this number of bytes may fail.
+>=20
+> Thanks for the feedback!
+>=20
+> [1] https://lore.kernel.org/kvm/b7a920dc-a150-468b-bee1-1c2c22dd75c5@inte=
+l.com/
+> [2] https://lore.kernel.org/kvm/CADrL8HWVE7Zj+kFEZbrf16nmmdOONWpobZ7L0KBi=
+D4-AcysFkw@mail.gmail.com/
+
