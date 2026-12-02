@@ -1,73 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203378;
-	b=PMOwpAjHBxi6KkETPxDVMu3Bo+4kVm7JZsPzlWJPzVa8EkKBDsIXtedu6I+zEBnr0CDR
-	 ZXbRv3sC4L9g3quvieYpeMaxvEpnGXfFmwTKp236k0Mj4yjllbP2C/WHtMSNT+jPpkXCn
-	 OshfkXf0FSRs+p/WxQsksM2fdLrWGQ5Iuzp2uTm0j879r2BxPESc42PGNi1I0Yci03cMc
-	 p794Egk5V3OzHNmqLh6ObO0VW4xJQ72jUr1iEq/WmLF4O4y1XBxYxEpUihAai2CkOZeaQ
-	 +KtibvZuUH5pWhKIWzV1OP+DcCwa+yF/6NqAGjjgKW4jnmv4ge+kSf/JWWi7qrxO1ew==
+	t=1796203388;
+	b=vM5gcLpi85sfGtSAUdNCqB9jdAq+8zhDdbSbiH71AsZT6QmW8kxiUbXHezzHnvcNvf1p
+	 wnR3DFsBAvp9B/6jRjCirVlP8tM9BBotGeB+r+TdyWZkPEqHAxvK186bIcHRN/K30AGdQ
+	 m2+WrK+MgDtJmuFGvAQ1gbrLyHbPu2Q36q6JV7XhKQK9+r/ta3DzVV0YCIaDtfDgWkWB5
+	 T1sNqVq9GpFrCduHMFRi369Y2K8NZiB7LBTj8HQjLCbYV/KjOIEiFl3rL8z7Naa/55jfJ
+	 Wl/dRRa4VVG4D3+9el9hRAHoPGwQBI+JGhaYBoui/cUyGNF7Yb6aoRqeJXfVU2TeQwQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203378;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=HLf7RV7mDVc1JWBMfLsSI3UPudsIB5Lv0syztn5uNbs=;
-	b=ANBw8bOnz1r05ZTosWgQYFoL1RC9/tNC7Thjc+tKdSQmasJl2bvqnKUCYeJh/2+MZH1w
-	 nAxGiFbBQN9jDzMcs8rZk+zraX0D5J++S5j9w6jMqouCr5F3PsBK/Fw6ixHPPBEYGVm38
-	 V1GGsIiTVy8k2l76jFnBI4njgOTw81PneyohLXuLXLklUcJgFrjP2BKo200Cj3tZsb5XN
-	 2rHM7lyY0S1U/Jtxas7RTtu5Ru9JQcD8rW4ElyIu5ZeUlZQfuRxi9uS/W1TGMGEGKEfC/
-	 rFOUTT4qjKq02U1/d03zJPHWXBjAh+gHhedD/f9bX6ussYCwmINX49WuyGBLVPbO8RQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203388;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:From:To:Cc:Subject:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:In-Reply-To:References;
+	bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
+	b=oYRnsxDK+wOhE1jGR7C2nEIvvGjKlV16H7ZQS+pEvx8P/IJ1Pugg6kpsHWzFXdps9MxT
+	 cAky93OR4iRaXGZLgfV4tSnctZMBiIbARCWS9D2/xfM9LEvcFuNn2kjvSSVaHQS1bKK6a
+	 xlmbMKFbnwviKSt2ZrsCk8tni+XXYnFRs8+6SSjBOWTnjDQhj3fXfI+ZRh6qIZTb6ldos
+	 tKef9+Y++VJI/qXfk425kLYRSNY1NSYLEN3/Ciea2um04rvKigTb+2Snv6uH+oMH6HPv6
+	 BIScB/6LQ2yIO5v3LyZRGkxwQwuhLkyLLfVxXnBOQj2tReIfPnv7vJxW6NyLYJ3WkNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eEoEDdfY;
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=asu.edu;
+	spf=pass smtp.mailfrom=asu.edu;
+	dkim=pass header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=knpr2WbI;
+	arc=none smtp.remote-ip=74.125.82.182
+Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8308E606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:22:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8308E606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EE0606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:23:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EE0606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=asu.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=asu.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=eEoEDdfY
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 3DF7A1A18DA;
-	Wed,  2 Dec 2026 09:22:56 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0F50C6075F;
-	Wed,  2 Dec 2026 09:22:56 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 637E811EA147E;
-	Wed, 02 Dec 2026 10:22:51 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796203374; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=HLf7RV7mDVc1JWBMfLsSI3UPudsIB5Lv0syztn5uNbs=;
-	b=eEoEDdfYO3VfgGLFG7p/jT3pHrqtca5inUEi4HXU2fR4jB6J+hz7V2F7+IxXKCGbzb0q3X
-	hREvb56EhQ7BpOmiy1/TECcpfS5HDKNeU4qsQaZTWWe0Zyx0M5FRfVd7VP3xK/143EZKu/
-	Ix4g9jehOHNpz2rVIcrky4UyBJm93/UE8GQVhThMQtqSrUzIhc8P4+INaqaMW8/4PuZUVS
-	SigX7miIw2f1yEsZDZ6QHefWYGBkGCe9256gGE5ncpu0SuiC2QToIsI6ucx0+tjeMuaMBM
-	Y/dHMaWgALhfsi+8c4KwJYkumSpq51V/v7Mb/2l0UWpWxnX4HESL0QA0AhzMDA==
-From: Luca Ceresoli <luca.ceresoli@bootlin.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
- Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
- Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sam Ravnborg <sam@ravnborg.org>, Dmitry Baryshkov <lumag@kernel.org>, 
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261125-b4-lt9611uxc-fw-verify-v1-0-7aed8dec8018@oss.qualcomm.com>
-References: <20261125-b4-lt9611uxc-fw-verify-v1-0-7aed8dec8018@oss.qualcomm.com>
-Subject: Re: [PATCH 0/2] drm/bridge: lt9611uxc: fix firmware update
- verification
-Message-Id: <179620337126.894022.6149319486797127716.b4-ty@b4>
-Date: Wed, 02 Dec 2026 10:22:51 +0100
+	dkim=pass (2048-bit key) header.d=asu.edu header.i=@asu.edu header.a=rsa-sha256 header.s=google header.b=knpr2WbI
+Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-386d36ac055so1187020eec.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:23:07 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=asu.edu; s=google; t=1796203387; x=1796808187; darn=vger.kernel.org;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
+        b=knpr2WbIJywSSOsW3I/JauwTJtRwBS9jmZ2aEGNnCI9K3R438HizGtm+8GjKepNBpE
+         l3mKRIgTqe9CNZipqTYvn16p3DVp0Ag6yl7CCJEWOOdPtqcalrdsrnMqF3ajNZuP7tUk
+         8Ed7xJNV6RxIh/T7MBX3udgLBJFYNwqFmX04LnWvx/+CfyoILpXtych4NR3OZ3AEgNog
+         x0KU+7MkMeVixEpX3tbzxuQ9GQzchc2rMuRMtI2aUfaHOnEvTTw0PLiyt6QXiUM3ueZW
+         VichmevNyXbOFlIDjkyymgia+ozgT99fWMUmSsEGwOLtH0NEBFQ3Yfbz6jEedplELPaH
+         7aZw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796203387; x=1796808187;
+        h=references:in-reply-to:mime-version:content-transfer-encoding
+         :content-type:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=kspCIt1fVObhUyAgO1n4EgSH4JGZ8HZaM7cXnC2YaPc=;
+        b=MZUJ68nhmpiCM1qxGXHyBBk7ylR5mNjitcpH7dxNcIRjluIrvwvizv0CpRXTzdpiFO
+         gSbVlMsjSnVF5GLjBNU++t3bxyCuKcFk0Ybj6jkwmtVpi71wDMBuWXD/N+NCUaHj1ZHD
+         jMpgCokcBEdaQYsaDA2SEffhFeUnOfOGOMG+dt/qMxWPwg52S2nFwDDPEkiUbRXEalnN
+         E7SK7FtHvqCY3e3b1CzQxGJd/jcYqgVR7rlCX9WZ7so7o15fPkC+C/CK1D8ufeUOdQM4
+         juiRtxpBUoq4BwoCDA/xSP85V/dkvYlWjQRqIhLiBNxmV+sdU3BmOucjgYV1KMLl38d4
+         Np8Q==
+X-Forwarded-Encrypted: i=1; AL+hErEB12DZ03yF1Cf7++YLhS4qPUTIUQki2WrW8ug52Y+NO9qaPh+mtHz55joO95joz6pbYKRF7kSzrRBO3J0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+aMpohPFPea3dvnJTVj21zoyIvy6j9EWHkL8x/B948Nuyi16fc
+	pRK8l8HKxgDUaLa1zqc2GhsHHcEypVpYAbPfvWZ7PjNYQksSNhNgvQcc7mTxAUoApQ==
+X-Gm-Gg: AZFdTZcrR11g5np8+8cr7TAzOKiz+IAvn/KHQJP7+UgjIEjz3SKDvHWHJT+R1ewbVUo
+	GZCKYDym+8Z1ytsKBHw4PijTjgEW947Ey+wNH2M/pqRJNJ2ahygw34HesyiEmuAt79GPLtD6IEY
+	riDd329vyxaY/kz1UwmxKlL07EFs8OjfgzBZrUpxaPfGSgiNgWED6M6tzDUL2dWZcAQ6OEMlVdV
+	jS9otXX6IGbd4epfan9J7WHUKUkm5LBOkDT3A89mSKnQvYkmA2CoVFyv2yGMsFp/HQ1RJQ9kIHE
+	3g7vpq3zPqx0YMGXdmzMTe55/an95SZQ+b+BcQ12Coth3Q9RNEue0FkvVa7UpkSysavlgM+8f/s
+	cGUC7fo6fjRqcjEgqZNRlUaqxNWtibew1wDgF5SZjvGUmnTZ7mxQlWRj2rh9jsNUze1FfwCJUFF
+	lh5ImwEnmNaEuiWlAhOzG375Lntp1gevBkKsbwAKovRhN9OSb7ktwP7UBs3n+EC/KlfVV/lFD10
+	/8Wp/atcWX66Gzabypx5r7wy3TXwl4wX7nnNlo9TrzdwFW6YVLoJO3/Pd/7UYiYW3wQ2EytyMNe
+	oe0muar8KiJiNCSuIBY=
+X-Received: by 2002:a05:7022:f516:b0:17f:641e:7f6b with SMTP id a92af1059eb24-1b556850c86mr51246964c88.1.1796203386514;
+        Wed, 02 Dec 2026 01:23:06 -0800 (PST)
+Received: from 06-sysrq-toggle-double-register.eml ([2607:fb91:4185:7cd1:cb94:a89d:255b:5c40])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5566c1142sm88879971c88.2.2026.12.02.01.23.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 01:23:06 -0800 (PST)
+Message-ID: <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
+Date: Wed, 02 Dec 2026 01:23:06 -0800 (PST)
+From: Rahul Priolkar <rahul.priolkar@asu.edu>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Dmitry Torokhov <dmitry.torokhov@gmail.com>, linux-input@vger.kernel.org
+Subject: [PATCH] tty: sysrq: serialize sysrq_toggle_support()
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,34 +98,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
-X-Last-TLS-Session-Version: TLSv1.3
+In-Reply-To: <2026120242-corridor-chase-3d79@gregkh>
+References: <2026120242-corridor-chase-3d79@gregkh>
 
+Hi,
 
-On Wed, 25 Nov 2026 01:13:14 +0200, Dmitry Baryshkov wrote:
-> The firmware update verifies the flash backwards: it reports a failure
-> when the read-back matches the image and success when it does not. The
-> read-back itself is also broken, as it never switches the flash into
-> read mode. Updating an SM8350-HDK bridge from firmware 0x41 to 0x43
-> printed "updates successfully" even though the comparison had failed.
-> 
-> Fix both.
-> 
-> [...]
+Thanks for the response. Here's the patch.
 
-Applied, thanks!
+-- >8 --
 
-[1/2] drm/bridge: lt9611uxc: read the flash back in read mode
-      commit: 4b11f7eec892cbe1cf8cf45df3cfa6f16cd163e1
-[2/2] drm/bridge: lt9611uxc: report a failed firmware update as a failure
-      commit: c8b47ff592436c2dabd8001c6a5e653f80a40e64
+Concurrent enable-mask updates in sysrq_toggle_support() can both
+register the static SysRq input handler, corrupting input_handler_list.
 
-Best regards,
+Serialize the mask update and the corresponding handler registration or
+unregistration with a mutex. Both callers run in process context.
+
+Fixes: 97f5f0cd8cd0 ("Input: implement SysRq as a separate input handler")
+Cc: stable@vger.kernel.org
+Signed-off-by: Rahul Priolkar <rahul.priolkar@asu.edu>
+---
+ drivers/tty/sysrq.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/tty/sysrq.c b/drivers/tty/sysrq.c
+index f4571d05b..882d7ae43 100644
+--- a/drivers/tty/sysrq.c
++++ b/drivers/tty/sysrq.c
+@@ -1100,11 +1100,17 @@ static inline void sysrq_unregister_handler(void)
+ 
+ #endif /* CONFIG_INPUT */
+ 
++/* Serializes enable-mask updates with the handler (un)registration they imply. */
++static DEFINE_MUTEX(sysrq_toggle_mutex);
++
+ int sysrq_toggle_support(int enable_mask)
+ {
+-	bool was_enabled = sysrq_on();
++	bool was_enabled;
+ 
+-	sysrq_enabled = enable_mask;
++	guard(mutex)(&sysrq_toggle_mutex);
++
++	was_enabled = sysrq_on();
++	WRITE_ONCE(sysrq_enabled, enable_mask);
+ 
+ 	if (was_enabled != sysrq_on()) {
+ 		if (sysrq_on())
 -- 
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
-
+2.56.0
 
