@@ -1,86 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200133;
-	b=nqlI85/MkA/rj6gLW5SUxujL9S2tIoUV9PF6NqHPh/6yGtyR3HyKbsdEnxaBHYN3djLk
-	 vMOwoqb+NpnothHQQIzcJV0lFrMJA/4iHjhtHT27gt/AeIMQkhdzHJvrI4y5q69Q3htFM
-	 3DQDZY76LzWvUeZFVMExykfEKuVyI8N9AC6Nw6cXNifhCJlD2jWYTHLMTVp7o+pmV8wxW
-	 ua4jYpiBlS+3PzXpbMmM8+lMR/DMV+i6lUeyj2g9/2sWg1aRZ7gpE8BzIfDpsM9C8vL1w
-	 TAC/wu/1jx5D4lVWS/qlzX5kyAHTId1sf4jMFzjG5ixF4810A7UiZD0m8XHljGctY7A==
+	t=1796200154;
+	b=MkOO7WbAMd99LGiizv0dvafeHUx8MKUbWPdMshk/yIYzZXyu33bq5b1BhmcvZbjkcRjh
+	 cPw4jYBpkGi4PtC8vezgyZu+fubSTDjOmNGx9VX7WjmpKgQi4q6JCj2Tig7L5OSAnAtuu
+	 4KfGlIPevecRBAa0k9b6rqCkYgVdDbC3IDeKThdRNybe+k6KcboCoqpJK3y5yQiYg3PEf
+	 VvsYWZjf1GMI3ELLAWE6+Mtk1w7cVgfI06iKIiMr3GF2jspViceUvqoHt7FE/yMR9btNr
+	 LtjyMvyd0g/BzNgD0lJWfqrr5dmCFCT/gnnX4Uhnzz71euBdYUpdW7l1aFBI0glvrWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200133;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:Mime-Version:Subject:From:In-Reply-To:Date:Cc:
-	 Content-Transfer-Encoding:Message-Id:References:To:X-Mailer;
-	bh=poEPzwL/i93O3nU8S0usT6ZrP3Z2r7ggZAQkYleXpv4=;
-	b=a9W49+NbffFTS2XMAhn7yPkmy+iw8u+Q2Xyd5yZQb9FgugA+c0cnt2mrNxvtBuTqNITw
-	 9uvEYdItIL64+RMd6Jt5tVEsqVpgCXn+KbJF9ZZ3kx55UtzeHRBsVFH/FQyp9rY7T4Vko
-	 iqp68Zt/juKjfNRSW/L4A2JqWeV4kZ5Yh3gxKdu3qptJ/vAAltJCn4eIumEccdQygEY7g
-	 jw2RQN0CZvPJ/xztQCD859MqqTN0P1bmFC+XeDKvDYAHVq11tpj9kg/KI79/n8L9WFweF
-	 bjU0YhTv3qb9giB6PQuZHDIiXi6MvBRct9wHjyRqpJEuoB5tx3N6cdELfcpR8JzTfZg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200154;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=Rnf1jvPVlIYhyA5r09+ZcQdl/pdp6DyQbx9/meX6PJU=;
+	b=WD5AMw/oBhdsTS2zUA26h+nfCJ2i24sPuHNS7/CPYzS4CMdrA/c5IHi3N3L2sGzKUIjT
+	 jjFK0HXHEzCCcIjtjaEui1wMkfwCQmg/gQkwc6UTt/6cVFmkAdemY00OsAL4/lGSYsKlL
+	 HRKEctzchwm9JkGDb0OayfvQUktjYVJUP0fcB3+iRl1DPcxRGdFeGBiMpUoGQldwKy+NC
+	 eTg+pad6/yByIiCtqcvkGYxBCay9wUHIGIOCwOHtrbuQiCvs2+KRYFeM/IicWpk1lyGqg
+	 ZKTFgrnauWkPZW5a+5WzZGB3x/opaJ1CAi0btrm6lQvRs0Bkgo9NzcxwKr1EAAp3WAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7ZfHXyM;
-	arc=none smtp.remote-ip=209.85.222.176
-Received: from mail-qk1-f176.google.com (mail-qk1-f176.google.com [209.85.222.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BnhszO9i;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18890606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:28:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18890606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC908606A322;
+	Wed,  2 Dec 2026 08:29:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC908606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=z7ZfHXyM
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-94961ed97bcso1243325885a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:28:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BnhszO9i
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796200132; x=1796804932; darn=vger.kernel.org;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=poEPzwL/i93O3nU8S0usT6ZrP3Z2r7ggZAQkYleXpv4=;
-        b=z7ZfHXyMeRaJ0LdO4VpVv4kjRE5swV28xxszhRjFvRdqPWaMe73kBp57GkGGXpykkW
-         yX/PrupB0ruIRelYUhEhzUzzflrgNZcg1FOT2lhfMIQ2CPPZg+nofP04KxmcaHVXfKDm
-         hCXLNpTYucQvEmpHNe0WvWwea9enkbRp7V+/JvJbORln6Zz1+v6qw/PyTHSq2RGJL2Wd
-         X4h8vDjxBbboX0S7zeJkAvnAdtbYCfeqNCGhdA19QZSszj4vqIrV0qiY/XvbrHdWnUbG
-         4/IH9ua1sklI0vh/bNg0WuzvQIlOHjE7KwwQTe9BFi1nrW1ZPsyljbnJPCHTEAc+uPUq
-         B1sw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796200132; x=1796804932;
-        h=to:references:message-id:content-transfer-encoding:cc:date
-         :in-reply-to:from:subject:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=poEPzwL/i93O3nU8S0usT6ZrP3Z2r7ggZAQkYleXpv4=;
-        b=Cba5A0S32qdbou1rPquAnS+lKc9itte3n5gjtSHTvYlcEHs/IimVtXc/Dwv4sUyxjG
-         14yYEkN4mGa5Q8I8vIPC7ixiaB35XvH+xSOpex33VmQ43MS8tEZiYvTkXce11ttkb8Ef
-         v3xO7WCybVKzBr4L07B63TZHRqaaCKAmKzWd5YWtzlvqgpxOqQV3udQ4YfY0fDYI8k2C
-         ck6FGm6gFNKK4uv5Gw32By1dRqKkd04j3ooNEpQgQ9+u7KFdjY7qVt91f19cnsBI10FU
-         LUrGK68nUcaVBG0z5YGCFanbGXEyZtf5vvhLkNomzvFC4Zzg+9PQtFbxgm1uh/RmztfD
-         q9GA==
-X-Forwarded-Encrypted: i=1; AL+hErF/DFtkBsOkkzld8wY4HeTfyspHa5uYU6sVcCDg/m15g+nYYUrrzb3dqbsZq46iDOfCUwvpQ8V+U82jbuM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9IqMc8EC58nSNSd+1y5wV/qf99X84WQZDcm6WvSVnUFLgTTTkT
-	CLxUSw1J+Fu7qeUNPrTMSVxmi3POb5+ofAK7NWyobG78PyJcI8OXC8bF
-X-Gm-Gg: AZFdTZeNuNgVgTT68fWcaOHAQLblvA44ZJqnh04Iw1VucWNN8w+YjziSLzrtzcyaTax
-	aSU1Lwv5kkNJLqYaJ8KtRLHdhEtmYLqe5epaWS6JPfNaV86hQpaoHALiQrPgzvVdxxGFs/gCLbY
-	NsQtqaHU0ALvjPPIcVljlu2NhNnN510WZLtTnusWiT6/DH7r9qydz/ZzstdPKP0hq7e0t4JXrBJ
-	I6dECkReq5qbIerjpOA48VWT6c8HxxS3EnVKi0wg5/iXRwuAKTAXfqOEuUqkeTB6fJV3ddgpqpd
-	KPGNZW0qMTnI2jsZ/p36mQmZJjZyDFF6WDwgQcOVOQrep6yqvoHwnGIgqK111ZXqCDGw3LvGKpv
-	cevr6tUvlreQqFKvLQIxbFey0Cye6vg4jCs5xDk2tOgafAg3qhwtLOy99Vg9uKxA49wPrnxyg0y
-	7XEWFfGN6Aylxc6QAlOlqZNaiePpaX97fnqjCg73tCzEMNjWGcSO/M931FIYxd1nEW+Td5y/Hog
-	LwwuSvClB3frWeUDDcxV3AotnTC2ZrTwF36xcLj1JAJQVyNhPnFcWx/aTEYf0V4SE7CVqPdKGpQ
-	NMiYUIm/pak75r40912Q/4h+Retb9hMASw==
-X-Received: by 2002:a05:620a:649a:b0:949:a690:e658 with SMTP id af79cd13be357-949bac81583mr6510062685a.77.1796200132196;
-        Wed, 02 Dec 2026 00:28:52 -0800 (PST)
-Received: from smtpclient.apple ([45.11.230.80])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb031601sm3022954685a.6.2026.12.02.00.28.44
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:28:51 -0800 (PST)
-Content-Type: text/plain;
-	charset=utf-8
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796200154; x=1827736154;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=Rnf1jvPVlIYhyA5r09+ZcQdl/pdp6DyQbx9/meX6PJU=;
+  b=BnhszO9iyMfs1E0quZ3xibll2WEV0jhdU5LurAUwB9ScTXfNmxr/f+zc
+   5l8FyD9BvcdML9EcSlvX+W6DJ9lSaFz+ysfQh6kRVVJVCTCgXN6aJh631
+   w2LfnD8IjDZ5KDsm12u4accd6bgsJAp/lmtdrgYNiIZNkxsEG7DoacgeY
+   zPmlnHm7ye+HXxhZ+efM18q38dtFvINuHfsUtT+Rysel+Vo1egIrOXP6a
+   mPSBe8DJVsG0GjkZYvL4v3gy+VSayL/foFzfaPhs0PNQWR3G0hGNWNyik
+   SfMcXIno4XAU+M2JK/OB06Sx/opnFh7fgqXjACkio0P/z0t5EJ8/fKPPH
+   A==;
+X-CSE-ConnectionGUID: fJKDJ7W/TL6XVnLCrBABug==
+X-CSE-MsgGUID: Ommu/Ar6TWmB3Ezveqz1rA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5019056"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5019056"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:29:13 -0800
+X-CSE-ConnectionGUID: fiTJerIPR4iJ8+0dJ6+5Pw==
+X-CSE-MsgGUID: xC2pqmQeQdaGGWhB1fylog==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13305506"
+Received: from blu2-mobl.ccr.corp.intel.com (HELO [10.124.249.52]) ([10.124.249.52])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 00:29:10 -0800
+Message-ID: <28dc9218-bf0b-4c9c-bde0-419c710200bb@linux.intel.com>
+Date: Wed, 2 Dec 2026 16:29:07 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,49 +71,88 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3864.600.51.1.1\))
-Subject: Re: [PATCH net v4] net/sched: cbs: perform rate conversions in signed
- 64-bit arithmetic
-From: Jack Wang <163wangjack@gmail.com>
-In-Reply-To: <179611553124.3305.1063742348769175720@kernel.org>
-Date: Wed, 2 Dec 2026 16:28:31 +0800
-Cc: vinicius.gomes@intel.com,
- jhs@mojatatu.com,
- xiyou.wangcong@gmail.com,
- jiri@resnulli.us,
- davem@davemloft.net,
- edumazet@google.com,
- kuba@kernel.org,
- pabeni@redhat.com,
- horms@kernel.org,
- victor@mojatatu.com,
- mhm.dawod@gmail.com,
- esalomatkina@ispras.ru,
- netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <CC823E5F-D642-4C58-8476-1B4352A27B91@gmail.com>
-References: <20261201085406.228-1-163wangjack@gmail.com>
- <179611553124.3305.1063742348769175720@kernel.org>
-To: netdev-bot+sinfo@kernel.org
-X-Mailer: Apple Mail (2.3864.600.51.1.1)
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
+ "yilun.xu@linux.intel.com" <yilun.xu@linux.intel.com>,
+ "Li, Xiaoyao" <xiaoyao.li@intel.com>, "Gao, Chao" <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH v3 5/9] iommu/vt-d: Block GCMD and ECMD while acquired by
+ the TDX module
+To: "Tian, Kevin" <kevin.tian@intel.com>,
+ "iommu@lists.linux.dev" <iommu@lists.linux.dev>,
+ "x86@kernel.org" <x86@kernel.org>,
+ "linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
+ "kvm@vger.kernel.org" <kvm@vger.kernel.org>
+References: <20261112043054.2664857-1-baolu.lu@linux.intel.com>
+ <20261112043054.2664857-6-baolu.lu@linux.intel.com>
+ <CO1PR11MB4835F23CDAD5127487B5978B8C432@CO1PR11MB4835.namprd11.prod.outlook.com>
+ <c1e39b60-c748-488b-ad2b-f94bf71e2441@linux.intel.com>
+ <CO1PR11MB483588F92DB2862C80F2311B8C4C2@CO1PR11MB4835.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <CO1PR11MB483588F92DB2862C80F2311B8C4C2@CO1PR11MB4835.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
+On 12/2/2026 12:57 PM, Tian, Kevin wrote:
+>> From: Baolu Lu<baolu.lu@linux.intel.com>
+>> Sent: Thursday, November 26, 2026 10:11 AM
+>>
+>> On 11/25/2026 11:49 AM, Tian, Kevin wrote:
+>>>> From: Lu Baolu<baolu.lu@linux.intel.com>
+>>>> Sent: Thursday, November 12, 2026 12:31 PM
+>>>>
+>>>> +	 * context (e.g. perf pmu::start/stop), so don't sleep; just reject
+>>>> +	 * the request.
+>>>> +	 */
+>>>> +	if (iommu->tdxc_acquired) {
+>>>> +		ret = -EBUSY;
+>>>> +		goto err;
+>>>> +	}
+>>>> +
+>>> iommu_pmu_stop() doesn't check the return value of this. It's a void
+>>> function. So returning error here still breaks the perf feature.
+>>>
+>>> we may need a way to disable iommu perf completely in the acquire
+>>> function.
+>> Good catch. Returning an error there leaves events that look like
+>> they're running but never count, or that can't be stopped.
+>>
+>> I'll make perf events and TDX mode mutually exclusive instead:
+>>
+>> - The iommu pmu counts its live events under register_lock.
+>> - event_init() fails with -EBUSY while the IOMMU is acquired.
+>> - acquire() fails with -EBUSY while any event exists.
+>>
+>> Something like the following(compiled but not tested). Does this work
+>> for you?
+> we could simply unregister iommu pmu at acquisition time? that makes
+> the entire capability disappeared when tdx is acquired, clearer than
+> presenting a capability w/o any usable counters...
 
-Thanks for mention this, I forget to describe the problem in my new =
-version. As the version 1-3 cover, =E2=80=9Ccbs_set_port_rate() and =
-cbs_change() multiply link rates and slope values by BYTES_PER_KBIT, an =
-unsigned long constant.  On 32-bit architectures, the multiplications =
-therefore take place in 32-bit unsigned arithmetic before the results =
-are assigned to s64 fields.=E2=80=9D This is the main problem this =
-series aiming to solve.
+Good idea. It's simpler, and it also means an open perf session can no
+longer block TDX acquisition.
 
-During v1-v3 the Sashikomention other problem I missed =
-with.=E2=80=9Dq->idleslope=E2=80=9D and =E2=80=9Cq->sendslope=E2=80=9D =
-will be tearing by 32-bit machine, I change idleslope and sendslope to =
-atomic64_t type to solve this.Here is the main change reason for my =
-patch.
+perf_pmu_unregister() now detaches live events instead of failing, so
+dmar_tdx_acquire() can tear the pmu down unconditionally:
 
-Jamal Hadi Salim mention cbs is still have a watchdog problem. I try to =
-solve in v2 and v3 and it did not work well. Considering Mohamed is do a =
-patch relevant to this patch, I believe separating this is a better way. =
-For watchdog issue, I will send another patch to deal with.
+         ret = dmar_tdx_reserve_did(iommu);
+         if (ret)
+                 return ret;
+
+         /*
+          * Perf issues enhanced commands from callbacks that can't 
+fail, and
+          * TDX mode blocks them.
+          */
+         iommu_pmu_unregister(iommu);
+         free_iommu_pmu(iommu);
+
+         dmar_tdx_set_acquired(iommu, true);
+
+Thanks,
+baolu
