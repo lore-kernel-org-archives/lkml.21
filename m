@@ -1,77 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214623;
-	b=u+MbJVynasGJ8BBNliMUtF3jR1gpNJWZo6keYwm3wCquHz9mx1f6Pi25VxEwznK9GtEU
-	 5R9LZWoy1kYg2MBCosGluU7t2rd+F85XAth7V5UlDOuUOGOo+YjdJi1cmoaa9+im3G0UF
-	 8N8nlJANsCKphcLkUimU5kZ3uh20QksbUfT5dCS5BFCoKThMgxYzuqN5s8zAJ+WzPqJDJ
-	 T8otWjQ43PR5bp1o6Qp/6/O7ABvk8iJGK4fimqHqhFhxuRoKvdOww/JisnicPxN841/US
-	 sc8WXS60boGY3tBAJT/QrBP406pUi6Rf0AX9Xwjlx3oWKg/E9ihLqhEpzX1I8dS1Jqw==
+	t=1796214641;
+	b=S+iO3+Jz/xnTuz5xagY+R2xM8gV1S12MG+LY6QU4Tx7MN3P6840Ti77SZOVKCFOu9i9H
+	 FqRsII1u22qwfhyc8Bu29qfrmr0EZnMfurugNn5c9T02aTqKkDRoM8qsEizsTsgHZUGCR
+	 4u/mr8XHxui4VdTBJ+/Fb9umu0DDwxifDJryUyerRbavBq/5jVOlROI2rp0xVEKIJI/zU
+	 UXeGToCWqDt17WXArwMRP6jSqFXX5YgVE0EbynG35pdktNV8Xdilhe0RjAt32P9TmvbR5
+	 FRAiIw8tMwz0HCpBuTIeyu4Zc5N9TzkOfjx5sRkML9prSueHD4G2ASlWSxce4n4MC8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214623;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YnjgPWRaA/pKKIFiTO20y8q8PK08m+xa8uO+Ozj7yrY=;
-	b=xEB2jpAwGVTb/HbpIgWsc+ZOPhgDo8Ur+4cKSZMA/2fAae0V0ECif2Qfz9yzq66svLMN
-	 cx/Z4Sfc1X+76VoP3cG7a3sIV5bhHX67lgoycUvxnojknUdMZn32lH4evBQ6mY54mwc6v
-	 YCT2wOXIa0nDV2IjZhFP3lG55KRU5ShEtKYEkEzhKfx+RA9qP+0+tPYTlKz5K41McoPO0
-	 J7fOR3HpTH3R2hY6yRZ8LWw7QpIzMphy+cauSH4zLUXCqYa9VsxYY1zm4cjjDSe7pfkru
-	 sAvGtzPMGsHT71B4A5oydZzbtPX5r0bKlbXPBzHBEh2HIhnsUT5WzI25A5HE75NVccA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214641;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=tPZgUp1gEplow464PDDZ5sX32iZTVLvv6PDwXY3l2RU=;
+	b=QwTVsVpfHWJ1LxVSD5q2FainZQ3tTPzdMkpQDcX8pwWPhKSelAMRBpdsle1WFuYb7R0L
+	 9PPPqMBCIIKJtFAPL1ik6LrxbFuGK/Pn67okXPPvFP5j5GNSMZabZ9SYotesnppe56QH1
+	 OV1G9H+BNrD+X+F3J9OgOH6GG/7WZxFUqnS19Gtr6qGMMi5HIRzgseKekNv9RvuFTYsVx
+	 2EY72pKHQCz5G16NQ662fH5LV3CN5QCAADlwqW4p8sUwDBoxUT1hSumHXPSzkm68KpI59
+	 eK9wBcQn825n+38yAtkFFp6Bl2dKEzGs9LXy8//+VlehilCGl+s3b5yaSwsXF4HuDGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMUOj3u8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuxwAKCs;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE2A8606A31A;
-	Wed,  2 Dec 2026 12:30:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82F50606A32D;
+	Wed,  2 Dec 2026 12:30:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NMUOj3u8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CC3A1F000C1;
-	Wed,  2 Dec 2026 12:30:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SuxwAKCs
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335931F00924;
+	Wed,  2 Dec 2026 12:30:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796214623;
-	bh=YnjgPWRaA/pKKIFiTO20y8q8PK08m+xa8uO+Ozj7yrY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NMUOj3u8WAGlsJcPEOV30d1HD0C2M7vYVlgxo3Gmw044ySX7gnlYY2VtXwCS/lWZQ
-	 0NFe9YzDOw7c6P0O+d2OrpcLpHCebGtKtdH2w+Rk/wlXOOHdo+kUiby1H26/yoHQM5
-	 kszSkalsENxwL9a8GQWDLu/skObl5nYMdlTmYXza8od2xb+hHaFj9p4rY+gT/0X66J
-	 zb/Etck/tEnRMRCnD/NkrzklykvytNX4PSsybRHhvsc/1whFEItian/I6JMUt6KAoG
-	 wvOssWFWfdBJkPWfcZyqmbsho5Npk6Vo2tVAUJPAaCFdtPIsQosT8wv+QOKYpQFM0X
-	 n06LQT3Bwba1A==
-Date: Wed, 2 Dec 2026 14:30:18 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Alistair Popple <apopple@nvidia.com>
-Cc: Karol Wachowski <karol.wachowski@linux.intel.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	Christian =?iso-8859-1?Q?K=F6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-	Rodrigo Vivi <rodrigo.vivi@intel.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Thomas =?iso-8859-1?Q?Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>,
-	Jason Gunthorpe <jgg@ziepe.ca>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	Alex Williamson <alex@shazbot.org>,
-	Kevin Tian <kevin.tian@intel.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	dri-devel@lists.freedesktop.org, linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org, intel-xe@lists.freedesktop.org,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-hardening@vger.kernel.org, kvm@vger.kernel.org,
-	iommu@lists.linux.dev, Alexey Kardashevskiy <aik@amd.com>,
-	Mina Almasry <almasrymina@google.com>,
-	Baolu Lu <baolu.lu@linux.intel.com>, chaitanyak@nvidia.com,
-	Dongwon Kim <dongwon.kim@intel.com>,
-	Felix Kuehling <felix.kuehling@amd.com>, jhubbard@nvidia.com,
-	Karl Mehltretter <kmehltretter@gmail.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Xu Yilun <yilun.xu@linux.intel.com>, zhipingz@meta.com
-Subject: Re: [PATCH RFC 02/16] dma-shared-buf: Add struct dma_shared_buf
-Message-ID: <20261202123018.GM31440@unreal>
-References: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-0-b672717c7fc9@nvidia.com>
- <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+	s=k20260515; t=1796214641;
+	bh=tPZgUp1gEplow464PDDZ5sX32iZTVLvv6PDwXY3l2RU=;
+	h=From:To:Cc:Subject:Date;
+	b=SuxwAKCsR3YFH/ftkDgc74/itK5BWYaa/fV6khnHB7IRF4kvBMcRwGt9wr1ZjXGgK
+	 hEAaiVW1m1SBxCcefs5dJ401o5W8fh5M8Lr9jj/QXVUvQzlj7PhbfMs9dcbUc90xRD
+	 tE0C/i5g+M2G1vtl9WYcOx1UBFGtqhTVkbYa5q+QDcaiNvTHS28EGO0lQJ9Te1A1fv
+	 IL3H5mG8kGLacaisryzFbLkhODAB5Fg5LSlCW5zBWA6BRmBtnCMmJrTXr3nS7Lfl3u
+	 iCf6UjOM15z9C65QHKI6OFCoxHHYUiRUBlQY11eBzSRdkRtQru0gwkUHTm3jyP7TgM
+	 QrdNIcmqyuwqg==
+From: Jiri Olsa <jolsa@kernel.org>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	x86@kernel.org,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>,
+	Alan Maguire <almagui@kernel.org>
+Subject: [PATCH RFC bpf-next 00/31] bpf: Attach kprobe multi link to inlined functions
+Date: Wed,  2 Dec 2026 13:30:04 +0100
+Message-ID: <20261202123035.10335-1-jolsa@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,78 +65,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201-dmabuf_shared_buf_v1_xe_rc5-v1-2-b672717c7fc9@nvidia.com>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 06:06:18PM +1100, Alistair Popple wrote:
-> Currently the sg_table is used by dma-buf exporters to describe the
-> range of physical addresses to map to the DMA API. This is then passed
-> directly back to importers.
-> 
-> This is problematic for a number of reasons. It exposes exporter side
-> information to importers and doesn't have the capability to describe
-> memory that isn't backed by struct page which is what MMIO such as PCI
-> BAR needs.
-> 
-> Add the dma-shared-buf as a library to handle this. A new type to
-> replace the exporter's sg_table, struct dma_shared_buf, is added
-> to describe a range of physical regions for mapping by the library.
-> dma_shared_buf_map() can then be used to map this for a particular
-> device.
-> 
-> The mapping function handles either direct P2P mappings using the PCI
-> peer-to-peer core if a p2pdma provider is listed, or system memory
-> otherwise. This allows dma-buf exporters to use common logic to
-> create mappings instead of open-coding it which is hard to get right,
-> especially for P2P cases with complex routing and IOMMU requirements.
-> 
-> This is kept in a file of its own as none of it depends on a DMA-buf and
-> it could be a library elsewhere.
-> 
-> Signed-off-by: Alistair Popple <apopple@nvidia.com>
-> 
-> ---
-> 
-> This is supposed to be used as a library for dma-buf exporters/importers
-> so could be moved. I don't love the name so happy for suggestions or
-> alternatives.
-> ---
->  MAINTAINERS                      |   1 +
->  drivers/dma-buf/Makefile         |   3 +-
->  drivers/dma-buf/dma-shared-buf.c | 138 +++++++++++++++++++++++++++++++++++++++
->  include/linux/dma-shared-buf.h   |  77 ++++++++++++++++++++++
->  4 files changed, 218 insertions(+), 1 deletion(-)
+hi,
+the kprobe multi link attaches only the out-of-line copy of the
+function, so inlined instances are not traced and a function inlined
+in all its callers can't be attached at all.
 
-<...>
+This patchset adds BPF_F_KPROBE_MULTI_INLINE flag that attaches also
+the inlined instances of the functions in the syms array. The
+instances are resolved from inline BTF (CONFIG_DEBUG_INFO_BTF_INLINE)
+of vmlinux and modules and each gets its own kprobe.
 
-> +	if (shared_buf->provider) {
-> +		addrs->attrs |= DMA_ATTR_MMIO;
+Only instances inlined in traceable functions (with ftrace location)
+are attached, instances in notrace functions are likely not safe to
+probe. Those and the instances that kprobes refuse are skipped, or
+fail the attach with BPF_F_KPROBE_MULTI_INLINE_STRICT flag.
 
-The patch looks good to me. I have just one nit:
+The program attached to inlined instance can use cookies,
+bpf_get_func_ip and bpf_get_func_arg[_cnt] helpers. The instances
+are visible in link info, fdinfo and bpftool.
 
-Please move this assignment under PCI_P2PDMA_MAP_THRU_HOST_BRIDGE, since it
-does not apply to the PCI_P2PDMA_MAP_BUS_ADDR case.
+The BPF_F_KPROBE_MULTI_INLINE flag can't be used with return probe,
+session program, addrs array or bpf_override_return. The support is
+x86_64 only for now.
 
-Thanks
+  - patches 1-5:   x86 ptrace, kprobes, module and BTF preparation
+  - patches 6-16:  kprobe multi inline attach
+  - patches 17-19: libbpf and bpftool support
+  - patches 20-30: selftests
 
-> +		switch (pci_p2pdma_map_type(shared_buf->provider, dev)) {
-> +		case PCI_P2PDMA_MAP_BUS_ADDR:
-> +			for (i = 0; i < shared_buf->nr_ranges; i++) {
-> +				const struct phys_vec *vec =
-> +					&shared_buf->ranges[i];
-> +
-> +				addrs->ranges[i].addr =
-> +					pci_p2pdma_bus_addr_map(shared_buf->provider,
-> +								vec->paddr);
-> +				addrs->ranges[i].len = vec->len;
-> +			}
-> +			addrs->bus_addr = true;
-> +			return addrs;
-> +		case PCI_P2PDMA_MAP_THRU_HOST_BRIDGE:
-> +			break;
-> +		default:
-> +			ret = -EINVAL;
-> +			goto err_free;
-> +		}
-> +	}
+The kprobe_multi_bench_attach test in KVM guest, 67295 vmlinux
+functions:
+
+                       instances   attach    detach
+  without inline               -   0.324s    0.154s
+  with inline              19947   6.443s    0.361s
+
+
+The speed of the inline attach depends on several kprobe changes.
+Two of them are part of this series:
+  
+  kprobes: Make the kprobe hash table size configurable
+  kprobes: Add enable_kprobes to enable multiple kprobes at once
+
+and two were posted separately:
+  
+  [1] jump_label/x86: Avoid decoding instructions for jump entry size
+  [2] x86/kprobes: Use ftrace_location_range in __recover_probed_insn
+
+I think there's still space for kprobe changes that would make the
+attach faster, especially the follow up fixes for [3]. I'm sending
+this as RFC to get feedback on the interface, while I work on the
+kprobe attach speedup.
+
+thanks,
+jirka
+
+
+[1] https://lore.kernel.org/lkml/20261117195506.23759-1-jolsa@kernel.org/
+[2] https://lore.kernel.org/lkml/20261122200239.1481088-3-jolsa@kernel.org/
+[3] https://lore.kernel.org/bpf/20261109194916.1089703-1-jolsa@kernel.org/
+
+
+Assisted-by: LLM
+---
+Jiri Olsa (31):
+      x86/ptrace: Add regs_get_dwarf_register function
+      kprobes: Make the kprobe hash table size configurable
+      kprobes: Add enable_kprobes to enable multiple kprobes at once
+      module: Add module_sect_addr function
+      bpf: Add bpf_get_btf_vmlinux_inline function
+      bpf: Use goto labels for error path in bpf_kprobe_multi_link_attach
+      bpf: Add support to attach inlined functions with kprobe multi link
+      bpf: Add cookie support for kprobe multi inlined functions
+      bpf: Add link info support for kprobe multi inlined functions
+      bpf: Add fdinfo support for kprobe multi inlined functions
+      bpf: Add btf_for_each_module_inline function
+      bpf: Change get_modules_for_addrs to use struct modules_array
+      tbpf: Add support to attach inlined functions in modules with kprobe multi link
+      bpf: Add BPF_F_KPROBE_MULTI_INLINE_STRICT flag for kprobe multi link
+      bpf: Add get_func_arg[_cnt] support for kprobe multi functions
+      bpf: Add get_func_arg[_cnt] support for kprobe multi inlined functions
+      bpf: Add log messages for kprobe multi inline attach
+      bpf: Add inlined functions for kprobe multi inline tests
+      libbpf: Add inline options to bpf_kprobe_multi_opts
+      libbpf: Print kernel log for failed kprobe multi attach
+      bpftool: Display inlined functions for kprobe multi link
+      selftests/bpf: Add inlined functions to bpf_testmod
+      selftests/bpf: Add kprobe multi inline attach test
+      selftests/bpf: Add kprobe multi inline mixed test
+      selftests/bpf: Add kprobe multi inline skip test
+      selftests/bpf: Add kprobe multi inline fails test
+      selftests/bpf: Add kprobe multi inline module test
+      selftests/bpf: Add kprobe multi inline strict test
+      selftests/bpf: Add kprobe multi inline args test
+      selftests/bpf: Add kprobe multi inline bench attach test
+      selftests/bpf: Add kprobe multi inline link info test
+
+ arch/Kconfig                                               |  23 ++
+ arch/x86/Kconfig                                           |   1 +
+ arch/x86/include/asm/ptrace.h                              |   8 +
+ arch/x86/kernel/kprobes/core.c                             |  13 +
+ arch/x86/kernel/ptrace.c                                   |  42 +++
+ include/linux/bpf.h                                        |   2 +
+ include/linux/btf.h                                        |  17 +
+ include/linux/kprobes.h                                    |   7 +
+ include/linux/module.h                                     |   9 +
+ include/linux/ptrace.h                                     |  10 +
+ include/linux/trace_events.h                               |   7 +-
+ include/uapi/linux/bpf.h                                   |  29 +-
+ kernel/bpf/btf.c                                           | 157 ++++++++-
+ kernel/bpf/syscall.c                                       |   2 +-
+ kernel/bpf/sysfs_btf.c                                     |   2 +-
+ kernel/bpf/verifier.c                                      |   3 +
+ kernel/kprobes.c                                           |  92 ++++-
+ kernel/module/sysfs.c                                      |  20 ++
+ kernel/trace/bpf_trace.c                                   | 921 ++++++++++++++++++++++++++++++++++++++++++++++---
+ net/bpf/test_run.c                                         |  83 ++++-
+ tools/bpf/bpftool/link.c                                   | 348 ++++++++++++++++---
+ tools/include/uapi/linux/bpf.h                             |  29 +-
+ tools/lib/bpf/libbpf.c                                     |  29 +-
+ tools/lib/bpf/libbpf.h                                     |   6 +-
+ tools/testing/selftests/bpf/prog_tests/fill_link_info.c    | 251 ++++++++++++++
+ tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c | 963 ++++++++++++++++++++++++++++++++++++++++++++++++++++
+ tools/testing/selftests/bpf/progs/kprobe_multi_inline.c    |  79 +++++
+ tools/testing/selftests/bpf/test_kmods/bpf_testmod.c       |  28 ++
+ 28 files changed, 3058 insertions(+), 123 deletions(-)
+ create mode 100644 tools/testing/selftests/bpf/progs/kprobe_multi_inline.c
