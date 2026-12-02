@@ -1,101 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796192661;
-	b=DHCj/gf7ujPBiUnGs3f2t3jw8QYWmKQT8VESqFPbBbdsb/h4cicP55LnyfsZFnrKtagr
-	 0+BQYWxnBhx62KCzvMRN1rxGa3kVAWta6bnNkaHefEL6IB9oPdDjvo5QI3h8/38I9Maeb
-	 tOsNRu6z1mYPftksuzHxvwEPeZSWItuLG5ND7YrgiNPuWkp62iqGpvHUbfbkWkfyI25A9
-	 UUL0cFsH2RDHGSeFnHKf2UE36svScsI8z0AIGoSveXOLaxEFulx4b2BgAT7uxadk1UdoN
-	 6DD8Gum8wYT0qwezMRqNFItYsz85QxuXB9Y6gY07y5Q5MO3G+QmAyt+tb8E1HOccglw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192661;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
-	 CC:References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=m6U0pVHEEtoil4g1SHnsEscz4dWxsBiHLLjL1ZCuB0w=;
-	b=l5DBfWgzyAPkcoiyp5kPsDq1wW15xqgSbzmYT4HFh2RUp+whDPN6RHf53n5tKrjaODW4
-	 DjPAbW9PLnX/MPlehxNoZV85jOjfh3TACm22IJEZaG5Lkvhn92o+ZNHUTZeazJNv9cJvB
-	 7p+TJvoIaRzoOVxgc4JVJRxnn6HR5NHhuf++wWEbnRLhR0yzezWC7KuTk2TDVPbaE2+HI
-	 JCkflLSMyyo/rB4OqvFcMfunEBJ1iuOsHYwMArew+WB4UBa6UJ4+auF8doTey9zcHr2Xt
-	 MV0nNkNk3S3YsGUmmJqTQaUJnDpxvEm0rhajCCXtKT1Gek+eSpcxzA6JVeU4wyOQJHQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Yqa3ymc9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.201.12
-Received: from CH4PR04CU002.outbound.protection.outlook.com (mail-northcentralusazon11013012.outbound.protection.outlook.com [40.107.201.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796192758;
+	b=Ywf+645+vT5HEQnvl0xnSfYXsN/cOyw2zezUpkl48WMlJsBDJxVWmEo5GNqjz0jvMwfS
+	 Wp5IDAI4LjXEu2ESAhtuj515PeL0KdMZ+8KeT7wOyLItaVa5f0yB6Ajo7RuRjBtA//jNo
+	 HVUecZML2c8E/6A7hGj6X71Bg/nKBMLjd5P3WeyCkbhfS8V4nO8APB2EG2FcBxndzQ/TC
+	 mVZnAv1alKMiELm1TeQ6acnBUx1JrLFbjrPMmEJVUZuL1Ixte3ztQBChWPp/nsXRmPGN9
+	 fRaW8NNIhez+SOsMNojHJzHI2Lq9DxiKK1zV4Lr7oF1v0czYF8vDZieGTY+RATSYWbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192758;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=X+7mknNTeXVzMByahGIvqNUAFZ+0f7sFciUAVAAdgro=;
+	b=mA56Z4iv3unhP7ryYsorA/NWFV9NULKMp3J6IUOJitRZ4Fjl2vxgaJmGfn+WY+5Pdmu0
+	 XdgG7jXTKzKmK2nUY5j2cN46/LLN+ADlLw878FMIhzX0VG91qao1GNv8NXGRF9rX5HQas
+	 2nIaxMZtMgvitYwPBzil7oQCMLMjEx5PhdGfyER3t7+GQ4PtFDJ4LZXpKTVEfKutuMOGm
+	 qLJnxP7bVXCRqsZjvOsFmU8oX+/u9Kxrm1LUHr9d2Oy66h8bBM7Mw9PvO4q/fs6Ve+vEM
+	 u+02wMTV4lX4dQZFW/xxGonpnXDvPXAmovttMGRzMZNcMq0KjCbP4qv4DL1b63r03dA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUN4ET6N;
+	arc=none smtp.remote-ip=74.125.82.174
+Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFEAA606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:24:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFEAA606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AA9F606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:25:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AA9F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=Yqa3ymc9
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=yn9MuPZHo/k5rnN/UWtesjWEZQ4TXav1WWzAxMqUUfqLIITdOjo6Egc1BOOXOueslbPCGsWNDmq7rL1hbZCQZN/iteseO2g63WKm9g9fW1TwfB5cVs2kCUDXEa+DHSfxkN5VXd/gomFVlB9LLuBWODwkoFu+a4JUZAtYt0JYz+/kMtfQuFoafetGz00wda8fONgYHctXOXDXmtIOXKAFUMiPHMu0hJk6MV7gFAt27Iy+FxRg3kt/lofMPM2o6oxIsHxjygDqdevLsIGtl1O3LBvgCMcwnKSFFN0yt25Mh71ErKvu+HAKNzlnQPBJhf102xHRG6X9/tvGQd41+somwg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=m6U0pVHEEtoil4g1SHnsEscz4dWxsBiHLLjL1ZCuB0w=;
- b=MyX4+grnH1s3USCNGz+5F4Q8EMFlFp97tpzgEtwKRFjzuYBlhbsy7+Co7aewNFCDplxo7THuVA2+KUDkTpwszH10ISnsnCJmibOlEccxRhXDe1BGl/aNELX1Ff/bOsKnNtB85cuzBohhqJ27H0nACY0Lte8fHx3xgnUoG3RE2AeQOfdW1/D634+tIyZ5SBFJVXsZ2wAIyCD7+cSCiUjEAExEbZYQcyVadpzoVH3gXqUo2FjUt59p8/kgASHXoXMu77oQI4ZoSPDD1Rf+JKO0pd3F+q69noS8JDKn+c5nR4sJ4m3Bq9DgUQbz3PcAbpEWPh9VUOUXjcagvFjheb6GRQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=google.com smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=m6U0pVHEEtoil4g1SHnsEscz4dWxsBiHLLjL1ZCuB0w=;
- b=Yqa3ymc9HNoMUSSFXm726buGKlDUdYJR6RRG0Unix+W/1siETW73ESEc9IoTmyM8gu90IKf7rNhEfXiciOV+lKaaUEM9IoU39mz0Pl1op3+c4UvHs86cf+r65/r65vo9t5RG3Oos4vo6QkrTDVLvo4BWQozZIBTqb6VwDaLOWZE=
-Received: from MW4PR04CA0128.namprd04.prod.outlook.com (2603:10b6:303:84::13)
- by PH0PR12MB8151.namprd12.prod.outlook.com (2603:10b6:510:299::17) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.662.13; Wed, 2 Dec
- 2026 06:24:14 +0000
-Received: from CO1PEPF00018864.namprd03.prod.outlook.com
- (2603:10b6:303:84:cafe::a3) by MW4PR04CA0128.outlook.office365.com
- (2603:10b6:303:84::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
- Dec 2026 06:24:14 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CO1PEPF00018864.mail.protection.outlook.com (10.167.249.152) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 06:24:14 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 00:24:13 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 00:24:13 -0600
-Received: from [10.136.42.27] (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 00:24:06 -0600
-Message-ID: <acd1232d-fde5-41ae-93af-73b6b9998fae@amd.com>
-Date: Wed, 2 Dec 2026 11:54:05 +0530
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUN4ET6N
+Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386d1859e1cso6517009eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:25:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796192757; x=1796797557; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=X+7mknNTeXVzMByahGIvqNUAFZ+0f7sFciUAVAAdgro=;
+        b=lUN4ET6Ng2fslVzlS5qKvr8F/h2w61rlbLKk8IvyI/1qo1SiTHCXdybNUUDZ6Lg0wR
+         uqmvIzXXumCYAC7w+ej+xSD17Pg0b8RiWYLTYvTh5aR/cPTGa+tnvX04liwHNkh+kOVV
+         NTIpQmbgKaKOvvS/xD2Rv7jiKrZG9CCZwJPY60bK94VMGuYcR793tgWU54ZjB4RDeXer
+         CHh1TxWtwj/4W9Uh2HQMFm87wEc7wsr2W16XMhowj7xUiSgJK+BaLyS3N0y5JVxeAYfC
+         pO9aDNtqS5qv06tjZzWS6pLskVaa8ISx4eLwHhrr1AbHfqi1QXRMCy846poNUTBeli6E
+         w+QA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796192757; x=1796797557;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=X+7mknNTeXVzMByahGIvqNUAFZ+0f7sFciUAVAAdgro=;
+        b=H8W/QpfJ9Qe0FCLQAJ0wWw0Uvqn7q8bvnuuyKdVCyIbErdUOI6wEXzAsp/f0lJs409
+         q9Zmkp/Hfpg1rYViHD3Lp6VTE3FIGNWV38Z+YrfzqG3jM/b5O2KJyf9EUYBQ/3s9BCYA
+         65Grc8Kk/O+wxQGfUdyjvfqfCeGogPrF994VNhfZ/Rl3Jri9w+I2pctF9NAuU2SLXmIE
+         MBpO+KRs5pv7LbPC/ZI0seLGVE5InTcU4VgvClm9Sd3vqHhZ3O02aMKbrwOzys8ihRR0
+         6xRH40cQ8gwRHRpK4qp6LabYG/G99ytM9rn/vDl6TgbdJVVd9NyA8LNtBgsJRgeegg9u
+         Mtbg==
+X-Forwarded-Encrypted: i=1; AL+hErHi5ASXiSb3BxkLCLX/jMRYL1NGUWkuHLkI5Q/KQZ6kUD8AZomYh1DKMdAHcHMKxSHsbeHM+uxif55YNGY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/igB8HOYTL1WNiMH51SXvNLS3fV9KJY5/FR4q2YqrGvGIbVSWP
+	aeuO63RP6u6LSm6KATBzlewDdGf7ubpCHwoq3bxcdAdpx/XDMmY80j9XsNePEQTWbStb0g==
+X-Gm-Gg: AZFdTZeCqBkGonDoyhkxnziQdSc+JfBfnNyf2q9uh9OZ63B+damJOF4VH44FtvUxrkT
+	BRUPASsmn4VnS7LxpDUxv414ABQOa9uzk0xcvXXYZbv+Icxd4a+fsqpTei7ND/2jEmiacuhf2V6
+	xShlx29v2JR6Ez4DU9XkuH5tiWzEKMaiXfKZJlYNhA+cHQ4kYyLXX9oyV/1aLXejD2An3o9mLnv
+	x5vEyz4CfhvMvL7Ia6vru7AgByE+GR+o9uobFJXlJcarB4RSCw2+LZyi72jZ67DB8zNaD4mWNb7
+	qpx4hJsxhNvoraTAKrUwb5GqPnZW+37jR99O69TTTqzoDy0yxK+T1QN1YZ2RnAsjcm/6hS4IMor
+	VHvkWrkHRikLKOZOdLdfd8i4YAm+dsooK+xcwV6/b2ZwKk3TVew4XYyCYxoon/glpUCS292wr71
+	sMODMOrqqjNvJnu23WfdSwv6pG5YGEwwRu5z0mEmSBdq3L5VIxxWSx0uuthmz2NxbkqqUHT3yQS
+	MsQ1LRkuGSuhiHe3U9bFYxBNnqPm4mG35bO224yxfaIrzcrFROE2ELJgi33huJUw0G/z+MM/8Sd
+	evxqazqU8JNgHqIJSFw=
+X-Received: by 2002:a05:7301:d18b:b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-386b4f1e04fmr30762017eec.1.1796192757242;
+        Tue, 01 Dec 2026 22:25:57 -0800 (PST)
+Received: from fedora ([2409:4070:8e95:7706:a0da:ff07:8e64:44dc])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm121079378eec.6.2026.12.01.22.25.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:25:56 -0800 (PST)
+From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
+X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowang@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
+Cc: kvm@vger.kernel.org,
+	virtualization@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
+	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Subject: [PATCH] vhost_task: avoid hanging in vhost_task_stop() when worker is frozen
+Date: Wed,  2 Dec 2026 11:55:16 +0530
+Message-ID: <20261202062516.677164-1-K.Prabhakarr84@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,138 +101,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v34 03/14] sched/proxy: Reschedule when a blocked task is
- woken under a proxy
-To: John Stultz <jstultz@google.com>
-CC: LKML <linux-kernel@vger.kernel.org>, Mathieu Desnoyers
-	<mathieu.desnoyers@efficios.com>, Peter Zijlstra <peterz@infradead.org>,
-	"Ingo Molnar" <mingo@redhat.com>, Thomas Gleixner <tglx@linutronix.de>, Juri
- Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>,
-	Valentin Schneider <vschneid@redhat.com>, Suleiman Souhlal
-	<suleiman@google.com>, Andrea Righi <arighi@nvidia.com>, Johannes Weiner
-	<hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>, Dietmar Eggemann
-	<dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, "Zimuzo
- Ezeozue" <zezeozue@google.com>, Waiman Long <longman@redhat.com>, Boqun Feng
-	<boqun.feng@gmail.com>, "Paul E. McKenney" <paulmck@kernel.org>, "Joel
- Fernandes" <joelagnelf@nvidia.com>, Qais Yousef <qyousef@layalina.io>,
-	"Xuewen Yan" <xuewen.yan94@gmail.com>, kuyo chang <kuyo.chang@mediatek.com>,
-	hupu <hupu.gm@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, "zhidao su
- (Xiaomi)" <soolaugust@gmail.com>, Hui Su <sh_def@163.com>, "Shubhang Kaushik
- (Ampere)" <sh@gentwo.org>, <kernel-team@android.com>
-References: <20261202035248.1210026-1-jstultz@google.com>
- <20261202035248.1210026-4-jstultz@google.com>
- <03af50f0-fa65-4abb-8053-79b65318ebd8@amd.com>
- <a97433d3-3c8f-467b-b5c4-c67580f8e005@amd.com>
- <CANDhNCoo4KK54GP1xLtEZ38P0c7t0W1V6UUJepaJ59xtPNhSxQ@mail.gmail.com>
-Content-Language: en-US
-From: K Prateek Nayak <kprateek.nayak@amd.com>
-In-Reply-To: <CANDhNCoo4KK54GP1xLtEZ38P0c7t0W1V6UUJepaJ59xtPNhSxQ@mail.gmail.com>
-Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CO1PEPF00018864:EE_|PH0PR12MB8151:EE_
-X-MS-Office365-Filtering-Correlation-Id: fb9b47cc-5909-4cc4-00d4-08df503ce2e9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|36860700016|23010399003|1800799024|82310400026|7416014|376014|56012099006|10067099003|261026121527099003|261021135927099003|261022075727099003|22082099003|18002099003|4143699003|11063799006;
-X-Microsoft-Antispam-Message-Info:
-	2uJcrcGIZYOAjkl08QG+TizKPMauZbupTjPjt723yGIknDeRhD0alM3DymwhHKueJxzagtxmkEFlR+aZP38rLgpP6WbfPg1yry0hqo16BvHn+j0iUsBX3M8Cpb4OK2MnnsY30AtTJunLe7PzNuVpQ7hSqPc86Q7DVTY32CWADLIJKjilnf/JH0BwU4RD5uzORkmJR3d5321pO5mwyR0y03K3zvtVZqMvzVIK4c79xnddPzGV1jffwzRawTLhkTLQvFxVA0oaVMjDtn0rk4m0aOqJfQ7cLDS3HzNo0c2ucShSxY8F21G1UXimtTbSX6zSevN+7/n3cuPFzZVVxCJEG8ykrrzfg7zpY1SO65A3IivVhJHsiFqzpPOp02P6PLeZvfo/495cRuBqrXatgaknIRd747VIErvnoB/pCI7p6EjTYVRwfA9uydT8iZ4qrhjHgoqsRCuNIds+OjLRZyGLd2j1Ya5WYDx6q9K3ZnVW9aIxnPzLEdhwH1vN32bo/wQH38Jo/sqsuamzZ512Uu7Vp1S3pnUAfK63ljZnuGH2STwhbkFI4Ozi8mqhn8eLo86exDqCD5XX8DTuA/gBdI//nGkL2FDwKKStsywd6c5UvIOg6y5ENQkl0+O2vFdC7rF56Y6orRiJuteVZSeK51yL2UnujX8uJe09AL09nyYZJy3YfS5sIfcjf4DICU3OpBw/W+AKS2tXs2ktQr8xoHFN2g==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(23010399003)(1800799024)(82310400026)(7416014)(376014)(56012099006)(10067099003)(261026121527099003)(261021135927099003)(261022075727099003)(22082099003)(18002099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	PjF2HQCXXdYvNCLrVy7Fqw10yIJK1JN5ddM07H9cz5l8zwZWCs22pbSPMvRURA+V2q/mUn7xMVs77/FWJ+LHIU3r2J7SMNv11O+64vW40T8nA417wQR0nh/jHVDRxzJN4zVPBK1NLh/ctq0HYs8RenPhkhM+eXrHh4YLvC58HSYTNyNtVC4dbjdENp9I3oXlf+q38voxROOxQk5KaaU/K+84cn5IMIn74SP1wzdr0EChLHKXNNBHCvDQt6uRrWJxyyYr9V50tmXsaTNi6d7qeB/KtW6ee/95Uo7kjJSl3G2/2vKSpBeDSmU4BhoZekNZb+TB+HpW+k70T98+jwjcoHw39wzgkLmynbdlEADQm/60DLG23J+cC+vZ/ZeNrMtmu/uSBuYRWy0Z/RSu4v6i7bjX3IlrqMvEsyXUF7lIrc1s1akY9XuilrN5UrDrozCU
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 06:24:14.3717
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: fb9b47cc-5909-4cc4-00d4-08df503ce2e9
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CO1PEPF00018864.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8151
 
-Hello John,
+vhost_task_stop() currently waits for the worker thread to exit by calling
+wait_for_completion(&vtsk->exited). But, vhost_task workers run as
+PF_USER_WORKER threads and call get_signal() when a signal or freeze
+request is pending.
 
-On 12/2/2026 11:36 AM, John Stultz wrote:
-> On Tue, Dec 1, 2026 at 9:06 PM K Prateek Nayak <kprateek.nayak@amd.com> wrote:
->> On 12/2/2026 10:30 AM, K Prateek Nayak wrote:
->>> We can perhaps re-arrange the checks in proxy_needs_return() as:
->>>
->>>   if (task_current(rq, p)) /* implies p->on_cpu && task_cpu(p) == p->wake_cpu */
->>>       return false;
->>>
->>>   if (task_current_donor(rq, p)
->>>       proxy_reset_donor(rq)
->>>
->>>   if (task_cpu(p) == p->wake_cpu && !rt_dl_task(p))
->>>       return false;
->>>
->>>   /* Do the dequeue; Don't touch p->blocked_on. */
->>
->> So the enqueue_task_rt() and enqueue_task_dl() do actually look
->> at p->blocked_on to queue that balance callback so I guess that
->> clearing is needed after all.
->>
->> But the re-ordering should be still fine - if task_current() is
->> true we still haven't lost to schedule and the task is still
->> queued on the original rq.
-> 
-> So just that I'm understanding you properly, the idea is just to
-> rework the logic currently done under the blocked_lock, so after the
-> patches in this series, proxy_needs_return() would look like:
-> 
-> {
->     proxy_clear_curr_donor(rq, p);
->     if (rq->donor != rq->curr)
->         resched_curr(rq);
-> 
->     if (task_current(rq, p))
->         return false;
-> 
->     if (task_cpu(p) == p->wake_cpu && !rt_or_dl_task(p))
->         return false;
-> 
->     if (task_current_donor(rq, p))
->         proxy_reset_donor(rq);
-> 
->     clear_task_blocked_on(p, NULL);
->     block_task(rq, p, TASK_WAKING, 0);
-> }
-> 
-> ?
+This causes an indefinite hang in the following scenario:
+1. A process holding a vhost_task worker (for example, KVM's
+   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
+   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
+2. Another unfrozen process closes the last reference to the VM/device and
+   calls vhost_task_stop().
+3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
+   get_signal() immediately loops back into the freeze/stop trap without
+   returning to vhost_task_fn().
+4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
+   forever in D state.
 
-Almost! what I thought looks like:
+Instead of waiting for a frozen or stopped worker to exit, split the
+two tasks that wait_for_completion() previously did:
 
-{
-    if (task_current(rq, p))
-        return false;
+- Lifetime of struct vhost_task: Replace struct completion with a
+  refcount_t initialized to 2 (one reference for the worker, one for the
+  caller). Whichever side finishes last releases vtsk->task and frees vtsk.
+- Lifetime of vtsk->data: Extend exit_mutex to also serialize vtsk->fn().
+  In vhost_task_stop(), set VHOST_TASK_FLAGS_STOP and wake the worker
+  first (so callbacks sleeping in schedule_timeout() wake up immediately),
+  then briefly lock and unlock exit_mutex. This waits for any in-flight
+  vtsk->fn() or handle_sigkill() to finish without blocking on a worker
+  trapped in get_signal().
 
-    if (task_current_donor(rq, p))
-        proxy_reset_donor(rq); /* Do proxy_clear_curr_donor() within */
+When the cgroup is later thawed or the process receives SIGCONT/SIGKILL,
+the worker leaves get_signal(), sees VHOST_TASK_FLAGS_STOP, skips
+vtsk->fn() and handle_sigkill(), drops its reference, and exits cleanly.
 
-    if (task_cpu(p) == p->wake_cpu && !rt_or_dl_task(p))
-        return false;
+Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
+Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
+Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+---
+Tested with the syzbot cgroup v1 reproducer, custom cgroup v2 and SIGSTOP
+reproducers, and a 100-iteration race loop under KASAN and Lockdep with no
+warnings or leaked worker threads.
 
-    clear_task_blocked_on(p, NULL);
-    block_task(rq, p, TASK_WAKING, 0);
-}
+This is one of my first kernel patches, so any feedback on the approach
+(especially regarding exit_mutex in vhost_task_fn's loop) is very welcome
 
-> I'll give that a shot here.
-> 
-> I'm wondering if a if (!sched_proxy_exec()) return; shortcut at the
-> top might be nice too since we may not want to trip up the rt/dl task
-> case and do all the work, but I know Peter wasn't happy with that
-> being sprinkled around.
+ kernel/vhost_task.c | 40 +++++++++++++++++++++++++---------------
+ 1 file changed, 25 insertions(+), 15 deletions(-)
 
-Ack! That makes sense given the rt_or_dl_task() condition.
-
+diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
+index 3717885a5..56b908046 100644
+--- a/kernel/vhost_task.c
++++ b/kernel/vhost_task.c
+@@ -3,7 +3,7 @@
+  * Copyright (C) 2021 Oracle Corporation
+  */
+ #include <linux/slab.h>
+-#include <linux/completion.h>
++#include <linux/refcount.h>
+ #include <linux/sched/task.h>
+ #include <linux/sched/vhost_task.h>
+ #include <linux/sched/signal.h>
+@@ -17,13 +17,21 @@ struct vhost_task {
+ 	bool (*fn)(void *data);
+ 	void (*handle_sigkill)(void *data);
+ 	void *data;
+-	struct completion exited;
++	refcount_t refcnt;
+ 	unsigned long flags;
+ 	struct task_struct *task;
+-	/* serialize SIGKILL and vhost_task_stop calls */
++	/* serialize fn, SIGKILL, and vhost_task_stop calls */
+ 	struct mutex exit_mutex;
+ };
+ 
++static void vhost_task_put(struct vhost_task *vtsk)
++{
++	if (refcount_dec_and_test(&vtsk->refcnt)) {
++		put_task_struct(vtsk->task);
++		kfree(vtsk);
++	}
++}
++
+ static int vhost_task_fn(void *data)
+ {
+ 	struct vhost_task *vtsk = data;
+@@ -38,15 +46,19 @@ static int vhost_task_fn(void *data)
+ 				break;
+ 		}
+ 
++		mutex_lock(&vtsk->exit_mutex);
+ 		/* mb paired w/ vhost_task_stop */
+ 		set_current_state(TASK_INTERRUPTIBLE);
+ 
+ 		if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
+ 			__set_current_state(TASK_RUNNING);
++			mutex_unlock(&vtsk->exit_mutex);
+ 			break;
+ 		}
+ 
+ 		did_work = vtsk->fn(vtsk->data);
++		mutex_unlock(&vtsk->exit_mutex);
++
+ 		if (!did_work)
+ 			schedule();
+ 	}
+@@ -62,8 +74,8 @@ static int vhost_task_fn(void *data)
+ 		vtsk->handle_sigkill(vtsk->data);
+ 	}
+ 	mutex_unlock(&vtsk->exit_mutex);
+-	complete(&vtsk->exited);
+ 
++	vhost_task_put(vtsk);
+ 	do_exit(0);
+ }
+ 
+@@ -88,20 +100,18 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
+  */
+ void vhost_task_stop(struct vhost_task *vtsk)
+ {
+-	mutex_lock(&vtsk->exit_mutex);
+-	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
+-		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++	set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
++	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags))
+ 		vhost_task_wake(vtsk);
+-	}
+-	mutex_unlock(&vtsk->exit_mutex);
+ 
+ 	/*
+-	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
+-	 * freeing it below.
++	 * Wait for any in-flight vtsk->fn() or handle_sigkill() to finish
++	 * before returning so callers can safely free vtsk->data.
+ 	 */
+-	wait_for_completion(&vtsk->exited);
+-	put_task_struct(vtsk->task);
+-	kfree(vtsk);
++	mutex_lock(&vtsk->exit_mutex);
++	mutex_unlock(&vtsk->exit_mutex);
++
++	vhost_task_put(vtsk);
+ }
+ EXPORT_SYMBOL_GPL(vhost_task_stop);
+ 
+@@ -134,7 +144,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
+ 	vtsk = kzalloc_obj(*vtsk);
+ 	if (!vtsk)
+ 		return ERR_PTR(-ENOMEM);
+-	init_completion(&vtsk->exited);
++	refcount_set(&vtsk->refcnt, 2);
+ 	mutex_init(&vtsk->exit_mutex);
+ 	vtsk->data = arg;
+ 	vtsk->fn = fn;
 -- 
-Thanks and Regards,
-Prateek
+2.56.1
 
