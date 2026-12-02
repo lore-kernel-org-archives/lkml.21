@@ -1,60 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221098;
-	b=guSUvi53lG3vRqVKKsHtDxtO9s9qJe3r3Xno0k+/dDY03yvjUVTsZOCV5oonOM3Buhra
-	 cbbduAfs5ylszUagoB7wYd7A1WidSiN9DJrK4JAz0bgyg9e7rVMZNq3AZoGwpd+9rXFVP
-	 favwQBCXv8Vvm1rF8oTr/NN6hV1sebOPSoR7b/UPeMY55vsEHs39sfmemzqur/sS6w+rN
-	 EsSILySK5deRudd+wIZ5SxJBdH7zIans51oYoUAsqrmfN85CQbE/pWEwoO0hLHTIqEweN
-	 77OPXzeBwSNOjVnh1XVzOaWaCaiw8GhiIXpVUG9UJ9UbnnAC0+IaF7u5zZiLbxGZkMw==
+	t=1796221099;
+	b=i10knkBZJkU2BSGa8E9xcBMHT3TfLa0AmQGCaVi+ug3TsoegLJYi4uaxuKtQtGpozzi+
+	 VjmvEfh7sIe3BYXzRsjf9gt3NgMby07WhG9sESQKLZTCq05+Q0GYzNwOjIf08fVozntwN
+	 5OQioMN8IxyWMTN2rYYOyyWBBVNAeij8lkGjq87T+PeaMWafIEqonOk5yBfTphQD1xUCy
+	 U2CliPT9lXUGWhPwSCuC41QxFCbWfasWahfYNubLNDYsY6KfOzhE+WxB3ptDW8j5Qp2dL
+	 k6ucxgcWDAHtacY9MufmFtEhtkPRKQLGEhje1FU1VKLJmanLq4CSLj8zkBKGSqtlrMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221098;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=8xKtRs6j6pKnn9za5KaVL5L8MnigKmbEXKwMjmx0/Is=;
-	b=zaSG1+EYqRVYQEsqamH8nfKUapqINnk84rAREjGno2EiJds3VM7aDZk2FSWcxcVzJHKO
-	 SxycEwDQwKPake4auuYUFZkfLFHwgHZeF34vY/ozrySpAJjYprI9pPBlLHpCGYLqr3PS4
-	 AiJDkUsC+yyYbIfSiM6Ri2a9OMpz87ufRKDz2WRWWjaYI15LqznIZE/25EkVl/9wP7txL
-	 VTRTuvJgrXOryCJ0+jZKXdO6o3i8e7AmC4huMG4Aiu/4MxiJTIU5hz6ks+VSCp9LFjqKV
-	 TAXYsII1IAXPVMNtMl85bN5ZP4VZOtJ8P638UCulPrHTabybIXGY9kJUWcZPHBgpJaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221099;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=YOdKdFkliUb+r9PHHOHWcpFmnZmd3EftvXaWw3QGlw0=;
+	b=iOhzatVDD1hOabxfVmDQDsuHMXAH7SxA+On7+h+xdf/5DHpvQ/yO0Hd5+Rp0xC4eu28o
+	 trPcfePrI9O1Qumr3E/fxclv/K4m4dv9aiRbpvCNZNuujGH5+epRYvWABQzuBvGTqbvcV
+	 DN6YGwpJX88EZ6emanqlaNTCng7hE9n4fjpizJ+NA3/yQYu4IIKkSEXyTphCU7EXUrlUL
+	 xvPVKOTk5ZzqTlnXqu+uF3G7J4AFAWwTDwX5sZF+Rg7vlUja3Fre/PS6yYaZ6llimAlcL
+	 xCrfJDqos9aM7o8gPBWMCmne6rz9/+VJM3aIyLBtME+t3kgjUdZUW/aTnzAqbDwjEMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=BNnDKyp5;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpbRdGtV;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C18AB606A31A;
-	Wed,  2 Dec 2026 14:18:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C18AB606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE4B606A32D;
+	Wed,  2 Dec 2026 14:18:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=BNnDKyp5
-Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 3D5861A0343;
-	Wed,  2 Dec 2026 14:18:15 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id B33A832;
-	Wed,  2 Dec 2026 14:18:12 +0000 (UTC)
-Date: Wed, 2 Dec 2026 09:18:11 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Yifan Feng <evanfengff@gmail.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Peter Zijlstra
- <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin"
- <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/unwind: Recover the fgraph return address behind
- a rethook
-Message-ID: <20261202091811.47c419ff@gandalf.local.home>
-In-Reply-To: <20261202001852.71375-1-evanfengff@gmail.com>
-References: <20261202001852.71375-1-evanfengff@gmail.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kpbRdGtV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E8B611F0089C;
+	Wed,  2 Dec 2026 14:18:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796221098;
+	bh=YOdKdFkliUb+r9PHHOHWcpFmnZmd3EftvXaWw3QGlw0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=kpbRdGtV0NVhNEYTgu527Rg+kFTE4alkRN5LO9aBhSX5ZhU6gUaCCntRVBMtSLKGF
+	 2ETNw4nZ0XFaJ2B+vo5ChO5gMqqEWTZNUM9uAuo7PEi99dKkLHM3+vTyekhqk7TTTH
+	 H10hmjJJXs8YJoLMJTvEaXGvzK9iFPkktmkVASMUCCnAfrx5ud9thS3vorFWbagCz8
+	 A2aHE6+FimS+cecSpy/slUXaQGOnj6KddVJWgSiTSQztcB/qSahE3P3Pt9SHBpiS/+
+	 BgCKx7hdhqYSU0mEVduFdEFA6wGOWpjulTTT0gG3HzOVMDRvvRkK4n+iABu85DScgw
+	 9K3Akqr87cstg==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>
+Cc: Tudor Ambarus <tudor.ambarus@linaro.org>, 
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com, 
+ linux-kernel@vger.kernel.org, mfd@lists.linux.dev
+In-Reply-To: <20261124-max77759-dma-mask-v2-1-19a5db3c7a28@linaro.org>
+References: <20261124-max77759-dma-mask-v2-1-19a5db3c7a28@linaro.org>
+Subject: Re: (subset) [PATCH v2] mfd: max77759: Set zero DMA mask
+Message-Id: <179622109525.66185.4769534831044326876.b4-ty@b4>
+Date: Wed, 02 Dec 2026 14:18:15 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,91 +60,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Stat-Signature: bm9boy8w3wsbfpakbj5sgs8mc5yjzkwc
-X-Rspamd-Server: rspamout05
-X-Rspamd-Queue-Id: B33A832
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/g9/QTwxJMFISENR1oqF/CjyY6WTJqalI=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8xKtRs6j6pKnn9za5KaVL5L8MnigKmbEXKwMjmx0/Is=; b=BNnDKyp5c9Smlmp6+opR/89/lo1ob7rOXvHrb8KfloAN4AQVEZdU8AMwYo6wq0wXiV/fiIAiCm/xZ8DK+9Mlt5wuZ5tCYhze2vbbH1W+qOWhE5ApmLpRW4+wJn5VjNZFXXak+89bc2coAIsBHrVdg2Y8NZAFFOGUzfJvTTleC7Q=
-X-HE-Tag: 1796221092-487466
-X-HE-Meta: U2FsdGVkX1+wcIQDPjyu0nisAuNyMeZjxfcVsT8U9cHed1TOMgRHShPATfPpRilkCnIZ1F0CJG1tNwYxjilN+wcBOBzGUDTNr8i2EMVhKW8qn/U6dbXa6jTvwE9B19YkqrGgsYeB3ev9vTLxcxuvzqNzr3nlOcvz5cDUM4tkcbD/ZA6MWtN16YIb5AQqoTSz6OqQBXW2E7ww7r2xArmtXMMF8uKz6Eygk0RWhkrMmNdfbCz05hNu/09CPNu4HVgSfLTVYSnleM+p3wgPtRAylewa52HE8NaWYVdnVDEiAf5uV53VdS4wUPgRN+DfVT9mdftYKEvB24QKL9A1GsrdB+YK8fGlGxNPlIr6StGy0+KaTB/H/W+il9bY66lgv1zZ+E/Me8i0SmcEBukVTkM0EQUKLl5tX/Kb09kdBBm/rN0=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Tue,  1 Dec 2026 16:18:52 -0800
-Yifan Feng <evanfengff@gmail.com> wrote:
+On Tue, 24 Nov 2026 06:12:06 +0000, André Draszik wrote:
+> During probe of the DT-backed MFD child devices,
+> platform_dma_configure() calls of_dma_configure() with force_dma=true.
+> Since the parent I2C client device leaves dma_mask as NULL, both
+> DT-backed children trigger warnings in the kernel log:
+> 
+>     platform max77759-gpio.0.auto: DMA mask not set
+>     platform max77759-nvmem.2.auto: DMA mask not set
+> 
+> [...]
 
-> unwind_recover_ret_addr() asks ftrace_graph_ret_addr() and then
-> unwind_recover_rethook() for the original return address. That works
-> when the function graph tracer hooks the return of a function after a
-> kretprobe did: the stack has return_to_handler(), the shadow stack of
-> fgraph has arch_rethook_trampoline() and the rethook node has the
-> original address.
-> 
-> When the kretprobe hooks the return last, the stack has
-> arch_rethook_trampoline() and the rethook node has return_to_handler().
-> Nothing translates that address, so the stack trace ends there:
-> 
->   => rw_verify_area
->   => vfs_read
->   => return_to_handler  
-> 
-> This happens when the kretprobe is registered before the function_graph
-> tracer or an fprobe exit handler is enabled for the same function. It
-> also happens in the other order when the function is reached by a tail
-> call from a traced function, like ksys_read(): the rethook node then
-> has the return_to_handler() of the caller.
-> 
-> Translate the address found in the rethook node with
-> ftrace_graph_ret_addr(), and repeat, at most 10 times, while that
-> gives the rethook trampoline again. Do it in unwind_recover_rethook(),
-> so that the unwinding from pt_regs gets it, too.
-> 
-> Fixes: 19138af1bd88 ("x86/unwind: Recover kretprobe trampoline entry")
-> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+Applied, thanks!
 
-Reviewed-by: Steven Rostedt <rostedt@goodmis.org>
+[1/1] mfd: max77759: Set zero DMA mask
+      https://git.kernel.org/lee/mfd/c/93360adf2793
 
-This should go via the x86 tree.
-
-Thanks,
-
--- Steve
-
-> ---
-> v2: the loop stops after 10 rounds, as asked by Steven Rostedt.
-> v1: https://lore.kernel.org/r/20261125210905.33319-1-evanfengff@gmail.com
-> 
-> QEMU: function_graph, fprobe exit and kretprobes on vfs_read()/ksys_read() in 6 orders, stacktrace trigger in rw_verify_area(): complete in 0 of 6 before, 6 of 6 after. kprobes kunit and ftrace selftests (kprobe, dynevent, ftrace) give the same results.
-> Found and written with the help of an AI coding assistant.
-> 
->  arch/x86/include/asm/unwind.h | 12 ++++++++++--
->  1 file changed, 10 insertions(+), 2 deletions(-)
-> 
-> diff --git a/arch/x86/include/asm/unwind.h b/arch/x86/include/asm/unwind.h
-> index 7cede4dc21f0..b12e1556085c 100644
-> --- a/arch/x86/include/asm/unwind.h
-> +++ b/arch/x86/include/asm/unwind.h
-> @@ -108,9 +108,17 @@ unsigned long unwind_recover_rethook(struct unwind_state *state,
->  				     unsigned long addr, unsigned long *addr_p)
->  {
->  #ifdef CONFIG_RETHOOK
-> -	if (is_rethook_trampoline(addr))
-> -		return rethook_find_ret_addr(state->task, (unsigned long)addr_p,
-> +	/*
-> +	 * The rethook and the hook of ftrace_graph can sit on top of each
-> +	 * other in any order, and more than once after a tail call. Stop
-> +	 * after 10 rounds in case a lookup keeps giving the trampoline.
-> +	 */
-> +	for (int i = 0; i < 10 && is_rethook_trampoline(addr); i++) {
-> +		addr = rethook_find_ret_addr(state->task, (unsigned long)addr_p,
->  					     &state->kr_cur);
-> +		addr = ftrace_graph_ret_addr(state->task, &state->graph_idx,
-> +					     addr, addr_p);
-> +	}
->  #endif
->  	return addr;
->  }
-> 
-> base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+--
+Lee Jones [李琼斯]
 
