@@ -1,100 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229349;
-	b=0qsWsN+hVairNgdm954e8f/M/a2OYdVqtZ4XpwMK3TJBG7kp7IZb7Z++W4icQu5Kn8zS
-	 t6HuLm9SCKKTFX/3j2hODcNYXg/uRYkDF3qSrJwEF0/xLEu5jJDIHpIR56MVOvthZNJgq
-	 WPPPvdPsChBv+FDvbxI4DL5NOQP4NSWiqtJT06jLbqQmVQPRkC7/umwCh+mBk4Tq5Ngki
-	 E1bO/Wv/PReZRlQ9/hIayirmJE1/DTzxFpMNorPr/4guHd4CxKzj8qUsvF9KDuxsNtUVS
-	 umHqHJKlKYgtzgRoUBTTsHC+UuIdwXEdw2HKYMxhRwSpww+GPYwCw0NWMjXliXa9tgg==
+	t=1796229391;
+	b=5SHRnoUi3FlInp6QBr7uFYdtOozsjORVXbYEAcsXrJ52+lfWmUH+k0/7BeBerDEqcnkM
+	 lHbjnYZf+APLINWduo+mEmtfGIw7AebLHXY6g9smSEMeyUDnV12VbiZIN3XESj1BO2okc
+	 NSlFqe9pRM/U/awmWWBfol0zhbTTOceX2hqz/hq2JKigjdfMdieRMs2kcNOVt732uq4UR
+	 9MeeMmakDWljgr46zPwjYLSvDoZxxUacwyFNEgw5WLR+pj+d/8wQkAy3NxHWQOOQXhFbz
+	 uUHsW9aUzStHsHr4EBRnpvHeau2vDaO/JWIVUzJlsgbUkK9dSOnx5M7bV/N0kTN3PNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229349;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=L4bkTcP+py0CVeLVYis8v3rlgolqfuTD9dq3uagN4TY=;
-	b=BTHPENrPTk0OpYjCRK3MwXfGwHvX+zMuMBNjUhDYSwWo9w3hTp2f10TdntKid2vVcwN1
-	 NDo4BLwQy2xw9AML2MzomaMEGuEBHaFSLy3/WxWqAZZQ1LNlTsZPukw/rIpplbm0KmqQ+
-	 stsvaVelbU5oOnQwVlOF0BJbyVuZUa67Lv5lanDipjw5OQQxqiGh/TvH9iRJ27vt6kXkj
-	 ZRn9QBuFjkWwrQLCdrZNSMuxkV9SUj8sesY1lhpAZQWEoDAfqfHoBzDoOUaCH53B4XeB9
-	 HSLetwEckI/SrQdz0R7L0AzWZ6xDqB6Mx9An31sO8tvhvXZD/c8LCNC8mKTDk/0iQfA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229391;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=eiDebSGHAKsvlxHMiK+GPTMLAqnrFUMJFOq212edF2A=;
+	b=vbTLISz5ZiSCscR/36tKnUldTo+iGASIeVdOg7mlcZqul0D2LJtabBFAb5wzxM6t4Yws
+	 yc4T4cqeL9WREihNv4E4/Gvmm9Msl2ZFH4YJMSb+BJjBIJwG3buMclmKO/nEKR5lnibQc
+	 RvBi+7MCYVEpMqgNNa4rV6XJ0pvf/oWjYMnrCmbYTo0Oa4xN0A85APKN5/Q4vMI3EqyJe
+	 FOEgugsEIu+aQYFtJGBzc/oc6uTtsMMw3ziV1ZyW5mElz/e3ym/IBvs+GSBfIVNy1yc5k
+	 t1NjGqMApwgcfyCMVphAirp/JpuVqviZS10kZHle8cTCW3Em6+2AzfcoLYMLUyNfT6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wop2NZyB;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D442D606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:35:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D442D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOWDx7ld;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BED72606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:36:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BED72606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wop2NZyB
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-386a2dc17adso1374922eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:35:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229348; x=1796834148; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=L4bkTcP+py0CVeLVYis8v3rlgolqfuTD9dq3uagN4TY=;
-        b=Wop2NZyBdXVIrrKqjBmMs9tpniS00ZAWOPPOf7UF9n2pqUu2NbxKLwjpYcQjpW3VCj
-         bLbwAl9Rh2rCCer5GhqCPMDWpn6j9/ddx4w7HkTeuldzQcEUiaGWFiVfTVnW08FZcQLi
-         iRsCfu+XEWIksk40Id2HAOK//pQJR2HSsXBicZGdDY+4Gm61HqMWOhtlv+WD1SjMAPiA
-         C4kkZ79mwI5HyqObQdV1UZPdh8GSrU9pwhHRubn3B+CPFHi09qqvHEKHuym7M0QgtKIl
-         r3KTJTQX7pPd4mWujmhs0hkx0oI1WO1k4mpma+31NjLHLLeAjXOW/fQK+BKwW2nKuztC
-         JSFg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229348; x=1796834148;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=L4bkTcP+py0CVeLVYis8v3rlgolqfuTD9dq3uagN4TY=;
-        b=EjLHBG38wXbAtZfG4OwUWdeipHBSbVYF1H6KX7ytMvKi3XzbpXNjqx7qduEp9E0yji
-         sHGwjxL/jgIcRWzBjSHMVghsxZIJ87KJ2xhFFt9Jtaiva5jg29tJNMb06F9FrFg/U+Ri
-         LrLhU8mi73wWQIvA6ZC7u7E7dlaxRyY9bQdaLvD8UTvD82MGq/0O/f9yKh+ZL6AORlMz
-         Zm36dW1WsNy4m951Lb8U1AdowOZo9mVyP6LF3IBSdsHDsPTexMDTwbgGSkOf7ke1Eba/
-         E5KuNtPaa7+FioiWzm+ZqYZl25p4SoGgNhxBbVfk8YBCVM3uv33/0QQHqUegXi23SOeL
-         mc5w==
-X-Forwarded-Encrypted: i=1; AL+hErG5ff+5R9DUHoczdvHaslwyK4yvFv0bI3TluteN8OZnZNdrHrfTpOvV+wQEuiOToBm0/dCsW0QSe7KgznQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z91s9L2NjKUNMjNq4HZUZRlwqGRvonspE3jtGPeJdUVUsgJouoZ
-	VsijYRSYzShslaSidkLHebMmT73W89E0Eic71tSmpmIgfqJs613d0Sp5
-X-Gm-Gg: AZFdTZflB8OCO9Xv/3iUrFNmbVOqwNAc5JGJgeLieYg1NiSXmoZp9V2/BeKQbOM6/Pu
-	X4rnkZMXJVK5DFSXkU3whn6oOsgcvyHE8Vduz7yRQ3gS5rYcKuQdzNpASA4JRHodvmI4OAd5PBB
-	2vAacXwVCnKvrTM0cdoi+GMlDGtZyrRT31f9riAiYVbjf4nY60IwiDrb1NuJpMXiJUftITXWqPL
-	4kX/uH+MSXq5s1QoP7EXa2Ju5CYnxkiWO3nyT9G5t4Qsd4ZAZmOcS6ewyalOD0aX8oJrtrgOiW2
-	addgVGZb+lGlbhCGEdYhNs7jspXSKFKjULT63cub6Vlbqw9Bw6FTj6WDdQmfCgp4MFmAa2tFHc2
-	2l9a3mR1vv2/Pd423s8DIsXaqmzJB63AsQNPYhBSUNq83YdEJL//+LQpn3nvQtg1jdviPtwFDJG
-	2dfy+cdEmcizFiHUlfPe59bxSkhl3YE9/WVYHZkgcD36Hdrn0odUT0OOhmBxuuWUYoHPNRYQZxB
-	GhVA/06046kEppkmiwPq7qZ/hIxb+Kvob9VJacPC4DESsmGne2PLho8weeQ9P8Kv/RJwyc7cVMQ
-	i1yFHhLuv+Aq20Xs7iqfAOy1UzMZuhu8/nveQqNppJQ1IGpH7aZmfOysF0rZcqiA5xUyz72xrAq
-	qcBoe4TurPRZbp9YSY4Hd/XAcu44HY9MJhAsnG9awJ2OIxTUjEzWKU9PrKX6r/uM+M3Gu0p59V2
-	HexvO0FQijyccvi4ytV35NMEZERRTMakIS+tHA2wCr9B25YjPKiOame/hwG4c6qrn41OMMkDe6G
-	w==
-X-Received: by 2002:a05:7300:1c24:b0:384:a0cb:a6d0 with SMTP id 5a478bee46e88-3856de58f7fmr66022324eec.1.1796229347599;
-        Wed, 02 Dec 2026 08:35:47 -0800 (PST)
-Received: from cachyos-aura ([2409:40f3:1401:f75f:3f:38d6:378a:6978])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386f676c3ccsm43206725eec.12.2026.12.02.08.35.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 08:35:47 -0800 (PST)
-From: Navon John Lukose <navonjohnlukose@gmail.com>
-To: Noemi Calonego <noemicalonego@live.com>
-Cc: Nika Krasnova <nika@nikableh.moe>,
-	Bjorn Helgaas <helgaas@kernel.org>,
-	Emmanuel Grumbach <emmanuel.grumbach@intel.com>,
-	Mark Pearson <mpearson-lenovo@squebb.ca>,
-	linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] x86/PCI: Disable D3cold on Intel BE200 Wi-Fi on Lenovo IdeaPad Pro 5 14IAH10
-Date: Wed,  2 Dec 2026 22:05:38 +0530
-Message-ID: <20261202163538.56084-1-navonjohnlukose@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <DB9P251MB0572F7DD585DF4DF3D842F53C14C2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM>
-References: <20260722021321.68902-1-nika@nikableh.moe> <20261025145044.22228-1-navonjohnlukose@gmail.com> <DB9P251MB0572E2870CA997B8016F0E8DC14D2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM> <20261202060745.1395600-1-navonjohnlukose@gmail.com>  <DB9P251MB0572902832C0C070892362D3C14C2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM> <20261202145602.33664-1-navonjohnlukose@gmail.com> <DB9P251MB0572F7DD585DF4DF3D842F53C14C2@DB9P251MB0572.EURP251.PROD.OUTLOOK.COM>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SOWDx7ld
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 696C71570;
+	Wed,  2 Dec 2026 08:36:27 -0800 (PST)
+Received: from [10.2.212.23] (e121345-lin.cambridge.arm.com [10.2.212.23])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 630753F86F;
+	Wed,  2 Dec 2026 08:36:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796229390; bh=LiW8bo2/+55ee6MWe8FJAJ2BUw/T6+8p2EKy9aqbxN0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=SOWDx7ld8sP0dwBfqalC9zwix19avb18cmolIjtRCLoQXKuDiCNF8kRhsBLAK6o86
+	 bhex8H5QP15UIfcGthLmSSNSNDa6ETu/Gbn/H6fa+LP3e6GI493geifcZu/RCKgbJr
+	 LOYMpIW1qcRrllqnDGciWkOYP6hhXVHX/FzTHoHk=
+Message-ID: <38e90198-68c0-4cb3-959b-4f4c7759a18d@arm.com>
+Date: Wed, 2 Dec 2026 16:36:27 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,12 +53,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] iommu/dma: Skip iova_to_phys() on unmap when unneeded
+To: Joe Damato <joe@dama.to>, "Joerg Roedel (AMD)" <joro@8bytes.org>,
+ Will Deacon <will@kernel.org>
+Cc: iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+References: <20261202153325.2819538-1-joe@dama.to>
+From: Robin Murphy <robin.murphy@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261202153325.2819538-1-joe@dama.to>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, 2 Dec 2026 15:00:14 +0000, Noemi Calonego wrote:
-> Would you be willing to review my SSDT diff to check whether the
-> implementation is correct and whether you see any potential issues?
+On 02/12/2026 3:33 pm, Joe Damato wrote:
+> iommu_dma_unmap_phys() looks up the physical address of every mapping
+> with iommu_iova_to_phys() before unmapping it.
+> 
+> This is unneeded for a coherent device that does not use a swiotlb.
+> Skipping this saves a page table walk.
+> 
+> iommu_dma_sync_single_for_cpu() already skips the walk for these
+> devices, so do the same in iommu_dma_unmap_phys().
+> 
+> For these devices the WARN_ON(!phys) is no longer reached, so unmapping
+> an IOVA that is not mapped no longer warns there. CONFIG_DMA_API_DEBUG
+> still catches this class of driver bug.
 
-Sure, send it over and I'll take a look later.
+Thanks Joe!
 
-Navon
+Acked-by: Robin Murphy <robin.murphy@arm.com>
+
+Although now I've made the mistake of remembering we have the 
+higher-level dma_dev_need_sync() thing as well, and starting to wonder 
+how much that now might effectively cover these conditions both here and 
+for iommu_dma_sync_single*()...
+
+> Signed-off-by: Joe Damato <joe@dama.to>
+> ---
+> v2:
+>    - Squash into one patch and drop the helper; open-code the condition
+>      as Robin suggested.
+>    - Rebase on iommu/core.
+> 
+> v1: https://lore.kernel.org/20261106175745.3362057-1-joe@dama.to/
+> 
+> Measured on prod hosts serving TX heavy network traffic, which unmaps TX
+> buffers on completion:
+> 
+>    - Intel Xeon Gold 6138 (Skylake), VT-d: iova_to_phys() on unmap was
+>      119-143 ns per TX packet (~0.5% of busy CPU) before, 0 after.
+>    - AMD EPYC 9334 (Genoa), AMD IOMMU: ~10 ns per TX packet (~0.1% of busy
+>      CPU) before, 0 after.
+> 
+>   drivers/iommu/dma-iommu.c | 3 ++-
+>   1 file changed, 2 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 7c5abb77f4d6..80448fe533bf 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -1256,7 +1256,8 @@ void iommu_dma_unmap_phys(struct device *dev, dma_addr_t dma_handle,
+>   {
+>   	phys_addr_t phys;
+>   
+> -	if (attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) {
+> +	if ((attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) ||
+> +	    (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))) {
+>   		__iommu_dma_unmap(dev, dma_handle, size);
+>   		return;
+>   	}
+> 
+> base-commit: a0aa8306adbb522f3f2a26393cc1e12a1836f084
+
