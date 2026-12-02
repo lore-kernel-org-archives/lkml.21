@@ -1,60 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796234810;
-	b=C6iaQKUpFiDywgyVOJSw303HH0wstCUWXJ5zVwzXour38rO0rGYME6XZShsbvywjk7pC
-	 rjsmHaiXIMn9UR8RNBAlKbYVTMc6ImNBLZcqmyPJq/A8OrMFl27vFdmLGGeJdXG2quIt9
-	 ZJZcX058x3A30CAK3kazKHssopkDacuxRjuPZFbYH2kL1UZHuxRqLhCYHJPIBLO6h9QHr
-	 pl+4g+gxiRBNxbT3C6AV5jQLnOohF85Wc+onL3z+GSTx3aJ7dGmhlfAGUSmM+2APFrpPm
-	 lusCjCu3K4AY+CnNDoG4Udx/NIumKKGG/M0v5wEyw2lGPtBJtuFD4r4wPuHskptdMew==
+	t=1796234825;
+	b=eKXmhZZ2wyjQH0uOeyW8Aj2pORYp4G1jBdXnHW1wzxVcUyqcS9EejV9rcLqZG/j3f0V2
+	 6dVxhDKmPs2h33RbyLN0X0Q1YNTL5HOhWUhxNzJ49QwdI3wCmuBlrMJGOAjBdbbOby3UX
+	 qtVUip9cPe+A3V5divxc0hs/O7oAUXToM94PA2GjEwpYYe5jKNGyx5yEyRCjYJEoboLVr
+	 phrh26RLe+qiQkhaJP8lxVXwRKd15wLooxz2VnX3k9CmyKmLnLGW3/hsslZFO/UFmNNJn
+	 PlOCVO7edQaJS5epowZgMx/rMD5B8NCe1Dujx+DTWSa1lEGwEjThD+OYJ7Q4A9uKFPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234810;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=yHrhZbqZJM8R8TbJYWI+YDAqFmuxFBj5Vw3RfMD8oyw=;
-	b=n2bDY846vdPYNAu7R+6dSm9kMBQ3A5WIS3U40pKekVQXMvt6aiEjWsN6C71hJ0i7ZglX
-	 k2ixfe7AgahvciWgdyK1oxacn+rHQZ/bvvaM/3T1fwpzOOwvemMZcEqc+gZb/c5qN8z+B
-	 RDcjp9YXhi6xX9Lq3kPpxSUdOdiRvunRDQeLQXDGSR/J2sC/fcIQErDjM2uslgCIJsCWN
-	 ecOhKfMGHa9QZArk2QcYT14YeDcPR31qQvMUMtDPvtSXyso9e7CSZ8CfymZ1m7V1D76no
-	 wLQWlAXnEMyt2l1hxAdFyFhTxVYRS9XZyU1o14w6N/0fvDuUVCmoU52IVVMNv3nx+JQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234825;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=YG8cXQXXXnNo0CZAgT/X2LIWHghAQ+09vBkCYtmQNVo=;
+	b=RE5GjuZmv10J8XnN3zAlZzFCuC4ZM0qC704GGdu7GoYpX9/2k0cUQsrPkZKerq59tFX7
+	 IyDdboDd4w9D7NfeB155eL4t505zKk7rbmpQM434XOKVfVnkFOKT2KMO1oarI97P3XEsr
+	 lRDqk4Sp9Ms2JrOMik8qDj8JBVqgWRh3/egG/0aiEDICNSLSc/JlYwqdXGyn6LyGjzk7e
+	 /IGZ3M3dhRSa8pdG9Q0+ypDIeievWrTFDsub5xhx7mw2Krf9Arhi7Bxe9XKpwtlECXv1p
+	 682lOOnvfHoyF7+zgPH8vAvUaX63PQgu+PBg3wPJ9QXIHQd+fuKd5FTTNXK/H+Q5mFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="kM3f/QkZ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="obm/KIQE";
+	arc=none smtp.remote-ip=209.85.167.199
+Received: from mail-oi1-f199.google.com (mail-oi1-f199.google.com [209.85.167.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C400606A68A;
-	Wed,  2 Dec 2026 18:06:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C11A606A697
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:07:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C11A606A697
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kM3f/QkZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FDAB1F00899;
-	Wed,  2 Dec 2026 18:06:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796234809;
-	bh=yHrhZbqZJM8R8TbJYWI+YDAqFmuxFBj5Vw3RfMD8oyw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kM3f/QkZMsNMt5gkHBE1QZiltY5EfmeP+dtGyJbEDv5fooTwNj+uuyoeHKwDC5lm5
-	 YUOc0WP2GIQSfG+u0sHoS72aIBvMqCX5K5q4G/llv4SCoWp872IlyotK1W05RPwwH7
-	 iydzA9C5GmXpsgMVlDg4Gv74mbUWRR/aiIlUhxoKJtMq1rZ0AGSANHlqdxB5hFsGst
-	 gsU/BVJ+sBdnIOghzhKYKUworw0OspJyyztx3qd6Mf+sNVUMjIwytzTegRrreUFqvd
-	 5NR+LyVOKeJ0CfbvKJKtY8KAOF2wcUHMKc2+hBtaCJxsn0YXom/2pxAW/z8eFQTaOR
-	 6F3LL+AMKvdTA==
-Date: Wed, 2 Dec 2026 18:06:45 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Arthur Heymans <arthur@aheymans.xyz>
-Cc: linux-wireless@vger.kernel.org,
-	Johannes Berg <johannes@sipsolutions.net>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-	Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
-	Solomon Peachy <pizza@shaftnet.org>,
-	Pablo Mazzini <pmazzini@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH wireless-next v3 07/12] dt-bindings: net: wireless: add
- XRadio XR819
-Message-ID: <20261202-deafening-channel-52fcdd72cb7b@spud>
-References: <20261202103431.3727508-1-arthur@aheymans.xyz>
- <20261202103431.3727508-8-arthur@aheymans.xyz>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=obm/KIQE
+Received: by mail-oi1-f199.google.com with SMTP id 5614622812f47-4ab4f652f9bso8809133b6e.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:07:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796234823; x=1796839623; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=YG8cXQXXXnNo0CZAgT/X2LIWHghAQ+09vBkCYtmQNVo=;
+        b=obm/KIQEJa02dMh5grWkWlsRQ/MUqQnVl5ryKtSjKh+DO2gE7rkGUMQD1vuWHhEYqS
+         6mpPX8HvXlIIyYeUsYWDNSYvBLUxHsBNn1bYGHK/7rxekT3jQRR0fzrFec3dhVSNGlHj
+         bVOhao5oil+sj+SWZLGL7nXlKqR/rZ8zBKGn3GyvBbwOxAHsHE1tTEE/CAhqfrNGCx6t
+         iWqNvlhdYe7Fa0xrNRc3F9HPH7GF+4iDInof3dB1rgKWu0PiCzEyOEh/LygJ9bqlsyRa
+         Ekl8hnumrB6jzXDlgBbOBXH0Vth+LJV7o0iA/oAkD0SccpLwiigBBriRpB6g7cjGamCH
+         C32w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796234823; x=1796839623;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YG8cXQXXXnNo0CZAgT/X2LIWHghAQ+09vBkCYtmQNVo=;
+        b=NEIuurp5W7ZoMfgwa56XfLdp2TR640XSU6YL7mu6A5RW68lb5nPjsW4ibpYqJDS+SS
+         kAVHqED6/PHd1dNc+ZNF8dUkqiwQC07pSF5yW5HkivYWbJYUoTS9S+NJHa0OrmW1f5xH
+         DF4hebwfFbdhZvIqrFYo/2p23f1RZb0Lm4I/JXIMoGXwSzGg4Q85Oaty3GMk4fPvJeIV
+         KtRicmhL64GtwF11j0gDT1WApKaUw8kKyKWVmRUR5zoSivX+ILfS64/wdSEVNJEmhPyG
+         q+u5SraN4ATOVPo5/uXJKTb1Bz1QP78NBEgIRL81VuH16bUNuoCIsxJ+2b/yAjxr5KNS
+         6rgA==
+X-Forwarded-Encrypted: i=1; AL+hErEB18OHxYL4fWOX/Hvs+1gMlhXiFKi3LB7NhKlmb6YHvU1DUpqeuXsLkoFcZfrmbM7xoG8wbjdYdoUhLyo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+YNRdDAMBjyPbtHukj2atXmVNN5XVuAvIiE7s1l/+4iynOJyNY
+	RHx8+GUmtENWzwkkyilDjdNEL+n4oo2Pck2UVCpvEBA/LizLWT130VMLMoN73t4ZjT0gxwUBCXy
+	96qOANirmJA==
+X-Received: from ioo23-n2.prod.google.com ([2002:a05:6602:8657:20b0:9ca:dc6e:2262])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:4f48:b0:573:6ee8:2399
+ with SMTP id 5614622812f47-57a0a211c71mr44021422b6e.19.1796234822791; Wed, 02
+ Dec 2026 10:07:02 -0800 (PST)
+Date: Wed,  2 Dec 2026 10:06:59 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,28 +75,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="POFxXQ/eH9ayg6e+"
-Content-Disposition: inline
-In-Reply-To: <20261202103431.3727508-8-arthur@aheymans.xyz>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202180700.3830233-1-bgardon@google.com>
+Subject: [PATCH bpf] libbpf: fix return value on memory allocation failure
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+	Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Yafang Shao <laoar.shao@gmail.com>, bpf@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ben Gardon <bgardon@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
---POFxXQ/eH9ayg6e+
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+From: Roman Gushchin <roman.gushchin@linux.dev>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+bpf_map__attach_struct_ops() returns -EINVAL instead of -ENOMEM
+on the memory allocation failure. Fix it.
 
---POFxXQ/eH9ayg6e+
-Content-Type: application/pgp-signature; name=signature.asc
+Fixes: 590a00888250 ("bpf: libbpf: Add STRUCT_OPS support")
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
+Acked-by: Yafang Shao <laoar.shao@gmail.com>
+Signed-off-by: Ben Gardon <bgardon@google.com>
+---
+Split out from the BPF OOM series as a standalone fix.
+v3: https://lore.kernel.org/all/20260127024421.494929-4-roman.gushchin@linux.dev/
 
------BEGIN PGP SIGNATURE-----
+ tools/lib/bpf/libbpf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCaxBeNQAKCRB4tDGHoIJi
-0kizAQCQVVhKCaQ04onyfErfBazWhmQERgg0iRNCKa7jCw/cYwEAmIXverrTGGXa
-nZJkNi3bkgvhyaKzzQ3U8Rer6znjfQE=
-=x1Yp
------END PGP SIGNATURE-----
+diff --git a/tools/lib/bpf/libbpf.c b/tools/lib/bpf/libbpf.c
+index fb8a1f07c5b6..e47544c4a0d2 100644
+--- a/tools/lib/bpf/libbpf.c
++++ b/tools/lib/bpf/libbpf.c
+@@ -14724,7 +14724,7 @@ struct bpf_link *bpf_map__attach_struct_ops(const struct bpf_map *map)
+ 
+ 	link = calloc(1, sizeof(*link));
+ 	if (!link)
+-		return libbpf_err_ptr(-EINVAL);
++		return libbpf_err_ptr(-ENOMEM);
+ 
+ 	/* kern_vdata should be prepared during the loading phase. */
+ 	err = bpf_map_update_elem(map->fd, &zero, map->st_ops->kern_vdata, 0);
+-- 
+2.56.1.911.g883d8bcb20-goog
 
---POFxXQ/eH9ayg6e+--
