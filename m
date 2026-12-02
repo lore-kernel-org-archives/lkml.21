@@ -1,64 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.42.104.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796203278;
-	b=HYtwujvC1Io5Oo1pGT+Yc1C370z4DxurSuuI5m1tVLctRsnuLRvDghnjc2fVCr8YS5zj
-	 DJ9qGMrgzyatqZ9Lj4KTx8tHt2XAEfuKWwrvHo5pi2UUO9yUr6ST8EERd7ygbHufVRvqT
-	 WwgemnsZQ78uHLxIV7IUnKfVypneIpur/b6b8VLIEPxTjKETBPXL30w3tmFNSh+YFUAx5
-	 C/qKjg4OAe2XumWSp4u7US78TZo7VXV5DX9fwy0/nInHDYzqm3WW0IwWp8IWl3WW+wHSr
-	 ki951yjFfOKWnjGyH0UhIe7XQOW4N+VyHaW+o8TFE2KJujGULiMDlW2tqmqJsP6pg3g==
+	b=OmK0z3xWOjnVnye6BEV6ahrbOhLhPvJLNYc3I49F28t7Ul3bMwdttNZ5b8JbYsmFRTHC
+	 X5J075DOlAS72tahHYSI9BWzc1hp8Qm+wa6VTxM/O4ZddprC1aYCMmAEFte2c53ks3ciH
+	 OLq2OOA5bHggxFo+nbY/a871v3+uxgfll65vut0n2QD7EhmwmHbi5RT6U1kCdfjB91ZOs
+	 pHXRt161RJJIc89S0A5FAU0vnjuvsbkVChNiqyYuCNBwbtPv1diKA04vTAllOcHocA0F1
+	 EoBlQgDCgxYcPmGS41yH0+epP7GIwvYp5kIFLH5TjuVpu39Gbz9IuCCdAy8pW3sKccg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796203278;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
 	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
 	 X-Source-Args:X-Source-Dir;
-	bh=Vk92AqX6Lg4P1D0IFHpXMmJkKw465Z9599AWUg33YYM=;
-	b=UwHqMGVZcuZVjtH9bs3ren64oPEYPDPzmFTC/WN7f0dFzcIg3J0MKC4jjQZ5wo8NiApX
-	 6oennTQWPi/GaMsuEMuDTOpkKUUAJUB+oOw/xeULtSABCHTk3Q7YhIaMbQy4W89IoDgxx
-	 mnTU83UWYwidTuHD2/vTptOqALWe/GM/6tZTPIfV4nunYSTftNbymTzE9HYrQUTo0KQE0
-	 mKPWehAyhIGMu0rrkcUhXWJyMWCSGZrvICQIurtzJAL7B2JcJmTyITyh3Q/XplWK+Tn4c
-	 HrGCkKCETYU64eqxXBLdGHqwUC2UKo7uTH7ymFBfno3DLCIecXJG6uVQg+c8BEumOjw==
+	bh=UMB8/K97wPn40BrzBEjzIuriVbvqCo85QPUfcS5BYbE=;
+	b=a7Krl4aNliq/e1ylxkDJk84YLmYx4w5obePuW88G/+udw3/aRxVcpP9t3QPni3vGYWwF
+	 l+a3CFUuxHJoJBChRl202dWs7E4ync+tar7bXkJajElRmYpdHcFc8R18UQZqBDt4e3Wy6
+	 RMbCUJ/Ya9vaZ3QgVs5YevjR+5Ojqe1FqXUoPSCG0Wz8FCy7mD0b7YAPpMPOtUYSWQ+OO
+	 AULu4SC4zub9F8qFxTpt8snU37p7bRlERytS4eqfA2MIzimAs0oDjHuAwh/XyCWvJ/jmk
+	 5/ullepAHYKm0N6m6xlcSAuqy7ZMpVYN9v/TDpxOO5pUc3O6nKYcvSUW/hDdUVmv46g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=superkali.me;
 	spf=pass smtp.mailfrom=superkali.me;
-	dkim=pass header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=b82I7ijh;
+	dkim=pass header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=SEuSpzVb;
 	arc=none smtp.remote-ip=92.42.104.18
 Received: from fr5000-r.dnsiaas.com (fr5000-r.dnsiaas.com [92.42.104.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB233606A32F;
-	Wed,  2 Dec 2026 09:21:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EB233606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47FEF606A335;
+	Wed,  2 Dec 2026 09:21:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47FEF606A335
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=superkali.me
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=superkali.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=b82I7ijh
+	dkim=pass (2048-bit key) header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=SEuSpzVb
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=superkali.me; s=default; h=Cc:To:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Message-Id:Date:Subject:From:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID:In-Reply-To:References:List-Id:List-Help:List-Unsubscribe:
+	d=superkali.me; s=default; h=Cc:To:In-Reply-To:References:Message-Id:
+	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
+	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
+	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
 	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=Vk92AqX6Lg4P1D0IFHpXMmJkKw465Z9599AWUg33YYM=; b=b82I7ijhiVXiNg4p/ygtw63KDA
-	wUyDhpjpp2dKIrqRKHTKUNwzDQmFYw633MYSoEh7vUdL6cVq/zwbnk0dQquT/Z7wZj4vbRfLDZhy7
-	Nna9JCoGfNjFYqM8ZNIdiz6Lqb3pcIzx/TgixgbuD3O5z2roQ6Ix7nOlufLMhESKKaEzUpd0hicGx
-	AlbfcP2swmREW0mJBvaRM4LRAzsu6F+pAK3eZFwZcl+vlUZwR1tMO5VDZ/UWL/brnkQ5GeEzQleRu
-	/SUkbUKcPXUxUMqhNDJpH0dcWRCtf/o4P/O77dgESStk//EV12VUxxDj9hIWvpr9eWUvuMdSSdfYt
-	fQZe8YNw==;
+	bh=UMB8/K97wPn40BrzBEjzIuriVbvqCo85QPUfcS5BYbE=; b=SEuSpzVb8Vtd0Tw2ZyiYhpgWpb
+	SZxzIzSIJtlMMfexu59XndAYruOKrYwi8IpvVsZH+X//n/oxD1Yys6qi4kWa9A/7BWpW+A5xoJHDF
+	SBuPSKFY755n0D3Jc7Q13tOrFolXLbybvxsseIJ3VYoQXATwt9NcOO+SIXHoS0/dlphvxoJe6Z/wh
+	Nvkpca4UE8p8zlXTqVUJHc5zrz6hzOCflj5XN1Mr7bP0+lyF/HIsd2fjBIORMHy1yMU+DWrHkGvVh
+	ZKmhB/75CPL88k8alSm7WMNjziHPu15kLA3YtB6VTw7AdGHDv4EOGpLHuduNqCy6DoL7eNckVqU1D
+	qqfjTbpg==;
 Received: from [81.57.40.39] (port=57552 helo=vscode.iliadbox.lan)
 	by fr5000-r.dnsiaas.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
 	(Exim 4.100.2)
 	(envelope-from <hello@superkali.me>)
-	id 1xYgWT-00000001LgX-3MJg;
-	Wed, 02 Dec 2026 10:21:09 +0100
+	id 1xYgWU-00000001LgX-32lL;
+	Wed, 02 Dec 2026 10:21:10 +0100
 From: Daniele Briguglio <hello@superkali.me>
-Subject: [PATCH 0/3] arm64: dts: rockchip: yy3588: LED colors, power domain
- supplies, codec MCLK
-Date: Wed, 02 Dec 2026 10:21:08 +0100
-Message-Id: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
+Date: Wed, 02 Dec 2026 10:21:09 +0100
+Subject: [PATCH 1/3] arm64: dts: rockchip: fix LED colors on yy3588
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,21 +68,20 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAATjD2sC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDQ2MD3cpKY1MLC92UkmLdtMyK1GJdQ0vD1ESjVEszc5NEJaC2gqJUsAR
- QV3QshF9cmpSVmlwCMkepthYATHNYRHQAAAA=
-X-Change-ID: 20261130-yy3588-dts-fixes-191ea2e9674a
+Message-Id: <20261202-yy3588-dts-fixes-v1-1-3a6316af5df3@superkali.me>
+References: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
+In-Reply-To: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
 To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
  Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
 Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
  linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
  Daniele Briguglio <hello@superkali.me>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203268; l=1117;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203268; l=1436;
  i=hello@superkali.me; h=from:subject:message-id;
- bh=U/CGbkY2SzG4HapeSuDhSQgjLVkKIp8qWqfEvquSi2Q=;
- b=88cECAj+4idBV2n78/Grusj4JWrU20yiV7D58BDyIfz7UR0h8OwbwYT1s6gLp1hK+soKP2vlU
- /u0aMI/rq6RCyCKYQlABitbt/54KOAGT7mUbeBK7q56X54fjfqHqew6
+ bh=AKAhjA/Cob1RwLnkon3NwtypuHL+80SGbVPEwp0+TaI=;
+ b=o3rWIVYIov8wnQnWNy4Z21aG2X9QPukhrzbyuWPNjPWDDcigz9S9DeSjv7w77Qkz5x4CYqoHH
+ io6EqarnAi6AR13NSgBuTU/tD6spC3nypajsROtcb8cvqdLvV9nerzx
 X-Developer-Key: i=hello@superkali.me; a=ed25519;
  pk=5tynRWQdL93CDcapJ73FkcCRY2PeBOJOIAoIhRig53U=
 X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
@@ -98,31 +95,42 @@ X-Source:
 X-Source-Args: 
 X-Source-Dir: 
 
-Three changes for the Youyeetoo YY3588 that came up while checking its
-DTS against the schematic and the other RK3588 boards.
+The two user LEDs are a red/green pair. The schematic is misleading
+here: it names the status LED net LED_BLUE, but the fitted part has no
+blue LED, and that label is where the blue color came from. The
+heartbeat LED had no color at all.
 
-Patches 1 and 2 fix the board as added in v7.3. Patch 3 does not depend
-on them and can wait for the next merge window.
+On the board, the heartbeat LED on GPIO1_D7 is red and the status LED
+on GPIO1_D6 is green, so describe them that way. This changes their
+sysfs names from blue:status and :heartbeat to green:status and
+red:heartbeat.
 
-Tested on the board with Linux 7.3.6. The LEDs show up as green:status
-and red:heartbeat and light in those colors. Forcing the GPU and NPU
-domains on and off switches their regulators with them, and panthor
-comes back after an unbind/bind. Headphone playback works with the
-codec holding the MCLK output gate.
-
+Fixes: 66f407e2c3b9 ("arm64: dts: rockchip: Add Youyeetoo YY3588")
+Signed-off-by: Daniele Briguglio <hello@superkali.me>
 ---
-Daniele Briguglio (3):
-      arm64: dts: rockchip: fix LED colors on yy3588
-      arm64: dts: rockchip: add GPU and NPU power domain supplies on yy3588
-      arm64: dts: rockchip: use the I2S0 MCLK output gate for the yy3588 codec
+ arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
- arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
----
-base-commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
-change-id: 20261130-yy3588-dts-fixes-191ea2e9674a
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
+index 3f20fa08e1bd..dd1f78a4a3e7 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
++++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
+@@ -97,12 +97,13 @@ leds {
+ 		pinctrl-0 = <&led_pins>;
+ 
+ 		led-0 {
+-			color = <LED_COLOR_ID_BLUE>;
++			color = <LED_COLOR_ID_GREEN>;
+ 			function = LED_FUNCTION_STATUS;
+ 			gpios = <&gpio1 RK_PD6 GPIO_ACTIVE_HIGH>;
+ 		};
+ 
+ 		led-1 {
++			color = <LED_COLOR_ID_RED>;
+ 			function = LED_FUNCTION_HEARTBEAT;
+ 			gpios = <&gpio1 RK_PD7 GPIO_ACTIVE_HIGH>;
+ 			linux,default-trigger = "heartbeat";
 
-Best regards,
---  
-Daniele Briguglio <hello@superkali.me>
+-- 
+2.47.3
 
