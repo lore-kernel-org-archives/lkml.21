@@ -1,113 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=65.109.113.108
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246069;
-	b=GsgcTcv3iW503yhoqPRaVPj6B34TA4iUo4XRbULDzHmyX3WKni/AHTmfPQSMVsFiVb/U
-	 zj0c9gA7pN8eoM2VhquoPM3fL3TB0T9/bkEoYX4GyvwTCzQbFOG+uNbiyUqSGP9y4n6u3
-	 EvFY75CF0wZP33Wu06QYHqloE8rbsVyeLQXSgUc1hMN2c64oyGIhEYVGxABBlt6OVEVrY
-	 2g4btu/XaFn3U0aOop5Yv2OMrGzavr3ePBIlBS4D9sZ2cHh49+uSCSxW/IznTikr5rF6C
-	 /PB5SyxSJTQHTMD0QQANaRhHDteE2Z7heA5eb2jAhc7RLWb3+O6lbDPanSIFwQrj+jA==
+	t=1796246081;
+	b=i2UNdoktBbBKTL47NEincgwGfMWY6Ew/Lp+UlHu1ZNpyAJyvNc1qCxxR3WJv3mzHtGIO
+	 aQZ4/aTwQbzijM2gpkimbTl6dLKfpk7t1hgr5QtKBuEGR7wm6W7dzcu7ASDbkjyM2W7so
+	 ALn3Q5OYUiyFJjCwBROruhYGrqKmMfH7nI84e+P8+QLp7HlW4+D93wkv/A7j4DwapyhC1
+	 7RkiX3BzqaqwhtZHDkFIWkGev68yBabprw6ijeZiBOKZt9sJgyXv21p2VA6kbiLlKj0GW
+	 zjQKj/i0XbsMr0f0c9V4o/K3gnvStmIMWryEUXVztxEuINcBlX59L0FdPwOxYLVnYKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246069;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jSrgoZyFkvQQWecAXnEm8aIxvIZbWGhy2x4IpWm+CNg=;
-	b=rJ5FBUUTVSh7iLrC7RDaL1wei9CwAjxsN5erQKGIit02OCixjJqIsKMEaNr22IC8YnJz
-	 ue7EZPd7w64aFSvaih1dx44/6qtmyHZ8af0SuNIyEaNe/M8nNcSYuZi0jWFU/Jw0ecqYH
-	 IVGclFnya/I0unUmQq2PObmlhYn322MQMVxdt8fKXrsxUYHIeGkAg0JyYDp7NnOWfGEKh
-	 qAznepPvK26cC96QMant2w4k/riLJf456ezF+nhh+gbteSWwHo+TFlP/yzkSAPolGbMx/
-	 KkTyyJUdrm+BiJkZ3Pa8i4RwKzc5num62a6d3q60YbqUIpLK5QJZR2K1yb58nOmb40w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246081;
+	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=cO/Zmm8WORL1Wczb0vltngW54PffKWzdzv5erQLDKuE=;
+	b=M6jdsDXnz9P5zFa6NLZYIDE1cecwzQaHYKwgJWPr/NrKAuBbCcLloI4BwaOumOUv+7g8
+	 bN9gGXscerPla32FU05ICvve2GmqperH37yLGN5QttTriyrpWDn52QWDExaWWxHJTGvx9
+	 vl/XmgFl2tpW7nY40Ayv6C0hhlTN+LVZAX1a1q1xc0WdoM2HyN+SNCfDzdF0tp/ZH4RpF
+	 eyveFoxauwmqIPKn89UVuFaAFHlYTiQpvRoHXXJwg12d0MXscbLgqyC9IRCnIwIJbkrg6
+	 26jH45f65Vp9klZraIjqgT5NtpHCuiMgaeGWPxHh3C+Zyv3ocB6qa4tvjRHv2QCirMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYZnRMKS;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=alien8.de;
+	spf=pass smtp.mailfrom=alien8.de;
+	dkim=pass header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=SWIUMGbl;
+	arc=none smtp.remote-ip=65.109.113.108
+Received: from mail.alien8.de (mail.alien8.de [65.109.113.108])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19756606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:14:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19756606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 525B1606A322;
+	Wed,  2 Dec 2026 21:14:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 525B1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=alien8.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=alien8.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XYZnRMKS
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4a2d6d01ecbso72388065e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:14:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796246067; x=1796850867; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jSrgoZyFkvQQWecAXnEm8aIxvIZbWGhy2x4IpWm+CNg=;
-        b=XYZnRMKSPvkJw2taZA4xKGz6Jgk4UchMweNT1onuSBSKbcpSXC/bJl5ad+pHAnXOI1
-         NRQWnY/c0WtbcVY5uLjzKavWKn+b8w4BsA5TxxiD8rzBQ62QEdghUJrlx/1MbmYlGX6E
-         CgsFbOrqsv6zeCraG1bdS0sxkyh8VXufDGctdoE+fWfNZsWhw5+ejHqVllDGnTl/FmI/
-         rvXmoLHlsLlj73WhRThN3jS6bNo2DnXJMUoqUMEowsGGGJFo7UcMRiPjs/nABT4HlbnK
-         Xxt2RbQbylQI/XJmNf0vz+k+fmDVkunnT+//1yixFjU05c1Akc5riS39ScBJKugozeST
-         EHjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246067; x=1796850867;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jSrgoZyFkvQQWecAXnEm8aIxvIZbWGhy2x4IpWm+CNg=;
-        b=xvwv5n7/p3q7Hp5I4m6W3c4dgJFlU/i4xOGhNEylxPJCpybdR3c3I6m2+xstl3wk90
-         Dxs6Y/klyiKkhL26LMijrU+Nb5jB4HmJj3ZYXQV0fMY/VhVee8reuGAX39wVcWnh4oOt
-         0eM5DfFUe7ABshu70rQW2jiRk6ySwz7kZ0l9C1PEy8nLtjmJC0F1atjVzUkuJ83AYLqT
-         L+5SXJGHLpECw+g59RzyJ8nzN4O08PX12iGacc2sFK5+dzRb9gLcv2xxjuf8Ky2C8Jxz
-         I5n4x7FsABJsx/9aw36pM/T4Vgozy9Ee+XnsOB4SZxfmuBrkscsh/i6vEBzTCSO+wCJ5
-         4C3g==
-X-Forwarded-Encrypted: i=1; AL+hErFSZjis0+0sIJDNoUw4smLlBNcILjMAk6wlWupaUlhMfVEJi7UkX8z7+CNiQj56n7Q+5b3S0spjgtpl5l8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8n4s4i+63cVUbVIkfO1SGrgkG6wdVOzz3lrntCzFuoMxDaHSWm
-	xNVU3RUiL2FQG/5Wa4cyOJghN9G5icf+qfj2+3GSqlBOELLAOLiuwh39DhyBNni/
-X-Gm-Gg: AZFdTZcWh5dfWincdOgIj8489UCFU/eWC9zwlf9tEWAuw6gYLPXPU6rhWmM0FIsfqvy
-	6ZfabuodIErAMgeVbY/LfwFNZfVjTo+nFSI57yN+1GniyYe1PkevNoBMz6aHLqbdXTtmNtlrdMR
-	rGUhtVctH9Y1mCsU0A3MaDA3ikbL4SPNMvOSHvn3DwDH4DnIh2oY4kNtbHEDNnlhbEQwLJzd77s
-	FG+wx7BgzaKRdVXz6F5FN6luygOQQ7mLY56tENNCa/6O2DXa1BJpeBT0uprBHR3YNP/pPciMvDq
-	LL+awXwqMAHAYCRsIfofeD17cBHVvI09pJsIJds/kjHuVWitBDNRZwxITYcbzWaFoWlNumeqGPB
-	XB3vpR9OXMFRFdiCXW4PlRH70a1asVnqqn4TNvNnp9cp8RG+RsSJee+h2DDWUjyVJ4v/DU/P1Xg
-	xUb7cpVA0Jqm/RZuhav4ZMQkG8WSFeLyPyp3pniudCnJUkmZpXXt5wbbXUVYt72dO3k723F2uyx
-	EQ0GLCQzPcHeix/5XfxtsSZlDaAJ20f7nhFbVm+h1LeMPPy7L7eo2suQjjswedvwLFQDoCDno7q
-	N7GFgKMjG6kpl8PMR0wFOQpzTFFp/FQXirdSQJCvQLobKIHJj+2LAyTBMyPGillyhd6lZCqc/fO
-	fzcm3XYc1DaG3RKcGQykuVqECriyAmuil1GIGQjQwBuYfgvp2PL/XjDQK4N/7MATJ+Gz91ZH+gl
-	AMXD4p12EK8Ey5
-X-Received: by 2002:a05:600c:154c:b0:4a2:1364:252a with SMTP id 5b1f17b1804b1-4bb887c28a8mr812530825e9.3.1796246067403;
-        Wed, 02 Dec 2026 13:14:27 -0800 (PST)
-Received: from romain-ThinkPad-P14s-Gen-5-AMD.tail433d9c.ts.net (lfbn-ncy-1-251-132.w83-194.abo.wanadoo.fr. [83.194.94.132])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00a30absm16085235e9.10.2026.12.02.13.14.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:14:26 -0800 (PST)
-From: Romain TISSERAND <romain.tisserand@gmail.com>
-To: Andrzej Hajda <andrzej.hajda@intel.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Robert Foss <rfoss@kernel.org>
-Cc: Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jonas Karlman <jonas@kwiboo.se>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Sandy Huang <hjc@rock-chips.com>,
-	=?UTF-8?q?Heiko=20St=C3=BCbner?= <heiko@sntech.de>,
-	Andy Yan <andy.yan@rock-chips.com>,
-	Liu Ying <victor.liu@nxp.com>,
-	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
-	Icenowy Zheng <zhengxingda@iscas.ac.cn>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] drm/bridge: dw-mipi-dsi: let the glue compute the hcomponent lbcc
-Date: Wed,  2 Dec 2026 22:14:25 +0100
-Message-ID: <20261202211425.3026105-1-romain.tisserand@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <f18cf9cee3d2a4bc106bf0f9b0623e7fd0568c4e.camel@iscas.ac.cn>
-References: <20261101143031.880389-1-romain.tisserand@gmail.com> <d6ce12d1fe788a227f034232c4c69c9d396669ae.camel@iscas.ac.cn> <f18cf9cee3d2a4bc106bf0f9b0623e7fd0568c4e.camel@iscas.ac.cn>
+	dkim=pass (4096-bit key) header.d=alien8.de header.i=@alien8.de header.a=rsa-sha256 header.s=alien8 header.b=SWIUMGbl
+Received: from localhost (localhost.localdomain [127.0.0.1])
+	by mail.alien8.de (SuperMail on ZX Spectrum 128k) with ESMTP id 31A8B40E0242;
+	Wed,  2 Dec 2026 21:14:38 +0000 (UTC)
+X-Virus-Scanned: Debian amavisd-new at mail.alien8.de
+Authentication-Results: mail.alien8.de (amavisd-new); dkim=pass (4096-bit key)
+	header.d=alien8.de
+Received: from mail.alien8.de ([127.0.0.1])
+	by localhost (mail.alien8.de [127.0.0.1]) (amavisd-new, port 10024)
+	with ESMTP id rRkq2aTOnsAj; Wed,  2 Dec 2026 21:14:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=alien8.de; s=alien8;
+	t=1796246075; bh=cO/Zmm8WORL1Wczb0vltngW54PffKWzdzv5erQLDKuE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=SWIUMGbl3vnu2EX7Y3CswnuyEoTf/LJBeAQi54vSg8bUXpOZkNjT9isC9TiF6TJH1
+	 wPIL6+vEpXh6nbmL0xYiLM4jOU+tsVu4Kk4+nSjbfYK3BOKJ9Lh9Nous9oEtVxqreY
+	 ftF4SHzTaJl6wjGXwxrB7UzoP7TwLJsoB9t15ebRuJPzei3WLBzkmy4TZi5NiR/ROh
+	 UGsRk+WcnHptm1zq3fPwsqNpTQFXRunSM6rm9GdfhBXHgwLF+TBwO+Px0ZTrp/oStz
+	 7dGGwe7GvkG7u8eJIsbl+2uReb12CFRjrNWKB2lr8QbFx2nNjq4G7syUBn3frxJbJC
+	 N4meoffSCJzj9XJT23XvxtmguwbNyAbllI2y9VFZFVAj1JyZH/SHv7c5Yso9c/B846
+	 BMQmVzcqKkl1qcuLeZEc4BWpLwuW2Syex8U/4uSEx7ostP/4kbLLT17dvCzqsC+nh0
+	 Y63LMQHS3CFJacYqxQJ/TWA6RFNfx87J1aaihIJP+RxiYze/eny+qg0pRBTa9IvZGj
+	 UU5dkiI8gr8Q9XCSCMIO9cSwMyffMlC50KwsNdj4CnnTLLr7o0YcDC1ScvFqQF46x2
+	 2BephnpWzXnbJTVf3C8rA89wwKbI/lB1TmzSTCHDwqY9iY66mxzcCKhmtpskqS0ksZ
+	 3xX5S8a7PVoLa3qhlnKdvXV4=
+Received: by mail.alien8.de (SuperMail on ZX Spectrum 128k, from userid 1005)
+	id 4E80040E0252; Wed,  2 Dec 2026 21:14:35 +0000 (UTC)
+Date: Wed, 2 Dec 2026 21:14:35 +0000
+From: Borislav Petkov <bp@alien8.de>
+To: Aibing Chen <chenaibing@cmss.chinamobile.com>
+Cc: Tony Luck <tony.luck@intel.com>, Qiuxu Zhuo <qzhuo@nvidia.com>,
+	linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] EDAC: enlarge the DIMM label buffer to cover the worst
+ case
+Message-ID: <20261202211435.GAaxCKO984UgP1llg5@fat_crate.local>
+References: <20261126050905.1745-1-chenaibing@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,20 +76,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261126050905.1745-1-chenaibing@cmss.chinamobile.com>
 
-Hi Icenowy,
+On Thu, Nov 26, 2026 at 01:09:04PM +0800, Aibing Chen wrote:
+> The DIMM labels are assembled with snprintf() into label[EDAC_MC_LABEL_LEN
+> + 1], a 32 byte array, with formats such as
+> "CPU_SrcID#%u_MC#%u_Chan#%u_DIMM#%u" in skx_common.c and
+> "CPU_SrcID#%u_Ha#%u_Chan#%u_DIMM#%u" in sb_edac.c.
+> 
+> The worst case gcc computes for these formats is 34 characters plus the
+> terminator, i.e. 35 bytes, while the array only holds 32.  The labels fit
+> in practice, but -Wformat-truncation is enabled for W=1 builds and
+> COMPILE_TEST configurations turn it into an error through CONFIG_WERROR,
+> so these two files do not build today:
+> 
+>   drivers/edac/skx_common.c:790:87: error: '_DIMM#' directive output may
+>     be truncated writing 6 bytes into a region of size between 0 and 9
+>     [-Werror=format-truncation=]
+>   drivers/edac/skx_common.c:839:79: error: '_DIMM#' directive output may
+>     be truncated writing 6 bytes into a region of size between 0 and 9
+>     [-Werror=format-truncation=]
+>   drivers/edac/sb_edac.c:1670:85: error: 'snprintf' output may be
+>     truncated before the last format character
+>     [-Werror=format-truncation=]
+> 
+> Raise EDAC_MC_LABEL_LEN to 34 so that label[] is 35 bytes and covers the
+> worst case: struct dimm_info and struct edac_raw_error_desc grow by three
+> bytes per label, 24 bytes for the eight labels of the latter, and the
+> stack buffers that the drivers size with this constant grow by the same
+> three bytes.
 
-> I wonder where is the panel driver available now.
+So you're basically saying that we should "fix" the code in order to
+accomodate gcc's wrong estimate? I.e., wag the dog?
 
-Just posted, you are in Cc:
-https://lore.kernel.org/all/20261202211233.3024959-1-romain.tisserand@gmail.com/
+And a W= build should be -Werror?
 
-On burst mode, I tried it again today on the GPD XD with this v2
-applied: the panel no longer stays black, but the picture is striped.
-Non-burst with sync pulses gives a clean, stable picture and survives
-suspend, so the panel entry stays non-burst. If the datasheet shows a
-flag for burst mode, I'm happy to test it.
+That second one sounds particularly nuts. A W= build is there to issue
+those additional, false positive warnings and -Werror should be explicitly off there.
 
-Thanks,
-Romain
+IMNSVHO.
