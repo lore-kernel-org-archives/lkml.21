@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202789;
-	b=ddh0+SsJ9rgT0ckbs8grlqDV1HUkIFXyMZzbdvfsvShHFceOP0Qvb2UgyAGbRM8u6LYD
-	 /r1J7IYKfR4PWTUM1vLpWjvTrgu7qwxaL1J5/HEZVg49NTFOwU8cduJU3pLjS88EDGcGr
-	 aoYlOXQLZj+vvbkaP1Fiesy2UmZQu7Bh377qSNbjoLnhUd9QFRRSJPfKhbFRHZNoCJoRI
-	 2zr2DLbVGe9b+hnZtWxq44jyumnIPHX5lWAYrBp06PEcr1guIccmSw2NqhXoGP3l/GsCi
-	 VTilVmM5i8E5s1Z9wIgZKqJfjVk0Ux/L/ZNOhytfxnpdrnGgerZbtNX/HrroTdzuLeg==
+	t=1796202795;
+	b=jDs+vURw4srLaUW9AoULEhguvCgmAZHDFAQ2+6IK5g/i/ItdtnJnB5MoAZfDMyve2wpO
+	 fJr/nkg/7L1ZvHWKqwfRBIq299DVnOEBzAM8b73/KrvBYQSIrEtPQvKrkHMAh77A/Gx3i
+	 JSFSixAcR6ja7FM56w7vt72vUr7n0bEx9cY2zr9TxubKodx2vL5RX6/tEKglBGQ6UYrxG
+	 C4Ljqk+6WN1o3YepRIzjmau6EyoJz7FbQHbsgg2WSvq1HNDSrMpJ3Z6emufxAol+/dEPJ
+	 p1HkIMndRnvVmTJLPTnYf8LLMwXKgbUQt6ybhMWAtuAeQ9rS4AMOVNRy/p+Fr49pzFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202789;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202795;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=s1j68ZDl9icq4D4Zj7VsWlR4J4avZgt3U9RzjuyIwWo=;
-	b=u5MYeeHyNJ2q0wkO05X15JE+lacapyhfoMHC+5yGmtRXag7iqXMWzXGiVYCjR0xXi0ao
-	 C+ndYa/HjY2A3Wj0PYajddAQUnlsWWExmzgKBJzutbZVtNl1gBGsL2XlSHx37Vq/PoIL9
-	 lztyI3DhnQRBUWX+Hwb0J1JULhO+CtrHVhE2tOj44DykJA+UCGfVCCrEmFISAhyMszxea
-	 cj+2CguRp0Ok4cZdHccrTasIR3Nzcwb/blRNwa3Ue9BFvEUniKnPLOqRKjVhI42GVSavx
-	 8pQhmv9YB/8U7LMRoO/MH6iEho274i1/CIOA3XZRYEQlLDDlMitGq/qdX/qvYgkK4hw==
+	bh=pIAuXWvqPSLpmatT8Z28WTvmr+uEa7NCi9hccso0Zgk=;
+	b=Tm4CZNWvRrM4AOep15TvzaZuu3/AImdP5hYMPJBPcL2EjX6qXmHWhbcYOR/22m23td3i
+	 nF4mKhoHHfDiSHrVwePl3RlAi6OlkuHaVfaPqAD4XZ1dg0oAdIqLWI6tpTTKiSycVhmUR
+	 UKWjzt46CtxZmox3WbOLvo1On5R0C1onuvwWgxC9jfoDOqqxXDcgtaeIfkoNvxh4i1IBy
+	 hQB85hUANPG2VU17wv0a8F+G0gP6r8dpUVvilqIVHaD/3fEebKua4yVSsvrjvZGZTgUpC
+	 vwnPiO2BIX4QGiEPT8GvX5LybE0juv8DvbS4BKksAGr4wmb4lNvKUVkAvYYGDneC3Pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="j6eo/ygN";
-	arc=none smtp.remote-ip=209.85.216.54
-Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaFPVuM0;
+	arc=none smtp.remote-ip=209.85.216.53
+Received: from mail-pj1-f53.google.com (mail-pj1-f53.google.com [209.85.216.53])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7085606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7085606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 647BA606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:13:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 647BA606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=j6eo/ygN
-Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b413997581so8742881a91.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:13:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OaFPVuM0
+Received: by mail-pj1-f53.google.com with SMTP id 98e67ed59e1d1-3b3fb193c03so5527431a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:13:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796202788; x=1796807588; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796202794; x=1796807594; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=s1j68ZDl9icq4D4Zj7VsWlR4J4avZgt3U9RzjuyIwWo=;
-        b=j6eo/ygNnvX2WN6L4rvLpSzJDAGzLD/uA55e1dTMzbX0Ky/PiFcL3gSpLOF8KTSSAf
-         jWgCwly+nnfLiNzyuvUCnqLQiiHkJMPnoo1o+C/3UHNXI6HcjNVGBsuaDrRuLYXNaXE3
-         Z6iVnoQvWcb/va/LIOeTzUwbNU+k2fMT+EPtc11oAB7cBznpFgFIYWhp7rxV6Uvr9WtG
-         PFt74bCv8KgbFyP54JMz07besmlLBpyZW7IoKw1SXUMElJ7goS1eFhW0o1TkyRPIyKy6
-         iJCIfoX8/HbLJWoovcxW413cqk6iB5/7GzVG78wuQLuSvQvfDbmfJYBFZiJH79ULGIdn
-         3Bvg==
+        bh=pIAuXWvqPSLpmatT8Z28WTvmr+uEa7NCi9hccso0Zgk=;
+        b=OaFPVuM0pG+PqZj2h58OrqqVo479IkLwM62qe8nAbvtAQBgA4ASl4T2I8idftDWKH7
+         wVvMjM49f/P4qn0EmsWOD9Gqqc6OdDKcO6G9HlLgSR2iwmmVd/MWLDwKtjcDLGiwhQR9
+         c1JaIpernTMo+u57kIXcdT4yUJp062sMMQaJyLBUgcZX7SR3vqqZRpJtJHjk7GgBTSNJ
+         KVaUC7ZY39MoB4UyYzeDDURg2aia7JD5+0rEPPhNGrm+7u5ycv43mci7o1fYlxFnAS0Y
+         wZlkQoVOMQaRp3kFRa6thG/bWW0wgslNbbvY3h3hFpSfeT5wZVnFnWAn9aKQdadI9jd/
+         +fhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202788; x=1796807588;
+        d=1e100.net; s=20260707; t=1796202794; x=1796807594;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=s1j68ZDl9icq4D4Zj7VsWlR4J4avZgt3U9RzjuyIwWo=;
-        b=Vjg/p+AttbzUQ8rBq0ZO3ukm26dHU/hpwTcAj8uDIu7Si9ATCP0+ps+ZxEhj1sKk7x
-         dGI9NtOpPZVP+YPHnBXEofnpGszSF8OU6LW6SLk4qjk7cD30r7wII8664imq6j5m97PD
-         0ygyrm5IeXyi9gcvrIAR4TqvF8Ruaa/RtxDp0Wj07TPwy8pDsOgg6W+xjvAPEzgLD9mo
-         /ALItty+dfJhzCfk96zrZWEmBSTprjWpLOrbVgZRCnbaZ2mDVsfFdIiNoHEos/VAt+Y0
-         tcPkJ37zaDHyUNFKcxpGo4145dsjkYZtq2cU3srN5Iw70G910U3TETEXVED7105+4P3P
-         lbYw==
-X-Forwarded-Encrypted: i=1; AL+hErHEn+lAbmS25lLDP/PabbXLI6f/X9uneJ2gl2msBh++Wsoh5rP+tSBXHpLrTQ7Ut7okrrNHWtAu0VxNr2U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HhszTsz05/RlrCFaykZjgnUJ1s3wMhwpc26FW07WE5SQyLiFi
-	AShFRQ78tckLesz00t9GvwOeusMJY5Q3t+u/cZO9ams3y7ZhJUCJvCKZ
-X-Gm-Gg: AZFdTZdmyMR8uS4Lgdc+v4scgTuS4qC8u2vAMi1tnYHAZDiggyiiCbBAjDtLpKALhMu
-	wRKWFDV8aUP2ze+DBOOD49J9/swoGu2NzYP4yFYZh6D5aJj/QCGs47O1NNVzy5R15goRInu3F+i
-	7aCQNWdGnVAibAWsLimoELIbhTLHvu9gbqrLTJfjuVTVdFFYqr6KTi1Mxc72P9tXFP/nx1kj/2s
-	o1fNinmv2CbAdgcRTdTZLGH/uVxllXhlWrH9ovxcgIyP6PEqOWCQul6AbgnUECSSGzlwLkP9oMy
-	FqgOdnID7BNhzFHYCOUITxYsr67B+VB+fxWyanaNEjQ4IgmIeiMsNuxKdj2crzI+Ksxe8Imth/A
-	wUF2vmAo6seEsId+VfZB+2EysibvaFnF4tPecwtXfyfwJ3a19W4aWKIeK8V74RJ93UTrTnnKTWR
-	b9GNhx10VjeZPe1BTpR0q+AclZabp/ONC3N5YKeIzWPcFF6Ka21HOzDOMe3tUuRsV52hgamE92h
-	ZfE/pLf7bwivDq0h4PXjRZonKA9iRlcT1HMy+iCtHEsvBWRypeD+YyWbHH7KFkdgifcfYDEIH1s
-	o9IeZglH/uKp7WLjKU4RUebmanmMiWX1wnYrmeU3n8+emYhNbJdB0bnzncDW3IWddyrEF6cbQAu
-	clGI=
-X-Received: by 2002:a17:90b:2f8f:b0:3b0:ad59:7199 with SMTP id 98e67ed59e1d1-3b41c942629mr36193228a91.32.1796202787786;
-        Wed, 02 Dec 2026 01:13:07 -0800 (PST)
+        bh=pIAuXWvqPSLpmatT8Z28WTvmr+uEa7NCi9hccso0Zgk=;
+        b=P6xs7u8uLN3BTxgd0cWH4Znx/YN9t2pe5YyTUdHY8HzK/mvcw9OOKcYQACNdKf/MkR
+         5pGuozGksEdBSuJK391GkslUbvB270r5F+qi5J8ddydvYpm+2h1JnsrtnE1ufK+Gq/GC
+         KI1drcbMwkctDtvrimgaxLFqSh3YhACq54FMEbEPcz3SjOV7lxH8T1dLI5l9SKwVHecN
+         OgYZkSHdbJ5BZP5lhUXdYwl9cf2tCH/uSmuZorJ9NVm7sLkPaJYXJGhO9kBfaHbs4+/3
+         U2kx/FuWCEFHEYslrtNsvRdpuSIJZ/F+OKinriN36o3bAEnDaBBXT2oiw7oNHKRnva03
+         bCQg==
+X-Forwarded-Encrypted: i=1; AL+hErHMDxU8qdONdmOSX8uYfk8hSgBMcc8SGOSWubo+16BeoH5CsOwdRrrJZ/hoYoTs/awH8HsEJDeheXvDBLk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94++St0mBxv00JniDWv/HK0TjN2ZVYPRMHS/kkRbJBmwk0zOvJ
+	eCkadV+segL5PpymT7zZRCwcwllpqN+yaPTWsKv3Ad08znRzQafyjLra
+X-Gm-Gg: AZFdTZe76vDG7tVWcFkOOENpMXqJWea82UOBx1UG81RzvKdqFxjMBztLduPJzlYrFTx
+	8sbWPCThcAywxG2Gii5uXS3MYLahokKO317jOdQWGVBeHPU04wnU0zwI9AWz1Qh3nWvgrCoTcFf
+	B1Zh7OkHeUmRzYRZAGzThW1pz7l20zQy994qOUQiFdb4JJfzH4wdPIJ+nnN3s5LFjDjAqo3zUxe
+	cKViUYprOHZKMt2Ov0TnhbE6yzmH97KH7hLVW53FXdfzu1o8BxuDvaYEXjyaBOj1vfvHLrHxkUa
+	X88Qh4ybeGQhXtL6xx+tk/bEv8sJ31A3C2c+DbqqxD9QjYkZb8PJn8VikCnrw1r+4547SF+pbxR
+	eqQb0gJRcll65Txwg1NGn4jUMboXpf3jvRV0Nh266d8vW610vwF1831DjxEd1flkPpfnfnl8wKA
+	7DnqEUScFCDlQeoTLcnfzrI2yxVV6/vWR1F5N2gAbrksTrKbzDeF93UsYbiofWd0HU6SNLgUfAc
+	X47DD3ifRcTjyA0c/MsLC78bzcKId8isIUe9HBV1k6EFakzFfP48CD74tqyizKxI1RYS77h7Ppe
+	B+bdCis3381ADePUzJaZ9TzDWSugCqXLC+L/UO+Yy8PTvQvOUckDrK9Huw==
+X-Received: by 2002:a17:90b:3810:b0:3b4:ac3:8af2 with SMTP id 98e67ed59e1d1-3b41c9cf6famr37406494a91.27.1796202794470;
+        Wed, 02 Dec 2026 01:13:14 -0800 (PST)
 Received: from mi-OptiPlex-7060.mioffice.cn ([43.224.245.234])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm65347467a91.16.2026.12.02.01.13.01
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41adcafe0sm65347467a91.16.2026.12.02.01.13.08
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:13:07 -0800 (PST)
+        Wed, 02 Dec 2026 01:13:14 -0800 (PST)
 From: Wen Jiang <jiangwenxiaomi@gmail.com>
 To: Andrew Morton <akpm@linux-foundation.org>,
 	Uladzislau Rezki <urezki@gmail.com>,
@@ -100,9 +99,9 @@ Cc: Barry Song <baohua@kernel.org>,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Wen Jiang <jiangwen6@xiaomi.com>
-Subject: [RFC PATCH 2/4] mm/vmalloc: add VM_HAS_HUGE_VMAP
-Date: Wed,  2 Dec 2026 17:12:10 +0800
-Message-Id: <20261202091212.363755-3-jiangwenxiaomi@gmail.com>
+Subject: [RFC PATCH 3/4] mm/vmalloc: try smaller block sizes before base pages
+Date: Wed,  2 Dec 2026 17:12:11 +0800
+Message-Id: <20261202091212.363755-4-jiangwenxiaomi@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
 References: <20261202091212.363755-1-jiangwenxiaomi@gmail.com>
@@ -119,128 +118,147 @@ Content-Transfer-Encoding: 8bit
 
 From: Wen Jiang <jiangwen6@xiaomi.com>
 
-vrealloc() frees the tail pages of a shrinking area unless its
-page_order is non-zero, as partial freeing would require splitting a
-huge mapping, and is_vm_area_hugepages() reports huge mappings from
-page_order as well. Both rely on a huge vmalloc area being mapped
-either entirely with blocks of 1 << page_order pages or entirely with
-base pages.
+When a huge vmalloc allocation (VM_ALLOW_HUGE_VMAP) cannot get enough
+pages of the requested order, __vmalloc_node_range_noprof() frees
+everything it got, including the huge pages that did succeed, and
+starts over with base pages. Sizes in between, such as arm64's
+CONT_PTE, are never tried, so under fragmentation the area ends up
+fully mapped with PTEs even though much of it could have been covered
+by larger blocks.
 
-A follow-up change lets a huge vmalloc area fall back to smaller block
-sizes for part of the area. page_order then has to be the smallest
-order used, so that the page array can still be walked in steps of
-1 << page_order. It can be 0 for an area that still contains PMD or
-contiguous PTE mappings.
+Instead, allocate the area level by level, from the requested mapping
+size down through the smaller sizes the architecture can map, e.g.
+PMD -> CONT_PTE -> PAGE, keeping whatever was already obtained. Each
+level asks vm_area_alloc_pages() for as many whole blocks of its size
+as fit the remainder, and maps what it got with its own shift; the
+rest is left to the next level. The next level is picked from what is
+left or, if the level could not be filled, is the next smaller size.
+VM_REQUIRE_HUGE_VMAP does not fall back below the requested level.
 
-Add an internal VM_HAS_HUGE_VMAP flag, set when at least part of an
-area is mapped with entries larger than PAGE_SIZE, and use it in
-vrealloc() and is_vm_area_hugepages() instead of page_order. Together
-with page_order it describes the layout:
+Since the level only goes down, each level starts at an index that is
+a multiple of its block size, and the area is aligned to the requested
+mapping size, so every run is suitably aligned for its shift. An area
+that is fully backed at the requested level is mapped in one go, as
+before.
 
-  !VM_HAS_HUGE_VMAP                  base pages only
-  VM_HAS_HUGE_VMAP, page_order == 0  huge mappings plus base pages
-  VM_HAS_HUGE_VMAP, page_order > 0   huge mappings only
+page_order is set to the smallest level that was used, so the page
+array can still be walked in steps of 1 << page_order. Since it is set
+after each run, VM_HAS_HUGE_VMAP gets set as soon as one run is mapped
+with a shift larger than PAGE_SHIFT.
 
-For vrealloc() and the powerpc set_memory_*() guard, any huge mapping
-is reason enough to back off. alloc_large_system_hash() only uses the
-result for its boot message.
-
-set_vm_area_page_order() sets the flag for a non-zero order, so for
-now the flag is set exactly when page_order is non-zero and there is no
-functional change.
-
-Like page_order, the flag is only set by the vmalloc allocation path.
-Huge mappings created by vmap() or ioremap() are tracked by neither.
-
-Let kho_preserve_vmalloc() accept the new flag, as it rejects any flag
-it does not know about.
+__vmalloc_node_range_noprof() no longer retries the whole allocation
+with base pages when __vmalloc_area_node() fails. For a page allocation
+failure the fallback has already ended at base pages. Mapping with
+base pages needs more page table pages than with huge pages, so
+retrying after a mapping failure is unlikely to help either, and the
+page array would only shrink by the rounding up of the size, which the
+next change removes. __GFP_NOFAIL is still honoured by
+the order-0 level, the page array allocation and the mapping. The
+retry is kept for the case where the vm area cannot be found with the
+huge alignment.
 
 Suggested-by: Barry Song <baohua@kernel.org>
 Assisted-by: LLM
 Signed-off-by: Wen Jiang <jiangwen6@xiaomi.com>
 ---
- include/linux/vmalloc.h            | 7 ++++---
- kernel/liveupdate/kexec_handover.c | 3 ++-
- mm/vmalloc.c                       | 9 ++++++---
- 3 files changed, 12 insertions(+), 7 deletions(-)
+ mm/vmalloc.c | 50 +++++++++++++++++++++++++++++++++-----------------
+ 1 file changed, 33 insertions(+), 17 deletions(-)
 
-diff --git a/include/linux/vmalloc.h b/include/linux/vmalloc.h
-index 034a693777ca0..31be61ad88550 100644
---- a/include/linux/vmalloc.h
-+++ b/include/linux/vmalloc.h
-@@ -40,6 +40,7 @@ struct iov_iter;		/* in uio.h */
- #endif
- #define VM_SPARSE		0x00001000	/* sparse vm_area. not all pages are present. */
- #define VM_REQUIRE_HUGE_VMAP	0x00002000	/* huge page mapping or nothing */
-+#define VM_HAS_HUGE_VMAP	0x00004000	/* part of the area has huge mappings */
- 
- /* bits [20..32] reserved for arch specific ioremap internals */
- 
-@@ -265,13 +266,13 @@ static inline bool is_vm_area_hugepages(const void *addr)
- 	 * This may not 100% tell if the area is mapped with > PAGE_SIZE
- 	 * page table entries, if for some reason the architecture indicates
- 	 * larger sizes are available but decides not to use them, nothing
--	 * prevents that. This only indicates the size of the physical page
--	 * allocated in the vmalloc layer.
-+	 * prevents that. This only indicates that the vmalloc layer mapped
-+	 * at least part of the area with such entries.
- 	 */
- #ifdef CONFIG_HAVE_ARCH_HUGE_VMALLOC
- 	struct vm_struct *area = find_vm_area(addr);
- 
--	return area && area->page_order > 0;
-+	return area && (area->flags & VM_HAS_HUGE_VMAP);
- #else
- 	return false;
- #endif
-diff --git a/kernel/liveupdate/kexec_handover.c b/kernel/liveupdate/kexec_handover.c
-index 42c6609a1766a..c2d5823b498a3 100644
---- a/kernel/liveupdate/kexec_handover.c
-+++ b/kernel/liveupdate/kexec_handover.c
-@@ -1288,7 +1288,8 @@ void kho_unpreserve_pages(struct page *page, unsigned long nr_pages)
- EXPORT_SYMBOL_GPL(kho_unpreserve_pages);
- 
- /* vmalloc flags KHO supports */
--#define KHO_VMALLOC_SUPPORTED_FLAGS	(VM_ALLOC | VM_ALLOW_HUGE_VMAP)
-+#define KHO_VMALLOC_SUPPORTED_FLAGS	(VM_ALLOC | VM_ALLOW_HUGE_VMAP | \
-+					 VM_HAS_HUGE_VMAP)
- 
- /* KHO internal flags for vmalloc preservations */
- #define KHO_VMALLOC_ALLOC	0x0001
 diff --git a/mm/vmalloc.c b/mm/vmalloc.c
-index eb28dbd29c2e1..595b07a6cc3d1 100644
+index 595b07a6cc3d1..5edc6bd20969b 100644
 --- a/mm/vmalloc.c
 +++ b/mm/vmalloc.c
-@@ -3222,6 +3222,8 @@ static inline void set_vm_area_page_order(struct vm_struct *vm, unsigned int ord
+@@ -4112,14 +4112,12 @@ memalloc_restore_scope(unsigned int flags)
+ }
+ 
+ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
+-				 pgprot_t prot, unsigned int page_shift,
+-				 int node)
++				 pgprot_t prot, unsigned int shift, int node)
  {
- #ifdef CONFIG_HAVE_ARCH_HUGE_VMALLOC
- 	vm->page_order = order;
-+	if (order)
-+		vm->flags |= VM_HAS_HUGE_VMAP;
- #else
- 	BUG_ON(order != 0);
- #endif
-@@ -4613,7 +4615,7 @@ void *vrealloc_node_align_noprof(const void *p, size_t size, unsigned long align
- 		/*
- 		 * Free tail pages when shrink crosses a page boundary.
+ 	const gfp_t nested_gfp = (gfp_mask & GFP_RECLAIM_MASK) | __GFP_ZERO;
+ 	unsigned long size = get_vm_area_size(area);
+ 	unsigned long array_size;
+ 	unsigned long nr_small_pages = size >> PAGE_SHIFT;
+-	unsigned int page_order = page_shift - PAGE_SHIFT;
+ 
+ 	array_size = nr_small_pages * sizeof(struct page *);
+ 
+@@ -4146,12 +4144,34 @@ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
+ 	 * potentially dangerous (pre-mature OOM, disruptive reclaim
+ 	 * and compaction etc.
+ 	 *
+-	 * Please note, the __vmalloc_node_range_noprof() falls-back
+-	 * to order-0 pages if high-order attempt is unsuccessful.
++	 * Please note, the allocation falls back to smaller orders and
++	 * finally to order-0 pages if high-order attempt is unsuccessful.
+ 	 */
+-	area->nr_pages = vm_area_alloc_pages(
+-			vmalloc_gfp_adjust(gfp_mask, page_order), node,
+-			page_order, nr_small_pages, area->pages);
++	while (area->nr_pages < nr_small_pages) {
++		unsigned int order = shift - PAGE_SHIFT;
++		unsigned long left = nr_small_pages - area->nr_pages;
++		unsigned long nr;
++
++		nr = vm_area_alloc_pages(vmalloc_gfp_adjust(gfp_mask, order),
++				node, order, round_down(left, 1UL << order),
++				area->pages + area->nr_pages);
++		if (nr) {
++			area->nr_pages += nr;
++			if (vmalloc_area_map_range(area, area->nr_pages - nr,
++					area->nr_pages, shift, prot, gfp_mask))
++				goto fail;
++			set_vm_area_page_order(area, order);
++		}
++
++		/* No smaller size left, or huge pages are required. */
++		if (shift == PAGE_SHIFT || (area->flags & VM_REQUIRE_HUGE_VMAP))
++			break;
++
++		if (left - nr < 1UL << order)
++			shift = vm_shift(prot, (left - nr) << PAGE_SHIFT);
++		else	/* this level failed, step down */
++			shift = vm_shift(prot, 1UL << (shift - 1));
++	}
+ 
+ 	/*
+ 	 * If not enough pages were obtained to accomplish an
+@@ -4165,21 +4185,17 @@ static void *__vmalloc_area_node(struct vm_struct *area, gfp_t gfp_mask,
+ 		 * - a pending fatal signal
+ 		 * - insufficient huge page-order pages
  		 *
--		 * Skip huge page allocations (page_order > 0) as partial
-+		 * Skip areas with huge mappings (VM_HAS_HUGE_VMAP) as partial
- 		 * freeing would require splitting.
- 		 *
- 		 * Skip VM_FLUSH_RESET_PERMS, as direct-map permissions must
-@@ -4629,8 +4631,9 @@ void *vrealloc_node_align_noprof(const void *p, size_t size, unsigned long align
- 		 * GFP_KERNEL, which could trigger a recursive deadlock
- 		 * if we are under filesystem or I/O reclaim.
+-		 * Since we always retry allocations at order-0 in the huge page
+-		 * case a warning for either is spurious.
++		 * Huge page-order allocations only fail here when huge pages
++		 * are required, so a warning for either is spurious.
  		 */
--		if (new_nr_pages < vm->nr_pages && !vm_area_page_order(vm) &&
--		    !(vm->flags & (VM_FLUSH_RESET_PERMS | VM_USERMAP)) &&
-+		if (new_nr_pages < vm->nr_pages &&
-+		    !(vm->flags & (VM_HAS_HUGE_VMAP | VM_FLUSH_RESET_PERMS |
-+				   VM_USERMAP)) &&
- 		    gfp_has_io_fs(flags)) {
- 			unsigned long addr = (unsigned long)kasan_reset_tag(p);
- 			unsigned long old_nr_pages = vm->nr_pages;
+-		if (!fatal_signal_pending(current) && page_order == 0)
++		if (!fatal_signal_pending(current) &&
++		    !(area->flags & VM_REQUIRE_HUGE_VMAP))
+ 			warn_alloc(gfp_mask, NULL,
+ 				"vmalloc error: size %lu, failed to allocate pages",
+ 				nr_small_pages * PAGE_SIZE);
+ 		goto fail;
+ 	}
+ 
+-	if (vmalloc_area_map_range(area, 0, nr_small_pages, page_shift, prot,
+-				   gfp_mask))
+-		goto fail;
+-
+-	set_vm_area_page_order(area, page_order);
+ 	return area->addr;
+ 
+ fail:
+@@ -4335,7 +4351,7 @@ void *__vmalloc_node_range_noprof(unsigned long size, unsigned long align,
+ 	/* Allocate physical pages and map them into vmalloc space. */
+ 	ret = __vmalloc_area_node(area, gfp_mask, prot, shift, node);
+ 	if (!ret)
+-		goto fail;
++		return NULL;
+ 
+ 	/*
+ 	 * Mark the pages as accessible, now that they are mapped.
 -- 
 2.34.1
 
