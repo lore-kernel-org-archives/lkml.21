@@ -1,89 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244062;
-	b=OVMKcmhhzIgH9cRglXBmFxTzlexNUZ4zuuCHowwDTh1cyi2x1ItBG8gFwExd6Lf3pPOh
-	 KKy14ackpyUApahf3mmRTMuIdAOGquOgCooD0jteUWnliKEnWItDwoScCcVSjR0R3kyGs
-	 P9rTUO323WOwsMsJ3HxasaBMMck8t1Uftwvnzn56DQgDA5YHRlIuIEtT/ThPMYG18crm0
-	 SzcYQKhV7qpjV88ygCrXQRQj4SN1pCbtnApA9kd2T1bTH6IitoZalCv3xeaOPGJSrJoTk
-	 /oe3zpgDPyfHyGNJQ3hYSxaYtql7zLXTm5oJgNYG9R38uk14u9LookEzOkTJHQTAmpQ==
+	t=1796244063;
+	b=J1L4ypKbf3GOUjM3gqTdrAaBHv4MDvU8l1nAsAQwhgw531+zbm2kqcgHF3YBMGoatrKa
+	 yjjX4KnQkFku3CeTv41jU1xAFGZIE2xJHvtuOidesSeAn0Wj6YDWNL/zvs9tFONy4fwwd
+	 eHbAJyPyEjN4zKcSAWmoByOuIrTMLPSD/27trsLwoI6gWcvx0u1xYbvw1BID3fdduhGpy
+	 Fg1fcM4cXkSMnDYCGR4VkrDqhu6oobr8tqCZu9uZswjmW5DTy2lMV86hLvH8e5/dJ4vF3
+	 J0VVAzVlk0zWfWnoXVnmCUQdqp7PlJA+mrJgyZgTH4NqrRpEgUtYuIsXquIUu6OccrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244062;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244063;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=2QIGB7RyM1ItL0t7wd3epQPp5qf/UlpAqAOavq34XuY=;
-	b=yg5aO9aJFVvZoVdRuIBtZwC6gQysK+5aIDBN0Qk7VmMykGxvllL3QD+zV4pm8xiDeZ8l
-	 3kGoFPa+eHRsOb4Mp8TzpERPQ87PYDccc70xlxfDqkj3JfhRngygr8L6JLxy5h1m32Vlu
-	 SKCpfkybwVO5FgffuaufiDW/v4rpVkWFBuTI0KB+xNAFhWKm2+f9sW13gH41TpGrM1FYI
-	 JoyJprmxLX/whNsW+csv7Z5vt/NgwCqFEk1hhNwIUb8zzr3oeHH9ChwPB5iLrUn57mrV5
-	 YYuMyeGmARV3yRLCSYtuGRdjaUahv0o5v2dde31sY8nzJ84GnsVgEnJI60fEShFjAUA==
+	bh=kY8BmLVqyTagEjC/Ox5c/+62NgTWaN+7n1iEb8wHR/M=;
+	b=FVugB7d4v824gs1JX5EgGD17D50fHzsPca2sQbI6BTHXzHM5b/6rNYH0pw4OZv/nefT3
+	 IJq5kRw4qFykI17WuB7zqQAeJZmupWY0JR9jAkaZ9qVN5GrDY5CHwNb0UpzJ0kku9223t
+	 IXyW9ENGFzpEph+QqKN/FDGHzuqX5I0NhsxnNbTmQ6SVNfRQbD4W86h8pfEGulocZ6vo8
+	 EUhxoGNDTETdOuhiVUSsWpuosFgjgu9LiQJq3I7A1DpWv+DjoLEqYPCKEbxaTP7uN+IVH
+	 eS+vCU49SnCQ8ocubZTaSXCcuvj/UXYjGTTiiLszkFGVStFaZ0Qvqje3eqOGYdw8g0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiK+c6Nm;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLpwO2xI;
+	arc=none smtp.remote-ip=209.85.128.48
+Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0EE7606A69E
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:41:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0EE7606A69E
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144B9606A683
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:41:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144B9606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BiK+c6Nm
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so3096305e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:41:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLpwO2xI
+Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so112007665e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:41:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796244060; x=1796848860; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796244061; x=1796848861; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=2QIGB7RyM1ItL0t7wd3epQPp5qf/UlpAqAOavq34XuY=;
-        b=BiK+c6NmxCIwr7IG8VwB/FuY2udZTd6Wg9BYBvLNsemBwLKjsv+1Usz9aPmLb+9ncd
-         3rwskyyY3riBSy4sQ9AUrwMAWdJvNHDocW1EIpXpwDuzE7YEQfFlUGIPxKzO+JEcUB+j
-         Ar057+v6ZzL1jKK8DtlKAm0TZeDJq+zXqKWhxgxz7BL8W31MuTPm+bjfWeYfxrv7NZ7b
-         OXiITviU9xJolC5k/Yno8DyKahQUBnEqc4gavhdB9RsR1Rplp3cU45m+wup7bJlCZN65
-         S5BvrM0IwQA7yeR9XJIhkFKnWY4CbEaqeHHUdbI1M3LkUMsN4/XJpdQ7oLrSPblLwebN
-         MZPQ==
+        bh=kY8BmLVqyTagEjC/Ox5c/+62NgTWaN+7n1iEb8wHR/M=;
+        b=yLpwO2xIt+CnyTS+igbzGOREnMVjziZ8fVqep+AxDNk6lfCQt4QBQRBeh5jgpwi691
+         5/XSuTCvgrfzUdWP7CLyUIsbdXuyb1jT33aK3xTOSu/Nm/DX3LLmFAZA2D2ihJb8zypp
+         TDDv93uE0JfLJBB21KgsF1buoVAEhwSi6arJyPL62e/kK6okMh7/MjWPNxj881TfNHLs
+         GraLrZT9iRg3n5extSbNMBW3EOQGYMR9NJtiXloaY/u6S52uURxek3kTzwBAQ0eFGvOt
+         v5pQCvz2kshJVipqPzpgzPab23yQHyHLPJjjW5mpesFr4siYUrxN1kDpjfpnV+Jzt9qY
+         FOWQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796244060; x=1796848860;
+        d=1e100.net; s=20260707; t=1796244061; x=1796848861;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=2QIGB7RyM1ItL0t7wd3epQPp5qf/UlpAqAOavq34XuY=;
-        b=sOHS+2x+WbIaKvA7ecdDChqQjJ3D/FAjf/SzvgYzdsgigXf1mwhdYjiuki1mz9rshs
-         MxrJzbQcb63ljtQu2ERSlApsWpzGxcP66jNFTCDecViHIcs+/EXy3McORpPO2cWGii9L
-         92zukWjedOeK7osxAOh5ad8HpcvFwiJvGMdEQrfyZ5z00SChnMCY3a7nPsOngCpQuX6A
-         L+2sCJ3KuG8t0V6lGQEQ88b7J2Dnop+nAIXUZuvLcnacdKuyIlYoeam9K/ntJEz5QyHV
-         sZ3IG8jPvTrvQGiS0aoLfgDQatm1F+t8jRUUTDgoiGUMjljPL7JLA/mPa8Jng3ZAeEfV
-         e3Jg==
-X-Forwarded-Encrypted: i=1; AL+hErHLOW0fNF7LjB30mAnPH7CXRB0H2ondXTvZYkdvftb/RPVZOaftOdmwiCUrLm8khe5LWbtVMPaR7wwS8OQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HW0Q/ybz3TDyoK0NLpCWDpsodPj1Hb1JbJH+5IeOcKxKz2f6+
-	0Zwl9HVRogrUCS3t0QEy/nVtXLuq0LQozMfADqkJckpN3PRVdr10rDwD
-X-Gm-Gg: AZFdTZdNlgM7lzKP2RzsT7efsjLpu+DPGq+tXkDpq/PbgX44bS0JY6tqHisGsS4VD+I
-	PMrKu26b+ntg1ue92NEzP981NVzdXYvPVhEGzhHraJvgCf5bipzPyB+HMu3s/piXzcj94Uc6IIZ
-	rA5TbAsPIUoFGW7iAzSF9F/6z/dkXPtT9TTckWTdQvMyK3rM9DfU6YGUhdZrCF9EqLU2H0xCCED
-	nU4GF7VRyTp3NvIWSU2F4aojvkkNXDYoWO/0ZpKnwDSUXEvkQExombU8Qrzt9MUGqZaF+XEXq06
-	m21hS/oxLBs6xgmhnnN5as2+jYVBkFuDtGkuNA1ySnQ0OlNWYqhYWjmDhWY+l3MXxEWWqHSR8j5
-	aMO/FOrQtfyOig6j51BvEVvCJ4gV6mnAXYrcCIV36E6fl5oC/Ep4MUpsrsB+PLf9X24Z3Zvi9OX
-	js8NQdfBXosKnIGcA0BJiib2Y3mCpGEysaeTr7KSqS4ouVrKYlGeuY5X0YwGkSYTbMyt9RTfMgz
-	hba+nlzYm18jBHoH+wf0UBm0KlXbSn6NDv0o+icmLwi4Mg8K6Ned2T4INcxplo1GOT2XB0yYn2u
-	wpNC/neS1RxXkg7BgMq02X7nW1LKV6nsSFXZLXhqFzSCjqZjVi4fsuCmUShXcbaTwZGi6mPmOFy
-	kZWWv
-X-Received: by 2002:a05:600c:828e:b0:4a2:526b:d40f with SMTP id 5b1f17b1804b1-4bb88785898mr829415235e9.0.1796244060276;
-        Wed, 02 Dec 2026 12:41:00 -0800 (PST)
+        bh=kY8BmLVqyTagEjC/Ox5c/+62NgTWaN+7n1iEb8wHR/M=;
+        b=NyDFFDRdj06S10WQDTElx/Kghm/1c1PStsHrgOEHQUAeM6cz0Cey+jHgZGTWTevHbU
+         +P5hq4mep5NP2qVVQfFU82IOCY872kq7obnbib2y0DRo6DHdSxCqGKqy5vZIEOAUFrqg
+         MpnyB8SYXcLHCP0TWSBOr4KogPIcxQkALxY0Ve+1F4mv/rXejINWsnCDRprQ6LRqmirU
+         l8lGozYgrAoodQjM+wSNolN08NjAXmlOe2s0ByzdYsglU5z4CmNE/sQW9KJ3CW08nrSz
+         1cJAvR8Qt4tSZLo1qwE2CwGe2zcpRjvSfzLNpqjX0JgBq/+D2uMSF2AXJa5VVZjI3Xox
+         g+BQ==
+X-Forwarded-Encrypted: i=1; AL+hErGFe1BEOpiLmq68WupDUgILNVHEWMHcG2lAbRjmkp+aVygwoO1RE0jHjyLViKVLg9tknEHkVm+1xu3Bsfk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lDH5qEMTXbvGpC0Tuqai8/KiVgqfM2ZIjljtyBsVY4HwbuNwh
+	r2vjs2vzclRAnxLIZTIIOfy9RszxUTNS35sAdapG4NUhUBgnAmsxXn25
+X-Gm-Gg: AZFdTZdHbteNFf97kzVnrVaTbDGYOc1+cpEvA2Ix+QXxssRFXKyxVYJqbZ4htWgrOMp
+	lCufGlpWGhU7pAW/vPelUIm1Co/pLBL+8ls+pFLLk4MS8Q9COXIUxWRQgc5hYbdKYbQeH7RY3Iw
+	LWQiTwIbAoBBMp6cKJtDksRoPJQl80TM7IMgI7cPjgA2EEKiOYDoAGXTStCZkgdLu+hvC3BbUaz
+	qDNdUqfdjOoKzZrbCt2pam43rspSZD5Z+kUtcOnHF2X7vqYpwurFuNep3HoWjhRPDXYWS5c42pn
+	M54Qr1NMyw/KgSe/ie1Ye78y3nkRy53qsrADVfQz6B+zd52f5EAenhadLi6GUHon/jGk9Q7I5+z
+	7MsfyRDskWMAPbbHiUNs62jU1DCDcdFptsI0KGXSGNTgxReJiZxamA89Iyz4QDaZbek93BRX2Dh
+	Bh2vYpDvMC+++gXXQlNfd0W6HScH/MNGDIUvqfLne6S2cDRNCYtwzH47XyxjJjarotONcdu5nND
+	8yAnWAALdwWJdlYdfcfqOBukliUf5sog5hY3LVhMuNsSh6JW+980plea7yzXndjpZ9lWspuhuU8
+	uUqEbxM9+/zIv0S6XEAbJeyOhpq+m5x/9qXoY/FfbqVEeXMtAdC++AqdMvhV
+X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bba5f20897mr456714625e9.26.1796244061491;
+        Wed, 02 Dec 2026 12:41:01 -0800 (PST)
 Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm803940625e9.1.2026.12.02.12.40.59
+        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm803940625e9.1.2026.12.02.12.41.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:40:59 -0800 (PST)
+        Wed, 02 Dec 2026 12:41:01 -0800 (PST)
 From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Wed, 02 Dec 2026 21:40:41 +0100
-Subject: [PATCH v2 6/7] spi: spi-qpic-snand: use the common
- qcom_nandc_set_read_loc_last() function
+Date: Wed, 02 Dec 2026 21:40:42 +0100
+Subject: [PATCH v2 7/7] spi: spi-qpic-snand: use the common
+ 'qcom_nandc_read_stats' structure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,7 +94,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-qpic-snand-use-common-functions-v2-6-5dab26aeb815@gmail.com>
+Message-Id: <20261202-qpic-snand-use-common-functions-v2-7-5dab26aeb815@gmail.com>
 References: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
 In-Reply-To: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
 To: Mark Brown <broonie@kernel.org>
@@ -106,66 +105,68 @@ Cc: Md Sadre Alam <md.alam@oss.qualcomm.com>,
  linux-kernel@vger.kernel.org, Gabor Juhos <j4g8y7@gmail.com>
 X-Mailer: b4 0.14.3
 
-The common function from the 'qpic_common' module provides the same
-functionality as the locally implemented counterpart.
+The 'qcom_nandc_read_stats' structure defined in the 'nand-qpic-common.h'
+header and the locally defined 'snandc_read_status' structure are
+identical type wise and both are serving the same purpose.
 
-Use the common function and remove the local one in order to reduce
-code duplication.
+Drop the local structure and use the global one instead to reduce
+duplication.
 
-No functional changes intended.
+No functional changes.
 
 Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
 ---
 Changes in v2:
 - No change.
 ---
- drivers/spi/spi-qpic-snand.c | 26 +++-----------------------
- 1 file changed, 3 insertions(+), 23 deletions(-)
+ drivers/spi/spi-qpic-snand.c | 16 +++++-----------
+ 1 file changed, 5 insertions(+), 11 deletions(-)
 
 diff --git a/drivers/spi/spi-qpic-snand.c b/drivers/spi/spi-qpic-snand.c
-index 67e8062107a51..12a0f0bdcfdf6 100644
+index 12a0f0bdcfdf6..36bbcf30313c7 100644
 --- a/drivers/spi/spi-qpic-snand.c
 +++ b/drivers/spi/spi-qpic-snand.c
-@@ -122,27 +122,6 @@ struct qpic_spi_nand {
- 	bool quad_mode;
- };
+@@ -64,12 +64,6 @@
+ #define BAD_BLOCK_MARKER_SIZE		0x2
+ #define OOB_BUF_SIZE			128
  
--static void qcom_spi_set_read_loc_last(struct qcom_nand_controller *snandc,
--				       int reg, int cw_offset, int read_size,
--				       int is_last_read_loc)
--{
--	__le32 locreg_val;
--	u32 val = FIELD_PREP(READ_LOCATION_OFFSET_MASK, cw_offset) |
--		  FIELD_PREP(READ_LOCATION_SIZE_MASK, read_size) |
--		  FIELD_PREP(READ_LOCATION_LAST_MASK, is_last_read_loc);
+-struct snandc_read_status {
+-	__le32 snandc_flash;
+-	__le32 snandc_buffer;
+-	__le32 snandc_erased_cw;
+-};
 -
--	locreg_val = cpu_to_le32(val);
--
--	if (reg == NAND_READ_LOCATION_LAST_CW_0)
--		snandc->regs->read_location_last0 = locreg_val;
--	else if (reg == NAND_READ_LOCATION_LAST_CW_1)
--		snandc->regs->read_location_last1 = locreg_val;
--	else if (reg == NAND_READ_LOCATION_LAST_CW_2)
--		snandc->regs->read_location_last2 = locreg_val;
--	else if (reg == NAND_READ_LOCATION_LAST_CW_3)
--		snandc->regs->read_location_last3 = locreg_val;
--}
--
- static struct qcom_nand_controller *nand_to_qcom_snand(struct nand_device *nand)
+ /*
+  * ECC state struct
+  * @corrected:		ECC corrected
+@@ -621,7 +615,7 @@ static int qcom_spi_read_last_cw(struct qcom_nand_controller *snandc,
+ 
+ static int qcom_spi_check_error(struct qcom_nand_controller *snandc)
  {
- 	struct nand_ecc_engine *eng = nand->ecc.engine;
-@@ -490,8 +469,9 @@ static void qcom_spi_set_read_loc(struct qcom_nand_controller *snandc, int cw, i
- 	reg_base += reg * 4;
+-	struct snandc_read_status *buf;
++	struct qcom_nandc_read_stats *buf;
+ 	struct qpic_ecc *ecc_cfg = snandc->qspi->ecc;
+ 	int i, num_cw = snandc->qspi->num_cw;
+ 	bool flash_op_err = false, erased;
+@@ -632,14 +626,14 @@ static int qcom_spi_check_error(struct qcom_nand_controller *snandc)
+ 	snandc->qspi->ecc_stats.corrected = 0;
  
- 	if (cw == (num_cw - 1))
--		return qcom_spi_set_read_loc_last(snandc, reg_base, cw_offset,
--						  read_size, is_last_read_loc);
-+		return qcom_nandc_set_read_loc_last(snandc, reg_base, cw_offset,
-+						    read_size,
-+						    is_last_read_loc);
- 	else
- 		return qcom_nandc_set_read_loc_first(snandc, reg_base,
- 						     cw_offset,
+ 	qcom_nandc_dev_to_mem(snandc, true);
+-	buf = (struct snandc_read_status *)snandc->reg_read_buf;
++	buf = (struct qcom_nandc_read_stats *)snandc->reg_read_buf;
+ 
+ 	for (i = 0; i < num_cw; i++, buf++) {
+ 		u32 flash, buffer, erased_cw;
+ 
+-		flash = le32_to_cpu(buf->snandc_flash);
+-		buffer = le32_to_cpu(buf->snandc_buffer);
+-		erased_cw = le32_to_cpu(buf->snandc_erased_cw);
++		flash = le32_to_cpu(buf->flash);
++		buffer = le32_to_cpu(buf->buffer);
++		erased_cw = le32_to_cpu(buf->erased_cw);
+ 
+ 		if ((flash & FS_OP_ERR) && (buffer & BS_UNCORRECTABLE_BIT)) {
+ 			if (ecc_cfg->bch_enabled)
 
 -- 
 2.56.1
