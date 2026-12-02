@@ -1,64 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196515;
-	b=nymvQ4DC/TylsDx5hu0rVt1TyYX84breAlvb0/jaI87U4/xKvUCX5074zcr/Wwx0AAS7
-	 EuEIi3kVB8Yfpq9sfjtMcXmItNaEp+iVSatq+wj2jgg69yMSiNAq6+WGkYBzwYeWAicMB
-	 vDR2Xbn3kOQxyVneL41dhcWIOmATEBbum0vaY7TZFRU3wOZmfrk1cF4i2zvL5jUtwWUrD
-	 Y2s0YUCOFPyGJF+eEInIq5i55PSoW+Jf5dhtcP2oNpqqoy9uYp8ngxZ4Xp2Dcto7zF5rq
-	 PbY+HYBmeEfWDBTJwmH58k2bT9m3JSGTkbQXR5g0FqO4KBn40yulmgiML/oQi65j7/w==
+	t=1796196572;
+	b=XNeTt86tNDkNegkyVF0UxOBEh+T4tokeSsaj39uqiyxnnuI+yQBpvtmzqCfZSq7wwblQ
+	 mevLVV8F0SpnBy6euoUQbi/JVOt9zNtwHqXGFCvjYHVTKVlKfbOuPGMwwCI6mpZpuLtgc
+	 M68two1ogZeVxn4kJ+jlc4sXLqUzelOgLMC7aMwZLj3xK1LBG0o918hGbRbpVx+7fCIWN
+	 uxCc4oawr1N1Lsj0O2cD4Mf/H6BVH1p1OeBjfs0Ueso0c7evNEuzWocRZkoLw98lornw6
+	 AEsqHqZXtmvdKXrh6utSEwx1SW+ZajNxIuQx2qteD4tdtz+h/PwXzFivqKaQKsVIfQg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196515;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-SRS-Rewrite;
-	bh=8zGW2XXtUIJISqmJVIMgQRqq20/Vv188IBwIvenkAnw=;
-	b=l+eb8AUNt4ySAgDwxAFQJSVi9oGgDF0NNeSF7yx/2Z/DWO6YzaYYN6F5A756RJDgnJAA
-	 BFim3NkHzq/rK+dFM/zQ7LND6l+1tl37C3e/PVpJTCrhJ00TlvYDV45r1XpT+VWy2OUuC
-	 aBA8DFZsIAHxZsGO5gbhGR0BmeC1vz43iorRQ5D4AQ+zih60kZh+RtfO4v4BfDtbCsH4n
-	 Bq6H8zDYC09NdJBWD1X213LXAVxfPfm+5Gptocm8mxXyRbKs8VH5H1nVwQq7wZ0WdUyTg
-	 i5tpZsZZtnmN2l0C7c9Q+Flm6kKRtIkKPlNbIQHabSq3MA6HMfpyLqbzU41BMX6MWMQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196572;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=xAeVQPXuzyV0X79lFkXPVtzT0DtarNilaY89SeHqtWY=;
+	b=YansuTowEPFV3rGQpujXgUU/5ls/R+JjFkTQcyz+PbrRBBIXoL6Gr1c/8cpmFuhjnWjl
+	 fihzvGkqtNmwpGkFpnbFrXteK0+nLIiwDp9b1XtMn7JM4LfcwIrMNQZQx+KWNFhBh53DP
+	 jZt1OCONFXim3ZmHOV4sX1+d7B0tiiSDPfuJ6T7ICV3ruPranZwKlgSd4h3MxtDvImRFE
+	 0n6K4J/LUUDFGxcAJD1tRzDl2XSsVvo/rneU0MPe+528f3aFPF7BjHDjkHUrotHXTf7Z/
+	 1JAOlBzKHPjaLzjZ6d+3mCAbinQjIimkS4yb84vK7epURZ/N0swOAMPd4u+sMCNaMkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=none smtp.mailfrom=bombadil.srs.infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vRZmW0s8;
-	arc=none smtp.remote-ip=198.137.202.133
-Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WMyQxmZD;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2E0F4606A31A;
-	Wed,  2 Dec 2026 07:28:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2E0F4606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=bombadil.srs.infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6194D606A31A;
+	Wed,  2 Dec 2026 07:29:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6194D606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=vRZmW0s8
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
-	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=8zGW2XXtUIJISqmJVIMgQRqq20/Vv188IBwIvenkAnw=; b=vRZmW0s8ZjAdWzTEKZBBadzHIe
-	nZJqigm70dduszuM1gS3H7hOorcnSaO+tT3H6QgbIKV6TJInVJSOqTH7YZZCaYXR6oFTQfGnyD5S1
-	ivjYXbnGdH3HNPoVLwgsVwFbgBalHI4SFoXZyB5sUWJQHWSj6ym87n2pgRcrV7ucTiuPUrGrpCPZP
-	m1y3mLT/SC21bs+WG6THdqgTpJyr9IK8w6LtDNRUMayECdsxc6DbhBaKL17omPDVl2rXAJe9xKTvp
-	vbz5SRqQS4C8E54BNR++gJb8K4sIexTHER05Zpq0rfr5CcO4cb+Q0pxc/uofNVHMVEXKMfW84eYsL
-	jLtdnrVQ==;
-Received: from hch by bombadil.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYelW-0000000AVgC-0eZy;
-	Wed, 02 Dec 2026 07:28:34 +0000
-Date: Tue, 1 Dec 2026 23:28:34 -0800
-From: Christoph Hellwig <hch@infradead.org>
-To: Zheng Shuhao <viennaoffh@gmail.com>
-Cc: hch@infradead.org, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org, cem@kernel.org, djwong@kernel.org,
-	kees@kernel.org,
-	syzbot+e7f24354da9f7915bc54@syzkaller.appspotmail.com,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] xfs: fix slab-use-after-free in xrep_newbt_free()
-Message-ID: <aw_Iouzu7DU0LAXj@infradead.org>
-References: <179594961807.35052.14164978078383342786@gmail.com>
- <aw6MR-oAfzOE5HTg@infradead.org>
- <179612565993.8180.4618957562824780414@gmail.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=WMyQxmZD
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796196568; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=xAeVQPXuzyV0X79lFkXPVtzT0DtarNilaY89SeHqtWY=;
+	b=WMyQxmZDl7evi2U0UyTBtx48XuA7FPHpzd+k8K/9cae5P3F761cH7JF0YrGvivXPq14mcVB2aBmA5TeRFN7LbL5D3G/WX7OObqGdhRgT1e8iHI2zEpwYMGJlVbKPjdQhYhBVnhWIaj2JFrzSEXNFQnu56hrZJkbs0glnYedcKnQ=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R161e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=80;SR=0;TI=SMTPD_---0XG87DUL_1796196559;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG87DUL_1796196559 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 15:29:23 +0800
+Message-ID: <18f0d812-ed97-437b-8afb-54a55ca08850@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 15:29:18 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,22 +53,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179612565993.8180.4618957562824780414@gmail.com>
-X-SRS-Rewrite: SMTP reverse-path rewritten from <hch@infradead.org> by bombadil.infradead.org. See http://www.infradead.org/rpr.html
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 01/32] mm/shmem: count only the swapped pages in the
+ requested range
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261129-fixes_core_3-v1-1-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 07:47:39PM +0800, Zheng Shuhao wrote:
-> > So the condition here is not "is the file system shut down" but:
-> > did a defer_finish fail for this chain, and the logic needs to represent that.
+
+
+On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+> shmem_partial_swap_usage() counts whole swap entries even when only part
+> of an entry falls within the requested range. Further, when a walk
+> starts inside a large entry, xas_pause() can resume beyond its end and
+> skip subsequent entries.
 > 
-> I see... Would `if (!list_empty(&sc->tp->t_dfops))` be the right check
-> here? Or should I add an explicit flag? That would make the change more
-> involved. I'll take another look.
+> Consequently, we can overcount "Swap" in /proc/<pid>/smaps and
+> smaps_rollup, especially for private writable mappings where the
+> function can be called once per empty PTE, but we can also undercount
+> it.
+> 
+> Let's fix it by clamping each entry to the remaining range and advancing
+> "start" to avoid counting pages twice, and by using xas_set() to resume
+> at the first uncounted index after cond_resched_rcu().
+> 
+> This has low urgency, as it only affects the "Swap" statistics in
+> /proc/<pid>/smaps and smaps_rollup. No need to CC stable.
+> 
+> Fixes: 50f381eccefd ("mm: shmem: extend shmem_partial_swap_usage() to support large folio swap")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-Using the control flow instead of global state is usually preferable.
-I.e. check which path can free the autoreap information and treat them
-differently using a goto or similar.  I think the only relevant call
-is xrep_newbt_free in the xrep_newbt_free loop, but I'm not an expert
-on this code, so please double check.
+Agree, this is not a stable fix. I remember I discussed with Hugh early 
+on that the smaps accounting is tolerable here, since xas_get_order() in 
+this function is not reliable either. Anyway, LGTM.
 
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
