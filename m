@@ -1,85 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796246722;
-	b=WW9OxvWevVilM9/wrUr+pOIo7AdM/ODy9Yhi7gNj9verztLCGRDUyuyixY9jRqs3zLzZ
-	 /tOjeINoTPwcK6zjO8sRr1+ndszu3uYorXOuHfVJDGTYucDQ/UXAy4xI3XCZVLPT4hLrj
-	 b5UX8MtepDC9M0DAzmMDdT2Od88JRGZtyFrbbEmoER/8qDA7na9ZweK5ohu8WwvVXL7Cx
-	 ngOVhIums6RVK1FqEM9qnoT8ATzdzsEclGZjFV/1Vk+jDmfLPG4B+1pHsmsLGneKJsNMY
-	 w8rkhVYizd7jPTwR0aVQYXhiiF1DGzIu+PJZsTuwhBmOrqj/jRn3gWz6OshmVUfzulw==
+	t=1796246817;
+	b=4Z0a1K8oPMp5etXOn0kFYqke3MivXq4rUB4XRXQU9SbjwAr9vXIWlt7DyNrGhhiaqDnZ
+	 Cx0n67igQ4ANuChEKR1TxgpkOKL2qqh5Q71lK7PcrybRpFndknBgGsWTEK2DaoMVnOxO2
+	 jzgWwbojkm7fwdWyXE/gpFNPtVEvjWvCJn7QhK5oyIX2Z6ZK4SYp65QwsC5xss/jqojlK
+	 25C1sO0zn4ipCtrgxlZhaYjRJfiBbEZqJKLK/iHQDE3X/x5N5/CSYi+i0Yto+cMbhw4hy
+	 jlpTMiKB5qJS8r9//YUbk4ofGfE3kqAaZY3V5sfBJijZWl0sFbPl9TKP9TL3t4jXzKA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796246722;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
-	bh=vfTz6eRwh95YC1DecOjJBrF5GDVP5Vjx4glc9jlK/jc=;
-	b=BcpdT+5Vbqp135lyySTMnUMUJrXLtggcLokUafmghcBGibmoAlpvYbbuODPoGOeNyTsi
-	 +GAD7fytLVCTPTsDF+bbVLcZ+vsRMzy4a2dkNvjNQdMNrBJH9ZhyZx7meLuvSSeyy6WVA
-	 jiPQOCGB1Yp5L+zhrWY5fImO+KluSQZ/5Ae8jr/mtqYH9xbvlgQFd5AJY0OFMUuhajK7l
-	 YEVROCk18nd32D/8U2pNYbcJ3wq6mORiWfXkJytMaOu5sW7/qUMQlP/cKabBCbIpyiBie
-	 J/6g96xuAK+1r7URy64egNR3Bc8ChKs79OkBhtd5fGdSCRKs65vNAGt7T4qy/4YUK1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796246817;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=szcUx3lQABKCGRnaORYqWhd0krJDLRVfYhRx+As3wjw=;
+	b=SHTABKBQS21kDYKPkz2n8TJ8H9GywulK1+RL5Zb+Ue782kXegkPD7nNFTwz+EyTzlodo
+	 CT/rpYZ8dqxh/WLfphiAW+A2tV7R2E+7ZHMcbZefsAznVoqL+MkTyav+pXCSOABZtaVyh
+	 Ob31yWpSeYE1bI9pG+f5gAB480FscS9TRbX/YQNsBmr9GsIKkoOhaWauKsxCu/Abla7kJ
+	 bxyz1al52E/FSpHcfeSPHGQq2jQQzvsN5mBCnkkpLVCDDCgV4ppiBpayxKUdm2l0MbTPg
+	 d+sA2NGA2R31QfIt5QWS7abOBFpLO5f6vqGc4Mv1pAsgy1eHyt3gdlgI3ZqAoUTk7tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HHeGdVRu;
-	arc=none smtp.remote-ip=209.85.160.169
-Received: from mail-qt1-f169.google.com (mail-qt1-f169.google.com [209.85.160.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fezcwQ0m;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="TSLM/CHX";
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01A47606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:25:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01A47606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE635606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:26:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE635606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=HHeGdVRu
-Received: by mail-qt1-f169.google.com with SMTP id d75a77b69052e-5363316fa0cso142216511cf.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:25:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=fezcwQ0m;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TSLM/CHX
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LGraf1574849
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 21:26:55 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=qcppdkim1; bh=szcUx3lQABKCGRnaORYqWhd0
+	krJDLRVfYhRx+As3wjw=; b=fezcwQ0mqnZgWvaco5DoEM0itxkEqsD8SeiaqGfd
+	vqsuyXxxF9jYM+uHCJ47H9a6uvE8rZ/BLHpTEU/vQ8lIcMlQ+6OVRaNISZfdFG5G
+	V+bUUAGgC2/ydfplFY3T8vH32P9RMx5eycCjxKUuntFv/yTeEi5gBekb+XkIcc6i
+	KyxT8qFitolvI4z66Qrm+HhovbmKkWVcp/URLIRgTEeeNd9j6peNroeJ4SWmy1nj
+	DjbIrmIS8YlSINo3hM5HhV7IPvKALGYTUQ0cKj4tef7AXgodJStiYnl9ehj+PEWv
+	Ti6d0zx948t+nHUNZLHTlAGGlGSyMWfgwxrK/ovc4NDGag==
+Received: from mail-qk1-f200.google.com (mail-qk1-f200.google.com [209.85.222.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jak3y26jb-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 21:26:55 +0000 (GMT)
+Received: by mail-qk1-f200.google.com with SMTP id af79cd13be357-934963b2bc0so2387722085a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:26:55 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1796246721; x=1796851521; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=vfTz6eRwh95YC1DecOjJBrF5GDVP5Vjx4glc9jlK/jc=;
-        b=HHeGdVRu5TUdg7KvVdwCoEZ/aSUTSqPdO9JnKpNbNnSMX/Y/T8KzIJtfgF1Jzins/g
-         aAXlA+8ASlf6dT3HX5JntEWxk+RmAvdIdosyagAIUe2qStD+B9AWpLlvro8jV68aJamw
-         PD5oyDRLp99BxHvAjYzRI1J5yla2Q9NFfPpcjGQ1VRHLNosnINCz3NTaAPrcwiYCK/8I
-         +xttJB0rBx01jK7sS+a9ptZgTB2X6ISqisF1GngEDl9hWQiicTPdDja8nrcRzPuQhejC
-         pYDmXViFXoPBrfb9X7SF+7hxXrGuZ59OKUp0HjVmFQ50Xax72G5CIzKb12s5P2pkRiOM
-         aP1Q==
+        d=oss.qualcomm.com; s=google; t=1796246815; x=1796851615; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=szcUx3lQABKCGRnaORYqWhd0krJDLRVfYhRx+As3wjw=;
+        b=TSLM/CHXPnC3r9rKydP5aSmRFasGhDkAr1fA6F6AFzkom42ihJXIawKpEp3CbjCrA1
+         +aErbMwwjp2HEj64gMYzJ36ig6Py66EtPI67kTzuPJDr82E95dqFwXHCOC5UmF+hUou5
+         E56CSaP3X9VrAqFVlha7cDmGuoGVBKDwqWp8SRajsLzGkDGTQjsdpMfJn77XsLrjc9cD
+         099+UPj+wjqs0KtLMqb336fA1oXMeHYE9qCQHeFw0K2ThE4oB3cQg0JbdfhNqLvMXGs+
+         Rmm4/AG7ic1HpYM26NW6A36B4aCNNVRj9dWXUp+f/bSUokO1Z8DxhgXWbIN007dJbL25
+         6Q0Q==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796246721; x=1796851521;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796246815; x=1796851615;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vfTz6eRwh95YC1DecOjJBrF5GDVP5Vjx4glc9jlK/jc=;
-        b=SVCg74MeyWejV4VyJ3Ra3d+s+LGMxv/6Y/mimcjrwyS7teiMgC2/YumiyKwFBOnmak
-         igOA2c6saM56Tn8pvdBgW9cAz+cXWZ++LXdKvkV/MbCzwieY9rfg+oZZ2Q2rnL338tgV
-         akXyWqkyrD3rZ5h38oGCkx3LXp7vQp9oSngkDUKwyPEB5dSlw+Gvl/zeLPaSXNyetdUE
-         x8ZvhEP8XriFk6Cb/EEeUbN+RpqBlCvb+KhbAYZ2xDAcZznx3soVuddkMP+l+j5PvpaR
-         6LFNSmukhy/Mt/H5DOJh9MXwHoqCwLEfoP/U+jc1LAUzeapmNXh/c9ekUDjxhr+u+nmw
-         4Szw==
-X-Forwarded-Encrypted: i=1; AL+hErHXLrHNQIuTlqrEnZ1JSsxl4hfYvOQ4dd8WOP/xJ+5xrt+uooPDJItdslAYv/I1cQWGwagbx5kmvUiTPbE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+hKB/R8ElFj3iDScF/v8dEGJI5v4kCCxcnwL0BW48DboPodndH
-	MVZUoV7HuFPhFQNWZ9PFwz5pK1N7RqdhQ/iL0xsZ4dNwRmeAXeIXqxoOSjd9Aht+/6w=
-X-Gm-Gg: AZFdTZcY/757pxF1p/1VjV/DXFDItlRqCbUkynlDOjxPi9Wkcg47YX/yI7C+XSTjLSZ
-	jOkwBdk4H5YZNIZ3tRbvRQbNsVCjij2XsOyaO0IGqOgx9AouQM6bApmBJQtj07IP6rD/xciU23a
-	QKdGHi23m7gv0bjRf7PzcxTlW5FbiH93K6CoUP5Ok2uFyX5wRNHiNmK0U7i3/+y3oeTPUFOsLA2
-	0wyy4DjC1n0xFBA53e2D4rGBhb4rbKrgUlrR3u/g39hDLfnzYChPcx/eD3FkTeWtBzoO0LiWwfl
-	/N+qT1kD3YF56fFOWRnq1usmxdyttEh+49AXvRDQS3E8Km1LNFmBSKEbIra7OHIbOkcMScICwqa
-	e5BdXrr4SfGooDFbjZHr9aQ5bioM0WGx+lso/rxr+jGl4MX7T72gDnRCElnjCizpugkWYoT/cx3
-	aRyqIgUeYqd/Vwg56IQwy08yQiUm/83aKlm6xAACluojf632sFXVkD3FEF6ZvISg/ZhsA4qE15N
-	Sn/sxyIglb7LbWEJlu27t/fO0WU29P4Y3vTetMpZaMYyT+5pR/bySeK6qn7J29biePjpvuwfrYR
-	icQLiqdZSwG51bY6ICm7y9EtxQ495PvxN/2mALg39S49o7szdnD32YTbrmUijQzDiljoL61lRgm
-	XjFy1SMwchAF4iHjN+8WHWvZ7t3kp
-X-Received: by 2002:a05:622a:4d97:b0:532:abc9:8f4f with SMTP id d75a77b69052e-55d76a1fc19mr763773071cf.37.1796246720621;
-        Wed, 02 Dec 2026 13:25:20 -0800 (PST)
-Received: from [192.168.50.231] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921cf1e78ebsm9347406d6.16.2026.12.02.13.25.18
+        bh=szcUx3lQABKCGRnaORYqWhd0krJDLRVfYhRx+As3wjw=;
+        b=cL9zQBRy/B+a4FN1UntEhGY+pQhNJWTb46304qT3/ZSAgcajoFaYzJxxkZ382VNfGH
+         eV0ry64+RaqZc1AE86zq4RrT+zZwKNSn7Vf/KCQCGoi46GhwczZbdHRWkQT0BpJU3CGK
+         6Zb44AmCgw7oHZpwo7hu3D0yOrPHlKt39L0U+ORsK9/jDaVOinGZ7I+bxYqcPbzgAhWP
+         yjHqeFfTOPThXEPCUrHzv8F5HhoscbbwLQf/eOYDDcprgYEwvgHdhBGI9aZN8DKCuMM2
+         DB6eV+Mj+XP8WgLTKXEEKDutJ/ha1NScDKTdWsLVYtVx9UH3FzImgwJWTjvGgHslMndJ
+         C+iQ==
+X-Forwarded-Encrypted: i=1; AL+hErFiC4h1qHhcEdThkTA+JVSW+581eAvBbMCVxCttOGorTipoTFHvQw4GVxHxsC/MgZHl++6m26g5gGzJTp4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Pmdf+oCVgOZb6g7JjShpKhVZNuM3aYxz8RUABpiu1IMDjYGpl
+	5TRI8AChSXlp06f9rXHbk0/QgWgRrHPq6GwGVYRv81Lf+y9j/3jiJoW/FDhUvpoMzyOcsZhzIRa
+	hWbCp9aACEHXGs6pkioBhjBD42oHBrfhAiS94ax1VTEYD2wLOZuMDj4qg/2S0BT5VYoI=
+X-Gm-Gg: AZFdTZe6HG0u2nBiqP2obEpViAi+nO7zzC6R61qR7abiNsdWplI8OVprHPkIauNJwQj
+	8eE/w+F837nxIKXLW7d3TBbqIlCH84XcafdK9vMA3KI+MQ7gXKjjiRl2lpMr7NJJv99eGDO8YFv
+	VK3CnCUcOsyOdL3yhONOsy+AF1QYqoAJvBAocvl6+AQd9p29gx3mMFNJ1Wf/l8gt7pFoppuMGBd
+	m1j9XIVxDzDuSTEcqlqcolUL3jkyYK4M8+bbt3HteMAHQWF4g0XVukB7qp3j/L+zkMJb0wPU4Am
+	MHhI4ZVhHfrYsd8nUlqZoTIHC2ZJZQuMywxh2aSKigZ2koSuaiiyaYjay5hIxeyhm9CUbJjh+Ox
+	DUL5G0w1UIzQHk663oT3L1cGQdKpYoqhy4cQdv/IgkpDcPI7+u/vs3LFi2qYT9w==
+X-Received: by 2002:a05:620a:454c:b0:940:7e5c:7424 with SMTP id af79cd13be357-949bab6789dmr7194992385a.66.1796246814809;
+        Wed, 02 Dec 2026 13:26:54 -0800 (PST)
+X-Received: by 2002:a05:620a:454c:b0:940:7e5c:7424 with SMTP id af79cd13be357-949bab6789dmr7194988485a.66.1796246814207;
+        Wed, 02 Dec 2026 13:26:54 -0800 (PST)
+Received: from localhost ([130.25.105.85])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe005543esm19083485e9.5.2026.12.02.13.26.53
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:25:20 -0800 (PST)
+        Wed, 02 Dec 2026 13:26:53 -0800 (PST)
+Date: Wed, 2 Dec 2026 22:26:52 +0100
+From: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+To: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
+Cc: maxime.chevallier@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+        edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+        mcoquelin.stm32@gmail.com, alexandre.torgue@foss.st.com,
+        Jose.Abreu@synopsys.com, netdev@vger.kernel.org,
+        linux-stm32@st-md-mailman.stormreply.com,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, hongmei.xu@oss.qualcomm.com,
+        abhishek.chauhan@oss.qualcomm.com, sarosh.hasan@oss.qualcomm.com
+Subject: Re: [PATCH net] net: stmmac: xgmac: fix RX split header length on
+ multi-descriptor frames
+Message-ID: <axCNHKJBVnaQM8kI@lore-desk>
+References: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,115 +125,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 02/32] mm/shmem: don't skip parts of a split swap entry
- when punching holes
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Mike Rapoport <rppt@kernel.org>, 
- Peter Xu <peterx@redhat.com>, Michal Hocko <mhocko@suse.com>, 
- Kiryl Shutsemau <kas@kernel.org>, Manfred Spraul <manfred@colorfullife.com>, 
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>, 
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>, 
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, 
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>, 
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>, 
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>, 
- David Stevens <stevensd@chromium.org>, 
- Kefeng Wang <wangkefeng.wang@huawei.com>, 
- Alex Williamson <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>, 
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>, 
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>, 
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>, 
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Dave Airlie <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>, 
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
- Gregory Price <gourry@gourry.net>, 
- Ying Huang <ying.huang@linux.alibaba.com>, 
- Alistair Popple <apopple@nvidia.com>, Hagen Paul Pfeifer <hagen@jauu.net>, 
- James Bottomley <James.Bottomley@HansenPartnership.com>, 
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>, 
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>, 
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>, 
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>, 
- Christoph Lameter <cl@gentwo.org>, 
- Roman Gushchin <roman.gushchin@linux.dev>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>, 
- Alexei Starovoitov <ast@kernel.org>, Xu Xin <xu.xin@linux.dev>, 
- Chengming Zhou <chengming.zhou@linux.dev>, Shivank Garg <shivankg@amd.com>, 
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org, 
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>, 
- stable@vger.kernel.org, Chris Mason <mason@kernel.org>
-In-Reply-To: <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-2-f66094116801@kernel.org>
-Date: Wed, 02 Dec 2026 16:25:17 -0500
-Message-Id: <179624671795.2841792.9232720270890845730.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="Aw8fNkRhfVtD3w9r"
+Content-Disposition: inline
+In-Reply-To: <20261125192531.1940982-1-sagar.cheluvegowda@oss.qualcomm.com>
+X-Proofpoint-ORIG-GUID: HZ9zx1Uciw5sg8ad5D8iH2is3SPmqxSO
+X-Authority-Analysis: v=2.4 cv=NPdAaE6g c=1 sm=1 tr=0 ts=6b108d1f cx=c_pps
+ a=hnmNkyzTK/kJ09Xio7VxxA==:117 a=RcFDq6c+avmIvxkL9iwlxA==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=VwQbUJbxAAAA:8
+ a=EUspDBNiAAAA:8 a=P9ILob_IFU2RldAgOg4A:9 a=CjuIK1q_8ugA:10
+ a=BIDXvaA6S5sl_s4Yt7kA:9 a=PEH46H7Ffwr30OY-TuGO:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfX5cWbvfZEebii
+ 02Pmt9EJ3ULn2scvCUd+xKUpN7QVC2e2z8rFVyvTMF3PIbGwvpuR5IfZdAOOA3DZwn5IV72xiYn
+ O1rutVlcl/Va4nrVXEoxIFp35vwiDxjJWvta8+NJhjMXVvkmMqRmNo4YypdCo/sHNmLz1bjzMox
+ OWs0zzx38lBNYA5Ga9lZqSNcKW90lJaNNbya2Uq26uu1W6bp4norl82uZg+hk2Q82DCeQNlYd7A
+ PZ9L18jMC2L5rkD6CAmDve/BekxDF6n5h3vmZkz+VNqFZamv01qWxdsVVGuiOJ7nIMhn3U8mC28
+ DjyNprTLQOtQrV99KMDK501n/o7krA134KIBYMRsYK6fA5zJGRzOt6/HDL0SOubsIUtUVPtbPpK
+ FbT3W9K34QYGEGBr/AAdZk/z0GDg/apprQSbsRtZfwnYi5FER/Cgbr5N29ji7en29AMKeQNR784
+ ETfzZT8Ta0Ey7Wy/b8g==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA4NSBTYWx0ZWRfX9M5cY7ZSusYY
+ mfERraNysJwYj5VymSOB5v+XkzjdcH48p0bfXzMGyqUgWipScYk8ZfPZAYxjuiCRsjR+2WinAGI
+ YunfQRkKYO1COEz4oVQPAhgoRFQejpI=
+X-Proofpoint-GUID: HZ9zx1Uciw5sg8ad5D8iH2is3SPmqxSO
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 impostorscore=0 priorityscore=1501 adultscore=0
+ clxscore=1015 malwarescore=0 spamscore=0 bulkscore=0 phishscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020085
 
-On 2026-11-29 11:06 +0100, David Hildenbrand (Arm) wrote:
-> The final loop in shmem_undo_range() looks up a batch of entries and
-> calls shmem_free_swap() for each swap entry. Concurrently swapping in a
-> folio that is smaller than the swap entry splits the entry. The first
-> piece keeps the value of the original entry, so shmem_free_swap() only
-> frees that piece and reports success. The loop then continues with the
-> next entry of the batch, skipping the remaining pieces:
-> 
->     hole punch                        read()
->     ==========                        ======
->     find_get_entries()
->       index 192: swap, order 6
->       index 256: swap, order 6
->                                       shmem_swapin_folio(), index 200
->                                         shmem_split_large_entry()
->     shmem_free_swap(), index 192
->       order 0 by now: frees 1 page
->     shmem_free_swap(), index 256
->       /* 193 to 255 are left behind */
-> 
-> While truncate scans again until nothing is left, a hole punch only
-> makes a single pass and does not revisit these entries.
-> 
-> Consequently, punching a hole into a shmem/tmpfs file with large swap
-> entries can leave old data behind if it races with a read of that range:
-> fallocate() succeeds, but later reads return the old data instead of
-> zeroes, and the swap space stays in use.
-> 
-> Let's fix it by letting shmem_free_swap() return the number of pages the
-> swap entry covered, and looking up the remaining entries again starting
-> at the first index that was not freed.
-> 
-> As the first loop in shmem_undo_range() already frees all swap entries
-> within the range, these additional lookups are rare.
-> 
-> This has low urgency, as the race is hard to hit.
-> 
-> Fixes: 809bc86517cc ("mm: shmem: support large folio swap out")
-> Cc: stable@vger.kernel.org
-> Reported-by: Chris Mason <mason@kernel.org>
-> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+--Aw8fNkRhfVtD3w9r
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-race is indeed hard to hit, i could not actually prove that i could
-hit it even with the normal tricks.  I did at least validate the
-behavior looks otherwise unchanged and the return value is a nice
-improvement.
+On Nov 25, Sagar Cheluvegowda wrote:
+> dwxgmac2_get_rx_header_len() only reads the split header length (HL)
+> from RDES2 when RDES3.L34T is non-zero. L34T, like all RDES3 status
+> fields other than bits [31:28], is only valid on the last descriptor
+> (LD set). HL, on the other hand, is only valid on the first descriptor
+> (FD set), and the databook's "Header Length Availability in RDES2"
+> table states that HL is available in RDES2[9:0] when FD=3D1 and LD=3D0,
+> without any dependency on L34T.
+>=20
+> A frame spans multiple descriptors when it is larger than the RX buffer
+> size. This can happen at any MTU, as XGMAC_CORE_INIT_RX sets GPSLCE and
+> WD with GPSL =3D XGMAC_JUMBO_LEN (16368), so the MAC accepts frames up to
+> 16368 bytes while dma_buf_sz is only 1536 at an MTU of 1500.
+>=20
+> For such a frame, the first descriptor has FD set and LD clear, and
+> L34T is not valid there. When it reads as zero, hlen stays 0 and
+> stmmac_rx_buf1_len() falls through to the rx_not_ls path, which counts
+> buffer 1 as a full dma_buf_sz although it only holds the split header.
+> The frame length accounting is then wrong and the skb is built with
+> the wrong data.
+>=20
+> Read HL whenever the first descriptor is not also the last one, and
+> keep the L34T check for single-descriptor frames. Also return early
+> when FD is not set, as HL is not defined there. The caller already
+> ignores the header length for non-first descriptors, so this part
+> does not change the current behaviour.
+>=20
+> Fixes: 96147375d49f ("net: stmmac: xgmac: Only get SPH header len if avai=
+lable")
+> Co-developed-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+> Signed-off-by: Abhishek Chauhan <abhishek.chauhan@oss.qualcomm.com>
+> Co-developed-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
+> Signed-off-by: Sarosh Hasan <sarosh.hasan@oss.qualcomm.com>
+> Signed-off-by: Sagar Cheluvegowda <sagar.cheluvegowda@oss.qualcomm.com>
 
-Tested-by: Gregory Price (Meta) <gourry@gourry.net>
-Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>=20
 
--- 
-~Gregory
+> ---
+> This fix was split out of the net-next L2 split header series after
+> review of v5, where the multi-descriptor case was pointed out to be
+> reachable with the current GPSL setting and to need a separate fix.
+> The net-next patch will be reposted on top of this once it is in
+> net-next.
+>=20
+> v5 of the net-next patch:
+> https://lore.kernel.org/netdev/20261120005243.3724402-1-sagar.cheluvegowd=
+a@oss.qualcomm.com/
+> Review comment:
+> https://lore.kernel.org/netdev/179548403438.3135.1804854034587814346@kern=
+el.org/
+>=20
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h       | 1 +
+>  drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c | 9 ++++++++-
+>  2 files changed, 9 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h b/drivers/net=
+/ethernet/stmicro/stmmac/dwxgmac2.h
+> index f8ab347f7b5b..0cdc0bc695c2 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2.h
+> @@ -437,6 +437,7 @@
+>  #define XGMAC_RDES3_OWN			BIT(31)
+>  #define XGMAC_RDES3_CTXT		BIT(30)
+>  #define XGMAC_RDES3_IOC			BIT(30)
+> +#define XGMAC_RDES3_FD			BIT(29)
+>  #define XGMAC_RDES3_LD			BIT(28)
+>  #define XGMAC_RDES3_CDA			BIT(27)
+>  #define XGMAC_RDES3_RSV			BIT(26)
+> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c b/drive=
+rs/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> index 6719ac6e395b..ed38aa358642 100644
+> --- a/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> +++ b/drivers/net/ethernet/stmicro/stmmac/dwxgmac2_descs.c
+> @@ -292,7 +292,14 @@ static int dwxgmac2_get_rx_hash(struct dma_desc *p, =
+u32 *hash,
+> =20
+>  static void dwxgmac2_get_rx_header_len(struct dma_desc *p, unsigned int =
+*len)
+>  {
+> -	if (le32_to_cpu(p->des3) & XGMAC_RDES3_L34T)
+> +	u32 rdes3 =3D le32_to_cpu(p->des3);
+> +
+> +	/* HL is only defined on the first descriptor */
+> +	if (!(rdes3 & XGMAC_RDES3_FD))
+> +		return;
+> +
+> +	/* L34T is only valid on the last descriptor */
+> +	if (!(rdes3 & XGMAC_RDES3_LD) || (rdes3 & XGMAC_RDES3_L34T))
+>  		*len =3D le32_to_cpu(p->des2) & XGMAC_RDES2_HL;
+>  }
+> =20
+> --=20
+> 2.34.1
+>=20
 
+--Aw8fNkRhfVtD3w9r
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQTquNwa3Txd3rGGn7Y6cBh0uS2trAUCaxCNHAAKCRA6cBh0uS2t
+rOoEAQCY2hxV2rXhBWRa92H8T8Mh49oI9ZBfBCZlYK1chk4X8QD+NxB31Q7Z3JF3
+5UbNn4VG7VB12I8VO02reP0QKL2WYws=
+=QkPF
+-----END PGP SIGNATURE-----
+
+--Aw8fNkRhfVtD3w9r--
