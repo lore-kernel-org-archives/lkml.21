@@ -1,101 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796207855;
-	b=uU3uEJg9FlfqCIJsZ8h34F3GvSX2MKKmslg9N7AEWHEsJT/rh8M4vJ5Moe2EphseCp8I
-	 tJcuxhDZ+48x7jA6FtNzv0GnSz2M7HqsKUMucX9oIepIEDYKTYI1/5c8Y7vS5hjbQUGk1
-	 2veRoY+w0aXS1nXEMJOOjjT0pE0+q2/HStQvimtlyMhhJCip7BKcMKEzMwh9WDkz7a3eN
-	 ielSAXxm6xSua2Sf783ktsnM6iugS+6DzC5VZsEq3pu/1E3S04wV+aaWjriHnJx9aaZHR
-	 GAvpFOio4qYF9EzWJjKlL5mL28OmWtBRJWhlN2ULi720bKJn+GFejZplFnNtrF690pA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207855;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rPkTslbPEut9gYoSIRiuijxOfks659bGoXSdMBvEut0=;
-	b=Qc86RLUm8bUZb3mZyaAjGHqmvjXO0w/Mz92L0ZV1FO7PI0QJGOggqhuPcY4h2WtoZRZr
-	 AHctUIY9dpy75sqLXTabxXPv0GfTobsPCsqMiPth8tuMYVW+wV7pl7drgLc8YHiZEBFoo
-	 nhlhMJTOM0UjFwX7tK+uFT+yRcnJXrjTxKqHEUiV+hp4cNc+CjrC1M4GrLj/61J5V17ji
-	 nXLC2Q6gQI3LxyS/bEniKxGPf5AgirEhTpqJ90gZxOE8VxVpGEQ3CwU+7Oqt4omceiCwe
-	 gAnFHZlHSbkyOrQwA05y3Tgho28KARBUQDXuwczHEYFsQxFXyB6nVQ/nlJAVVG01i4w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=bMMDAiBg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.50
-Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796207893;
+	b=P4/HfCjdsajUZ8cblrM48b5/OM4PhAqu3TacH/ri6Pej47tNPCKpJL5EDXPbAc1zSiTu
+	 R4kZfULm1pjWc7x8WEB0arWUAK66gXMhNf0ufAYY90EVc6gSUQOXEFcUMhTQL3yapbNhc
+	 2cE8GWdHnTptcB9C1tC8SoCa4NWMSmRabwyU9IAwH4DUbBFpzeHj6ChAWmF3+GacGeten
+	 wJ1+8rAdU3CjKTJT17VmP6wCZMlNTcwhAL38As664iGEAEN8CbQyHxwyZ873Ow5Q85j1E
+	 BDRbkmDTgRN15CVA4YN5Ui2R35FTELdy0aWiI8f+hNqqhCECxJy6IEM9GI//AJpqyPA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207893;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=cvA4QqCTcJedSks+DCu8/b4sFamo78I1TSlghgFsL9E=;
+	b=H/B9+EzANUttg7KKD4+AMC7nlxoW61S9cZhQuL3PovWBaca36/132vRWVguANabhOy2i
+	 K6WnjqeiVyMZ4ZAhy4yZAO09PSfYZ4aeKRgv0R265v2gMjAo3OoFFaLH737bLMAOCzl56
+	 2O0nmiY7jTSY9W7qax2AV5INVCgQZ9i0j+Qwc/I7fzCr1ylchzn2nIoWD06J16dcJ9RWa
+	 sFXepf78vsBn+/SHafknNa0VEZdwe6lRslX2Az0L5ArduqlcDXY8GvgVWJoWBe+qLCP9R
+	 M/Lrh1miZZ2n6uHa0xnFl1olwpvi9iKN5tMwQqTqUBeEdMcq4+rR8BW8D9vX+ACpiFg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2XA+K2+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206B6606A688
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:37:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 206B6606A688
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EB61606A68C;
+	Wed,  2 Dec 2026 10:38:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=bMMDAiBg
-Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so9059783f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:37:32 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796207851; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pSHeeFF2Eu+X7lhXYbunPJYGY23geL/rWXWlP9OcUh0/Fm0trtE4EYmbC2FBqudsOX
-         E/yySJ0C9iNbUb8W43YayFE4TOyZEB7JEa5DP6xFVFwPolAW1nhVc6SBdb0pWVt5U4Kh
-         vuRe0nAuys0yzSjECVb6C2XrPvIcR0wv5FqDv1h8ayNi2iMuhoNSVS1CvOb6rSBqM11i
-         kgsnxpZNMNsJSAp5y2lgEsh5rD7JNpkKFvZEZBxD+8EwgeQGxxxCu1s4webTT/e+5GaA
-         d8fnLQFXNuVwgyV+9yqRr2jfjyXMblzM1EDv/mKmH7Qu+Mf/PpXITu24LHtt0bDI+4GY
-         0XbQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rPkTslbPEut9gYoSIRiuijxOfks659bGoXSdMBvEut0=;
-        fh=JULZO76OFOC2FgIfTrnznGQhmXnYdjXbwtsoaha6Zfo=;
-        b=p2s0qCpDPpghMh2cDrkMK70adrEDztMVgmIzb4lETin/jIY2Wqx27H9fcnF0VGFCnn
-         ceGo7r2Z1L4sa92DfpTtpz2ELMZhYFYQYv4qA3qU39RNrrwC0BIt7ApUFb2X40RKAmQ4
-         m1x8WxklkI7QIOFkRIkpOb7n44rjPnzNpRxzrOys8NLVGVo14iZONT9Wbl2+UPx563fz
-         8HU2643+tPsLo3jn/snkCxNlgthA6U3cTlWYswqwENCG1nCmYPivUGVfDRmnNypikdJc
-         8Xg38SxAkXuoLWXytH8RTePE2k/3JVvI297ogqVBQfFSi+QCC50Nrevo9lgRsCSCnMOH
-         Qd1Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1796207851; x=1796812651; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rPkTslbPEut9gYoSIRiuijxOfks659bGoXSdMBvEut0=;
-        b=bMMDAiBgEfa9EtU+gwP54KUkeCGhK5r2YI5dxhxZJir5o7Rrezy685lvYTBd4WeXXQ
-         F0pU5EHPAO2PLVlgryhRixIKYukdjdXMfMdvEMeJKFCojQGWoUH9k14xd6eSTNhKa1V+
-         hltvkTiCAvtGCEkmKXzGI/iNAk9EfnFOtG9n1blW0CWOoyjLNUqQaLbua+u4h9MzYs31
-         cqcA7/Gno33e3kfciOCiofBpYvs7ye/Cb75YGW86T5ommbx7U6qNK6bZ8lM3EU8h9H4n
-         9pgLykLav5JzwIhKfiXBpD+ZUF9CemrHnTq+5jnyeyFnUsZf0cY65MQ6HQMMrGBWh6jr
-         otAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207851; x=1796812651;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rPkTslbPEut9gYoSIRiuijxOfks659bGoXSdMBvEut0=;
-        b=QedFIsxnUFWDhC03Nc78WwzVapR6pf5GpYmQHYqV2fcbTaA4X7skvlhbg2Iv8ZTCIt
-         51z9GHeMIeDaqh5VCCMRKURtTUu9tqpqjXWHCq/u0Nd9Sb407TR9w5AjtZnnnsf/dc4S
-         j3VgW7TNkvg4i2hPwnXhRkn2AgP5wbj9RwdZoOtXLkKbKx/735zWjqf1XyTiJxU3Cvr3
-         QRXxznODmTJKLNpJvRyIcb5fVPAq2FSOPo/hlGRkWDzqq34ucctCxUHn7DCdYRELBndx
-         a72tylypgmcx+najfUFBXH6NWdrhp83PrTXAf5FSLkGGBnl1QKevQY9Mi5Dl9B1MmHy7
-         1Zag==
-X-Forwarded-Encrypted: i=1; AL+hErFCLMWj6n6lRpWETDlarHla9ZGIhrGFtuPv75H6yVInahwTzzS234FgjXFqTZ5Z8xGTo36/3xl2YnHwpNM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8yDt8Xlw/rpsEYiuU7cgUpxND+q+/LMP/hhFI+12ME5gtqfzgL
-	DMGqIipRH0wF6qXFBLByFeXZUQcvpGen844RuKA6TRkC4NONPSE82VCqhd51ps7s4miG0iW229l
-	5XbShwA6i7htah0pRnEZs34cOGUFzffEu200GCKSAFQ==
-X-Gm-Gg: AZFdTZfRbVLzyxyX3b2GLBXF+eI0b7kGGYsSpsQOLSIkPb0e/w/6MFwtnXFxSK2kbDy
-	vA9uWTi3nZkOZ6A/2Kda67vfvzaIPsUm/WU+D5Dy817hJ41v+LoqFtR0dWy6o6jCfTnlNdjc8Lm
-	xqznjE0oy8FMMzt75ayEDUxMJ+bi8sJ1G5nxqCnG3dIOnfZ6h3lMo97zOlQu+xG8LyffS+5mR/S
-	C0aKwUTY1O1ZNnPaOc03RNL+z/Ap3alnlsv6veTnLrcJDNE85lVVfQOPD5INEr+9ecBJ9LcugZL
-	ZkTJUtXCKcVjNZsBNubCVgAjFxh+usprda0dL9F+2bKNLRfKGkVjmxY3Szg130UmhKewBo5p75H
-	+O6iGTIkKtzltvjt8EQ4RwM7PPY1K0kusCcI1CkjosUdHEbzSPTJG8qEagbUws6os1nnYgpEfPz
-	h2PlbFb9QqQ5j0bnYysSmbeHFURY6vgzGInjG7Iky2o/2OGlq0sCI6
-X-Received: by 2002:a05:600c:5487:b0:4bb:5de1:e92c with SMTP id
- 5b1f17b1804b1-4bb88813157mr787375265e9.26.1796207851307; Wed, 02 Dec 2026
- 02:37:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=g2XA+K2+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6202D1F0089A;
+	Wed,  2 Dec 2026 10:38:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796207892;
+	bh=cvA4QqCTcJedSks+DCu8/b4sFamo78I1TSlghgFsL9E=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=g2XA+K2+41dWZrjNWlnWmUcIj0TBggEuviWW6/8eRPk/jr+iR7ZaHkBeagJTeSrQp
+	 /yBpyRkIahuU+zl9d3kpKZrE9Fn91GW1IeGp2vTw1ZGg/OS06SHXKlkpgX5vs7mIvQ
+	 fMZ6UtQFv8T9tECf+HwOWHZQKxv3FGHgGIfhJcp5vX3+WsFG4NawasPYogOBbkIbyy
+	 WIkA+xKBKwHWycGAYrkKQvPsj0kxP/Uyfodeb7jteBSNta5i9UxUqloVN6hS6Y8x4F
+	 lfaBbfAyFjgf0KqxvhPuIVB6pqtFcatyP6XqHLmAlNagjOnnwAC0/v2VKGJwq4Mha4
+	 AX9DGjOYH2bJQ==
+Message-ID: <9c529882-3686-4177-8eca-d76dcc338389@kernel.org>
+Date: Wed, 2 Dec 2026 11:38:07 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,98 +51,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261130094214.263404-1-shankar.c@oss.qualcomm.com>
-In-Reply-To: <20261130094214.263404-1-shankar.c@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Wed, 2 Dec 2026 16:07:19 +0530
-X-Gm-Features: Aa3M54pH2aVrANcADaFgyvL2CmwSRn6Us2DSU4lCnqbc26cpMKbcXttodZDxqDQ
-Message-ID: <CAAhSdy0WQpAYHAhQN7NcaqOtx8Juvfs+x+GHZAL7wuqRiA-QZg@mail.gmail.com>
-Subject: Re: [PATCH v2] irqchip/riscv-imsic: Use the global config for ACPI
- fwnode lookup
-To: Shankar C <shankar.c@oss.qualcomm.com>
-Cc: tglx@kernel.org, radu@rendec.net, pjw@kernel.org, palmer@dabbelt.com, 
-	aou@eecs.berkeley.edu, alex@ghiti.fr, sunilvl@oss.qualcomm.com, 
-	linux-riscv@lists.infradead.org, linux-kernel@vger.kernel.org, 
-	shankar@fw64.net
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/6] w1: Free slave structure in w1_slave_release()
+To: Lee Jones <lee@kernel.org>, Evgeniy Polyakov <zbr@ioremap.net>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ David Fries <David@Fries.net>, linux-kernel@vger.kernel.org
+Cc: stable@vger.kernel.org
+References: <cover.1796204137.git.lee@kernel.org>
+ <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <04fc999ac2352c9b97aaa284983a2a44bd0c12e4.1796204137.git.lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 3:12=E2=80=AFPM Shankar C <shankar.c@oss.qualcomm.c=
-om> wrote:
->
-> The IMSIC firmware node is already available through the global
-> configuration, so the separate ACPI fwnode pointer duplicates that
-> state.
->
-> Signed-off-by: Shankar C <shankar.c@oss.qualcomm.com>
-
-LGTM.
-
-Reviewed-by: Anup Patel <anup@brainfault.org>
-
-Regards,
-Anup
-
+On 02/12/2026 10:36, Lee Jones wrote:
+> w1_unref_slave() calls kfree(sl) immediately after device_unregister(),
+> violating the driver model lifetime rules.  If another thread holds a
+> reference on sl->dev (such as via sysfs or device iteration), the
+> embedded struct device is freed while still in use, causing a
+> use-after-free when w1_slave_release() later runs.  Similarly,
+> __w1_attach_slave_device() calls put_device(&sl->dev) on registration
+> failure, so freeing sl in w1_slave_release() means
+> w1_attach_slave_device() must not touch or free sl afterwards.
+> 
+> Move kfree(sl) and the final atomic_dec(&master->refcnt) into
+> w1_slave_release() so both the slave and its master remain valid until
+> the final device reference is released.  Adjust w1_unref_slave() to
+> decrement dev->refcnt only when refcnt remains non-zero, and update the
+> error path in w1_attach_slave_device() accordingly.
+> 
+> Fixes: 9fcbbac5ded4 ("w1: process w1 netlink commands in w1_process thread")
+> Closes: https://sashiko.dev/#/bug/linux-8d066669-dde3-4c3f-a842-12383edebc99
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lee Jones <lee@kernel.org>
 > ---
-> Changes in v2:
-> - Store the global configuration pointer locally to avoid calling
->   imsic_get_global_config() twice in imsic_acpi_get_fwnode().
->
->  drivers/irqchip/irq-riscv-imsic-early.c | 9 +--------
->  include/linux/irqchip/riscv-imsic.h     | 8 +++++++-
->  2 files changed, 8 insertions(+), 9 deletions(-)
->
-> diff --git a/drivers/irqchip/irq-riscv-imsic-early.c b/drivers/irqchip/ir=
-q-riscv-imsic-early.c
-> index 06726a062b75..0fb5484d0cd7 100644
-> --- a/drivers/irqchip/irq-riscv-imsic-early.c
-> +++ b/drivers/irqchip/irq-riscv-imsic-early.c
-> @@ -248,17 +248,10 @@ IRQCHIP_DECLARE(riscv_imsic, "riscv,imsics", imsic_=
-early_dt_init);
->
->  #ifdef CONFIG_ACPI
->
-> -static struct fwnode_handle *imsic_acpi_fwnode;
-> -
-> -struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev)
-> -{
-> -       return imsic_acpi_fwnode;
-> -}
-> -EXPORT_SYMBOL_GPL(imsic_acpi_get_fwnode);
-> -
->  static int __init imsic_early_acpi_init(union acpi_subtable_headers *hea=
-der,
->                                         const unsigned long end)
->  {
-> +       struct fwnode_handle *imsic_acpi_fwnode;
->         struct acpi_madt_imsic *imsic =3D (struct acpi_madt_imsic *)heade=
-r;
->         int rc;
->
-> diff --git a/include/linux/irqchip/riscv-imsic.h b/include/linux/irqchip/=
-riscv-imsic.h
-> index b7be1aad7774..886f82e52546 100644
-> --- a/include/linux/irqchip/riscv-imsic.h
-> +++ b/include/linux/irqchip/riscv-imsic.h
-> @@ -96,7 +96,13 @@ static inline const struct imsic_global_config *imsic_=
-get_global_config(void)
->
->  #if IS_ENABLED(CONFIG_ACPI) && IS_ENABLED(CONFIG_RISCV_IMSIC)
->  int imsic_platform_acpi_probe(struct fwnode_handle *fwnode);
-> -struct fwnode_handle *imsic_acpi_get_fwnode(struct device *dev);
-> +
-> +static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device =
-*dev)
-> +{
-> +       const struct imsic_global_config *global =3D imsic_get_global_con=
-fig();
-> +
-> +       return global ? global->fwnode : NULL;
-> +}
->  #else
->  static inline struct fwnode_handle *imsic_acpi_get_fwnode(struct device =
-*dev) { return NULL; }
->  #endif
-> --
-> 2.47.3
->
+
+
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+
+Best regards,
+Krzysztof
