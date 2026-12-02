@@ -1,45 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796248751;
-	b=3n+lRVskqPQeILuIc18miIvcR1vpBOXVpKL8cQR+Hf2+3lC81TBHV83/7jNyZSarFfmp
-	 LjNUuCXbAfl/ls4SgvFUoTOhfbu6uspN+l6Svihr11VX9bngZjwAadjy1JNK9rrDpQwzL
-	 YBz3mIEfk5DWDMXRRyWTIMAWadfAsll7W+HaQtUe0fZy44zWbPDuG5Wf9oYPOshN0nNRu
-	 WTnT41yyeaHt6++7UogICh/F0kx2Zv5IWb6nRm5fS/DPrV2We+tCGJa7/4tWVjazzH1z3
-	 TtnaC/dikJDcEk5EMale07lYz1wE6Xo17RL6SeaKateHp0DpOseO6t3yPrOC1tyQEOA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796248751;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=aVgg9g9GTO+TWkUoW4p7mW1upvVutS+5Ykjwos2Vys0=;
-	b=RO7684teRKjCjSryPnY4h/Hdau6MKPTlt17X2BgW7x4jRtIZLprfF2WW7aPTys5otkkW
-	 G1XqP3OqQHHSsJFuzhtxivZVuCJQFR7CTB96Fp3DbW4fdfX8YUSLft5DCSOyx32yDqroA
-	 QCm/Z9y8lSSu1UzsLJrmO7s6uCF1QNqCcbC+1ikAbv1EGaxzvY6fSW/LkpAQE/bixKCPu
-	 NqQT+dORMhtio2A1YT8sPrCPNNYNADWsua9b9wA4fMg/U1Cc54NdND2QDocGCD7UU5YU+
-	 di5RPLCiMhysxK8WlcAYfPFz9W4O3gtvcR8zohNgE7pxsPwGMP7vMZu/m4nu77F6Flw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDvsIEyV;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.68
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796248820;
+	b=rldgX2HKSXRVWxX1a9h1wMMS6TIl/+6buda1sONmyXbLkJErv1xzgGf3vfpRBCCMQCn1
+	 xTzApCC+O1t7adAzAJsT3/K7kU4/0WX21q5t50LTh5Ephv6CZfUZKwNAGcgK4IiWkA0h4
+	 FbYk47jHIUFPdNSK+UMT+KxVY22XYKR72Q1utc/JLj/308mxsvpLzkMCmxFHcka/PEltz
+	 9Dm4PZ9w3UVFEWnm/9+hJ5w9BPV/namzL1Cn4RdYuOq2FnLsbqkj0XBkKfJ/N59jSRnEB
+	 3Wg5ohzkf/e5oEOyK4hL6+XsjMICBmfRc3Yim0t0UoUbC0ERPho2yXqpe7/tDFPZ/Tg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796248820;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RdH4/T7M/1g29Xj8IkegW4bVDDibkcOXVI+IclMcBgg=;
+	b=a4YUGFpnt3JlJVVjDb+PjyGZlrL0burl7q3L9PSGcH1h/dgZu57N+u75cngks6uxStiP
+	 rYTe0dcSS82RXRaOgxZnyclEoojQKnbBl9JcopMZ27SKPC1xDuW3MtVihg3ZwmRpiIsTp
+	 bTL5BKCfALqkVFhaT2Rcnj5CzLTt30gN5zewSYk7xrnQfM+f683n4bIC8ZsP1QlMDA+Gc
+	 wFLpHkSqVD5QebE18g5NCU258fQ4ZUbBSNeOZ9F31l7LotlQiBN01YfLUpgwC8GPu95Xb
+	 a4ynkOjCCcA+5sF115+sH5sc4flsPHVCPZk5KZFFNaEb/ftiTWFfE4ZLOgP+TpnFhZA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KNTAvbSv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.68
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010068.outbound.protection.outlook.com [52.101.61.68])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C58BF606A330;
-	Wed,  2 Dec 2026 21:59:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BB3D606A32D;
+	Wed,  2 Dec 2026 22:00:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BB3D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gDvsIEyV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EC7BE1F00893;
-	Wed,  2 Dec 2026 21:59:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796248751;
-	bh=aVgg9g9GTO+TWkUoW4p7mW1upvVutS+5Ykjwos2Vys0=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=gDvsIEyVzIn3/WlE/7XCxHzI4tGTRyxRYqVYNOmW8Sh2uQP65OtWROde9v4uOPYhR
-	 4n1vmCgWc09AOnbvt3G22lP7NnBiljko76u37kQ6fZtFpaW5GlsmoEwOg+DB4S4bT1
-	 C34OvcEddxd89sm46tQN9YTW1yayDI8ZxHTCmAzqhekkk4j+/tmzyY+aHt8X8AKCKm
-	 RWZHn7lYHY/LkWI6s5u2Lijuq4kD3U+sqhsIXRA2KHfsXwqOO9RTpsSdlblpFO8LpS
-	 TFuUFNMydv0O53NXz0PN4TZypkjXMJI386vqf2tDAeyvIciRbLN6MAGiL8KNVVZ6DQ
-	 I9zFh1gkDRPTQ==
-Content-Type: multipart/mixed; boundary="===============6742239364527120735=="
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=KNTAvbSv
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=r/wIKoFpeTchXyDYDYIYppfVto7IDmQXhNaDohcJRPYf3f4UOAglPQN35iKlWJiq68RcUo6zb04b3iaIDBujCAiLFEtU5sYom0gDYY0Q5A95UlSUrR9bhKq6XA0BZlH4NqGcup+KfUDc38UcBz8Zrp4x/2RjcQCr9YqI7iuSaJX8Bo4Jjxjt6R4U6FNCjswK8Z2c7b4lgajI2eHBQ0Lzvv4Wq4XbXggadLAKrOPI/whSLubVigo0+koT9lsMuLJ+pwxWth+BeUOLKbY05ikmNbwBpGvCve79vF++yIAjebWDh4Dhvfo3hdqPJt6RgjRSs5uGWNBs2l0vojYhv3nObw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RdH4/T7M/1g29Xj8IkegW4bVDDibkcOXVI+IclMcBgg=;
+ b=v+XS95WU1zhUfVhJi9pMnT9MrWrJR/no/6h0UaO1GpDM/NUWMnwz5Sm49ds0IzY1w/24HsuJ7gKWu9TyXiFLcqdpiRFPRdEKBcbbEx4B3FeiOXZScIFSwHuqP/doAj7q9WnAVYsScW/6EHL+K4t6T8cMzga7cYO6NEJEYZtaL1jhyENqIh3CtTXBaxx1RC4Ug5Ge3gPUyLKVLfZz4rGsgBv1o6hqGV1ijw0oXYjD+6PWNXolXKgPf0wuNlzYgUjiLNhHTmPileBsrRffE6kUfW9yLT7f8WVnU7cqlOvCY8YHkAEuGVpXGfB6J8LCbU3XDMAisdeWAftAUIg7/u+vyQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RdH4/T7M/1g29Xj8IkegW4bVDDibkcOXVI+IclMcBgg=;
+ b=KNTAvbSvjx3lOme1RpkIF+UcouUBlBUY1hZP63lrx3ogef7W35/otS78ZRn9vMnKvburIi3h/Yxcbk+YCcsjIYmC2qAiVA2O/ZOlibjo9OdgAuh4jdEAMpJE7iwDU1rlUWDeWk8+7EcVm+PKDEpA7/sGYLNYiiGc2ObdBHZxnhY=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from DS7PR12MB5768.namprd12.prod.outlook.com (2603:10b6:8:77::18) by
+ SJ2PR12MB8943.namprd12.prod.outlook.com (2603:10b6:a03:547::17) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 22:00:12 +0000
+Received: from DS7PR12MB5768.namprd12.prod.outlook.com
+ ([fe80::5d2c:ba94:5102:679b]) by DS7PR12MB5768.namprd12.prod.outlook.com
+ ([fe80::5d2c:ba94:5102:679b%4]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 22:00:12 +0000
+Message-ID: <444f6c68-8571-436a-a763-f55e236bd472@amd.com>
+Date: Wed, 2 Dec 2026 15:00:10 -0700
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 11/15] dt-bindings: soc: xilinx: Add Versal AI Engine DT
+ binding
+To: Krzysztof Kozlowski <krzk@kernel.org>,
+ Gregory Williams <gregory.williams@amd.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Michal Simek <michal.simek@amd.com>
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+References: <20261118233211.4121361-1-gregory.williams@amd.com>
+ <20261118233211.4121361-12-gregory.williams@amd.com>
+ <29fc3b0b-1ae8-4939-8d4d-4bcebe80e4cc@kernel.org>
+Content-Language: en-US
+From: "Williams, Gregory" <gregoryw@amd.com>
+In-Reply-To: <29fc3b0b-1ae8-4939-8d4d-4bcebe80e4cc@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CY5PR03CA0007.namprd03.prod.outlook.com
+ (2603:10b6:930:b::39) To DS7PR12MB5768.namprd12.prod.outlook.com
+ (2603:10b6:8:77::18)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,151 +102,200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <eb3f5dd031c7dd7578071fb58d9384a1e9047ed555d8b4eeada77f7fd4188df3@mail.kernel.org>
-In-Reply-To: <20261202210415.517651-5-bgardon@google.com>
-References: <20261202210415.517651-5-bgardon@google.com>
-Subject: Re: [PATCH bpf-next v4 04/17] mm, bpf: introduce bpf_out_of_memory() BPF kfunc
-From: bot+bpf-ci@kernel.org
-To: bgardon@google.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,akpm@linux-foundation.org,hannes@cmpxchg.org,mhocko@kernel.org,shakeel.butt@linux.dev,roman.gushchin@linux.dev,tj@kernel.org
-Cc: jp.kobryn@linux.dev,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,rientjes@google.com,surenb@google.com,joshdon@google.com,sweettea-kernel@dorminy.me,zhouchuyi@bytedance.com,laoar.shao@gmail.com,benbwgardon@gmail.com,bpf@vger.kernel.org,linux-mm@kvack.org,cgroups@vger.kernel.org,linux-kernel@vger.kernel.org,bgardon@google.com,mhocko@suse.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Wed,  2 Dec 2026 21:59:07 +0000 (UTC)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS7PR12MB5768:EE_|SJ2PR12MB8943:EE_
+X-MS-Office365-Filtering-Correlation-Id: 4e6d1b8b-a2ca-4c97-801a-08df50bfa34d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|261022105027099003|10067099003|56012099006|261028144727099003|261026121527099003|261021121427099003|261102123227099003|261022075727099003|261026140227099003|261009221227099003|261009223027099003|261009220027099003|261009221727099003|261009223327099003|4143699003|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	C7YBdtkAK349ztn1JE9aDpVGRkmxyOXGHUqDOSyUvIGPkADVuuJjGM15IASDxeVRHJ7/aG9kOAxNr8EcmAGIZBhBoF0M53XulsvaewtiJvM/WJCIBPM2Q1eTpDLsKZmvh/tcECSZjT6822cDr2/Nsis6DCfbRiOcOWGJQAIzoii7LRq1fyXJ5LrfQ2ZQtpRkjeb5PZ9we0hmXf3D5KF2BTu08HVN0/WTVKkh8XoGPMwvFVJrTufF0KBm9mXkYUnBvYWfw3tUrocQLv4ypFeXmzREDeGlgSYhxNgNfb6mtCWoR4d+GBfI17fofO9Tn2cN9q1YVOtmn7f//sg91zoOWVxJnw1Jc/yjTpYslvMtyUW84rrJMyVLSBY8NzHXeLG8KTBA6tjItIz2Gd1ZNye+a1fo/kHhyVUHrrJjKNgZjTx9Eypr3Yz4fWKb2/Z1j2eihs1XroI9bZR2O8gYUg9Vt2cSPZ4AQvJh+tZimFo1yYDiGsFhbiStfOlraK1haX5/gRS+fPh4qHOZgiNKj9EZ6FGBryK0ihRGDJ5cXfKs7NV9GeavZ27dkYFf5Q+HNwLy0smx7NI1MMZa9i+rzzAL/cFC0Rds1uoPDR1QkYjcqYtxLPYwVRQJm8jz+DRMppzD
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS7PR12MB5768.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(261022105027099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261021121427099003)(261102123227099003)(261022075727099003)(261026140227099003)(261009221227099003)(261009223027099003)(261009220027099003)(261009221727099003)(261009223327099003)(4143699003)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?TUJBQS90UWRJaTQwNzJhcld4bitlMVE4UVVVQkk3Nng1SWJOQnBQMEovWkti?=
+ =?utf-8?B?V2VlK213UE52TncxUlhyN0tEM2ZqZEFESG90VjNOU2g1ZVVKZm1yd0NkSmFt?=
+ =?utf-8?B?SGxjRkdUcnVpaU5HdUZVZElCeDNSRVMzZ3dibVc2Nloxb2tjVmwyYlZSbDZi?=
+ =?utf-8?B?aDB0enFRaFlvMmFMVmxtOVJxeVBZRmFiTDBpTlA0OUxsU0o1SmpxNzdGMWRu?=
+ =?utf-8?B?YXZCOGI0czRSSnRuT3VzQlN1aWkrdjhjdU41QUYwUDZOL2VyK3hPUVRWS3JL?=
+ =?utf-8?B?ZHZYcWszY1NGYmUzWFQ1bFlpd0hYd0lhbzVwVlBJa0ViaitRdUtON05nSTFj?=
+ =?utf-8?B?L2FTM1Y4S21LdVBuOVc3dm9BZ1NOYys1ZERWYTRtZ2xocmFUTVBoN0k2K1Y3?=
+ =?utf-8?B?NExyNmplQWRTTERrN1dmS21ZN2NpdHpjTjQycUZUdmREMDVYendqLzBEOVZK?=
+ =?utf-8?B?VlVvZVNyN0RLWkhIV3NtRUM2emp0M3NtNkxWWGZIMVpxY1lsZUhBSXJPZm1N?=
+ =?utf-8?B?Z2JVSGFCK2hxNDVYRW5qR2hUQnJkdFZyNnRkTS9hV1l4c0N5OXZZcW1GbTVv?=
+ =?utf-8?B?QlVObXZPY2JRVzdHVHprM2tTYm4wZ2RFSmVlZW5iR05aQXFET3ZtZktNdlJH?=
+ =?utf-8?B?NU5nSWxyY0JCM0lsVFVwQTNHdjd4cmJrcnhTRjNQeEJtRWQrOTVoYnc3dTIv?=
+ =?utf-8?B?SXNCR05CWTRwTytnV244NUhXK0VJTDNUblFJR09hWUlRUDlpNFFVRHZxalJY?=
+ =?utf-8?B?TzArZTcwcmRZcWJDR0E3MXdXczY5alNoc3dPakdIRW1KOHVQNGkweWlNZmh2?=
+ =?utf-8?B?aDh0Zm1GeWtVUmRkdjZrNFlHU3BoQ1BzSWRSK1dsV0VOcTlkRnZYRE9jU011?=
+ =?utf-8?B?TURzeTlkS0FZVk9LaVNFNGRZUm5vYWtzNGFUN3RvczMrdlN6NVhubjBLVFRt?=
+ =?utf-8?B?RmNJZ1V1QkNBSk1Hbk1mU080Q2MySmdyQzliaE41ZnNVZHNsTzJ0TWM1OEFX?=
+ =?utf-8?B?MU96dkk4SmpZVGZ0cFliODVtelM5Mzhlcm51Z2ZRY2tpRXg5eXZUSnpDRDBs?=
+ =?utf-8?B?UkdNTzdBdUdhbnBpdGsvM296dnBIelRjaTYrYWtEekRxcVV4RlY5NUdFTmtq?=
+ =?utf-8?B?NmFZSHdnaGc4YVlndmR6TStjRFp6K0JHS3hjTE9QZFRXVWZSZm15RjRLZ0Fp?=
+ =?utf-8?B?QURydU8zOFpWdC9qdmphd2dWMm83R1QrbVI3cENLQ0F5OS94bHBqV203YzNR?=
+ =?utf-8?B?R3JqTVV3ZEhwOXBpZ3RpR0lrZ3R0b1NzcnoySHpSaEVjYmNZc2p1YUFFbUwy?=
+ =?utf-8?B?eE04c2FsY3REMTloRzl2eklhNmxqVU1Ld0VqWHJ2bm5PODNXbjRQMzdST2lr?=
+ =?utf-8?B?UWhwSXZFSzVpTStNYlliQ2N6UHJldVJvL0IxbU11TkFkRWl6a0xHV1Z5Uksz?=
+ =?utf-8?B?OGtSOTg1cU1RazZxN1d4aXBEb0JvVlpNNW12SEFKdHgvcDdBdXZmN2V3eU1C?=
+ =?utf-8?B?N1h1azhXRnBGajQxSG9NVmhtZ01KZ1FnTHQ2YkRvUjJIbktWamRsUGJPSDFv?=
+ =?utf-8?B?SDN2ZnBqak4xdUFJektzNjloZnpjMHMxRnpuWWt1eU9SanNwUTI1ZDZEZkRF?=
+ =?utf-8?B?ZUZpZ3ZNcDNZQXVyQlZzY0J6Rjk5cHVlSG9jelhxcVBydFhZbGVzQjBYdG5D?=
+ =?utf-8?B?YTNHVDdjSm1VZ0Y0akp4bXY3UndIeXRDSXg0Y0Y3bzF5MXp5YnVYNW90Y25I?=
+ =?utf-8?B?Zi82RHdpRmJCT0l6MUNvMS9aZFREcmdOOVp0bS9KeFNUOEVuWmVqK3N5Rjd2?=
+ =?utf-8?B?U3Jtb0NGZzd1Q3lpdkpCeWlnWjdFMng1U0E1cjJYZ1BuZmhiSkxySjU3R3pV?=
+ =?utf-8?B?TndSNEp3WFRDbXAzRUVVNEtiL004azVlUktXWWZWSXNka05QTStMdGpqSUVQ?=
+ =?utf-8?B?YWFKMjNRYXYycFRxYkgxdlZZYUdLUEloMGtvQjVOVldmYitPdU5KdHgvODMr?=
+ =?utf-8?B?a2JtY3V0SzlxT0ZZU2xxeVY4ZUE5eGdsMjBwTmhvWE1BK0U1Q0FNOVBaZDAy?=
+ =?utf-8?B?bW1lbHl5Y0xrTzZkcjB6WE9Jd1MxYmwzbzc3MWN3ZWtRcmNvbVNFSlJLY1ly?=
+ =?utf-8?B?QjlCUk9wMHJ1NjlpSEFLaWU4YnI1ak9Qb1c3UFNyVFRkdS9PelMydkNrMnkz?=
+ =?utf-8?B?L2RLdlB5MUdQcUgvRERJQzdTMzE5bmtzSmhGOW01cXYwRFlMMDh6WlNDUFhQ?=
+ =?utf-8?B?cnMyUzdmcERuejdyYkVkOGp2ZGUwWDJzVVBmejQxOTB3RER4UGhlMFJ1cEdO?=
+ =?utf-8?Q?NbXG+HDAAO1cKqblYQ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 4e6d1b8b-a2ca-4c97-801a-08df50bfa34d
+X-MS-Exchange-CrossTenant-AuthSource: DS7PR12MB5768.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 22:00:12.1284
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 0sFfbVx8INBsTvpIA2JFRMK9rOliqPLBvMSIZX9HaPMPBpVnh6aUYtkFpBzkz5Va3YyZZCDyc/gJ/HYQfVU/zw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8943
 
---===============6742239364527120735==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+On 11/19/2026 3:59 AM, Krzysztof Kozlowski wrote:
+> On 19/11/2026 00:32, Gregory Williams wrote:
+>> Add documentation to describe Versal AI Engine device tree bindings. AI
+>> Engine is a tile array based processor with many cores and local memory
+>> cache. Data routing between the cores is done through internal switches,
+>> interface tiles are used to connect to external sources such as memory
+>> or PL. Configuration registers of the device are accessed through a
+>> memory mapped AXI address space.
+>>
+>> Signed-off-by: Gregory Williams <gregory.williams@amd.com>
+>> ---
+>>  .../bindings/soc/xilinx/xlnx,ai-engine.yaml   | 61 +++++++++++++++++++
+> 
+> Soc is dumping ground of things which do not have clear function. This
+> has a clear function, so place it with other DSP/accel/NPU.
+Will move in V2.
+> 
+> Subject - you almost hit the bingo. Missing only schema and YAML for the
+> full one.
+> 
+> A nit, subject: drop second/last, redundant "DT bindings". The
+> "dt-bindings" prefix is already stating that these are bindings.
+> See also:
+> https://elixir.bootlin.com/linux/v7.1-rc7/source/Documentation/devicetree/bindings/submitting-patches.rst#L23
+Will add in V2, thanks for pointing me to these docs.
+> 
+>>  1 file changed, 61 insertions(+)
+>>  create mode 100644 Documentation/devicetree/bindings/soc/xilinx/xlnx,ai-engine.yaml
+>>
+>> diff --git a/Documentation/devicetree/bindings/soc/xilinx/xlnx,ai-engine.yaml b/Documentation/devicetree/bindings/soc/xilinx/xlnx,ai-engine.yaml
+>> new file mode 100644
+>> index 000000000000..6c97b5f0fb03
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/soc/xilinx/xlnx,ai-engine.yaml
+> 
+> Please read writing bindings document. Filename must match compatible.
+Will fix in V2.
+> 
+>> @@ -0,0 +1,61 @@
+>> +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> 
+> Why not using recommended license? Why doing this differently?
+I will change to recommended license.
+> 
+>> +# Copyright(C) 2026 Advanced Micro Devices, Inc. All rights reserved.
+>> +%YAML 1.2
+>> +---
+>> +$id: http://devicetree.org/schemas/soc/xilinx/xlnx,ai-engine.yaml#
+>> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+>> +
+>> +title: AMD AI Engine for Versal SoCs
+>> +
+>> +maintainers:
+>> +  - Gregory Williams <gregory.williams@amd.com>
+>> +
+>> +description:
+>> +  The AMD AI Engine is a tile processor with many cores (up to 400) that
+>> +  can run in parallel with some devices containing local cache (memory tiles).
+>> +  The data routing between cores is configured through internal switches, and
+>> +  shim tiles interface with external interconnect, such as memory or PL.
+>> +
+>> +properties:
+>> +  compatible:
+>> +    enum:
+>> +      - xlnx,versal2-aieml
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +
+>> +  clocks:
+>> +    maxItems: 1
+>> +
+>> +  clock-names:
+>> +    const: aclk0
+> 
+> Drop clock name. If you have to use output clock name as input name,
+> then it's just incorrect or incomplete, thus just drop it.
+I will drop.
+> 
+>> +
+>> +  xlnx,firmware-device-id:
+> 
+> You don't get device identifiers, sorry. See writing bindings.
+Will check this in writing bindings.
+> 
+>> +    description:
+>> +      Device identifier as defined by Versal firmware interface. This value is
+>> +      passed unchanged to firmware calls.
+>> +    $ref: /schemas/types.yaml#/definitions/uint32
+>> +
+>> +required:
+>> +  - compatible
+>> +  - reg
+>> +  - clocks
+>> +  - clock-names
+>> +  - xlnx,firmware-device-id
+>> +
+>> +additionalProperties: false
+>> +
+>> +examples:
+>> +  - |
+>> +    soc {
+>> +      #address-cells = <2>;
+>> +      #size-cells = <2>;
+>> +
+>> +      ai_engine: ai-engine@20000000000 {
+> 
+> Don't use your own names. It is not an engine.
+> 
+> Node names should be generic. See also an explanation and list of
+> examples (not exhaustive) in DT specification:
+> https://devicetree-specification.readthedocs.io/en/latest/chapter2-devicetree-basics.html#generic-names-recommendation
+> If you cannot find a name matching your device, please check in kernel
+> sources for similar cases or you can grow the spec (via pull request to
+> DT spec repo).
+I will take a look and change to something generic. Thanks for your time,
+I appreciate youre review on this pactch.
 
-> mm, bpf: introduce bpf_out_of_memory() BPF kfunc
+Thanks,
+Greg
+> 
+>> +        compatible = "xlnx,versal2-aieml";
+>> +        reg = <0x200 0x00 0x01 0x00>;
+>> +        clocks = <&aclk0>;
+>> +        clock-names = "aclk0";
+>> +        xlnx,firmware-device-id = <0x18224072>;
+>> +      };
+>> +    };
+> 
+> 
+> Best regards,
+> Krzysztof
 
-TL;DR:
-- bpf_out_of_memory() needs only CAP_BPF, so a SYSCALL program may SIGKILL the
-  largest host process; KF_PERFMON gate?
-- May ignore cgroup v1 oom_kill_disable
-- Questions about the retained WAIT_ON_OOM_LOCK flag
-
-> diff --git a/mm/oom_kill.c b/mm/oom_kill.c
-> --- a/mm/oom_kill.c
-> +++ b/mm/oom_kill.c
-
-[ ... ]
-
-> +__bpf_kfunc int bpf_out_of_memory(struct mem_cgroup *memcg__nullable,
-> +				  int order, u64 flags)
-> +{
-
-[ ... ]
-
-> +	oc.memcg = memcg__nullable;
-> +
-> +	if (flags & BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK) {
-> +		ret = mutex_lock_killable(&oom_lock);
-> +		if (ret)
-> +			return ret;
-> +	} else if (!mutex_trylock(&oom_lock)) {
-> +		return -EBUSY;
-> +	}
-
-Michal Hocko suggested in an earlier version that oom_lock be taken based
-on oc->memcg, so the behavior is transparent to BPF handlers, instead of
-adding the BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK flag:
-
-  "this OOM invocation is no different from the global one from the
-  locking perspective. Adding an external flag to control the behavior
-  might be slightly more flexible but it adds a new element. Unless there
-  is a very strong reason for that I would go with the existing locking
-  model."
-
-The flag is still present here.  Is there a reason to keep it rather than
-using the existing locking model?
-
-Matt Bobrowski also commented on this path:
-
-  "If contended and we end up waiting here, some forward progress could
-  have been made in the interim. Enough such that this pending OOM event
-  initiated by the call into bpf_out_of_memory() may no longer even be
-  warranted. What do you think about adding an escape hatch here, which
-  could simply be in the form of a user-defined function callback?"
-
-After mutex_lock_killable() returns, out_of_memory() is invoked
-unconditionally.  Was this suggestion considered?
-
-> +
-> +	if (oc.memcg)
-> +		memcg_memory_event(oc.memcg, MEMCG_OOM);
-> +
-> +	ret = out_of_memory(&oc);
-
-For a memcg-scoped declaration this calls out_of_memory() directly and
-skips memcg1_oom_prepare().  The in-kernel memcg OOM path goes through
-mem_cgroup_oom() -> memcg1_oom_prepare() -> mem_cgroup_out_of_memory(), and
-that is where cgroup v1 handles memory.oom_control:
-
-    if (READ_ONCE(memcg->oom_kill_disable)) {
-        ...
-        return false;   /* no in-kernel OOM kill */
-    }
-    mem_cgroup_mark_under_oom(memcg);
-    *locked = mem_cgroup_oom_trylock(memcg);
-    if (*locked)
-        mem_cgroup_oom_notify(memcg);
-
-Consider a v1 memcg with 1 written to memory.oom_control, with OOM handling
-left to userspace via the eventfd notification.  A SYSCALL program can get
-that memcg with bpf_task_get_cgroup1() and bpf_get_mem_cgroup(&cgrp->self)
-and call bpf_out_of_memory(memcg, 0, 0).  Would select_bad_process() ->
-mem_cgroup_scan_tasks() -> oom_kill_process() then SIGKILL a task in that
-memcg despite oom_kill_disable, without setting under_oom or calling
-mem_cgroup_oom_notify()?
-
-The only other caller that skips memcg1_oom_prepare() is memory_max_write(),
-which exists only on cgroup v2, and the series handles v1 elsewhere
-(bpf_oom_cgroup() has a v1 fallback, bpf_mem_cgroup_raise_max() handles v1).
-Should bpf_out_of_memory() honor oom_kill_disable, or reject v1 memcgs?  No
-later commit in the series appears to address this.
-
-[ ... ]
-
-> +BTF_KFUNCS_START(bpf_declare_oom_kfuncs)
-> +BTF_ID_FLAGS(func, bpf_out_of_memory, KF_SLEEPABLE)
-> +BTF_KFUNCS_END(bpf_declare_oom_kfuncs)
-
-Should bpf_out_of_memory() carry KF_PERFMON or a stronger gate?
-
-It is registered for BPF_PROG_TYPE_SYSCALL with only KF_SLEEPABLE and its
-body has no capability check.  Loading a SYSCALL program needs only CAP_BPF
-(or a BPF token delegating the type).  In bpf_prog_load(),
-BPF_PROG_TYPE_SYSCALL is in neither is_perfmon_prog_type() nor
-is_net_admin_prog_type(), and bpf_prog_test_run() adds no further check.
-With that alone a task can call bpf_out_of_memory(NULL, 0, 0):
-
-    bpf_prog_test_run_syscall() -> bpf_out_of_memory()
-      -> mutex_trylock(&oom_lock) -> out_of_memory(&oc)
-      -> select_bad_process()  /* for_each_process, highest badness */
-      -> oom_kill_process() -> __oom_kill_process()
-      -> do_send_sig_info(SIGKILL, SEND_SIG_PRIV, victim, PIDTYPE_TGID)
-
-That sends SIGKILL to the largest killable process on the host regardless
-of owner.  Repeated calls kill one process after another, the kill path
-ignores panic_on_oom, and no real memory pressure is needed.
-
-Commit 3e03955a6518 ("bpf: Require CAP_PERFMON for kfuncs that leak
-pointers or touch tasks") says that "Syscall, tc, XDP and cgroup programs
-load without CAP_PERFMON and can call kfuncs that give more than CAP_BPF
-stands for: ... bpf_send_signal_task() and the kfuncs of task work act on
-any task", and marked bpf_send_signal_task() with KF_PERFMON.
-bpf_out_of_memory() acts on arbitrary tasks in the same way.  The
-struct_ops path that kills through bpf_oom_kill_process() is stricter,
-since BPF_PROG_TYPE_STRUCT_OPS is a perfmon program type.  The commit
-message explains the SYSCALL-only registration as deadlock avoidance and
-says nothing about privilege.
-
-No later commit in the series adds a gate.  bpf_oom_proactive_kill(), added
-in 3beb2d6e2e66 in the same set, has the same exposure.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46974333971
---===============6742239364527120735==--
