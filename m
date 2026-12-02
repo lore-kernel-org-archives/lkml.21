@@ -1,98 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796254496;
-	b=J3+jEAaSicgtd2J/b4Fc4YHj4kEiKo9mvZ0Zc0OlsRr+V32PigW9bpq6vvAigvRUDvHa
-	 lticrOkKy9ImwqzqxNx6WXAHBeY37u8KgyQo2+77RaHkvBQf1S+Toa91OrZos1pO6ABs1
-	 fhUj+D9HM8sjXOvo5NQGkV8o8E3tdsGmcz2JaRPOHpOxzPbqVYO9xKCQenjRP9qmUqP8d
-	 32CX1e7WChHNujWgfX5ii8OH3RqerwNCKCbd+gvMM8MTDVEW6E0f8yKxFZX3eK0M40TRe
-	 b/jU025ah2pRcx4Vc6Kyqk0JwUYevCVnRwtv7snCQy1RGJomZkgPL/6pSz2nEfR0vHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254496;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
-	b=0/n/JVGtp8JJpSGA64wnGtK9E8tQzoKIwfsEdYeX46LGz98kCAhVeuVaby20669L8leu
-	 CaVYqL5vedY9JO86HJhWyYPNyQprgQGYl6qzzF89OuGd4cFYKFzxNtUiAqQEC1y10ktW+
-	 2+OWTyaqgrtTXXeu72tKnThICx3q9wdCLr/fFicnx40qTzlSY81MJ3CLO01YSufGl7I3K
-	 tXsX3BrUqzD3M0xSUS47vjlTGLO4qBG1j111p67gxTLZtcdjz/b6NTy4uJhbrUehLiECV
-	 k+iOOVfukmzT6lzCl2/MK9p+KRurTZas+af/XTnymStlGtFdedEnsvnAiK+8Mphcg0g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b54Atl0V;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.181
-Received: from mail-vk1-f181.google.com (mail-vk1-f181.google.com [209.85.221.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796254624;
+	b=uYcfb3y2NHFJHsFGRueywq+34lAXRJY2P46YRpt+yWxpjeANU+ZjOiUf6vXKZ4HmBGdu
+	 Nw2hkLVoYO7WamQmsPCQrhZZ6m4hf6mKFFU/usZDw9G5jJrFW4mfUM4ETQ3kBE9F7Gf4J
+	 zdPyK4t987Uudz1OHp0TmVu4V2vcAwgAHXis5qGcPsh6lco2D/4+MdHvWLGtlVaYJPCdy
+	 fNcej2/eLQkbrue5W91sSV2/6XIqk7kdZni7VVbMmaSjtRqmz0HSOmKXEKQhGKLZv4IoC
+	 PEfwbXtjyXmbVJyHm74/jCPoUrsOhs6oLi6r4u69igd2RkDVwU5HhQ6fO848tSJGqAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254624;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0uiTnwm8B1nkluo+nHVNzD4nC3pRTfwRJl/zxPuvM/Q=;
+	b=pZdXsjGSy5cnB38536yWxKGGuvWt4mDjlLW54YkRoiEOfDxPrvxUmd9hhDMryZKpZ8As
+	 +PatA3TlemYGcoRJBwxymNmd9UxRZxuOT4gL5Kmr444xSUVaAsgjZdOyv3wTg/EKJOKl1
+	 PJS2zOglbkQqbIUHFr/skDFmyS0cTLM1ty+XPoNna4/TD43aYytD4ngNB45ZhV9OLHu52
+	 Xvhlu3cN7ce4ceGrX4aw5vA5hdTuF3fN4IR3rk084Dlh4tQ3TFrIC2Ud39KmTZHY4VTMy
+	 DP78U4codPlJjhL81DcL3saIMSGiljpDsBgLxRXFkk5wgPGN3ThWgfESSscPeLTEVrw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LkmBBC/o";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C4F9606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:34:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C4F9606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 283B6606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:37:04 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b54Atl0V
-Received: by mail-vk1-f181.google.com with SMTP id 71dfb90a1353d-5eac319a6c2so9174091e0c.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:34:55 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796254495; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Z6Iw5f4/Zo5f4r7ND8kmM3Emc1Fr0rdqzmhKPYcULCBVTOX+UsGHBvGnNTVlScGLmz
-         osll+fBF/0+twwdO16YTUamYEI4mFdmoAd55MM6dMbGSGx0nvlkErn0kjbXXC1oYeMCd
-         AKZ2bGdKqk4I/sG17x7KPGT8zIf/DOS0lsbMsr7XAHuUf0KAautzXm2aeha9bbe47d+Y
-         sJ9iAtlwd01gfjVK9BPOM0+9pVheTdppSEA9d0gpB9zNe7UlG0lE+Qx60xcOND6BDfy9
-         LMbXYYhh0bJbSGeWHoyXeAQPXuyrrp7X+kPVtNiXO2AkuOKDp+G5KmFTKKPvQbi70sV3
-         3GMA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
-        fh=Cp2LMs6sqSVtQdk61PV5P6EKRwycFKgTvS7bjrN6nWg=;
-        b=dHvT5F8GbBosfzuXNbBwc2tlfQq4zYCNyrRGod7tXSGe/YUuVDyF3XlTWHe7CMDQBb
-         LKFM2FUg+CSWdFifhw57gEi1ORAtUVkV2sJNykRraboK9mSNjPtGvXunzcjZ5zsBA1Tk
-         NxPZ6/WwCaD5WGJ2Ftyuji2uiP0nc9V6A06b321iCCgA6rcRGpz486rgVCBTnMZggOQT
-         vtcL49sjJrboCIDnImRJl4r3lJ4myA71oDQq5idQFhkPqMc9K4xuHPe/uwDRv1ajyLOk
-         9cb5y8AlYK+DHCRzI31Y/8g8sQ+C4gVUDkdvZbI4cX7kiPTG04DqSmQN1eXA5pOwXQDK
-         worg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796254495; x=1796859295; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
-        b=b54Atl0VyNw5BiNNa3Z5IivnhSl4fIsOCNKwrjvKal6Hgs/7TTrr1kbwf9P6JOrGFa
-         lnlnGOmZHYtZknBM0Jk7tOHM/BXPe5hk9WnFpsux7qy4l+88X8n8iQMqHzH/1JvYYb7z
-         bmUQNtoKNzs5Vtm9EeGhrkgEbgrMV9rAvnnWoCVvEo6w3eP1MIV63LXyYkY+cl6hF0Vy
-         OOnniK/U+ypsyqyll+brIW9HtRq5dPpDB3w5bjtbfApOpTfcOdiRc0py5/j/GMA8kDZK
-         yGC8ZjhkTJ5O8wZo+zKRSqWlS0N76NX8l259gRfis4wq1g7QjYP6nCbVTgmS/yUkVa8w
-         v0IQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796254495; x=1796859295;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=KUH79DGm1bL9MjHU1o4qpyMyUrCe9Koaa+r2I0coQFQ=;
-        b=gYUUD1AN8BSRFMalKjlz648iRIEon0+NGpwM1IewrLRFNL7+uCc/ZCiIIT0jZjNOpV
-         NzlryoAazStKr+L2Ht4ciuEneTXDzMcyGe2kETi2duWjzoKQOhNQc/iimxkItqxjRCqh
-         ekQS4dIdjYSQiDbno1QmXNC3/lNguucP3NJC0Or+YltnNcqB2VxIRRTBDVhOxFTi5XUB
-         ySJAQ0TQMo/7/9PQvjpwvkiVUL3fdhFVDbCPwK2RIFn7M/3arPsZcyJZoz1SquQd6BqD
-         uA5MV+3Wu/kU30DVwohe8JRUMvGa/HNwvMZaWAl9PilZXckLchKXXbc0JpP96XhjxyLg
-         D5oA==
-X-Forwarded-Encrypted: i=1; AL+hErHN8/xE18g8tlps37RXdaEpbVbPQoTsDEgwUJBU7sk/GLj2Fartg1dIWJI82yo0i07rHpYQTQihESrg2iA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9ns14vH7igvlfsndtTMrPh1jR/UAfRR871o/u4GDzMAs+nfGoS
-	gQdBPVzOijichXMyNBO5UxrHlNTHeC2w4V7hbUeCWTXYxldhhmukHDrFP4KmRW0vQ1dID4MVMbM
-	ShH1TJ3+0+liTN+LPkSwbBmIbCFFRZX4=
-X-Gm-Gg: AZFdTZexk9RYzpWKSsPrj0ujuhRA7/OYMoHHgUwlUxQk4enE99+kKtktAzaxzzPeEyW
-	h7dxC933d6gzkYH3l4jmYCaoSlJiF9C0BHBhJGjV1dDhjYPvnDFLSrspDUIgtlDlHj/VRULIqI6
-	AFL31i3gw8kHFfcrvNl/HOHfmg9i5M2s1SkI3sgxbtxzZFpId829r3buH1Uv3w6ySWWKQpKrODX
-	xEV4wnB6Zj6GU10t6S84JxC619SVdDVnU19GIzS+qmPLdWjijlSoL4OEDFw1LxglwqsFEmZNG7B
-	KYlFDh+nuQk40mmFAgljpg+bV1drVa2ualWqa9kHU/pHoz+eUF4ro9LEVCTjMYlGoYnuVskzjIY
-	obQQJSgGN3b0LQIuLMYY1srNScJFXonaalVx3+T6y8baG/Jzif6N0xKt8NhtlJWwKScYUdK1qyf
-	dhM8GdvDvrhfV7a21aCQ==
-X-Received: by 2002:a05:6122:1823:b0:5ec:3e18:a8fa with SMTP id
- 71dfb90a1353d-5ee8af737e8mr30541405e0c.20.1796254494861; Wed, 02 Dec 2026
- 15:34:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LkmBBC/o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 003C91F0089F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:37:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796254624;
+	bh=0uiTnwm8B1nkluo+nHVNzD4nC3pRTfwRJl/zxPuvM/Q=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=LkmBBC/or+Wz1zXRScwR0MC8hUuSLPAQVynvFgEWYsYHIhnBYk5yn5iMBHqrOkrQC
+	 C0c+EslvAKWPIBbbWFwq3SzVFeX1OgQPe05RNR7MI/ksl7l6lyjTwOHyJ0lipYDLPU
+	 r88y5bdBqLwDX/MfyNkrWjAr2Mr7bocIp2swLqmUf8lut3QdHSmEgMuFrR/NHStkad
+	 EZ03MuwZUrFz2bviLWohj2Qz+ikmqv/1/JcEtvaw27ZXP/9zPykcMwHx68Ty8wRIkY
+	 8rb4E8DOYnThsTddP46JE3n8E3Ur1B8epTzXLmmI8VrYDzQSm25J+zqmjoPskUtQfX
+	 ouwxeVCEof+Fw==
+Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-386c71feeeaso11660903eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 15:37:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHnSrhhA7ekXTtjbW7qD7QKhXRUsOaqXsbwi0F6LV1ecRkvw56THX49RGpvlmeGtcAcCFSAKh+ozddxRNA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Buz7opgVer3AdFmqvmYgF0oSaj8UeqoVfMAZsAAc2pOHElDUQ
+	i32baxnK8RRmPFhYNRRKz8/xJYhO5bLDOpR+oEhcgTs1S14IgnBXvzr5NgnwGUFQRUZgLRuoTGG
+	4ddzVRDnjjPxops6SPMazZ2P58lJIFQ==
+X-Received: by 2002:a05:7300:6782:b0:387:2e08:8085 with SMTP id
+ 5a478bee46e88-3872e0883dfmr5705905eec.31.1796254623326; Wed, 02 Dec 2026
+ 15:37:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,70 +59,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Christopher Griffin <christophergriffin05@gmail.com>
-Date: Wed, 2 Dec 2026 17:34:44 -0600
-X-Gm-Features: Aa3M54qTptSAwpDj1gFVTGiYJr63_iiM3XYmc32XLNglWTnzmm2VBRHdtmN3L9w
-Message-ID: <CAKobHXAUZmEwOqNe8hjt34aXfTrqw4n9xBgYJ46JvgcVVQCZ0A@mail.gmail.com>
-Subject: Re: [PATCH ath-next 0/6] wifi: ath12k: fix MLO capability
- advertisement and peer association
-To: hangtian.zhu@oss.qualcomm.com
-Cc: Jeff Johnson <jjohnson@kernel.org>, Baochen Qiang <baochen.qiang@oss.qualcomm.com>, 
-	Rameshkumar Sundaram <rameshkumar.sundaram@oss.qualcomm.com>, ath12k@lists.infradead.org, 
-	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com>
+In-Reply-To: <20261118-mtk-dsi-irq-wait-v2-1-8bda52993c6f@mediatek.com>
+From: Chun-Kuang Hu <chunkuang.hu@kernel.org>
+Date: Wed, 2 Dec 2026 23:36:50 +0000
+X-Gmail-Original-Message-ID: <CAAOTY__hqW-dynUV06wrAhR5iW8fjmj4B6zCBoftd7qhc6Kaqw@mail.gmail.com>
+X-Gm-Features: Aa3M54qHaUVu3rc7VeltDcyEE7jHLbnIvV5hzSbX77b-Or5-hlfKONvqIdpSvTQ
+Message-ID: <CAAOTY__hqW-dynUV06wrAhR5iW8fjmj4B6zCBoftd7qhc6Kaqw@mail.gmail.com>
+Subject: Re: [PATCH v2] drm/mediatek: dsi: Don't let a signal cut the IRQ wait short
+To: zi-hao.huang@mediatek.com
+Cc: Chun-Kuang Hu <chunkuang.hu@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+	shaoming chen <shaoming.chen@mediatek.com>, dri-devel@lists.freedesktop.org, 
+	linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, CK Hu <ck.hu@mediatek.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Hangtian,
+Zi-Hao Huang via B4 Relay
+<devnull+zi-hao.huang.mediatek.com@kernel.org> =E6=96=BC 2026=E5=B9=B411=E6=
+=9C=8818=E6=97=A5=E9=80=B1=E4=B8=89
+=E4=B8=8A=E5=8D=889:33=E5=AF=AB=E9=81=93=EF=BC=9A
+>
+> From: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+>
+> mtk_dsi_wait_for_irq_done() waits for the DSI IRQ with
+> wait_event_interruptible_timeout(). If it returns early, for example
+> with -ERESTARTSYS when a signal is pending, both callers still treat the
+> command as done, because they only handle a return value of 0 as a
+> failure.
+>
+> On an MT8196 board this led to a hard lockup during shutdown. The wait
+> returned before the IRQ arrived, the panel disable sequence went on and
+> restarted video mode, and the late CMD_DONE interrupt was then handled
+> by mtk_dsi_irq(). The handler writes RACK and loops until DSI_BUSY
+> clears, but DSI_BUSY stays set while video mode is running, so the CPU
+> never leaves the handler until the watchdog fires. Forcing the wait to
+> return early reproduces the lockup every time, and it no longer
+> happens once the wait cannot return early.
+>
+> The wait synchronises the driver with the hardware, and it is bounded by
+> its timeout. Use wait_event_timeout() so that it only ends on the IRQ or
+> the timeout.
+>
+> wake_up_interruptible() cannot wake a task in uninterruptible sleep, so
+> switch mtk_dsi_irq() to wake_up(). Without it every wait would last
+> until its timeout.
 
-I tested the series on QCN9274 as a non-AP MLD across chips, which may
-be useful since the posted tests are on WCN7850.
+Applied to mediatek-drm-fixes [1], thanks.
 
-Setup: an IPQ9574 access point (Arista C-460) with three QCN9274 hw2.0
-cards on PCIe, joined into one hardware group by a WSI ring in the
-device tree, so one wiphy with 2.4, 5 and 6 GHz radios. I applied all
-six patches to the ath12k in OpenWrt's backports 7.2 (Linux 6.18.60).
-Only one hunk did not apply: the wifi7/hw.c hunk of 2/6 for a hw_params
-entry that tree does not have. QCN9274 hw2.0 gets
-mlo_max_simul_links_by_num_radios = true. The station was an MLD on the
-5 GHz and 6 GHz radios (two chips), associated to a third-party Wi-Fi 7
-AP MLD over OWE.
+[1] https://git.kernel.org/pub/scm/linux/kernel/git/chunkuang.hu/linux.git/=
+log/?h=3Dmediatek-drm-fixes
 
-Results:
+Regards,
+Chun-Kuang.
 
-- Advertisement. In the Association Request's Basic Multi-Link element,
-the unpatched driver sends MLD Capabilities 0x0000 and no EML
-Capabilities. With the series it sends MLD Capabilities 0x0022 (max
-simultaneous links 2, from the three radios) and EML Capabilities
-0x406b (EMLSR supported). Writing 0 to mlo_max_simultaneous_links
-and eml_capa_present takes effect on the next association: MLD
-Capabilities 0x0020, no EML. The AP lists the station as STR and
-EMLSR capable with the defaults, and as neither with 0/0.
-
-- Throughput, iperf3 TCP, 4 streams, 30 s, both links at 160 MHz. In
-the same boot with the same driver, changing only the debugfs values,
-uplink was 2.15 and 2.16 Gbit/s with the defaults (two runs) and
-1.75 Gbit/s with 0/0. The unpatched driver gave 1.83 Gbit/s in an
-earlier boot. Downlink was about the same in all cases: 2.1 to 2.3
-Gbit/s average, about 2.5 Gbit/s steady. The AP split its downlink
-across both links whatever we advertised, so I read the uplink gain
-as coming from 4/6's peer-assoc link counts. With 6 GHz at 320 MHz
-and 5 GHz at 160 MHz: 2.50 Gbit/s up and 2.54 down (2.7 to 2.8
-steady).
-
-- Stability. Module reload over the running driver, six associations,
-eight 30 s runs: no WARN, no oops, no ath12k error.
-
-Side note, not about this series: with the station split over two
-chips, device_dp_stats counts "Frame OOR" on both chips during downlink
-runs (805 to 3,394 per 30 s run with the series; about 12,900 in one
-unpatched run). TCP retransmits follow it. I have not looked further
-yet.
-
-Tested-on: QCN9274 hw2.0 PCI WLAN.WBE.1.6-01243-QCAHKSWPL_SILICONZ-1
-
-Tested-by: Christopher Griffin <christophergriffin05@gmail.com>
-
-The test runs and this report were done with Claude, an AI coding
-assistant, on my hardware.
-
-Thanks,
-Christopher
+>
+> Fixes: dd5080a54df8 ("drm/mediatek: add dsi interrupt control")
+> Signed-off-by: Zi-Hao Huang <zi-hao.huang@mediatek.com>
+> Reviewed-by: CK Hu <ck.hu@mediatek.com>
+> ---
+> Changes in v2:
+> - Drop the remark that the wait is not made on behalf of userspace, since
+>   a userspace backlight change can reach it (CK)
+> - Collect Reviewed-by
+> - Link to v1: https://lore.kernel.org/r/20261118-mtk-dsi-irq-wait-v1-1-20=
+5f25fac8b2@mediatek.com
+> ---
