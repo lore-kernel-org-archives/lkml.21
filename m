@@ -1,80 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.159
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206669;
-	b=v2TzjDKDxY8QqBb1lULVXVxXSQTBOE/QAcNA9usuguuYeQcUi1F4j0Mlg3rFuUYw87E3
-	 Wbcy/RFmunPmDJm254v7UK74xT1eFQD32UBTzhL1eWmH1K2211QA2wbmGS41i5LG+MWdW
-	 +qqeS4YacyYgLwAJ0emzerCa+ZvMecieOWrbtjZITmV5djl2UiHGIpW6VB1DylyIoYNN0
-	 mtkRA9IHz4UiFPFYDHLbL0uKHLdy0L4nc+aprYuUCry1NuhGTxx8GrvYTzkYAS1wuF8Bv
-	 izCK8WOQNop4d7oAx2jV8vzryGUycbz2JeQiEyTZmU1ZrvEF7Wj73XjVdD9lHNS7mzw==
+	t=1796206675;
+	b=sAWNp98gBQnaiVHnHRvaSav0glRxux3h7JbMByyhFRL6vTn2Wb9B1bBhdcO9fFnp5Vue
+	 JjDWhjLp22qnwJAg3T6gqMh6pnyDTlqpNLHZKgDE+PufbtlaSaghYkyKSW7hQk1IDyj6W
+	 ThxpxTEAYgloQ1Uw57jLjXAnh5OEDJxq8DwEs70f/KtUHNyxvLMykEiFawSmfaA4+i/PQ
+	 Pd2H8PB71/ik/9uIFVsfQsmv6GWchxulh9tJt9n0n4qG9ZalqM6HisrdVvLUIbUmGI4kJ
+	 W1XCz993EJssjRSEsJcSxcsfdBj8FLRxtYZbaz/z/VA7FudAMtYf026Xa4nY58fpDLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206669;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=HKxV/piv8WB5LSuru6GGiVJT+Hgp4vYvVxbkZXGDaA4=;
-	b=lEJX8ua8Di7TE1QCBtsu99cOCshLnTWWxDY8dEQEO0iA191+GoLrZaGLJ+8j9l0/AwQw
-	 52ETkg3XjzNUQ6ZHdKy3AyZmetQy3uvuWeHt3ZPnWjLX2+K0HPBGGPGVz8G9D5MlisTRJ
-	 qE9A0DAzOhtCSUgKxCblfDD1QDlLfD4eEjU/ZtG77nGJCMvkKTHRZICF/L2I6nEIIGQbh
-	 dZwfFphwcq2kySksncAuS924AtkfmCB91439NE9DvrSPl1fSa4AbccIFFvkofHyTsZTEk
-	 x+di0NVRPyrgOcNadd7Tbubw7JaqW5a5gcwsRnACv+4KYZ59ef71FlG1uucPBmnLgjQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206675;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Subject:Date:Message-ID:X-Mailer:Reply-To:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=q1uw0m6T8bSA5OOvEpXnrEjDBNgEfEzx/u23u8ucjhM=;
+	b=xEWnkX22L68E38Mj/KzqKOJpNE4MfxdkThRg4f0pFe/fobBFaqYPtA/JmmnGHZR4vtzy
+	 o+ZkQ5fiZl3V3DCe/sGixm/NwL3TNndlT0j2bLIByLMkm+uxcx5swlq4IPzyF46pVhl+M
+	 q0KkHbfSEA1hqyczUP57JmY8BjXHdqsfsM0s3wLiOP0mYjcKpcm3D16Amq+cylAgJ0fX1
+	 SnM1rRzT3HB+015POtA0af+yb7kXhw+sujoZKP2kiiLwAYzzXqM3eFTWKo4QHOEn9CvoC
+	 JdX2RF9RwOOQSOBnObauw0cBqKRUwhA9H0WeUerdfWW6reW9Rfw+sCTUPsBDJ+3NG7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PiV8wtDa;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=ownmail.net;
+	spf=pass smtp.mailfrom=ownmail.net;
+	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=pu4u8UjX;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=qFaMvpCg;
+	arc=none smtp.remote-ip=103.168.172.159
+Received: from fhigh-a8-smtp.messagingengine.com (fhigh-a8-smtp.messagingengine.com [103.168.172.159])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAB8606A32C;
-	Wed,  2 Dec 2026 10:17:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAB8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07783606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:17:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07783606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PiV8wtDa
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Transfer-Encoding:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
-	Sender:Reply-To:Content-ID:Content-Description;
-	bh=HKxV/piv8WB5LSuru6GGiVJT+Hgp4vYvVxbkZXGDaA4=; b=PiV8wtDaNZvjr8RtaNuenuyGqu
-	Bma8rpZzlRkCyqJhPPUhyQk0zx7stVIiUAB5AQL5r8GAd6HprVo8SKN49G//4pJ6ilTcyajNijgM5
-	zIpuQi8moTkXDs+DWlr7Cy4ERXyZs7mQRikcGVloY6XRLesC0avpwbgoBYrzhQOq2zsHT/DamtMYz
-	N5tw372ayLkkQEHyUZOEb/dbCsrSpwmA6SBPJUvYt9OliqCLPTz8gej/gItjmbwkGq5Sp8X+t8v6t
-	4UM9UDx5G32HpFkeDYKisLQ1KVt0b1G0PzU6l+6cUfI7Jl1/i9adw7xkrQDMIX64cSF66X52YD8nr
-	P0R/INKQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xYhP8-0000000C9RB-3j0O;
-	Wed, 02 Dec 2026 10:17:39 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 4101B30045A; Wed, 02 Dec 2026 11:17:37 +0100 (CET)
-Date: Wed, 2 Dec 2026 11:17:37 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	Stephane Eranian <eranian@google.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
- filtered event enabled time
-Message-ID: <20261202101737.GF2883950@noisy.programming.kicks-ass.net>
-References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
- <20261125123712.GP1813469@noisy.programming.kicks-ass.net>
- <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
- <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com>
- <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
- <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=pu4u8UjX;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=qFaMvpCg
+Received: from phl-compute-12.internal (phl-compute-12.internal [10.202.2.52])
+	by mailfhigh.phl.internal (Postfix) with ESMTP id 9756F1400165
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:17:53 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-12.internal (MEProxy); Wed, 02 Dec 2026 05:17:53 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
+	cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:reply-to:subject
+	:subject:to:to; s=fm3; t=1796206673; x=1796293073; bh=q1uw0m6T8b
+	SA5OOvEpXnrEjDBNgEfEzx/u23u8ucjhM=; b=pu4u8UjXH/bCVymIrG+KW6apNb
+	eZhm03Jk0NzbVnHkbCIzR7NDA4F9hjlb4E7qY7/GxlcBDAWK04cF5OXzsthWlP8n
+	lKebRDQ1jo2iU5gmC1J+SA2KZEWwJBhzzCCa0MWKhZN2wTWKCXYZnj/jpffLmyuL
+	GgBeFdhqXFcWYEAKswwwoXpQ8wxwQw1JU0Vw79YYAC4RRkTrcrQbeElmgbmwXb4J
+	N7hZov63o/Z+b0QXIy00qNUXAofnxKcz2FwTuMDoBm16Rb8VjSs8E9QCVb6lWQ8/
+	4kWJIZyJqn4FvmUik1s2goas+kzPIp8gF9NsHq0EskbIAE4JWG/iOzjvfqZA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:content-transfer-encoding:content-type
+	:date:date:feedback-id:feedback-id:from:from:in-reply-to
+	:message-id:mime-version:reply-to:reply-to:subject:subject:to:to
+	:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796206673; x=1796293073; bh=q1uw0m6T8bSA5OOvEpXnrEjDBNgEfEzx/u2
+	3u8ucjhM=; b=qFaMvpCgNd8oJR/FPDs8RVaw7mcoAtzwwdVOLqAQCm1pcXsbs71
+	Srq6BnDJOJgG9ZmS/h1OXIK07+zo75ZLLmSUZQu/drBk72gCWn7zUp6vLIvyRqxy
+	LkMI3wznfOV0gyxNeTeVgo+mnhAzpkrrxX9xK7a6LEZrlLYQgIojudxvFa0zSwai
+	+dIXAHqJBFQItIJY3S/G1adyWODgd9EXsllrCx+UaL8/d/PxdmMTCHMNZ/IJFaM9
+	+nXhFtVBRLDnl/iA5buiVvUnXRsX8zNwRkOc/29ondjZH+r9v0WjOorfelBis88N
+	f9L3zvPesqfk6asQyIeoe4r4VyDWpC7/tPg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ownmail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796206673; d=ownmail.net;
+	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:EU3PgcKIMavqc7rCnM1eav/28VUCdytpgKiGT79GjPxBYz+
+	uJH9kF0/1cK4g33vzYBbg9eES/zjPxpTZ0DLYbsha9uPUJVVT5hznxw8i4PYAp1G
+	ObtJ9CQe2bxR0B4sEYcvQf8ZYvO5ht5jJPnjJhRkJem+HfzWPsGQQCp9tp9ck03H
+	U2WU8cyR5hw5Gv09B4YqvPsEpyPGEjsI35xq3nW3a1RLl8ONnX8NFE2duJvX+L1W
+	0nJbYhvnkSfsf/5z7csX0Z8cjw0/j88YAl0C6H5BQE7E5rf6bAJglnmGFjq1L3za
+	wno/Ss7lO2xHFZGpxHeOdIv8bXe3Bd7kE+GJnmQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=content-transfer-encoding,date,feedback-id,from,message-id,
+	mime-version,reply-to,subject,to;
+Message-Instance: m=1; h=sha256:ysw1ihps1eyyouaWLF1wNgk6cdptN4qwGKXrSGn+O9U=:q1uw0m6T8bSA5OOvEpXnrEjDBNgEfEzx/u23u8ucjhM=;
+X-ME-Sender: <xms:UfAPa1v3HIOKHEmVgv_UE0uiqqmH2W5fv_v7D71LmQu6H-WAZLivfw>
+    <xme:UfAPa1YoFXLYioSzLNrJKol60ujbjlT9ar6Kkfc90dHPNC9d2H7Gm_IMxzvCTLLLJ
+    2dgN_a7KW7_A0s7dm6ZPiklMcKnxphCczBFEVoJzEa_4HATMxU>
+X-ME-Received: <xmr:UfAPa-bbqdR3XDUWxR0nWwfOVGJ2lE5Kknn3TmqlqO9XUXMcui2kKpe1hrXOFsrQawRSdZbP10MaHx53uHLdcMqrTsCrsns>
+X-ME-Proxy-Cause: dmFkZTFIyls4lR/MYshwWrsYGDNBoCASw3tnFamp7LcIrpBR+V6OcKgfFI4UCUw5Rcpkt8
+    wg/vyFQSRgl5tqFFH1uQjsgL38F2ZLwMeGCgOa3FwpUgoOYSYgoev+FAqOPUpw0IvY0o83
+    c+csjSeeyqHeD2G57LTXqacHlmK94SbTv+xaXmaCaaY6HdmKHvyHYhZuX6l1nPXFI66TxB
+    OIYkMUfEiC3e592W/GR12UUqKoCe6lFaez7JPFV/xAuzhr/YRsgYjplCEz7V5by3x803oD
+    mqjMUsBbIWFwqyHQQdhBPvj/YqWzQpf91cmFCAwlZ29WLSOcUWVTnx5tPToc4cJ66WWcK0
+    7KA4CL/jaak61veT+nBW07zmXlMbdlGL+/JgR0OpuRw7lQtW6X0r+kw8ytbah2MibHcJHI
+    NtQ+kOERE42HoJW2XyC2lv9V1RBzsqge3tRjfj4ByGInhXIi5WGUeoikM99ma58mTjlysr
+    PH5KgOa/R+QUGvBGZ9hJzf96/2B+t3gXWPYyT5D5yl1oBJPjeZtvnaWerbmraejjA8FpZP
+    q1ZMWqD3YFa5jvds3JeqpPDYTBEztL9Bj5Ezfdha8rhauMXsD99t8ZW05Zw4waow3rN2ts
+    5f9VGzys7q8/o1Q8EvW3eYdyajro+Vvl6TpmaWLRfyDdnpeY+5mfItievMCg
+X-ME-Proxy: <xmx:UfAPaxXGYLz8Lbbx4mYv7gyvogxjNhv_hXnqFtmL04SVUKDwbAttsQ>
+    <xmx:UfAPa10qrJmhkSQRK-fhzq1xbAKwqM3UaVUMqoZNptAxOa_JlJDO0w>
+    <xmx:UfAPa4aExJGZZknDbp-HNiOcITODloTvaS4sXqw6mYgi5SGfE85yLw>
+    <xmx:UfAPa4raQw78jswPSjLps8cfJMg6b1zv6hltyR3cmq_B30KgjIQ7lQ>
+    <xmx:UfAPa8fElpk9z_STSqqA4rtlVjr1p7AE1XBNT1AO34u4k06uGEkZc2K1>
+Feedback-ID: i9d664b8f:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA for
+ <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 05:17:52 -0500 (EST)
+From: NeilBrown <neilb@ownmail.net>
+To: linux-kernel@vger.kernel.org
+Subject: [PATCH 0/8 v2] vfs: improvements for atomic_open and vfs_lookup_open
+Date: Wed,  2 Dec 2026 21:16:33 +1100
+Message-ID: <20261202101735.2750150-1-neilb@ownmail.net>
+X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
+Reply-To: NeilBrown <neil@brown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,58 +120,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 08:47:55AM -0800, Ian Rogers wrote:
+This is a preview to get sashiko review before posting to reviewers
+(Or is there a better way to do that?)
 
-> Fair criticism - I used an AI assistant to help iterate and test
-> between v3 and v4, and I didn't keep the v3->v4 diff tight enough or
-> list all of the resulting churn in my reply. Sorry for wasting your
-> review time.
-> 
-> Specifically, the unlisted changes in v4 were:
-> 
-> 1. group_sched_out() / group_update_userpage() move:
->    Once siblings stayed in ON (inheriting INACTIVE via
->    __perf_effective_state()), group_sched_out() iterating siblings would
->    hit `event->state < INACTIVE` and skip updating sibling userpages.
->    That led to moving event_update_userpage()/group_update_userpage() up
->    in core.c, calling group_update_userpage() from event_sched_out(),
->    and adding the `if (!active) return;` shortcut in group_sched_out().
->    Looking at it again, calling group_update_userpage() inside
->    event_sched_out() and moving those helpers 1,600 lines up is ugly and
->    unnecessary — if group_sched_out() itself handles the !active case
->    (or updates userpages there instead of in event_sched_out()), none of
->    that weirdness is needed.
-> 
-> 2. READ_ONCE() in __perf_effective_state():
->    Was added so `leader->state` isn't loaded twice in the two checks
->    from lockless calc_timer_values() callers.
-> 
-> 3. `if (event->state <= PERF_EVENT_STATE_OFF)` in merge_sched_in():
->    Previously implicit in `if (event->state == PERF_EVENT_STATE_ON)` to
->    avoid overwriting OFF if group_sched_in()'s rollback consumed
->    pending_disable.
-> 
-> 4. `bool inactive` passed to perf_group_detach() /
->    perf_promote_sibling_to_leader():
->    Because siblings now stay ON, __event_disable() clears the leader's
->    INACTIVE state before perf_group_detach() runs, so without recording
->    that the detached leader was INACTIVE, promoted siblings would stay
->    ON and stop accruing enabled time.
-> 
-> Before I send a cleaner v5, I'd appreciate a quick sanity check on two
-> things:
-> - Is the `__perf_effective_state()` + `perf_event_set_state()` direction
->   for INACTIVE siblings what you had in mind (with the group_sched_out /
->   userpage weirdness cleaned up)?
-> - For event_sched_in() / merge_sched_in(), do you prefer keeping
->   event_sched_in() reverting its speculative ACTIVE back to ON (with
->   merge_sched_in() doing ON -> {ERROR,INACTIVE}), or would you rather
->   see the state transition structured differently?
-
-Hold off on the v5. I can't seem to make up my mind on what I want here.
-I'll poke at the thing a little.
+ [PATCH 1/8] vfs: revise and expand documentation for atomic_open.
+ [PATCH 2/8] vfs: only set op.mode when O_CREAT in vfs_lookup_open()
+ [PATCH 3/8] vfs: don't call ->atomic_open with hashed negative in
+ [PATCH 4/8] vfs: add some allowed open flags to vfs_lookup_open()
+ [PATCH 5/8] vfs: O_NONBLOCK|O_CREAT open shouldn't wait for directory
+ [PATCH 6/8] vfs: don't return -ENODEV from vfs_lookup_open()
+ [PATCH 7/8] vfs: change vfs_lookup_open() to use do_open(), not
+ [PATCH 8/8] vfs: add MAY_SERVE_FILE and FMODE_SERVE_FILE
