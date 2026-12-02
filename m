@@ -1,93 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171964;
-	b=X5mo3ppXY97QdbbLwbXTukQK5FfvKNzkEFdzg7vjyhFqKFddWC9orT4vBDi1KI278u1N
-	 hUbhcSkvI/o3Rg6zSxC5e7zz3x8kcLM5FOOTs06cpBgX+9Stjf9MO7a1l2I0+LpqGNO2u
-	 jjUwPkgr9nXaEVqNQup4gblqdtQHeooSQCB76Eom7aJj9KgijYkz2ymWYKck2d0tdEFu3
-	 Ba34A+lK7bjhL+x4ZuD301DoskkQKRaHMXL5249uf8MqfzoDKsWg7WBcEsQYzbtbTdGhI
-	 LH6vyuXISF2TlKXz3mR7iWg+P0hoGuM6SfYfU2ri5ctUeaB2CcQxFticoNORlEbeM2Q==
+	t=1796171973;
+	b=IvXx3Y2r3NkJ9Aa3LADVJ5wdOSYf/HQXTHvVvRKMf899JZqlyuUlxMRH8YseukBcWbAO
+	 kt+IAekoIJgPZLoUnQwMMH2Fhs0Af3KAQIU96WuUvhRwu0Ej2M2sDQ8kPOHJcMiaWSw52
+	 RSfxc0EXr3kQBEJpoxVUJs/+a7MqRHDrOfqHWwCPwn3Y74ZYab7OUNxI/E7Z6Pcg7TLBT
+	 7/ofCHysV6Z6EY1g/lSFdRDf9YfybAyPhQuEEKxshMdUc6kdvugiS8uzxSLu7JBztf3Cl
+	 nH6Iw/Jxv6+yE9NE/2TGPLQrUmYkgzFwIBkYZj29jNA52MyZV2DekvVW3F1qjs+0Nyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171964;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2sye4Pql35Aydf0RfvZAwtLADes6s6IBZ1feQNj6VdM=;
-	b=xv/gJ2GkwDHMLO4XTW1eZuYIxI5YA6aq4pmAmJHOSg/njCkQ3hEbc0uOeQUNvoyhnHuW
-	 +5WjPcuQ+sXqMp859192PXsG8lFrcKj45heZt1rojZeUI8egfKuEJMrfAN6erx4yX5lWO
-	 hiFp5801oFSym8oPIejqIapofoM0DVzyDAZQGiilClhLPsZ/TNo2l+WgcN7Rp6Re9Sw4U
-	 OHcZq1EK3koU+/M2jO3bHLBHos9+Jz+aZqjklwrK8WGqJK/xpoZGDBJu+nIINdbO7W16Y
-	 GW5omtlrmGyAfB22mExPdOIDNI6J9YlpSLy1VGUxSFU6UhYFLXIYmpWz/xlLiLzL5jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171973;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=723IRzbwLwGQ5Dr29KTHLlPdY86RpZsyGfKPB2xA4tE=;
+	b=QXlvIr2aSpW4VcDje4FOhctUxh/Os44mAAUXSm9zGdNYSyFMm1YgcnNu0aCPoT/CnIJu
+	 4miicbbyDN40vpdDKdnTXdNkeIlrwHujDEohQbLeVe4N7KfOEwHtNrcLB+0EHLgVMcBFG
+	 wVCJZB9CRkqmUGxWc3S9Xg6qk0C4+kxyTv8LrCwCeIHl4KEsKNxyb9dxGcxqEq9OLLwxA
+	 RFhIcUVqPsyhNgTF5ng75WgdCpWddeTYrZ9TJBF12lDoekrEjs9J2utpqbppTS5ErpHoG
+	 14BN0FG6h+XQ8qruJkVvx+p3zT/UIxGN7g2+yPV0fd0mVkBwgVvp+IBT0kWALAac48g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xvTcCgeD;
-	arc=none smtp.remote-ip=209.85.160.180
-Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="We/SOKYP";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FD4D606A320
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:39:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FD4D606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E7F606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xvTcCgeD
-Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-5430f70c827so143980051cf.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:39:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796171962; x=1796776762; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2sye4Pql35Aydf0RfvZAwtLADes6s6IBZ1feQNj6VdM=;
-        b=xvTcCgeDY3OLheD7xJa+UgGrGFG6qlDiEx8cID2//uCs+p+/eoz4ZwI/8VOGKHueOW
-         hiBAs79ouPXH2rOKjWsQOsjQmrqfvqlB1Zx8DVW8Y6ng8tvtcH0vwXuk5Sqdvghu65h7
-         cOwm03zjsz87umFtAXkYk4RnevYGOw/f4e+D6yS7W+/dzTbWoVYqkBPtCClWwEoYH3Rr
-         THVYB9FYH2XNVQLLp5EZD2ImYXt+OfGuWonknarn+8log71/lgYPS3mRQK4OSTkN41UJ
-         IWJKkb1yLgoW/oVDbFnlltwLPe2vdvHKtll2goFv1wCJqaMAW9EYPgJ62nS/WcTR3yJ1
-         UnEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796171962; x=1796776762;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2sye4Pql35Aydf0RfvZAwtLADes6s6IBZ1feQNj6VdM=;
-        b=SXq54L7JqqgqcDTpGMyXG6742hjfuSKvbrctWcUR2ydcVF+yjDXKSii/Jl7lpXqUjm
-         hZGrfpSY7mmcyjxFKg3Pze3jG3ePnyzyYfnjopp/AtoDQODsL6AiuIbEoN1VQMtHTvST
-         4ISH7IAIwI0j6tpsdXqwO15x/lj7Wau+I/M3Kndx2/vmAI4av5Ti519MQpM1f+BN1VOk
-         VIWAjfwBXqxqz/6MVkDqyVH+UBk2I4dFiSVgtB3UEh6vQVckORG9vyUTAcdg+gpZh23A
-         29CklH1BxBTN6O9VYJIFmOBhsi37Q0XcKQ32aPqsckhcc//6A0KrzCQfg+qI1jSSePD1
-         7qSA==
-X-Forwarded-Encrypted: i=1; AL+hErGJXdET77ifcLF0a5POTyPlJUiLd6ALA7iEZrp10aC+4yn1yJLzPwcxR4XvN0fQE5Qxx4XMhpyewyW4P7E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9vigmLDClLRsFORtMlXOToUFWudr8LXoff6oy72/RB5zJnmGYg
-	GGx8z4hOn32F0uRkUweZwh/q6Cprhs9Sf/+M+ysqDOc14/5Dv+RpO8VsNVzFWjBD
-X-Gm-Gg: AZFdTZdxAu8xVMpbAnidzV+C9hk4KgcmGr9XK7LjQV8qqbTevqq66/k8euGwFKSVG2e
-	RY3bGQEzqRY3/8rlsAbp8HSGa6MiTelbaS7qkSSf8z01odbYL8BbwMZ5zQvzGWsuA2izzYl/E6Y
-	qLygJId9DJYDNiWSUxYxHFi1BeLTGKTyPYyMNMLGo+e86R1/SI64NTsqTmwJwzKqh+9tlUjo4Q8
-	Vzw2NH+8ftzSidOUHeZvTXpO2eQN/qw0iwpB40XMRwD56fGFA4iS6lK8TDcDNNe6zuTgZfk58PD
-	4qtiW9gY+aWz3rHyoqJFHAhiR0As/LITO90LaEOVEVjLhbiRqXtNiIZnw6CO3rKOsCsNSFWOwNQ
-	2Zo/ceF1J/lbX0ayiGgFGapPkgucmz2jYVTVDRt7DmvbRJrBdrCgC1tpj1GSNIJdaYbQJ+Z9wPp
-	M0QKT3c46seh/gU8q0oQD/+xLkr1xrX/qy8wZb6VJyHUIB2VwvELKQ66lmc1MG8TJDuAh1299ox
-	JJYA4fLAcmue/6MAFoLWYvwZlHxkjJ6N9f8pd737NSpvZvXQEuWw9YbMZcWUakOOKe1ws33dGct
-	YOq79bMcw3AviSw71poOWZHsGHe46rTm+WwW1kbOjk6n6oHUbF8j5Dh/oQnKHI8c61tYPYJsKgE
-	JUqORuGmjgrCec4j0110b7Dnd+3XpIS3j1wryWQ==
-X-Received: by 2002:ac8:5a53:0:b0:533:8f29:e5fd with SMTP id d75a77b69052e-55d769e8b63mr786426771cf.18.1796171962235;
-        Tue, 01 Dec 2026 16:39:22 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d7884c35dsm318734531cf.16.2026.12.01.16.39.21
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 16:39:21 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: Andrew Price <anprice@redhat.com>,
-	gfs2@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH] gfs2: Fix the inverted barrier mount option
-Date: Tue,  1 Dec 2026 16:39:17 -0800
-Message-Id: <20261202003917.75965-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=We/SOKYP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 81B9B1F00926
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:39:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796171973;
+	bh=723IRzbwLwGQ5Dr29KTHLlPdY86RpZsyGfKPB2xA4tE=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=We/SOKYPwxAPvyf9pixCyySgGkHufQ1JTSWtC21wPlpzDTF6ip5G3sbbsJcz1uHBa
+	 9DIfkHp/8VpoHgC1ViqKpRGFR2fY1zgdQNb5mhXAPzvC8qipSJp20cwy67EJh42gWO
+	 b2gaybg8B1bwTO4ffaFxwPB3b6Fsli68FviRUWiAFxVK1XLbhP0URhL9JFKZz59vby
+	 8Vitn0kkuxhDYh18x4N+udVfwrgFneq4NcM9ocpIFz4xyrMOZ4WF7AkzXQpJRa341J
+	 Zs6xqj53LtiCnptPho/3vK73Zuksj7mvqgsyRYCEL3qXr/T5NeKfgROm41WcdTjd1z
+	 O8/gRX7ZW4t7Q==
+Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c515369b627so1423590566b.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:39:33 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGTaroBh5wxl9RrMBCCJm4KNnO91LSL+BZeWZN+AxKpCbi2OJBqqOLq+DuJ897bdyfr/87/r6XzOOt/07g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/kezXkvcZOe3k3m6vOlC/F9SaxVRhOBYCAqRoWKvSJPSjApQVV
+	jd3Ir2byp6g5z0HRDUOWMQuKYE5bHg4H+hsSDIVnEaDCSxWS8QQ6BFT0J74cnuVMRjtsB73v+t0
+	pDestgjNeaY63LwGxy2l7JjmOCq9sLEI=
+X-Received: by 2002:a17:907:b053:20b0:c49:8fa2:4a22 with SMTP id
+ a640c23a62f3a-c513acaefdfmr2167646666b.41.1796171972224; Tue, 01 Dec 2026
+ 16:39:32 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,44 +59,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-2-yosry@kernel.org>
+ <aw9eywBC7BaplLV0@seanjc-mac.roam.internal>
+In-Reply-To: <aw9eywBC7BaplLV0@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Tue, 1 Dec 2026 16:39:20 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zOViigS986ZwYKFgurRxTBNbYw3CAFuasm=bQaFOGiggA@mail.gmail.com>
+X-Gm-Features: Aa3M54o7ntMkmJpsFnMOo_2nfv6mZrcSTXysJfY82himzin3xsF5yjnLzzgz_mE
+Message-ID: <CAO9r8zOViigS986ZwYKFgurRxTBNbYw3CAFuasm=bQaFOGiggA@mail.gmail.com>
+Subject: Re: [PATCH 1/2] perf/x86: Prevent races between NMIs and switching LVTPC
+To: Sean Christopherson <seanjc@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
+	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>, Mingwei Zhang <mizhang@google.com>, 
+	linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-For an option that can be negated, result.boolean is true when the
-option is given without "no".  So since the conversion to fs_context
-"barrier" sets ar_nobarrier and "nobarrier" clears it.  A mount with
--o barrier sends no cache flushes to the disk, and -o nobarrier has no
-effect:
+On Tue, Dec 1, 2026 at 3:57=E2=80=AFPM Sean Christopherson <seanjc@google.c=
+om> wrote:
+>
+> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
+> > perf_event_nmi_handler() checks guest_lvtpc_loaded to skip handling NMI=
+s
+> > and unmasking LVTPC on Intel (as it is automasked by hardware on PMI).
+> > However, when loading the guest LVTPC, perf_load_guest_lvtpc() updates
+> > APIC_LVTPC before setting guest_lvtpc_loaded. If an NMI arrives in
+> > between, perf_event_nmi_handler() will observe !guest_lvtpc_loaded and
+> > proceed.
+> >
+> > On Intel, the NMI handler will unconditionally write APIC_LVTPC to
+>
+> Unconditionally writing APIC_LVTCP is fine.  The issue is specifically th=
+at
+> it does a straight write, not a read-modify-write operation.  That's kind=
+a
+> sorta mentioned below, but it really should be the focus of the changelog=
+.
 
-  # mount -o barrier /dev/vda /mnt
-  # grep /mnt /proc/mounts
-  /dev/vda /mnt gfs2 rw,relatime,localflocks,nobarrier,rgrplvb 0 0
+Ack, will clarify in the next version.
 
-Use result.negated.
+>
+> > unmask PMIs, overwriting it to APIC_DM_NMI and clobbering the guest PMI
+> > vector. The first guest PMI is delivered as an unknown host NMI (which
+> > results in a panic if unknown_nmi_panic/panic_on_unrecovered_nmi is
+> > set). Subsequent guest PMIs will be completely lost because
+> > perf_event_nmi_handler() will observe guest_lvtpc_loaded and bail
+> > without unmasking LVTPC. Recovery only happens when
+> > perf_put_guest_lvtpc() restores unmasked host NMIs in APIC_LVTPC.
+> >
+> > Set guest_lvtpc_loaded before writing APIC_LVTPC in
+> > perf_load_guest_lvtpc() to prevent a racing NMI from clobbering LVTPC.
+> > The current ordering of perf_put_guest_lvtpc() is correct,
+> > guest_lvtpc_loaded should be cleared before writing APIC_LVTPC to ensur=
+e
+> > that NMIs immediately start unmasking APIC_LVTPC as needed.  Document i=
+t
+> > as such.
+> >
+> > Fixes: 560ac136f25d ("perf/x86/core: Add APIs to switch to/from mediate=
+d PMI vector (for KVM)")
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> > ---
+> >  arch/x86/events/core.c | 13 ++++++++++++-
+> >  1 file changed, 12 insertions(+), 1 deletion(-)
+> >
+> > diff --git a/arch/x86/events/core.c b/arch/x86/events/core.c
+> > index 4e344fb1ae3ed..c6608ada06ebd 100644
+> > --- a/arch/x86/events/core.c
+> > +++ b/arch/x86/events/core.c
+> > @@ -2224,15 +2224,26 @@ void perf_load_guest_lvtpc(u32 guest_lvtpc)
+> >  {
+> >       u32 masked =3D guest_lvtpc & APIC_LVT_MASKED;
+> >
+> > +     /*
+> > +      * Set guest_lvtpc_loaded before writing APIC_LVTPC, otherwise an=
+ NMI
+> > +      * arriving in between will unconditionally write APIC_DM_NMI to
+> > +      * APIC_LVTPC on Intel, clobbering the guest's mediated PMI vecto=
+r.
+> > +      */
+> > +     this_cpu_write(guest_lvtpc_loaded, true);
+> > +     barrier();
+>
+> I doubt the barrier() is necessary, though it doesn't harm anything eithe=
+r.  WRMSR
+> (for x2APIC) and MMIO accesses (xAPIC) are both volatile asm().
 
-Fixes: 1f52aa08d12f ("gfs2: Convert gfs2 to fs_context")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-Tested in QEMU: with -o barrier the disk gets 0 flush requests for 20 fsync() calls before the patch and 80 with it; -o nobarrier and the two remounts are the reverse.
-Found and written with the help of an AI coding assistant.
+I was on the fence, so I thought I'd include it and see what others
+think. I am fine either way.
 
- fs/gfs2/ops_fstype.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
-index 6ec47376aecf..95ac305e99ab 100644
---- a/fs/gfs2/ops_fstype.c
-+++ b/fs/gfs2/ops_fstype.c
-@@ -1526,7 +1526,7 @@ static int gfs2_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 		args->ar_errors = result.uint_32;
- 		break;
- 	case Opt_barrier:
--		args->ar_nobarrier = result.boolean;
-+		args->ar_nobarrier = result.negated;
- 		break;
- 	case Opt_rgrplvb:
- 		args->ar_rgrplvb = result.boolean;
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.39.3 (Apple Git-146)
-
+>
+> >       apic_write(APIC_LVTPC,
+> >                  APIC_DM_FIXED | PERF_GUEST_MEDIATED_PMI_VECTOR | maske=
+d);
+> > -     this_cpu_write(guest_lvtpc_loaded, true);
+> >  }
+> >  EXPORT_SYMBOL_FOR_KVM(perf_load_guest_lvtpc);
