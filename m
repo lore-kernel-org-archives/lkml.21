@@ -1,74 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796200465;
-	b=f62p8fkL1HjY57tsCdW5NccV+47DK9P4NZ0JBhN+bCpNy0nfo+eFBihQ5b+PC6IqmsBN
-	 dH5VTK3ZUz/lg9yZFl7MbfGLrMtoux7nn7arsW2EvUBBjcv1SEVWNXscGnlm9rCCSXozW
-	 WaH9N7vgh9OuBeDQdSeyH97E0YkJEaSrH0uU+0hLdrMfN+2zsJVrh1kKxMcOyLJKB+Pjc
-	 K5Zghbgwigl3BkDSgOyeHBc9uJvPUaZhWyhbYQKwGL15b2COxiIEQlK1Fq2MdU//6REe/
-	 +ZBsGXPQRnwcWxn056quN7eBNwmRPEyRkLHr3k/j2tmlKU2RntLolH3t5pvnIRm/62Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200465;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=B28HjdSa8qMDQp33KMcVH2qil5T7+e9/aBgY5Wteh28=;
-	b=ofcLkTqcMTRPDYmJS9ZNcAqxR7WMQMAGdLTXApe1Bl36YKUUFFsby7Xu3llRHqTh7Seu
-	 lOkB7KqynZlFmqIvcL6yr4F8zmBHhxtkDHRA8bMmj0TgixDnRZXo7caxsEyKGLPZ9EGL3
-	 CNnfNZNSJ99Na+vyl0uAMhiyF2rg+4NPhwemsHCIZIxaLxG6npH3uhL2m4YKvmKmb2vkO
-	 rArL/3m5vGbqhHYHpG4spAbAxc52po7onsOeEHoXG51YuDyE1JFcjdU2WWaY5wYixjMzv
-	 Zdmvps2VCZ7848u4LOJp+Y7tgq1dsJA2MEv0fSstCITu+NsLorZQfHvtpo5qXnqv8GA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QdjVUPI2;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVpRuuhJ;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.70
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796200472;
+	b=bIHlqyM/hN1DGCiJmQ9TnQ49xHP4rKouFREZyMLMi99NoLQfU0GcXfvLChg5Om8x2W9d
+	 JzUW7DhHPbuYLL4CdOVdwoEcDW2riWWO3zG8P5RLNWuR5OC92cHxKbEDpbaINeoR8ULGs
+	 tTjTmLZmJV/QvnRLIUzt/Pv5pmRKjFEwwOrwqbgUK1qvzf9p4ZAK4beLcV5E7spvCY20I
+	 K4rn9VgINV788KBadufA6goHaGrD7Dk5YeCNGExV15igQYBDXgvvntHfMUGV02nHo/pqU
+	 BL4qEWG7dxgtbbbjTcMQqZIlzEY5aGf1/rz0DtD56RcA3PbkWpsyN2DlODmLmbt+7mA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200472;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=aSf7e3qakYJOlxSon3QNi+wnY471Fm8MJe/gyw544EY=;
+	b=KfdAKL7yts5TL7Pa7+mKlMbC4v6iquc24vghyDj1PLoumewuOhosssjC81B0KRY/lgWw
+	 mhZR2RbUIOcjuOAVVbVaU5OotKF0bRSMjp8FulMT9OQkwHCiSjGij1GqicOZhDcKFbANz
+	 3ZRUwO0/elgy0we7TiGVIUXgW29wah6ct9QL8k8yBlWvgePFYTbBB4POj6RJAhxi8uvFN
+	 QoAteIIsyjrYmCTGDt6A/r2ayd2KL8kmGA/VFxOcZ9VBW/eeuvsTTLtL6ha9NlpmcfY1h
+	 HYQOiIgKF6THg7aL45XIGnRg5hnMAflYiz8gs8s/aN7juWOmDZboKeSB+VDSFjeFgXw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ubtBCzKh;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.70
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012070.outbound.protection.outlook.com [40.107.209.70])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E99E7606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E99E7606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41761606A322;
+	Wed,  2 Dec 2026 08:34:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41761606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QdjVUPI2;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=hVpRuuhJ
-Date: Wed, 02 Dec 2026 08:34:19 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796200461;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B28HjdSa8qMDQp33KMcVH2qil5T7+e9/aBgY5Wteh28=;
-	b=QdjVUPI2jsuAfbvSBhILPauoWsyvJ3fITLCruc9Xbj3sJAmUsdiGeUcNxTw3URPDc2TeBy
-	Nmc1vMZKhagkeoYtaFFPO0CvR65K5iO8UEz/LeyaqJXbcmIbWUP2MCNQiy/ClnM8InAqSQ
-	xMIACt3QBk+tYuX0YSID9n/XxhK7P3GuEhQMeqWJwPJ1Sh1TDOW1nPSpHyddxu8HTV2yIy
-	zl/HgLq08BEV8tY7++YXZQI7NGy0J/I5DlN+jxP/9vo6SuASLEYHtc3owtVIUhXCue6O+N
-	szrtXBmqjskwA13DrqXlvEgB31lIaJclYZg85Afg3TUMjKjwZuB0AXGYAKyYWw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796200461;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=B28HjdSa8qMDQp33KMcVH2qil5T7+e9/aBgY5Wteh28=;
-	b=hVpRuuhJpiLO4ad/d2dOTbEztZ7xySFGjYAA5Zm2blVeSXjv6BUhwqOll0zfgmdDkGF3iS
-	RoCi05d9iWWzXqBg==
-From: "clocksource-bot for Linus Walleij" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-kernel@vger.kernel.org
-Subject: [clocksource: timers/drivers/next] dt-bindings: timer: arm,twd-timer:
- Allow power domains
-Cc: "Rob Herring (Arm)" <robh@kernel.org>, Linus Walleij <linusw@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>
-In-Reply-To: <20261116-ux500-timer-twd-binding-v1-1-58099a54a440@kernel.org>
-References: <20261116-ux500-timer-twd-binding-v1-1-58099a54a440@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ubtBCzKh
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=j2Lq/lAhPHUKrW8ROUw4VLwShmLrxi92+BXiJMgvqobOoL7b1BEZDE17Kmjkg5e6wTqhIc8sZXqJn8BWKwlE2kF3SSuQcLUI4ghMw7WPm9EWZnAkNirqdOURPtwcaCDcSJE/K2KnIDCI4AKApP2JYcVVECph2UU9ON0/xDeFsRCaoR0u1qKsrP6o2R3ogOdxNTooAVVYZS8hj4rSH7utDHyiFNEJ3tMxNuAUet3NW0g1S5QebTVwGpUJe50woKFwWMQoviMGXQ0j3J4VWBidYaCF8E8wVJ8UqVWNt0GrtX/jWAklYcu9C3Z/yr0pCtPcq9fxJH+6WwI/FFOz/1mgWQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=aSf7e3qakYJOlxSon3QNi+wnY471Fm8MJe/gyw544EY=;
+ b=e7UEzSilhgJ0iHOv0/KCmrDOZKwD+aGGNl2oxkGk36+G5FfqKMvoFiQ54HU0TlKFQGf3gUH6dhaWu35fwYsutnDMCdDno+MVBtCjMqfLap6Lqr0DIFDFtVFFKACQi8Jt8Odb6GcP3C/Z2sCLD/tJ5zBPmUZgTr/kIpJv3UILtH/WUg7u+TzzfVrqlitSlvEzAaBJh3mtFCBanNYYt98rDkYkEc7RnBXlZ3dymbWzzJtw7XFUlrVpE5va3cqPHBVOtZCZaXONQXOu5rfIrhQFhmHDJ+om1Fvbks+/+46cv2ty0a2MMgnLPg4lQTQVNISVdDG88EArQCBu6L/i2U2yrg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.161) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=aSf7e3qakYJOlxSon3QNi+wnY471Fm8MJe/gyw544EY=;
+ b=ubtBCzKhwh0/s2vq6HlL+2BMBPkbDc4xCkx+71ZrDdbKeD6KM2TqzC0WwrDagGZAQuLGGPLLg6nlwNbbORnSjikpTy39Mw1ky9IJKPpzk/xUJC6a0znMe1xBdDz1FafhuL17JI1iZ/cK/8xO/SEq5BMdb4+fSt2tulB9LZN+h0dtVNsdhSPmmdJQJVHjXBmyqc6zBOMfSpkWn7zfPNSW8gcnLuQwgmhoa3B9Cg/ftxYGIIFJlMFedOLAPk5Ihjf6pPtE4mqn+yDQ64yolaa/2IpxbYRXTj62Z3XOFxvfuk5FF30fWaAyb73mmNkhsvkhkHMrVdIqDYX5h8Wib2mLRg==
+Received: from BN3PR12CA0023.namprd12.prod.outlook.com (2603:10b6:408:2af::24)
+ by IA0PR12MB8227.namprd12.prod.outlook.com (2603:10b6:208:406::15) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 08:34:26 +0000
+Received: from LV8PEPF0000005D.namprd02.prod.outlook.com
+ (2603:10b6:408:2af:cafe::4a) by BN3PR12CA0023.outlook.office365.com
+ (2603:10b6:408:2af::24) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 08:34:25 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.161) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.161 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.161; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.161) by
+ LV8PEPF0000005D.mail.protection.outlook.com (10.167.245.134) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:34:25 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.67) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 00:34:08 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 00:33:54 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>, Alexandre Courbot
+	<gnurou@gmail.com>
+Subject: [PATCH v6 08/34] gpu: nova-core: mm: replace BarUserAccess accessors with typed MMIO view
+Date: Wed, 2 Dec 2026 13:58:32 +0530
+Message-ID: <33baa43565934c25971d4c39f4961c8ad831d82f.1796191007.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796191007.git.alkumar@nvidia.com>
+References: <cover.1796191007.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,50 +127,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179620045923.1190409.17383454293184167640.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: LV8PEPF0000005D:EE_|IA0PR12MB8227:EE_
+X-MS-Office365-Filtering-Correlation-Id: 11ee3a36-0a3c-4a53-57fb-08df504f12a3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|36860700016|23010399003|1800799024|82310400026|376014|10067099003|56012099006|261021123027099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261028144727099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|6133799003;
+X-Microsoft-Antispam-Message-Info:
+	DMJ/WV1M7en4oi7zW6kqnhGY48LRj9CCuiB346V9uE4Tf7BEUBy6QH0ylta4rDtd+/TVVbe/LdJXuggToItU7YYsOTGrFqz4gYhj0aMj9YAfKsNLyDnbiWVScySTzTiXWQ/gNMXX0IZMZMxiWPJHAck2ckLsxvxNbscjACBHs4JOXJ2jdJd1lM+aRkmncZxQ+I5NqLdk9WPOcUAw84Shu0YhiDAnczrjFUDH4OIXvD37aLwYjjOT3my3YFOh2T6q5mLD6hyF2OU8zctnp4upNWuSfWGSXcq+wwJjN8m8dnON+J1jEhoZA6uFBHCzKKqoekr+xQUktNmThnTJq39IKDedFpXrvR3Y0NSu8F3fY9QaZA+SXFTtf/BtpL8P/+0aWzj+TKyErQyH2tWnKwx08bV7b2zE+qaZhir/XinjIyUzuoQVnAUahc8Q1S33KBA7uKDaOGiy0THtlwr+OyaYrLHovxDXeVnkGAa3Ak7H3ZHFYQqEuaV8c+9rK4/uUSA7f4Dyxir8BBVcn5PUNeq0ZTPdGW/l0g2mbClg7oc3N9wjOT9uksdTeNnoFXatce+SMuLEW129RnUi5ORzFV29gf5wZXwcfQvBdNSLISn4h+iJIObLztPF0Fb0X7VCXcxQT+vZD+tBuDKmcVYeuZc/1AtTvg4tlqpAmKSnHfUNsYOkGf3UYE4qXajgMM4NHkuqwlRIObxQC1K4RAwB0aev+A==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.161;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge2.nvidia.com;CAT:NONE;SFS:(13230040)(7416014)(36860700016)(23010399003)(1800799024)(82310400026)(376014)(10067099003)(56012099006)(261021123027099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261028144727099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	fQb8cCqUWVx9xy7bT6xa8Aiicx6pgg8vlAH9UQx9Bm4KkvUaJwkYLn6/sSC2nrbS176OvE/MPM/qWHn0Bz9ZPIAdA/sNOrjWQWSPeZiuWiTqcK/2OMwMWkB38cr8bEs2sOwFxOHkka7lXY+okSiP71CUX6EXxffrbA1dwL5HQhDFYhvu1CYRABXBeLowF8ZoSesQ1OEGMCVkR4MRrIv1+UpfAtCaUAHIICmK3h90ePoe8iOFNrO0/Y8agvNdOf+gWWA2XhvWEovK23ghi3fcVNt+7oHaQ9JdMaKsOPkknvZDES27RFduxMGZAEdCn4x14fFNp3zRBsfSgF9YNcPUqILfN4kvrx1YKIWBgFBlah4CxxW1J57YlOHlPly6hb+kOZgpAJcmKXvIjnjYRQIAQJIHYsdxvtuHQLWmwTuBBrlwSnACwJ72n0p8xngE/oV+
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:34:25.3868
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 11ee3a36-0a3c-4a53-57fb-08df504f12a3
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.161];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	LV8PEPF0000005D.namprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA0PR12MB8227
 
-The following commit has been merged into the timers/drivers/next branch of c=
-locksource:
+From: Alexandre Courbot <gnurou@gmail.com>
 
-Commit-ID:     5baa80835042afc9c611c32cf8ada519eb3046e5
-Gitweb:        https://git.kernel.org/pub/scm/linux/kernel/git/daniel.lezcano=
-/linux.git//5baa80835042afc9c611c32cf8ada519eb3046e5
-Author:        Linus Walleij <linusw@kernel.org>
-AuthorDate:    Mon, 16 Nov 2026 10:48:41 +01:00
-Committer:     Daniel Lezcano <daniel.lezcano@kernel.org>
-CommitterDate: Tue, 01 Dec 2026 20:13:47 +01:00
+`BarUserAccess` exposes one fallible accessor per access width, each
+translating its offset into BAR1 before doing the access.
 
-dt-bindings: timer: arm,twd-timer: Allow power domains
+Replace them with a single `view()` method returning a `Mmio<T>` of the
+requested type at a given offset of the mapping.
 
-Allow TWD timer nodes to reference their power domain.
+This lets callers describe the layout of a mapping with a type instead
+of offsets, and to use the regular I/O API.
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Signed-off-by: Linus Walleij <linusw@kernel.org>
-Signed-off-by: Daniel Lezcano <daniel.lezcano@kernel.org>
-Link: https://patch.msgid.link/20261116-ux500-timer-twd-binding-v1-1-58099a54=
-a440@kernel.org
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
 ---
- Documentation/devicetree/bindings/timer/arm,twd-timer.yaml | 3 +++
- 1 file changed, 3 insertions(+)
+ drivers/gpu/nova-core/mm/bar_user.rs | 58 ++++++++++++----------------
+ 1 file changed, 25 insertions(+), 33 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/timer/arm,twd-timer.yaml b/Doc=
-umentation/devicetree/bindings/timer/arm,twd-timer.yaml
-index eb11273..716d5f2 100644
---- a/Documentation/devicetree/bindings/timer/arm,twd-timer.yaml
-+++ b/Documentation/devicetree/bindings/timer/arm,twd-timer.yaml
-@@ -33,6 +33,9 @@ properties:
-   clocks:
-     maxItems: 1
-=20
-+  power-domains:
-+    maxItems: 1
+diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
+index 2e8bd2a8ed91..f82372ccab6e 100644
+--- a/drivers/gpu/nova-core/mm/bar_user.rs
++++ b/drivers/gpu/nova-core/mm/bar_user.rs
+@@ -4,7 +4,11 @@
+ //! for GPU work submission, and applications to access GPU buffers via mmap().
+ 
+ use kernel::{
+-    io::Io,
++    io::{
++        io_project,
++        register::OffsetLoc,
++        Mmio, //
++    },
+     new_mutex,
+     prelude::*,
+     sync::Mutex, //
+@@ -125,41 +129,28 @@ pub(crate) fn num_pages(&self) -> usize {
+         self.mapped().num_pages
+     }
+ 
+-    /// Translate an offset within this mapping to a BAR1 aperture offset.
+-    fn bar_offset(&self, offset: usize) -> Result<usize> {
+-        if offset >= self.size() {
++    /// Returns a typed MMIO view of a `T` located at `offset` within this mapping.
++    ///
++    /// Returns an error if the mapping has been torn down, if a `T` at `offset` does not fit
++    /// within the mapping, or if `offset` is not properly aligned for `T`.
++    pub(crate) fn view<T>(&self, offset: usize) -> Result<Mmio<'_, T>> {
++        let mapped = self.mapped.as_ref().ok_or(ENODEV)?;
 +
-   always-on:
-     description:
-       If present, the timer is powered through an always-on power domain,
++        // The I/O layer only knows about the bounds of BAR1, not the ones of this mapping.
++        let end = offset.checked_add(size_of::<T>()).ok_or(EOVERFLOW)?;
++        if end > mapped.num_pages * PAGE_SIZE {
+             return Err(EINVAL);
+         }
+ 
+-        let base_vfn: usize = self.mapped().vfn_start.raw().into_safe_cast();
+-        let base = base_vfn.checked_mul(PAGE_SIZE).ok_or(EOVERFLOW)?;
+-        base.checked_add(offset).ok_or(EOVERFLOW)
+-    }
+-
+-    // Fallible accessors with runtime bounds checking.
+-
+-    /// Read a 32-bit value at the given offset.
+-    pub(crate) fn try_read32(&self, offset: usize) -> Result<u32> {
+-        let off = self.bar_offset(offset)?;
+-        self.bar_user.bar1.try_read32(off)
+-    }
+-
+-    /// Write a 32-bit value at the given offset.
+-    pub(crate) fn try_write32(&self, value: u32, offset: usize) -> Result {
+-        let off = self.bar_offset(offset)?;
+-        self.bar_user.bar1.try_write32(value, off)
+-    }
+-
+-    /// Read a 64-bit value at the given offset.
+-    pub(crate) fn try_read64(&self, offset: usize) -> Result<u64> {
+-        let off = self.bar_offset(offset)?;
+-        self.bar_user.bar1.try_read64(off)
+-    }
++        // Offset of the `T` within BAR1.
++        let base_vfn: usize = mapped.vfn_start.raw().into_safe_cast();
++        let bar_offset = base_vfn
++            .checked_mul(PAGE_SIZE)
++            .and_then(|base| base.checked_add(offset))
++            .ok_or(EOVERFLOW)?;
+ 
+-    /// Write a 64-bit value at the given offset.
+-    pub(crate) fn try_write64(&self, value: u64, offset: usize) -> Result {
+-        let off = self.bar_offset(offset)?;
+-        self.bar_user.bar1.try_write64(value, off)
++        // This also checks that the `T` is within BAR1 and properly aligned.
++        Ok(io_project!(self.bar_user.bar1, try: OffsetLoc::new(bar_offset)))
+     }
+ }
+ 
+@@ -193,6 +184,7 @@ pub(crate) fn run_self_test(
+             GpuBuddyAllocFlags,
+             GpuBuddyAllocMode, //
+         },
++        io::Io,
+         ptr::Alignment,
+         sizes::{
+             SizeConstants,
+@@ -397,7 +389,7 @@ pub(crate) fn run_self_test(
+         .view()
+         .write_val(PATTERN_BAR1);
+ 
+-    let readback = access.try_read32(0)?;
++    let readback = access.view::<u32>(0)?.read_val();
+     let test4_passed = if readback == PATTERN_BAR1 {
+         true
+     } else {
