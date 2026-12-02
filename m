@@ -1,44 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.101.248.176
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181134;
-	b=hgN5Xd8vEeVMtgiSW6UO175D+Grn7TfZqQofeax5T4WovRnFwGLLX2K40NM6y9fdhfvl
-	 1ZuLCAjRtr0hFk+C2sasmEhhY0UAMIIexBlLVY7me/zmFbFjK5oEl2zCe+5KGG3gw+68Q
-	 v1e5YMSEmwi00X2tTMaBmNmA96gHgy7L+taJwi0rSWUwGxLn+6TRXDNMo6ym7gOT8wsPp
-	 ITFdFhvbYlVdBWo9b1j4cP7n5qOTtUs8RIrWTU7tH2COyaVNHJksvdT1Ndt4nfYGL0QUe
-	 8ywdWa8HsFn0ZcuNmtSOOVPMD7XwBZF83SIySVVZxWkoJoAT2EWV9UcsYbqu9ByZvTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181134;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=W6uaNwFmZZFsy5CMCCZtIUWzr4pV2c6gvleJIa0gpls=;
-	b=bF+HDC4qoZmT54SiyoppNR/XNKhyH4daMdSgnO3XHmbfaBOe2sZo6am5yj/F7CP/0Phn
-	 sY4Mzn91ZyAEqAAMzYn+VT6o1aP5DjKiTgf5TyIgYIZAUKg+rsCoPpaOy7ZQLyCiSIYNI
-	 B7eDEMGnqI9Slx+dbPaO4txWQEZhNgbNBIhsSUhwtd08TOtR35l9mKJwrmzbBw7pjqZEP
-	 EIOHDKZB11qwieFnW0v4rik/15erpTgEeB6ibbPplbmgWrWuZlsWnDpIF6b8o8eayDr0z
-	 I0UVMGWvK6HSNdyDG5Lfv2LTWLWD4rMhorcCecKjIGMn+ZkVvYUNcz0mQUEicAsVwUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hust.edu.cn;
-	spf=pass smtp.mailfrom=hust.edu.cn;
-	arc=none smtp.remote-ip=46.101.248.176
-Received: from zg8tndyumtaxlji0oc4xnzya.icoremail.net (zg8tndyumtaxlji0oc4xnzya.icoremail.net [46.101.248.176])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 870C7606A31A;
-	Wed,  2 Dec 2026 03:12:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 870C7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
-Received: from hust.edu.cn (unknown [172.16.0.52])
-	by app2 (Coremail) with UTF8SMTP id IQEQrMB2Ww6JjA9rBK8SAA--.2760S2;
-	Wed, 02 Dec 2026 11:12:09 +0800 (CST)
-Received: from [222.20.126.109] (unknown [222.20.126.109])
-	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S8;
-	Wed, 02 Dec 2026 11:12:02 +0800 (CST)
-From: Hanxiang Xu <xuhx@hust.edu.cn>
-To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
-Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] ALSA: sb: wait for the period timer before freeing the pcm private data
-Date: Tue, 02 Dec 2026 10:11:07 +0800
-Message-ID: <20261202101107.1-1-xuhx@hust.edu.cn>
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.95
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796181186;
+	b=eu99ljf0qibcEGMpwogm/apn5Yzg2rSiAyZxdLlAE1FBL9OoJ8vBHRjFQ9ET2Ua2lIxk
+	 o9XtlYWw4opo1pauZsrUDCjEdvuGw9T3OU4QUeLSckp0dXUaKDl/P46k8nX70RbSQ/SZ6
+	 TeZQO03MOnPp5Jm28dsETbVGI2an4lj3E7D05UYOBuiUSef8qBDYcFUXLAuGvW40XrF1/
+	 nESe794tKKhmvzNkJT4hg6UGHRoMeiP7y9hhshRpQ7oaBRnCIzdCjeYe2P9BWHqm4vfyl
+	 dSh8Jw/m/NFh3Tt2OEuAFGw1gtxkJqG7/AZmQqjo3dxdXiFd+V6Ov17nmlqnpYH+3oA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181186;
+	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=BKyUir+RQW6eOt66PNiGpRmlF6Q8ooFweo2c+IR4H9s=;
+	b=NA5WXPSpjZl8IweP6ZjpiUkdD4djwtmbh+zDbYdCMnzgkHa98HtUDVDKtbeMzjSV465w
+	 ME9GlNm9elfGe5dFAEs0NSMeALX/SOJSlBZlST/7s6F+nB01ny6LGr18+pKHV5BLFMEvK
+	 06qPURD7J6XoLCgfQaaIxztyGQcrJOtr60dLhBdkZoL+rt99OVbK9RKl53e865bQYsG+o
+	 K3Q74SXMljbvE8bongpBmASfJXCNYvWhGVtRayf9uwGNupb0kEDZLqKWzZBIxlZcKJs+X
+	 k5h+t8ZmUYVeTzS/cXT5UsQAdMcsG8HAJrgDpcaOKoTq9keG3lRNYlTSfBUK2gqIZUQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.126.95
+Received: from TYPPR03CU001.outbound.protection.outlook.com (mail-japaneastazon11022095.outbound.protection.outlook.com [52.101.126.95])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 377FB606A31A;
+	Wed,  2 Dec 2026 03:13:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 377FB606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jthEKWzF9oyR8qgSVx2aRwOq94gUYU90dIomy140HgJUy1EIPhC7oLyeFbtVVyauBlV5glAhJs6viYmOQE1uPaAS5KOtfB4//Npi9Mzb9b7g+OmijmyZm0lCPwgyd4txbNnPE2I2BIuBHoK6IN5jfWXDxyVY4UjSXtKm/Dz8dxp/i55u2CPSm9pwP+s9tZCvU2c0G6cxY7F36w6hTYOBQRjOyxu+7cYas7ckbPRaRjtNm71nENgkb8jqi24UsIDHblrvbhz4LdLm/S3P6w/+hLuGc7duI6g3QT/+PlKsXrKizXMlouT7SMQ/3m3g6E+7OdZqdtDaoLIR8uPUjTek5g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=BKyUir+RQW6eOt66PNiGpRmlF6Q8ooFweo2c+IR4H9s=;
+ b=wTLFAex1OUJQwCmcd1Se6QRMA1rKcUo78CGlGyw+AtjJRZwHUvDxr2mU57U4CQ+UdLpub9oz0M0bGG+pQTtObX/tcEBJuHnfyFTuBFiig18ndgUa4L8VZ05Zhkr/AygnVDXZh3cqs0zr5ndznScGSxlaMvBHn8eQuvkobI8QgPdtY7s0pkCCiy7MBgJPhn14BA3htMS1DffIagR46tgajcFrqorh0Sk1c2MTt9NeTN80RHx2PRbWzH2QmvRzWMkd+rYbhhFHSehnMxO/qkzSMiq/m+dRr1PxV4pcCnpwUAqxIfnal1zXsGn8f2U99R3FmmgKLZYyFwMaikxo4BHx7A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from JH0PR01CA0133.apcprd01.prod.exchangelabs.com
+ (2603:1096:990:54::14) by SEZPR06MB6253.apcprd06.prod.outlook.com
+ (2603:1096:101:e6::10) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 03:13:01 +0000
+Received: from SG1PEPF000082E5.apcprd02.prod.outlook.com
+ (2603:1096:990:54:cafe::5c) by JH0PR01CA0133.outlook.office365.com
+ (2603:1096:990:54::14) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
+ Dec 2026 03:13:01 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ SG1PEPF000082E5.mail.protection.outlook.com (10.167.240.8) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 03:13:00 +0000
+Received: from cix (unknown [172.16.64.42])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 8ECA0427EFDC;
+	Wed,  2 Dec 2026 11:12:59 +0800 (CST)
+Date: Wed, 2 Dec 2026 11:12:58 +0800
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>, liviu.dudau@arm.com,
+	daniel@fooishbar.org
+Cc: boris.brezillon@collabora.com, steven.price@arm.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, gary.yang@cixtech.com,
+	fugang.duan@cixtech.com, daniel.almeida@collabora.com,
+	aliceryhl@google.com, p.zabel@pengutronix.de,
+	dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com
+Subject: Re: [PATCH v3 3/7] dt-bindings: gpu: arm,mali-valhall-csf: Add
+ system-cache policies
+Message-ID: <aw-MutToRawdkaBX@cix>
+References: <20261119123850.2994625-1-cunyuan.liu@cixtech.com>
+ <20261119123850.2994625-4-cunyuan.liu@cixtech.com>
+ <20261122-greedy-cuddly-hog-06c4ac@quoll>
+ <awUr8JIE8GTgxwL4@cix>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -48,60 +106,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:IQEQrMB2Ww6JjA9rBK8SAA--.2760S2
-Authentication-Results: app2; spf=neutral smtp.mail=xuhx@hust.edu.cn;
-X-Coremail-Antispam: 1UD129KBjvJXoWxJrW5XrWUJrW5CFW8KFWrGrg_yoW8GFW8pa
-	1rWF1fKryfZryxWFn7Jw1kuFy8Jw4fta4qkw17uw4ayr4rWr10vFyUJr43WF4ak3ykCFnx
-	ArW8Jr9rWrZ3CaDanT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
-	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
-	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
-	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
-	1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8C
-	rVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxVW8Jr0_Cr1UMcIj6x8ErcxFaV
-	Av8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1UMcvjeVCFs4IE7xkEbVWUJVW8
-	JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaV
-	Av8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
-	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrw
-	CI42IY6xIIjxv20xvE14v26F1j6w1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l
-	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I
-	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
-X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <awUr8JIE8GTgxwL4@cix>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SG1PEPF000082E5:EE_|SEZPR06MB6253:EE_
+X-MS-Office365-Filtering-Correlation-Id: d5f5d525-870b-4793-17a9-08df50222bfc
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|376014|23010399003|7416014|1800799024|82310400026|10067099003|56012099006|22082099003|18002099003|4143699003;
+X-Microsoft-Antispam-Message-Info:
+	CpWxSwD3IltNnKazJRFPiEDZhJ3BATnRMU5L1+EEwIZz5rVf6hs2RDugkhShPVVPE7WpqLh4XFcHnvE9ddyBlIdciWEtI/k7wY07ShaYQPOxMYUCQPugp8OPbnFk3K1cgp3EdsmD2f3G1NTdT1qtuZoxe5Eq+0xudzecPYlbgfb2ke1foghiL6DJT5+OriN+Wb7mcfE3OY+MExhJsGOI8Oq3DnqK7y5w4MGPE6NGRIE6gCp9qHIuaIhKtMSnwVJjn72Nxq+DrL0Do7mrga50lSclipjQJkSCgTPJrew65KmSa+MPc6T7zBerJgIMRm4C+HmZn4iZqvcDtl54BXoppdWow5LoknDiY312rSRn4ZRL4CdeerBeuRl28MV2CQTmbikrWXYhXoZHx5gQGRAPBO3cLtfMJa08j3u8Ht78UDGcXSGQvhtJFvcNDV4X3C/IpnD5tKmvMfQIx+VKO+zfH3CBRhAxlmc+QOUbwTjQHtWdPmQdkoZqr+7kJ8/IBFisnFmkH/TpQwIgFSQ5ga/K72ibo3PfckB0TmM+bGFwv4VDBmJCsGIe46ycykRcIdiV3Ek34KFcHCLx6R67/bdHq81fe1VrRXSMjp2Z83HY2gi/Fzw+4h51jZKcHadAabZ5z0f9tpkDfmlXDPOQmmH6YBDa2KETWMilfPRwxQJ4811KqjWxak4TWNtu4MwPUUKbnWU3lsO1ReblKLdFhHS1GA==
+X-Forefront-Antispam-Report:
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(376014)(23010399003)(7416014)(1800799024)(82310400026)(10067099003)(56012099006)(22082099003)(18002099003)(4143699003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	1WObLwEoWxvKKnXtzDYHCxINZI7PkKTCa6/TYitiZ5CSVFxi6P4FZ0tGLMG4MOQ8bwGp/KOAcUyqktx+fUaZV6K7r/NT/R47WbEoBcUC/BEWW9UfjRV9GxvcJ0yLg1dT9cvihsabUJiyEhtpr+r93N1puh9qfs/G4YLN4CYltpCPzIhYPNULLNaBO/bPEboK4VkXFVoxAqphVQLgjoC8h6gDBeRE4rVoQhAEAvQEGXCQ0tjdnuWK+ndpX2klL8uLxUrI59oVT0rF0U1GE9gPkGRUUWBLoHHpPtQQkNrVf/C/I3/r5Qja2e7HEZslqr9jcr1z0KUvDOOPByyaroqxvgzvpkqhfOx73kN588ooSIaX/3vFRmFakBfzPEopdlzII+AKQmoF0TCG2wQYbIHJdMseePL81EmouJ6mBR/+4xwk0qQvu8d5BWA3mAV51KRy
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:13:00.5046
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: d5f5d525-870b-4793-17a9-08df50222bfc
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SG1PEPF000082E5.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR06MB6253
 
-emu8k_pcm_close() kfrees struct snd_emu8k_pcm with no timer
-synchronization: stop_voice() uses plain timer_delete(), which does not
-wait for a callback instance that is already running, and the callback's
-snd_pcm_period_elapsed(rec->substream) runs outside rec->timer_lock.
-A close (or a driver removal freeing the substream) that lands while an
-instance is in flight reads rec->substream from freed memory; a freed
-callback that still re-arms puts a freed timer_list back into the
-wheel.
+On 2026-11-24 14:17:21 +0800, Cunyuan Liu wrote:
+> Krzysztof, Liviu, Daniel: should I drop arm,sysc-alloc from DT and
+> derive the policies from "cix,sky1-mali" in the driver, or keep a
+> DT property?
 
-Use timer_shutdown_sync() in emu8k_pcm_close(): it waits for an
-in-flight instance and marks the timer so a late mod_timer() from the
-callback is ignored.  In the common (already stopped) path it returns
-immediately.
+Hi Krzysztof, Liviu, Daniel,
 
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
----
- sound/isa/sb/emu8000_pcm.c | 1 +
- 1 file changed, 1 insertion(+), 0 deletions(-)
+Gentle ping on this question before I prepare v4.
 
-diff --git a/sound/isa/sb/emu8000_pcm.c b/sound/isa/sb/emu8000_pcm.c
-index d2ca70a..3aeef31 100644
---- a/sound/isa/sb/emu8000_pcm.c
-+++ b/sound/isa/sb/emu8000_pcm.c
-@@ -246,6 +246,7 @@ static int emu8k_pcm_open(struct snd_pcm_substream *subs)
- static int emu8k_pcm_close(struct snd_pcm_substream *subs)
- {
- 	struct snd_emu8k_pcm *rec = subs->runtime->private_data;
-+	timer_shutdown_sync(&rec->timer);
- 	kfree(rec);
- 	subs->runtime->private_data = NULL;
- 	return 0;
--- 
-2.43.0
-
+Best regards,
+Cunyuan
