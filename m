@@ -1,59 +1,117 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796213292;
-	b=EcxS0brvHEaiEDW9XlIEh/whbZnSKN0pIExB2i7F87s4Qm2FNidncqvTyOjEM1uudcLS
-	 trRcV+a/zzugBHykxAfBXRk47uDVqDoddB5JPA5RxdjyWFDTu896WGcxIxoufb0blh/25
-	 eG11HK+Z/NposfcP9A82pWdzoW5nOMOV+gvshwQyWJl5l5XX78MBXabf+wBaFU5U90RFf
-	 wR51HpS2tpvBQjSFbNkqvjpk8PQf++LqQP1TWyrJTG6POjS9my9fNQrhq2J0BRMWUxWhN
-	 UCTeoWU5LRkk3y4xX+m6zLkY3qXVt82mXPiuw2mZbDcqfhaIqhOCGYMJk4bssr4gLuA==
+	t=1796213294;
+	b=IJVppPqvkb4xjkUIpI1GJsAY+g2ov+s32lCzfFy0fJCaq2R/pW8yAbGPCiYwHK6NMp2m
+	 rg10dkIPgIzmT1MgEVv6iyxJib7RnsWk8pltVwop1cCSpm7hxmrAsHHio5xTKmkK2iSJq
+	 OJgQVSeR7+TRnJZxLivmPw4f8179VOTx/dGicA1wwAhFeZpDNNg2AAecP6fIm8J+tYa+k
+	 4gy+tSgRRVDw2FgwzjDoLHqCyTB2XxfSMqN3TyfVvPShCIAfdtu70h97az8dLRbqSAysW
+	 xRQHe026ci1bEwcKSPcmXdTloXIT3aM3ULqe5OE9FZb5lK5DotzjUPOAZfVMxZmsrLQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796213292;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=SLhuPJHwfuSx/viTm+3V3T7m/N40Yn9bemNME0HK3qY=;
-	b=Y2WWWJrvj2PQ8XnmyWvPtb60OT6ScRaMjOryLTzJZViAT70qbnuxC11xtavSFnsorEan
-	 d0/G+xVn0DrNIadb+DvFMG+nEk2milYVCnAuAR0dma2mtgO9/iQo2y3LszbN/frB2+Pdf
-	 ngUrQUGoBY6CfYwTDVAl0dxQEt6+CHE6Bel0II4k8Rz3QbHeygqYnPRO/70NPYD5SCg83
-	 dVMkYyH+D6N2qcpN7l5m9Y1hCmy0jgo912kENcE61/oipOh6LToH8Y9wFtLaSjEhPRm2P
-	 /jYQrjJy9j8UjgUQzkwcMRLQj3S6tTy5O5KMd/VHE90sLEm3ahmKduLmLVXR19h0a3g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796213294;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 X-Spam-Flag:X-Spam-Level:X-Spamd-Result:X-Spam-Score;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=txa8N5lhH4wBu+7mMxJdxMlDhZgCT2JEr93jc1GGTjkXTK/J4uBu2zgOUjI7O88ZvZNu
+	 siSVs/4wpAax62ioXtwCUKVsvhLV4taFCVWXooZ9KZfnDRvhIggX/bWwxIM/stkM/h3VX
+	 gUUJJA46I6YuZudNd8t0LQxYil1gDKp9mZiQEt2OIW16riB91XcBAYOxPClSBXLtfpwlM
+	 0Cn/clw9wI0O8TRw2xcDzkmUdubLJ2TsSUA8rFMuKtuvUXOZwfAimaUFiPhSnP1bfEol4
+	 56IZq5jIMo5SX2AEZE22E6d/xlU7NMkRaeqT0PCbPc49mCs4RHpvPbyhaceQkGNdUhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5TSy6lR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Fh3k/tc";
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/Fh3k/tc";
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0B45606A336;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7520606A32D;
 	Wed,  2 Dec 2026 12:08:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7520606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=N5TSy6lR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F8931F00893;
-	Wed,  2 Dec 2026 12:08:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796213291;
-	bh=SLhuPJHwfuSx/viTm+3V3T7m/N40Yn9bemNME0HK3qY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=N5TSy6lRAVJNEU9M5mCjUS0I9PmrE5XapsLUWr7QNF7/mQS34toWZjIvINDOoffAC
-	 Ca3A6v3oPsBZpgRKuQwJgjF1mGaa5oLWaOf75v/LsU25LPEptfRjdQrggi0HEhzhcf
-	 d61cmytwYD71vHlxVyzcz8qSjwtvU1pHFHwSRMGFnKuuxgfxElO2lcoD9E8Y5qubxn
-	 3WOqo97ia/wk/6cgazsDY/CbxAi/sSB9eUOT4r/+AQCWGlT79z51hjfckxy/cadMnH
-	 RnfQZwSWyGV4G1Zrdr7XAv+oJNH4eWhzOjJ3DXBSUxmFLaRYmbZf6aGeLSlv/2bsfA
-	 3VcE5RcvBaDpQ==
-Date: Wed, 2 Dec 2026 12:08:04 +0000
-From: Lee Jones <lee@kernel.org>
-To: Chrispine Tinega <dev@chrispinetinega.com>
-Cc: lgirdwood@gmail.com, broonie@kernel.org, robh@kernel.org,
-	krzk+dt@kernel.org, conor+dt@kernel.org, aaro.koskinen@iki.fi,
-	andreas@kemnade.info, khilman@baylibre.com, rogerq@kernel.org,
-	tony@atomide.com, jerome.neanne@baylibre.com,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-omap@vger.kernel.org, mfd@lists.linux.dev
-Subject: Re: [PATCH v2 3/3] mfd: tps65219: Keep running past the warm
- threshold when asked
-Message-ID: <179510272267.63755.3004065732984227012@kernel.org>
-References: <20261116185811.1907811-1-dev@chrispinetinega.com>
- <20261116185811.1907811-4-dev@chrispinetinega.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Fh3k/tc;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=vJLmTZwT;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/Fh3k/tc
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id BF2B32227E;
+	Wed,  2 Dec 2026 12:08:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796213289; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=vJLmTZwTc4TrQw7gnq3PyJNmGCdVkKHLDy6YNHQVNACEVeaXO278tE3kSiVotEFmHKpV3i
+	kPlVzSU+gy+G13WyUXt/jjY4SZ2lLk1NCLDMboiVOznWIgrMx6U+vaPTTmNZnQLjXy4Cam
+	O+uVh3zjmIiVyHSGXmBgSYHLsNulobo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796213289;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=/Fh3k/tcqDpn/ce8SlMYg0zIKeEH+zvbL7FREoaE68EQzBwt3ODEbf53rjQHd/srihoapu
+	fUXFhymt5yy44ZAQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796213289; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=vJLmTZwTc4TrQw7gnq3PyJNmGCdVkKHLDy6YNHQVNACEVeaXO278tE3kSiVotEFmHKpV3i
+	kPlVzSU+gy+G13WyUXt/jjY4SZ2lLk1NCLDMboiVOznWIgrMx6U+vaPTTmNZnQLjXy4Cam
+	O+uVh3zjmIiVyHSGXmBgSYHLsNulobo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796213289;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=HMDd+b4MNwixjSV8sM0tDhaYIVJFltXU6e02+OW6eD8=;
+	b=/Fh3k/tcqDpn/ce8SlMYg0zIKeEH+zvbL7FREoaE68EQzBwt3ODEbf53rjQHd/srihoapu
+	fUXFhymt5yy44ZAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4E80D1348F;
+	Wed,  2 Dec 2026 12:08:09 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id pC5HCSkKEGuSUAAAD6G6ig
+	(envelope-from <tiwai@suse.de>); Wed, 02 Dec 2026 12:08:09 +0000
+Date: Wed, 02 Dec 2026 13:08:08 +0100
+Message-ID: <871p7zyjfb.wl-tiwai@suse.de>
+From: Takashi Iwai <tiwai@suse.de>
+To: mynameisjune111@gmail.com
+Cc: linux-sound@vger.kernel.org,
+	Anton Yakovlev <anton.yakovlev@opensynergy.com>,
+	Matias Ezequiel Vara Larsen <mvaralar@redhat.com>,
+	tiwai@suse.com,
+	perex@perex.cz,
+	mst@redhat.com,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	corbet@lwn.net,
+	skhan@linuxfoundation.org,
+	rdunlap@infradead.org,
+	linux-doc@vger.kernel.org,
+	Takashi Iwai <tiwai@suse.de>
+Subject: Re: [PATCH v33 04/18] ALSA: pcm: notify drivers after linked prepare completes
+In-Reply-To: <20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
+References: <20261113-fix-virtio-snd-recovery-final-v33-0-13a934ad5ece@gmail.com>
+	<20261113-fix-virtio-snd-recovery-final-v33-4-13a934ad5ece@gmail.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) Emacs/30.2 Mule/6.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,80 +120,78 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261116185811.1907811-4-dev@chrispinetinega.com>
-X-AI-Review-Draft: <20261116185811.1907811-4-dev@chrispinetinega.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=US-ASCII
+X-Spam-Flag: NO
+X-Spam-Level: 
+X-Spamd-Result: default: False [-12.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	MID_CONTAINS_FROM(1.00)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FREEMAIL_TO(0.00)[gmail.com];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -12.30
 
-On Mon, 16 Nov 2026, Chrispine Tinega wrote:
+On Fri, 13 Nov 2026 10:21:28 +0100,
+Joonho Lee via B4 Relay wrote:
+> 
+> From: Joonho Lee <mynameisjune111@gmail.com>
+> 
+> A linked prepare can finish one member before another member's driver
+> prepare or reset fails. Drivers that admit transfers after their own
+> prepare callback can then accept an ACK while the group action is still
+> incomplete.
+> 
+> Add an optional prepare_complete callback. After all sleeping prepare
+> and reset actions have succeeded, take the group and member PCM locks,
+> publish every PREPARED state, and notify opted-in drivers before
+> releasing those locks. Keep the buffer locks and access gates held
+> throughout the operation. A concurrent DROP observes the group before or
+> after this commit point.
+> 
+> On a driver error, notify only the attempted prefix, including the
+> failing member. On any revoked prepare, opted-in members in the affected
+> prefix or group return to SETUP. Preserve DISCONNECTED members and keep
+> SUSPENDED members suspended, but set both saved suspended-state fields
+> to SETUP so a later prepare can recover. Leave unreached members
+> untouched after a driver error. Preflight failures have no completion
+> callback. A successful driver action canceled by a terminal state
+> returns -ESTRPIPE or -EBADFD, respectively. A driver error keeps its
+> original return value. DISCONNECTED takes precedence when a linked group
+> contains both terminal states.
+> 
+> Do not generate a stop-timer event while closing prepare admission.
+> Ordinary legacy drivers keep their existing successful preparation and
+> pointer rebasing. The new callback runs with the group and member locks
+> held and must neither sleep nor acquire another PCM stream lock.
+> 
+> Assisted-by: LLM
+> Signed-off-by: Joonho Lee <mynameisjune111@gmail.com>
 
-> When the devicetree sets ti,no-warm-shutdown on a TPS65219, set the
-> four SENSOR_x_WARM_MASK bits in MASK_CONFIG at probe. The PMIC then
-> reports a warm die instead of powering the board down, and powers off
-> only at its hot threshold.
->
-> The masks are loaded from the PMIC's NVM at every power-up, so they are
-> set on every probe.
->
-> Signed-off-by: Chrispine Tinega <dev@chrispinetinega.com>
-> ---
-> Changes in v2:
-> - None.
->
->  drivers/mfd/tps65219.c       | 15 +++++++++++++++
->  include/linux/mfd/tps65219.h |  6 +++++-
->  2 files changed, 20 insertions(+), 1 deletion(-)
->
-> diff --git a/drivers/mfd/tps65219.c b/drivers/mfd/tps65219.c
-> index e52fbf148..d8e352f35 100644
-> --- a/drivers/mfd/tps65219.c
-> +++ b/drivers/mfd/tps65219.c
-> @@ -507,6 +507,21 @@ static int tps65219_probe(struct i2c_client *client)
->  		}
->  	}
->
-> +	/*
-> +	 * The warm masks are loaded from NVM at every power-up, so they are set
-> +	 * again on every probe. With a sensor unmasked, the PMIC powers down at
-> +	 * the warm threshold; with all masked, only at the hot threshold.
-> +	 */
-> +	if (chip_id == TPS65219 &&
-> +	    of_property_read_bool(tps->dev->of_node, "ti,no-warm-shutdown")) {
-> +		ret = regmap_set_bits(tps->regmap, TPS65219_REG_MASK_CONFIG,
-> +				      TPS65219_REG_MASK_SENSOR_WARM_MASK);
-> +		if (ret) {
-> +			dev_err(tps->dev, "Failed to mask warm shutdown: %d\n", ret);
-> +			return ret;
-> +		}
+Hmm, this can't be applied any longer, and I doubt whether we really
+need such a complex mechanism.  
 
-This should be dev_err_probe(), right?
+If an application opens two streams and manipulate manually without
+linking, the same problem can be seen, no?
 
-> +	}
-> +
->  	ret = devm_regmap_add_irq_chip(tps->dev, tps->regmap, client->irq,
->  				       IRQF_ONESHOT, 0, pmic->irq_chip,
->  				       &tps->irq_data);
-> diff --git a/include/linux/mfd/tps65219.h b/include/linux/mfd/tps65219.h
-> index 5a6be84e2..688173044 100644
-> --- a/include/linux/mfd/tps65219.h
-> +++ b/include/linux/mfd/tps65219.h
-> @@ -196,7 +196,11 @@ enum pmic_id {
->  #define TPS65219_REG_MASK_UV_BUCK3_UV_MASK		BIT(6)
->  #define TPS65219_REG_MASK_UV_RETRY_MASK			BIT(7)
->  /* MASK Config */
-> -// SENSOR_N_WARM_MASK already defined in Thermal
-> +#define TPS65219_REG_MASK_SENSOR_3_WARM_MASK		BIT(0)
-> +#define TPS65219_REG_MASK_SENSOR_2_WARM_MASK		BIT(1)
-> +#define TPS65219_REG_MASK_SENSOR_1_WARM_MASK		BIT(2)
-> +#define TPS65219_REG_MASK_SENSOR_0_WARM_MASK		BIT(3)
-> +#define TPS65219_REG_MASK_SENSOR_WARM_MASK		GENMASK(3, 0)
->  #define TPS65219_REG_MASK_INT_FOR_RV_MASK		BIT(4)
->  #define TPS65219_REG_MASK_EFFECT_MASK			GENMASK(6, 5)
->  #define TPS65219_REG_MASK_INT_FOR_PB_MASK		BIT(7)
-> -- 
-> 2.53.0
->
+I'd really like to avoid adding more complexity there.
 
--- 
-Lee Jones
+
+thanks,
+
+Takashi
