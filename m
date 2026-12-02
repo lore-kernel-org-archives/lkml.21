@@ -1,128 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796207386;
-	b=zR+N+Xr4XrKGnjbbLPWj0VMTWNOSGx3Wwg9mCMWCwrv+UhVWWQPzCvwPETJkCssEREcu
-	 iO3elnEJ56ceV8QuWJxSWNNWJbujoKgzbQt4PfoSxKcNVydNSEDdT8vE5qOpwIQ/afifS
-	 LGE+vIbsu8RNHiAb/z5z5MOtJ1OmXAVO3TNCipmuSsCvZKmACpTNQjKobdKaJzYtDGw5h
-	 CvKY43paiIP0tLkER1uelMb01miXpYCeP7ckLCCR10yYpHCD6W3qGmpvG8et2xYEeOrDo
-	 FYQmmz/wDalbXFJMslGNpaVYisAJzmPauekNypDVg8riWlAe8LZzMFVsJG/jIRrtj+g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207386;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-Proofpoint-GUID:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Reason;
-	bh=1xDSYSw+DzwNhFLt3pznrX++xgQWpTmmtqhcg6e90HU=;
-	b=iJTcq5IFAU0zhYhMkw9Wb6vJm29/Qv/va/ja0ReY6gIy7DrJwkusEUZornA0TusWXwLj
-	 u7uxN+tsr97A4XItUqAMwQcY0aIOy4k55Vp+X5No2GNRUkjum0A4d5U+eogD9CAAqHjpc
-	 UTR4czTpLr5mIA4O4q/2SJ0LV0/uvyRo+lWw54KkrObZyOMED6M9lV6G3mbuNb+tI2pyA
-	 LymythuVhansolbqqFaL0zJb9V5yyl4OIHwpSntT3Znj+KQqGuOEjMV7qvscisJdO51jD
-	 niOLTamBtrFUa7GsWm6mlDMRouU3lSfSFswpiD2HPZB4DJ/V3y2YrLhBlSZwjxgVUcw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=opensource.cirrus.com;
-	spf=pass smtp.mailfrom=opensource.cirrus.com;
-	dkim=pass header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=YzKgaLsY;
-	dkim=pass header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b="dXZi/91h";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.152.168
-Received: from mx0b-001ae601.pphosted.com (mx0b-001ae601.pphosted.com [67.231.152.168])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796207395;
+	b=udDb7+6F7FKbOhWwDT9brlcNPxjOImCgT02oUZ27xUD1Jtdd7F00Ep4cVXOSoP+P0s5u
+	 hlw3NZt1cabuKlrCTXh3qc1SC8TVsfmi+aVaknY+0KRUL1QJ9DZlmIVI1WnhId1FEuynB
+	 C8yM+BaXmoF5tovbvRYjBWc2Y4zN+ScZn8u5v+MtvBJi0CZPDPeNf5x2a00Ss+E/0dLIR
+	 bGjtUd7qYk6GYhFjsmWTuYCC5AHXFvwr+QbUjGfrd5BHxLpQKqT1MxclEAoAeYtzZP43C
+	 k1t4PDoEsoYtklpiDB9nnUCsigP4dZdrAwIzerKX8w0QhGb475j1OCOBkjCR6kKSLag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207395;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=M83c5xGo1SIaHP9TglLNnefXygae0dZE+fYgibA+tbc=;
+	b=uoZProgLWJSl9C2mMLudaFl5HlF5NQovDPIk5kZWak3D/w13OtW09nBQJTHHTjAaKPDl
+	 3gRJvNv9XOpFoyjD/tELtArOM9/I3uNoWhDamgvZ1+xx7d4mOSJn/w/szKc4icuSygGhU
+	 FYFSzKsxHacWFgz7L/ATyrGuuBCdsaXR+JwpRRliH+WydIZSfDDkX/xlyliU0cIjecFZJ
+	 GrvtvVW595uieW9ee5rIKY+jdtbE8+AanzDIV26MZfiRbJLcUlTCSE6Cnto8SI0w2AMGe
+	 iR0HADjOEWGfgOIO1PtUCINHMplWtJXt4n6MoidKNLvMe9N/VOMRzrjK8QfJ/H+ZAxA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=tuxedocomputers.com;
+	spf=pass smtp.mailfrom=tuxedocomputers.com;
+	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=NlMrZxzj;
+	arc=none smtp.remote-ip=157.90.84.7
+Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14034606A32F;
-	Wed,  2 Dec 2026 10:29:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14034606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=opensource.cirrus.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=opensource.cirrus.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 399E2606A323;
+	Wed,  2 Dec 2026 10:29:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 399E2606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=cirrus.com header.i=@cirrus.com header.a=rsa-sha256 header.s=PODMain02222019 header.b=YzKgaLsY;
-	dkim=pass (1024-bit key, unprotected) header.d=cirrus4.onmicrosoft.com header.i=@cirrus4.onmicrosoft.com header.a=rsa-sha256 header.s=selector2-cirrus4-onmicrosoft-com header.b=dXZi/91h
-Received: from pps.filterd (m0077474.ppops.net [127.0.0.1])
-	by mx0b-001ae601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B29C5cZ151092;
-	Wed, 2 Dec 2026 04:29:23 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=cirrus.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=PODMain02222019; bh=1xDSYSw+DzwNhFLt3p
-	znrX++xgQWpTmmtqhcg6e90HU=; b=YzKgaLsYzP4n9Qyxw5DmhidcWRn2u+NGns
-	PxxrsOIfOB82/fEDaMhVkqkqHw32LCVfb2bFegXbMwRRT4FbkTA2nZzD1+rvyiqk
-	AdPeKJ8Ryv5C6sLOj/xGC8M/cx2KZC5SCghAdRdiS0K6jYZuZ3RtwMjrSrx/vANU
-	f9ZdCNeyPlceOi0Rfo8G/Zg9/u7Ej+RnmGCxHfxtGJvhWL7ZU+LL2cV1cdyoYDNC
-	qwG8Oyfh5RbuELvnC/Tqy1+8wpL3frpfdoB2cc6dVGlu9u2giD+8J3sDdAho74Ww
-	RV1MpvZPscNb+RKIf68FK/hUuupdhnA/SblxnKgaWg+erux5vupw==
-Received: from bn1pr04cu002.outbound.protection.outlook.com (mail-eastus2azon11020141.outbound.protection.outlook.com [52.101.56.141])
-	by mx0b-001ae601.pphosted.com (PPS) with ESMTPS id 4ja81fgnj1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 04:29:23 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=CdUpJHTEr6bFA8E9Uex96h+2/xDGGnctfIGIRpJvLnexb32YfOYXt6HC0RENFLrQ0eFEWPidzjVxV63pyVM9I41cUwVmQDRw3esXae24cMZaeV2b3ooBuj49udR/I5p14cCD27t+044M9bWVH7zocyy566xLXV+n7iwoSYzEsNROHGxCAW9JZHh7pFIhjjAY86mogbVyFkRnDQ7xgbF8Bd0ToKJSmGrb3yqHUu7qb6LdS1cLwmxPxjMo9Od/+7gJJ9zpnfYNtCvsj+MQ0uNF360jxkfUFFzt9UChcWRPQKf/fP3dYxqLlU7dVsS67gKrcehntS8ptgGGITIGEHWV+A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1xDSYSw+DzwNhFLt3pznrX++xgQWpTmmtqhcg6e90HU=;
- b=KYrsNUQGEyLl1ytN8yfN9AU4Mm4/Ymj7slCT15qVKGHKfmteYgUVHUI79K9Xs7ahrfgtHQ/FWtnKzaAnVN7NjEK+9pMUo6q9JpSIdZ4RC+imkLrEIGXhKBZnTZsRcyE7jEMPFV54y3oNFzYI8xPLLFYnsvm2gw6lvWZ0eMIxC0IZLRAeaUT+avTPYdRlDxEtoT+qYCZeofYYEG2MvbEjZvdDnbj15J2MrtrKKGOwNDNfNLU9PqTqZZRQIMRFBjUK2peEo09eRqFYxMglD1MegUBq1B124WPoD7RwNM/z98WrJQqoE6CjEuxSGokpLJet0cFiRjPXxA/tIBdr8mbdLw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=softfail (sender ip
- is 84.19.233.75) smtp.rcpttodomain=kernel.org
- smtp.mailfrom=opensource.cirrus.com; dmarc=fail (p=reject sp=reject pct=100)
- action=oreject header.from=opensource.cirrus.com; dkim=none (message not
- signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=cirrus4.onmicrosoft.com; s=selector2-cirrus4-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1xDSYSw+DzwNhFLt3pznrX++xgQWpTmmtqhcg6e90HU=;
- b=dXZi/91hUXCMr25F0k+LcpF9s/a6kqqSDzFmjgr6RSJUx837TAX6t4dPSIp2bvqLjTaFA0dC6H7wVL7SINUXNwxdRDgCvrVkNTUWThxYLS+WKvgsUG510auz8LQ0pFXKu3Z957apD9d1Q5mCgK95abnDLY+XDLsV6tPZmcXIhsQ=
-Received: from BY1P220CA0048.NAMP220.PROD.OUTLOOK.COM (2603:10b6:a03:59e::6)
- by IA1PR19MB6156.namprd19.prod.outlook.com (2603:10b6:208:3d4::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 10:29:20 +0000
-Received: from MWH0EPF000C618B.namprd02.prod.outlook.com
- (2603:10b6:a03:59e:cafe::98) by BY1P220CA0048.outlook.office365.com
- (2603:10b6:a03:59e::6) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.11 via Frontend Transport; Wed, 2
- Dec 2026 10:29:19 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=softfail (sender
- IP is 84.19.233.75) smtp.mailfrom=opensource.cirrus.com; dkim=none (message
- not signed) header.d=none;dmarc=fail action=oreject
- header.from=opensource.cirrus.com;
-Received-SPF: SoftFail (protection.outlook.com: domain of transitioning
- opensource.cirrus.com discourages use of 84.19.233.75 as permitted sender)
-Received: from edirelay1.ad.cirrus.com (84.19.233.75) by
- MWH0EPF000C618B.mail.protection.outlook.com (10.167.249.123) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.5
- via Frontend Transport; Wed, 2 Dec 2026 10:29:17 +0000
-Received: from ediswmail9.ad.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by edirelay1.ad.cirrus.com (Postfix) with ESMTPS id 782A4406542;
-	Wed,  2 Dec 2026 10:29:15 +0000 (UTC)
-Received: from opensource.cirrus.com (ediswmail9.ad.cirrus.com [198.61.86.93])
-	by ediswmail9.ad.cirrus.com (Postfix) with ESMTPSA id 5A26682024C;
-	Wed,  2 Dec 2026 10:29:15 +0000 (UTC)
-Date: Wed, 2 Dec 2026 10:29:14 +0000
-From: Charles Keepax <ckeepax@opensource.cirrus.com>
-To: Lee Jones <lee@kernel.org>
-Cc: Mark Brown <broonie@kernel.org>,
-        Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-        Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: Re: linux-next: build failure after merge of the mfd tree
-Message-ID: <aw/y+kbHoOuy+3Ij@opensource.cirrus.com>
-References: <aw2slK54CQgbSUcL@sirena.org.uk>
- <aw2uWq9dmiJoIb+x@opensource.cirrus.com>
- <20261201110948.GK90630@joneslee-mac.roam.internal>
+	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=NlMrZxzj
+Received: from [10.10.11.130] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
+	(Authenticated sender: a.erhardt@tuxedocomputers.com)
+	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 8A6DE2FC0092;
+	Wed,  2 Dec 2026 11:29:51 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
+	s=default; t=1796207391;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=M83c5xGo1SIaHP9TglLNnefXygae0dZE+fYgibA+tbc=;
+	b=NlMrZxzjrk717AGBFFsw1dAo9TW4e87FpMRJguzyC0Nby9eEsrlwx3ttswPo4sM+jM5prr
+	01tZIK2eROYgtQmNkoJbAyxhHY8NIjXRMB7z1Q+elXAkfQuBTFdG2TNwG9NGT0+6ll5e0r
+	FXs05ryTSHCC12UYI2XNhRk1XGHHnNc=
+Authentication-Results: mail.tuxedocomputers.com;
+	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
+Message-ID: <585f579f-7bd8-455d-a5a0-d0a800ca298a@tuxedocomputers.com>
+Date: Wed, 2 Dec 2026 11:29:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -132,109 +60,341 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201110948.GK90630@joneslee-mac.roam.internal>
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MWH0EPF000C618B:EE_|IA1PR19MB6156:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7a93615d-e698-49bc-6df6-08df505f1eb9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|61400799027|36860700016|23010399003|82310400026|16102099003|22082099003|10067099003|56012099006|261028144727099003|261026121527099003|261021135927099003|261026140227099003|261022105027099003|261009223027099003|11063799006|4143699003|18002099003;
-X-Microsoft-Antispam-Message-Info:
-	FwcVmRXbzVGtdpDHh4T2A2gSVQ8Fkqr4EUVfzPaT7OTMknpKmJYumPj4hzhvEZDnw2dRmYJDDWBV23N/fGfXtDGpYmcCHMYS+OhcWslsZSWCvFQ5rDaC/vDrrXvew1WgOh8TN4PdjdJuZaezVdYARmxMGnfoV8nQNYWwUnNUia9tgpAyQM9EiQh6JzAz3cWiKLyMz92J/M+xmbo70FLkVelTTkFexWOPYv2kc1SMyayPOv6/nN/WVY8fpB8R0TDVJ5ANU5cGel4NV01oVNoLM4a1J41sbgsMrMJW6bcxl59P4eIOmkVVUxGHAVMVR3KTatNRTXyDUvfP7TB7twCOlTYP0sl+4gEdp9qE8wcNuE8Y12AqDGiVWQCzEMeN9n7026rPyljuhYblDIdU581arWRzqsTPJiNc4dpHkrr6xJuzi9MBDzcm07nr0m1Jr0VL4F/0yWcPCATBJooSOxdq/Bitk4Ktsf27/2zKCFNieereMFhMYcHtbR5ptrlBynjGeGUHmyj8sxtt03PFmgrmM5Kp3lrWWmZ44+5X+mxK6bFrFwGiIkrpjIT+ODnHkNj+7IeOYSK1s8KsOSmEAWKae2mHo7IcbF6sHPLObFyDyvujuOk1BTybBusD/PZeR+bW4WKhi3pTu8UyoFDSMflE0A==
-X-Forefront-Antispam-Report:
-	CIP:84.19.233.75;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:edirelay1.ad.cirrus.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(61400799027)(36860700016)(23010399003)(82310400026)(16102099003)(22082099003)(10067099003)(56012099006)(261028144727099003)(261026121527099003)(261021135927099003)(261026140227099003)(261022105027099003)(261009223027099003)(11063799006)(4143699003)(18002099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	CDQ/bbbj1Tkra3cqgRSe7jUPURZVG+RSmRzakU/Zbrc173nonlFy26mjFNbG762SQZmehSjaitwG8jwgUVyh2x3PmNwe79vN70e7BX6Bh+CJrP8a7qiSrNfHVGwMpkg4ETVaHCsOX1DsC5cQ3Av54RulntFeKfuH3J2SSEsyZfsnsAyOIRgbCsu/optOFqXOH9AsOVEH8ujOKOYzbPENuZt2RE1I347LqXkJYYPGCEotEyt28JCXTpf3p5ZlWl9NP1OgjUv6Q83eO+0Pfcso275pSXX3rs53tfQyxi12ZnfuabyA8gzG2nO19xLc96t5t/XiXPBLc4oAu2wEsmWV44fDn59Ttu3hVVMStNwv6f3ng61g3LBNWTVPwF1cxebZR3hATrqW78pmbHBdvcyohvn524JWZNFi8jKVzUm7Kr3NDE1Aa6GCpcTg2eLSn/dT
-X-Exchange-RoutingPolicyChecked:
-	IDqMJtW9LKeRRhLSXf1PfbZJSLRz/DcF3RCpzCJaSM0mm6B2MzpJaSYhHn1MAs115jvNZfDg09uv7bT76ekrqNqq8LwZGORHHBTJQB/WaGXeUlL9ph/OtYVRgHi8x2NXeQNkxX9uswybwkRRFaveC60cUU8AQRdLb5CHblpSlnrQD73h8JA4+i3lUF1UEFGLHpPEMRFJLxJ7rw69swQk56andnWt5BtAQ6pJt9ZMQso2kt5AEJbNsEFe2vIHC+Im9EXQIQfzfeX0n9bIT6DbNlDSrr4qPk/ueN9YGnVBw2Yq55JTVCTLPrfD3UfLA7PG3X2HHRhYd62RL7DIfW1z8w==
-X-OriginatorOrg: opensource.cirrus.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:29:17.4206
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7a93615d-e698-49bc-6df6-08df505f1eb9
-X-MS-Exchange-CrossTenant-Id: bec09025-e5bc-40d1-a355-8e955c307de8
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=bec09025-e5bc-40d1-a355-8e955c307de8;Ip=[84.19.233.75];Helo=[edirelay1.ad.cirrus.com]
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TreatMessagesAsInternal-MWH0EPF000C618B.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR19MB6156
-X-Proofpoint-GUID: cwnhuqc-bhYkNwC5bFs4PiUX3VN7HPu_
-X-Proofpoint-ORIG-GUID: cwnhuqc-bhYkNwC5bFs4PiUX3VN7HPu_
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX4Sim7T2YWZdH
- VqFSp2Xv/JVwY6Gg3JjKd91qEo6teAaeVFlsBR86bRasyKuI9NQtdt4CIcGZ9ufkx6YjhN7FUnO
- +ar4amlXgf7BIhKMAzzmZpCPf9P/2O0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0MSBTYWx0ZWRfX6DdJqqrZ8UWi
- /HqpM/NvNdwJtBneKRRd2vuJfJm3YWlm0NUVcHJCKc8G8WnPh1f/iFJHyH6a22UrdSb9Sf4YPKC
- iErpZDMPNGNksBauHuP1JSGdsnMlq1bK/iaGz9hKwYV3u0gYI0SxKDGt0EEpjXEa8U+6R58zFyD
- 1D/yMwVyVuOuYLhWk++OvJvKZhwz1IwpDWnj2U2t50WB83plF6egfCv5lo4wtsm/XynQz3R6fYt
- WHxbFgc0VwZm6gtxxC2rv8Pi/rjIkzG/FRmNeU5UFNJrYu1jCdlUvtj6VTNdJJtYRNLtb5w93KR
- FKZJTieJMJANO6MPajbAvdW4upsrUPYG5GohutxFZAjPY6LPj0A9SxJ87filL1yOPu74Jfu23At
- Zv97br8u0SFPk27FQoMBg5QJKqXfFddlJRciA4aocYkrNIwb813JxnikWX+FA1+knoQBFhwEnxe
- qq0zDd7FlZdctKDQa0w==
-X-Authority-Analysis: v=2.4 cv=S7xMU4sP c=1 sm=1 tr=0 ts=6b0ff303 cx=c_pps
- a=8dnTEL0w31pCL/ZHUAqC1A==:117 a=h1hSm8JtM9GN1ddwPAif2w==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s63m1ICgrNkA:10 a=RWc_ulEos4gA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=iX4cTi3TZMoOKdANLEfx:22 a=KfkQE9S9VqCBgivYGm0O:22
- a=VwQbUJbxAAAA:8 a=w1d2syhTAAAA:8 a=PAhghz-DkSP4g1UZmBoA:9 a=CjuIK1q_8ugA:10
-X-Proofpoint-Spam-Reason: safe
+User-Agent: Mozilla Thunderbird
+Subject: Re: On the hid-lamparray design
+To: Rong Zhang <i@rong.moe>
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>,
+ Jiri Kosina <jikos@kernel.org>, Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+ Henrik Rydberg <rydberg@bitmath.org>, Angela Czubak <aczubak@google.com>
+References: <20261130-hid-haptic-kmod-v5-0-4903f73d8cac@rong.moe>
+ <e68d513a-dc81-44ce-b74e-4ce15e055dd7@tuxedocomputers.com>
+ <46649abf4d02743350f4358ca9ed4adc8be573da.camel@rong.moe>
+Content-Language: en-US
+From: Aaron Erhardt <aer@tuxedocomputers.com>
+In-Reply-To: <46649abf4d02743350f4358ca9ed4adc8be573da.camel@rong.moe>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 01, 2026 at 11:09:48AM +0000, Lee Jones wrote:
-> On Mon, 30 Nov 2026, Charles Keepax wrote:
+Am 01.12.26 um 18:39 schrieb Rong Zhang:
+> Hi Aaron,
 > 
-> > On Mon, Nov 30, 2026 at 05:04:20PM +0000, Mark Brown wrote:
-> > > Hi all,
-> > > 
-> > > After merging the mfd tree, today's linux-next build (x86_64 allmodconfig)
-> > > failed like this:
-> > > 
-> > > /tmp/next/build/drivers/mfd/cs42l43.c:546:2: error: call to undeclared function 'sdw_slave_signal_unattach'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-> > >   546 |         sdw_slave_signal_unattach(cs42l43->sdw);
-> > >       |         ^
-> > > 1 error generated.
-> > > 
-> > > Caused by commit
-> > > 
-> > >    54b3632c8ec08 (mfd: cs42l43: Move to core detach helper)
-> > > 
-> > > I have used the tree from next-20261127 instead.
-> > 
-> > Apologies for this, the problem is these patches the second was
-> > has accidentally been applied without the first one:
-> > 
-> > https://lore.kernel.org/linux-sound/awmzK+KuE84o7IPJ@opensource.cirrus.com/
-> > 
-> > Hopefully Lee can apply the first one soon, it has the appropriate
-> > ACKs so it should be fine to apply.
+> On Tue, 2026-12-01 at 12:07 +0100, Aaron Erhardt wrote:
+>> Am 29.11.26 um 18:52 schrieb Rong Zhang:
+>>> Several weeks ago, I bought a Logitech MX Master 4 with haptic feedback.
+>>> The hid-haptic already supports the Haptic usage page, but it only works
+>>> with hid-multitouch. I am also working on adding support for the
+>>> LampArray usage page recently [1].
+>>>
+>>> The two drivers have a common characteristic, i.e., they targets
+>>> specific HID usage pages instead of specific devices. This leads to
+>>> additional linkage dependences because the device drivers need to call
+>>> functions provided by the usage page drivers.
+>>>
+>>> Logically, the dependence should be reversed, i.e., a usage page driver
+>>> should be an optional component of the associated device driver and is
+>>> only loaded by the device driver when the device has the usage page.
+>>>
+>>> Introduce hid-plugin framework for loadable plugin modules to achieve
+>>> the said logical dependence. Each plugin has a unique hid_plugin_id when
+>>> enabled, so that HID drivers can connect to it accordingly. The
+>>> framework loads the plugin module when needed. Once loaded (or if the
+>>> plugin is builtin), plugin connection only requires an RCU dereference
+>>> plusing an module refcount increment. Once connected, the plugin's
+>>> private data is initialized with its pointer stored in hid_device.
+>>>
+>>> On HID driver removal, all HID plugins are automatically disconnected.
+>>> When a plugin turns out to be unsuitable for the associated HID device,
+>>> it's disconnected early to release the resources.
+>>>
+>>> When a plugin is disabled, its ID maps to HID_PLUGIN_DISABLED, and calls
+>>> to the plugin helper functions are eliminated by the compiler.
+>>>
+>>> With the framework, convert hid-haptic to the first plugin. After the
+>>> conversion, it connects to hid-input and becomes a generic plugin.
+>>>
+>>> The first few patches fix pre-existing bugs in hid-haptic and
+>>> hid-multitouch. Then the later patches refactor hid-haptic, implement
+>>> the hid-plugin framework and finish the conversion.
+>>>
+>>> I volunteer to maintain the framework as well as its plugins, including
+>>> hid-haptic and future ones.
+>>>
+>>> Thanks Benjamin Tissoires for the inspiration for the implementation.
+>>>
+>>> [1]: I know Texudo folks are working on adding hid-lamparray to connect
+>>> it to hid-generic. I am not in favor of their design, so I decided to
+>>> write a new one. In my local tree, I've had an independent
+>>> implementation with HIDRAW sniff, autonomous mode as an LED trigger,
+>>> RGB/non-RGB LampArray support, per-key LED device support, etc. I will
+>>> submit it once this series settles.
+>>
+>> Thanks for your feedback! I would highly appreciate to hear your comments on
+>> our patch series. 
+>>
 > 
-> My inbox is full of build failures for this one.
+> Thanks for working on this, too. I am not replying there as I am busy
+> these days and don't have the time to seriously review your series. I
+> will share my opinions based on my recall when I read your series the
+> last time.
 
-Indeed, both patches did need to go together, as previously
-noted.
+That's understandable. Thanks for taking time to reply!
 
-> I have removed it for now, and will follow-up with a PR later in the week.
+> 
+> I originally noticed your series in July and tried it out, only to find
+> it unable to work on my device because it overfit your devices. At that
+> time I found myself very confusing about the design, so I try figured out
+> my own design and implemented it.
+> 
+> I am not an HID maintainer (though I have maintainership elsewhere) so I
+> am just talking about my very personal opinion:
+> 
+> I believe your latest series should work on my device based on my glance,
+> but I am still not in favor of the design because it's still fragile.
+> 
+>> The hid-lamparray module is designed is to make it easy for
+>> other drivers to pick it up as a dependency. 
+>>
+> 
+> It's not really easy. A standard HID usage page should be wired to hid-
+> input, so most drivers can take the advantage of it without any
+> modification, which is also why this series exists. The hid-plugin
+> framework is designed for exactly these use cases.
 
-It would probably be slightly more helpful to just pull in the
-SoundWire patch. Vinod said he was happy with you doing so back
-in October:
+I never heard about this, but it sounds like what I want.
+I'll check it out.
 
-https://lore.kernel.org/linux-sound/asC1kM-aOjl0GYYx@parshuram/
+> 
+>> The only reason to include it in
+>> hid-generic is to keep the generic functionality of keyboards that are also
+>> lamparray devices. 
+>>
+> 
+> IMO this is where you made a mistake. hid-generic does not provide any
+> "generic functionality", it's just a fallback wildcard driver that
+> connects devices to hid-input which provides the things you said.
+> Thinking about that, it's very natural to wire standard HID usage pages
+> to hid-input.
 
-The patch is acked by him and reviewed by Pierre.
+Same as above. Thanks for pointing this out.
 
-The patch series has also been hanging around since July, with
-only changes to comments. So it would be really nice to get it
-actually closed out.
+> 
+>> Otherwise, a separate lamparray driver would take over the
+>> device, leaving the keyboard in a bad state (LEDs working but no typing). If
+>> there was another solution but to hijack hid-generic I would also prefer that.
+>>
+>> On the other side, per-key LED support is not planned for our driver unless the
+>> maintainers agree that this is acceptable in the kernel. 
+>>
+> 
+> I don't think the issue is about how it can be accept, but how correct
+> the implementation can be. Handling so many LEDs is tricky, but it should
+> be acceptable as long as we can synchronize everything correctly and
+> expose correct semantics to userspace IMO.
+> 
+> I have some experience of working with the leds subsystem so I believe
+> per-key LEDs can be implemented right with its APIs. I can also extend
+> the leds subsystem if, in case, it shows some shortages.
 
-That said if you do want to revert, I guess 5 months of trying to
-merge them as a series is probably enough. Its probably just
-best if I split the series up and we can merge the soundwire one
-through Vinod's tree and come back to the MFD bit when that has
-made it to mainline.
+Ack.
 
-Thanks,
-Charles
+> 
+>> In general, we should
+>> settle the debate what should be included in the kernel and what is supposed to
+>> be userspace. 
+>>
+> 
+> No one is arguing about that, and the debate has settled years ago, or am
+> I missing anything?
+> 
+>> In the meanwhile, OpenRGB has already gone the hidraw route and I
+>> think it's feasible to completely handle this in userspace. 
+>>
+> 
+> I believe the result of the debate meant "we should honor hidraw whenever
+> it takes control", and not "we can't provide more functionalities than
+> userspace".
+> 
+> Apparently, by deconflicting them correctly we can get *both* plentiful
+> kernel control and plentiful userspace control.
+> 
+> It's OK if you want to implement things step by step, but if the
+> implementation is inherently broken you could accidentally break both.
+> The use_leds_uapi attribute is such a broken thing: it can't really track
+> userspace consumers.
+> 
+> For example, if we have two processes, whateverRGB and howeverRGB, and
+> both poke the attribute, we will be in a horrible mess: once whateverRGB
+> writes 1 to use_leds_uapi before exiting, both howeverRGB and kernel now
+> controls the LampArray!
+> 
+> Besides, no one will recover the attribute when the process crashes.
+> 
+> OTOH, the permissions of the hidraw character device and the attribute
+> may be different so relying on the attribute is also prone to permission
+> misalignment.
+> 
+> The only reliable way to deconflict userspace and kernel is to snoop
+> hidraw.
+
+Thanks for your thought. This indeed sounds a lot better than the approach
+we took so far.
+
+> 
+>> Either way, I would
+>> like to have some clarity soon.
+> 
+> The above comments are basically the same as Benjamin's replies in 2024,
+> see:
+> 
+> https://lore.kernel.org/all/vjd5xqgd2gsyz4ubgk6eusuyqdtxpdw6vogc5u537x2a245xcj@m2twppbxea4p/
+> 
+> 
+> Before finishing this reply, I decided to have another glance at your v7
+> series, and had some very offensive and hypothetical thoughts about your
+> series. If you don't want to hear them, please don't scroll below.
+> 
+> ...
+> ...
+> ...
+> ...
+> ...
+> 
+> I have no intention of undermining anyone, but you don't really seem to
+> understand how an HID driver should work.
+> 
+> In the earlier revisions of your series, you missed hid_device_io_start()
+> and hid_hw_request(), so hid_hw_request(GET_REPORT) never receive
+> anything. Unexpectedly, you decided to add a quirk table to work around
+> it!
+
+To be fair, I took over at this state and the quirk table was the first 
+thing I removed.
+
+> 
+> I just checked v7, the quirk table is gone, but both calls are still
+> missing, and you hack the issue by combining hid_hw_raw_request() and
+> hid_report_raw_event(). What a misuse!
+
+It might sound weird, but this is the stuff I've been waiting to hear.
+I had the feeling of hitting a wall with the current approach, but had
+no feedback from anyone with experience in the subsystem. Maybe I would
+have ended up with a better solution if I hadn't started with the broken
+state that was handed over to me, but that doesn't matter now.
+
+> 
+> Moreover, the implementation still overfits all sorts of things: uses u8
+> to store update channels, assumes all lamps to share the same attributes,
+> etc. Not to mention the issues found by Sashiko.
+
+I gave up fixing those things, at least the Sashiko reports, because of
+the more glaring issues that became obvious to me, but without an idea
+of how to fix them (thus waiting for human feedback).
+
+> 
+> Sigh, now I can recall why I didn't send a review when I first saw the
+> series, but decided to reimplement it myself following Benjamin's
+> suggestions of which I am in favor.
+
+I understand your disappointment with the code, but letting us know would
+have been super helpful. Maybe there was something Benjamin commented 
+that I missed, but it seems like I didn't get the note, unfortunately.
+
+> 
+> Speaking of my implementation, I will find some time to polish it and
+> make it public in advance (I originally decided to defer it until this
+> series settles).
+
+In this case, I suppose it makes more sense for me to wait instead of
+incorporating your feedback, I suppose. Either way, I'd be happy to
+proceed and help you even if it's just testing the patches.
+
+> 
+> Sorry if my words were too offensive,
+> Rong
+
+No worries, that's exactly what I needed to hear.
+
+Best regards
+Aaron
+
+> 
+>>
+>>>
+>>> Suggested-by: Benjamin Tissoires <bentiss@kernel.org>
+>>> Link: https://lore.kernel.org/linux-input/auypydfkhx2eg7vp764way4batdilzc35inqda3exwzs3tk3ff@oagat6g46zto/
+>>> Signed-off-by: Rong Zhang <i@rong.moe>
+>>> ---
+>>> Changes in v5:
+>>> - Manage HID plugins' private data in the framework
+>>> - Disconnect all connected HID plugins on HID driver removal
+>>> - Add debug printk()s to track (dis)connection and (un)registration
+>>> - Only use HID_PLUGIN to build Kconfig menuconfig, rather than having
+>>>   plugins depend on it
+>>>   - Enable HID_PLUGIN by default to ease Kconfig migration
+>>>   - Build the hid-plugin framework only if HID_PLUGIN_CORE is selected
+>>>   - HID_HAPTIC selects it, so that olddefconfig preserves HID_HAPTIC's
+>>>     old value
+>>> - Connect hid-haptic to hid-inpput
+>>> - Convert hid-haptic to a generic plugin
+>>> - Add a quirk flag for Logitech MX Master 4
+>>> - Link to v4: https://patch.msgid.link/20261125-hid-haptic-kmod-v4-0-03713a89f656@rong.moe
+>>>
+>>> Changes in v4:
+>>> - Drop get_device()/put_device() and try_module_get()/module_put()
+>>>   completely, as they are needless now (thanks Dmitry Torokhov)
+>>> - Drop synchronize_rcu() during registration as other drivers do, as
+>>>   there is nothing to protect
+>>> - Link to v3: https://patch.msgid.link/20261113-hid-haptic-kmod-v3-0-e7dfa8766c0d@rong.moe
+>>>
+>>> Changes in v3:
+>>> - Correct the Fixes: tag of PATCH 4 (thanks Sashiko)
+>>> - Add missing Return: to hid_plugin_register()'s kernel-doc (ditto)
+>>> - Fix the return value of hid_haptic_connected_to_input() when
+>>>   hid-haptic is disabled (ditto)
+>>> - Link to v2: https://patch.msgid.link/20261110-hid-haptic-kmod-v2-0-b835a067cb62@rong.moe
+>>>
+>>> Changes in v2:
+>>> - Reject touchpad applications with non-force units (thanks Sashiko)
+>>> - Only call runtime methods if the event source is the same input device
+>>>   as the stored one (ditto)
+>>> - Rebase on top of v7.4-rc2 due to the devm_kzalloc_obj() changes
+>>> - Link to v1: https://patch.msgid.link/20261102-hid-haptic-kmod-v1-0-a3de5626dade@rong.moe
+>>>
+>>> ---
+>>> Rong Zhang (13):
+>>>       HID: haptic: Get rid of input_ff_destroy() in error paths
+>>>       HID: haptic: Fix use-after-free when draining workqueue
+>>>       HID: haptic, multitouch: Check haptic prerequisite properly
+>>>       HID: haptic: Postpone GET_REPORT to init
+>>>       HID: Add hid-plugin framework for loadable plugin modules
+>>>       HID: haptic: Convert to a loadable plugin module
+>>>       HID: haptic: Adopt pr_fmt, dev_fmt and hid_*() printk helpers
+>>>       HID: Add Ordinal page defines
+>>>       HID: haptic: Handle list reports separately and make auto trigger optional
+>>>       HID: haptic: Decouple from hid-multitouch and support other devices
+>>>       HID: haptic: Add quirk table
+>>>       HID: haptic: Add HID_HAPTIC_QUIRK_NO_RETRIGGER to disable retriggering
+>>>       HID: haptic: Add quirk flag for Logitech MX Master 4
+>>>
+>>>  MAINTAINERS                  |   7 +
+>>>  drivers/hid/Kconfig          |  24 ++-
+>>>  drivers/hid/Makefile         |   4 +-
+>>>  drivers/hid/hid-core.c       |   3 +
+>>>  drivers/hid/hid-haptic.c     | 444 ++++++++++++++++++++++++++++---------------
+>>>  drivers/hid/hid-haptic.h     | 181 ++++++++++++------
+>>>  drivers/hid/hid-input.c      |  50 ++++-
+>>>  drivers/hid/hid-multitouch.c |  41 +---
+>>>  drivers/hid/hid-plugin.c     | 172 +++++++++++++++++
+>>>  drivers/hid/hid-plugin.h     | 208 ++++++++++++++++++++
+>>>  include/linux/hid.h          |  25 +++
+>>>  11 files changed, 906 insertions(+), 253 deletions(-)
+>>> ---
+>>> base-commit: 4f069ab1ec243e6b60dc438772905855c60774e8
+>>> change-id: 9644469a-hid-haptic-kmod-4e8e420f8e5f
+>>>
+>>> Thanks,
+>>> Rong
+>>>
+>>>
+
