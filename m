@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796199730;
-	b=hYX147bsmdQjzZrSHFAukNoqEhoOA0MP9tEz0VABdmSNMv4pbTbwyh34XTIaKIDcM8iS
-	 nMq41AGrqElYQSGGRitgKj8wIes7g1hwlNx0zAkGC0lH7vZO2L6c8mx2LG/QFlvvrGa6H
-	 F20bIdywHSpTQaE5EVmU7/PqjpIXQ/OvnehlVvaG/1ZvKmEwi7c3ium/y0AecbY+79yUw
-	 cHCTzERgE3AtKVJdgd3ekeAdxYzQk3W1pjowq3mPy0xdIaV27Vf6R19OQWoAQG8Q5YEA/
-	 T5IrR+2Sa39+K95aYU+NjaO5BRN3YYaAMuMNpNfTrkdd7gNuMEFjqkE2ygixKK/hkqA==
+	t=1796199733;
+	b=CZYZzcBaKwqZM3IIE/43PQvw610uzPMgjg5733xkmdw1jiUuB8WxkK/Eb3noFx4AAIVA
+	 l7YPwhx2zWDIV0k3r7fHYpX4X3OE6n95oacUK6YP1bBNy0KTqvBHbi/dgRUCvNMsqZS7F
+	 m4+2PAOmfTCq4nw+7g/XBGyTyoiFbKKsPJWfomNUFKm77J71gd9j/TD8X4R4cqAWs9h6W
+	 Q6qhxlTv99GGjw3Y5oQYex4QwZbRT5Rx4EzNvEWz0AC8I/pk4e4Bp4g7plBOjmiKO4QZt
+	 8Q8b9QoN0MZQWl+I1Gt1e4O4JlrLJ8T4l61m8gHPvlRuVj+CCjgfymvwgU4I4cMKzuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796199730;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796199733;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=sPlHAZKGsIqIewThCG+6/dhLHHLqzUbboWgmMna4TYo=;
-	b=M9kGufa4udiVFfiDrjHURcJBxvm7XbiJtLMwSfD1T/+f/eN+T4Dt8WPyQkExe/AvzhJW
-	 wDzQiJ/p9CjzllVv2CNrXXBV0aJqBPJwom59YxbYnoRx3i8f7rvoAGnrf5+OLo7cWcvxB
-	 aI/cfojRL3fIXN0yI7wa49mJnXyX/hkTlEEVYwWkQ+yYcJAWvILdwsrnSL/PMgAao7C6e
-	 tqhNlqWOiSQUAl5jNg43NKXQ3MONk0Pom9ln8JNwYY7brsbdEly3UcZW05/Bv/DUJkZxW
-	 ju7deIpu/HdsT9VTDFb5pvPiXtWPcAGufC1RHfXn3rPMtcBAqQYvvP4Vt24f7JpiwqQ==
+	bh=nvheMkSKNIA9V3Kttqkl0otELObuauvT8VB9PYV7JBA=;
+	b=EmSoy/jiRw0AUrJl5aFG/Li15PBGbOkXbR2Y5F7QN6iOU2oBOE8J6geK1C7SIqw/mhix
+	 tXkW/WB4fGZ/1X2mpZbcPn14c5OTO7N57NdVaC/vbJe2trbDjAl/8PM8kHZtAXw4heshC
+	 6rNc2ikYhy5AKmAC3+emM9BXeBPEvWZMjJweVrYvBr3xuOkpAZ3lEqJYHbkva0xzPTdRH
+	 HmYO9eBXtzfeSMtFGwpvAmEkoBWXMpff3tJf25AWtCmI2TDuCurSEB1uys3eqx3vfyInn
+	 qE14e8MUq7tlmqbGS/RScw5LsRPzF8lc8+ROhLBS/Mg40rk+GDIOIVMZUF7d1ta9A9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k5lrsqK1;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F7a3zcbk;
+	arc=none smtp.remote-ip=74.125.82.200
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA5C606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:22:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA5C606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E9BC606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:22:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E9BC606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=k5lrsqK1
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-341eff9e381so18881264eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:22:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=F7a3zcbk
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so18881378eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:22:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796199728; x=1796804528; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796199732; x=1796804532; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=sPlHAZKGsIqIewThCG+6/dhLHHLqzUbboWgmMna4TYo=;
-        b=k5lrsqK1JYtKe7NyCi1/RjArFH2nk12MmwYenXatPbbOGTogWCtuigoZFfzFZi+yPw
-         4qqsrYmX4dOZfSn7T+lUyymO4bry8a/ibepK3ggYfplH9I7MrVEcsxW3ki1alAM9irKW
-         6OblNdLFb9c/j4JpLvgWWmlG7tT69lde3Npc3ZFPt9eNEdx5eZlzSrKG118KByVxUZv3
-         mkKtKWH/8tB3XrZ4CWFr83y4wsA+x4Jvx24m5wSyIn1Nj/0+qozD3JfZYOInt13rzdOd
-         FdJM/HriubitA9u2Tbrg7qvxF/dF2KvGFQhOxFtIgA80/AF9ra82WjrS1JyY8iZJoqqx
-         BnpQ==
+        bh=nvheMkSKNIA9V3Kttqkl0otELObuauvT8VB9PYV7JBA=;
+        b=F7a3zcbkC7eCEMBAcm98vhsehAtq0gSxb4uD//bOBYBhLR6AIrhZK0C8Ok9SHQbZZX
+         T+fB9gIeqSmTZ/gGxeCyKbuQsPQRm9ZYDKyILp2uoYDGy3z41mdYiAbZDWY2m1XlhL1p
+         SxP+QMSc/zgOnCnh3MqCJ8PGtehZYaq03+eJ5OFc2x7xsfT/qOhYL9OIQIWL3RIGwppw
+         Ya5pqqYjNG+Teormfte1xoufTbd8GItT0AjM1ZQ7AQcWSpz/+TRTWpMAF0fhsEz1Pwcr
+         pPJcgaFgJY+hHQUEXnzdwNFW5o0DmHRNI5+VZZ/qPdOWvVhSRV+HG9sDWhjDYNG2VLTy
+         wodg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796199728; x=1796804528;
+        d=1e100.net; s=20260707; t=1796199732; x=1796804532;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sPlHAZKGsIqIewThCG+6/dhLHHLqzUbboWgmMna4TYo=;
-        b=WwGmcnIHumoOkQANMvCYdwpovyYzZsnAFv0vIWSRWTCCsrTjU3jsMgkNCRvU7QY8xv
-         b8gNy0b5NxQKdkDJEcmm8v4JoPtqnGz/4C1FLwQMNBN1HsrqG8qsN/duyk6GAnA8O24h
-         xeKJYPWT5b/omEmjxG8jgelJkC/Dz2Haq25Z9qPjWXX8wjDH0BITGOZJhAM9Sh3ozF2M
-         988ZRKCriK7wu6B8TF159IEgte/PotofP5YaMiwmqUjrPFnhS4iOM9g8o445xlMvrn1o
-         JpJ+T10EOsvfYnDafjfNhHz4f2CG8gsLVvfKSqd1dSNudEe6tRQAZgnB/DpjLiqMZf3D
-         3KXg==
-X-Forwarded-Encrypted: i=1; AL+hErExifgiMfD1ERSbSculuGPqsMzql/m6IcjVKjd/icVfwGPGMIyvfjL176UNXtd1WAHuUQtSKlWH08mNm+0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/pYN8xWy66xG6lce4ljwuklettPASbG9UzadClVMRRtEzwaLWc
-	DRHMH60jQXO0L77sSKGsJTyJ4ORhiQ/adKDZUH8Z6g9bx1yMlBjYjZm4lypFki4vdZus8swAVvY
-	+nQG0A18/KQ==
-X-Received: from dli3-n1.prod.google.com ([2002:a05:7022:283:10b0:1b5:b9d1:d71a])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:4586:10b0:1a3:9936:d11e
- with SMTP id a92af1059eb24-1b558384bf2mr36657213c88.41.1796199727091; Wed, 02
- Dec 2026 00:22:07 -0800 (PST)
-Date: Wed,  2 Dec 2026 00:21:05 -0800
+        bh=nvheMkSKNIA9V3Kttqkl0otELObuauvT8VB9PYV7JBA=;
+        b=wtXp4hTA7a5IqBhI5ViZg+aWVJgtRXe4IslBNXOHs2KKNNCw/7IKVVBm1xN7L54g1a
+         SPu5VgWjIyzTyYjK7h2TN2n4HJP0vfDQuxZ+ZOUroLQQpnmReNOeRc6rQiQALUO7DPYk
+         aPV2dleaWBPruG08G1P9lHjpnMY6DS4KHcWf1i88pOehJDCBCBZb3654ArRf1kIHIT+Z
+         3eccN5hf7GRqll5HQjjARUyp5V/g9jcjO75XTOrdnMHq0bL+bYv9hhjxtyrsPCapbgvV
+         pUUUi25QegqXe7O0zFLGgo7whD2CZ2ZCcrSTTYow1grRpIrUTTmI6eQp7P9LNkONQbip
+         h7Cg==
+X-Forwarded-Encrypted: i=1; AL+hErEeLXZuosLH7MmbabrgVezW7vlsxOcWMQtmC4idYnyAhWSSMdjrcMalugasfYlJ+yckJJ5g9AFac615dqI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Lq/wAlGvHpFwNdjzTmj+7GwAfgNNYeuECI7fXhEbZaXClKTgS
+	rppMpb3j6BjLkbMo3EVgm09cckUow1IW9yEDeTwgNvildVt1V3QJ4nGGR5IvET6Fj7r3vxckUXa
+	kUhbfHVyHTQ==
+X-Received: from dycsp14.prod.google.com ([2002:a05:693c:368e:b0:37b:806f:5de2])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:6405:b0:36e:aa5c:7851
+ with SMTP id 5a478bee46e88-38570355b25mr41435524eec.27.1796199731026; Wed, 02
+ Dec 2026 00:22:11 -0800 (PST)
+Date: Wed,  2 Dec 2026 00:21:07 -0800
 In-Reply-To: <cover.1796199085.git.irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,9 +82,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796199085.git.irogers@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <010f40ae4def2f0283b5c6af1104e277a0f2ec1d.1796199085.git.irogers@google.com>
-Subject: [PATCH 14/36] perf vendor events intel: Update emeraldrapids events
- to 1.26 and TMA metrics to 5.32
+Message-ID: <01d217766f26411cca9581101d473479f948af90.1796199085.git.irogers@google.com>
+Subject: [PATCH 16/36] perf vendor events intel: Update graniterapids events
+ and TMA metrics to 5.32
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -99,11 +99,6 @@ Cc: Dapeng Mi <dapeng1.mi@linux.intel.com>, Zide Chen <zide.chen@intel.com>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-The updated events were published in:
-
-  https://github.com/intel/perfmon/commit/aa31284d94ce5cad8a61372d63655ac1b=
-6a4754c
-
 The updated TMA 5.32 metrics (TMA_Metrics-full.csv v5.3-full / 5.320-full)
 were published in:
 
@@ -112,35 +107,39 @@ fb5375f
   https://github.com/intel/perfmon/commit/e4e1b41d06c3bf197bd8e60484b43e02f=
 bc20b67
 
-Re-generate emeraldrapids events and metrics with create_perf_json.py:
+Re-generate graniterapids events and metrics with create_perf_json.py:
 
+- Fix uncore MDF unit name to "MDF_SBO" matching gnr_uncore_mdf_sbo.
 - Drop bogus Available PDIST counters text from non-precise events.
 - Drop zero-valued PortMask/FCMask fields from uncore events.
+- Fix counter count initialization in counter.json.
 - Use aggr_nr() in uncore frequency/occupancy metric expressions.
 - Filter TMA Related metrics and Sample-with references to available
   events/metrics.
 - Prune unused metric groups from metricgroups.json.
 
+Fixes: 917f63ad7580 ("perf vendor events: Update graniterapids events and a=
+dd counter information")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../arch/x86/emeraldrapids/cache.json         | 38 --------
- .../arch/x86/emeraldrapids/emr-metrics.json   | 75 ++++++++--------
- .../arch/x86/emeraldrapids/memory.json        | 29 +-----
- .../arch/x86/emeraldrapids/metricgroups.json  |  3 -
- .../arch/x86/emeraldrapids/other.json         |  1 -
- .../arch/x86/emeraldrapids/uncore-cache.json  | 51 +++--------
- .../emeraldrapids/uncore-interconnect.json    | 62 +++++++------
- .../arch/x86/emeraldrapids/uncore-io.json     | 70 ++++++++-------
- .../arch/x86/emeraldrapids/uncore-memory.json | 90 -------------------
- tools/perf/pmu-events/arch/x86/mapfile.csv    |  2 +-
- 10 files changed, 121 insertions(+), 300 deletions(-)
+ .../arch/x86/graniterapids/cache.json         | 35 ---------
+ .../arch/x86/graniterapids/counter.json       | 12 +--
+ .../arch/x86/graniterapids/gnr-metrics.json   | 69 +++++++++--------
+ .../arch/x86/graniterapids/memory.json        | 19 -----
+ .../arch/x86/graniterapids/metricgroups.json  |  3 -
+ .../arch/x86/graniterapids/other.json         |  1 -
+ .../arch/x86/graniterapids/uncore-cache.json  |  4 -
+ .../arch/x86/graniterapids/uncore-cxl.json    |  1 -
+ .../graniterapids/uncore-interconnect.json    | 74 +++++++++----------
+ .../arch/x86/graniterapids/uncore-io.json     | 26 -------
+ 10 files changed, 80 insertions(+), 164 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/cache.json b/tool=
-s/perf/pmu-events/arch/x86/emeraldrapids/cache.json
-index fc1be5b2bff2..bb7223e79a03 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/cache.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/cache.json
-@@ -668,7 +668,6 @@
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/cache.json b/tool=
+s/perf/pmu-events/arch/x86/graniterapids/cache.json
+index 95d6b46f3445..ca2686ee2fbb 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/cache.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/cache.json
+@@ -677,7 +677,6 @@
          "EventName": "OCR.DEMAND_CODE_RD.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10004",
@@ -150,7 +149,7 @@ ounters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -679,7 +678,6 @@
+@@ -688,7 +687,6 @@
          "EventName": "OCR.DEMAND_CODE_RD.L3_HIT",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F803C0004",
@@ -160,7 +159,7 @@ ore's caches on the same socket. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -690,7 +688,6 @@
+@@ -699,7 +697,6 @@
          "EventName": "OCR.DEMAND_CODE_RD.L3_HIT.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10003C0004",
@@ -171,30 +170,7 @@ nother core's caches which forwarded the data. Available PDIST counters: 0"=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -701,7 +698,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.SNC_CACHE.HITM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1008000004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that hit a modified line in a distant L3 Cache or=
- were snooped from a distant core's L1/L2 caches on this socket when the sy=
-stem is in SNC (sub-NUMA cluster) mode. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -712,7 +708,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.SNC_CACHE.HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x808000004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that either hit a non-modified line in a distant =
-L3 Cache or were snooped from a distant core's L1/L2 caches on this socket =
-when the system is in SNC (sub-NUMA cluster) mode. Available PDIST counters=
-: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -723,7 +718,6 @@
+@@ -710,7 +707,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10001",
@@ -203,7 +179,16 @@ of response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -734,7 +728,6 @@
+@@ -721,7 +717,6 @@
+         "EventName": "OCR.DEMAND_DATA_RD.CXL_MEM",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x703C00001",
+-        "PublicDescription": "Counts demand data reads that were supplied =
+by CXL MEM (Type 2 or Type 3). Available PDIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -732,7 +727,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_HIT",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F803C0001",
@@ -213,7 +198,7 @@ IST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -745,7 +738,6 @@
+@@ -743,7 +737,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10003C0001",
@@ -223,7 +208,7 @@ snoop hit a modified line in another core's caches which forwarded the data=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -756,7 +748,6 @@
+@@ -754,7 +747,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HIT_NO_FWD",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x4003C0001",
@@ -233,7 +218,7 @@ DIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -767,7 +758,6 @@
+@@ -765,7 +757,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x8003C0001",
@@ -243,7 +228,17 @@ he requesting core. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -778,7 +768,6 @@
+@@ -776,7 +767,6 @@
+         "EventName": "OCR.DEMAND_DATA_RD.LOCAL_CXL_MEM",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x700C00001",
+-        "PublicDescription": "Counts demand data reads that were supplied =
+by CXL MEM (Type 2 and Type 3) attached to local socket. Available PDIST co=
+unters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -787,7 +777,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.REMOTE_CACHE.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x1030000001",
@@ -253,7 +248,7 @@ core's caches which forwarded the data. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -789,7 +778,6 @@
+@@ -798,7 +787,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.REMOTE_CACHE.SNOOP_HIT_WITH_FWD",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x830000001",
@@ -264,7 +259,17 @@ ounters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -800,7 +788,6 @@
+@@ -809,7 +797,6 @@
+         "EventName": "OCR.DEMAND_DATA_RD.REMOTE_CXL_MEM",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x703000001",
+-        "PublicDescription": "Counts demand data reads that were supplied =
+by CXL MEM (Type 2 or Type 3) attached to another socket. Available PDIST c=
+ounters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -820,7 +807,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.SNC_CACHE.HITM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x1008000001",
@@ -275,7 +280,7 @@ able PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -811,7 +798,6 @@
+@@ -831,7 +817,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.SNC_CACHE.HIT_WITH_FWD",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x808000001",
@@ -286,7 +291,7 @@ mode. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -822,7 +808,6 @@
+@@ -842,7 +827,6 @@
          "EventName": "OCR.DEMAND_RFO.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F3FFC0002",
@@ -296,7 +301,17 @@ any type of response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -833,7 +818,6 @@
+@@ -853,7 +837,6 @@
+         "EventName": "OCR.DEMAND_RFO.CXL_MEM",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x703C00002",
+-        "PublicDescription": "Counts demand reads for ownership (RFO) requ=
+ests and software prefetches for exclusive ownership (PREFETCHW) that were =
+supplied by CXL MEM (Type 2 or Type 3). Available PDIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -864,7 +847,6 @@
          "EventName": "OCR.DEMAND_RFO.L3_HIT",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F803C0002",
@@ -307,7 +322,7 @@ ilable PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -844,7 +828,6 @@
+@@ -875,7 +857,6 @@
          "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10003C0002",
@@ -318,79 +333,29 @@ ted in a snoop hit a modified line in another core's caches which forwarded=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -855,7 +838,6 @@
-         "EventName": "OCR.DEMAND_RFO.SNC_CACHE.HITM",
+@@ -886,7 +867,6 @@
+         "EventName": "OCR.DEMAND_RFO.LOCAL_CXL_MEM",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1008000002",
+         "MSRValue": "0x700C00002",
 -        "PublicDescription": "Counts demand reads for ownership (RFO) requ=
-ests and software prefetches for exclusive ownership (PREFETCHW) that hit a=
- modified line in a distant L3 Cache or were snooped from a distant core's =
-L1/L2 caches on this socket when the system is in SNC (sub-NUMA cluster) mo=
-de. Available PDIST counters: 0",
+ests and software prefetches for exclusive ownership (PREFETCHW) that were =
+supplied by CXL MEM (Type 2 and Type 3) attached to local socket. Available=
+ PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -866,7 +848,6 @@
-         "EventName": "OCR.DEMAND_RFO.SNC_CACHE.HIT_WITH_FWD",
+@@ -897,7 +877,6 @@
+         "EventName": "OCR.DEMAND_RFO.REMOTE_CXL_MEM",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x808000002",
+         "MSRValue": "0x703000002",
 -        "PublicDescription": "Counts demand reads for ownership (RFO) requ=
-ests and software prefetches for exclusive ownership (PREFETCHW) that eithe=
-r hit a non-modified line in a distant L3 Cache or were snooped from a dist=
-ant core's L1/L2 caches on this socket when the system is in SNC (sub-NUMA =
-cluster) mode. Available PDIST counters: 0",
+ests and software prefetches for exclusive ownership (PREFETCHW) that were =
+supplied by CXL MEM (Type 2 or Type 3) attached to another socket. Availabl=
+e PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -877,7 +858,6 @@
-         "EventName": "OCR.HWPF_L1D.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10400",
--        "PublicDescription": "Counts data load hardware prefetch requests =
-to the L1 data cache that have any type of response. Available PDIST counte=
-rs: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -888,7 +868,6 @@
-         "EventName": "OCR.HWPF_L2.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10070",
--        "PublicDescription": "Counts hardware prefetches (which bring data=
- to L2) that have any type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -899,7 +878,6 @@
-         "EventName": "OCR.HWPF_L3.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x12380",
--        "PublicDescription": "Counts hardware prefetches to the L3 only th=
-at have any type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -910,7 +888,6 @@
-         "EventName": "OCR.HWPF_L3.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x80082380",
--        "PublicDescription": "Counts hardware prefetches to the L3 only th=
-at hit in the L3 or were snooped from another core's caches on the same soc=
-ket. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -921,7 +898,6 @@
-         "EventName": "OCR.HWPF_L3.REMOTE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x90002380",
--        "PublicDescription": "Counts hardware prefetches to the L3 only th=
-at were not supplied by the local socket's L1, L2, or L3 caches and the cac=
-heline was homed in a remote socket. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -932,7 +908,6 @@
+@@ -908,7 +887,6 @@
          "EventName": "OCR.MODIFIED_WRITE.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10808",
@@ -400,7 +365,7 @@ heline was homed in a remote socket. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -943,7 +918,6 @@
+@@ -919,7 +897,6 @@
          "EventName": "OCR.READS_TO_CORE.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F3FFC4477",
@@ -410,7 +375,18 @@ and RFO requests including demands and prefetches to the core caches (L1 or=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -954,7 +928,6 @@
+@@ -930,7 +907,6 @@
+         "EventName": "OCR.READS_TO_CORE.CXL_MEM",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x703C04477",
+-        "PublicDescription": "Counts all (cacheable) data read, code read =
+and RFO requests including demands and prefetches to the core caches (L1 or=
+ L2) that were supplied by CXL MEM (Type 2 or Type 3). Available PDIST coun=
+ters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -941,7 +917,6 @@
          "EventName": "OCR.READS_TO_CORE.L3_HIT",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F003C4477",
@@ -421,7 +397,7 @@ ame socket. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -965,7 +938,6 @@
+@@ -952,7 +927,6 @@
          "EventName": "OCR.READS_TO_CORE.L3_HIT.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10003C4477",
@@ -432,29 +408,18 @@ which forwarded the data. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -976,7 +948,6 @@
-         "EventName": "OCR.READS_TO_CORE.L3_HIT.SNOOP_HIT_NO_FWD",
+@@ -963,7 +937,6 @@
+         "EventName": "OCR.READS_TO_CORE.LOCAL_CXL_MEM",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x4003C4477",
+         "MSRValue": "0x700C04477",
 -        "PublicDescription": "Counts all (cacheable) data read, code read =
 and RFO requests including demands and prefetches to the core caches (L1 or=
- L2) that resulted in a snoop that hit in another core, which did not forwa=
-rd the data. Available PDIST counters: 0",
+ L2) that were supplied by CXL MEM (Type 2 and Type 3) attached to local so=
+cket. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -987,7 +958,6 @@
-         "EventName": "OCR.READS_TO_CORE.L3_HIT.SNOOP_HIT_WITH_FWD",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x8003C4477",
--        "PublicDescription": "Counts all (cacheable) data read, code read =
-and RFO requests including demands and prefetches to the core caches (L1 or=
- L2) that resulted in a snoop hit in another core's caches which forwarded =
-the unmodified data to the requesting core. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -998,7 +968,6 @@
+@@ -974,7 +947,6 @@
          "EventName": "OCR.READS_TO_CORE.REMOTE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F33004477",
@@ -465,7 +430,7 @@ were supplied by a remote socket. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -1009,7 +978,6 @@
+@@ -985,7 +957,6 @@
          "EventName": "OCR.READS_TO_CORE.REMOTE_CACHE.SNOOP_FWD",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x1830004477",
@@ -477,7 +442,7 @@ s: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -1020,7 +988,6 @@
+@@ -996,7 +967,6 @@
          "EventName": "OCR.READS_TO_CORE.REMOTE_CACHE.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x1030004477",
@@ -489,7 +454,7 @@ DIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -1031,7 +998,6 @@
+@@ -1007,7 +977,6 @@
          "EventName": "OCR.READS_TO_CORE.REMOTE_CACHE.SNOOP_HIT_WITH_FWD",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x830004477",
@@ -501,7 +466,18 @@ another core's caches which forwarded the unmodified data to the requesting=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -1042,7 +1008,6 @@
+@@ -1018,7 +987,6 @@
+         "EventName": "OCR.READS_TO_CORE.REMOTE_CXL_MEM",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x703004477",
+-        "PublicDescription": "Counts all (cacheable) data read, code read =
+and RFO requests including demands and prefetches to the core caches (L1 or=
+ L2) that were supplied by CXL MEM (Type 2 or Type 3) attached to another s=
+ocket. Available PDIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -1029,7 +997,6 @@
          "EventName": "OCR.READS_TO_CORE.SNC_CACHE.HITM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x1008004477",
@@ -513,7 +489,7 @@ UMA cluster) mode. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -1053,7 +1018,6 @@
+@@ -1040,7 +1007,6 @@
          "EventName": "OCR.READS_TO_CORE.SNC_CACHE.HIT_WITH_FWD",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x808004477",
@@ -525,7 +501,7 @@ ped from a distant core's L1/L2 caches on this socket when the system is in=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -1064,7 +1028,6 @@
+@@ -1051,7 +1017,6 @@
          "EventName": "OCR.RFO_TO_CORE.L3_HIT_M",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x1F80040022",
@@ -536,44 +512,84 @@ xclusive ownership (PREFETCHW) that hit to a (M)odified cacheline in the L3=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -1075,7 +1038,6 @@
-         "EventName": "OCR.STREAMING_WR.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x80080800",
--        "PublicDescription": "Counts streaming stores that hit in the L3 o=
-r were snooped from another core's caches on the same socket. Available PDI=
-ST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/counter.json b/to=
+ols/perf/pmu-events/arch/x86/graniterapids/counter.json
+index d97211a0227e..18f440dfb870 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/counter.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/counter.json
+@@ -22,17 +22,17 @@
+     {
+         "Unit": "CXLCM",
+         "CountersNumFixed": "0",
+-        "CountersNumGeneric": 8
++        "CountersNumGeneric": "8"
      },
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/emr-metrics.json =
-b/tools/perf/pmu-events/arch/x86/emeraldrapids/emr-metrics.json
-index e00e32e71691..e0f9086dc945 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/emr-metrics.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/emr-metrics.json
+     {
+         "Unit": "CXLDP",
+         "CountersNumFixed": "0",
+-        "CountersNumGeneric": 4
++        "CountersNumGeneric": "4"
+     },
+     {
+         "Unit": "B2HOT",
+         "CountersNumFixed": "0",
+-        "CountersNumGeneric": 4
++        "CountersNumGeneric": "4"
+     },
+     {
+         "Unit": "IIO",
+@@ -52,12 +52,12 @@
+     {
+         "Unit": "B2UPI",
+         "CountersNumFixed": "0",
+-        "CountersNumGeneric": 4
++        "CountersNumGeneric": "4"
+     },
+     {
+         "Unit": "B2CXL",
+         "CountersNumFixed": "0",
+-        "CountersNumGeneric": 4
++        "CountersNumGeneric": "4"
+     },
+     {
+         "Unit": "UBOX",
+@@ -75,7 +75,7 @@
+         "CountersNumGeneric": "4"
+     },
+     {
+-        "Unit": "MDF",
++        "Unit": "MDF_SBO",
+         "CountersNumFixed": "0",
+         "CountersNumGeneric": "4"
+     }
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/gnr-metrics.json =
+b/tools/perf/pmu-events/arch/x86/graniterapids/gnr-metrics.json
+index 95e05812eb3b..e9960acac958 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/gnr-metrics.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/gnr-metrics.json
 @@ -41,13 +41,13 @@
      },
      {
          "BriefDescription": "The average number of cores that are in cstat=
 e C0 as observed by the power control unit (PCU)",
--        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C0 / UNC_P_CLOCKT=
-ICKS * #num_packages",
-+        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C0 / UNC_P_CLOCKT=
-ICKS * aggr_nr(UNC_P_CLOCKTICKS)",
+-        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C0 / pcu_0@UNC_P_=
+CLOCKTICKS@ * #num_packages",
++        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C0 / pcu_0@UNC_P_=
+CLOCKTICKS@ * aggr_nr(pcu_0@UNC_P_CLOCKTICKS@)",
          "MetricGroup": "cpu_cstate",
          "MetricName": "cpu_cstate_c0"
      },
      {
          "BriefDescription": "The average number of cores are in cstate C6 =
 as observed by the power control unit (PCU)",
--        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C6 / UNC_P_CLOCKT=
-ICKS * #num_packages",
-+        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C6 / UNC_P_CLOCKT=
-ICKS * aggr_nr(UNC_P_CLOCKTICKS)",
+-        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C6 / pcu_0@UNC_P_=
+CLOCKTICKS@ * #num_packages",
++        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C6 / pcu_0@UNC_P_=
+CLOCKTICKS@ * aggr_nr(pcu_0@UNC_P_CLOCKTICKS@)",
          "MetricGroup": "cpu_cstate",
          "MetricName": "cpu_cstate_c6"
      },
-@@ -232,25 +232,25 @@
+@@ -230,25 +230,25 @@
      },
      {
          "BriefDescription": "Average latency of a last level cache (LLC) d=
@@ -630,7 +646,7 @@ R_OCCUPANCY.IA_MISS_DRD_DDR)) * duration_time",
          "MetricName": "llc_demand_data_read_miss_to_dram_latency",
          "ScaleUnit": "1ns"
      },
-@@ -435,7 +435,7 @@
+@@ -448,7 +448,7 @@
          "MetricGroup": "BvCB;Cor;tma_issueComp",
          "MetricName": "tma_bottleneck_compute_bound_est",
          "MetricThreshold": "tma_bottleneck_compute_bound_est > 20",
@@ -644,7 +660,7 @@ n long-latency execution units are busy."
      {
          "BriefDescription": "Total pipeline cost of external Memory- or Ca=
 che-Bandwidth related bottlenecks",
-@@ -443,7 +443,7 @@
+@@ -456,7 +456,7 @@
          "MetricGroup": "BvMB;Mem;MemoryBW;Offcore;tma_issueBW",
          "MetricName": "tma_bottleneck_data_cache_memory_bandwidth",
          "MetricThreshold": "tma_bottleneck_data_cache_memory_bandwidth > 2=
@@ -659,47 +675,7 @@ system_dram_bw_use, tma_mem_bandwidth, tma_sq_full"
      {
          "BriefDescription": "Total pipeline cost of external Memory- or Ca=
 che-Latency related bottlenecks",
-@@ -549,7 +549,7 @@
-         "MetricGroup": "TopdownL4;tma_L4_group;tma_microcode_sequencer_gro=
-up",
-         "MetricName": "tma_cisc",
-         "MetricThreshold": "tma_cisc > 0.1 & (tma_microcode_sequencer > 0.=
-05 & tma_heavy_operations > 0.1)",
--        "PublicDescription": "This metric estimates fraction of cycles the=
- CPU retired uops originated from CISC (complex instruction set computer) i=
-nstruction. A CISC instruction has multiple uops that are required to perfo=
-rm the instruction's functionality as in the case of read-modify-write as a=
-n example. Since these instructions require multiple uops they may or may n=
-ot imply sub-optimal use of machine resources.",
-+        "PublicDescription": "This metric estimates fraction of cycles the=
- CPU retired uops originated from CISC (complex instruction set computer) i=
-nstruction. A CISC instruction has multiple uops that are required to perfo=
-rm the instruction's functionality as in the case of read-modify-write as a=
-n example. Since these instructions require multiple uops they may or may n=
-ot imply sub-optimal use of machine resources. Sample with: FRONTEND_RETIRE=
-D.MS_FLOWS",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -654,7 +654,7 @@
-         "MetricGroup": "BvCB;TopdownL3;tma_L3_group;tma_core_bound_group",
-         "MetricName": "tma_divider",
-         "MetricThreshold": "tma_divider > 0.2 & (tma_core_bound > 0.1 & tm=
-a_backend_bound > 0.2)",
--        "PublicDescription": "This metric represents fraction of cycles wh=
-ere the Divider unit was active. Divide and square root instructions are pe=
-rformed by the Divider unit and can take considerably longer latency than i=
-nteger or Floating Point addition; subtraction; or multiplication. Sample w=
-ith: ARITH.DIV_ACTIVE",
-+        "PublicDescription": "This metric represents fraction of cycles wh=
-ere the Divider unit was active. Divide and square root instructions are pe=
-rformed by the Divider unit and can take considerably longer latency than i=
-nteger or Floating Point addition; subtraction; or multiplication. Sample w=
-ith: ARITH.DIVIDER_ACTIVE",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -708,7 +708,7 @@
+@@ -746,7 +746,7 @@
          "MetricGroup": "BvMB;MemoryBW;TopdownL4;tma_L4_group;tma_issueBW;t=
 ma_issueSL;tma_issueSmSt;tma_l1_bound_group",
          "MetricName": "tma_fb_full",
@@ -723,7 +699,7 @@ _latency, tma_streaming_stores",
          "ScaleUnit": "100%"
      },
      {
-@@ -748,7 +748,7 @@
+@@ -786,7 +786,7 @@
          "MetricGroup": "HPC;TopdownL3;tma_L3_group;tma_light_operations_gr=
 oup",
          "MetricName": "tma_fp_arith",
@@ -740,7 +716,7 @@ n and FMA double-counting prior to NVL.",
          "ScaleUnit": "100%"
      },
      {
-@@ -774,7 +774,7 @@
+@@ -812,7 +812,7 @@
          "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
 group;tma_issue2P",
          "MetricName": "tma_fp_scalar",
@@ -760,7 +736,7 @@ _int_vector_256b, tma_port_0, tma_port_1, tma_port_6, tma_ports_utilized_2"=
          "ScaleUnit": "100%"
      },
      {
-@@ -783,7 +783,7 @@
+@@ -821,7 +821,7 @@
          "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
 group;tma_issue2P",
          "MetricName": "tma_fp_vector",
@@ -781,7 +757,7 @@ ector_512b, tma_int_vector_128b, tma_int_vector_256b, tma_port_0, tma_port_=
          "ScaleUnit": "100%"
      },
      {
-@@ -792,7 +792,7 @@
+@@ -830,7 +830,7 @@
          "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
 _group;tma_issue2P",
          "MetricName": "tma_fp_vector_128b",
@@ -802,7 +778,7 @@ _2",
          "ScaleUnit": "100%"
      },
      {
-@@ -801,7 +801,7 @@
+@@ -839,7 +839,7 @@
          "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
 _group;tma_issue2P",
          "MetricName": "tma_fp_vector_256b",
@@ -823,7 +799,7 @@ _2",
          "ScaleUnit": "100%"
      },
      {
-@@ -810,7 +810,7 @@
+@@ -848,7 +848,7 @@
          "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
 _group;tma_issue2P",
          "MetricName": "tma_fp_vector_512b",
@@ -844,7 +820,7 @@ _2",
          "ScaleUnit": "100%"
      },
      {
-@@ -925,12 +925,11 @@
+@@ -979,12 +979,11 @@
          "PublicDescription": "Total pipeline cost of DSB (uop cache) misse=
 s - subset of the Instruction_Fetch_BW Bottleneck. Related metrics: tma_dsb=
 _switches, tma_fetch_bandwidth, tma_info_botlnk_l2_dsb_bandwidth, tma_info_=
@@ -867,7 +843,7 @@ ses - subset of the Big_Code Bottleneck. Related metrics: "
      },
      {
          "BriefDescription": "Fraction of branches that are CALL or RET",
-@@ -1395,14 +1394,14 @@
+@@ -1469,14 +1468,14 @@
          "MetricExpr": "64 * OCR.READS_TO_CORE.DRAM / 1e9 / tma_info_system=
 _time",
          "MetricGroup": "HPC;Mem;MemoryBW;Offcore;Server",
@@ -895,9 +871,10 @@ e R2C_Offmodule_BW."
      {
          "BriefDescription": "Average Off-core access BW for Reads-to-Core =
 (R2C)",
-@@ -1517,7 +1516,7 @@
-         "MetricExpr": "64 * (UNC_M_CAS_COUNT.RD + UNC_M_CAS_COUNT.WR) / 1e=
-9 / tma_info_system_time",
+@@ -1605,7 +1604,7 @@
+         "MetricExpr": "64 * (UNC_M_CAS_COUNT_SCH0.RD + UNC_M_CAS_COUNT_SCH=
+1.RD + UNC_M_CAS_COUNT_SCH0.WR + UNC_M_CAS_COUNT_SCH1.WR) / 1e9 / tma_info_=
+system_time",
          "MetricGroup": "HPC;MemOffcore;MemoryBW;SoC;tma_issueBW",
          "MetricName": "tma_info_system_dram_bw_use",
 -        "PublicDescription": "Average external Memory Bandwidth Use for re=
@@ -909,7 +886,7 @@ y_bandwidth, tma_fb_full, tma_mem_bandwidth, tma_sq_full"
      },
      {
          "BriefDescription": "Giga Floating Point Operations Per Second",
-@@ -1619,6 +1618,12 @@
+@@ -1700,6 +1699,12 @@
          "MetricGroup": "Power",
          "MetricName": "tma_info_system_turbo_utilization"
      },
@@ -925,7 +902,7 @@ _time",
          "BriefDescription": "Cross-socket Ultra Path Interconnect (UPI) da=
 ta transmit bandwidth for data only [MB / sec]",
          "MetricExpr": "UNC_UPI_TxL_FLITS.ALL_DATA * 64 / 9 / 1e6",
-@@ -1699,7 +1704,7 @@
+@@ -1780,7 +1785,7 @@
          "MetricGroup": "Compute;IntVector;Pipeline;TopdownL4;tma_L4_group;=
 tma_int_operations_group;tma_issue2P",
          "MetricName": "tma_int_vector_128b",
@@ -944,7 +921,7 @@ _port_0, tma_port_1, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -1708,7 +1713,7 @@
+@@ -1789,7 +1794,7 @@
          "MetricGroup": "Compute;IntVector;Pipeline;TopdownL4;tma_L4_group;=
 tma_int_operations_group;tma_issue2P",
          "MetricName": "tma_int_vector_256b",
@@ -963,13 +940,13 @@ p_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b, tma_int_vector_128b,=
          "ScaleUnit": "100%"
      },
      {
-@@ -1855,7 +1860,7 @@
+@@ -1936,7 +1941,7 @@
      {
          "BriefDescription": "This metric estimates fraction of cycles whil=
 e the memory subsystem was handling loads from local memory",
-         "MetricExpr": "72 * tma_info_system_core_frequency * MEM_LOAD_L3_M=
-ISS_RETIRED.LOCAL_DRAM * (1 + MEM_LOAD_RETIRED.FB_HIT / MEM_LOAD_RETIRED.L1=
-_MISS / 2) / tma_info_thread_clks",
+         "MetricExpr": "MEM_LOAD_L3_MISS_RETIRED.LOCAL_DRAM * MEM_LOAD_L3_M=
+ISS_RETIRED.LOCAL_DRAM:R * (1 + MEM_LOAD_RETIRED.FB_HIT / MEM_LOAD_RETIRED.=
+L1_MISS / 2) / tma_info_thread_clks",
 -        "MetricGroup": "Server;TopdownL5;tma_L5_group;tma_mem_latency_grou=
 p",
 +        "MetricGroup": "TopdownL5;tma_L5_group;tma_mem_latency_group",
@@ -981,7 +958,7 @@ p",
 le the memory subsystem was handling loads from local memory. Caching will =
 improve the latency and increase performance. Sample with: MEM_LOAD_L3_MISS=
 _RETIRED.LOCAL_DRAM",
-@@ -1896,7 +1901,7 @@
+@@ -1977,7 +1982,7 @@
          "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
 ssueBW;tma_l3_miss_bound_group",
          "MetricName": "tma_mem_bandwidth",
@@ -1010,51 +987,17 @@ idth, tma_fb_full, tma_info_system_dram_bw_use, tma_sq_full",
          "ScaleUnit": "100%"
      },
      {
-@@ -1985,7 +1990,7 @@
-         "MetricGroup": "FetchLat;MicroSeq;TopdownL3;tma_L3_group;tma_fetch=
-_latency_group;tma_issueMC;tma_issueMS;tma_issueMV;tma_issueSO",
-         "MetricName": "tma_ms_switches",
-         "MetricThreshold": "tma_ms_switches > 0.05 & (tma_fetch_latency > =
-0.1 & tma_frontend_bound > 0.15)",
--        "PublicDescription": "This metric estimates the fraction of cycles=
- when the CPU was stalled due to switches of uop delivery to the Microcode =
-Sequencer (MS). Commonly used instructions are optimized for delivery by th=
-e DSB (decoded i-cache) or MITE (legacy instruction decode) pipelines. Cert=
-ain operations cannot be handled natively by the execution pipeline; and mu=
-st be performed by microcode (small programs injected into the execution st=
-ream). Switching to the MS too often can negatively impact performance. The=
- MS is designated to deliver long uop flows required by CISC instructions l=
-ike CPUID; or uncommon conditions like Floating Point Assists when dealing =
-with Denormals. Sample with: IDQ.MS_SWITCHES. Related metrics: tma_bottlene=
-ck_irregular_overhead, tma_clears_resteers, tma_info_inst_mix_vectormixpki,=
- tma_l1_bound, tma_machine_clears, tma_microcode_sequencer, tma_mixing_vect=
-ors, tma_serializing_operation",
-+        "PublicDescription": "This metric estimates the fraction of cycles=
- when the CPU was stalled due to switches of uop delivery to the Microcode =
-Sequencer (MS). Commonly used instructions are optimized for delivery by th=
-e DSB (decoded i-cache) or MITE (legacy instruction decode) pipelines. Cert=
-ain operations cannot be handled natively by the execution pipeline; and mu=
-st be performed by microcode (small programs injected into the execution st=
-ream). Switching to the MS too often can negatively impact performance. The=
- MS is designated to deliver long uop flows required by CISC instructions l=
-ike CPUID; or uncommon conditions like Floating Point Assists when dealing =
-with Denormals. Sample with: FRONTEND_RETIRED.MS_FLOWS. Related metrics: tm=
-a_bottleneck_irregular_overhead, tma_clears_resteers, tma_info_inst_mix_vec=
-tormixpki, tma_l1_bound, tma_machine_clears, tma_microcode_sequencer, tma_m=
-ixing_vectors, tma_serializing_operation",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -2047,7 +2052,7 @@
+@@ -2128,7 +2133,7 @@
          "MetricGroup": "Compute;TopdownL6;tma_L6_group;tma_alu_op_utilizat=
 ion_group;tma_issue2P",
          "MetricName": "tma_port_0",
          "MetricThreshold": "tma_port_0 > 0.6",
 -        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd =
-branch). Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vector_128b,=
- tma_fp_vector_256b, tma_fp_vector_512b, tma_int_vector_128b, tma_int_vecto=
-r_256b, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
+branch). Sample with: UOPS_DISPATCHED.PORT_0. Related metrics: tma_fp_scala=
+r, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512=
+b, tma_int_vector_128b, tma_int_vector_256b, tma_port_1, tma_port_5, tma_po=
+rt_6, tma_ports_utilized_2",
 +        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 0 ([SNB+] ALU; [HSW+] ALU and 2nd =
 branch). Sample with: UOPS_DISPATCHED.PORT_0. Related metrics: tma_fp_scala=
@@ -1064,16 +1007,16 @@ rts_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -2056,7 +2061,7 @@
+@@ -2137,7 +2142,7 @@
          "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
 p;tma_issue2P",
          "MetricName": "tma_port_1",
          "MetricThreshold": "tma_port_1 > 0.6",
 -        "PublicDescription": "This metric represents Core fraction of cycl=
-es CPU dispatched uops on execution port 1 (ALU). Related metrics: tma_fp_s=
-calar, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector=
-_512b, tma_int_vector_128b, tma_int_vector_256b, tma_port_0, tma_port_5, tm=
-a_port_6, tma_ports_utilized_2",
+es CPU dispatched uops on execution port 1 (ALU). Sample with: UOPS_DISPATC=
+HED.PORT_1. Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vector_12=
+8b, tma_fp_vector_256b, tma_fp_vector_512b, tma_int_vector_128b, tma_int_ve=
+ctor_256b, tma_port_0, tma_port_5, tma_port_6, tma_ports_utilized_2",
 +        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 1 (ALU). Sample with: UOPS_DISPATC=
 HED.PORT_1. Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vector_12=
@@ -1082,16 +1025,17 @@ ctor_256b, tma_port_0, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -2065,7 +2070,7 @@
+@@ -2146,7 +2151,7 @@
          "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
 p;tma_issue2P",
          "MetricName": "tma_port_6",
          "MetricThreshold": "tma_port_6 > 0.6",
 -        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 6 ([HSW+] Primary Branch and simpl=
-e ALU). Related metrics: tma_fp_scalar, tma_fp_vector, tma_fp_vector_128b, =
-tma_fp_vector_256b, tma_fp_vector_512b, tma_int_vector_128b, tma_int_vector=
-_256b, tma_port_0, tma_port_1, tma_port_5, tma_ports_utilized_2",
+e ALU). Sample with: UOPS_DISPATCHED.PORT_1. Related metrics: tma_fp_scalar=
+, tma_fp_vector, tma_fp_vector_128b, tma_fp_vector_256b, tma_fp_vector_512b=
+, tma_int_vector_128b, tma_int_vector_256b, tma_port_0, tma_port_1, tma_por=
+t_5, tma_ports_utilized_2",
 +        "PublicDescription": "This metric represents Core fraction of cycl=
 es CPU dispatched uops on execution port 6 ([HSW+] Primary Branch and simpl=
 e ALU). Sample with: UOPS_DISPATCHED.PORT_1. Related metrics: tma_fp_scalar=
@@ -1101,7 +1045,7 @@ ts_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -2104,7 +2109,7 @@
+@@ -2185,7 +2190,7 @@
          "MetricGroup": "PortsUtil;TopdownL4;tma_L4_group;tma_issue2P;tma_p=
 orts_utilization_group",
          "MetricName": "tma_ports_utilized_2",
@@ -1127,7 +1071,7 @@ int_vector_128b, tma_int_vector_256b, tma_port_0, tma_port_1, tma_port_6",
          "ScaleUnit": "100%"
      },
      {
-@@ -2187,7 +2192,7 @@
+@@ -2276,7 +2281,7 @@
          "MetricGroup": "TopdownL4;tma_L4_group;tma_issueSpSt;tma_store_bou=
 nd_group",
          "MetricName": "tma_split_stores",
@@ -1143,7 +1087,7 @@ ccesses.  Consider aligning your data to the 64-byte cache line granularity=
          "ScaleUnit": "100%"
      },
      {
-@@ -2196,7 +2201,7 @@
+@@ -2285,7 +2290,7 @@
          "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
 ssueBW;tma_l3_bound_group",
          "MetricName": "tma_sq_full",
@@ -1162,7 +1106,7 @@ tma_mem_bandwidth",
          "ScaleUnit": "100%"
      },
      {
-@@ -2304,7 +2309,7 @@
+@@ -2393,7 +2398,7 @@
      },
      {
          "BriefDescription": "Uncore operating frequency in GHz",
@@ -1173,27 +1117,12 @@ KS) * #num_packages) / 1e9 / duration_time",
          "MetricName": "uncore_frequency",
          "ScaleUnit": "1GHz"
      },
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/memory.json b/too=
-ls/perf/pmu-events/arch/x86/emeraldrapids/memory.json
-index 93effd1d69a2..a1147ae89f2a 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/memory.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/memory.json
-@@ -13,7 +13,7 @@
-         "Counter": "0,1,2,3,4,5,6,7",
-         "EventCode": "0xc3",
-         "EventName": "MACHINE_CLEARS.MEMORY_ORDERING",
--        "PublicDescription": "Counts the number of Machine Clears detected=
- dye to memory ordering. Memory Ordering Machine Clears may apply when a me=
-mory read may not conform to the memory ordering rules of the x86 architect=
-ure",
-+        "PublicDescription": "Counts the number of Machine Clears detected=
- due to memory ordering. Memory Ordering Machine Clears may apply when a me=
-mory read may not conform to the memory ordering rules of the x86 architect=
-ure",
-         "SampleAfterValue": "100003",
-         "UMask": "0x2"
-     },
-@@ -215,7 +215,6 @@
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/memory.json b/too=
+ls/perf/pmu-events/arch/x86/graniterapids/memory.json
+index 96f40390becf..b3e43be07eda 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/memory.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/memory.json
+@@ -201,7 +201,6 @@
          "EventName": "OCR.DEMAND_CODE_RD.DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x73C000004",
@@ -1203,7 +1132,7 @@ ers: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -226,7 +225,6 @@
+@@ -212,7 +211,6 @@
          "EventName": "OCR.DEMAND_CODE_RD.L3_MISS",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3FBFC00004",
@@ -1213,7 +1142,7 @@ L2, or L3 caches. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -237,7 +235,6 @@
+@@ -223,7 +221,6 @@
          "EventName": "OCR.DEMAND_CODE_RD.LOCAL_DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x104000004",
@@ -1225,18 +1154,7 @@ unters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -248,7 +245,6 @@
-         "EventName": "OCR.DEMAND_CODE_RD.SNC_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x708000004",
--        "PublicDescription": "Counts demand instruction fetches and L1 ins=
-truction cache prefetches that were supplied by DRAM on a distant memory co=
-ntroller of this socket when the system is in SNC (sub-NUMA cluster) mode. =
-Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -259,7 +255,6 @@
+@@ -234,7 +231,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x73C000001",
@@ -1245,7 +1163,7 @@ by DRAM. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -270,7 +265,6 @@
+@@ -245,7 +241,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_MISS",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3FBFC00001",
@@ -1255,7 +1173,7 @@ ied by the local socket's L1, L2, or L3 caches. Available PDIST counters: 0=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -281,7 +275,6 @@
+@@ -256,7 +251,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.LOCAL_DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x104000001",
@@ -1266,7 +1184,7 @@ NC Cluster. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -292,7 +285,6 @@
+@@ -267,7 +261,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.REMOTE_DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x730000001",
@@ -1275,17 +1193,7 @@ by DRAM attached to another socket. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -303,7 +295,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.SNC_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x708000001",
--        "PublicDescription": "Counts demand data reads that were supplied =
-by DRAM on a distant memory controller of this socket when the system is in=
- SNC (sub-NUMA cluster) mode. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -314,7 +305,6 @@
+@@ -278,7 +271,6 @@
          "EventName": "OCR.DEMAND_RFO.DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x73C000002",
@@ -1295,7 +1203,7 @@ supplied by DRAM. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -325,7 +315,6 @@
+@@ -289,7 +281,6 @@
          "EventName": "OCR.DEMAND_RFO.L3_MISS",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F3FC00002",
@@ -1306,7 +1214,7 @@ unters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -336,7 +325,6 @@
+@@ -300,7 +291,6 @@
          "EventName": "OCR.DEMAND_RFO.LOCAL_DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x104000002",
@@ -1318,38 +1226,7 @@ e close SNC Cluster. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -347,7 +335,6 @@
-         "EventName": "OCR.DEMAND_RFO.SNC_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x708000002",
--        "PublicDescription": "Counts demand reads for ownership (RFO) requ=
-ests and software prefetches for exclusive ownership (PREFETCHW) that were =
-supplied by DRAM on a distant memory controller of this socket when the sys=
-tem is in SNC (sub-NUMA cluster) mode. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -358,7 +345,6 @@
-         "EventName": "OCR.HWPF_L3.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x94002380",
--        "PublicDescription": "Counts hardware prefetches to the L3 only th=
-at missed the local socket's L1, L2, and L3 caches. Available PDIST counter=
-s: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -369,7 +355,6 @@
-         "EventName": "OCR.HWPF_L3.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x84002380",
--        "PublicDescription": "Counts hardware prefetches to the L3 only th=
-at were not supplied by the local socket's L1, L2, or L3 caches and the cac=
-heline is homed locally. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -380,7 +365,6 @@
+@@ -311,7 +301,6 @@
          "EventName": "OCR.READS_TO_CORE.DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x73C004477",
@@ -1359,7 +1236,7 @@ and RFO requests including demands and prefetches to the core caches (L1 or=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -391,7 +375,6 @@
+@@ -322,7 +311,6 @@
          "EventName": "OCR.READS_TO_CORE.L3_MISS",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F3FC04477",
@@ -1370,7 +1247,7 @@ ilable PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -402,7 +385,6 @@
+@@ -333,7 +321,6 @@
          "EventName": "OCR.READS_TO_CORE.L3_MISS_LOCAL",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x3F04C04477",
@@ -1381,7 +1258,7 @@ the cacheline is homed locally. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -413,7 +395,6 @@
+@@ -344,7 +331,6 @@
          "EventName": "OCR.READS_TO_CORE.L3_MISS_LOCAL_SOCKET",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x70CC04477",
@@ -1395,7 +1272,7 @@ r Local Non DRAM. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -424,7 +405,6 @@
+@@ -355,7 +341,6 @@
          "EventName": "OCR.READS_TO_CORE.LOCAL_DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x104004477",
@@ -1407,7 +1284,7 @@ ontrolled by the close SNC Cluster. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -435,7 +415,6 @@
+@@ -366,7 +351,6 @@
          "EventName": "OCR.READS_TO_CORE.LOCAL_SOCKET_DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x70C004477",
@@ -1419,7 +1296,7 @@ rolled by the close or distant SNC Cluster. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -446,7 +425,6 @@
+@@ -377,7 +361,6 @@
          "EventName": "OCR.READS_TO_CORE.REMOTE_DRAM",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x730004477",
@@ -1430,7 +1307,7 @@ and RFO requests including demands and prefetches to the core caches (L1 or=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -457,7 +435,6 @@
+@@ -388,7 +371,6 @@
          "EventName": "OCR.READS_TO_CORE.REMOTE_MEMORY",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x733004477",
@@ -1441,38 +1318,7 @@ e PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-@@ -468,7 +445,6 @@
-         "EventName": "OCR.READS_TO_CORE.SNC_DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x708004477",
--        "PublicDescription": "Counts all (cacheable) data read, code read =
-and RFO requests including demands and prefetches to the core caches (L1 or=
- L2) that were supplied by DRAM on a distant memory controller of this sock=
-et when the system is in SNC (sub-NUMA cluster) mode. Available PDIST count=
-ers: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -479,7 +455,6 @@
-         "EventName": "OCR.STREAMING_WR.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x94000800",
--        "PublicDescription": "Counts streaming stores that missed the loca=
-l socket's L1, L2, and L3 caches. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -490,7 +465,6 @@
-         "EventName": "OCR.STREAMING_WR.L3_MISS_LOCAL",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x84000800",
--        "PublicDescription": "Counts streaming stores that were not suppli=
-ed by the local socket's L1, L2, or L3 caches and the cacheline is homed lo=
-cally. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1"
-     },
-@@ -501,7 +475,6 @@
+@@ -399,7 +381,6 @@
          "EventName": "OCR.WRITE_ESTIMATE.MEMORY",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0xFBFF80822",
@@ -1482,11 +1328,11 @@ dware RFO Prefetches to the L1/L2 and Streaming stores that likely resulted=
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/metricgroups.json=
- b/tools/perf/pmu-events/arch/x86/emeraldrapids/metricgroups.json
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/metricgroups.json=
+ b/tools/perf/pmu-events/arch/x86/graniterapids/metricgroups.json
 index b5f601991e9d..d22d8cdcbd1e 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/metricgroups.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/metricgroups.json
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/metricgroups.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/metricgroups.json
 @@ -39,7 +39,6 @@
      "IntVector": "Grouping from Top-down Microarchitecture Analysis Metric=
 s spreadsheet",
@@ -1527,12 +1373,12 @@ p_utilization category",
      "tma_store_stlb_miss_group": "Metrics contributing to tma_store_stlb_m=
 iss category"
  }
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/other.json b/tool=
-s/perf/pmu-events/arch/x86/emeraldrapids/other.json
-index 4ded9b0499c3..41b14406f3a8 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/other.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/other.json
-@@ -48,7 +48,6 @@
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/other.json b/tool=
+s/perf/pmu-events/arch/x86/graniterapids/other.json
+index 9173b9e3df9a..e054529bb25d 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/other.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/other.json
+@@ -57,7 +57,6 @@
          "EventName": "OCR.STREAMING_WR.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10800",
@@ -1541,1419 +1387,621 @@ f response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
          "UMask": "0x1"
      },
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-cache.json=
- b/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-cache.json
-index 8549ab2cb7ae..f1409d53fe53 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-cache.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-cache.json
-@@ -322,6 +322,17 @@
-         "UMask": "0x8",
-         "Unit": "CHA"
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/uncore-cache.json=
+ b/tools/perf/pmu-events/arch/x86/graniterapids/uncore-cache.json
+index 899f4534db74..31d9eb403bc7 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/uncore-cache.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/uncore-cache.json
+@@ -5,7 +5,6 @@
+         "EventCode": "0x01",
+         "EventName": "UNC_CHACMS_CLOCKTICKS",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "PublicDescription": "UNC_CHACMS_CLOCKTICKS",
+         "Unit": "CHACMS"
      },
-+    {
-+        "BriefDescription": "Distress signal asserted : Vertical",
-+        "Counter": "0,1,2,3",
-+        "EventCode": "0xaf",
-+        "EventName": "UNC_CHA_DISTRESS_ASSERTED.VERT",
-+        "Experimental": "1",
-+        "PerPkg": "1",
-+        "PublicDescription": "Distress signal asserted : Vertical : Counts=
- the number of cycles either the local or incoming distress signals are ass=
-erted. : If IRQ egress is full, then agents will throttle outgoing AD IDI t=
-ransactions",
-+        "UMask": "0x1",
-+        "Unit": "CHA"
-+    },
+@@ -15,7 +14,6 @@
+         "EventCode": "0x35",
+         "EventName": "UNC_CHACMS_DISTRESS_ASSERTED",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "Unit": "CHACMS"
+     },
      {
-         "BriefDescription": "Egress Blocking due to Ordering requirements =
-: Down",
-         "Counter": "0,1,2,3",
-@@ -3896,7 +3907,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_HIT_CXL_ACC_LOCAL",
+@@ -25,7 +23,6 @@
+         "EventName": "UNC_CHACMS_RING_SRC_THRTL",
          "Experimental": "1",
          "PerPkg": "1",
 -        "PortMask": "0x000",
-         "UMask": "0x10c0008101",
-         "Unit": "CHA"
+         "Unit": "CHACMS"
      },
-@@ -4170,7 +4180,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_CXL_ACC_LOCAL",
-         "Experimental": "1",
+     {
+@@ -83,7 +80,6 @@
+         "EventCode": "0x59",
+         "EventName": "UNC_CHA_DISTRESS_ASSERTED.DPT_ANY",
          "PerPkg": "1",
 -        "PortMask": "0x000",
-         "UMask": "0x10c0008201",
+         "UMask": "0x3",
          "Unit": "CHA"
      },
-@@ -4222,7 +4231,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_DRD_CXL_ACC_LOCAL",
-         "Experimental": "1",
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/uncore-cxl.json b=
+/tools/perf/pmu-events/arch/x86/graniterapids/uncore-cxl.json
+index 43e094c233cc..15764d155d04 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/uncore-cxl.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/uncore-cxl.json
+@@ -5,7 +5,6 @@
+         "EventCode": "0x01",
+         "EventName": "UNC_B2CXL_CLOCKTICKS",
          "PerPkg": "1",
 -        "PortMask": "0x000",
-         "UMask": "0x10c8168201",
-         "Unit": "CHA"
+         "Unit": "B2CXL"
      },
-@@ -4233,7 +4241,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_DRD_CXL_EXP_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20c8168201",
-         "Unit": "CHA"
-     },
-@@ -4295,7 +4302,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_DRD_OPT_CXL_ACC_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8268201",
-         "Unit": "CHA"
-     },
-@@ -4317,7 +4323,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_DRD_OPT_PREF_CXL_ACC_LOC=
-AL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8a68201",
-         "Unit": "CHA"
-     },
-@@ -4358,7 +4363,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_DRD_PREF_CXL_ACC_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8968201",
-         "Unit": "CHA"
-     },
-@@ -4369,7 +4373,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_DRD_PREF_CXL_EXP_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20c8968201",
-         "Unit": "CHA"
-     },
-@@ -4548,7 +4551,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_LLCPREFDATA_CXL_ACC_LOCA=
-L",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10ccd68201",
-         "Unit": "CHA"
-     },
-@@ -4559,7 +4561,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_LLCPREFDATA_CXL_EXP_LOCA=
-L",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20ccd68201",
-         "Unit": "CHA"
-     },
-@@ -4590,7 +4591,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_LLCPREFRFO_CXL_ACC_LOCAL=
-",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8868201",
-         "Unit": "CHA"
-     },
-@@ -4601,7 +4601,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_LLCPREFRFO_CXL_EXP_LOCAL=
-",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20c8868201",
-         "Unit": "CHA"
-     },
-@@ -4730,7 +4729,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_RFO_CXL_ACC_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8068201",
-         "Unit": "CHA"
-     },
-@@ -4741,7 +4739,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_RFO_CXL_EXP_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20c8068201",
-         "Unit": "CHA"
-     },
-@@ -4782,7 +4779,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_RFO_PREF_CXL_ACC_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10ccc68201",
-         "Unit": "CHA"
-     },
-@@ -4793,7 +4789,6 @@
-         "EventName": "UNC_CHA_TOR_INSERTS.IA_MISS_RFO_PREF_CXL_EXP_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20ccc68201",
-         "Unit": "CHA"
-     },
-@@ -5689,9 +5684,7 @@
-         "EventCode": "0x36",
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_DRDPTE",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "TOR Occupancy : DRdPte issued by iA Cores du=
-e to a page walk : For each cycle, this event accumulates the number of val=
-id entries in the TOR that match qualifications specified by the subevent. =
-    Does not include addressless requests such as locks and interrupts.",
-         "UMask": "0xc837ff01",
-         "Unit": "CHA"
-@@ -5775,7 +5768,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_HIT_CXL_ACC_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c0008101",
-         "Unit": "CHA"
-     },
-@@ -5795,9 +5787,7 @@
-         "EventCode": "0x36",
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_HIT_DRDPTE",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "TOR Occupancy : DRdPte issued by iA Cores du=
-e to a page walk that hit the LLC : For each cycle, this event accumulates =
-the number of valid entries in the TOR that match qualifications specified =
-by the subevent.     Does not include addressless requests such as locks an=
-d interrupts.",
-         "UMask": "0xc837fd01",
-         "Unit": "CHA"
-@@ -6052,7 +6042,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_CXL_ACC_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c0008201",
-         "Unit": "CHA"
-     },
-@@ -6082,9 +6071,7 @@
-         "EventCode": "0x36",
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRDPTE",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "TOR Occupancy : DRdPte issued by iA Cores du=
-e to a page walk that missed the LLC : For each cycle, this event accumulat=
-es the number of valid entries in the TOR that match qualifications specifi=
-ed by the subevent.     Does not include addressless requests such as locks=
- and interrupts.",
-         "UMask": "0xc837fe01",
-         "Unit": "CHA"
-@@ -6106,7 +6093,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRD_CXL_ACC_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8168201",
-         "Unit": "CHA"
-     },
-@@ -6117,7 +6103,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRD_CXL_EXP_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20c8168201",
-         "Unit": "CHA"
-     },
-@@ -6179,7 +6164,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRD_OPT_CXL_ACC_LOCAL"=
-,
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8268201",
-         "Unit": "CHA"
-     },
-@@ -6201,7 +6185,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRD_OPT_PREF_CXL_ACC_L=
-OCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8a68201",
-         "Unit": "CHA"
-     },
-@@ -6242,7 +6225,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRD_PREF_CXL_ACC_LOCAL=
-",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8968201",
-         "Unit": "CHA"
-     },
-@@ -6253,7 +6235,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRD_PREF_CXL_EXP_LOCAL=
-",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20c8968201",
-         "Unit": "CHA"
-     },
-@@ -6433,7 +6414,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_LLCPREFDATA_CXL_ACC_LO=
-CAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10ccd68201",
-         "Unit": "CHA"
-     },
-@@ -6444,7 +6424,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_LLCPREFDATA_CXL_EXP_LO=
-CAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20ccd68201",
-         "Unit": "CHA"
-     },
-@@ -6475,7 +6454,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_LLCPREFRFO_CXL_ACC_LOC=
-AL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8868201",
-         "Unit": "CHA"
-     },
-@@ -6486,7 +6464,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_LLCPREFRFO_CXL_EXP_LOC=
-AL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20c8868201",
-         "Unit": "CHA"
-     },
-@@ -6615,7 +6592,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_RFO_CXL_ACC_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10c8068201",
-         "Unit": "CHA"
-     },
-@@ -6626,7 +6602,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_RFO_CXL_EXP_LOCAL",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20c8068201",
-         "Unit": "CHA"
-     },
-@@ -6667,7 +6642,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_RFO_PREF_CXL_ACC_LOCAL=
-",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x10ccc68201",
-         "Unit": "CHA"
-     },
-@@ -6678,7 +6652,6 @@
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IA_MISS_RFO_PREF_CXL_EXP_LOCAL=
-",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x000",
-         "UMask": "0x20ccc68201",
-         "Unit": "CHA"
-     },
-@@ -6951,9 +6924,7 @@
-         "EventCode": "0x36",
-         "EventName": "UNC_CHA_TOR_OCCUPANCY.IO_ITOMCACHENEAR",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "TOR Occupancy : ItoMCacheNears, indicating a=
- partial write request, from IO Devices : For each cycle, this event accumu=
-lates the number of valid entries in the TOR that match qualifications spec=
-ified by the subevent.     Does not include addressless requests such as lo=
-cks and interrupts.",
-         "UMask": "0xcd43ff04",
-         "Unit": "CHA"
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-interconne=
-ct.json b/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-interconnect.=
+     {
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/uncore-interconne=
+ct.json b/tools/perf/pmu-events/arch/x86/graniterapids/uncore-interconnect.=
 json
-index c2f5897ad4b9..93bca0b97268 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-interconnect.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-interconnect.json
-@@ -236,6 +236,36 @@
-         "UMask": "0x2",
-         "Unit": "IRP"
+index 4dbf9b8481cd..12ec76e52707 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/uncore-interconnect.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/uncore-interconnect.json
+@@ -913,7 +913,7 @@
+         "EventCode": "0x01",
+         "EventName": "UNC_MDF_CLOCKTICKS",
+         "PerPkg": "1",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
      },
-+    {
-+        "BriefDescription": "P2P Requests",
-+        "Counter": "0,1",
-+        "EventCode": "0x14",
-+        "EventName": "UNC_I_P2P_INSERTS",
-+        "Experimental": "1",
-+        "PerPkg": "1",
-+        "PublicDescription": "P2P Requests : P2P requests from the ITC",
-+        "Unit": "IRP"
-+    },
-+    {
-+        "BriefDescription": "P2P Occupancy",
-+        "Counter": "0,1",
-+        "EventCode": "0x15",
-+        "EventName": "UNC_I_P2P_OCCUPANCY",
-+        "Experimental": "1",
-+        "PerPkg": "1",
-+        "PublicDescription": "P2P Occupancy : P2P B  S Queue Occupancy",
-+        "Unit": "IRP"
-+    },
-+    {
-+        "BriefDescription": "P2P Transactions : P2P Writes",
-+        "Counter": "0,1",
-+        "EventCode": "0x13",
-+        "EventName": "UNC_I_P2P_TRANSACTIONS.WR",
-+        "Experimental": "1",
-+        "PerPkg": "1",
-+        "UMask": "0x2",
-+        "Unit": "IRP"
-+    },
      {
-         "BriefDescription": "Responses to snoops of any type that hit M, E=
-, S or I line in the IIO",
-         "Counter": "0,1",
-@@ -1194,9 +1224,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2M_IMC_READS.CH0_ALL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x104",
-         "Unit": "M2M"
-     },
-@@ -1226,9 +1254,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2M_IMC_READS.CH0_NORMAL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x101",
-         "Unit": "M2M"
-     },
-@@ -1258,9 +1284,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2M_IMC_READS.CH0_TO_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x120",
-         "Unit": "M2M"
-     },
-@@ -1290,9 +1314,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2M_IMC_READS.CH1_ALL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x204",
-         "Unit": "M2M"
-     },
-@@ -1322,9 +1344,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2M_IMC_READS.CH1_NORMAL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x201",
-         "Unit": "M2M"
-     },
-@@ -1354,9 +1374,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2M_IMC_READS.CH1_TO_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x220",
-         "Unit": "M2M"
-     },
-@@ -1465,9 +1483,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2M_IMC_WRITES.CH0_ALL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x810",
-         "Unit": "M2M"
-     },
-@@ -1487,9 +1503,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2M_IMC_WRITES.CH0_FULL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x801",
-         "Unit": "M2M"
-     },
-@@ -1529,9 +1543,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2M_IMC_WRITES.CH0_PARTIAL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x802",
-         "Unit": "M2M"
-     },
-@@ -1571,9 +1583,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2M_IMC_WRITES.CH0_TO_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "PMM - Ch0 : Counts all PMM dimm writes reque=
-sts(full line and partial) sent from M2M to iMC",
-         "UMask": "0x880",
-         "Unit": "M2M"
-@@ -1594,9 +1604,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2M_IMC_WRITES.CH1_ALL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1010",
-         "Unit": "M2M"
-     },
-@@ -1616,9 +1624,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2M_IMC_WRITES.CH1_FULL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1001",
-         "Unit": "M2M"
-     },
-@@ -1658,9 +1664,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2M_IMC_WRITES.CH1_PARTIAL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1002",
-         "Unit": "M2M"
-     },
-@@ -1700,9 +1704,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2M_IMC_WRITES.CH1_TO_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "PMM - Ch1 : Counts all PMM dimm writes reque=
-sts(full line and partial) sent from M2M to iMC",
-         "UMask": "0x1080",
-         "Unit": "M2M"
-@@ -4531,9 +4533,7 @@
-         "EventCode": "0x2C",
-         "EventName": "UNC_M3UPI_TxC_AD_FLQ_BYPASS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts cases when the AD flowQ is bypassed (=
-S0, S1 and S2 indicate which slot was bypassed with S0 having the highest p=
-riority and S2 the least)",
-         "Unit": "M3UPI"
-     },
-@@ -6638,9 +6638,7 @@
-         "EventCode": "0x38",
-         "EventName": "UNC_UPI_RxL_CREDITS_CONSUMED_VNA",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts the number of times that an RxQ VNA c=
-redit was consumed (i.e. message uses a VNA credit for the Rx Buffer).  Thi=
-s includes packets that went through the RxQ and those that were bypasssed.=
+         "BriefDescription": "Number of packets bypassing the ingress queue=
 ",
-         "Unit": "UPI"
+@@ -923,7 +923,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x1",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
      },
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-io.json b/=
-tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-io.json
-index a574469de318..17b2c7bc8a38 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-io.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-io.json
-@@ -85,7 +85,6 @@
+     {
+         "BriefDescription": "Number of packets bypassing the ingress queue=
+",
+@@ -933,7 +933,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x10",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of packets bypassing the ingress queue=
+",
+@@ -943,7 +943,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x2",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of packets bypassing the ingress queue=
+",
+@@ -953,7 +953,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x4",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of packets bypassing the ingress queue=
+",
+@@ -963,7 +963,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x20",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of packets bypassing the ingress queue=
+",
+@@ -973,7 +973,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x8",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of allocations into the Ingress  used =
+to queue up requests from the mesh (AD_BNC)",
+@@ -983,7 +983,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x1",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of allocations into the Ingress  used =
+to queue up requests from the mesh (AD)",
+@@ -993,7 +993,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x10",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of allocations into the Ingress  used =
+to queue up requests from the mesh (AK)",
+@@ -1003,7 +1003,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x2",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of allocations into the Ingress  used =
+to queue up requests from the mesh (BL_BNC)",
+@@ -1013,7 +1013,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x4",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of allocations into the Ingress  used =
+to queue up requests from the mesh (BL_CRD)",
+@@ -1023,7 +1023,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x20",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of allocations into the Ingress  used =
+to queue up requests from the mesh (IV)",
+@@ -1033,7 +1033,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x8",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Occupancy counts for the Ingress buffer",
+@@ -1043,7 +1043,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x1",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Occupancy counts for the Ingress buffer",
+@@ -1053,7 +1053,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x10",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Occupancy counts for the Ingress buffer",
+@@ -1063,7 +1063,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x2",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Occupancy counts for the Ingress buffer",
+@@ -1073,7 +1073,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x4",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Occupancy counts for the Ingress buffer",
+@@ -1083,7 +1083,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x20",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Occupancy counts for the Ingress buffer",
+@@ -1093,7 +1093,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x8",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress bypasses for AD_BNC",
+@@ -1103,7 +1103,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x1",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress bypasses for AD_CRD",
+@@ -1113,7 +1113,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x10",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress bypasses for AK",
+@@ -1123,7 +1123,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x2",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress bypasses for BL_BNC",
+@@ -1133,7 +1133,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x4",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress bypasses for BL_CRD",
+@@ -1143,7 +1143,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x20",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress bypasses for IV",
+@@ -1153,7 +1153,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x8",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of egress inserts for AD_BNC",
+@@ -1163,7 +1163,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x1",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of egress inserts for AD_CRD",
+@@ -1173,7 +1173,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x10",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of egress inserts for AK",
+@@ -1183,7 +1183,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x2",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of egress inserts for BL_BNC",
+@@ -1193,7 +1193,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x4",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of egress inserts for BL_CRD",
+@@ -1203,7 +1203,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x20",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of egress inserts for IV",
+@@ -1213,7 +1213,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x8",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress occupancy for AD_BNC",
+@@ -1223,7 +1223,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x1",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress occupancy for AD_CRD",
+@@ -1233,7 +1233,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x10",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress occupancy for AK",
+@@ -1243,7 +1243,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x2",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress occupancy for BL_BNC",
+@@ -1253,7 +1253,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x4",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress occupancy for BL_CRD",
+@@ -1263,7 +1263,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x20",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Egress occupancy for IV",
+@@ -1273,7 +1273,7 @@
+         "Experimental": "1",
+         "PerPkg": "1",
+         "UMask": "0x8",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of UPI LL clock cycles while the event=
+ is enabled",
+diff --git a/tools/perf/pmu-events/arch/x86/graniterapids/uncore-io.json b/=
+tools/perf/pmu-events/arch/x86/graniterapids/uncore-io.json
+index 0e56bbed4d65..cba16a02bb13 100644
+--- a/tools/perf/pmu-events/arch/x86/graniterapids/uncore-io.json
++++ b/tools/perf/pmu-events/arch/x86/graniterapids/uncore-io.json
+@@ -5,7 +5,6 @@
          "EventCode": "0x01",
          "EventName": "UNC_IIO_CLOCKTICKS",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "Number of IIO clock cycles while the event i=
-s enabled",
+-        "PortMask": "0x000",
          "Unit": "IIO"
      },
-@@ -1423,7 +1422,6 @@
+     {
+@@ -875,7 +874,6 @@
          "EventName": "UNC_IIO_IOMMU0.1G_HITS",
          "Experimental": "1",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": ": IOTLB Hits to a 1G Page : Counts if a tran=
-saction to a 1G page, on its first lookup, hits the IOTLB.",
+-        "PortMask": "0x000",
          "UMask": "0x10",
          "Unit": "IIO"
-@@ -1435,7 +1433,6 @@
+     },
+@@ -886,7 +884,6 @@
          "EventName": "UNC_IIO_IOMMU0.2M_HITS",
          "Experimental": "1",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": ": IOTLB Hits to a 2M Page : Counts if a tran=
-saction to a 2M page, on its first lookup, hits the IOTLB.",
+-        "PortMask": "0x000",
          "UMask": "0x8",
          "Unit": "IIO"
-@@ -1447,7 +1444,6 @@
+     },
+@@ -897,7 +894,6 @@
          "EventName": "UNC_IIO_IOMMU0.4K_HITS",
          "Experimental": "1",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": ": IOTLB Hits to a 4K Page : Counts if a tran=
-saction to a 4K page, on its first lookup, hits the IOTLB.",
+-        "PortMask": "0x000",
          "UMask": "0x4",
          "Unit": "IIO"
-@@ -1459,7 +1455,6 @@
+     },
+@@ -908,7 +904,6 @@
+         "EventName": "UNC_IIO_IOMMU0.ALL_LOOKUPS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x2",
+         "Unit": "IIO"
+     },
+@@ -919,7 +914,6 @@
          "EventName": "UNC_IIO_IOMMU0.CTXT_CACHE_HITS",
          "Experimental": "1",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": ": Context cache hits : Counts each time a fi=
-rst look up of the transaction hits the RCC.",
+-        "PortMask": "0x000",
          "UMask": "0x80",
          "Unit": "IIO"
-@@ -1471,7 +1466,6 @@
+     },
+@@ -930,7 +924,6 @@
          "EventName": "UNC_IIO_IOMMU0.CTXT_CACHE_LOOKUPS",
          "Experimental": "1",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": ": Context cache lookups : Counts each time a=
- transaction looks up root context cache.",
+-        "PortMask": "0x000",
          "UMask": "0x40",
          "Unit": "IIO"
-@@ -1483,7 +1477,6 @@
+     },
+@@ -941,7 +934,6 @@
          "EventName": "UNC_IIO_IOMMU0.FIRST_LOOKUPS",
          "Experimental": "1",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": ": IOTLB lookups first : Some transactions ha=
-ve to look up IOTLB multiple times.  Counts the first time a request looks =
-up IOTLB.",
+-        "PortMask": "0x000",
          "UMask": "0x1",
          "Unit": "IIO"
-@@ -1495,7 +1488,6 @@
+     },
+@@ -952,7 +944,6 @@
          "EventName": "UNC_IIO_IOMMU0.MISSES",
          "Experimental": "1",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "IOTLB Fills (same as IOTLB miss) : When a tr=
-ansaction misses IOTLB, it does a page walk to look up memory and bring in =
-the relevant page translation. Counts when this page translation is written=
- to IOTLB.",
-         "UMask": "0x20",
-         "Unit": "IIO"
-@@ -1617,7 +1609,6 @@
-         "EventName": "UNC_IIO_IOMMU3.PWT_OCCUPANCY_MSB",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": ": Global IOTLB invalidation cycles : Indicat=
-es that IOMMU is doing global invalidation.",
-         "UMask": "0x1",
-         "Unit": "IIO"
-@@ -1629,7 +1620,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_AND.BUS0",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "AND Mask/match for debug bus : Non-PCIE bus =
-: Asserted if all bits specified by mask match",
-         "UMask": "0x1",
-         "Unit": "IIO"
-@@ -1641,7 +1631,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_AND.BUS0_BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "AND Mask/match for debug bus : Non-PCIE bus =
-and PCIE bus : Asserted if all bits specified by mask match",
-         "UMask": "0x8",
-         "Unit": "IIO"
-@@ -1653,7 +1642,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_AND.BUS0_NOT_BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "AND Mask/match for debug bus : Non-PCIE bus =
-and !(PCIE bus) : Asserted if all bits specified by mask match",
-         "UMask": "0x4",
-         "Unit": "IIO"
-@@ -1665,7 +1653,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_AND.BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "AND Mask/match for debug bus : PCIE bus : As=
-serted if all bits specified by mask match",
-         "UMask": "0x2",
-         "Unit": "IIO"
-@@ -1677,7 +1664,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_AND.NOT_BUS0_BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "AND Mask/match for debug bus : !(Non-PCIE bu=
-s) and PCIE bus : Asserted if all bits specified by mask match",
-         "UMask": "0x10",
-         "Unit": "IIO"
-@@ -1689,7 +1675,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_AND.NOT_BUS0_NOT_BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "AND Mask/match for debug bus : !(Non-PCIE bu=
-s) and !(PCIE bus) : Asserted if all bits specified by mask match",
-         "UMask": "0x20",
-         "Unit": "IIO"
-@@ -1701,7 +1686,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_OR.BUS0",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "OR Mask/match for debug bus : Non-PCIE bus :=
- Asserted if any bits specified by mask match",
-         "UMask": "0x1",
-         "Unit": "IIO"
-@@ -1713,7 +1697,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_OR.BUS0_BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "OR Mask/match for debug bus : Non-PCIE bus a=
-nd PCIE bus : Asserted if any bits specified by mask match",
-         "UMask": "0x8",
-         "Unit": "IIO"
-@@ -1725,7 +1708,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_OR.BUS0_NOT_BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "OR Mask/match for debug bus : Non-PCIE bus a=
-nd !(PCIE bus) : Asserted if any bits specified by mask match",
-         "UMask": "0x4",
-         "Unit": "IIO"
-@@ -1737,7 +1719,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_OR.BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "OR Mask/match for debug bus : PCIE bus : Ass=
-erted if any bits specified by mask match",
-         "UMask": "0x2",
-         "Unit": "IIO"
-@@ -1749,7 +1730,6 @@
-         "EventName": "UNC_IIO_MASK_MATCH_OR.NOT_BUS0_BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "OR Mask/match for debug bus : !(Non-PCIE bus=
-) and PCIE bus : Asserted if any bits specified by mask match",
-         "UMask": "0x10",
-         "Unit": "IIO"
-@@ -1761,11 +1741,36 @@
-         "EventName": "UNC_IIO_MASK_MATCH_OR.NOT_BUS0_NOT_BUS1",
-         "Experimental": "1",
-         "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "OR Mask/match for debug bus : !(Non-PCIE bus=
-) and !(PCIE bus) : Asserted if any bits specified by mask match",
+-        "PortMask": "0x000",
          "UMask": "0x20",
          "Unit": "IIO"
      },
-+    {
-+        "BriefDescription": "Occupancy of outbound request queue : To head=
-er stage",
-+        "Counter": "2,3",
-+        "EventCode": "0xc5",
-+        "EventName": "UNC_IIO_NUM_OUSTANDING_REQ_FROM_CPU.TO_HDR",
-+        "Experimental": "1",
-+        "FCMask": "0x07",
-+        "PerPkg": "1",
-+        "PortMask": "0x00FF",
-+        "PublicDescription": "Occupancy of outbound request queue : To hea=
-der stage : Counts number of outbound requests/completions IIO is currently=
- processing",
-+        "UMask": "0x2",
-+        "Unit": "IIO"
-+    },
-+    {
-+        "BriefDescription": "Occupancy of outbound request queue : To devi=
-ce",
-+        "Counter": "2,3",
-+        "EventCode": "0xc5",
-+        "EventName": "UNC_IIO_NUM_OUSTANDING_REQ_FROM_CPU.TO_IO",
-+        "Experimental": "1",
-+        "FCMask": "0x07",
-+        "PerPkg": "1",
-+        "PortMask": "0x00FF",
-+        "PublicDescription": "Occupancy of outbound request queue : To dev=
-ice : Counts number of outbound requests/completions IIO is currently proce=
-ssing",
-+        "UMask": "0x8",
-+        "Unit": "IIO"
-+    },
-     {
-         "BriefDescription": "Number requests PCIe makes of the main die : =
-All",
-         "Counter": "0,1,2,3",
-@@ -1891,10 +1896,9 @@
-         "EventCode": "0x8f",
-         "EventName": "UNC_IIO_NUM_TGT_MATCHED_REQ_OF_CPU",
+@@ -963,7 +954,6 @@
+         "EventName": "UNC_IIO_IOMMU1.NUM_MEM_ACCESSES",
          "Experimental": "1",
-+        "FCMask": "0x07",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "UNC_IIO_NUM_TGT_MATCHED_REQ_OF_CPU",
--        "UMask": "0x7000000",
+-        "PortMask": "0x000",
+         "UMask": "0xc0",
          "Unit": "IIO"
      },
-     {
-@@ -1930,7 +1934,6 @@
+@@ -974,7 +964,6 @@
+         "EventName": "UNC_IIO_IOMMU1.NUM_MEM_ACCESSES_HIGH",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x80",
+         "Unit": "IIO"
+     },
+@@ -985,7 +974,6 @@
+         "EventName": "UNC_IIO_IOMMU1.NUM_MEM_ACCESSES_LOW",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x40",
+         "Unit": "IIO"
+     },
+@@ -996,7 +984,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_1G_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x4",
+         "Unit": "IIO"
+     },
+@@ -1007,7 +994,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_256T_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x10",
+         "Unit": "IIO"
+     },
+@@ -1018,7 +1004,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_2M_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x2",
+         "Unit": "IIO"
+     },
+@@ -1029,7 +1014,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_512G_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x8",
+         "Unit": "IIO"
+     },
+@@ -1040,7 +1024,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_CACHE_FILLS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x20",
+         "Unit": "IIO"
+     },
+@@ -1051,7 +1034,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_CACHE_LOOKUPS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x1",
+         "Unit": "IIO"
+     },
+@@ -1062,7 +1044,6 @@
+         "EventName": "UNC_IIO_IOMMU3.CYC_PWT_FULL",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x2",
+         "Unit": "IIO"
+     },
+@@ -1073,7 +1054,6 @@
+         "EventName": "UNC_IIO_IOMMU3.INT_CACHE_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x80",
+         "Unit": "IIO"
+     },
+@@ -1084,7 +1064,6 @@
+         "EventName": "UNC_IIO_IOMMU3.INT_CACHE_LOOKUPS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x40",
+         "Unit": "IIO"
+     },
+@@ -1095,7 +1074,6 @@
+         "EventName": "UNC_IIO_IOMMU3.NUM_INVAL_CTXT_CACHE",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x8",
+         "Unit": "IIO"
+     },
+@@ -1106,7 +1084,6 @@
+         "EventName": "UNC_IIO_IOMMU3.NUM_INVAL_INT_CACHE",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x20",
+         "Unit": "IIO"
+     },
+@@ -1117,7 +1094,6 @@
+         "EventName": "UNC_IIO_IOMMU3.NUM_INVAL_IOTLB",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x4",
+         "Unit": "IIO"
+     },
+@@ -1128,7 +1104,6 @@
+         "EventName": "UNC_IIO_IOMMU3.NUM_INVAL_PASID_CACHE",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x10",
+         "Unit": "IIO"
+     },
+@@ -1343,7 +1318,6 @@
          "EventName": "UNC_IIO_PWT_OCCUPANCY",
          "Experimental": "1",
          "PerPkg": "1",
--        "PortMask": "0x0000",
-         "PublicDescription": "PWT occupancy : Indicates how many page walk=
-s are outstanding at any point in time.",
-         "UMask": "0xff",
+-        "PortMask": "0x000",
          "Unit": "IIO"
-@@ -2795,6 +2798,17 @@
-         "PerPkg": "1",
-         "Unit": "M2PCIe"
-     },
-+    {
-+        "BriefDescription": "Distress signal asserted : DPT Remote",
-+        "Counter": "0,1,2,3",
-+        "EventCode": "0xaf",
-+        "EventName": "UNC_M2P_DISTRESS_ASSERTED.DPT_NONLOCAL",
-+        "Experimental": "1",
-+        "PerPkg": "1",
-+        "PublicDescription": "Distress signal asserted : DPT Remote : Coun=
-ts the number of cycles either the local or incoming distress signals are a=
-sserted. : Dynamic Prefetch Throttle received by this tile",
-+        "UMask": "0x8",
-+        "Unit": "M2PCIe"
-+    },
-     {
-         "BriefDescription": "Egress Blocking due to Ordering requirements =
-: Down",
-         "Counter": "0,1,2,3",
-@@ -4294,9 +4308,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2P_TxC_CYCLES_FULL.PMM_BLOCK_0",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Egress (to CMS) Cycles Full : Counts the num=
-ber of cycles when the M2PCIe Egress is full.  This tracks messages for one=
- of the two CMS ports that are used by the M2PCIe agent.",
-         "UMask": "0x80",
-         "Unit": "M2PCIe"
-@@ -4307,9 +4319,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2P_TxC_CYCLES_FULL.PMM_BLOCK_1",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Egress (to CMS) Cycles Full : Counts the num=
-ber of cycles when the M2PCIe Egress is full.  This tracks messages for one=
- of the two CMS ports that are used by the M2PCIe agent.",
-         "UMask": "0x8",
-         "Unit": "M2PCIe"
-@@ -4320,9 +4330,7 @@
-         "EventCode": "0x23",
-         "EventName": "UNC_M2P_TxC_CYCLES_NE.PMM_DISTRESS_0",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Egress (to CMS) Cycles Not Empty : Counts th=
-e number of cycles when the M2PCIe Egress is not empty.  This tracks messag=
-es for one of the two CMS ports that are used by the M2PCIe agent.  This ca=
-n be used in conjunction with the M2PCIe Ingress Occupancy Accumulator even=
-t in order to calculate average queue occupancy.  Multiple egress buffers c=
-an be tracked at a given time using multiple counters.",
-         "UMask": "0x80",
-         "Unit": "M2PCIe"
-@@ -4333,9 +4341,7 @@
-         "EventCode": "0x23",
-         "EventName": "UNC_M2P_TxC_CYCLES_NE.PMM_DISTRESS_1",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Egress (to CMS) Cycles Not Empty : Counts th=
-e number of cycles when the M2PCIe Egress is not empty.  This tracks messag=
-es for one of the two CMS ports that are used by the M2PCIe agent.  This ca=
-n be used in conjunction with the M2PCIe Ingress Occupancy Accumulator even=
-t in order to calculate average queue occupancy.  Multiple egress buffers c=
-an be tracked at a given time using multiple counters.",
-         "UMask": "0x8",
-         "Unit": "M2PCIe"
-diff --git a/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-memory.jso=
-n b/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-memory.json
-index ad32f0ccfa02..f7d02006916e 100644
---- a/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-memory.json
-+++ b/tools/perf/pmu-events/arch/x86/emeraldrapids/uncore-memory.json
-@@ -92,9 +92,7 @@
-         "EventCode": "0x1A",
-         "EventName": "UNC_M2HBM_DIRECT2UPI_NOT_TAKEN_DIRSTATE.CISGRESS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts cisgress d2K that was not honored due=
- to directory constraints",
-         "UMask": "0x4",
-         "Unit": "M2HBM"
-@@ -105,9 +103,7 @@
-         "EventCode": "0x1A",
-         "EventName": "UNC_M2HBM_DIRECT2UPI_NOT_TAKEN_DIRSTATE.EGRESS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts the number of time D2K was not honour=
-ed by egress due to directory state constraints",
-         "UMask": "0x1",
-         "Unit": "M2HBM"
-@@ -118,9 +114,7 @@
-         "EventCode": "0x1A",
-         "EventName": "UNC_M2HBM_DIRECT2UPI_NOT_TAKEN_DIRSTATE.NON_CISGRESS=
-",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts non cisgress d2K that was not honored=
- due to directory constraints",
-         "UMask": "0x2",
-         "Unit": "M2HBM"
-@@ -380,9 +374,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.A_TO_I_HIT_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 1lm or 2lm hit  data returns that wou=
-ld result in directory update from A to I to non persistent memory",
-         "UMask": "0x120",
-         "Unit": "M2HBM"
-@@ -393,9 +385,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.A_TO_I_MISS_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 2lm miss  data returns that would res=
-ult in directory update from A to I to non persistent memory",
-         "UMask": "0x220",
-         "Unit": "M2HBM"
-@@ -406,9 +396,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.A_TO_S_HIT_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 1lm or 2lm hit  data returns that wou=
-ld result in directory update from A to S to non persistent memory",
-         "UMask": "0x140",
-         "Unit": "M2HBM"
-@@ -419,9 +407,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.A_TO_S_MISS_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 2lm miss  data returns that would res=
-ult in directory update from A to S to non persistent memory",
-         "UMask": "0x240",
-         "Unit": "M2HBM"
-@@ -432,9 +418,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.HIT_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts any 1lm or 2lm hit data return that w=
-ould result in directory update to non persistent memory",
-         "UMask": "0x101",
-         "Unit": "M2HBM"
-@@ -465,9 +449,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.I_TO_A_HIT_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 1lm or 2lm hit  data returns that wou=
-ld result in directory update from I to A to non persistent memory",
-         "UMask": "0x104",
-         "Unit": "M2HBM"
-@@ -478,9 +460,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.I_TO_A_MISS_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 2lm miss  data returns that would res=
-ult in directory update from I to A to non persistent memory",
-         "UMask": "0x204",
-         "Unit": "M2HBM"
-@@ -491,9 +471,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.I_TO_S_HIT_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 1lm or 2lm hit  data returns that wou=
-ld result in directory update from I to S to non persistent memory",
-         "UMask": "0x102",
-         "Unit": "M2HBM"
-@@ -504,9 +482,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.I_TO_S_MISS_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts  2lm miss  data returns that would re=
-sult in directory update from I to S to non persistent memory",
-         "UMask": "0x202",
-         "Unit": "M2HBM"
-@@ -517,9 +493,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.MISS_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts any 2lm miss data return that would r=
-esult in directory update to non persistent memory",
-         "UMask": "0x201",
-         "Unit": "M2HBM"
-@@ -550,9 +524,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.S_TO_A_HIT_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 1lm or 2lm hit  data returns that wou=
-ld result in directory update from S to A to non persistent memory",
-         "UMask": "0x110",
-         "Unit": "M2HBM"
-@@ -563,9 +535,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.S_TO_A_MISS_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 2lm miss  data returns that would res=
-ult in directory update from S to A to non persistent memory",
-         "UMask": "0x210",
-         "Unit": "M2HBM"
-@@ -576,9 +546,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.S_TO_I_HIT_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 1lm or 2lm hit  data returns that wou=
-ld result in directory update from S to I to non persistent memory",
-         "UMask": "0x108",
-         "Unit": "M2HBM"
-@@ -589,9 +557,7 @@
-         "EventCode": "0x21",
-         "EventName": "UNC_M2HBM_DIRECTORY_UPDATE.S_TO_I_MISS_NON_PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts 2lm miss  data returns that would res=
-ult in directory update from S to I to non persistent memory",
-         "UMask": "0x208",
-         "Unit": "M2HBM"
-@@ -694,9 +660,7 @@
-         "EventCode": "0x44",
-         "EventName": "UNC_M2HBM_IGR_STARVE_WINNER.MASK7",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x80",
-         "Unit": "M2HBM"
-     },
-@@ -736,9 +700,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2HBM_IMC_READS.CH0_ALL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x104",
-         "Unit": "M2HBM"
-     },
-@@ -768,9 +730,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2HBM_IMC_READS.CH0_NORMAL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x101",
-         "Unit": "M2HBM"
-     },
-@@ -800,9 +760,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2HBM_IMC_READS.CH1_ALL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x204",
-         "Unit": "M2HBM"
-     },
-@@ -832,9 +790,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M2HBM_IMC_READS.CH1_NORMAL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x201",
-         "Unit": "M2HBM"
-     },
-@@ -914,9 +870,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH0_ALL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x810",
-         "Unit": "M2HBM"
-     },
-@@ -936,9 +890,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH0_FULL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x801",
-         "Unit": "M2HBM"
-     },
-@@ -958,9 +910,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH0_NI",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0xa00",
-         "Unit": "M2HBM"
-     },
-@@ -970,9 +920,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH0_NI_MISS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0xc00",
-         "Unit": "M2HBM"
-     },
-@@ -982,9 +930,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH0_PARTIAL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x802",
-         "Unit": "M2HBM"
-     },
-@@ -1034,9 +980,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH1_ALL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1010",
-         "Unit": "M2HBM"
-     },
-@@ -1056,9 +1000,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH1_FULL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1001",
-         "Unit": "M2HBM"
-     },
-@@ -1078,9 +1020,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH1_NI",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1200",
-         "Unit": "M2HBM"
-     },
-@@ -1090,9 +1030,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH1_NI_MISS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1400",
-         "Unit": "M2HBM"
-     },
-@@ -1102,9 +1040,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.CH1_PARTIAL",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1002",
-         "Unit": "M2HBM"
-     },
-@@ -1154,9 +1090,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.NI",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1a00",
-         "Unit": "M2HBM"
-     },
-@@ -1166,9 +1100,7 @@
-         "EventCode": "0x25",
-         "EventName": "UNC_M2HBM_IMC_WRITES.NI_MISS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1c00",
-         "Unit": "M2HBM"
-     },
-@@ -1468,9 +1400,7 @@
-         "EventCode": "0x60",
-         "EventName": "UNC_M2HBM_PREFCAM_RxC_OCCUPANCY",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "Unit": "M2HBM"
      },
      {
-@@ -1479,9 +1409,7 @@
-         "EventCode": "0x02",
-         "EventName": "UNC_M2HBM_RxC_AD.INSERTS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x1",
-         "Unit": "M2HBM"
-     },
-@@ -1510,9 +1438,7 @@
-         "EventCode": "0x04",
-         "EventName": "UNC_M2HBM_RxC_BL.INSERTS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts anytime a BL packet is added to Ingre=
-ss",
-         "UMask": "0x1",
-         "Unit": "M2HBM"
-@@ -1601,9 +1527,7 @@
-         "EventCode": "0x06",
-         "EventName": "UNC_M2HBM_TxC_AD.INSERTS",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts anytime a AD packet is added to Egres=
-s",
-         "UMask": "0x1",
-         "Unit": "M2HBM"
-@@ -1634,9 +1558,7 @@
-         "EventCode": "0x0E",
-         "EventName": "UNC_M2HBM_TxC_BL.INSERTS_CMS0",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts the number of BL transactions to CMS =
-add port 0",
-         "UMask": "0x101",
-         "Unit": "M2HBM"
-@@ -1647,9 +1569,7 @@
-         "EventCode": "0x0E",
-         "EventName": "UNC_M2HBM_TxC_BL.INSERTS_CMS1",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts the number of BL transactions to CMS =
-add port 1",
-         "UMask": "0x201",
-         "Unit": "M2HBM"
-@@ -2488,9 +2408,7 @@
-         "EventCode": "0x23",
-         "EventName": "UNC_MCHBM_WPQ_READ_HIT",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts the number of times a request hits in=
- the WPQ (write-pending queue).  The iMC allows writes and reads to pass up=
- other writes to different addresses.  Before a read or a write is issued, =
-it will first CAM the WPQ to see if there is a write pending to that addres=
-s.  When reads hit, they are able to directly pull their data from the WPQ =
-instead of going to memory.  Writes that hit will overwrite the existing da=
-ta.  Partial writes that hit will not need to do underfill reads and will s=
-imply update their relevant sections.",
-         "Unit": "MCHBM"
-     },
-@@ -2522,9 +2440,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_MCHBM_WPQ_WRITE_HIT",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts the number of times a request hits in=
- the WPQ (write-pending queue).  The iMC allows writes and reads to pass up=
- other writes to different addresses.  Before a read or a write is issued, =
-it will first CAM the WPQ to see if there is a write pending to that addres=
-s.  When reads hit, they are able to directly pull their data from the WPQ =
-instead of going to memory.  Writes that hit will overwrite the existing da=
-ta.  Partial writes that hit will not need to do underfill reads and will s=
-imply update their relevant sections.",
-         "Unit": "MCHBM"
-     },
-@@ -3788,9 +3704,7 @@
-         "EventCode": "0xDB",
-         "EventName": "UNC_M_SB_PREF_OCCUPANCY.PMM",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "UMask": "0x4",
-         "Unit": "iMC"
-     },
-@@ -4163,9 +4077,7 @@
-         "EventCode": "0x23",
-         "EventName": "UNC_M_WPQ_READ_HIT",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts the number of times a request hits in=
- the WPQ (write-pending queue).  The iMC allows writes and reads to pass up=
- other writes to different addresses.  Before a read or a write is issued, =
-it will first CAM the WPQ to see if there is a write pending to that addres=
-s.  When reads hit, they are able to directly pull their data from the WPQ =
-instead of going to memory.  Writes that hit will overwrite the existing da=
-ta.  Partial writes that hit will not need to do underfill reads and will s=
-imply update their relevant sections.",
-         "Unit": "iMC"
-     },
-@@ -4175,9 +4087,7 @@
-         "EventCode": "0x24",
-         "EventName": "UNC_M_WPQ_WRITE_HIT",
-         "Experimental": "1",
--        "FCMask": "0x00000000",
-         "PerPkg": "1",
--        "PortMask": "0x00000000",
-         "PublicDescription": "Counts the number of times a request hits in=
- the WPQ (write-pending queue).  The iMC allows writes and reads to pass up=
- other writes to different addresses.  Before a read or a write is issued, =
-it will first CAM the WPQ to see if there is a write pending to that addres=
-s.  When reads hit, they are able to directly pull their data from the WPQ =
-instead of going to memory.  Writes that hit will overwrite the existing da=
-ta.  Partial writes that hit will not need to do underfill reads and will s=
-imply update their relevant sections.",
-         "Unit": "iMC"
-     }
-diff --git a/tools/perf/pmu-events/arch/x86/mapfile.csv b/tools/perf/pmu-ev=
-ents/arch/x86/mapfile.csv
-index 7b88b9fad945..249e0154c13b 100644
---- a/tools/perf/pmu-events/arch/x86/mapfile.csv
-+++ b/tools/perf/pmu-events/arch/x86/mapfile.csv
-@@ -10,7 +10,7 @@ GenuineIntel-6-55-[56789ABCDEF],v1.25,cascadelakex,core
- GenuineIntel-6-DD,v1.04,clearwaterforest,core
- GenuineIntel-19-1,v1.00,diamondrapids,core
- GenuineIntel-6-9[6C],v1.05,elkhartlake,core
--GenuineIntel-6-CF,v1.25,emeraldrapids,core
-+GenuineIntel-6-CF,v1.26,emeraldrapids,core
- GenuineIntel-6-5[CF],v13,goldmont,core
- GenuineIntel-6-7A,v1.01,goldmontplus,core
- GenuineIntel-6-B6,v1.13,grandridge,core
 --=20
 2.56.1.915.g69d5ec7298-goog
 
