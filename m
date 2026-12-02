@@ -1,103 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796235190;
-	b=ReCbdd1f6P9ybYpBidDLeiGlwkrdqxbbJlViMyYNqQ+FKrBQVSmPCQeTyTX7hswci8TJ
-	 SOaQplm+k1QfLXuDnBG7yMje5HZvpSHLfrWiznri5enUmn0QCXb88k5TPh6vePmVX8HOG
-	 gOhjoQ3s+3lwAuRMyGRgU9BE+3x79xCL2qsdobrKNti7Eec6gxAXLg2kySKI//Qe/1l2C
-	 iwwPX0y4cXBkgDSppA48IE0dbZar4y1fhcULYjWf/T/CncRDD8xvZfr/8AWfgbfYKqf2z
-	 HxCakbAKXM800ZkKwUdt5ZA32P1wv+yNQIlP1L0kd2aQs6yLVFbUEpRoKQoJaGoHinA==
+	t=1796235197;
+	b=MT4zJcJ/OlKCc/MxAHoWPfAyzhMD+8liNkHYhpWB3Muvb5rYfadjgwyk/CS1NG5az5m/
+	 6CuRCPawiagfje6x1K+fXv2goJMSgoNezBbQe9jOL3VnrVOKFu8rNLTK9vvUReDZtmhxU
+	 L2e+1OIJVKBLtGpxQ5DN63JFXBenGK65Kb9bUQ2ESuJfIGElKQrjTryzy2uIlIB60t6gl
+	 Jl4JH6sXOJJEWOmM2SDMCVz0HIURmk+fz6SiuhGjcRsrdvkA48ZNKDavETiZ4jazeu6NT
+	 8xmOcTfdpMH3widrPtaL/l2Czsoy4xNiA3H8kA02GHCGKqP326T0yvV9QfSbCKNJ2Ng==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796235190;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796235197;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=LMQD2by3qgj3yixivGbA8nBMIKT5HMr9KbRK/PpPOG8=;
-	b=TLfY+3XBHxB51IuWRg81VouwiKEcHFXbYLvcR3L+01GbKRUmr+ccrGdXPsxDBdwuhZdU
-	 mfP+nRMakqiWwA9n21+Ci9xT+/+QWplrh/RSiKKOG1D94ImndyhBaRyvLhae+djFNPP3x
-	 qVAYzEPWu97vceTmiBUPRVlGbQC+JPt1rqv0ugMUYj2DSTPX7ylUigJYxvw5AD9yf/lBa
-	 y7E52aedb+HPZkXS36KdXGPHxnbPlpQ8TLFP+Bm7VTp9QBwePNDUvS2L6knnKKl1NQ0Fe
-	 QMLvChMZd4dXueP1SesNr0IK7+BZfSm4wLlKxSOgas5xW7ccx5O5ANAxwoRg+4RaDkg==
+	bh=GKIS1FgS9WmHIQ2ZDfADK/jjvk1Z+83SQzgC2QkWVTk=;
+	b=leNhNbdsLTtSVjfmUTtg7lcioY4i/2JJcd45ds2F5a4U3Nt0ov9/QJT2pRFjlln8oZeu
+	 fWMfMR4ne+lkEXVZK8VXOT4tK+0M86xfo8l0FVYJTJe+1NYndf9ExQR9xhyYAAIhTbDw1
+	 B+dl4J0a39MGyuC05AcA58FGPSdC56pD9kpvY6TjQ2gLl5vZI2U2Zq+eFm/lECEXN+toX
+	 /g69kXT9jFp3sqEwAR3DOzqhWx+IJTkdexzd4HV6Z6/jHs9uWD3EbGDugfHB93Yfb3nh/
+	 jCwC4nEE/rrZ30jjfdQTTs3AcI+/hgdpXogv0LHfNYFBy0wSdiLiy/J49ua2InNnttQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iuQIMA7E;
-	arc=none smtp.remote-ip=209.85.160.173
-Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2knvW2o;
+	arc=none smtp.remote-ip=74.125.229.9
+Received: from mail-dy2-f9.google.com (mail-dy2-f9.google.com [74.125.229.9])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 52635606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:13:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 52635606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29F7606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:13:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A29F7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=iuQIMA7E
-Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-5569551d19dso1074211cf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:13:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=C2knvW2o
+Received: by mail-dy2-f9.google.com with SMTP id 5a478bee46e88-3678f64d078so15185340eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:13:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796235189; x=1796839989; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796235196; x=1796839996; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LMQD2by3qgj3yixivGbA8nBMIKT5HMr9KbRK/PpPOG8=;
-        b=iuQIMA7ESz9Egu6FOxdyGpqj+QWkBLWelm3oTEAB28HlLAjOFkcmPkJg5hniPe66gk
-         uttTkrvKCBf1xMfk90DK5+Ul+MG6i3tlQqCZ+rXN+IgNGJ/E3UiTSkz8kZail90Wl0np
-         iMiY/y/Qod1IneFDuPkWE4bDAcG5bPDOhhxWCxXK4nwSS8YLGyE+aM0c8YSdU1wm3qUA
-         bPE+6ETBxTRe2kxFKY3cjXBvq+rXURFD17PVs8cROLT2B0gJQRS2z9ZqVInkya+rWvr0
-         XXFCzXcl8KPxqGpRvrU9DGNKvsDw+BrgCS8v9g52c2dFfxE2+lrN9sGmQc5CDThPnQiN
-         46DQ==
+        bh=GKIS1FgS9WmHIQ2ZDfADK/jjvk1Z+83SQzgC2QkWVTk=;
+        b=C2knvW2oALaBaYn2CX/m2PaHbW5sInVAoS47fHxf/azJo1LbJKpv/rFlcGREKNa0+P
+         deg0Xis03FZrUCm+8JKUgquCxFp6izqrZwLisa3GT94qfHKBBrzieiNoNLupz7J3xiS0
+         pvxufdg8T7Nwu8i4g4meOR8zp6JdShieN69gjX633c0FJZaNfrN+xFm/PIPOwhLwitaY
+         TSYnbhIPE+i9uGdG8+8ugYmkU3nQGNO5JaKV7K9G/UH8+OBB4xnwMpOZel2x8Y4LEvmN
+         PGGtqgpDL51VvM/CKJYkFMusSgKkHZD4BEgq30QhStFlvz3XMQ7nAldyxde9LIYFOwDf
+         rdsQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796235189; x=1796839989;
+        d=1e100.net; s=20260707; t=1796235196; x=1796839996;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LMQD2by3qgj3yixivGbA8nBMIKT5HMr9KbRK/PpPOG8=;
-        b=INF8B0DD8u6NmVOMInPb+QtvjWMFDn8BwaLcjbnj7EfonZL5eUJqRkOERMGk95YS4g
-         N5rH/4vlbLiugdDE7lCuHeH/B5qDfD5ez20s9ZhepMRlGQwy9ADYsJiWqr88HOe1BDVz
-         uPhHzllOJhpG7qFQPTUeT4Li/EuAJjnwUR2m1EKCHuDEP8N6vpE0bC589mHS+YL4LNpC
-         lzz90JXTFzTf86nSELUGtIilqnZOzgoZ2xX3xdjV5DM7sXyGowG2oXrhdqZt2YCfiSAm
-         v7cjRFEBdGl1ZddkIsmCXtlX8X1+FvGgIHiFaENE/AlbCJu97rTadKqRmAOB7DqT4joz
-         whmQ==
-X-Forwarded-Encrypted: i=1; AL+hErF6oMPVa27SASxXDkDzqti0OlcjkGKFkU6b09LxSOrlDnNHAA4uucf9NzzKGxJc2NyyCK+eYfPP2FLHv7Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YJFXblpdEp1AiX9ti3ga1O3wGPfCRzRNFQ4dq047zS0M8/QyO
-	FMUxvJ3zDrCgKmGvyT3+634l0Sgs4dsMR94nVsHlKdfAMWotRNEOJ0mBY2VcHofomwQ=
-X-Gm-Gg: AZFdTZflnGvi5Fjn3SC4A7M0tq1zajtnGpz9sFruOXGOv/Sv0xfK6OWtFHct7Xvgl6x
-	HFeNxkS+CFDrbKtIPqjvKU0GbgWsvdcwOvD2O/+HCgyYHu8Mc3oP1foJIIbDAFl3mncB9RrGWFF
-	K++6E0Fos6vUZM+w4CYtESRpys2LU6IlNIhm2poKSbdJa9oka/6SMtVSjBPIaEp4WVTYvbMR1od
-	kCxvLZrU8Jogc6R462Xz6JlIiJpudM3KkCHVNY0GDKONiNGr37xD1CPVkQs57uaoY01zRGdA9BJ
-	bxwgpEWQ2lZNJfXoPFeP1r7LVGBoMarzei21PXpWJFBB1AxiImLmR6V74wQPNHhQT6yK+U+C80W
-	jPJUuoGr1JEg5F2PQpK0TXDFFEifeQ+lflEGRBki4YLbpnYRoXp0bTTWTCARURmo7TAMm2c2tqg
-	w9b/I2vf4xdtL6lXirMUKkGtgxXEcExsH8o6WopGHvyq6WEav6Kki0qBLzNcjUItPhVgvxlQvTz
-	YtWqoH1fanJM8qDIXiPaIPZwvNm3em4LBreLOXcMfWmYo3ajLD9oTiee7C5/Y6Jv0lxWifu3aws
-	1wWVEp6Bz6Fd4T6RxNp/Aj1DaAp2hJ40tyay8g59aCt/QcumbWC010VSqerQlzp9UiZSPPsK8ZX
-	w
-X-Received: by 2002:a05:622a:e413:10b0:55c:4ffd:df8b with SMTP id d75a77b69052e-55d6fcabd6bmr530108341cf.8.1796235188990;
-        Wed, 02 Dec 2026 10:13:08 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a16754sm354817226d6.39.2026.12.02.10.13.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 10:13:08 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Stefan Hajnoczi <stefanha@redhat.com>,
-	Stefano Garzarella <sgarzare@redhat.com>
-Cc: Bobby Eshleman <bobbyeshleman@meta.com>,
-	"Michael S. Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowangio@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
-	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	virtualization@lists.linux.dev,
-	kvm@vger.kernel.org,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] vsock/virtio: wait for EOM before reporting SEQPACKET readable
-Date: Wed,  2 Dec 2026 13:13:07 -0500
-Message-ID: <20261202181307.73934-1-bugs@stellman-greene.com>
+        bh=GKIS1FgS9WmHIQ2ZDfADK/jjvk1Z+83SQzgC2QkWVTk=;
+        b=u0EKNZha+h/KHDsvBR5QhOtvf90sb8Tv2z26/NkcJKzvtCMpWg9/YyGJlNaFOAuIEm
+         7EvGh6psctBQ361HqL51zcpDBvIk5OSZQKYUHAEQO7ETV6PmPlAvWvGu1m4MqSlalVK0
+         dVUNgRC345pRteiNOLnt3iWXxfWgGhZ30ICYt1cBesYLApfXrww265dVAKz1xgI/D0Ya
+         3juLL9CdxjGHeTVZ8ujYB+4y9H1OGsMlh/3bPghGcYJu7XVhhXQPLaBv6bXNrdjo8GRo
+         KawTUWXNRVAAQw1zoMQ1VdRvrfrJu73UwqMunKZDTJ22snU5scWcKfLeynYNJLGnTObB
+         UiDA==
+X-Forwarded-Encrypted: i=1; AL+hErGah2oOkfYi1Dahi3Ys2Fo3jg48bjB52dZDDgPxTodfK3VWvjmf+BQqShsG2zi79X25ZDdMYA3+cZ6iEIU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9MADdfKPEaoV0UuGt0BWaKxY/4L2nqq6OcrPbqkhQnwpyTeKK1
+	dyYoDcy2xmnQF3WHJHgF54cbjE2ELctSdZEhy06ea+oJExDcKGDY2yx2
+X-Gm-Gg: AZFdTZfgANFSSivpUWsg259HdNGLojQ8T2sXm3ipp/awjFFU8aJDle47pZcDmwMwkGj
+	D2N8ucm+E70Y8Dmifdej8h8MiPGumQvO2dzZfz0rF5jGTjqCNs0oX+meY3TYtBOoR+kcfVhdQwh
+	0eoYFfRAEbPQay0ogpI77XEMa0VWPoeUwgYXYrsdGDakiL0oS3KAFTGZwJmbgFV1MW09KziEzV+
+	zUgaVFG54IRDsMczDdQbD7W6ovDwTWwrOOr58nJwMQjwPKEhyJf+ZUBWMygt8SIhwngd70jXcOz
+	Sqnzwfr0AclkY52rTcdsV1RhypkVtjX3v8L/3AlDFfGFbBuDs34vYZxGcMCQBJAVtDrs0pACIs6
+	XGwVVczNBeaavjnVIm3bAp60oYaRORQQOYrAEhSpL6iLk5Mr/RA9GiZmeV+/ZN+3fwKidSpI58H
+	xWpsHhWn0sAnHcEdPWgI8bpjaFEs4vBxHfVED3coe9k51V4EtuALqoSNc3fTE4HAj7KIBSQHZgm
+	pa9a2cRweH0vZEKbSuR22EK+quIc4uBphL6JM0CPRit0dCTtl+ZfQt3yVOdLmm+dvTSlo2FQbFJ
+	gzOCd1a7BxTxFVNU/AB+R0NxXd1OioOmGphez+/4YJ4dLOrhW/b4UUaZKQ==
+X-Received: by 2002:a05:7300:c00f:10b0:381:1eb7:938e with SMTP id 5a478bee46e88-3856c9a61c1mr48361260eec.4.1796235195663;
+        Wed, 02 Dec 2026 10:13:15 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386ffc4ab65sm33766280eec.22.2026.12.02.10.13.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 10:13:15 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>
+Cc: Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+d2f5271536cfba9f371d@syzkaller.appspotmail.com,
+	syzbot+ca170c97cd5de8125b23@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH] perf/core: mark the lockless accesses to event->state
+Date: Wed,  2 Dec 2026 18:13:03 +0000
+Message-ID: <20261202181303.4161440-1-zhangjiayi1014@gmail.com>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -110,52 +109,121 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+perf_event_set_state() changes event->state with WRITE_ONCE() when the
+event's task is switched in or out, but perf_poll(), is_event_hup() and
+perf_event_release_kernel() read the state with plain loads and without
+ctx->lock. KCSAN reports both readers:
 
-virtio_transport_notify_poll_in() compares queued bytes with the
-receive low-water mark for every socket type, but SEQPACKET recv() only
-returns a message once its EOM packet has arrived. When only the first
-packet of a message larger than 64 KiB is queued, poll() and epoll
-report the socket readable and a nonblocking recv() returns EAGAIN.
+  BUG: KCSAN: data-race in event_sched_out / perf_poll
 
-Use the completed-message count for SEQPACKET, as recv() does. An
-incomplete message is no longer reported readable, and SO_RCVLOWAT no
-longer affects SEQPACKET poll.
+  write (marked) to 0xffff888126916da8 of 4 bytes by task 7004 on cpu 0:
+   perf_event_set_state kernel/events/core.c:790 [inline]
+   event_sched_out+0x534/0x740 kernel/events/core.c:2506
+   ...
+  read to 0xffff888126916da8 of 4 bytes by task 7006 on cpu 1:
+   perf_poll+0x36/0x200 kernel/events/core.c:6322
+   vfs_poll include/linux/poll.h:82 [inline]
+   ...
 
-Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+  BUG: KCSAN: data-race in event_sched_in / perf_event_release_kernel
+
+  write (marked) to 0xffff88814dc96928 of 4 bytes by task 20026 on cpu 1:
+   perf_event_set_state kernel/events/core.c:790 [inline]
+   event_sched_in+0x360/0xc70 kernel/events/core.c:2849
+   ...
+  read to 0xffff88814dc96928 of 4 bytes by task 20025 on cpu 0:
+   perf_event_release_kernel+0x23f/0x550 kernel/events/core.c:5990
+   perf_release+0x1f/0x30 kernel/events/core.c:6066
+   ...
+
+The races have no functional effect: the readers only compare the
+state with PERF_EVENT_STATE_REVOKED or PERF_EVENT_STATE_EXIT, and the
+scheduler only moves an event among ACTIVE, INACTIVE, OFF and ERROR,
+which all lie above both. The plain loads still let the compiler tear or
+reload them, and KCSAN reports them.
+
+Read the state with READ_ONCE() in perf_poll(), is_event_hup() and
+perf_event_release_kernel(), as perf_poll() already does for its other
+check, and use WRITE_ONCE() for the two stores that do not go through
+perf_event_set_state().
+
+Fixes: da916e96e2de ("perf: Make perf_pmu_unregister() useable")
+Reported-by: syzbot+d2f5271536cfba9f371d@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=d2f5271536cfba9f371d
+Reported-by: syzbot+ca170c97cd5de8125b23@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=ca170c97cd5de8125b23
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
 ---
-Tested on mainline 693c2e04e3f1 (7.4.0-rc5) in arm64 QEMU with KASAN
-over vsock loopback, with a test-only three-second delay after the
-first packet: before the fix poll() and epoll reported the socket
-readable while recv() returned EAGAIN, and with the fix they didn't.
+Both syzbot reports are in syzbot's moderation queue and were not sent
+to the lists; the Closes: links show them.
 
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook) running Claude
-Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
+syzbot has no reproducer for either report. Tested in QEMU (2 CPUs, the
+syzbot config, kernel f802b6558eb8) with a test program in which two
+threads pinned to different CPUs wake each other over pipes, a
+software event (context switches) is attached to each, one thread
+polls such an event and two threads open and close events on them in
+a loop. KCSAN was switched on at run time with a report filter for the
+functions on both sides. Without the patch all 5 instances reported a
+race on event->state within about a minute (4 perf_poll, 1
+perf_event_release_kernel; the kGym build does not inline
+perf_event_set_state(), so the titles name it instead of
+event_sched_in/out); with the patch none of 5 did in 10 minutes each.
 
-A reproducer is available on request.
+AI tools assisted with the analysis, the code and the changelog.
 
- net/vmw_vsock/virtio_transport_common.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ kernel/events/core.c |   12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
-index 1e762a480df4..d659986bb48b 100644
---- a/net/vmw_vsock/virtio_transport_common.c
-+++ b/net/vmw_vsock/virtio_transport_common.c
-@@ -1107,7 +1107,11 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
- 				size_t target,
- 				bool *data_ready_now)
- {
--	*data_ready_now = vsock_stream_has_data(vsk) >= target;
-+	/* A SEQPACKET message is readable only after its EOM packet arrives. */
-+	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
-+		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
-+	else
-+		*data_ready_now = vsock_stream_has_data(vsk) >= target;
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4ab3919..74d5666 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -3334,7 +3334,7 @@ out:
+ 		    event->group_leader == event)
+ 			goto out;
  
- 	return 0;
- }
+-		event->state = PERF_EVENT_STATE_OFF;
++		WRITE_ONCE(event->state, PERF_EVENT_STATE_OFF);
+ 	}
+ 	raw_spin_unlock_irq(&ctx->lock);
+ 
+@@ -5993,10 +5993,10 @@ int perf_event_release_kernel(struct perf_event *event)
+ 	 * Thus this guarantees that we will in fact observe and kill _ALL_
+ 	 * child events.
+ 	 */
+-	if (event->state > PERF_EVENT_STATE_REVOKED) {
++	if (READ_ONCE(event->state) > PERF_EVENT_STATE_REVOKED) {
+ 		perf_remove_from_context(event, DETACH_GROUP|DETACH_DEAD);
+ 	} else {
+-		event->state = PERF_EVENT_STATE_DEAD;
++		WRITE_ONCE(event->state, PERF_EVENT_STATE_DEAD);
+ 	}
+ 
+ 	perf_event_ctx_unlock(event, ctx);
+@@ -6263,7 +6263,7 @@ static bool is_event_hup(struct perf_event *event)
+ {
+ 	bool no_children;
+ 
+-	if (event->state > PERF_EVENT_STATE_EXIT)
++	if (READ_ONCE(event->state) > PERF_EVENT_STATE_EXIT)
+ 		return false;
+ 
+ 	mutex_lock(&event->child_mutex);
+@@ -6325,12 +6325,12 @@ static __poll_t perf_poll(struct file *file, poll_table *wait)
+ 	struct perf_buffer *rb;
+ 	__poll_t events = EPOLLHUP;
+ 
+-	if (event->state <= PERF_EVENT_STATE_REVOKED)
++	if (READ_ONCE(event->state) <= PERF_EVENT_STATE_REVOKED)
+ 		return EPOLLERR;
+ 
+ 	poll_wait(file, &event->waitq, wait);
+ 
+-	if (event->state <= PERF_EVENT_STATE_REVOKED)
++	if (READ_ONCE(event->state) <= PERF_EVENT_STATE_REVOKED)
+ 		return EPOLLERR;
+ 
+ 	if (is_event_hup(event))
 -- 
 2.53.0
 
