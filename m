@@ -1,85 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207676;
-	b=zZLklwqRn4NsllN/Le09Bz3/wlMOSjvSe5tCRkhFz6NENYdhVF0CgvS05HLbMEAjf5s4
-	 PxojL4ZYIpuGJqidDybyC5ZSAq+XgLok9Fj26Lseha8ITMRXs0CAmVbKzrSUQxtDe0PSZ
-	 iRKAoRiRJBhQVICyOW1iL5FPvnZv+M/Tq4a7Ys+gbNrdg9x9Hp9W65w4is3UFtQcbxKfq
-	 1dTEj26l6LNoAU9Wboypc+wSmUIPGTpT4sfhGjVYflW2s2V8S/NUibVb2JzXgc/EpUr0m
-	 9SlJ/eIHXD4VmAUa9fCbSS2w6Tcm/SX1pfQ+QAF7lD0QoqWksNWw8YeVIIT9CRlAn4Q==
+	t=1796207683;
+	b=koQlGrYE/RZCPAkIJYKFTP2jq/pZhONGkER6grwfGWJ89/O+ikarYCoSdC7t0qabnrzC
+	 gf7XQ1q+r3I3WifHU4HIF6aF2L4nFt1nXNSbh1FqQ1mLJLQN92N1yy7U/Ra09vJPkmVwr
+	 iTdeVLo0I4a14QOvWhTpjr37qK9qOsZButv95Isn9tul6Mp5xPZMn4falyKPjthakwL9f
+	 Y18eTqZsFJME2pmsWzzb1Ecs+z1y5dXwMEtT1Jb8wT96u75B1lRxIlRqVrnqqdAVd3BLV
+	 qb+zZctfxR7tfLA91zp/ligmCKr4pPrb6nlIK5wh1lOwCSrqYBL0Qko2UEYqJNsxwyQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207676;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207683;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=jh43YwiVok78MGR0TzYDzoQq2i4j5KaBWoytYAwkhek=;
-	b=Dgzr+8y6ewrpYWQPQg4e9ss1mYiBeC2tQGylPHykYNld+Tu/4BR+7+nBsYhRBMaVQKtl
-	 HOVwYmchYBvGFanqzhedrQDRgBP8iqxMSe9M6rY75J8LaY0fxEZkLnO5pmKMvFA7oyBdW
-	 ql/SdjkkAlCI6oKtiQQ88ybMjWYU6VwBQjlyYUEWR/IkJpqxZH1zDDXKhr3HVXOS5t9hg
-	 Lt1gz3Ef8rVIh3HVZFpqzDe8GDPfQJTkIvDg/U/FHLWkXyDH0YdKKSZhRX6OfGgsCo4wP
-	 rZEgllO+sS5qVPyB5UX+b8hkzFT02I44lY5dTojacsfL9ZcHTG1kxXp2NScHnoxpT4Q==
+	bh=mbURze32XbvHz6UmsEQnBURhgBJzNW7JBFXuBcQARQs=;
+	b=IXU0SSm7yUzB5xLqR/ONCUft5DHo43sBFoYm4kC+ddjUKpZ6FQrkxSxc1q7JxYBy2QPX
+	 NQ3mIhw/omP+uZ4rRlg5BKlQGMVlhXXVJfOYaDHm2fuUszQTy46VW+jzLZBOidkwqzYHd
+	 JVQFEv2jgmobEyz2FnIueLUfYp4HeKj3ji4j7hzlODNGadnkCaizL21Am0Jb2dodbhBxy
+	 UIg4qgN7CbCEtOne4mO5fm79N7WxMd6y9oxNjnskcVc1V031Ux1+OomPkVHVN/hUfg9Vk
+	 ewT+hE2x1YSaCxt0dHN8Wdu7c7/YmV/v1oB6G9xNenWJEDJvoI5HeNbpFuvJW/hjG6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aheymans.xyz;
 	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=f1FNIF7s;
+	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XRmXTyuD;
 	arc=none smtp.remote-ip=209.85.221.48
 Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13624606A6AA
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:34:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13624606A6AA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB20360A5BC0
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:34:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB20360A5BC0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=f1FNIF7s
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so7646000f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:34:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=XRmXTyuD
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-491971ac844so11204555f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:34:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207674; x=1796812474; darn=vger.kernel.org;
+        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207681; x=1796812481; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jh43YwiVok78MGR0TzYDzoQq2i4j5KaBWoytYAwkhek=;
-        b=f1FNIF7sj3dbpR4qoVKGHEVpi9mViOuJaqfLeREGBfkitwocLbB4zDu44CxB1QdY2T
-         2KKkCNruXxz8uZCDQHUPKkvHywiTWZoO8cEGUseBvmEkGpq/oi1KyG3ikn3EmHZ8IheC
-         1aFd17FsuI9q3FALoSeIlPG5dUiNp5oHxtasTIoaRuBFpSrY9iqTGTYFbxYlmdiWpTTq
-         +RoGWOzNTSCyI6KUbH5bLkAc3vf9LeQC5xGtkKRRa+gRvKYaQlrJTZ8B0f9FZoRlUh1m
-         OUFigunT/W9N/CTvEPsoVB/LmpjEn/NzyMNTk3SUx18YSv1jUcrq1+MdNNWGGWgXbxim
-         EFGw==
+        bh=mbURze32XbvHz6UmsEQnBURhgBJzNW7JBFXuBcQARQs=;
+        b=XRmXTyuDpoDK86V6QeKNjFcBdcWEU+/+Ve3LKNgjrtLSQWOqhhrkwYrFZSnv6vHZEJ
+         ql66r65jDreNKIjyNrAxAUUfMF5grLtO2q1VRhAMkPfPjbzlNYdzkZVdUZEaxjCmZzTw
+         T35nld5ywxJZDr5sVVfGfKXCc2Gzu2ZJQ0dVBIswvgyqXQAPA1DaOCDaND0ShfQyY9mz
+         AP+cqJAh33Lw8hQRFqM4LCEVr9rVvx0y4VQNS6somiku92Cr9v+dU3yKNwi3+7R4EnHp
+         iZaHXMYcDJsIk1reGuX5MHqgvxRXpdWPtH3NHLVbkW0pc7gjFBfl7KSAlldiOQqk6Uv7
+         /5pA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207674; x=1796812474;
+        d=1e100.net; s=20260707; t=1796207681; x=1796812481;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jh43YwiVok78MGR0TzYDzoQq2i4j5KaBWoytYAwkhek=;
-        b=CW33AEgUPNa5t8ysdFUvcJ9umTN3c6MYKp1EudX9opPiTBXYLTg3upPAcoA+dU885o
-         j4XZxoDwiHXwyN2+MdleQNhe6NBcePXFtH13tA++d0ftEa7SBQNuMTOG5UMrPD5162dQ
-         qJLw24w8IZcU532Gdu44+Waj+f9NQrgT0uSkoDypM6faB0rddrfDnbnfAeb3UnhP/QXx
-         DSsCozr8k7GwDxkJBi/0qUQi4H56gF4ds+N2/uO4nMVpnXXNJIcFHEZT7M2OVLjBja9x
-         6tXliCM8yutF5rMu2Z6ZtoskMa1AvKT+iPdGguWq4Mh7s+UvBpOtIyVgFBqTGUC+fbDj
-         zMkg==
-X-Forwarded-Encrypted: i=1; AL+hErFBA3s5AXevoxnyZFIGm/xDWTjw/0qqtl4wWMDrnGUUDkc1sZ1LK5QZDAo1U6c2BXFGI0V6XKkF9Ju/h4E=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ThbrfHhUAqC1I5QJzPct0MLY2T7s3l6qmH8hSksqzJJ/Bu4dI
-	x1FkmuPONiZoYQatr7jAc+fRYgAo4lrWJ8ry1XxeTCqXo8dsCh7z8/4S33lJQisMp6g=
-X-Gm-Gg: AZFdTZdLeLNh/XkaGDlpobSIRH57XBwjQp4Y5htHFNij2tUSfL2IN7Lc+r8tPa8e7vO
-	SGsFi63d9U+6u2IIyLDfuRg5tn/1h1ULFzv3lXMcyd35h+3wR7bU30rfHz6Sjdh23TUzVjh3zjV
-	TdIh6c9McNYTkDbKHuCwwevi3VFhneTE/8YBUTuDKEUtNtZxSnHtHoXGPDZHUWBQdRqs4DzChbQ
-	PGRSk5ztot8ui/RfweRFY9EmBQdlhQ7CdSfTUQV2lJ6tUB5VT5K7rScVwsNHeBcXfK+naTC0K3W
-	6QO/VXYS+Y/9kxxHnKaNQpFNBP9FHTiCwvz5jkrO9CRthqGHeJtSy8eyzQUw8zGwoFiPD7tBl80
-	W7cnGrawl1GnXfDMvSRnJy8vRcewSNbIpkDHW9R+gmy23qdZAjxmbFIilJxsmS/vX2HkAy5o7VH
-	+hUBmezKLo/DDn8cLGSUHLt7Zbx0dl7koVm0biHhsrsJo+baG4sMjlELoGZVUrXxWprC00dpy7Q
-	iHerLmjFpISJLf2NPHHC3f5q0/ucumC52x9xaJkDq5xi/zIikI2uVnURdA27ZSBkUzKbrxQl2VL
-	f68J5p4zxZ9r5EKGUbvqgXozqyT2heciwXJ7X2VxjjY/va5kuONs+tnXWUHWvxp//Z/54FYvdH1
-	ck7anf7pMYGsRwxdCE5a4qVsAnCAMUvpXGuMt5jzanpTWicD8Y5MYQrzpNX41yshxKTACo2bz6i
-	bEOjt8v2svv6jGkjpMeQItB8Hrki72Sm1y71ScDZqw3HC9XFbc05HbeNpEpduqPMgJZQ==
-X-Received: by 2002:a5d:6f1b:0:b0:4b9:15d1:46c9 with SMTP id ffacd0b85a97d-4b915d146fbmr46820663f8f.5.1796207674351;
-        Wed, 02 Dec 2026 02:34:34 -0800 (PST)
+        bh=mbURze32XbvHz6UmsEQnBURhgBJzNW7JBFXuBcQARQs=;
+        b=jx3tIw7Q2mqqbIVkyMdPuqd1sjQyTmI0YSXtgiQxXKzsf9+eu842mNRCSVMBnusUJ7
+         p8/g+tkPPvPpprSK5AvkFrlZRcY/UbMFJ2uLmGIoxxpwPNorXdUH+o2f6DXyDqHCQ9jI
+         UVHqzlCd8kcKlRDk2TvcLUb5eO+cG9f5Jaqx49xbRW+bZRBOzOEaBLNYkD27fNVcwW5Y
+         a5vNEQGuhjEJNBBU4HaOGbyye/GJksXQLQND+pQERgFmlo05AlBrgcxJ+pcznDGk7jbY
+         SsxDERzDcM9LH7k39LJiQbtmwh8kW/NmQ+xEUdBDzIlZ11uG25LvRFaw6JawXQwjxkWk
+         9J2A==
+X-Forwarded-Encrypted: i=1; AL+hErFWU58e7s4mGwX1OFOPJhD+Wtiwnso07MKeLtSBE2YisruBGXROwsKCMlOnNI31wowfcPQafRXQza5QoU8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8smtL268yDGqjlqYSAT+0gqzeW0uJDfJ/MzSFuRy/kw/oAevey
+	uIDfaSAA3b1PX+oqNodgWOPJ8xKYnS7Cw7dqh7amqam8+LSvqt+RR3OLlID9w3gwOkI=
+X-Gm-Gg: AZFdTZeyAbKAn7FcLOzahPFkEHoa4+KLbvB/SwAHcUwZj91g1Gwq77bovNiCLoHWzuT
+	ShDu2r8+zBW93oYntUAt7KrmC5GOxkWEUel8LFJ8+h6SZEG2veCLfvYjvGXjUqZIsSeAoEm5/6V
+	0cZ7AfMa5WsxHz6epWXMyDZkc6m7qREEn3tI7nUkTEOpYsH/eNGvv5r/IGvOv3juFuagCOcYbyY
+	3vy+MeOMhi5HHHCslXytjKfWW133OhfcZAS7felOgu1n3yN7zelMcNy6k/ugqTgylp8+z262A+R
+	dpVe10VgE2Qq6P0tHWRxWMCHEU7LV62YVvVWj9yD/MDE5PX5h8L7r7byx4nGI8ehdaKVtlL6hK2
+	s+VmqypZmUr/oR4lPsOJ8xCTPrMj2ncp0V6c2krTvlwQiek5FRWz/NLe6DYIYHsKvFDuyOCWQdC
+	369VqAHjnmDgxeNEFngoEE3UsPEoHR5FX0QbNQLCeqN/P4D6fDXeOQRPUfUhWO+6kcBsx0f4Sr4
+	eQ31uqWSrblJe3iqxDj2fHC7uElA5yG/oDCXwxl2FpKKuXj4k7Ah9woy5kc7C3cicySfOdJXuDi
+	ThWywW4HZikHO9qnZSlRRvLno6hBFkj1y1btpM5voqxxNhLg1NyG1fgitfTCmxCoXZ76PjX1JkS
+	1SAHHvQIkGa8JvdwUaUUzACDgGJL/YxPF75mi6wzhGsUtPeCXZp/8CPu0H0ktakpKLGF8q/1BTd
+	ftxG8VGqig5rD87g7f06m73ElI19UJI9FF8INCY12AzN2njhacflavfwnjpLR5TI2ubA==
+X-Received: by 2002:a05:6000:2507:b0:4b7:66fb:b092 with SMTP id ffacd0b85a97d-4b766fbb479mr57631304f8f.48.1796207681042;
+        Wed, 02 Dec 2026 02:34:41 -0800 (PST)
 Received: from localhost (2a02-1810-b422-d400-cd2f-cdf9-6b2a-3429.ip6.access.telenet.be. [2a02:1810:b422:d400:cd2f:cdf9:6b2a:3429])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bc8ce06sm72763697f8f.47.2026.12.02.02.34.33
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm63682947f8f.19.2026.12.02.02.34.40
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:34:34 -0800 (PST)
+        Wed, 02 Dec 2026 02:34:40 -0800 (PST)
 From: Arthur Heymans <arthur@aheymans.xyz>
 To: linux-wireless@vger.kernel.org,
 	Johannes Berg <johannes@sipsolutions.net>
@@ -93,9 +93,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	Pablo Mazzini <pmazzini@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	Arthur Heymans <arthur@aheymans.xyz>
-Subject: [PATCH wireless-next v3 03/12] wifi: cw1200: bounce SDIO transfers that use stack buffers
-Date: Wed,  2 Dec 2026 11:34:22 +0100
-Message-ID: <20261202103431.3727508-4-arthur@aheymans.xyz>
+Subject: [PATCH wireless-next v3 12/12] MAINTAINERS: add myself for the cw1200 driver
+Date: Wed,  2 Dec 2026 11:34:31 +0100
+Message-ID: <20261202103431.3727508-13-arthur@aheymans.xyz>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202103431.3727508-1-arthur@aheymans.xyz>
 References: <20261202103431.3727508-1-arthur@aheymans.xyz>
@@ -110,75 +110,29 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Register accesses pass stack words to sdio_memcpy_fromio() and
-sdio_memcpy_toio(). Use a heap buffer for stack and non-linear
-addresses; keep the direct path for ordinary packet buffers.
+The driver has been orphaned. I am adding XR819 support to it and can
+look after fixes, so take it over as Odd Fixes.
 
-Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
 Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
 ---
- drivers/net/wireless/st/cw1200/cw1200_sdio.c | 35 ++++++++++++++++++--
- 1 file changed, 33 insertions(+), 2 deletions(-)
+ MAINTAINERS | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/wireless/st/cw1200/cw1200_sdio.c b/drivers/net/wireless/st/cw1200/cw1200_sdio.c
-index 2b6afe221268..1894359ee9b4 100644
---- a/drivers/net/wireless/st/cw1200/cw1200_sdio.c
-+++ b/drivers/net/wireless/st/cw1200/cw1200_sdio.c
-@@ -10,6 +10,9 @@
- #include <linux/interrupt.h>
- #include <linux/gpio/consumer.h>
- #include <linux/delay.h>
-+#include <linux/mm.h>
-+#include <linux/slab.h>
-+#include <linux/sched/task_stack.h>
- #include <linux/mmc/host.h>
- #include <linux/mmc/sdio_func.h>
- #include <linux/mmc/card.h>
-@@ -61,14 +64,42 @@ static int cw1200_sdio_memcpy_fromio(struct hwbus_priv *self,
- 				     unsigned int addr,
- 				     void *dst, int count)
- {
--	return sdio_memcpy_fromio(self->func, dst, addr, count);
-+	void *bounce;
-+	int ret;
-+
-+	if (virt_addr_valid(dst) && !object_is_on_stack(dst))
-+		return sdio_memcpy_fromio(self->func, dst, addr, count);
-+
-+	bounce = kmalloc(count, GFP_KERNEL);
-+	if (!bounce)
-+		return -ENOMEM;
-+
-+	ret = sdio_memcpy_fromio(self->func, bounce, addr, count);
-+	if (!ret)
-+		memcpy(dst, bounce, count);
-+	kfree(bounce);
-+
-+	return ret;
- }
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 6e7b5f6beba4..3ee6e717bfc2 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -7209,8 +7209,9 @@ S:	Maintained
+ F:	Documentation/process/cve.rst
  
- static int cw1200_sdio_memcpy_toio(struct hwbus_priv *self,
- 				   unsigned int addr,
- 				   const void *src, int count)
- {
--	return sdio_memcpy_toio(self->func, addr, (void *)src, count);
-+	void *bounce;
-+	int ret;
-+
-+	if (virt_addr_valid(src) && !object_is_on_stack(src))
-+		return sdio_memcpy_toio(self->func, addr, (void *)src, count);
-+
-+	bounce = kmemdup(src, count, GFP_KERNEL);
-+	if (!bounce)
-+		return -ENOMEM;
-+
-+	ret = sdio_memcpy_toio(self->func, addr, bounce, count);
-+	kfree(bounce);
-+
-+	return ret;
- }
- 
- static void cw1200_sdio_lock(struct hwbus_priv *self)
+ CW1200 WLAN driver
+-S:	Orphan
++M:	Arthur Heymans <arthur@aheymans.xyz>
+ L:	linux-wireless@vger.kernel.org
++S:	Odd Fixes
+ F:	Documentation/devicetree/bindings/net/wireless/xradio,xr819.yaml
+ F:	drivers/net/wireless/st/
+ F:	include/linux/platform_data/net-cw1200.h
 -- 
 2.56.1
 
