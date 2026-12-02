@@ -1,93 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177375;
-	b=vfAPo1lrNUELclBn8L2XObw9LCH41OSLWtWV6JbMni9dbPf/mww7z34o6UYB4BhLN1hc
-	 CTFnjBtcjlfXTjgzBCNuHw0IQ/xi6I69R4jT7e2xgVKE8LLW8ve6ZuAKf+XRs1+LPWmNo
-	 dFBQVATuxomqoSVEK+apo9L1X8euxjsCxZzZYXFO7CSakfj3v9YB30f3RqHPv+r+eCvrx
-	 TB+lmoM+h1GkYw/ljKPswXi/tIf8HpfcZMR7ePE9YeJl0W6u5iNbpWzustMa2vsaz5+61
-	 xBuon14oNz1ZGPaJ2mIwamGRshXP/5EtXxG1bJhs8TpwOs7uoTGC4+VPs9HFlaQPVUA==
+	t=1796177484;
+	b=lByVx0gHPjGhffRzC3Nakb1iKwXfQDk+Zy4eL4rlmUjX0aLfrZ4o5QX7dDPm0ebEJHhP
+	 amUF9BXLWjs9xtTJakqnZdCPDN0EfS2kr+LCWG+JEpkySZ3AjvLfCxflHJA6/Dx67LeRK
+	 YH0h1FGV7Bgc+PnmXuaOHAM0DwC+ezz0MNcbXWE+E/l072rzr/hflF25EOCrS12At3V1p
+	 SCezFUAJl9FAgrPIFj676zS15B8n8ewzkWu6mzyk6Fl/aVkaWPNgFwn7AZk8f7bsXD25u
+	 NrTUTMNTGCstRg32U0r/cxKJHghpj8VDD9WYGhdTvbaq0sIxRgU6NTTK7x/KAi9JxSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177375;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796177484;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
-	b=V6nLUTr/Ix3R3Qap6YHRlm2k0cZIMuEZBpK1W4l/nmPidelgWjBmS/5ZsvNUZeIEqUkG
-	 sidp+U3ChP4/kgcYvQlLCPgJcR90BVSEzGf1cG2L0A56yi2Xwxs22yCIvjykFce+s920Z
-	 QU157s+rVae9hfIVREAnIug4E94+ICbJLPXXKALa7oK3mEIXTF6i0qMyP23D+vVM1dZ+k
-	 ZjQ5oGgO8PGfC3X6+jzDYKT5fVwzXzWEI8srTGH8oabsfXWFhepBVZP+mqAkjWWqoy49s
-	 jCFEezfdJsokIFkiruVFjDxtfvIMNta8pMqc7sI/S3he300GFj91v94PZHWvtdDm09g==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eaLrtAVoEdhx1KkO+saOfNlbgYPvpveU/C2lV7jFIfo=;
+	b=HhwVzmd6biucgq3+yHDpZegkCOmzyoWK289cMikNgEkU7kKXC8wjF/RnfM0JIlMWbSVG
+	 DA0mGdx3fcCU8y4oK1Z5tCNSo0PDUHw4BgAv0em266XSB91k/N629BpAJnLOQDp176y7B
+	 Hxcvx02dTDYO65d7d3nVVWmk1RRBP+6ShOI+98aTv6Kw1eRCdQD0twNTWJBJy2AoCQWxs
+	 XIqNft/EkKohuOBlRgmq4O+A6VoPRoKu4ZHKb/LOcKrK5NW5vigfwn21vcJ7O+4XAyZ1Z
+	 PbD+CxZYZFSpPtIn8zPeVNWEaidqco6Pvixqw634pCvYgC9aIotkB2uI71xepZiMxIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="U/MnFpYA";
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gFKd7k/n";
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 193D7606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:09:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 193D7606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 777C9606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:11:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 777C9606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=U/MnFpYA
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8a05b210703so5873674b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:09:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gFKd7k/n
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4b467581b98so116021875e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:11:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796177373; x=1796782173; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
-        b=U/MnFpYAswWZPHXlOkgXwonHU7AoOj3vnXWp27Hx4kg/vDq7/CUIEWKz6tAtFOEq4m
-         OxwCwE3wQM0V0eGraYCKWzi5XkPyNbCdn8yYKg53QPpTDs4kga/aTAal91peZ5MgwVd7
-         B/QomQDibzU7YSlCFoP6K5TlIqB7QcL1jF6js=
+        d=gmail.com; s=20260707; t=1796177483; x=1796782283; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eaLrtAVoEdhx1KkO+saOfNlbgYPvpveU/C2lV7jFIfo=;
+        b=gFKd7k/nJtNsy4hkqb3NbUpH2R1r0KZHudfrqae3Bzb8PpFs7jIdT6bzRaaklk/xXA
+         UUa7B0vXc+lwblhMXScTAzGqhCiAJSv6lzCSPJNwp1jOs6GKm0nPzY3Tm6v5VyZYB3lp
+         rAOWMREhL7ZvRThghB4VkBbwvfh6ec5SDOQ/rqFojgWcEW3/b1GoDOGKnq1FBzH/3dSu
+         Q13R8r9gxWqVU3xfIKxDC0AlNO3H8RUYoJplDyrsHiye4rSiujWi9ATMNQtORZ+WZx6u
+         YI+HfqkdvuOLKoCH8GjzwCu+s30aOfrAIHKMYwwfHwjc9ugn5L0rQSZTwj3BXilK6GjL
+         HuqA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796177373; x=1796782173;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ElEM7chwsEa5q0EC4j3jfejaW7yhBlWpBXfVm5YbK88=;
-        b=ZSauW9izh0gxXGw5sk/Y6Ci6nc+yfmvvWQuvAfqT5NjNwG8ZHz7VvqSNcWYLL32Cd4
-         hGjdux98tuJXv06i2IeLBKfkKXkI4AyMeIgakOO93qAY2WcobH3ZHNLeAAD9ilz3NAZd
-         g82cJzhfzeDL6izF/NUpMLVD22L4DdthwEfgbarTeiUpHJpQ3fmtawwG/YJgSXbxx8Xq
-         TRwxn6ue1V4f2gycQ/zAZ8b6ud0MTd3moxm3U6S77KG2NDBO1nPtghEs2AkoBHNnkvPq
-         kFMCxMdmM7dpC2PZTcZkoatnZMY/9/3qjYqMEey6DY+bpTCCEX+/anlPLixA6aLftgwp
-         Tv+g==
-X-Forwarded-Encrypted: i=1; AL+hErFw5zgkR4gGcMgj0WZdzY94tNR/kLFWsQA0b08yEddRXP63sLqkdQQ+6Hs6uViYyXBgobxBOEh4wWsi3JI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+37yNLXOJsWTpA5mpdqtJpfdlL7KQt5PDSgxn2mm1VSOlSY3Sb
-	Ui6nIw8agLy+wBWyWVMPjADIQ7XgqGGfLyAroXAvPzyIu/AvsuTXE8g8R8FUEmoQCg==
-X-Gm-Gg: AZFdTZcxDNV5Jq0q6eWBDZW10DQZeQtWPGZPGsZNHFRYF9KvQbWPUqWM8Z6vi8Gk038
-	aa3pKibRuv0kdMu8+fPA6Cjs/mLFotzkejo9SdxoyglQagMrFBZ3JMlKHbTHBpa3WNm0IITTfx0
-	JYIvXAPjzD/AHGshlWlSmQPrfIa1Ao7zeqsK0d5oHUXlc+7PB4XMogszRJRsz8ntwf+iegSonTe
-	ea+RRU0l2zpFd7kUGhEmZkn76yC28RLGj8ULiGzFTVu2F75vZyHC37BiDRv+niRsKfeYWTKzi69
-	YwAOV1CsWfi0x7jAUIkWfKcs3rqtbDr38vj9j1ZhdsTX4ItRmQqIGsnwIG96cyK2i0U64YGiY/m
-	9L6iXs4WwG2lo4BA2SMD6XSO+o8tbx/CRfWKDMNemShWWniHIQ56eP2i0CtYTALXKRTsxqUgV6g
-	fpUaCN7BPd/LyVHHm5A6cV5JXvsvDy7vqn0MHiBO2/bvbwROPPs6d5f2Af53U3GxSSoVCs/9dSh
-	IChC/Pt7TlpG7hx/7fPpvKKhNUCg5Hxw/fbHeN91LiH3YFGlc8P5pF7vrQ0GHFJMV0vZAtFpDqW
-	XT+9eTcsf3JEVTu5FMJTdipQgxqdWBShn2O4XrS+6bZGE/WYf18/4Qws5y4yD1IkrVc=
-X-Received: by 2002:a05:6a00:4405:b0:880:e4a7:b1aa with SMTP id d2e1a72fcca58-8c87daf2130mr38743970b3a.55.1796177373501;
-        Tue, 01 Dec 2026 18:09:33 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:8ebb:4c5:27ad:b8d0])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87343f726sm21603764b3a.36.2026.12.01.18.09.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 18:09:33 -0800 (PST)
-Date: Wed, 2 Dec 2026 11:09:24 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Chris Wiseman <chriswiseman@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Minchan Kim <minchan@kernel.org>, Sergey Senozhatsky <senozhatsky@chromium.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Barry Song <baohua@kernel.org>, 
-	Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
-Message-ID: <aw99Yd_HQpv42lbT@google.com>
-References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+        d=1e100.net; s=20260707; t=1796177483; x=1796782283;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eaLrtAVoEdhx1KkO+saOfNlbgYPvpveU/C2lV7jFIfo=;
+        b=c1MbdP/Je2bUOVxH0kN+ET9FpuH4FUp8IkiGnr2UasPcXPGOCr8597XmUVi1l2PxqC
+         tEArgxhNEjw2vh3o5IwvPY1m/ZbVAty1YhBWDtyKBvSlBUOof9by4yVmiItDTQW8dRLE
+         BfZNrsoRCoupGKpZsCxqK8cgKEpXGXNSHU6iWAp0FIGQHwluksz8N1+VlXQpgRp/xqYN
+         ZfYPWivNDwfdgy2UkAyZ5BkWA9FD5OfW8ZnPl7fM8zpBA2eEdkr2SWrBOuK5fDbl57P8
+         ZvzWdKkCGybBVfEuFLRprEfNAjl9Gtadd5Ne+oR0EIjghNM51R37S5fdvUZdbvighfEW
+         NLdw==
+X-Forwarded-Encrypted: i=1; AL+hErG9HL44OhxLrRM2/eDcPU6DAtCSb/KcJuUBbNogBchLJSMVr/dQiPLSilO1kEMSUvG/24kPqSkOtvZzwBY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8fmEzDnoLHS+DlMOq/qAuFsLEEp7lWUlSbqAjEo7C3mx7mDKCC
+	S/2q6DqJ4xaX7uoOu2rn4WrH9na45jE4+OtVCH5vTuTusk6kFnc5xHqjhlGIYw==
+X-Gm-Gg: AZFdTZeZpQfjcIZZPAtaHLgco0K8Zu5sHQhO+Mr/zwr7NMI+sfPuIkDSwBTnijbGHv4
+	IQMrydrNcw0INri8cRkiMjDBkM/ReT5gch+X4zl5tlv95a9q3Os0nGIFu634gsNVRGBsYhk0s5J
+	H4i7ogm8PvIcDr4ha3D/iuZToGzGz8QXKlEw2tAbWsQtY2zr+M0d8cr2bi1qedPmwnM/apGnesY
+	wwRB/DQ7Dbir7mKtDMHMVzHwLTtwepEiQ92CGmER6+WmMAEz1bGs6VYOcUWYjZuUJ8Z73r+6m6W
+	94EYofWXziyFs/XYBfokPDlkxfr5nx92yMVN6glBaUTpn4x1ssNMcSmj1EsKw32D5gbaUdDxx0h
+	dS4CCNnsPueW7mZWmX754qoFLlpn5Nk2sk1l/HWQQpwOlO1vl5dJInzFwxAlz0hWT/AYS2JkYiE
+	ysGQx3dYN/vcz7N7SLpn/mqE+BUmta6CxSqa1rm3Gv3fPYq4nyEkIIORiEjjIJmU06yKK9nMFuU
+	8H35IUvabXB+UfurRZp9ciJbyBDl0wHmK/TWTCWkMI14iuVkXlyb0j+IZnNDGNyOxXdoVQAju+Y
+	2uBJegbhWcW9ZClCkhrfsv+q726VNEd3dXdgp84r5QtDz4ZmsQIL5DGgQkeflKUEI/KhHDj3etd
+	gDzxjowNl//cSt2C8qXlteB+anhF3PQX1moqS02fKBHB9i/uI5dbZpuOBTWcvA37u6vXMmwTodh
+	3d9pC+S7KinBfWn2cNrqfDHu7M4nmkdPIq+XxXcJNdmcQJ7wuTdefL+A==
+X-Received: by 2002:a05:600c:1d0a:b0:4bb:840c:72f2 with SMTP id 5b1f17b1804b1-4bb889323a1mr754774655e9.25.1796177482787;
+        Tue, 01 Dec 2026 18:11:22 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm748115915e9.1.2026.12.01.18.11.21
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 18:11:22 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Gabriele Monaco <gmonaco@redhat.com>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Nam Cao <namcao@linutronix.de>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] rv: opid: Allow self-wakeups with interrupts enabled
+Date: Wed,  2 Dec 2026 03:11:08 +0100
+Message-Id: <20261202021108.32564-1-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,65 +107,196 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
+Content-Transfer-Encoding: 8bit
 
-On (26/12/01 15:02), Chris Wiseman wrote:
-> zsmalloc registers a shrinker to run automatic pool compaction under
-> memory pressure.  Because zs_shrinker_scan() calls zs_compact(), it
-> ignores sc->nr_to_scan and compacts every size class, taking
-> write_lock(&pool->lock) and per-class locks (dropping them only when a
-> destination zspage fills or pool->lock is contended).  During active
-> memory pressure, swap-out allocates concurrently from the same size
-> classes, so physical pages freed by mid-swap compaction are immediately
-> reallocated.  Incoming swap-out refills free slots on its own, while
-> shrinker compaction contends with page faults and swap-out.
-> 
-> In the RFC discussion, Xueyuan Chen reported compaction stalls up to
-> 269.68 ms (p95 38.86 ms) on a 12 GB Android device.  Testing on ARM64
-> QEMU shows that removing the shrinker eliminates mid-swap compaction
-> churn without increasing active pool memory usage for either zram or
-> zswap, and cuts zswap page-fault latency under active swap-out:
-> 
-> ARM64 QEMU (Linux 7.3.0+, zram0, 16 boots per config, ~240 MB swap-out):
-> 
->                                        Before      After
->   Pages compacted mid-swap              2,218          0
->   zram mem_used_total (mid-swap)     121.0 MB   120.9 MB
->   zram mem_used_total (post-compact) 111.2 MB   110.9 MB
-> 
-> ARM64 QEMU (Linux 7.3.0+, 4 vCPUs, zswap lz4):
-> 
->                                        Before      After
->   Active swap-out pool size           95.9 MB    95.1 MB
->   Active swap-out p50 fault          3,262 us   2,414 us (-26%)
->   After swap-out stops (holes held)   44.2 MB    65.1 MB (+20.9 MB)
-> 
-> For zram, userspace can still trigger compaction explicitly via
-> /sys/block/zram<id>/compact (zs_compact()), and mm_stat's
-> pages_compacted now reflects manual compaction only.  For zswap, the
-> shrinker only reduced pool size after new swap-outs stopped; as
-> discussed on the RFC thread, reclaim-time compaction hurts active fault
-> latency without reducing active pool size, and any proactive compaction
-> interface for zswap can be evaluated separately.
-> 
-> Remove the zsmalloc shrinker callbacks, registration, and header
-> include.  Because zs_register_shrinker() was the only remaining reader
-> of pool->name (zs_pool_stat_create() passes the name parameter directly
-> to debugfs), also remove pool->name and its kstrdup()/kfree()
-> allocation.
-> 
-> On arm64 defconfig (4K pages, Clang), this shrinks struct zs_pool from
-> 2128 bytes (34 cachelines) to 2112 bytes (33 cachelines) via pahole and
-> reduces mm/zsmalloc.o object size (scripts/bloat-o-meter):
-> 
->   arm64 defconfig (Clang):   30684 -> 30127 bytes (-557 bytes, -1.82%)
->   x86_64 minimal (GCC):      12584 -> 12169 bytes (-415 bytes, -3.30%)
-> 
-> Link: https://lore.kernel.org/cover.1786003779.git.xueyuan.chen@vivo.com
-> Suggested-by: Sergey Senozhatsky <senozhatsky@chromium.org>
-> Suggested-by: Yosry Ahmed <yosry@kernel.org>
-> Signed-off-by: Chris Wiseman <chriswiseman@google.com>
+On non-PREEMPT_RT kernels without threadirqs, the opid monitor reports
+a false positive when a task wakes itself from an inline softirq:
 
-Acked-by: Sergey Senozhatsky <senozhatsky@chromium.org>
+  rv: monitor opid does not allow event sched_waking on state any with env irq_off=0,preempt_off=1
+
+For example, schedule_timeout() arms a non-TIMER_IRQSAFE timer for
+current and calls schedule(). If the timer expires inline on IRQ exit
+before the task switches out, expire_timers() enables interrupts and
+calls process_timeout() -> wake_up_process(current). The p == current
+fast path in try_to_wake_up() skips pi_lock and only disables
+preemption, so trace_sched_waking() runs with interrupts enabled.
+
+Commit 2b406fdb3338 ("rv: Convert the opid monitor to a hybrid
+automaton") enabled opid by default on non-PREEMPT_RT kernels but kept
+the irq_off == 1 guard for all wakeups.
+
+Split self-wakeups into a separate sched_waking_current event that only
+requires preemption to be disabled, leaving the existing guards for
+other wakeups and sched_need_resched unchanged. Update the model,
+documentation, and KUnit test.
+
+Fixes: 2b406fdb3338 ("rv: Convert the opid monitor to a hybrid automaton")
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+---
+Tested on x86_64 v7.4-rc3 with an AF_UNIX SO_RCVTIMEO workload (6/6
+unpatched vs 0/6 patched, 0/3 with threadirqs) and rv_test_opid on
+non-RT and PREEMPT_RT. Accepted IRQs-enabled sched_waking_current
+events were observed in the trace on patched runs.
+
+Restricting opid back to PREEMPT_RT would be an alternative, though the
+p == current fast path does not require IRQs disabled regardless.
+
+Assisted by an LLM.
+
+ Documentation/trace/rv/monitor_sched.rst   | 11 +++++--
+ kernel/trace/rv/monitors/opid/opid.c       | 11 ++++++-
+ kernel/trace/rv/monitors/opid/opid.h       |  4 ++-
+ kernel/trace/rv/monitors/opid/opid_kunit.c | 37 ++++++++++++++++++++++
+ tools/verification/models/sched/opid.dot   |  2 +-
+ 5 files changed, 59 insertions(+), 6 deletions(-)
+
+diff --git a/Documentation/trace/rv/monitor_sched.rst b/Documentation/trace/rv/monitor_sched.rst
+index d3ba7ed..aa50efa 100644
+--- a/Documentation/trace/rv/monitor_sched.rst
++++ b/Documentation/trace/rv/monitor_sched.rst
+@@ -344,9 +344,13 @@ can be triggered also by preemption, but cannot occur after the task got to
+ Monitor opid
+ ------------
+ 
+-The operations with preemption and irq disabled (opid) monitor ensures
+-operations like ``wakeup`` and ``need_resched`` occur with interrupts and
+-preemption disabled.
++The operations with preemption and irq disabled (opid) monitor checks
++the interrupt and preemption state during ``wakeup`` and ``need_resched``
++operations.
++Wakeups of tasks other than ``current`` require both interrupts and
++preemption to be disabled. Self-wakeups do not take ``pi_lock`` and only
++require preemption to be disabled, for instance when a timer expires in a
++softirq running on interrupt exit. This is the ``sched_waking_current`` event.
+ ``need_resched`` can be set by some RCU internals functions, in which case it
+ doesn't match a task wakeup and might occur with only interrupts disabled.
+ The interrupt and preemption status are validated by the hybrid automaton
+@@ -357,6 +361,7 @@ constraints when processing the events::
+    v
+  #=========#   sched_need_resched;irq_off == 1
+  H         H   sched_waking;irq_off == 1 && preempt_off == 1
++ H         H   sched_waking_current;preempt_off == 1
+  H   any   H ------------------------------------------------+
+  H         H                                                 |
+  H         H <-----------------------------------------------+
+diff --git a/kernel/trace/rv/monitors/opid/opid.c b/kernel/trace/rv/monitors/opid/opid.c
+index 9ae619f..cd450eb 100644
+--- a/kernel/trace/rv/monitors/opid/opid.c
++++ b/kernel/trace/rv/monitors/opid/opid.c
+@@ -40,6 +40,8 @@ static inline bool ha_verify_guards(struct ha_monitor *ha_mon,
+ 	else if (curr_state == any_opid && event == sched_waking_opid)
+ 		res = ha_get_env(ha_mon, irq_off_opid, time_ns) == 1ull &&
+ 		      ha_get_env(ha_mon, preempt_off_opid, time_ns) == 1ull;
++	else if (curr_state == any_opid && event == sched_waking_current_opid)
++		res = ha_get_env(ha_mon, preempt_off_opid, time_ns) == 1ull;
+ 	return res;
+ }
+ 
+@@ -60,7 +62,14 @@ static void handle_sched_need_resched(void *data, struct task_struct *tsk, int c
+ 
+ static void handle_sched_waking(void *data, struct task_struct *p)
+ {
+-	da_handle_start_run_event(sched_waking_opid);
++	/*
++	 * try_to_wake_up() wakes current without taking pi_lock, so interrupts
++	 * can be enabled, e.g. when a timer expires in a softirq on irq exit.
++	 */
++	if (p == current)
++		da_handle_start_run_event(sched_waking_current_opid);
++	else
++		da_handle_start_run_event(sched_waking_opid);
+ }
+ 
+ static int enable_opid(void)
+diff --git a/kernel/trace/rv/monitors/opid/opid.h b/kernel/trace/rv/monitors/opid/opid.h
+index fb0aa4c..b8e9704 100644
+--- a/kernel/trace/rv/monitors/opid/opid.h
++++ b/kernel/trace/rv/monitors/opid/opid.h
+@@ -17,6 +17,7 @@ enum states_opid {
+ enum events_opid {
+ 	sched_need_resched_opid,
+ 	sched_waking_opid,
++	sched_waking_current_opid,
+ 	event_max_opid,
+ };
+ 
+@@ -45,13 +46,14 @@ static const struct automaton_opid automaton_opid = {
+ 	.event_names = {
+ 		"sched_need_resched",
+ 		"sched_waking",
++		"sched_waking_current",
+ 	},
+ 	.env_names = {
+ 		"irq_off",
+ 		"preempt_off",
+ 	},
+ 	.function = {
+-		{           any_opid,           any_opid },
++		{           any_opid,           any_opid,           any_opid },
+ 	},
+ 	.initial_state = any_opid,
+ 	.final_states = { 1 },
+diff --git a/kernel/trace/rv/monitors/opid/opid_kunit.c b/kernel/trace/rv/monitors/opid/opid_kunit.c
+index 3cb087a..dcaea97 100644
+--- a/kernel/trace/rv/monitors/opid/opid_kunit.c
++++ b/kernel/trace/rv/monitors/opid/opid_kunit.c
+@@ -21,6 +21,43 @@ static void rv_test_opid(struct kunit *test)
+ 	RV_KUNIT_EXPECT_REACTION_HERE(test, ctx)
+ 		rv_opid_ops.handle_sched_waking(NULL, NULL);
+ 
++	/* Wakeup of another task with only preemption disabled */
++	RV_KUNIT_EXPECT_REACTION_HERE(test, ctx) {
++		scoped_guard(preempt)
++			rv_opid_ops.handle_sched_waking(NULL, NULL);
++	}
++
++	/* Preemption is only checked with CONFIG_PREEMPTION */
++	if (IS_ENABLED(CONFIG_PREEMPTION)) {
++		/* Wakeup of another task with only interrupts disabled */
++		RV_KUNIT_EXPECT_REACTION_HERE(test, ctx) {
++			scoped_guard(irq)
++				rv_opid_ops.handle_sched_waking(NULL, NULL);
++		}
++
++		/* Wakeup of current with only interrupts disabled */
++		RV_KUNIT_EXPECT_REACTION_HERE(test, ctx) {
++			scoped_guard(irq)
++				rv_opid_ops.handle_sched_waking(NULL, current);
++		}
++
++		/* Wakeup of current with preemption and interrupts enabled */
++		RV_KUNIT_EXPECT_REACTION_HERE(test, ctx)
++			rv_opid_ops.handle_sched_waking(NULL, current);
++	}
++
++	/* Wakeup of current with only preemption disabled */
++	scoped_guard(preempt)
++		rv_opid_ops.handle_sched_waking(NULL, current);
++	RV_KUNIT_EXPECT_NO_REACTION(test, ctx);
++
++	/* Wakeup of current with preemption and interrupts disabled */
++	scoped_guard(preempt) {
++		scoped_guard(irq)
++			rv_opid_ops.handle_sched_waking(NULL, current);
++	}
++	RV_KUNIT_EXPECT_NO_REACTION(test, ctx);
++
+ 	/* Need resched with interrupts enabled */
+ 	RV_KUNIT_EXPECT_REACTION_HERE(test, ctx) {
+ 		scoped_guard(preempt)
+diff --git a/tools/verification/models/sched/opid.dot b/tools/verification/models/sched/opid.dot
+index 511051f..35fbd6c 100644
+--- a/tools/verification/models/sched/opid.dot
++++ b/tools/verification/models/sched/opid.dot
+@@ -5,7 +5,7 @@ digraph state_automaton {
+ 	{node [shape = doublecircle] "any"};
+ 	"__init_any" -> "any";
+ 	"any" [label = "any", color = green3];
+-	"any" -> "any" [ label = "sched_need_resched;irq_off == 1\nsched_waking;irq_off == 1 && preempt_off == 1" ];
++	"any" -> "any" [ label = "sched_need_resched;irq_off == 1\nsched_waking;irq_off == 1 && preempt_off == 1\nsched_waking_current;preempt_off == 1" ];
+ 	{ rank = min ;
+ 		"__init_any";
+ 		"any";
+-- 
+2.39.5 (Apple Git-154)
+
