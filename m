@@ -1,114 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.40
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796225354;
-	b=z+Re8FzmgEH6lfQYUBtQkMNYYfZA0281UbVoB6I06Yo5yLQ1PX4o0fwIK+el0VO5GCnl
-	 CMbeIeV3VW6PZnaSLYiCDNGo3K4PgP5ZEED/3hce1ljFif/1gsmmKCdb9rXJezNr/n08L
-	 3NHDAc0avjNUrmoPoO0ETEzJKVMwji+B2U/aV6++CGM9dbI9BOXiUtKa99YWmDEtw0qco
-	 M4NPw869A0diGps6COPcwdwjRZV1U24YZ0jp/IqWOin0GpljlxV4QBn1oqXldnJdFEEo/
-	 T0DokxWqoUXyjSbgSfSJ/rrt2lnsbvfxFzrQvmUU5Lujn598sJucIgbNJ8RCSy115zw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225354;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Subject:From:To:CC:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=a+7IQvAMQiv1Vgv5CsvXGHIwpcuHty5iqXsTQ6SVMt4=;
-	b=zvHgE5BSnKPBPibJ0fcAFdaKGssuUR0rzHoILo8bDxSVUrC52Xog5ziXh6RKSSk4wCrl
-	 D3VEf2TGF9BWOafnT1EzydP4jFItJ0VUABLQvfus8R7+KoISExY/wjUSxRdl5SU27CoAU
-	 dE2PVQMyAipdYRHYDHNdZPUHgQShFK6ali0rZQOpWvxbwklycRT0LzyLMUgbBRuGoLNwF
-	 jOAGcS+puxRjZEB8PYBLuzTmc+HiAgS+nk49WWlHbDb+0gxpmLl0JrmLTVFuex45JVjKh
-	 L25OnWelO4sEpPsydmxmyC/bCGbXr2yrWzOlCJpRCoI6fLCn/vHpIP0kHQrmriwS0wA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=MqX4r3Ak;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.66.40
-Received: from DUZPR83CU001.outbound.protection.outlook.com (mail-northeuropeazon11012040.outbound.protection.outlook.com [52.101.66.40])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796225379;
+	b=YFAgjXly6CRJlfSAZ2qA65P5xyI8yqs5Hau4xRcB706mHwKnl4/BlwBF+5lnSe4mYvcY
+	 shTnyp+TiuWQMpWjR0kS+21Vd9XH6pvyDajMVnUwOJ7luGUp1xJR1fOrxrtLcYKVubw6n
+	 MkzZXKKuNrknSdI1H+EHTox1ZjJ9IiSQQXbQhQ41WF2PpliUPlNFdjjnZuMYQBaODXClL
+	 f0LktvPebzX3pJadd+qzzf7VnB5jthnPk4IZS2Gh2p3hJZutiLNJJKSGLsh3vcwP81GoA
+	 HiWHBD7xwqjgQ3hcW2beR8p06JWjmfDKq7q67K10YpRseAez1BFgOquXMfw1jLM0jyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225379;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
+	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
+	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=t84FYZRLVzNNTWwqJ316YJzIl7T5J/81IkEl9TC5FCI=;
+	b=EDrM6hXoDw44oPg2uezoVUed/JXb7DweDSCs0eHdJ0qCr/lcSB4jWIcTGRqqAg3MFv+W
+	 7VVb7UYygGlAqO4XL/Yhwz6g8Y5xWL8OII4vnG9W4EXzN6mZhzc8Kj2V8aT+AZTqyaV0e
+	 JaIXuCLlP9S/q0rdkZAO23jgO0W9MdZ4uP3GkLXfRwPLXAtbmj3Tqzu7+rmeJ5ehngDle
+	 PSgNNFGNxxkGB0nJbczGVxzEkftSSL9bKcPLp3B8hjBOhFx1/BlpAy1KM07h3zbmyvD+r
+	 Us3nFoi2bPm5Z4MF0Iz/BIOdomgd2FbMU5kxgJZlz4EActqSBm5Wh1lWGJ9lX4TiQUg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=wwfNDNVK;
+	arc=none smtp.remote-ip=160.30.148.34
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 456EF606A32A;
-	Wed,  2 Dec 2026 15:29:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 456EF606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24802606A31A;
+	Wed,  2 Dec 2026 15:29:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24802606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=MqX4r3Ak
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tb3W8TmsTo9yTliN70SNkuB3WpgibRYLF+Trf++ckWP/Wrk40KxGh6A85dkF+h/Kn55BHUD36HrX75rJGLBI5dx9lMvu5uX0Jod3k1r65JbHIWGwzlF9bP+bveV3VcPjU16/cULMYDURDcB19l0Mr+uQLCXrnFtPSt+rXb/UJ/gGoAu9ddtMKP9N49ItHK7kWFD8GlBi+xmDgIH4dHgzAlarScvpUiMdo4xN3IsfR67zdzo9KaIb0dKTSWXFd/EL240NeojVT+7R6uWC6NYr+Qc48d5FQch7ed92VUCvIUy63bhBM7EjSbeOUbJE11jLxmllNz0vhyP6Q0Yv6hg6Og==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=a+7IQvAMQiv1Vgv5CsvXGHIwpcuHty5iqXsTQ6SVMt4=;
- b=SEI86jGcOZiXbGAfmz55erFfd936wqAAKlRu5qEbIHOQ4ElVlrtxcnSSkOlxv3DTNoiu0uFzUyDcTpI5g0pxMjBPXsJqRXF9aFMD9TyiHUGaFYOKNVK7Ek6umob/slm70s5wi2gdcP/eLEHUHVz7lfC/0V6AJNwRfpdM5h0/7XlZ3ns/KDsVSa+rFR40CeWvLaZr68+PHwftYq2Bq0KPdxeX/GQt3yrg2CGWWOhRjmk9FnXTFZR/hWXTHB7TJsbpmV9JZ4A+4L05ZMhGaR9mkgcAYfp2k0Ye1obExAMe5Hc5TzOZeYgnAlHNvjv17yUtGAUEftTTrcFivTVnuqOrEQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.59) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=a+7IQvAMQiv1Vgv5CsvXGHIwpcuHty5iqXsTQ6SVMt4=;
- b=MqX4r3Akuj4Qmjd4Q+mqR1jBRLFW2tXTfLrhmOhfcCOdbPW+Rgxh6242BH43wdfY9/nkFn0jn3lpUDOXw72wbO6RiCJD119kL8cCwvSjUqOqTIcH3WQw/gbWLqb8HIr+rpsW4aN3ajYAldCBMRHxPJ5MGqkALTgXVlkTEZLNqUWWrzVuekZl+uZjkR0Nm+g9wEJL7H29uRk4H4u28ZoJ/hR14hIUcwrxOqvR654EMV710zd72QyBawXFla9ECfsHaWxOmHf+/YhmhRuKgWiAJ91dQ0GVAedn/r8gONKMCaklXwf7yzxJGSJG/sPcKytlv6WY+GRisK6OYjDaBeSRUA==
-Received: from DU2P250CA0009.EURP250.PROD.OUTLOOK.COM (2603:10a6:10:231::14)
- by DB9PR10MB7594.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:10:3d1::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:29:10 +0000
-Received: from MAD0EPF000008AC.eurprd04.prod.outlook.com
- (2603:10a6:10:231:cafe::26) by DU2P250CA0009.outlook.office365.com
- (2603:10a6:10:231::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.662.13 via Frontend Transport; Wed, 2
- Dec 2026 15:29:08 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.59) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.59 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.59; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.59) by
- MAD0EPF000008AC.mail.protection.outlook.com (10.167.241.185) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 15:29:07 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpo365.st.com
- (10.250.44.71) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 16:30:00 +0100
-Received: from [192.168.8.15] (10.48.87.124) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 2 Dec
- 2026 16:28:53 +0100
-Message-ID: <9540e09856b48bfbaceee190736eb1308adab88e.camel@foss.st.com>
-Subject: Re: [PATCH 11/12] pinctrl: stm32: Protect irqmux restore with
- hwspinlock during resume
-From: Antonio Borneo <antonio.borneo@foss.st.com>
-To: Lee Jones <lee@kernel.org>, Linus Walleij <linusw@kernel.org>, "Maxime
- Coquelin" <mcoquelin.stm32@gmail.com>, Alexandre Torgue
-	<alexandre.torgue@foss.st.com>, Ju Nan <junan76@163.com>,
-	<linux-gpio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-CC: <stable@vger.kernel.org>
-Date: Wed, 2 Dec 2026 16:28:53 +0100
-In-Reply-To: <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
-References: <cover.1796203691.git.lee@kernel.org>
-	 <f5e091f326df21947e11a6c41b4f7544a461a16f.1796203691.git.lee@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: base64
-User-Agent: Evolution 3.48.4 
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=wwfNDNVK
+Received: from mse-fl2.zte.com.cn (unknown [10.5.228.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jfhWh1zrLz4yjjC;
+	Wed, 02 Dec 2026 23:29:36 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1796225376;
+	bh=hvcViuSAaXleZeMrI+Rfsm7e12aQqqTUcR8gf/S7/+c=;
+	h=In-Reply-To:References:Date:From:To:Cc:Subject;
+	b=wwfNDNVKVwfLHBQJigvrepFCU0Q1Ra9I0MWsBflkK9rdlNKaGzpvRK2W0VQvfv5H7
+	 ur1GOOicAg4mFn8O/OV07DY2KoD1wlOXAS5dKCKWCsunzpRiZpzHKyTSSRSQYNQqml
+	 8RA0H4mODT4AVNN8x8FcIWIavQGy3m4yhpG6eg2rtKtC9j5vHutlHb/n06kYf9eGkx
+	 3KhqGes+D0D6qzE/Pp6b5+/MS0Kd7I2K1xP6vAKegNzWwxjeE3ybPetTs7A1lAbXUu
+	 ry9iGPCG5FcpJlUQ3Xg3dc267tjT5Tf+uAZKedYpcADbDmAZiKpILARjreDRPVme5b
+	 yClLMteayvW2Q==
+Received: from njy2app03.zte.com.cn ([10.40.13.14])
+	by mse-fl2.zte.com.cn with SMTP id 6B2FTRw4004936;
+	Wed, 2 Dec 2026 23:29:27 +0800 (+08)
+	(envelope-from han.junyang@zte.com.cn)
+Received: from mapi (njy2app04[null])
+	by mapi (Zmail) with MAPI id mid204;
+	Wed, 2 Dec 2026 23:29:30 +0800 (CST)
+X-Zmail-TransId: 2afc6b10395aa84-8ca43
+X-Mailer: Zmail v1.0
+Message-ID: <202612022329309814WmFpLPY9GoyrNLipyCEV@zte.com.cn>
+In-Reply-To: <20261202232355597yBiJHMO2VzCQQD_sJdWdV@zte.com.cn>
+References: 20261202232355597yBiJHMO2VzCQQD_sJdWdV@zte.com.cn
+Date: Wed, 2 Dec 2026 23:29:30 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,84 +72,264 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-ClientProxiedBy: ENXCAS1NODE2.st.com (10.75.128.138) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MAD0EPF000008AC:EE_|DB9PR10MB7594:EE_
-X-MS-Office365-Filtering-Correlation-Id: 13cb0a81-31dd-4c0e-8157-08df5089019c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|376014|36860700016|1800799024|4143699003|18002099003|22082099003|10067099003|11063799006|261022105027099003|56012099006|261022075727099003|261102123227099003|261026121527099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	CU38PkGGUS0hWRmrPoaDBUu1JVLhNwM7nP37L4T/MwOku03dtV+kpIQyIbEYV4yKw2ff0G/waw2tC2J/7dsxmaytWTR1bTGFB7AiZJQz5LxA+PNGbyj79A7QGobpRjEQRPtgJgagOOXdPv0GXB+sfZv/kpZTOQIdoeXLVxgxtF60dEZMo0u9GMvbKIVTRiyBgxAjPIvPaMCllFiLmh/lVrwRVLqoKUZhzZ3o5TzydH5SYZWjpMChAjbW59Votinnr0IXos7cWsUO+M0v8LhDiL7fUhTRhbc6dLAZm31vHDaH7ViyhLNG8dpIc+D7HGj14p7FOpunrpmLfO+etzDC837YlJnQTXLGs+S0TqMkhPLuQBemjAKCimBpthPPeE7jL8mU6uYg3mxdBNCiKeF7p8EP5ubvEbfmHVdPDSt55NKQJ8QQnib3aCy4+FCpF/K2Uadg2SsTf/7Vy+K4NLFTUY4HeRYhM4iGfLqvdUClqqmW37JnimTSJczrWHiq2groGjj3s31Dwf/CBVN71/DrxA0Ipfx4hseD3iGQ+EJtJLWYv+oB4BOLb4qJP/0i2VuxiAQfYWOjl42hVNugPEHGZl0a5aN2jI4AAfuPE//OCv9WEKMM528khGzdIYUi1bngpBq3gmB01wqs9qh3Ww9CDw==
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.59;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(36860700016)(1800799024)(4143699003)(18002099003)(22082099003)(10067099003)(11063799006)(261022105027099003)(56012099006)(261022075727099003)(261102123227099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	aowVdNDUkjE4vff+5zkFhfaIuIWZwy9EbqFAQCrG01XTF1JNEBYuw++3WH6RlRVVB47ylRz7YzA9XUcMMJXFF37ULET5SySS+5YijVVzXn9/yKGlGij9ajHmA8Knp7BcfxKZcEhjRmhrvypmZY3jH5UhAuuTmgngZbE8oHK/gm4Bc9zs8BeOUD+kL1ayQ4vHem2bydFAK9X2Gek3H0dg6Cw7Pp6cto55lj0G5icfWjSyfjLKCRfpaj0nl+OoVNP47w6udPnbHk83WOk7KVumB9AZ5KT4ZobQm16WrHQX/f8NkXkIN28HB6jRXI0DOXtHboUbw+ZoDZa4Kc7NFVVrzm/SOl8K7hvTrsHkCNx8nHvD7Ditu4OKeoez7iUGOsbUaIGvy7p3PtohU8qegLeb2rf8pD5YuRggXnKdiAxJH51KPFzOFSNm6OhMSzx6CKck
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:29:07.6487
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 13cb0a81-31dd-4c0e-8157-08df5089019c
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.59];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	MAD0EPF000008AC.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR10MB7594
+Mime-Version: 1.0
+From: <han.junyang@zte.com.cn>
+To: <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@google.com>,
+        <kuba@kernel.org>, <pabeni@redhat.com>, <horms@kernel.org>
+Cc: <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>,
+        <han.junyang@zte.com.cn>, <ran.ming@zte.com.cn>,
+        <han.chengfei@zte.com.cn>, <zhang.yanze@zte.com.cn>
+Subject: =?UTF-8?B?W1BBVENIIG5ldC1uZXh0IHY3IDIvMl0gZGluZ2hhaTogYWRkIGFzeW5jIGV2ZW50IHF1ZXVlIGZvciBmaXJtd2FyZQogbm90aWZpY2F0aW9ucw==?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl2.zte.com.cn 6B2FTRw4004936
+X-TLS: YES
+X-ENVELOPE-SENDER: han.junyang@zte.com.cn
+X-SOURCE-IP: 10.5.228.133 unknown Wed, 02 Dec 2026 23:29:36 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B103960.000/4jfhWh1zrLz4yjjC
 
-T24gV2VkLCAyMDI2LTEyLTAyIGF0IDA5OjMwICswMDAwLCBMZWUgSm9uZXMgd3JvdGU6Cj4gRm91
-ciBJUlEgbGluZXMgc2hhcmUgZWFjaCAzMi1iaXQgRVhUSSBtdXggcmVnaXN0ZXIgaW4gU1lTQ0ZH
-LCBhbmQgb24KPiBoZXRlcm9nZW5lb3VzIG11bHRpLWNvcmUgU29DcyAoc3VjaCBhcyBTVE0zMk1Q
-MSkgdGhvc2UgcmVnaXN0ZXJzIGFyZQo+IHNoYXJlZCB3aXRoIGEgcmVtb3RlIGNvcHJvY2Vzc29y
-LsKgIFdoaWxlIHN0bTMyX2dwaW9fZG9tYWluX2FsbG9jKCkKPiBzZXJpYWxpc2VzIHJlZ21hcF9m
-aWVsZF93cml0ZShwY3RsLT5pcnFtdXhbLi4uXSkgd2l0aCBib3RoCj4gcGN0bC0+aXJxbXV4X2xv
-Y2sgYW5kIHBjdGwtPmh3bG9jaywgc3RtMzJfcGluY3RybF9yZXN0b3JlX2dwaW9fcmVncygpCj4g
-dXBkYXRlcyBwY3RsLT5pcnFtdXhbb2Zmc2V0XSBkdXJpbmcgcmVzdW1lIHdpdGhvdXQgYWNxdWly
-aW5nIGVpdGhlcgo+IGxvY2ssIHJpc2tpbmcgYSByZWFkLW1vZGlmeS13cml0ZSByYWNlIHdpdGgg
-dGhlIGNvcHJvY2Vzc29yLgo+IAo+IEFjcXVpcmUgcGN0bC0+aXJxbXV4X2xvY2sgYW5kIHBjdGwt
-Pmh3bG9jayBhcm91bmQgdGhlIGlycW11eCByZWdpc3Rlcgo+IHJlc3RvcmUgaW4gc3RtMzJfcGlu
-Y3RybF9yZXN0b3JlX2dwaW9fcmVncygpLgo+IAo+IEZpeGVzOiBlMmYzY2YxOGMzZTIgKCJwaW5j
-dHJsOiBzdG0zMjogYWRkIHN1c3BlbmQvcmVzdW1lIG1hbmFnZW1lbnQiKQo+IENsb3NlczogaHR0
-cHM6Ly9zYXNoaWtvLmRldi8jL2J1Zy9saW51eC1mNDI4YTI1ZS0zNDJkLTRlODEtYmRiYS0wOTQ4
-Y2ZmNmMyMmQKPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZwo+IFNpZ25lZC1vZmYtYnk6IExl
-ZSBKb25lcyA8bGVlQGtlcm5lbC5vcmc+Cj4gLS0tCj4gwqBkcml2ZXJzL3BpbmN0cmwvc3RtMzIv
-cGluY3RybC1zdG0zMi5jIHwgMjAgKysrKysrKysrKysrKysrKysrKy0KPiDCoDEgZmlsZSBjaGFu
-Z2VkLCAxOSBpbnNlcnRpb25zKCspLCAxIGRlbGV0aW9uKC0pCj4gCj4gZGlmZiAtLWdpdCBhL2Ry
-aXZlcnMvcGluY3RybC9zdG0zMi9waW5jdHJsLXN0bTMyLmMgYi9kcml2ZXJzL3BpbmN0cmwvc3Rt
-MzIvcGluY3RybC1zdG0zMi5jCj4gaW5kZXggMDFjOGE2NDZkOWEwLi44OTdkYTVmYWZhZjQgMTAw
-NjQ0Cj4gLS0tIGEvZHJpdmVycy9waW5jdHJsL3N0bTMyL3BpbmN0cmwtc3RtMzIuYwo+ICsrKyBi
-L2RyaXZlcnMvcGluY3RybC9zdG0zMi9waW5jdHJsLXN0bTMyLmMKPiBAQCAtMjA5NCw5ICsyMDk0
-LDI3IEBAIHN0YXRpYyBpbnQgX19tYXliZV91bnVzZWQgc3RtMzJfcGluY3RybF9yZXN0b3JlX2dw
-aW9fcmVncygKPiDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqByZXR1cm4gcmV0Owo+IMKgwqDCoMKgwqDCoMKgwqB9Cj4gwqAKPiAtwqDCoMKgwqDCoMKgwqBp
-ZiAocGluX2lzX2lycSkKPiArwqDCoMKgwqDCoMKgwqBpZiAocGluX2lzX2lycSkgewo+ICvCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqB1bnNpZ25lZCBsb25nIGZsYWdzOwo+ICsKPiArwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgc3Bpbl9sb2NrX2lycXNhdmUoJnBjdGwtPmlycW11
-eF9sb2NrLCBmbGFncyk7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGlmIChwY3Rs
-LT5od2xvY2spIHsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoHJldCA9IGh3c3Bpbl9sb2NrX3RpbWVvdXRfaW5fYXRvbWljKHBjdGwtPmh3bG9jaywKPiAr
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqAgSFdTUE5MQ0tfVElNRU9VVF9NUyk7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqBpZiAocmV0KSB7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-wqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgZGV2X2VycihwY3RsLT5kZXYsICJD
-YW4ndCBnZXQgaHdzcGlubG9ja1xuIik7Cj4gK8KgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgc3Bpbl91bmxvY2tfaXJxcmVzdG9yZSgm
-cGN0bC0+aXJxbXV4X2xvY2ssIGZsYWdzKTsKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqByZXR1cm4gcmV0Owo+ICvCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgfQo+ICvCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoMKgwqB9Cj4gKwo+IMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKg
-cmVnbWFwX2ZpZWxkX3dyaXRlKHBjdGwtPmlycW11eFtvZmZzZXRdLCBiYW5rLT5iYW5rX2lvcG9y
-dF9ucik7Cj4gwqAKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgaWYgKHBjdGwtPmh3
-bG9jaykKPiArwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoMKgwqDCoGh3
-c3Bpbl91bmxvY2tfaW5fYXRvbWljKHBjdGwtPmh3bG9jayk7Cj4gK8KgwqDCoMKgwqDCoMKgwqDC
-oMKgwqDCoMKgwqDCoHNwaW5fdW5sb2NrX2lycXJlc3RvcmUoJnBjdGwtPmlycW11eF9sb2NrLCBm
-bGFncyk7Cj4gK8KgwqDCoMKgwqDCoMKgfQo+ICsKPiDCoMKgwqDCoMKgwqDCoMKgcmV0dXJuIDA7
-Cj4gwqB9Cj4gwqAKClJldmlld2VkLWJ5OiBBbnRvbmlvIEJvcm5lbyA8YW50b25pby5ib3JuZW9A
-Zm9zcy5zdC5jb20+CgpUaGFua3MsCkFudG9uaW8K
+From: Junyang Han <han.junyang@zte.com.cn>
 
+This adds an event queue table and one async event queue that receives
+firmware notifications from the RISC-V management core. The queue takes
+one MSI-X vector from the async pool, and the PF probe/remove paths
+create and tear it down.
+
+The interrupt handler reads the message header from the PF receive
+sub-channel of the BAR message area and dispatches the event_id over the
+per-event-type notifier chains. A header without the valid bit set does
+not carry a new message and is ignored; after a message has been
+dispatched the valid bit is cleared so that the firmware can post the
+next one.
+
+The BAR message channel handshake that tells the firmware which vectors
+to signal comes with the BAR message subsystem in a later series.
+
+Signed-off-by: Junyang Han <han.junyang@zte.com.cn>
+---
+ drivers/net/ethernet/zte/dinghai/zxdh_eq.c | 142 +++++++++++++++++++++
+ drivers/net/ethernet/zte/dinghai/zxdh_eq.h |  62 +++++++++
+ 2 files changed, 204 insertions(+)
+ create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.c
+ create mode 100644 drivers/net/ethernet/zte/dinghai/zxdh_eq.h
+
+diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_eq.c b/drivers/net/ethernet/zte/dinghai/zxdh_eq.c
+new file mode 100644
+index 000000000000..ff18b70b4aef
+--- /dev/null
++++ b/drivers/net/ethernet/zte/dinghai/zxdh_eq.c
+@@ -0,0 +1,142 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * ZTE DingHai Ethernet driver - event queue plumbing
++ * Copyright (c) 2022-2026, ZTE Corporation.
++ *
++ * Async event queues are the delivery path for firmware notifications:
++ * a queue owns one MSI-X vector of the async pool and fans interrupts
++ * out to the per-event-type notifier chains of the event queue table.
++ * The BAR message channel handshake that tells the firmware which
++ * vectors to signal comes with the BAR message subsystem in a later
++ * series; the PF side wired here is live as soon as that channel is
++ * enabled.
++ */
++
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/notifier.h>
++#include <linux/slab.h>
++
++#include "en_pf.h"
++#include "zxdh_eq.h"
++#include "zxdh_irq.h"
++
++/* PF side of the event queue table: one async EQ fed by the RISC-V
++ * management core.
++ */
++struct zxdh_pf_eq_table {
++	struct zxdh_eq_async riscv_eq;
++};
++
++static u32 zxdh_eq_hdr_get(struct zxdh_core_dev *zxdh_dev)
++{
++	struct zxdh_pf_dev *pf_dev = zxdh_dev->priv;
++
++	return ioread32(pf_dev->pci_ioremap_addr[0] + ZXDH_BAR_MSG_SUBCHAN_RECV);
++}
++
++/* Clear the valid bit so that the firmware can post the next message. */
++static void zxdh_eq_hdr_release(struct zxdh_core_dev *zxdh_dev)
++{
++	struct zxdh_pf_dev *pf_dev = zxdh_dev->priv;
++	void __iomem *subchan;
++	u32 hdr;
++
++	subchan = pf_dev->pci_ioremap_addr[0] + ZXDH_BAR_MSG_SUBCHAN_RECV;
++	hdr = ioread32(subchan);
++	hdr &= ~ZXDH_BAR_MSG_VALID;
++	iowrite32(hdr, subchan);
++}
++
++static enum zxdh_eq_event_type zxdh_eq_event_type_get(u16 event_id)
++{
++	if (event_id == ZXDH_MSG_MODULE_RISC_READY)
++		return ZXDH_EQ_EVENT_TYPE_RISCV_READY;
++
++	/* Only the RISC-V ready notification is dispatched in this
++	 * series; the remaining firmware events arrive with the BAR
++	 * message subsystem.
++	 */
++	return ZXDH_EQ_EVENT_TYPE_MAX;
++}
++
++static int zxdh_eq_async_riscv_int(struct notifier_block *nb,
++				   unsigned long action, void *data)
++{
++	struct zxdh_eq_async *eq = container_of(nb, struct zxdh_eq_async, irq_nb);
++	struct zxdh_core_dev *zxdh_dev = eq->priv;
++	enum zxdh_eq_event_type event_type;
++	u32 hdr;
++
++	hdr = zxdh_eq_hdr_get(zxdh_dev);
++	if (!(hdr & ZXDH_BAR_MSG_VALID))
++		return NOTIFY_DONE;
++
++	event_type = zxdh_eq_event_type_get(ZXDH_BAR_MSG_EVENT_ID(hdr));
++	if (event_type != ZXDH_EQ_EVENT_TYPE_MAX)
++		atomic_notifier_call_chain(&zxdh_dev->eq_table.nh[event_type],
++					   event_type, NULL);
++
++	zxdh_eq_hdr_release(zxdh_dev);
++
++	return NOTIFY_OK;
++}
++
++int zxdh_pf_eq_table_init(struct zxdh_core_dev *zxdh_dev)
++{
++	struct zxdh_eq_table *table = &zxdh_dev->eq_table;
++	struct zxdh_pf_eq_table *priv;
++	struct zxdh_eq_async *eq;
++	int err;
++	int i;
++
++	priv = kvzalloc_obj(*priv, GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++	table->priv = priv;
++
++	for (i = 0; i < ZXDH_EQ_EVENT_TYPE_MAX; i++)
++		ATOMIC_INIT_NOTIFIER_HEAD(&table->nh[i]);
++
++	eq = &priv->riscv_eq;
++	eq->priv = zxdh_dev;
++	eq->irq = zxdh_pf_async_irq_request(zxdh_dev);
++	if (IS_ERR(eq->irq)) {
++		err = PTR_ERR(eq->irq);
++		goto err_irq;
++	}
++
++	eq->irq_nb.notifier_call = zxdh_eq_async_riscv_int;
++	err = zxdh_irq_attach_nb(eq->irq, &eq->irq_nb);
++	if (err)
++		goto err_attach;
++
++	return 0;
++
++err_attach:
++	zxdh_irqs_release_vectors(&eq->irq, 1);
++err_irq:
++	eq->irq = NULL;
++	return err;
++}
++
++void zxdh_pf_eq_table_destroy(struct zxdh_core_dev *zxdh_dev)
++{
++	struct zxdh_pf_eq_table *pf_eq_table = zxdh_dev->eq_table.priv;
++	struct zxdh_eq_table *table = &zxdh_dev->eq_table;
++	struct zxdh_eq_async *eq;
++
++	if (!pf_eq_table)
++		return;
++
++	eq = &pf_eq_table->riscv_eq;
++
++	if (eq->irq) {
++		zxdh_irq_detach_nb(eq->irq, &eq->irq_nb);
++		zxdh_irqs_release_vectors(&eq->irq, 1);
++		eq->irq = NULL;
++	}
++
++	kvfree(table->priv);
++	table->priv = NULL;
++}
+diff --git a/drivers/net/ethernet/zte/dinghai/zxdh_eq.h b/drivers/net/ethernet/zte/dinghai/zxdh_eq.h
+new file mode 100644
+index 000000000000..c80c042877c3
+--- /dev/null
++++ b/drivers/net/ethernet/zte/dinghai/zxdh_eq.h
+@@ -0,0 +1,62 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++/*
++ * ZTE DingHai Ethernet driver - event queue abstraction
++ * Copyright (c) 2022-2026, ZTE Corporation.
++ */
++
++#ifndef __ZXDH_EQ_H__
++#define __ZXDH_EQ_H__
++
++#include <linux/bits.h>
++#include <linux/notifier.h>
++
++struct zxdh_core_dev;
++struct zxdh_irq;
++
++/* BAR message area: shared-memory mailbox between the driver and the
++ * firmware, split into sub-channels of 2048 bytes. Notifications from
++ * the RISC-V management core are posted to the PF receive sub-channel,
++ * one interval above the area base.
++ */
++#define ZXDH_BAR_MSG_OFFSET		0x2000
++#define ZXDH_BAR_MSG_SUBCHAN_INTERVAL	2048
++#define ZXDH_BAR_MSG_SUBCHAN_RECV	(ZXDH_BAR_MSG_OFFSET +	\
++					 ZXDH_BAR_MSG_SUBCHAN_INTERVAL)
++
++/* BAR message header: byte 0 carries the channel flags, the event_id
++ * sits at byte offset 2.
++ */
++#define ZXDH_BAR_MSG_VALID		BIT(0)
++#define ZXDH_BAR_MSG_EVENT_ID(hdr)	((hdr) >> 16)
++
++/* event_id of the "RISC-V core ready" firmware notification. */
++#define ZXDH_MSG_MODULE_RISC_READY	13
++
++/* Event types the upper layers can subscribe to over the per-type
++ * notifier chains of the event queue table. The full catalogue lives
++ * in the firmware; only the ones dispatched in this series are named.
++ */
++enum zxdh_eq_event_type {
++	ZXDH_EQ_EVENT_TYPE_RISCV_READY = 0,
++	ZXDH_EQ_EVENT_TYPE_MAX,
++};
++
++/* Asynchronous event queue delivering firmware notifications to the
++ * driver without a request/reply handshake.
++ */
++struct zxdh_eq_async {
++	struct zxdh_irq *irq;
++	struct notifier_block irq_nb;
++	void *priv;
++};
++
++struct zxdh_eq_table {
++	/* Notifier chains fanned out by event type. */
++	struct atomic_notifier_head nh[ZXDH_EQ_EVENT_TYPE_MAX];
++	void *priv;
++};
++
++int zxdh_pf_eq_table_init(struct zxdh_core_dev *zxdh_dev);
++void zxdh_pf_eq_table_destroy(struct zxdh_core_dev *zxdh_dev);
++
++#endif /* __ZXDH_EQ_H__ */
+-- 
+2.27.0
