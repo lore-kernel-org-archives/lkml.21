@@ -1,120 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214960;
-	b=3zdvaP4xTcChUcEJpirB2fxgsN1pO1r+0FG+EHTun4ZkIxSdwQvS4Jd+1ZQQ7Vef/+Gj
-	 /dRurF+GQx7PeQ9Spgq+rokzS2Tu9DQJ5ba8vSSkuRHpFWNT51bkHEpZEtHeqXkV4DYeG
-	 nLOQQmpjrVR9ZOKX40C/hIL06fOBD3yBTWP+NwVsc/OkWx2cdWzXPUG1o8waFjUgAOuYt
-	 Z3/KKSXNObKIM3CPnz9Lj+qofjs8idc3U6znF1lMLZZvGEjNL7tin74aNMz8m3naqtC8k
-	 GIBTGvRr4CbdHOs8OnCA3YTjomQyOty4qknYhvJqZUzSg05JjRWn0aKoqEKUMvcT0yQ==
+	t=1796214979;
+	b=mV+j3wmRBJajk0aWoheco6yI4zmy13nVe8hngsQa0uFTddzZYMTA6h83X4Ld0kOAlevK
+	 R+nm7ht1ORCpdFAiX5vMxV3b/FxSC8TKveHUbBC9vApb1S4Y2HaY3VSmimF1BNJFidKkd
+	 3eNmNGC2bIUgIqvUllOo3/dvwtpeVk/oHXPm1k2una5J3wgmDa/goD5+pWJlnbptEA7zc
+	 QJKxC0vhGjugwgWwoKoLKXQo957oJZ9qcVOSPRSYy2sLg7xCxTFMCX51d8eqyf6vbyyk3
+	 /Q3y3LxbbJoD9LR8XL3fshuBGwpwZeY7E04A0GzabyW1VY5k6tcmwZfaDavwcv6d7sA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214960;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214979;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
-	b=KMuKiEs/5Y40pItz3W9NFBxXWzXN/9NhRJLS0LfafJaENtXySOJFq0lKGdes4CWZ5Sgx
-	 6ijOJXtEM1GA0V/hQpJqIZS06b8yQMeRd4dLIbnBQlp84UpKgF2sHTvc4I3hTi1UVMm3k
-	 OEaC4sZGQC5vtVLx9WJ2O33NA9pDrCBDCq6zq52NIAXQDvC5veMsHkyCvnlggs/ZZxEPj
-	 bqkzz8k2YzhfjvkDx1Fpks4dIIwKD1b5q6AD4WzqshrVZC47jcgikHVIU++jTVCwGV63A
-	 tcUo2KBHs4cNvRMAFjq/LbOXmQYFWeBG9EDa+lnPxTMZEtA21boREXzfjtIRysJy4zg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1ojoijKTQ/SmFuu4oclOg7BJVv1JPFgS/j/FuFtvPqc=;
+	b=lQB36wxtkgozQk6efS1uNsq7OVFMEp8ol2F909jjPQeFboqQkxQaYHVxh51QQZI8FIpa
+	 piF3Hg8fjuNnd3Ck4/UA9jpJdToIZ7MMB3yy3yqbt3wSQYLSRU2KVR3LqBcMW4Ump80kj
+	 en/9bsLMwYQKiRx7v8+/d1ii0TSiOnVSAzbmMD+zbiygHyk8gtzTjHkOiUuonhTOrjoJn
+	 7rfNCERrlucYwlhYR/kxlZCowZqMtUUdEIqCvlau/Y7KPThXwv7bRXuMA7OAOjIGdQ223
+	 Lk9e7LtUG0zZDgDxkTRlVUbkYhaWSiWywWZ/6CZ16U7hj5+ICBDkicX+0c3PecoI80Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JD5PJfZ9;
-	arc=none smtp.remote-ip=209.85.128.43
-Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tPlQk7gi;
+	arc=none smtp.remote-ip=209.85.167.46
+Received: from mail-lf1-f46.google.com (mail-lf1-f46.google.com [209.85.167.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71336606A332
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 71336606A332
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53EE606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:36:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53EE606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JD5PJfZ9
-Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb72b44a97so112758555e9.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:36:00 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tPlQk7gi
+Received: by mail-lf1-f46.google.com with SMTP id 2adb3069b0e04-5c1479a959aso10467497e87.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:36:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796214959; x=1796819759; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
-        b=JD5PJfZ9KsZi0Sbl3P3u2HvkEz8/6YPoVS84ohEJYRuNbBWkqIanJizfQBW/Xlegxr
-         y5cPXD5DTL2/bGCu7mRyOTw6ukIuET0UCoV//AeSchcpOdTj/TpQYMDGkmGsQcwyxfoC
-         9MfKm9MeMXzE8gexvaXXgxW65aUTNXJoBSrJqqyP/0nEjY0i7/eU9FRTH2PMwZ9bzOiB
-         Pl5l4iROhoKtbU139HWoGpaXvRmOq2lMNeKPk/rhO7+uofHYoyMNo+bt4Ll40T5nSwsW
-         hHPV8rzupYmR58dU9mNB13cFuVBbv3IzDZsnr65dP63wqMPUDfcYqj6O+LcWUZ+KgjQ3
-         pyGw==
+        d=gmail.com; s=20260707; t=1796214977; x=1796819777; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1ojoijKTQ/SmFuu4oclOg7BJVv1JPFgS/j/FuFtvPqc=;
+        b=tPlQk7gi/tvXydRiAY+qf4MJsvYOqoEnYtuPWATSezYGhtE5bPxSquDJYgb44SOCgB
+         GgS3Z8cD05YFgETMQQ6DJ6Vv/MQm34hH8XogsMBSNqtut0i4crq4m0x34aLFx9k/t6IM
+         Gmdjebk1bfdjCV/FKhOh8m11gVFzwoQHwY4BEuYvXOs+r6OknTixDnK0KBAGJ3ssgAMs
+         +JX5eG+apecMQjzwBjhB/jSZrUhT4Pd7Ty2FF2BR3sOzmn0UUIXZFlMcaIP8bwhCG4/C
+         ZDHUsmQ/SwcahL2CVerr1DyDZQdsS47NP9IHPxLWYfaaP6YCvpaYo78SV0wDg/B38AR/
+         Z5UQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214959; x=1796819759;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JAAoCnj6KCiCYMUVzdJWn/PsJOwNM2Gu0Bh9e0423/c=;
-        b=qSapFzeFGDU20IDWfpkzSVidZcR0ir7o1znke5D7S18mlu+uIHvaf4F+l/wRLJz323
-         bT4VO6mEyay54HLq5Knq1PkC/9KOFb7QQYDNQged6OB7kza2U+2GKDCxh8ISri+HKoQd
-         9p0UcDlptaBZy0Z3eRNKk4azRorhJwJHekgF5Z6nhCTsfm0qDwBTTO9yGYT14/bOYBkd
-         FZVDi9kGXOj0mcGdauQ4bd5PlQ0+zMmSBKabFZq+eTJmTWN2KbD3hIxmtaCZBRfNuZCg
-         ctrFaJoFJKhRA5Fjm2bzHsAt8SsTzgAN8zGalqfjiFPM5nDtrzYX/PIemPezgZt/AzBf
-         sU3g==
-X-Forwarded-Encrypted: i=1; AL+hErGbdEftUYhoscen5UYeT0fSwcSTfavfC+xsS7sIAlx1u+pGhljnvxolf4Lw3rQYbywJ5LCJRPuCnD0aOWg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9O7gCNKf7CR5P6Yxmupze0w1B4qGMcK+y+8Mz0rZcMC7HcXF9c
-	9cI5O8sRRs+PZaXtKZes1NfUImDa3ExtbjQR+N7yH/53cyek5hHJED9f
-X-Gm-Gg: AZFdTZcYuYVfTq9Ymb00sZA8pox9RS6MEX7OAZV5Rtf8lmU2mzcGdaYVtEczPbl/UyO
-	yzUGV9oAc8IN++glfEM9mHkior8YwhWkwE//poGaZ76jjyueZ7cHFlRqL7nrUWntSSUBLq4zbiK
-	Y+02vVhBKKnGwynrnscctinuxCEqdBzCVZEBpYO1/IJMslaFHW/VVOKUo/xQK5qCPXm+8cS4Jp/
-	Qxg8nbcWz4i+38z/yvyei9j29ZNyrCSu5s/YQPABfmsartd8dANtrOGFkhslFWsU5o1oNqDIv8a
-	40DufA/28kWuFi/NcD5KpiLYlFCpMRv3+Q+loNU4mn/gAttdZckJNyQ4BWSpSHao8VAQ8wWq7+X
-	2e8L8pIl+9zAugvu4CIG1Vj364JNx1qUyHn/TfO3u/xMArYbZ9bnuf/p39hNlNjH+dHPTLreFz5
-	aRcynB8AXOSWxZhVtDexqqIi3mp+BIknsNhXSJQ7kKKqvtH74EEkn+Hscv3cNXXwc774uB6i2nL
-	HAGwWQZ7zFDWVEabn6c2VYq9lETe5YP1uywWMMPwx6ozsP3kjbZ0C5RfKVrqbLoayEO3lN4eimM
-	o5s+czvBEBWaXZzUgl8bxC4UQaV62PN2MhZlx95lHrI9JF9itBb6mYFcVHOZ1vW/
-X-Received: by 2002:a05:600d:6512:20b0:4bb:be79:27 with SMTP id 5b1f17b1804b1-4bbbe79013bmr188265085e9.29.1796214958765;
-        Wed, 02 Dec 2026 04:35:58 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb884b39b6sm1023496995e9.12.2026.12.02.04.35.57
+        d=1e100.net; s=20260707; t=1796214977; x=1796819777;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1ojoijKTQ/SmFuu4oclOg7BJVv1JPFgS/j/FuFtvPqc=;
+        b=1cmihyx7xqv7SV2uisKxBae9FH4ULPM9OZWGH9rXxGFnEFw50UWyOpqHpH9+zfC/4u
+         lFAmXpxWfWX17JbLNjIOm57gAoMf6GODvvJEkm+8wjxpnPIO/BO7qjXC6aemGi/Ihnxb
+         ZW78DxzsQhv+geuNC2HYnDT4E8Q7TqDKw0yOSwmxuu9EHqN36DQD+mjmD60HTvCC/UJi
+         FueG+a+zo3QYuDV/fBqAexZpXujoxvCgf5HOf9JkKKC6esxEnHPNZMOmXVpdOe3hsBFT
+         BPaiezayvcIYjkiw1HVdf/7plV8T6pckLZFWhY2Nj47C2UQS22pFWi4zVPigSDgE6NHF
+         Ptsg==
+X-Forwarded-Encrypted: i=1; AL+hErHihpAH1vXobKkafIWc4WW41+Ys//pLaASb7EPL8jGf0iG6YvgVRksfKOobv9eFDDClTal8Ko4ZA4YNOGw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z94AxlQkIDPteN+gwgXaKPOiPh0dhPyOs4ipcS/m499fVLOxWtN
+	Fjn5w+4HAACbVJ/iIYoBvwjYa0DBevNem9N+Rjc/j3yIvUhuGuWi0ACT
+X-Gm-Gg: AZFdTZdXnRauisHenYaRVAarNRuGfsC3r5dOYR487EGgLO27ItSHkSzS6Y6uxrawhw0
+	mMsBsrueSY4n65MK+XXHdLiknkldx2YD30D9ynJux5EEAwMf3LUcggwCZDRCgMzMYpFLbNRdwux
+	MSOxqR5luvGM2AM1/UdJ6OsGul3JaP5ei6g2F+WmBTqzFqtOJhg09dBzpiCf/UMAchNVKHjafJf
+	1DjhLVo+r8qYNe5cJtk6BncsUgb9KnPMZ1SWkVW8UiW4pJhVuCTazfM2nlFEeWzSHBkZeiSPvwx
+	uzbB7jQB97svA1eAuAYDxdbg22dK7tc3FLH3XhsHYUBI3Get/cax5h4sePhwYqz/aWXVObwMD/M
+	97LcLZt3esDauhnroNuTgVTZIsvogNP1TNobla5sknzWinJdwXThPh56UvrMdrAG+BLbBv2LnGC
+	XIEQwVrCxSJR4OywHlGu+/TeiUVSpekHKftMp4F3qli5Iw5/Ev6P4/mZohnDVO9dg4GZc/k6pwZ
+	tRuLf6LqBq/dObROsFBb1Qy04pTNUjzy/3m9tMAPSDGbxtQp3BqgQQYCkvcZLWC1ElDjmd+CflS
+	7fV5GmbIRTIsjU8y0qjx9kBRaUqe5V07wOWYS5lAn4TN280YQB0FVwZt4vc9dce9lbLgxyjnxjP
+	rfFzmrDIAxwpCNTI=
+X-Received: by 2002:a05:6512:b08:b0:5c1:4cab:2d03 with SMTP id 2adb3069b0e04-5c1bc84a147mr12681833e87.63.1796214976875;
+        Wed, 02 Dec 2026 04:36:16 -0800 (PST)
+Received: from dau-home-pc.megasoftware.org ([94.28.149.75])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bd0171c7sm9529553e87.31.2026.12.02.04.36.14
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:35:58 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:35:52 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: James Houghton <jthoughton@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro
- <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>, Sean
- Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
- Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, David
- Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo
- Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen
- <dave.hansen@linux.intel.com>, x86@kernel.org, Catalin Marinas
- <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Paul Walmsley
- <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou
- <aou@eecs.berkeley.edu>, Madhavan Srinivasan <maddy@linux.ibm.com>, Chris
- Zankel <chris@zankel.net>, Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen
- <dinguyen@kernel.org>, Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko
- <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, Kumar Kartikeya
- Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, Matt Bobrowski
- <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, Arnaldo
- Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, linux-mm@kvack.org, linux-arch@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-block@vger.kernel.org,
- linux-btrfs@vger.kernel.org, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kvm@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [PATCH v2 11/12] uaccess: Refuse and warn on masked user
- accesses without an mm
-Message-ID: <20261202123552.32c99eef@pumpkin>
-In-Reply-To: <20261202023920.595207-12-jthoughton@google.com>
-References: <20261202023920.595207-1-jthoughton@google.com>
-	<20261202023920.595207-12-jthoughton@google.com>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+        Wed, 02 Dec 2026 04:36:14 -0800 (PST)
+From: Anton Danilov <littlesmilingcloud@gmail.com>
+To: netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Simon Horman <horms@kernel.org>,
+	David Ahern <dsahern@kernel.org>,
+	Willem de Bruijn <willemb@google.com>,
+	Ido Schimmel <idosch@nvidia.com>,
+	Florian Westphal <fw@strlen.de>,
+	William Tu <u9012063@gmail.com>,
+	Meenakshi Vohra <mvohra@vmware.com>,
+	Matthias May <matthias.may@westermo.com>,
+	Mazin Al Haddad <mazin@getstate.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v8 0/5] ip6_gre, erspan: fix inner header handling for VLAN-tagged and short frames
+Date: Wed,  2 Dec 2026 15:36:08 +0300
+Message-ID: <20261202123613.1708463-1-littlesmilingcloud@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,207 +109,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed,  2 Dec 2026 02:39:18 +0000
-James Houghton <jthoughton@google.com> wrote:
+ip6gre can check the length of one header and read another when
+transmitting a VLAN-tagged frame. Parsing the frame again after pushing
+GRE can also lose the inner protocol. This series extends Eric
+Dumazet's original fix and targets net-next because it changes the
+ip6_tnl_xmit() interface.
 
-> With masked user access (x86-64 and powerpc), mask_user_address() and
-> masked_user_*_access_begin() take the place of access_ok(), so the
-> NULL current->mm check that the previous patch added to access_ok()
-> doesn't cover these paths.
+Patches 1 and 2 bound the ERSPAN VLAN and DS-field reads and derive COS
+from the mirrored frame. For a VLAN protocol, the IP version nibble is
+a heuristic: a non-IP payload such as MPLS can still give nonzero COS.
+Patches 3 and 4 classify the payload once, before encapsulation, and
+use that result for header inheritance, truncation and PMTU handling.
+Patch 5 tests hop limit, traffic class and COS with and without VLAN.
+The IPv4 GRE transmit path, tunnel receive paths, ip6gre header_ops
+and VXLAN/Geneve remain follow-ups.
 
-Ugg...
-This adds a conditional branch to hot code paths that are pretty much
-carefully arranged to not contain one.
+In KVM the new selftest passed 24/24 with the series (14/24 on the
+base). On both kernels 16 existing selftests passed and the
+264-case functional matrix matched the previous results. A separate
+iperf3 check passed BIG TCP traffic over gre, gretap, ip6gre and
+ip6gretap; the upstream BIG TCP selftest skipped for lack of netperf.
+All five intermediate kernels and the final CONFIG_INET=n kernel built.
+The earlier KMSAN results are from 5eb53a1fbf80.
 
-The WARN_ON_ONCE() also add inline bloat (more so on some architectures
-than others).
-(The same is true for the previous patch.)
+I used Claude Code and Codex for development, testing and review and
+take responsibility for the submission.
 
-Adding tests to the unusual call paths is one thing, but not to the
-normal paths which always run in the context of a system call for a
-normal user process.
+Changes since v7:
+ - Rebase onto net-next 3a3cf3118f1f, which enables BIG TCP on GRE
+   devices.
+ - In patch 4, check for IPv6 before sending ICMPv6 Packet Too Big on
+   -EMSGSIZE, as Sashiko suggested. In KVM, oversized ARP frames now
+   drop without calling either ICMP handler. IPv4 and IPv6 senders
+   still receive the expected MTU errors, with and without an 802.1Q
+   tag. Patches 1-3 and 5 are unchanged.
 
-David
+Changes since v6 (introduced in v7):
+ - Expand the single patch for net into a five-patch series for
+   net-next following the scope discussion [1].
+ - Replace skb_vlan_inet_prepare() in the IPv6 GRE transmit path.
+   Preserve the network header when skb->protocol already identifies
+   the payload, including on VLAN devices with reorder_hdr off.
+ - When skb->protocol is a VLAN type on an Ethernet device, read the
+   EtherType from the frame and walk the tags. Set the network header
+   only if the tags lead to IPv4 or IPv6.
+ - Pass the classified protocol to ip6_tnl_xmit() so it can use it
+   after the GRE header has been pushed.
+ - Put the two ERSPAN header fixes first (patches 1 and 2), use the
+   classified protocol in ip6erspan (patch 4), and add a selftest
+   for tagged and untagged traffic (patch 5).
 
-> 
-> Check for a NULL current->mm explicitly in their callers, and fail
-> without attempting the access if there is none:
-> 
->  - _inline_copy_from_user(), i.e. copy_from_user().
->  - The generic copy_from_user_inatomic_nontemporal().
->  - copy_from_user_iter(), used by the user-backed iov_iters.
->  - strncpy_from_user() and strnlen_user().
->  - __scoped_user_access_begin(), i.e. scoped_user_*_access() and
->    get_user_inline()/put_user_inline().
->  - x86's copy_from_user_inatomic_nontemporal() and
->    copy_user_flushcache().
->  - powerpc's futex operations and copy_from_user_flushcache().
-> 
-> These are all the callers of the masking helpers. In the generic
-> paths, the check is only needed when masking is used, as the other
-> branch calls access_ok().
-> 
-> Signed-off-by: James Houghton <jthoughton@google.com>
-> ---
->  arch/powerpc/include/asm/futex.h  |  4 ++++
->  arch/powerpc/lib/pmem.c           |  2 ++
->  arch/x86/include/asm/uaccess_64.h |  2 ++
->  arch/x86/lib/usercopy_64.c        |  2 ++
->  include/linux/uaccess.h           | 16 ++++++++++++----
->  lib/iov_iter.c                    |  3 +++
->  lib/strncpy_from_user.c           |  3 +++
->  lib/strnlen_user.c                |  3 +++
->  8 files changed, 31 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/powerpc/include/asm/futex.h b/arch/powerpc/include/asm/futex.h
-> index 8cf3b2e97e17..412e74006328 100644
-> --- a/arch/powerpc/include/asm/futex.h
-> +++ b/arch/powerpc/include/asm/futex.h
-> @@ -33,6 +33,8 @@ static inline int arch_futex_atomic_op_inuser(int op, int oparg, int *oval,
->  {
->  	int oldval = 0, ret;
->  
-> +	if (uaccess_without_mm())
-> +		return -EFAULT;
->  	uaddr = masked_user_access_begin(uaddr);
->  
->  	switch (op) {
-> @@ -68,6 +70,8 @@ futex_atomic_cmpxchg_inatomic(u32 *uval, u32 __user *uaddr,
->  	int ret = 0;
->  	u32 prev;
->  
-> +	if (uaccess_without_mm())
-> +		return -EFAULT;
->  	uaddr = masked_user_access_begin(uaddr);
->  
->          __asm__ __volatile__ (
-> diff --git a/arch/powerpc/lib/pmem.c b/arch/powerpc/lib/pmem.c
-> index 0f0f2d851ac6..9a20f12629c0 100644
-> --- a/arch/powerpc/lib/pmem.c
-> +++ b/arch/powerpc/lib/pmem.c
-> @@ -71,6 +71,8 @@ size_t copy_from_user_flushcache(void *dest, const void __user *src,
->  {
->  	unsigned long not_copied, start = (unsigned long) dest;
->  
-> +	if (uaccess_without_mm())
-> +		return size;
->  	src = mask_user_address(src);
->  	not_copied = __copy_from_user(dest, src, size);
->  	clean_pmem_range(start, start + size);
-> diff --git a/arch/x86/include/asm/uaccess_64.h b/arch/x86/include/asm/uaccess_64.h
-> index 5ef55e67f112..9be404c080a5 100644
-> --- a/arch/x86/include/asm/uaccess_64.h
-> +++ b/arch/x86/include/asm/uaccess_64.h
-> @@ -158,6 +158,8 @@ copy_from_user_inatomic_nontemporal(void *dst, const void __user *src,
->  {
->  	long ret;
->  	kasan_check_write(dst, size);
-> +	if (uaccess_without_mm())
-> +		return size;
->  	src = mask_user_address(src);
->  	stac();
->  	ret = copy_to_nontemporal(dst, (__force const void *)src, size);
-> diff --git a/arch/x86/lib/usercopy_64.c b/arch/x86/lib/usercopy_64.c
-> index c47d8cd0e243..df845d00d774 100644
-> --- a/arch/x86/lib/usercopy_64.c
-> +++ b/arch/x86/lib/usercopy_64.c
-> @@ -48,6 +48,8 @@ size_t copy_user_flushcache(void *dst, const void __user *src, size_t size)
->  	unsigned long flushed, dest = (unsigned long) dst;
->  	unsigned long rc;
->  
-> +	if (uaccess_without_mm())
-> +		return size;
->  	src = masked_user_access_begin(src);
->  	rc = copy_to_nontemporal(dst, (__force const void *)src, size);
->  	user_access_end();
-> diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-> index 6801afaabbc7..ff7132cdda65 100644
-> --- a/include/linux/uaccess.h
-> +++ b/include/linux/uaccess.h
-> @@ -170,9 +170,12 @@ _inline_copy_from_user(void *to, const void __user *from, unsigned long n)
->  	might_fault();
->  	if (should_fail_usercopy())
->  		goto fail;
-> -	if (can_do_masked_user_access())
-> +	if (can_do_masked_user_access()) {
-> +		/* Masking doesn't go through access_ok(), so check here. */
-> +		if (uaccess_without_mm())
-> +			goto fail;
->  		from = mask_user_address(from);
-> -	else {
-> +	} else {
->  		if (!access_ok(from, n))
->  			goto fail;
->  		/*
-> @@ -331,11 +334,14 @@ static inline __must_check unsigned long
->  copy_from_user_inatomic_nontemporal(void *to, const void __user *from,
->  				  unsigned long n)
->  {
-> -	if (can_do_masked_user_access())
-> +	if (can_do_masked_user_access()) {
-> +		if (uaccess_without_mm())
-> +			return n;
->  		from = mask_user_address(from);
-> -	else
-> +	} else {
->  		if (!access_ok(from, n))
->  			return n;
-> +	}
->  	return __copy_from_user_inatomic(to, from, n);
->  }
->  
-> @@ -751,6 +757,8 @@ static __always_inline void __scoped_user_rw_access_end(const void *p)
->  	typeof(uptr) __retptr;						\
->  									\
->  	if (can_do_masked_user_access()) {				\
-> +		if (uaccess_without_mm())				\
-> +			goto elbl;					\
->  		__retptr = masked_user_##mode##_access_begin(uptr);	\
->  	} else {							\
->  		__retptr = uptr;					\
-> diff --git a/lib/iov_iter.c b/lib/iov_iter.c
-> index af005ef5cb82..0bce317e2961 100644
-> --- a/lib/iov_iter.c
-> +++ b/lib/iov_iter.c
-> @@ -50,6 +50,9 @@ size_t copy_from_user_iter(void __user *iter_from, size_t progress,
->  	if (should_fail_usercopy())
->  		return len;
->  	if (can_do_masked_user_access()) {
-> +		/* Masking doesn't go through access_ok(), so check here. */
-> +		if (uaccess_without_mm())
-> +			return res;
->  		iter_from = mask_user_address(iter_from);
->  	} else {
->  		if (!access_ok(iter_from, len))
-> diff --git a/lib/strncpy_from_user.c b/lib/strncpy_from_user.c
-> index 5bb752ff7c61..ee8cbd21b3f5 100644
-> --- a/lib/strncpy_from_user.c
-> +++ b/lib/strncpy_from_user.c
-> @@ -126,6 +126,9 @@ long strncpy_from_user(char *dst, const char __user *src, long count)
->  	if (can_do_masked_user_access()) {
->  		long retval;
->  
-> +		/* Masking doesn't go through access_ok(), so check here. */
-> +		if (uaccess_without_mm())
-> +			return -EFAULT;
->  		src = masked_user_read_access_begin(src);
->  		retval = do_strncpy_from_user(dst, src, count, count);
->  		user_read_access_end();
-> diff --git a/lib/strnlen_user.c b/lib/strnlen_user.c
-> index 4a6574b67f82..7eebac5a4134 100644
-> --- a/lib/strnlen_user.c
-> +++ b/lib/strnlen_user.c
-> @@ -99,6 +99,9 @@ long strnlen_user(const char __user *str, long count)
->  	if (can_do_masked_user_access()) {
->  		long retval;
->  
-> +		/* Masking doesn't go through access_ok(), so check here. */
-> +		if (uaccess_without_mm())
-> +			return 0;
->  		str = masked_user_read_access_begin(str);
->  		retval = do_strnlen_user(str, count, count);
->  		user_read_access_end();
+[1] https://lore.kernel.org/netdev/20261014005308.1606362-1-littlesmilingcloud@gmail.com/
+
+v7: https://lore.kernel.org/netdev/20261201005941.1536429-1-littlesmilingcloud@gmail.com/
+v6: https://lore.kernel.org/netdev/20261008012554.202925-1-littlesmilingcloud@gmail.com/
+v5: https://lore.kernel.org/netdev/20261005231414.932997-1-littlesmilingcloud@gmail.com/
+v4: https://lore.kernel.org/netdev/20261004145205.226974-1-littlesmilingcloud@gmail.com/
+v3: https://lore.kernel.org/netdev/20260119112512.28196-1-fw@strlen.de/
+v2: https://lore.kernel.org/netdev/20260106144529.1424886-1-edumazet@google.com/
+v1: https://lore.kernel.org/netdev/20260105100330.2258612-1-edumazet@google.com/
+
+Anton Danilov (5):
+  erspan: bound the VLAN tag read in erspan_build_header{,_v2}()
+  erspan: take the COS from the mirrored frame, not from the tunnel
+    family
+  ip6_gre: classify the inner packet once on transmit
+  ip6_gre: go by the inner protocol behind VLAN tags in ip6erspan
+  selftests: net: add a test for ip6gretap and ip6erspan with VLAN tags
+
+ include/net/erspan.h                          |  68 +++++--
+ include/net/ip6_tunnel.h                      |   3 +-
+ net/ipv4/ip_gre.c                             |  13 +-
+ net/ipv6/ip6_gre.c                            |  97 +++++++---
+ net/ipv6/ip6_tunnel.c                         |  11 +-
+ tools/testing/selftests/net/Makefile          |   1 +
+ .../selftests/net/ip6_gre_vlan_inherit.sh     | 172 ++++++++++++++++++
+ 7 files changed, 309 insertions(+), 56 deletions(-)
+ create mode 100755 tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
+
+
+base-commit: 3a3cf3118f1f4fa3b5a51f5d88b27dd43737c380
+-- 
+2.47.3
 
