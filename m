@@ -1,134 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197949;
-	b=4p6nh+MaUmuVV9eLEroevqqakxy39T6HGLPuuf3zppztn8xVoLV2K+spCwsiiMRviwWx
-	 M4nu27CdXx7H/b6j0GCpFE4V3gFu2DWVufebDc6yBwuksIbRgYEOt6om7B8db3xBDM6Az
-	 5Poc36CQWJM27jBQ/foSjZ5kA46to0SVyX04sbqTEnO6Z8m6IwUXzy1ruROYCnEtPdF/f
-	 6duAdzTffGuUv7CPVWbO3oEUXrDJmn3lEIuPBryXpdMXhUpxchfR1fUK5nBUZ1QOAWZL2
-	 1+XHc9Huse/YcfKlJ9O1WpQ2CENsAlt5BqbYUPXC84tQZApT/VnpP3jkyqgimmLrf3w==
+	t=1796197960;
+	b=NkcdjLkYQnGkPnmvjP2XmNqU14NpevfEDmJa8oqqB20dJ3cvTAYyfqFmREhhC8K5B8Gj
+	 dVzp+ICMnQE2TqhVlXOc0YCg4YCTxdT1Whl/4yFmF7kyRe0G7tLBd4JqszR+2S8anzfCT
+	 m3pS2t6hZn1hkQVl7bU5H20ksZmkXV2Tmi8Ibc9BR5E5o/zWmGz3mdPhaAhtit7NKZkdN
+	 85X0Nvz6aMUdpVg2I7WcIwXpjt2yxjnkCJG7ej0/nXJbVOh1I+5ay0k20GUG32KY6NpGX
+	 NofJKKqjFvxYCgC5Nuh996n8Bjy6vaNUdbkwDc1MzVIJhZOeZHTJNN+0OkjIbELuHhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197949;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spamd-Result:X-Spam-Score:X-Spam-Level:
-	 X-Spam-Flag;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=YDvUr0o5g7wgrUQmguiSuu6QLAitnuVECydKrnWrZoq2Wsh4Ki6LcJ//BLkUrZPJEdGM
-	 wSOHCAriRap+XReyfDoi98Ei4QZVhL+5qERqXYe+3bP99UdDTHgtuwtNpRl653aAzYBuy
-	 8vdxo8CpIVMgS0HR4IJNh6bHIwpyMixyjG7mDgVqr3Q4u/j1yYz6H2rXeTi19DaGePI9J
-	 D/Sh9gAm9rEwZ59lqY/8jo74n2EIExktkYV/mHnk57a9sZypZN64HovP2GWSfmBCGnvvk
-	 UVkY9wa0hOhj09UdvEmCQiQzybR/MDcJi5Oe5fPNjiWdRXSzpfNiVadNkWioDar/AqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197960;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=J2Xjt9ceGbc1Gx9SgRmd4yunzXMlFEgBnlK+s6GL9h4=;
+	b=yVZiLkoMxJoRvS83+vVI8r7jXLxcpX1FXIIY3K+W5aIjMxWHRED5HVl0RLkNciOMrJS5
+	 AYbTJqrLDjbwBbOD79pmG8wB1e+JfkdpoNECR2I1F+Prc63A5mL6NKifNlKZMVgoqHCw7
+	 W3Iss9T0M8Jzdw8p0tICTPh3LKokiNcME6anxn4AN+9lSarFp1Sa2Zg7cEuTvMrPK2WI/
+	 bmYnYoXuZM414bnTcz/T9Srsx4b6AWk8U0qpKTAtlbMfaWbNvi8MamMctfGy2nXAYjJgY
+	 5Cckx0Ww3ftsjlVU9vNmHHj6Ac4FNVTEbNTEPAMWiGEr/p2lWBe2X+7/DdQ8QGcUZ3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="ZNsVCOS/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61465606A31A;
-	Wed,  2 Dec 2026 07:52:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61465606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58432606A31A;
+	Wed,  2 Dec 2026 07:52:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=FKyysEAO;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Vk6pLTvE
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 0E1BE221A3;
-	Wed,  2 Dec 2026 07:52:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796197939; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=FKyysEAOiluAj6a0qyVJuRbwwlVh2oPD1g3UEGDZLen7LWMNItA3/tdmDnX/0YMAg1rBFK
-	qbcfTZpa6pknySAvQv+fwwORCUxSc3w0v5Tm48VfYD3FpKZb33vMs1JpgeGoJyCnHwpeaF
-	HE2JrUnKBE7dEc2IknTHAUvbwur2rzM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796197939;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=Vk6pLTvEWuAWajsXLVhTrSonb0UIHAH78skDLQXa9DzdbfbKSMuVt4LZSfys5dbUf5Yp0V
-	HNgAY+bxvKHtDICQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1796197939; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=FKyysEAOiluAj6a0qyVJuRbwwlVh2oPD1g3UEGDZLen7LWMNItA3/tdmDnX/0YMAg1rBFK
-	qbcfTZpa6pknySAvQv+fwwORCUxSc3w0v5Tm48VfYD3FpKZb33vMs1JpgeGoJyCnHwpeaF
-	HE2JrUnKBE7dEc2IknTHAUvbwur2rzM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1796197939;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=MQ7ncocp4L+BuFFGzHGNTJsgzxG+ByA069poR2htCp4=;
-	b=Vk6pLTvEWuAWajsXLVhTrSonb0UIHAH78skDLQXa9DzdbfbKSMuVt4LZSfys5dbUf5Yp0V
-	HNgAY+bxvKHtDICQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 39F361348F;
-	Wed,  2 Dec 2026 07:52:18 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id hV3wBDLOD2uXSAAAD6G6ig
-	(envelope-from <pvorel@suse.cz>); Wed, 02 Dec 2026 07:52:18 +0000
-From: Petr Vorel <pvorel@suse.cz>
-To: sreeshankar0910@gmail.com
-Cc: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-	abelvesa@kernel.org,
-	amitk@kernel.org,
-	andersson@kernel.org,
-	bmasney+clk@redhat.com,
-	conor+dt@kernel.org,
-	daniel.lezcano@kernel.org,
-	devicetree@vger.kernel.org,
-	jbrunet+clk@baylibre.com,
-	konradybcio@kernel.org,
-	krzk+dt@kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	linux@gurudas.dev,
-	lukasz.luba@arm.com,
-	mani@kernel.org,
-	rafael@kernel.org,
-	robh@kernel.org,
-	robimarko@gmail.com,
-	rui.zhang@intel.com,
-	sboyd@kernel.org,
-	thara.gopinath@gmail.com,
-	viresh.kumar@linaro.org,
-	Petr Vorel <pvorel@suse.cz>
-Subject: Re: [PATCH v17 2/8] clk: qcom: Add Global Clock Controller (GCC)
-Date: Wed,  2 Dec 2026 08:52:05 +0100
-Message-ID: <20261202075205.144762-1-pvorel@suse.cz>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261201-sm7250-v17-2-1477c54422e1@gmail.com>
-References: <20261201-sm7250-v17-2-1477c54422e1@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZNsVCOS/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 143241F00893;
+	Wed,  2 Dec 2026 07:52:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796197960;
+	bh=J2Xjt9ceGbc1Gx9SgRmd4yunzXMlFEgBnlK+s6GL9h4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZNsVCOS/fMX6btbb7jdhV0ZkaVCiLg2zoaysohkKblSFMSO+O7yam334PwUX5K9pN
+	 2Lb97kroOrCA1mMIqJnZdQZZubeCkHNEmtQdVeC1+3mfabjTrHzhN/pbDHVM95Dk7t
+	 Pv1X/7q3ptX4NZp7o9js1tYp3sUmMN+2OhnKQa9DhPkZKWZzkAKxu2a7mTc0KlZERf
+	 YBipdY/60wdQqBvzHnDzXKgNfUbdiyk/hmrwD7T04tKevgxCwfJrRRqcFutCV+KRc6
+	 FSN7cgrzu0FX1q5HjZAW3RuQw/hvcspBF4qZS++5pvpKJ3H6zMN0n2AAdEJfePFk/o
+	 saR7hPeSFKQdw==
+Date: Wed, 2 Dec 2026 09:52:25 +0200
+From: Mike Rapoport <rppt@kernel.org>
+To: Dave Hansen <dave.hansen@intel.com>
+Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Borislav Petkov <bp@alien8.de>,
+	Brendan Jackman <brendan.jackman@linux.dev>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	David Hildenbrand <david@kernel.org>,
+	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Paul Walmsley <pjw@kernel.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
+	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
+	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
+	loongarch@lists.linux.dev, x86@kernel.org
+Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
+ set_memory/change_page_attr core
+Message-ID: <aw_OOQY-VhmbsC1n@kernel.org>
+References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
+ <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,131 +85,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-X-Spamd-Result: default: False [-10.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_CONTAINS_FROM(1.00)[];
-	R_MISSING_CHARSET(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCPT_COUNT_TWELVE(0.00)[27];
-	FREEMAIL_TO(0.00)[gmail.com];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[oss.qualcomm.com,kernel.org,redhat.com,vger.kernel.org,baylibre.com,gurudas.dev,arm.com,gmail.com,intel.com,linaro.org,suse.cz];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,suse.cz:email,checkpatch.pl:url];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	TAGGED_RCPT(0.00)[clk,dt];
-	R_RATELIMIT(0.00)[to_ip_from(RLm6st7xr7wozumjanhgxrzyza)];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com]
-X-Spam-Score: -10.30
-X-Spam-Level: 
-X-Spam-Flag: NO
+In-Reply-To: <4304e697-55f4-4676-aeb4-4c3cd742972b@intel.com>
 
-I was able to generate similar code from downstream sources with LLM help.
-
-Reviewed-by: Petr Vorel <pvorel@suse.cz>
-
+On Tue, Dec 01, 2026 at 04:09:55PM -0800, Dave Hansen wrote:
+> On 11/26/26 03:14, Mike Rapoport (Microsoft) wrote:
+> > x86's implementation is the most versatile and most battle tested and as
+> > such it is the best base for the generic implementation: it preserves large
+> > mappings when it can, it splits when it must, it handles the direct map
+> > alias, it serializes against itself and it sanity checks the result. The
+> > others are catching up one bug at a time 😉
 > 
-> Add support for the global clock controller found on SM7250
-> based devices.
+> This is so sad. It's such a mess. :)
 > 
-> Signed-off-by: Sreeshankar K <sreeshankar0910@gmail.com>
-> ---
->  drivers/clk/qcom/Kconfig      |   10 +
->  drivers/clk/qcom/Makefile     |    1 +
->  drivers/clk/qcom/gcc-sm7250.c | 2278 +++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 2289 insertions(+)
+> To be honest, I wonder if we should just start fresh. Use the x86
+> implementation to build a nice set of comprehensive tests and then try
+> to build a new, generic set_memory from scratch.
+ 
+I hesitated a lot about it.
 
-...
-> +static struct clk_rcg2 gcc_sdcc1_apps_clk_src = {
-> +	.cmd_rcgr = 0x26024,
-> +	.mnd_width = 8,
-> +	.hid_width = 5,
-> +	.parent_map = gcc_parent_map_3,
-> +	.freq_tbl = ftbl_gcc_sdcc1_apps_clk_src,
-> +	.clkr.hw.init = &(const struct clk_init_data){
-> +		.name = "gcc_sdcc1_apps_clk_src",
-> +		.parent_data = gcc_parent_data_3,
-> +		.num_parents = ARRAY_SIZE(gcc_parent_data_3),
-> +		.flags = CLK_OPS_PARENT_ENABLE,
-> +		.ops = &clk_rcg2_floor_ops,
-> +	},
-> +};
-> +
-> +
-nit: here is extra blank line. Reported by checkpatch.pl (always worth to run
-before posting).
+I went with pulling x86 implementation into the core, as rfc v1 did it and
+it was easier to continue from there :)
 
-./scripts/checkpatch.pl --strict -f --terse --no-summary drivers/clk/qcom/gcc-sm7250.c
-drivers/clk/qcom/gcc-sm7250.c:525: CHECK: Please don't use multiple blank lines
+This way we start from something we know already works and in about 40
+small(ish) steps make it into the generic core. 
 
-> +static const struct freq_tbl ftbl_gcc_sdcc1_ice_core_clk_src[] = {
-> +	F(100000000, P_GPLL0_OUT_EVEN, 3, 0, 0),
-> +	F(150000000, P_GPLL0_OUT_MAIN, 4, 0, 0),
-> +	F(300000000, P_GPLL0_OUT_MAIN, 2, 0, 0),
-> +	{ }
-> +};
-...
+Also it reduces amount of churn, at least in x86, and makes it easier to
+review for the most picky x86 maintainers ;-P
 
-> +static int gcc_sm7250_probe(struct platform_device *pdev)
-> +{
-> +	return qcom_cc_probe(pdev, &gcc_sm7250_desc);
-The only significant difference is the probe function.  It disables the GPLL0
-active input and keeps some clocks always on (various camera or audio) and then
-use qcom_cc_really_probe(). This is similar to some of other sm[78] clocks. But
-I see you already use struct qcom_cc_driver_data members .clk_cbcrs and
-.num_clk_cbcrs i.e. modernized code, similarly to 361b375a4bb17 ("clk: qcom:
-gcc-sm8250: Use common clock controller probe data") merged in v7.4-rc1 in
-4517b5a6c8745 ("Merge tag 'clk-for-linus' of
-git://git.kernel.org/pub/scm/linux/kernel/git/clk/linux")
+OTOH, there still gaps from where we want set_memory to be, the most
+important is that a set_memory call leaves a range with mixed protections
+if it fails midway. With a fresh core we can deal with it from day 1.
 
-And you keep on 3 more clocks (GCC_NPU_CFG_AHB_CLK, GCC_SYS_NOC_CPUSS_AHB_CLK,
-GCC_NPU_BWMON_CFG_AHB_CLK), which is probably correct.
+Starting fresh sounds good to me and I surely can make the next version
+that way.
 
-...
-+static const struct of_device_id gcc_sm7250_match_table[] = {
-+	{ .compatible = "qcom,gcc-sm7250" },
-+	{ }
-+};
-
-Maybe this would be worth to change to "qcom,sm7250-gcc". In the past [1] I
-asked Dmitry about preferred header files pattern, so it might not apply to
-actual .compatible value, but looking at gcc-sm8750.c (new one, has
-"qcom,sm8750-gcc") or gcc-sm8450.c (which has older .compatible
-"qcom,gcc-sm8450" and 3 years later added "qcom,sm8475-gcc") => both follow
-pattern of "gcc" being after SoC (not before).
-
-Kind regards,
-Petr
-
-[1] https://lore.kernel.org/linux-arm-msm/jioy2avjhyo2g7m6igrr3opikbnpp32heucpamiebqbx3udvlj@itrwcbog2m5w/
-
-> +		.of_match_table = gcc_sm7250_match_table,
-> +	},
-> +};
-> +
-> +static int __init gcc_sm7250_init(void)
-> +{
-> +	return platform_driver_register(&gcc_sm7250_driver);
-> +}
-> +subsys_initcall(gcc_sm7250_init);
-> +
-> +static void __exit gcc_sm7250_exit(void)
-> +{
-> +	platform_driver_unregister(&gcc_sm7250_driver);
-> +}
-> +module_exit(gcc_sm7250_exit);
-> +
-> +MODULE_DESCRIPTION("QTI GCC SM7250 Driver");
-> +MODULE_LICENSE("GPL");
+-- 
+Sincerely yours,
+Mike.
