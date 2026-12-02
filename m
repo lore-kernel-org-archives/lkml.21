@@ -1,97 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204195;
-	b=1zMUvvIjN5E2zXrDxHmmPT0SWGCpQyvUJ8hW5pNGIKJBt8ryb6kQM2MOa7nS9p51hJAW
-	 85WxCaU9tu1rcf+IxOXmwFjFyF00SS42RcNRLu4DAOfLUtlyYjI9ofyFiZr+AvhPA5AgK
-	 yHecjRLHE5WxWZeU5y5qrSB4P1Ol5jD5qKkJkytorZjs5wOlq+zXo4394uYTSSbchwaBh
-	 UVmxZzv5onUm/Cti+12G43NZPCqRM2a2MyRuUVSa0vPh3Scm8F8YGXPnKHCNnG/9ScSy+
-	 gupRIkEJIOllTURqMKK3oJKP4GAWrPzPdqFlGFV0HI8a23FWx/uq5/Oa7GfHJJjpy8A==
+	t=1796204197;
+	b=IB2KA/q5QupD13LM4kx2ETclvGD07+DIUA6zThdkYQmf9ouSZYUCrijq3w2Al0wEsswt
+	 mQtqBZNTGW2fuZZjxowUXOr1G3oH1BdP+tDhDX9WBGYVPpq+ogNywxIYyi5QLx3r8TnBl
+	 ATfnliGPaWKSxD8q18etkZur80oq/Kt3xaY0FSsH+hAfMDM13OIY2xOMp2yJos/Zp2b0T
+	 4rX4I0DlhVsoi7F8gjFlhYQQg3SBxC0+d9Nd+qVv+XN1gQ6Xp0Pi5GCdkKkKfpfsu2j9r
+	 +B672uyj9CGoTfa2+3JbtSd+2NmehOm7K6f72onK1PZlcmGA8dN33ZppCd74m4+TlAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204195;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Subject:
-	 From:To:Cc:Date:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=zpMskU9XrOhUkHfrKRVBjQiXnHG8YLD5Oei+tu1DySs=;
-	b=0ZqgbS7bzA5lHZmNMeDUsM0aed3dHeE6VWcwrXaCvO5k4aFZ2zZCua90qajfLMOtmSYa
-	 vGnVzTTrs2og/9v7Jt5AMyRAzUZv3fVL9qnoSb1uQHE9Xhhg6C4VBd8i57iWsZ9xLJ3gr
-	 rtwBwMJ/EVfyFC0k504NGN4cO72TK7cf0EksOVDdclDtjYErANdauxJFiDIIYB+5OWXVz
-	 WG9Rg7RHjOZPZoOnq5mfx31RS2o83jN3eYP6OfB1sorS6s5yZf9Urs8C/JxllLA0Us31Q
-	 KQVkabe62+Q7rE9wdXDwm+uBLn1S/twQxFH2b753I3KDBDuEU0JZh3f+yid8CW2GjZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204197;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
+	b=JFJIeY/E+p3KxkI7vs0mXlNoe2UOVl5t4+8mnGsw1cKHStpISTiOGe8A69XefJktgNBd
+	 8UU9OwaKkdBtQMsEKxb/pbJCZSD1ySZghVCNq31uzSRtUXihNefDx7IWzPTxHYAuS15j4
+	 b80QGQUxefFxtRaBMZInqOIviekOdO1nHpxGYo0HseVagXGDSNNBtbR0zm3p7teEpIEm5
+	 KQvyBwswdBgwbfxkPa23YxSCvM3CGg9UbuvU5zzOCbDHpSqW+HsNJlHXJ/yl8zNSNTW8/
+	 1kGW7GOWyUjDSRBumxIjWBqykFSG66s54bJt5Ex+PjjFyEARyyMElUYHXciHuLNpPjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=amutable.com;
-	spf=pass smtp.mailfrom=amutable.com;
-	dkim=pass header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BQuw1yDZ;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF35E606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:36:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF35E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=amutable.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amutable.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B6AD606A322;
+	Wed,  2 Dec 2026 09:36:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amutable-com.20260707.gappssmtp.com header.i=@amutable-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BQuw1yDZ
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb61185057so80749765e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:36:34 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=amutable-com.20260707.gappssmtp.com; s=20260707; t=1796204193; x=1796808993; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=zpMskU9XrOhUkHfrKRVBjQiXnHG8YLD5Oei+tu1DySs=;
-        b=BQuw1yDZvae4OO8fPXfimAoS3R7CbH80yyGpnoKWTnjxr/eOeIXnhXRK9nFNOGDDOa
-         BpyET7hzbgx3lQgSdfCPyeA3MIzTSwFTAGiSMniGnhUk5jjVBIgzoI1eamEU/PimvyE+
-         uaHeyjiV2IHd7BK3kX/95bIMuVWth0LPyl4kYr+XPrgkSUTke/il1S1zuHt4II7PoCg6
-         zzxyN0nGjTp7VZFKBENQxiKz0UtAMmrrs8LdoD8ciUEhwp5Uyd3g0EFQd/jrVD/svwoD
-         p/vIUAdhD7AslUmZONh7YZPHH9k3aoPhFFK4Xm2w3J+wv69na/GskHnopUBY2Nq1CBGa
-         pinA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796204193; x=1796808993;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zpMskU9XrOhUkHfrKRVBjQiXnHG8YLD5Oei+tu1DySs=;
-        b=PgrNw7fx11Qdvfv9kdVGKPxeTQwWin2/tq1gO/cNTpPH+DvRszGJ5ou8zmffFd0mJG
-         p7L9KjXb7rpYhOn6oXaR1CtM1foDvMINhkJzOEGpsXs0BKvNl4+z5Z/3sync5LxH1O+Q
-         jLSUDQjgEi5jNl8SdEihTJFvmgDnR8c26ZQgA7gIwuD58bhRXAc3nRS57CszvKoAqZhq
-         wQYGJNX30Mn37EcUufBu7tgzBzKf4ERXkh282WgRuuhQYivisvCu9DfdgnLHzfNYYnjS
-         cXDGoGtBtt1obqPmktgxGrX9U/fSgNb5AXwfJtyQrLolbjFYlthJzgXgaqeh1U/gIev5
-         j0Fg==
-X-Gm-Message-State: APuU4Z9NcIRI1w3Nq8hT0F3Ka26GbJ7bZrlRUJntMFuJEDjj09stSSih
-	1do4fplxI7pEQaWf3pgWWaIj6BY9WL0WkpT0bw9ITVpuyK/DYK8vakZWrHyLtjk5HCVd
-X-Gm-Gg: AZFdTZd2qx2rAzJ1gwLfuv1T+oi/zKYTnUShm4548NqX31v75kJvV1mK2aEsEuQIuju
-	76QpZ3pNs84F3beLdwrAf7YRXetPK6Y6MKNfOw+3bjhr67eli6ViFJaji/0XnNQjqG0z4vjzpYI
-	xKFRROITOTz6jpYTAOgo8WAQRNiMwZFMGiqjb2BabZi0IN6CIKX9OjU1VsFWlDXwBQ+NapOBaAf
-	7gJ1nUp3NjUm9enZAl9i+sQgRHXUlWyPlAMQQKKSNeKB3EW2hHw/Lihp1NCsMSiIAp/detOiC87
-	JaZmORf/hlgnTOFYgZgJykIY/u/ztOGEXTV3X5FBfE0jf5hsYDWbLEqraXdroG5DYlHgSMhjhw+
-	k54aO9C3+46tg0oDFeRCe5FwsZPUtHZ6+aQS1qVy3J+MRKZ69pKNbB1A6ptNG95jATUz+9uUTL7
-	TTmCJxNLIKTh6ER9xP8NiOohlHPLFxjEX6hoLfpbAfzvyLTZR5LVUwzGieMM+xqaMrBygsD363a
-	qcQBV1LWQjU+lE6Vm31RPEljUPeI22skI0ZqR+7iXOtHRCfceB0dBDRFpRBkVgZHKx2510Bw7wx
-	WHv7yTYdoW1OpOcnB/32N79QaAZi8yNJ1VrM4hw+NonfnfAtAHgbgHuu7h34aPkxqw==
-X-Received: by 2002:a05:600c:45d4:b0:4bb:6994:abf0 with SMTP id 5b1f17b1804b1-4bb88817d91mr818411555e9.23.1796204192297;
-        Wed, 02 Dec 2026 01:36:32 -0800 (PST)
-Received: from [10.0.0.233] (tmo-084-240.customers.d1-online.com. [80.187.84.240])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b70c05b9desm52020106f8f.54.2026.12.02.01.36.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:36:31 -0800 (PST)
-Message-ID: <bba1b9f6b74f08c6f68e8b617a8a759e6810a04e.camel@amutable.com>
-Subject: Re: [PATCH 2/2] MAINTAINERS: extend the namespaces entry
-From: Alexander Mikhalitsyn <alex@amutable.com>
-To: Christian Brauner <brauner@kernel.org>, Pavel Tikhomirov	
- <ptikhomirov@virtuozzo.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>
-Cc: linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org
-Date: Wed, 02 Dec 2026 10:36:30 +0100
-In-Reply-To: <20261202-work-maintainers-namespaces-v1-2-2844db1bc43b@kernel.org>
-References: 
-	<20261202-work-maintainers-namespaces-v1-0-2844db1bc43b@kernel.org>
-	 <20261202-work-maintainers-namespaces-v1-2-2844db1bc43b@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-0+deb13u1 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JoERje+y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 883151F0089C;
+	Wed,  2 Dec 2026 09:36:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796204196;
+	bh=LhNJFpWwAdXm/errFeDgg9cOrjom3dxTrp+F4Gj82Jg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=JoERje+yJEVAP7daT6AJUw3y4IFcWZwYpvm5V6ajCYbgnMfNqsr9SdaWMCoF2cJTC
+	 6aQsu0V22p9q8gwJOGXDSOFCEWzzBiZHrdd/l5eI0+hDML4WcHmuCZeCKedXaUzy8K
+	 RQA625Gujj1PSTEo0ypZHy04T1z4RCIFIu70W5IhDSRW3AHtlDSbbjYPoVCQUtz6OS
+	 pNwj77C0179xHrPKve6asVHkivqpPK/l+hHirM0j6/Q2VD+LuT1Cgq43ml7flBbJLd
+	 kbQgESzoabUIR7GVPg/9RXLY43NleZe+JkyzfSe8Dejkdv4DBFd+Vvf8DWi8VcZz/I
+	 6d/rJhburgGMw==
+Date: Wed, 2 Dec 2026 09:36:19 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
+	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
+	=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>, =?utf-8?Q?G=C3=BCnther?= Noack <gnoack@google.com>, 
+	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
+	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
+	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
+	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
+	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
+	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?utf-8?B?QmrDtnJu?= Roy Baron <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	Onur =?utf-8?B?w5Z6a2Fu?= <work@onurozkan.dev>, Russell King <linux@armlinux.org.uk>, 
+	Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>, 
+	Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>, 
+	Fugang Duan <fugang.duan@cixtech.com>, 
+	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
+	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
+	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
+	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
+	Matthias Brugger <matthias.bgg@gmail.com>, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Jacky Huang <ychuang3@nuvoton.com>, 
+	Shan-Chun Hung <schung@nuvoton.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
+	Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
+	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
+	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
+	Sumit Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?= <christian.koenig@amd.com>, 
+	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, linux-riscv@lists.infradead.org, 
+	spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, 
+	x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org, 
+	bpf@vger.kernel.org, linux-mediatek@lists.infradead.org, 
+	linux-renesas-soc@vger.kernel.org, linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+	linaro-mm-sig@lists.linaro.org
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+Message-ID: <aw_jWZ_swp33wzh7@gremlin>
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,78 +96,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202032044.1705331-1-ericcurtin17@gmail.com>
 
-On Wed, 2026-12-02 at 10:20 +0100, Christian Brauner wrote:
-> We've covered all of the namespace infrastructure over the last
-> couple
-> of years via namespace-<release>.* trees. I usually get all patches
-> but
-> some I get forwarded by Andrew or someone else. Add all the missing
-> pieces. The include/linux/*_namespace.h glob also picks up the time
-> and
-> cgroup namespace headers. Their implementations stay with their
-> respective subsystems.
+Obviously NAK to this, and everything you're doing. Stop.
 
-Dear friends,
+On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
+> From: Eric Curtin <eric.curtin@docker.com>
+> The patches here convert RDMA drivers. They apply on top of the core series
+> [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independent
 
->=20
-> While at it, add Alex as a reviewer. He's been working and reviewing
-> in
-> this area for quite a bit and decided to help out. Make sure that
-> fsdevel is Cced on namespace patches as well. We by far have the most
-> overlap with this stuff.
+The 'core series' is you taking somebody's previously submitted work, feeding it
+into an LLM and putting your name on it.
 
-Thank you for your trust, Christian. ;)
+> of each other. Patches authored by Ryan Roberts come from his v1 [2],
+> updated for v7.4-rc5. The full tree is at:
+>   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
+>
+> Testing: allmodconfig with the option enabled builds cleanly on arm64
+> with all of these applied, and the defconfig kernel boots to userspace
+> with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
+> this series is not otherwise exercised on hardware.
+>
+> Tool use: these conversions were prepared with an LLM coding assistant
+> (opencode with Claude Sonnet), driven by build errors and followed by an
 
-I'm very happy to help reviewing stuff, especially taking into account
-how much more submissions we have these days.
+Sonnet... *shakes head*.
 
-Reviewed-by: Alexander Mikhalitsyn <alex@amutable.com>
+> automated review pass. I have not hand-audited every patch, so please
+> review with that in mind and tell me where you would prefer a different
+> approach for your subsystem.
 
-Kind regards,
-Alex
+"Please donate your actual human time to stuff I got an LLM to do and do not
+understand."
 
->=20
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
-> ---
-> =C2=A0MAINTAINERS | 23 ++++++++++++++++++++++-
-> =C2=A01 file changed, 22 insertions(+), 1 deletion(-)
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index ca6d3e9846a6..7ac6f8b878b7 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -19253,10 +19253,31 @@
-> F:	drivers/net/ethernet/myricom/myri10ge/
-> =C2=A0NAMESPACES:
-> =C2=A0M:	Christian Brauner <christian@brauner.io>
-> =C2=A0R:	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>
-> +R:	Alexander Mikhalitsyn <alexander@mihalicyn.com>
-> =C2=A0L:	linux-kernel@vger.kernel.org
-> +L:	linux-fsdevel@vger.kernel.org
-> =C2=A0S:	Maintained
-> -F:	kernel/pid_namespace.c
-> +F:	fs/*namespace.c
-> +F:	fs/nsfs.c
-> +F:	fs/proc/namespaces.c
-> +F:	include/linux/*_namespace.h
-> +F:	include/linux/ns/
-> +F:	include/linux/ns_common.h
-> +F:	include/linux/nsfs.h
-> +F:	include/linux/nsproxy.h
-> +F:	include/linux/nstree.h
-> +F:	include/linux/proc_ns.h
-> +F:	include/uapi/linux/nsfs.h
-> +F:	ipc/namespace.c
-> +F:	kernel/*_namespace.c
-> +F:	kernel/nscommon.c
-> +F:	kernel/nsproxy.c
-> +F:	kernel/nstree.c
-> +F:	kernel/ucount.c
-> +F:	kernel/utsname.c
-> =C2=A0F:	rust/kernel/pid_namespace.rs
-> +F:	tools/testing/selftests/filesystems/nsfs/
-> +F:	tools/testing/selftests/namespaces/
-> =C2=A0F:	tools/testing/selftests/pid_namespace/
-> =C2=A0
-> =C2=A0NAND FLASH SUBSYSTEM
+>
+>  .clang-format                                 |    807 +
+
+<... 12 MiB of text ...>
+
+Sigh.
+
+Please stop with this, you clearly haven't a clue what you're doing and we're
+not interested in your faulty AI slop, thanks.
+
+--
+Cheers, Lorenzo
