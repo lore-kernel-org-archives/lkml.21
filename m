@@ -1,55 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796253280;
-	b=Q3oX0zMm/fMIkoPiM2M0rKMJaaJ1elHxslM2NdAWfG9xrKhzCfXpDZKoNk/ARlvA2sCC
-	 6nDojwi2ViipOLPcm5fLyPi9P4+dROdWXiVeLQXR8DiSbmrjdIqtyNI5dj82SIy1sIP/r
-	 obU2ivzLESn4nhNSP1jsWShOe/IkM2pUkSOlgbliYVXW6yZZZFw1vzeYH1InCOdsS45wb
-	 s5k3bdWKXK9qBcV/WPtV5RUOoGecNYsC615vcIx8SFTXOauCo0qyLh2q7iFEnMpoLMqlP
-	 +CxNilVX5BWvUBXNUp4Tysj6eu0A7Di8CND/8pqVf2fyezON5l4KLxw6HLczjZMo41w==
+	t=1796253343;
+	b=UP/StwAFQn8+gtjW1mDG1RFbJZoEjYQPuq8dSmODPH2yrjxA8EKxF579P+/MxXWmNIA3
+	 U3MN347sG5sXxbsqIK64GtZqs4fPQRBDrmZuRygdINnDT+F+H219hWklmc1B+sQYYvTMD
+	 37VZxHozFBPt1KFbuHC+UXz3UU430790GEeJ+6RqWXL/wVGc477fL/jUzHZFC7vlLoL5h
+	 qIINokDRPyp8aiinZRWfYyoQHU5W/pzuyN71B3YLilm/JBML3ff61QosvNtJZoOBiKP/t
+	 CbxAOOqM987+mIHMOfjkhlXIyqY7hBE5zafk2dGjzrESP/MxX5dnLSTL47jSnP2pkUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796253280;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=udpA52sOxyV+6Fi+mQ0MIDgcX7U8Eo71UjU06tJKBHg=;
-	b=EIvpEdV8sbhw/DSWp6NHoxfvOlFWyvJl6B29o1bZ9xaqNGfZEDX+8a0iJh2QPoZJkbZv
-	 vpYOHbEG0utCxmk93pGx/ljRpEDB7mkTHD/BbiXr+De2EcqzzwNlkDn9sp+GVkTL9VaSR
-	 YbUr3EvLpRiYKdjZr7FQbOt5GmUV2sGIItpRI6IJW7tHdRDbN0tGo0vE9+VYfkLqZHXUf
-	 cyIg57qJclGOOiYNe4VYQB/Ix4vVekF1JO3ldk3E6ld3FBu3XlqV2zjNxZvqCM+LsiOTe
-	 9c73CTLZ5Ix5LmcgSUC2nuFwLF1xX8yBJ610vAEaJq3cSV5TeahSJ8o9qViDeFcgNpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253343;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Date:From:To:
+	 CC:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Originating-IP:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=QQNYI+iadF2fb0u0RdmHeum4DI9VF2V0AjRcaRsSnhU=;
+	b=c3DlCGTxJ1nVJmFtSw1BIPXyZ2RuAhbPM/OlFPibxRmhWAow3aJy9xbfnd24oHNNfjhV
+	 3ToGXvwF/x+36RzcV1ueVjldb7Xgru+EVAJ/EfDc2/egzwMrnKoRv9rNvanSAuZmT8T8D
+	 ue+iVlx1FY64erY7UsTrN7p5nBSS2m89vVwrsgehxDBe3me+QSU+0aiotplcdIwwwiL+i
+	 LUxinBh5dwhSHwYD0SbvVBmNa3ZDiyokmYePoWiKfR0YV09Ibyhiox1tupousuTF8cIF7
+	 +BePexp4Trm3b3/SVicQIi1p6VswJ7LnX5MIDQYiCMDqUFPF/Spe8CEpdnAdhFoRZ1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPw4SXrI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="jFjce8/3";
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1EAF606A322;
-	Wed,  2 Dec 2026 23:14:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4235E606A322;
+	Wed,  2 Dec 2026 23:15:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4235E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iPw4SXrI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CAFCF1F00893;
-	Wed,  2 Dec 2026 23:14:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796253279;
-	bh=udpA52sOxyV+6Fi+mQ0MIDgcX7U8Eo71UjU06tJKBHg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=iPw4SXrI+iArd8GDaeUWwKVdFlx5CgIMwwAHhddfPQqKGFfWtpWFzDMA4R1KE4ESW
-	 04iSftQweG/4Z+w+WFBymmcfLE4OqbmD2MTpqqyqKKfuLYr9xsCLwWwUU08aMVoHpB
-	 0rn5jUti1HMajBUHJaLY+dGPkDaJWLiURhOXZBKppWlptwsOt3MIbUIOmg+yOWQh32
-	 N8heN8ZleAJh2UQUrjwWWXHYcpGL8lXxxO0b+Xjr84MWOHASL3PaOSBorM8JjU/X1M
-	 ZBsBjcu+1GsHFf3IYCvZ7ZQ/0b+C0RaOaK27wAmp28deO58aI5nZh9G01qENKzwCuW
-	 5F89mh751J+TA==
-Date: Wed, 2 Dec 2026 17:14:36 -0600
-From: Bjorn Andersson <andersson@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konradybcio@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Bartosz Golaszewski <brgl@kernel.org>, Ritesh Kumar <ritesh.kumar@oss.qualcomm.com>, 
-	Mahadevan P <mahadevan.p@oss.qualcomm.com>, Nabige Aala <nabige.aala@oss.qualcomm.com>, 
-	devicetree@vger.kernel.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v3 0/3] arm64: dts: qcom: nord: Add display support
-Message-ID: <axCmNF-ztB3bdQja@zenbook>
-References: <20261029034728.633495-1-shengchao.guo@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=jFjce8/3
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LFQcS045497;
+	Wed, 2 Dec 2026 15:15:32 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=QQNYI+iadF2
+	fb0u0RdmHeum4DI9VF2V0AjRcaRsSnhU=; b=jFjce8/35apJUggcJEVzNhzyUh/
+	5csFuqwm9mOx2L6uZoqZkuRmO2DK2eInykJMo0/sNQayIYTqua9hz84kIvvezGJ1
+	ryhzxMbMJIZ/ywyyiKpzHESzd/eAdt/6xjMGwQXCl6gtfMhyesqycNsk3lZj0F6z
+	P0U+LyTD07r2N2m3PhJEu17bL1nMFTmxZFqYPvDUnaFw0T/GNvAzC5e90fHkJ0US
+	89QWnUNxxuMMJia3C/uT6DIYL8yzuc8d+I1C1lAPoINtW1yi7KRwav0YYlfchQ3y
+	FIhqKP57o/z0GbIvVVV1Ivh3V9YTLOEw/vczNfJx0nh7Ec2yVmqO5Wo6vAQ==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja2qwb12q-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Wed, 02 Dec 2026 15:15:32 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Wed, 2 Dec
+ 2026 23:15:31 +0000
+Date: Wed, 2 Dec 2026 15:15:29 -0800
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+To: Andrew Stellman <bugs@stellman-greene.com>
+CC: Stefan Hajnoczi <stefanha@redhat.com>,
+        Stefano Garzarella
+	<sgarzare@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        Eugenio =?iso-8859-1?Q?P=E9rez?=
+	<eperezma@redhat.com>,
+        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+        "David S.
+ Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub
+ Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>, Simon Horman
+	<horms@kernel.org>,
+        <virtualization@lists.linux.dev>, <kvm@vger.kernel.org>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH net] vsock/virtio: wait for EOM before reporting
+ SEQPACKET readable
+Message-ID: <axCmkcXoW3BfkfKa@devvm29614.prn0.facebook.com>
+References: <20261202181307.73934-1-bugs@stellman-greene.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,51 +89,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset="us-ascii"
 Content-Disposition: inline
-In-Reply-To: <20261029034728.633495-1-shengchao.guo@oss.qualcomm.com>
+In-Reply-To: <20261202181307.73934-1-bugs@stellman-greene.com>
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA5MiBTYWx0ZWRfXxM45X8INHrUo
+ YIOVq8GAtQi7bxh2OWcWn2iCOijYuZSRgLi0OPsNvcFySZ9gPYLGXJhY3vSmVMUU4NEOQqcH90z
+ PT9+T2Ei/9wxZTy7h3IfE5ipDlQLaDA1M0TtBX4CY7HDKNb/6tHakXmkTQil1VUg5hXwIkA0XAg
+ xP4SO5bJpwuk7JVbp4hTRxqSVHOooaLpIUns84evMbNUOitszC8F05Hj1f2cntIxdQhYlz1vOGo
+ eIhBg6QZPYENo7Ak4rWA8saBRf+awrmAsmIU3IY+jcGImD3iqZ/+Tc2wiIgHLXrxG31xhIJv1+v
+ 6Kx5uIpOgyhnJlqS3cJQd2Ox8ZLp247JRIv4gHjjoSv/E9JjiYVdpSJ4izc1skl8V/rkJgedinT
+ 2j96QldSUZ1AorhlKTRf/Lp6IGUwgHAJwOq7OES0OA9n5NpXuXxRddqD7nzSy/aNEVu+L9wSYI+
+ N3vFcySd2Sg3m8XQ7AQ==
+X-Proofpoint-ORIG-GUID: IHOgz57vixSRNKS2do4b1ri2xtS1MoPj
+X-Authority-Analysis: v=2.4 cv=dK8zC+Zb c=1 sm=1 tr=0 ts=6b10a694 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22 a=NEAV23lmAAAA:8
+ a=9FA5dTSvAAAA:8 a=MpY7FBy0DexmbPu5EYgA:9 a=CjuIK1q_8ugA:10
+ a=SJrKH111sO7Rm7Y-nST0:22
+X-Proofpoint-GUID: IHOgz57vixSRNKS2do4b1ri2xtS1MoPj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA5MiBTYWx0ZWRfXz+JNrBdmJrsb
+ bcM1364nv4NeR1nKaoEB3nv2I+KKScqZR/3fyC2K3J/mqVHQGWSXf5zYF6c5PFLeJ9JO7HlbTN3
+ g4Rj29Gw7mGD9trwlQUuSjZQp+moZfg=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
 
-On Thu, Oct 29, 2026 at 11:47:25AM +0800, Shawn Guo wrote:
-> This series adds the display and remaining clock controller nodes for
-> the Nord SoC, and enables the eDP outputs on the Ride Embedded (eDP0-3)
-> and RRD (eDP0/1) boards.
+On Wed, Dec 02, 2026 at 01:13:07PM -0500, Andrew Stellman wrote:
+> From: Andrew Stellman <astellman@stellman-greene.com>
 > 
-> Dependencies:
-> - [PATCH v2 00/13] Add Qualcomm Nord display and eDP PHY support
->   https://lore.kernel.org/all/20261012-nord-drv-dt-v2-0-a2ab9af954d2@oss.qualcomm.com/
+> virtio_transport_notify_poll_in() compares queued bytes with the
+> receive low-water mark for every socket type, but SEQPACKET recv() only
+> returns a message once its EOM packet has arrived. When only the first
+> packet of a message larger than 64 KiB is queued, poll() and epoll
+> report the socket readable and a nonblocking recv() returns EAGAIN.
+> 
+> Use the completed-message count for SEQPACKET, as recv() does. An
+> incomplete message is no longer reported readable, and SO_RCVLOWAT no
+> longer affects SEQPACKET poll.
+> 
+> Fixes: 9ac841f5e9f2 ("virtio/vsock: rest of SOCK_SEQPACKET support")
+> Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+> ---
+> Tested on mainline 693c2e04e3f1 (7.4.0-rc5) in arm64 QEMU with KASAN
+> over vsock loopback, with a test-only three-second delay after the
+> first packet: before the fix poll() and epoll reported the socket
+> readable while recv() returned EAGAIN, and with the fix they didn't.
+> 
+> Found with Quality Playbook
+> (https://github.com/andrewstellman/quality-playbook) running Claude
+> Opus 5; the fix was drafted with OpenAI GPT-6 (Codex).
+> 
+> A reproducer is available on request.
+> 
+>  net/vmw_vsock/virtio_transport_common.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/virtio_transport_common.c
+> index 1e762a480df4..d659986bb48b 100644
+> --- a/net/vmw_vsock/virtio_transport_common.c
+> +++ b/net/vmw_vsock/virtio_transport_common.c
+> @@ -1107,7 +1107,11 @@ virtio_transport_notify_poll_in(struct vsock_sock *vsk,
+>  				size_t target,
+>  				bool *data_ready_now)
+>  {
+> -	*data_ready_now = vsock_stream_has_data(vsk) >= target;
+> +	/* A SEQPACKET message is readable only after its EOM packet arrives. */
 
-Seems like there's plenty of discussions there. Please resubmit this
-series once dt-validate passses on linux-next.
+I'd probably drop this comment.
 
-Thanks,
-Bjorn
+> +	if (sk_vsock(vsk)->sk_type == SOCK_SEQPACKET)
+> +		*data_ready_now = virtio_transport_seqpacket_has_data(vsk) != 0;
+> +	else
+> +		*data_ready_now = vsock_stream_has_data(vsk) >= target;
 
-> - [PATCH v5 0/7] arm64: dts: qcom: nord: Add remoteproc and PMIC support
->   https://lore.kernel.org/all/20261014063953.549379-1-shengchao.guo@oss.qualcomm.com/
-> 
-> Changes for v3:
-> - Tag the series with RFC due to dependencies
-> - Prefix DP PHY labels with mdssN_ (Konrad)
-> - Share a single MDP and a single DP OPP table across instances (Konrad)
-> - Drop odd blank lines in OPP table and redundant comments (Konrad)
-> - Link to v2: https://lore.kernel.org/all/20260920091930.2215803-1-shengchao.guo@oss.qualcomm.com/
-> 
-> Changes for v2:
-> - Rename label mdss to mdss0
-> - Drop clock controller DTS change from the series
-> - Link to v1: https://lore.kernel.org/all/20260918013740.1355096-1-shengchao.guo@oss.qualcomm.com/
-> 
-> Ritesh Kumar (3):
->   arm64: dts: qcom: nord: Add display subsystem nodes
->   arm64: dts: qcom: nord-ride-embedded: Enable eDP0-3 display output
->   arm64: dts: qcom: nord-rrd: Enable eDP0/1 display output
-> 
->  arch/arm64/boot/dts/qcom/nord-embedded.dtsi   | 407 +++++++++++++++++-
->  .../boot/dts/qcom/nord-ride-embedded.dts      | 124 ++++++
->  arch/arm64/boot/dts/qcom/nord-rrd.dts         |  62 +++
->  arch/arm64/boot/dts/qcom/nord.dtsi            | 264 ++++++++++++
->  4 files changed, 849 insertions(+), 8 deletions(-)
-> 
-> -- 
-> 2.43.0
-> 
+This looks good, but I also noticed that vsock_data_ready() is still
+using `vsock_stream_has_data() >= sk->sk_rcvlowat`, so won't seqpacket
+readers still get woken up on incomplete messages (e.g., in
+virtio_transport_recv_connected())?
+
+Maybe we should change vsock_data_ready() too to generally fix seqpacket
+rcvlowat?
+
+Best,
+Bobby
