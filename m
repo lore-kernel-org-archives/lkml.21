@@ -1,56 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182238;
-	b=o1Vfx8q1gwIkWL1BEiIbaVQvtiPY7StraVjVvaQ8nmaSci5SJk2Xmg9SZMDSTAxQUq+l
-	 sBaQC7Y+VkBa2WCNFpTLzaMvcF2EBBWwnSSLqpmjOD6HFXNAS5uIvcJdFSa82q3zy05ud
-	 lDbGZWJR4dFgly23lnNVnKPkZsk0fnAXLcFl31Nu9N6Po1teZCzGHpFCf5P9YO3A9CeqP
-	 zC15JTj0yioDpUV9YOZS4ZRdujFiOkszwJo25Y4r6hoxuPgekQCB7XyfKB+TNG1IvI2aH
-	 M88X8fXnowfIsNLhauvp2n7ah0sr2tVHugTe8VCSMsmyjBXIDV2cO9jP2bvo9CTN+Ag==
+	t=1796182280;
+	b=ws6y9XEo2ySfA3Z41D6T82pWmi5h92Qs1pBaC9sH7JSKBFYrrZ0nTtcHuyR7ClIiR358
+	 JIwWZ96YkKmfwwI5KFY5/FTFL8v05nk8NnvFkhxIlI40GgvEnZZqDCXegJ1CN3dqTsNzv
+	 ic6olDG2Tm5rjhVwM3yNaLzKUxRtWmG1VpwzDUciissBkWN8crtdZetxKi4Gvl7SUDtim
+	 6174ArLQ+8ptTARVsMLQxEW5I3pWr6ssKnaDuIHippWG80MoLsGO+aRjOhjj801rmCxGE
+	 Y0BzBqd4n6xQkA0bbeUTc3Do5jYpJnWlNZBIAW+K2H3f5wA8wtJlxfwGJRpXXi+9kWw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182238;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182280;
 	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
 	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:Subject:Date:
 	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:X-QQ-XMRINFO:
 	 X-QQ-RECHKSPAM;
-	bh=iI8CKT0LmvG8lxM/5dSq2hGpx1TL+YafNiQA55zgpJg=;
-	b=JSGiS2tiVisUg65RwOebwGfXb/NQ9yOrbeC3aR6OzsxdyO9v0Kv95ExkM6yebgxW36bI
-	 3sOFRVwY3magNphu+kCzMr28CynP57eh6ZElt9xuP9XBtCe7OVPO+qLE5pbx9kUjqDYxF
-	 MH99P6Nt14Uv9ZSCc7lNu0zQ9P+V3xG8/kSp6HYR/yYaT/54NCTvNvO9jxpEeTkQ0VklY
-	 4Drxx8Eod3kW2eFZ5dQa+0zK4tiWPkPKughoEPEYe3boo0KI4K2xZOjFgdsSCQKWpYpQV
-	 QPUUqGnbNc/t58KlvI33iLooorEQs9eQiO2O2CeCzyOxltz81ZKM5joy2tApnW6CmmA==
+	bh=8wKBgGJasDkTJPJonPZDE42Ljkg5ykVEnw7euNglfKA=;
+	b=JOPBZrIAJrqswp1LytvjY0T/99eu6+7PCKQ3yeO8Q+RZpl6dsQYbuospRaJm1+bQo3RX
+	 tDuG8ieSWpKPAdnltvdzu1t1w2QeUTbJcIExTQKsC5pxabHoo1zDiXFaeXmstLsimJx61
+	 SNZrgmxqdBadB5teYVtl5SRrHGksuYcn7H9nfmY16yuwlI8X7Ye9UOQXnmHPnh0aW0vWr
+	 ZdZLBY+IE2qMM7bPmgFUWLYn0c944RZL5WV1kNQrJMqiMTB/eZ2W6eHj5Iy4HekciG9oA
+	 TA7I5k+mbuY6pHAxI89slX0TEuu4MyNtpznebBcPlPS6DGEtNeqZo53BSRSxN+EcnrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=kylinsec.com.cn;
 	spf=pass smtp.mailfrom=kylinsec.com.cn;
-	arc=none smtp.remote-ip=54.206.16.166
-Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76722606A327;
-	Wed,  2 Dec 2026 03:30:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76722606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD7BE606A31A;
+	Wed,  2 Dec 2026 03:31:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD7BE606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinsec.com.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinsec.com.cn
-X-QQ-mid: esmtpgz13t1796182205t9efd9816
-X-QQ-Originating-IP: SpsqXahaMo5/a7tLMY/b8O2lhx1rM1o2rVOUrkLosVM=
+X-QQ-mid: esmtpgz11t1796182222t35990932
+X-QQ-Originating-IP: DXZ7ljnkc+eQs8bWC0chdWHEAdwsavm95GiBSXHmO34=
 Received: from kylinsec-189.localdomain ( [175.0.188.152])
 	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 11:30:03 +0800 (CST)
+	id ; Wed, 02 Dec 2026 11:30:20 +0800 (CST)
 X-QQ-SSF: 0000000000000000000000000000000
 X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 536882613541498387
-EX-QQ-RecipientCnt: 6
+X-BIZMAIL-ID: 16363786644464373667
+EX-QQ-RecipientCnt: 11
 From: Hu Xinyao <huxinyao@kylinsec.com.cn>
-To: Tejun Heo <tj@kernel.org>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Michal Koutny <mkoutny@suse.com>
-Cc: cgroups@vger.kernel.org,
+To: Andrew Lunn <andrew@lunn.ch>,
+	Vladimir Oltean <olteanv@gmail.com>
+Cc: "David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Hu Xinyao <huxinyao@kylinsec.com.cn>
-Subject: [PATCH v2] cgroup: Honor css refcnt on online_css() failure in
- css_create()
-Date: Wed, 02 Dec 2026 12:30:03 +0900
-Message-ID: <C3CCEE8A9F4802A9+1796182203.53583-1-huxinyao@kylinsec.com.cn>
+Subject: [PATCH net] net: dsa: clean up conduit state on setup failure
+Date: Wed, 02 Dec 2026 12:30:19 +0900
+Message-ID: <6323744BEA8D6888+1796182219.53640-1-huxinyao@kylinsec.com.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,137 +69,121 @@ Content-Transfer-Encoding: 8bit
 X-Mailer: git-send-email-compatible/1.0
 X-QQ-SENDSIZE: 520
 Feedback-ID: esmtpgz:kylinsec.com.cn:qybglogicsvrgz:qybglogicsvrgz5b-2
-X-QQ-XMAILINFO: Mom5ezI3X1cDQpTR7vfQq++MyRPb1mk7G2MipgLiYRnDG/X9fFWmdkQP
-	3eYZOUTqJC2llLfHJBHttnbeF95wh9GK6s72ey97JOhzinaVx33U7q9Pka+D+1c3N5vIMqA
-	BUOjJPiTU/MTihRXNq/sI1BWV4C51/4qaCOHUzP9gT8U26wLJhpUaf1i5SQ7deXQzMnahUZ
-	YHs9ptNI+rJZHga1wtL4whsa72r8f1ZAH+Ez6jTK1bl+I9YgryWQPS1RU7HNyUlkpH46JMm
-	tY+5s8c2T+dcvy8bn42nIpBEALaTpshHJHaZAon08qefe1dW6N7rUQG4NUVomb90qLmutko
-	csAcpbYt3u0VWkvQF/O2wWAWQJUlPHJtxtlfHpzeXkJ927yzpfbR2yMmaSFXX+8sdcUEmO9
-	gPTwl9y9rrrHWEEfaiOjrPJ/k28Jc61ZEdgLx9QgFF5LDkD+pfpL/WD3M7qUos1MVhz+N6J
-	JP0xRBW9tOfP5NMuaM8aPPi5eWr0+XTXSRAWZ8paZYToRymWOTV/haUXxOO1cAZ7SOMmemU
-	/BSgFxh4WW4ayN4pXNA6UJYNNxydqoCiYIpcb8OFod5ofQqx6MwWk1PQqeql+FyKhTLLnqg
-	D6xvqL/JoOhWi0auvE5q1ldK62b1IR4NlKa1lH7B2sWXACo8YtZMTVuqVjQWKPrDxXxtWSt
-	feR8yjrjikrba6RjOXjzSLgu+qsXf8s9PUNHii+NB0VbrwzcYy8idvfPIRsWV3GYCucra7B
-	2NWBrbA2Fg64cHUok92RUYTJImPU6FcVPkS6TpsyO75VOe7+uRdfDKTvvA9/AQhQmlilqAg
-	8oD1Xmyrq01R8xbes36DWDMmdnFXbd2RPgs7r8i0U1yF1sRGGmbYBxzK7pGjRA//r6oPNXP
-	RmfUJUthwhWykz7hWZkvW0owkFdHAGYrF0uqVAXfiXcdMXuiCR8uSxyB5NfyfuqsG+k0UJf
-	x2tysYW/a6+qU9ZTvO7NJj7u/XZ8rQ8OzfcniToMSB0bbjB4woyaCfU33tnsOjGXfpgHiW4
-	znPe5xgr0eKemlUywBxNjmRRpwI0r8v/4hXqcz1m3pGByxYQJq6WaMUxOy5sg=
-X-QQ-XMRINFO: NyFYKkN4Ny6FuXrnB5Ye7Aabb3ujjtK+gg==
+X-QQ-XMAILINFO: NuQRJUP0KJGkpTT466Ucl5Q/nNdfoZKV2IyC5hr45on6I/nplPZUR4/0
+	ZCGrCuTESpXq9D4afSYs1zbXtnwKfW+ATlmbZcC2Ggik7TjjcKkSzrDrbZKz1ezLO9iBy0J
+	5bXJR+7nc/B9Eq38mTtO+XdJkHjT3qtG5ouOJD4CWUYxdYTT9k6CiPr9/5i1ke5kWk9kHb/
+	sDYsKWvSQ9/atNwLA/MOEicaqgQXu3RfeaqQug/1kNwhkCL+y45oETb0lM6IiwTEnVaqb01
+	KFlCB0TerjM67KhJIyuKbGlmKDdnWOC+9lxaSGzxbIbDvtV6KkhxIqN/UMvykI6a0hS0EmA
+	7blcbo6UdPM3YQTVyD5hzLmzhttQw+4U1QqMHW7larR47eJ3JlnfFJyMT4n9BukssJyiUZD
+	g2Rp1walVrxQ2cZ1WhdE6PA+sfH2gRuAnUf23IB5rypSp70lV9w6vD20LHvoxRxO9UPE/M+
+	yZKzkMj2+yurHh/Hn3UvZDZpQhageDm1GBy3eZfM5GBqJ/MpCXXGLbFBC8lxKuz1AuiRVZf
+	5LhjFITBpb8WkmQiynW4eTnQvggaC+fWzYIHZuGWONAKlLmyEdv6q2SeAIgBZ7h1Tit54Qd
+	fVq3kUbe0FcpGcMKm/fJw3qNcTGzAGnSg3A+lmwn+jAdkfetN/9EYb0ArgfJ6q+wcH5cxp/
+	OdOFHLGuulpQKktp9+yRjAdPlisFFQ6rEN7IUFjyigSIJFVdUKJn1+znr0u8sItB/fDVqqq
+	9OvTlfMZ/zcxlnZUXP/jcDZrhlBmdYVmC46YZUZ9fg0wSbhcylJu1aiO90tB/GErzl1FkBg
+	cF105jpaEjmVFi+W3THvCvxb3dIudRKPPuqW8Qd6N5E06aU1IBiYZ/Foe+D5o2mSj9Zgf4R
+	YkIYCFSZfJ6RLs9R0kR5gxfdiTQi5LVAp6W7g7oA1kpaACecHD8HJwoW+70EdR7PjtCCgr1
+	+FR+FzP8C14XM+uyNRIRO5H3NNMJkcrDrO7zl8LyjvC+2yqCB2l7Y4y5Gkmos1q6VIlGQ9i
+	s+c0J92vxkYyA+QY25+W900nGGmHeE5dmTOlxiE+I2xTsX53JRHc8Vzkqbtq5lMO1Buz8BB
+	w==
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
 X-QQ-RECHKSPAM: 0
 
-css_create() intentionally links css into parent_css->children and
-publishes it in ss->css_idr before invoking online_css(css), so a css
-is visible to iteration and ID lookups before and while coming online.
+In dsa_conduit_setup(), dev->dsa_ptr is assigned to cpu_dp after
+raising the conduit MTU and before dsa_conduit_ethtool_setup() and
+sysfs_create_group(). However, the error path only tears down ethtool
+ops and decrements promiscuity, leaving dev->dsa_ptr dangling at cpu_dp
+and leaving the conduit MTU raised.
 
-Commit b00c52dae6d9 ("cgroup: remove redundant cleanup in css_create")
-removed percpu_ref_exit() and cgroup_idr_remove() from err_list_del,
-leaving online_css() failure to unlink css->sibling and schedule
-css_free_rwork_fn() directly without killing css->refcnt or clearing
-ss->css_idr. Concurrent RCU readers using css_from_id() or child
-iteration followed by css_tryget() can acquire a reference on the
-failed css while css_free_rwork_fn() calls percpu_ref_exit() and frees
-css via ss->css_free().
+When dsa_tree_setup_conduit() propagates that error to
+dsa_tree_setup(), it skips teardown_conduit and calls
+dsa_switch_release_ports(), which frees cpu_dp while the conduit netdev
+remains registered and active on RX (netdev_uses_dsa() /
+cpu_dp->rcv()), causing a use-after-free on incoming packets.
 
-Kill css->refcnt with percpu_ref_kill() when online_css() fails so
-teardown proceeds through css_release_work_fn() and css_free_rwork_fn()
-only after all active references drop, clearing ss->css_idr and
-unlinking css->sibling with CSS_RELEASED set. Because a failed css
-from css_create() was never online and did not pass through kill_css(),
-guard css_rstat_flush(), ss->css_released(), and nr_dying_subsys
-decrements in css_release_work_fn() with (css->flags & CSS_DYING).
+Additionally, on multi-CPU port trees, if setting up a subsequent CPU
+port fails inside dsa_tree_setup_conduit(), earlier CPU ports remain
+attached without calling dsa_conduit_teardown().
 
-Tested in QEMU with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
-CONFIG_DEBUG_LIST=y, and CONFIG_FAILSLAB=y injecting -ENOMEM into
-mem_cgroup_css_online() during cgroup mkdir and subtree_control updates
-under concurrent cgroup.stat reads, with nr_dying_subsys counters
-remaining at 0 and no kernel warnings.
+Clear dev->dsa_ptr (followed by wmb() matching dsa_conduit_teardown())
+and reset the conduit MTU on dsa_conduit_setup() failure, and tear down
+previously configured CPU conduits on dsa_tree_setup_conduit() failure.
 
-Fixes: b00c52dae6d9 ("cgroup: remove redundant cleanup in css_create")
-Suggested-by: Tejun Heo <tj@kernel.org>
+Found during a GLM-5.4-assisted code audit and verified manually against
+mainline; compile-tested only (KCFLAGS="-Werror" on net/dsa/conduit.o
+and net/dsa/dsa.o).
+
+Fixes: 17a22fcfc84a ("net: dsa: setup and teardown master device")
+Fixes: 0cfec588ec21 ("net: dsa: use ports list to setup multiple master devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Hu Xinyao <huxinyao@kylinsec.com.cn>
 ---
-v2:
-  - Keep cgroup_idr_replace() before online_css() and instead kill
-    css->refcnt on online_css() failure so teardown honors active
-    references via css_release_work_fn(), guarding online/dying-only
-    cleanup with CSS_DYING (Tejun Heo).
-  - Link to v1: https://lore.kernel.org/r/25ABE1D5225B64B1+1796116222.35099.6566-huxinyao@kylinsec.com.cn
- kernel/cgroup/cgroup.c | 47 ++++++++++++++++++++++--------------------
- 1 file changed, 25 insertions(+), 22 deletions(-)
+ net/dsa/conduit.c |  6 ++++++
+ net/dsa/dsa.c     | 19 +++++++++++++++++--
+ 2 files changed, 23 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/cgroup/cgroup.c b/kernel/cgroup/cgroup.c
-index f6df192..2982eb8 100644
---- a/kernel/cgroup/cgroup.c
-+++ b/kernel/cgroup/cgroup.c
-@@ -5772,27 +5772,30 @@ static void css_release_work_fn(struct work_struct *work)
- 	list_del_rcu(&css->sibling);
+diff --git a/net/dsa/conduit.c b/net/dsa/conduit.c
+index 1470885..4a56585 100644
+--- a/net/dsa/conduit.c
++++ b/net/dsa/conduit.c
+@@ -467,7 +467,13 @@ int dsa_conduit_setup(struct net_device *dev, struct dsa_port *cpu_dp)
+ out_err_ethtool_teardown:
+ 	dsa_conduit_ethtool_teardown(dev);
+ out_err_reset_promisc:
++	dsa_conduit_reset_mtu(dev);
+ 	dsa_conduit_set_promiscuity(dev, -1);
++	dev->dsa_ptr = NULL;
++	/* Pair with wmb() above so packets stop entering the DSA
++	 * receive path before cpu_dp is freed by the caller.
++	 */
++	wmb();
+ 	return ret;
+ }
  
- 	if (!css_is_self(css)) {
--		struct cgroup *parent_cgrp;
-+		cgroup_idr_replace(&ss->css_idr, NULL, css->id);
+diff --git a/net/dsa/dsa.c b/net/dsa/dsa.c
+index 2771c34..3622030 100644
+--- a/net/dsa/dsa.c
++++ b/net/dsa/dsa.c
+@@ -786,7 +786,7 @@ static int dsa_tree_setup_switches(struct dsa_switch_tree *dst)
  
--		css_rstat_flush(css);
-+		if (css->flags & CSS_DYING) {
-+			struct cgroup *parent_cgrp;
+ static int dsa_tree_setup_conduit(struct dsa_switch_tree *dst)
+ {
+-	struct dsa_port *cpu_dp;
++	struct dsa_port *cpu_dp, *prev_dp;
+ 	int err = 0;
  
--		cgroup_idr_replace(&ss->css_idr, NULL, css->id);
--		if (ss->css_released)
--			ss->css_released(css);
-+			css_rstat_flush(css);
-+			if (ss->css_released)
-+				ss->css_released(css);
+ 	rtnl_lock();
+@@ -798,7 +798,7 @@ static int dsa_tree_setup_conduit(struct dsa_switch_tree *dst)
  
--		cgrp->nr_dying_subsys[ss->id]--;
--		/*
--		 * When a css is released and ready to be freed, its
--		 * nr_descendants must be zero. However, the corresponding
--		 * cgrp->nr_dying_subsys[ss->id] may not be 0 if a subsystem
--		 * is activated and deactivated multiple times with one or
--		 * more of its previous activation leaving behind dying csses.
--		 */
--		WARN_ON_ONCE(css->nr_descendants);
--		parent_cgrp = cgroup_parent(cgrp);
--		while (parent_cgrp) {
--			parent_cgrp->nr_dying_subsys[ss->id]--;
--			parent_cgrp = cgroup_parent(parent_cgrp);
-+			cgrp->nr_dying_subsys[ss->id]--;
-+			/*
-+			 * When a css is released and ready to be freed, its
-+			 * nr_descendants must be zero. However, the
-+			 * corresponding cgrp->nr_dying_subsys[ss->id] may not
-+			 * be 0 if a subsystem is activated and deactivated
-+			 * multiple times with one or more of its previous
-+			 * activation leaving behind dying csses.
-+			 */
-+			WARN_ON_ONCE(css->nr_descendants);
-+			parent_cgrp = cgroup_parent(cgrp);
-+			while (parent_cgrp) {
-+				parent_cgrp->nr_dying_subsys[ss->id]--;
-+				parent_cgrp = cgroup_parent(parent_cgrp);
-+			}
- 		}
- 	} else {
- 		struct cgroup *tcgrp;
-@@ -5982,13 +5985,13 @@ static struct cgroup_subsys_state *css_create(struct cgroup *cgrp,
- 	cgroup_idr_replace(&ss->css_idr, css, css->id);
+ 		err = dsa_conduit_setup(conduit, cpu_dp);
+ 		if (err)
+-			break;
++			goto teardown;
  
- 	err = online_css(css);
--	if (err)
--		goto err_list_del;
-+	if (err) {
-+		percpu_ref_kill(&css->refcnt);
-+		return ERR_PTR(err);
+ 		/* Replay conduit state event */
+ 		dsa_tree_conduit_admin_state_change(dst, conduit, admin_up);
+@@ -808,6 +808,21 @@ static int dsa_tree_setup_conduit(struct dsa_switch_tree *dst)
+ 
+ 	rtnl_unlock();
+ 
++	return 0;
++
++teardown:
++	dsa_tree_for_each_cpu_port(prev_dp, dst) {
++		struct net_device *conduit = prev_dp->conduit;
++
++		if (prev_dp == cpu_dp)
++			break;
++
++		dsa_tree_conduit_admin_state_change(dst, conduit, false);
++		dsa_conduit_teardown(conduit);
 +	}
++
++	rtnl_unlock();
++
+ 	return err;
+ }
  
- 	return css;
- 
--err_list_del:
--	list_del_rcu(&css->sibling);
- err_free_css:
- 	INIT_RCU_WORK(&css->destroy_rwork, css_free_rwork_fn);
- 	queue_rcu_work(cgroup_free_wq, &css->destroy_rwork);
 -- 
 2.43.0
 
