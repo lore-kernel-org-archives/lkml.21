@@ -1,97 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796230203;
-	b=JjKrnywv3um5khCohjXvdSTyxW2yCLWtmE68qcZWOqYaRQx/yhOuLMu3bQo/PGrBmn9E
-	 3jx0BpGCGnWJJC8Fo5ai+BxTIw6vpnLTgbMAkPsgPT62uUOp3GqgQoSOqFak7EYcW9ASy
-	 TF8tITFqcIbmIWOWdMDaEjMki4QxYXHSYq0ykLTvag11CKC7iQ2AwXnJkea3f30FKG+8Y
-	 qz74F9T/hSB7zWCswfrD2kZNoJnhmknwyzqIqTQTg7qwf9kblWim11gX98aVT7W+btP3I
-	 ZsBJ14JnXi6eUSquzK2NM01J30z3jc2arH35V4U4waIfaC3WLzCKzNw6pvNZGEx7WlA==
+	b=u/u2r+xYPgxpSzG0hI6Q74uQ3jHISCTKR6nNO00suPoJ63PwsRqmsdHg9l8mpmENnuCj
+	 bDPWyIS9udoX/Zka6EyEamYtSfMBoGtOS4ozyGM9J7/sdYqyYBvWtkcj9Ph0yZxJj8Cfg
+	 dsZS8/hkeZWpcans/sRI7ZteeE+W2WTaOpbMr8vtcKo28KKtqnVg/Gttc1/2dJTLkuO1d
+	 eXsart/C0czjsQIXnbi5N3v4HE2sSTZbgCrx+cOUid9R5VY+PAMPzLS8znzRQEvqoaVNu
+	 UslmPkwR2NVDFZ0fL5Np59VgkBoC7SHX9ja1JzwRBew4HZjlVpNxIgpqizRxsCqbcsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796230203;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P9k0aDMeCWNuo1hb3GoPPyn41FEhP/NKQYoCbcosVkY=;
-	b=0ZBFiHNdGQ62SA6JKQkI/DXXBSVuzJm16D5qm+1Rd3jRHW7T/SWL9WDK6BsqvyVaJA53
-	 9fP1VetiegWYzWe5HF8RtyTpOvdJRTz1QQ2hSFk0DlLZoJVt1s2QP/nNu9eManqQhT4VY
-	 ZRAyh7VYLouYAnuAkyHreqo5LRSb3o3oKwzk4l7tUF/7Lofx8KQsqCv6F0+gppKllnK9s
-	 nDI2mALRkcN1GKsP/7TuYzcDfehc57HO4VyU7LsoxreMUY4dODrS58H8Luqg9mF4ACSEt
-	 u9YRUXuP3Lr/x6naQckzUk2d2FoF6r2zR9lmx05YZp787JG5bOJ1Zr11JwiFpZTvBHg==
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=NvZwe2AtXRF3AVJ7vvT8qAI1ShkdA39lIvKqr+4DB8w=;
+	b=4Iz8EDGuu0Nd1oNjOR2dzcyQJ56iuWoTmtgUzmgtOzveWL7Fr4et8BVtnc/vqW78e+U9
+	 /HiMeFRDGp5uYe8ybTbAl8u+uf+KCRKcdR1TyRU9Gr717rBlwkO5TItYxyCxRktSN7t8O
+	 vK597xG88Kqth8k+I3F0LNjbHdn2Oz+4rW2BG9pi9hVIM00MqB7lKYCPGFVA2JTorLw3b
+	 pUr7iihGhr6dEdp8g7YmZRob8LDUeToL1E6Sq5nXZQw9/Vlmu/3Cd/vNj2M7LpYh/5e1p
+	 I2fuxyrpgSYyRjmZOPIOXwpL7lNE5HS8UwmoHqkOOryRKwzLkc2OAxDwnv45Ma7+ITA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=stellman-greene.com;
-	spf=none smtp.mailfrom=stellman-greene.com;
-	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UTRaw6Q1;
-	arc=none smtp.remote-ip=209.85.222.180
-Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=bsrQRHwM;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=LF65otUy;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A5F7606A689
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:50:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A5F7606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EC69606A696
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:50:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EC69606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=UTRaw6Q1
-Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-94961d90b79so1305457085a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:50:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796230201; x=1796835001; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P9k0aDMeCWNuo1hb3GoPPyn41FEhP/NKQYoCbcosVkY=;
-        b=UTRaw6Q1YBJL1xGCAdm1MYH15gdSKpn/haFLI3wjWukTm5qQAYv/6KOOZOLTi+8CQT
-         MI+L5GwPpI+fdBP81ibsvBOiDQ8HOc6ySezqxdjtwa4jzv9q8YNmYPvi69Rmoefw0j2V
-         +fhgo2wlqwUqEsIOxDroDFyDNjMM1S5oEyuu7Us+/LD14LVX1yFZeM1TYgQ7MQe+msor
-         NYC8cjxJd4WRHAl8Y/Fxa094Kq9aBYsoZ/l2UXLw9D0YkV+c2UhNnv3qblGN7LJgZeQ8
-         RhU9Bzx7cS4Ky6Kb4/MiP1vQ2MNW5sQfO/UmNjGQVz1VVNRTD+mcl94aXdjNEG/6rCiK
-         RnuQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230201; x=1796835001;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P9k0aDMeCWNuo1hb3GoPPyn41FEhP/NKQYoCbcosVkY=;
-        b=aUy3QdogI3XhFHizvlzKtrQ/N8dBgFGu3q4HllpzwvUl2jwLVjwfbtOU8yyfaN728q
-         46/cteIkIVpaOt9bk1Q3v58lFJEb9EMV4I/ToG+hxzf4E72fIcaJaqVZrqXxXEly23Mx
-         gJ0MHwXXx0NuJwR8tlfffldbIvmbT2ETJbdwdaBEBxUtK7B3zdxUmjhQZbA+nmj2M66y
-         Ww2E2YABy7VC4fk2R49ZguLLQGQIakvaMH1smvTdViO2LrnKrIbqMQ+UE7kYdgBHlLnU
-         sUTXmzstxy84FrEZ38da8mFe5RucGTDllhZ0uw/TcLQ4u3hZkED88/WvrcWRhHO8y/sF
-         3U9g==
-X-Forwarded-Encrypted: i=1; AL+hErFAgL4IG6Ba3p8dHxp2cuM6/tV1flbSguSx0eIFp1nbkIcYjqH7XuRmtSGCuT0HSMyoPDGom5vDtv3OPX0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8m+hkiAgCF9Bs5rsSazOUFSQ22DI5YeqFJcP4dYUoFkAZv6SeZ
-	TbiyxH34lXz8i9j2s30R7XnGdThbiJ4HWpp/jBLyEWAucUU3sh3LneOJer/q3F9Iatg=
-X-Gm-Gg: AZFdTZdfyO4G9hEl3mV1ktMqhO6b+P1TdpH+peSPjOe+RXRIRXLmmjKWxZOSNv0fieO
-	3JK5M1TN0FbWaWfTv+wAVe6cegk/hAMcTUSwChkawgZKN1zR5cEatifibwI2brmYRdwaKCMz4cF
-	maAG0/tiKAd1IY3wbfjKcQaroiMatK/53mm/74H15YTFCMZg1KRCjTbMdYfv4sJR1EJ5ZOGXLS6
-	hQyl2fvBCLwI7mEBccqxdsJBnHSemncDuyXnA+IF84IgkQWvfnNsKshk914KSUJE0fklYnT+142
-	CtLS/oynvebrYaC1p5ZrH/RFhagSFebNlI+LHdUo8/WsN1xVYGJRqHLRdaj+qDTliJ6AnHsjWp3
-	isAr0yRCSpf2+76Jyf/K/do96lpVY5B3WjsPVBhwN8Sp3iqBXpAGHJTsTKnhcBcFd7gu3/er7rG
-	MCsplJ6Mgqk5KYLhd/v5arHROwR3DsbaA/T2Alu/d5hvfumwWD4OqBMLdyDXGnxy89FFOP5nQcu
-	gCkxCtvg6Rh6J8CUrOzWXEltOJj02u3Z77OkrDPrstXk2fa5nDlfIA5AS6IvXjJNA0MDKXkPND9
-	eNh5gsTQBJoXoz9bGnjn9OsNXaUOCtZt6hljZNfFTA5fgGLYt7B9G5Gsnzxvb3wqHTuMsefXdIX
-	KsYi5LMMQrOQjYDWb2vuDdg==
-X-Received: by 2002:a05:620a:404b:b0:93e:cd74:33b with SMTP id af79cd13be357-949ba95dfadmr7998474985a.27.1796230201583;
-        Wed, 02 Dec 2026 08:50:01 -0800 (PST)
-Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-949bb35005dsm3129553085a.11.2026.12.02.08.50.01
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 08:50:01 -0800 (PST)
-From: Andrew Stellman <bugs@stellman-greene.com>
-To: Jeremy Kerr <jk@codeconstruct.com.au>,
-	Matt Johnston <matt@codeconstruct.com.au>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net] net: mctp: Reject duplicate wildcard-peer binds
-Date: Wed,  2 Dec 2026 11:50:00 -0500
-Message-ID: <20261202165000.49967-1-bugs@stellman-greene.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=bsrQRHwM;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=LF65otUy
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id BEFF013003E8
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:50:02 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 11:50:02 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796230201;
+	 x=1796233801; bh=NvZwe2AtXRF3AVJ7vvT8qAI1ShkdA39lIvKqr+4DB8w=; b=
+	bsrQRHwMUJXKNx5G9zboTjOKm4B4AexAq2RRqrWof7CQmxc64AI5+krXVNR2WjDz
+	MooeoFDwKhYEqngN+7Ypfxojlbcv89ka6+jw7uzwBnKZz2TeK1zI1KBjj0/MOPHt
+	hUZaTNbwTOQjnUIxXqQSQ4isOh3wM3RwGs9ljNVZ45FgdUKCfQ4atqX+JcmUou5r
+	CMCf/YnTGnHRjAmena3b/6acZgYaqwais4xaZ3ZDqdMM2snNuu4k/OjMnul822Qm
+	6zqZvSo5tIfUNlhRvytncWwOFNx50hTeVLNpOqTm3u95BvRqXOmDD2PpFHIwQaC5
+	kjs4WI0dHu+YuxmgA1/hAg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796230201; x=
+	1796233801; bh=NvZwe2AtXRF3AVJ7vvT8qAI1ShkdA39lIvKqr+4DB8w=; b=L
+	F65otUy5r2XFtu/BP8BAEaxp8WT/UFuX4V00oRN49Iw+doSfui0igHSPBiSX/ZLB
+	a+82qezZGdZdTso8ylzQHPscExpUozADt4zNiJ/22Md0YU8+CkwwHU8yjW/sbZ2g
+	thRLtjONCQvs9lr2x9FbvixRqSDnGaP2TIj6xWKNJldCohRdgfVQACglSWa4twr/
+	1VHjiqUj4K/NROSRTH6ZUpZiWV80BHw1Liri+eBp1J3O/IveUUhSg8GUOBlru7Uh
+	fR4UPMppehkFoopYC/LNN5ldSgyOEq6jAwMo2xNz5DYf2dPUK7KnjRHiOa8DLMlE
+	fukOlZpucIqO+EYFhU7ng==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796230201; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:Lf3akHYq6VE6DV7muwLhLnIBTxOB8IxwnuYAtSL1PtOVkD5
+	Nj0NgYwmxxg4HOUEbErwPGmTVuhJw39hNhv9zpfB/fFnVIMq2dyLSwxucnal1d8d
+	a/ZYvjUFk+Z4NR3oNWt/JYc/MECNzzHXwPFN8aIU/G1Gfmfl+czyl4rjZfdByGyT
+	BRlXII84/oRW5K6cbYwa7B4r5gWjoa/qDPtQ73OQE8ypcusnuFKuMIqzWnqvSxZ/
+	LBG7hiuwHtbVdn46MJYwMptEaahrQgfXGNsNZFR76GMEtJB4rpNW+tMqgx9sPW+s
+	DrTH118zW7rzBi+/lE7xJMs+XRRTHHKJVpo9X3A==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:JIGu/NAjpCN8UMjuRDjvbCGFnX4FOn37XiDpqJ2BKYg=:Ql9Fsq+NyQRkGGq4QyK4lO9U7RikEjpFVynYUN8FkHQ=;
+X-ME-Sender: <xms:OUwQa_BpVRbLkWwPsB0dv_q3D8yjHCpNSN0AKf1HkJxCix21BTM6Tg>
+    <xme:OUwQawWPWuQopx7rpyFXGBpza98etgw6GuCWZvRbw543O62smZe5Eq-WFzFyJyLO0
+    Idp89ZotiNOSXR35p8RD7dyn0EhSqCdFOhnw7pfPRABzuG9saiHDCWY>
+X-ME-Proxy-Cause: dmFkZTGGz2hw3k5REP7FW/mhiL650e2CJNhtC26MZHPbk/zp5OpOk9YWTrq5IQPyWH4D4E
+    3P8OVOJ2c9rDlYpzmuyw5o7LDHHpC5HlH2YnU1n/pKU3qYpgwe90Vw6PJsYTK/UR/5Kqkf
+    VuviMD7aa0AsZby/7MH8/ywWkqbMr0Sm5te4X5IRmU7T7a532eqo/XKFdzbxnEDX7MpbO3
+    pglweyYeYyxhNOGdgSK8gEUB4xelRwFttp/MIP+EkyNT2XMAdG1N1YhrUkBWQaS0LwAkyD
+    Sk2nym+YYjN5lSdgMKFIcDLg4fLJf69mBs2/0i98+wVqupJxWe56YKub9oJon83oehhfWw
+    cKHdRaY1JTe+vJ8cidlND35dh8+Wd1f9t/851BfOw6+tadaW4yT2dzaIkjITYgDD+AFdgP
+    54usw8tnv0Yp77UhtspeHr2WdtxcQI6uI4XhuuTur87AXuDDbAZ0jTwxMtqciAKsQsvo4z
+    BAjI4hvCOroMIJH/9yv/IXJpedNBIzKxYenF/HBhkuC+pDwuC2Hy7d689zUU8KzOcIh7th
+    IA+b5+i8hzw6qpf00pkL09nB7L+CnhxZ9gc8ApD6GzcYaMDvA4DS1LPXhgtB7qi+swKS/h
+    HwMpVWLDMK+zHRcVO2BWTTEid7p1fceH2k5KfQU3vhWH2HxQ1+mGUEqzuTfw
+X-ME-Proxy: <xmx:OUwQa3lPDd46znxdaO7_1b89m5EABcKuQuN-D_XTvPLBbl1-nYf1zQ>
+    <xmx:OUwQa9GQa7GHL34w0eUifacYlQv5hAE3Jcn6rdITEs4__juWD6upBw>
+    <xmx:OUwQa_5K2Ng551qA5hXfiWWbSA8mnNQoRz1DaTJsi_VaI6VgXtEQ-w>
+    <xmx:OUwQa1mQT5xTwHfGTVnewS6A5ILRLKzUtVYS8njMLBxsztvQijxsAg>
+    <xmx:OUwQa18s2LhoG_KqPIrX0oqAdswILlFprvLZST1PdRASJhFTHfrG-1La>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 10114B6006E; Wed,  2 Dec 2026 11:50:01 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
+From: Josef Bacik <josef@bacik.io>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Tejun Heo <tj@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>, driver-core@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH 1/2] kernfs: deactivate a new node before publishing its id
+Date: Wed, 02 Dec 2026 16:45:13 +0000
+Message-ID: <20261202-b4-kernfs-new-node-v1-1-25b4eb0468a2@bacik.io>
+In-Reply-To: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
+References: <20261202-b4-kernfs-new-node-v1-0-25b4eb0468a2@bacik.io>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,50 +126,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-From: Andrew Stellman <astellman@stellman-greene.com>
+kernfs_find_and_get_node_by_id() can return a node that is still being
+initialized, although it must fail for one that was never activated.
 
-mctp_sk_hash() hashes an unconnected socket and one connected to
-MCTP_ADDR_ANY into the same bucket, and mctp_lookup_bind_details()
-matches both against any source EID. The duplicate check treats them
-as different peers, so a second bind() with the same net, local EID
-and type succeeds when only one socket is connected to ANY.
+Commit c25491747b21 ("kernfs: Add KERNFS_REMOVING flags") made it test
+kn->active instead of KERNFS_ACTIVATED. The flag is clear in a zeroed
+node, but an active count of zero reads as active, and
+__kernfs_new_node() only sets KN_DEACTIVATED_BIAS after the node is in
+the idr and has its reference count.
 
-Compare effective peers (MCTP_ADDR_ANY if bind_peer_set is clear). A
-duplicate bind() now fails with -EADDRINUSE when only one of the two
-sockets is connected to ANY; it previously succeeded.
+Fix by setting kn->active before the node is added to the idr.
 
-Fixes: 3549eb08e550 ("net: mctp: Allow limiting binds to a peer address")
-Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+Fixes: c25491747b21 ("kernfs: Add KERNFS_REMOVING flags")
+Signed-off-by: Josef Bacik <josef@bacik.io>
 ---
-Tested on net-next 19c484e12ed2 (7.4.0-rc4) in arm64 QEMU: a duplicate
-bind() succeeded in both orders before the fix and returned EADDRINUSE
-with it.
-Found with Quality Playbook
-(https://github.com/andrewstellman/quality-playbook) running Claude Opus
-5.5 and Claude Fable 5.2; the fix was drafted with OpenAI GPT-6 (Codex).
-A reproducer is available on request.
+ fs/kernfs/dir.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
- net/mctp/af_mctp.c | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
-
-diff --git a/net/mctp/af_mctp.c b/net/mctp/af_mctp.c
-index aa22c0860712..39e966996c54 100644
---- a/net/mctp/af_mctp.c
-+++ b/net/mctp/af_mctp.c
-@@ -729,9 +729,8 @@ static int mctp_sk_hash(struct sock *sk)
- 		struct mctp_sock *mex =
- 			container_of(existing, struct mctp_sock, sk);
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 800af10d9511e..9569588aac751 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -668,6 +668,9 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
+ 	if (!kn)
+ 		goto err_out1;
  
--		bool same_peer = (mex->bind_peer_set && msk->bind_peer_set &&
--				  mex->bind_peer_addr == msk->bind_peer_addr) ||
--				 (!mex->bind_peer_set && !msk->bind_peer_set);
-+		bool same_peer = (mex->bind_peer_set ? mex->bind_peer_addr :
-+				  MCTP_ADDR_ANY) == remote;
++	/* must be set before the idr publishes @kn to lookups by id */
++	atomic_set(&kn->active, KN_DEACTIVATED_BIAS);
++
+ 	idr_preload(GFP_KERNEL);
+ 	spin_lock(&root->kernfs_idr_lock);
+ 	ret = idr_alloc_cyclic(&root->ino_idr, kn, 1, 0, GFP_ATOMIC);
+@@ -683,7 +686,6 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
+ 	kn->id = (u64)id_highbits << 32 | ret;
  
- 		if (mex->bind_type == msk->bind_type &&
- 		    mex->bind_local_addr == msk->bind_local_addr && same_peer &&
--- 
-2.53.0
+ 	atomic_set(&kn->count, 1);
+-	atomic_set(&kn->active, KN_DEACTIVATED_BIAS);
+ 	RB_CLEAR_NODE(&kn->rb);
+ 
+ 	rcu_assign_pointer(kn->name, name);
 
