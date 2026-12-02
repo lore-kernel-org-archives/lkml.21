@@ -1,55 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245452;
-	b=vNMls59ivvYJ1BWcLx2A0IoifHUq5NC4J1Cs4+E4X7qjSS5WnW0j+rToUOon9/6JEY90
-	 r6wH4iInJOCWfjIU1IkYQPTwlkX02ZNsagOJiwvmuXoqSTYGBHWDoVOWpD4U0TfJS6rGW
-	 ZJrhobpkoTjv2ncrjp80XXhmWoOL3/L9VYpxt5AAFIu/mDd5GQmp4kCebA4GO0zkznDID
-	 PyL+q2G34Tycf3FqOe4D+Fg9C8vaZnbakDYHH6ByE3MYlOwcRAR8xeU9fmSaFMOvJKRek
-	 sGsWiyTrHksJ8x+qM18ZyP8wK6fDXEInnOKgLGzSY0GwL5/14uMDHBHAc8JRoa8AYpg==
+	t=1796245461;
+	b=0g6t4jWuuPnf2J7Oi2biDJXA9tFjk+o0aG3j+2qQ+cyT4KxqT8zIcsemKCT91A7B2qj0
+	 J0yEue056/jIdpVRi4nnFTN4623s4e6/JfYl4aFP+dXRbIKCp3aaVs/KIjRETs3LlmyvM
+	 5kPXBFEdR4a81Qy/y4mjr7pQaxU+HWNQIKxQGDOrMHLxPWkA2sgadCKXqcUoIG/mFjYcW
+	 CXYrTMTuL/AgzcTqxDWfcG8Gpz5Xj5yGxACcgNWRO9Lcd00/WinGC0uiKWAFH+VMMcB9x
+	 QGdmN4f6IkxsydB2ujwfuFAMfa2Zx63QI+3/XPiNRNy2Jv/RqMD5jTLqLli4lKMHc3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245452;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=AhSLzcu1PA0IQafJOTPsA+ayii8ypJyfDjQCZ6vFdHQ=;
-	b=uFl8wocasLYFaiiGbfWW057g2TET4ybdGCPKaXLAPpsfsQeBH6QuJy92r6wvLvE8AOkY
-	 mf/NT8k7fExkcSlIN2q4H5RggaoXiEaiLaAg/BYYFZMfSZxbADGyzujSuJqD2+tcDMCG4
-	 aL1Au8KFz/CV+wd02rUMhU/dPUAOURpBELidGsASWValM7ySYcsN7j3H8QlMbx207qAsJ
-	 /F74DPVhvV4GK8XzVBBJ7nabVD8znlhrNYQ6cXYJPZBVfbBl7P1ihXLo9vFuhCYEAiPUv
-	 nbUOHofKymobnFqlqf+oEdXb4aNPA01ijd5t6BCu8BDRSB5MqCnnb6cZFjyixjxQFmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245461;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=QNZI17mDOdo6WEUcc15Rhg+NFlB7qgT8+Ggv1+EHWxI=;
+	b=d4gqWq/8k4XL1CAS4ikLWRjusneExUFHRm9YVTcPCDWb+875Ncm5Iy32uLuapbqr8Qus
+	 RIk+fTUChmWaWZH3aIlKI0P0Ly0ix8v7CrBhk7avCd/tB/WdwxcIQI/u4xoA4v+WnTfbq
+	 a9Hj73H0R1yPJaBHpMcElGSEOY0oXnGGFcL/QfrSpAFf8Zz3eRsgSjpRwLIriGzW3oebP
+	 YDIfH3a4pdYZkIal44qZbh9EyBjySGbU8hxe2WwWT9U2qqVQ6ulXxAxdzFRsSd9eDT11a
+	 Sb+eb3CJq6LzyUcqdVzIoqbnZlfwO1TbKPmkoIs3d0E2Q6VgK/6jn3kG1ev3wfp9sFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TupSTW0v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cC7gkZJ9;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5607606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50559606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 50559606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TupSTW0v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 67FA41F00896
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796245452;
-	bh=AhSLzcu1PA0IQafJOTPsA+ayii8ypJyfDjQCZ6vFdHQ=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=TupSTW0vARHbukvhyMjhrBNHMh5qeM4oc3SlQUOdtP89DVxBZn97fIxqhuyCjB182
-	 5ftEOkT5jVKYDyvNIAaWasX0j/j3udmoGNb6lMgk6TypAKfZnXgjQC7i23KS4lL00G
-	 XbmR7rQ2/I1NkrMtCNeoBhCKZ6JiTL5n3Xun+9piD+y0rjiitMCRibVgnv7tKJCgnp
-	 jlOQeN0uN9NhW6yxUyxJoL0o9y821v492MX+5rulL3VoQbB7u8GuibbTdYjA+DENiu
-	 yOhBoYGeetvyoTFAUAD6sJv2SosxUJQTLkiGM0FbAnurT3Osu5+IUM2HzgQqX1tkDy
-	 8cIdqzRAbWC/A==
-Received: by mail-ej1-f54.google.com with SMTP id a640c23a62f3a-c4d2b741ed9so2169064966b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:04:12 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEWuCqOz0k0Ki+yIQMQoHQ5EuICf+LneKP0BGroZdOpyzbKgIE9Ij/eflMkCjVuZ2zCjxm7IMEquhzb4wY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8P0CwTPUaxyPv/MsCDhjnY8RBKJOQmum12s1dCNn1cy5LqHlMT
-	5a7RxzA9uhRUP6jOoGxxCkNuMNLdTlqpCDFXiE6+1eJgzao8KpFdJ0eQl542agA/9NxFwHLDJW+
-	Gyu4OQZdFQ63Z6YVf7nKh9tOct8OS7iI=
-X-Received: by 2002:a17:906:f583:b0:c52:1c03:2cdf with SMTP id
- a640c23a62f3a-c521c03327bmr818369266b.34.1796245451400; Wed, 02 Dec 2026
- 13:04:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cC7gkZJ9
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-8632a144987so8617708a34.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:04:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796245459; x=1796850259; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=QNZI17mDOdo6WEUcc15Rhg+NFlB7qgT8+Ggv1+EHWxI=;
+        b=cC7gkZJ9LjQZ0H+V/Smt2LXGQsd+UEvKq9AlBnM0q64y7hYl9vpyROyUnxV4OySP01
+         NqU9PmqhnSHTNTpY3Zo9CbNCCSvEbLBa0+Dl5EhcQsY3jtV25zcyppmghBgQQK4NAcHI
+         +fP2Zd58OniIo+GeFl1hznM6dTBUTbIzqdOH6m3kPbbRNTT3IFb438WG0FMiqkkxb7HU
+         cUto91hc+huSicwaUN/AJkecnWBb+t7xUW7HapIOPi8ufzz5PXYjp+N2CqpqWct/AzPo
+         2PNu4fTjxgZzigkPR/uHcmKcPzuEoYAjQ/V/P/9XV5RO6AGayJodyDGmA79VXd07WNLR
+         N5aQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245459; x=1796850259;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=QNZI17mDOdo6WEUcc15Rhg+NFlB7qgT8+Ggv1+EHWxI=;
+        b=wTctV7khgoL8IZX4bSTMUnt3/y58VYN73CVimhmLDqmoHAo8VHjf5vUGYlha/Z7wTy
+         CQoJjX5Ulwti1teSicsdvq/TNw2MswkRjpDCvp7TpcWf5IaetolxIMctkt8xN55UkO2g
+         xSH0UD9xS8X0XHEotgNfKTC7rK9PJH09Hg8QV2rlXAvQzTKUM286CgNfD3P4TI7X19bs
+         Kevei2jydZk39oDrU/aTXaeBN79zTHSIfJBiTLdRs/buSGR6g2K17pM+SPJGx3z0r5jD
+         ZU/5l0ir8nR6UTTZFundkX4bEQoRWCPmQxiMIbidIKmeQPkHrPMkW1TSDYUkyl1D2Xf5
+         JLsw==
+X-Forwarded-Encrypted: i=1; AL+hErGRYnun2f70X/JgjoXdDYY/QBOaQFyV4c7VEA1NRBzaCl6DXJBIsqV81EEZZyt0FIUj9ohy5GjW4jB2+0o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z91nyWyRnNojD8ovfKg63RVbYINtE4nMESlMP1EnJOdQlrL0Axf
+	1h20+1ySdlMTznFLeciVi8+Z25S3FjLK8rbA3r+FlIFOIdQlVo1D8w8HoyL2Of4oZcZCLKtDjg/
+	vlO3T6OljJA==
+X-Received: from iowb19.prod.google.com ([2002:a05:6602:14d3:b0:9c7:bd0f:3947])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:1484:b0:4b3:7b31:8df7
+ with SMTP id 5614622812f47-57a0a93091bmr44408406b6e.14.1796245458882; Wed, 02
+ Dec 2026 13:04:18 -0800 (PST)
+Date: Wed,  2 Dec 2026 13:03:50 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,86 +75,119 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
- <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com>
- <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com> <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
- <a46e2a28-74ef-4cde-bbd9-24b35e328d07@linux.intel.com>
-In-Reply-To: <a46e2a28-74ef-4cde-bbd9-24b35e328d07@linux.intel.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 2 Dec 2026 13:04:00 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zMnKaxY3LMfC6J13HBRFOvyf6p8t-yuC6j6K=sV+vc9tw@mail.gmail.com>
-X-Gm-Features: Aa3M54pbCyISGVcs8WvM9SMwgv6JTrcGfoYgz-7aMmdjuGuJTuibiEvdU9tl_08
-Message-ID: <CAO9r8zMnKaxY3LMfC6J13HBRFOvyf6p8t-yuC6j6K=sV+vc9tw@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
-	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202210415.517651-1-bgardon@google.com>
+Subject: [PATCH bpf-next v4 00/17] mm: BPF OOM
+From: Ben Gardon <bgardon@google.com>
+To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Tejun Heo <tj@kernel.org>
+Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+	Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+	Emil Tsalapatis <emil@etsalapatis.com>, Ihor Solodrai <ihor.solodrai@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Suren Baghdasaryan <surenb@google.com>, Josh Don <joshdon@google.com>, 
+	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
+	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
+	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Ben Gardon <bgardon@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-> >> IMO, making active_events really track active events could be the simplest
-> >> and straightforward way to fix this issue.
-> > Taking a closer look, I don't think this is viable:
-> > - active_events is global, not per-CPU.
->
-> Yes, but we can extend the active_events to per-cpu, PMI is per-cpu, right?
+Note: I am taking over this patch series from Roman Gushchin.
 
-Maybe? I didn't take a closer look to check how straightforward it might be.
+This series adds support for BPF OOM handling and proactive OOM prevention.
 
-> > - If active_events tracks currently scheduled events (which is what we
-> > need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
-> > was in-flight or delayed when the event is scheduled out.
->
-> Generally the GLOBAL_CTRL is cleared in the entire schedule_in or
-> schedule_out process until the scheduling finishes, this would prevent the
-> PMI is triggered again in the event scheduling in theory.
+One might want this to:
+1) Implement custom reactive OOM handling policies with smarter,
+   application-specific victim selection.
+2) Add greater NUMA awareness to task selection.
+3) Create proactive OOM prevention policies, which terminate tasks before a
+   kernel OOM is invoked, to preserve memory QoS.
 
-Hmm yeah if we always disable the PMU first (and account for NMI delays).
+This creates a generic cgroup struct_ops interface, which is invoked before the
+kernel's OOM selector. A policy linked to the struct_ops can select which task
+to terminate, or expand a memory cgroup's hard limit to resolve the OOM
+non-destructively. Earlier proposals [1] have augmented the in-kernel task
+badness heuristic, but this series goes farther, leaving policy entirely up to
+the BPF program.
 
-> > - active_events is not necessarily 0 while the guest mediated PMU
-> > context is loaded. Other PMUs like Intel PT/BTS could have active
-> > events AFAICT.
->
-> Yes, Intel PT is an issue. The simplest way to fix the issue is to disallow
-> PT and mediated vPMU to work in coexistence.
+Past attempts to standardize a single memory-cgroup-aware OOM policy [2] have
+shown that selection depends heavily on workloads and cgroup hierarchy layout.
+A BPF interface will provide flexibility while keeping the kernel OOM
+handler as a relatively simple and reliable fallback.
 
-That was also a sticking point in the dynamic PMU context switching
-RFC, Intel PT and BTS use the same PMI vector but are not mediated (so
-are not scheduled out).
+To prevent OOMs in the first place, PSI-driven userspace daemons such as
+oomd [3] and systemd-oomd [4] terminate processes before thrashing or hard
+stalls, while leaving the kernel OOM handler as a last resort. Moving some of
+that logic into BPF avoids deploying and monitoring a separate privileged
+daemon that must itself survive severe memory pressure. It also unifies OOM
+accounting and logging, and gives policies direct access to kernel memcg and
+task state.
 
-I think changing the semantics of active_events or adding mutual
-exclusion between Intel PT/BTS and the mediated vPMU is a larger lift
-that can be explored separately.
+Series Overview
+---------------
 
-> An alternative way is to move perf_load_guest_lvtpc() into
-> perf_load_guest_context(), call perf_load_guest_context() between the
-> disabling perf contexts and enabling perf contexts. Actually it goes back
-> our previous implementation.
+- Patch 1: Preparation: mark struct oom_control::memcg as
+  TRUSTED_OR_NULL in the BPF verifier.
+- Patches 2-5: Reactive BPF OOM infrastructure: CGROUP_OOM_OPS
+  struct_ops, bpf_oom_kill_process(), bpf_out_of_memory(), and
+  cgroup hierarchy handling selftest.
+- Patches 6-10: PSI integration: psi_avgs_work_tp tracepoint,
+  psi_group::cgroup_id, allowing bpf_out_of_memory() from
+  tp_btf/psi_avgs_work_tp, and PSI selftest.
+- Patch 11: A systemd-oomd style BPF OOM policy example and selftest.
+- Patches 12-14: Allow proactive BPF policies to directly terminate chosen
+  tasks without falling back to select_bad_process().
+  This complements bpf_out_of_memory(), which runs the full
+  out_of_memory() path and delegates selection to attached bpf_oom_ops
+  handlers or the in-kernel selection algorithm.
+- Patches 15-16: Allow OOM handlers to resolve memcg OOMs by raising memory.max,
+  as suggested by Michal Hocko.
+- Patch 17: Documentation/bpf/bpf_oom.rst                      | 138 ++++++++
+ Documentation/bpf/index.rst                        |   1 +
+ MAINTAINERS                                        |   4 +
+ include/linux/bpf-cgroup-defs.h                    |   1 +
+ include/linux/bpf-cgroup.h                         |  16 +-
+ include/linux/bpf.h                                |   1 +
+ include/linux/bpf_oom.h                            |  44 +++
+ include/linux/memcontrol.h                         |  27 ++
+ include/linux/oom.h                                |  39 +++
+ include/linux/psi_types.h                          |   6 +
+ include/trace/events/psi.h                         |  19 ++
+ kernel/bpf/cgroup.c                                |   1 +
+ kernel/bpf/verifier.c                              |   5 +
+ kernel/sched/psi.c                                 |   7 +
+ mm/Makefile                                        |   3 +
+ mm/bpf_memcontrol.c                                |  24 ++
+ mm/bpf_oom.c                                       | 187 +++++++++++
+ mm/memcontrol-v1.c                                 |  16 +
+ mm/memcontrol-v1.h                                 |   6 +
+ mm/memcontrol.c                                    |  38 +++
+ mm/oom_kill.c                                      | 313 ++++++++++++++++++-
+ tools/testing/selftests/bpf/config                 |   1 +
+ .../selftests/bpf/prog_tests/memory_holder.h       | 158 ++++++++++
+ tools/testing/selftests/bpf/prog_tests/test_oom.c  | 218 +++++++++++++
+ .../selftests/bpf/prog_tests/test_oom_kfunc_neg.c  |  79 +++++
+ .../bpf/prog_tests/test_oom_proactive_kill.c       | 119 +++++++
+ .../selftests/bpf/prog_tests/test_oom_raise_max.c  | 135 ++++++++
+ tools/testing/selftests/bpf/prog_tests/test_oomd.c | 274 ++++++++++++++++
+ tools/testing/selftests/bpf/prog_tests/test_psi.c  | 107 +++++++
+ tools/testing/selftests/bpf/progs/test_oom.c       | 132 ++++++++
+ .../selftests/bpf/progs/test_oom_fail_ops_oom.c    |  21 ++
+ .../bpf/progs/test_oom_fail_ops_proactive.c        |  23 ++
+ .../selftests/bpf/progs/test_oom_fail_syscall.c    |  15 +
+ .../selftests/bpf/progs/test_oom_proactive_kill.c  |  46 +++
+ .../selftests/bpf/progs/test_oom_proactive_kill.h  |  12 +
+ .../selftests/bpf/progs/test_oom_raise_max.c       |  55 ++++
+ .../selftests/bpf/progs/test_oom_raise_max.h       |  10 +
+ tools/testing/selftests/bpf/progs/test_oomd.c      | 346 +++++++++++++++++++++
+ tools/testing/selftests/bpf/progs/test_oomd.h      |  33 ++
+ tools/testing/selftests/bpf/progs/test_psi.c       |  88 ++++++
+ 40 files changed, 2760 insertions(+), 8 deletions(-)
 
-I think this works as an alternative to this patch, although it still
-doesn't guarantee PERF_GLOBAL_CTRL being 0 when LVTPC is switched
-AFAICT. I think perf_ctx_disable() may not clear PERF_GLOBAL_CTRL if
-there are no core PMU events being scheduled out. Also,
-perf_ctx_enable() will re-enable PERF_GLOBAL_CTRL before returning
-anyway, so KVM still needs to clear it afterwards. So it doesn't buy
-us much compared to this patch, does it?
+-- 
+2.56.1.911.g883d8bcb20-goog
 
-Additionally, we'd need to restore the arch hook which I think Peter
-didn't like in previous implementations:
-https://lore.kernel.org/all/20250815113951.GC4067720@noisy.programming.kicks-ass.net/
-
-> I'm fine with either way.
-
-I think out of all the options I prefer this patch because it's a much
-smaller change and is more stable-friendly. I am also fine with moving
-perf_load_guest_lvtpc() into perf_load_guest_context() if others are
-okay with it.
