@@ -1,79 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796194227;
-	b=et+37ZR4oTrDZ7ImXIeft8jGrrueKLPW/hQdvDzhGvJlMzqy66FF1yMthMxQtNj124sR
-	 v5ukIKiPBY2vezLi8Wrsm522HPE1ANb6y40qK+YA/jv4jyJd/us0O4pMKIo9hzVz7//KY
-	 euBMygNU9x8gb4jJ+spzHbiHZcb2Xdk4/yzGkGnGh3TFrkHiN0vip2Pw/uzbs5pODNn08
-	 hZNwFTHw9G4oy+/fMolACesvjl/pQPEy9eURYUwPDAy4ONKaQfx4YTrDxPc0uBI04OsH6
-	 YvFg8ddL2c+ouojeH5djfvNocdP1bu9v+zvK5XYjR4hv3u+p5S6itO7vuYan+y9B8Gg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194227;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hf4PCkVLe4C9mj55hr0JQem2q97kwDEzG8r1Ux4pINo=;
-	b=xkH4BUrILbiVw54RRbIguFsSzjIozNQCZe1wwAAGoGo2QzmV5XIwhPJn+JervoOmFQo5
-	 GzYHQTIH8kbTPD/2hdDyjzvWbpc8WttSATyjPe41ko+PBUxkGXB2z18CwGx65aYT2AYge
-	 drxsZt5Z+C8HAQt6gOhxptT5wHJwm+37gmeehIWuzKruwTZA+GVqFbQ8VgZ6WYRdVc06q
-	 f69gnNrMTX2piGLHtUqQhCE8/HLlSVKBV/ylHR1JMCxT/kYgHXOXSGWzQeu0DnODgL1qT
-	 flWel99K3g6xxoo45phCFnuYk4NR4ZyhxDjhXEBzKbcyzh2J4KXYxifMlatisGtkLaQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECkU+eJF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB6A606A33B;
-	Wed,  2 Dec 2026 06:50:27 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ECkU+eJF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796194227;
-	b=I4/mjpgUnkSXOcZxbcAFzhEHiePKrwbgmnuLlre1M9NmhnE0fH29ifciG7Cbql4Q+pQi
-	 yC2ZnrKjDq9zPrPZ1CXxSuj+XJjVS875MQjr1Mh1vnkwVIFG6R+fz8h9G7NLTXAOI/rUH
-	 /nVBQXWZPRnxkQ7uDhjdoNpVYzKUmMsTl4VZ6FAY5A9Q/vH85DoZA+lL1t2PL4hd+qZ9j
-	 rSbF+nozTx3avxq8XGcUr2UnZ/vmnpPhRx1+ww6U6NdcrDreFaTam9kSf+PRc+ex2nhuB
-	 TAJ1kGlu+jannLjW0sgTGbN8Eqay5pFg4xpsxjF9ofFYjQagniHVLrIdxLTes7Y3NMg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796194227;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Hf4PCkVLe4C9mj55hr0JQem2q97kwDEzG8r1Ux4pINo=;
-	b=BPQWmlH1CDKGYI5vNKC+W4uBPxS5CV/q3Wn9g8AizPQMO7zxr6sQbnlOzR5kVuXpxL1k
-	 ZSl8RyQCCbiDrbTu6+XN7FCUbdY2Cwy2OLqeaecd5advr4qcCMHwduXt/qaz9Dwmvn7Y4
-	 3/WZKIHO1PwM7HuhXZQXS8kICU8PEmsjk0Nagb0O5fLZElF23W1gHLc/qCowf+n7SJsPY
-	 731iZPH2i/9qdrczX3LkHgP+iShLXHpOX80QR3yZgqEFTXlwTd4eNyjOSVjjDTTc3+fN5
-	 9+4vkqfv6bJQKKjyl3mKU3GGU4vSQ72yzYlAP4diYcAxxook/SASmo5XVMDNkT7cHRA==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.210
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796194240;
+	b=v+iXbaYtSZlCcQ7ilLcPrb13viScyU3mrxjeOLhiLssB6HmxpUO1WVZPu1TO608BtM8Y
+	 wvJhxsufZ4Sr66aq0KhcEoyO2t0aHMOXCs5Si04s7shsjhOS7NpUlH9tsIEN+z5BjT0U2
+	 peqYKhaXMJelVoe0Uviu95WsgFJWISRpqNk8p9sXi2uDt5NKOUNcVwg0WhPHj4x5F4cxP
+	 sQ5ywsbWI/wZ4WK0PLPDgMbmgaa0tmtl5td4Fb3/ZKEMIfHRr1RHUGe7g9iG5hMh2I3Nt
+	 OQgy00J9Cb7CuqvN1Wvdtt4gYad1wzr0ITbg/9gawzbjfHIY086u3mYrO99mZlWn/+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194240;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uZlkUIMP0YEZEAD/BZBO1MJpZuT9Fk0NN93rf8pFTpo=;
+	b=H8Q7PCj9/Zso7V/fGN97IibUp3eNNPAKbBstFpde5fwq9OQbegnhbWN+X62mxDlDixqZ
+	 ws2ulhOSqT5ipxjnSmj+Ukhc4BiLfS125tBxWOW3KwQgOjDQkF2gw+RFuLJTwstK5ssR0
+	 hFJ/K79VFVYLmcv6iPstqjP4z6fDxvYvbcorTtfQQrLqACDIPWPYsBzgFjqOUY9ztqqRr
+	 V91ve1RT5bK4IUMJiFbm4R/906NWDDuoGOLgtNdOIGaEgYrbou0VSJqr/dli4vHPAKRkk
+	 ogOO8KH0JK3HMgDKcvBbkpulpzp4BVeDfnkAO8E6akWW0Gbdun3fUovXAwdBCOC5h5A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QndhTOBo;
+	arc=none smtp.remote-ip=95.215.58.210
+Received: from mta1.migadu.com (out-210.mta1.migadu.com [95.215.58.210])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 8DCAF1F00893;
-	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796194227;
-	bh=Hf4PCkVLe4C9mj55hr0JQem2q97kwDEzG8r1Ux4pINo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ECkU+eJFSARBZaYYVcGao4PXw383tJWC46OaQALSwBnNXdjtYMXtxnnaM2QBwOI7k
-	 AL7/pJTX/v2yxruJHHDyO5J7YlsJqI9EeLLcCKcNgttHbMdLgIE7MO+xGV/ylPKsCe
-	 KkNaHblSPrjdNOdnb0qGmTc41/X+BwofyQVhYE5OLliiASNPgNBspsKM9TBQJ2bF3t
-	 eUlIMXeWYIg+CRR75faV95vjkR8alM4gjKeO21Yi7DSvlq7blGSTvNq/hawpOCu/iQ
-	 7LLUT/DkJHCsqreRt1u0LNrgW3QLj1NJBpKzuHdNHQUPbwOKWUvwKcTS2f6LTDJA2W
-	 0HxFHDzSrKvCA==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 1A14A4F2AE;
-	Wed,  2 Dec 2026 06:50:16 +0000 (UTC)
-From: Fil Dunsky via B4 Relay <devnull+filipp.dunsky.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 09:50:02 +0300
-Subject: [PATCH v7 1/3] dt-bindings: mtd: Add Cortina CS7542 NAND
- controller
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17E4606A32A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:50:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E17E4606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QndhTOBo
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=hjRCaCcoteQl7+PU6NsoDPDP5rF5jC/wGviAOOChbl0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796194236; v=1; x=1796799036;
+ b=QndhTOBoaTWEhB+2gBPx+l9zfnXQwVy2HCAKyvwr2cDtHPaslMd1IR9TPkR4LuyTU0SL08N0
+ K7sF9FAevUxDgeXjBHTeqWoS0kJ+gPJ1AUPdUhZHNwIEsjVpHKW85vULDg3jVnxXapqKdArwRRc
+ kWDoI3c6IwiCn5YZRH5b33M0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 579a00c75dab3a81;
+	Wed, 02 Dec 2026 06:50:31 +0000
+X-Mizu-Trace-ID: 579a00c75dab3a81
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 14:50:18 +0800
+From: Peng Fan <peng.fan@linux.dev>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
+	Support Opensource <support.opensource@diasemi.com>,
+	Charles Keepax <ckeepax@opensource.cirrus.com>,
+	Richard Fitzgerald <rf@opensource.cirrus.com>,
+	Chanwoo Choi <cw00.choi@samsung.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Matti Vaittinen <mazziesaccount@gmail.com>,
+	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
+	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
+	linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
+Subject: Re: [PATCH 1/2] i2c: add subsys_i2c_driver() macro
+Message-ID: <aw-_qlLgnGMK7mEK@fedora>
+References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
+ <20261201-add-i2c-subsys-mfd-v1-1-e7b1db408abf@nxp.com>
+ <aw9PM_y9LYe8hcEI@shikoro>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,145 +77,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-b4-cs7542-nand-v7-1-81d3ed341c77@gmail.com>
-References: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
-In-Reply-To: <20261202-b4-cs7542-nand-v7-0-81d3ed341c77@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>, 
- Richard Weinberger <richard@nod.at>, Vignesh Raghavendra <vigneshr@ti.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Fil Dunsky <filipp.dunsky@gmail.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>
-Cc: linux-mtd@lists.infradead.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796194214; l=3294;
- i=filipp.dunsky@gmail.com; s=20260930; h=from:subject:message-id;
- bh=0qXWSMESZjG+Rrjv+OyLzyU3xQh2VijD/dbwXnwp4EU=;
- b=WELdt9H4P5CSo5Kfz0WDQ4xIjDpES18BgDIuK+8oUj7N+na5ERwSU8KgRSchMPhuTZ96zYI9a
- Fx3bH3kTgFcA+6Yj5M8vF/7y2sAvhoVXMt8qF4y+IOjJdWjklwDN6mc
-X-Developer-Key: i=filipp.dunsky@gmail.com; a=ed25519;
- pk=JAYP8e2rJ54DHOmhNtXud8rl1igAaAXoOHxtJmVXI1g=
-X-Endpoint-Received: by B4 Relay for filipp.dunsky@gmail.com/20260930 with
- auth_id=1085
-X-Original-From: Fil Dunsky <filipp.dunsky@gmail.com>
-Reply-To: filipp.dunsky@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <aw9PM_y9LYe8hcEI@shikoro>
 
-From: Fil Dunsky <filipp.dunsky@gmail.com>
+Hi Wolfram,
+On Tue, Dec 01, 2026 at 11:50:27PM +0100, Wolfram Sang wrote:
+>On Tue, Dec 01, 2026 at 05:45:51PM +0800, Peng Fan wrote:
+>> From: Peng Fan <peng.fan@nxp.com>
+>> 
+>> Add subsys_i2c_driver() and subsys_i2c_driver_probe() macros so that
+>> I2C drivers registered at the subsys_initcall() level can avoid the
+>> open-coded init/exit boilerplate.
+>> 
+>> subsys_i2c_driver() replaces subsys_initcall() plus module_exit() for
+>> drivers that need an unregister path. subsys_i2c_driver_probe() replaces
+>> subsys_initcall() for drivers without an exit callback.
+>> 
+>> Signed-off-by: Peng Fan <peng.fan@nxp.com>
+>
+>Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
+>
+>Applied to my for-andi branch, thanks!
 
-Describe the flash controller registers, optional banked data aperture,
-AXI bus clock, flash interrupt and shared flash reset. The controller has
-two chip selects, 8/16-bit bus support and Hamming/BCH hardware, rather
-than only the configuration supported by the initial driver.
+Thanks for applying.
 
-Inherit the standard NAND chip ECC properties. The example explicitly
-selects the ROM-compatible 256-byte Hamming layout used on Almond+.
-Firmware initializes the NAND bus timing.
+Sashiko reported minor issue:
+https://sashiko.dev/#/message/sashiko-outbox-243018%40kernel.org
 
-Signed-off-by: Fil Dunsky <filipp.dunsky@gmail.com>
+I am thinking to use below simplied version, do you expect a V2 or the applied
+version is fine for you?
+
+Thanks
+Peng
+
+------------------------------------------------------
+Subject: [PATCH V2] i2c: add subsys_i2c_driver() macro
+
+Add subsys_i2c_driver() so that I2C drivers registered at the
+subsys_initcall() level can avoid the open-coded init/exit boilerplate.
+It replaces subsys_initcall() plus module_exit() and is a parallel of
+module_i2c_driver() with the init call promoted to subsys_initcall() when
+built in.
+
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
 ---
- .../bindings/mtd/cortina,cs7542-nand.yaml          | 90 ++++++++++++++++++++++
- 1 file changed, 90 insertions(+)
+ include/linux/i2c.h | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-new file mode 100644
-index 000000000..3b7fdf6ee
---- /dev/null
-+++ b/Documentation/devicetree/bindings/mtd/cortina,cs7542-nand.yaml
-@@ -0,0 +1,90 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/mtd/cortina,cs7542-nand.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
+diff --git a/include/linux/i2c.h b/include/linux/i2c.h
+index 6a847fc88d25..c583fd1ab691 100644
+--- a/include/linux/i2c.h
++++ b/include/linux/i2c.h
+@@ -1020,6 +1020,19 @@ int i2c_handle_smbus_host_notify(struct i2c_adapter *adap, unsigned short addr);
+ #define builtin_i2c_driver(__i2c_driver) \
+ 	builtin_driver(__i2c_driver, i2c_add_driver)
+ 
++/**
++ * subsys_i2c_driver() - Helper macro for registering an I2C driver
++ * @__i2c_driver: i2c_driver struct
++ *
++ * Helper macro for I2C drivers which do not do anything special in their
++ * init/exit and need to be registered earlier, at subsys_initcall() level,
++ * when built in. This eliminates a lot of boilerplate. Each driver may only
++ * use this macro once, and calling it replaces subsys_initcall() and
++ * module_exit().
++ */
++#define subsys_i2c_driver(__i2c_driver) \
++	subsys_driver(__i2c_driver, i2c_add_driver, i2c_del_driver)
 +
-+title: Cortina Systems CS7542 NAND controller
-+
-+maintainers:
-+  - Fil Dunsky <filipp.dunsky@gmail.com>
-+
-+description:
-+  The flash controller has two NAND chip selects and supports 8-bit and
-+  16-bit devices, programmed I/O, hardware Hamming ECC with 256-byte or
-+  512-byte steps, and hardware BCH ECC. It is on the AXI peripheral bus.
-+  The data aperture selects a bank through the controller registers.
-+  The flash controller also has access to the shared SSP DMA engine;
-+  the programmed-I/O interface does not require that DMA resource.
-+  Firmware initializes the NAND bus timing.
-+
-+allOf:
-+  - $ref: nand-controller.yaml#
-+
-+properties:
-+  compatible:
-+    const: cortina,cs7542-nand
-+
-+  reg:
-+    minItems: 1
-+    items:
-+      - description: Flash controller registers
-+      - description: Banked NAND data aperture
-+
-+  reg-names:
-+    minItems: 1
-+    items:
-+      - const: regs
-+      - const: data
-+
-+  clocks:
-+    maxItems: 1
-+    description: AXI bus clock
-+
-+  interrupts:
-+    maxItems: 1
-+    description: Flash controller interrupt
-+
-+  resets:
-+    maxItems: 1
-+    description: Shared flash controller reset
-+
-+patternProperties:
-+  "^nand@[01]$":
-+    type: object
-+    $ref: raw-nand-chip.yaml#
-+    properties:
-+      reg:
-+        minimum: 0
-+        maximum: 1
-+    unevaluatedProperties: false
-+
-+required:
-+  - compatible
-+  - reg
-+  - clocks
-+  - interrupts
-+
-+unevaluatedProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+
-+    nand-controller@f0050000 {
-+        compatible = "cortina,cs7542-nand";
-+        reg = <0xf0050000 0x300>, <0xe0000000 0x08000000>;
-+        reg-names = "regs", "data";
-+        clocks = <&axi_clk>;
-+        interrupts = <GIC_SPI 18 IRQ_TYPE_LEVEL_HIGH>;
-+        #address-cells = <1>;
-+        #size-cells = <0>;
-+
-+        nand@0 {
-+            reg = <0>;
-+            nand-ecc-mode = "hw";
-+            nand-ecc-algo = "hamming";
-+            nand-ecc-step-size = <256>;
-+            nand-ecc-strength = <1>;
-+        };
-+    };
-
+ /* must call put_device() when done with returned i2c_client device */
+ struct i2c_client *i2c_find_device_by_fwnode(struct fwnode_handle *fwnode);
+ 
 -- 
-2.53.0
-
-
+2.56.0
