@@ -1,73 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205436;
-	b=pJW6VO028nzDtlsnr8rnP7PBwVtsWTbwV1WyUmUB6DiQF07y3y0z4pp1o9pLWTFbpdas
-	 w+Ch6z2qpoVduKWD7UL37wyQpgLftlWhc0D2weN+CqkVNz0QSCerI0L75wP2tIh+Jzly6
-	 76upbAa1FVFaEJqGUn8hTDTrD8UUr5KajbUuKBxIs/VSmuDAqtZNhU4mOJnrjeVZz05Nj
-	 XZSxxHkR0M761Nple6KMf4LPmt705DLeijGnAcqF3Y9xxnUi6UPOtzcnPVafubwXixDqr
-	 vEEg0/nIMZrKmJc5ya2eNz8NGIif+M48wYhXKTg3KoGf79OCSPD3k5W7GkI2q1MxoZg==
+	t=1796205444;
+	b=DArDx6lklW5L/XhtseP6yfaP8aC9PgW1WtF7uKwy5vQgcnSwsfQGvR2wqhCCq6j0+1xi
+	 v7UAVKiFhIY8e8Y0+1tr1VyBq0/t53QfZM+NkfAf0xK+bZnLO+BxxalwfJHieVMeoBrvQ
+	 d27B5f/fRExWkC948XFoVhUoM8GTH1xDJcp2apBxDUCV1Y5P9IrHSXa8ralIlUuLhp63n
+	 6crr46NT/q2X882mIlY0YCFedvl0zAvPgzGx4tz8jRCR30Dsz1XHSzD4s/HCV0IuJFQuD
+	 nD9FzeI7YVVvlZmbFKncQAJyi62z09Xt85AeVoFT4NOw0jemTjaENwD77gEjte7MzpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205436;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205444;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=u1ubLUQzDAmrCO6L/u7iQ0m0r9DflhNvMdpRSnCd3T0=;
-	b=2RACwEFXRE/GraUxIOoD10zhpu9zY0quZigZdue3HYUggX5x+bI6DVi4JiW4Bu2iNQAv
-	 TgT6Wp5m8h1L0rxoz5crpEcq3BrKxSP9EdHiy+fW3yBigm9EjeHGl7DV1M7EEd5Ft52Wc
-	 52iNWKYAqSr/5htTUeRphGxjuDHl3iThB/Rv7aRUiPbHQL96iJxPlpfzliCsSyYOJhaMZ
-	 8xtz0q8rpo/G5EFtf7RwQqdwm5tUnJBoHP9WaHNYO9DIGrQaSEiDJXCF4NzP6kLIopZbq
-	 K1PuPLxlOmqsntrv61vTOa99aRXRfjE23Whnhn9C/87aYoDny8PB/wGfYGcl13CzDyQ==
+	bh=W96N+QS0QKHiGyJJ1zQ2j2wdCVOR+6JH3r5LUN9145E=;
+	b=LPI7GN93NdJgZr4AL/7Qg/lWTDd2pPEtX1aKS/hwNZqhdGsT33rc/u1muJdoe7NNfgg8
+	 memqB5k032trNHXbH2KimE6BOInFG87bIrbmHf7VDMMDYzBZyDazlNFaWhff4Q8VmZKQ8
+	 DzFR4wble4Eov/RW6pbyaFHmN8qo8+cFKkyYlOcouhFmGwn7NBx9UIGmCIu/W3m46aK0h
+	 GzwyAzHVwhahFH+0ACeYAECDWD2sX7JVZMEdTxIxfzkVlV+V+ddX8KWUXX97ZNzSePNNF
+	 cQUj/V8UfaP0ruylq1YXo7zB7nTbi/f8QnXUK3nr9cTE/9dHC471CIYPJEt/UcS1Oyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="lvY/dyco";
-	arc=none smtp.remote-ip=91.218.175.7
-Received: from mta0.migadu.com (out-7.mta0.migadu.com [91.218.175.7])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yTAn4STo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A174606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:57:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A174606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23E4F606A322;
+	Wed,  2 Dec 2026 09:57:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lvY/dyco
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=u1ubLUQzDAmrCO6L/u7iQ0m0r9DflhNvMdpRSnCd3T0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796205432; v=1; x=1796810232;
- b=lvY/dyco/+Vvic8ZGwrZ2pJEZ2lB/nhJjhQat4HbBSAbZeYxMjjKCa6bJ0y0m06nHfMQxQRe
- tjmbbkxepbytke9sGKODVFUm0XKXU30HkwKH2uQIx2ltHIXi78yACCNI6i7Z0bKAjEtrlDyxccc
- fZBuVzRo95VkB54k5hJA4Pfw=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id b25cbf3d621ac4b9;
-	Wed, 02 Dec 2026 09:57:12 +0000
-X-Mizu-Trace-ID: b25cbf3d621ac4b9
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 17:56:59 +0800
-From: Peng Fan <peng.fan@linux.dev>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
-	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
-	linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH 0/2] Add subsys_i2c_driver() helpers and convert MFD I2C
- drivers
-Message-ID: <aw_raw2Ov4wYsp_y@fedora>
-References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
- <aw9O-ewp8xc3IiKT@shikoro>
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=yTAn4STo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F22F11F0092B;
+	Wed,  2 Dec 2026 09:57:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796205443;
+	bh=W96N+QS0QKHiGyJJ1zQ2j2wdCVOR+6JH3r5LUN9145E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=yTAn4SToisjaph/1YXf2qPYU+O6b5QwsyW85N3G6D47WYZbOgq6gkbKUk/tqp+WIJ
+	 u8mVYtDp18YRx6MLBm8nfbEce9sXBIuGVvvSVGaRc59VJ436HN3/wzxkW/rjN5ouOa
+	 vXhCaJ0DzkSBSZvwLHzU9H9e00YJI4ydhn7/eBzI=
+Date: Wed, 2 Dec 2026 10:57:20 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Rahul Priolkar <rahul.priolkar@asu.edu>
+Cc: Jiri Slaby <jirislaby@kernel.org>, linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	linux-input@vger.kernel.org
+Subject: Re: [PATCH] tty: sysrq: serialize sysrq_toggle_support()
+Message-ID: <2026120206-carefully-yearbook-5d5d@gregkh>
+References: <2026120242-corridor-chase-3d79@gregkh>
+ <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,24 +58,17 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <aw9O-ewp8xc3IiKT@shikoro>
+In-Reply-To: <6b0fe37a.fa539071.2f0826.409f@mx.google.com>
 
-On Tue, Dec 01, 2026 at 11:49:29PM +0100, Wolfram Sang wrote:
->
->> Because patch 2 depends on patch 1, I can resend the conversion after the
->> helper is merged, or the MFD maintainer can take both patches through an
->> immutable branch.
->
->I'd prefer resending conversions once the helper is upstream. Do you
+On Wed, Dec 02, 2026 at 01:23:06AM -0800, Rahul Priolkar wrote:
+> Hi,
+> 
+> Thanks for the response. Here's the patch.
+> 
+> -- >8 --
+> 
+> Concurrent enable-mask updates in sysrq_toggle_support() can both
+> register the static SysRq input handler, corrupting input_handler_list.
 
-I just dropped the mfd patch in V2. Will repost mfd and other subsystems
-to use this helper after this patch land in upstream.
+Wait, this is a root-only thing, right?  So just "don't do that"?  :)
 
->know other subsystems than MFD which could make use of this helper?
-
-Yes. At least some gpio and regulator drivers could also use this helper.
-
-Thanks
-Peng
-
->
