@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796230046;
-	b=OU1Vux2kxXS3DhvJNApF5ga7e1ytDEn/LxnxUkvMTmWElDxckQ6adcvjS9DvBWVZRi7b
-	 79qwkp5wZGpStaIoK5vmfmB8H/aOW56iVIwXBt00shYbMdOk2FTEwCdLYcaYa8UZinrVw
-	 rQgTpVmQyPKe4dg1Pj77I6dHqs69BOVpUYX9VINLP91w5S8rlhniM/mCjYr7/HJZHi9Fm
-	 Bw3dDcR8ezYRwRSPoOEDEBoCIq/pTZJO1nwV+lFCTN2ktcZf7ONWYuDpVUc/sjpmXoJHY
-	 fwJh52vcyttwr17SY+Qwihnn6O4uczR+stoc2P6vBNCy/noYJLzHKk83ztR49/EMVow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230046;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=BKbNUedFEi+WoG6LH18AGWB0tUxfYWF4umX0ip6BjJM=;
-	b=2GWRV3P+dtGmdR/z3UOgn/XsgCakcC9VWGouxHx0rEZ1LdrFcTcbte6NN8dIQ6WReP1M
-	 mZRhxJIgl2aHskHJG+DvyGh1eDv76Yv3RcidoVwzDApsr3X7J9DD3qFlfhxwxzAAjjl6O
-	 SlgnDVKfGqpGc8o/DS7rMa+sQQGfSO15R9VRFZlIJbkMaZlCw39U9QzAMkJhnnAn7exRu
-	 jbwYtyHQRd40IS5vUXajLLR+SUtXCg9FTocb/ajPnYMScvKOqj/2qXr7WQ5CXYsddnHqo
-	 2WsXstsdw7W6HA02y7zFvLocGAzQXY7XZ2Up+c0yMFq3BKLj/zDwtWg4PkxEQGrvJJQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZCrCsD3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796230051;
+	b=c1qMbQWvvEQeau0YhDrmP40K2UKM2v8UM8IWa66OTrNB7vN1O/lhoJmwa+PQ+HtirZNY
+	 BX+s3EeN9eSuUjnDu/tslVwn+BI31oRg3lNbuZGoaLpupS+KH7KOUjfVLFpqYFCvycxsv
+	 v/nZ5nB6hFQ5mlRnK2TAKnfYA0wgQ6OJjjYs/j3tQl+d7OKeRppj4mj1Hx/+3T4QkTUYc
+	 r6hiFqlL5xw6ogC5YoQVIw3jjom39f/unnSzZrX12S55IAisrCGszFXefcsy09YE8Kt+u
+	 ZepzFyXf03DpWbQSqgEbG4PKRtR6RhfR9bFzakGixIH5N+WA4gtIkFl1fNyaMR+wm+g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230051;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=mpNi9/BzhBtnbzcKW5E8sWEKjgG7pz00JhmuaYMJBnY=;
+	b=MbCBP+i0L1M2F0RnTOzRapCM4soFBi257w16r/lvWHAmwYnXvwOa640xBP+bxLQrWExA
+	 1O1/YREKlObvr9IAnsnjwUj/1W1dilAubXaAwnvJZt+p9I/fp+VsB28u2Bd37Bp7oILci
+	 f7WebsK+sd4PcLQhy/BtTL49IInXo41UA0FO80NawEpWUAQSxjox7dyVeXE30PFipYe3e
+	 uOxAPsYoURom2Xa25xWqD99H7UFTpInkYYcnBK9pnppOitsjYZ4fy+LhIXSMA1Bu6+s4K
+	 fWan6HlBIlAX93nUPJQ1VXD4lGHfOjeHPth61NUOu8M/HXLTcYtL9du/JIaS/H84F0Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uA62VcB7;
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47A74606A331;
-	Wed,  2 Dec 2026 16:47:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2320606A68A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:47:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A2320606A68A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bZCrCsD3
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796230046;
-	b=Cu4wRPxbyS/bEVBNDV6u7PWi/+fp5nBNMSSgSd1AdHUPo93cMM8ZJW4MleeBKV4FM2C/
-	 gR/SisJoRQKRzRCjdoEKZHLRqByWiPGPpUzgeb/au9kGGQU+R90IzBC0P2j2ThGiU81qB
-	 znkcmaQJy2dBfnmdhcNu3Obkhg227+drE2HcrV6BpfTPO078pjqF0o/gitfxJw2kHjkRV
-	 ZxE+9g+Cy4fjHqPTmqAZvlQaxFw9261Wjj8rwZFzkV2Dazte1zWhzODo7UsP18Z2dVT0w
-	 sfoo6JcdatyEKJsarVkPxpBGdnqqI1YlCo53cothOsAJeA7XF4OhY09QiZMTLg352ug==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796230046;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=BKbNUedFEi+WoG6LH18AGWB0tUxfYWF4umX0ip6BjJM=;
-	b=C6318ARERMMkkiQ/S6C9sck7mrYIalxxMvfo6I4eSGMGUQHPOsCu7jCpIAsJCPULalsW
-	 eW8okma2K099UePZMYxx+xfld9XBgrexhUph5Lya5fl+0aY7YbjIqK5/ZsNDzQO7EHdsK
-	 d5Hw2Ziz+B2cQOEUhcUHa5/zek7KfHiPWrkDYlbYJyeGvqhOl2OOGxJ+AGUFyoDZ2Zw8E
-	 Kk2HDg8DBSUg0U8uXu8S/ol54JHG8wpGCBA1U5jreCajyt6JrBWtKNknsPgqVUB/Cn3m2
-	 Tav1pAT//YcZF9OdReOnrMQ0CUZ7VrlT/ZrAqeBx4cXCkhaPznQIk360fsNFx4cHYVw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id B55521F00899;
-	Wed,  2 Dec 2026 16:47:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796230046;
-	bh=BKbNUedFEi+WoG6LH18AGWB0tUxfYWF4umX0ip6BjJM=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=bZCrCsD3Qe5zBJrnznL42GaSnsvAovxflgEARNBjIK36kKwODe8b4XrJf151XB0su
-	 7/L1vgZvHHNG6K7ESlMSy4g6JuhK1F7OdtIlJr4bA2VAQNdTPrvoPxCa5reJSJuXhQ
-	 Wq1qhMQnBynIv/+v9yjh4Kp0WjSgXBMtHdsnxYbbV79SK3zkEUb3lc5GUFSLAAUSiC
-	 deEP97KDaGtbvJSkWa+98HTEn/TkYv3VsOPlfXv8wEYUWupukWgpFTejHQksnbFWlF
-	 Dd0vy1ec2pSpT+QIcJqt4ba4UUhgxL3lnhhn8Zq4Ll4E/nSbhakKvENiLQ8fXC4VDw
-	 Gh2Q5JOBVeImg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E6A574F520;
-	Wed,  2 Dec 2026 16:47:13 +0000 (UTC)
-From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
-Subject: [PATCH 0/4] pinctrl: mediatek: Add pin configuration and EINT
- support for MT6797
-Date: Wed, 02 Dec 2026 16:46:58 +0000
-Message-Id: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch>
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=uA62VcB7
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202164728euoutp01480321759f748370b188e577e944ea48~tfbZx6Pie0154801548euoutp01k
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:47:28 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202164728euoutp01480321759f748370b188e577e944ea48~tfbZx6Pie0154801548euoutp01k
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796230048;
+	bh=mpNi9/BzhBtnbzcKW5E8sWEKjgG7pz00JhmuaYMJBnY=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=uA62VcB77PBHiKM2PDg45oq8idEi4SYAb+CQEbgQyGjAIX6YZPx4C+FFUF6FMVjLX
+	 3gF5x4cB6vDKjsz5ebKLNx4OGjViSRb478e9md7AQbpCXsdizHc4R8tzoO3TIyIF9/
+	 N0ZwOaF5hviMtKJgJNf2EbFn8Hg3pQ3XnNdkmu+Y=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202164728eucas1p215d92994d3fe9c45b973bad4581014e3~tfbZY8z2b3228332283eucas1p24;
+	Wed,  2 Dec 2026 16:47:28 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202164726eusmtip2b2f13d1a0d2fdf62c64029b672f82ffa~tfbXcN3ZC2308323083eusmtip2t;
+	Wed,  2 Dec 2026 16:47:26 +0000 (GMT)
+Message-ID: <26a76b1a-18df-4321-9b51-f09db3bd5624@samsung.com>
+Date: Wed, 2 Dec 2026 17:47:25 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,72 +64,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Bryan O'Donoghue <bod@kernel.org>, Vikash Garodia
+	<vikash.garodia@oss.qualcomm.com>, iommu@lists.linux.dev,
+	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, Robin Murphy
+	<robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>, Will Deacon
+	<will@kernel.org>, Leon Romanovsky <leon@kernel.org>, Sibi Sankar
+	<sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
+	prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>, Dikshita
+	Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
+	<abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
+	Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261202153839.GD868208@nvidia.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261202164728eucas1p215d92994d3fe9c45b973bad4581014e3
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWRtoamnQq4iLJv3VEZOGmViE0
- rub6ubBt3krKYShdG5WEiysPKcKe2goPMZ0h+Gpmrq2G2yNiWVwJ2cyp1DkZThmmRdEpKKmdb4
- fcfTWoqd6yIIbf373y/VvffsnQtmXtG1fWA8P6n8AAAA=
-X-Change-ID: 20261202-mt6797-pinctrl-improvements-07b4ae3b11e4
-To: Sean Wang <sean.wang@kernel.org>, 
- Yassine Oudjana <y.oudjana@protonmail.com>, 
- Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, 
- Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Andy Teng <andy.teng@mediatek.com>
-Cc: linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, 
- Ben Grisdale <bengris32@protonmail.ch>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796230032; l=1753;
- i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
- bh=5BhntKdIZjOxCvT1NGkUwhTi/7BUkUQJ//l0Aynwe1Y=;
- b=YXsmxslL9VzZyTwK/H1+qILmASL72B5bsiAv/oQD9MvpyGyzVi6tdQ7mIqwr+E3l6z2zlFpL9
- KNg+h7uMe1eBHGxuD0zmOLhzPP4QZiouOjEokJXBMUxepScyhmVib9M
-X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
- pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
-X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
- auth_id=1233
-X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
-Reply-To: bengris32@protonmail.ch
+X-RootMTR: 20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495
+References: <20261127115849.2780625-2-m.szyprowski@samsung.com>
+	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+	<20261127142912.GK114472@nvidia.com>
+	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+	<20261127172626.GQ114472@nvidia.com>
+	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
+	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
+	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+	<20261130195457.GW114472@nvidia.com>
+	<e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
+	<CGME20261202153849eucas1p1b7e0b36314bf67a03c66d92e1e6cc495@eucas1p1.samsung.com>
+	<20261202153839.GD868208@nvidia.com>
 
-This patch series completes the original MT6797 pinctrl driver submitted
-back in 2018 from Linaro [1] by adding full support for pin configuration:
-pull, drive strength, input enable, Schmitt trigger and slew rate, along
-with External Interrupt (EINT) support.
+On 02.12.2026 16:38, Jason Gunthorpe wrote:
+> On Wed, Dec 02, 2026 at 04:16:18PM +0100, Marek Szyprowski wrote:
+>
+>>>>         /*
+>>>>          * We're using some static addresses that are not accessible by VDE
+>>>>          * to trap invalid memory accesses.
+>>>>          */
+>>>>         shift = iova_shift(&vde->iova);
+>>>>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
+>>>>                             0x70000000 >> shift);
+>>> Is this HW or software that is motivating this carve out? I was never
+>>> clear on that..
+>> If I got it right, the addresses below 600M have special meaning for the hw,
+>> so it is the driver role to avoid putting generic buffers there. IMHO it is
+>> not strictly a HW limitation and I'm not sure if the early mentioned
+>> device-tree based approach is the right way of solving this.
+> Is it a special meaning the driver setup and programmed in or a
+> special meaning hard wired into the HW
 
-Existing DTs that do not provide the "eint" register base and interrupts
-are handled by Lee Jones' recently applied Paris fixes [2] [3].
+Such limits are rather wired into the HW...
 
-The associated device tree updates (adding EINT registers and interrupt)
-will be submitted in a later series that includes many fixups for the
-existing MT6797 device tree.
+> And what is the special meaning anyhow?
+Commit 953439251b59 ("media: venus: Fix iova allocation from restrict region")
+gives very cryptic explanation:
 
-This series has been tested on a 96boards Helio X20 development board.
+ +-----------------------------------------------------------+
+ | non-pixel stream addressable range (600 MB - 3.5 GB)      |
+ | 0x25800000 - 0xe0000000                                   |
+ +-----------------------------------------------------------+
+ | pixel stream addressable range (0 - 3.5 GB)               |
+ | 0x00000000 - 0xe0000000                                   |
+ +-----------------------------------------------------------+
 
-Link: https://lore.kernel.org/linux-mediatek/20181107174844.5381-1-manivannan.sadhasivam@linaro.org [1]
-Link: https://lore.kernel.org/linux-mediatek/20261119204748.2558209-6-lee@kernel.org [2]
-Link: https://lore.kernel.org/linux-mediatek/20261119204748.2558209-5-lee@kernel.org [3]
-Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
----
-Ben Grisdale (4):
-      dt-bindings: pinctrl: mediatek,mt6779-pinctrl: Fix MT6797 drive strengths
-      pinctrl: mediatek: mt6797: Add pin configuration support
-      dt-bindings: pinctrl: mediatek,mt6779-pinctrl: Add EINT registers
-      pinctrl: mediatek: mt6797: Add EINT support
+Whatever the 'non-pixel stream' means. BTW, this also shows that the upper 0.5GB
+of IOVA space is also not supported by this device. What if the buffer lands
+there?
 
- .../bindings/pinctrl/mediatek,mt6779-pinctrl.yaml  |   6 +-
- drivers/pinctrl/mediatek/pinctrl-mt6797.c          | 708 +++++++++++++++
- drivers/pinctrl/mediatek/pinctrl-mtk-mt6797.h      | 951 +++++++++++----------
- 3 files changed, 1230 insertions(+), 435 deletions(-)
----
-base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
-change-id: 20261202-mt6797-pinctrl-improvements-07b4ae3b11e4
+IMHO allowing the drivers to mark some IOVA space as reserved (for whatever reasons)
+would let us cleanly support such weird cases (it would also cover my case of legacy
+Exynos drivers, which have very limited IOVA address space; it must not start
+at 0, so it was not possible to limit it via dma_mask).
 
-Best regards,
---  
-Ben Grisdale <bengris32@protonmail.ch>
+> Answering those questions will be important if asking Robin to add a
+> reserved allocation to dma-iommu.c
+>
+> Who builds HW that should work with Linux and gives special meaning to
+> IOVA anyhow :( :(
+Its not that uncommon in multimedia integrated peripherals world, I already saw
+it a few times in other IPs.
 
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
