@@ -1,97 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192758;
-	b=Ywf+645+vT5HEQnvl0xnSfYXsN/cOyw2zezUpkl48WMlJsBDJxVWmEo5GNqjz0jvMwfS
-	 Wp5IDAI4LjXEu2ESAhtuj515PeL0KdMZ+8KeT7wOyLItaVa5f0yB6Ajo7RuRjBtA//jNo
-	 HVUecZML2c8E/6A7hGj6X71Bg/nKBMLjd5P3WeyCkbhfS8V4nO8APB2EG2FcBxndzQ/TC
-	 mVZnAv1alKMiELm1TeQ6acnBUx1JrLFbjrPMmEJVUZuL1Ixte3ztQBChWPp/nsXRmPGN9
-	 fRaW8NNIhez+SOsMNojHJzHI2Lq9DxiKK1zV4Lr7oF1v0czYF8vDZieGTY+RATSYWbQ==
+	t=1796192868;
+	b=h0/h4zyun9M6g8o+G7p7TAjDhrs55b1Ij4K8nPEenut6qe0ofHG19Fc0SbZXtPbM5bNi
+	 M7FQ0Bx/rDqpx6ChS2zrHll1GbAuSQf6bE18hC5jCNLmyE95h1JfA6GdcQbPV5S3iSZu4
+	 yKGw0y5m4OJNc/x3fPOKitKneE3Pp6OlYsV4GW2HMsWtpd0Me9r/1gxiFIxaHb3wkTqXB
+	 fI/kredBcbYOvexT7W2XUKZ8h6P/uMsOWUze1dJ+A09Kx7edefY4jXQ4Xmo+5kNvmIDLu
+	 32NAfbye1mBzKC0CstjetA7briN2zlXQeiQuDlqpX4K6cZuTyBzEG8N35gadghcV63g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192758;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=X+7mknNTeXVzMByahGIvqNUAFZ+0f7sFciUAVAAdgro=;
-	b=mA56Z4iv3unhP7ryYsorA/NWFV9NULKMp3J6IUOJitRZ4Fjl2vxgaJmGfn+WY+5Pdmu0
-	 XdgG7jXTKzKmK2nUY5j2cN46/LLN+ADlLw878FMIhzX0VG91qao1GNv8NXGRF9rX5HQas
-	 2nIaxMZtMgvitYwPBzil7oQCMLMjEx5PhdGfyER3t7+GQ4PtFDJ4LZXpKTVEfKutuMOGm
-	 qLJnxP7bVXCRqsZjvOsFmU8oX+/u9Kxrm1LUHr9d2Oy66h8bBM7Mw9PvO4q/fs6Ve+vEM
-	 u+02wMTV4lX4dQZFW/xxGonpnXDvPXAmovttMGRzMZNcMq0KjCbP4qv4DL1b63r03dA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192868;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=AT8YbzANYLbHvkPq32Rte4SyePqJc3LvDJz3vZrEN5o=;
+	b=B+iTQNRpJgfNDoWKW7+2qk0Pz6EyLPtwWuOzILxzpkzIElP2Kum28PKcfUo3ksBafbp7
+	 YylwA3V9IYMnqlVypp9nRks0NT38tPwRs9MKbDtHMJO2IR34Rt9lq5CUrTO0r2/qY/svJ
+	 +Nv/TtwLdZDHFbCve+ZSNnZvEwmSap1+/S4JKsjtF77yBiElVmnucReP8XjAx5DX6zJ3L
+	 qHRRf/DLXK1PTAuAyOamL0ooXIY5m22WY/M3vp+9RFyRdltuBSavNx1Kw91xhyPkLvRLC
+	 PuYMrZ5M0HMoyy7le6ZZKI92an7E+dPPV/a3bVpvRN0svFwMJUM6qilhr+2N1nAPOfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUN4ET6N;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=linux.spacemit.com;
+	spf=none smtp.mailfrom=linux.spacemit.com;
+	dkim=pass header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=yVnRWSAf;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AA9F606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:25:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AA9F606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3F12606A31A;
+	Wed,  2 Dec 2026 06:27:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3F12606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=linux.spacemit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=linux.spacemit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lUN4ET6N
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386d1859e1cso6517009eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:25:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796192757; x=1796797557; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=X+7mknNTeXVzMByahGIvqNUAFZ+0f7sFciUAVAAdgro=;
-        b=lUN4ET6Ng2fslVzlS5qKvr8F/h2w61rlbLKk8IvyI/1qo1SiTHCXdybNUUDZ6Lg0wR
-         uqmvIzXXumCYAC7w+ej+xSD17Pg0b8RiWYLTYvTh5aR/cPTGa+tnvX04liwHNkh+kOVV
-         NTIpQmbgKaKOvvS/xD2Rv7jiKrZG9CCZwJPY60bK94VMGuYcR793tgWU54ZjB4RDeXer
-         CHh1TxWtwj/4W9Uh2HQMFm87wEc7wsr2W16XMhowj7xUiSgJK+BaLyS3N0y5JVxeAYfC
-         pO9aDNtqS5qv06tjZzWS6pLskVaa8ISx4eLwHhrr1AbHfqi1QXRMCy846poNUTBeli6E
-         w+QA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796192757; x=1796797557;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=X+7mknNTeXVzMByahGIvqNUAFZ+0f7sFciUAVAAdgro=;
-        b=H8W/QpfJ9Qe0FCLQAJ0wWw0Uvqn7q8bvnuuyKdVCyIbErdUOI6wEXzAsp/f0lJs409
-         q9Zmkp/Hfpg1rYViHD3Lp6VTE3FIGNWV38Z+YrfzqG3jM/b5O2KJyf9EUYBQ/3s9BCYA
-         65Grc8Kk/O+wxQGfUdyjvfqfCeGogPrF994VNhfZ/Rl3Jri9w+I2pctF9NAuU2SLXmIE
-         MBpO+KRs5pv7LbPC/ZI0seLGVE5InTcU4VgvClm9Sd3vqHhZ3O02aMKbrwOzys8ihRR0
-         6xRH40cQ8gwRHRpK4qp6LabYG/G99ytM9rn/vDl6TgbdJVVd9NyA8LNtBgsJRgeegg9u
-         Mtbg==
-X-Forwarded-Encrypted: i=1; AL+hErHi5ASXiSb3BxkLCLX/jMRYL1NGUWkuHLkI5Q/KQZ6kUD8AZomYh1DKMdAHcHMKxSHsbeHM+uxif55YNGY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/igB8HOYTL1WNiMH51SXvNLS3fV9KJY5/FR4q2YqrGvGIbVSWP
-	aeuO63RP6u6LSm6KATBzlewDdGf7ubpCHwoq3bxcdAdpx/XDMmY80j9XsNePEQTWbStb0g==
-X-Gm-Gg: AZFdTZeCqBkGonDoyhkxnziQdSc+JfBfnNyf2q9uh9OZ63B+damJOF4VH44FtvUxrkT
-	BRUPASsmn4VnS7LxpDUxv414ABQOa9uzk0xcvXXYZbv+Icxd4a+fsqpTei7ND/2jEmiacuhf2V6
-	xShlx29v2JR6Ez4DU9XkuH5tiWzEKMaiXfKZJlYNhA+cHQ4kYyLXX9oyV/1aLXejD2An3o9mLnv
-	x5vEyz4CfhvMvL7Ia6vru7AgByE+GR+o9uobFJXlJcarB4RSCw2+LZyi72jZ67DB8zNaD4mWNb7
-	qpx4hJsxhNvoraTAKrUwb5GqPnZW+37jR99O69TTTqzoDy0yxK+T1QN1YZ2RnAsjcm/6hS4IMor
-	VHvkWrkHRikLKOZOdLdfd8i4YAm+dsooK+xcwV6/b2ZwKk3TVew4XYyCYxoon/glpUCS292wr71
-	sMODMOrqqjNvJnu23WfdSwv6pG5YGEwwRu5z0mEmSBdq3L5VIxxWSx0uuthmz2NxbkqqUHT3yQS
-	MsQ1LRkuGSuhiHe3U9bFYxBNnqPm4mG35bO224yxfaIrzcrFROE2ELJgi33huJUw0G/z+MM/8Sd
-	evxqazqU8JNgHqIJSFw=
-X-Received: by 2002:a05:7301:d18b:b0:386:b4f1:dab0 with SMTP id 5a478bee46e88-386b4f1e04fmr30762017eec.1.1796192757242;
-        Tue, 01 Dec 2026 22:25:57 -0800 (PST)
-Received: from fedora ([2409:4070:8e95:7706:a0da:ff07:8e64:44dc])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm121079378eec.6.2026.12.01.22.25.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 22:25:56 -0800 (PST)
-From: Prabhakar Reddy K <k.prabhakarr84@gmail.com>
-X-Google-Original-From: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
-To: "Michael S . Tsirkin" <mst@redhat.com>,
-	Jason Wang <jasowang@gmail.com>,
-	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>
-Cc: kvm@vger.kernel.org,
-	virtualization@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Prabhakar Reddy K <K.Prabhakarr84@gmail.com>,
-	syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
-Subject: [PATCH] vhost_task: avoid hanging in vhost_task_stop() when worker is frozen
-Date: Wed,  2 Dec 2026 11:55:16 +0530
-Message-ID: <20261202062516.677164-1-K.Prabhakarr84@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=linux.spacemit.com header.i=@linux.spacemit.com header.a=rsa-sha256 header.s=mxsw2412 header.b=yVnRWSAf
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.spacemit.com;
+	s=mxsw2412; t=1796192824;
+	bh=AT8YbzANYLbHvkPq32Rte4SyePqJc3LvDJz3vZrEN5o=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=yVnRWSAfgoi32QTPfjXP5pbKkdLQwp4ELlxs0KWBFXuJFWCEpkcWKsKmMu5nUdS1S
+	 OxOt3UzCwm4sNXUkZSqa7OwNQREctS1nUpv48iFmUAC8J2OIl+hR1zg3mNyacuZf8N
+	 /Iyweye9+u4N4TlLMrDfH4jEoYxToGowXmtme7AI=
+X-QQ-mid: zesmtpgz7t1796192819t4ca0b601
+X-QQ-Originating-IP: ljw6ASjfRgvtBnATKEyu+DQBRs2NZOz14hjISQLE/Ns=
+Received: from [127.0.1.1] ( [120.237.158.181])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 02 Dec 2026 14:26:56 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 13635085942873492102
+EX-QQ-RecipientCnt: 17
+From: Peixin Xie <peixin.xie@linux.spacemit.com>
+Date: Wed, 02 Dec 2026 14:26:36 +0800
+Subject: [PATCH v2] riscv: cpu: Fix incorrect cached machine IDs on
+ secondary harts
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,162 +64,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-riscv-marchid-fix-v2-1-df424036f330@linux.spacemit.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NzQ6CMBCEX8X07BK2aDGefA/DobaLrJGfdKHBE
+ N7dgneP32Tmm0UJBSZR18OiAkUW7rsE+nhQrrHdk4B9YqVzbRDxAoHFRWhtcA17qHmGgmxhSu2
+ RclJpNwRK8e68Vz+W6fEiN26irdGwjH347KcRt94/f0RAMN6UZe38+WTw9uZumjMZrKOWx8z1r
+ arWdf0CkJLCdc0AAAA=
+X-Change-ID: 20261118-riscv-marchid-fix-3ea3672d1e0e
+To: Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, 
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>, 
+ Yixun Lan <dlan@kernel.org>, 
+ Troy Mitchell <troy.mitchell@linux.spacemit.com>, 
+ Guo Ren <guoren@kernel.org>, Conor Dooley <conor.dooley@microchip.com>, 
+ Charlie Jenkins <thecharlesjenkins@gmail.com>, 
+ Inochi Amaoto <inochiama@gmail.com>
+Cc: Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, spacemit@lists.linux.dev, 
+ stable@vger.kernel.org, Troy Mitchell <troy@kernel.org>, 
+ Peixin Xie <peixin.xie@linux.spacemit.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796192817; l=2271;
+ i=peixin.xie@linux.spacemit.com; s=20260727; h=from:subject:message-id;
+ bh=q2LdxfaH2ZD6MxKQ9IXdBNQpp4h50bdjb2KyPOd+Ui8=;
+ b=1skyGy2z3Fd6rZtcqn9G7Wh9ZFNAhKUNP2HoNHMG98Iz4oUY0/KZszImMgHBcwfolbESv4Mts
+ xoIBZjM8NFgBIkJd9kWJsikCmjeFfBkuwFomqwzLB836Z92Ny7Jwf2f
+X-Developer-Key: i=peixin.xie@linux.spacemit.com; a=ed25519;
+ pk=jczO0FmEQZBoClfXslkwCsHKDmSRchQ1hQr8W7yiiXg=
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:linux.spacemit.com:qybglogicsvrsz:qybglogicsvrsz3b-0
+X-QQ-XMAILINFO: MGQsPUAtswmvK2QjJHuZMDzhjlOU8tVrVXy29dDGrIAwwCGWefW20HdW
+	Uf68uNRdL7Jc4agfKxVToNUiTgT1+j+Vc+fQ8Kpg8fJqzXwZxmiekg9ObtS3s2o4YnTUbDt
+	4tJfa6HuqI99WnJ2uvUCovNI//hfN/PmKwHciSD733TUp2AZcrPPlNk0tVr48hT54t6IAkC
+	a/Dq2//RHb9XwMG8QTxtKf4MnfET6cLsY3YMABxTPmjPC71atBJsuIGEEs5dqZd3Z/PvRM0
+	6dwn7B2mInsRrumjS/ehxFOFPEMny4vZnnPddRziu6f/JgZ2kyO08ZkFSzdWrYtmgLqKe6D
+	wPgzyzQ0oYMaIU6JmOKxYwS48bWtBl62mJGl9FqBc+wJNbxns9h+3QW9b6T6P+MN6HQOEfX
+	EbZGZsZ+hPMRgUFWAy5nzJ3iTzBtl9RMp99PB4aI9fImb+fetIV/MPTH/kflmOO7Z/z6iYw
+	DkRSBw1bvLB5trf9VpQhOw86crqaFUU2ByGj79+QqWuKFZBhdbNAgD5/LXMiXOFWob59jdT
+	d4VHJStgMe0SJEcKxWOXIBMAVvI6cWU3tCt0HuNIfEt7MK2d7wvSq4/Y1DIe9P0omaaoMbg
+	FEOrd1F5v1quHtxDpE2gz8VyHGzMMHcn7USVKPxg+dZpSDkcwDLPGpLO8SRieDjNB6VbKP3
+	Vjje4p58jtY8Y2v43R9mDElPV5vIHFo+JtZ8np8cZxfFRaO1VDSjjQNtZFOhW317TouHgLg
+	i5rMg5LsRJEuxU4fLTroH+Z/KrHkWqBxrY21YO8TkurAZz2hDlBEsSp5dDqgIlXnuOb1Ss6
+	KyuisIZxVVyQRyhI1jmo8wS2WIlnzlLGkAGpRzzZKnG1NgBmzG+DZwHYYQ+bRelAkkB1M93
+	ol6+ySW0ypcLVplGhdfEqH2elhtrGY0t3VT0H8QcdJv8g5IeYLFNiObZtQKMmz8RweBMzzt
+	R6loBi8Q1rXuiBSARSQUaUcPPAOH3sQqvd50H7XBtXxYiGFTqCt/zDqdMJiEUqApgyxAIlY
+	g5ECwJ0iQwgHGlZQ8IbxWy3vqfXCbBGqRf5dKkXdJnkyh3xqv6RdRArfTorLI+9MFNcFowx
+	saMY42xDxbMH4vzpqRHLwXf3fcZyiwhl0EUYEosnr3XgVloKSqCF8V4tz7chrZRWTbKDKhP
+	f0Uw
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+X-QQ-RECHKSPAM: 0
 
-vhost_task_stop() currently waits for the worker thread to exit by calling
-wait_for_completion(&vtsk->exited). But, vhost_task workers run as
-PF_USER_WORKER threads and call get_signal() when a signal or freeze
-request is pending.
+During early ISA-string parsing, the boot hart stores its mvendorid
+and marchid in riscv_cpuinfo. This happens before setup_per_cpu_areas(),
+which copies the static per-CPU data to each CPU's allocated area.
 
-This causes an indefinite hang in the following scenario:
-1. A process holding a vhost_task worker (for example, KVM's
-   kvm-nx-lpage-recovery thread) is frozen via cgroup v1 (__refrigerator),
-   cgroup v2 (do_freezer_trap), or stopped via SIGSTOP (do_signal_stop).
-2. Another unfrozen process closes the last reference to the VM/device and
-   calls vhost_task_stop().
-3. vhost_task_stop() sets VHOST_TASK_FLAGS_STOP and wakes the worker, but
-   get_signal() immediately loops back into the freeze/stop trap without
-   returning to vhost_task_fn().
-4. complete(&vtsk->exited) is never reached, so vhost_task_stop() blocks
-   forever in D state.
+When riscv_cpuinfo_starting() runs on the other harts, the copied IDs
+are already nonzero, so it skips reading their own IDs. As a result,
+secondary harts can retain the boot hart's IDs.
 
-Instead of waiting for a frozen or stopped worker to exit, split the
-two tasks that wait_for_completion() previously did:
+Read mvendorid and marchid unconditionally on each hart, as already
+done for mimpid.
 
-- Lifetime of struct vhost_task: Replace struct completion with a
-  refcount_t initialized to 2 (one reference for the worker, one for the
-  caller). Whichever side finishes last releases vtsk->task and frees vtsk.
-- Lifetime of vtsk->data: Extend exit_mutex to also serialize vtsk->fn().
-  In vhost_task_stop(), set VHOST_TASK_FLAGS_STOP and wake the worker
-  first (so callbacks sleeping in schedule_timeout() wake up immediately),
-  then briefly lock and unlock exit_mutex. This waits for any in-flight
-  vtsk->fn() or handle_sigkill() to finish without blocking on a worker
-  trapped in get_signal().
-
-When the cgroup is later thawed or the process receives SIGCONT/SIGKILL,
-the worker leaves get_signal(), sees VHOST_TASK_FLAGS_STOP, skips
-vtsk->fn() and handle_sigkill(), drops its reference, and exits cleanly.
-
-Reported-by: syzbot+f59eab881ec20d423ab0@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=f59eab881ec20d423ab0
-Fixes: f9010dbdce91 ("fork, vhost: Use CLONE_THREAD to fix freezer/ps regression")
-Signed-off-by: Prabhakar Reddy K <K.Prabhakarr84@gmail.com>
+Fixes: e482eab4d1eb ("riscv: cpufeature: Fix thead vector hwcap removal")
+Cc: stable@vger.kernel.org
+Reviewed-by: Troy Mitchell <troy@kernel.org>
+Reviewed-by: Inochi Amaoto <inochiama@gmail.com>
+Reviewed-by: GUO Ren (XuanTie) <guoren@kernel.org>
+Signed-off-by: Peixin Xie <peixin.xie@linux.spacemit.com>
 ---
-Tested with the syzbot cgroup v1 reproducer, custom cgroup v2 and SIGSTOP
-reproducers, and a 100-iteration race loop under KASAN and Lockdep with no
-warnings or leaked worker threads.
+Changes in v2:
+- Collect Reviewed-by tags; no code changes.
+- Link to v1: https://patch.msgid.link/20261118-riscv-marchid-fix-v1-1-6d677fcd5461@linux.spacemit.com
+---
+ arch/riscv/kernel/cpu.c | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-This is one of my first kernel patches, so any feedback on the approach
-(especially regarding exit_mutex in vhost_task_fn's loop) is very welcome
+diff --git a/arch/riscv/kernel/cpu.c b/arch/riscv/kernel/cpu.c
+index af84b97af3a1..64c0c83eff76 100644
+--- a/arch/riscv/kernel/cpu.c
++++ b/arch/riscv/kernel/cpu.c
+@@ -197,16 +197,12 @@ static int riscv_cpuinfo_starting(unsigned int cpu)
+ 	struct riscv_cpuinfo *ci = this_cpu_ptr(&riscv_cpuinfo);
+ 
+ #if IS_ENABLED(CONFIG_RISCV_SBI)
+-	if (!ci->mvendorid)
+-		ci->mvendorid = sbi_spec_is_0_1() ? 0 : sbi_get_mvendorid();
+-	if (!ci->marchid)
+-		ci->marchid = sbi_spec_is_0_1() ? 0 : sbi_get_marchid();
++	ci->mvendorid = sbi_spec_is_0_1() ? 0 : sbi_get_mvendorid();
++	ci->marchid = sbi_spec_is_0_1() ? 0 : sbi_get_marchid();
+ 	ci->mimpid = sbi_spec_is_0_1() ? 0 : sbi_get_mimpid();
+ #elif IS_ENABLED(CONFIG_RISCV_M_MODE)
+-	if (!ci->mvendorid)
+-		ci->mvendorid = csr_read(CSR_MVENDORID);
+-	if (!ci->marchid)
+-		ci->marchid = csr_read(CSR_MARCHID);
++	ci->mvendorid = csr_read(CSR_MVENDORID);
++	ci->marchid = csr_read(CSR_MARCHID);
+ 	ci->mimpid = csr_read(CSR_MIMPID);
+ #else
+ 	ci->mvendorid = 0;
 
- kernel/vhost_task.c | 40 +++++++++++++++++++++++++---------------
- 1 file changed, 25 insertions(+), 15 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261118-riscv-marchid-fix-3ea3672d1e0e
 
-diff --git a/kernel/vhost_task.c b/kernel/vhost_task.c
-index 3717885a5..56b908046 100644
---- a/kernel/vhost_task.c
-+++ b/kernel/vhost_task.c
-@@ -3,7 +3,7 @@
-  * Copyright (C) 2021 Oracle Corporation
-  */
- #include <linux/slab.h>
--#include <linux/completion.h>
-+#include <linux/refcount.h>
- #include <linux/sched/task.h>
- #include <linux/sched/vhost_task.h>
- #include <linux/sched/signal.h>
-@@ -17,13 +17,21 @@ struct vhost_task {
- 	bool (*fn)(void *data);
- 	void (*handle_sigkill)(void *data);
- 	void *data;
--	struct completion exited;
-+	refcount_t refcnt;
- 	unsigned long flags;
- 	struct task_struct *task;
--	/* serialize SIGKILL and vhost_task_stop calls */
-+	/* serialize fn, SIGKILL, and vhost_task_stop calls */
- 	struct mutex exit_mutex;
- };
- 
-+static void vhost_task_put(struct vhost_task *vtsk)
-+{
-+	if (refcount_dec_and_test(&vtsk->refcnt)) {
-+		put_task_struct(vtsk->task);
-+		kfree(vtsk);
-+	}
-+}
-+
- static int vhost_task_fn(void *data)
- {
- 	struct vhost_task *vtsk = data;
-@@ -38,15 +46,19 @@ static int vhost_task_fn(void *data)
- 				break;
- 		}
- 
-+		mutex_lock(&vtsk->exit_mutex);
- 		/* mb paired w/ vhost_task_stop */
- 		set_current_state(TASK_INTERRUPTIBLE);
- 
- 		if (test_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags)) {
- 			__set_current_state(TASK_RUNNING);
-+			mutex_unlock(&vtsk->exit_mutex);
- 			break;
- 		}
- 
- 		did_work = vtsk->fn(vtsk->data);
-+		mutex_unlock(&vtsk->exit_mutex);
-+
- 		if (!did_work)
- 			schedule();
- 	}
-@@ -62,8 +74,8 @@ static int vhost_task_fn(void *data)
- 		vtsk->handle_sigkill(vtsk->data);
- 	}
- 	mutex_unlock(&vtsk->exit_mutex);
--	complete(&vtsk->exited);
- 
-+	vhost_task_put(vtsk);
- 	do_exit(0);
- }
- 
-@@ -88,20 +100,18 @@ EXPORT_SYMBOL_GPL(vhost_task_wake);
-  */
- void vhost_task_stop(struct vhost_task *vtsk)
- {
--	mutex_lock(&vtsk->exit_mutex);
--	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags)) {
--		set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
-+	set_bit(VHOST_TASK_FLAGS_STOP, &vtsk->flags);
-+	if (!test_bit(VHOST_TASK_FLAGS_KILLED, &vtsk->flags))
- 		vhost_task_wake(vtsk);
--	}
--	mutex_unlock(&vtsk->exit_mutex);
- 
- 	/*
--	 * Make sure vhost_task_fn is no longer accessing the vhost_task before
--	 * freeing it below.
-+	 * Wait for any in-flight vtsk->fn() or handle_sigkill() to finish
-+	 * before returning so callers can safely free vtsk->data.
- 	 */
--	wait_for_completion(&vtsk->exited);
--	put_task_struct(vtsk->task);
--	kfree(vtsk);
-+	mutex_lock(&vtsk->exit_mutex);
-+	mutex_unlock(&vtsk->exit_mutex);
-+
-+	vhost_task_put(vtsk);
- }
- EXPORT_SYMBOL_GPL(vhost_task_stop);
- 
-@@ -134,7 +144,7 @@ struct vhost_task *vhost_task_create(bool (*fn)(void *),
- 	vtsk = kzalloc_obj(*vtsk);
- 	if (!vtsk)
- 		return ERR_PTR(-ENOMEM);
--	init_completion(&vtsk->exited);
-+	refcount_set(&vtsk->refcnt, 2);
- 	mutex_init(&vtsk->exit_mutex);
- 	vtsk->data = arg;
- 	vtsk->fn = fn;
--- 
-2.56.1
+Best regards,
+--  
+Peixin Xie <peixin.xie@linux.spacemit.com>
 
