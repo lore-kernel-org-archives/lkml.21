@@ -1,92 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.193
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225914;
-	b=2tR6wKzfKkyPUNiAD4PkbwCfrX+0UOQ9sXJq5EZfVsyz/TGN0rSjZO8TjXweYIfNK5R3
-	 tsW1Pabmc5AcRjzXXw6nYV9fmoXw/Dc5QvrZLCyab2by8TX+yjvdwN4kYWiMgdnxJXMV2
-	 xWgdFhkEgP0BispdWLDAGM8JQLXTTe6Hq0cauFBDiB9T3urk7FoN5zrdfMlcf5iBepu0r
-	 NQ7uDkZFIVg1ydbuE25m76400w5F/QBq1OY+Z4im7SeKGvm8d5xg5T5oLLKVyeC2Edr71
-	 AaoxOK4nwVpeXQV8GnJzS7KTK7eh04CqcApEK/WR1zYO6/kkGMhubsJlmJuBFtfdvOA==
+	t=1796225922;
+	b=iKEHgFR5rGcg3RcRXEW6Vo0lx0SiaNQwwgOvzssjy4jmCDYV9tRf7VG7irLXjqOz85i2
+	 D15bfgzSugNgMU0Be0koM8P01XYbuD2zhcqAO3tq4IPJIlHP4WHquztsyGauABSL0j21l
+	 Y7lkeIt1+yKDGp368s60GQ/2aQN1yruLyZ8Z7I8zVuNnCVTPvC4RKUX2u0xcg/mnEcz1N
+	 kqTnp2sPU+45AZ4Wj0Ro7wjIINI1EHCuo569NnMdnXwthb1U7ZFvjJOtqinTiGbdxM4M5
+	 HBHAwkBTrbO4ldhLYG5a5fUCCmINAVvsz0mFOAwbhtJQfPqkFaGDiGEMsZRZLtcxLFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225914;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=esUX2qovnrqem5zBuMjub+QkrfctfbO+pt12he6JBJo=;
-	b=P+sjJDDRMV8QgOJPXFBwsoqhVYa+w4WGaokLuGQfc3GadUP9muSGE3siK0Io3+twI42+
-	 iVnVpkEsXRKSRu1C5YCiiORVCnoPQH7KEWm+qVUFr7XO201CcY8gI9Vy2I84su9q9rwUh
-	 +4WbNk0XCBTsLTjkFSgSHmfDXCeTpRMjTwMsoaNdn1K3rIodZGZIxEcoMYBdU6eH4d1SI
-	 zHFYidaBtGFVpMz46kHC5leHTnfpq61DxDagXhEsB5kGOjcPkXNR1e2gYeSYBeymGOLPJ
-	 KYdi7Oph+KIAH7qrjHau+Bz6NuYiit7JXp+aH6aRgWf+yuDsucFy8OMVjRAqgG6X00w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225922;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=HJWkk+6DlofVhoUehNTcXKVFNePMLsAe9XDdn+nQ9Hs=;
+	b=1DE9lL5z56XsqgcKZKpVHS+VLdRSYKotjN8FECd5XXpfiWxsMucjqy47mfjWnTVEG+kh
+	 Cmd3HkK9NdIFeJmwkaq1Yb8SBB2T+3LxvmJFp1pkfZROdgbg3PnLOiYG7iRcKK6Ix3atm
+	 oKBM+yO6w/X+Z8Z6nNBunE8z1vmj+iBbcXTIXvH9OukRhzSgeAvdoDh5Qu7de22JLSVGf
+	 3AoL1if6TEXGJ/VizfKCHG+wnpcPZiSHMK1/AKTKPTqaA9QcKdA9PvSeTE9JcbH0S1nu9
+	 RE8DDBWwsvINurA9FRiFjib2LFeGgCSvexKRr/1ReqVgxiTzPGBclJveTQvdSQSQxbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rsbjJerw;
-	arc=none smtp.remote-ip=91.218.175.193
-Received: from mta0.migadu.com (out-193.mta0.migadu.com [91.218.175.193])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMArssYm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27DEB606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:38:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27DEB606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 2C431606A322;
+	Wed,  2 Dec 2026 15:38:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rsbjJerw
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=ZrrEC7Ihig+uRALHBA1L8I+NeT8LWSw1a3n9Lyv0K6M=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796225912; v=1; x=1796830712;
- b=rsbjJerwao3d/Bsv7E6F0Ur60JNDk4yLF7zehOECmuV42gRfLyUVk+T9Q5xW0mvqHmk0ETww
- NhWOd9/KE/FdDRD2FIlcsTu9C4/CTh5QG+fyyiF3NdHmyMdKuUSIkjZVJc06G/wVNtNb70AMt9s
- xuAC89Cz61O7VafNZjVqQDqY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dddfbdf704c04d8c;
-	Wed, 02 Dec 2026 15:38:31 +0000
-X-Mizu-Trace-ID: dddfbdf704c04d8c
-X-Migadu-Flow: FLOW_OUT
-From: Leon Hwang <leon.hwang@linux.dev>
-To: bpf@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	KP Singh <kpsingh@kernel.org>,
-	Matt Bobrowski <matt@bobrowski.net>,
-	Shuah Khan <shuah@kernel.org>,
-	Leon Hwang <leon.hwang@linux.dev>,
-	linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH bpf-next 3/4] bpf: Add log support for uprobe_multi link_create
-Date: Wed,  2 Dec 2026 23:37:38 +0800
-Message-ID: <20261202153739.57959-4-leon.hwang@linux.dev>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <20261202153739.57959-1-leon.hwang@linux.dev>
-References: <20261202153739.57959-1-leon.hwang@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oMArssYm
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id DA6DF1F00899;
+	Wed,  2 Dec 2026 15:38:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796225921;
+	bh=HJWkk+6DlofVhoUehNTcXKVFNePMLsAe9XDdn+nQ9Hs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oMArssYmRPwqQQOK9Kq4ohH/+NpfY8y8aHgqwmRj67BniBCMx/of1OjgyfYaJEO1y
+	 Ma2w8wcrsHGT8CPCYA4u/wVoBYseC3LJqt6Q+/7HsxXxT87fmnRxrRcVa/yuVlj/IN
+	 0u6vcd+n4jNEN/AnRm7vgNfW+1nWQRpZHnun6aSW87GkEArPx06NY122DVBo2y0h/u
+	 W8boRPgNQjOUZwktJla7Zl7nq70p0uv5bHvsaI9AE9ICJdqOMMIQcUid5X3yFKy+aY
+	 k5PZvLPumRnp0Jpf4wkw7Ecqs99yM7SW3ad18hPMQ7Ov7VRWHK2ZE2JLMTCyKJYt8u
+	 ck+qF295sfNZA==
+Date: Wed, 2 Dec 2026 17:38:37 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jiri Pirko <jiri@resnulli.us>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axA7fTsB1rH6V9WC@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,250 +75,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
 
-BPF_LINK_CREATE returns -EFAULT when it cannot read an offset, reference
-counter offset, or cookie. Userspace cannot tell which array or entry
-caused the failure from errno alone.
+On Wed, Dec 02, 2026 at 03:01:58PM +0100, Jiri Pirko wrote:
+> Mon, Nov 30, 2026 at 09:25:39PM +0100, jgg@nvidia.com wrote:
+> >On Fri, Nov 27, 2026 at 01:54:49PM +0100, Jiri Pirko wrote:
+> >> >> +  # A layout of an evidence object that one vendor defines, given by the
+> >> >> +  # device's family.
+> >> >> +  evidence-vendor-format: extension
+> >> >
+> >> >I find this 'standard' 'vendor' distinction confusing. Is this an
+> >> >artifact of the compilation process?
+> >> >
+> >> >This would be more usable if there was one enum but both this yaml and
+> >> >the driver yaml can contribute values to it. If we made an 'extendable
+> >> >enum' then the values could be full 64 bit ID numbers with the tree
+> >> >coding so that the extension works the same way as a op and record?
+> >> >
+> >> >Though I'm a bit nervous about what happens if something in a driver
+> >> >turns into a standard. It would be nice to be able to make the
+> >> >driver's ID promoted to a global ID without changing the ID. That
+> >> >sounds like something the generator could learn to do later I guess.
+> >> 
+> >> I see your point. Bit if we have 64bit enum value what included the
+> >> family id, we still have per-family namespace of enum values. Hard to
+> >> "promote to global id". We would have to have one range of enum values,
+> >> some of which would be driver, some global. How exactly you see this
+> >> happening?
+> >
+> >I would just do the dumb simple thing, if we put something in a driver
+> >and realise later it was really global, then have some syntax like
+> >
+> >  xx:
+> >    - new_global = 0x1212342345
+> 
+> Ugh, hate this... Will try to figure something else up.
+> 
+> 
+> >
+> >Where the hex is the exact value in use by the driver, and the driver
+> >continues to have its enum unchanged to hold the value and keep source
+> >compatibility.
+> >
+> >This would be something used only rarely and to correct mistakes so I
+> >view it as OK if it is a bit messy.
+> >
+> >> >The comment should be improved to define what consitutes a 'format'. I
+> >> >was advocating that the format should define enough to check the
+> >> >signature and the challenge universally.
+> >> >
+> >> >Like Peter described the new TDX evidence as "tdx-quote-eat-cwt-1.0".
+> >> >
+> >> >Poking at the IETF RFCs with AI a bit I think it should be described
+> >> >as "CWT EAT" in this language. The EAT RFC defines the location of the
+> >> >challenge and uses the CWT packaging which defines how the signature
+> >> >is placed.
+> >> >
+> >> >I think ARM uses this format too, IDK what AMD uses.
+> >> >
+> >> >The EAT itself should have information inside that describes the
+> >> >"tdx-quote-1.0" idea, so we don't need it externally.
+> >> 
+> >> Perhaps we need 2 attributes, "evidence-packaging" and
+> >> "evidence-format"? This is a bit unclear to me to be honest.
+> >
+> >I think for now we can just have the packaging, the "CWT EAT". It is
+> >supposed to be self describing so userspace should be able to
+> >understand what it is after looking inside it.
+> 
+> Okay.
+> 
+> 
+> 
+> >
+> >> >I wonder if it would be wise to put a bit more syntax here:
+> >> >    supported-hash-algorithms[num_entries(hash-algo)]: hash-algo
+> >> >
+> >> >Just to be clear about exactly what is being extracted from
+> >> >hash_algo.. It is the total number of entries, not the maximum value
+> >> >or something else.
+> >> 
+> >> I already have this changed in my work tree as:
+> >> "supported-hash-algorithms[enum hash-algo]: enum hash-algo". I think it
+> >> is enough, what do you think?
+> >
+> >I still look at it and wonder what value is inside the [], max value
+> >or total number? Here we want total number
+> >
+> >The enum is certainly helpful though
+> 
+> the docs define it as "up to once per value of the enum". So it is the
+> number of values,n ever the highest one.
 
-Pass the link_create log through the uprobe multi and session attach
-path. Report invalid target path arguments and identify the failing
-entry when reading probe attributes or registering a uprobe.
+What does provider need to provide dissected into pieces at
+apples/oranges abstraction level? ;-) Assets could be e.g., machine
+certificates, event logs (signed probably?), attestation keys,
+endorsement certificates, encrypted credentials (e.g.,
+TPM2_ActivateCredential).
 
-Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
----
- include/linux/trace_events.h |  6 ++-
- kernel/bpf/syscall.c         |  2 +-
- kernel/trace/bpf_trace.c     | 77 ++++++++++++++++++++++++++++--------
- 3 files changed, 66 insertions(+), 19 deletions(-)
+Unless you got TPM2 covered I could probably write a provider within
+hours when I sit down and do it (even without AI) as long as I
+know what it needs to output. It's not a big stretch  and then
+it is easier to review the patch set overall.
 
-diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
-index e855ca8a10f1..6e46a2a75e4c 100644
---- a/include/linux/trace_events.h
-+++ b/include/linux/trace_events.h
-@@ -798,7 +798,8 @@ int bpf_get_perf_event_info(const struct perf_event *event, u32 *prog_id,
- 			    unsigned long *missed);
- int bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 				 struct bpf_verifier_log *log);
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog);
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log);
- int bpf_tracing_multi_attach(struct bpf_prog *prog, const union bpf_attr *attr,
- 			     struct bpf_verifier_log *log);
- #else
-@@ -856,7 +857,8 @@ bpf_kprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
- 	return -EOPNOTSUPP;
- }
- static inline int
--bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+			     struct bpf_verifier_log *log)
- {
- 	return -EOPNOTSUPP;
- }
-diff --git a/kernel/bpf/syscall.c b/kernel/bpf/syscall.c
-index 25f4a0c9c9c1..152044e5fb62 100644
---- a/kernel/bpf/syscall.c
-+++ b/kernel/bpf/syscall.c
-@@ -6045,7 +6045,7 @@ static int link_create(union bpf_attr *attr, bpfptr_t uattr, struct bpf_common_a
- 			ret = bpf_kprobe_multi_link_attach(attr, prog, log);
- 		else if (attr->link_create.attach_type == BPF_TRACE_UPROBE_MULTI ||
- 			 attr->link_create.attach_type == BPF_TRACE_UPROBE_SESSION)
--			ret = bpf_uprobe_multi_link_attach(attr, prog);
-+			ret = bpf_uprobe_multi_link_attach(attr, prog, log);
- 		break;
- 	default:
- 		bpf_log(log, "Invalid prog type.\n");
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
-index 9ab7ceaed014..79e85c940f55 100644
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -3282,23 +3282,30 @@ static u64 bpf_uprobe_multi_cookie(struct bpf_run_ctx *ctx)
- 	return run_ctx->uprobe->cookie;
- }
- 
--static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *path)
-+static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *path,
-+				     struct bpf_verifier_log *log)
- {
- 	void __user *upath = u64_to_user_ptr(attr->link_create.uprobe_multi.path);
- 	u32 path_fd = attr->link_create.uprobe_multi.path_fd;
- 	u32 flags = attr->link_create.uprobe_multi.flags;
-+	int ret;
- 
- 	if (flags & BPF_F_UPROBE_MULTI_PATH_FD) {
- 		/*
- 		 * When BPF_F_UPROBE_MULTI_PATH_FD is set, the executable is
- 		 * identified by path_fd, upath must be NULL.
- 		 */
--		if (upath)
-+		if (upath) {
-+			bpf_log(log,
-+				"uprobe_multi.path must not be set when BPF_F_UPROBE_MULTI_PATH_FD is set.\n");
- 			return -EINVAL;
-+		}
- 
- 		CLASS(fd, f)(path_fd);
--		if (fd_empty(f))
-+		if (fd_empty(f)) {
-+			bpf_log(log, "Invalid uprobe_multi.path_fd.\n");
- 			return -EBADF;
-+		}
- 		*path = fd_file(f)->f_path;
- 		path_get(path);
- 		return 0;
-@@ -3308,13 +3315,23 @@ static int bpf_uprobe_multi_get_path(const union bpf_attr *attr, struct path *pa
- 	 * When BPF_F_UPROBE_MULTI_PATH_FD is not set, the path is resolved
- 	 * relative to the cwd (AT_FDCWD) or absolute using the upath string.
- 	 */
--	if (!upath || path_fd)
-+	if (!upath) {
-+		bpf_log(log, "uprobe_multi.path must be set.\n");
- 		return -EINVAL;
-+	}
-+	if (path_fd) {
-+		bpf_log(log, "uprobe_multi.path_fd must not be set.\n");
-+		return -EINVAL;
-+	}
- 
--	return user_path_at(AT_FDCWD, upath, LOOKUP_FOLLOW, path);
-+	ret = user_path_at(AT_FDCWD, upath, LOOKUP_FOLLOW, path);
-+	if (ret)
-+		bpf_log(log, "Lookup path failed.\n");
-+	return ret;
- }
- 
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log)
- {
- 	struct bpf_uprobe_multi_link *link = NULL;
- 	unsigned long __user *uref_ctr_offsets;
-@@ -3329,19 +3346,26 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	pid_t pid;
- 	int err;
- 
--	/* no support for 32bit archs yet */
--	if (sizeof(u64) != sizeof(void *))
-+	if (sizeof(u64) != sizeof(void *)) {
-+		bpf_log(log, "No support for 32bit archs yet.\n");
- 		return -EOPNOTSUPP;
-+	}
- 
--	if (attr->link_create.flags)
-+	if (attr->link_create.flags) {
-+		bpf_log(log, "flags must be zero.\n");
- 		return -EINVAL;
-+	}
- 
--	if (!is_uprobe_multi(prog))
-+	if (!is_uprobe_multi(prog)) {
-+		bpf_log(log, "expected_attach_type must be uprobe_multi or uprobe_session.\n");
- 		return -EINVAL;
-+	}
- 
- 	flags = attr->link_create.uprobe_multi.flags;
--	if (flags & ~(BPF_F_UPROBE_MULTI_RETURN | BPF_F_UPROBE_MULTI_PATH_FD))
-+	if (flags & ~(BPF_F_UPROBE_MULTI_RETURN | BPF_F_UPROBE_MULTI_PATH_FD)) {
-+		bpf_log(log, "Invalid uprobe_multi.flags.\n");
- 		return -EINVAL;
-+	}
- 
- 	/*
- 	 * offsets and cnt are mandatory,
-@@ -3353,8 +3377,11 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 
- 	if (!uoffsets || !cnt || pid < 0)
- 		return -EINVAL;
--	if (cnt > MAX_UPROBE_MULTI_CNT)
-+	if (cnt > MAX_UPROBE_MULTI_CNT) {
-+		bpf_log(log, "uprobe_multi.cnt %u is larger than limit %u.\n",
-+			cnt, MAX_UPROBE_MULTI_CNT);
- 		return -E2BIG;
-+	}
- 
- 	uref_ctr_offsets = u64_to_user_ptr(attr->link_create.uprobe_multi.ref_ctr_offsets);
- 	ucookies = u64_to_user_ptr(attr->link_create.uprobe_multi.cookies);
-@@ -3365,15 +3392,25 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	 * fails before anything is looked up or allocated.
- 	 */
- 	size = sizeof(*uoffsets) * cnt;
--	if (!access_ok(uoffsets, size) || !access_ok(uref_ctr_offsets, size) ||
--	    !access_ok(ucookies, size))
-+	if (!access_ok(uoffsets, size)) {
-+		bpf_log(log, "offsets access check failed.\n");
- 		return -EFAULT;
-+	}
-+	if (!access_ok(uref_ctr_offsets, size)) {
-+		bpf_log(log, "ref_ctr_offsets access check failed.\n");
-+		return -EFAULT;
-+	}
-+	if (!access_ok(ucookies, size)) {
-+		bpf_log(log, "cookies access check failed.\n");
-+		return -EFAULT;
-+	}
- 
--	err = bpf_uprobe_multi_get_path(attr, &path);
-+	err = bpf_uprobe_multi_get_path(attr, &path, log);
- 	if (err)
- 		return err;
- 
- 	if (!d_is_reg(path.dentry)) {
-+		bpf_log(log, "Invalid path.\n");
- 		err = -EBADF;
- 		goto error_path_put;
- 	}
-@@ -3383,6 +3420,7 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 		task = get_pid_task(find_vpid(pid), PIDTYPE_TGID);
- 		rcu_read_unlock();
- 		if (!task) {
-+			bpf_log(log, "Invalid uprobe_multi.pid.\n");
- 			err = -ESRCH;
- 			goto error_path_put;
- 		}
-@@ -3398,18 +3436,22 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 
- 	for (i = 0; i < cnt; i++) {
- 		if (get_user(uprobes[i].offset, uoffsets + i)) {
-+			bpf_log(log, "Read offsets[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
- 		if (uprobes[i].offset < 0) {
-+			bpf_log(log, "offsets[%u] must not be negative.\n", i);
- 			err = -EINVAL;
- 			goto error_free;
- 		}
- 		if (uref_ctr_offsets && get_user(uprobes[i].ref_ctr_offset, uref_ctr_offsets + i)) {
-+			bpf_log(log, "Read ref_ctr_offsets[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
- 		if (ucookies && get_user(uprobes[i].cookie, ucookies + i)) {
-+			bpf_log(log, "Read cookies[%u] failed.\n", i);
- 			err = -EFAULT;
- 			goto error_free;
- 		}
-@@ -3441,6 +3483,7 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 						    uprobes[i].ref_ctr_offset,
- 						    &uprobes[i].consumer);
- 		if (IS_ERR(uprobes[i].uprobe)) {
-+			bpf_log(log, "Register uprobes[%u] failed.\n", i);
- 			err = PTR_ERR(uprobes[i].uprobe);
- 			link->cnt = i;
- 			goto error_unregister;
-@@ -3466,8 +3509,10 @@ int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *pr
- 	return err;
- }
- #else /* !CONFIG_UPROBES */
--int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog)
-+int bpf_uprobe_multi_link_attach(const union bpf_attr *attr, struct bpf_prog *prog,
-+				 struct bpf_verifier_log *log)
- {
-+	bpf_log(log, "This kernel does not support uprobes.\n");
- 	return -EOPNOTSUPP;
- }
- static u64 bpf_uprobe_multi_cookie(struct bpf_run_ctx *ctx)
--- 
-2.55.0
-
+Br, Jarkko
