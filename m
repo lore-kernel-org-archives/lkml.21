@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198634;
-	b=lB70xiGPZLq3XdJ3HV+vGUVos3Y7ibJLCumBqgOPkTPuuCctLnLkt+z+Z9NBmkYnX2h6
-	 u2Ri4KCHpaMcplRQokS3bY8fMtEW53gJL3CI8n/8NZzIRbwuscFAoIo8ZRG15HyY6tiry
-	 48jyOsl3TBa37fHOe27lJNhhGcZ57G/I6jif1/ErepjBGf4pDof4a3m1AapoMf5vMs+no
-	 r/MW10Oivelwm7wsIHjUj/v34ubW7rZSeNmM3VfO3BozNqSsSmTWXQ6LnRQCRRsOkC12w
-	 /1h40QqKRLKAHUdSFXuyVZXjZj/wjYyGCRUDeFKJZRBYbu632uQYV/w055uo53ou3NQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198634;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796198659;
+	b=ROk3P9gzaH2zFyt1I0sM3NXQPCM3gQn/jYG1aSLuJiwCjkaW+TkjZTKXHUqNX87AiJoc
+	 VZIi6h2407afx/KVYHUPqFRiIl4RvLFV/AHU4BYhK19FFeZ7/SG+J/+LobgnDfwE/b2X0
+	 1mb1CmVZdmEbvV0FLsCfNN3IzzDk0CspjPqULrrGseCrs6b7+vtdD/EjeBOBsTv5CMlHo
+	 /+j+MLLPN4edko8OKr5YWMaUSX9o1SZkgfH4yjkTpv5sbWnSSdbsrAF9u7ZW5zJSz9hKd
+	 GkTfDJAc6w3ODxklfR8pxx+xOm8/ArvlObxxXPGqnpoJ+pHgTAnykMQjx0kSmWNPe7w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198659;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:Autocrypt:Organization:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qM1xvpm8F2WOJKCw6G+OUkQSfkMRNMI/KwettYfa9yU=;
-	b=bkt0eL9yxZX7J/AFakfhQNP7iOP1c6XARwx3pD2lZNeUWeQxQhUt5BTdjRASOkhdLkKm
-	 JEUqapsnzicgiUmZiGW1W1wm0R6c6y7f4mVrpnhUp5ykSU18kCRaWNEvK2jma0AVWNsei
-	 IMSFHkmvhj4euF2GSrfJV+gxCaXFQjbu3ofSdamNvi+/iTvxPAgiYTCgCv3t/KFbFwD+l
-	 xIhLLUbZ9oLoJxN+rnpaTN8504viL7OSN1lfQnabwisbOcP/jmIBL7gQl3vysSHfxuFKY
-	 +VXEqnDLfxyrnRgjp7oTZH47YPj/q/7TtU8nslBWkrqLptsZ6xGJ9a/8lQSxhvSNd0w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=openvpn.net;
-	spf=pass smtp.mailfrom=openvpn.com;
-	dkim=pass header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=gXSqzNko;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=eKZprdIVphFlQPT9oNvbiPc1V3TaaPwEWXTs0aNqWwo=;
+	b=0xqNW7kB0jm/sySiMCptJS2Z66C6K7WriksRqvyEet4jQvnZtT5uMkBqwVsOysS6c7By
+	 hOorMmXNO6a8s3Ji+c2gOThOxpvpZuCAB0BmpOitSztZEoVujvPsVlRwj3BCGwO3EACnT
+	 eYXKq7K3ERDMtgTOXDNBLgoXFlPO81lOCOTk6j+h5DWWfF7uKrYdGvav7Yv+yKWtwX3H8
+	 IfKPgZODPJ1suWIw9zG0a8zphQ512vPR6uW6bZ6Xkx2dOtyyJg5mQA+zi52haPsEy0bpB
+	 O7lB0J9SPOTt+DSLayMNQSuUf+x1PCyXjJvYRSKTuPElbCPy+ChdAcVahTeD3fovM3Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DtFy1kJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3894606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:03:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3894606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=openvpn.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=openvpn.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D4C606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:04:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 08D4C606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=openvpn.net header.i=@openvpn.net header.a=rsa-sha256 header.s=google header.b=gXSqzNko
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a42b34e930so11251403f8f.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:03:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0DtFy1kJ
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c4cb6834eaaso100466366b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:04:18 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796198657; cv=none;
+        d=google.com; s=arc-20260327;
+        b=B1MkJWNj4xxq55FFT7dj+JHev0WGgAryJxRdEjuOf+YtdJcTmVVBYBll6Hvf9wyzUc
+         QJOThdyEwmsymYnvu6B1sJempwZ90GShRP4fqm92McQGTj8N8ST4p1Ui/f8mAS7/9SlP
+         ETgXPrSyXy50bB4kPinGal/RSYCkefRSGv2TGnVdE9U/axFcjN9lsaYoqJxKNSipzgqT
+         PluEk69wQwpDVmsylSpkAsYmoJDuovwt1Iumy2FJ6yHEb88+g0iVwz6kfogQH0rDn5bO
+         tR6+eWuaCPPTEDFW0bhbpsZ4+C9+d5pWJ6jWDE9ci5W2fq69U/bSBzRy3TUNYlLRSCL4
+         xEHA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=eKZprdIVphFlQPT9oNvbiPc1V3TaaPwEWXTs0aNqWwo=;
+        fh=iqD7g7naj3SoK9u19JU2xk31s7CMCfNGjingVLaQYE4=;
+        b=GmjLb9TFD9PAPqkLvVvZ7U3XKzVaBI/wFV4oy+hX4xkNjxlg7WyAF5SdsrZnEGHprW
+         d8FExQwRhc8ec6Vx1nlliimXMIuabilvv29oWmtOdSZBLiJLNy5Cs+HC/xS3gopXZHXM
+         Qo5/J4+IvRkZO/AkBM9Dg/OYOR4vAKN+2hj1wjvQhP4yaHSF0W/n6BKlCCyxJT2+JJ5L
+         uWiPXAJpU2FxKsSSvA8hx796NjgyB9PKKrEN/IIH9TxzVczjOvdKcg2V6Y5HGGM7G1aM
+         ToS0xtMAVh8LPE05bZtsE8tsdxaS4Ujb/Ag//v0fnRHIUi5LV66lZDrg94CtJFR01B7v
+         0Vfg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=openvpn.net; s=google; t=1796198631; x=1796803431; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=qM1xvpm8F2WOJKCw6G+OUkQSfkMRNMI/KwettYfa9yU=;
-        b=gXSqzNkoOzSsx44l0ybz7i6p6EjBCMppf16XlRPBNdgTBG+CjRZlCl4Lb7Ovagc1rE
-         OPGMn6ZCgyqWijlCo/XIJrpcONZ8gh9nLG7Uts2GzAggB/vBxyOX0t6ttSvUtAGolfuH
-         j2J4q7SXWd8fvD/sCAt5QDm6iM8Yz8ECD5jmpJCluo5BEiJ6hU6VcKHZ9DrXgTq7c45j
-         TuKDP0fF9KYfria4SdGUWfrvF9yjEiZEkck9nbHrfKdM5934DgFKkxSN7oxcrsd7fU7F
-         UkVFudMcbBgnC9DQN0Z4+0p/eH14t2jwAbfbwgMv1KqPjkiNxGDbBvKmJmoCbk2QOekY
-         uSzw==
+        d=gmail.com; s=20260707; t=1796198657; x=1796803457; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=eKZprdIVphFlQPT9oNvbiPc1V3TaaPwEWXTs0aNqWwo=;
+        b=0DtFy1kJk7txnsTLxoveaavqJtQmItZITCOBJfEYdPp9T7IUDAv/rur3lxnQcvYHkS
+         3LNKl6e/wog9KaJj4Zj7YmFo+T+4RB9L2DsS/E3oMcI1yR81mGImVBIusqNWg+R6wmry
+         d3Wp5xoYSUan7vSInZEvgSX8gHjv/wmIQoeZUuFjAM8HH/HacR0nMo/rnw8OEu5Rdztj
+         osI+66ELRfjRynnTPeG6RabOZ7ztfjr9MYmeuYgPCVaJMAfjm+75iCh3QIppR4LngFwn
+         fcfKTLlA7v2hFejHcFEbTrkSgyReMalDQ5Rzq/qTGR0hix+h8nkK720zeLfXCg7UVraV
+         k0+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796198631; x=1796803431;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:from:content-language:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qM1xvpm8F2WOJKCw6G+OUkQSfkMRNMI/KwettYfa9yU=;
-        b=R0E2zsFPEvxbJHDQGxgOwnq80paqQggOxw1ntR0MCaY11crPLlfkB9iMM/sCh/sw0x
-         Qmt8+sygRTYxhkaktKRmFRP5gYtblBPKHe+KC+PAUy/fqTNf3nFpWXHIFeUwsWzJYk6v
-         ic2Pt1YeL4n7tNWC85s/I4OZOWS6UtT/Ovx5+fqWnIyP3Tpg+O7wR8/jNItARMmkH/G0
-         NTMa9SHNijLogm0mSuW4LC/2PRHc44QNN2NUsX4BsU6DvcoixvkpE7q29CLDAbClHk2D
-         /xOhVlvvkd3GNyB2g5U18epqS3w9nkFHLgVO1tAn4uGNwlujhvR8dZXWsNeiymBbr5xD
-         IzUA==
-X-Forwarded-Encrypted: i=1; AL+hErER4NygX/YlQhKcxiRG/EW/p/05z9V7FkVQFp6cdbzWltQw46EIK9cerUfhejJ4q88PWy+K+kPjkiwK8sY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/bwPy8zWf7gm1ElJhN1PR1kfnTDWnYZN8G4jSZEYG4IYQ/DsJP
-	Ip8S+05Kd1mu1LYAIqzwgWarrb8AS4KWQb2j7sV8M7ZdOTx6CoHCXoJKskNTl6xTT7hZPKfUZW5
-	pk1ghzhawM1l+eALRtgaY3YimqfPRn3zT7QJ7TRZ4ENpWnVZF4kVv3Biwd3Q=
-X-Gm-Gg: AZFdTZfz0VYCB72cvuPI7fn9dqNhl6ZF/ILw4nvQw1z3p1EkWwpcLflR/9M+Jdh6Jaf
-	Z222bMNklzgrxjM3MMp0aKky4Y7H1axjgOTBt7sziySbgURxhZ7+ndios+zCXQOz2PGxRkHg+HV
-	xifHEaBM4KyRQWmfZu+w39LIpU63ud+PpBGgxhoGl8IkswxgJ9CJRFDMnZ/ZJ2L37ULDCFgJUzE
-	GQGeTLImPQw/G4K7QOzkv7bzLCWY+PIVOaa0nn2JfOb05Xo7TCnNA9ASVRxzayIOAkGrq4yRrMb
-	Yx3aAzYSTe8kXX0H8LDtrWBb/zoE1+eCx9UnxbAagIIirZcE7WsaKpkQgRl5DufW7akZA+QQ3kJ
-	lYpz+kuBRFuoK8/MGPCBjSzW0uIgBGE07TlUWmf8jAlZY8upfUwLFzHb5GP+LWTu5pKfUrIpHSq
-	gLQVMhoUfkmsIDGQUay1M5j60lR6zvGwX8Thub+liEC0txqFU/eMdrBOLvx/S4QdyntvmuQvkmT
-	wf9DbE1EIecgCJYAYUJKrhxbO4A2HgzeuHXdEzlBja86AQ7dSve+oLvXQRvNeRo80ltOlLsQwXG
-	2vcIOhHxMf+59mCzI+Lr8UUhB90Gq5cI9/Q/lwzqVG0P1uJCiZQsONqA9qoMn2W/8w==
-X-Received: by 2002:a05:6000:4812:b0:4a9:1b17:4f34 with SMTP id ffacd0b85a97d-4abb57f7036mr70527791f8f.50.1796198631170;
-        Wed, 02 Dec 2026 00:03:51 -0800 (PST)
-Received: from ?IPV6:2001:67c:2fbc:1:eeba:c8ad:75a9:e27d? ([2001:67c:2fbc:1:eeba:c8ad:75a9:e27d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989e3sm77651598f8f.52.2026.12.02.00.03.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 00:03:50 -0800 (PST)
-Message-ID: <17dd8504-fd81-4d8e-bfd8-bdee7039c0b6@openvpn.net>
-Date: Wed, 2 Dec 2026 09:03:49 +0100
+        d=1e100.net; s=20260707; t=1796198657; x=1796803457;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eKZprdIVphFlQPT9oNvbiPc1V3TaaPwEWXTs0aNqWwo=;
+        b=o0DjCxy+IWdP98pkk7Fqtzp3iUxf9zLllnSb35Q9Zppb0nWLFI96U/7cIGISxlRrtJ
+         TeP3Uc07mlKMrOUPMnxhADLoDMPEV7POeLUpyvI1ZtNVLPLqPn2LJPm6ozm/ud0LfmuZ
+         tSUiyhFlU+rZ7sM5DJGhKNDu3c4/KUF4/eUTFaBqkxPcbo2PjA0fDXVEWv9SeykeHfYn
+         O0xeER57ctAKjqfLXVxdnc3ie4GdTPmk3gysabLzg3BL/6DbceOOlpTJsGaeLu6U6CwW
+         d8WRYec+96bNNRlAFd/UXRl7Vc6YMOJK8lWaHKg3t1zkeT0gqAnYC4UyCmXas3QW3Q1o
+         BtEw==
+X-Forwarded-Encrypted: i=1; AL+hErH9k0NRbVJynu4hAlFXSN/PGdHSgHlHMy6lilUFHrcS1yNVuvkTK5VzwcvuLu5aVXQPbAmVmq2m2m9+v50=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/1TXnSGJnr0r3zjsSgn+z5lDl/jTrPbLyVwzsu+SVzEvYJBxIZ
+	5Mm/kMcz8jITbgqnqJsDARnHkb+5Sgev5vL3MiD7dxgtPOnroM2Q6Xyz+DjzFemuxISF4gMC2Qq
+	3BnbEGCcwEjwuPSMjTnWRE/fWxQ+QHFs=
+X-Gm-Gg: AZFdTZe8ye+zucUAq0Dgyr1jaP0DwOqaFQH7nsyT1VqLlsZfkFXxLINvRRLofdZsO6a
+	V+ZaE+Yk8qvZk43u8pFyeUpxig0z2DQXVebkwnwy+962X18q6T4CY+BQYGjy2E1C5/uJvacCQsY
+	ER1z/80M8qSV3Rp/gNOPd0t2a614y0KssrjgMg2IVW0gB1VLFLpxaSI5VXQcpCbIRRyqIJcqqf8
+	jEq+0LuTB99bwDrUHwG3efPeoVTEz2lyLO97QfI4lQZWzmw+Fzix7zajEfHlv7nzpzbr1UWQraR
+	nvSCxgOIklYATkyIwF3YFpJANJJ7zSPK2PN3Gl/R/ea6qlLe1gOm1QzLa8NfjcY6k+8m0oWMzoV
+	zMy/kbMzAUepaAc3VwKiaicBTJ0oRTyl5kNcDuiKkR4Z+6A1gKv/v5AvT
+X-Received: by 2002:a17:907:7b85:b0:c51:86f0:ae2a with SMTP id
+ a640c23a62f3a-c5186f0b021mr2215786766b.3.1796198657409; Wed, 02 Dec 2026
+ 00:04:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,75 +104,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] ovpn: fix use-after-free in ovpn_peer_release()
-To: "Bin Luo (University of Electronic Science and Technology of China)"
- <luob87709@gmail.com>, ralf@mandelbit.com, sd@queasysnail.net
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, horms@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261202073822.702-1-luob87709@gmail.com>
-Content-Language: en-US
-From: Antonio Quartulli <antonio@openvpn.net>
-Autocrypt: addr=antonio@openvpn.net; keydata=
- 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
- ifS0+hzvnPVD9wXa9kdjO+0H
-Organization: OpenVPN Inc.
-In-Reply-To: <20261202073822.702-1-luob87709@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261127004822.8536-1-shindeswapnil028@gmail.com>
+ <20261127083729.7030-1-shindeswapnil028@gmail.com> <785613e4-0412-4292-83d9-87f8ecd12579@RTKEXHMBS06.realtek.com.tw>
+ <CAJEWX79QX5VPS5pwg7dc52F03fr+u_R-AuE5M8p3S=eW1G2fBQ@mail.gmail.com> <bc00453adf884bd8b07e95d20d3c8aa1@realtek.com>
+In-Reply-To: <bc00453adf884bd8b07e95d20d3c8aa1@realtek.com>
+From: =?UTF-8?B?6qeBU3dhcG5pbCBTaGluZGXqp4I=?= <shindeswapnil028@gmail.com>
+Date: Wed, 2 Dec 2026 13:34:04 +0530
+X-Gm-Features: Aa3M54rUOPXij-RFHHkfxwALGqC5BrzB8yKHLYx9Uzegp4KBp1zf3D_2FeYTMYY
+Message-ID: <CAJEWX792bHEmYHK3Me7inDSfrPyNOWXTmaPzL+O4rV06jzjbcw@mail.gmail.com>
+Subject: Re: [PATCH v2] wifi: rtw88: pci: Enter IPS before PCI_D3hot on shutdown
+To: Ping-Ke Shih <pkshih@realtek.com>
+Cc: "kvalo@kernel.org" <kvalo@kernel.org>, 
+	"linux-wireless@vger.kernel.org" <linux-wireless@vger.kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Bin,
+Hi Ping-Ke,
 
-On 02/12/2026 08:38, Bin Luo (University of Electronic Science and 
-Technology of China) wrote:
-> Fixes: 80747caef33d ("ovpn: introduce the ovpn_peer object")
-> Signed-off-by: Bin Luo (University of Electronic Science and Technology of China) <luob87709@gmail.com>
+Thank you for dropping the patch from rtw-next and for all your help
+and guidance throughout this investigation. I really appreciate the
+time you took to review it and share your suggestions.
 
-Thanks a lot for your contribution!
-However, we already have the following in our queue fixing exactly the 
-same issue (+ some extra comment):
+Just a quick update: I've now submitted the standalone btusb.c v2
+patch to linux-bluetooth, so the Bluetooth fix can be handled in its
+own subsystem without changes to rtw88.
 
-https://patchwork.openvpn.net/project/ovpn/patch/79158eb33d6442ca84b03593596407cee8aaec0c.1795703343.git.ralf@mandelbit.com/
+No need to reply. I just wanted to thank you again for your help.
 
-Regards,
+Best regards,
+Swapnil
 
 
-
--- 
-Antonio Quartulli
-OpenVPN Inc.
-
+On Wed, 2 Dec 2026 at 06:02, Ping-Ke Shih <pkshih@realtek.com> wrote:
+>
+> =EA=A7=81Swapnil Shinde=EA=A7=82 <shindeswapnil028@gmail.com> wrote:
+>
+> > I leave it completely up to your judgment whether 28f426f4ef94 is still
+> > worth keeping in rtw-next for general rtw88 PCI shutdown cleanliness or
+> > better dropped so rtw88 stays untouched on RTL8723DE.
+>
+> Thanks for the note.
+>
+> Dropped.
+>
+> Force update rtw-next, and add tag rtw-next-2026-12-02-drop-shutdown-ips
+> as a backup.
+>
+> Ping-Ke
+>
