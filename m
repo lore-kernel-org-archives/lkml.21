@@ -1,120 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.145
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796206693;
-	b=Pn7YveRNt4wgNwn2KrXhcH8pXnpZvOHV9LM6gvufw88DVjEIKt9cjDCsE/JKqYolFTZs
-	 /zkKpTasb1y5/VjKbicT7t2G8vh9IpLRizb1L/iAydvQAwlYBPWGt6WUtN+bAnPbEdmr0
-	 Bc+E9IfRgea0MmSe4S9svgLkji41Ci7gpgvjdaOp3h2xhN+4GZtI5D0DGrJLfE6W765wv
-	 hvEZzIl95UJ3oBfYMpQX5RKaVXcbATEmM4iZqEyCzsqCO4rUKT3fCNLbfYhmhac/U6r/p
-	 sP57qcp/ygJHqPXkarxq4VLrpTwOrrjbrYCpW+5Qy9tgL2Ci6dDtAe1Uln9SN/iTWpg==
+	b=elDk2eop8rZ61htWooQKJRsIELC7e6M3sQA8v4OQwU9E3idIeCpdWmFG3V6d7MHKaLT+
+	 sFxv5L0Phr1tOx4hgsKo6kKWLj7591XHC8dJZIxKmPIENLp8iWVnax8181oQp9LAJi51U
+	 ds3WplDbakOCaTcJXYcMbLcf1g3RgUPIZHGU88KVh4hR5MuMxt3QOs4vHsez4LFKy4cu9
+	 dHE87l/DyL2ITWdGXsFe7EQh2Q4PBFWq/EUbpNoJENn0FyBtdD/L2kstACCC17Fn8Aa8K
+	 BusMl52CUQHWOXtQuxOmE2sbkXCN/QFbOR8e/0vTaB40q5HMLS2PfGaZjAxDzvhoLiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796206693;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:Reply-To:MIME-Version:Content-Transfer-Encoding;
-	bh=/Yj8XkG34lnbVQt/CS4Sphs5X/ZZ44kWat0A7vvWeKw=;
-	b=X3pJvq3xGJVeycTWntlNj4LGmb+l/kqz44iH3opq1a8GpJxgadcVura4w+ktCCPWdGwf
-	 hFJHf7I2XeRlcsPITGmi6sRLeviDVpb77YwMpdKSMqFMeqTNpEdfS9RhaIG6Io4oKI23A
-	 SFuUbco9BwyJrPfiIK78xKshiVQNhzxc9h94xz/HJ4EE/IUxsOwmfaZqpRhJvKU++2AFA
-	 Q98PgHBTgiBWGnA60zsqngzAn+aDH4FAPS4kMk6diKu7zHe46NNzbecwz1rHiSxxqlpQI
-	 QTIKFlwJVI5nPoAclta4jwWh7ZjSLeAvbuVk6QcPzUBnLOo7j4TIYaafYudwhBXbh9Q==
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=N2dyO0IdrZuZENVsm0RjoWW8hVeLLwMBId0sO/+KlLw=;
+	b=BmeQHT5H31MnrdCT8vAEFhREVXeF3TbyJbKcagWpe91LQya42KGeK/Yh1oysQiXnMpRx
+	 6dfVUXu7yloWMduEQNItQeATwZ2ktwiBQwnhuphqF8Ob3ZVI942HxK0ugJi2oS7k5nDN/
+	 F55KIyV80SFtML5T9nsEW8/YAhDteFE0SnpEpXTl7MIZ+qaRa3wMK1SrkPQPyy7alfwll
+	 Uwy8Am3DnlZiKmFWGmXyvYpMl/CMlUyWqo0wOx2ZLFsq79RqOXqxXeHVFZ3Q3IGKvcZZ2
+	 uLiCjU1BWjy+gofSnIn6sHYGzbQt3rC2wfPO2eTL6ikV65AA0/Oco8jHkEf+yoz4gRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ownmail.net;
-	spf=pass smtp.mailfrom=ownmail.net;
-	dkim=pass header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=wjtKWy+1;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b="qs/4P96j";
-	arc=none smtp.remote-ip=103.168.172.145
-Received: from fout-a2-smtp.messagingengine.com (fout-a2-smtp.messagingengine.com [103.168.172.145])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5IpXB1n;
+	arc=none smtp.remote-ip=209.85.128.43
+Received: from mail-wm1-f43.google.com (mail-wm1-f43.google.com [209.85.128.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B77EF606A338
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B77EF606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ownmail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ownmail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51E70606A332
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:18:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51E70606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ownmail.net header.i=@ownmail.net header.a=rsa-sha256 header.s=fm3 header.b=wjtKWy+1;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=qs/4P96j
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfout.phl.internal (Postfix) with ESMTP id E2679EC0402
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:18:11 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Wed, 02 Dec 2026 05:18:11 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ownmail.net; h=
-	cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:reply-to:subject:subject:to:to; s=fm3; t=1796206691;
-	 x=1796293091; bh=/Yj8XkG34lnbVQt/CS4Sphs5X/ZZ44kWat0A7vvWeKw=; b=
-	wjtKWy+1gyTc8NC2KVeCTtjnsX3frjqwmjQ24+GFSEfWe4SSoxg2tvqawHoXbu2B
-	ykxistu/NkeufrsXx7oQUt6mmZ00f/Xoi50ZNykT8RZNa5DdQWGYeVtEdA+G414o
-	wh3Az5yfn4N18g9gu1xldeZv4rzUR70rAzroqlt+psOAZvOpVhrwCPS53CmDogIu
-	vpgHof5EtqF8oxocKS6RjUjr0Zc5GYR2Ua4cQuzp9fMqWPzuNkm1PEXFuBqdksat
-	2PKI437e2d8NplzgrZTCl3AUEjnSD0cSSdu/8qN10hQzpaOfKnIqOZHYBoxywEKc
-	rw4NyW03T2qZtzhujTgOgw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:content-transfer-encoding:content-type
-	:date:date:feedback-id:feedback-id:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796206691; x=1796293091; bh=/
-	Yj8XkG34lnbVQt/CS4Sphs5X/ZZ44kWat0A7vvWeKw=; b=qs/4P96jHpLLAuIg0
-	XgEV2LhhFRL+x2VH3QnsnmRMDElO5wGm4YkScTj/Xu8tNJzYnXrmHYIy/+24VxuR
-	WrdhVJ2FIb+6hD8k/1kBc2u8tsQPvu/6OiPFOOYA+ZCKn3UW1NMmhQiLucX1/bNq
-	Jpn5Opz4y8x7mSy3zcTgB6ZYWyeVGlYyycquBoqyHeLc+ZHraHJOsA0Rts3o2mEq
-	FwWa89Fw7YNhavEP4LY/I5NJWfojYr6BF48+zQlVVMK6n1mW6XSWPgeS/ToXZVkt
-	pIUaisqikKy6UoNluM9PKNix6+yXBRaKq8bx3bGjGcG4b++nP8igW4jgxcysz4lJ
-	oSqIA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ownmail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796206691; d=ownmail.net;
-	mf=PG5laWxiQG93bm1haWwubmV0Pg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:scUX5sFpRrjfIVaj8pRKkBnaYXJ1XS4zSV/Xa0vRlDD+/iK
-	fMrqrtiW6X3fh+rWavMCUwqy54aaGddYlOSunWoXS1ZSqgawrkw88AsNKeq71bpu
-	eA8N3RycwrcIs0khzhgYqaUqAn2idN/HEfX1DCYENOfbWnBjlk6GFXM8JINzlMvE
-	UjJ16G0fnwi/8Te5tPhk0pY+EQvkE+Tba9LKvha+Srzs2DInb73AZnAC559lPJfU
-	DXeZK2BzLAq08f3m/ZitMsiaE7lRTXKboFVXg3HhgqyzjCopw+5qMgML9Jm9evIR
-	bg9OHOHOz6Qo50j/pOM9PFfZZg1oJreO5PHyA2A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=content-transfer-encoding,date,feedback-id,from,in-reply-to,
-	message-id,mime-version,references,reply-to,subject,to;
-Message-Instance: m=1; h=sha256:9AROffLw7xSB88NbqUnwkJVdajqvrl7h9MzQBW6YZok=:YOvQedsWvGaNWfeKxsxfv0tPF7iKtC7RHfwaWnOZbyk=;
-X-ME-Sender: <xms:Y_APay8NRQAYuj6YnYFzTXdXKmIA8rWRoJWuKDnjcpfWJks8qdzzKA>
-    <xme:Y_APa5rrMreEyp1DAw6yUXsyGspUdYRmbSGnL4k6JIiQyZLXYrF5wM2VqnaOlyOLG
-    gJojuu3vftYmLElRjlSG_zwbC0EV6y1iKq_1b_RcaUz2Qrwtg>
-X-ME-Received: <xmr:Y_APa9oXdfqjt4Zl4yC9p3zzPLyJcxfC7xIcmyciz5Zx4pUKiN5CnSQ9SBv0OI7MOrU1HWamru3Md9M86uU9tCyLr62D3ws>
-X-ME-Proxy-Cause: dmFkZTGkhgPtipmoKUHzO1jr/SJDMGp4+IDAPcqE28sSOV7oduamCQyhU4HqzsIVnqBi7K
-    5WjYU2HbnwjPR60ZGC8ka1iqlnkCi96ybcZY8Wzw/YKH206O9efQTHX+ycWtxSynGIqnXo
-    OhIklGsRj6trIvD5a87LcVPvsPth5eQ0rl4iHyfasvISD6pJvyXV3Bi6OLBQfu5BJwtoXl
-    ZF4mbVNHapP7zcYNYISqrxcSsVv3iawkhxMm4phpNEmlZSY1fQKgNYJzEhcsuG+yrVlZke
-    ixIvbFke0axyvlOP6GiBgWWHkDPCcVvxW4IqXgd3+mOLXJ3sTToHxzWBwdMe3XoNLHCjIe
-    yXhwOidPuPv0Pl0D+BMAO89+hMLsJ/A7lhXK1/vUo3xtwGyds7vypp85vLAVhiasoi0XpL
-    cgEc3CjqJCYtabCkZpoTGKD1uTHQ5xOAXtPDP4huqet+nteI9alsrizN7AlzIJ+hZ2WH1t
-    jPcx591TeknnXtNLdjujN03Km+XFuNPl2yZt2u1fH7oKLF6DYVBrKEBWFK9GK5isWIiuBy
-    TxgnTcEZc5AYnuNgoBpS7VkF1GnRaLxM3yD31HOZZXWMwQmp1cAMf86yhVHDQAje34J5T7
-    5Q/TuZrIu7jfODerEFa7jWW58rXZMJD1Mlbo+fsspvgmZvnHICKac9fFrkxQ
-X-ME-Proxy: <xmx:Y_APa_mEtkhtzd1WiGKYifZX7wpk_orLkAP-vxCpABl23sor6gCQYw>
-    <xmx:Y_APa3FJ3xUK10AuT1KNyqILyVsgM4EIlhfkN5UIn4gq9uvD48358Q>
-    <xmx:Y_APawq45F_-4uqui_D8wEt5CJJGp8kHEUuUF8hmzev4u3NwiVJ6Lw>
-    <xmx:Y_APa75h8rUwjU5k48GRY0UlmVHlmHMcRRxDTO2H07TbgOUrHJRLmg>
-    <xmx:Y_APa6sEKuYwc4EuObyN8-_5jmvh8NLCYEYREaz2Ab6PAdLeNB6whLAM>
-Feedback-ID: i9d664b8f:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA for
- <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 05:18:11 -0500 (EST)
-From: NeilBrown <neilb@ownmail.net>
-To: linux-kernel@vger.kernel.org
-Subject: [PATCH 5/8] vfs: O_NONBLOCK|O_CREAT open shouldn't wait for directory delegation
-Date: Wed,  2 Dec 2026 21:16:38 +1100
-Message-ID: <20261202101735.2750150-6-neilb@ownmail.net>
-X-Mailer: git-send-email 2.50.0.107.gf914562f5916.dirty
-In-Reply-To: <20261202101735.2750150-1-neilb@ownmail.net>
-References: <20261202101735.2750150-1-neilb@ownmail.net>
-Reply-To: NeilBrown <neil@brown.name>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q5IpXB1n
+Received: by mail-wm1-f43.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so65543775e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:18:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796206692; x=1796811492; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=N2dyO0IdrZuZENVsm0RjoWW8hVeLLwMBId0sO/+KlLw=;
+        b=Q5IpXB1nOqCXAiFpcA9Ip+G/NyxP7UmnL4vuI8M+guxgyEvzTAGSpZitPiP8DKK74T
+         sfcfZ6BQA59d2zW2ZQzDEc+3sC3pmrfSFpozU5Xkyt8BgZV3WXB8Vt5Vy0ehR3CISnj/
+         V62rq7hKeKZY3K9Rw2rQZlX9Fow8mfuLJrWfrYAPjHR4UsjQ8Jy41114YJGNuk9E2WDD
+         9D/HvryoXqXS8cicBVKQCN1JqideMWOovhXuW5NG/KKPvledTKLVqc1J5uNOVdz7TjCU
+         tYZxAT6i/okMhoFT/JpIeAZMgcQAfFeL7DgFWrH2KjPjcobLfO1Ac9EwGwzV9CtSY1It
+         TA2w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796206692; x=1796811492;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=N2dyO0IdrZuZENVsm0RjoWW8hVeLLwMBId0sO/+KlLw=;
+        b=xIVcwweD4KKK8ivZuTaNA68fp7wJCs0Rqe4disiS2Clxvqj6A6eCGvlWtXdTigqIKe
+         tJFwTTHXsKpzWKcJzFboodycGvGewNvs5lKr/16KRHtgY/B1sdJ81tdytI6G2bNYtGj3
+         W27E1U2hU6cpCTKYE6tbAI0wajXprRBHdFYw7jenBGJHoHQPRa5VnX6613OPwWVQKWH+
+         FLaWPmbiK7J+ZwbZ9LV/4utg1LuKsfY4okKLF/ZbzXwrMvE4ltDCwhvGFOE/0aLWCMmk
+         t4aWtpLuSQH/awBlnnBysN6ZwkAHcCaYY8kfFDfWb1GRM+QnOuj90Kn9mf22r3nLiJtI
+         HX8A==
+X-Forwarded-Encrypted: i=1; AL+hErGHlcvp8yisl738jt1wfRlnEzIqsxjeJgdsX1ZnFGH6AMsdVuUIBrsRB4ewhCLClBut/Lyp00JDNM0LlBw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/9KEhG64IgBBj2aNYBxKqab3a2dZiHAdEXyLwH4DMGnTQg0WiL
+	AwJeYbsgeMjFNtwZWDdcghUzQ8tbMr4nTwdc3b/WABbU7s4YRL8GOgdi
+X-Gm-Gg: AZFdTZeVhqDL036NT7gEXZ7HUDX2aBJJHZOIdQXVfCyaJiXIgy1SMuy93ybijF0Gt1J
+	2iuHFjK2/D+0AJLVYo3u8ComNkZ80+NSSSLlzqbT17L4lEo7u9S6xJLOzfOl53tr9GzwGVj2V1B
+	m6hdcgAqp9SlMGImUHAmLPzDG1wH01vfGsQMHct5mN2IKDaxfbdPxr6mQWK7V/1BJAp5Y2OvLQE
+	QZHMTxA4oe8g9Mxr7HTPlGgwldN16PLMo2A/YLzVXmEEsM/05Vhc28OSPPIKD/C67LOD1lZNgN4
+	ZTyu+4b8FKWewFBMN8JpgPaWxRQ6AYxXW6jyPdG1IRaUbiwQfJu8qp67EUgK6IRkaJ3WAJvVbjO
+	gZ0D85WtHPzcd61gneCWyY2xMgIfNIIaMCCfpj76OVKlVqTm+dhtrp8VjEjKUr3TDMrkv3eQWg4
+	oo/6rpGEb2r4HM9MsVXVQVINQdVNKc9UoNM0lTzODTZ5d0w5ynh/o9mX7kDwgPZdFZnFBJZEgxr
+	yiDR599R+13cfS5suhpNPhaZNKLVhqMveH9MroAV3ylfrMoY8f/WiJvf+iZlPBYB1rBkISSJ7GO
+	ybhVXm9UeUztGJLFFkpbaDxWUbBpywsi0LflZ2mocGCODg==
+X-Received: by 2002:a05:600c:46d3:b0:4bb:5c92:ce12 with SMTP id 5b1f17b1804b1-4bb88812200mr856749115e9.17.1796206691699;
+        Wed, 02 Dec 2026 02:18:11 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbb97e5356sm430354255e9.4.2026.12.02.02.18.10
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:18:10 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Subject: Re: [PATCH v14 00/30] crypto: amlogic: add support for G12/AXG/A1/S4 and misc fixes
+Date: Wed,  2 Dec 2026 11:18:09 +0100
+Message-ID: <20261202101809.119906-1-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261129-wapiti-of-mysterious-snow-52050c@quoll>
+References: <20261129-wapiti-of-mysterious-snow-52050c@quoll>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -126,66 +108,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: NeilBrown <neil@brown.name>
+Hi Krzysztof,
 
-An open() of a regular file can block if there is an active lease on that
-file, but this can be prevented by opening with O_NONBLOCK.
-An open(O_CREAT) of a non-existent file can block if there is an active
-delegation on the parent directory but this CANNOT be prevented with
-O_NONBLOCK.
+Thanks for the review.
 
-If nfsd is to use common VFS code for open/create it needs to be able to
-prevent this blocking.  It is conceivable that a user-space application
-might need this too.
+> I see here two versions clamped.
+>
+> Do not attach (thread) your patchsets to some other threads (unrelated
+> or older versions).
 
-So extend O_NONBLOCK protection to not block on a directory delegation
-when creating a file.
+You are right, sorry about that.  v15 is sent as its own thread.
 
-Fixes: 134796f43a5e ("vfs: break parent dir delegations in open(..., O_CREAT) codepath")
-Reviewed-by: Jeff Layton <jlayton@kernel.org>
-Signed-off-by: NeilBrown <neil@brown.name>
----
- fs/namei.c | 20 ++++++++++++++++----
- 1 file changed, 16 insertions(+), 4 deletions(-)
+> Incomplete DCO.
+> Also, missing sign off.
 
-diff --git a/fs/namei.c b/fs/namei.c
-index abb5a5a7894f..de6a2a1e0ddd 100644
---- a/fs/namei.c
-+++ b/fs/namei.c
-@@ -4671,8 +4671,14 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
- 	}
- 
- 	if (create_dir) {
--		struct dentry *res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
--						       &delegated_inode);
-+		struct dentry *res;
-+
-+		if (op->open_flag & O_NONBLOCK)
-+			res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
-+						NULL);
-+		else
-+			res = vfs_mkdir_no_perm(idmap, dir_inode, dentry, mode,
-+						&delegated_inode);
- 		error = PTR_ERR_OR_ZERO(res);
- 		if (!error) {
- 			dentry = res;
-@@ -4684,8 +4690,14 @@ static struct dentry *lookup_open(struct nameidata *nd, struct file *file,
- 				error = -EIO;
- 		}
- 	} else {
--		error = vfs_create_no_perm(idmap, dir_inode, dentry, mode,
--					   &delegated_inode);
-+		if (op->open_flag & O_NONBLOCK)
-+			error = vfs_create_no_perm(idmap, dir_inode, dentry,
-+						   mode, NULL);
-+		else
-+			error = vfs_create_no_perm(idmap, dir_inode, dentry,
-+						   mode, &delegated_inode);
-+		if (error)
-+			goto out_dput;
- 	}
- 	if (error)
- 		goto out_dput;
--- 
-2.50.0.107.gf914562f5916.dirty
+Fixed.  I appended my Signed-off-by trailer to every patch carried over
+from Alexey, so the DCO is complete now.
 
+> Honestly, we don't do this for each binding.  ... clocks can be after
+> interrupts ...
+
+Agreed, the "keep standard property order" binding patch is dropped;
+clocks are left after interrupts as before.
+
+I also went through the remaining automated-review (Sashiko) reports
+against v13/v14 and either fixed them or checked them:
+
+  - fixed: hasher double completion / DMA context, per-flow completion
+    initialized before the IRQ, key/IV descriptor sizing, CBC IV reload on
+    every hardware kick, per-request key/IV buffer, algorithm pointers
+    cleared on unregister, and the bus clock is enabled again;
+  - not an issue here: the reported key/IV DMA length (ctx.keyiv.len
+    already covers the CBC IV) and the sg_virt()/sg_dma_len() coalescing
+    (no IOMMU, dma_map_sg() keeps entries 1:1 on these SoCs).
+
+Thanks,
+Jose
