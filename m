@@ -1,92 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.80.4.32
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182793;
-	b=f0fAkqX8WRe+pUaaTSZ0LOTqMdKaelNj69B5n1lsKCMa7FG+OX0M3cQh/sv+/otQRxjB
-	 meWc4WvtbXyQeq/3ApXenmO8zX+I+8Mg1or1z7ycuZAzm+vi4X3EEU8P2FGHABWKvDt3o
-	 btvIQ4vOlI7Du+PdqlEFhl3Ty5BpU2i5Uty+8RqhCSdgfvwAwZYeC7xsH6cjZnLs5+/a2
-	 Pv4yVSv9lPsdJ5+RjjM40elKuOyLM6zjCsxilEBb/ts599pEZ4tr6b4aUrOEEWrZKbb7T
-	 MdrZm0k+OUIDmg1EHqOKVQNlyVEWxsFM0aDQ2CCn8LYGYWqWlFMpilozQCk1qBPpJcw==
+	t=1796182834;
+	b=RVSaQXPwAzq8eKPaelyqACKECooZcTRp31y838oZx7GhvNIcCCXTODimsnR8jDu+X8Cb
+	 EtP7UP0IgXVyfppmcNZaTd5Ez283Y5MFVTpanxdKSOcbtI+lXJgKC+u5Fa/UibEZYorfY
+	 h70uCVax+D9kRHWOo9n9p2Rvyaa8M/WFGauql+4Abcf9aJVJm6qRPQYZq+RcsuEk9GlWH
+	 /xWe3O4CTmfCiuFvQ7utngA/NnDd2US4uJshwN45hFedLmFGRolGv0x2++Ar+7KM2StPA
+	 BMQ7t5broUA1kZ78wtDgF11UTeXRNJHQOY+QC5xPOpwMm/EPMUuPUQXsta4/GPAztow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182793;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:Date:
-	 From:To:Cc:Subject:Message-Id:In-Reply-To:References:X-Mailer:
-	 Mime-Version:Content-Type:Content-Transfer-Encoding:X-Virus-Scanned:
-	 X-Virus-Status;
-	bh=T95iJ/9VUCy6PCRCkhP/YiTi6jP0smgNnTwAzOYKF6g=;
-	b=ETVs0p1bzaJX/3LYDd44CWAUAu7oHA8OYKBbolIt5wlnOCQWafkj8ZVjWa7rsY3wqJSL
-	 IE/K8AQDkOOvFZAsaly2mYHnbpJLBosMgNzTAO4jXbr7QxEWcrl4IKZxlVmYQs4guKs6r
-	 ZML2fBcsG36JRYX9C6siz/cGbfEAd+fCo4bY+7A5Tn/3MPbA9gCy31fEEjqIQBkyv7eBB
-	 Nqux/SZAASljAXpA2QonXMzyuJs8wcadtmTdZKJtU+iRlAzZYs0lrWoQbJ6qN+1AEAncE
-	 J0tIEcvCqTthFyXP1PBfezHzM7K3CEukpX90ry4j+cKqjynKVcE2FTwFaxdDFmZUrJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182834;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Pmo2iWYSkPnhPQI50oskQSX9bnpTBBXh7PTPZQKM3xY=;
+	b=pSXYnJhbKDW0N21TXjjH4e5yYqc3OhaLfEU5J+HluOvNSv+aK02LZiLDwohSwFOkc2ej
+	 f7jFw7maNmpgqIFtXCHlfY2SWMYD5EbZv3VlP7eDB1Hp2cpYKm5Js5JHcmOwT0GGdr/V0
+	 V/MXmkQR81JeSCzhyWZQEcG0l1spOo7WVFb5o8nhfqBrgucqsTC1niDIH9jkHEOQ7jDmp
+	 xRZv1+MDUOzA/D7M/KA1zlOOn2Gw3Y6VQRCpfdSiuXAwxfoaLV8w5PDODduRChh/dF+TO
+	 JOB3lrMDM5s6V66GTD3ETQ9XgaIglGCN/3OW4C6pk66UnbEeDe81ygD72cEen61k7JA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniroma2.it;
-	spf=pass smtp.mailfrom=uniroma2.it;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b="V/CuiTgw";
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=TTh1nCUM;
-	arc=none smtp.remote-ip=160.80.4.32
-Received: from smtp.uniroma2.it (smtp-2015.uniroma2.it [160.80.4.32])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7A34B606A32C;
-	Wed,  2 Dec 2026 03:39:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7A34B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniroma2.it
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniroma2.it
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=GkN+7Kd5;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B2929606A31A;
+	Wed,  2 Dec 2026 03:40:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2929606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass header.d=uniroma2.it header.i=@uniroma2.it header.a=ed25519-sha256 header.s=ed201904 header.b=V/CuiTgw;
-	dkim=pass (2048-bit key, unprotected) header.d=uniroma2.it header.i=@uniroma2.it header.a=rsa-sha256 header.s=rsa201904 header.b=TTh1nCUM
-Received: from smtpauth-2019-1.uniroma2.it (smtpauth-2019-1.uniroma2.it [160.80.5.46])
-	by smtp-2015.uniroma2.it (8.14.4/8.14.4/Debian-8) with ESMTP id 6B23d053002458;
-	Wed, 2 Dec 2026 04:39:05 +0100
-Received: from lubuntu-18.04 (unknown [160.80.103.126])
-	by smtpauth-2019-1.uniroma2.it (Postfix) with ESMTPSA id D1E501228D0;
-	Wed,  2 Dec 2026 04:38:55 +0100 (CET)
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=uniroma2.it;
-	s=ed201904; t=1796182736; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=T95iJ/9VUCy6PCRCkhP/YiTi6jP0smgNnTwAzOYKF6g=;
-	b=V/CuiTgw1nOqK2pst7nOtHg140GJJ98/3b+MR4bjBtQhtKUVrlL5+cqt6LCO6oh8pDG937
-	uurTzW/Z9GI11cDA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniroma2.it; s=rsa201904;
-	t=1796182736; h=from:from:sender:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=T95iJ/9VUCy6PCRCkhP/YiTi6jP0smgNnTwAzOYKF6g=;
-	b=TTh1nCUMluyb8MQju5Vt//el+LChH+G4tnoXkgRi9CjcEa+J5a+2kV0jNEitVLp2dcqZ2d
-	rqdxGVnf8Ew9uYicKgPC9HjV5cNzv2DvjuxM5+0+qQUjOLAdHxkuNxEgBrAhNI/sH28rfI
-	Rtx61NXCypkfI+UeMegDhJ0wLaSOir4GbCt7hWg6D/0Tzl9x5VtRwZgqJqU/8+bBUjteSe
-	5kYfJhqb508HAV+ozWIOiuWVxW40e1BZnJ+8WIYFBub4tz8vSeVFeEMuZzbG7WrkPZNRpu
-	PggWnE0Ta8Bv0Ex4LeOmWbF26Yxm6Evw7l4qdv+DvwjuV/jze1eIUZa8k2cAEw==
-Date: Wed, 2 Dec 2026 04:38:55 +0100
-From: Andrea Mayer <andrea.mayer@uniroma2.it>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-Cc: "David S. Miller" <davem@davemloft.net>,
-        Eric Dumazet
- <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-        Paolo Abeni
- <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
-        Shuah Khan
- <shuah@kernel.org>, netdev@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-        Hangbin Liu <liuhangbin@kylinos.cn>,
-        Justin Iurman <justin.iurman@gmail.com>,
-        Stefano Salsano
- <stefano.salsano@uniroma2.it>,
-        Andrea Mayer <andrea@common-net.org>,
-        Andrea
- Mayer <andrea.mayer@uniroma2.it>
-Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
- for SRv6 End.X
-Message-Id: <20261202043855.92f9711185e07636c42a669f@uniroma2.it>
-In-Reply-To: <aw42oTMEOCMvC22o@fedora>
-References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
- <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
- <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
- <aw42oTMEOCMvC22o@fedora>
-X-Mailer: Sylpheed 3.5.1 (GTK+ 2.24.32; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=GkN+7Kd5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Transfer-Encoding; bh=Pmo2iWYSkP
+	nhPQI50oskQSX9bnpTBBXh7PTPZQKM3xY=; b=GkN+7Kd5Kq82yw2J1CadLCJ+qu
+	4eINjSXcZfoMD18ubGu3EcoE+hn46Xj1qiN/LWb2biGWYeqNSXkEpCwK8MxkTuGH
+	5W167cWQ4CFsxqW7xWk/NOqikLq1bZ5HhjE7Qgj3eDsa895Uuh1L5JALRoL1Ec9w
+	eEHGjHAJ/MOTR3O4g=
+Received: from xuqianhui.tail7a2807.ts.net (unknown [114.214.184.233])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgAXo0cnkw9r92saAQ--.312S2;
+	Wed, 02 Dec 2026 11:40:23 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: dmitry.torokhov@gmail.com,
+	hansg@kernel.org
+Cc: linux-input@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	konrad.dybcio@oss.qualcomm.com,
+	kholk11@gmail.com,
+	gchan9527@gmail.com
+Subject: [PATCH v3 1/7] Input: novatek-nvt-ts - add transport ops abstraction
+Date: Wed,  2 Dec 2026 11:40:17 +0800
+Message-ID: <20261202034023.1744045-1-xiaqinghuan@mail.ustc.edu.cn>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,215 +64,199 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Virus-Scanned: clamav-milter 0.100.0 at smtp-2015
-X-Virus-Status: Clean
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgAXo0cnkw9r92saAQ--.312S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxtFW8ur48ZF4DXw43uF17KFg_yoW7tF17pF
+	WUCanIyr4vqwn29anrtFWDZ3W3tF1xGryfC3srG34fJF1Ygr9YqFW0yr1rZF1Sk34xGw1q
+	gF4jyFW29w4qyF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUvKb7Iv0xC_tr1lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_tr0E3s1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIE14v26rxl6s0DM28EF7xvwV
+	C2z280aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC
+	0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUJVWUGwAv7VC2z280aVAFwI0_Jr0_Gr
+	1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4IIrI8v6xkF7I0E8cxan2IY
+	04v7MxkF7I0En4kS14v26r1q6r43MxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r
+	1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CE
+	b7AF67AKxVWUtVW8ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0x
+	vE2Ix0cI8IcVCY1x0267AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAI
+	cVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxh
+	VjvjDU0xZFpf9x07j8KsUUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREJB2sPWKIDYAAds+
 
-On Tue, 1 Dec 2026 10:53:21 +0800
-Hangbin Liu <hangbin.liu@linux.dev> wrote:
+The controllers supported by this driver can be wired to either I2C or SPI
+depending on the board; only the framing of a register read differs.
 
-Hi Hangbin,
+Move the register read into a bus ops structure selected by the transport
+specific probe function, and keep the I2C message construction in
+nvt_ts_i2c_read(). Store the device and the IRQ number in the common
+private structure so that the IRQ, open/close, and PM paths no longer reach
+back into the I2C client.
 
-> > Hi Hangbin,
-> > thanks for the v5, and for all the work across the versions.
-> > 
-> > The main points are on the commit message, setup_rt_unreachable() and
-> > the probe helper. The rest are smaller points.
->
-> Thanks for your review. I'm really not good at documentation :)
-> I appreciate your help. I will update them with my best effort.
+No functional change for existing I2C devices.
 
-Happy to help :)
+Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+---
 
-> [snip]
-> > > Hi Andrea, The changelog line is getting extremely long. Please let me
-> > > know if you'd like me to split this into smaller pieces. Thanks a lot
-> > > for your kind review.
-> > 
-> > To me most of the changes look tied together. The new helpers are
-> > added for the End.X elements, and without the End.X scenario their
-> > End.X parts would have no user.
-> > 
-> > One part that could be split out is the read back of the route in
-> > the probe. It also applies to the End probe, which is already in the
-> > tree, so it could be its own patch, before this one.
->
-> Sorry, which probe do you mean? I didn't get.
+*** AI-assistance disclosure ***
+This patch was prepared with the help of an LLM coding assistant.  The
+author reviewed every line, checked every quoted claim against the tree,
+and ran the gates quoted in the cover letter; the design decisions and
+any errors are the author's.
 
-I mean the read back in __test_kernel_supp_or_ksft_skip(), the
-"route show | grep" after the route is added. It also runs for End,
-while the End probe in the tree, test_kernel_supp_or_ksft_skip(), adds
-the route and does not read it back. This was about your question on
-splitting it into smaller pieces.
+ drivers/input/touchscreen/novatek-nvt-ts.c | 54 ++++++++++++++++------
+ 1 file changed, 41 insertions(+), 13 deletions(-)
 
-> [snip]
-> > > +	case "${op_type}" in
-> > > +	"psp")
-> > > +		sid="${LOCATOR_SERVICE}:${adj}::/32"
-> > > +		devname="veth-rt-${rt}-${adj}"
-> > > +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
-> > > +		ip -netns "${nsname}" -6 route \
-> > > +			change unreachable "${sid}" \
-> > > +			table "${LOCALSID_TABLE_ID}"
-> > > +		defer ip -netns "${nsname}" -6 route \
-> > > +			change "${sid}" \
-> > > +			table "${LOCALSID_TABLE_ID}" \
-> > > +			via "${net_prefix}::${adj}" dev "${devname}"
-> > > +		;;
-> > 
-> > This case changes the underlay /32 into an unreachable route and
-> > restores it in the defer. As in the next-csid,psp case below, an
-> > unreachable route for the exact address, e.g. fcff:4::2af1, would
-> > leave the underlay /32 as it is. Or am I missing something?
->
-> The psp and next-csid,psp use different unreach route
->
-> psp use fcff:4::/32 or fcff:2::/32
-> next-csid,,psp use exact route like fcbb:0:42a9:20a9:: or fcbb:0:20a9::
->
-> The previous routing on rt3 for End is
-> fcff:4::/32 table 90 via fcf0:0:3:4::4 dev veth-rt-3-4
->
-> I changed it to unreachable so End.X doesn't read the nh via it.
+diff --git a/drivers/input/touchscreen/novatek-nvt-ts.c b/drivers/input/touchscreen/novatek-nvt-ts.c
+index fa718a99e2ba5..d1aa42533db2a 100644
+--- a/drivers/input/touchscreen/novatek-nvt-ts.c
++++ b/drivers/input/touchscreen/novatek-nvt-ts.c
+@@ -47,13 +47,28 @@ static const int nvt_ts_irq_type[4] = {
+ 	IRQF_TRIGGER_HIGH
+ };
+ 
++struct nvt_ts_data;
++
++/**
++ * struct nvt_ts_bus_ops - transport specific operations
++ * @read: read @count bytes of the controller into @buf
++ *
++ * The controller exposes a flat register space; transports differ only in
++ * how a register read is framed on the wire.
++ */
++struct nvt_ts_bus_ops {
++	int (*read)(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count);
++};
++
+ struct nvt_ts_i2c_chip_data {
+ 	u8 chip_id;
+ };
+ 
+ struct nvt_ts_data {
+-	struct i2c_client *client;
++	struct device *dev;
++	const struct nvt_ts_bus_ops *bus_ops;
+ 	struct input_dev *input;
++	int irq;
+ 	struct gpio_desc *reset_gpio;
+ 	struct regulator_bulk_data regulators[2];
+ 	struct touchscreen_properties prop;
+@@ -61,8 +76,10 @@ struct nvt_ts_data {
+ 	u8 buf[NVT_TS_TOUCH_SIZE * NVT_TS_MAX_TOUCHES];
+ };
+ 
+-static int nvt_ts_read_data(struct i2c_client *client, u8 reg, u8 *data, int count)
++static int nvt_ts_i2c_read(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count)
+ {
++	struct i2c_client *client = to_i2c_client(data->dev);
++
+ 	struct i2c_msg msg[2] = {
+ 		{
+ 			.addr = client->addr,
+@@ -73,7 +90,7 @@ static int nvt_ts_read_data(struct i2c_client *client, u8 reg, u8 *data, int cou
+ 			.addr = client->addr,
+ 			.flags = I2C_M_RD,
+ 			.len = count,
+-			.buf = data,
++			.buf = buf,
+ 		}
+ 	};
+ 	int ret;
+@@ -87,15 +104,24 @@ static int nvt_ts_read_data(struct i2c_client *client, u8 reg, u8 *data, int cou
+ 	return 0;
+ }
+ 
++static const struct nvt_ts_bus_ops nvt_ts_i2c_bus_ops = {
++	.read = nvt_ts_i2c_read,
++};
++
++static int nvt_ts_read_data(struct nvt_ts_data *data, u8 reg, u8 *buf, size_t count)
++{
++	return data->bus_ops->read(data, reg, buf, count);
++}
++
+ static irqreturn_t nvt_ts_irq(int irq, void *dev_id)
+ {
+ 	struct nvt_ts_data *data = dev_id;
+-	struct device *dev = &data->client->dev;
++	struct device *dev = data->dev;
+ 	int i, error, slot, x, y;
+ 	bool active;
+ 	u8 *touch;
+ 
+-	error = nvt_ts_read_data(data->client, NVT_TS_TOUCH_START, data->buf,
++	error = nvt_ts_read_data(data, NVT_TS_TOUCH_START, data->buf,
+ 				 data->max_touches * NVT_TS_TOUCH_SIZE);
+ 	if (error)
+ 		return IRQ_HANDLED;
+@@ -147,11 +173,11 @@ static int nvt_ts_start(struct input_dev *dev)
+ 
+ 	error = regulator_bulk_enable(ARRAY_SIZE(data->regulators), data->regulators);
+ 	if (error) {
+-		dev_err(&data->client->dev, "failed to enable regulators\n");
++		dev_err(data->dev, "failed to enable regulators\n");
+ 		return error;
+ 	}
+ 
+-	enable_irq(data->client->irq);
++	enable_irq(data->irq);
+ 	gpiod_set_value_cansleep(data->reset_gpio, 0);
+ 
+ 	return 0;
+@@ -161,14 +187,14 @@ static void nvt_ts_stop(struct input_dev *dev)
+ {
+ 	struct nvt_ts_data *data = input_get_drvdata(dev);
+ 
+-	disable_irq(data->client->irq);
++	disable_irq(data->irq);
+ 	gpiod_set_value_cansleep(data->reset_gpio, 1);
+ 	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+ }
+ 
+ static int nvt_ts_suspend(struct device *dev)
+ {
+-	struct nvt_ts_data *data = i2c_get_clientdata(to_i2c_client(dev));
++	struct nvt_ts_data *data = dev_get_drvdata(dev);
+ 
+ 	guard(mutex)(&data->input->mutex);
+ 
+@@ -180,7 +206,7 @@ static int nvt_ts_suspend(struct device *dev)
+ 
+ static int nvt_ts_resume(struct device *dev)
+ {
+-	struct nvt_ts_data *data = i2c_get_clientdata(to_i2c_client(dev));
++	struct nvt_ts_data *data = dev_get_drvdata(dev);
+ 
+ 	guard(mutex)(&data->input->mutex);
+ 
+@@ -213,7 +239,9 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 	if (!chip)
+ 		return -EINVAL;
+ 
+-	data->client = client;
++	data->dev = dev;
++	data->bus_ops = &nvt_ts_i2c_bus_ops;
++	data->irq = client->irq;
+ 	i2c_set_clientdata(client, data);
+ 
+ 	/*
+@@ -244,7 +272,7 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 
+ 	/* Wait for controller to come out of reset before params read */
+ 	msleep(100);
+-	error = nvt_ts_read_data(data->client, NVT_TS_PARAMETERS_START,
++	error = nvt_ts_read_data(data, NVT_TS_PARAMETERS_START,
+ 				 data->buf, NVT_TS_PARAMS_SIZE);
+ 	gpiod_set_value_cansleep(data->reset_gpio, 1); /* Put back in reset */
+ 	regulator_bulk_disable(ARRAY_SIZE(data->regulators), data->regulators);
+@@ -292,7 +320,7 @@ static int nvt_ts_probe(struct i2c_client *client)
+ 	data->input = input;
+ 	input_set_drvdata(input, data);
+ 
+-	error = devm_request_threaded_irq(dev, client->irq, NULL, nvt_ts_irq,
++	error = devm_request_threaded_irq(dev, data->irq, NULL, nvt_ts_irq,
+ 					  IRQF_ONESHOT | IRQF_NO_AUTOEN |
+ 						nvt_ts_irq_type[irq_type],
+ 					  client->name, data);
 
-I asked if I was missing something on the psp case because the two
-cases of the same function do it in two different ways, and I was
-wondering about the reason behind it. In the current setup the /32
-and the exact route give the same test results, the difference is in
-the effect: while the End.X tests run, the /32 makes every address under
-fcff:4::/32 unreachable on rt-3, e.g. fcff:4::e, the End SID of rt-4.
-The exact route makes only fcff:4::2af1 unreachable, and the underlay
-/32 stays. For the reasons above, I would have used the exact SID in
-the psp case too, as you rightly did in the next-csid,psp case.
-
-> > 
-> > > +	"next-csid,psp")
-> > > +		sid="$(build_csid_container "${adj}" "End.X" \
-> > > +			"${ENDX_CSID_PSP_FUNC}")"
-> > > +		ip -netns "${nsname}" -6 route \
-> > > +			add unreachable "${sid}" \
-> > > +			table "${LOCALSID_TABLE_ID}"
-> > > +		defer ip -netns "${nsname}" -6 route \
-> > > +			delete "${sid}" \
-> > > +			table "${LOCALSID_TABLE_ID}"
-> > > +		;;
-> > > +	esac
-> > > +}
-> > 
-> > If the /32 is not needed, why not make the function take two
-> > arguments, the router and the element of the next SID, as in the
-> > Policies? For example:
-> > 
-> > 	setup_rt_unreachable 3 "4>2:psp:End.X"
-> > 	setup_rt_unreachable 3 "4>2,2>h:next-csid,psp:End.X"
-> > 
-> > The SID could then come from get_rt_sid() or build_csid_container(),
-> > as in __setup_rt_policy().
->
-> The when defer the PSP route, we need nh6 addr and device name.
-> If we take the total element like "4>2:psp:End.X", we still need
-> to get the  "4>2" part first then call __get_srv6_adjacent_id() to
-> get the "${adj}", I think it takes 2 more efforts.
->
-> I can make the function take 2 arguments if you want.
-
-Thanks for considering it. With the exact route, the three arguments
-are fine too, with "4>2" in $2 for the exact SID. The defer becomes a
-delete, as in the next-csid,psp case, and as far as I can see the next
-hop and the device are no longer needed.
-
-> > 
-> > > +	setup_rt_unreachable 3 4 "psp"
-> > > +	setup_rt_unreachable 4 2 "psp"
-> > > +	setup_rt_unreachable 3 "4>2,2>h" "next-csid,psp"
-> > > +	setup_rt_unreachable 4 "2>h" "next-csid,psp"
-> > 
-> > If the function keeps its three arguments, the exact address could come
-> > from "4>2" in $2, and "2>h" would keep the two calls in the same form:
->
-> Hmm, you want to add exact unreach route for PSP. e.g.
-> unreachable fcff:4::2af1 on rt3? That OK for me. I think
-> unreachable fcff:4::2af1 and unreachable fcff:4::/32 take the same effect
-> on rt-3, no?
->
-> > 
-> > 	setup_rt_unreachable 3 "4>2" "psp"
-> > 	setup_rt_unreachable 4 "2>h" "psp"
-> > 
-> > "psp" can stay, as it is already the <op> of the element of the next
-> > SID, 4>2:psp:End.X.
-
-The results of the tests are the same, the difference is in the
-effect described above.
-On rt-4 the exact SID would be fcff:2::0af1.
-
-> [snip]
-> > > +test_kernel_supp_or_ksft_skip End psp
-> > > +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
-> > 
-> > Here the helper exits for End and returns for End.X when the action
-> > is not supported, but its name says that it skips. In v4 the probe
-> > was inside this helper, while in v5 it is on its own, in
-> > __test_kernel_supp_or_ksft_skip(), and returns on every path. Could
-> > the probe be renamed, for example to check_kernel_support(), and called
-> > directly by the End.X line, as check_srh_match_support() is? Then the
-> > helper could always exit when the probe fails, and the test results
-> > stay the same:
-> > 
-> > 	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
-> > 	# the action with the flavor is not supported.
-> > 	test_kernel_supp_or_ksft_skip()
-> > 	{
-> > 		local action="$1"
-> > 		local flavor="$2"
-> > 
-> > 		if ! check_kernel_support "${action}" "${flavor}"; then
-> > 			exit "${ksft_skip}"
-> > 		fi
-> > 	}
-> > 	...
-> > 	test_kernel_supp_or_ksft_skip End psp
-> > 	if check_kernel_support End.X psp; then
-> > 		HAS_ENDX_PSP=true
-> > 	fi
->
-> OK, with this, the End is the only caller of test_kernel_supp_or_ksft_skip().
-> Maybe let End also calls check_kernel_support and exit directly? e.g.
->
->  	if ! check_kernel_support End psp; then
-> 		exit "${ksft_skip}"
-> 	fi
->  	if check_kernel_support End.X psp; then
->  		HAS_ENDX_PSP=true
->  	fi
->
-> If make it shorter
->
-> ! check_kernel_support End psp && exit "${ksft_skip}"
-> check_kernel_support End.X psp && HAS_ENDX_PSP=true
-
-In general, I prefer to keep the logic in functions. Here,
-test_kernel_supp_or_ksft_skip() would stay for End, and the End.X if
-would go in a small function that sets HAS_ENDX_PSP, as
-check_srh_match_support() sets HAS_SRH_MATCH:
-
-	# Set HAS_ENDX_PSP when the kernel supports End.X with the PSP flavor.
-	check_endx_psp_support()
-	{
-		if check_kernel_support End.X psp; then
-			HAS_ENDX_PSP=true
-		fi
-	}
-	...
-	test_kernel_supp_or_ksft_skip End psp
-	check_endx_psp_support
-
-Your if blocks are shorter, and it is a matter of taste. If you prefer
-them with check_kernel_support() alone, that is fine with me too.
-
-I appreciate your work on this, thanks.
-
-Ciao,
-Andrea
