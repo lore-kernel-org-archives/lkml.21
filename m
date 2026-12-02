@@ -1,67 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.231.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210466;
-	b=dhH8JUbsdEHolsNNcjyDONfq/100DmCtyKeWl2FYb5PXQFBQUmNyZvT4GBX6r28N0j0k
-	 4Bwb3DJ+GuqvCb5Pox0y7z1At+QDUCqdCR6eeS8MlxXruV83WS14iTJjhy3zDWDjEpmN0
-	 heIyvjwpl9SB0UDIU5yLK8+Kf5W2P0LdqbsKiYJZQAZ0LxNUpvDQfapej5A8w4cEtqlor
-	 C7f8NZxldMXT9ARdABjmyEg+90UhjOZXczaNe112YQR+F99g2TxPW4WLL4DVOXG7jKXvf
-	 I6kPKtG+vulVh1Flr5d+p2MCJhZnV019qc7btwV5MXKVwGjoxdlR6gdVkaI0fwXXu4Q==
+	t=1796210548;
+	b=e+0sngdv0kw8fCSKenl1dZtJZ9PkjY0KHF1/vrrPSezq5+M+eZ7HYL3eBxmC7tNNImFA
+	 SmMhdvzShlmSvvgVrEgOGbA1qAp1pEpFGGtO5W1Bbf+jMiU5IH2tZUDVZ79N9Rp5hp2fX
+	 tr2lEIIzkYEvvHs5yvdu+MHSmHM766MgoO/w0ynHZw8v/33lFNefavmJ/ogjKjdVP8mjq
+	 0RhwgvAx3kv+sy8yAb1Hb7TpP1spTiFRa6pn0U7Zjrs0D/sXCBmqFET7Gwu9KN0tgJESm
+	 I1AUCsd2zJPtyOCPJ9CR8YLD+w/llDzKXrkGlaOvuEMmCQS6xkU8eoEJSC6yjtcbNrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210466;
-	h=DMARC-Filter:DKIM-Signature:X-Lms-Return-Path:
-	 Content-Transfer-Encoding:To:In-Reply-To:X-Original-From:X-Mailer:
-	 References:Content-Type:Subject:Message-Id:From:Mime-Version:Received:
-	 Cc:Date;
-	bh=Hx9ycWhbTIn7Xgvg5k3iHKhms/avTNC2TMXeb54Q1lE=;
-	b=2Totk6usoQVWkL5tj7yM7uwDgr4KkJMhlW5sNWeMduj4iEb8k/knjp3FP7zd/2oWWXmy
-	 588kX5XmVdMAHrRB8TISmUcMN8fPMYEUtN5sQjFyBhHNzH8Riez8eW2X07Y4YiqN3C2LU
-	 YtnRgL9vuYfv/utjO7CaDb4CQi+M/wR6OJqNUy8g5hNNQSJJqLYq9YlL/ek+07oRtFOsz
-	 2QZ8cFk2iXcuPs2UgBqP5AeqeluEmv8VjjtPnSUzN2ArORTnD09/iCAJ/kNmKfzbi+bcD
-	 1msO2EBhnUUUZ19k8sjWy7vCWkN5dX0dPA38CBkIX94z5Nx5WlMQt/4LsciSzzoEnzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210548;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FTCDNiYwVkyIQjNl9pK07FNN9NurZhWi2RlcOd/i0aY=;
+	b=LNW392HCGg6KjzDKvOmHVSjQUX5SxsXHirvPNXtADnUW1QO5Tlq15XT98/LPwR+TIYfZ
+	 Q6HuiyY4rYevXEhtNXw/VOPW/hYDBj+ozBz8kHB/P7v55rAv03nZ/fyEGBV1UMLN9xiql
+	 e6Fv1iPn2VqgEEd33ufX3fCf/7exHPZj1NsLohxrggA8gSSP+kqV2YPZELMe2KjMQIg/1
+	 0wXFymNiK/qN7wHz4LpXDVU3tTcgrGP9Z9IRWnq58RZll7iM99LxU8SosFbbrktCx/eZ1
+	 OOu4TJUDnKiFtSHZiS8cOJz0bznwIdbhCMTojDQR2nRWV5KoPp7tr1vke/FSKlw2heQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.cipunited.com;
-	spf=pass smtp.mailfrom=oss.cipunited.com;
-	dkim=pass header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=bJe2mHXq;
-	arc=none smtp.remote-ip=209.127.231.56
-Received: from va-2-56.ptr.blmpb.com (va-2-56.ptr.blmpb.com [209.127.231.56])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkQFTb9h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0078606A695
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:21:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0078606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.cipunited.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.cipunited.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B00DC606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:22:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=oss.cipunited.com header.i=@oss.cipunited.com header.a=rsa-sha256 header.s=feishu2303200042 header.b=bJe2mHXq
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=feishu2303200042; d=oss.cipunited.com; t=1796210460;
-  h=from:subject:mime-version:from:date:message-id:subject:to:cc:
- reply-to:content-type:mime-version:in-reply-to:message-id;
- bh=Hx9ycWhbTIn7Xgvg5k3iHKhms/avTNC2TMXeb54Q1lE=;
- b=bJe2mHXq3+N10QBreKp5cWmaJLhL+hJlzubizShm0Gu/bZ9wkBx4voSbVGek4jhmHmYgKE
- I72OOOmoGLJjyqSdKiuUIfQIcuPbUaAsPbfRaGV4S5nc2B8JnkPJOT+3A/TTm0FnT3PNhu
- xg38122RSnXWWOFgW10wmN/MYp5YxyP2kmXeW3mvG9WvnHDeGXq09jTStKrhSI21QR5TTF
- IZo9x3G5G1x8iIFQFjoSI0PQTDYv7WIe+46f6k2fPiqpMt6AIBwMdc7Ohuv92fSuWB/CRN
- 9tAaYc2gHmd07kOQrWKlcILvDZUY9IfzcQ778ebEriRY9u2ToA6kuAeMeX/u3A==
-X-Lms-Return-Path: <lba+26b0fff1a+574c7c+vger.kernel.org+rongrong@oss.cipunited.com>
-Content-Transfer-Encoding: 7bit
-To: "Keguang Zhang" <keguang.zhang@gmail.com>, 
-	"Wim Van Sebroeck" <wim@linux-watchdog.org>, 
-	"Guenter Roeck" <linux@roeck-us.net>, "Rob Herring" <robh@kernel.org>, 
-	"Krzysztof Kozlowski" <krzk+dt@kernel.org>, 
-	"Conor Dooley" <conor+dt@kernel.org>, 
-	"Thomas Bogendoerfer" <tsbogend@alpha.franken.de>, 
-	"Huacai Chen" <chenhuacai@kernel.org>, 
-	"Jiaxun Yang" <jiaxun.yang@flygoat.com>
-In-Reply-To: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-X-Original-From: Rong Zhang <rongrong@oss.cipunited.com>
-X-Mailer: b4 0.17-dev-ce4c1
-References: <20261202-mips-ls7a-wdt-v4-0-4f98cc1fa3ec@oss.cipunited.com>
-Content-Type: text/plain; charset=UTF-8
-Subject: [PATCH v4 7/7] MIPS: loongson3_defconfig: Enable LOONGSON1_WDT by default
-Message-Id: <20261202-mips-ls7a-wdt-v4-7-4f98cc1fa3ec@oss.cipunited.com>
-From: "Rong Zhang" <rongrong@oss.cipunited.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CkQFTb9h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 428FD1F000C1;
+	Wed,  2 Dec 2026 11:22:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796210548;
+	bh=FTCDNiYwVkyIQjNl9pK07FNN9NurZhWi2RlcOd/i0aY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=CkQFTb9hshwV9Ht/5hHfrAuEgj8W21M8F7Qg/bSwjByaszQ6Pcnp+LrvE4hoKUUv3
+	 g0PM7oBWSSivxMqwD5dotIUGBcU8IDiuLw9iIAZE38z2mKUANwM3q9xLuZcOxvOQFB
+	 oPYXSgVIKHAeXg4EfSN0kIiOcDWsKccLU6g/PB5dmuUfEpwkmEI+9N/9xrU0a/xZ4+
+	 rubhgkYkJUguFgBXMzFBzN0mxA0s8bEKUQFne8x6/DU2KaQlupIDjKtqqM3yL+kD5k
+	 tEAvp75lPTEX2tm24A1qep4/nYELpHudxnxeNeLTVnSmAmEF9BBmqLRTRcC7CqHN4r
+	 FdVnvCgo3YHow==
+Date: Wed, 2 Dec 2026 11:22:20 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, "Liam R. Howlett" <liam@infradead.org>, 
+	Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
+	Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>, 
+	Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] mm: madvise: don't split a PMD on partial THP
+ MADV_DONTNEED
+Message-ID: <aw_5scncVDiSIJmU@gremlin>
+References: <20261202102818.1317130-1-alex@ghiti.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,161 +64,357 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Received: from [127.0.1.1] ([1.192.71.178]) by smtp.feishu.cn with ESMTPS; Wed, 02 Dec 2026 19:20:57 +0800
-Cc: "Rong Zhang" <i@rong.moe>, "Yao Zi" <me@ziyao.cc>, 
-	"Icenowy Zheng" <uwu@icenowy.me>, <linux-mips@vger.kernel.org>, 
-	<linux-watchdog@vger.kernel.org>, <devicetree@vger.kernel.org>, 
-	<linux-kernel@vger.kernel.org>, 
-	"Rong Zhang" <rongrong@oss.cipunited.com>
-Date: Wed, 02 Dec 2026 19:19:58 +0800
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202102818.1317130-1-alex@ghiti.fr>
 
-The Loongson-7A has a watchdog compatible with the one on Loongson
-2K0300. With the relevant node added to ls7a-pch.dtsi, enable
-LOONGSON1_WDT in defconfig to make it work by default.
+On Wed, Dec 02, 2026 at 11:28:10AM +0100, Alexandre Ghiti wrote:
+> MADV_DONTNEED on a range that covers only part of a PMD-mapped THP splits
+> the PMD and zaps the PTEs of the range. The THP itself is not freed: it
+> stays allocated and charged as a whole, now partially mapped, until the
+> deferred split shrinker splits it under memory pressure. Until then the
+> process has lost the PMD mapping, and the TLB reach that comes with it, for
+> no memory benefit.
+>
+> Besides, a THP is checked for being underused only once: it is queued on
+> the deferred split list when it is created, and the shrinker drops it from
+> the list for good once it has found it not underused. A long-lived THP
+> whose pages are freed later is never looked at again, so its unused memory
+> can't be reclaimed.
+>
+> When the underused THP shrinker can reclaim the range later, zero it in
+> place instead: it reads as zeroes, as MADV_DONTNEED requires, and the PMD
+> mapping stays. The THP is queued again on the deferred split list, so the
+> shrinker looks at it again.
+>
+> For an exclusive anonymous THP, MADV_DONTNEED on part of it thus no longer
+> leaves it partially mapped: the range reads as zeroes at once, and the
+> memory is given back when reclaim needs it, once the THP holds more than
+> max_ptes_none zeroed pages. Below that, the THP is not split even under
+> memory pressure, where the partially mapped THP used to be split: it keeps
+> up to max_ptes_none zeroed pages, the waste khugepaged already allows when
+> collapsing.
+>
+> The range is zapped as before when the zeroed pages could not be freed,
+> e.g. with max_ptes_none at 511 (the default), or when anyone else may see
+> the THP, e.g. after fork or through a GUP pin.
+>
+> Results on a large production workload (THP=always, max_ptes_none=0,
+> allocator purging with MADV_DONTNEED), same allocator configuration before
+> and after this patch:
 
-This basically mirrors commit 5e73ad3ffceb ("MIPS: Loongson1: Add
-watchdog support for Loongson1 board") except that the driver is built
-as a module, since some LOONGSON64 platforms are not LS7A-based.
+This whole thing reads like AI, too dense, too may words, not to the point,
+not for humans.
 
-The defconfig file is outdated, so this also refreshes it with
-savedefconfig.
+It needs human rewriting to be succinct and sane.
 
-Tested on Loongson-LS3A4000-7A1000-NUC-SE and Lenovo KaiTian M530Z.
+>
+>   THPs and memory                       change
+>   ------------------------------------  ------
+>   THPs partially mapped                   -97%
+>   memory mapped by THPs (AnonHugePages)   +29%
+>   underused THP splits                   +145%
+>   PMD splits                              +10%
+>   workload anonymous memory              +0.2%
+>
+>   Performance                           change
+>   ------------------------------------  ------
+>   p50 latency                            -1.7%
+>   p99 latency                            -2.3%
+>   throughput                      within noise
+>   dTLB misses per instruction            -0.4%
+>   IPC                                    +0.2%
+>
+> Signed-off-by: Alexandre Ghiti <alex@ghiti.fr>
 
-Signed-off-by: Rong Zhang <rongrong@oss.cipunited.com>
----
- arch/mips/configs/loongson3_defconfig | 54 ++++++-----------------------------
- 1 file changed, 9 insertions(+), 45 deletions(-)
+OK I see this is an RFC, I will leave it to the THP maintainers for an
+architectural review, but the code needs rewriting for it to be
+in any way upstreamable.
 
-diff --git a/arch/mips/configs/loongson3_defconfig b/arch/mips/configs/loongson3_defconfig
-index 12cb1a6a1360..00c591f21938 100644
---- a/arch/mips/configs/loongson3_defconfig
-+++ b/arch/mips/configs/loongson3_defconfig
-@@ -66,7 +66,6 @@ CONFIG_NF_CONNTRACK_SNMP=m
- CONFIG_NF_TABLES=m
- CONFIG_NFT_CT=m
- CONFIG_NFT_NAT=m
--CONFIG_NETFILTER_XT_TARGET_CHECKSUM=m
- CONFIG_NETFILTER_XT_TARGET_CLASSIFY=m
- CONFIG_NETFILTER_XT_TARGET_MARK=m
- CONFIG_NETFILTER_XT_TARGET_NFQUEUE=m
-@@ -91,33 +90,11 @@ CONFIG_NF_TABLES_ARP=y
- CONFIG_IP_NF_IPTABLES=m
- CONFIG_IP_NF_MATCH_AH=m
- CONFIG_IP_NF_MATCH_ECN=m
--CONFIG_IP_NF_MATCH_RPFILTER=m
- CONFIG_IP_NF_MATCH_TTL=m
--CONFIG_IP_NF_FILTER=m
--CONFIG_IP_NF_TARGET_REJECT=m
--CONFIG_IP_NF_NAT=m
--CONFIG_IP_NF_TARGET_MASQUERADE=m
--CONFIG_IP_NF_MANGLE=m
--CONFIG_IP_NF_TARGET_ECN=m
--CONFIG_IP_NF_TARGET_TTL=m
--CONFIG_IP_NF_RAW=m
--CONFIG_IP_NF_SECURITY=m
--CONFIG_IP_NF_ARPFILTER=m
--CONFIG_IP_NF_ARP_MANGLE=m
- CONFIG_NF_TABLES_IPV6=y
- CONFIG_IP6_NF_IPTABLES=m
--CONFIG_IP6_NF_MATCH_RPFILTER=m
--CONFIG_IP6_NF_FILTER=m
--CONFIG_IP6_NF_TARGET_REJECT=m
--CONFIG_IP6_NF_MANGLE=m
--CONFIG_IP6_NF_RAW=m
--CONFIG_IP6_NF_SECURITY=m
--CONFIG_IP6_NF_NAT=m
--CONFIG_IP6_NF_TARGET_MASQUERADE=m
- CONFIG_NF_TABLES_BRIDGE=m
- CONFIG_BRIDGE_NF_EBTABLES=m
--CONFIG_BRIDGE_EBT_T_FILTER=m
--CONFIG_BRIDGE_EBT_T_NAT=m
- CONFIG_IP_SCTP=m
- CONFIG_L2TP=m
- CONFIG_BRIDGE=m
-@@ -189,7 +166,6 @@ CONFIG_VIRTIO_NET=m
- # CONFIG_NET_VENDOR_ATHEROS is not set
- # CONFIG_NET_VENDOR_BROADCOM is not set
- # CONFIG_NET_VENDOR_CHELSIO is not set
--# CONFIG_NET_VENDOR_CIRRUS is not set
- # CONFIG_NET_VENDOR_CISCO is not set
- # CONFIG_NET_VENDOR_DEC is not set
- # CONFIG_NET_VENDOR_DLINK is not set
-@@ -250,9 +226,9 @@ CONFIG_SERIAL_8250=y
- CONFIG_SERIAL_8250_CONSOLE=y
- CONFIG_SERIAL_8250_NR_UARTS=16
- CONFIG_SERIAL_8250_EXTENDED=y
--CONFIG_SERIAL_8250_MANY_PORTS=y
- CONFIG_SERIAL_8250_SHARE_IRQ=y
- CONFIG_SERIAL_8250_RSA=y
-+CONFIG_SERIAL_8250_MANY_PORTS=y
- CONFIG_SERIAL_OF_PLATFORM=y
- CONFIG_SERIAL_NONSTANDARD=y
- CONFIG_VIRTIO_CONSOLE=y
-@@ -263,11 +239,14 @@ CONFIG_GPIO_LOONGSON=y
- CONFIG_SENSORS_LM75=m
- CONFIG_SENSORS_LM93=m
- CONFIG_SENSORS_W83627HF=m
-+CONFIG_WATCHDOG=y
-+CONFIG_WATCHDOG_NOWAYOUT=y
-+CONFIG_WATCHDOG_SYSFS=y
-+CONFIG_LOONGSON1_WDT=m
- CONFIG_MEDIA_SUPPORT=m
- CONFIG_MEDIA_USB_SUPPORT=y
- CONFIG_USB_VIDEO_CLASS=m
- CONFIG_DRM=y
--CONFIG_DRM_RADEON=m
- CONFIG_DRM_AMDGPU=m
- CONFIG_DRM_AMDGPU_SI=y
- CONFIG_DRM_AMDGPU_CIK=y
-@@ -276,6 +255,7 @@ CONFIG_DRM_AMD_ACP=y
- CONFIG_DRM_AMD_DC_SI=y
- CONFIG_DRM_AST=m
- CONFIG_DRM_QXL=y
-+CONFIG_DRM_RADEON=m
- CONFIG_DRM_VIRTIO_GPU=y
- CONFIG_FB=y
- CONFIG_FB_RADEON=y
-@@ -288,27 +268,12 @@ CONFIG_SND=m
- CONFIG_SND_SEQUENCER=m
- CONFIG_SND_SEQ_DUMMY=m
- # CONFIG_SND_ISA is not set
--CONFIG_SND_HDA_INTEL=m
- CONFIG_SND_HDA_PATCH_LOADER=y
--CONFIG_SND_HDA_CODEC_REALTEK=m
--CONFIG_SND_HDA_CODEC_REALTEK_LIB=m
--CONFIG_SND_HDA_CODEC_ALC260=m
--CONFIG_SND_HDA_CODEC_ALC262=m
--CONFIG_SND_HDA_CODEC_ALC268=m
--CONFIG_SND_HDA_CODEC_ALC269=m
--CONFIG_SND_HDA_CODEC_ALC662=m
--CONFIG_SND_HDA_CODEC_ALC680=m
--CONFIG_SND_HDA_CODEC_ALC861=m
--CONFIG_SND_HDA_CODEC_ALC861VD=m
--CONFIG_SND_HDA_CODEC_ALC880=m
--CONFIG_SND_HDA_CODEC_ALC882=m
-+CONFIG_SND_HDA_INTEL=m
- CONFIG_SND_HDA_CODEC_SIGMATEL=m
--CONFIG_SND_HDA_CODEC_HDMI=m
--CONFIG_SND_HDA_CODEC_HDMI_GENERIC=m
--CONFIG_SND_HDA_CODEC_HDMI_INTEL=m
--CONFIG_SND_HDA_CODEC_HDMI_ATI=m
--CONFIG_SND_HDA_CODEC_HDMI_NVIDIA=m
- CONFIG_SND_HDA_CODEC_CONEXANT=m
-+CONFIG_SND_HDA_CODEC_REALTEK=m
-+CONFIG_SND_HDA_CODEC_HDMI=m
- # CONFIG_SND_USB is not set
- CONFIG_HIDRAW=y
- CONFIG_HID_A4TECH=m
-@@ -406,7 +371,6 @@ CONFIG_PRINTK_TIME=y
- CONFIG_STRIP_ASM_SYMS=y
- CONFIG_MAGIC_SYSRQ=y
- CONFIG_DEBUG_FS=y
--# CONFIG_SCHED_DEBUG is not set
- CONFIG_FUNCTION_TRACER=y
- CONFIG_FTRACE_SYSCALLS=y
- CONFIG_CMDLINE_BOOL=y
+> ---
+> Open questions:
+>
+> - MADV_DONTNEED now zeroes the range synchronously, up to a whole PMD
+>   minus one page (2M on x86, 512M with 64K base pages on arm64). Should
+>   zeroing be capped, falling back to the split above some size?
+>
+> - A pin taken while the range is being zeroed goes unnoticed, as neither
+>   GUP-fast nor GUP takes the folio lock: a device write through it (e.g. an
+>   O_DIRECT read into the range from another thread) can land after
+>   MADV_DONTNEED returns. Only a process doing I/O into memory it is
+>   discarding can see it; pins that exist when the THP is checked fall back
+>   to the zap. Closing the window would take a PMD invalidation and a TLB
+>   flush per call, which this patch avoids, or GUP backing off on a folio
+>   being zeroed. Is the race acceptable?
+>
+> - RSS (and so oom_badness()), /proc/pid/pagemap and mincore() keep showing
+>   the range as resident until the THP is split, where the zap made it
+>   disappear at once. memcg usage is unchanged: the THP stayed charged until
+>   its split before too.
+>
+> - The cow (THP_RUN_SINGLE_PTE), khugepaged and transhuge-stress selftests
+>   use a partial MADV_DONTNEED to split a PMD, which MADV_DONTNEED never
+>   guaranteed. khugepaged sets max_ptes_none to 511 first, but cow and
+>   transhuge-stress keep the host's value: with a lower max_ptes_none they
+>   still pass, while silently testing a PMD-mapped THP. They should pin
+>   max_ptes_none or split the PMD explicitly (MADV_NOHUGEPAGE, mprotect() or
+>   debugfs).
 
--- 
-2.55.0
+This reads LLM-generated and packs a ton into each paragraph. Can you write
+this for humans please?
+
+>
+> PTE-mapped large folios (mTHP) are left for later.
+
+Is that the plan going forward? Weird to have a million words on open
+questions above then nothing on this :)
+
+>
+>  include/linux/huge_mm.h |  2 ++
+>  include/linux/mm.h      |  2 ++
+>  mm/huge_memory.c        | 69 +++++++++++++++++++++++++++++++++++++++++
+>  mm/internal.h           |  3 ++
+>  mm/madvise.c            |  2 +-
+>  mm/memory.c             | 14 ++++++---
+>  6 files changed, 87 insertions(+), 5 deletions(-)
+>
+> diff --git a/include/linux/huge_mm.h b/include/linux/huge_mm.h
+> index 087920c38163..4ca675435856 100644
+> --- a/include/linux/huge_mm.h
+> +++ b/include/linux/huge_mm.h
+> @@ -28,6 +28,8 @@ bool madvise_free_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+>  			   pmd_t *pmd, unsigned long addr, unsigned long next);
+>  bool zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma, pmd_t *pmd,
+>  		  unsigned long addr);
+> +bool zero_huge_pmd_range(struct vm_area_struct *vma, pmd_t *pmd,
+> +			 unsigned long addr, unsigned long end);
+>  int zap_huge_pud(struct mmu_gather *tlb, struct vm_area_struct *vma, pud_t *pud,
+>  		 unsigned long addr);
+>  bool move_huge_pmd(struct vm_area_struct *vma, unsigned long old_addr,
+> diff --git a/include/linux/mm.h b/include/linux/mm.h
+> index 00abd4d250a9..d28ba827f1d5 100644
+> --- a/include/linux/mm.h
+> +++ b/include/linux/mm.h
+> @@ -3413,6 +3413,8 @@ struct zap_details {
+>  #define  ZAP_FLAG_DROP_MARKER        ((__force zap_flags_t) BIT(0))
+>  /* Set in unmap_vmas() to indicate a final unmap call.  Only used by hugetlb */
+>  #define  ZAP_FLAG_UNMAP              ((__force zap_flags_t) BIT(1))
+> +/* MADV_DONTNEED: zero part of a PMD-mapped THP in place instead of splitting */
+> +#define  ZAP_FLAG_ZERO_PARTIAL_THP   ((__force zap_flags_t) BIT(2))
+
+Do we really have to expand this horrible interface any further?
+
+>
+>  #ifdef CONFIG_MMU
+>  extern bool can_do_mlock(void);
+> diff --git a/mm/huge_memory.c b/mm/huge_memory.c
+> index 4fc888ddfb69..121da9397194 100644
+> --- a/mm/huge_memory.c
+> +++ b/mm/huge_memory.c
+> @@ -2623,6 +2623,75 @@ bool zap_huge_pmd(struct mmu_gather *tlb, struct vm_area_struct *vma,
+>  	return true;
+>  }
+>
+> +/*
+> + * MADV_DONTNEED on [addr, end), part of a PMD-mapped THP: zero it in place
+> + * instead of splitting the PMD, and queue the THP for the deferred split
+> + * shrinker, which frees the zeroed pages once the THP is underused. Return
+> + * false if the caller must split the PMD and zap the range instead.
+> + */
+
+This comment is horribly schloppy. The functino name has nothing to do with
+it, and this is now a function you're exposing to a header called 'zero
+huge PMD range' but the comment talks about a use case?
+
+Horrible sorry.
+
+> +bool zero_huge_pmd_range(struct vm_area_struct *vma, pmd_t *pmd,
+> +			 unsigned long addr, unsigned long end)
+> +{
+> +	unsigned long haddr = addr & HPAGE_PMD_MASK;
+> +	struct folio *folio;
+> +	spinlock_t *ptl;
+> +	pmd_t orig_pmd;
+> +	bool ret;
+> +
+> +	/* With max_ptes_none at 511, no THP is ever underused. */
+> +	if (!READ_ONCE(split_underused_thp) ||
+> +	    khugepaged_max_ptes_none == HPAGE_PMD_NR - 1)
+> +		return false;
+
+This feels like it should be abstracted.
+
+> +
+> +	if ((vma->vm_flags & VM_MTE) || userfaultfd_armed(vma) ||
+
+Why are you using the legacy VMA flag interface in new code? And why
+explicitly reference an x86 feature?...
+
+These are all signals that you didn't abstract things correctly.
+
+> +	    mm_forbids_zeropage(vma->vm_mm))
+> +		return false;
+
+No (SHORT) comment to explain why these are excluded?
+
+> +
+> +	ptl = pmd_trans_huge_lock(pmd, vma);
+> +	if (!ptl)
+> +		return false;
+> +	orig_pmd = pmdp_get(pmd);
+> +	if (is_huge_zero_pmd(orig_pmd)) {
+> +		spin_unlock(ptl);
+> +		return true;
+> +	}
+> +
+> +	folio = pmd_present(orig_pmd) ?
+> +		vm_normal_folio_pmd(vma, haddr, orig_pmd) : NULL;
+
+Err what? You just use vm_normal_folio_pmd() no?
+
+> +	if (!folio || !folio_test_anon(folio) ||
+> +	    !PageAnonExclusive(&folio->page) || folio_test_mlocked(folio) ||
+> +	    folio_contain_hwpoisoned_page(folio) ||
+> +	    folio_ref_count(folio) != folio_expected_ref_count(folio) ||
+> +	    !folio_trylock(folio)) {
+
+This is DISGUSTING :) I'm sorry. 7 conditions all in one continued line of
+varying types.
+
+You need to abstract the code in such a way as to avoid something like
+this, it's totally un-upstreamable and isn't what kernel code looks like.
+
+THP code is horrible enough let's not make it worse.
+
+> +		spin_unlock(ptl);
+> +		return false;
+> +	}
+> +	folio_get(folio);
+> +	spin_unlock(ptl);
+> +
+> +	flush_cache_range(vma, addr, end);
+> +	clear_contig_highpages(folio_page(folio, (addr - haddr) >> PAGE_SHIFT),
+> +			       addr, (end - addr) >> PAGE_SHIFT);
+
+Why is this function now exposed? Also _horribly_ open-coded shifted
+values.
+
+> +
+> +	/*
+> +	 * Mark the PMD dirty, and soft-dirty, as a write through it would. If
+> +	 * the PMD was split meanwhile, let the caller zap the range instead.
+> +	 */
+
+Where are you marking it dirty? Also please don't mention soft-dirty it's a
+distraction and no need to point a niche thing out (begs question as to why
+you didn't mention anything else niche).
+
+I find the comment actually quite confusing here in general. Needs to be cleareer.
+
+> +	ptl = pmd_lock(vma->vm_mm, pmd);
+> +	orig_pmd = pmdp_get(pmd);
+> +	ret = pmd_present(orig_pmd) && pmd_trans_huge(orig_pmd) &&
+> +	      pmd_folio(orig_pmd) == folio;
+> +	if (ret) {
+> +		touch_pmd(vma, haddr, pmd, true);
+> +		deferred_split_folio(folio, false);
+> +	}
+
+Again this code is just utterly horrible. Also you already checked for
+pmd_present(orig_pmd) above...
+
+THP code is horrible enough without just piling on more horrors.
+
+> +	spin_unlock(ptl);
+> +
+> +	folio_unlock(folio);
+> +	folio_put(folio);
+> +	return ret;
+> +}
+> +
+>  #ifndef pmd_move_must_withdraw
+>  static inline int pmd_move_must_withdraw(spinlock_t *new_pmd_ptl,
+>  					 spinlock_t *old_pmd_ptl,
+> diff --git a/mm/internal.h b/mm/internal.h
+> index 8942e57744a9..afa301cf8eaf 100644
+> --- a/mm/internal.h
+> +++ b/mm/internal.h
+> @@ -281,6 +281,9 @@ static inline int mmap_file(struct file *file, struct vm_area_struct *vma)
+>
+>  /* unmap_vmas is in mm/memory.c */
+>  void unmap_vmas(struct mmu_gather *tlb, struct unmap_desc *unmap);
+> +/* clear_contig_highpages is in mm/memory.c */
+> +void clear_contig_highpages(struct page *page, unsigned long addr,
+> +			    unsigned int nr_pages);
+>
+>  #ifdef CONFIG_MMU
+>
+> diff --git a/mm/madvise.c b/mm/madvise.c
+> index 66600e82605c..35114546008e 100644
+> --- a/mm/madvise.c
+> +++ b/mm/madvise.c
+> @@ -888,7 +888,7 @@ static void zap_range(struct madvise_behavior *madv_behavior,
+>  static long madvise_dontneed_single_vma(struct madvise_behavior *madv_behavior)
+>
+>  {
+> -	zap_range(madv_behavior, 0);
+> +	zap_range(madv_behavior, ZAP_FLAG_ZERO_PARTIAL_THP);
+
+No explanation? So somebody reading this 'just has to know'?
+
+>  	return 0;
+>  }
+>
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 82e1ec8e44e7..36a43b7ece84 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -2112,9 +2112,15 @@ static inline unsigned long zap_pmd_range(struct mmu_gather *tlb,
+>  	do {
+>  		next = pmd_addr_end(addr, end);
+>  		if (pmd_is_huge(*pmd)) {
+> -			if (next - addr != HPAGE_PMD_SIZE)
+> +			if (next - addr != HPAGE_PMD_SIZE) {
+> +				if (details &&
+> +				    (details->zap_flags & ZAP_FLAG_ZERO_PARTIAL_THP) &&
+> +				    zero_huge_pmd_range(vma, pmd, addr, next)) {
+> +					addr = next;
+> +					continue;
+> +				}
+
+This is also UTTERLY disgusting lord above. And no comment, obviously...!
+
+Don't indent like this, don't put so many conditions on one line, _refactor
+code_ to accommodate your change sensibly, don't just add technical debt
+into open-coded bits.
+
+
+>  				__split_huge_pmd(vma, pmd, addr, false);
+> -			else if (zap_huge_pmd(tlb, vma, pmd, addr)) {
+> +			} else if (zap_huge_pmd(tlb, vma, pmd, addr)) {
+>  				addr = next;
+>  				continue;
+>  			}
+> @@ -7674,8 +7680,8 @@ static inline int process_huge_page(
+>  	return 0;
+>  }
+>
+> -static void clear_contig_highpages(struct page *page, unsigned long addr,
+> -				   unsigned int nr_pages)
+> +void clear_contig_highpages(struct page *page, unsigned long addr,
+> +			    unsigned int nr_pages)
+
+Why are you exposing this?
+
+>  {
+>  	unsigned int i, count;
+>  	/*
+>
+> base-commit: 0bbbdf85abf48b019cb8dd7a6e87f0a8995fdcd2
+> --
+> 2.53.1-Meta
+>
+
+--
+Cheers, Lorenzo
