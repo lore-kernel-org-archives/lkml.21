@@ -1,47 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228929;
-	b=sKsJsRWwXvPLuJQh347eww2TlfmLUgebSUpWZJfKVXWG9LQxVos7aXCLR/UwbSEH4B06
-	 n/sj/rlnMoVCHnmQ5DLrpGCIVy632JC07C0AsNPSP04suSgbO4Z+gjufxTgbsLDDScEoC
-	 TJBt8jVmJmNnWOTzXtn/fuO/nqvkr1NTuU7qSTfvofUSUtUV8FKQNyu2PcRGe57VzHyje
-	 G2KY8VBMEEHlYXbcjLXshBj2ftozptYIgZpBx4N0YarcSMWGsPHVUHlqCE8bxJubFpdac
-	 FrfnrDvwfR5VzkwVx+G3kcxS58hDsmpjV3zbzjX6mO59xu87REz7xOLE0HBSMWAkOCw==
+	t=1796228925;
+	b=h2K4yeSG0pXq4JQHbdOYiNrHGrSLWyT1JJ/wfaSGQPqAbrpWD2vVf6xlznUnvzcHSwU/
+	 u/fZTsgI6FbABL4dwjz+VmCrKKjcGtWq5ocmIxdWRPYo1qVMpcpBbzL5wYM95rFS5DR+U
+	 ho93I+eAxi6/yzEJ9xhOLAxZCAu+V/W7pGkyz89DmOMY3nMeZg1f1rjMHQjxnsZhaMB1g
+	 HLj2eE6YH+hPRUZyIiHQgapjxkxPO+LkVKiPCk+u1miDopSsasYh2S8fQcGX1tj1XzLVa
+	 OhQRULCHnFSDFF0Qsl4elxOu/4sT+dvQ/7YpWeM9Y1aDDDlKRzA3liQ7z8ZUwIfAfmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228929;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=dwEfj1L61R1tW7Fl/ZUFtNQcd/6zqAgWI1kuB1FdW94=;
-	b=0FdyHSNcd9plULwupm9Jo85dWD7x4JzrJOd1SKqLK7D/k6K5RdmtUAm8r7y+5yx7fYAO
-	 f+laIzWXMgGIn61YhIfe3Jh4TEESr6mKZVElWMa099kE/iAgMSwkpjH8vuGduzUCnWhNc
-	 lnlzln8tlsUG6QVbodfNYOH5TjOrLrl5JsaPP458rsD7Rym/vbmGaDeaNHyVFx5K9ooNi
-	 zunl+d/GQNH5yhgrguB8N2uhZtJwjNBj8ScFH4FpUbhedHX2RaJK+VGodyOkXgPWHJVNA
-	 hMVe/o7rSs0fCBVhemYeT1tmUFqTgiJgX8LtqxQUgMo09AdqGKrbjLqF3yaYqEzjWBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228925;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=7xtsv23Ga+zcUfg8vWF3g3+bBKm2zjQEvmmIB2ef8jg=;
+	b=iLBvdLb3Jh8vmXQBIDqn0Rh2z3tangsAgUxy3KhbawsW+b64ZQ+sQQBVEDPzjeWeKqgV
+	 sJ8XUiCC3jVOQ/o5cOAOxsLTO0UFCct2XjCGh5TNeA4SFyx2IsmxVMjLhhYLp8ytM+Rgp
+	 3iuiAOVU98OLJlfLZdX003zpWFf1CCgEgF7ksBltGcUfGNdEUk1CEuF0TpGg3KYOpe+/7
+	 xCC2kTLR/k2A9x50Olg7LCZNdj9GwgyFbdU7NB6HT6uNBk8cLIqsg+KMiJ5WwsTjvpqKz
+	 TPBSVWifpbJQkjMWUlTGBDw2RA9C5DyIbhv0jjfR8AHfLmAgVWR9iNqb3pC6rX2tw/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhupeGuC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sWCCz+Vj;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2D37606A329;
-	Wed,  2 Dec 2026 16:28:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E83606A6A6;
+	Wed,  2 Dec 2026 16:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E83606A6A6
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dhupeGuC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D7AB1F00919;
-	Wed,  2 Dec 2026 16:28:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796228929;
-	bh=dwEfj1L61R1tW7Fl/ZUFtNQcd/6zqAgWI1kuB1FdW94=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=dhupeGuCHzCXIeRUHylR7ht2A60Izxn+zocRdDgSLExh7Kn6K1DmwIW8zog/Ss7b6
-	 7CmoUNeNARcaNxpCELgnXmA3iiB5hLD8sKKfYpBLdB4zYMztvYl7lYh6IuWnj8+6FS
-	 EeDzSkHn9hW73oNUgnAfadrsh6f8jKKXrBiuYzSEUBZNDCZpthrpIhQwSVXKaz3WVb
-	 3qHflM5Csv41y6vgEbgEdTFoawf8GaYzvULv8ssovykiCACofYCf8PCUZmy8P+NxF6
-	 7fK13goZ4pAHqP9bUWOsgYHGPLfareqyr1HvZbw01YlfGcXIlG0kODOyRjj9OmeXUu
-	 TbRJsYLkDYbkA==
-Message-ID: <7c3d76ef-3f87-478b-889a-cdc6e321d83c@kernel.org>
-Date: Wed, 2 Dec 2026 16:28:46 +0000
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sWCCz+Vj
+Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162842euoutp02712c26933537cfd2dd05bcb7d5cf236e~tfLASSs010412704127euoutp02L;
+	Wed,  2 Dec 2026 16:28:42 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162842euoutp02712c26933537cfd2dd05bcb7d5cf236e~tfLASSs010412704127euoutp02L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796228922;
+	bh=7xtsv23Ga+zcUfg8vWF3g3+bBKm2zjQEvmmIB2ef8jg=;
+	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
+	b=sWCCz+Vjeh5/xQYoP88qBa88CgWPuzS5mynd25M09cn/uVwfEiMRznMmMcCamwCb/
+	 0yJoGiSJvFQQIsOkqsMIkp16q0wL4WwWmpV0Ef3gqxJvxuEdGvr8rd5Ob292XDaslT
+	 vmfR+vaXKuRg49JhYJfeSq/McsGFFN/SN4cEx/c8=
+Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd~tfK-jXgrZ2746827468eucas1p1E;
+	Wed,  2 Dec 2026 16:28:41 +0000 (GMT)
+Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
+	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162839eusmtip207db2b37e326d692aeb941cd9a4faaef~tfK92gFSt0670206702eusmtip2B;
+	Wed,  2 Dec 2026 16:28:39 +0000 (GMT)
+From: Michal Wilczynski <m.wilczynski@samsung.com>
+Date: Wed, 02 Dec 2026 17:28:14 +0100
+Subject: [PATCH v9 16/16] MAINTAINERS: Add StarFive JH7110 display subsystem
+ entry
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,120 +66,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 0/3] nvmem: Add byte-mask support for non-contiguous
- byte selection
-To: Hongmei Xu <hongmei.xu@oss.qualcomm.com>,
- Srinivas Kandagatla <srini@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com>
-From: Srinivas Kandagatla <srini@kernel.org>
-Content-Language: en-US
-In-Reply-To: <20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-jh7110-clean-send-v9-16-6e546abf0ee8@samsung.com>
+In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
+	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
+	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
+	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
+	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
+	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
+	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
+	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
+	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
+	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
+	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
+	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
+	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
+	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
+	Sadhasivam <mani@kernel.org>
+Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
+	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
+	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
+	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
+	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
+	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
+	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
+	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
+	Owen O'Hehir <oo.hehir@gmail.com>
+X-Mailer: b4 0.15-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1574;
+	i=m.wilczynski@samsung.com; h=from:subject:message-id;
+	bh=R23U0BdtWZJARORVv+P6PTo+NNi5W1W0a0Fd097pnQY=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuEuUn018y6xrpsDtvfn3l8JZGedKHuzwrj8vr7UpO
+	j6+4B1rRykLgxgHg6yYIsvZjdFGkv8YnpYff/wLZg4rE8gQBi5OAZhI5WeGfxZXgiz/lbuc+LFg
+	1Y0Xas9O3Yvd3VRTvmidWsbCw09kX3UxMpzJnfni3cFHivu/L3IomvN2RoHKxTBtod3cnHaXxHd
+	fN+ICAA==
+X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
+	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
+X-CMS-MailID: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
+X-Msg-Generator: CA
+Content-Type: text/plain; charset="utf-8"
+X-RootMTR: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
+X-EPHeader: CA
+X-CMS-RootMailID: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
+References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
+	<CGME20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd@eucas1p1.samsung.com>
 
+The JH7110 display subsystem spans a PHY driver, a DRM bridge driver,
+a parent device and their bindings, and has no existing maintainer entry.
 
+Add an entry covering them so patches reach someone who can review them.
 
-On 12/2/26 11:36 AM, Hongmei Xu wrote:
-> Some hardware stores NVMEM cell data in non-contiguous bytes. For
-> example, a MAC address cell may span 7 physical bytes with one byte
-> unused, requiring the driver to skip that byte during readout.
-> 
-> The existing 'bits' property can only selects a contiguous range of
-> bits within a cell's declared region. This series adds a 'byte-mask'
-> property to the fixed-cell binding and implements it in the nvmem
-> core, allowing consumers to describe and read cells whose bytes are
-> non-contiguous within the NVMEM device.
+Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
+Tested-by: Byron Stanoszek <gandalf@winds.org>
+Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
+Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+---
+ MAINTAINERS | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-This belongs to a custom nvmem layout driver not in the core.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bcade5bfbafe9fcb81f9b83ff9ff5fdfba04dd67..5f5da9faa806416f963394dda786994ace49b6b7 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -26806,6 +26806,17 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/starfive,jh7110-dwmac.yaml
+ F:	drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
+ 
++STARFIVE JH7110 DISPLAY SUBSYSTEM
++M:	Michal Wilczynski <m.wilczynski@samsung.com>
++R:	Icenowy Zheng <zhengxingda@iscas.ac.cn>
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml
++F:	Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml
++F:	Documentation/devicetree/bindings/display/starfive/starfive,jh7110-vout-subsystem.yaml
++F:	drivers/gpu/drm/bridge/jh7110-inno-hdmi.c
++F:	drivers/soc/starfive/jh7110-hdmi-subsystem.c
++F:	drivers/soc/starfive/jh7110-vout-subsystem.c
++
+ STARFIVE JH7110 DPHY RX DRIVER
+ M:	Jack Zhu <jack.zhu@starfivetech.com>
+ M:	Changhuang Liang <changhuang.liang@starfivetech.com>
 
-For that reason NAK in the current form.
-
---srini
-> 
-> An example: assume a MAC address is assembled from efuse registers
-> 0xFFFF4320[31:0] (bytes 0-3), 0xFFFF4324[7:0] (byte 4), and
-> 0xFFFF4324[23:16] (byte 6), with 0xFFFF4324[15:8] unused (byte 5).
-> Map the efuse region as an 8-byte nvmem device and define the cell
-> skipping byte 5:
-> 
->   efuse: efuse@ffff4320 {
->     compatible = "...";
->     reg = <0x0 0xffff4320 0x0 0x8>;
->     #address-cells = <1>;
->     #size-cells = <1>;
-> 
->     nvmem-layout {
->       compatible = "fixed-layout";
->       #address-cells = <1>;
->       #size-cells = <1>;
-> 
->       mac_addr: mac-addr@0 {
->         reg = <0x0 0x6>;
->         byte-mask = <0x5f>;
->       };
->     };
->   };
-> 
->   With byte-mask = 0x5f (0101_1111), bytes 0-4 and 6 are selected
->   (byte 5 is skipped), forming the 6-byte MAC address output.
-> 
-> Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> ---
-> Changes in v4:
-> - Add nvmem-layout eFuse node in Nord dtsi to expose EMAC0/EMAC1
->   MAC address cells using the new byte-mask property
-> - Update cover letter usage example to use nvmem-layout style
-> - Link to v3: https://patch.msgid.link/20261117-nvmem-byte-mask-for-split-macaddr-v3-0-c02177658f66@oss.qualcomm.com
-> 
-> Changes in v3:
-> - Align cell->raw_len to word_size in byte-mask branch to avoid false
->   unaligned error log
-> - Remove redundant nvmem_validate_byte_mask() call from
->   nvmem_add_cells_from_dt(); validation already happens inside
->   nvmem_cell_info_to_nvmem_cell_entry_nodup()
-> - Fix DT binding commit message: remove misleading "multiple reg
->   entries" comparison
-> - Update cover letter description for bits property limitation
-> - Link to v2: https://patch.msgid.link/20261116-nvmem-byte-mask-for-split-macaddr-v2-0-96f4a0c08264@oss.qualcomm.com
-> 
-> Changes in v2:
-> - Move nvmem_validate_byte_mask() before the nbits block so byte_mask+nbits
->    is rejected even when nbits is set (mutual exclusion bypass fix).
->  - Run nvmem_validate_byte_mask() after fixup_dt_cell_info() in the DT path
->    so the provider callback can adjust cell info before validation.
->  - Set cell->raw_len = fls(byte_mask) instead of nvmem->size - cell->offset,
->    limiting the physical read to only the bytes needed; avoids large
->    allocations and read failures on providers with protected trailing regions
->    (e.g. sec-qfprom).
->  - Tighten the device-size check to ALIGN(fls(byte_mask), word_size) so
->    word-alignment cannot push the read past the device end.
->  - Zero-fill output bytes beyond the last selected byte with memset.
->  - Simplify compaction loop guard from i < raw_len && i < 32 to i < raw_len
->    since raw_len is now bounded by fls(byte_mask) <= 32.
-> - Link to v1: https://patch.msgid.link/20261113-nvmem-byte-mask-for-split-macaddr-v1-0-138f715f18c1@oss.qualcomm.com
-> 
-> ---
-> Hongmei Xu (3):
->       dt-bindings: nvmem: add byte-mask property for non-contiguous byte selection
->       nvmem: core: add byte-mask support for non-contiguous cell bytes
->       arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresses
-> 
->  .../bindings/nvmem/layouts/fixed-cell.yaml         | 21 +++++
->  .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |  1 +
->  arch/arm64/boot/dts/qcom/nord.dtsi                 | 22 +++++
->  drivers/nvmem/core.c                               | 95 ++++++++++++++++++++--
->  include/linux/nvmem-provider.h                     |  8 ++
->  5 files changed, 141 insertions(+), 6 deletions(-)
-> ---
-> base-commit: d26955e57475434b59d43ba372b2a50d33d5e0ed
-> change-id: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
-> 
-> Best regards,
-> --  
-> Hongmei Xu <hongmei.xu@oss.qualcomm.com>
-> 
+-- 
+2.34.1
 
