@@ -1,79 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217359;
-	b=MK2/gOoAPa7q+wmIuze3nTC2iWBou8STOObUD0a6TpQg+lEjboHeYst60v+7pZrmE69Z
-	 ZwRiq/Ux4DHqeCJELWOUSNpkHZTEw0h3AhKWHHxmVvHZuXiFWqRsjLy10iTff4RTWJo2a
-	 HUNJrd1IuHsDSnDzz7yQJbPbZJgLx6LFJzIP3bc4D4i4Fgubu1ldS+WUVQCmoxiuqxOzc
-	 /FXpqz/2RsKx580wH0ow2ZY6YIlbBn8XoCrdxBtkHhWoJO2gHm/KzCWXSFacDRVSQosFf
-	 ePfOyhqnqK4vVpmuJnjuAEr6mYci3hZ3E2+3H4EfAqTn0zn4otXXdaf91RTZ7tqW5fg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217359;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=89wiJ9OkpMHCS0wBY+za4s2txu8ce10uaaZW7lz6BLY=;
-	b=QUFq9Xm6HBwghci9DNd9SERpWXOqCXNV8wBdRurA7HTGl3utHB4WeeT2qq0rVEjoNCME
-	 L0IX24NFNd+fZu8F42I02boYfK8L2yQzh42Bs7Kb0LMvA/sqlPjzIzAxEtOZNPCyeXFtO
-	 IfCaYH4/YcuFqLQNtApdGjor/vutNUeOlN4jRxIIZRx6bfgWV3UHSq0C5sK01hRX54t4f
-	 lYpQF13FdFgaHkcVc6C+fZX6RTAOVHsMLC/ZN3GkyofoiB0YfyI+dd3cL2ix1eAfgC+45
-	 y8blz5AfBbAMzemvK8VLUQy6F1z5fdVDaP91pNgEJe13uxGxZkJ/ufr1zUlD0UklYWQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzt87+Ib;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796217376;
+	b=SXOnUxl1piKQ0vqLFQKu6PIyPxG6Dn7XWZMxSEgukpMzsZJOeqK54eLY9B00CEplvANv
+	 zOG1FEpx27QKuKcdYoO1u3zNqZhfhL4eBG+2FEu1tA/9zqGOKMkJ1H6PL6f7755J2Qiyt
+	 TOrhF18qC0Pn9QMiDcJtBrULwHXKwi6b4clVjl1iCFhK4B5UEpKULMzBaRx4vwQ6gvHRr
+	 bss3nbPuDRlvpqrkZ0gWyT/n87oXjVwZVK7hZRSb/yuFVDWwglUtv9WNJKx/VsgPa8ntl
+	 KUDxYRiTUkfypf9SdReRd4EmlpJNCvfjUD/i3bRM1KOjBDNy1lG9imv9s0PjOdJMXNQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217376;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
+	b=dUXkywdM0Xo9eh8OSxnxCzG8NZKnugxng2VQmOa49b0S6+ogpX+A30enq8mWHsOEm9S/
+	 94YnSzJ9uerP3p0ZPjKjVtwQ2lpj25PX5UymzI1BNUHOd9IYkbFzEdDqB2uVrVqkJ1d9t
+	 ek3Lou6fYCayuTvkIcwijj5PmlWs4TL/h/sk7r4FnnVMlJB93qg4C2kwUCoM3nvDO3aHm
+	 StB1PKA+qi+7scFIp7OpwvbGfLxRmr4mTeK6shlzwr2nkg7mKC6MeKMfG+OQgPRcaqbtP
+	 lHabKiLSHL5XPI3jKsnd56ws23Ev2E7tHX0B2ylfEk95Yfj+c5xOmIQqwi//CYqZ6fQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX;
+	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA6A6606A325;
-	Wed,  2 Dec 2026 13:15:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF342606A31A;
+	Wed,  2 Dec 2026 13:16:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jzt87+Ib
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796217359;
-	b=Y0WUm71GY4EIDVYEvh89j9BGEavZ5+4oydBJgVC0J77X94lvQBly/7EAmBVzwZiUOVg/
-	 INr5Si41HR+HG6p8GL0vDYpH1f2i+M+lzNVodqPVPuda4DFoYKwQ1v5mbbsCujia8S/Gg
-	 2NtnvmduCjnljxoLIZnM8IfeEAJQsxxIWCpA2pLFTpdYcqOfZgrqNz9WUg8rp/gBjxZp+
-	 qdB1af9QL+S2wIqB/Ty2g41SRJanVx4mAqEdXJzFQDOG7Zo84/FJRmkEH/8qT76W43DBO
-	 AQCpc9dyEXuwschAq6JQczvXttI/q22p283D/uV2p0QLfg+d64ehcB1d2xw9Slh1lEw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796217359;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=89wiJ9OkpMHCS0wBY+za4s2txu8ce10uaaZW7lz6BLY=;
-	b=uacElfzbUtnRgEnamrkRdX4eSXE3D6pD2d2Fk6kTlvE+Gj00vQkWtDr0nVfw5fcnIdmF
-	 k6HVRoKkKm3kMfh01EiHFL86ZqtqiHHEnZqNmJQabBredb7ZIAtDSc2dxFYzVUkjGqD6m
-	 iId+INDf12xMQW/R0jTK8B4ROrwnKfABn4WhpMjFyEk8cnaGbS8fxMsWLUInf9PB3CLtW
-	 8ou/n4JmrR9A6zDIQTt1VqPUL+nlzFxm85JfiRqRt8naky8o9NmRw03p7U1tk7bKtszow
-	 nN9JSfLEEWRhuCB+vR/KJb5njVIkwtcdk64EqPm/ZSG9HkzCCaAJ9TSkbc/7zswrgxw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 5F35A1F00897;
-	Wed,  2 Dec 2026 13:15:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cUYix0yX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E195C1F00893;
+	Wed,  2 Dec 2026 13:15:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796217359;
-	bh=89wiJ9OkpMHCS0wBY+za4s2txu8ce10uaaZW7lz6BLY=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=jzt87+IbcKV9buHvR0UNM6pMxAAHLV3gqJxDIsCPi1SlVwSyNLj9ubtl0mZ4WeRwG
-	 hzcX8qQ7cxjEimy2A8X9Nn8eXtNLjoQYgnqn++9wBLP+anBW5IskNy2ANvSIXEOj84
-	 e8Q5y/zv1p1XFdlW4Ha0iX93y2vqMCSuaukCafdCb4hH8CHi36XcpaUnGX+xtUxJU3
-	 6kiWVbAyQe0yK4M7PikMxVDjQF6e1QC/MMuEMdGo2uVvx/ukmoTg+/JTMbHbUz5bNH
-	 i4L9w/5Y1QKVzBFFz5/gBJHDlxnk4rgX7RESjybHxiA7ZzwKvGZsCmMOAI3Z0qdvGN
-	 TtoKkl0cCpL1g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id E1A434F404;
-	Wed,  2 Dec 2026 13:15:45 +0000 (UTC)
-From: Mike Bazov via B4 Relay <devnull+mike.bazov.gmail.com@kernel.org>
-Date: Wed, 02 Dec 2026 15:15:14 +0200
-Subject: [PATCH bpf-next 2/4] bpf: Keep a per-CPU counter for marked
- programs on PREEMPT_RT
+	s=k20260515; t=1796217376;
+	bh=smRY6MVoPA2RhAjVTFWkfcBxGLjdRhWB8qQo+32mLXg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=cUYix0yXptxyM/8sw9L5dQDygPwqjEopw8EgPhCwdLGb8NQ42XwcbXugSVnw2K3sl
+	 IAARNvYBd39PLoTH2id3bAjHLzjMZOVAIBuG6icf1zgJWg+f3Aw2o7rUcA5EEoq0Ho
+	 lU59jxlnXikeR0rXcMxKHIAtdgbxWdaniFBIGOkW3PGB+cHUGnNUtrZ6In1lxBy3EY
+	 /3p3OOKjALu2GaXd5HnhcWjaAluhUpHgMwifcr21uWIjfM/t9Rro+3qOHwSkPTr0+G
+	 vpK84d5VAjzBrZZ9s1J+Xmrj+yYvflbohj4aTHYokfZNqzMDRW0zYbmOxbzuqdKTYs
+	 LP5K9lla5uCAg==
+Message-ID: <e9bd2bc9-19ef-4618-b23b-801e738b1f55@kernel.org>
+Date: Wed, 2 Dec 2026 14:15:44 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,154 +51,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-followup-rt-stops-v1-2-22562be9ddb0@gmail.com>
-References: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
-In-Reply-To: <20261202-followup-rt-stops-v1-0-22562be9ddb0@gmail.com>
-To: bpf@vger.kernel.org, Alexei Starovoitov <ast@kernel.org>, 
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>
-Cc: Martin KaFai Lau <martin.lau@linux.dev>, 
- Eduard Zingerman <eddyz87@gmail.com>, 
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, Song Liu <song@kernel.org>, 
- Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
- John Fastabend <john.fastabend@gmail.com>, 
- Emil Tsalapatis <emil@etsalapatis.com>, 
- Ihor Solodrai <ihor.solodrai@linux.dev>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, 
- Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
- JP Kobryn <jp.kobryn@linux.dev>, linux-trace-kernel@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Mike Bazov <mike.bazov@gmail.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796217344; l=4547;
- i=mike.bazov@gmail.com; s=gmail-20261116; h=from:subject:message-id;
- bh=w7gLrqfdQqjQB7LMDdsxraMMw1+dqlIANy+RZk1f0dU=;
- b=zwHVh933ApTJJF96b7gdQ8FnQlu1xJFcdl+r/3sTDgvBti3ZCI0zymkWvaID6utVCBhHtb03F
- 8Dc8wF/7yc2DyhLqkgZIKTFNQE6V75duRYU1AkhxXizquyCovJxmjnz
-X-Developer-Key: i=mike.bazov@gmail.com; a=ed25519;
- pk=Rr9fagn0pNA+bs8tgc6DXZpRAhl/maU6BeqkttIR7DA=
-X-Endpoint-Received: by B4 Relay for mike.bazov@gmail.com/gmail-20261116
- with auth_id=1544
-X-Original-From: Mike Bazov <mike.bazov@gmail.com>
-Reply-To: mike.bazov@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
+ selection on arm64
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Eric Curtin <ericcurtin17@gmail.com>
+Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>,
+ Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ Alexander Lobakin <aleksander.lobakin@intel.com>,
+ Muchun Song <muchun.song@linux.dev>, Mike Rapoport <rppt@kernel.org>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Sabrina Dubroca <sd@queasysnail.net>, Christian Brauner
+ <brauner@kernel.org>, Kees Cook <kees@kernel.org>,
+ Tony Luck <tony.luck@intel.com>, "Guilherme G. Piccoli"
+ <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Yixun Lan <dlan@kernel.org>, Troy Mitchell
+ <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>,
+ Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>,
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>,
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+ Danilo Krummrich <dakr@kernel.org>,
+ Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
+ Russell King <linux@armlinux.org.uk>,
+ Samuel Holland <samuel.holland@sifive.com>, Chen Wang <chen.wang@linux.dev>,
+ Inochi Amaoto <inochiama@gmail.com>, Gary Yang <gary.yang@cixtech.com>,
+ Fugang Duan <fugang.duan@cixtech.com>,
+ CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>,
+ Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+ <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
+ "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Jesper Dangaard Brouer <hawk@kernel.org>,
+ John Fastabend <john.fastabend@gmail.com>,
+ Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>,
+ David Sterba <dsterba@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>,
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Geert Uytterhoeven <geert+renesas@glider.be>,
+ Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>,
+ Guo Ren <guoren@kernel.org>, Nathan Chancellor <nathan@kernel.org>,
+ Nick Desaulniers <ndesaulniers@google.com>, Bill Wendling
+ <morbo@google.com>, Justin Stitt <justinstitt@google.com>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org,
+ netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org,
+ linux-mm@kvack.org, linux-riscv@lists.infradead.org,
+ spacemit@lists.linux.dev, rust-for-linux@vger.kernel.org,
+ sophgo@lists.linux.dev, x86@kernel.org, linux-coco@lists.linux.dev,
+ kvm@vger.kernel.org, bpf@vger.kernel.org,
+ linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org,
+ llvm@lists.linux.dev, linux-media@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
+References: <20261202032044.1705331-1-ericcurtin17@gmail.com>
+ <aw_jWZ_swp33wzh7@gremlin>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw_jWZ_swp33wzh7@gremlin>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Mike Bazov <mike.bazov@gmail.com>
+> >>
+>>  .clang-format                                 |    807 +
+> 
+> <... 12 MiB of text ...>
+> 
 
-A program with per-CPU state runs with preemption disabled, so that no
-other run of it starts on its CPU before it exits. On PREEMPT_RT that
-makes the whole program, and everything it calls, non-preemptible.
+Lol, Thundbird froze trying to reply to the original message. Not sure what went
+wrong here.
 
-Keep such a program preemptible on PREEMPT_RT, and refuse another run of
-it on the CPU with a per-CPU counter in its stats instead. A refused run
-is counted as a recursion miss. Move struct bpf_prog_stats to bpf.h,
-where bpf_prog_enter_run_ctx() uses the counter.
-
-Trade-off: on PREEMPT_RT, a marked program drops the runs of other tasks
-that start on its CPU while it is preempted inside it.
-
-Suggested-by: Alexei Starovoitov <ast@kernel.org>
-Signed-off-by: Mike Bazov <mike.bazov@gmail.com>
----
- include/linux/bpf.h    | 33 ++++++++++++++++++++++++---------
- include/linux/filter.h |  7 -------
- 2 files changed, 24 insertions(+), 16 deletions(-)
-
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 0fef8e2f43c..7125557fab0 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -37,6 +37,7 @@
- #include <linux/xattr.h>
- #include <linux/key.h>
- #include <linux/ftrace.h>
-+#include <linux/u64_stats_sync.h>
- #include <asm/rqspinlock.h>
- 
- struct bpf_verifier_env;
-@@ -2055,6 +2056,14 @@ struct bpf_prog_aux {
- 	struct bpf_map __rcu *st_ops_assoc;
- };
- 
-+struct bpf_prog_stats {
-+	u64_stats_t cnt;
-+	u64_stats_t nsecs;
-+	u64_stats_t misses;
-+	struct u64_stats_sync syncp;
-+	int active; /* PREEMPT_RT only, see bpf_prog_enter_run_ctx() */
-+} __aligned(2 * sizeof(u64));
-+
- struct bpf_prog {
- 	u16			pages;		/* Number of allocated pages */
- 	u32			jited:1,	/* Is our filter JIT'ed? */
-@@ -2859,10 +2868,12 @@ static __always_inline void bpf_reset_run_ctx(struct bpf_run_ctx *old_ctx)
-  * task they interrupt, so recursion through them is caught too.
-  *
-  * A program with per-CPU state (prog->percpu_state) runs with preemption
-- * disabled, so that no other run of it starts on this CPU before it exits. A
-- * sleepable one has to use bpf_preempt_disable() itself. The frame of a
-- * non-sleepable one is linked only while preemption is disabled: a task switch
-- * runs the scheduler, and a program there must not find @prog in the chain.
-+ * disabled, so that no other run of it starts on this CPU before it exits, and
-+ * its frame is linked only while preemption is disabled: a task switch runs the
-+ * scheduler, and a program there must not find @prog in the chain. On
-+ * PREEMPT_RT it stays preemptible, and a per-CPU counter refuses another run of
-+ * it on this CPU instead. A sleepable one has to use bpf_preempt_disable()
-+ * itself.
-  *
-  * Returns false if @prog must not run. Call bpf_prog_exit_run_ctx() either way.
-  * Always inline: the callers are notrace.
-@@ -2877,10 +2888,12 @@ static __always_inline bool bpf_prog_enter_run_ctx(struct bpf_prog *prog,
- #endif
- 	run_ctx->saved_run_ctx = old_ctx;
- 	run_ctx->prog = prog;
--	if (prog->percpu_state) {
--		if (!prog->sleepable)
-+	/* sleepable prog should be using explicit bpf_preempt_disable() */
-+	if (prog->percpu_state && !prog->sleepable) {
-+		if (!IS_ENABLED(CONFIG_PREEMPT_RT))
- 			preempt_disable_notrace();
--		/* sleepable prog should be using explicit bpf_preempt_disable() */
-+		else if (this_cpu_inc_return(prog->stats->active) != 1)
-+			return false;
- 	}
- 	for (ctx = old_ctx; ctx; ctx = ctx->saved_run_ctx) {
- 		if (ctx->prog == prog)
-@@ -2899,10 +2912,12 @@ static __always_inline void bpf_prog_exit_run_ctx(struct bpf_prog *prog,
- 						  struct bpf_run_ctx *run_ctx)
- {
- 	bpf_reset_run_ctx(run_ctx->saved_run_ctx);
--	if (!prog->percpu_state)
-+	if (!prog->percpu_state || prog->sleepable)
- 		return;
--	if (!prog->sleepable)
-+	if (!IS_ENABLED(CONFIG_PREEMPT_RT))
- 		preempt_enable_notrace();
-+	else
-+		this_cpu_dec(prog->stats->active);
- }
- 
- /* BPF program asks to bypass CAP_NET_BIND_SERVICE in bind. */
-diff --git a/include/linux/filter.h b/include/linux/filter.h
-index 06f128632d5..20e7c52b741 100644
---- a/include/linux/filter.h
-+++ b/include/linux/filter.h
-@@ -807,13 +807,6 @@ struct bpf_binary_header {
- 	u8 image[] __aligned(BPF_IMAGE_ALIGNMENT);
- };
- 
--struct bpf_prog_stats {
--	u64_stats_t cnt;
--	u64_stats_t nsecs;
--	u64_stats_t misses;
--	struct u64_stats_sync syncp;
--} __aligned(2 * sizeof(u64));
--
- /*
-  * Per-cpu memory of a prog. All may_goto of one invocation of the prog use it. An invocation is
-  * one call from the kernel into the main prog, with the subprogs and sync callbacks it reaches.
+Congrats Eric, you are the first person (agent?) to crash my mail client with AI
+schlop.
 
 -- 
-2.43.0
+Cheers,
 
-
+David
