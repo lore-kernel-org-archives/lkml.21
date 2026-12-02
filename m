@@ -1,83 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211073;
-	b=h6KGEbFXv5SlaYIsvEJdpAfa0cG4QRQO/Q8XXD7Xw6x55HnaTXNG/qNXy4SJj2lM1Aw7
-	 zHMSRabFM2lFfXN0lo1qmxTkCRk7Zwb8H1ITDIgmG5DBYZ/NaBU6ksPvGQYu36GYLsHCu
-	 Mp4xCJgcOG+SPT8AaULxttaAt1HSCNC6rRREcsgTOz0QzWP0MEEzymJGNys6EFXwX2Qn8
-	 9BK0e1r2yIXPjSkEWGikw7H64m0dgcZytdQopGM27J5+cpwvx+9ni/Mn2r/toYawk0BSH
-	 7wWd/Tiz2LS/LELdlrP2+9yxfiui4+8NURVx69kIuK8CYvvCBb5HUv9IPVHk6hKRAsw==
+	t=1796211101;
+	b=2kbdRO7QWZhv0HOLtCtmKZlRwRZrPwK+vJqmuMIPGMBMM3NlVSfjGEXJ1DfWwXYmCHWi
+	 NWZvET+Zkle7qW6tl0x0/NRNMGM8G3TXGxJFbcVN0gBa3mHWXCUabFVk5YUGTOZE09V2m
+	 PWE/K6LHJuCspOkOIhDvHVsScDWzMRn9WSap4EEbpvyjaack6B4XLeiqFCfm/CV1V97XJ
+	 Ru+DnfbiillTOqFjhpieh1Iyy9CW5Lz3BYwUhUExpwxDe/svLbXsiwFrzbpU2/gUd06Nm
+	 a1gbdbGAqkjwts3jDpsN5wuWD6dGZtTFv8E+Bao69WAl+0vJSU8WXZC247u0JFZ9ykw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211073;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=C2XSB13axz8/bgpUdeGEx1ZwU6n1cL6GVpoKX39HloQ=;
-	b=PTSn6s0eWgP/NKDijswW+NC2RpSDfC5dIcFphQoIvN6MaKHOVCG/Rwb6p2aGqwdaBXm8
-	 cwPUriz2Xxz+IwG3nZKT+EFD9mEvhJqVl1xI8giNAm2/LF+5eHTMR+WY9NX9ELf/faWBB
-	 Py550HKX9yimEjkqkIVE3pCgozH/R7Z97baefqzDISbKRkKEfnYjMmqpcRqDP76lLonG7
-	 +aaPwsXWlrHG+HlEPppGi2yxv84H7a5db9hleNR69EXtYbv0tAcJ3eBR0VjCAAzcBSS50
-	 vTkeXNeYgAxr9pqNYM4i6ExFR+wLlDI/Ptb/dIdCzBRw9eKyljYJ0J2YDK0KxvVxYig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211101;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=aDp1+sexomWfpP1va2qpPL9wq8r3YmZsFzmh5tc8OYk=;
+	b=Kz7h109MGfBMFsVJ9KjxYxBLPUGaZlo0qoItJaXQ3ctawbohbROGWsBMtNw2/E4py2hK
+	 5MnyiOSz0I2lK4KKk5vrfca50H/bkvm9STbOMM4VfmnRWIRwaSX7ihEjUpW4/G13zMwV6
+	 P5xqOi588nKVue8nSysAqRRmA+n8QMb1T4VGiIcKXxR2ztuxjWHaaPlKZ5/IsnfHaQ+ww
+	 e0wh9kAAdFCvsYrXDm/zHX3mxoi1DqizyHvfBkzp92EFPGzVLsf8glCjAhnHgbl/CL1v/
+	 GmjjJz5Vyvm2l1IEV2tGZ0h9pjDmkMr9mJhQNDNTRdf1yJQlXi8/e46OkSP/k7t2HLQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nW+3WGqI;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DQQXzTds;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A8y6ehml;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2361606A325;
-	Wed,  2 Dec 2026 11:31:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2361606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAE27606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:31:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DAE27606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nW+3WGqI
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=DQQXzTds;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=A8y6ehml
+Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2B54uB2143984
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 11:31:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	aDp1+sexomWfpP1va2qpPL9wq8r3YmZsFzmh5tc8OYk=; b=DQQXzTdsCjTit/RG
+	ysiOLOYm3wQmus/vhuhW8gqKNuykKnO8uLE2vQUFWh1cZhjLin/fpshNuOZHVTuM
+	ekXrMFUXQQogYIS5MwRIHEsRrXqCY1B5VLtB4vSpZhrlCz1Iiw6eL1HMHMdtxPYQ
+	VoMD345crOK6kgeMo3NJ8H2Yd5vCzBQX014mpOM4oSsFMU78f8bP6ANUxJ5/TKM8
+	PGFJjV++w4XUemAhuYz3gCfjDEt9WqdZ6jxZY6iN4KuDDQwgM55tfe9xYP8TeK/V
+	BVBvumxNrlqPBTsVLTl8awXczJWT+LxzrPbvKD/mnBq+ukRjPsHzjq5M4AonDPE4
+	XQHs5A==
+Received: from mail-vs1-f69.google.com (mail-vs1-f69.google.com [209.85.217.69])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj56g2pf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:31:39 +0000 (GMT)
+Received: by mail-vs1-f69.google.com with SMTP id ada2fe7eead31-7cc781089b9so462087137.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:31:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796211073; x=1827747073;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=C2XSB13axz8/bgpUdeGEx1ZwU6n1cL6GVpoKX39HloQ=;
-  b=nW+3WGqINzi8c6nSI7UFLiFYOBBLRPi38s0AgoAxSd/Dxw1M5FXfosuu
-   7BuBpn+ZYsKAfAvaFN7nXX6A6HiLL0LUaOZnMF/qXIvzVxjbM6VZaaUEf
-   bsD96HsbdL5wsTD8+8nB+jLHFRXl+iTelkVlZ8DjPYzVOx7iaS8//TH8J
-   bUPQiE9LleMkGQjM0YA+Fs2AnEkO7u4IPHCgreGDUfS3ZAVhmTQVTCeGZ
-   PL4IJr+rOwBj0lG2SqTKyaoOdkcni4MbXpirIMrKEnug7CaNcCj9TNL/n
-   JteVah88HEXzz0BPxmShazKLPNFMlTOAH94Aabzr7V0Of7g0gaoaHKUZY
-   g==;
-X-CSE-ConnectionGUID: ZgJo9HoDS7a4ngmlfTe9CQ==
-X-CSE-MsgGUID: BuVQR/oZRKGCHg9bBG+Few==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5015370"
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="5015370"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 03:31:12 -0800
-X-CSE-ConnectionGUID: Erb576vFTV2rKNiT4agBvw==
-X-CSE-MsgGUID: 8rKl0GJzS0eLfss7YAgOjw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13359923"
-Received: from unknown (HELO WEBAPTLH032.iind.intel.com) ([10.66.250.231])
-  by orviesa003.jf.intel.com with ESMTP; 02 Dec 2026 03:31:10 -0800
-From: Ajay KV <ajay.k.v@intel.com>
-To: linux-bluetooth@vger.kernel.org
-Cc: chandrashekar.devegowda@intel.com,
-	kiran.k@intel.com,
-	linux-kernel@vger.kernel.org,
-	luiz.dentz@gmail.com,
-	marcel@holtmann.org,
-	stable@vger.kernel.org,
-	chethan.tumkur.narayan@intel.com,
-	lakshmipathi.k@intel.com,
-	Ajay KV <ajay.k.v@intel.com>
-Subject: [PATCH v2 2/3] Bluetooth: btintel_pcie: Collect dump regions from yoyo region TLVs
-Date: Wed,  2 Dec 2026 13:31:02 +0200
-Message-ID: <20261202113103.69237-2-ajay.k.v@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202113103.69237-1-ajay.k.v@intel.com>
-References: <20261202113103.69237-1-ajay.k.v@intel.com>
+        d=oss.qualcomm.com; s=google; t=1796211099; x=1796815899; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=aDp1+sexomWfpP1va2qpPL9wq8r3YmZsFzmh5tc8OYk=;
+        b=A8y6ehmlM+yjBqKVZu7rWFYKQc6+f6onanr9WgPkueEH9HBtv4sJ/vHkfwTIqqgJiI
+         9VYb+RfJMwCZIiygy3XZ5SJehW/nUp2heX6tTeVDZT5FMmMeJN2OidbfHQWsG4u3kdsE
+         9rUsTX8lCCziWY5v1szbp1IaAtwvoIXODwJtiB78Y9bB15N89Nn0pnIPwsaEKDltBxbt
+         HoGRhKq6pogpuowhg5H1pufZF6goPuP0ajJb4qpq5Uo3QpFodVkbvR7YZl4HDF1ga2yC
+         kTZSn98yc9lhNuuWvgFu0KmIyoGRlf25wGuJ3Htrvr22NwDGpJBOlzdv4kjzGG0jAACl
+         v3tw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796211099; x=1796815899;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=aDp1+sexomWfpP1va2qpPL9wq8r3YmZsFzmh5tc8OYk=;
+        b=Lkv2w8qF+55E9qyehqOM142kGYy++vcj/y/pWOp2u+sfi6DCly6Tc2Bm8qKAB0Ybvz
+         KfqaqUQuMA8EbSoyYJY4DqRX6bwzx4m3NtdIKB+wxK9GPfWuI0yKXC9O1OYG1ckUu2wR
+         XvhH4FlbUqG31m1vgy/Q/zfYA8TSvPCg7zhQ04/OnVwwwgXiqGF6LFwIqVbOawpAQFaI
+         dviVzZW5IZnmCDt4RvL8EQHP5yOJRde/spkXEp4/cTsljCYuyc3r0peqv1TnI7/Gxt3h
+         lIqWWuiF9PeUtHbKffgkUkxl+mydjadDfvE+TlB53Q/57tMb+Ubh2RK5/0fWiHrdaPMG
+         5GSw==
+X-Forwarded-Encrypted: i=1; AL+hErEGviXV+7bz7vnLHjXVGafKJwhG+TrUugHmj/gGynrxjOOR2mGLokOZUZ74lN2J8XMh1m/3qepfx2/oe+w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85JPQ6H2BT8caSrHH8+7nTtwJ8lR/S7RBNDWmruyNT4d8own6o
+	M6KeJ3nQbrjOl5FhaT7tUHjrjcHDUkRm3Frk81cCJnRsRsEb2ic0dhAiT/tBsaxwEfoGROfyicD
+	rSy/9JitgicQ6QVc0zGUduPYFO1n9Bxh9o5eEGAwBT2oOTGJolR78CMEHktToWCo3/xqyhl1YNS
+	0=
+X-Gm-Gg: AZFdTZdn0YYuaj2IO8ePW59oYfOUnCI494QYTsl8YT18UvH0PUaxZvixXhVSOd22Hee
+	jA8mCDqyNEOG1L1nJJbvACJ0xDwo1kjspCIfj9bHMvZA3xG1g389rRz5ryU/xo25Iw914/2BwiD
+	s2yrlgRU1wseIrO6h2KkWh4D9zezUmtBukCT2lCCPPWMsWF8oVUuvO2e8VmmdqrG8gS+enWv6a1
+	jQXlxYzZkFDr1y045rqw33D2Oktt7dGLc1Lvav8i7Rb6svwr3Y1PEK7yQpYf+j18pkvrZcSFoq3
+	nWOhZDI8V5wzjs0GeU4UD1NSYtUkkuUabaJlo8Z+AAMdxy4bNzImxeI+/VPU17GcP6ukik1Z+Kn
+	O71teUpeVumHwG1mnN71PNN/ZHcr0cCClWYnT9sOW/sGY8t71gX8XB64xg0Lvp+VGKMX/gQ==
+X-Received: by 2002:a05:6122:1250:b0:5ef:faf9:5fc0 with SMTP id 71dfb90a1353d-5effaf96dc1mr3424251e0c.4.1796211099023;
+        Wed, 02 Dec 2026 03:31:39 -0800 (PST)
+X-Received: by 2002:a05:6122:1250:b0:5ef:faf9:5fc0 with SMTP id 71dfb90a1353d-5effaf96dc1mr3424211e0c.4.1796211098479;
+        Wed, 02 Dec 2026 03:31:38 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c51f086ac2dsm418986566b.52.2026.12.02.03.31.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:31:37 -0800 (PST)
+Message-ID: <d7d22aae-8bf7-4f52-9485-935a23f83c7a@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 12:31:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,518 +116,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: add ASUS Vivobook S16 S3607QA
+ (X1P42100)
+To: "Ingo A. Kubbilun" <ingo.kubbilun@gmail.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261120201127.90969-1-ingo.kubbilun@gmail.com>
+ <20261120201127.90969-3-ingo.kubbilun@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261120201127.90969-3-ingo.kubbilun@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NSBTYWx0ZWRfX93NBxayh9ddq
+ tePWsxZqkGAYPtO29rXrhPfVY5dMl/mIg9dQqtnRvHnGD1y5GoXT8AkqtoDoLMp4KAMOYtsDxH6
+ o761q9sC7alhmnwr9s1aMenAeq+Ka/2jdSAPnDLivKoc09H0Ko0jbJXxwj6/nJDZelbwhVgoIl1
+ G5fNBxqdJWbgBnodsV4gWqpDXadgeP6O0wa6AYXCrGuiCawDFUsFurZvpKGQq7DkBcNMOjHSIR/
+ Do0H8qqjf7p6HYI6T4AGruQJzpVc50PG/Z7ae1CXvYSaO6Ci1tJNc3rg1Z91lPhdnCc6O41OjpI
+ 2y40E1HsEs5n7ziBkxkv9atsbHR6+uyEms5GAK4lEBNS0FLpLU1ZUc/fIECuOTz3jBBEEZmWBVk
+ M80KDvNF7ZOlzwwDRxwLjbTSYGPggJTFfacQ0BsAbfU6/A9GFwx762v8PPwp7SvJZ6iJ6EwuoOZ
+ 2M+NVFsrde8paTMtGsA==
+X-Authority-Analysis: v=2.4 cv=OtXaWC/t c=1 sm=1 tr=0 ts=6b10019b cx=c_pps
+ a=5HAIKLe1ejAbszaTRHs9Ug==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
+ a=xjA7lJlrT2f6JzBKt_8A:9 a=QEXdDO2ut3YA:10 a=gYDTvv6II1OnSo0itH1n:22
+X-Proofpoint-GUID: EiAz78HkYi41YysyI7-yB6fjFf08pBsC
+X-Proofpoint-ORIG-GUID: EiAz78HkYi41YysyI7-yB6fjFf08pBsC
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NSBTYWx0ZWRfX/tgmbE1F+NRK
+ MRSvTX2E+FXiO8GJryLGmtmdppi5mZM0fXoGwd9RtedWbpA4oaSSGyOX+PwXNdUg0IW6ZWl03my
+ OA0WlEZVJMMvMded7EWR9LKWa0SZZRQ=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 malwarescore=0 adultscore=0 bulkscore=0 lowpriorityscore=0
+ priorityscore=1501 impostorscore=0 spamscore=0 suspectscore=0 phishscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020045
 
-The yoyo configuration declares the debug regions to collect through
-Region TLVs, which are parsed and stored but not yet used by the
-dump. With yoyo enabled, the coredump now collects those regions
-instead of the built-in set.
+On 11/20/26 9:10 PM, Ingo A. Kubbilun wrote:
+> Add the device tree for the ASUS Vivobook S 16 S3607QA, a 16" laptop
+> based on the Snapdragon X X1-26-100 (X1P42100, Purwa): BOE eDP panel
+> with PMIC PWM backlight, Adreno X1-45, WCN6855 NFA765 Wi-Fi/BT,
+> 2x WSA8845 speakers and a WCD9385 headset codec, NVMe, USB-A, USB-C
+> and HDMI.
 
-Device memory regions are read through target access. DRAM regions
-resolve their allocation ID to its DBGC buffers, copied once even
-when several regions name the same allocation.
+[...]
 
-The built-in DRAM monitors are collected only when yoyo is disabled,
-so a configuration declaring none collects no DBGC buffers, as on
-Windows. A fixed region is skipped when a Region TLV claims its ID,
-unless the dump path cannot emit that region type.
+> +		/* ACPI ADSP.ADCM.AUCD: TLMM 191 */
 
-Region sizes from the file are capped so they cannot wrap the dump
-allocation, and unaligned device memory regions are skipped.
-Selecting regions by trigger follows in the next patch.
+Let's remove all the ACPI reference comments
 
-Signed-off-by: Ajay KV <ajay.k.v@intel.com>
----
- drivers/bluetooth/btintel_pcie.c       | 291 ++++++++++++++++++-------
- drivers/bluetooth/btintel_pcie.h       |  19 +-
- drivers/bluetooth/btintel_pcie_debug.c |  34 +++
- drivers/bluetooth/btintel_pcie_debug.h |  16 ++
- 4 files changed, 269 insertions(+), 91 deletions(-)
 
-diff --git a/drivers/bluetooth/btintel_pcie.c b/drivers/bluetooth/btintel_pcie.c
-index e033bfed589a..3d4ce6f1f1ba 100644
---- a/drivers/bluetooth/btintel_pcie.c
-+++ b/drivers/bluetooth/btintel_pcie.c
-@@ -1295,8 +1295,9 @@ btintel_pcie_dump_dram_monitor(struct btintel_pcie_data *data,
- 		   "allocation=%u wr_ptr_status=0x%08x write_ptr=0x%06x cur_frag=%u wrap_ctr=0x%08x",
- 		   allocation_id, wr_ptr_status, write_ptr, cur_frag, wrap_ctr);
- 
--	return btintel_pcie_dump_dram(list, count, buf_size, bufs, write_ptr,
--				      wrap_ctr, cur_frag, region_id, name);
-+	return btintel_pcie_dump_dram(list, count, buf_size, bufs,
-+				      write_ptr, wrap_ctr, cur_frag, region_id,
-+				      name);
- }
- 
- static int btintel_pcie_dump_target_region(struct btintel_pcie_data *data,
-@@ -1332,6 +1333,13 @@ static int btintel_pcie_dump_target_region(struct btintel_pcie_data *data,
- 	}
- 
- 	/* Align to 4 bytes - target access reads 32-bit words */
-+	if (!IS_ALIGNED(addr_start, sizeof(u32))) {
-+		bt_dev_warn(data->hdev,
-+			    "Skipping dump region %s: addr_start 0x%08x is not 4-byte aligned",
-+			    name, addr_start);
-+		return 1;
-+	}
-+
- 	size = round_down(size, sizeof(u32));
- 	if (!size) {
- 		bt_dev_warn(data->hdev,
-@@ -1444,6 +1452,9 @@ static int btintel_pcie_dump_smem_monitor_region(struct btintel_pcie_data *data,
- 		dest += sizeof(tempdata);
- 	}
- 
-+	bt_dev_dbg(data->hdev, "dumped smem region %u (%s) size=%u",
-+		   region_id, name, size);
-+
- 	list_add_tail(&entry->list, list);
- 	return 0;
- }
-@@ -1550,50 +1561,157 @@ static bool btintel_pcie_is_mdbgc_supported(struct btintel_pcie_data *data)
- 		data->pdev->device == BTINTEL_PCIE_DEVICE_ID_PTL_FMP2;
- }
- 
-+/* Built-in DRAM monitor regions, dumped only when yoyo is disabled. An
-+ * enabled configuration declares the DRAM regions it wants, as on Windows.
-+ */
-+static const struct btintel_pcie_dram_monitor {
-+	u32		alloc_id;
-+	u32		region_id;
-+	const char	*name;
-+} dram_monitors[] = {
-+	{ BTINTEL_PCIE_ALLOC_ID_DBGC1, BTINTEL_PCIE_INI_ID_DRAM_MONITOR1, "monitor" },
-+	{ BTINTEL_PCIE_ALLOC_ID_DBGC2, BTINTEL_PCIE_INI_ID_DRAM_MONITOR2, "monitor2" },
-+	{ BTINTEL_PCIE_ALLOC_ID_DBGC3, BTINTEL_PCIE_INI_ID_DRAM_MONITOR3, "monitor3" },
-+};
-+
-+/* Resolves @alloc_id to its allocated DBGC buffers. Returns false when the ID
-+ * is not one this SKU allocates.
-+ */
-+static bool btintel_pcie_get_dbgc_buf_set(struct btintel_pcie_data *data,
-+					  u32 alloc_id,
-+					  struct btintel_pcie_dbgc_buf_set *set)
-+{
-+	if (!btintel_pcie_is_mdbgc_supported(data)) {
-+		if (alloc_id != BTINTEL_PCIE_ALLOC_ID_DBGC1)
-+			return false;
-+
-+		set->bufs = data->dbgc.bufs;
-+		set->count = data->dbgc.count;
-+		set->buf_size = data->dbgc.buf_size;
-+		set->allocation_id = BTINTEL_PCIE_MDBGC_ALLOCATIONID_1;
-+		return true;
-+	}
-+
-+	switch (alloc_id) {
-+	case BTINTEL_PCIE_ALLOC_ID_DBGC1:
-+		set->bufs = data->mdbgc.buf1;
-+		set->count = data->mdbgc.buf1_count;
-+		set->buf_size = data->mdbgc.buf1_size;
-+		set->allocation_id = BTINTEL_PCIE_MDBGC_ALLOCATIONID_1;
-+		return true;
-+	case BTINTEL_PCIE_ALLOC_ID_DBGC2:
-+		set->bufs = data->mdbgc.buf2;
-+		set->count = data->mdbgc.buf2_count;
-+		set->buf_size = data->mdbgc.buf2_size;
-+		set->allocation_id = BTINTEL_PCIE_MDBGC_ALLOCATIONID_2;
-+		return true;
-+	case BTINTEL_PCIE_ALLOC_ID_DBGC3:
-+		set->bufs = data->mdbgc.buf3;
-+		set->count = data->mdbgc.buf3_count;
-+		set->buf_size = data->mdbgc.buf3_size;
-+		set->allocation_id = BTINTEL_PCIE_MDBGC_ALLOCATIONID_3;
-+		return true;
-+	default:
-+		return false;
-+	}
-+}
-+
- static void btintel_pcie_dump_mem_range(struct btintel_pcie_data *data,
- 					struct list_head *list, u32 region_id,
- 					const char *name, u32 addr_start,
- 					u32 region_size, u64 *regions_mask)
- {
--	if (!region_size)
-+	if (!region_size ||
-+	    btintel_pcie_yoyo_region_configured(&data->yoyo, region_id)) {
- 		return;
-+	}
-+
-+	bt_dev_dbg(data->hdev, "dumping region %u (%s) size=%u",
-+		   region_id, name, region_size);
- 
- 	if (!btintel_pcie_dump_target_region(data, list, region_id, name,
- 					     addr_start, region_size))
- 		*regions_mask |= BIT_ULL(region_id);
- }
- 
-+static int btintel_pcie_yoyo_dump_region(struct btintel_pcie_data *data,
-+					 struct list_head *list,
-+					 struct btintel_pcie_yoyo_region *region,
-+					 u32 status_reg, u32 wrap_reg)
-+{
-+	char name[BTINTEL_PCIE_REGION_NAME_LEN + 1];
-+	struct btintel_pcie_dbgc_buf_set set;
-+	u32 addr_offset, addr_start, alloc_id, size;
-+
-+	memcpy(name, region->name, BTINTEL_PCIE_REGION_NAME_LEN);
-+	name[BTINTEL_PCIE_REGION_NAME_LEN] = '\0';
-+
-+	switch (region->type) {
-+	case BTINTEL_PCIE_REGION_DEVICE_MEM:
-+		if (!region->num_addrs || !region->addrs) {
-+			bt_dev_warn(data->hdev,
-+				    "YoYo: device-memory region %u has no address",
-+				    region->region_id);
-+			return -ENOENT;
-+		}
-+
-+		size = get_unaligned_le32(&region->conf.dev_addr.size_bytes);
-+		addr_offset = get_unaligned_le32(&region->conf.dev_addr.addr_offset);
-+
-+		if (check_add_overflow(region->addrs[0], addr_offset,
-+				       &addr_start)) {
-+			bt_dev_warn(data->hdev,
-+				    "YoYo: region %u address 0x%08x + offset 0x%08x overflows",
-+				    region->region_id, region->addrs[0],
-+				    addr_offset);
-+			return -EINVAL;
-+		}
-+
-+		return btintel_pcie_dump_target_region(data, list, region->region_id,
-+						      name, addr_start, size);
-+	case BTINTEL_PCIE_REGION_DRAM_BUF:
-+		alloc_id = get_unaligned_le32(&region->conf.dram_alloc_id);
-+		if (!btintel_pcie_get_dbgc_buf_set(data, alloc_id, &set)) {
-+			bt_dev_warn(data->hdev,
-+				    "YoYo: invalid DRAM allocation ID %u for region %u",
-+				    alloc_id, region->region_id);
-+			return -EINVAL;
-+		}
-+
-+		return btintel_pcie_dump_dram_monitor(data, list, set.count,
-+						      set.buf_size, set.bufs,
-+						      status_reg, wrap_reg,
-+						      set.allocation_id,
-+						      region->region_id, name);
-+	default:
-+		bt_dev_warn(data->hdev,
-+			    "YoYo: unsupported region type %u for region %u",
-+			    region->type, region->region_id);
-+		return -EOPNOTSUPP;
-+	}
-+}
-+
- static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- {
--	struct btintel_pcie_dbgc *dbgc = NULL;
--	struct btintel_pcie_mdbgc *mdbgc = NULL;
- 	struct btintel_pcie_dump_mem_info *dump_info = &data->dump_info;
- 	struct hci_dev *hdev = data->hdev;
- 	struct btintel_pcie_dump_entry *entry;
- 	struct btintel_pcie_dump_file_hdr *file_hdr;
-+	struct btintel_pcie_yoyo_region *region;
- 	struct scatterlist *sg_dump_data;
- 	u32 status_reg, wrap_reg;
-+	u32 dumped_dram_allocs = 0;
-+	u32 alloc_id;
- 	u64 regions_mask = 0;
- 	u8 hw_variant;
- 	u32 file_len;
--	u8 count;
--	u32 buf_size;
- 	int ret;
-+	u32 i;
- 	LIST_HEAD(dump_list);
- 
- 	if (!IS_ENABLED(CONFIG_DEV_COREDUMP))
- 		return -EOPNOTSUPP;
- 
--	if (btintel_pcie_is_mdbgc_supported(data)) {
--		mdbgc = &data->mdbgc;
--		count = mdbgc->buf1_count;
--		buf_size = mdbgc->buf1_size;
--	} else {
--		dbgc = &data->dbgc;
--		count = dbgc->count;
--		buf_size = dbgc->buf_size;
--	}
--
- 	hw_variant = INTEL_HW_VARIANT(data->cnvi);
- 
- 	if (hw_variant == BTINTEL_HWID_BZRI ||
-@@ -1610,73 +1728,86 @@ static int btintel_pcie_read_debug_regions(struct btintel_pcie_data *data)
- 		return -EINVAL;
- 	}
- 
--	if (btintel_pcie_is_mdbgc_supported(data)) {
--		ret = btintel_pcie_dump_dram_monitor(data, &dump_list,
--						     mdbgc->buf1_count,
--						     mdbgc->buf1_size,
--						     mdbgc->buf1, status_reg,
--						     wrap_reg,
--						     BTINTEL_PCIE_MDBGC_ALLOCATIONID_1,
--						     BTINTEL_PCIE_INI_ID_DRAM_MONITOR1,
--						     "monitor");
--		if (!ret)
--			regions_mask |=
--				BIT_ULL(BTINTEL_PCIE_INI_ID_DRAM_MONITOR1);
--		else if (ret != -ENOENT)
--			bt_dev_warn(hdev, "Failed to dump DRAM buf1: %d", ret);
--
--		ret = btintel_pcie_dump_dram_monitor(data, &dump_list,
--						     mdbgc->buf2_count,
--						     mdbgc->buf2_size,
--						     mdbgc->buf2, status_reg,
--						     wrap_reg,
--						     BTINTEL_PCIE_MDBGC_ALLOCATIONID_2,
--						     BTINTEL_PCIE_INI_ID_DRAM_MONITOR2,
--						     "monitor2");
--		if (!ret)
--			regions_mask |=
--				BIT_ULL(BTINTEL_PCIE_INI_ID_DRAM_MONITOR2);
--		else if (ret != -ENOENT)
--			bt_dev_warn(hdev, "Failed to dump DRAM buf2: %d", ret);
--
--		ret = btintel_pcie_dump_dram_monitor(data, &dump_list,
--						     mdbgc->buf3_count,
--						     mdbgc->buf3_size,
--						     mdbgc->buf3, status_reg,
--						     wrap_reg,
--						     BTINTEL_PCIE_MDBGC_ALLOCATIONID_3,
--						     BTINTEL_PCIE_INI_ID_DRAM_MONITOR3,
--						     "monitor3");
--		if (!ret)
--			regions_mask |=
--				BIT_ULL(BTINTEL_PCIE_INI_ID_DRAM_MONITOR3);
--		else if (ret != -ENOENT)
--			bt_dev_warn(hdev, "Failed to dump DRAM buf3: %d", ret);
-+	/* Collect the debug regions into a devcoredump. With YoYo enabled the
-+	 * REGION TLVs declare them, otherwise the built-in DRAM monitors are
-+	 * used.
-+	 */
-+	if (data->yoyo.enabled) {
-+		list_for_each_entry(region, &data->yoyo.region_list, list) {
-+			alloc_id = 0;
-+			/* Several regions may name the same allocation; copy
-+			 * its buffers once.
-+			 */
-+			if (region->type == BTINTEL_PCIE_REGION_DRAM_BUF) {
-+				alloc_id = get_unaligned_le32(&region->conf.dram_alloc_id);
-+
-+				if (alloc_id < BTINTEL_PCIE_ALLOC_ID_MAX &&
-+				    dumped_dram_allocs & BIT(alloc_id))
-+					continue;
-+			}
-+
-+			ret = btintel_pcie_yoyo_dump_region(data, &dump_list,
-+							    region, status_reg,
-+							    wrap_reg);
-+			if (!ret) {
-+				regions_mask |= BIT_ULL(region->region_id);
-+				if (alloc_id)
-+					dumped_dram_allocs |= BIT(alloc_id);
-+			} else if (ret < 0 && ret != -ENOENT && ret != -EOPNOTSUPP) {
-+				bt_dev_warn(hdev,
-+					    "YoYo: failed to dump region %u: %d",
-+					    region->region_id, ret);
-+			}
-+
-+			bt_dev_dbg(hdev, "YoYo: region %u type=%u dump ret=%d",
-+				   region->region_id, region->type, ret);
-+		}
- 	} else {
--		ret = btintel_pcie_dump_dram_monitor(data, &dump_list, count,
--						     buf_size, dbgc->bufs,
--						     status_reg,
--						     wrap_reg,
--						     BTINTEL_PCIE_MDBGC_ALLOCATIONID_1,
--						     BTINTEL_PCIE_INI_ID_DRAM_MONITOR1,
--						     "monitor");
--		if (!ret)
--			regions_mask |=
--				BIT_ULL(BTINTEL_PCIE_INI_ID_DRAM_MONITOR1);
--		else
--			bt_dev_warn(hdev,
--				    "Failed to dump DRAM region: %d", ret);
-+		/* Legacy DRAM monitors. YoYo declares its own via REGION TLVs,
-+		 * so this runs instead of the loop above, as on Windows.
-+		 * get_dbgc_buf_set() resolves only the allocations this SKU
-+		 * has, so single-DBGC skips DBGC2 and DBGC3.
-+		 */
-+		for (i = 0; i < ARRAY_SIZE(dram_monitors); i++) {
-+			const struct btintel_pcie_dram_monitor *mon = &dram_monitors[i];
-+			struct btintel_pcie_dbgc_buf_set set;
-+
-+			if (!btintel_pcie_get_dbgc_buf_set(data, mon->alloc_id, &set))
-+				continue;
-+
-+			ret = btintel_pcie_dump_dram_monitor(data, &dump_list,
-+							     set.count,
-+							     set.buf_size,
-+							     set.bufs,
-+							     status_reg, wrap_reg,
-+							     set.allocation_id,
-+							     mon->region_id,
-+							     mon->name);
-+			if (!ret)
-+				regions_mask |= BIT_ULL(mon->region_id);
-+			else if (ret != -ENOENT)
-+				bt_dev_warn(hdev, "Failed to dump %s: %d",
-+					    mon->name, ret);
-+
-+			bt_dev_dbg(hdev, "builtin region %u (%s) dump ret=%d",
-+				   mon->region_id, mon->name, ret);
-+		}
- 	}
- 
- 	if (dump_info->smem_size &&
--	    !btintel_pcie_dump_smem_monitor_region(data, &dump_list,
--						   BTINTEL_PCIE_INI_ID_SMEM,
--						   "monitor_smem",
--						   dump_info->smem_addr_start,
--						   dump_info->smem_size))
--		regions_mask |= BIT_ULL(BTINTEL_PCIE_INI_ID_SMEM);
--
--	if (dump_info->exception_dump_addr && dump_info->exception_dump_len) {
-+	    !btintel_pcie_yoyo_region_configured(&data->yoyo,
-+						 BTINTEL_PCIE_INI_ID_SMEM)) {
-+		if (!btintel_pcie_dump_smem_monitor_region(data, &dump_list,
-+							   BTINTEL_PCIE_INI_ID_SMEM,
-+							   "monitor_smem",
-+							   dump_info->smem_addr_start,
-+							   dump_info->smem_size))
-+			regions_mask |= BIT_ULL(BTINTEL_PCIE_INI_ID_SMEM);
-+	}
-+
-+	if (dump_info->exception_dump_addr && dump_info->exception_dump_len &&
-+	    !btintel_pcie_yoyo_region_configured(&data->yoyo,
-+						 BTINTEL_PCIE_INI_ID_EXCEPTION_EVT)) {
- 		ret = btintel_pcie_dump_target_region(data, &dump_list,
- 						      BTINTEL_PCIE_INI_ID_EXCEPTION_EVT,
- 						      "EXCEPTION_EVT_BUFFER",
-diff --git a/drivers/bluetooth/btintel_pcie.h b/drivers/bluetooth/btintel_pcie.h
-index 97267a7e9762..1dd32ea64fc4 100644
---- a/drivers/bluetooth/btintel_pcie.h
-+++ b/drivers/bluetooth/btintel_pcie.h
-@@ -529,6 +529,14 @@ struct btintel_pcie_mdbgc {
- 	struct data_buf *buf3;
- };
- 
-+/* DBGC buffer set resolved from a YoYo allocation ID */
-+struct btintel_pcie_dbgc_buf_set {
-+	struct data_buf	*bufs;
-+	u8		count;
-+	u32		buf_size;
-+	u8		allocation_id;
-+};
-+
- struct btintel_pcie_dump_mem_info {
- 	u32	exception_dump_addr;
- 	u32	exception_dump_len;
-@@ -591,17 +599,6 @@ struct btintel_pcie_dump_range {
- #define BTINTEL_PCIE_INI_REGION_DRAM_BUFFER	3
- #define BTINTEL_PCIE_INI_REGION_DEVICE_MEMORY	9
- 
--/* INI region IDs - used in dump header region_id field and regions_mask */
--#define BTINTEL_PCIE_INI_ID_EXCEPTION_EVT	7
--#define BTINTEL_PCIE_INI_ID_SMEM		15
--#define BTINTEL_PCIE_INI_ID_DCCM		39
--#define BTINTEL_PCIE_INI_ID_SDS			40
--#define BTINTEL_PCIE_INI_ID_SDS_IOSF		41
--#define BTINTEL_PCIE_INI_ID_ECL			42
--#define BTINTEL_PCIE_INI_ID_DRAM_MONITOR3	61
--#define BTINTEL_PCIE_INI_ID_DRAM_MONITOR2	62
--#define BTINTEL_PCIE_INI_ID_DRAM_MONITOR1	63
--
- /*
-  * INI (Intel INI debug infrastructure) style dump data TLV - wraps each dump
-  * region. INI is the iwlwifi firmware debug format used by the unified decoder.
-diff --git a/drivers/bluetooth/btintel_pcie_debug.c b/drivers/bluetooth/btintel_pcie_debug.c
-index 9dc380ec9c6b..8a7d884f9a0e 100644
---- a/drivers/bluetooth/btintel_pcie_debug.c
-+++ b/drivers/bluetooth/btintel_pcie_debug.c
-@@ -593,6 +593,13 @@ static int btintel_pcie_yoyo_parse_region(struct btintel_pcie_yoyo_ctx *ctx,
- 		return 0;
- 	}
- 
-+	/* An unbounded size from the file would wrap the dump allocation size */
-+	if (size > BTINTEL_PCIE_YOYO_REGION_MAX_SIZE) {
-+		BT_WARN("YoYo: region id=%u size %u exceeds cap %u, skipping",
-+			region_id, size, BTINTEL_PCIE_YOYO_REGION_MAX_SIZE);
-+		return 0;
-+	}
-+
- 	region = kzalloc(sizeof(*region), GFP_KERNEL);
- 	if (!region)
- 		return -ENOMEM;
-@@ -1001,6 +1008,33 @@ btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
- }
- EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_find_trigger);
- 
-+/* Region types the dump path can emit. The parser accepts every type the
-+ * file may carry, so a region of any other type must not claim its ID.
-+ */
-+static bool btintel_pcie_yoyo_region_dumpable(const struct btintel_pcie_yoyo_region *region)
-+{
-+	return region->type == BTINTEL_PCIE_REGION_DEVICE_MEM ||
-+	       region->type == BTINTEL_PCIE_REGION_DRAM_BUF;
-+}
-+
-+/* Check if a region TLV claims region_id */
-+bool btintel_pcie_yoyo_region_configured(struct btintel_pcie_yoyo_ctx *ctx,
-+					 u32 region_id)
-+{
-+	struct btintel_pcie_yoyo_region *region;
-+
-+	if (!ctx || !ctx->enabled)
-+		return false;
-+
-+	list_for_each_entry(region, &ctx->region_list, list) {
-+		if (region->region_id == region_id)
-+			return btintel_pcie_yoyo_region_dumpable(region);
-+	}
-+
-+	return false;
-+}
-+EXPORT_SYMBOL_GPL(btintel_pcie_yoyo_region_configured);
-+
- /**
-  * btintel_pcie_yoyo_get_buf_alloc - Query buffer allocation config for a DBGC
-  * @ctx: YoYo context
-diff --git a/drivers/bluetooth/btintel_pcie_debug.h b/drivers/bluetooth/btintel_pcie_debug.h
-index 9d5ed7729fe8..9fae4f5eb67b 100644
---- a/drivers/bluetooth/btintel_pcie_debug.h
-+++ b/drivers/bluetooth/btintel_pcie_debug.h
-@@ -78,6 +78,19 @@ bool btintel_pcie_fatal_err_testmode_active(struct btintel_pcie_data *data);
- #define BTINTEL_PCIE_REGION_ID_MAX		63
- #define BTINTEL_PCIE_REGION_NAME_LEN		32
- #define BTINTEL_PCIE_REGION_LIST_SIZE		2
-+/* Mirrors BTINTEL_PCIE_REGION_MAX_SIZE, bounds dump allocation */
-+#define BTINTEL_PCIE_YOYO_REGION_MAX_SIZE	(1 * 1024 * 1024)
-+
-+/* INI region IDs - used in dump header region_id field and regions_mask */
-+#define BTINTEL_PCIE_INI_ID_EXCEPTION_EVT	7
-+#define BTINTEL_PCIE_INI_ID_SMEM		15
-+#define BTINTEL_PCIE_INI_ID_DCCM		39
-+#define BTINTEL_PCIE_INI_ID_SDS			40
-+#define BTINTEL_PCIE_INI_ID_SDS_IOSF		41
-+#define BTINTEL_PCIE_INI_ID_ECL			42
-+#define BTINTEL_PCIE_INI_ID_DRAM_MONITOR3	61
-+#define BTINTEL_PCIE_INI_ID_DRAM_MONITOR2	62
-+#define BTINTEL_PCIE_INI_ID_DRAM_MONITOR1	63
- 
- enum btintel_pcie_image_tlv_type {
- 	BTINTEL_PCIE_IMAGE_TLV_TYPE_EXTERNAL	= 0x1,
-@@ -486,4 +499,7 @@ const struct btintel_pcie_yoyo_trigger *
- btintel_pcie_yoyo_find_trigger(struct btintel_pcie_yoyo_ctx *ctx,
- 			       enum btintel_pcie_dbg_timepoint tp);
- 
-+bool btintel_pcie_yoyo_region_configured(struct btintel_pcie_yoyo_ctx *ctx,
-+					 u32 region_id);
-+
- #endif /* __BTINTEL_PCIE_DEBUG_H__ */
--- 
-2.53.0
+> +	/*
+> +	 * TODO: These two regulators are actually part of the removable M.2
+> +	 * card and not the CRD mainboard. Need to describe this differently.
+> +	 * Functionally it works correctly, because all we need to do is to
+> +	 * turn on the actual 3.3V supply above.
+> +	 */
 
+There's a binding for that nowadays, see e.g. the Glymur DTs
+
+[...]
+
+> +	/*
+> +	 * Topology: qcom/x1e80100/X1P42100-ASUS-Vivobook-S16-tplg.bin
+> +	 * (link it to ASUSTeK/zenbook-a14/X1E80100-ASUS-Zenbook-A14-tplg.bin)
+
+Please file a PR to the topology repo for that to be done
+automatically and remove this comment
+
+[...]
+
+> +	/* EC @ 0x76 (ACPI UMPC), EC aux @ 0x5b (ACPI SL5B) */
+
+This potentially sounds like drivers/platform/arm64/asus-glymur-ec.c?
+
+[...]
+
+> +&mdss_dp3 {
+> +	/delete-property/ #sound-dai-cells;
+> +
+> +	pinctrl-0 = <&edp0_hpd_default>;
+> +	pinctrl-names = "default";
+> +
+> +	status = "okay";
+> +
+> +	aux-bus {
+> +		/*
+> +		 * 16" 2560x1600 IPS LCD. ACPI only carries a generic panel
+> +		 * profile (timings from EDID), so use the generic eDP panel.
+> +		 */
+
+This is fine, edp-panel will pick up all the data necessary through EDID
+
+
+> +&tlmm {
+> +	gpio-reserved-ranges = <34 2>, /* Unused */
+> +			       <44 4>, /* SPI (TPM) */
+> +			       <65 1>, /* EC reset */
+> +			       <238 1>; /* UFS Reset */
+> +
+> +	edp_reg_en: edp-reg-en-state {
+> +		pins = "gpio70";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +	};
+> +
+> +	us_euro_hs_sel: us-euro-hs-sel-state {
+> +		pins = "gpio68";
+
+Let's keep these sorted by the pin index
+
+> +		function = "gpio";
+> +		bias-pull-down;
+> +		drive-strength = <2>;
+> +	};
+> +
+> +	wcd_default: wcd-reset-n-active-state {
+> +		pins = "gpio191";
+> +		function = "gpio";
+> +		drive-strength = <16>;
+> +		bias-disable;
+> +		output-low;
+
+Drop output-foo on TLMM pins, the driver will set the correct state
+
+[...]
+
+> +/*
+> + * CPU thermal throttling. hamoa.dtsi only has 115 C critical trips for the
+> + * CPU zones, so under sustained load (e.g. make -j8) the SoC ran into the
+> + * hardware/EC protection and powered off abruptly. Add a passive trip at
+> + * 90 C that lets the thermal core reduce the cluster frequency (scmi-cpufreq
+> + * cooling devices), like the GPU zones already do at 95 C.
+> + */
+> +&{/thermal-zones/cpu0-0-top-thermal} {
+
+This is the worst way to reference nodes. Add a label and refer to
+it directly.
+
+Konrad
