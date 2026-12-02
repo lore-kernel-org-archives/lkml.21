@@ -1,96 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238080;
-	b=44MMi1IBHwgec40g/9Bmheh+U5yOWY+vucQ4IHm0gXz6XqMbMtEJ6qqQjitCDIm8hBBZ
-	 zNXvsdWDCRp7M+oJvqR3dIz/Q8kTP1jsRGzSoyThmHnu+D6CT83Hx7cNKhgwX05T6rGMh
-	 Y6TNGgVg2ZNyYW5dA7Hje9v8Lq/X15HwfiGodpuwxiHGee0rqpMwmm/xbcwEzrwe/Pk0I
-	 jLEfIrSgMWhwmJI3xy79U6pxTjzOud49kZjKN7r6rxaXhwxJZ32wnpemVUtRADroZVc+k
-	 dNjPkoCb5JQ7zgfVB0ty2B2Pzp46f4Jdn08a7lY3Pdl+M9VpeiXHsBApjv/FsWZq6rw==
+	t=1796238115;
+	b=mVNmncSNPX5yQSeMN6l+5OAp2Rr4996V24jWDUQOO0C8TODSVC6uqG++szt7AdcUDFX4
+	 1gR+AUhdDYIk6FQYEkIjkNTbmbgsnADf8YB91WXjdWyPF2STocnTC4skxr5jtX0siIp04
+	 19ol7Mqwnrw+jyqzws9oXC1GAKvQH1IoR/Jtu9tkyICnSev6NVgRnrqGJUsmc1bf5PO2z
+	 yyrkdfjl5CjI/O7FhI63m5pT/FEipWLw8L7eyBaf0/nuRKeomtwiO5yeWkKn7uqQWRS2m
+	 tqP12yNObz/JpVOZMNHuJQ1Dqynk4Je/22dp5OtHpFZkPhuroAeFEB+zIBwyX2Fe6Uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238080;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238115;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
-	b=AOJ89Lv3SOhMUa1Ankl4vzTbhocZ0PITwsizFOZ0lIdnXsYduzlmHDDYkvVerkgsaW1l
-	 y7sqEhiBR/WQtewNXL6xm35xQFHvOOdPJCQNNOqsRohBsYoWDTWdeuXByyok4vltCyt/S
-	 M3S7Gu1UAAVpqc6XLx7HmIDiVT3Y3IHM3nD4dv2non1PstaKtA+Wb56qFFDI1hHCFOzwb
-	 sfbONV8DI3uHFqLj+qPTDvtqkcwqqtHoGsYxeE70UGVjx41jMbSIiwpPjhKgmJeDDV/G4
-	 GII997vY1ay0Y5iEfAU4x+vptj+jt4GxfCrSVejPfEid88/WaS6F3pFS96nukAwhaQQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=3/CVzTXrtSgywVumqpOqvFEflvRgmNKU1IlN3kjtUL0=;
+	b=oNa04hCp0nvInHHl1VHo46X0jEIR3oN162ym/yzcVjui0Wjqwb3PkK/WFa46kPFUabHX
+	 ygVyTQesbW0cNpIpNylQkrRAuLlZqJvHI2/pfnu0DnxjMBFnTxQQHJ5g5onTiM3bJK+yp
+	 Irwk3iO0M9WguxdocYiLgBreZUd2nscPdiXilnF778aZjXhkX+m3SodmOMmivyDUq0OvT
+	 hD9NUgx8P9zi++JubtKJJBIRWo3xPCbaPACF1Y8K5mZefmsC409SHeWQyrB/OZpuwHNW6
+	 9I61jFTdSijiA8dzp2+uwcpZPQ8V1GQzYb64RciRghwlJUpp/M38Ku+OAymKV0+G4CA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Ihzy5sD/";
-	arc=none smtp.remote-ip=209.85.208.182
-Received: from mail-lj1-f182.google.com (mail-lj1-f182.google.com [209.85.208.182])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YH7fdcEC;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D213F606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:01:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D213F606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED29D606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:01:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED29D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ihzy5sD/
-Received: by mail-lj1-f182.google.com with SMTP id 38308e7fff4ca-3ab3b29a1d4so107897291fa.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:01:19 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YH7fdcEC
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb606491faso69277345e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:01:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796238078; x=1796842878; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
-        b=Ihzy5sD/ei3axl8BAnhnchBIpfxRs88RgAm1TZTgiXln06eVSsumxwJsJe6qeaKq/j
-         xBfUSHCQr4Ozf4uC0xakUy6VcfXBsIOH+fK1UYsNIw2V0uPluycSYpBw9lVZPforw2Dk
-         zWlv77G9E67wOXiDIMpzBsh/ZY1Qa1fRlPUZ8dP80jyS/Ki4IRtvn8IVBhRHAgF9axLD
-         4zhqaE7qvY/3cQXVLdvPaT6E/CTgQ78Z/gEE9AV3dv0DvLUSv37ba4rsMbf0pF3c1tD4
-         i+rIQMkJaDRRYLSdPpVlFHZLraYZBh4zMx1k5jUv+9Zi43yLpKnIZiT7B4ikhU6jNfHu
-         OMkg==
+        d=suse.com; s=google; t=1796238113; x=1796842913; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=3/CVzTXrtSgywVumqpOqvFEflvRgmNKU1IlN3kjtUL0=;
+        b=YH7fdcECs4Q8q18o0KJ6Mc9EIbHXDaN8m1smF0qIRs25ENxVA1m28BHDUQ0psCSiBT
+         uqtcIbQkeAp6gwcjCZl5hRMgnnwo1IyXuUQGvv1VVUHAb5slvAhx/YK7To6OdcxYWBM2
+         NnuoR7AEF7ARW9kPYy2vp2AvbX+8CLpfOXH0rD1neRjGLw8yKxm/EJLuIR9jnfgFg70l
+         CItwYgFr/dR72thBFj3gEcZJE8NbXUvXYt0z5cGbzNiG01bjZwDEkKrrMjCGdrVSSSNr
+         RBt7sJ3+uz6/xytuKzAnPotKvc0xbROSwmAcGB6c2DFXvM2EYU2tAln6duoxRaVt/ZCL
+         ihGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796238078; x=1796842878;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=P0hpaZWStX8RSoURvtgXbvfCkw+4K5VOMxlKd7jvDxE=;
-        b=ZQ0FSHSnG93WfgHKlz8L+SYZKQhD/u8U85BXuGKgoErY9nFL//CN8wuhKJm9GS+PQk
-         8FulKICaulYf+DHraeT6/BQTW/yLwq2b02mHCenr1oFawWIWM7GdLoYqGjSwil8t7VeB
-         R7MOlYoEvsFWqBAIQelMddHb080Jq+D5wGALho47KBxBk3hzRIMpMOs/Deh6BqJ7fKZd
-         HdPZekvHXhv8u1X8V4aqE7MnNTOQcJZwS+GSfynhC0750F110bar2y3XnftegjDVFGOo
-         e2AKHgjsG9fno/CV2op9N776o5dovqVheTfQ5uQqi8ysYSiONyvIJDe4JdS3xd2bA50L
-         1RVQ==
-X-Forwarded-Encrypted: i=1; AL+hErHLS2CLMmaU2eGHPNzCeSojDppUOfw51GhzYEeS9sH3MkwmTraf+ddKN/X7bH8jiF3sexrFaDay4x3dTpQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8jECYpjFcPnqdQ1Ys2A1A2g/+w2vlm7wbNKjgAqyC3kzr3j5HX
-	3+Ib19QL4D0KMvdX56zzzvozwErRGurzhq9Xs10wlr1kQ6AVJWaPGTuA
-X-Gm-Gg: AZFdTZcm339+97UkY7A4ItsqOC+R1qoEdLCqd8Ef1ucvZHbYlYMYjUIQHeVAhwUAd1/
-	E5KTjJ4m3FCvrs0eQNKRT3lmDP+0mQeqOfUmATpl6WZ89OUxhWL1KHhqB1U3z/oMWwMg4eN3gxq
-	zQuEtsEhXml0kA1UJfLF5lQEq7bnBhCdf/AZFNPTpd/0z6JtfLTy481uKpbERrO1UNBJqOanl1f
-	NmX6tkwWrQVmVhIOkp8BKb71WP7Rp7IeZ+7ODCRl+are0WLh4aW4m1qz55KEIXOER2AchEVqKa9
-	MF1laUSDS0//Id97XuECIwn8ywiVKMWKNtLBWxEacknJ6CcM0VWY7GbMXn2lbrecFtO9wXnAUGe
-	MopjAwf2jczLaYHabGgOFoDHL1NfXnB0RjBtGNZEWLAKhYusZFExPn9hgg6oLP8VFcyI3kx/yII
-	5CXwSnKdM37uGRJvjTnKWD1stZ0/DVT4V98QjK50WVhNv23wcZB0JxhO+49jfweTOGelZCPiHtw
-	Jpyq8fYKDkiTMPkVGUo8DZbPfiaXSbSj4/vXeCc6Cj7PejjticVUaMfJ3GkXtGUSIcneDFQdJtI
-	4gQdzz190k/rAOu2S0jBYoMec285HkYm
-X-Received: by 2002:a05:651c:a1ab:b0:3ae:7dfe:c212 with SMTP id 38308e7fff4ca-3ae7fa07f62mr113900801fa.17.1796238077845;
-        Wed, 02 Dec 2026 11:01:17 -0800 (PST)
-Received: from archlinux ([109.95.34.84])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae80536a6asm104851871fa.26.2026.12.02.11.01.16
+        d=1e100.net; s=20260707; t=1796238113; x=1796842913;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=3/CVzTXrtSgywVumqpOqvFEflvRgmNKU1IlN3kjtUL0=;
+        b=n5Zi1RGkZ/QK8uD2s10T/mryZmIVoI3PyMrVXlA254Ep4W33JmW3Hj8w7CyHOUG0Ol
+         6yWWELwH7h35N9XcfoPhQX9cRkL5sZjkHqOcrCivJ6lAGx0yLElD0QPe8xRg4D30oIDh
+         DZ2ZWI4C7aZovX50spQPL8bHEIzKtJcz66GatXKf2wiyAkNRiBv9Ku5WzO1ubvnwI/51
+         QTTztWl+0wqLKcQootwB4ynhftPMVGhGix3rQDZjzV7OTWcSv/lRRN+ms3sff940j6XZ
+         cnNUngusJSJvkdYw+UGxqdoPqtvBusmibr845RzgxoSeWUBUM8Em9gzjSkE0pBEhADnE
+         jrQA==
+X-Forwarded-Encrypted: i=1; AL+hErHKCPadCKArGFa64JtM9aJRGCBjnFRYhv7we0QSfGfThenGW4l0zFKUnHAhkui5jjlnj4Y733XefQMIDMM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+HjWQtm1r3lALpZ6707VkxGy06qtVoS7Ig1s5oL4lrjUD0yByi
+	MrJzrhTjYs2Fd3VA9kYgKUOFm8pt7Rd2N7eL9tZojLNvIsxVppyNe+0FFi41izh/4Cg=
+X-Gm-Gg: AZFdTZchB0Fdzd2Q3JNDUddYEeoD0C1y5r8JMLZAOU89en55DObFo7Kg/GEKhjcQWD8
+	HjJXi214B+dtLAKm/9lFHMItrcyNWp46JPAKYWUCTEIXYyeaIIvBPEqlKpHBPBKZXPa2uYtxwH+
+	n6whd+dRi2SUUJ6OcKuKlDzDcdXAvp9qdb1qzhR/ZGdylO/CzXY7HOmsmRim8kSIsUTj186HB73
+	nfrORtbnxn8hoKSKzyctpMwGFSLXwuF672Y7qCyyrygsxAoIr7jMdlVOKG0FNPBbgWJ8mxzhBKz
+	ZQBju/mVizA2eYStXs2mp71qfhUY2MZaL2wWhVQtHlTdSOPyKxwWP13KjLwdvX+wQhlu44R4XHC
+	9oTvYEsDXSQg0MCmqmzWRpPbtlZDWx08v7KJ4Ej/fG6ySgsf+HOubfTjEaV4OLH+yEGNe5pFDOn
+	CVTmrcnXt9dihvjeixa44LBbB+PrC/YSCtQClHfV9fqql1SxsVgNpGnpD5DZS/U8HXZkzBiHJNc
+	zdAfjtOG9oXOfeWbuZcJezlAKcqseurB3wDFLLDgGCgtoMPvg/cLO+69Koaw5oiITdBEBJnFam2
+	QpjLZoo0TSHuamU9raTA4p6FDkSjtfnrif3887k=
+X-Received: by 2002:a05:600c:638e:b0:4bb:6c5e:b006 with SMTP id 5b1f17b1804b1-4bb887e265fmr775913025e9.3.1796238113446;
+        Wed, 02 Dec 2026 11:01:53 -0800 (PST)
+Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbcf2c9e64sm59801215e9.3.2026.12.02.11.01.52
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 11:01:17 -0800 (PST)
-From: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
-To: gregkh@linuxfoundation.org,
-	vaibhav.sr@gmail.com,
-	mgreer@animalcreek.com,
-	johan@kernel.org,
-	elder@kernel.org
-Cc: greybus-dev@lists.linaro.org,
-	linux-staging@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Andrii Hatsuk <andrii2014hatsuk@gmail.com>
-Subject: [PATCH] staging: greybus: audio: add missing newlines to sysfs_emit()
-Date: Wed,  2 Dec 2026 21:00:48 +0200
-Message-ID: <20261202190048.30966-1-andrii2014hatsuk@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Wed, 02 Dec 2026 11:01:53 -0800 (PST)
+Date: Wed, 2 Dec 2026 20:01:51 +0100
+From: Michal Hocko <mhocko@suse.com>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	LKML <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH 0/10] assorted oom fixes
+Message-ID: <axBrH2pLIMsyra5e@tiehlicka>
+References: <20261202095450.296675-1-mhocko@kernel.org>
+ <ffd9a13b-b171-45ee-9685-11f5acce97a1@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,75 +99,24 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ffd9a13b-b171-45ee-9685-11f5acce97a1@kernel.org>
 
-Sysfs show callbacks should return values terminated with a newline.
-Add missing trailing newlines to sysfs_emit() formats in
-audio_manager_module.c, as reported by checkpatch.pl.
+On Wed 02-12-26 14:06:16, David Hildenbrand wrote:
+> On 12/2/26 10:53, Michal Hocko wrote:
+> > Hi David,
+> > these are assorted oom related fixes. There is nothing super critical in
+> > there but the patch1 is using a potential UAF for oom_disabled (v1 only
+> > feature) situations so I've marked it for stable explicitly.
+> > All these are based on Chris Mason's reports so thanks for those!
+> 
+> Thanks, likely best for all to go through Andrew's tree. Unless this is 7.6
+> stuff that you could take through the memcg tree?
 
-Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
----
- drivers/staging/greybus/audio_manager_module.c | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
-
-diff --git a/drivers/staging/greybus/audio_manager_module.c b/drivers/staging/greybus/audio_manager_module.c
-index dc90cc2d2..5737f2a32 100644
---- a/drivers/staging/greybus/audio_manager_module.c
-+++ b/drivers/staging/greybus/audio_manager_module.c
-@@ -75,7 +75,7 @@ static void gb_audio_module_release(struct kobject *kobj)
- static ssize_t gb_audio_module_name_show(struct gb_audio_manager_module *module,
- 					 struct gb_audio_manager_module_attribute *attr, char *buf)
- {
--	return sysfs_emit(buf, "%s", module->desc.name);
-+	return sysfs_emit(buf, "%s\n", module->desc.name);
- }
- 
- static struct gb_audio_manager_module_attribute gb_audio_module_name_attribute =
-@@ -84,7 +84,7 @@ static struct gb_audio_manager_module_attribute gb_audio_module_name_attribute =
- static ssize_t gb_audio_module_vid_show(struct gb_audio_manager_module *module,
- 					struct gb_audio_manager_module_attribute *attr, char *buf)
- {
--	return sysfs_emit(buf, "%d", module->desc.vid);
-+	return sysfs_emit(buf, "%d\n", module->desc.vid);
- }
- 
- static struct gb_audio_manager_module_attribute gb_audio_module_vid_attribute =
-@@ -93,7 +93,7 @@ static struct gb_audio_manager_module_attribute gb_audio_module_vid_attribute =
- static ssize_t gb_audio_module_pid_show(struct gb_audio_manager_module *module,
- 					struct gb_audio_manager_module_attribute *attr, char *buf)
- {
--	return sysfs_emit(buf, "%d", module->desc.pid);
-+	return sysfs_emit(buf, "%d\n", module->desc.pid);
- }
- 
- static struct gb_audio_manager_module_attribute gb_audio_module_pid_attribute =
-@@ -103,7 +103,7 @@ static ssize_t gb_audio_module_intf_id_show(struct gb_audio_manager_module *modu
- 					    struct gb_audio_manager_module_attribute *attr,
- 					    char *buf)
- {
--	return sysfs_emit(buf, "%d", module->desc.intf_id);
-+	return sysfs_emit(buf, "%d\n", module->desc.intf_id);
- }
- 
- static struct gb_audio_manager_module_attribute
-@@ -114,7 +114,7 @@ static ssize_t gb_audio_module_ip_devices_show(struct gb_audio_manager_module *m
- 					       struct gb_audio_manager_module_attribute *attr,
- 					       char *buf)
- {
--	return sysfs_emit(buf, "0x%X", module->desc.ip_devices);
-+	return sysfs_emit(buf, "0x%X\n", module->desc.ip_devices);
- }
- 
- static struct gb_audio_manager_module_attribute
-@@ -125,7 +125,7 @@ static ssize_t gb_audio_module_op_devices_show(struct gb_audio_manager_module *m
- 					       struct gb_audio_manager_module_attribute *attr,
- 					       char *buf)
- {
--	return sysfs_emit(buf, "0x%X", module->desc.op_devices);
-+	return sysfs_emit(buf, "0x%X\n", module->desc.op_devices);
- }
- 
- static struct gb_audio_manager_module_attribute
+I am fine both ways. If we should wait for the next release cycle then
+take patch 1 at least. That one doesn't have any dependencies so it can
+go through either your or Andrew's tree.
 -- 
-2.56.1
-
+Michal Hocko
+SUSE Labs
