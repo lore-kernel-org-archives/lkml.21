@@ -1,88 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796244063;
-	b=J1L4ypKbf3GOUjM3gqTdrAaBHv4MDvU8l1nAsAQwhgw531+zbm2kqcgHF3YBMGoatrKa
-	 yjjX4KnQkFku3CeTv41jU1xAFGZIE2xJHvtuOidesSeAn0Wj6YDWNL/zvs9tFONy4fwwd
-	 eHbAJyPyEjN4zKcSAWmoByOuIrTMLPSD/27trsLwoI6gWcvx0u1xYbvw1BID3fdduhGpy
-	 Fg1fcM4cXkSMnDYCGR4VkrDqhu6oobr8tqCZu9uZswjmW5DTy2lMV86hLvH8e5/dJ4vF3
-	 J0VVAzVlk0zWfWnoXVnmCUQdqp7PlJA+mrJgyZgTH4NqrRpEgUtYuIsXquIUu6OccrQ==
+	t=1796244105;
+	b=h75pVRuGUG1RAY3weuHfYiB+9Q/bXmAbzcSScI4ruG7RHQ6CstOkM5jy2KzEGCIjp7pH
+	 RlHiky5sL/KwYMHJjh9zgoQuXxFhpAsLw9IXGBH50H9uHc8SZgtisMqVDFJBhoohjxJOl
+	 ejJXoOE7SIWJpQmcfjgIUh7Lwz4tVP7DaLwZA0HaCT8hMeOjOz0kU+DVd2fI26HpgwNnl
+	 /ICQ/Mk9+85qdM7bYyLQ3dunuC+R+a2am6WRgrYeUY08YlFScSLsJ+00sHszjM2rTs6vZ
+	 pRt7jDt5nIJTUdcbXK+tmnVdOIrdI8pYAzmI4F+Pkg7hzBfd/vFIbg9kw1U6SvTEIdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796244063;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=kY8BmLVqyTagEjC/Ox5c/+62NgTWaN+7n1iEb8wHR/M=;
-	b=FVugB7d4v824gs1JX5EgGD17D50fHzsPca2sQbI6BTHXzHM5b/6rNYH0pw4OZv/nefT3
-	 IJq5kRw4qFykI17WuB7zqQAeJZmupWY0JR9jAkaZ9qVN5GrDY5CHwNb0UpzJ0kku9223t
-	 IXyW9ENGFzpEph+QqKN/FDGHzuqX5I0NhsxnNbTmQ6SVNfRQbD4W86h8pfEGulocZ6vo8
-	 EUhxoGNDTETdOuhiVUSsWpuosFgjgu9LiQJq3I7A1DpWv+DjoLEqYPCKEbxaTP7uN+IVH
-	 eS+vCU49SnCQ8ocubZTaSXCcuvj/UXYjGTTiiLszkFGVStFaZ0Qvqje3eqOGYdw8g0w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796244105;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=nZZcLzOSFT9jqUA1VtFu6sjSWAlCH7o9te8Ru0uTvRc=;
+	b=RsQlWyVAjGLFBix1fCEUNPAXwWBzNrCqVXE28GgPcfOAKZ9K8CX068UYnk9zEf3UhhDN
+	 OHieoUN99UErotMx4oIzs8zGDq5Bo62X1XC6Yxql1dP5sf0CoAj03PZfnJ9/IJCgQSK5s
+	 CiHVgDK4P2ep1jm72SYOhDWxwQEUAPLghaCMJc1Yro/0qO4rZvEDp3AvuizBZxISrUP8x
+	 svwzKiC2DBmsDih4qcaunP63+wDcYXGZS0b35HBUDwIhizAm85WhjPDL6WyFz/kdJ/zHg
+	 1SxrndM4aHZaIOPUy7dbrufocAF/kd+5rt+exT6LCjhWJCqDM8wABiyLdXPy2y+gdnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLpwO2xI;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXWhPVIM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144B9606A683
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:41:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144B9606A683
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E391606A338;
+	Wed,  2 Dec 2026 20:41:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yLpwO2xI
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so112007665e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:41:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796244061; x=1796848861; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=kY8BmLVqyTagEjC/Ox5c/+62NgTWaN+7n1iEb8wHR/M=;
-        b=yLpwO2xIt+CnyTS+igbzGOREnMVjziZ8fVqep+AxDNk6lfCQt4QBQRBeh5jgpwi691
-         5/XSuTCvgrfzUdWP7CLyUIsbdXuyb1jT33aK3xTOSu/Nm/DX3LLmFAZA2D2ihJb8zypp
-         TDDv93uE0JfLJBB21KgsF1buoVAEhwSi6arJyPL62e/kK6okMh7/MjWPNxj881TfNHLs
-         GraLrZT9iRg3n5extSbNMBW3EOQGYMR9NJtiXloaY/u6S52uURxek3kTzwBAQ0eFGvOt
-         v5pQCvz2kshJVipqPzpgzPab23yQHyHLPJjjW5mpesFr4siYUrxN1kDpjfpnV+Jzt9qY
-         FOWQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796244061; x=1796848861;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kY8BmLVqyTagEjC/Ox5c/+62NgTWaN+7n1iEb8wHR/M=;
-        b=NyDFFDRdj06S10WQDTElx/Kghm/1c1PStsHrgOEHQUAeM6cz0Cey+jHgZGTWTevHbU
-         +P5hq4mep5NP2qVVQfFU82IOCY872kq7obnbib2y0DRo6DHdSxCqGKqy5vZIEOAUFrqg
-         MpnyB8SYXcLHCP0TWSBOr4KogPIcxQkALxY0Ve+1F4mv/rXejINWsnCDRprQ6LRqmirU
-         l8lGozYgrAoodQjM+wSNolN08NjAXmlOe2s0ByzdYsglU5z4CmNE/sQW9KJ3CW08nrSz
-         1cJAvR8Qt4tSZLo1qwE2CwGe2zcpRjvSfzLNpqjX0JgBq/+D2uMSF2AXJa5VVZjI3Xox
-         g+BQ==
-X-Forwarded-Encrypted: i=1; AL+hErGFe1BEOpiLmq68WupDUgILNVHEWMHcG2lAbRjmkp+aVygwoO1RE0jHjyLViKVLg9tknEHkVm+1xu3Bsfk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lDH5qEMTXbvGpC0Tuqai8/KiVgqfM2ZIjljtyBsVY4HwbuNwh
-	r2vjs2vzclRAnxLIZTIIOfy9RszxUTNS35sAdapG4NUhUBgnAmsxXn25
-X-Gm-Gg: AZFdTZdHbteNFf97kzVnrVaTbDGYOc1+cpEvA2Ix+QXxssRFXKyxVYJqbZ4htWgrOMp
-	lCufGlpWGhU7pAW/vPelUIm1Co/pLBL+8ls+pFLLk4MS8Q9COXIUxWRQgc5hYbdKYbQeH7RY3Iw
-	LWQiTwIbAoBBMp6cKJtDksRoPJQl80TM7IMgI7cPjgA2EEKiOYDoAGXTStCZkgdLu+hvC3BbUaz
-	qDNdUqfdjOoKzZrbCt2pam43rspSZD5Z+kUtcOnHF2X7vqYpwurFuNep3HoWjhRPDXYWS5c42pn
-	M54Qr1NMyw/KgSe/ie1Ye78y3nkRy53qsrADVfQz6B+zd52f5EAenhadLi6GUHon/jGk9Q7I5+z
-	7MsfyRDskWMAPbbHiUNs62jU1DCDcdFptsI0KGXSGNTgxReJiZxamA89Iyz4QDaZbek93BRX2Dh
-	Bh2vYpDvMC+++gXXQlNfd0W6HScH/MNGDIUvqfLne6S2cDRNCYtwzH47XyxjJjarotONcdu5nND
-	8yAnWAALdwWJdlYdfcfqOBukliUf5sog5hY3LVhMuNsSh6JW+980plea7yzXndjpZ9lWspuhuU8
-	uUqEbxM9+/zIv0S6XEAbJeyOhpq+m5x/9qXoY/FfbqVEeXMtAdC++AqdMvhV
-X-Received: by 2002:a05:600c:a317:b0:4bb:a5f1:fb56 with SMTP id 5b1f17b1804b1-4bba5f20897mr456714625e9.26.1796244061491;
-        Wed, 02 Dec 2026 12:41:01 -0800 (PST)
-Received: from [192.168.0.253] (3EC96E3B.catv.pool.telekom.hu. [62.201.110.59])
-        by smtp.googlemail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm803940625e9.1.2026.12.02.12.41.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:41:01 -0800 (PST)
-From: Gabor Juhos <j4g8y7@gmail.com>
-Date: Wed, 02 Dec 2026 21:40:42 +0100
-Subject: [PATCH v2 7/7] spi: spi-qpic-snand: use the common
- 'qcom_nandc_read_stats' structure
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fXWhPVIM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 270001F000C1;
+	Wed,  2 Dec 2026 20:41:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796244104;
+	bh=nZZcLzOSFT9jqUA1VtFu6sjSWAlCH7o9te8Ru0uTvRc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=fXWhPVIMgGuVZaHKlA6zHUf8MS4eNyiP7YqegbUvZAUmv5BBL5aaQNflnZtjA6GsW
+	 RvGy//VTXdHUD38XaCqLJgCKcFL49r2dYE5prKVUQraJoxfYwuABvIYN5LPr784vBV
+	 /y7LqlrFp9ty+7ryJ2DTBLo9OYl+HrRTqLkb4J3HbIACcg8EK/SqGGpLbdSTGj5K/N
+	 ZLa0aZPoSjp9nBs8YYbnnCvjj/ROgGMXwu5n999ge6UOc0cysxKu8NCNiI1Wyrzprz
+	 HU9SPo2AIfimvKMp/NjkM0h2/2QUsQ8yIM3bv3qnJz35XsoCUcXCfxZuTQcq7DX5d3
+	 Mt9VrWWzAtGgg==
+Date: Wed, 2 Dec 2026 20:41:39 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: chenglong ma <longpareto@gmail.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>, Xie Yongji <xieyongji@bytedance.com>, 
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 1/2] vduse: reject imports backed by VDUSE domain files
+Message-ID: <axCCbhn37aBxZFd4@gremlin>
+References: <8c051ac47f91aa3c6583ab306b9b48f39c4a75d2.1796141756.git.longpareto@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,82 +58,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-qpic-snand-use-common-functions-v2-7-5dab26aeb815@gmail.com>
-References: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
-In-Reply-To: <20261202-qpic-snand-use-common-functions-v2-0-5dab26aeb815@gmail.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Md Sadre Alam <md.alam@oss.qualcomm.com>, 
- Sricharan Ramabadhran <quic_srichara@quicinc.com>, 
- Varadarajan Narayanan <varadarajan.narayanan@oss.qualcomm.com>, 
- linux-spi@vger.kernel.org, linux-mtd@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Gabor Juhos <j4g8y7@gmail.com>
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <8c051ac47f91aa3c6583ab306b9b48f39c4a75d2.1796141756.git.longpareto@gmail.com>
 
-The 'qcom_nandc_read_stats' structure defined in the 'nand-qpic-common.h'
-header and the locally defined 'snandc_read_status' structure are
-identical type wise and both are serving the same purpose.
+On Wed, Dec 02, 2026 at 09:14:16AM +0800, chenglong ma wrote:
+> vduse_domain_set_map() rejects the target domain's own file by comparing
+> file pointers. Sashiko pointed out that once VDUSE domain mappings can
+> be imported through vhost-vdpa, this check would allow one domain to
+> take a reference to another domain's file. Two domains could then keep
+> each other's files alive.
+>
+> All VDUSE domain files use the same file operations. Compare the file
+> operations at import time to reject any VDUSE domain file before taking
+> a reference.
+>
+> Link: https://lore.kernel.org/r/sashiko-outbox-234880@kernel.org
+> Signed-off-by: chenglong ma <longpareto@gmail.com>
 
-Drop the local structure and use the global one instead to reduce
-duplication.
+Acked-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-No functional changes.
+But is this not also something to Fix:/Cc: Stable? Or not after all?
 
-Signed-off-by: Gabor Juhos <j4g8y7@gmail.com>
----
-Changes in v2:
-- No change.
----
- drivers/spi/spi-qpic-snand.c | 16 +++++-----------
- 1 file changed, 5 insertions(+), 11 deletions(-)
+> ---
+> Changes since v3:
+> - Split the import check into its own patch as Lorenzo requested.
+>   Apply it before removing VM_IO in patch 2/2.
+> v3: https://lore.kernel.org/r/20261130095135.862-1-longpareto@gmail.com
+>
+> QEMU testing of v3 on v7.4-rc2 rejected imports of both the target
+> domain's file and another domain's file. An ordinary memfd mapping
+> imported and shared data successfully.
+>
+> Codex helped split v3 and draft the commit messages for this series.
+>
+>  drivers/vdpa/vdpa_user/iova_domain.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/drivers/vdpa/vdpa_user/iova_domain.c b/drivers/vdpa/vdpa_user/iova_domain.c
+> index 28a977248a0d..9955d66d9e83 100644
+> --- a/drivers/vdpa/vdpa_user/iova_domain.c
+> +++ b/drivers/vdpa/vdpa_user/iova_domain.c
+> @@ -76,7 +76,7 @@ int vduse_domain_set_map(struct vduse_iova_domain *domain,
+>  	for (map = vhost_iotlb_itree_first(iotlb, start, last); map;
+>  	     map = vhost_iotlb_itree_next(map, start, last)) {
+>  		map_file = (struct vdpa_map_file *)map->opaque;
+> -		if (!map_file || map_file->file == domain->file) {
+> +		if (!map_file || map_file->file->f_op == domain->file->f_op) {
+>  			ret = -EINVAL;
+>  			goto err;
+>  		}
+>
+> base-commit: 44293796526f4343639f87b2acc53811c78b5d54
+> --
+> 2.45.2.windows.1
+>
 
-diff --git a/drivers/spi/spi-qpic-snand.c b/drivers/spi/spi-qpic-snand.c
-index 12a0f0bdcfdf6..36bbcf30313c7 100644
---- a/drivers/spi/spi-qpic-snand.c
-+++ b/drivers/spi/spi-qpic-snand.c
-@@ -64,12 +64,6 @@
- #define BAD_BLOCK_MARKER_SIZE		0x2
- #define OOB_BUF_SIZE			128
- 
--struct snandc_read_status {
--	__le32 snandc_flash;
--	__le32 snandc_buffer;
--	__le32 snandc_erased_cw;
--};
--
- /*
-  * ECC state struct
-  * @corrected:		ECC corrected
-@@ -621,7 +615,7 @@ static int qcom_spi_read_last_cw(struct qcom_nand_controller *snandc,
- 
- static int qcom_spi_check_error(struct qcom_nand_controller *snandc)
- {
--	struct snandc_read_status *buf;
-+	struct qcom_nandc_read_stats *buf;
- 	struct qpic_ecc *ecc_cfg = snandc->qspi->ecc;
- 	int i, num_cw = snandc->qspi->num_cw;
- 	bool flash_op_err = false, erased;
-@@ -632,14 +626,14 @@ static int qcom_spi_check_error(struct qcom_nand_controller *snandc)
- 	snandc->qspi->ecc_stats.corrected = 0;
- 
- 	qcom_nandc_dev_to_mem(snandc, true);
--	buf = (struct snandc_read_status *)snandc->reg_read_buf;
-+	buf = (struct qcom_nandc_read_stats *)snandc->reg_read_buf;
- 
- 	for (i = 0; i < num_cw; i++, buf++) {
- 		u32 flash, buffer, erased_cw;
- 
--		flash = le32_to_cpu(buf->snandc_flash);
--		buffer = le32_to_cpu(buf->snandc_buffer);
--		erased_cw = le32_to_cpu(buf->snandc_erased_cw);
-+		flash = le32_to_cpu(buf->flash);
-+		buffer = le32_to_cpu(buf->buffer);
-+		erased_cw = le32_to_cpu(buf->erased_cw);
- 
- 		if ((flash & FS_OP_ERR) && (buffer & BS_UNCORRECTABLE_BIT)) {
- 			if (ecc_cfg->bch_enabled)
-
--- 
-2.56.1
-
+--
+Cheers, Lorenzo
