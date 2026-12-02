@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181351;
-	b=xVHpMxX4u/nP5pOSxzKwJUe2oeg6DYJ4Llr8ZNYq8Y+/r936tQ1Z5sY2szkmmunlKbw6
-	 H6vs18Y9vY4pTseEs5FKXnrwkjVlDRmZMurRZiGrAlIC2vVjx2fSYTaH94rVrdrgfuj+y
-	 g2H/8iiXP3gVi5i8SaZm7UnQYSWnK7FxrvPIy2GbfKIPA/f84E++Ny1UbCtNgrOChVnmz
-	 VGqB3C843dUwO4lmQ65uiemOs7e/tGyQR3RxyPHvzkiEv3xFUNa6OY5rNw5GLEtCEvB9F
-	 n7lGeQKtctKj8dF5G408hK4TbREgXYKaVeO11yuDICDrir9bAO6PpfsCukzSatovHPA==
+	t=1796181354;
+	b=wlaOi8hAtFCOmbfhAcf2MhuXtElFQ8JTpX4eGrBhK6D2v8jONkYfoBlIivEl96vELU3F
+	 mfh1kc8v2xUZLgyitYHW5Yt9GoA4Ls3mXjNK7EZ/Evg5LhHRnkQvL8VPHj2rbkPyQCWyK
+	 WeJlYIkcLtD6H2Mb9fXnNIPY0FuJ03g6ycKCiqz9ZZ28RM4CFqRVtYxTiB0s4xdGW6s1E
+	 vRI7xBp1sxivqWsCwc1YEBUnH0qaQ9YV2MEQQ2Mb2GulivFEYPJiZ1yC2U5UZAV3ZNhY9
+	 3bPfreyYCYYpUs7hJR1icO8a9VFB7aB/pcrLmjQGw1o4QdKdTjai6GfcLdGQ2RfXgvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181354;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=At7tvDXmVNHT4nQtwfNy7uub+yeJ6UWkCburROXmDtc=;
-	b=DKP71LdgX0MyMis2wZE+AlRlN5XfFy8r1T/H++eYI6gZZrP4E0k1VhhaAJhxOQ2Ii6iO
-	 nP+HOOPya5oDEv/G30P2neVcB+S2UePcoqN+2Vf5oTmdMnkvKF9oos/j9hO7rMB+kr4s1
-	 OoL1mryHTWlfMyhS1wUapbqZ/RKVwsnTyDl10eAIHGBITulQ80ed5/p7piZDDrrTjXcP8
-	 dReFVlMT4oc1OHL4cYspUPKbA/nG1jjyuLRQFYXdiBp24jYB0IFcL88+UbjRqt1tuPTxF
-	 e18veRuLJbrvNp9pmt20NCocb1aJNW2vrEAX6eG00lqJXFIvbzbJMEOzLKTkzJuP4Lw==
+	bh=dsMOg04HCvvGHQ8TTJc5OfUZe9JCoJtmcuYMuIaaQJo=;
+	b=hQ1GllSV70+uA55kNcHuNHzCod+EFphtiM71PNmYIAiWH4tAJiKH77Hj53+njMvNqJnO
+	 3vWv4hW1wW+GcJTcgBeCt2SSCJUWtxfdNVpFTD0l2s/8ZxQjR5Ek94UkjoS0kJKzgxtKh
+	 tsAKKbZT8aIchlS/7x+h1QkYdZB164r71qRa+pcLVMZ+t78yB/1VYFehoJQztHCRnwAX1
+	 MsG80ZpjEEoNGyS5H5qxVY3WVlKLPHU1+QZlqjjs0wHoP4lP6mUEPkO+CvjhIj9ipG7t6
+	 Dwqc89J3zeagu+iQmAPClDWcVKSRzMb4ZnUGSNixD7bfkAfhdtZTGYzL3zizSMh3yfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=quU7FOZv;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rRkowtHk;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1835606A681
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1835606A681
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11D9C606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:15:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11D9C606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=quU7FOZv
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e09aa5264so7252452f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rRkowtHk
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb85e07aadso153527285e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:15:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181349; x=1796786149; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181352; x=1796786152; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=At7tvDXmVNHT4nQtwfNy7uub+yeJ6UWkCburROXmDtc=;
-        b=quU7FOZvwUf/VvPogIssWxxjUDW0H+65X+0AscK9/RbxbQrlvpE3AyirPSaJi73A7f
-         1khZACbkbjB41AdniGry5606YLojs2v19x0A+6tXJIwz/hJ+g9Em/x2y2Be3FXDTIDnM
-         8xCJsKeLt0ECVbD74pq9g5P1C9MfgCCowvjLXL7ntqmo/iSkg/YId3t7CGTUSrtBsPlc
-         PY43ZqgMV0fFikpYub9eiKEskjjFRqb9KfmqZrFNpoZZ7BTV6VzTfQXD60QuyMjExPJt
-         1Cerr5hzNuY8omBoGCm7z3UcXLbzYEm8wMiabq3QG7Ayckq6k7ztH0Ihl9Sa7updZO4i
-         qKew==
+        bh=dsMOg04HCvvGHQ8TTJc5OfUZe9JCoJtmcuYMuIaaQJo=;
+        b=rRkowtHkji6yV8+GTv/AFyDKEXrXYr1AqbDuypCMHxfAtwx5bbLuUQdL5f82+TTy8/
+         JUgL81PaWEVuOPZc2A+nNXyAh0+C4z6JadTlA/KB0Xsj3Ud1pZeWg12a29mhoe0pc3eG
+         ePcdaLI+F1kt9cdHEpOkiVNrp1hnJBmbCYaHsHp+MWAQO5HerPCPhRCW693LFDxSUNtC
+         G97Bh+9zFyc867d/zI9vcFViMr8N79QS/lBa6gfWxQYheMOacDzh7tbrscJmMKjVygR2
+         eC6yxNaxtqMBDV8CkI6RtUfeQITVFGfEOGhYqTKC5cN0tymdGKHrJW8pGrdzHQZNL7E/
+         l0lQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181349; x=1796786149;
+        d=1e100.net; s=20260707; t=1796181352; x=1796786152;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=At7tvDXmVNHT4nQtwfNy7uub+yeJ6UWkCburROXmDtc=;
-        b=2YT22Hlyn95Rf87/BxfvIkqPsqlOZgqbnJn9ga0vYL5W+ihHQjhhNGw2vbC833XraY
-         8/NkFoJfd4ofMTjlhDjQFgzb7c0AupnzRS8W8qYJvXK6bfg0OQ24maQ5k0E+v7E2g+xM
-         U6ZOs21iHfc6Nm7weNqWBiMDjCNljSFeAhcMXYsAX3K4FVvj/e7zpug7XxHGhNEmU2I2
-         ofCRUX9A1b0YzyAVhInJzZfwrrn2w/0nTIs+IjZ/ITGnfWyIFelpkVWJ++fY1GvVtjpH
-         LDPsiZ8A5Sl9dTQABLtwyxFgsSYNtVUFE0p8A6sqYMBFXPcPyixmt38Mhh2YoE/u/++Z
-         BzbQ==
-X-Gm-Message-State: APuU4Z+TRmBdJn5VAsdEbp8+m5AEPbS4SEdOz9NdWVUWrLLFCFc4zncM
-	pMu9PEAhHQI4kLmQeeklgTTA2cZ8rDOpXVfp1ecafqvsy/nESIHQ3YqWTqHspVLdjmYnpWRh
-X-Gm-Gg: AZFdTZdZlj4UbQlZ5Amo0SeGo0s754hajJOnNPhsydr8TwwoTGCy2utI0tD0BkM4ogm
-	p2giKOCo7MIpF22Fty6DIPFGrTDSMhca8dYQoLh4EozJm/wd2eAV1UdWRhOCkezGK/id/IhuW0z
-	iDK+YfF7HHRPkIU2yK5H5hmYhFvBmK9EhLpgjGnvuk+H/J+lY55FoxendX32D3DQO/oqOAcCCqn
-	UOvA8JNbRVJ6rKAo/oDgVBswzaPbC6dDHjSt5GiGcJx4PJimph7XCcilLnAkXPXwFfPXa/YZk/8
-	oWLwguZY52Uc3Ig46uV9kdHzNOcZ0CGqxMqNBXeinyD/L7bsKPiF+c8ODPzYZhk+MPihijLWt4g
-	qEOj1Pbhyb1epd+nx65DZasB4rkFiSfydRdEVgTvu6x5eGyIw6k7nWBtxGpPn7vt9fEPBd/58Jp
-	FQ7ZeVuNFO5GUx+QyM/eRK6zXR46a28ak3HrkhRRl+lIPuaXLEDDOcrrVC1yT2XXG0rtnRdkLJh
-	bgef3JeuK7owL81u53D3ysMsHa55oZZhwOdPx71xtaNRuCWaJifsMZR5AeF/WvJL8i+Qo7QUOw4
-	bcePeDCDrCDUPQu4bt5H9ENcgE8p5UW2QxAYiQ==
-X-Received: by 2002:a05:6000:4812:b0:4a4:f86e:d90 with SMTP id ffacd0b85a97d-4abb5db5c7fmr69821715f8f.52.1796181349335;
-        Tue, 01 Dec 2026 19:15:49 -0800 (PST)
+        bh=dsMOg04HCvvGHQ8TTJc5OfUZe9JCoJtmcuYMuIaaQJo=;
+        b=kP++Tq0+Jb3nADGQhNXxU5+ORhFGYnd9YO0eFJRuKL9dj3HNhfDWpvbf+R3qUSOYjU
+         mqgXLTkmUqQgAYlf26f8RQBw56Lo8K0pV4bFbyVrA5VKInQvN+oWXKGX9d3v9VcCX1g4
+         dashEf4UR1+03gHzi7h4uB1suFc/nBH3OPWMjHQ2nbw/tqff151DHshoivJAA6UnBgjk
+         0thfK2+1CONSl260DhSXi0sZJAr9ITNoj+Z9dltwOinpWnqY3DwiUlnmuTtRB3khdz3m
+         43pfHeKMOw9GxW5+7TX+78Q6XQQAUTMvLoTmYXUeztSFtKjjOWgMjdYSFtuvW2egVWiO
+         ZovQ==
+X-Gm-Message-State: APuU4Z+e5HhlgYISKNwaOIzVYSpkYUnfCveZOMN2lhyr/sVUoR5ySc6h
+	IsnPzHi7UVopBbnpIBh7ZyyZNMJ15KDFqa+e/HWlrNMoKFDpUfa7sIgwY8zYax/gDeaXtW1j
+X-Gm-Gg: AZFdTZdIk7Z4rwcMlnBzk5rWGvOacYXdTMQbnSi62OBVHGH5fldXjtFi727sF31T2iX
+	xoYXn41RiClRo+KbZfGHEgEljHNaj0l42uhFlx6Ge0Mbik+7UerndJ3gwU5eiPxcvS4K6lWB/ih
+	qX22kIgZS8rExZY6sn4BMiZbIbrY9lEoR89xh8+B39CeV3XQLebFAnb3eQ/pUD8xJ/2xHB4NSoY
+	oBrps/8VegJk63WFK8Zyk3uGlBPzn9jGuFG1JMiFwal7S5mp4jY/OrL3XpIld1Eciee6QImLxOK
+	SCj/CMvuDlLOKYXDIIPpme1DjeCOwR2NbqRMmMjh1pTWKVGlhcoVtYG/ZpFSYu4XDweHvG9M5UO
+	/NRJKjGxoeB4xgKzbxDZcd+5/NW8wIhlUndoiqtMXKYv04GpAe6RcJqnrqtui1BA6twwgB3e5Rf
+	fg/VKLB4Df6gZTLKeFuWfuu2WHbTE1GLEzPyDmEQLFdrt9FcpvSDQ22oMV3BDdLQP7JXXF/ZaE9
+	yIekpOAkVC1kQ2zMWSLfXRSKOpPjlvrotD7xCPVUHE7rZ9TbLBxYorHd/dT8d4HndtuZbOXXROi
+	6pv5jDHrsRmEIvVy1egfIg5cZ+2iKX43Eh9SGA==
+X-Received: by 2002:a05:600c:8b83:b0:4a3:59c9:a747 with SMTP id 5b1f17b1804b1-4bb8880642cmr733921005e9.17.1796181352425;
+        Tue, 01 Dec 2026 19:15:52 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.46
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab65cb4341sm73334766f8f.4.2026.12.01.19.15.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:15:48 -0800 (PST)
+        Tue, 01 Dec 2026 19:15:51 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Eric Curtin <eric.curtin@docker.com>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>,
-	ntfs@lists.linux.dev
-Subject: [RFC PATCH v2 05/22] ntfs: Use PAGE_SIZE_MIN in NTFS_WOF_MAX_PAGES
-Date: Wed,  2 Dec 2026 03:15:08 +0000
-Message-ID: <20261202031533.1665444-6-ericcurtin17@gmail.com>
+	Ryusuke Konishi <konishi.ryusuke@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	linux-nilfs@vger.kernel.org
+Subject: [RFC PATCH v2 06/22] nilfs2: Test PAGE_SIZE at run time in the rec_len conversions
+Date: Wed,  2 Dec 2026 03:15:09 +0000
+Message-ID: <20261202031533.1665444-7-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031533.1665444-1-ericcurtin17@gmail.com>
 References: <20261202031533.1665444-1-ericcurtin17@gmail.com>
@@ -103,28 +103,48 @@ Content-Transfer-Encoding: 8bit
 From: Eric Curtin <eric.curtin@docker.com>
 
 With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-constant, but NTFS_WOF_MAX_PAGES sizes the folios[] and pages[] arrays.
+constant, so it cannot be used in #if.
 
-Compute NTFS_WOF_MAX_PAGES with PAGE_SIZE_MIN, since the smallest page
-size needs the most pages to hold a compression unit.
+Replace the #if (PAGE_SIZE >= 65536) blocks in nilfs_rec_len_from_disk()
+and nilfs_rec_len_to_disk() with ordinary C conditions. The compiler
+still removes the dead code when PAGE_SIZE is constant.
 
 No functional change for compile-time page sizes.
 
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- fs/ntfs/wof.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/nilfs2/dir.c | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-diff --git a/fs/ntfs/wof.c b/fs/ntfs/wof.c
-index 294dbe5d711f..708a0b71895d 100644
---- a/fs/ntfs/wof.c
-+++ b/fs/ntfs/wof.c
-@@ -33,7 +33,7 @@ static const __le16 WOF_NAME[] = {
+diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
+index 7686ca9228fc..afc05387f946 100644
+--- a/fs/nilfs2/dir.c
++++ b/fs/nilfs2/dir.c
+@@ -38,21 +38,19 @@ static inline unsigned int nilfs_rec_len_from_disk(__le16 dlen)
+ {
+ 	unsigned int len = le16_to_cpu(dlen);
  
- #define NTFS_WOF_MAX_COMP_UNIT (1U << 15)
- #define NTFS_WOF_MAX_PAGES \
--	DIV_ROUND_UP(NTFS_WOF_MAX_COMP_UNIT + PAGE_SIZE - 1, PAGE_SIZE)
-+	DIV_ROUND_UP(NTFS_WOF_MAX_COMP_UNIT + PAGE_SIZE_MIN - 1, PAGE_SIZE_MIN)
+-#if (PAGE_SIZE >= 65536)
+-	if (len == NILFS_MAX_REC_LEN)
++	if (PAGE_SIZE >= 65536 && len == NILFS_MAX_REC_LEN)
+ 		return 1 << 16;
+-#endif
+ 	return len;
+ }
  
- struct ntfs_wof_workspace {
- 	struct mutex *lock;
+ static inline __le16 nilfs_rec_len_to_disk(unsigned int len)
+ {
+-#if (PAGE_SIZE >= 65536)
+-	if (len == (1 << 16))
+-		return cpu_to_le16(NILFS_MAX_REC_LEN);
++	if (PAGE_SIZE >= 65536) {
++		if (len == (1 << 16))
++			return cpu_to_le16(NILFS_MAX_REC_LEN);
+ 
+-	BUG_ON(len > (1 << 16));
+-#endif
++		BUG_ON(len > (1 << 16));
++	}
+ 	return cpu_to_le16(len);
+ }
+ 
