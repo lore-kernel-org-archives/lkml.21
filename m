@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796232548;
-	b=UvxBpr0aSwayhkG/SzoRINhpRZFYOwhbKNqr2KdzMQobsCyS9pGUMMzZMynu1X1ZB6YG
-	 zG5eosnHHnCA/HGnkwP9SO4j+ABhTnzZBdxRhHARKMACW8J0b/hJ95gcNZ2QMgTLoyKW5
-	 TzasGOCC5D/zKmXXk7QmI89PvtSge4JAxfK+DYPYahGU/8L5BX7GoiJkQrUHyO+ynl3iy
-	 eLGC2pF2il1pO9GZsbeEPyvzbo+1Wd2t35NNetQy4Ok9d4YvWwCwPjhBIJ7EfPUj8Q8RE
-	 X0/vgcxhCbnzMoNgzetbHNdfvR96LKSlKHbzbn6SG1fXt8+YtbSBeb+sg3ZCabKQ+Tg==
+	b=hvmHHue9QuzxbvP8X5filQ9MEBg6eps1/4cxDe/UnaqVYZYdNYB6B2J5O6+txLqx8yNL
+	 OIRTAt6oNVWjdvKQRqWm4E12WhA5G1eA+gH4cFza2fkCc7CDyuCUcxHA2TcK4Rz4qDmcB
+	 enjWVh1GiVonWohscSKbJ4MbBLvLaYQqC7yhy+I/dQ5wucPeNgyIwW0tOOsQjOi2adS46
+	 bd+k6Sai5lPtQIRovFIqJKQL80vDj0oAiUKSmzQRZfkswQSjnUqEnqGouxSuis70Eecoi
+	 nwZZmt56+nOlvd2zwnpF1YU4EWXvQbT1tceI3DYA7koY3PDNUEot2/ee1sADFrIfk4Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796232548;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mfYD05fmwGBPG5inWLr9lgGGGWcCZk4GV9ECpl4k2uY=;
-	b=UpM/bjj++7rSy1TzDG+qShC8QoZ70aqg5oC44KKomRAKlG4Go9XoT8Fx0/KXMkZr7VX9
-	 dGfFJAblD8NnQ7bmnQRD96PWcQgEHgU2BNm98gDDrHk7dBp0yom7a9LaqHRsuS96dmGmK
-	 dFmREofhQj6Tkne6tWCFVvgtqX+BKMPR3CVAaj2y9b3SHhHmP4hSPHiaeEWQuRTGlj7Qz
-	 cWWid/niMtAZ4lWwcyLmVz4Ui0R3jnGxE/ZgGFWMmq1J0QvTQHrI2iEjxaBb/Ih8Bvs3a
-	 VeSDdfAnMsq0aGhTq/zGkACqYRtv9/c0dQSMUbs6ddlDBJTXHkZluqmhYlMNuGgdfBQ==
+	bh=tVNJOytWifN6I1+y0Luo515A/FqN5Ih9GKjanGVd58c=;
+	b=RsvNMZEMwb63bbttpb30yWqO+oq7+eX0qFQBzZP9tFxriMkJiLp6u9M6T5N+N7Yf0vzW
+	 OA7W5h7Sf0vOdN6ltErQJTB+2O9Yy2zzj2TVZwrh5JyyFMvoIg41HAKjDvzjuffDGGRM6
+	 9qLOLw/XG/8e1jZj0Y/gs7sY7vOcJU5AmUAq+lNROvbjkntBnSnVnBt+KK+rF2LkSlgnD
+	 bRO2oqY33pvgk73o8ovxNq+agyqX79phDBj92sdMvrDt9AVpRHNKzl6lNWvkAmxpedMLH
+	 l3soGe+EJb2mJCXvEg7DE8Djj0c6Nn1Lx4/1maI4Sz81dotz4NoGiLSo/lr42EERJ+A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2raeT5m;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLPrbuBd;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7049860A260D;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EBA8606A6B9;
 	Wed,  2 Dec 2026 17:29:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2raeT5m
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hLPrbuBd
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
 	t=1796232548;
-	b=WavokznSNpQ4dvoK8GelDWMf5C+3GgqqxGD7rgW2tSZJYNNdHruMULzg3HQHx9I3qPsv
-	 kry/4OX8VttXb6UH4zTMQeTrqX7S/cbqIqld09dUBCjfocE/b2sbUPZJJr7JZAdQZICHF
-	 X5yKlbHdn9jeJM+CSSJv6CGwHyvxmEfIm8uqo3JNy1cr0OKX3rc/k1Cn9+biW0+Uc9fDl
-	 0uCF/aMZeXAjde4EKKlh1xPF4Q82EDQ4MDrW/x1/QKsG+YfkES1P4IqIruCRlY0tWtBIz
-	 nt5P+KRNIhWX7nDJn+iikdr3S5McJhQKYpkpsKokV3GiujEHjJsBqnSj1rRntBnu/Lw==
+	b=y9WFUkb8brlDQ/BFwlfhpdJTbj4EkjR4I55Y9tNBGlp3KrZyamWj9qVk/DalFDNbeA1c
+	 nMzgVCj1EtzxqGPWiYL0xuW8d0N5b9WR6nzy0pldBl+tMXuQtz/d28AiY65MyqRbcaTCK
+	 9+ri30rMqNEgwUJ6646RpB1u9Do3f7MxesBGMoLtQN0lH9X/O16gDqOfoTOLeqaPsEpoJ
+	 WUCYDgq7Op3TN0KQW/wFMQ9jlmC+vStwgeIPSgtTiHrYh9TaJ2BizXNJhMWBvwt42W82o
+	 m2kfeDcNOOJHryu53pBqxmcOfREVRX+bkPQd5CHxySGDlA41mtH24y3XE+ATPLP431w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
 	c=relaxed/relaxed; t=1796232548;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=mfYD05fmwGBPG5inWLr9lgGGGWcCZk4GV9ECpl4k2uY=;
-	b=URPOxE++sRTQMXaX5jA8fQiU0Edl5NvPXPCKViFtB2D4dlT9/gT45984CSGSP5J7RLtp
-	 aFy8VrnsEH8tvxRDFcWm6EJFgTls2eIyFdzDgk/ShPQmy/kU0/87IUHoBFsaztrXmhYA0
-	 FGJJ0f7xUolRJmSsPeoSrI8bm+pYPeXcbudt2/ciuGG7J76lOy9iohpMAIzrQ2cxtj6bo
-	 dU29riP1XiZlMGElWQebN8vkuX0Hap3Cz7HqtfkwBcgCeG0URIJtcGp00z0lVc4D8JEph
-	 X6AOx4d4UdhMLhfQz6niOjOaGhFifHlJI5W/9B7CJqKXo4q2xi1XHl78hPkYrv+bUSg==
+	bh=tVNJOytWifN6I1+y0Luo515A/FqN5Ih9GKjanGVd58c=;
+	b=cQ7PZYRxvFWvIYATN5AxuMogmVXOFkpGbZTzyfO8a91SBG40kFpO1BoE9s3eAFQ19oMk
+	 F01ZsBctNBKhALkqVyfB602iCR+r3i0h69rwSeNovF69JPxoDy9qh7kA2IdORF/PF+d55
+	 /JOoBkowcb2ccAc+fW3os5ydqYfWgSsVlPfLxyFVXdBoPlEtot6VQuhEH4265nezu5CJh
+	 84+eCO0GH80/yCDqkLYbnFV/zjSq/+OzDLCVgDPkrzmUN/juPFlDDlX4Cifv8a21ukJDA
+	 nMC2bxICmoOcO8U3Ebd4Vq7yDiC89JmQOBKDKLuoSQBCVBVYpnzamgWwfRyCXuuJj1Q==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id EF0821F00937;
+	by smtp.kernel.org (Postfix) with ESMTPS id 257351F00933;
 	Wed,  2 Dec 2026 17:29:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
 	s=k20260515; t=1796232548;
-	bh=mfYD05fmwGBPG5inWLr9lgGGGWcCZk4GV9ECpl4k2uY=;
+	bh=tVNJOytWifN6I1+y0Luo515A/FqN5Ih9GKjanGVd58c=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=h2raeT5mEiDU/HIgQpK6rGPJNSPvTGfP0kcY2x1G/FuxMmLVGaNtRVJ2mLH7zOBz3
-	 N3DMaQB2Z1ollB9e0FxHUWs51r7WAcuMvHtjHUaIVQlJn/2Zk+ni03ZkLev6rStXe3
-	 Nf09r6upTHOiOjDvSkMgUUWOcOpGOgGCjdZCSq2hYF68hPKoVyQxjrnM59r7ddI+23
-	 ZVaA45NRmaerd2zuMyqP65+MTTCRZBkmH/jQRrqi0cEEkKWjA8jR+bQKeAVBwXGSRt
-	 YNUJUxmrFjYXrB7TFLiAO72O5RLUNn7RcKiMYv7jyqfY43gQ9QjDqYQQwk28aR7M7o
-	 5oE6vN/cctUqg==
+	b=hLPrbuBdSeBf9fqzwz+N+u0V+UbcEdkf0bIiyEIG4a7DyBAMhQ0tErRpZ9AkYWBFX
+	 q5SV+UFk9xnDoKLYvNVjht/tLsZ7NWtIGpiZGcwpp+/VuTvAMzlwyFGgVr8ATtZG5l
+	 JtKui0rnPV6uXCJHcI8lUMplZrdccLwHtYn/12+4DD2zqQ8Nw/cA6hULY/F60w7008
+	 fR4cZaQWkQUYRXNPSVfojP2r5O2FfyWImm5hRD1ycvA3fm3btjJytQi2IU5YPe0l1/
+	 3gIgxhN9FH4LLeM11rfaID9P91mm3LgOrFbjF00kaQp27npcLeDNi6XAm4+otIKW0C
+	 hqlamfpLTY2NQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 05B2D4F576;
-	Wed,  2 Dec 2026 17:29:00 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id A9BEE4F56F;
+	Wed,  2 Dec 2026 17:28:59 +0000 (UTC)
 From: Dave Marquardt via B4 Relay <devnull+davemarq.linux.ibm.com@kernel.org>
-Date: Wed, 02 Dec 2026 11:29:04 -0600
-Subject: [PATCH v21 10/13] scsi: ibmvfc: add interrupt routine for
- asynchronous sub CRQ
+Date: Wed, 02 Dec 2026 11:29:02 -0600
+Subject: [PATCH v21 08/13] scsi: ibmvfc: add FPIN extended flag and async
+ sub-CRQ queue handle
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261202-ibmvfc-fpin-support-v21-10-f678de2c7bb4@linux.ibm.com>
+Message-Id: <20261202-ibmvfc-fpin-support-v21-8-f678de2c7bb4@linux.ibm.com>
 References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
 In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
 To: Madhavan Srinivasan <maddy@linux.ibm.com>, 
@@ -97,11 +97,11 @@ To: Madhavan Srinivasan <maddy@linux.ibm.com>,
 Cc: linux-scsi@vger.kernel.org, linuxppc-dev@lists.ozlabs.org, 
  linux-kernel@vger.kernel.org, Dave Marquardt <davemarq@linux.ibm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=5369;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796232537; l=1878;
  i=davemarq@linux.ibm.com; s=20260216; h=from:subject:message-id;
- bh=sGREPEBxvlOz1vxADAwMjJHJageFaZvLQ4wWJACi/l0=;
- b=2q7f8CWR6ly3sL6U096PyruSl+0wdwdk4El1MA/TRKfyIBXs1NMsdGcaBlAvq3SVASmT6fm6C
- pm7qeBgkvccD+9D02Yt/YU58IFJk86jMkh574q5NOifhBzIYJm/eBcb
+ bh=ExqixlvvA86lyXEcBnXxlhcM+a5JReZNm1VDambrNMU=;
+ b=xwxPmjSxjRqhkuTMgmHGbqwti6dlXGUTtdhP9r/TwA1i7g1aEI456NT8vNqkDr//kd5bFdtx2
+ k9TtgNfK4VGALK1uGlKTn3x4qy5BZKMzNvEluF3Q4zeRQ2XGAkiLJ6m
 X-Developer-Key: i=davemarq@linux.ibm.com; a=ed25519;
  pk=vy0/nfobrje6EqZxuyw6a3ZstytG8WK2vf5Y3xtGrEg=
 X-Endpoint-Received: by B4 Relay for davemarq@linux.ibm.com/20260216 with
@@ -112,153 +112,60 @@ Content-Transfer-Encoding: 7bit
 
 From: Dave Marquardt <davemarq@linux.ibm.com>
 
-Add ibmvfc_interrupt_async_subq(), an IRQ handler dedicated to
-asynchronous sub-CRQ events from the adapter. The handler disables
-the sub-CRQ IRQ and then calls ibmvfc_drain_async_subq() to consume
-all pending entries before re-enabling interrupts.
+Add IBMVFC_ASYNC_IS_FPIN_EXT flag bit (0x02) to ibmvfc_async_sub_crq.flags
+to distinguish extended FPIN events from standard ones.
 
-Add ibmvfc_next_async_scrq() to traverse the async sub-CRQ ring
-directly via msgs.async_scrq[], returning a typed
-struct ibmvfc_async_sub_crq * without the cast that would be needed
-when going through ibmvfc_next_scrq().
+Add async_scrqs field of type ibmvfc_channels to ibmvfc_host to hold the
+channel set for the asynchronous sub-CRQ, alongside the existing scsi_scrqs
+and nvme_scrqs channels. This uses the same ibmvfc_channels infrastructure
+as the SCSI and NVMe channel queues.
 
-ibmvfc_drain_async_subq() separates ring drain from event dispatch.
-With host_lock and q_lock both held, it loops over available entries
-via ibmvfc_next_async_scrq() and passes each one to
-ibmvfc_queue_async_subq_entry(). That helper allocates a
-struct ibmvfc_async_drain_entry node with kzalloc_obj(..., GFP_ATOMIC),
-copies the event into it, and appends it to a local doneq list.
-The node is zero-allocated because struct ibmvfc_async_crq_event is a
-union and the copied sub-CRQ is smaller than the main CRQ member; the
-remaining bytes are later copied wholesale into the FPIN work item. The
-valid bit is cleared and a write barrier issued regardless of whether
-the allocation succeeded. If the GFP_ATOMIC allocation fails, a
-ratelimited error is logged and that event is dropped; it is not
-retried. After draining the inner loop, both locks
-are still held while the sub-CRQ IRQ is re-enabled and one final
-ring check is performed to close the race between the last drain and
-IRQ re-enable; any newly arrived entry is collected the same way. Only
-after both locks are released does ibmvfc_drain_async_subq() walk doneq,
-re-taking host_lock around each ibmvfc_handle_async() call before
-freeing the node.
+Add IBMVFC_ASYNC_SUB_CRQ_FMT to enum ibmvfc_msg_fmt and a corresponding
+async_scrq pointer to union ibmvfc_msgs to support the new async sub-CRQ
+message format.
 
 Signed-off-by: Dave Marquardt <davemarq@linux.ibm.com>
 Signed-off-by: Tyrel Datwyler <tyreld@linux.ibm.com>
 ---
- drivers/scsi/ibmvscsi/ibmvfc-core.c | 100 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
+ drivers/scsi/ibmvscsi/ibmvfc.h | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/drivers/scsi/ibmvscsi/ibmvfc-core.c b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-index 761d4b1638fc..50c225b22b8b 100644
---- a/drivers/scsi/ibmvscsi/ibmvfc-core.c
-+++ b/drivers/scsi/ibmvscsi/ibmvfc-core.c
-@@ -4461,6 +4461,106 @@ static struct ibmvfc_crq *ibmvfc_next_scrq(struct ibmvfc_queue *scrq)
- 	return crq;
- }
+diff --git a/drivers/scsi/ibmvscsi/ibmvfc.h b/drivers/scsi/ibmvscsi/ibmvfc.h
+index 3fffd2db8ef5..2ecd60138d58 100644
+--- a/drivers/scsi/ibmvscsi/ibmvfc.h
++++ b/drivers/scsi/ibmvscsi/ibmvfc.h
+@@ -773,6 +773,7 @@ struct ibmvfc_async_sub_crq {
+ 	volatile u8 valid;
+ 	u8 flags;
+ #define IBMVFC_ASYNC_ID_IS_ASSOC_ID	0x01
++#define IBMVFC_ASYNC_IS_FPIN_EXT	0x02
+ 	u8 link_state;
+ 	u8 fpin_status;
+ 	__be16 event;
+@@ -893,6 +894,7 @@ enum ibmvfc_msg_fmt {
+ 	IBMVFC_CRQ_FMT = 0,
+ 	IBMVFC_ASYNC_FMT,
+ 	IBMVFC_SUB_CRQ_FMT,
++	IBMVFC_ASYNC_SUB_CRQ_FMT,
+ };
  
-+static struct ibmvfc_async_sub_crq *ibmvfc_next_async_scrq(struct ibmvfc_queue *scrq)
-+{
-+	struct ibmvfc_async_sub_crq *crq;
-+
-+	crq = &scrq->msgs.async_scrq[scrq->cur];
-+	if (crq->valid & 0x80) {
-+		if (++scrq->cur == scrq->size)
-+			scrq->cur = 0;
-+		rmb();
-+	} else
-+		crq = NULL;
-+
-+	return crq;
-+}
-+
-+struct ibmvfc_async_drain_entry {
-+	struct ibmvfc_async_crq_event event;
-+	struct list_head list;
-+};
-+
-+/**
-+ * ibmvfc_queue_async_subq_entry - Copy an async sub-CRQ entry to a deferred list
-+ * @vhost:	ibmvfc host struct
-+ * @crq:	async sub-CRQ entry to consume
-+ * @doneq:	list on which to queue the copied event for later dispatch
-+ *
-+ * Copies @crq into a newly allocated ibmvfc_async_drain_entry and appends it
-+ * to @doneq. If the allocation fails, a ratelimited error is logged and the
-+ * event is dropped. In either case the entry is returned to the adapter by
-+ * clearing its valid bit.
-+ **/
-+static void ibmvfc_queue_async_subq_entry(struct ibmvfc_host *vhost,
-+					  struct ibmvfc_async_sub_crq *crq,
-+					  struct list_head *doneq)
-+{
-+	struct ibmvfc_async_drain_entry *entry;
-+
-+	entry = kzalloc_obj(*entry, GFP_ATOMIC);
-+	if (entry) {
-+		entry->event.type = IBMVFC_ASYNC_CRQ_SUB;
-+		entry->event.subq = *crq;
-+		list_add_tail(&entry->list, doneq);
-+	} else
-+		dev_err_ratelimited(vhost->dev,
-+				    "Couldn't allocate async drain entry\n");
-+	crq->valid = 0;
-+	wmb();	/* complete write */
-+}
-+
-+static void ibmvfc_drain_async_subq(struct ibmvfc_queue *scrq)
-+{
-+	struct ibmvfc_host *vhost = scrq->vhost;
-+	struct ibmvfc_async_drain_entry *entry, *temp;
-+	struct ibmvfc_async_sub_crq *crq;
-+	LIST_HEAD(doneq);
-+	unsigned long flags;
-+	int done = 0;
-+
-+	spin_lock_irqsave(&vhost->host->host_lock, flags);
-+	spin_lock(scrq->q_lock);
-+	while (!done) {
-+		while ((crq = ibmvfc_next_async_scrq(scrq)) != NULL)
-+			ibmvfc_queue_async_subq_entry(vhost, crq, &doneq);
-+
-+		ibmvfc_toggle_scrq_irq(scrq, 1);
-+		crq = ibmvfc_next_async_scrq(scrq);
-+		if (crq != NULL) {
-+			ibmvfc_toggle_scrq_irq(scrq, 0);
-+			ibmvfc_queue_async_subq_entry(vhost, crq, &doneq);
-+		} else
-+			done = 1;
-+	}
-+	spin_unlock(scrq->q_lock);
-+	spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-+
-+	list_for_each_entry_safe(entry, temp, &doneq, list) {
-+		list_del(&entry->list);
-+		spin_lock_irqsave(&vhost->host->host_lock, flags);
-+		ibmvfc_handle_async(&entry->event, vhost);
-+		spin_unlock_irqrestore(&vhost->host->host_lock, flags);
-+		kfree(entry);
-+	}
-+}
-+
-+/**
-+ * ibmvfc_interrupt_async_subq - Handle an async event from the adapter
-+ * @irq:           interrupt request
-+ * @scrq_instance: async subq
-+ *
-+ **/
-+static irqreturn_t __maybe_unused ibmvfc_interrupt_async_subq(int irq, void *scrq_instance)
-+{
-+	struct ibmvfc_queue *scrq = (struct ibmvfc_queue *)scrq_instance;
-+
-+	ibmvfc_toggle_scrq_irq(scrq, 0);
-+	ibmvfc_drain_async_subq(scrq);
-+
-+	return IRQ_HANDLED;
-+}
-+
- static void ibmvfc_drain_sub_crq(struct ibmvfc_queue *scrq)
- {
+ union ibmvfc_msgs {
+@@ -900,6 +902,7 @@ union ibmvfc_msgs {
  	struct ibmvfc_crq *crq;
+ 	struct ibmvfc_async_crq *async;
+ 	struct ibmvfc_sub_crq *scrq;
++	struct ibmvfc_async_sub_crq *async_scrq;
+ };
+ 
+ struct ibmvfc_queue {
+@@ -992,6 +995,7 @@ struct ibmvfc_host {
+ 	struct ibmvfc_queue async_crq;
+ 	struct ibmvfc_channels scsi_scrqs;
+ 	struct ibmvfc_channels nvme_scrqs;
++	struct ibmvfc_channels async_scrqs;
+ 	struct ibmvfc_npiv_login login_info;
+ 	union ibmvfc_npiv_login_data *login_buf;
+ 	dma_addr_t login_buf_dma;
 
 -- 
 2.56.1
