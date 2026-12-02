@@ -1,70 +1,72 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229483;
-	b=zmr1nL3vyDTqSCwIpKwEA9qmLlXFK0qV+xRKQpv7f4vM56a5QHulNmATti37sXuZrMfs
-	 ev7GekPqSC5q/HTVL3rf4YzGxuYf6cVfxwQVwu6f/KPtn/dmsHxQzHzt+pIwraJIFtP03
-	 Lr1nKObCb6r7jyFNM6z25uTO+cJ0Xn5bmHBwD10gjgQqQUQfOebUMff84cZ3NLm0TZbpn
-	 ygzm3h5JcoxAJwDdG+11ZUkZN6Ds4jArGWdNw3e8p3ynX98yYoTTGx686QoNwPfZ1nVVY
-	 miVb8/WZuVSKCuYslfb41L6UwELfHARpi934WzO1DsRwkUcUTKFtHdvFPJbSPipt+uA==
+	t=1796229479;
+	b=CCd9k+wj29YwaH3eHOyKXafsbSoQe2qDhlIA/DUe2/PKIGBJBikR5pwnHkz1HqeWdXXo
+	 O/CDQav0JbmghYoKiPcXAWyNA6XLeEpXI9u82aMpuccozF9AZLFyXeF0tdyTMsm3yM4gS
+	 /muzix1FTCnAEaF19YgCJFPXVaELj6E0sZIbjR479b3a1nBT+iTEFH/F6oSsB7qNjRCZJ
+	 cYdbQu1gMouTfKGKJoX4f3mK3jHqRLdJG5Cg+3l7cGgOcV+ct3Q6/wW9fdp1Zu0ZzFtfM
+	 YBBUCEbtrByvyKkwS29XS92DWPNnUbVYueVy2ifhzx8Aab8+mJ5HBibVr1wVo6UlVPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229483;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229479;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=/yq3wbG3GoBVsJqXtmQg1wdjYLC0yumPDLgLjS+Fz6s=;
-	b=URaVCfq+QpBwtV2ojGOUz+8U0bVQXFqZYOx7Y8Nz38BlMdyV1isRRJw946nW/rcQghgz
-	 wSQJyjW378+KFvduWuI5axIGWeWc6hzkYCgjFrSgzHghsiwu0a18b1+8EzAZrYcmSCwS2
-	 WJfm1fOquXqvgNtS5ZZyAS1rKyPczWkr5rkomMuyAyVeDbmhB0ziqzo18rBAOoFY+kD6v
-	 qchYcd5xrlJ832GXUy4T8VHhiPz2st8K2Pl63fcr/XE/gMV266D/b60vNrp6P3lCQ8XDw
-	 Po4epPL5T5bG45h2G400/2CYo2LIJWn03BzSIeVO14hTFTtaYI5LrcXc7J7Y33H9xuA==
+	bh=jM1LDGbNOHW90ReDtwdDZeZzH5i3D6BEA7Dr/VvlL2A=;
+	b=A4rXDbBKcO2Y/Nh959OXInRSfFEBb0MK2LKMOp/yTp6Ujs5Yx1GyKDl2KV8icpyY/66+
+	 g+GguUnqY5JLZy71qLWdjPBaP51unjifZugJy2yDuP0RDP8cmCVdcwKnu7Vb07k0siWDw
+	 d0DQH0idUssY1Nv2HmH4WDQFzkBeA+Nqy0G8yWgQPnJYufie4TM4fdUA3YedOnh/+M82t
+	 OQ/+/rAJO7i6Q5BOzUfbDeb0aoIqrycfS40Sgt+TBTfaa5Q/bsCC9eZXRlXxwiw6+Ig7L
+	 PpmGe+UA6AUf4ggqzzLLOmhGj3soGVIp+PUpxbSFWI0hjVJ5WR7aKhoMr/9t4vySD1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aCq0tjQJ;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d1aXaVNN;
 	arc=none smtp.remote-ip=192.198.163.16
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C527606A331
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:38:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C527606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E039B606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E039B606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aCq0tjQJ
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=d1aXaVNN
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796229482; x=1827765482;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=/yq3wbG3GoBVsJqXtmQg1wdjYLC0yumPDLgLjS+Fz6s=;
-  b=aCq0tjQJnEPVPS6KiE9IaCzyw4vXJHpvbOh46l/L6ZaYdD5Lzj3PECTN
-   RD+fJPJvm39D7IH9bNYM7Tv2K7Y4Metl+glJ/8SuqvORsGmWvm2HpWBfy
-   chXT3ftJpUJva5/ywlQRYLzcVZLU1hNFZOi9xpB7lyOnYuFHitPuB5ocA
-   1VGt6EAZSPPDrFSHzxeKnPIRO5dt2hu8bf/rkmAO46Q0O6MoXLXBAMhyR
-   nh+JRHvJ4ioBCkTAE2vChVpuju5owNvXuaAtKgar249NSrgy9ln5iBAkX
-   EeZon0YQqEJmePeouC+Sat13KcrqxK8gfDlrMQojUYB5JpcnLpm14YeVI
-   g==;
-X-CSE-ConnectionGUID: hEgojK4STN+tMv9lLhPKFA==
-X-CSE-MsgGUID: crX+gxK8QcaudxTUZF5fTw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5166171"
+  t=1796229478; x=1827765478;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=jM1LDGbNOHW90ReDtwdDZeZzH5i3D6BEA7Dr/VvlL2A=;
+  b=d1aXaVNNbbEbl/cOOkfc3vvCHFSj2kFmGGxXslJ3+A7Jc5Fcu38I51SM
+   v1TiiU92JOKYMO4o8TGNPYnRMI+CofRPCTRLa3FRLlPCmOEE/3tW5ytUH
+   LytY9AFUxcKBm0Z3rOxmsFwFWa8CCrV7vIJzG37IornwMglDqGMf5oQmj
+   uwfXl1m5fuxOJmk7dVyp1EvSR/lhUHD4+EPBiquRIIlm5O7bScw1F7dm/
+   sg4/X9dV9rJD5GnnD7R6m+Yx+jrAAHBoGlbbpBkFfAujg33VLyMNPoHji
+   OedbJdXVmeCCuPmrKl1vZJgfggxL1fqNlCBZePQqbF0iHNZQh/1Y0CNKU
+   Q==;
+X-CSE-ConnectionGUID: EzNxlF1FRsuTABs0njzIeg==
+X-CSE-MsgGUID: MyWWuwJRTsODeflBIrMnwQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5166162"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5166171"
+   d="scan'208";a="5166162"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:38:02 -0800
-X-CSE-ConnectionGUID: MR5IZWuBTkWoOfuGK1A1vg==
-X-CSE-MsgGUID: UzXPUbQxRT6GupDneDh6Uw==
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:37:58 -0800
+X-CSE-ConnectionGUID: cyE9Dbk5QGOgCyDYk0TpIw==
+X-CSE-MsgGUID: jdqfZlNPTX6UpS4lszdvKA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13591990"
+   d="scan'208";a="13591972"
 Received: from sannilnx-dsk.jer.intel.com (HELO [127.0.1.1]) ([10.12.231.107])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:38:00 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 08:37:56 -0800
 From: Alexander Usyskin <alexander.usyskin@intel.com>
-Date: Wed, 02 Dec 2026 18:37:40 +0200
-Subject: [PATCH char-misc-next v4 2/4] issei: add runtime PM support
+Subject: [PATCH char-misc-next v4 0/4] issei: runtime power management, dma
+ and in-kernel interface
+Date: Wed, 02 Dec 2026 18:37:38 +0200
+Message-Id: <20261202-issei_pm_and_itf-v4-0-70cc0f4613f5@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,452 +78,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-issei_pm_and_itf-v4-2-70cc0f4613f5@intel.com>
-References: <20261202-issei_pm_and_itf-v4-0-70cc0f4613f5@intel.com>
-In-Reply-To: <20261202-issei_pm_and_itf-v4-0-70cc0f4613f5@intel.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XNwQrCMAwG4FeRnq20addNT76HyCht6gKuk3YMR
+ fbu1l0Umbn95M+XJ8uYCDM7bJ4s4USZhliC3m6Y62y8ICdfMgMBRgpZccoZqb31rY2+pTFwL/d
+ SOl8rdIKVs1vCQPeFPL2NxHvKjke8j+xc9h3lcUiP5eMkl9Z/fJJc8AYkgGpsVVt9pDjideeGf
+ sEm+AaaFQAKUFtR6wpQGWF+AfUByqwAqgA66GC8AROC+gbmeX4B6DqYlUIBAAA=
+X-Change-ID: 20261015-issei_pm_and_itf-d1911cd73ec0
 To: Arnd Bergmann <arnd@arndb.de>, 
  Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 Cc: linux-kernel@vger.kernel.org, Menachem Adin <menachem.adin@intel.com>, 
  Andrzej Kacprowski <andrzej.kacprowski@linux.intel.com>, 
  Karol Wachowski <karol.wachowski@linux.intel.com>, 
- Alexander Usyskin <alexander.usyskin@intel.com>
+ Alexander Usyskin <alexander.usyskin@intel.com>, 
+ Reuven Abliyev <reuvenab@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796229475; l=13200;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796229475; l=1961;
  i=alexander.usyskin@intel.com; s=20260315; h=from:subject:message-id;
- bh=TQStJztIlxITCKozBj+ZXDy6Ikb64Hx7FuidCncIDoU=;
- b=YAWfq3I8J1+dEoj+oEgAGis861p+xsjJM0A5zUL9RwSU6aYa4mXySPEUSWuYb88Ko5G19uyF5
- EXjlloBfT5vAdzVCauSyVPjsAOF2RAajNS4Nm3XxgVKF7F12xfpJhSe
+ bh=coLMJwahM4O3gfDfI1MXnZ6bUUzsJblB1zG9Jfn8O2k=;
+ b=9D3XG7OHYyAK8eT8KG9lSlYOgCEod2WSOxrQgu6s97XcgJY06zWvJ/F7pX7ewTC4xrAUIE8Ud
+ FFkvp5U5PxvDbDYjIYwGhC1cJWXbw+k7GS1p84c9wxAnWfTKy3B/SMN
 X-Developer-Key: i=alexander.usyskin@intel.com; a=ed25519;
  pk=X+qoF/nFCdDOV04IForWSxnkyoCAbUE10egZi6PSfcU=
 
-Keep ISSEI devices active only while firmware communication or reset
-processing requires hardware access.
+Pack of additions for issei driver:
 
-Acquire runtime PM references for host-client writes/reads and the
-reset flow, and release them when communication completes or an
-operation reaches autosuspend. The IRQ handler only resumes processing
-for an active device.
-
-Configure a 60-second autosuspend delay, matching the firmware response
-requirement, and prevent direct-complete optimization so that the reset
-flow can run during system suspend. Runtime PM is enabled by default
-and may subsequently be disabled through sysfs.
+1. Support for runtime power management
+2. Support for per-client DMA buffer allocation
+3. In-kernel interface that allows kernel drivers to communicate directly
+   with issei.
+4. Fix for power down flow
 
 Signed-off-by: Alexander Usyskin <alexander.usyskin@intel.com>
 ---
- drivers/misc/issei/host_client.c |   4 +
- drivers/misc/issei/hw_heci.c     |  21 +++-
- drivers/misc/issei/main.c        | 229 +++++++++++++++++++++------------------
- drivers/misc/issei/pci_heci.c    |  21 ++++
- 4 files changed, 168 insertions(+), 107 deletions(-)
+Changes in v4:
+- add misssed convert to jiffies for timeout (Andrzej)
+- rewrite commit messages to better explain changes incentive
+- Link to v3: https://lore.kernel.org/r/20261111-issei_pm_and_itf-v3-0-4f4f6d626ff3@intel.com
 
-diff --git a/drivers/misc/issei/host_client.c b/drivers/misc/issei/host_client.c
-index 8f36d1c319ec..d16b5835c619 100644
---- a/drivers/misc/issei/host_client.c
-+++ b/drivers/misc/issei/host_client.c
-@@ -7,6 +7,7 @@
- #include <linux/kobject.h>
- #include <linux/list.h>
- #include <linux/overflow.h>
-+#include <linux/pm_runtime.h>
- #include <linux/slab.h>
- #include <linux/types.h>
- #include <linux/wait.h>
-@@ -73,6 +74,7 @@ static void __issei_cl_clean_all_wbuf(struct issei_device *idev, struct issei_ho
- 		}
- 	}
- 	cl->write_in_progress = false;
-+	pm_runtime_put_autosuspend(idev->parent);
- 	/* synchronized under host client mutex */
- 	if (waitqueue_active(&cl->write_wait))
- 		wake_up_interruptible(&cl->write_wait);
-@@ -309,6 +311,7 @@ ssize_t issei_cl_write(struct issei_host_client *cl, const u8 *buf, size_t buf_s
- 	list_add_tail(&wbuf->list, &idev->write_queue);
- 	cl->write_in_progress = true;
- 	cl_dbg(idev, cl, "Write queued %zu bytes\n", buf_size);
-+	pm_runtime_get(idev->parent);
- 
- 	issei_poke_process_thread(idev);
- 
-@@ -353,6 +356,7 @@ int issei_cl_write_from_queue(struct issei_device *idev)
- 	if (ret >= 0)
- 		idev->ops->irq_write_generate(idev);
- 	cl->write_in_progress = false;
-+	pm_runtime_put_autosuspend(idev->parent);
- 	/* synchronized under host client mutex */
- 	if (waitqueue_active(&cl->write_wait))
- 		wake_up_interruptible(&cl->write_wait);
-diff --git a/drivers/misc/issei/hw_heci.c b/drivers/misc/issei/hw_heci.c
-index 501774aa95ff..1e39b285d4db 100644
---- a/drivers/misc/issei/hw_heci.c
-+++ b/drivers/misc/issei/hw_heci.c
-@@ -8,6 +8,7 @@
- #include <linux/err.h>
- #include <linux/io.h>
- #include <linux/pci.h>
-+#include <linux/pm_runtime.h>
- #include <linux/sizes.h>
- #include <linux/spinlock.h>
- #include <linux/types.h>
-@@ -501,12 +502,20 @@ irqreturn_t issei_heci_irq_quick_handler(int irq, void *dev_id)
- {
- 	struct issei_device *idev = dev_id;
- 	struct issei_heci_hw *hw = to_heci_hw(idev);
-+	irqreturn_t ret;
-+	int active;
- 	u32 reg;
- 
--	reg = heci_hcsr_read(idev);
--	if (!heci_irq_src(reg))
-+	active = pm_runtime_get_if_active(idev->parent);
-+	if (!active)
- 		return IRQ_NONE;
- 
-+	reg = heci_hcsr_read(idev);
-+	if (!heci_irq_src(reg)) {
-+		ret = IRQ_NONE;
-+		goto out;
-+	}
-+
- 	scoped_guard(spinlock_irqsave, &hw->access_lock) {
- 		reg = heci_hcsr_read(idev);
- 		heci_irq_clear(idev, reg);
-@@ -519,7 +528,13 @@ irqreturn_t issei_heci_irq_quick_handler(int irq, void *dev_id)
- 
- 	issei_poke_process_thread(idev);
- 
--	return IRQ_HANDLED;
-+	ret = IRQ_HANDLED;
-+
-+out:
-+	if (active > 0)
-+		pm_runtime_put_autosuspend(idev->parent);
-+
-+	return ret;
- }
- 
- static const struct hw_heci_cfg hw_heci_pch_cfg = {
-diff --git a/drivers/misc/issei/main.c b/drivers/misc/issei/main.c
-index 8aaf2d47392b..c0b8606b17b3 100644
---- a/drivers/misc/issei/main.c
-+++ b/drivers/misc/issei/main.c
-@@ -7,6 +7,7 @@
- #include <linux/export.h>
- #include <linux/jiffies.h>
- #include <linux/kthread.h>
-+#include <linux/pm_runtime.h>
- #include <linux/slab.h>
- #include <linux/wait.h>
- 
-@@ -83,132 +84,152 @@ static int issei_process_write_msg(struct issei_device *idev)
- 	return issei_cl_write_from_queue(idev);
- }
- 
--static int issei_process_thread(void *_dev)
-+static bool issei_process_thread_worker(struct issei_device *idev, bool power_down,
-+					long *timeout, long *old_timeout)
- {
--	long timeout, old_timeout = MAX_SCHEDULE_TIMEOUT;
--	struct issei_device *idev = _dev;
--	bool power_down;
- 	int ret;
- 
--	while (!kthread_should_stop()) {
--		dev_dbg(&idev->dev, "process_work in %d\n", idev->rst_state);
--		WRITE_ONCE(idev->has_data, false);
--		power_down = idev->power_down; /* to save state */
--		if (!idev->ops->hw_is_ready(idev) && idev->rst_state > ISSEI_RST_STATE_HW_READY) {
--			if (!power_down)
--				dev_dbg(&idev->dev, "HW not ready, resetting\n");
--			idev->rst_state = ISSEI_RST_STATE_INIT;
-+	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(idev->parent, pm);
-+	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
-+	if (ret) {
-+		dev_err(&idev->dev, "Failed to acquire pm %d\n", ret);
-+		idev->rst_state = ISSEI_RST_STATE_INIT;
-+		return false;
-+	}
-+
-+	if (!idev->ops->hw_is_ready(idev) && idev->rst_state > ISSEI_RST_STATE_HW_READY) {
-+		if (!power_down)
-+			dev_dbg(&idev->dev, "HW not ready, resetting\n");
-+		idev->rst_state = ISSEI_RST_STATE_INIT;
-+	}
-+	if (power_down)
-+		idev->rst_state = ISSEI_RST_STATE_INIT;
-+	dev_dbg(&idev->dev, "reset_step in %d\n", idev->rst_state);
-+	*timeout = MAX_SCHEDULE_TIMEOUT;
-+	ret = 0;
-+	switch (idev->rst_state) {
-+	case ISSEI_RST_STATE_DISABLED:
-+		if (power_down) {
-+			dev_dbg(&idev->dev, "Interrupt in power down?\n");
-+			break;
- 		}
--		if (power_down)
--			idev->rst_state = ISSEI_RST_STATE_INIT;
--		dev_dbg(&idev->dev, "reset_step in %d\n", idev->rst_state);
--		timeout = MAX_SCHEDULE_TIMEOUT;
--		ret = 0;
--		switch (idev->rst_state) {
--		case ISSEI_RST_STATE_DISABLED:
--			if (power_down) {
--				dev_dbg(&idev->dev, "Interrupt in power down?\n");
-+		idev->rst_state = ISSEI_RST_STATE_INIT;
-+		idev->reset_count = 0;
-+		fallthrough;
-+
-+	case ISSEI_RST_STATE_INIT:
-+		idev->ops->irq_clear(idev);
-+		idev->ops->irq_sync(idev);
-+
-+		if (!power_down) {
-+			if (!idev->reset_count)
-+				pm_runtime_get_noresume(idev->parent);
-+			idev->reset_count++;
-+			if (idev->reset_count > ISSEI_MAX_CONSEC_RESET) {
-+				dev_err(&idev->dev, "reset: reached maximal consecutive resets: disabling the device\n");
-+				issei_rst_state_set(idev, ISSEI_RST_STATE_DISABLED);
-+				pm_runtime_put_noidle(idev->parent);
- 				break;
- 			}
--			idev->rst_state = ISSEI_RST_STATE_INIT;
--			fallthrough;
--
--		case ISSEI_RST_STATE_INIT:
--			idev->ops->irq_clear(idev);
--			idev->ops->irq_sync(idev);
--
--			if (!power_down) {
--				idev->reset_count++;
--				if (idev->reset_count > ISSEI_MAX_CONSEC_RESET) {
--					dev_err(&idev->dev, "reset: reached maximal consecutive resets: disabling the device\n");
--					issei_rst_state_set(idev, ISSEI_RST_STATE_DISABLED);
--					break;
--				}
--			}
--
--			ret = issei_reset(idev, power_down);
--			if (power_down) {
--				dev_dbg(&idev->dev, "Powering down\n");
--				return 0;
--			}
--			if (ret)
--				break;
-+		}
- 
--			idev->rst_state = ISSEI_RST_STATE_HW_READY;
--			timeout = msecs_to_jiffies(ISSEI_RST_HW_READY_TIMEOUT_MSEC);
-+		ret = issei_reset(idev, power_down);
-+		if (power_down) {
-+			dev_dbg(&idev->dev, "Powering down\n");
-+			return true;
-+		}
-+		if (ret)
- 			break;
- 
--		case ISSEI_RST_STATE_HW_READY:
--			if (!idev->ops->hw_is_ready(idev)) {
--				dev_dbg(&idev->dev, "HW is not ready?\n");
--				timeout = old_timeout;
--				break;
--			}
--
--			dev_dbg(&idev->dev, "HW is ready\n");
--			idev->ops->hw_reset_release(idev);
--			idev->ops->host_set_ready(idev);
--			ret = idev->ops->setup_message_send(idev);
--			if (ret)
--				break;
-+		idev->rst_state = ISSEI_RST_STATE_HW_READY;
-+		*timeout = msecs_to_jiffies(ISSEI_RST_HW_READY_TIMEOUT_MSEC);
-+		break;
- 
--			idev->rst_state = ISSEI_RST_STATE_SETUP;
--			timeout = msecs_to_jiffies(ISSEI_RST_STEP_TIMEOUT_MSEC);
-+	case ISSEI_RST_STATE_HW_READY:
-+		if (!idev->ops->hw_is_ready(idev)) {
-+			dev_dbg(&idev->dev, "HW is not ready?\n");
-+			*timeout = *old_timeout;
- 			break;
-+		}
- 
--		case ISSEI_RST_STATE_SETUP:
--			ret = idev->ops->setup_message_recv(idev);
--			if (ret) {
--				if (ret == -ENODATA) {
--					ret = 0;
--					timeout = old_timeout;
--				}
--			} else {
--				timeout = msecs_to_jiffies(ISSEI_RST_STEP_TIMEOUT_MSEC);
--				ret = issei_ham_send_start_req(idev);
--				idev->rst_state = ISSEI_RST_STATE_START;
--			}
-+		dev_dbg(&idev->dev, "HW is ready\n");
-+		idev->ops->hw_reset_release(idev);
-+		idev->ops->host_set_ready(idev);
-+		ret = idev->ops->setup_message_send(idev);
-+		if (ret)
- 			break;
- 
--		case ISSEI_RST_STATE_START:
--			ret = issei_process_read_msg(idev);
--			if (!ret) {
--				timeout = msecs_to_jiffies(ISSEI_RST_STEP_TIMEOUT_MSEC);
--				idev->rst_state = ISSEI_RST_STATE_CLIENT_ENUM;
--			} else if (ret == -ENODATA) {
-+		idev->rst_state = ISSEI_RST_STATE_SETUP;
-+		*timeout = msecs_to_jiffies(ISSEI_RST_STEP_TIMEOUT_MSEC);
-+		break;
-+
-+	case ISSEI_RST_STATE_SETUP:
-+		ret = idev->ops->setup_message_recv(idev);
-+		if (ret) {
-+			if (ret == -ENODATA) {
- 				ret = 0;
--				timeout = old_timeout;
-+				*timeout = *old_timeout;
- 			}
--			break;
-+		} else {
-+			*timeout = msecs_to_jiffies(ISSEI_RST_STEP_TIMEOUT_MSEC);
-+			ret = issei_ham_send_start_req(idev);
-+			idev->rst_state = ISSEI_RST_STATE_START;
-+		}
-+		break;
-+
-+	case ISSEI_RST_STATE_START:
-+		ret = issei_process_read_msg(idev);
-+		if (!ret) {
-+			*timeout = msecs_to_jiffies(ISSEI_RST_STEP_TIMEOUT_MSEC);
-+			idev->rst_state = ISSEI_RST_STATE_CLIENT_ENUM;
-+		} else if (ret == -ENODATA) {
-+			ret = 0;
-+			*timeout = *old_timeout;
-+		}
-+		break;
- 
--		case ISSEI_RST_STATE_CLIENT_ENUM:
--			ret = issei_process_read_msg(idev);
--			if (ret) {
--				if (ret == -ENODATA) {
--					ret = 0;
--					timeout = old_timeout;
--				}
--			} else {
--				idev->reset_count = 0;
--				idev->rst_state = ISSEI_RST_STATE_DONE;
--				dev_dbg(&idev->dev, "Reset finished successfully\n");
-+	case ISSEI_RST_STATE_CLIENT_ENUM:
-+		ret = issei_process_read_msg(idev);
-+		if (ret) {
-+			if (ret == -ENODATA) {
-+				ret = 0;
-+				*timeout = *old_timeout;
- 			}
-+		} else {
-+			idev->reset_count = 0;
-+			issei_rst_state_set(idev, ISSEI_RST_STATE_DONE);
-+			pm_runtime_put_autosuspend(idev->parent);
-+			dev_dbg(&idev->dev, "Reset finished successfully\n");
-+		}
-+		break;
-+
-+	case ISSEI_RST_STATE_DONE:
-+		ret = issei_process_read_msg(idev);
-+		if (ret != 0 && ret != -ENODATA)
- 			break;
- 
--		case ISSEI_RST_STATE_DONE:
--			ret = issei_process_read_msg(idev);
--			if (ret != 0 && ret != -ENODATA)
--				break;
-+		ret = issei_process_write_msg(idev);
-+		break;
-+	}
- 
--			ret = issei_process_write_msg(idev);
--			break;
--		}
-+	if (ret) {
-+		dev_warn(&idev->dev, "Process failed ret = %d\n", ret);
-+		idev->rst_state = ISSEI_RST_STATE_INIT;
-+	}
-+	return false;
-+}
- 
--		if (ret) {
--			dev_warn(&idev->dev, "Process failed ret = %d\n", ret);
--			idev->rst_state = ISSEI_RST_STATE_INIT;
--			continue;
--		}
-+static int issei_process_thread(void *_dev)
-+{
-+	long timeout, old_timeout = MAX_SCHEDULE_TIMEOUT;
-+	struct issei_device *idev = _dev;
-+
-+	while (!kthread_should_stop()) {
-+		dev_dbg(&idev->dev, "process_work in %d\n", idev->rst_state);
-+		WRITE_ONCE(idev->has_data, false);
-+
-+		if (issei_process_thread_worker(idev, idev->power_down, &timeout, &old_timeout))
-+			return 0;
- 
- 		/*
- 		 * Every thread that has data to process sets the 'has_data' flag and
-diff --git a/drivers/misc/issei/pci_heci.c b/drivers/misc/issei/pci_heci.c
-index 86c567a4bf0f..c58b51b3aad3 100644
---- a/drivers/misc/issei/pci_heci.c
-+++ b/drivers/misc/issei/pci_heci.c
-@@ -8,11 +8,15 @@
- #include <linux/module.h>
- #include <linux/pci.h>
- #include <linux/pm.h>
-+#include <linux/pm_runtime.h>
-+#include <linux/time.h>
- 
- #include "cdev.h"
- #include "hw_heci.h"
- #include "hw_heci_regs.h"
- 
-+#define HW_HECI_RPM_TIMEOUT_MSEC (60 * MSEC_PER_SEC)
-+
- static int issei_heci_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
- {
- 	struct device *dev = &pdev->dev;
-@@ -70,6 +74,18 @@ static int issei_heci_probe(struct pci_dev *pdev, const struct pci_device_id *en
- 		goto free_irq;
- 	}
- 
-+	pm_runtime_use_autosuspend(dev);
-+	pm_runtime_set_autosuspend_delay(dev, HW_HECI_RPM_TIMEOUT_MSEC);
-+
-+	/*
-+	 * ISSEI requires to resume from runtime suspend mode
-+	 * in order to perform link reset flow upon system suspend.
-+	 */
-+	dev_pm_set_driver_flags(dev, DPM_FLAG_NO_DIRECT_COMPLETE);
-+
-+	pm_runtime_put_noidle(dev);
-+	pm_runtime_allow(dev);
-+
- 	return 0;
- 
- free_irq:
-@@ -86,6 +102,11 @@ static void issei_heci_shutdown(struct pci_dev *pdev)
- {
- 	struct issei_device *idev = pci_get_drvdata(pdev);
- 	struct issei_heci_hw *hw = to_heci_hw(idev);
-+	struct device *dev = &pdev->dev;
-+
-+	pm_runtime_dont_use_autosuspend(dev);
-+	pm_runtime_forbid(dev);
-+	pm_runtime_get_noresume(dev);
- 
- 	issei_stop(idev);
- 
+Changes in v3:
+- fix print specifier
+- Link to v2: https://lore.kernel.org/r/20261018-issei_pm_and_itf-v2-0-7a07452e3606@intel.com
 
+Changes in v2:
+- remove the stub helpers in include file (Arnd)
+- fix wait_event_interruptible_timeout return value handling (Arnd)
+- Link to v1: https://lore.kernel.org/r/20261015-issei_pm_and_itf-v1-0-8212238a57a4@intel.com
+
+---
+Alexander Usyskin (4):
+      issei: stabilize power-down state during event processing
+      issei: add runtime PM support
+      issei: add per-client DMA buffer allocation
+      issei: add an in-kernel client interface
+
+ MAINTAINERS                       |   1 +
+ drivers/misc/issei/Makefile       |   1 +
+ drivers/misc/issei/cdev.c         |  12 +-
+ drivers/misc/issei/host_client.c  |  70 ++++++++++
+ drivers/misc/issei/host_client.h  |  12 ++
+ drivers/misc/issei/hw_heci.c      |  21 ++-
+ drivers/misc/issei/issei_dev.h    |   3 +
+ drivers/misc/issei/issei_device.c | 269 ++++++++++++++++++++++++++++++++++++++
+ drivers/misc/issei/main.c         | 233 ++++++++++++++++++---------------
+ drivers/misc/issei/pci_heci.c     |  21 +++
+ include/linux/issei_device.h      |  31 +++++
+ 11 files changed, 560 insertions(+), 114 deletions(-)
+---
+base-commit: 86266f137b5c18d477a2df8168149203852b037d
+change-id: 20261015-issei_pm_and_itf-d1911cd73ec0
+
+Best regards,
 -- 
-2.53.0
+Alexander Usyskin <alexander.usyskin@intel.com>
 
