@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206172;
-	b=wGyge9KcoBymR/mNb5GEDnpVzyKevySaacI+Mc6KckGBsrJRQKwp+SjRURlsYFeKQzJ5
-	 q5GJX7o6fM78jroXrkh/bzZunRH6N5y4gMTX5Me55kEXNmRkIBMbZ8Ao7YmMhm19icUsJ
-	 T66is5cINurKhyY5RQipWAzlQeoQ9QgmlGPrQ445xwiVhT3862nb1JGQ7EQWlL99XwTSo
-	 M7qE6jbj1dalYmmVfx13mczXAKNCmYj+tJKdd50sfAd9xu/2oiKCclmzIfzSTrrVO1dYo
-	 rrQtpElVrSKx1E76i1S2wY+NAP88BBanVvGlvA68qWZ81C9zHxb8FUD3QVPwycuUmuw==
+	t=1796206194;
+	b=HmZqTrPPd9DGDCuOGecMHOsFLaQi1tqWdhVmp5igFBtPgsXO5+drPw6jnPymmPiPeIzL
+	 pICC39J+4DvLE56BaDLVf3wE1SbP/Olne5qOWEM6EIhGAabrtCTEJiIvyBLT5xoYy3m2M
+	 0Wo4AwZeF6+9MuNEVOPaOXRxdWfT9YcOEGjqXInpAldWiYyCZdFtI6uB7EjMEZha2GXGE
+	 /GgGpJeNMGQz+ETmSI8V9Mt3z/1FODmw5z8JbBORUidOpPH/rHyiDA7WaWVOYkhpiGbeT
+	 wJlcanekRIrp5O3+O+f9G5S90Mliqj4toOReOZToTwCrBzSk/2bHynCQUtoKMFPZgwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ZCE6FzoZ5EUlaw6PaOIxwXQbL2SwAr/w5KRqreYS39U=;
-	b=OCBtkm10/R+Uki7v6PSVafmEYMiYYDMUgV7S0n2Nz9STy0aL9EHFrKWdI/Snd7CYLoWs
-	 BnvHRdq6iKHURO71gfxh9not1jyfcUBTC0q+SqJpf2fG4Epjts6PGT+5h1zSVbJPzksg5
-	 AUjIyH8JxwHE1q4xXsJCxyY7ytG4GhDKClWenp7vODdTJGbXuf6c+x6EsgZ3ZE0S4cK7g
-	 DTQeDLGM+LiuQ6PPdY+KK2HnK+1n9cchlE0dO7+2KQbrfWMrti/tmYuweGG8LpPGXuL7S
-	 h21F0ErU2CT9doeWSHKZyDDyZVgXUSj04FVOOc/ALH4bmv7AAmsIHk0rcp1K6Vymgeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206194;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=t8Z+wayOPQLbcJqw/Xu5g6iwLjLweFto9BLdkPPkuAc=;
+	b=lx6RvkKyX+/sasAlb12dxqpG+I6/wZK21BvfUsLs0xfxWYWyHoxMBg/EZMkqeeVBvp14
+	 4pRIEa3ZzSoqwTUK2cE7Fsi/+xo6ajv2ofKEuYsLmt/+d3AeJG8l6TCZOUYQkCP0iWnpK
+	 gzytTd3xKcz5fvDmZD5nnF4IKZyhkS5v5Q6uoLMUtfWuBp1ZzlptKx2LM3AN3tX5KhXmP
+	 9QywHP4QKjsmc7rcAlhKH1hno0n0cloBzpGT8S3D832/NXPmXIQsP7Fl12QERV0tuFwu7
+	 rO+BkSud7UoQ8GgDxj5un4AQUj1ISLe7SvyeL3MkhkQ1WR3JmJPag96UxXDiuULYE0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnhJh367;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=q1AxVVe9;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4nrrLSb8;
+	arc=none smtp.remote-ip=202.12.124.139
+Received: from flow-b4-smtp.messagingengine.com (flow-b4-smtp.messagingengine.com [202.12.124.139])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FA7C606A6BB
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:09:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FA7C606A6BB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A9BB606A687
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:09:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A9BB606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnhJh367
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-3869f03af6aso12195349eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:09:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206172; x=1796810972; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZCE6FzoZ5EUlaw6PaOIxwXQbL2SwAr/w5KRqreYS39U=;
-        b=BnhJh367Vk9wd00O0I/mAPKVvjkcG188lZopg+rNqd1usRkI4hexLyZmVgrmcSMDXW
-         MaIj5Y5VAP7uosXUwN81G2wjXWh7rhRmOdfvSz7/iEjpghk283WVFit4uBy40ByLpOjh
-         LfGPFQBHd32E3stdciFxKWkBMV5dWgofyZ+7B5I9oToZyqIDQpPpkrisEpWsc0puDaK9
-         CXblLA3BKtMe7QPTaVbIDRV4ucmCRNNNF9Jeo2w0JacouE5m882wEWuoN4qDukaHQVzY
-         s8beYTLyPMtHFpAqTvf9Ck16rrc2JwkLBymdE7b4OubzLCQMj4prdrQyndZAmU8OEZrM
-         odtg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206172; x=1796810972;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZCE6FzoZ5EUlaw6PaOIxwXQbL2SwAr/w5KRqreYS39U=;
-        b=qWhAKPNOwEApDCgOguKtflK1yOEp4M5YpYPrYWMeJOUV4ZmtG1AgsK16ubQgvqt7Ee
-         AdecwhshJxCJvVbI0T7W9K0U4eg90XJ71ieej2jl2BcWr6UKqDtcf8po2pu3p1xHhjG7
-         KCvgGv+IA2U1eT+PEpaZWc4yG4N4U3CWawq9/9CqQPvUljKYdP6vrQ7gLIZIjxxqc3vk
-         0em3NyKVC0/KcIOcJBd0Lff//6+54gtzpy3+zUA9SWZGOKmChCb7B0u6M9whfPGdYtL+
-         8P0QGfW4UN4hLC6QB8b+U1YGAQJhpCPqU8EkON8GxIrKwI78FYmf3BtGTbnn1GCWqvml
-         bAJA==
-X-Forwarded-Encrypted: i=1; AL+hErFn/BQzaJZyS9iE5TpmnEhuiJCmi0fxjsAZYEixukI0XP6ehqbx6O4P52KutSaYERtHoRPA0FxVP1mbawE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+boWYCpyHB7yRIftZvopSwBrMKlTCiJywKt0oSkuopHNJZPPWp
-	y/jtPFA5BQwk0Q/VZ7ttX4GBl3B2X0KXQdqpeHArVEN2YejCysqbnqo=
-X-Gm-Gg: AZFdTZfHYZbjXfeNAbAjmrH5cgkjMUonqEk7u8ZGQWebJbftxlLZ4LF7DMFv5UfIjOl
-	mCh5tl8620+g/Y61Q+9x/L9350UN+6SlY1WSe2o1RuiMqZSBYf3MvcaPFjmwnolM6cvHqexOm9I
-	YjjAp6jzuQqUvH5Jt548OB/Q8467Ap5nWV9zeGBcgB4SvCeMJxXlyFE0ekHwLQilfxLFiEwjWO0
-	jzSFZo2JsTOks3vwAiSTJGL5FiuWor4wQmG1dnWUi5lF8EDVDE5dcrk/rbERArLVmp6Ou+jt0Qn
-	0hXUNwRpF6cu1I01nHIco27UABYoKSwNxUrx5oxiiIrXTxSlPDqeU02r7PwcOEDvcnKhxTSc93j
-	vG4QG6WBN1sKI2tIPerg+LwE04+tPSnrYxB2ypYAD8Lbj243bbu3YhO4gIG2eEEtPq7Kjx+TqwU
-	pVEZr/HzrkadQqesLAqnCdBQCLKftmhQbLNyfoZmSWvjEInpQBchKuOC8Q4RfyiZ49pD+ECYlKX
-	M0hCmOys/wTL9ZHa0CBtcx9gJpF6UCE1EcwysIdl53CpkQLNEGSFyo46yrXccey8+WGb/5bWjS9
-	vgY54MoAjpC7WoBTUNIRNbaW2I0/sbzF8jU2SoVUWgz5FCDSIou5oqeJRx9yrgHdQd+GDaO4RG8
-	EXNJ3PfGfqz0DiA==
-X-Received: by 2002:a05:7301:7309:b0:382:2ae3:b1d0 with SMTP id 5a478bee46e88-384b3e788a3mr38980002eec.13.1796206171625;
-        Wed, 02 Dec 2026 02:09:31 -0800 (PST)
-Received: from localhost.localdomain ([2406:3003:2002:639c:cd04:33e8:ca6f:ad5e])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm134764015eec.5.2026.12.02.02.09.28
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Wed, 02 Dec 2026 02:09:31 -0800 (PST)
-From: Yige Jiang <yigejiang86@gmail.com>
-To: Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>
-Cc: Yige Jiang <yigejiang86@gmail.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>,
-	Leo Yan <leo.yan@arm.com>,
-	coresight@lists.linaro.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v3 3/3] coresight: tpda: Fix fwnode reference leak on probe failure
-Date: Wed,  2 Dec 2026 18:09:20 +0800
-Message-ID: <20261202-coresight-fwnode-v3-3-0a96d911fa55@gmail.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261202-coresight-fwnode-v3-0-0a96d911fa55@gmail.com>
-References: <20261202-coresight-fwnode-v3-0-0a96d911fa55@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=q1AxVVe9;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=4nrrLSb8
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.stl.internal (Postfix) with ESMTP id B5C2313002FC
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:09:52 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Wed, 02 Dec 2026 05:09:52 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796206164;
+	 x=1796213364; bh=t8Z+wayOPQLbcJqw/Xu5g6iwLjLweFto9BLdkPPkuAc=; b=
+	q1AxVVe96BD84yYWLhMuFzeq3owkCMXr9VcNlPHtZHCAyqjlQ+x5M0fm6fRkjHwG
+	Lix+ByxabW96UhZub+PPSeOZDCwJXDLYHi8wBKXrSKk4ctyMlg9m0Dxfxra4GZwr
+	xhc0J6h8VDS/tW+BblAWgiFT07abjsB3wiNjyzKBp9upOdzp5jMf7qagnLwYF4Kd
+	rpyq76TOLsHi68Ea92N1+mMRfWW2CAnItuotyXXIQGW10xZO4faSaAiiHVfBlmSE
+	gWhOjVW8xK1J6CC0oAwr5xK+pqSB1WcQQc7gWS+FK2w6qWTJhqIijAXYEhjOtGsg
+	rmj4UkRBPUaymqrgWG6LAg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796206164; x=
+	1796213364; bh=t8Z+wayOPQLbcJqw/Xu5g6iwLjLweFto9BLdkPPkuAc=; b=4
+	nrrLSb8YG6DOj91NwQRvbBSTCNAEjFwliNjgMIhE1RcL2Yjxm/yZKyi2eeGLMOBu
+	JiL8fTZBmrvO4WSd7VCl0u+/y0DhI3hOOykGbhR4gDE2w/+Vd15+9HW2SLfvyVy/
+	hAtSzzDiCFSvOUP4A+lwTkTg7fHkdd0sMpmsMZ0aXNSx41o3getsOdMPGlyBymi2
+	DpJEdu2U1OBsG2q30mKnao1Gj8NBnOO1wgWS57DiBvS96r2P3QsirsWTs8fK4eXz
+	dYNhryAftlzyD/ti6X07/se9WKSvZrpNcp/vcgPxJpfKa54CuXBcx2gA5bbX7Sr2
+	fCStjXvOpSQmlGgiN5Hxg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796206164; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:AWymwKtrNDIAiuUlIvwuJNcwhDAXyNRhYD+J5J/OVGO6HC0
+	pZoeu4Bwse2BIaTU9QjcInqcZ3sSF8c51c/V1KWhrh9CnKZ9ndfgTXkoSm2JLspr
+	C/WdB0ILalSEcFuWzDtLsbAXKGwzb2KGgAGS9FDAHnO5PYMrjA/4G7Ragr2eCh0N
+	hxpu9abKy+EEbPikt23JEiXjYB2etnNWd5UNaXhIw4quuT4dU3VnmzTHRiiFkQTh
+	XXiduX8BffYK7KjXQE/6ZfGZjTV6RuIudg21J+XAbicY9Bn5Vwfu8PfwEvh14xfu
+	HGLivHKMrauFB1L82WZUtH0iIWPk11dWtNRuilg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vHFkDsyOR2Dtyx900QW1K+N2WwfYHNQGAPKqmUM67Yc=:t8Z+wayOPQLbcJqw/Xu5g6iwLjLweFto9BLdkPPkuAc=;
+X-ME-Sender: <xms:SO4Pa7VNBXoIw9BUtqO74Ani-Mapn3q_CNxy_ocbsmI8SleuMPTjRA>
+    <xme:SO4Pa-aHfSxYwWCaCyValD9kkqVuGPcCy21XypWdP315y52zCaMS22ga2N6yZSMOf
+    Dth2zyF2YwtTsfyY-BbbcOi_1y2OUKasee6Y3BgbhBngJeLv3rziSg>
+X-ME-Proxy-Cause: dmFkZTEBPRQlQj8/NcTyATefviJLK1BJYUecF+iRjD1BWu8/0UZg+n1onK3kCGwZcErm6V
+    1MshAAKDexuFfSER3N8v6phyiKEJEb3JtSfLGS5Dq6YewMmj3ci7wOm8Ji+Cao6/qgJLBS
+    XCcIKR3rS2chL3oVS2BwXhxGpEJWOCx4MAW/xeh1KtHBGi9VPDTk0lpHy3Jlcqxckt51HQ
+    7O9rPgot8ZXNkAdZxVFr+Ojg8pcNJq0994N7RJaCnYgytSTAbVw/Ua3mBaKZLfccS9CZK4
+    2BQb0eewh3dZVaU2kNMIqg5B1DOp6oXqbuQb9hcOTuOZiclMkamF+7IVR40Hw7axHTx6Yh
+    kSaWohfyTYvBt8dKOg9g1UcUR7JrjcZJ9ZWHRQKkufFanv6XvCs2cb5PCcgQxKbQLPNQq4
+    6zbu0OJgjUbZdx2Nd4FHeWPn+AYw6kX3yebJdDgkdSgiOHfDhaU+s9MLDitZvveEfNB/1Q
+    bWBwf7kEfZqESE3+zKcrfBArBqeBF6xxqvHcswKTP4+bVwvZbURcya3ojLQ6Vswg2VVgc0
+    wlbEccwifvaO/RWLoC/mMJd9ydcxitIAixkJXxlRS4DCiayvjB5NiyWgpwjNBSWrR5gESK
+    RUWiGrtBefe19Y3PsaCJDSKoUUT9jO6LYFpRSGcDkqslKl1hWaOnVasrWC1g
+X-ME-Proxy: <xmx:T-4PayCBvbBOgKUBLGgLrBnaaZxVKDVOiMJWffOZXxE3fcWZhha-yg>
+    <xmx:T-4Pa6zqpiO6Bk6YCg7aDm2QzXKZahcyxQBy2YaUeYah8jx0CbFtFg>
+    <xmx:T-4Pa-tqQUI0AYbA-v7PJY9RnkcFp3sUv-yH2lf1wf5mFw8PQA2vDQ>
+    <xmx:T-4Pax_SIuSgF46nD9sYV3yv_5MuGjYtRc9q_07glYW9DVYopOuc0g>
+    <xmx:VO4Pax-S1TkaV7sbXIjqzrG_2tEuVlhaO1M4IVpe65kpoDDST74L1vZH>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 2634E32A0099; Wed,  2 Dec 2026 05:09:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,87 +115,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AmQDFjAsjG6s
+Date: Wed, 02 Dec 2026 11:08:41 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "James Houghton" <jthoughton@google.com>,
+ "Andrew Morton" <akpm@linux-foundation.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>
+Cc: "Sean Christopherson" <seanjc@google.com>,
+ "Paolo Bonzini" <pbonzini@redhat.com>, "Jim Mattson" <jmattson@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>,
+ "David Hildenbrand (Red Hat)" <david@kernel.org>,
+ "Thomas Gleixner" <tglx@kernel.org>, "Ingo Molnar" <mingo@redhat.com>,
+ "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Catalin Marinas" <catalin.marinas@arm.com>, "Will Deacon" <will@kernel.org>,
+ "Paul Walmsley" <pjw@kernel.org>, "Palmer Dabbelt" <palmer@dabbelt.com>,
+ "Albert Ou" <aou@eecs.berkeley.edu>,
+ "Madhavan Srinivasan" <maddy@linux.ibm.com>,
+ "Chris Zankel" <chris@zankel.net>, "Max Filippov" <jcmvbkbc@gmail.com>,
+ "Dinh Nguyen" <dinguyen@kernel.org>,
+ "schuster.simon@siemens-energy.com" <schuster.simon@siemens-energy.com>,
+ "David Sterba" <dsterba@suse.com>, "Alexei Starovoitov" <ast@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>,
+ "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>,
+ "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski" <matt@bobrowski.net>,
+ "Peter Zijlstra" <peterz@infradead.org>,
+ "Arnaldo Carvalho de Melo" <acme@kernel.org>,
+ "Namhyung Kim" <namhyung@kernel.org>, "Steven Rostedt" <rostedt@goodmis.org>,
+ "Masami Hiramatsu" <mhiramat@kernel.org>, linux-mm@kvack.org,
+ Linux-Arch <linux-arch@vger.kernel.org>, linux-fsdevel@vger.kernel.org,
+ linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
+ bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
+ linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
+Message-Id: <e7760992-dafb-47f6-8220-dea42bd7157c@app.fastmail.com>
+In-Reply-To: <20261202023920.595207-4-jthoughton@google.com>
+References: <20261202023920.595207-1-jthoughton@google.com>
+ <20261202023920.595207-4-jthoughton@google.com>
+Subject: Re: [PATCH v2 03/12] bpf: Fail sleepable user copy helpers when current->mm is
+ NULL
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-tpda_probe() gets the platform data before allocating driver data,
-mapping the registers, reserving a trace ID and allocating a device
-name. Failure at any of these steps leaves the destination fwnodes of
-the output connections referenced because the core has yet to take
-ownership of the platform data.
+On Wed, Dec 2, 2026, at 03:39, James Houghton wrote:
+> Sleepable BPF programs can run on behalf of a kernel thread, or of a
+> task that has already gone through exit_mm(). For example, bpf_wq
+> callbacks always run from a kworker, bpf_task_work callbacks queued late
+> enough run from exit_task_work(), lsm.s programs may be attached to
+> hooks reached from kernel threads or from exit_task_work() (e.g.
+> bpf_lsm_inode_free_security() when the final __fput() of an unlinked
+> file runs from delayed_fput() or from exit_task_work(), or
+> bpf_lsm_bprm_check_security() during a usermode helper's
+> kernel_execve()), and fentry.s programs may be attached to
+> error-injectable functions called from kernel threads (e.g.
+> btrfs_should_cancel_balance() from the btrfs-balance kthread).
+>
+> In such contexts, bpf_copy_from_user(), bpf_copy_from_user_str() and
+> bpf_copy_from_user{,_str}_dynptr() (when reading from the current task)
+> call copy_from_user() or strncpy_from_user() without an mm. That access
+> does not reliably fail: the user half of the address space belongs to
+> whatever mm happens to be lazily loaded, if any, so the program may read
+> another task's memory.
+>
+> As there is no user memory to read from in this case, fail with -EFAULT
+> without attempting the access.
+>
+> Fixes: 07be4c4a3e7a ("bpf: Add bpf_copy_from_user() helper.")
+> Fixes: 65ab5ac4df01 ("bpf: Add bpf_copy_from_user_str kfunc")
+> Fixes: a498ee7576de ("bpf: Implement dynptr copy kfuncs")
+> Signed-off-by: James Houghton <jthoughton@google.com>
 
-Allocate the name before reserving the trace ID, then get the platform
-data immediately before registration. Return the ID if either the
-platform data lookup or registration fails.
-
-Fixes: 5b7916625c01 ("Coresight: Add TPDA link driver")
-Suggested-by: James Clark <james.clark@linaro.org>
-Signed-off-by: Yige Jiang <yigejiang86@gmail.com>
----
- drivers/hwtracing/coresight/coresight-tpda.c | 29 +++++++++++++-------
- 1 file changed, 19 insertions(+), 10 deletions(-)
-
-diff --git a/drivers/hwtracing/coresight/coresight-tpda.c b/drivers/hwtracing/coresight/coresight-tpda.c
-index 63a97931246302f74c0d2fb5e70f43d31f0475b9..62e15fc9b6ec9ad7801257ff706778abd2487fa3 100644
---- a/drivers/hwtracing/coresight/coresight-tpda.c
-+++ b/drivers/hwtracing/coresight/coresight-tpda.c
-@@ -566,11 +566,6 @@ static int tpda_probe(struct amba_device *adev, const struct amba_id *id)
- 	struct coresight_desc desc = { 0 };
- 	void __iomem *base;
- 
--	pdata = coresight_get_platform_data(dev);
--	if (IS_ERR(pdata))
--		return PTR_ERR(pdata);
--	adev->dev.platform_data = pdata;
--
- 	drvdata = devm_kzalloc(dev, sizeof(*drvdata), GFP_KERNEL);
- 	if (!drvdata)
- 		return -ENOMEM;
-@@ -585,13 +580,21 @@ static int tpda_probe(struct amba_device *adev, const struct amba_id *id)
- 
- 	spin_lock_init(&drvdata->spinlock);
- 
-+	desc.name = coresight_alloc_device_name("tpda", dev);
-+	if (!desc.name)
-+		return -ENOMEM;
-+
- 	ret = tpda_init_default_data(drvdata);
- 	if (ret)
- 		return ret;
- 
--	desc.name = coresight_alloc_device_name("tpda", dev);
--	if (!desc.name)
--		return -ENOMEM;
-+	pdata = coresight_get_platform_data(dev);
-+	if (IS_ERR(pdata)) {
-+		ret = PTR_ERR(pdata);
-+		goto err_put_id;
-+	}
-+	adev->dev.platform_data = pdata;
-+
- 	desc.type = CORESIGHT_DEV_TYPE_LINK;
- 	desc.subtype.link_subtype = CORESIGHT_DEV_SUBTYPE_LINK_MERG;
- 	desc.ops = &tpda_cs_ops;
-@@ -600,13 +603,19 @@ static int tpda_probe(struct amba_device *adev, const struct amba_id *id)
- 	desc.groups = tpda_attr_grps;
- 	desc.access = CSDEV_ACCESS_IOMEM(base);
- 	drvdata->csdev = coresight_register(&desc);
--	if (IS_ERR(drvdata->csdev))
--		return PTR_ERR(drvdata->csdev);
-+	if (IS_ERR(drvdata->csdev)) {
-+		ret = PTR_ERR(drvdata->csdev);
-+		goto err_put_id;
-+	}
- 
- 	pm_runtime_put(&adev->dev);
- 
- 	dev_dbg(drvdata->dev, "TPDA initialized\n");
- 	return 0;
-+
-+err_put_id:
-+	coresight_trace_id_put_system_id(drvdata->atid);
-+	return ret;
- }
- 
- static void tpda_remove(struct amba_device *adev)
-
-base-commit: b7d7462c7f973b65de511db6bebb99fb29946ed8
+Reviewed-by: Arnd Bergmann <arnd@arndb.de>
