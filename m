@@ -1,61 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232865;
-	b=gIt9szsEvf2YMh3aB5xLdkMwGDvfCtIUQFu/wYsaxxH3uNOnPJTbuC1vbrUqv5N08db8
-	 CL2xl5npGT5ryBFCDsn9tB2lSSK/eUlo5mobWoAhxMLbwJ2ZpWyDPlsLS1nRtOfWIwugz
-	 vFbWAYrtBvuhy7d3LItGpj9vpHysO6I+wRO6lkL6Qd1iLY5tGZTGHHoq0esHOyca8/Nbe
-	 u9FIVbTVQqca8V0hNt8xmkyrBiEHSp2/6LzqVcKg1NUfcoMZKiEm8QzbtjrSzCkopWC3O
-	 hR1rUwVkDtl8HNxJz6KpEsfl4nwcEfXQTbDn/PGjqcYohA1g6AZkd/a4xo8vDHKE7vw==
+	t=1796232874;
+	b=tVH+420BXk9PY2b3UU26meDhFo/zGY2kLsEe8N/nw2pbVZ12UIMmuaJDd8WQq+IoV6+f
+	 Wmx9A/CS/A1/F124xPVIwc0PbGu7Z7/Wnv2n+8/IaQL7EsGEhYxuem0uwQ+Xo2XvVnNMO
+	 DVYHyVLzbzPj0FPn+D5v92h1Jscn6yQgSks20d/KES8upCHebP2mv91kTToAyWUfNGPs7
+	 HIFyFiFjbOrUFHiS2Ruq1n0b+Kw+djXSnIyGS3PzDvGvAdmsJET9PA9wxwVfj4br/dUG4
+	 MoiPfYpcrRCJZ5YBgC9QwaJdedt47c8m6JtBmt9RVO9SVI7eUWLxxNtPIwZktgAppfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232865;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=;
-	b=WxbzN0zQqNhK/rP86L3W5qftBgSQeNltUA+KYtuwBdjWCQpH0vosyztoIpqpLsYEsq0u
-	 zNy2RVo6ZQNXqMjhdhrKIQxBxyDHb5SyxHZVCgj3LmbZICn73MrLZU4BqXnWNh7SEFz7T
-	 fNnTHXjz4aCryHs06L1/mm11Bl8uqoVdRAiRt0M3tR7Gc3LoZhXmKpF3coOowZ3dxxAM/
-	 k03ZgY89pH6VrdLRUkm44ZxdcvhhymNOC997BYPl4+66HUm6WtxZxhoa8ZxJdv3+D0xJy
-	 mCXu6aGL5GOajcubZDyd2dMPqVMl6TnU5UBQIzJgZaq3dPrJ6a9GrYcFJyVYDQSC55Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232874;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=XAFr4QO6f09LRhYWPrAJ+Don+FpUr+oxyoRtnyWAmfs=;
+	b=JqiRor3IDIw1qbi45yaMdj2zynJbLBP/kRWXiHII9VJPyXOYldWHI7qRo4s+ldTOeHGy
+	 dkcUD4TB1VI/ebVd8n0XwEzxiWxL5Wgy8PP1R1bPO/Pmu2jm7eABZRlNlCY1qMRCOWjhL
+	 4UXmhDCiwQfrjG7CTuXlNxfXsoI86HmNsEo3IdBsxbCY8JXZQxX7B9Ll1aykEa4tMK7JW
+	 TC4KJcyVzPZRdMWvkWn87N2e2jU+iUDi6hD8wYpMTa3KRnawqKbBq2XAtKVQmGVBRT1fS
+	 baa4eBPWcvB9csTS2gtkxByLqvd/LN7jGRaOUvBB+g8ov6GhyfrG4n9zrONI5zO7lnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=E4hXEoBK;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deWFqz55;
+	arc=none smtp.remote-ip=74.125.82.180
+Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03CC0606F934;
-	Wed,  2 Dec 2026 17:34:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03CC0606F934
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 888E3606A339
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:34:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 888E3606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=E4hXEoBK
-Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173423euoutp015f3c617005bb0c0391ca7c1d32a8fa20~tgEXEw-Yg1896918969euoutp01r;
-	Wed,  2 Dec 2026 17:34:23 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202173423euoutp015f3c617005bb0c0391ca7c1d32a8fa20~tgEXEw-Yg1896918969euoutp01r
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796232863;
-	bh=OeQgX8awhbtZ1cd3RnDYN4Y9iQ4KHx/t6zYFA4+NnoM=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=E4hXEoBKCe7freN8u6bzh0R7pP0qv3XTcAnxq2ROoAr3Qz+cq9A6zoI74wWgFeuXL
-	 GXWpgqf9lgnchzxvdBhFYUGcpWmImsQwNfgDTlT/VRVw+S5BsovK+IgmNdo45PkWDW
-	 8BAMoDO+5QKquLfeVsdL9oPyA34FBgI8k54cWbdE=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173422eucas1p1c0bded15d94152e6de9c610fee428531~tgEWPDw3r2217822178eucas1p1l;
-	Wed,  2 Dec 2026 17:34:22 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173420eusmtip2ed0a8144b1650ac721bd003c389ec8bf~tgEUMdS8f1126211262eusmtip2Q;
-	Wed,  2 Dec 2026 17:34:20 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:33:02 +0100
-Subject: [PATCH v3 18/18] lib/lz4: leave out lz4hc pattern analysis
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=deWFqz55
+Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-380c28f9e35so52541eec.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:34:34 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796232874; x=1796837674; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=XAFr4QO6f09LRhYWPrAJ+Don+FpUr+oxyoRtnyWAmfs=;
+        b=deWFqz55Y1HQGjLmzgxwCLlTzQweBlo2AbFcdg05YSJ/t7Yy53ISYGtNwoGIxHlyQb
+         MayId1/0hb02KyJhhtJR1l5PGBLsuuL9fQP9ZoE0aqdUGH6/4Hly282Vv2hULCzd6+i+
+         TYnq0Z5N+ykakZP1sCg5/OoZ7rjWheXz04CZ8JQl6C6A8gv+PRBX6FpSWMuLdY+0z+F2
+         Z541EGHN35eDajR3WWyg5vAe+iF7QIdBo/aH+VGJpVEnAUIshY5rcQspjq9YjjkHY6uB
+         orbxktHB10fzzTwoZFVCc3oUNLp7GGJFqqlCjvB8HvX+sxyHlSLI7J8QS7/ufVvLZ0FO
+         jrhg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796232874; x=1796837674;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=XAFr4QO6f09LRhYWPrAJ+Don+FpUr+oxyoRtnyWAmfs=;
+        b=YWqoP8TyaH5W++FteL1Dwd8T6T6nIYD+nlfbqilNGl49T3QjlA4hYPOZZHnasV6Uzd
+         O8Vu7E9eo0fDol3CL+TznOUjLaviocqL+PCVp3AqwNW3q9UNPQhKYxELtJl5i8pgIMP0
+         daGKDZqDjjQO7vmyl1cIqcufxKSn7tGXTVHcJCWUJsli6fcP0C5hB+/8gjClq5y1ACDV
+         LY1+P0EB99MMIML0bkIi9e3ZBd7nZqqmaw1v5Gh/N6qZuO9qiDvxHrJQ8xxkiuBapxKK
+         kXUGu5J4NpfZGpsHvijF18DIzFJGDMVc0efQfMoU7ycxqKvVQFh8w9AGybb4fqAkSC1Y
+         F2/w==
+X-Forwarded-Encrypted: i=1; AL+hErGsZdQVCTaN92JJuFyZB/aSrln+zU4TKrkzwEn4+WORjVfK+xJYXlu8Bt1N6NYZKGUl9ZMiozG++NSX8L8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mW8bysucaxJSlzXsqQ/2CufcFQ5rIAIW48/HFzoE3Np32N2um
+	C1wRYE8rgyVFrjcj4+sz+GH2UtScmKuFCd0JiyqedSF9Q3WGv5776uW9//g5zQ==
+X-Gm-Gg: AZFdTZfg7RtJ1/8milOdOb08uA3fyMoIsRHpzSzNsj3PuPTnfaliAOWn7rl2EtFEDdp
+	kkwaDSSOvITheXzBQpxZx/cTsSf5qHxKE2ykffAvt7lQBjvyKv+gndVC3CUEliI/LLjBQYMcxKO
+	bFnyq7TF5uDcL8NxKwB0rBKexGMQfkOMu4qIccEeXaevF8wujuJZa14+iubMl51S6pBJx2NA3FI
+	hi5qqsO6h+RH0VEZVdwrAc5bqZL+bDifgr6AtNBCyrykfvUlL4hYwEi3gvZll8Cu3L1lfYD22Pv
+	O7txASzZ0MFOR/ygjD30vM5qhPyt8Pcbw8Wg5Xble54E0b0yjbJoXoKNZ3t6BwNkhJbJHCh/kK4
+	FHjnSNGHqV09SAFCKVPzmHUZPEDDo6nvAvKUbuLW0iee/PBkVdWokDDkTrQWhNpMCB1AEfJnnD4
+	y8+ERnvNSwWBHxDaQBbXsA1cY3CGHmfFTuiJbZAbUB6fhGgpPlhMwAQbNvIZySM+RvM7xwZGjo/
+	eUjNkjEOJfKrcliGiNfFU6Xcq8/+Oy11aar9bCycRn5Cp+09tfZm20HPS5D1Y5+U+tM1ElZHFyt
+	pJ5oQFyFZ71GaJT9GGdUeBl4O/5PJmiQa0XLK0CG9sioBLs=
+X-Received: by 2002:a05:7300:a228:b0:386:6685:1492 with SMTP id 5a478bee46e88-386668523cfmr39814664eec.12.1796232873407;
+        Wed, 02 Dec 2026 09:34:33 -0800 (PST)
+Received: from SGN-LDSENG.tasernet.com ([2405:4800:5cc3:11a:1ac0:4dff:fe8b:4a69])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386992b404bsm102804968eec.1.2026.12.02.09.34.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:34:33 -0800 (PST)
+From: Cong Nguyen <congnt264@gmail.com>
+To: Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: ChiYuan Huang <cy_huang@richtek.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] usb: typec: rt1719: unregister the port on probe error
+Date: Thu,  3 Dec 2026 00:34:27 +0700
+Message-Id: <20261202173427.3634324-1-congnt264@gmail.com>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,112 +96,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-lz4-vendor-upstream-v3-18-a53bffa82fbb@samsung.com>
-In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
-	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
-	Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>,  Richard
-	Henderson <richard.henderson@linaro.org>,  Matt Turner <mattst88@gmail.com>,
-	Magnus Lindholm <linmag7@gmail.com>,  Russell King <linux@armlinux.org.uk>, 
-	Thomas Bogendoerfer <tsbogend@alpha.franken.de>,  "James E.J. Bottomley"
-	<James.Bottomley@HansenPartnership.com>,  Helge Deller <deller@gmx.de>,
-	Heiko Carstens <hca@linux.ibm.com>,  Vasily Gorbik <gor@linux.ibm.com>, 
-	Alexander Gordeev <agordeev@linux.ibm.com>,  Christian Borntraeger
-	<borntraeger@linux.ibm.com>,  Sven Schnelle <svens@linux.ibm.com>, Thomas
-	Gleixner <tglx@kernel.org>,  Ingo Molnar <mingo@redhat.com>, Borislav Petkov
-	<bp@alien8.de>,  Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Minchan Kim <minchan@kernel.org>,  Sergey
-	Senozhatsky <senozhatsky@chromium.org>, Jens Axboe <axboe@kernel.dk>, 
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
-	linux-alpha@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-mips@vger.kernel.org, linux-parisc@vger.kernel.org, 
-	linux-s390@vger.kernel.org, linux-block@vger.kernel.org,  Yann Collet
-	<yann.collet.73@gmail.com>, Nick Terrell <terrelln@meta.com>,  Gao Xiang
-	<xiang@kernel.org>, Chao Yu <chao@kernel.org>,  Jaegeuk Kim
-	<jaegeuk@kernel.org>, Eric Biggers <ebiggers@kernel.org>,  Herbert Xu
-	<herbert@gondor.apana.org.au>,  David Laight <david.laight.linux@gmail.com>,
-	Sungguk <sungguk.na@samsung.com>, Jaehoon Chung <jh80.chung@samsung.com>, 
-	Marek Szyprowski <m.szyprowski@samsung.com>, linux-erofs@lists.ozlabs.org, 
-	linux-f2fs-devel@lists.sourceforge.net, linux-crypto@vger.kernel.org, 
-	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
-	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2643;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=8wb6e0uoA5gPwA1KVgByG3xERlmnvrsB3+hBIcJJS8s=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJU1CxbXns/YPCXkMsPfuFvcEw+8Lcm5flzJb3ru0
-	uAnDBnOHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAioQsZGR6d3X3u86f5l6/6
-	vHvIe/9mb7j2gb5GtyLrxUfe/Yiee7Ob4X+BYMHLrt5fWR9DLmw8cq1htgxrgtiFglkGU47Pn/Z
-	3kSY/AA==
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202173422eucas1p1c0bded15d94152e6de9c610fee428531
-References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173422eucas1p1c0bded15d94152e6de9c610fee428531@eucas1p1.samsung.com>
+Content-Transfer-Encoding: 8bit
 
-Pattern analysis lets lz4hc levels 9 and up jump over long runs of a
-single byte. The fork never had it. In v1.11.1 its code sits in the
-match search every level runs. It causes most of lz4hc's slowdown at
-level 9, zram's default: with a dictionary, v1.11.1 is a third slower
-than the fork there on the memory of real programs.
+If rt1719_init_attach_state() or rt1719_irq_init() fails, the probe
+error path puts the role switch but never unregisters the typec port,
+or a partner that rt1719_init_attach_state() may have registered.
 
-zram stores pages that hold a single repeated value without
-compressing them, so pattern analysis seldom pays off there. Set
-LZ4HC_PATTERN_ANALYSIS to 0 in lz4_deps.h.
+Unregister the partner and the port in the error path.
 
-With this commit and the two before it, zram's write speed on the
-anonymous memory of four programs (headless Firefox and Chrome, cc1
-compiling kernel/sched/core.c, Python running scripts/kernel-doc), in
-a KVM guest on one core, median of 5 boots of 20 passes each, against
-today's kernel, before and after these three commits:
-
-                lz4hc:3        lz4hc:6        lz4hc:9   9, 16K dict
-  Firefox     -6.0  -1.3     -4.2  +2.3     -1.0 +10.9    -32.2 +10.4
-  Chrome      -6.1  -0.7     -3.1  +3.0     +2.5 +10.8    -31.4  +8.2
-  gcc (cc1)   -6.1  -1.1     -2.5  +4.1     -2.5 +14.4    -33.8 +12.5
-  Python      -5.0  -0.5     -2.2  +4.5     -5.8 +12.1    -40.4  +9.0
-
-in percent. Compressed size stays within 0.05% of today's.
-
-The other lz4hc users are f2fs and the crypto API's lz4hc. They lose
-the speedup on long runs of one byte too: at levels 9 to 12 such input
-compresses up to 22 times slower and up to 7% larger in upstream's own
-benchmark, and level 12 on source text is 8-18% slower. Levels 9 and
-10 on binaries and text get 6-29% faster. On other input, output at
-levels 9 to 12 grows slightly: by under 1% in most cases tested, up to
-1.8% at level 10 on a 4K block with a dictionary. Levels below 9
-compress the same.
-
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
+Cc: stable@vger.kernel.org
+Fixes: 25d29b980912 ("usb: typec: rt1719: Add support for Richtek RT1719")
+Signed-off-by: Cong Nguyen <congnt264@gmail.com>
 ---
- lib/lz4/lz4_deps.h | 6 ++++++
- 1 file changed, 6 insertions(+)
+Changes in v2:
+- Add Cc: stable (Heikki Krogerus).
 
-diff --git a/lib/lz4/lz4_deps.h b/lib/lz4/lz4_deps.h
-index 2c6f5ecdccc6566e4433962149988e2b91fa9e48..baa9a75fd22e8f4f2d44a2e916f77b62ad952532 100644
---- a/lib/lz4/lz4_deps.h
-+++ b/lib/lz4/lz4_deps.h
-@@ -45,6 +45,12 @@
- #define LZ4_HEAPMODE 1
- #define LZ4HC_HEAPMODE 1
+ drivers/usb/typec/rt1719.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/usb/typec/rt1719.c b/drivers/usb/typec/rt1719.c
+index 354ecb25e976..6e1049167188 100644
+--- a/drivers/usb/typec/rt1719.c
++++ b/drivers/usb/typec/rt1719.c
+@@ -902,13 +902,13 @@ static int rt1719_probe(struct i2c_client *i2c)
+ 	ret = rt1719_init_attach_state(data);
+ 	if (ret) {
+ 		dev_err(&i2c->dev, "Failed to init attach state (%d)\n", ret);
+-		goto err_role_put;
++		goto err_unreg_port;
+ 	}
  
-+/* Pattern analysis only helps lz4hc levels 9 and up on long runs of one
-+ * byte, and its code slows the match search of every level.  zram stores
-+ * pages of a single value without compressing them, so leave it out.
-+ */
-+#define LZ4HC_PATTERN_ANALYSIS 0
-+
- /* Failing stubs; nothing in the kernel reaches these. */
- static void *LZ4_malloc(size_t s) { return NULL; }
- static void *LZ4_calloc(size_t n, size_t s) { return NULL; }
-
+ 	ret = rt1719_irq_init(data);
+ 	if (ret) {
+ 		dev_err(&i2c->dev, "Failed to init irq\n");
+-		goto err_role_put;
++		goto err_unreg_port;
+ 	}
+ 
+ 	fwnode_handle_put(fwnode);
+@@ -917,6 +917,9 @@ static int rt1719_probe(struct i2c_client *i2c)
+ 
+ 	return 0;
+ 
++err_unreg_port:
++	typec_unregister_partner(data->partner);
++	typec_unregister_port(data->port);
+ err_role_put:
+ 	usb_role_switch_put(data->role_sw);
+ err_fwnode_put:
 -- 
-2.34.1
+2.25.1
 
