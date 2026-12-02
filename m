@@ -1,109 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.97
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796220901;
-	b=aQxNFfVhNRU2bCo/GZQSUafiqYe8Jogvu2lah8Z+q+L5KS+J6DCULK3IdyyOYm32oLik
-	 GEkT4jX1vx/H+UJEkd855dEWgDzzHrJamSVI1Ou80egYUkYYZFgtcEeBZ1Kk+UVniBUt7
-	 RzNMTzj3i4FBsvhFHKBIT96jvpwMcmyr5U7M6X5HX7kqzbWhu4k6179OVOWoGACD1IGgS
-	 fvEe8G2Z6R7rakiJ2mPNKQkn8UUI3DDWktow9aTW9+QZwG8M9irG6NKWqglPxV+NnWHgp
-	 icJaSGPJlHdibLWcc1ubOjHRK4c8h9zF7FsRGK/zQVZgV1WwGiJ+BYZOwXELjqzsP6g==
+	t=1796220963;
+	b=s39MgGnl+UkmZhS9NIT04gtEpkYYDSwxDz1o2x67/DxAxIkXOPX3HD0bM+86uY9utofi
+	 GvNYqHkoeJfh5Yd8hQ0/wYy/Lkrapiid7D53lxlW/icon8N6p75551rdmNU7yi9dW1gX+
+	 t3UNwL3vOgRXzNwhGkxWF7ZGkP8+mP2g0/m36mxvloZ4cj4kq5qYQdELtvHBLvPV6FwZl
+	 QTbbBUJNTP5/Wxem1LW7oTL45q6cgHwxiNdxVms41TnBT6rZ2Fapo0vaxeZqTazXmPIzc
+	 Owps913gQDOpYhG2r3W1rtyWtqaorpHzaQVw3e+szfI40ZQCD03G3mj1f1lJt1+rrKw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220901;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:To:Cc:
-	 Subject:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=wCs7j08uF9YYBwz/xYFJYhlO1cvarGot3l4rViefqFk=;
-	b=1A7IfSPVqgCby9700N5622bWZDYcXJdfesnWUVgykf5l5a0iNbLMScNSMvoVnS/R/zuA
-	 4SGmVQfEuxGhPts4DI+klFryGgu5VfazJNgQtkZ0VAd6HMiRf6RY/R1PsJJ02jWbSXz64
-	 lKQ2i6tct25A8FT/zMrIotwivFl1xrG54Pivob1nOeIj+zSYsHu5EAqZEA4lhtIdNkihE
-	 4Q/Qo9OWUsitAzCO4LzNaljrodHpMmQkNPbXHPxYhonx2/p68ls8vg2w91EEVMWVXLLGy
-	 OJR1pEGUzs4sAVlkngIBMjG+rqag666Kh7i5hbq3N011fyt1vNYXOf9RAqpyv8wkQZA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220963;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=ueA7AoLedaIWAjAg18HM9vw3vfye/YziRnFmX4T7dx4=;
+	b=yAaRnJxxzF6mqb4VYZPh2EubDitl3VLFD6xQqslafJPribnBbMnDW+CwRWKupRhVtfIO
+	 lyGFHcvpbC73vy7R7KTmDTUGS1lR7cNvZRelasEke5ZcdSrA1KH38wTopv1NUp8fjJGqn
+	 U+SNQGHrS7G4hZQ5peNHDKGr6shg7ugWEDb+5zTD29xxFnG3MpMc6RJwSzv0kw90V3ADC
+	 ye3pgDI4qmwD1lIagrxJNIeM+epJJHOkQ0pp4Qmyz8PLOQ3FRTo5Hz51ei9o1ARnAPryP
+	 hBwQr1XVq+QCWTYg/phl7fdxqm2dqTMEtBIoBZWPQZmVXd9ec3E0TVy2JBANe70bhhw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=J5jaK2jI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.97
-Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022097.outbound.protection.outlook.com [52.101.101.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xH2UAu7B;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.48
+Received: from mail-ed1-f48.google.com (mail-ed1-f48.google.com [209.85.208.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97E64606A329;
-	Wed,  2 Dec 2026 14:14:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97E64606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 760F0606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:16:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 760F0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=J5jaK2jI
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dEbJpTJMt65nAaHHH3GdAaog1ZoXzbwkCwlUGhw1ypBmx3hQfxNyuNl6TLiQsgHURMwikGx1CQQG6dEeefGfuGKxuiOOEPmR4/I9POSroKrH3DEGy7EMLdtxFcNmvTbRzlNQ61n5e5Xfd5uB1r15wvrfD6veE70ExZZ1w4UzwkiujmFAZ6THaV56Pcex3hIqqNNQTDpZ2xH+pS7ZAlOdQjVgeMUw0ZZwi7EhaBdm6NREOS/aIB8mULeeW7RBbE51TxhD8AeutFkWvrHf01EVlgKaZM0MqdIJoBcTqpqTCU1Ml2om8KH0GXjSVobhCWSbgQhYyFBiYX309p1uog7bJw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=wCs7j08uF9YYBwz/xYFJYhlO1cvarGot3l4rViefqFk=;
- b=TnF5R7nvpa5Ho1xIoTKAu3H8wmF6npqElPHv7oPE3FfNjNm2BcZDE2n+CWS+mCYbN+/4hrw/ye8zHmOzVQiFGTSudPDa7GROP0IzeLzU9yT+nQQdonDD3+r98JIcd5bFYaV7+mRWHn/ttaKjUWU4RXSN7aieaUhPsgBOh1mSj9bdTEyir/zJ+lpgf+k9JOvaYXzgtlzWi4BW33UC4g9+VyND2ZoD4v5yvKdpPkp+76fbkg2OKW9ExdZKbzVI4FSWFUA/999l6swAEpEQ/t49z+1wkvGv4A0UVyqqWUlxgjhkvOI78jXEgu1J/QXVf8/1IOMbKHtD5eZ9S/RdZboEaQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=wCs7j08uF9YYBwz/xYFJYhlO1cvarGot3l4rViefqFk=;
- b=J5jaK2jIJTGvzplIvRhZCGaafLWRNUksBnP6PcA9jqD05oSYBjmwHEKaf+CcFXkCeVEeCc/oEkW5FXPRsUJRdJ/s2LdfzWl7F/cB+Qq4SOK7MkTOBBzSO0EIfkKauo0hRKBCG/S5EEH+r/C5Px6jpaxUk3eLO0d5+L2MsEaqQKQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by CW1P265MB7847.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:214::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 14:14:55 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 14:14:55 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 02 Dec 2026 14:14:54 +0000
-Message-Id: <DNAB5Z4K0J7P.2DPSWHTLXOW6E@garyguo.net>
-From: "Gary Guo" <gary@garyguo.net>
-To: "Gary Guo" <gary@garyguo.net>, "Simon Song" <xinmengs@nvidia.com>,
- <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
- <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
- <linux-pci@vger.kernel.org>
-Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
- <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
- <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
- <boqun.feng@gmail.com>, <bjorn3_gh@protonmail.com>, <lossin@kernel.org>,
- <a.hindborg@kernel.org>, <aliceryhl@google.com>, <tmgross@umich.edu>,
- <jhubbard@nvidia.com>, <ecourtney@nvidia.com>, <cjia@nvidia.com>,
- <smitra@nvidia.com>, <kjaju@nvidia.com>, <alkumar@nvidia.com>,
- <ankita@nvidia.com>, <aniketa@nvidia.com>, <kwankhede@nvidia.com>,
- <targupta@nvidia.com>, <linux-kernel@vger.kernel.org>,
- <zhiwang@kernel.org>, <zhiw@nvidia.com>, <boqun@kernel.org>,
- <daniel.almeida@collabora.com>, <tamird@kernel.org>, <work@onurozkan.dev>,
- <jgg@ziepe.ca>, <bhelgaas@google.com>, <kwilczynski@kernel.org>,
- <dri-devel@lists.freedesktop.org>, <peter@colberg.org>, "Liam R. Howlett"
- <liam@infradead.org>, <linux-mm@kvack.org>, "Lorenzo Stoakes"
- <ljs@kernel.org>
-Subject: Re: [PATCH v4 0/5] Rust VFIO PCI support and NVIDIA vGPU driver
-X-Mailer: aerc 0.22.0
-References: <20261127224928.1511382-1-xinmengs@nvidia.com>
- <DNAAVFHNUWQC.1SVOQS0MZ5UWW@garyguo.net>
-In-Reply-To: <DNAAVFHNUWQC.1SVOQS0MZ5UWW@garyguo.net>
-X-ClientProxiedBy: LO4P265CA0129.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:2c6::20) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xH2UAu7B
+Received: by mail-ed1-f48.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso23664621a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:16:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796220962; cv=none;
+        d=google.com; s=arc-20260327;
+        b=kbZduytbgQ5MKk2bLgfjm46V3WK9XDgedaKZlxNUv6YlRSYvedoZP5u9YU0QVQfh9B
+         17h4kQWgB0zY7+HK77Brg/n1dtJFSZGYpmsuscO4glijkg5R14P/JpXt3tmnF03OZWcf
+         aJEc/KGbnygoSwN70XvwG0fxh06gRnymGG3h2kZFYA1IBgIfWrFHZo4tAgLZjOCe8EXf
+         6LcpZ8iCE31wsDoStu+8cVNl3ODS+cH1hyHV3/p2WzaU+//3z3HEp3mFB4KWQa1GzNol
+         mGuRB3fuwHIpn+/bAOkkvpkNnJeGzo7u6FGrVexeY21syTdPVImKapMqRaGRJtqKt6c5
+         NFmw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
+        bh=ueA7AoLedaIWAjAg18HM9vw3vfye/YziRnFmX4T7dx4=;
+        fh=Rxd4n2WUF3f+ZLbSv8v7LPvCom7Fm5Ksiv8W1WPT9fw=;
+        b=bm/PmrM29KeYAh1+1wrD4IV8lT5ViJHG4zH2h+TraUe7A16tixaZCKFUMaBf200G4G
+         i4a8JjkqEc66VNOZJ5eJsuitRhirAF6F5ZZzLAzQr97gjtnxayLmP9y39CG8cb4dfaYz
+         7VMbTZXN8jLlc3LoXXqBPHyjQX5huSZueVB8G9Ug424zJ9nAvh+tRP0ki5zHHB+yw3Hw
+         MCxsTUZ8ON20eCgEZw+u41k8Qce6wNkkUSVZBauBpQQBW2xVVbgS03zNlltgFQki9Xsb
+         RvqEBwB9JWM3NKoH+wkNfz6ZuBsSa6fT0oW+vBC2kdO//AJudksiXJdV5yVqTR0Mjnp9
+         giDg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796220962; x=1796825762; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ueA7AoLedaIWAjAg18HM9vw3vfye/YziRnFmX4T7dx4=;
+        b=xH2UAu7BGoS73hijBSbumHEEvZBB5l6Ualrs3tRdtUS9xqbD0+8I5l+Fmm7bwrnKky
+         rbrWIktNoPmk8j/TeSA6VnWJ0nUmtzzjuTicL4R887AFuU3CYkzjkawYvdYkgPiiwals
+         FG8lhwYelXXL6bV4ugvW0c3alg/vFqVU9Et8ZVwUKaF+AuB3xWKDdpsHmWVuv7MUHsU7
+         848E1YLHsXJeCH+upIQpDXy7gYaZrr+CrtLcH6jMR5Y/ryzlLiWNvt9hHA4XVfwlbgJN
+         xF/5d2sFaJjNvHim0fz2C/NZvxZfZqymAwTF48e2r4DiD8WzoRmjeXKARXC9p491LhI+
+         YAOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796220962; x=1796825762;
+        h=content-type:cc:to:subject:message-id:date:mime-version:from
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=ueA7AoLedaIWAjAg18HM9vw3vfye/YziRnFmX4T7dx4=;
+        b=O8iEV7/pJBlvO0QK9CcA5JSjx+ryxLYmko8w+o07ysPaD2RyTOMhs31qSQtIMkNeSL
+         hwMA17av3RgOM1dZ+cA3ojCK/G1ZnWHZAuSSIR/KuOQLpRBIty0CEHHbO2Zm/gjgQtOP
+         x2SLlXC3XV0qa5hIXfTGFXFjwGcjYA34npFF44tyLvFwmVAH/RetNv8eie4r8TF3sBa1
+         J2zfkKpKWqDbsu4h3kIWilGFnxDPKY4ZV37c/tSZ+SR3ne74WXIh8XciuNVi12kGkH4q
+         WmanhstmIukufbEdtiGnQnzbsuvBfBb4HybNljSeni2PsMQcDAjNhnGVXWUdpctAR+9X
+         5r6A==
+X-Forwarded-Encrypted: i=1; AL+hErHnOHmVwgqDikAdEpbAyLLiJCE3WhmC9aDLif8XiJVsi4/SQBfkPj2I55vAY/6REk0IHT374yMSv/T+Zc4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6jbKdlFTh854w3eoKszggGG2eZr4k4+IAnUJLccWnKVOAIb2q
+	VqYF58XOe0nc/jp2vE5o5nsC/2V+KBViqIB3WQHl4792KFowV5YYkMjKKd5skjOcbRxh8IDbm5G
+	owykiDMNmSjrGBYY7kOPU57rM/luWtFU=
+X-Gm-Gg: AZFdTZeePoJupI8gCeTnEOBCkzCUaxI1w4ksI9N7MXDFYQHVBtwPpliy/lIUKCEwgj0
+	euRZd1G1B3Z0ENtVHtPA/tfg0qSMJK36jQ53hbwvU53e6ggD/Z1Ki7gVd0iCrc24gSXV5FGOkZN
+	35BZOyxnWE7a8Yb/Kf4nGjTq+7ZoNBUAD7fe+tiwlWsLNQDyYaojh+GEhjV/T6dBZ+ITlXfWHjX
+	MsKNgls1vzw8M7Jlu0LrW7iMppdM6Y9gFCynZmlWmyrpk/P5IxhewP1CnPyfiM7PNmBYydT4AAp
+	QM53hukHdRMg6dofOR0+6m0PdXurc1lvbzO43sSlhuJCVCW/Yn7AKhdCGVhYdVH1jAqCgV6GL0s
+	GZ5dBRNsEQ7ZSJ3NVJyumY7hS5Obz7iSFZGoQZygPwKkVfBmJsIj9cPLkrZqUQX1jN6pFyOkn2T
+	+FG38=
+X-Received: by 2002:a05:6402:a541:10b0:6b4:8b1e:2866 with SMTP id
+ 4fb4d7f45d1cf-6ba1fc1e505mr23328399a12.16.1796220961593; Wed, 02 Dec 2026
+ 06:16:01 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Wed, 2 Dec 2026 06:16:01 -0800
+From: m9.akhlaghpoor@gmail.com
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,154 +105,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|CW1P265MB7847:EE_
-X-MS-Office365-Filtering-Correlation-Id: f25ab1a7-2540-4219-53b6-08df507ea3a5
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|376014|7416014|1800799024|366016|23010399003|5023799004|4143699003|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021130227099003|261021135927099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261021123027099003|261022115727099003|261028144727099003|261102123227099003|261026140227099003|261026130827099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	ginIrv3a3irl+iuILfEvw8PkMqrTGVWNW/g/NYcluDm2FYnXcFcBBUQo8IDrkQ/cuQfQGKK3GxGVsDipB8ztMSlRyh3rMEKZd13eLlIuGcQ5LrW8dYX5Uyug/UYOIIoFmmpvtMzloa+zhs85gQY4RAEEPETcsdN2j0QUFdxY7HBf7hMU9jt59K1U6E1UdBM0H4SggJM/suXEVlY1Trjp8watWQkfUn2GNIZ5yrgg9XQS2jUobVChzILzaAIUlC2066mhb185P97Kkf+hQDiwyu4x/uBGMvpuNkVeV6bTFqrYp4/qHsKpEl1SYrIgA042UxB42ZpCSqwf46WMz0+iIisenTTLadG2iESs4piWLwQGKWDX+6BN17FezT5BvHwXhEhOFpS7HSvHxLUfUe3eM7MflQgyKd7n3FqXFcnh/4M9WoG70x92GNgjXdo9ICL3jjhYjK1qND/5Cq8zBnVp9dJK9Bz6srvbcRTO5C6SMI6fDnbIRN2RdUMtZ373iS+07Gyl09/2UwpaV3YsmiD9R0yYkyNVdB9ME66uwn46M47rWZaJgihePR6QTOgvhQPSJOOFMokQJxMe/TJuXKR+M94PkVoIT9LAfgHgwTqUc7IYJeLk00CLBQe8Jtha3DFB
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021130227099003)(261021135927099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021123027099003)(261022115727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026130827099003)(261026121527099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?QndZVmU3N2FCSUREbDVtMTNxd0x5ZG9xQUwrOGFMQkhyYkpPQWJqSlR4ekFG?=
- =?utf-8?B?ODFLUVRmMDJ5TXJqLzN6QTZySXg3V0JoSUdIUVFGMkpXa0tEdmxNYTFUZVNK?=
- =?utf-8?B?em5MSU9id201QUxuMlBEOWxhQ2s5TnBreXovZFRMMVhPaVpHbklJV2FLRUc2?=
- =?utf-8?B?alpFUmQyL0NTRS9FdjdxNXZpbktqajRWcjJxVWQxRkx4aDRTOGFld3Z4VkRI?=
- =?utf-8?B?MEVyeFhMMmVBT1RrTzl1RTlPQmZmVGVMc0dxR25lQ3N0eWpnTlZYNFA0VmJa?=
- =?utf-8?B?dWRJc0RqK2xVM1JJWG5TMkZpUWlBdXZIalUvL2oyd2lqZmJSVFNGL3FkUFRr?=
- =?utf-8?B?Q2VPRCtPWDZZdHFKM2t6d3Z0N05heTBXNGtxUzhTSHkrd2NNekNlNFhRSlRi?=
- =?utf-8?B?bVpEOWFnZjhEdXR5TlA3NEVyUzNac1J2TjVsdEV6ZlEycnBJMnZqUTE1NWtF?=
- =?utf-8?B?SDJWdk5hc1BtWG56dTdRekRTSFlYVE9sQ3pQMG82REZEcE10N3ZTVHlPeUFW?=
- =?utf-8?B?QUVxamFjbjFVSGxvZU9LelFGTkNUUWMzN0txY24yQ2w0SDRYWVE1K2NoZ1Nt?=
- =?utf-8?B?VFg4Z1BaWHZ3a1VYQ2dOL3o1L1lGc0JjbTVyK0pJSkRWNnVQZk9XN1VGZWEr?=
- =?utf-8?B?SDZIbC9oOTZrMmdLeVNPOGQ1TzNMZFE3WHY0VXQrSGhYNCtDVFFHYmgzRkFE?=
- =?utf-8?B?UlpSa3prbjF6ZEZSNTJEMmw1SWwxUHVwWHNMNkFGTm5ZdUhzVmNLUG1YZ09F?=
- =?utf-8?B?UmVWbU9pTnZrK2hKVEVvSlB1VS9DLzFtN1RUeFYwcGN0ZEdoM3VLeE9QTHZS?=
- =?utf-8?B?a3lVSmNjTnluYTV5V1F2dUxqZFVwNXF4V2g0TmppY2VmNHJrQktiaFFhVzk1?=
- =?utf-8?B?YlA5aFRTNXl6ak9OdHdrcjkrTGlHbGJTWm03b2JyV1ZsYk1rV1UwTjY5WWhq?=
- =?utf-8?B?US9PTzFPNHh6UldDZm9mR1NZdDFQMkFtL2xWSUpoa0lySVZuQjdMQ3ViUjB1?=
- =?utf-8?B?WFdKbks3cGtYeHYzMnR1NTdhaXcxSGJBalFBOW9LREU3dHliL0xiS3pROCtR?=
- =?utf-8?B?Z1VCbjAwdWFGaVB2SzVHMHl2dFcxTDhFL2M0bHN0L0NnREIwdVZQQThTUkZG?=
- =?utf-8?B?U21GLy9qbWJqVmlHT2xwUit2LzljY1YzMVZ6OXJPSitSM0hGdFRFckl1b2xu?=
- =?utf-8?B?dG5VOC8raTFQejhyYnVvM1BDT3JNcnZVUERmVThsZ3JoNU1wL1lJSXlCT3kr?=
- =?utf-8?B?VzdXZ2Z5aitMVFVoWUc3blB4a3k5Z3JuT01JWHdvWEt0WmlQSXJYTEQxSHd2?=
- =?utf-8?B?eWdQbHlrYUNmdjhRRHk3NTc4RUN5Wk1DaTQzTHQ5dkd6RVpOc0IzNyt5Y1BI?=
- =?utf-8?B?R1VVRWZFcVBFOUk2anNmUTN0SWVJZDJYK2ZsaklsWmErSlB6SnptbjJIMDRp?=
- =?utf-8?B?bmhMbi9oQ0NrVW5NMmY0NVRJMzBBQzA4ZXk1OWVUc3pXVy9rWHZLcDFNajF0?=
- =?utf-8?B?bTVrWkdHbFdFVnI3NmY1OEVaK0FOWUVBbjQxNTMrV3dYd25oelRENUFBSzZw?=
- =?utf-8?B?VFkwTUt0UzFaWjJWQkF4dm5OYWE1MlNGNTRkWXlGWTFtSnIxZXMveVJCbDF4?=
- =?utf-8?B?T044V1VMRjhvVTVVdlh5aWUzTlVGU2dNbDhSUm5KU1A4ckRXZVJxaXp4QnM1?=
- =?utf-8?B?bHhoTktVVTJIRCt5U1FEUE1VdlpDeEI1NnFtY09GRGhROTdNOFZtcFFGRGgv?=
- =?utf-8?B?VkZtSXN4dHl6WEhLWlhlK2JaTnA4djl4QVdhV0RoV0F1cGJMVVdtSWc4Zkt6?=
- =?utf-8?B?MWZURndWWlhoL09KL1Y5U3VlOGZyNmdRazZyZ2U1TzdHTm4wV1NFUVdmYS9h?=
- =?utf-8?B?WDlESTlpZXJKU3B4OVVqTjA5aThFYjZETStWMmRMQzAyNzV2VHJqSXlPMWh4?=
- =?utf-8?B?czN4M2xiVWx0bzJONE9ZNUpEMjFtc1lnRm5Uc1M4WmRUNjFEaUJST1VjdUFo?=
- =?utf-8?B?ZjVaTC9HZk5rNHh4dmFRUnptRGZreTJpa3lvaVFHUUF6VU5VNHdnaHhIUitH?=
- =?utf-8?B?czgzeW5FSkV2SVB1MUVMZG1JRkdXdS8xMkJCb1ZsT3hHLzFzT1VUdDN0VFNQ?=
- =?utf-8?B?TW5HdEl3bk9zaitoQy84RUJpS3pMZWNnWGtDYUFTbE83Uis3MnY1aU5NYStS?=
- =?utf-8?B?VXFEN09uSzltVkt5UmhjWVltc2ZGb3V3dXJCOW5MVUs1TlYwN0ZQVUJqRzlj?=
- =?utf-8?B?OXVvVVlDNzF5cm1PVG81RGhJVG9WUnRyRmRtTm5PMkRWZVRQQ0NWc3cvWFdp?=
- =?utf-8?B?aGZUVHh6YXc4ZkxsdmJicUpQa2xBbVlMVzJuVG4wN2h3RXhEV1BlQT09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: f25ab1a7-2540-4219-53b6-08df507ea3a5
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:14:55.2856
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: eQUZA0XNs3C3mjD0FHgl8/hbVuBgGfumcOZw5GfuZTPR2KlbM/xyoxIu/RCzCgGJJ8+gjmKr4fjEtLMBbT6aow==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CW1P265MB7847
+Date: Wed, 2 Dec 2026 06:16:00 -0800
+X-Gm-Features: Aa3M54qpXuO8PJm4z1DlCTIRttiFXHJXXLYy2e1Tumy9u70jEEkdV5nqc6tQUs8
+Message-ID: <CAFWAxQ-cz1AFdfV1bHYUjfHYZAT=21HrQRkep019qaXsNWiDCQ@mail.gmail.com>
+Subject: [PATCH] f2fs: fix dirty quota page accounting during quota transitions
+To: jaegeuk@kernel.org, chao@kernel.org
+Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Wed Dec 2, 2026 at 2:01 PM GMT, Gary Guo wrote:
-> On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
->> This is v4 of the Rust VFIO PCI abstractions and the NVIDIA VFIO variant
->> driver [1]. The driver uses nova-core's typed SR-IOV PF interface to
->> create, reset and release vGPU instances while VFIO provides userspace
->> access to the PCI device.
->>
->> Patches 1-5 of v3 were applied to driver-core-next, so this version
->> carries the remaining patches. Patch 1 adds the VFIO device handling
->> common to all buses. Patch 2 adds two VmaRef accessors for patch 3, the
->> VFIO PCI abstractions. Patch 4 publishes the typed Nova PF interface,
->> and patch 5 adds the NVIDIA VFIO variant driver.
->>
->> This series is based on driver-core-next. Patches 1-3 need nothing else.
->> Patches 4 and 5 also depend on v5 of Alok's vGPU manager series [2] and
->> can follow once it has landed.
->>
->> Runtime PM is still not part of this series. It will follow once the
->> generic Rust runtime PM support [3] and the PCI bus handling for it are
->> available. Until then, vfio::pci::Registration keeps the device runtime
->> active while it is registered.
->>
->> Link: https://lore.kernel.org/nova-gpu/20261119215046.2892839-1-xinmengs=
-@nvidia.com/ [1]
->> Link: https://lore.kernel.org/nova-gpu/20261124135937.18583-1-alkumar@nv=
-idia.com/ [2]
->> Link: https://lore.kernel.org/all/20261124113555.2480381-1-beata.michals=
-ka@arm.com/ [3]
->>
->> Danilo Krummrich (2):
->>   rust: vfio: add PCI variant driver abstractions
->>   vfio/nova-vgpu: add the Rust VFIO variant driver
->>
->> Simon Song (1):
->>   rust: mm: add VmaRef::size() and VmaRef::pgoff()
->>
->> Zhi Wang (2):
->>   rust: vfio: add common VFIO device handling
->>   gpu: nova-core: publish typed SR-IOV PF APIs
->>
->>  drivers/gpu/Makefile                    |  15 +-
->>  drivers/gpu/nova-core/driver.rs         |  34 +-
->>  drivers/gpu/nova-core/nova_core.rs      |   3 +-
->>  drivers/gpu/nova-core/vgpu.rs           |   1 -
->>  drivers/gpu/nova-core/vgpu/vgpu_api.rs  | 171 +++--
->>  drivers/vfio/pci/Kconfig                |   2 +
->>  drivers/vfio/pci/Makefile               |   2 +
->>  drivers/vfio/pci/nova-vgpu/Kconfig      |  20 +
->>  drivers/vfio/pci/nova-vgpu/Makefile     |   3 +
->>  drivers/vfio/pci/nova-vgpu/nova_vgpu.rs | 418 ++++++++++++
->>  rust/bindings/bindings_helper.h         |   4 +
->>  rust/kernel/lib.rs                      |   2 +
->>  rust/kernel/mm/virt.rs                  |  14 +
->>  rust/kernel/pci.rs                      |  12 +
->>  rust/kernel/vfio.rs                     | 462 ++++++++++++++
->>  rust/kernel/vfio/pci.rs                 | 812 ++++++++++++++++++++++++
->>  16 files changed, 1930 insertions(+), 45 deletions(-)
->>  create mode 100644 drivers/vfio/pci/nova-vgpu/Kconfig
->>  create mode 100644 drivers/vfio/pci/nova-vgpu/Makefile
->>  create mode 100644 drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
->>  create mode 100644 rust/kernel/vfio.rs
->>  create mode 100644 rust/kernel/vfio/pci.rs
->
-> Which tree is this created against? This doesn't apply against rust-next,
-> linux-next nor drm-rust-next.
->
-> I checked that the status of all 4 versions of the series is "Failed to A=
-pply"
-> on Sashiko so this series never went through Sashiko review.
+F2FS_DIRTY_QDATA relies on S_NOQUOTA to decide whether a dirty page
+should be counted. The problem is that this flag can change while a page
+is still dirty.
 
-Some additional (hopefully helpful) information then just complaints:
+During quota activation, a page can become dirty before S_NOQUOTA is
+set and then be cleaned after it changes. We end up decrementing
+F2FS_DIRTY_QDATA without a matching increment, which can leave the
+counter negative and trigger a BUG in f2fs_put_super().
 
-You should include base tree information in your series. See
-https://git-scm.com/docs/git-format-patch. This means a base-commit tag and
-prerequisite-patch-id tags for all dependencies. B4/Sashiko/Kernel test rob=
-ot
-can use these information to discover the proper base tree and required pat=
-ches
-so your changes can be tested and reviewed.
+Fix this by tracking how many dirty quota pages each inode has
+contributed to the counter. Updates are serialized with a per-inode
+lock, and the count is reconciled when the quota state changes.
+The exceptional quota-off paths are handled as well.
 
-If you use b4 to manage your patches, it has dependency management tool so =
-this
-can all be automated: https://b4.docs.kernel.org/en/latest/contributor/prep=
-.html
+I tested this with the syzbot reproducer on a kernel built with LOCKDEP.
+The run completed 206 F2FS mounts, exercised the quota-on path 205
+times, and reached f2fs_put_super() 206 times without any observed
+kernel warnings or BUGs.
 
-Best,
-Gary
+Fixes: 2c8a4a282334 ("f2fs: expose quota information in debugfs")
+Reported-by: syzbot+467d56faa7809a907f05@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=467d56faa7809a907f05
+Signed-off-by: Amirhossein Akhlaghpour <m9.akhlaghpoor@gmail.com>
+---
+
+diff --git a/fs/f2fs/f2fs.h b/fs/f2fs/f2fs.h
+index 6941891..3cb995e 100644
+--- a/fs/f2fs/f2fs.h
++++ b/fs/f2fs/f2fs.h
+@@ -959,6 +959,9 @@ struct f2fs_inode_info {
+ 	unsigned int ioprio_hint;	/* hint for IO priority */
+ 	struct f2fs_rwsem i_sem;	/* protect fi info */
+ 	atomic_t dirty_pages;		/* # of dirty pages */
++	spinlock_t qdata_lock;		/* protects quota data accounting */
++	int qdata_pages;		/* pages reflected in DIRTY_QDATA */
++	bool qdata_transition;	/* quota state is changing */
+ 	f2fs_hash_t chash;		/* hash value of given file name */
+ 	unsigned int clevel;		/* maximum level of given file name */
+ 	struct task_struct *task;	/* lookup and create consistency */
+@@ -2866,13 +2869,48 @@ static inline void inc_cache_count(struct
+f2fs_sb_info *sbi, int count_type)
+ 		set_sbi_flag(sbi, SBI_IS_DIRTY);
+ }
+
++
++static inline void f2fs_reconcile_qdata_pages(struct inode *inode)
++{
++	struct f2fs_inode_info *fi = F2FS_I(inode);
++	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
++	int desired = (fi->qdata_transition || IS_NOQUOTA(inode)) ?
++			atomic_read(&fi->dirty_pages) : 0;
++	int delta = desired - fi->qdata_pages;
++
++	/* Caller holds fi->qdata_lock. */
++	if (!delta)
++		return;
++
++	atomic_add(delta, &sbi->nr_caches[F2FS_DIRTY_QDATA]);
++	fi->qdata_pages = desired;
++
++	if (delta > 0)
++		set_sbi_flag(sbi, SBI_IS_DIRTY);
++}
++
++static inline void f2fs_set_qdata_transition(struct inode *inode,
++					      bool enabled)
++{
++	struct f2fs_inode_info *fi = F2FS_I(inode);
++
++	spin_lock(&fi->qdata_lock);
++	fi->qdata_transition = enabled;
++	f2fs_reconcile_qdata_pages(inode);
++	spin_unlock(&fi->qdata_lock);
++}
++
+ static inline void inode_inc_dirty_pages(struct inode *inode)
+ {
+-	atomic_inc(&F2FS_I(inode)->dirty_pages);
+-	inc_cache_count(F2FS_I_SB(inode), S_ISDIR(inode->i_mode) ?
+-				F2FS_DIRTY_DENTS : F2FS_DIRTY_DATA);
+-	if (IS_NOQUOTA(inode))
+-		inc_cache_count(F2FS_I_SB(inode), F2FS_DIRTY_QDATA);
++	struct f2fs_inode_info *fi = F2FS_I(inode);
++	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
++
++	spin_lock(&fi->qdata_lock);
++	atomic_inc(&fi->dirty_pages);
++	inc_cache_count(sbi, S_ISDIR(inode->i_mode) ?
++			F2FS_DIRTY_DENTS : F2FS_DIRTY_DATA);
++	f2fs_reconcile_qdata_pages(inode);
++	spin_unlock(&fi->qdata_lock);
+ }
+
+ static inline void dec_cache_count(struct f2fs_sb_info *sbi, int count_type)
+@@ -2882,15 +2920,19 @@ static inline void dec_cache_count(struct
+f2fs_sb_info *sbi, int count_type)
+
+ static inline void inode_dec_dirty_pages(struct inode *inode)
+ {
++	struct f2fs_inode_info *fi = F2FS_I(inode);
++	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
++
+ 	if (!S_ISDIR(inode->i_mode) && !S_ISREG(inode->i_mode) &&
+-			!S_ISLNK(inode->i_mode))
++	    !S_ISLNK(inode->i_mode))
+ 		return;
+
+-	atomic_dec(&F2FS_I(inode)->dirty_pages);
+-	dec_cache_count(F2FS_I_SB(inode), S_ISDIR(inode->i_mode) ?
+-				F2FS_DIRTY_DENTS : F2FS_DIRTY_DATA);
+-	if (IS_NOQUOTA(inode))
+-		dec_cache_count(F2FS_I_SB(inode), F2FS_DIRTY_QDATA);
++	spin_lock(&fi->qdata_lock);
++	atomic_dec(&fi->dirty_pages);
++	dec_cache_count(sbi, S_ISDIR(inode->i_mode) ?
++			F2FS_DIRTY_DENTS : F2FS_DIRTY_DATA);
++	f2fs_reconcile_qdata_pages(inode);
++	spin_unlock(&fi->qdata_lock);
+ }
+
+ static inline void inc_atomic_write_cnt(struct inode *inode)
+diff --git a/fs/f2fs/super.c b/fs/f2fs/super.c
+index 1071059..8c4d17f 100644
+--- a/fs/f2fs/super.c
++++ b/fs/f2fs/super.c
+@@ -1853,6 +1853,9 @@ static struct inode *f2fs_alloc_inode(struct
+super_block *sb)
+
+ 	/* Initialize f2fs-specific inode info */
+ 	atomic_set(&fi->dirty_pages, 0);
++	spin_lock_init(&fi->qdata_lock);
++	fi->qdata_pages = 0;
++	fi->qdata_transition = false;
+ 	atomic_set(&fi->i_compr_blocks, 0);
+ 	atomic_set(&fi->open_count, 0);
+ 	atomic_set(&fi->writeback, 0);
+@@ -3359,6 +3362,21 @@ static int f2fs_quota_convert_inline(struct inode *inode)
+ 	return err;
+ }
+
++static int f2fs_dquot_quota_off(struct super_block *sb, int type)
++{
++	struct inode *inode = sb_dqopt(sb)->files[type];
++	int err;
++
++	if (!inode || !igrab(inode))
++		return dquot_quota_off(sb, type);
++
++	f2fs_set_qdata_transition(inode, true);
++	err = dquot_quota_off(sb, type);
++	f2fs_set_qdata_transition(inode, false);
++	iput(inode);
++	return err;
++}
++
+ static int f2fs_quota_on_mount(struct f2fs_sb_info *sbi, int type)
+ {
+ 	int err;
+@@ -3375,7 +3393,7 @@ static int f2fs_quota_on_mount(struct
+f2fs_sb_info *sbi, int type)
+
+ 	err = f2fs_quota_convert_inline(sb_dqopt(sbi->sb)->files[type]);
+ 	if (err)
+-		dquot_quota_off(sbi->sb, type);
++		f2fs_dquot_quota_off(sbi->sb, type);
+ 	return err;
+ }
+
+@@ -3422,7 +3440,10 @@ static int f2fs_quota_enable(struct super_block
+*sb, int type, int format_id,
+
+ 	/* Don't account quota for quota files to avoid recursion */
+ 	inode_lock(qf_inode);
++	f2fs_set_qdata_transition(qf_inode, true);
+ 	qf_inode->i_flags |= S_NOQUOTA;
++	f2fs_set_qdata_transition(qf_inode, false);
++
+
+ 	if ((F2FS_I(qf_inode)->i_flags & qf_flag) != qf_flag) {
+ 		F2FS_I(qf_inode)->i_flags |= qf_flag;
+@@ -3463,7 +3484,7 @@ static int f2fs_enable_quotas(struct super_block *sb)
+ 				f2fs_err(sbi, "Failed to enable quota tracking (type=%d, err=%d).
+Please run fsck to fix.",
+ 					 type, err);
+ 				for (type--; type >= 0; type--)
+-					dquot_quota_off(sb, type);
++					f2fs_dquot_quota_off(sb, type);
+ 				set_sbi_flag(sbi, SBI_QUOTA_NEED_REPAIR);
+ 				return err;
+ 			}
+@@ -3593,7 +3614,9 @@ static int f2fs_quota_on(struct super_block *sb,
+int type, int format_id,
+ 	if (err)
+ 		goto out;
+
++	f2fs_set_qdata_transition(inode, true);
+ 	err = dquot_quota_on(sb, type, format_id, path);
++	f2fs_set_qdata_transition(inode, false);
+ 	if (err)
+ 		goto out;
+
+@@ -3613,13 +3636,15 @@ static int __f2fs_quota_off(struct super_block
+*sb, int type)
+ 	int err;
+
+ 	if (!inode || !igrab(inode))
+-		return dquot_quota_off(sb, type);
++		return f2fs_dquot_quota_off(sb, type);
+
+ 	err = f2fs_do_quota_sync(sb, type);
+ 	if (err)
+ 		goto out_put;
+
++	f2fs_set_qdata_transition(inode, true);
+ 	err = dquot_quota_off(sb, type);
++	f2fs_set_qdata_transition(inode, false);
+ 	if (err || f2fs_sb_has_quota_ino(F2FS_SB(sb)))
+ 		goto out_put;
+
+@@ -3663,7 +3688,7 @@ void f2fs_quota_off_umount(struct super_block *sb)
+ 	for (type = 0; type < MAXQUOTAS; type++) {
+ 		err = __f2fs_quota_off(sb, type);
+ 		if (err) {
+-			int ret = dquot_quota_off(sb, type);
++			int ret = f2fs_dquot_quota_off(sb, type);
+
+ 			f2fs_err(F2FS_SB(sb), "Fail to turn off disk quota (type: %d, err:
+%d, ret:%d), Please run fsck to fix it.",
+ 				 type, err, ret);
