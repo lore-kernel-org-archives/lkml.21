@@ -1,63 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.42.104.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.132
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203279;
-	b=5jutdipqDtH5ObD8w0woLRUJJaAZjM32WdXK3cMzGsESFW/1Q4iAebVLslbEev+yphqx
-	 ZVIPSx3Tqctw64HB0d7V3T6gJkG3x+doy4O4/ZF4GfWTBUmkq77ENHWkkhPeKol7hgOBo
-	 9iBLnw7JS1u83i9ldaOMJFg51+qHl4fKGkJiLTN3LBzZsVmlbQRYN4x73nj+BDcsfvBBj
-	 R5dkaJOYOwNLGb0TEdsLckpDZYP0GZHHFimYO+tsj1KwSkPe4M9188UHhndpVXNQFT6jG
-	 fMLemms3XNPj2J5qqvXiQ9Fs58jRxdqt8KHuaC54J4LDWRkoD+x3EuJmiVABObJ/QQQ==
+	t=1796203337;
+	b=Jwx006019F+gp5edk4dIMfHJQ90RO6iQPWx3gJfzSeBulDpY7S1dkLlbpxMLp+sJmeIL
+	 AShiqg2DXt2uAfjB9z2Xlj35phFdhg8cYX+w032OpO3+keEb4fDTzO/lFlx705p2ELRtd
+	 Usw1chn5P2sMhEVLut7ZjakHVezOUKMfqA24s2B7gqT0uZrDtBCJicNUG5W8haWyNnTPW
+	 3rTfF95ASuXGiNv4wA5VHk4y7Mhy9NC5SRbcQE6ANiSBnQQJI9nCHg3tKkV2YR+DlAySs
+	 1bwvUZccmqyd4F9CQGxu2XdlPD/yr85IaZrYeSMyylSrgVai89sprFVDMtbQfq3y/vQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203279;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-Get-Message-Sender-Via:X-Authenticated-Sender:X-Source:
-	 X-Source-Args:X-Source-Dir;
-	bh=ZQ62lpZgoFjCWJ835uuI5LOYNCOGsaxXLheLfDY3Uyw=;
-	b=3cNGL7+SRnDPUeYcDtLNj1i+tJKN3GowsfN1LBUtdgcyxi7egKNdSSD4jpbJohfQgs0C
-	 MC20SjX6ipAa2w4PGWHEMC9uwbaP6J69I0NOKwN/wM8Qr3Mu1Aay6gGap/CU/bRXfAcO2
-	 VNURANFoJh+ORFDRFdPIlZn6480wkElRKtC4rVhnVbm5gNBztU/i1wIJvKXQe015jCfk+
-	 schTu92GfOIMHi8FSBBP8T0uK4SPLRIWa4x6AAh/1Mu7jxZa/c/lC+oQfkq0mHXrwOQEZ
-	 zsspUIMbmAN1JT9YV8rKgCdPIGZzRKG1vorDDI0XJMeZ9ShI3T0et7cWAum9CYYQr0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203337;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=whscy95Z2VH3GwzIF2OYi48vPdlR383m2UYWoQ+yoK8=;
+	b=FR+EyzZdwyCZa39TyPiF5LOVxE8yyX0Tl0cRpPYCLhAbYtKYRzVNqr1eULeZs8w1kASS
+	 9x5sV5SnPccvCj1T/NHm1ex5+2ug0TCXP72h+RvCbiEToF5F2eEJ55HDsIkguJZMggkYz
+	 yqBKObqsFxb5foEk66jTBHWXIwFyH65vpaN48bhTDwgKS2JVcld+b73I3z9sN0tVT0vux
+	 PIqmxKwG/strZmFAe6eAjd2SSd1hgR6x2rzMH026KHXP9QShRCsY3iTp2OUN3RcHpUjHq
+	 ghzEKsDdeNx4dJl5Y1Fgdhwy0vUtqzJD3DzEhllChXCieWVmwN8EmJY8yZPKx9mHQPA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=superkali.me;
-	spf=pass smtp.mailfrom=superkali.me;
-	dkim=pass header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b="Y/w3DSvg";
-	arc=none smtp.remote-ip=92.42.104.18
-Received: from fr5000-r.dnsiaas.com (fr5000-r.dnsiaas.com [92.42.104.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=F2p74ST3;
+	arc=none smtp.remote-ip=115.124.30.132
+Received: from out30-132.freemail.mail.aliyun.com (out30-132.freemail.mail.aliyun.com [115.124.30.132])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC9F606A331;
-	Wed,  2 Dec 2026 09:21:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AC9F606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=superkali.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=superkali.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CED606A31A;
+	Wed,  2 Dec 2026 09:22:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CED606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=superkali.me header.i=@superkali.me header.a=rsa-sha256 header.s=default header.b=Y/w3DSvg
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=superkali.me; s=default; h=Cc:To:In-Reply-To:References:Message-Id:
-	Content-Transfer-Encoding:Content-Type:MIME-Version:Subject:Date:From:Sender:
-	Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender
-	:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
-	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=ZQ62lpZgoFjCWJ835uuI5LOYNCOGsaxXLheLfDY3Uyw=; b=Y/w3DSvge613YDDyvEP1j6mXE0
-	NJlke5jn8eHyszu9eVJqIxtCU/qdd0TKECPBFngsYYCc0dLWf/qUQyI4t48rFmt1sfQJNpiP/4GcQ
-	Q5xtvP+S5tiMoUJiyEcvxrOZLxDSgkpkOwYOcQmrDav7kyedjCff/iTk4XJYyQt7bWbWfjaHWwv9r
-	up5GwSwFPh/NemTxBwY0inP6JAIwqk0y/7SbKK69cNV92UgUR0gT/QsgodKHoq0WR6haEcsEhHF8v
-	M+51x+eIdKpSzXR1nan2OMJUgpQD9W0aD7if2hfzXOQG7kWPCN3mHhmQIDIZ1hbH7S2osD+aN+hXd
-	gtgaZNmw==;
-Received: from [81.57.40.39] (port=57552 helo=vscode.iliadbox.lan)
-	by fr5000-r.dnsiaas.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.100.2)
-	(envelope-from <hello@superkali.me>)
-	id 1xYgWV-00000001LgX-2DKm;
-	Wed, 02 Dec 2026 10:21:11 +0100
-From: Daniele Briguglio <hello@superkali.me>
-Date: Wed, 02 Dec 2026 10:21:10 +0100
-Subject: [PATCH 2/3] arm64: dts: rockchip: add GPU and NPU power domain
- supplies on yy3588
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=F2p74ST3
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796203331; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
+	bh=whscy95Z2VH3GwzIF2OYi48vPdlR383m2UYWoQ+yoK8=;
+	b=F2p74ST3vqk2tU6qJ6EUXsuruleNZY0UKtAry2uaqbwRsB90DjfCT9HlYPDLoxKiQglhQLFH764xWDmSWb4Lz1nGAvCV0ujHzSsWJoY+XKSirHBVnfyEFQMBB20mrSOBOhPnrH4szoG91zl2V8zzpJabB4Shs6ajI7/mWKlLzig=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R961e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=baolin.wang@linux.alibaba.com;NM=1;PH=DS;RN=80;SR=0;TI=SMTPD_---0XG8pckW_1796203322;
+Received: from 30.74.144.133(mailfrom:baolin.wang@linux.alibaba.com fp:SMTPD_---0XG8pckW_1796203322 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 17:22:05 +0800
+Message-ID: <7031e253-5d74-45dc-bcea-010572c9b0ee@linux.alibaba.com>
+Date: Wed, 2 Dec 2026 17:22:02 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,71 +53,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 13/32] mm/khugepaged: stop MADV_COLLAPSE on a fatal signal
+To: "David Hildenbrand (Arm)" <david@kernel.org>,
+ Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
+ Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
+ Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Manfred Spraul <manfred@colorfullife.com>,
+ Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
+ Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
+ Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
+ David Stevens <stevensd@chromium.org>,
+ Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
+ <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
+ Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
+ Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
+ Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
+ Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
+ John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
+ <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Hagen Paul Pfeifer <hagen@jauu.net>,
+ James Bottomley <James.Bottomley@HansenPartnership.com>,
+ Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
+ Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
+ Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
+ Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+ Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
+ Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
+ Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
+ Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
+ <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
+ Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Shivank Garg <shivankg@amd.com>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
+ linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
+ Chris Mason <mason@kernel.org>
+References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
+ <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
+From: Baolin Wang <baolin.wang@linux.alibaba.com>
+In-Reply-To: <20261129-fixes_core_3-v1-13-f66094116801@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-yy3588-dts-fixes-v1-2-3a6316af5df3@superkali.me>
-References: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
-In-Reply-To: <20261202-yy3588-dts-fixes-v1-0-3a6316af5df3@superkali.me>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Daniele Briguglio <hello@superkali.me>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796203268; l=1329;
- i=hello@superkali.me; h=from:subject:message-id;
- bh=dufM+jkf6KsWqflChY00izh+RgrxSocLZBrEL1v23U4=;
- b=T7DMX5/sRRxEQtK6UmNxO55f9EwbvvqmKtISRaYIKHSOEy2fmpQCjIO9NhseeBY0lJRBYRb4I
- +egCQ4oovYFD3JZxnEf4c1wv90LxziieZSwkJ1cQthk5geGS6mu6rGf
-X-Developer-Key: i=hello@superkali.me; a=ed25519;
- pk=5tynRWQdL93CDcapJ73FkcCRY2PeBOJOIAoIhRig53U=
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - fr5000-r.dnsiaas.com
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - superkali.me
-X-Get-Message-Sender-Via: fr5000-r.dnsiaas.com: authenticated_id: hello@superkali.me
-X-Authenticated-Sender: fr5000-r.dnsiaas.com: hello@superkali.me
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
 
-vdd_gpu_s0 and vdd_npu_s0 are enabled at boot but are not always-on, so
-they get disabled once they have no users. If panthor or rocket probe
-late, or get unbound and bound again, the power domain is then enabled
-before its regulator, which can hang the system.
 
-Commit f94500eb7328 ("arm64: dts: rockchip: Add GPU power domain
-regulator dependency for RK3588") fixed this for the RK3588 boards of
-that time, and the boards that enable the NPU do the same for pd_npu.
-The YY3588 came later and missed both, so add the two domain supplies.
 
-Fixes: 66f407e2c3b9 ("arm64: dts: rockchip: Add Youyeetoo YY3588")
-Signed-off-by: Daniele Briguglio <hello@superkali.me>
----
- arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts | 8 ++++++++
- 1 file changed, 8 insertions(+)
+On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
+> A task that gets a fatal signal during MADV_COLLAPSE keeps collapsing
+> the rest of the range. Consequently, the exit of the task can be delayed
+> for a while for a large range.
+> 
+> Let's fix it by checking for a fatal signal before each PMD, simply
+> breaking out of the loop. User space will never see the return value,
+> so no need to return -EINTR.
+> 
+> This has low urgency, as it only delays the exit of the task. No need to
+> CC stable.
+> 
+> Fixes: 7d8faaf15545 ("mm/madvise: introduce MADV_COLLAPSE sync hugepage collapse")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-index dd1f78a4a3e7..dcb913cbc280 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-youyeetoo-yy3588.dts
-@@ -603,6 +603,14 @@ &pcie3x4 {
- 	status = "okay";
- };
- 
-+&pd_gpu {
-+	domain-supply = <&vdd_gpu_s0>;
-+};
-+
-+&pd_npu {
-+	domain-supply = <&vdd_npu_s0>;
-+};
-+
- &pinctrl {
- 	hdmirx {
- 		hdmirx_5v_det: hdmirx-5v-det {
-
--- 
-2.47.3
-
+LGTM.
+Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
