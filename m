@@ -1,105 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.66
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796242300;
-	b=10+MIzZ7Zn/jeGLqe4T6uCsKg1PXwMgTl8ntCM5bbs2vM6TfCMwjsI7UJpyEoCubdyGX
-	 pdGZM5mMibiZ19HZuILJOy+RMATJ/Ri0S5qFfOwOGEubFHetyzDEW7pYIaip8mQICHuUD
-	 g2vsQWgVBcMSAa8BtEZX7JGRlbk55OF57DGU6D7Ksg1YteQoR8ubMNaOBwtFramzfLLE8
-	 ZRi5RMEVEB8tzLxfIuV1oZ+fxplK0Vu0eKNMPm9bJ8/30ZqhCTLm4fvyyWpCdgAMLnSXD
-	 qoU+fW6J9pIsw6KmPkddHLsPVyymoepb5sd2WU389A2jUFIlbUkKrwGl96q530DRTTw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242300;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=EaJacoL51OIvfxYY155MM5ZZWMT3WtqsDCHL8ifiFgY=;
-	b=kpBnvJAzrwZLytaSP2618vpAgBHNj069B/ZbSsTXU+IlKIVMbzfxf1d3AlPPAqQY70qJ
-	 fmFePNSTx1Ch4VaJUIrzqdkXkqdficd6MoE+qxVsfgn++wrWLp9TtHkuE6db4FjshFgAh
-	 Jmz2GjSv/oMVQ78qPNNxZ7UpsSr929mKHvBPiuXEQmMHENQncr9ouchRbUqXvyU39JGoX
-	 tW/alnTop1fVgbyxDsSc26Kj9NtcCw0TE9ZsVsr3MpJytw2BlUjqZ2aMHJyk/JrlMXAfz
-	 ap95inQbeF9eOrezdULj9bx6bve3Q3xWY19YH0t8tlRsFX6mWz8zY/tyUHuAQZ3YcHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ofaYY5z5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.66
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012066.outbound.protection.outlook.com [52.101.48.66])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796242394;
+	b=zUxevFbL5Nqv8k66gfDOaiWZZcpNfwcid4d3YGgOSBysSdqE1NocO/y45BPjQ6txyzBO
+	 Ge4BFH9P7XPXtb7tYzdYmseuDfm+TVlfPwqAnztc3yX86DdVFEbhNR61sdEdAAchT0etj
+	 Tbk1WguycWdYcXQzUJzRMHys9oJxKOFMYiaYXOUjeguDPDTuUwLzi08wHW+ACVst5z1sT
+	 ZVSHp+XvsUc2eVtTcx0+MWtzDc98Ooiw8fWJsO/lTJBzGfjrai8l1UBItJZiIFOhlMLGD
+	 RoKSNmaS0dH6JK5T6fsXdyft+0Zj4k0URjTjr88at/JpdzEH/w4+/oY8WxID/2vsddA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242394;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=wVY7un5IDH5HpmbLfMPEziDnLnm3L6pCi3CzvSpiWtg=;
+	b=tQ7WMUueXFLfd5DNG3m+kqKrqj6GbuEFfCnV3exxt9nW060xhhIzAJbyE0XtHRwinIip
+	 69ABTy17/sC+66E+XbADTfaNFBikWrDJFW3VMfoTLs8fndDERjHdDlDhKK/dqH8CZ4dAF
+	 XjUxORcllra5jcnOvHVrg9ulwcA78kAC2WTfWQfPL7S/158J08zjGg4A65h8pArPGHNhM
+	 mXr1Tv6QN0WpFUQgioAB8KM+I6MCQ7rrFxDmnz/hu3axqixxHB73Vvhwhi+K4roAZNOyk
+	 xpvkDTIkg8LXHCb02SHbx0xlE8iBVM2CZyA6S+v0l4dBCrDKllE2epgyUyDXnkkhARA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AdMZiif/";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91BFF606A32C;
-	Wed,  2 Dec 2026 20:11:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91BFF606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C3349606A32C;
+	Wed,  2 Dec 2026 20:13:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ofaYY5z5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TWcPWm11PfL/HSNhXFj1dXO2/42Sx4OmZI9PqWXpVKVEDPJOdpcp4rbTgDOPlai3a/3b0FToAcvOJE7lljnjsLljGAM7Ku11Y6DaWhDYErY6bAjn6n5sLSb7oibHqGFuWHjqhIPJff+gaU5Pfp9o01u+2725H8aLNAa5lJQfqoabF0FccitWIZtmudFVF/IMC9IoFeYOk9bBITvtBOWG/k2RanCWR1l5CH8M8S6fH+uU6RP2vewMWzLWR9Gj1//xk/bHePiGZYaH4ma12nsJQG7m1fzCepozuKsY/aoRwFFU10Tq4VSZPqUXDqfoGMHaWmPOiCrb2YGcMTp8+l6Jag==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=EaJacoL51OIvfxYY155MM5ZZWMT3WtqsDCHL8ifiFgY=;
- b=xGbPiCP4fXp/ZeM5aSTmtak8ws4JgSk3TO2QcARVUWXDhQDU+YvIlNQuabZIsqynjeGQ0SxB3rnRhCZTLQqnNBXl0mV7d2cAP7xW7M4qq39rrG2uv4tcXbd71JDnQwkioo2q/t4FxWV/+LqyeXGh/Uj7O+/LTC6McEwCTUQoxZtucrfwIvVDoaMGc6azoZ7/0E22mHLgMvCarTGZ7ki3yMj87mTNWDc98C6IT7Vf4D7utrmDCjqTENIP1PQt5XxcLxGA+XIPfb8tdgQj+fw6/rCzZ4g+7xuOY604xzzp0YC+qIhm6tljPfonTHqShKDobktZlkzk23c8rYhOJ5uf1Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=EaJacoL51OIvfxYY155MM5ZZWMT3WtqsDCHL8ifiFgY=;
- b=ofaYY5z5D/lvmymXGxQEb8m/HNy2WRvBYLJ3iQoyheBKkzJKGPDZXxpkjTwPq2+mQP02ZrSPrq6uPraeO0WDh8Yr3gizFhy+/mStrxqjv8DPbA2IO/OYzQvR5d+rioJ4pVpLkdzZK8TBrkg7XoZ3Z8z0M0LvNJmhza4/K1+2IP/5+Wuu0Drwb0KWyi6afMzzqDoR5IyYr17yLxSd511HAklK7SQQuay0ABGu9w5DpfweGXrPFdTLb+rwso4xmxSTCFhNr/hgFPGtMlGIKU29CA0P70ABVGoCo5RvqcOeifdOF8agIJBDCWlKGXGg9l0736rj0t0hiQ9JAW+dB18dzA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12) by IA1PR12MB6459.namprd12.prod.outlook.com
- (2603:10b6:208:3a9::11) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 20:11:32 +0000
-Received: from CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d]) by CHBPR12MB731189.namprd12.prod.outlook.com
- ([fe80::b0e5:123d:fe06:e10d%6]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 20:11:32 +0000
-Date: Wed, 2 Dec 2026 16:11:30 -0400
-From: Jason Gunthorpe <jgg@nvidia.com>
-To: Jiri Pirko <jiri@resnulli.us>
-Cc: linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org,
-	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de,
-	ksinyuk@kernel.org, rodrigo.vivi@intel.com, cedric.xing@intel.com,
-	sameo@meta.com, drdeeglaze@gmail.com,
-	James.Bottomley@hansenpartnership.com, aik@amd.com,
-	jpiotrowski@nvidia.com, qinkun@google.com, pgonda@google.com,
-	jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com,
-	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com,
-	elena.reshetova@intel.com, dave.hansen@linux.intel.com,
-	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
-	jarkko@kernel.org, zohar@linux.ibm.com, yeoreum.yun@arm.com,
-	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com,
-	sergii.dmytruk@3mdeb.com
-Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
- and generated files
-Message-ID: <20261202201130.GA1083313@nvidia.com>
-References: <20261113160838.2512652-1-jiri@resnulli.us>
- <20261113160838.2512652-9-jiri@resnulli.us>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261113160838.2512652-9-jiri@resnulli.us>
-X-ClientProxiedBy: MN2PR05CA0038.namprd05.prod.outlook.com
- (2603:10b6:208:236::7) To CHBPR12MB731189.namprd12.prod.outlook.com
- (2603:10b6:610:33d::12)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AdMZiif/
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4781F00896;
+	Wed,  2 Dec 2026 20:13:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796242394;
+	bh=wVY7un5IDH5HpmbLfMPEziDnLnm3L6pCi3CzvSpiWtg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=AdMZiif/gC6mC8gtjf1ua9vqBeUboIm6PUgpKXsww1ATrMKw8dgkG9JF3fMMs19se
+	 oqVwvhp9Z/i7NYC7+UF8l66a/syZdFtrJPt1Tjej9wwl9tf+VYgT6bDhgV7QGQ/ZoM
+	 ns87gsETKR2Q2xcJit3244XgxpnSkkqG8/PhzDpGKMA8Qtg/6Mmn2julO26Hb7XMwh
+	 HRfoFMItfSGDOpf34hf+HjGbOWk7njzjPJsytI+pvvoX8FWCJ9YIcy+5AzGrtBxMnj
+	 yXCfjGO31OL+V123sKsD9IUtt5Ok7inLObjoIUn33XH+AOlURdTcAh0RDsFSAJZyTv
+	 lpbrlQkMqvhuQ==
+Date: Wed, 2 Dec 2026 20:13:09 +0000
+From: Lee Jones <lee@kernel.org>
+To: Svyatoslav Ryhel <clamor95@gmail.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, mfd@lists.linux.dev
+Subject: Re: [PATCH v6 2/5] mfd: max8907: Remove platform_data based probing
+Message-ID: <20261202201309.GF98551@kernel.org>
+References: <20261123150224.199601-1-clamor95@gmail.com>
+ <20261123150224.199601-3-clamor95@gmail.com>
+ <179568533810.32537.9645200165381940400@kernel.org>
+ <CAPVz0n1yq=vfEj2g0D3bMR1Y8viubphnEABJUiDD=xKMxjz0xA@mail.gmail.com>
+ <CAPVz0n2yqS-UEzuMHDvxGeW+GBXhsHy603yaBEmQM0NkSZuTLg@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,86 +64,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CHBPR12MB731189:EE_|IA1PR12MB6459:EE_
-X-MS-Office365-Filtering-Correlation-Id: 0f61200f-8568-4e38-4820-08df50b07504
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|1800799024|366016|23010399003|11063799006|4143699003|18002099003|22082099003|56012099006|10067099003|261026121527099003|261102124527099003|261022075727099003;
-X-Microsoft-Antispam-Message-Info:
-	pBBjKjFGjBHlEZXhTCt4jM4XL0scJg0VhGZySwhgJHeCVFnBmk5BcIsGG7otwGsw8bdVS0tchRVB4GQEuhxxRrMqWgTO33JNRM7Y5JipOgQozFfTs/pIX3X+6H70QeShFO6UXwm87hKO7fx0BEfOeCPnfVpXJ5ZirKH7y4NTwooOWaTfX+uMLJJbK+SEYexapLIBsMZL2jrfBQ/RtEeSZ4RqBjNPKTSVFxgq1tsY0CwHBLD0mwAFCgGgzH6U8FmP33dN/uAlJSWRi2Exik1ziyN7JEAzP8n21TztBKBkMH/bxUh1NYPKymv3DWqW7sP7Y0BEzfy9xFCSVWWzg0ZS0rCeJ0zIh3gE5YeMzJcuccRAOSgH8aqQgeivHZ0jZDewTk2SBurkqKQICzAn7+WWJMcPsCUQnErrVcmWc+JYjC9V4gYXQuankCkZYJqbDq252zSr57UcVBK4H3jhqrainZDFFjTQfba29sFj54qF1aGlqsZW8D7WSv2UyEMef9I0VE7ldk/WzWYdG9QmEq70tEiechN5Kn2TMSJ60yRmk0Y=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CHBPR12MB731189.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(18002099003)(22082099003)(56012099006)(10067099003)(261026121527099003)(261102124527099003)(261022075727099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?FmtqeQ8eAvKXq/dUO0izaVx04PUcrzxVdZ9H9QksGlY5dNBMEQnR/OF7akYr?=
- =?us-ascii?Q?OkrD89U//fas9wi+/fB5WQ8h5BIGDyRZt8jZCtUSeQDkP55cSszfgkjxoBHQ?=
- =?us-ascii?Q?ZUoUOeWOEsTE/gGLEAaE8NdNQ0tBO4OPVzxXj1wtWJZKZmTF9nEKWtA6NrWH?=
- =?us-ascii?Q?GPLCq/4EyBtDfbe5dNnOzdcB3nGLq5bIlqHG7MRJUVippK+Qd7RNHltNpyf8?=
- =?us-ascii?Q?sM2LWMdL+Qzi1VNpc1cw6pRrqmzNEF0v2sQqnOE5N+S8l09/zUnEmTRMFzOe?=
- =?us-ascii?Q?+kllRob/AxV3IZ1eDefJRpKu4yenr1z4c0x3uLEOeJjFemFMOo5jW6pjwr9b?=
- =?us-ascii?Q?xyAtutgpOuhLBVsTL93STCfZK9nUyp/jBvIHJZActl0DEKFUAQ6pm9B9vOQf?=
- =?us-ascii?Q?+OphzGteB15UrKLGZxdMeU9G7vz4K7NH0do6cXpQl7n683YuHhVoIVNzv+0S?=
- =?us-ascii?Q?f2tFesubzex4kW/sCdoJe6+pkspnfL2vYZ+68uGdZZ6oDP389w3/ztGPez6S?=
- =?us-ascii?Q?wrh0AicPgMfQZRxo5TKR1SM2XBtMvSpzWqMDwVSdrupWSKDlk91L4AktNbQd?=
- =?us-ascii?Q?uqpS72IxDWddYni9HtTvQu4nmIEex7o6+n9d/FASZiHCmOibz0De0Dho541n?=
- =?us-ascii?Q?1XKeQCEgtliBerUNNl27stbL9oHkaDQ6EqtJFTf9wfGfk6Ug2cfmGyjAI5qs?=
- =?us-ascii?Q?LAlHZMEHrx7QH5pR1zFehAZjLa5BZnws/PGxOFhioEWLDRWGTKt5BYOagPCL?=
- =?us-ascii?Q?9hJpNdKodGUJ0VA+x78p/3gCJiWRc57XchiAyMgUuTOTL1iLMWf0nmDOTVur?=
- =?us-ascii?Q?X9WZNMZFUZEOJc98FR+AfXK+1rXx6lPpFi5YNXdk961upUAyUqhPwP1WHRSc?=
- =?us-ascii?Q?zcvUsQhOeX3hpoAU0U5zre9B2dkNwq+zv7jmbjHxKSriVRXUuDMQUsNX2Na4?=
- =?us-ascii?Q?vOVLdg5HQk8/2OcC6/H1Mim2N7ynC4mzg+/Eim68DyfwFPGtcbgWutaHp/vS?=
- =?us-ascii?Q?uk0DvjVyIz/tS/4fbNsGt/gCItEg0rkBqjthBO36/RropVhKpcJmXZNV0267?=
- =?us-ascii?Q?wKR+lraxS9BtvJv3AGm+l5NmafzHmXeFWPoI7kOzYvTBB+/IxbThii9VCf/w?=
- =?us-ascii?Q?ko/5AD/azkm5zFneGiQEV3qsG/dsv37JJn/mdcaYRF94uxk/l3Vr2KA33all?=
- =?us-ascii?Q?BTgEdEYC/ZT4OhupEnixGX9eObQfgHr4ot24SvQKbDK1DCBnFrULW7BlTAZd?=
- =?us-ascii?Q?mOGlQcln+LVqVJtbVbzCnIDWnYGzx7mKkh9lyyx4kpC4Fq+JSYZ6ytxBxEAx?=
- =?us-ascii?Q?kSUxrEGvkbCLaWQMSsCBa3wZUlHqcK0jUN0zea+jSC+2cKomrFd3ZwZMu/Oq?=
- =?us-ascii?Q?CcwVf4gV9krw9wUM0ejbBOHYXnxD3SbGMXrNWjXb7+0OiPEwwEm+JsK3mw6J?=
- =?us-ascii?Q?yBmIkdzeds8jkRTl7d4QkjZA+cyhbmrAYN+vPjoIZT19zLaUvPck1KVKz1Lh?=
- =?us-ascii?Q?imTgLa8Yh4koZSj34XDIKOZJOeYRezCMxzo6Ec+KNh0mhHAWzNjK9RnuNv1b?=
- =?us-ascii?Q?sWezOecAbEgiJNqOEjI4ThNQZdbowwBThVNQg5knDqyuVl1GR7PdQ86qT7G8?=
- =?us-ascii?Q?hDDNvrZChoSvAG15Y07KTQdQlbU+dSNOGTv+JrnQac1iOVrvne67jbX3iNPK?=
- =?us-ascii?Q?542/rzmVEIpRRhA2DDB1dG1HxMnBsmT4dA7PAo5r+zPSlHkn?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 0f61200f-8568-4e38-4820-08df50b07504
-X-MS-Exchange-CrossTenant-AuthSource: CHBPR12MB731189.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 20:11:32.1565
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: CuCf79VUYZzy+t4AAAXLjC01OtpFl7i+pVMQc0XsYCGj6eDSzRjXh3vj1/eG25y+
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA1PR12MB6459
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAPVz0n2yqS-UEzuMHDvxGeW+GBXhsHy603yaBEmQM0NkSZuTLg@mail.gmail.com>
 
-On Fri, Nov 13, 2026 at 05:08:37PM +0100, Jiri Pirko wrote:
+On Wed, 02 Dec 2026, Svyatoslav Ryhel wrote:
 
-> +records:
-> +  # Fills ctlv-attestation's device-info.
-> +  device-info:
+> ср, 2 груд. 2026 р. о 18:48 Svyatoslav Ryhel <clamor95@gmail.com> пише:
+> >
+> > ср, 2 груд. 2026 р. о 18:44 Lee Jones <lee@kernel.org> пише:
+> > >
+> > > On Mon, 23 Nov 2026, Svyatoslav Ryhel wrote:
+> > > > There are no in-tree users of this driver, but it supports devicetree
+> > > > based probing, which means external dtb files may exist that work with
+> > > > this.
+> > > >
+> > > > Remove the unused legacy code and make this a DT-only driver.
+> > > >
+> > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
+> > > > ---
+> > > >  drivers/mfd/max8907.c                 | 8 +-------
+> > > >  drivers/regulator/max8907-regulator.c | 8 +++-----
+> > > >  include/linux/mfd/max8907.h           | 5 -----
+> > > >  3 files changed, 4 insertions(+), 17 deletions(-)
+> > > >
+> > > > diff --git a/drivers/mfd/max8907.c b/drivers/mfd/max8907.c
+> > > > index 2f91791410538..a0e0c480ff43e 100644
+> > > > --- a/drivers/mfd/max8907.c
+> > > > +++ b/drivers/mfd/max8907.c
+> > > > @@ -188,13 +188,7 @@ static int max8907_i2c_probe(struct i2c_client *i2c)
+> > > >  {
+> > > >       struct max8907 *max8907;
+> > > >       int ret;
+> > > > -     struct max8907_platform_data *pdata = dev_get_platdata(&i2c->dev);
+> > > > -     bool pm_off = false;
+> > > > -
+> > > > -     if (pdata)
+> > > > -             pm_off = pdata->pm_off;
+> > > > -     else if (i2c->dev.of_node)
+> > > > -             pm_off = of_property_read_bool(i2c->dev.of_node,
+> > > > +     bool pm_off = of_property_read_bool(i2c->dev.of_node,
+> > > >                                       "maxim,system-power-controller");
+> > > >
+> > > >       max8907 = devm_kzalloc_obj(&i2c->dev, struct max8907);
+> > > > diff --git a/drivers/regulator/max8907-regulator.c b/drivers/regulator/max8907-regulator.c
+> > > > index fd227fd136121..84de0c443c945 100644
+> > > > --- a/drivers/regulator/max8907-regulator.c
+> > > > +++ b/drivers/regulator/max8907-regulator.c
+> > > > @@ -274,7 +274,6 @@ static inline struct device_node *match_of_node(int index)
+> > > >  static int max8907_regulator_probe(struct platform_device *pdev)
+> > > >  {
+> > > >       struct max8907 *max8907 = dev_get_drvdata(pdev->dev.parent);
+> > > > -     struct max8907_platform_data *pdata = dev_get_platdata(max8907->dev);
+> > > >       int ret;
+> > > >       struct max8907_regulator *pmic;
+> > > >       unsigned int val;
+> > > > @@ -312,10 +311,9 @@ static int max8907_regulator_probe(struct platform_device *pdev)
+> > > >               struct regulator_dev *rdev;
+> > > >
+> > > >               config.dev = pdev->dev.parent;
+> > > > -             if (pdata)
+> > > > -                     idata = pdata->init_data[i];
+> > > > -             else
+> > > > -                     idata = match_init_data(i);
+> > > > +
+> > > > +             idata = match_init_data(i);
+> > >
+> > > In v3's changelog you noted:
+> > >
+> > > "added idata check in max8907_regulator_probe() for BBAT/SDBY/VRTC"
+> > >
+> > > ... but that NULL guard around 'idata->supply_regulator' seems to have
+> > > been dropped here?  When a DT omits the 'bbat', 'sdby', or 'vrtc' child
+> > > node, match_init_data() returns NULL and it will dereference a NULL
+> > > pointer, no?
+> > >
+> >
+> > It was accidentally removed between v5 and v6.
+> >
+> 
+> LOOL, it was fixed BY YOU!
+> 
+> https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git/commit/drivers/regulator/max8907-regulator.c?id=8c7542439d56f734fb6598b141c14e69b705e2fc
 
-I feel like this should have some more syntax around it, this is not
-introducing a new record, but it is hooking an extension point set
-somewhere else. Without knowing about that there is no way to
-understand what is happening just from this text.
+Ha ha!  That _is_ funny!  =:-D
 
-Maybe it should be in an 'extensions' section for more clarity?
+I won't be able to apply this without an immutable pull from Mark.
 
-I'm also wondering about the symbol namespaces, how does that work?
-
-Like this is in the tdx yaml, so how does it know to look in the
-attestation yaml for this? Are the names system wide global or just
-global to all inheriting yamls?
-
-It seems like this could be regreful down the road, maybe names should
-be fully qualified for extensions:
-
-extensions:
-   attestation.device-info:
-        mrconfigid: binary(48)
-
-?
-
-Jason
+-- 
+Lee Jones
