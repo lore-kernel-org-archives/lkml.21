@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206047;
-	b=p2AB1QBYTRBm9wfuEe/z17ZfgFGXh5XoHpo/R4C5IA/zk+2sRRKaGwykeNU4gch/padX
-	 e2PQkNq/7Lq3roPzYI96q4pekU4UN53jRXz1uz6u9SmyzVxpnzE3y2spcqluBbj8qqMaG
-	 jSGr5Aq2FTlEAaF48I0ZB1gv407yPBJU9h5CQAQo8Qap2pbKCsQMB6koizUm6/BZhTyDe
-	 QLuNiHO/hzUrO2gQLzxnT1hbMFPZVdeJLJwZVMCqbkB+3Zwb80oopKu+sMtBsHqtRhLj0
-	 WEcOnIY4muY4o5nQ16BBT9o6ao3SS96iHAd5TpbFHA0RtVI6gV0AQYzmUPfAqoXof4g==
+	t=1796206054;
+	b=Fk9or+heJYXpULNZDOjBWvHtr2gPYTqLoBw/CDuGKxE11IzSW/W8Rl0ELLqPK0Dref3l
+	 6SBPggFrX/npdaj7Y0Z48nSvA1DPpQjKsGyNHM+1rrgWqIhfFTCLsHNKzNP4RRhMMzQ9L
+	 aVcbWQ7bQlM8QWsgq4DMnPpdP/N6ii9D6PsbiZrpq9ky7btkxcRRFlGbaWNefjFl/PMz/
+	 5WVM7hwkkW2bQSdL0D29CclDlc9A3ZkVd7UTVIvDJy+L/jOwKzHVlF1URifKLGaPMLtBj
+	 E0nOWBd0Zjk9LQp1MQFxaUKPNBCRjI0u+k/eXhdVTbwHihSLLTfsMMOnwglnI8TlkIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206047;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206054;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
-	b=SolYaQZgyWjyNdD5lYvqPh0TtLMNd3RTDENQ8S9WgeIWPtcf5YIQ7UWX5fm3XhgX0EWj
-	 bMyFvMQwlAJjjJ0GUqUNuzGsfUz4YSnD6gwVL+VXptqJK7fVm6FGoBvplIUr2KucEUvKe
-	 cTF/vTtP13ijRKPi/TRna3lkcjHPO/RGawcOkiwzcoc2l3tlo9L/cI7skNjBos0PkSXKy
-	 iWS3yk1ZyyORYZG5KGzG//36neIa0+mjkuRSiPTa/rG01PV9MIKp+mdCI/sS+StWsWoM0
-	 KDlYeTboPbdW7jOiqGORkCNbK+GRum6z5z1p5LJKw8J6fiWGc7SLm+9wBOh/oxpMPvg==
+	bh=8VDxRfMZCaPn7h3rXa4xolD5lLAcRsQTPWmIK3Fn1SE=;
+	b=Ru8Nt0wTnuzG8pfwW8Cu1rawnHWkB9QR6TnPPb0dr70cDa4r0Y2cB8l+9gaRLcGSDz6v
+	 Phoi3JXPf72uioj512uvlATlVWXts6nkkXXc+2OFj3r5RxlqqQ9auB4fkzq0Ow22/46ZU
+	 v28YY4lKQIDNkELkLuBdLlL3zDBd7gDM1YqSd6U9ci7wUBYucm/2FGaCle4/Knt/uJ9CA
+	 FZVci5yOH4zvHmnB6X2eZS3SaAoUwpcg9vs0YotoSWt3/RGzyTSLiJeWSrp08Xp3PsL8i
+	 PGplrGlFXVYNeTQli8K/oyLXE9gWZXfGCvu6p5qqcB6nf4Q6P+K9xGNIVkBfNMfX2LQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+rtnOpO;
-	arc=none smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P4f9mAAM;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD103606A339
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:07:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD103606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E0AB606A6B2
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:07:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3E0AB606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X+rtnOpO
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c50d3ac6b51so2275487766b.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:07:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P4f9mAAM
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-48e09aa5264so7430738f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:07:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796206045; x=1796810845; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796206053; x=1796810853; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
-        b=X+rtnOpOGstzqZA1WzxCWkSJ340hjcm1b4zoIUMXHpU76NQy8qoHBMMDIt5L6sIeBU
-         BIdTvqoNLNUhxao/60e/QZ7OFk4WpWV7cAAuI158pFQRhjIe4npNjjd/fo0KVYOstdir
-         qQMuSOqTgKH3gm0XBxXzgPH2U+HM1t7rZ46Q/kP1khY1itoIjPPjySqKsNjV9/HrkPMJ
-         6jgnunb6d06JQ18ZsSqu7spJG/w0ntjcFDPXWlvBgynuCnb4tS5EmQsXtqiNLw9oLw6F
-         Q8+WFiUKoGj0uM2pLkvGBoLNird65LhFCBQVT9PMBPJIbKZu62CcDalgEJ56MdC9I/Dj
-         IIBg==
+        bh=8VDxRfMZCaPn7h3rXa4xolD5lLAcRsQTPWmIK3Fn1SE=;
+        b=P4f9mAAMgKgHK1bwzg4vciRxRf9thJIOsOXZUu3K3c+LG/XjCXltzh9bXokJg5mDU+
+         DdnHYQPV+Ixz7Hm58YzK1QjafXbfCyKiw4nKBeQtPznj/gj2gyefjOf0Orn1viFPxbxe
+         kQhlilHUF938BVwxcUe+H0lmiuO2/8gLitDr7kooAce3xmRU/0anTwvkE9Bpy1mYui1K
+         TSXl6MIvpiVyNzyMgXh67O0aXQr3kZD2heBRAszkZ8WyZ3VK7t9Q2jHnhp435fSO+yOS
+         uohQGktJKO/UxTw1INcNYnTtwS/vrKQH3YMUWIw/Nvi0pXxtVeWNFYeQt/jG9Crd9y0t
+         xeEQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796206045; x=1796810845;
+        d=1e100.net; s=20260707; t=1796206053; x=1796810853;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DiRbfOZjXTGq+9OuGojy3b375mToHkVFIUQk2Gd5mJ4=;
-        b=wTk7iagmCBTB/rcd4I4LUgL+7KQHVO599zVtixWoUl9IVGLZZrOl2dvmlL6p1Lk3s1
-         1SZy6lb6HHbEMNIF/w+b9DTpXtIrdMZ7PML+TizV0EsAB8+mN4vusytlSks8KGoC78eQ
-         npR0q3csIKL8ad4zQLTFzy/mlszAh1pNDFDwQjixBChGI/TEBZkLUnwmPF1TkBlAAlJt
-         tlLWkYc7Rclrj4X93SBk0G6HbSiO6vhjH5dqx8n3BoceKfl4xS/jRS3Dbj7sFRuPHc4I
-         F3Yk7GmGGlOeThsvdeIGhGwT4n5Ue86uREBvi3z3/uq5Hc9E/8fKckpc+9kVkQxpChKE
-         WHtA==
-X-Forwarded-Encrypted: i=1; AL+hErFbWQFOXYLF9zVdR2JklBCc1RRa/+819osNFXXHQbvxE08EcDQiqknbWaAlc5OHHUp7Dj1jxvcIphOcVfU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9dUp84cEGR295CWM6PDjW/IfzpkEv6koXD4Yub2xNoOgRYQNMK
-	KT0xttdD9HtAbuQ0d3N3kXQ6K7dPrsRSbZ3eXBdE+OXLWdZL15U547m5
-X-Gm-Gg: AZFdTZdck11U+mAJVpNaEhoL3lgs5UT5QNwwGBWG7NtEgYhgTC729rOROQlBYwAnmUC
-	Co7C6+SPI13b9JFFImhWd8uM5NfGGY32NmvaK3BY6aM2LyEmEdlwYvqhdX+DcbSPFC6SBfSzPVI
-	4M3cH8ZFyX3yLJ2QS3FcYdAfQP/skmjMv9nBtcw8VVvcDjErotUuGem/7Kd6dVE7d46KzMnleBX
-	rtyhpxyoPwgvbosXFS05eD857mRvCVLMECN//VbQhYwLfYOmoIB+mIhCpiMEb4tdikXy6MpoR5g
-	y35hmQ577qDOg4g8z6v417ndbCTA0+MVSRykHL/SQzYLzx5xCocABeUm/5ym2VzReHmBQ/FwiJy
-	h997a9kdsFkC3+nnqhnXLfSQ9XDLLDn4ZuYt1J20nq9nSra+W/jBmYHSX9fFtNBDLzq+k9dWHbL
-	OVz+VzP0jhbOXj23Y1xNeFXqJBGOK2XuxbJunDKxD0QUE4Su9WK+Aq/PWB7ClnuptXb2X2LtYkk
-	dkdYFUJ/uEwimxpykk6LbAaZqM7P4gpi65+KMfx5tQD9q7gFD5N2/pr/HA1LU6ECdpw5Y8prmHz
-	X9hKSckVuQHODYjWb78Y7wklp+i3VaRAwrBth7y9xIepTwszK6IWRzuxhZA5aN/rDT4=
-X-Received: by 2002:a17:907:7b8c:b0:c42:4557:4532 with SMTP id a640c23a62f3a-c51317e487bmr3186028466b.5.1796206045011;
-        Wed, 02 Dec 2026 02:07:25 -0800 (PST)
+        bh=8VDxRfMZCaPn7h3rXa4xolD5lLAcRsQTPWmIK3Fn1SE=;
+        b=GYwKURKzvtbS3XjlY07CCCR/1Gm16J9KkbCvr2g3CNprP7LPX5IxxyK79gIhPoi2ys
+         12WhPM3VlwinequkwmKB8GAR3sd2JOjyza+3da8+ysddH+yilaMJuH41hnCcLceEVKFa
+         bagFE6AoEeuh+tejo1ZccOUfuBv7X156u8AsIgQ8w/oSroPDHgDrjhPT3IUBHelbvic9
+         rRh64J2h75GEphhYMQzl8m6HqR30JN7PBV98APeUvhTHEewn3BHG0MSXLbkXj0Lf4RTQ
+         qok6suuoK4mDsv6QPtfqTGYJx3NKNnhdggpqQztjE5Sq3vTao1mIU627IJhjkgNCpzPO
+         GjYg==
+X-Forwarded-Encrypted: i=1; AL+hErEOpgLHMCENHzQLdg2gxKNsxMqxG1HfQghdtAuKYd5SdIJyAxTwpDSfyziAjeX5buEVfh1As5E2QPMvMeo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5kdfUxPxHMIksGz15GKspjr3rOuXSEbA76gttn44W5PjMN+Ug
+	Cu4qNm2mlkoAUb70pPI29XwRRxWe9N2uhSWgqwS9frsecb5u3eunM6WZ
+X-Gm-Gg: AZFdTZe36FWda0DwKpz89lauXHVfIWfqy1E7fmvKaV/bI1+rms4XU2MpGXUF+obufWD
+	QdzevNWWntO6eDMLR5kX8e7xBFaMTh2sm3V4K+9t0vwb5HXLNmSGojiInjv3wdnIH0eY40w3zpD
+	GbmE16FA6rdDDkJwsD1ZBYYc+l3vWacm2OKejgUTZOwy4w2UYnuT05QzCeavXNmcHhmNP95gt/m
+	HG2bgOpn3MuUMkynuXTPw0y6AQBVjjrq0JUxZCOv288Fr7CY9s9bGc+AfCGg7yFkgF76mUXWlHj
+	fqqwI8CDIiPpSWkch4xL75BvSQCcxq6nWe1VT7MrOo1HXcaMZTtuR9qyap2W3CABoD5hay3CtEA
+	oHV9foNHVuSDRae/gbUCsoPACYVoOKleWlHi76Wi7vTEvxUf30hrxpvfmWhN8bHi1RRGTiA/Xiu
+	s8QxdYFBxqAbDX+DymqkxyfBf1zfHcaEKaM6Oqc7s1tyeIc0MDnKyqjip/H4sLbjve3afhHksq+
+	re08q+s7ilH5TgeDTH+Qzh2Fq3su/OYxdzcnFrgAZwhzFUi2l8wK3LX2W8Ux14TKbcHDPXMX+bZ
+	p5/DXgVPlBk+RT27OlOr3hQd8tJ6h5WlDK8RijRc8RlNNg==
+X-Received: by 2002:a05:6000:4812:b0:491:a219:8506 with SMTP id ffacd0b85a97d-4abb55183dbmr75612140f8f.48.1796206052514;
+        Wed, 02 Dec 2026 02:07:32 -0800 (PST)
 Received: from localhost.localdomain ([79.117.198.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.23
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:07:24 -0800 (PST)
+        Wed, 02 Dec 2026 02:07:30 -0800 (PST)
 From: Jose Nieto <jnieto.alaber@gmail.com>
 To: Corentin Labbe <clabbe@baylibre.com>,
 	Herbert Xu <herbert@gondor.apana.org.au>,
@@ -96,9 +96,9 @@ Cc: linux-crypto@vger.kernel.org,
 	Conor Dooley <conor+dt@kernel.org>,
 	Alexey Romanov <romanov.alexey2000@gmail.com>,
 	Jose Nieto <jnieto.alaber@gmail.com>
-Subject: [PATCH v15 01/35] dt-bindings: crypto: amlogic,gxl-crypto: correct clk and interrupt lines
-Date: Wed,  2 Dec 2026 11:06:40 +0100
-Message-ID: <20261202100714.115460-2-jnieto.alaber@gmail.com>
+Subject: [PATCH v15 05/35] crypto: amlogic - Remove clock input
+Date: Wed,  2 Dec 2026 11:06:44 +0100
+Message-ID: <20261202100714.115460-6-jnieto.alaber@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261202100714.115460-1-jnieto.alaber@gmail.com>
 References: <20261202100714.115460-1-jnieto.alaber@gmail.com>
@@ -115,59 +115,63 @@ Content-Transfer-Encoding: 8bit
 
 From: Alexey Romanov <romanov.alexey2000@gmail.com>
 
-GXL and newer SoC's uses the DMA engine (not blkmv) for crypto HW.
-Crypto HW doesn't actually use the blkmv clk. At RTL level, crypto
-engine is hard-wired to a clk81 (CLKID_CLK81). Drop clock-names
-field from schema: name "blkmv" is invalid and "clk81" is confusing
-and sounds like something global.
+Amlogic crypto IP, which uses DMA crypto engine,
+doesn't take a clock input.
 
-Also, GXL crypto IP isn't connected to the second interrupt line.
-This binding is useless, there are no users of this line.
-We must remove it from dt-bindings.
-
-Fixes: 7f7d115dfb51 ("dt-bindings: crypto: Add DT bindings documentation for amlogic-crypto")
+Fixes: 48fe583fe541 ("crypto: amlogic - Add crypto accelerator for amlogic GXL")
 Signed-off-by: Alexey Romanov <romanov.alexey2000@gmail.com>
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Jose Nieto <jnieto.alaber@gmail.com>
 ---
- .../devicetree/bindings/crypto/amlogic,gxl-crypto.yaml | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ drivers/crypto/amlogic/amlogic-gxl-core.c | 8 --------
+ drivers/crypto/amlogic/amlogic-gxl.h      | 2 --
+ 2 files changed, 10 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
-index 948e11ebe4ee..fdc39797a2a9 100644
---- a/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
-+++ b/Documentation/devicetree/bindings/crypto/amlogic,gxl-crypto.yaml
-@@ -20,20 +20,15 @@ properties:
-   interrupts:
-     items:
-       - description: Interrupt for flow 0
--      - description: Interrupt for flow 1
+diff --git a/drivers/crypto/amlogic/amlogic-gxl-core.c b/drivers/crypto/amlogic/amlogic-gxl-core.c
+index 24ef7d5a5607..37224d75edfb 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl-core.c
++++ b/drivers/crypto/amlogic/amlogic-gxl-core.c
+@@ -9,7 +9,6 @@
  
-   clocks:
-     maxItems: 1
+ #include <crypto/engine.h>
+ #include <crypto/internal/skcipher.h>
+-#include <linux/clk.h>
+ #include <linux/dma-mapping.h>
+ #include <linux/err.h>
+ #include <linux/interrupt.h>
+@@ -267,13 +266,6 @@ static int meson_crypto_probe(struct platform_device *pdev)
+ 	if (IS_ERR(mc->base))
+ 		return PTR_ERR(mc->base);
  
--  clock-names:
--    const: blkmv
+-	mc->busclk = devm_clk_get_enabled(&pdev->dev, "blkmv");
+-	if (IS_ERR(mc->busclk)) {
+-		err = PTR_ERR(mc->busclk);
+-		dev_err(&pdev->dev, "Cannot get/enable core clock err=%d\n", err);
+-		return err;
+-	}
 -
- required:
-   - compatible
-   - reg
-   - interrupts
-   - clocks
--  - clock-names
- 
- additionalProperties: false
- 
-@@ -46,7 +41,6 @@ examples:
-     crypto: crypto-engine@c883e000 {
-         compatible = "amlogic,gxl-crypto";
-         reg = <0xc883e000 0x36>;
--        interrupts = <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>, <GIC_SPI 189 IRQ_TYPE_EDGE_RISING>;
--        clocks = <&clkc CLKID_BLKMV>;
--        clock-names = "blkmv";
-+        interrupts = <GIC_SPI 188 IRQ_TYPE_EDGE_RISING>;
-+        clocks = <&clkc CLKID_CLK81>;
-     };
+ 	err = meson_allocate_chanlist(mc);
+ 	if (err)
+ 		return err;
+diff --git a/drivers/crypto/amlogic/amlogic-gxl.h b/drivers/crypto/amlogic/amlogic-gxl.h
+index e0bc5c39bf2c..5149dc6e9f60 100644
+--- a/drivers/crypto/amlogic/amlogic-gxl.h
++++ b/drivers/crypto/amlogic/amlogic-gxl.h
+@@ -91,7 +91,6 @@ struct meson_pdata {
+ /*
+  * struct meson_dev - main container for all this driver information
+  * @base:	base address of amlogic-crypto
+- * @busclk:	bus clock for amlogic-crypto
+  * @dev:	the platform device
+  * @chanlist:	array of all flow
+  * @flow:	flow to use in next request
+@@ -101,7 +100,6 @@ struct meson_pdata {
+  */
+ struct meson_dev {
+ 	void __iomem *base;
+-	struct clk *busclk;
+ 	struct device *dev;
+ 	const struct meson_pdata *pdata;
+ 	struct meson_flow *chanlist;
 -- 
 2.47.3
 
