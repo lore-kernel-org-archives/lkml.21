@@ -1,65 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202027;
-	b=IJJsXyO7ACnpGkmfpiFwa4xvvijkmMBHpFmISQG7Nf5EaVYw/5OhpTLbZrO0YTL6MvPk
-	 Yo7okshoXbjrZyS0dEDSAiubEUkP/dd1TSX9mVvg4/WjO653Q+nouP+xxsiv7hV7G+Ur8
-	 xX7DplqxrPgFYiWRDyRq2Ufw47aVZl8y1jUw8ktlv7mTHJ+BXCNBEIaRyDWFQ49iDovNj
-	 ucwys/GjskPZjOe7qgCrNPN5XrPSlf7L6aQr3ydhXuBTzG+knhipxXuKuIs17XNqv1YKW
-	 sEUKd2d6hbpsjcIOmZdeLM3HTGjOD1wAj7YvarC/Gu9+c1cHcdifd5ReW+eOkPpEyJA==
+	t=1796202048;
+	b=5s12o69AnaaX94TxH8hA4NTNBYXSj3k0K8vtXw4lQQfeaYelqiqd0nYy3sZeX3wY9sLA
+	 d/UYAg3iDsPUbqj7ykr3bt8XCXWGWlbVxK2A2lcJ0psNlX+y1xWIZS0Sxwb7tGw/Px7P1
+	 CZeDeH1N+CYW/7mBqIqnW/G65o40fXlueu9fpIw37Zgsn2reCShrlS3CC+6iu6RAUj3an
+	 XC7OgIw25QKE7SvrTdiVQ0H3B9NE2W2ByjFVGgtRUGFhS/t3/oJbmNswNjDyXJVZp+boC
+	 yBM50Ew0UaQ6/XHATIb7rsJNckSHSnROsKrzB4Oe8iDvf8Aq2kA6yIxUr8vY4fYYbhQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202027;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=3zIbGwaOaK23CG5QIpwCQWIrAdJ9X9uU3uBU1YemaOs=;
-	b=L9rXUbmRTprMJJ5J80uFZIo14rPVBICMEagpLms9zgwMT9XBgMpHJ5MvgWbQHyKJlkrv
-	 M/BF+C3SKrY12GCj9o4WWceW2q5mhf+EV2jes07km3zDf0eTVa9XhAgOoL54F82fRmCJ4
-	 GrYn8TyfD5NrherOOJEn+P+4mo1FFjPLiIF6vP9VEycdDRthEcbXTzuYPdVm3c00Mv1zD
-	 iHgbQEeCIqgGgbxk/ZdIo5Cx65tslWwfFTYQ3cBfKz/tM4jJca+8AhCIGZzBLTMv0m6ra
-	 hewqvsrkeLe6PiD8w2ErKyp+N6EW5rJ/fxqnPZYfomTWHVF25TwBZ1POpdz5QGKUQ8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202048;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=PYrDZ1Wll2HwxIlRNwoEZUXOsNd8ybXXYEzHCiRei6U=;
+	b=cbJFL4UY6u7QporZMDHZ3A0GjsvdigMqvxvVqRj5KhIQZMt5s8VYgj8VBQiFRTFXvqIa
+	 zBCJexHgoSvVpot8AXkoNx4s3K6eazagE0LqAczJg63KPQ53cs2OnCWvG3/9MICT3TKJH
+	 +w0fniY60bH8f8uTjsZK9AdRYVrVZZVrvyykOHAt8ilVWbagGTYXX+aCybHg8IyVzr9QM
+	 aMEo0a46C6t6jX/DuNclWGKEBCNK4FFv1cRt6gps7azD9hFVzLpTW41Emyc9+WQaLdycG
+	 asr0/nuXenQ3D+zLEXz+uT2QCHzDm89riNKcOBhFCEaUYuH/RPngeXino/TOHvz5+kQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=wyuan.org;
-	spf=pass smtp.mailfrom=wyuan.org;
-	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=ORS6mmt4;
-	arc=none smtp.remote-ip=95.215.58.183
-Received: from mta1.migadu.com (out-183.mta1.migadu.com [95.215.58.183])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jJNA8Vax;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90E91606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90E91606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1331A606A322;
+	Wed,  2 Dec 2026 09:00:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1331A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=ORS6mmt4
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=luBnfgNC4tEU6B1n3SmMw6piBybNM0BH9CmsvPN6GbE=;
- c=simple/simple; d=wyuan.org;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796202024; v=1; x=1796806824;
- b=ORS6mmt4YXj9G2tQI9txXS3Z1uzbU4uooUjwnaS3Gkfeik6NxQOxehpplhOR5PpOF4AJ+xWY
- Napp0L/sFY0EarCNNgKs9r3+SzKrZooeaRIqe1TAMs2ELF+sjf9Qjvhra5Aqnc1LvX2IAj7JLZB
- b7CcXES/fuYFNhq7m6/WNKPs3tzYseWzohu1a13C//HCh8BcFMMiWzoMDL/LQvdNP7tB+qyvxO/
- XiG5yNjCx+EEEVWYqWjHKxlSCXSdc623+TV6ocwXrBjW1aku6jKHITVmbXN/5PosK/VqAIBNjs6
- rOX4OPZQ7JuVGGtLQib218gD4zuWobYSzQ09+SqzHbBzQ==
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 2d4ad2ec5f05f9f5;
-	Wed, 02 Dec 2026 09:00:22 +0000
-X-Mizu-Trace-ID: 2d4ad2ec5f05f9f5
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 17:00:19 +0800
-From: Weijie Yuan <wy@wyuan.org>
-To: Chen-Yu Yeh <chenyou910331@gmail.com>
-Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
-	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 14/25] docs/zh_TW: process: sync
- kernel-enforcement-statement.rst with the English original
-Message-ID: <aw_eIyTe4RqiRSbE@wyuan.org>
-References: <20261123110217.170025-1-chenyou910331@gmail.com>
- <20261123110217.170025-15-chenyou910331@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=jJNA8Vax
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796202045;
+	bh=WPb2H0yvGsvnVGw5oH6WQzBa6s7qwAXcULQHgRuYt/I=;
+	h=From:Subject:Date:To:Cc:From;
+	b=jJNA8VaxEN4AdA3LEFUlCIH5eb4itbYL5zY59BEK7EK2Q1KU25tK21uY2hac7wt1P
+	 iSbvNz6kSQnsxCQiyW72iUgQyR+Scl9l+CAYSe/zSjQpG/cDpxLpW/v4ojyWRIL1YG
+	 tmHZzMbPAB7qel81ferKHFpq7NoZIBdA7IP/8ALsJw3wl8ge7LIKGixjO40QEpBdU2
+	 qHTAfs5rEzSOg8sHSw3QrirOTumZT16KoyRNUxo81KSv+EWzP4UtPh1GSXquCqPi+A
+	 kcBHzjb4bBRobWleD1Aw062EAsE0q8sBfiqLWgPkYfrDrV7vzfcp5xeppfjDotKend
+	 hEc6Z9S/I9h6Q==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id E9CCC17E054F;
+	Wed, 02 Dec 2026 10:00:44 +0100 (CET)
+From: Boris Brezillon <boris.brezillon@collabora.com>
+Subject: [PATCH v3 0/2] drm/panthor: Improve job pipelining
+Date: Wed, 02 Dec 2026 10:00:40 +0100
+Message-Id: <20261202-panhtor-dep-skip-v3-0-81c141ee0461@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,46 +63,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123110217.170025-15-chenyou910331@gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4WQzW6DMBCEX8XaM0b+SQigqsp7VDks9jqsEjC1K
+ WoV8e4VRL300F7n8H0z84BMiSlDKx6QaOHMcYRW2EKA63G8kmQPrQCjTKWN0nLCsZ9jkp4mmW8
+ 8ycZVaMmEk3MnKARMiQJ/7si3SyGg5zzH9LUbFr2lf8AWLbU8WBOstp5QhbOL9zt2MWHp4gAbc
+ DH/QYzUUne2puCxRuV/Q9ZnzUTvH5x5fnaFDjNJF4eB51aYOpi66pQP2GyrBsoZ9zda8fKj1tW
+ xUqpsDvootXR94jwzjuUt0sjXMw5+873CZV2/AXqHT7xpAQAA
+X-Change-ID: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+To: Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, 
+ Lukas Zapolskas <lukas.zapolskas@arm.com>, 
+ Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Sumit Semwal <sumit.semwal@linaro.org>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, 
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>, 
+ Boris Brezillon <boris.brezillon@collabora.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796202044; l=1793;
+ i=boris.brezillon@collabora.com; s=20260429; h=from:subject:message-id;
+ bh=WPb2H0yvGsvnVGw5oH6WQzBa6s7qwAXcULQHgRuYt/I=;
+ b=WZaMafTU9ltG7ezzTu7cN7HK+5T/CU9rTPkzRi70/6AIEAhJ0jH1+F2FJ/pmEMFVUmuon1WAE
+ U4aB7nPH3l6AtAFIQY9kUgv2lzq47sUwnzfYJmq83IDc/hvU1bwDrD3
+X-Developer-Key: i=boris.brezillon@collabora.com; a=ed25519;
+ pk=eN+ORdOgQY7d5U+0kA8h5bf67XdD8bhKbjD/TCHexSY=
 
-On Mon, Nov 23, 2026 at 07:02:05PM +0800, Chen-Yu Yeh wrote:
-> The translation carries no "update to commit" marker.  A comparison
-> against the current English text shows the content is complete: the
-> signer list matches all 109 names, including the later additions such as
-> Arnaldo Carvalho de Melo, Kees Cook and Luis R. Rodriguez.  But the file
-> still begins its label line with the byte order mark that
-> commit 9e255e2b9afe ("Documentation: drop optional BOMs") removed from
-> the original, and the prose was converted from zh_CN:
-> 
-> - drop the byte order mark, as in the original
-> - retranslate sentences whose meaning had drifted: the additional
->   permissions apply "with respect to any non-defensive assertion of
->   rights under the license" (rendered as "as any non-defensive
->   assertion"), and the uncertainty to eliminate is "about our
->   expectations regarding compliance or enforcement" (rendered as our
->   own uncertainty about regulatory compliance)
-> - rewrite the two quoted GPL-3.0 provisions so that the conditions
->   read in order, without the duplicated "reinstated permanently" in
->   (b), and use 版權持有人 for "copyright holder" throughout
-> - localize terminology (內核→核心, 社區→社群, 用戶→使用者, 項目→專案,
->   分發→散布, 爲→為), and translate "Except where noted below" as
->   such instead of "except as mentioned below"
-> - wrap the :Original: line to stay within 80 columns and drop the
->   blank line at the end of the file
-> 
-> update to commit 9e255e2b9afe ("Documentation: drop optional BOMs")
-> 
-> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
+Some recent effort to improve job pipelining [1] showed that the
+MCU <-> CPU round-trip that lets us signal job fences adds a
+non-negligible overhead, and this problem seems to be easier and
+more systematically fixed if it's addressed at the KMD side, so
+here's a patch doing exactly that.
 
-The same.
+[1]https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/46172
 
-Reviewed-by: Weijie Yuan <wy@wyuan.org>
+Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+---
+Changes in v3:
+- Fix UAF and leak
+- Add a patch to move the dep-coming-from-same-entity eviction from
+  drm_sched_entity_add_dependency_cb() to drm_sched_job_add_dependency()
+- Base things on top of the dma_fence_unwrap_for_each() refactor
+- Add a patch to evict NOP deps at insertion time
+- Link to v2: https://lore.kernel.org/r/20261201-panhtor-dep-skip-v2-1-1b38efda8a0d@collabora.com
 
-Thanks.
+Changes in v2:
+- Explode container fences with dma_fence_unwrap_for_each() instead of
+  and rely on drm_sched_entity_add_dependency_cb() elimination instead
+  of open-coding it
 
-> ---
->  .../process/kernel-enforcement-statement.rst  | 59 ++++++++++---------
->  1 file changed, 31 insertions(+), 28 deletions(-)
+---
+Boris Brezillon (2):
+      drm/panthor: Explode container fences to optimize pipelining
+      drm/sched: Eliminate NOP dependencies at insertion time
+
+ drivers/gpu/drm/panthor/panthor_drv.c    | 14 ++++++++++++--
+ drivers/gpu/drm/scheduler/sched_entity.c |  8 +-------
+ drivers/gpu/drm/scheduler/sched_main.c   |  5 +++++
+ include/drm/gpu_scheduler.h              | 20 ++++++++++++++++++++
+ 4 files changed, 38 insertions(+), 9 deletions(-)
+---
+base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
+change-id: 20261201-panhtor-dep-skip-9c6a3e2f7cc7
+prerequisite-message-id: <20261201165600.9415-1-christian.koenig@amd.com>
+prerequisite-patch-id: d44ba41cc1e717a9618004c360c92dfd22f42a4a
+
+Best regards,
+-- 
+Boris Brezillon <boris.brezillon@collabora.com>
+
