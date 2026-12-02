@@ -1,53 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232218;
-	b=NH/Nl8zDQif3AEspR0I3Vj4CvPRnemxPOaCT+Zux1PFCnz/I5jbzgYij56mZCRHuncbr
-	 8EHRMFFOe84dl+BDFgQ7Fo21274yBjJd/0BEa5hkymZMui/2TjrEi9pVlZDrmdUk8O6q5
-	 qEIuandYt9BgdsvXKraKfKLY8gZNf0RRBQ7fgPkoLAL/1CNslmJ8HGESjLTGAUaqxtMNo
-	 dVQsFHGKjixDyrNPF8L6MDbYNmfyUmHy7WsnG/kUtlbcxNB44A+nwAvftAxgvWhvLWICE
-	 WdHczIjnH1IHvz7KEtAbtkFaIlSTeeGWFIVFglD+8N4CLoESD2SAIaaQoPx13u2LOfg==
+	t=1796232266;
+	b=sRhk6FFcp/YAuxBSCpCdGZvOrTgjKOCCjyqlkKRh8XkIhb9RSnbtIq0TQA+9SgwGGjkf
+	 nMwmwcNqInn6PHHx6DIXXaJrcXyTDxOo2Tc0iLdUc8J7C0Jj6t9LE/kGHHgVoqvm/TfSx
+	 k2BLAZZ7d4zDQy2P8I2XsEjxAjRwE8zljHNcbrIjx0FgXgN2UZZVZrkuVNuBM1ST2LRtw
+	 aNi0pKXh5wGmsE8ZQjK1q/jJXcL6rcTA83fWkn6zKCRdP92Jn+rwzfJZkeBSq4a0RIlPA
+	 7FrAcwUpt6bs91NzTYR+pYzK8Hvjy5NTBvsYA6i2lXBF+fdWRLOQk/zGFIjUypkEVQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232218;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uqD7DasrEctYwQWIBga8yxkb0QtiF1LERh97BNwpew4=;
-	b=0aqgqwZbTKVbIZ1drWEL+3mp+uWv2Qd3IYZzLi249Gvt3bF9MBbW7PLEJtocer3BR8tZ
-	 ETwPBNm5DYGNmkpBNQWZIBLagz3a8TTDKpewtQhbm9c4azvUuHi4Z/zyD0vZjcIfvoJlG
-	 NIBuwMhOnPg6EsOUjEHOE5hMCKWFz3PG7Wcd9DSKxtXgihFMEDk8vX07Oftndxjv8xpi2
-	 hxC0PGHZkAcZPoycK+gIMIb0krnyATPLRF9SKJZ1X+ttVY23DIsyFlpGhEoH49eKRQV0m
-	 qo5tdNJb2a4Hta577DvnabnP+004i+JsiyQ0NDmQ+n8QtZyYV9aT60sQdIEZDf50zyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232266;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=O5AmuksPHY8ZB5Yfog6K2I8SvWDylqZGky6oZSBEdlE=;
+	b=TYy/lKUkzk9aeNOej6g++kujIXNihkGaltLeU6WaiaHx9VOquxhf0isJIBnSMU++coFn
+	 8Keb/9+QZkXVIoQCQzbDdRH8WOhrw4LtLVP1IvzG1txcMJ+ViS9i0hBlcmv5iEi0jyUBb
+	 nJDBpdrN7Mve8D9Y5FsNJSWGNegk4EXxFWQf9YI8lpoE6tGXBw7zsgoLcOjSny6s78vBD
+	 ScxT5m0bwTq6LjO3/tGf7V1TF44VS5bU/bF69Va1nj7Jtr0QZlaT02/EGSvpm2ljnFkUo
+	 g+ou5GwEpWyKwtaiG0l6vZQdWO02fqrbzK3ay79FJmSh12Aid0/E65yJYYbSUwyerlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJwwFSK2;
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b="sN/PPwpW";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 461B5606A31A;
-	Wed,  2 Dec 2026 17:23:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80087606A31A;
+	Wed,  2 Dec 2026 17:24:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gJwwFSK2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F1271F000C1;
-	Wed,  2 Dec 2026 17:23:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796232217;
-	bh=uqD7DasrEctYwQWIBga8yxkb0QtiF1LERh97BNwpew4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gJwwFSK23o0EAErBAMqC6aBPqiC0q5zD/eWSsw4QTRwrkXZz+lKUugIhMOIQAHJFe
-	 oGTxJblR5AYlsN37jPwHbcfqvvh7OMEr9SxdiYfnxkRimDjZBG+l9y8jfgb38klUdx
-	 kLfmE71JRxzobtBGVMqKXmE7pfNxfeZf3oUOAbfuCfUgXNdgSosHNhzUGNrtnvI9LH
-	 7hLuZGCqFaiOMag2SFChos14HePLJ0AN99GMLviSAgWj7/5pRPSNtV4e/sE298hmVO
-	 y/tJPj4gDT8VmiO/+ksYsZSpe8un93su13ZYP2KFp2SRsJqi2tV7l5VRitQD5QfeXv
-	 1Aphp+NS86BhQ==
-Date: Wed, 2 Dec 2026 17:23:36 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Laveesh Bansal <laveeshb@laveeshbansal.com>
-Cc: Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v4 0/2] crypto: adiantum - Use the ChaCha library
-Message-ID: <20261202172336.GA338490@google.com>
-References: <20261202065022.46893-1-laveeshb@laveeshbansal.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=sN/PPwpW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B10381F00896;
+	Wed,  2 Dec 2026 17:24:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1796232266;
+	bh=O5AmuksPHY8ZB5Yfog6K2I8SvWDylqZGky6oZSBEdlE=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=sN/PPwpWsEYXyZXGX1orFda5erzU3G4iNyVchBViLWFPrIhKIFllxenbAD+SKGv4o
+	 ztIvmokXEw/upBBCDF7Q8k1dyw3WnPxhrk7G2S+P7c51T4gS1ZGzkmPkXKbUPTBiL4
+	 w0YW86KktjBddbTZS9Bq5ODUv30uUtBxfbL1d6DA=
+Date: Wed, 2 Dec 2026 09:24:25 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Christian Brauner <brauner@kernel.org>, David Hildenbrand
+ <david@kernel.org>, Linux Kernel Mailing List
+ <linux-kernel@vger.kernel.org>, Linux Next Mailing List
+ <linux-next@vger.kernel.org>, Mike Rapoport <rppt@kernel.org>, Tejun Heo
+ <tj@kernel.org>, Vlastimil Babka <vbabka@kernel.org>
+Subject: Re: linux-next: manual merge of the fs-next tree with the mm tree
+Message-Id: <20261202092425.af283511f3c3734c1acd218d@linux-foundation.org>
+In-Reply-To: <axAWVwYB_NkDYXFa@sirena.org.uk>
+References: <axAWVwYB_NkDYXFa@sirena.org.uk>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,17 +58,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202065022.46893-1-laveeshb@laveeshbansal.com>
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 01, 2026 at 10:50:20PM -0800, Laveesh Bansal wrote:
-> This series makes adiantum call the ChaCha library directly
-> instead of going through a crypto_skcipher child.
+On Wed, 2 Dec 2026 13:00:07 +0000 Mark Brown <broonie@kernel.org> wrote:
 
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+> Hi all,
+> 
+> Today's linux-next merge of the fs-next tree got a conflict in:
+> 
+>   fs/super.c
+> 
+> between commit:
+> 
+>   7dae269d04637 ("mm/vmscan: fix legacy memcg reclaim deadlock against filesystem freeze")
+> 
+> from the mm tree and commit:
+> 
+>   e4344c5966aec ("quota: really wait for the thaw in quotactl_block()")
+> 
+> from the fs-next tree.
 
-Thanks!
+OK, thanks.
 
-- Eric
+I'll keep "mm/vmscan: fix legacy memcg reclaim deadlock against
+filesystem freeze" in my second-week-of-merge-window batch.  So if
+Christian merges in the first week (please!) I'll make this problem go
+away.
+
+> I fixed it up (see below) and can carry the fix as necessary.
+
+Please do.
+
+
