@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.210
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796194240;
-	b=v+iXbaYtSZlCcQ7ilLcPrb13viScyU3mrxjeOLhiLssB6HmxpUO1WVZPu1TO608BtM8Y
-	 wvJhxsufZ4Sr66aq0KhcEoyO2t0aHMOXCs5Si04s7shsjhOS7NpUlH9tsIEN+z5BjT0U2
-	 peqYKhaXMJelVoe0Uviu95WsgFJWISRpqNk8p9sXi2uDt5NKOUNcVwg0WhPHj4x5F4cxP
-	 sQ5ywsbWI/wZ4WK0PLPDgMbmgaa0tmtl5td4Fb3/ZKEMIfHRr1RHUGe7g9iG5hMh2I3Nt
-	 OQgy00J9Cb7CuqvN1Wvdtt4gYad1wzr0ITbg/9gawzbjfHIY086u3mYrO99mZlWn/+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796194240;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=uZlkUIMP0YEZEAD/BZBO1MJpZuT9Fk0NN93rf8pFTpo=;
-	b=H8Q7PCj9/Zso7V/fGN97IibUp3eNNPAKbBstFpde5fwq9OQbegnhbWN+X62mxDlDixqZ
-	 ws2ulhOSqT5ipxjnSmj+Ukhc4BiLfS125tBxWOW3KwQgOjDQkF2gw+RFuLJTwstK5ssR0
-	 hFJ/K79VFVYLmcv6iPstqjP4z6fDxvYvbcorTtfQQrLqACDIPWPYsBzgFjqOUY9ztqqRr
-	 V91ve1RT5bK4IUMJiFbm4R/906NWDDuoGOLgtNdOIGaEgYrbou0VSJqr/dli4vHPAKRkk
-	 ogOO8KH0JK3HMgDKcvBbkpulpzp4BVeDfnkAO8E6akWW0Gbdun3fUovXAwdBCOC5h5A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QndhTOBo;
-	arc=none smtp.remote-ip=95.215.58.210
-Received: from mta1.migadu.com (out-210.mta1.migadu.com [95.215.58.210])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.16
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796194243;
+	b=dJgavggM/CbCEITZCMx41JSvxCOg0B4wPA0ydRc0GN3+3n8kh/eAVUjBI1ynjrsWexCC
+	 jMZnWmYh6neVFJefxoWCU4keNmxdqR2EVhWlNHKoHZkYvRu9pPqWSi12JkNEXpsBZx6r5
+	 wABFTP8/WJ2iwJPHIXeGjZRarTch6Su57Os9PvN38/c+8PT2WTs1NCI40CA8iAB74KqVL
+	 IuxJLS9DnKWmEOIOwTzqXY4FBsV5Rirm4XOQCPmg4rDxe8hN9PDEEkpAF4IuUYRQFkxCT
+	 +HKafWF8tYQXjyb6GQirEHQGsDekT9zuFK3l8oxyU6pxxIQJkPyG/H8LHEy8K/A4tsw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796194243;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-ZohoMailClient;
+	bh=YKPs96VFVmZUU3/ShTmThEhMVRJA85kNmNpXeha8qek=;
+	b=YsVT+cZP1Uu8OV2jQWlwERP5fVJq3ZMxTosJDyXCxqznae9Qd29k/vHDYJO7Od9dOlTz
+	 yushEOWIdG56gpYMKHhwGLtq+YmbdTgDOBdFabKZCiK6uAfDOKkLG+sPgqagHhXyNca4Y
+	 npa7SufNfeOrwXQGnKX+zK9sOWcY5DxuVny49wina3l1ZoCFeFuO94k5OdwhJpMqM5pIS
+	 woTugBevwp4Ti/TdDYM59xkcVE5tJ45r/6JaDBi/0GVq9ATBIjKUL8Y7jfroMBa+/N5Tv
+	 2vamWBiu7sNSCVN+zaIxjEYkjrvjLKrofOmW1ipwg1w5FGqW3jBQM4M0RIcduKaGQHw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=laveeshbansal.com;
+	spf=pass smtp.mailfrom=laveeshbansal.com;
+	dkim=pass header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=avyWlk2w;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.16
+Received: from sender6-op-o16.zoho.com (sender6-op-o16.zoho.com [165.173.180.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E17E4606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:50:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E17E4606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 433B7606A323;
+	Wed,  2 Dec 2026 06:50:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 433B7606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=laveeshbansal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=laveeshbansal.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=QndhTOBo
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=hjRCaCcoteQl7+PU6NsoDPDP5rF5jC/wGviAOOChbl0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796194236; v=1; x=1796799036;
- b=QndhTOBoaTWEhB+2gBPx+l9zfnXQwVy2HCAKyvwr2cDtHPaslMd1IR9TPkR4LuyTU0SL08N0
- K7sF9FAevUxDgeXjBHTeqWoS0kJ+gPJ1AUPdUhZHNwIEsjVpHKW85vULDg3jVnxXapqKdArwRRc
- kWDoI3c6IwiCn5YZRH5b33M0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 579a00c75dab3a81;
-	Wed, 02 Dec 2026 06:50:31 +0000
-X-Mizu-Trace-ID: 579a00c75dab3a81
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 14:50:18 +0800
-From: Peng Fan <peng.fan@linux.dev>
-To: Wolfram Sang <wsa+renesas@sang-engineering.com>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
-	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
-	linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH 1/2] i2c: add subsys_i2c_driver() macro
-Message-ID: <aw-_qlLgnGMK7mEK@fedora>
-References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
- <20261201-add-i2c-subsys-mfd-v1-1-e7b1db408abf@nxp.com>
- <aw9PM_y9LYe8hcEI@shikoro>
+	dkim=pass (1024-bit key, unprotected) header.d=laveeshbansal.com header.i=@laveeshbansal.com header.a=rsa-sha256 header.s=zoho header.b=avyWlk2w
+ARC-Seal: i=1; a=rsa-sha256; t=1796194228; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=n+lPw+whvKbNUcX6hkKEeHel80y5I7dweph5R4rCzsKgE5BS0tkJJ/hItWw1DotoDZV5ht7y+5gzwqamUIDOjRSOQVDVp6ESp2vqtlUjQjmskE421byptS+8JAQnnB+ejY48pZ23I95sIM3k/s64INytAdUqudW5Rnu2+Ix2nx4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796194228; h=Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=YKPs96VFVmZUU3/ShTmThEhMVRJA85kNmNpXeha8qek=; 
+	b=FNSfp3jidC9iFS8qEBXGyxp4pvS+WzU/U/jrywPE5xx6cSZqV3dJymkVa+r/dVjxhUFcR6VQkHTxutjMpY3qcv4gb6caz6Gg+67tuWlYZambYtX4ATzeQa9nxsChZ5nLwJ3LdmQEkn4eY7edECIIyJixHlRmeTqS/ld4CGoTSQY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=laveeshbansal.com;
+	spf=pass  smtp.mailfrom=laveeshb@laveeshbansal.com;
+	dmarc=pass header.from=<laveeshb@laveeshbansal.com>
+DKIM-Signature: a=rsa-sha256; b=avyWlk2w77v1yKkw5UhZPIV0L6NwVBB6LnRQKIUzwW0aoKhqf9Zha4c/OFvKo8pkt+Cse1+MBybaU/GF8V2zsmtzK80RQXFOpiBIPEiKUGDh+A+/IeE3QL9e3dV9TEAFgtGxTDZJKOH6EB8bSAyEhxIf2nhN/2OtiBkN8VCZRbk=; c=relaxed/relaxed; s=zoho; d=laveeshbansal.com; v=1; bh=YKPs96VFVmZUU3/ShTmThEhMVRJA85kNmNpXeha8qek=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796194225395733.4252420530917;
+	Tue, 1 Dec 2026 22:50:25 -0800 (PST)
+From: Laveesh Bansal <laveeshb@laveeshbansal.com>
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	linux-crypto@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 0/2] crypto: adiantum - Use the ChaCha library
+Date: Tue,  1 Dec 2026 22:50:20 -0800
+Message-ID: <20261202065022.46893-1-laveeshb@laveeshbansal.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,77 +66,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw9PM_y9LYe8hcEI@shikoro>
+Content-Transfer-Encoding: 8bit
+X-ZohoMailClient: External
 
-Hi Wolfram,
-On Tue, Dec 01, 2026 at 11:50:27PM +0100, Wolfram Sang wrote:
->On Tue, Dec 01, 2026 at 05:45:51PM +0800, Peng Fan wrote:
->> From: Peng Fan <peng.fan@nxp.com>
->> 
->> Add subsys_i2c_driver() and subsys_i2c_driver_probe() macros so that
->> I2C drivers registered at the subsys_initcall() level can avoid the
->> open-coded init/exit boilerplate.
->> 
->> subsys_i2c_driver() replaces subsys_initcall() plus module_exit() for
->> drivers that need an unregister path. subsys_i2c_driver_probe() replaces
->> subsys_initcall() for drivers without an exit callback.
->> 
->> Signed-off-by: Peng Fan <peng.fan@nxp.com>
->
->Acked-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
->
->Applied to my for-andi branch, thanks!
+This series makes adiantum call the ChaCha library directly
+instead of going through a crypto_skcipher child.
 
-Thanks for applying.
+This came out of a conversation on another patch:
+https://lore.kernel.org/all/20261127184407.GB1974@quark/
 
-Sashiko reported minor issue:
-https://sashiko.dev/#/message/sashiko-outbox-243018%40kernel.org
+v1: https://lore.kernel.org/all/20261130055539.8278-1-laveeshb@laveeshbansal.com/
+v2: https://lore.kernel.org/all/20261201043945.50022-1-laveeshb@laveeshbansal.com/
+v3: https://lore.kernel.org/all/20261201080825.56171-1-laveeshb@laveeshbansal.com/
 
-I am thinking to use below simplied version, do you expect a V2 or the applied
-version is fine for you?
+I used an LLM for research, the first draft, review and tests.
+I did the final code changes and reviews myself.
 
-Thanks
-Peng
+Changes in v4:
+I addressed feedback on v3.
+https://lore.kernel.org/all/20261202022124.GB2427638@google.com/
+https://lore.kernel.org/all/20261202023013.GC2427638@google.com/
 
-------------------------------------------------------
-Subject: [PATCH V2] i2c: add subsys_i2c_driver() macro
+Patch 1:
+ - Replaced the 145-byte test vectors with 175-byte ones.
+ - Sorted the vectors by length.
 
-Add subsys_i2c_driver() so that I2C drivers registered at the
-subsys_initcall() level can avoid the open-coded init/exit boilerplate.
-It replaces subsys_initcall() plus module_exit() and is a parallel of
-module_i2c_driver() with the init call promoted to subsys_initcall() when
-built in.
+Patch 2:
+ - Added <linux/unaligned.h>.
+ - Updated adiantum_xchacha_init() to take only the 24-byte nonce
+   and start at stream position 0.
+ - Removed 'keylen' from adiantum_setkey().
+ - Added __aligned(sizeof(long)) to the bounce buffer in
+   adiantum_stream_xor().
+ - Moved the stream_len calculation under 'if (bulk_len)'.
+ - Declared 'state' inside the 'if (bulk_len)' block.
+ - Used the 'nrounds' argument directly in adiantum_setkey().
 
-Signed-off-by: Peng Fan <peng.fan@nxp.com>
----
- include/linux/i2c.h | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+Changes in v3:
+I addressed feedback on v2.
+https://lore.kernel.org/all/20261201051752.GB7060@sol/
 
-diff --git a/include/linux/i2c.h b/include/linux/i2c.h
-index 6a847fc88d25..c583fd1ab691 100644
---- a/include/linux/i2c.h
-+++ b/include/linux/i2c.h
-@@ -1020,6 +1020,19 @@ int i2c_handle_smbus_host_notify(struct i2c_adapter *adap, unsigned short addr);
- #define builtin_i2c_driver(__i2c_driver) \
- 	builtin_driver(__i2c_driver, i2c_add_driver)
- 
-+/**
-+ * subsys_i2c_driver() - Helper macro for registering an I2C driver
-+ * @__i2c_driver: i2c_driver struct
-+ *
-+ * Helper macro for I2C drivers which do not do anything special in their
-+ * init/exit and need to be registered earlier, at subsys_initcall() level,
-+ * when built in. This eliminates a lot of boilerplate. Each driver may only
-+ * use this macro once, and calling it replaces subsys_initcall() and
-+ * module_exit().
-+ */
-+#define subsys_i2c_driver(__i2c_driver) \
-+	subsys_driver(__i2c_driver, i2c_add_driver, i2c_del_driver)
-+
- /* must call put_device() when done with returned i2c_client device */
- struct i2c_client *i2c_find_device_by_fwnode(struct fwnode_handle *fwnode);
- 
+ - Dropped select CRYPTO_MANAGER and sorted the selects in Kconfig.
+ - Made 'iv' in adiantum_setkey() static const.
+ - Moved the stream cipher step under 'if (bulk_len)'; also used the
+   src and dst local variables there.
+ - Set .base.cra_reqsize in the skcipher_alg instead of calling
+   crypto_skcipher_set_reqsize() and moved setting tctx->nrounds
+   into adiantum_setkey().
+ - Wrote the two skcipher_alg structs instead of using a macro.
+
+Changes in v2:
+I addressed feedback on v1.
+https://lore.kernel.org/all/20261130194303.GB16775@google.com/
+https://lore.kernel.org/all/20261130194012.GA16775@google.com/
+
+ - Merged patches 2 and 3.
+ - Updated adiantum to not be a template. It registers two skcipher
+   algorithms -- adiantum(xchacha12,aes) and adiantum(xchacha20,aes).
+ - In-place requests under CONFIG_HIGHMEM map the memory only once.
+ - 'buf' is zeroized.
+ - Based on the current cryptodev master because the base in v1 --
+   commit 9fb9278d13dca -- is no longer in it.
+
+Laveesh Bansal (2):
+  crypto: testmgr - Add Adiantum vectors with a partial last ChaCha
+    block
+  crypto: adiantum - Use the ChaCha library
+
+ crypto/Kconfig    |   4 +-
+ crypto/adiantum.c | 415 +++++++++++++----------------
+ crypto/testmgr.h  | 656 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 836 insertions(+), 239 deletions(-)
+
+
+This series applies on top of the following:
+  - setkey: https://lore.kernel.org/all/20261125013553.94480-1-ebiggers@kernel.org/
+  - aeslib: https://lore.kernel.org/all/20261125032407.126634-1-ebiggers@kernel.org/
+
+base-commit: e1ec0b1e859b0f2261d64b3db95991c2da627af4
+prerequisite-patch-id: 5268ec1436ad909487f950765a39a0cc6eac0c6a
+prerequisite-patch-id: 0edefdce5d51065803ab84e3492634dcb9e0e53e
 -- 
-2.56.0
+2.43.0
+
