@@ -1,47 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796206661;
-	b=kOXRyuFgm9fA0v/32R7nTwa1sIJL9uhV9SPIIplMSfudPnguD+cy4EnvN6oVLCxkJW2t
-	 TmEYclL8nBjkbyO3Yz76WoCwerENcKrJyqRnb0V4IYPgx6ve1GpH7xNrOw7SLDpYKDCgO
-	 0ZYwRMGFKPTlh2YL7oeU3pG0fCLl+w+yi2toQlg3/IvOQ5Tr4CABLEO16NvAhiPlT+9mP
-	 Mx9FfbrNfaHruC5rL+TMIayyKAQw0EznfU/Sqy/30A/HHYFRy/Y4CU2a09yMLPLtDPfgF
-	 ZNOtorqfDpXVtfPNpZ1LgBjUO6koj4u9spOMH3FyHDe3eD/fzE4WMXDYrgYX65f/oUw==
+	t=1796206669;
+	b=v2TzjDKDxY8QqBb1lULVXVxXSQTBOE/QAcNA9usuguuYeQcUi1F4j0Mlg3rFuUYw87E3
+	 Wbcy/RFmunPmDJm254v7UK74xT1eFQD32UBTzhL1eWmH1K2211QA2wbmGS41i5LG+MWdW
+	 +qqeS4YacyYgLwAJ0emzerCa+ZvMecieOWrbtjZITmV5djl2UiHGIpW6VB1DylyIoYNN0
+	 mtkRA9IHz4UiFPFYDHLbL0uKHLdy0L4nc+aprYuUCry1NuhGTxx8GrvYTzkYAS1wuF8Bv
+	 izCK8WOQNop4d7oAx2jV8vzryGUycbz2JeQiEyTZmU1ZrvEF7Wj73XjVdD9lHNS7mzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206661;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=DMxzKEs9K6NkIwDnD+KPY33yUfHUsJkOpvIaQWMpNrQ=;
-	b=ceNS7c9nMtPqN9jZogOiHiSdjRJPwaPxf+jX4/isYWV1IwxA1tKeIFzGH5eLE5xmbWDc
-	 QQfBFv1xa6HgJd2CHludzUbT8gvtmRnMvIg2tuV+HwYrwwkayCD/TA6ikir78KmhJzZvh
-	 +2oUnDB7nCSwvdan7ky4TzG68V2xTD79a5V248FSOcI2Q+nhyEmOU1AxVS769r2g0Zq66
-	 xtsQrkfIs7mpdSHFhJIxuyjnof6K2YAD+LtVj+gUeDLaeCWG3c43GpxyqBh/YBH/Iisox
-	 VB9XykzNCO9LTYePoxc11dZ8XvJ6Zqz0aPIF1fROmvY27fBlm+7XH0I3oKtJbv0y54Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206669;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=HKxV/piv8WB5LSuru6GGiVJT+Hgp4vYvVxbkZXGDaA4=;
+	b=lEJX8ua8Di7TE1QCBtsu99cOCshLnTWWxDY8dEQEO0iA191+GoLrZaGLJ+8j9l0/AwQw
+	 52ETkg3XjzNUQ6ZHdKy3AyZmetQy3uvuWeHt3ZPnWjLX2+K0HPBGGPGVz8G9D5MlisTRJ
+	 qE9A0DAzOhtCSUgKxCblfDD1QDlLfD4eEjU/ZtG77nGJCMvkKTHRZICF/L2I6nEIIGQbh
+	 dZwfFphwcq2kySksncAuS924AtkfmCB91439NE9DvrSPl1fSa4AbccIFFvkofHyTsZTEk
+	 x+di0NVRPyrgOcNadd7Tbubw7JaqW5a5gcwsRnACv+4KYZ59ef71FlG1uucPBmnLgjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEwZ89Cc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PiV8wtDa;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DF7606A323;
-	Wed,  2 Dec 2026 10:17:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAB8606A32C;
+	Wed,  2 Dec 2026 10:17:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBAB8606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEwZ89Cc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430B01F0092B;
-	Wed,  2 Dec 2026 10:17:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796206660;
-	bh=DMxzKEs9K6NkIwDnD+KPY33yUfHUsJkOpvIaQWMpNrQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=lEwZ89CcKUVnKme/VsEQtrsOK+a1qv2D1kl5q5OJ8asXDiKafye1n7P1fmG4xmtO8
-	 etXuBvKl8C/ZT++sIb5MLMEcO1eSvBEH/6AGPxEdtVE5Ju7GrCG2NcB9D7fbVjxAd9
-	 QM4CllwvcfTFBSHWOi7+7Ya5dnD8AX3S3TBsqkn0Xtmun9xatMloy4yW/fxOq0Fn5z
-	 9XonWNx9Ba75r8PbZ346hBRxgi2qEcyWKlRaCK59nduqyb0QB5M8HlLdNBGzlXGluD
-	 REBRI6yVk7py3/v6ScagCS39fBoZGE+nvYJ7k17PTx+XcjZqbJWd3/Sw43WrJxmj6+
-	 yfMLOnkxy/g8g==
-Message-ID: <6d832dd8-f5cf-48d2-9c44-5d07986c39b8@kernel.org>
-Date: Wed, 2 Dec 2026 12:17:25 +0200
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=PiV8wtDa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Transfer-Encoding:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:
+	Sender:Reply-To:Content-ID:Content-Description;
+	bh=HKxV/piv8WB5LSuru6GGiVJT+Hgp4vYvVxbkZXGDaA4=; b=PiV8wtDaNZvjr8RtaNuenuyGqu
+	Bma8rpZzlRkCyqJhPPUhyQk0zx7stVIiUAB5AQL5r8GAd6HprVo8SKN49G//4pJ6ilTcyajNijgM5
+	zIpuQi8moTkXDs+DWlr7Cy4ERXyZs7mQRikcGVloY6XRLesC0avpwbgoBYrzhQOq2zsHT/DamtMYz
+	N5tw372ayLkkQEHyUZOEb/dbCsrSpwmA6SBPJUvYt9OliqCLPTz8gej/gItjmbwkGq5Sp8X+t8v6t
+	4UM9UDx5G32HpFkeDYKisLQ1KVt0b1G0PzU6l+6cUfI7Jl1/i9adw7xkrQDMIX64cSF66X52YD8nr
+	P0R/INKQ==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xYhP8-0000000C9RB-3j0O;
+	Wed, 02 Dec 2026 10:17:39 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 4101B30045A; Wed, 02 Dec 2026 11:17:37 +0100 (CET)
+Date: Wed, 2 Dec 2026 11:17:37 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Ingo Molnar <mingo@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Andi Kleen <ak@linux.intel.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Thomas Falcon <thomas.falcon@intel.com>,
+	Stephane Eranian <eranian@google.com>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
+ filtered event enabled time
+Message-ID: <20261202101737.GF2883950@noisy.programming.kicks-ass.net>
+References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
+ <20261125123712.GP1813469@noisy.programming.kicks-ass.net>
+ <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
+ <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com>
+ <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
+ <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,219 +84,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 13/14] PCI: rzg3s-host: Re-enumerate the bus on PCIe
- link-state changes
-To: Manivannan Sadhasivam <mani@kernel.org>
-Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org,
- bhelgaas@google.com, p.zabel@pengutronix.de, geert+renesas@glider.be,
- magnus.damm@gmail.com, claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
- John Madieu <john.madieu.xa@bp.renesas.com>,
- Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
-References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
- <20261019065025.2146539-14-claudiu.beznea@kernel.org>
- <179562719476.5580.14610373538848505541.b4-reply@b4>
- <2618cc81-4594-4ecb-8dda-acb3ab7fafaa@kernel.org> <aw0j5Q5ibW-oacyI@debian>
-Content-Language: en-US
-From: Claudiu Beznea <claudiu.beznea@kernel.org>
-In-Reply-To: <aw0j5Q5ibW-oacyI@debian>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
 
+On Tue, Dec 01, 2026 at 08:47:55AM -0800, Ian Rogers wrote:
 
-
-On 11/30/26 09:28, Manivannan Sadhasivam wrote:
-> On Thu, Nov 26, 2026 at 07:40:41PM +0200, Claudiu Beznea wrote:
->>
->>
->> On 11/25/26 19:19, Manivannan Sadhasivam wrote:
->>> On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
->>>> From: John Madieu <john.madieu.xa@bp.renesas.com>
->>>>
->>>> The RZ/G3{E, S}, RZ/V2{H(P), N} PCIe controllers do not expose the
->>>> standard PCIe Slot Capability registers, so the generic pciehp driver
->>>> cannot be used. The only link-state signal the hardware provides is the
->>>> DL_UpDown bit in the PEIS0 event status register, which is raised on every
->>>> Data Link layer up/down transition.
->>>>
->>>> Enable DL_UpDown in PEIE0 and hook up an interrupt handler so the driver
->>>> can react to link-state changes: a device that trains after boot gets
->>>> enumerated, and a device that disappears on link loss is removed. This
->>>> provides hotplug-like behavior without the PCI hotplug core, which is
->>>> unavailable for the reason above.
->>>>
->>>> On a DL_UpDown event the handler acks the W1C status bit and inspects
->>>> PCSTAT1.DL_DOWN_STS:
->>>>
->>>> - Link up: re-run max link speed negotiation, wait for the link to settle
->>>>     and rescan the root bus. To cover the case where the device is replaced
->>>>     or removed while the system is suspended add the
->>>>     rzg3s_pcie_device_replaced(). It reads the vendor ID, device ID,
->>>>     revision ID and class code of the device behind the root port and
->>>>     compares them against the values cached in the corresponding
->>>>     struct pci_dev, along with the Device Serial Number cached in
->>>>     struct rzg3s_pcie_host::con_dev_dsn, mirroring pciehp_device_replaced().
->>>>     If the device is detected as replaced (or no longer present),
->>>>     pci_dev_set_disconnected() is called for all the devices on the bus
->>>>     below the root port, so that the teardown of the old devices does not
->>>>     end up accessing the newly connected device, and the devices are then
->>>>     removed. If a link up/down cycle occurred while devices are on the bus
->>>>     (fast link transitions coalesced into a single DL_UpDown event), the
->>>>     devices are removed and re-enumerated even if the connected device did
->>>>     not change.
->>>> - Link down: walk the bus in reverse and pci_stop_and_remove_bus_device()
->>>>     each child.
->>>>
->>>> Both paths take pci_lock_rescan_remove() to serialize against the PCI
->>>> core.
->>>>
->>>> Link events are processed only after the controller has been fully
->>>> initialized.
->>>>
->>>> Add rzg3s_pcie_pm_notifier() to avoid the link event interrupt interfering
->>>> with the suspend/resume of the other PCIe devices in the topology, and to
->>>> avoid deadlocks caused by pci_dev_lock() being taken from the link event
->>>> handler while suspend/resume is in progress. The notifier disables the link
->>>> event interrupt before suspend and enables it and rescans the bus, on
->>>> resume, to pick up devices that may have been plugged or unplugged while
->>>> the system was suspended. struct rzg3s_pcie_host::started was added to
->>>> avoid touching the controller registers in case the resume failed.
->>>>
->>>> While at it, make probe tolerant of an absent device. Previously, if the
->>>> link failed to come up during rzg3s_pcie_host_setup(), probe tore the
->>>> controller back down and failed. Ignore the timeout returned by
->>>> rzg3s_pcie_wait_for_link_up(), leave the controller and refclk running,
->>>> and let the link-up path enumerate the device once it appears.
->>>>
->>>
->>> This patch is doing too much things at once which makes it hard to follow.
->>> I can easily say that you've combined 4-5 patches into one.
->>
->> If doing otherwise different bits of this functionality will not work as
->> expected. E.g., I you are referring to the code behind
->> rzg3s_pcie_device_replaced() and/or rzg3s_pcie_pm_notifier(): these were
->> pointed out by Sashiko and I tried to address them. W/o these the
->> functionality that the patch tried to cover will not fully work for suspend
->> to RAM. I tried to avoid sets like:
->>
->> patch 1: add functionality X
->> patch 2: address corner case Y for functionality X
->>
+> Fair criticism - I used an AI assistant to help iterate and test
+> between v3 and v4, and I didn't keep the v3->v4 diff tight enough or
+> list all of the resulting churn in my reply. Sorry for wasting your
+> review time.
 > 
-> Why don't you have patches addressing the corner cases in preparation of the
-> functionality first?
-
-The thing with this approach is that, in general, I will have to address a 
-corner case for a functionality that is not in the tree, and sometime, when part 
-of it could be done, it's not covering all the cases (or at least the ones that 
-I may have thought about). There will also be Sashiko which will raise probably 
-more defects (per individual patches) if following this approach. In the 
-happiest case, that would lead to patches introducing code not used anywhere, 
-which may lead, probably, to warnings. E.g., with the code in this patch:
-
-- the code around rzg3s_pcie_wait_for_link_up() may be moved in a separate patch
-   but doing so, in case it returns an error there is nothing that could recover
-   the link; previously the failure of the rzg3s_pcie_wait_for_link_up() lead to
-   probe failure as well; so, with a patch like this, we could end up with a
-   probed driver, but non-functional
-- the changes around rzg3s_pcie_pm_notifier() (as I can see it now) cannot be
-   moved into a preparatory patch; it depends on the patch introducing the link
-   up/down IRQ handling
-- adding rzg3s_pcie_get_connected_dev(), rzg3s_pcie_cache_connected_dev_id(),
-   rzg3s_pcie_device_replaced() in a separate, preparatory patch will lead to a
-   patch containing unused code, which will give compilation warnings; maybe
-   to avoid compilation warning I can also integrated the call to
-   rzg3s_pcie_cache_connected_dev_id() in rzg3s_pcie_probe(). Adding also
-   rzg3s_pcie_device_replaced() in rzg3s_pcie_resume_noirq() would lead to a
-   broken, unrecoverable, state if it's going to be called (for the scenario that
-   it tries to cover)
-- the code that checks and set the host->started could be added as a preparatory
-   patch
-
-For the points above, I chose to have it like this.
-
+> Specifically, the unlisted changes in v4 were:
 > 
->>> And even worse, you
->>> add code to remove devices in this patch and add recovery in the next patch.
->>
->> This split was requested by you in the previous review round:
->> https://lore.kernel.org/all/a7koqtuhya3psx7mmest3io5h775jxscivumouv64kbu23pssv@xkkqondobxui
->>
+> 1. group_sched_out() / group_update_userpage() move:
+>    Once siblings stayed in ON (inheriting INACTIVE via
+>    __perf_effective_state()), group_sched_out() iterating siblings would
+>    hit `event->state < INACTIVE` and skip updating sibling userpages.
+>    That led to moving event_update_userpage()/group_update_userpage() up
+>    in core.c, calling group_update_userpage() from event_sched_out(),
+>    and adding the `if (!active) return;` shortcut in group_sched_out().
+>    Looking at it again, calling group_update_userpage() inside
+>    event_sched_out() and moving those helpers 1,600 lines up is ugly and
+>    unnecessary — if group_sched_out() itself handles the !active case
+>    (or updates userpages there instead of in event_sched_out()), none of
+>    that weirdness is needed.
 > 
-> I'm not complaining about the split, but just the fact that you are removing the
-> devices despite recovering the link.
-
-The initial design of this work (v1 from John) was to treat the link down/up 
-events kind of like hotplug events, on link down to remove the devices, on link 
-up to scan the bus. It worked on the initial platform where this was tested 
-(RZ/G3E), but while testing it on more SoCs (especially on RZ/G3S) we found that 
-this don't work for all the cases and having the .reset_root_port() call on link 
-down solved the problem.
-
+> 2. READ_ONCE() in __perf_effective_state():
+>    Was added so `leader->state` isn't loaded twice in the two checks
+>    from lockless calc_timer_values() callers.
 > 
->> Please let me know if I misunderstood your request.
->>
->>> If
->>> you are recovering the link, why do you need to throw the devices away?
->>
->> The controller don't support native hotplug, but has only IRQ support for
->> link up/down events. The idea behind this work was to treat the IRQ link
->> up/down events as hotplug events.
->>
->> The .reset_root_port() was added since it was noticed that on RZ/G3S, the
->> NVME connected to PCIE_SLOT don't work after a link down/up sequence w/o it.
->>
+> 3. `if (event->state <= PERF_EVENT_STATE_OFF)` in merge_sched_in():
+>    Previously implicit in `if (event->state == PERF_EVENT_STATE_ON)` to
+>    avoid overwriting OFF if group_sched_in()'s rollback consumed
+>    pending_disable.
 > 
-> Ideally, I would expect the link to retrain in the event of LDn and bring back
-> the devices to working state again.
-
-On the boards I've tested this, we have the option to select b/w 3 PCIe 
-endpoints being connected to the bus. We select this by writing different bits 
-in a I2C devices. This I2C device does the muxing. As I mentioned in the cover 
-letter of this series, this is how we select the muxing:
-
-         i2cset -y 1 0x18 0xf4 0x8 # Link down
-         i2cset -y 1 0x18 0xf4 0xc # Link up: PCIE_SLOT (NVMe Micron)
-         i2cset -y 1 0x18 0xf4 0x8 # Link down
-         i2cset -y 1 0x18 0xf4 0xd # Link up: M.2 Key B (NVMe Transcend)
-         i2cset -y 1 0x18 0xf4 0x8 # Link down
-         i2cset -y 1 0x18 0xf4 0xb # Link up: M.2 Key E (WiFi AX200)
-
-At any time, a single endpoint could be connected to the bus. I haven't checked 
-how this behaves, but my expectation is that if we don't remove the devices we 
-may end up with stale devices connected on the bus?
-
-> I don't like removing the PCI devices and
-> adding them back. If you look at existing drivers supporting reset_root_port()
-> callback, none of them do these.
-
-Do all these have native hotplug? Maybe they have it and this is handled by the 
-code covering hotplug?
-
-As far as I can tell from inspecting the code at 
-drivers/pci/hotplug/pciehp_pci.c, the 
-pciehp_configure_device()/pciehp_unconfigure_device() do the same and these 
-functions are called when devices are added/removed to the system. We've tried 
-to mimic the same behavior but we don't have any hotplug support from our 
-hardware. If that is wrong and we shouldn't do this, then please let me know and 
-I'll follow your suggestion.
-
+> 4. `bool inactive` passed to perf_group_detach() /
+>    perf_promote_sibling_to_leader():
+>    Because siblings now stay ON, __event_disable() clears the leader's
+>    INACTIVE state before perf_group_detach() runs, so without recording
+>    that the detached leader was INACTIVE, promoted siblings would stay
+>    ON and stop accruing enabled time.
 > 
-> But that being said, there is an inherent race in this approach.
+> Before I send a cleaner v5, I'd appreciate a quick sanity check on two
+> things:
+> - Is the `__perf_effective_state()` + `perf_event_set_state()` direction
+>   for INACTIVE siblings what you had in mind (with the group_sched_out /
+>   userpage weirdness cleaned up)?
+> - For event_sched_in() / merge_sched_in(), do you prefer keeping
+>   event_sched_in() reverting its speculative ACTIVE back to ON (with
+>   merge_sched_in() doing ON -> {ERROR,INACTIVE}), or would you rather
+>   see the state transition structured differently?
 
-Are you referring to the code from this patches or, in general, to the usage of 
-.reset_root_port()?
-
-> Since the
-> recovery happens behind the back of the PCI client driver, it doesn't know when
-> not to poke the device. So if the driver tries to access the device when
-> recovery is being done (or before), then it can result in completion timeouts.
-> For addressing this issue, we need a callback that tells the drivers to quiesce,
-> but adding such callback is a separate discussion.
-
-If I got this right, shouldn't pci_dev_lock() -> pci_cfg_access_lock() avoid 
-this? But if so, I understand from you that this is not sufficient ?
-
-Thank you,
-Claudiu
+Hold off on the v5. I can't seem to make up my mind on what I want here.
+I'll poke at the thing a little.
