@@ -1,57 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209449;
-	b=Ck19nfA5f7RO4Yy6Bi3ZXp6fRR/eV8dKW3K4Xn3VYrgfN+KSb2RABdsA7DJlm2gJsJ+j
-	 p3xmjclvP1+jgvsNqxxNbKUheubsnmiSbsi/pSKuNu3duI0vK3DZfaLEaCxg8iQInUSeT
-	 TcYwz3e+p/gFv/BPdXDLWhv6f0bIYFLCt/TKIHScV5CILxmAgH9LcuXhw6luRl2qKHnjm
-	 L/O7psKYLPAc9eboVunlD1W4eblop0mX8TZq45d90PQFikPPNXWJJzrxnIxI7zUgxfs0O
-	 mmPA3yVGhx0xbLvWpKuxjj42mE/hz/g/uDunrtVhvEmayxcNXA8UGo8kFEd3jPcdBsg==
+	t=1796209453;
+	b=krv1EDN3sJ97j5BlWufNyKw9WTHj+6Fvh+uvSe/0nRzWaF4O70uaB7Igm+VIZwtEU0PN
+	 peQPGC8kRIJa3viXhpfj5/CyrGtdj5T5XD1xbD7SWV/o2YvxrXmo7WFfRwKyJgVYl77u1
+	 s7D6+jsXaLgFxfanr+hurb5lzi/Z5aPYq3pBdguG2qyCVh3t6lCjaI7E/Xsl8U7mAIy63
+	 ydCkfmqqyfaxN4ojAYzNkg+teUVOWzN0bEkKWkm7dAkWfo56lCRgBQ+PppPXFNsDHdau8
+	 Ku4BKmwLOl2FblSUTSK3mE6X02aNfeD/Go2GLDl5MyPrvJUr3mDcZoddfRRTOqFen4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209449;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=3YAYAQV5CZoWhsdOmBUZhCdypXqCrx2EZN80XkBkMtc=;
-	b=FhbOXppBlNW/m68tqjNUtac/5PF5Msn0bsFZhxw5/DRc/wrBmY9KMehKt0RPyxbanLy+
-	 0BauKZaxNRADhsQ1UUVPUuIyQujPFGF+txyddK1qivsxQqoh82UQPbCu7U7JWAWGQxp04
-	 6vW+1xzhv3H0/vmVMpg+fYNeycLiwwRLgiVHTt/nccoy0JIzNL06Pxnotr8hoTKc1dILn
-	 CDPsca0Xh8X4QIs4zXh2m8UNG9MIPPcnAU4B5VZPh9Hk0h8rx2khfopxxgNFGmXjeFYxM
-	 sAiZa9SiYugLE5izEw8t0aOeGJA+yFVZIHl5VroSJDulvJpSRXpAPBwdZaQ3i2zv6Pw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209453;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=dDhkE1jVNPkoYnE6QzkAEcKyLrrUTVxoZlSrqKV6Ips=;
+	b=FDt57RFAOoc3HKC4+GmLeQUJoMhWZHaGVSAh521ru6g3Bf2uakR0CeE2a851L0jN7qGG
+	 klROa5ZDcJ1urqewnYs8nwRc5oX+PoP6fi9ZA5rR2U1qUgh922iC78JnG5uuqKIJLv7B2
+	 GYyAgMXt7aBpQNn1AVhb7ywbdR7qxnyyVPKJrTQNlaiyP/z8KvK733bNB/DegSaW3+UJ8
+	 QL/Bpon8uAT/RZt0D09dsIxxppdkYmMSPQ+N8VUxwzvSWDF7DV6hCuQ4r0pJ3uN0M3tgT
+	 qB2qNLo2alnilsRLhYJI0G4IY36slMhKh28dLcEXmHlt/hVgELaZ8E8XV1Yo/ZFM/5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl0zWd2Q;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dc+fO2o8;
+	arc=none smtp.remote-ip=117.135.210.5
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4786606A33A;
-	Wed,  2 Dec 2026 11:04:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4C2F606A33E;
+	Wed,  2 Dec 2026 11:04:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D4C2F606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gl0zWd2Q
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12121F00899;
-	Wed,  2 Dec 2026 11:04:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796209449;
-	bh=3YAYAQV5CZoWhsdOmBUZhCdypXqCrx2EZN80XkBkMtc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=gl0zWd2Q5nh+ubqYU0ku4vTf42mHNchltJf1qEvlOdTUbX2R94CBmFsle4KwWhnZT
-	 3hk1WhYn8GcgGpwhn7ZKp/w/Pvd56gVPU/5XWrtVY320rszWCW26E4hn9GSJL1bXlt
-	 E3zsZKys+XOFIcxPvbTQEwQthXTunzZ14nXS0yvhHM+JHM6Q2HdJapcYPw274aYEdV
-	 r9+IG95U1lotEwS0jYzo9W7x7S1fjIfM4Vj0/pPu3TZ5Lalht/5sOM/n0KEUO9TpDY
-	 4xgUr/DVaYNw05UJvnA33ihZ0zGNIUcGb0Afc/ZOnDMX+XMne5mVsvy8nsc1+Lv9a7
-	 DjhyNe4K1eWcA==
-Date: Wed, 2 Dec 2026 11:03:56 +0000
-From: Yixun Lan <dlan@kernel.org>
-To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Guodong Xu <docular.xu@gmail.com>, Yangyu Chen <cyy@cyyself.name>,
-	devicetree@vger.kernel.org, linux-riscv@lists.infradead.org,
-	spacemit@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] spacemit: k3: Add support for BS01DCMA RV2768
-Message-ID: <20261202110356-GKA92780@kernel.org>
-References: <20261113-k3-bs01dcma-v2-0-3f0de4a3e1ca@linux.spacemit.com>
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=dc+fO2o8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=dD
+	hkE1jVNPkoYnE6QzkAEcKyLrrUTVxoZlSrqKV6Ips=; b=dc+fO2o8pqc4CrG/6O
+	PiTqT0MSSVrN9Ax1Hr3evpVsh/QQCJvq+oTS578nUL9/Zg0GnnzFSP4hlDjt4VVw
+	CzyLQTG1OzeyyKy19v/nJALiujXqNWvOrIMof5YAYIVjIAqH9Agh1iHhY5QIOuD5
+	aizihvJ7TY4kYHbsaTHYUhX34=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3D8MV+w9rO2YLMw--.21708S2;
+	Wed, 02 Dec 2026 19:03:49 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Khalil Blaiech <kblaiech@nvidia.com>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Andi Shyti <andi.shyti@kernel.org>
+Cc: linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] i2c: mlxbf: return error code from mlxbf_i2c_reg_slave()
+Date: Wed,  2 Dec 2026 19:03:48 +0800
+Message-ID: <20261202110348.1641432-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,69 +62,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261113-k3-bs01dcma-v2-0-3f0de4a3e1ca@linux.spacemit.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3D8MV+w9rO2YLMw--.21708S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7tw1rAr15KFWxuw1DAry8Grg_yoW8JFW5pr
+	47Krn0kF1YvFW0vFsrXFyfZFya9a17WFW8KryUG3W3ZF4DX3yjyr40qFZ09Fn5tryrCr43
+	t3yDtFyDuF4UAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jK-ewUUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7hWi8msP+xUZHwAA3n
 
-Hi Troy,
+In mlxbf_i2c_reg_slave(), if mlxbf_i2c_slave_enable() fails (for example,
+returning -EBUSY when all hardware slave address slots are in use), the
+driver logs an error message but still returns 0. As a result,
+i2c_slave_register() believes registration succeeded and leaves
+client->slave_cb installed for a slave that was never enabled in hardware.
 
-On 14:28 Fri 13 Nov     , Troy Mitchell wrote:
-> This patch series adds initial support for the SpacemiT K3 BS01DCMA
-> module in the SpacemiT Cluster Server RV2768. BS01DCMA carries two
-> independent K3 nodes; each has a K3 SoC, 16 GiB of LPDDR5 memory, a P1
-> PMIC, an EEPROM and QSPI NOR flash. The RV2768 carrier only connects
-> the modules to PCIe network cards.
-> 
-> Enable support for the serial console, EEPROM, PMIC and QSPI NOR flash.
-> 
-> ---
-> Changes in v2:
-> - Split into a k3-bs01dcma.dtsi for the module and a
->   k3-bs01dcma-rv2768.dts for the RV2768 carrier (Emil)
-> - Add the spacemit,k3-bs01dcma-rv2768 compatible, with
->   spacemit,k3-bs01dcma as the module fallback
-> - Describe BS01DCMA as a module instead of a board
-> - End the uboot partition at 0x700000 and add a read-only var
->   partition for the EDK2 variable store (Sarah)
-> - Add vcc-supply for the NOR flash (ALDO2, PMIC_VCC1V8_QSPI)
-> - Link to v1: https://patch.msgid.link/20261104-k3-bs01dcma-v1-0-794025247e4a@linux.spacemit.com
-> 
-> To: Rob Herring <robh@kernel.org>
-> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
-> To: Conor Dooley <conor+dt@kernel.org>
-> To: Paul Walmsley <pjw@kernel.org>
-> To: Palmer Dabbelt <palmer@dabbelt.com>
-> To: Albert Ou <aou@eecs.berkeley.edu>
-> To: Alexandre Ghiti <alex@ghiti.fr>
-> To: Yixun Lan <dlan@kernel.org>
-> To: Troy Mitchell <troy.mitchell@linux.spacemit.com>
-> To: Guodong Xu <docular.xu@gmail.com>
-> To: Yangyu Chen <cyy@cyyself.name>
-> Cc: devicetree@vger.kernel.org
-> Cc: linux-riscv@lists.infradead.org
-> Cc: spacemit@lists.linux.dev
-> Cc: linux-kernel@vger.kernel.org
-> 
-> ---
-> Troy Mitchell (2):
->       dt-bindings: riscv: spacemit: Add K3 BS01DCMA RV2768
->       riscv: dts: spacemit: Add K3 BS01DCMA RV2768 support
-> 
->  .../devicetree/bindings/riscv/spacemit.yaml        |   5 +
->  arch/riscv/boot/dts/spacemit/Makefile              |   1 +
->  .../riscv/boot/dts/spacemit/k3-bs01dcma-rv2768.dts |  19 ++
->  arch/riscv/boot/dts/spacemit/k3-bs01dcma.dtsi      | 264 +++++++++++++++++++++
->  4 files changed, 289 insertions(+)
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261104-k3-bs01dcma-467fe26c462c
-> 
-> Best regards,
-> --  
-> Troy Mitchell <troy.mitchell@linux.spacemit.com>
-> 
+Return ret from mlxbf_i2c_reg_slave(), matching mlxbf_i2c_unreg_slave().
 
-Reviewed-by: Yixun Lan <dlan@kernel.org> 
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
+Fixes: bdc4af281b70 ("i2c: mlxbf: add multi slave functionality")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/i2c/busses/i2c-mlxbf.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/i2c/busses/i2c-mlxbf.c b/drivers/i2c/busses/i2c-mlxbf.c
+index 432d9588f..8357c5431 100644
+--- a/drivers/i2c/busses/i2c-mlxbf.c
++++ b/drivers/i2c/busses/i2c-mlxbf.c
+@@ -2126,7 +2126,7 @@ static int mlxbf_i2c_reg_slave(struct i2c_client *slave)
+ 	if (ret)
+ 		dev_err(dev, "Surpassed max number of registered slaves allowed\n");
+ 
+-	return 0;
++	return ret;
+ }
+ 
+ static int mlxbf_i2c_unreg_slave(struct i2c_client *slave)
+
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
 -- 
-Yixun Lan (dlan)
+2.43.0
+
