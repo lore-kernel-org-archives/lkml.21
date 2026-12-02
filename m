@@ -1,53 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229027;
-	b=JrpS1Tu4muYb7lJww9HanpEiFk2ahfUG56QcHXc68y1+NzVzEbfqbjxnGrNf9f2Kzl0P
-	 zbE48hvoXliq28MHKpx+SvLmZdX6M4ymVCoDkVj2la4inKclF1ovtBxGez9yyUEKFjxNL
-	 Tfc4oTr0e4GZ7GnVaeEKbnnfj/ePxTsAFnUx8JXzHozKt0FvQU6a7VszJfSG7nDoUEC91
-	 7dzwLZLvIzdac4zvpyLHG/sb9nfhl2LVuSfx9fF43EyZOPXiLejaLc0DDuyT4A65D929T
-	 tvFoukAwL2ztKCtcl0deX0Qi4ljYT7ZSoXbTWtTbyBcND2T0vkpvN3yoaY85DxAyU8w==
+	t=1796229059;
+	b=qrR3ZzCS4weoJBnPmbBPVzU38ynxBA6MXs0LF7TSif/sBXtdZEzOt5L//kjHn9kODX9k
+	 v5kG4EhgLn22cZfIo1pYkgsTaelaK+fBYi5fZxpI2T3eGnLBxRzRepOBmlmJDlWBJyCns
+	 VASIX4s8uFTlpQiEZ4cH2a2QK2TBFlJdiEV5ujO7RGWzkiXv2yBsJOtsGwfbpQYN3trp9
+	 lKtfQt0vfaDpVNRhxjbL6PLhSGIfIb/yxALGRQ/KKehdYTtbwMJvxiADXRGIFVt5kdn24
+	 ul7f4cdHM+iEY4s2eWhQ5MeJNWYAyNRAHtmqCq5Ci2t3LvYXOP+rmugcfyKn6VlWbQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229027;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=tEuTr8mnw+rWwBGk05gHYN21htdLq9VY2IucQzwVM7A=;
-	b=0EYtneEgDhcYSqLR7T3jZq87L3wMcQ3f3hgo5odnNWo4BYc5qf2XD780/t/prRLseyay
-	 5hFVwLbeh03vs/tdyauTva01mHfUT1AltDQRf7tk0V/sHivX+keHsv+4NNksYl9BdJzws
-	 583nr9EwOzba//7SxvSeEDIqqT2ESpBeJRWmoSPvpqtVbDyZ9w6jz7uCLJOchxWO8PfvI
-	 uoZdGGMPQ3qrbl1pk81Cn/ouUNwaEGrwgIEbEnm6L5rMnUjMrf4OQMGypZSwZrNzfPu3h
-	 wHWGYOD2hbd0MmDjz9lInLp3b0pFwxnoYjZ6ZnPCpvY/EQDy0YlcXq7zNnxzn/EXqKw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229059;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=rz1EMbG7iEwcz5QT8lhKeUWz8CQm0G/G9i90aHFqmbc=;
+	b=QoOCAOTY9yYAnIIYY/VbPtghB4NhnlPRhTl+yL+UkTan7bzuiymtBFmVaEjirRwPD16B
+	 hFyNOYYdYxF5xeUCrATPiDNOCEA9qcFEzjy/L9jP35At7KXMirlTM9Yr9CVEQ5AdLMjr4
+	 shCvPg6M8+NyU643QWut8wU9EtJyAzVxrErIRAIvdwlCPX5Oo0KyeE9UQ5H1wNHYe/0HU
+	 kjqhgeUcglAk7SvSpbc5dwqU1IvTWKdrYwUVq0p4PzW8STEOPVhDpONZST4ao4Qv6MQYH
+	 zpssh0KqCdhIOXlFe1GEaWbmL4zmQFCz/C4AkOQpc8IbmPYqik8xNLIMhvetAiSnu6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPuEnPaf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UKnRo27c;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376CF606A31A;
-	Wed,  2 Dec 2026 16:30:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC934606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:30:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC934606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPuEnPaf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 417D61F00896;
-	Wed,  2 Dec 2026 16:30:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796229026;
-	bh=tEuTr8mnw+rWwBGk05gHYN21htdLq9VY2IucQzwVM7A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oPuEnPafLU0l+/XB3m0wnUK+Sc2Sne7knrc3uBArHJHFfsI2fsegcn41K9xEJ9YK0
-	 4LYzK8JaiKtNH4Il2hU0fieMYGhET4pJpwQcXY6mIQtv3G2C9u2WscdLnvbXDtGvpO
-	 bXPBZT0CP73AE7tujK8hLMou8R9g1N53Nfqx2aQ+jIJ0tiSlBfgWnl/MivjlvzjeUB
-	 YrDpFY8A0KVvsnxy+QPtoV0KNqXhxvs2UaBcbSJObQLqwGraT+NDRQU8Fro+RXa8T5
-	 bfjggDw2IwRTXccxcwsyQXPELbp9KSy/cIv/yMbhMQlmiuvCOZHt3GPoH7fa+0b/ir
-	 YHFwCOPlw82bA==
-Date: Wed, 2 Dec 2026 16:30:22 +0000
-From: Lee Jones <lee@kernel.org>
-To: Cong Nguyen <congnt264@gmail.com>
-Cc: Pavel Machek <pavel@kernel.org>, ChiYuan Huang <cy_huang@richtek.com>,
-	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] leds: rt4505: Put the child node reference
-Message-ID: <179568524585.32537.8387613396737254401@kernel.org>
-References: <20261125130318.2590336-1-congnt264@gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UKnRo27c
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-35159e0092aso1409396eec.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:30:58 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796229058; x=1796833858; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rz1EMbG7iEwcz5QT8lhKeUWz8CQm0G/G9i90aHFqmbc=;
+        b=UKnRo27chZUZO3OiQ22+j/oPEFDy6fGO5RwZb5gsOkEYbWw9X33TJh4SVfwGV5VYKm
+         MH0UKnKObQCg76Gu2aouaPyDtFDG6KQm7ucRMJPpJICrH5Narw+gLD094j+JZFH6qPTJ
+         J6rl0mpzLAWAvPCVbXOtya35913jwITegBYNIAb+qvE1dxgA/wkvZj8r0wOX5QCLEZIm
+         +TQkuAlgZMq6wmTo5R6Z/b1I9XnaHNiSOgPNb7qaxcU+WSD+3LY35mBNsk3nzBnEFgYl
+         HCrJTa0wyEDQ0y84QGEbQx812YMzdPsuPSc8enFr2kS+gpAmb91Snadzu/PWg3LQGqja
+         mjKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796229058; x=1796833858;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=rz1EMbG7iEwcz5QT8lhKeUWz8CQm0G/G9i90aHFqmbc=;
+        b=NadnG+HR4ehZU6oD/bvR83GNQkd9aFiQdJph75kDG/La7Bnhu8+CDUN2HG1Vqsk1oy
+         JDn3E94r8Z6J5scmNaQdlCy9jGOd9EpssMLavwm1rogeT6uoIx51Sxp2sKW31e6IO+Qz
+         Vdk7UhJlMrLALG7EEyET9Yy013FTj93wx0WL0zlncQv6PAU3H7CTFTykXGfXX7CgGjqu
+         1zG13idX2Mq1zX0A1RaZzchtxo8wRJ5Ac9SvL8iNlbZ7alDoN/ArQVcJSvrID9VZMe6q
+         pUq2eYxcQK70lQ0Ky94ZkVmuxfOBgCi0LvbcNKYSR3aqASriMfPQgjKS0QdH+nUvdO9h
+         B5qw==
+X-Forwarded-Encrypted: i=1; AL+hErEmtKq6PWWuk98TBcGiSx4qxk/S0Uh4WfXRjcnsrVwUItDoPPNyKmPOuW+gx2y5XntUDXMHFc9gBWXIcNw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Tu4QWZSI+qyonzVEQF2U0yHVKjNDz7lEV02pjBHQkWpyG3yTj
+	r9hRJ+8+oS6v6pyhYH5tLARgIkFF9AioEd4I3jLYlJhKTgFilQx8UoM0
+X-Gm-Gg: AZFdTZcCvUh3P82PTw8XL4cuRsPluks3IlsEh856eYWidHuL5W6qSbcJXBVQbrqhifB
+	khm77sGRLmaqqyaMdDV5LtIjlbBdUSTTDikv7mV874JWe8HMj7gkYJ2oBK/KU2LLZcTRtPXDqth
+	7FRXQfy4LYtzLa7SuaKIHXt6uEmN5bxrGS6neNz4hcSE8P4GSDo1w77WjKOfDQfLA50IYYGF7Hb
+	D/7F+ZShdHyvTKnhbTh5Dg56VwVn0HYxOR4u/r1AvHOxiEaF7VdVpcJEV7xo9ROCneWOI8bOhoQ
+	+q6zZ55WB1Pm3JMGMBTKE10YMUlc6l9UHKjps/RNnceziJ+bvxW/zd4Vsh7XSHdTDHqKe/q2e2y
+	Fc8+AAnU88PvOatPDJLLZlDUT5UzRRekRJpGp7NCAJ1XOjdKUF9mdQZvSEbsVBDk3EA3r/waCJ3
+	wMcfutugQ2pd97FMC937pOv87NKQmGcXQwD+3REpvZ+LQtG2PApBj+BG1u3vmnQOb62ALZmRX6A
+	qhw7FQ3L+7UIwixz7t8lfRTeM40W7IXJb6gmsCsLjpxp9d6tm3VN8orqCWvGKrVVBHIzCKc4Kac
+	C8aa/Yo0MeAWbry/W/kw8AG+lCqYPyZMJBTrv3n325iuoJpvLua5z18PK2/WCBtuNXWmracsRva
+	4eJnaSMTadorigUSzKYJv+V0csizjDbFeg8lyOD6WFwqXvggc5PsLAoAnQSSlFnSJuqgrPg8IN7
+	kO7WFBRug2tpoAk+K0XHH9XKqNzgN3EIeZxUh+hghRvmpXZyUJjxAn8yG3ouwXnyEMd0C1sviL7
+	w==
+X-Received: by 2002:a05:701b:21c8:b0:144:fd17:3b21 with SMTP id a92af1059eb24-1b5566e577bmr57441250c88.0.1796229057623;
+        Wed, 02 Dec 2026 08:30:57 -0800 (PST)
+Received: from cachyos-aura ([2409:40f3:1401:f75f:3f:38d6:378a:6978])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556829d31sm154641925c88.9.2026.12.02.08.30.51
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 08:30:56 -0800 (PST)
+From: Navon John Lukose <navonjohnlukose@gmail.com>
+To: "Rafael J. Wysocki" <rafael@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Lukas Wunner <lukas@wunner.de>,
+	Mika Westerberg <mika.westerberg@linux.intel.com>,
+	Mario Limonciello <Mario.Limonciello@amd.com>,
+	linux-pci@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI/PM: Skip the suspend_noirq config save if runtime-suspended
+Date: Wed,  2 Dec 2026 22:00:47 +0530
+Message-ID: <20261202163047.54901-1-navonjohnlukose@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
+References: <20260923022511.24932-1-navonjohnlukose@gmail.com> <CAJZ5v0jDYcCR=w3yoFtcwsHZAy4umHJ1-8gYW_Fifg+o8aeFWw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,75 +105,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261125130318.2590336-1-congnt264@gmail.com>
-X-AI-Review-Draft: <20261125130318.2590336-1-congnt264@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, 25 Nov 2026, Cong Nguyen wrote:
+On Wed, Dec 2, 2026 at 4:32 PM Rafael J. Wysocki <rafael@kernel.org> wrote:
+> Which means something like the attached patch (please test).
 
-> rt4505_probe() gets the LED child node with device_get_next_child_node(),
-> which returns it with its reference count raised. The driver never calls
-> fwnode_handle_put() on it, so the reference is leaked on every probe error
-> after that point and on a successful probe once the device is removed.
-> The v4l2 flash sub-device takes its own reference on the node, and the LED
-> class device only stores the pointer.
->
-> Drop the reference with a device managed action registered right after the
-> node is taken, so it is released after the LED class device that was
-> registered later has been unregistered. leds-rt8515 puts the node of the
-> same kind after registering its LED and flash sub-device.
->
-> Fixes: d9dfac5419d0 ("leds: rt4505: Add support for Richtek RT4505 flash LED controller")
-> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
-> ---
->  drivers/leds/flash/leds-rt4505.c | 10 ++++++++++
->  1 file changed, 10 insertions(+)
->
-> diff --git a/drivers/leds/flash/leds-rt4505.c b/drivers/leds/flash/leds-rt4505.c
-> index 6a47760645f1..d397b1237c93 100644
-> --- a/drivers/leds/flash/leds-rt4505.c
-> +++ b/drivers/leds/flash/leds-rt4505.c
-> @@ -338,6 +338,11 @@ static void rt4505_init_flash_properties(struct rt4505_priv *priv,
->  	flash->ops = &rt4505_flash_ops;
->  }
->
-> +static void rt4505_child_put(void *data)
-> +{
-> +	fwnode_handle_put(data);
-> +}
+Thanks. I will test it on the same machine, with the SD reader unbound
+and its root port in D3hot, and report back. It will take a few weeks,
+as it goes into my next kernel build.
 
-Do we need this?
+> No, it's not this one.   This commit is from March of 2009, before the
+> introduction of runtime PM.
 
-Both led_classdev_register_ext() and v4l2_flash_init() take their own
-reference on 'init_data.fwnode' if they need to keep it around, so we
-only need the reference during rt4505_probe().
+Right, sorry about that.
 
-What if we declare 'child' with:
-
-    struct fwnode_handle *child __free(fwnode_handle) = NULL;
-
-... and let cleanup.h drop it when rt4505_probe() returns?
-
->  static int rt4505_probe(struct i2c_client *client)
->  {
->  	struct rt4505_priv *priv;
-> @@ -370,6 +375,11 @@ static int rt4505_probe(struct i2c_client *client)
->  		dev_err(priv->dev, "Failed to get child node\n");
->  		return -EINVAL;
->  	}
-> +
-> +	ret = devm_add_action_or_reset(priv->dev, rt4505_child_put, child);
-> +	if (ret)
-> +		return ret;
-> +
->  	init_data.fwnode = child;
->
->  	rt4505_init_flash_properties(priv, child);
-> -- 
-> 2.25.1
->
->
-
--- 
-Lee Jones
+Navon
