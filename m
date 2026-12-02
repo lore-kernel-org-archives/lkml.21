@@ -1,67 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203920;
-	b=PvEP+clzy36MF0c8dsB+OVTDfDo4lugGuGYpTx6MjtOPmcVdUBmtM6BkByOp6THiUxyD
-	 j8tOGHuvBU9LDi2zMluhGiQprk/+r3OQ/q0JsU5rzDepr+83gafwpR5Q++58zk6yt+zkR
-	 c9BwWzjOH2uvKuL7MFuMAH8J1/71kCtL6PQFzkljiOuG2Xet4MME1yzxewyYE7dCGrfAO
-	 s5MfoHZUrnTvLZCWxK5Kemjib1IJugaNhMnHzdkvMl/zS+SvCtPFPx6YGnOGRTp4FHyYm
-	 iGUfo6HRo4XnamhVJjk/jBAcFzpDymxYuVCXEQ/tzOC5f4l50M7MYY0lz+PH7a8RkiA==
+	t=1796203925;
+	b=KNE4VJzu8mLUz0NWE95YdTE17Qw1mLkaFwm6NblpVLGVYBs/oLxL6GTJ1mMRwpAGec48
+	 99rXMDaIv6oWw+om7PjUfTPiyGwhMcd3CMqOl90vTRhx/v77RcOq3XihGoBM0WoVWX7qC
+	 C1Ay/y+r17g/J8XayAmARZtWLguSyxoOzESCG3CdfufSHhbHEkJ8nLXNgo97kTaMnyg70
+	 Dl9QskAlORufHg0shUSf3ueBVgUOxvkVSousBvtO9GGvdIQhn0E+KHA7C/l7FsE3etwNI
+	 8ivA+l0xKgkHfBfhGS0yHuEK2VhxhefghBpr+H6OFE+m5hQJu5ou0e5R9L5X/iTXx4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203920;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0DfBa23iKlYdmEl3SiSgnN+fa2V4amzQsI/+rrvTCgQ=;
-	b=E8g1rYU4qniBgJ8mzFQ7hslL8ytAYqAtK9F7zsOMwwSuY1aFZp0OA8xbz11wzN9szCUB
-	 sjjPc6vY4Z0iN3ecrvxc9FKxP7GOMBBi/m7ut3vjiwKhjoWqbqnmUhLZe7BstbFqBMJv6
-	 +7wDcu7Dr1n6MvRCF0EzVozQ6lMFNPOBg6ZnANu4LU/DGd1Uu5e0ryoMmRNvYl44CkSM/
-	 lIyHX6qaNlElp/kyN82Pu8M1qBPLJVmoDFHOgPcfuk9L/4OsqfOIn1qIH3EAa31DKWWzr
-	 DooOGRi16s0HhZrpzE3q1tcF0ZXviGEauUP39bwIT6Ce1VD5dp60X6qdosd/RyAV3sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203925;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BPs0fatOg0urBauIZ6/gqWIcSKZgVDQmEkkOmFheUdk=;
+	b=zVlClNJ1SopmW0bef9uoCTF1sDH5P3xNlWgraVHGZNq3Vf8cmlc1+6VnsJtOoJx9tnYL
+	 Lfa6ur+ROht7/kRdtggqNELX1yZT94d/R1jnYDvuTd11rqBRqm5gxjD54TF8COsQA1Zn+
+	 Ye7FKE7l+hp3mYYlWbjAQ3ttYPfVh8DtiEpBYt0X4EpuK8MgTc/sx6+0w3LlNmqsOjYX0
+	 qxyCbmhJzz8krsVkYMo9smUTqoN/+xPHnKQ25C7RNe4WhYeWK3CXHlxDcgdpeA3uXzqrA
+	 EPtRypFRZvHXLU1BQuQIzDlCgG6hwl4DNsTfSBrceoC+86pdYJOoDJD39xOTQ14fSWg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCMOhCuR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHgFDLN7;
+	arc=none smtp.remote-ip=192.198.163.8
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B0BE606A332;
-	Wed,  2 Dec 2026 09:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6617A606A322;
+	Wed,  2 Dec 2026 09:32:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6617A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NCMOhCuR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 441CA1F00927;
-	Wed,  2 Dec 2026 09:31:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203919;
-	bh=0DfBa23iKlYdmEl3SiSgnN+fa2V4amzQsI/+rrvTCgQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=NCMOhCuRHD2v18H5xu4hQyCZJbBi5OO3tN6GaFUnqp9tVYXjdPWaowOcN3rQ4zpWb
-	 9ItQsjvDgjy1T8LZs7amcpntQcx9JaTqqLrqb8IDllNigFKq16TYOfAnDSQqKeDGG5
-	 p0SL1C9S1dle64xe+oT0zM0DPjOfJtSjF0NxEMnMRQm+iHlw7I8dLGRbAyRbWSyCEB
-	 FDDa74TOb+eXKcMzOcBRnahsYCKuUpAmvORTtbg+R+otDF7jJQWH3yklNtTKtafAOR
-	 +b3mmSKk0VHA6daQqB8PS5qGpPClcxsdx+7kPwhMQDyRRpp4xKE5LLEXml3koNzOmf
-	 JdxiuSchgm/Pw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Dong Aisheng <aisheng.dong@nxp.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	Jacky Bai <ping.bai@nxp.com>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	NXP S32 Linux Team <s32@nxp.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Mehmet Fide <mehmet.fide@screeningeagle.com>,
-	Gary Bisson <gary.bisson@boundarydevices.com>,
-	linux-gpio@vger.kernel.org,
-	imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 04/12] pinctrl: imx: Propagate DT parsing errors in imx_pinctrl_probe_dt()
-Date: Wed,  2 Dec 2026 09:29:58 +0000
-Message-ID: <de2872a5a06de4bb480cbbc0b284f7327844f397.1796203691.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796203691.git.lee@kernel.org>
-References: <cover.1796203691.git.lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=BHgFDLN7
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796203925; x=1827739925;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=BPs0fatOg0urBauIZ6/gqWIcSKZgVDQmEkkOmFheUdk=;
+  b=BHgFDLN7rTeVeCNAtwmpxvSJ8W6ohDZUgtAj4sT1RU1hdDt9PKTZdbY6
+   507t9EJkJttLIa5sxqmT36wxJtmlm3IJtYqyOBe1lIpYGogd6NYjQoPJ3
+   NNoyCP6DA+xu4FeeKmF5/ylr7rHzvfdR/itKxoM6cq7Tl1/rJalgOh8kV
+   hrORCO59SfQCILx/wIV5C6y35AUY3fZqiLR4h2RB3VA/TjSOBmnFbAZse
+   sNwM2CGFNSOLa8FARfaEfr3Z838Tq+9cUR06XWVuEc3X3Tm7shQfPymEv
+   JTqGf7oVthxuiOTY9MsApUCnCGvRsjtZ0l2KbU+4htf0WU84Q2Er2yCS3
+   g==;
+X-CSE-ConnectionGUID: OvOp3KnMS4+pkYKEpQJY1A==
+X-CSE-MsgGUID: I0sV/nSQSfKog+kMCZ2v1Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4999721"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="4999721"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:31:45 -0800
+X-CSE-ConnectionGUID: WqF9SsJrQHSOYyoxEq2uEw==
+X-CSE-MsgGUID: eESESp6QTDWzXE8D6hTcUg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13576950"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 01:31:39 -0800
+Message-ID: <996526e8-97e3-4161-8e83-f10af12b9530@linux.intel.com>
+Date: Wed, 2 Dec 2026 17:31:36 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,99 +72,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 22/26] KVM: x86/pmu: Put the mediated PMU context
+ lazily on slowpath VM-Exits
+To: Yosry Ahmed <yosry@kernel.org>, Sean Christopherson <seanjc@google.com>,
+ Peter Zijlstra <peterz@infradead.org>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, James Clark
+ <james.clark@linaro.org>, Kan Liang <kan.liang@linux.intel.com>,
+ Mingwei Zhang <mizhang@google.com>, Jim Mattson <jmattson@google.com>,
+ Zide Chen <zide.chen@intel.com>, linux-perf-users@vger.kernel.org,
+ kvm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261124002303.1785363-1-yosry@kernel.org>
+ <20261124002303.1785363-23-yosry@kernel.org>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261124002303.1785363-23-yosry@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-imx_pinctrl_parse_functions() inserts each group descriptor into
-pctl->pin_group_tree before calling imx_pinctrl_parse_groups() and
-ignores the return value of imx_pinctrl_parse_groups().  Likewise,
-imx_pinctrl_probe_dt() ignores the return value of
-imx_pinctrl_parse_functions().  If a device tree group node is malformed
-or a memory allocation fails, partially initialised group descriptors
-with NULL data pointers remain registered in the radix tree and cause a
-NULL pointer dereference when the pinctrl core or debugfs accesses the
-group.
 
-Parse each group before inserting it into pctl->pin_group_tree and
-propagate errors from imx_pinctrl_parse_groups() and
-imx_pinctrl_parse_functions().  Return 0 when a function node has no
-groups so boards with empty controller nodes continue to probe as
-before.
+On 11/24/2026 8:22 AM, Yosry Ahmed wrote:
+> Instead of putting the guest's mediated PMU context on every slowpath
+> VM-Exit, only put it on slowpath VM-Exits if perf has events conflicting
+> with the mediated PMU, i.e. events on mediated-capable PMUs or on PMUs
+> that deliver interrupts like guest PMIs.  Otherwise, leave the guest
+> context loaded while handling slowpath VM-Exits, and put it when the
+> vCPU is put (including when the vCPU task is scheduled out), or when
+> perf reclaims the mediated PMU before accessing it for the host.
+>
+> Saving and restoring the guest's PMU state on every slowpath VM-Exit is
+> expensive.  Below is the throughput (median of 10 x 5s runs) of a CPUID
+> loop in a guest and of netperf TCP_RR between two guests, on AMD Turin
+> and Intel Granite Rapids, with a mediated PMU before (eager) and after
+> (lazy) this change, and without a vPMU.  The rows are without perf
+> events (idle), and with perf events in the guest, in the host, or both:
+>
+>                           Turin                   Granite Rapids
+>                  eager     lazy   no vPMU     eager     lazy   no vPMU
+>   CPUID/s:
+>     idle        547.8K  1688.6K  1816.5K     687.9K  1386.2K  1352.5K
+>     guest perf  483.2K  1484.8K        -     631.6K  1266.7K        -
+>     host perf   342.1K   352.5K        -     418.4K   411.4K        -
+>     both        339.9K   338.4K        -     403.4K   396.2K        -
+>   TCP_RR/s:
+>     idle         43.4K    49.9K    50.4K      12.1K    13.7K    13.8K
+>     guest perf   42.5K    50.0K        -      12.0K    13.7K        -
+>     host perf    39.5K    40.1K        -      11.8K    12.0K        -
+>     both         39.7K    40.0K        -      11.8K    12.0K        -
 
-Fixes: e566fc11ea76 ("pinctrl: imx: use generic pinctrl helpers for managing groups")
-Closes: https://sashiko.dev/#/bug/linux-70c60bc4-5868-4c94-b1bb-7073f7a3316c
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pinctrl/freescale/pinctrl-imx.c | 22 ++++++++++++++--------
- 1 file changed, 14 insertions(+), 8 deletions(-)
+The improvement looks promising. The perfmon v6 introduces more PMU MSRs,
+the lazy PMU context switch would contribute more improvement if v6 is
+supported.
 
-diff --git a/drivers/pinctrl/freescale/pinctrl-imx.c b/drivers/pinctrl/freescale/pinctrl-imx.c
-index 0a825f58448f..b1114dce3485 100644
---- a/drivers/pinctrl/freescale/pinctrl-imx.c
-+++ b/drivers/pinctrl/freescale/pinctrl-imx.c
-@@ -658,7 +658,7 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
- 	func->ngroups = of_get_child_count(np);
- 	if (func->ngroups == 0) {
- 		dev_info(ipctl->dev, "no groups defined in %pOF\n", np);
--		return -EINVAL;
-+		return 0;
- 	}
- 
- 	group_names = devm_kzalloc_objs(ipctl->dev, *group_names, func->ngroups);
-@@ -679,6 +679,10 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
- 		if (!grp)
- 			return -ENOMEM;
- 
-+		ret = imx_pinctrl_parse_groups(child, grp, ipctl, i++);
-+		if (ret)
-+			return ret;
-+
- 		mutex_lock(&ipctl->mutex);
- 		/*
- 		 * FIXME: This should use pinctrl_generic_add_group() and not
-@@ -687,8 +691,6 @@ static int imx_pinctrl_parse_functions(struct device_node *np,
- 		radix_tree_insert(&pctl->pin_group_tree,
- 				  ipctl->group_index++, grp);
- 		mutex_unlock(&ipctl->mutex);
--
--		imx_pinctrl_parse_groups(child, grp, ipctl, i++);
- 	}
- 
- 	return 0;
-@@ -718,7 +720,6 @@ static int imx_pinctrl_probe_dt(struct platform_device *pdev,
- 				struct imx_pinctrl *ipctl)
- {
- 	struct device_node *np = pdev->dev.of_node;
--	struct device_node *child;
- 	struct pinctrl_dev *pctl = ipctl->pctl;
- 	u32 nfuncs = 0;
- 	u32 i = 0;
-@@ -743,16 +744,21 @@ static int imx_pinctrl_probe_dt(struct platform_device *pdev,
- 		pctl->num_groups = of_get_child_count(np);
- 	} else {
- 		pctl->num_groups = 0;
--		for_each_child_of_node(np, child)
-+		for_each_child_of_node_scoped(np, child)
- 			pctl->num_groups += of_get_child_count(child);
- 	}
- 
- 	if (flat_funcs) {
--		imx_pinctrl_parse_functions(np, ipctl, 0);
-+		return imx_pinctrl_parse_functions(np, ipctl, 0);
- 	} else {
-+		int ret;
-+
- 		i = 0;
--		for_each_child_of_node(np, child)
--			imx_pinctrl_parse_functions(child, ipctl, i++);
-+		for_each_child_of_node_scoped(np, child) {
-+			ret = imx_pinctrl_parse_functions(child, ipctl, i++);
-+			if (ret)
-+				return ret;
-+		}
- 	}
- 
- 	return 0;
--- 
-2.56.1.911.g883d8bcb20-goog
+BTW, is there some performance data for some typical user workloads besides
+these micro benchmarks? Thanks.
 
+
+>
+> Without perf events, CPUID throughput improves by 208% on Turin and 102%
+> on Granite Rapids, reaching 93% and 100% of the throughput without a
+> vPMU, and TCP_RR throughput improves by 15% and 13%, reaching 99% of the
+> throughput without a vPMU.  With host perf events, KVM still puts the
+> guest context on every slowpath VM-Exit, and throughput is within 3% of
+> before.
+>
+> KVM already accesses guest PMU state in hardware while the guest context
+> is loaded, including the LVTPC.  Conflicting events can only be added
+> after perf reclaims the mediated PMU, and conflicts are checked with
+> IRQs disabled after the VM-Exit, so host events never run with the guest
+> context loaded.  As loading and putting the guest context is idempotent,
+> it doesn't matter which path puts it first.
+>
+> Signed-off-by: Yosry Ahmed <yosry@kernel.org>
+> ---
+>  arch/x86/kvm/pmu.c       | 10 ++++++++++
+>  arch/x86/kvm/pmu.h       |  1 +
+>  arch/x86/kvm/x86.c       | 10 ++++++++--
+>  include/linux/kvm_host.h |  5 +++--
+>  virt/kvm/kvm_main.c      |  4 +++-
+>  5 files changed, 25 insertions(+), 5 deletions(-)
+>
+> diff --git a/arch/x86/kvm/pmu.c b/arch/x86/kvm/pmu.c
+> index d56cd0fa817d7..4879578c7d579 100644
+> --- a/arch/x86/kvm/pmu.c
+> +++ b/arch/x86/kvm/pmu.c
+> @@ -223,6 +223,16 @@ void kvm_handle_guest_mediated_pmi(void)
+>  	kvm_make_request(KVM_REQ_PMI, vcpu);
+>  }
+>  
+> +void kvm_handle_mediated_pmu_reclaim(void)
+> +{
+> +	struct kvm_vcpu *vcpu = kvm_get_running_vcpu();
+> +
+> +	if (WARN_ON_ONCE(!vcpu || !kvm_vcpu_has_mediated_pmu(vcpu)))
+> +		return;
+> +
+> +	kvm_mediated_pmu_put(vcpu);
+> +}
+> +
+>  static inline void __kvm_perf_overflow(struct kvm_pmc *pmc, bool in_pmi)
+>  {
+>  	struct kvm_pmu *pmu = pmc_to_pmu(pmc);
+> diff --git a/arch/x86/kvm/pmu.h b/arch/x86/kvm/pmu.h
+> index 317848ac3df7b..89807e7a3c771 100644
+> --- a/arch/x86/kvm/pmu.h
+> +++ b/arch/x86/kvm/pmu.h
+> @@ -73,6 +73,7 @@ extern bool enable_mediated_pmu;
+>  void kvm_pmu_ops_update(const struct kvm_pmu_ops *pmu_ops);
+>  
+>  void kvm_handle_guest_mediated_pmi(void);
+> +void kvm_handle_mediated_pmu_reclaim(void);
+>  
+>  static inline bool kvm_pmu_has_perf_global_ctrl(struct kvm_pmu *pmu)
+>  {
+> diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+> index 8370ccceadb82..7fb954ed8e84b 100644
+> --- a/arch/x86/kvm/x86.c
+> +++ b/arch/x86/kvm/x86.c
+> @@ -2708,6 +2708,11 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+>  		srcu_read_unlock(&vcpu->kvm->srcu, idx);
+>  	}
+>  
+> +	if (kvm_vcpu_has_mediated_pmu(vcpu)) {
+> +		scoped_guard(irqsave)
+> +			kvm_mediated_pmu_put(vcpu);
+> +	}
+> +
+>  	kvm_x86_call(vcpu_put)(vcpu);
+>  	vcpu->arch.last_host_tsc = rdtsc();
+>  }
+> @@ -7176,7 +7181,8 @@ int kvm_x86_vendor_init(struct kvm_x86_init_ops *ops)
+>  #endif
+>  
+>  	__kvm_register_perf_callbacks(ops->handle_intel_pt_intr,
+> -				      enable_mediated_pmu ? kvm_handle_guest_mediated_pmi : NULL);
+> +				      enable_mediated_pmu ? kvm_handle_guest_mediated_pmi : NULL,
+> +				      enable_mediated_pmu ? kvm_handle_mediated_pmu_reclaim : NULL);
+>  
+>  	if (IS_ENABLED(CONFIG_KVM_SW_PROTECTED_VM) && tdp_mmu_enabled)
+>  		kvm_caps.supported_vm_types |= BIT(KVM_X86_SW_PROTECTED_VM);
+> @@ -8433,7 +8439,7 @@ static int vcpu_enter_guest(struct kvm_vcpu *vcpu)
+>  
+>  	kvm_load_host_pkru(vcpu);
+>  
+> -	if (kvm_vcpu_has_mediated_pmu(vcpu))
+> +	if (kvm_vcpu_has_mediated_pmu(vcpu) && perf_has_mediated_pmu_conflicts())
+>  		kvm_mediated_pmu_put(vcpu);
+>  
+>  	/*
+> diff --git a/include/linux/kvm_host.h b/include/linux/kvm_host.h
+> index 6debea9c255ee..3656fa2212c8e 100644
+> --- a/include/linux/kvm_host.h
+> +++ b/include/linux/kvm_host.h
+> @@ -1825,11 +1825,12 @@ static inline bool kvm_arch_intc_initialized(struct kvm *kvm)
+>  unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu);
+>  
+>  void __kvm_register_perf_callbacks(unsigned int (*pt_intr_handler)(void),
+> -				   void (*mediated_pmi_handler)(void));
+> +				   void (*mediated_pmi_handler)(void),
+> +				   void (*mediated_pmu_reclaim_handler)(void));
+>  
+>  static inline void kvm_register_perf_callbacks(void)
+>  {
+> -	__kvm_register_perf_callbacks(NULL, NULL);
+> +	__kvm_register_perf_callbacks(NULL, NULL, NULL);
+>  }
+>  
+>  void kvm_unregister_perf_callbacks(void);
+> diff --git a/virt/kvm/kvm_main.c b/virt/kvm/kvm_main.c
+> index 2b9a46bfd3696..1bd3aa2227d28 100644
+> --- a/virt/kvm/kvm_main.c
+> +++ b/virt/kvm/kvm_main.c
+> @@ -6603,10 +6603,12 @@ static struct perf_guest_info_callbacks kvm_guest_cbs = {
+>  };
+>  
+>  void __kvm_register_perf_callbacks(unsigned int (*pt_intr_handler)(void),
+> -				   void (*mediated_pmi_handler)(void))
+> +				   void (*mediated_pmi_handler)(void),
+> +				   void (*mediated_pmu_reclaim_handler)(void))
+>  {
+>  	kvm_guest_cbs.handle_intel_pt_intr = pt_intr_handler;
+>  	kvm_guest_cbs.handle_mediated_pmi = mediated_pmi_handler;
+> +	kvm_guest_cbs.reclaim_mediated_pmu = mediated_pmu_reclaim_handler;
+>  
+>  	perf_register_guest_info_callbacks(&kvm_guest_cbs);
+>  }
