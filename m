@@ -1,77 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.17.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231057;
-	b=dqFGKdBfjsUFg9fLQwEkHlqWbOVq/zsB7fhSss7WmC1y7ZkW3r4r/Mn+Bl+wHuUoSrtP
-	 yOunvQr2BdQYeMmzPJsclppul/5imk87gVOYUTjtbXoQRUgHrZZ+r5M8nU8VJIksKY/T8
-	 zUwI7Yv/zzgBHw+gVwUHXq2/HRzQnbYGOBKz/8nkV3G/9KnBqgy/JOeCFSaxRCIrVDK/9
-	 Iyj34ftRUFhBsEwUyLynVmJw1GHE5kN6lbkqviynjV6ohecQoDkDHerKJSpXyb9CSfJv9
-	 5L/ThfR6XYfNMS/26bKjED1UujRampuTOofUk0mFGar2hyzQgXbmXVKw8Urkd/0UukQ==
+	t=1796231105;
+	b=jW3GDpaVfgKb4fRtcijQtR28W419IXZypzN+2DSy/Bpj8mnj8P8K7RSCFp/zFPD8eht9
+	 M4wAoJsALDBT1mFVK6CqVkecEvoBqLJpcaucXSkyRflxpTAXH16HHNgSYLqluc+I4T0Ov
+	 6FIZW4yF8KwrKlk19Yxlwi9zZTXhRvp121ozLKFXcw4S55+twlpxy0PJQ3hD0qIDXySHP
+	 kr6ZaqqsMRZpvRr1vMFlfRLNTH2pWVD1nMj201o8GKis3u3xEGR0k+DNP8wSsrM4YLkuY
+	 m5+yaqWSuBV6AI1t8xMeN/jkFQVVDxgiqiaos1eYS5TXCw+mq1NMgdIdt/l1kG+x4pQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231057;
-	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
-	 X-UI-Sender-Class:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Provags-ID:X-Spam-Flag:
-	 UI-OutboundReport;
-	bh=ova3fOx7NIUyoBN12RQ97Xgp9YI74bWbNUisb4evzD4=;
-	b=3BJuaFwPpTlfC/wKvWeY8bc6QvWN3nVEzz2lHp8sh7ao2f6FXOb3BH/fE5UcYvXdDwz8
-	 SnBVqbNqP8XiD0N4knYSDbGEjAlXcVDUkGI2D2ywlBpwQIl5zB8/ErkiWPRxe1aQidvRY
-	 5RvPzagvjIMK8QO4Rypy8lknkldbBi0CRW/PzWcAC5PacWmtgDrP88mEiG8qS/j+p/rWt
-	 PRKC682AvK2ARxYs+0OXWkr/hhTJFDWN5Z/+KZGDE7h7Pr3Qr5mOJlNYXsirUs2vJX13k
-	 syrCRXlCjPvggHYkpqKKK+noTC9ABXjrmmgMfIZSZclZSKg0NNUXav1hj+cC/a4I77A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231105;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=72hck0WU1uTbxXzW64CmsPZ+iXRYRNMhmn0CXmp57YE=;
+	b=bwJNyfyHxgI2YEiGhtSejLPZJiOcI8rxr818sfEZ99mfePKRPIdwzOeQ/2VzOvLiIqo4
+	 ce9ftvqBP9U7wX1fX4bQxWVuv5JnxkZeFTWD9UY/A/trYxbw/vk1SK5i5H6AHKBKqQtsW
+	 8vSbbU6Xc2hXW9Xc/Sr1EqMCyswA19PRzA4/ccsjypDwtIjkvDcwV3O0ncK0t0vbgtxxz
+	 2cBfk2IzZBE8iVUvI49Zwinl97kXuDeE0Nll0WFAd9l0ooHI3g+xxlxPBOWa9cWd3/FtU
+	 OoBu8PDe64yRORbp6y+RbRe7LcNUmNtZGHZ233OVao63UUqKqWhHub8jQAQ9LjnixRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmx.de;
-	spf=pass smtp.mailfrom=gmx.de;
-	dkim=pass header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=LgrOTlRO;
-	arc=none smtp.remote-ip=212.227.17.20
-Received: from mout.gmx.net (mout.gmx.net [212.227.17.20])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nh9byu3t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE45606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:04:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE45606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=gmx.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmx.de
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E6AC606A31A;
+	Wed,  2 Dec 2026 17:05:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmx.de header.i=w_armin@gmx.de header.a=rsa-sha256 header.s=s31663417 header.b=LgrOTlRO
-DKIM2-Signature:  i=1; m=1; t=1796231054;
- mf=PFdfQXJtaW5AZ214LmRlPg==;
- rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
- d=gmx.de;
- s=s31663417:rsa-sha256:jBUE8VKKPn9uVAV5zxDpuBvW2eOx
-   taHXmGHJt+mlvvDF7xOuvMRbSGxVkNo6B2Pi+IqdhuT7dR4qHsUUQzEelYR5W1p9SNSj3ffvYta
-   uge/1RFPUX5UXnrAwziPnUCjQQARJsYuYOWhUBT4kAkkH3BshlKWxV1rCtJYhzZ9d3PFDE86IGW
-   4cPssNUKhDQF3i/sQgDnzubFcSLZ0wcEdpYE2NwB9vEbg2Az+koXHWI44KtKt7w5HfBu3668EGi
-   5p0/I85D/ogTjmXKubWWgmYPoX3ydeHhlmTVhqsf74a7oPKltsV4zx8qMQkIF+va3MXo4rOnFIZ
-   WEDJ/TJs/219uA==;
-Message-Instance:  m=1;
- h=sha256:
-   +/oAtoq1KMq5waS7g8gAGiybmL3DB9PvHwtqIJ08T0Y=:
-   ova3fOx7NIUyoBN12RQ97Xgp9YI74bWbNUisb4evzD4=,
-  sha512:
-   cXXpfMtDdAoOJg5o02qduRXy8RlYbrwupBp/faONpvTstBB7qgDDHUtP0fMaw9oPeNnbr8jgWwSGhOd5HLXX6A==:
-   1V0lISzv5G78wq/qhjA1n40ZpmGxgYUzTpfFVt4Uh+5Exgs6huzJPKVrg8oRhWNuKD+FXpOxzBRvnfA4yQWIxg==;
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=gmx.de;
-	s=s31663417; t=1796231054; x=1796835854; i=w_armin@gmx.de;
-	bh=ova3fOx7NIUyoBN12RQ97Xgp9YI74bWbNUisb4evzD4=;
-	h=X-UI-Sender-Class:Message-ID:Date:MIME-Version:Subject:To:Cc:
-	 References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:cc:content-transfer-encoding:
-	 content-type:date:from:message-id:mime-version:reply-to:subject:
-	 to;
-	b=LgrOTlRONntboeHfRpEDHrstY8co7cRx9U/zpgPWUQmuY/btwmI4ujQ1YTNiiRHr
-	 y0+3c7ToKhzIDveKlfSz2mCxG/5jFi0f6N5IN5j7xNyHkHD0M8wUEOvJMM8+vNhbR
-	 zoK63jV6UT/1Q7elPNLPt5D58Fi91zV9jsnLqN0kYqYx1IDfRcsZsP9ijmFxbuEQA
-	 fGkUhuXxPPjt+BaJdIbkIiZ5huoLHLnPrjIwsUei2FKhFfZEjDAboEWT0dDfwe4cL
-	 Rro+DmOVM5temO1VbRhseFyZEW6EYbbFuCwfwAsKdjdF/E2lRF9Zm5UqCprd4DYI+
-	 MfwM2ymLxGE60/sb0g==
-X-UI-Sender-Class: 724b4f7f-cbec-4199-ad4e-598c01a50d3a
-Received: from client.hidden.invalid by mail.gmx.net (mrgmx104
- [212.227.17.168]) with ESMTPSA (Nemesis) id 1Mzyuc-1yMvZA1X1S-00sgeo; Wed, 02
- Dec 2026 18:04:14 +0100
-Message-ID: <ca64627f-5eaa-43e4-a518-47ca47dc1091@gmx.de>
-Date: Wed, 2 Dec 2026 18:04:10 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nh9byu3t
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A9D221F00893;
+	Wed,  2 Dec 2026 17:05:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796231105;
+	bh=72hck0WU1uTbxXzW64CmsPZ+iXRYRNMhmn0CXmp57YE=;
+	h=From:To:Cc:Subject:Date;
+	b=nh9byu3t3kuO6sto8OVu1ZIxksaecZ3T5m1wMGdDiW6xu70vG9CQJuUhg/JZ9QX7x
+	 a4t6nsQh9TAIYbjLQkonvyx8CEP0R3xcTiFi+BvSsx8AO/AQaOGBg6/75ksgI++QiD
+	 E4vJdpsgUrU0pwhlh6LBLiS/4cwhBF6cafLh5Fz9vpcN929Nw/ljqyPO2Rf19VlQ7Z
+	 5TRvBMrFOTL5mzp156mnZu3VNgYStDAQFSRiFdMs1Tq7rWL5GflXTyNxmMDbnHTgHV
+	 kLPbyx5ktxX4UY2Kcy3AGEitkPdQA6y9uthIoCrEofiI0Sifn6/YQpq7AmA/I/fVgy
+	 KOQ3dpQifdbPw==
+From: Joel Fernandes <jfern@kernel.org>
+To: linux-kernel@vger.kernel.org,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Joel Fernandes <jfern@kernel.org>,
+	rcu@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] rcutorture: Run TREE03 priority-boost and forward-progress tests separately
+Date: Wed,  2 Dec 2026 12:04:45 -0500
+Message-ID: <20261202170448.2675647-1-jfern@kernel.org>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,166 +63,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] platform/x86: lg-laptop: Fix input of super key
-To: =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: matan@svgalib.org, Hans de Goede <hansg@kernel.org>,
- platform-driver-x86@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>,
- helian.caumeil@clever.cloud
-References: <20261103180750.228116-1-W_Armin@gmx.de>
- <179613662297.15932.14333263867872409175.b4-ty@b4>
- <9cd03c55-16f5-4b95-b95f-0d6a5690d302@gmx.de>
- <c0bdcaae-e369-3595-ca91-33219c17bd8f@linux.intel.com>
-Content-Language: en-US
-From: Armin Wolf <W_Armin@gmx.de>
-In-Reply-To: <c0bdcaae-e369-3595-ca91-33219c17bd8f@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: quoted-printable
-X-Provags-ID: V03:K1:WOzXI8ngNd9DVbgXD8oOmCY5MqUMMYQa7lXPkxOZqAvfW/5OfII
- PvYseyACtJ/Rs5nyJJN5aSzwoAxgK4Ybg8xWQ5lLFuwJIfd6h3ZfusDZbAxxOUXb4r8LDVq
- eA47gV9UunRMP7O0+3u0CP32F3Q6cX19cEmPTAvWjTf8Ly1MEqBtc3Y2Dr6VUaY93ogi21K
- hGLI5eGh4PnDeyAujwo5g==
-X-Spam-Flag: NO
-UI-OutboundReport: notjunk:1;M01:P0:bGoaN2/bHMM=;KdHN3XEz1YTqyQVpiCACoatnEVS
- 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
- 8cCPa6w3L3sEBxhecDzr49WamQ7/5Kbc6LYntqU=
+Content-Transfer-Encoding: 8bit
 
-Am 01.12.26 um 22:30 schrieb Ilpo J=C3=A4rvinen:
-> On Tue, 1 Dec 2026, Armin Wolf wrote:
->=20
->> Am 01.12.26 um 15:50 schrieb Ilpo J=C3=A4rvinen:
->>> On Tue, 03 Nov 2026 19:07:14 +0100, Armin Wolf wrote:
->>>
->>>> Some devices emit special event codes when the super key is pressed.
->>>> Mapping those events onto KEY_UNKNOWN by the sparse keymap seems to
->>>> confuse userspace, causing duplicated super key input events.
->>>>
->>>> Prevent this by ignoring those event codes.
->>>>
->>>>
->>>> [...]
->>>
->>> Thank you for your contribution, it has been applied to my local
->>> review-ilpo-next branch. Note it will show up in the public
->>> platform-drivers-x86/review-ilpo-next branch only once I've pushed my
->>> local branch there, which might take a while.
->>>
->>> FYI [if applicable to your patch], as per Linus' policy change, also
->>> fixes are mostly routed through for-next unless the fix is for a
->>> commit introduced in the most recent cycle or is clearly a regression
->>> fix.
->>
->> Thank you :)
->>
->> Could you please route this commit thru the fixes branch? I think this =
-would
->> be justified in this case because the underlying error causes a
->> regression in functionality (super key issues) on existing devices.
->=20
-> Hi,
->=20
-> We're now at -rc5, so that would win approx 2 weeks depending on how slo=
-w
-> LKP is, doesn't seem a big difference.
->=20
+The priority-boost test holds a reader in an RCU read-side critical section for
+up to test_boost_reader_ms of CPU time, which can hold a grace period open for
+seconds. This interferes with RCU's forward progress testing causing OOM
+errors.
 
-Alright, then you can keep it in for-next.
+This commit therefore runs TREE03 with only priority-boost testing by setting
+rcutorture.fwd_progress=0, and add TREE11, a copy of TREE03 with only
+forward-progress testing, by setting rcutorture.test_boost=0.  Add TREE11 to
+CFLIST so that both are run by default.  This costs one additional scenario
+however it prevents modifying new and existing tests which lowers risk of test
+regression.
 
-Thanks,
-Armin Wolf
+Signed-off-by: Joel Fernandes <jfern@kernel.org>
+---
+ .../selftests/rcutorture/configs/rcu/CFLIST    |  1 +
+ .../rcutorture/configs/rcu/TREE03.boot         |  1 +
+ .../selftests/rcutorture/configs/rcu/TREE11    | 18 ++++++++++++++++++
+ .../rcutorture/configs/rcu/TREE11.boot         |  9 +++++++++
+ 4 files changed, 29 insertions(+)
+ create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11
+ create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+
+diff --git a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+index 98b6175e5aa0..44a3d6e24d8e 100644
+--- a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
++++ b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
+@@ -1,6 +1,7 @@
+ TREE01
+ TREE02
+ TREE03
++TREE11
+ TREE04
+ TREE05
+ TREE07
+diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+index 90318591dae2..0c2c8beba4cd 100644
+--- a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
++++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
+@@ -6,3 +6,4 @@ rcutree.kthread_prio=2
+ threadirqs
+ rcutree.use_softirq=0
+ rcutorture.preempt_duration=10
++rcutorture.fwd_progress=0
+diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11 b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
+new file mode 100644
+index 000000000000..2dc31b16e506
+--- /dev/null
++++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
+@@ -0,0 +1,18 @@
++CONFIG_SMP=y
++CONFIG_NR_CPUS=16
++CONFIG_PREEMPT_NONE=n
++CONFIG_PREEMPT_VOLUNTARY=n
++CONFIG_PREEMPT=y
++#CHECK#CONFIG_PREEMPT_RCU=y
++CONFIG_HZ_PERIODIC=y
++CONFIG_NO_HZ_IDLE=n
++CONFIG_NO_HZ_FULL=n
++CONFIG_RCU_TRACE=y
++CONFIG_HOTPLUG_CPU=y
++CONFIG_RCU_FANOUT=2
++CONFIG_RCU_FANOUT_LEAF=2
++CONFIG_RCU_NOCB_CPU=n
++CONFIG_DEBUG_LOCK_ALLOC=n
++CONFIG_RCU_BOOST=y
++CONFIG_DEBUG_OBJECTS_RCU_HEAD=n
++CONFIG_RCU_EXPERT=y
+diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+new file mode 100644
+index 000000000000..fcb164650a22
+--- /dev/null
++++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+@@ -0,0 +1,9 @@
++rcutorture.onoff_interval=200 rcutorture.onoff_holdoff=30
++rcutree.gp_preinit_delay=12
++rcutree.gp_init_delay=3
++rcutree.gp_cleanup_delay=3
++rcutree.kthread_prio=2
++threadirqs
++rcutree.use_softirq=0
++rcutorture.preempt_duration=10
++rcutorture.test_boost=0
+-- 
+2.54.0
+
