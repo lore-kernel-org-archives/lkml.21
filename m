@@ -1,94 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796233951;
-	b=AvbzDiTxWrqh17UNGDzrAyrieOstVfDOwGlGanuWbpeoQl1NpZxqfEA8CgzcjcoxjqWh
-	 tyfM6yCZGWEGFVAZfKGmH5S4ibYvnp1FU9Ne99u5kxKarh90ZX0fVRshUiljBOQydCuP2
-	 2jECVQ28dpqwbRf+FtnxeYNr9KY0UJx2SJn1Vmuwsfm8pDfDJsPReFIzBDcHT041Tpmmi
-	 Vwq1Ah+7mP5Ju30ZVbXwoPaXcoQnOchk32U+viIEgJgiLtQQitGIqUh4OSZ6yDmuqhfET
-	 qY9go2wPseeoJG1hcilvQtnT4XXoQI5/BUfpF2ns/8h2DMZV3x2uECeeUBaI/Qll5tA==
+	b=t7pv1kmdAd5j+IOZL7Mi1GQb037Nwhs4IVTSQP47AbZJC38ENn5BO+iyxaUAWIFJM81A
+	 5vonszXrlz9e7c4HaGfJ16nGrN1zQOGNwGEWQ8ZdfPLjUBlejE80cCrx1TwEbeclysNQZ
+	 TM9LW9OxI4qpxFtVRA45JUIYCxu1I0X6GpGoF6SpJseBWvyxcbB+QCXDBfxlJyfcS7ty0
+	 omkBbOR1aGrpKbAb2kp7/sQ7jhvu6gJKgJuRivY2VW9KFtmRP45inALlHMCYQT750oBUG
+	 xCgWM2zlr2HGP/xosUNJlsk2ZrECcd+WPNB5ApahaoCb2eeYhr241NBKk/q3qe8AJ6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796233951;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=2AuuiYEK3zl29YToIIOqWYj64GGMX53LA7BzILtnKXo=;
-	b=GJUhOHvaICuCJDMPhw1SeHHvjjWw9uZliiwolCZUjRo88PWoSXkLkg22lmkWjr8DYckE
-	 tr+R1UfiztQi25kKHbWl2IQBHkd3o3nvpl944NodMts3fcYI+IZbDPQpCnkeF9sOrikB/
-	 oMOlKCdgV8pbsjVuGRONxkGwoGDpXdOADumEQJ1CulB88eZrmn8QlNmVn40+yM3hz8Yq3
-	 mNOPsx+cvGdGG2AE7yHcxO7G+2Frjw1GfBJ60gtzR3daShmtFeErk/p5Hwep27drxb5lf
-	 vIsV1lf6sreoA2GBHiJAaIzDw8NMeDsFmUcJIfIm4ZMpzqjpQOtGR+QCGxyCgpRiM+w==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ooN7LWd2/Oot+GtAZAuSg6pIqoHZxWRvkEziR3/kiEU=;
+	b=T9imbeg4xFZ3hynNh7BEmDxkBidJ+Q/vp+INJbwo6SOrjjhu0uaCcLAHfc5/1MazBa35
+	 xmEPc+xhGARD1XWXtWCoA9GIol4fDvEbCHSHlm35krlpQmbjFDEYpFnI5VW9XRGCe/FTx
+	 7PF/cNoWC5nkR2JOpWjswrv0ZcKKuHR3rioQo/f8YBDtrUGceD9eKdYyjuTHQkSKO4FMJ
+	 oiM/Zcr51QcSYrpRK006U9KzrQeYabvHS87PPQgHD/9WAjJobkfySy0aw8N08HStOzfh6
+	 /rYrj845AszJjeMDdQBXoGLJc+SMJ+AnhMzGUGBngKkhAdZNZT6SXj9ZjJIMni/xisQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zXqkWDPv;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="AL7/+Yer";
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D71BD606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F76F606A32F
 	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:52:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D71BD606A322
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F76F606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zXqkWDPv
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso2069763eec.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AL7/+Yer
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbcb9bccf6so567975e9.1
         for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:52:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796233950; x=1796838750; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=2AuuiYEK3zl29YToIIOqWYj64GGMX53LA7BzILtnKXo=;
-        b=zXqkWDPvbN3V31NAdik4Kk7iR5R7o7QZHATLhr6vq5Alu81TQl+GArp78woePhU3u5
-         Ook9bptjIfY4qeKpv1FFbZVUb1Jm4+0qQEQIPQLjQUKNDd4F4EgUqHuexLssfqbPc4vl
-         GqBaVl9yLAbfvoefGaXWDjRu+dETAamCUp1gwMxmFBffF/RrOhsHDFn17j4jOVkBJSlo
-         YwZa7tndE0iAjvIeJz5l7MjAZvZZNBRc6aXxO6HCktl2Gi6+jscTZ9F1Z/doz4yxgZPy
-         WjllwrCYxdUKgU3JSFjmsX0NQBl59YSDeXeMFMv4FNsh/05NEUFmqmYjSABggZUoTHeY
-         cH9w==
+        d=gmail.com; s=20260707; t=1796233949; x=1796838749; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ooN7LWd2/Oot+GtAZAuSg6pIqoHZxWRvkEziR3/kiEU=;
+        b=AL7/+Yerp/N1r6tpMH3h4dprzxG94BklhlHC0brkLLbNafc/MJwSRuavTX75WV4/Ej
+         RVBRNy5g4LO/BN3Ox9ClSykVMwIClYNKV4V1U8uNh9JqLcOFLxz6KTKoJ0WqfmwNWW3r
+         uPNqHKXUTpzlS6J5CMzs5ahPZtvxKaQ01yOZHJq6MbJ24+6taqHKWASC4p1D++cMZcGV
+         UKIxQ/zU5TboJOaPKdqezYC81Dh4G/0hmtRx+LLJ+aATke/FRqwdaZri3ukVqCP67r+s
+         kPDSEpYgfHYSTmn7FrX9EAxQbn4AkNjAaGvos8HU+05wcWBV+XfSOfnIRQ8ahoaj/KR/
+         opUw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233950; x=1796838750;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=2AuuiYEK3zl29YToIIOqWYj64GGMX53LA7BzILtnKXo=;
-        b=zXYQQJp/lSSmPBPzzRR+ffJiITD0v7aEA/ebZjJ3K4vpBDFQhb68Zg2n7KLJUWfxab
-         /KSHe10Nxj6bdLcFhUDm9UtKUjRltf2AVuK6aGSdvuEcFbTPTEkxZqqeqrAmstwnqigV
-         KzuH3pXfbeoYiRk1w2pX5f4I8/lAuPyxhqonQP3Vq3ZQLw9vm7tsRB7GxijiTcar6bgJ
-         Qg5ZTZud0XQvZoxnFNxIw6/IdMKOawsT58zw8uXePNg7/1DfzOO9SOvFdVWjvQqZWkL7
-         ZnrjX6AHM3jz1IMb8Kf3z0H76TTy0NT8rCL5ezS5zWaaAQOsi3nVh+jI06sEY2AmMoXU
-         u/0w==
-X-Forwarded-Encrypted: i=1; AL+hErHRsxnDhgKwvuROVhGu/7YffUetqbyQDvvYjg3BAKqW8sn0Oy+PFHUpqyn3Gke+1R10FJ/4vHULkcFqbnY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9fnXyvlh9dXcxTapMlTYNVfb8Dqhq8DN6SPydQ9Rg3Ad+jng0Y
-	Bqd/2YtxUChbbS5+K2hah1ULtTfv771NPyB8pQdq9LU0aU/BCnj6AbHL
-X-Gm-Gg: AZFdTZf1Oowvb0tgDGDA1vfYt9Fj2LuxN9FHlU18A9L3pqXyEjt1aUp3CjrQPFaD52G
-	a+XtieL5yGClH6Pu082m3KXDSJV8cb6W6cCil/67gTU8KiSgnLI3F52rL6xePaXiYN+9H8+z97F
-	y/5CFWZ/i6bHotFVcpWfMc9CIr8YkCj032sWEAjUxftAMITxn8BSMYLEoztgc8bN2CZCOhXoe2O
-	bJLBf7lQlhLtxOp+/wyap8Iz6wFnQosdWd3Zgf4kQsPEImsZ9+Trl+M3NyZj8iYUw/I+G3+p+vy
-	xY9k/3h1MADS3jvLMsK+U4aO85Dh+qi1koDTpIr6TIFBHXUe3I7alCbpSQYt8Mr1pon9HoO8piu
-	HJkuCRzxQ9mLH29zUwbT/WS7n3YrKPknCOX2gEjx97N1Tewc7HyDicBGNZ/MPNI6NnVtHIVYjny
-	0QCExqV8r3w2e/iyCWcfk7YMdiJsVTl0dkAjCP82dbeaeV4SJtzjkVnTT9xFt5SiMTdzVP9QPiB
-	Ot3eHk1IKGl6cNmm3FVmWd3MhGPGDXrufXryGoq52jnh6rjVaSFnpXvcjSBXhV5slJYTqWk9rE5
-	VU4ug9PAMpIrjO2fRdHgyzv0eU8daq9wvwBUy9NtFYmfvjMQMNF+aMC0
-X-Received: by 2002:a05:7300:ce93:b0:36c:a44c:1763 with SMTP id 5a478bee46e88-386bbfa6402mr26355416eec.32.1796233949786;
+        d=1e100.net; s=20260707; t=1796233949; x=1796838749;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ooN7LWd2/Oot+GtAZAuSg6pIqoHZxWRvkEziR3/kiEU=;
+        b=YTtm8M7dJEmAPygzNLvo1iO5zSF0neYrxyjoqxit4VTNhtmxrSFHRFcAPoh4jGhgMg
+         fNWQyGDy3HdhgmP75OPlV39OGWIu3O/dqdEOk1CoD0nUsx1FLHjxKjIVqw3pM7FYcuTR
+         RIJULQu2N/bG6CPI3EM2Lt2P9Hk4I52Scpz+J1M+/m87BfXN9FtjTM/5FOFhZEA0JseD
+         qk/45G1L6Sj2JZrGGEha/JbuhJY+OsVnQbLabi3u3FYxPFNC58gojPdh4GG40yd0ljtF
+         yjVttsbXdo7eLhfFzcSggDD5pvryQpaIlsIiJvT3VAY1R9hROeU018nXySxbsbAIMBhQ
+         bIvg==
+X-Forwarded-Encrypted: i=1; AL+hErHDsWYZTQNNp9mfTYzwGIi0WqmskgnalOY76xyWrbJg+oohCMSyIihE87ZNzl7kBGs4hluWDLZBRqHuzpU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9yjuZ+DIkRd+Ylcm58qKJU17We5yBQuQ7lhYcZ96FNZX8FCAja
+	Hw4tf838H7u8FWYFUqbb+ApuaYwSDGmv9XI9O6MWL62m2mYQm34I5vHh
+X-Gm-Gg: AZFdTZdsXODXA0QDUj6ObkWGWXrbnEidTzzxtPghlHYYvVlSthHbW8r2nYnxVb3H0md
+	eok0nPTHss5H0r0mxwINpX1lJaHX7H+VkzW2gx3gIVLlWWnnkYbyXQdSnp4bgOdPfMGk0I1uOzP
+	oE7SSa/jTH5pMG4q+hLn8njjZd1wtUg0C0x+vyzMB6A2N5DwUQj66aCL4vKjop8czyfYoi5klrn
+	pJ237V9ENKFkFgmkLsbj9NNe8a4sCnZ5MefSB+yFTsVFnV19eW51eBsJsNFsgBSef8q5LFxeaxj
+	aP1m22jjSVEzh7XfemysVkn1bA0/8OMzm8uPFWKZigd9Kdcv6ByjwG18R3kC772ekl9ruEhhE4F
+	2gP4odCejzUzDbVx/JxInYPFNjtHRoPQhw3+Gp4Wi57DoV7rQUNENf1Kpd4dK6JRlgFRTZIic8Q
+	RFQnvCw3uDFcOezHPTeI9zYrejF+T9FMaxjpRZQXkXccmf4/Cec2OrMgE9j9ScHnsV2uXndColQ
+	Onb6P52DqusPhmSnIghd2cBPwZ/gT2T+yLnFEH8F5b8Q7Ir3e+xX4cCCnaZzwV5MxaPrr6yXH7J
+	BkH8+n42iD2jZr2IFXLz+UIcqqwFwJtxGC7U70nk91AF/DPGPJA3KXaFbn4ScRLX
+X-Received: by 2002:a05:600c:3b10:b0:4bb:db77:2a59 with SMTP id 5b1f17b1804b1-4bbdb7730a3mr34441425e9.14.1796233949361;
         Wed, 02 Dec 2026 09:52:29 -0800 (PST)
-Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567cafec4sm132811616eec.26.2026.12.02.09.52.27
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00dafdfsm3196845e9.12.2026.12.02.09.52.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
         Wed, 02 Dec 2026 09:52:29 -0800 (PST)
-From: Jiayi Zhang <zhangjiayi1014@gmail.com>
-To: Christian Brauner <brauner@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>
-Cc: Oleg Nesterov <oleg@redhat.com>,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+d608d486bd3b7062bafc@syzkaller.appspotmail.com,
-	syzkaller-bugs@googlegroups.com
-Subject: [PATCH] proc: use pid_has_task() in proc_inode_is_dead()
-Date: Wed,  2 Dec 2026 17:52:10 +0000
-Message-ID: <20261202175210.4123870-1-zhangjiayi1014@gmail.com>
-X-Mailer: git-send-email 2.53.0
+Date: Wed, 2 Dec 2026 17:52:27 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+Cc: "Nysal Jan K.A." <nysal@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+ Jeevitha Palanisamy <jeevitha@linux.ibm.com>, Madhavan Srinivasan
+ <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, Nicholas
+ Piggin <npiggin@gmail.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+ Shrikanth Hegde <sshegde@linux.ibm.com>, Nathan Chancellor
+ <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, Bill
+ Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, Andrew
+ Morton <akpm@linux-foundation.org>, "David Hildenbrand (Arm)"
+ <david@kernel.org>, Ryan Roberts <ryan.roberts@arm.com>, Andreas Larsson
+ <andreas@gaisler.com>, Usama Arif <usama.arif@linux.dev>, Kevin Brodsky
+ <kevin.brodsky@arm.com>, "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ linux-kernel@vger.kernel.org, llvm@lists.linux.dev
+Subject: Re: [PATCH 1/3] powerpc: Add support for 128-bit cmpxchg
+Message-ID: <20261202175227.68aedaa6@pumpkin>
+In-Reply-To: <2b03573f-da09-479c-a87d-6ac41737caa8@kernel.org>
+References: <20261125174035.1412724-1-nysal@linux.ibm.com>
+	<20261125174035.1412724-2-nysal@linux.ibm.com>
+	<82516881-5ffa-40f6-9d6a-549fcbb0ab00@kernel.org>
+	<20261202095747.0009eb79@pumpkin>
+	<2b03573f-da09-479c-a87d-6ac41737caa8@kernel.org>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,78 +112,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-proc_inode_is_dead() tests whether the pid still has a task by reading
-pid->tasks[PIDTYPE_PID].first with a plain load. The list is changed
-with RCU list operations when the task is released, so the read races
-with detach_pid() when a /proc/<pid> dentry is put while the task is
-released. KCSAN reports:
+On Wed, 2 Dec 2026 11:13:24 +0100
+"Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
 
-  BUG: KCSAN: data-race in detach_pid / pid_delete_dentry
+> Le 02/12/2026 =C3=A0 10:57, David Laight a =C3=A9crit=C2=A0:
+> > On Mon, 30 Nov 2026 18:58:11 +0100
+> > "Christophe Leroy (CS GROUP)" <chleroy@kernel.org> wrote:
+> >  =20
+> >> Why a memory clobber ? Is it to get a barrier ? Otherwise I see no
+> >> direct hidden memory modification in the sequence. =20
+> >=20
+> > I found something horrid during testing:
+> > The compiler (gcc) will spill the value of a memory operand to stack.
+> > So:
+> > long f(long *p)
+> > {
+> >      register long x asm("r3");
+> >=20
+> >      asm( "opcode %[x],%[p]" : [x] "=3D&r" (x) : [p] "m" (*p));
+> >      return x;
+> > }
+> > compiles to:
+> > f:
+> >          ld 9,0(3)
+> >          std 9,-16(1)
+> >          ori 2,2,0
+> >          opcode 3,-16(1)
+> >          blr =20
+>=20
+> What 'opcode' is that ? Because powerpc is a RISC processor, there is no=
+=20
+> way ALU operation can operate on something else than registers.
 
-  write (marked) to 0xffff888101d47270 of 8 bytes by task 6239 on cpu 0:
-   __hlist_del include/linux/list.h:1045 [inline]
-   hlist_del_rcu include/linux/rculist.h:599 [inline]
-   __change_pid kernel/pid.c:413 [inline]
-   detach_pid+0xb1/0x1a0 kernel/pid.c:426
-   __unhash_process kernel/exit.c:141 [inline]
-   __exit_signal kernel/exit.c:206 [inline]
-   release_task+0x67e/0xba0 kernel/exit.c:267
+A memory read would do.
+I was playing around trying to get the compiler to generate addressing
+modes that lq doesn't support.
+The point is that the asm block isn't given a reference to the address
+it expects.
+It also means that the size of the variable has to be right.
+If it can do the same for an output then asm blocks that try to do
+atomic operations will do them on a copy.
 
-  read to 0xffff888101d47270 of 8 bytes by task 7384 on cpu 1:
-   proc_inode_is_dead fs/proc/base.c:2067 [inline]
-   pid_delete_dentry+0x30/0x50 fs/proc/base.c:2076
-   retain_dentry fs/dcache.c:913 [inline]
-   finish_dput+0xd8/0x1d0 fs/dcache.c:1033
-   dput+0x43/0x50 fs/dcache.c:1073
-   proc_invalidate_siblings_dcache+0x1e6/0x2c0 fs/proc/inode.c:143
+Or consider (with -mno-altivec) this:
+u128 f(int xx, u128 *p)
+{
+    register u128 x asm("r4");
 
-The race does not cause a functional problem. If the reader still sees
-the task, pid_delete_dentry() keeps the dentry, and pid_revalidate() or
-proc_flush_pid() drops it later. proc_task_readdir() uses the same
-helper and can at worst list an empty directory once, as noted in
-commit d855a4b79f49 ("proc: don't (ab)use ->group_leader in
-proc_task_readdir() paths").
+    asm( "lq %[x],%[p]" : [x] "=3D&r" (x) : [p] "m" (*p));
+    return x;
+}
+generates:
+f:
+        ld 9,0(4)
+        ld 10,8(4)
+        std 9,-16(1)
+        std 10,-8(1)
+        ori 2,2,0
+        lq 4,-16(1)
+        mr 3,4
+        mr 4,5
+        blr
 
-Use pid_has_task(), the helper other lockless callers use for this
-check. It tests the list with hlist_empty(), which reads the head with
-READ_ONCE().
+A little contrived and the byte order is wrong but it is failing to
+do the expected atomic read of the 128bit value.
 
-Fixes: 13b41b09491e ("[PATCH] proc: Use struct pid not struct task_ref")
-Reported-by: syzbot+d608d486bd3b7062bafc@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=d608d486bd3b7062bafc
-Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
----
-The syzbot report is still in moderation and has not been sent to the
-lists; the Closes: link shows it.
+David
 
-Tested in QEMU with a test program that forks short-lived children
-while other threads stat, open and read /proc/<pid> of those children
-(KCSAN report filter set to these functions): without the patch 2 of 5
-instances reported the race within 10 minutes; with the patch none of
-10 instances did (two of them stopped earlier with an RCU stall from
-the load, which also happened without the patch). The kernel was
-fe6ff8d5d675; fs/proc/base.c there is the same as on master.
-
-AI tools assisted with the analysis, the code and the changelog.
-
- fs/proc/base.c |    2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/fs/proc/base.c b/fs/proc/base.c
-index 7685660..c40b47a 100644
---- a/fs/proc/base.c
-+++ b/fs/proc/base.c
-@@ -2064,7 +2064,7 @@ out:
- 
- static inline bool proc_inode_is_dead(struct inode *inode)
- {
--	return !proc_pid(inode)->tasks[PIDTYPE_PID].first;
-+	return !pid_has_task(proc_pid(inode), PIDTYPE_PID);
- }
- 
- int pid_delete_dentry(const struct dentry *dentry)
--- 
-2.53.0
+>=20
+> With xor as opcode I get:
+>=20
+>    11              		.previous
+>    12              		.type	f, @function
+>    13              	.L.f:
+>    14              	.LFB0:
+>    15 ???? 00000010 		.cfi_startproc
+>    15      00000000
+>    15      017A5200
+>    15      04784101
+>    15      1B0C0100
+>    16 ???? E9230000 		ld 9,0(3)
+>    17 ???? F921FFF0 		std 9,-16(1)
+>    18 ???? 60420000 		ori 2,2,0
+>    19              	#APP
+>    20              	 # 5 "toto.c" 1
+>    21 ???? 7E030278 		xor 3,-16(1)
+> ****  Error: operand out of range (-16 is not between 0 and 31)
+> ****  Error: syntax error; found `(', expected `,'
+>    22              	 # 0 "" 2
+>    23              	#NO_APP
+>    24 ???? 4E800020 		blr
+>=20
+>=20
+> > That really isn't what was intended.
+> > (I suspect it can also to the same for an output.)
+> > The only way I can see to avoid that is to explicitly pass the address
+> > in a register and use a memory clobber.
+> >=20
+> > I wonder how much asm assumes a "m" operand references the
+> > 'obvious' memory area.
+> >=20
+> > I'm not sure what the 'ori 2,2,0' is for.
+> > I also tried casting the pointer to a struct with a 'char x[]'
+> > member - that generated an ICE when it tried to copy it.
+> > Using volatile makes no difference.
+> >=20
+> > David
+> >=20
+> >  =20
+>=20
+> Christophe
 
