@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228896;
-	b=XgCvRo+2NLf0oc7pa7n0ygNVOqmwVVUQJmCsNP54em7hOSRo5U4fX5KPiauYpkCfS2Qm
-	 yNijHRKF8oRHMclVrgi1P1I5mF5yNKQfX5byfsBe3ateAkChgWX4YlPEN2AsGPZ9AEIFv
-	 E+bzxnX6fN6TJBZW1eScTO4NAbbzGdf1E2ZW9kmyrHC/kdSei8Q4V1i/+TvWA9KQQwDE5
-	 yMinGYUY5Vm2+upHe7qP6d/jChNufORamm9l26yHBklYjS8odpsvYTZixYsTJj34DMzYy
-	 VAwdSKfMaZnpZYxWYy/ALaLkm6tuIKFeQ4n+dSJ/vS9wV58dgeQQcTNa4s4lzGogdCQ==
+	t=1796228901;
+	b=QvE6Yc+MKoSN4l4/Xb4Hpe0JWfDHCtDDe9y92jbf8hzG723dBt20fEunfp64V6trkto5
+	 HVE/Cbym7aku/Aheveqw7lrBQsY+tpNl6+wU6KQFaU8qKmxcCgdseUBV12A6nvFfnYg81
+	 NMlbJLuur+47ifaT/N93dOvkG9oEZsb5ean1yqWrMzwBO+tEU1Bf00VhOJtk8fk1ulqCj
+	 AIQtYkdkvYcwufolxmSZAdUhoLzUSzN88zL1XKVGwlmIaxY7RJ9JlPoL4nRsP0ScDfKoU
+	 IZfvCIa8xFcO17xhk76I4s6jgdFjn+DOCjkz26dFRSdel5qXlSkibVKAhF5x+qMTYQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228896;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228901;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=o9zxABIqMkbvR6YQfdg1y8qxlhxfHKQuEcZIwUhFjIM=;
-	b=Nnc4aqm1sOqr9VFcnF5WwA4r0uBij7wRijW4iieIJSV5UtcJfqknf6MD//CWd+WIOEJs
-	 EAR7cLGLH1aC/iOHiLCQC6br39O8mND/+itsVFAulcSV2gm45Oa8SO37LQ3T3VRVNW9gm
-	 TVViuVIyXefjI+z+0gWBLzGldndR1vlAW1wmtkTM1nuk8vEL4QcL6eNTP2h0zH9nQDu3w
-	 +L1sJSQiWNszjJ93uuauaHCLjVaEmvysHVZ3gTPzJUN1zuzWpqF02Rmyhfz4DPi7cstsx
-	 ALBiDqnvVAP0yo1fokCHt00MDO+TvvTaATO7YXiGXQBHyxCdavNmosTZIQo2YFolYcA==
+	bh=dB6H/LCHVMJR+IViuXdJUr0Apgy/46HJlYRanyZL2UQ=;
+	b=KygqTPUwmRCQZ9RvHqHRWWx+g3OoImVR5DPW8ga0c9gwUxhSociDI0flf51bhjDWAJtp
+	 oi0vZMQodMJrpbfTE3cHc8mbTxJP0LtVkrP/KrGA99KTnL8ssb6OzlrRKDQo/H2GboJUT
+	 d8JAC39slXPCPFUaX+X6Gi0yzXBo7xPRd7P3WaOYJFrx1CQwrrZVmgmtRtBiBjquaJIJS
+	 vyawojUwSVXAc2HhiQDKj+uvQYoRltFXTQNXkokZUoPXZWXyimxrG4Brnlf1aSH7tu+hr
+	 cuh6Ty7c5RM5ngIht1KrziDG04n2pgFEqFX9aYswjzg/OCPY+kV8BOqVs2Bd8xQQd0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Q1wILdbt;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="pTP5lHH/";
 	arc=none smtp.remote-ip=210.118.77.12
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56EA7606A323;
-	Wed,  2 Dec 2026 16:28:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56EA7606A323
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4849606A31A;
+	Wed,  2 Dec 2026 16:28:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4849606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=Q1wILdbt
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162812euoutp02541a91c59a40501164700d2b47cc405c~tfKk_GHha3016230162euoutp02d;
-	Wed,  2 Dec 2026 16:28:12 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162812euoutp02541a91c59a40501164700d2b47cc405c~tfKk_GHha3016230162euoutp02d
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=pTP5lHH/
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162818euoutp0226e4b1464d33670e6c4a254e91cb2c07~tfKqZDuqu3016230162euoutp02e;
+	Wed,  2 Dec 2026 16:28:18 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162818euoutp0226e4b1464d33670e6c4a254e91cb2c07~tfKqZDuqu3016230162euoutp02e
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228892;
-	bh=o9zxABIqMkbvR6YQfdg1y8qxlhxfHKQuEcZIwUhFjIM=;
+	s=mail20170921; t=1796228898;
+	bh=dB6H/LCHVMJR+IViuXdJUr0Apgy/46HJlYRanyZL2UQ=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=Q1wILdbtT2evPdjo7C4ZDCW5D0yZP2zXPoHPNhpuVGjMYFibMdSnc5TI2C9oFxReS
-	 xq29idIEpWaPvWSqho/6SMMebSgtRegSrJ9ar4CI8cQpXi8WFDpmzIQ3zmN/geEoM2
-	 zk9PVIMmjocaXu99GvOxgbfUPq+QAjwm980JLxU0=
+	b=pTP5lHH/of4dsund4RCaTByKmL6/LON3aHOIh/OhYIaR/JF9nqBjV9Gky9Y1NrTDI
+	 YEgBDyNAvRwwlG2tJg5XNvQ5giaVP6lJc+bNZTnsjTilh9gXNpOgqPnyemFayre1cD
+	 2yXs769aDshI/ZBx3v5YDfhDjCWsv+AsfRkBzD7E=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
 	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789~tfKkms-9w2380423804eucas1p2J;
-	Wed,  2 Dec 2026 16:28:12 +0000 (GMT)
+	20261202162818eucas1p20916fadb4a6d6cf6cf1513edcb3cc3ce~tfKp6mgnd2681126811eucas1p2d;
+	Wed,  2 Dec 2026 16:28:18 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162810eusmtip27ec33771cc824518e16d62bdf3b4ec5c~tfKi5InoS0662906629eusmtip2I;
-	Wed,  2 Dec 2026 16:28:10 +0000 (GMT)
+	20261202162816eusmtip2ea25a5bc37448ee9a9a4a8a77c3d319c~tfKoMHuwD1276312763eusmtip2d;
+	Wed,  2 Dec 2026 16:28:16 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:27:59 +0100
-Subject: [PATCH v9 01/16] dt-bindings: display: bridge: Add
- starfive,jh7110-inno-hdmi-controller
+Date: Wed, 02 Dec 2026 17:28:02 +0100
+Subject: [PATCH v9 04/16] dt-bindings: display: starfive: Add
+ starfive,jh7110-vout-subsystem
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,7 +67,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-1-6e546abf0ee8@samsung.com>
+Message-Id: <20261202-jh7110-clean-send-v9-4-6e546abf0ee8@samsung.com>
 In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
@@ -95,165 +95,269 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
 	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
 	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
-	<cristian.ciocaltea@collabora.com>
+	<cristian.ciocaltea@collabora.com>,  Conor Dooley
+	<conor.dooley@microchip.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4253;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=8645;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=is1espmNf6h5rrfq5HODitgVr0uq+YDlH7MFT/uC7VU=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvvFX3oyrsiR9xqb07ZjEMrypQXRR4UY79Qs+nBR
-	7bUNq0dHaUsDGIcDLJiiixnN0YbSf5jeFp+/PEvmDmsTCBDGLg4BWAijxwZfrMuq7928U+xw+XQ
-	bxFzVc428d0SOv65ZkLbI2/On1wVB3gZ/hd08j6d9j9ZtOpQWDrLn+mlzzOziqNuN5y4snPzuj7
-	OO7wA
+	bh=7XWoUBI7JfmLPnEqHpnorPyyv+QlS9i9AulsuW+4ei4=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIsz1piU5qxj4/P2u/6kuyl/+9KVekI3SwUdFNn/L
+	MwtWcTaUcrCIMbBICumyHJ2Y7SR5D+Gp+XHH/+CmcPKBDKEgYtTACYyewkjw6ReZZ3ElIJ1jSFW
+	3X2PWlmezrPevi78/D82334b3xrTJEaGzbEik6ak3Uv8Mf0Nf6rQxcMlyV0XZn58/G8OewhT84Z
+	QdgA=
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789
+X-CMS-MailID: 20261202162818eucas1p20916fadb4a6d6cf6cf1513edcb3cc3ce
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789
+X-RootMTR: 20261202162818eucas1p20916fadb4a6d6cf6cf1513edcb3cc3ce
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789
+X-CMS-RootMailID: 20261202162818eucas1p20916fadb4a6d6cf6cf1513edcb3cc3ce
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162812eucas1p26d4c8fad213d3701947e93bbf1632789@eucas1p2.samsung.com>
+	<CGME20261202162818eucas1p20916fadb4a6d6cf6cf1513edcb3cc3ce@eucas1p2.samsung.com>
 
-Add the dt-binding for the StarFive JH7110 Innosilicon HDMI controller
-(DRM bridge).
+The JH7110 groups its display hardware into a video output subsystem,
+dom_vout_top, covering the DC8200, the HDMI transmitter, the video
+output clock generator and the video output system controller.
 
-This device is the second child of the starfive,jh7110-hdmi-subsystem node.
-It consumes its register access, audio master and audio bit clocks
-(pclk, mclk, bclk) from voutcrg, and both the pixel clock (pixel) and
-the PHY from its hdmi_phy sibling.
+They share one NoC port whose clock and reset gate access to every
+register in the region, and the region sits in the PD_VOUT power
+domain. Describe the subsystem as a bus node so those resources are
+owned by the block that shares them.
 
 Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- .../starfive,jh7110-inno-hdmi-controller.yaml      | 120 +++++++++++++++++++++
- 1 file changed, 120 insertions(+)
+Depends on the PHY series, which adds starfive,jh7110-inno-hdmi-phy.yaml:
+https://lore.kernel.org/all/20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com/
+---
+ .../starfive/starfive,jh7110-vout-subsystem.yaml   | 218 +++++++++++++++++++++
+ 1 file changed, 218 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml b/Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml
+diff --git a/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-vout-subsystem.yaml b/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-vout-subsystem.yaml
 new file mode 100644
-index 0000000000000000000000000000000000000000..2e933aa4c183b7ec731476aee1678aa9b00d66f4
+index 0000000000000000000000000000000000000000..74ac777d0406206b86ac77ca77003a32a7b10721
 --- /dev/null
-+++ b/Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml
-@@ -0,0 +1,120 @@
++++ b/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-vout-subsystem.yaml
+@@ -0,0 +1,218 @@
 +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
 +%YAML 1.2
 +---
-+$id: http://devicetree.org/schemas/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml#
++$id: http://devicetree.org/schemas/display/starfive/starfive,jh7110-vout-subsystem.yaml#
 +$schema: http://devicetree.org/meta-schemas/core.yaml#
 +
-+title: StarFive JH7110 Innosilicon HDMI Controller
++title: StarFive JH7110 video output subsystem
 +
 +maintainers:
 +  - Michal Wilczynski <m.wilczynski@samsung.com>
 +
 +description:
-+  The controller portion of the StarFive JH7110 INNO HDMI IP.
++  The JH7110 groups its display hardware into a video output subsystem, named
++  dom_vout_top in the documentation. It covers the DC8200 display controller,
++  the HDMI transmitter, the video output clock generator and the video output
++  system controller, all behind one NoC port. That port's clock and reset gate
++  access to every register in the region, and the region sits in the PD_VOUT
++  power domain, so this node owns those resources on behalf of its children.
 +
 +properties:
 +  compatible:
-+    const: starfive,jh7110-inno-hdmi-controller
++    const: starfive,jh7110-vout-subsystem
 +
-+  interrupts:
++  reg:
 +    maxItems: 1
 +
 +  clocks:
-+    items:
-+      - description: The HDMI controller main clock
-+      - description: Audio master clock
-+      - description: Audio bit clock, from the I2S transmitter
-+      - description: The pixel clock, generated by the PHY
-+
-+  clock-names:
-+    items:
-+      - const: pclk
-+      - const: mclk
-+      - const: bclk
-+      - const: pixel
++    maxItems: 1
++    description: NoC display bus clock.
 +
 +  resets:
 +    maxItems: 1
++    description: NoC display bus reset.
 +
-+  phys:
++  power-domains:
 +    maxItems: 1
 +
-+  starfive,vout-syscon:
-+    $ref: /schemas/types.yaml#/definitions/phandle
-+    description:
-+      Phandle to the dom_vout_syscon system controller, which holds the mux
-+      selecting the DC8200 output that drives the HDMI transmitter.
++  dma-noncoherent: true
 +
-+  ports:
-+    $ref: /schemas/graph.yaml#/properties/ports
++  ranges: true
 +
++  "#address-cells":
++    const: 2
++
++  "#size-cells":
++    const: 2
++
++patternProperties:
++  "^display@[0-9a-f]+$":
++    type: object
++    additionalProperties: true
 +    properties:
-+      port@0:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description:
-+          Input from the DC8200. The remote port number selects the DC8200
-+          panel and the remote endpoint number the interface on that panel,
-+          0 for DPI and 1 for DP.
++      compatible:
++        contains:
++          const: starfive,jh7110-dc8200
 +
-+      port@1:
-+        $ref: /schemas/graph.yaml#/properties/port
-+        description: Output to the HDMI connector.
++  "^hdmi@[0-9a-f]+$":
++    type: object
++    additionalProperties: true
++    properties:
++      compatible:
++        const: starfive,jh7110-hdmi-subsystem
 +
-+    required:
-+      - port@0
-+      - port@1
++  "^syscon@[0-9a-f]+$":
++    type: object
++    additionalProperties: true
++    properties:
++      compatible:
++        contains:
++          const: starfive,jh7110-vout-syscon
++
++  "^clock-controller@[0-9a-f]+$":
++    type: object
++    additionalProperties: true
++    properties:
++      compatible:
++        const: starfive,jh7110-voutcrg
 +
 +required:
 +  - compatible
-+  - interrupts
++  - reg
 +  - clocks
-+  - clock-names
 +  - resets
-+  - phys
-+  - starfive,vout-syscon
-+  - ports
++  - power-domains
++  - ranges
++  - "#address-cells"
++  - "#size-cells"
 +
 +additionalProperties: false
 +
 +examples:
-+  # Shown as a child of the HDMI subsystem node; see
-+  # starfive,jh7110-hdmi-subsystem.yaml for the full node.
 +  - |
 +    #include <dt-bindings/clock/starfive,jh7110-crg.h>
++    #include <dt-bindings/power/starfive,jh7110-pmu.h>
 +    #include <dt-bindings/reset/starfive,jh7110-crg.h>
 +
-+    controller {
-+        compatible = "starfive,jh7110-inno-hdmi-controller";
-+        clocks = <&voutcrg JH7110_VOUTCLK_HDMI_TX_SYS>,
-+                 <&voutcrg JH7110_VOUTCLK_HDMI_TX_MCLK>,
-+                 <&voutcrg JH7110_VOUTCLK_HDMI_TX_BCLK>,
-+                 <&hdmi_phy>;
-+        clock-names = "pclk", "mclk", "bclk", "pixel";
-+        interrupts = <99>;
-+        phys = <&hdmi_phy>;
-+        resets = <&voutcrg JH7110_VOUTRST_HDMI_TX_HDMI>;
-+        starfive,vout-syscon = <&vout_syscon>;
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
 +
-+        ports {
-+            #address-cells = <1>;
-+            #size-cells = <0>;
++        display-subsystem@29400000 {
++            compatible = "starfive,jh7110-vout-subsystem";
++            reg = <0x0 0x29400000 0x0 0x200000>;
++            ranges;
++            #address-cells = <2>;
++            clocks = <&syscrg JH7110_SYSCLK_NOC_BUS_DISP_AXI>;
++            dma-noncoherent;
++            power-domains = <&pwrc JH7110_PD_VOUT>;
++            resets = <&syscrg JH7110_SYSRST_NOC_BUS_DISP_AXI>;
++            #size-cells = <2>;
 +
-+            port@0 {
-+                reg = <0>;
++            display@29400000 {
++                compatible = "starfive,jh7110-dc8200", "verisilicon,dc";
++                reg = <0x0 0x29400000 0x0 0x2800>;
++                clocks = <&voutcrg JH7110_VOUTCLK_DC8200_CORE>,
++                         <&voutcrg JH7110_VOUTCLK_DC8200_AXI>,
++                         <&voutcrg JH7110_VOUTCLK_DC8200_AHB>,
++                         <&voutcrg JH7110_VOUTCLK_DC8200_PIX0>,
++                         <&voutcrg JH7110_VOUTCLK_DC8200_PIX1>;
++                clock-names = "core", "axi", "ahb", "pix0", "pix1";
++                interrupts = <95>;
++                resets = <&voutcrg JH7110_VOUTRST_DC8200_CORE>,
++                         <&voutcrg JH7110_VOUTRST_DC8200_AXI>,
++                         <&voutcrg JH7110_VOUTRST_DC8200_AHB>;
++                reset-names = "core", "axi", "ahb";
 +
-+                endpoint {
-+                    remote-endpoint = <&dpu_out_dpi0>;
++                ports {
++                    #address-cells = <1>;
++                    #size-cells = <0>;
++
++                    port@0 {
++                        reg = <0>;
++                        #address-cells = <1>;
++                        #size-cells = <0>;
++
++                        dpu_out_dpi0: endpoint@0 {
++                            reg = <0>;
++                            remote-endpoint = <&hdmi_in>;
++                        };
++                    };
++
++                    port@1 {
++                        reg = <1>;
++                    };
 +                };
 +            };
 +
-+            port@1 {
-+                reg = <1>;
++            hdmi@29590000 {
++                compatible = "starfive,jh7110-hdmi-subsystem";
++                reg = <0x0 0x29590000 0x0 0x4000>;
 +
-+                endpoint {
-+                    remote-endpoint = <&hdmi_con_in>;
++                controller {
++                    compatible = "starfive,jh7110-inno-hdmi-controller";
++                    clocks = <&voutcrg JH7110_VOUTCLK_HDMI_TX_SYS>,
++                             <&voutcrg JH7110_VOUTCLK_HDMI_TX_MCLK>,
++                             <&voutcrg JH7110_VOUTCLK_HDMI_TX_BCLK>,
++                             <&hdmi_phy>;
++                    clock-names = "pclk", "mclk", "bclk", "pixel";
++                    interrupts = <99>;
++                    phys = <&hdmi_phy>;
++                    resets = <&voutcrg JH7110_VOUTRST_HDMI_TX_HDMI>;
++                    starfive,vout-syscon = <&vout_syscon>;
++
++                    ports {
++                        #address-cells = <1>;
++                        #size-cells = <0>;
++
++                        port@0 {
++                            reg = <0>;
++
++                            hdmi_in: endpoint {
++                                remote-endpoint = <&dpu_out_dpi0>;
++                            };
++                        };
++
++                        port@1 {
++                            reg = <1>;
++
++                            endpoint {
++                                remote-endpoint = <&hdmi_con_in>;
++                            };
++                        };
++                    };
 +                };
++
++                hdmi_phy: phy {
++                    compatible = "starfive,jh7110-inno-hdmi-phy";
++                    #clock-cells = <0>;
++                    clocks = <&xin24m>;
++                    #phy-cells = <0>;
++                };
++            };
++
++            vout_syscon: syscon@295b0000 {
++                compatible = "starfive,jh7110-vout-syscon", "syscon";
++                reg = <0x0 0x295b0000 0x0 0x10000>;
++            };
++
++            voutcrg: clock-controller@295c0000 {
++                compatible = "starfive,jh7110-voutcrg";
++                reg = <0x0 0x295c0000 0x0 0x10000>;
++                #clock-cells = <1>;
++                clocks = <&syscrg JH7110_SYSCLK_VOUT_SRC>,
++                         <&syscrg JH7110_SYSCLK_VOUT_TOP_AHB>,
++                         <&syscrg JH7110_SYSCLK_VOUT_TOP_AXI>,
++                         <&syscrg JH7110_SYSCLK_VOUT_TOP_HDMITX0_MCLK>,
++                         <&syscrg JH7110_SYSCLK_I2STX0_BCLK>,
++                         <&hdmi_phy>;
++                clock-names = "vout_src", "vout_top_ahb",
++                              "vout_top_axi", "vout_top_hdmitx0_mclk",
++                              "i2stx0_bclk", "hdmitx0_pixelclk";
++                power-domains = <&pwrc JH7110_PD_VOUT>;
++                #reset-cells = <1>;
++                resets = <&syscrg JH7110_SYSRST_VOUT_TOP_SRC>;
 +            };
 +        };
 +    };
-+
 +...
 
 -- 
