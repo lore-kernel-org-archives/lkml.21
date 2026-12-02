@@ -1,47 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224702;
-	b=fYDanRf5V79Hoz+KGL6jxThgxyWmgUTnr+sdRSWnGSaaG+KSL5A6GxZF/o3m75F/trez
-	 OhlRvTB16Eh4+ZGv9n4ILAXaJd7N4Z7/I1E1QvK1kjHcwR53l9AgHIY+JgKgun3wvI39T
-	 d5w5MYCSK6WHhb1uUmaMfMZpjVId9EYAUnv9vFuiVk5hXSzYrm8lWvIwPv5K3mCvRovCK
-	 bSk+Xr8JfHXs2QvAtkpv6ErUqlnZQAxAxYc/b7qD+Y6/oFc4tr4Ur7GuRohjMFM8C508l
-	 GE7plRUFdVKSz9VZLPOWW+FfB2fWoG9dmSG+lJJoaqWPZANVe0kBgYMdx+um+JWCt7A==
+	t=1796224712;
+	b=TBOZu/4oOCeMFA0BgnwMOXLNLZ0X9P56UoLe0CsvgiWNjg6GVEnwifhcXqkB5Amj6ryx
+	 FHgaZkXHNsVQm3IGiX1+z7sLeLDliLqOxoS1LsHXH9pMakhpBYXIHTOw4UvTUyGH54tCK
+	 EHZzdt0+TDGcjRgRbU8xcIz4E4z+OXPdVfnfzzWJ9LYexVs6qkXj3gpk7TVoakS0Wg2WX
+	 w94f/8mxPhyboEEqgV6RN4kyzFld9pPNbSmvoJzB+MEM8XBHgX3+58ZWinUT7IoBxOBMn
+	 SzKURhBRpewLwyXgdq53qqmTaRWyFW6UYk7mf2oEOYTXUCmGRCXT/Yf4QMnJ/tNMlig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224702;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=f6n2XJARP1V33zzCHQVZxUrjkW48fZCQAyWzTtRPS2w=;
-	b=pnAj3AiZl7PmGKlSj2rsgYkJxXvDelHCN7tJmjjnejPGIg7rgHOZOedViiIvQ4Gj6mlU
-	 ssFyGUTlgl/klHZEDXM3xjY154zGJf52jopv99VGf8dxCx9HNHu3pUKgOmEUJORJrVLbQ
-	 1LLvK1BKyYfJmznBs12R2pr8DLZEososLfx4UPrfSCdfNfqLag7Q8p2JOAgnCpUZrqeh/
-	 ff40sWm0wK9DWxwu8o5Pmzqfky7OswLB8Sxc+lPixY8NxM7ZAUVR0+55GOxFvbiYu1v0s
-	 6/ANJHJlV7hvjDtTyfQJmLgAQLz8nPHqPemG68SLzWIjs/yoCTKVvA3fevjJGfMxOgQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224712;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Lf8mMnWEm5R1banBpAv5i4++2SMCiIZ02QPZQfoivYg=;
+	b=NsIZlkLDvERplLGjMm5O2FUNpTNXRS5dZG4YXqDSQG0Hhdf2lMPtun0YHIlwkpKXE3i2
+	 foTzPUN6kiVDVK40UbyGOz23Zm3BEVPD+zCTvdQcC4+CATCvKfa/whWzdIi7JJZfeJiqz
+	 ksoFM7uziKZQEZRTiMMKg2TUGsXimvkZ/BqxdnM/L10nbenp20Um5B1vPinCF9NCV8iXs
+	 OAqaWzwKniX5PFqwQeUFbbXjeUSeJExIkMxiGtNnY0F9OpCHEp25BPvihOoJLk4CI3TCx
+	 Ls+iE7G9pg4ZJieWrNAyWy+Yfin220P60dza0zTyDnRi4BDdlXMtA4UcAi5CbDoZmTw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4M+XinS;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dama.to;
+	spf=none smtp.mailfrom=dama.to;
+	dkim=pass header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mgOaLqOj;
+	arc=none smtp.remote-ip=209.85.210.170
+Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9B9606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:18:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F400606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:18:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F400606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dama.to
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=dama.to
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M4M+XinS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CB9E1F00893;
-	Wed,  2 Dec 2026 15:18:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224701;
-	bh=f6n2XJARP1V33zzCHQVZxUrjkW48fZCQAyWzTtRPS2w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=M4M+XinSNjGPJPMOUr3QnzSkPj8u0uvW8ZOO0UC3OkMvFwwB9rdvULFspUznEuxSH
-	 GOaJ1chxf4ladlmIkuzwBXnjNuaVdCw2DxxJdXiTvcirG1q3Y1/oqLdcKBh7728Ee8
-	 Gflw7VHI8hvxs4IcAqqPw3iDeOAekgcxIfxCrRcrScyBE0VoxnTff3exHc2zAGj0ym
-	 DLTVwvkqcZgkGnxgoMQ8t8/yCV8BMA/vEggPyJdkmsH0JEeb2vu/tFQzDysi0oTsBX
-	 JVLA5lWYiqPSvWy06VzDY0bqBxDRvusuIGDkIevjsw8wzmaiw5pENHhRdtPiy12270
-	 TxcVZs30Lovew==
-Message-ID: <db48abaa-b48f-4e9c-8b88-3b6fd64dd9ab@kernel.org>
-Date: Wed, 2 Dec 2026 16:18:10 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=dama-to.20260707.gappssmtp.com header.i=@dama-to.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=mgOaLqOj
+Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8a052aff9e9so9449420b3a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:18:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dama-to.20260707.gappssmtp.com; s=20260707; t=1796224710; x=1796829510; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Lf8mMnWEm5R1banBpAv5i4++2SMCiIZ02QPZQfoivYg=;
+        b=mgOaLqOjVbE7xSaTu4RuBykCosFY59hL1s+pe7Hv+kQx81ryT2mT8F5pcHOEq1F73p
+         kuML1zhaszXM3wbFMUlEZon9E3HUFdXaQTzvtI6yeHkiZvb2fcq+oimlvIpCLSPuKs4m
+         cylDRGI3G7PC3I1RQ5HInvGMcfJJqeMIk4VYmToGO5EInLI7v0C3qrNp1CzT+hbcO5np
+         7vQzVEzqBKw7lal4y4QIGQRATHNm3MzmU7uLo4F3UO3KN7wYOem4bJ+EcozE7R6/CVu8
+         pNi/aJw8SXx1I61eLqBbhMorm5Y7tkU1Qz/VJP5A4KRiLuOEu4U6bRlCZenGNDdP+CBU
+         GGKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796224710; x=1796829510;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Lf8mMnWEm5R1banBpAv5i4++2SMCiIZ02QPZQfoivYg=;
+        b=rrj5OYx5/HkYUBISc6jCT6wdmFWA77Yz6gP47LxGasMC8if08PMZY0HP2mOY3zsGoC
+         dBoLU4zRG0tptZSV6t9SJ8p2eR7d/4VuPNZzqfOBz/bmE6uj75ScrQCzaGCtk8Lo4iAV
+         yekeJEmcSoC/uyZgQWK6s49yviENmYe6WUV6nTwExiq6JPDOIXzKS14UIfC2IKqo5SGo
+         oPJc+alPCKBiLSKQYG6AdJBKKwskhUVUr3VpNBP2njqL7mWLJM9L3KN9s/vzhhwNL4TF
+         wqAhKoe97KBhYorj5bKogkTSi+CU+GDre5M6pWG4jqd+vdqlj7MxDCaPIQpxxswZFNZx
+         8lcQ==
+X-Forwarded-Encrypted: i=1; AL+hErEJItAJowebtm4VGu7gvHRGbfdJQ4OMw2QtE4d9KKEh3BzF3JsmeNTp6yJ9IMwGn5VU7FnvNfU2jqoEzoc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8QAnPhZ/J9CWwoyM/9ocIeakoSSBqY3Hbq/o10FsbtXOm99VNX
+	6zJykWBm745JnLEDYsLUgViQkdm4XlsSoox4BRNudUcEZFchBSJE/6HtfNYRvYgp3L8=
+X-Gm-Gg: AZFdTZdrS3+IkJ+wvrc5+adkrfxhnCJZ9TCIyFnL+feDGpdVF3bDJKW41LFFHsTuNVO
+	OtqMyInjJLxDHFFom/2T2qycMoUmTibeVcJNnBS9T/YfsURISMjX/sv12hJQeMK6TxpHZTjEtAB
+	5n2Do4htBTwqMD42SVAsw7uyczv9WoOQmu7hiwO4Pela06RyODjev3DPdMHtLryGRWbhSsa9Lia
+	XfEWN24t4IqT01YTmAqUJFHGdEec1yM6FShrM9nkGhxazIw4w7uMEx+lvtlMbzmSqZhT5E3YykS
+	WugyWAjV3fhoNwM32eMYVzcbq79ZC5A7in+dOm9m1XVOueJXr5OUImdP6HMzxeF0Mxn6h6LmyUO
+	F7F9baVJ9wI6hI2Iyqa6HH4+sbCQSpTD/OM65GbpbIe05yirNp77RUqOXh2y14/7nMFNfEVWBN+
+	XLu6YMCbInP/TkkUS+JyO0otXcIktAPFdBZWGi1uB4cbmuBkq4l2pxasOmvz70G08l7M5UhqPgF
+	j5eVmwEJkDpt9ALPfQV6pqpsDR5Wzttv6rTg3+DCdrK6N2T46xfeTB2U/fHIMLcxI8YKpJwcNxG
+	MlZgbcrRKgB6vq+hzmcAKzLxtVeOipNLOBBQvfoYiw==
+X-Received: by 2002:a05:6a00:1c95:b0:89e:a661:ef5e with SMTP id d2e1a72fcca58-8c87d805b41mr40156906b3a.55.1796224710526;
+        Wed, 02 Dec 2026 07:18:30 -0800 (PST)
+Received: from localhost ([2a03:2880:2ff:73::])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c263sm22146751b3a.11.2026.12.02.07.18.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 07:18:29 -0800 (PST)
+Date: Wed, 2 Dec 2026 07:18:28 -0800
+From: Joe Damato <joe@dama.to>
+To: Robin Murphy <robin.murphy@arm.com>
+Cc: "Joerg Roedel (AMD)" <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+	iommu@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/2] iommu/dma: Add helper for coherent devs without
+ swiotlb
+Message-ID: <axA2xIjFB42bhYbD@devvm20253.cco0.facebook.com>
+References: <20261106175745.3362057-1-joe@dama.to>
+ <20261106175745.3362057-2-joe@dama.to>
+ <2ca7331a-68b0-4751-a014-f430782e34ca@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,190 +99,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/3] mm/rmap: split try_to_migrate_hugetlb_one() out of
- try_to_migrate_one()
-To: "Garg, Shivank" <shivankg@amd.com>, "rppt@kernel.org" <rppt@kernel.org>,
- "byungchul@sk.com" <byungchul@sk.com>, "rakie.kim@sk.com"
- <rakie.kim@sk.com>, "vbabka@kernel.org" <vbabka@kernel.org>,
- "harry@kernel.org" <harry@kernel.org>,
- "ying.huang@linux.alibaba.com" <ying.huang@linux.alibaba.com>,
- "riel@surriel.com" <riel@surriel.com>,
- "akpm@linux-foundation.org" <akpm@linux-foundation.org>,
- "matthew.brost@intel.com" <matthew.brost@intel.com>,
- "surenb@google.com" <surenb@google.com>,
- "gourry@gourry.net" <gourry@gourry.net>, "ziy@nvidia.com" <ziy@nvidia.com>,
- "jannh@google.com" <jannh@google.com>,
- "liam@infradead.org" <liam@infradead.org>,
- "joannelkoong@gmail.com" <joannelkoong@gmail.com>,
- "mhocko@suse.com" <mhocko@suse.com>, "ljs@kernel.org" <ljs@kernel.org>,
- "lance.yang@linux.dev" <lance.yang@linux.dev>,
- "joshua.hahnjy@gmail.com" <joshua.hahnjy@gmail.com>,
- "apopple@nvidia.com" <apopple@nvidia.com>
-Cc: "Rao, Bharata Bhasker" <bharata@amd.com>,
- "kinseyho@google.com" <kinseyho@google.com>,
- "dev.jain@arm.com" <dev.jain@arm.com>,
- "linmiaohe@huawei.com" <linmiaohe@huawei.com>,
- "kmanaouil.dev@gmail.com" <kmanaouil.dev@gmail.com>,
- "fvdl@google.com" <fvdl@google.com>,
- "usama.arif@linux.dev" <usama.arif@linux.dev>,
- "weixugc@google.com" <weixugc@google.com>,
- "linux-mm@kvack.org" <linux-mm@kvack.org>,
- "rientjes@google.com" <rientjes@google.com>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261126-migrate-rmap-batch-v3-0-4112998fb472@amd.com>
- <20261126-migrate-rmap-batch-v3-2-4112998fb472@amd.com>
- <d9be1276-f380-4413-a27c-076072d2b2f7@kernel.org>
- <594ab821cc50fa7d54010c2c9f8e447b3d9a23a4.camel@amd.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <594ab821cc50fa7d54010c2c9f8e447b3d9a23a4.camel@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <2ca7331a-68b0-4751-a014-f430782e34ca@arm.com>
 
-On 12/2/26 15:17, Garg, Shivank wrote:
-> On Tue, 2026-12-01 at 12:03 +0100, David Hildenbrand (Arm) wrote:
->> On 11/26/26 10:53, Shivank Garg wrote:
->>> try_to_migrate_one() interleaves hugetlb special handling through the
->>> regular PTE/PMD migration path with folio_test_hugetlb() checks
->>> scattered across the walk. Simplify this by moving hugetlb handling
->>> into its own rmap_one callback, try_to_migrate_hugetlb_one().
->>>
->>> Few minor changes:
->>> - Since hugetlb uses separate counters, update_hiwater_rss() is not
->>> needed for hugetlb path. Also, use huge_pte_dirty instead of pte_dirty
->>> - No PVMW_SYNC flag is needed for hugetlb
->>> - hugetlb folio has single mapping per VMA, so no loop is needed.
->>> - Convert VM_BUG_ON to VM_WARN_ON_ONCE and not use irrelevant WARN check.
->>>
->>> Signed-off-by: Shivank Garg <shivankg@amd.com>
->>> ---
->>>  mm/rmap.c | 251 +++++++++++++++++++++++++++++++++++---------------------------
->>>  1 file changed, 144 insertions(+), 107 deletions(-)
->>>
->>> diff --git a/mm/rmap.c b/mm/rmap.c
->>> index 304581856d67..fe87df06fa06 100644
->>> --- a/mm/rmap.c
->>> +++ b/mm/rmap.c
->>> @@ -2553,6 +2553,138 @@ static pte_t make_migration_pte(struct page *page, pte_t pteval,
->>>  	return swp_pte;
->>>  }
->>>  
->>> +/*
->>> + * Replace the hugetlb page table mapping for folio with migration entries.
->>> + *
->>> + * @arg: enum ttu_flags will be passed to this argument.
->>> + */
->>> +static bool try_to_migrate_hugetlb_one(struct folio *folio,
->>> +		struct vm_area_struct *vma, unsigned long address, void *arg)
->>> +{
->>> +	const unsigned long hsz = huge_page_size(hstate_vma(vma));
->>> +	DEFINE_FOLIO_VMA_WALK(pvmw, folio, vma, address, 0);
->>> +	enum ttu_flags flags = (enum ttu_flags)(long)arg;
->>> +	bool anon_exclusive, writable, ret = true;
->>> +	bool anon = folio_test_anon(folio);
->>> +	struct mm_struct *mm = vma->vm_mm;
->>> +	struct mmu_notifier_range range;
->>> +	unsigned long pfn;
->>> +	struct page *page;
->>> +	pte_t pteval;
->>> +
->>> +	range.end = vma_address_end(&pvmw);
->>> +	mmu_notifier_range_init(&range, MMU_NOTIFY_CLEAR, 0, vma->vm_mm,
->>> +				address, range.end);
->>> +	/* If sharing is possible, start and end will be adjusted accordingly. */
->>> +	adjust_range_if_pmd_sharing_possible(vma, &range.start, &range.end);
->>> +	mmu_notifier_invalidate_range_start(&range);
->>> +
->>> +	/* There is only a single mapping in a VMA. */
->>> +	if (!page_vma_mapped_walk(&pvmw))
->>> +		goto range_end;
->>> +
->>> +	address = pvmw.address;
->>> +	pteval = huge_ptep_get(mm, address, pvmw.pte);
->>> +	if (likely(pte_present(pteval)))
->>> +		pfn = pte_pfn(pteval);
->>> +	else
->>> +		pfn = softleaf_to_pfn(softleaf_from_pte(pteval));
->>
->> Do we have such a case for hugetlb?
->>
->>
->>> +
->>> +	page = folio_page(folio, pfn - folio_pfn(folio));
->>
->> How can we ever not be at the head page.
->>
->>
->> Likely, most of this sould be very similar to what we have in
->> try_to_unmap_poisoned_hugetlb_one().
->>
+On Tue, Dec 01, 2026 at 08:30:38PM +0000, Robin Murphy wrote:
+> On 2026-11-06 5:57 pm, Joe Damato wrote:
+> > Factor out some repeated logic which checks if a device is coherent and
+> > if there is a swiotlb.
+> > 
+> > Replace repeated instances of this logic with a call to the helper
+> > instead.
 > 
-> Agreed. So I can directly use folio_page(folio, 0) or &folio->page.
+> dev_use_swiotlb() itself already contains a frankly confusing number of
+> levels of indirection. I guess I can buy the argument for patch #2, but
+> please just make it the trivial 2-liner that doesn't obfuscate the
+> conditions (and thus correlates even more clearly to those same
+> conditions in the map path) i.e.:
 > 
-> try_to_unmap_poisoned_hugetlb_one() covers both case with this
-> 	VM_WARN_ON_ONCE(!pte_present(pteval));
-> 	VM_WARN_ON_ONCE(pte_pfn(pteval) != folio_pfn(folio));
->>
->> Which raises the question if we can unify some stuff there instead? It's *a lot*
->> of code duplication.
->>
->> Just need to teach try_to_unmap_poisoned_hugetlb_one() to insert migration
->> entries when asked.
->>
->> Sounds reasonable?
-> 
-> yes, makes sense. I'll do this in V4.
-> Thanks for suggestion.
+> @@ -1280,7 +1280,8 @@ void iommu_dma_unmap_phys(struct device *dev, dma_addr_t dma_handle,
+>  {
+>  	phys_addr_t phys;
+> -	if (attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) {
+> +	if ((attrs & (DMA_ATTR_MMIO | DMA_ATTR_REQUIRE_COHERENT)) ||
+> +	    (dev_is_dma_coherent(dev) && !dev_use_swiotlb(dev, size, dir))) {
+>  		__iommu_dma_unmap(dev, dma_handle, size);
+>  		return;
+>  	}
 
-If there are ways to have two functions but have them reuse more code, that
-would also work. But likely there is no easy way to get that done.
-
--- 
-Cheers,
-
-David
+OK, will do. I'll respin this as a single patch. Thanks a lot for the review,
+I appreciate your time!
