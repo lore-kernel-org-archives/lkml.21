@@ -1,86 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796207675;
-	b=1A64fn6HiaE0PRNE6WHyVovNTYnVjQmFVNlSBStl2iG+OxgKj79TK4P6JjPsC/GQ6nvO
-	 EUrBY5N58Z1DoseDiPNJyzLnTwjq/slMsCl8JnzgDTYrDg5wiEJiirXQkTBRxGFyR4a37
-	 +J0x4QGyNlhm8/gLeYKktj0BiRoY2QfoxuV7lEMkjXJXJYqHjWWvzbmPaRVhCv70fEixJ
-	 wgeDaJxmN+uoUR7UVAWWk+ZUyzuDTBxKJOPj65lFkz0hivLFgV/6aMj1A2bojH1eveZYN
-	 d8BGD3Vze0UUGWZdP5R6ebQdT+AHE2359qCfIbZl0V0+GTySAOR+ZoRY+4slCfTAydw==
+	t=1796207676;
+	b=ystUpBc/Y8pLJkl8sbARniKRFH/59nC/VlTnOCeRI/vArzUFeJeZCuL9eGjnLoW2t36g
+	 9kjjT4iGvi8v182NAlN4hrETGGNuAP05aadV2x5xExMVwuCUsCPkOwkSFPFkpdnOvNr+n
+	 8kz5TAVtn/rJebRSOPJIIY8zQR1t6n7BgzgIpwo8w667592pNCprMq0n90SP8paOhBIXE
+	 de2d7wcAvtDNq2QmJT/l2EQH98pQEYCMyErg4KlRkmeo6RKo2zhdWD3fcDeLci1Y8XLr0
+	 rdWkr7mSX9/flw9mxli8WgV4C/0YdOg/XjDQvxacM9BOryV4lc0rORkHhB2DSNOkCYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796207675;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796207676;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/pk8gehlkHYGNqmtL+BBoZD0BVewyLLvaM4lVQ2Rz+g=;
-	b=YvSWPoiY9rB8fF32WX263LKsMaPmltGrAcDHq1znBLwp8/8rgoQPOVPDvwRRfZ7UNIqt
-	 6+eAfySKS/vrjFbJ5j2wMcPoo+dUdxT4BiMGB/iP/d8MxKa+NHpeAOuZJ3SlpqBNZ8FZY
-	 29dUk3egoLt8GDFUzX3btfooM/TI9UdoVlpjU0a3+kne04Wnwsn80B+Ucuzmjp4xc088x
-	 Up3uNgjIfdKkDsI/sKpRIGdZ6GReSVPNQzkWSTk+QuHWsy76jx8CzJMAmor9ta248X1AP
-	 js4KpAPYWhoL885/W8HhoSt3EEjF/XkvHaRzt12rInXT4eu9sFcD4OEn9Plk5FZlXUg==
+	bh=pvPKZpmr6FiYfCSmRPHGBufOCxyy4Z5hlRt1H2tz5b4=;
+	b=nDnUVH38AFZmxQWagxdlMxgnH3jFHly+iG8wEdH8Xy6HOnjYdd81iRmpvP8VfqW296Hv
+	 3vkiemeJ7n7agB5pfVG6/Q8+Pg8Dm0ujqH1Cjbe0dIZbmc1kDsUJv4yOTZBGCvcSgNaCZ
+	 cG0MDTnVaPxH9FSkRdgADOEgzy4nqgtAsZvKaEMy715gejdJoo0Y12QPb3FqcdWlhA8wT
+	 UcZZXE2peNWmSG6SZH7CDxfOnGpSvqa3SjBmYpOWKytotd12Ma/ZWAphDesQJsSD6Vdqx
+	 24FdnV6w8EB26vQ6cdObtCRWRm9Pk/szJRfe5qhI9sMWH9LqCFKHx6OeCRv7APjLrCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aheymans.xyz;
 	spf=pass smtp.mailfrom=aheymans.xyz;
-	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="kx/yM5uP";
-	arc=none smtp.remote-ip=209.85.221.41
-Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	dkim=pass header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=frQ6rybJ;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6FC4606A336
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:34:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6FC4606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61CA4606A691
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:34:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 61CA4606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aheymans.xyz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=kx/yM5uP
-Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a9be758734so8200891f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:34:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=aheymans-xyz.20260707.gappssmtp.com header.i=@aheymans-xyz.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=frQ6rybJ
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bb702a7548so117820015e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:34:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207673; x=1796812473; darn=vger.kernel.org;
+        d=aheymans-xyz.20260707.gappssmtp.com; s=20260707; t=1796207674; x=1796812474; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/pk8gehlkHYGNqmtL+BBoZD0BVewyLLvaM4lVQ2Rz+g=;
-        b=kx/yM5uPMuYwU7y6+noji2gigOZBcaLMKOIAPRAlybdHx3f8aRm5NRQ4ZXme5O6+ok
-         IqPetv1RYAz8LduRg6CWDDYkv/0Ci64UwGV0rs/6rsquhjLROdMt3FhxLd5Ia7QBKrXc
-         3BKPw7Xr/AVhRjgPRnftiguUxbvEVShlY9lCKXLkSRH79KWN0qY+uGMWXowgUYyk8ph9
-         CKJn1SxYEf+HZSm2HdLUOrpmchIVrfVHbfC5itnZnj8EN+sY3IncSDyVRJiV3hKotwDO
-         i4nvNFS5ATNu90BNdojNSRaa41ozNZwdP5zjHNxSjkTKAYzhn1MaNiGpM7SXm/CLbFCE
-         1G4Q==
+        bh=pvPKZpmr6FiYfCSmRPHGBufOCxyy4Z5hlRt1H2tz5b4=;
+        b=frQ6rybJMPHDoaay0CTL3Fcysi7l9J/chTddTAWpwHG6my/uc1p6Q0YVsyafGKMJl7
+         mfVa6IJiH81bnD6f/06UmtatIBx+WhgK0BOR7rNk6L9XJFW8/AUlVRMc6WKj8PuhGXxF
+         dtL0po+mWHj6m+XxNYK1x6zbN7iZJxm6+/9z0FzHzjzx+glHHorNQfed0sHDVoHBGb9n
+         X/GHNW8LPqjEmFn+DvgJzS+BlDdmrasWVlmES+l2T94Dalsdcp4w54ZHtgCbb16wIJwt
+         9MHRH3fJgkt75rHejWZ70NNlOdarTGDbOSdHPHvx4LdMj/a36zocZQWlcNqZxCftO5SN
+         XLww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796207673; x=1796812473;
+        d=1e100.net; s=20260707; t=1796207674; x=1796812474;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/pk8gehlkHYGNqmtL+BBoZD0BVewyLLvaM4lVQ2Rz+g=;
-        b=sjajB58ok56r6u/YgeYrFqmv9ByHALTq+qsVFuQJoLPHNwu4KZWGX8NPhBUjMfD6j3
-         pHK6BxmPBt8903wfwtU9a0zdXKN2iZ+aTxRODvPCoZgC0Ws6MN3wZFJNJ/hJBXof9UIq
-         uuisXoKsg7BaecHWfDFBN2qxHCZsmMvj0veQikjcqPHPjBreBoXmrwkmpZHBE3OIytTr
-         MA5K2MkXoZcEk9bU1AJELqJxztHScUq61UZkb9TcYs9aSRYpZK0ZNTNUlJGQTGfcFBI8
-         OSaU0PEEkVjVX5vCq3y1nVJE3vfSiyEuWJPJqP5k9icqmLOYBAhyNYInRYCYV9Nn43PM
-         fUug==
-X-Forwarded-Encrypted: i=1; AL+hErGqleJlpeqm2hAQdOsTu0nOOZbctNfrKDr25rIV7Mrj37bZpChbgeUTJIYA8v2bEr4yCJmPlnW5nmqEf/Q=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/IleBlKTUy+CNkWCDintzY5jztc+rP/oldaYaO+Ka8wB+mrarH
-	RQdfwPXXbFf9MJQUwQzxx7nqcnyvHEFlRren1DC1XIl3E4G/SpUJ1EHMytpa+DMWer+VliGxUup
-	r1GmbSeI=
-X-Gm-Gg: AZFdTZd9DL9IN11+zFhL9z+NqxxyoDWOG9BMXUWDHzj8QRHZhWA3rEAZtTHOZtjF1mr
-	xjayVGEYSTnvEGgZUIf/tR2kuJ1ukdGk8wlO6Meq5LhHOCLjH8JlPE4qZgL2SsWfnsCEa2Dl8mr
-	KlgCP47BXpC3lSr9PvOjYpljjVm6vamLfi+nMhoOhKYBj7SDqXnEQSWPQZ/yzs2ABYd5V78jrYW
-	UG3vsG5OjFfZlRA7LHjqwUQZa6mPlUHHSWZNY43bs9FfAsiNAMkHYmtvLCy2WtbuZL8Xc4swmOR
-	zOov1l+UASLfyKcnSfx8NT6SS1JBGRA89LNTDk6p/92fpn6fzmefUHpc+fLs5Et9ZcdNqBZBeul
-	WlsMbVoPkyRRN5yT8BbPma7UB58y6ZqPy+vl9taAyIxu1BgFHSJTXuKM5EQaxxxXUK9jvPJWU8o
-	gqOGBa9hIdqZeemsJAwkYgbqe2U/7g2Rha6mtjXOA5Fs+wW8hFO26/NCprPRxS8WIEifaab+Di1
-	NzEhsaB4EYrifwzDC3DsxUIPo4uIz0ebTf4usrmliCsqMp0APEh7li3/bTlz9SJkgYoOSLPMxCE
-	zvDrsyLAPE1RRqHNnMrQMcqFxZaEMMM+dN9Dz/AysDROPyBgBVAUvNGTqT7Z3y2vkdTLaKZfWgJ
-	Srnar9MyCA4AYX70oR4wkXNFd1uSj/k2Ps2KCMBLndUUOBg9AXg5YTY26cWrK1lbL1WufnD1BcF
-	bi0Q6vHGsKRQ1398IyvSPB/Vq+CJQO8jQn3nVqqFmTRFRbTjE0p/InysTOgQfj9Z9sTA==
-X-Received: by 2002:adf:e010:0:20b0:4a8:647c:f965 with SMTP id ffacd0b85a97d-4abb348dae1mr57635288f8f.41.1796207673006;
+        bh=pvPKZpmr6FiYfCSmRPHGBufOCxyy4Z5hlRt1H2tz5b4=;
+        b=zW/Ip9ZiBvC/8aogZ6Nhh2Ry/3rWcXyDRSe9tnEvt2c4oyTLcGNWhKc0l8uzhVlpEi
+         9jI3nP7khe2/5uH1jSs/qLL/UfU3SSwgMTeAfDgI3UQp0a8D8u20Qfd6Ah9wRqy3RFOM
+         Nzzm38Ndmb8ew21NC1NfJ1Fy2Gk4x/J/l/BBSxSQcCRlxtj+s0DspOpOiGbJ7O/SQd68
+         qFH1lYCqCgywISDTLZeK1YUYTe5X2XvHi+RqoffGNKdOE7wZtgHoiU32vizC5+5+lgJn
+         QZOMX+/3frOCunH0IXSZalNXpPpfIXr1zdjiQpJ06kBBrTndUCYagOh2VgFrh6MDsHVV
+         9jxA==
+X-Forwarded-Encrypted: i=1; AL+hErFFx0eRpK49UvYMxyUYx2faT1GRADcYCw8rEVSotDUDUbEYja4aPVOdjskW4MGBwHmQ2ICTXQmfCYE2kmo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/AWev/umTHuA5vCLIp3xzDSjsQKxTQojmu+dVGGgLgGgUOSWzB
+	QFPRXoG0pW+SR4unHyQ8bfugtpRo0G6zfO8vDRhkspi1Q+xkLq07tH+MjmF3/7cnXiY=
+X-Gm-Gg: AZFdTZdh5YWiPWrzb1Vfvv3K3W5MY5psZ2PAc5cyEun9WYvbXmqkmuXilA7qzlO7L99
+	DVpAHR0tQa5PkLCPb6l8omoZOHSSk7o2QSuUVauONRHTLJuAZWGGhXXlW6pSOm/Ap1mKulFvQjv
+	wHpvIpkmnkh8Z7UGM6CW+sMCRbufoJKeFC51Pjk3IrJ90BxkelSo+PFY43SVaa6KGdWShmx5jOd
+	+5gn2zfCHUe90Vy+erzVYHWStFCuSunFAJ4OuJmrBnBPTGUtWRY211JhI4hoK2J4Xlg6rf6eSfw
+	SHCZGnkUrZEJ9jihR/czMMuRsmBC6A20cLENKNrnOMgpfNKsWXqADikdzAz1WuE4ydiNS7/s/7u
+	lXft+wtlfEury4lT/wetAAV58Pcoy2FQvzcFInur8aGrgoEHH4WnDkJ3puxt3XY7JsqJD3GAlCs
+	5tQjDWr7zcHRcqvFU1PGJw9V+dMDlvPiLQ4j30FrYwOl5puARtCEPp9JqyNJlTCSc9EIEYS5oJI
+	d2jeycMY3W5YOq4Y4ygxfxBPvU2TKgyuIEK19OV6Ku4H37IT3jZISsqMWNOG8rFAwuIRckRngvU
+	jlSE8yoJiUBFpYyCAwxrXu2Iu8PkfKkGWHdq/vCGssVqz3vhhx9vomUAw43BFgNpwjDlJotTuRB
+	dzLAiOV9uE8ZJk1rnP+amfIGYs/duSi8BleS8Y6ufnq06NWlK8tdY4VmqHcaC488FWvUTv+kj+d
+	1ZLs+GoL2tMwm4asU6SEqFx99oBVvRiR+Gg7HLC9o0PJy0CQN7ClaseusEv/lEXqSCIg==
+X-Received: by 2002:a05:600c:6290:b0:4a3:59c9:a743 with SMTP id 5b1f17b1804b1-4bb8882a21amr738466395e9.27.1796207673688;
         Wed, 02 Dec 2026 02:34:33 -0800 (PST)
 Received: from localhost (2a02-1810-b422-d400-cd2f-cdf9-6b2a-3429.ip6.access.telenet.be. [2a02:1810:b422:d400:cd2f:cdf9:6b2a:3429])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c61f558sm78474793f8f.58.2026.12.02.02.34.32
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm73265733f8f.56.2026.12.02.02.34.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:34:32 -0800 (PST)
+        Wed, 02 Dec 2026 02:34:33 -0800 (PST)
 From: Arthur Heymans <arthur@aheymans.xyz>
 To: linux-wireless@vger.kernel.org,
 	Johannes Berg <johannes@sipsolutions.net>
@@ -94,9 +93,9 @@ Cc: Rob Herring <robh@kernel.org>,
 	Pablo Mazzini <pmazzini@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	Arthur Heymans <arthur@aheymans.xyz>
-Subject: [PATCH wireless-next v3 01/12] wifi: cw1200: avoid removing the debugfs directory twice
-Date: Wed,  2 Dec 2026 11:34:20 +0100
-Message-ID: <20261202103431.3727508-2-arthur@aheymans.xyz>
+Subject: [PATCH wireless-next v3 02/12] wifi: cw1200: check SDD element lengths before reading them
+Date: Wed,  2 Dec 2026 11:34:21 +0100
+Message-ID: <20261202103431.3727508-3-arthur@aheymans.xyz>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202103431.3727508-1-arthur@aheymans.xyz>
 References: <20261202103431.3727508-1-arthur@aheymans.xyz>
@@ -111,72 +110,83 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Unregistering the wiphy removes its cw1200 debugfs directory. On SDIO
-unbind, cw1200_debug_release() then tries to remove the stale dentry.
-Leave directory removal to the wiphy and free the counters as before.
+SDD elements have byte alignment. Read the PTA and reference clock
+fields with get_unaligned_le16() and reject short elements instead of
+using incomplete board configuration data.
 
-Fixes: fa8eeae10257 ("cw1200: Remove "ITP" debug subsystem.")
+Fixes: a910e4a94f69 ("cw1200: add driver for the ST-E CW1100 & CW1200 WLAN chipsets")
 Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
 ---
- drivers/net/wireless/st/cw1200/debug.c | 19 ++++++++-----------
- drivers/net/wireless/st/cw1200/debug.h |  1 -
- 2 files changed, 8 insertions(+), 12 deletions(-)
+ drivers/net/wireless/st/cw1200/sta.c | 26 +++++++++++++++++++-------
+ 1 file changed, 19 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/net/wireless/st/cw1200/debug.c b/drivers/net/wireless/st/cw1200/debug.c
-index 7dad6d3ba239..6b8b6ca35103 100644
---- a/drivers/net/wireless/st/cw1200/debug.c
-+++ b/drivers/net/wireless/st/cw1200/debug.c
-@@ -359,19 +359,20 @@ static const struct file_operations fops_wsm_dumps = {
+diff --git a/drivers/net/wireless/st/cw1200/sta.c b/drivers/net/wireless/st/cw1200/sta.c
+index 5d8eaa700779..db9f0c4a07aa 100644
+--- a/drivers/net/wireless/st/cw1200/sta.c
++++ b/drivers/net/wireless/st/cw1200/sta.c
+@@ -11,6 +11,7 @@
+ #include <linux/firmware.h>
+ #include <linux/module.h>
+ #include <linux/etherdevice.h>
++#include <linux/unaligned.h>
  
- int cw1200_debug_init(struct cw1200_common *priv)
- {
-+	struct dentry *dir;
- 	int ret = -ENOMEM;
- 	struct cw1200_debug_priv *d = kzalloc_obj(struct cw1200_debug_priv);
- 	priv->debug = d;
- 	if (!d)
- 		return ret;
+ #include "cw1200.h"
+ #include "sta.h"
+@@ -1072,28 +1073,34 @@ static int cw1200_parse_sdd_file(struct cw1200_common *priv)
+ 	while (p + 2 <= priv->sdd->data + priv->sdd->size) {
+ 		if (p + p[1] + 2 > priv->sdd->data + priv->sdd->size) {
+ 			pr_warn("Malformed sdd structure\n");
+-			return -1;
++			return -EINVAL;
+ 		}
+ 		switch (p[0]) {
+ 		case SDD_PTA_CFG_ELT_ID: {
+ 			u16 v;
++
+ 			if (p[1] < 4) {
+ 				pr_warn("SDD_PTA_CFG_ELT_ID malformed\n");
+-				ret = -1;
+-				break;
++				return -EINVAL;
+ 			}
+-			v = le16_to_cpu(*((__le16 *)(p + 2)));
++			v = get_unaligned_le16(p + 2);
+ 			if (!v)  /* non-zero means this is enabled */
+ 				break;
  
--	d->debugfs_phy = debugfs_create_dir("cw1200",
--					    priv->hw->wiphy->debugfsdir);
--	debugfs_create_file("status", 0400, d->debugfs_phy, priv,
-+	/* wiphy_unregister() removes the whole subtree. */
-+	dir = debugfs_create_dir("cw1200", priv->hw->wiphy->debugfsdir);
-+	debugfs_create_file("status", 0400, dir, priv,
- 			    &cw1200_status_fops);
--	debugfs_create_file("counters", 0400, d->debugfs_phy, priv,
-+	debugfs_create_file("counters", 0400, dir, priv,
- 			    &cw1200_counters_fops);
--	debugfs_create_file("wsm_dumps", 0200, d->debugfs_phy, priv,
-+	debugfs_create_file("wsm_dumps", 0200, dir, priv,
- 			    &fops_wsm_dumps);
+-			v = le16_to_cpu(*((__le16 *)(p + 4)));
++			v = get_unaligned_le16(p + 4);
+ 			priv->conf_listen_interval = (v >> 7) & 0x1F;
+ 			pr_debug("PTA found; Listen Interval %d\n",
+ 				 priv->conf_listen_interval);
+ 			break;
+ 		}
+ 		case SDD_REFERENCE_FREQUENCY_ELT_ID: {
+-			u16 clk = le16_to_cpu(*((__le16 *)(p + 2)));
++			u16 clk;
++
++			if (p[1] < sizeof(clk)) {
++				pr_warn("SDD reference frequency malformed\n");
++				return -EINVAL;
++			}
++			clk = get_unaligned_le16(p + 2);
+ 			if (clk != priv->hw_refclk)
+ 				pr_warn("SDD file doesn't match configured refclk (%d vs %d)\n",
+ 					clk, priv->hw_refclk);
+@@ -1147,7 +1154,12 @@ int cw1200_setup_mac(struct cw1200_common *priv)
+ 			pr_err("Can't load sdd file %s.\n", priv->sdd_path);
+ 			return ret;
+ 		}
+-		cw1200_parse_sdd_file(priv);
++		ret = cw1200_parse_sdd_file(priv);
++		if (ret) {
++			release_firmware(priv->sdd);
++			priv->sdd = NULL;
++			return ret;
++		}
+ 	}
  
- 	return 0;
-@@ -379,10 +380,6 @@ int cw1200_debug_init(struct cw1200_common *priv)
- 
- void cw1200_debug_release(struct cw1200_common *priv)
- {
--	struct cw1200_debug_priv *d = priv->debug;
--	if (d) {
--		debugfs_remove_recursive(d->debugfs_phy);
--		priv->debug = NULL;
--		kfree(d);
--	}
-+	kfree(priv->debug);
-+	priv->debug = NULL;
- }
-diff --git a/drivers/net/wireless/st/cw1200/debug.h b/drivers/net/wireless/st/cw1200/debug.h
-index 80bc1567533a..339a375b4c18 100644
---- a/drivers/net/wireless/st/cw1200/debug.h
-+++ b/drivers/net/wireless/st/cw1200/debug.h
-@@ -10,7 +10,6 @@
- #define CW1200_DEBUG_H_INCLUDED
- 
- struct cw1200_debug_priv {
--	struct dentry *debugfs_phy;
- 	int tx;
- 	int tx_agg;
- 	int rx;
+ 	cfg.dpdData = priv->sdd->data;
 -- 
 2.56.1
 
