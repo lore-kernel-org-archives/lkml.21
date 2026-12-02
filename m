@@ -1,57 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796178001;
-	b=0D8+wJ2E2C80IUvoK+c+fmHkAdd/DcoDHaVXBFbi8ioX9naWNlv6am3Jqz1Rm4yR0WJk
-	 tbXFuCVyMbBQRRAooUbSBnf8pXg7LQVB8cvOe5ZKBlvqMAuqK86mRAaJE40lPdv/qhD/A
-	 NT1A5W553+H2z5tvJujYen5H1OlwcHcKj8yT0cRmPaqmB9SXgn0jzSf6gtr7WuIF5KWAh
-	 d/cV3Bib41efSl+L8WDmeXW8Qv11RLVr/poeFHXRYWkIGM76RzX2L20Uo2Z0iB14GzW63
-	 MbUxBLQrfa2Yjfl9SONIbZ/om5f6KHAWSd1g5Ujvp7UrZRpx28WsMTiYwZKri03yt4g==
+	t=1796178028;
+	b=iUCIRfnLfkKBkS5bcWQ+0/k+ktqKm7ybZLeIKI1FNChH7JYmqLrQFDI2Hidz77IlyLiT
+	 Mc+4hZI/AxRL3HrfBdPVaQ/ortJnDwB/9ttFNCdY+ZJKo0ncZ16MdPhQkJgub4qLDMiCL
+	 rW9nUljxIe6hKWBjVP0xnPSqe+4BuEvvoIRgH9WJiJnpnuFuWEO0px6Qv/jTDpow01Vjs
+	 gLJV4zdl8dUEPHRYRhzgXVpTIu+qzGYoO8vq5xDvc4yVJZ034nmu4GhCI9gxuN6uP8v0S
+	 zc7rzQqBnFGGmGPAk5oHOG9hcA2RtfeNPoyIZ9C+bEVpJ1ClxGOxRVEERzNhzsG3lEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796178001;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wwt9TYMvre0iTiGTi1qxkHS7JnLkBzBG5YdwoLHipnk=;
-	b=w+2YQGJkRFYshDOLTq9xJJyjMTOkS9xOF3kaiuAt5yeqHNTx7bi/dyMqoEJDay8R0V7z
-	 1hJ7adPBSWPXZ4QklAwBMAs+i4Djs/bGGXM2GIv6G1Z9wkDXgdDY1eTSpjozrE0/B7k9L
-	 CulXcS/JMm+YZj71U3HpkPMS3jc+JT4IlCLCvA/TEHIFalhL4+SGbuf3S3lk4oJYFXH6f
-	 uhpeXs2PTUiDUgC34iLRx3XhyCNzcVA87w0r6SD1PK35SP6aCWrTMr2oPyNHeSGn1ulBK
-	 ZxIA5pB+jE9ATphLwp5X51iFoxF7FgkVi2T9r/TOD3F7cfGYlLgkuduTWHNFgaITknQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796178028;
+	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=jw+MrZsI04UhCut1Lcy9TfgOtgk6vMk75DWUITxs4CM=;
+	b=WcKqdXZ5rpXmH8YD2zVRF3NQO4o+ZNxhgy5Y3TWpbDOCKQ1x1uKWVtaNixk9NbFboyft
+	 8lYkHYeMGp7ZlVifpA1Q1Kuj3kfKBwlMHunir9l8mu30EFwGNjZN9k4adZBaZg9MgZi8k
+	 iNoR/wos+v/aQExd+wAR0Y1cbjPI71vN7Y5fWKp9hreCLtRGtUoImBro8fXV4CltlrW50
+	 jgY+T10DNDmm20tZ0AYASf3ENzmsh74M9365Cq9ZxOJlG+QHTmfOiWrmVFGDfqsl/n/xf
+	 11sjGfZ/K29S/BvHA2sf1jFyKdIAcvKw/wv9yrUbQqFcETK2igPWt/u5xrp9bw4+wGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRsoba3v;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mlqbfeT0;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D9E606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:20:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D139606A32A;
+	Wed,  2 Dec 2026 02:20:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D139606A32A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QRsoba3v
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A13641F00893;
-	Wed,  2 Dec 2026 02:20:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796178001;
-	bh=wwt9TYMvre0iTiGTi1qxkHS7JnLkBzBG5YdwoLHipnk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QRsoba3vqTKokt6SjuRUdjI0TeNP+Wyn2wapJsgB2sZv3z740KmzsfKdB8Vk4JzBh
-	 578MmHOQxMlZNlA9F0WQxwwbtv+k89VXrJoiPFuhA713fY/Lq94Cnoc9Pi0jiM1JSn
-	 +CU03z6IRooYSbsyrnnNo0M4BBDIsitqHCDUvg6FD/iq4FmRT2qejQEkFi75/TQ3bg
-	 ZT2/NerlY6R1J6GyVZfjVcbz3UBTvm9ZiukXIhgFPK47VU4IYjHi1kk5ZBdZXaMUJ4
-	 DJngTyW0eGgcWSGbgbQuI+fgWK0jI0wbGhj4Ae7TR2EDlHf5cwnD1OSs3axMKYCEKM
-	 w7n+FWJ0RkaeA==
-Date: Wed, 2 Dec 2026 02:19:58 +0000
-From: Harry Yoo <harry@kernel.org>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Jialin Wang <wjl.linux@gmail.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Michal Hocko <mhocko@suse.com>, Brendan Jackman <brendan.jackman@linux.dev>, 
-	Zi Yan <ziy@nvidia.com>, Khalid Aziz <khalid@kernel.org>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, kas@kernel.org
-Subject: Re: [PATCH] mm: compaction: skip DMA-pinned folios during isolation
-Message-ID: <aw91lU_1m__NsxVN@thinkstation>
-References: <20261201154606.548937-1-wjl.linux@gmail.com>
- <5cda167e-4e2b-4267-b6df-a85242684de7@kernel.org>
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=mlqbfeT0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796178020;
+	bh=VA0rwkfjSh33P+agF41CZoRoNRegKroGX+B+IDlTDzs=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=mlqbfeT09/uEXr6Hn70k5+ei79max4JZdvnq15zCtoBnYYkTTEIwVQMXd/9xBJsEZ
+	 SmFtbvDQDaBL6eLFe8H+7KLqQiYLsOALpGo5Xjb0sLDx7Yn3ZrbakLHD6mOV274b8K
+	 WnJwc6qwrSV51CMb8RJUx79Ftm8GPYjlGB2OpNICMMAsN3OhPFlfZD6nfJqiyptnHF
+	 EQYrGqYyOBImCMltG2Ao8snGfHqA1X3z77O9O+auNJN3wuVWlET//eTVaUaGrGVUUR
+	 9GFpchxxtBHESEmRbe6fTv612uNHzx4VCW2ycX4zBwD0PeRP6Z39yi3B70uTjXrkGt
+	 6uBj1XaLTff/w==
+Received: from localhost (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 4B23E17E0FD3;
+	Wed, 02 Dec 2026 03:20:20 +0100 (CET)
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+Date: Wed, 02 Dec 2026 04:19:57 +0200
+Subject: [PATCH v2 03/25] drm/display: hdmi-state-helper: Drop
+ drm_atomic_helper_connector_hdmi_force()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,73 +63,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <5cda167e-4e2b-4267-b6df-a85242684de7@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-drm-conn-hdmi-cleanup-v2-3-ba7d32550ea4@collabora.com>
+References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
+In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
+To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ Sam Ravnborg <sam@ravnborg.org>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org, 
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+X-Mailer: b4 0.15.2
 
-On Tue, Dec 01, 2026 at 06:48:01PM +0100, David Hildenbrand (Arm) wrote:
-> On 12/1/26 16:46, Jialin Wang wrote:
-> > Migration fails while a folio is pinned, so isolating it during compaction
-> > wastes CPU. Currently, isolate_migratepages_block() only checks for extra
-> > references when folio_mapping() is NULL (anonymous folios not in the
-> > swapcache). Folios with a mapping are not checked, including:
-> > 
-> > - shmem folios allocated by cudaHostAlloc() via
-> >   mmap(MAP_SHARED | MAP_ANONYMOUS) and pinned by the NVIDIA driver
-> >   with FOLL_PIN | FOLL_LONGTERM;
-> > - shmem/memfd folios pinned by VFIO with FOLL_PIN | FOLL_LONGTERM [1];
-> > - other folios that can be long-term DMA-pinned, such as swapcache
-> >   folios, ramfs folios, and file-backed folios pinned read-only
-> >   (without FOLL_WRITE).
-> > 
-> > During direct compaction and kcompactd runs, compaction repeatedly
-> > isolates these pinned folios, unmaps them via rmap, flushes TLBs, fails
-> > migration, and restores the mappings. On GPU hosts with lots of pinned
-> > memory and heavy high-order allocations, this makes direct compaction
-> > very slow and keeps kcompactd at 100% CPU for long periods.
-> > 
-> > Skip these folios early in isolate_migratepages_block(). To avoid
-> > hurting other workloads:
-> > 
-> > - Do not change cc->alloc_contig (such as CMA and virtio-mem).
-> > - Only target FOLL_PIN, not every extra reference (such as FOLL_GET or
-> >   short-lived pagecache references). Checking for any extra refcount
-> >   could skip normal pagecache folios during read(), or folios with extra
-> >   references that can still migrate (such as AIO ring folios).
-> > - Add a helper folio_likely_dma_pinned() instead of calling
-> >   folio_maybe_dma_pinned() directly. For folios without _pincount, it
-> >   uses folio_expected_ref_count() so a folio mapped many times (around
-> >   GUP_PIN_COUNTING_BIAS, i.e., 1024) is not always treated as pinned.
-> > - Check folio_is_longterm_pinnable() so we do not skip folios in areas
-> >   where long-term pinning is not allowed (such as ZONE_MOVABLE and
-> >   MIGRATE_CMA). Any pin there must be short-term.
-> > 
-> > Also move the !folio_test_lru() check right after
-> > folio_get_nontail_page(). It makes sure folio_mapping(),
-> > folio_likely_dma_pinned() (which may call folio_expected_ref_count()),
-> > and the anonymous refcount check only run on LRU folios. If a page is
-> > freed and reused as a non-LRU or typed page, we will not inspect its
-> > non-LRU fields or risk hitting folio_expected_ref_count()'s
-> > WARN_ON_ONCE().
-> > 
-> > Benchmark results (8GB VM, 4 vCPUs, 5120MB of 4KB shmem pages pinned with
-> > FOLL_PIN | FOLL_LONGTERM, 50 x 2MB GFP_TRANSHUGE allocations per trial,
-> > with fragments memory, mean over 3 trials) [2]:
->
-> But what about short-term pins that are long gone until you actually try migrating?
+With all callers converted to the .force_ctx() connector helper, this
+function has no users left.  Remove it.
 
-Forcing all long-term pins to migrate pages to an unmovable
-pageblock would probably help here?
+Reviewed-by: Maxime Ripard <mripard@kernel.org>
+Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+---
+ drivers/gpu/drm/display/drm_hdmi_state_helper.c | 15 ---------------
+ include/drm/display/drm_hdmi_state_helper.h     |  1 -
+ 2 files changed, 16 deletions(-)
 
-Movable allocations won't try to isolate nonmovable pageblocks until
-we're really desperate.
-
-Separately from this issue, long-term pins shouldn't really cause
-trouble for compaction even outside ZONE_MOVABLE :)
-
-(The idea is originally from an independent off-list discussion with
- Kiryl a while ago)
+diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+index 66ae678fc078..c50cedc7fa65 100644
+--- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
++++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+@@ -1440,21 +1440,6 @@ int drm_atomic_helper_connector_hdmi_hotplug(struct drm_connector *connector,
+ }
+ EXPORT_SYMBOL(drm_atomic_helper_connector_hdmi_hotplug);
+ 
+-/**
+- * drm_atomic_helper_connector_hdmi_force - HDMI Connector implementation of the force callback
+- * @connector: A pointer to the HDMI connector
+- *
+- * This function implements the .force() callback for the HDMI connectors. It
+- * can either be used directly as the callback or should be called from within
+- * the .force() callback implementation to maintain the HDMI-specific
+- * connector's data.
+- */
+-void drm_atomic_helper_connector_hdmi_force(struct drm_connector *connector)
+-{
+-	drm_atomic_helper_connector_hdmi_update(connector, NULL, connector->status);
+-}
+-EXPORT_SYMBOL(drm_atomic_helper_connector_hdmi_force);
+-
+ /**
+  * drm_atomic_helper_connector_hdmi_force_ctx - HDMI Connector implementation
+  * of the force_ctx callback
+diff --git a/include/drm/display/drm_hdmi_state_helper.h b/include/drm/display/drm_hdmi_state_helper.h
+index 21e5a9215319..ddbfb5b80fa8 100644
+--- a/include/drm/display/drm_hdmi_state_helper.h
++++ b/include/drm/display/drm_hdmi_state_helper.h
+@@ -27,7 +27,6 @@ int drm_atomic_helper_connector_hdmi_update_infoframes(struct drm_connector *con
+ int drm_atomic_helper_connector_hdmi_hotplug(struct drm_connector *connector,
+ 					     struct drm_modeset_acquire_ctx *ctx,
+ 					     enum drm_connector_status status);
+-void drm_atomic_helper_connector_hdmi_force(struct drm_connector *connector);
+ int drm_atomic_helper_connector_hdmi_force_ctx(struct drm_connector *connector,
+ 					       struct drm_modeset_acquire_ctx *ctx);
+ 
 
 -- 
-Cheers,
-Harry / Hyeonggon
+2.56.0
+
