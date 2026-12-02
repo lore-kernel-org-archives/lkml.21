@@ -1,60 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796222189;
-	b=WNTAIK82d6flp3YnFnV0XB+xdndbaROAPWnqMG1qH76Lbx5n+cjd4+MOoGdTeX3baf7I
-	 cA37L0wNFAZlxJno1nLdJLWgx1kNrHfado/+9Hms3DuzaSWLXk2oAXDG+5vFlypWrrwNn
-	 qlu+Xub9/RaXcoiRnVOpX3iDECSUAyoQ4jSChMNoBmavpc4R9pF1m5J5Z9abpibtRn7Gy
-	 +G2lmTTFleO+ChD7FaCMDmJVC3u9cECotlMvqn+S9YX/aoJrU1gHJfP4yI6DWw98NKSvA
-	 b1ciRu1SsMpd2HcEvqT2i4rxTuNbd96Fe8mtYKu8/T+RTCS5kjFdSpvin4qpqmlWFHQ==
+	t=1796222211;
+	b=ANvETNHlL1lss0sNnjycRUvF7HwaVGWqh7QD+3s9Ypb9h8na8vic8krVojHdKeU0JLFB
+	 IkWaxy25aQdO1Ls4rk6v0zi4ZoGjUS0SbYKEDznooU+NBFSXzkLgO8TWqQT7dVTHcjb3B
+	 TMeWCxKSUTIfK7KikgaXAuu7C4kwFq9XIRYt1hH+TEgbq9riOlNZtCyD7x0+WKZzxRL+H
+	 v9RUladgLvJ1gc/l5bJ+2KT9fXAzTBlQKFJR+AzMEMT7exSEWvTfXjVpyeROVMnWzGMVB
+	 TuiBsU4yzLtkxe3SUnUwMhNRg86XEXbk6LkMdvW2g0TSVSpurf0tCnnJIxKbXkuSGGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796222189;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=xoviq5u4X7e898J4mRBSi5uajZFQWGDUJ0SGbzTtLYc=;
-	b=bOX/w02l/jf3/j4WKB14DbtzPV83hsz8XyXzU+RbJzUBIc8aQ7+Dd7i+3r4Jo3H57BkB
-	 EOISBKg2pBSgpNlnv4famFDE05Hz8S6JLCMN2M8ZeGM5NLhJjvjkiNtmaN8T+UgxFhiyl
-	 2F1PFK2YJd85rdsz8yD7hN/swb1kpQwid2atKK3dvA0Y5hK2wm6lx8R0aYtULBgFs1e6V
-	 g3kB9dx2HfWU0yX6VpEHKNDIxKFSEm7ZpUFwc54ezcKM+rCAh/n8Z5AQz8Te63rgxuLeB
-	 W9Gpgtn93AgIHb87teHKlogH5UO2UgIFn3OxRnPVy6qAp+bc14QYKade7iYnl+NOTRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796222211;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=y5zbOfP1WkuyfEpX2k9qxE0g0L7m6TCEehGYn8hjuD8=;
+	b=txOGobk5MxYvxfEo5VO5DNOGNJ4ay3CnZZSkyfQuHWOJbL73eHs48JQCjg5K/kg1XmT2
+	 /BKi0Rqj2n4elsCcqZokEP+8ZLyXlJJYaaAXuQPKMsP2bslQUa2TR1Fs26L8ldKxgD6JP
+	 jS9vuzY1aEx73s4rteLqxQjHK79UxOvFCqkmz7EhJr1x9M3YVJQARAKgu1N0QhQWqY4V9
+	 g+LYM2qQnk+Mk9CAzk7Y+KoXpOlfaou3ZX87XDNmRMht6cjLWeFV+V76W21hZXZFOYi7Q
+	 7j1B8a28Q95RJMPqP4RltPw/vuRp5fEuHOYQVjjwoGjPtCjsr6eXfnd01XMoU+X8JCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ9BOt9I;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q+97rbP5;
+	arc=none smtp.remote-ip=95.215.58.200
+Received: from mta1.migadu.com (out-200.mta1.migadu.com [95.215.58.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBF6B606A32A;
-	Wed,  2 Dec 2026 14:36:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A7A0606A325
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:36:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A7A0606A325
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oQ9BOt9I
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 835C41F00893;
-	Wed,  2 Dec 2026 14:36:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796222189;
-	bh=xoviq5u4X7e898J4mRBSi5uajZFQWGDUJ0SGbzTtLYc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=oQ9BOt9I30P1tdN9Ef4IOPNlaqBtzuCOZ6OyxteEKdnWW4KWmeDf09z2XcpMeRAtN
-	 xGXOQYbTtQQIVkgxTlgA7/sFkDCPFTv3iAFsWYD6nVfEAhBrCDcMzcVJsE387fQjKj
-	 50kgclZh+ZgM9CfVfHTaglQw4JWZKOwq/DF/4GCj8/i+Jmc/6/ztDuZQ/FTGZr0G8V
-	 BPkmG3H4ZAXS8V3VD2Iw19EoO68y4UuJRJODT+i7B0QlVnS/u1lRtgMojRSEKeZETj
-	 cmRoLZkmSImxFyqk6byMSB/5h3TM1PIxwIiyHuCEzoJNno99eQt7CejtGoxTG4AQEO
-	 Q3NjnZ2/bqmrg==
-Date: Wed, 2 Dec 2026 15:36:26 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Kyle Hendry <khendry@reliablecontrols.com>
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Magnus Damm <magnus.damm@gmail.com>, Fabrizio Castro <fabrizio.castro.jz@renesas.com>, 
-	Philipp Zabel <p.zabel@pengutronix.de>, linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Wolfram Sang <wsa+renesas@sang-engineering.com>
-Subject: Re: [PATCH v4 1/3] dt-bindings: clock: r9a06g032-sysctrl: Document
- reset cells
-Message-ID: <20261202-elite-silver-coucal-ca87c7@quoll>
-References: <20261126-rzn1-miic-resets-v4-0-4f73af81d779@reliablecontrols.com>
- <20261126-rzn1-miic-resets-v4-1-4f73af81d779@reliablecontrols.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q+97rbP5
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JZPejC4XUeq/DRrGXohSdRYWgp8YkeoY0fHVoOVc7d0=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796222208; v=1; x=1796827008;
+ b=q+97rbP55JzcmqHjyQyrFq4X9d/lStJm/rjqNR2w6DKZWhdczQ0eWKgqq51OXpu/AeJx3qkp
+ //DQjf19vOcFTmROQY0fO/jcds3CcuVdt9SritnT1JGoP88PAFOcbFGtq0vc5pn9gOZAkaZydPW
+ 1m9CdFNgxVuoWXQqoqrmbQWs=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f9cba4b66c16aca9;
+	Wed, 02 Dec 2026 14:36:47 +0000
+X-Mizu-Trace-ID: f9cba4b66c16aca9
+X-Migadu-Flow: FLOW_OUT
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+To: bpf@vger.kernel.org
+Cc: Jiayuan Chen <jiayuan.chen@linux.dev>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Jakub Sitnicki <jakub@cloudflare.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>,
+	Kuniyuki Iwashima <kuniyu@google.com>,
+	Neal Cardwell <ncardwell@google.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Shuah Khan <shuah@kernel.org>,
+	Sechang Lim <rhkrqnwk98@gmail.com>,
+	Michal Luczaj <mhal@rbox.co>,
+	Mattia Meleleo <mattia.meleleo@coralogix.com>,
+	Zijian Zhang <zijianzhang@bytedance.com>,
+	linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH bpf v3 5/9] bpf, sockmap: Fix reconnect with a psock by rejecting connect
+Date: Wed,  2 Dec 2026 22:30:44 +0800
+Message-ID: <20261202143337.400831-6-jiayuan.chen@linux.dev>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261202143337.400831-1-jiayuan.chen@linux.dev>
+References: <20261202143337.400831-1-jiayuan.chen@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,43 +94,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261126-rzn1-miic-resets-v4-1-4f73af81d779@reliablecontrols.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 26, 2026 at 08:11:05AM -0800, Kyle Hendry wrote:
-> Update the rzn1 system controller to indicate it can be a reset controller
-> and add defines for miic resets
-> 
-> Reviewed-by: Wolfram Sang <wsa+renesas@sang-engineering.com>
-> Signed-off-by: Kyle Hendry <khendry@reliablecontrols.com>
-> ---
->  .../devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml         | 5 +++++
->  include/dt-bindings/clock/r9a06g032-sysctrl.h                        | 3 +++
->  2 files changed, 8 insertions(+)
-> 
-> diff --git a/Documentation/devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml b/Documentation/devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml
-> index 26d94cedc871..70ccc315a10c 100644
-> --- a/Documentation/devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml
-> +++ b/Documentation/devicetree/bindings/clock/renesas,r9a06g032-sysctrl.yaml
-> @@ -36,6 +36,9 @@ properties:
->    '#clock-cells':
->      const: 1
->  
-> +  '#reset-cells':
-> +    const: 1
-> +
->    '#power-domain-cells':
->      const: 0
->  
-> @@ -56,6 +59,7 @@ required:
->    - clocks
->    - clock-names
->    - '#clock-cells'
-> +  - '#reset-cells'
+Commit 8cc3aef0cb19 ("tcp: Do not allow buggy transitions between ehash
+and lhash2.") rejects connect() -> disconnect -> listen(), but
+connect() -> disconnect -> connect() is still allowed.
 
-That's ABI break without explanation/mentioning in commit msg.
+A socket in a sockmap keeps its psock across tcp_disconnect(), and the
+new connection runs into what the old one left there:
 
-Best regards,
-Krzysztof
+ - recvmsg() returns the old data still queued on psock->ingress_msg.
+ - psock->copied_seq and psock->ingress_bytes still account for it, so
+   copied_seq runs ahead of rcv_nxt for the rest of the connection.
+ - sk_psock_backlog() does not take the socket lock for ingress, so it
+   can queue old skbs from psock->ingress_skb after the reconnect.
+
+Cleaning all of this up on disconnect is hard.
+
+TLS rejects the disconnect instead, see commit 5071a1e606b3 ("net: tls:
+explicitly disallow disconnect"). That does not work here.
+sk_prot->disconnect is not only called for connect(AF_UNSPEC). close()
+with a zero linger time and inet_child_forget() call it too and do not
+look at the return value. tcp_bpf_disconnect() has no good way to tell
+them apart. A bit set on the psock by sock_map_close() is not enough,
+a BPF prog can add the socket back to a map in the middle of close()
+and it gets a new psock. Rejecting the disconnect of close() by mistake
+leaves a socket that is never reset and never freed.
+
+So let the disconnect through and reject the connect() after it. TCP
+does the same for listen() in the commit above, the disconnect succeeds
+and it is the listen() after it that fails. A TCP socket in TCP_CLOSE
+can't be added to a sockmap, and __inet_stream_connect() only calls
+sk_prot->connect in TCP_CLOSE. A socket with a psock gets there only
+after a disconnect, so no other connect() is affected.
+
+Fixes: b8b8315e39ff ("bpf, sockmap: Remove unhash handler for BPF sockmap usage")
+Signed-off-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+---
+ net/ipv4/tcp_bpf.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/net/ipv4/tcp_bpf.c b/net/ipv4/tcp_bpf.c
+index 49b34941bf13..37d90ed5d829 100644
+--- a/net/ipv4/tcp_bpf.c
++++ b/net/ipv4/tcp_bpf.c
+@@ -711,12 +711,23 @@ static struct proto *tcpv6_prot_saved __read_mostly;
+ static DEFINE_SPINLOCK(tcpv6_prot_lock);
+ static struct proto tcp_bpf_prots[TCP_BPF_NUM_PROTS][TCP_BPF_NUM_CFGS];
+ 
++static int tcp_bpf_connect(struct sock *sk, struct sockaddr_unsized *uaddr,
++			   int addr_len)
++{
++	/*
++	 * Only a socket that was disconnected gets here with a psock. A new
++	 * connection must not reuse it.
++	 */
++	return -EOPNOTSUPP;
++}
++
+ static void tcp_bpf_rebuild_protos(struct proto prot[TCP_BPF_NUM_CFGS],
+ 				   struct proto *base)
+ {
+ 	prot[TCP_BPF_BASE]			= *base;
+ 	prot[TCP_BPF_BASE].destroy		= sock_map_destroy;
+ 	prot[TCP_BPF_BASE].close		= sock_map_close;
++	prot[TCP_BPF_BASE].connect		= tcp_bpf_connect;
+ 	prot[TCP_BPF_BASE].recvmsg		= tcp_bpf_recvmsg;
+ 	prot[TCP_BPF_BASE].sock_is_readable	= sk_msg_is_readable;
+ 	prot[TCP_BPF_BASE].ioctl		= tcp_bpf_ioctl;
+-- 
+2.43.0
 
