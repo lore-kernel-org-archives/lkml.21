@@ -1,97 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.63
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796183804;
-	b=hP5KKrhZI32hj52kYdWxa2tuVWsVBZCP8CmC9hyHtjXLh4et4kKaiMrRRKdZDpu3qL9c
-	 LUbiC/YCZaTmJD+I2F4yZMyVJi+wXFSNl3F5vZEb8Iuo9VLm7OhOXDGmG0FO/AuXGxROz
-	 v//Xb5dgZU2PPsoSqX39mOj1RZMfq48Y+aIAonybfdLeAdq7g0FxQc9LCUtRjr17qv5Gw
-	 wE3mnZth40ENMrAOMbYipG/8fWGxqVTSvwPVttDtKHYnNrkXCoEuHs2a1NzVvhSQKUGfH
-	 3h4+kSRW4K1byheta4ATFz3smxmmjtRCVL1h6mm5J8cXADigU4jiTs2plhxRiL7mtcw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183804;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:Content-Transfer-Encoding:
-	 Content-Type:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
-	b=AMHOS76JULdbS29IM9n8buZZHo48NYRhGHRHKa+nqnMW/cEsbMI+DaDKhWz0xx+HW5Lg
-	 L7Nt6iF5cEvb2pdvbiv1oBBjUMqvuDB5IjSfN2hftHq6K6T1zL1GihoOwVvAQ+TSIJUeE
-	 upQEp+bCXo4yQnN16+/gMNGrbmL7hNQymsjPM5PSsgf2PZ2cLTZEG6I8FK4Cy5ZuiLsmE
-	 tWnxRSdKszcpQuGuez/bKM5fgsV8Kl95wsYblpOSpkhCMEpNnfGe0Qtme4PvKhYYS2ALN
-	 Y8IRT7GOQs0ZVYKeiWNwFEqLtVCrhdu5PlAWfbD1Ig0HSpwZHyyXG35CVaDQ7g8Jlsg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=erX4xRSD;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.57.63
-Received: from BN8PR05CU002.outbound.protection.outlook.com (mail-eastus2azon11011063.outbound.protection.outlook.com [52.101.57.63])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796183822;
+	b=vHMoty0WpbE6f3uDhKzeOBLpqzbDviZw7kg9XhZxu4Oj3PU/KucJXTXfR+453RdrTamR
+	 rYr0AFKo29xzQ3/5OqzM1jjK+YiyHImU6DRgVCCekbybBiGaN+wNkfTb7GfHh/fDiUgF2
+	 Z3YIVqU/IEHqQ+eb9WZB+5TppquxOfi2CfB6eKE3T4smLS8CFmIKXi1iQPddp8s0wZVhk
+	 CFaIW8tD7+0gooGVMebS2sLPgjred/IMsTkDUYBROfuRcsxwbKS406CrvS/ewl84zvMBq
+	 z9BAdueqOjCP3l4o5H0OHUH/qsyz36TSrlaqBJr7VjoRYmGPXAkasadjrdf1ffQqVjg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183822;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=gBmqXFvANIrcaJzs5DjPJGbTJXco1zV3yW6p+Y/Bk4g=;
+	b=OqU9GWv5mDuMmm4SfAAHtu7007ql99Sav2cZ4MlHZ+UarZZ7IPEeFki+yDrLKDTqwWbD
+	 miZHm46x/97nDQng13nC904IKRiiqg+yRR0O8y4QkhXQFd/l494KgGWQ9lc3Nr2K4ok41
+	 i5wzKi75ENrBedlBOiVvg0cuUXCSnQH1WynDmRT1IWAOA1qi7tkMGyvD5Apvbe2utvEfN
+	 EFBOvXUdUEKebrdFhL6hZleWwRiOeNePgjDGx6OeMVA4u1aRWRyuHRAb60PUYnX58pver
+	 La8J1CWMBGXqKHau0nuZxcTXdqPJhERtM7BBK0jR2snfSQjw84omfmB7wL9h17sSvOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g6+HumFD;
+	arc=none smtp.remote-ip=209.85.222.198
+Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BEFA606A329;
-	Wed,  2 Dec 2026 03:56:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BEFA606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD5EE606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:57:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD5EE606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=erX4xRSD
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Gh2zj8ky5rdxAcPkFi0CB3O+9Lh4qVfBkfQOPYffrNdNm/z9Xv2Kek1vk4lLvmh3w/7KbFl+vNuWgH4KX/LOiTmVg3iwHMq9E5L0TB6HMDoa2vsDSqyVFbuwZ5MMhrt7i1oc8ljLghZcD5+QwWtv1iwpAPd0vLIzDFL8QmToz85F8RLNFi9Brk3aDALCB69eq+fksd3uV7kKZAt9uEMGowkGNNgUsuWo4EprJi/HDArJ2Zo0CUZePihrwxHv9WWpXKT7CkaI6BzFzhEoACTkYJTvlME46vU+RALGfb26363VxGXkLbygjGp8/bT5AY8d8VKg2Kogq9w/T0EscX7kQg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
- b=LX7tVBfLaw4iVW3ZpNhepC3QqkqcWBvbp3e2xSFbI6wSYTp3g6Px52i1OhCwQnYpIiIwqxd6J3H2o6NhoyCaGhaqhgSqOJ8Rm5FVSp88wcHYnRlCcQlbiD6W/7fLyG81b5ofbpB9JWKOcgkG6KVxW2VFHqe9TkY2DGDVKjI6bnIGbrleQkMkFU+VtJoY3PhgMQCKuDka4Y++GBQydR536AeMWRfOVW27ZAplQVorVhzZ95B/bo4ga6hA+cF+qExhCKaaY/4JGMVVKx19ze8HTm+AJ1XUFKtrLv67+jz556ZXVR7Q9mXBcA5fXGvl2P7gwS8imqEjisScPAgwUtgRTg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4q2JUSc88TbRLpYfSoy1a/BlJ4Yh21xcOCIIJreFuOg=;
- b=erX4xRSDhc/H+nNSR0iwpAo4jEUdrvACu6c2ca7UuA7o0E9HueOvmtU8huq7TiK4V2r4UyEuop7F0opNVI3J+VLyleIjCGv5jPP+NJCQ8AJk+QCvZcdAdWqoUG1OLGoQG0KrTJaRQSnH+atAsC4DHGxxABlrEVKoD3DM1SPu76kDLr4XiaRmRzxerduqIslVIaCyttbXB/paplrXYFGrIWiSTXyxO6PNT/2ZV5g+zGBPr7LNq5zZToDzlc3x4x3DxvPzuUFdPcVzP1oCDfAUvKEw9aPGhZ0zb/f0Sw9HbZRED+kz3R5UEKD4PrPMxd2pHGg4bDVtoJOhCHLDNKbCRQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com (2603:10b6:a03:566::20)
- by FT1PR12MB268176.namprd12.prod.outlook.com (2603:10b6:170:3b::18) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 03:56:40 +0000
-Received: from SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017]) by SJ2PR12MB9161.namprd12.prod.outlook.com
- ([fe80::d9d1:8c49:a703:b017%5]) with mapi id 15.21.0662.012; Wed, 2 Dec 2026
- 03:56:40 +0000
-From: Mikko Perttunen <mperttunen@nvidia.com>
-To: Thierry Reding <thierry.reding@kernel.org>, Will Deacon <will@kernel.org>,
- "Joerg Roedel (AMD)" <joro@8bytes.org>, llvm@lists.linux.dev
-Cc: Krishna Reddy <vdumpa@nvidia.com>, Robin Murphy <robin.murphy@arm.com>,
- linux-tegra@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- iommu@lists.linux.dev, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- irogers@google.com, Elkin Cruz <elkin@google.com>, stable@vger.kernel.org,
- Elkin Cruz <elkin@google.com>
-Subject:
- Re: [PATCH] iommu/arm-smmu: Fix use-after-free in nvidia_smmu_impl_init()
-Date: Wed, 02 Dec 2026 12:56:08 +0900
-Message-ID: <5tkbn5f8TCyEvQByV1C01g@nvidia.com>
-In-Reply-To: <20261125222433.1442338-1-elkin@google.com>
-References: <20261125222433.1442338-1-elkin@google.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
-X-ClientProxiedBy: TY4P301CA0049.JPNP301.PROD.OUTLOOK.COM
- (2603:1096:405:36b::7) To SJ2PR12MB9161.namprd12.prod.outlook.com
- (2603:10b6:a03:566::20)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=g6+HumFD
+Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-93cb7f9bb86so2387106085a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:57:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796183820; x=1796788620; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=gBmqXFvANIrcaJzs5DjPJGbTJXco1zV3yW6p+Y/Bk4g=;
+        b=g6+HumFDUCp9GzQjnljpUOEvoA3MBhqmmSbx0axNPah2tB1V009vLoM0XA0WBfQplI
+         gn4K29V5/4R1ah38vWg//BjKMDXi6wfLEW/CcjRq9sWCCvAXrS/E0nJu3w5NTQxaOM5Q
+         7g6fzZVd0NDOOaPnPSnH4Fpb4LXI4Wa2vXWpDpfU9alFPEsIfBrsNpJ/I5lXpgOGm5si
+         j1K1iP5b7thOxxVaxnk2LmF/4uBKypsPPJz7SbHPyhjhHCAsyxxRGf3agoZ+h2X4zrEy
+         FdHwFKzE54don0auErycW4O6T4CS/YT4K3Hr3c5eQqWCuFrZsNajB4lPntvdf3FWukp1
+         AQmw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796183820; x=1796788620;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=gBmqXFvANIrcaJzs5DjPJGbTJXco1zV3yW6p+Y/Bk4g=;
+        b=BF5eehZqFI1Svy0NirbMCBfqY8kgPKhl2EbMjqeXrexxa0GiP06mr1VZr3p3Q3/xtD
+         6dTNXyalTQGOE8qTlSarvAm6Iic4ZGC2SdqatnnHyOpAuzJyd1yhe5qg4Xsu2UV41lB5
+         w04mSy0l4GcjEtRCtlEbK6ocgDsV6WNSCgJKiUd37Y7XFw6rbaYnaOwwh2hSgP7aw9Tp
+         hq/relbvExOYITniodxojygylq/9/oIMaT2w0aqoPFeqwmYvE1knZdilQRwkg5OYItjZ
+         h+tuquNUq5Ndq3304SUKwA2aLdt8iUh9beS2M0p4bWgOHZT7aot/872x02mtdohDlNY9
+         eiCQ==
+X-Forwarded-Encrypted: i=1; AL+hErFYPgSu4JVWj3utbPZ90sADuQ2RKC3LUWHQ0bLoot+zYUBMuu9DZ6UYZA/4o4wb5RC5W/pDqec2umoHta4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+gXyOtwyttcjh+1lVZTrBJOZSmaDRjyN3GPdPfLEh3Cqf2Or5O
+	kJKMKTFmS7/2t7PZ3bJcQW8BJ0eqhfv6ptXfJnoX16Ra6tSv3XWcF5I+qS/EF9vLIv+vqOSq2V3
+	KSZGDLFhm4g==
+X-Received: from qkcbr2-n1.prod.google.com ([2002:a05:620a:90c2:10b0:93c:2c1a:736d])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:44c2:b0:93e:920c:c00e
+ with SMTP id af79cd13be357-949ba95e5b6mr7319435085a.21.1796183820294; Tue, 01
+ Dec 2026 19:57:00 -0800 (PST)
+Date: Tue, 01 Dec 2026 22:56:59 -0500
+In-Reply-To: <20261124161302.4044422-1-dhowells@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,127 +77,159 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR12MB9161:EE_|FT1PR12MB268176:EE_
-X-MS-Office365-Filtering-Correlation-Id: d55dd611-5f99-4264-681f-08df5028456e
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|10070799003|366016|1800799024|376014|7416014|11063799006|18002099003|261009223027099003|22082099003|56012099006|261102123227099003|261021121427099003|261026140227099003|10067099003|261028144727099003|261021123027099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	yCPHV8pWdoMniFKXHTBwvwDBJp51txAi88LudeZBi6HMst0BJOxXi09Bj4oZj2kMv0nktszbXOtFjTTjOoR62wOHssAQ1lgv1ypNmmOOpWTJW7JoFgDEpGVWFACs5ZXa472p3usWaSbDLHL3bPFIZjq0qqAflnKwAw0dPqpoNmSJU8R4ti/xiRdNMM2iToeyvo/cVfWwvK8J0pzmlEDd4vgypeJzNggfkyXNEti1oDZ4hm0oW2QtGIUsCyxAAfcXiqX2nccSqfhEi/Xii8Zu0qmdZd+Pwkd2wLUepFRz935AVjMrFi9Cd3k/0l2i1QP5pG8MJxFl2xTMVwO+FMkG1ALgUoCvh7z66RI6PWPP8Mm1BaxfDfAiSJVQ5lAS+kwc7agmJKR/WkpfP0uwv5x2Yu5SYii+sN70YJo28xQfeXE8zvqSnetou2xp6F88DtKr033xx//9o3vsiD37sW9wy9cb2dj/KQvn82wWt7y7/Gcy4ijzrXQAMLkpfkK5U9vb0PNseOJH+6ajUHey+gTqL4oNZ0YtAYbTkPrx7kdxBJgvl9uadvXClmDT7gSbaBpwq/2VKIq4EEpDY8VPPWobghsOUJakoKo9MYoprG5xxrpXaM51cC0bAPZ9BeHKn8tLExiNL5F618jlsh0xB3tDdFgZa+jpNrrxiBpYwhcs6dM=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR12MB9161.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(10070799003)(366016)(1800799024)(376014)(7416014)(11063799006)(18002099003)(261009223027099003)(22082099003)(56012099006)(261102123227099003)(261021121427099003)(261026140227099003)(10067099003)(261028144727099003)(261021123027099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?RDk4UGRTalJESSsxcVJma0pJSDVJSjFIeDZFK2VFTWIzMy8ycG9oSElpdVdl?=
- =?utf-8?B?Ym14VTNoUkZZRFdsZThsd21PRW50T0cyVU8vNTlhNmFNWW82U2RBdk90Z0V0?=
- =?utf-8?B?UG9NMkJKL1pzWDVqZUpINTEwcW83NzNJUEZHc0NXRVRnVFZHQjdvaklLaS9Q?=
- =?utf-8?B?ZWVqdFAxN0ExVmhWSm5RU2pzK3FJUkttZ24rWW5WenJvaGlKY3g2RUYrQXF4?=
- =?utf-8?B?M1NVZ2Q2Y2dBcUxiMmVaV25VdWFtbXVMWkFFbHRmblhDaGt1M0d5b0cycmg1?=
- =?utf-8?B?ZURMcjkvRktGQjIxVmMvekV0MTIyalorZnpnRXB1TzQrS2dIbEVPSXdMS2VU?=
- =?utf-8?B?Q2crQm9lU25aZ2tnclR6V0xnazZFM0s0T2xKQTdGMFpycGw1YUJ4ejIwVmxk?=
- =?utf-8?B?R0J2eENIVEpFclZlTVZxZUNLOE4xaVMrbm1HU3MrV0hpUWNTQ0o4cFJTaXBo?=
- =?utf-8?B?Q0xLVy9PV2xNTDRBamNUVHZsUVFKRDAzT0VjTkJqUkY2cmQwUkFnTWcxSzUx?=
- =?utf-8?B?ZEdYRmNPK21TN2VCNkZOQnQ2MVVHcmk2bnA5YURqZUszY3ljR2JvdXQreklx?=
- =?utf-8?B?cjEvWXVuM0tzMU1mU0tBUHl0VjBxQk1SZldESlhhTnd4ZkcrbWNmOEJLZXFU?=
- =?utf-8?B?K3pIcnYwQXd0U0p2c2Q5RU9uZ1cyTHNIdW1vc2U0T0UzaUZIK3BPQlpFYkNG?=
- =?utf-8?B?NWRWL0FscUg0b0NGUVJFSHZwSlBMWnZLNEsvcVR3ZFhhdFZNbXl2NnVBOVJv?=
- =?utf-8?B?SVpXajV5Q3cvbi9tNHg5UkxzTVQ5aGwrRzkvUWxvWTJVeDJFK2Q3MDdHQ2Zx?=
- =?utf-8?B?R2I5WlloZyt1dm1jb1JLd3NLdmhseDVnK2xEZ2ZyQ3N2Y21RaU5DWFF5MDFs?=
- =?utf-8?B?bHdHbllEcERhblp1Qk5DUURoRHhWL2kxOGJNQ0hHTW13M1VyWi9iM1c5K1Vz?=
- =?utf-8?B?Sm9SK2Y2ZWxBVW9TRUUySFc3RzBVRUU4eGNsSGJHVTFTRThsUElXSXVnNDBo?=
- =?utf-8?B?ZmhjMzd0OGgvWENHM0ZCcWY5T2IrVmZJMjUwZzZpbkVmWVo5NTZyUG8vQmpz?=
- =?utf-8?B?MFowTitDQXNmSkIrb0V4aEdJM0tFWEVDR2dNZm9Sc1VYU3VObWlJaDdJTDhY?=
- =?utf-8?B?TDEySXI0K05vdHM1MHRNdWh3K3BOcGdkZ3RTc3VIMXRLODJqcnA0SGVSeU4r?=
- =?utf-8?B?dkVkYmxvNlJETmNTVXhaQjJSNWVkejN6SWkyQnlBYzBsN1NZZzEvNVQ4c3dY?=
- =?utf-8?B?WFZoNFlpanlrckViQ2VySGhxV0hBbWtRcjNPSXI2ZUNNTmZTdlZvbFF2LzVX?=
- =?utf-8?B?NWpsVUhDK1ZFajdRb0lFWnZHUlduZmdlZVRZQytOM0cxYndiWE04S2RTa1lw?=
- =?utf-8?B?ZVFwUnBHWGtWbzFCYk1mMmR1Z3F0NGEzOEJ1d3RGc1ROVlVvZ3FCK2VzSi9t?=
- =?utf-8?B?WTk5c3BJMWNya3R2eUs0WjdZZ2JXNGc0Y3UzaGQ4S1ZlS3NZZys2ZFEyd0lv?=
- =?utf-8?B?WlNKd0hKdm1FdU56MjNSbXcyWjhTc082aDkxZHFsekY3U2R2dTFsb2g2SXhQ?=
- =?utf-8?B?cmd6R3lPREpyRGdBaG9xeXhIK0RuQlluSElFMXFGYkJreWx3eEkwc3pYNkVp?=
- =?utf-8?B?YjJvWFZQdFVabU5IWnpCVmx1MEV1WlVtUnBxcURLSVVZbGU4RDYzR2dPaTNL?=
- =?utf-8?B?V1BYdmxqekpzTnNYeUVZWUFiOG1Bb1V4ZXF6ODc1akd3M0p5NXkwRjBDQTJi?=
- =?utf-8?B?OWZYaDNGRXN5d2hlVmRSVUpKS1ViN1BFRVVJNC9UY3ltSEswWnZnVU8raFlY?=
- =?utf-8?B?ZktWZ1BERjRMeDNXeTJmZUtiZUxLUHRiUUIydXhReEZ4R2d3M0xhUDN1RWxh?=
- =?utf-8?B?anloSG16aFJFeExVdWlFZFRzKzB3S1Z6MmZpZDlDMWMyZHNPK3daSUJGZExq?=
- =?utf-8?B?dlZiTlJlZ2Z4aUp3RUhleGk1S3ltM2VTUDE4Zy9BaVNkb2pDcmVnOHcvK1FB?=
- =?utf-8?B?aGJNbVNKUGh6bjRIeDU1Q3ZJQVZhZGp5eVlxcThmUXcxMGY5MFJGbEZ5NThx?=
- =?utf-8?B?aWNHeTFTOVlaandUeU04SDdUOFQvOXNmcmhmczM0bEFpOTR3Y2Q3NHBrUk5B?=
- =?utf-8?B?cEJabDhpSTZzcjZMb2NHZlRyZ0Z4QmdGZUJKNWhaZUk4a0hBdEM5bVpmWCtD?=
- =?utf-8?B?TEtsYWZOeUpmSUpSLzVYZGdseGUwbFVlak1IQ3pmVVF3RVlCSW1SMUVhYTcx?=
- =?utf-8?B?Qm5FdWtMb2tHZUd0d2JDR1hRVXRualNYamFOdU5TdHRyeCtMdlR0Z0xkdjJa?=
- =?utf-8?B?M2IrcVNDeFF3NHpRK0hjcDRRaW1IZmxxTWpnNWJpUU84WTNpTFl6SXdEaHVD?=
- =?utf-8?Q?CYqm8BWD5Qj8kjkoYI++TO2FLWGMG6zz0U0FhjwMdbHfE?=
-X-MS-Exchange-AntiSpam-MessageData-1: VQB25NVl4RpAww==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: d55dd611-5f99-4264-681f-08df5028456e
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR12MB9161.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:56:40.6533
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: sPQdWvu4n+zHU6uet1y3dggdrun+5+w9eXgjUz5hpFcfQTEwJSaKq3+sCYeH8c4iAQDvrxPujAu0YQbtZn6kfQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR12MB268176
+Mime-Version: 1.0
+References: <20261124161302.4044422-1-dhowells@redhat.com>
+Message-ID: <willemb.28692c2f5394a@google.com>
+Subject: Re: [PATCH net v3 00/10] rxrpc: RACK-TLP fixes
+From: willemb@google.com
+To: David Howells <dhowells@redhat.com>, netdev@vger.kernel.org
+Cc: David Howells <dhowells@redhat.com>, Marc Dionne <marc.dionne@auristor.com>, 
+	Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@google.com>, Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
+	linux-afs@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"; format=flowed; delsp=yes
 
-On Thursday, November 26, 2026 7:24=E2=80=AFAM Elkin Cruz wrote:
-> In nvidia_smmu_impl_init(), smmu is reallocated with devm_krealloc() to
-> embed it within struct nvidia_smmu. When devm_krealloc() moves the
-> allocation, the old smmu pointer is freed, leaving nvidia_smmu->bases[0]
+David Howells wrote:
+> Here are some fixes for AF_RXRPC's RACK-TLP implementation.  It's split
+> into a number of patches:
 
-I would add "the assignment to" here, that is:
+>   (1) Fix a case of incorrect time unit mixing.
 
-  leaving the assignment to nvidia_smmu->bases[0] dereferencing the
-  invalid pointer.
+>   (2) Fix three cases of integer truncation in time unit conversion.
 
-Otherwise
+>   (3) Don't carry the in_flight value across (re-)transmission in
+>       rxrpc_tlp_send_probe().
 
-Reviewed-by: Mikko Perttunen <mperttunen@nvidia.com>
+>   (4) Mark reneged ACKs (ie. soft ACK->NAK transition) as lost so that they
+>       get retransmitted more quickly.
 
-> dereferencing the invalid pointer.
->=20
-> Read base from nvidia_smmu->smmu.base instead of the stale smmu pointer.
->=20
-> Fixes: af9da91493e5 ("iommu/arm-smmu: Use new devm_krealloc()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Elkin Cruz <elkin@google.com>
-> ---
->=20
-> I am trying out new Clang static analysis checks for kernel bug
-> classes, and they flagged this code as possibly buggy. The findings
-> were triaged/fixed and commit descriptions were drafted with help of AI,
-> then checked against linux-next (not runtime-tested on hardware).
->=20
-> Thanks,
-> Elkin
->=20
->  drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->=20
-> diff --git a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c b/drivers/iommu=
-/arm/arm-smmu/arm-smmu-nvidia.c
-> index 2fce4f6d4e1b..a3884966dc29 100644
-> --- a/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
-> +++ b/drivers/iommu/arm/arm-smmu/arm-smmu-nvidia.c
-> @@ -319,7 +319,7 @@ struct arm_smmu_device *nvidia_smmu_impl_init(struct =
-arm_smmu_device *smmu)
->  		return ERR_CAST(nvidia_smmu->mc);
-> =20
->  	/* Instance 0 is ioremapped by arm-smmu.c. */
-> -	nvidia_smmu->bases[0] =3D smmu->base;
-> +	nvidia_smmu->bases[0] =3D nvidia_smmu->smmu.base;
->  	nvidia_smmu->num_instances++;
-> =20
->  	for (i =3D 1; i < MAX_SMMU_INSTANCES; i++) {
-> --=20
-> 2.56.1.839.g22a8290db9-goog
->=20
->=20
+>   (5) Fix the RTT calculation for an ACK that's marked lost and then gets
+>       ACK'd anyway.
 
+>   (6) Do the congestion control retransmission timeout procedure when the
+>       RACK-TLP RTO triggers.  This bit got lost when RACK-TLP was
+>       implemented.  RXRPC_CALL_RETRANS_TIMEOUT is reduced to providing info
+>       in the rxrpc_congest tracepoint.
 
+>   (7) Fix shadowed limit variable in rxrpc_transmit_fresh_data(), thus
+>       restricting TLP probes to the number of (sub)packets specified.
+
+>   (8) Fix detection of TLP probe responses in a couple of ways: don't  
+> detect
+>       a probe by sequence number if one isn't in flight and check dismissed
+>       out-of-order ACKs to see if they're TLP probe responses.
+
+>   (9) Count in-flight packets directly by tracking them in the  
+> rxrpc_txqueue
+>       structure rather than trying to derive the quantity from values that
+>       change at different times.  Special handling for TLP probe
+>       retransmission of an already-ACK'd packet is added (the ACK parse
+>       ignores re-ACKs of already ACK'd packets) as is TLP probe loss
+>       handling on RTO expiry.
+
+> (10) Fix a number of things in the RACK-TLP code:
+
+>       - Make the "in fast recovery" flag available to RACK-TLP code after
+>         the Reorder timer expires.
+
+>       - Arm the RTO timer if no other timer is running and there is unacked
+>         data and update it if already running and new data ACK'd.
+
+>       - Initialise the TLP state in the correct place.
+
+>       - Don't reset the xmit timestamp in rxrpc_rack_mark_lost(), but  
+> rather
+>         in the callers where appropriate.
+
+>       - Correctly check the flight size.
+
+> David
+
+> The patches can be found here also:
+
+> 	 
+> http://git.kernel.org/cgit/linux/kernel/git/dhowells/linux-fs.git/log/?h=rxrpc-fixes-2
+
+> Changes
+> =======
+> ver #3)
+> - Rebased on latest net/main.
+> - Dropped Reviewed-by/Tested-by tags.
+> - Sent the RFC number fix separately (to net-next) and dropped from this  
+> set.
+> - Fixed Sashiko-reported bugs[2]:
+>    - Fixed a time unit mixing bug (comparing us and ns).
+>    - Fixed a time unit conversion integer overflow bug.
+>    - Mark reneged ACKs as lost.
+>    - In rxrpc_tlp_send_probe(), don't carry old tx_in_flight value across
+>      (re-)transmission.
+>    - Move the decrementing of tx_in_flight for newly acked packets to
+>      rxrpc_input_soft_ack_tq().
+>    - Made RTO timeout notify the congestion algo and cause that to change
+>      state if appropriate.
+>    - In rxrpc_rack_update(), handle a packet being marked lost and having
+>      its xmit_ts reset followed by an ACK arriving anyway.
+>    - Update the RTO timer if some data is newly acked.
+> - Fixed other issues (found by eye and also raised by Claude-opus-5-5 run
+>    locally):
+>    - Fixed more time unit conversion integer overflow bugs.
+>    - In rxrpc_transmit_fresh_data(), fixed shadowed limit.
+>    - Pass TLP probe indication down to packet transmission so that all the
+>      call->tlp_* bits are set in the same place and so that members aren't
+>      left unset.
+>    - Don't consider matching packets (by seq) as TLP probe responses if
+>      there's no probe in progress.
+>    - Add a function to end TLP probing, and make that decrement  
+> tx_in_flight
+>      for the TLP probe if it involved a forced retransmission of an already
+>      acked packet.
+>    - Added TLP probe/probe response loss detection on RTO expiry and made  
+> it
+>      reset the probe state.
+>    - Account the in-flight-ness of a TLP probe separately if it's a
+>      retransmission of an already ACK'd packet.
+>    - Removed call->tx_nr_sent, ->tx_nr_resent and ->tx_last_serial.
+
+> ver #2)
+> - Rebased on latest net-next/main.
+> - Fixed Sashiko-reported bugs[1]:
+>    - When performing TLP_send_probe() [rfc8985 7.3], don't do backoff.   
+> Note
+>      that backoff may already have been done by rxrpc_resend().
+>    - In rxrpc_tlp_calc_pto(), clamp call->peer->pmtud_jumbo to be at least
+>      1.
+>    - Added a patch to replace the way in which the number of in-flight
+>      packets is tracked to avoid estimating using values which aren't all
+>      updated at the same time.
+
+> [1]  
+> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20260925191520.2206700-1-dhowells%40redhat.com
+> [2]  
+> https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261020201258.290827-1-dhowells%40redhat.com
+
+> David Howells (10):
+>    rxrpc: Fix incorrect unit conversion
+>    rxrpc: Fix time unit conversion truncation
+>    rxrpc: Fix carrying of in-flight calc over retransmission
+>    rxrpc: Fix ack parsing to mark reneged ACKs as lost for RACK-TLP
+>    rxrpc: Fix RTT processing for a presumed lost packet getting ACK'd
+>    rxrpc: Fix lost driving of congestion management retransmission
+>      timeout
+>    rxrpc: Fix limit on packets to be transmitted in one go
+>    rxrpc: Fix detection of TLP probe response
+>    rxrpc: Fix counting of in-flight transmitted packets
+>    rxrpc: Fix RACK-TLP implementation
+
+>   include/trace/events/rxrpc.h |  11 ++-
+>   net/rxrpc/ar-internal.h      |  42 +++++------
+>   net/rxrpc/call_event.c       |  54 ++++++++++----
+>   net/rxrpc/input.c            |  83 ++++++++++++++-------
+>   net/rxrpc/input_rack.c       | 136 +++++++++++++++++++++++++++--------
+>   net/rxrpc/output.c           |  22 ++++--
+>   6 files changed, 246 insertions(+), 102 deletions(-)
+
+Please review the (medium and high) sashiko findings.
+
+Also appears to have a conflict with pending patches.
 
 
