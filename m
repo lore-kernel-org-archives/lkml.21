@@ -1,54 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211531;
-	b=uA07MMwqACLCg3+/JIp0D8puiN3ZgUyKSJ5tOI1TTf1pfzBOty2Hg3Eep8nKYE8k2FzB
-	 MTgegro4UpCcsLjjTSAM61ZIqWEHJEwd4rQDQKHg7jNXTyjFsmZv3XI/Aa4X3/Gg20vvr
-	 7VKYDKlYWeioklFl2fwhtFOj2hfP/GbElO7YPz2Z9CpJRSaIxOGCfvwSorcq5C2dMZO8v
-	 b0MdEhM0eGBrZgRdsQ9zSeBauN7ylDcenVSUyJrke0sOVRS0Zr60dAnBn0CMoOAYBRUB1
-	 M+k9VOTfB1zEvcbqaHNqMIV4uCkiWLgYmzf0Ns8n9vh5b2SqjTFL+WbgdGTOuXu3AVw==
+	t=1796211555;
+	b=r4vGseiA5pZ5djq+jT7tv6lTgHY68hJxS5F/rfViWPL6MgmHAqtBps4jWGO1Zi9UxSqu
+	 gu2/IWv4QGVnQ2uXZfZuJ6RtrQ1Iq/B/VQ/2dHxK6QONO7cCaDWy65AwoP/uiF0qJpUOg
+	 LDAwY0gnOsekijdsMubZ4/cn/iN7hMDFE1LTLRXyiQn7JfvcoP3Jq8mVualz7yZKPnMgQ
+	 1i6Altvf/n2PYE7XHj2q6h0iOlN/pNHar3Rsh+ba0NAYWp9igqRGIF40yVfbZCkGP1gbc
+	 y/MBeXIMG633xp8jO62JSKrRyRY74vIrpkPkKynY2TMBfLi3Wc5QSZAQNFyAw0385AQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211531;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211555;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=0swxwOFCTMDWpdLFvXd64eAD8C9Jn+ERRmZtX5+HrmU=;
-	b=op1SYFxabdYFC6ykQeT6b5BNRppUinHCnUIysxKxGjdMFcXWsCT5XlOqYcL9YXpPBqal
-	 I25VVZdA8oV03ArnTgXnCfccI+uqCIGnAOjgM12k648PJKo/1hywpKa2wymHE2W/FleCZ
-	 pnyxL4cdhbaKsUZR/3jhgevQ9cr4ltK2jcQidu53SiA2SASfnT6sL9n4ZiTLaVbr26j1q
-	 4GXBGeBiAhNH8J6h4UFhyUKNjQL/p8C/AMN4/DzWtFHXq3Z+GDifubBJPUXbEpmELAh4N
-	 Kv7+7JDPfaI+U6NELjQi+EtGbrlV/IVVr4JZX/zBC66qMHxfyWDoEHDxA35SlCoSzhA==
+	bh=Q3GOrn1MJD61AXLVMREkti8baOvybMdAxjEIB6YrWGo=;
+	b=ODM952DrBL48jEdJXL3v1IDfQetVcjN3UTzAzRfrnOleMY0C80fUndT8r+u6TZonS/nE
+	 ewzUhE9pCvwB9qy9Bx4QGVw5u273MRQ8ylDZZTgAxlgReYLewt80ebvPHBjOCAksF+lYJ
+	 nK7PAxMNn4XexTK/V0O32fo1UusCdwv3vyl0dFqeVB2mTe59Ag4vZQb+inwB5r9QBZjBr
+	 BRmTRwvWJPTlI658/Kl4Q5x0aF6tqr7k/9MTMhB/lsIv+v/WjPvddlrvof3HzPt7jTh8N
+	 858ffUNjctTVihZuUzUzO0dRFpaieJklk0OjOi6QIYNcozBPSKzhhOy8lDWGO58Oqhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P/KVn8iN";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqyUumdB;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A62DC606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:38:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C43606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:39:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P/KVn8iN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 791C91F000C1;
-	Wed,  2 Dec 2026 11:38:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jqyUumdB
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB05B1F000C1;
+	Wed,  2 Dec 2026 11:39:12 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796211531;
-	bh=0swxwOFCTMDWpdLFvXd64eAD8C9Jn+ERRmZtX5+HrmU=;
+	s=k20260515; t=1796211555;
+	bh=Q3GOrn1MJD61AXLVMREkti8baOvybMdAxjEIB6YrWGo=;
 	h=From:To:Cc:Subject:Date;
-	b=P/KVn8iNlwc9N04nqG7wkqp0N+ZsbIws0bJDV1YrH6HNsiiEDjHCQNAbxl7cw/KSC
-	 RiiytYL3VP2rZF0srUqznO02PbuUFthGrRJ83GN2t46pCbcGacb/+UlRItqCPZ3tB2
-	 osJf3VrYED/yYJHap1H2g9m99kG8d7jrNvOI+N/MDCRrexos2yRZ3+KarvN3jGQXuB
-	 Spnj/orlLFBSTevqEmcErfmmRrVIcE+76PaMQBuSiyOVZqUFYl2D/HqO+sgEHK3B33
-	 aJU+Biu1jalnUL3y88d60zg6Vu/OHTomhS+Y9oMtvY2mwp9FABwZZIX3EtR+wewau8
-	 HBQNt6K4J9khA==
+	b=jqyUumdBsrIUvCcyDOQfGV6Xzlkgml0Otk5Wy+GXh6MVg8RfWcXrlQfwvADEqyQGw
+	 VdF2NrrVY2Re+7xMyvHQp6YbIzkc0ZyrELFcMz4Olrvtq7TEUo7PtOx6sQqk+eiBnn
+	 cSnFjrrhHS+kOoGc8uOixlRsmtOx875NY0+bJzi9VspS2p7f+lFvphvk5RzyJVaqHY
+	 jTNUWq//xhAChZB0lTaPUadYJ0uF298InK3Ie35zNzDrc6/Jzxoypiyse5rRo7qJwq
+	 D5dqkuCyRjL+3c4Ub9DPcVLFLEh01vVohQdtb5KXYFgNVfGMYzqio03ptAjHMIUzxe
+	 IzT+SbfU5pMcQ==
 From: Mike Rapoport <rppt@kernel.org>
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: David Hildenbrand <david@kernel.org>,
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>
+Cc: "Liam R. Howlett" <liam@infradead.org>,
+	Michal Hocko <mhocko@suse.com>,
 	Mike Rapoport <rppt@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
 	linux-kernel@vger.kernel.org,
 	linux-mm@kvack.org,
 	Sashiko <sashiko-bot@kernel.org>
-Subject: [PATCH] mm/secretmem: disable memfd_secret() if secretmem_init() fails
-Date: Wed,  2 Dec 2026 13:38:46 +0200
-Message-ID: <20261202113847.1412019-1-rppt@kernel.org>
+Subject: [PATCH] mm/cma: fix handling of free ranges that cross 4G for multi-range areas
+Date: Wed,  2 Dec 2026 13:39:09 +0200
+Message-ID: <20261202113910.1412130-1-rppt@kernel.org>
 X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -63,43 +66,78 @@ Content-Transfer-Encoding: 8bit
 
 From: "Mike Rapoport (Microsoft)" <rppt@kernel.org>
 
-If kern_mount() fails in secretmem_init(), secretmem_mnt holds an error
-pointer, but secretmem_enable remains set. A later memfd_secret() call
-then dereferences secretmem_mnt in secretmem_file_create() and oopses.
+Multi-range CMA areas are placed only above 4G. cma_find_free_range()
+enforces this by skipping free ranges that start below 4G, including the
+ranges that cross 4G.
 
-At fs_initcall time kern_mount() of a pseudo filesystem realistically
-fails only when a memory allocation fails, so this is unlikely to happen
-in practice.
+On systems where RAM is contiguous across 4G, like QEMU arm64 virt
+machines with more than 3G of RAM, the largest free range of a node may
+cross 4G. When hugetlb_cma falls back to a multi-range area, it cannot
+use any part of that range and the reservation fails if the remaining
+ranges are too small.
 
-Clear secretmem_enable when kern_mount() fails, so that memfd_secret()
-returns -ENOSYS as if secretmem was disabled.
+Use the part of such ranges above 4G instead of skipping them.
+
+Comparing a phys_addr_t with SZ_4G causes warnings on 32-bit builds, so
+make cma_find_free_range() a stub that returns 0.
 
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/bug/linux-ad411cd2-f343-445a-b61d-9fb3eb712762
-Fixes: 4eb5bbde3ccb ("mm: fix dereferencing possible ERR_PTR")
+Closes: https://sashiko.dev/bug/linux-59c2cbb5-4dcf-49a5-90c2-72f5b734d510
+Fixes: c009da4258f9 ("mm, cma: support multiple contiguous ranges, if requested")
 Signed-off-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
 ---
- mm/secretmem.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/mm/secretmem.c b/mm/secretmem.c
-index b3f79ad56790a..2eef8415d70f5 100644
---- a/mm/secretmem.c
-+++ b/mm/secretmem.c
-@@ -358,8 +358,10 @@ static int __init secretmem_init(void)
- 		return 0;
+This can be folded into commit 64910601efce ("mm/cma: simplify
+cma_declare_contiguous_multi()") in the current mm-unstable.
+
+ mm/cma.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/mm/cma.c b/mm/cma.c
+index 0c97aadcfea40..de35cfc023404 100644
+--- a/mm/cma.c
++++ b/mm/cma.c
+@@ -504,6 +504,7 @@ static int __init __cma_declare_contiguous_nid(phys_addr_t *basep,
+  * Find the largest free range above 4G that can hold a part of a multi-range
+  * CMA area.
+  */
++#ifdef CONFIG_PHYS_ADDR_T_64BIT
+ static phys_addr_t __init cma_find_free_range(phys_addr_t align,
+ 		phys_addr_t size_align, int nid, phys_addr_t *basep)
+ {
+@@ -511,13 +512,9 @@ static phys_addr_t __init cma_find_free_range(phys_addr_t align,
+ 	phys_addr_t max = 0;
+ 	u64 i;
  
- 	secretmem_mnt = kern_mount(&secretmem_fs);
--	if (IS_ERR(secretmem_mnt))
-+	if (IS_ERR(secretmem_mnt)) {
-+		secretmem_enable = false;
- 		return PTR_ERR(secretmem_mnt);
-+	}
+-	/* no point searching if the system can't address above 4G */
+-	if (!IS_ENABLED(CONFIG_PHYS_ADDR_T_64BIT))
+-		return 0;
+-
+ 	for_each_free_mem_range(i, nid, MEMBLOCK_NONE, &start, &end, NULL) {
+-		if (!upper_32_bits(start))
+-			continue;
++		if (start < SZ_4G)
++			start = SZ_4G;
  
- 	return 0;
+ 		start = ALIGN(start, align);
+ 		if (start >= end)
+@@ -532,6 +529,14 @@ static phys_addr_t __init cma_find_free_range(phys_addr_t align,
+ 
+ 	return max;
  }
++#else
++/* no point searching if the system can't address above 4G */
++static inline phys_addr_t __init cma_find_free_range(phys_addr_t align,
++		phys_addr_t size_align, int nid, phys_addr_t *basep)
++{
++	return 0;
++}
++#endif /* CONFIG_PHYS_ADDR_T_64BIT */
+ 
+ static int __init cma_range_cmp(const void *a, const void *b)
+ {
 
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+base-commit: e685fdf67323bade713c5f81015eda5094b3261b
 -- 
 2.53.0
 
