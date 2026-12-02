@@ -1,98 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.50
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205381;
-	b=X1ogKmyUFjTOn/jplvt51GqZG0CP23GdG63CR1SSFMsdoZ1W0lx1uIqJ6fv86Z9nEkvr
-	 E/gpJBihe65WD97rC163lGxQHpcAVGOUEVD0GyX88MFE6Uj5JzNBb7niI3JWzaIQaakCR
-	 UggRKh7sQBrugMn4a0f1XBHTH0Sn72TNLm1GfWO97Hi6cJQ2mRyox6Kv4LDeXa9b5NVzl
-	 IBGy3mD+Oi7H4uKNYKAXPjOd8w/+SqoMAQpUK8QM9uZE582VQrShcR1+kwpjsjL2T70+H
-	 tx4zO8ECMWlwBbGbmcoXbk/+9ey2DkTuVykCQ5gsc3hR6repVOoTtly66tPEu/lrfiA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205381;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=xUJvNuw0Nz9tdh3jOfDwd24yd18cl8wo3hvvCwgyTaQ=;
-	b=KObaLOBnJYfidpU/re9CfJhI5YsM+2hhl3kxSh6Eg09ms0jvLaSPMY9229ztMUf+L37V
-	 AR4v26lBatpFXfySw/rlGfnjQOHruChTDzvFE1gRkOHbrPfWAuCcbPkDX7zrHlsKGR/ex
-	 x3RlzqZ9R/O3LEyhbVel7+RYr0ExbMrbtA15CsD+jaZdZpFb/B6LLY+HqFjPyEYBv0SnZ
-	 RmUzo8oCBfbTzZ5EjxNBsr9IN1hGYDNIOorN4ZW7DMGszSgic5pFswftU+dL3bVIhsTiU
-	 7eaVyR/hF43lwhlRZF0taEQX1EPM8mOTh5hF2Jp95K2SWz80CkXTdV2jjLcZTfPq8kw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyxPfxoL;
-	arc=none smtp.remote-ip=209.85.218.50
-Received: from mail-ej1-f50.google.com (mail-ej1-f50.google.com [209.85.218.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=67.231.153.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796205431;
+	b=jLxFbNufoD3CpCdOnSKd2m4hSsR2XA24n25b2s549KWrQVpSpK76VTIs9BeLWuC3Ou+Z
+	 5+gStutn1ze0DOQcC4DXqL3KK60FtmyEtY2uF2zF6iZ63xUQfTeIoIOiMYQVW8qnruHje
+	 lld0BWzzghf8ywpFGuOtyjEAPpJOy+fXcOsKVb5BFqbjzfzOaT/ohzvgigP9nFqRz0nmX
+	 nm4JRgFeotYrvd2tGbjKZzCk//6O5vAnZV0HTDO/jOFDoM7dF/GPwH0+wzr9nLZuRH/iV
+	 PoFTsjjMv/0jkQMFj+U43YTGnpCbRUbKn9qYzn4i2BSFN1krQmJQLDwytp+tq4o+oqw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205431;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version;
+	bh=xnv2Hysu474Wmxnj8qNsBDq6g+l8xS+GTIpVNs94tSs=;
+	b=ssI0I0+/Fy2KkcA7ADY3oJGc7Tvjiv8yH/xA90oXQboFZQxTQRSFfVS7LvcFgHE8Aj6D
+	 j0WQQTApvflxdahdZ5jiqD7q7yWO6ro5/vbkYT6LClS16Zv2GOZYUeC2mE81eQISCN8bJ
+	 hi6/iS2R9aYis0siW/tjo/m3UPwM3Hmg9Myaep2S2lz4zvA77v/9kww0YEKlI7yeRcy0a
+	 jfeHEua/CjP8Q0oP/K6tLrcEiuHQmkDgyxeHt4kYXehrOMP6f3OM8/8kdT4P6IKQwm9VS
+	 Y2/u9LiNFpvf8WpAzZJp51ITungWUMu6L0NtejaPDqHyDKQY6vAy/3sAKBzoC6tUcZQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=LOCIxOYz;
+	arc=fail smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C92DD606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:56:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C92DD606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5037C606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:57:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5037C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xyxPfxoL
-Received: by mail-ej1-f50.google.com with SMTP id a640c23a62f3a-c4d28f75d62so2163191066b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:56:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205379; x=1796810179; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xUJvNuw0Nz9tdh3jOfDwd24yd18cl8wo3hvvCwgyTaQ=;
-        b=xyxPfxoLBBFKf/ZUq2cdvHm15bHO0sDDemZgc+cbyy+AzKb0TkI7sWlZ1IscVdpP3Q
-         nITVHrdMxez3OYEIBCwdF3lZRWXLMfc/7ovHBRwzr9q3g6Xh/Yn+0/FU6NDDAF3anBKw
-         JyTxqtPuto8swAugRZUtgZDLFqlrcU3eQ5Sv7h4mwVIRqmY2VjD3U4v+npTHtHkk+35G
-         g6jI3g1mCEei3BYmjdh5rrokyt3Y4+Th9Prgn1foi55i+iXd1m6hGC/QuSzAq4wRSR1l
-         6uxt2Ve1YbURHkIkFjc9DAaYBS98Wjn5TNGk3tPFAvnYqHcpsAay5R2mNx0T8LaL1Goz
-         VMSA==
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=LOCIxOYz
+Received: from pps.filterd (m0109332.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26oWxi1420499
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 01:57:10 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=
+	pps82601-s2048-2026-q3; bh=xnv2Hysu474Wmxnj8qNsBDq6g+l8xS+GTIpVN
+	s94tSs=; b=LOCIxOYzTeZh08PjA3vBvocs69bN4A6nk34Qn4PY1YnGpORY01xce
+	O08UrJBtjIirJwJoFnXCzesickfG1nuOfT64YgJoJG4SXqKfyTiMLDDlKol+hB3q
+	M+IYvunD0lSWZb//+3Z4J/WmvQkMCLlXRltfau0R9+LMRpKaxpaCXx0eNcig21do
+	sTyZ+wX1hbFh7PkaJJwnUq503QwyAEZ2s6xkdYqn/imlnGjr8nBeaCe4kEqRbQhK
+	0gcIirEJjda+gNglqEj8U7egGf51mwC/de4IoGZYze2Ts75BdMChKMEZXzmlpSC0
+	XDKh9IGmKtG2AlMLvkue0XIAS+vq4lRjA==
+Received: from mail-wm1-f71.google.com (mail-wm1-f71.google.com [209.85.128.71])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja37ywmyn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:57:10 -0800 (PST)
+Received: by mail-wm1-f71.google.com with SMTP id 5b1f17b1804b1-4bb6bbc025aso98714115e9.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:57:09 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796205429; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ejCM04vr/mO9M2nXfMpeo55q2b4HPeDVvBRaRvl/AzXe5lLatj19aoviepycaxA2RK
+         naaH6+I7P8ESunQzqbsBHcF6lsvDBZQWAv27tGY2PgzuEUx1xOUA2u3H1JDRTQ0rOB59
+         /Dnu5JBbeJZQwXtyvvGOe+fxPhAlpozPnbaR72VfBO5GYNCO0+w96cLaR//02UMbNII2
+         hZqpazJdsf9DtTF6g74Xj2XikuAfZTEpG72mQhmKlHCzWKjibrF9M7tQpr+hfCtFf3oM
+         BnbaR/6Nxgz6dBjWLrxsDjaoDMlv674FRqneTJMq+ouSJyK2NMb4RQqqENTqAOTG545s
+         LP7A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version;
+        bh=xbn92Kb8GRRV6T2FlsovWwYKYnBuuY1G4N0AroGYBA4=;
+        fh=KvCi+vdRQ61ODXqtRyjOGoX5eLjBuDFrMq0V5ABf/9U=;
+        b=CqUDyNwwB9anh+OPumos/CEXksPUiMpodOHC25Kg+976R92B58Z4c7jcxKMTW9yIkR
+         QaOMNZfnWdsynW3so0kCjcmQ5xKxT1LXi5PAP2ai7gPsBvYVpxow1JgHayzDWz006JFh
+         sEzh6w9RGjg5K5sORHXRUNJB5bq2tPV9xn78a4k70MbVnr7h3BjxKQ/UAMAryBxJtCvN
+         ZofV4Df4KBzutGnbjfpculI2/igCwU9sWzaCv4fYddipplSjG25p+5ciCtezEn5EWo0Y
+         hINA2HA3Wgr0MSE+hYpTa9B2GUwfX4GPm78tSt4wpVqgtpB9xg1pGsVLFIdKeIPsVZVz
+         sbkA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205379; x=1796810179;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xUJvNuw0Nz9tdh3jOfDwd24yd18cl8wo3hvvCwgyTaQ=;
-        b=FV98zfftHfet/RQ1HxPpbJtqXhkmd/jecqFm4vU56uDJ3D9JM9j6Fzkd4KQ9GSsqnQ
-         Nh4wfwhNCcVkLxfQu8HHwT8UIuE66KbeziIOKD7tOdFyisn0hMc61psH14CaO7Cle13K
-         zH+w1kgXDMTFxZ32fRHjy2CaAQInLAaaLbfZhQGtQBk6NJsFbEFDNv27ntZP4uDlvix+
-         v6pHorozUEzcXyC9kSSdWUzm2T3s1Yv9oYhcx00Wrta5lThgPUpYRI4e7noZrhzgcrz6
-         Jw1rxMMpp/Nh8CM077OzxuD8MjnvoxL91ORHTl07NANHque5mg63bZ8Ay9zziB9mIhXP
-         UZow==
-X-Forwarded-Encrypted: i=1; AL+hErEFPluAxKD/MlboOKLJbW48d2btC5Abb5K0ocBLttOre/qoKfeDlstEubnjP3iaiAbhCrHZyH1pRuLu7ac=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lN1NDhnyBtGyLR2pPvYTSXhE9YdY6HIfRfuJZC0zIrYN1mcp5
-	ss5Y5x4tMHDk7OlU37FUUIPD3LC2z1JZtfRGGy53mTg+1+eBMo3OMmUw
-X-Gm-Gg: AZFdTZfLLOCQBNS8spGQAXvdmoIi1quo09P+p5aEsfF+EQgTYfhfdPs1+fMjs48GDJk
-	A6NQeIQlLvK6wQEM2MyST6DQttY9m5aKTGbqQbG6+aj9HJN5cJwKd4aHXZaGSyv26P70yO1d93n
-	fSUrNzqdomFdq1ZwR9he6TGCdlT0tJsuxJl8Pmnw2ZpKhYMHpfiTE+vl4KzoJRjC+Dc42KP2sMr
-	7z6ao08+GrO4lMweHTRZHFQpvdPRm5N8cSyp7Oomr3FQolfx2/Zf46FaHUcrYPm97dAuhgwXeqr
-	AdDu3HM7lH4sZ/kA2H16fSuY/nPjrySWBm+Ro4bpdvYy9hC0EdYfmwddSCtxo7FLsMN796F7yko
-	3r/QWBJQWm19zlW8zqBkmYLtbcmIR73Fg12yetaDDuxS6B1+ZpcvkXgMoffTeiBJVXKufODA+OQ
-	7MeIm8ocS6woq9P5dyGWSwhVuLS4UflwrV9BWfIspEnAsskWDUdserJxRWZHWo3+QrqDQeG2AB+
-	UcH2kyK/Z2BiMZB5Q+dnQ0pVv3Qaf/3Afdqroj1LkF4IboePXq+fid49WWwo50ra9B+4FzTBaW9
-	YsaYsBk5aekdXxA2IKzQ6MZt28VjKXHO7DW83B3K
-X-Received: by 2002:a17:906:9c8a:b0:c41:9228:baef with SMTP id a640c23a62f3a-c513aacec15mr3217672566b.8.1796205379012;
-        Wed, 02 Dec 2026 01:56:19 -0800 (PST)
-Received: from kordpc.lan ([2a13:e746:396c:c600::8f9])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513afdee82sm1186142766b.66.2026.12.02.01.56.18
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:56:18 -0800 (PST)
-From: Kordian Chmielewski <kudzo51@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	bcm-kernel-feedback-list@broadcom.com,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net 0/2] net: bcm4908_enet: RX buffer fixes
-Date: Wed,  2 Dec 2026 10:56:09 +0100
-Message-ID: <20261202095611.156840-1-kudzo51@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        d=1e100.net; s=20260707; t=1796205429; x=1796810229;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xbn92Kb8GRRV6T2FlsovWwYKYnBuuY1G4N0AroGYBA4=;
+        b=HOw4dqV7fwF9behVakHCpB3D9QmyWFUQtoBxLYhUMqiOhXGwH1Rv4QM66Qa4Nlkrs5
+         nJw8OP+HXXWZB2u3U0IPUIhZRGxzsBc4FVVI6bcePdulyeGYoFI/tuUh+U4Px9c5KUVg
+         H0r4HSforosqkW8TwnV8ESC1k9XguXCO5Jyi8+fmdT2cT6f6d4OzL4yMoP1pKsFlb5/X
+         DEauqZlvaxCpqQNB8cnht/nTVuiZInrNmkghQs2QHr4wpI02GbTgjzOy33GNey5VgfP2
+         dengHugad57Ey9S4S2Qq+V1nED8dZrNLkkg0XjUSTKtgwLe0NmE6fZCakrYM3q6YlOuB
+         Aebw==
+X-Forwarded-Encrypted: i=1; AL+hErF/G6RYd4R5uSGwjZH7/zXyFju29/T3JI/Ba1hgNyJP6SQsEdKGJwCscYmfdP8/4ve4+wzk3uCekS7jp8s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KffKxOQ1x41HiAKGxA/FOcvC8LWA+kXRc2Hh/rEjOxJUHu9Q0
+	p2AqZO8emUMFoau3C8XlMuCYj26SEeHSqvt/VTM1JxX/GyhDV7SpR3V894wvEBgIugYRw2AGis7
+	USZPsaf9r5hzFJacKL8C/ZAfeP6/6Wpa5uoAjDSHi3ws8AkJzfa/K8J4zOBtRb4Q488CDttU6Hj
+	xx4dX9LyvC5Xcf30ktfGv8CZhwz0RLG5utWu67q2iCSdYiLJyGNf1h
+X-Gm-Gg: AZFdTZfOqH82nu/MAzZsbDe8JNzWJca47fL7801G+dSKUQQOIOwqtYH9OBV6EqUzn6k
+	1EMnRL1Bs0LprdsgVYIghL0PSFa0FP/30AvJWPZ7TFxADFQ49ndippNPxE7nGSidqTvw542oLyJ
+	BDNimhyOMnrJiFji9RaANf4GDR6tAszNVny3DmE0sR4+d7mFZYObiSbmuRs+9VRPIag4TTq2DvH
+	5Yjhq9fBl/UmQe5Pw==
+X-Received: by 2002:a05:600c:4fd6:b0:4bb:aa4f:c027 with SMTP id 5b1f17b1804b1-4bbca9a47f9mr146944955e9.0.1796205428844;
+        Wed, 02 Dec 2026 01:57:08 -0800 (PST)
+X-Received: by 2002:a05:6402:c88e:20b0:6bb:d63d:e31b with SMTP id
+ 4fb4d7f45d1cf-6bbd63de54dmr6074294a12.8.1796205000044; Wed, 02 Dec 2026
+ 01:50:00 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,51 +114,158 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
+ <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
+In-Reply-To: <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
+From: Alexandre Ghiti <alexghiti@meta.com>
+Date: Wed, 2 Dec 2026 10:49:47 +0100
+X-Gm-Features: Aa3M54qms3FZ5VPwhOkPj1sSaqG1N6KLpL_aYTXIejHBDgp5DDTmNWZuPOYkPOI
+Message-ID: <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com>
+Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
+To: Chris Li <chrisl@kernel.org>
+Cc: Yosry Ahmed <yosry@kernel.org>, Alexandre Ghiti <alex@ghiti.fr>,
+        Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>,
+        Chengming Zhou <chengming.zhou@linux.dev>,
+        Andrew Morton <akpm@linux-foundation.org>,
+        David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+        "Liam R. Howlett" <liam@infradead.org>,
+        Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
+        Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+        Hugh Dickins <hughd@google.com>,
+        Baolin Wang <baolin.wang@linux.alibaba.com>,
+        Kairui Song <kasong@tencent.com>,
+        Kemeng Shi <shikemeng@huaweicloud.com>,
+        Baoquan He <baoquan.he@linux.dev>, Barry Song <baohua@kernel.org>,
+        Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>,
+        Shakeel Butt <shakeel.butt@linux.dev>,
+        Axel Rasmussen <axelrasmussen@google.com>,
+        Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
+        Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org,
+        linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+X-Proofpoint-ORIG-GUID: 7lpj-Cog39D7YntviDft0kCwjyGF3Kcb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX4JsWNLmIalBn
+ PG/JaTFUHrvgqArF62uTR9q9mjmJ0tkSsTu5IzS6TA5SeOwp95MlpE0U4XSJuZOLUVdXrIwBGky
+ HUOaOxhRv/PFMNfmS4rL2pTuyE+hObBpJsY904nzHwS0zhy+v76v5ohaGqWE8+eve4IX9cWoZYc
+ 15dOzB7s+vxaOH1L6dbDRy6Pl8XCxu6y25x5jUceRSZhzSkZU4YEHdPPywF0Q6Tm7KtAkWp91XY
+ jgB1FCpB55OTfq7BrSHpHhT5i01kR83j1wAOcPwMtaI+uYRj8GYir1tVSuC71dFyQ9eDfUp/oX7
+ 911diR4nWnJFhzquK2S+/Sg4j2svtHKuQJP3zPufHaOQGH5/4UQVW3/L1k8yM+OMRTiv5/m4TJ2
+ MwDGLhEo1fka3tEK3AjX/N8RfYw0N8nJQ8te95qWIY6cNk1VU1ymnZyqJeqNgtBIWcGZQPPsb8V
+ RzfRKzDatU8jP5YdrNw==
+X-Proofpoint-GUID: 7lpj-Cog39D7YntviDft0kCwjyGF3Kcb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX8GtvMIkkdWON
+ kW6WMn9bmOei7WXZD3rtgxgxL6Zld46E9SKdsYF98/wbKJc2tAab2pFCYZS+3RippMVnReVQXMh
+ wSzsfkqGbQ0M5vWcMlzj8qtyJ11GRi0=
+X-Authority-Analysis: v=2.4 cv=ELWTQFZC c=1 sm=1 tr=0 ts=6b0feb76 cx=c_pps
+ a=ocXdEHcuFBd2kx0v6vcWqw==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=xtH7KyWI9dI7BmFOsl-x:22
+ a=VwQbUJbxAAAA:8 a=VxisnaHVafaIRAWcx58A:9 a=QEXdDO2ut3YA:10
+ a=XRP02QYyWapGEjE7oHHB:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
 
-Two follow-ups to the TX ring series that is now in net [1]. Both are
-about RX buffers, and Sashiko's reviews of that series pointed out both.
+Hi Chris,
 
-Patch 1 keeps the old buffer in its slot when the RX refill fails, so
-that a failed allocation drops one frame instead of leaving the slot
-without a buffer.
+On Wed, Dec 2, 2026 at 8:30=E2=80=AFAM Chris Li <chrisl@kernel.org> wrote:
+>
+> >
+> On Tue, Dec 1, 2026 at 10:17=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wr=
+ote:
+> >
+> > On Tue, Dec 1, 2026 at 9:57=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> =
+wrote:
+> > >
+> > > When an anonymous folio is reclaimed, workingset_eviction() stores a
+> > > "shadow" (the eviction cookie) in the swap slot so that a later swap-=
+in
+> > > can be recognised as a refault and, if the refault distance is short
+> > > enough, the page can be re-activated. This is how anon workingset/ref=
+ault
+> > > detection has worked since commit aae466b0052e ("mm/swap: implement
+> > > workingset detection for anonymous LRU").
+> > >
+> > > zswap writeback breaks this in two independent ways:
+> > >
+> > >   - Over-count at writeback: the shrinker allocates a buffer folio in=
+ the
+> > >     swap cache, and the allocation path counts that folio as a refaul=
+t.
+> > >
+> > >   - Lost eviction cookie at reclaim: adding the buffer to the swap ca=
+che
+> > >     overwrites the slot's shadow, so the original cookie is lost; whe=
+n the
+> > >     buffer folio is finally reclaimed a fresh, inaccurate cookie is m=
+inted
+> > >     in its place.
+> > >
+> > > This series preserves the shadow within zswap itself, without any new
+> > > swap-table or swap-slot state. At writeback, instead of erasing the f=
+reed
+> > > zswap entry, the captured shadow is parked in the zswap tree in its p=
+lace,
+> > > so it outlives the writeback buffer folio.
+> > >
+> > > Finally, the refault evaluation is moved out of the swap-cache alloca=
+tor
+> > > into the swap-in callers, so allocating the writeback buffer is no lo=
+nger
+> > > miscounted as a refault.
+> >
+> > I admittedly did not look at the individual patches yet, but this
+> > seems to be too invasive. I also wonder how this would interact with
+> > incoming vswap and swap tiering work. Seems like it would become a
+> > generic problem whenever we need to move a page between swap tiers, we
+> > have to allocate a folio in the swap cache, but we want to keep the
+> > shadow intact and avoid reactivation.
+>
+> I feel it is too invasive as well.
+>
+> >
+> > Seems like both problems can be fixed if we can teach the swap cache
+> > about a folio being added for paths other than swapin? Patch 1 reads
+>
+> I am actually thinking the opposite. How about we avoid loading into
+> the swap cache if it is not a page fault? The swap cache's folio
+> loading assumes it is for a page fault; there are other counter side
+> effects as well as shadows. If we keep it that way. During writeback,
+> let zswap load into a folio, mark the zswap entry as writing back, and
+> submit it to the block layer. Then when the io completes. There are
+> two case. If there is no page fault for this entry, free the zswap
+> entry and you are done. If a page fault occurs, the page fault handler
+> can notice this zswap entry is writing back. Serve the swap cache
+> normally by installing a new folio into the swap cache, but don't
+> delete the zswap entry until the writeback completion callback. The
+> data on the block device is outdated (useless).
+> Do I miss any race condition with this approach?
+>
+> This fits into my original design where the swap cache is the top
+> half, tightly coupled to the user page fault. Moving data between
+> backends is at the bottom half of the swap entry.
 
-Patch 2 makes stop() leave the RX buffers to the DMA when the RX channel
-does not stop in time, as that series did for the TX buffers. It also
-waits for the channel with read_poll_timeout(), because the 2 ms
-deadline in jiffies can pass after a single read at HZ=100 or 250.
+Nothing seems to prevent your approach: the races we (my llm and I,
+mostly my llm tbh) found (the slot freed and reused while the write is
+still in flight, a second write to the same slot after a fault,
+load/invalidate freeing an entry under writeback,  swapoff waiting for
+in-flight writes) can all be fixed.
 
-Tested on an Archer AX6000 with OpenWrt and Linux 6.18.55, with the LAN
-going through this driver, whose code differs from net with this series
-only in one tree-wide change, two test-only module parameters and two
-comments. TX and RX ran at line rate (941 Mbit/s TCP). With every 50th
-RX buffer allocation made to fail, RX averaged 787 Mbit/s over 30 s and
-dropped 41579 of 2079029 frames (2.0%), with no errors in the counters
-or in the kernel log. With the RX stop made to report a timeout after
-the channel had stopped, each of 45 down/up cycles of the conduit
-logged the "Timeout waiting for DMA RX stop" warning once. Five of them
-were made while the router was receiving at line rate, and RX came back
-after each. 45 cycles without that parameter did not log it. I have not
-seen the RX channel time out for real, and the parameter does not make
-the DMA keep writing.
+But wouldn't that defeat the purpose of the swap cache as the
+synchronization layer? We would have to reimplement that
+synchronization inside zswap.
 
-Fixes for some other points from those reviews will follow separately:
-open() ignores a failure to fill the RX ring and calls napi_alloc_frag()
-outside NAPI, the driver does not work without its optional TX
-interrupt, and a TX completion can still be missed.
+Thanks,
 
-[1] https://lore.kernel.org/netdev/20261113235847.517308-1-kudzo51@gmail.com/
+Alex
 
-Kordian Chmielewski (2):
-  net: bcm4908_enet: keep the RX buffer when the refill fails
-  net: bcm4908_enet: keep the RX buffers when the RX channel does not
-    stop
-
- drivers/net/ethernet/broadcom/bcm4908_enet.c | 114 +++++++++++++------
- 1 file changed, 81 insertions(+), 33 deletions(-)
-
-
-base-commit: 4d67cf2fd2352f130c42494a933ba9158b925c65
--- 
-2.56.1
-
+>
+> Chris
+>
+> > like it does this, but seems like we still need patch 3 to keep the
+> > shadow alive inside zswap on writeback. I think patch 1 only moved the
+> > refault out of the swap cache but kept allocating a new shadow?
+> >
+> > I wonder if both problems can be tackled at once if we handle this
+> > within the swap cache, and if the implementation would be simpler.
+>
