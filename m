@@ -1,100 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.104.109.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796209415;
-	b=qpWY0WDuWXA6b7hS9tZDcyMHb81vXXkzNFy8zds5/XEtyVI6GP+L6apnQsosN8oEvynt
-	 Q/0lt6smY59eHOBia1I5CglQgJ5l3va/CJse+C0t0XTsafQQLMNHLCcXmVcRAYMEbnVke
-	 550g8ybWH6KJfBjl0FZzROerOgMaHoeTeOfDGSBUQGEr8k989k8SBot17hGVowich+ytP
-	 5iIbG6h3h9bKJbpGY6j+lKL8LAvyuzJZvnolc8nk3WtG7o1bArB4fd1uqiB9nSw83ZKFn
-	 XxloSGjBZyrRLupwkxm+u4MnI24ZesvJJ0vuZFpio73vd0RylbiFmd/6rGrPKw5adLA==
+	t=1796209443;
+	b=hnARYHd24IspT7iniQqqMHqW4L0l52Raji8hj8KX8jI96XfYapesIy1GYaXVY/NpK7xW
+	 UXnobDmHLlWPwh/wVfvtHKY39rn6S7ATP0peJgM7IXCldX7IrELK9ZOmc9RkaWInUutGE
+	 sI9kVPp+xWa0A8pxZCkqXc17aZhjdNfIjrkbPzHe5EQ3BNSNgA2XJypwxSJCbXzxtktMY
+	 xs+kItnMC2TJbTpJtbcrMH8KAkBsrdQt8ewt0TwMX/4HS84BR5RQxz4msktzGhezQCbn6
+	 8geYlfweAhbk3TSr+ULadrgUyiioYCUJx6uAm/YDURdUd/FeQPJJSovaoRSNdhvg0gQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796209415;
-	h=DMARC-Filter:DKIM-Signature:X-MC-Rep:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Mimecast-Spam-Score:X-Mimecast-MFC-PROC-ID:X-Mimecast-Originator:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
-	bh=a/sRm77Qt9KESM/YXAnNgT3DLpGs6dM235bB64iTYVw=;
-	b=JimEVlqSvQGysmOpRBp6mGvhVtspqhdbfQ1rklSuvISF1K+H5RDqsoyczTWwV+UgE+Vc
-	 F4zvs4PmV0ieBR1oUAurGxeT1+bze+7+MWoDblO9DdkrmCXNbkJWJmb7bS6e1IRPCjp8L
-	 TqP6nrojSEBeqAsXnkGZ0VQXMM8BAryVMBe/MaxxDomcgDviyyEDQGMttsskiH3c+WF/+
-	 MS6dk6ty21IL+PHMuoXZKRn+Ir/ONKYWpjCvCvSn5fMb1xIH/wU3lWYYlv6ext6NX4LIL
-	 MfIOT6u8gAws1TXR9eyvWz4HqCvxPjACXV2c15XznRp36hpYb/zusxv2anJkcCxyaLA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796209443;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=GLpiY/wQaVVy+FbVhs5GQ/ssVRFnHhrC9K1NDAvyRDI=;
+	b=5XyCoaF0BuXIqlnRYKi2ocm42dIKK5Y5reQunKnZKulf8Bp2/0Ir//1/V1crGT8lip95
+	 8c4y+voODzIDuIIiVEGonxPBHEWZILG71x+83C3OBfuINJ8nbZdsqeLbDZoVsYEKUcKXi
+	 vi6b6r7keGsQjmhv8zbKYEsZvS/4jflA2yVbnD/Qdqxvjl1pJr3OyIdj2cJ5TFSvnOXVI
+	 VXEaSz2tyfBJz232ITVJ6dbA551Fa6IssIrNUIeBRSbVIzUGiDpYRXoranaKENW5pBz2d
+	 W796ZdLTs51ftFWVOuH5iRUfdh0p0t3cyA3ndta34msmLXzdbIQpqsTU1+Ud4IGLtFQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=toradex.com;
-	spf=pass smtp.mailfrom=toradex.com;
-	dkim=pass header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=U96w9rl6;
-	arc=none smtp.remote-ip=194.104.109.113
-Received: from de-smtp-delivery-113.mimecast.com (de-smtp-delivery-113.mimecast.com [194.104.109.113])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cyq5xQUO;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97747606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:03:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97747606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=toradex.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=toradex.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59EA3606A33A;
+	Wed,  2 Dec 2026 11:04:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59EA3606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=toradex.com header.i=@toradex.com header.a=rsa-sha256 header.s=toradex-com header.b=U96w9rl6
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=toradex.com; s=toradex-com;
-	t=1796209407;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=a/sRm77Qt9KESM/YXAnNgT3DLpGs6dM235bB64iTYVw=;
-	b=U96w9rl6gjPd3WLj0csWbKA+uu3Q/GrYlKEvxC3eCibPdEDfeTV1Xpy6A6vpPVvDSK5e1j
-	un61pApugSg6ylN2n0TFoMrLfunlgSDKQ9E4JOa/ftcyPldx+SlEUqtii5DzoQr9i02/+6
-	FPXiYquhm5Pvfh/n9Go0OAMWaM56WJs=
-X-MC-Rep: binary re single
-Received: from ZRAP278CU002.outbound.protection.outlook.com
- (mail-switzerlandnorthazon11020093.outbound.protection.outlook.com
- [52.101.186.93]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- de-mta-41-RFyM5zCbONWaK4vX5EpZrA-1; Wed, 2 Dec 2026 11:03:22 +0000
-X-MC-Unique: RFyM5zCbONWaK4vX5EpZrA-1
-X-Mimecast-MFC-AGG-ID: RFyM5zCbONWaK4vX5EpZrA_1796209402
-Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM (2603:10a6:910:2e::8) by
- GV0P278MB0003.CHEP278.PROD.OUTLOOK.COM (2603:10a6:710:27::13) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.10; Wed, 2 Dec 2026 11:03:21 +0000
-Received: from ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- ([fe80::88:6821:13f5:a5b2]) by ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- ([fe80::88:6821:13f5:a5b2%3]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 11:03:21 +0000
-Date: Wed, 2 Dec 2026 12:03:19 +0100
-From: Francesco Dolcini <francesco.dolcini@toradex.com>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Leonardo Costa <leoreis.costa@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Frank Li <Frank.Li@nxp.com>,
-	Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, linux-bsp@toradex.com,
-	devicetree@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Leonardo Costa <leonardo.costa@toradex.com>
-Subject: Re: [PATCH] arm64: dts: imx95-aquila-lotus: Add internal voltage
- monitoring
-Message-ID: <aw_698pxeyT1SzWy@francesco-nb>
-References: <20261127-v1-aquila-imx95-lotus-add-missing-nodes-v1-1-162c7ad8c302@toradex.com>
- <aw8MZ5D_DAGE-k3r@SMW015318>
-In-Reply-To: <aw8MZ5D_DAGE-k3r@SMW015318>
-X-ClientProxiedBy: FR2P281CA0162.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:99::12) To ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
- (2603:10a6:910:2e::8)
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=cyq5xQUO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=GL
+	piY/wQaVVy+FbVhs5GQ/ssVRFnHhrC9K1NDAvyRDI=; b=cyq5xQUOwuswdmbO5J
+	gqmhoxUzlzJFohEAtX8mn83LTxOqre+kNjpppPaH+bwzrwbKFlVvmELbcnjzOxd2
+	sir0Fk7RLZVU88ktecVREvqpzLD1bvIOVGII7W4LSk/hio+h0d7ZVUtffir5r/47
+	Cd6nBFI4hjxX5FL417AFJ7IHA=
+Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
+	by gzsmtp4 (Coremail) with SMTP id PygvCgCHBI0C+w9rp8XzJQ--.27043S2;
+	Wed, 02 Dec 2026 19:03:30 +0800 (CST)
+From: Ziheng Wei <zihengw03@163.com>
+To: Nelson Escobar <neescoba@cisco.com>,
+	Satish Kharat <satishkh@cisco.com>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] RDMA/usnic: drop redundant kobject_get() in usnic_ib_sysfs_register_usdev()
+Date: Wed,  2 Dec 2026 19:03:28 +0800
+Message-ID: <20261202110328.1641413-1-zihengw03@163.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,106 +63,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZRAP278MB0495:EE_|GV0P278MB0003:EE_
-X-MS-Office365-Filtering-Correlation-Id: c5891cc2-a7e0-4fc4-917c-08df5063e0bb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|56012099006|10067099003|261028144727099003|261021121427099003|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261009223027099003|4143699003
-X-Microsoft-Antispam-Message-Info: tR64lLXydOPsICckQ8w5lpKlbfo/JD0zucXVj7w3ss3eho/5Ufwp5XNjdQC4Wll5L0D3/Dg7ZZtZKGAVmZSP0DmqRIhbPRi01TMmgVFO+1L6bwswu7DCykAtmc0YYT9gXVxEDWX7qN5oNwYlKf9SFYTJVyERmqmY6Mcvno7fDPC88XyQPYRiDlKEVruUYtYH2Cy+9AdJnNt3uHG4Tb7DQt+9Lx0hx4MPd1uf6ELQlFwAyr6wmpqpi523ikcVBF4oNj4pTsAkHbSJC+zC+mJnA6mH+uRepk0RbsGReb0lKk4eyMKnZBEFyzM5LsmGMS0bJB5LGKkukqA7IAeWDmeXiGOyUh2HJ0dVRbMslipDD2QYnQNxrrKJi78qepu3obBr9izNCJtQYygV+aO8Z9xgM65ycBavuhjvqxSa1cAzOuOTghCuRJ7T6jISKbhBjKwW7z78iBj/tcLF45OLDQ6xVBmhNXp9G+v4Mk2Xgl+uEptnCgwIU9HHYxEArOQNEHJS5HN09Pu6eiy2DAuXcB0Jz7xl6j7MzriH/S2meL+uRoZWTPmtdMT86BBa5fO+NOMB8YEQUW39BMv3Jr4FSHjBc1Trzc6vrhQYw5c1ZKiCk7ZjvpAI/4GskF7BgTzPtpqP9O7asZL7+l5dA3pi1ErAOX9BnzT9a+x9O6zkPY1Iisg=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(56012099006)(10067099003)(261028144727099003)(261021121427099003)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261009223027099003)(4143699003);DIR:OUT;SFP:1102
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?Bp6JM7obL+bnKCXw+Y57DcTvZ5yvJ8xytJc3m5BxqRR1k1QlXeibcOjL7XeY?=
- =?us-ascii?Q?3MllkhAN1Cfcb7gV+3pv/6xe8IpBsABlPdiTdOCFOYqJeNQjK8zVMYJjFrbU?=
- =?us-ascii?Q?NqM0IvsR1mzTOewJ1fjNnZtWttP26swFZlGeofo2ZRh82pcnk5ztM/HHfi2W?=
- =?us-ascii?Q?PBPlGOX+v1jW5swpj/LsJePsb8aKXVKei42KLdzJzYybSQTJwgwEgmbvI4rB?=
- =?us-ascii?Q?AdGfDTIud7q+IBtF0sw9Oop6VBMLhxkn2Y857CuKbJl8b/EFaLoVZbIVyAtm?=
- =?us-ascii?Q?OLkdRPnDYpqHLxX26qL/8LrX1J79xwIXpiCnYeUaKhx2hh2nQDtpGxd5CM8v?=
- =?us-ascii?Q?DLOqP4pELWBhg6euRqXPkCIm7yPbytnNUPbOeS3PFjqO4mJEBOJ7zh1BnHaB?=
- =?us-ascii?Q?zR0EgZPDZ9VHW0kqSFfezyv59H2a63DsAtQ1ib6X2uGw/bxWfbSHLpAAz7Mz?=
- =?us-ascii?Q?vUHBULmji3k2mwd/6PyHs199WTiWygMjPvzpu6VxRL2redU9pSsiOdjrc4GF?=
- =?us-ascii?Q?aguWyOlc+IhThfE566FEcfIxH//gw7Idy4pib0eBaYE3X4xoqyZRhYz1wy0Z?=
- =?us-ascii?Q?IKjyWJXSIr3+dz5nXlD8NGbpZw+OzpFvIMPUhy8Nh7dHb5kQprDw3yHUCO/a?=
- =?us-ascii?Q?S1L2Du7ASNDuka1TL1kHW8EC5qThxbpleyB5Pj8+Ka0fMdTHTyZhWMI1y4Ab?=
- =?us-ascii?Q?q1MSq05bwfdiIzdYL4k04CCAtbTArT4NuNLHXCcGtnC1xVTY4UuJZJp2sGmm?=
- =?us-ascii?Q?+8VxAVKHCVbC+rKJl7DawrG5BL7u700pPTVAYJBxJ/fA0/JdfTQFmIBksFFX?=
- =?us-ascii?Q?BEBtqo9O2DhxJYb3/XPGFEHSCMNwNdE2WaiyuLCdxkoPtqEkSI/5AjghqtHC?=
- =?us-ascii?Q?HNmnlEsBB03zxxHbBAAb7OoAXCybUT3gOIz/2epFffkZLZQAiL8ieysOTGZE?=
- =?us-ascii?Q?b/HktjsglZCDENoV8DN7wVJfFZOkvelIgXEeZ9FPAL5nfasKGL8jM0fJq8Oj?=
- =?us-ascii?Q?GNGKzA9EpSuwGnDnhXgH8FISsBGCrpQAQyiCchPWRZpdW25TaeOOL9iT5O9d?=
- =?us-ascii?Q?CDJTtmEGuIooNaqXKcP09eaCEGoyM6NZQCwkBIMs1Qupj12KvhmPIKeFx0W+?=
- =?us-ascii?Q?XP9VA/seuv+wtvKdoeLyXT7Q+9Dca2+z3q1IfLF1pAvy/TITtv5mt7c4czGh?=
- =?us-ascii?Q?tyfB1MhmgFxxdJIyWsP2HbD9HdLnsKarWIpUtjpYHNTJ5U805vEgDVrEzE3p?=
- =?us-ascii?Q?Pxhq3RB9JBgjBiv/6ee8defIfBZMzmtJPAB1IBd36KUc5cz5Zk2NtPfiS7tn?=
- =?us-ascii?Q?dZKT/p0qISLp/3LCQiNu2cF/USTev/Uy1pRJi4Z1iRq2Ea/JfC5LrqyxREMQ?=
- =?us-ascii?Q?5raQZsLLK+P67kKMsd+bNXSl0sDhNM/uTe2qN0taOocX2C/3dX7EHfB9d12V?=
- =?us-ascii?Q?4Qv9MHJZ2YiuMhptNxL1eNMnbiPDT5gRJPTNqFV9JnY4Ft6pmjA8wg1dzSP5?=
- =?us-ascii?Q?yr+LE2sLDvMpo/7rjgXBK8OWY47oIKqQm2lTDuNLnwKoplte4YCN6m6otsY8?=
- =?us-ascii?Q?tDrE0JxSfVl/F444JSlF8KqGLJpwepiFGRzYQAZ38w+KntR7ej0u/5mmpf2k?=
- =?us-ascii?Q?hIUIpZhjBatK87qYDWGcpib6QHXm7q47zvWOiHOCzINmGm4vYi8rzJqVR8/4?=
- =?us-ascii?Q?tu0edaURd1pVmClW4qBHD/UYCrCgEE09/PfLH3I2TM8F/v9wwf49+olgp7vI?=
- =?us-ascii?Q?OZHmwwXCIvowezQyHKoxXXxb5sWNJ/I=3D?=
-X-Exchange-RoutingPolicyChecked: XFhdZU9JAyuq+fZayrJABkIsSzSQosK8ARJFmzKWNK4b6+3V+juiVSSZn5vl68s7Rezv4SJbaZBmza/dPHNbDIEKaiaLmloFyQxidmSvt/4ne/fysbJWsLvBCg9a3IpzD5uQGBLkHJ/TCCuCunTm4Qs0lIz3zw8M4kcFhx4ysrqdON51sO8QIS8JI6XAV+Ehq6BhWn4Ay9p6QWSPGUDxNAhtFGTA/ES2wUtBEIMbI8ViGvdB1niMpuk6swDUAonRXLSt5DX8pmHq4tas1YsB64h5l/YF49kvytFkDiz0gb/nzz9EzlvU8hRveIv9x1QaJa9JxNCbP4p7HIwy8gdwYA==
-X-OriginatorOrg: toradex.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c5891cc2-a7e0-4fc4-917c-08df5063e0bb
-X-MS-Exchange-CrossTenant-AuthSource: ZRAP278MB0495.CHEP278.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 11:03:21.3298
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: d9995866-0d9b-4251-8315-093f062abab4
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: pJ0jUK/3ymNPJSEeqWviKSfjrNlR7xe1+Hnd2t7z5XP9CtXYYbyjpaf4ABVslCt1q1ZqlrtQ4xbPbIIJLNN7xvUkyRXNiVzVlcZX0DFYHMk=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GV0P278MB0003
-X-Mimecast-Spam-Score: 0
-X-Mimecast-MFC-PROC-ID: 4s_L608c-F2Dd1m0x_ot31bam8MmxRziQWWbWUZK5EE_1796209402
-X-Mimecast-Originator: toradex.com
-Content-Type: text/plain; charset=WINDOWS-1252
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgCHBI0C+w9rp8XzJQ--.27043S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uw4kGFy8CFWDXrW7uryrtFb_yoW8Cr1kpF
+	W8GFWjvFWDGr4jqw4kAa4j9a4j93Z7A34Dua909a4xuw4jqrWUXrnYvr93KFWqqF93Aw47
+	XF1UtFn09ryfWF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jm4E_UUUUU=
+X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gKd7WsP+wIVrQAA35
 
-On Tue, Dec 01, 2026 at 12:05:27PM -0600, Frank Li wrote:
-> On Fri, Nov 27, 2026 at 02:34:52PM -0300, Leonardo Costa wrote:
-> > From: Leonardo Costa <leonardo.costa@toradex.com>
-> >
-> > The Lotus Carrier board routes its 5V, 3.3V and 1.8V internal voltages
-> > through resistor dividers to ADC_[123]. Add the voltage dividers so tha=
-t
-> > the internal voltages can be monitored.
-> >
-> > Signed-off-by: Leonardo Costa <leonardo.costa@toradex.com>
-> > ---
-> >  .../boot/dts/freescale/imx95-aquila-lotus.dts      | 24 ++++++++++++++=
-++++++++
-> >  1 file changed, 24 insertions(+)
-> >
-> > diff --git a/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts b/arc=
-h/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
-> > index 4ae600636106b..7c20df249eb20 100644
-> > --- a/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
-> > +++ b/arch/arm64/boot/dts/freescale/imx95-aquila-lotus.dts
-> > @@ -34,6 +34,30 @@ dp_1_connector_in: endpoint {
-> >  =09=09};
-> >  =09};
-> >
-> > +=09lotus-1v8-voltage {
->=20
-> I grep voltage-divider in kernel tree, mix use *-voltage and voltage-divi=
-ver*
->=20
-> But I think voltage-diviver* is little bit better.
->=20
-> can you rename node name to voltage-diviver-1v8?
+usnic_ib_sysfs_register_usdev() takes an explicit reference on
+&us_ibdev->ib_dev.dev.kobj before calling kobject_create_and_add("qpn",
+&us_ibdev->ib_dev.dev.kobj). However, kobject_create_and_add() already
+takes a reference on the parent kobject (and releases it when qpn_kobj is
+cleaned up), while usnic_ib_sysfs_unregister_usdev() only calls
+kobject_put(us_ibdev->qpn_kobj). The extra reference on
+&us_ibdev->ib_dev.dev.kobj is therefore leaked on every successful
+registration, preventing ib_dev release on unregister.
 
-The name here is also the one that the user see, when reading it from
-the IIO subsystem. I think having a name that is generic, but matches
-what this is really measuring is better.
+Remove the redundant kobject_get() and its error-path kobject_put().
 
-This is a measure of the lotus board 1v8 rail.
+Found by LLM-assisted static analysis. Compile-tested on x86_64.
 
-IMO the current name is generic enough, and help the users more than
-your proposal.
+Fixes: e3cf00d0a87f ("IB/usnic: Add Cisco VIC low-level hardware driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Ziheng Wei <zihengw03@163.com>
+---
+ drivers/infiniband/hw/usnic/usnic_ib_sysfs.c | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-Francesco
+diff --git a/drivers/infiniband/hw/usnic/usnic_ib_sysfs.c b/drivers/infiniband/hw/usnic/usnic_ib_sysfs.c
+index fdb63a8fb..3f3326444 100644
+--- a/drivers/infiniband/hw/usnic/usnic_ib_sysfs.c
++++ b/drivers/infiniband/hw/usnic/usnic_ib_sysfs.c
+@@ -252,13 +252,10 @@ static struct kobj_type usnic_ib_qpn_type = {
+ int usnic_ib_sysfs_register_usdev(struct usnic_ib_dev *us_ibdev)
+ {
+ 	/* create kernel object for looking at individual QPs */
+-	kobject_get(&us_ibdev->ib_dev.dev.kobj);
+ 	us_ibdev->qpn_kobj = kobject_create_and_add("qpn",
+ 			&us_ibdev->ib_dev.dev.kobj);
+-	if (us_ibdev->qpn_kobj == NULL) {
+-		kobject_put(&us_ibdev->ib_dev.dev.kobj);
++	if (!us_ibdev->qpn_kobj)
+ 		return -ENOMEM;
+-	}
+ 
+ 	return 0;
+ }
 
+base-commit: 97d73c8251226cf27cc6656b4c542869bb8c69fa
+-- 
+2.43.0
 
