@@ -1,91 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.61
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796170986;
-	b=q5Rm5cmrqAUIvYh4nj4tgX6rNTSxX/6yaJOWES8MISyHk8vl8LhJW+MXfos//UtJYnxt
-	 5ZKhq8h+WNN0dyZ3qZFv1ryzT/dtBR9LjrJXlrwxamispcadBVR+91fAOGqrqJLzUwr16
-	 4yKG5K15vNG6Om5vckyfgOUaWHk08RoQPl9ZcDMl7UOUMVPxq+XoGa5l7KNiNa2vdG7sk
-	 rzHow5lQ4Mi/QAidbAMcyGKuTHu8JuC8JKl7zDnni7xzT9AFulbIiVbDT4GV3m5tHN/6Q
-	 GqJ9r+iELwryIUr04Cy4F5y6omlgaw1m52TtKpZWvmsA3i8boTLqZBe+mYL7pT5qnHQ==
+	t=1796171014;
+	b=TMG3xuN55vYsl0iRhgcR0rdl3/zj81sVSMgVEVZaZ3RhsFLdDlG20EpBNNixf8gLfyAz
+	 /pim+dp5oB3Q7x6lnIeZ1JvFWbZeMvSB54CgR2r21Xh1wRl/JvMKJ5x3tKEOMMn9yrTCw
+	 3Q3YBQufkidaZpmxYoh13bUFH+ftrLUPVIwELiJxOpoiY+ObvfOpoe57OoQzfHpQidE/j
+	 HBpYSlkdJAXevH31bCn2TH59woqTUFBEWvCGqI6JZnv8vg6QrG6B+S23kBkiN9+KWpb4p
+	 1l+wUV5RNdmkvfd74Zm9rEDkmMTe41poihVO4qjC4SJCztrQ5Io+p7D7BcRen2g3K4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796170986;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:To:cc:
-	 Subject:In-Reply-To:Message-ID:References:MIME-Version:Content-Type;
-	bh=WEUO+Ktf0St+4Pbt/qDLEUmz04W44hGZ8/NGGjs7VV4=;
-	b=n6Qa9zQR6yGejO/8I//TbT3IfbwE4Tl1fPW9VaLtZirGb7+cdqBpkS7oLFLQYqqZw69k
-	 2GuTbNKM8db8mwKrB67Ie9F3hFKKUWwd9yWM7kqmy7DGWcCB8Wmp8cT1mwWvO5kinYUHo
-	 Ez4lxla25dck19ASy7NOSmITeU4hbMC9k5ehGl8zXmU0FaKFK0vAjSs2UrW90ucKSelLL
-	 XowrOc5PkLqbwi/oyizK9VCJnjnHEMymZJFx7nZI/cDUnaog2fJGiCDeDDBNHhD+qVEL6
-	 cv2w8A40CAamgQ81rFMNzgmnqg9PswYQ0SXVwNYSVkwDNSg8E2FDPah4XqzHbSzpZeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171014;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
+	bh=FeLommJVjvPEnRf3lAkc7xEh0gsDSJ89JVgtlCP7nOw=;
+	b=bsGVTCDJoOxugr6gXadB9nuLA0xoGyzOZxFbFJ7EWPMxB/+50OoVOsw25y97A9o+mf2O
+	 IB4jN7nAyJGv7t11a5WKX5RKm8SieIKfRYh2Hapw1hz9HY1Ni7UWWUbN6Y4G9pkySOwYS
+	 gTtC/wXXy+9x8HKoy8s1Rmw28TKVUG19/5AK+U0fzD3vdUui2Xk7F/dFCn/8poOJTW6+s
+	 C5nksEARKwvm9+zeCvRupqabibVaN5KUHYgu8iWl3SwOZ+KM/xds241wfqfqtrkPmM+Vz
+	 3BpE18oPM0Y2ehbcxfXQ9zWhtRZDRt8wV88imEa4A7vQz7xhhdMTsVZ7o7WzcXSVL6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IqG2oj9y;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=mandelbit.com;
+	spf=pass smtp.mailfrom=mandelbit.com;
+	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=i52ERVv3;
+	arc=none smtp.remote-ip=195.10.208.61
+Received: from mout-b-201.mailbox.org (mout-b-201.mailbox.org [195.10.208.61])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D07F1606A33D;
-	Wed,  2 Dec 2026 00:23:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D07F1606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67DB6606A6B4;
+	Wed,  2 Dec 2026 00:23:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67DB6606A6B4
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=IqG2oj9y
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796170985; x=1827706985;
-  h=from:date:to:cc:subject:in-reply-to:message-id:
-   references:mime-version;
-  bh=WEUO+Ktf0St+4Pbt/qDLEUmz04W44hGZ8/NGGjs7VV4=;
-  b=IqG2oj9yyXWF8jT6EgArHVwEpHf52LtONVXWyCOsWfC8d7/ZMp25XNzP
-   3KhC7M/XK1iOz23NRSDRmev7SUcOgjN3HfYc6WmaGLAgCwElVLQy9AGR3
-   sna5d4G1VHC1Qa0qn/nPCpZjjltgwbbrfSkmJDKGJvTDhB7JpMxIc3KWV
-   Eo9W3zmGe7tS5l5IlxzDsx7+tEcD598Dg39WQd1WcOosZLp+3nC90fpuJ
-   6ksMyhX/IC4X31gBHDkoRV9Mf7HrFa4cfEnhds2GVGTEl94Wj+IZU2SuK
-   FM1n5ASB9tbUU1I2ga7rX3FJrHgOy4DQpeO2cHNO/a5fxaHdETxRlW7lX
-   g==;
-X-CSE-ConnectionGUID: p+Ej+BUoRCavtUvDitTsKg==
-X-CSE-MsgGUID: uXz55lnuSQKmTRGO/ygWJA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4988657"
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="4988657"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:23:05 -0800
-X-CSE-ConnectionGUID: LzlhNfbxTquYWdEylNN9LA==
-X-CSE-MsgGUID: 1W1GRjKUSsefNHgFrtG1+Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,245,1787036400"; 
-   d="scan'208";a="13744493"
-Received: from pgcooper-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.21])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 16:22:57 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Date: Wed, 2 Dec 2026 02:22:54 +0200 (EET)
-To: Bjorn Helgaas <bhelgaas@google.com>, 
-    Anthony Pighin <anthony.pighin@nokia.com>
-cc: Lorenzo Pieralisi <lorenzo.pieralisi@arm.com>, 
-    Rob Herring <robh@kernel.org>, 
-    =?ISO-8859-2?Q?Krzysztof_Wilczy=F1ski?= <kw@linux.com>, 
-    Alex Deucher <alexander.deucher@amd.com>, 
-    =?ISO-8859-15?Q?Christian_K=F6nig?= <christian.koenig@amd.com>, 
-    Jani Nikula <jani.nikula@linux.intel.com>, 
-    Joonas Lahtinen <joonas.lahtinen@linux.intel.com>, 
-    Rodrigo Vivi <rodrigo.vivi@intel.com>, 
-    Tvrtko Ursulin <tursulin@ursulin.net>, 
-    Matthew Brost <matthew.brost@intel.com>, 
-    =?ISO-8859-15?Q?Thomas_Hellstr=F6m?= <thomas.hellstrom@linux.intel.com>, 
-    =?ISO-8859-2?Q?Micha=B3_Winiarski?= <michal.winiarski@intel.com>, 
-    =?ISO-8859-15?Q?Ville_Syrj=E4l=E4?= <ville.syrjala@linux.intel.com>, 
-    David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-    dri-devel@lists.freedesktop.org, amd-gfx@lists.freedesktop.org, 
-    intel-gfx@lists.freedesktop.org, intel-xe@lists.freedesktop.org, 
-    linux-pci@vger.kernel.org, LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 15/15] PCI: Release only PCI resources when releasing a
- resource tree
-In-Reply-To: <20261201155844.2278-16-ilpo.jarvinen@linux.intel.com>
-Message-ID: <eff11e97-affb-4b46-367d-032dab48f166@linux.intel.com>
-References: <20261201155844.2278-1-ilpo.jarvinen@linux.intel.com> <20261201155844.2278-16-ilpo.jarvinen@linux.intel.com>
+	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=i52ERVv3
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-b-201.mailbox.org (Postfix) with ESMTPS id 4jfJQ42BFyzLmHq;
+	Wed, 02 Dec 2026 01:23:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
+	s=MBO0001; t=1796171004;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=FeLommJVjvPEnRf3lAkc7xEh0gsDSJ89JVgtlCP7nOw=;
+	b=i52ERVv38TnnQLhJ0Q7YIuga0yd5n7GYnkZfAZRz3rpcMSNsQYWKCos9hermAcH6iHKhK8
+	dMXm+n+POTeYCrnifOZWsyFY225AWRydhBcJXDLdCpH9VyGnDLMIbNWE6TUEMI2S+dCl+7
+	2arCokzI4FLOZRzuy6Pfx+wGVWdN6ht0YELnTP1i8dzlxmtD5Rs4SEy8uih2MyYF5pNBBx
+	qqlW4nrYQeLIhfSzidHqWuG4Svhnr3p3aP6RX2XqL8FOux0hLa0F7XLHQ0OP428JrL4uKD
+	Wf66qUyAYNyOGTmaklbIUOO/OdKsHkNbMDjrH7McQQ2+orPCU/X4F2X0d5GkdA==
+Authentication-Results: outgoing_mbo_mout;
+	dkim=none;
+	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
+From: Antonio Quartulli <antonio@mandelbit.com>
+To: intel-wired-lan@lists.osuosl.org
+Cc: Antonio Quartulli <antonio@mandelbit.com>,
+	Tony Nguyen <anthony.l.nguyen@intel.com>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Janis Edvarts Lacis <janislacis06@gmail.com>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Jesper Dangaard Brouer <hawk@kernel.org>,
+	John Fastabend <john.fastabend@gmail.com>,
+	Stanislav Fomichev <sdf@fomichev.me>,
+	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
+	Kurt Kanzenbach <kurt@linutronix.de>,
+	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Joe Damato <joe@dama.to>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Sven Auhagen <sven.auhagen@voleatech.de>,
+	netdev@vger.kernel.org,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	bpf@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH net v7 3/7] igb: fix RTNL assertion when resuming from runtime suspend
+Date: Wed,  2 Dec 2026 01:23:11 +0100
+Message-ID: <20261202002317.3140591-4-antonio@mandelbit.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202002317.3140591-1-antonio@mandelbit.com>
+References: <20261202002317.3140591-1-antonio@mandelbit.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,235 +97,227 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/mixed; boundary="8323328-740981936-1796170974=:26849"
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: 4jfJQ42BFyzLmHq
 
-  This message is in MIME format.  The first part should be readable text,
-  while the remaining parts are likely unreadable without MIME-aware tools.
+Since commit ac8c58f5b535 ("igb: fix deadlock caused by taking RTNL in
+RPM resume path") __igb_resume() doesn't take RTNL for runtime resume,
+but __igb_open() still calls netif_set_real_num_{tx,rx}_queues(), which
+require it. An asynchronous runtime resume (e.g. after the link comes
+back) then triggers "RTNL: assertion failed".
 
---8323328-740981936-1796170974=:26849
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: QUOTED-PRINTABLE
+Only set the real queue counts in __igb_open() when RTNL is held (open
+and system sleep resume), and set them from a work item taking RTNL on
+runtime resume. The work item resumes the device first, so that it
+doesn't run in the middle of a later suspend or resume. Until it runs,
+after a fallback to fewer queues on resume (MSI-X to MSI), the stack can
+use queues the device doesn't have: drop those packets in
+igb_xmit_frame() instead of mapping several stack queues, each with its
+own xmit lock, onto the same ring. The stack can't be kept off those
+queues instead, as __igb_open() and netif_device_attach() start all of
+them and changing the count needs RTNL.
 
-On Tue, 1 Dec 2026, Ilpo J=C3=A4rvinen wrote:
+Tested with the 82576 emulated by QEMU.
 
-> pci_bridge_release_resources() and the BAR resize rollback release
-> everything underneath a bridge window using release_child_resources().
-> Releasing children does not differentiate between PCI resources and
-> other resources, such as regions requested by a driver, so resources
-> that are in use can be ripped out. Unlike with pci_release_resource(),
-> IORESOURCE_UNSET is not set for the released resources, and the resource
-> core logs them only as "release child resource %pR", which gives no hint
-> of the PCI device they belong to.
->=20
-> Add pci_release_resource_tree() that releases a PCI resource and,
-> recursively, the resources of the devices on the subordinate bus that
-> reside underneath it. The resources of the devices behind a transparent
-> bridge may also reside directly in the window above the bridge. Walk the
-> PCI hierarchy to find those resources and compare their number with the
-> number of children in the resource tree. If anything else resides
-> underneath, such as a region requested by a driver or the BARs of
-> enabled VFs, fail without releasing anything. Hold resource_lock across
-> the check and the release so that no resource can be requested in
-> between.
->=20
-> Update each released resource with pci_resource_post_release(), which
-> also logs the release with the PCI device and the resource name.
->=20
-> Use pci_release_resource_tree() in pci_bridge_release_resources() and in
-> the BAR resize rollback. All saved resources were released once before
-> the BAR resize, so releasing them in the rollback is not expected to
-> fail. Warn and skip restoring a resource if it does.
->=20
-> Signed-off-by: Ilpo J=C3=A4rvinen <ilpo.jarvinen@linux.intel.com>
+Fixes: ac8c58f5b535 ("igb: fix deadlock caused by taking RTNL in RPM resume path")
+Cc: stable@vger.kernel.org
+Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
+Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+---
+v7: no changes
+v6: the work item resumes the device first, so that it can't run during
+a suspend or resume (Sashiko); dropped Janis's Reviewed-by, as the patch
+changed
+v5: no changes
+v4: no changes
+v3:
+- set the real queue counts when RTNL is held (open and system sleep
+  resume), and from a work item on runtime resume, instead of not at all
+  on resume (Janis, Sashiko)
+- until then, drop packets for queues the device doesn't have
+- stable: netif_set_real_num_queues() needs 5.15+ and
+  dev_core_stats_tx_dropped_inc() 5.18+; older backports can use the
+  separate tx/rx calls and netdev->stats.tx_dropped
+v2:
+- keep setting the queue counts in __igb_open() after igb_request_irq(),
+  only skipping them on resume (Sashiko)
+- drop the reference to igc
 
-While doing some follow-up work, I realized we've actually seen device=20
-resources getting ripped off the resource tree not that far back. So here=
-=20
-are a few extra tags related to that realization:
+Note: igc has the same issue: it sets the real queue counts only in
+igc_open(), before requesting the IRQs, and never on resume. A fix will
+follow separately once it has been tested on igc hardware (Joe offered
+to test).
 
-Fixes: 5009b46025ac ("PCI: add pci_bridge_release_resources and pci_bus_rel=
-ease_bridge_resources")
-Link: https://lore.kernel.org/linux-pci/20260727193714.598562-1-anthony.pig=
-hin@nokia.com/
-Reported-by: Anthony Pighin <anthony.pighin@nokia.com>
+ drivers/net/ethernet/intel/igb/igb.h      |  1 +
+ drivers/net/ethernet/intel/igb/igb_main.c | 76 +++++++++++++++++------
+ 2 files changed, 57 insertions(+), 20 deletions(-)
 
---
- i.
+diff --git a/drivers/net/ethernet/intel/igb/igb.h b/drivers/net/ethernet/intel/igb/igb.h
+index 4250b4d..0639b00 100644
+--- a/drivers/net/ethernet/intel/igb/igb.h
++++ b/drivers/net/ethernet/intel/igb/igb.h
+@@ -587,6 +587,7 @@ struct igb_adapter {
+ 	struct work_struct reset_task;
+ 	struct work_struct watchdog_task;
+ 	struct work_struct rpm_retry_task;
++	struct work_struct rtnl_resume_task;
+ 	bool fc_autoneg;
+ 	u8  tx_timeout_factor;
+ 	struct timer_list blink_timer;
+diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
+index fffcb31..bf24768 100644
+--- a/drivers/net/ethernet/intel/igb/igb_main.c
++++ b/drivers/net/ethernet/intel/igb/igb_main.c
+@@ -110,6 +110,7 @@ static void igb_init_queue_configuration(struct igb_adapter *adapter);
+ static int igb_sw_init(struct igb_adapter *);
+ int igb_open(struct net_device *);
+ int igb_close(struct net_device *);
++static void igb_rtnl_resume_task(struct work_struct *);
+ static void igb_configure(struct igb_adapter *);
+ static void igb_configure_tx(struct igb_adapter *);
+ static void igb_configure_rx(struct igb_adapter *);
+@@ -3428,6 +3429,7 @@ static int igb_probe(struct pci_dev *pdev, const struct pci_device_id *ent)
+ 	INIT_WORK(&adapter->reset_task, igb_reset_task);
+ 	INIT_WORK(&adapter->watchdog_task, igb_watchdog_task);
+ 	INIT_WORK(&adapter->rpm_retry_task, igb_rpm_retry_task);
++	INIT_WORK(&adapter->rtnl_resume_task, igb_rtnl_resume_task);
+ 
+ 	/* Initialize link properties that are user-changeable */
+ 	adapter->fc_autoneg = true;
+@@ -3892,6 +3894,7 @@ static void igb_remove(struct pci_dev *pdev)
+ 	cancel_work_sync(&adapter->reset_task);
+ 	cancel_work_sync(&adapter->watchdog_task);
+ 	cancel_work_sync(&adapter->rpm_retry_task);
++	cancel_work_sync(&adapter->rtnl_resume_task);
+ 
+ #ifdef CONFIG_IGB_DCA
+ 	if (adapter->flags & IGB_FLAG_DCA_ENABLED) {
+@@ -4126,10 +4129,34 @@ static int igb_sw_init(struct igb_adapter *adapter)
+ 	return 0;
+ }
+ 
++/* Some settings need RTNL, which isn't held when resuming from runtime
++ * suspend: apply them from here instead, if the device is still up.
++ * Resuming the device first waits for a resume or suspend in progress.
++ */
++static void igb_rtnl_resume_task(struct work_struct *work)
++{
++	struct igb_adapter *adapter = container_of(work, struct igb_adapter,
++						   rtnl_resume_task);
++
++	rtnl_lock();
++	pm_runtime_get_sync(&adapter->pdev->dev);
++	if (!test_bit(__IGB_DOWN, &adapter->state) &&
++	    netif_running(adapter->netdev)) {
++		if (netif_set_real_num_queues(adapter->netdev,
++					      adapter->num_tx_queues,
++					      adapter->num_rx_queues))
++			netdev_err(adapter->netdev,
++				   "error setting real queue count\n");
++	}
++	pm_runtime_put(&adapter->pdev->dev);
++	rtnl_unlock();
++}
++
+ /**
+  *  __igb_open - Called when a network interface is made active
+  *  @netdev: network interface device structure
+  *  @resuming: indicates whether we are in a resume call
++ *  @rtnl_held: indicates whether RTNL is held
+  *
+  *  Returns 0 on success, negative value on failure
+  *
+@@ -4139,7 +4166,8 @@ static int igb_sw_init(struct igb_adapter *adapter)
+  *  handler is registered with the OS, the watchdog timer is started,
+  *  and the stack is notified that the interface is ready.
+  **/
+-static int __igb_open(struct net_device *netdev, bool resuming)
++static int __igb_open(struct net_device *netdev, bool resuming,
++		      bool rtnl_held)
+ {
+ 	struct igb_adapter *adapter = netdev_priv(netdev);
+ 	struct pci_dev *pdev = adapter->pdev;
+@@ -4182,16 +4210,15 @@ static int __igb_open(struct net_device *netdev, bool resuming)
+ 	if (err)
+ 		goto err_req_irq;
+ 
+-	/* Notify the stack of the actual queue counts. */
+-	err = netif_set_real_num_tx_queues(adapter->netdev,
+-					   adapter->num_tx_queues);
+-	if (err)
+-		goto err_set_queues;
+-
+-	err = netif_set_real_num_rx_queues(adapter->netdev,
+-					   adapter->num_rx_queues);
+-	if (err)
+-		goto err_set_queues;
++	/* Notify the stack of the actual queue counts. This needs RTNL: on
++	 * runtime resume igb_rtnl_resume_task() does it.
++	 */
++	if (rtnl_held) {
++		err = netif_set_real_num_queues(netdev, adapter->num_tx_queues,
++						adapter->num_rx_queues);
++		if (err)
++			goto err_set_queues;
++	}
+ 
+ 	/* From here on the code is the same as igb_up() */
+ 	clear_bit(__IGB_DOWN, &adapter->state);
+@@ -4245,7 +4272,7 @@ err_setup_tx:
+ 
+ int igb_open(struct net_device *netdev)
+ {
+-	return __igb_open(netdev, false);
++	return __igb_open(netdev, false, true);
+ }
+ 
+ /**
+@@ -6620,12 +6647,7 @@ cleanup_tx_tstamp:
+ static inline struct igb_ring *igb_tx_queue_mapping(struct igb_adapter *adapter,
+ 						    struct sk_buff *skb)
+ {
+-	unsigned int r_idx = skb->queue_mapping;
+-
+-	if (r_idx >= adapter->num_tx_queues)
+-		r_idx = r_idx % adapter->num_tx_queues;
+-
+-	return adapter->tx_ring[r_idx];
++	return adapter->tx_ring[skb->queue_mapping];
+ }
+ 
+ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
+@@ -6639,6 +6661,17 @@ static netdev_tx_t igb_xmit_frame(struct sk_buff *skb,
+ 	if (skb_put_padto(skb, 17))
+ 		return NETDEV_TX_OK;
+ 
++	/* After a fallback to fewer queues on runtime resume, the stack can
++	 * use more queues than the device has until igb_rtnl_resume_task()
++	 * updates it: drop those packets instead of sharing a ring between
++	 * queues, which aren't serialized with each other.
++	 */
++	if (unlikely(skb->queue_mapping >= adapter->num_tx_queues)) {
++		dev_kfree_skb_any(skb);
++		dev_core_stats_tx_dropped_inc(netdev);
++		return NETDEV_TX_OK;
++	}
++
+ 	return igb_xmit_frame_ring(skb, igb_tx_queue_mapping(adapter, skb));
+ }
+ 
+@@ -9653,8 +9686,11 @@ static int __igb_resume(struct device *dev, bool rpm)
+ 
+ 	if (!rpm)
+ 		rtnl_lock();
+-	if (!err && netif_running(netdev))
+-		err = __igb_open(netdev, true);
++	if (!err && netif_running(netdev)) {
++		err = __igb_open(netdev, true, !rpm);
++		if (!err && rpm)
++			schedule_work(&adapter->rtnl_resume_task);
++	}
+ 
+ 	if (!err)
+ 		netif_device_attach(netdev);
+-- 
+2.56.1
 
-> ---
->  drivers/pci/pci.h       |  1 +
->  drivers/pci/setup-bus.c | 12 ++---
->  drivers/pci/setup-res.c | 97 +++++++++++++++++++++++++++++++++++++++++
->  3 files changed, 104 insertions(+), 6 deletions(-)
->=20
-> diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-> index 9d0cbe6c8991..09457fc8e11d 100644
-> --- a/drivers/pci/pci.h
-> +++ b/drivers/pci/pci.h
-> @@ -604,6 +604,7 @@ struct resource *pbus_select_window(struct pci_bus *b=
-us,
->  =09=09=09=09    const struct resource *res);
->  void pci_reassigndev_resource_alignment(struct pci_dev *dev);
->  void pci_disable_bridge_window(struct pci_dev *dev);
-> +int pci_release_resource_tree(struct pci_dev *dev, int resno);
->  struct pci_bus *pci_bus_get(struct pci_bus *bus);
->  void pci_bus_put(struct pci_bus *bus);
-> =20
-> diff --git a/drivers/pci/setup-bus.c b/drivers/pci/setup-bus.c
-> index e5bbde75337d..18c8db2a6f28 100644
-> --- a/drivers/pci/setup-bus.c
-> +++ b/drivers/pci/setup-bus.c
-> @@ -1666,10 +1666,7 @@ static void pci_bridge_release_resources(struct pc=
-i_bus *bus,
-> =20
->  =09idx =3D pci_resource_num(dev, b_win);
-> =20
-> -=09/* If there are children, release them all */
-> -=09release_child_resources(b_win);
-> -
-> -=09ret =3D pci_release_resource(dev, idx);
-> +=09ret =3D pci_release_resource_tree(dev, idx);
->  =09if (ret)
->  =09=09return;
-> =20
-> @@ -2471,8 +2468,7 @@ int pci_do_resource_release_and_resize(struct pci_d=
-ev *pdev, int resno, int size
->  =09=09if (!resource_assigned(res))
->  =09=09=09continue;
-> =20
-> -=09=09release_child_resources(res);
-> -=09=09pci_release_resource(dev, i);
-> +=09=09pci_release_resource_tree(dev, i);
->  =09}
-> =20
->  =09/* Restore parents before their children */
-> @@ -2482,6 +2478,10 @@ int pci_do_resource_release_and_resize(struct pci_=
-dev *pdev, int resno, int size
-> =20
->  =09=09i =3D pci_resource_num(dev, res);
-> =20
-> +=09=09/* All saved resources were released once before the resize */
-> +=09=09if (WARN_ON_ONCE(resource_assigned(res)))
-> +=09=09=09continue;
-> +
->  =09=09pci_dev_res_restore(dev_res);
-> =20
->  =09=09if (pci_claim_resource(dev, i))
-> diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-> index a56e0cc3db58..8440c780bc92 100644
-> --- a/drivers/pci/setup-res.c
-> +++ b/drivers/pci/setup-res.c
-> @@ -498,6 +498,103 @@ int pci_release_resource(struct pci_dev *dev, int r=
-esno)
->  }
->  EXPORT_SYMBOL(pci_release_resource);
-> =20
-> +/*
-> + * Check whether @res of @dev can be released together with everything
-> + * underneath it. Directly underneath @res, only resources of the device=
-s
-> + * on the subordinate bus of @dev, or behind transparent bridges on it, =
-are
-> + * allowed, and the same applies to each of them in turn. Anything else,
-> + * such as a region requested by a driver or the BARs of enabled VFs, pi=
-ns
-> + * @res in place.
-> + */
-> +static bool pci_can_release_resource_tree(struct pci_dev *dev,
-> +=09=09=09=09=09  struct resource *res)
-> +{
-> +=09unsigned int children =3D 0, pci_children =3D 0;
-> +=09struct pci_bus *bus =3D dev->subordinate;
-> +=09struct pci_dev *child;
-> +=09struct resource *r;
-> +
-> +=09lockdep_assert_held_write(&resource_lock);
-> +
-> +=09resource_tree_for_each(res, r, true)
-> +=09=09children++;
-> +
-> +=09if (!children)
-> +=09=09return true;
-> +
-> +=09if (bus) {
-> +=09=09pci_bus_for_each_window_resource(bus, res, child, r) {
-> +=09=09=09pci_children++;
-> +=09=09=09if (!pci_can_release_resource_tree(child, r))
-> +=09=09=09=09return false;
-> +=09=09}
-> +=09}
-> +
-> +=09if (children !=3D pci_children) {
-> +=09=09int resno =3D pci_resource_num(dev, res);
-> +=09=09const char *res_name =3D pci_resource_name(dev, resno);
-> +
-> +=09=09pci_info(dev, "%s %pR: can't release; contains resources in use\n"=
-,
-> +=09=09=09 res_name, res);
-> +=09=09return false;
-> +=09}
-> +
-> +=09return true;
-> +}
-> +
-> +static void __pci_release_resource_tree(struct pci_dev *dev,
-> +=09=09=09=09=09struct resource *res)
-> +{
-> +=09int resno =3D pci_resource_num(dev, res);
-> +=09struct pci_bus *bus =3D dev->subordinate;
-> +=09struct pci_dev *child;
-> +=09struct resource *r;
-> +
-> +=09lockdep_assert_held_write(&resource_lock);
-> +
-> +=09if (bus) {
-> +=09=09pci_bus_for_each_window_resource(bus, res, child, r)
-> +=09=09=09__pci_release_resource_tree(child, r);
-> +=09}
-> +
-> +=09if (release_resource_locked(res)) {
-> +=09=09const char *res_name =3D pci_resource_name(dev, resno);
-> +
-> +=09=09pci_dbg(dev, "%s %pR: can't release\n", res_name, res);
-> +=09=09return;
-> +=09}
-> +
-> +=09pci_resource_post_release(dev, resno);
-> +}
-> +
-> +/**
-> + * pci_release_resource_tree - Release a PCI resource and its PCI descen=
-dants
-> + * @dev: PCI device
-> + * @resno: Resource number
-> + *
-> + * Release @resno of @dev and, recursively, the resources of the devices
-> + * on the subordinate bus underneath it, including those behind transpar=
-ent
-> + * bridges. If anything else resides underneath, nothing is released.
-> + *
-> + * Return: 0 on success, or -EBUSY if @resno could not be released.
-> + */
-> +int pci_release_resource_tree(struct pci_dev *dev, int resno)
-> +{
-> +=09struct resource *res =3D pci_resource_n(dev, resno);
-> +
-> +=09guard(write_lock)(&resource_lock);
-> +
-> +=09if (!resource_assigned(res))
-> +=09=09return 0;
-> +
-> +=09if (!pci_can_release_resource_tree(dev, res))
-> +=09=09return -EBUSY;
-> +
-> +=09__pci_release_resource_tree(dev, res);
-> +
-> +=09return 0;
-> +}
-> +
->  int pci_enable_resources(struct pci_dev *dev, int mask)
->  {
->  =09u16 cmd, old_cmd;
->=20
-
---8323328-740981936-1796170974=:26849--
