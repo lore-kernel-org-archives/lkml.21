@@ -1,123 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796212602;
-	b=UDHazd+kKOOwmJ8oM2dum3OOGkgef4MHyxLL6z3VnRMnP8WLyEUuMMTO7SbPR6gAp/7J
-	 kxy7zqDW3yBLmqhHJ6YdJz3RL/d9qKwHXPJSo+jV4FreGWYEZhZg4hrxliEl/sbjFbCL6
-	 U2I8xhKP3O/YqlpQ3sYd8N5bSMBivxZdBGhHONYGjgP+LApIglU1cgzSnCRZTpsfNKFOh
-	 aYhXlrZPsPLgeQgOKcWDINzgsuCR/8YddY58sfHg8aA4SL4IC8w1pYDGOB+juYs0FrjE6
-	 ecMLqs/XlbKtAKxcTIy8SnO7p7fFCZXIS0KldhrAZBXWOa1MBEQXzodyWDn5jcqC9kw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212602;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=dftKm73RqrGB7t0XRsKOyO/E3ZbxALYcTyeGbriqLN0=;
-	b=QJgzfsWoPKByiUvsh0YPcc6+oxG+Sa0wWd/GlXv5xViPdazrkcRsCX9H3WjMz3A2En9q
-	 HgyEYSWiWB1u+XAc1/nk0OLge98ZAt2yfgf9GKYofq8vkH8gn5pOjshUXaIAuFx4VeFIf
-	 hMqKb/j3uEoAuTBNUXZdqwvFRdCnNEqk0pLwLB/91q4yHOzZmGHZnkaqLwRYy+fsbOR9K
-	 7UQVHy6IlItsGzDChSwFik2dvI2Gv/pzM1mHoaKKFyCU2Fyz7MBQs3z9fFrMHolxjjnsO
-	 lWl6NBW3xnNyP8U96IaWIE4TmAY7pJPAwi1RqLuY9NswLcz0Vh18aWRabN7k4XFx3sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QmIi1SeK;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LwjIblnK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796212657;
+	b=eX0FktOH4Wm5kBFnTmtzgTiRXw27oSmcbMiX7l7ruvnW9CKC1wYiqjlEgwJEDSt3aC9z
+	 1Jqp7Xkl/pu5RL+pbIhT3E7e57LIqlh7MFndPxsfpNeA6uhkepHYzq44tHMK7tKjvL6Ml
+	 ELptr60ByiVOP73YK8Naod5W803+H8RoaiLec9TozNXm9XWGm4BZZDi8voioJwnydZ3Zm
+	 u9+2P8QuGxsCGLPJPKs9usomHeuddl9NJeyzDXp0NZle76WYzfZM9gfbjiCA6pdxZ5QjZ
+	 WJCNqFhRgepENf5DoxDCdRSSfORJIfsUA2fn3OVhYQ3/iplbRgPXRIiVcQliwzmQIgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212657;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer;
+	bh=MH8j+mxYt9Jcwg6objnpiI5M+4wC+PQThBHq5p8rZh8=;
+	b=roLo5iN9iStQT/enJ5H7i13Jn2fZj9fqe8ga0wpCa9H483JN+aWVYtFR3d78/qtP0Bjz
+	 pAQLP8dhGX/5Ts5tDn8SZIZQ+L2+cN+gxX46uZJouYsaHseaqVsS3+OCRQ76Oh2Y8DzoF
+	 V+ed6hgSrGdVT5OmmCYCX/qsvGkYPHxKv0G0XX1h3Du+8AUUFUapDeJT1OPILAFZ2TXkN
+	 /o1FCAzzlJHnTJSysGaSLAqktkGtjXOQssr284jJFuWKg3ZGJEjU1qJIE3FUjWJGpHIlj
+	 t93XL/wnaLLeITnvknQCROSLft8IdMVmMhYPPZZZ6aUkNQ3puwyu5l7xj8OT+ODc/xQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfT2lQkD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B813606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:56:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B813606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC2F606A31A;
+	Wed,  2 Dec 2026 11:57:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QmIi1SeK;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=LwjIblnK
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pGvc3829925
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 11:56:40 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	dftKm73RqrGB7t0XRsKOyO/E3ZbxALYcTyeGbriqLN0=; b=QmIi1SeKoQ3tKITw
-	1KMX1zV0gWzSBAylvi2BFbrcKmnav9qHlPjVCxrhPgqRQ1Ej3qe2CNhahdIsUlq9
-	IbdeyyoNIo7Oeu5Xx8G3eVXzC3Y2aTrk3oYhDhRSugYjHav9JbqT0OVpnYCFvf2E
-	OXAF9TVsAwpTiA79K5VpN8Xzb5GJEV27Fv7FXdu7GRMRULHq1jSih0v4RhztdGjf
-	8MJNBlsqFUHCEWylBoYpMm+P2CbBKPt63H24nfyuqg1zoiI/fx6GImVPTZlOm1mz
-	7lXASnihAbLKvAwoijFEHJ67RAHy0KVBH5HOg7u4ta9JMdTobANZYniHqutqL0Ol
-	r0tYaA==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9kck1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:56:39 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41f4ca1bfso10327198a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:56:39 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796212599; cv=none;
-        d=google.com; s=arc-20260327;
-        b=etZHM2llwQiV370JeDZ8rWubYIfTVJ0z0TMub6DyWjEzkCl3H38lxeKZ9vLOKSGUHa
-         Of3F5w16z9jgWxzfpHSnr6DwqEfpqcrAMY94tNf7Xt79vfm9k+xkYa+gE/ZRRYWVsoYB
-         ZwE4LZoy8J96dP70SyJcg0doq0sU10NO/jM9rk5ourWwd5F9GHbDFT8OruUlwcJZY8rJ
-         gTHXzWoFjJ1KZdCv4KeMrRBIOhHsTV/HGYbEYPQlx6PbNfNWp2wG52KxUAZN3iSKJ/cE
-         muVRtFzr/uwNjXtMz+0Nn4SPFad27wbrT4TE2z6LGzNbREoMludq15VZh+4jMxlpIR5U
-         qYKA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=dftKm73RqrGB7t0XRsKOyO/E3ZbxALYcTyeGbriqLN0=;
-        fh=K9cCVTJTHJU2BMdptrWWSwfJ/+tSCXdBIlg45gueGZo=;
-        b=Ez8MjXDQ9xVxtuGMp8dJ+CeMTT1lToqG+GOMLapY7nque/rec+RfptIWs7xoZOViE1
-         EFiuwlv4Awntw11ay5j+VGBr762mKr5FepIKQY5kG6wqeX1aaUxbDxq0ET733y/4LaB1
-         HV8x8HTrLUcLyI57vEtUBpr6dpoXEjmeFfMiS75GMR3IloxasmM7+DgV/FNaDHL6Zroh
-         Nt1iT0pf5LkCSGQmYojxk6ME2+iz92sd3m1aZCk6Wc1qMwSpp4xRCF6nDZXTnC9PgRCh
-         2K0tic98EFJgF77YYn1qiy4FoRgM0QEXhzmnEeH+K8Ps8uwoVKQWEwh9jVEIDrvrG44R
-         zSsA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796212599; x=1796817399; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dftKm73RqrGB7t0XRsKOyO/E3ZbxALYcTyeGbriqLN0=;
-        b=LwjIblnKNwtuAu6N7GLOXlG7fnl1yIO8zBoKhsADRVMW18sPxflgqwGBZH7hANL3x4
-         3ioe7T2fTfTBb+jUkP0Bdz/KVQlnNfNjMmGtbI66w/rG+hC6Gnqka0BRHsDFPc8ckb70
-         Z9XC6haLeCZPkODt6hrVdFDvNw4iitN2rzrveJ9UKTyy0wUgx7Htn5ZfV4VvYkDX4AO3
-         hhYY0ChnHG2kKfwQIljW1lMvRLcSd++QxBFd5OJUO/ga8/aeB1b22YKgWQJ2xFZyVnRf
-         f3C7jQy4hrqzzDWLAymGxvrGL+wREmbHz9na13FbQ5oE0/gmsCm9wVb/Keseij8OSu+M
-         5ltg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212599; x=1796817399;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dftKm73RqrGB7t0XRsKOyO/E3ZbxALYcTyeGbriqLN0=;
-        b=xZx0nl6T8Sl5yXpyI9b3vZwbIw4iyDWLcPPROnk958Q+5ZIlfEH64scwzyw39azaqM
-         jBjK7dRskzlt5uIfhzmAN8Sf//ZcDkbFB2Cy54CSzsDRD4FeEYcfDCXsw6yYBcjm90WO
-         XNVFoo8dHLF1l3BrT787pDTTQkeKS8Ozy1T/7LTwDX1eCvsATuw/gDeGTCX1hjSDysm7
-         ZYlK6b3PHsen8aXbktdWTpY0tdbBaT7JlFc+S2v6zf8xte1Hmrlb18L82pG2dP8JOO4D
-         3vxtgMeEQdtmgjikLc+qAdZGWdiEbsvG+V9eJIhmwBWA2PV9C4cSwDeJROykknp8HRBf
-         Gv4g==
-X-Forwarded-Encrypted: i=1; AL+hErECXR5TKNAmt1GFvelXTYU1q76hhftsHG9yPxIaE6VTBfxRByfZDaZSR5z/Hj2MopK/HB+bAamD4kKJCw0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9OoW6BU80R26AmqbShwStA+QVeZNyM3iLFg9fxPZ2fEwWhN64i
-	XpHw77gMMiYOE++dQkuSEdBBVWi97u81+i5smpfN8cC2cXHzq+J1tTeQh3Hdoe1ibzEGp9fMKLI
-	MVq2Czf+tOxGK7zOzo9/fQn9wr0djBD4rPAH3TmS8cr2Z/LZbaq6KJRoErVoOdypcNT3JQZmmk+
-	ZJI8lIaEnt4dUK/lix4lE7O8oQhdok5jl/SQFmu9ybzQ==
-X-Gm-Gg: AZFdTZc1Kj482xsKIJ8hzg7prMJxtHed8aVl68h3bYthejKcHt/tLDu2x6qqy8uvJ0D
-	U95nkKgRDYk7DNpu42FqoYnXnJHMtwFQZljPy3GoGtS1vBYmBoOEqbXdcp5XIv6AtvH6wir9+M+
-	bVRtLoP8fWZXZGWKyQ8A6f6jJ7J9vNfMJNytquKGgat1kZw+fdWqG9kw/o2A==
-X-Received: by 2002:a17:90b:3e8a:b0:3b5:8d10:28b2 with SMTP id 98e67ed59e1d1-3b58d102a71mr7852190a91.44.1796212598473;
-        Wed, 02 Dec 2026 03:56:38 -0800 (PST)
-X-Received: by 2002:a17:90b:3e8a:b0:3b5:8d10:28b2 with SMTP id
- 98e67ed59e1d1-3b58d102a71mr7852171a91.44.1796212597852; Wed, 02 Dec 2026
- 03:56:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BfT2lQkD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F7971F00893;
+	Wed,  2 Dec 2026 11:57:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796212657;
+	bh=MH8j+mxYt9Jcwg6objnpiI5M+4wC+PQThBHq5p8rZh8=;
+	h=From:Date:Subject:To:Cc;
+	b=BfT2lQkDM2bBhZU26013G3ktXQhCZPVc2qCUwIGN+SNs/NwyEe9gL172dqPZsarSi
+	 EcTUwdP7Xec12inIPYeu5BNeZmdbg00KC3K1f/78Na6kQOqcXcpgBqAPw62ymgsx5d
+	 S/FTGYm6JvS6fMFsZfQ1cEPTMCjYy0zG/pcItQcZKqqHm5eZo0nczLzplHNiAOx3Dp
+	 DFJdMfyUfYbutMwSh39qNTXrIqpCmprp89A8UzUwQrsmkX3yw47Rud9feI5TplHu7d
+	 /h8BvGGGrkESfIqL/a1Y9/I5gOtITwsZb/2jnEfTTEGBa0YIor0TcYXllFz2WMnjJm
+	 eqJlRDoITVKGw==
+From: Linus Walleij <linusw@kernel.org>
+Date: Wed, 02 Dec 2026 12:57:34 +0100
+Subject: [PATCH v2] wifi: ralink: Add RT2880F iNIC PCI driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,1234 +52,2200 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
-In-Reply-To: <20261202-ux500-epod-regulator-removal-v3-1-9778bff59110@kernel.org>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 12:56:25 +0100
-X-Gm-Features: Aa3M54qBx2MQEFbL9VwtMjRn8twQ_PII-ePzaLHOzYC9LY0U-ZRPgv2qf2OmfGo
-Message-ID: <CAPx+jO_gxYwqMmdWzQVYBApTzDrSsg+N80oBX-HWT7jTiGDASw@mail.gmail.com>
-Subject: Re: [PATCH v3] mfd/regulator: db8500-prcmu: Remove EPOD regulators
-To: Linus Walleij <linusw@kernel.org>
-Cc: Lee Jones <lee@kernel.org>, Mark Brown <broonie@kernel.org>,
-        Liam Girdwood <lgirdwood@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
-        mfd@lists.linux.dev, linux-pm@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-GUID: Rmf_RTqtKIpb3KJyzq12TlQBe5yhltqH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfX4zVjRd8R1xIy
- DjERzZsu/DvyT5+emcRPfhBE3JVodinpC9B1amX8BUQBb7JsL6HjeQdvfjB65FeH+p0ZCEB7qEN
- TjpfUHknBos+T+wPSqIQA9jIeE+4TXQ=
-X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b100777 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=ZpdpYltYx_vBUK5n70dp:22 a=bC-a23v3AAAA:8 a=VwQbUJbxAAAA:8 a=THCAyMpEAAAA:8
- a=lCjIaNqyZs2VjX_mlEoA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
- a=FO4_E8m0qiDe52t0p3_H:22 a=f-k5L-8_opSuh5aoZQdv:22
-X-Proofpoint-ORIG-GUID: Rmf_RTqtKIpb3KJyzq12TlQBe5yhltqH
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA0NyBTYWx0ZWRfX2Tg3ZjbY3uA8
- 5LRWf8F9glGsYiBegMvxZo6zswH64p4Wu02xiOImJicRVK/Io7jvIuIKxDRx/ATCVFmLfkJbKWU
- OeRWJhU2ZjSwxryEafCbwh64OHRyZwCiUhrprmm4TttYcZsVQw/80RLKahPYeBwvGme5NJ0FUA0
- DzJax/ofPOeqYY5CQ56+UBV+v+bGRbHgMBBgslaNz6YHAF0m7Un2XPNILTJO5d4ez8KDEqv+mXk
- sOYtSMA4XcWEpuF4YLqBksgT++xgc+ZK50EntlnC2PC3zKbNcPY14xv/pKTKwagfFsrw/VoDmvS
- H7C3Sb4i2icMljDYs4Ut5MmD6kVMQSvzuI3KSWoVoRmvhqkTrM5RN44p42sn/vhvyFvEPtiBNoo
- fNJzgLc9BZo5z0Wu/AghMuMeDSbjy+l/8PCZ3hNJ8BL+924GjgbDFm2viExc93Esvg2jpHQYxZR
- 92bdqZCjC0idE3s7KVA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
- malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020047
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-ralink-inic-v2-1-cab2cddee326@kernel.org>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/1XMsQrCMBAA0F8JNzeSCySRTv6HdKjx0h4tqVwkK
+ CX/LhYcXN/wdigkTAV6tYNQ5cJbhl7ZTkGcxzyR5jv0CqyxHhFRy7hyXjRnjppCcMmgRTQeOgU
+ PocSvY7sOnYKZy3OT95FX/OrvcX9PRY063s4pBkQfnb8sJJnW0yYTDK21D9pHHqqnAAAA
+X-Change-ID: 20261111-ralink-inic-e775f0121106
+To: Johannes Berg <johannes@sipsolutions.net>, 
+ Stanislaw Gruszka <stf_xl@wp.pl>, Linus Walleij <linusw@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-wireless@vger.kernel.org
+X-Mailer: b4 0.16.0
 
-On Wed, Dec 2, 2026 at 11:05=E2=80=AFAM Linus Walleij <linusw@kernel.org> w=
-rote:
->
-> Remove the obsolete DB8500 PRCMU regulator drivers.
->
-> Drop the regulator build hooks and the db8500-prcmu-regulators MFD
-> cell now that EPODs are power domains.
->
-> Acked-by: Mark Brown <broonie@kernel.org>
-> Signed-off-by: Linus Walleij <linusw@kernel.org>
+The RT2880F runs the WLAN MAC and encryption on an embedded MIPS CPU.
+Ethernet data and RaCfg control messages share PCI DMA rings, with an
+outer tag selecting the firmware interface. Load the original PCI AP
+firmware 2.0.0.0 (20090310) through FW_LOADER.
 
-Nice!
+Use CFG80211/nl80211 for AP configuration, station events and key
+management, with hostapd handling authentication and EAPOL. The packet
+path uses the DMA API, NAPI and GRO.
 
-Reviewed-by: Ulf Hansson <ulfh@kernel.org>
+Derive conservative regulatory power restrictions from FCC test report
+RF970821H05. Apply the firmware power setting before enabling beacons
+and keep per-rate powers at their EEPROM calibration values.
 
-Kind regards
-Uffe
+Features:
+- One 2.4 GHz 802.11b/g AP on channels 1-11.
+- Open and WPA2-PSK/CCMP operation with controlled-port filtering.
+- Pairwise keys, deferred GTK activation and live CCMP sequence queries.
+- A conservative 20 dBm EIRP bound for DIR-685, with regulatory shutdown.
 
-> ---
-> Let's just merge this, it is ACKed and prerequisites are in place
-> in the powerdomain subsystem.
-> ---
-> Changes in v3:
-> - Rebased on for-mfd-next.
-> - Drop the stale REGULATOR_DB8500_PRCMU select from the Ux500 Kconfig.
-> - Link to v2: https://patch.msgid.link/20261127-ux500-epod-regulator-remo=
-val-v2-1-0ccab0f430fd@kernel.org
->
-> Changes in v2:
-> - Rebased on for-mfd-next.
-> - Link to v1: https://patch.msgid.link/20261115-ux500-epod-regulator-remo=
-val-v1-1-f550c95dfa9c@kernel.org
-> ---
->  arch/arm/mach-ux500/Kconfig            |   1 -
->  drivers/mfd/db8500-prcmu.c             | 239 ----------------
->  drivers/regulator/Kconfig              |  11 -
->  drivers/regulator/Makefile             |   2 -
->  drivers/regulator/db8500-prcmu.c       | 501 ---------------------------=
-------
->  drivers/regulator/dbx500-prcmu.c       | 155 ----------
->  drivers/regulator/dbx500-prcmu.h       |  55 ----
->  include/linux/regulator/db8500-prcmu.h |  38 ---
->  8 files changed, 1002 deletions(-)
->
-> diff --git a/arch/arm/mach-ux500/Kconfig b/arch/arm/mach-ux500/Kconfig
-> index c18def269137..fa3b0992d1a1 100644
-> --- a/arch/arm/mach-ux500/Kconfig
-> +++ b/arch/arm/mach-ux500/Kconfig
-> @@ -26,7 +26,6 @@ menuconfig ARCH_U8500
->         select PL310_ERRATA_753970 if CACHE_L2X0
->         select PM_GENERIC_DOMAINS if PM
->         select REGULATOR
-> -       select REGULATOR_DB8500_PRCMU
->         select REGULATOR_FIXED_VOLTAGE
->         select SOC_BUS
->         select RESET_CONTROLLER
-> diff --git a/drivers/mfd/db8500-prcmu.c b/drivers/mfd/db8500-prcmu.c
-> index cdfcbeb2a88c..f85901f47a97 100644
-> --- a/drivers/mfd/db8500-prcmu.c
-> +++ b/drivers/mfd/db8500-prcmu.c
-> @@ -34,8 +34,6 @@
->  #include <linux/mfd/core.h>
->  #include <linux/mfd/db8500-prcmu.h>
->  #include <linux/mfd/abx500/ab8500.h>
-> -#include <linux/regulator/db8500-prcmu.h>
-> -#include <linux/regulator/machine.h>
->  #include "db8500-prcmu-regs.h"
->
->  /* Index of different voltages to be used when accessing AVSData */
-> @@ -2704,249 +2702,12 @@ static void init_prcm_registers(void)
->         writel(val, (PRCM_A9PL_FORCE_CLKEN));
->  }
->
-> -/*
-> - * Power domain switches (ePODs) modeled as regulators for the DB8500 So=
-C
-> - */
-> -static struct regulator_consumer_supply db8500_vape_consumers[] =3D {
-> -       REGULATOR_SUPPLY("v-ape", NULL),
-> -       REGULATOR_SUPPLY("v-i2c", "nmk-i2c.0"),
-> -       REGULATOR_SUPPLY("v-i2c", "nmk-i2c.1"),
-> -       REGULATOR_SUPPLY("v-i2c", "nmk-i2c.2"),
-> -       REGULATOR_SUPPLY("v-i2c", "nmk-i2c.3"),
-> -       REGULATOR_SUPPLY("v-i2c", "nmk-i2c.4"),
-> -       /* "v-mmc" changed to "vcore" in the mainline kernel */
-> -       REGULATOR_SUPPLY("vcore", "sdi0"),
-> -       REGULATOR_SUPPLY("vcore", "sdi1"),
-> -       REGULATOR_SUPPLY("vcore", "sdi2"),
-> -       REGULATOR_SUPPLY("vcore", "sdi3"),
-> -       REGULATOR_SUPPLY("vcore", "sdi4"),
-> -       REGULATOR_SUPPLY("v-dma", "dma40.0"),
-> -       REGULATOR_SUPPLY("v-ape", "ab8500-usb.0"),
-> -       /* "v-uart" changed to "vcore" in the mainline kernel */
-> -       REGULATOR_SUPPLY("vcore", "uart0"),
-> -       REGULATOR_SUPPLY("vcore", "uart1"),
-> -       REGULATOR_SUPPLY("vcore", "uart2"),
-> -       REGULATOR_SUPPLY("v-ape", "nmk-ske-keypad.0"),
-> -       REGULATOR_SUPPLY("v-hsi", "ste_hsi.0"),
-> -       REGULATOR_SUPPLY("vddvario", "smsc911x.0"),
-> -};
-> -
-> -static struct regulator_consumer_supply db8500_vsmps2_consumers[] =3D {
-> -       REGULATOR_SUPPLY("musb_1v8", "ab8500-usb.0"),
-> -       /* AV8100 regulator */
-> -       REGULATOR_SUPPLY("hdmi_1v8", "0-0070"),
-> -};
-> -
-> -static struct regulator_consumer_supply db8500_b2r2_mcde_consumers[] =3D=
- {
-> -       REGULATOR_SUPPLY("vsupply", "b2r2_bus"),
-> -       REGULATOR_SUPPLY("vsupply", "mcde"),
-> -};
-> -
-> -/* SVA MMDSP regulator switch */
-> -static struct regulator_consumer_supply db8500_svammdsp_consumers[] =3D =
-{
-> -       REGULATOR_SUPPLY("sva-mmdsp", "cm_control"),
-> -};
-> -
-> -/* SVA pipe regulator switch */
-> -static struct regulator_consumer_supply db8500_svapipe_consumers[] =3D {
-> -       REGULATOR_SUPPLY("sva-pipe", "cm_control"),
-> -};
-> -
-> -/* SIA MMDSP regulator switch */
-> -static struct regulator_consumer_supply db8500_siammdsp_consumers[] =3D =
-{
-> -       REGULATOR_SUPPLY("sia-mmdsp", "cm_control"),
-> -};
-> -
-> -/* SIA pipe regulator switch */
-> -static struct regulator_consumer_supply db8500_siapipe_consumers[] =3D {
-> -       REGULATOR_SUPPLY("sia-pipe", "cm_control"),
-> -};
-> -
-> -static struct regulator_consumer_supply db8500_sga_consumers[] =3D {
-> -       REGULATOR_SUPPLY("v-mali", NULL),
-> -};
-> -
-> -/* ESRAM1 and 2 regulator switch */
-> -static struct regulator_consumer_supply db8500_esram12_consumers[] =3D {
-> -       REGULATOR_SUPPLY("esram12", "cm_control"),
-> -};
-> -
-> -/* ESRAM3 and 4 regulator switch */
-> -static struct regulator_consumer_supply db8500_esram34_consumers[] =3D {
-> -       REGULATOR_SUPPLY("v-esram34", "mcde"),
-> -       REGULATOR_SUPPLY("esram34", "cm_control"),
-> -       REGULATOR_SUPPLY("lcla_esram", "dma40.0"),
-> -};
-> -
-> -static struct regulator_init_data db8500_regulators[DB8500_NUM_REGULATOR=
-S] =3D {
-> -       [DB8500_REGULATOR_VAPE] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-vape",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -                       .always_on =3D true,
-> -               },
-> -               .consumer_supplies =3D db8500_vape_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_vape_consume=
-rs),
-> -       },
-> -       [DB8500_REGULATOR_VARM] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-varm",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VMODEM] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-vmodem",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VPLL] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-vpll",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VSMPS1] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-vsmps1",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VSMPS2] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-vsmps2",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_vsmps2_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_vsmps2_consu=
-mers),
-> -       },
-> -       [DB8500_REGULATOR_VSMPS3] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-vsmps3",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VRF1] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-vrf1",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SVAMMDSP] =3D {
-> -               /* dependency to u8500-vape is handled outside regulator =
-framework */
-> -               .constraints =3D {
-> -                       .name =3D "db8500-sva-mmdsp",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_svammdsp_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_svammdsp_con=
-sumers),
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SVAMMDSPRET] =3D {
-> -               .constraints =3D {
-> -                       /* "ret" means "retention" */
-> -                       .name =3D "db8500-sva-mmdsp-ret",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SVAPIPE] =3D {
-> -               /* dependency to u8500-vape is handled outside regulator =
-framework */
-> -               .constraints =3D {
-> -                       .name =3D "db8500-sva-pipe",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_svapipe_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_svapipe_cons=
-umers),
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SIAMMDSP] =3D {
-> -               /* dependency to u8500-vape is handled outside regulator =
-framework */
-> -               .constraints =3D {
-> -                       .name =3D "db8500-sia-mmdsp",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_siammdsp_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_siammdsp_con=
-sumers),
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SIAMMDSPRET] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-sia-mmdsp-ret",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SIAPIPE] =3D {
-> -               /* dependency to u8500-vape is handled outside regulator =
-framework */
-> -               .constraints =3D {
-> -                       .name =3D "db8500-sia-pipe",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_siapipe_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_siapipe_cons=
-umers),
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SGA] =3D {
-> -               .supply_regulator =3D "db8500-vape",
-> -               .constraints =3D {
-> -                       .name =3D "db8500-sga",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_sga_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_sga_consumer=
-s),
-> -
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_B2R2_MCDE] =3D {
-> -               .supply_regulator =3D "db8500-vape",
-> -               .constraints =3D {
-> -                       .name =3D "db8500-b2r2-mcde",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_b2r2_mcde_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_b2r2_mcde_co=
-nsumers),
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_ESRAM12] =3D {
-> -               /*
-> -                * esram12 is set in retention and supplied by Vsafe when=
- Vape is off,
-> -                * no need to hold Vape
-> -                */
-> -               .constraints =3D {
-> -                       .name =3D "db8500-esram12",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_esram12_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_esram12_cons=
-umers),
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_ESRAM12RET] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-esram12-ret",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_ESRAM34] =3D {
-> -               /*
-> -                * esram34 is set in retention and supplied by Vsafe when=
- Vape is off,
-> -                * no need to hold Vape
-> -                */
-> -               .constraints =3D {
-> -                       .name =3D "db8500-esram34",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -               .consumer_supplies =3D db8500_esram34_consumers,
-> -               .num_consumer_supplies =3D ARRAY_SIZE(db8500_esram34_cons=
-umers),
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_ESRAM34RET] =3D {
-> -               .constraints =3D {
-> -                       .name =3D "db8500-esram34-ret",
-> -                       .valid_ops_mask =3D REGULATOR_CHANGE_STATUS,
-> -               },
-> -       },
-> -};
-> -
->  static const struct mfd_cell common_prcmu_devs[] =3D {
->         MFD_CELL_NAME("db8500_wdt"),
->         MFD_CELL_NAME("db8500-cpuidle"),
->  };
->
->  static const struct mfd_cell db8500_prcmu_devs[] =3D {
-> -       MFD_CELL_OF("db8500-prcmu-regulators", NULL,
-> -                   &db8500_regulators, sizeof(db8500_regulators), 0,
-> -                   "stericsson,db8500-prcmu-regulator"),
->         MFD_CELL_OF("db8500-thermal",
->                     NULL, NULL, 0, 0, "stericsson,db8500-thermal"),
->  };
-> diff --git a/drivers/regulator/Kconfig b/drivers/regulator/Kconfig
-> index 83a76b78e58c..5de063ef7abe 100644
-> --- a/drivers/regulator/Kconfig
-> +++ b/drivers/regulator/Kconfig
-> @@ -408,17 +408,6 @@ config REGULATOR_DA9211
->           step down converter 12A or 16A DC-DC Buck controlled through an=
- I2C
->           interface.
->
-> -config REGULATOR_DBX500_PRCMU
-> -       bool
-> -
-> -config REGULATOR_DB8500_PRCMU
-> -       bool "ST-Ericsson DB8500 Voltage Domain Regulators"
-> -       depends on MFD_DB8500_PRCMU
-> -       select REGULATOR_DBX500_PRCMU
-> -       help
-> -         This driver supports the voltage domain regulators controlled b=
-y the
-> -         DB8500 PRCMU
-> -
->  config REGULATOR_FAN53555
->         tristate "Fairchild FAN53555 Regulator"
->         depends on I2C
-> diff --git a/drivers/regulator/Makefile b/drivers/regulator/Makefile
-> index 6aabcc54382a..025a5ac55f8b 100644
-> --- a/drivers/regulator/Makefile
-> +++ b/drivers/regulator/Makefile
-> @@ -48,8 +48,6 @@ obj-$(CONFIG_REGULATOR_DA9063)        +=3D da9063-regul=
-ator.o
->  obj-$(CONFIG_REGULATOR_DA9121) +=3D da9121-regulator.o
->  obj-$(CONFIG_REGULATOR_DA9210) +=3D da9210-regulator.o
->  obj-$(CONFIG_REGULATOR_DA9211) +=3D da9211-regulator.o
-> -obj-$(CONFIG_REGULATOR_DBX500_PRCMU) +=3D dbx500-prcmu.o
-> -obj-$(CONFIG_REGULATOR_DB8500_PRCMU) +=3D db8500-prcmu.o
->  obj-$(CONFIG_REGULATOR_FAN53555) +=3D fan53555.o
->  obj-$(CONFIG_REGULATOR_FAN53880) +=3D fan53880.o
->  obj-$(CONFIG_REGULATOR_GPIO) +=3D gpio-regulator.o
-> diff --git a/drivers/regulator/db8500-prcmu.c b/drivers/regulator/db8500-=
-prcmu.c
-> deleted file mode 100644
-> index 751fe36580fa..000000000000
-> --- a/drivers/regulator/db8500-prcmu.c
-> +++ /dev/null
-> @@ -1,501 +0,0 @@
-> -// SPDX-License-Identifier: GPL-2.0-only
-> -/*
-> - * Copyright (C) ST-Ericsson SA 2010
-> - *
-> - * Authors: Sundar Iyer <sundar.iyer@stericsson.com> for ST-Ericsson
-> - *          Bengt Jonsson <bengt.g.jonsson@stericsson.com> for ST-Ericss=
-on
-> - *
-> - * Power domain regulators on DB8500
-> - */
-> -
-> -#include <linux/kernel.h>
-> -#include <linux/init.h>
-> -#include <linux/err.h>
-> -#include <linux/spinlock.h>
-> -#include <linux/platform_device.h>
-> -#include <linux/mfd/db8500-prcmu.h>
-> -#include <linux/regulator/driver.h>
-> -#include <linux/regulator/machine.h>
-> -#include <linux/regulator/db8500-prcmu.h>
-> -#include <linux/regulator/of_regulator.h>
-> -#include <linux/of.h>
-> -#include <linux/module.h>
-> -#include "dbx500-prcmu.h"
-> -
-> -static int db8500_regulator_enable(struct regulator_dev *rdev)
-> -{
-> -       struct dbx500_regulator_info *info =3D rdev_get_drvdata(rdev);
-> -
-> -       if (info =3D=3D NULL)
-> -               return -EINVAL;
-> -
-> -       dev_vdbg(rdev_get_dev(rdev), "regulator-%s-enable\n",
-> -               info->desc.name);
-> -
-> -       if (!info->is_enabled) {
-> -               info->is_enabled =3D true;
-> -               if (!info->exclude_from_power_state)
-> -                       power_state_active_enable();
-> -       }
-> -
-> -       return 0;
-> -}
-> -
-> -static int db8500_regulator_disable(struct regulator_dev *rdev)
-> -{
-> -       struct dbx500_regulator_info *info =3D rdev_get_drvdata(rdev);
-> -       int ret =3D 0;
-> -
-> -       if (info =3D=3D NULL)
-> -               return -EINVAL;
-> -
-> -       dev_vdbg(rdev_get_dev(rdev), "regulator-%s-disable\n",
-> -               info->desc.name);
-> -
-> -       if (info->is_enabled) {
-> -               info->is_enabled =3D false;
-> -               if (!info->exclude_from_power_state)
-> -                       ret =3D power_state_active_disable();
-> -       }
-> -
-> -       return ret;
-> -}
-> -
-> -static int db8500_regulator_is_enabled(struct regulator_dev *rdev)
-> -{
-> -       struct dbx500_regulator_info *info =3D rdev_get_drvdata(rdev);
-> -
-> -       if (info =3D=3D NULL)
-> -               return -EINVAL;
-> -
-> -       dev_vdbg(rdev_get_dev(rdev), "regulator-%s-is_enabled (is_enabled=
-):"
-> -               " %i\n", info->desc.name, info->is_enabled);
-> -
-> -       return info->is_enabled;
-> -}
-> -
-> -/* db8500 regulator operations */
-> -static const struct regulator_ops db8500_regulator_ops =3D {
-> -       .enable                 =3D db8500_regulator_enable,
-> -       .disable                =3D db8500_regulator_disable,
-> -       .is_enabled             =3D db8500_regulator_is_enabled,
-> -};
-> -
-> -/*
-> - * EPOD control
-> - */
-> -static bool epod_on[NUM_EPOD_ID];
-> -static bool epod_ramret[NUM_EPOD_ID];
-> -
-> -static int enable_epod(u16 epod_id, bool ramret)
-> -{
-> -       int ret;
-> -
-> -       if (ramret) {
-> -               if (!epod_on[epod_id]) {
-> -                       ret =3D db8500_prcmu_set_epod(epod_id, EPOD_STATE=
-_RAMRET);
-> -                       if (ret < 0)
-> -                               return ret;
-> -               }
-> -               epod_ramret[epod_id] =3D true;
-> -       } else {
-> -               ret =3D db8500_prcmu_set_epod(epod_id, EPOD_STATE_ON);
-> -               if (ret < 0)
-> -                       return ret;
-> -               epod_on[epod_id] =3D true;
-> -       }
-> -
-> -       return 0;
-> -}
-> -
-> -static int disable_epod(u16 epod_id, bool ramret)
-> -{
-> -       int ret;
-> -
-> -       if (ramret) {
-> -               if (!epod_on[epod_id]) {
-> -                       ret =3D db8500_prcmu_set_epod(epod_id, EPOD_STATE=
-_OFF);
-> -                       if (ret < 0)
-> -                               return ret;
-> -               }
-> -               epod_ramret[epod_id] =3D false;
-> -       } else {
-> -               if (epod_ramret[epod_id]) {
-> -                       ret =3D db8500_prcmu_set_epod(epod_id, EPOD_STATE=
-_RAMRET);
-> -                       if (ret < 0)
-> -                               return ret;
-> -               } else {
-> -                       ret =3D db8500_prcmu_set_epod(epod_id, EPOD_STATE=
-_OFF);
-> -                       if (ret < 0)
-> -                               return ret;
-> -               }
-> -               epod_on[epod_id] =3D false;
-> -       }
-> -
-> -       return 0;
-> -}
-> -
-> -/*
-> - * Regulator switch
-> - */
-> -static int db8500_regulator_switch_enable(struct regulator_dev *rdev)
-> -{
-> -       struct dbx500_regulator_info *info =3D rdev_get_drvdata(rdev);
-> -       int ret;
-> -
-> -       if (info =3D=3D NULL)
-> -               return -EINVAL;
-> -
-> -       dev_vdbg(rdev_get_dev(rdev), "regulator-switch-%s-enable\n",
-> -               info->desc.name);
-> -
-> -       ret =3D enable_epod(info->epod_id, info->is_ramret);
-> -       if (ret < 0) {
-> -               dev_err(rdev_get_dev(rdev),
-> -                       "regulator-switch-%s-enable: prcmu call failed\n"=
-,
-> -                       info->desc.name);
-> -               goto out;
-> -       }
-> -
-> -       info->is_enabled =3D true;
-> -out:
-> -       return ret;
-> -}
-> -
-> -static int db8500_regulator_switch_disable(struct regulator_dev *rdev)
-> -{
-> -       struct dbx500_regulator_info *info =3D rdev_get_drvdata(rdev);
-> -       int ret;
-> -
-> -       if (info =3D=3D NULL)
-> -               return -EINVAL;
-> -
-> -       dev_vdbg(rdev_get_dev(rdev), "regulator-switch-%s-disable\n",
-> -               info->desc.name);
-> -
-> -       ret =3D disable_epod(info->epod_id, info->is_ramret);
-> -       if (ret < 0) {
-> -               dev_err(rdev_get_dev(rdev),
-> -                       "regulator_switch-%s-disable: prcmu call failed\n=
-",
-> -                       info->desc.name);
-> -               goto out;
-> -       }
-> -
-> -       info->is_enabled =3D false;
-> -out:
-> -       return ret;
-> -}
-> -
-> -static int db8500_regulator_switch_is_enabled(struct regulator_dev *rdev=
-)
-> -{
-> -       struct dbx500_regulator_info *info =3D rdev_get_drvdata(rdev);
-> -
-> -       if (info =3D=3D NULL)
-> -               return -EINVAL;
-> -
-> -       dev_vdbg(rdev_get_dev(rdev),
-> -               "regulator-switch-%s-is_enabled (is_enabled): %i\n",
-> -               info->desc.name, info->is_enabled);
-> -
-> -       return info->is_enabled;
-> -}
-> -
-> -static const struct regulator_ops db8500_regulator_switch_ops =3D {
-> -       .enable                 =3D db8500_regulator_switch_enable,
-> -       .disable                =3D db8500_regulator_switch_disable,
-> -       .is_enabled             =3D db8500_regulator_switch_is_enabled,
-> -};
-> -
-> -/*
-> - * Regulator information
-> - */
-> -static struct dbx500_regulator_info
-> -dbx500_regulator_info[DB8500_NUM_REGULATORS] =3D {
-> -       [DB8500_REGULATOR_VAPE] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-vape",
-> -                       .of_match =3D of_match_ptr("db8500_vape"),
-> -                       .id     =3D DB8500_REGULATOR_VAPE,
-> -                       .ops    =3D &db8500_regulator_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VARM] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-varm",
-> -                       .of_match =3D of_match_ptr("db8500_varm"),
-> -                       .id     =3D DB8500_REGULATOR_VARM,
-> -                       .ops    =3D &db8500_regulator_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VMODEM] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-vmodem",
-> -                       .of_match =3D of_match_ptr("db8500_vmodem"),
-> -                       .id     =3D DB8500_REGULATOR_VMODEM,
-> -                       .ops    =3D &db8500_regulator_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VPLL] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-vpll",
-> -                       .of_match =3D of_match_ptr("db8500_vpll"),
-> -                       .id     =3D DB8500_REGULATOR_VPLL,
-> -                       .ops    =3D &db8500_regulator_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VSMPS1] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-vsmps1",
-> -                       .of_match =3D of_match_ptr("db8500_vsmps1"),
-> -                       .id     =3D DB8500_REGULATOR_VSMPS1,
-> -                       .ops    =3D &db8500_regulator_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VSMPS2] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-vsmps2",
-> -                       .of_match =3D of_match_ptr("db8500_vsmps2"),
-> -                       .id     =3D DB8500_REGULATOR_VSMPS2,
-> -                       .ops    =3D &db8500_regulator_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -                       .fixed_uV =3D 1800000,
-> -                       .n_voltages =3D 1,
-> -               },
-> -               .exclude_from_power_state =3D true,
-> -       },
-> -       [DB8500_REGULATOR_VSMPS3] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-vsmps3",
-> -                       .of_match =3D of_match_ptr("db8500_vsmps3"),
-> -                       .id     =3D DB8500_REGULATOR_VSMPS3,
-> -                       .ops    =3D &db8500_regulator_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_VRF1] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-vrf1",
-> -                       .of_match =3D of_match_ptr("db8500_vrf1"),
-> -                       .id     =3D DB8500_REGULATOR_VRF1,
-> -                       .ops    =3D &db8500_regulator_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SVAMMDSP] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-sva-mmdsp",
-> -                       .of_match =3D of_match_ptr("db8500_sva_mmdsp"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_SVAMMDSP,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_SVAMMDSP,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SVAMMDSPRET] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-sva-mmdsp-ret",
-> -                       .of_match =3D of_match_ptr("db8500_sva_mmdsp_ret"=
-),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_SVAMMDSPRET,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_SVAMMDSP,
-> -               .is_ramret =3D true,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SVAPIPE] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-sva-pipe",
-> -                       .of_match =3D of_match_ptr("db8500_sva_pipe"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_SVAPIPE,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_SVAPIPE,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SIAMMDSP] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-sia-mmdsp",
-> -                       .of_match =3D of_match_ptr("db8500_sia_mmdsp"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_SIAMMDSP,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_SIAMMDSP,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SIAMMDSPRET] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-sia-mmdsp-ret",
-> -                       .of_match =3D of_match_ptr("db8500_sia_mmdsp_ret"=
-),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_SIAMMDSPRET,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_SIAMMDSP,
-> -               .is_ramret =3D true,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SIAPIPE] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-sia-pipe",
-> -                       .of_match =3D of_match_ptr("db8500_sia_pipe"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_SIAPIPE,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_SIAPIPE,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_SGA] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-sga",
-> -                       .of_match =3D of_match_ptr("db8500_sga"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_SGA,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_SGA,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_B2R2_MCDE] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-b2r2-mcde",
-> -                       .of_match =3D of_match_ptr("db8500_b2r2_mcde"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_B2R2_MCDE,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_B2R2_MCDE,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_ESRAM12] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-esram12",
-> -                       .of_match =3D of_match_ptr("db8500_esram12"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_ESRAM12,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id        =3D EPOD_ID_ESRAM12,
-> -               .is_enabled     =3D true,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_ESRAM12RET] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-esram12-ret",
-> -                       .of_match =3D of_match_ptr("db8500_esram12_ret"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_ESRAM12RET,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_ESRAM12,
-> -               .is_ramret =3D true,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_ESRAM34] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-esram34",
-> -                       .of_match =3D of_match_ptr("db8500_esram34"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_ESRAM34,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id        =3D EPOD_ID_ESRAM34,
-> -               .is_enabled     =3D true,
-> -       },
-> -       [DB8500_REGULATOR_SWITCH_ESRAM34RET] =3D {
-> -               .desc =3D {
-> -                       .name   =3D "db8500-esram34-ret",
-> -                       .of_match =3D of_match_ptr("db8500_esram34_ret"),
-> -                       .id     =3D DB8500_REGULATOR_SWITCH_ESRAM34RET,
-> -                       .ops    =3D &db8500_regulator_switch_ops,
-> -                       .type   =3D REGULATOR_VOLTAGE,
-> -                       .owner  =3D THIS_MODULE,
-> -               },
-> -               .epod_id =3D EPOD_ID_ESRAM34,
-> -               .is_ramret =3D true,
-> -       },
-> -};
-> -
-> -static int db8500_regulator_probe(struct platform_device *pdev)
-> -{
-> -       struct regulator_init_data *db8500_init_data;
-> -       struct dbx500_regulator_info *info;
-> -       struct regulator_config config =3D { };
-> -       struct regulator_dev *rdev;
-> -       int err, i;
-> -
-> -       db8500_init_data =3D dev_get_platdata(&pdev->dev);
-> -
-> -       for (i =3D 0; i < ARRAY_SIZE(dbx500_regulator_info); i++) {
-> -               /* assign per-regulator data */
-> -               info =3D &dbx500_regulator_info[i];
-> -
-> -               config.driver_data =3D info;
-> -               config.dev =3D &pdev->dev;
-> -               if (db8500_init_data)
-> -                       config.init_data =3D &db8500_init_data[i];
-> -
-> -               rdev =3D devm_regulator_register(&pdev->dev, &info->desc,
-> -                                              &config);
-> -               if (IS_ERR(rdev)) {
-> -                       err =3D PTR_ERR(rdev);
-> -                       dev_err(&pdev->dev, "failed to register %s: err %=
-i\n",
-> -                               info->desc.name, err);
-> -                       return err;
-> -               }
-> -               dev_dbg(&pdev->dev, "regulator-%s-probed\n", info->desc.n=
-ame);
-> -       }
-> -
-> -       ux500_regulator_debug_init(pdev, dbx500_regulator_info,
-> -                                  ARRAY_SIZE(dbx500_regulator_info));
-> -       return 0;
-> -}
-> -
-> -static void db8500_regulator_remove(struct platform_device *pdev)
-> -{
-> -       ux500_regulator_debug_exit();
-> -}
-> -
-> -static struct platform_driver db8500_regulator_driver =3D {
-> -       .driver =3D {
-> -               .name =3D "db8500-prcmu-regulators",
-> -               .probe_type =3D PROBE_PREFER_ASYNCHRONOUS,
-> -       },
-> -       .probe =3D db8500_regulator_probe,
-> -       .remove =3D db8500_regulator_remove,
-> -};
-> -
-> -static int __init db8500_regulator_init(void)
-> -{
-> -       return platform_driver_register(&db8500_regulator_driver);
-> -}
-> -
-> -static void __exit db8500_regulator_exit(void)
-> -{
-> -       platform_driver_unregister(&db8500_regulator_driver);
-> -}
-> -
-> -arch_initcall(db8500_regulator_init);
-> -module_exit(db8500_regulator_exit);
-> -
-> -MODULE_AUTHOR("STMicroelectronics/ST-Ericsson");
-> -MODULE_DESCRIPTION("DB8500 regulator driver");
-> -MODULE_LICENSE("GPL v2");
-> diff --git a/drivers/regulator/dbx500-prcmu.c b/drivers/regulator/dbx500-=
-prcmu.c
-> deleted file mode 100644
-> index a45c1e1ac7ef..000000000000
-> --- a/drivers/regulator/dbx500-prcmu.c
-> +++ /dev/null
-> @@ -1,155 +0,0 @@
-> -// SPDX-License-Identifier: GPL-2.0-only
-> -/*
-> - * Copyright (C) ST-Ericsson SA 2010
-> - *
-> - * Authors: Sundar Iyer <sundar.iyer@stericsson.com> for ST-Ericsson
-> - *          Bengt Jonsson <bengt.g.jonsson@stericsson.com> for ST-Ericss=
-on
-> - *
-> - * UX500 common part of Power domain regulators
-> - */
-> -
-> -#include <linux/kernel.h>
-> -#include <linux/err.h>
-> -#include <linux/regulator/driver.h>
-> -#include <linux/debugfs.h>
-> -#include <linux/seq_file.h>
-> -#include <linux/slab.h>
-> -#include <linux/module.h>
-> -
-> -#include "dbx500-prcmu.h"
-> -
-> -/*
-> - * power state reference count
-> - */
-> -static int power_state_active_cnt; /* will initialize to zero */
-> -static DEFINE_SPINLOCK(power_state_active_lock);
-> -
-> -void power_state_active_enable(void)
-> -{
-> -       unsigned long flags;
-> -
-> -       spin_lock_irqsave(&power_state_active_lock, flags);
-> -       power_state_active_cnt++;
-> -       spin_unlock_irqrestore(&power_state_active_lock, flags);
-> -}
-> -
-> -int power_state_active_disable(void)
-> -{
-> -       int ret =3D 0;
-> -       unsigned long flags;
-> -
-> -       spin_lock_irqsave(&power_state_active_lock, flags);
-> -       if (power_state_active_cnt <=3D 0) {
-> -               pr_err("power state: unbalanced enable/disable calls\n");
-> -               ret =3D -EINVAL;
-> -               goto out;
-> -       }
-> -
-> -       power_state_active_cnt--;
-> -out:
-> -       spin_unlock_irqrestore(&power_state_active_lock, flags);
-> -       return ret;
-> -}
-> -
-> -#ifdef CONFIG_REGULATOR_DEBUG
-> -
-> -static int power_state_active_get(void)
-> -{
-> -       unsigned long flags;
-> -       int cnt;
-> -
-> -       spin_lock_irqsave(&power_state_active_lock, flags);
-> -       cnt =3D power_state_active_cnt;
-> -       spin_unlock_irqrestore(&power_state_active_lock, flags);
-> -
-> -       return cnt;
-> -}
-> -
-> -static struct ux500_regulator_debug {
-> -       struct dentry *dir;
-> -       struct dbx500_regulator_info *regulator_array;
-> -       int num_regulators;
-> -       u8 *state_before_suspend;
-> -       u8 *state_after_suspend;
-> -} rdebug;
-> -
-> -static int ux500_regulator_power_state_cnt_show(struct seq_file *s, void=
- *p)
-> -{
-> -       /* print power state count */
-> -       seq_printf(s, "ux500-regulator power state count: %i\n",
-> -                  power_state_active_get());
-> -
-> -       return 0;
-> -}
-> -DEFINE_SHOW_ATTRIBUTE(ux500_regulator_power_state_cnt);
-> -
-> -static int ux500_regulator_status_show(struct seq_file *s, void *p)
-> -{
-> -       int i;
-> -
-> -       /* print dump header */
-> -       seq_puts(s, "ux500-regulator status:\n");
-> -       seq_printf(s, "%31s : %8s : %8s\n", "current", "before", "after")=
-;
-> -
-> -       for (i =3D 0; i < rdebug.num_regulators; i++) {
-> -               struct dbx500_regulator_info *info;
-> -               /* Access per-regulator data */
-> -               info =3D &rdebug.regulator_array[i];
-> -
-> -               /* print status */
-> -               seq_printf(s, "%20s : %8s : %8s : %8s\n",
-> -                          info->desc.name,
-> -                          info->is_enabled ? "enabled" : "disabled",
-> -                          rdebug.state_before_suspend[i] ? "enabled" : "=
-disabled",
-> -                          rdebug.state_after_suspend[i] ? "enabled" : "d=
-isabled");
-> -       }
-> -
-> -       return 0;
-> -}
-> -DEFINE_SHOW_ATTRIBUTE(ux500_regulator_status);
-> -
-> -int
-> -ux500_regulator_debug_init(struct platform_device *pdev,
-> -       struct dbx500_regulator_info *regulator_info,
-> -       int num_regulators)
-> -{
-> -       /* create directory */
-> -       rdebug.dir =3D debugfs_create_dir("ux500-regulator", NULL);
-> -
-> -       /* create "status" file */
-> -       debugfs_create_file("status", 0444, rdebug.dir, &pdev->dev,
-> -                           &ux500_regulator_status_fops);
-> -
-> -       /* create "power-state-count" file */
-> -       debugfs_create_file("power-state-count", 0444, rdebug.dir,
-> -                           &pdev->dev, &ux500_regulator_power_state_cnt_=
-fops);
-> -
-> -       rdebug.regulator_array =3D regulator_info;
-> -       rdebug.num_regulators =3D num_regulators;
-> -
-> -       rdebug.state_before_suspend =3D kzalloc(num_regulators, GFP_KERNE=
-L);
-> -       if (!rdebug.state_before_suspend)
-> -               goto exit_destroy_power_state;
-> -
-> -       rdebug.state_after_suspend =3D kzalloc(num_regulators, GFP_KERNEL=
-);
-> -       if (!rdebug.state_after_suspend)
-> -               goto exit_free;
-> -
-> -       return 0;
-> -
-> -exit_free:
-> -       kfree(rdebug.state_before_suspend);
-> -exit_destroy_power_state:
-> -       debugfs_remove_recursive(rdebug.dir);
-> -       return -ENOMEM;
-> -}
-> -
-> -int ux500_regulator_debug_exit(void)
-> -{
-> -       debugfs_remove_recursive(rdebug.dir);
-> -       kfree(rdebug.state_after_suspend);
-> -       kfree(rdebug.state_before_suspend);
-> -
-> -       return 0;
-> -}
-> -#endif
-> diff --git a/drivers/regulator/dbx500-prcmu.h b/drivers/regulator/dbx500-=
-prcmu.h
-> deleted file mode 100644
-> index 2fb3aaef9dbb..000000000000
-> --- a/drivers/regulator/dbx500-prcmu.h
-> +++ /dev/null
-> @@ -1,55 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0-only */
-> -/*
-> - * Copyright (C) ST-Ericsson SA 2010
-> - *
-> - * Author: Bengt Jonsson <bengt.jonsson@stericsson.com> for ST-Ericsson,
-> - *        Jonas Aaberg <jonas.aberg@stericsson.com> for ST-Ericsson
-> - */
-> -
-> -#ifndef DBX500_REGULATOR_H
-> -#define DBX500_REGULATOR_H
-> -
-> -#include <linux/platform_device.h>
-> -
-> -/**
-> - * struct dbx500_regulator_info - dbx500 regulator information
-> - * @desc: regulator description
-> - * @is_enabled: status of the regulator
-> - * @epod_id: id for EPOD (power domain)
-> - * @is_ramret: RAM retention switch for EPOD (power domain)
-> - *
-> - */
-> -struct dbx500_regulator_info {
-> -       struct regulator_desc desc;
-> -       bool is_enabled;
-> -       u16 epod_id;
-> -       bool is_ramret;
-> -       bool exclude_from_power_state;
-> -};
-> -
-> -void power_state_active_enable(void);
-> -int power_state_active_disable(void);
-> -
-> -
-> -#ifdef CONFIG_REGULATOR_DEBUG
-> -int ux500_regulator_debug_init(struct platform_device *pdev,
-> -                              struct dbx500_regulator_info *regulator_in=
-fo,
-> -                              int num_regulators);
-> -
-> -int ux500_regulator_debug_exit(void);
-> -#else
-> -
-> -static inline int ux500_regulator_debug_init(struct platform_device *pde=
-v,
-> -                            struct dbx500_regulator_info *regulator_info=
-,
-> -                            int num_regulators)
-> -{
-> -       return 0;
-> -}
-> -
-> -static inline int ux500_regulator_debug_exit(void)
-> -{
-> -       return 0;
-> -}
-> -
-> -#endif
-> -#endif
-> diff --git a/include/linux/regulator/db8500-prcmu.h b/include/linux/regul=
-ator/db8500-prcmu.h
-> deleted file mode 100644
-> index d58ff273157e..000000000000
-> --- a/include/linux/regulator/db8500-prcmu.h
-> +++ /dev/null
-> @@ -1,38 +0,0 @@
-> -/* SPDX-License-Identifier: GPL-2.0-only */
-> -/*
-> - * Copyright (C) ST-Ericsson SA 2010
-> - *
-> - * Author: Bengt Jonsson <bengt.g.jonsson@stericsson.com> for ST-Ericsso=
-n
-> - *
-> - * Interface to power domain regulators on DB8500
-> - */
-> -
-> -#ifndef __REGULATOR_H__
-> -#define __REGULATOR_H__
-> -
-> -/* Number of DB8500 regulators and regulator enumeration */
-> -enum db8500_regulator_id {
-> -       DB8500_REGULATOR_VAPE,
-> -       DB8500_REGULATOR_VARM,
-> -       DB8500_REGULATOR_VMODEM,
-> -       DB8500_REGULATOR_VPLL,
-> -       DB8500_REGULATOR_VSMPS1,
-> -       DB8500_REGULATOR_VSMPS2,
-> -       DB8500_REGULATOR_VSMPS3,
-> -       DB8500_REGULATOR_VRF1,
-> -       DB8500_REGULATOR_SWITCH_SVAMMDSP,
-> -       DB8500_REGULATOR_SWITCH_SVAMMDSPRET,
-> -       DB8500_REGULATOR_SWITCH_SVAPIPE,
-> -       DB8500_REGULATOR_SWITCH_SIAMMDSP,
-> -       DB8500_REGULATOR_SWITCH_SIAMMDSPRET,
-> -       DB8500_REGULATOR_SWITCH_SIAPIPE,
-> -       DB8500_REGULATOR_SWITCH_SGA,
-> -       DB8500_REGULATOR_SWITCH_B2R2_MCDE,
-> -       DB8500_REGULATOR_SWITCH_ESRAM12,
-> -       DB8500_REGULATOR_SWITCH_ESRAM12RET,
-> -       DB8500_REGULATOR_SWITCH_ESRAM34,
-> -       DB8500_REGULATOR_SWITCH_ESRAM34RET,
-> -       DB8500_NUM_REGULATORS
-> -};
-> -
-> -#endif
->
-> ---
-> base-commit: c787bea172f881c6589d61671840bafee8738488
-> change-id: 20261115-ux500-epod-regulator-removal-1f0a0263ce02
->
-> Best regards,
-> --
-> Linus Walleij <linusw@kernel.org>
->
+Tested on the D-Link DIR-685:
+- Firmware startup, AP stop/start and open/WPA2 association.
+- Authorization, bidirectional IPv4 traffic and live client reconnect.
+- 124 successive group rekeys at 60-second intervals.
+- Broadcast GTK counter advance and reconnect with a nonzero GTK RSC.
+- WPA2 pings: 180/180 client-to-AP and 177/180 AP-to-client replies.
+
+Validated with packet and authentication KUnit tests.
+
+Requires ralink/rt2880-inic-ap.bin in /lib/firmware.
+
+Based on ages old implementation attempts.
+Developed with LLM assistance.
+
+Link: https://fccid.io/RRK-WMPND02A1
+Link: https://wireless.docs.kernel.org/en/latest/en/users/drivers/rt2880_inic.html
+Signed-off-by: Linus Walleij <linusw@kernel.org>
+---
+Changes in v2:
+- No comments on the RFC so sending this out as non-RFC so
+  the wireless maintainer can consider it for inclusion.
+- Request has been sent to Mediatek to provide a license and
+  hopefully uptodate firmware for linux-firmware.
+- Link to v1: https://patch.msgid.link/20261115-ralink-inic-v1-1-cb8fc7116c56@kernel.org
+---
+ MAINTAINERS                                 |   6 +
+ drivers/net/wireless/ralink/Kconfig         |   1 +
+ drivers/net/wireless/ralink/Makefile        |   1 +
+ drivers/net/wireless/ralink/inic/Kconfig    |  16 +
+ drivers/net/wireless/ralink/inic/Makefile   |   3 +
+ drivers/net/wireless/ralink/inic/cfg.c      | 792 ++++++++++++++++++++++++++++
+ drivers/net/wireless/ralink/inic/firmware.c | 492 +++++++++++++++++
+ drivers/net/wireless/ralink/inic/inic.h     | 155 ++++++
+ drivers/net/wireless/ralink/inic/pci.c      | 591 +++++++++++++++++++++
+ 9 files changed, 2057 insertions(+)
+
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065..213fb1d17f18 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23299,6 +23299,12 @@ L:	linux-mips@vger.kernel.org
+ S:	Maintained
+ F:	arch/mips/boot/dts/ralink/mt7621*
+ 
++RALINK RT2880F INIC WIRELESS LAN DRIVER
++M:	Linus Walleij <linusw@kernel.org>
++L:	linux-wireless@vger.kernel.org
++S:	Maintained
++F:	drivers/net/wireless/ralink/inic/
++
+ RALINK RT2X00 WIRELESS LAN DRIVER
+ M:	Stanislaw Gruszka <stf_xl@wp.pl>
+ L:	linux-wireless@vger.kernel.org
+diff --git a/drivers/net/wireless/ralink/Kconfig b/drivers/net/wireless/ralink/Kconfig
+index 135a191c435d..316c304b31ac 100644
+--- a/drivers/net/wireless/ralink/Kconfig
++++ b/drivers/net/wireless/ralink/Kconfig
+@@ -13,5 +13,6 @@ config WLAN_VENDOR_RALINK
+ if WLAN_VENDOR_RALINK
+ 
+ source "drivers/net/wireless/ralink/rt2x00/Kconfig"
++source "drivers/net/wireless/ralink/inic/Kconfig"
+ 
+ endif # WLAN_VENDOR_RALINK
+diff --git a/drivers/net/wireless/ralink/Makefile b/drivers/net/wireless/ralink/Makefile
+index fd9ae217e9d0..b2ea3f388351 100644
+--- a/drivers/net/wireless/ralink/Makefile
++++ b/drivers/net/wireless/ralink/Makefile
+@@ -1,2 +1,3 @@
+ # SPDX-License-Identifier: GPL-2.0-only
+ obj-$(CONFIG_RT2X00)	+= rt2x00/
++obj-$(CONFIG_RALINK_INIC)	+= inic/
+diff --git a/drivers/net/wireless/ralink/inic/Kconfig b/drivers/net/wireless/ralink/inic/Kconfig
+new file mode 100644
+index 000000000000..c181ec8c9997
+--- /dev/null
++++ b/drivers/net/wireless/ralink/inic/Kconfig
+@@ -0,0 +1,16 @@
++# SPDX-License-Identifier: GPL-2.0-only
++config RALINK_INIC
++	tristate "Ralink RT2880 iNIC PCI support"
++	depends on PCI && CFG80211
++	select FW_LOADER
++	select CRC32
++	help
++	  Experimental FullMAC driver for the RT2880 PCI intelligent NIC
++	  (1814:0801). Supports one 2.4 GHz access point using the original
++	  PCI AP firmware. This is a different device from the RT2800
++	  supported by rt2x00.
++
++	  Requires ralink/rt2880-inic-ap.bin in /lib/firmware.
++
++	  To compile this driver as a module, choose M here. The module will
++	  be called ralink-inic.
+diff --git a/drivers/net/wireless/ralink/inic/Makefile b/drivers/net/wireless/ralink/inic/Makefile
+new file mode 100644
+index 000000000000..3b381205e46d
+--- /dev/null
++++ b/drivers/net/wireless/ralink/inic/Makefile
+@@ -0,0 +1,3 @@
++# SPDX-License-Identifier: GPL-2.0-only
++obj-$(CONFIG_RALINK_INIC) += ralink-inic.o
++ralink-inic-y := pci.o firmware.o cfg.o
+diff --git a/drivers/net/wireless/ralink/inic/cfg.c b/drivers/net/wireless/ralink/inic/cfg.c
+new file mode 100644
+index 000000000000..c22ea5e6be07
+--- /dev/null
++++ b/drivers/net/wireless/ralink/inic/cfg.c
+@@ -0,0 +1,792 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Translate cfg80211 AP settings to the RT2880 firmware profile. */
++#include <linux/ctype.h>
++#include <linux/module.h>
++#include <linux/if_vlan.h>
++#include <linux/of.h>
++#include <linux/unaligned.h>
++#include <linux/wireless.h>
++
++#include "inic.h"
++
++/* Firmware ieee80211req_key layout. */
++#define INIC_KEY_REQUEST_SIZE	60
++#define INIC_KEY_INDEX_PAIRWISE	0xffff /* Look up the station by MAC address. */
++
++/* Firmware ieee80211req_key cipher and flags. */
++#define INIC_CIPHER_CCMP	4
++#define INIC_KEY_TX		BIT(0)
++#define INIC_KEY_RX		BIT(1)
++#define INIC_KEY_DEFAULT	BIT(7) /* Default transmit key. */
++
++static struct ieee80211_rate inic_rates[] = {
++	{ .bitrate = 10, .hw_value = 0 },
++	{ .bitrate = 20, .hw_value = 1 },
++	{ .bitrate = 55, .hw_value = 2 },
++	{ .bitrate = 110, .hw_value = 3 },
++	{ .bitrate = 60, .hw_value = 4 },
++	{ .bitrate = 90, .hw_value = 5 },
++	{ .bitrate = 120, .hw_value = 6 },
++	{ .bitrate = 180, .hw_value = 7 },
++	{ .bitrate = 240, .hw_value = 8 },
++	{ .bitrate = 360, .hw_value = 9 },
++	{ .bitrate = 480, .hw_value = 10 },
++	{ .bitrate = 540, .hw_value = 11 },
++};
++
++static const u32 inic_ciphers[] = { WLAN_CIPHER_SUITE_CCMP };
++static const u32 inic_akms[] = { WLAN_AKM_SUITE_PSK };
++
++static struct inic_station *inic_find_station(struct inic *inic, const u8 *mac)
++{
++	int i;
++
++	for (i = 0; i < INIC_MAX_STATIONS; i++)
++		if (inic->stations[i].used && ether_addr_equal(inic->stations[i].mac, mac))
++			return &inic->stations[i];
++	return NULL;
++}
++
++bool inic_port_allowed(struct inic *inic, const struct ethhdr *eth, bool tx)
++{
++	struct inic_station *station;
++	unsigned long flags;
++	bool allowed;
++	u8 group_key;
++
++	if (!inic->control_port || eth->h_proto == htons(ETH_P_PAE))
++		return true;
++	if (tx && is_multicast_ether_addr(eth->h_dest)) {
++		if (!inic->secure)
++			return true;
++		group_key = READ_ONCE(inic->group_key);
++		return group_key < 4 && (READ_ONCE(inic->group_keys_installed) & BIT(group_key));
++	}
++	spin_lock_irqsave(&inic->lock, flags);
++	station = inic_find_station(inic, tx ? eth->h_dest : eth->h_source);
++	allowed = station && station->authorized && (!inic->secure || station->key_installed);
++	spin_unlock_irqrestore(&inic->lock, flags);
++	return allowed;
++}
++
++static int inic_deauth(struct inic *inic, const u8 *mac, u16 reason)
++{
++	u8 request[8];
++
++	put_unaligned_le16(reason, request);
++	ether_addr_copy(request + 2, mac);
++	return inic_auth_command(inic, false, INIC_AUTH_DEAUTH, request, sizeof(request), NULL);
++}
++
++static void inic_abort_ap(struct inic *inic)
++{
++	inic_hw_stop(inic);
++	cfg80211_stop_iface(inic->wiphy, &inic->wdev, GFP_KERNEL);
++}
++
++/*
++ * FCC report RF970821H05, pp12 and 105: legacy b/g uses one TX chain;
++ * maximum measured power is 24.81 dBm conducted, with 3.20 dBi net gain.
++ * Round these up to 25 dBm and 4 dBi, add a 3 dB engineering margin,
++ * and credit only the coarse 12 dB BBP reduction: 20 dBm EIRP.
++ * This bound applies to the original DIR-685 module and antennas only.
++ * The firmware startup fix applies the reduction before beaconing;
++ * TxPower=5 preserves it, with per-rate powers fixed to EEPROM values.
++ */
++static bool inic_ap_allowed(struct wiphy *wiphy, struct cfg80211_chan_def *chandef)
++{
++	return chandef->chan->max_power >= INIC_MAX_EIRP_DBM &&
++		cfg80211_reg_can_beacon(wiphy, chandef, NL80211_IFTYPE_AP);
++}
++
++static void inic_reg_notifier(struct wiphy *wiphy, struct regulatory_request *request)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++
++	/* The wiphy mutex serializes this with AP startup and shutdown. */
++	if (!inic->ap_started || inic_ap_allowed(wiphy, &inic->chandef))
++		return;
++	/* Reset the autonomous transmitter before notifying cfg80211. */
++	inic_abort_ap(inic);
++	dev_warn(&inic->pdev->dev, "regulatory change forced AP shutdown\n");
++}
++
++static int inic_set_tx_power(struct wiphy *wiphy, struct wireless_dev *wdev,
++			     int radio_idx, enum nl80211_tx_power_setting type, int mbm)
++{
++	/* A bound is available, not an exact output level or a finer power step. */
++	switch (type) {
++	case NL80211_TX_POWER_AUTOMATIC:
++		return 0;
++	case NL80211_TX_POWER_LIMITED:
++		return mbm >= DBM_TO_MBM(INIC_MAX_EIRP_DBM) ? 0 : -ERANGE;
++	case NL80211_TX_POWER_FIXED:
++		return -EOPNOTSUPP;
++	default:
++		return -EINVAL;
++	}
++}
++
++void inic_station_event(struct wiphy *wiphy, struct wiphy_work *work)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	struct sk_buff *skb;
++
++	if (READ_ONCE(inic->events_lost)) {
++		/* Without a complete event stream, neither station table is reliable. */
++		inic_abort_ap(inic);
++		skb_queue_purge(&inic->events);
++		return;
++	}
++	while ((skb = skb_dequeue(&inic->events))) {
++		const struct inic_msg *msg = (const void *)(skb->data + ETH_HLEN);
++		const u8 *mac = msg->data + 2;
++		struct inic_station *station = inic_find_station(inic, mac);
++		struct station_info sinfo = {};
++		unsigned long flags;
++		u8 ies[256] = {};
++		u16 length = 0;
++		int i, ret;
++
++		if (!READ_ONCE(inic->ap_started))
++			goto next;
++		if (le32_to_cpu(msg->status) == IWEVEXPIRED) {
++			if (station) {
++				spin_lock_irqsave(&inic->lock, flags);
++				memzero_explicit(station, sizeof(*station));
++				spin_unlock_irqrestore(&inic->lock, flags);
++				inic->station_generation++;
++				cfg80211_del_sta(&inic->wdev, mac, GFP_KERNEL);
++			}
++			goto next;
++		}
++		if (!station) {
++			for (i = 0; i < INIC_MAX_STATIONS; i++) {
++				if (!inic->stations[i].used) {
++					station = &inic->stations[i];
++					break;
++				}
++			}
++		}
++		if (!station) {
++			inic_deauth(inic, mac, WLAN_REASON_DISASSOC_AP_BUSY);
++			goto next;
++		}
++		/* Close the previous association's port before querying new IEs. */
++		spin_lock_irqsave(&inic->lock, flags);
++		station->authorized = false;
++		station->key_installed = false;
++		spin_unlock_irqrestore(&inic->lock, flags);
++		if (inic->secure) {
++			ether_addr_copy(ies, mac);
++			ret = inic_auth_command(inic, true, INIC_AUTH_RSN_IE, ies, sizeof(ies),
++						&length);
++			if (ret || length < 2 || ies[0] != WLAN_EID_RSN || ies[1] + 2 != length) {
++				inic_deauth(inic, mac, WLAN_REASON_INVALID_IE);
++				goto next;
++			}
++			sinfo.assoc_req_ies = ies;
++			sinfo.assoc_req_ies_len = length;
++		}
++		spin_lock_irqsave(&inic->lock, flags);
++		memzero_explicit(station, sizeof(*station));
++		station->used = true;
++		station->connected = jiffies;
++		station->authorized = !inic->control_port;
++		ether_addr_copy(station->mac, mac);
++		spin_unlock_irqrestore(&inic->lock, flags);
++		sinfo.generation = ++inic->station_generation;
++		cfg80211_new_sta(&inic->wdev, mac, &sinfo, GFP_KERNEL);
++next:
++		kfree_skb(skb);
++	}
++}
++
++static int inic_add_key(struct wiphy *wiphy, struct wireless_dev *wdev,
++			int link_id, u8 index, enum nl80211_key_type type,
++			const u8 *mac, struct key_params *params)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	struct inic_station *station = NULL;
++	unsigned long flags;
++	u8 request[INIC_KEY_REQUEST_SIZE] = {};
++	int ret;
++
++	if (!inic->ap_started || !inic->secure)
++		return -ENETDOWN;
++	if (link_id > 0 || params->cipher != WLAN_CIPHER_SUITE_CCMP ||
++	    params->key_len != WLAN_KEY_LEN_CCMP || index > 3 ||
++	    params->mode != NL80211_KEY_RX_TX || params->vlan_id || params->ltf_keyseed_len ||
++	    (type != NL80211_KEYTYPE_PAIRWISE && type != NL80211_KEYTYPE_GROUP) ||
++	    (params->seq_len && (params->seq_len != 6 ||
++				memchr_inv(params->seq, 0, params->seq_len))))
++		return -EOPNOTSUPP;
++	if (type == NL80211_KEYTYPE_PAIRWISE) {
++		if (!mac || index)
++			return -EINVAL;
++		station = inic_find_station(inic, mac);
++		if (!station)
++			return -ENOENT;
++		if (station->key_installed && !memcmp(station->key, params->key, params->key_len))
++			return 0;
++		put_unaligned_le16(INIC_KEY_INDEX_PAIRWISE, request + 2);
++		ether_addr_copy(request + 6, mac);
++		request[5] = INIC_KEY_TX | INIC_KEY_RX;
++	} else {
++		int i;
++
++		if ((inic->group_keys_valid & BIT(index)) &&
++		    !memcmp(inic->group_keys[index], params->key, params->key_len))
++			return 0;
++		/* Reusing an existing GTK in another slot would reset its PN. */
++		for (i = 0; i < ARRAY_SIZE(inic->group_keys); i++)
++			if ((inic->group_keys_valid & BIT(i)) &&
++			    !memcmp(inic->group_keys[i], params->key, params->key_len))
++				return -EOPNOTSUPP;
++		/*
++		 * The firmware always selects and resets a GTK when installing
++		 * it, ignoring the default-key flag. AP group keys protect TX;
++		 * stage them here until set_default_key() activates the new key.
++		 * Client-to-AP data is protected by the client's pairwise key.
++		 * A fresh key may also replace the active slot; clearing its
++		 * installed bit blocks group TX until the replacement is selected.
++		 */
++		memcpy(inic->group_keys[index], params->key, params->key_len);
++		inic->group_keys_valid |= BIT(index);
++		WRITE_ONCE(inic->group_keys_installed, inic->group_keys_installed & ~BIT(index));
++		return 0;
++	}
++	/* Firmware's fixed 60-byte ieee80211req_key, including two zero counters. */
++	request[0] = INIC_CIPHER_CCMP;
++	request[4] = WLAN_KEY_LEN_CCMP;
++	memcpy(request + 28, params->key, WLAN_KEY_LEN_CCMP);
++	ret = inic_auth_command(inic, false, INIC_AUTH_SET_KEY, request, sizeof(request), NULL);
++	memzero_explicit(request, sizeof(request));
++	if (ret) {
++		/* An ambiguous key update must not leave an active, uncontrolled AP. */
++		inic_abort_ap(inic);
++		return ret;
++	}
++	spin_lock_irqsave(&inic->lock, flags);
++	station->key_installed = true;
++	memcpy(station->key, params->key, WLAN_KEY_LEN_CCMP);
++	spin_unlock_irqrestore(&inic->lock, flags);
++	return 0;
++}
++
++static int inic_get_key(struct wiphy *wiphy, struct wireless_dev *wdev,
++			int link_id, u8 index, enum nl80211_key_type type,
++			const u8 *mac, void *cookie,
++			void (*callback)(void *cookie, struct key_params *params))
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	u8 sequence[6] = {};
++	struct key_params params = {
++		.cipher = WLAN_CIPHER_SUITE_CCMP,
++		.key_len = WLAN_KEY_LEN_CCMP,
++		.seq = sequence,
++		.seq_len = sizeof(sequence),
++	};
++	int ret;
++
++	if (!inic->ap_started || !inic->secure)
++		return -ENETDOWN;
++	if (link_id > 0 || index > 3 || type != NL80211_KEYTYPE_GROUP || mac)
++		return -EOPNOTSUPP;
++	if (!(inic->group_keys_valid & BIT(index)))
++		return -ENOENT;
++	if (inic->group_keys_installed & BIT(index)) {
++		/* The ASIC has one live group counter per BSSID, not per slot. */
++		if (index != inic->group_key)
++			return -EOPNOTSUPP;
++		ret = inic_group_sequence(inic, index, sequence);
++		if (ret)
++			return ret;
++	}
++	/* A staged key has never transmitted, so its PN is still zero. */
++	params.key = inic->group_keys[index];
++	callback(cookie, &params);
++	return 0;
++}
++
++static int inic_del_key(struct wiphy *wiphy, struct wireless_dev *wdev,
++			int link_id, u8 index, enum nl80211_key_type type, const u8 *mac)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	struct inic_station *station = NULL;
++	unsigned long flags;
++	u8 request[INIC_KEY_REQUEST_SIZE] = {};
++	int ret;
++
++	if (!inic->ap_started)
++		return 0;
++	if (link_id > 0 || index > 3)
++		return -EINVAL;
++	if (type == NL80211_KEYTYPE_PAIRWISE && mac) {
++		station = inic_find_station(inic, mac);
++		if (!station || !station->key_installed)
++			return 0;
++		spin_lock_irqsave(&inic->lock, flags);
++		station->key_installed = false;
++		station->authorized = false;
++		spin_unlock_irqrestore(&inic->lock, flags);
++		put_unaligned_le16(INIC_KEY_INDEX_PAIRWISE, request + 2);
++		ether_addr_copy(request + 6, mac);
++	} else if (type == NL80211_KEYTYPE_GROUP) {
++		if (!(inic->group_keys_valid & BIT(index)))
++			return 0;
++		inic->group_keys_valid &= ~BIT(index);
++		memzero_explicit(inic->group_keys[index], WLAN_KEY_LEN_CCMP);
++		/* A staged replacement may still have an older key in its ASIC slot. */
++		WRITE_ONCE(inic->group_keys_installed, inic->group_keys_installed & ~BIT(index));
++		put_unaligned_le16(index, request + 2);
++	} else {
++		return -EINVAL;
++	}
++	ret = inic_auth_command(inic, false, INIC_AUTH_DEL_KEY, request, sizeof(request), NULL);
++	if (ret) {
++		inic_abort_ap(inic);
++		return ret;
++	}
++	if (station) {
++		spin_lock_irqsave(&inic->lock, flags);
++		memzero_explicit(station->key, sizeof(station->key));
++		spin_unlock_irqrestore(&inic->lock, flags);
++	}
++	return 0;
++}
++
++static int inic_default_key(struct wiphy *wiphy, struct net_device *dev, int link_id,
++			    u8 index, bool unicast, bool multicast)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	u8 request[INIC_KEY_REQUEST_SIZE] = {};
++	int ret;
++
++	if (!inic->ap_started || !inic->secure)
++		return -ENETDOWN;
++	if (link_id > 0 || index > 3 || unicast || !multicast)
++		return -EOPNOTSUPP;
++	if (!(inic->group_keys_valid & BIT(index)))
++		return -ENOENT;
++	if (inic->group_keys_installed & BIT(index)) {
++		/* Reinstallation of an old GTK would reset its packet number. */
++		return index == inic->group_key ? 0 : -EOPNOTSUPP;
++	}
++	request[0] = INIC_CIPHER_CCMP;
++	put_unaligned_le16(index, request + 2);
++	request[4] = WLAN_KEY_LEN_CCMP;
++	request[5] = INIC_KEY_TX | INIC_KEY_RX | INIC_KEY_DEFAULT;
++	eth_broadcast_addr(request + 6);
++	memcpy(request + 28, inic->group_keys[index], WLAN_KEY_LEN_CCMP);
++	ret = inic_auth_command(inic, false, INIC_AUTH_SET_KEY, request, sizeof(request), NULL);
++	memzero_explicit(request, sizeof(request));
++	if (ret) {
++		inic_abort_ap(inic);
++		return ret;
++	}
++	WRITE_ONCE(inic->group_key, index);
++	WRITE_ONCE(inic->group_keys_installed, inic->group_keys_installed | BIT(index));
++	return 0;
++}
++
++static int inic_change_station(struct wiphy *wiphy, struct wireless_dev *wdev,
++			       const u8 *mac, struct station_parameters *params)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	struct inic_station *station = inic_find_station(inic, mac);
++	unsigned long flags;
++	u32 mask;
++	bool authorized;
++	int ret;
++
++	if (!station)
++		return -ENOENT;
++	ret = cfg80211_check_station_change(wiphy, params, CFG80211_STA_AP_MLME_CLIENT);
++	if (ret)
++		return ret;
++	mask = params->sta_flags_mask;
++	authorized = params->sta_flags_set & BIT(NL80211_STA_FLAG_AUTHORIZED);
++	if (mask & ~(BIT(NL80211_STA_FLAG_AUTHORIZED) | BIT(NL80211_STA_FLAG_WME) |
++		     BIT(NL80211_STA_FLAG_SHORT_PREAMBLE) | BIT(NL80211_STA_FLAG_AUTHENTICATED) |
++		     BIT(NL80211_STA_FLAG_ASSOCIATED)))
++		return -EOPNOTSUPP;
++	if (!(mask & BIT(NL80211_STA_FLAG_AUTHORIZED)))
++		return 0;
++	if (authorized && inic->secure && !station->key_installed)
++		return -EINVAL;
++	/* Key installation opens the firmware's port. Revoke it by disconnecting. */
++	if (!authorized && station->authorized) {
++		spin_lock_irqsave(&inic->lock, flags);
++		station->authorized = false;
++		spin_unlock_irqrestore(&inic->lock, flags);
++		return inic_deauth(inic, mac, WLAN_REASON_PREV_AUTH_NOT_VALID);
++	}
++	spin_lock_irqsave(&inic->lock, flags);
++	station->authorized = authorized;
++	spin_unlock_irqrestore(&inic->lock, flags);
++	return 0;
++}
++
++static int inic_del_station(struct wiphy *wiphy, struct wireless_dev *wdev,
++			    struct station_del_parameters *params)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	unsigned long flags;
++	int i, ret;
++
++	if (!inic->ap_started)
++		return 0;
++	if (params->mac && !is_broadcast_ether_addr(params->mac)) {
++		struct inic_station *station = inic_find_station(inic, params->mac);
++
++		if (!station)
++			return 0;
++		spin_lock_irqsave(&inic->lock, flags);
++		station->authorized = false;
++		spin_unlock_irqrestore(&inic->lock, flags);
++		return inic_deauth(inic, params->mac, params->reason_code);
++	}
++	for (i = 0; i < INIC_MAX_STATIONS; i++) {
++		if (!inic->stations[i].used)
++			continue;
++		spin_lock_irqsave(&inic->lock, flags);
++		inic->stations[i].authorized = false;
++		spin_unlock_irqrestore(&inic->lock, flags);
++		ret = inic_deauth(inic, inic->stations[i].mac, params->reason_code);
++		if (ret)
++			return ret;
++	}
++	return 0;
++}
++
++static int inic_get_station(struct wiphy *wiphy, struct wireless_dev *wdev,
++			    const u8 *mac, struct station_info *sinfo)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	struct inic_station *station = inic_find_station(inic, mac);
++
++	if (!inic->ap_started || !station)
++		return -ENOENT;
++	sinfo->generation = inic->station_generation;
++	sinfo->connected_time = (jiffies - station->connected) / HZ;
++	sinfo->filled = BIT_ULL(NL80211_STA_INFO_CONNECTED_TIME);
++	sinfo->sta_flags.mask = BIT(NL80211_STA_FLAG_AUTHORIZED);
++	if (station->authorized)
++		sinfo->sta_flags.set = BIT(NL80211_STA_FLAG_AUTHORIZED);
++	sinfo->filled |= BIT_ULL(NL80211_STA_INFO_STA_FLAGS);
++	return 0;
++}
++
++static int inic_dump_station(struct wiphy *wiphy, struct wireless_dev *wdev,
++			     int index, u8 *mac, struct station_info *sinfo)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	int i;
++
++	for (i = 0; i < INIC_MAX_STATIONS; i++) {
++		if (!inic->stations[i].used || index--)
++			continue;
++		ether_addr_copy(mac, inic->stations[i].mac);
++		return inic_get_station(wiphy, wdev, mac, sinfo);
++	}
++	return -ENOENT;
++}
++
++/* The card generates a fixed legacy beacon. Accept only matching security IEs. */
++static bool inic_beacon_supported(const struct cfg80211_beacon_data *beacon, bool secure)
++{
++	static const u8 rsn[] = {
++		1, 0, 0, 0x0f, 0xac, 4, 1, 0, 0, 0x0f, 0xac, 4,
++		1, 0, 0, 0x0f, 0xac, 2, 0, 0,
++	};
++	static const u8 extended_rates[] = { 48, 72, 96, 108 };
++	const struct element *element;
++	bool found = false;
++
++	for_each_element(element, beacon->tail, beacon->tail_len) {
++		switch (element->id) {
++		case WLAN_EID_RSN:
++			if (!secure || found || element->datalen != sizeof(rsn) ||
++			    memcmp(element->data, rsn, sizeof(rsn)))
++				return false;
++			found = true;
++			break;
++		case WLAN_EID_ERP_INFO:
++			/* The legacy profile uses long preambles. */
++			if (element->datalen != 1 ||
++			    (element->data[0] & ~WLAN_ERP_BARKER_PREAMBLE))
++				return false;
++			break;
++		case WLAN_EID_EXT_SUPP_RATES:
++			if (element->datalen != sizeof(extended_rates) ||
++			    memcmp(element->data, extended_rates, sizeof(extended_rates)))
++				return false;
++			break;
++		case WLAN_EID_EXT_CAPABILITY:
++			if (memchr_inv(element->data, 0, element->datalen))
++				return false;
++			break;
++		default:
++			return false;
++		}
++	}
++	return for_each_element_completed(element, beacon->tail, beacon->tail_len) &&
++		(!secure || found);
++}
++
++static int inic_change_beacon(struct wiphy *wiphy, struct net_device *dev,
++			      struct cfg80211_ap_update *update)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++
++	if (!inic->ap_started)
++		return -ENETDOWN;
++	/* The firmware owns the beacon and cannot apply userspace templates. */
++	return -EOPNOTSUPP;
++}
++
++static int inic_change_bss(struct wiphy *wiphy, struct net_device *dev,
++			   struct bss_parameters *params)
++{
++	static const u8 basic_rates[] = { 2, 4, 11, 22 };
++
++	/* Match the legacy profile; firmware maintains ERP protection itself. */
++	if (params->link_id > 0 || params->ap_isolate == 0 ||
++	    params->use_short_preamble > 0 || params->ht_opmode >= 0 ||
++	    params->p2p_ctwindow > 0 || params->p2p_opp_ps > 0)
++		return -EOPNOTSUPP;
++	if (params->basic_rates &&
++	    (params->basic_rates_len != sizeof(basic_rates) ||
++	     memcmp(params->basic_rates, basic_rates, sizeof(basic_rates))))
++		return -EOPNOTSUPP;
++	return 0;
++}
++
++static int inic_set_wiphy_params(struct wiphy *wiphy, int radio_idx, u32 changed)
++{
++	if (changed & ~(WIPHY_PARAM_RTS_THRESHOLD | WIPHY_PARAM_FRAG_THRESHOLD))
++		return -EOPNOTSUPP;
++	if ((changed & WIPHY_PARAM_RTS_THRESHOLD) &&
++	    wiphy->rts_threshold != (u32)-1 && wiphy->rts_threshold != 2347)
++		return -EOPNOTSUPP;
++	if ((changed & WIPHY_PARAM_FRAG_THRESHOLD) &&
++	    wiphy->frag_threshold != (u32)-1 && wiphy->frag_threshold != 2346)
++		return -EOPNOTSUPP;
++	return 0;
++}
++
++static int inic_start_ap(struct wiphy *wiphy, struct net_device *dev,
++			 struct cfg80211_ap_settings *settings)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++	struct cfg80211_crypto_settings *crypto = &settings->crypto;
++	struct ieee80211_channel *channel = settings->chandef.chan;
++	char *profile;
++	bool secure = crypto->wpa_versions != 0;
++	__le32 auth[] = {
++		cpu_to_le32(secure ? BIT(3) | BIT(4) : BIT(1)), /* WPA2 + PSK / open */
++		0, /* No IEEE8021X. */
++		cpu_to_le32(secure ? BIT(2) : BIT(0)), /* CCMP / no encryption */
++		cpu_to_le32(1), /* Association events. */
++	};
++	int len, ret, i;
++
++	if (inic->running)
++		return -EBUSY;
++	if (!channel || channel->band != NL80211_BAND_2GHZ ||
++	    settings->chandef.width != NL80211_CHAN_WIDTH_20_NOHT ||
++	    settings->ssid_len < 1 || settings->ssid_len > IEEE80211_MAX_SSID_LEN ||
++	    settings->hidden_ssid != NL80211_HIDDEN_SSID_NOT_IN_USE ||
++	    (settings->auth_type != NL80211_AUTHTYPE_OPEN_SYSTEM &&
++	     settings->auth_type != NL80211_AUTHTYPE_AUTOMATIC) ||
++	    settings->beacon_interval < 20 || settings->beacon_interval > 1000 ||
++	    settings->dtim_period < 1 || settings->dtim_period > U8_MAX ||
++	    settings->privacy != secure ||
++	    settings->beacon.assocresp_ies_len || settings->beacon.proberesp_ies_len ||
++	    settings->beacon.beacon_ies_len ||
++	    settings->p2p_ctwindow || settings->p2p_opp_ps || crypto->sae_pwe ||
++	    settings->mbssid_config.tx_wdev || settings->acl || settings->pbss ||
++	    settings->ht_cap || settings->vht_cap || settings->he_cap ||
++	    settings->eht_cap || settings->twt_responder || settings->inactivity_timeout)
++		return -EOPNOTSUPP;
++	/* The vendor profile is line-oriented and cannot represent binary SSIDs. */
++	for (i = 0; i < settings->ssid_len; i++)
++		if (!isprint(settings->ssid[i]) || settings->ssid[i] == ';')
++			return -EOPNOTSUPP;
++	if (secure) {
++		if (crypto->wpa_versions != NL80211_WPA_VERSION_2 || crypto->psk ||
++		    crypto->cipher_group != WLAN_CIPHER_SUITE_CCMP ||
++		    crypto->n_ciphers_pairwise != 1 ||
++		    crypto->ciphers_pairwise[0] != WLAN_CIPHER_SUITE_CCMP ||
++		    crypto->n_akm_suites != 1 || crypto->akm_suites[0] != WLAN_AKM_SUITE_PSK)
++			return -EOPNOTSUPP;
++	} else if (crypto->cipher_group || crypto->n_ciphers_pairwise ||
++		   crypto->n_akm_suites) {
++		return -EOPNOTSUPP;
++	}
++	/* SA Query offload support is a userspace capability, not a request. */
++	if (crypto->control_port_over_nl80211 || crypto->sae_pwd ||
++	    (crypto->control_port_ethertype &&
++	     crypto->control_port_ethertype != htons(ETH_P_PAE)) ||
++	    (settings->flags & ~NL80211_AP_SETTINGS_SA_QUERY_OFFLOAD_SUPPORT))
++		return -EOPNOTSUPP;
++	if (!inic_beacon_supported(&settings->beacon, secure))
++		return -EOPNOTSUPP;
++	if (!of_machine_is_compatible("dlink,dir-685")) {
++		dev_err(&inic->pdev->dev, "no qualified transmit-power bound for this board\n");
++		return -EOPNOTSUPP;
++	}
++	if (!inic_ap_allowed(wiphy, &settings->chandef)) {
++		dev_err(&inic->pdev->dev, "AP requires a permitted channel with at least %u dBm EIRP\n",
++			INIC_MAX_EIRP_DBM);
++		return -EINVAL;
++	}
++	profile = kzalloc(2048, GFP_KERNEL);
++	if (!profile)
++		return -ENOMEM;
++	/* Firmware owns the AP SME and encryption; hostapd owns the handshake. */
++	len = scnprintf(profile, 2048,
++			"Default\nCountryRegion=0\nBssidNum=1\nWirelessMode=0\n"
++			"SSID1=%.*s\nChannel=%u\nAutoChannelSelect=0\n"
++			"BeaconPeriod=%u\nDtimPeriod=%u\nBasicRate=15\nTxRate=0\n"
++			"TxPower=%u\nBGProtection=0\nTxPreamble=0\nShortSlot=1\n"
++			"RTSThreshold=2347\nFragThreshold=2346\nTxBurst=0\nPktAggregate=0\n"
++			"WmmCapable=0\nAPSDCapable=0\nHideSSID=0\nIEEE8021X=0\n"
++			"AuthMode=%s\nEncrypType=%s\nDefaultKeyID=1\n"
++			"RekeyMethod=DISABLE\nNoForwarding=1\n"
++			"NoForwardingBTNBSSID=1\nWdsEnable=0\nApCliEnable=0\n"
++			"HT_BW=0\nHT_AutoBA=0\nHT_AMSDU=0\nExtEEPROM=0\n"
++			"WirelessEvent=1\nWscConfMode=0\n"
++			"__SkipIfNotINIC__MAC=%pM\n__SkipIfNotINIC__BUILT_IN_BRIDGE=0\n",
++			(int)settings->ssid_len, settings->ssid,
++			ieee80211_frequency_to_channel(channel->center_freq),
++			settings->beacon_interval, settings->dtim_period,
++			INIC_TX_POWER_PERCENT,
++			secure ? "WPA2PSK" : "OPEN", secure ? "AES" : "NONE", dev->dev_addr);
++	ret = inic_boot(inic, profile, len);
++	kfree_sensitive(profile);
++	if (ret)
++		return ret;
++	inic->secure = secure;
++	inic->control_port = secure || crypto->control_port;
++	WRITE_ONCE(inic->events_lost, false);
++	memzero_explicit(inic->stations, sizeof(inic->stations));
++	memzero_explicit(inic->group_keys, sizeof(inic->group_keys));
++	inic->group_keys_valid = 0;
++	inic->group_keys_installed = 0;
++	inic->group_key = 0xff;
++	inic->chandef = settings->chandef;
++	/* Publish the AP policy before RX and TX can use it. */
++	smp_store_release(&inic->ap_started, true);
++	/* Match the stock authenticator's auth mode, 802.1X, cipher and event setup. */
++	for (i = 0; i < ARRAY_SIZE(auth); i++) {
++		ret = inic_auth_command(inic, false, i + 2, &auth[i], sizeof(auth[i]), NULL);
++		if (ret) {
++			inic_hw_stop(inic);
++			wiphy_work_cancel(wiphy, &inic->event_work);
++			skb_queue_purge(&inic->events);
++			return ret;
++		}
++	}
++	netif_carrier_on(dev);
++	netif_wake_queue(dev);
++	return 0;
++}
++
++static int inic_stop_ap(struct wiphy *wiphy, struct net_device *dev,
++			unsigned int link_id)
++{
++	struct inic *inic = wiphy_priv(wiphy);
++
++	inic_hw_stop(inic);
++	wiphy_work_cancel(wiphy, &inic->event_work);
++	skb_queue_purge(&inic->events);
++	WRITE_ONCE(inic->events_lost, false);
++	memzero_explicit(inic->stations, sizeof(inic->stations));
++	memzero_explicit(inic->group_keys, sizeof(inic->group_keys));
++	inic->group_keys_valid = 0;
++	inic->group_keys_installed = 0;
++	return 0;
++}
++
++static int inic_change_iface(struct wiphy *wiphy, struct net_device *dev,
++			     enum nl80211_iftype type, struct vif_params *params)
++{
++	return type == NL80211_IFTYPE_AP ? 0 : -EOPNOTSUPP;
++}
++
++const struct cfg80211_ops inic_cfg_ops = {
++	.add_key = inic_add_key,
++	.get_key = inic_get_key,
++	.del_key = inic_del_key,
++	.set_default_key = inic_default_key,
++	.change_station = inic_change_station,
++	.del_station = inic_del_station,
++	.get_station = inic_get_station,
++	.dump_station = inic_dump_station,
++	.change_beacon = inic_change_beacon,
++	.change_bss = inic_change_bss,
++	.set_wiphy_params = inic_set_wiphy_params,
++	.set_tx_power = inic_set_tx_power,
++	.start_ap = inic_start_ap,
++	.stop_ap = inic_stop_ap,
++	.change_virtual_intf = inic_change_iface,
++};
++
++int inic_wireless_register(struct inic *inic)
++{
++	struct wiphy *wiphy = inic->wiphy;
++	struct net_device *dev = inic->netdev;
++	int i, ret;
++
++	set_wiphy_dev(wiphy, &inic->pdev->dev);
++	wiphy->interface_modes = BIT(NL80211_IFTYPE_AP);
++	wiphy->max_ap_assoc_sta = 32;
++	wiphy->cipher_suites = inic_ciphers;
++	wiphy->n_cipher_suites = ARRAY_SIZE(inic_ciphers);
++	wiphy->akm_suites = inic_akms;
++	wiphy->n_akm_suites = ARRAY_SIZE(inic_akms);
++	wiphy->signal_type = CFG80211_SIGNAL_TYPE_MBM;
++	wiphy->flags |= WIPHY_FLAG_HAVE_AP_SME;
++	wiphy->reg_notifier = inic_reg_notifier;
++	for (i = 0; i < ARRAY_SIZE(inic->channels); i++) {
++		inic->channels[i].band = NL80211_BAND_2GHZ;
++		inic->channels[i].center_freq = 2412 + 5 * i;
++		inic->channels[i].hw_value = i + 1;
++		inic->channels[i].max_power = INIC_MAX_EIRP_DBM;
++	}
++	inic->band.channels = inic->channels;
++	inic->band.n_channels = ARRAY_SIZE(inic->channels);
++	inic->band.bitrates = inic_rates;
++	inic->band.n_bitrates = ARRAY_SIZE(inic_rates);
++	wiphy->bands[NL80211_BAND_2GHZ] = &inic->band;
++	inic->wdev.wiphy = wiphy;
++	inic->wdev.iftype = NL80211_IFTYPE_AP;
++	inic->wdev.netdev = dev;
++	dev->ieee80211_ptr = &inic->wdev;
++	SET_NETDEV_DEV(dev, &inic->pdev->dev);
++	dev->netdev_ops = &inic_netdev_ops;
++	dev->needed_headroom = 2 * VLAN_HLEN;
++	dev->max_mtu = ETH_DATA_LEN;
++	strscpy(dev->name, "wlan%d", IFNAMSIZ);
++	eth_hw_addr_random(dev);
++	netif_carrier_off(dev);
++	ret = wiphy_register(wiphy);
++	if (ret)
++		return ret;
++	ret = register_netdev(dev);
++	if (ret)
++		wiphy_unregister(wiphy);
++	return ret;
++}
++
++void inic_wireless_unregister(struct inic *inic)
++{
++	unregister_netdev(inic->netdev);
++	wiphy_lock(inic->wiphy);
++	wiphy_work_cancel(inic->wiphy, &inic->event_work);
++	skb_queue_purge(&inic->events);
++	wiphy_unlock(inic->wiphy);
++	wiphy_unregister(inic->wiphy);
++}
+diff --git a/drivers/net/wireless/ralink/inic/firmware.c b/drivers/net/wireless/ralink/inic/firmware.c
+new file mode 100644
+index 000000000000..609697029e19
+--- /dev/null
++++ b/drivers/net/wireless/ralink/inic/firmware.c
+@@ -0,0 +1,492 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Firmware bootstrap protocol, carried in Ethernet frames over PCI PDMA. */
++#include <linux/crc32.h>
++#include <linux/delay.h>
++#include <linux/module.h>
++#include <linux/hex.h>
++#include <linux/slab.h>
++#include <linux/string.h>
++#include <linux/unaligned.h>
++#include <linux/wireless.h>
++
++#include "inic.h"
++
++static bool fw_debug;
++module_param(fw_debug, bool, 0600);
++MODULE_PARM_DESC(fw_debug, "Log firmware console messages");
++
++struct inic_trailer {
++	__le32 magic;
++	__le32 crc;
++	char version[12];
++	char date[16];
++	__le32 size;
++} __packed;
++
++/* APStartUp()'s MIPS16 jal AsicLockChannel(), excluding its delay slot. */
++#define INIC_FW_POWER_OFFSET		0x45ffe
++#define INIC_FW_LOCK_CHANNEL		0xaaca1810
++#define INIC_FW_ADJUST_POWER		0xb0351810
++/* AsicAdjustTxPower()'s per-rate lw a0, 68(sp), loading the TSSI delta. */
++#define INIC_FW_RATE_DELTA_OFFSET	0x2b4ca
++#define INIC_FW_LOAD_DELTA		0x9411
++#define INIC_FW_ZERO_DELTA		0x6c00
++
++static int inic_firmware_check(struct inic *inic, const struct firmware *fw)
++{
++	const struct inic_trailer *trailer;
++	size_t len;
++	u32 crc;
++
++	if (fw->size != 492448)
++		return -EINVAL;
++	len = fw->size - sizeof(*trailer);
++	trailer = (const void *)(fw->data + len);
++	if (le32_to_cpu(trailer->magic) != 0x18140801 ||
++	    le32_to_cpu(trailer->size) != len ||
++	    memcmp(trailer->version, "\"2.0.0.0\"\0\0\0", 12) ||
++	    memcmp(trailer->date, "20090310\0\0\0\0\0\0\0\0", 16))
++		return -EINVAL;
++	crc = crc32_le(~0, fw->data, len) ^ ~0;
++	if (crc != le32_to_cpu(trailer->crc))
++		return -EBADMSG;
++	/*
++	 * The startup power fix, power bound and runtime RX DMA bound are
++	 * qualified for this exact image.
++	 */
++	if (crc != 0x7f1c8649 ||
++	    get_unaligned_le32(fw->data + INIC_FW_POWER_OFFSET) != INIC_FW_LOCK_CHANNEL ||
++	    get_unaligned_le16(fw->data + INIC_FW_RATE_DELTA_OFFSET) != INIC_FW_LOAD_DELTA)
++		return -EINVAL;
++	dev_info(&inic->pdev->dev, "PCI AP firmware %.12s date %.16s, %zu bytes, CRC %08x\n",
++		 trailer->version, trailer->date, len, crc);
++	return 0;
++}
++
++static u8 *inic_firmware_prepare(const struct firmware *fw)
++{
++	struct inic_trailer *trailer;
++	u8 *image;
++	size_t len = fw->size - sizeof(*trailer);
++
++	image = kvmemdup(fw->data, fw->size, GFP_KERNEL);
++	if (!image)
++		return NULL;
++	/*
++	 * Replace the empty AsicLockChannel() call after AsicSwitchChannel()
++	 * with AsicAdjustTxPower(), before AsicEnableBssSync() and initial
++	 * RTMPEnableRxTx(). Keep the argument setup and MIPS16 delay slot.
++	 * Otherwise the profile's power reduction first takes effect from
++	 * the periodic MLME callback, leaving startup transmissions at full
++	 * power. The uploaded profile selects the coarse 12 dB reduction.
++	 */
++	put_unaligned_le32(INIC_FW_ADJUST_POWER, image + INIC_FW_POWER_OFFSET);
++	/*
++	 * Replace the per-rate TSSI delta load with li a0, 0. Keep EEPROM
++	 * rate powers unchanged: an idle startup TSSI reading or a positive
++	 * temperature correction must not add power above this reference.
++	 * The engineering margin covers RF variation without compensation.
++	 */
++	put_unaligned_le16(INIC_FW_ZERO_DELTA, image + INIC_FW_RATE_DELTA_OFFSET);
++	trailer = (void *)(image + len);
++	trailer->crc = cpu_to_le32(crc32_le(~0, image, len) ^ ~0);
++	return image;
++}
++
++static int inic_command(struct inic *inic, u16 type, u16 id, u16 sequence,
++			u16 command_sequence, u16 dev_type, const u8 *data, u16 len)
++{
++	static const u8 source[ETH_ALEN] = { 1, 0x0c, 0x43, 0, 0, 0 };
++	struct sk_buff *skb;
++	struct ethhdr *eth;
++	struct inic_msg *msg;
++	int ret;
++
++	skb = alloc_skb(ETH_HLEN + sizeof(*msg) + len, GFP_KERNEL);
++	if (!skb)
++		return -ENOMEM;
++	eth = skb_put(skb, ETH_HLEN);
++	eth_broadcast_addr(eth->h_dest);
++	ether_addr_copy(eth->h_source, source);
++	if (type != INIC_BOOT) {
++		/* Runtime PCI commands use the card MAC, with the vendor group bit. */
++		ether_addr_copy(eth->h_dest, inic->netdev->dev_addr);
++		ether_addr_copy(eth->h_source, inic->netdev->dev_addr);
++		eth->h_dest[0] |= 1;
++		eth->h_source[0] |= 1;
++	}
++	eth->h_proto = htons(0xffff);
++	msg = skb_put_zero(skb, sizeof(*msg));
++	msg->magic = cpu_to_le32(INIC_MAGIC);
++	msg->type = cpu_to_le16(type);
++	msg->id = cpu_to_le16(id);
++	msg->sequence = cpu_to_le16(sequence);
++	msg->command_sequence = cpu_to_le16(command_sequence);
++	msg->dev_type = cpu_to_le16(dev_type);
++	msg->length = cpu_to_le16(len);
++#ifdef __BIG_ENDIAN
++	if (type == INIC_BOOT)
++		msg->flags = cpu_to_le16(BIT(0));
++#endif
++	if (len)
++		skb_put_data(skb, data, len);
++	ret = inic_send(inic, skb, true);
++	if (ret) {
++		memzero_explicit(skb->data, skb->len);
++		kfree_skb(skb);
++	}
++	return ret;
++}
++
++static int inic_upload(struct inic *inic, u16 id, const u8 *data, size_t len)
++{
++	unsigned long flags;
++	u16 sequence = 0;
++	int ret = 0;
++
++	while (len) {
++		u16 chunk = min_t(size_t, len, INIC_CHUNK_SIZE);
++		int retry;
++
++		spin_lock_irqsave(&inic->lock, flags);
++		reinit_completion(&inic->reply);
++		inic->expected_id = id;
++		inic->expected_seq = sequence;
++		inic->expected_len = chunk;
++		memcpy(inic->expected, data, chunk);
++		inic->reply_error = 0;
++		inic->pending = true;
++		spin_unlock_irqrestore(&inic->lock, flags);
++		for (retry = 0; retry < 3; retry++) {
++			ret = inic_command(inic, INIC_BOOT, id, sequence, 0, 0, data, chunk);
++			if (ret && ret != -ENOSPC)
++				break;
++			if (wait_for_completion_timeout(&inic->reply, msecs_to_jiffies(1000))) {
++				ret = inic->reply_error;
++				break;
++			}
++			ret = -ETIMEDOUT;
++		}
++		spin_lock_irqsave(&inic->lock, flags);
++		inic->pending = false;
++		memzero_explicit(inic->expected, sizeof(inic->expected));
++		spin_unlock_irqrestore(&inic->lock, flags);
++		if (ret) {
++			dev_err(&inic->pdev->dev, "bootstrap command %u chunk %u failed: %d\n",
++				id, sequence, ret);
++			return ret;
++		}
++		/* Match the vendor pacing rather than saturating the boot ROM. */
++		if (id == INIC_UPLOAD)
++			msleep(30);
++		sequence++;
++		data += chunk;
++		len -= chunk;
++	}
++	return 0;
++}
++
++/* The firmware uses its original private ioctl numbers on the wire only. */
++static int inic_iwreq(struct inic *inic, u16 id, u16 parameter, bool query,
++		      void *data, u16 length, u16 *result_length)
++{
++	u8 *request;
++	unsigned long flags;
++	u16 wire_length = 4 + ALIGN(length, 2) + 2;
++	int ret;
++
++	lockdep_assert_wiphy(inic->wiphy);
++	if (!inic->running)
++		return -ENETDOWN;
++	if (length > sizeof(inic->command_data))
++		return -EMSGSIZE;
++	request = kzalloc(wire_length, GFP_KERNEL);
++	if (!request)
++		return -ENOMEM;
++	/* IW_POINT: length, two padding bytes, inline data, even padding, flags. */
++	put_unaligned_le16(length, request);
++	memcpy(request + 4, data, length);
++	put_unaligned_le16(parameter, request + wire_length - 2);
++	spin_lock_irqsave(&inic->lock, flags);
++	reinit_completion(&inic->command_reply);
++	inic->command_sequence++;
++	inic->command_id = id;
++	inic->command_capacity = length;
++	inic->command_length = 0;
++	inic->command_copied = 0;
++	inic->command_copy_sequence = 0;
++	inic->command_decoded = false;
++	inic->command_error = 0;
++	inic->command_pending = true;
++	spin_unlock_irqrestore(&inic->lock, flags);
++	ret = inic_command(inic, INIC_IWREQ, id, 0, inic->command_sequence, 1,
++			   request, wire_length);
++	kfree_sensitive(request);
++	/* Do not retry key installation after an ambiguous timeout. */
++	if (!ret && !wait_for_completion_timeout(&inic->command_reply, 2 * HZ))
++		ret = -ETIMEDOUT;
++	spin_lock_irqsave(&inic->lock, flags);
++	inic->command_pending = false;
++	if (!ret)
++		ret = inic->command_error;
++	if (!ret && query) {
++		if (!inic->command_decoded || inic->command_copied != inic->command_length) {
++			ret = -EBADMSG;
++		} else {
++			memcpy(data, inic->command_data, inic->command_length);
++			if (result_length)
++				*result_length = inic->command_length;
++		}
++	}
++	memzero_explicit(inic->command_data, sizeof(inic->command_data));
++	spin_unlock_irqrestore(&inic->lock, flags);
++	if (ret)
++		dev_err_ratelimited(&inic->pdev->dev, "firmware ioctl %04x parameter %u: %d\n",
++				    id, parameter, ret);
++	return ret;
++}
++
++int inic_auth_command(struct inic *inic, bool query, u16 parameter,
++		      void *data, u16 length, u16 *result_length)
++{
++	return inic_iwreq(inic, query ? INIC_AUTH_GET : INIC_AUTH_SET,
++			  parameter, query, data, length, result_length);
++}
++
++/* The MAC-read ioctl's fixed response format: [0x%08x]:%08x followed by two spaces. */
++static int inic_mac_word(const char *reply, u32 address, u32 *value)
++{
++	char prefix[14];
++	u8 bytes[4];
++
++	snprintf(prefix, sizeof(prefix), "[0x%08x]:", address);
++	if (memcmp(reply, prefix, 13) || reply[21] != ' ' || reply[22] != ' ' ||
++	    hex2bin(bytes, reply + 13, sizeof(bytes)))
++		return -EBADMSG;
++	*value = get_unaligned_be32(bytes);
++	return 0;
++}
++
++int inic_group_sequence(struct inic *inic, u8 index, u8 *sequence)
++{
++	u32 high, low, again;
++	char reply[128];
++	u16 length;
++	int retry, ret;
++
++	/*
++	 * BSSID 0 uses WCID 212, whose ASIC IV/EIV entry is at 0x66a0.
++	 * The pinned firmware's RTMPGetTxTscFromAsic() at 0x88050128 maps
++	 * CCMP PN0/PN1 from IV bytes 0/1 and PN2..PN5 from EIV bytes 0..3.
++	 * Use its existing MAC-read ioctl, taking EIV/IV/EIV snapshots to
++	 * detect carry into the upper 32 bits while transmission continues.
++	 */
++	for (retry = 0; retry < 3; retry++) {
++		memset(reply, 0, sizeof(reply));
++		strscpy(reply, "66a4,66a0,66a4", sizeof(reply));
++		ret = inic_iwreq(inic, 0x8be5, 0, true, reply, sizeof(reply), &length);
++		if (ret)
++			return ret;
++		if (length != 70 || reply[0] != '\n' ||
++		    inic_mac_word(reply + 1, 0x66a4, &high) ||
++		    inic_mac_word(reply + 24, 0x66a0, &low) ||
++		    inic_mac_word(reply + 47, 0x66a4, &again))
++			return -EBADMSG;
++		if (!(low & BIT(29)) || (low >> 30) != index)
++			return -EIO;
++		if (high != again)
++			continue;
++		sequence[0] = low;
++		sequence[1] = low >> 8;
++		put_unaligned_le32(high, sequence + 2);
++		return 0;
++	}
++	return -EAGAIN;
++}
++
++static void inic_auth_reply(struct inic *inic, const struct inic_msg *msg,
++			    u16 type, u16 len)
++{
++	unsigned long flags;
++	int status;
++
++	spin_lock_irqsave(&inic->lock, flags);
++	if (!inic->command_pending || msg->dev_id ||
++	    le16_to_cpu(msg->id) != inic->command_id ||
++	    le16_to_cpu(msg->command_sequence) != inic->command_sequence)
++		goto unlock;
++	if (type == INIC_COPY_REPLY) {
++		if (le16_to_cpu(msg->sequence) != inic->command_copy_sequence ||
++		    len > inic->command_capacity - inic->command_copied)
++			goto malformed;
++		memcpy(inic->command_data + inic->command_copied, msg->data, len);
++		inic->command_copied += len;
++		inic->command_copy_sequence++;
++	} else if (type == INIC_IWREQ_REPLY) {
++		if (le16_to_cpu(msg->dev_type) != 1 || len < 6 ||
++		    get_unaligned_le16(msg->data) > inic->command_capacity)
++			goto malformed;
++		inic->command_length = get_unaligned_le16(msg->data);
++		inic->command_decoded = true;
++	} else {
++		/* Vendor transport status values differ from Linux errno values. */
++		status = (s32)le32_to_cpu(msg->status);
++		switch (status) {
++		case 0:
++			break;
++		case -1:
++			inic->command_error = -EFAULT;
++			break;
++		case -2:
++			inic->command_error = -EOPNOTSUPP;
++			break;
++		case -3:
++			inic->command_error = -EINVAL;
++			break;
++		case -4:
++			inic->command_error = -ENETDOWN;
++			break;
++		case -5:
++			inic->command_error = -EAGAIN;
++			break;
++		default:
++			inic->command_error = -EIO;
++			break;
++		}
++		goto done;
++	}
++	goto unlock;
++malformed:
++	inic->command_error = -EBADMSG;
++done:
++	inic->command_pending = false;
++	complete(&inic->command_reply);
++unlock:
++	spin_unlock_irqrestore(&inic->lock, flags);
++}
++
++void inic_receive_control(struct inic *inic, struct sk_buff *skb)
++{
++	struct inic_msg *msg;
++	unsigned long flags;
++	u16 type, id, len;
++
++	if (skb->len < ETH_HLEN + sizeof(*msg))
++		return;
++	msg = (void *)(skb->data + ETH_HLEN);
++	if (le32_to_cpu(msg->magic) != INIC_MAGIC)
++		return;
++	len = le16_to_cpu(msg->length);
++	if (len > skb->len - ETH_HLEN - sizeof(*msg) || len > INIC_CHUNK_SIZE)
++		return;
++	type = le16_to_cpu(msg->type);
++	id = le16_to_cpu(msg->id);
++	if (type == INIC_COPY_REPLY || type == INIC_IWREQ_REPLY || type == INIC_STATUS_REPLY) {
++		inic_auth_reply(inic, msg, type, len);
++	} else if ((type & ~0x8000) == INIC_BOOT) {
++		if (id == INIC_NOTIFY) {
++			complete(&inic->notify);
++			return;
++		}
++		spin_lock_irqsave(&inic->lock, flags);
++		if (inic->pending && id == inic->expected_id &&
++		    le16_to_cpu(msg->sequence) == inic->expected_seq) {
++			inic->reply_error = len != inic->expected_len ||
++				memcmp(msg->data, inic->expected, len) ? -EBADMSG : 0;
++			inic->pending = false;
++			complete(&inic->reply);
++		}
++		spin_unlock_irqrestore(&inic->lock, flags);
++	} else if (type == INIC_GET_MAC && !id && len == 18) {
++		u8 mac[ETH_ALEN];
++		char text[18];
++
++		memcpy(text, msg->data, sizeof(text));
++		text[17] = '\0';
++		if (!mac_pton(text, mac) || !is_valid_ether_addr(mac))
++			return;
++		/* Do not change a registered netdev address from softirq context. */
++		dev_info(&inic->pdev->dev, "firmware ready, card MAC %pM\n", mac);
++		complete(&inic->ready);
++	} else if (type == INIC_ASYNC && id == 0) {
++		if (fw_debug)
++			dev_info_ratelimited(&inic->pdev->dev, "firmware: %.*s\n", len, msg->data);
++	} else if (type == INIC_ASYNC && id == 5 && !msg->dev_id &&
++		   !msg->dev_type && len >= sizeof(struct sockaddr)) {
++		/* Vendor wireless_send_event2 transports an inline sockaddr. */
++		const u8 *mac = msg->data + 2;
++		u32 event = le32_to_cpu(msg->status);
++		struct sk_buff *event_skb;
++
++		if (!READ_ONCE(inic->ap_started) || !is_valid_ether_addr(mac))
++			return;
++		if (event != IWEVREGISTERED && event != IWEVEXPIRED)
++			return;
++		if (skb_queue_len(&inic->events) >= 128)
++			goto events_lost;
++		event_skb = skb_clone(skb, GFP_ATOMIC);
++		if (!event_skb)
++			goto events_lost;
++		skb_queue_tail(&inic->events, event_skb);
++		wiphy_work_queue(inic->wiphy, &inic->event_work);
++	}
++	return;
++events_lost:
++	WRITE_ONCE(inic->events_lost, true);
++	wiphy_work_queue(inic->wiphy, &inic->event_work);
++}
++
++int inic_boot(struct inic *inic, const u8 *profile, size_t len)
++{
++	const struct firmware *fw;
++	u8 *image = NULL;
++	int ret;
++
++	ret = request_firmware(&fw, INIC_FIRMWARE, &inic->pdev->dev);
++	if (ret)
++		return ret;
++	ret = inic_firmware_check(inic, fw);
++	if (ret) {
++		dev_err(&inic->pdev->dev, "invalid PCI AP firmware: %d\n", ret);
++		goto release;
++	}
++	image = inic_firmware_prepare(fw);
++	if (!image) {
++		ret = -ENOMEM;
++		goto release;
++	}
++	reinit_completion(&inic->notify);
++	reinit_completion(&inic->ready);
++	ret = inic_hw_start(inic);
++	if (ret)
++		goto release;
++	if (!wait_for_completion_timeout(&inic->notify, msecs_to_jiffies(5000))) {
++		dev_err(&inic->pdev->dev, "no boot-ROM notification\n");
++		ret = -ETIMEDOUT;
++		goto stop;
++	}
++	dev_info(&inic->pdev->dev, "boot ROM ready; uploading AP profile\n");
++	ret = inic_upload(inic, INIC_INITCFG, profile, len);
++	if (ret)
++		goto stop;
++	dev_info(&inic->pdev->dev, "uploading firmware with startup power fix (%zu bytes)\n",
++		 fw->size);
++	ret = inic_upload(inic, INIC_UPLOAD, image, fw->size);
++	if (ret)
++		goto stop;
++	ret = inic_command(inic, INIC_BOOT, INIC_STARTUP, 0, 0, 0, NULL, 0);
++	if (ret)
++		goto stop;
++	if (!wait_for_completion_timeout(&inic->ready, msecs_to_jiffies(20000))) {
++		dev_err(&inic->pdev->dev, "firmware did not report its MAC\n");
++		ret = -ETIMEDOUT;
++		goto stop;
++	}
++	goto release;
++stop:
++	inic_hw_stop(inic);
++release:
++	kvfree(image);
++	release_firmware(fw);
++	return ret;
++}
+diff --git a/drivers/net/wireless/ralink/inic/inic.h b/drivers/net/wireless/ralink/inic/inic.h
+new file mode 100644
+index 000000000000..7eb196f4c15a
+--- /dev/null
++++ b/drivers/net/wireless/ralink/inic/inic.h
+@@ -0,0 +1,155 @@
++/* SPDX-License-Identifier: GPL-2.0-only */
++#ifndef _RALINK_INIC_H
++#define _RALINK_INIC_H
++
++#include <linux/completion.h>
++#include <linux/etherdevice.h>
++#include <linux/firmware.h>
++#include <linux/mutex.h>
++#include <linux/pci.h>
++#include <net/cfg80211.h>
++
++#define INIC_FIRMWARE		"ralink/rt2880-inic-ap.bin"
++/* Qualified DIR-685 configuration; TxPower is a vendor percentage. */
++#define INIC_TX_POWER_PERCENT	5
++#define INIC_MAX_EIRP_DBM	20
++#define INIC_TX_COUNT		128
++#define INIC_RX_COUNT		64
++/* Full PCI frame size, including the firmware's four-byte BSSID tag. */
++#define INIC_BUFFER_SIZE	1536
++#define INIC_CHUNK_SIZE		1024
++#define INIC_MAGIC		0x18142880
++#define INIC_BOOT		1
++#define INIC_NOTIFY		1
++#define INIC_INITCFG		2
++#define INIC_UPLOAD		3
++#define INIC_STARTUP		4
++#define INIC_ASYNC		0x8005
++#define INIC_GET_MAC		0x8009
++#define INIC_IWREQ		7
++#define INIC_COPY_REPLY		0x8006
++#define INIC_IWREQ_REPLY	0x8007
++#define INIC_STATUS_REPLY	0x8008
++#define INIC_AUTH_SET		0x8bfe
++#define INIC_AUTH_GET		0x8bff
++#define INIC_AUTH_EVENTS	5
++#define INIC_AUTH_RSN_IE	7
++#define INIC_AUTH_SET_KEY	10
++#define INIC_AUTH_DEL_KEY	11
++#define INIC_AUTH_DEAUTH	12
++#define INIC_MAX_STATIONS	32
++
++struct inic_station {
++	u8 mac[ETH_ALEN];
++	unsigned long connected;
++	u8 key[WLAN_KEY_LEN_CCMP];
++	bool used;
++	bool key_installed;
++	bool authorized;
++};
++
++struct inic_desc {
++	__le32 address;
++	__le32 control;
++	__le32 address1;
++	__le32 info;
++};
++
++struct inic_msg {
++	__le32 magic;
++	__le16 type;
++	__le16 id;
++	__le16 length;
++	__le16 sequence;
++	__le16 dev_id;
++	__le16 dev_type;
++	__le16 command_sequence;
++	__le16 flags;
++	__le32 status;
++	__le32 reserved[2];
++	u8 data[];
++} __packed;
++
++struct inic_buffer {
++	struct sk_buff *skb;
++	dma_addr_t dma;
++	bool sensitive;
++};
++
++struct inic {
++	struct pci_dev *pdev;
++	void __iomem *regs;
++	struct wiphy *wiphy;
++	struct wireless_dev wdev;
++	struct net_device *netdev;
++	struct napi_struct napi;
++	/* Serializes hardware startup, teardown and permanent shutdown. */
++	struct mutex hw_mutex;
++	bool shutting_down;
++	/* Serializes TX producer/reclaimer and interrupt mask updates. */
++	spinlock_t lock;
++	struct inic_desc *rx_desc;
++	struct inic_desc *tx_desc;
++	dma_addr_t desc_dma;
++	struct inic_buffer rx[INIC_RX_COUNT];
++	struct inic_buffer tx[INIC_TX_COUNT];
++	u32 tx_head;
++	u32 tx_tail;
++	u32 rx_head;
++	/* Transport active; the shared IRQ handler may access registers. */
++	bool running;
++	bool ap_started;
++	/* A single bootstrap transaction; protected against NAPI by lock. */
++	struct completion reply;
++	struct completion notify;
++	struct completion ready;
++	bool pending;
++	u16 expected_id;
++	u16 expected_seq;
++	u16 expected_len;
++	u8 expected[INIC_CHUNK_SIZE];
++	int reply_error;
++	/* Runtime commands and station state are serialized by the wiphy mutex. */
++	struct completion command_reply;
++	u16 command_sequence;
++	u16 command_id;
++	u16 command_copy_sequence;
++	u16 command_length;
++	u16 command_capacity;
++	u16 command_copied;
++	bool command_pending;
++	bool command_decoded;
++	int command_error;
++	u8 command_data[256];
++	struct sk_buff_head events;
++	bool events_lost;
++	struct wiphy_work event_work;
++	struct inic_station stations[INIC_MAX_STATIONS];
++	u32 station_generation;
++	bool secure;
++	bool control_port;
++	u8 group_key;
++	u8 group_keys[4][WLAN_KEY_LEN_CCMP];
++	u8 group_keys_valid;
++	u8 group_keys_installed;
++	struct cfg80211_chan_def chandef;
++	struct ieee80211_channel channels[11];
++	struct ieee80211_supported_band band;
++};
++
++int inic_hw_start(struct inic *inic);
++void inic_hw_stop(struct inic *inic);
++int inic_send(struct inic *inic, struct sk_buff *skb, bool control);
++void inic_receive_control(struct inic *inic, struct sk_buff *skb);
++int inic_boot(struct inic *inic, const u8 *profile, size_t len);
++int inic_auth_command(struct inic *inic, bool query, u16 parameter,
++		      void *data, u16 length, u16 *result_length);
++int inic_group_sequence(struct inic *inic, u8 index, u8 *sequence);
++void inic_station_event(struct wiphy *wiphy, struct wiphy_work *work);
++bool inic_port_allowed(struct inic *inic, const struct ethhdr *eth, bool tx);
++int inic_wireless_register(struct inic *inic);
++void inic_wireless_unregister(struct inic *inic);
++extern const struct net_device_ops inic_netdev_ops;
++extern const struct cfg80211_ops inic_cfg_ops;
++
++#endif
+diff --git a/drivers/net/wireless/ralink/inic/pci.c b/drivers/net/wireless/ralink/inic/pci.c
+new file mode 100644
+index 000000000000..32befa2fa15c
+--- /dev/null
++++ b/drivers/net/wireless/ralink/inic/pci.c
+@@ -0,0 +1,591 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/* Ralink RT2880 iNIC PCI packet transport. */
++#include <linux/bitfield.h>
++#include <linux/delay.h>
++#include <linux/if_vlan.h>
++#include <linux/interrupt.h>
++#include <linux/iopoll.h>
++#include <linux/module.h>
++#include <linux/sizes.h>
++#include <linux/unaligned.h>
++
++#include "inic.h"
++
++#define INIC_INT_STATUS		0x10
++#define INIC_INT_ENABLE		0x14
++#define INIC_DMA_CFG		0x100
++#define INIC_DELAY_INT		0x10c
++#define INIC_TX_BASE		0x110
++#define INIC_TX_MAX		0x114
++#define INIC_TX_CPU		0x118
++#define INIC_RX_BASE		0x130
++#define INIC_RX_MAX		0x134
++#define INIC_RX_CPU		0x138
++#define INIC_RESET		0xfffc
++#define INIC_INT_TX		BIT(1)
++#define INIC_INT_RX		BIT(2)
++#define INIC_INTERRUPTS		(INIC_INT_TX | INIC_INT_RX)
++#define INIC_TX_ENABLE		BIT(0)
++#define INIC_TX_BUSY		BIT(1)
++#define INIC_RX_ENABLE		BIT(2)
++#define INIC_RX_BUSY		BIT(3)
++#define INIC_TX_WRITEBACK	BIT(6)
++#define INIC_DONE		BIT(31)
++#define INIC_LAST		BIT(30)
++#define INIC_LENGTH		GENMASK(29, 16)
++#define INIC_DESC_BYTES		((INIC_RX_COUNT + INIC_TX_COUNT) * sizeof(struct inic_desc))
++
++static void inic_write(struct inic *inic, u32 reg, u32 value)
++{
++	writel(value, inic->regs + reg);
++}
++
++static void inic_reset(struct inic *inic)
++{
++	unsigned long flags;
++
++	/* Other devices can invoke our shared handler while the BARs are absent. */
++	spin_lock_irqsave(&inic->lock, flags);
++	WRITE_ONCE(inic->running, false);
++	spin_unlock_irqrestore(&inic->lock, flags);
++	synchronize_irq(inic->pdev->irq);
++	/* Reset loses the BARs and command register on this conventional PCI NIC. */
++	pci_save_state(inic->pdev);
++	inic_write(inic, INIC_RESET, 1);
++	msleep(100);
++	pci_restore_state(inic->pdev);
++}
++
++static void inic_free_rings(struct inic *inic)
++{
++	struct device *dev = &inic->pdev->dev;
++	int i;
++
++	for (i = 0; i < INIC_TX_COUNT; i++) {
++		if (!inic->tx[i].skb)
++			continue;
++		dma_unmap_single(dev, inic->tx[i].dma, inic->tx[i].skb->len,
++				 DMA_TO_DEVICE);
++		if (inic->tx[i].sensitive)
++			memzero_explicit(inic->tx[i].skb->data, inic->tx[i].skb->len);
++		dev_kfree_skb_any(inic->tx[i].skb);
++		inic->tx[i].skb = NULL;
++	}
++	for (i = 0; i < INIC_RX_COUNT; i++) {
++		if (!inic->rx[i].skb)
++			continue;
++		dma_unmap_single(dev, inic->rx[i].dma, INIC_BUFFER_SIZE,
++				 DMA_FROM_DEVICE);
++		dev_kfree_skb_any(inic->rx[i].skb);
++		inic->rx[i].skb = NULL;
++	}
++	if (inic->rx_desc) {
++		dma_free_coherent(dev, INIC_DESC_BYTES, inic->rx_desc, inic->desc_dma);
++		inic->rx_desc = NULL;
++		inic->tx_desc = NULL;
++	}
++}
++
++static int inic_alloc_rings(struct inic *inic)
++{
++	struct device *dev = &inic->pdev->dev;
++	int i;
++
++	inic->rx_desc = dma_alloc_coherent(dev, INIC_DESC_BYTES,
++					   &inic->desc_dma, GFP_KERNEL);
++	if (!inic->rx_desc)
++		return -ENOMEM;
++	memset(inic->rx_desc, 0, INIC_DESC_BYTES);
++	inic->tx_desc = inic->rx_desc + INIC_RX_COUNT;
++	for (i = 0; i < INIC_TX_COUNT; i++) {
++		inic->tx_desc[i].control = cpu_to_le32(INIC_DONE | INIC_LAST);
++		inic->tx_desc[i].info = cpu_to_le32(BIT(24)); /* Destination port 1. */
++	}
++	/*
++	 * RX descriptors have no known capacity field. The pinned runtime
++	 * firmware's PCI sender at 0x880073dc rejects frames above 1536 bytes
++	 * (length check at 0x88007418) before queuing DMA, for both data and
++	 * control traffic. The completion length check cannot bound DMA writes.
++	 */
++	for (i = 0; i < INIC_RX_COUNT; i++) {
++		struct sk_buff *skb;
++		dma_addr_t dma;
++
++		skb = netdev_alloc_skb_ip_align(inic->netdev, INIC_BUFFER_SIZE);
++		if (!skb)
++			goto fail;
++		dma = dma_map_single(dev, skb->data, INIC_BUFFER_SIZE, DMA_FROM_DEVICE);
++		if (dma_mapping_error(dev, dma)) {
++			dev_kfree_skb_any(skb);
++			goto fail;
++		}
++		inic->rx[i].skb = skb;
++		inic->rx[i].dma = dma;
++		inic->rx_desc[i].address = cpu_to_le32(dma);
++		inic->rx_desc[i].control = cpu_to_le32(INIC_LAST);
++	}
++	inic->tx_head = 0;
++	inic->tx_tail = 0;
++	inic->rx_head = 0;
++	return 0;
++fail:
++	inic_free_rings(inic);
++	return -ENOMEM;
++}
++
++/* lock held; the DMA engine has returned ownership before unmapping. */
++static void inic_tx_complete(struct inic *inic)
++{
++	while (inic->tx_tail != inic->tx_head) {
++		u32 index = inic->tx_tail % INIC_TX_COUNT;
++		struct inic_buffer *buf = &inic->tx[index];
++
++		if (!(le32_to_cpu(READ_ONCE(inic->tx_desc[index].control)) & INIC_DONE))
++			break;
++		dma_rmb();
++		dma_unmap_single(&inic->pdev->dev, buf->dma, buf->skb->len,
++				 DMA_TO_DEVICE);
++		if (buf->sensitive)
++			memzero_explicit(buf->skb->data, buf->skb->len);
++		dev_consume_skb_any(buf->skb);
++		buf->skb = NULL;
++		inic->tx_tail++;
++	}
++	if (inic->ap_started && netif_queue_stopped(inic->netdev) &&
++	    inic->tx_head - inic->tx_tail < INIC_TX_COUNT - 4)
++		netif_wake_queue(inic->netdev);
++}
++
++int inic_send(struct inic *inic, struct sk_buff *skb, bool control)
++{
++	struct device *dev = &inic->pdev->dev;
++	unsigned long flags;
++	dma_addr_t dma;
++	u32 index;
++	int ret = -ENOSPC;
++
++	spin_lock_irqsave(&inic->lock, flags);
++	if (!inic->running)
++		goto unlock;
++	inic_tx_complete(inic);
++	/* Leave slots for bootstrap/control traffic when the data queue is full. */
++	if (inic->tx_head - inic->tx_tail >= INIC_TX_COUNT - (control ? 1 : 4)) {
++		if (!control)
++			netif_stop_queue(inic->netdev);
++		goto unlock;
++	}
++	if (skb_linearize(skb)) {
++		ret = -ENOMEM;
++		goto unlock;
++	}
++	dma = dma_map_single(dev, skb->data, skb->len, DMA_TO_DEVICE);
++	if (dma_mapping_error(dev, dma)) {
++		ret = -EIO;
++		goto unlock;
++	}
++	index = inic->tx_head % INIC_TX_COUNT;
++	inic->tx[index].skb = skb;
++	inic->tx[index].dma = dma;
++	inic->tx[index].sensitive = control;
++	inic->tx_desc[index].address = cpu_to_le32(dma);
++	dma_wmb();
++	WRITE_ONCE(inic->tx_desc[index].control,
++		   cpu_to_le32(INIC_LAST | FIELD_PREP(INIC_LENGTH, skb->len)));
++	inic->tx_head++;
++	inic_write(inic, INIC_TX_CPU, inic->tx_head % INIC_TX_COUNT);
++	if (!control && inic->tx_head - inic->tx_tail >= INIC_TX_COUNT - 4)
++		netif_stop_queue(inic->netdev);
++	ret = 0;
++unlock:
++	spin_unlock_irqrestore(&inic->lock, flags);
++	return ret;
++}
++
++static void inic_rx_data(struct inic *inic, struct sk_buff *skb)
++{
++	struct vlan_ethhdr *vh;
++
++	if (skb->len < ETH_HLEN)
++		goto drop;
++	if (eth_hdr(skb)->h_proto == htons(0xffff)) {
++		inic_receive_control(inic, skb);
++		goto free;
++	}
++	/* Pair with the AP policy publication in inic_start_ap(). */
++	if (!smp_load_acquire(&inic->ap_started) || skb->len < VLAN_ETH_HLEN)
++		goto drop;
++	/* The outer tag selects a firmware interface, not an Ethernet VLAN. */
++	vh = (struct vlan_ethhdr *)skb->data;
++	if (vh->h_vlan_proto != htons(ETH_P_8021Q) ||
++	    (ntohs(vh->h_vlan_TCI) & VLAN_VID_MASK) != 1)
++		goto drop;
++	memmove(skb->data + VLAN_HLEN, skb->data, 2 * ETH_ALEN);
++	skb_pull(skb, VLAN_HLEN);
++	if (!inic_port_allowed(inic, (const void *)skb->data, false))
++		goto drop;
++	skb_reset_mac_header(skb);
++	skb->protocol = eth_hdr(skb)->h_proto;
++	if (vlan_get_protocol(skb) == htons(0xffff))
++		goto drop;
++	skb->protocol = eth_type_trans(skb, inic->netdev);
++	DEV_STATS_INC(inic->netdev, rx_packets);
++	DEV_STATS_ADD(inic->netdev, rx_bytes, skb->len + ETH_HLEN);
++	napi_gro_receive(&inic->napi, skb);
++	return;
++drop:
++	DEV_STATS_INC(inic->netdev, rx_dropped);
++free:
++	dev_kfree_skb_any(skb);
++}
++
++static int inic_poll(struct napi_struct *napi, int budget)
++{
++	struct inic *inic = container_of(napi, struct inic, napi);
++	struct device *dev = &inic->pdev->dev;
++	unsigned long flags;
++	int done = 0;
++
++	spin_lock_irqsave(&inic->lock, flags);
++	inic_tx_complete(inic);
++	spin_unlock_irqrestore(&inic->lock, flags);
++	while (done < budget) {
++		u32 index = inic->rx_head % INIC_RX_COUNT;
++		struct inic_buffer *buf = &inic->rx[index];
++		struct inic_desc *desc = &inic->rx_desc[index];
++		u32 status = le32_to_cpu(READ_ONCE(desc->control));
++		struct sk_buff *skb;
++		u32 len;
++
++		if (!(status & INIC_DONE))
++			break;
++		dma_rmb();
++		len = FIELD_GET(INIC_LENGTH, status);
++		dma_sync_single_for_cpu(dev, buf->dma, INIC_BUFFER_SIZE, DMA_FROM_DEVICE);
++		if (len >= ETH_HLEN && len <= INIC_BUFFER_SIZE && (status & INIC_LAST)) {
++			skb = napi_alloc_skb(napi, len);
++			if (skb) {
++				skb_put_data(skb, buf->skb->data, len);
++				skb_reset_mac_header(skb);
++				inic_rx_data(inic, skb);
++			} else {
++				DEV_STATS_INC(inic->netdev, rx_dropped);
++			}
++		} else {
++			DEV_STATS_INC(inic->netdev, rx_length_errors);
++		}
++		dma_sync_single_for_device(dev, buf->dma, INIC_BUFFER_SIZE, DMA_FROM_DEVICE);
++		dma_wmb();
++		WRITE_ONCE(desc->control, cpu_to_le32(INIC_LAST));
++		inic_write(inic, INIC_RX_CPU, index);
++		inic->rx_head++;
++		done++;
++	}
++	if (done < budget && napi_complete_done(napi, done)) {
++		spin_lock_irqsave(&inic->lock, flags);
++		if (inic->running)
++			inic_write(inic, INIC_INT_ENABLE, INIC_INTERRUPTS);
++		spin_unlock_irqrestore(&inic->lock, flags);
++	}
++	return done;
++}
++
++static irqreturn_t inic_irq(int irq, void *data)
++{
++	struct inic *inic = data;
++	unsigned long flags;
++	irqreturn_t ret = IRQ_NONE;
++	u32 status;
++
++	spin_lock_irqsave(&inic->lock, flags);
++	if (!inic->running)
++		goto unlock;
++	status = readl(inic->regs + INIC_INT_STATUS);
++	if (status == U32_MAX || !(status & INIC_INTERRUPTS))
++		goto unlock;
++	inic_write(inic, INIC_INT_ENABLE, 0);
++	inic_write(inic, INIC_INT_STATUS, status & INIC_INTERRUPTS);
++	napi_schedule_irqoff(&inic->napi);
++	ret = IRQ_HANDLED;
++unlock:
++	spin_unlock_irqrestore(&inic->lock, flags);
++	return ret;
++}
++
++int inic_hw_start(struct inic *inic)
++{
++	unsigned long flags;
++	u32 cfg;
++	int ret;
++
++	mutex_lock(&inic->hw_mutex);
++	if (inic->shutting_down) {
++		ret = -ESHUTDOWN;
++		goto unlock;
++	}
++	if (inic->running) {
++		ret = -EBUSY;
++		goto unlock;
++	}
++	inic_reset(inic);
++	pci_write_config_byte(inic->pdev, PCI_LATENCY_TIMER, 0x20);
++	inic_write(inic, INIC_INT_ENABLE, 0);
++	cfg = readl(inic->regs + INIC_DMA_CFG);
++	cfg &= ~(INIC_TX_ENABLE | INIC_RX_ENABLE | INIC_TX_WRITEBACK);
++	inic_write(inic, INIC_DMA_CFG, cfg);
++	ret = readl_poll_timeout(inic->regs + INIC_DMA_CFG, cfg,
++				 !(cfg & (INIC_TX_BUSY | INIC_RX_BUSY)), 100, 100000);
++	if (ret)
++		goto unlock;
++	ret = inic_alloc_rings(inic);
++	if (ret)
++		goto unlock;
++	inic_write(inic, INIC_RX_BASE, lower_32_bits(inic->desc_dma));
++	inic_write(inic, INIC_TX_BASE,
++		   lower_32_bits(inic->desc_dma + INIC_RX_COUNT * sizeof(struct inic_desc)));
++	inic_write(inic, INIC_RX_MAX, INIC_RX_COUNT);
++	inic_write(inic, INIC_TX_MAX, INIC_TX_COUNT);
++	inic_write(inic, INIC_TX_CPU, 0);
++	inic_write(inic, INIC_RX_CPU, INIC_RX_COUNT - 1);
++	/* Delayed TX IRQ: at most 64 packets or 255 * 20 microseconds. */
++	inic_write(inic, INIC_DELAY_INT, BIT(31) | (64 << 24) | (255 << 16));
++	inic_write(inic, INIC_INT_STATUS, INIC_INTERRUPTS);
++	napi_enable(&inic->napi);
++	spin_lock_irqsave(&inic->lock, flags);
++	WRITE_ONCE(inic->running, true);
++	spin_unlock_irqrestore(&inic->lock, flags);
++	pci_set_master(inic->pdev);
++	dma_wmb();
++	inic_write(inic, INIC_DMA_CFG,
++		   cfg | INIC_TX_ENABLE | INIC_RX_ENABLE | INIC_TX_WRITEBACK);
++	inic_write(inic, INIC_INT_ENABLE, INIC_INTERRUPTS);
++	ret = 0;
++unlock:
++	mutex_unlock(&inic->hw_mutex);
++	return ret;
++}
++
++static void __inic_hw_stop(struct inic *inic)
++{
++	unsigned long flags;
++	u32 cfg;
++	int ret;
++
++	if (!inic->running)
++		return;
++	spin_lock_irqsave(&inic->lock, flags);
++	WRITE_ONCE(inic->running, false);
++	WRITE_ONCE(inic->ap_started, false);
++	if (inic->command_pending) {
++		inic->command_error = -ENETDOWN;
++		inic->command_pending = false;
++		complete(&inic->command_reply);
++	}
++	inic_write(inic, INIC_INT_ENABLE, 0);
++	spin_unlock_irqrestore(&inic->lock, flags);
++	/* Completion cannot wake TX again once ap_started has been cleared. */
++	netif_tx_disable(inic->netdev);
++	netif_carrier_off(inic->netdev);
++	synchronize_irq(inic->pdev->irq);
++	napi_disable(&inic->napi);
++	cfg = readl(inic->regs + INIC_DMA_CFG);
++	inic_write(inic, INIC_DMA_CFG,
++		   cfg & ~(INIC_TX_ENABLE | INIC_RX_ENABLE | INIC_TX_WRITEBACK));
++	ret = readl_poll_timeout(inic->regs + INIC_DMA_CFG, cfg,
++				 !(cfg & (INIC_TX_BUSY | INIC_RX_BUSY)), 100, 100000);
++	if (ret)
++		dev_warn(&inic->pdev->dev, "DMA stop timed out; resetting card\n");
++	pci_clear_master(inic->pdev);
++	/* Reset also stops the autonomous AP, even if DMA was already idle. */
++	inic_reset(inic);
++	inic_write(inic, INIC_INT_ENABLE, 0);
++	inic_free_rings(inic);
++}
++
++void inic_hw_stop(struct inic *inic)
++{
++	mutex_lock(&inic->hw_mutex);
++	__inic_hw_stop(inic);
++	mutex_unlock(&inic->hw_mutex);
++}
++
++static int inic_open(struct net_device *dev)
++{
++	netif_carrier_off(dev);
++	netif_start_queue(dev);
++	return 0;
++}
++
++static int inic_stop(struct net_device *dev)
++{
++	struct inic *inic = *(struct inic **)netdev_priv(dev);
++
++	inic_hw_stop(inic);
++	return 0;
++}
++
++static netdev_tx_t inic_xmit(struct sk_buff *skb, struct net_device *dev)
++{
++	struct inic *inic = *(struct inic **)netdev_priv(dev);
++	unsigned int len = skb->len;
++	int ret;
++
++	/* Pair with the AP policy publication in inic_start_ap(). */
++	if (!smp_load_acquire(&inic->ap_started) || !pskb_may_pull(skb, ETH_HLEN) ||
++	    get_unaligned_be16(skb->data + 12) == 0xffff ||
++	    vlan_get_protocol(skb) == htons(0xffff))
++		goto drop;
++	if (!inic_port_allowed(inic, (const void *)skb->data, true))
++		goto drop;
++	if (skb_vlan_tag_present(skb)) {
++		skb = __vlan_hwaccel_push_inside(skb);
++		if (!skb)
++			goto dropped;
++	}
++	/* Always add a separate firmware BSSID tag, preserving user VLANs. */
++	skb = vlan_insert_tag_set_proto(skb, htons(ETH_P_8021Q), 1);
++	if (!skb)
++		goto dropped;
++	if (skb->len > INIC_BUFFER_SIZE)
++		goto drop;
++	ret = inic_send(inic, skb, false);
++	if (ret)
++		goto drop;
++	DEV_STATS_INC(dev, tx_packets);
++	DEV_STATS_ADD(dev, tx_bytes, len);
++	return NETDEV_TX_OK;
++drop:
++	dev_kfree_skb_any(skb);
++dropped:
++	DEV_STATS_INC(dev, tx_dropped);
++	return NETDEV_TX_OK;
++}
++
++const struct net_device_ops inic_netdev_ops = {
++	.ndo_open = inic_open,
++	.ndo_stop = inic_stop,
++	.ndo_start_xmit = inic_xmit,
++	.ndo_set_mac_address = eth_mac_addr,
++	.ndo_validate_addr = eth_validate_addr,
++};
++
++static int inic_probe(struct pci_dev *pdev, const struct pci_device_id *id)
++{
++	struct inic *inic;
++	struct wiphy *wiphy;
++	int ret;
++
++	ret = pci_enable_device(pdev);
++	if (ret)
++		return ret;
++	ret = dma_set_mask_and_coherent(&pdev->dev, DMA_BIT_MASK(32));
++	if (ret)
++		goto disable;
++	ret = pci_request_regions(pdev, "ralink-inic");
++	if (ret)
++		goto disable;
++	if (!(pci_resource_flags(pdev, 1) & IORESOURCE_MEM) ||
++	    pci_resource_len(pdev, 1) < SZ_64K) {
++		ret = -ENODEV;
++		goto release;
++	}
++	wiphy = wiphy_new(&inic_cfg_ops, sizeof(*inic));
++	if (!wiphy) {
++		ret = -ENOMEM;
++		goto release;
++	}
++	inic = wiphy_priv(wiphy);
++	inic->wiphy = wiphy;
++	inic->pdev = pdev;
++	spin_lock_init(&inic->lock);
++	mutex_init(&inic->hw_mutex);
++	init_completion(&inic->reply);
++	init_completion(&inic->notify);
++	init_completion(&inic->ready);
++	init_completion(&inic->command_reply);
++	skb_queue_head_init(&inic->events);
++	wiphy_work_init(&inic->event_work, inic_station_event);
++	inic->regs = pci_iomap(pdev, 1, SZ_64K);
++	if (!inic->regs) {
++		ret = -ENOMEM;
++		goto free_wiphy;
++	}
++	inic_write(inic, INIC_INT_ENABLE, 0);
++	pci_clear_master(pdev);
++	inic->netdev = alloc_etherdev(sizeof(struct inic *));
++	if (!inic->netdev) {
++		ret = -ENOMEM;
++		goto unmap;
++	}
++	*(struct inic **)netdev_priv(inic->netdev) = inic;
++	netif_napi_add(inic->netdev, &inic->napi, inic_poll);
++	ret = request_irq(pdev->irq, inic_irq, IRQF_SHARED, "ralink-inic", inic);
++	if (ret)
++		goto free_netdev;
++	ret = inic_wireless_register(inic);
++	if (ret)
++		goto free_irq;
++	pci_set_drvdata(pdev, inic);
++	dev_info(&pdev->dev, "RT2880 iNIC BAR1 %pR IRQ %u; firmware loaded on AP start\n",
++		 &pdev->resource[1], pdev->irq);
++	return 0;
++free_irq:
++	free_irq(pdev->irq, inic);
++free_netdev:
++	netif_napi_del(&inic->napi);
++	free_netdev(inic->netdev);
++unmap:
++	pci_iounmap(pdev, inic->regs);
++free_wiphy:
++	wiphy_free(wiphy);
++release:
++	pci_release_regions(pdev);
++disable:
++	pci_disable_device(pdev);
++	return ret;
++}
++
++static void inic_remove(struct pci_dev *pdev)
++{
++	struct inic *inic = pci_get_drvdata(pdev);
++
++	inic_wireless_unregister(inic);
++	free_irq(pdev->irq, inic);
++	netif_napi_del(&inic->napi);
++	free_netdev(inic->netdev);
++	pci_iounmap(pdev, inic->regs);
++	wiphy_free(inic->wiphy);
++	pci_release_regions(pdev);
++	pci_disable_device(pdev);
++}
++
++static void inic_shutdown(struct pci_dev *pdev)
++{
++	struct inic *inic = pci_get_drvdata(pdev);
++
++	wiphy_lock(inic->wiphy);
++	mutex_lock(&inic->hw_mutex);
++	inic->shutting_down = true;
++	__inic_hw_stop(inic);
++	pci_clear_master(pdev);
++	mutex_unlock(&inic->hw_mutex);
++	wiphy_unlock(inic->wiphy);
++}
++
++static const struct pci_device_id inic_ids[] = {
++	{ PCI_DEVICE(0x1814, 0x0801) },
++	{}
++};
++MODULE_DEVICE_TABLE(pci, inic_ids);
++
++static struct pci_driver inic_driver = {
++	.name = "ralink-inic",
++	.id_table = inic_ids,
++	.probe = inic_probe,
++	.remove = inic_remove,
++	.shutdown = inic_shutdown,
++};
++module_pci_driver(inic_driver);
++
++MODULE_DESCRIPTION("Ralink RT2880 iNIC PCI FullMAC driver");
++MODULE_LICENSE("GPL");
++MODULE_FIRMWARE(INIC_FIRMWARE);
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261111-ralink-inic-e775f0121106
+
+Best regards,
+--  
+Linus Walleij <linusw@kernel.org>
+
