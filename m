@@ -1,47 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796224253;
-	b=BZ9cf3yLZqw/uHVyu8laF1BK6mp6uRJnPVyLP0zG6grx4//Ogei/Pm6vtzCyfs+/6NEk
-	 m7B0Hm0bHgFaHi9kgo57NQYVjoqcDUqF9i3HR+MWoNCMJn9qFdJaaKNn/eYBe7VeV4hfE
-	 Zbr3BNW4k7WYNwRd39ajbh9Cxdi7rp2tHZO0YiBvR+SKH9tUUClhCnksoiRpL2YPDrtnC
-	 ji9E74rlfaKZUi+tq2v9tktR9uSCY3lJYgcpEDXYZMb1FfZJUfWf00Qvfdv2UyRkw0BoN
-	 35vNw/TmqYvINCTJcrQRAhNKdDhPsVNr2e5Noq13O3spoZ8gtl9Jzz90LgEYVBcZTaQ==
+	b=PHmp24pxZiwyjP38cm2T56YyimLOTSxKiMhjQ5ToLzdmJoDff7agzLOcN3nYqnrmobaJ
+	 RhlhC7RZ+Kxy2Lg/BHuOqPk1ohfpkN590sdzx4XdIqK9yFbIz4KaabE4/A5RIKKijDxj5
+	 PsVAnTTWj6IpL3MoUZnN0BHkKWOBtZG2nqEWaVBZLtayXfVFHD2RENXLeKdWjffd2fENl
+	 Hh282opPJXBP9gXvEQ1uyL30SnkU7js6rtydFGHrmP4pXrcAocMrfew2WPltPw/FUkm2o
+	 OXk6SAnAuPrdRDxFzXNYXqL2vU2s9uGcrnpr+esbib/tQMy5LRDnKR5/ceYyN20YZbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796224253;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UOEyR2VE4+lh5LjQWrSGjdr1bL+Bdm8izKAA9gLsUJg=;
-	b=yXwG1JUzy/gcPWj6nXdbRG3BeeoRH0Y42okaOWr9Gu1K9yyaSiQY2JNMO7EOpkXJH8o4
-	 U01GZaRB5M6K4dInKJV0e02Wu3PVHOToK7R6j3te5ZmMK79Rjjbi5RNJQ3e3pXR5flNwK
-	 irdno+28YYUa5XdrvSU0PYpFnzNyZN6svvtE6K8Ba8ZP40PTJ0TyiyXdCAp0Nu4hkzANH
-	 REUrUivxD87f7cY2hUOx1Ub4ORuMnbt/4UOGpkaLz9An40H1/mAEdLLW8V31R9KEGJVT7
-	 NS2dErJHmWSbjjYC1W41cUhK4kLwVZX83mDOKkqHc9Wz6aRUUJDgtWkJIDtc+wgS7FA==
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=hfo40IAOd7hxE3UAsQesksCjolB7PCxlehBqo3r+Gqo=;
+	b=znrHY2fCGFNVeWx6A+ukwyDscqEMBDBG3fsdT8gMqbeym8JRMCbuYDSMsYomGGyS/CxS
+	 VDvUkNlEzsz/WDEQ3JXht9xUcVXQ0EUC0jjjhMJzc7GVwCEz0QYw/ENz0ITzxPOQafhq9
+	 0vmF4ba/v6F1qISYLjVvsw3Y4G7rkhHWqGO7h2JrRz6eypu4Q/z5pvhXqPwJrl9Q2kjqW
+	 xIkXF9DeFS07LMSAoSD6xMWISrJTF5PRG7mKVBVVTgXzoboR4b4UcQ+msaH+k+vLospwC
+	 1zO0SSDB2ZD7wp24is72qZ/327XPmR7eh/iLDk9x2vR8Wxxl9Rltek0vdlop+joK4Gw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgP4+jPY;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ygjgaIMI;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D27FE606A32D;
-	Wed,  2 Dec 2026 15:10:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4473E606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:10:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4473E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mgP4+jPY
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BB2241F000C1;
-	Wed,  2 Dec 2026 15:10:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796224253;
-	bh=UOEyR2VE4+lh5LjQWrSGjdr1bL+Bdm8izKAA9gLsUJg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=mgP4+jPYd+J4+LwtWH9kW3SjqqPG+gPwKZwJfsWeeoHXGvr4hMJ9zR7sghA/g8iNO
-	 YXmvhOIGzX7fXNlbnEGI1zw0vOX3vdpgyuaPUkpdXnSbRRiv4q2do5X26ZhHQimj1r
-	 nq/CeUcuS6oWWCLvl413ElTzz191GdaSNxWdPLjtaX32Egwh/jCAmr8I7EAjZOvwol
-	 0fArR7Xr/vmy0zGi/bcTpgXy8eoklGJL1GE2i/ho4A+GRksgHXkX0sj4s0iDSO0duB
-	 SqqFEYN0Koj6G937htFJwSrKRdzpKvRq+LXpNOXA4be/cu3Z4gRehpVsijWUk3vftT
-	 DVSa+mRwJTd1Q==
-Message-ID: <38f6a880-b2ff-491a-910a-f003a01ca0e5@kernel.org>
-Date: Wed, 2 Dec 2026 16:10:37 +0100
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=ygjgaIMI
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id D955D4E4184A;
+	Wed,  2 Dec 2026 15:10:51 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id AB7EF6075F;
+	Wed,  2 Dec 2026 15:10:51 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 0424611EA1C01;
+	Wed, 02 Dec 2026 16:10:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796224244; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=hfo40IAOd7hxE3UAsQesksCjolB7PCxlehBqo3r+Gqo=;
+	b=ygjgaIMIS40UCbwxt//UynV04nTlk2eskxs+Z2E2Dk56DnoUlhlOjgVP6RBx8FDjx+OwQH
+	YhP1ztBLNoThOqQuhc6juahk/6LvVg53i7qEGnbtM/DCpYfXcspPVRgvRcZ0tK1fnY3a/s
+	0sx/d1kHkHbgnH6BY77nDI/8YPrFLW+in5BaU90jrN/5G/A+oOtrftjMq2BfCDZtgSCXa2
+	9T28lz7cpm7KpArkKyJqCxq1UEG4D1GA/AW5ohFA8ssJdSbp56VQo/R9qkZ9MLGCafT5p9
+	igHRZy7y9CnukmuAVxrJCz2GfsEIuUhsM4o/cUpgiATIWAkPei+NTkd9zIRNqw==
+From: Benjamin Robin <benjamin.robin@bootlin.com>
+Date: Wed, 02 Dec 2026 16:08:59 +0100
+Subject: [PATCH v2 14/22] phy: cadence-torrent: rework ref clock init and
+ probe cleanup
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,133 +64,384 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 00/11] mm: NUMA-aware boot memory carving (extmem)
-To: Mike Rapoport <rppt@kernel.org>,
- Suseendran Bhaskaran <suseendranb@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Dan Williams
- <djbw@kernel.org>, Alexander Graf <graf@amazon.com>,
- Alison Schofield <alison.schofield@intel.com>,
- Andy Lutomirski <luto@kernel.org>, Borislav Petkov <bp@alien8.de>,
- Catalin Marinas <catalin.marinas@arm.com>,
- Changyuan Lyu <changyuanl@google.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Dave Jiang
- <dave.jiang@intel.com>, David Rientjes <rientjes@google.com>,
- Frank van der Linden <fvdl@google.com>, "H. Peter Anvin" <hpa@zytor.com>,
- Ingo Molnar <mingo@redhat.com>, Ira Weiny <iweiny@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, "Liam R. Howlett" <liam@infradead.org>,
- Mark Rutland <mark.rutland@arm.com>, Michal Hocko <mhocko@suse.com>,
- Oscar Salvador <osalvador@suse.de>,
- Pasha Tatashin <pasha.tatashin@soleen.com>,
- Peter Zijlstra <peterz@infradead.org>, Pratyush Yadav <pratyush@kernel.org>,
- Randy Dunlap <rdunlap@infradead.org>, Shuah Khan
- <skhan@linuxfoundation.org>, Thomas Gleixner <tglx@kernel.org>,
- Vishal Verma <vishal.l.verma@intel.com>, Vlastimil Babka
- <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
- kexec@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- linux-cxl@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-mm@kvack.org, nvdimm@lists.linux.dev,
- x86@kernel.org
-References: <20261202001946.1226273-1-suseendranb@google.com>
- <axAvBGwomUIAwRLo@kernel.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <axAvBGwomUIAwRLo@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-phy-cadence-torrent-ng-v2-14-0b493387347b@bootlin.com>
+References: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+In-Reply-To: <20261202-phy-cadence-torrent-ng-v2-0-0b493387347b@bootlin.com>
+To: Nishanth Menon <nm@ti.com>, Vignesh Raghavendra <vigneshr@ti.com>, 
+ Tero Kristo <kristo@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Siddharth Vadapalli <s-vadapalli@ti.com>, Andrew Davis <afd@ti.com>, 
+ Andrzej Hajda <andrzej.hajda@intel.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Robert Foss <rfoss@kernel.org>, 
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
+ Jonas Karlman <jonas@kwiboo.se>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+ Swapnil Jakhade <sjakhade@cadence.com>, Yuti Amonkar <yamonkar@cadence.com>, 
+ Philipp Zabel <p.zabel@pengutronix.de>
+Cc: thomas.petazzoni@bootlin.com, Chintan Vankar <c-vankar@ti.com>, 
+ Abhash Kumar Jha <a-kumar2@ti.com>, 
+ Thomas Richard <thomas.richard@bootlin.com>, 
+ Gregory CLEMENT <gregory.clement@bootlin.com>, 
+ =?utf-8?q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, 
+ Tawfik Bayouk <tawfik.bayouk@mobileye.com>, 
+ Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, 
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-phy@lists.infradead.org, Benjamin Robin <benjamin.robin@bootlin.com>
+X-Mailer: b4 0.17-dev
+X-Last-TLS-Session-Version: TLSv1.3
 
-On 12/2/26 15:45, Mike Rapoport wrote:
-> Hi Suseendran,
-> 
-> On Wed, Dec 02, 2026 at 12:19:35AM +0000, Suseendran Bhaskaran wrote:
->> Many server workloads need a portable, NUMA-aware way to carve out large
->> aligned regions of DRAM at boot -- keeping only a modest pool of System
->> RAM per NUMA node for the host kernel while handing the rest off to
->> external memory consumers outside the buddy allocator and boot vmemmap.
->> Common use cases include character DAX (/dev/daxX.Y) backing guest VMs
->> across KHO live updates, /dev/pmemX block devices backing fsdax
->> filesystems, and other driver-managed memory pools.
->>
->> Today there is no portable way to establish that split at boot across
->> x86_64 and arm64:
->>
->>  - EFI_MEMORY_SP ("Soft Reserved") requires per-host firmware setup, is
->>    absent on arm64 DeviceTree, and defaults in dax_hmem to routing via
->>    dax_kmem (where onlining overwrites backed VM memory across KHO kexec).
->>  - memmap=nn!ss is x86-only and ignores NUMA topology and firmware holes.
->>    For example, booting a 2-node x86_64 host (512 GiB total, 256 GiB per
->>    node) with memmap=448G!64G leaves NUMA node 1 with 0 kB of System RAM.
->>  - cma=, hugetlb_cma=, and reserve_mem= keep pages in System RAM, paying
->>    ~16 MiB/GiB of boot struct page arrays upfront and preventing
->>    ZONE_DEVICE or driver-managed attachment.
->>  - Runtime memory offlining cannot guarantee 1 GiB physical contiguity
->>    after early allocations (and boot RAM cannot be offlined on arm64).
->>
->> Design
->> ------
->> This series adds CONFIG_EXTMEM and a single boot parameter:
->>   extmem=[<nid>|all:]<size|max>[:<align>][:keep=<size>][,...]
->>
->>   <nid>|all    target node, every node with RAM, or any node if omitted
->>   <size|max>   bytes to carve (multiple of <align>), or "max" for all
->>                available aligned RAM above 4 GiB and keep=<size>
->>   <align>      power-of-two alignment >= section size (default: 128M on
->>                4K/16K pages, 512M on 64K pages)
->>   keep=<size>  minimum System RAM to leave uncarved on the target node(s)
-> 
-> I agree that we need a generic way to define memory carve-outs, but I doubt
-> that a command line parameter is the way to go.
+Rework the reference clock setup and simplify the probe error handling.
 
-+1
+Reference clock initialization is factored into tp_ref_clk_init(),
+which enables a single ref clock and validates its rate, called twice
+from tp_ref_clks_init(). The helper takes the clock name ("main" or
+"PLL1") so it can be reported in error messages. A ref_clks_initialized
+flag tracks whether the clocks are currently enabled, letting
+tp_ref_clks_uninit() disable them only when they were previously set up.
 
-And I am also not convinced that we want more of special+weird core-mm
-infrastructure KHO for ("mm/extmem: preserve carved regions across KHO kexec").
+The ref clocks are now initialized only after the phy subnodes have been
+parsed successfully, since they are not needed when no subnode is
+present. This also sets up a later step, since the set of allowed
+reference clock frequencies will depend on the selected standards.
+
+All the probe error paths are folded into a single cleanup label that
+calls tp_cleanup_remove(), which asserts the APB reset and uninitializes
+the ref clocks. cdns_torrent_phy_remove() reuses the same helper.
+
+Finally, the APB reset is now deasserted before tp_is_already_configured()
+reads the registers, so the check runs on a block that is not held in
+reset.
+
+Signed-off-by: Benjamin Robin <benjamin.robin@bootlin.com>
+---
+ drivers/phy/cadence/phy-cadence-torrent.c | 182 ++++++++++++++----------------
+ 1 file changed, 87 insertions(+), 95 deletions(-)
+
+diff --git a/drivers/phy/cadence/phy-cadence-torrent.c b/drivers/phy/cadence/phy-cadence-torrent.c
+index 69e5323b1d68..de4ff3a133ff 100644
+--- a/drivers/phy/cadence/phy-cadence-torrent.c
++++ b/drivers/phy/cadence/phy-cadence-torrent.c
+@@ -363,11 +363,13 @@ struct tp_data {
+ 	struct clk *clk1;
+ 	enum cdns_torrent_ref_clk ref_clk_rate;
+ 	enum cdns_torrent_ref_clk ref_clk1_rate;
++
++	bool already_configured;
++	bool ref_clks_initialized;
+ 	u8 mask_used_lanes;
+ 
+ 	struct tp_link links[MAX_NUM_LANES];
+ 	int nb_links;
+-	int already_configured;
+ 	const struct cdns_torrent_data *init_data;
+ 
+ 	struct tp_reg_base reg_common_cdb;
+@@ -2422,89 +2424,86 @@ static int tp_of_get_clk(struct tp_data *tp_data)
+ 	return 0;
+ }
+ 
+-static int cdns_torrent_clk(struct tp_data *tp_data)
++static int tp_ref_clk_init(const struct tp_data *tp_data, struct clk *clk, const char *name,
++			   enum cdns_torrent_ref_clk *p_ref_clk_rate)
+ {
+-	unsigned long ref_clk1_rate;
+-	unsigned long ref_clk_rate;
++	struct device *dev = tp_data->dev;
++	u32 ref_clk_rate;
+ 	int ret;
+ 
+-	ret = clk_prepare_enable(tp_data->clk);
++	ret = clk_prepare_enable(clk);
+ 	if (ret) {
+-		dev_err(tp_data->dev, "Failed to prepare ref clock: %d\n", ret);
++		dev_err(dev, "Failed to prepare %s ref clock: %d\n", name, ret);
+ 		return ret;
+ 	}
+ 
+-	ref_clk_rate = clk_get_rate(tp_data->clk);
++	ref_clk_rate = clk_get_rate(clk);
+ 	if (!ref_clk_rate) {
+-		dev_err(tp_data->dev, "Failed to get ref clock rate\n");
++		dev_err(dev, "Failed to get %s ref clock rate\n", name);
+ 		ret = -EINVAL;
+ 		goto disable_clk;
+ 	}
+ 
+ 	switch (ref_clk_rate) {
+ 	case REF_CLK_19_2MHZ:
+-		tp_data->ref_clk_rate = CLK_19_2_MHZ;
++		*p_ref_clk_rate = CLK_19_2_MHZ;
+ 		break;
+ 	case REF_CLK_25MHZ:
+-		tp_data->ref_clk_rate = CLK_25_MHZ;
++		*p_ref_clk_rate = CLK_25_MHZ;
+ 		break;
+ 	case REF_CLK_100MHZ:
+-		tp_data->ref_clk_rate = CLK_100_MHZ;
++		*p_ref_clk_rate = CLK_100_MHZ;
+ 		break;
+ 	case REF_CLK_156_25MHZ:
+-		tp_data->ref_clk_rate = CLK_156_25_MHZ;
++		*p_ref_clk_rate = CLK_156_25_MHZ;
+ 		break;
+ 	default:
+-		dev_err(tp_data->dev, "Invalid ref clock rate\n");
++		dev_err(dev, "Invalid ref clock rate: %u Hz\n", ref_clk_rate);
+ 		ret = -EINVAL;
+ 		goto disable_clk;
+ 	}
+ 
+-	if (tp_data->clk1) {
+-		ret = clk_prepare_enable(tp_data->clk1);
+-		if (ret) {
+-			dev_err(tp_data->dev, "Failed to prepare PLL1 ref clock: %d\n", ret);
+-			goto disable_clk;
+-		}
+-
+-		ref_clk1_rate = clk_get_rate(tp_data->clk1);
+-		if (!ref_clk1_rate) {
+-			dev_err(tp_data->dev, "Failed to get PLL1 ref clock rate\n");
+-			ret = -EINVAL;
+-			goto disable_clk1;
+-		}
+-
+-		switch (ref_clk1_rate) {
+-		case REF_CLK_19_2MHZ:
+-			tp_data->ref_clk1_rate = CLK_19_2_MHZ;
+-			break;
+-		case REF_CLK_25MHZ:
+-			tp_data->ref_clk1_rate = CLK_25_MHZ;
+-			break;
+-		case REF_CLK_100MHZ:
+-			tp_data->ref_clk1_rate = CLK_100_MHZ;
+-			break;
+-		case REF_CLK_156_25MHZ:
+-			tp_data->ref_clk1_rate = CLK_156_25_MHZ;
+-			break;
+-		default:
+-			dev_err(tp_data->dev, "Invalid PLL1 ref clock rate\n");
+-			ret = -EINVAL;
+-			goto disable_clk1;
+-		}
+-	} else {
+-		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
+-	}
+-
+ 	return 0;
+ 
+-disable_clk1:
+-	clk_disable_unprepare(tp_data->clk1);
+ disable_clk:
+-	clk_disable_unprepare(tp_data->clk);
++	clk_disable_unprepare(clk);
+ 	return ret;
+ }
+ 
++static int tp_ref_clks_init(struct tp_data *tp_data)
++{
++	int ret;
++
++	if (tp_data->ref_clks_initialized)
++		return 0;
++
++	ret = tp_ref_clk_init(tp_data, tp_data->clk, "main", &tp_data->ref_clk_rate);
++	if (ret)
++		return ret;
++
++	if (!tp_data->clk1) {
++		tp_data->ref_clk1_rate = tp_data->ref_clk_rate;
++	} else {
++		ret = tp_ref_clk_init(tp_data, tp_data->clk1, "PLL1", &tp_data->ref_clk1_rate);
++		if (ret) {
++			clk_disable_unprepare(tp_data->clk);
++			return ret;
++		}
++	}
++
++	tp_data->ref_clks_initialized = true;
++	return 0;
++}
++
++static void tp_ref_clks_uninit(struct tp_data *tp_data)
++{
++	if (tp_data->ref_clks_initialized) {
++		clk_disable_unprepare(tp_data->clk1);
++		clk_disable_unprepare(tp_data->clk);
++		tp_data->ref_clks_initialized = false;
++	}
++}
++
+ static int tp_set_used_lanes(struct tp_data *tp_data, u32 mlane, u32 num_lanes)
+ {
+ 	u8 mask_available_lanes;
+@@ -2672,6 +2671,18 @@ static int tp_dp_reg_base_init(struct platform_device *pdev, struct tp_data *tp_
+ 	return 0;
+ }
+ 
++static void tp_cleanup_remove(struct tp_data *tp_data)
++{
++	for (u8 i = 0; i < tp_data->nb_links; ++i) {
++		reset_control_assert(tp_data->links[i].lnk_rst);
++		reset_control_put(tp_data->links[i].lnk_rst);
++	}
++
++	reset_control_assert(tp_data->phy_rst);
++	reset_control_assert(tp_data->apb_rst);
++	tp_ref_clks_uninit(tp_data);
++}
++
+ static bool tp_is_already_configured(const struct tp_data *tp_data)
+ {
+ 	u16 val = tp_reg_read(&tp_data->reg_phy_pma_common_cdb, PHY_PMA_CMN_CTRL1);
+@@ -2721,21 +2732,11 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	ret = tp_of_get_reset(tp_data);
+ 	if (ret)
+-		return ret;
++		goto cleanup;
+ 
+ 	ret = tp_of_get_clk(tp_data);
+ 	if (ret)
+-		return ret;
+-
+-	tp_data->already_configured = tp_is_already_configured(tp_data);
+-	if (!tp_data->already_configured) {
+-		ret = cdns_torrent_clk(tp_data);
+-		if (ret)
+-			return ret;
+-
+-		/* Enable APB */
+-		reset_control_deassert(tp_data->apb_rst);
+-	}
++		goto cleanup;
+ 
+ 	for_each_available_child_of_node(dev->of_node, child) {
+ 		/* PHY subnode name must be 'phy'. */
+@@ -2744,29 +2745,39 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 		ret = tp_add_phy_from_of_subnode(tp_data, child);
+ 		if (ret)
+-			goto put_lnk_rst;
++			goto cleanup;
+ 	}
+ 	child = NULL;
+ 
+ 	if (tp_data->nb_links == 0) {
+ 		ret = -ENODEV;
+-		goto put_lnk_rst;
++		goto cleanup;
++	}
++
++	/* Enable APB */
++	reset_control_deassert(tp_data->apb_rst);
++
++	tp_data->already_configured = tp_is_already_configured(tp_data);
++	if (!tp_data->already_configured) {
++		ret = tp_ref_clks_init(tp_data);
++		if (ret)
++			goto cleanup;
+ 	}
+ 
+ 	ret = tp_dp_reg_base_init(pdev, tp_data);
+ 	if (ret)
+-		goto put_lnk_rst;
++		goto cleanup;
+ 
+ 	if (tp_data->nb_links > 1 && !tp_data->already_configured) {
+ 		ret = cdns_torrent_phy_configure_multilink(tp_data);
+ 		if (ret)
+-			goto put_lnk_rst;
++			goto cleanup;
+ 	}
+ 
+ 	phy_provider = devm_of_phy_provider_register(dev, of_phy_simple_xlate);
+ 	if (IS_ERR(phy_provider)) {
+ 		ret = PTR_ERR(phy_provider);
+-		goto put_lnk_rst;
++		goto cleanup;
+ 	}
+ 
+ 	if (tp_data->nb_links > 1)
+@@ -2781,33 +2792,19 @@ static int cdns_torrent_phy_probe(struct platform_device *pdev)
+ 
+ 	return 0;
+ 
+-put_lnk_rst:
++cleanup:
+ 	if (child)
+ 		of_node_put(child);
+ 
+-	for (u8 i = 0; i < tp_data->nb_links; i++)
+-		reset_control_put(tp_data->links[i].lnk_rst);
+-
+-	reset_control_assert(tp_data->apb_rst);
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_cleanup_remove(tp_data);
+ 	return ret;
+ }
+ 
+ static void cdns_torrent_phy_remove(struct platform_device *pdev)
+ {
+ 	struct tp_data *tp_data = platform_get_drvdata(pdev);
+-	int i;
+ 
+-	reset_control_assert(tp_data->phy_rst);
+-	reset_control_assert(tp_data->apb_rst);
+-	for (i = 0; i < tp_data->nb_links; i++) {
+-		reset_control_assert(tp_data->links[i].lnk_rst);
+-		reset_control_put(tp_data->links[i].lnk_rst);
+-	}
+-
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_cleanup_remove(tp_data);
+ }
+ 
+ /* Multilink PCIe and USB Same SSC link configuration */
+@@ -2984,12 +2981,8 @@ static int tp_suspend_noirq(struct device *dev)
+ 	for (i = 0; i < tp_data->nb_links; i++)
+ 		reset_control_assert(tp_data->links[i].lnk_rst);
+ 
+-	if (tp_data->already_configured)
+-		tp_data->already_configured = 0;
+-	else {
+-		clk_disable_unprepare(tp_data->clk1);
+-		clk_disable_unprepare(tp_data->clk);
+-	}
++	tp_data->already_configured = false;
++	tp_ref_clks_uninit(tp_data);
+ 
+ 	return 0;
+ }
+@@ -3004,7 +2997,7 @@ static int tp_resume_noirq(struct device *dev)
+ 	if (ret)
+ 		return ret;
+ 
+-	ret = cdns_torrent_clk(tp_data);
++	ret = tp_ref_clks_init(tp_data);
+ 	if (ret)
+ 		return ret;
+ 
+@@ -3024,8 +3017,7 @@ static int tp_resume_noirq(struct device *dev)
+ 		reset_control_assert(tp_data->links[i].lnk_rst);
+ 	reset_control_assert(tp_data->apb_rst);
+ 
+-	clk_disable_unprepare(tp_data->clk1);
+-	clk_disable_unprepare(tp_data->clk);
++	tp_ref_clks_uninit(tp_data);
+ 
+ 	return ret;
+ }
 
 -- 
-Cheers,
+2.56.1
 
-David
