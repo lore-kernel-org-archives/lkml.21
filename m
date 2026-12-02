@@ -1,75 +1,124 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179183;
-	b=19A9+K/+5+QcAlPsjneozfx4HVfZ3tw/wzxQt8mam+guaaRzU2v3PSffNftHFBKFPwSx
-	 3sujaWiW1vPDDWiNGVBHPzDsanb2XStyQNVW8RwNvGAWvDqHF3gOY7VKRK1QXJ2hzIW9g
-	 rZmlDZOpM9b3hXloBtAttxzhLBx2nt/9N07m3T3bCtF681g/WPXbfE1Bs6dYPVAxDt0D8
-	 yWUpI6s9bcZ06Pu5fJkdrt4eQ/WE2dx0gapWOtHKg+/8V43dhLspLmCzIw88HbwEn1tOQ
-	 QcROHKmLe6rmlbWzqA8v10hCOZHvp6AdB95zWpxUBZGJ7nCFVlE+5mIKCl6B/eBP3Qg==
+	t=1796179169;
+	b=opzfqj+MQShnp0FnXLtRNiOXeqkSVCV1NoNbu6cdDGF/0voqOlfpFjFsiTW/yudMrcoU
+	 cp04qkH2FiOohQb09P6GwIheATdlf7FwogDdnGRqNYT3xMNXqi1Xsqnvzi5eouxteOBN9
+	 kK3Op4ZwxsiQsXAnq3jlmV/VlvzQQ8XYGh3we2/YjSIVCDUHWeLOra22/4J6pRFWrtg/r
+	 FWdCy5xFG7WGQ4TydhNfOWXrcep9wEsTGir5WDGco4TAzHAOJ+FeZBtXvfvtR05IyQz3H
+	 Trck0f3Clg7V9hUsieFOjdi7uVmRWy+8tYjE9gFR0eVeMpPd1yf0hSQL3bWXczvBYdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179183;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179169;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-	b=lC4lIxx2+qw/opuyBH1ts3gqrs2giDXieXG5mnbE0bqs0XbQZ8YlN+pWI+hRo4wNpqX0
-	 mX8kmRKhUg1a5hJHtLI7iWOpir9JdJwzbo4My8FhBVa5bx4xh6XwnsoDPJOB6TS0CHrBs
-	 wuS1ppVL3eGbXK5nr8UD/dpEJHsGFk1Dx9b3KPbOhD7TPyAmhoAtnAQQh03UxTAtJNZkl
-	 Q3sYjfD9jtrf8PhD+p3RUcOLZEtESen0IOahwIwW4ns+eOdgyQO+Pa0wPxQ0sK51oGjhC
-	 a247z0RMzwqvTGJ6cBDIubbo5l0YrHbToLh4Vj04cZEW34wtTudhT7kmiOZ7/Ctr0+g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=HRaytBI1SjRpI3F+Fh1Ql+RUhBxMbGZrIj+4Fzsl2yc=;
+	b=FtgrKkCpEBES658XpOVY1IfNUzoeEr19v1EENpvGHbaP4TDqBUCxQclKsOGxgM8FWbbQ
+	 nYn/QgUkH05Px9POKnWkDC3z6ui6dvBrHF1fhFFnC7Wt4yyKa7vvCMPqhzg/7B8fQhkoD
+	 56jsLsH+JWI1MPvTua8LWuq01FNpxM352bOmf/niAykEUGBSSHysiSQlwmHtJastfd3WQ
+	 zCZn39TWS0P2Kf6EEr6uk5oq+vjGVKJrQ3sW/fe4r5OPxv4g6FBhJ0VFWow7vKP8w9O0S
+	 qyITNrOeDoSA/q54h5DIWgcF2SAT2X4ezSg5fTba2mtSOAoBQjF0eBFvtx62cZxyDMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KQkUa8U1;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="y6Pe/OSC";
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84AB3606E957
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84AB3606E957
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3767E606A699
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3767E606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KQkUa8U1
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd652c0385bso9335962a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=y6Pe/OSC
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2147777f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179183; x=1796783983; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-        b=KQkUa8U1X91JgG+yTvUGMPbgZDNDrqrEKoJAdiM/qYSNWgT73doycy+RM7OFYXz8fg
-         6Pbd38lXeZOOcwa1Q1Xwa5/ezJ4ISuC6QesUE3lZvmc6WuKojtUvNONevm/Ahs3sqdIe
-         A0YBudE0Iz57+JOEcXdjOr/uHjyX2Q/iYmuUKPzJnlfv2cleS3M2bquXZY4yvQDwlqcA
-         cs7dpTt7bSbcv68hwdLP6/kEUnGxyYLdZP+zutMV+5T4H6nzOqFAUwl9+LU3l4zS54Hv
-         9X7WoR55cxvGx7Vod3Ntuznv9Pol/bjbpePKVt3RJa1RQK1tJzh8MZwi5WXDARhWJgxj
-         jKMA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179183; x=1796783983;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796179166; x=1796783966; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=YzwDy+tWxS+4zgdZfjchBFrZz6WSRxFROtgSmfrulws=;
-        b=Bpr3EgCyi+1jOP3yzmpYJJvgaudGWh5eKRVjTJQEn3/NxgBEFCra69vE9szMbdYIB+
-         uxWu11hv6gpQ2OMv0dplHNICIOeYecL2EW0wfw59HZZ2e0uS4pvBkqnOhpmxPjEnHC/k
-         IXI7xKxdlj6MUnkpbVO67uzKE8lB0yjtA+cQXkRzY60rOi/pZzjLD34SF/r+QBy6aiju
-         jJZXZbdeCGbkx1VzT3cFg/e1r1zCt2GQv8SoSx0aEY1d//C7aufXhgXZPK4EMbqnXAfA
-         y9obIa65Wna9VqG/BdWEAjRcguSE021jxjotmnP07qvpxsOZnAAOXwJIa0pem0bfHEnn
-         CLgA==
-X-Forwarded-Encrypted: i=1; AL+hErHqKZf7Rpg+U41J7wB0drgC1N67EvD39EwuzXBuJNgbxsXR3LLkKRIlbYfXMm1l32tjv5E9DXUbnWIUWZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+CkHW2bJinsv+qmRva4HixEEPZd3NFv9YVpzkiUu3z1NMb5JTb
-	RfydJJXLS5nxL9UXst1fIZVhKqy32ed69lE3dYpVa045JSk60hHpH0AFvo4hLn8kHxHvAKPx4dS
-	vn1lefhccOP1YfqPDTOddKw==
-X-Received: from pjbgj2.prod.google.com ([2002:a17:90b:1082:b0:3b4:119b:5835])
- (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:90b:1dc2:b0:3b5:32db:117 with SMTP id 98e67ed59e1d1-3b532db0508mr18734575a91.53.1796179182548;
- Tue, 01 Dec 2026 18:39:42 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:19 +0000
-In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
+        bh=HRaytBI1SjRpI3F+Fh1Ql+RUhBxMbGZrIj+4Fzsl2yc=;
+        b=y6Pe/OSCQy8PT/wo8+jVq+MIbLgqHld/GBodAGiRvfLcuH43GLF+lhaciKusXX6D+N
+         UIPryUOSgKU5RLCXZGw1QjWt7q3aL+fr8936GmPkh4sG7e08Ywh3TiObJtbiv2UW7Yv3
+         Alt3lyeKTlFHmBRXKvLu4/I1ltJT9H5hRkaVY4nD6osWSa8lqKHcxW3fNFykJ3f+cqvz
+         ANqKdawZZby4kZl4CbH5KDr0ax6Fl3JAXO5ZUgosbFBGZ5j+cVYrcOXdL/R12cVXznUx
+         lm4ND6XfUrCo622lXozvC66E4IEhb57GpiOVT2eor7U/bvTs8ahTZq9/toaCM0doc05y
+         SnFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796179166; x=1796783966;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HRaytBI1SjRpI3F+Fh1Ql+RUhBxMbGZrIj+4Fzsl2yc=;
+        b=Qw/Y4xRjLEFh2zKbrmpv7UrCHrBTHx1/ZLeAfj5QwmdXAH0Ihy/Iorfxog8ZPjZzKG
+         bIBRuLUVdiaybE+CwZqoO1HZL2O1LEnCe+cB0YqpYItg9pUkgydOyfecNzsh6cbn1iF+
+         V4R9yh+OV1rk7RgcxHbbmi1A6I0nCANU5zgytkpNdCDA1FUl/m81Sr5WiBsnd3Ym+4zH
+         dIrVI1Tz7opMrB/IeSyWbVPG36b/bhW/rrpn2SMddrptnlCcacIVmfglJGVkLnSD6cyb
+         Zr1RgJeLh/Q/9sGQUPmWdph8O4GcEOrWQf2QgsyDWcqWe3alCQiEcWGsrKnRdIeoabZd
+         CaFA==
+X-Forwarded-Encrypted: i=1; AL+hErGKDs2zbDnPwmT3Va8J3cie9XjJzq5zI/3lqf0xD0F6kKYqt6uSskj0Jmam0b30uUlVTBJymlpyPAdFU44=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8xaiDvI2aCIFez4cL3nZhW6snDgq4vVYrOlBC3it5NKlITaXcK
+	/ff6L64DWz1FwiGBJ5XgHvOtA/pGzjMgLgnlEs7nqBl5AZ5lykMIZJMs
+X-Gm-Gg: AZFdTZemF6D7vseGDI4qHmfNK3sfuf7mc8ZVilUV3QZpFglGx/+I1dAGuQBMzxNqRlO
+	hb3VakZuimJTb5hXkL+wT5CRCkZW7pYaUroiieCteZQOuYszbkXNX3dCtzmsMrsp8e770lLXacd
+	OhZUESFCW4J2xJpo1TBj5Dy3bbSsZF2vPCC9npr/brM6G+P575Y5O4d+GzbtwwzKe8fUUt4DiVK
+	fZv3bew4PYWYAIpzUUVDaXPsr4loEUCmTyDa0/mkzfxlh7jdBiNV+I8BrD7ltPDB90UeAKjed8p
+	cQLnmom4bpmqxVFdoB9IU6KqEte3beafqGea04GfWxQHqxzivr6HWGKXHvlxklVQFVItqvPUI6Z
+	dEVMeJpZpIS0dw4wgmwkXXrdtsIM7guJp4pf2DRTYJH3CzfHtedeshziJp/Sv+0PeYMSUpuW3i/
+	Y4z65aXftGDuiVWJvQ3S0NjJn1a3c0jC5ehhNNT6tmMwh/mHqw9kdlc1ZBOfddRcIWfA8UVWAyH
+	sxKTLQO5+r4hYFpH840h0521BmzhVBUIcWnNl63EqT2kq7kENsoSBv0l7EZNFnv6PNxODjk5suQ
+	U0AJFIehV4D5nOjdhhmjlm0Ek0zsMVERoW+OplKwtgUXm7JxZi1SsgHxH1Uv56X6bAvcJOU2eE+
+	OZNSYs/JrcQFceT2Sa+gwPgi5NF/h4Qy+YQ2b8Vk/YW7Eau7XVFwfzY8vXeHEPhZBTV+U4QHZKw
+	Lt02ADvKOJScfOHKdyzPsS7qp6ESk8vT//8wVzDLU8Te8YMlX/V2OJYQ==
+X-Received: by 2002:a05:600c:470a:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bb8893071fmr744279505e9.24.1796179165292;
+        Tue, 01 Dec 2026 18:39:25 -0800 (PST)
+Received: from localhost.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1056804345e9.2.2026.12.01.18.39.23
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 18:39:24 -0800 (PST)
+From: Karl Mehltretter <kmehltretter@gmail.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Alexei Starovoitov <ast@kernel.org>,
+	Vlastimil Babka <vbabka@kernel.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>,
+	Harry Yoo <harry@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Thomas Gleixner <tglx@linutronix.de>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>,
+	Amery Hung <ameryhung@gmail.com>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Swaraj Gaikwad <swarajgaikwad1925@gmail.com>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	bpf@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-rt-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [RFC PATCH v3 1/2] bpf: Move arena allocations and frees outside arena->spinlock
+Date: Wed,  2 Dec 2026 03:35:05 +0100
+Message-Id: <20261202023506.35176-2-kmehltretter@gmail.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+In-Reply-To: <20261202023506.35176-1-kmehltretter@gmail.com>
+References: <20261202023506.35176-1-kmehltretter@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,145 +127,558 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261202023920.595207-1-jthoughton@google.com>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-13-jthoughton@google.com>
-Subject: [PATCH v2 12/12] uaccess: Refuse and warn on unchecked user accesses
- without an mm
-From: James Houghton <jthoughton@google.com>
-To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
-	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
-	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
-	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
-	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
-	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
-	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
-	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
-	James Houghton <jthoughton@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-__copy_{from,to}_user() and __copy_{from,to}_user_inatomic() don't call
-access_ok(): they rely on the caller having called it earlier. That
-earlier check may have happened in a different context, e.g. KVM checks
-a guest's memory slots when they are set up, and then accesses them
-through __copy_{from,to}_user() from whichever task happens to run the
-vCPU, or to tear down the VM. So the check in access_ok() doesn't cover
-these accesses.
+Some arena paths allocate and free with arena->spinlock held and IRQs
+disabled. range_tree_clear() and range_tree_set() call kmalloc_nolock()
+when they split a free interval or add one, and kfree_nolock() when they
+remove or merge intervals. arena_vm_fault() calls bpf_alloc_page(), that
+is alloc_pages_nolock(), when the page it found before taking the lock
+was freed meanwhile.
 
-Add uaccess_should_fail(), which combines the NULL current->mm check
-with the existing should_fail_usercopy() fault injection, and use it in
-place of should_fail_usercopy() in __copy_{from,to}_user() and
-__copy_to_user_inatomic(). __copy_from_user_inatomic() never called
-should_fail_usercopy(), so only add the NULL mm check there, rather than
-start injecting failures that some of its callers don't expect, e.g.
-__wp_page_copy_user() warns if the copy fails twice.
+On PREEMPT_RT the locks behind both allocators are rtmutex-based. The
+following patch, "mm: restrict can_spin_trylock() to preemptible context
+on PREEMPT_RT", makes both fail when preemption is disabled. Arena
+allocations at a fixed address, reservations and faults that split a
+free interval would then fail on PREEMPT_RT, and frees that add an
+interval would leave the range allocated.
 
-arm64's copy_from_user_flushcache() also relies on an earlier
-access_ok(), so add the check to it as well.
+Allocate a spare range_node before taking the lock and pass it to
+range_tree_clear() and range_tree_set(). One node per call is enough: a
+clear splits at most one interval and a set adds at most one. Queue the
+nodes that a call removes and free them after the lock is dropped.
+Reuse rb_range_size as the list link, so that struct range_node does not
+grow.
 
-Ideally, the remaining users of these unchecked accessors would be
-converted to the checked ones, which would make these checks
-unnecessary, but that can be done separately.
+arena_free_range() drops the lock between its clear and its set. It
+allocates the node for the set after the pages are freed. Its clear gets
+no spare: it needs one only when the whole range is free already, and
+then there is nothing to do, as before. If the node for the set cannot
+be allocated, the range stays allocated, as it did when kmalloc_nolock()
+failed under the lock.
 
-The callers of copy_from_user_nofault() that may run without an mm
-check for it first (see "uaccess: Document that the user nofault
-helpers need an mm"), and the generic user stack unwinding entry points
-(perf_callchain(), get_perf_callchain() and stack_trace_save_user())
-only unwind the user stack of a user task with an mm, so neither is
-affected by the check in __copy_from_user_inatomic().
+arena_vm_fault() now allocates the page and the node before taking the
+lock. When the page that it found before taking the lock is gone, it
+drops the lock, allocates and retries.
 
-Signed-off-by: James Houghton <jthoughton@google.com>
+Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
 ---
- arch/arm64/include/asm/uaccess.h |  3 +++
- include/linux/uaccess.h          | 17 ++++++++++++++---
- 2 files changed, 17 insertions(+), 3 deletions(-)
+ kernel/bpf/arena.c      | 129 +++++++++++++++++++++++++---------------
+ kernel/bpf/range_tree.c |  80 ++++++++++++++++++-------
+ kernel/bpf/range_tree.h |  15 ++++-
+ 3 files changed, 152 insertions(+), 72 deletions(-)
 
-diff --git a/arch/arm64/include/asm/uaccess.h b/arch/arm64/include/asm/uaccess.h
-index 6ce7d0fe3bf9..be4d34dfe63f 100644
---- a/arch/arm64/include/asm/uaccess.h
-+++ b/arch/arm64/include/asm/uaccess.h
-@@ -484,6 +484,9 @@ extern unsigned long __must_check __copy_user_flushcache(void *to, const void __
- static inline size_t copy_from_user_flushcache(void *dst, const void __user *src, size_t size)
- {
- 	kasan_check_write(dst, size);
-+	/* Like __copy_from_user(), this relies on an earlier access_ok(). */
-+	if (uaccess_without_mm())
-+		return size;
- 	return __copy_user_flushcache(dst, __uaccess_mask_ptr(src), size);
- }
- #endif
-diff --git a/include/linux/uaccess.h b/include/linux/uaccess.h
-index ff7132cdda65..dc60acd25617 100644
---- a/include/linux/uaccess.h
-+++ b/include/linux/uaccess.h
-@@ -11,6 +11,15 @@
- #include <linux/ucopysize.h>
- #include <linux/uaccess_mm.h>
+diff --git a/kernel/bpf/arena.c b/kernel/bpf/arena.c
+index 70a49b1200a..56ba6540618 100644
+--- a/kernel/bpf/arena.c
++++ b/kernel/bpf/arena.c
+@@ -282,6 +282,7 @@ static struct bpf_map *arena_map_alloc(union bpf_attr *attr)
+ 	struct vm_struct *kern_vm;
+ 	int numa_node = bpf_map_attr_numa_node(attr);
+ 	struct bpf_arena *arena;
++	struct range_tree_nodes range_nodes = {};
+ 	u64 vm_range;
+ 	int err = -ENOMEM;
  
-+/*
-+ * Return true if a user copy must not be attempted, either because the
-+ * current task has no mm, or because a failure is being injected.
-+ */
-+static __always_inline bool uaccess_should_fail(void)
-+{
-+	return uaccess_without_mm() || should_fail_usercopy();
-+}
+@@ -331,7 +332,10 @@ static struct bpf_map *arena_map_alloc(union bpf_attr *attr)
+ 		goto err_free_arena;
+ 
+ 	range_tree_init(&arena->rt);
+-	err = range_tree_set(&arena->rt, 0, attr->max_entries);
++	if (range_tree_nodes_prepare(&range_nodes))
++		goto err_free_scratch;
++	err = range_tree_set(&arena->rt, 0, attr->max_entries, &range_nodes);
++	range_tree_nodes_release(&range_nodes);
+ 	if (err)
+ 		goto err_free_scratch;
+ 	mutex_init(&arena->lock);
+@@ -495,6 +499,7 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
+ 	struct bpf_map *map = vmf->vma->vm_file->private_data;
+ 	struct bpf_arena *arena = container_of(map, struct bpf_arena, map);
+ 	struct mem_cgroup *new_memcg, *old_memcg;
++	struct range_tree_nodes range_nodes = {};
+ 	LLIST_HEAD(pages);
+ 	struct page *page, *new_page = NULL;
+ 	struct apply_range_data data;
+@@ -507,28 +512,18 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
+ 	kaddr = kbase + (u32)(vmf->address);
+ 
+ 	page = vmalloc_to_page((void *)kaddr);
+-	if (!page && !(arena->map.map_flags & BPF_F_SEGV_ON_FAULT)) {
+-		/*
+-		 * Preallocate outside the lock so the allocation can reclaim;
+-		 * __GFP_RETRY_MAYFAIL keeps the OOM killer out of it.
+-		 */
+-		bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
+-		new_page = alloc_pages_node(map->numa_node,
+-					    GFP_KERNEL | __GFP_ZERO |
+-					    __GFP_ACCOUNT | __GFP_NOWARN |
+-					    __GFP_RETRY_MAYFAIL, 0);
+-		bpf_map_memcg_exit(old_memcg, new_memcg);
+-	}
++	if (!page && !(arena->map.map_flags & BPF_F_SEGV_ON_FAULT))
++		goto prepare;
+ 
++lock:
+ 	if (raw_res_spin_lock_irqsave(&arena->spinlock, flags)) {
+ 		/*
+ 		 * A failed lock means a possible deadlock was detected. Don't
+ 		 * return VM_FAULT_RETRY: this handler never took mmap_lock, but
+ 		 * the fault path would re-take it on retry and deadlock. Fail.
+ 		 */
+-		if (new_page)
+-			free_pages_nolock(new_page, 0);
+-		return VM_FAULT_SIGBUS;
++		fault_ret = VM_FAULT_SIGBUS;
++		goto out_free;
+ 	}
+ 
+ 	page = vmalloc_to_page((void *)kaddr);
+@@ -558,24 +553,16 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
+ 		goto out_err_locked;
+ 	}
+ 
+-	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
+-
+-	if (!new_page) {
+-		/*
+-		 * The probed page was freed meanwhile or preallocation failed;
+-		 * try the non-blocking allocator, we cannot sleep here.
+-		 */
+-		new_page = bpf_alloc_page(map->numa_node, false);
+-		if (!new_page) {
+-			fault_ret = VM_FAULT_SIGBUS;
+-			goto out_err_locked_memcg;
+-		}
++	if (!new_page || !range_nodes.spare) {
++		/* The page found before locking was freed. Prepare and retry. */
++		raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
++		goto prepare;
+ 	}
+ 
+-	ret = range_tree_clear(&arena->rt, vmf->pgoff, 1);
++	ret = range_tree_clear(&arena->rt, vmf->pgoff, 1, &range_nodes);
+ 	if (ret) {
+ 		fault_ret = VM_FAULT_SIGBUS;
+-		goto out_err_locked_memcg;
++		goto out_err_locked;
+ 	}
+ 	llist_add(&new_page->pcp_llist, &pages);
+ 	data.arena = arena;
+@@ -586,12 +573,12 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
+ 	ret = apply_to_page_range(&init_mm, kaddr, PAGE_SIZE, apply_range_set_cb, &data);
+ 	if (ret) {
+ 		llist_del_first(&pages);
+-		range_tree_set(&arena->rt, vmf->pgoff, 1);
++		WARN_ON_ONCE(range_tree_set(&arena->rt, vmf->pgoff, 1,
++					    &range_nodes));
+ 		fault_ret = VM_FAULT_SIGBUS;
+-		goto out_err_locked_memcg;
++		goto out_err_locked;
+ 	}
+ 	flush_vmap_cache(kaddr, PAGE_SIZE);
+-	bpf_map_memcg_exit(old_memcg, new_memcg);
+ 	/* new_page was consumed */
+ 	page = new_page;
+ 	new_page = NULL;
+@@ -600,6 +587,7 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
+ 	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
+ 	if (new_page)
+ 		free_pages_nolock(new_page, 0);
++	range_tree_nodes_release(&range_nodes);
+ 
+ 	/*
+ 	 * A free clears the kernel pte and then takes the page lock before it
+@@ -617,13 +605,32 @@ static vm_fault_t arena_vm_fault(struct vm_fault *vmf)
+ 	put_page(page);
+ 	return fault_ret;
+ 
+-out_err_locked_memcg:
+-	bpf_map_memcg_exit(old_memcg, new_memcg);
+ out_err_locked:
+ 	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
++out_free:
+ 	if (new_page)
+ 		free_pages_nolock(new_page, 0);
++	range_tree_nodes_release(&range_nodes);
+ 	return fault_ret;
 +
- #include <asm/uaccess.h>
++prepare:
++	/*
++	 * Preallocate outside the lock so the allocation can reclaim;
++	 * __GFP_RETRY_MAYFAIL keeps the OOM killer out of it.
++	 */
++	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
++	if (!new_page)
++		new_page = alloc_pages_node(map->numa_node,
++					    GFP_KERNEL | __GFP_ZERO |
++					    __GFP_ACCOUNT | __GFP_NOWARN |
++					    __GFP_RETRY_MAYFAIL, 0);
++	range_tree_nodes_prepare(&range_nodes);
++	bpf_map_memcg_exit(old_memcg, new_memcg);
++	if (!new_page || !range_nodes.spare) {
++		fault_ret = VM_FAULT_SIGBUS;
++		goto out_free;
++	}
++	goto lock;
+ }
+ 
+ static const struct vm_operations_struct arena_vm_ops = {
+@@ -749,7 +756,8 @@ static u64 clear_lo32(u64 val)
+ 	return val & ~(u64)~0U;
+ }
+ 
+-static int arena_adjust_tree(struct bpf_arena *arena, long uaddr, long page_cnt, long *pgoff)
++static int arena_adjust_tree(struct bpf_arena *arena, long uaddr, long page_cnt, long *pgoff,
++			     struct range_tree_nodes *range_nodes)
+ {
+ 	int ret;
+ 
+@@ -758,7 +766,7 @@ static int arena_adjust_tree(struct bpf_arena *arena, long uaddr, long page_cnt,
+ 		ret = is_range_tree_set(&arena->rt, *pgoff, page_cnt);
+ 		if (ret)
+ 			return ret;
+-		return range_tree_clear(&arena->rt, *pgoff, page_cnt);
++		return range_tree_clear(&arena->rt, *pgoff, page_cnt, range_nodes);
+ 	}
+ 
+ 	ret = range_tree_find(&arena->rt, page_cnt);
+@@ -767,7 +775,7 @@ static int arena_adjust_tree(struct bpf_arena *arena, long uaddr, long page_cnt,
+ 
+ 	*pgoff = ret;
+ 
+-	return range_tree_clear(&arena->rt, *pgoff, page_cnt);
++	return range_tree_clear(&arena->rt, *pgoff, page_cnt, range_nodes);
+ }
  
  /*
-@@ -101,6 +110,8 @@ __copy_from_user_inatomic(void *to, const void __user *from, unsigned long n)
- {
- 	unsigned long res;
+@@ -781,6 +789,7 @@ static long arena_alloc_pages(struct bpf_arena *arena, long uaddr, long page_cnt
+ 	long page_cnt_max = (arena->user_vm_end - arena->user_vm_start) >> PAGE_SHIFT;
+ 	u64 kern_vm_start = bpf_arena_get_kern_vm_start(arena);
+ 	struct mem_cgroup *new_memcg, *old_memcg;
++	struct range_tree_nodes range_nodes = {};
+ 	struct apply_range_data data;
+ 	LLIST_HEAD(pages);
+ 	long mapped = 0;
+@@ -806,6 +815,8 @@ static long arena_alloc_pages(struct bpf_arena *arena, long uaddr, long page_cnt
+ 			return 0;
+ 	}
+ 	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
++	if (range_tree_nodes_prepare(&range_nodes))
++		goto out_memcg;
  
-+	if (uaccess_without_mm())
-+		return n;
- 	instrument_copy_from_user_before(to, from, n);
- 	check_object_size(to, n, false);
- 	res = raw_copy_from_user(to, from, n);
-@@ -115,7 +126,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
+ 	ret = bpf_alloc_pages(node_id, page_cnt, &pages, sleepable);
+ 	if (ret)
+@@ -820,7 +831,7 @@ static long arena_alloc_pages(struct bpf_arena *arena, long uaddr, long page_cnt
+ 	if (raw_res_spin_lock_irqsave(&arena->spinlock, flags))
+ 		goto out_free_pages;
  
- 	might_fault();
- 	instrument_copy_from_user_before(to, from, n);
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	check_object_size(to, n, false);
- 	res = raw_copy_from_user(to, from, n);
-@@ -139,7 +150,7 @@ __copy_from_user(void *to, const void __user *from, unsigned long n)
- static __always_inline __must_check unsigned long
- __copy_to_user_inatomic(void __user *to, const void *from, unsigned long n)
+-	ret = arena_adjust_tree(arena, uaddr, page_cnt, &pgoff);
++	ret = arena_adjust_tree(arena, uaddr, page_cnt, &pgoff, &range_nodes);
+ 	if (ret) {
+ 		raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
+ 		goto out_free_pages;
+@@ -862,6 +873,7 @@ static long arena_alloc_pages(struct bpf_arena *arena, long uaddr, long page_cnt
+ 	bpf_free_pages(&pages);
+ 
+ out_memcg:
++	range_tree_nodes_release(&range_nodes);
+ 	bpf_map_memcg_exit(old_memcg, new_memcg);
+ 
+ 	return addr;
+@@ -939,6 +951,7 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
+ 	u64 full_uaddr = clear_lo32(arena->user_vm_start) + uaddr;
+ 	long kaddr = bpf_arena_get_kern_vm_start(arena) + uaddr;
+ 	long pgoff = compute_pgoff(arena, uaddr);
++	struct range_tree_nodes range_nodes = {};
+ 	struct clear_range_data cdata;
+ 	struct llist_node *pos, *t;
+ 	LLIST_HEAD(free_pages);
+@@ -954,11 +967,12 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
+ 		return ret;
+ 
+ 	/*
+-	 * Take the free pages of the range too. It allocates, and can fail,
+-	 * only when the whole range is free. Then there is nothing to do.
++	 * Take the free pages of the range too. Without a spare node this
++	 * fails only when the whole range is free. Then there is nothing to do.
+ 	 */
+-	if (range_tree_clear(&arena->rt, pgoff, page_cnt)) {
++	if (range_tree_clear(&arena->rt, pgoff, page_cnt, &range_nodes)) {
+ 		raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
++		range_tree_nodes_release(&range_nodes);
+ 		return 0;
+ 	}
+ 
+@@ -970,6 +984,7 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
+ 
+ 	/* drop the lock to do the tlb flush and zap pages */
+ 	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
++	range_tree_nodes_release(&range_nodes);
+ 
+ 	/* wait for arena_vm_fault() that found the page before its pte was cleared */
+ 	llist_for_each_entry(page, free_pages.first, pcp_llist) {
+@@ -996,11 +1011,18 @@ static int arena_free_range(struct bpf_arena *arena, long uaddr, long page_cnt)
+ 		__free_page(page);
+ 	}
+ 
++	/*
++	 * The set needs a node when neither neighbour is free. Allocate it now
++	 * that the pages are back. If that fails, the range stays allocated.
++	 */
++	range_tree_nodes_prepare(&range_nodes);
++
+ 	/* The callers hold no other rqspinlock, so this one can only time out */
+ 	while (raw_res_spin_lock_irqsave(&arena->spinlock, flags))
+ 		cond_resched();
+-	range_tree_set(&arena->rt, pgoff, page_cnt);
++	range_tree_set(&arena->rt, pgoff, page_cnt, &range_nodes);
+ 	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
++	range_tree_nodes_release(&range_nodes);
+ 	return 0;
+ }
+ 
+@@ -1057,6 +1079,7 @@ static int arena_reserve_pages(struct bpf_arena *arena, long uaddr, u32 page_cnt
  {
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	instrument_copy_to_user(to, from, n);
- 	check_object_size(from, n, true);
-@@ -150,7 +161,7 @@ static __always_inline __must_check unsigned long
- __copy_to_user(void __user *to, const void *from, unsigned long n)
+ 	long page_cnt_max = (arena->user_vm_end - arena->user_vm_start) >> PAGE_SHIFT;
+ 	struct mem_cgroup *new_memcg, *old_memcg;
++	struct range_tree_nodes range_nodes = {};
+ 	unsigned long flags;
+ 	long pgoff;
+ 	int ret;
+@@ -1068,8 +1091,16 @@ static int arena_reserve_pages(struct bpf_arena *arena, long uaddr, u32 page_cnt
+ 	if (pgoff + page_cnt > page_cnt_max)
+ 		return -EINVAL;
+ 
+-	if (raw_res_spin_lock_irqsave(&arena->spinlock, flags))
+-		return -EBUSY;
++	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
++	if (range_tree_nodes_prepare(&range_nodes)) {
++		ret = -ENOMEM;
++		goto out_memcg;
++	}
++
++	if (raw_res_spin_lock_irqsave(&arena->spinlock, flags)) {
++		ret = -EBUSY;
++		goto out_free_node;
++	}
+ 
+ 	/* Cannot guard already allocated pages. */
+ 	ret = is_range_tree_set(&arena->rt, pgoff, page_cnt);
+@@ -1079,11 +1110,13 @@ static int arena_reserve_pages(struct bpf_arena *arena, long uaddr, u32 page_cnt
+ 	}
+ 
+ 	/* "Allocate" the region to prevent it from being allocated. */
+-	bpf_map_memcg_enter(&arena->map, &old_memcg, &new_memcg);
+-	ret = range_tree_clear(&arena->rt, pgoff, page_cnt);
+-	bpf_map_memcg_exit(old_memcg, new_memcg);
++	ret = range_tree_clear(&arena->rt, pgoff, page_cnt, &range_nodes);
+ out:
+ 	raw_res_spin_unlock_irqrestore(&arena->spinlock, flags);
++out_free_node:
++	range_tree_nodes_release(&range_nodes);
++out_memcg:
++	bpf_map_memcg_exit(old_memcg, new_memcg);
+ 	return ret;
+ }
+ 
+diff --git a/kernel/bpf/range_tree.c b/kernel/bpf/range_tree.c
+index 2460e78d6a5..db8cf5dce94 100644
+--- a/kernel/bpf/range_tree.c
++++ b/kernel/bpf/range_tree.c
+@@ -20,27 +20,61 @@
+  * in commit 6772fcc8890a ("xfs: convert xbitmap to interval tree").
+  *
+  * The implementation relies on external lock to protect rbtree-s.
+- * The alloc/free of range_node-s is done via kmalloc_nolock().
++ * Callers allocate a spare range_node before taking that lock. Removed nodes
++ * are queued and freed after dropping the lock.
+  *
+  * bpf arena is using range_tree to represent unallocated slots.
+  * At init time:
+- *   range_tree_set(rt, 0, max);
++ *   range_tree_set(rt, 0, max, nodes);
+  * Then:
+  *   start = range_tree_find(rt, len);
+  *   if (start >= 0)
+- *     range_tree_clear(rt, start, len);
++ *     range_tree_clear(rt, start, len, nodes);
+  * to find free range and mark slots as allocated and later:
+- *   range_tree_set(rt, start, len);
++ *   range_tree_set(rt, start, len, nodes);
+  * to mark as unallocated after use.
+  */
+ struct range_node {
+ 	struct rb_node rn_rbnode;
+-	struct rb_node rb_range_size;
++	union {
++		struct rb_node rb_range_size;
++		/* Out of both trees, waiting to be freed */
++		struct range_node *next;
++	};
+ 	u32 rn_start;
+ 	u32 rn_last; /* inclusive */
+ 	u32 __rn_subtree_last;
+ };
+ 
++/* Make sure @nodes holds a spare node. Call it without the tree lock held. */
++int range_tree_nodes_prepare(struct range_tree_nodes *nodes)
++{
++	if (!nodes->spare)
++		nodes->spare = kmalloc_nolock(sizeof(struct range_node),
++					      __GFP_ACCOUNT, NUMA_NO_NODE);
++	return nodes->spare ? 0 : -ENOMEM;
++}
++
++void range_tree_nodes_release(struct range_tree_nodes *nodes)
++{
++	struct range_node *node, *next;
++
++	kfree_nolock(nodes->spare);
++	for (node = nodes->to_free; node; node = next) {
++		next = node->next;
++		kfree_nolock(node);
++	}
++	nodes->spare = NULL;
++	nodes->to_free = NULL;
++}
++
++static void range_tree_node_defer_free(struct range_tree_nodes *nodes,
++				       struct range_node *node)
++{
++	node->next = nodes->to_free;
++	nodes->to_free = node;
++}
++
+ static struct range_node *rb_to_range_node(struct rb_node *rb)
  {
- 	might_fault();
--	if (should_fail_usercopy())
-+	if (uaccess_should_fail())
- 		return n;
- 	instrument_copy_to_user(to, from, n);
- 	check_object_size(from, n, true);
+ 	return rb_entry(rb, struct range_node, rb_range_size);
+@@ -133,7 +167,8 @@ range_it_iter_first(struct range_tree *rt, u32 start, u32 last)
+ }
+ 
+ /* Clear the range in this range tree */
+-int range_tree_clear(struct range_tree *rt, u32 start, u32 len)
++int range_tree_clear(struct range_tree *rt, u32 start, u32 len,
++		     struct range_tree_nodes *nodes)
+ {
+ 	u32 last = start + len - 1;
+ 	struct range_node *new_rn;
+@@ -144,14 +179,13 @@ int range_tree_clear(struct range_tree *rt, u32 start, u32 len)
+ 			u32 old_last = rn->rn_last;
+ 
+ 			/*
+-			 * Pre-allocate the right-half node before modifying
+-			 * the tree. If allocation fails we return -ENOMEM
+-			 * without altering the range tree.
++			 * Use the node allocated before the caller took the lock.
++			 * Without it, leave the tree unchanged.
+ 			 */
+-			new_rn = kmalloc_nolock(sizeof(struct range_node),
+-						__GFP_ACCOUNT, NUMA_NO_NODE);
+-			if (!new_rn)
++			if (!nodes->spare)
+ 				return -ENOMEM;
++			new_rn = nodes->spare;
++			nodes->spare = NULL;
+ 
+ 			/* Overlaps with the entire clearing range */
+ 			range_it_remove(rn, rt);
+@@ -176,7 +210,7 @@ int range_tree_clear(struct range_tree *rt, u32 start, u32 len)
+ 		} else {
+ 			/* in the middle of the clearing range */
+ 			range_it_remove(rn, rt);
+-			kfree_nolock(rn);
++			range_tree_node_defer_free(nodes, rn);
+ 		}
+ 	}
+ 	return 0;
+@@ -196,7 +230,8 @@ int is_range_tree_set(struct range_tree *rt, u32 start, u32 len)
+ }
+ 
+ /* Set the range in this range tree */
+-int range_tree_set(struct range_tree *rt, u32 start, u32 len)
++int range_tree_set(struct range_tree *rt, u32 start, u32 len,
++		   struct range_tree_nodes *nodes)
+ {
+ 	u32 last = start + len - 1;
+ 	struct range_node *new_rn = NULL;
+@@ -212,16 +247,16 @@ int range_tree_set(struct range_tree *rt, u32 start, u32 len)
+ 	left = range_it_iter_first(rt, start - 1, start - 1);
+ 	right = range_it_iter_first(rt, last + 1, last + 1);
+ 	if (!left && !right) {
+-		new_rn = kmalloc_nolock(sizeof(struct range_node),
+-					__GFP_ACCOUNT, NUMA_NO_NODE);
+-		if (!new_rn)
++		if (!nodes->spare)
+ 			return -ENOMEM;
++		new_rn = nodes->spare;
++		nodes->spare = NULL;
+ 	}
+ 
+ 	/* Clear out everything in the range we want to set. */
+-	err = range_tree_clear(rt, start, len);
++	err = range_tree_clear(rt, start, len, nodes);
+ 	if (err)
+-		goto out_free_new;
++		goto out_restore_spare;
+ 
+ 	if (left && right) {
+ 		/* Combine left and right adjacent ranges */
+@@ -229,7 +264,7 @@ int range_tree_set(struct range_tree *rt, u32 start, u32 len)
+ 		range_it_remove(right, rt);
+ 		left->rn_last = right->rn_last;
+ 		range_it_insert(left, rt);
+-		kfree_nolock(right);
++		range_tree_node_defer_free(nodes, right);
+ 	} else if (left) {
+ 		/* Combine with the left range */
+ 		range_it_remove(left, rt);
+@@ -248,8 +283,9 @@ int range_tree_set(struct range_tree *rt, u32 start, u32 len)
+ 	}
+ 	return 0;
+ 
+-out_free_new:
+-	kfree_nolock(new_rn);
++out_restore_spare:
++	if (new_rn)
++		nodes->spare = new_rn;
+ 	return err;
+ }
+ 
+diff --git a/kernel/bpf/range_tree.h b/kernel/bpf/range_tree.h
+index ff0b9110eb7..e028c37c557 100644
+--- a/kernel/bpf/range_tree.h
++++ b/kernel/bpf/range_tree.h
+@@ -3,6 +3,13 @@
+ #ifndef _RANGE_TREE_H
+ #define _RANGE_TREE_H 1
+ 
++struct range_node;
++
++struct range_tree_nodes {
++	struct range_node *spare;
++	struct range_node *to_free;
++};
++
+ struct range_tree {
+ 	/* root of interval tree */
+ 	struct rb_root_cached it_root;
+@@ -13,8 +20,12 @@ struct range_tree {
+ void range_tree_init(struct range_tree *rt);
+ void range_tree_destroy(struct range_tree *rt);
+ 
+-int range_tree_clear(struct range_tree *rt, u32 start, u32 len);
+-int range_tree_set(struct range_tree *rt, u32 start, u32 len);
++int range_tree_nodes_prepare(struct range_tree_nodes *nodes);
++void range_tree_nodes_release(struct range_tree_nodes *nodes);
++int range_tree_clear(struct range_tree *rt, u32 start, u32 len,
++		     struct range_tree_nodes *nodes);
++int range_tree_set(struct range_tree *rt, u32 start, u32 len,
++		   struct range_tree_nodes *nodes);
+ int is_range_tree_set(struct range_tree *rt, u32 start, u32 len);
+ s64 range_tree_find(struct range_tree *rt, u32 len);
+ 
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.39.5 (Apple Git-154)
 
