@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.5
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796206656;
-	b=H9MDBYM4QkG7dQ2bAt9xCntG9/FqtxxMYEOcix9fsBlqpLGOHYqqMPueTVHpLQ2zJA31
-	 b5rPZ9RWS1dlDNTgaWlCB4VinjwZUo3kO6FxMKbj39Vz5blhv2cj7bqLauMpw2fUtKgFf
-	 vhUsnykbtNzUMNrChBY3zb6lm1IyC1hfMPHQoqR6G2Lus6ivqAJRD3VTaEjRLkNQWFYHY
-	 5kQGZ1AsqD+b8MrInF4ouNm/KKWrk/4TJkdyxDmz++UDreMLi87RXjeenr1qAqrjIOUnG
-	 qTRfgoZxojIErh3AEIrwEOkNMx0+AMKT4kkl5VyIXrFAcQCyQf3DDHHHgyPo2wLxJ1A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796206656;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=y12o3PVgx7PEH/9DehCsHdEXiBaAYnyhZxOzEszjBS4=;
-	b=ByiFnVhUlOw6Oq54zVVDIGJ+vN1/pMfhkw3kzqVmFnVFjkTdbZNFKZPQ0TUw+hDgma3A
-	 W+NQ955JKFT/wyQQHImmLObpJbI9DLnDa9vcdF3nU4dNRG7RKHmaoeN/LJbb7q7QD4Bf/
-	 KzqmGJnwJhspGKCt4zT4bRKbwjXkYuCr4vKEAqZtBTymgG1ovK2XeErBUHOaG/2lpvL1t
-	 3E8/vsmmgqKVpZdZmP2s90DpVvyEQJKWZKrsva7yYdBzcd3fS7XAeCswphPD9k6wowIZd
-	 GxRZi55Vbrq/LcIIDnGUzBsH7r3Fg5+YE0g/VBdiJlQh+Rvw4ACA+w2ZepGa4Yy7yPg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=frxvvehR;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.5
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010005.outbound.protection.outlook.com [52.101.46.5])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796206661;
+	b=kOXRyuFgm9fA0v/32R7nTwa1sIJL9uhV9SPIIplMSfudPnguD+cy4EnvN6oVLCxkJW2t
+	 TmEYclL8nBjkbyO3Yz76WoCwerENcKrJyqRnb0V4IYPgx6ve1GpH7xNrOw7SLDpYKDCgO
+	 0ZYwRMGFKPTlh2YL7oeU3pG0fCLl+w+yi2toQlg3/IvOQ5Tr4CABLEO16NvAhiPlT+9mP
+	 Mx9FfbrNfaHruC5rL+TMIayyKAQw0EznfU/Sqy/30A/HHYFRy/Y4CU2a09yMLPLtDPfgF
+	 ZNOtorqfDpXVtfPNpZ1LgBjUO6koj4u9spOMH3FyHDe3eD/fzE4WMXDYrgYX65f/oUw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206661;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=DMxzKEs9K6NkIwDnD+KPY33yUfHUsJkOpvIaQWMpNrQ=;
+	b=ceNS7c9nMtPqN9jZogOiHiSdjRJPwaPxf+jX4/isYWV1IwxA1tKeIFzGH5eLE5xmbWDc
+	 QQfBFv1xa6HgJd2CHludzUbT8gvtmRnMvIg2tuV+HwYrwwkayCD/TA6ikir78KmhJzZvh
+	 +2oUnDB7nCSwvdan7ky4TzG68V2xTD79a5V248FSOcI2Q+nhyEmOU1AxVS769r2g0Zq66
+	 xtsQrkfIs7mpdSHFhJIxuyjnof6K2YAD+LtVj+gUeDLaeCWG3c43GpxyqBh/YBH/Iisox
+	 VB9XykzNCO9LTYePoxc11dZ8XvJ6Zqz0aPIF1fROmvY27fBlm+7XH0I3oKtJbv0y54Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEwZ89Cc;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 573A5606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:17:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 573A5606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03DF7606A323;
+	Wed,  2 Dec 2026 10:17:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=frxvvehR
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=SLCpAk4gUj+kam+xgmpbs9pVCSiNxuwsNcJrz+r4/qYqYmmin5cWsbp1tIvRZNS0tYtSPbD47dV4pACUWZ9ZPtVYRaHqlvKKuWTPLkgDm3aHTj1VGcj4ScrdnJXk18QnV6Fc3CWoMJCPx2y2ld8QDn2ZXl5wJ11i+eIKAoyZT84tX9ayQ+J/NZY4TbPf/y3CrIlCLZtKYu0MIjZTNr3fTdgHUCphaVI+Ruw1Juy9uAobZGAOFfW47f45vMKg/qwkeKS3VVRBkm14Q5vRCe7qWVd/hEIKVXF0SSgm1oYbA/oruXy/qnfOCWONM7zv0pxPfAQy3QKlKlDO1a49bfg0lg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=y12o3PVgx7PEH/9DehCsHdEXiBaAYnyhZxOzEszjBS4=;
- b=bxYL/SzsE0Xvao2iz1NExJpMll2xqWBZMnVK+x1DHn7r9VwbiFuOyYi6mSMqln98wsbXVqVNPZMA5zXICHTC7Ene8urABX0KOSOzq2JvEkQ/VB/LuXhDEkf3Vu0yGS2m8ooGUjas5F8eUVFPwr9H3PZEq/XYKZkZBD2zjAhy5O+Q9v7CeMA2FXqNpZcZ3VWsV3cKx/5FtNOQXVWUwk8nqtq1ll0t7NTsSV3F3HEzvHRsMSxCev+ExTV9baJk8TWZRMDctAQjpeDT04t8cAtVEkDXhlYNA7OIE0vk0ZmP26x4On0GQgrGvSHUk9gKqm/v5uIbZsATcoQtELPktgCUYg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=collabora.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=y12o3PVgx7PEH/9DehCsHdEXiBaAYnyhZxOzEszjBS4=;
- b=frxvvehRj/0cN0OGyLYJdzOPIggH70JCCDX4PAcvcAcOOrLG1JYSGsgCEq8tVPXtjiwTP4JHJlbCvtrLuj74yhLU89i9s5w0qCPQbycJCzUEbU72RsngKTZLTyTVORoS9auMbqQo59KDEK0yFbXgGa9hWtgkp7aqn8WrTTi996I=
-Received: from DS7PR07CA0008.namprd07.prod.outlook.com (2603:10b6:5:3af::21)
- by CY8PR12MB8363.namprd12.prod.outlook.com (2603:10b6:930:7a::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 10:17:26 +0000
-Received: from CY5PEPF00000E76.namprd02.prod.outlook.com
- (2603:10b6:5:3af:cafe::39) by DS7PR07CA0008.outlook.office365.com
- (2603:10b6:5:3af::21) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 10:17:25 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CY5PEPF00000E76.mail.protection.outlook.com (10.167.247.38) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.662.3 via Frontend Transport; Wed, 2 Dec 2026 10:17:25 +0000
-Received: from honglei-remote.amd.com (10.180.168.240) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 04:17:22 -0600
-From: Honglei Huang <honghuan@amd.com>
-To: Dmitry Osipenko <dmitry.osipenko@collabora.com>, Akihiko Odaki
-	<odaki@rsg.ci.i.u-tokyo.ac.jp>, David Airlie <airlied@redhat.com>, "Gerd
- Hoffmann" <kraxel@redhat.com>
-CC: Gurchetan Singh <gurchetansingh@chromium.org>, Chia-I Wu
-	<olvaffe@gmail.com>, Ray Huang <Ray.Huang@amd.com>,
-	<dri-devel@lists.freedesktop.org>, <virtualization@lists.linux.dev>,
-	<linux-kernel@vger.kernel.org>, Honglei Huang <honghuan@amd.com>
-Subject: [PATCH v11 4/4] drm/virtio: wire blob ioctl creation to userptr objects
-Date: Wed, 2 Dec 2026 18:16:58 +0800
-Message-ID: <20261202101658.1209083-5-honghuan@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202101658.1209083-1-honghuan@amd.com>
-References: <20261202101658.1209083-1-honghuan@amd.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lEwZ89Cc
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 430B01F0092B;
+	Wed,  2 Dec 2026 10:17:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796206660;
+	bh=DMxzKEs9K6NkIwDnD+KPY33yUfHUsJkOpvIaQWMpNrQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=lEwZ89CcKUVnKme/VsEQtrsOK+a1qv2D1kl5q5OJ8asXDiKafye1n7P1fmG4xmtO8
+	 etXuBvKl8C/ZT++sIb5MLMEcO1eSvBEH/6AGPxEdtVE5Ju7GrCG2NcB9D7fbVjxAd9
+	 QM4CllwvcfTFBSHWOi7+7Ya5dnD8AX3S3TBsqkn0Xtmun9xatMloy4yW/fxOq0Fn5z
+	 9XonWNx9Ba75r8PbZ346hBRxgi2qEcyWKlRaCK59nduqyb0QB5M8HlLdNBGzlXGluD
+	 REBRI6yVk7py3/v6ScagCS39fBoZGE+nvYJ7k17PTx+XcjZqbJWd3/Sw43WrJxmj6+
+	 yfMLOnkxy/g8g==
+Message-ID: <6d832dd8-f5cf-48d2-9c44-5d07986c39b8@kernel.org>
+Date: Wed, 2 Dec 2026 12:17:25 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,212 +51,219 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
- (10.181.42.216)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CY5PEPF00000E76:EE_|CY8PR12MB8363:EE_
-X-MS-Office365-Filtering-Correlation-Id: 813f560a-e821-436e-d77c-08df505d7643
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|36860700016|82310400026|376014|23010399003|22082099003|18002099003|261009223027099003|261009221727099003|261009221227099003|261009220027099003|261009223327099003|261021121427099003|261021123027099003|261022105027099003|261102130727099003|261102123227099003|261028144727099003|261026140227099003|261026121527099003|11063799006|56012099006|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	+1rj8AWTFOkLcXEP9clRMHJl9KPckSo4J30ZRfwI/pICyw6hkCUrEZbjMnqX2odqc5037pZ/KSCro6QQWD4OLHyyGqJxCSrwhh63Yky0UuW0TA2WKnLftcYtWF6Wy3Bd6PkOqw55NSMD8Hn/8O4mSPm+aZM9ymedjW8lnPAvetR2ziQLvb55Tm16DwMaMvnXPNLyZXGx7PcXRix3W4L6b6XedSfYlGv0pD9NHqvyaNpMnqHS2uSUwy+RB0FtPQd1n3k1hh6NiQrCSpYy8K1b6nK4QuOTHn6KlKXHjbZBCv7KbcYzL7Q/H/r/uYAyeukBbrTYtE7FrA7xehLS+N+0mIydVG4HZa4+aSKVrVq0KyhBO1UgSOTXy37x9bU9mpItbn+80B3ctHPZm1IGsW3fk3TwV626vqwlyqQ6iynUrLAFTkwVed97I6vaLPjW+7S96eIQo04PJoOQkM8lS5dFkV6mH0ylwUdRayyBCJHPs2LkZAIaTi0n9E+AzJItAioZ7WLGBaerjZDqTeiKMjLcZgA9ChpEl+OrkfmUt0yz3mp+zys50xmH257ljsbf56rPaPD+d69fo03U+Iknqw2XIfmAIrNvhyemaMtnUSLqyLSFHRD7tXUzOR4VhKu2JVxmySXUMNXWOoIL2cJna7eN/7CTSNCe3+a8bi0cX7pli40IUMr3dVmgoVLt4Ypq4N8jmCu78QH2dHs4BnxBkfVaoA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(1800799024)(36860700016)(82310400026)(376014)(23010399003)(22082099003)(18002099003)(261009223027099003)(261009221727099003)(261009221227099003)(261009220027099003)(261009223327099003)(261021121427099003)(261021123027099003)(261022105027099003)(261102130727099003)(261102123227099003)(261028144727099003)(261026140227099003)(261026121527099003)(11063799006)(56012099006)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	pcMa9BPolvPvIDj/copzYCPT8TDB0SSozLY1FHnbg++MKPnl45i4cdp/8iZ90jPV7c64oyM0+VxTg4/rkTKvFJpE44jbCGnUKPEwMXwSrXvKcdf0kDip2c12zZYxoI6LkUtIK7nPK/lEhWFbjiifDah+Duybh7bAM40k5UsPZYG9MScA9okwTYyiN8aMBtQUytrmrCSEtc0unzSrTVg5OYv+YbABUJXJ1z3wryaFOAV8OaWGgbpKbPSXYbz6gj423m7xfcocPudhCcqzN+3jaWgEhRqTHVWXJv7k23cW5Qqe9+kyv8sW7R9kMbubt3BsOp99sFW5MJoqpJpq2W9fBGegC9s3YFaA5o0Y713Yy9G3N95CZmM0BYtNCUziNGr79EUfducsrrTvpQckl2+iDLkd1OHPa0zV+9n5b6zQibSMV943xqPdgaygdCqlDOQI
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 10:17:25.5339
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 813f560a-e821-436e-d77c-08df505d7643
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CY5PEPF00000E76.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY8PR12MB8363
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 13/14] PCI: rzg3s-host: Re-enumerate the bus on PCIe
+ link-state changes
+To: Manivannan Sadhasivam <mani@kernel.org>
+Cc: lpieralisi@kernel.org, kwilczynski@kernel.org, robh@kernel.org,
+ bhelgaas@google.com, p.zabel@pengutronix.de, geert+renesas@glider.be,
+ magnus.damm@gmail.com, claudiu.beznea@tuxon.dev, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ John Madieu <john.madieu.xa@bp.renesas.com>,
+ Claudiu Beznea <claudiu.beznea.uj@bp.renesas.com>
+References: <20261019065025.2146539-1-claudiu.beznea@kernel.org>
+ <20261019065025.2146539-14-claudiu.beznea@kernel.org>
+ <179562719476.5580.14610373538848505541.b4-reply@b4>
+ <2618cc81-4594-4ecb-8dda-acb3ab7fafaa@kernel.org> <aw0j5Q5ibW-oacyI@debian>
+Content-Language: en-US
+From: Claudiu Beznea <claudiu.beznea@kernel.org>
+In-Reply-To: <aw0j5Q5ibW-oacyI@debian>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Integrate userptr into the blob resource creation ioctl.
 
-- A non-zero userptr selects virtio_gpu_userptr_create()
-- Reject userptr unless blob_mem is VIRTGPU_BLOB_MEM_GUEST, and reject
-  it together with VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE
-- Reject VIRTGPU_BLOB_FLAG_USE_READONLY unless the device
-  advertised VIRTIO_GPU_F_BLOB_READONLY
-- Round blob sizes up to the larger of the host and guest page sizes
-  instead of rejecting sizes not aligned to blob_alignment, and require
-  the userptr address to be aligned to blob_alignment
-- Advertise VIRTGPU_PARAM_USERPTR and VIRTGPU_PARAM_BLOB_READONLY
-- Add VIRTIO_GPU_F_BLOB_READONLY to the driver's features[] array
 
-Signed-off-by: Honglei Huang <honghuan@amd.com>
----
- drivers/gpu/drm/virtio/virtgpu_debugfs.c |  1 +
- drivers/gpu/drm/virtio/virtgpu_drv.c     |  1 +
- drivers/gpu/drm/virtio/virtgpu_ioctl.c   | 52 ++++++++++++++++++++----
- drivers/gpu/drm/virtio/virtgpu_kms.c     |  8 +++-
- 4 files changed, 52 insertions(+), 10 deletions(-)
+On 11/30/26 09:28, Manivannan Sadhasivam wrote:
+> On Thu, Nov 26, 2026 at 07:40:41PM +0200, Claudiu Beznea wrote:
+>>
+>>
+>> On 11/25/26 19:19, Manivannan Sadhasivam wrote:
+>>> On 2026-10-19 09:50 +0300, Claudiu Beznea wrote:
+>>>> From: John Madieu <john.madieu.xa@bp.renesas.com>
+>>>>
+>>>> The RZ/G3{E, S}, RZ/V2{H(P), N} PCIe controllers do not expose the
+>>>> standard PCIe Slot Capability registers, so the generic pciehp driver
+>>>> cannot be used. The only link-state signal the hardware provides is the
+>>>> DL_UpDown bit in the PEIS0 event status register, which is raised on every
+>>>> Data Link layer up/down transition.
+>>>>
+>>>> Enable DL_UpDown in PEIE0 and hook up an interrupt handler so the driver
+>>>> can react to link-state changes: a device that trains after boot gets
+>>>> enumerated, and a device that disappears on link loss is removed. This
+>>>> provides hotplug-like behavior without the PCI hotplug core, which is
+>>>> unavailable for the reason above.
+>>>>
+>>>> On a DL_UpDown event the handler acks the W1C status bit and inspects
+>>>> PCSTAT1.DL_DOWN_STS:
+>>>>
+>>>> - Link up: re-run max link speed negotiation, wait for the link to settle
+>>>>     and rescan the root bus. To cover the case where the device is replaced
+>>>>     or removed while the system is suspended add the
+>>>>     rzg3s_pcie_device_replaced(). It reads the vendor ID, device ID,
+>>>>     revision ID and class code of the device behind the root port and
+>>>>     compares them against the values cached in the corresponding
+>>>>     struct pci_dev, along with the Device Serial Number cached in
+>>>>     struct rzg3s_pcie_host::con_dev_dsn, mirroring pciehp_device_replaced().
+>>>>     If the device is detected as replaced (or no longer present),
+>>>>     pci_dev_set_disconnected() is called for all the devices on the bus
+>>>>     below the root port, so that the teardown of the old devices does not
+>>>>     end up accessing the newly connected device, and the devices are then
+>>>>     removed. If a link up/down cycle occurred while devices are on the bus
+>>>>     (fast link transitions coalesced into a single DL_UpDown event), the
+>>>>     devices are removed and re-enumerated even if the connected device did
+>>>>     not change.
+>>>> - Link down: walk the bus in reverse and pci_stop_and_remove_bus_device()
+>>>>     each child.
+>>>>
+>>>> Both paths take pci_lock_rescan_remove() to serialize against the PCI
+>>>> core.
+>>>>
+>>>> Link events are processed only after the controller has been fully
+>>>> initialized.
+>>>>
+>>>> Add rzg3s_pcie_pm_notifier() to avoid the link event interrupt interfering
+>>>> with the suspend/resume of the other PCIe devices in the topology, and to
+>>>> avoid deadlocks caused by pci_dev_lock() being taken from the link event
+>>>> handler while suspend/resume is in progress. The notifier disables the link
+>>>> event interrupt before suspend and enables it and rescans the bus, on
+>>>> resume, to pick up devices that may have been plugged or unplugged while
+>>>> the system was suspended. struct rzg3s_pcie_host::started was added to
+>>>> avoid touching the controller registers in case the resume failed.
+>>>>
+>>>> While at it, make probe tolerant of an absent device. Previously, if the
+>>>> link failed to come up during rzg3s_pcie_host_setup(), probe tore the
+>>>> controller back down and failed. Ignore the timeout returned by
+>>>> rzg3s_pcie_wait_for_link_up(), leave the controller and refclk running,
+>>>> and let the link-up path enumerate the device once it appears.
+>>>>
+>>>
+>>> This patch is doing too much things at once which makes it hard to follow.
+>>> I can easily say that you've combined 4-5 patches into one.
+>>
+>> If doing otherwise different bits of this functionality will not work as
+>> expected. E.g., I you are referring to the code behind
+>> rzg3s_pcie_device_replaced() and/or rzg3s_pcie_pm_notifier(): these were
+>> pointed out by Sashiko and I tried to address them. W/o these the
+>> functionality that the patch tried to cover will not fully work for suspend
+>> to RAM. I tried to avoid sets like:
+>>
+>> patch 1: add functionality X
+>> patch 2: address corner case Y for functionality X
+>>
+> 
+> Why don't you have patches addressing the corner cases in preparation of the
+> functionality first?
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_debugfs.c b/drivers/gpu/drm/virtio/virtgpu_debugfs.c
-index 3a68a16b58a..b8b9b405844 100644
---- a/drivers/gpu/drm/virtio/virtgpu_debugfs.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_debugfs.c
-@@ -55,6 +55,7 @@ static int virtio_gpu_features(struct seq_file *m, void *data)
- 			    vgdev->has_resource_assign_uuid);
- 
- 	virtio_gpu_add_bool(m, "blob resources", vgdev->has_resource_blob);
-+	virtio_gpu_add_bool(m, "blob readonly", vgdev->has_blob_readonly);
- 	virtio_gpu_add_bool(m, "context init", vgdev->has_context_init);
- 	virtio_gpu_add_int(m, "cap sets", vgdev->num_capsets);
- 	virtio_gpu_add_int(m, "scanouts", vgdev->num_scanouts);
-diff --git a/drivers/gpu/drm/virtio/virtgpu_drv.c b/drivers/gpu/drm/virtio/virtgpu_drv.c
-index 52c174f9bff..a97ef7a595a 100644
---- a/drivers/gpu/drm/virtio/virtgpu_drv.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_drv.c
-@@ -182,6 +182,7 @@ static unsigned int features[] = {
- 	VIRTIO_GPU_F_RESOURCE_BLOB,
- 	VIRTIO_GPU_F_CONTEXT_INIT,
- 	VIRTIO_GPU_F_BLOB_ALIGNMENT,
-+	VIRTIO_GPU_F_BLOB_READONLY,
- };
- 
- #ifdef CONFIG_PM_SLEEP
-diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-index 81e70a12b35..454d0e9a7d5 100644
---- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-@@ -36,7 +36,10 @@
- 
- #define VIRTGPU_BLOB_FLAG_USE_MASK (VIRTGPU_BLOB_FLAG_USE_MAPPABLE | \
- 				    VIRTGPU_BLOB_FLAG_USE_SHAREABLE | \
--				    VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE)
-+				    VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE | \
-+				    VIRTGPU_BLOB_FLAG_USE_READONLY)
-+
-+#define VIRTGPU_BLOB_HINT_MASK DRM_VIRTGPU_BLOB_FLAG_HINT_DEFER_MAPPING
- 
- /* Must be called with &virtio_gpu_fpriv.struct_mutex held. */
- static void virtio_gpu_create_context_locked(struct virtio_gpu_device *vgdev,
-@@ -122,6 +125,12 @@ static int virtio_gpu_getparam_ioctl(struct drm_device *dev, void *data,
- 			return -ENOENT;
- 		value = vgdev->blob_alignment;
- 		break;
-+	case VIRTGPU_PARAM_USERPTR:
-+		value = 1;
-+		break;
-+	case VIRTGPU_PARAM_BLOB_READONLY:
-+		value = vgdev->has_blob_readonly ? 1 : 0;
-+		break;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -496,11 +505,29 @@ static int verify_blob(struct virtio_gpu_device *vgdev,
- 	if (rc_blob->blob_flags & ~VIRTGPU_BLOB_FLAG_USE_MASK)
- 		return -EINVAL;
- 
-+	if (rc_blob->blob_hints & ~VIRTGPU_BLOB_HINT_MASK)
-+		return -EINVAL;
-+
- 	if (rc_blob->blob_flags & VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE) {
- 		if (!vgdev->has_resource_assign_uuid)
- 			return -EINVAL;
- 	}
- 
-+	if (rc_blob->blob_flags & VIRTGPU_BLOB_FLAG_USE_READONLY) {
-+		if (!vgdev->has_blob_readonly)
-+			return -EINVAL;
-+	}
-+
-+	/*
-+	 * Userptr objects cannot be exported, so a cross-device UUID is
-+	 * useless for them and would pin the pages until the UUID command
-+	 * completes, even if handle creation fails before any queue kick.
-+	 */
-+	if (rc_blob->userptr &&
-+	    (rc_blob->blob_mem != VIRTGPU_BLOB_MEM_GUEST ||
-+	     (rc_blob->blob_flags & VIRTGPU_BLOB_FLAG_USE_CROSS_DEVICE)))
-+		return -EINVAL;
-+
- 	switch (rc_blob->blob_mem) {
- 	case VIRTGPU_BLOB_MEM_GUEST:
- 		*guest_blob = true;
-@@ -538,10 +565,16 @@ static int verify_blob(struct virtio_gpu_device *vgdev,
- 	params->blob = true;
- 	params->blob_flags = rc_blob->blob_flags;
- 	params->blob_hints = rc_blob->blob_hints;
-+	params->userptr = rc_blob->userptr;
- 
--	if (vgdev->has_blob_alignment &&
--	    !IS_ALIGNED(params->size, vgdev->blob_alignment))
--		return -EINVAL;
-+	if (vgdev->has_blob_alignment) {
-+		params->size = ALIGN(params->size,
-+				     max_t(uint32_t, vgdev->blob_alignment,
-+					   PAGE_SIZE));
-+
-+		if (!IS_ALIGNED(params->userptr, vgdev->blob_alignment))
-+			return -EINVAL;
-+	}
- 
- 	return 0;
- }
-@@ -561,9 +594,10 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
- 	struct virtio_gpu_fpriv *vfpriv = file->driver_priv;
- 	struct drm_virtgpu_resource_create_blob *rc_blob = data;
- 
--	if (verify_blob(vgdev, vfpriv, &params, rc_blob,
--			&guest_blob, &host3d_blob))
--		return -EINVAL;
-+	ret = verify_blob(vgdev, vfpriv, &params, rc_blob,
-+			  &guest_blob, &host3d_blob);
-+	if (ret)
-+		return ret;
- 
- 	if (vgdev->has_virgl_3d)
- 		virtio_gpu_create_context(dev, file);
-@@ -581,7 +615,9 @@ static int virtio_gpu_resource_create_blob_ioctl(struct drm_device *dev,
- 				      vfpriv->ctx_id, NULL, NULL);
- 	}
- 
--	if (guest_blob)
-+	if (guest_blob && params.userptr)
-+		ret = virtio_gpu_userptr_create(vgdev, file, &params, &bo);
-+	else if (guest_blob)
- 		ret = virtio_gpu_object_create(vgdev, &params, &bo, NULL);
- 	else if (!guest_blob && host3d_blob)
- 		ret = virtio_gpu_vram_create(vgdev, &params, &bo);
-diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
-index 1d4d3bf46a2..06c2bded49a 100644
---- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-@@ -249,15 +249,19 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
- 		vgdev->blob_alignment = blob_alignment;
- 	}
- 
-+	if (virtio_has_feature(vgdev->vdev, VIRTIO_GPU_F_BLOB_READONLY))
-+		vgdev->has_blob_readonly = true;
-+
- 	DRM_INFO("features: %cvirgl %cedid %cresource_blob %chost_visible",
- 		 vgdev->has_virgl_3d    ? '+' : '-',
- 		 vgdev->has_edid        ? '+' : '-',
- 		 vgdev->has_resource_blob ? '+' : '-',
- 		 vgdev->has_host_visible ? '+' : '-');
- 
--	DRM_INFO("features: %ccontext_init %cblob_alignment\n",
-+	DRM_INFO("features: %ccontext_init %cblob_alignment %cblob_readonly\n",
- 		 vgdev->has_context_init ? '+' : '-',
--		 vgdev->has_blob_alignment ? '+' : '-');
-+		 vgdev->has_blob_alignment ? '+' : '-',
-+		 vgdev->has_blob_readonly ? '+' : '-');
- 
- 	ret = virtio_gpu_find_vqs(vgdev);
- 	if (ret) {
--- 
-2.34.1
+The thing with this approach is that, in general, I will have to address a 
+corner case for a functionality that is not in the tree, and sometime, when part 
+of it could be done, it's not covering all the cases (or at least the ones that 
+I may have thought about). There will also be Sashiko which will raise probably 
+more defects (per individual patches) if following this approach. In the 
+happiest case, that would lead to patches introducing code not used anywhere, 
+which may lead, probably, to warnings. E.g., with the code in this patch:
 
+- the code around rzg3s_pcie_wait_for_link_up() may be moved in a separate patch
+   but doing so, in case it returns an error there is nothing that could recover
+   the link; previously the failure of the rzg3s_pcie_wait_for_link_up() lead to
+   probe failure as well; so, with a patch like this, we could end up with a
+   probed driver, but non-functional
+- the changes around rzg3s_pcie_pm_notifier() (as I can see it now) cannot be
+   moved into a preparatory patch; it depends on the patch introducing the link
+   up/down IRQ handling
+- adding rzg3s_pcie_get_connected_dev(), rzg3s_pcie_cache_connected_dev_id(),
+   rzg3s_pcie_device_replaced() in a separate, preparatory patch will lead to a
+   patch containing unused code, which will give compilation warnings; maybe
+   to avoid compilation warning I can also integrated the call to
+   rzg3s_pcie_cache_connected_dev_id() in rzg3s_pcie_probe(). Adding also
+   rzg3s_pcie_device_replaced() in rzg3s_pcie_resume_noirq() would lead to a
+   broken, unrecoverable, state if it's going to be called (for the scenario that
+   it tries to cover)
+- the code that checks and set the host->started could be added as a preparatory
+   patch
+
+For the points above, I chose to have it like this.
+
+> 
+>>> And even worse, you
+>>> add code to remove devices in this patch and add recovery in the next patch.
+>>
+>> This split was requested by you in the previous review round:
+>> https://lore.kernel.org/all/a7koqtuhya3psx7mmest3io5h775jxscivumouv64kbu23pssv@xkkqondobxui
+>>
+> 
+> I'm not complaining about the split, but just the fact that you are removing the
+> devices despite recovering the link.
+
+The initial design of this work (v1 from John) was to treat the link down/up 
+events kind of like hotplug events, on link down to remove the devices, on link 
+up to scan the bus. It worked on the initial platform where this was tested 
+(RZ/G3E), but while testing it on more SoCs (especially on RZ/G3S) we found that 
+this don't work for all the cases and having the .reset_root_port() call on link 
+down solved the problem.
+
+> 
+>> Please let me know if I misunderstood your request.
+>>
+>>> If
+>>> you are recovering the link, why do you need to throw the devices away?
+>>
+>> The controller don't support native hotplug, but has only IRQ support for
+>> link up/down events. The idea behind this work was to treat the IRQ link
+>> up/down events as hotplug events.
+>>
+>> The .reset_root_port() was added since it was noticed that on RZ/G3S, the
+>> NVME connected to PCIE_SLOT don't work after a link down/up sequence w/o it.
+>>
+> 
+> Ideally, I would expect the link to retrain in the event of LDn and bring back
+> the devices to working state again.
+
+On the boards I've tested this, we have the option to select b/w 3 PCIe 
+endpoints being connected to the bus. We select this by writing different bits 
+in a I2C devices. This I2C device does the muxing. As I mentioned in the cover 
+letter of this series, this is how we select the muxing:
+
+         i2cset -y 1 0x18 0xf4 0x8 # Link down
+         i2cset -y 1 0x18 0xf4 0xc # Link up: PCIE_SLOT (NVMe Micron)
+         i2cset -y 1 0x18 0xf4 0x8 # Link down
+         i2cset -y 1 0x18 0xf4 0xd # Link up: M.2 Key B (NVMe Transcend)
+         i2cset -y 1 0x18 0xf4 0x8 # Link down
+         i2cset -y 1 0x18 0xf4 0xb # Link up: M.2 Key E (WiFi AX200)
+
+At any time, a single endpoint could be connected to the bus. I haven't checked 
+how this behaves, but my expectation is that if we don't remove the devices we 
+may end up with stale devices connected on the bus?
+
+> I don't like removing the PCI devices and
+> adding them back. If you look at existing drivers supporting reset_root_port()
+> callback, none of them do these.
+
+Do all these have native hotplug? Maybe they have it and this is handled by the 
+code covering hotplug?
+
+As far as I can tell from inspecting the code at 
+drivers/pci/hotplug/pciehp_pci.c, the 
+pciehp_configure_device()/pciehp_unconfigure_device() do the same and these 
+functions are called when devices are added/removed to the system. We've tried 
+to mimic the same behavior but we don't have any hotplug support from our 
+hardware. If that is wrong and we shouldn't do this, then please let me know and 
+I'll follow your suggestion.
+
+> 
+> But that being said, there is an inherent race in this approach.
+
+Are you referring to the code from this patches or, in general, to the usage of 
+.reset_root_port()?
+
+> Since the
+> recovery happens behind the back of the PCI client driver, it doesn't know when
+> not to poke the device. So if the driver tries to access the device when
+> recovery is being done (or before), then it can result in completion timeouts.
+> For addressing this issue, we need a callback that tells the drivers to quiesce,
+> but adding such callback is a separate discussion.
+
+If I got this right, shouldn't pci_dev_lock() -> pci_cfg_access_lock() avoid 
+this? But if so, I understand from you that this is not sufficient ?
+
+Thank you,
+Claudiu
