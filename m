@@ -1,47 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796227604;
-	b=W4mjf6TedzEhYY7VXaKOHSVD2+GcPsuuMujz59s3A4EBymweZEMYNoRnH7w9lLzRJPIZ
-	 toRK3EY5Jjc7sGPVVIL0InBGReFk6Pf8Rk8IdRo1vFxMuIpZeGU9UNnzhipsFUAKPF3su
-	 aFA1O2l2Dvu5EWX+/KMnuzUm7q8bNIE02aTtkfXL2gz/p4YyCGRsZKpniEdbi37qfrWWj
-	 cUYxR5tmiXmOgT803lp3hP107n3IaFLoXfS47W4sN0VfbBaEOgnXmIlpA6Ptq5ZdEUtia
-	 ZOPPyioGH76+9Oy5UjkPgyxXaORTg7H1/MwpQtzm22NWpO2qJQqEUqchs53bH8t6evg==
+	t=1796227688;
+	b=kmkFk0V3cG2Dp3ROVRZMDNm6w40ugmYXdr7O7bPW8zWmAGzQFudt7OFxnQq8J6YzNHXP
+	 96y81CEVYcZ1fKCEZbvlmOtpRexBGj6U4FuxBK5iaFVum/zh61DcZIhz9bR3evhfroPgQ
+	 5PKQCqSDadnUxPBDroiMs7LpyPDL4NK+Z/Xq1OssSMx4elarpWcNJ9MibTcx+us0PJEEr
+	 HffGBdBal2xhWaxoyVXdsRpIQEkp0HyjOcSZ4FvRBb7Tum+XHJojWTaiSFrVFE2NPt32H
+	 DWg5xdYAm4SSBNR+Cqjnugh0Gb5oJO0/xjTbytkbmG5htkJNvmL+6d7ItFV9t/E4H1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227604;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
-	b=MefkormvJi4n/a6AGwcGH2AcY2BeM1Jot3rfVzC5OXdC5imeNsI4qQGAD5f5Eud81KdX
-	 lXPPlSoslyNFvSsFRZHRktR8z/SzbnBVWp5ekxLaHrgU8smDfWii2SfXMVtllxuRumLBg
-	 keiuZmq+7/7MfBmPlJQRZwnLHwx2itQ1aP4z/8lusXWSl0OLf/ZuivDtVooieYfTkzJIs
-	 9pkK2LYuI/boO30rnNlZ16Yi1/Njl1CSSsxYaheP/cIzDZras7gOH5W9fLUTyGxn0kuzz
-	 P0T8Zmok6ZyWDuZAfgJWRD6pMQvmpJKHQQ01w7Nb4yY5E0m2Ah14xwzp8N8MMp2y7uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227688;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=4977vK5gLBWL92UpJNIdLsvl5xduTpn0JP6NITUqhpM=;
+	b=JVDt02LOQBW+qb+GE9TFGNygcJgTNHjUrLSjnUaUtbaAHU7ubVwRv8xV+QVHSrVtOuWK
+	 mXWSPFfMy1nHqUW8uKHbwmUr1CRVYFPOLQskdQww5u1MFXIhqJX2K4y742BO7b0frSYWC
+	 tSw39B7gqqDhiZyp6OoJ8q1XNpBbapkw824OBU8wTEI3WV1ZV/weBpYFCOpAp9V0A5DyF
+	 gZMTdllxknN1zu8xFMhvVo8R4YXQvPm+2aq5CjrOQ/rJFUub+hTI39K2OuqtkIk1WtkC3
+	 LqOU8LNyrT+8MZC2FXE7OTMzoT4zwHX54/1wo9L2HngghVeZvEwepxuEIIksSavCokw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="hWp/7PUF";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOhsZpMz;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBE3606A31A;
-	Wed,  2 Dec 2026 16:06:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C4DE606A31A;
+	Wed,  2 Dec 2026 16:08:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hWp/7PUF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6484F1F00896;
-	Wed,  2 Dec 2026 16:06:33 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOhsZpMz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3F2071F000C1;
+	Wed,  2 Dec 2026 16:08:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796227604;
-	bh=d6UFakdXganQDtJe83SFYjvbBNrcBBcnp5XxIkXwk0Q=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=hWp/7PUFtg6BHZ65SUbT4bOKeDRyd/1EcMeHjUJg6VPgjn4Sg/dRY1CuOlgbnWzpm
-	 NaXUUtBvtUHoHwDKR3wdPeRNvA7csSf+FQGStIaPpzIv+PYPOIOzOjM9E8AF4dVykS
-	 E6ejfL2h5yDVTLdeYIE0L2DndozTpD6pxA7FKjj6F3kE44G2FhUriUUKwrFaeFCEyg
-	 rMoDIV/0ZqOrjDeGdrJE8PCWzvd9QmpHSF/Owp0X0IXx1AHt7yU2c+QtSdrqdGwNsT
-	 ZByJh8k2bXq+2dDxM8mJNqHgJ6igcfhDA3diHYA+z3XaZEYr8T4v9PWJ2vP3oRKF/N
-	 hfYkYin5eVRlA==
-Message-ID: <a62ed9dd-743f-46e7-a7f5-05ba1ddc23b5@kernel.org>
-Date: Wed, 2 Dec 2026 17:06:30 +0100
+	s=k20260515; t=1796227688;
+	bh=4977vK5gLBWL92UpJNIdLsvl5xduTpn0JP6NITUqhpM=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ZOhsZpMzOJbTuX3cE3ABsro6I2SI1U3K0O6CloFyJMVstsDpruMD5H4R3wdaujqWM
+	 fyd4SDsSKKByVcYH4HAmjJ3zn1DTAjZUbBdIuiZ0UkUqPHW1FC6d1N8iuzAVwKtOY4
+	 MmMozRfF65A1Xlt8sicXXjHm37tQvQikSooH9urhg9ej9nauwNtmHQI98tk5Jqqxht
+	 JPK30Y6WNs2AquBiCFkzw1szbk7tBxw+ccO7arKIoq2hXoG1R79ZuqGmKTbsLVKBfL
+	 xPxzslk1tCyWH31Vp/2sIV/7HR7c7KfkbRs+MBVh3Zs8DlS81Nfilys27+c6yHa5Lj
+	 icn3489AshnHA==
+From: Mark Brown <broonie@kernel.org>
+To: tiwai@suse.com, Richard Fitzgerald <rf@opensource.cirrus.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ patches@opensource.cirrus.com
+In-Reply-To: <20261202114333.816138-1-rf@opensource.cirrus.com>
+References: <20261202114333.816138-1-rf@opensource.cirrus.com>
+Subject: Re: [PATCH] ASoC: cs35l56: Add module parameter to allow factory
+ calibration
+Message-Id: <179621672897.5852.1002563918173912331.b4-ty@b4>
+Date: Wed, 02 Dec 2026 13:05:28 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,81 +59,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 00/12] uaccess: Refuse and warn on user accesses when
- current->mm is NULL
-To: Dave Hansen <dave.hansen@intel.com>,
- James Houghton <jthoughton@google.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Alexander Viro <viro@zeniv.linux.org.uk>, Arnd Bergmann <arnd@arndb.de>
-Cc: Sean Christopherson <seanjc@google.com>,
- Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>,
- Jens Axboe <axboe@kernel.dk>, David Hildenbrand <david@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>,
- x86@kernel.org, Catalin Marinas <catalin.marinas@arm.com>,
- Will Deacon <will@kernel.org>, Paul Walmsley <pjw@kernel.org>,
- Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>,
- Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>,
- Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>,
- Simon Schuster <schuster.simon@siemens-energy.com>,
- David Sterba <dsterba@suse.com>, Alexei Starovoitov <ast@kernel.org>,
- Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>,
- Eduard Zingerman <eddyz87@gmail.com>,
- Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>,
- Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
- Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org,
- linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org,
- linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org,
- bpf@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
- linux-perf-users@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org, kvm@vger.kernel.org, io-uring@vger.kernel.org
-References: <20261202023920.595207-1-jthoughton@google.com>
- <ee6d6795-0966-4349-b982-76c10f6b94d6@kernel.org>
- <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <b7a920dc-a150-468b-bee1-1c2c22dd75c5@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1152; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=Mh2rOhRa1aEwbYo+4HUEPhGKqYlO9gezLyD1j8g7+eM=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIFnFL+6byesc5L2H7PfpeLJr/ZGx2evuixvTU1W0dMa
+ NKNFW4XOkpZGMS4GGTFFFnisrhf1pe8XsN3cGEbzBxWJpAhDFycAjCR1kyG/1W1i/u3vjYyc7Ts
+ 4WA9bWoVePjwd/+7Sr7T/ZtX/6vc/IWR4aXo6bve+282/1gw893t17fdOQT17zX4rZJSr/mj4GC
+ /mhEA
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
+On Wed, 02 Dec 2026 11:43:33 +0000, Richard Fitzgerald wrote:
+> ASoC: cs35l56: Add module parameter to allow factory calibration
 
+Applied to
 
-Le 02/12/2026 à 16:24, Dave Hansen a écrit :
-> On 12/2/26 07:04, Christophe Leroy (CS GROUP) wrote:
->> Also about the masked user access path, the principle of that path is to
->> be branch-less, the whole purpose was the remove the test/branch from
->> access_ok(). With your new check it is not anymore branch-less
-> 
-> Branches themselves are OK. The problem branches are around access
-> checks because they potentially allow transient execution paths to skip
-> the checking.
-> 
-> In this case, the new check forces a return before any accesses happen
-> or any bounds checks are done. If the new check was incorrectly
-> speculated, we'd just have transient execution doing what the
-> *architectural* path is allowed to do today.
-> 
-> I _think_ that's OK, at least from a spectre v1 perspective. But it
-> could definitely use some more eyeballs on it.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-Thanks for the explanation.
+Thanks!
 
-> 
-> I do agree with you about the code size concerns.
-> 
+[1/1] ASoC: cs35l56: Add module parameter to allow factory calibration
+      https://git.kernel.org/broonie/sound/c/d8d4f9e00b06
 
-Behind the code size, my worry is that for a simple get_user() with is 
-more or less a simple memory read, we end up with 3 memory reads because 
-we first need to read paca->__current, then paca->__current->mm
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Other point, is current->mm == NULL the only problematic situation ? No 
-risk to have ->mm not NULL yet not the right one ? Isn't it this that 
-had to be fixed by commit 2520694e6048 ("KVM: Reject user accesses to 
-guest memory if current->mm != kvm->mm") ?
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-Christophe
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
 
