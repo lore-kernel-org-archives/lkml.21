@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245489;
-	b=Jj8Hq6G+Xpd5B0fpu8bk5dGgfRWAKRslwfuwSpOw0bvE37+E8DKLpNhDJlZCvJmTdrFg
-	 fzP2lqi1DMtn9JKU5JE4AILVmTQ7SP3tgRALg+IXm1XU/njb2yaky0HK8LwYX1l8Mj0L/
-	 jGot2TcaCnteVv6szxGARVYbemfzXl6F1zMRN3yCHmZ0zxrrFV7co5THRM3oTD9cJP9ux
-	 W9sSMru0dQoXxqq9XaAhd7qFwLvtygHE0Z3mzw/b7CXnZ3DOOwu3qGriN5tmwNSxVKZTf
-	 JBoNRQqACZJMqG3aWxY3/LhQ9vRvCFVHSYxpMXaJeiheMKmxFqIV1edITuyaElGT1wA==
+	t=1796245475;
+	b=ZLp8zu1go4F2dmBHl4FLFW/o0RkYu4P50vBq3b+4kBHfvj+Ldj+A2gR4gyrBk4Plo3oA
+	 kh8+aQy78JjAvvo+jEwMvRFaKea+zC6TrYYOoMsXeN6vk1JLFe0N2uPu8fnQAXhHvGhLk
+	 ddsVDqQVwQQQttO1Zy//IxiqTP1QPj7yh69d9PgvskX1lW5OsuRdZd5TXBzKEY81ARdIX
+	 AGSibK5g3Xv+xpjGDhhMCzqsIqm3HvyrCaHeQ/vRqiSme9sGmrhgRzlkh2eBtA7fD7S7I
+	 T4JTF9fkemVQIYqSkIK6NRj5h06tgiX0o62PF7UFV01wRqypXsbOpTli6Lbq4qRJc4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245489;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245475;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=jTSmC+lgtHVu3JzQxjGmuRNrDl2JnPKL34vCgdEYYzQ=;
-	b=l0QOpCR4PBrLNMsBMUfGCggmy0/8h9lpusO7Wp6xYO8e3AMcGamRA8PMrYZY2fO5IIGf
-	 JBSA5Uldu5sbPu/e3eP9cr4GEBKAcEDImE4GID+uDBikYkSe4tlT7Q8WSsmVDM1GMpzVB
-	 54ZRJLQkglAEHacFIjjoM/Kz2/XkYZRprgmwNpYQvxx/hWLeTgwMjQAX/tt5WeHePG6Vk
-	 b+WuqSCsPRjAc83HExcWhJl1BiH+o4MT62SGfsjkb2cRay+rsoqwypvlfGSPwuvXa8Ymy
-	 bCldUr2/w7JZCE/i4r2yHl2YpVlKlR+E6jYW2FJLeo9/1hxDS4Fnk0kqsstYrXKdyMQ==
+	bh=0yynFEPpgd57Ujfhsqg0BpItbqFTvBs8b3aTDo/3gw0=;
+	b=CG93SAioiwF6VKcP2K0twHfBh9ONce/fKi3B73T5DsjGd0jA6Hv+mqQcrz0OFuuIk/lU
+	 T0aBvo/CIC/XC56cjl8mJK7GAmopF1D32e2NbiU1wtKr7Dd8yzDYu1Zu7suNAmswPcDnt
+	 A4tXez3SVQKWsmYSk7m3EvNacWPw62N1c4S89AD+I+NAkOPTfiTnt71DKNOwuuWXvXTsj
+	 qwaMGyz9E8gBuIh3pKiMGzLyjUmB1IyqW7z/tURoAtjKAe314OKSo+ySy5GR4DeY3xYk4
+	 NxcLC3lG2M046OhN7+1xAY667HYgrdaDo2yEYPhxhTDd4RkHJnwZBHbr0bat47pG0jQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pgeWWbEm;
-	arc=none smtp.remote-ip=209.85.210.72
-Received: from mail-ot1-f72.google.com (mail-ot1-f72.google.com [209.85.210.72])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OnYKk1je;
+	arc=none smtp.remote-ip=209.85.210.71
+Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF02360A2626
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF02360A2626
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 278FF60A2620
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:04:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 278FF60A2620
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--bgardon.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=pgeWWbEm
-Received: by mail-ot1-f72.google.com with SMTP id 46e09a7af769-862b952fb06so9312709a34.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:04:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OnYKk1je
+Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-86303784a96so9345846a34.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:04:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796245488; x=1796850288; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796245474; x=1796850274; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jTSmC+lgtHVu3JzQxjGmuRNrDl2JnPKL34vCgdEYYzQ=;
-        b=pgeWWbEmF6wFveYBz1o4PKIFG4nAaKh7OPh1qcP0N7t+RdYhzJ0syK3v9X9ZXZbqRG
-         eOEAGagVnBZdeLTf2rkCN1OXkhhDJfHOsYj3AWWMmF1gZuIyN2Tv6i7ySk5KTlwMjBiQ
-         4kLxCOy7SFAL3pZMURyGLcHVm766rpsJ+Orwb5VBfFj97T0FCYW6p6G+j1iMU/PbAeY9
-         Rofm7vw7Y2+IbT/BfCwnkoXyUBh4bvnTxG/t7/20G5nlD+m02rhuydAG4jDSmzlzKV/p
-         SPklCIZOA1I8htI09eybu8GdfxRYb+YdqU57fpa1Ht+u51ElLg78CngoznAVYvwPrcZe
-         1gTA==
+        bh=0yynFEPpgd57Ujfhsqg0BpItbqFTvBs8b3aTDo/3gw0=;
+        b=OnYKk1je+LfW72k04CFbnIdfauitkgC3AZtdbsmIJyyaidE2mjYkSvvpCtyNrqsCGl
+         ONm0PQBRBEkzkakGNcpc1pWKKoQ5IK511AMTBcV4rgd95LMTBX5s3OPxho3AYL6CV9ZO
+         399PKWvYfATMexXc1EUs4TMjve1kySuITOdp4lD1ucPTRHkQqwlb6I9WGRatZ4Q7L/Rc
+         cphQRoNA2Z3S73njopRCymevui1rx0FpL2iGeqjRnJx8chpU2OZ70yzTFDEr5e7o52Xb
+         vSss0LXqidKbUTfG7R/kC9/gWhO/kc5BzrhM26iYdpZcwstzJiwDcB9dnJfojrErKgL/
+         T/iA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245488; x=1796850288;
+        d=1e100.net; s=20260707; t=1796245474; x=1796850274;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jTSmC+lgtHVu3JzQxjGmuRNrDl2JnPKL34vCgdEYYzQ=;
-        b=W/458ISHm7fa+JFYsCyTGSdUhNRnp56xl/PZzUiyo+h1oF6ry5EiL2isibbUn0BdCN
-         3fmcRBxRpuOs2v6AiGfG5XsdD3AAsiZcPVb2RFI5YYkKqYB7VmmFAP3Rt2NtsKVqBmfI
-         1URke6Z6KlmITnNfh7u4/WD/lXVnhXVBEtwA4A6QtzdI+JQNu7Xqjjir6LPSmDDWPDUt
-         jp77M92h0z/L8weYX+4S5RIZzCZTGMKA+oXWdG+7KYiDA+5bOsvADljtVNSpED6CWpp7
-         TPUhR8JaB9q8LbVsvzj0qX0PEkif5bFestPPOxHbsZGKPed8VTC+6LNSton2+Jf5dW3S
-         8JAQ==
-X-Forwarded-Encrypted: i=1; AL+hErH7FIUSQ8xOsafr3blNgtCNL6X08ERd0OT5U4ngALVRtYQDjhPoa5nJ6K88//NfpRaue139z8/NjsG/W48=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8lNpgzuaxHLNO3q4ADSwGp1fFJF9ucDanAweeWf0EdXcm7tHay
-	735blAi6xKJfNsaN7+X9v9o4bNF0r3tY1E4RYyHO5YjWhDvV+iYJh/Al/ruRv3K2Abw7h6C5EYJ
-	FyD2/fE1psA==
-X-Received: from ioop20.prod.google.com ([2002:a05:6602:2594:b0:9e9:db36:fd4])
- (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6808:c1d3:b0:571:de49:991
- with SMTP id 5614622812f47-57a0b34ae64mr41126461b6e.43.1796245487504; Wed, 02
- Dec 2026 13:04:47 -0800 (PST)
-Date: Wed,  2 Dec 2026 13:04:07 -0800
+        bh=0yynFEPpgd57Ujfhsqg0BpItbqFTvBs8b3aTDo/3gw0=;
+        b=cHfg8o4hJrCgVuGTQWJ1XySLyWortXiVvL2iXEfd9fHY0H4Qz6ILP1cAZDg5eiHdLI
+         i8gX9reHk9ULVw6tVb83T+Hy7+ZeNXS0yzzl8Gr1eVx3bhZhNrPF6XOoQN0YjHY20cyr
+         kbClVWWyMcw9wLtq9ha3JqoCmqb4WwUeq0w92EAIawVdcmUxkhDbvrXJEN+vlbxti6cQ
+         CMHQ37ra0kNykjUrs+vFm9hWf12yA46ndPTaL7OMBMkiMbBa9VHmWpAL/jMD0QvmLyTC
+         rjT72bbHGPHghW/qcnLWzRNvFxEXAnP2FYgQHOTsQnryg2ZCEB8W2vlYlWYBPx5F0Y60
+         fEMw==
+X-Forwarded-Encrypted: i=1; AL+hErG8mW835cUP+MJarsVhpvyS0LzikdSjZwwbsMCl0Dd8ecMOtbsd0JGlrExZ3OgFmX4Q8xhtfTXFhNOkI/I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/PlFJFLUjoPtFFz2hRnJ2H7g18PjDJxqdM4U6yUfc7PHT6XhEN
+	thxlIV5wND7WGoI2seZoT/jED5xqRmO/tRpCbgZPz+qnxnYOHAkM9XoFVL1Mv2YimFUVaCjitue
+	CypjQTavNBQ==
+X-Received: from iouw21.prod.google.com ([2002:a05:6602:355:b0:9c3:a521:d29a])
+ (user=bgardon job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6809:22e0:10b0:4e6:db9c:9a7c
+ with SMTP id 5614622812f47-57e62ffbb39mr17194557b6e.63.1796245473893; Wed, 02
+ Dec 2026 13:04:33 -0800 (PST)
+Date: Wed,  2 Dec 2026 13:03:59 -0800
 In-Reply-To: <20261202210415.517651-1-bgardon@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202210415.517651-1-bgardon@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202210415.517651-18-bgardon@google.com>
-Subject: [PATCH bpf-next v4 17/17] Documentation/bpf: Document BPF OOM
- handling and kfuncs
+Message-ID: <20261202210415.517651-10-bgardon@google.com>
+Subject: [PATCH bpf-next v4 09/17] selftests/bpf: Enable CONFIG_PSI
 From: Ben Gardon <bgardon@google.com>
 To: Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
 	Andrii Nakryiko <andrii@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
@@ -98,191 +97,39 @@ Cc: JP Kobryn <jp.kobryn@linux.dev>, Eduard Zingerman <eddyz87@gmail.com>,
 	Sweet Tea Dorminy <sweettea-kernel@dorminy.me>, Chuyi Zhou <zhouchuyi@bytedance.com>, 
 	Yafang Shao <laoar.shao@gmail.com>, benbwgardon@gmail.com, bpf@vger.kernel.org, 
 	linux-mm@kvack.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ben Gardon <bgardon@google.com>, Jonathan Corbet <corbet@lwn.net>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	linux-doc@vger.kernel.org
+	JP Kobryn <inwardvessel@gmail.com>, Ben Gardon <bgardon@google.com>, 
+	Shuah Khan <shuah@kernel.org>, linux-kselftest@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Document BPF OOM policy attachment, execution semantics, and kfuncs in
-Documentation/bpf/bpf_oom.rst, link it into Documentation/bpf/index.rst,
-and add it to the BPF OOM entry in MAINTAINERS.
+From: JP Kobryn <inwardvessel@gmail.com>
 
+Include CONFIG_PSI to allow dependent tests to build.
+
+Suggested-by: Song Liu <song@kernel.org>
+Signed-off-by: JP Kobryn <inwardvessel@gmail.com>
+Signed-off-by: Roman Gushchin <roman.gushchin@linux.dev>
 Signed-off-by: Ben Gardon <bgardon@google.com>
 ---
- Documentation/bpf/bpf_oom.rst | 138 ++++++++++++++++++++++++++++++++++
- Documentation/bpf/index.rst   |   1 +
- MAINTAINERS                   |   1 +
- 3 files changed, 140 insertions(+)
- create mode 100644 Documentation/bpf/bpf_oom.rst
+v3 -> v4:
+- Standardized subject prefix.
 
-diff --git a/Documentation/bpf/bpf_oom.rst b/Documentation/bpf/bpf_oom.rst
-new file mode 100644
-index 000000000000..5fc63269aec5
---- /dev/null
-+++ b/Documentation/bpf/bpf_oom.rst
-@@ -0,0 +1,138 @@
-+.. SPDX-License-Identifier: GPL-2.0
-+
-+================
-+BPF OOM Handling
-+================
-+
-+Overview
-+========
-+
-+Linux supports customizing out-of-memory (OOM) handling with BPF in two ways:
-+
-+1. **Reactive OOM policies** via ``struct bpf_oom_ops`` (cgroup-attached
-+   ``struct_ops``) invoked by ``out_of_memory()`` before the kernel's
-+   OOM selector. Policies can choose one or more tasks to terminate, raise
-+   ``memory.max`` on the cgroup, or back off while an existing OOM
-+   target exits.
-+2. **Proactive OOM invocation and termination** via BPF kfuncs callable
-+   from ``BPF_PROG_TYPE_SYSCALL`` programs and select tracepoints (such as
-+   ``tp_btf/psi_avgs_work_tp``) to trigger OOM handling or directly
-+   terminate a chosen task without a separate userspace OOM daemon.
-+
-+BPF OOM handling requires ``CONFIG_CGROUP_BPF=y`` and ``CONFIG_MEMCG=y``.
-+PSI tracepoint integration additionally requires ``CONFIG_PSI=y`` and
-+``CONFIG_BPF_EVENTS=y``.
-+
-+Attachment and Execution Order
-+==============================
-+
-+A reactive policy defines a ``struct bpf_oom_ops`` map with
-+``SEC(".struct_ops.link")`` and attaches it to a cgroup v2 directory via
-+``bpf_map__attach_cgroup_opts()``.
-+
-+- Attaching to the root cgroup covers system-wide OOMs as well as
-+  fallback from descendant memory cgroups.
-+- Effective handlers run from the OOMing memory cgroup upward toward the
-+  root by default, unless an ancestor attaches with ``BPF_F_PREORDER``.
-+- Multiple links on the same cgroup are allowed; relative ordering
-+  uses ``BPF_F_BEFORE`` / ``BPF_F_AFTER`` with ``BPF_F_LINK`` (and
-+  ``BPF_F_ID`` when specifying ``relative_id``). Do not pass
-+  ``BPF_F_ALLOW_MULTI`` (rejected with ``-EINVAL``).
-+- Handlers are invoked with ``oom_lock`` held and page faults disabled.
-+- Returning a positive value signals that the OOM event has been
-+  handled and stops traversal. Returning ``<= 0`` delegates to the
-+  next effective handler and ultimately to the in-kernel OOM handler.
-+- ``SysRq-f`` (``is_sysrq_oom(oc)``) always bypasses BPF handlers.
-+
-+Struct Ops Interface
-+====================
-+
-+``struct bpf_oom_ops`` (``include/linux/bpf_oom.h``):
-+
-+.. code-block:: c
-+
-+    struct bpf_oom_ops {
-+        int (*handle_out_of_memory)(struct oom_control *oc,
-+                                    struct cgroup *cgrp);
-+        char name[BPF_OOM_NAME_MAX_LEN];
-+    };
-+
-+- ``handle_out_of_memory(oc, cgrp)``: Sleepable callback
-+  (``SEC("struct_ops.s/handle_out_of_memory")``). ``oc`` is a read-only
-+  ``struct oom_control *`` whose ``oc->memcg`` field is verified as
-+  ``TRUSTED_OR_NULL`` (``NULL`` for global OOMs, trusted pointer for
-+  memcg OOMs). ``cgrp`` is the cgroup where this policy instance is
-+  attached. ``handle_out_of_memory`` is required and validated at map
-+  load time.
-+- ``name``: Policy name logged in OOM reports (validated via
-+  ``bpf_obj_name_cpy()``; defaults to ``"bpf_defined_policy"`` if empty).
-+
-+BPF Kfuncs
-+==========
-+
-+Kfuncs for ``struct bpf_oom_ops``
-+---------------------------------
-+
-+``int bpf_oom_kill_process(struct oom_control *oc, struct task_struct *task, const char *message__str)``
-+  Sleepable kfunc (restricted via default-deny filter to ``bpf_oom_ops``)
-+  that terminates ``task`` through ``oom_kill_process()``, preserving OOM
-+  logging, memcg ``memory.events`` accounting, asynchronous OOM memory
-+  reclamation, and ``memory.oom.group`` recursive behavior.
-+
-+  Kernel-enforced constraints:
-+
-+  - Returns ``-EPERM`` for tasks exempt via ``oom_unkillable_task()`` (such
-+    as ``init`` and kernel threads).
-+  - Returns ``-EINVAL`` if ``task->signal->oom_score_adj == OOM_SCORE_ADJ_MIN``
-+    (``-1000``), or if ``oc->memcg`` is non-NULL and ``task`` is outside
-+    ``oc->memcg``'s hierarchy.
-+  - Returns ``-ESRCH`` if ``task`` has no live ``mm`` or already has
-+    ``MMF_OOM_SKIP`` set.
-+
-+Kfuncs for Proactive OOM (``BPF_PROG_TYPE_SYSCALL`` & ``tp_btf/psi_avgs_work_tp``)
-+----------------------------------------------------------------------------------
-+
-+Note: ``tp_btf/psi_avgs_work_tp`` runs in non-sleepable tracepoint
-+context; schedule a sleepable ``bpf_task_work`` or ``bpf_wq`` callback to
-+invoke sleepable OOM kfuncs from PSI handlers.
-+
-+``int bpf_out_of_memory(struct mem_cgroup *memcg__nullable, int order, u64 flags)``
-+  Acquires ``oom_lock`` (waiting interruptibly for fatal signals if
-+  ``BPF_OOM_FLAGS_WAIT_ON_OOM_LOCK`` is set, else returning ``-EBUSY`` on
-+  contention), accounts ``MEMCG_OOM`` for non-NULL ``memcg``, and runs
-+  ``out_of_memory()``, invoking any attached ``bpf_oom_ops`` policies and
-+  falling back to ``select_bad_process()`` if unhandled. Root ``memcg`` is
-+  normalized to ``NULL``; dying memcgs return ``-EINVAL``. BPF-declared
-+  OOMs do not panic the kernel if no eligible task exists, skip
-+  ``sysctl_oom_kill_allocating_task``, and omit ``dump_header()`` noise.
-+
-+``int bpf_oom_proactive_kill(struct mem_cgroup *origin__nullable, struct task_struct *task, const char *message__str, u64 flags)``
-+  Directly terminates ``task`` outside of an allocation failure without
-+  falling back to ``select_bad_process()``. Synchronizes on ``oom_lock``
-+  according to ``enum bpf_oom_flags``, applies the same ``-EPERM`` /
-+  ``-EINVAL`` / ``-ESRCH`` protections as ``bpf_oom_kill_process()``,
-+  verifies ``task`` is within ``origin__nullable`` when non-NULL (which
-+  also scopes ``memory.oom.group`` traversal and ``oom_memcg`` logging),
-+  and omits ``dump_header()`` stack/meminfo noise while retaining the
-+  single-line ``oom-kill:`` and ``Killed process`` records.
-+
-+Memory Cgroup Kfuncs
-+--------------------
-+
-+Handlers commonly pair the above with the kfuncs in ``mm/bpf_memcontrol.c``:
-+``bpf_get_root_mem_cgroup()``, ``bpf_get_mem_cgroup()``,
-+``bpf_put_mem_cgroup()``, ``bpf_mem_cgroup_usage()``,
-+``bpf_mem_cgroup_page_state()``, ``bpf_mem_cgroup_vm_events()``,
-+``bpf_mem_cgroup_memory_events()``, ``bpf_mem_cgroup_flush_stats()``, and:
-+
-+``int bpf_mem_cgroup_raise_max(struct mem_cgroup *memcg, u64 max_bytes)``
-+  Sleepable kfunc that non-destructively raises ``memcg``'s ``memory.max``
-+  limit to ``max_bytes`` (truncated to ``PAGE_SIZE`` and clamped to
-+  ``PAGE_COUNTER_MAX``, which represents unlimited/``"max"``; callers may
-+  pass ``U64_MAX``). Only strictly higher limits on live, non-root
-+  memory cgroups are accepted (returning ``-EINVAL`` otherwise) so no
-+  reclaim is triggered while holding ``oom_lock``. On cgroup v1, enforces
-+  ``memory.max <= memsw.max``.
-+
-+To check whether a task is already exiting due to OOM, read
-+``BPF_CORE_READ(task, signal, oom_mm) != NULL`` directly via CO-RE.
-diff --git a/Documentation/bpf/index.rst b/Documentation/bpf/index.rst
-index 638a00d42bc2..f226cfc41dc7 100644
---- a/Documentation/bpf/index.rst
-+++ b/Documentation/bpf/index.rst
-@@ -22,6 +22,7 @@ that goes into great technical depth about the BPF Architecture.
-    kfuncs
-    cpumasks
-    fs_kfuncs
-+   bpf_oom
-    programs
-    maps
-    bpf_prog_run
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8bb61211b7f0..039d934d0a02 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5177,6 +5177,7 @@ M:	Shakeel Butt <shakeel.butt@linux.dev>
- L:	bpf@vger.kernel.org
- L:	linux-mm@kvack.org
- S:	Maintained
-+F:	Documentation/bpf/bpf_oom.rst
- F:	include/linux/bpf_oom.h
- F:	mm/bpf_memcontrol.c
- F:	mm/bpf_oom.c
+v3: https://lore.kernel.org/all/20260127024421.494929-17-roman.gushchin@linux.dev/
+
+ tools/testing/selftests/bpf/config | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/tools/testing/selftests/bpf/config b/tools/testing/selftests/bpf/config
+index ce0db4be4d26..36651bf5533c 100644
+--- a/tools/testing/selftests/bpf/config
++++ b/tools/testing/selftests/bpf/config
+@@ -121,6 +121,7 @@ CONFIG_IP6_NF_IPTABLES=y
+ CONFIG_IP6_NF_FILTER=y
+ CONFIG_NF_NAT=y
+ CONFIG_PACKET=y
++CONFIG_PSI=y
+ CONFIG_RC_CORE=y
+ CONFIG_SAMPLES=y
+ CONFIG_SAMPLE_LIVEPATCH=m
 -- 
 2.56.1.911.g883d8bcb20-goog
 
