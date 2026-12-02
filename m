@@ -1,121 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796214341;
-	b=RQyXOsmqa/Lub5OCb4mz37tpUmlMLZH6VxWPSrkViL8Dh9rMIZBx4Iblyfe3ib9YXc9R
-	 Jc+gSr3zvcWhPjvBcMOzyndr6Jvb0Eq16NDKnwhpfhwlnG7MGs4B5wTsqKwj7z+bT5svM
-	 61wwbWlUcbPAml5gj3B+K4QgDKyUzdTL53ru8HcrGKcD4PV/77rXcmt3VCB9BWt8dOH5y
-	 K9WZ8Tm/5w0TrfzjAUy18n+M40CKQG5ImyacYGjAUemoGnzTOhvHjDwkl70spmY0PCTLx
-	 BQKanKnGgF+MzggVmu/jbeR/wONvU3SRrw354GNHe0ejywJvXvah6K9bSl+TIQACjyw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214341;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
-	b=1Tub6A0g3yI+PnCNbAMF0aDjaMTcjzQDSX6bsF7GP8ONVwC0CRtoWVnuvlrH+cDq9xlx
-	 9cAejjRzM4LvELcLahhpaxJvmhxN2ZFzLF4pGOOfZPwg0Ttjw0Eg3k2+a/H6YiYFV6LjX
-	 Mfw9ysEe2albCnCJLukqkUXTfs7NDBN7C8qOisiol785u5CVEwnjPo22Jz1HnIGNXurgC
-	 VP/NFy046mSxdlVRigv4RKzmAa4py5B91Wq4q3G06SZAB3jhPAT5BM4umGfTETTH0aVKO
-	 rxMzlDniDn6VsthAtUM3tAV4wD77yuxMWEotP18SfmaysvCIn0THmQG2rn69/dHaDTQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RJVGDmor;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Qt+2a1Rd;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.70
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796214524;
+	b=3sVTjNwnMs21Z2f0IHodQHH0VvX43g7XwfaNzDGJRD2RLEHHs75OAlpzxX+nVMYfNyRw
+	 JnOdFDSJkUkRqfkaVYc2Mrp2aRtmfA5ShKDNSqae6QUC68dQcU93wHAnNgaaiYVabEpnb
+	 ZyVPBAkJAmWOoiFmTnOCXM0/pC2J4wJtbeOuYpdH9VLl0+nOkN+/ygDDDU5TWfZ72tbCD
+	 wHbE8hRx8fT/Ku3A6Fds7oX4Mw0KYkuiy0t7tlLpVJrz/rYKB7kEzfGc4YR+fpRWnQW2k
+	 co9ZCp0ZRCX8j4qNZUmexrKgk5ZM05LSHc0I2Klv/M9ZPGFtH+aCYQfiImDomvbrusg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214524;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:X-Developer-Key:
+	 X-Developer-Signature:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=RmZuP90eSSKXkhhtlYLFuDbxxqwkLEZK8ROjOvC0kCY=;
+	b=LBLCpgc4owp+LHR0GEMrU2HtdVm833/02Hh0qKKzxElYNpbPExiF7Ioww5NXYa5L50t2
+	 qe0vP+I+l1UM/CSA1wXmv8XvTjxPH/H2JJ+pEEBPKiHpO+3nkBt8pmxO+5UdXjcRKwuJb
+	 8K9m4ZDzE+mQUUquWM/XhJ9aossopBZZAcCmXteww81dQIhTmJfMZeXudtqSLdjk6pLJx
+	 Y+iOWjC//mRmP/VrdjICY+sMN/dov+7jJ35VWSZNw85TrLGjo/ertX/At3yVCXxqPrLHv
+	 xGdb1J2/+ou1oimq4p2FrWD5VIWGj3LghwPbVU28ESIKrdYrQpbIxc0bHRb7vUO+Gog==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ardb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UlBgwrOM;
+	arc=none smtp.remote-ip=209.85.128.70
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com [209.85.128.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D69606A32E
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:25:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D69606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DA26606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:28:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DA26606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ardb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=RJVGDmor;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Qt+2a1Rd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796214339;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
-	b=RJVGDmorOZSIxiPDvChD4olMlZkHcS4gYgO6sLyHZfbLXal6UxR4rlGTMFngdh5oLKyWOv
-	Q/3LUE7f4XoItJmbAemHvhwF7loVQd19yxuQFKY+c+RZApwEPpQkEbQhA1QQIdIMeA5po7
-	UvaQZCheC92G/OXaoubr8y9StDtac6o=
-Received: from mail-ej1-f71.google.com (mail-ej1-f71.google.com
- [209.85.218.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-35-KI8603IiMD-F8AqCz4yfpw-1; Wed, 2 Dec 2026 12:25:38 +0000
-X-MC-Unique: KI8603IiMD-F8AqCz4yfpw-1
-X-Mimecast-MFC-AGG-ID: KI8603IiMD-F8AqCz4yfpw_1796214337
-Received: by mail-ej1-f71.google.com with SMTP id a640c23a62f3a-c50b0de2139so898738066b.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:25:37 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796214337; cv=none;
-        d=google.com; s=arc-20260327;
-        b=spLr/uvrycqm/OsCsqfwd342PheWiDt4ciduqynAPH/smcQG0y2O2O9phAQX2OgQMT
-         RkTJgjaZIwBEtf0my5KjVcQk2daABeiMg6hMOKGjp4M78gvoUUzaPfr3L1pnd1z2glfh
-         L9OPuDAf4WqHuxcvyUsqUHCrlgz6ULrDqqZgUZLVRROBBYjyIHiWZemW375bDxbPXrcW
-         q+72xIbpap/FkHsZQyxK9LXZanWlF7Lc7O5ukJN+KPt/1vSA9bgSGgQWEd1wRbne7T6b
-         rebgii7LLMwMF57jsFOBh4+FSqdIuaVZTgWuAGAiXs9PR4aSUEMBwQHIXO37lV851Ofb
-         XYhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
-        fh=jGYyBo+n14UbOnL8xkQ2h9Q6VLWO1+QHxul2I32rsvk=;
-        b=RunasWE7ru25vI442RPCFKAkiLACkXWTViHb9gjkBudhf76cKENj1h7ADiPKk7YDj3
-         a5K5CEX9c1ypqmBnnObAYFRoqIN+1dkQtAelNIRuwmAxIDtWVdGUjF56mVuVC1zt6gwX
-         cSzEc55F0yVfWABRh12S1fdIdreGH4hlCQxAxyUqKmi/ciuqR1dzoE0FL5Vpdtd+AnYH
-         drUch8rHh3wPowgRRWJPgIr43JXdQtk5gWUxyAAdag2+5R9QN0hTN9SBGAe439Esz0zH
-         xb7iuIbAv/RWNx7Fl7ZOTGKu43iG8Q9dvpHnwX1GMWyfM2C6bI6PuE8TkDTJaVy5ZphQ
-         43Kg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UlBgwrOM
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4ad3d35e899so105081895e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:28:44 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1796214337; x=1796819137; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
-        b=Qt+2a1Rd7iqj1T++bYbmzCZmhu5BO3VVrNN4kqGQInZpAuvZtGHSzOC9XpGaQSLazD
-         yD7NNtLkShKTf1z3Kpsm6tY3lrVNIHRU4L5vue1NsBblQiASpggWPvFS8OtXDNLCX6zv
-         eR3DYgr6wMyB/H2x2XChQe6f4Clmtac8YHtlDTcozbb8s8YmMVdXTdbVROpkRHaoz+7s
-         i89uyikHAYu0knSfU1h83T2G8p6LkqVfc8kkGvfe935fLhg/WcGfS+7w5/cwiZxuUwGH
-         OWE0eYSYlcyD4ce6a1g8COb6E2wS7RQ7pKXlJcz9+5xoPg7CIQq2MOOK777vktJaRXuI
-         6wEA==
+        d=google.com; s=20260707; t=1796214523; x=1796819323; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=RmZuP90eSSKXkhhtlYLFuDbxxqwkLEZK8ROjOvC0kCY=;
+        b=UlBgwrOM+EPUexcAzL9G2X5SYmnV6oGbjqd76ySRcVNBKIpuUZLRqF5fYiGRvet9SD
+         zKkelRvwaRZVk3HZH+3r9O8XtYWIbIyb4hk0TUubvHFS5sq8XA5wX3mfH2ZmsOjcX6cW
+         vOEc2X18UQERKSgyPPIRuRLBeB9cIy6Tj3z6yM/8C1rkVQg4Cahz/ydrLvnGvwVshMRD
+         Tobc1sq7xOALFuIz2N+4KjzwnY1wfJg1VBEbQojqBJVuUvSnX9iVh4qPqglVsuBP4U5+
+         C6XZsNo/DVBZJOIQakP+9rF7GS9mTPlGQ1zBO+iQbktOW2W/JffVicW4Q5+wAocEUf8h
+         E9nw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214337; x=1796819137;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1796214523; x=1796819323;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Xlq+VLYf1Gx567wGOI2Hob2jF667GWQM+KLB9+voZEk=;
-        b=kLkzy82noibl2AfeeOp+hQ2/iyY7892cqKLdsADXlEEtVJsh65WhSonNALZfryB3fh
-         Ey1ome/XRgkiPoiLN/UAK4uaZMnbI9IkqaiBTo2g6dFYW1KI878WOYx4zPVOj7EBFUNu
-         xZZBOV/43IvXJ5mNDzdm/7ZEAF+TZToMM+2Z7LFQKefZXx+f3gXyxQIt/tbKJ3VSqPGN
-         1C7H7aMcYEc+A6jNN4an4xNelYIVLvM/qbGaZowKpY8Wm0uPs8yb7vg5ERYuTx1bIBae
-         C7w+hqwBmoNICMU8SLtXBF8B0jaSVWke5gN1MuKaA/vOXt8wOJFEGjfEY5WqUdryfG/M
-         sEOQ==
-X-Forwarded-Encrypted: i=1; AL+hErGclRs7SRBGnM+4vTqg7Jhve6pwJN7RexZOI9gU+0Y8Db+ypbzuhH/dUVro0t720WrebpMmsJSK4BDdKdk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9pzNTgjg1AfCFkhFRtqWrgNxwUec0SDnjmo+ZqIjkoUlRwe9wG
-	W30KDNfG9D1UMad3TTP59/J+Dgj32xTLu4o1Ng6G9SO/jsxhKMHKYs5qIdj6XU5y+qkRXAVIU41
-	LOPQCjhMNbdJ4yBZW6I/1y8Sj2SNXV0Jsl15ZSqQZnx2nL8+WNhoqpqxJgWQvrMJgQACpzeGq2s
-	k/QAB9B8yojp/jezhZylnkr3RThsQYKqcETyJOyWVkJhIoxU0u
-X-Gm-Gg: AZFdTZcVhFJkl3ay34pIZpv3BjiQEAOlKPj959vmgAR/N1WoEl3FUmn0fkC3ZjyQuex
-	dOvN/Tb3+gT3zTu9wmzX5vBvdW1AKC1k/r8w+rH9FaLlkDHCgWSOS0JusI3ebnOlxrInkvKJPuv
-	0fYPMk8ptTGVkeKYsk+1CK1VNLbrrtWZwtH3GxiqvxTfaIAln1HitRuqxNczB7xg6fvDJYejCmo
-	wOxK8NYsDxJ5Vmd
-X-Received: by 2002:a17:906:d0cc:b0:c50:48b8:22bf with SMTP id a640c23a62f3a-c513aad45e3mr2499887866b.36.1796214336757;
-        Wed, 02 Dec 2026 04:25:36 -0800 (PST)
-X-Received: by 2002:a17:906:d0cc:b0:c50:48b8:22bf with SMTP id
- a640c23a62f3a-c513aad45e3mr2499884266b.36.1796214336262; Wed, 02 Dec 2026
- 04:25:36 -0800 (PST)
+        bh=RmZuP90eSSKXkhhtlYLFuDbxxqwkLEZK8ROjOvC0kCY=;
+        b=H1Q9fcaofXd8vbhLXzS1ZPWz3pBJvV76iqZ7y6+Fq3m9AOjj6/IkRA0++Afr4V3Xer
+         mquUmzCcBK5S+ydEyp/MoxwkOFgOpzr2Y7HhDtCSQsC0J+z7BxiY32tm9CumNFKiPcVU
+         TVgvTEGKlqnAgG1bWslrmbASvESVjhWG2wjhalngc3pu5RNOSXBDY0dpesZzLwXi6yH0
+         7tkwyypjcHvF6cYNa/VTAydeifAt2dToM4/l9xiNR4UlBpYwpv7VBg/7aW28nfMKzePt
+         zuUYXjQr3xSd4ypvgg7YtLInE41mGI5z08bXW0oCzEAxrmwoyi4Q0MrpDK0acOZbDu4F
+         Zyzg==
+X-Gm-Message-State: APuU4Z8jEHqA/NDf/xPWGjux5UD4dt15Cy6Mh6b0tErZQewgCTLSRhti
+	+lZEACyrDquMW4F0PySSXt/CQKk8LoDBBKS5crxbw4VA+IOzL02g2kTzRWYPosNb14rL3jxvgg=
+	=
+X-Received: from wrrx12.prod.google.com ([2002:a5d:444c:0:b0:4a6:3bea:7832])
+ (user=ardb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:600c:a0b:b0:4b7:6a8b:9df2
+ with SMTP id 5b1f17b1804b1-4bb8882432bmr786757155e9.25.1796214522438; Wed, 02
+ Dec 2026 04:28:42 -0800 (PST)
+Date: Wed,  2 Dec 2026 13:28:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,76 +75,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <axAE9uEUKpfsus8Q@sirena.org.uk>
-In-Reply-To: <axAE9uEUKpfsus8Q@sirena.org.uk>
-From: Brian Masney <bmasney@redhat.com>
-Date: Wed, 2 Dec 2026 07:25:24 -0500
-X-Gm-Features: Aa3M54qKKuuXb1eW4XXzoz4zSNE_96Wy9FOqBKhRbCHMdY7dzTVRUpbeg6RNSwo
-Message-ID: <CABx5tqJ=AOigmM1FXW1yn7mQVV0g2QpyQV+4z2EXDrzP4RE6Tw@mail.gmail.com>
-Subject: Re: Missing signoff in the clk tree
-To: Mark Brown <broonie@kernel.org>
-Cc: Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, linux-kernel@vger.kernel.org, 
-	linux-next@vger.kernel.org, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Mime-Version: 1.0
+X-Developer-Key: i=ardb@kernel.org; a=openpgp; fpr=F43D03328115A198C90016883D200E9CA6329909
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1081; i=ardb@kernel.org;
+ h=from:subject; bh=OMuQOo5ZP9F4M3raSmoshx0Guko5V31qHry+T5c9Yh8=;
+ b=owGbwMvMwCVmkMcZplerG8N4Wi2JIVuA70LEgzVplmxOh8Ulg428Fm+5eT4522b2ji0vWgv/R
+ fS5zX7bUcrCIMbFICumyCIw+++7nacnStU6z5KFmcPKBDKEgYtTACaicpiR4UfP5YUvN/+I+1dx
+ v7dN7/qXwrwu5T7WjetP+h3xyO6tMWZkuK2nN/ei4P7Wm8c27Z4opO66sopl+vTDl4V2iN/XC5T Yxg8A
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261202122759.1436053-4-ardb+git@google.com>
+Subject: [PATCH 0/2] x86: Fix bloated SafeRET fixup alternatives
+From: Ard Biesheuvel <ardb+git@google.com>
+To: x86@kernel.org
+Cc: linux-kernel@vger.kernel.org, Ard Biesheuvel <ardb@kernel.org>, 
+	Borislav Petkov <bp@alien8.de>, Tom Lendacky <thomas.lendacky@amd.com>, 
+	Thomas Gleixner <tglx@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+	Josh Poimboeuf <jpoimboe@kernel.org>, Pawan Gupta <pawan.kumar.gupta@linux.intel.com>, 
+	Atish Patra <atishp@meta.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-+ Angelo
+From: Ard Biesheuvel <ardb@kernel.org>
 
-On Wed, Dec 2, 2026 at 6:46=E2=80=AFAM Mark Brown <broonie@kernel.org> wrot=
-e:
->
-> Commits
->
->   6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_clk_clean=
-up_pllfhs")
->   a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into mtk_clk_re=
-gister_pllfhs")
->   2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using set/clr re=
-gs")
->   4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock ops to mtk=
-_pllfh_data")
->   7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set/clr regs=
-")
->   b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization delay definit=
-ion")
->   efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off sequence=
-s")
->   696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register offsets")
->   e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related symbol na=
-mes")
->   294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 system/base cl=
-ocks and resets")
->   dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 dt-binding=
-s into MT8186")
->   833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 dt-binding=
-s into MT8186")
->   09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 dt-binding=
-s into MT8186")
->   3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 compatible=
-s")
->   cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cells' requi=
-red for MT8195")
->   1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cells' requi=
-red for MT8192")
->   51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cells' requi=
-red for MT8186")
->   24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top clock IDs")
->   8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP clock IDs")
->   afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen IDs")
->   3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID")
->   dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
->   8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
->   336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask width")
->   351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask width")
->
-> are missing a Signed-off-by from their committers
+The SafeRET fixup helpers are expanded into the entry code using
+alternatives patching, even though most of the code can happily be
+placed out of line. The remaining logic can be expressed more
+succinctly, resulting in less code bloat in the entry code itself.
 
-Hi Angelo,
+This reduces the size of the alternative from 67 to 25 bytes (or 49 to
+22 bytes for the NMI variety)
 
-Can you take care of fixing these and send an updated pull? I have a
-clk-mediatek topic branch with just that pull from you and I can
-easily rebase it.
+I spotted this while working on RIP-relative codegen for vmlinux.
 
-Brian
+Cc: Borislav Petkov <bp@alien8.de>
+Cc: Tom Lendacky <thomas.lendacky@amd.com>
+Cc: Thomas Gleixner <tglx@kernel.org>
+Cc: Peter Zijlstra <peterz@infradead.org>
+Cc: Josh Poimboeuf <jpoimboe@kernel.org>
+Cc: Pawan Gupta <pawan.kumar.gupta@linux.intel.com>
+Cc: Atish Patra <atishp@meta.com>
+
+Ard Biesheuvel (2):
+  x86/entry: Move __FIXUP_INTR_SAFERET fixup out of line
+  x86/entry: Implement the SafeRET fixup check more compactly
+
+ arch/x86/entry/entry_64.S            |  6 +--
+ arch/x86/include/asm/nospec-branch.h | 53 +++++++++++---------
+ 2 files changed, 33 insertions(+), 26 deletions(-)
+
+-- 
+2.56.1.915.g69d5ec7298-goog
+
