@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236920;
-	b=AfkuAqDL79z9fxpzBIuXNWFm9UZLGAMZnq+nnSEoEzrAvmAPqMIVmwtDX4O1XeVPGRv5
-	 7Svp+5VkTvzTawW2tRHBCY+FP5HNvY4eubpAM1MTronugvwaHaFPRHGBW5j6YLK3l5A6i
-	 hzvWLfg349qHQNoRiOVsjpiojx6izKmu3eP5ZH7RulYdyK643E4GllIObddREZ4XoxAzd
-	 ojve2gexzfbWDCWUs/wIc1D+d8PEwCBdSz9LwY+WuTZ9zAve5QR7F1ppdJsCyAX1vCzgt
-	 11eMd+V1JnXYODNyPbiyxJhRqnRWFbkszi/kKcC+QKfnUgZboStjTFfgAQbPMiWGg8w==
+	t=1796236923;
+	b=HwEQ/jbd1iZcBC05ZCpWQNT5iPR8EhvtLeHV/c2qHob3DSHQhTNxDxElJ5MNHfx6M71o
+	 rgJUAqGpkSfkdtGk/pM9hwMFcXSfX2lBsW1qGf9lFF1gCK7O9vQc6olZ3jNsnlUmhen0J
+	 u9ZO/OWsyzm+bJJWhPQ9rcOaRdjqHwGxQDkk5R/UOMz5FKsCTTnnYmZrqu8z6F0Yd/usa
+	 /IllIa82Uvj3Qkl6k7j0+RybfwT9zShGXzkXjJ2P9Nej86HOXli7/18f+1CC4GMxWGuvm
+	 ZQPdY66BDBUePLpIDOZHGQ4iJn9qqlXIqSb28EiZSHibs2ivHk+KqOGycMBMH1ABRew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236920;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236923;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=LgZ2GGkQZ2wNVdRINaViFtRCyAHp2atMciaaIQgVqHE=;
-	b=1kQn4qc4R0DL6wa1SJeoxCfuw4CULnIcA7Jxq4V4YV703jv4K/mlEQzVKfY+k31heIjS
-	 bhrlM/1WgorIow5qKlDTejXO+Xdg5VDkiH0dYWxGKdYyaAvbAOwfcEbyChQgYpAS2ZoyW
-	 QyCg72mmSQwqsKglOxflhTGCnJekNUEwkuLEIuZR6pwTPWX5cvOG2W5NkUvc3wGT0NZGY
-	 zVi9y8x5cuN3QCQxrVjORKq5b0CIuqlYwIAXvWs0lV9plWvoHqxMDzNvMv6pSNXt+P3JI
-	 P0YRnpsaVtsnxhPVG85VnokTxK8qSPqFCTLGl6FbuegXzzSe8FTe6uiXzoZ998YwZgw==
+	bh=fdDxpxa1EJOWl3RpOCJS8Dw36Fo+PISC1/5seSOX93Q=;
+	b=emKR05EUOB9Fnf3tMqzix82Kla8oYyHfaXJzm28CbhSbVm2fHdKsEkVLImrnrweHiU/i
+	 JZPx4aNG8bzMx86DP2eOYj5zNhQh+z0y6bYUgCAPff0xGPob83/a27FT92Xi1gCG+WRLj
+	 AhCmk8ykmuthfjtwn0liaS1kAyeb5KAGGEDxu1HYrEMskCC6VijDNKeiqoU9wL0K1wxNP
+	 z5qYsM+zIpSdFcvaWMc168JkBOSmLagfo0MNT6UylKiMcPzteMzbOCMupcAo9dCoY/sWy
+	 lI1YPxhQqAaWg3Y9UI86ZM8CZsq5l+j4xMKqPfl2Q1uDZ254kstGdDhz66P5qtWYNvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KH5JVI96;
-	arc=none smtp.remote-ip=74.125.82.199
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aMkQ4bhh;
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39F8860A262D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:41:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39F8860A262D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27852606A696
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:41:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27852606A696
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KH5JVI96
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so11587423eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:41:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aMkQ4bhh
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71ade13044aso13624983eaf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:41:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796236909; x=1796841709; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796236918; x=1796841718; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=LgZ2GGkQZ2wNVdRINaViFtRCyAHp2atMciaaIQgVqHE=;
-        b=KH5JVI96qfqusERqpzuS1UhGLorhBFg0IeFufVdJJX3SMlMFfQg/9YQIbRGyjCELHQ
-         ONI39EG6T2hhbx3icej73LJ8mtnK0scLiM664RK31DkqGTo0EMeLJ1fOeDcvOsqz7oIc
-         vH5mNm+kX/QiKE47iXMr4o8eckfXZYetOxvrUBxi2xnfHm+6nAClBxGgguF7Ibzdn8XF
-         NDUQGjkZ8Fo+fN+CAG6i0tURvw/mX2yRfvV/rUXt5Fr9mta2EBIrO66fGjrt+szycIrb
-         JD1XMGWQS8hc5KL/6ezWvgsWjniMCdcpzxoo3zaAZ4ohKHfECCoc4IX34t03AfpNRrQo
-         eE1w==
+        bh=fdDxpxa1EJOWl3RpOCJS8Dw36Fo+PISC1/5seSOX93Q=;
+        b=aMkQ4bhhXOl7bq/pm0kTuwoPTARx6gSJAHzewGNLKoQabMswnQjI2BATeaL2w+/1kB
+         jA8JeoRV9FmtZV+Qw66Yr56YABjSiNyUIl6kg5KWynhYL4sdBFARnTadhWusC6Juo6L8
+         gwijwDMiySkz/o0ns0ZcwWYL7dcPhFg8/dmGkvTTUJkeLFdB9RFaIz+WgIdoP/9MQJYg
+         mSuBLangFrvYmQVdg7PdY7Im+o0gtFDwRTKXY0ygp6yfmqwnsl6GFpbgRICxpYlGr1t3
+         TJo8bJB1T+/dDD0oA5W4toI3hoE2NQXsfrfJ+HrQ7SEowW8+Jwi2SeBg3Z2NIkEIKScm
+         LGbQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236909; x=1796841709;
+        d=1e100.net; s=20260707; t=1796236918; x=1796841718;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=LgZ2GGkQZ2wNVdRINaViFtRCyAHp2atMciaaIQgVqHE=;
-        b=JJ6XbEzKja5sMIonW/J5wDfLayny3OzhQASpXZddS4rmlVIrwZh5dQr8fneqBbOwoh
-         PvIon6AoxFf6XRq8UhUIGj5E8FzMoAcAyW0hlw4cHuLXUUZ67c2gIP8uaCp+9IWMSM3e
-         0vqjqAlRelmxFwxQTuNKCE6w1+9MLgt3ck7mONnhEyKYKxILuUI12uns9bcqdgTVEThw
-         dfAc8fwNAiuEmtff4lGmPt5L3/IZTPmfcpj4vYd1js8fVdKYPAbo5fCaIIpi+X3pf5wT
-         W4MUYrP299t2AwhFD4IYMfI55i6mbcE7EqnBPgBxttZKHNb5IozrMPiJmRnlESYkWv2H
-         N2jA==
-X-Forwarded-Encrypted: i=1; AL+hErE8FuY6hh/7YgYCIXwqaRM+CtJQwLcFnhrwi8xOEeSUMUS7BArhlxcSaugtQ0/TkVBDpPBhBHajJKD1Ns4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CAEngI8K9It38Gxigfiz4C5gYnFdBiDaAC6Ow86ABTKV6KAkd
-	yapyW+IkA/aDTjnP/0GfI1FeNIYep73bTW9aIuDEZMAstqK0aNRwzsndxcYw/JdLjJW9QFCR3T7
-	I3wPTqVrGOw==
-X-Received: from dycnc2.prod.google.com ([2002:a05:7301:b82:b0:369:f864:c5e])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7023:b18:b0:168:3243:c937
- with SMTP id a92af1059eb24-1b5568bcb9amr49424081c88.16.1796236909079; Wed, 02
- Dec 2026 10:41:49 -0800 (PST)
-Date: Wed,  2 Dec 2026 10:40:33 -0800
+        bh=fdDxpxa1EJOWl3RpOCJS8Dw36Fo+PISC1/5seSOX93Q=;
+        b=gfy7Nc5NBkCbyUZyQxn7NjL4eM+RJsiQ+YtNe/Kmh+PqGBoMB6VQHkobpWFE9mS5cO
+         m35oQX80zRpZXirZKlEF51iso7H55zXEpzPwbKpgumPdD58fRQBjVzEXshp3SVXjBSFP
+         s1aWEe/aycN0W51iOwHfS+nucgf06GT4aUQMgY8CUbnN8Q/gzrG7hFrkyLikM6XWFmZo
+         PmMvNLIox6QX956ejqMkWXOQYnDNSioKHWaisjjts5Ni6PSfxTX+VP04I4k/NoVUR5WH
+         UbzgXU5g2+czFCj7j9RuqLk1uv2lZ7hmXI4c6+rtkgPG6KS553UyFj3vD7EXwPCG4fec
+         m3YA==
+X-Forwarded-Encrypted: i=1; AL+hErHHwBKTWZ6LSKL32IEkUVgv13NwTpp0bZYbtvX0LwKgRqsYwenhQIEshRbFjBXTXoKw9VlHBaBB18FNIsM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/A+4Sr4uMTaWtJeb+OCsXHpmPQFxeaCeelzV0Mxj9JKdy6blQY
+	NfM8lD5MbStfLlle3yxDWxC3jP2GK21NeGV58YFY3aGjzxiqcPQJAfg9Z8HfIvkJOUJ4g/jqnMK
+	UnQa/IletoQ==
+X-Received: from oojq12.prod.google.com ([2002:a4a:ec4c:0:b0:6dd:630d:50e5])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:f02f:b0:71b:4a42:68bc
+ with SMTP id 006d021491bc7-71b4a427020mr33133451eaf.70.1796236917832; Wed, 02
+ Dec 2026 10:41:57 -0800 (PST)
+Date: Wed,  2 Dec 2026 10:40:37 -0800
 In-Reply-To: <cover.1796231664.git.irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,8 +82,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796231664.git.irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <3a6590bc7827058251adfed044e242ea12d89ebc.1796231665.git.irogers@google.com>
-Subject: [PATCH v2 28/36] perf vendor events intel: Update pantherlake events
+Message-ID: <562e362c08a911f81a3b79eaabdd5c3e20cfb9d5.1796231665.git.irogers@google.com>
+Subject: [PATCH v2 32/36] perf vendor events intel: Update sierraforest events
+ and metrics
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -97,211 +98,529 @@ Cc: Dapeng Mi <dapeng1.mi@linux.intel.com>, Zide Chen <zide.chen@intel.com>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-Re-generate pantherlake events with create_perf_json.py:
+Re-generate sierraforest events and metrics with create_perf_json.py:
 
+- Fix uncore MDF unit name to "MDF_SBO" matching gnr_uncore_mdf_sbo.
 - Drop bogus Available PDIST counters text from non-precise events.
-- Fix counter count initialization in counter.json.
+- Drop zero-valued PortMask/FCMask fields from uncore events.
+- Align cstate metrics with intel/cstate.c and add C6_Module_Residency.
+- Use aggr_nr() in uncore frequency/occupancy metric expressions.
 
+Fixes: 9626368d429a ("perf vendor events intel: Update sierraforst events t=
+o v1.01")
+Fixes: 86f5536004a6 ("perf vendor events: Update Sierraforest events/metric=
+s")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/pmu-events/arch/x86/pantherlake/cache.json  | 10 ----------
- .../perf/pmu-events/arch/x86/pantherlake/counter.json  |  2 +-
- tools/perf/pmu-events/arch/x86/pantherlake/memory.json |  6 ------
- tools/perf/pmu-events/arch/x86/pantherlake/other.json  |  1 -
- 4 files changed, 1 insertion(+), 18 deletions(-)
+ .../arch/x86/sierraforest/cache.json          |  5 ---
+ .../arch/x86/sierraforest/memory.json         |  4 --
+ .../arch/x86/sierraforest/other.json          |  1 -
+ .../arch/x86/sierraforest/srf-metrics.json    | 41 +++++--------------
+ .../arch/x86/sierraforest/uncore-cache.json   |  4 --
+ .../arch/x86/sierraforest/uncore-cxl.json     |  1 -
+ .../x86/sierraforest/uncore-interconnect.json |  2 +-
+ .../arch/x86/sierraforest/uncore-io.json      | 26 ------------
+ 8 files changed, 11 insertions(+), 73 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/x86/pantherlake/cache.json b/tools/=
-perf/pmu-events/arch/x86/pantherlake/cache.json
-index 48bcd2f8ea15..94606f00f4fe 100644
---- a/tools/perf/pmu-events/arch/x86/pantherlake/cache.json
-+++ b/tools/perf/pmu-events/arch/x86/pantherlake/cache.json
-@@ -1366,7 +1366,6 @@
-         "EventName": "OCR.COREWB_M.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x7E001E00008",
--        "PublicDescription": "Counts writebacks of modified cachelines tha=
-t were supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -1378,7 +1377,6 @@
-         "EventName": "OCR.COREWB_NONM.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x7E001E01000",
--        "PublicDescription": "Counts writebacks of non-modified cachelines=
- that were supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -1390,7 +1388,6 @@
+diff --git a/tools/perf/pmu-events/arch/x86/sierraforest/cache.json b/tools=
+/perf/pmu-events/arch/x86/sierraforest/cache.json
+index 71acb49b2ab9..1fd727068a99 100644
+--- a/tools/perf/pmu-events/arch/x86/sierraforest/cache.json
++++ b/tools/perf/pmu-events/arch/x86/sierraforest/cache.json
+@@ -563,7 +563,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10001",
 -        "PublicDescription": "Counts demand data reads that have any type =
 of response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_atom"
-@@ -1402,7 +1399,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10001",
--        "PublicDescription": "Counts demand data reads that have any type =
-of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -1414,7 +1410,6 @@
+         "UMask": "0x1"
+     },
+@@ -574,7 +573,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x40001E00001",
+         "MSRValue": "0x10003C0001",
 -        "PublicDescription": "Counts demand data reads that were supplied =
-by the L3 cache where a snoop hit in another cores caches, data forwarding =
-is required as the data is modified. Available PDIST counters: 0",
+by the L3 cache where a snoop was sent, the snoop hit, and modified data wa=
+s forwarded. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -1426,7 +1421,6 @@
+         "UMask": "0x1"
+     },
+@@ -585,7 +583,6 @@
          "EventName": "OCR.DEMAND_DATA_RD.L3_HIT.SNOOP_HIT_WITH_FWD",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x20001E00001",
+         "MSRValue": "0x8003C0001",
 -        "PublicDescription": "Counts demand data reads that were supplied =
-by the L3 cache where a snoop hit in another cores caches which forwarded t=
-he unmodified data to the requesting core. Available PDIST counters: 0",
+by the L3 cache where a snoop was sent, the snoop hit, and non-modified dat=
+a was forwarded. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -1438,7 +1432,6 @@
+         "UMask": "0x1"
+     },
+@@ -596,7 +593,6 @@
          "EventName": "OCR.DEMAND_RFO.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10002",
--        "PublicDescription": "Counts demand read for ownership (RFO) reque=
-sts and software prefetches for exclusive ownership (PREFETCHW) that have a=
-ny type of response. Available PDIST counters: 0",
+-        "PublicDescription": "Counts demand reads for ownership (RFO) and =
+software prefetches for exclusive ownership (PREFETCHW) that have any type =
+of response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_atom"
-@@ -1450,7 +1443,6 @@
-         "EventName": "OCR.DEMAND_RFO.ANY_RESPONSE",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x10002",
--        "PublicDescription": "Counts demand read for ownership (RFO) reque=
-sts and software prefetches for exclusive ownership (PREFETCHW) that have a=
-ny type of response. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -1462,7 +1454,6 @@
+         "UMask": "0x1"
+     },
+@@ -607,7 +603,6 @@
          "EventName": "OCR.DEMAND_RFO.L3_HIT.SNOOP_HITM",
          "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x40001E00002",
--        "PublicDescription": "Counts demand read for ownership (RFO) reque=
-sts and software prefetches for exclusive ownership (PREFETCHW) that were s=
-upplied by the L3 cache where a snoop hit in another cores caches, data for=
-warding is required as the data is modified. Available PDIST counters: 0",
+         "MSRValue": "0x10003C0002",
+-        "PublicDescription": "Counts demand reads for ownership (RFO) and =
+software prefetches for exclusive ownership (PREFETCHW) that were supplied =
+by the L3 cache where a snoop was sent, the snoop hit, and modified data wa=
+s forwarded. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -1474,7 +1465,6 @@
-         "EventName": "OCR.READS_TO_CORE.L3_HIT",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x7E001E04477",
--        "PublicDescription": "Counts all data read, code read, RFO and ITO=
-M requests including demands and prefetches to the core caches (L1 or L2) t=
-hat were supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-diff --git a/tools/perf/pmu-events/arch/x86/pantherlake/counter.json b/tool=
-s/perf/pmu-events/arch/x86/pantherlake/counter.json
-index 9794b435f650..8cc4f9dbc4da 100644
---- a/tools/perf/pmu-events/arch/x86/pantherlake/counter.json
-+++ b/tools/perf/pmu-events/arch/x86/pantherlake/counter.json
-@@ -16,7 +16,7 @@
+         "UMask": "0x1"
      },
-     {
-         "Unit": "SANTA",
--        "CountersNumFixed": 1,
-+        "CountersNumFixed": "1",
-         "CountersNumGeneric": "0"
+diff --git a/tools/perf/pmu-events/arch/x86/sierraforest/memory.json b/tool=
+s/perf/pmu-events/arch/x86/sierraforest/memory.json
+index 01e07f90e76b..c0a6d76907e3 100644
+--- a/tools/perf/pmu-events/arch/x86/sierraforest/memory.json
++++ b/tools/perf/pmu-events/arch/x86/sierraforest/memory.json
+@@ -136,7 +136,6 @@
+         "EventName": "OCR.DEMAND_DATA_RD.L3_MISS",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x3FBFC00001",
+-        "PublicDescription": "Counts demand data reads that were not suppl=
+ied by the L3 cache. Available PDIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -147,7 +146,6 @@
+         "EventName": "OCR.DEMAND_DATA_RD.LOCAL_DRAM",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x184000001",
+-        "PublicDescription": "Counts demand data reads that were supplied =
+by DRAM attached to this socket. Available PDIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -158,7 +156,6 @@
+         "EventName": "OCR.DEMAND_DATA_RD.REMOTE_DRAM",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x730000001",
+-        "PublicDescription": "Counts demand data reads that were supplied =
+by DRAM attached to another socket. Available PDIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     },
+@@ -169,7 +166,6 @@
+         "EventName": "OCR.DEMAND_RFO.L3_MISS",
+         "MSRIndex": "0x1a6,0x1a7",
+         "MSRValue": "0x3FBFC00002",
+-        "PublicDescription": "Counts demand reads for ownership (RFO) and =
+software prefetches for exclusive ownership (PREFETCHW) that were not suppl=
+ied by the L3 cache. Available PDIST counters: 0",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1"
      }
- ]
-\ No newline at end of file
-diff --git a/tools/perf/pmu-events/arch/x86/pantherlake/memory.json b/tools=
-/perf/pmu-events/arch/x86/pantherlake/memory.json
-index ac0446359de3..7bacac5190b9 100644
---- a/tools/perf/pmu-events/arch/x86/pantherlake/memory.json
-+++ b/tools/perf/pmu-events/arch/x86/pantherlake/memory.json
-@@ -260,7 +260,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x7BC000001",
--        "PublicDescription": "Counts demand data reads that were supplied =
-by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_atom"
-@@ -272,7 +271,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.DRAM",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x1E780000001",
--        "PublicDescription": "Counts demand data reads that were supplied =
-by DRAM. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -284,7 +282,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x13FBFC00001",
--        "PublicDescription": "Counts demand data reads that were not suppl=
-ied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_atom"
-@@ -296,7 +293,6 @@
-         "EventName": "OCR.DEMAND_DATA_RD.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x9E7FA000001",
--        "PublicDescription": "Counts demand data reads that were not suppl=
-ied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -308,7 +304,6 @@
-         "EventName": "OCR.DEMAND_RFO.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x13FBFC00002",
--        "PublicDescription": "Counts demand read for ownership (RFO) reque=
-sts and software prefetches for exclusive ownership (PREFETCHW) that were n=
-ot supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_atom"
-@@ -320,7 +315,6 @@
-         "EventName": "OCR.DEMAND_RFO.L3_MISS",
-         "MSRIndex": "0x1a6,0x1a7",
-         "MSRValue": "0x9E7FA000002",
--        "PublicDescription": "Counts demand read for ownership (RFO) reque=
-sts and software prefetches for exclusive ownership (PREFETCHW) that were n=
-ot supplied by the L3 cache. Available PDIST counters: 0",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-diff --git a/tools/perf/pmu-events/arch/x86/pantherlake/other.json b/tools/=
-perf/pmu-events/arch/x86/pantherlake/other.json
-index 840486ef592e..e0230408b146 100644
---- a/tools/perf/pmu-events/arch/x86/pantherlake/other.json
-+++ b/tools/perf/pmu-events/arch/x86/pantherlake/other.json
-@@ -45,7 +45,6 @@
+diff --git a/tools/perf/pmu-events/arch/x86/sierraforest/other.json b/tools=
+/perf/pmu-events/arch/x86/sierraforest/other.json
+index ea34103a8292..daa16030d493 100644
+--- a/tools/perf/pmu-events/arch/x86/sierraforest/other.json
++++ b/tools/perf/pmu-events/arch/x86/sierraforest/other.json
+@@ -15,7 +15,6 @@
          "EventName": "OCR.STREAMING_WR.ANY_RESPONSE",
          "MSRIndex": "0x1a6,0x1a7",
          "MSRValue": "0x10800",
 -        "PublicDescription": "Counts streaming stores that have any type o=
 f response. Available PDIST counters: 0",
          "SampleAfterValue": "100003",
+         "UMask": "0x1"
+     }
+diff --git a/tools/perf/pmu-events/arch/x86/sierraforest/srf-metrics.json b=
+/tools/perf/pmu-events/arch/x86/sierraforest/srf-metrics.json
+index a3d8c136334e..0e9f21d40da1 100644
+--- a/tools/perf/pmu-events/arch/x86/sierraforest/srf-metrics.json
++++ b/tools/perf/pmu-events/arch/x86/sierraforest/srf-metrics.json
+@@ -1,11 +1,4 @@
+ [
+-    {
+-        "BriefDescription": "C10 residency percent per package",
+-        "MetricExpr": "cstate_pkg@c10\\-residency@ / msr@tsc@",
+-        "MetricGroup": "Power",
+-        "MetricName": "C10_Pkg_Residency",
+-        "ScaleUnit": "100%"
+-    },
+     {
+         "BriefDescription": "C1 residency percent per core",
+         "MetricExpr": "cstate_core@c1\\-residency@ / msr@tsc@",
+@@ -20,13 +13,6 @@
+         "MetricName": "C2_Pkg_Residency",
+         "ScaleUnit": "100%"
+     },
+-    {
+-        "BriefDescription": "C3 residency percent per package",
+-        "MetricExpr": "cstate_pkg@c3\\-residency@ / msr@tsc@",
+-        "MetricGroup": "Power",
+-        "MetricName": "C3_Pkg_Residency",
+-        "ScaleUnit": "100%"
+-    },
+     {
+         "BriefDescription": "C6 residency percent per core",
+         "MetricExpr": "cstate_core@c6\\-residency@ / msr@tsc@",
+@@ -35,24 +21,17 @@
+         "ScaleUnit": "100%"
+     },
+     {
+-        "BriefDescription": "C6 residency percent per package",
+-        "MetricExpr": "cstate_pkg@c6\\-residency@ / msr@tsc@",
+-        "MetricGroup": "Power",
+-        "MetricName": "C6_Pkg_Residency",
+-        "ScaleUnit": "100%"
+-    },
+-    {
+-        "BriefDescription": "C7 residency percent per core",
+-        "MetricExpr": "cstate_core@c7\\-residency@ / msr@tsc@",
++        "BriefDescription": "C6 residency percent per module",
++        "MetricExpr": "cstate_module@c6\\-residency@ / msr@tsc@",
+         "MetricGroup": "Power",
+-        "MetricName": "C7_Core_Residency",
++        "MetricName": "C6_Module_Residency",
+         "ScaleUnit": "100%"
+     },
+     {
+-        "BriefDescription": "C8 residency percent per package",
+-        "MetricExpr": "cstate_pkg@c8\\-residency@ / msr@tsc@",
++        "BriefDescription": "C6 residency percent per package",
++        "MetricExpr": "cstate_pkg@c6\\-residency@ / msr@tsc@",
+         "MetricGroup": "Power",
+-        "MetricName": "C8_Pkg_Residency",
++        "MetricName": "C6_Pkg_Residency",
+         "ScaleUnit": "100%"
+     },
+     {
+@@ -63,13 +42,13 @@
+     },
+     {
+         "BriefDescription": "The average number of cores that are in cstat=
+e C0 as observed by the power control unit (PCU)",
+-        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C0 / pcu_0@UNC_P_=
+CLOCKTICKS@ * #num_packages",
++        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C0 / pcu_0@UNC_P_=
+CLOCKTICKS@ * aggr_nr(pcu_0@UNC_P_CLOCKTICKS@)",
+         "MetricGroup": "cpu_cstate",
+         "MetricName": "cpu_cstate_c0"
+     },
+     {
+         "BriefDescription": "The average number of cores that are in cstat=
+e C6 as observed by the power control unit (PCU)",
+-        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C6 / pcu_0@UNC_P_=
+CLOCKTICKS@ * #num_packages",
++        "MetricExpr": "UNC_P_POWER_STATE_OCCUPANCY_CORES_C6 / pcu_0@UNC_P_=
+CLOCKTICKS@ * aggr_nr(pcu_0@UNC_P_CLOCKTICKS@)",
+         "MetricGroup": "cpu_cstate",
+         "MetricName": "cpu_cstate_c6"
+     },
+@@ -248,7 +227,7 @@
+     },
+     {
+         "BriefDescription": "Average latency of a last level cache (LLC) d=
+emand data read miss (read memory access) in nano seconds",
+-        "MetricExpr": "1e9 * (UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRD_OPT / UNC_=
+CHA_TOR_INSERTS.IA_MISS_DRD_OPT) / (UNC_CHA_CLOCKTICKS / (source_count(UNC_=
+CHA_TOR_OCCUPANCY.IA_MISS_DRD_OPT) * #num_packages)) * duration_time",
++        "MetricExpr": "1e9 * (UNC_CHA_TOR_OCCUPANCY.IA_MISS_DRD_OPT / UNC_=
+CHA_TOR_INSERTS.IA_MISS_DRD_OPT) / (UNC_CHA_CLOCKTICKS / aggr_nr(UNC_CHA_TO=
+R_OCCUPANCY.IA_MISS_DRD_OPT)) * duration_time",
+         "MetricName": "llc_demand_data_read_miss_latency",
+         "ScaleUnit": "1ns"
+     },
+@@ -884,7 +863,7 @@
+     },
+     {
+         "BriefDescription": "Uncore operating frequency in GHz",
+-        "MetricExpr": "UNC_CHA_CLOCKTICKS / (source_count(UNC_CHA_CLOCKTIC=
+KS) * #num_packages) / 1e9 / duration_time",
++        "MetricExpr": "UNC_CHA_CLOCKTICKS / aggr_nr(UNC_CHA_CLOCKTICKS) / =
+1e9 / duration_time",
+         "MetricName": "uncore_frequency",
+         "ScaleUnit": "1GHz"
+     },
+diff --git a/tools/perf/pmu-events/arch/x86/sierraforest/uncore-cache.json =
+b/tools/perf/pmu-events/arch/x86/sierraforest/uncore-cache.json
+index 0b95faa5e469..a427ce1b9de5 100644
+--- a/tools/perf/pmu-events/arch/x86/sierraforest/uncore-cache.json
++++ b/tools/perf/pmu-events/arch/x86/sierraforest/uncore-cache.json
+@@ -5,7 +5,6 @@
+         "EventCode": "0x01",
+         "EventName": "UNC_CHACMS_CLOCKTICKS",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "PublicDescription": "UNC_CHACMS_CLOCKTICKS",
+         "Unit": "CHACMS"
+     },
+@@ -15,7 +14,6 @@
+         "EventCode": "0x35",
+         "EventName": "UNC_CHACMS_DISTRESS_ASSERTED",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "Unit": "CHACMS"
+     },
+     {
+@@ -25,7 +23,6 @@
+         "EventName": "UNC_CHACMS_RING_SRC_THRTL",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "Unit": "CHACMS"
+     },
+     {
+@@ -83,7 +80,6 @@
+         "EventCode": "0x59",
+         "EventName": "UNC_CHA_DISTRESS_ASSERTED.DPT_ANY",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x3",
+         "Unit": "CHA"
+     },
+diff --git a/tools/perf/pmu-events/arch/x86/sierraforest/uncore-cxl.json b/=
+tools/perf/pmu-events/arch/x86/sierraforest/uncore-cxl.json
+index 43e094c233cc..15764d155d04 100644
+--- a/tools/perf/pmu-events/arch/x86/sierraforest/uncore-cxl.json
++++ b/tools/perf/pmu-events/arch/x86/sierraforest/uncore-cxl.json
+@@ -5,7 +5,6 @@
+         "EventCode": "0x01",
+         "EventName": "UNC_B2CXL_CLOCKTICKS",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "Unit": "B2CXL"
+     },
+     {
+diff --git a/tools/perf/pmu-events/arch/x86/sierraforest/uncore-interconnec=
+t.json b/tools/perf/pmu-events/arch/x86/sierraforest/uncore-interconnect.js=
+on
+index 7fa6def25379..576fc999b500 100644
+--- a/tools/perf/pmu-events/arch/x86/sierraforest/uncore-interconnect.json
++++ b/tools/perf/pmu-events/arch/x86/sierraforest/uncore-interconnect.json
+@@ -919,7 +919,7 @@
+         "EventCode": "0x01",
+         "EventName": "UNC_MDF_CLOCKTICKS",
+         "PerPkg": "1",
+-        "Unit": "MDF"
++        "Unit": "MDF_SBO"
+     },
+     {
+         "BriefDescription": "Number of UPI LL clock cycles while the event=
+ is enabled",
+diff --git a/tools/perf/pmu-events/arch/x86/sierraforest/uncore-io.json b/t=
+ools/perf/pmu-events/arch/x86/sierraforest/uncore-io.json
+index 2ea2637df3fb..b39059a05ffa 100644
+--- a/tools/perf/pmu-events/arch/x86/sierraforest/uncore-io.json
++++ b/tools/perf/pmu-events/arch/x86/sierraforest/uncore-io.json
+@@ -5,7 +5,6 @@
+         "EventCode": "0x01",
+         "EventName": "UNC_IIO_CLOCKTICKS",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "Unit": "IIO"
+     },
+     {
+@@ -863,7 +862,6 @@
+         "EventName": "UNC_IIO_IOMMU0.1G_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x10",
+         "Unit": "IIO"
+     },
+@@ -874,7 +872,6 @@
+         "EventName": "UNC_IIO_IOMMU0.2M_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x8",
+         "Unit": "IIO"
+     },
+@@ -885,7 +882,6 @@
+         "EventName": "UNC_IIO_IOMMU0.4K_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x4",
+         "Unit": "IIO"
+     },
+@@ -896,7 +892,6 @@
+         "EventName": "UNC_IIO_IOMMU0.ALL_LOOKUPS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x2",
+         "Unit": "IIO"
+     },
+@@ -907,7 +902,6 @@
+         "EventName": "UNC_IIO_IOMMU0.CTXT_CACHE_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x80",
+         "Unit": "IIO"
+     },
+@@ -918,7 +912,6 @@
+         "EventName": "UNC_IIO_IOMMU0.CTXT_CACHE_LOOKUPS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x40",
+         "Unit": "IIO"
+     },
+@@ -929,7 +922,6 @@
+         "EventName": "UNC_IIO_IOMMU0.FIRST_LOOKUPS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
          "UMask": "0x1",
-         "Unit": "cpu_core"
+         "Unit": "IIO"
+     },
+@@ -940,7 +932,6 @@
+         "EventName": "UNC_IIO_IOMMU0.MISSES",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x20",
+         "Unit": "IIO"
+     },
+@@ -951,7 +942,6 @@
+         "EventName": "UNC_IIO_IOMMU1.NUM_MEM_ACCESSES",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0xc0",
+         "Unit": "IIO"
+     },
+@@ -962,7 +952,6 @@
+         "EventName": "UNC_IIO_IOMMU1.NUM_MEM_ACCESSES_HIGH",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x80",
+         "Unit": "IIO"
+     },
+@@ -973,7 +962,6 @@
+         "EventName": "UNC_IIO_IOMMU1.NUM_MEM_ACCESSES_LOW",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x40",
+         "Unit": "IIO"
+     },
+@@ -984,7 +972,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_1G_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x4",
+         "Unit": "IIO"
+     },
+@@ -995,7 +982,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_256T_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x10",
+         "Unit": "IIO"
+     },
+@@ -1006,7 +992,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_2M_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x2",
+         "Unit": "IIO"
+     },
+@@ -1017,7 +1002,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_512G_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x8",
+         "Unit": "IIO"
+     },
+@@ -1028,7 +1012,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_CACHE_FILLS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x20",
+         "Unit": "IIO"
+     },
+@@ -1039,7 +1022,6 @@
+         "EventName": "UNC_IIO_IOMMU1.SLPWC_CACHE_LOOKUPS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x1",
+         "Unit": "IIO"
+     },
+@@ -1050,7 +1032,6 @@
+         "EventName": "UNC_IIO_IOMMU3.CYC_PWT_FULL",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x2",
+         "Unit": "IIO"
+     },
+@@ -1061,7 +1042,6 @@
+         "EventName": "UNC_IIO_IOMMU3.INT_CACHE_HITS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x80",
+         "Unit": "IIO"
+     },
+@@ -1072,7 +1052,6 @@
+         "EventName": "UNC_IIO_IOMMU3.INT_CACHE_LOOKUPS",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x40",
+         "Unit": "IIO"
+     },
+@@ -1083,7 +1062,6 @@
+         "EventName": "UNC_IIO_IOMMU3.NUM_INVAL_CTXT_CACHE",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x8",
+         "Unit": "IIO"
+     },
+@@ -1094,7 +1072,6 @@
+         "EventName": "UNC_IIO_IOMMU3.NUM_INVAL_INT_CACHE",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x20",
+         "Unit": "IIO"
+     },
+@@ -1105,7 +1082,6 @@
+         "EventName": "UNC_IIO_IOMMU3.NUM_INVAL_IOTLB",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x4",
+         "Unit": "IIO"
+     },
+@@ -1116,7 +1092,6 @@
+         "EventName": "UNC_IIO_IOMMU3.NUM_INVAL_PASID_CACHE",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "UMask": "0x10",
+         "Unit": "IIO"
+     },
+@@ -1331,7 +1306,6 @@
+         "EventName": "UNC_IIO_PWT_OCCUPANCY",
+         "Experimental": "1",
+         "PerPkg": "1",
+-        "PortMask": "0x000",
+         "Unit": "IIO"
+     },
+     {
 --=20
 2.56.1.915.g69d5ec7298-goog
 
