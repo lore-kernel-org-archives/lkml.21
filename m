@@ -1,91 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796245759;
-	b=HAHNT24RP6AvZzw1PcVWrSQTpdTks8y/qcK2PNUJmv8pQ7i3BWsMgWxlqDFHkxcgmJ61
-	 AGoucdiyZAPiwx/Bd3wWq5mDBascbLG4KYPA89iAeF0l5Oxglm3n8xgTzqjPLNc2mSR77
-	 YAJZMBSiWMl+ptFpH0ESvsE+qR1u8xwcm5tjTAkHe09pwOKGMr90INfriub4Pnnm0fo2G
-	 NhZL7NdvTLsiis7wAaBTJNhwIJ8Ir+10tOkcTsjVEHsDORLmqUqEsaXECoteupiQPnGgh
-	 kMmnPKPbOyibcKQRjay5nQGpzWyL1DIxBQa9KJ6P1u/wubO0Wecqot+HzYwmgIqIsoQ==
+	t=1796245755;
+	b=l56YAJAynZFppZgfqWwicqv2ZcCbm2PIZ6Ks07FwU8G2kYLEJfAQFA/HBUIn5xoVr4UJ
+	 EB6LFQubmCqEX/Q3D4haoVIRP6dypnFg62aqeva/AfrgX4Wjn2Ouy8UAhHERYkyjT+O58
+	 VpVkPNPV8xADALMIStdD7wuh+9ZtxC4qenGNv/XN+i+bfS0c3pD4oFkt1fLYg8j68lp5T
+	 tN0NlzatQKzNu8n/iLVQQKx6vEHkaH5846wmx7zXne5gFCgl194thYgV1brToKB1xxl8B
+	 rrvYZmtoBmenF99z/ThWAQBLqHzdj4jOzpxLC29hR0miAavz+CeCuHqr/Y8LLiYkqpA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245759;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=igsCUwGZo0U3O5tsHNxlO2GT3GeHI+Mv70dUspk9dDs=;
-	b=i7NILWT7Uv2zKNnHzeflOSP0grp9KTQcFtJbtF49sCTRYuSbFd5tkT+o25R9Q3c4YEwX
-	 Bq7vAPVdqQI8kOVcetPeydRG9KXLZNKDvxWjB7MLPMJ6+JJ4XnFsjGtAgpV4KsNvvQOQr
-	 yt+Telm3PlwNKWZhuVrelK9WnqWCipU08QxtYXgZ6o22Ttt2mJA/PurIJNAHMaaeRGVwA
-	 vkmMf94Ut7Mn14nUDHVAwMHyH0hK4e9pr+zdNCK9U9RXbALzeCF8Gk2sVTjUwcBKFq8x3
-	 0tFf9d+2ihLXK2klOOHSDli2gK64iE6Eio+HXiJEOxZ5TPCzl6W2Ik7+DEqEYvaWBdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245755;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eVv//j+y11pFv5m29aaVVFRgFaUTzbGhl/mDNdsB2jI=;
+	b=roiTXmc3p0Jpg1f7PPfpXZNyg2o9aOBjXhKDKwXnmFDMlbrduUifG09sk7q0ChyPOoPG
+	 b25Xn9s6gRGWdrsO7+YQzUaO+XoPYRyx/RvszjUe/o0Ph11LddWu4YCUFlXmzvQ8If9vN
+	 TFya+II0jb/1s/XHpYLV/i8SMm0V0ShHSYrZJ9vdJZ12RoNbyEKzc/CLKe8ELgqR6TpPt
+	 F4FkMBXMbyZ0o8Pp1Gf/ihws58VLDrCyQundt1mJjmIf1hfRgueTO68NSeXiaVy4a/jVK
+	 mcs1g7nXdesUYIJMhNARBah1+sXQBH6GX7oJls9GDNaqbqr1gW6Bp+lmpeptdupg4EA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pk1hqLDN;
-	arc=none smtp.remote-ip=209.85.167.44
-Received: from mail-lf1-f44.google.com (mail-lf1-f44.google.com [209.85.167.44])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SZWtXe3s;
+	arc=none smtp.remote-ip=91.218.175.135
+Received: from mta0.migadu.com (out-135.mta0.migadu.com [91.218.175.135])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04F6A606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04F6A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28B1A606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:09:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28B1A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pk1hqLDN
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5be53e5fce1so13450225e87.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:09:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796245757; x=1796850557; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=igsCUwGZo0U3O5tsHNxlO2GT3GeHI+Mv70dUspk9dDs=;
-        b=Pk1hqLDNZHoRpK8CzABtDMAUEyQJa/dDZ6QpOSfOkGYnGb3LGCYmeAkche+nYy2gfb
-         yuLGwKZtsYr2IrJPvjGocKUsUdL1nZejcXVlDL+pc9w0hWxGrnFtnNiVqHxb77s5FV9L
-         frdoN7XoX5H4Jf1oqIoivh5FKstZA34B+qDNLwTo8DsF2gKKejKqnuRieaI2Endrbmqk
-         ukyDZQ5GevbNxXpPyJsO2Arba2Egl0WFXv4mfg+TXzNOokbcY01EC/TB2JNv3zSW7Z/A
-         nTkw1W7bzQPC2wBlB++nre03Pyn2zHMIPw1rJh8Jx2O3P9wv0C9XlbpOlUJF9w+ghq/G
-         299w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796245757; x=1796850557;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=igsCUwGZo0U3O5tsHNxlO2GT3GeHI+Mv70dUspk9dDs=;
-        b=RujhQhBkRkEDtgmm6zMFV6AhkPA4g3POCHHjBszzymGxCGPJZgHp/8GMFJTaNxdKN3
-         XqkXSmz3RJzmmkiQF7VF7QxVesNaD6aw1Lec6x1eMIERDr1YpWGf21R8SvHIDwpiWNkn
-         enp26jf52xuM2d7w79QHB/OjRYddg4sdnC/1H4pezPOq+XitjMm7umOJt5V3FOHOLYKQ
-         of/4N8qw1q53Gol9l7FstiVE49b5VBtwFGO7NxrkSagHpguVzYmhv26sfWTMAWZU/ZHo
-         vgnx/8i3lsJsXNalHZ3hGHnip2r64M4N8Wyt5WmVCCOYlSLXDdqObDRa+W7MU8e+M+CT
-         bPvA==
-X-Forwarded-Encrypted: i=1; AL+hErE0viWZ1mDnc+oCFWUkU8Wy1IDV80BbGLZCDuk1qFBVb+ECuOwZPt48JQgdTf6OAUQkxoWWPc4TOGxhOm4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kPK5Jj0cTIDxU6vsd2OGtUG+fm7hv2G4WY6zp2kacA7P+STfO
-	PGzmEBdCwjgLJfkhIfNpuIOv3JJTFniBBBW/XJFm9P7BoKXpVVhNDw09
-X-Gm-Gg: AZFdTZezAI98KH7vfa9dCMLMlKlDR7Dez/etgMmzme3W4LqjYz69Bz8MSBomiZA0dRe
-	B15s6WavW1XRhvMARNHQgLtmSncqLmDsSelMKe9tU6yxyb5PKypq3Npnigmjb1hdPpvYUGVYg92
-	FEB/h+B9WuF/FWSLFFZELzsrdW8difLX0b945OJGeNO1cFAzNGwFhs0FpQ6MDUNfRmaeCsTnage
-	IRifAtRdvxfZIGcrN4dEB314KjJGoxl+pte7jT/rYlBU8oN5zg+DWuM81Y1ShWQrRnJu2iMNIxE
-	AOTXLyLjwGucAkROJYQ8/Gbye7VPxyC/fD/C0fu2OWuAj5gL9mO7X+aaxexXw2Mf1DQUNe8vrkA
-	0q29/PExz0BwKKK50z6knczScU4nWFbfbBRRp1JrrY+L4sIWgrEIxtY8xqsHUtMK25B+AEWY4ms
-	518sfvYy5CUG0FM00I6WObX2qj2EYg0L6CsUqGDft5rnl14R45mYfrzPxipnr2Yo6L0OQXlLbR0
-	4jrmNs6ABfaf5mRC12vpY2ZqpmFQyClGGVh081S0jJNbUAO/DHpKN+0INH6SZEt7DJD/TV9ofyN
-	UWYUKN7Kz21yFd8/hDdknu47oL6uplMvgpaXG0PjuOgvF8x3H8JmSyexnhk=
-X-Received: by 2002:a05:6512:23a4:b0:5c1:5b79:de99 with SMTP id 2adb3069b0e04-5c1bc682139mr12191971e87.9.1796245757182;
-        Wed, 02 Dec 2026 13:09:17 -0800 (PST)
-Received: from xen ([2a03:ec00:b989:e414:8e0:afff:fea1:4b57])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c1bcf33b5csm10180706e87.8.2026.12.02.13.09.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:09:16 -0800 (PST)
-From: Mark Shislov <marks.sislovs@gmail.com>
-To: shaggy@kernel.org
-Cc: jfs-discussion@lists.sourceforge.net,
-	linux-kernel@vger.kernel.org,
-	Mark Shislov <marks.sislovs@gmail.com>
-Subject: [PATCH] jfs: make remounting with a changed nointegrity option work again
-Date: Wed,  2 Dec 2026 23:09:12 +0200
-Message-ID: <20261202210912.3437967-1-marks.sislovs@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=SZWtXe3s
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=pu9oUytOFD9iwleR9LoXpvK8IadPRVjcVKjLObYbbTM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796245746; v=1; x=1796850546;
+ b=SZWtXe3sLw3dDLSphDYyiOUZtYE9EyDAmbEugv9nEs80SaXBvVf1PcHuyBHnHdca8Spsii8g
+ weJ2LQtZULe/1yOW7/F3txqDRn10b1FPWa0nRVX87XE8yozbEj1z4oBsAZ05qteOQyBOZNt2BJm
+ SCqwIDqqfTrT3bgbYdFzAgnY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id cfbaf85b202e57dd;
+	Wed, 02 Dec 2026 21:09:05 +0000
+X-Mizu-Trace-ID: cfbaf85b202e57dd
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <b393463a-c80d-4a3d-97d0-52219fecbccf@linux.dev>
+Date: Wed, 2 Dec 2026 21:09:04 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,66 +58,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 3/3] net: usb: ax88179: Enable PTP
+To: Birger Koblitz <mail@birger-koblitz.de>, Andrew Lunn <andrew@lunn.ch>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller"
+ <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>,
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+ Richard Cochran <richardcochran@gmail.com>,
+ Russell King <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261129-ptp-v1-0-8148c402beaf@birger-koblitz.de>
+ <20261129-ptp-v1-3-8148c402beaf@birger-koblitz.de>
+ <b0be6f63-f8c1-4d6f-99a1-bf709e70dfd1@lunn.ch>
+ <74970c25-597f-4a33-871e-f46db5606acb@birger-koblitz.de>
+ <fb25c3d9-a352-4afa-ac21-415554a6bffe@linux.dev>
+ <69086382-37be-4385-ab62-4286e64bf702@birger-koblitz.de>
+Content-Language: en-US
+From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
+In-Reply-To: <69086382-37be-4385-ab62-4286e64bf702@birger-koblitz.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-jfs_reconfigure() switches between the real log and the dummy log when
-the nointegrity option changes on a read-write remount:
+On 02.12.2026 18:05, Birger Koblitz wrote:
+> Hi Vadim,
+> 
+> On 02/12/2026 4:12 pm, Vadim Fedorenko wrote:
+>> On 29/11/2026 17:24, Birger Koblitz wrote:
+>>> Thanks Andrew for reviewing this!
+>>>
+>>> On 29/11/2026 4:48 pm, Andrew Lunn wrote:
+>>>>> +static bool ptp_enable;
+>>>>> +module_param(ptp_enable, bool, 0);
+>>>>> +MODULE_PARM_DESC(ptp_enable, "Enable PTP hardware timestamping");
+>>>>> +
+>>>>
+>>>> Module parameters are not liked. Is this needed? Why not always enable
+>>>> it?
+>>> I was not aware of that. I will enable PTP by default. That it disables 
+>>> NETIF_F_SG and NETIF_F_TSO is probably a small price for users of the 
+>>> AX88179A for the extra PTP functionality, and on the AX88279 no impact on the 
+>>> rest of the features whatsoever. PTP also does not cost any resources when 
+>>> not in use.
+>>
+>> Is it possible to dynamically disable NETIF_F_SG and NETIF_F_TSO when HW
+>> timestamps are requested?
+>> This is a deceptively simple question. There are actually 3 sides to this:
+> - Is it possible for the driver to change features and are they then picked up? 
+> I investigated a bit and that appears doable: drivers can update their features 
+> and just call netdev_update_features().
+> Features like NETIF_F_SG/NETIF_F_TSO are then handled dynamically when treating 
+> SKBs.
+> - Then there is the question of whether the driver can enable/disable PTP in 
+> order to have NETIF_F_SG/NETIF_F_TSO or not. This is a bit more unpractical, 
+> because it requires a reset of the device to activate different firmware options 
+> and including power-cycling the internal PHY.
+> My understanding is that it is the PHY doing the timestamping and then the MAC 
+> and USB interface handle the timestamps coming from the PHY. Cycling the PHY is 
+> definitely necessary, without it, no timestamps are generated. There is already 
+> a fallback in ax88179a_bind() which kicks in when PTP setup for some reason 
+> fails (e.g. because the firmware version of the dongle is too low):
+> /* Disable PTP functionality again and cycle PHY to take effect */
+> ax88179_write_cmd(dev, AX_FW_MODE, AX_FW_MODE_179A, 0, 0, NULL);
+> ax88179_write_u8(dev, AX88179A_PHY_POWER, 0, 0, 0);
+>          msleep(50);
+> So that is not very practical, but doable.
+> 
+> - The third part is I believe the tricky one. Timestamps are requested when you 
+> send PTP frames and ask for timestamps in the socket. In practice, you use ptp4l 
+> and bind it to a network interface. If this does not have a PTP clock, it will 
+> never ask for timestamps. So the driver needs to set up the PTP clock even if 
+> not providing timestamping. I believe this works, because the firmware options 
+> are for the timestamping functionality, not the clock. When an skb is sent it 
+> then carries the SKBTX_HW_TSTAMP. So basically out of tx_fixup we have to ask 
+> for a reset of the device with subsequent link-down/up that takes a couple of 
+> seconds and may have network manager and company kick in.
+> I believe that to be impractical, but maybe there are better ideas.
 
-	if ((JFS_SBI(sb)->flag & JFS_NOINTEGRITY) !=
-	    (flag & JFS_NOINTEGRITY)) {
-		...
-		rc = jfs_umount_rw(sb);
-		...
-		JFS_SBI(sb)->flag = flag;
-		ret = jfs_mount_rw(sb, 1);
+Well, technically timestamps are requested once .ndo_hwtstamp_set() called with
+tx/rx configuration which enables timestamper.
 
-Since commit 945be8ca819e ("jfs: convert jfs to use the new mount api"),
-the parsed flags are copied into sbi->flag at the top of
-jfs_reconfigure(), before this comparison, so the two sides are always
-equal and the log is never switched.  "mount -o remount,nointegrity" on
-a read-write filesystem succeeds and /proc/mounts reports nointegrity,
-but the filesystem keeps using its real log, and the reverse change is
-ignored in the same way.  The read-write to read-only branch is also
-affected: jfs_umount_rw() now runs with the new flags rather than the
-ones the log was opened with, so updateSuper() can pick the wrong path
-when nointegrity is changed together with ro.
+But if this actually needs PHY reset, then yes, I agree, it might be
+impractical. But I would consult with vendor whether it's actually needed, or
+it's just implemented this way to be sure that driver doesn't expect timestamps
+before it's actually enabled in HW.
 
-Every branch below already sets sbi->flag at the point where the old
-code did, so drop the early assignment and restore the previous
-behaviour.
 
-With this change, remounting a read-write filesystem with nointegrity
-marks the on-disk superblock dirty (FM_DIRTY) as a nointegrity mount
-does, and remounting with integrity marks it mounted (FM_MOUNT) again;
-without it, the superblock state does not change.
-
-Fixes: 945be8ca819e ("jfs: convert jfs to use the new mount api")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Mark Shislov <marks.sislovs@gmail.com>
----
- fs/jfs/super.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/fs/jfs/super.c b/fs/jfs/super.c
-index 8180d83d33fe..ea2c5a5c7f9d 100644
---- a/fs/jfs/super.c
-+++ b/fs/jfs/super.c
-@@ -369,8 +369,11 @@ static int jfs_reconfigure(struct fs_context *fc)
- 
- 	sync_filesystem(sb);
- 
--	/* Transfer results of parsing to the sbi */
--	JFS_SBI(sb)->flag = ctx->flag;
-+	/*
-+	 * Transfer results of parsing to the sbi.  sbi->flag is updated
-+	 * below, once the log has been closed with the old flags, so that
-+	 * a change of the nointegrity option can be detected.
-+	 */
- 	JFS_SBI(sb)->uid = ctx->uid;
- 	JFS_SBI(sb)->gid = ctx->gid;
- 	JFS_SBI(sb)->umask = ctx->umask;
-
-base-commit: 0df89587a56e0f0392a9d5380334fb87ec4f2690
--- 
-2.56.1
+> 
+> Cheers,
+>    Birger
 
