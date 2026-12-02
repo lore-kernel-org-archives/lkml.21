@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796229308;
-	b=nYVkoUHR1TEw6Ug2YiuG9pEmh6ELs1pKyR1FDzGX1wUZnlYFdySOGrlTPluvNA9o66x/
-	 Zyf7jEFNEZxfZiDY3bziNJzEKRgQ4s/7cIQkdSxGxbB5hMDKV4g02rRVlq/ilT5An2dLr
-	 2MtderTklEodnd23wlHhnLRHcRLxsh5SSTqfufH9gPAyIRY+CVABJkQKpOOW+KbpKsbfT
-	 p8XO4onfVl5r8tmBwJuNXgPA5DqSp2tgC3STRo/RN0W6vQWUpoqyU9CrTCjwLeWEHVw96
-	 wvNnLB5P4LmkVFiljs4VoxIKrytgzVQLNogGNGi6AL4jun21Y4D9qIDwiSjxPveWZ2Q==
+	t=1796229316;
+	b=0FMjQGYVyFrr0968EjNvoe6SF5LIHDd1cieDTbFM3cNRwck3XaFP3t7psmNhdGgfBh/n
+	 ih3CqxdmExXGSQywxIQOSqyYrYTBLD8YIAkTMeucFvAWlxnEYljSdjelBA2rRBWoxdb3G
+	 Pp+aba5q9hLf2LWumEziFQavgHpBY3B5G+LlmmX3tfvLKUcvw4TptW/xb+ydUdefrStpK
+	 MHeOYcNsNrssSJ24WhNfKIuR2Fz2lr80nUE/xOnQ39puauJ9i27o8OxUbKINM6ltcDRsn
+	 /R5qTDnH1G7zsuzxfRMDRkDwjgajL9jst0xsvUg3DNgsoPtTJpl/1kma6W1y8zhL1ZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229308;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=2syMH7bFRHwnjjVLDiFDmtcYmRqjoZrnAYA0LL3rvoM=;
-	b=f44beufBQtytj8Eu5dfPQbOcebnly09hmy/Cg+b0oozPqFLoY/wvT8FWm+cGCo2ozsLL
-	 1uDadES54pKHZQ3ojtd/Hgn/tmmGZu4cEc1XhfNdYvAaR0msGTBV7GxeQplWtlISGShIa
-	 KFdWMKfp+rDqxYg034ZEF1b/PqZnZKRmDV787LxX/itYogVXSXMuvhasIYIjHSA5VQnO5
-	 Nncv7qymbAj2PPaGIEAzoktNHvM6DuUvjxqGvGyUigdajCF6N5GmxEmP4xP4ss9vihO+a
-	 hBvV1jCUOnpnZQSphbYIJwTCJcTSA9f+52Wm+tsMPAsLE5DpiS8KpILctXOMIUculAQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229316;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=yeQhWYTm+rMgfFTJ2nOvK7uhofem+WQf6VB4TVvstkc=;
+	b=ZZO0i42UR8Up4u8tfSrqVSafFf/xaIULDZg6UclrOGGDZTxYLYFwXmASeWfA+fGg0C6k
+	 bTgQlK7nvSr8k2Wdqysd2g8X45JopkLMexSRDOA161CidNFP6ErQRUAi2JgecQ6irwCu+
+	 Lqt4zR3Zgytn1C28FFHRMS44HyiuPpbRHGK4yyHPAEnkfjJXfbQfXALMMdliuKwMMvF20
+	 fbmbrYDKYrXnBz+3U4BkqAUPY5HBfehUI0NC+KJ2raC+sYnrzzSLrI8OQmX+gqU0RHuOL
+	 AXUtsotWwySz4cWPG+TFv0nFT4ucxHYoWqrUhyWgK52Aet8WrbPcR/uuw7UQDRnDMCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=j6HWHCrl;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC96D606A322;
-	Wed,  2 Dec 2026 16:35:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC96D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X4lc5d6D;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B182E606A32E;
+	Wed,  2 Dec 2026 16:35:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B182E606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=j6HWHCrl
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=2syMH7bFRHwnjjVLDiFDmtcYmRqjoZrnAYA0LL3rvoM=; b=j6HWHCrlWZAxc1Q6VvlwLjx2Fe
-	7a5p0vBKMwHhvHgt1bP/0AexzSs+aj01z/X+Chdp9Y7rJeoxkRt03FIcdtqO/D3ZTfbN5IZzSaDEd
-	IheFg4R20NyOhQZQku8VgpRGZ0Yu8oNDMppmEZuuwnmSneQfv+C2lNnAlkoqNE5ENn4g=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xYnIG-002rUQ-2b; Wed, 02 Dec 2026 17:34:56 +0100
-Date: Wed, 2 Dec 2026 17:34:56 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>
-Cc: netdev@vger.kernel.org, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
-	linux-kernel@vger.kernel.org,
-	Filip Jensen <dev-Felipe.Jensen@duagon.com>
-Subject: Re: [RFC net-next 1/2] net: ethernet: add MEN Z87 driver
-Message-ID: <7d5834f9-d67c-4849-9310-2cb3507af141@lunn.ch>
-References: <20261201154009.83819-1-dev-josejavier.rodriguez@duagon.com>
- <20261201154009.83819-2-dev-josejavier.rodriguez@duagon.com>
- <0ea1ef07-4296-4ca9-b963-996e514f03c1@lunn.ch>
- <axAujKD53Aqv1u96@MNI-190>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=X4lc5d6D
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 31FDA1570;
+	Wed,  2 Dec 2026 08:35:12 -0800 (PST)
+Received: from [10.0.130.226] (e127648.arm.com [10.0.130.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E87803F86F;
+	Wed,  2 Dec 2026 08:35:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796229314; bh=fG/DTtsESy96WeTPXW3Ijynaj9xEfPwSqZxbPo89vds=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=X4lc5d6DjWhJ+SjK1aorTnqSeDqfoLQrzEUKmpGKTfN4o64sV6qGKVw/eWlZDuvEU
+	 3bmlxdpYhNmApukU2FmM5M4ePW8AKJR+ZRB/G30FKrSFqSysSYKtm0sQWf8PkLNlVA
+	 EaY1AJEW+52eWzF9H8yCr2WLtWk94m5XCFHUW8Yg=
+Message-ID: <ed98be50-38fd-4673-ac44-88acd8c61a19@arm.com>
+Date: Wed, 2 Dec 2026 16:35:10 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,75 +53,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axAujKD53Aqv1u96@MNI-190>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/2] cpufreq: Keep global boost enabled after partial
+ enable
+To: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>, rafael@kernel.org,
+ viresh.kumar@linaro.org
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ zhongqiu.han@oss.qualcomm.com, ananthu.cv@oss.qualcomm.com,
+ pierre.gondois@arm.com, zhangpengjie2@huawei.com, zhenglifeng1@huawei.com,
+ zhanjie9@hisilicon.com
+References: <20261201023001.1131130-1-jiangtianfeng@linux.alibaba.com>
+ <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
+From: Christian Loehle <christian.loehle@arm.com>
+Content-Language: en-US
+In-Reply-To: <20261201023001.1131130-3-jiangtianfeng@linux.alibaba.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-> > > +static int z87_probe(struct mcb_device *mdev,
-> > > +		     const struct mcb_device_id *id)
-> > > +{
-> > > +	const struct board_config *cfg = NULL;
-> > > +	struct net_device *dev = NULL;
-> > > +	struct z87_private *np = NULL;
-> > > +	void *mem_virt_dma = NULL;
-> > > +	dma_addr_t mem_hw_dma;
-> > > +	struct resource *mem;
-> > > +	int res = -ENXIO;
-> > > +
-> > > +	cfg = z87_get_board_config(mdev);
-> > > +	if (!cfg)
-> > > +		return -EOPNOTSUPP;
-> > > +
-> > > +	/**
-> > > +	 * mdev->inst is defined in a per-board basis, so lets check
-> > > +	 * if there are more devices that defined for the board. In that
-> > > +	 * case, something is wrong.
-> > > +	 */
-> > > +	if (mdev->inst >= cfg->num_devs) {
-> > > +		return dev_err_probe(&mdev->dev, -EINVAL,
-> > > +				     "detected more devices than configured for board: %s",
-> > > +				     cfg->board_name);
-> > > +	}
-> > 
-> > Does something actually go wrong if there are more?
+On 12/1/26 02:30, Jiangtian Feng wrote:
+> When global boost is enabled from the disabled state, a failure after
+> one or more policies have been updated successfully currently restores
+> the global flag to 0 without rolling back those policies. This leaves
+> them locally enabled, with their boost-related driver/QoS updates
+> retained, while the global flag rejects per-policy sysfs writes.
 > 
-> Yes, It could crash as it tries to access to an array index that does not exist. However
-> I am pretty sure this condition hardly could happens so I just could remove it.
-
-You generally try to write drivers so you can instantiate them an
-arbitrary number of times. That means not having any global state.
-
-> > Sorry, but no. The PHY driver should export the LEDs via
-> > /sys/class/leds.
+> Keep the global flag enabled if at least one policy_set_boost() call
+> succeeded, while preserving the existing error return path. Global
+> boost = 1 grants permission to boost; it does not require every policy
+> to have boost enabled. The mixed per-policy state is therefore valid
+> and individual policies remain accessible through per-policy sysfs.
 > 
-> Understood. I would like to agree on this approach. 
+> Restore the previous global state on disable and when no policy was
+> enabled successfully. After a partial enable, keep global boost enabled
+> so users can repair individual policies through sysfs. Do not roll back
+> earlier policy updates.
 > 
-> PHY driver dp83822 already implements the mechanism to handle LEDs
-> in the correct way using DT nodes. My hardware (FPGA) is a PCI device
-> that typically runs on x86 so there is DT node for the PCI function,
-> the MCB devices or the PHYs yet.
+> Qoder, an AI coding assistant, helped analyze the issue, develop the fix
+> and state matrix, and draft this description.
 > 
-> Another solution could be transforming of_phy_led()/of_phy_leds()
-> functions on phy_device to fwnodes thus my driver just could create
-> a subnode describing leds.
+> Fixes: 218a06a79d9a ("cpufreq: Support per-policy performance boost")
+> Reviewed-by: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>
+> Reviewed-by: Pengjie Zhang <zhangpengjie2@huawei.com>
+> Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+> ---
+>  drivers/cpufreq/cpufreq.c | 12 +++++++++---
+>  1 file changed, 9 insertions(+), 3 deletions(-)
 > 
-> Please could you help me with that? which could be the best approach?
+> diff --git a/drivers/cpufreq/cpufreq.c b/drivers/cpufreq/cpufreq.c
+> index e97838e40a54..d998ea0ed43c 100644
+> --- a/drivers/cpufreq/cpufreq.c
+> +++ b/drivers/cpufreq/cpufreq.c
+> @@ -2887,6 +2887,7 @@ static int cpufreq_boost_trigger_state(int state)
+>  	struct cpufreq_policy *policy;
+>  	unsigned long flags;
+>  	bool boost_enabled;
+> +	bool policy_success = false;
+>  	int ret = 0;
+>  
+>  	guard(mutex)(&cpufreq_boost_mutex);
+> @@ -2911,6 +2912,8 @@ static int cpufreq_boost_trigger_state(int state)
+>  		ret = policy_set_boost(policy, state);
+>  		if (unlikely(ret))
+>  			break;
+> +
+> +		policy_success = true;
+>  	}
+>  
+>  	cpus_read_unlock();
+> @@ -2918,9 +2921,12 @@ static int cpufreq_boost_trigger_state(int state)
+>  	if (likely(!ret))
+>  		return 0;
+>  
+> -	write_lock_irqsave(&cpufreq_driver_lock, flags);
+> -	cpufreq_driver->boost_enabled = boost_enabled;
+> -	write_unlock_irqrestore(&cpufreq_driver_lock, flags);
+> +	/* On failure, restore old state unless partial enable needs local repair. */
+> +	if (!state || !policy_success) {
+> +		write_lock_irqsave(&cpufreq_driver_lock, flags);
+> +		cpufreq_driver->boost_enabled = boost_enabled;
+> +		write_unlock_irqrestore(&cpufreq_driver_lock, flags);
+> +	}
+>  
+>  	pr_err("%s: Cannot %s BOOST\n",
+>  	       __func__, str_enable_disable(state));
 
-There are a few possible solutions.
-
-It is possible to use DT with X86. drivers/misc/lan966x_pci.dtso gets
-loaded as a DT overlay on top of the PCIe node, instantiating various
-devices the DT way.
-
-You can also at runtime create fwnode entries and associate them to
-the device. I don't know if anybody has done this if LEDs yet, bit it
-has been used for SFP sockets and phylink. wangxun/txgbe/txgbe_phy.c
-
-And lastly, you could consider adding an ACPI binding. ACPI and
-complex network hardware configurations generally don't go together.
-PCIe devices tend to hide all there internal details in firmware,
-rather than have Linux drive the hardware. So there has not been any
-real need to describe networking hardware in ACPI. But maybe LEDs do
-have some sort of standard way of being described in ACPI?
-
-	Andrew
+Reviewed-by: Christian Loehle <christian.loehle@arm.com>
