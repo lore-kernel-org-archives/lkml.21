@@ -1,88 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238744;
-	b=LnBKmVE+rtL8zhBPnPOBEBhzb/+1V561CmdL405gmWI0zlUdsJHXMUULPZHF3kfMNUs+
-	 WBwpN34xQiVllYWsK037po0O7G+ik7T4VxDkxBSxGce5wTucxlJOdM9VNyk1TnNAMu3ai
-	 pSP3NFHgpa7RW3fwrMbR8ScqsetoujrkCWuaTGIllhvIaoEa1LNqw/XGqHQyVEnK7r9SL
-	 qnCpqDss95c4hZY7WX08F65B5GpmIlkWLZ5LfobOT4bRTz5iYt33jfeO5UWgcEBmewOvW
-	 l7VcUj1FENR6ut8oX8Xb6ZrcB2n9VRyfqG278dnKXX11AYirEojMBI+U7Wc5QeyRtUQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238744;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
-	b=F8f+4rcHcjZugQvN4emINJh43N9+SQ35bdKsYL/abymnTRuUOxiWVa26QJ1ENoJe79pQ
-	 8KkabI1Ep2/IqlROqvGfddi47Qo9UiDQ4NNDSRIC5Eq4elxJJejLkRDs2505t1eEJnHhQ
-	 VqC35/2ezLOISwNsb7X5yuRSY0NOfNys9SmpmmH/tAaomYgAa+4gZC66NOhUryLFNNkXe
-	 W/uU53ssKgJiyXYZ/ZD1R4g3qj5/XyBtzX5kZrLc52uHscOP+dS13Dvp9uzctCVsWscxa
-	 cfDuEsm9X+mbzAgap40rLPaAVFvJ+kqRm6Jnmy3gIlj+4Z2i6y/p8DPZrG0nKI5J/jw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUir6t8q;
-	arc=none smtp.remote-ip=74.125.224.131
-Received: from mail-yx2-f3.google.com (mail-yx2-f3.google.com [74.125.224.131])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796238806;
+	b=t0FdaYBVn8vjrm2JO4hWnwZZIrnqiGKw/MIkOW85mnQnLs5sILZHQS+i+Y8wLAmOoM3+
+	 9+qzbuBNgvcxFMemVumW7hTRIjou/DvrxE4pyevln9522YJ0bPojF8K/fLrNgzMZKYITd
+	 04f+e2vJfzmU+FQlw7H9DdTnilCZef7rdPqosD/3cxbaRFEl8OqtRC6ZQxAh6JBYxpVj0
+	 twV6veHGv3M5h4uyiOcxWa10qOsiZL490tf+MnIFRONxelJqiG1nvq5g8/BJ2vMDgTvCx
+	 Wgg0Ux1c0gCydcjXg0B99+h/v/e2+q9p6mkw5JoolXGY3mGAj/ocYdPYJh+z16d3iPQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238806;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
+	b=nMJX2r8FneCyWi5zqxi+uEhaERmTbdxb7dhYKaX3ejdGAPqKdrr4/413f9fXZVwOI6sq
+	 DhgvsAyB1KnL5mYDaPRW7Og3IMcwPpAJ0A1zovzZHSgPkwNq0CLV9nfCx/SjqvC0CfSsS
+	 MmmtW8XKjmJP24Ycn9sy7gdXUUZevr6dFogIN14f3M9doFz/2xGx3D/ZRbkPOr2QHfgRT
+	 rjpnVXnvk1wM+GgjCuVVmiomJ5W5BeXx+e/wsyhYv7q8SqrjGZ7nG/YYe4g57l6yLX38i
+	 tLGrP+UOR7qXYPj2t1XGPjSq16Sp5pSqX+peneU/tZrlkb65WOAYwdWF/O70U323LBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw8Mxxjf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C1DF606A322;
+	Wed,  2 Dec 2026 19:13:25 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cw8Mxxjf
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796238805;
+	b=cesNVZ05fFZ8P8GCJimSP3JgAZstAPoD26AymsKh2wmTyuacaOMGgBz6yrHlTaT2aQgr
+	 O/218O7P5h92KaxcXymuHnb9UJo0VO8Uh3NxCKKb+1lCs8n/4hGQAaiK34GgC3jwC7lz6
+	 FOq34ej8BoymdTGpXySOClEEDMzyuTqCRepMMjRgtujREFAoSkJmtpqoUQ+lnsJQjBqgO
+	 NFJvVeJw2HUtOepSwqjGoJIaqvbaQOzACpFblGU9HwCBKGuDmwIFfFjk6+D7GTzQFKtAV
+	 PAAwIWF3kwHm67A/bJ83MQA7VLW+LOapxUDrVEojPbtzFeyDWhcz+d/kumtg12xW+SQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796238805;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
+	b=whZGVAzrFAzh2AZ3LZeWoxRE7X8nuuTA9tjRzJqqUvTzI9z3rmQsPda0LhoT3hnIuU4V
+	 Itnh6n2VxxfHt25gIolAo973cB5DT/RhjRodfyz86OcUxmpZYnNf6HEOlQsciKwBg5SDZ
+	 /AMtDLgVoUkoRMW3tYVSeI3BzZIhdDckm4OoCFHWinm4PR5An5mz8XbMuciGBh9OfRCpR
+	 2orIRYVqhsn46lx86Th69olDiDqmeHI+aAUeHZcYrDHriYXQPuBK//LTC31EvhoEd/Jqv
+	 STE1R09INFXal7uScBcLMVcfG2H8A1XY/cJswXiOMBSI58MkNpKjYc9YatvaoXKoDXg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB456606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:12:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB456606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oUir6t8q
-Received: by mail-yx2-f3.google.com with SMTP id 00721157ae682-8b536ef1456so14804937b3.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:12:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796238743; x=1796843543; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
-        b=oUir6t8qFQcu3FhLFkgbH+nYrX2Gdp/4A+otJpYTT9wNLf27CdABB3ti+fc/jEHBKn
-         /jFbMCGWeR4Ol8GgyMzhO0FNiuGWiFCHN339ohMiUPSqXlHqkj8Jd1XvUDj0PUId6XEb
-         TYQksoMq8SgWFHZRxwLqnpz8UX8ZONvgg/W0pt4D6QRQquLdZ2Nxni0Y7i0gfKegLx3F
-         rx2Hu9SuB+BMbJKEZWf6sNc3Y946mRABXtGLcKsOfxtQoRsl7jNztF8V9TclU7rwwV6R
-         whD8eHKAIa4XF3j0QY1/3EAAPNmOh7Wx3874DO/gc5f3WMnT+ac2orXiMgX0rEs51C4j
-         ONQg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796238743; x=1796843543;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=uOPyX7xm5sFDJLwGQLGjOjWs+RQFDAIrCd5l4GVQfYs=;
-        b=Mn9W+9KyFxiBpzEfTH0rCaroYZZxahjrazS1Shbne7SKpgwirYgmQ76bAYXrkFvW88
-         rYKuUXZ419x8Qj+fY/m0rfmrWFxCnID0ZtBbRtMjN9Glu1ybEfY19/n3/AcpHfQGwbkE
-         kgtLxS9VQcEsEcHvE3GJveZw0f3k4rCaU63pbxoOE/3vzs+0jLCy7Bb36DDAl/8VPr9l
-         htQt0Bd68gY2/wSDDWmPRLowy5chw+60T7wSzykqkaiSehw2/OHZwDcGh1cZ9rvg/snB
-         KcgmHZFBA2pbvd9FlxcZiGFv+L5a7mV7LKnveg/MXg7QWCXDzepBFd3axatTodRun2/Q
-         PuUw==
-X-Forwarded-Encrypted: i=1; AL+hErESy+Br2cRpIHXC3pWQ3v8YzHn3PWdMOCo/sQKQfZHHWfpPLGP3VPo4K6cZqjrtdan6R8ygJsxiGOd9G0A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+GD/QUCsrOp+FxwnuLKpgxcSbXJbfM0g49glTgqhUmk8jlcbA+
-	Ua01rOnSUTElpAUICOh/0upgEhP35x+HZU3QjVIc4gx7Lz3Cx9kT90cy
-X-Gm-Gg: AZFdTZdKn/mu2sqe8I3gSOzNwacNhj8BnDIUYLFjCXXWYKDgQD4/R8UuigYprSEpsvW
-	qsuNZTAh5mA8rDmwh+8/ELI0K0UYl2xd8x0E/5QdjvELauPzn2S+0giRLbtJyALtLoENEYuOKG7
-	H5pdt535wYZDjpJw/tH7bzvVlrX7oYdGrhZS6EMFuMOLd1SYMb2Uv124WYqKVWv3DWM+2aNlC6Q
-	YbS6eLZfEYACi4epO589zUY3MtXh8khOA9Kxhm+IQWxRgjA5kuDOtyaPkbFWp6Yye7nAb8+/BHO
-	tK1r26uCxL7ieCX9928nHyJBkH/Cwmu7dHspj+0llvpe16BoKszhB/1egdPIx1ws1VSpyO4aro3
-	R/dec2AEFwFRMBHM8J4fHRJ/vssSJnyy4UTChX7W+C8GR/9hMQ1ElvTNdJ11oGZkGiECdIL/tZo
-	P4f712dvsUKgnS3fLfCElj6wtHDn9xrNyKlNupqtc6+yxhtHtpjPmuDit5tGUxu56C0RllcL1YV
-	YD2GUi5rTraQI4SfbvDYH3Is4Sma0mJoHioGhiCGjy9Tl9UBNKelO0mM/NtyxDO5isVjLjz6BKS
-	PJgabYzujdqV9BwF9rPNbRmKs3C97U1pyA==
-X-Received: by 2002:a05:690c:9b13:b0:8b3:47fd:a021 with SMTP id 00721157ae682-8b5204dd365mr176033867b3.75.1796238742775;
-        Wed, 02 Dec 2026 11:12:22 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b5201ba5absm163240967b3.4.2026.12.02.11.12.21
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 11:12:22 -0800 (PST)
-Message-ID: <2e7566b3-6b8e-40fa-99f3-033d7b276207@gmail.com>
-Date: Wed, 2 Dec 2026 14:12:21 -0500
+	by smtp.kernel.org (Postfix) with ESMTPS id 391EC1F00896;
+	Wed,  2 Dec 2026 19:13:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796238805;
+	bh=PZVDitPLXVvep7oAn3KFpIx/th8KivwJRX2Qm8juT7g=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cw8MxxjfomJgyQJqrYA49gSoaQzNdhvuJakLl/JOLYDw0WR3A6JQRlSq9KeapC4v7
+	 qFNqWmTAffUc7SN/KyAvUhyeWZHUkZfDKrWxMStVzOMsrhVy02vv0g8umUCYWX6goi
+	 4en3nGQfX0Csnct2JB9rvLlUvPZWKajSgyblp0deQqcFMMeJgH+69EC/A/sgqVfmj6
+	 OOeyWHfAm/ZnaDyydBdFn+7CfJXwJ8Qck5qHzJYuqU2gJr1yxco4/Q3n1dDJd6ZG9Q
+	 H8zSzwnQJp2KPO7E3ApE9rkvsvlVCAcQg9ipp38AbH7AnIc8mN7VAkzx08XPHqq85t
+	 cq9l1LSfDOfLQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 86C934F5FC;
+	Wed,  2 Dec 2026 19:13:21 +0000 (UTC)
+From: Ben Grisdale via B4 Relay <devnull+bengris32.protonmail.ch@kernel.org>
+Subject: [PATCH 0/2] mmc: mtk-sd: Add support for MSDC on MT6797 SoC
+Date: Wed, 02 Dec 2026 19:13:06 +0000
+Message-Id: <20261202-mt6797-msdc-support-v1-0-1e78263a95c2@protonmail.ch>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,60 +83,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next v6 0/6] tls: perform TLS 1.3 KeyUpdate in the
- kernel
-To: Chuck Lever <cel@kernel.org>, Sabrina Dubroca <sd@queasysnail.net>
-Cc: John Fastabend <john.fastabend@gmail.com>,
- Jakub Kicinski <kuba@kernel.org>, "David S. Miller" <davem@davemloft.net>,
- Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
- Simon Horman <horms@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
- <rdunlap@infradead.org>, Shuah Khan <shuah@kernel.org>,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- Hannes Reinecke <hare@kernel.org>, kernel-tls-handshake@lists.linux.dev,
- linux-nvme@lists.infradead.org, Alistair Francis <alistair.francis@wdc.com>,
- Martin Belanger <martin.belanger@dell.com>,
- Daniel Pereira <danielmaraboo@gmail.com>
-References: <20261105-keyupdate-rfc-v6-0-99b695f9eb4f@gmail.com>
- <au5JP__7P_PzwDUe@krikkit> <7f9b7ab9-9728-42be-a5c1-9e8e62c23ab9@gmail.com>
- <aw6-EhjhIh5TuHIt@krikkit> <f198d112-d8b1-455c-932a-e191b441a2ec@gmail.com>
- <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <9afa5b2f-e3b4-42cc-9486-605547d8f0d9@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrB0wQTT2KsVFk4w6ghoysQji3
+ Rvr5sG3eP8JQpFJ4FWcEOnLwtuaocoC3PRZR0L22aAr3ag8uKSm7VpcxDuUPYQtJqyMsZ2tnTJ
+ eQ36GSAMf/+q7fyy7ncmlOwXX9QO2DkeldwAAAA==
+X-Change-ID: 20261202-mt6797-msdc-support-088b9b4c18d2
+To: Chaotian Jing <chaotian.jing@mediatek.com>, 
+ Ulf Hansson <ulfh@kernel.org>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Wenbin Mei <wenbin.mei@mediatek.com>
+Cc: linux-mmc@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-mediatek@lists.infradead.org, Ben Grisdale <bengris32@protonmail.ch>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796238801; l=882;
+ i=bengris32@protonmail.ch; s=20261018; h=from:subject:message-id;
+ bh=uwprcOfqX+oCHQmHQPXP0cZtAicrFIXg5MXFQ4dOSGE=;
+ b=quqY1H2lqpIh/Mkp9TGtYvck/zvGMHeYLPDCUA998GNjYijq8Lr2DuwgAcWosGxJEuh4kmTUt
+ X2yZ/KnNwH1DMEi7r66zlTbMckBDNiE26o3X+iXXqs8ruO3Cm9im4E3
+X-Developer-Key: i=bengris32@protonmail.ch; a=ed25519;
+ pk=4ewFRC2yNph/tXokHVzIDlgOA9Hxecf1AlBuD4eOnaU=
+X-Endpoint-Received: by B4 Relay for bengris32@protonmail.ch/20261018 with
+ auth_id=1233
+X-Original-From: Ben Grisdale <bengris32@protonmail.ch>
+Reply-To: bengris32@protonmail.ch
 
-Hi Chuck,
+This patch series introduces required device tree compatible string
+and platform data to support MSDC on the MT6797 SoC.
 
-On 12/2/26 13:51, Chuck Lever wrote:
-> Do you have a long-term plan for KeyUpdate for hardware offload?
+The associated device tree updates (adding MSDC nodes) will be submitted
+in a later series that includes many fixups for the existing MT6797 device
+tree.
 
-Not yet. Today the device path supports only TLS 1.2
-(tls_set_device_offload() rejects other versions), so a TLS 1.3
-socket always uses the software path. KeyUpdate in hardware needs TLS
-1.3 offload first. This does not affect the proposal: it works on the
-software path today.
+This series has been tested on a 96boards Helio X20 development board.
 
-The proposal keeps the door open. net/handshake does not depend on
-the record layer: it derives the next key and asks kTLS to install it
-at a record boundary. For a device, kTLS would pass that key to the
-driver instead of calling tls_set_sw_offload(). This needs a new
-driver operation. I have not looked at what the NICs support.
+Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+---
+Ben Grisdale (2):
+      dt-bindings: mmc: mtk-sd: Add MT6797 compatible
+      mmc: mtk-sd: Add support for MT6797
 
-> The only concern is about dealing with mismatched tlshd and kernel
-> versions with regard to KeyUpdate support.
+ Documentation/devicetree/bindings/mmc/mtk-sd.yaml |  2 ++
+ drivers/mmc/host/mtk-sd.c                         | 14 ++++++++++++++
+ 2 files changed, 16 insertions(+)
+---
+base-commit: d138596e9f822033490b2e577ec2ea64f2aa246c
+change-id: 20261202-mt6797-msdc-support-088b9b4c18d2
 
-The prototype handles both cases:
+Best regards,
+--  
+Ben Grisdale <bengris32@protonmail.ch>
 
-- New tlshd, old kernel: tlshd checks the DONE policy of the kernel.
-  If the new attributes are missing, it does not send the secrets.
-- Old tlshd, new kernel: DONE has no secrets. net/handshake does not
-  register with kTLS, and the socket behaves as today.
 
-I will coordinate the attribute numbers with you. Attribute 4 stays
-reserved for your DONE_TAG.
-
-Martin
