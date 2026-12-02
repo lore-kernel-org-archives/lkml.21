@@ -1,102 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796198560;
-	b=lRsG4BrNvPXLlUZ60g3DjeqSjAz96gaE7q1CkhsZzu9qNDNLtCfBRsRaqKY5h1aWe0M9
-	 TSvFgH30cGMkOM9p6TowHN3N66pvnWB9T3IU/rHywuK4Of5VZ+0hgUbtpjigCwEDMrYbP
-	 lTP+rM38i/eVBDGqZXWwPz3Fj/oQCRm0AkYfuibAASzQPxBhkL8lt27Dxv2mHRneZaYJI
-	 nOedgr6VhTd/p17JoiZcuMjwJviM8wp0lA5Zp5FuiyrKPj6AuMuQF9sWL0Rh2pizt6g9W
-	 cXSWrJVX9iPifTKUiqKBYyFJ8WR3jvPqeG07QkQ/BuLWfYlNqSleWXqATGTW5OMe3Kg==
+	t=1796198559;
+	b=eXEGdXKXrw7NuYgss9IYlK851b9YerBtFtpJpHdOEq6Tvm/8YZw01ECXAZRiCT+i35o4
+	 fUiZr+fOjm2DZvilwvmUAe9sKHXw/9AiF5IYk7gLASsiFRv3WQoeINaNDtUnsl2vN62UK
+	 cRpiU4aPZMRvIoytmJl9rXDlJEsJ9jWrf+WasQV07/minezjFuNJyei80TPW8VPRzAxPe
+	 3Afpm7GlmxY/OHFUPdJkeyN9818CfNi3pxPY2pWA9oL1LczwmrwxKbagReTyaabsuT/tg
+	 v5kvAZLJAqt2x1yeyarB83nq7vgCwmYkSuDJzXrUsd3JHWss2dFvLqpiCqMOcMFjWdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796198560;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type;
-	bh=RVA0rxhpPtuUTQpGbd3QA3kIWoxQ0WzFgCUHOqg75Yg=;
-	b=Ug8iJIhABzjybSjx0tOJY9GCBmxfoD5kztfODddUeojJ4WFcbsV9tFBmMsMBljqS440F
-	 yisflXElqC4QwLFGDj+jmMSqRcsIh2AUFn47jLfzglNMGLJxJh0RdrZd2WdSi3maixIea
-	 2i/vFo45KSSIqqc0TwE/olhM1L0HRG0IxTLuROJJdWEut0w0rjHRWIxjAtbof1nzpqTYO
-	 UsjawJOr0qmO7Wk9ShcmCscwOHDTsnzrTWdmd2MwjGX7fBNqGNRQs4vjHVIhju9UGjhxT
-	 JTU9GoR2xxGkGZy0E97WE2U62Qt0e7cMc7xHvm4s3AfVsBZlVmSJpbT1VBCD26iR+Bw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796198559;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WpjQQBkJstpS39T3jsPhHyeHu8Bg3UmNcIqUsr9OGFI=;
+	b=hMNPevu4ryMdDesLTY1Qx5gt0dQjzFnBMUuw+C673CUIIr1/ysdu2W7Fd4mE2TlmZCoU
+	 pgSXXYqR7xxtlGZdawisNfLo+WMs/3AqnMO3LOG5InJhFn2sCiRMSgCGueSbHgeOjIwm+
+	 qlFnRj2czK5MvmJofAHRbmlw6R3Ie0dyIHuEgL6wutXJritR8N6ZTfty07nyY71QySkXC
+	 324FoEPoziMQAJdue7T3+2lkfF2YFfscMTH8FcQZWhOFCeMDYJXuNKEdCCS4BlfvF8ixV
+	 Kcfe6ll9cP/0n9QyObAW69iNFf2QbrkgEpPBd5S6lLo7+pYuKq9FJuXHmM6XhdaxEZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sigma-star.at;
-	spf=pass smtp.mailfrom=sigma-star.at;
-	dkim=pass header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b="gyqa1k/9";
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE77D606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:02:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE77D606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sigma-star.at
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sigma-star.at
+	dmarc=pass header.from=mail.zgclab.edu.cn;
+	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
+	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HjLoUOmE;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E182C606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:02:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E182C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sigma-star.at header.i=@sigma-star.at header.a=rsa-sha256 header.s=google header.b=gyqa1k/9
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6ae305e3bd9so9640037a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 00:02:39 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HjLoUOmE
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=sigma-star.at; s=google; t=1796198558; x=1796803358; darn=vger.kernel.org;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=RVA0rxhpPtuUTQpGbd3QA3kIWoxQ0WzFgCUHOqg75Yg=;
-        b=gyqa1k/9qLXTG0hnLZDp0uEBK4ehJ+BmbeSyTXxgciPMcn4pn+SNWBHQ8qiWCmm66G
-         oQoP33OM2q4KeRowN7xfenfdNXHqvTKnuzhHkqnkKunJnlCvKj92pNoJSIHUs53VmCzK
-         a9SBiPQrsm3HlwE7p4pzcj/cAuPp/ATvWugbbv5U7tzFL7iVGxsfkiIidW/e7x+6Ognw
-         StfN3ER3+UOzbIi6GaPUdsEfQj6DjzyHwktv9pROcLfhZTweU/WPjCl/1imkPWeo7vPh
-         Pa9uOi9k1iR3VKbO1ilzERWGLku1KzuglPGUvdwBgJgTcJ/ngnOTTb8OFO5iNdjoeMBp
-         bNSQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796198558; x=1796803358;
-        h=content-type:content-transfer-encoding:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=RVA0rxhpPtuUTQpGbd3QA3kIWoxQ0WzFgCUHOqg75Yg=;
-        b=T5EJVIfTyRydHTtihAIzyytMwHXVbWO4S1s5zPWo6k2eeW7IfRtCLaApMztr4wj1sF
-         KbZ+C4CH5eJf6JiL459fEbCAkNF+srBzMC4x8c4gmHUDG5Pn2lK9ighTCeTNqnDJiINO
-         Gp4UHXV5CW96mIyqFjjO8trWJbTZUWA2qhLBNVgtrSE8JuiAId/oQSPL+HVYWYME3NbA
-         EftMaxDNkp0uI0BUwyPLYQ9DooSUYRsoQCKelOGS24i2uTHkck1r+0i0t89dzh79s8pt
-         rwkZ13nthI+Vb8AjR+2pCb/mrULvrUbAWjckW4/KsWyu+CTLnswyIaTyEM6FOB2AvCzB
-         A4Fg==
-X-Gm-Message-State: APuU4Z8jev5l3r+xi6c4w+8rOcFsDgAU+XW3XOGor3sd8hGW5tveE1uj
-	A/IE7KsclSBmrlyGQ7Avan4Y7scWRAWPZ72+F5kC7+xMiqGT3PmlcQEoSvf1vN+6K3Y=
-X-Gm-Gg: AZFdTZdMpLIbg8cFqTrPZAZGeILhCGaC5UioQKLG518SyyqHzTFW9uNPsZmRytcRXpo
-	KIzC7pXSj8jJ/dU3FUHypDfK+vMo0jymBxJ6RTllNES/N92YyKX5LKJVZ0k9vAu9wstXvWdskIq
-	tIsd9G3AOd0uereBa91Jm+YR9WgHO4nagH1xrGfBNyovM5yYt0UYY2Y0U2vU35MxO6JGWQo2glM
-	cC+wzJcpSMl1K9C671E59Cp8p4myac3RXZDkNVeA4vp2RPa6/gtjOf6sFQRia5ez6hhYRgICXIU
-	C9/LXJiPaG/ymkuVXYQLW83LzmXIU8rPBVgl61fYHPp8FWm6nD52e/7y9u6RgOiQhNOf0zrNd0c
-	P295FjbLmtJypDG4Z6owqU7iwBbcxOaGd0aYH/v3iz+dg18/YbHHjd5sk3rJKBhUQdmjtVsayD+
-	3AVkdYrViOytALM5/hg7bKJJ87mwNMG74uq42tlHU7eUVwoB1xGDJ5Eb3VlROscW3d6HxyhjJ3h
-	NtlgcweXI3yysmMnIls0yCBisNKpIq4M1s7v2n8xXmtqjQqu67o26FCxubrTPWRl3nxe4rPOwk9
-	Io+/OQqW3kW0HaI+zcJNLNZ0mUZqYxCB/H/3jnlmJggv5lF8MzM2IrF8xsqlYeeSSGQOBlUpfp2
-	0c7dmPkkuyKANeBc=
-X-Received: by 2002:a05:6402:c521:20b0:6ba:a614:2fa6 with SMTP id 4fb4d7f45d1cf-6bb92479c87mr9209482a12.43.1796198557440;
-        Wed, 02 Dec 2026 00:02:37 -0800 (PST)
-Received: from somecomputer (85-127-104-29.dsl.dynamic.surfer.at. [85.127.104.29])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b10b2c9sm77981858f8f.31.2026.12.02.00.02.36
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 00:02:37 -0800 (PST)
-From: Richard Weinberger <richard@sigma-star.at>
-To: David Woodhouse <dwmw2@infradead.org>,
- Richard Weinberger <richard@nod.at>, linux-mtd@lists.infradead.org,
- Haris Iqbal <haris.iqbal@linux.dev>
-Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Tristan Madani <tristan@talencesecurity.com>,
- syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com,
- Tristan Madani <tristmd@gmail.com>
-Subject:
- Re: [PATCH 2/3] jffs2: clean up xattr refs in jffs2_del_ino_cache instead of
- BUG_ON
-Date: Wed, 02 Dec 2026 09:02:35 +0100
-Message-ID: <GgsQSotOTt670iDuv3uaEA@sigma-star.at>
-In-Reply-To: <6fd8cc9d-57e7-46ee-ba38-df4e8e3132dd@linux.dev>
-References:
- <20260501110246.50647-1-tristmd@gmail.com>
- <5hmscKuSR3ughce1aoesBg@sigma-star.at>
- <6fd8cc9d-57e7-46ee-ba38-df4e8e3132dd@linux.dev>
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WpjQQBkJstpS39T3jsPhHyeHu8Bg3UmNcIqUsr9OGFI=; b=HjLoUOmECt8yt
+	VVWX1C4Y7NJ1n51JmpvOWEyZhLwETKAaYnFjlag4KwaOkLTY0qRL+FAe4j7mlMY4
+	TrlDoSOnVlA0a9GBx04BdMftGmOoUwEZRVg+tfrAdwTbLYtaJzoIQ49ibf7bbY15
+	x0Kr+GXFqY3BOL2wZ17AU82dIEBDQk=
+Received: from berlin_v2_final.eml (unknown [58.206.202.11])
+	by web2 (Coremail) with SMTP id yQQGZQBHc2eQ0A9ryO5_AQ--.16799S2;
+	Wed, 02 Dec 2026 16:02:24 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Vinod Koul <vkoul@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v2] phy: berlin-sata: count available child nodes
+Date: Wed, 02 Dec 2026 16:02:17 +0800
+Message-ID: <179619853724.28192.10295220010402583530@mail.zgclab.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,42 +55,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset="utf-8"
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQBHc2eQ0A9ryO5_AQ--.16799S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxWw1DtF4xAF47tFy5Ar1UJrb_yoWrZF1rpa
+	9IkryrKF40qF12kFW7trWkAF1xCw47ta4rGF10kw15CanxJryUKF40q3yFqFySvrykGayF
+	yF9FqFyqyF43Z3DanT9S1TB71UUUUUDqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU9ab7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwV
+	C2z280aVCY1x0267AKxVW8Jr0_Cr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq
+	07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r106r
+	15McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l
+	c7CjxVAaw2AFwI0_JF0_Jw1lc2xSY4AK67AK6r43MxAIw28IcxkI7VAKI48JMxC20s026x
+	CaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_
+	JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r
+	1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_
+	Jr0_JF4lIxAIcVC2z280aVAFwI0_Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8Jr
+	UvcSsGvfC2KfnxnUUI43ZEXa7IU5A5rDUUUUU==
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgIGD2sLVtCTdAAHsP
 
-On Mittwoch, 2. Dezember 2026 02:18 Haris Iqbal wrote:
-> I was able to reproduce the above BUG_ON hit described.
->=20
-> One alternate way to solve it would be to move the free into=20
-> jffs2_do_clear_inode().
->=20
-> diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
-> index 1caabff9dc91..9ff780e5f65f 100644
-> --- a/fs/jffs2/readinode.c
-> +++ b/fs/jffs2/readinode.c
-> @@ -1439,8 +1439,10 @@ void jffs2_do_clear_inode(struct jffs2_sb_info=20
-> *c, struct jffs2_inode_info *f)
->=20
->          if (f->inocache && f->inocache->state !=3D INO_STATE_CHECKING) {
->                  jffs2_set_inocache_state(c, f->inocache,=20
-> INO_STATE_CHECKEDABSENT);
-> -               if (f->inocache->nodes =3D=3D (void *)f->inocache)
-> +               if (f->inocache->nodes =3D=3D (void *)f->inocache) {
-> +                       jffs2_xattr_free_inode(c, f->inocache);
->                          jffs2_del_ino_cache(c, f->inocache);
-> +               }
+phy_berlin_sata_probe() sizes priv->nphys with of_get_child_count(), which
+counts every child, but fills priv->phys[] only from available children. A
+disabled child therefore leaves trailing NULL entries, and
+phy_berlin_sata_phy_xlate() dereferences priv->phys[i]->index for them. A
+device tree that disables a PHY but still points a consumer at it crashes
+with a NULL dereference in the generic ahci_platform path during probe.
 
-This fixes the bug with a regular JFFS2, a crafted JFFS2 image
-could still hit the BUG_ON().
-On the other hand, I think it's okay that a crafted image
-can trigger a BUG_ON().
+Count available children instead so priv->phys[] has no trailing NULL
+entries, and bound-check the PHY index in phy_berlin_sata_phy_xlate()
+against ARRAY_SIZE(phy_berlin_power_down_bits) rather than priv->nphys:
+the index is the hardware PHY number from the reg property and need not be
+contiguous when a lower-numbered PHY is disabled.
 
-Thanks,
-//richard
+Fixes: 942a31b52191 ("phy: add a driver for the Berlin SATA PHY")
+Signed-off-by: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+---
+Changes in v2:
+- Bound-check the PHY index in phy_berlin_sata_phy_xlate() against
+  ARRAY_SIZE(phy_berlin_power_down_bits) rather than priv->nphys, so a
+  higher-numbered PHY stays addressable when a lower-numbered PHY is
+  disabled (Sashiko AI review).
+- Put the Fixes: tag before Signed-off-by: and generate the patch with
+  git format-patch (Documentation/process/5.Posting.rst).
 
-=2D-=20
-=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8B=E2=80=8Bsigma star gmbh | Eduard-Bodem=
-=2DGasse 6, 6020 Innsbruck, AUT UID/VAT Nr:
-ATU 66964118 | FN: 374287y
+ drivers/phy/marvell/phy-berlin-sata.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
+diff --git a/drivers/phy/marvell/phy-berlin-sata.c b/drivers/phy/marvell/phy-berlin-sata.c
+index 084671ee7d56..e58c7e7ae2e5 100644
+--- a/drivers/phy/marvell/phy-berlin-sata.c
++++ b/drivers/phy/marvell/phy-berlin-sata.c
+@@ -154,13 +154,18 @@ static int phy_berlin_sata_power_off(struct phy *phy)
+ 	return 0;
+ }
+ 
++static u32 phy_berlin_power_down_bits[] = {
++	POWER_DOWN_PHY0,
++	POWER_DOWN_PHY1,
++};
++
+ static struct phy *phy_berlin_sata_phy_xlate(struct device *dev,
+ 					     const struct of_phandle_args *args)
+ {
+ 	struct phy_berlin_priv *priv = dev_get_drvdata(dev);
+ 	int i;
+ 
+-	if (WARN_ON(args->args[0] >= priv->nphys))
++	if (WARN_ON(args->args[0] >= ARRAY_SIZE(phy_berlin_power_down_bits)))
+ 		return ERR_PTR(-ENODEV);
+ 
+ 	for (i = 0; i < priv->nphys; i++) {
+@@ -180,11 +185,6 @@ static const struct phy_ops phy_berlin_sata_ops = {
+ 	.owner		= THIS_MODULE,
+ };
+ 
+-static u32 phy_berlin_power_down_bits[] = {
+-	POWER_DOWN_PHY0,
+-	POWER_DOWN_PHY1,
+-};
+-
+ static int phy_berlin_sata_probe(struct platform_device *pdev)
+ {
+ 	struct device *dev = &pdev->dev;
+@@ -212,7 +212,7 @@ static int phy_berlin_sata_probe(struct platform_device *pdev)
+ 	if (IS_ERR(priv->clk))
+ 		return PTR_ERR(priv->clk);
+ 
+-	priv->nphys = of_get_child_count(dev->of_node);
++	priv->nphys = of_get_available_child_count(dev->of_node);
+ 	if (priv->nphys == 0)
+ 		return -ENODEV;
+ 
+
+---
+
+PoC reproduction (7.4.0-rc2, arm64 QEMU virt, unmodified kernel):
+
+Device tree injection, spliced into the QEMU virt machine DT:
+
+    osc25m: clock-25m { compatible = "fixed-clock"; #clock-cells = <0>;
+        clock-frequency = <25000000>; };
+
+    reserved-memory { #address-cells = <2>; #size-cells = <2>; ranges;
+        phy-regs@7f100000 { no-map; reg = <0x0 0x7f100000 0x0 0x1000>; };
+        ahci-regs@7f110000 { no-map; reg = <0x0 0x7f110000 0x0 0x1000>; }; };
+
+    sata_phy: sata-phy@7f100000 { compatible = "marvell,berlin2q-sata-phy";
+        reg = <0x0 0x7f100000 0x0 0x1000>; clocks = <&osc25m>;
+        #phy-cells = <1>;
+        phy@0 { reg = <0>; };
+        phy@1 { reg = <1>; status = "disabled"; }; };
+
+    sata@7f110000 { compatible = "generic-ahci"; reg = <0x0 0x7f110000 0x0 0x1000>;
+        interrupt-parent = <&gpio0>; interrupts = <5 8>; phys = <&sata_phy 1>; };
+
+phy@1 is disabled but the generic-ahci consumer still points at it via
+phys = <&sata_phy 1>, so xlate() walks a NULL slot.
+
+Trigger:
+
+    modprobe phy-berlin-sata
+    modprobe ahci_platform
+
+Result:
+
+    Unable to handle kernel NULL pointer dereference at virtual address 000000000000000c
+    pc : phy_berlin_sata_phy_xlate+0x30/0x60 [phy_berlin_sata]
+    Call trace: ahci_platform_get_phy then ahci_probe
+
+Note: the PoC was generated with AI assistance and the vulnerability was
+found by static analysis. The device tree is trusted input (a bad DT
+requires root or physical access), so this is not a security fix, but it
+prevents a potential resource leak or system failure on a failed probe or
+an old or malformed DT.
 
