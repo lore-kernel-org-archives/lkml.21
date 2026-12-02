@@ -1,66 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218624;
-	b=fy2OW97d3VpI3yIpB/B29nbXfRmmiNVcxSe/8sZ8JwUdBjhOpawxtxzEBWLrRs/sa8fg
-	 18k9VybIkgkX5tOTl4pZLhdlx8Bww6yri4GGlusly3LO6wBvLnTMuxzbCWXIb6kDdxaAf
-	 mPUA5/jCx6+LXZ2b9BAfgRggHU7IA/uXc9hZanHm5fQWSyQ6Bi5Xpw+RwvTIT6Ti9+L0T
-	 EH+1kgJOrevg0BV8VZL5j7USQOreeT6T5zSfowoJEvxvzFTb60vdZiggF55eMZA45i0z4
-	 R+T7YNlxiDvTp1YSs3j1O4EFFCfsiqH/++Oe1WSsr45/jpx6PnrFDNTIWy+Y45XMbyQ==
+	t=1796218658;
+	b=KVpJT7SlAKp/CbrGCBrUeXO8ECnlKEkeapUfhb0WNr64nR/JE/JKR7zjIaTcEM4MEGIT
+	 FUUP40LGT7uUD0LKmAsRkwtAQJGjLbJQI4+a2FDq1dejJSYSMfBQ0mXUusSp3tCNpCLaB
+	 kiomkMRYAVKMzxpy75TphXumHC0AsnSye+3t8lt+SVcUYSNZYgEuR1pSmb7z9tI2m8Ama
+	 +dQoQNnDu5iSQfYhYjk4lGF8tVCiY1CTyvzDGBeAu7mwKBmsHgCSY8k8LiJ6GzovqRHiI
+	 n9gXANPWHA7JoxCqijRdvVYcFTzpCwi3HK+USs7vyEpkz05Z4LX+iPspYRSz6aRzebg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218624;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=FGQaq+8nVFgLYVDx9jeURfV74wybd37H2oWbiYZRpLI=;
-	b=TCZ0VDkqgOPk1n14KRiM+743Jv3QxVwU1Brux1owP9oAsrBuVcB/F2C6f8tTO69HiPOE
-	 KHNJ8s3gEyQIt7eBdjh+RYqdkViu1LRsFz5uqdEg+pbgLXRZ/lcAaPJerbe0D95qW6owR
-	 wnuDQJWjWXvqa0OWfmJHPgyOgkIEVOMwa6mHQXNzJ47gCy7UDuQ1uXpxbHeIV5oexRvuu
-	 jQGWd3dfpt9EaiQn/u0uuZN3xGKvHNj65AJqMcJZHsm+mW99g2ai48A/r96EFkeMn99/M
-	 l6xXvCc1soksp/6kfIwbcTCpKbfp5+pMh2AMMLR4HklqH8tcIYTZ6gpPGwTzW7uNOeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218658;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=2hDiGq7jSgNcgszfeZ2X9aDULK3oaWu5xqYXuOVznis=;
+	b=MDAovC0TeK8hlYicEBE2M/H7JLX16F8B1t2e+9PtAsa1d0/nv5EbNaTVyuyYHAf+Adsn
+	 V0MwS+4N75gm7elCy1gLKJvlU3BxhwixFia8UYXAmFbXwy75vzeIfB34TuYMmA2cRS2IS
+	 0QX3l/Ip+W2g7URFenwTDlK6ZDRqALGp0yD3jdRaghbtoPc0O9OxezQ/6pKTepUiMx4Gi
+	 rxBoMrbqV5lQx7YRnEy4ep2Y3tFbY1Y79KqlsAcd78hHQpDUf9Rfv0zh0Iy8LXsXeLaIG
+	 XcHH+nk8m3FzyNdJkCEyS9OvcX34SZ7oVXirVj6qsj6yz/fDgrAtis3ooB+vSpHtNBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KS7tidzX;
-	arc=none smtp.remote-ip=95.215.58.172
-Received: from mta1.migadu.com (out-172.mta1.migadu.com [95.215.58.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Z/TB3/bz";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1E9A606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:37:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1E9A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FA27606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:37:38 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=KS7tidzX
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=m1RZbROClu0Rx7NN1CCTI/GzE9JbTF1Si/uQe+9L0nI=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796218621; v=1; x=1796823421;
- b=KS7tidzXwewMIOADAvo0oMV/+GVfxqMGJmN53Mb8i41px4htIyZ7F/z3bYaY3t88dT0O4/6v
- eiTrqVsfONm8pzBkK5+w0t8Bjvph1E/wUZUViIc6QBmzu1HTv4U2Cw5YSz7blCj7KDfy85ZvCQK
- B59M2ITZQOLFMnKFwoR1YiJo=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 70b1def41e4049c4;
-	Wed, 02 Dec 2026 13:37:01 +0000
-X-Mizu-Trace-ID: 70b1def41e4049c4
-X-Migadu-Flow: FLOW_OUT
-From: Luka Gejak <luka.gejak@linux.dev>
-To: Ahmet Zeren <niko3x@proton.me>
-Cc: martin@rfdeck.de,
-	Ping-Ke Shih <pkshih@realtek.com>,
-	linux-wireless@vger.kernel.org,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFT rtw-next v3 2/2] wifi: rtw88: honour the retry count and NO_ACK of injected frames
-Date: Wed,  2 Dec 2026 14:36:56 +0100
-Message-ID: <179621860550.102138.11851901145907170904.rtw88-v3-monitor-followup@linux.dev>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <-RKOZlishhO6gG57mhaFLSgPTjmn_0O7YttBfVOiUO97-bH5BXEztFwPYHGXXhJsSEMaPomUhd00yt_5eO2IRgkd0ama4DWb5dNo8DiW2oc=@proton.me>
-References: <20261130-b4-rtw88-inject-v3-0-d79a5bd7f7b5@proton.me> <20261130-b4-rtw88-inject-v3-2-d79a5bd7f7b5@proton.me> <179610495596.388673.17226481768635307690.rtw88-v3-reply-2@linux.dev> <d7YfQC1QaUx2bBXEMuyjSm5n_nXLotvsVgnM3lEOntwQX5NWu3ud6RuyfWXkNkCwl1c8d0Pf0KLSAhoi4hOEI5EK5viJT2-D6fjEV_CGh20=@proton.me> <179614018754.510251.407796548731926771.rtw88-v3-patch-2-ccx@linux.dev> <20261201200157.Horde.pys6lNB6v7JanBQ-2MHPLkc@mail.your-server.de> <-RKOZlishhO6gG57mhaFLSgPTjmn_0O7YttBfVOiUO97-bH5BXEztFwPYHGXXhJsSEMaPomUhd00yt_5eO2IRgkd0ama4DWb5dNo8DiW2oc=@proton.me>
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z/TB3/bz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74E4D1F0089A;
+	Wed,  2 Dec 2026 13:37:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796218657;
+	bh=2hDiGq7jSgNcgszfeZ2X9aDULK3oaWu5xqYXuOVznis=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Z/TB3/bztxHVq7vX+hpT5Y/FrvTtA07PKCGjmwzZRAx3k/O+zsKqAgLBq5M98Hb5x
+	 1r0Mp+pGuiP5smL9OhRL+foQ5NNvS2bQ+Lsgn9t7ToX4eUi3jMvNLEjxsR4FqtLTUe
+	 4tha4vmgKGzMpqsuV6Icl1H3bUJdxbHhQrZ7rsE+Pd7elrZ8p388A8/+GSLjjzVRtb
+	 q4sV68uvO0LserOH0ZAbuxykWIqXz2NUOYwro4Np5gf8sCvoEUvMEq3Wn3jphFCuHx
+	 1aWlx/yyro7Nwrv1yffZgv2dQJr+ttJ3snUqV7FyHHIkmIgp+SvPXi5jCgZMHZrnYZ
+	 EAQJkWUCTJeFA==
+Message-ID: <42981348-b693-4374-b8d7-3520835ebb5f@kernel.org>
+Date: Wed, 2 Dec 2026 14:37:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,44 +51,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mm: compaction: skip DMA-pinned folios during isolation
+To: Harry Yoo <harry@kernel.org>
+Cc: Jialin Wang <wjl.linux@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Vlastimil Babka <vbabka@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Khalid Aziz <khalid@kernel.org>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kas@kernel.org
+References: <20261201154606.548937-1-wjl.linux@gmail.com>
+ <5cda167e-4e2b-4267-b6df-a85242684de7@kernel.org>
+ <aw91lU_1m__NsxVN@thinkstation>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <aw91lU_1m__NsxVN@thinkstation>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Ahmet,
+On 12/2/26 03:19, Harry Yoo wrote:
+> On Tue, Dec 01, 2026 at 06:48:01PM +0100, David Hildenbrand (Arm) wrote:
+>> On 12/1/26 16:46, Jialin Wang wrote:
+>>> Migration fails while a folio is pinned, so isolating it during compaction
+>>> wastes CPU. Currently, isolate_migratepages_block() only checks for extra
+>>> references when folio_mapping() is NULL (anonymous folios not in the
+>>> swapcache). Folios with a mapping are not checked, including:
+>>>
+>>> - shmem folios allocated by cudaHostAlloc() via
+>>>   mmap(MAP_SHARED | MAP_ANONYMOUS) and pinned by the NVIDIA driver
+>>>   with FOLL_PIN | FOLL_LONGTERM;
+>>> - shmem/memfd folios pinned by VFIO with FOLL_PIN | FOLL_LONGTERM [1];
+>>> - other folios that can be long-term DMA-pinned, such as swapcache
+>>>   folios, ramfs folios, and file-backed folios pinned read-only
+>>>   (without FOLL_WRITE).
+>>>
+>>> During direct compaction and kcompactd runs, compaction repeatedly
+>>> isolates these pinned folios, unmaps them via rmap, flushes TLBs, fails
+>>> migration, and restores the mappings. On GPU hosts with lots of pinned
+>>> memory and heavy high-order allocations, this makes direct compaction
+>>> very slow and keeps kcompactd at 100% CPU for long periods.
+>>>
+>>> Skip these folios early in isolate_migratepages_block(). To avoid
+>>> hurting other workloads:
+>>>
+>>> - Do not change cc->alloc_contig (such as CMA and virtio-mem).
+>>> - Only target FOLL_PIN, not every extra reference (such as FOLL_GET or
+>>>   short-lived pagecache references). Checking for any extra refcount
+>>>   could skip normal pagecache folios during read(), or folios with extra
+>>>   references that can still migrate (such as AIO ring folios).
+>>> - Add a helper folio_likely_dma_pinned() instead of calling
+>>>   folio_maybe_dma_pinned() directly. For folios without _pincount, it
+>>>   uses folio_expected_ref_count() so a folio mapped many times (around
+>>>   GUP_PIN_COUNTING_BIAS, i.e., 1024) is not always treated as pinned.
+>>> - Check folio_is_longterm_pinnable() so we do not skip folios in areas
+>>>   where long-term pinning is not allowed (such as ZONE_MOVABLE and
+>>>   MIGRATE_CMA). Any pin there must be short-term.
+>>>
+>>> Also move the !folio_test_lru() check right after
+>>> folio_get_nontail_page(). It makes sure folio_mapping(),
+>>> folio_likely_dma_pinned() (which may call folio_expected_ref_count()),
+>>> and the anonymous refcount check only run on LRU folios. If a page is
+>>> freed and reused as a non-LRU or typed page, we will not inspect its
+>>> non-LRU fields or risk hitting folio_expected_ref_count()'s
+>>> WARN_ON_ONCE().
+>>>
+>>> Benchmark results (8GB VM, 4 vCPUs, 5120MB of 4KB shmem pages pinned with
+>>> FOLL_PIN | FOLL_LONGTERM, 50 x 2MB GFP_TRANSHUGE allocations per trial,
+>>> with fragments memory, mean over 3 trials) [2]:
+>>
+>> But what about short-term pins that are long gone until you actually try migrating?
+> 
+> Forcing all long-term pins to migrate pages to an unmovable
+> pageblock would probably help here?
 
-I found one path that might explain why reopening on the same channel
-behaves differently.
+I recall discussing that a while ago at LSF/MM.
 
-On December 1, 2026 8:44:55 PM GMT+00:00, Ahmet Zeren
-<niko3x@proton.me> wrote:
+I think there were some concerns around added pinning latency and unpinning
+quickly after (long-term just means "possibly unbounded" in practice, not
+actually how long it will be).
 
-[ ... ]
-> Ping-Ke, have you seen the 8814A or 8812A stop transmitting on 5 GHz
-> after the monitor interface is set up again on the same channel?
+Because once you unpin it would be misplaced.
 
-If the monitor is the only interface up on that radio, taking it down
-and bringing it up again powers the chip off and on. mac80211 keeps
-the old channel definition across that cycle. When the monitor is
-reopened on the same channel, ieee80211_hw_conf_init() can leave out
-IEEE80211_CONF_CHANGE_CHANNEL. Without that flag, rtw_ops_config()
-can skip programming the channel even though the chip just restarted.
+-- 
+Cheers,
 
-Martin, could you capture the driver trace during the first setup and
-the second setup on the same channel with the stock modules? This
-should be enough to see whether the channel change reached rtw88.
-
-	sudo trace-cmd record -e mac80211:drv_stop -e mac80211:drv_start \
-		-e mac80211:drv_config
-
-Run the two setups in another terminal, then stop the recording with
-Ctrl+C and read the trace.
-
-	trace-cmd report
-
-In the drv_config output, ch is the change mask and bit 6 (0x40) is
-the channel change. If that bit is missing after the second start, we
-could try forcing the channel configuration at open. If it is set for
-the requested channel, I'd look at what rtw88 programs after the
-restart.
-
-Best regards,
-Luka Gejak
+David
