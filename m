@@ -1,39 +1,39 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796200840;
-	b=pLwmjU1+fLq5FmAmuDUeIJOO9mH2OCKEXWAvqGUfo7DZqWu0JQErV4ZtJFuhsyvKLZoP
-	 hxrtU3Aj2ecPQCkasGzcTbiEkpqnkcE65liyAMLBMbwMtPQgUBSlQZBumWzj+XcX4jBB0
-	 xbI9zQBzAg6t+K2+E3zyHGMlae64m496qKEEB8a+lGaANlvX9Gu22p4Y5oKnw7Uwohl9q
-	 z9HEM06WH3pVwEUWWTnv15UjCG3pgocrHoemrlnkSqe1g0qNbtrY0pIZ2oE0oD9WVh7/0
-	 wQlrRQTMoGPwe5dxdFsaemy8pIuLXWDZJV6TPCpJ0OVYZGZU/BlXHGs/kvX9lfrBTYg==
+	b=OByy4T4RrK53eh+xr72lJWnHc5lBh1k51gAQuhYHVVaRu5wBlAqZw62hfyfHsWk9hLKz
+	 p6WQflkW4Xthg7XnCicTDznn2bTuzkcb6RfSeuTd8+vp3OrtaqLAHxMLqED4EC3A8gGws
+	 BUQ5k90GGHpFJE5goEi+ZoT0Ax5NOwbDjqQHfUHnEjykWPlVjzhgYESx9rhEQYIUHBo6X
+	 02kR3jWtsAQ2wViWwPSz0bVPUQYup8p24btk5qy6hLkI61ypJTc/17IcbxsNCZTHyJVS6
+	 1NRURqO+Sm61BpmS3ctD5SuxuffjNzx8N6TYv0fyg2OPRRInvdZx+6LEazVGdn+WsUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796200840;
 	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
 	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=5a4gdUvZygk7wMpHqYWpzsvPksEktnfBv6SgSna7FJI=;
-	b=RLS6ofO8vw/hz4GZej1RP6bHqHqbXQesW6mxqbuSXpL5bzxHm0GNgK+mLTF86m1q2EMk
-	 3zGmqwoi2JhApPbZfqXy1BIGsaslo9IFrREVIxIfXXOsrYV/vY4a59r3cO5bwns/J4AO0
-	 SO7qrbMGTajWBR9VCNSrZMSa7wbrXo1qsoqrRFUr9tzIMxlg57PQaX02WwLpbGf4ElXu8
-	 N3q+VbUhW/vM9+ASONSgSgrkBbniuZYEau/6DvWlB+k1nQleeSbsbACLnZX7qmI44Xwa2
-	 M85YvHDK+2yaEa0yg3tJkeYc5wlwRIrsrByGVcgTP0EXGbvHb6aPki/WMDKDjwriSpQ==
+	bh=7ZOaIp6FtH04TbCKi/Wqn7s8I+/rSX6yt2maPAIpYKg=;
+	b=xJVHjhd2v/VFXYvXxdFWHc9Q+Zz2m3YdYW7s+xHi03lzheDsxsVaSVfTMg7GlqyNvJVl
+	 HlfyVWyqroHiWWuENTv7/Z/4/AKsgFYjiSs4OrURYd6/C5BaUTVFfQvWOAGlcos5tiBU8
+	 9AWwRgppb2elYPAg1CyGFTsNOqOcVC2MmAZJtVQIpw9IgJjgDri6ndjjck/AXt+MVlgvY
+	 B/8011qd8rr3BNDV3fQUWuJfAGzgD74F+8LznhgqMoAQ+N8Ez4KsnrtDT/lXl7gSGOMzW
+	 vGPGXf6/tdICS+W8WzEe3SmevrlM61KfdOWOw/sOHqUmcrKxG4E+/0iIJ5/fmP1sOYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=motor-comm.com;
 	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.124
-Received: from out28-124.mail.aliyun.com (out28-124.mail.aliyun.com [115.124.28.124])
+	arc=none smtp.remote-ip=115.124.28.196
+Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E101606A6B0;
-	Wed,  2 Dec 2026 08:40:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E101606A6B0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2E5F606A6A5;
+	Wed,  2 Dec 2026 08:40:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2E5F606A6A5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07572671|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00780706-0.00041437-0.991779;FP=11707007026674192018|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=20;RT=20;SR=0;TI=SMTPD_---.kEtRdhO_1796200829;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kEtRdhO_1796200829 cluster:ay29)
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07447997|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.0609372-0.00119208-0.937871;FP=9250157689650681492|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034254;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=20;RT=20;SR=0;TI=SMTPD_---.kEtRdg0_1796200828;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kEtRdg0_1796200828 cluster:ay29)
           by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 16:40:30 +0800
+          Wed, 02 Dec 2026 16:40:29 +0800
 From: Kyle Switch <kyle.switch@motor-comm.com>
 To: andrew@lunn.ch,
 	olteanv@gmail.com,
@@ -55,9 +55,9 @@ Cc: devicetree@vger.kernel.org,
 	jianmin.wang@motor-comm.com,
 	wei.zhang@gl-inet.com,
 	sijia.huang@gl-inet.com
-Subject: [PATCH net-next v18 2/6] net: dsa: motorcomm: use max_ports in series for port bounds checking
-Date: Wed,  2 Dec 2026 16:40:18 +0800
-Message-Id: <20261202084022.3716891-3-kyle.switch@motor-comm.com>
+Subject: [PATCH net-next v18 1/6] net: dsa: motorcomm: initialize dsa_switch based on chipid
+Date: Wed,  2 Dec 2026 16:40:17 +0800
+Message-Id: <20261202084022.3716891-2-kyle.switch@motor-comm.com>
 X-Mailer: git-send-email 2.25.1
 In-Reply-To: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
 References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
@@ -72,68 +72,169 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Replace the hardcoded YT921X_PORT_NUM macro with the per-series
-max_ports field in port validation and in the internal mii_bus
-phy_mask setup. This removes family-specific constants from the
-common code path and simplifies adding new switch families with
-different port counts.
+Replace the hardcoded dsa_switch configuration in yt921x_mdio_probe()
+with a data-driven lookup by the chip ID and Major. This is a preparation
+step for supporting additional chips in the YT92xx family.
 
-Validate max_ports against the size of priv->ports (and the u32
-width of phy_mask) before using it in GENMASK().
+Introduce struct yt92xx_series to describe per-chip properties
+(max_ports, num_lag_ids, ageing_time_min/max, dscp_prio_mapping_is_global,
+assisted_learning_on_cpu_port, switch_ops and mac_ops), and populate a
+yt92xx_series_table[] indexed by enum yt92xx_mode. yt92xx_register_switch()
+reads YT921X_CHIP_ID, extracts the major revision, looks up the matching
+series and fills in ds->ops, ds->phylink_mac_ops and the remaining
+dsa_switch fields from it.
 
-No functional change for existing YT921X devices, as their
-max_ports equals YT921X_PORT_NUM.
+The table currently contains a single YT921x entry covering the
+YT9215 and YT9218 majors, so behaviour is unchanged. Store the matched
+series in yt921x_priv for later use.
 
 Reviewed-by: Andrew Lunn <andrew@lunn.ch>
 Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- drivers/net/dsa/motorcomm/mdio_bus.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ drivers/net/dsa/motorcomm/chip.c | 74 ++++++++++++++++++++++++++++----
+ drivers/net/dsa/motorcomm/chip.h | 19 ++++++++
+ 2 files changed, 85 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
-index a4062e6b0f00..a06e2cc94a3e 100644
---- a/drivers/net/dsa/motorcomm/mdio_bus.c
-+++ b/drivers/net/dsa/motorcomm/mdio_bus.c
-@@ -113,7 +113,7 @@ static int yt921x_mbus_int_read(struct mii_bus *mbus, int port, int reg)
- 	u16 val;
- 	int res;
+diff --git a/drivers/net/dsa/motorcomm/chip.c b/drivers/net/dsa/motorcomm/chip.c
+index 82f364986aeb..197dadb1046a 100644
+--- a/drivers/net/dsa/motorcomm/chip.c
++++ b/drivers/net/dsa/motorcomm/chip.c
+@@ -2699,6 +2699,68 @@ static const struct dsa_switch_ops yt921x_dsa_switch_ops = {
+ 	.setup			= yt921x_dsa_setup,
+ };
  
--	if (port >= YT921X_PORT_NUM)
-+	if (port >= priv->series->max_ports)
- 		return U16_MAX;
- 
- 	mutex_lock(&priv->reg_lock);
-@@ -131,7 +131,7 @@ yt921x_mbus_int_write(struct mii_bus *mbus, int port, int reg, u16 data)
- 	struct yt921x_priv *priv = mbus->priv;
- 	int res;
- 
--	if (port >= YT921X_PORT_NUM)
-+	if (port >= priv->series->max_ports)
- 		return -ENODEV;
- 
- 	mutex_lock(&priv->reg_lock);
-@@ -155,6 +155,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
- {
- 	struct device *dev = yt921x_priv_to_device(priv);
- 	struct mii_bus *mbus;
-+	u32 max_ports;
- 	int res;
- 
- 	mbus = mdiobus_alloc();
-@@ -167,7 +168,12 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
- 	mbus->read = yt921x_mbus_int_read;
- 	mbus->write = yt921x_mbus_int_write;
- 	mbus->parent = dev;
--	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
-+	max_ports = priv->series->max_ports;
-+	if (max_ports == 0 || max_ports > ARRAY_SIZE(priv->ports)) {
-+		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
-+		return -EINVAL;
++static const struct yt92xx_series yt92xx_series_table[] = {
++	[YT92XX_MODE_YT921X] = {
++		.name = "YT921x",
++		.max_ports = YT921X_PORT_NUM,
++		.num_lag_ids = YT921X_LAG_NUM,
++		.ageing_time_min = 1U * YT921X_AGEING_TIME_UNIT,
++		.ageing_time_max = U16_MAX * YT921X_AGEING_TIME_UNIT,
++		.dscp_prio_mapping_is_global = true,
++		.assisted_learning_on_cpu_port = true,
++		.switch_ops = &yt921x_dsa_switch_ops,
++		.mac_ops = &yt921x_phylink_mac_ops
++	},
++};
++
++static const struct yt92xx_series *yt92xx_series_lookup(u32 major)
++{
++	if (major == YT9215_MAJOR || major == YT9218_MAJOR)
++		return &yt92xx_series_table[YT92XX_MODE_YT921X];
++	else
++		return NULL;
++}
++
++static int yt92xx_register_switch(struct dsa_switch *ds)
++{
++	struct yt921x_priv *priv = dsa_to_yt921x_priv(ds);
++	struct device *dev = yt921x_priv_to_device(priv);
++	const struct yt92xx_series *series;
++	u32 chipid;
++	u32 major;
++	int res;
++
++	mutex_lock(&priv->reg_lock);
++	res = yt921x_reg_read(priv, YT921X_CHIP_ID, &chipid);
++	mutex_unlock(&priv->reg_lock);
++	if (res) {
++		dev_err(dev, "Failed to read Chip ID with errcode: %d\n", res);
++		return res;
 +	}
-+	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
++
++	major = FIELD_GET(YT921X_CHIP_ID_MAJOR, chipid);
++	series = yt92xx_series_lookup(major);
++	if (!series) {
++		dev_err(dev, "Unknown Chip ID: 0x%x, or unknown Major: 0x%x\n",
++			chipid, major);
++		return -ENODEV;
++	}
++	priv->series = series;
++
++	ds->assisted_learning_on_cpu_port =
++		priv->series->assisted_learning_on_cpu_port;
++	ds->dscp_prio_mapping_is_global =
++		priv->series->dscp_prio_mapping_is_global;
++	ds->ageing_time_min = priv->series->ageing_time_min;
++	ds->ageing_time_max = priv->series->ageing_time_max;
++	ds->num_lag_ids = priv->series->num_lag_ids;
++	ds->num_ports = priv->series->max_ports;
++	ds->ops = priv->series->switch_ops;
++	ds->phylink_mac_ops = priv->series->mac_ops;
++
++	return 0;
++}
++
+ static void yt921x_mdio_shutdown(struct mdio_device *mdiodev)
+ {
+ 	struct yt921x_priv *priv = mdiodev_get_drvdata(mdiodev);
+@@ -2741,6 +2803,7 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
+ 	struct yt921x_reg_mdio *mdio;
+ 	struct yt921x_priv *priv;
+ 	struct dsa_switch *ds;
++	int res;
  
- 	res = of_mdiobus_register(mbus, mnp);
- 	if (res) {
+ 	priv = devm_kzalloc_obj(dev, *priv);
+ 	if (!priv)
+@@ -2767,15 +2830,10 @@ static int yt921x_mdio_probe(struct mdio_device *mdiodev)
+ 
+ 	ds = &priv->ds;
+ 	ds->dev = dev;
+-	ds->assisted_learning_on_cpu_port = true;
+-	ds->dscp_prio_mapping_is_global = true;
+ 	ds->priv = priv;
+-	ds->ops = &yt921x_dsa_switch_ops;
+-	ds->ageing_time_min = 1 * 5000;
+-	ds->ageing_time_max = U16_MAX * 5000;
+-	ds->phylink_mac_ops = &yt921x_phylink_mac_ops;
+-	ds->num_lag_ids = YT921X_LAG_NUM;
+-	ds->num_ports = YT921X_PORT_NUM;
++	res = yt92xx_register_switch(ds);
++	if (res)
++		return res;
+ 
+ 	mdiodev_set_drvdata(mdiodev, priv);
+ 
+diff --git a/drivers/net/dsa/motorcomm/chip.h b/drivers/net/dsa/motorcomm/chip.h
+index fc315f1d8f87..b58b47883b91 100644
+--- a/drivers/net/dsa/motorcomm/chip.h
++++ b/drivers/net/dsa/motorcomm/chip.h
+@@ -18,6 +18,7 @@
+ #define  YT921X_SMI_READ			YT921X_SMI_RW
+ 
+ #define YT921X_SWITCHID_NUM		4
++#define YT921X_AGEING_TIME_UNIT	5000U
+ 
+ #define YT921X_RST			0x80000
+ #define  YT921X_RST_HW				BIT(31)
+@@ -503,9 +504,27 @@ static inline u16 yt921x_info_ports_mask(const struct yt921x_info *info)
+ 	return info->internal_mask | info->xmii_mask | info->serdes_mask;
+ }
+ 
++enum yt92xx_mode {
++	YT92XX_MODE_YT921X,
++	YT92XX_MODE_MAX,
++};
++
++struct yt92xx_series {
++	const char *name;
++	unsigned int max_ports;
++	unsigned int num_lag_ids;
++	u32 ageing_time_min;
++	u32 ageing_time_max;
++	u32 dscp_prio_mapping_is_global;
++	u32 assisted_learning_on_cpu_port;
++	const struct dsa_switch_ops *switch_ops;
++	const struct phylink_mac_ops *mac_ops;
++};
++
+ struct yt921x_priv {
+ 	struct dsa_switch ds;
+ 
++	const struct yt92xx_series *series;
+ 	const struct yt921x_info *info;
+ 	unsigned int meter_slot_ns;
+ 	unsigned int port_shape_slot_ns;
 -- 
 2.25.1
 
