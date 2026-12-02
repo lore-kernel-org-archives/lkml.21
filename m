@@ -1,66 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224431;
-	b=w4prieZUgv454kWnahIIY0rjw5/F4JpeSh7y5leqnEkGjknR8VCCbnB820C8Tzwp+SML
-	 wN8bklgHN1Okgsf6bCt9La7BN6yk8tNP9zzGs+XBRtuRCnsxLq7J563sx9kOP9iFkv29h
-	 umfvB5nDUWexE7wWygaIgclE3KJdScMK8eIvHb+D8GjCFHFasalQCHNA19lc9qAgSDWSg
-	 9SakkLtxf2ktVI6QSweWu9cLkLZ/ufVh3emzwdVJ6a9AbB0ZsYyTbOQ1TbkAWRnO6eEnA
-	 dB4XxCQL7qUhMwFK7UggjVepmU5m5OmBPBI5ZXZMkvJaaKzkQAs+2rVHUOtYQlRAoGQ==
+	t=1796224438;
+	b=Ki2HMBxbvsqc42HrsEz3HIQT7m6hZfUoXhqLqbvcFwIatTnJfYdM5MrbMX/ULu/d2h1B
+	 +6ZIOw242RwZjp8UiEdUeLL2l0sWy6MOzHI3kG776DdHskQuR7HCFWasqFt7uPmIrk48Y
+	 yEtVMSB0hnZePmvuPHe632+gdbrTlHRAp/WFWFwYZCFA9SZyWsMCc6ZuYyxB4KeMmr/PS
+	 RVOxM2CL0AUNnWBL3SrZMpbNGVeP/ByHAfrt5AvuYMyO31Oo4muVCSZwHrm8+4Hm3jBWV
+	 7Z8z7OztWgzMAaelJZ1vMDElZHMrCk91egu4411WEWhf1MJFeMPK7N18k7c/tjzHxcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224431;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224438;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=uIOl64jA3OLTG5464U6OVbyKqYSBo7AJdhj/C7HdUMg=;
-	b=0eqW2dr006T1NMrJeNw36UZOk/YbPxm7ApVCXDIG6FlALJOM7QhQBRmh8qQtD2XKx1kb
-	 Sxd1Q2NP0MtTRA7cFmTEy8GpCGwXWONglcC+u93+vl0hG2KObBL2txoH2TiSlVzy3v60u
-	 GOJBp7dV02Ir4bqPr5XBcV5nF8c7cC3jrU0MY6NwPmCZZk52RLXjcLF2xIM6ehvde8/Bp
-	 npz94t/AuG05c/yNw5mCHDm36taPYAdcEoQseem97o5vP14Ua1n4BcQjK/NLJVv6qpnbD
-	 XFZq5KlAq5gjETw94uNuI5QBuYkQf8B2Xetp+uS7rHFCAnqSeSn+HfCv90D6E6pObNg==
+	bh=lhB2mPOJpr9qOyCtjmBZarVDa3qfkw6P930d7idSsN0=;
+	b=oeMP+hddd00/jW5eTGXRv99iacuaSdpAtlgWBZV91Ucj6qVAN6yls9z3Y1iVHiOC7ncS
+	 ct2rQC5UEtRlZjBfLj9kHCseICOg7SYQEWRPK4FmCMSvJ4tjeWWX3rJDc2Rvkh7JkIXwp
+	 /q10lLRAPCmoDl5LhaqOlmN6pSqvDAKzLYbyaOpAhByJqeUOPbVOW/btiMBxrLUu4l+9J
+	 uBgVbN4jKivAb6fUUdjo5oOsb4XVR/nQ4wZDIoR7HhIPrWKIvqWWO0ODIQxy4ucB9iEZe
+	 4owviQusNtHFZ0vqq9uLFP/6lfqvH+sEDXOnfWrXUfHMZW62TF6ZuplQvxC4WJ/3XOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=aja8sgGr;
-	arc=none smtp.remote-ip=199.89.1.16
-Received: from 013.lax.mailroute.net (013.lax.mailroute.net [199.89.1.16])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfP4hcqM;
+	arc=none smtp.remote-ip=209.85.208.46
+Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49BEE606A31A;
-	Wed,  2 Dec 2026 15:13:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49BEE606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39467606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:13:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39467606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=aja8sgGr
-Received: from localhost (localhost [127.0.0.1])
-	by 013.lax.mailroute.net (Postfix) with ESMTP id 4jfh9V4KjSzlfvpx;
-	Wed,  2 Dec 2026 15:13:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1796224427; x=1798816428; bh=uIOl64jA3OLTG5464U6OVbyK
-	qYSBo7AJdhj/C7HdUMg=; b=aja8sgGrCs/cH1WZojBFim81VJR9WQuxy+onDbC/
-	FISy1t2oktOX5j1dtBPjqvDyOLm4uVS3FDa1YENUmvCZXPWNCdJ1ruRv2ByRVp1w
-	vUKRPXr8bAVkFOIX3ZCtJGrJt/fv3vj9F7wPmIGOSjuXCFO8BwwsvvvdPGTB/2Jl
-	F/TGnXhp9iaoU7jZDz4UZJRjjeyGNlVmRuZGZzNKbtT6C61fjS3W0bRVeR0StT07
-	6S8d1vjvAPl6IcdwHj6ekXuGIVggg8xarOLFdv/kJDleAJVg0LfcX9qhpDt29jbp
-	FhBy5QQxVYvYjmulTUWf/+7ShILLS1sdIL//yBz7Ywj/0g==
-X-Virus-Scanned: by MailRoute
-Received: from 013.lax.mailroute.net ([127.0.0.1])
- by localhost (013.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id KVr2ldWRwTrE; Wed,  2 Dec 2026 15:13:47 +0000 (UTC)
-Received: from [192.168.0.215] (c-24-6-239-25.hsd1.ca.comcast.net [24.6.239.25])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 013.lax.mailroute.net (Postfix) with ESMTPSA id 4jfh9R3ZxJzlfvpw;
-	Wed,  2 Dec 2026 15:13:47 +0000 (UTC)
-Message-ID: <c0e8b71b-e526-4e9a-8f96-ece849e5201d@acm.org>
-Date: Wed, 2 Dec 2026 07:13:46 -0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfP4hcqM
+Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6bc0eb8c77dso4259091a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:13:57 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796224437; x=1796829237; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lhB2mPOJpr9qOyCtjmBZarVDa3qfkw6P930d7idSsN0=;
+        b=rfP4hcqM8d208bqI4FfH5uiwPxNSPN9SZGG1ep6VzCwbdH9G5VU6KqXee7zf/bdt2F
+         jduz3Q8tQdGEQbQs0hAnce6RHUgk7WPp2wTvOslO5kikT6jycaSXgZr7C+97kRUUjw50
+         YlwIDj2pBO2IRv6Mw8z7p98da36XO9UbJMcUVUdeOGYheNVyWByH/b/+Ze2so+2K+MUr
+         7bAx/dEGGojTEIUF8f+s4U7aQlTGvRLUGMVBzgkcyMWPdfSSkH0VFejGQVgX9mlwJ0yf
+         CMIM3BlxbRqB7zEk+DF4BHStDxDatNPf7mH9lgLh/w/7NsKtn1b5GoYAeh3sQg19HGzY
+         LoQA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796224437; x=1796829237;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lhB2mPOJpr9qOyCtjmBZarVDa3qfkw6P930d7idSsN0=;
+        b=aXak4Y9OUKoYzoh1djq3SF70n9AuS6kTMPpBRzkyDy3sbNkf7CrdCzxqK7eEWl/dBR
+         KepGl8iKbbq/1zLhusAIbX5YzGBoQ1PaTGCwvIDycCJ54c9wTAQwMEltONrM53vhgxd7
+         zoHznZKg39UCGDgE3XASnQs1Ims6xprANAs7lvaNYhkxEVelhg/9UveFOwj+0aYM8AA2
+         cEWH520ZhdZmjbS2xlF20orzgE0LdxY/45RyHHnXdYnyLB9zdyu9Quw6OOeg0PMo7Nce
+         nsyuBi1Sf/l260IlOvDSowQfoqddYT6k+pKyNdj4cE9YG+MY+8Xwcf+QwyirlHuG4dVU
+         qd6Q==
+X-Forwarded-Encrypted: i=1; AL+hErF0incnQLYGuFnAWRfRDyPXdPVatLxwpbJJjlXH7hAtc65No/DNNERL+r1406N55HbkU+Xh8QCGVOCuIb8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/rUo/3JoH7RVfMlyQjI/teoaeaQZm+qlpVaZDrJqpj8pDnSJAT
+	pGQBICB2aY8rPn1RNLAGeWdC919Pa9I0jXnVeQ/dsMQN/zlthLjE78s5
+X-Gm-Gg: AZFdTZcyy+aabZFBfpZnWC1hG+A+sXHtwJCcNf0JXepuvhtFhW656o0MYxeN1I8Jf43
+	PqJ9FFuc36BTOP/8xAJeLnFm58YVHU5QCa7sTiYp0d1NI9pWF7uv9qGnVEjTsB8zWTyOoQQU6rq
+	pA0i6Ds6w4BgvJcv30qx9Eqt5ljMKN/VxPLztPjhekEktr1Ot5a33KvJ3xLtcqhw0ppCqd29NYl
+	TQqf15kBK+X0Z1VtCczl01ydeINj5vFK8qr/rAb+V916onNpyMmwu4QL8V6tdaR4ibqNYVqfFaB
+	3xhmOp7x/kB4HV0XrWShM0GOjjUN3auSUXAWlZFDuEi4No2AH3Zj9YKp9d/xXWUDnUs0Y6fbvs7
+	BpdWjtmfA9xqnGYK/7ho72bxCUKb1ovs8fvf/su6JcAT1nip7Fs9uQNzrlsXoMF87rPv7MWJK6L
+	mXt7RHY2Nh6EaIesnh7Ujuxv2v+Ty7F1kcVDsdUns++Mfsa+Jhfnf+Hw0L7/I7+ae2Xq0Etckuc
+	n3sW6qKM2lb6n8xLLnr2oFn60o23LRg7h52w1f6HV7gXHeTa8UWEjjbtFQlAK6KNbkPJ6tB9Pcy
+	7ZM3uhiEyMA00JuFnpQh0YncIrNm
+X-Received: by 2002:a05:6402:1941:b0:6ba:7b46:7885 with SMTP id 4fb4d7f45d1cf-6ba7b468283mr24347251a12.11.1796224436326;
+        Wed, 02 Dec 2026 07:13:56 -0800 (PST)
+Received: from [10.10.0.155] ([85.105.252.11])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6ba7b9570e9sm14864449a12.36.2026.12.02.07.13.53
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 07:13:56 -0800 (PST)
+Message-ID: <be0cdea2-c076-4845-9293-178c95b54fcb@gmail.com>
+Date: Wed, 2 Dec 2026 18:13:51 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,46 +93,47 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9] loop: defer the queue limits clear to a workqueue
-To: Tao Cui <cui.tao@linux.dev>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org,
- Shin'ichiro Kawasaki <shinichiro.kawasaki@wdc.com>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Tetsuo Handa <penguin-kernel@I-love.SAKURA.ne.jp>, cuitao@kylinos.cn
-References: <20261126054223.176824-1-cui.tao@linux.dev>
- <20261126135628.495497-1-cui.tao@linux.dev>
- <46cefe96-a193-40f9-bc1a-facc73cf6afa@acm.org>
- <0523850b-2049-41ff-8dfa-ca3a8f055a5f@linux.dev>
- <6eed3fd1-3c0e-42ac-8d86-634522516f05@acm.org>
- <2FD3BF4D-509E-4A3E-B605-D6DD16226148@linux.dev>
- <364fdb6c-bb22-425d-8109-c954e269fff0@acm.org>
- <232e31ac-6e41-443f-a708-4e41a14a0c76@linux.dev>
+Subject: Re: [PATCH 2/3] platform/asus: asus-wmi: Use __free(kfree) in
+ asus_wmi_evaluate_method_buf()
+To: Denis Benato <denis.benato@linux.dev>,
+ Corentin Chary <corentin.chary@gmail.com>, "Luke D. Jones"
+ <luke@ljones.dev>, Hans de Goede <hansg@kernel.org>,
+ =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261202-asus-wmi-eval-buf-v1-0-640c12d437dc@gmail.com>
+ <20261202-asus-wmi-eval-buf-v1-2-640c12d437dc@gmail.com>
+ <e15170ea-7eaa-4389-b2c2-f7d47af13999@linux.dev>
 Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <232e31ac-6e41-443f-a708-4e41a14a0c76@linux.dev>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+From: Bartu Alev <bartualev@gmail.com>
+In-Reply-To: <e15170ea-7eaa-4389-b2c2-f7d47af13999@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/1/26 5:14 AM, Tao Cui wrote:
-> Done: the work item is now queued on a dedicated unbounded workqueue
-> (loopc%d) instead of lo->workqueue, and lo_free_disk() drains that
-> workqueue before the loop_device is freed, so outstanding clear work
-> items cannot outlive it.
-> 
-> On the deadlock concern: I could not trigger it on either queue
-> placement, despite trying fairly hard with an adversarial mix of
-> LOOP_SET_BLOCK_SIZE, LOOP_SET_DIRECT_IO, write-zeroes and rebind churn
-> (600 rebinds, 10,000 queue-limits updates, up to 56 concurrent failing
-> requests, stacked loop devices) under PROVE_LOCKING.  The backing
-> files in these tests are memory-backed, so the drain times are short.
-> The failure reporting stays at exactly one per binding throughout, and
-> no report, hang or deadlock was observed with either the shared or the
-> dedicated workqueue.
-> 
-> The full suite (loop/011, the concurrency sweep and the mkfs/unbind
-> stress) also runs clean on both kernels.
-Has v10 of this patch already been posted?
 
-Thanks,
 
-Bart.
+On 12/2/26 5:45 AM, Denis Benato wrote:
+> obj was assigned here, you moved it up but I can't see any reason for that,
+> in fact moving it up only increase the possibility of an allocation immediately
+> freed due to an error (like the return -EIO).
+> 
+> Move the obj __free line here.
+
+__free(kfree) does not allocate anything and is a no-op when
+output.pointer is NULL. The reason I placed it before the
+ACPI_FAILURE(status) check is an ACPICA quirk in
+drivers/acpi/acpica/nsxfeval.c: acpi_evaluate_object() calls
+acpi_ut_initialize_buffer() (allocating return_buffer->pointer) before
+acpi_ut_copy_iobject_to_eobject(). If copying fails with AE_TYPE or
+AE_SUPPORT, acpi_evaluate_object() goes to cleanup_return_object without
+freeing return_buffer->pointer, so output.pointer can be non-NULL on an
+error return.
+
+That said, if you and Ilpo prefer placing the __free(kfree) declaration
+after the ACPI_FAILURE(status) check, i am move it down in v2.
+
+> 
+> Yeah... I think that this should be patch 1, but Ilpo might have
+> a different opinion... At the same time 8 lines changes in two
+> patches where half of the first patch gets dropped on the second
+> looks like a bit of an overkill to me.
+> 
