@@ -1,63 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796224565;
-	b=ucv4uhWckcOIVbkJ2umepCT45HdF3iSKdFpuKpj8UYzalDOeyia92uLVSg49TXihUrcx
-	 Zh99M6gdBXvUu1EoesOQH69WiFRCx6/XRnb0akXRFyMXn8ea1qDEDMu+LowTsOQdJZ/v+
-	 eBGR6QA5OH/Xm06odWWf3xN2LfcW9xQknkcOUEPs8ECQ6ujn+8iuONn0GJd86CSySG+/e
-	 9leek4VVDnnrXJnKLLhXUlhAUM+vMl419H2RLN81EveGIoYfe0RKYN6kVuNz5iMfAJaC1
-	 X8IuEIJcO9NVwE13pV2PKcCn6kblnO+OQ3Ao8fydMJKflZejHqBA8BnGC+TA+fjoMDQ==
+	t=1796224584;
+	b=OoSaGBrbHYG92P7mRtMqOq0B+m7ZcxolOyjvvyeNvK09YGxOpwwAmWWrEh6t1kv/BQLL
+	 a0Giqqt53ZeTy6gsIUG6SHMjDpiVASVMR/yW5NbLWaCjjoD6PC6pEsvNsabLB0ZOuSBDG
+	 O0LPM7auCg++idziDzG87KoZyACgVYi4OUOTVXEZ1gri4OfVu86u62BUh2MW1o8VlVXL/
+	 UHQepBBbhPfjH+Xzy0Ow+bDBm0kEiK/orOGIDkgVkbqPzS3wNC6STK33q6Rat/QYbTWvq
+	 LG7hBqGEzRbAxKPqM97UwOTiEHYcRS55bksA/iCM16sIdMuGDKWLIlm9fNrxRu8UBbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224565;
-	h=DMARC-Filter:Received:Received:Received:Received:From:To:CC:
-	 In-Reply-To:References:Subject:Message-ID:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer:X-FB-Internal:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=VbRegQrXhppjhMrZSNYKi6KNc2uES7pK/2dbfGqCHZU=;
-	b=jjIQx9c+xKM1wZ+zlMzNLAta91zBNpfCVEqpc4Au4sTeITIjUr8J7cEwPOemM0qbqUlX
-	 XNqyZB/21ufZjqXo+GQWOjC4nHz34eDGtoPzHqMwfnZ4PmfHr/JPUiZPvdvvyj5y9fzcJ
-	 3/QwelfomOthgukgusPWRfcrGW0Fjrr/LclR6MQaFSEUc6MlcZ23CRNJuQYB/uz/Yfsxh
-	 UG9Im2H5BEYk2Hjv13h/B8uSAXeGpOFOBBuzo78OToJfJF9el3OvW+RTFPtJFYJquAdaM
-	 d18GgMlQ8vTL095qTyz1i91EKYiWH3zQffYlQsc8X3MH8XZxS0xrRkMZ/tPaayHfVhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224584;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 Content-Language:From:In-Reply-To:Content-Transfer-Encoding:
+	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
+	 X-CMS-RootMailID:References;
+	bh=yBCtVYIJQISW7YhqGBT5swU4Wo/M5GVpktzOchstFC0=;
+	b=mes6/xp7FPrMa+GSAo805RZNx5jFJXmDnFhx9cS0Aq32DCyJs/WiJPBnxwP+arYlDlWr
+	 VvdfLbWvIiTgSab04cW7faaVhtbdIWJqyJs3O4oDCbW1nIzjnYjrMIvCC+P84XVGwi1iI
+	 2wKTpVUdFaPhEXpi8hqbBNfvQWl2CMijHeIQrsUyqBVRd9Ooe/4pZubnT5o2Q7daPqF0N
+	 0d3ifRvv+gXRA1hC4KmAxhgyROztoVRHUSpiroC10w3vWnPpjl6tapb8N1m43atA6F0+O
+	 TP9hWMW86ljI1wvfuuoiIrMSSy7h/iA7fQLOOvlbJ4BOxDvIjZTy6bYCDOsdeqF3/uQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=kernel.org;
-	spf=pass smtp.mailfrom=meta.com;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samsung.com;
+	spf=pass smtp.mailfrom=samsung.com;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b="W+OzmS/C";
+	arc=none smtp.remote-ip=210.118.77.11
+Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BF40D606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:16:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BF40D606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
-Received: from pps.filterd (m0109333.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERNEs2517283
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 07:16:04 -0800
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja1vkypc6-19
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 07:16:03 -0800 (PST)
-Received: from twshared36151.31.frc3.facebook.com (2620:10d:c0a8:1b::30) by
- mail.thefacebook.com (2620:10d:c0a9:6f::8fd4) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
- 15.2.2562.56; Wed, 2 Dec 2026 15:15:53 +0000
-Received: from devbig197.nha3.facebook.com (localhost [IPv6:::1])
-	by devbig197.nha3.facebook.com (Postfix) with ESMTP id 71D202FE84E89;
-	Wed,  2 Dec 2026 07:15:36 -0800 (PST)
-From: Keith Busch <kbusch@kernel.org>
-To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-        Chaitanya Kulkarni <kch@nvidia.com>,
-        Lin Tzu Yang <rongh7426@gmail.com>
-CC: <linux-nvme@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-In-Reply-To: <20261201110448.893469-1-rongh7426@gmail.com>
-References: <20261201110448.893469-1-rongh7426@gmail.com>
-Subject: Re: [PATCH] nvmet: use scnprintf() in the passthru device_path
- show
-Message-ID: <179622453646.3405999.15440461734450498295.b4-ty@kernel.org>
-Date: Wed, 2 Dec 2026 07:15:36 -0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D191B606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:16:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D191B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=W+OzmS/C
+Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
+	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202151620euoutp0112c7713a0eafe5ef8f1ad1304db3c0b7~teL1NDYnu3233332333euoutp01V
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:16:20 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202151620euoutp0112c7713a0eafe5ef8f1ad1304db3c0b7~teL1NDYnu3233332333euoutp01V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
+	s=mail20170921; t=1796224580;
+	bh=yBCtVYIJQISW7YhqGBT5swU4Wo/M5GVpktzOchstFC0=;
+	h=Date:Subject:To:Cc:From:In-Reply-To:References:From;
+	b=W+OzmS/CZcVF0yQ1qsotaGMq0S5RRA9/fnzc1+picmC0qfpVcmpULdTDozOZrKQCC
+	 iFiQ9ENsyjuXlbq9v5PA2Jm0T4vWh5/Qi6jwYymyzU+WmQSzJTntOwLKf1+AVXlQQG
+	 9aASE312qfvSEk0g1e4ysnWnympV7Z310dMyrijM=
+Received: from eusmtip1.samsung.com (unknown [203.254.199.221]) by
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202151620eucas1p2f73d141154163ce115e0623c8e7c8b8a~teL0ubY5U1981919819eucas1p2t;
+	Wed,  2 Dec 2026 15:16:20 +0000 (GMT)
+Received: from [106.210.134.192] (unknown [106.210.134.192]) by
+	eusmtip1.samsung.com (KnoxPortal) with ESMTPA id
+	20261202151619eusmtip175497445bdbc009fca91b15a7c877d8c~teLziXwHJ3171231712eusmtip1M;
+	Wed,  2 Dec 2026 15:16:18 +0000 (GMT)
+Message-ID: <e656d896-e59f-4f49-a7a7-91e702d77e88@samsung.com>
+Date: Wed, 2 Dec 2026 16:16:18 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,46 +64,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Betterbird (Windows)
+Subject: Re: [PATCH 1/4] media: venus: use dma_iova_size() to check the
+ reserved IOVA size
+To: Jason Gunthorpe <jgg@nvidia.com>, Bryan O'Donoghue <bod@kernel.org>
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>, iommu@lists.linux.dev,
+	linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+	kvm@vger.kernel.org, linux-kernel@vger.kernel.org, Robin Murphy
+	<robin.murphy@arm.com>, Joerg Roedel <joro@8bytes.org>, Will Deacon
+	<will@kernel.org>, Leon Romanovsky <leon@kernel.org>, Sibi Sankar
+	<sibi.sankar@oss.qualcomm.com>, Honglei Huang <honghuan@amd.com>,
+	prakash.gupta@oss.qualcomm.com, Alex Williamson <alex@shazbot.org>, Dikshita
+	Agarwal <dikshita.agarwal@oss.qualcomm.com>, Abhinav Kumar
+	<abhinav.kumar@linux.dev>, Mauro Carvalho Chehab <mchehab@kernel.org>, Hans
+	Verkuil <hverkuil+cisco@kernel.org>, stable@vger.kernel.org
+Content-Language: en-US
+From: Marek Szyprowski <m.szyprowski@samsung.com>
+In-Reply-To: <20261130195457.GW114472@nvidia.com>
+Content-Transfer-Encoding: 8bit
+X-CMS-MailID: 20261202151620eucas1p2f73d141154163ce115e0623c8e7c8b8a
+X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.13.0
-X-FB-Internal: Safe
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfXwRlfiGpEI8MN
- DYlyt8ZLzA8GSLHIV4YEaWHa2gWa9BejZIDJdIH2klhumZJSvIitkBj8d5DZfS60b2qkPZqnhhl
- U0PHbWnaAGTEhQiXGsW2XWMs1V9AHNA=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX8NJH79rUR1H6
- 8rKIq5c/SBf//NriH20uFIBXpU9iGyOSr3CJTIm5kh+ODzzWzoJLS1dMe+Xvrsk+C6+HVAHBhK+
- Jct81xQcgEC+RwDa9nCy4Ue5Vd4IikyL3WHZflMygPEEn0BNwn29CojZMdm2XbQNVdMkmtjj8C8
- 4XLxZ3jpqY1ySWAcro7buQyvw3ZMh1bNCAvhuDXxtXfNgwIqtkAOzKkFuaJ/YvOxAoFttAVk1xN
- OhfOLJKaI8//o1BTESUleJmsa5pRqdZYcAtR5rMHv3k1cty021+KGFovALmN7UbsfuqjAkYHU9T
- s8wTUI7V0UKiw8+SwRwXLK6u3kQKDf+lb9W3v5iVdrJhg8dem1U+Jaa0jyDWoPs5rxACx3oO2R+
- fgeRRiA7gfEv2BjY1KvMcb7qY4mMzPUliFRRf2NWTuylUxDeO4wd8F0opkXPBW1jzeoydCyVyLL
- oWh06u42Iep6emHz2Eg==
-X-Proofpoint-GUID: oBerKGPUnYw-Cj8WLcUgL1GfeTtu1pl2
-X-Authority-Analysis: v=2.4 cv=N8O8hG9B c=1 sm=1 tr=0 ts=6b103634 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=tpM8CJlwf7uhpglF1g9U:22
- a=VwQbUJbxAAAA:8 a=lSuaH4r9i0iyJ3yqY1wA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: oBerKGPUnYw-Cj8WLcUgL1GfeTtu1pl2
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
+X-RootMTR: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
+X-EPHeader: CA
+X-CMS-RootMailID: 20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9
+References: <20261127115849.2780625-1-m.szyprowski@samsung.com>
+	<CGME20261127115859eucas1p1ae20b01eec39080daf19dbd71aba10e9@eucas1p1.samsung.com>
+	<20261127115849.2780625-2-m.szyprowski@samsung.com>
+	<nohVXMHveO5nQuD8sOn0QoENkIUC-GQzMCh8HTX6v2eezbtW6OM5gX5JwJ7_MSwfWj3bC4Zmfz1CrxTDKJeFGg==@protonmail.internalid>
+	<20261127142912.GK114472@nvidia.com>
+	<dcc8689e-41bc-4a18-87fc-2fa76e11eab1@kernel.org>
+	<20261127172626.GQ114472@nvidia.com>
+	<jk8KC4TbYLfUJ3WnOhkB8TdJYegz6BL9hXHNDJ-BDxox8Z7CgeESIHpc_5o0pQXOtc1k7LyPXk0xM2kNM9YcrA==@protonmail.internalid>
+	<0b76ccad-877d-41b9-a7a6-02266a7bfd56@oss.qualcomm.com>
+	<21a54a2a-9df8-49c7-a7a2-e0cadd075270@kernel.org>
+	<20261130195457.GW114472@nvidia.com>
 
-On Tue, 1 Dec 2026 19:04:48 +0800, Lin Tzu Yang wrote:
-> nvmet_passthru_device_path_show() returns the value of snprintf(),
-> which is the length the output would have had. device_path keeps up
-> to 4095 bytes, and for such a path the string plus newline does not
-> fit: snprintf() stores 4095 characters and the NUL, and returns 4096.
-> configfs then hands all 4096 bytes to userspace, so the read ends
-> with a NUL byte instead of the last character of the path.
-> 
-> [...]
+On 30.11.2026 20:54, Jason Gunthorpe wrote:
+> On Mon, Nov 30, 2026 at 01:10:03AM +0000, Bryan O'Donoghue wrote:
+>
+>> The other direction is to have venus and iris register their own IOMMU
+>> domain and then the address allocator they will provide places the floor at
+>> 600MB for the SID.
+>>
+>> Jason, do you think this is the right approach ?
+> There is yet another thread about this too, and you shouldn't this
+> because you loose the DMA API and all the cache flushing it gives.
+>
+> I suggested that people who want this should follow the old design of
+> PASID to get a dummy struct device just for the DMA API to use with
+> its own private iommu domain.
+>
+> However, that still leaves us with the issue here that the DMA API is
+> not aware of the weird HW limitation.
+>
+>> drivers/media/platform/nvidia/tegra-vde/
+>>
+>>         vde->domain = iommu_paging_domain_alloc(dev);
+>>         if (IS_ERR(vde->domain)) {
+>>                 err = PTR_ERR(vde->domain);
+>>                 vde->domain = NULL;
+>>                 goto put_group;
+>>         }
+>>
+>>         err = iova_cache_get();
+>>         if (err)
+>>                 goto free_domain;
+>>
+>>         order = __ffs(vde->domain->pgsize_bitmap);
+>>         init_iova_domain(&vde->iova, 1UL << order, 0);
+>>
+>>         err = iommu_attach_group(vde->domain, vde->group);
+>>         if (err)
+>>                 goto put_iova;
+>>
+>>         /*
+>>          * We're using some static addresses that are not accessible by VDE
+>>          * to trap invalid memory accesses.
+>>          */
+>>         shift = iova_shift(&vde->iova);
+>>         iova = reserve_iova(&vde->iova, 0x60000000 >> shift,
+>>                             0x70000000 >> shift);
+> Is this HW or software that is motivating this carve out? I was never
+> clear on that..
+If I got it right, the addresses below 600M have special meaning for the hw,
+so it is the driver role to avoid putting generic buffers there. IMHO it is
+not strictly a HW limitation and I'm not sure if the early mentioned
+device-tree based approach is the right way of solving this.
 
-Thanks, applied to nvme-7.4.
 
-[1/1] nvmet: use scnprintf() in the passthru device_path show
-      commit: 24ceb59772a29ae70b5f0f23c4835f00310d1b41
---
-Keith Busch <kbusch@kernel.org>
+Best regards
+-- 
+Marek Szyprowski, PhD
+Samsung R&D Institute Poland
 
