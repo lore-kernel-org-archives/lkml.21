@@ -1,72 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.106
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796190419;
-	b=M4sYkYYo2SJ5Hs8CGO59I0AXatBBEAiIKlfBCjVG4jHWdqeEkidHi2Kb1PMMvOu3mrvg
-	 +qvH13JpAPnCAdIxHaaib16/SZI6XaxkxmH6Nw9zZcsxubliJjYBsNPCmQUBpCmi4Fp4V
-	 77nh3M+v+kDtqgYw1LtEFgzDGXYTsMSWB4btHa3R2clnoFcb5+qeDCFmJ0Icwwcyvjpim
-	 h06CEQWqNF+lfMf+P8UIe1+F1CSd8rY6p59gM3mg3Kn/J3vaTg8fXlpPdXQI+2LrcHhnm
-	 xhggj8mmHv9jjPJupPgiNEEBtZTOhCLCZonlbOkXiNRLdLnszHVyjjtRUTtN1rPJvzw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190419;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WzMzgZkwgtUOKvXsrcpN8QvmuMwdydZt3907Ku1m9+M=;
-	b=HfWYEpKXv1gwMJTKUhZ4mFBlcWJ9FnkUcvIOTiIMp3OHxE34DlwsEQugQ9iC3qfUydBM
-	 yAnVk8xhhLNTOuZ6N4s6/TDI4+O/ir+BkTdwc/XeVRuKfvOIUeMZvONtHkCvb186LBkCO
-	 DusRVlbYTrsYf/B8oOOJqi712rqjfWBfOVtTrhqCKzFHhEYN7K8F3pUVMelXvQTPd0G47
-	 rQyjwbqfd6krzZaYkZiKIZk0YwqNv+tNNQZJ4BTJRJnqNXGJUi3OQ9RT4wyGJCXG109aa
-	 VHvOu9X7pYJTJpQnbvrgKonBMRw+/8JwCrNjL7N39hTAYV/AeNcgPM//xRT2E8VwwMg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CV6BgFQl;
-	arc=none smtp.remote-ip=91.218.175.106
-Received: from mta0.migadu.com (out-106.mta0.migadu.com [91.218.175.106])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796190465;
+	b=TDlrFdWxMlChgKObZHG3kil7mqQ+0QYTV4Uv2aF7CFUi/qyaXdnjzCSesb77wg7JoaiU
+	 4XX/L3xNU0MByfST6Mtz84HsO0j4vsEQg3SaSXASrvHlvNt+KR7ROGoapMgfa0yj9slxJ
+	 N8uFwWVu7z/x3zMHMeIGsD+s+cs2rS2AUl/oC4hzdVHCVSox2twU5Ohin+47UeCfY1Pwe
+	 PdVd3Rr8PYZRuQCmOv3YFAdQemURv1Ii06j4s2NDK0kIGZZrHgGbqjgjNScdv1dZpubiY
+	 HGVr6xmjc9dDp+kvIRLn+X+1KboOLjDD16Az0jWjiapRRHJV1x7TUoRjBg3/p+c4AIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190465;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
+	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=RPmh+9y0dRrwGFvFkR7YHZ25DRoDhOWsuleOlrX/f9M=;
+	b=DgMHwDu7hn4c+SXeLqxSKGAgnTOsEjLHotyE+CrhaJym2Xx4Z34j+0UoHMHSS+gRGDxI
+	 qIwgQlvGadLBL/89zZbX/ScBRol24CeWtD8PBkgaxvK/7+Z/+pq6S3zCNaw7goDDcmlvC
+	 bsGb0RgD946sEa9u7/uNdaTZOzryzgkkcq+W7ikYq305ryQz8KyJc1Bw4LKrBpdlZta4+
+	 GfpBu8PoFS547/5G/hEbGas905Y1Vo6cR3q0vkKMkcgGVBnh7MsHtuW1Z8DQY3E6pIyG2
+	 OBKoN9hHD2pS5wRZ9NmpJUdibtXVJvTOlmNDafQTBmIVmQ/29xCquVcYQXK03Hs80OQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sau++h3u;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5726606A6AB
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:46:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B5726606A6AB
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B9B2606A683
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:47:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B9B2606A683
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=CV6BgFQl
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7RljXyjtzQG6xuR0lSXk2b6Ue52rT/dlC7Vy/gUjVPM=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796190412; v=1; x=1796795212;
- b=CV6BgFQld0cpT1mmeYJZVT3pQ1XCaytBNWLovxRe2kQzNS/DQSj76Q/hsPa7EMSr68KtQH4d
- bcaWzTw94O8RTZpjiPvXFC/j4RoSC/hRBCEUcsNGwpWB034+78qLGBXcjXmHKkQe7ZmrLW8McqY
- BKd+Fua8TafVorNRrxaUlUxs=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta11.migadu.com with ESMTPS id ce7d225b4d4545f3;
-	Wed, 02 Dec 2026 05:46:52 +0000
-X-Mizu-Trace-ID: ce7d225b4d4545f3
-X-Migadu-Flow: FLOW_OUT
-Date: Wed, 2 Dec 2026 13:46:34 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Andrea Mayer <andrea.mayer@uniroma2.it>
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	Hangbin Liu <liuhangbin@kylinos.cn>,
-	Justin Iurman <justin.iurman@gmail.com>,
-	Stefano Salsano <stefano.salsano@uniroma2.it>,
-	Andrea Mayer <andrea@common-net.org>
-Subject: Re: [PATCH net-next v5 5/5] selftests: seg6: add PSP flavor testing
- for SRv6 End.X
-Message-ID: <aw-wNnf6Bz0AbFF6@fedora>
-References: <20261126-srv6_flavors_endx-v5-0-4d8232eec404@kylinos.cn>
- <20261126-srv6_flavors_endx-v5-5-4d8232eec404@kylinos.cn>
- <20261201011421.0f393abeefcb9c4f3c5f0ee4@uniroma2.it>
- <aw42oTMEOCMvC22o@fedora>
- <20261202043855.92f9711185e07636c42a669f@uniroma2.it>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Sau++h3u
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bb69f5b161so83655325e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 21:47:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796190462; cv=none;
+        d=google.com; s=arc-20260327;
+        b=VeQnVmR66DJ9Cg5tpd/gVFFr1AjyjiNsoJaZAM4KhVzlbsdA5/StZmfdYbI9NmyjUK
+         AfZBRECa4os22yrStrkzpo3tPllWMACSTpen0u7cj4sAbAEjj5+cra0Ye4JYWW9av6qu
+         5sz+RKH5f5GnyhLOQkyOwydmRJY62WtWXRtnsznEzCd8vQfXX7A3fYxJ0cfhYFprn0DI
+         rqAIzeTWyG4zpxOgdw+71kkjru5Xcea9Svt35V4GHSOVHxNGtJPUZLiQZEJJ6IKwzJiN
+         FnihKgC2EOnGrJ3r1XmEQyK7NxhmIdOQmzHSmLcqwFCzwGsmYqqYL4UOjCpW5JyDrHBV
+         e5Zw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RPmh+9y0dRrwGFvFkR7YHZ25DRoDhOWsuleOlrX/f9M=;
+        fh=su9B5sgPyGWm2ZTH5zLYkpNhuVIIZJp+ZIYHQq7TqmQ=;
+        b=cvo7QOniwXNT0obZ2OBZV/Z5x4wAaFtQuSlIHIR/HlKkePP/5x6MY8rCl0uAZk338U
+         7CS1D0NH2mG7Ub/U7iC4Vrvuoj4Oxoj9rHObqgp+Nd4MOzMN/riuIGpTLgREW9I2tZIO
+         CNSu5eGS7cFLHT4qXjB9HHtSoJEi7fnHJz4J6dBD9i6anBtrJIokYfXkF2cTdtS9GcxY
+         xFbPzHKeDf/b4nGjR8+y8FxUjdZ29wGV8jsWqeYm10qbSxIMh+SgqlfZIaQczfRoO0C5
+         vBj/er8hK+ZWeqgcxm6I0hOqgITYEjaqeeIM0BvghRsBfG/evzsZMjCCexDwqRK91/EQ
+         gCtg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796190462; x=1796795262; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=RPmh+9y0dRrwGFvFkR7YHZ25DRoDhOWsuleOlrX/f9M=;
+        b=Sau++h3uM7oau8jrcP4yFdZAjvXeTrCp+B4ymP+poGYyoPsNDh3zKnT5Opqk1nAc25
+         5fgqpIFJXLk4BkHfDWtZyi72Ven61GYCc14r4frYVdAwfwV927zqxII8b3ckGi6aEIxo
+         L1LTe24pBIRa2AbIAXdpnn1y+W+NrQlGjj5M6i4vEcB1hKOWpOUNZrUl2z0tjwggdgIp
+         Mlpp/O7Wve7z1oydZqU+X8R5Zyba/iypXCG1/TIDofLC743JuiADiBclxq3fcWT/jcic
+         ATZyyJR/4/TwyN4cEaSaG0uOlvQxBHAhglUTlNEiDGGaPSAFesMwX2FZdJfj8sXPtzGK
+         xjiA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796190462; x=1796795262;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RPmh+9y0dRrwGFvFkR7YHZ25DRoDhOWsuleOlrX/f9M=;
+        b=yGz9BXigqWvk1DMw1nOIrju6beSxpyz0l0zkL3451OhG07X6RsB1Vy8v/y3jJa1QtJ
+         6L22BwkY3TCUodD2hI5IRVBnsZpCVQj0CQUPtv0tSHAnIPLp50tu9V/rnXH2l332/fil
+         aF2ZclJauCtabofIe5JA02hIFiReHC6+mAS8EqiWwxWw0TnII9ByvURr1Vlmf/nK5/bP
+         ruHhHvHXMI4t0Di3a/TM8pAmOofRciKHPkqLHvIJ2Y90NLTTKqTNPkrUIqTjeTlsH26g
+         098s76KMdhPdjv3+sTlRuMHQHPgtp+x/tvdSXvNfDqlQ+xAc7Evtn9oXYOxKx+k8QpP/
+         IL5A==
+X-Gm-Message-State: APuU4Z9v8YR0uqTaXu52+zIbIBD2V8QebdemN/NQc3KBkeV8MmL51CSC
+	VLjx7ekAnbj1wcJQquDjHnMkM5PTN/tNHtjZT1EQL+Xa6HQGoUFNnWKCrm2nq8jB+gc0dneD6vj
+	RjYn+qoPpgs2bf/IC9yTAyDPJfaBhISNZvvGMgpk=
+X-Gm-Gg: AZFdTZeaFNvf32axM20I7X/3pFzqKrKNOP7wrFO6IHIxYSrQkGKvMw2m4jG5R9Ooiwv
+	YpJDFMVin1+E8SnlUv/A42FuVaAx8rnsxQm2y/C4HeQLJGRvDzVzI+JK68j7YTJdCZ4BzkmAaXD
+	aFDyz2RA6y9B9CbMS+QOu8du8i6HufRKG4KUoJf2yM7222KW1ioe67f0wt8kT7zLfRqk3uAdcNW
+	j6Ncv8cc4Y4Xk+3sW4JwITlAEBGcdpYNKZgTIa/Ak2yBdeAaAlu6NxQeBVDNpUl//SRyUUIH3ng
+	0wCDsKnI1X/mCCdoYJJAEp9OfxN5b36WNn0ZQ9Nd8Qd/MDn/l8a6Wc3bfg9fmxFNNbewtWVG4sp
+	XBoblv0vDgAm4ZshEd/jqTfZDUbJAtGaBZkJ+KAldVKC0gcd6PrF9I9oTqVWKW+xS4hP5sLV7Ix
+	gznKgS9J3CXKBVg8ESbBvBFAumGpamsK2tFIVhqIW4UZ9IFGttjjxQY9OW8KpHkcM7YLPEDqizh
+	Q+Oug9dT1ySMnr3WaeoWLxAnM08doBF9XfF0ay8ahX3QZTnbu/g
+X-Received: by 2002:a05:600c:19d0:b0:4bb:ac6c:de67 with SMTP id
+ 5b1f17b1804b1-4bbac6ce1aemr387531355e9.14.1796190461981; Tue, 01 Dec 2026
+ 21:47:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,145 +105,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202043855.92f9711185e07636c42a669f@uniroma2.it>
+References: <20261202035248.1210026-1-jstultz@google.com> <20261202035248.1210026-4-jstultz@google.com>
+ <03af50f0-fa65-4abb-8053-79b65318ebd8@amd.com>
+In-Reply-To: <03af50f0-fa65-4abb-8053-79b65318ebd8@amd.com>
+From: John Stultz <jstultz@google.com>
+Date: Tue, 1 Dec 2026 21:47:29 -0800
+X-Gm-Features: Aa3M54pa7YB7gOyjAVrRlk2ubodxaMXvRcJk8yNaNuiCdKpzuKZWSz85poWsKMc
+Message-ID: <CANDhNCpy2ExnzFyMEN-KGx5+RqneDB3=w9Epj0UT-F49foMPHg@mail.gmail.com>
+Subject: Re: [PATCH v34 03/14] sched/proxy: Reschedule when a blocked task is
+ woken under a proxy
+To: K Prateek Nayak <kprateek.nayak@amd.com>
+Cc: LKML <linux-kernel@vger.kernel.org>, 
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Thomas Gleixner <tglx@linutronix.de>, 
+	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
+	Valentin Schneider <vschneid@redhat.com>, Suleiman Souhlal <suleiman@google.com>, 
+	Andrea Righi <arighi@nvidia.com>, Johannes Weiner <hannes@cmpxchg.org>, Metin Kaya <Metin.Kaya@arm.com>, 
+	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
+	Zimuzo Ezeozue <zezeozue@google.com>, Waiman Long <longman@redhat.com>, 
+	Boqun Feng <boqun.feng@gmail.com>, "Paul E. McKenney" <paulmck@kernel.org>, 
+	Joel Fernandes <joelagnelf@nvidia.com>, Qais Yousef <qyousef@layalina.io>, 
+	Xuewen Yan <xuewen.yan94@gmail.com>, kuyo chang <kuyo.chang@mediatek.com>, 
+	hupu <hupu.gm@gmail.com>, Zhan Xusheng <zhanxusheng@xiaomi.com>, 
+	"zhidao su (Xiaomi)" <soolaugust@gmail.com>, Hui Su <sh_def@163.com>, 
+	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>, kernel-team@android.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 02, 2026 at 04:38:55AM +0100, Andrea Mayer wrote:
-> > [snip]
-> > > > Hi Andrea, The changelog line is getting extremely long. Please let me
-> > > > know if you'd like me to split this into smaller pieces. Thanks a lot
-> > > > for your kind review.
-> > > 
-> > > To me most of the changes look tied together. The new helpers are
-> > > added for the End.X elements, and without the End.X scenario their
-> > > End.X parts would have no user.
-> > > 
-> > > One part that could be split out is the read back of the route in
-> > > the probe. It also applies to the End probe, which is already in the
-> > > tree, so it could be its own patch, before this one.
-> >
-> > Sorry, which probe do you mean? I didn't get.
-> 
-> I mean the read back in __test_kernel_supp_or_ksft_skip(), the
-> "route show | grep" after the route is added. It also runs for End,
-> while the End probe in the tree, test_kernel_supp_or_ksft_skip(), adds
-> the route and does not read it back. This was about your question on
-> splitting it into smaller pieces.
+On Tue, Dec 1, 2026 at 9:00=E2=80=AFPM K Prateek Nayak <kprateek.nayak@amd.=
+com> wrote:
+> On 12/2/2026 9:22 AM, John Stultz wrote:
+> > diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+> > index 181d0e70c88d4..9ba25925c928a 100644
+> > --- a/kernel/sched/core.c
+> > +++ b/kernel/sched/core.c
+> > @@ -3981,6 +3981,14 @@ static int ttwu_runnable(struct task_struct *p, =
+int wake_flags)
+> >       if (p->is_blocked) {
+> >               if (p->se.sched_delayed)
+> >                       enqueue_task(rq, p, ENQUEUE_NOCLOCK | ENQUEUE_DEL=
+AYED);
+> > +             /*
+> > +              * If we're waking a blocked task and we are
+> > +              * currently proxying, force a resched in case
+> > +              * the woken task p is in the current donor chain
+> > +              */
+> > +             if (rq->donor !=3D rq->curr)
+> > +                     resched_curr(rq);
+> > +
+>
+> Principally, I don't have problem with this approach but being able
+> to keep all the proxy related handling contained in
+> proxy_needs_return() below would be nice :-)
 
-Got it, I will split the test_kernel_supp_or_ksft_skip change out, with
-rename the sub-function to check_kernel_support. This could make the new
-patch smaller.
+Yeah. Hrmm.. I had the same suggestion to Mathieu when he sent the
+patch, and I'm not sure why I didn't do it myself here. I feel like
+there was some reconsideration I had but I think I may have just been
+doing too many things at once at the time.
 
-> 
-> > [snip]
-> > > > +	case "${op_type}" in
-> > > > +	"psp")
-> > > > +		sid="${LOCATOR_SERVICE}:${adj}::/32"
-> > > > +		devname="veth-rt-${rt}-${adj}"
-> > > > +		net_prefix="$(get_network_prefix "${rt}" "${adj}")"
-> > > > +		ip -netns "${nsname}" -6 route \
-> > > > +			change unreachable "${sid}" \
-> > > > +			table "${LOCALSID_TABLE_ID}"
-> > > > +		defer ip -netns "${nsname}" -6 route \
-> > > > +			change "${sid}" \
-> > > > +			table "${LOCALSID_TABLE_ID}" \
-> > > > +			via "${net_prefix}::${adj}" dev "${devname}"
-> > > > +		;;
-> > > 
-> > > This case changes the underlay /32 into an unreachable route and
-> > > restores it in the defer. As in the next-csid,psp case below, an
-> > > unreachable route for the exact address, e.g. fcff:4::2af1, would
-> > > leave the underlay /32 as it is. Or am I missing something?
-> >
-> > The psp and next-csid,psp use different unreach route
-> >
-> > psp use fcff:4::/32 or fcff:2::/32
-> > next-csid,,psp use exact route like fcbb:0:42a9:20a9:: or fcbb:0:20a9::
-> >
-> > The previous routing on rt3 for End is
-> > fcff:4::/32 table 90 via fcf0:0:3:4::4 dev veth-rt-3-4
-> >
-> > I changed it to unreachable so End.X doesn't read the nh via it.
-> 
-> I asked if I was missing something on the psp case because the two
-> cases of the same function do it in two different ways, and I was
-> wondering about the reason behind it. In the current setup the /32
-> and the exact route give the same test results, the difference is in
-> the effect: while the End.X tests run, the /32 makes every address under
-> fcff:4::/32 unreachable on rt-3, e.g. fcff:4::e, the End SID of rt-4.
-> The exact route makes only fcff:4::2af1 unreachable, and the underlay
-> /32 stays. For the reasons above, I would have used the exact SID in
-> the psp case too, as you rightly did in the next-csid,psp case.
+I'll go ahead and push it down now and if I recall or re-learn a
+reason it shouldn't be there I'll be sure to write it down. :P
 
-I see. I will use the exact route.
-
-> 
-> > [snip]
-> > > > +test_kernel_supp_or_ksft_skip End psp
-> > > > +test_kernel_supp_or_ksft_skip End.X psp && HAS_ENDX_PSP=true
-> > > 
-> > > Here the helper exits for End and returns for End.X when the action
-> > > is not supported, but its name says that it skips. In v4 the probe
-> > > was inside this helper, while in v5 it is on its own, in
-> > > __test_kernel_supp_or_ksft_skip(), and returns on every path. Could
-> > > the probe be renamed, for example to check_kernel_support(), and called
-> > > directly by the End.X line, as check_srh_match_support() is? Then the
-> > > helper could always exit when the probe fails, and the test results
-> > > stay the same:
-> > > 
-> > > 	# Exit with ksft_skip when check_kernel_support() fails, e.g. when
-> > > 	# the action with the flavor is not supported.
-> > > 	test_kernel_supp_or_ksft_skip()
-> > > 	{
-> > > 		local action="$1"
-> > > 		local flavor="$2"
-> > > 
-> > > 		if ! check_kernel_support "${action}" "${flavor}"; then
-> > > 			exit "${ksft_skip}"
-> > > 		fi
-> > > 	}
-> > > 	...
-> > > 	test_kernel_supp_or_ksft_skip End psp
-> > > 	if check_kernel_support End.X psp; then
-> > > 		HAS_ENDX_PSP=true
-> > > 	fi
-> >
-> > OK, with this, the End is the only caller of test_kernel_supp_or_ksft_skip().
-> > Maybe let End also calls check_kernel_support and exit directly? e.g.
-> >
-> >  	if ! check_kernel_support End psp; then
-> > 		exit "${ksft_skip}"
-> > 	fi
-> >  	if check_kernel_support End.X psp; then
-> >  		HAS_ENDX_PSP=true
-> >  	fi
-> >
-> > If make it shorter
-> >
-> > ! check_kernel_support End psp && exit "${ksft_skip}"
-> > check_kernel_support End.X psp && HAS_ENDX_PSP=true
-> 
-> In general, I prefer to keep the logic in functions. Here,
-> test_kernel_supp_or_ksft_skip() would stay for End, and the End.X if
-> would go in a small function that sets HAS_ENDX_PSP, as
-> check_srh_match_support() sets HAS_SRH_MATCH:
-> 
-> 	# Set HAS_ENDX_PSP when the kernel supports End.X with the PSP flavor.
-> 	check_endx_psp_support()
-> 	{
-> 		if check_kernel_support End.X psp; then
-> 			HAS_ENDX_PSP=true
-> 		fi
-> 	}
-> 	...
-> 	test_kernel_supp_or_ksft_skip End psp
-> 	check_endx_psp_support
-> 
-> Your if blocks are shorter, and it is a matter of taste. If you prefer
-> them with check_kernel_support() alone, that is fine with me too.
-
-I will keep it with your style.
-
-Thanks
-Hangbin
+thanks
+-john
