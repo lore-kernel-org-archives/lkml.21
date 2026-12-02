@@ -1,54 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212929;
-	b=NKuYAzVwS2kaxKKHkgt3t2Xy9LlCOhEppadNv5sGzD07o3oR9JmZAjE+qPVynSd+J/Qo
-	 YZi6IPRf/nlqApjDbG0dt1P03620ntWhQ3TPDW9AaI6tmNqnWIGznbpHXYGZjw3qqXyB6
-	 gxcbMyqoOHB60X0x8MXGYkDKImKs/MjLWFPkGXRuk6k1UHx+Hn498MrlfDPq8La5T1X6N
-	 lejVh/J3VgM9oEJN6rgj99DSIAMlLs+OwMjOMsEE7BxaU6RmXSXK3S0OnH6vGe4Kph8O/
-	 ckdS/wTl4DRLmjmkzeOOL4oyEcm3OR0UWasQu0QLj7caPnls432LPsVdvDNkisOSUng==
+	t=1796212930;
+	b=KxBXxXQ/+rj3149TOSgJ6ppWmZzmoYCah43IZr17qZXh1Lu1zu9a1ZlNX6kWcfGmDWax
+	 ElP2e47zDr2lm2wyH1rPyMB8K38e7Tsl1U9XY5nKIOa1B+XS/IHS42cMiMCjdgmGVqqZi
+	 KgDOzkaPTs4YEFqTgSss1ZSzSCqBNaX5vtb6R4deQdu43FY7WhflZtNTn1KSWki+29I0s
+	 4rbWNbH12Z9JhIu+T0+CalLEepCyZ8WG2iAKrI/0yGasRfGtoSLICdIjYadQyP5tkMFoJ
+	 OOvB8Dror3U7RbVDcAjsxSEhLnFbJm/q0i0qwkV2efb/QCxFzzyBx02tMC4RvZ+mw5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212929;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Content-Type;
-	bh=5ykNddFLMjWOTfqJO8nVUs/I0DBVv7G84AbWxN9nyIU=;
-	b=OmqzrEgo+a71k4zRtyO5maKWuDa3n6ZuUiAGoHq7GqH2hH+RRvfrpD8A6iN+iUFHOSZY
-	 hi4yvCq6v+yO7fnGtSeweFGbiYiZEF6GfXqmU9o8QxdFX31xeuM7R/plxNPv8mIAPwwid
-	 sYJA9qDsaz7ElwPINEGq865pwUYFWvhYb4gi+0GXhaWwT818CzCqXvdgXvxSt2bt3njO4
-	 OXu3pmDg3U5GHpRi6udbMNuPZqs/2zToxR76oDHykEL4f+DR4/qshds6H3TXA8XptZVDl
-	 qH9+3wbZfVGbB2dpUvL69iuOcUlK7e2+wTwG2rauOS6+4EIrZ6nzyHJrz5i6NRhZ52Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212930;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
+	bh=ge3H/+/UrSWO/nc3aYOCvWic45oO6mm7JagOhGpSddM=;
+	b=bBbzqQYuPeHTaB0M9SQe4zNdPpNodMSGoUIdhuI8Cjwu4jh5T5qdD71p9fBs2dbTtdWm
+	 KbHNkuGu2W5rskPYaK2mC7w07g9sEDLjohcAgU4WQ46nCbY+/ulJc5kK4xvMwLgOD5/Ws
+	 ff2mt6Y4JPPNIk3RWsU1ctVQAKIhZUdJoCmxBvqy0gLSOKwh3zFs2vq6Zf3kEfB7ZmTpL
+	 XhLZGxpqsWO2xGnU8u5lcffo4/wl9gi7iyqrnllLIpxBqYMpf5nsHyhiSogo+5d9RCZeV
+	 aVIZnudWtDBMNhZUyKZNRqBNRQIsCo0SaCBxvAMuHGrfqycnlx6iK0M8fmy8y0RSyaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.167.197
-Received: from mail-oi1-f197.google.com (mail-oi1-f197.google.com [209.85.167.197])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvqZlACU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72E58606A682
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:02:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72E58606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oi1-f197.google.com with SMTP id 5614622812f47-4ea2c058e67so13807665b6e.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:02:09 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212928; x=1796817728;
-        h=content-type:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=5ykNddFLMjWOTfqJO8nVUs/I0DBVv7G84AbWxN9nyIU=;
-        b=2zl19TURXEsTMhS/XI7hVeTpDhw4mtRSPCh2iwsvbrmTONcwZQSGkE5iJXGBBHzoRu
-         GiNw1iecB9UBps+TSaruv06PDxXr30FTcrCAIJaQz3m/P1KPTpAhL1YNMImd0k3Snp3x
-         fmJN/C3CC+kK5CRfaC7JYprbRVkU8qt7Lf4aXyfV+jQ3J8kbnG5LG1qCxB7s248BM+/s
-         R4wdzItmWrwCXmQLeBTkE/DfJ/m/Mthfo5VZrgm3X7LgIpaHhjHHMntDEXYxHiO5VDv0
-         Xy61QvG5UmBHF38gHzhlLo9g2kLCnKW/GJEgSAoh1jWR1Y9a5gium0QRpjMG7rZ2LW4y
-         34vA==
-X-Forwarded-Encrypted: i=1; AL+hErFJ8iQqbG4stggRjTG1qbjlchi+7R8R8D7yIAB5gESYfUcpNRnYv850I2yPUYmkBeeArY1cd+hqc2vP6q8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HvIIjAVuAA2xsypYG0jQWpJ3oWjiDr3SXiwu2yx7+spHODkgg
-	MsFi9QsnOVBYY1PHJ0LAsSrJaJZsHYZIdkHvHVQF2QAKBfDEHatqsVeDg+ZBwXouDCVmbXSXsa7
-	nvGPK1Q625Lf5QES1/F8UuAtSgz2aiQzwFj2jXNg/OMX6J4SdphGoZUnZR2o=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F183606A687;
+	Wed,  2 Dec 2026 12:02:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MvqZlACU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8E351F00899;
+	Wed,  2 Dec 2026 12:02:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796212930;
+	bh=ge3H/+/UrSWO/nc3aYOCvWic45oO6mm7JagOhGpSddM=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=MvqZlACURb0+ur3QFm7kAN5+KYvTSxuz8+94km1YVOMBGC4n0jZBVGy1YFkBTr9Yr
+	 gsTfx5aawRkpbB3bNbk5B7GidzLdvf5OtMCIW3Iwg/eccSlLrHR6WZiZgSe1uRzEEv
+	 VtTkWKM3oRx0gtkvgMNRuuOcB+UJbAP9gEtX/jVPW/z356C47KNgrRIl5LlwoMLiux
+	 MHm6QtBY7BepL6vqr3azu0BHKuhknmyQZjfpn8tw6D29yZ8OFOMCUqdFJaRu/O1h42
+	 7aoUiXj7LuDR+ybi5B+q7we3U2MSN+25jmKlhpZp0ZXzsAYm0AVRmHGxpA4pRLKeDd
+	 ZnVKGNnRglbZg==
+Message-ID: <sashiko-outbox-245652@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v3 1/2] net/x25: don't call lock_sock() from softirq
+ in x25_kill_by_neigh()
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Martin Schiller" <ms@dev.tdt.de>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
+References: <20261201-x25-kill-by-neigh-v3-0-7f05bdff15b1@dev.tdt.de>
+ <20261201-x25-kill-by-neigh-v3-1-7f05bdff15b1@dev.tdt.de>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+Date: Wed, 02 Dec 2026 12:02:09 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,147 +60,70 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-X-Received: by 2002:a05:6808:4fe3:b0:4b9:e6ab:d07a with SMTP id
- 5614622812f47-57a0a503358mr42785208b6e.26.1796212928535; Wed, 02 Dec 2026
- 04:02:08 -0800 (PST)
-Date: Wed, 02 Dec 2026 04:02:08 -0800
-In-Reply-To: <6b088253.28411dd9.2968b4.0009.GAE@google.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1008c0.449a30c8.3a672f.00f3.GAE@google.com>
-Subject: Re: [syzbot] [media?] general protection fault in __media_device_register
-From: syzbot <syzbot+8769efb8c3d52870334c@syzkaller.appspotmail.com>
-To: hverkuil@kernel.org, laurent.pinchart@ideasonboard.com, 
-	linux-kernel@vger.kernel.org, linux-media@vger.kernel.org, mchehab@kernel.org, 
-	mchehab@osg.samsung.com, sakari.ailus@linux.intel.com, 
-	syzkaller-bugs@googlegroups.com, wangjichen@kaihong.com
-Content-Type: text/plain; charset="UTF-8"
 
-syzbot has found a reproducer for the following issue on:
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue to consider:
+- [Medium] net/x25: missing X25_KILL_FLAG check in
+  x25_process_rx_frame()
+--
 
-HEAD commit:    693c2e04e3f1 mm: kvmalloc: Bail if called with soft or har..
-git tree:       upstream
-console output: https://syzkaller.appspot.com/x/log.txt?x=159dd903580000
-kernel config:  https://syzkaller.appspot.com/x/.config?x=8979a1c07b42ca5b
-dashboard link: https://syzkaller.appspot.com/bug?extid=8769efb8c3d52870334c
-compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=139dd903580000
-C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=101e88cd580000
+commit c78b5f40e4fa8e2412e3a3fc71a271972e1bbfc0
+Author: Nguyen Ngoc Thang <ngocthang2710.1999@gmail.com>
 
-Downloadable assets:
-disk image (non-bootable): https://storage.googleapis.com/syzbot-assets/98fce4d0b21b/non_bootable_disk-693c2e04.raw.xz
-vmlinux: https://storage.googleapis.com/syzbot-assets/023ae32ca246/vmlinux-693c2e04.xz
-kernel image: https://storage.googleapis.com/syzbot-assets/8a559f2e0c51/bzImage-693c2e04.xz
+net/x25: don't call lock_sock() from softirq in x25_kill_by_neigh()
 
-The issue was bisected by AI to:
+This commit replaces lock_sock() in x25_kill_by_neigh() with the socket
+spinlock, deferring x25_disconnect() via X25_KILL_FLAG and a proto
+release_cb when the socket is owned by user context.
 
-commit 37ecc7b1278f4184a6869504f7074b4a54f112c5
-Author: Mauro Carvalho Chehab <mchehab@osg.samsung.com>
-Date:   Wed Jan 27 09:07:24 2016 +0000
+> diff --git a/net/x25/x25_in.c b/net/x25/x25_in.c
+> index e47ebd8acd21b..297acfdbfb05d 100644
+> --- a/net/x25/x25_in.c
+> +++ b/net/x25/x25_in.c
+> @@ -450,7 +450,12 @@ int x25_process_rx_frame(struct sock *sk, struct sk_=
+buff *skb)
+> =20
+>  int x25_backlog_rcv(struct sock *sk, struct sk_buff *skb)
+>  {
+> -	int queued =3D x25_process_rx_frame(sk, skb);
+> +	int queued;
+> +
+> +	/* Serialize against x25_kill_sock() like the softirq receive path */
+> +	spin_lock_bh(&sk->sk_lock.slock);
+> +	queued =3D x25_process_rx_frame(sk, skb);
+> +	spin_unlock_bh(&sk->sk_lock.slock);
+> =20
+>  	if (!queued)
+>  		kfree_skb(skb);
 
-    [media] em28xx: add media controller support
+[Severity: Medium]
+Should x25_process_rx_frame() also bail out when X25_KILL_FLAG is set?
 
-reasoning:      https://syzkaller.appspot.com/ai_job?id=cc710625-e1fd-46cf-b43b-f649c55c924b
+When a socket is owned by user context, x25_kill_sock() only sets
+X25_KILL_FLAG and leaves x25->state and x25->neighbour intact until
+x25_release_cb() runs.  However, release_sock() drains sk->sk_backlog via
+__release_sock() -> x25_backlog_rcv() -> x25_process_rx_frame() before
+invoking sk->sk_prot->release_cb():
 
-AI-generated root cause summary:
-In drivers/media/usb/em28xx/em28xx-cards.c, em28xx_init_dev() calls
-em28xx_media_device_init() without checking its return value. When the
-kzalloc_obj(*mdev) allocation in em28xx_media_device_init() fails and returns
--ENOMEM, dev->media_dev remains NULL while device initialization continues.
-Later in em28xx_usb_probe(), media_device_register(dev->media_dev) is called
-unconditionally with dev->media_dev == NULL, triggering a NULL-pointer
-dereference in __media_device_register() at mdev->devnode = devnode.
+net/x25/x25_in.c:x25_process_rx_frame() {
+	struct x25_sock *x25 =3D x25_sk(sk);
+	int queued =3D 0, frametype, ns, nr, q, d, m;
 
-full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=8769efb8c3d52870334c
+	if (x25->state =3D=3D X25_STATE_0)
+		return 0;
 
-IMPORTANT: if you fix the issue, please add the following tag to the commit:
-Reported-by: syzbot+8769efb8c3d52870334c@syzkaller.appspotmail.com
+Because x25_process_rx_frame() does not check X25_KILL_FLAG, frames
+queued on sk->sk_backlog before X25_KILL_FLAG was set still run the
+state machine for the dead call.  For example, a backlogged
+X25_CLEAR_REQUEST or X25_CLEAR_CONFIRMATION frame calls
+x25_disconnect(sk, 0, ...), clearing x25->neighbour and setting
+sk->sk_err =3D 0, so x25_release_cb() then skips
+x25_disconnect(sk, ENETUNREACH, 0, 0) and clears X25_KILL_FLAG, losing
+ENETUNREACH (and without commit a2f4e558b645 ("net/x25: re-check
+x25->neighbour after re-acquiring the socket lock"), allowing
+x25_recvmsg() -> x25_check_rbuf_owned() -> x25_write_internal() to
+dereference a NULL x25->neighbour).
 
-The bisection result may be wrong.
-If you agree with it, please also add:
-Fixes: 37ecc7b1278f ("[media] em28xx: add media controller support")
-
-R13: 0000000000000000 R14: 00007f78f6e35fa0 R15: 00007f78f6e35fa0
- </TASK>
-em28xx 5-1:0.0: Config register raw data: 0xfffffffb
-em28xx 5-1:0.0: AC97 chip type couldn't be determined
-em28xx 5-1:0.0: No AC97 audio processor
-Oops: general protection fault, probably for non-canonical address 0xdffffc0000000001: 0000 [#1] SMP KASAN NOPTI
-KASAN: null-ptr-deref in range [0x0000000000000008-0x000000000000000f]
-CPU: 0 UID: 0 PID: 5833 Comm: syz.3.31 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-RIP: 0010:__media_device_register+0x6e/0x3c0 drivers/media/mc/mc-device.c:745
-Code: 30 89 6e 06 ba 60 05 00 00 be c0 0d 00 00 e8 b9 5f 0d fa 48 85 c0 0f 84 7a 01 00 00 49 89 c6 4d 8d 6f 08 4d 89 ec 49 c1 ec 03 <41> 80 3c 1c 00 74 08 4c 89 ef e8 a3 61 19 fa 4c 89 2c 24 4d 89 75
-RSP: 0018:ffffc9000d1f77c0 EFLAGS: 00010202
-RAX: ffff8880142f5000 RBX: dffffc0000000000 RCX: 90435aea4802f800
-RDX: 00000000000016c9 RSI: ffffffff8e6b0246 RDI: 00000000ffffffff
-RBP: 0000000000000000 R08: ffffffff91be6dbf R09: 1ffffffff237cdb7
-R10: dffffc0000000000 R11: fffffbfff237cdb8 R12: 0000000000000001
-R13: 0000000000000008 R14: ffff8880142f5000 R15: 0000000000000000
-FS:  0000555578874500(0000) GS:ffff88808a9e5000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f2e577dbd50 CR3: 0000000043067000 CR4: 0000000000352ef0
-Call Trace:
- <TASK>
- em28xx_usb_probe+0x1c5e/0x2dd0 drivers/media/usb/em28xx/em28xx-cards.c:4444
- usb_probe_interface+0x751/0xe00 drivers/usb/core/driver.c:399
- call_driver_probe drivers/base/dd.c:-1 [inline]
- really_probe+0x254/0xae0 drivers/base/dd.c:707
- __driver_probe_device+0x1e8/0x360 drivers/base/dd.c:869
- driver_probe_device+0x4f/0x240 drivers/base/dd.c:899
- __device_attach_driver+0x270/0x410 drivers/base/dd.c:1027
- bus_for_each_drv+0x258/0x2f0 drivers/base/bus.c:500
- __device_attach+0x2bd/0x430 drivers/base/dd.c:1131
- proc_ioctl+0x409/0x660 drivers/usb/core/devio.c:2370
- proc_ioctl_default+0xc4/0x110 drivers/usb/core/devio.c:2405
- usbdev_do_ioctl drivers/usb/core/devio.c:2769 [inline]
- usbdev_ioctl+0x139d/0x21a0 drivers/usb/core/devio.c:2829
- vfs_ioctl fs/ioctl.c:52 [inline]
- __do_sys_ioctl fs/ioctl.c:598 [inline]
- __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7f78f6ba9c99
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007ffd452e6878 EFLAGS: 00000246 ORIG_RAX: 0000000000000010
-RAX: ffffffffffffffda RBX: 00007f78f6e35fa0 RCX: 00007f78f6ba9c99
-RDX: 0000200000000340 RSI: 00000000c0105512 RDI: 0000000000000004
-RBP: 00007ffd452e68e0 R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000002
-R13: 0000000000000000 R14: 00007f78f6e35fa0 R15: 00007f78f6e35fa0
- </TASK>
-Modules linked in:
----[ end trace 0000000000000000 ]---
-RIP: 0010:__media_device_register+0x6e/0x3c0 drivers/media/mc/mc-device.c:745
-Code: 30 89 6e 06 ba 60 05 00 00 be c0 0d 00 00 e8 b9 5f 0d fa 48 85 c0 0f 84 7a 01 00 00 49 89 c6 4d 8d 6f 08 4d 89 ec 49 c1 ec 03 <41> 80 3c 1c 00 74 08 4c 89 ef e8 a3 61 19 fa 4c 89 2c 24 4d 89 75
-RSP: 0018:ffffc9000d1f77c0 EFLAGS: 00010202
-RAX: ffff8880142f5000 RBX: dffffc0000000000 RCX: 90435aea4802f800
-RDX: 00000000000016c9 RSI: ffffffff8e6b0246 RDI: 00000000ffffffff
-RBP: 0000000000000000 R08: ffffffff91be6dbf R09: 1ffffffff237cdb7
-R10: dffffc0000000000 R11: fffffbfff237cdb8 R12: 0000000000000001
-R13: 0000000000000008 R14: ffff8880142f5000 R15: 0000000000000000
-FS:  0000555578874500(0000) GS:ffff88808a9e5000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 00007f2e577dbd50 CR3: 0000000043067000 CR4: 0000000000352ef0
-----------------
-Code disassembly (best guess):
-   0:	30 89 6e 06 ba 60    	xor    %cl,0x60ba066e(%rcx)
-   6:	05 00 00 be c0       	add    $0xc0be0000,%eax
-   b:	0d 00 00 e8 b9       	or     $0xb9e80000,%eax
-  10:	5f                   	pop    %rdi
-  11:	0d fa 48 85 c0       	or     $0xc08548fa,%eax
-  16:	0f 84 7a 01 00 00    	je     0x196
-  1c:	49 89 c6             	mov    %rax,%r14
-  1f:	4d 8d 6f 08          	lea    0x8(%r15),%r13
-  23:	4d 89 ec             	mov    %r13,%r12
-  26:	49 c1 ec 03          	shr    $0x3,%r12
-* 2a:	41 80 3c 1c 00       	cmpb   $0x0,(%r12,%rbx,1) <-- trapping instruction
-  2f:	74 08                	je     0x39
-  31:	4c 89 ef             	mov    %r13,%rdi
-  34:	e8 a3 61 19 fa       	call   0xfa1961dc
-  39:	4c 89 2c 24          	mov    %r13,(%rsp)
-  3d:	4d                   	rex.WRB
-  3e:	89                   	.byte 0x89
-  3f:	75                   	.byte 0x75
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261201-x25-kill-b=
+y-neigh-v3-0-7f05bdff15b1@dev.tdt.de?part=3D1
