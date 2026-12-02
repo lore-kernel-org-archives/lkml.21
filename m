@@ -1,47 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796210953;
-	b=OH7a+ZUDH0tM0/XDQ3lOLrRiNf7TRwuX9r76japVE7du1iy37Z3pS/MrPkZ26CNKXZi+
-	 vDNqLNbKHqUrbaa+R585umXMXHsJmVDu/v59NU7xi27kuxmzlMXP0qC0nrARoeKRwk4R5
-	 fZhBqIc8gTkaNHZ29chfbdgQDACjyfvtPDKjIssceDF5hJPOoAzCZFNfcwSrLEP7xtUnJ
-	 w/abZW7r3Eklfp2j0tis7+WzhyB4+uCerN9AiNNK5ZRDgP2ExPEoX9s/3z1vO/ArJmFM8
-	 hREwtE8n/UBwyYvsPktWyNrtrfhftnNlxwqRsHNyHtVY/W5U4trsZpAPdAbyVUc+Y3Q==
+	t=1796210958;
+	b=lWOtE9FSGJgyRq61skRVUpoYRzG5h70qzkLnnflcuqFzYh0t0dKGNqDVRDPW8gb3v+Gg
+	 cBu+Zj/k+FlV2H6mLTmcDHGhDJ/M+jnZ4U7NB0dtoZMlONtwnEvTCrnJsEzYHyPQgCsaI
+	 sDOOToZnTh6rJ1xniUfAmi7BC1QseVHAw2dbWBrcAkPtXntiN+lT+Fzz1ZLZ16fxhA3IK
+	 qz3pU4pJxQcS0KXyZwrkQBh1zaeId78j+tvw00OL1bOQq6utX6cDhQjYwYQJPJCOKhuKr
+	 EtcYxX9PrGKeTU/uCkK8Rl+EU9sXHzc4tNlUDbVCHex6OU5Dj74BCdcVlwgEr5xEFvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796210953;
-	h=DMARC-Filter:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=gCDqzpLr8/kGyWAbE5/UdnIFF3wux4W9Ax0MZyMBJpU=;
-	b=zeZdBT0ZTmFloKu6vAHcD9JDTeTNASn7Vc7QbDqISBJpxDeYlP1YMr36AAB65kWiIZDC
-	 /FwITFPTEq2/Vp+ZMcJFxt/p3950/+m6tHC7xpGwQ7ppSR6o3enDVn1Y6zAGvLHHhp1cX
-	 ZGIdCWRTBzz8oczd/VEQa7NyTR0K4pD/kUk4RZcVNQNh/75d5ROjPnv5IM5sdE56GwiVs
-	 4TIMgMNYzKDRtoyi33mJMZKmK8xQamEeUFT3531q0qTIkvYPL5nfYIp+8+f9qbnX9FcfN
-	 RXzNMxaaqUZPn6YiP/ORYGDRnGszdONnWLRy/9kzDBbSw9/NejOxCbZlFy8Q6a2wk9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796210958;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=8iUqX04NnvFSBERDtrvpbaG68K/PocNLYFQXAChqwr8=;
+	b=U5MF6Gkup7Em0DmUICZ59By+W14//l9N+FZh2kkK+CYChhaaJ/4a2QwOVp3O6b2NYvKi
+	 PvImentCHlLbpem/vSSz5IBsjp5uaJIw71njmB91XZIZYpUicI0bw6DkeIjQKY7o+8uu6
+	 L4kkXhmCJqIMZoXQieupyxwANeKoLOyZNEtwlq+Wy5pnlULec7ldvlvE2ZD9gmS4HvKBK
+	 onKh5y0QOlEvU4oFOQ5gOq9Iqz2fnGdhfXvllKltPIl7XAdA2hOHMk5HHY1OpUfPIJh1P
+	 m9NH86HYqCCMswJRQEPqyrf8lhAxKEyBdLRyKkbpC25PROACjyS/4MwRzVTtIRFXgwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lGha9SsN;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUxRNQfK;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1FD5606A6A7;
-	Wed,  2 Dec 2026 11:29:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1FD5606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87FBD606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:29:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87FBD606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lGha9SsN
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:From:To:
-	Content-Type; bh=gCDqzpLr8/kGyWAbE5/UdnIFF3wux4W9Ax0MZyMBJpU=;
-	b=lGha9SsN+yMK7R2CR3p6Kimba8LhK0G2jbPfN4QUoVrpkjHTQNTOK7INPXaBkv
-	gc90yPEhsvUVo75/7OYmdF9vKYJAgRJb24q0t+a4y5De0CXcg1L9M8mz0hFxJ06A
-	kVVzTzJLdLIf1GpbM3LD5kquxDEfx/e4DTo8bVXXFahhU=
-Message-ID: <883dccb6-044c-4628-8692-c48648e09c5c@163.com>
-Date: Wed, 2 Dec 2026 19:28:05 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WUxRNQfK
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a14so119587745e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:29:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796210957; x=1796815757; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8iUqX04NnvFSBERDtrvpbaG68K/PocNLYFQXAChqwr8=;
+        b=WUxRNQfKTcxGc1UyiEaMGMajTcepgmou5x3dQ2WpR7sLMeRL0lBzlNOQb7/WoPfQrF
+         JAg9kVfXGMjr2/vato0rid3GR5jWFMII8So75vZiWKHYfY6kkkmyO7TE+euyj/cV5vVZ
+         btO569QsvnIy48zpiVS9MaqzS2NpPzDNMP+Wr+SXUbq/Knjb/yO1LcscLEMhjqOsMrbt
+         zUWnUO+fHefzX3xqkwmu9hEP8uOvG/f4AuuIwUbnxyq9Jotrto6A6TxiFt/MasvqFft1
+         02AJFN1LmaSCvr0hyND8Om9Nyfd2+S7EAocaMaq6niF8qpGHgoQF7ZKG7Zya/u2hAITK
+         uVFA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796210957; x=1796815757;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=8iUqX04NnvFSBERDtrvpbaG68K/PocNLYFQXAChqwr8=;
+        b=PEmeoeXDUn6buHM8UVLnrp1necsfFbaAQnTV4UpicB3t0zWW+yNdamCVAD4k4XCeKk
+         VfZSC3pUHEmFwuqDJ/RVepuswUuEI14d4Ts61vLfTeviQXKrixrfpxGNST5h6XJ7uCLA
+         SUFk0E5BIoPfGxsWByNGCbpMIGdgNohQ9zDAXh+zO1o3/HiWdwEAfTsd6DJC9ZWcgq6G
+         +BT255DgRtkMpopuVW/D7b+mTyvk9SRC5assUcCJ1i4onVFZTtUnrCFKoOL1Ovx3VdSY
+         Zj0WkkO+2iaV52niI4KzxILqrY8h2Vc6D9FMwYdMCa/mtVHEQmzpTPbxFB7qYoDQExKV
+         dsQg==
+X-Forwarded-Encrypted: i=1; AL+hErFmr+K/FOswFbHXPdwQPKohDt6yjqEjmdQzYbjlh7y92yxjWBK118ay6VP2UesRq4thxOJSDyr0qe3LGb0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Lqqe5yVQBuIEaAr+gHn4KY3WJQMRJfAMQxl1ejiNyhV0wO0pY
+	+6ZllBxdb9jjkNa63zoeHequIV4G3oVU0CGaBU6vurmF6OLXQd1Bz3mcEkuLaA3V
+X-Gm-Gg: AZFdTZclIUtUkxTLm0acNLz7o2HdllRvX5UNkXPE1IaSwOkoCjfaUYPeYu7WZdt9p3g
+	1bW9f3LcKZwin6gCh1nom4q/TqTZ0IDv29tUOrK+Ziv3bGMtKL0Ajapu5CYzZEPYJo3GZCZ+mJx
+	8WR35OyHHYp+ZqRNYJ97XHBX3oS9Z4g6fUnSDBeUfvVVuLuj0Z1Y9Sesibvxvbms2ox3W0g4d0F
+	SeTTN2yO36ORag8X+Gn8AmJrJ7E+ewl78K4NW121wRDyaAUVZvb1vxIe1aXmrBe+9eS15aXOs7V
+	hbmzEfObj4kFWFNgI2JT40obp1Y6m//9yJHtk7lciT1m3Don0SPvGhy+mbl/uNFDSV5RqU1FIgN
+	R+Tyc4zBiKvEypY1jESgKphu8IB5PwoQTERoUjamNWSFqTMB2sspLnbYG4ifHcnLygHkxCpciwx
+	rz+xIth/oGuf5C5HUe7n0n5njkXjNypOakSSvN1V7gnXlubWRlSecDvpOiyG86+bPyaH/hbMoiv
+	HvXtNgfTbhneOko/c5XX9xOhfIYPnYqPH7DEZDFlKNf3mgoZptoXaCxQ0rBk6QtMY5U1PACDepU
+	166LKf6BSoFDlQ5Vdb+K5OhKEolMfZ3LKpPiuy8UkGlvqoioR9sZ7s0=
+X-Received: by 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id 5b1f17b1804b1-4bb88938dc9mr833667805e9.31.1796210956790;
+        Wed, 02 Dec 2026 03:29:16 -0800 (PST)
+Received: from [192.168.1.22] ([83.231.69.9])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853a9846sm1260899665e9.11.2026.12.02.03.29.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 03:29:16 -0800 (PST)
+Message-ID: <2b517f05-7c9c-46f9-b7e2-609ffeb23cd9@gmail.com>
+Date: Wed, 2 Dec 2026 12:29:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,116 +93,41 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: map a read past the end of the runlist as a hole
-From: liubaolin <liubaolin12138@163.com>
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>, linkinjeon@kernel.org,
- hyc.lee@gmail.com
-Cc: ernest.borowski.git@proton.me, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com,
- syzbot@syzkaller.appspotmail.com, stable@vger.kernel.org
-References: <20261202072445.1975205-1-zhanxusheng1024@gmail.com>
- <1115389a-15a0-4871-974e-9353b0f27af2@163.com>
+Subject: Re: [PATCH 0/3] mm/slub: two small cleanups and a small fix
+To: Sang-Heon Jeon <ekffu200098@gmail.com>,
+ Andrew Morton <akpm@linux-foundation.org>, Harry Yoo <harry@kernel.org>,
+ Vlastimil Babka <vbabka@kernel.org>
+Cc: Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>,
+ David Rientjes <rientjes@google.com>, Hao Li <hao.li@linux.dev>,
+ linux-kernel@vger.kernel.org, linux-mm@kvack.org,
+ Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
+References: <20261201165256.1286791-1-ekffu200098@gmail.com>
 Content-Language: en-US
-In-Reply-To: <1115389a-15a0-4871-974e-9353b0f27af2@163.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3H+DFABBrjiiJLQ--.55254S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxJFWDXry8Jw13tr47Gr1DGFg_yoW5Zw4kp3
-	97K3WUKw4ktryDurn2gF45tFW0vws5KFW5JrWUXw4a93s8JF17KF40kFWFv3srJryrCF1U
-	ZF1qv347Ar15ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UY385UUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6gcQ2msQAMcnTgAA3y
+From: "Jose A. Perez de Azpillaga" <azpijr@gmail.com>
+In-Reply-To: <20261201165256.1286791-1-ekffu200098@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-
-
-在 2026/12/2 19:17, liubaolin 写道:
+On 12/1/26 5:52 PM, Sang-Heon Jeon wrote:
+> Hello,
 > 
+> While reading the slab code, I found two small cleanups and a small fix.
 > 
-> 在 2026/12/2 15:24, Zhan Xusheng 写道:
->> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
->>
->> ntfs_read_iomap_begin_non_resident() maps at most the rest of the run
->> holding the offset.  At or past the allocated size,
->> ntfs_attr_vcn_to_rl() returns the end of the runlist, whose length is 0,
->> so the rest of the run comes out negative and is returned as the length
->> of the mapping:
->>
->>    WARNING: fs/iomap/iter.c:39 at iomap_iter
->>     iomap_readahead
->>     ntfs_readahead
->>     read_pages
->>     page_cache_ra_unbounded
->>     do_page_cache_ra
->>     page_cache_ra_order
->>     filemap_fault
->>
->> Readahead gets there when the file shrinks after the readahead window
->> was sized from i_size.  "ntfs: trim the sizes after a short write"
->> makes that easy to hit: a write that runs out of space is rolled back
->> to what it wrote while a MAP_POPULATE mmap() of the file faults it in.
->>
->> Map the range past the end of the runlist as a hole.
->>
->> Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
->> Tested-by: syzbot@syzkaller.appspotmail.com
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
->> ---
->> Found by syzbot ci on "ntfs: trim the sizes after a short write":
->> https://ci.syzbot.org/series/9c5fb049-3646-4d3b-8f57-43553c5c1bb0
->>
->> Tested in a VM on ntfs-next 329758f9d73b with the reproducer's image,
->> the reproducer's mmap() and write() in a loop of 30 runs: the WARNING
->> fires within 12 runs without the patch, in 5 of 5 boots, and not in 4
->> boots of 30 runs with it.  The read mapping of 19cc08c1a6a6, the base
->> syzbot ci tested, has the same code.  fsx (buffered and O_DIRECT), mmap,
->> partial O_DIRECT, insert/collapse range and the short write cases give
->> the same results with and without the patch.  No lockdep or KASAN
->> reports.
->>
->>   fs/ntfs/iomap.c | 7 ++++++-
->>   1 file changed, 6 insertions(+), 1 deletion(-)
->>
->> diff --git a/fs/ntfs/iomap.c b/fs/ntfs/iomap.c
->> index ce916707f69b..8124c5f62700 100644
->> --- a/fs/ntfs/iomap.c
->> +++ b/fs/ntfs/iomap.c
->> @@ -248,7 +248,12 @@ static int 
->> ntfs_read_iomap_begin_non_resident(struct inode *inode, loff_t offset
->>           return -EIO;
->>       }
->> -    if (rl_length && length > rl_length - vcn_ofs)
->> +    /*
->> +     * At or past the allocated size, ntfs_attr_vcn_to_rl() returns the
->> +     * end of the runlist and rl_length is not positive: map the rest 
->> as a
->> +     * hole.
->> +     */
->> +    if (rl_length > 0 && length > rl_length - vcn_ofs)
->>           iomap->length = rl_length - vcn_ofs;
->>       else
->>           iomap->length = length;
+> Patch 1 removes the always-true check in calculate_sizes().
 > 
-> Hi Xusheng,
->     This patch looks good to me.
->     Since "ntfs: trim the sizes after a short write" makes this existing
-> issue easier to trigger, would you consider submitting the two patches 
-> together as a series, with this fix first?
->      That would make the intended merge order clear and allow CI to test 
-> both changes together.
+> Patch 2 uses kmem_cache_alloc() in bootstrap() instead of
+> kmem_cache_zalloc().
 > 
-> Thanks,
-> Baolin.
+> Patch 3 copies only the requested size in kvrealloc() instead of
+> ksize(p) bytes.
+> 
+> These are *really* not urgent, so it is totally okay to respond after
+> the firefighting is over.
 
-Hi Xusheng,
-    Sorry, I forgot that "ntfs: trim the sizes after a short write" has
-already been merged into ntfs-next.
-    Please disregard my previous email. Apologies for the confusion.
-    I've reviewed this patch and it looks good to me.
-    Thanks for submitting it.
+all LGTM:
 
-Thanks,
-Baolin.
+Reviewed-by: Jose A. Perez de Azpillaga <azpijr@gmail.com>
 
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-
+-- 
+cheers,
+jose a. p-a
