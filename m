@@ -1,53 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796197065;
-	b=j+bT4kdngycmd2qmHXQOMUVelpZ45kFWuOKsuW0fcs0fPgwwoE3cWNxxwkXdklWEbov9
-	 o9L/4zYTIpiWpp/p+t5TvygpwhOYySJt2i2lEBgTnKg7qXZT5MFRaL1qpSu+SAX+K1k5B
-	 wdfKjBNRRNRhtb53db6Az9OezQdV90XwgYe/vu0uHqL5BsigU2viaSJbGPCrf/XoKBRSg
-	 lPpUQOUjArCtx9tH3h5nY9lAC+jRZXk2Ti4fZpRy+a3Oeewe6tD3WVNXtgFseGKUGfU9m
-	 d8gYAWm9NtJL/PLPaBrDJ9m6BJLjyLBsNBwT9nCiE7jrumW1wQQ6riNKcqejOa5/O6w==
+	t=1796197097;
+	b=pMa4GMPjE6OtX8HnpxNPqHDQdMNqkvwvKpxpzFoeLEBEaUlcDnd4YYYaCYYyG1rkTZ9w
+	 jt06b+3C6khkm7Y74mCS7tYkCSUpv7Txm90oRXQGWMwFFHUU22JsyFhRZPypAx7SKwRfb
+	 p/Ecztj4Evyyc8Hyhz1qtR6IUQV6n6s3IFkf+sI3cJR8DGXARkDCnC6h8I6guxWaak93d
+	 elg6BWBXb6xLfiNpUUL6fGudYPG3tSWSIxUjqAMTqgBctfhuF4116uxAWzYF+D3ln5uCw
+	 aj/9VwM2PlzZJHiGEdb1SorNjyMJljcPSKFpL7knsue2u2IsaLP77kSwErlLb4lwWjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796197065;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=obY8xFRuMmVH20VRMYw9Yi2gEJZbFxOK/15I/80fA/k=;
-	b=jYERRqf1bzuwqYmXc/Lf4c1bKgg9PjuiPeVCLT/ckh9xi1/CXu0e3L628eoK5MBshGOO
-	 USIQR9xZeBWKIJrZzHZ2JY0PqQIpnzZeLhrFkzzCHpTw/L4sOB1xay0ga0OqCbGEqhlX0
-	 INGiOk7ukTaBXaoJUbvxR9tXl89N576WQbVqyMcB+2akpe/7UqnsEtYY4p+dlBV/0gGw6
-	 pYoC8rJq4pUflY9pYrIgviss/U0O+hBD/BFQIIoBCoCrXf1j5+76HFGQdvymPX422DmP4
-	 jQD6f2Nut2bhiqNGubnItexX5YLQGjrnYhG0RK7Ee8LeDXQ9ghhIjotCp7gauEAbJ3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796197097;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=8kISoQtHjYh1G35QsIAmmashlIkKNPI44Khi+ntes9o=;
+	b=gb/Xr2YtivZedqBK6e0PxrmCXHY1jlKHbrY7JkKaXh5w8+xhpI99XORCmHR6tUVBWsy8
+	 PqdY0oPhWWscs44M+M3kGrwlQKIpQiW46/RL/P1HFLloVt//AcEsgs3opoA4kNOmwnibn
+	 EilKYJ7lJVckGyfcEpTjNLPG1Yt33KKUTKwnFdWzCbPtElDTu3lCa7Tw+nwVKSGCs2L1/
+	 5AHcq7SBOuQKAvwf1ZBm/Lkawzkz8HfJtEdTA72bQgRUM22+HjmMDlkOi0zposPG2giUg
+	 yas3pkmZ8iV3ONcJQ20fR74KTzLvHSo/wFBSx6SYAEvzWlwKZLj+Qbdc6KSTFkGdLAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VU2zpH0j;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669D0606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:37:45 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=h2oonD+P;
+	arc=none smtp.remote-ip=111.22.67.139
+Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E6AC0606A31A;
+	Wed,  2 Dec 2026 07:38:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6AC0606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=VU2zpH0j
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 614391F000C1;
-	Wed,  2 Dec 2026 07:37:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1796197064;
-	bh=obY8xFRuMmVH20VRMYw9Yi2gEJZbFxOK/15I/80fA/k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VU2zpH0je9Kblxh4SQSvtEm4r9krysys6OBIAQGqyEgG9xjLEbLpCLfHvgGq7zF+6
-	 0ruXueoWXnRDKJ5f6vlk5Z+NKKlsWVRC4dWSIuyQfCBXmwv7uwIndBvvOl+qh4iLw7
-	 iZfPhlLeC+a+JNVPkFq9pmK+gnX9CWK5RIVq1Xhk=
-Date: Wed, 2 Dec 2026 08:37:42 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: Srinivas Kandagatla <srini@kernel.org>, linux-kernel@vger.kernel.org,
-	egc112@msn.com
-Subject: Re: [PATCH v2] nvmem: brcm_nvram: don't cut NVRAM data shorter than
- its header length
-Message-ID: <2026120217-jumble-deluge-0ea0@gregkh>
-References: <20261129215551.20747-1-rosenp@gmail.com>
- <b5ecfda4-4cf1-43c0-9e90-81a1fa8c9906@kernel.org>
- <CAKxU2N9N7O782LnKFc7qB1XUc0UK96AiwcFVwGm6WMb1r0XF2w@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=h2oonD+P
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=h2oonD+P4zPuw8cVAW4Dkpo6JHLqi7sp/v67lw8lelmVbL5V4QQmevfg/gvRDNSHgtoXMaNPH2Olf
+	 QaFBWSnQsUhxVNUQkIlzQ6SJZX1e0LIBPSLigIKIIKVQdM2rY75bgWuist36mYoDIyzHSaFq1RKQpd
+	 jauI+st+9mgfUb1A=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app09-12009 (RichMail) with SMTP id 2ee96b0fcae48ac-939a2;
+	Wed, 02 Dec 2026 15:38:13 +0800 (CST)
+X-RM-TRANSID:2ee96b0fcae48ac-939a2
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from FHD-W7400297 (unknown[10.55.1.70])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b0fcae37aa-c5a14;
+	Wed, 02 Dec 2026 15:38:13 +0800 (CST)
+X-RM-TRANSID:2eea6b0fcae37aa-c5a14
+From: Aibing Chen <chenaibing@cmss.chinamobile.com>
+To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+Cc: linux-input@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] Input: keyboard: use scnprintf() for the physical paths
+Date: Wed,  2 Dec 2026 15:38:11 +0800
+Message-ID: <20261202073811.1447-1-chenaibing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.50.1.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,35 +67,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKxU2N9N7O782LnKFc7qB1XUc0UK96AiwcFVwGm6WMb1r0XF2w@mail.gmail.com>
 
-On Tue, Dec 01, 2026 at 08:09:43PM -0800, Rosen Penev wrote:
-> On Tue, Dec 1, 2026 at 5:55 AM Srinivas Kandagatla <srini@kernel.org> wrote:
-> >
-> >
-> >
-> > On 11/29/26 9:55 PM, Rosen Penev wrote:
-> > > brcm_nvram_copy_data() sizes the data by stripping trailing bytes that
-> > > equal the last byte of the region. NVRAM content itself ends with NUL
-> > > bytes, so when the region is padded with 0x00 instead of erased 0xff,
-> > > the loop also strips the end of the content. Since
-> > > commit a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
-> > > the header length is checked against that size, and such NVRAM is now
-> > > rejected. On an ASUS RT-N16, whose CFE pads NVRAM with zeros:
-> > >
-> > >   brcm_nvram 1dff8000.nvram: NVRAM length (2600) exceeds data size (2596)
-> > >
-> > > Extend the data to the length in the header when that fits in the
-> > > mapped region. The buffer still covers every byte the parser reads,
-> > > so the out-of-bounds protection is kept.
-> > >
-> > > Fixes: a67e2c323a47 ("nvmem: brcm_nvram: fix out-of-bounds access on malformed flash data")
-> >
-> > CC Stable missing.
-> Is that seriously it? The bots will backport it anyway.
+The keyboard drivers compose the physical path of their input devices as
+"%s/input0" from serio->phys, which is a 32 byte string, into buffers of
+the same size.  The composed string can reach 39 bytes, so it does not
+fit: the path is informational and truncating it is acceptable, but the
+call sites do not say so.
 
-Maybe, maybe not.  You are taking a chance we will not do it unless cc:
-stable is really there.
+Because -Wformat-truncation is enabled for W=1 builds and COMPILE_TEST
+configurations turn the warning into an error through CONFIG_WERROR,
+these files do not build today, for example:
+
+  drivers/input/keyboard/xtkbd.c:80:55: error: '/input0' directive output
+    may be truncated writing 7 bytes into a region of size between 1 and
+    32 [-Werror=format-truncation=]
+
+Use scnprintf(), the helper that expresses a bounded, truncation tolerant
+write, so that the files build warning free and the intent is visible at
+the call sites.
+
+No functional change.
+
+Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
+---
+ drivers/input/keyboard/lkkbd.c     | 2 +-
+ drivers/input/keyboard/newtonkbd.c | 2 +-
+ drivers/input/keyboard/stowaway.c  | 2 +-
+ drivers/input/keyboard/sunkbd.c    | 2 +-
+ drivers/input/keyboard/xtkbd.c     | 2 +-
+ 5 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/input/keyboard/lkkbd.c b/drivers/input/keyboard/lkkbd.c
+index f5c2267a2..5a7141719 100644
+--- a/drivers/input/keyboard/lkkbd.c
++++ b/drivers/input/keyboard/lkkbd.c
+@@ -624,7 +624,7 @@ static int lkkbd_connect(struct serio *serio, struct serio_driver *drv)
+ 	memcpy(lk->keycode, lkkbd_keycode, sizeof(lk->keycode));
+ 
+ 	strscpy(lk->name, "DEC LK keyboard", sizeof(lk->name));
+-	snprintf(lk->phys, sizeof(lk->phys), "%s/input0", serio->phys);
++	scnprintf(lk->phys, sizeof(lk->phys), "%s/input0", serio->phys);
+ 
+ 	input_dev->name = lk->name;
+ 	input_dev->phys = lk->phys;
+diff --git a/drivers/input/keyboard/newtonkbd.c b/drivers/input/keyboard/newtonkbd.c
+index e60d1181d..675d744a9 100644
+--- a/drivers/input/keyboard/newtonkbd.c
++++ b/drivers/input/keyboard/newtonkbd.c
+@@ -75,7 +75,7 @@ static int nkbd_connect(struct serio *serio, struct serio_driver *drv)
+ 
+ 	nkbd->serio = serio;
+ 	nkbd->dev = input_dev;
+-	snprintf(nkbd->phys, sizeof(nkbd->phys), "%s/input0", serio->phys);
++	scnprintf(nkbd->phys, sizeof(nkbd->phys), "%s/input0", serio->phys);
+ 	memcpy(nkbd->keycode, nkbd_keycode, sizeof(nkbd->keycode));
+ 
+ 	input_dev->name = "Newton Keyboard";
+diff --git a/drivers/input/keyboard/stowaway.c b/drivers/input/keyboard/stowaway.c
+index eade05542..a33166241 100644
+--- a/drivers/input/keyboard/stowaway.c
++++ b/drivers/input/keyboard/stowaway.c
+@@ -79,7 +79,7 @@ static int skbd_connect(struct serio *serio, struct serio_driver *drv)
+ 
+ 	skbd->serio = serio;
+ 	skbd->dev = input_dev;
+-	snprintf(skbd->phys, sizeof(skbd->phys), "%s/input0", serio->phys);
++	scnprintf(skbd->phys, sizeof(skbd->phys), "%s/input0", serio->phys);
+ 	memcpy(skbd->keycode, skbd_keycode, sizeof(skbd->keycode));
+ 
+ 	input_dev->name = "Stowaway Keyboard";
+diff --git a/drivers/input/keyboard/sunkbd.c b/drivers/input/keyboard/sunkbd.c
+index 5a0020827..0c0179a1c 100644
+--- a/drivers/input/keyboard/sunkbd.c
++++ b/drivers/input/keyboard/sunkbd.c
+@@ -271,7 +271,7 @@ static int sunkbd_connect(struct serio *serio, struct serio_driver *drv)
+ 	sunkbd->dev = input_dev;
+ 	init_waitqueue_head(&sunkbd->wait);
+ 	INIT_WORK(&sunkbd->tq, sunkbd_reinit);
+-	snprintf(sunkbd->phys, sizeof(sunkbd->phys), "%s/input0", serio->phys);
++	scnprintf(sunkbd->phys, sizeof(sunkbd->phys), "%s/input0", serio->phys);
+ 
+ 	serio_set_drvdata(serio, sunkbd);
+ 
+diff --git a/drivers/input/keyboard/xtkbd.c b/drivers/input/keyboard/xtkbd.c
+index c0b4978a8..256a2b703 100644
+--- a/drivers/input/keyboard/xtkbd.c
++++ b/drivers/input/keyboard/xtkbd.c
+@@ -77,7 +77,7 @@ static int xtkbd_connect(struct serio *serio, struct serio_driver *drv)
+ 
+ 	xtkbd->serio = serio;
+ 	xtkbd->dev = input_dev;
+-	snprintf(xtkbd->phys, sizeof(xtkbd->phys), "%s/input0", serio->phys);
++	scnprintf(xtkbd->phys, sizeof(xtkbd->phys), "%s/input0", serio->phys);
+ 	memcpy(xtkbd->keycode, xtkbd_keycode, sizeof(xtkbd->keycode));
+ 
+ 	input_dev->name = "XT Keyboard";
+
+
