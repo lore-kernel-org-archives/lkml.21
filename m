@@ -1,80 +1,80 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242012;
-	b=q9fI+mkGK+/kNYWHHQmukr6JIImm+6H3vB3GfY7jmh+Qcy7NAEaUgS1ADV83NQgEUG2F
-	 3QAKFGb0qHpkBcFHf8Kxq8W54nMqoayKfbOggEM6y13Qa+W/9ZVNMH4l4xR/XWc1eZH1H
-	 j8XkoOsVRxToS4IEizqecRFxnM8NE6mjfmmKHnHY2l4DcBnbXRNMbYqmdQG9CaRu4QFIl
-	 Lt9LYoHeLu4b6pIG0brpoXE6FCeRqVyUYNoU4+zAl2nTMbIfWE/AzaGbErTAJmXmogB+V
-	 bywA3xagjH6N62iAGqn85L4tANkOO49gN63/VhoB+aYlrE+UoszMLmbshmMDZhIiKGw==
+	t=1796242028;
+	b=Wli+A8Aq1lCoUjk8oxAzndJ0NLHYk2LSBgiEDxupc0Bud874aAb3FTut+CPnBkyoGy/V
+	 YjY0M/AtJgbG+GRjQBvp0FtJeiS4QZ6/NcNrpsnphRdMksGHsHg75+DSD1t517Sju5Oom
+	 PEb+tX0KYdDTFalavRNpXRpMnNS/e6XfnKj8avAUmCo3mSevELLF9VtaDUt0Drd/kUvzW
+	 Fo7aNOcL2FoXAZWDC+yUe1ZActMRXg7U6rK6pvDvhMly6ieX6q9mBzISeNYZ52M9kVSiP
+	 K7Ud7TWU5j2z3QyuYV7SpO6ZyDsyXqspJJCZryikt2PzH/QCyizHd0LeEni/UfANd6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242012;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=M7kpwfijreD+3b+GNmKNKlUAcRxW0RHMbK29s2TlmrE=;
-	b=3NzDp2ZdwYnhXA0Gmd7tbgOpVEja+CrkhzpK+2XnPw3J3KyX8grIa1NtLCkrlJQNK91y
-	 gjvfAfVf2BJq06Fynup89WaeClmdZvr8VNIZ5LCO0INTtnorfnl0WFY6BHeL8iSFrG8GW
-	 RNopaie7/+LfU5iYrYYeGAxd9N5MRw5Z5cHqszfKyrrh2mN8ejvHxN9PeTOWsUa3Mv8sZ
-	 DdmKDHZl/bGwmhinB3f6RGkdTAjOkL6VVBiVV5IVQ+yhl9YKsFT+RwXAK524aqJZ2Yg4X
-	 3mxKN7j8u++AAH8BhdbornqUq93hQQ8xiTYdGRInmtkIECYAbwD/mj9VuGnb2H54jUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242028;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FDe3mgVFcwQn17uy8mVfYgJ1JDv+cWBVZ7crIO0iNUE=;
+	b=rKKb5ccvWkpzrKWeZAHXxesM+rjv0sGrgQbKGypyV6vDrPTKt9cfC8cEsCtk9fPHkaGx
+	 gdySNI+BUp9vTtzlS8H8d9omyTvaBy6hYIY/AYyA80R+HoGHwQETXiNI2Yny1LYW1TUhd
+	 6/acASlsJPF36a9sVveDbXNGYdzP3/cg8Jto4eS0E60vLw9kSswA3ZVI5K56fHB6s8iaj
+	 Y9LlYmQgy4Y5z26CwTuH4BPOCjWMli2VSkuGlVSbtL0tKgfKLpkcZ9qxKfBdBg6fJTCpc
+	 cEu+MTkzAD0q69Zyz1hoclqoXXvK2+KhvOxwRchuoZWD8xt74PfUFH9Cdkt+VysLZNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JR4QS/9+";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTvuIF5d;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9DD2B606A322;
-	Wed,  2 Dec 2026 20:06:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58C67606A322;
+	Wed,  2 Dec 2026 20:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JR4QS/9+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A63C1F00893;
-	Wed,  2 Dec 2026 20:06:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VTvuIF5d
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2BA1F00897;
+	Wed,  2 Dec 2026 20:07:07 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242012;
-	bh=M7kpwfijreD+3b+GNmKNKlUAcRxW0RHMbK29s2TlmrE=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=JR4QS/9+vT96zM/greL4aew0x1wZCd1VM//G/DoA8W3wQWAx22C2OWoHmwzJ+wg7w
-	 ecJxuyJLPtek4qLLpxfjDdYhez7zr+HLUSUg/42I3lNomKao9QyUwjIm8VvuV2Ua/p
-	 /CQUIwxNzTs8EV/UQdkwJ2Hq1CyDN6/JG+W6qg7A7LZJtzkr3c3Eld6DoYevtdh9lD
-	 fqcpb1GFPfZo+TFyV50n3vRJRxTL3zn+qAbfEyvIXfvpr/ldY2a5oJw7kGZ7YZ9ppd
-	 eU/8JCfwt+66mBJ6ybiv+/PyjR1AGP3B7rTAeFUhKnu9XpHK+T3LnkJhfypWa6zjW4
-	 bP9ZirGNN9XEw==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id C59A7CE08F8; Wed,  2 Dec 2026 12:06:51 -0800 (PST)
-Date: Wed, 2 Dec 2026 12:06:51 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: "Ravindran, Binoy" <binoy@vt.edu>
-Cc: Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>,
-	Josh Poimboeuf <jpoimboe@kernel.org>,
-	Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>,
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>,
-	Ingo Molnar <mingo@kernel.org>, Jiri Kosina <jikos@kernel.org>,
-	"rcu@vger.kernel.org" <rcu@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"live-patching@vger.kernel.org" <live-patching@vger.kernel.org>,
-	Yafang Shao <laoar.shao@gmail.com>,
-	"Shastri, Jaidev" <jaidevshastri@vt.edu>
-Subject: Re: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Message-ID: <8d1e7bd5-57c8-40b3-b150-5bc9d2f4f589@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261126-klp-series-v3-v4-0-2ad73e9c9254@vt.edu>
- <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
- <9c5f9c77-95f9-4850-9355-13e9ac0ba6d4@paulmck-laptop>
- <DM6PR05MB41373C11AD718D6D353B5583D14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <ea412dcb-b3e5-4a8e-841d-343699365b84@paulmck-laptop>
- <DM6PR05MB4137F26038663BCAF976D0A0D14D2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <3c5f8fce-56e8-43e4-bbfe-4bd5eed706a1@paulmck-laptop>
- <DM6PR05MB41375F7AE7D930B15E2959C0D14C2@DM6PR05MB4137.namprd05.prod.outlook.com>
+	s=k20260515; t=1796242027;
+	bh=FDe3mgVFcwQn17uy8mVfYgJ1JDv+cWBVZ7crIO0iNUE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=VTvuIF5dgK5zPabaMrL/8+X8Sr4y9vdg1pZCGkdht+o0SkOTabLcrCzWRf/yOxRSp
+	 1VmUNXZfr2a01fz2JODpBC6Hcer6peP5+EBs2nMlqjXYOjW5gcP7Cn2KhNeKnOT0kF
+	 npEZuw6H1rUe0zZZCjVXeNdXM2tsHWR8E2JMirxetdTOYu0RNJt/nvy8FqwezeM4Fb
+	 UCA+WgSf6fMXbgRrHrMttRS2qL0vTbtM0wUdUIkifub0znVIZQNGeEj8k3AADAu1P7
+	 pcTdUc+cnUI7+01TQ3WmUCjuHYS7vCm4jOEnl07HOKig7FeRKLtqxqc2w7EUV7a0Wn
+	 f8cDU/0x5BH6g==
+Date: Wed, 2 Dec 2026 20:07:05 +0000
+From: Harry Yoo <harry@kernel.org>
+To: "David Hildenbrand (Arm)" <david@kernel.org>
+Cc: Muchun Song <muchun.song@linux.dev>, 
+	Oscar Salvador <osalvador@suse.de>, Andrew Morton <akpm@linux-foundation.org>, 
+	Jinmeng Zhou <jinmengzhou22@gmail.com>, Hongfu Li <lihongfu@kylinos.cn>, 
+	Andrea Arcangeli <aarcange@redhat.com>, Mike Kravetz <mike.kravetz@oracle.com>, 
+	Naoya Horiguchi <nao.horiguchi@gmail.com>, Hugh Dickins <hughd@google.com>, 
+	Baolin Wang <baolin.wang@linux.alibaba.com>, Dave Airlie <airlied@redhat.com>, 
+	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
+	Mike Rapoport <rppt@kernel.org>, Mel Gorman <mel@csn.ul.ie>, 
+	Dave McCracken <dave.mccracken@oracle.com>, Andy Whitcroft <apw@shadowen.org>, Adam Litke <agl@us.ibm.com>, 
+	Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+	Jann Horn <jannh@google.com>, Lance Yang <lance.yang@linux.dev>, 
+	James Houghton <jthoughton@google.com>, Yang Shi <shy828301@gmail.com>, 
+	Suren Baghdasaryan <surenb@google.com>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	Pedro Falcato <pfalcato@suse.de>, Gregory Price <gourry@gourry.net>, Zi Yan <ziy@nvidia.com>, 
+	Joshua Hahn <joshua.hahnjy@gmail.com>, Rakie Kim <rakie.kim@sk.com>, 
+	Ying Huang <ying.huang@linux.alibaba.com>, Matthew Brost <matthew.brost@intel.com>, 
+	Byungchul Park <byungchul@sk.com>, Alistair Popple <apopple@nvidia.com>, 
+	Wanpeng Li <liwanp@linux.vnet.ibm.com>, Andi Kleen <ak@linux.intel.com>, 
+	Kenneth W Chen <kenneth.w.chen@intel.com>, Hugh Dickins <hugh@veritas.com>, Michal Hocko <mhocko@suse.com>, 
+	David Rientjes <rientjes@google.com>, Joern Engel <joern@logfs.org>, Jonathan Corbet <corbet@lwn.net>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Michal Hocko <mhocko@suse.cz>, "Aneesh Kumar K.V" <aneesh.kumar@linux.vnet.ibm.com>, 
+	KAMEZAWA Hiroyuki <kamezawa.hiroyu@jp.fujitsu.com>, "Kirill A. Shutemov" <kirill@shutemov.name>, 
+	Sasha Levin <sasha.levin@oracle.com>, Guillaume Morin <guillaume@morinfr.org>, 
+	Wanpeng Li <liwp.linux@gmail.com>, linux-mm@kvack.org, Jason Gunthorpe <jgg@ziepe.ca>, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, Andrew Morton <akpm@osdl.org>, 
+	linux-doc@vger.kernel.org, Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 01/21] mm/hugetlb: charge the copy made at fork to the
+ parent
+Message-ID: <axB19FLEQFJUYZK2@thinkstation>
+References: <20261125-hugetlb_fixes_2-v1-0-db27fd2f71a8@kernel.org>
+ <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,104 +86,31 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <DM6PR05MB41375F7AE7D930B15E2959C0D14C2@DM6PR05MB4137.namprd05.prod.outlook.com>
+In-Reply-To: <20261125-hugetlb_fixes_2-v1-1-db27fd2f71a8@kernel.org>
 
-On Wed, Dec 02, 2026 at 06:16:32AM +0000, Ravindran, Binoy wrote:
+On Wed, Nov 25, 2026 at 11:32:59PM +0100, David Hildenbrand (Arm) wrote:
+> When copying page tables during fork(), the child is not yet assigned to
+> the right memcg. When copying possibly pinned anon hugetlb folios, we
+> must charge them to the parent's memcg, otherwise we can end up
+> allocating more hugetlb folios than allowed.
 > 
-> On Mon, Nov 30, 2026, Paul E. McKenney wrote:
-> > Apologies for my confusion, but so many RCU versions!  ;-)
+> Let's fix it by charging the copy to the parent's mm, like we do when
+> copying small folios in copy_present_page(), introducing a new helper
+> function alloc_hugetlb_folio_for_fork().
 > 
-> No apology needed, and thank you.
+> This is a hotfix for v7.4.
 > 
-> > Would it work to add those __srcu_read_lock() and __srcu_read_unlock()
-> > calls to exit_tasks_rcu_start() and exit_tasks_rcu_finish(),
-> > respectively, then have your code do synchronize_srcu() instead of
-> > synchronize_rcu_tasks(), presumably by invoking a helper function in
-> > kernel/rcu/tasks.h?
-> 
-> Yes, it works in our tests.
-> 
-> I built it on v7.4-rc2 with our series. exit_tasks_rcu_start() enters an
-> SRCU read-side critical section on a static SRCU domain, and keeps the
-> index in a new task_struct field. exit_tasks_rcu_finish() leaves it. A
-> helper in kernel/rcu/tasks.h calls synchronize_srcu().
-> klp_try_complete_transition() calls it after every task on the task
-> list has switched, before the cleanup.
-> 
-> > Some thought and/or experiment maybe required to come up with the optimal
-> > variant of __srcu_read_lock() and __srcu_read_unlock(), but those are
-> > good places to start.
-> 
-> I used plain __srcu_read_lock() and __srcu_read_unlock(). I have not
-> tried other variants yet.
-> 
-> > This assumes that your code would not be holding mutexes across my
-> > proposed synchronize_srcu() that are also acquired by do_exit() between
-> > its calls to exit_tasks_rcu_start() and exit_tasks_rcu_finish().  See
-> > here for more details:
-> >
-> > 1612160b9127 ("rcu-tasks: Eliminate deadlocks involving do_exit() and RCU tasks")
-> >
-> > If your code does need to hold such mutexes, back to the drawing board.
-> 
-> Our code does hold klp_mutex across synchronize_srcu(). I checked
-> against 1612160b9127, and as far as I can see, nothing between
-> exit_tasks_rcu_start() and exit_tasks_rcu_finish() takes klp_mutex. No
-> test deadlocked.
-> 
-> The test is the same as before. A test-only hook makes exiting tasks
-> sleep after exit_notify(), and two livepatches that both replace
-> do_exit() replace each other in a loop.
-> 
-> Safety: 120 runs and 1,440 cycles, with no sleep and with sleeps from
-> 20 ms to 2 s, had no crash. 42 of those runs used your SRCU change
-> without our exit-list walks, and they also had no warnings. I did not
-> test forced transitions with SRCU.
-> 
-> Lockdep: I ran three kernels under PROVE_LOCKING, PROVE_RCU and
-> DEBUG_ATOMIC_SLEEP: your SRCU change without our walks, your SRCU
-> change with the rest of our series, and our current series. Each
-> kernel ran 16 runs, with a 2 s sleep, a 200 ms sleep and no sleep.
-> There were no lockdep or sleep-in-atomic reports, no hung tasks and no
-> crashes. The only warning was the reschedule IPI warning at
-> arch/x86/kernel/apic/ipi.c:71, which we also see without either change.
-> 
-> Latency: here the two designs differ. The SRCU wait covers every task
-> in the exit window, even one that never runs patched code. Our walk
-> waits only for exiting tasks that still run patched code. To show this,
-> I used two livepatches that change getpid(), so no exiting task runs
-> patched code. Transition times, from "starting patching transition" to
-> "patching complete", as p90 / p99, from 36 runs per exit sleep (18 for
-> no sleep):
-> 
->   no sleep:  our walk 1.68 / 1.79 s,  SRCU 1.68 / 1.78 s
->   500 ms:    our walk 1.73 / 1.84 s,  SRCU 1.89 / 2.26 s
->   1 s:       our walk 1.75 / 1.91 s,  SRCU 2.48 / 2.80 s
->   2 s:       our walk 1.84 / 2.03 s,  SRCU 3.60 / 3.86 s
-> 
-> Both designs retry the transition once a second, which accounts for
-> most of the time with no sleep.
-> 
-> With no injected sleep, I also ran 24 runs per design while the guests
-> tore down PID namespaces, about 430,000 for each design. The p99 was
-> 1.78 s with our walk and 1.76 s with SRCU. The longest transition was
-> 1.94 s with our walk and 3.97 s with SRCU.
-> 
-> Slow exits do happen without an injected sleep. We traced exits while
-> PID namespaces were torn down in a loop. The longest voluntary sleep in
-> the exit window was 146 ms on an arm64 host and 2 ms on an x86-64 host.
-> Every voluntary sleep of 1 ms or more was a namespace's init waiting
-> for its children.
-> 
-> So in these runs, SRCU cost little when no exit was slow, and it added
-> the length of a slow exit when there was one. It is also simpler and
-> needs no new walker interface on the RCU side. Which would you and the
-> livepatch maintainers prefer? I am happy to rework the series around
-> SRCU if that is the better fit.
+> Fixes: c2deb1356d82 ("mm/hugetlb: charge folios to the target mm's memcg")
+> Reported-by: Chris Mason <mason@kernel.org>
+> Acked-by: Michal Hocko <mhocko@suse.com>
+> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
+> ---
 
-I very much like the SRCU approach:  About the same latencies in
-the common case, much less code, simpler code, no need to rework for
-CONFIG_PREEMPT_RT, less list walking, and the lists are traversed
-single-threaded.
+Might be bit late but FWIW...
 
-							Thanx, Paul
+Looks good to me,
+Acked-by: Harry Yoo (Meta) <harry@kernel.org>
+
+-- 
+Cheers,
+Harry / Hyeonggon
