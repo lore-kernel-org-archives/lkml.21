@@ -1,47 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796225419;
-	b=pLPSr+L/mIUhf2opwfygAowdy+BCHcCRd14pRKL6gdOGUJWu5kcGLHIBHupPzrkNAR+Z
-	 CUDyQjFCa5uluJTIFnIELRlbiQ0gFynf9fbm++y9GNIRB35FkyYgnYUi9K0g4eRdq23PU
-	 GSzT+Yc4QehCB/WLpgH1+iP60g0mcaDQDkgrHn5fWFtma232fOUFlLEL7gTya8jSLtheS
-	 Zs5Ljih/kbmBLovGG16wvaKXoG7yaU21oZZmsydyc+UCOi7tf54oQ960VEszB11zmcvQC
-	 SU7V4fs7NvZCxS2r0chxGjX91TinjDewC7sUk1UIPHxWkcTba6x0VDwbymvs5/zLYag==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796225419;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YwYnhQdVFLkSEuCU0ymjB8hlWdG4bnJBDR8FTaarVbg=;
-	b=JREHYYVHK6rdGzGOFYIH08ixatEUYYEE60mT+PM7Tj0H1w+MCBp8KhyN518zIfF5M5gO
-	 6bf1Rw0cDGsFgYTSCuVRKSNv5SuVl8JBxLtlJkxd4QRYWfr2lD0+2SgavQ/TOSJDN7YSX
-	 x+RbVjX125TcO0934uDkDmsJjb0ove53ZHMaNXQ20YbKzDNXoHDVGtAglS4kMTQzdWMah
-	 WcV241yUrXVvYNodBue4y8IyosABQRgE3MVij1hk7lvTtlu9Ee5uQ/AXQvvXoq33iM5cP
-	 5h0Isp1ZhjNZcOLuZTaQUQzC/LKYrgbjgn6ZqVnm3EG0M4gV4hF1RxCFashsJ7jY/2g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyumktUI;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.20
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796225474;
+	b=Y5rZEAhpReV+mCVvxcgA7ZPx8gTvbCzP1jNGwgavnlBF8g64L0Jm33UVPeaU4MXRxOiw
+	 eE6jalpHT8wvN2ZWjwG4p4bs5+hU4u2olMQPWs8fbGrtJj/byKsWpBlVCHr5tCg1fT9z9
+	 s//Ad/cj7efhlvjSvkkgJBGbLD+8okvCUJalfZjtTNf3oxNEMYA2Bs24yjnjPesLAlOa0
+	 y19CLPo/I1fk0ZSolsk5jssJM8h8GKiZCPSgBuH1vQ9ppo8BQA60lczRQD/q7iQVMKIpv
+	 BMF552Z3vbjwjQnbrOXoE97ez8Wju/0H3B+49OQ3044wvVsHWA8ZueUV/7PVk2B/bJQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796225474;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=JkxxikjwUrT9fe0zTvFnL1/+MJoHEqKj88Ww7jv9WRc=;
+	b=W+t5TZPo7UHv8wmT33WcU77YjGHjsdAxd59gb6dx9waEuHUTPgpH+wLas8c13nihil0d
+	 RUz/uhrdwx/9p9SnfVPr+EMrkaqo5LPzfzBwyE3elZm9GP2AZx2TPIW8SdSf4+jJpocNS
+	 9f0/P1eS3BtpV/uOIB62E1NDheYUImXCoXggXgebEdDH24QDv6qRgAm4qHS74KO/LeBFW
+	 dwPXhVazO49P7RvpbBcpDUS+PY/QnqomxaPxFhdjIiTs2ard+PAlSSAOqtluZxlff4W27
+	 nGj+h+AhyDiEuLxigGm0ItVytmwQWg2J/DUK3Yq0r9nOAR67suE4W157xitajFvBSkQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="qWqspc/Y";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.20
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012020.outbound.protection.outlook.com [52.101.48.20])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A07A9606A323;
-	Wed,  2 Dec 2026 15:30:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13DA606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:31:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B13DA606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gyumktUI
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88EB91F00896;
-	Wed,  2 Dec 2026 15:29:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796225419;
-	bh=YwYnhQdVFLkSEuCU0ymjB8hlWdG4bnJBDR8FTaarVbg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gyumktUI0r/lEX0GQoQa9psHWDus/R70T1lzZbcCeA3nYWaU4o/Rf98czEeLCL6mT
-	 fngx+m8td04Nx/ew2uPmnvGTM0iZekqOcuDvYSPQHW5Lwyc2OGjONVBkP6KhM5vhvP
-	 LQyL9rB1fGjCNEH6lQz/JszehK5i1LCRKNJ8tJ73bbvu5vkL2qvqBZYeTTcsDpmh7V
-	 tgGWc9pKaSIs9IArWjXB++d+dUq5lzs331iic87nMu0MM5YvYU5w/Mn5kMfPWwe5Bo
-	 TwE94elTssvVCucff0FOFwvkxNWhL4rXlIGMvBMTlmDfsp2AoW6scrV7cZbtpkw6Kw
-	 wJBevy+QhQ8Hw==
-Message-ID: <4f294d03-9c14-48fc-b100-3ae96c939c7f@kernel.org>
-Date: Wed, 2 Dec 2026 16:29:54 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=qWqspc/Y
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=AnsDfV5fNszlX5zyfQ7WT1p9Pad7vbvoI26uSDot5grslhsnkGlr0vt1AigJzNdC0KH0+dz9beHoM/fBTgWaP1noIXyclhpg1FicgiXmM2mYwtN02qQO5kbU/HlKJ6PA/9Rd4NwJGczlXGSDo8ohJX8zf7dm0ZjA1n3KDqGPpisjIyIzvKGks0v0SRsnVZodK6bsLkH4dXUyPfxb2ybmIjUIa71R1OcBcvpSkypoyf8t6rZJcA/Jgk7iOLYcHjwU+NbBD1/HhklyjhIP4it5QTOnkN1+7BUhGeFMOAKjUHNw+ZXTn/MOxf/lg8FahG1jgLD6Dc29rFIWDjBsSXicog==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=JkxxikjwUrT9fe0zTvFnL1/+MJoHEqKj88Ww7jv9WRc=;
+ b=xBMzcVHF49AFFX7ZSHg8Ex0nP5JzHAP9Cc5loPZN1MzxOmEHkLbe5x0BzOZa/Vwz0zGJQHTAN7D80GsIjWXwUJerHhl4QgLaDCcC3T6wuiXK+PRpFQ0yvRKHUGtemt27R9mSyDPVuYWPdsuomIH37IIOwS6nSUYVoO07PS/yzbzuoSwnkUw92o9VqrIk70U/YZoO8A3RgSG9uYmK+me0hubxhnsd6Zu+7TB6MviMbqzZJzNJ28QQQo89VU1PGSA3VRNwgKa3Z2XuC+PFnuZq00qpjLveu+4uHlRcMX0YhJieKpdi6nvvWGsu9M3k2ZFtVysfZjlmHv1F/OvR3FMhoA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=JkxxikjwUrT9fe0zTvFnL1/+MJoHEqKj88Ww7jv9WRc=;
+ b=qWqspc/YUTwUbe9kIASgNepa+7srkGK1jFcTnSXIlBgx2OkfZ0r/waVjkWI/M3ajSTqdVkJWfjezTwtoog905udTeH29ThXCVVSSDjhxOgNid7OivRe/5LfJD4zqUBr0i00HcvpxuGoXZ4wr9OsKnbWOg29DVV+MFgUo3AOyXkk=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by PH8PR12MB8606.namprd12.prod.outlook.com (2603:10b6:510:1ce::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
+ 2026 15:31:07 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
+ 15:31:06 +0000
+Message-ID: <b63d0868-68ad-4635-acdf-7a80adfc1346@amd.com>
+Date: Wed, 2 Dec 2026 09:31:04 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC v3] arm,x86,fs/resctrl: Generic schema description Proof of
+ Concept
+To: Reinette Chatre <reinette.chatre@intel.com>,
+ Tony Luck <tony.luck@intel.com>, Ben Horgan <ben.horgan@arm.com>,
+ James Morse <james.morse@arm.com>, Dave Martin <Dave.Martin@arm.com>,
+ Drew Fustini <fustini@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
+ Chen Yu <yu.c.chen@intel.com>, Jinjie Ruan <ruanjinjie@huawei.com>
+Cc: Borislav Petkov <bp@alien8.de>, Thomas Gleixner <tglx@linutronix.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>,
+ Peter Newman <peternewman@google.com>, "x86@kernel.org" <x86@kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
+Content-Language: en-US
+From: Babu Moger <babu.moger@amd.com>
+In-Reply-To: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: CH5P221CA0005.NAMP221.PROD.OUTLOOK.COM
+ (2603:10b6:610:1f2::29) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,204 +103,250 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 12/32] mm/khugepaged: check PMD support with the folios
- locked
-To: Baolin Wang <baolin.wang@linux.alibaba.com>,
- Hugh Dickins <hughd@google.com>, Andrew Morton <akpm@linux-foundation.org>,
- Mike Rapoport <rppt@kernel.org>, Peter Xu <peterx@redhat.com>,
- Michal Hocko <mhocko@suse.com>, Kiryl Shutsemau <kas@kernel.org>,
- Manfred Spraul <manfred@colorfullife.com>,
- Davidlohr Bueso <dave@stgolabs.net>, Cyrill Gorcunov <gorcunov@gmail.com>,
- Zi Yan <ziy@nvidia.com>, "Liam R. Howlett" <liam@infradead.org>,
- Nico Pache <nico.pache@linux.dev>, Ryan Roberts <ryan.roberts@arm.com>,
- Dev Jain <dev.jain@arm.com>, Barry Song <baohua@kernel.org>,
- Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
- Lorenzo Stoakes <ljs@kernel.org>, Rik van Riel <riel@surriel.com>,
- Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
- Jann Horn <jannh@google.com>, Yang Shi <shy828301@gmail.com>,
- Zach O'Keefe <zokeefe@google.com>, Song Liu <song@kernel.org>,
- David Stevens <stevensd@chromium.org>,
- Kefeng Wang <wangkefeng.wang@huawei.com>, Alex Williamson
- <alex@shazbot.org>, Suren Baghdasaryan <surenb@google.com>,
- Dave Jiang <dave.jiang@intel.com>, Matthew Wilcox <willy@infradead.org>,
- Miaohe Lin <linmiaohe@huawei.com>, David Rientjes <rientjes@google.com>,
- Shakeel Butt <shakeel.butt@linux.dev>, Jan Kara <jack@suse.cz>,
- Mel Gorman <mgorman@suse.de>, Jason Gunthorpe <jgg@ziepe.ca>,
- John Hubbard <jhubbard@nvidia.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>, Dave Airlie
- <airlied@redhat.com>, Matthew Brost <matthew.brost@intel.com>,
- Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
- Gregory Price <gourry@gourry.net>, Ying Huang
- <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
- Hagen Paul Pfeifer <hagen@jauu.net>,
- James Bottomley <James.Bottomley@HansenPartnership.com>,
- Felix Kuehling <Felix.Kuehling@amd.com>, Alex Sierra <alex.sierra@amd.com>,
- Balbir Singh <balbirs@nvidia.com>, Kairui Song <kasong@tencent.com>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Oscar Salvador <osalvador@suse.de>,
- Muchun Song <muchun.song@linux.dev>, Dan Williams <djbw@kernel.org>,
- Rakie Kim <rakie.kim@sk.com>, Hao Li <hao.li@linux.dev>,
- Christoph Lameter <cl@gentwo.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Sebastian Andrzej Siewior
- <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>,
- Steven Rostedt <rostedt@goodmis.org>, Alexei Starovoitov <ast@kernel.org>,
- Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- Shivank Garg <shivankg@amd.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-cxl@vger.kernel.org,
- linux-rt-devel@lists.linux.dev, SJ Park <sj@kernel.org>,
- Chris Mason <mason@kernel.org>, stable@vger.kernel.org
-References: <20261129-fixes_core_3-v1-0-f66094116801@kernel.org>
- <20261129-fixes_core_3-v1-12-f66094116801@kernel.org>
- <c627f633-f922-4b8c-ad90-78e0fcb825fb@linux.alibaba.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <c627f633-f922-4b8c-ad90-78e0fcb825fb@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|PH8PR12MB8606:EE_
+X-MS-Office365-Filtering-Correlation-Id: 35fe0e2e-1db2-4f93-a686-08df5089485a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|366016|1800799024|23010399003|10067099003|260925021311599003|260925021911599003|260925022911599003|11063799006|56012099006|261021121427099003|261009223027099003|261021123027099003|261102123227099003|261028144727099003|261022075727099003|261026121527099003|261022105027099003|261026140227099003|22082099003|18002099003|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	6Z943crNnbBNFmVb930HL8SRDj9Ma7yXQkAy0M13PGfXbfnhSZgNVSRSkDuqZ3K8zhYs6GqBxqubWQtseskpTNb90OnYsbtVaRekmFZVxmcnAra7c2I/wdELjy3jIOfG2ab8085RNhaO1v1zgi4LuwfEvADM6m1IWQMsyfDKWaMEMAWiG9zAizz+8FN+NtjHE/eB18ZRTC8J0E/AGo1ojbKmA1FLaln3hwDZ9T10eLbZXHu+P3r8d8M6Hoy93upRYWtEvnz09tloVd4z0kSB6B3+PEw2Hdi+otgWs1Ban8+r4zZjxck/otZYAf0ID31YQr9u2DaB78gpJf39GwykgvC/Jcg+4CJX5lu6y0hIo0ltd0J4SPcX92o58s4P/0nJevQgdLd+BXU8W3dKc4lp2PzetrayNvpZUGPKDw/WvzH7qHw6JZSE4V0/mGf87f4x4Op/NL22NWDDzzYepaCgTwqYFc2RghWl55/ZBXOCaxnAj/Cjz9pBTPAf6xCLhOAiV9eCmHA3UaotZdkl4XbS2GYM3X9yYQDsDA0zb/1uRW0Ue5OvsF9aWKLNZ00vb+1n+lQum1TTXJcLGGp3rVS64B49E5k5tL3QdD+Vwke6GL7CjmfvjqGxd5YfwsSfIN+H
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(366016)(1800799024)(23010399003)(10067099003)(260925021311599003)(260925021911599003)(260925022911599003)(11063799006)(56012099006)(261021121427099003)(261009223027099003)(261021123027099003)(261102123227099003)(261028144727099003)(261022075727099003)(261026121527099003)(261022105027099003)(261026140227099003)(22082099003)(18002099003)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?MFVUSU9ZOWtpS25mYmlDc0R3cEI5MjZzYy92d0xLZTFuT2hjb0UvSzFqSDZB?=
+ =?utf-8?B?cFpud1RQODdFeitaUTRYbngza3NDNi8xT1I1bDJCUVVlbTVPZmVEVnZGL2VS?=
+ =?utf-8?B?SnBNR3l6R1ZQS0RDKzhXSEhiaVI5aXNCalhYNDQ5U1RSY29jOS90Wlp4Ujdr?=
+ =?utf-8?B?ZVJFb2s5TTh5M0g3bXgzNGJ4b3FERzhhMmpXRW5OQ1grcEN3dlRvNFR5Z2lT?=
+ =?utf-8?B?M2t6MVBudXZXOHZWWk56VmU4QlRqVTJtSXBsZzQrK3hDTmpjVE9PQWxyQXhm?=
+ =?utf-8?B?K0djeGRMM2R1aFZtUHpnWWVOOElHdFp3S2d1U1lobm5ieGl0ZW51RG9lOVFx?=
+ =?utf-8?B?RjdobE9INWRqUVRSamw1SGJXNGZxN1dpNTZxN1FmQ3JXZnZDNEFodlZ6REM0?=
+ =?utf-8?B?eU95SXZYMkhvMzlobENmYmJSUkcxTC9BbnhZMUwzTVh0aUpJR2hZc3ExbFpI?=
+ =?utf-8?B?OUc1ZGludjdGc01ldE53d3Z2cTlLZkVqNFdwMkpaOW1haG5iRmdzR3FkdjJU?=
+ =?utf-8?B?K2tXOExzeC9WdHNVK3FxY0JHcFNsT3VUWjBHaDkxMXcxOFllZ0x4VFFaVlZ6?=
+ =?utf-8?B?dDhhWjFpNWZxNGhQaUxSNGhadlZzNGtuZUxUejd5Ym5ML1IxNGdWZzZOek4v?=
+ =?utf-8?B?cGV5R2NLd09yZUkwOHBNTE1ZbzY2cnVVQVF0Z0duSU4vTkJsczFDWVhYcDIv?=
+ =?utf-8?B?Y2hKMFRZbWhBRVZxVE5xSmMyZS84a3JLcllZUTRjeXZpREl3U0dYNVJIMFZm?=
+ =?utf-8?B?aDlwYWpJTTdTWm5LYkFDajA0N0JkQlBFcUJlVy9mMWdlakNKQ29qdWNGVnEz?=
+ =?utf-8?B?bTNSVU5KVkE5WW5YZStSa0ZHZzlPcE9IOHlBMVBtakluY3YwSW5kd1VoS3dW?=
+ =?utf-8?B?NDhNcGpWWGd2MTE2UEdIODczVjMrOEVnc2xyLzUvOGNsZnpYVFRJZXdBTTlp?=
+ =?utf-8?B?Z00zaW1qYVNqMVhQelBQdzNGQ3MrZjIyWW1TTjJvdkV0U1VjUjVMNWtwVm4v?=
+ =?utf-8?B?dWVGUzgyOXNKak9zMng0QzY3NGdVMUt2NitoU2Q3M3d3Qk9MZCtNQlp2MHl1?=
+ =?utf-8?B?TVk3eUNPaC9kbW1CSE1OaXJxa0M5WVkxRnVhSjQwVFF6S0FXVzArYU9haEFp?=
+ =?utf-8?B?c3Zvb2I4cS9lUjk1dFNXRmNlQ0c0dVo5b2V0aDdmNFhlR3F2bElBOXYrbmpa?=
+ =?utf-8?B?cEtNUUZjSjVENG5YendYczk5VEVja0NOUFpTSTJ6U2VJK2VkVWtmTWp6Yk9o?=
+ =?utf-8?B?c0NubXpYUC94SHVuaGlaa1RpSjFydUJUbWY3aDM0M25uZHVJRFd0ZktYZFN5?=
+ =?utf-8?B?YStzRExHZC84bC9wQytNbTBweUJVUkhMbzkyRWFodnlyQlVyaTIrRkVyZjNN?=
+ =?utf-8?B?b3p0TWtQUXVxK3h3RlFCbnBVclpCa2EwT0NUUDRQd0tXMEVNOE1HZW1nTkdp?=
+ =?utf-8?B?WHZkMnc2SDNPdVZMTlpQS2VwSjFIYXhoL0ZoTFVzQlppYnZqdFVjUHRzMGtL?=
+ =?utf-8?B?eW9tK095dHpmbVNsWGxjRlJWeE9hOHo5andWUXFtR1Z5TVYvbjM5amM3RFBW?=
+ =?utf-8?B?eUFIOFE0eklFNWx5ZmVLeHJ0SGlpRGRFb3dMY0t6MlN4VnZMNTZDN2dwTHZM?=
+ =?utf-8?B?K1RzYk9IYnBLMTJsVUg1djI1R0E2STNRTVd4MjVZbFE1UmUxTFh1REZ5SXhF?=
+ =?utf-8?B?dFN3dytMVUIyMEN5eDdaUVZlN1Y2N2I4T1FwYVdrUnFUcXNaYWs0VG1LTW1J?=
+ =?utf-8?B?YjExczVydWZ0VnNFS0lPTmw3Z3VxRkpJMUdTV3ZWdEFDZllNY3ljN2R0MUcw?=
+ =?utf-8?B?cEtveXRONEJaTWZEalk1NU41TXI1aml4ZXo4R0s1UTRUSWxRbEZkbmMwb0ZO?=
+ =?utf-8?B?dTJWc1M3NDVtQytTbFlZL1FIVGxvSDl1NjJGSDZmajJ6NWZ6empSV1dBMENT?=
+ =?utf-8?B?bm0vaElBeFFoYzduSElKMjVWWFpNbVVkVmpuSXJ2OVNTK3QweXFWSVBjU3Nu?=
+ =?utf-8?B?VVo4U3lhM3hjWUFOT2ZvMkNMRW9YL0lPUmZNaWs5Wmp4KzBvVG9yUkZXZWRD?=
+ =?utf-8?B?RHo2Tm5QM0pNVGQyc2hTMXU0b0NTakk3NFN2THhiMTRCQzZDWjcveE1nMTI4?=
+ =?utf-8?B?NnhGbEJqY2x5ckRRNURzeWUxYzZXbmI5WGIxam5SKzduRjFlbnhqaW1PU1Rp?=
+ =?utf-8?B?MjJaSU0wYlZJY3NEZGk3aitxZzl1MjJXcFZqd2VmUWJ0T2hzb0xHNTQxYWZQ?=
+ =?utf-8?B?NGd2WnFYS1RVRDhLalY2cllEZnRLYnFPVDhNbm5TakRYY1hOZjYvMWswOE9K?=
+ =?utf-8?Q?LmK5p0RNMhsojShEHj?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 35fe0e2e-1db2-4f93-a686-08df5089485a
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:31:06.7057
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: //cOVK05mAQCfxpFUKUQWVvXfq+S/T9OvVs+NKNsn5vmFdhqpl99HN6IjpnBdlej
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH8PR12MB8606
 
-On 12/2/26 10:42, Baolin Wang wrote:
+Hi Reinette,
+
+Thanks for the patches. Few comments below.
+
+On 11/19/26 23:04, Reinette Chatre wrote:
+> Hi Everybody,
 > 
+> I believe that discussions around resctrl's upcoming support for multiple
+> controls are starting to settle. This RFC aims to capture all the remaining
+> items in implementation as well as documentation. Please point out to me if
+> there is anything I missed.
 > 
-> On 11/29/26 6:06 PM, David Hildenbrand (Arm) wrote:
->> From: Chris Mason <mason@kernel.org>
->>
->> A collapse that races with chattr +j on an ext4 file can store a PMD
->> folio in a mapping whose maximum folio order no longer allows it, as
->> the maximum folio order can change once the page cache is empty.
->>
->> ext4_change_inode_journal_flag() empties the page cache and then lowers
->> the maximum folio order under the invalidate_lock. But collapsing only
->> checks early, in file_thp_enabled() under the mmap_lock, and
->> collapse_file() merely has a VM_WARN_ON_ONCE() that the same race
->> triggers:
->>
->>      madvise_collapse()                ext4_change_inode_journal_flag()
->>      ==================                ================================
->>      mmap_read_lock()
->>      file_thp_enabled()
->>      mmap_read_unlock()
->>                                        filemap_invalidate_lock()
->>                                        truncate_pagecache()
->>                                        ext4_set_inode_mapping_order()
->>                                        filemap_invalidate_unlock()
->>      collapse_file()
->>        page_cache_sync_readahead()
->>        xas_store(new_folio)
->>
->> Consequently, on a nodelalloc mount, a write fault on that PMD folio runs
->> out of journal credits, resulting in SIGBUS and an ext4 file system error.
->>
->> Let's fix it by checking again once we have the page cache folios locked,
->> stabilizing the maximum supported folio order. A MADV_COLLAPSE that loses
->> the race now fails with -EINVAL, like one that starts after the chattr.
->>
->> This has low urgency, as chattr +j requires CAP_SYS_RESOURCE.
->>
->> Fixes: 8a088263a097 ("mm/huge_memory: remove READ_ONLY_THP_FOR_FS from file_thp_enabled()")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Chris Mason <mason@kernel.org>
->> [ david: rework code; adjust comment and description ]
->> Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
->> ---
->>   mm/khugepaged.c | 26 ++++++++++++++++----------
->>   1 file changed, 16 insertions(+), 10 deletions(-)
->>
->> diff --git a/mm/khugepaged.c b/mm/khugepaged.c
->> index c25f732f2bf84..091e4136ba037 100644
->> --- a/mm/khugepaged.c
->> +++ b/mm/khugepaged.c
->> @@ -2300,13 +2300,6 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
->>   	bool readahead_done = false;
->>   	bool any_non_shmem_dirty = false;
->>   
->> -	/*
->> -	 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem
->> -	 *
->> -	 * TODO: once shmem always calls mapping_set_large_folios() on its
->> -	 * mapping, the shmem check can be removed.
->> -	 */
->> -	VM_WARN_ON_ONCE(!is_shmem && !mapping_pmd_folio_support(mapping));
->>   	VM_WARN_ON_ONCE(start & (HPAGE_PMD_NR - 1));
->>   
->>   	result = alloc_charge_folio(&new_folio, mm, cc, HPAGE_PMD_ORDER);
->> @@ -2542,9 +2535,22 @@ static enum scan_result collapse_file(struct mm_struct *mm, unsigned long addr,
->>   	 */
->>   	try_to_unmap_flush();
->>   
->> -	if (result == SCAN_SUCCEED && nr_none &&
->> -	    !shmem_charge(mapping->host, nr_none))
->> -		result = SCAN_FAIL;
->> +	if (result == SCAN_SUCCEED) {
->> +		/*
->> +		 * A filesystem can lower the maximum folio order only once the
->> +		 * page cache is empty. Recheck now that all old folios are
->> +		 * locked and still in the page cache.
->> +		 *
->> +		 * MADV_COLLAPSE ignores shmem huge config, so do not check shmem.
->> +		 *
->> +		 * TODO: once shmem always calls mapping_set_large_folios() on its
->> +		 * mapping, the shmem check can be removed.
->> +		 */
->> +		if (!is_shmem && !mapping_pmd_folio_support(mapping))
->> +			result = SCAN_FAIL;
+> RFC v3 of this PoC can be found at:
+> git://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git branch resctrl/controls_rfc_v3
 > 
-> I sent a patch[1] earlier to clean up the shmem comments. While you are 
-> touching this part, could you remove those obsolete comments and check 
-> for shmem?
+> Please refer to the documentation patch for an overview of the planned interface
+> changes as well as user space contracts/expectations:
+> 
+> https://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git/commit/?h=resctrl/controls_rfc_v3&id=95ff9ff7430095cb7264946c944c750315db73d9
+> 
+> Remaining opens:
+> ---------------
+> - Ben: I do have a question about the formula used to determine the size of
+>    a scalar cache control. Please see patch changelog of:
+>    https://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git/commit/?h=resctrl/controls_rfc_v3&id=8695aab0997d5aa60e104374fae9701f51156c18
+> - MPAM only compile tested.
+> - The same x86 "SAMPLE" code as RFC v2 to demonstrate emulated controls.
+> - Add relationships between controls. For example, cannot set "MIN" control
+>    value to be larger than "MAX. Unclear how to do this in resctrl fs when
+>    considering that the relationship may span between emulated and backing
+>    controls. This is potentially something that needs to be managed by architecture
+>    and thus potentially without a consistent failure to user space.
+> 
+> Changes since RFC v2:
+> --------------------
+> RFC v2: https://lore.kernel.org/lkml/d258a32f-12d5-464d-abe9-4720fb3e44b3@intel.com/
+>          git://git.kernel.org/pub/scm/linux/kernel/git/reinette/linux.git branch resctrl/controls_rfc_v2
+> 
+> User visible changes:
+> - Make scope a property of the control again, now in addition to a separate
+>    allocation scope of the resource. Expose the control scope via a new
+>    per-control "scope" file (L2, L3, or NODE) that tells user space what a
+>    domain ID in the schemata file represents. Needed to support AMD's GLBE
+>    and CPU-less memory bandwidth allocation. (Ben and Babu)
+> - Name controls according to the scheme agreed during RFC v2 discussions:
+>    <resource>_<resource_scope><control_scope>_<control>, with the control
+>    scope dropped when it matches the resource scope. MB and SMBA carry their
+>    L3 scope only implicitly, so their new controls show it explicitly, for
+>    example MB_L3_MAX, or MB_L3NODE for a default control at NODE scope.
+>    https://lore.kernel.org/all/bccb1249-e722-451a-9c75-8aa846713045@intel.com/
+> - Report "max" per domain in preparation for systems with resource
+>    instances of different capacity. A bitmap's "max" no longer has a "0x"
+>    prefix. (Drew and Tony)
+> - Drop the "min_bits" file. The "min" file of a bitmap control now reports
+>    the minimum number of consecutive bits.
+> - Only offer, and only allow switching to, "native" control mode when the
+>    resource has emulated controls. (Ben)
+> - Only allow cache pseudo-locking via the default cache control.
+> - Display the "size" of scalar cache controls. (Ben)
+> - Stop reporting scalar control parsing errors as being about "MB". (Ben)
+> - Document the control naming, the "scope" file, that control values may be
+>    reset on a control mode switch, that legacy info files return no content
+>    in "native" mode, and that non-legacy resources need not have a default
+>    control.
+> 
+> Other changes:
+> - Require a control and the controls it is emulated by to have the same
+>    scope.
+> - Require only legacy resources to start in legacy control mode.
+> - Generate control schema suffix once during initialization.
+> - Fix initialization of the list of emulating controls (Ben), clearing of
+>    staged configurations of backing controls (Chenyu), and Haswell control
+>    initialization (Chenyu).
+> - Reword changelogs about CDP, allocation size and the bitmap control so
+>    they no longer suggest resctrl will only ever support one cache control.
+> - Fix checkpatch.pl issues, subject prefixes and changelog typos.
+> 
+> Series structure:
+> - Rebase on:
+>    - x86/cache branch of tip that is based on v7.4-rc1 with the queued
+>      resctrl cleanups
+>    - MPAM domain separation that was extracted from RFC v2 and submitted
+>      separately:
+>      https://lore.kernel.org/lkml/cover.1794283825.git.reinette.chatre@intel.com/
+> - Squash four patches into the patches they support:
+>    - "fs/resctrl: Provide control to cache allocation"
+>    - "x86,fs/rectrl: Provide control when requesting arch to update a single
+>      domain", which also keeps MPAM building at every patch in the series.
+>    - "fs/resctrl: Expose bitmap properties via new files in schemata folder"
+>    - "fs/resctrl: Include emulated controls when determining control field
+>      width"
+> - New patch from Ben: "fs/resctrl: Display size for scalar cache controls".
+> - Move IO allocation control selection, and the helpers that display the
+>    new control properties, earlier in the series.
+> 
+> Any feedback is appreciated.
+> 
 
-Ack, that makes sense. Was a bit careful about including a cleanup in the fix
-first, but both relevant commits went into 7.2, so it's just fine.
+I compiled your code on my machine. The system booted successfully, and 
+I was able to see the new control parameters and their values.
 
-Thanks!
+Here is the output.
+.
+./L3
+./L3/bit_usage: 
+0=SSSSSSSSSSSSSSSS;1=SSSSSSSSSSSSSSSS;2=SSSSSSSSSSSSSSSS;3=SSSSSSSSSSSSSSSS
+./L3/cbm_mask: ffff
+./L3/control_mode: [legacy]
+./L3/io_alloc: disabled
+cat: ./L3/io_alloc_cbm: Invalid argument
+./L3/io_alloc_cbm:
+./L3/min_cbm_bits: 0
+./L3/num_closids: 16
+./L3/schemata
+./L3/schemata/L3
+./L3/schemata/L3/max: 0=ffff;1=ffff;2=ffff;3=ffff
+./L3/schemata/L3/min: 0
+./L3/schemata/L3/scope: L3
+./L3/schemata/L3/type: bitmap sparse
+./L3/shareable_bits: 0
+./L3/sparse_masks: 1
+.
 
--- 
-Cheers,
+./last_cmd_status: ok
+./MB
+./MB/bandwidth_gran: 1
+./MB/control_mode: [legacy]
+./MB/delay_linear: 0
+./MB/min_bandwidth: 0
+./MB/num_closids: 16
+./MB/schemata
+./MB/schemata/MB
+./MB/schemata/MB/max: 0=8192;1=8192;2=8192;3=8192
+./MB/schemata/MB/min: 0
+./MB/schemata/MB/resolution: 8
+./MB/schemata/MB/scale: 1
+./MB/schemata/MB/scope: L3
+./MB/schemata/MB/tolerance: 0
+./MB/schemata/MB/type: scalar
+./MB/schemata/MB/unit: GBps
 
-David
+./SMBA
+./SMBA/bandwidth_gran: 1
+./SMBA/control_mode: [legacy]
+./SMBA/delay_linear: 0
+./SMBA/min_bandwidth: 0
+./SMBA/num_closids: 16
+./SMBA/schemata
+./SMBA/schemata/SMBA
+./SMBA/schemata/SMBA/max: 0=8192;1=8192;2=8192;3=8192
+./SMBA/schemata/SMBA/min: 0
+./SMBA/schemata/SMBA/resolution: 8
+./SMBA/schemata/SMBA/scale: 1
+./SMBA/schemata/SMBA/scope: L3
+./SMBA/schemata/SMBA/tolerance: 0
+./SMBA/schemata/SMBA/type: scalar
+./SMBA/schemata/SMBA/unit: GBps
+
+14 directories, 49 files
+
+I noticed that only the max values are exposed on a per-domain basis: 
+but min is displayed only once.
+
+./SMBA/schemata/SMBA
+./SMBA/schemata/SMBA/max: 0=8192;1=8192;2=8192;3=8192
+./SMBA/schemata/SMBA/min: 0
+
+Is that intentional?
+
+Also, I was expecting the x86 msr_update implementation to be converted 
+into a generic handler, as we discussed earlier:
+
+https://lore.kernel.org/lkml/6e440b7f-66db-4c4e-a6ac-2cb418739bad@amd.com/
+
+Do you have any plans to address that in this series?
+
+I haven't ported my GLBE code on top of this series yet. I'll let you 
+know if I encounter any issues, but from what I've seen so far, the 
+porting effort looks fairly straightforward looking at the sample code.
+
+Thanks,
+
+Babu
