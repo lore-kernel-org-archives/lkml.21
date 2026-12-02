@@ -1,62 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228897;
-	b=fJ4XsmXww5ouWsXFNjuw7Pjbmh32C+IvULxhWBINHQN8PaLqb73qYeNcqqB6LMu/5i9t
-	 0SeZnh/ieilPyG9OM7wNVF0dL8QqRlUu9N+ffUmk7rc899vbPDm2O62hYQSUOdkwoRhMS
-	 MmoUEU17SATEpLfkupZjSALz/DAGYqCnwuupzYHxvT3dAGTUE9IyfAl70LH/Z9yuoq68d
-	 sa4Zv5T6msqJMqKXv83+eFz6EWk9360GJrvqse7FooCWsCre0kwVd6n7a+alCB2a67cNv
-	 rXA8RTT5IL8O587y/zgVGTPWJVvm3kmiPln/53P6JrMhxJB1IlBtKafGk4cRaQtjNzg==
+	t=1796228899;
+	b=eNEL8MvQp3A7maXP+Kun1oRFCSrwqFl5QlTzQcC7T+p0WbHokleSJQTzHgJVEHK/UhNx
+	 CxTIHMtGCQumbld5VpAPeJxxQFwctnCaYTcIEdcAOVo/ByeFi3Mu1V5zAEPNgmD8nazw4
+	 lcu6HZn9np3wGXizICYbtor6ae03xuTJ7ZWMChdww4SDSLPsVrh+2j23jFh2vYdEhJ0+l
+	 VzWdrdpQkB8VSOPD/67oH7BH9v9c6a0eLKbCwoo62bQE554978YCDDk3YBPe7bzr1Auzg
+	 jT+Ao3/dso2i5qXhvfes0B3FF89xZAiLf17/VrRemw0Tp7J7w+DR7xlL8erad7aO6cQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228897;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228899;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=KOV24W197M/sBtnpp/wt13Wo7ryTvGhGHHru/gcZJnc=;
-	b=zsByg6UQ301jyzTkb7GZmRi/PVesx2PqyF6r65klPEUt6LzFbvDMtOfVm8XAb9NrNt4N
-	 0lHB8j7knv/KUWGYpbltdTBAn6+QOqnJkTXad0BdzPw0E78u0Uz0zeMy/vQq3FhZldA7Y
-	 gyPGdeESRwFnS7xjcQMjb+yrzHRntenbAd+6w4bPAkQNlnt8+qTssOEDUNCH4HcHnui/M
-	 8O0LMxKwud/iB3W4okKMK+Icj2CIxB1mSvyp6pZvxR6TEmZsBQVt/upeaPWuRT2mnq1e+
-	 f96kTwY03n7eFqpaEtKgucOQd5IXwlazWOZum0j4mjeyZ4SmJPn54mBV6r6GSC2gFnw==
+	bh=L4+kx50Yc4T0yCDoRUpYz1zoQnaZm52p9pwh+JogV7M=;
+	b=4u7llV0PKhUAHNaTdHiFJvQn9zLfxvPhIEJ6kqk7Zi8d15if5NXiCC/7z4zvxMzODagC
+	 XU92iirVVQE/ZizRZg4uJfBQ3V5KsTddLne4Dj7y0c/EXh6CeWMvIbomg9X/WLinBW8cJ
+	 gJieWGUNbEM5dwveLAN5ZKieEzZoNekC7SzY4Gwuj3RmhfPTLMf7M1aL9OUrOj+nBQ6yU
+	 34+aKwTqA35ziIlfeaUzZXMqG8gnBC8aDbuey7iYWt6Fe3IpQDrCbpe9aYMLGFMUZFkUS
+	 qJX5BaqT/BjlAtPCxq1fD92pC7d4FuZ8gEOP/fCAMTt7GGF13GTDramWgx5Pzo2p2WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DdxDP7dT;
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=mhGTg7z7;
 	arc=none smtp.remote-ip=210.118.77.12
 Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA98A606A339;
-	Wed,  2 Dec 2026 16:28:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA98A606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FCEC606A32F;
+	Wed,  2 Dec 2026 16:28:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FCEC606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=DdxDP7dT
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=mhGTg7z7
 Received: from eucas1p1.samsung.com (unknown [182.198.249.206])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162814euoutp023bdeefba9590df9655357d8104b78970~tfKmmLGB_0093900939euoutp02x;
-	Wed,  2 Dec 2026 16:28:14 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162814euoutp023bdeefba9590df9655357d8104b78970~tfKmmLGB_0093900939euoutp02x
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162816euoutp02a04af099838ad14d4f68482709fc60a8~tfKoW6kBc0093900939euoutp02y;
+	Wed,  2 Dec 2026 16:28:16 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162816euoutp02a04af099838ad14d4f68482709fc60a8~tfKoW6kBc0093900939euoutp02y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228894;
-	bh=KOV24W197M/sBtnpp/wt13Wo7ryTvGhGHHru/gcZJnc=;
+	s=mail20170921; t=1796228896;
+	bh=L4+kx50Yc4T0yCDoRUpYz1zoQnaZm52p9pwh+JogV7M=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=DdxDP7dTN9zuWgYMtIWhTfOCNkGNTPMwhytwzu2vtItJ8gLLgc4HmIqBoDxkZsAMo
-	 nlK/I0NOO2AevwG/uWne5P+oQ20ZAJ5iTER3rJDMEPkDcSyt+vF8M6kAVxSnNhbaJ3
-	 PApoDQAJk/t0TUYawLGU690Df74AjH1Z1LDkfUXc=
+	b=mhGTg7z7s8mje13W7MGY/JpGIFBYd3YbLC8zcVExoxtRF8C0EQh4Z5rHNevE/kR/x
+	 dfuDF9WEltWmWNrGum6fqzdGG0LAW9lqZIw/ooVV1h8Ry/Zjs5MlmIOQWUUk+QmLBO
+	 FsTan9rXbadMVyGqIacbQ8dlVmPh+5HUIfN5HB8o=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c~tfKmUkNrE1064410644eucas1p2S;
-	Wed,  2 Dec 2026 16:28:14 +0000 (GMT)
+	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
+	20261202162816eucas1p1765af09687d83240c69333d4084316e5~tfKoH76Oy2021920219eucas1p1c;
+	Wed,  2 Dec 2026 16:28:16 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162812eusmtip2eb9dfddb2404511ac85678ca5d99c150~tfKkrEMex1198511985eusmtip2p;
-	Wed,  2 Dec 2026 16:28:12 +0000 (GMT)
+	20261202162814eusmtip28c39b5e818e12d462026c8b4aeb62a09~tfKmYpTXV0770507705eusmtip2c;
+	Wed,  2 Dec 2026 16:28:14 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:00 +0100
-Subject: [PATCH v9 02/16] dt-bindings: display: starfive: Add
- starfive,jh7110-hdmi-subsystem
+Date: Wed, 02 Dec 2026 17:28:01 +0100
+Subject: [PATCH v9 03/16] dt-bindings: soc: starfive: Add
+ starfive,jh7110-vout-syscon
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,7 +67,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-2-6e546abf0ee8@samsung.com>
+Message-Id: <20261202-jh7110-clean-send-v9-3-6e546abf0ee8@samsung.com>
 In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
 To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
 	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
@@ -95,151 +95,52 @@ Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
 	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
 	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
 	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
-	<cristian.ciocaltea@collabora.com>,  Conor Dooley
+	<cristian.ciocaltea@collabora.com>,  Krzysztof Kozlowski
+	<krzysztof.kozlowski@oss.qualcomm.com>,  Conor Dooley
 	<conor.dooley@microchip.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4416;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1209;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=0+rVNAPWZBI8Vll/xNQsqA3tN6e8F/Bknl//bFgCCpU=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuItHBjw1E56pmbV/udiSFcqsKx3vd+ga8GcFTNlVy
-	uq0yqWwo5SFQYyDQVZMkeXsxmgjyX8MT8uPP/4FM4eVCWQIAxenAEzEayvDf/94U7t/r4QZv/yu
-	DHJ5lBbx/NHxm5f+zl/VN6+vwDrQfT7DX+k7e4v9rmV8vNS486Ram+jGLRmeK+Q2x0598tfcePv
-	EpRwA
+	bh=Chyv4ZadRgB9O0cDMv2nCKKdOMuhURVPdmM716Hfnu4=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuIvbJ6nf3bvFUDPI3r1ZUjOqWkzB3ePFtQktqhu3T
+	Vo09+iLjlIWBjEOBlkxRZazG6ONJP8xPC0//vgXzBxWJpAhDFycAjCRS/8YGbZo/j5crNddbiGZ
+	9bH+S6LFXa/IvJePfLwcFzIHa6set2NkuPr/b1Lo7v9rWr7Y77ywOW55U79Ce7b9puptKpMSpvX
+	acgMA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c
+X-CMS-MailID: 20261202162816eucas1p1765af09687d83240c69333d4084316e5
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c
+X-RootMTR: 20261202162816eucas1p1765af09687d83240c69333d4084316e5
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c
+X-CMS-RootMailID: 20261202162816eucas1p1765af09687d83240c69333d4084316e5
 References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162814eucas1p25d3dc73505bd8e53f41755f8b6a3719c@eucas1p2.samsung.com>
+	<CGME20261202162816eucas1p1765af09687d83240c69333d4084316e5@eucas1p1.samsung.com>
 
-Add the dt-binding for the StarFive JH7110 HDMI subsystem.
+The video output subsystem has its own system controller, documented as
+dom_vout_syscon. Among other things it holds the mux that selects which
+DC8200 output drives the HDMI transmitter, so the HDMI controller needs
+to reach it.
 
-The JH7110 HDMI IP is a monolithic block containing both the digital
-controller and analog PHY in a single register space. This binding
-defines the parent device, which holds the shared register map, and its
-two children: the PHY and the controller.
-
-The two have separate resources. The PHY takes the 24 MHz reference
-clock and provides both the pixel clock, which the VOUT clock generator
-routes on to the display controller, and the phy the controller uses.
-The controller takes its clocks from the VOUT clock generator. What
-they share is the register space, which the parent maps.
-
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 Acked-by: Conor Dooley <conor.dooley@microchip.com>
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
-Depends on the PHY series, which adds starfive,jh7110-inno-hdmi-phy.yaml:
-https://lore.kernel.org/all/20261124-jh7110-inno-hdmi-phy-v8-0-5e3008122cba@samsung.com/
----
- .../starfive/starfive,jh7110-hdmi-subsystem.yaml   | 95 ++++++++++++++++++++++
- 1 file changed, 95 insertions(+)
+ .../devicetree/bindings/soc/starfive/starfive,jh7110-syscon.yaml         | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml b/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml
-new file mode 100644
-index 0000000000000000000000000000000000000000..8c5b0b4deb702371ab1ffb40ccdb312dda9940ac
---- /dev/null
-+++ b/Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml
-@@ -0,0 +1,95 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/display/starfive/starfive,jh7110-hdmi-subsystem.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: StarFive JH7110 HDMI subsystem
-+
-+maintainers:
-+  - Michal Wilczynski <m.wilczynski@samsung.com>
-+
-+description:
-+  The StarFive JH7110 HDMI block is a monolithic IP containing both
-+  the digital controller logic and the analog PHY logic in a single
-+  register space. It sits inside the video output subsystem, which owns
-+  the NoC bus clock and reset gating this region and the power domain it
-+  belongs to.
-+
-+properties:
-+  compatible:
-+    const: starfive,jh7110-hdmi-subsystem
-+
-+  reg:
-+    maxItems: 1
-+
-+  phy:
-+    $ref: /schemas/phy/starfive,jh7110-inno-hdmi-phy.yaml#
-+
-+  controller:
-+    $ref: /schemas/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml#
-+
-+required:
-+  - compatible
-+  - reg
-+  - phy
-+  - controller
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/clock/starfive,jh7110-crg.h>
-+    #include <dt-bindings/reset/starfive,jh7110-crg.h>
-+
-+    soc {
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+
-+        hdmi@29590000 {
-+            compatible = "starfive,jh7110-hdmi-subsystem";
-+            reg = <0x29590000 0x4000>;
-+
-+            controller {
-+                compatible = "starfive,jh7110-inno-hdmi-controller";
-+                clocks = <&voutcrg JH7110_VOUTCLK_HDMI_TX_SYS>,
-+                         <&voutcrg JH7110_VOUTCLK_HDMI_TX_MCLK>,
-+                         <&voutcrg JH7110_VOUTCLK_HDMI_TX_BCLK>,
-+                         <&hdmi_phy>;
-+                clock-names = "pclk", "mclk", "bclk", "pixel";
-+                interrupts = <99>;
-+                phys = <&hdmi_phy>;
-+                resets = <&voutcrg JH7110_VOUTRST_HDMI_TX_HDMI>;
-+                starfive,vout-syscon = <&vout_syscon>;
-+
-+                ports {
-+                    #address-cells = <1>;
-+                    #size-cells = <0>;
-+
-+                    port@0 {
-+                        reg = <0>;
-+
-+                        endpoint {
-+                            remote-endpoint = <&dpu_out_dpi0>;
-+                        };
-+                    };
-+
-+                    port@1 {
-+                        reg = <1>;
-+
-+                        endpoint {
-+                            remote-endpoint = <&hdmi_con_in>;
-+                        };
-+                    };
-+                };
-+            };
-+
-+            hdmi_phy: phy {
-+                compatible = "starfive,jh7110-inno-hdmi-phy";
-+                #clock-cells = <0>;
-+                clocks = <&xin24m>;
-+                #phy-cells = <0>;
-+            };
-+        };
-+    };
-+...
+diff --git a/Documentation/devicetree/bindings/soc/starfive/starfive,jh7110-syscon.yaml b/Documentation/devicetree/bindings/soc/starfive/starfive,jh7110-syscon.yaml
+index 0039319e91fe6e6aadc4300114626348e4dfb7ce..cf9b657d0e8a3ed5c5688336fee4123e14a2ac58 100644
+--- a/Documentation/devicetree/bindings/soc/starfive/starfive,jh7110-syscon.yaml
++++ b/Documentation/devicetree/bindings/soc/starfive/starfive,jh7110-syscon.yaml
+@@ -24,6 +24,7 @@ properties:
+           - enum:
+               - starfive,jh7110-aon-syscon
+               - starfive,jh7110-stg-syscon
++              - starfive,jh7110-vout-syscon
+           - const: syscon
+ 
+   reg:
 
 -- 
 2.34.1
