@@ -1,71 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796241710;
-	b=BgglGOMuPjnffQHxJlwWb1XdRtb5WH9HAiJoSIv3qJWIMs7NRLY6v0o2a6cyApUBSnZs
-	 PpPDSUyNF2HS4yiOSETXhGX2bkmzKhgR4+NGHs6joQw4q62RHh84W3Z2yUPgfo1tNKIt5
-	 RVEgqp+DGu46LmCW+oFIHcfsLR9EpnxFyX4cIye+tr4aAkz8j9KHDPkZvZHk1JwVJvPme
-	 mrAG2mLFNu2FcYhCfaIkcMunbwfgpQeiqekwQ8WIOLjztejoe+FYgHnSZ6ZWzWXVy7LfA
-	 /J+PQjiclnAiZZkqdqB0Cp8yk18U19I8nbb+llaasDYEfzPVp82N1YIwo5tfFh1QgXQ==
+	t=1796241798;
+	b=C81UsxzVxaSQcS7maWO+gg7aB3Y6tsZxEoHLGbaw8rhWs7R3lgU2EFxN+oue+e2GGzoE
+	 YXboszb2ShFDuiGWZZwzYJsmb9/ovIE7Kuzi1U2Pu9KycPupLR12obqpSub9i1KR/hGiH
+	 VAjtmTZ5tP2K99nqOX2IGX0koeCu0Dj2HAx0Ufk1bdGzBgBQ3ctgrQPOrOvWfWas6lr3B
+	 wTXemEAN2MbSl+r8341QB9QMju8osE3n3cyUSv7HeIUo6ZpKtooqeZJdH/OpoD7D1BZt7
+	 Rs+mAy6yXKOsXyPm6Shl43ZGVYhbwewEHJvQLnIyZyaoJtuMdouXKpmGdvkahA4uubw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796241710;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key;
-	bh=zInmbUCGnNiJA37kGFeL5Z+fOCn+N7WHbEuNn639WFk=;
-	b=ijtJMTmmHeN4gnw/C8fQ4TJa0irNx374h0XJkX8AcOHwEaf1qXFPql4p34NXtF0dUKgZ
-	 K0bh+i/c7rP/EKcEnjM3cvb+BNODkTrJUQQOpSUZB3YjYod9niJV5HFOldxp3O3Ygu/Lu
-	 IGWettwQZcXPn2A/3vzsEJBvRou8BaTFrxOUgRZutzZxjmzHsGkAwHuFvAcxTQTGdUyaz
-	 ZY84TUnTrQiDtD0qIOHMLT4YW95z/a/ydY9sTOy2KHqdxcadogBmKRzq7nK0Se80piqPE
-	 eKQjcRdyVbPNngMG6JpLOMOGf7HCXXfAFGTxJlW4aOOERz0Bo7TItn5eptwyYT+y5+g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796241798;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=oOPFTsj1RkzddpJ8bv+vbNt6/zDBtlbIQ25I5bZ4Z4g=;
+	b=zvGIBkY9reS0JyqF0xTihp2nHWmO+QrcD3tTlN7oKwvq6tQvAU871540BjjoO5/bsHBM
+	 lKn3aR+Nj6Swdgy4z8qZQyK5XojH6auEncv+VFpMp6nZgkuKCkqnSV/XjkxeHSamAfvRg
+	 YM9K3q2m5l+9oexBNUAyIjcIP2C72bRTYLz6nXdHkKafYnvIdASgIt6XDG1RxVJryW3fM
+	 zLoxIaf8Y8ov9/KQgNzalvfa7RN3pCvrmEmQtW/HYJ5BlMEmmiFFvHBFkWL4/HcdPGOPT
+	 A2aUdkKuYpJvfXp2H5rFvkNdQU2clAl9pQjOPVdlp/4Ue2l/oMZROBJF6ujRJFZdUag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D8J20JAg;
-	arc=none smtp.remote-ip=192.198.163.17
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=fdUi4U0r;
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F0B606A334;
-	Wed,  2 Dec 2026 20:01:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F0B606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6D6C606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:03:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6D6C606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=D8J20JAg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796241710; x=1827777710;
-  h=from:date:subject:mime-version:content-transfer-encoding:
-   message-id:references:in-reply-to:to:cc;
-  bh=zInmbUCGnNiJA37kGFeL5Z+fOCn+N7WHbEuNn639WFk=;
-  b=D8J20JAgOekn0Xno0pz0P+g/DG2JgQ7UO1AYW1EdcKWcM4j9R/pg5tnW
-   6qwrCuVJaJHAMySfxKym4KZvEQoozmlCZrQXDQ4FoiX6j43esh/7Rex79
-   Vsp9uIF06wvFLhObiIUZ0+T4dgj26N9+aVxhNlcYL7jWyKyr57KA+Gcy3
-   1024QDCS/uPZhVeDpM89/0D4N865V9qgUwcfvnpz3OilY2dty+g02EzTZ
-   rGj60CZP5B+ir7RuYm+pFwxERIVwoEYRTfEuvB0HTC4bMlT3E9GjmupAf
-   nzwA3ut4VJwuJ/ruaDV210EfKvxBAjE8aGTujQS1sCRqI0MBt7Frh4fvh
-   g==;
-X-CSE-ConnectionGUID: mjtPdjrnRoebrl0FdB7tkA==
-X-CSE-MsgGUID: R3CtuGPQQq2hZmKLCueQxg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5183864"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5183864"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:59:48 -0800
-X-CSE-ConnectionGUID: Nk8eYptvQWy9IjeJWAhsdA==
-X-CSE-MsgGUID: LzF0tBj/S32hA/3FqXtiaA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13912268"
-Received: from vverma7-desk1.amr.corp.intel.com (HELO [192.168.1.200]) ([10.125.108.47])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 11:59:48 -0800
-From: Vishal Verma <vishal.l.verma@intel.com>
-Date: Wed, 02 Dec 2026 12:59:35 -0700
-Subject: [PATCH v6 1/2] x86/tdx: Move port I/O definitions to a shared
- header
+	dkim=pass (2048-bit key) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=fdUi4U0r
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 0B10240B2D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1796241797; bh=oOPFTsj1RkzddpJ8bv+vbNt6/zDBtlbIQ25I5bZ4Z4g=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=fdUi4U0r0cYuF79lu6mjqFe3vx4qBfRj/JzszHkFzqWPcYbqGoOuc0NUrm8t6YFo4
+	 rO5izO8QUSzL4ca404aQRcupXkq5oe7OFoJuCRKQ+P89PmM5CtbFuMdBLhUXpDRcXD
+	 MPiewV8aQk3UpGbBUQGxp7PXmMrCB3MXo/3tXUqH6MSTk/k/XQtJs8Sfo3F7HyFgB/
+	 2TglHcqNUy3zI74/lY/Dh1TcToSNL4j67crR5c2BKJLBrwqL8g0njBE0+icfSZDNp1
+	 xJ52CeE4/Lq4NdMs7BhcbxipchSpDasnB+i8rKTaf415foLNzF1NlpVuyl7L3IV8LR
+	 /7sEkHarcvC2w==
+Received: from localhost (unknown [IPv6:2601:280:4600:9f::1fe])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 0B10240B2D;
+	Wed,  2 Dec 2026 20:03:16 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Zongqi Liu <13343032355@163.com>, alexander.shishkin@linux.intel.com
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] Documentation: fix typo in
+ sysfs-bus-intel_th-devices-gth
+In-Reply-To: <58d68e69-bd98-4663-a53f-a52f8a7863dd@163.com>
+References: <58d68e69-bd98-4663-a53f-a52f8a7863dd@163.com>
+Date: Wed, 02 Dec 2026 13:03:16 -0700
+Message-ID: <87mrqna1rv.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,123 +66,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-b4-tdx_earlyprintk_tdcalls-v6-1-779b5ae3a85d@intel.com>
-References: <20261202-b4-tdx_earlyprintk_tdcalls-v6-0-779b5ae3a85d@intel.com>
-In-Reply-To: <20261202-b4-tdx_earlyprintk_tdcalls-v6-0-779b5ae3a85d@intel.com>
-To: x86@kernel.org, Dave Hansen <dave.hansen@linux.intel.com>, 
- Kiryl Shutsemau <kas@kernel.org>, 
- Rick Edgecombe <rick.p.edgecombe@intel.com>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: linux-kernel@vger.kernel.org, linux-coco@lists.linux.dev, 
- kvm@vger.kernel.org, linux-doc@vger.kernel.org, 
- Vishal Verma <vishal.l.verma@intel.com>, 
- Nikolay Borisov <nik.borisov@suse.com>
-X-Mailer: b4 0.17-dev-e5168
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3219;
- i=vishal.l.verma@intel.com; h=from:subject:message-id;
- bh=2JpIDoJWwMW1M91x06PXtoN1DXBvBSE5hGzsxH6PYJw=;
- b=owGbwMvMwCXGf25diOft7jLG02pJDNkCFWsf7NyRsmvDZNej7WuKrJ41apjfrIj9qRt77+v2/
- 398Zn+r6yhlYRDjYpAVU2T5u+cj4zG57fk8gQmOMHNYmUCGMHBxCsBEAq8w/DOU3FJd3K3N53Jx
- wq/LD8Tmfj57SXDNPHuOPP1PtrFbNs5lZHh98rCZ2bdVVlc75fgr2q5e4ZKv5d/AorPnkI9q86H
- chzwA
-X-Developer-Key: i=vishal.l.verma@intel.com; a=openpgp;
- fpr=F8682BE134C67A12332A2ED07AFA61BEA3B84DFF
+Content-Type: text/plain
 
-In preparation for adding a 'tdx' option for early_printk which uses
-direct TDVMCALLs for I/O, factor out the PORT_READ and PORT_WRITE
-definitions from arch/x86/coco/tdx/tdx.c into
-arch/x86/include/asm/shared/tdx.h, and namespace them with 'TDVMCALL_'.
+Zongqi Liu <13343032355@163.com> writes:
 
-The decompressor also used 0/1 literals in its tdx_io_{in,out} helpers -
-switch those to use the new definitions.
+> Hi Alexander, Jonathan,
+>
+> This is v2 of the patch. I added a commit description as suggested by 
+> checkpatch.pl.
+>
+> This patch fixes the typo.
 
-Signed-off-by: Vishal Verma <vishal.l.verma@intel.com>
-Reviewed-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
-Reviewed-by: Rick Edgecombe <rick.p.edgecombe@intel.com>
-Reviewed-by: Nikolay Borisov <nik.borisov@suse.com>
-Cc: Rick Edgecombe <rick.p.edgecombe@intel.com>
----
- arch/x86/include/asm/shared/tdx.h | 6 ++++++
- arch/x86/boot/compressed/tdx.c    | 4 ++--
- arch/x86/coco/tdx/tdx.c           | 8 ++------
- 3 files changed, 10 insertions(+), 8 deletions(-)
+For future reference, this text is best placed after the "---" line.
 
-diff --git a/arch/x86/include/asm/shared/tdx.h b/arch/x86/include/asm/shared/tdx.h
-index 56d741065783b..3d1656a44f75e 100644
---- a/arch/x86/include/asm/shared/tdx.h
-+++ b/arch/x86/include/asm/shared/tdx.h
-@@ -85,6 +85,12 @@
- #define TDVMCALL_STATUS_ALIGN_ERROR	0x8000000000000002ULL
- #define TDVMCALL_STATUS_SUBFUNC_UNSUPPORTED	0x8000000000000003ULL
- 
-+/*
-+ * TDG.VP.VMCALL<Instruction.IO> direction (passed in R13)
-+ */
-+#define TDVMCALL_PORT_READ		0
-+#define TDVMCALL_PORT_WRITE		1
-+
- /*
-  * Bitmasks of exposed registers (with VMM).
-  */
-diff --git a/arch/x86/boot/compressed/tdx.c b/arch/x86/boot/compressed/tdx.c
-index 8451d6a1030c6..ed278bac3c939 100644
---- a/arch/x86/boot/compressed/tdx.c
-+++ b/arch/x86/boot/compressed/tdx.c
-@@ -22,7 +22,7 @@ static inline unsigned int tdx_io_in(int size, u16 port)
- 		.r10 = TDX_HYPERCALL_STANDARD,
- 		.r11 = hcall_func(EXIT_REASON_IO_INSTRUCTION),
- 		.r12 = size,
--		.r13 = 0,
-+		.r13 = TDVMCALL_PORT_READ,
- 		.r14 = port,
- 	};
- 
-@@ -38,7 +38,7 @@ static inline void tdx_io_out(int size, u16 port, u32 value)
- 		.r10 = TDX_HYPERCALL_STANDARD,
- 		.r11 = hcall_func(EXIT_REASON_IO_INSTRUCTION),
- 		.r12 = size,
--		.r13 = 1,
-+		.r13 = TDVMCALL_PORT_WRITE,
- 		.r14 = port,
- 		.r15 = value,
- 	};
-diff --git a/arch/x86/coco/tdx/tdx.c b/arch/x86/coco/tdx/tdx.c
-index 8bacbef62891f..9531490c9c246 100644
---- a/arch/x86/coco/tdx/tdx.c
-+++ b/arch/x86/coco/tdx/tdx.c
-@@ -24,10 +24,6 @@
- #define EPT_READ	0
- #define EPT_WRITE	1
- 
--/* Port I/O direction */
--#define PORT_READ	0
--#define PORT_WRITE	1
--
- /* See Exit Qualification for I/O Instructions in VMX documentation */
- #define VE_IS_IO_IN(e)		((e) & BIT(3))
- #define VE_GET_IO_SIZE(e)	(((e) & GENMASK(2, 0)) + 1)
-@@ -673,7 +669,7 @@ static bool handle_in(struct pt_regs *regs, int size, int port)
- 		.r10 = TDX_HYPERCALL_STANDARD,
- 		.r11 = hcall_func(EXIT_REASON_IO_INSTRUCTION),
- 		.r12 = size,
--		.r13 = PORT_READ,
-+		.r13 = TDVMCALL_PORT_READ,
- 		.r14 = port,
- 	};
- 	bool success;
-@@ -702,7 +698,7 @@ static bool handle_out(struct pt_regs *regs, int size, int port)
- 	 * "TDG.VP.VMCALL<Instruction.IO>".
- 	 */
- 	return !_tdx_hypercall(hcall_func(EXIT_REASON_IO_INSTRUCTION), size,
--			       PORT_WRITE, port, regs->ax & mask);
-+			       TDVMCALL_PORT_WRITE, port, regs->ax & mask);
- }
- 
- /*
+> Thanks,
+>
+> Zongqi Liu
+>
+> From 019f6e2d84c191f20418bb31656f9cb29ad39286 Mon Sep 17 00:00:00 2001
+> From: Zongqi Liu <13343032355@163.com>
+> Date: Wed, 2 Dec 2026 10:41:10 +0800
+> Subject: [PATCH v2] Documentation: fix typo in sysfs-bus-intel_th-devices-gth
+>
+> Correct the spelling of "maintenance" in the description of the
+> STP sync packet frequency.
+>
+> Signed-off-by: Zongqi Liu <13343032355@163.com>
+> ---
+>  Documentation/ABI/testing/sysfs-bus-intel_th-devices-gth | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/Documentation/ABI/testing/sysfs-bus-intel_th-devices-gth b/Documentation/ABI/testing/sysfs-bus-intel_th-devices-gth
+> index b7b2278fe042..c5037ceb0658 100644
+> --- a/Documentation/ABI/testing/sysfs-bus-intel_th-devices-gth
+> +++ b/Documentation/ABI/testing/sysfs-bus-intel_th-devices-gth
+> @@ -49,4 +49,4 @@ Date:		June 2015
+>  KernelVersion:	4.3
+>  Contact:	Alexander Shishkin <alexander.shishkin@linux.intel.com>
+>  Description:	(RW) STP sync packet frequency for the port. Specifies the
+> -		number of clocks between mainenance packets.
+> +		number of clocks between maintenance packets.
 
--- 
-2.56.1
+Applied, thanks.
 
+jon
