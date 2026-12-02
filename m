@@ -1,60 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.103
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796186775;
-	b=XXaVvtESgJCnSxWThguz2NJmU1rC3aPwNDamEqG79azIlW4CQovUZ+CtFQRH0eZOQIYz
-	 a1QCM7h6iSwFzMPoUmXWVneBOY3gFPYG2vZqvqEEVBIngCJur7ZPNGlobHmX/ujO5jIYv
-	 OAC9SuotfeD06llHqHLjDEBw846TTFYjnI4SbNj97pPsV1RxQLFYFU58sD1PcmNdz3/2h
-	 QlzdLZXQfx/uDXtLqlSw3egCVucsGepFNzxI+9DaGnhUG4ixb4kXMlQGQ9q8j0vJ1Sg2c
-	 0aOnca13i8hGyqlb/CuCs+BbFYmObBaOuAzfh43wZghsynqHylSgHBqEVEMylpUEuoQ==
+	t=1796186849;
+	b=hSBmkQo01CAQCrswueHQKHjizgzE/PbUO/9OLCF1kd6GaO2E+xOm22tBU8scaJKMNU4U
+	 Tvbv9xAfaRoPibXSRhk9Iva1mBIqVvPfUmdmwWFJZKMY5eAt+zF/lbSX3ZQStS92Y+qi2
+	 0SSgkbfWt9Pn6LCrMJqY0I0FrLaby+5WiRwGyZz0KwZOK/fkjrtASE0eE2LLHkPy9lBnH
+	 lJ/dyj8Ffg+aC1Rlk2PfOUgOxQoRRP46Pfx/RbC3qkuDVHr8/qdZKLwBkbQ/HmZNNi2yU
+	 RnCOi/pmpze98GPWFn8vn1waJCEK/Eo9c3MJh1cvD/xxGi15rT0pbitJJIVdR14hVOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796186775;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=jwGvTGU76cMFt4q0FGypKpIueuILB9GcLcrke9sGByI=;
-	b=SGYCCA0w81NbPfKnhSC9Jn+aPGiKEczhbSJ2f5k473Or9k5DOaY4ewwm51XbqtJVwVMn
-	 AEv2nHpP4frmR/CUh8pkmB9b8+1EyV++Fa28cJoI3uFqtr9GRRbw4E/nljQDquh7cjlAv
-	 iZs9UXESWzCW6Ui/EyeVXsS6SJ6Ip1AC9Ho9v57amvlwvNzz7ghiZS2d6LBznrIok1/lR
-	 /CLGJK2rJtU4s2fb3z/IrW4vhfPLjG5tJvKZhSI+sjoEtLErFRZwKYg/OON74MUUHjVtw
-	 Uve8i/dZwsIcWiI2p01DHxYBfwh9V6Ne6l7atokTZLhgpVZ+JHMzqGTIPJEv2NY9B1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796186849;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
+	b=hVybBGB7k+vDUggYq5QgV+78EwpwfR2YcXgukzagJlvj97rIgMOIrAeeZthO614YYw73
+	 Fi9wCwjrYUR6Ddg2L5DtcBeBf148ClI2CRwkQQ4qeAUIY8VGP4wsA5Nw5Hn6973e0Rb2A
+	 mFQFEWUocjGgBGHTjp3UqZ8HAx1hcT4lpdm8WfZmXdGuGC0UmvtFe3SI04mZ8yLnlnojp
+	 wQhUHJO9QeowFdJoq3wxTny54Vl9/4fu8o8MJuwACQT8lMsIuFKFTgGoLV9cGuJu3RVpX
+	 sVaM5oY5iIS3UbvzHmZKD6e9E8Rem25N+PfPMBmmF1Kdku64NEz87ePDDLZk9+j7z4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=protonmail.com;
-	spf=pass smtp.mailfrom=protonmail.com;
-	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cbjj5xpZ;
-	arc=none smtp.remote-ip=185.70.43.103
-Received: from mail-43103.protonmail.ch (mail-43103.protonmail.ch [185.70.43.103])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jenhaochen.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jZeSinqG;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A65C606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:46:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A65C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5624606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 04:47:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5624606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jenhaochen.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=cbjj5xpZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
-	s=protonmail3; t=1796186772; x=1796445972;
-	bh=jwGvTGU76cMFt4q0FGypKpIueuILB9GcLcrke9sGByI=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=cbjj5xpZIceiVi0ymXqrUaR/o7F6uYUyI1qIWwsBjTXbvpJeAe833cl8A4APIqDac
-	 kxGzlYhSpHnaOtgvAKSz35O4XBmoNyCxKEfJJI2KgvlSFokv6n856jjI292StBP9y+
-	 VHtcz9ICXS9mtWnf/VV3XtqWQ+pJLMxbnBwLsP9qVhHGk3NmVtnHzekO20gAyPUhWR
-	 tz+dYZBWFaLOTLy1EfLPnGKotV+SCzWJ1thfxcUZeEzOmiMx/ztPvhW5qtGgewsao/
-	 zavs1UDA55FFDxi3Bz7uVldW/cKCt2GxR/0stfIdGij2JqhcATGisIBreKoqNAr+xN
-	 nUOqfxHcNgyxg==
-Date: Wed, 02 Dec 2026 04:46:07 +0000
-To: Hans de Goede <hansg@kernel.org>, =?utf-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-From: =?utf-8?Q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, Fuwei Xie <12313607@mail.sustech.edu.cn>
-Subject: Re: [PATCH] platform/x86: huawei-wmi: Set battery charge thresholds through \SBCM
-Message-ID: <rHLpQpoXra-MOXt8YTeO3MnrlzC_7i3yQsP2cpqcX9We-1ncgcBUqMZPB2rzqOtuvN9GF_qIyWdxlI27FKvwvPrXPGQ4AeTLd964KQTYmKA=@protonmail.com>
-In-Reply-To: <gR5eRejUrFL8r_avvKgYV4tymr9pYj-ekkfPoBHzguyCAh2rG-LABv8fUn0FjEhllk4xzDNyBE259vwg4vEwTaM6mRM0VoBKNB2lV3c5kNU=@protonmail.com>
-References: <20261112-huawei-wmi-charge-mode-v1-1-89974ab1e859@protonmail.com> <gR5eRejUrFL8r_avvKgYV4tymr9pYj-ekkfPoBHzguyCAh2rG-LABv8fUn0FjEhllk4xzDNyBE259vwg4vEwTaM6mRM0VoBKNB2lV3c5kNU=@protonmail.com>
-Feedback-ID: 19860221:user:proton
-X-Pm-Message-ID: 3481bacfb3e32a3befd5990c1b8c0b2b48c22b9f
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=jZeSinqG
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-89f84753b43so10022939b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 20:47:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796186848; x=1796791648; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
+        b=jZeSinqGCSPFiizBHeWfoqvuSIWAIlLZaSWKULCv08DM9JdvKju3oG830NMN3mL7oH
+         LNDg8zczEmUhBJ44NBI2k/Fgf+aqw8E9N2MA0Ee8iFBJXK3ievhetcC4F9MUD3F69e0a
+         UPolgJq/e8tIzQkuFHkuWvJjLNhdR/BwfuvAb+bH6vKDQSByE5ZcyMCVEeKjZErkUAy+
+         jMD3e4qjE/JqySWuS+9xiDiUwCbV6xVqFIsLLEM5j/Ojgpx/IIqkpOTGnEfI7zWxtTS8
+         095VgyiPXDj90vdVLq2jt1zXc1boSmaXiNS0+5+Uviwb+KX2ev/VMqBgNTwddIm5sTEz
+         Fq7A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796186848; x=1796791648;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WjzdWDOTPz/3PM8P15M+06u0utscNJ3eD/1A5lg2I2Q=;
+        b=lUMGs4UBCMGswUXAgimDVUT+clZ/jI/sWa7kQysS/wSY55CTxZpDuKxZsfWx8711GC
+         Ed/ERPS3pBRuAq8YLCoAy9Ee4INvC9bWR3BxubCFOwORJfNTy8o1/D6XTUCkRSTAeLzl
+         r/BGeZFA+pqIzb7m7V7Fz1Dnj4ITg5LxTw64erw2ElupfXXaDPcHcyyvOUmAy1UUL1dd
+         Jm+RSIaxWMdmTVjiNI4QCjtMdW4OYfMs9NI4DN/kTYX/cpq8SNVK5cHjFmi7Ed/eCod8
+         rGvQTLsJ48rlQxGaPn8lADHNNEgs3vj5sVNOs8BHUXBSbyNdyy5M/9LHxq3WxhUlAk4N
+         OxAQ==
+X-Forwarded-Encrypted: i=1; AL+hErHms1N4GUhTBNqkjQgUlJaLNZdaCpjdpU5jyylRCQzA6lInVBmdc0ldzka1Ym6p/k3dmZiwSwkA4pLoU78=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/N9AcTTH3LGxic0v+zi1408jWsNGJ6Ms82SdeeyKh2vwQfTBMy
+	Yh1MUYix5rct8fkbe4FDtrJMLoHBvKTxSlvYw8ACvQeTdKuP0Xou5FFv1NVbScq6yDBaWfI2ngH
+	Y48WYF8Fxy43DQKLeh+07Sg==
+X-Received: from pgdd5.prod.google.com ([2002:a63:1d05:0:b0:cdb:50d8:3e07])
+ (user=jenhaochen job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6a21:3983:b0:3f8:9fb1:211d with SMTP id adf61e73a8af0-4014e6576d2mr40729389637.91.1796186847740;
+ Tue, 01 Dec 2026 20:47:27 -0800 (PST)
+Date: Wed,  2 Dec 2026 04:47:25 +0000
+In-Reply-To: <aw5YY-eCSn94l3QW@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,32 +78,29 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+References: <20261030121700.260975-1-jenhaochen@google.com>
+ <auwR7gnuLsF0lpmG@google.com> <20261105103947.7521-1-jenhaochen@google.com>
+ <auxjJapQ4j8518aH@google.com> <20261106011233.3270937-1-jenhaochen@google.com>
+ <aw5YY-eCSn94l3QW@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202044725.2609216-1-jenhaochen@google.com>
+Subject: Re: [PATCH] mm/zsmalloc: inline obj_malloc() and obj_free()
+From: Jenhao Chen <jenhaochen@google.com>
+To: Sergey Senozhatsky <senozhatsky@chromium.org>
+Cc: Minchan Kim <minchan@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org, llvm@lists.linux.dev, minchan@google.com, 
+	liumartin@google.com, benwei@google.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Hans, Ilpo,
+On (26/12/01 14:18), Sergey Senozhatsky wrote:
+> So I think we stabilized all the zsmalloc patches, should be in
+> linux-next by now.
 
-Another gentle ping on this patch.  It still applies cleanly to the
-current for-next (6fc627bda235) and review-ilpo-next (f09fec5a32d4);
-huawei-wmi.c hasn't changed since I sent it.
+Thanks for the ping! I rebased onto next-20261201 and posted v2 as a
+2-patch series here:
 
-Fuwei's power profile  series, now at v5 [1], is meant to go on top of
-it and will be rebased on it once it lands. This patch doesn't depend
-on any of the series' changes, so taking it first would mean only one
-rebase. Fuwei has also tested the fix, adapted to the new
-huawei_wmi_cmd(), on an NbF-XX: writing 75/80 moved the EC out of
-smart-charge mode and charging stopped as expected. I ran v4 of the
-series plus the adapted fix on my CREM-WXX9  [2] and got the same
-thresholds and EC mode.
+  https://lore.kernel.org/r/20261202043911.2556266-1-jenhaochen@google.com/
 
-Is there anything you'd like changed, or would you prefer a v2?
-
-[1] https://lore.kernel.org/all/C155DF63B372E25F+20261201144116.357623-1-12=
-313607@mail.sustech.edu.cn/
-[2] https://lore.kernel.org/all/Lctt9fo-NsAMla3nd_ry-cvQMz3Wpihli4EPJZgRd3m=
-bK7TZIOmd7Nx6H-dC9C0kT5NU0QaNOdNi8LfG7ZGDQUDT4bnteKs5ooIT_piOFYU=3D@protonm=
-ail.com/=20
-
-Thanks,
-Eren
+Best,
+Jenhao
