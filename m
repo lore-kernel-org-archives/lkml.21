@@ -1,96 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.225
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796247507;
-	b=cciNVeeEMDxNGRCBHZtlyLe8XoC8OX0foEkzKf3OIgTB8fXR6TvVe6TnIkH3MycMzI4t
-	 ivUWdOXFiWxAl2PHicW3+4gTPmAZqaC+B8l9wKYi6CgDyoKSuKjmUV0YbbgK8EGYyS/tp
-	 pqUfr0CviVbZVKrulUUB8/VBGiKcP5mF7TBkYZ4Lzsva1XFSPl7UuDxx7PNs9Ak+PthhU
-	 /M2+OuLb+LZEufubOpe5shSIlpG+92BhxLHup9NSqAHA1Zkjpj4nCSdUqtpcoETiWTP4A
-	 USEV9wHsG0wuY6p3SK4MlWm3xR2cNZ3pGtsjYV8n39Wf3k7zti2pK1CeYOrYZmvUweQ==
+	t=1796247509;
+	b=rdkR+TDPZM0ZxupzWN7zZLGMjY7CCGUQ91M5nJOam5T6DoXJ725gAH9Umk29csS+eB+C
+	 O7s0zeOAWGRRlqayqiil+Qg12rEZvOXMnz0GkMrSBLFCJ508f2OHPR+rJ/isD3GQslAio
+	 xFeKl/hwyRFHJgc7Nro1jNcVgFAa/+JywLKZJLA8MuNFLknDvCPGPykBcDxaUThAAC3VL
+	 s6jVMF4MfRJKqGyJ3FKTC/OMo3q3fUgV3OwLH3+GykmHsBXN6PIqM/gRsy/TXWgLGV2vl
+	 jUISX+pIQrJtIagvMJiGDdOFQ1wqjrSgXXRw6qRfaQCx6cHXRW0OqYABQa4JPBZqQwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796247507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796247509;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
 	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-DetectorID-Processed;
-	bh=wytb47+Ucx84Dri6rmNIzZzVxFMGgOyiAPF+ftgGAWE=;
-	b=DkiHUFmsvjLiciztErOqN55XnveCzTbAOUjEbKqVyfbzIxfflpBs/J6uUkg/WBHvgUwL
-	 JJQnJr8nLa23PEf5B5cVo1ad0kbN3SXkYQFed2ZHEcsHCPDNoVvVX1rKuPU4Hy6tUWfMD
-	 P/gKJdPGYq1P6gbVXINsah2+cnlPSofamq4c+kgKsP6pjiEzlukefjr2eLWv0akqL9tml
-	 vl/1a6fwAYy+F8ZCKVPXqenQj8nQYEMysdptOyC1ZVP0cu5WjQ1ggl7krFeUlShR7czIJ
-	 U1S/YAgbbZ9e3diEWz2c7ZLHVFKYBYM3zSxwm0neI4cHyu+LzkPPlF9J3YyMMp4c+og==
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=+hpVL9n1/kG+HvxvRvygUsCuM1vwevwXeSVBFuV0rro=;
+	b=JXxfGDKpEHGrrIHM6b4Uck5W3H0bUTBupOI4qkqVZJyPFGgtYl638C5/MBW5xAsGGe49
+	 cVOmLrCpBIJzNm0vWCMJg8idAp71wBwsWznwT+qNszjWFYne29xchFNDJtQpn+I2dr7T3
+	 38IYpICA+pSXnzVKtJVai8S4ysBHo6pLm+Y1w5BQYS7cmnJcPwMRT3VGHM/EteT3g0qrt
+	 +Yzia36KWA2BNdB6hgsujStxGg+6fNZ2Oe5LiUcqnI4SjSNp6l9DMelyfjusnIo+1+lIv
+	 ZBf+MfvcTAzQ/73wzluG6oVuvb/FO+Mn0xZJtUeTZ9ovF5sJK6QNuCjyzvczjlNLFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=broadcom.com;
 	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FX+PiDTv;
-	arc=none smtp.remote-ip=209.85.215.225
-Received: from mail-pg1-f225.google.com (mail-pg1-f225.google.com [209.85.215.225])
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HVcReGID;
+	arc=none smtp.remote-ip=209.85.222.98
+Received: from mail-ua1-f98.google.com (mail-ua1-f98.google.com [209.85.222.98])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42EF6606A339
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:38:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42EF6606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B380606A337
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B380606A337
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=FX+PiDTv
-Received: by mail-pg1-f225.google.com with SMTP id 41be03b00d2f7-cdb684859cbso7816181a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:38:27 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=HVcReGID
+Received: by mail-ua1-f98.google.com with SMTP id a1e0cc1a2514c-980c4258105so7749199241.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:38:28 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796247506; x=1796852306;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:dkim-signature:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=wytb47+Ucx84Dri6rmNIzZzVxFMGgOyiAPF+ftgGAWE=;
-        b=NLbpgvDtBvTSuq3v/dLp6QxQ5kx9nrcNXbm/ivbjdcv2mIisXZrNQYNSQ9lsiNtA7t
-         Zsvdnrl9pmbvY314afNTpkZrPDTwF08WBcKoCya6FxRSZ54iYGAEwmMRc1YzOyG8gzBK
-         tFLPK7JKgPfCSUR58JUw2SyEEuuCgFY3L3N57Ilo5WY8QwnQRYEoF9hHFxWDXm4JyTwT
-         1M6UyiZkYootKO88eCCzI3QRzPfVqU2SAqXOvKa2pkaONkc4TTQKIPIjDIcX16i92dw7
-         HX9L4bxU5go1vo9hqMlLuXpX3nGAmk9sxAYwWNvFqKNnau2e/lK8tLE0qpjKOo5U+5Yk
-         p9SQ==
-X-Forwarded-Encrypted: i=1; AL+hErH6NqpjKPrBJiXNr4hnBQ7swJPq8PryO9vx4df9tH9ViobxO61MuLvYQzzkNyF1M9NiRbzJ/il2FswJYOE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+XmE3/vlV3msmH5zZ991SBJL1CT9aCYI0nKjVRB6aOzFFbu5e3
-	WwS/+o3S3c3Yojp9QBxrDWUoeFcg+W6L7U8Si5qgzK7SfypVGAjfJ7yJCUcNcxNPkKWaM9VKd57
-	tM06WGeQFwJINwg/IntpQbgApDwdI4WLodiGpstpINRTQZPnRUdiDr1fmtbwePb0EagLtg303BW
-	8py0UxCygPGWCIe9uIBO78ARWE4GUcea0UF5ptPk8QlzXJP/8gRYlrPLuYGVH0YX55H47T123cB
-	yozPb47IaQyPGlBtENS8Yfv4SNr
-X-Gm-Gg: AZFdTZeHoTP/E6YvGtK1FmsAAjshZ0SZisAaB3Xoq2hwl5noNJbvLP6n1uLaxz/5ens
-	+QkCm6S9WU0AloYrFD2mKFL8+rg6F2oyK/hFbVBpgG20av6QRJAevuatZkXrwL8+8wFMDmgHpZt
-	zqtKzgl4Kk1/n95ynn0uuEr8HC3AiJgSZvSEWGwnGQWr++mnwxYNhPcyeG1EUV/QFjZ+6+b3UGd
-	rersznFWRHYkpgoIyXrFYFH+8kcGWdemPprSrNphAMa4E3p+RuANcZzzd0TW7pAzem1vimZUN30
-	+wbpQ/h+0ACu+UataSW/Ox6GArhVd0fZRZGHTZuNOb3jYxH7BI934LCNXilVH9lHywt0Q7Q/2tm
-	Fdge8ba68hEU7BVqXbIZo8bFlE+l2f4GUqFr+ZoUUXbZ0TqBzRZ7ZPGZBhNF/JaZ+AWrrJHEQ+A
-	Ha0LypxmgtRIMsoH1EntK/39MN4G4lutbSU+dBF5J2VHCC5So=
-X-Received: by 2002:a17:90b:1a92:b0:3ac:9e76:aa97 with SMTP id 98e67ed59e1d1-3b41c85283fmr42810742a91.6.1796247506356;
-        Wed, 02 Dec 2026 13:38:26 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7cdc65asm406758a91.7.2026.12.02.13.38.25
+        d=1e100.net; s=20260707; t=1796247507; x=1796852307;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+hpVL9n1/kG+HvxvRvygUsCuM1vwevwXeSVBFuV0rro=;
+        b=pvPJpmQ3X2nLm6O5S0c9gPtWKGkofZv3ZFc6p09fQJmOGi2jwoBlGBBrbwQIyrgwCV
+         eUq7qj5/XcMYseuJoa7lPQLCf7IVpcZwqfA/Nn0rfjJKDggCbgyqQFyDuemGaDq526JA
+         fHAXPnpBM/FeLpC/qf6/kLvwBK59ah8LuhqALFoP45qLkgJUWA9+NRjc3tAAm8HP218U
+         +U0+A49r1K4odE1fdXuZgEWF9pfI1bYjeRB2gRntiWc8oZxvL9sQOqXvsbRZz7qh4l/i
+         KMR6YfM1OeQEG2fpblrmC6nGEfxWzAl+VevMFfr7EjcFNyCKAB1FZv+nfgILA00gK8BZ
+         t65g==
+X-Forwarded-Encrypted: i=1; AL+hErE16PnWBRltdbPXQ4gU7aDWAPWgDb4XOjfoULmp1gJooxix6WWZ8KDaKjP15GWVi7E+wHTpLLDnWe4/eZI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z96PgpvNPHrmJ8oGzLrexYJcSvdbZlkgAo1s+EUotEJs7lvHny2
+	/pKWR3OQFj57H8PXQqZ94fWMIZUZKaXTZ7r0vXikTMR1SRuz4GT0sBd+GLxfTHB4uxgTV2yYxFD
+	VWSlrNfRdCDI7WM+iXPplo6qMnhqMPWlFMFGt97hIPovPOFJC5jvNex5YWbckcHsVaUh1SOyPV5
+	dVPGI7voBKJN3HIcJItEsRsgFQ+YyVtKZT4OHDeFQUYrhG3Dxnxp55sdGgzxPnh8zoW/jfqR2B8
+	KruL+sbkxZj25CzQ9VUQMjLRa+j
+X-Gm-Gg: AZFdTZd1ftb9nN9d5z9RL4VAN0eXkx3eBhfMrli3cLIgl81R2QYDHFlYomLQfryrwZ0
+	2CzQSXtFJkt2TxSrsalF69uQKKjmtwFb8S1guPFjxOSWKb2gtyI0GrET+l9uhrvQmRY1SO+xVG6
+	md1narde8OC5WKs0dxDRW8gVFJxhunGX5A4+5L9YApx0Dw/0k6Dln388vXfqaw1EgubX265GYny
+	8Y26MsQqRk7h5RjP38yJCT2BKA6DtI/BBRNf7sb8hTb02jp6am/DwjQks6MHKgtyZmPp7nWR+an
+	33qf8rAuRKhzjqsjYbgbG61aNu7qJNPX2RCBCIFuAs3uoCXGiUmOCkmIb5itcO9MyVm2A6HozP7
+	WroSox39p0m+1oP0WrCY5+geeQO1acAzoA3djV2ucsJMoI0hJmsA8rOJpS7aeUp+WNLNzFl00Jy
+	btv4/Lg06evRY+e3rlHUi220zOj8WM5yVSv2iHYXPubQFS
+X-Received: by 2002:a05:6122:616b:b0:5ea:df96:c394 with SMTP id 71dfb90a1353d-5ee8af0b2b1mr30381418e0c.5.1796247507556;
+        Wed, 02 Dec 2026 13:38:27 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-28.dlp.protect.broadcom.com. [144.49.247.28])
+        by smtp-relay.gmail.com with ESMTPS id 71dfb90a1353d-5f00a3b5970sm4152e0c.6.2026.12.02.13.38.27
         for <linux-kernel@vger.kernel.org>
         (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Wed, 02 Dec 2026 13:38:26 -0800 (PST)
+        Wed, 02 Dec 2026 13:38:27 -0800 (PST)
 X-Relaying-Domain: broadcom.com
 X-CFilter-Loop: Reflected
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-341eff9e381so20272898eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:38:25 -0800 (PST)
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b59be340dbso4988067c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:38:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1796247505; x=1796852305; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wytb47+Ucx84Dri6rmNIzZzVxFMGgOyiAPF+ftgGAWE=;
-        b=FX+PiDTvD/UvqIALv4Gvg/dWw2ktrSSRwNBnThzRN+yj4NenEBKtv0TCdCEycdgR7J
-         zQ/WeQBQ7+2lub7wcot1Dt4XDu048T09VS1Q2BC33pkgPlSZozDnwYv1a1kZjHaxTQc/
-         l/MeFDkdbFhYVVwFaQ2rQMxJ5ZZQxxTptPxm0=
-X-Forwarded-Encrypted: i=1; AL+hErHz8pPLRLEUK8ZY1Yf+HTn72TllHKyAwoyx9zvRLPHV0CoNbChx9gN4d1Agx1fQSFKzM3Ci4FwG//U17Ac=@vger.kernel.org
-X-Received: by 2002:a05:701b:21cd:b0:1b2:4871:b1f7 with SMTP id a92af1059eb24-1b5568fbfcbmr35525007c88.39.1796247504569;
-        Wed, 02 Dec 2026 13:38:24 -0800 (PST)
-X-Received: by 2002:a05:701b:21cd:b0:1b2:4871:b1f7 with SMTP id a92af1059eb24-1b5568fbfcbmr35524965c88.39.1796247503730;
-        Wed, 02 Dec 2026 13:38:23 -0800 (PST)
+        d=broadcom.com; s=google; t=1796247506; x=1796852306; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+hpVL9n1/kG+HvxvRvygUsCuM1vwevwXeSVBFuV0rro=;
+        b=HVcReGIDjlLYOZBnazx2bJ0+3Y/jDUKqXS1j6uGrZQk8hxQg3/qNeKjonwLcXv0YKr
+         F2a29otG1NS9PeFkZ6SLrejle5gawTaJro9HYi4z5YINTtLeeqi9o+ofribfnrk6HxUW
+         XkwWX5x0IeW24Q74idIgJ5qgqCkDuLcgtr7bY=
+X-Forwarded-Encrypted: i=1; AL+hErGa2CgDVAtkr9pw9qQH+S191DwLMIJfAHzysYxP8lR8QC04J74NcP7vbYwsnGWFL42ocOobPX9KJQj91KU=@vger.kernel.org
+X-Received: by 2002:a05:701b:4506:10b0:18d:9eec:e0be with SMTP id a92af1059eb24-1b562a82cffmr35077245c88.2.1796247506236;
+        Wed, 02 Dec 2026 13:38:26 -0800 (PST)
+X-Received: by 2002:a05:701b:4506:10b0:18d:9eec:e0be with SMTP id a92af1059eb24-1b562a82cffmr35077203c88.2.1796247505459;
+        Wed, 02 Dec 2026 13:38:25 -0800 (PST)
 Received: from vmware ([192.19.50.250])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm113416487c88.6.2026.12.02.13.38.22
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm113416487c88.6.2026.12.02.13.38.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 13:38:23 -0800 (PST)
+        Wed, 02 Dec 2026 13:38:25 -0800 (PST)
 From: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
 To: gregkh@linuxfoundation.org,
 	arnd@arndb.de
@@ -101,16 +103,18 @@ Cc: Cyprien Laplace <cyprien.laplace@broadcom.com>,
 	Alexey Makhalov <alexey.makhalov@broadcom.com>,
 	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
 	Catalin Marinas <catalin.marinas@arm.com>,
-	Mark Rutland <mark.rutland@arm.com>,
 	Will Deacon <will@kernel.org>,
-	linux-arm-kernel@lists.infradead.org,
+	Mark Rutland <mark.rutland@arm.com>,
 	linux-kernel@vger.kernel.org,
 	virtualization@lists.linux.dev,
-	x86@kernel.org
-Subject: [PATCH v1 0/2] vmw_balloon: Add arm64 support
-Date: Wed,  2 Dec 2026 21:38:19 +0000
-Message-ID: <20261202213821.22333-1-jerrin.shaji-george@broadcom.com>
+	x86@kernel.org,
+	linux-arm-kernel@lists.infradead.org
+Subject: [PATCH v1 1/2] arm64: Add VMware virtual I/O port definitions
+Date: Wed,  2 Dec 2026 21:38:20 +0000
+Message-ID: <20261202213821.22333-2-jerrin.shaji-george@broadcom.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261202213821.22333-1-jerrin.shaji-george@broadcom.com>
+References: <20261202213821.22333-1-jerrin.shaji-george@broadcom.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,79 +127,69 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-VMware's hypervisor lets arm64 guests use the same I/O port based
-backdoor interfaces as x86 guests by executing HVC #0x86, which asks
-the hypervisor to emulate an x86 I/O port instruction. This series uses
-that mechanism to run the VMware balloon driver in arm64 guests, so that
-VMware can reclaim memory from them the way it already does for x86.
+VMware's hypervisor lets arm64 guests use x86 I/O port interfaces by
+executing HVC #0x86. The guest places the x86 registers AX through BP
+in x0-x6 and describes the instruction to emulate in w7.
 
-Patch 1 adds arch/arm64/include/asm/vmware.h with the definitions
-needed to build the w7 value that tells the hypervisor which I/O
-instruction to emulate. Patch 2 adds the arm64 transport and VMware
-detection to the balloon driver.
+Add arch/arm64/include/asm/vmware.h with the definitions needed to
+build the w7 value. This will be used by the VMware balloon driver.
+Based on the VMware Photon OS arm64 patches by Cyprien Laplace and
+Keerthana K.
 
-The interface is as follows. Registers x0-x6 correspond to the x86
-AX, BX, CX, DX, SI, DI and BP, and w7 describes the instruction to
-emulate: bits [1:0] hold the access size, bit 2 selects IN rather than
-OUT, and bit 3 says the port number is in DX rather than an immediate.
-The balloon uses a 32-bit IN with the port in DX.
-
-Notes on the design:
-
- - Only the single hypervisor call is architecture specific. The x86
-   "inl" sequence moves into __vmballoon_call() and an arm64 variant is
-   added next to it. The x86 behavior is unchanged.
-
- - The vmware_hypercall*() helpers in arch/x86/include/asm/vmware.h do
-   not fit the balloon, which uses its own magic and port and needs
-   full-width outputs, so the driver keeps a local call.
-
- - arm64 has no equivalent of x86_hyper_type, so the driver returns
-   -ENODEV unless the SMCCC conduit is HVC and the DMI system vendor is
-   "VMware, Inc.", which VMware's arm64 firmware reports in SMBIOS.
-
- - The hypervisor assumes 4 KiB pages, so on arm64 the driver depends
-   on ARM64_4K_PAGES. Big-endian is excluded as well.
-
-Testing:
-
- - Built with W=1 and KCFLAGS=-Werror on v7.4-rc4 with GCC 15.2.0:
-   arm64 defconfig with VMWARE_BALLOON=m, and x86_64 defconfig with
-   HYPERVISOR_GUEST and VMWARE_BALLOON=m.
-
- - Ran the driver in an arm64 guest with 4 KiB pages on ESX 9.1. The
-   guest has 8 GiB of memory, about 6 GiB of it clean page cache. With
-   a 5 GiB memory limit set on the VM, the balloon inflated to its
-   target of 777216 pages (about 3 GiB), reclaiming the page cache.
-   After the limit was removed it deflated back to 0 and free memory
-   returned.
-
- - VMware's internal ESX balloon test group was also run against an
-   arm64 guest with this series, and passed.
-
- - x86 was only build tested.
-
-Origin: this is based on the VMware Photon OS arm64 patches by Cyprien
-Laplace and Keerthana K, linked from the individual patches.
-
-AI assistance: parts of this series were prepared with the help of LLM
-coding assistants, namely porting the Photon patches to current
-mainline, and reviewing the hypervisor call interface and register
-usage. I have reviewed all of the code and take responsibility for it.
-
-Jerrin Shaji George (2):
-  arm64: Add VMware virtual I/O port definitions
-  vmw_balloon: Add arm64 support
-
+Link: https://github.com/vmware/photon/blob/5.0/SPECS/92/linux/aarch64/0004-arm64-kmsg-dumper-for-VMware-hypervisor.patch
+Co-developed-by: Keerthana K <keerthana.kalyanasundaram@broadcom.com>
+Signed-off-by: Keerthana K <keerthana.kalyanasundaram@broadcom.com>
+Signed-off-by: Jerrin Shaji George <jerrin.shaji-george@broadcom.com>
+---
  MAINTAINERS                     |  1 +
- arch/arm64/include/asm/vmware.h | 26 +++++++++++
- drivers/misc/Kconfig            |  4 +-
- drivers/misc/vmw_balloon.c      | 82 +++++++++++++++++++++++++++------
- 4 files changed, 98 insertions(+), 15 deletions(-)
+ arch/arm64/include/asm/vmware.h | 26 ++++++++++++++++++++++++++
+ 2 files changed, 27 insertions(+)
  create mode 100644 arch/arm64/include/asm/vmware.h
 
-
-base-commit: b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 44540a1eb2b8..055ac1a3229d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -29966,6 +29966,7 @@ L:	virtualization@lists.linux.dev
+ L:	x86@kernel.org
+ S:	Supported
+ T:	git git://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git x86/vmware
++F:	arch/arm64/include/asm/vmware.h
+ F:	arch/x86/include/asm/vmware.h
+ F:	arch/x86/kernel/cpu/vmware.c
+ 
+diff --git a/arch/arm64/include/asm/vmware.h b/arch/arm64/include/asm/vmware.h
+new file mode 100644
+index 000000000000..2b92a8f87011
+--- /dev/null
++++ b/arch/arm64/include/asm/vmware.h
+@@ -0,0 +1,26 @@
++/* SPDX-License-Identifier: GPL-2.0 OR MIT */
++/*
++ * Copyright (C) 2021, VMware, Inc.
++ */
++#ifndef _ASM_ARM64_VMWARE_H
++#define _ASM_ARM64_VMWARE_H
++
++#include <linux/bits.h>
++
++/*
++ * VMware virtualizes x86 I/O port instructions on arm64 using HVC #0x86.
++ * Registers x0 through x6 correspond to x86 AX, BX, CX, DX, SI, DI and BP.
++ * Register w7 describes the I/O instruction to emulate.
++ */
++#define X86_IO_MAGIC		0x86
++
++/* Transfer size in w7[1:0]: 0 = byte, 1 = word, 2 = doubleword. */
++#define X86_IO_W7_SIZE_SHIFT	0
++
++/* Read from the port (IN), rather than write to it (OUT). */
++#define X86_IO_W7_DIR		BIT(2)
++
++/* Use the port number in DX (w3), rather than an immediate port number. */
++#define X86_IO_W7_WITH		BIT(3)
++
++#endif /* _ASM_ARM64_VMWARE_H */
 -- 
 2.52.0
 
