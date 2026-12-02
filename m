@@ -1,96 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202922;
-	b=KBi0i5CJLqcAgfhb7Ez+c7mXvyRlg0YF3szFa+6K8fELIX5pvWMsAitfoaE2GjkfqKNa
-	 COR1d5NlQWZL+1agxUJz1W+Joahj7Vtg3rUHoVwCHshvdeq1RG9CVuRkQgDrO0NdGGzTb
-	 skPTQ90j9zgcE6iV0Rv24R4JeTWCYpJsxHMPQ8PLwaSApVIOXuLWdSihYBx8G6l4JXol1
-	 cPMr7HIhMbEKE9udgqPCFUIhOX+0wCQc8YSLH8+Bl65BN46r6P9Evx2VEedD7Px3Z48Zx
-	 O7ilM/zqrFG2QV2QWdE7RPE1EiJ93EghS5DtiOuA0lmmV8Hj87HF22C2iSEvf7DyaSw==
+	t=1796202943;
+	b=zziKIa3wWdQ1F+PC0dU9h102sr1Q1ehpMBIYCQ6sk5Di6IG6dkntQqcVgnsDxfzmaZiy
+	 K+2BMVLO673XXIQCCDlDoQ5qkhe/gPrUiRR7jrNYXDWVT/iIvrYMhfEApZp7fhr44O+S/
+	 pgpFPP+qhew3wgWIYO1pLQss5zY0KdOJDuND5ouBxbdInLZy1liPEnMJ3b7ZlfDh5mRMQ
+	 Jyd9FaEixzvJlQp5jqoQN6hrW3GHNPUrLbfSHIWKBNcS/MYGaGcouzLTLgGoJgJPc4V/4
+	 Q+A1bQ4o9sUcQdyTdA63vPswugpgaEIdJsRLkoPxOFg2uwi1i/2cBN6nNunh21WIauA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202922;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
-	b=XX5QfUu7bdVvvZgfExo2aLb9C0DHtGUZNApBo4AuE39RJUtT3HvzpDWjPDUfTjjJsJOd
-	 5tGq0DPCtT+fNV5+iQtIUvTd8e2MxJmaoFbwjiXTJVuAVeodR9DUk8shjZTbpD9TyfjGb
-	 06xmhSVV33nAG29/PaKB2eFEAW0ybEOyOSmgewQAXGVIXC4hNXGH37udQWQb2debCEfAo
-	 m4e1wrM2FeO+GE4IbXB7HbgWavjtKhkTTCYB762QJ2v09/ddYGrkDH2mteG9j8Duinh8e
-	 OzKyPe1wKXFfRShFp33R+2QQsrdrvm7W+k9J+Zajdb7f/AlLxlxfjnpyaskIYChN+wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202943;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:From:Subject:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=ng+nzXBeH6ldyeUv9eLY2b8On2lAB9JJuhsszp45xQg=;
+	b=3X5BxGy+e1AUpuHms1dJ7+PP2QzHXSZxwAjvL8noC+XzUjyt/saWe+4HsyTrRyyNmOSi
+	 P1C0uYTyqM030O5wXptqOBNdZqqhXag9PwMb9v5KPqGl1TNP1fNSkF8hN84CsnOJg3Sds
+	 jc17Y4BOkDikixYAi/jTm/N/J93wJa7iAz5oWaRHFLO/+ov8/Bl2dwtofmtT28/vpx7kB
+	 SIeMW8jUKaIBZfrT3cMGsQa6ZaPrqD66HlDjCvCIaj4vQlHp4zdobsg5wYeQlbrcck0rD
+	 XA/ZPQn+7e9IUDy8idjPoEUXi8nu6ajzt13JHzasul43WiiW6aIbIrraI5AqVegZI7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Fk/x9yFM";
-	arc=none smtp.remote-ip=209.85.210.170
-Received: from mail-pf1-f170.google.com (mail-pf1-f170.google.com [209.85.210.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yxza0gN6;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b74za2IY;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839AF606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:15:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 839AF606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B159C606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:15:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B159C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Fk/x9yFM
-Received: by mail-pf1-f170.google.com with SMTP id d2e1a72fcca58-8b5ae415f7fso1031333b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:15:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Yxza0gN6;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=b74za2IY
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pLKB3193177
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 09:15:42 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	ng+nzXBeH6ldyeUv9eLY2b8On2lAB9JJuhsszp45xQg=; b=Yxza0gN6gdjdIirb
+	AQaG1L7aouZDeruvmbCcXp1gj5hD9FZRMOhvXaVAofmWwHZfRb0QvaqFpZDJf850
+	2t/H+cCnxpaH0QSalTcd3zs+tc4rFnLjEwSmbKwG5lSAIQJ9fLy62AuWJ0WAUm/q
+	ics6pdGKXEB2Ax6syqffYTAfQJMz4x4Nu6j3pQ0Huiune6itU9QvCQtXLSWBEWyX
+	kAlf7e2fIO1oryIjF2z5I4OKml3nrqTVt30hWDZF/xAf4+YXlskZ+YUzNwsUL/w0
+	a/BVESIdJZa+N85OK9b5tdbPNs3tz/prutJY9a+E5x3mZnjfIW4iAP8/ZiL3RZV0
+	6JD+mQ==
+Received: from mail-dl1-f70.google.com (mail-dl1-f70.google.com [74.125.82.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m92suc-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:15:41 +0000 (GMT)
+Received: by mail-dl1-f70.google.com with SMTP id a92af1059eb24-1b56c696405so6739863c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:15:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796202922; x=1796807722; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
-        b=Fk/x9yFM9CaQheigiTA07YmTkIhalzqE3U+fpTxTJ7NZmYdFms7qpU4Mm+B1HoJXqR
-         M+BR4nSb/6Z5AE4v8tkGyC1+hRpFKgcqzBsbRJSpKdLWuTvfLKp8WdjLei3cOtD2F22+
-         lAFooYx+IqEgKLRBCBvd414C7n4p+pRZHGIhiyCNvKhxCKJ+nwP6bX5it8GSxDlB00Em
-         MilK2oFqsEwoygss+XIWhUby0FIBxtD6f45KnfoD5Zts9nByLCkOXrDyNDAMPYeSpQpV
-         UyjaSxZM6COPZly+29wSO5xu/VeVmWyWr5Il+C/qA23RFE6YcGQSL3/nlGCqZ1DKITI/
-         h10w==
+        d=oss.qualcomm.com; s=google; t=1796202941; x=1796807741; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ng+nzXBeH6ldyeUv9eLY2b8On2lAB9JJuhsszp45xQg=;
+        b=b74za2IYzTR70aKDdrGEpChu73JixRiwjMe/RrNAT+K383R5cRUcbqcZt0Q0UMc1rc
+         Go0ukwdDctIPCXIOjS2fYs4jPkdqmeqQEPAQ8n48DOZc9QNVP78GbmiQXMN2pId3iljf
+         E2IcCuLuMZmhfN1nsyEi6gshdl8/4V/Zm3GXAirCD67LTHxDJTpHwiFd3ZBisxuQKDGZ
+         XHmb3PPPMYH3Vx0qxyeNMPGLYA67Zw3dmwphKuS8uZpfDFXhBwL37mD2lWCM9miSoCU5
+         HhInSMM0zVVG0My8UL8pI1hiC55XCe3B3YvANau4wJgh32mUcFP6Q/Z+fPL9K+cEOrzT
+         6R0A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202922; x=1796807722;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=todIBpFyOS3OoAmzi6bFOhy9k0vI6WZIfcjXT/8rt50=;
-        b=i1QvyGXkbvYKVLwtOPueTn0q4vBaiMV+kh41lgpEdZAWHjmC9pXfdTI31xgXYpEwGk
-         2tWrOSxcc0TEsvIj72HZQcyz/7Kq+sKpcJjPZaN0qCjtORooYzcaUSZA3FTdCBppfGzX
-         gnC7AE/JAR5Mn3zsFqfaQbjd1PTU9XykvYWV47dMRh+ZPdxnMxFFj4ugyUdTZMvgbQxD
-         Yuy3y+YnqtipOgHsoh2wS5k55rnQpvurrDDn+DIQSLWyhw1oJEnBBDZ6bC6AQkGu9Um5
-         VuX1GFQO4OX+/CmOMDqlf/FdWzYvaoXMH5YSsAEd9GaH+neCHe17XEOWmXtnc0tTXrgq
-         9IWw==
-X-Forwarded-Encrypted: i=1; AL+hErGSunvwTJ96P0vZdABHqrFJMGd3ESeKWZUL+YOu8yeeLTz2o/TLVskKkvzzF43QidD3qXloS98wDWdiJZA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/Mq7L8KQXH0MuheG3jJWQfoMSG0VpLVpzbranSjTXkkYbLmoPB
-	IGqAeEDCckpG9XtDB7Ut+eSTj9UC2yNSOvVyYk2neT85Oi/4aHzcBU3Tie2txw==
-X-Gm-Gg: AZFdTZfg1EKcNdkKYcNfr1PYWeNYHdo4Cj8amAY1CIb70bMe8ZHe1VkRCTfl5CcZvQ3
-	kTVOQDL4T3bgLq2jsYp+mFQlai8NeHA/YscTs1ItodhlxjhyFk6WlHHolJzBcgtNA44s/89ijVU
-	8dMvKQKuiKgTKbqp5/F15+tc5bxRHJ5o5ez5975HXU36c60EdPPW32NYr884AVfoT1NoFl1WVwy
-	acnatXVXZT4QznbJ7XxB9vlaOwago2KXI31v0vSSwFKVtUpYuJItSLWiqnwcn9SI58RiMJF/Rdw
-	yYswVH6PjJFTSpO4K/EWp6cuPA34tmJz+wcQwUfhHNbc6VYxGywScqx/Y4Yqf9vzr3Q/1Ckf35q
-	3fSKU3wjLe0opEYfpAeE1zF9OtjpAA3RWOaImgn/HBPDNIGt7HK0X5hXXZdEYQz08vJIELWQxhT
-	RfJBCMu1FHn18SgFhd2OOJ8pXRW4CCCNTfiv93igkCa37XNREOQPVoef/3vBTRH2jPt3hQHz6q6
-	XKASg6XT22iH81F3H8wD5hxd/zoEY8ipZl9ewGw1NnfpRO43r5yMuvWRcBoGoQyu8lb3kjiA8CE
-	ljC7oGiqaU5SzuFC2XPf3N5veAj1E4Ysbzrkm0710TlAIEwGQGVfgFWN9FsZybg0MgnwzV+g
-X-Received: by 2002:a17:903:32ca:b0:2e9:5c29:9955 with SMTP id d9443c01a7336-2f03f1e871amr657542705ad.4.1796202921704;
-        Wed, 02 Dec 2026 01:15:21 -0800 (PST)
-Received: from security.datascience.hku.hk ([175.159.181.20])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f070a12491sm174572085ad.8.2026.12.02.01.15.19
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 01:15:21 -0800 (PST)
-From: Yu Junzhe <junzheyu1@gmail.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>
-Cc: linux-block@vger.kernel.org,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [BUG] blk_update_request: NULL integrity complete_fn on loop via dm-crypt integrity:none
-Date: Wed,  2 Dec 2026 09:15:17 +0000
-Message-ID: <20261202091517.367-1-junzheyu1@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        d=1e100.net; s=20260707; t=1796202941; x=1796807741;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:subject:from:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ng+nzXBeH6ldyeUv9eLY2b8On2lAB9JJuhsszp45xQg=;
+        b=lsXpUjo3Egh0u46p5DgWlSPb5yBCoDg0amBILhFEBVuGfNA89+QruffV6u5khtMaHy
+         Am71kKieNHc+xmlYtLBDUNcZr/nRe9qARCp9MxknnDjRLjE99m1lo/yTXhcm2LNdHz0t
+         1O+B5C2kYqx75Tw5SiAlYmqa/gZU7aCd8yUnM9BluE0ywS1nndz2ILTGa77RjFfS+ngr
+         JMhzsUB1ldpDG+brokj1fnKAusQlankR6XZ6mOLoQ1G2a5+rRuAERMJtoibcxUMkvfEr
+         o2UHKNMstiD/Hy2Q/HiYQjN/1kVqpmE2UnDXf7AzzTtaRHs8aa413v8uBcK3m7g46/af
+         Ubkg==
+X-Forwarded-Encrypted: i=1; AL+hErE7co5n7CueKfqZuKN/dDeMs6t8DUbz1+/3zlTNsOL7JPxBFv2VmFCuXCYSpbwJoRI45Shlqf8sy3Xknsk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Mjss72vJnuBbHQtUYiJh0dFk50wolS+8/A3jq4JfumZ2CgFxa
+	mBTDEwdWfERubhqUvoT3gBUTt6jJf9xfjfmC/4wSiVLv7d0qaiytpj6kxqkGG79LafJEbr4qVkx
+	VSYB88vUdTKagCEDBY6wNGJJX1Wmuj9Ns7fPPvhV9olWeOqY/zZWdzNuc6Dwvt1La8CY=
+X-Gm-Gg: AZFdTZemWU7aAbwokzBTKc6TuHoJINVk1xXv7XZs8L7WlvY/HKYsPHecQEKEqyHjHfJ
+	2wRASDImhetu8XcBnwHdr/Av4c1sJBQegspY0WoZEovAhGyRj+0Kpi/xxJkcWZ+AWt7cO1VZkzM
+	4gDEjlnbAcK6hBbwosdCNqptNcprOsGxh8jo/jlGSoFD25Y0o6Iyjx7ZOs7PdOMLdS/tZLAsTZd
+	KEoymnFo8wqVSRBva+sxFJkPTKMbQSMTaMXql/ASfC5AoZ7cBy2drGOG2xxUlQMC3vggkMXadMd
+	QiYHXPyY1q7Y/+MI8gYmSH+P5s/sHuHxGV8I6AmDACsC+ycYvipeJEyhFFd6z729QWOSmRr8HBA
+	yBPnwD/WoG+psfMt46CodKpwzUgVJbUwNc07qh2FMPxRV+FPcFLZ9Pjq0uVSQ3FSRrA4jAOpvtd
+	dLod0=
+X-Received: by 2002:a05:7022:3c07:b0:1b3:a22c:7f37 with SMTP id a92af1059eb24-1b556922d5emr33179989c88.39.1796202940948;
+        Wed, 02 Dec 2026 01:15:40 -0800 (PST)
+X-Received: by 2002:a05:7022:3c07:b0:1b3:a22c:7f37 with SMTP id a92af1059eb24-1b556922d5emr33179954c88.39.1796202940262;
+        Wed, 02 Dec 2026 01:15:40 -0800 (PST)
+Received: from [10.204.100.41] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm144504527c88.14.2026.12.02.01.15.35
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 01:15:39 -0800 (PST)
+Message-ID: <d3e60555-53db-a76f-8b3c-e2e3d585d7dd@oss.qualcomm.com>
+Date: Wed, 2 Dec 2026 14:45:32 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,72 +114,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:102.0) Gecko/20100101
+ Thunderbird/102.8.0
+From: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+Subject: Re: [PATCH v3 2/4] media: iris: Disable the system error work on
+ removal
+To: bod@kernel.org
+Cc: Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hans Verkuil <hverkuil@kernel.org>,
+        Stefan Schmidt <stefan.schmidt@linaro.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Hungyu Lin <dennylin0707@gmail.com>, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>, stable@vger.kernel.org
+References: <20261119-iris-handle-unbind-v3-0-52d467a13907@oss.qualcomm.com>
+ <20261119-iris-handle-unbind-v3-2-52d467a13907@oss.qualcomm.com>
+ <179604311084.1329975.2425990508110024419.b4-reply@b4>
+Content-Language: en-US
+In-Reply-To: <179604311084.1329975.2425990508110024419.b4-reply@b4>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzNiBTYWx0ZWRfX9L5yscdIGPmu
+ GmsKL74W6TRwxmgLbyVN2LFcI3ZwMzeFJgKF2RjmRXMkphI1Kg96ut0E3SnLC/3swduPuXgpFD2
+ 3x4+mNMAhSUe4nDJBDGxl85n2HuHdWQiLjbTV9Af5Q6G2MgjhMoU7gvQ8uGSJKSdAnMztRhk16F
+ mWP9cFKDlnkVEgk2OQ7Ng5USL6b4LIYrXVc+2ij1cVpWodYkvj985LHd5XzShIVPURsLdpQbUrm
+ 4qTmtFid3mqu1ZmAEeuYlQfuTpn9EEaUGTSVRKej4pdc5FAC42cPdZphkXAiyf36X+g6iyCj6jd
+ Z3Hh5Nh+2RA9n9kskH84QB38zUyIzH27LXlBsOOz/khyLJubZlBPqI0mpk+svuGJZDhcRHiiKwE
+ HikEK6DnjyAvruZ7okM6Ib6QDvfWaV7+GeUKg8ecn57JWIH7IH4+DoJ3e5z8h2+f8Djlj94310N
+ j9J+52wD3sAPBvV4zGg==
+X-Authority-Analysis: v=2.4 cv=S/ZMU4sP c=1 sm=1 tr=0 ts=6b0fe1bd cx=c_pps
+ a=SvEPeNj+VMjHSW//kvnxuw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=K7EYZ_02sBeUhtAYeKQA:9 a=QEXdDO2ut3YA:10
+ a=Kq8ClHjjuc5pcCNDwlU0:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzNiBTYWx0ZWRfX0e1/kuwI35tR
+ CC6swHuJX15SgDwGgC7C0OeLyqmfW9RfUU5Pmvd+GNlah2cN/9jqcnxQljnDJc2oOR4pbg8EbB8
+ L0Bi1PD+NOxl2yTSdkyo2F4gXmFAm+0=
+X-Proofpoint-ORIG-GUID: Uu6XTj58wQt90BYhWnGptK8fTdabnDsH
+X-Proofpoint-GUID: Uu6XTj58wQt90BYhWnGptK8fTdabnDsH
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 impostorscore=0 suspectscore=0 lowpriorityscore=0
+ bulkscore=0 spamscore=0 malwarescore=0 phishscore=0 clxscore=1015
+ adultscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612020036
 
-Hello,
 
-I am reporting a NULL-pointer dereference in blk_update_request() on a
-successful REQ_INTEGRITY read. The request flag is set by dm-crypt
-"integrity:<bytes>:none" and the request completes on a loop queue that
-never registered an integrity profile.
+On 11/30/2026 6:21 PM, bod@kernel.org wrote:
+> On 2026-11-19 17:15 +0530, Vishnu Reddy wrote:
+>> iris_remove() calls cancel_delayed_work_sync() to stop the system error
+>> work. This cancels a pending work and waits for a running one. It does
+>> not stop the work from being queued again afterwards.
+>>
+>> A system error interrupt can still arrive after that call. The
+>> interrupt handler queues the work again. The work then runs after the
+>> removal and uses resources that are already freed.
+>>
+>> Use disable_delayed_work_sync() instead. Once it returns no new work
+>> can be queued. The work cannot run again during or after the removal.
+>>
+>> Fixes: 452480931648 ("media: iris: cancel sys error work on driver removal")
+>> Cc: stable@vger.kernel.org
+>> Reviewed-by: Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+>> Signed-off-by: Vishnu Reddy <busanna.reddy@oss.qualcomm.com>
+>> ---
+>>  drivers/media/platform/qcom/iris/iris_probe.c | 2 +-
+>>  1 file changed, 1 insertion(+), 1 deletion(-)
+>>
+>> diff --git a/drivers/media/platform/qcom/iris/iris_probe.c b/drivers/media/platform/qcom/iris/iris_probe.c
+>> index 343e44c6b9c4..6f02bb629867 100644
+>> --- a/drivers/media/platform/qcom/iris/iris_probe.c
+>> +++ b/drivers/media/platform/qcom/iris/iris_probe.c
+>> @@ -251,7 +251,7 @@ static void iris_remove(struct platform_device *pdev)
+>>  	if (!core)
+>>  		return;
+>>
+> Wouldn't it make sense to devm_free_irq() here before disabling the
+> work-queue so the interrupt handler can't run for the rest of this routine
+> ?
 
-Summary
-=======
+Calling devm_free_irq() here can leave the IRQ enabled with no handler. A
+sys error work queued by the handler before the free still runs, and its
+iris_core_init() -> iris_vpu_power_on() calls enable_irq() on the freed
+line.
 
-On 6.6, blk_update_request() does:
-
-  if (blk_integrity_rq(req) && req_op(req) == REQ_OP_READ &&
-      error == BLK_STS_OK)
-          req->q->integrity.profile->complete_fn(req, nr_bytes);
-
-blk_integrity_rq() tests only rq->cmd_flags & REQ_INTEGRITY. The same
-unguarded call is in blk_complete_request().
-
-dm-crypt "integrity:16:none" sets on_disk_tag_size. crypt_integrity_ctr(),
-which requires an underlying DM-DIF-EXT-TAG profile, runs only for AEAD
-or an integrity IV, so "none" loads on a plain loop device. On a read,
-kcryptd_io_read() clones the bio onto that loop device and
-dm_crypt_integrity_io_alloc() calls bio_integrity_alloc(), which sets
-REQ_INTEGRITY. Loop never calls blk_integrity_register(), so
-q->integrity.profile is NULL and the completion faults at offset 0x18.
-
-Affected
-========
-
-Same PoC (loop + dm-crypt integrity:16:none + read), KASAN, 2026-11-30:
-
-- Crashes: 6.6.163, 6.1.193, 5.15.226, 5.10.275
-  (RIP in blk_update_request, KASAN range [0x18-0x1f], profile pointer 0)
-- Does not crash: 7.4-rc5, 6.18.65, 6.12.119
-  (crypt table loads, 32 reads return, no oops)
-- First seen on 6.6.144 (campaign crash 7b701911f170e96193541cff13ccd4729c7fc5b6)
-- v6.11 removed struct blk_integrity_profile
-  (e9f5f44ad372 "block: remove the blk_integrity_profile structure").
-  On 6.12 and later, integrity:N:none also leaves tuple_size at 0, so
-  the read is not tagged REQ_INTEGRITY.
-- Files: block/blk-mq.c, drivers/md/dm-crypt.c
-- Config: CONFIG_BLK_DEV_INTEGRITY=y, CONFIG_DM_CRYPT=y, CONFIG_BLK_DEV_LOOP=y
-- Needs CAP_SYS_ADMIN
-
-Crash excerpt (packaged PoC, Linux 6.6.163 #1, ksoftirqd)
-==========================================================
-
-KASAN: null-ptr-deref in range [0x0000000000000018-0x000000000000001f]
-CPU: 1 PID: 21 Comm: ksoftirqd/1 Not tainted 6.6.163 #1
-RIP: 0010:blk_update_request+0xa5d/0x1190
-Call Trace:
- <TASK>
-  blk_mq_end_request
-  blk_complete_reqs
-  handle_softirqs
-  run_ksoftirqd
- </TASK>
-
-A self-contained reproducer creates a loop device, loads one dm-crypt
-table ("aes-cbc-plain … integrity:16:none") over it, and preads the
-mapped device. I can send the Docker/QEMU package or test a patch.
-
-Thanks,
-Yu Junzhe
-FuzzAnything <fuzzanything@gmail.com>
+> ---
+> bod
+>
+>
