@@ -1,87 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.130.44.152
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796192061;
-	b=KIfQonjRDX39N7zIgtcOzvre7yyg4RzVWpiIXqSE5l1JudaqKgFmpvmPkMF5ibAxBS98
-	 a7kLIQMCc6wux4nQuOO9J1Ra7rGYFwhGLW1clwY3yVSyqu1mgi/46f+Ap42Ucow9rNxn0
-	 2/T2OS905DdzpHSgk0dvt8+CD2J3Xv06BCdAUFVwO+UjUJ1Tid0E0ypeGfnpf6C5FkKC0
-	 Wyg1t/VXn2++0/tM5lW3VxJe5WMG/2pRnRGndq4cfGeYYWuRXHvOUyPGLjoRpmYWNJLPu
-	 jt93/pVW46AMxz5N5sdGi8sQe4QvO/dQkLJEACFW6JjxStbDLAmqJLWUKNuhG9HiOmg==
+	t=1796192064;
+	b=tPUJcxM8CSX458CgsFG1qCTB8hkvyrMnEwu+GzaqGnKmDT7BpGoNQlk1dMPuptqaQ6R/
+	 PQvy0RxR6CfwssA0f1RZyeynZj/kkWZrlfOww48Bo9JGAayG6LMqLFJ8FbYDUjIfnuu+H
+	 /3S+kFHS8JewmQHy/ReXj3koSDVWMBoFUjavmXLpweuhbsKpHrgstevP/TPRiaFmSrYCL
+	 UKNjHLKAMTbFYppYwx6Ek9T5ceL4rLCWUGwrgnZe24kWiuroREwT5GdrBi+Uj/F4krdtZ
+	 idrkmqcVjPkPKXFJKNVzgh0oeHJghK/XywhA7fl2BXlOmjZSstL6aZ0DLRJmQP1lUTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796192061;
-	h=DMARC-Filter:X-MailGates:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type;
-	bh=0sbYoKsvQYgXne4jjRVJpuOtQbm7oekHnuBmHO4Hbqk=;
-	b=VS1xpbvONLKCcK7n7kK7fSF6HVV1fNYh/OleARB6hFSm4Hs9rXJ7bLiI4bm4THp2Nqop
-	 T+Pi2QFyst+mzzO7ynyEb9K79Xh2iKiKqZ0OFoDcqMqCOh3boiSIQBzEzNOXKSm6vuwvV
-	 YqNAEHGyQNWLWZyrWD64gWt2Tb8Xcw4iUB5GDFejxGXQKXZXsvFHu21dzWb6GfkLjaQaF
-	 o3MnU+Bn38QCuCoM0LIrFa/hkZrk3B17IJqG7bSAK/AxQjRZzAMTBLTej8DwN9H53JHom
-	 yCeindBx75qPDIcZ42+VGNcm/2w5KKfeat5LVPpUfAXsmQvkvvYZ+EvxpKhc/agd+WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796192064;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=eGzWpfnkkdX/w0vW8+lOnowuqu1VT+xj/UzKWtNbbcE=;
+	b=aExleaKD0ZGEF+qIoYxYw+QVRDj7UN3xn/d6rEXpcEjCWOkYWPEsxanCSqpCPAOTwKMO
+	 tGBtcWyP0qyz81MAkZ+72Ctk92qSl2hfmwdOrxuOA+r09ACcIW4gI4uxBuQU/c/n65Krr
+	 N4KyzWyH5jgcS0XMbkNBy+3sL+QlvRHAcAFU3P4jmaou0dXdtCLkiowqTj4L1lyKv5oK7
+	 LxZLtBPxGmhKIYMo1pzlxfW+5zawREJfLKqm0bC4TyavECyI14LeZmjSENQfiA4kFAz41
+	 fvJGtjNr/dw+j7uyt687raakzNPjctD6adMTOX/KxIrSp1sA1YsL5nOCOLxilFuD4pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=richtek.com;
-	spf=pass smtp.mailfrom=richtek.com;
-	dkim=pass header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=tefGUllA;
-	arc=none smtp.remote-ip=220.130.44.152
-Received: from mg.richtek.com (mg.richtek.com [220.130.44.152])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pGg6wu+l;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xdo8Q3FQ;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4FF40606A33C;
-	Wed,  2 Dec 2026 06:14:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4FF40606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=richtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=richtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90391606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 06:14:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90391606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=richtek.com header.i=@richtek.com header.a=rsa-sha256 header.s=richtek header.b=tefGUllA
-X-MailGates: (SIP:2,PASS,NONE)(compute_score:DELIVER,40,3)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=richtek.com;
-	s=richtek; t=1796192057;
-	bh=0sbYoKsvQYgXne4jjRVJpuOtQbm7oekHnuBmHO4Hbqk=; l=9511;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=tefGUllAELYEcapEBiu4l4zlPiY9BEPTREPCdUckJ+HxH471qK46WMYavda9vj8CI
-	 I26h385/M10JWvHHLb9K+FmymWRhD++2UVhkCq1UeaRruHRHdkdsbpR7UMPYP29Yky
-	 App32gUbibCbEkz/1mj1adFRZTxTZbPa7C8+djlTSMo3G4PvKqZUsmxqFb30WwbgEt
-	 SRpVGo7FxgVjbRjlLIrChxvzs4alhYaO6Yuf3ffU4bViuGnxC10EY5meUp9AR6P5p8
-	 VFPjApSCnlRstu251hBopMke28GPy7lkALAEcmlfEng+ErOTj6B7ZuzdCtnpQNloKQ
-	 MUMuYTWR4OITg==
-Received: from 192.168.10.47
-	by mg.richtek.com with MailGates ESMTPS Server V6.0(2325296:0:AUTH_RELAY)
-	(envelope-from <cy_huang@richtek.com>)
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256/256); Wed, 02 Dec 2026 14:13:11 +0800 (CST)
-Received: from ex4.rt.l (192.168.10.40) by ex6.rt.l (192.168.10.47) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.53; Wed, 2 Dec
- 2026 14:13:11 +0800
-Received: from ex5.rt.l (192.168.10.46) by ex4.rt.l (192.168.10.40) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.26; Wed, 2 Dec
- 2026 14:13:11 +0800
-Received: from git-send.richtek.com (192.168.10.154) by ex5.rt.l
- (192.168.10.45) with Microsoft SMTP Server id 15.2.2562.53 via Frontend
- Transport; Wed, 2 Dec 2026 14:13:11 +0800
-From: <cy_huang@richtek.com>
-To: Guenter Roeck <linux@roeck-us.net>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>
-CC: Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap
-	<rdunlap@infradead.org>, Alexis Czezar Torreno
-	<alexisczezar.torreno@analog.com>, Sanman Pradhan <psanman@juniper.net>,
-	Ashish Yadav <ashish.yadav@infineon.com>, Matti Vaittinen
-	<mazziesaccount@gmail.com>, Colin Huang <u8813345@gmail.com>, Vincent Jardin
-	<vjardin@free.fr>, =?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Abdurrahman Hussain <abdurrahman@nexthop.ai>, Ziming Zhu
-	<ziming.zhu@silergycorp.com>, Carlos Jones Jr <carlosjr.jones@analog.com>,
-	Wensheng Wang <wenswang@yeah.net>, Charles Hsu <hsu.yungteng@gmail.com>,
-	Brian Chiang <chiang.brian@inventec.com>, ChiYuan Huang
-	<cy_huang@richtek.com>, <oliver_tai@richtek.com>, <lucas_tsai@richtek.com>,
-	<linux-hwmon@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v3 2/2] hwmon: (pmbus/rtq2886b) Add driver for Richtek RTQ2886B
-Date: Wed, 2 Dec 2026 14:13:06 +0800
-Message-ID: <54aeb8c233f43c695394f38327c07dd8af462932.1796191596.git.cy_huang@richtek.com>
-X-Mailer: git-send-email 2.43.5
-In-Reply-To: <cover.1796191594.git.cy_huang@richtek.com>
-References: <cover.1796191594.git.cy_huang@richtek.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pGg6wu+l;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Xdo8Q3FQ
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B22u5FE3583955
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 06:14:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	eGzWpfnkkdX/w0vW8+lOnowuqu1VT+xj/UzKWtNbbcE=; b=pGg6wu+l0Uy1xej+
+	UlQOySGEAbe6PSI2a38E4hENVM9I3PAsjCGkDiqBn9pU4mn5xPMhqtTD+y5S3n82
+	Maboy6ScbH15dKXzpZ/ATEyzsC6iie7e07HEYrlRibxKe+3rLvASwtypcUEOPl7D
+	Ui/rAoXXpspyvg/vzkVVKDtN/M6wEPi4ZPBZJUO/N8GwE2Y73/pzX5EACeCNr66+
+	OJmOpRh+xI8vz3mc2SZHLBJByjBF9mqN+Xg2dPGiQ5WfmIetg10LlgEs3CfWOyvN
+	CI+ul5gXOIigxUYToc+EXDV3lYwtvH3NEckcymy/A0jhNKOXeo7fbdUxnRsVCXPR
+	2/bWRQ==
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja29vjscg-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:14:22 +0000 (GMT)
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-3847a8f4e77so1707034eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 22:14:22 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1796192062; x=1796796862; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eGzWpfnkkdX/w0vW8+lOnowuqu1VT+xj/UzKWtNbbcE=;
+        b=Xdo8Q3FQ7UG8VShEXRjSumxVowJsKI1vzrQJxE0IKEqYl2PxVxForeCPY/gJDDqGp5
+         a750m15PjTzFF9iB8nIyMez0q4kud8a3AT/dcftN+LxDNopIxXOsKuKS3Wa12zR0xWMN
+         9/Mdtg/jrqFcJoZATZBhbZR4W9EcrzFihX/EP2NXV0rPM/pBPiSDg29MTvLEjviua3pT
+         BS73XfEt2bHP9EwsjSu/P1FN+I0h6vg8ZZIE8+7kBLf3Ev+I0eZjL645JbF+qR1viZ5x
+         srNqz4p9aXaoXRCeibda5tZUt5sbWbqXJUtePmgUQ8xWjbSEtkbR2RT9vFw9Mw1JGZfg
+         lbfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796192062; x=1796796862;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eGzWpfnkkdX/w0vW8+lOnowuqu1VT+xj/UzKWtNbbcE=;
+        b=gzrpbjCZ5JYk9Tawx9l8CU4l4ypeDJRQ3pBIY+eMrlPKZde807500RZyUwYDcVEFlv
+         ZtoeAgI2EEIyWy6VnzFV4d8kR2zyczuyTJ384fuNQ7sauyFQGbn1uD7JsU0ahfNCHYqg
+         so2WQmWJ2AYC9hcKRMPYtpGF930zy9SivPWXQ1VgjVsL/hJrUVDQkwreulv+Yexfv+JR
+         afzPXsFeCL5PeSHPnUJ9P3GXCLY8qxX6M1Z3YS3Zn8K1+ic6eLs8X2KRhe2zJweJPbkt
+         JEgeYpXA0Qn/WCixnpV9qNg3AMCHZ+RMHlcRua8UAKc+jKbzy2+xCRWXm0aihULfJRuV
+         OQaQ==
+X-Forwarded-Encrypted: i=1; AL+hErEEAXrpoBGnzeMLVS0EL67pAvYhhcG4HirOuk4ljOzKsWGQ1fHyo38G6yZc/rL716iEoTbQRvaz5BvVVTI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9zTNUf1lKPEzHKbNeDRuKWYSxy+iL4R1U9okmi+oV6chPkRyOf
+	io+iAG8PB9kKZ+LWKsZ7K6UA6kbgn+2HowOSVVy35UjQzxLdOlYQmm0ldKJWVrROb3Wdl3urM5v
+	YVK7p7as59GIqaywyxTbsJZHVfhBsJACyg9Km11EeNMon/N9nghPqIL1d2pBU7Y0ss68=
+X-Gm-Gg: AZFdTZfGTLqRwCuT5vjcVeVGm9+pA//rh7j6+0yacIQ/YjtboizNzDbGVNkCEFDJcoX
+	Bpu5ipcAm2XNSxGj2d/Zbwzo4jL3t3h9x3o3B7qz5QkXDVBlCeYE2JXXfdldKnuuqbIAuOPuEl3
+	YAeFDDTHcjzBhMhcj2LD+2ZQRCPei1hA5f8QJQEJee0vEPXcfgiUkKLj9juA9IkXH9nsS3iFbz3
+	4OwJ/Fqd3iP6M5cSzNE7/gsmFhzouv9T3uRBufaA7S4bIn6dS1Qk3jVVaOoOhYeDcgDoIyHnfLO
+	AQWzcEoB3Kkr3hNlchbKFddMu0oK8hJdASSdOVl4vdJKLgSHjaY6yY+Dq77VFtKIXdR7eSuP2mn
+	8kcwkAaOSkq23KUZWPADFEkPWsM+cQ82i7AN+lt41ToNPYnMoR/641siPLYIOjwUp4sU6hWJg
+X-Received: by 2002:a05:7300:6025:b0:384:cea9:a109 with SMTP id 5a478bee46e88-3856925debfmr60679113eec.0.1796192062045;
+        Tue, 01 Dec 2026 22:14:22 -0800 (PST)
+X-Received: by 2002:a05:7300:6025:b0:384:cea9:a109 with SMTP id 5a478bee46e88-3856925debfmr60679052eec.0.1796192061383;
+        Tue, 01 Dec 2026 22:14:21 -0800 (PST)
+Received: from hu-weiden-sha.qualcomm.com ([114.94.8.21])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38567cafec4sm127308756eec.26.2026.12.01.22.14.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 22:14:21 -0800 (PST)
+From: Wei Deng <wei.deng@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 11:44:04 +0530
+Subject: [PATCH 2/3] power: sequencing: pcie-m2: Add QCC2072 BT PCI device
+ ID
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,303 +115,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-b4-qcc2072-aux-v1-2-9e43386e5417@oss.qualcomm.com>
+References: <20261202-b4-qcc2072-aux-v1-0-9e43386e5417@oss.qualcomm.com>
+In-Reply-To: <20261202-b4-qcc2072-aux-v1-0-9e43386e5417@oss.qualcomm.com>
+To: Bartosz Golaszewski <brgl@kernel.org>,
+        Marcel Holtmann <marcel@holtmann.org>,
+        Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+        Manivannan Sadhasivam <mani@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, linux-bluetooth@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org,
+        linux-pm@vger.kernel.org, quic_chezhou@quicinc.com,
+        cheng.jiang@oss.qualcomm.com, shuai.zhang@oss.qualcomm.com,
+        jinwang.li@oss.qualcomm.com, xiuzhuo.shang@oss.qualcomm.com,
+        mengshi.wu@oss.qualcomm.com,
+        Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>,
+        Rahul Samana <rahul.samana@oss.qualcomm.com>,
+        Yepuri Siddu <yepuri.siddu@oss.qualcomm.com>,
+        Vivek Sahu <vivek.sahu@oss.qualcomm.com>,
+        Wei Deng <wei.deng@oss.qualcomm.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfXx+YvJeWDlqBV
+ v0WgoKlzhWl0W63B58dlNMOF6zyEXshGjVfu4J6JsiB4RMjFWW5+nrTGKJ9XbVSp/TtiVDFWnZY
+ j/sxEEol5gPFYZxDR8DOwOzNC5buCNoMSCJ09SRHBSb/u2juxYwH0e4ANQs/6h0wsbcg8/A8T+6
+ 6j06pEIG23LVmdq7zN9L4vJe2nMICMH59PfLs/7xbZQ5BBdwOSUxfwq+fJI55LDLvv6R66vzQzw
+ bOhdEtq0H+gh5ggPcnnwHfRuabqAJF8u7BALWiL3m+YK3PJMrXav/+Nv895QCmw4Ga6XyinQKKF
+ X7JIb0eFWTHlOgFKLezwgYNrfxNS1HJ/K90G4B674Dqnt/yIyem6S+h77+Owe2rWToOO/9ojNXh
+ rT/EmoWHL9z+CdAl96weZzcMGox4+seLXBI+vwBZLLbiQuCrtgs8hHrsmb+IagVCj35SRmGNlGo
+ JanelN9Em5E8tw6BX9w==
+X-Proofpoint-ORIG-GUID: Nl0VWVVuF9cE26SCZev4BZpkKzVZ5YfZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAyNCBTYWx0ZWRfX+SrHjO77n0fQ
+ X9izxU40LlnwxN/tsX/i9u6KHo8jNe75WFcEkp3I+UQGxOss+v65dYprdJbYdQ/QrLMqFbKQwZK
+ jBAYD04MSowZB8VZTgSdbAHsqpVO+xE=
+X-Proofpoint-GUID: Nl0VWVVuF9cE26SCZev4BZpkKzVZ5YfZ
+X-Authority-Analysis: v=2.4 cv=JvFkP84C c=1 sm=1 tr=0 ts=6b0fb73e cx=c_pps
+ a=wEP8DlPgTf/vqF+yE6f9lg==:117 a=Uz3yg00KUFJ2y2WijEJ4bw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=NI1D9o_0yyRGku4bACMA:9 a=QEXdDO2ut3YA:10
+ a=bBxd6f-gb0O0v-kibOvt:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_01,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 adultscore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 malwarescore=0 phishscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020024
 
-From: ChiYuan Huang <cy_huang@richtek.com>
+From: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
 
-Add a PMBus driver for the Richtek RTQ2886B single-output
-synchronous buck regulator.
+Add the Qualcomm QCC2072 Bluetooth device (PCI ID 0x1112) to the
+pwrseq_m2_pci_ids table so that the M.2 power sequencer creates the
+auxiliary device for its BT interface on enumeration. The driver data is
+the auxiliary device name that the Bluetooth driver matches.
 
-The RTQ2880B and RTQ2882B are register-compatible derivatives of
-the RTQ2886B and are supported by the same driver.
+No devicetree binding or compatible is needed since the Bluetooth
+function is instantiated as an auxiliary device and not as a devicetree
+node.
 
-Signed-off-by: ChiYuan Huang <cy_huang@richtek.com>
+This is why an earlier version of this change, which stored a
+"qcom,qcc2072-bt" compatible as the driver data, was reverted: the
+compatible was an undocumented devicetree ABI. The name used here lives
+only in the kernel and is not a devicetree compatible.
 
+Link: https://lore.kernel.org/all/9cc5af16-d95e-4f10-8b4a-5e29c136079c@kernel.org/
+Signed-off-by: Krishna Chaitanya Chundru <krishna.chundru@oss.qualcomm.com>
+[wei: rework for the auxiliary device based instantiation]
+Signed-off-by: Wei Deng <wei.deng@oss.qualcomm.com>
 ---
-v3
-- Add comment lines to explain VOUT_MAX/VOUT_MIN
-- Check I2C adapter capability for PEC
-- Add comment lines to explian why need PEC
+ drivers/power/sequencing/pwrseq-pcie-m2.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-v2
-- Document the rtq2886 variant
-- Move the default config into probe
-- Remove weak MFR_ID identification
-- Directly pass the rtq2886_info into pmbus_do_probe
-- Add named initializaion for i2c_device_id
----
- Documentation/hwmon/index.rst    |   1 +
- Documentation/hwmon/rtq2886b.rst |  58 +++++++++++++++
- MAINTAINERS                      |   8 +++
- drivers/hwmon/pmbus/Kconfig      |  19 +++++
- drivers/hwmon/pmbus/Makefile     |   1 +
- drivers/hwmon/pmbus/rtq2886b.c   | 118 +++++++++++++++++++++++++++++++
- 6 files changed, 205 insertions(+)
- create mode 100644 Documentation/hwmon/rtq2886b.rst
- create mode 100644 drivers/hwmon/pmbus/rtq2886b.c
+diff --git a/drivers/power/sequencing/pwrseq-pcie-m2.c b/drivers/power/sequencing/pwrseq-pcie-m2.c
+index 3ff21fa33e3e..e11bf5a28b0d 100644
+--- a/drivers/power/sequencing/pwrseq-pcie-m2.c
++++ b/drivers/power/sequencing/pwrseq-pcie-m2.c
+@@ -242,6 +242,8 @@ static const struct pci_device_id pwrseq_m2_pci_ids[] = {
+ 	  .driver_data = (kernel_ulong_t)"wcn7850-bt" },
+ 	{ PCI_DEVICE_SUB(PCI_VENDOR_ID_QCOM, 0x1107, PCI_VENDOR_ID_FOXCONN, 0xe0ee),
+ 	  .driver_data = (kernel_ulong_t)"wcn7850-bt" },
++	{ PCI_DEVICE(PCI_VENDOR_ID_QCOM, 0x1112),
++	  .driver_data = (kernel_ulong_t)"qcc2072-bt" },
+ 	{ } /* Sentinel */
+ };
+ 
 
-diff --git a/Documentation/hwmon/index.rst b/Documentation/hwmon/index.rst
-index 199ca79621e9..ca8f30a48695 100644
---- a/Documentation/hwmon/index.rst
-+++ b/Documentation/hwmon/index.rst
-@@ -240,6 +240,7 @@ Hardware Monitoring Kernel Drivers
-    q54sj108a2
-    qnap-mcu-hwmon
-    raspberrypi-hwmon
-+   rtq2886b
-    sbrmi
-    sbtsi_temp
-    sch5627
-diff --git a/Documentation/hwmon/rtq2886b.rst b/Documentation/hwmon/rtq2886b.rst
-new file mode 100644
-index 000000000000..061199e0ce08
---- /dev/null
-+++ b/Documentation/hwmon/rtq2886b.rst
-@@ -0,0 +1,58 @@
-+.. SPDX-License-Identifier: GPL-2.0-only
-+
-+====================================
-+Kernel driver rtq2886b
-+====================================
-+
-+Supported chips:
-+  * Richtek RTQ2886B
-+  * Richtek RTQ2882B
-+  * Richtek RTQ2880B
-+
-+Only the B variants are supported by this driver. The corresponding
-+RTQ2886A, RTQ2882A, and RTQ2880A devices support analog control only
-+and do not provide a PMBus interface.
-+
-+    Prefix: 'rtq2886b'
-+
-+    Addresses scanned: -
-+
-+Author: ChiYuan Huang <cy_huang@richtek.com>
-+
-+Description
-+-----------
-+
-+The RTQ2886B is a single-output synchronous buck regulator with a PMBus
-+interface. It exposes voltage, current, power, and temperature telemetry through
-+the standard PMBus hwmon interface.
-+
-+The primary difference among the devices in this series is their maximum load
-+current capability. The RTQ2880B, RTQ2882B, and RTQ2886B support maximum load
-+currents of 20 A, 16 A, and 8 A, respectively.
-+
-+Sysfs entries
-+-------------
-+
-+======================= =======================================================
-+curr1_crit		Critical output current limit
-+curr1_crit_alarm	Output current critical alarm
-+curr1_input		Measured output current
-+curr1_label		"iout1"
-+
-+in1_alarm		Input voltage alarm
-+in1_input		Measured input voltage
-+in1_label		"vin"
-+
-+in2_alarm		Output voltage alarm
-+in2_input		Measured output voltage
-+in2_label		"vout1"
-+in2_rated_max           Maximum rated output voltage
-+in2_rated_min           Minimum rated output voltage
-+
-+power1_input		Measured output power
-+power1_label		"pout1"
-+
-+temp1_alarm             Temperature alarm
-+temp1_input		Measured chip temperature
-+======================= =======================================================
-+
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..0bc9ee8c2b9d 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -24074,6 +24074,14 @@ F:	include/linux/rhashtable.h
- F:	lib/rhashtable.c
- F:	lib/test_rhashtable.c
- 
-+RICHTEK RTQ2886B HARDWARE MONITOR DRIVER
-+M:	ChiYuan Huang <cy_huang@richtek.com>
-+L:	linux-hwmon@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/hwmon/pmbus/richtek,rtq2886b.yaml
-+F:	Documentation/hwmon/rtq2886b.rst
-+F:	drivers/hwmon/pmbus/rtq2886b.c
-+
- RICOH R5C592 MEMORYSTICK DRIVER
- M:	Maxim Levitsky <maximlevitsky@gmail.com>
- S:	Maintained
-diff --git a/drivers/hwmon/pmbus/Kconfig b/drivers/hwmon/pmbus/Kconfig
-index fd6641316454..876e389a7ec9 100644
---- a/drivers/hwmon/pmbus/Kconfig
-+++ b/drivers/hwmon/pmbus/Kconfig
-@@ -728,6 +728,25 @@ config SENSORS_Q54SJ108A2
- 	  This driver can also be built as a module. If so, the module will
- 	  be called q54sj108a2.
- 
-+config SENSORS_RTQ2886B
-+	tristate "Richtek RTQ2886B"
-+	help
-+	  If you say yes here, you get hardware monitoring support for the
-+	  Richtek RTQ2886B and compatible PMBus regulators.
-+
-+	  This driver can also be built as a module. If so, the module will
-+	  be called rtq2886b.
-+
-+config SENSORS_RTQ2886B_REGULATOR
-+	bool "Regulator support for Richtek RTQ2886B and compatible devices"
-+	depends on SENSORS_RTQ2886B && REGULATOR
-+	help
-+	  If you say yes here, the driver registers a regulator device for
-+	  the Richtek RTQ2886B through the PMBus regulator framework.
-+
-+	  This allows the regulator output to be controlled through the
-+	  regulator subsystem.
-+
- config SENSORS_STEF48H28
- 	tristate "ST STEF48H28"
- 	help
-diff --git a/drivers/hwmon/pmbus/Makefile b/drivers/hwmon/pmbus/Makefile
-index b67ec382328e..88fbde32f212 100644
---- a/drivers/hwmon/pmbus/Makefile
-+++ b/drivers/hwmon/pmbus/Makefile
-@@ -67,6 +67,7 @@ obj-$(CONFIG_SENSORS_PLI1209BC)	+= pli1209bc.o
- obj-$(CONFIG_SENSORS_PM6764TR)	+= pm6764tr.o
- obj-$(CONFIG_SENSORS_PXE1610)	+= pxe1610.o
- obj-$(CONFIG_SENSORS_Q54SJ108A2)	+= q54sj108a2.o
-+obj-$(CONFIG_SENSORS_RTQ2886B)	+= rtq2886b.o
- obj-$(CONFIG_SENSORS_STEF48H28)	+= stef48h28.o
- obj-$(CONFIG_SENSORS_SQ24860)	+= sq24860.o
- obj-$(CONFIG_SENSORS_STPDDC60)	+= stpddc60.o
-diff --git a/drivers/hwmon/pmbus/rtq2886b.c b/drivers/hwmon/pmbus/rtq2886b.c
-new file mode 100644
-index 000000000000..46e1dcd3da4c
---- /dev/null
-+++ b/drivers/hwmon/pmbus/rtq2886b.c
-@@ -0,0 +1,118 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Hardware monitoring driver for Richtek RTQ2886B
-+ *
-+ * Copyright (C) 2026 Richtek Technology Corp.
-+ */
-+
-+#include <linux/errno.h>
-+#include <linux/i2c.h>
-+#include <linux/kernel.h>
-+#include <linux/module.h>
-+#include "pmbus.h"
-+
-+#define RTQ2886B_PMBUS_VOUT_MIN	0x2B
-+#define RTQ2886B_ONOFF_DEFAULT	0x1E
-+#define RTQ2886B_N_VOLTS	65535
-+#define RTQ2886B_STEP_UV	(1000000 / 1024)
-+
-+#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
-+static const struct regulator_desc rtq2886b_reg_desc[] = {
-+	PMBUS_REGULATOR_STEP_ONE("regulator", RTQ2886B_N_VOLTS, RTQ2886B_STEP_UV, 0),
-+};
-+#endif
-+
-+static int rtq2886b_read_word_data(struct i2c_client *i2c, int page, int phase, int reg)
-+{
-+	switch (reg) {
-+	case PMBUS_MFR_VOUT_MIN:
-+		/*
-+		 * RTQ2886B does not implement PMBUS_MFR_VOUT_MIN.
-+		 * Vendor command 0x2b reports the minimum supported
-+		 * output voltage capability of the device.
-+		 */
-+		return pmbus_read_word_data(i2c, page, phase, RTQ2886B_PMBUS_VOUT_MIN);
-+	case PMBUS_MFR_VOUT_MAX:
-+		/*
-+		 * RTQ2886B does not implement PMBUS_MFR_VOUT_MAX.
-+		 * PMBUS_VOUT_MAX reports the maximum supported
-+		 * output voltage capability of the device.
-+		 */
-+		return pmbus_read_word_data(i2c, page, phase, PMBUS_VOUT_MAX);
-+	default:
-+		return -ENODATA;
-+	}
-+}
-+
-+static struct pmbus_driver_info rtq2886b_info = {
-+	.pages = 1,
-+	.format[PSC_VOLTAGE_IN] = linear,
-+	.format[PSC_VOLTAGE_OUT] = linear,
-+	.format[PSC_CURRENT_OUT] = linear,
-+	.format[PSC_POWER] = linear,
-+	.format[PSC_TEMPERATURE] = linear,
-+	.func[0] = PMBUS_HAVE_VIN | PMBUS_HAVE_VOUT | PMBUS_HAVE_IOUT | PMBUS_HAVE_POUT |
-+		   PMBUS_HAVE_TEMP | PMBUS_HAVE_STATUS_VOUT | PMBUS_HAVE_STATUS_IOUT |
-+		   PMBUS_HAVE_STATUS_INPUT | PMBUS_HAVE_STATUS_TEMP,
-+	.read_word_data = rtq2886b_read_word_data,
-+#if IS_ENABLED(CONFIG_SENSORS_RTQ2886B_REGULATOR)
-+	.num_regulators = ARRAY_SIZE(rtq2886b_reg_desc),
-+	.reg_desc = rtq2886b_reg_desc,
-+#endif
-+	.have_pmbus_revision = true,
-+	.pmbus_revision = PMBUS_REV_14,
-+};
-+
-+static int rtq2886b_probe(struct i2c_client *i2c)
-+{
-+	struct device *dev = &i2c->dev;
-+	int ret;
-+
-+	if (!i2c_check_functionality(i2c->adapter, I2C_FUNC_SMBUS_PEC))
-+		return dev_err_probe(dev, -ENODEV, "SMBus PEC support is required\n");
-+
-+	/*
-+	 * RTQ2886B enables PEC by default after power-up. Enable PEC on the
-+	 * host side before programming PMBUS_ON_OFF_CONFIG, otherwise the
-+	 * write transaction will be rejected by the device.
-+	 */
-+	i2c->flags |= I2C_CLIENT_PEC;
-+
-+	/*
-+	 * The device powers up with PMBUS_ON_OFF_CONFIG configured for
-+	 * hardware control. Configure it for PMBus-controlled operation
-+	 * to allow regulator output enable/disable management.
-+	 */
-+	ret = i2c_smbus_write_byte_data(i2c, PMBUS_ON_OFF_CONFIG, RTQ2886B_ONOFF_DEFAULT);
-+	if (ret)
-+		return dev_err_probe(dev, ret, "Failed to configure device\n");
-+
-+	return pmbus_do_probe(i2c, &rtq2886b_info);
-+}
-+
-+static const struct i2c_device_id rtq2886b_id[] = {
-+	{ .name = "rtq2886b" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(i2c, rtq2886b_id);
-+
-+static const struct of_device_id rtq2886b_of_match[] = {
-+	{ .compatible = "richtek,rtq2886b" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, rtq2886b_of_match);
-+
-+static struct i2c_driver rtq2886b_driver = {
-+	.driver = {
-+		.name = "rtq2886b",
-+		.of_match_table = rtq2886b_of_match,
-+	},
-+	.probe = rtq2886b_probe,
-+	.id_table = rtq2886b_id,
-+};
-+module_i2c_driver(rtq2886b_driver);
-+
-+MODULE_AUTHOR("ChiYuan Huang <cy_huang@richtek.com>");
-+MODULE_DESCRIPTION("PMBus driver for Richtek RTQ2886B");
-+MODULE_LICENSE("GPL");
-+MODULE_IMPORT_NS("PMBUS");
 -- 
-2.43.0
+2.34.1
 
