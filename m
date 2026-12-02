@@ -1,101 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796229451;
-	b=BATfTVmeq2ffJCse8q77uog8Uw+a4GDu4pUtQ/OEny7pBdjpRPjwEKfhL4oZidbYR45O
-	 o2WuiQ/Fh0G4zroX5SFjE94INkzPEcr4yNzVOuReLIpDvD+0rC/3YyhOASQw1eB1Ad4ON
-	 1dDqJ47UYU//X0HMzYlgyHvq9FdNmZTz1hdKwWMI/Jt21kMuAZxD1mW2EjZxon9RN+dF+
-	 q6jQDV9YWNbLLD4UUXtzX6G14JP7IjPgHUA6bbaGhXaakLjjFyT9Y+NGERI9ljnILPuEk
-	 NPi8d6cIRvol2d2SlMI79JVqA9Gkzhyql3bZFpqlc1wYpWnT4brqgtOJpNIuHIeeVnQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229451;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796229450;
+	b=M9Qu5pZmKIjkkpscuvX9xYLISeot0glosrZKbfgwZy3jCUT3hdBsWK2+sgMaY2qCpmEr
+	 4czDmQolJ0D6ORoM9Uwnwn6tra6ZHmDgQlBj8HF3EclUZo/HSnFDx8J6VnPNXkBX33aJ6
+	 XYCZ8lgDVWZcn4gKJGjNlV78rDX3wKtfp0p7Hi2XcgNt27jlT3KlaW/hdTgMo7IgrhJiM
+	 qAXWI8sho7fx81CFjSAnZzuK4RjfAroYMrNCjX4zVcuUftIiyMWF4pojX4G18OeHlpfwb
+	 UpHjRIYSOcmk/8VjSxyWZpPLORknCq81SCikbRmz4vFjt+4kUjTuNC2wcWBH+taEtwA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229450;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=afjLcHZkY2BVxKRm1KbLmPQNZOHlDAe4D6g2JkE+zwM=;
-	b=BUCbjZhjWB3DJ6rqfZwno/rARUvMeIlFEMawHDJsXi301dugUiCY7BVR7bTAqpNaYq2M
-	 xbyC0KIwZccOboN0f9lnEn02F3DSfVChwED/uywQqxmup/cOKZCFY6FiPmXObkErbATEW
-	 SzITRZXEN2AHtgtip0SENWYRM0yeWGYEKYdBx3tpUgZH/UqCFPyP76bEMzdlmanzwuEkO
-	 /yy+oTMhrGves0Vw8VqEkLxoonXhT94kKMmbFvuQWHln6vGNO9wS6pOOB6vi7aPUZIBh7
-	 XCsGZyCkgoRznZEXggG7+oN0eickkeixpOQkhZfycmuwjnXdQQcBUigeVGhY2SZBduw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TeKrJcI3;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.181
-Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K0phsNQL5zcmFB9YR/65goZcJG40tqW7hkyprRwQ40g=;
+	b=pFEA/b1L21O+dcPjN0BTL+lUOPkxRlYE7vrSnVZ62JPHwqvTkE9lvemHgHMqR77YuwTQ
+	 NJaG3MsFaAXfz8rZrYFfpvH8WB5n7lwLhnGEaxlg7IOq5bMq5iS+jURLOzIhwt+fQYML/
+	 fGYz4IA5i1eCOO4bUWPUL+h1MLQwA2kObwxy19loI2W03cZXrpORyfSDFZU5mx4pem2LR
+	 UnO2gHtPNMW8nlnErx/U4b9mQKpkfnraTNAN9+oJJn6zd2lfEP58nNKuU4M/atxZrnRaR
+	 uD7iDgDFTEG4Y5lCeknBxpBWFJFI86Da88o3gu4Ph16hx0Zdyl1lZQ0wjV9oWzD70Zw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HCCChxQA;
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A28E606A329
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:37:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A28E606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 22E6E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:37:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 22E6E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TeKrJcI3
-Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38190551625so24614286eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:37:30 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796229450; cv=none;
-        d=google.com; s=arc-20260327;
-        b=gC58gqpWtCQVvJxnJDC6pO8Axt+Ks4KveHxUQ9CKRGjtCEO2MFX17LvGEWAGUDZMfg
-         zB0VnnYXMdisw4VdznsU2sJr49tD38koXESzI2TDsBErB62BDaz8f5FaTttUEtxEmqqU
-         eQp713qQW+StVC1lX4esbdvUQDOF4JQs8m1n7VJYh49kG2V3vHnhxBjz+vOuQ9k0bo0t
-         MgSpRfuFVumrfiai+ogt5EZk+lUXvQvrNhNf2esRy0P8NpfgTYhuE2c7wgSwuAh/kqHe
-         Qb2F8kVihIbld7dmkt7Odo66DsfxVbQVvlq64mw5giOX0k1YdiRV4iplKmqDcFlB6Hx9
-         +F0w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=afjLcHZkY2BVxKRm1KbLmPQNZOHlDAe4D6g2JkE+zwM=;
-        fh=OpR9s7UKTpwUGXlM5zsGs3E3LBDhR0nNUB1eYdP2SC8=;
-        b=JUUoZmp08TapBMnl4O9tOIT7Njd++xG0ZDHXMG1/ydqY2Ah20OEgPPLuBh6y8O68yI
-         JjTX9GaAY7fQ1pWDJMYRzlnEY5Rl499dtLJKogSepu5NlM/jPVciTtNp+lX7oDugWkrj
-         +ipDUFEfKkmgpZf3tG/YTSvMXh053GIQmrzgGzD1weYj92jIxm/MIEZ7wcmxQUj9mh0P
-         bVG8msUhNGvfyIrIYHFy2CFGFhdCCznrfUpK61QRG3A6X3ncbijiuRiHlsf1eOVHmMS5
-         uIPPAMktyYnAe+R3BlUUopRKWWTM0cLmQODAtId3foM3pmn6EV1rpR7TxcmNal1RLtHM
-         Y3OQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=HCCChxQA
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-9213fddb596so105882046d6.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:37:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796229450; x=1796834250; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=afjLcHZkY2BVxKRm1KbLmPQNZOHlDAe4D6g2JkE+zwM=;
-        b=TeKrJcI3BoGOvoByajEX0GmJf3ewhsVtpNReF557DgaAgx77Wk2ezCENSzaMeb712K
-         Eex0Tl/9ot/bIc4+Tf3rCjb0gTtTdi7Bhuc8ayFcQGo6buf7xfBJGAkkuyXt2QvgLqXo
-         DO13MXSLkS5VnugprTht0N2o521bn/1VAY1ndrE8wOWx1x4il5c4G15AWCp5NV1Czw4d
-         oQ4H3FQ5XUhkdcPFKAuKf2s3/Z1EU142inSOeV+ZeoIzg1mCnLpAh3OzNj3mPnj7FYY6
-         7Mp2laVwtcYY/lCPVtoLF0N5pqp4tgRmdR4UCHFc2KdnfjPR2f9HNxkYdVVKMQRx6Lp6
-         Wuqg==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1796229449; x=1796834249; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=K0phsNQL5zcmFB9YR/65goZcJG40tqW7hkyprRwQ40g=;
+        b=HCCChxQAefcCl64Dr2yPy3aR0YhyW7NAuvcgQKp3Ac+zJ97qWHOTgczMfu1wyaKiLs
+         PEigwVsCpqLROFlVanNan17fVJST05/dUVtEUtxU2NIGS+UYtJur/yp5bK2U2TvI+8Pk
+         6YAeCuTKkt/qsqTtUZjTY9KusV2Ukaz/wHRQ6gH8DjXHL2UOqbq3L7+NxEzUhfKkWY6h
+         PYxv4QjiHCs5Fk2O2cs8GgfQw3hIfnuwyZsVOMLJVzDYmIyMwp8ZLSQLiY6PeeaOvREV
+         nLJMh5lEt7P/vo0RadmAf/mWpi9tHIX8h3785rEa7bHI+oSU8ysjpqsoy1pnXb682uXD
+         n4Rg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796229450; x=1796834250;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=afjLcHZkY2BVxKRm1KbLmPQNZOHlDAe4D6g2JkE+zwM=;
-        b=B2jceZXVu5NWLo3J6Ohjh+/QIf+OMSo2E0iagdRjfC1c/HtkE4htj8hvNYQz+kpFmA
-         XtUQPZdeV63OTuLIZJj0h60pXfXO9FeX31Z6xjQTlv2vrYSEsQjGBjy5why6hBy+R/me
-         pcxlks+AFvXeJDtYoZXiTw6dhY+XBdREKWCxhP+tCxpmI/IeFtau2NSeAv68hezXn8O9
-         aY436z7seA03aYTBOfiqyQ8IrkHkX7tzpz7FpXYAH+DYAmgduBBlTyLx7evNUQO+hypt
-         AgcV4dekkrfHxT6+cBh1EOJtk8snT9zC3taUqEYCU2ZAXWz3uUR6QZ+0N7v1o5xx0WGE
-         QZWw==
-X-Forwarded-Encrypted: i=1; AL+hErFFi2lhsVlUwTy+mk8UtEufehVsMjxqvnr4VxfVZ9NRhrI+m4oFI2r9sWcU1nL/LDz0L8TU5wNfHP9vbQU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/lKbrRvBBo/guiKazsKdyxZdH89QhYkgrVRvHt2gLJwRQd/TxX
-	ipqtHv0Z/qv3OswZpHPK0i9vLp4q8Kda78QOVDPHHez6Wd3EL3z8CkjUS4zf0Ui/1QAAmhYGnn5
-	WSl1gIYTCF2ovEvDwxH9w/paS8GireBIKr60j
-X-Gm-Gg: AZFdTZdKoqOPMAtC5jv32LND4BhOrLK7GNIwAzyj8n3ytNeIkLVvPslmodMPYbJ4ffD
-	fUwlojW4MxJ3oNwCtnSV/wmakMKm9jo0JMBi2AZSTtMjRqwZCKCE5aRQMN1TOJYEtY3OS9sXhcp
-	K/PbA4B2xnUnx55+3f5EdsqDJdQTHDRotizkJjghyB+S3x2Joo02ODE4TNtD6gWdMRIf1+deMS8
-	SIyXqqLqssWiWMQhKTFyhUhLkRc+fkl5L8OaN+DE7m97gIf/Yh4mUG8f5IVLkfbqvslbB95doZ4
-	uaaBJM7faV9cR7PiNH/r2CSpiZLXAteu7TeNLfhTi0YvMSjfcQ3KWTpz7BQh+l4l6yS2by0hgfz
-	nTy+ANJ3gBtm2JWx0MmLldkG0cjsdZeB+YJkBOwBKHiC7ZvNyYDcDazWShT2DFXEtGX1BM5sYtk
-	cPBH+ADKYcguhgxw1SWcg8zergfhV5DA==
-X-Received: by 2002:a05:693c:880e:20b0:386:b54a:7f6e with SMTP id
- 5a478bee46e88-386b54a8032mr31082996eec.6.1796229449911; Wed, 02 Dec 2026
- 08:37:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796229449; x=1796834249;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=K0phsNQL5zcmFB9YR/65goZcJG40tqW7hkyprRwQ40g=;
+        b=fplvtbiBEu1KnUD2odNV7v4YiCqd6HAU51HEEVWr/0cifm3zN/4FFcaVGmxK5c7sCb
+         ne6vXGI+k2B2o2AqfN7iRpSFUxuBksVpASxfO8BCE+e276y9ZjPhXzn0lXtv9/LCemUQ
+         rqEOzsI5/l2jgEYVfCn/DZtqaXgPKSDCvCuyWpfJkv5gIxet2Q2AR/iimkoapXwx80qV
+         ZfXeKNsAXwr7qgsiJXrAGUoEphoKmqQgryzTitBC9nd7xp2fPWGQDWiLpOSZSjIc3pdw
+         5jqnC/KgbqN0iUM5G925Dwz6QvpTDerZfGSPNaDOphJfm8cWD1VfTmimA/Trr4n2HT5S
+         uUQQ==
+X-Forwarded-Encrypted: i=1; AL+hErGyDZyooihqq94oYYDf+ZERYgvJuuJtimwkcvWcWys3+3aEz/6cMHramOQ6g0z0T0ml51TH2DbK3V5wg8w=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Qb/o2PcjMGR3qqu5Dzn2whAmtpBQajrasz/iY38fiKGDurkL/
+	rYtMrU7qdf/YYB0OT0jwuZtjBaSgV9dx0SViENbmjrbclCqEIrq94x29Q/Bj7hTf2T0=
+X-Gm-Gg: AZFdTZeW8eM8Fd1JjQo8oyTyrM5TT/Lapcm+sz41EnXmxzyUnrbEjMAJ01ZFmwDomHV
+	Arem93ewbxZkI1M92LnEHsEVdylLvSSenSV3UnwgLPRmJRZGGozx7XckXApdN0WDVgi8Psi9gQA
+	xmUuKgk0EaUa2qcLV2fQUd4iVtESsGjsCHenUWkvA5kYHAFNxxC3fXCLcVdSfyFuhkAj01gvc0R
+	LyMSoCaGMw406+93GXNrFQO6Sg70d4UJEeSiZRTwt7B/1+eeh3+h6ZcZ774PLzFCErZRkDRvSTb
+	R7xxWTdxeX61N3wwboLiZhf9X3u3MlGBySz+Bri5hRvv4zhYi5kEBKZrsQEB8JU2Gl5nmWPnh6F
+	RZc/BEPjHq4xbztFk1hFup+Qukrf0K6YyOAd7XlWpclpPuvseKX8BLu3Ca8hoKdAXIkKvjTsbeV
+	0pwdvJNz+CWc4YGk1mDjjpTKx5fBwvlpM4Xv/QMkNfJHTA/O7xAfdkBVoDLL3QdmqfGwawfRLnB
+	Qo6/5b6Hrdxb2rq09x1nV1KqsmC3O145vyegq1JGcpdL+WZOOaqVu8dz0iACeDRHq1gDah6udI7
+	PCaIIN9SJXkZSAXTMaoceHva4ImjLjty6J5CDNX9p8s0kAGFgB4UajRmfPcyMIJ+nyEkY8tEKB+
+	O
+X-Received: by 2002:a05:6214:1311:b0:91c:7b1c:2748 with SMTP id 6a1803df08f44-9213498a6cemr814935066d6.2.1796229449064;
+        Wed, 02 Dec 2026 08:37:29 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:9fd:9761:5b78:f32c])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9213479655asm352791266d6.4.2026.12.02.08.37.28
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 02 Dec 2026 08:37:28 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Keith Busch <kbusch@kernel.org>,
+	Christoph Hellwig <hch@lst.de>,
+	Sagi Grimberg <sagi@grimberg.me>
+Cc: Jens Axboe <axboe@kernel.dk>,
+	linux-nvme@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] nvme: requeue keep-alive work when a Keep Alive fails
+Date: Wed,  2 Dec 2026 11:37:28 -0500
+Message-ID: <20261202163728.48705-1-bugs@stellman-greene.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,226 +98,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261115084347.70592-1-clamor95@gmail.com> <20261115084347.70592-3-clamor95@gmail.com>
- <179510281165.63755.6096974058338821986@kernel.org> <CAPVz0n3abYU7BfjcXPb-tZOpw0UbsKS2WTVYqCZhrm_4biH3UA@mail.gmail.com>
- <20261202150348.GE43081@kernel.org>
-In-Reply-To: <20261202150348.GE43081@kernel.org>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Wed, 2 Dec 2026 18:37:17 +0200
-X-Gm-Features: Aa3M54oCIl_BT9dS6-7zX25KCwf_S3LMtWTKpS1Y1teiBQxRDic9aOjHfnWXDQc
-Message-ID: <CAPVz0n1g_=rvEH3ERF9DuT4A5vsXdyDDPuJqSHdp3h8801Tdug@mail.gmail.com>
-Subject: Re: [PATCH v1 2/2] leds: lm3533: Support getting LED sources from DT
-To: Lee Jones <lee@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>, linux-leds@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-=D1=81=D1=80, 2 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 17:03=
- Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> On Thu, 26 Nov 2026, Svyatoslav Ryhel wrote:
-> > =D1=87=D1=82, 26 =D0=BB=D0=B8=D1=81=D1=82. 2026=E2=80=AF=D1=80. =D0=BE =
-13:43 Lee Jones <lee@kernel.org> =D0=BF=D0=B8=D1=88=D0=B5:
-> > >
-> > > On Sun, 15 Nov 2026, Svyatoslav Ryhel wrote:
-> > >
-> > > > Add support for the standard `led-sources` device tree property to
-> > > > configure the mapping between control banks and physical low-voltag=
-e LED
-> > > > (LVLED) outputs.
-> > > >
-> > > > Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> > > > ---
-> > > >  drivers/leds/leds-lm3533.c | 57 ++++++++++++++++++++++++++++++++++=
-++++
-> > > >  1 file changed, 57 insertions(+)
-> > > >
-> > > > diff --git a/drivers/leds/leds-lm3533.c b/drivers/leds/leds-lm3533.=
-c
-> > > > index 7db1105bee5c2..ad8bc3751e3e5 100644
-> > > > --- a/drivers/leds/leds-lm3533.c
-> > > > +++ b/drivers/leds/leds-lm3533.c
-> > > > @@ -26,6 +26,14 @@
-> > > >  #define LM3533_ALS_CHANNEL_LV_MIN    1
-> > > >  #define LM3533_ALS_CHANNEL_LV_MAX    2
-> > > >
-> > > > +#define LM3533_REG_OUTPUT_CONF1                      0x10
-> > > > +#define   OUTPUT_CONF1_SHIFT                 2
-> > > > +#define   OUTPUT_LVLED_MASK                  0x3
-> > > > +#define   OUTPUT_CONF1_PREP(x)                       (((x) << OUTP=
-UT_CONF1_SHIFT) & 0xff)
-> > > > +#define LM3533_REG_OUTPUT_CONF2                      0x11
-> > > > +#define   OUTPUT_CONF2_SHIFT                 6
-> > > > +#define   OUTPUT_CONF2_PREP(x)                       (((x) >> OUTP=
-UT_CONF2_SHIFT) & 0xff)
-> > > > +
-> > > >  #define LM3533_REG_CTRLBANK_BCONF_BASE               0x1b
-> > > >  #define LM3533_REG_PATTERN_ENABLE            0x28
-> > > >  #define LM3533_REG_PATTERN_LOW_TIME_BASE     0x71
-> > > > @@ -54,6 +62,9 @@ struct lm3533_led {
-> > > >       u32 max_current;
-> > > >       u32 pwm;
-> > > >
-> > > > +     int num_leds;
-> > > > +     u32 leds[LM3533_LVCTRLBANK_MAX];
-> > >
-> > > Since LM3533_LVCTRLBANK_MAX is 5 (matching the maximum control bank I=
-D)
-> > > and there are 4 low-voltage LEDs, shouldn't this array size and the
-> > > bounds checks below use LM3533_LVCTRLBANK_COUNT (4) instead?
-> > >
-> >
-> > No, leds are referring to number of LVLED, and there are 5 of those.
->
-> Right, there are 5 LVLED outputs and 4 low-voltage control banks (C, D, E=
-, F =3D=3D
-> IDs 2..5).  Using LM3533_LVCTRLBANK_MAX here is a bit misleading though s=
-ince
-> that constant represents the highest control bank ID (5), not the LVLED o=
-utput
-> count.  Could we define a dedicated LM3533_LVLED_COUNT (or similar) so th=
-e
-> distinction between control banks and physical LVLED outputs is clear?
->
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-Sure
+When a Keep Alive command completes with an error,
+nvme_keep_alive_end_io() logs it and returns without requeueing
+ctrl->ka_work, so no further Keep Alives are sent while the controller
+stays LIVE. With a test-only nvmet change that failed one Keep Alive,
+the target's keep-alive timer expired.
 
-> > > Also, are 'num_leds' and 'leds' used anywhere after probe()?  If they
-> > > are only consumed by lm3533_led_setup(), could they live on the stack
-> > > instead of here?
-> > >
-> >
-> > and in lm3533_led_setup() which means that I have to pass there leds,
-> > num_leds and lm3533_led itself
->
-> Why doesn't the 'led-sources' parsing live inside lm3533_led_setup() (or =
-a small
-> helper called from probe()) where the stack array is directly consumed?  =
-There
-> is no need to keep probe-only configuration data around in 'struct lm3533=
-_led'
-> for the lifetime of the device.
->
+Requeue ka_work on the error path under the same LIVE/CONNECTING check
+the success path uses.
 
-If you are fine with parsing `led-sources` inside lm3533_led_setup(),
-I have no objections
+Found with Quality Playbook
+(https://github.com/andrewstellman/quality-playbook).
 
-> > > >       bool have_als;
-> > > >  };
-> > > >
-> > > > @@ -622,8 +633,36 @@ static const struct attribute_group *lm3533_le=
-d_attribute_groups[] =3D {
-> > > >
-> > > >  static int lm3533_led_setup(struct lm3533_led *led)
-> > > >  {
-> > > > +     u32 output_cfg_shift =3D 0;
-> > > > +     u32 output_cfg_val =3D 0;
-> > > > +     u32 output_cfg_mask =3D 0;
-> > > >       int ret;
-> > > >
-> > > > +     for (int i =3D 0; i < led->num_leds; i++) {
-> > > > +             if (led->leds[i] >=3D LM3533_LVCTRLBANK_MAX)
-> > > > +                     continue;
-> > >
-> > > If an out-of-range source index is provided in DeviceTree, shouldn't =
-we
-> > > fail probe() with -EINVAL rather than silently ignoring it?  Note tha=
-t
-> > > with LM3533_LVCTRLBANK_MAX (5), an index of 4 would pass this check a=
-nd
-> > > corrupt bits 4:5 (HVLED2) of LM3533_REG_OUTPUT_CONF2.
-> > >
-> >
-> > How index 4 will corrupt bits 4:5?
->
-> Ignore the bit 4:5 part - as above, I had 4 LVLEDs in mind rather than 5 =
-(LVLED5
-> sits at bits 3:2 of LM3533_REG_OUTPUT_CONF2, which is fine).
->
-> The main point still stands though: if the DT specifies an invalid source=
- index
-> (>=3D 5), shouldn't we reject it and fail probe() with -EINVAL rather tha=
-n
-> silently skipping it with 'continue'?
->
+Fixes: 038bd4cb6766 ("nvme: add keep-alive support")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
+---
+This changes behavior: after a Keep Alive error in LIVE or CONNECTING,
+Keep Alives now continue instead of stopping.
 
-Ok, I don't mind.
+Tested on mainline 7.4.0-rc5 (19cc08c1a6a6) in arm64 QEMU with KASAN,
+NVMe/TCP loopback to nvmet with keep_alive_tmo=6, using a test-only
+nvmet change that fails one Keep Alive with Internal Error/DNR. Without
+the patch no further Keep Alive was sent before the target's keep-alive
+timer expired; with it the next Keep Alive arrived about 3 seconds later
+and the controller stayed LIVE. No other status, transport or the
+CONNECTING case was tested.
 
-> > > > +
-> > > > +             output_cfg_shift =3D led->leds[i] * 2;
-> > > > +             output_cfg_val |=3D led->id << output_cfg_shift;
-> > > > +             output_cfg_mask |=3D OUTPUT_LVLED_MASK << output_cfg_=
-shift;
-> > > > +     }
-> > > > +
-> > > > +     if (led->num_leds) {
-> > > > +             /* LVLED1, LVLED2 and LVLED3 */
-> > > > +             ret =3D regmap_update_bits(led->regmap, LM3533_REG_OU=
-TPUT_CONF1,
-> > > > +                                      OUTPUT_CONF1_PREP(output_cfg=
-_mask),
-> > > > +                                      OUTPUT_CONF1_PREP(output_cfg=
-_val));
-> > > > +             if (ret)
-> > > > +                     return ret;
-> > > > +
-> > > > +             /* LVLED4 and LVLED5 */
-> > > > +             ret =3D regmap_update_bits(led->regmap, LM3533_REG_OU=
-TPUT_CONF2,
-> > > > +                                      OUTPUT_CONF2_PREP(output_cfg=
-_mask),
-> > > > +                                      OUTPUT_CONF2_PREP(output_cfg=
-_val));
-> > > > +             if (ret)
-> > > > +                     return ret;
-> > > > +     }
-> > > > +
-> > > >       ret =3D lm3533_ctrlbank_set_max_current(&led->cb, led->max_cu=
-rrent);
-> > > >       if (ret)
-> > > >               return ret;
-> > > > @@ -690,6 +729,24 @@ static int lm3533_led_probe(struct platform_de=
-vice *pdev)
-> > > >
-> > > >       device_property_read_u32(dev, "ti,pwm-config-mask", &led->pwm=
-);
-> > > >
-> > > > +     /*
-> > > > +      * If led-sources property is not set then either this Contro=
-l Bank uses
-> > > > +      * its default LVLED or is not linked to any LVLED at all.
-> > > > +      */
-> > > > +     led->num_leds =3D device_property_count_u32(dev, "led-sources=
-");
-> > > > +     if (led->num_leds > LM3533_LVCTRLBANK_MAX)
-> > > > +             return dev_err_probe(dev, -EINVAL, "Number of LED sou=
-rces exceeds max %d: %d\n",
-> > > > +                                  LM3533_LVCTRLBANK_MAX, led->num_=
-leds);
-> > > > +
-> > > > +     if (led->num_leds < 0)
-> > > > +             led->num_leds =3D 0;
-> > > > +
-> > > > +     if (led->num_leds > 0) {
-> > > > +             ret =3D device_property_read_u32_array(dev, "led-sour=
-ces", led->leds, led->num_leds);
-> > > > +             if (ret)
-> > > > +                     return dev_err_probe(dev, ret, "Failed to get=
- led-sources\n");
-> > > > +     }
-> > > > +
-> > > >       ret =3D lm3533_led_setup(led);
-> > > >       if (ret)
-> > > >               return ret;
-> > > > --
-> > > > 2.53.0
-> > > >
-> > > >
-> > >
-> > > --
-> > > Lee Jones
-> >
->
-> --
-> Lee Jones
+I found this issue running Quality Playbook with Claude Opus 5.5. The
+fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex) and Claude Sonnet 5.5; both were reviewed by me. A
+reproducer is available on request.
+
+ drivers/nvme/host/core.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
+index f43582e5f6c4..ca04ff0f437d 100644
+--- a/drivers/nvme/host/core.c
++++ b/drivers/nvme/host/core.c
+@@ -1387,6 +1387,8 @@ static enum rq_end_io_ret nvme_keep_alive_end_io(struct request *rq,
+ 		dev_err(ctrl->device,
+ 			"failed nvme_keep_alive_end_io error=%d\n",
+ 				status);
++		if (state == NVME_CTRL_LIVE || state == NVME_CTRL_CONNECTING)
++			queue_delayed_work(nvme_wq, &ctrl->ka_work, delay);
+ 		return RQ_END_IO_NONE;
+ 	}
+ 
+-- 
+2.53.0
+
