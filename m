@@ -1,61 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796232854;
-	b=t4s9jHI+O8441/ISE4LuItpnjGRoITNoLfOVA1P9I5k2aRZVwjyDJJWpVs+Tpuq8u33p
-	 EzIlNmMDhYYYoQkP2f8m62Ix4Hkpm2UUYmD9QDS93600/fgrBNePFSh8BmPvZFG3N3VKu
-	 I3l1jNSS09n7npdJfAEELdgMp31ALiDXclH5IJ6XRDlNwx2xgsnLnHWxxPIErxH0C7d5t
-	 /m46D8IwcDdGSPfUJOwy+YhnYDEl7w5eArob0KFO0OqoGcVrx8TPL1CPk6/JhSILHT5LM
-	 OiipkgvVi+MwAH96kKxq2YQ5Fnu2g1hAHDgqmgQ9D1uJDDUdD8KJQe7PV/BswOgC6CQ==
+	t=1796232863;
+	b=PqdXzNJyXARFmArY6jJWZiObU59QIuUVKku2yYWROeiwAJRWUZ1brlNxrs+YfgF1rK5F
+	 r5y+6i6XmTGohgON1/B7Y6+42/qo1z6rx5fLziy+JvQmm8gFwc/Qy5V+HIYgliJFZ9ybS
+	 XFRAeOvZu+PJLcl9HdiCcAe4zhq1M4ITHnypCTxfM0bvloM24HMFgqWCRZMQts2I29qzo
+	 MEoFUvtsfAqXXD/TNDng0YsmrF1DJWuR1F/fgenF2GWh5IqeDi5P4nLNr1f/vHQf13H9+
+	 CwioJccozGyfm4CoF2uOR+2+lr5xbLM3ZCxF/NwyNcx1Y99Yzx8Mzyi/IYX04MaXuPA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796232854;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796232863;
 	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
 	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
 	 X-CMS-RootMailID:References;
-	bh=gb8waN6KZIZtSUHbAJWJQX6i34DWM6BtDTuoxTEb68A=;
-	b=VCClToy4/F2F++qjGL2ZJxyX6mMZGddNe+kvFcANYJ+h43y2+BNppc2cGRX9n/4nl5TP
-	 aoWNyzIO5O0K34lr8jN8pItQKFj77gaIDOlNyuB+zw5bIBMsmQ3HFfxxCTsq948K2taZH
-	 xSWLEgo/PKZ8wYk9qzoWndCrcUu0zKNQixA5WVStnKkxpyNpXyEAtXH71DdwKuOxryVM2
-	 N/vo9/i1H/WTzjR1PZHk/S4CUOjzC2IalHOHHHJTvTOWIOICDRJzlKct3ruDqbCyYllyM
-	 6WQfpAKkWcjoozk58/ZGTOOevwtlXm43I6e60eZJ+YL5IBIXnnuuooV1vkfGS4tn3FA==
+	bh=r+t1JmAI2hcrigdKLJyHxywE6evcwjjdrSs6Dj5/SO8=;
+	b=j/15qfF4UjSJaeAs2eLf+BEYyeY1jxyfvpiWGgxDhuoy4SrC9MGZNlOs/QUpe+m/UrtY
+	 kWbD+AK6NZJ0CaERbdBCL46uTM9hzyAewvIH76tBIPA9E15NwBF0eXODPl/Ewk6MFabEZ
+	 cLLExPw8bvxR44sO9/NW8Yrgj3j+CN+OzRg4ztvBVymhlpYtgg4fRW1A5YQogKkLMUbmu
+	 4XY1ScQ78RwZ3O7yc2mu/+IWjDoGo5rZhR0IRlLmfXDlx6HFaqx24YT/spop1JG4sGDH+
+	 cxbZ07+EpWsW4IvIDgbj/NuUpYiWwCgnl7mcdlGbeEB59bRYBi/z8T4f40G9mxpJeuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samsung.com;
 	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=VJz+pWje;
-	arc=none smtp.remote-ip=210.118.77.11
-Received: from mailout1.w1.samsung.com (mailout1.w1.samsung.com [210.118.77.11])
+	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=dH5Suagb;
+	arc=none smtp.remote-ip=210.118.77.12
+Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A58560A5BEA;
-	Wed,  2 Dec 2026 17:34:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A58560A5BEA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45ADC606A6B5;
+	Wed,  2 Dec 2026 17:34:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45ADC606A6B5
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=VJz+pWje
+	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=dH5Suagb
 Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout1.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173412euoutp017d341d6aec528f495490a7cae5832309~tgENGLjoh1896318963euoutp01x;
-	Wed,  2 Dec 2026 17:34:12 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout1.w1.samsung.com 20261202173412euoutp017d341d6aec528f495490a7cae5832309~tgENGLjoh1896318963euoutp01x
+	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202173420euoutp025239a35ab2632c00d64c786419fda5a5~tgEUadK9Q0309303093euoutp02Y;
+	Wed,  2 Dec 2026 17:34:20 +0000 (GMT)
+DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202173420euoutp025239a35ab2632c00d64c786419fda5a5~tgEUadK9Q0309303093euoutp02Y
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796232852;
-	bh=gb8waN6KZIZtSUHbAJWJQX6i34DWM6BtDTuoxTEb68A=;
+	s=mail20170921; t=1796232860;
+	bh=r+t1JmAI2hcrigdKLJyHxywE6evcwjjdrSs6Dj5/SO8=;
 	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=VJz+pWjeFavtFkQ0K/DfA6yvEgmy75Ue4yqnkhOr/PZbp5/hHGWhO+KuDUkrr4n/9
-	 rpTkhe3l5XiMymhPgkM7YDzfvJjovS6M0JmLyZLnBvCJM6LEgf+fQU9Lse6658Sg9o
-	 wB0/n3mCOORiHbTVP51sij+hqbnNHVHWq19PulfE=
+	b=dH5SuagbfLZWc+dFrvs4sFqoCbnkIVj9tLpX6+B2pL++W45rDahnpv5ZY2aAC0mcz
+	 Z0STyWgTTU+KjesigjATWFvXLOXWePuqHZzPYCtYjxQ5jnIvEkRvMLh6CjjqAbFL2R
+	 yrPKQ7pbG5LWDdlGj+Bpa7hvYQA7TUQWud94jl7k=
 Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173411eucas1p14d1249acc61409955248334d8cb8e96a~tgEMQILqR2219122191eucas1p1F;
-	Wed,  2 Dec 2026 17:34:11 +0000 (GMT)
+	eucas1p2.samsung.com (KnoxPortal) with ESMTPA id
+	20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49~tgEUIg9DZ2481824818eucas1p2M;
+	Wed,  2 Dec 2026 17:34:20 +0000 (GMT)
 Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
 	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202173409eusmtip2dcee51d396e6a852d66f54c7c43ac40d~tgEKW2nYa1616116161eusmtip2M;
-	Wed,  2 Dec 2026 17:34:09 +0000 (GMT)
+	20261202173418eusmtip2a63672f237ede2bf519b4a7309abf380~tgESM69pE1324313243eusmtip25;
+	Wed,  2 Dec 2026 17:34:18 +0000 (GMT)
 From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 18:32:57 +0100
-Subject: [PATCH v3 13/18] zram: lz4hc: compress levels above 9 as level 9
+Date: Wed, 02 Dec 2026 18:33:01 +0100
+Subject: [PATCH v3 17/18] lib/lz4: take lz4 PR #2217's
+ LZ4HC_PATTERN_ANALYSIS build macro
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +67,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-lz4-vendor-upstream-v3-13-a53bffa82fbb@samsung.com>
+Message-Id: <20261202-lz4-vendor-upstream-v3-17-a53bffa82fbb@samsung.com>
 In-Reply-To: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
 To: Michal Wilczynski <m.wilczynski@samsung.com>,  Nathan Chancellor
 	<nathan@kernel.org>,  Nick Desaulniers <ndesaulniers@google.com>,  Bill
@@ -97,82 +98,98 @@ Cc: linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
 	linux-mm@kvack.org, linux-doc@vger.kernel.org,  Jonathan Corbet
 	<corbet@lwn.net>, "S. Biplab Raut" <Biplab.Raut@amd.com>
 X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2966;
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3290;
 	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=s8bwB/x38oo6SA94u34c/w9TI6K5lqp+bBT+bfCf7qw=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJU1Ox9/O/3HoocNC5/a1yYfimq26Yt4nFzqPTf2w
-	Wvjo9t7O0pZGMQ4GGTFFFnObow2kvzH8LT8+ONfMHNYmUCGMHBxCsBEbp1m+M26ZYrvx/DQgB8T
-	7PeFfy1zPf1RzbN+8SalzFCTW46y3Q4M/6ym9B1zaRWQbbVcunjnx5+tEYtjPdVSV+0WvFTPaHR
-	rPj8A
+	bh=YJFeQyF6EfueuXhf+jM5rJ/v1IoMHa7g+JkdZjXYkbQ=;
+	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLhJUtV96+IKbAlK/E7sIBV0Huwz/yjSzOmKjvCbv81
+	LChYuqrjlIWBjEOBlkxRZazG6ONJP8xPC0//vgXzBxWJpAhDFycAjCRq5oM/4O1krZGftn++Caj
+	pMD2qVHTOWMfHW7d+Yw1uWZaZ6XndxGG//7rN/p0KFY/qF7BoV5evKpxfd/21Vd37zbq2pqje3y
+	6KAsA
 X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
 	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+X-CMS-MailID: 20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49
 X-Msg-Generator: CA
 Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+X-RootMTR: 20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49
 X-EPHeader: CA
-X-CMS-RootMailID: 20261202173411eucas1p14d1249acc61409955248334d8cb8e96a
+X-CMS-RootMailID: 20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49
 References: <20261202-lz4-vendor-upstream-v3-0-a53bffa82fbb@samsung.com>
-	<CGME20261202173411eucas1p14d1249acc61409955248334d8cb8e96a@eucas1p1.samsung.com>
+	<CGME20261202173420eucas1p2f0e4d9314ca748978e7c12fdd96a4b49@eucas1p2.samsung.com>
 
-With the vendored LZ4, lz4hc levels 10 and up select upstream's optimal
-parser, as they do in userspace. It suits data compressed once and read
-many times; on zram's page-sized input it costs far more than it gains.
-Writing 4K pages under KVM, against the fork's same levels:
+Pattern analysis lets lz4hc levels 9 and up jump over long runs of a
+single byte instead of following the hash chain through them. It only
+runs at those levels, but its code sits in the match search every
+level runs.
 
-                  binary             kernel source
-  level 10   -74% speed, +0.06%   -51% speed, -0.21% size
-  level 12   -78% speed, -0.07%   -51% speed, -0.26% size
+Take the lz4hc.c change of upstream pull request #2217, "lz4hc: add
+LZ4HC_PATTERN_ANALYSIS build macro", which lets a build leave it out.
+The macro defaults to 1, which builds the same code as before, so this
+patch on its own changes nothing.
 
-The fork's levels 10-16 only searched deeper than level 9, and on 4K
-pages compressed within 0.05% of it. Compress them as level 9 again,
-and log it, so that existing settings do not drop to a quarter or half
-of their speed. This applies to recompression algorithms too: their
-pages are the same 4K. f2fs, which compresses clusters of 16K and more,
-keeps upstream's levels. Document it in zram.rst.
+The pull request is not merged yet. If upstream changes it, this patch
+follows; once a release has it, the next re-sync replaces this patch.
 
+Link: https://github.com/lz4/lz4/pull/2217
 Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
 ---
- Documentation/admin-guide/blockdev/zram.rst |  4 ++++
- drivers/block/zram/backend_lz4hc.c          | 10 ++++++++++
- 2 files changed, 14 insertions(+)
+ lib/lz4/lz4_deps.h       |  8 ++++----
+ lib/lz4/upstream/lz4hc.c | 17 ++++++++++++++++-
+ 2 files changed, 20 insertions(+), 5 deletions(-)
 
-diff --git a/Documentation/admin-guide/blockdev/zram.rst b/Documentation/admin-guide/blockdev/zram.rst
-index db256c53b1274d0bd429caedd307fd4a24f034b7..43f13ce803881bfd3f7bd997afe4d5e5d2877206 100644
---- a/Documentation/admin-guide/blockdev/zram.rst
-+++ b/Documentation/admin-guide/blockdev/zram.rst
-@@ -151,6 +151,10 @@ better the compression ratio, it even can take negatives values for some
- algorithms), for other algorithms `level` is acceleration level (the higher
- the value the lower the compression ratio).
+diff --git a/lib/lz4/lz4_deps.h b/lib/lz4/lz4_deps.h
+index 65ed729be6158fba6a6974f35cb185e7a0a7adf9..2c6f5ecdccc6566e4433962149988e2b91fa9e48 100644
+--- a/lib/lz4/lz4_deps.h
++++ b/lib/lz4/lz4_deps.h
+@@ -5,10 +5,10 @@
+  *
+  * Build environment for the vendored upstream LZ4 sources.
+  *
+- * upstream/ is LZ4 v1.11.1, plus the lz4hc change of upstream pull
+- * request #2216, not yet merged.  Replace it with a later release rather
+- * than patch it further.  The three entry point files include this
+- * header first.
++ * upstream/ is LZ4 v1.11.1, plus two lz4hc changes from upstream pull
++ * requests #2216 and #2217, not yet merged.  Replace it with a later
++ * release rather than patch it further.  The three entry point files
++ * include this header first.
+  */
  
-+lz4hc compresses levels above 9 as level 9, and logs it: its higher levels
-+select LZ4's optimal parser, which on page-sized input is several times
-+slower for well under 1% smaller output.
+ #ifndef __LZ4_DEPS_H__
+diff --git a/lib/lz4/upstream/lz4hc.c b/lib/lz4/upstream/lz4hc.c
+index 9f8985a7b166917c629b1e5673e9a409d6fb71ac..e8557ead3eeec92ccbb66d47b7306db7891b7abd 100644
+--- a/lib/lz4/upstream/lz4hc.c
++++ b/lib/lz4/upstream/lz4hc.c
+@@ -54,6 +54,21 @@
+ #  endif
+ #endif
+ 
++/*! LZ4HC_PATTERN_ANALYSIS :
++ *  Select whether levels 9+ look for runs of a repeated byte, to jump over
++ *  them instead of following the chain through them (1:default).
++ *  It speeds up inputs with long runs a lot. Its code sits in the match
++ *  search of levels 3 and up though : at 0, it isn't compiled, the lower
++ *  levels compress up to 8% faster and levels 9-10 6-29% faster on
++ *  binaries and text (gcc 15 and clang 21, x86-64), while inputs with long
++ *  runs compress up to 22 times slower at levels 9-12 and up to 7% larger,
++ *  and level 12 compresses text up to 18% slower.
++ *  Levels 1-8 produce the same output either way.
++**/
++#ifndef LZ4HC_PATTERN_ANALYSIS
++#  define LZ4HC_PATTERN_ANALYSIS 1
++#endif
 +
- Parameters are handed over to the compression algorithm when the device is
- initialised, hence invalid parameters (or parameters that the selected
- algorithm does not support) are reported by the `disksize` write, and not
-diff --git a/drivers/block/zram/backend_lz4hc.c b/drivers/block/zram/backend_lz4hc.c
-index 0d86bc4091c1fa167168d14f61fec253165d009c..6809fbe9b654cd51b7f8da031be1cb070ead47fc 100644
---- a/drivers/block/zram/backend_lz4hc.c
-+++ b/drivers/block/zram/backend_lz4hc.c
-@@ -36,6 +36,16 @@ static int lz4hc_setup_params(struct zcomp_params *params)
- 		 */
- 		pr_err("invalid compression level %d\n", params->level);
- 		return -EINVAL;
-+	} else if (params->level >= LZ4HC_OPT_MIN_CLEVEL) {
-+		/*
-+		 * These levels select LZ4's optimal parser, which on a page
-+		 * compresses 2-5 times slower than level 9 for well under
-+		 * 1% smaller output.  It suits data compressed once and
-+		 * read many times, not swap.
-+		 */
-+		pr_info("level %d compresses as level %d\n", params->level,
-+			LZ4HC_OPT_MIN_CLEVEL - 1);
-+		params->level = LZ4HC_OPT_MIN_CLEVEL - 1;
- 	}
  
- 	if (!params->dict || !params->dict_sz)
+ /*===    Dependency    ===*/
+ #define LZ4_HC_STATIC_LINKING_ONLY
+@@ -1146,7 +1161,7 @@ LZ4HC_InsertAndGetWiderMatch (
+         }   }
+ 
+         {   U32 const distNextMatch = DELTANEXTU16(chainTable, matchIndex);
+-            if (patternAnalysis && distNextMatch==1 && matchChainPos==0) {
++            if (LZ4HC_PATTERN_ANALYSIS && patternAnalysis && distNextMatch==1 && matchChainPos==0) {
+                 U32 const matchCandidateIdx = matchIndex-1;
+                 size_t forwardPatternLength, backLength;
+                 /* may be a repeated pattern */
 
 -- 
 2.34.1
