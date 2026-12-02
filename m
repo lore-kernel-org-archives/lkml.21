@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796254413;
-	b=qDFpP89tCnEgSJ5ghZRds0d6B2CCVhXchtokrXwqIKVPJDIK6BYvKzW3VUMf0tHZxHry
-	 ZbmxsiF5oFuEAp4XX76hMRpBOJlsCorZVQzOnvHCMCQZS+EojZD5QJ4BUWrfPe8CInqwv
-	 tqN4u8yCDsGg9n3wQdpOVj72dlnl1QHp8SlLC+9JfpA1P/ocodLQ0mzpKhL1Fi+rApBtS
-	 mNwD3uLk3RhR1CwNiXFrjVA4rQi4hagUbSzMsB+9DZoIHqhfEJtdbIXrssNuEaKL+tfTv
-	 WXKaw6jzLbR9b/JlCQ8lQPt9jsQCBqDXVEbG6k4bHB/WoJ5DHBFJE6lBtDSuWkCngqA==
+	t=1796254419;
+	b=tGTsUPRknSZIrIofMyigV/YP3HgzsiCJ3fED+luttAnEPQbNXqTZtg14qQRT4ZpNywPw
+	 mxiNP5AhciF525lJpOP2ra1OeYcQMJUz0GRe+yDbAOGPcu9dzZkU9YFKJ9TPszgonEqrx
+	 70zg4rjL9lGfGOZg3rMW1LSqtPY6vWMsxZYNuQEvjoXjQdtlKXlw0+BfgIO+9HE/XKQhs
+	 3eOuaaKBKoTHcQ3uWaP1fSZ/VPeL9PzcGkEeOA3EQOGzgassVEK9KCvOtwmFKgYDJul8x
+	 /5Djv8R7+S37M2Q7fAvZXXdpzEyfAmvgDA3qZC4doyjatsoRTmHmSUsd/RtIXs8+JRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796254413;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796254419;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=NkW3r5IueYFJSRvesEd5xpPdtpA7T5qTuyho9KH0tYk=;
-	b=zgJ624d9WGGOZUkDo+MQjaGO1AnbAatKPl+O0hIeKkTjbfyB0NvxUmpUjd4W41CuEbzo
-	 VzixeC55jPbLUEChizjeDXUlNHxOMXzpqyCfIZuwHdA/D+aqk+bbCQ2IlY2NgPi++zd3o
-	 4chMHjEJVpE6CXZ4rrDjPVBkY39XkbdZTVoeHn+BnuLKITyrJrByCFSvgyYykRAbTT8g2
-	 uJ/dxdFZIPe1zlqXF5yKU2U6CN+O7Ze8R202JLvTPvSNZUCRHWkM/kB7piwwx11aVEBn7
-	 4Ial2xPA73mrHsXhv95HHVoHSOHrUYVIFgInA2mRrWRgR+Y7NPQVuAivz1WE/PvW01A==
+	bh=3xY1Q7Cs24dgW0B+//wsmC3VF1FcdScx9TueLo2oDaE=;
+	b=QQ9AlQaR93sn9cpO43LPrBld5kiRg3BlDW1LyfiFy+bPtf0k2X8rIcNtOs7JKG+Bt2YP
+	 mntxpX2ZkBNgjhg4TBBpoYojuAM8fC/fuUDTVyUhynWzMZYXbWS11booU3STZfYgl5nso
+	 RvNm1fekycLAFnO6aqj/YIzBQe9eKMMT/fDsqjzvdDnS4TvKUPM71VLe/WUxeWkgijGie
+	 dmhc4q1a+afnUJGGbtuPmRU/1IkVaU6mlOkUKBmbr/SA/DoCA1OxQKmhpOL8iQoP4Av2a
+	 E12KrF9eqtHQG4CHigCZZjyhdZqaa0K+ENzg4crpj4ecYV42LftVaI/swhFZVC01vJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c9UoSpyj;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V9+2vqMg;
 	arc=none smtp.remote-ip=192.198.163.17
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46618606A6B6
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:33:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46618606A6B6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DEBD606A683
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:33:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DEBD606A683
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=c9UoSpyj
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V9+2vqMg
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796254414; x=1827790414;
+  t=1796254419; x=1827790419;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=NkW3r5IueYFJSRvesEd5xpPdtpA7T5qTuyho9KH0tYk=;
-  b=c9UoSpyjN7Bu4k5lsxKeS6Py8ywPS8bTydOlbkv86DGLsQy2MJgEC75z
-   b8WeDnJ5llIlfiCGSRDGt8NvVHmYqwON68qMxCRgcgBNjC215L4IJDfop
-   YklPkJl/0rOHzGMvDyFO919eIoHmNIDMaXU2klb423Q3drhZ95KRZC3Yl
-   +VHwFd8zkQY6Y3jYamL8yu5as4o+/LQcfGd2ByOQIy05bZJmAp6KeMG/s
-   IPvMqNrD0cNg4kpwesVeL8hp13LMLUAZ/IB/SoXDpjAOj7sOASrwIu5QG
-   u3cFOpPK2khrHZYFJJNbX/pCFvzRZDWT3iP7gubug5xzE20VVqVJ91omj
+  bh=3xY1Q7Cs24dgW0B+//wsmC3VF1FcdScx9TueLo2oDaE=;
+  b=V9+2vqMgilC6+hYKnYpknqiZkdJyhVSX4lo0Ac0GAPMbagxtbuORN+sj
+   P4zYB2433ECUr/Wl5lS0XbW4dTLySkttAJ2zSe6Ym7815Ke9jvxI9BpMW
+   GN79zA5pd+ZG/8KCkmfWbYILsxU2F7vKpR4p7IyUHxE2rczT0OWZqq3KM
+   dXUsqClMUHVHHUnoE6cejQ6Frsg7OgEdMQR96RObRymz47Vn38kIK6Z9u
+   fX/anh/qxGYNG1hKcZL/c9LxiCx6fNgZVY9UA641rnGaIMTEyxKrLxUB0
+   J0trZHb+KQa4LgSnUReTfdPsz64asjloHjR82Z9qbcXRitP2gZPhnBwAl
    A==;
-X-CSE-ConnectionGUID: W4gTF1HMRQ6lg7Pn9g8LGQ==
-X-CSE-MsgGUID: sm9Teje5QsG2JIYhilTzAw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203168"
+X-CSE-ConnectionGUID: ZQcMq2xJQDq1+xsnzB2vHQ==
+X-CSE-MsgGUID: lRvf+EIeRIWNzmV6lQc/tQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5203260"
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5203168"
+   d="scan'208";a="5203260"
 Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:30 -0800
-X-CSE-ConnectionGUID: NrtwtrE3R4yTN52UsRva+g==
-X-CSE-MsgGUID: otpXQo8GSNWzKwMKE5otOQ==
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:31 -0800
+X-CSE-ConnectionGUID: uEwY+K+gRTCoN+kAKKJyUw==
+X-CSE-MsgGUID: rvvdJ3CWRSm1TG7OvI17QA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13484062"
+   d="scan'208";a="13484096"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 15:33:29 -0800
 From: Matthew Brost <matthew.brost@intel.com>
@@ -75,10 +75,11 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	David Airlie <airlied@gmail.com>,
 	Simona Vetter <simona@ffwll.ch>,
 	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>
-Subject: [PATCH v5 14/36] drm/xe: Track BOs backed at a sub-optimal page order
-Date: Wed,  2 Dec 2026 15:33:01 -0800
-Message-Id: <20261202233323.3743190-15-matthew.brost@intel.com>
+	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
+	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
+Subject: [PATCH v5 25/36] drm/xe: Add IOVA-based xe_res_cursor variant
+Date: Wed,  2 Dec 2026 15:33:12 -0800
+Message-Id: <20261202233323.3743190-26-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261202233323.3743190-1-matthew.brost@intel.com>
 References: <20261202233323.3743190-1-matthew.brost@intel.com>
@@ -94,45 +95,20 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add per-device tracking of BOs whose backing TT pages were allocated
-below the pool's beneficial order, as reported by the
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED tt page flag (read via
-ttm_tt_is_beneficial_order_failed()). These BOs are future candidates for
-a defragmentation pass that reallocates their pages at the beneficial
-order.
+Introduce xe_res_first_iova() to walk a buffer that was DMA mapped using
+the IOVA-based DMA API (dma_iova_try_alloc() and friends). Such a mapping
+is described by a struct dma_iova_state and is a single contiguous IOVA
+range, so the cursor walks it as one segment.
 
-Add a mem.defrag sub-struct (lock, list) to struct
-xe_device and a defrag_link to struct xe_bo, initialised at BO create
-and device init. Membership is updated from xe_bo_move() via
-xe_bo_defrag_update(): a BO is added when it is a populated, needed,
-non-pinned ttm_bo_type_device object flagged
-TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED, and removed otherwise. BOs are also
-removed on pin, on purge, moved to dontneed, and at destroy.
+Add an is_iova flag to struct xe_res_cursor to distinguish this case.
+When set, xe_res_dma() returns the IOVA backing the current position
+(state->addr + cursor offset), xe_res_next() advances within the single
+contiguous segment, and xe_res_is_vram() returns false since IOVA
+mappings never point to same-device VRAM.
 
-Only ttm_bo_type_device BOs are tracked.
-
-Defragmentation is disabled on VF platforms requiring CCS save/restore
-(IS_VF_CCS_NEEDED, a static platform check that, unlike IS_VF_CCS_READY,
-does not change during probe), where reallocating BO backing would
-interfere with CCS metadata migration (currently broken for VF
-migration);
-xe_bo_defrag_supported() gates such BOs out of the tracking list.
-
-v4:
- - Drop defrag count in favor of only defrag sets reclaim bits
- - Call xe_bo_defrag_update on CPU fault (Niranjana)
- - Add comment about dma-resv to __xe_bo_defrag_remove (Niranjana)
- - Hook pin/unpin tracking into xe_bo_(un)pin_account() so display fb
-   pins are covered (Sashiko)
- - Leave list membership untouched on a failed move (Sashiko)
- - Only update on CPU fault when the fault populated the tt, and skip the
-   lock for already-linked BOs (Sashiko)
- - Gate on static IS_VF_CCS_NEEDED rather than IS_VF_CCS_READY
-v5:
- - Drop mention of count in commit message (Sashiko)
- - Try not to contend on defrag list lock on CPU faults (Sashiko)
- - Make sure FB pin works with defrag (Sashiko)
- - Only update defrag list on successful move (Sashiko)
+The flag is explicitly cleared in the existing xe_res_first(),
+xe_res_first_sg() and xe_res_first_dma() initializers so stale stack
+values cannot leak into the new path.
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -148,368 +124,124 @@ Cc: dri-devel@lists.freedesktop.org
 Cc: linux-kernel@vger.kernel.org
 Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
+Reviewed-by: Matthew Auld <matthew.auld@intel.com>
+Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/xe/xe_bo.c           | 142 ++++++++++++++++++++++++++-
- drivers/gpu/drm/xe/xe_bo.h           |   1 +
- drivers/gpu/drm/xe/xe_bo_types.h     |   6 ++
- drivers/gpu/drm/xe/xe_device.c       |   2 +
- drivers/gpu/drm/xe/xe_device_types.h |  14 +++
- drivers/gpu/drm/xe/xe_sriov_vf_ccs.c |  17 +---
- drivers/gpu/drm/xe/xe_sriov_vf_ccs.h |  23 +++++
- 7 files changed, 188 insertions(+), 17 deletions(-)
+ drivers/gpu/drm/xe/xe_res_cursor.h | 52 +++++++++++++++++++++++++++++-
+ 1 file changed, 51 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
-index ff5610ba4b74..98c0b32e9543 100644
---- a/drivers/gpu/drm/xe/xe_bo.c
-+++ b/drivers/gpu/drm/xe/xe_bo.c
-@@ -585,6 +585,9 @@ static void xe_bo_account_unpin(struct xe_bo *bo)
- 		xe_ttm_tt_account_add(xe, bo->ttm.ttm);
- }
+diff --git a/drivers/gpu/drm/xe/xe_res_cursor.h b/drivers/gpu/drm/xe/xe_res_cursor.h
+index c3a037e5f34e..b3ff92b4d837 100644
+--- a/drivers/gpu/drm/xe/xe_res_cursor.h
++++ b/drivers/gpu/drm/xe/xe_res_cursor.h
+@@ -24,6 +24,7 @@
+ #ifndef _XE_RES_CURSOR_H_
+ #define _XE_RES_CURSOR_H_
  
-+static void xe_bo_defrag_update(struct xe_bo *bo);
-+static void xe_bo_defrag_remove(struct xe_bo *bo);
-+
- /**
-  * xe_bo_pin_account() - Pin a bo and account its pages for the shrinker
-  * @bo: The buffer object to pin.
-@@ -598,6 +601,7 @@ void xe_bo_pin_account(struct xe_bo *bo)
- {
- 	ttm_bo_pin(&bo->ttm);
- 	xe_bo_account_pin(bo);
-+	xe_bo_defrag_remove(bo);
- }
++#include <linux/dma-mapping.h>
+ #include <linux/scatterlist.h>
  
- /**
-@@ -612,6 +616,7 @@ void xe_bo_unpin_account(struct xe_bo *bo)
- {
- 	xe_bo_account_unpin(bo);
- 	ttm_bo_unpin(&bo->ttm);
-+	xe_bo_defrag_update(bo);
- }
- 
- static void update_global_total_pages(struct ttm_device *ttm_dev,
-@@ -1112,6 +1117,7 @@ void xe_bo_set_purgeable_state(struct xe_bo *bo,
- 
- 	bo->purgeable.state = new_state;
- 	xe_bo_set_purgeable_shrinker(bo, new_state);
-+	xe_bo_defrag_update(bo);
- }
- 
- /**
-@@ -1161,6 +1167,115 @@ int xe_ttm_bo_purge(struct ttm_buffer_object *ttm_bo, struct ttm_operation_ctx *
- 	return 0;
- }
- 
-+/**
-+ * xe_bo_defrag_init_early() - Initialize the device defrag BO tracking
-+ * @xe: The xe device
-+ *
-+ * Initialize the list and lock used to track BOs whose backing TT
-+ * pages were allocated at a sub-optimal order.
-+ */
-+void xe_bo_defrag_init_early(struct xe_device *xe)
-+{
-+	spin_lock_init(&xe->mem.defrag.lock);
-+	INIT_LIST_HEAD(&xe->mem.defrag.list);
-+}
-+
-+/*
-+ * xe_bo_defrag_supported() - Whether background defragmentation is usable
-+ * @xe: xe device instance
-+ *
-+ * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
-+ * platform that requires CCS save/restore this interacts badly with CCS
-+ * metadata migration (which is currently broken for VF migration), so disable
-+ * it there: gate BOs out of the defrag list and skip the up-front reclaim
-+ * backoff that assumes a later in-place upgrade. This is a static platform
-+ * check so the answer can't change during probe, after BOs have been
-+ * allocated or tracked.
-+ */
-+static bool xe_bo_defrag_supported(struct xe_device *xe)
-+{
-+	return !IS_VF_CCS_NEEDED(xe);
-+}
-+
-+static bool xe_bo_needs_defrag(struct xe_bo *bo)
-+{
-+	struct ttm_buffer_object *ttm_bo = &bo->ttm;
-+	struct ttm_tt *tt = ttm_bo->ttm;
-+
-+	xe_bo_assert_held(bo);
-+
-+	return xe_bo_defrag_supported(xe_bo_device(bo)) &&
-+		ttm_bo->type == ttm_bo_type_device && tt &&
-+		!xe_bo_madv_is_dontneed(bo) &&
-+		ttm_tt_is_populated(tt) &&
-+		ttm_tt_is_beneficial_order_failed(tt) &&
-+		ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT &&
-+		!xe_bo_is_pinned(bo);
-+}
-+
-+static void xe_bo_defrag_add(struct xe_bo *bo)
-+{
-+	struct xe_device *xe = xe_bo_device(bo);
-+
-+	xe_bo_assert_held(bo);
-+	xe_assert(xe, xe_bo_needs_defrag(bo));
-+
-+	/*
-+	 * Under the dma-resv lock only the dying-BO path in the worker can
-+	 * unlink @bo without it, so an already-linked BO needs no locking.
+ #include <drm/drm_pagemap.h>
+@@ -67,6 +68,12 @@ struct xe_res_cursor {
+ 	u64 dma_start;
+ 	/** @dma_seg_size: Size of the current DMA segment. */
+ 	u64 dma_seg_size;
++	/**
++	 * @is_iova: Whether the cursor walks a single contiguous IOVA
++	 * mapping described by a struct dma_iova_state. When true, the
++	 * DMA address is @dma_start + @start and never points to VRAM.
 +	 */
-+	if (!list_empty(&bo->defrag_link))
-+		return;
-+
-+	scoped_guard(spinlock, &xe->mem.defrag.lock) {
-+		if (list_empty(&bo->defrag_link))
-+			list_add_tail(&bo->defrag_link, &xe->mem.defrag.list);
-+	}
-+}
-+
-+static void __xe_bo_defrag_remove(struct xe_bo *bo)
-+{
-+	struct xe_device *xe = xe_bo_device(bo);
-+
-+	/*
-+	 * dma-resv optional version, should only be directly when BO being
-+	 * destroyed
-+	 */
-+
-+	guard(spinlock)(&xe->mem.defrag.lock);
-+	if (!list_empty(&bo->defrag_link))
-+		list_del_init(&bo->defrag_link);
-+}
-+
-+static void xe_bo_defrag_remove(struct xe_bo *bo)
-+{
-+	xe_bo_assert_held(bo);
-+
-+	if (list_empty(&bo->defrag_link))
-+		return;
-+
-+	__xe_bo_defrag_remove(bo);
++	bool is_iova;
+ };
+ 
+ static struct gpu_buddy *xe_res_get_buddy(struct ttm_resource *res)
+@@ -93,6 +100,7 @@ static inline void xe_res_first(struct ttm_resource *res,
+ {
+ 	cur->sgl = NULL;
+ 	cur->dma_addr = NULL;
++	cur->is_iova = false;
+ 	if (!res)
+ 		goto fallback;
+ 
+@@ -224,6 +232,7 @@ static inline void xe_res_first_sg(const struct sg_table *sg,
+ 	cur->dma_addr = NULL;
+ 	cur->sgl = sg->sgl;
+ 	cur->mem_type = XE_PL_TT;
++	cur->is_iova = false;
+ 	__xe_res_sg_next(cur);
+ }
+ 
+@@ -256,6 +265,40 @@ static inline void xe_res_first_dma(const struct drm_pagemap_addr *dma_addr,
+ 	__xe_res_dma_next(cur);
+ 	cur->sgl = NULL;
+ 	cur->mem_type = XE_PL_TT;
++	cur->is_iova = false;
 +}
 +
 +/**
-+ * xe_bo_defrag_update() - Update defrag list membership for a BO
-+ * @bo: The buffer object
++ * xe_res_first_iova() - initialize a xe_res_cursor with a dma_iova_state
 + *
-+ * Add @bo to the device defrag list when it is a ttm_bo_type_device BO resident
-+ * in XE_PL_TT with a populated TT whose pages were allocated at a sub-optimal
-+ * order (ttm_tt_is_beneficial_order_failed()) and it isn't pinned. Otherwise
-+ * ensure it is removed from the list.
++ * @state: struct dma_iova_state describing a single contiguous IOVA mapping
++ * @start: Start of the range
++ * @size: Size of the range
++ * @cur: cursor object to initialize
++ *
++ * Start walking over the range of an allocation that was DMA mapped using the
++ * IOVA-based DMA API (see dma_iova_try_alloc()). Such a mapping is a single
++ * contiguous IOVA range, so the cursor walks it as one segment. Subsequent
++ * calls to xe_res_next() advance within that range and xe_res_dma() returns
++ * the IOVA backing the current position. xe_res_is_vram() always returns false
++ * for such a cursor.
 + */
-+static void xe_bo_defrag_update(struct xe_bo *bo)
++static inline void xe_res_first_iova(struct dma_iova_state *state,
++				     u64 start, u64 size,
++				     struct xe_res_cursor *cur)
 +{
-+	xe_bo_assert_held(bo);
++	XE_WARN_ON(!state);
++	XE_WARN_ON(start + size > dma_iova_size(state));
 +
-+	if (xe_bo_needs_defrag(bo))
-+		xe_bo_defrag_add(bo);
-+	else
-+		xe_bo_defrag_remove(bo);
-+}
-+
- static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 		      struct ttm_operation_ctx *ctx,
- 		      struct ttm_resource *new_mem,
-@@ -1413,6 +1528,14 @@ static int xe_bo_move(struct ttm_buffer_object *ttm_bo, bool evict,
- 	if (!ret && ttm_bo->resource && ttm_bo->resource->mem_type == XE_PL_TT)
- 		bo->lru_stamp = jiffies;
- 
-+	/*
-+	 * On failure TTM restores the BO's previous backing (for a defrag move
-+	 * only after we return, while bo->ttm is still the new tt), so leave
-+	 * the defrag list membership untouched.
-+	 */
-+	if (!ret)
-+		xe_bo_defrag_update(bo);
-+
- 	return ret;
++	cur->node = NULL;
++	cur->start = start;
++	cur->remaining = size;
++	cur->size = size;
++	cur->dma_addr = NULL;
++	cur->sgl = NULL;
++	cur->dma_start = state->addr;
++	cur->mem_type = XE_PL_TT;
++	cur->is_iova = true;
  }
  
-@@ -1529,6 +1652,15 @@ static long xe_bo_shrink_purge(struct ttm_operation_ctx *ctx,
- 	if (lret > 0) {
- 		xe_ttm_tt_account_subtract(xe, bo->ttm);
- 		update_global_total_pages(bo->bdev, -(long)tt->num_pages);
-+
-+		/*
-+		 * The pages are gone, so a tracked BO no longer needs defrag.
-+		 * This shrinker purge path frees pages without going through
-+		 * xe_bo_move(), so drop any stale defrag list entry here. Ghost
-+		 * bos are never tracked, so guard for real xe bos.
-+		 */
-+		if (xe_bo_is_xe_bo(bo))
-+			xe_bo_defrag_remove(ttm_to_xe_bo(bo));
+ /**
+@@ -284,6 +327,10 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+ 		return;
  	}
  
- 	return lret;
-@@ -2171,6 +2303,8 @@ static void xe_ttm_bo_destroy(struct ttm_buffer_object *ttm_bo)
- 		list_del(&bo->vram_userfault_link);
- 	mutex_unlock(&xe->mem_access.vram_userfault.lock);
- 
-+	__xe_bo_defrag_remove(bo);
++	/* IOVA cursors are a single segment, fully consumed by the above. */
++	if (XE_WARN_ON(cur->is_iova))
++		return;
 +
- 	kfree(bo);
- }
- 
-@@ -2245,9 +2379,14 @@ static int xe_bo_fault_migrate(struct xe_bo *bo, struct ttm_operation_ctx *ctx,
- 	int err = 0;
- 
- 	if (ttm_manager_type(tbo->bdev, tbo->resource->mem_type)->use_tt) {
-+		bool populated = tbo->ttm && ttm_tt_is_populated(tbo->ttm);
+ 	if (cur->dma_addr) {
+ 		cur->start += size;
+ 		__xe_res_dma_next(cur);
+@@ -335,7 +382,7 @@ static inline void xe_res_next(struct xe_res_cursor *cur, u64 size)
+  */
+ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
+ {
+-	if (cur->dma_addr)
++	if (cur->is_iova || cur->dma_addr)
+ 		return cur->dma_start + cur->start;
+ 	else if (cur->sgl)
+ 		return sg_dma_address(cur->sgl) + cur->start;
+@@ -352,6 +399,9 @@ static inline u64 xe_res_dma(const struct xe_res_cursor *cur)
+  */
+ static inline bool xe_res_is_vram(const struct xe_res_cursor *cur)
+ {
++	if (cur->is_iova)
++		return false;
 +
- 		err = xe_bo_wait_usage_kernel(bo, ctx);
--		if (!err)
-+		if (!err) {
- 			err = ttm_bo_populate(&bo->ttm, ctx);
-+			if (!err && !populated)
-+				xe_bo_defrag_update(bo);
-+		}
- 	} else if (should_migrate_to_smem(bo)) {
- 		xe_assert(xe_bo_device(bo), bo->flags & XE_BO_FLAG_SYSTEM);
- 		err = xe_bo_migrate(bo, XE_PL_TT, ctx, exec);
-@@ -2689,6 +2828,7 @@ struct xe_bo *xe_bo_init_locked(struct xe_device *xe, struct xe_bo *bo,
- 	bo->ttm.base.funcs = &xe_gem_object_funcs;
- 	bo->ttm.priority = XE_BO_PRIORITY_NORMAL;
- 	INIT_LIST_HEAD(&bo->pinned_link);
-+	INIT_LIST_HEAD(&bo->defrag_link);
- #ifdef CONFIG_PROC_FS
- 	INIT_LIST_HEAD(&bo->client_link);
- #endif
-diff --git a/drivers/gpu/drm/xe/xe_bo.h b/drivers/gpu/drm/xe/xe_bo.h
-index 6a1ae07d2904..4ec3a2dbaf68 100644
---- a/drivers/gpu/drm/xe/xe_bo.h
-+++ b/drivers/gpu/drm/xe/xe_bo.h
-@@ -231,6 +231,7 @@ void xe_bo_unpin_external(struct xe_bo *bo);
- void xe_bo_unpin(struct xe_bo *bo);
- void xe_bo_pin_account(struct xe_bo *bo);
- void xe_bo_unpin_account(struct xe_bo *bo);
-+void xe_bo_defrag_init_early(struct xe_device *xe);
- int xe_bo_validate(struct xe_bo *bo, struct xe_vm *vm, bool allow_res_evict,
- 		   struct drm_exec *exec);
+ 	if (cur->dma_addr)
+ 		return cur->dma_addr->proto == XE_INTERCONNECT_VRAM;
  
-diff --git a/drivers/gpu/drm/xe/xe_bo_types.h b/drivers/gpu/drm/xe/xe_bo_types.h
-index beae25d3ad4b..dc5b12316bf0 100644
---- a/drivers/gpu/drm/xe/xe_bo_types.h
-+++ b/drivers/gpu/drm/xe/xe_bo_types.h
-@@ -78,6 +78,12 @@ struct xe_bo {
- 	struct ttm_bo_kmap_obj kmap;
- 	/** @pinned_link: link to present / evicted list of pinned BO */
- 	struct list_head pinned_link;
-+	/**
-+	 * @defrag_link: link into @xe_device.mem.defrag.list for BOs whose
-+	 * backing TT pages were allocated at a sub-optimal order. Protected by
-+	 * @xe_device.mem.defrag.lock.
-+	 */
-+	struct list_head defrag_link;
- #ifdef CONFIG_PROC_FS
- 	/**
- 	 * @client: @xe_drm_client which created the bo
-diff --git a/drivers/gpu/drm/xe/xe_device.c b/drivers/gpu/drm/xe/xe_device.c
-index 781324ef950d..67d648833030 100644
---- a/drivers/gpu/drm/xe/xe_device.c
-+++ b/drivers/gpu/drm/xe/xe_device.c
-@@ -549,6 +549,8 @@ int xe_device_init_early(struct xe_device *xe)
- 	if (err)
- 		return err;
- 
-+	xe_bo_defrag_init_early(xe);
-+
- 	xe->preempt_fence_wq = alloc_ordered_workqueue("xe-preempt-fence-wq",
- 						       WQ_MEM_RECLAIM);
- 	xe->rebind_wq = alloc_workqueue("xe-rebind-wq", WQ_UNBOUND, 0);
-diff --git a/drivers/gpu/drm/xe/xe_device_types.h b/drivers/gpu/drm/xe/xe_device_types.h
-index f00fc544d21c..0d09cb5bd2d5 100644
---- a/drivers/gpu/drm/xe/xe_device_types.h
-+++ b/drivers/gpu/drm/xe/xe_device_types.h
-@@ -324,6 +324,20 @@ struct xe_device {
- 		 */
- 		atomic_long_t dma_mapped_pages_svm[NR_PAGE_ORDERS];
- #endif
-+		/**
-+		 * @mem.defrag: Tracking of BOs whose backing TT pages were
-+		 * allocated at a sub-optimal (smaller than beneficial) order.
-+		 *
-+		 * Such BOs are candidates for a future defragmentation pass that
-+		 * tries to reallocate their pages at the device's beneficial
-+		 * order. Only ttm_bo_type_device BOs are tracked.
-+		 */
-+		struct {
-+			/** @mem.defrag.lock: Protects @mem.defrag.list. */
-+			spinlock_t lock;
-+			/** @mem.defrag.list: List of struct xe_bo defrag_link. */
-+			struct list_head list;
-+		} defrag;
- 	} mem;
- 
- 	/** @sriov: device level virtualization data */
-diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
-index a54138461f44..40ede31107dc 100644
---- a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
-+++ b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.c
-@@ -272,21 +272,6 @@ int xe_sriov_vf_ccs_register_context(struct xe_device *xe)
- 	return err;
- }
- 
--/*
-- * Whether GuC requires CCS copy BBs for VF migration.
-- * @xe: the &xe_device instance.
-- *
-- * Only selected platforms require VF KMD to maintain CCS copy BBs and linked LRCAs.
-- *
-- * Return: true if VF driver must participate in the CCS migration, false otherwise.
-- */
--static bool vf_migration_ccs_bb_needed(struct xe_device *xe)
--{
--	xe_assert(xe, IS_SRIOV_VF(xe));
--
--	return !IS_DGFX(xe) && xe_device_has_flat_ccs(xe);
--}
--
- /*
-  * Check for disable migration due to no CCS BBs support in GuC FW.
-  * @xe: the &xe_device instance.
-@@ -345,7 +330,7 @@ int xe_sriov_vf_ccs_init(struct xe_device *xe)
- 	xe_assert(xe, IS_SRIOV_VF(xe));
- 
- 	if (!xe_sriov_vf_migration_supported(xe) ||
--	    !vf_migration_ccs_bb_needed(xe) ||
-+	    !xe_sriov_vf_ccs_needed(xe) ||
- 	    !vf_migration_ccs_bb_support_check(xe))
- 		return 0;
- 
-diff --git a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
-index e1034d852104..572cd2c42702 100644
---- a/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
-+++ b/drivers/gpu/drm/xe/xe_sriov_vf_ccs.h
-@@ -34,4 +34,27 @@ static inline bool xe_sriov_vf_ccs_ready(struct xe_device *xe)
- 	IS_SRIOV_VF(xe__) && xe_sriov_vf_ccs_ready(xe__); \
- 	})
- 
-+/**
-+ * xe_sriov_vf_ccs_needed() - Whether GuC requires CCS copy BBs for VF migration
-+ * @xe: the &xe_device instance.
-+ *
-+ * Only selected platforms require VF KMD to maintain CCS copy BBs and linked
-+ * LRCAs. Unlike xe_sriov_vf_ccs_ready(), this is a static platform property,
-+ * valid from probe onwards and independent of whether CCS save/restore was
-+ * actually set up.
-+ *
-+ * Return: true if VF driver must participate in the CCS migration, false
-+ * otherwise.
-+ */
-+static inline bool xe_sriov_vf_ccs_needed(struct xe_device *xe)
-+{
-+	xe_assert(xe, IS_SRIOV_VF(xe));
-+	return !IS_DGFX(xe) && xe->info.has_flat_ccs;
-+}
-+
-+#define IS_VF_CCS_NEEDED(xe) ({ \
-+	struct xe_device *xe__ = (xe); \
-+	IS_SRIOV_VF(xe__) && xe_sriov_vf_ccs_needed(xe__); \
-+	})
-+
- #endif
 -- 
 2.34.1
 
