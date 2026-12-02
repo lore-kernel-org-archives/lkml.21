@@ -1,99 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205970;
-	b=miNr12z6JXZNwg1PMMaPfYOScVvn8F+Dsndugh31acOVH26NLOerT3t8QebWFVo10FIB
-	 nZWYNZQQmJs1HLs5NIB9Llt0AORoiYgW5tBvvFFBmsEufTRHbLLNCA5uYw0Q+zTuLPmvP
-	 Oxgd4kmU+UPC8hsk5cciy//+xyyjR5M1wSe9w7SMFzlIcs7Hyj4m3wmxpnTj/THBpOafw
-	 BhGkPlHxhIqyfcw5TA1Ihpnt3yQdCgWhoqaXB8YZYUZ2yxAljxlxiUQ3GFyV+AFYrp4xD
-	 gMRPq8hLCyreF3JEupMUln5oko4XrEeinlaaJbdtj679Hz+Cqh1GvygdDXJ0Lmin8xA==
+	t=1796206045;
+	b=V/rEgXedtthnb4+TNZmUh3DVezHIk2x7ENQPGHW6p/xTOX2ho/SkY0hczitnDHUhjEkp
+	 m9IcwxdPHNpovR+iWOW5PIQX3H1BQZ6qrJB22+9cel0y0hA75QW+QR5Zu+O4TP/WJ8Qfa
+	 9q/HG972cX0BLE6NFuE3Zb3tmaaIoI7OefqpD9z8Kxi2XchCm2H3SUgmnmgLL6DMVp+0J
+	 OsSCjBVH2H2UQm8lqPCba6kpWVvbLwIaXOErVhvyqA0geq8JEag2iezUn600dlFh773oO
+	 4t+EgVijKTFSXka2YslF1KGQRUwwL53dvXcnxEiv/TZ395cbmO02GspIWIojAcKwmig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205970;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796206045;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=EGaUGIQWfSxdb/iq2gDczo2OdcKoUY5B8pF9AVAoKjs=;
-	b=r/euJk0hk7AgQ3cna/jQTnvr33/cxqIxVx+2KrnCtXXcLZS6TMX3QbftgN9imBhZvVhe
-	 PwKv52n7pYkdZ4eBmo+NNzu8W5peQm3OOaRJcY7FyIIor/YCuocCsreapLXkG1M6uNSlA
-	 /KEvYFX/7dfgbQ0Qb/yTLnCqkNOSVSfU8rY65U+kEfr5ddDaQd73w8ioTBeqFsxAgnW+K
-	 6Gmx33Szy5ujaWlZZvZ1rdXQ0H8F61z2L3WObOuCYuHeQcT2/gaPM1AHtUvPPFnQTcYHn
-	 HOQoC4Db0/wFcmPLW+6NwVbA4Un/9aN91jUqm0HEc/zZA2wCWa8rbmDlkeiu/AZy3kw==
+	bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
+	b=TNR6Fo/vjx20oP4/nnshEIDarGHt08UKYL1I0IDRba7yp4Rk3cljvgUEMr5NVvLebEvx
+	 DJI2POqUCI7ENSQpauHyFKNzDRA8Wy2c+3D53GMPVyimEpXnFgUYgD4qb3vgvnm+qAjBO
+	 d+l6yaEI0Um+J2pujtVL4E7g3UCM8/TzLLM/r1a30ic19d2UJ/RG7WV3HtvB/g4RuHGsl
+	 gAceKhvwK+ykH+QmA48Fqlsav/9EIF2iXbm6zJ/DRQgZ/hP+Ddjj5wImlQ9m3uB7QbZvT
+	 q79AidEw7odQbLJoxpAkwjHxiGReE5+nrgKm9GmeZlQAnMTHbWN8Ouni6VHS8GiXcHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="GOu/R0gQ";
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1rKMoXC;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6E57606A333
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:06:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6E57606A333
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 291E3606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:07:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 291E3606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GOu/R0gQ
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b3a42a4bcdso5245845a91.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:06:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=P1rKMoXC
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4c4b8e58c9aso2379125f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:07:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796205969; x=1796810769; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796206043; x=1796810843; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=EGaUGIQWfSxdb/iq2gDczo2OdcKoUY5B8pF9AVAoKjs=;
-        b=GOu/R0gQeEXbTD1zO+7J3TXxgg85fxfno/6IQDzii+0knzPqRnhQPN1g2yLtXvDLGt
-         zWkwVonHo687Y3mlfGVHJn1PjsqZ7CmKPXG/z+9/LkjE3Fd09ZgJVIuLktSPqme97lzZ
-         epeucTTtDswGJK3gcq70GTmXMz7PSpTtBWopUM+RVBmsk2tg0mdaN0T2q77v0Ly1NWiJ
-         nb/T1ABXQeyMSBvxdiPVCTEjx5g7BK3ZIeOc2jAeHmWKoXEIfA5HH8DRQRPEOTVedEmQ
-         2RM86u+w+Qxc/U5s62C5NX9kw5SCilg7h2FMn6y96QrLwjaddyFCIESCtLuWllqIkvSY
-         1o/A==
+        bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
+        b=P1rKMoXCiv+fR2dzdtypEAVIgEWTc4cpV0LeiJIEFli4TqAqRl+dG4VKbBChtu8gPg
+         vYAXvrRxGfLGmt6YwdTNth2B4fP+SiXjnNiDi0VWUjiz0BBa0beD+JWmBaDVrBOTBBhK
+         SjN3gAe5Aig3s92qwyPjZoPobO17pU+q+FTZluDxLlz6PdpEHsfMUk4p31HUz77uHbbJ
+         dbrkboMxsnIx8qBnTY6nyQ0V8GHN717MeCEy6CS379oL7P9Lhp8dElR1IUn+TAdUfGBu
+         gKyzlOjCyHNOkKkyfwebvGjej+zPPoGgrsqjv6q9XYV4RFIhAIFjeOlN9CrHXt474yEu
+         PFZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796205969; x=1796810769;
+        d=1e100.net; s=20260707; t=1796206043; x=1796810843;
         h=content-transfer-encoding:mime-version:message-id:date:subject:cc
          :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=EGaUGIQWfSxdb/iq2gDczo2OdcKoUY5B8pF9AVAoKjs=;
-        b=EfC6uMnIg9EhZkJhb62FNRw5Olqk+bfwxJUKKx8UlbMXw6yG+qmJqHAVNRj98Hsoui
-         AWyb+IlY1ba+bekxWd3m+1cr0lUZ01qWbT58uaaXg/5m0jOORMwgW64w6POyGgOWRYEN
-         M1bdqob5sfHJZe/GP6YB9eKdNl0zoqpj00B6/R+Y3K0v5ZkscmGwV8D3d1d3b/cvDlDV
-         GUgqbTnMWX/XnOiX4S3zB72mgC/JpdnfEwAufmA63Yz+nlxFeChqiRwKsBbSU0ytsUlq
-         lW0BCgOkJVYOFa25QJfX1p3N+yijkQGFgmhKpjb30mBXAEDxIKDyunffLR/6zcrlj3VF
-         QeLA==
-X-Forwarded-Encrypted: i=1; AL+hErHrI5sf9Vlg3KBoB+qBPPOYi5ZjKTNH6q3WdeOsruXIDI51eXCW2VjVsncVK9quece+LzVArZXzmv51oUM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/MHq0DbLYtkj51CDbea6DdIS6bw1VNwOEHdp4dFnhBwOdAOT4j
-	BTsXrGf+Ccm7kJuYRFnwYgZiNYIQrhEPLxryXWHhsmLBRDZpMspGqG3r
-X-Gm-Gg: AZFdTZeCe3BSiDQKEKMDjvjiA3qDe712E2lVUTPdj7gqEE2pa0Z6Jvw0QwP0CjIpOg5
-	I2Rn58quHzYKA7My78DvH8DLJLsw+pUkWrKm1GishiI11jvNV44E8c0bEMdDu9ORsPeb31l+jbZ
-	mky5/xNnOvK0jwlaJB2YKR5Iqq+zmi6pueDkrYwn3w3PHtmsuuFVJtf1GQ318lZBcSj552OBFid
-	1U5RBx+auttru3IcfQ7tDDj2J93wC+p6HF6ckEGBIaUYJCzNB9/0Q87xbzxMOdcwXXecBjLtfWq
-	UJ5nKUzoiXvsKmCckMWrNiR8kPgG/ScVrx4ZICAiLXGHPXD6zUdVSWi/QIBQDPUJjOT85k56KI8
-	QJZBNpoDILNbEiFHeI31xrtMAzgKvlFIaem+ji2ye6+WcEjBPE+Qw0LTLH0a8QgbqhIDrFGsaet
-	hLJCF1Ewa/cFn7VHVR2wlzGPMlMd92gNVyNxv2aOrQd5FiKkWHGYzZHMnruyR/g/mn17eu8AR6Z
-	nkJjD1ibICaMexzpx0v7HImcs25m3IVCY0rRcvfVOI9ImUV/rg6VRSzDVQeDj/KZZ1ctwcktLR4
-	EkfbfW2/ItdtqjD6Bi6WvCUxURDZq40LPjYZG1zeQevtXv6v4MVZbttESCeEXdwnaw==
-X-Received: by 2002:a17:90b:578b:b0:3b5:a3:4433 with SMTP id 98e67ed59e1d1-3b500a3463bmr24679543a91.34.1796205968909;
-        Wed, 02 Dec 2026 02:06:08 -0800 (PST)
-Received: from gye-System-Product-Name.tail6a86d6.ts.net ([115.88.114.131])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b41ad48786sm61529106a91.9.2026.12.02.02.06.05
+        bh=YSCqpNzKs3+wLNUSpT4FdOion3SVHtMtD5pmOvWpdqw=;
+        b=mlfXrXF9iYnUGjSSqSPgDJZkNSJlx5wZLTGcPfPunEBeylJAmmKqjammUng6ZGe1EZ
+         g2jgY5LbIcuIsRuyAx/MAHwuoiCHh2nTWVd5AxIcCa/kPSNzoxNnqNVlktUZYxqFqx/2
+         6TaECi6NWxQiEWVma88euB1JyS84Ia87Ax28DvObmV8BYe4+FSR0JEM1IgW3CgMWzMtB
+         60rvCHkaU0pSssG+ZZ5DZyP6WeCnGyRB+c+P8oJTQLnToIiDLaDx0gro2UyuDoJ+TCov
+         qTiVe37y4xnlzK4IFiQLlidxp8yaILSQfAefcDZpIBIPc+zz2oxUhFQf6T82epWR2ze2
+         +nhQ==
+X-Forwarded-Encrypted: i=1; AL+hErFog18Uwwfp6JRA04yHepHWlNEXTUh7fTF0xW45+YGKWb6rk9MFmqlEg+scqXmbeHOxUBrbaVRtejgUsig=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/QS4M/Prup67Gcl4sgHgjADz+oDoiZeVpcr/AYngoxmHhM1Xoe
+	ywiK3zmGvH0VIP4VdFGjgfUhBCuhtfvddghcXFLaPwRjiHrre5de0rvF
+X-Gm-Gg: AZFdTZdg090xeHimu5HNeoI/tbRAfWG4Y3VuhUeTq9kSUtQWwmJbQh5QGPVtajV/522
+	Lr4zz9RVgkmLRVAyBYfBsG9k9vd/ir/DE9mLfN1U7UpMilBLPdYkRWs6WVK8T4LBpxISzCMhEoE
+	IHQ2JBnTyuOUYECbsNtDwmO2Pu2xzevDimaLI+h8x7o2wZfs9umtDxuvE/QPHYlBdKrATWQMuwb
+	oON3OzUm7dCrooOPkM9b5NVmA1nZNT/Cbnt/4adACgTPb3E4rjLnhOe7H9WlhRhYIml4KuzKQCW
+	DQhmuumrew3EnUL+vOxqD5NwI5WmrUXYBGN2U7/8Q6lAqfo60rEECE+FlWRRNvQliUd0swU56z5
+	220QWNdYswYj867Q5qm0Z2Yrf5K2GVHyrkX5iYM+aOPElEgPjTX6HsFw5IiminVhEECePJjb8zb
+	G+tOXWbTleX+yvlNjd3SgRD/3CbOwEwIP1UIvaV2eAWo2D4N/x4ztlUPXm9qtDzMZmgUvpuH78G
+	1MkJ6vY5YRirFXoW1uujYuPIl09qY4qMSVNXcssbQYZAkkb4ZJOistUvZeO1Oo39PcPM0oyb2fZ
+	vP88uK6BzYnrImWGszUrLPaCNny6P67/SjRNh7KwvWUnqDRZsIPJepc6XUi+veMQGG0=
+X-Received: by 2002:a05:6000:4008:b0:4b6:8c1:bc3d with SMTP id ffacd0b85a97d-4b608c1bc69mr52667220f8f.57.1796206043409;
+        Wed, 02 Dec 2026 02:07:23 -0800 (PST)
+Received: from localhost.localdomain ([79.117.198.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe75sm87617495f8f.24.2026.12.02.02.07.21
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 02:06:08 -0800 (PST)
-From: Gyeyoung Baek <gye976@gmail.com>
-To: Tomeu Vizoso <tomeu@tomeuvizoso.net>,
-	Oded Gabbay <ogabbay@kernel.org>
-Cc: Heiko Stuebner <heiko@sntech.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	dri-devel@lists.freedesktop.org,
-	linux-rockchip@lists.infradead.org,
+        Wed, 02 Dec 2026 02:07:22 -0800 (PST)
+From: Jose Nieto <jnieto.alaber@gmail.com>
+To: Corentin Labbe <clabbe@baylibre.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S . Miller" <davem@davemloft.net>
+Cc: linux-crypto@vger.kernel.org,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Gyeyoung Baek <gye976@gmail.com>
-Subject: [PATCH] accel/rocket: Parallelize independent jobs across cores
-Date: Wed,  2 Dec 2026 19:05:55 +0900
-Message-ID: <20261202100555.3122236-1-gye976@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Jerome Brunet <jbrunet@baylibre.com>,
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Jose Nieto <jnieto.alaber@gmail.com>
+Subject: [PATCH v15 00/35] crypto: amlogic: add support for G12/AXG/A1/S4 and misc fixes
+Date: Wed,  2 Dec 2026 11:06:39 +0100
+Message-ID: <20261202100714.115460-1-jnieto.alaber@gmail.com>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,378 +109,128 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The jobs of models with independent branches, such as inception, could
-run concurrently, but they currently run one after the other on a
-single core.
+This is v15 of the Amlogic crypto driver series originally posted by
+Alexey Romanov.  It rebases the series onto linux-next (next-20261123) and
+adds, on top of the original patches, the fixes required for the current
+tree and the corrections raised during review.
 
-For example, if jobs B1, B2 and B3 each read the output of job P, and
-none of them reads the output of another:
+This version is sent as its own thread, as requested.
 
-        .--> B1
-  P ----+--> B2
-        '--> B3
+The original 22 patches by Alexey Romanov are kept untouched (authorship is
+preserved); I only appended my own Signed-off-by trailer, so the DCO is
+complete now.
 
-  now:                          with this patch:
-  core0  [P ][B1][B2][B3]       core0  [P ][B1]
-  core1                         core1      [B2]
-  core2                         core2      [B3]
-         ----------------> t           --------> t
+On top of them:
 
-This is because all the jobs of a submission go to a single entity, and
-an entity runs on one core at a time.
+  - the fixes that landed in the driver since v12 are preserved (IRQ
+    handler return value and fallthrough, devm clock management, DMA SG
+    unmap on the cipher error path, probe cleanup, devm_kmalloc_obj
+    conversion);
+  - three patches add what is needed for the current code (drop
+    CRYPTO_ALG_ALLOCATES_MEMORY so dm-crypt can select the hardware engine,
+    the ahash ->digest one-shot path, and a small cleanup);
+  - the review fixes: probe/registration error paths, key/IV descriptor
+    sizing and CBC IV reload, the redundant A1 platform data, the A1/S4
+    crypto clock, hasher request completion and DMA context, algorithm
+    pointer cleanup on unregister, per-flow completion init before the IRQ,
+    a per-request key/IV buffer, and keeping the bus clock enabled.
 
-To fix this:
-- Give each file one entity per core, and pick the core when queueing a
-  job. Jobs are then only ordered by their BO dependencies. Document
-  this in the uAPI.
-- Pick, in this order: a core whose last job the job depends on, the
-  least recently used idle core, the least recently used core.
-- Picking the entity now needs the fences in the dma_resv of the BOs,
-  which is shared between submissions and can only be read with its
-  lock held. So move drm_sched_job_init(), which takes the entity,
-  after the BOs are locked and the core is picked.
+Changes in v15:
+  - add my Signed-off-by to every patch carried from Alexey (DCO);
+  - drop the "keep standard property order" binding patch: clocks may stay
+    after interrupts;
+  - sent as a new thread (not attached to v13/v14);
+  - hasher: return 0 after finalizing the request (the crypto engine also
+    completes it on a negative return, causing a double completion), use
+    ahash_request_ctx_dma(), always unmap the partial buffer, and guard a
+    NULL request scatterlist;
+  - core: clear algs[i].mc on unregister, initialize the per-flow
+    completion before requesting its IRQ, and get/enable the device tree
+    bus clock;
+  - cipher: size the key/IV setup descriptors from the actual key/IV
+    length (fixing an out-of-bounds DMA read in ECB mode on GXL/AXG),
+    reload the CBC IV on every hardware kick (fixing multi-batch CBC),
+    keep the DMA-mapped key/IV buffer per request (removing a race between
+    concurrent requests on the same transform), zero the unused tail of the
+    per-tfm key buffer on re-key and make meson_handle_cipher_request()
+    static.
 
-On RK3588 with Mesa main, comparing the inference time before and after
-this patch (mean of 8 runs of the median of 300 inferences), models with
-independent branches got faster. Models without branches also got
-slightly faster, as consecutive inferences now take turns on the idle
-cores.
+Tested on Khadas VIM3 (A311D / G12B), booted with a linux-next kernel
+built from this series:
+  - the crypto self-tests (known-answer tests) pass for ecb/cbc(aes) and
+    sha1/224/256;
+  - dm-crypt with aes-cbc-plain runs on top of cbc-aes-gxl and the
+    driver's request counter accounts for the I/O;
+  - the hardware hasher matches a software SHA-256 for both the one-shot
+    and the streaming (init/update/final) paths, including a >8 MiB
+    multi-batch CBC request.
 
-  with branches      inception_v1          -11.3%
-                     ssd_mobilenet_v2       -6.1%
-                     ssdlite_mobiledet      -5.9%
-  without branches   mobilenet_v2           -3.5%
-                     mobilenet_v1           -1.6%
+A note on the automated review reports against v13/v14 (Sashiko):
+  - the claim that ctx.keyiv.len does not cover the CBC IV is not correct
+    for this series: for CBC, ctx.keyiv.len is extended to
+    AES_MAX_KEY_SIZE + ivsize before the buffer is mapped;
+  - the sg_virt()/sg_dma_len() coalescing concern does not apply on these
+    SoCs: there is no IOMMU, dma_map_sg() keeps the scatterlist entries and
+    the DMA segments 1:1, and the key/IV buffer is separate request memory.
 
-Signed-off-by: Gyeyoung Baek <gye976@gmail.com>
----
-Depends on "accel/rocket: publish read fences for input buffers"
-(4d8cb7be620e in drm-misc-fixes).
+Thanks,
+Jose
 
- drivers/accel/rocket/rocket_core.h   |   5 +
- drivers/accel/rocket/rocket_device.h |   3 +
- drivers/accel/rocket/rocket_drv.h    |   5 +-
- drivers/accel/rocket/rocket_job.c    | 174 ++++++++++++++++++++-------
- include/uapi/drm/rocket_accel.h      |   3 +
- 5 files changed, 146 insertions(+), 44 deletions(-)
+Alexey Romanov (22):
+  dt-bindings: crypto: amlogic,gxl-crypto: correct clk and interrupt
+    lines
+  dt-bindings: crypto: amlogic,gxl-crypto: support new SoC's
+  crypto: amlogic - Don't hardcode IRQ count
+  crypto: amlogic - Add platform data
+  crypto: amlogic - Remove clock input
+  crypto: amlogic - Add MMIO helpers
+  crypto: amlogic - Move get_engine_number()
+  crypto: amlogic - Drop status field from meson_flow
+  crypto: amlogic - Move algs definition and cipher API to cipher.c
+  crypto: amlogic - Cleanup defines
+  crypto: amlogic - Process more than MAXDESCS descriptors
+  crypto: amlogic - Avoid kzalloc in engine thread
+  crypto: amlogic - Introduce hasher
+  crypto: amlogic - Use fallback for 192-bit keys
+  crypto: amlogic - Add support for G12-series
+  crypto: amlogic - Add support for AXG-series
+  crypto: amlogic - Add support for A1-series
+  arm64: dts: amlogic: gxl: correct crypto node definition
+  arm64: dts: amlogic: a1: add crypto node
+  arm64: dts: amlogic: s4: add crypto node
+  arm64: dts: amlogic: g12: add crypto node
+  arm64: dts: amlogic: axg: add crypto node
 
-diff --git a/drivers/accel/rocket/rocket_core.h b/drivers/accel/rocket/rocket_core.h
-index f6d7382854ca9..aaaa844539054 100644
---- a/drivers/accel/rocket/rocket_core.h
-+++ b/drivers/accel/rocket/rocket_core.h
-@@ -55,6 +55,11 @@ struct rocket_core {
- 	struct drm_gpu_scheduler sched;
- 	u64 fence_context;
- 	u64 emit_seqno;
-+
-+	/* Finished fence of the last job queued on this core, protected by sched_lock. */
-+	struct dma_fence *last_fence;
-+	/* Value of rocket_device.queued_jobs when @last_fence was queued. */
-+	u64 last_queued;
- };
- 
- int rocket_core_init(struct rocket_core *core);
-diff --git a/drivers/accel/rocket/rocket_device.h b/drivers/accel/rocket/rocket_device.h
-index c62d567010696..319ce62f601b1 100644
---- a/drivers/accel/rocket/rocket_device.h
-+++ b/drivers/accel/rocket/rocket_device.h
-@@ -17,6 +17,9 @@ struct rocket_device {
- 
- 	struct mutex sched_lock;
- 
-+	/* Number of jobs queued so far, protected by sched_lock. */
-+	u64 queued_jobs;
-+
- 	struct rocket_core *cores;
- 	unsigned int num_cores;
- 	unsigned int max_cores;
-diff --git a/drivers/accel/rocket/rocket_drv.h b/drivers/accel/rocket/rocket_drv.h
-index 9421e48ec5d84..3bd14542353ad 100644
---- a/drivers/accel/rocket/rocket_drv.h
-+++ b/drivers/accel/rocket/rocket_drv.h
-@@ -23,8 +23,9 @@ struct rocket_file_priv {
- 	struct drm_mm mm;
- 	struct mutex mm_lock;
- 
--	struct drm_gpu_scheduler **scheds;
--	struct drm_sched_entity sched_entity;
-+	/* One entity per core, see rocket_pick_core(). */
-+	struct drm_sched_entity *sched_entities;
-+	unsigned int num_sched_entities;
- };
- 
- struct rocket_iommu_domain *rocket_iommu_domain_get(struct rocket_file_priv *rocket_priv);
-diff --git a/drivers/accel/rocket/rocket_job.c b/drivers/accel/rocket/rocket_job.c
-index d28167208dc4a..7542c148ac2d0 100644
---- a/drivers/accel/rocket/rocket_job.c
-+++ b/drivers/accel/rocket/rocket_job.c
-@@ -210,11 +210,91 @@ static void rocket_attach_object_fences(struct drm_gem_object **bos,
- 		dma_resv_add_fence(bos[i]->resv, fence, usage);
- }
- 
--static int rocket_job_push(struct rocket_job *job)
-+/* Returns true if @job has to wait for @fence because of its BOs. */
-+static bool rocket_job_depends_on(struct rocket_job *job, struct dma_fence *fence)
- {
-+	struct dma_resv_iter cursor;
-+	struct dma_fence *dep;
-+	u32 i;
-+
-+	for (i = 0; i < job->in_bo_count; i++) {
-+		dma_resv_for_each_fence(&cursor, job->in_bos[i]->resv,
-+					dma_resv_usage_rw(false), dep) {
-+			if (dep == fence)
-+				return true;
-+		}
-+	}
-+
-+	for (i = 0; i < job->out_bo_count; i++) {
-+		dma_resv_for_each_fence(&cursor, job->out_bos[i]->resv,
-+					dma_resv_usage_rw(true), dep) {
-+			if (dep == fence)
-+				return true;
-+		}
-+	}
-+
-+	return false;
-+}
-+
-+/*
-+ * Returns the core to queue @job on, the first of:
-+ * 1. a core whose last queued job @job depends on,
-+ * 2. the least recently used idle core,
-+ * 3. the least recently used core.
-+ *
-+ * Called with the reservations of the BOs of @job and rdev->sched_lock held.
-+ */
-+static unsigned int rocket_pick_core(struct rocket_file_priv *file_priv,
-+				     struct rocket_job *job)
-+{
-+	struct rocket_device *rdev = file_priv->rdev;
-+	unsigned int i, best = 0;
-+	bool found = false;
-+
-+	/* 1. */
-+	for (i = 0; i < file_priv->num_sched_entities; i++) {
-+		struct rocket_core *core = &rdev->cores[i];
-+
-+		if (!core->last_fence || dma_fence_is_signaled(core->last_fence))
-+			continue;
-+
-+		if (rocket_job_depends_on(job, core->last_fence))
-+			return i;
-+	}
-+
-+	/* 2. */
-+	for (i = 0; i < file_priv->num_sched_entities; i++) {
-+		struct rocket_core *core = &rdev->cores[i];
-+
-+		if (core->last_fence && !dma_fence_is_signaled(core->last_fence))
-+			continue;
-+
-+		if (!found || core->last_queued < rdev->cores[best].last_queued) {
-+			best = i;
-+			found = true;
-+		}
-+	}
-+
-+	if (found)
-+		return best;
-+
-+	/* 3. */
-+	for (i = 1; i < file_priv->num_sched_entities; i++) {
-+		if (rdev->cores[i].last_queued < rdev->cores[best].last_queued)
-+			best = i;
-+	}
-+
-+	return best;
-+}
-+
-+static int rocket_job_push(struct rocket_job *job, struct drm_file *file)
-+{
-+	struct rocket_file_priv *file_priv = file->driver_priv;
- 	struct rocket_device *rdev = job->rdev;
-+	struct drm_sched_entity *entity;
- 	struct drm_gem_object **bos;
- 	struct ww_acquire_ctx acquire_ctx;
-+	struct rocket_core *core;
- 	int bo_count;
- 	int ret = 0;
- 
-@@ -231,24 +311,35 @@ static int rocket_job_push(struct rocket_job *job)
- 	if (ret)
- 		goto err;
- 
--	ret = rocket_acquire_object_fences(job->in_bos, job->in_bo_count,
--					   &job->base, false);
--	if (ret)
--		goto err_unlock;
--
--	ret = rocket_acquire_object_fences(job->out_bos, job->out_bo_count,
--					   &job->base, true);
--	if (ret)
--		goto err_unlock;
--
- 	scoped_guard(mutex, &rdev->sched_lock) {
-+		entity = &file_priv->sched_entities[rocket_pick_core(file_priv, job)];
-+		ret = drm_sched_job_init(&job->base, entity, 1, NULL, file->client_id);
-+		if (ret)
-+			goto err_unlock;
-+
-+		ret = rocket_acquire_object_fences(job->in_bos, job->in_bo_count,
-+						   &job->base, false);
-+		if (!ret)
-+			ret = rocket_acquire_object_fences(job->out_bos, job->out_bo_count,
-+							   &job->base, true);
-+		if (ret) {
-+			drm_sched_job_cleanup(&job->base);
-+			goto err_unlock;
-+		}
-+
- 		drm_sched_job_arm(&job->base);
- 
- 		job->inference_done_fence = dma_fence_get(&job->base.s_fence->finished);
-+		core = container_of(job->base.sched, struct rocket_core, sched);
- 
- 		kref_get(&job->refcount); /* put by scheduler job completion */
- 
- 		drm_sched_entity_push_job(&job->base);
-+
-+		/* Record the job as the last one of its core, for rocket_pick_core(). */
-+		dma_fence_put(core->last_fence);
-+		core->last_fence = dma_fence_get(job->inference_done_fence);
-+		core->last_queued = ++rdev->queued_jobs;
- 	}
- 
- 	rocket_attach_object_fences(job->in_bos, job->in_bo_count,
-@@ -530,6 +621,9 @@ void rocket_job_fini(struct rocket_core *core)
- {
- 	drm_sched_fini(&core->sched);
- 
-+	dma_fence_put(core->last_fence);
-+	core->last_fence = NULL;
-+
- 	cancel_work_sync(&core->reset.work);
- 	destroy_workqueue(core->reset.wq);
- }
-@@ -537,35 +631,42 @@ void rocket_job_fini(struct rocket_core *core)
- int rocket_job_open(struct rocket_file_priv *rocket_priv)
- {
- 	struct rocket_device *rdev = rocket_priv->rdev;
--	struct drm_gpu_scheduler **scheds = kmalloc_objs(*scheds,
--							 rdev->num_cores);
- 	unsigned int core;
- 	int ret;
- 
--	if (!scheds)
-+	rocket_priv->sched_entities = kzalloc_objs(*rocket_priv->sched_entities,
-+						   rdev->num_cores);
-+	if (!rocket_priv->sched_entities)
- 		return -ENOMEM;
- 
--	for (core = 0; core < rdev->num_cores; core++)
--		scheds[core] = &rdev->cores[core].sched;
-+	for (core = 0; core < rdev->num_cores; core++) {
-+		struct drm_gpu_scheduler *sched = &rdev->cores[core].sched;
- 
--	ret = drm_sched_entity_init(&rocket_priv->sched_entity,
--				    DRM_SCHED_PRIORITY_NORMAL,
--				    scheds,
--				    rdev->num_cores, NULL);
--	if (ret)
--		kfree(scheds);
--	else
--		rocket_priv->scheds = scheds;
-+		ret = drm_sched_entity_init(&rocket_priv->sched_entities[core],
-+					    DRM_SCHED_PRIORITY_NORMAL,
-+					    &sched, 1, NULL);
-+		if (ret)
-+			goto err_destroy_entities;
-+	}
-+
-+	rocket_priv->num_sched_entities = rdev->num_cores;
-+
-+	return 0;
- 
-+err_destroy_entities:
-+	while (core--)
-+		drm_sched_entity_destroy(&rocket_priv->sched_entities[core]);
-+	kfree(rocket_priv->sched_entities);
- 	return ret;
- }
- 
- void rocket_job_close(struct rocket_file_priv *rocket_priv)
- {
--	struct drm_sched_entity *entity = &rocket_priv->sched_entity;
-+	unsigned int core;
- 
--	drm_sched_entity_destroy(entity);
--	kfree(rocket_priv->scheds);
-+	for (core = 0; core < rocket_priv->num_sched_entities; core++)
-+		drm_sched_entity_destroy(&rocket_priv->sched_entities[core]);
-+	kfree(rocket_priv->sched_entities);
- }
- 
- int rocket_job_is_idle(struct rocket_core *core)
-@@ -602,37 +703,26 @@ static int rocket_ioctl_submit_job(struct drm_device *dev, struct drm_file *file
- 	rjob->rdev = rdev;
- 	rjob->domain = rocket_iommu_domain_get(file_priv);
- 
--	ret = drm_sched_job_init(&rjob->base,
--				 &file_priv->sched_entity,
--				 1, NULL, file->client_id);
--	if (ret)
--		goto out_put_job;
--
- 	ret = rocket_copy_tasks(dev, file, job, rjob);
- 	if (ret)
--		goto out_cleanup_job;
-+		goto out_put_job;
- 
- 	ret = drm_gem_objects_lookup(file, u64_to_user_ptr(job->in_bo_handles),
- 				     job->in_bo_handle_count, &rjob->in_bos);
- 	if (ret)
--		goto out_cleanup_job;
-+		goto out_put_job;
- 
- 	rjob->in_bo_count = job->in_bo_handle_count;
- 
- 	ret = drm_gem_objects_lookup(file, u64_to_user_ptr(job->out_bo_handles),
- 				     job->out_bo_handle_count, &rjob->out_bos);
- 	if (ret)
--		goto out_cleanup_job;
-+		goto out_put_job;
- 
- 	rjob->out_bo_count = job->out_bo_handle_count;
- 
--	ret = rocket_job_push(rjob);
--	if (ret)
--		goto out_cleanup_job;
-+	ret = rocket_job_push(rjob, file);
- 
--out_cleanup_job:
--	if (ret)
--		drm_sched_job_cleanup(&rjob->base);
- out_put_job:
- 	rocket_job_put(rjob);
- 
-diff --git a/include/uapi/drm/rocket_accel.h b/include/uapi/drm/rocket_accel.h
-index d0685e372b792..6c852e3d00aa3 100644
---- a/include/uapi/drm/rocket_accel.h
-+++ b/include/uapi/drm/rocket_accel.h
-@@ -161,6 +161,9 @@ struct drm_rocket_job {
-  * struct drm_rocket_submit - ioctl argument for submitting commands to the NPU.
-  *
-  * The kernel will schedule the execution of these jobs in dependency order.
-+ * Dependencies, including those on jobs of earlier submissions, are only
-+ * given by the BOs listed in each struct drm_rocket_job. Jobs that don't
-+ * depend on each other may run concurrently on different cores.
-  */
- struct drm_rocket_submit {
- 	/**
+Jose Nieto (13):
+  crypto: amlogic: g12: drop CRYPTO_ALG_ALLOCATES_MEMORY
+  crypto: amlogic: hasher: add one-shot digest path
+  crypto: amlogic: drop unused field and stale includes
+  crypto: amlogic: fix probe and algorithm registration error paths
+  crypto: amlogic: fix setup descriptor lengths and CBC IV reload
+  crypto: amlogic: drop redundant A1 platform data
+  arm64: dts: amlogic: use the system clock for A1/S4 crypto
+  crypto: amlogic: fix hasher request completion and DMA context
+  crypto: amlogic: clear algorithm pointers on unregister
+  crypto: amlogic: minor cipher cleanups
+  crypto: amlogic: initialize flow completion before requesting IRQ
+  crypto: amlogic: keep the cipher key/IV buffer per request
+  crypto: amlogic: keep the bus clock enabled
 
-base-commit: 28f286b0dfa9610d4ee2447415e964e8bc603056
-prerequisite-patch-id: 5f2509e3f6505d397b609881d54814a3d7a47bd8
+ .../bindings/crypto/amlogic,gxl-crypto.yaml   |  32 +-
+ arch/arm64/boot/dts/amlogic/meson-a1.dtsi     |   8 +
+ arch/arm64/boot/dts/amlogic/meson-axg.dtsi    |   7 +
+ .../boot/dts/amlogic/meson-g12-common.dtsi    |   7 +
+ arch/arm64/boot/dts/amlogic/meson-gxl.dtsi    |   6 +-
+ arch/arm64/boot/dts/amlogic/meson-s4.dtsi     |   7 +
+ drivers/crypto/amlogic/Makefile               |   2 +-
+ drivers/crypto/amlogic/amlogic-gxl-cipher.c   | 621 ++++++++++++------
+ drivers/crypto/amlogic/amlogic-gxl-core.c     | 274 ++++----
+ drivers/crypto/amlogic/amlogic-gxl-hasher.c   | 512 +++++++++++++++
+ drivers/crypto/amlogic/amlogic-gxl.h          | 121 +++-
+ 11 files changed, 1224 insertions(+), 373 deletions(-)
+ create mode 100644 drivers/crypto/amlogic/amlogic-gxl-hasher.c
+
+base-commit: 3191063649dbf7c0d0b768e1f3655e4c5fc6edb5
 -- 
-2.43.0
+2.47.3
 
