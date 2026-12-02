@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796228405;
-	b=S2VqfVW19UBdWpMR4NjchBfqYDCbomfIq8ZuGLPuQWu+/bChuQfFXfNSqAzyrsLqF0Qm
-	 lExoevxo/RrgEgqU9scB54bemN9UrYOK6k8aWaSsYuE0hnt+rom9ZNPtmMeRWju70jAES
-	 BWa2eNtuKCWEIH6a2gSbKvoP874cjAaNnY8h2z22vcN3yMdHvC46M+YyxZZYcxgUUqinl
-	 stbE2ZohLkxQmDSw21LFVBAYXWEUgMWBVoBvdLcnBCc7S1WKjTPVOPirpuCWpM+K/QgfV
-	 YCOxNwQjr4D0HrCxJTNGUNHLXDuAAA8DKelAXPD7USJURSpRce1At6wfK6MDbHBPeAA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228405;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=28KtaGP1IjRR8Rne2i6U0KZE2g5i4q/ny5CGVL88Mt8=;
-	b=AzniVTrRcz/iDQJqU7zK2Gsij8KEuUwG0brVprr85JbAyXrWZxXhjl8w/kZQZ98EtlhX
-	 F1+Or0k8OsOeZoTovCa4tCj8NypzJEhTBajfseH9CR7UfQDY71YiS0gRNt0kyqi7lTr3M
-	 z8avySThRPbqKqzRLjqpuvO18rWBeC6BL0wi4eq7L44lHmHVA4B4PgwkqtXRkpcjNzpXC
-	 UTEPCGRRudJMZ7/tp25Je+rO9uqwBtrKMGEtVhadcV5cEvCF8agx4LQ+mI+I3xsvIEKTb
-	 1d0DLbhMTdsknVqMagX3UxQqJJozACIf0e+ogZDrWIMsKH+I1CKfDdUoI4V+fDRZ0gw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="POV9/Jgj";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.45
-Received: from mail-ot1-f45.google.com (mail-ot1-f45.google.com [209.85.210.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796228442;
+	b=Gi7b0KtoBIKpRhbS+Bs5UAkOVad0rxZ4Mz++UedrI37hy+ewcSjaiTdzDyQEyBiZ9Byb
+	 AQJUtjcr+8cvscFmIleSICThxwR1GvP5tyL3oYdnj3+ZXstRH48TbkIebb69vdRlApZyj
+	 XGwrE127FFEE4sDWz2DK4b11tK08SCZ1bbHYTu4f29v2c/eFvQXXy1T/8ioKBPeaNOamj
+	 bH2gvpUbzKvlcRF4RtIBDgYr0hGyFnN9BmKjcxDcpYxpttt1yfX9cJjM1LK8p29O3NcpZ
+	 XKXD0LkneHKZY19Fu3V7LXDmFmKjfloxMvwwLlSn2e9q1RrdHEmT0NVNxls6eIgSTIA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228442;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+EDz6EPCfQ3HveqMPlONbK9J6aVyiqC1riYSHI9xJeA=;
+	b=UO6rqlc5+yCfIlsWbnNvBSd6UPFbBPcE6EsfUOlux4FWZp/HO65lUBCk0+UDpmQOCYqd
+	 HobbNR//ckZkEbohKddkJ3N4pmi75rQ1+MO2aCHUT7KxL5z2aRZDAsfLmx1rmXwKBakP1
+	 cZc26LsZiKjxf/rI93L4u9Kj/2A9ox/+YpVmoYhk1gmPpGRBbwrAZ10PVdbphiuL+6E9H
+	 tRK5saslHJQdTnnHbLyuAZ7nfrSlfGWdKw6m5vw1rsStUQKKMt4Le2LBTyb1p5t06uMUW
+	 69MVoUQlChSqhWPAbJp946zrGiIB/SGa/vFszts5h3Za0hVASjm4NJ8H//5rW7CI0ug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YuuPrHQ7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6377E606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:20:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6377E606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B10C8606A31A;
+	Wed,  2 Dec 2026 16:20:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=POV9/Jgj
-Received: by mail-ot1-f45.google.com with SMTP id 46e09a7af769-862b3938d98so6415106a34.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:20:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796228404; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ORm2TvmoVpPriwRWnvXjwgwCs6kuWrthdkeIv3nhQX7MsWNpSa/yo3LX1rxWQfaUnx
-         PKXdXT4t7ztSKIED752F9vO7OS2SehGtej11Muf19+txynJtyrZu7ziQ3Lc4My/ojgK/
-         CyQRGv8W1GBWJxIz8xls7w8y7aRbD2GvoC4sXYdaigz1e+3vmi7JS3tMKqGvhqXDR0yZ
-         9iCLubEMLy9txXLvGDLlq8E6D8lVPaOqxiz6xSKi6he5EWA/Jjo9ZXeSem1b3++dr8P4
-         hBw2ffDDSAurxeUFjQQp5JwzBR9yYeT1VeeD75PNyzeoVWUF6Wb+i4aKcWSksgcGOR2M
-         g+bA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=28KtaGP1IjRR8Rne2i6U0KZE2g5i4q/ny5CGVL88Mt8=;
-        fh=2TRXsJ36iVgQR0QijNbm1Enwle+S58SZlJTJCxrcQWE=;
-        b=ka+sZyB+s50CKmtU8o8OSyd5k1ClmGIbPe5wwlLn0ibcfOZe85grrvzISy2Z5NXhnt
-         SX9wOGD3L0bPWMo3/QZZ99+M32hTE0cQWrbr+1sqDuvZ1sjwgfONwM5D8pWHK7vA5j+T
-         UKzm2GdOhR1/jcBnUVhs1CuTVLDygsWE0tjr+ghRj3LoMlI18oJGE/YTYLTyhdymOAzj
-         J7zZjGgz2ojEUcpV8QOufpCchwvwJwz1Ph+Q/sKF/OYgzm40YpIeadkZ+RdAXOjcdGvv
-         g1Xv3xFmeSIcC9fKQZzvRBL4rYYKDDMtxNHG5SI7+YH/an6l9B8bjmuf0fi3YCq0b8IB
-         7GRQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796228404; x=1796833204; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=28KtaGP1IjRR8Rne2i6U0KZE2g5i4q/ny5CGVL88Mt8=;
-        b=POV9/Jgj7IMNI/O9l2pm2q9J1iTAZ8kTP3egy5J3xM9FsBSTkkiMPDeRsHOo0DXUT+
-         74SgwhrsODWXTXScxNhYCd0rB1vqNuX6JWt16sLppe7dLzZiziMyjcG0AS26Zq4qrs7v
-         9GagvKJKKp9CqLMbJxBlsE0uxj0QjQDjhrHmiQmwFpwck+EZbJK8BghQk+YtWOKexdVg
-         XGRh1Si6Yj7zb/k4fZ6BwMEpnZ8Ne1OsvjJfJxGuAm9suLFIaiXEcmmZJ98yxRTwV0n1
-         k8oNg2pCAGak1nWJXbZiISzg+uph9FQ0L/WYx3mB3AejgfeAVoUZPQJQ4wvB0rjzBMOb
-         rbsA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228404; x=1796833204;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=28KtaGP1IjRR8Rne2i6U0KZE2g5i4q/ny5CGVL88Mt8=;
-        b=JJSvn+ve4uYmnv7Z+Lm7X2cDz/i8521X4bresJtQMwcSyupBOX7OWG1X8fEeNwS+5p
-         KBs8GVYnq6mhmaQOZEHzVYi3iWsa46KgTo3oIeTDlfmpZxYAWMBr4Sfc1xtZkX5AsnrH
-         NNdCY6Bl2P3ZHC13/vfMSevYjHWusfuSBk1cVectSVSATVRmmWYJwDbJwx0kKA7tT26Q
-         85WFWOI0STsVYhPY6EknUmJD76i9PqOr0kwXebDL6eOYM7frCQ987axk2NMunsj22cZ/
-         1Rj8xe4fy+nZDNi+mRHe1B5ioOIQzdKluUy7x/a5tLPRU/4/EeDG0jxPp2g6bj4zgDfq
-         4QzA==
-X-Forwarded-Encrypted: i=1; AL+hErGW1WYKBzIubl7Bu0OyAithAOxqymvKY8eap3oZzTWVyV/5H3d1KaHf62FDADHTs0KQ9ZpW+dOJR+ybJoc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Fqd+Zs6RXtKfObOQ/swiK22S1Dnxuhaegvp279AJf9MDQyIKM
-	WqKGYsrtu1mb+NIt0V8B5sScDufK/oEnU1MIsZPtCre9Hl03rsdDYfyg4capVwU70AID5IURw+I
-	k3R1TEx8P7pSETC+JtV4XEJAT/D6LwuE=
-X-Gm-Gg: AZFdTZdxPdpuRLpvN9NzqY6M/yvcawLowtgjN/1sT7SekwCsktgukY8bTvJWRwHZbW7
-	pU75XaujwgL1R0p2VibCqau4x5l4KRDw4adh/F/8f6kd4yOuF9vp5Y1q2i8/gwaIspP3dJ7JMuL
-	fdRYcVyLeone8RjUvlxpVc3tCdsDBquZDCQJlsy2hFnseqxcbBsQylFp0DoQA0hfgztmXrZ7tCH
-	F/HmoFkiCAKVgn4sge/ho4t827aIq8+kj5RBRALrY2XiGOLA+K1A2eNbmTvnXn2GFTHo5wzWjiW
-	MeHD42qUpoo5jArUSI/6WIUinG0AlNOGlk3phc918R+E6oshHOw72+FNISuJCfuVzGXfEh5TMDx
-	MtvgNzfmwd/3nYu513JmkVK6+clliwGXBQ2l1iw==
-X-Received: by 2002:a05:6830:6f0c:b0:863:acd7:a73b with SMTP id
- 46e09a7af769-863acd7b22bmr13946420a34.22.1796228404384; Wed, 02 Dec 2026
- 08:20:04 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YuuPrHQ7
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 94D591F000C1;
+	Wed,  2 Dec 2026 16:20:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796228442;
+	bh=+EDz6EPCfQ3HveqMPlONbK9J6aVyiqC1riYSHI9xJeA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YuuPrHQ702ZV+qQTGFYR0UywI+Ryw26Ce2tZwAR0Zb86mI8c5Zhk/ravtp/dSOGZX
+	 HRvI82RHra5Zk2Hzp30xO4NWEpWFfMaHG04p3sKy1RsO9BKCw8zc2AeLXwPLgpKT90
+	 PbzGGIalL5BwfVGkrLIKn7GBQTqNYMl5EGzIdpxCwrn9IV0PYqpv6lF7ANSkI1BSvb
+	 ARwLI4+o6fKw4Ks02m2dypYHieh8LbO9khxVUi0oLQvkFHbOFEcGhmYDqjSOt0/sjA
+	 9QhwELpqEy3WM9lccd2StuFnnZpf7X29zGcufdc1n4rtanofWnWa94715Hm+lWIuEN
+	 6izuheVB/PJRA==
+Date: Wed, 2 Dec 2026 17:20:38 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Philipp Zabel <p.zabel@pengutronix.de>, 
+	Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: birk.skyum@pm.me, linux-kernel@vger.kernel.org, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	linux-gpio@vger.kernel.org, linux-arm-msm@vger.kernel.org
+Subject: Re: [PATCH] reset: gpio: Keep reset-gpio device under the GPIO
+ controller device
+Message-ID: <eifiq3wdwijohfyyjhqpixgx5tr45euddqqqmu7ykbc7zemntz@vls7url3vcvj>
+References: <20261201-reset-gpio-parent-devlink-v1-1-5195e8b377c4@pm.me>
+ <618fb869a169e5783a0e079f33db512b17b094ce.camel@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,29 +60,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202145543.121935-1-himanshu.bakshi478@gmail.com>
- <axAzp_ANsU0bbCqv@stanley.mountain> <CAGLmz9L4JCvb5chc2kyO2ZWRHQARYRZc7AnyL_mUzHMiw83zyg@mail.gmail.com>
- <axA5HMGKTQ-xIi7z@stanley.mountain> <CAGLmz9+zqiY61xpuft93RzkH23r74U7-QGYjkzR-3ZKZyMGeag@mail.gmail.com>
- <2026120205-visa-storeroom-eb7e@gregkh>
-In-Reply-To: <2026120205-visa-storeroom-eb7e@gregkh>
-From: Himanshu Bakshi <himanshu.bakshi478@gmail.com>
-Date: Wed, 2 Dec 2026 21:49:53 +0530
-X-Gm-Features: Aa3M54poZFuriNtmPJn2oSdE1JKii5a5GbCBjvA4DQtbMyXoNN5x8yNXOyg7EzQ
-Message-ID: <CAGLmz9KbLABoJjQvTDvSW8MQqdGzXGHe8UUcjVMxnq8Twxhoog@mail.gmail.com>
-Subject: Re: [PATCH v1] staging: sm750fb: add hardware-accelerated color
- imageblit support
-To: Greg KH <gregkh@linuxfoundation.org>
-Cc: Dan Carpenter <error27@gmail.com>, sudip.mukherjee@gmail.com, 
-	teddy.wang@siliconmotion.com, linux-fbdev@vger.kernel.org, 
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <618fb869a169e5783a0e079f33db512b17b094ce.camel@pengutronix.de>
 
-Hi Greg,
+On Tue, Dec 01, 2026 at 05:57:36PM +0100, Philipp Zabel wrote:
+> On Di, 2026-12-01 at 17:28 +0100, Birk Skyum via B4 Relay wrote:
+> > From: Birk Skyum <birk.skyum@pm.me>
+> > 
+> > reset-gpio auxiliary devices are persistent subsystem devices that are
+> > never removed, but they are created as children of the GPIO device
+> > (gpiochipN). That GPIO device is unregistered whenever the GPIO
+> > controller's driver unbinds and recreated when it binds again.
+> > 
+> > On a Lenovo Yoga Slim 7x (X1E80100), the WSA884x speaker amplifiers
+> > share reset GPIOs on the LPASS LPI pin controller. Because that
+> > controller depends on clocks supplied by the audio DSP, it unbinds and
+> > rebinds whenever the ADSP restarts (such as after crash recovery,
+> > driver reload, or resuming from hibernation). The reset-gpio auxiliary
+> > devices are then left attached to the deleted GPIO device, subsequent
+> > probes fail with "really_probe: driver_sysfs_add failed", the speakers
+> > never acquire their reset line, and the sound card cannot return.
+> > 
+> > Parent the reset-gpio auxiliary device under the GPIO device's parent
+> > (the GPIO controller device, which persists across driver unbind/rebind)
+> > when available, and add a DL_FLAG_AUTOPROBE_CONSUMER device link to it
+> > so the reset-gpio driver unbinds with the controller and probes again
+> > once it returns. Tested on a Lenovo Yoga Slim 7x across ADSP reloads
+> > and five consecutive hibernation cycles.
+> > 
+> > Fixes: 46dae84a90f9 ("reset: make the provider of reset-gpios the parent of the reset device")
+> > Signed-off-by: Birk Skyum <birk.skyum@pm.me>
+> > ---
+> >  drivers/reset/core.c | 28 +++++++++++++++++++++++++---
+> >  1 file changed, 25 insertions(+), 3 deletions(-)
+> > 
+> > diff --git a/drivers/reset/core.c b/drivers/reset/core.c
+> > index 38e189d04..09bb7784c 100644
+> > --- a/drivers/reset/core.c
+> > +++ b/drivers/reset/core.c
+> > @@ -1015,7 +1015,7 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
+> >  	struct property_entry properties[3] = { };
+> >  	unsigned int offset, flags, lflags;
+> >  	struct reset_gpio_lookup *rgpio_dev;
+> > -	struct device *parent;
+> > +	struct device *gdev_dev, *parent;
+> >  	int ret, prop = 0;
+> >  
+> >  	/*
+> > @@ -1070,9 +1070,20 @@ static int __reset_add_reset_gpio_device(struct fwnode_handle *fwnode,
+> >  	}
+> >  
+> >  	lflags = GPIO_PERSISTENT | (flags & GPIO_ACTIVE_LOW);
+> > -	parent = gpio_device_to_device(gdev);
+> > +	gdev_dev = gpio_device_to_device(gdev);
+> >  	properties[prop++] = PROPERTY_ENTRY_STRING("compatible", "reset-gpio");
+> > -	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", parent->fwnode, offset, lflags);
+> > +	properties[prop++] = PROPERTY_ENTRY_GPIO("reset-gpios", gdev_dev->fwnode, offset, lflags);
+> > +
+> > +	/*
+> > +	 * The reset-gpio device is never removed, but the GPIO device goes
+> > +	 * away whenever the GPIO controller's driver unbinds, for example the
+> > +	 * LPASS pin controller when the audio DSP restarts. A reset-gpio
+> > +	 * device left under the old GPIO device can never bind again
+> > +	 * ("driver_sysfs_add failed"). Put it under the device that provides
+> > +	 * the GPIO controller instead, which stays, and link it to that
+> > +	 * device below so it follows the controller's driver.
+> > +	 */
+> > +	parent = gdev_dev->parent ?: gdev_dev;
+> >  
+> >  	/* Not freed on success, because it is persisent subsystem data. */
+> >  	rgpio_dev = kzalloc_obj(*rgpio_dev);
+> 
+> This part is already covered by [1].
+> 
+> [1] https://lore.kernel.org/all/20261026-b4-reset-gpio-parent-to-gpio-controller-v1-1-11549e6ea930@oss.qualcomm.com/
+>
+> Could you test if that fixes your issue?
+>
 
-Understood. I will hold off on adding new hardware functionality until
-I have access to the actual hardware to test it.
+Cc'ing Abel.
 
-Thank you for the guidance.
+Abel: do you plan to follow up on your patch (squash it with Tyler's?)
+and address my comments wrt the commit message wording?
 
-Thanks and Regards,
-Himanshu Bakshi
+Thanks,
+Bartosz
