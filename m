@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236869;
-	b=snJ0ktqc2zbk2KM4Zd747UTXslZaVVTHwQbQUS70NaG6L1SXLGnz9DERg7MXf/ayJdU6
-	 hybcT87e4tPjApJ4Yqk7SF8PorNJQ8mlb5gbqp8/J8YeloOJzQ4KvYPyoEFybSoQjVR8w
-	 d2JsGprkGiV/inQ8I6iWHkOoJlznim0jqMr2TDx0VXI9BwLAcGVJUG0LZ8kNHxdTHpII5
-	 2X7oM31rPMy2T194Vw3B5S6eK764Ihls8Qsf/kLTq2lqc6Wijj1ioL8rxPwOBdA6aGXWw
-	 +OHCczHV7itlsDLIUr0WJwVoDDZil4DEqYkXSwQj4v0NbjHsK4QUaN01q9HyOzlBzmg==
+	t=1796236875;
+	b=TtBM49t34yKSGVfJXVmKjIPaHtZ7FeYnDsOaAdwRbS6vWmczu7dKwL4bNCzhTdcHxavN
+	 DPQ2wYoFi17Rj0JXlfkdkzGusVZW2srZDRHEQ+gCuLpuop8tRojdwq3SEdh9ZVxm9FD3o
+	 nAuYhn4zQCjb+bG98Z3045XWrkJpo+/b/1y+5UryEWiyMjMfLUaumZISFjWMwmypQdzGq
+	 7i1xQpno9E7Xts7o3fn6pvwVZacLpEdAe2hsr4NqmZE+3I4cg6ZHkUeJP0Nl+5fqdR4dQ
+	 1bgnF5BO8u+jYBZlb2dmkJ0x0Y8kpKx/PnpCzqxQkm0/7yGjJtoj4h+8ihC+5mKeh9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236869;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236875;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=IvlkEiFNaUDGgEfoaJLYJlIWfV2e4SNHDH7pXirICxA=;
-	b=BhPA4mKI6zkxN398QjL3K42ixCW2xGeBWUKh9/+sdqfIuA2raw0sUdUaXZSByS0oEMiP
-	 0jcbXF4f0Iskz/qhwtrSfILi6ah2jyNMm2m4/9ML1/no5snHepMU2SwwUm5Et2eNqH5+8
-	 FHddf6+rwIjimeazc8cmCaIePpQLGDvLnwRkEgASGXR8z5ONR2wyoKOf7VZ89mp+U5eDP
-	 W480Ndd5y9L9r2YvaZEJ3ZnCqXqsanF837BIzeV8JBbd11dqTsSPD0fKzfT0BOuu2BWRF
-	 dvkJAKjj/1Xouk8UQwSc4mcgZlcv3hDDoyMUVBjGvqOkR2yl+PUWuhl6x6j4AEFpWFg==
+	bh=JnaF+duQW6g4Nq7xwch6+GIcuel9r/NYUm/EwFEefEU=;
+	b=aCpIBupmb707jQiKxo5Ixv0Vy6RmnWvZCcOsZVFx9v9fPC448OE6GpNxVb4qtOy3UCrW
+	 VXD+4w2cTHFUuFz7pBtc5W5A7v1lWFAZjbvQ/TiRwMzTPn8HNiimFdvIAcgHUWEkPqvZd
+	 TJhSUEJQuu4KfVIOrDkh5mcoOLxG6/5UliSbD+eOfK27k5Sg8rpf+gIHneCfFhR6LC2P2
+	 j5ENBU+gIZVxaF07hrg59pxih+u4V3dNyG+e10keWY//w+9B4IxWFebD6pwo0UlyoJZql
+	 ygS9LBj6xrgXIjI+5uaYKYpbnS7VCwR39CU05E3bDpiwnMQEP4MExbNG4EPM40eFVrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mJx9EtMy;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UOpjR2wD;
+	arc=none smtp.remote-ip=74.125.82.69
+Received: from mail-dl1-f69.google.com (mail-dl1-f69.google.com [74.125.82.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CDEE60A2613
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:41:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CDEE60A2613
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EA7F606A68A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:41:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EA7F606A68A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mJx9EtMy
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-702a3e438dbso10936500eaf.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:41:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UOpjR2wD
+Received: by mail-dl1-f69.google.com with SMTP id a92af1059eb24-1b56c696405so8179878c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:41:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796236866; x=1796841666; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796236870; x=1796841670; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=IvlkEiFNaUDGgEfoaJLYJlIWfV2e4SNHDH7pXirICxA=;
-        b=mJx9EtMyvTc/jYHKBk6irjydSdY4vn8rwzJbQE5N6TIlKC9LRKidqBvcJ2MghpfWkJ
-         Oe0OlxPn+bd9ZrxYNUwrVbsAosS0EU+biK5cCLznnL1wrcjR6lxvaiyMi64qURSCe9KK
-         JZZYQvA67/KANob3+vtaQ+IzpfO9857ELZ4JXeAp7Bw1saWm1C6ZeVPJ8WGBSSLdSTxt
-         N20DhzFSt7PH/UmE8dKcJ5O8OeAKcTj6ARTs7VhykU2A0AdZB5N4sgGku5vmMJIDm5TY
-         ZtOuLcBFJIIgDI8fXjS4P+kyA83bki0O/j4zauqDRg541E/S6peS52nmZ4dYMwq7CBUM
-         ICfg==
+        bh=JnaF+duQW6g4Nq7xwch6+GIcuel9r/NYUm/EwFEefEU=;
+        b=UOpjR2wDKYXbNqVChO2GD8BgRLREG5iqEIfnSrMeYgx5nF37Jrzv68OmzbIbYH7PFJ
+         4Ycm84jBjrR2kHILj/ZWiV/vzmvuC4/AWXQJaiU+9UsiT+3nnj/iXzdJ2cOcC6Stx7ao
+         nqBFGcc5dIMAb7m1cPSNSPPVcPfIRduE0JJdZ3UKfuTZK6qRpvsmO1d3+UD0RIulEm2L
+         Mauf+waltsQ+dTwQeA142MfSpdi078K/QQYgVMiI/FhQl3ugdRaKWBJyE8lBcVksE+bq
+         wH1KuyfgYQyhK+9RCjRyfnjtnAquN6PrDwR/plP8OcdlIPoinnVGjj/rNTbHLl3nWcUk
+         osig==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236866; x=1796841666;
+        d=1e100.net; s=20260707; t=1796236870; x=1796841670;
         h=content-transfer-encoding:content-type:cc:to:from:subject
          :message-id:references:mime-version:in-reply-to:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=IvlkEiFNaUDGgEfoaJLYJlIWfV2e4SNHDH7pXirICxA=;
-        b=K0m5d9M69lzhleAnP0dnqaB7krmFwAmkadqd/c5yWDSjkiq1CRLy/MMQHaJXlbo7H2
-         yf4Wp+0D5bdvLYB45gnfrpIcEkWONhPzDC8SLn2mw9rsOUi3rEbJmyn9we49sSEuttt9
-         jKLSulGcD5n7+qgR8FPHolt5e6tGhkmHiikU7XNWjBKgUgpYt7XR+u0IGeZ//04C6qkr
-         TCLg6nFkbCKPYSXIUAHVtf7RzNdjg8YicSTENSP0xYokyG3aIe8d0ty/uIN/3n7Y+nPS
-         iBGfNB0QUBjXYDX4JkQSLZncNRXqaJQr5K1dTLF4URKEAbYezJ9dkqcOZbw2QPHTbrsr
-         fMJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHhSpruWKmMoAzIkYWrU5+fzQVlXvWBYTHPEfHNe6Iz7bBBGZ+Ptho7hAfNI56+rBIk0AlGc+jD0XZWoQo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hfbynXsHWdvcEZcY2UVBCqIKkAYl+WP0RmKNwU+Sbehr4CTX+
-	YDE7nc2wYTCcaJ/5xpL7JoQ2h7cQuvNaywNCWg2cTnG4KabUTv07C8ZTdpcDJ6xKHWMKUOSg6q+
-	jfl45+NlO5A==
-X-Received: from oobeu17.prod.google.com ([2002:a05:6820:3091:b0:716:84f6:89ba])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:4a85:b0:70d:ae12:71c5
- with SMTP id 006d021491bc7-71b39544ce7mr27599859eaf.66.1796236866072; Wed, 02
- Dec 2026 10:41:06 -0800 (PST)
-Date: Wed,  2 Dec 2026 10:40:12 -0800
+        bh=JnaF+duQW6g4Nq7xwch6+GIcuel9r/NYUm/EwFEefEU=;
+        b=c1fweGH2MMMETZFyDplmVTTjvd3UO0OcjRnWOUtnuMoxMxY/NPdHTwuFTXMYnVDn7O
+         cwWdk7X1tAbxNwTm2RvhUDDCXgP2SirNPFah3CrnHDVz5IvZBLA7AmMQEGl+dceVj7x+
+         GdDIwVl5W6WTUTSvncEuJvu5v82tUM5Qv9Jg3owg1LHje+RmKZNXWV5mCCn9IlEhxNKd
+         GvMfoBheUhZUgVNJ/Sp41jx1SzyS2bv49xjvenATesDRADAMCe1om+tQGL4o6ImApI08
+         gc/DC4c/CPxzd2rqin+Lp63qR/fUrW8Ieh7jKYj8XIo2vuPsCTPLnjEw7KQ+OHXDOXzH
+         zccg==
+X-Forwarded-Encrypted: i=1; AL+hErHOiWtbKlO2psa7RVQVLnmrYZP1opXsFC4jS0ZuEZOZPtKOhosyEyi99wDzfGaMarMHbs3ogIHpKyU5uNA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ZB6pd6DoMt41Nr6STs9tiTtO/cLJbZpuR+cikA5yAUjgmEruV
+	sdOuT8skSFNfaEMirGr3Y19TMhjtfjd09zA55hG0/stlm3k49QzPhhdcNCyh0/WMnyBD8lctkky
+	sY+blkF23Lg==
+X-Received: from dlah1.prod.google.com ([2002:a05:701b:2601:b0:1b5:1d0c:b35a])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:cccd:20b0:1ab:aaf3:389d
+ with SMTP id a92af1059eb24-1b5568234c2mr40167147c88.1.1796236869536; Wed, 02
+ Dec 2026 10:41:09 -0800 (PST)
+Date: Wed,  2 Dec 2026 10:40:14 -0800
 In-Reply-To: <cover.1796231664.git.irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,8 +82,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1796231664.git.irogers@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <305f5c0efc4ccbf41af8af8d599f7c20ef35a387.1796231665.git.irogers@google.com>
-Subject: [PATCH v2 07/36] perf vendor events intel: Update broadwell events
+Message-ID: <d93b92212f2899fdd6034053f835c858a4818786.1796231665.git.irogers@google.com>
+Subject: [PATCH v2 09/36] perf vendor events intel: Update broadwellx events
  and TMA metrics to 5.32
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
@@ -106,26 +106,33 @@ fb5375f
   https://github.com/intel/perfmon/commit/e4e1b41d06c3bf197bd8e60484b43e02f=
 bc20b67
 
-Re-generate broadwell events and metrics with create_perf_json.py:
+Re-generate broadwellx events and metrics with create_perf_json.py:
 
-- Fix counter count initialization in counter.json.
+- Emit ExtSel on QPI events matching uncore_snbep.c event_ext.
+- Recover mixed-case QPI_DATA_BANDWIDTH uncore events from CSV mapping.
 - Filter TMA Related metrics and Sample-with references to available
   events/metrics.
 - Prune unused metric groups from metricgroups.json.
+- Clean up punctuation in uncore-cache.json description.
 
+Fixes: 5e241aad6205 ("perf vendor events intel: Refresh broadwellx metrics =
+and events")
+Fixes: a75d905d64de ("perf vendor events: Update BroadwellX events/metrics"=
+)
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- .../arch/x86/broadwell/bdw-metrics.json       | 53 +++++++++----------
- .../arch/x86/broadwell/counter.json           |  2 +-
- .../arch/x86/broadwell/metricgroups.json      | 14 -----
- 3 files changed, 27 insertions(+), 42 deletions(-)
+ .../arch/x86/broadwellx/bdx-metrics.json      |  59 ++++----
+ .../arch/x86/broadwellx/metricgroups.json     |  12 --
+ .../arch/x86/broadwellx/uncore-cache.json     |   2 +-
+ .../x86/broadwellx/uncore-interconnect.json   | 140 ++++++++++++++++++
+ 4 files changed, 173 insertions(+), 40 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/x86/broadwell/bdw-metrics.json b/to=
-ols/perf/pmu-events/arch/x86/broadwell/bdw-metrics.json
-index cd59e4a666b2..389abd793de5 100644
---- a/tools/perf/pmu-events/arch/x86/broadwell/bdw-metrics.json
-+++ b/tools/perf/pmu-events/arch/x86/broadwell/bdw-metrics.json
-@@ -92,7 +92,7 @@
+diff --git a/tools/perf/pmu-events/arch/x86/broadwellx/bdx-metrics.json b/t=
+ools/perf/pmu-events/arch/x86/broadwellx/bdx-metrics.json
+index 6b914b29bff9..aeabbf0efb5f 100644
+--- a/tools/perf/pmu-events/arch/x86/broadwellx/bdx-metrics.json
++++ b/tools/perf/pmu-events/arch/x86/broadwellx/bdx-metrics.json
+@@ -294,7 +294,7 @@
          "MetricGroup": "BvIO;TopdownL4;tma_L4_group;tma_microcode_sequence=
 r_group",
          "MetricName": "tma_assists",
@@ -156,7 +163,7 @@ Y_WB_ASSIST",
          "ScaleUnit": "100%"
      },
      {
-@@ -123,7 +123,7 @@
+@@ -325,7 +325,7 @@
          "MetricName": "tma_branch_mispredicts",
          "MetricThreshold": "tma_branch_mispredicts > 0.1 & tma_bad_specula=
 tion > 0.15",
@@ -176,7 +183,7 @@ cs: tma_mispredicts_resteers",
          "ScaleUnit": "100%"
      },
      {
-@@ -160,7 +160,7 @@
+@@ -362,7 +362,7 @@
          "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
 tma_L4_group;tma_issueSyncxn;tma_l3_bound_group",
          "MetricName": "tma_contested_accesses",
@@ -199,11 +206,11 @@ re read by another Logical Processor on a different Physical Core. Examples=
 aring such as modified locked variables; and false sharing. Sample with: ME=
 M_LOAD_UOPS_L3_HIT_RETIRED.XSNP_HITM_PS;MEM_LOAD_UOPS_L3_HIT_RETIRED.XSNP_M=
 ISS_PS. Related metrics: tma_data_sharing, tma_false_sharing, tma_machine_c=
-lears",
+lears, tma_remote_cache",
          "ScaleUnit": "100%"
      },
      {
-@@ -181,7 +181,7 @@
+@@ -383,7 +383,7 @@
          "MetricGroup": "BvMS;Offcore;Snoop;TopdownL4;tma_L4_group;tma_issu=
 eSyncxn;tma_l3_bound_group",
          "MetricName": "tma_data_sharing",
@@ -222,11 +229,11 @@ g accesses. Data shared by multiple Logical Processors (even just read shar=
 ed) may cause increased access latency due to cache coherency. Excessive da=
 ta sharing can drastically harm multithreaded performance. Sample with: MEM=
 _LOAD_UOPS_L3_HIT_RETIRED.XSNP_HIT_PS. Related metrics: tma_contested_acces=
-ses, tma_false_sharing, tma_machine_clears",
+ses, tma_false_sharing, tma_machine_clears, tma_remote_cache",
          "ScaleUnit": "100%"
      },
      {
-@@ -190,7 +190,7 @@
+@@ -392,7 +392,7 @@
          "MetricGroup": "BvCB;TopdownL3;tma_L3_group;tma_core_bound_group",
          "MetricName": "tma_divider",
          "MetricThreshold": "tma_divider > 0.2 & (tma_core_bound > 0.1 & tm=
@@ -244,7 +251,7 @@ ith: ARITH.FPU_DIV_ACTIVE",
          "ScaleUnit": "100%"
      },
      {
-@@ -235,7 +235,7 @@
+@@ -437,7 +437,7 @@
          "MetricGroup": "BvMS;DataSharing;LockCont;Offcore;Snoop;TopdownL4;=
 tma_L4_group;tma_issueSyncxn;tma_store_bound_group",
          "MetricName": "tma_false_sharing",
@@ -260,13 +267,14 @@ ata-elements mapped into the same cache line. Sample with: OCR.DEMAND_RFO.L=
 was handling synchronizations due to False Sharing. False Sharing is a mult=
 ithreading hiccup; where multiple Logical Processors contend on different d=
 ata-elements mapped into the same cache line. Sample with: MEM_LOAD_UOPS_L3=
-_HIT_RETIRED.XSNP_HITM_PS;OFFCORE_RESPONSE.DEMAND_RFO.L3_HIT.SNOOP_HITM. Re=
-lated metrics: tma_contested_accesses, tma_data_sharing, tma_machine_clears=
-",
+_HIT_RETIRED.XSNP_HITM_PS;MEM_LOAD_UOPS_L3_MISS_RETIRED.REMOTE_HITM_PS;OFFC=
+ORE_RESPONSE.DEMAND_RFO.LLC_HIT.HITM_OTHER_CORE;OFFCORE_RESPONSE.DEMAND_RFO=
+.LLC_MISS.REMOTE_HITM. Related metrics: tma_contested_accesses, tma_data_sh=
+aring, tma_machine_clears, tma_remote_cache",
          "ScaleUnit": "100%"
      },
      {
-@@ -245,7 +245,7 @@
+@@ -447,7 +447,7 @@
          "MetricGroup": "BvMB;MemoryBW;TopdownL4;tma_L4_group;tma_issueBW;t=
 ma_issueSL;tma_issueSmSt;tma_l1_bound_group",
          "MetricName": "tma_fb_full",
@@ -289,7 +297,7 @@ ndwidth, tma_sq_full, tma_store_latency",
          "ScaleUnit": "100%"
      },
      {
-@@ -274,7 +274,7 @@
+@@ -476,7 +476,7 @@
          "MetricGroup": "HPC;TopdownL3;tma_L3_group;tma_light_operations_gr=
 oup",
          "MetricName": "tma_fp_arith",
@@ -306,7 +314,7 @@ n and FMA double-counting prior to NVL.",
          "ScaleUnit": "100%"
      },
      {
-@@ -283,7 +283,7 @@
+@@ -485,7 +485,7 @@
          "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
 group;tma_issue2P",
          "MetricName": "tma_fp_scalar",
@@ -325,7 +333,7 @@ _6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -292,7 +292,7 @@
+@@ -494,7 +494,7 @@
          "MetricGroup": "Compute;Flops;TopdownL4;tma_L4_group;tma_fp_arith_=
 group;tma_issue2P",
          "MetricName": "tma_fp_vector",
@@ -344,7 +352,7 @@ _0, tma_port_1, tma_port_5, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -301,7 +301,7 @@
+@@ -503,7 +503,7 @@
          "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
 _group;tma_issue2P",
          "MetricName": "tma_fp_vector_128b",
@@ -363,7 +371,7 @@ ort_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -310,7 +310,7 @@
+@@ -512,7 +512,7 @@
          "MetricGroup": "Compute;Flops;TopdownL5;tma_L5_group;tma_fp_vector=
 _group;tma_issue2P",
          "MetricName": "tma_fp_vector_256b",
@@ -382,9 +390,9 @@ ort_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -661,7 +661,7 @@
-         "MetricExpr": "64 * (UNC_ARB_TRK_REQUESTS.ALL + UNC_ARB_COH_TRK_RE=
-QUESTS.ALL) / 1e6 / tma_info_system_time / 1e3",
+@@ -863,7 +863,7 @@
+         "MetricExpr": "64 * (UNC_M_CAS_COUNT.RD + UNC_M_CAS_COUNT.WR) / 1e=
+9 / tma_info_system_time",
          "MetricGroup": "HPC;MemOffcore;MemoryBW;SoC;tma_issueBW",
          "MetricName": "tma_info_system_dram_bw_use",
 -        "PublicDescription": "Average external Memory Bandwidth Use for re=
@@ -396,7 +404,23 @@ ads and writes [GB / sec]. Related metrics: tma_fb_full, tma_mem_bandwidth,=
      },
      {
          "BriefDescription": "Giga Floating Point Operations Per Second",
-@@ -807,7 +807,7 @@
+@@ -945,6 +945,12 @@
+         "MetricGroup": "Power",
+         "MetricName": "tma_info_system_turbo_utilization"
+     },
++    {
++        "BriefDescription": "Measured Average Uncore Frequency for the SoC=
+ [GHz] - CBB frequency",
++        "MetricExpr": "tma_info_system_socket_clks / 1e9 / tma_info_system=
+_time",
++        "MetricGroup": "SoC",
++        "MetricName": "tma_info_system_uncore_frequency"
++    },
+     {
+         "BriefDescription": "Per-Logical Processor actual clocks when the =
+Logical Processor is active.",
+         "MetricExpr": "CPU_CLK_UNHALTED.THREAD",
+@@ -1024,7 +1030,7 @@
          "MetricGroup": "CacheHits;MemoryBound;TmaL3mem;TopdownL3;tma_L3_gr=
 oup;tma_memory_bound_group",
          "MetricName": "tma_l3_bound",
@@ -413,7 +437,7 @@ d increase performance. Sample with: MEM_LOAD_UOPS_RETIRED.L3_HIT_PS",
          "ScaleUnit": "100%"
      },
      {
-@@ -817,7 +817,7 @@
+@@ -1034,7 +1040,7 @@
          "MetricGroup": "BvML;MemoryLat;TopdownL4;tma_L4_group;tma_issueLat=
 ;tma_l3_bound_group",
          "MetricName": "tma_l3_hit_latency",
@@ -436,7 +460,7 @@ s: tma_mem_latency",
          "ScaleUnit": "100%"
      },
      {
-@@ -826,7 +826,7 @@
+@@ -1043,7 +1049,7 @@
          "MetricGroup": "MemoryBound;Offcore;TmaL3mem;TopdownL3;tma_L3_grou=
 p;tma_memory_bound_group",
          "MetricName": "tma_l3_miss_bound",
@@ -453,7 +477,7 @@ TIRED.L3_MISS_PS",
          "ScaleUnit": "100%"
      },
      {
-@@ -854,7 +854,6 @@
+@@ -1071,14 +1077,13 @@
          "MetricGroup": "TopdownL5;tma_L5_group;tma_ports_utilized_3m_group=
 ",
          "MetricName": "tma_load_op_utilization",
@@ -464,32 +488,28 @@ UOPS_DISPATCHED.PORT_2_3",
          "ScaleUnit": "100%"
      },
      {
-@@ -875,7 +874,7 @@
-         "MetricName": "tma_machine_clears",
-         "MetricThreshold": "tma_machine_clears > 0.1 & tma_bad_speculation=
- > 0.15",
-         "MetricgroupNoGroup": "TopdownL2",
--        "PublicDescription": "This metric represents fraction of slots the=
- CPU has wasted due to Machine Clears.  These slots are either wasted by uo=
-ps fetched prior to the clear; or stalls the out-of-order portion of the ma=
-chine needs to recover its state after the clear. For example; this can hap=
-pen due to memory ordering Nukes (e.g. Memory Disambiguation) or Self-Modif=
-ying-Code (SMC) nukes. Sample with: MACHINE_CLEARS.COUNT. Related metrics: =
-tma_clears_resteers, tma_contested_accesses, tma_data_sharing, tma_false_sh=
-aring, tma_l1_bound, tma_microcode_sequencer, tma_ms_switches, tma_remote_c=
-ache",
-+        "PublicDescription": "This metric represents fraction of slots the=
- CPU has wasted due to Machine Clears.  These slots are either wasted by uo=
-ps fetched prior to the clear; or stalls the out-of-order portion of the ma=
-chine needs to recover its state after the clear. For example; this can hap=
-pen due to memory ordering Nukes (e.g. Memory Disambiguation) or Self-Modif=
-ying-Code (SMC) nukes. Sample with: MACHINE_CLEARS.COUNT. Related metrics: =
-tma_clears_resteers, tma_contested_accesses, tma_data_sharing, tma_false_sh=
-aring, tma_l1_bound, tma_microcode_sequencer, tma_ms_switches",
-         "ScaleUnit": "100%"
-     },
-     {
-@@ -884,7 +883,7 @@
+         "BriefDescription": "This metric estimates fraction of cycles whil=
+e the memory subsystem was handling loads from local memory",
+         "MetricConstraint": "NO_GROUP_EVENTS",
+         "MetricExpr": "200 * (MEM_LOAD_UOPS_L3_MISS_RETIRED.LOCAL_DRAM * (=
+1 + MEM_LOAD_UOPS_RETIRED.HIT_LFB / (MEM_LOAD_UOPS_RETIRED.L2_HIT + MEM_LOA=
+D_UOPS_RETIRED.L3_HIT + MEM_LOAD_UOPS_L3_HIT_RETIRED.XSNP_HIT + MEM_LOAD_UO=
+PS_L3_HIT_RETIRED.XSNP_HITM + MEM_LOAD_UOPS_L3_HIT_RETIRED.XSNP_MISS + MEM_=
+LOAD_UOPS_L3_MISS_RETIRED.LOCAL_DRAM + MEM_LOAD_UOPS_L3_MISS_RETIRED.REMOTE=
+_DRAM + MEM_LOAD_UOPS_L3_MISS_RETIRED.REMOTE_HITM + MEM_LOAD_UOPS_L3_MISS_R=
+ETIRED.REMOTE_FWD))) / tma_info_thread_clks",
+-        "MetricGroup": "Server;TopdownL5;tma_L5_group;tma_mem_latency_grou=
+p",
++        "MetricGroup": "TopdownL5;tma_L5_group;tma_mem_latency_group",
+         "MetricName": "tma_local_mem",
+         "MetricThreshold": "tma_local_mem > 0.1 & (tma_mem_latency > 0.1 &=
+ (tma_l3_miss_bound > 0.1 & (tma_memory_bound > 0.2 & tma_backend_bound > 0=
+.2)))",
+         "PublicDescription": "This metric estimates fraction of cycles whi=
+le the memory subsystem was handling loads from local memory. Caching will =
+improve the latency and increase performance. Sample with: MEM_LOAD_UOPS_L3=
+_MISS_RETIRED.LOCAL_DRAM_PS",
+@@ -1111,7 +1116,7 @@
          "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
 ssueBW;tma_l3_miss_bound_group",
          "MetricName": "tma_mem_bandwidth",
@@ -518,7 +538,7 @@ se, tma_sq_full",
          "ScaleUnit": "100%"
      },
      {
-@@ -922,7 +921,7 @@
+@@ -1149,7 +1154,7 @@
          "MetricGroup": "BadSpec;BrMispredicts;BvMP;TopdownL4;tma_L4_group;=
 tma_branch_resteers_group;tma_issueBM",
          "MetricName": "tma_mispredicts_resteers",
@@ -534,7 +554,7 @@ n at execution stage. Related metrics: tma_branch_mispredicts",
          "ScaleUnit": "100%"
      },
      {
-@@ -940,7 +939,7 @@
+@@ -1167,7 +1172,7 @@
          "MetricGroup": "FetchLat;MicroSeq;TopdownL3;tma_L3_group;tma_fetch=
 _latency_group;tma_issueMC;tma_issueMS;tma_issueMV;tma_issueSO",
          "MetricName": "tma_ms_switches",
@@ -566,7 +586,7 @@ esteers, tma_l1_bound, tma_machine_clears, tma_microcode_sequencer",
          "ScaleUnit": "100%"
      },
      {
-@@ -949,7 +948,7 @@
+@@ -1176,7 +1181,7 @@
          "MetricGroup": "Compute;TopdownL6;tma_L6_group;tma_alu_op_utilizat=
 ion_group;tma_issue2P",
          "MetricName": "tma_port_0",
@@ -584,7 +604,7 @@ tma_port_5, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -958,7 +957,7 @@
+@@ -1185,7 +1190,7 @@
          "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
 p;tma_issue2P",
          "MetricName": "tma_port_1",
@@ -602,7 +622,7 @@ utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -994,7 +993,7 @@
+@@ -1221,7 +1226,7 @@
          "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
 p;tma_issue2P",
          "MetricName": "tma_port_5",
@@ -620,7 +640,7 @@ a_port_1, tma_port_6, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -1003,7 +1002,7 @@
+@@ -1230,7 +1235,7 @@
          "MetricGroup": "TopdownL6;tma_L6_group;tma_alu_op_utilization_grou=
 p;tma_issue2P",
          "MetricName": "tma_port_6",
@@ -638,7 +658,7 @@ ma_port_1, tma_port_5, tma_ports_utilized_2",
          "ScaleUnit": "100%"
      },
      {
-@@ -1049,7 +1048,7 @@
+@@ -1276,7 +1281,7 @@
          "MetricGroup": "PortsUtil;TopdownL4;tma_L4_group;tma_issue2P;tma_p=
 orts_utilization_group",
          "MetricName": "tma_ports_utilized_2",
@@ -662,7 +682,7 @@ ctor_256b, tma_port_0, tma_port_1, tma_port_5, tma_port_6",
          "ScaleUnit": "100%"
      },
      {
-@@ -1095,7 +1094,7 @@
+@@ -1342,7 +1347,7 @@
          "MetricGroup": "BvMB;MemoryBW;Offcore;TopdownL4;tma_L4_group;tma_i=
 ssueBW;tma_l3_bound_group",
          "MetricName": "tma_sq_full",
@@ -679,26 +699,11 @@ oth hardware SMT threads (Logical Processors). Related metrics: tma_fb_full=
          "ScaleUnit": "100%"
      },
      {
-diff --git a/tools/perf/pmu-events/arch/x86/broadwell/counter.json b/tools/=
-perf/pmu-events/arch/x86/broadwell/counter.json
-index 1be6522e2bbc..84c6046266a6 100644
---- a/tools/perf/pmu-events/arch/x86/broadwell/counter.json
-+++ b/tools/perf/pmu-events/arch/x86/broadwell/counter.json
-@@ -16,7 +16,7 @@
-     },
-     {
-         "Unit": "cbox_0",
--        "CountersNumFixed": 1,
-+        "CountersNumFixed": "1",
-         "CountersNumGeneric": "0"
-     }
- ]
-\ No newline at end of file
-diff --git a/tools/perf/pmu-events/arch/x86/broadwell/metricgroups.json b/t=
-ools/perf/pmu-events/arch/x86/broadwell/metricgroups.json
-index 9e6160e6b6a8..29c6fc61c281 100644
---- a/tools/perf/pmu-events/arch/x86/broadwell/metricgroups.json
-+++ b/tools/perf/pmu-events/arch/x86/broadwell/metricgroups.json
+diff --git a/tools/perf/pmu-events/arch/x86/broadwellx/metricgroups.json b/=
+tools/perf/pmu-events/arch/x86/broadwellx/metricgroups.json
+index 9e6160e6b6a8..4a6ab47c42f5 100644
+--- a/tools/perf/pmu-events/arch/x86/broadwellx/metricgroups.json
++++ b/tools/perf/pmu-events/arch/x86/broadwellx/metricgroups.json
 @@ -33,11 +33,8 @@
      "HPC": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
 adsheet",
@@ -722,7 +727,7 @@ adsheet",
 cs spreadsheet",
      "MemoryBW": "Grouping from Top-down Microarchitecture Analysis Metrics=
  spreadsheet",
-@@ -53,11 +50,9 @@
+@@ -53,7 +50,6 @@
      "Pipeline": "Grouping from Top-down Microarchitecture Analysis Metrics=
  spreadsheet",
      "PortsUtil": "Grouping from Top-down Microarchitecture Analysis Metric=
@@ -737,15 +742,7 @@ adsheet",
 preadsheet",
      "SMT": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
 adsheet",
--    "Server": "Grouping from Top-down Microarchitecture Analysis Metrics s=
-preadsheet",
-     "Snoop": "Grouping from Top-down Microarchitecture Analysis Metrics sp=
-readsheet",
-     "SoC": "Grouping from Top-down Microarchitecture Analysis Metrics spre=
-adsheet",
-     "Summary": "Grouping from Top-down Microarchitecture Analysis Metrics =
-spreadsheet",
-@@ -81,16 +76,12 @@
+@@ -81,16 +77,12 @@
      "tma_bad_speculation_group": "Metrics contributing to tma_bad_speculat=
 ion category",
      "tma_branch_resteers_group": "Metrics contributing to tma_branch_reste=
@@ -773,7 +770,7 @@ category",
      "tma_issue2P": "Metrics related by the issue $issue2P",
      "tma_issueBM": "Metrics related by the issue $issueBM",
      "tma_issueBW": "Metrics related by the issue $issueBW",
-@@ -107,21 +98,16 @@
+@@ -107,21 +99,17 @@
      "tma_issueSpSt": "Metrics related by the issue $issueSpSt",
      "tma_issueSyncxn": "Metrics related by the issue $issueSyncxn",
      "tma_issueTLB": "Metrics related by the issue $issueTLB",
@@ -789,7 +786,7 @@ tions category",
 utilization category",
 -    "tma_machine_clears_group": "Metrics contributing to tma_machine_clear=
 s category",
--    "tma_mem_latency_group": "Metrics contributing to tma_mem_latency cate=
+     "tma_mem_latency_group": "Metrics contributing to tma_mem_latency cate=
 gory",
      "tma_memory_bound_group": "Metrics contributing to tma_memory_bound ca=
 tegory",
@@ -809,6 +806,1870 @@ gory",
      "tma_store_op_utilization_group": "Metrics contributing to tma_store_o=
 p_utilization category"
  }
+diff --git a/tools/perf/pmu-events/arch/x86/broadwellx/uncore-cache.json b/=
+tools/perf/pmu-events/arch/x86/broadwellx/uncore-cache.json
+index 8f6955615bfd..6d88cda63ab7 100644
+--- a/tools/perf/pmu-events/arch/x86/broadwellx/uncore-cache.json
++++ b/tools/perf/pmu-events/arch/x86/broadwellx/uncore-cache.json
+@@ -108,7 +108,7 @@
+         "Unit": "CBOX"
+     },
+     {
+-        "BriefDescription": "LLC misses - Uncacheable reads (from cpu) . D=
+erived from unc_c_tor_inserts.miss_opcode",
++        "BriefDescription": "LLC misses - Uncacheable reads (from cpu). De=
+rived from unc_c_tor_inserts.miss_opcode",
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "LLC_MISSES.UNCACHEABLE",
+diff --git a/tools/perf/pmu-events/arch/x86/broadwellx/uncore-interconnect.=
+json b/tools/perf/pmu-events/arch/x86/broadwellx/uncore-interconnect.json
+index 56d729c8e946..45bb7a9d1a7e 100644
+--- a/tools/perf/pmu-events/arch/x86/broadwellx/uncore-interconnect.json
++++ b/tools/perf/pmu-events/arch/x86/broadwellx/uncore-interconnect.json
+@@ -1,4 +1,24 @@
+ [
++    {
++        "BriefDescription": "Number of non data (control) flits transmitte=
+d. Derived from unc_q_txl_flits_g0.non_data",
++        "Counter": "0,1,2,3",
++        "EventName": "QPI_CTL_BANDWIDTH_TX",
++        "PerPkg": "1",
++        "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  It includes filters for Idle, protocol, and Data Flits.  E=
+ach flit is made up of 80 bits of information (in addition to some ECC data=
+).  In full-width (L0) mode, flits are made up of four fits, each of which =
+contains 20 bits of data (along with some additional ECC data).   In half-w=
+idth (L0p) mode, the fits are only 10 bits, and therefore it takes twice as=
+ many fits to transmit a flit.  When one talks about QPI speed (for example=
+, 8.0 GT/s), the transfers here refer to fits.  Therefore, in L0, the syste=
+m will transfer 1 flit at the rate of 1/4th the QPI speed.  One can calcula=
+te the bandwidth of the link by taking: flits*80b/time.  Note that this is =
+not the same as data bandwidth.  For example, when we are transferring a 64=
+B cacheline across QPI, we will break it into 9 flits -- 1 with header info=
+rmation and 8 with 64 bits of actual data and an additional 16 bits of othe=
+r information.  To calculate data bandwidth, one should therefore do: data =
+flits * 8B / time (for L0) or 4B instead of 8B for L0p.; Number of non-NULL=
+ non-data flits transmitted across QPI.  This basically tracks the protocol=
+ overhead on the QPI link.  One can get a good picture of the QPI-link char=
+acteristics by evaluating the protocol flits, data flits, and idle/null fli=
+ts.  This includes the header flits for data packets.",
++        "ScaleUnit": "8Bytes",
++        "UMask": "0x4",
++        "Unit": "QPI"
++    },
++    {
++        "BriefDescription": "Number of data flits transmitted. Derived fro=
+m unc_q_txl_flits_g0.data",
++        "Counter": "0,1,2,3",
++        "EventName": "QPI_DATA_BANDWIDTH_TX",
++        "PerPkg": "1",
++        "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  It includes filters for Idle, protocol, and Data Flits.  E=
+ach flit is made up of 80 bits of information (in addition to some ECC data=
+).  In full-width (L0) mode, flits are made up of four fits, each of which =
+contains 20 bits of data (along with some additional ECC data).   In half-w=
+idth (L0p) mode, the fits are only 10 bits, and therefore it takes twice as=
+ many fits to transmit a flit.  When one talks about QPI speed (for example=
+, 8.0 GT/s), the transfers here refer to fits.  Therefore, in L0, the syste=
+m will transfer 1 flit at the rate of 1/4th the QPI speed.  One can calcula=
+te the bandwidth of the link by taking: flits*80b/time.  Note that this is =
+not the same as data bandwidth.  For example, when we are transferring a 64=
+B cacheline across QPI, we will break it into 9 flits -- 1 with header info=
+rmation and 8 with 64 bits of actual data and an additional 16 bits of othe=
+r information.  To calculate data bandwidth, one should therefore do: data =
+flits * 8B / time (for L0) or 4B instead of 8B for L0p.; Number of data fli=
+ts transmitted over QPI.  Each flit contains 64b of data.  This includes bo=
+th DRS and NCB data flits (coherent and non-coherent).  This can be used to=
+ calculate the data bandwidth of the QPI link.  One can get a good picture =
+of the QPI-link characteristics by evaluating the protocol flits, data flit=
+s, and idle/null flits.  This does not include the header flits that go in =
+data packets.",
++        "ScaleUnit": "8Bytes",
++        "UMask": "0x2",
++        "Unit": "QPI"
++    },
+     {
+         "BriefDescription": "Total Write Cache Occupancy; Any Source",
+         "Counter": "0,1",
+@@ -546,6 +566,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x38",
+         "EventName": "UNC_Q_CTO_COUNT",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of CTO (cluster trigger ou=
+ts) events that were asserted across the two slots.  If both slots trigger =
+in a given cycle, the event will increment by 2.  You can use edge detect t=
+o count the number of cases when both events triggered.",
+         "Unit": "QPI"
+@@ -690,6 +711,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1E",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN0.DRS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN0 c=
+redit was consumed (i.e. message uses a VN0 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN0 credit for the DRS message class.",
+         "UMask": "0x1",
+@@ -700,6 +722,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1E",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN0.HOM",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN0 c=
+redit was consumed (i.e. message uses a VN0 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN0 credit for the HOM message class.",
+         "UMask": "0x8",
+@@ -710,6 +733,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1E",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN0.NCB",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN0 c=
+redit was consumed (i.e. message uses a VN0 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN0 credit for the NCB message class.",
+         "UMask": "0x2",
+@@ -720,6 +744,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1E",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN0.NCS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN0 c=
+redit was consumed (i.e. message uses a VN0 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN0 credit for the NCS message class.",
+         "UMask": "0x4",
+@@ -730,6 +755,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1E",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN0.NDR",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN0 c=
+redit was consumed (i.e. message uses a VN0 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN0 credit for the NDR message class.",
+         "UMask": "0x20",
+@@ -740,6 +766,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1E",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN0.SNP",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN0 c=
+redit was consumed (i.e. message uses a VN0 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN0 credit for the SNP message class.",
+         "UMask": "0x10",
+@@ -750,6 +777,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x39",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN1.DRS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN1 c=
+redit was consumed (i.e. message uses a VN1 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN1 credit for the DRS message class.",
+         "UMask": "0x1",
+@@ -760,6 +788,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x39",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN1.HOM",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN1 c=
+redit was consumed (i.e. message uses a VN1 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN1 credit for the HOM message class.",
+         "UMask": "0x8",
+@@ -770,6 +799,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x39",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN1.NCB",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN1 c=
+redit was consumed (i.e. message uses a VN1 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN1 credit for the NCB message class.",
+         "UMask": "0x2",
+@@ -780,6 +810,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x39",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN1.NCS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN1 c=
+redit was consumed (i.e. message uses a VN1 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN1 credit for the NCS message class.",
+         "UMask": "0x4",
+@@ -790,6 +821,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x39",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN1.NDR",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN1 c=
+redit was consumed (i.e. message uses a VN1 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN1 credit for the NDR message class.",
+         "UMask": "0x20",
+@@ -800,6 +832,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x39",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VN1.SNP",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VN1 c=
+redit was consumed (i.e. message uses a VN1 credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+; VN1 credit for the SNP message class.",
+         "UMask": "0x10",
+@@ -810,6 +843,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1D",
+         "EventName": "UNC_Q_RxL_CREDITS_CONSUMED_VNA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of times that an RxQ VNA c=
+redit was consumed (i.e. message uses a VNA credit for the Rx Buffer).  Thi=
+s includes packets that went through the RxQ and those that were bypasssed.=
+",
+         "Unit": "QPI"
+@@ -828,6 +862,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xF",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_DRS.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors DRS flits only.",
+         "UMask": "0x1",
+@@ -838,6 +873,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xF",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_DRS.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors DRS flits only.",
+         "UMask": "0x2",
+@@ -848,6 +884,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x12",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_HOM.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors HOM flits only.",
+         "UMask": "0x1",
+@@ -858,6 +895,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x12",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_HOM.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors HOM flits only.",
+         "UMask": "0x2",
+@@ -868,6 +906,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x10",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_NCB.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors NCB flits only.",
+         "UMask": "0x1",
+@@ -878,6 +917,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x10",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_NCB.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors NCB flits only.",
+         "UMask": "0x2",
+@@ -888,6 +928,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x11",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_NCS.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors NCS flits only.",
+         "UMask": "0x1",
+@@ -898,6 +939,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x11",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_NCS.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors NCS flits only.",
+         "UMask": "0x2",
+@@ -908,6 +950,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x14",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_NDR.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors NDR flits only.",
+         "UMask": "0x1",
+@@ -918,6 +961,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x14",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_NDR.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors NDR flits only.",
+         "UMask": "0x2",
+@@ -928,6 +972,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x13",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_SNP.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors SNP flits only.",
+         "UMask": "0x1",
+@@ -938,6 +983,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x13",
+         "EventName": "UNC_Q_RxL_CYCLES_NE_SNP.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of cycles that the QPI RxQ=
+ was not empty.  Generally, when data is transmitted across QPI, it will by=
+pass the RxQ and pass directly to the ring interface.  If things back up ge=
+tting transmitted onto the ring, however, it may need to allocate into this=
+ buffer, thus increasing the latency.  This event can be used in conjunctio=
+n with the Flit Buffer Occupancy Accumulator event to calculate the average=
+ occupancy.  This monitors SNP flits only.",
+         "UMask": "0x2",
+@@ -958,6 +1004,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2",
+         "EventName": "UNC_Q_RxL_FLITS_G1.DRS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for SNP, HOM, and DRS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the total number of flits received over QPI on the DRS (Data Respo=
+nse) channel.  DRS flits are used to transmit data with coherency.  This do=
+es not count data flits received over the NCB channel which transmits non-c=
+oherent data.",
+         "UMask": "0x18",
+@@ -968,6 +1015,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2",
+         "EventName": "UNC_Q_RxL_FLITS_G1.DRS_DATA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for SNP, HOM, and DRS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the total number of data flits received over QPI on the DRS (Data =
+Response) channel.  DRS flits are used to transmit data with coherency.  Th=
+is does not count data flits received over the NCB channel which transmits =
+non-coherent data.  This includes only the data flits (not the header).",
+         "UMask": "0x8",
+@@ -978,6 +1026,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2",
+         "EventName": "UNC_Q_RxL_FLITS_G1.DRS_NONDATA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for SNP, HOM, and DRS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the total number of protocol flits received over QPI on the DRS (D=
+ata Response) channel.  DRS flits are used to transmit data with coherency.=
+  This does not count data flits received over the NCB channel which transm=
+its non-coherent data.  This includes only the header flits (not the data).=
+  This includes extended headers.",
+         "UMask": "0x10",
+@@ -988,6 +1037,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2",
+         "EventName": "UNC_Q_RxL_FLITS_G1.HOM",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for SNP, HOM, and DRS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the number of flits received over QPI on the home channel.",
+         "UMask": "0x6",
+@@ -998,6 +1048,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2",
+         "EventName": "UNC_Q_RxL_FLITS_G1.HOM_NONREQ",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for SNP, HOM, and DRS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the number of non-request flits received over QPI on the home chan=
+nel.  These are most commonly snoop responses, and this event can be used a=
+s a proxy for that.",
+         "UMask": "0x4",
+@@ -1008,6 +1059,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2",
+         "EventName": "UNC_Q_RxL_FLITS_G1.HOM_REQ",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for SNP, HOM, and DRS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the number of data request received over QPI on the home channel. =
+ This basically counts the number of remote memory requests received over Q=
+PI.  In conjunction with the local read count in the Home Agent, one can ca=
+lculate the number of LLC Misses.",
+         "UMask": "0x2",
+@@ -1018,6 +1070,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2",
+         "EventName": "UNC_Q_RxL_FLITS_G1.SNP",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for SNP, HOM, and DRS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the number of snoop request flits received over QPI.  These reques=
+ts are contained in the snoop channel.  This does not include snoop respons=
+es, which are received on the home channel.",
+         "UMask": "0x1",
+@@ -1028,6 +1081,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3",
+         "EventName": "UNC_Q_RxL_FLITS_G2.NCB",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for NDR, NCB, and NCS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Number of Non-Coherent Bypass flits.  These packets are generally used to=
+ transmit non-coherent data across QPI.",
+         "UMask": "0xc",
+@@ -1038,6 +1092,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3",
+         "EventName": "UNC_Q_RxL_FLITS_G2.NCB_DATA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for NDR, NCB, and NCS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Number of Non-Coherent Bypass data flits.  These flits are generally used=
+ to transmit non-coherent data across QPI.  This does not include a count o=
+f the DRS (coherent) data flits.  This only counts the data flits, not the =
+NCB headers.",
+         "UMask": "0x4",
+@@ -1048,6 +1103,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3",
+         "EventName": "UNC_Q_RxL_FLITS_G2.NCB_NONDATA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for NDR, NCB, and NCS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Number of Non-Coherent Bypass non-data flits.  These packets are generall=
+y used to transmit non-coherent data across QPI, and the flits counted here=
+ are for headers and other non-data flits.  This includes extended headers.=
+",
+         "UMask": "0x8",
+@@ -1058,6 +1114,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3",
+         "EventName": "UNC_Q_RxL_FLITS_G2.NCS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for NDR, NCB, and NCS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Number of NCS (non-coherent standard) flits received over QPI.    This in=
+cludes extended headers.",
+         "UMask": "0x10",
+@@ -1068,6 +1125,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3",
+         "EventName": "UNC_Q_RxL_FLITS_G2.NDR_AD",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for NDR, NCB, and NCS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the total number of flits received over the NDR (Non-Data Response=
+) channel.  This channel is used to send a variety of protocol flits includ=
+ing grants and completions.  This is only for NDR packets to the local sock=
+et which use the AK ring.",
+         "UMask": "0x1",
+@@ -1078,6 +1136,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3",
+         "EventName": "UNC_Q_RxL_FLITS_G2.NDR_AK",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits received from the=
+ QPI Link.  This is one of three groups that allow us to track flits.  It i=
+ncludes filters for NDR, NCB, and NCS message classes.  Each flit is made u=
+p of 80 bits of information (in addition to some ECC data).  In full-width =
+(L0) mode, flits are made up of four fits, each of which contains 20 bits o=
+f data (along with some additional ECC data).   In half-width (L0p) mode, t=
+he fits are only 10 bits, and therefore it takes twice as many fits to tran=
+smit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), the t=
+ransfers here refer to fits.  Therefore, in L0, the system will transfer 1 =
+flit at the rate of 1/4th the QPI speed.  One can calculate the bandwidth o=
+f the link by taking: flits*80b/time.  Note that this is not the same as da=
+ta bandwidth.  For example, when we are transferring a 64B cacheline across=
+ QPI, we will break it into 9 flits -- 1 with header information and 8 with=
+ 64 bits of actual data and an additional 16 bits of other information.  To=
+ calculate data bandwidth, one should therefore do: data flits * 8B / time.=
+; Counts the total number of flits received over the NDR (Non-Data Response=
+) channel.  This channel is used to send a variety of protocol flits includ=
+ing grants and completions.  This is only for NDR packets destined for Rout=
+e-thru to a remote socket.",
+         "UMask": "0x2",
+@@ -1097,6 +1156,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x9",
+         "EventName": "UNC_Q_RxL_INSERTS_DRS.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only DRS flits.",
+         "UMask": "0x1",
+@@ -1107,6 +1167,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x9",
+         "EventName": "UNC_Q_RxL_INSERTS_DRS.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only DRS flits.",
+         "UMask": "0x2",
+@@ -1117,6 +1178,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xC",
+         "EventName": "UNC_Q_RxL_INSERTS_HOM.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only HOM flits.",
+         "UMask": "0x1",
+@@ -1127,6 +1189,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xC",
+         "EventName": "UNC_Q_RxL_INSERTS_HOM.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only HOM flits.",
+         "UMask": "0x2",
+@@ -1137,6 +1200,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xA",
+         "EventName": "UNC_Q_RxL_INSERTS_NCB.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only NCB flits.",
+         "UMask": "0x1",
+@@ -1147,6 +1211,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xA",
+         "EventName": "UNC_Q_RxL_INSERTS_NCB.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only NCB flits.",
+         "UMask": "0x2",
+@@ -1157,6 +1222,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xB",
+         "EventName": "UNC_Q_RxL_INSERTS_NCS.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only NCS flits.",
+         "UMask": "0x1",
+@@ -1167,6 +1233,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xB",
+         "EventName": "UNC_Q_RxL_INSERTS_NCS.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only NCS flits.",
+         "UMask": "0x2",
+@@ -1177,6 +1244,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xE",
+         "EventName": "UNC_Q_RxL_INSERTS_NDR.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only NDR flits.",
+         "UMask": "0x1",
+@@ -1187,6 +1255,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xE",
+         "EventName": "UNC_Q_RxL_INSERTS_NDR.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only NDR flits.",
+         "UMask": "0x2",
+@@ -1197,6 +1266,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xD",
+         "EventName": "UNC_Q_RxL_INSERTS_SNP.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only SNP flits.",
+         "UMask": "0x1",
+@@ -1207,6 +1277,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0xD",
+         "EventName": "UNC_Q_RxL_INSERTS_SNP.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of allocations into the QPI Rx Flit B=
+uffer.  Generally, when data is transmitted across QPI, it will bypass the =
+RxQ and pass directly to the ring interface.  If things back up getting tra=
+nsmitted onto the ring, however, it may need to allocate into this buffer, =
+thus increasing the latency.  This event can be used in conjunction with th=
+e Flit Buffer Occupancy event in order to calculate the average flit buffer=
+ lifetime.  This monitors only SNP flits.",
+         "UMask": "0x2",
+@@ -1226,6 +1297,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x15",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_DRS.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors DRS flits only.",
+         "UMask": "0x1",
+@@ -1236,6 +1308,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x15",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_DRS.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors DRS flits only.",
+         "UMask": "0x2",
+@@ -1246,6 +1319,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x18",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_HOM.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors HOM flits only.",
+         "UMask": "0x1",
+@@ -1256,6 +1330,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x18",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_HOM.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors HOM flits only.",
+         "UMask": "0x2",
+@@ -1266,6 +1341,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x16",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_NCB.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors NCB flits only.",
+         "UMask": "0x1",
+@@ -1276,6 +1352,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x16",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_NCB.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors NCB flits only.",
+         "UMask": "0x2",
+@@ -1286,6 +1363,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x17",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_NCS.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors NCS flits only.",
+         "UMask": "0x1",
+@@ -1296,6 +1374,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x17",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_NCS.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors NCS flits only.",
+         "UMask": "0x2",
+@@ -1306,6 +1385,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1A",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_NDR.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors NDR flits only.",
+         "UMask": "0x1",
+@@ -1316,6 +1396,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1A",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_NDR.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors NDR flits only.",
+         "UMask": "0x2",
+@@ -1326,6 +1407,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x19",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_SNP.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors SNP flits only.",
+         "UMask": "0x1",
+@@ -1336,6 +1418,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x19",
+         "EventName": "UNC_Q_RxL_OCCUPANCY_SNP.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Accumulates the number of elements in the QP=
+I RxQ in each cycle.  Generally, when data is transmitted across QPI, it wi=
+ll bypass the RxQ and pass directly to the ring interface.  If things back =
+up getting transmitted onto the ring, however, it may need to allocate into=
+ this buffer, thus increasing the latency.  This event can be used in conju=
+nction with the Flit Buffer Not Empty event to calculate average occupancy,=
+ or with the Flit Buffer Allocations event to track average lifetime.  This=
+ monitors SNP flits only.",
+         "UMask": "0x2",
+@@ -1346,6 +1429,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "UNC_Q_RxL_STALLS_VN0.BGF_DRS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 0; Stalled a packet from the HOM message class because ther=
+e were not enough BGF credits.  In bypass mode, we will stall on the packet=
+ boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x1",
+@@ -1356,6 +1440,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "UNC_Q_RxL_STALLS_VN0.BGF_HOM",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 0; Stalled a packet from the DRS message class because ther=
+e were not enough BGF credits.  In bypass mode, we will stall on the packet=
+ boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x8",
+@@ -1366,6 +1451,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "UNC_Q_RxL_STALLS_VN0.BGF_NCB",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 0; Stalled a packet from the SNP message class because ther=
+e were not enough BGF credits.  In bypass mode, we will stall on the packet=
+ boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x2",
+@@ -1376,6 +1462,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "UNC_Q_RxL_STALLS_VN0.BGF_NCS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 0; Stalled a packet from the NDR message class because ther=
+e were not enough BGF credits.  In bypass mode, we will stall on the packet=
+ boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x4",
+@@ -1386,6 +1473,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "UNC_Q_RxL_STALLS_VN0.BGF_NDR",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 0; Stalled a packet from the NCS message class because ther=
+e were not enough BGF credits.  In bypass mode, we will stall on the packet=
+ boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x20",
+@@ -1396,6 +1484,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "UNC_Q_RxL_STALLS_VN0.BGF_SNP",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 0; Stalled a packet from the NCB message class because ther=
+e were not enough BGF credits.  In bypass mode, we will stall on the packet=
+ boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x10",
+@@ -1406,6 +1495,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "UNC_Q_RxL_STALLS_VN0.EGRESS_CREDITS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 0; Stalled a packet because there were insufficient BGF cre=
+dits.  For details on a message class granularity, use the Egress Credit Oc=
+cupancy events.",
+         "UMask": "0x40",
+@@ -1416,6 +1506,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x35",
+         "EventName": "UNC_Q_RxL_STALLS_VN0.GV",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 0; Stalled because a GV transition (frequency transition) w=
+as taking place.",
+         "UMask": "0x80",
+@@ -1426,6 +1517,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3A",
+         "EventName": "UNC_Q_RxL_STALLS_VN1.BGF_DRS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 1.; Stalled a packet from the HOM message class because the=
+re were not enough BGF credits.  In bypass mode, we will stall on the packe=
+t boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x1",
+@@ -1436,6 +1528,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3A",
+         "EventName": "UNC_Q_RxL_STALLS_VN1.BGF_HOM",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 1.; Stalled a packet from the DRS message class because the=
+re were not enough BGF credits.  In bypass mode, we will stall on the packe=
+t boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x8",
+@@ -1446,6 +1539,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3A",
+         "EventName": "UNC_Q_RxL_STALLS_VN1.BGF_NCB",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 1.; Stalled a packet from the SNP message class because the=
+re were not enough BGF credits.  In bypass mode, we will stall on the packe=
+t boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x2",
+@@ -1456,6 +1550,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3A",
+         "EventName": "UNC_Q_RxL_STALLS_VN1.BGF_NCS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 1.; Stalled a packet from the NDR message class because the=
+re were not enough BGF credits.  In bypass mode, we will stall on the packe=
+t boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x4",
+@@ -1466,6 +1561,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3A",
+         "EventName": "UNC_Q_RxL_STALLS_VN1.BGF_NDR",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 1.; Stalled a packet from the NCS message class because the=
+re were not enough BGF credits.  In bypass mode, we will stall on the packe=
+t boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x20",
+@@ -1476,6 +1572,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x3A",
+         "EventName": "UNC_Q_RxL_STALLS_VN1.BGF_SNP",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of stalls trying to send to R3QPI on =
+Virtual Network 1.; Stalled a packet from the NCB message class because the=
+re were not enough BGF credits.  In bypass mode, we will stall on the packe=
+t boundary, while in RxQ mode we will stall on the flit boundary.",
+         "UMask": "0x10",
+@@ -1559,6 +1656,7 @@
+         "BriefDescription": "Flits Transferred - Group 1; DRS Flits (both =
+Header and Data)",
+         "Counter": "0,1,2,3",
+         "EventName": "UNC_Q_TxL_FLITS_G1.DRS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for SNP, HOM, and DRS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the total number of flits transmitted over QPI on the DRS (Da=
+ta Response) channel.  DRS flits are used to transmit data with coherency."=
+,
+         "UMask": "0x18",
+@@ -1568,6 +1666,7 @@
+         "BriefDescription": "Flits Transferred - Group 1; DRS Data Flits",
+         "Counter": "0,1,2,3",
+         "EventName": "UNC_Q_TxL_FLITS_G1.DRS_DATA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for SNP, HOM, and DRS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the total number of data flits transmitted over QPI on the DR=
+S (Data Response) channel.  DRS flits are used to transmit data with cohere=
+ncy.  This does not count data flits transmitted over the NCB channel which=
+ transmits non-coherent data.  This includes only the data flits (not the h=
+eader).",
+         "UMask": "0x8",
+@@ -1577,6 +1676,7 @@
+         "BriefDescription": "Flits Transferred - Group 1; DRS Header Flits=
+",
+         "Counter": "0,1,2,3",
+         "EventName": "UNC_Q_TxL_FLITS_G1.DRS_NONDATA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for SNP, HOM, and DRS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the total number of protocol flits transmitted over QPI on th=
+e DRS (Data Response) channel.  DRS flits are used to transmit data with co=
+herency.  This does not count data flits transmitted over the NCB channel w=
+hich transmits non-coherent data.  This includes only the header flits (not=
+ the data).  This includes extended headers.",
+         "UMask": "0x10",
+@@ -1586,6 +1686,7 @@
+         "BriefDescription": "Flits Transferred - Group 1; HOM Flits",
+         "Counter": "0,1,2,3",
+         "EventName": "UNC_Q_TxL_FLITS_G1.HOM",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for SNP, HOM, and DRS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the number of flits transmitted over QPI on the home channel.=
+",
+         "UMask": "0x6",
+@@ -1595,6 +1696,7 @@
+         "BriefDescription": "Flits Transferred - Group 1; HOM Non-Request =
+Flits",
+         "Counter": "0,1,2,3",
+         "EventName": "UNC_Q_TxL_FLITS_G1.HOM_NONREQ",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for SNP, HOM, and DRS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the number of non-request flits transmitted over QPI on the h=
+ome channel.  These are most commonly snoop responses, and this event can b=
+e used as a proxy for that.",
+         "UMask": "0x4",
+@@ -1604,6 +1706,7 @@
+         "BriefDescription": "Flits Transferred - Group 1; HOM Request Flit=
+s",
+         "Counter": "0,1,2,3",
+         "EventName": "UNC_Q_TxL_FLITS_G1.HOM_REQ",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for SNP, HOM, and DRS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the number of data request transmitted over QPI on the home c=
+hannel.  This basically counts the number of remote memory requests transmi=
+tted over QPI.  In conjunction with the local read count in the Home Agent,=
+ one can calculate the number of LLC Misses.",
+         "UMask": "0x2",
+@@ -1613,6 +1716,7 @@
+         "BriefDescription": "Flits Transferred - Group 1; SNP Flits",
+         "Counter": "0,1,2,3",
+         "EventName": "UNC_Q_TxL_FLITS_G1.SNP",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for SNP, HOM, and DRS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the number of snoop request flits transmitted over QPI.  Thes=
+e requests are contained in the snoop channel.  This does not include snoop=
+ responses, which are transmitted on the home channel.",
+         "UMask": "0x1",
+@@ -1623,6 +1727,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1",
+         "EventName": "UNC_Q_TxL_FLITS_G2.NCB",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for NDR, NCB, and NCS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Number of Non-Coherent Bypass flits.  These packets are generally us=
+ed to transmit non-coherent data across QPI.",
+         "UMask": "0xc",
+@@ -1633,6 +1738,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1",
+         "EventName": "UNC_Q_TxL_FLITS_G2.NCB_DATA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for NDR, NCB, and NCS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Number of Non-Coherent Bypass data flits.  These flits are generally=
+ used to transmit non-coherent data across QPI.  This does not include a co=
+unt of the DRS (coherent) data flits.  This only counts the data flits, not=
+ the NCB headers.",
+         "UMask": "0x4",
+@@ -1643,6 +1749,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1",
+         "EventName": "UNC_Q_TxL_FLITS_G2.NCB_NONDATA",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for NDR, NCB, and NCS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Number of Non-Coherent Bypass non-data flits.  These packets are gen=
+erally used to transmit non-coherent data across QPI, and the flits counted=
+ here are for headers and other non-data flits.  This includes extended hea=
+ders.",
+         "UMask": "0x8",
+@@ -1653,6 +1760,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1",
+         "EventName": "UNC_Q_TxL_FLITS_G2.NCS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for NDR, NCB, and NCS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Number of NCS (non-coherent standard) flits transmitted over QPI.   =
+ This includes extended headers.",
+         "UMask": "0x10",
+@@ -1663,6 +1771,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1",
+         "EventName": "UNC_Q_TxL_FLITS_G2.NDR_AD",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for NDR, NCB, and NCS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the total number of flits transmitted over the NDR (Non-Data =
+Response) channel.  This channel is used to send a variety of protocol flit=
+s including grants and completions.  This is only for NDR packets to the lo=
+cal socket which use the AK ring.",
+         "UMask": "0x1",
+@@ -1673,6 +1782,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1",
+         "EventName": "UNC_Q_TxL_FLITS_G2.NDR_AK",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Counts the number of flits transmitted acros=
+s the QPI Link.  This is one of three groups that allow us to track flits. =
+ It includes filters for NDR, NCB, and NCS message classes.  Each flit is m=
+ade up of 80 bits of information (in addition to some ECC data).  In full-w=
+idth (L0) mode, flits are made up of four fits, each of which contains 20 b=
+its of data (along with some additional ECC data).   In half-width (L0p) mo=
+de, the fits are only 10 bits, and therefore it takes twice as many fits to=
+ transmit a flit.  When one talks about QPI speed (for example, 8.0 GT/s), =
+the transfers here refer to fits.  Therefore, in L0, the system will transf=
+er 1 flit at the rate of 1/4th the QPI speed.  One can calculate the bandwi=
+dth of the link by taking: flits*80b/time.  Note that this is not the same =
+as data bandwidth.  For example, when we are transferring a 64B cacheline a=
+cross QPI, we will break it into 9 flits -- 1 with header information and 8=
+ with 64 bits of actual data and an additional 16 bits of other information=
+.  To calculate data bandwidth, one should therefore do: data flits * 8B / =
+time.; Counts the total number of flits transmitted over the NDR (Non-Data =
+Response) channel.  This channel is used to send a variety of protocol flit=
+s including grants and completions.  This is only for NDR packets destined =
+for Route-thru to a remote socket.",
+         "UMask": "0x2",
+@@ -1701,6 +1811,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x26",
+         "EventName": "UNC_Q_TxR_AD_HOM_CREDIT_ACQUIRED.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of link layer credits into the R3 (fo=
+r transactions across the BGF) acquired each cycle. Flow Control FIFO for H=
+ome messages on AD.",
+         "UMask": "0x1",
+@@ -1711,6 +1822,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x26",
+         "EventName": "UNC_Q_TxR_AD_HOM_CREDIT_ACQUIRED.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of link layer credits into the R3 (fo=
+r transactions across the BGF) acquired each cycle. Flow Control FIFO for H=
+ome messages on AD.",
+         "UMask": "0x2",
+@@ -1721,6 +1833,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x22",
+         "EventName": "UNC_Q_TxR_AD_HOM_CREDIT_OCCUPANCY.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of li=
+nk layer credits into the R3 (for transactions across the BGF) available in=
+ each cycle.  Flow Control FIFO for HOM messages on AD.",
+         "UMask": "0x1",
+@@ -1731,6 +1844,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x22",
+         "EventName": "UNC_Q_TxR_AD_HOM_CREDIT_OCCUPANCY.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of li=
+nk layer credits into the R3 (for transactions across the BGF) available in=
+ each cycle.  Flow Control FIFO for HOM messages on AD.",
+         "UMask": "0x2",
+@@ -1741,6 +1855,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x28",
+         "EventName": "UNC_Q_TxR_AD_NDR_CREDIT_ACQUIRED.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of link layer credits into the R3 (fo=
+r transactions across the BGF) acquired each cycle.  Flow Control FIFO for =
+NDR messages on AD.",
+         "UMask": "0x1",
+@@ -1751,6 +1866,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x28",
+         "EventName": "UNC_Q_TxR_AD_NDR_CREDIT_ACQUIRED.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of link layer credits into the R3 (fo=
+r transactions across the BGF) acquired each cycle.  Flow Control FIFO for =
+NDR messages on AD.",
+         "UMask": "0x2",
+@@ -1761,6 +1877,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x24",
+         "EventName": "UNC_Q_TxR_AD_NDR_CREDIT_OCCUPANCY.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of li=
+nk layer credits into the R3 (for transactions across the BGF) available in=
+ each cycle. Flow Control FIFO  for NDR messages on AD.",
+         "UMask": "0x1",
+@@ -1771,6 +1888,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x24",
+         "EventName": "UNC_Q_TxR_AD_NDR_CREDIT_OCCUPANCY.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of li=
+nk layer credits into the R3 (for transactions across the BGF) available in=
+ each cycle. Flow Control FIFO  for NDR messages on AD.",
+         "UMask": "0x2",
+@@ -1781,6 +1899,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x27",
+         "EventName": "UNC_Q_TxR_AD_SNP_CREDIT_ACQUIRED.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of link layer credits into the R3 (fo=
+r transactions across the BGF) acquired each cycle.  Flow Control FIFO for =
+Snoop messages on AD.",
+         "UMask": "0x1",
+@@ -1791,6 +1910,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x27",
+         "EventName": "UNC_Q_TxR_AD_SNP_CREDIT_ACQUIRED.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of link layer credits into the R3 (fo=
+r transactions across the BGF) acquired each cycle.  Flow Control FIFO for =
+Snoop messages on AD.",
+         "UMask": "0x2",
+@@ -1801,6 +1921,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x23",
+         "EventName": "UNC_Q_TxR_AD_SNP_CREDIT_OCCUPANCY.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of li=
+nk layer credits into the R3 (for transactions across the BGF) available in=
+ each cycle.  Flow Control FIFO for Snoop messages on AD.",
+         "UMask": "0x1",
+@@ -1811,6 +1932,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x23",
+         "EventName": "UNC_Q_TxR_AD_SNP_CREDIT_OCCUPANCY.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of li=
+nk layer credits into the R3 (for transactions across the BGF) available in=
+ each cycle.  Flow Control FIFO for Snoop messages on AD.",
+         "UMask": "0x2",
+@@ -1821,6 +1943,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x29",
+         "EventName": "UNC_Q_TxR_AK_NDR_CREDIT_ACQUIRED",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of credits into the R3 (for transacti=
+ons across the BGF) acquired each cycle. Local NDR message class to AK Egre=
+ss.",
+         "Unit": "QPI"
+@@ -1830,6 +1953,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x25",
+         "EventName": "UNC_Q_TxR_AK_NDR_CREDIT_OCCUPANCY",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of cr=
+edits into the R3 (for transactions across the BGF) available in each cycle=
+.  Local NDR message class to AK Egress.",
+         "Unit": "QPI"
+@@ -1839,6 +1963,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2A",
+         "EventName": "UNC_Q_TxR_BL_DRS_CREDIT_ACQUIRED.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of credits into the R3 (for transacti=
+ons across the BGF) acquired each cycle. DRS message class to BL Egress.",
+         "UMask": "0x1",
+@@ -1849,6 +1974,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2A",
+         "EventName": "UNC_Q_TxR_BL_DRS_CREDIT_ACQUIRED.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of credits into the R3 (for transacti=
+ons across the BGF) acquired each cycle. DRS message class to BL Egress.",
+         "UMask": "0x2",
+@@ -1859,6 +1985,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2A",
+         "EventName": "UNC_Q_TxR_BL_DRS_CREDIT_ACQUIRED.VN_SHR",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of credits into the R3 (for transacti=
+ons across the BGF) acquired each cycle. DRS message class to BL Egress.",
+         "UMask": "0x4",
+@@ -1869,6 +1996,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1F",
+         "EventName": "UNC_Q_TxR_BL_DRS_CREDIT_OCCUPANCY.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of cr=
+edits into the R3 (for transactions across the BGF) available in each cycle=
+.  DRS message class to BL Egress.",
+         "UMask": "0x1",
+@@ -1879,6 +2007,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1F",
+         "EventName": "UNC_Q_TxR_BL_DRS_CREDIT_OCCUPANCY.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of cr=
+edits into the R3 (for transactions across the BGF) available in each cycle=
+.  DRS message class to BL Egress.",
+         "UMask": "0x2",
+@@ -1889,6 +2018,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1F",
+         "EventName": "UNC_Q_TxR_BL_DRS_CREDIT_OCCUPANCY.VN_SHR",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of cr=
+edits into the R3 (for transactions across the BGF) available in each cycle=
+.  DRS message class to BL Egress.",
+         "UMask": "0x4",
+@@ -1899,6 +2029,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2B",
+         "EventName": "UNC_Q_TxR_BL_NCB_CREDIT_ACQUIRED.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of credits into the R3 (for transacti=
+ons across the BGF) acquired each cycle. NCB message class to BL Egress.",
+         "UMask": "0x1",
+@@ -1909,6 +2040,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2B",
+         "EventName": "UNC_Q_TxR_BL_NCB_CREDIT_ACQUIRED.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of credits into the R3 (for transacti=
+ons across the BGF) acquired each cycle. NCB message class to BL Egress.",
+         "UMask": "0x2",
+@@ -1919,6 +2051,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x20",
+         "EventName": "UNC_Q_TxR_BL_NCB_CREDIT_OCCUPANCY.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of cr=
+edits into the R3 (for transactions across the BGF) available in each cycle=
+.  NCB message class to BL Egress.",
+         "UMask": "0x1",
+@@ -1929,6 +2062,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x20",
+         "EventName": "UNC_Q_TxR_BL_NCB_CREDIT_OCCUPANCY.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of cr=
+edits into the R3 (for transactions across the BGF) available in each cycle=
+.  NCB message class to BL Egress.",
+         "UMask": "0x2",
+@@ -1939,6 +2073,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2C",
+         "EventName": "UNC_Q_TxR_BL_NCS_CREDIT_ACQUIRED.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of credits into the R3 (for transacti=
+ons across the BGF) acquired each cycle. NCS message class to BL Egress.",
+         "UMask": "0x1",
+@@ -1949,6 +2084,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x2C",
+         "EventName": "UNC_Q_TxR_BL_NCS_CREDIT_ACQUIRED.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of credits into the R3 (for transacti=
+ons across the BGF) acquired each cycle. NCS message class to BL Egress.",
+         "UMask": "0x2",
+@@ -1959,6 +2095,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x21",
+         "EventName": "UNC_Q_TxR_BL_NCS_CREDIT_OCCUPANCY.VN0",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of cr=
+edits into the R3 (for transactions across the BGF) available in each cycle=
+.  NCS message class to BL Egress.",
+         "UMask": "0x1",
+@@ -1969,6 +2106,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x21",
+         "EventName": "UNC_Q_TxR_BL_NCS_CREDIT_OCCUPANCY.VN1",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Occupancy event that tracks the number of cr=
+edits into the R3 (for transactions across the BGF) available in each cycle=
+.  NCS message class to BL Egress.",
+         "UMask": "0x2",
+@@ -1979,6 +2117,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1C",
+         "EventName": "UNC_Q_VNA_CREDIT_RETURNS",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of VNA credits returned.",
+         "Unit": "QPI"
+@@ -1988,6 +2127,7 @@
+         "Counter": "0,1,2,3",
+         "EventCode": "0x1B",
+         "EventName": "UNC_Q_VNA_CREDIT_RETURN_OCCUPANCY",
++        "ExtSel": "1",
+         "PerPkg": "1",
+         "PublicDescription": "Number of VNA credits in the Rx side that ar=
+e waitng to be returned back across the link.",
+         "Unit": "QPI"
 --=20
 2.56.1.915.g69d5ec7298-goog
 
