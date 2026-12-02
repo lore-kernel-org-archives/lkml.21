@@ -1,63 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796195822;
-	b=Fwb4XCMnIgbBM/nYg6lzFE4qXq1n1AHldoCJJ8xAMPsDybRVR5R/VZVxRQal+M5QdsuK
-	 Wgo5fhg67mKA9A39lfoOzO3UJqDp04dFitAg6572G0mUbjqGuA7pqH/6/WkCFmmZhd9TX
-	 bxvZGPaDBTiV9gRu8arKGU3BXN3hm15oYBTakt7R2X4tEPnhe7Qbz0eJqlEDz5K9M5H1w
-	 BE7iX7NilqvMqFk7axsnZ7VGgiJ1wrLkuC1UImme94hygWaxkV0MgIf398GWRSjmYG64j
-	 9MCt+BPF1DGQl/mCzlfgmB0oynKhz1rAJkYTgWMDFlpmsj6Cn65vQUJStOAmHfcdcZA==
+	t=1796195826;
+	b=PQlZZuOk26J7uoWcceLwxzJkl/Jb+x624ulffF7C5SfBRiIYgAb5B4sfqmu3/EXCAQsv
+	 GVuK+Ecu/XljjKDtpQZO3XlOQgaC+XNXID91AvAcG7GABNR6gOz34o8a2Ztm5IuzA3U3m
+	 fmkbPiSIrocqS8IVRccJiDBBzsPDbMAP8DsHBj3g9NPF8HTn0rQYU9OkQfteVYGV5H2t4
+	 z47etmqT/mtRoYGNnNNnFz8FLrlb7lLfygK5K8R0NjAtniwg8rGkoGs6hQ3WvXfEx6r1e
+	 Ai8MvyVDbS3VwkrsxS6JPFcvem76z2+kKHTCS+G3Me8GStLQIgPGpofS7SQZiZoFXYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796195822;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796195826;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=EOs7+6GosI8uWxfQxlo/VrwzoNDVG6SJqfok5Fx14fk=;
-	b=usI930AtyKRT4w1W0uQWUHyaVATgflOGlCOGx7Dz0z4tfNrmBvrA6mwLUT6SsY7+M1GM
-	 wVr5DDz/7zmWaE0YkVP2iaQx0VUbTLFW7Oz19tsHa0nyPbK7ZkrZqZVOO9pfjir1fSw3c
-	 +g1rf2bvSkezQjLI7iUnezkvNdoakJZheEIZsbcy0YEFslMV6chBQ24F2J1Z66AKJBN8l
-	 7shU42sNqo+5nqDriC5h9kRY7rL0LSw0EfJzuOsXxVui+c4i795DhSgFzSEzAw9v93xJl
-	 U+GqdepRM2vEVq1JLNcfxR4h0I/JezFNuDeoI7huDFV8L3kvi3Gc5LHrZnAokSm+QFQ==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=dsrWJDaUMWhSCB8XBLm7QecFozdX6bSdx9oEx/+K1GQ=;
+	b=gpNTkDM5ZwTS+u+3dYOnls+6UhIYdbwJR2Ei7cC9HIHDQO+kLD/nqedNiw3OscHM9Z00
+	 LkIxBG5ut9XJzRvV0dbF2HLiK44n4B0gJskprdZkSA1Tx60YK9qF4gZI1wpqpoQ2ayuF5
+	 CbMI8phC/j/ofwrVvi+SbiK96wF2XWEJgsrqO2P5mj9+jYyX3D5srxevAUN1Y9WjqtiMJ
+	 Hwk028/oyNUtW+GvoBQVlHgwWQSTVSBAzSmMHmfntZZm/KIbEXcwcmlbMLzt+YrRClnMX
+	 ba+ySMnxsel5tXwm8TeJph8iQKGkqs+H0eNuEa7szQ6w7uRjdWjRwCwSyZfAnHHQ6xg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fPaHf888;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iMcXBN2S;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EE30606A68C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EE30606A68C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D927C606A33D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:17:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D927C606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=fPaHf888
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=iMcXBN2S
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796195821;
+	s=mimecast20190719; t=1796195826;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=EOs7+6GosI8uWxfQxlo/VrwzoNDVG6SJqfok5Fx14fk=;
-	b=fPaHf888UIK6ITSk3u7dufuYZiywZ6tUauPnv+ywK+3m5s3JewA6cQ8Za02uMHcCL9OwbX
-	TVz0/7AlAz8CHBUj8V0Iy84CAc3wgKJUqJFGgmvW5hsNUwXS4mlWQO/ChKoKPRpGcE2eMF
-	Z56KVvv3ZS3e9yWSbqD2zQyA5w634Mo=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=dsrWJDaUMWhSCB8XBLm7QecFozdX6bSdx9oEx/+K1GQ=;
+	b=iMcXBN2SBtYCqVHE80bsClvWiVUOGg0F3T0A5M2aYWTB0wU1+bpoZ/51UGK7n+pAClvcJD
+	w5XA58OTKgT2ErCIP7LNOOdXHBBrV6hC4DZs6A2yIsWXAHljoyiyt4NEFwxOTOzpvBh8qn
+	GIRchjXDsUJolbO9pAs4LPH6Zp/Pjj0=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-679-g2-hKwytMTyUYbXAMblwyg-1; Wed,
- 2 Dec 2026 07:16:54 +0000
-X-MC-Unique: g2-hKwytMTyUYbXAMblwyg-1
-X-Mimecast-MFC-AGG-ID: g2-hKwytMTyUYbXAMblwyg_1796195812
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-364-tE2RlMBUNZin0bBhR1Rb0g-1; Wed,
+ 2 Dec 2026 07:17:00 +0000
+X-MC-Unique: tE2RlMBUNZin0bBhR1Rb0g-1
+X-Mimecast-MFC-AGG-ID: tE2RlMBUNZin0bBhR1Rb0g_1796195818
 Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 782C11933B60;
-	Wed,  2 Dec 2026 07:16:51 +0000 (UTC)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 6C4BC1935D34;
+	Wed,  2 Dec 2026 07:16:57 +0000 (UTC)
 Received: from poros-thinkpadp16vgen1.tpbc.com (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 62E811806D1B;
-	Wed,  2 Dec 2026 07:16:45 +0000 (UTC)
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id D3CC818088B2;
+	Wed,  2 Dec 2026 07:16:51 +0000 (UTC)
 From: Petr Oros <poros@redhat.com>
 To: netdev@vger.kernel.org
 Cc: Petr Oros <poros@redhat.com>,
@@ -85,9 +87,11 @@ Cc: Petr Oros <poros@redhat.com>,
 	Aaron Ma <aaron.ma@canonical.com>,
 	intel-wired-lan@lists.osuosl.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v7 0/4] ice: fix DFLT Rx rule handling for promisc and switchdev
-Date: Wed,  2 Dec 2026 08:16:36 +0100
-Message-ID: <20261202071642.2527605-1-poros@redhat.com>
+Subject: [PATCH net v7 1/4] ice: stop the service task before the PF is unloaded
+Date: Wed,  2 Dec 2026 08:16:37 +0100
+Message-ID: <20261202071642.2527605-2-poros@redhat.com>
+In-Reply-To: <20261202071642.2527605-1-poros@redhat.com>
+References: <20261202071642.2527605-1-poros@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,150 +104,114 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Fixes for the promiscuous and allmulticast handling of the ice PF VSI,
-and two fixes for the teardown paths they rely on.
+Commit 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit
+paths") moved the service task stop and the cancel of the AdminQ event
+waiters from after ice_free_vfs() to the end of ice_remove(). Since then
+a queued or running service task can still walk pf->vsi[] while
+ice_remove_arfs(), ice_unload() and ice_deinit() free the aRFS filters,
+the netdev, the LAG and the VSIs. A last run that takes longer than a
+timer period also arms the service timer again after the stop at the
+end has deleted it, and the timer then fires after the PF is freed.
 
-Patch 1 stops the service task in ice_remove() before the PF is torn
-down, where it was stopped before commit 8a37f9e2ff40 ("ice: move
-ice_deinit_dev() to the end of deinit paths"). Patch 3 queues a filter
-sync when a switchdev session ends, and a session that still runs when
-the driver is removed ends in ice_remove().
+Stop the service task and cancel the waiters after ice_free_vfs() again,
+and make that stop final. The new ice_service_task_shutdown() also
+disables the work and shuts the timer down, so a caller that passed the
+ICE_SERVICE_DIS test before the stop can no longer queue the work, and
+a run in progress can no longer arm the timer after its delete. The
+recovery mode branch of ice_remove() gets the same final stop. The stop
+in ice_deinit_dev() stays for its other callers. As
+before that commit, a devlink flash that is still running when the
+driver is removed fails, at the latest when its next AdminQ wait times
+out.
 
-Patch 2 refuses to leave switchdev mode while subfunction ports exist.
-Leaving it then orphans the session, and patch 3 resyncs the uplink only
-when a session ends.
+This only hardens the removal path. ice_devlink_reinit_down() and the
+error paths of ice_probe() and ice_devlink_reinit_up() also tear the PF
+down before they stop the service task, all three are older than that
+commit and are not changed here.
 
-Patch 3 lets the eswitch own the promiscuous configuration of the uplink
-while a switchdev session runs and resyncs the uplink filters from the
-netdev flags when the session ends, so the uplink no longer ends a
-session without its catch-all Rx rule or with a stale promisc state.
+Found by AI code review. Validated on an E810-C (FW 8.1.1, ICE COMMS
+package 1.3.55.0) with a test-only 12 s delay in ice_sync_fltr_subtask()
+after it took the VSI pointer, armed right before a promisc change and
+rmmod ice. Without this patch KASAN reports a slab-use-after-free in
+ice_vsi_fltr_changed() on the freed main VSI, and the kernel then faults
+in call_timer_fn() on the timer function of the unloaded module. With it
+rmmod waits for the run and nothing is reported. Also tested by removing
+the driver during switchdev sessions and with four VFs bound to iavf. No
+kernel selftests cover this.
 
-Patch 4 subscribes PF VSIs to multicast with one VLAN agnostic promisc
-rule pair instead of a pair per VID, so a wide VLAN trunk on several
-bridge ports no longer exhausts the switch lookup table. A port with a
-vid 2-4094 trunk goes from 12292 to 4104 FLU entries.
+Fixes: 8a37f9e2ff40 ("ice: move ice_deinit_dev() to the end of deinit paths")
+Signed-off-by: Petr Oros <poros@redhat.com>
+---
+v7:
+- The stop after ice_free_vfs() is final now, it also disables the work
+  and shuts the timer down, so the work can no longer be queued after
+  the stop and the timer can no longer be armed. The recovery mode
+  branch of ice_remove() gets the same final stop.
+- The message no longer says the stop in ice_deinit_dev() deletes a
+  timer, the shutdown already did, and it names the error path of
+  ice_devlink_reinit_up() among the paths that are not changed here.
+- Dropped the Reviewed-by tags because the code changed.
 
-v1 to v4 were posted to iwl-net, and v4 went into the iwl pull request
-of 2026-11-13, where the Sashiko review found real problems in both
-patches [1][2]. v5 reworked both and replaced v4. Since then the series
-is posted directly to net, with intel-wired-lan in Cc, as discussed in
-the thread on that pull request [3].
+v6: https://lore.kernel.org/all/20261130132107.1177185-2-poros@redhat.com/
+v5: https://lore.kernel.org/all/20261127085714.1207361-2-poros@redhat.com/
+---
+ drivers/net/ethernet/intel/ice/ice_main.c | 22 ++++++++++++++++++++--
+ 1 file changed, 20 insertions(+), 2 deletions(-)
 
-The series also differs from what I described in my replies to that
-review. Patch 4 no longer keeps per-VID rules for any PF VSI, so the
-per-VID re-add, the rollback and the vid 0 recipe swap handling I
-described there are gone, and ice_clear_promisc() clears only the VLAN
-agnostic pair. Instead of skipping the allmulti branch for a promiscuous
-VSI, the subscription is reconciled from both flags in one place, and
-with patch 4 the resync of patch 3 no longer drops the multicast rules
-or clears IFF_ALLMULTI. In patch 3 a new VSI state bit keeps every
-filter sync away from the uplink promisc configuration while a session
-runs, and patch 1 makes sure that the sync queued at the end of a
-session cannot use a freed netdev when the PF goes away.
-
-"ice: restore DDP state during PFR recovery", which Tony sent to net in
-the pull request of 2026-11-25 [4], also stops the service task in
-ice_remove(), but before ice_free_vfs(). Patch 1 keeps the place after
-ice_free_vfs() that commit f844d5212cb0 ("ice: Fix removing driver while
-bare-metal VFs pass traffic") chose, so that VF drivers in the host
-still get answers from the PF while they are removed. The two apply
-together without a conflict, and ice_remove() then stops the service
-task both before and after ice_free_vfs(), so one of the two calls
-should go.
-
-Patch 4 builds on the ice_vsi_sync_fltr() changes of patch 3, which
-needs the switchdev code from v6.10, so 6.6 and 6.1 need manual
-backports of patches 3 and 4. The loss of the uplink VLAN filters across
-a switchdev session that patch 3 mentions is older than this series, and
-with patch 3 it also shows after a promiscuous session. I will send a
-fix for it separately.
-
-Changes since v6, after the Sashiko review of v6:
-- Patch 1 makes the stop after ice_free_vfs() final, it also disables
-  the work and shuts the timer down, so the work can no longer be
-  queued after the stop and the timer can no longer be armed. The
-  recovery mode branch of ice_remove() gets the same final stop.
-- Patch 3 uses READ_ONCE() and WRITE_ONCE() for the is_running accesses
-  and releases ICE_CFG_BUSY in ice_vsi_sync_fltr() with
-  clear_bit_unlock(), like the new sections.
-- The remaining point of that review asks for a mutex instead of the
-  ICE_CFG_BUSY bit, that is a cleanup for net-next, the bit is what
-  ice_vsi_sync_fltr() and the VLAN ndos already use.
-- Patches 2 and 4 did not change. Patch 1 changed code and does not
-  carry its Reviewed-by tags, patch 3 has carried none since v6.
-
-Changes since v5, all after the Sashiko reviews of v5 [5][6]:
-- Patch 2 checks pf->dyn_ports instead of the representor xarray, which
-  ice_sf_dev_probe() can change without the devlink lock of the PF, and
-  refuses only the switch to legacy. New title, was "ice: do not leave
-  switchdev mode while representors exist".
-- Patch 3 drops a pending filter sync when a session starts, so that a
-  session a reset creates again does not run the sync queued at the end
-  of the old one, and adds a full barrier in ice_set_rx_mode() before
-  the is_running test.
-- The commit messages are corrected where the reviews of v5 showed them
-  to be wrong or incomplete, and the message of patch 1 says which older
-  problems on the other teardown paths are not changed here.
-- Patches 1 and 4 only changed their messages, so they carry the
-  Reviewed-by tags they got. Patches 2 and 3 changed code, so I did not
-  carry Ivan's tags there.
-
-The older problems that these reviews found next to the changed paths
-are not addressed here, see my replies in the v5 thread.
-
-Changes since v4:
-- Posted to net directly instead of iwl-net.
-- New patches 1 and 2, found while reworking the switchdev fix.
-- Patch order swapped, the switchdev fix goes before the multicast one.
-- Patch 3, previously "ice: preserve uplink DFLT Rx rule on switchdev
-  release", reworked as described above.
-- Patch 4, previously "ice: skip per-VLAN promisc rules when default VSI
-  Rx rule is set", reworked as described above. It now also keeps the
-  multicast subscription of a promiscuous VSI when allmulti is cleared,
-  unless another VSI holds the DFLT rule.
-- Dropped the Reviewed-by and Tested-by tags of v4, both patches changed
-  too much to keep them.
-- All commit messages say how the problems were found and how the fixes
-  were tested.
-
-Link to v6:
-https://lore.kernel.org/all/20261130132107.1177185-1-poros@redhat.com/
-
-Link to v5:
-https://lore.kernel.org/all/20261127085714.1207361-1-poros@redhat.com/
-
-Link to v4:
-https://lore.kernel.org/all/20260708125755.706263-1-poros@redhat.com/
-
-Link to v3:
-https://lore.kernel.org/all/20260701133601.2118382-1-poros@redhat.com/
-
-Link to v2:
-https://lore.kernel.org/all/20260622113428.2565255-1-poros@redhat.com/
-
-Link to v1:
-https://lore.kernel.org/all/cover.1781786935.git.poros@redhat.com/
-
-[1] https://lore.kernel.org/all/179495967132.3136.6714105968141020753@kernel.org/
-[2] https://lore.kernel.org/all/179495967304.3136.16113490698897758196@kernel.org/
-[3] https://lore.kernel.org/all/20261125124652.3843638-1-poros@redhat.com/
-[4] https://lore.kernel.org/all/20261125224428.4126195-1-anthony.l.nguyen@intel.com/
-[5] https://lore.kernel.org/all/sashiko-outbox-238568@kernel.org/
-[6] https://lore.kernel.org/all/179585820824.3135.14448452752875011743@kernel.org/
-
-Petr Oros (4):
-  ice: stop the service task before the PF is unloaded
-  ice: do not leave switchdev mode while subfunction ports exist
-  ice: resync uplink filters after a switchdev session
-  ice: use a VLAN agnostic multicast promisc rule pair for PF VSIs
-
- drivers/net/ethernet/intel/ice/ice.h         |   3 +-
- drivers/net/ethernet/intel/ice/ice_eswitch.c |  48 +++-
- drivers/net/ethernet/intel/ice/ice_main.c    | 262 ++++++++-----------
- 3 files changed, 158 insertions(+), 155 deletions(-)
-
-
-base-commit: aa40afa831ebfe45e40a23721711059f2ac584d4
+diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
+index 47c6798c97e8f1..b05eda1bf50ae7 100644
+--- a/drivers/net/ethernet/intel/ice/ice_main.c
++++ b/drivers/net/ethernet/intel/ice/ice_main.c
+@@ -1707,6 +1707,22 @@ static int ice_service_task_stop(struct ice_pf *pf)
+ 	return ret;
+ }
+ 
++/**
++ * ice_service_task_shutdown - stop the service task for PF removal
++ * @pf: board private structure
++ *
++ * A caller that passed the ICE_SERVICE_DIS test before the stop can
++ * still queue the work after it, and a run in progress can arm the
++ * timer after its delete. The PF is going away, so make both
++ * permanently dead, nothing restarts them.
++ */
++static void ice_service_task_shutdown(struct ice_pf *pf)
++{
++	ice_service_task_stop(pf);
++	disable_work_sync(&pf->serv_task);
++	timer_shutdown_sync(&pf->serv_tmr);
++}
++
+ /**
+  * ice_service_task_restart - restart service task and schedule works
+  * @pf: board private structure
+@@ -5375,7 +5391,7 @@ static void ice_remove(struct pci_dev *pdev)
+ 	}
+ 
+ 	if (ice_is_recovery_mode(&pf->hw)) {
+-		ice_service_task_stop(pf);
++		ice_service_task_shutdown(pf);
+ 		scoped_guard(devl, priv_to_devlink(pf)) {
+ 			ice_deinit_devlink(pf);
+ 		}
+@@ -5387,6 +5403,9 @@ static void ice_remove(struct pci_dev *pdev)
+ 		ice_free_vfs(pf);
+ 	}
+ 
++	ice_service_task_shutdown(pf);
++	ice_aq_cancel_waiting_tasks(pf);
++
+ 	if (!ice_is_safe_mode(pf))
+ 		ice_remove_arfs(pf);
+ 
+@@ -5407,7 +5426,6 @@ static void ice_remove(struct pci_dev *pdev)
+ 	ice_deinit_hw(&pf->hw);
+ 
+ 	ice_deinit_dev(pf);
+-	ice_aq_cancel_waiting_tasks(pf);
+ 	set_bit(ICE_DOWN, pf->state);
+ }
+ 
 -- 
 2.56.1
 
