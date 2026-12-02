@@ -1,41 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181034;
-	b=FErUCeMJh+9P15YJJQNXcVPUz/hmuzdA6y/4UCqYHPGYCLsp9Dvppj6rHSdX/n30/vt0
-	 uhWMYYYIh2qjUTwEstV5GGVRUbZ8pQfYF3MbfPk2IzUQ5YBMfTtaRR/kGfcgaVMUt4TPI
-	 KKJ8dctojPF9ftcK/bFAMWb6cZqQh+tclBdxl1Kl0Q+jdINtw3dzXtkS6/eN0S9VCxXZ5
-	 W91eASHJ8AmmSMgwaMvatqY8+f0jQds+sc4g4Hfxsar4v6SfCSyEXDQQ6V0rd02wiIp8N
-	 KS6SHrNg+XbMAOM8F4ffZ1l3LXwE5IA4E+IyWMDJOiqgx/WHeQ8PXef0S5l/brnLDug==
+	t=1796181039;
+	b=bwaGLsmykxxbLiDlTo5aJ73q/rjGLa0WWCmIbF++af5qsgfm21em3bJLjLlqCUv+asY8
+	 Pdbn4YhK8u4jMXlt/t8AJ839wTU2Zay54pPJWMg3hK3DycL7B4VkuVmE8bzQS/+OofeBx
+	 iaFjABllhI+5735Yh8sm6hr6H5WL6Ns33b83ttMFH5OFcdH0kS7ncpEJX6uT9ei8D8Bg+
+	 KV8Lx9qEL/BPm1DBbYPIDEd4IUXeVtu1CgDuROp/7o/2Zh8py7TJK/Mc0xB+VxuohjPuW
+	 p9QoRSALX3gmS1x8o58YGqEH4gsl0Sl3jf+G3+Kz5TriZA5QKt/FfQZmFM663exSJSQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181034;
-	h=DMARC-Filter:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
-	 X-Coremail-Antispam;
-	bh=DkzpJ/aG2D6lGZJQRWUxfMjRWjrE6en0WVXEixyVV9A=;
-	b=z/vhdrEJUTmxyaqvNlTddgnpvs7G1YDLVNSTxzmYVxHorxJWrRCbU86kA9S1YKbY+Gjj
-	 C3Xw3e3mybt/V6I3r9+wW4epJe6v9XXd+jFEEM1mvgNQHEeh6OfEayXpwMdTEp+h431X/
-	 5mmlH14EB/6BOz45rppQzCgfYBvUkSyHIzBjBOBqk9TKFAupGuR/28olJd44jLcA72xzE
-	 lUnWYH3MN7G0XTsRxjzKd4brwi304t7SkvREgsut94o/7ifJfbQnD3EByHeigCb0KFYXp
-	 R9gOjm6cCNYgrO/ASi2eB/Rh4fOdyoEs4db2A1ZyTP4dnzVrdWOLs906Vb7xyUKF/2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181039;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=QkELUZNBzyE6pY7Mc4V9wUEt0tBd/gg8qSX5MHDtxc0=;
+	b=08LPYdaDmzx40qUE60j726ceFRGM5w6rWJMFzi/z9t5Phr7zchrMNixrtrAMbIjJyCbG
+	 R8Jx3uOBQH9RISLXE2QeaemN5KnFDgo9C00QvgR1+ywE+lS2AGsYbeEISBP2D4yFiTnIm
+	 g6dFjx3DH5731avtwRuH/6WP9ok8a6OSfmSexTSeQz/FQ7lg7CLvVJfLtWF6OnwO1h+UA
+	 lByc0zyY8fpHSunH+f2/KKAs0mcNBV6ORw2HvG7VF2/3XoZu5nTJpGIV+leDLnmyKr0Xt
+	 wze47HxHsxsTB1B0Vvnv+AHce/DFl6b1s+0qtWkKYZ/m3VLUphNYb3ETExpq+xnDyJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=loongson.cn;
-	spf=pass smtp.mailfrom=loongson.cn;
-	arc=none smtp.remote-ip=114.242.206.163
-Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id E26B0606A31A;
-	Wed,  2 Dec 2026 03:10:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E26B0606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
-Received: from loongson.cn (unknown [10.20.42.102])
-	by gateway (Coremail) with SMTP id _____8DxOvAbjA9rpeokAA--.38472S3;
-	Wed, 02 Dec 2026 11:10:19 +0800 (CST)
-Received: from [127.0.0.1] (unknown [127.0.0.1])
-	by front1 (Coremail) with SMTP id qMiowJAxmM0XjA9ry6k4AA--.44630S2;
-	Wed, 02 Dec 2026 11:10:17 +0800 (CST)
-Message-ID: <b83386e4-907c-4cc9-83ca-bca7dcdacf4f@loongson.cn>
-Date: Wed, 2 Dec 2026 11:07:25 +0800
+	dmarc=none header.from=hust.edu.cn;
+	spf=pass smtp.mailfrom=hust.edu.cn;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2D8C7606A322;
+	Wed,  2 Dec 2026 03:10:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D8C7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hust.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hust.edu.cn
+Received: from hust.edu.cn (unknown [172.16.0.52])
+	by app1 (Coremail) with UTF8SMTP id IAEQrMDmK80rjA9rJmQ4AA--.7629S2;
+	Wed, 02 Dec 2026 11:10:35 +0800 (CST)
+Received: from [222.20.126.109] (unknown [222.20.126.109])
+	by gateway (Coremail) with SMTP id _____wAnzBX0iw9rvpE4AA--.26958S4;
+	Wed, 02 Dec 2026 11:10:30 +0800 (CST)
+From: Hanxiang Xu <xuhx@hust.edu.cn>
+To: Takashi Iwai <tiwai@suse.com>, Jaroslav Kysela <perex@perex.cz>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] ALSA: hwdep: do not free a still-open hwdep on single-device teardown
+Date: Tue, 02 Dec 2026 10:07:03 +0800
+Message-ID: <20261202100703.1-1-xuhx@hust.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -45,89 +48,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] tpm: loongson: bound the response by the shared buffer
- size
-To: Fang Xieyan <fangxy@xiaopeng.com>, Peter Huewe <peterhuewe@gmx.de>,
- Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-crypto@vger.kernel.org,
- linux-integrity@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, Lin Qiaojie <linqj@xiaopeng.com>
-References: <20261202011913.65166-1-fangxy@xiaopeng.com>
-Content-Language: en-US
-From: Qunqin Zhao <zhaoqunqin@loongson.cn>
-In-Reply-To: <20261202011913.65166-1-fangxy@xiaopeng.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:qMiowJAxmM0XjA9ry6k4AA--.44630S2
-X-CM-SenderInfo: 52kd01pxqtx0o6or00hjvr0hdfq/
-X-Coremail-Antispam: 1Uk129KBj93XoW7CF13CF47KFykWFykZw1UArc_yoW8Cr18pF
-	WrC3y7Cry5Jr1xCw15tr45Zry3Arn8J34qgaykAa48AF1UJr4FgryUXry2gry7Cr4kGr17
-	K3yvgF48uF1qvrcCm3ZEXasCq-sJn29KB7ZKAUJUUUU8529EdanIXcx71UUUUU7KY7ZEXa
-	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
-	0xBIdaVrnRJUUUyCb4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
-	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
-	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
-	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_
-	Gr0_Gr1UM2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I
-	8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AK
-	xVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41l42xK82IYc2Ij64vIr4
-	1l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK
-	67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI
-	8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAv
-	wI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14
-	v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x07j0FALUUUUU=
+X-CM-TRANSID:IAEQrMDmK80rjA9rJmQ4AA--.7629S2
+Authentication-Results: app1; spf=neutral smtp.mail=xuhx@hust.edu.cn;
+X-Coremail-Antispam: 1UD129KBjvJXoW7tw43Xw4UKw4kGw4kXw43Jrb_yoW8AryDpF
+	s8GayYkFWUGr18C3W5XFs7XFyUKF4Iya4ruw45Ww1akr15Zr95KF1jkry293WUGrW8GF1U
+	urWUuayrJrW3AF7anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBlb7Iv0xC_Kw4lb4IE77IF4wAFc2x0x2IEx4CE42xK8VAvwI8I
+	cIk0rVWrJVCq3wA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK021l84ACjcxK6xIIjx
+	v20xvE14v26w1j6s0DM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4UJVWxJr1l84ACjcxK
+	6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_GcCE3s1ln4kS14v26r
+	1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12xvs2x26I8E6xACxx1l5I8C
+	rVACY4xI64kE6c02F40Ex7xfMcIj64x0Y40En7xvr7AKxVW8Jr0_Cr1UMcIj6x8ErcxFaV
+	Av8VW8uFyUJr1UMcIj6xkF7I0En7xvr7AKxVW8Jr0_Cr1UMcvjeVCFs4IE7xkEbVWUJVW8
+	JwACjcxG0xvEwIxGrwCY02Avz4vE-syl42xK82IYc2Ij64vIr41l42xK82IY6x8ErcxFaV
+	Av8VW8uFyUJr1UMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrVAFwI0_Jr0_Jr4l
+	x2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCIc40Y0x0EwIxGrw
+	CI42IY6xIIjxv20xvE14v26F1j6w1UMIIF0xvE2Ix0cI8IcVCY1x0267AKxVWxJVW8Jr1l
+	IxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26F4j6r4UJwCI42IY6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJrUvcSsGvfC2KfnxnUUI43ZEXa7IUY7WrtUUUUU==
+X-CM-SenderInfo: bgsqjkayqyjmo6kx23oohg3hdfq/
 
+An independent teardown path calls snd_device_free(card, hwdep),
+which runs snd_hwdep_free(): it kfrees the struct snd_hwdep without
+waiting for hwdep->used to drop.  Open descriptors keep
+file->private_data pointing at the freed object with the real hwdep
+f_ops, and their in-flight or later operations (ioctl/read/poll and
+the final close) are use-after-frees.  The card-wide path swaps
+file->f_op for stub operations, but a single-device teardown never
+runs it.
 
-在 2026/12/2 09:19, Fang Xieyan 写道:
-> @@ -19,13 +19,17 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
->  {
->  	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
->  	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
-> +	u32 data_len = READ_ONCE(cmd_ret->data_len);
->  
-> -	if (cmd_ret->data_len > count)
-> +	if (data_len > count)
->  		return -EIO;
->  
-> -	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
-> +	if (data_len > tpm_engine->buffer_size)
-> +		return -EIO;
+Refuse the free while hwdep->used is non-zero: __snd_device_free()
+still unlinks the snd_device wrapper, so the card never revisits the
+device, and the object stays valid for the open descriptors.
 
-The hardware returns correct data and the transfer itself succeeds. 
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Hanxiang Xu <xuhx@hust.edu.cn>
+---
+ sound/core/hwdep.c | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-The issue is that the DMA buffer allocated by the kernel is too small, 
-
-hence -EIO should not be returned here. I guess we can do it like this:
-
-
-@@ -20,9 +20,12 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
-        struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
-        struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
-
--       if (cmd_ret->data_len > count)
-+       if (data_len > TPM_BUFFSIZE)
-                return -EIO;
-
-+       if (count < data_len)
-+               return -EINVAL;
-+
-        memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
-
-        return cmd_ret->data_len;
-@@ -58,6 +61,10 @@ static int tpm_loongson_probe(struct platform_device *pdev)
-        tpm_engine = loongson_se_init_engine(dev->parent, SE_ENGINE_TPM);
-        if (!tpm_engine)
-                return -ENODEV;
-+
-+       if (tpm_engine->buffer_size < TPM_BUFSIZE)
-+               return -ENOMEM;
-+
-        cmd = tpm_engine->command;
-        cmd->cmd_id = SE_CMD_TPM;
-        cmd->data_off = tpm_engine->buffer_off;
-
-Qunqin,
-
-Thanks.
+diff --git a/sound/core/hwdep.c b/sound/core/hwdep.c
+index fb90348..0d22c30 100644
+--- a/sound/core/hwdep.c
++++ b/sound/core/hwdep.c
+@@ -337,14 +337,17 @@ static const struct file_operations snd_hwdep_f_ops = {
+ 	.mmap		=	snd_hwdep_mmap,
+ };
+ 
+-static void snd_hwdep_free(struct snd_hwdep *hwdep)
++static int snd_hwdep_free(struct snd_hwdep *hwdep)
+ {
+ 	if (!hwdep)
+-		return;
++		return 0;
++	if (hwdep->used)
++		return -EBUSY;
+ 	if (hwdep->private_free)
+ 		hwdep->private_free(hwdep);
+ 	put_device(hwdep->dev);
+ 	kfree(hwdep);
++	return 0;
+ }
+ 
+ /**
+@@ -412,8 +415,7 @@ EXPORT_SYMBOL(snd_hwdep_new);
+ 
+ static int snd_hwdep_dev_free(struct snd_device *device)
+ {
+-	snd_hwdep_free(device->device_data);
+-	return 0;
++	return snd_hwdep_free(device->device_data);
+ }
+ 
+ static int snd_hwdep_dev_register(struct snd_device *device)
+-- 
+2.43.0
 
