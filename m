@@ -1,96 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796214931;
-	b=ybhct/9Kr7f1ARNw4hDJ7EfuBSMi8usm438TUR+O0IUgGO6C6pmpmuKQpfK7a4OEwUav
-	 m4PeFeAzC1QbTx5FbjkWy6WSMe95G0F/SGG7y5eUH8XUL7WZMyDoQc9JDfzpneFbMykj1
-	 8nQFZtYEO7ABH8cklZJgE3f837hkQNN1f1cGbAJqG2b3lprVdtwiaBYi/OwTwNNmyjxrE
-	 ZWRF/uISiIgy05wNveRrCyqaTtN66qBZlzjKbLisZBEWASAPJHi7tsdVfBVx57zWkKKh6
-	 h3BhQ6lF0uNobvc6ZQJwEQk7yTGqtoB7lzuCrgdmEH7DZiO4xCMRczm1ad7uz0RcW2w==
+	t=1796214937;
+	b=FBsbIC7OWMi7HLPOZPgBO2kP1Ync6Vw3ztyhA6Oq0O0xmohf/2iGs4PloJ/1ALHeKzIz
+	 HbIDs+LAa98S7/eutetrzacqPXKrEHkZJ1YvgldOunHpVgAeCuAgHRf/Lk3Xfiapfyyin
+	 3k25TlWmwlANhrLGgjvA7Tjo3U5r0mrC21XV4WWAHfFuxlJ9Hz8FalBtyhTZ+uNxiG2ID
+	 5yKxk32Uv7dyThO2LudTDzfjXWZ43OSdFK7Na1qZGLs2ytmT+GnPm23NSwDJuqeRUhEj8
+	 ShZFEziUBBenT5BXv0Njb+VFBTQn22K3REQ752XW0cHSKNPNv4kqaGgXlwRyTwZ7DdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796214931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=DDrwaBwXQifPQUxgMqpHyVQamvqgKcX5EOe00GB8+sM=;
-	b=tis64sJ6oGDdpbOpuqAMeE63UrPSjYR81j5j3duYpznJyTkUWeOdFoKpFa/1Z7gMScKj
-	 t41gN/GrLs2IOJtciOHQTFn4Sa7N6l38v+zqrnSZCLePKcE8dXJ+kXcfHyqGVJ2t7SlAd
-	 4C1CthV/1tdDIH/TlalV1/kUzJPAnmWat17H0rtlN3BIAFo7DZmcwBP8zbckdEVVvS9KP
-	 3/cSUEv6v0M/8GvYk4OaiPKs2Qm0plXi3zTaV/CGfa7CZ1MmLEXveH4woo9q6u4D8fc0d
-	 P2UqAGq+jD/DzYm6YYPK5241QEsPwrcB1iEQ3eAcyKij7xGf+Do3KUW/zmvN5IOZuCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796214937;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=U5Sp7VS8Xn7vqsfgHCcLAxJ90FEqdnfrWydqQxNtvO8=;
+	b=Geq6XVKDOfY33qq5DuUO4keto60SfBrKBK2YG40KFri14B83ECJCrd8W3GyUtc2LfZAu
+	 C1TskN/2qzKn3ugJWgtZ9kcE9PQCyDRSDMJN2nB+e4fZa/G37pvPMnFEri6F7rAbC+sF1
+	 ZNwxiD1PfVG/XInYoP7NqCGmBYHnbOL07ozzIAXJoUxF1D3g09AbMW8rlUhCs8c8L53NW
+	 wfXZIPPJy161WzAigoLRnM/tgyXzPsKMOKU1hl+px6XGzEBFVcxRD+Az3whVDU+er7ZzA
+	 lvF2TD02ckVJJSn5ZHpdIs3E43H4EFeCsu6hupoAI7r+s0/89YQ2P0fpBSyZxw0xgag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huaqin.corp-partner.google.com;
-	spf=pass smtp.mailfrom=huaqin.corp-partner.google.com;
-	dkim=pass header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hNtR9za1;
-	arc=none smtp.remote-ip=209.85.214.170
-Received: from mail-pl1-f170.google.com (mail-pl1-f170.google.com [209.85.214.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHFmR9zg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01D05606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:35:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01D05606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=huaqin.corp-partner.google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaqin.corp-partner.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4AB4606A32D;
+	Wed,  2 Dec 2026 12:35:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=huaqin-corp-partner-google-com.20260707.gappssmtp.com header.i=@huaqin-corp-partner-google-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=hNtR9za1
-Received: by mail-pl1-f170.google.com with SMTP id d9443c01a7336-2f02f04a426so98279805ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 04:35:30 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=huaqin-corp-partner-google-com.20260707.gappssmtp.com; s=20260707; t=1796214930; x=1796819730; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=DDrwaBwXQifPQUxgMqpHyVQamvqgKcX5EOe00GB8+sM=;
-        b=hNtR9za1TlUnJJywxX8xndK6/KR4lDEhOQUpCXU7CTHCrDgGTioNbS73Xp7AUQ91Sk
-         h+a01jl8MjMcUiTFXjjkrC3VwhyOdF1Ad1WXuLTGe3bBI3XhniyxgZE3EbpUbfNmqKax
-         RJ1QQZnBl4oJe2Et2p0aSRQKWbv2ZQvZgLIrMFvmj89afCSNvY9WNLBIma36NnreQRct
-         wA/aRrI6zVgXhpfhG2CLcuqY8yd02ZyDyiAqs68Xd8QL+dGFhFvhtD9Me8l5iyS/4IYv
-         VJ7WnjqkC/NpGtz9Q8qdoIvBSnp/rsB85/+mPOa+xdYhhPdkfHVi6QqhBUVLGBEsgQ/8
-         CDdA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796214930; x=1796819730;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DDrwaBwXQifPQUxgMqpHyVQamvqgKcX5EOe00GB8+sM=;
-        b=bNedKNV/fZp0B+QHRQ6LsA631xsN0wW4syrQGdJwXhDmIisXbtUKrvPpFNgv14KlM0
-         zb1W6FCsYyR6vahi2tazhX3u2K6x0DLRORBwfEyFV273eBk3LFGEsE5VNH0ouKyAZj1/
-         cP+lE0KjGeEPmdmc2KeA5f9QOw9GB6m1GMM9fLczQ5S9u/1KExiXujTC6cbyNto6w8sd
-         6lSY8GD9vGGaSqiE9tJ19i7HVBKe52x2Klq4S4bkPrMckmnfQRSTQEZ+W3pDbo5OLJrg
-         9u5mDdXAcOHCwdvSBYXtRwpBFIA0TZJQL67WW9SOc/mR2bOsTIn7ZVkGWNyRxuEcInMO
-         txIw==
-X-Forwarded-Encrypted: i=1; AL+hErGuxZpqBXiBZlreq3JFClt99vJ4Uesy468wYM743dmZHO3xcpvZyzDdE+L9XvsXJj4xky3+DXRE/NPfF+c=@vger.kernel.org
-X-Gm-Message-State: APuU4Z96MYlKrlJdg/YNp/dRqev/pvlXkU9t2PDEOZMWgEgle40FBlye
-	oumi7YAic0v7rfUkB/fy70PYaz0lTGEIpSV/wx+2+FeJLEnNbLgjScf2PMBN3JhKBE4=
-X-Gm-Gg: AZFdTZcUQEYXCpKERcPk1SsUs2VFysy+nbnsi5wIO2ZxkffowK3efqnZHoEvICiwEWj
-	l7SET+R9HUCWaHqrWlfg2IeE9rTDmlHBT3/5/Qvx22+9iciz7OcK/I7F6qXiaKqY3KR2JQePzNQ
-	3L7+nRMGJQ0ZWPtD5siwAUpRYO7CylSLQxCh7P/0Q+qCnDUrO9ZD4ArAOMGeleCxq2co9NG6VkG
-	5zwzE8s4fRk79PHPOp9YRdvJiwESkWa7MEMRwbw4e9YkCcc+KaiAaKhK5VdgV+L3he+UYmoRE/K
-	U3zR9AQ+DFmEdAPeuTmZostkeJmCPTIeO8E5QNPuSO+rhNhl3+Vu2j5u972J5yKqfoxg86bmDTQ
-	WCQFP4xgeHqUhyxbrvXFPwrVjo6ZwjjJHwmXsdf3Sgr4e+jed5NeXqWXUeEl9s79F7TpRnHIX7R
-	+5LNkWx3uHXCu1H2VKLYWFuKfFTOTK8CXWBw9QCJNKSTkB9j+AI44A/hTFryvOsFkyiw0Y2/ELY
-	5YHLL9WPbTG3pvBkUR8fHPjKVDC7fAfX5ZZtGmq08xl+X/rMCQV2qbCkFvWboRG8XK49SDijcv5
-	dEZS0ipxLIv2SJm1EbKIqp0MF9JHrB4JZXxxbOqWdUYWRYYRgeP7kND7BLpx2O0=
-X-Received: by 2002:a17:902:ec8a:b0:2ef:e25e:e13c with SMTP id d9443c01a7336-2f03efb015amr443922425ad.5.1796214930213;
-        Wed, 02 Dec 2026 04:35:30 -0800 (PST)
-Received: from zjn.huaqin.com ([103.117.77.128])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f15663fsm200500925ad.76.2026.12.02.04.35.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 04:35:29 -0800 (PST)
-From: cengjianeng <cengjianeng@huaqin.corp-partner.google.com>
-To: intel-gfx@lists.freedesktop.org
-Cc: jani.nikula@linux.intel.com,
-	rodrigo.vivi@intel.com,
-	joonas.lahtinen@linux.intel.com,
-	tursulin@ursulin.net,
-	airlied@gmail.com,
-	simona@ffwll.ch,
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kHFmR9zg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 19ECC1F00899;
+	Wed,  2 Dec 2026 12:35:33 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796214937;
+	bh=U5Sp7VS8Xn7vqsfgHCcLAxJ90FEqdnfrWydqQxNtvO8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=kHFmR9zgU5evefb+4TOXnatU4XR/42tpwEhy6fur7ByDnBLSgC82Jjxz86o66Mws2
+	 zsbO5wiUbH8XP2KePQRhwNiY/BlZYGSk3D9khUlYCOrDQgHVCbKYJP9TKC5K1+NAfO
+	 BKdjqrlp6/6ABdAUXp+m4OqD7dBKPXMjuS+JMnayUj2ZJiW9CN8kSXbfvmPzAwu8bz
+	 pTAsTXdQ3Urt6Hqc6XgRfAiyfo3AKn0tqWgHjxCVFwscdESj5zH+OLl/Ea8Jpnu44J
+	 leRdzNyghqaQfC/B05Fd3s7BDC9Odv20RoJZlOtj94dqtJvAJ5CN0ewklb8eljlXyD
+	 GBkFiIip2ds8Q==
+From: Jiri Olsa <jolsa@kernel.org>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
-Subject: [PATCH] drm/i915/panel: anchor to highest vrefresh fixed mode without a VRR reference
-Date: Wed,  2 Dec 2026 20:35:23 +0800
-Message-Id: <20261202123523.1181723-1-cengjianeng@huaqin.corp-partner.google.com>
-X-Mailer: git-send-email 2.34.1
+	x86@kernel.org,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Quentin Monnet <qmo@kernel.org>,
+	Alan Maguire <almagui@kernel.org>
+Subject: [PATCH RFC bpf-next 29/31] selftests/bpf: Add kprobe multi inline args test
+Date: Wed,  2 Dec 2026 13:30:33 +0100
+Message-ID: <20261202123035.10335-30-jolsa@kernel.org>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202123035.10335-1-jolsa@kernel.org>
+References: <20261202123035.10335-1-jolsa@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,64 +69,277 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+Add inline_args and inline_args_module tests for bpf_get_func_arg
+and bpf_get_func_arg_cnt helpers used in kprobe multi program, for
+inlined function in kernel and module and for function with entry
+probe.
 
-intel_panel_fixed_mode_vrr() picks the fixed mode whose vrefresh is
-closest to the requested one. When the pipe is newly enabled, or when a
-seamless update has no compatible reference mode, there is no
-vrr_ref_mode to constrain the choice, and the closest-vrefresh pick
-happens to select a fixed mode from a different pixel clock family on
-panels with non-VRR-compatible fixed modes. The pipe is then anchored on
-that lower clock family.
-
-Since VRR can only extend the vblank to lower the effective refresh
-rate, a later seamless switch to a higher vrefresh cannot be done from
-that anchor: the pixel clock differs, so the switch requires a full
-modeset and the panel blinks.
-
-Instead, when there is no vrr_ref_mode, anchor on the highest vrefresh
-fixed mode of the requested resolution, so that every lower refresh rate
-stays in the same clock family and can be reached by stretching the
-vblank. The seamless switch to the higher refresh rate then no longer
-needs a full modeset.
-
-Signed-off-by: Jianeng Ceng <cengjianeng@huaqin.corp-partner.google.com>
+Signed-off-by: Jiri Olsa <jolsa@kernel.org>
 ---
- drivers/gpu/drm/i915/display/intel_panel.c | 21 +++++++++++++++++++++
- 1 file changed, 21 insertions(+)
+ .../bpf/prog_tests/kprobe_multi_test.c        | 185 ++++++++++++++++++
+ .../selftests/bpf/progs/kprobe_multi_inline.c |  32 +++
+ 2 files changed, 217 insertions(+)
 
-diff --git a/drivers/gpu/drm/i915/display/intel_panel.c b/drivers/gpu/drm/i915/display/intel_panel.c
-index 81e638d0c7b3..3a6ed5c5a8d8 100644
---- a/drivers/gpu/drm/i915/display/intel_panel.c
-+++ b/drivers/gpu/drm/i915/display/intel_panel.c
-@@ -115,6 +115,27 @@ intel_panel_fixed_mode_vrr(struct intel_connector *connector,
- 		    !is_vrr_compatible(fixed_mode, vrr_ref_mode))
- 			continue;
+diff --git a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
+index f3eb95261c7a..6ae5bfaa81ba 100644
+--- a/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
++++ b/tools/testing/selftests/bpf/prog_tests/kprobe_multi_test.c
+@@ -1160,6 +1160,187 @@ static void test_inline_module(void)
+ 	kprobe_multi_inline__destroy(skel);
+ }
  
-+		/*
-+		 * Without a vrr_ref_mode (pipe newly enabled, or a seamless
-+		 * update without a compatible reference) always anchor at the
-+		 * highest vrefresh mode of the requested resolution. VRR can
-+		 * only stretch the vblank down, so picking the closest mode
-+		 * would anchor the pipe to a lower clock family, and a
-+		 * subsequent seamless switch to a higher vrefresh would need a
-+		 * full modeset and blink the panel.
-+		 */
-+		if (!vrr_ref_mode) {
-+			if (fixed_mode->hdisplay != mode->hdisplay ||
-+			    fixed_mode->vdisplay != mode->vdisplay)
-+				continue;
++#define INLINE_ARGS_CNT		3
 +
-+			if (!best_mode || fixed_mode_vrefresh >
-+			    drm_mode_vrefresh(best_mode))
-+				best_mode = fixed_mode;
++/*
++ * The probe on @ip must be hit just once and see @exp arguments,
++ * anything above that needs to fail.
++ */
++static void inline_check_args(struct kprobe_multi_inline *skel, unsigned long ip,
++			      const __u64 *exp)
++{
++	int i, idx = -1;
 +
-+			continue;
-+		}
++	if (!ASSERT_EQ(inline_hits(skel, ip, 0), 1, "args_hit"))
++		return;
 +
- 		if (is_best_fixed_mode(connector, vrefresh,
- 				       fixed_mode_vrefresh, best_mode))
- 			best_mode = fixed_mode;
++	for (i = 0; i < skel->bss->hits_cnt; i++) {
++		if (skel->bss->hits_ip[i] == ip)
++			idx = i;
++	}
++
++	ASSERT_EQ(skel->bss->args_cnt[idx], INLINE_ARGS_CNT, "args_cnt");
++
++	for (i = 0; i < INLINE_ARGS_CNT; i++) {
++		ASSERT_OK(skel->bss->args_err[idx][i], "args_err");
++		/* The arguments have different sizes, check the lower part. */
++		ASSERT_EQ((__u32)skel->bss->args_val[idx][i], (__u32)exp[i], "args_val");
++	}
++
++	ASSERT_EQ(skel->bss->args_err[idx][i], -EINVAL, "args_err_last");
++}
++
++/*
++ * Get arguments of inlined function and of function with entry probe
++ * in single link. The arguments of function with entry probe work also
++ * for link without inline flag, but not for return probe.
++ */
++static void test_inline_args(void)
++{
++	const char *syms[2] = { "bpf_kprobe_multi_inline_args", "bpf_fentry_test3" };
++	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts);
++	struct kprobe_multi_inline *skel = NULL;
++	__u64 exp_entry[INLINE_ARGS_CNT] = { 4, 5, 6 };
++	__u64 exp[INLINE_ARGS_CNT] = { 1, 2, 3 };
++	unsigned long sites[INLINE_MAX], addr;
++	int cnt, i;
++
++	cnt = get_inline_sites(syms[0], sites, INLINE_MAX);
++	if (cnt == -ENOENT) {
++		test__skip();
++		return;
++	}
++	if (!ASSERT_EQ(cnt, 1, "sites_cnt"))
++		return;
++
++	addr = ksym_get_addr("bpf_fentry_test3");
++	if (!ASSERT_NEQ(addr, 0, "bpf_fentry_test3_addr"))
++		return;
++
++	skel = kprobe_multi_inline__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "kprobe_multi_inline__open_and_load"))
++		return;
++
++	skel->bss->pid = getpid();
++
++	opts.syms = syms;
++	opts.cnt = ARRAY_SIZE(syms);
++	opts.inlined = true;
++
++	skel->links.test_kprobe_inline_args =
++		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline_args,
++						      NULL, &opts);
++	if (!ASSERT_OK_PTR(skel->links.test_kprobe_inline_args, "attach_kprobe_multi_opts"))
++		goto cleanup;
++
++	inline_trigger(skel);
++
++	ASSERT_EQ(skel->bss->hits_cnt, 2, "hits_cnt");
++	inline_check_args(skel, sites[0], exp);
++	inline_check_args(skel, addr, exp_entry);
++
++	kprobe_multi_inline__detach(skel);
++
++	/* Function with entry probe has arguments also without inline flag. */
++	opts.syms = &syms[1];
++	opts.cnt = 1;
++	opts.inlined = false;
++
++	skel->links.test_kprobe_inline_args =
++		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline_args,
++						      NULL, &opts);
++	if (!ASSERT_OK_PTR(skel->links.test_kprobe_inline_args, "attach_kprobe_multi_opts"))
++		goto cleanup;
++
++	inline_trigger(skel);
++
++	ASSERT_EQ(skel->bss->hits_cnt, 1, "hits_cnt");
++	inline_check_args(skel, addr, exp_entry);
++
++	kprobe_multi_inline__detach(skel);
++
++	/* The same for function specified by address. */
++	opts.syms = NULL;
++	opts.addrs = &addr;
++
++	skel->links.test_kprobe_inline_args =
++		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline_args,
++						      NULL, &opts);
++	if (!ASSERT_OK_PTR(skel->links.test_kprobe_inline_args, "attach_kprobe_multi_opts"))
++		goto cleanup;
++
++	inline_trigger(skel);
++
++	ASSERT_EQ(skel->bss->hits_cnt, 1, "hits_cnt");
++	inline_check_args(skel, addr, exp_entry);
++
++	kprobe_multi_inline__detach(skel);
++
++	/* There are no arguments in return probe. */
++	opts.retprobe = true;
++
++	skel->links.test_kprobe_inline_args =
++		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline_args,
++						      NULL, &opts);
++	if (!ASSERT_OK_PTR(skel->links.test_kprobe_inline_args, "attach_kprobe_multi_opts"))
++		goto cleanup;
++
++	inline_trigger(skel);
++
++	if (!ASSERT_EQ(skel->bss->hits_cnt, 1, "hits_cnt"))
++		goto cleanup;
++	ASSERT_EQ(skel->bss->args_cnt[0], 0, "args_cnt");
++	for (i = 0; i < INLINE_ARGS_CNT; i++)
++		ASSERT_EQ(skel->bss->args_err[0][i], -EOPNOTSUPP, "args_err");
++
++cleanup:
++	kprobe_multi_inline__destroy(skel);
++}
++
++/* Get arguments of function inlined in module. */
++static void test_inline_args_module(void)
++{
++	LIBBPF_OPTS(bpf_kprobe_multi_opts, opts);
++	const char *syms[1] = { "bpf_testmod_kprobe_multi_inline_args" };
++	struct kprobe_multi_inline *skel = NULL;
++	__u64 exp[INLINE_ARGS_CNT] = { 1, 2, 3 };
++	unsigned long sites[INLINE_MAX];
++	int cnt;
++
++	cnt = get_testmod_inline_sites(syms[0], sites, INLINE_MAX);
++	if (cnt == -ENOENT) {
++		test__skip();
++		return;
++	}
++	if (!ASSERT_EQ(cnt, 1, "sites_cnt"))
++		return;
++
++	skel = kprobe_multi_inline__open_and_load();
++	if (!ASSERT_OK_PTR(skel, "kprobe_multi_inline__open_and_load"))
++		return;
++
++	skel->bss->pid = getpid();
++
++	opts.syms = syms;
++	opts.cnt = ARRAY_SIZE(syms);
++	opts.inlined = true;
++
++	skel->links.test_kprobe_inline_args =
++		bpf_program__attach_kprobe_multi_opts(skel->progs.test_kprobe_inline_args,
++						      NULL, &opts);
++	if (!ASSERT_OK_PTR(skel->links.test_kprobe_inline_args, "attach_kprobe_multi_opts"))
++		goto cleanup;
++
++	skel->bss->hits_cnt = 0;
++	ASSERT_OK(trigger_module_test_read(1), "trigger_read");
++
++	ASSERT_EQ(skel->bss->hits_cnt, 1, "hits_cnt");
++	inline_check_args(skel, sites[0], exp);
++
++cleanup:
++	kprobe_multi_inline__destroy(skel);
++}
++
+ /*
+  * Make sure the link create fails with @error and kernel explains
+  * the failure with @msg in the log.
+@@ -1426,6 +1607,10 @@ static void test_inline_subtests(void)
+ 		test_inline_module();
+ 	if (test__start_subtest("inline_strict"))
+ 		test_inline_strict();
++	if (test__start_subtest("inline_args"))
++		test_inline_args();
++	if (test__start_subtest("inline_args_module"))
++		test_inline_args_module();
+ 
+ 	free_inline_btf();
+ }
+diff --git a/tools/testing/selftests/bpf/progs/kprobe_multi_inline.c b/tools/testing/selftests/bpf/progs/kprobe_multi_inline.c
+index f2b428292544..a57e79f7c640 100644
+--- a/tools/testing/selftests/bpf/progs/kprobe_multi_inline.c
++++ b/tools/testing/selftests/bpf/progs/kprobe_multi_inline.c
+@@ -6,6 +6,7 @@
+ char _license[] SEC("license") = "GPL";
+ 
+ #define MAX_HITS 16
++#define MAX_ARGS 4
+ 
+ int pid = 0;
+ 
+@@ -13,6 +14,10 @@ __u64 hits_ip[MAX_HITS];
+ __u64 hits_cookie[MAX_HITS];
+ __u32 hits_cnt = 0;
+ 
++__u64 args_cnt[MAX_HITS];
++__u64 args_val[MAX_HITS][MAX_ARGS];
++long args_err[MAX_HITS][MAX_ARGS];
++
+ /*
+  * No tests in here, just to trigger 'bpf_kprobe_multi_inline_test*'
+  * through tracing test_run
+@@ -40,6 +45,33 @@ int test_kprobe_inline(struct pt_regs *ctx)
+ 	return 0;
+ }
+ 
++SEC("kprobe.multi")
++int test_kprobe_inline_args(struct pt_regs *ctx)
++{
++	__u32 idx = hits_cnt;
++	__u64 val;
++	int i;
++
++	if (bpf_get_current_pid_tgid() >> 32 != pid)
++		return 0;
++
++	if (idx >= MAX_HITS)
++		return 0;
++
++	hits_ip[idx] = bpf_get_func_ip(ctx);
++	hits_cookie[idx] = bpf_get_attach_cookie(ctx);
++	args_cnt[idx] = bpf_get_func_arg_cnt(ctx);
++
++	for (i = 0; i < MAX_ARGS; i++) {
++		val = 0;
++		args_err[idx][i] = bpf_get_func_arg(ctx, i, &val);
++		args_val[idx][i] = val;
++	}
++
++	hits_cnt = idx + 1;
++	return 0;
++}
++
+ SEC("kprobe.session")
+ int test_session_inline(struct pt_regs *ctx)
+ {
 -- 
-2.34.1
+2.56.1
 
