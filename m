@@ -1,62 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228924;
-	b=xxqC3jVwgEF8YBDikBXCTmcQh+W9WKkVHN9m8x09hJsgam+NYLTbGdAVkAd8tMYIb3Fa
-	 RVAJZEYM/NIm+t7RieLrG8mcVpOukxMn2rK22mDzpIxwvMdD+JUF2j4gU3/vrTAvXJVZu
-	 5Ahbwo+RuKEsLiKTh57hNzmMXkiDAi1z6H8+KNZu8/PbOmwYp/Qn4gv7Omm0fqwDvjhg9
-	 6uArY3ASr3NkmVFWrhYRppaVCYr2xTJgxYClKV4OLV3OoNPujcjrfpEbB+fNWTj6kkurN
-	 nXqQ1JlGfwclN/ly8uz+PDYGJr4B53bptksWZEo+VREc8BbmXv/9lF3ygTCGWqwPT8A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228924;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=5FvUq3kScbwHi6G9A6KivtKu5UdhRZpe/dAuGVAZI1U=;
-	b=kIdYNNO5EhwMGmwRpinuTn6AIH2T545cCKKF2HkRWBGyTyQg9ABbNtJN/LSM/fZDZ89w
-	 1zAQlP88cjAr3KoldNg7XYN7Iw2vGspgp2q4skAgfn9PUqHdZ0jXDY1KY1GeU7OBNMIGz
-	 SD4U60CJP0tnZrr9hw+yJ82v/w9HdtS5u+C+3bXfPzqxpEsLFMS4is8Pn4aPowfY7olc2
-	 vUPQRusHLFuGqJcTUOAZLJyfvrIQESThoHKzE3BszzGxqQNjKtGrB80I2flhI36193cXJ
-	 qIiexosUNpLDjaFb40o6RdEWipzghjN69CiFTmbClx82UVo++88GmS4BEIy9U4aJYVw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WYJ+rd9E;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796229021;
+	b=Sbgb6uRQIzE/Usw7yhwT/q+X0sUx6rnMsqbjXWU4h/CKWAlI6W4fRdxqbGYP6pdZV+em
+	 gvPz5K1nC/0MqVz/NWKUTdOtG8+uxn2d2kWsHqRkqXx7NHLpSRPx2bCpL8bGnqrHsdJNl
+	 WQCKtxeY/EOIDWIi/O6vVK4Ue2Cdw0Jrt1rkJBoXvsgREYcERhOpWVVsEdKL2Z4FsyKaC
+	 gtgNXXxywI/CFhG8XEXqXxG4p/TTef6e6X+6u2qZMJIS3Bc6c+N9un2pC5GAA5WWfiNNb
+	 R70nno4CbVLu3qZIEaijDJMoGI57Z9/AVIe9KzyPbsfMv3jDLjPRrv2CwlXIf/cikfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229021;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-ZohoMailClient;
+	bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=;
+	b=brtB3L+qUs0nJ0o6CIHls2IUN8kkhtsZ+bu3kkdB/MnwJUXasM5ALU6pxKxVslxMj87+
+	 Z/PVqZAVpT7XqbI+svC/UWMBOAKjZuKSOVK1mDjBZgzlrohLjlD85YjP3PsMqT5BwA7OH
+	 wvuSmO8IhuopgBXBqcXUQDn/pwhDwVbcZoVfABoaJcTmz0+SxdAdzf6iZQ99BK89Ah2tW
+	 AwWKi/bGPVqKLgZRTf032aX/V/yaI8BYACJDSzmtKxXHluK1btmkGt+2G0p47yAItArkI
+	 nKeN60yNcGl3lP84oieocTjr4PLMoYADeq7B+EwtqR7J3Jlj/RY9YSqS9dZfJKloEXQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=icenowy.me;
+	spf=pass smtp.mailfrom=icenowy.me;
+	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=WCzYKZI+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
+Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7FE606A336;
-	Wed,  2 Dec 2026 16:28:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E7FE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF660606A323;
+	Wed,  2 Dec 2026 16:30:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF660606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=WYJ+rd9E
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162841euoutp02166f4a5c27f15c7cc8fc2f0b3b8a038a~tfLAClmtB0093900939euoutp029;
-	Wed,  2 Dec 2026 16:28:41 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162841euoutp02166f4a5c27f15c7cc8fc2f0b3b8a038a~tfLAClmtB0093900939euoutp029
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228921;
-	bh=5FvUq3kScbwHi6G9A6KivtKu5UdhRZpe/dAuGVAZI1U=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=WYJ+rd9EwbkaU9NRnChLfF9I3vOatEyjTRysYd5QeJn/wCKNP5m17AH822t0xwnHr
-	 ODgaQ1CCFkO64m+Cnxpea/2URveCSyXCV99kIXBakT+D5PikSOazXWxpILAQj1/9SQ
-	 IUrcSxXcrBB40LOp0C9+gHifqj4GIOQKkbX2Gtq4=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2~tfK9yPRUt1548115481eucas1p1t;
-	Wed,  2 Dec 2026 16:28:39 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162837eusmtip2f98e82b4f6294d7c5d91a1b6f9a47e9b~tfK8FtSn50662906629eusmtip2Q;
-	Wed,  2 Dec 2026 16:28:37 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:13 +0100
-Subject: [PATCH v9 15/16] riscv: dts: starfive: jh7110: Update DT for
- display subsystem
+	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=WCzYKZI+
+ARC-Seal: i=1; a=rsa-sha256; t=1796228981; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=kr9YkXZ3dYd30cve8/M/X0NW9u9hGoU1DdoRLMbmk7ds+iThvhth63YxWahrAY97enUxZDnULKzm3+SrFO/j/Q4i6q3ArMeK4n2gN6d7B+az+1Q47EcmGAgYwCm8L3b7wXiLvGJ1kiNyoNlGVBBSQu6aDNgrRZdmXFkx+892Ly4=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1796228981; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=; 
+	b=dLUrWac9Zcr2P6cRKzrCe4pq6eIefRgb7/c4DXnnm2JN5fm+5yjW1uM/x1/03VkxrHNMFoFVNaiStkFLjbi2JG+weOdzjhj1k5DI7wtIieMwme7fJrCxeRcMyC0FAUdKu1iC6gCsBZZeYtHBpaXktwDcea1UhxWQdcGQslSvhlI=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=icenowy.me;
+	spf=pass  smtp.mailfrom=uwu@icenowy.me;
+	dmarc=pass header.from=<uwu@icenowy.me>
+DKIM-Signature: a=rsa-sha256; b=WCzYKZI+zBXMUjKTFThFo7fgsZzPWKP21VAb/iXUmkEstTrOozT1pZtjqLlXE90xDqMFYt0pK5soJpO2uJ7W1Z8sBGAb76dvHq1rK7rEVVZKMM6/iTsjin5CEQ+GNUg1a+jjjADoS0/xciLaK+7PuLg+YX1hPxCnI/rrXYUTR4uxKNa+qHOiPver5V77JgySCVdYXO4IwgAg0RXrgyT+B9QOBxnVmFUunLFUmCYOuQ45REBchqwMhpADQyKpDsvWHMg+XS2DlcJbdJkdhdiosMg2IYXvozszKlSpT9V3aKPihzSpskA/A2HRR20jfCNLpStJdIfr1j3UUKjOT+0r/w==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1796228979169540.6740492331701;
+	Wed, 2 Dec 2026 08:29:39 -0800 (PST)
+Message-ID: <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
+Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
+ enabled
+From: Icenowy Zheng <uwu@icenowy.me>
+To: Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>
+Cc: Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>, Brian
+ Masney	 <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
+  Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen Wang	 <chen.wang@linux.dev>, Inochi Amaoto
+ <inochiama@gmail.com>, Yao Zi <me@ziyao.cc>,  Chen Wang
+ <unicorn_wang@outlook.com>, Han Gao <rabenda.cn@gmail.com>,
+ linux-clk@vger.kernel.org, 	devicetree@vger.kernel.org,
+ sophgo@lists.linux.dev, linux-kernel@vger.kernel.org
+Date: Thu, 03 Dec 2026 00:29:33 +0800
+In-Reply-To: <20261202145034.GA768275-robh@kernel.org>
+References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
+	 <179579169278.2788166.8963233310700352675.b4-review@b4>
+	 <20261202145034.GA768275-robh@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.58.3 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,386 +77,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-15-6e546abf0ee8@samsung.com>
-In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
-	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
-	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
-	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
-	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
-	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
-	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
-	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
-	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
-	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
-	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
-	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
-	Sadhasivam <mani@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
-	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
-	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
-	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
-	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
-	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
-	Owen O'Hehir <oo.hehir@gmail.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=10002;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=xM8BKF1eVbOcZCMeXvvIzX73rMS7f7/ygZTRWsjZuA4=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuEucrXDVm945X+OAhCrjilre6DxHu1pdB1nniDU+c
-	Ts8913vKGVhEONgkBVTZDm7MdpI8h/D0/Ljj3/BzGFlAhnCwMUpABO5sJiR4UmCsc6C7j6xu7dZ
-	GlrEpruvvJyQKLje7NYXe44zqTzvTzAy3OvvKTvgJPMjZEWR0Ia8D6mTuSat7LOTdD+/OuDUMub
-	nPAA=
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2
-References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162839eucas1p16d087d0bb740c5eef4075f0d608d6be2@eucas1p1.samsung.com>
+X-ZohoMailClient: External
 
-Activate the display subsystem by describing the video output subsystem,
-which the documentation calls dom_vout_top, as a bus node covering the
-whole 0x29400000 region, with dc8200, the HDMI block, the video output
-system controller and voutcrg as its children.
+=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 08:50 -0600=EF=BC=8CRob Herring=E5=
+=86=99=E9=81=93=EF=BC=9A
+> On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
+> > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
+> > > flash for its own image and EFI variables. Both sit behind clock gate=
+s
+> > > shared with devices Linux drives, so runtime PM on the Linux side can
+> > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY=
+.
+> > >=20
+> > > Let firmware list such gates in protected-clocks on the clkgen node,
+> > > and keep them enabled.
+> > >=20
+> > > qcom, the only current user of protected-clocks, does not register su=
+ch
+> > > clocks at all. That would break the I2C controllers Linux uses, as th=
+e
+> > > DesignWare driver needs the clock rate, so here they stay registered =
+and
+> > > are only kept on. I'm not sure this fits the intended use; suggestion=
+s
+> > > welcome.
+> > >=20
+> > > Tested on Milk-V Pioneer.
+> > >=20
+> > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+> > > ---
+> > > Changes in v2:
+> > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
+> > > - Use protected-clocks instead of scanning reserved nodes under /soc
+> > >   (Krzysztof)
+> >=20
+> > Hey Krzysztof,
+> >=20
+> > Using protected-clocks in the way proposed in this series would give it=
+ a different
+> > behavior/meaning compared to what introduced it in Qcom:
+> >=20
+> > - Qualcomm skips registering listed clocks. A consumer requesting a lis=
+ted ID gets NULL.
+> > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
+> >   A consumer gets a valid clock handle, can read its rate, but releasin=
+g its enable
+> >   reference won=E2=80=99t turn off the hardware gate.
+> >=20
+> > Having different meaning for the same property is not ideal, is it ?
+> > Eventually that might be something we could fold into the framework, bu=
+t that can only
+> > happen if the meaning is consistent.
 
-The subsystem node owns the resources its children share: the NoC display
-bus clock and reset that gate access to every register in the region, and
-the PD_VOUT power domain. Modelling it this way keeps a shared gate owned
-by the block that shares it, and lets dc8200 inherit dma-noncoherent for
-framebuffer DMA from the bus it sits on.
+Well in fact the purpose isn't the same on QCOM and SG2042 here:
 
-The monolithic hdmi node is in turn modelled as a container with hdmi_phy
-and hdmi_controller children, which share its register window: the PHY
-takes only xin24m and provides the pixel clock and the phy, while the
-controller takes its clocks from voutcrg.
+- On Qualcomm platforms, all resources specified as "protected" in DT is
+really protected by the TEE. If Linux even dare to touch these resources,
+the TEE will consider this as tamper of TEE security and hang the system,
+so these resources should never be touched by Linux.
+- On SG2042, there's no security enforcement on these resources, and Linux
+has the permission to access them. However this will render some part of
+the EFI runtime service unavailable, so for the sake of EFI runtime service
+availability these resources need to be kept on by Linux.
 
-voutcrg consumes the pixel clock from the &hdmi_phy node instead of the
-old fixed-clock, and dc8200 gets its pixel clocks from voutcrg's MUXes.
-The old, incorrect hdmitx0-pixel-clock fixed-clock node is removed.
+These two behaviors are not possible to be unified, although the latter
+isn't restricted to SG2042 and is common on EFI-booted embedded systems.
 
-The HDMI controller gets a phandle to the video output system controller,
-which holds the mux selecting the DC8200 output that drives the HDMI
-transmitter.
+Maybe a new name (instead of protected-*) could be chosen for the latter
+behavior. Considering it would behaves like the `assigned-clock*` family
+when in the clock framework, maybe something like `assigned-clock-on =3D <0=
+>
+/* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
+*/;` ?
 
-dc8200 and the HDMI controller need a board's port graph and pinctrl, so
-they are disabled in jh7110.dtsi and enabled in jh7110-common.dtsi.
+Thanks,
+Icenowy
 
-CMA is enlarged and constrained to memory the display controller can
-address, because the default pool is too small for its framebuffers.
-
-Co-developed-by: Dominique Belhachemi <db@domibel.de>
-Signed-off-by: Dominique Belhachemi <db@domibel.de>
-Tested-by: Icenowy Zheng <zhengxingda@iscas.ac.cn>
-Tested-by: Byron Stanoszek <gandalf@winds.org>
-Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
----
- arch/riscv/boot/dts/starfive/jh7110-common.dtsi | 117 +++++++++++++++++++++++-
- arch/riscv/boot/dts/starfive/jh7110.dtsi        | 107 +++++++++++++++++-----
- 2 files changed, 201 insertions(+), 23 deletions(-)
-
-diff --git a/arch/riscv/boot/dts/starfive/jh7110-common.dtsi b/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
-index 64de468f2c31764bc5eeb91156c37c7adf296308..3eadb5732b011dc7caf2018fd07126c62a24e138 100644
---- a/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
-+++ b/arch/riscv/boot/dts/starfive/jh7110-common.dtsi
-@@ -33,6 +33,27 @@ memory@40000000 {
- 		bootph-pre-ram;
- 	};
- 
-+	reserved-memory {
-+		#address-cells = <2>;
-+		#size-cells = <2>;
-+		ranges;
-+
-+		/*
-+		 * The display controller allocates its framebuffers from CMA,
-+		 * and the default pool is too small for them. Keep the pool
-+		 * inside the range the controller can address; it fits in the
-+		 * memory every VisionFive 2 variant has.
-+		 */
-+		linux,cma {
-+			compatible = "shared-dma-pool";
-+			reusable;
-+			size = <0x0 0x20000000>;
-+			alignment = <0x0 0x1000>;
-+			alloc-ranges = <0x0 0x70000000 0x0 0x20000000>;
-+			linux,cma-default;
-+		};
-+	};
-+
- 	gpio-restart {
- 		compatible = "gpio-restart";
- 		gpios = <&sysgpio 35 GPIO_ACTIVE_HIGH>;
-@@ -73,12 +94,47 @@ codec {
- 			};
- 		};
- 	};
-+
-+	hdmi-connector {
-+		compatible = "hdmi-connector";
-+		type = "a";
-+
-+		port {
-+			hdmi_con_in: endpoint {
-+				remote-endpoint = <&hdmi_out_con>;
-+			};
-+		};
-+	};
- };
- 
- &cpus {
- 	timebase-frequency = <4000000>;
- };
- 
-+&dc8200 {
-+	status = "okay";
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		dpu_port0: port@0 {
-+			reg = <0>;
-+			#address-cells = <1>;
-+			#size-cells = <0>;
-+
-+			dpu_out_dpi0: endpoint@0 {
-+				reg = <0>;
-+				remote-endpoint = <&hdmi_in>;
-+			};
-+		};
-+
-+		dpu_port1: port@1 {
-+			reg = <1>;
-+		};
-+	};
-+};
-+
- &dvp_clk {
- 	clock-frequency = <74250000>;
- };
-@@ -99,8 +155,31 @@ &gmac1_rmii_refin {
- 	clock-frequency = <50000000>;
- };
- 
--&hdmitx0_pixelclk {
--	clock-frequency = <297000000>;
-+&hdmi_controller {
-+	status = "okay";
-+	pinctrl-names = "default";
-+	pinctrl-0 = <&hdmi_pins>;
-+
-+	ports {
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		port@0 {
-+			reg = <0>;
-+
-+			hdmi_in: endpoint {
-+				remote-endpoint = <&dpu_out_dpi0>;
-+			};
-+		};
-+
-+		hdmi_out_port: port@1 {
-+			reg = <1>;
-+
-+			hdmi_out_con: endpoint {
-+				remote-endpoint = <&hdmi_con_in>;
-+			};
-+		};
-+	};
- };
- 
- &i2srx_bclk_ext {
-@@ -356,6 +435,40 @@ &syscrg {
- };
- 
- &sysgpio {
-+	hdmi_pins: hdmi-0 {
-+		hdmi-cec-pins {
-+			pinmux = <GPIOMUX(14, GPOUT_SYS_HDMI_CEC_SDA,
-+					      GPOEN_SYS_HDMI_CEC_SDA,
-+					      GPI_SYS_HDMI_CEC_SDA)>;
-+			input-enable;
-+			bias-pull-up;
-+		};
-+
-+		hdmi-hpd-pins {
-+			pinmux = <GPIOMUX(15, GPOUT_LOW,
-+					      GPOEN_DISABLE,
-+					      GPI_SYS_HDMI_HPD)>;
-+			input-enable;
-+			bias-disable; /* external pull-up */
-+		};
-+
-+		hdmi-scl-pins {
-+			pinmux = <GPIOMUX(0, GPOUT_SYS_HDMI_DDC_SCL,
-+					     GPOEN_SYS_HDMI_DDC_SCL,
-+					     GPI_SYS_HDMI_DDC_SCL)>;
-+			input-enable;
-+			bias-pull-up;
-+		};
-+
-+		hdmi-sda-pins {
-+			pinmux = <GPIOMUX(1, GPOUT_SYS_HDMI_DDC_SDA,
-+					     GPOEN_SYS_HDMI_DDC_SDA,
-+					     GPI_SYS_HDMI_DDC_SDA)>;
-+			input-enable;
-+			bias-pull-up;
-+		};
-+	};
-+
- 	i2c0_pins: i2c0-0 {
- 		i2c-pins {
- 			pinmux = <GPIOMUX(57, GPOUT_LOW,
-diff --git a/arch/riscv/boot/dts/starfive/jh7110.dtsi b/arch/riscv/boot/dts/starfive/jh7110.dtsi
-index 82ea63f715b0e64f33345e142eaba6ce49eaebf6..4c3ef68c16bb6c77c7cc31da3cdc006a9d8c1a16 100644
---- a/arch/riscv/boot/dts/starfive/jh7110.dtsi
-+++ b/arch/riscv/boot/dts/starfive/jh7110.dtsi
-@@ -290,12 +290,6 @@ gmac1_rmii_refin: gmac1-rmii-refin-clock {
- 		#clock-cells = <0>;
- 	};
- 
--	hdmitx0_pixelclk: hdmitx0-pixel-clock {
--		compatible = "fixed-clock";
--		clock-output-names = "hdmitx0_pixelclk";
--		#clock-cells = <0>;
--	};
--
- 	i2srx_bclk_ext: i2srx-bclk-ext-clock {
- 		compatible = "fixed-clock";
- 		clock-output-names = "i2srx_bclk_ext";
-@@ -352,6 +346,13 @@ tdm_ext: tdm-ext-clock {
- 		#clock-cells = <0>;
- 	};
- 
-+	xin24m: xin24m-clock {
-+		compatible = "fixed-clock";
-+		#clock-cells = <0>;
-+		clock-frequency = <24000000>;
-+		clock-output-names = "xin24m";
-+	};
-+
- 	soc {
- 		compatible = "simple-bus";
- 		interrupt-parent = <&plic>;
-@@ -1262,22 +1263,86 @@ csi_phy: phy@19820000 {
- 			#phy-cells = <0>;
- 		};
- 
--		voutcrg: clock-controller@295c0000 {
--			compatible = "starfive,jh7110-voutcrg";
--			reg = <0x0 0x295c0000 0x0 0x10000>;
--			clocks = <&syscrg JH7110_SYSCLK_VOUT_SRC>,
--				 <&syscrg JH7110_SYSCLK_VOUT_TOP_AHB>,
--				 <&syscrg JH7110_SYSCLK_VOUT_TOP_AXI>,
--				 <&syscrg JH7110_SYSCLK_VOUT_TOP_HDMITX0_MCLK>,
--				 <&syscrg JH7110_SYSCLK_I2STX0_BCLK>,
--				 <&hdmitx0_pixelclk>;
--			clock-names = "vout_src", "vout_top_ahb",
--				      "vout_top_axi", "vout_top_hdmitx0_mclk",
--				      "i2stx0_bclk", "hdmitx0_pixelclk";
--			resets = <&syscrg JH7110_SYSRST_VOUT_TOP_SRC>;
--			#clock-cells = <1>;
--			#reset-cells = <1>;
-+		vout_subsystem: display-subsystem@29400000 {
-+			compatible = "starfive,jh7110-vout-subsystem";
-+			reg = <0x0 0x29400000 0x0 0x200000>;
-+			ranges;
-+			#address-cells = <2>;
-+			#size-cells = <2>;
-+			clocks = <&syscrg JH7110_SYSCLK_NOC_BUS_DISP_AXI>;
-+			dma-noncoherent;
- 			power-domains = <&pwrc JH7110_PD_VOUT>;
-+			resets = <&syscrg JH7110_SYSRST_NOC_BUS_DISP_AXI>;
-+
-+			dc8200: display@29400000 {
-+				compatible = "starfive,jh7110-dc8200", "verisilicon,dc";
-+				reg = <0x0 0x29400000 0x0 0x2800>;
-+				clocks = <&voutcrg JH7110_VOUTCLK_DC8200_CORE>,
-+					 <&voutcrg JH7110_VOUTCLK_DC8200_AXI>,
-+					 <&voutcrg JH7110_VOUTCLK_DC8200_AHB>,
-+					 <&voutcrg JH7110_VOUTCLK_DC8200_PIX0>,
-+					 <&voutcrg JH7110_VOUTCLK_DC8200_PIX1>;
-+				clock-names = "core", "axi", "ahb", "pix0", "pix1";
-+				assigned-clocks = <&voutcrg JH7110_VOUTCLK_DC8200_PIX0>,
-+						  <&voutcrg JH7110_VOUTCLK_DC8200_PIX1>;
-+				assigned-clock-parents = <&hdmi_phy>, <&hdmi_phy>;
-+				interrupts = <95>;
-+				resets = <&voutcrg JH7110_VOUTRST_DC8200_CORE>,
-+					 <&voutcrg JH7110_VOUTRST_DC8200_AXI>,
-+					 <&voutcrg JH7110_VOUTRST_DC8200_AHB>;
-+				reset-names = "core", "axi", "ahb";
-+				status = "disabled";
-+			};
-+
-+			hdmi_subsystem: hdmi@29590000 {
-+				compatible = "starfive,jh7110-hdmi-subsystem";
-+				reg = <0x0 0x29590000 0x0 0x4000>;
-+
-+				hdmi_controller: controller {
-+					compatible =
-+						"starfive,jh7110-inno-hdmi-controller";
-+					clocks = <&voutcrg JH7110_VOUTCLK_HDMI_TX_SYS>,
-+						 <&voutcrg JH7110_VOUTCLK_HDMI_TX_MCLK>,
-+						 <&voutcrg JH7110_VOUTCLK_HDMI_TX_BCLK>,
-+						 <&hdmi_phy>;
-+					clock-names = "pclk", "mclk", "bclk", "pixel";
-+					interrupts = <99>;
-+					phys = <&hdmi_phy>;
-+					resets = <&voutcrg JH7110_VOUTRST_HDMI_TX_HDMI>;
-+					starfive,vout-syscon = <&vout_syscon>;
-+					status = "disabled";
-+				};
-+
-+				hdmi_phy: phy {
-+					compatible = "starfive,jh7110-inno-hdmi-phy";
-+					clocks = <&xin24m>;
-+					#clock-cells = <0>;
-+					#phy-cells = <0>;
-+				};
-+			};
-+
-+			vout_syscon: syscon@295b0000 {
-+				compatible = "starfive,jh7110-vout-syscon", "syscon";
-+				reg = <0x0 0x295b0000 0x0 0x10000>;
-+			};
-+
-+			voutcrg: clock-controller@295c0000 {
-+				compatible = "starfive,jh7110-voutcrg";
-+				reg = <0x0 0x295c0000 0x0 0x10000>;
-+				clocks = <&syscrg JH7110_SYSCLK_VOUT_SRC>,
-+					 <&syscrg JH7110_SYSCLK_VOUT_TOP_AHB>,
-+					 <&syscrg JH7110_SYSCLK_VOUT_TOP_AXI>,
-+					 <&syscrg JH7110_SYSCLK_VOUT_TOP_HDMITX0_MCLK>,
-+					 <&syscrg JH7110_SYSCLK_I2STX0_BCLK>,
-+					 <&hdmi_phy>;
-+				clock-names = "vout_src", "vout_top_ahb",
-+					      "vout_top_axi", "vout_top_hdmitx0_mclk",
-+					      "i2stx0_bclk", "hdmitx0_pixelclk";
-+				power-domains = <&pwrc JH7110_PD_VOUT>;
-+				resets = <&syscrg JH7110_SYSRST_VOUT_TOP_SRC>;
-+				#clock-cells = <1>;
-+				#reset-cells = <1>;
-+			};
- 		};
- 
- 		pcie0: pcie@940000000 {
-
--- 
-2.34.1
-
+> >=20
+> > IMO what they are trying to do here might be more appropriate, but Qcom=
+ was there first.
+> > OTOH, actually registering the clock in Qcom would not be a breaking ch=
+ange DT wise, the driver
+> > would start returning a handle where it would previously have returned =
+NULL.
+> >=20
+> > What is your view on this ?
+>=20
+> > From a DT perspective, I don't think it matters too much if the OS=20
+> behavior varies in the way you describe. It would be nice if the=20
+> framework handled it rather than individual drivers though and providing=
+=20
+> read-only clocks seems more useful than hiding the clocks.
+>=20
+> Rob
