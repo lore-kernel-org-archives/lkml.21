@@ -1,100 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796234262;
-	b=DChdU22igO9opQM6VBbVg5lSFd2XCS24xmM5l5Gj2VM2m2q3Pmh6bR2aP7T6KzdTs+y0
-	 ML/bVlz4ixFNTUnjjKABGyQ+Pzw4G9076LBgJVX7ibMepQsbL4zWcQKIsUwvvNLAMqToE
-	 cV9+kVZLPZWWtZgZRuUqPU5w+NPxMq/aYEh174kaHRJoLKTo4SDHdp/S/4Z5Jd9OnJRg4
-	 SemWxfy7G+vkKlwtYH/PDW0R5QOVrH33j14TwjByA4riaHKO1VvurzjUZDg6ka37Y2nwI
-	 flAqd3WLoGGrWV+mNWV/k8h0PT3/2MPo+elyGaHvUGar3vZl2tBtyij5/2aOnlHHwYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234262;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796234278;
+	b=ZvAVvI7q09CgljV5Sd6go6XrI7+OF4sH+4NHqAI8K2ZEkzYfCGsBsTb6LZ44jVeRRF2P
+	 gM+ao+Nh3CCkK5nwaTNfwtrMpJMN2C4P6oVPP9r/7dvIzirelZKhBp6qqbA/HSm/4uVnt
+	 GvahRJrI4QXMyEbEY8k1ODelBWGbf4/PVQ7aZZIhGmzb1/XnpGsHGY7vXgVQfNdP9H8/Q
+	 DR0XMriosG2RSU/MwRoT0Dj8CEpDD17F/vlteAvxdEGcwysrmsoQykVjq+5b2+L5Sabu4
+	 jDeo1qvaKfYjgHb89G3nADsTOBqzRR6prM6cmKTcTaP92T2z9vfmAHkyg8xaKcF78ug==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234278;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=xHLt6opuskc8Pt5X3EJ156V32/tIgg0Pteg2aF6YQ98=;
-	b=D/fYL4F2wBUFxwfJuFzIXg1et9G5pORdO/PAL2VaEEFdTqAXtmNKtO/AlAR5U6limU8h
-	 skB6NXMtqwPPqQjxQksb9cYu1DZkjd1jIrkhFqkGIqmd2xz0qEUmMMwF3sLXTnk9I43Ya
-	 I94Vg0qq+vhOEDdV/51ZnrFigsfG357OMpWSw+rhoLvZXn+FHWXHb0qHgvaDspwAaFczQ
-	 ZUe9dgcHp4GIKq9eQZO4ueBK+u2ppVkqRTMEfsIBBjvuYrC4QAQ0BPHpdQs/G3dLLR4iF
-	 OhIMPsHRT06DSQGRfai7HO8ifYXp+1BILOq4EESD8EK8hyN/JQQJ72rnZG4oRaaUFjw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=1FokG0aEO3J4fDuc3i1p0ka/T+nTSAgxePHJWmI2xL0=;
+	b=h4fChEfk+8w8y5KY1xZaGqAfGffmYhuoYRtJp76IaRkmd8tSzOl/ctIX/KNmiOcGHMEB
+	 mocMldku5Sk2OD47mKz2cyEzROY9/X6sjl0Hnkveiq0hHK/rt9ofNuXRD48oCgDfKpfN2
+	 VKzRtEeinTIkFOhmqVRZo9MmQDekQzKMKMgN2XPbxKkjhJZ6mjpZlOife8gfPdG4Z1lTK
+	 H31JNKSNtHbTy338qy8HABzV3eYod8PbptNOZFd9zPgDZ/5JBtyikEfel8xVxYYFUoj9w
+	 b8lt/zVZg6IMVJAOnC1//V397aCbEnS2pYHVWbC6ZMCjFcn7GtaM/e0AXTElVV4ixTw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+200tjy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.180
-Received: from mail-yw1-f180.google.com (mail-yw1-f180.google.com [209.85.128.180])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aYWajq+o;
+	arc=none smtp.remote-ip=74.125.229.7
+Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B3C9606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:57:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B3C9606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95130606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:57:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95130606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d+200tjy
-Received: by mail-yw1-f180.google.com with SMTP id 00721157ae682-8b4cc793704so109417497b3.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:57:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796234261; cv=none;
-        d=google.com; s=arc-20260327;
-        b=jS10eZi2CJDtNekAsjmvrAIJXyoHlerGGiP6mGpUijQDhqbPQdeHdjUcUcAPO3RvX9
-         VNrA4EPxHVSH1FxIDA1xefUgVLIdX04ow7vRDguiYXtc/CbgbHWO+lryZXYh9vs8+HTM
-         MMf5cvGv+MJCIlWNYfryOABWlqE3DQNuqU8MLwF4PLcaZ7K4ax4rw0oEAxVHRTFHiA85
-         Qu5Tbg3DZf1ybSuqWDYDJe8ne3P9h9dZPYp0HtiAVq7+UcBPrhPggsnHWe32N7Jsw43Q
-         nmc6jaD1vsRaWDBxN7n5COLc354pMO3kfEzrwO/+EnjnEb1rutUTs1YRuYMKndh7Y6yT
-         NzYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=xHLt6opuskc8Pt5X3EJ156V32/tIgg0Pteg2aF6YQ98=;
-        fh=LLstnCXXe71adEtaOWJa5uIK5eGq7qNUswlKk6Ap5aI=;
-        b=rKhDKosAD1ObQUeTJwWYgKZfxqX1Lm12F0c8V0YvhzcT3le9GH5hbsU3xEAqYBVeQ1
-         0FWP8HYEYYmfI1qLh2keeUYD28lzwf6lrpqBc9kNNzno9eVz5Li+XVEi6fSTlmkglhRp
-         g+eREq4lgpXxY9lK4BCNXEQfcd4YizZgN9XSiAJPUYt5pEnfq5BJBMvtUSfR2K7cRzf+
-         74g2nYSy1OCoXBtGjBIn70p6VM2UIZ+hkAxDDDstdt580Q7Dmpzi1AMNolB4GmhwplDI
-         HBveRxaogKSpAsjVO4IOqhK5QgxcpoG3R0HEkfpayoLgvq1rGupCOrHZy+/HSpXjMFqJ
-         HsrA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=aYWajq+o
+Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-386e226acaaso2071332eec.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:57:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796234261; x=1796839061; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xHLt6opuskc8Pt5X3EJ156V32/tIgg0Pteg2aF6YQ98=;
-        b=d+200tjy54aArg8KRFgcbQsSiyKEopPmBS+T6EQiSFr9ljMJuTXEJ45WDomK0BKXu7
-         IBZzk392ZbRHipYKuRBJP3roeHsfyb89q6UAOyKrdvSH3qA7gGMA1QaXcTbOIz1o8b0B
-         Af6+3qtrtGjtXVgktljM22MdcW6YULG0d7EN6Qf9chh4rEidbJKAp/GmYQzKrxAjwu8X
-         xL3FICKtDJ+BggNMYzt3AIIBuoPHyH1o8uyNTBKha57Tr8xkDIzBdlyBOX+4Qo/+peQ6
-         zyrKe8sU8B2bl6EoosP6PwRaKb9V1CJpHwCXhK8ULP/QY7iTVe53mN9yXT3+4QkkcJZx
-         t6bA==
+        d=gmail.com; s=20260707; t=1796234277; x=1796839077; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1FokG0aEO3J4fDuc3i1p0ka/T+nTSAgxePHJWmI2xL0=;
+        b=aYWajq+oC8MEmyHBCub5/SekOSOx0eX/GoOzRAMtOWPXP0U4ZmInUlVxkIlEv2/61B
+         inXpXPTGSj/OtwDM1HKbNa8h+IRJ6xGez8IMZwrzJNa/fMFKtjA/qq8D0+lRQBh8Tx3F
+         2DdirBvo3vGFu0vPhjPQzMEwdzO/ZEtypRs/Zni5GNeXNGnWG/zFcTjESzOOFOnoO91j
+         FYKEnwKTXMh4qkoHhM67m2SvFJQ+QMVioSKxRAXidrlE61H35oS8YX/LROvcfpcpxjWx
+         oITEkOyHM8LFQWRi2ehQZzYAh3YqQjbYBpdu3OLPyMgN0VDllOgYUQb0X01tSBgzWNRv
+         VYMA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796234261; x=1796839061;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=xHLt6opuskc8Pt5X3EJ156V32/tIgg0Pteg2aF6YQ98=;
-        b=2VW5Gu7dvBslZfpYRdYZAAXuC0/BK9vqHui7jBs316UsHHYRxjSB58LVIW/i09dLHB
-         mYtYKucibHJoCFmAlZrwOxXzBoUAYfMDszhi5UFjiYkhFV1ma7sQYtHya+3mn2YdIn6R
-         jO8heuYAB4epTjODUliH0XgezS+YYyWlHl1exZo9xdZ0ZNaVA6/yMCWB4tImMKbF5J2I
-         mSM7yg8ECivX4Zn3AmQYcfWsE0/XfaDdHqBUXVxxf4p0QnEt/eB8u0W+Rj70dMwRis71
-         /i4W5f/GedEUivmRFLe6hsEXorEB49hxWaNGHiJnaGB5a9pBQzD7lk5Ulw8fLj00VNIf
-         0NZQ==
-X-Forwarded-Encrypted: i=1; AL+hErElLfcdZygh+GHw6i0uGsKOWtVzJ7271f5+nDU1CXcSVqQKGznjUwlRspFoIKtRx815sq14RmXDqYfgIVs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z84x0BkW4o/FTCeBPEY7fI/PFuob79qdnyf3EcJ3yoGLUS3LrxS
-	iLvSd7TE7CZAw75C41R5AcOVgUFBnQYi63N9r41Whya/+FTEX4wQXIr5jn0I7G47YXR57rFq0T9
-	w2JBQ9SuyIEBhbKgGf8EdFfj/epgRLjq2xwzH
-X-Gm-Gg: AZFdTZdE3lzHv+oih2Trv4yt3kUig/u4kPXOcA58h6jv8cUZse9LxSHJ5zZHBRlvX6H
-	WGX/OlkUPYLQw0R8kpgzBUODDgcSGY3cEtIFWKUziowvLhyIgHrqF4bfA7rIZJ0/yXfgVU6LNXE
-	XuleTzJpKowRP4wkgdvHrFAibo9mai0wQoTaHEnKVH+aypt/QEyLlZeirGTcsmf6FlHCBkCIaK1
-	r7U66YqbTkN3KWkRb1APBWfqikEdbjVsVZGygXMFiG2Yfnbz29uSKs7R6AdNutIwaNEUQCdGZcW
-	5Lr9aPYfNvS189ZklLbNSbYqCgDIKvIU/TvOG84P30p6UAo71gQJZg+vafNZKzWILAJk2JHOMXR
-	ff4aFtfPmRS/nOdSN3kSy0a3EULjtXzGVQa6G2w==
-X-Received: by 2002:a05:690c:6986:b0:8b1:55ea:c6cf with SMTP id
- 00721157ae682-8b5204eb99emr168026287b3.52.1796234261346; Wed, 02 Dec 2026
- 09:57:41 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796234277; x=1796839077;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1FokG0aEO3J4fDuc3i1p0ka/T+nTSAgxePHJWmI2xL0=;
+        b=MYssFyyfzalu86mwtBAs3OYIYEqqerE0QG3w0/ywxVfGCZbHL0JlavduOhsVxwfDuL
+         qNpg6HVfhqYulS7uqYQkvhiJURmTeZZn4dH0g42XO9tgftPjiyVOH8X+6XNZpk+mKrmV
+         PvMPZ/SVhBFZW7FTDuMXrPRJgWOexn1117Umi0H+M/6wGOQwGWdw/3qEJv8EACxhHnEQ
+         B6KL4RJuaTQ05x1RPvYmQ0yg9OLKVTYoFR4OtVJcab6sNmzoYbYWZdR9SWEUlW3HKRBm
+         rhFVuC2hIXdDU6T4Sa4bNyPMAeju98kn/z+rUA1DzLuPDqu+XpO79WzMtmuXn0RgbXy+
+         yTkA==
+X-Forwarded-Encrypted: i=1; AL+hErGT6SpuM67S3CSDgo0bFRoNmRAlkMgaxM01PJDROxNwM6Ki4lWR0Q8Q754kcM4crskroDqa/GPHLAl82wk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9mdbO4fqO6bhJRw6jXXBO3L6lMhvN2bjWr0XkBcQEJpkn4Fb99
+	RJU2FLi0CPU5oHox6r/uFI2Obhqf/jDQbDb+TbkWFSQiFtFPkaDxlfOy
+X-Gm-Gg: AZFdTZd0SEyjYhzJFrQj5vYQt9rClwfASH0WXctcVV04tIcfxwoXF/+P4yRnKEG/EhK
+	02QlO5dUI9qzHCZUcMjVSHOzJPSzSIVrK0ZBQS/oa4Ma/nDP8pDLMmPx7PN55pQyMj01QRv+Cq/
+	fOp0iEUnc1KnTSgnKk9UHCg5EUK87sTbE9/OmNj96Jq02zDkFWEblq3OCuh8EFLyUjncXiK7Ppd
+	LGRO5SLK73Weu/EfA5HyZ5heLfz1/fLdbjUe+BMq0a610Hr4rCZHa+3g23obi1WC7mII7isO7B5
+	OJmqVlpbsk8ZTPDZRf2X8/CY7ZeVrq+iEl2bOQHmEGWg5emeYXZjgVr4niWlka7xrT3AWyZUbgW
+	kD4D7vQzFAbXXu9Q+cOLwgM6z+rGAhvfdNKPAYZm0s8pSYfWpi8BS0gx7miZK9yGnmobR/ufW8r
+	SjCoMwuXwiwknZ5VCjApImgVGIJI6+0dvUTSaoxbtB56oFNkPepAMg7c+0gg0zWJ+5MjkT+l58h
+	yXaWqDtDfRWut/lYaXlngGeSJvafCdRRJatMMYepKeMz+zbLVYFsNqLFVMkzjhD3v7K61P4/VlD
+	MVPZYHg1HWryCE3IWbw/Xcz/g132GSEjA9s37QGVd1lY1YGVH4WO0qAn
+X-Received: by 2002:a05:693c:83cf:10b0:386:b526:24d1 with SMTP id 5a478bee46e88-386b52638e1mr33013079eec.9.1796234276369;
+        Wed, 02 Dec 2026 09:57:56 -0800 (PST)
+Received: from jiayi-vm-sprl-server17.local ([155.69.195.24])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e99fdsm138280510eec.5.2026.12.02.09.57.54
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:57:56 -0800 (PST)
+From: Jiayi Zhang <zhangjiayi1014@gmail.com>
+To: Jan Kara <jack@suse.cz>,
+	Amir Goldstein <amir73il@gmail.com>
+Cc: linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	syzbot+f2d61c1b2357c03fb539@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: [PATCH] fsnotify: use WRITE_ONCE() when clearing the object mask on detach
+Date: Wed,  2 Dec 2026 17:57:45 +0000
+Message-ID: <20261202175745.4134238-1-zhangjiayi1014@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,55 +97,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261124095408.3842986-1-congnt264@gmail.com> <20261202140423.GC43081@kernel.org>
-In-Reply-To: <20261202140423.GC43081@kernel.org>
-From: =?UTF-8?B?Tmd1eeG7hW4gQ8O0bmc=?= <congnt264@gmail.com>
-Date: Thu, 3 Dec 2026 00:57:30 +0700
-X-Gm-Features: Aa3M54pSRH3IBe3w7n6Y7afZZlu8OHKEls9yFNDt3yefbONVhmCwuPxJ3CI6CxE
-Message-ID: <CAJpJ=Gv7SPJyevNQWVnAss4BpmvOjutX2n926qxKAvPAYsq3SQ@mail.gmail.com>
-Subject: Re: [PATCH 1/2] leds: flash: qcom-flash: fix the v4l2 flash release loops
-To: Lee Jones <lee@kernel.org>
-Cc: Pavel Machek <pavel@kernel.org>, Fenglin Wu <quic_fenglinw@quicinc.com>, 
-	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, linux-leds@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 9:04=E2=80=AFPM Lee Jones <lee@kernel.org> wrote:
->
-> On Tue, 24 Nov 2026, Cong Nguyen wrote:
->
-> > qcom_flash_v4l2_init() stores each LED's v4l2_flash in
-> > v4l2_flash[leds_count], and probe increments leds_count after each LED.
-> > So the valid entries are 0..leds_count - 1.
-> >
-> > The release loops in the probe error path and in remove() start one pas=
-t
-> > the last stored entry and never reach index 0:
-> >
-> >       while (v4l2_flash[leds_count] && leds_count)
-> >               v4l2_flash_release(v4l2_flash[leds_count--]);
-> >
-> > After a successful probe of N LEDs, remove() reads index N of an array
-> > with N entries. When probe fails, that entry is NULL, so nothing is
-> > released.
-> >
-> > Release the entries from leds_count - 1 down to 0 instead.
-> > v4l2_flash_release() ignores NULL.
-> >
-> > This issue was found by auditing the driver with an LLM coding assistan=
-t.
-> >
-> > Fixes: 96a2e242a5dc ("leds: flash: Add driver to support flash LED modu=
-le in QCOM PMICs")
-> > Signed-off-by: Cong Nguyen <congnt264@gmail.com>
->
-> Set does not apply - please rebase onto -next and submit a [RESEND].
+fsnotify_detach_connector_from_object() clears the fsnotify mask of the
+inode, mount, superblock or mount namespace with a plain store. The
+mask is read without locks: __fsnotify_parent() and fsnotify() read it
+with READ_ONCE(), and __fsnotify_recalc_mask() writes it with
+WRITE_ONCE() for that reason. KCSAN reports the plain store:
 
-Hi Lee, thanks. Both patches are already fixed in for-leds-next by
-75565a889829 ("leds: flash:
-leds-qcom-flash: Release all V4L2 flash devices"), so please drop the
-series. Sorry for the noise.
->
-> --
-> Lee Jones
+  BUG: KCSAN: data-race in __fsnotify_parent / fsnotify_detach_connector_from_object
+
+  write to 0xffff888101690808 of 4 bytes by task 3372 on cpu 1:
+   fsnotify_detach_connector_from_object+0x1e3/0x370 fs/notify/mark.c:409
+   fsnotify_put_mark+0x1d8/0x590 fs/notify/mark.c:476
+   __do_sys_inotify_rm_watch fs/notify/inotify/inotify_user.c:796 [inline]
+
+  read (marked) to 0xffff888101690808 of 4 bytes by task 3017 on cpu 0:
+   fsnotify_object_watched fs/notify/fsnotify.c:152 [inline]
+   __fsnotify_parent+0xfd/0x3a0 fs/notify/fsnotify.c:202
+
+The race has no functional effect: the store writes a constant zero to
+an aligned u32, and a reader that still sees the old mask goes on to
+look up the marks as before. Commit 35ceae44742e ("fsnotify: Avoid
+data race between fsnotify_recalc_mask() and fsnotify_object_watched()")
+marked the readers and the store in __fsnotify_recalc_mask() but not
+these four stores. Use WRITE_ONCE() for them too. KCSAN reports the plain store only with
+CONFIG_KCSAN_ASSUME_PLAIN_WRITES_ATOMIC=n, as on syzbot.
+
+Fixes: 35ceae44742e ("fsnotify: Avoid data race between fsnotify_recalc_mask() and fsnotify_object_watched()")
+Reported-by: syzbot+f2d61c1b2357c03fb539@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=f2d61c1b2357c03fb539
+Signed-off-by: Jiayi Zhang <zhangjiayi1014@gmail.com>
+---
+The syzbot report is in syzbot's moderation queue and was not sent to
+the lists; the Closes: link shows it.
+
+The syzbot reproducer only mounts an image; the race comes from
+inotify users running on the syzbot machines. Tested in QEMU instead
+with a small program that runs open() and inotify_add_watch()/
+inotify_rm_watch() on one file in parallel threads, with KCSAN on and
+unrelated races filtered: without the patch 1 of 5 instances reported
+this race first; with the patch none of 10 did. Both runs also report
+other races in fsnotify (for example fsnotify_free_mark() against
+fsnotify_handle_inode_event(), and the plain read of the connector
+pointer in fsnotify()), which this patch does not address.
+
+AI tools assisted with the analysis, the code and the changelog.
+
+ fs/notify/mark.c |    8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/fs/notify/mark.c b/fs/notify/mark.c
+index cb07f42..d24941b 100644
+--- a/fs/notify/mark.c
++++ b/fs/notify/mark.c
+@@ -406,18 +406,18 @@ static void *fsnotify_detach_connector_from_object(
+ 
+ 	if (conn->type == FSNOTIFY_OBJ_TYPE_INODE) {
+ 		inode = fsnotify_conn_inode(conn);
+-		inode->i_fsnotify_mask = 0;
++		WRITE_ONCE(inode->i_fsnotify_mask, 0);
+ 		fsnotify_untrack_connector(conn);
+ 
+ 		/* Unpin inode when detaching from connector */
+ 		if (!(conn->flags & FSNOTIFY_CONN_FLAG_HAS_IREF))
+ 			inode = NULL;
+ 	} else if (conn->type == FSNOTIFY_OBJ_TYPE_VFSMOUNT) {
+-		fsnotify_conn_mount(conn)->mnt_fsnotify_mask = 0;
++		WRITE_ONCE(fsnotify_conn_mount(conn)->mnt_fsnotify_mask, 0);
+ 	} else if (conn->type == FSNOTIFY_OBJ_TYPE_SB) {
+-		fsnotify_conn_sb(conn)->s_fsnotify_mask = 0;
++		WRITE_ONCE(fsnotify_conn_sb(conn)->s_fsnotify_mask, 0);
+ 	} else if (conn->type == FSNOTIFY_OBJ_TYPE_MNTNS) {
+-		fsnotify_conn_mntns(conn)->n_fsnotify_mask = 0;
++		WRITE_ONCE(fsnotify_conn_mntns(conn)->n_fsnotify_mask, 0);
+ 	}
+ 
+ 	rcu_assign_pointer(*connp, NULL);
+-- 
+2.53.0
+
