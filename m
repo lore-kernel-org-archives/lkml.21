@@ -1,53 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220077;
-	b=YkzzdJBzaWHbidWC+dmVt+mjM6iIkdH3xOQlOfkk88XKGI5CrMbiGrHkVaZlleiTN6cV
-	 LTn9zN9HX+fpGE1XLDZcfzxMr17+GCJzVfOYT0YSz1eWBUwzyLYv12rn40oJchAyYzDXE
-	 3Knch/0vdGJhDJsyAarQjEipjbY4p7kadXPF45/P1Xf7C+8U385SjDiN6rN1kJUbRMIrF
-	 s75yjFXsS8nwI0lOf0MVrgoGvQvC1XfELtQpWGI3SVwXS0D8a4XNPkV2++djBzCwJ7zal
-	 KUG9M2a3X87Rsytl+8Bo3y5UAnmI/+BHuaEueA1ePQejwM/Y33GpSCudsC98cZs9/eQ==
+	t=1796220089;
+	b=MWsNsH0I5T5ONyVnTyccGdqIHInQjKp+pCEnO5yjf/XEK6Jsz8ceboJXdDk1l2oqtqaP
+	 yMpRdmls1IGUJ7fZCgDeqNejzqa6r3vfeLvFLAb16D8vZ5pO8IZustCn2EAQIbbMLh05r
+	 g+dPvsJ5lPOnBgKKjWka1S/5wVMGhV5RgHEJnSZl6yz/9Jorj0BE9F+Sti6aEzdHyY0a7
+	 2LJV371H5ZfdegwAqXKgtuBFQkgk3IY49Rxk1qv1sQQN/KxNlUtsdoBObvCE5Lv5ytkks
+	 23WqpmNK41p+a4DrgCvId3EV2NMErHagxaOg6rYPosXMV+hcL8OV+ta/aIUHdKEGBVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220077;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=N+HBDrl1UU0AGq86n4dWMkLRszATeoVLPOpaPAafC/M=;
-	b=AKmRFLPzffIO4AWvwmUBvjn0RjrwtJ78KXXHbdso3j0BEprQa8LGUOdKOVM96NQ4Ssyy
-	 PGlREA7+ZJDiU26YoWbFkQ1uuex7wCy5cHl1xWShxLYUsmc+HEuHSt6HZYuzQfGNGuDlv
-	 fgoyvdZa1RZg5QaesOMhmJgJkrBAYkxn4YoD+Q1Q8mrhiTdw46Rm6IvNc42fJMbJaT1L3
-	 bYo0KqsgY8/Bsxe2a9z4dObCcpiUjSmhF1v2GIkGUwXFBEdLEE/2L8Ne3h/lsEQF156+M
-	 sdEgobggc0IggbVodIbMZ+jsarYx1Gpk5Pg5+6KLfcuLv3s/DHlYCCAyVOnl2xa8WfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220089;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=pmsz1M3ikMmg6y3DtHwoCY2+7/CK+3Jnn+M7/aOPLVo=;
+	b=ps2tvFzaZ/35jtcP18EhWSmZdgx88Fk7UBmqzHGLnl/WnCSs10pY6tB84Xg0CkESaR+E
+	 uFWihUABpkl9kDs2Xb6V5Kpc1fu5ue4vCeqipm5NSenu1BRsAZhcEIEWnUueCU8Hnmudz
+	 4RZtUP5PhIyKkq+RIOPYpvEu3Rs9JS4tNxqvuwsvzIVAyDddgoyi/20Hb0ol/uICf47Cb
+	 hb615e2DQOIqNKn2rvPN/oYfJgMOy8L3JGZm3snZ81tfeAd8BJhkdZ2Lv4CNAaKYEo0Mz
+	 NNVQqxYkAxjggmqPWL4ALFcU/ugf+DiXyHM3tDwDvD/1cwGj7NyWQ3UpQu5MyvG17ZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="jkvukp8/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1+Bbx19;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1504606A31A;
-	Wed,  2 Dec 2026 14:01:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256A7606A334
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:01:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256A7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jkvukp8/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF0E61F00893;
-	Wed,  2 Dec 2026 14:01:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796220077;
-	bh=N+HBDrl1UU0AGq86n4dWMkLRszATeoVLPOpaPAafC/M=;
-	h=Date:From:To:Cc:Subject;
-	b=jkvukp8/8UhbDk+L4U+vjBTuGbDeySwdIMQvVnKHK8hANcyomYChw4PvF38RIUS6E
-	 kLpnPmawIL8Dyo6jb2j920n+N+78hbU1MW3C3jsUTeUjTTDmCtdXiVchqyEvj55gqB
-	 0kZkNFf8M/FMjFQqjty6ubb5pvcNcQMpMgeeNUc+Zwv1d36609TY684QirKHlfX/ew
-	 C8DHRX7mvQRx9EBJnGtbuyQl+pGZG6/9ZCC24nJb6zdIxyfPUWTL5ZS7gNxc1uv8Iy
-	 uDyrG7Bsgv2avOtR4AONTx4vWe10Ha2IyAHKlP1KHxWKueezXHnS2bsTdw4GaosxUX
-	 HQwEvETuAvXkw==
-Date: Wed, 2 Dec 2026 14:01:13 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Srinivas Kandagatla <srini@kernel.org>
-Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
-	Kees Cook <kees@kernel.org>, Kees Cook <kees+treewide@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: manual merge of the nvmem tree with the origin tree
-Message-ID: <axAkqae_LOoKRJjO@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1+Bbx19
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so122017255e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:01:28 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796220087; x=1796824887; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pmsz1M3ikMmg6y3DtHwoCY2+7/CK+3Jnn+M7/aOPLVo=;
+        b=k1+Bbx19ccXMW4lFCtacEgcTZ2PP+7aXnOq1W10QB+O/bxfAQCmITqvn1LUixsWiZd
+         0eUJuOnDJTk0TYObdfqD61hGD4RU2WN5etv5MEvpbTYuic1piUmIPexMxztpxxY9qQm1
+         onOvU351wMlriiqs5KABeKDjy5bgjVWnM0ez1EXikGy19onIOcwLQTAmx8XngsSvNvul
+         UPXv+yHPCVr+y1isE9NmqXC6ybwjmpoPpUJ8xxZSzi3El1vx0AImEC6khMhRVPaAHLLu
+         XjX3SQsj+iwjXKw3CUrtjMTu4TJy6c4OpwdhTIP0jHCkPpJJ5QPqZjqF8zW2MSbN0NJC
+         LyLQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796220087; x=1796824887;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=pmsz1M3ikMmg6y3DtHwoCY2+7/CK+3Jnn+M7/aOPLVo=;
+        b=OgNMrfMGpS2wuq97cYLyQQuYuttd5WFg18i5LKZWYIq/0ie/j06gHF5FLSh3sXYxAo
+         18dn5YJQ+ylQNBQ+/E0azqHdgVXor3WsbdAjDcAC0OKSzJgbT225GhDfNN6aLcxT0Xkj
+         s7Nf4yfeYc04Pt7y6gNNFAAyZFlqcqtWKy8Mw3zlbcFi0w/Pxs6yLofg5N9hlxOsPoAI
+         gQH7ARbWw/minoO6MD0Cwkf2C25U4uSv767y+SIncUMeDaW4EeRX7fcTE26chjlJkktY
+         mk13DnFV3jlZaMatizGbQh6pD0B+/ghyv3QKiURGlGC9ytwj3sC2njpj7ys6OusZEDz2
+         zwXQ==
+X-Forwarded-Encrypted: i=1; AL+hErFVZSZUIEGmjDETqM0y8qx4i4X4adZDbR4HIUs7Hbjlbr6suLF263vTkCpuXGB1kN1nPtTSoxGKnrO0Q34=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+kcVe1u0gj/5qV7qp7bUCB0i1pZPagZy8lkkbcF6yNqideAbYk
+	I2hu0VM0gR2N26R/iJy1K1DUzntAwjN0HupTLeQxF8XWYKNIxAOTEkQe
+X-Gm-Gg: AZFdTZcx4EIkKSXQ20fZp56G8BoAtxc9z2qKNiqJZIl8ZSUuc59QY7xFj2WIsneXiSb
+	cV/Uq1x7rq+4L0ppbEO6APNi0ue8WbbDxijf00grCRs38MuQYrwjtyS/9zUayHKG6QuwnKcdG3+
+	eIg1KKLDrXuP8Hzd1qD0iV3A56g4DRsDlYSvHVcQa7Z0BjQ/QP77OkYX9nHBUhwjBNgd606WGtC
+	SNufIo44SkWzCgV7Qp7HFSs218E4yhgYoCVa3EnTsbTBmCnlywfSwLPNn15DBtOQXVMvJ0uS1UD
+	MSfsxUBNFSNSw4ORAOvr7EyBCOvmrl6qUiTxav/ZqcqtRm1WVT15MXnGfbIAa+w1JL8wI+M1GNr
+	URuelfsCLs+KJrqaPcNKpUMUAYzKZEx60RyO41pgmNqLWUd3CraDxFzlNGgFZSYmstaJcWT55D7
+	/zcfouYwBv/NvyTBaeTAjzjhI0Ms4KCoLAoT6S+k0cMMrLdskzOV4pxzvX8oAHMK8g+RzmvMkTP
+	4POH5S2oXZBPfbAPYlF6GiPFC6BSuSUmceavpLDwwKQNWUSawMfrpZxhLuAa92Q4Wn1EsC64fyh
+	prXupoej9W6mWzI1SuOPNp1ssMA3I8sBLeZMgXPOICpY3soj80cmD5G0AHUNAi5W
+X-Received: by 2002:a05:600c:4e4c:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bb88938d2dmr753377545e9.32.1796220087412;
+        Wed, 02 Dec 2026 06:01:27 -0800 (PST)
+Received: from WIN-11-2.drag-and-code.local ([196.179.202.103])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm678088995e9.7.2026.12.02.06.01.26
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 06:01:27 -0800 (PST)
+From: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+To: tiwai@suse.com,
+	perex@perex.cz
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
+Subject: [PATCH 0/3] ALSA: pcm: Fix OSS mmap buffer-lifetime issues
+Date: Wed,  2 Dec 2026 14:01:14 +0000
+Message-ID: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,243 +96,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="2taV2H/u9kiN7mNg"
-Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
+These three patches fix memory-safety issues in the ALSA PCM OSS
+compatibility path (sound/core/pcm_native.c, CONFIG_SND_PCM_OSS=y).
+I reported them earlier; as Greg noted that went to a public list, so
+here are the patches.
 
---2taV2H/u9kiN7mNg
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Common root cause: the DMA buffer is mapped to userspace with
+remap_pfn_range() (VM_PFNMAP), which carries no page refcount. The
+kernel therefore cannot revoke the mapping when the buffer is cleared,
+reallocated, or freed. Each patch removes one way to reach that state.
 
-Hi all,
+Patch 1 - hw_params_state_check() skips the mmap_count guard for OSS
+streams via is_oss_stream(). That lets hw_params reconfigure (clear or
+reallocate) the buffer while userspace still holds a live mapping.
+Removing the exception makes the guard apply to all stream types.
 
-Today's linux-next merge of the nvmem tree got a conflict in:
+Patch 2 - the hw_params error path frees a managed buffer without
+checking mmap_count. With preallocate_dma=0 the pages go back to the
+allocator while a VM_PFNMAP mapping may still reference them - a
+use-after-free. The free is guarded directly, so it holds even
+independent of patch 1.
 
-  drivers/nvmem/core.c
+Patch 3 - snd_pcm_mmap_data() allows mapping PAGE_ALIGN(dma_bytes); when
+the logical buffer is sub-page (e.g. 512 bytes via OSS SETFRAGMENT) the
+page tail can be exposed with stale contents. The tail is now zeroed
+before the mapping is established.
 
-between commit:
+Reproduction: on an unprivileged /dev/dsp with preallocate_dma=0, a
+mapping that outlives the buffer free (patches 1+2) can be used to read
+and write pages after they are reallocated to other kernel objects. PoC
+and a QEMU harness (x86-64, intel8x0/AC97, kernel 6.8.12):
 
-  4dd10fbbeb9c3 ("treewide: Convert devm_kmalloc() family to the devm_kmall=
-oc_obj() family")
+  https://github.com/bohmiiidd/linux-UAF
 
-=66rom the origin tree and commit:
+The code paths are present in current mainline. Built and checkpatch-
+clean against 7.4.0-rc with CONFIG_SND_PCM_OSS=m.
 
-  96139b973a2a5 ("nvmem: don't use devres in subsystem code")
+Feedback welcome - happy to respin.
 
-=66rom the nvmem tree.
+Ahmed Abdelmoemen (3):
+  ALSA: pcm: Remove is_oss_stream() bypass of mmap_count check
+  ALSA: pcm: Check mmap_count before freeing buffer in error path
+  ALSA: pcm: Clear mmap tail padding to avoid info leak
 
-I fixed it up (see below) and can carry the fix as necessary. This
-is now fixed as far as linux-next is concerned, but any non trivial
-conflicts should be mentioned to your upstream maintainer when your tree
-is submitted for merging.  You may also want to consider cooperating
-with the maintainer of the conflicting tree to minimise any particularly
-complex conflicts.
+ sound/core/pcm_native.c | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-diff --combined drivers/nvmem/core.c
-index fe9b8a3a5ea02,b5af34e523b67..0000000000000
---- a/drivers/nvmem/core.c
-+++ b/drivers/nvmem/core.c
-@@@ -184,24 -184,25 +184,25 @@@ static struct lock_class_key eeprom_loc
-  #endif
- =20
-  static ssize_t type_show(struct device *dev,
-- 			 struct device_attribute *attr, char *buf)
-+ 			 const struct device_attribute *attr, char *buf)
-  {
-  	struct nvmem_device *nvmem =3D to_nvmem_device(dev);
- =20
-  	return sysfs_emit(buf, "%s\n", nvmem_type_str[nvmem->type]);
-  }
- =20
-- static DEVICE_ATTR_RO(type);
-+ static const DEVICE_ATTR_RO(type);
- =20
-- static ssize_t force_ro_show(struct device *dev, struct device_attribute =
-*attr,
-- 			     char *buf)
-+ static ssize_t force_ro_show(struct device *dev,
-+ 			     const struct device_attribute *attr, char *buf)
-  {
-  	struct nvmem_device *nvmem =3D to_nvmem_device(dev);
- =20
-  	return sysfs_emit(buf, "%d\n", nvmem->read_only);
-  }
- =20
-- static ssize_t force_ro_store(struct device *dev, struct device_attribute=
- *attr,
-+ static ssize_t force_ro_store(struct device *dev,
-+ 			      const struct device_attribute *attr,
-  			      const char *buf, size_t count)
-  {
-  	struct nvmem_device *nvmem =3D to_nvmem_device(dev);
-@@@ -213,9 -214,9 +214,9 @@@
-  	return count;
-  }
- =20
-- static DEVICE_ATTR_RW(force_ro);
-+ static const DEVICE_ATTR_RW(force_ro);
- =20
-- static struct attribute *nvmem_attrs[] =3D {
-+ static const struct attribute *const nvmem_attrs[] =3D {
-  	&dev_attr_force_ro.attr,
-  	&dev_attr_type.attr,
-  	NULL,
-@@@ -334,7 -335,7 +335,7 @@@ static size_t nvmem_bin_attr_size(struc
-  }
- =20
-  static umode_t nvmem_attr_is_visible(struct kobject *kobj,
-- 				     struct attribute *attr, int i)
-+ 				     const struct attribute *attr, int i)
-  {
-  	struct device *dev =3D kobj_to_dev(kobj);
-  	struct nvmem_device *nvmem =3D to_nvmem_device(dev);
-@@@ -412,10 -413,10 +413,10 @@@ static const struct bin_attribute *cons
- =20
-  static const struct attribute_group nvmem_bin_group =3D {
-  	.bin_attrs	=3D nvmem_bin_attributes,
-- 	.attrs		=3D nvmem_attrs,
-+ 	.attrs_const	=3D nvmem_attrs,
-  	.is_bin_visible =3D nvmem_bin_attr_is_visible,
-  	.bin_size	=3D nvmem_bin_attr_size,
-- 	.is_visible	=3D nvmem_attr_is_visible,
-+ 	.is_visible_const =3D nvmem_attr_is_visible,
-  };
- =20
-  static const struct attribute_group *nvmem_dev_groups[] =3D {
-@@@ -478,12 -479,7 +479,7 @@@ static void nvmem_sysfs_remove_compat(s
- =20
-  static int nvmem_populate_sysfs_cells(struct nvmem_device *nvmem)
-  {
-- 	struct attribute_group group =3D {
-- 		.name	=3D "cells",
-- 	};
-  	struct nvmem_cell_entry *entry;
-- 	const struct bin_attribute **pattrs;
-- 	struct bin_attribute *attrs;
-  	unsigned int ncells =3D 0, i =3D 0;
-  	int ret;
- =20
-@@@ -494,43 -490,72 +490,72 @@@
- =20
-  	/* Allocate an array of attributes with a sentinel */
-  	ncells =3D list_count_nodes(&nvmem->cells);
-- 	pattrs =3D devm_kzalloc_objs(&nvmem->dev, *pattrs, ncells + 1);
-+=20
-+ 	const struct bin_attribute **pattrs __free(kfree) =3D kzalloc_objs(*patt=
-rs, ncells + 1);
-  	if (!pattrs)
-  		return -ENOMEM;
- =20
-- 	attrs =3D devm_kzalloc_objs(&nvmem->dev, struct bin_attribute, ncells);
-+ 	struct bin_attribute *attrs __free(kfree) =3D kzalloc_objs(*attrs, ncell=
-s);
-  	if (!attrs)
-  		return -ENOMEM;
- =20
-  	/* Initialize each attribute to take the name and size of the cell */
-  	list_for_each_entry(entry, &nvmem->cells, node) {
-  		sysfs_bin_attr_init(&attrs[i]);
-- 		attrs[i].attr.name =3D devm_kasprintf(&nvmem->dev, GFP_KERNEL,
-- 						    "%s@%x,%x", entry->name,
-- 						    entry->offset,
-- 						    entry->bit_offset);
-+ 		attrs[i].attr.name =3D kasprintf(GFP_KERNEL, "%s@%x,%x", entry->name,
-+ 					       entry->offset, entry->bit_offset);
-+ 		if (!attrs[i].attr.name) {
-+ 			list_for_each_entry_continue_reverse(entry, &nvmem->cells, node)
-+ 				kfree(attrs[--i].attr.name);
-+ 			return -ENOMEM;
-+ 		}
-+=20
-  		attrs[i].attr.mode =3D 0444 & nvmem_bin_attr_get_umode(nvmem);
-  		attrs[i].size =3D entry->bytes;
-  		attrs[i].read =3D &nvmem_cell_attr_read;
-  		attrs[i].private =3D entry;
-- 		if (!attrs[i].attr.name)
-- 			return -ENOMEM;
- =20
-  		pattrs[i] =3D &attrs[i];
-  		i++;
-  	}
- =20
-- 	group.bin_attrs =3D pattrs;
-+ 	memset(&nvmem->sysfs_group, 0, sizeof(nvmem->sysfs_group));
-+ 	nvmem->sysfs_group.name =3D "cells";
-+ 	nvmem->sysfs_group.bin_attrs =3D pattrs;
- =20
-- 	ret =3D device_add_group(&nvmem->dev, &group);
-- 	if (ret)
-+ 	ret =3D device_add_group(&nvmem->dev, &nvmem->sysfs_group);
-+ 	if (ret) {
-+ 		i =3D 0;
-+ 		list_for_each_entry(entry, &nvmem->cells, node)
-+ 			kfree(attrs[i++].attr.name);
-  		return ret;
-+ 	}
- =20
-  	nvmem->sysfs_cells_populated =3D true;
-+ 	nvmem->sysfs_attrs =3D no_free_ptr(attrs);
-+ 	nvmem->sysfs_pattrs =3D no_free_ptr(pattrs);
- =20
-  	return ret;
-  }
- =20
-+ static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
-+ {
-+ 	int i;
-+=20
-+ 	if (!nvmem->sysfs_cells_populated)
-+ 		return;
-+=20
-+ 	device_remove_group(&nvmem->dev, &nvmem->sysfs_group);
-+=20
-+ 	for (i =3D 0; nvmem->sysfs_pattrs[i]; i++)
-+ 		kfree(nvmem->sysfs_pattrs[i]->attr.name);
-+=20
-+ 	kfree(nvmem->sysfs_attrs);
-+ 	kfree(nvmem->sysfs_pattrs);
-+=20
-+ 	nvmem->sysfs_cells_populated =3D false;
-+ }
-+=20
-  #else /* CONFIG_NVMEM_SYSFS */
- =20
-  static int nvmem_sysfs_setup_compat(struct nvmem_device *nvmem,
-@@@ -541,6 -566,9 +566,9 @@@
-  static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
-  {
-  }
-+ static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
-+ {
-+ }
- =20
-  #endif /* CONFIG_NVMEM_SYSFS */
- =20
-@@@ -1115,6 -1143,8 +1143,8 @@@ void nvmem_unregister(struct nvmem_devi
- =20
-  	nvmem_sysfs_remove_compat(nvmem);
-  	nvmem_destroy_layout(nvmem);
-+ 	nvmem_sysfs_remove_cells(nvmem);
-+ 	kfree(ops);
- =20
-  	device_unregister(&nvmem->dev);
-  }
+-- 
+2.43.0
 
---2taV2H/u9kiN7mNg
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQJKgACgkQJNaLcl1U
-h9AGpgf/XP2ROsheXRNRuh+sGUMl650TlLQ9Z95D7hu/CWnWsPVVE1omSh39Ichf
-j/5Ra6Br4m0GDvNrYe8UD9xyh5kdGBOoU0EAT172uwO/VBv+IKcX3seClaTBbO+5
-oONKAth0NdWv3MA/Gng0exTBaQ1SQcxHmLzLuDrMgbtVdiZO5PM5kZ3ikuWMYGSm
-0CzlkBelbsVlrX5onKukvThBn3t032Pucg2CS7s5FR2ZKs1rNx/CioxKkeHuEv7i
-Cw6uaDWVmkZumUY+t+laa0KoohJHyfOFnwJLe49/QDuYTOk2BOhvGcI/g7UvfByz
-4tWNdDov/0oi7gAGtv8ID2RnBiubRA==
-=A2yj
------END PGP SIGNATURE-----
-
---2taV2H/u9kiN7mNg--
