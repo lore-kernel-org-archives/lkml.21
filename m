@@ -1,126 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796253945;
-	b=d96W8LnLvRZ0XWBh7JXOow3N5WiPPHUBlyksUisVebx4ICjk5caVQ2wVi/bXXCb1NpkX
-	 V2hy4VI39Vtn/KQ0kf3g25kNZuFBLHoN9lLhihT6U1DLf+KW/jjnjVYypB4Qz+6JYo6e/
-	 qyGqhngviZAdQU/Es1NAS8afHz3iBwBpZNPwQMdD4NnB4b54DYzfs2UAj/hfoJJEVB0LP
-	 8ARsQmfS+UwkMP6qxQKDYfE9ASoO9gCZ1Llsc3H1LG/Q+pbQJxNn0SRZ0t3x/m3W1Jh47
-	 TZpgnG0Uomv3AkmC2U1vZTVjOHQiA+I/7Esry8ycJdYRVgJcQG4/NquzlUiYtG+wpgg==
+	t=1796253946;
+	b=cg4CCU2zGi88pGhNwq4NQ9AX/bBBT/PjGFAdRbaPePJvuLQjYiW2JrjwktoXLFB+RCvs
+	 BJlHXpldyy81HMte8hiE9kTR+nupTor8NC5k8IY4ojJNRkGcyoj+rMDJGX1cykpYi+gUi
+	 QJ+nbd4WefzfxOYIusR2M16hnu1C8ohRP9TyEUHQFPeEYoniHI7GK2bAytO5WNOAOUHpI
+	 2OW3+CP8KeeHzO6U5bXvM4SfZ7erZZxtXiJH5+4nET7MpioCO+Gs7mseyleKMdorp2xE7
+	 khHUJf/by46u/fs+Js0veT6zHpm6fPRQLe8NS9xekRLlL7/d1xNJ/pJo+biKUNi6Hmw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796253945;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding;
-	bh=hdvSSIlGPLYUUsPN9asgSfPZc/YKKMnderKJt5oMk/A=;
-	b=uVKojOTBSGjooU9qYeFv6OUT8bgyZKa2CE7h90yxwSKo+Tec8gk4QgEB8ULbWvmEn8pR
-	 PYRDy0x3yru/rlVTdbyoHzP3ODcBgOA7k2VjMq7EkDe04uv1T8wiM+xOg0pcBpzd28wFB
-	 W2tPlwAovRUOOovCuBWq+fhLLP5GMcFiyKn/0C1wGna4aSTuB3a/HOmP3rjXmZAa9Nf4f
-	 Ti0zkUfBIhZWp/XuDEYkBXWv2RvrNqSpW3Mv1WOXYdRythVxsAEvVK4ZAOAeuk24/ccbL
-	 6yo8w/Wgzpd2CvImpNmlo9T5jMPyIGUa3ymWwOAunesRATNbj81CLg5nof/C+rrmbNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796253946;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=3kP31x6MhPA4/UQHKW3RdgtlKLrxCwg6yke+07uzrtk=;
+	b=aBZkvAvrIbcISaBury6W4yfQQ4C047SGgMiC1IJSl9LybwivYbMOI3/PXR6t/BiTT37a
+	 WAPAdEJ7ls3qH73GBVIwY8du6yfEexD+5DFIUeaKAR+NzfXu98ROfCQbdeVGs0GvIpE0K
+	 /qrhTipwucyN3QGngEGPu6O9d/dykhFJniadqEwjYBpafi6O5fZ4m5shXA4LlleDsGKRp
+	 zYBuvrXMsWzZilTloHXqXvC3ndJlhyXj17OxNDK9Z9XXlzD94SAS3KU4YNKhXCnhfbe+b
+	 etkh0jkgy41+u+i90icV3F+cTUCpxlrxKLxrYM6Nf4wzfA2SWGmzwxIAqu01Evaq99A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=fastmail.org;
-	spf=pass smtp.mailfrom=fastmail.org;
-	dkim=pass header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=IDicjHEF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=SJvdOb9L;
-	arc=none smtp.remote-ip=202.12.124.150
-Received: from fout-b7-smtp.messagingengine.com (fout-b7-smtp.messagingengine.com [202.12.124.150])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4cHCjvJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE0E7606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 23:25:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE0E7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5120A606A334;
+	Wed,  2 Dec 2026 23:25:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=fastmail.org header.i=@fastmail.org header.a=rsa-sha256 header.s=fm3 header.b=IDicjHEF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=SJvdOb9L
-Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
-	by mailfout.stl.internal (Postfix) with ESMTP id E20681D0021D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:25:43 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-05.internal (MEProxy); Wed, 02 Dec 2026 18:25:43 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.org; h=
-	cc:cc:content-transfer-encoding:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm3; t=1796253942; x=
-	1796340342; bh=hdvSSIlGPLYUUsPN9asgSfPZc/YKKMnderKJt5oMk/A=; b=I
-	DicjHEFNCe369dGgTp+ll7dVOrOw+atuRYQWKNjr6p5yeoiLZJsFgVm885mAYLF3
-	z3H2CXQHnHdJ3KT/6ykGjuk9qRIefXDX7nau4uTHNPINPeHR6+sJseXLGIpZQv9D
-	DZqmXsN/SU+dJpJgEpJD0JKPScUAKQw5VX+4KwVNq7ovCfAJ5Lhmy7EFekFkSPWW
-	u9Pb3cWNSYhRj1o6DakxIVB8u1orV9b76sylmpr1I+2xTLpBbdUAZ7lnvUnTzUxY
-	qLE9toYpAl3MvsAzlRSgla3Y0JPVFI+WiuDBWF/Gz5vpWkJGBfgaYKHzdgclko1U
-	RJ14ECMksXfATNA5Ga2Ng==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:date:date:feedback-id:feedback-id:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to:x-me-proxy:x-me-sender
-	:x-me-sender:x-sasl-enc; s=fm3; t=1796253942; x=1796340342; bh=h
-	dvSSIlGPLYUUsPN9asgSfPZc/YKKMnderKJt5oMk/A=; b=SJvdOb9LRLmkj9fji
-	/gHsHqNcj0yw3nxgJCiOtZSxVvf7bKwgaE2yoauVK+gVRmBUrJ5vl2FmnYaAlW2g
-	XLorTM3x0wWwjx+6M7qzTz61suUyElY8/ij+X13dvx667p9G4OvH3Ao3PGFrkwvX
-	gA5Hq5PipuDk3UeZkIFoviQa31Ozv/2EYQmNa+niwcBsZ7tX/ZnaQd/5UgZqd4PX
-	vrTBBT/Kjjb4ekdFx3eYCMpa8szK6TY6qnFSeNqwhXYSL/YORxP+dSRIZQsuyEv9
-	/Wxg0fH0z8Ij3rQngFW1JMvCHYsfTXJ2seNbdJNAGJh2XuYl6J3/wK3P5b0yUwsr
-	b7+VQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=fastmail.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796253942; d=fastmail.org;
-	mf=PGljYkBmYXN0bWFpbC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:dQni46ReHKZPJ/avEOiixihTMCTQWgOiO1FpL+msvp83p2N
-	plM8n5TiJqwEMBV1gXeZCVqIhrLc6NGchs3hP/UlhH4IhVo5921nMwOQ6GGa1BlP
-	Fq6TygBF8Jy4TFnP2PrfIa6UsG0fJhT6HmY9iM7gStC4JbaPtJvr7C0a+fV01/xz
-	9hCKluVTWQZDBz5/dQazq6R3tUNeqKBjRkaT93gdRtZ6IKEOvPziffzqTtTG+NhE
-	WPnjE7uXIlLC3+0U/qfY/omgacRcgKtCKtosV8MfUJTXQT1qInyc4jViRV2VvTgZ
-	Wx+oVyjvY3V7xS028FAfW/HFEVlnwfebBBVG8pA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=11;
-	hn=cc,content-transfer-encoding,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:tVoZLO86YCCVPYjiuKWn+8PZUvSx26PzDBIjBUxMGkc=:hdvSSIlGPLYUUsPN9asgSfPZc/YKKMnderKJt5oMk/A=;
-X-ME-Sender: <xms:9qgQa3xq45CuQo-kHWr0Iifo0JKIBF_2x7C8cdi0HzqL17tcQbh2Mg>
-    <xme:9qgQa5TcuCmo_ojWjE-P1sAhmuB0bThis1F0nki1ybBzpJNLcIf-OuNiBWFwEqeEe
-    xRom7MmCiHE4CTLzV-e5wJlWx-iy3ogYaty5ZJvitGdLxnm69isMik>
-X-ME-Received: <xmr:9qgQa39xkbLcftkRY_qPOLEtt8-aBmCUItJcyDvisxXcw-rgA3N0BJ-aQm1KgTXp>
-X-ME-Proxy-Cause: dmFkZTGNl1cOQc9lAt9rRKuPjQn5q8Mz5gderN5qkbrJi+muktH1feXKWOvTGmwIvlLwcP
-    ORHMx+9mkCFRiGSdQtcaquWA0Hd9VRQL7s03/XYa7V0ZYvFZvKVufxqKwHJOxLOUNmzPUA
-    9Q6dkLy3+SFbGtilOumbE30gjh3+5FPoV6z8wnSqD7lO4zuMmHcUtzULKv+Nc4LSoBqJKT
-    hd9LrDhX9ABvEvLeTQxpbmVaoxSq03pOMuiz8PGV75R4lDRCZ8y82GnL08jqCMBElmg8pL
-    fs6VCom7mstZ8GU7IbaGVwL0sQ0WG6bilDXTr81AFVe9FYV5E5hUJMyxMPFUHy+i2hj4Qe
-    qcKgsHjFLY5SFObdp2IJ0RS+P5dUbYr7lwA8R9Jp133fOwTr00MZ+MV3OTm8AzeeIzlTU/
-    epBgRgmhznXTQsJqR+oh6zdGp+OTCGXTMXNMQBln3U12KLurr1cWh2ie+UPpuKHfFo8ohq
-    n+CsLeaKiVzDAYjSuRFRubfSTV3w5VRRhgqwRcm5tvUVJ3WST5uw1/GaM9k0ewWfDIDeUS
-    tDAVLmk2+guSRg8KtnvNZVff4E3sLWXMw/ItXbM9ztDR09yr/RWeH+QOCqxMP94+3Y2gCh
-    062siUKPHXUDk//MUF3ux65QVL/eymb7R+/VbkX/y6BgOsUkZ2D2d1Bos+Fw
-X-ME-Proxy: <xmx:9qgQa_tqsVeMb8DZtFK9ZKHBdZ-4Ewt1DzfdAaW9k6ulrEq3yuLPFA>
-    <xmx:9qgQa3Nfz4jiFbY70udffMaSk2zX7nfk8WbCwRAWn2WAhq8xJ5ljsQ>
-    <xmx:9qgQa0jWxHqXMmexKzXc9XL6dC5xbg7IKr6fR5ppDEHe_xP5XsWfYg>
-    <xmx:9qgQa57B0Z-IwA_FScEp4bLZdEetqIlQ7BjeTa72LR8kFzJPz4BXSQ>
-    <xmx:9qgQa-Fq0lqbDS5I20-l8xrmoINqJn9gGCTMFZk8MpX45klWMQrCNblG>
-Feedback-ID: ib53e4b78:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 2 Dec 2026 18:25:41 -0500 (EST)
-From: Ian Bridges <icb@fastmail.org>
-To: andreas@aclaesson.com
-Cc: linkinjeon@kernel.org,
-	senozhatsky@chromium.org,
-	tom@talpey.com,
-	chenxiaosong@chenxiaosong.com,
-	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ian Bridges <icb@fastmail.org>
-Subject: Re: [PATCH v2] ksmbd: build a response when the connection state stops a request
-Date: Wed,  2 Dec 2026 17:25:35 -0600
-Message-ID: <20261202232535.2582601-1-icb@fastmail.org>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com>
-References: <20261202-ksmbd-conn-state-rsp-v2-1-055ed29234dd@aclaesson.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A4cHCjvJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07E221F000C1;
+	Wed,  2 Dec 2026 23:25:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796253945;
+	bh=3kP31x6MhPA4/UQHKW3RdgtlKLrxCwg6yke+07uzrtk=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=A4cHCjvJWvDnmkMn5J0Jy32l0qSoYLjLcfDypnLUSdeaotC8i7gPVfYUO39Cto8YV
+	 orYQcYKUYrP28v7ddkkFVViY5pnpcKSzvXtos6oicJNRmStHI/YHCI1OYd7NfJ9IOW
+	 zFJEX4b+VvpogYfRNZnRGTUIdQEkJqTYJmjRVEyCGBfOLKTn5wQKiYemIdaGTkUCiT
+	 a9K/Nx1oZzShQ+MyNGcWtUtXl6bJwGE1HQ/Hp7mmpydW8IK0PXCMlUTGLEeVVdpdb2
+	 cTG2i2b41bL+hmBMOoJFdgUYvZ8PtRMhWArcqc326ZjzrZ7dQn82ovyPVclSD1Ydnc
+	 BV65r3ICOyv6w==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Han / =?utf-8?B?7ZWc7IOB7JqwU2FuZ3dvbw==?= <sangwoo.han@nearthlab.com>
+Cc: Bjorn Helgaas <helgaas@kernel.org>, jim2101024@gmail.com,
+ florian.fainelli@broadcom.com, lpieralisi@kernel.org,
+ kwilczynski@kernel.org, mani@kernel.org, bhelgaas@google.com,
+ bcm-kernel-feedback-list@broadcom.com, robh@kernel.org,
+ linux-pci@vger.kernel.org, linux-rpi-kernel@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Inochi
+ Amaoto <inochiama@gmail.com>
+Subject: Re: [PATCH] PCI: brcmstb: Reserve only the MSI vectors that are
+ handed out
+In-Reply-To: <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+References: <CAFg7d9becn9_=ZzNwQ7bSBBNid28t_RnofL-Vb1cZVHVHxS9fw@mail.gmail.com>
+ <20261013160612.GA1522005@bhelgaas>
+ <CAFg7d9a2p2jtGyThS1M=2ZFDX0y5rpSK3H34ZuTz09R5r_ff0A@mail.gmail.com>
+ <87h5i3xael.ffs@fw13> <87fqxbwla2.ffs@fw13>
+ <CAFg7d9bXZEy78HqxyJ9J103FvRZLQ_jyDWUimDrHfEAQtNWDfw@mail.gmail.com>
+ <87qzg2r6vg.ffs@fw13>
+ <CAFg7d9bGPzqJ94rAaWMG+ianvWiWyrDRkQyJP9O-TAMwKKqpBw@mail.gmail.com>
+Date: Thu, 03 Dec 2026 00:25:42 +0100
+Message-ID: <87jylrnu2x.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -130,19 +69,306 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
 
-I tested this on ksmbd-for-next 030c481c019b on x86_64 with KASAN,
-with the same probes as for v1. A signed compound of a blocked LOCK and
-a NEGOTIATE was stopped by a SESSION_SETUP with the PreviousSessionId
-of its session. Without the patch the warning appeared and the LOCK
-response carried a wrong status and a signature that did not verify.
-With the patch no warning appeared. The LOCK response was signed and
-verified, and an unsigned STATUS_CONNECTION_DISCONNECTED response
-followed it. The same held when the stopped NEGOTIATE had a forged
-signature, and when it had a CreditCharge of 65535. With the second
-NEGOTIATE trigger no warning appeared either. smbtorture gives the same
-results as on the base, and KASAN reported nothing.
+On Tue, Dec 01 2026 at 19:43, Han wrote:
+> On Mon, Nov 30 2026, Thomas Gleixner wrote:
+> The KASAN slab-out-of-bounds read still triggers with the Nov 8 patch.
+> The Nov 8 patch does not touch msi_alloc_desc(). That function still
+> copies only nvec entries into desc->affinity (mainline
+> kernel/irq/msi.c:87):
 
-Reviewed-by: Ian Bridges <icb@fastmail.org>
-Tested-by: Ian Bridges <icb@fastmail.org>
+Indeed.
+
+> With the Nov 8 patch applied, __msi_domain_alloc_irqs() computes
+> nvec_aligned and passes it to __irq_domain_alloc_irqs() together with
+> desc->affinity:
+>
+>   unsigned int nvec_aligned = roundup_pow_of_two(desc->nvec_used);
+>   virq = __irq_domain_alloc_irqs(domain, -1, nvec_aligned,
+>
+> The affinity array built by irq_create_affinity_masks() now has
+> roundup_pow_of_two(nvec) entries, but desc->affinity holds only nvec
+> entries, and the allocation reads nvec_aligned entries from that copy.
+
+Bah. Missed that detail.
+
+> A fix against mainline msi_alloc_desc() (the Nov 8 patch does not touch
+> this function, so it applies on top):
+>
+> This makes desc->affinity hold roundup_pow_of_two(nvec) entries,
+> matching what irq_create_affinity_masks() allocates for PCI/MSI with
+> the Nov 8 patch. It reads roundup_pow_of_two(nvec) entries from the
+> caller's array, so it relies on the caller passing an array of that
+> size - which the Nov 8 patch does for PCI/MSI.
+
+That's correct.
+
+> With the Nov 8 patch, the MSI core asks the parent domain for the
+> rounded-up count rather than the requested count. GICv2m reserves
+> exactly the count it is asked for, so a Multi-MSI device whose vector
+> count is not a power of two occupies more SPIs than before - 8 instead
+> of 5 for a device that requests 5. I don't know whether this will turn
+> into a real issue.
+
+That's intentional because there have been issues with quite some
+controllers which require the allocation to be power of two and then
+fall over the free() path freeing them one by one. If the core code
+enforces power of two then all the related workarounds can go away and
+new drivers won't need them.
+
+I agree that this prevents the underlying interrupt chip driver to
+squeeze some other bits into the unused areas.
+
+Your example: GICv2m has 987 vectors available for MSI, so you need a
+boat load of devices to even get near the limit. I seriously doubt that
+any of these gicv2m equipped systems have a chance to hit that.
+
+On vector space constraint platforms like x86 that's a non-issue because
+native unremapped mode does not support multi-MSI and in remapped mode
+the non-requested interrupts are not using a vector because the
+allocation only affects the remap table for that device and that has to
+be sized to the maximum number of MSI vectors the device advertises,
+which is always power of two. The actual CPU vectors which are mapped
+into the redirection tables are only allocated for requested interrupts,
+non-requested interrupts use the catch all spurious vector.
+
+So yes, in theory this might cause a problem on some obscure platform,
+but I prefer that risk over the ever growing warts which are required in
+MSI domain implementations to work around that multi-MSI insanity.
+
+> The patch also runs the per-interrupt setup loop over the rounded-up
+> count, so the interrupts the rounding adds - the ones the driver did not
+> request - are activated at allocation time alongside the requested ones.
+> For a device that requests 5 vectors, 8 interrupts are activated instead
+> of 5. I don't know whether this can become an issue with any real
+> hardware combination.
+
+The interrupts are disabled and not requested. So unless the device
+raises one of them nothing happens. In fact it's better that way because
+the device MSI enablement is always power of two independed of the
+number of vectors in use.
+
+So if only 3 vectors are required and the device raises the 4th due to
+malfunction the vector will hit a completely unrelated interrupt. If it
+hits an unused vector above the requested MSI ones, then this has zero
+side effects.
+
+> Another way to pad the affinity array: instead of adding a totvecs
+> argument to irq_create_affinity_masks() and updating all its callers,
+> let msi_alloc_desc() handle the padding itself - allocate
+> roundup_pow_of_two(nvec) entries, copy the nvec entries from the
+> caller, and fill the remainder with the default affinity.
+> irq_create_affinity_masks() keeps its current signature, and
+> drivers/base/platform.c, drivers/pci/msi/api.c, drivers/pci/msi/msi.c,
+> include/linux/interrupt.h and kernel/irq/affinity.c stay as in
+> mainline.
+
+TBH, that's a hack.
+
+We don't care whether we have to update a few call sites. We do that
+every day.
+
+What we care about is the overall design and correctness. As I said
+above and what the brcmstb driver which started this whole conversation
+got wrong has been papered over in other places as well.
+
+Updated patch with your fix for msi_alloc_desc() folded in is below.
+
+Thanks,
+
+        tglx
+---
+--- a/drivers/base/platform.c
++++ b/drivers/base/platform.c
+@@ -421,7 +421,7 @@ int devm_platform_get_irqs_affinity(stru
+ 		ptr->irq[i] = irq;
+ 	}
+ 
+-	desc = irq_create_affinity_masks(nvec, affd);
++	desc = irq_create_affinity_masks(nvec, nvec, affd);
+ 	if (!desc) {
+ 		ret = -ENOMEM;
+ 		goto err_free_devres;
+--- a/drivers/pci/msi/api.c
++++ b/drivers/pci/msi/api.c
+@@ -286,7 +286,7 @@ int pci_alloc_irq_vectors_affinity(struc
+ 			 * for the single interrupt case.
+ 			 */
+ 			if (affd)
+-				irq_create_affinity_masks(1, affd);
++				irq_create_affinity_masks(1, 1, affd);
+ 			pci_intx(dev, 1);
+ 			return 1;
+ 		}
+--- a/drivers/pci/msi/msi.c
++++ b/drivers/pci/msi/msi.c
+@@ -414,8 +414,14 @@ static int msi_capability_init(struct pc
+ 	 */
+ 	pci_msi_set_enable(dev, 0);
+ 
++	/*
++	 * Make sure a MULTI-MSI allocation is power of two even if the
++	 * requested number of vectors (@nvec) is not.
++	 */
++	unsigned int nvec_aligned = roundup_pow_of_two(nvec);
++
+ 	struct irq_affinity_desc *masks __free(kfree) =
+-		affd ? irq_create_affinity_masks(nvec, affd) : NULL;
++		affd ? irq_create_affinity_masks(nvec, nvec_aligned, affd) : NULL;
+ 
+ 	guard(msi_descs_lock)(&dev->dev);
+ 	return __msi_capability_init(dev, nvec, masks);
+@@ -704,7 +710,7 @@ static int msix_setup_interrupts(struct
+ 				 int nvec, struct irq_affinity *affd)
+ {
+ 	struct irq_affinity_desc *masks __free(kfree) =
+-		affd ? irq_create_affinity_masks(nvec, affd) : NULL;
++		affd ? irq_create_affinity_masks(nvec, nvec, affd) : NULL;
+ 
+ 	guard(msi_descs_lock)(&dev->dev);
+ 	return __msix_setup_interrupts(dev, entries, nvec, masks);
+--- a/include/linux/interrupt.h
++++ b/include/linux/interrupt.h
+@@ -370,7 +370,7 @@ extern int
+ irq_set_affinity_notifier(unsigned int irq, struct irq_affinity_notify *notify);
+ 
+ struct irq_affinity_desc *
+-irq_create_affinity_masks(unsigned int nvec, struct irq_affinity *affd);
++irq_create_affinity_masks(unsigned int nvec, unsigned int totvec, struct irq_affinity *affd);
+ 
+ unsigned int irq_calc_affinity_vectors(unsigned int minvec, unsigned int maxvec,
+ 				       const struct irq_affinity *affd);
+@@ -425,7 +425,7 @@ irq_set_affinity_notifier(unsigned int i
+ }
+ 
+ static inline struct irq_affinity_desc *
+-irq_create_affinity_masks(unsigned int nvec, struct irq_affinity *affd)
++irq_create_affinity_masks(unsigned int nvec, unsigned int totvec, struct irq_affinity *affd)
+ {
+ 	return NULL;
+ }
+--- a/kernel/irq/affinity.c
++++ b/kernel/irq/affinity.c
+@@ -17,13 +17,17 @@ static void default_calc_sets(struct irq
+ 
+ /**
+  * irq_create_affinity_masks - Create affinity masks for multiqueue spreading
+- * @nvecs:	The total number of vectors
++ * @nvecs:	The number of active vectors for which affinity spreading is required
++ * @totvecs:	The total number of required descriptors to handle the over
++ *		allocation for PCI/MSI which requires power of two even if @nvec is
++ *		not power of two. The extra descriptors are filled with default
++ *		affinity and not relevant for the spreading calcuations.
+  * @affd:	Description of the affinity requirements
+  *
+  * Returns the irq_affinity_desc pointer or NULL if allocation failed.
+  */
+ struct irq_affinity_desc *
+-irq_create_affinity_masks(unsigned int nvecs, struct irq_affinity *affd)
++irq_create_affinity_masks(unsigned int nvecs, unsigned int totvecs, struct irq_affinity *affd)
+ {
+ 	unsigned int affvecs, curvec, usedvecs, i;
+ 	struct irq_affinity_desc *masks = NULL;
+@@ -56,7 +60,7 @@ irq_create_affinity_masks(unsigned int n
+ 	if (!affvecs)
+ 		return NULL;
+ 
+-	masks = kzalloc_objs(*masks, nvecs);
++	masks = kzalloc_objs(*masks, totvecs);
+ 	if (!masks)
+ 		return NULL;
+ 
+@@ -90,7 +94,7 @@ irq_create_affinity_masks(unsigned int n
+ 		curvec = affd->pre_vectors + affvecs;
+ 	else
+ 		curvec = affd->pre_vectors + usedvecs;
+-	for (; curvec < nvecs; curvec++)
++	for (; curvec < totvecs; curvec++)
+ 		cpumask_copy(&masks[curvec].mask, irq_default_affinity);
+ 
+ 	/* Mark the managed interrupts */
+--- a/kernel/irq/irqdomain.c
++++ b/kernel/irq/irqdomain.c
+@@ -1611,6 +1611,13 @@ static void irq_domain_free_irqs_hierarc
+ 	if (!domain->ops->free)
+ 		return;
+ 
++	/* MSI domains are capable of bulk free. */
++	if (domain->flags & (IRQ_DOMAIN_FLAG_MSI_DEVICE | IRQ_DOMAIN_FLAG_MSI_PARENT)) {
++		if (irq_domain_get_irq_data(domain, irq_base))
++			domain->ops->free(domain, irq_base, nr_irqs);
++		return;
++	}
++
+ 	for (i = 0; i < nr_irqs; i++) {
+ 		if (irq_domain_get_irq_data(domain, irq_base + i))
+ 			domain->ops->free(domain, irq_base + i, 1);
+--- a/kernel/irq/msi.c
++++ b/kernel/irq/msi.c
+@@ -150,11 +150,13 @@ static int msi_insert_desc(struct device
+ int msi_domain_insert_msi_desc(struct device *dev, unsigned int domid,
+ 			       struct msi_desc *init_desc)
+ {
+-	struct msi_desc *desc;
+-
+ 	lockdep_assert_held(&dev->msi.data->mutex);
+ 
+-	desc = msi_alloc_desc(dev, init_desc->nvec_used, init_desc->affinity);
++	/* Make sure a MULTI-MSI allocation is power of two */
++	unsigned int nvec_aligned = roundup_pow_of_two(init_desc->nvec_used);
++
++	struct msi_desc *desc = msi_alloc_desc(dev, nvec_aligned, init_desc->affinity);
++
+ 	if (!desc)
+ 		return -ENOMEM;
+ 
+@@ -1333,20 +1335,28 @@ static int __msi_domain_alloc_irqs(struc
+ 
+ 		ops->set_desc(&arg, desc);
+ 
+-		virq = __irq_domain_alloc_irqs(domain, -1, desc->nvec_used,
++		/* Make sure a MULTI-MSI allocation is power of two */
++		unsigned int nvec_aligned = roundup_pow_of_two(desc->nvec_used);
++
++		virq = __irq_domain_alloc_irqs(domain, -1, nvec_aligned,
+ 					       dev_to_node(dev), &arg, false,
+ 					       desc->affinity);
+ 		if (virq < 0)
+ 			return msi_handle_pci_fail(domain, desc, allocated);
+ 
+-		for (i = 0; i < desc->nvec_used; i++) {
++		for (i = 0; i < nvec_aligned; i++) {
+ 			irq_set_msi_desc_off(virq, i, desc);
+ 			irq_debugfs_copy_devname(virq + i, dev);
+ 			ret = msi_init_virq(domain, virq + i, vflags);
+ 			if (ret)
+ 				return ret;
+ 		}
++
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS) {
++			/*
++			 * This only exposes desc->nvec_used and ignores the
++			 * overallocated MULTI-MSI ones.
++			 */
+ 			ret = msi_sysfs_populate_desc(dev, desc);
+ 			if (ret)
+ 				return ret;
+@@ -1610,13 +1620,15 @@ static void __msi_domain_free_irqs(struc
+ 			continue;
+ 
+ 		/* Make sure all interrupts are deactivated */
+-		for (i = 0; i < desc->nvec_used; i++) {
++		unsigned int nvec_aligned = roundup_pow_of_two(desc->nvec_used);
++
++		for (i = 0; i < nvec_aligned; i++) {
+ 			irqd = irq_domain_get_irq_data(domain, desc->irq + i);
+ 			if (irqd && irqd_is_activated(irqd))
+ 				irq_domain_deactivate_irq(irqd);
+ 		}
+ 
+-		irq_domain_free_irqs(desc->irq, desc->nvec_used);
++		irq_domain_free_irqs(desc->irq, nvec_aligned);
+ 		if (info->flags & MSI_FLAG_DEV_SYSFS)
+ 			msi_sysfs_remove_desc(dev, desc);
+ 		desc->irq = 0;
