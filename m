@@ -1,97 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796236363;
-	b=FXMXxJ1IszEGFF3N21SXtRaVOoGoWT5iLtIYvI5Nhe/wDkJ4ziJPkYWEuP22cqrM0lCS
-	 8fj03JazMk6pKVpHF1qzSy4XFzSfS0Zh35w030IPtQRdaBWi9AeyMS4uSF1NnY8opfLR+
-	 vhbVU+CKGp7ZV2dMlkHbOZ5dCYLMD1NYB2MP5mLh0ZlEibOW97UW85XY9azK+1xhPM8JE
-	 lz9rOLec/0Gdmmc9U1BUARoJKn9NWqjnU5CiumOq2Ve3WQUK0VFZ0GoXIm7tZ/xAuS4AB
-	 bIotvDFrQxlUSn1Axh272WlmUdKrmeKbF2Ken42XktJ6lqiw/pUOAaPJZcrCbUU99XA==
+	t=1796236416;
+	b=mNQHluGMROfhpXmQOX9Ww2aefd7kPrZdqAibFB/aq1wFvhM2QihSyewcWc6xvLc6cxOF
+	 6uBIFxv1kD9laqt5XP1vKNHWRy4My5oT0umerLiVNpNI7McxsBpe1hM+t9s7zSz6F6NtO
+	 Gfspwy+ZOx5uo1aBLerXz5jv1fMBNcogSUYhKhqXamf0uqRVYSYJYrgh84izGpBg807VM
+	 yhCz7gvSUAq4RvK5kUqeRx2I64B9sA90jFdX/A48mnTJATV9dc5i9PEcUQypHcex7OuLG
+	 BpAv+v9eaoLq5oUurAl4QFvpde++42qRfSvlU7TKvu75LEilo2LIjQy32oFejjSzXCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796236363;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=3m6THyJRLcUa/j449nps/Q2LwKGCqjXdkT27RyugEAs=;
-	b=WkJ1eTcMBfrEsoYUy7CsGXVz42gzr9N1lsGsuYpH+tAO7jdOqHyGecpHh0W50nlZQLNc
-	 AHBmfY5p7/qc8M5VxjTEuJ46cPFlKBxyodJheTUOy2EvfdDoNZxKFdbX9EB6m0aQ8Fmis
-	 D/9Rr3gnAnvJmFHLwrf7ughvI7Z3sLPD6KUnLYfupw95UWz5ma47xIDSo33inFT2SjGwy
-	 g45QPJaHE1kC9+wU0jGXiuKJ/G6RSEFbBEHWVmL8AbD/1cc9UWjHaaMd855bRjrMf8+lB
-	 ChPrJt1eWhcHqqjyvtVI7ZZQkok1fMSjFp+Al3nb5Y2bxTbO4WQcub8eAAvLlE2taCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796236416;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=a9KYKrZDHwO2HCkKrZYL1ibAN4+zEn6P4y4XzaADgPk=;
+	b=Zp3n9fZZat1sxX23QUgHXtibhxxdZ90R4sz6HeTbB3aWJepjg0MnHpVhU+yNdRJEzEZX
+	 3SXIwpChEKitBuSp0MuET24/+MS4kv1knFQytJF7y7D7nshvtQ+gdNlLWmk+WsPD5ZVMY
+	 f9lCEpiCtEh0A2wmx6G+Hen++KEgllAqt/+OukD7vX1vT6ipMQbE1XPcwwLyVv9iMDeUn
+	 vZXTk7rZawDRi4IDUGUpaYEWf6h93+m9xYi/JUyOsdISWlPKVmXOIuMuG5fOACBsCzzJi
+	 Xrov/mpmhpKAIDVsDxNMGlag0rLWiHknDpSNFm7NCipkkZg39eXt/7c9bVu+ua1NYaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uEl19HjL;
-	arc=none smtp.remote-ip=74.125.229.7
-Received: from mail-dy2-f7.google.com (mail-dy2-f7.google.com [74.125.229.7])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObBfb3HB;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F83E606A68B
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:32:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F83E606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EF574606A682;
+	Wed,  2 Dec 2026 18:33:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uEl19HjL
-Received: by mail-dy2-f7.google.com with SMTP id 5a478bee46e88-3869c1275bdso3573284eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:32:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796236361; x=1796841161; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=3m6THyJRLcUa/j449nps/Q2LwKGCqjXdkT27RyugEAs=;
-        b=uEl19HjLJiJl1CZTGesnZyC47dImcyR7bqXrFNzZx6fS1vcvsWe3BktXjw6yamwVn3
-         nOmTzDQRsrQzCWkArWs7ZO5u1fgjK7CtcASWQiyhqAbsf1ubY8dl19NORt/OGWjALDfW
-         Urfrew8zJXr5nylmgwFMDEqRsn7pgmiGy9W4K6d+zrBauxM+xli7pRjlXZIQHMkeLDwL
-         bhZPkvpTu0Ho2tjnvxxnQXWUe/IVMP3wwiuII46nEr2hSdfQhsiYacWUrNL5rFn4np3Z
-         nZ5oplm2eJ0Yv8df813zBWgKHpQBJO8BC2pirH51HunYnb9ZGZvyRUwr8iiWi6aGFlYN
-         KnYg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796236361; x=1796841161;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:from
-         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=3m6THyJRLcUa/j449nps/Q2LwKGCqjXdkT27RyugEAs=;
-        b=gVbuR+uPhFMevJ7bFkz5VhuOedb/+M/5XaWYHnafaRqsr85q+diDrVv96dT7mBIpoC
-         mTRRqg4Pl83avPX/LFj35aFPQUGpsdZwg+pDTykgDqXH5MEHmuYt5GI0E30zNxsgG3fh
-         XHvQIH0JXWx6Hj2mHcUDeeEZ1iZuWiDs//mCAjODbQpQykHcfW3vTtMTNzpsZICTkdXA
-         9q3b6OG5N3b6MfxH0YRoUbZ/6+QKX4z8ixwEJDbVWiFNGZbgHiSykzr8N3OT2OiWoh1L
-         tUGj2iWRzuEmBStuKT5lr7f5IIu8TnFjlThVtmrdBRi5B+2pfRcAA4Z7vVeXPr+BedTT
-         8H4w==
-X-Forwarded-Encrypted: i=1; AL+hErHRq4rcH3i8zQhKJMIDXzyzLD8BKJpFWx+8rlyfA3zb7zw1+M6rZophq79z3yVudIcqfZ8eLEeEO8AP3hE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8eQ3yLz0YBAH1squcIsAVdFI+BhCYFytw3dh16AA0DM/nROg5Y
-	msiqIQnGdb8qFQuDz7A1AM7m+VufYX3Y41G0+niQMWuFKf3KRavVHnnz012EoK2nLwQ=
-X-Gm-Gg: AZFdTZcLzVdM5S5opc7FumGGUM1AjrJ1BHpTA5LTi1vv9KZb7P9+lynx4Ufsl8TVRVs
-	cpMoobgrTzmfbUuTVUSZQjOe5L5k+qGQlOAcJj6HnnYjYNhHZ7AQZWk8J216gzKxPaV4VZkMIDO
-	r3NKPfcVg/ysqeZw9R5xffyIQ2wL4rtr34aYVVtmKotYyTuGeqJJPEyv/7MfgIHipoCEH83B8rL
-	xpnbwLtrv5l1StMyTriX1qHDPJzIh1d6fFJLiNiWoT6lVtVdZDa010DVl6l4edjzmxqH8GnTnn0
-	K5/t0J/TOOWLK6uhhaopCqf4FuqtF6HlNQ4u8H/GTkyurNtenNm5N82rYJ8JawxoKa7PXqZeGDW
-	k1dXVJWVrDLYTnUVH052DQphqriamkDCuOl0pJuy8SHSZJKchnN9va9HQz+LyNkbqdrMP6W8vcr
-	F4KTdtZmvbAR9sqOuqhuEIMITGW8fCPCbsLUbclOvJYBnlBwKUc3r/KUxOncmz9wjURV+q13ftj
-	ch6I3x5JrRCcE9c+5VQaFnsBWm8qSgCVMm4Cp9keASKdPH9Fyckowca5ZCcjKBFC1jxBnAhY5b1
-	o3v+DfIVWqAVBPcHjdEk/g==
-X-Received: by 2002:a05:7300:c01b:10b0:386:c3c2:a37b with SMTP id 5a478bee46e88-386c3c2a444mr31143557eec.4.1796236361030;
-        Wed, 02 Dec 2026 10:32:41 -0800 (PST)
-Received: from localhost ([2a03:2880:9ff:6c::])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385666e7f59sm126643630eec.6.2026.12.02.10.32.40
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 10:32:40 -0800 (PST)
-Date: Wed, 2 Dec 2026 10:32:37 -0800
-From: Stanislav Fomichev <sdf.kernel@gmail.com>
-To: =?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@google.com, 
-	kuba@kernel.org, pabeni@redhat.com, andrew+netdev@lunn.ch, edumazet@kernel.org, 
-	shuah@kernel.org, sdf@fomichev.me, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next v2 0/4] selftests: replace iperf with kperf and
- add RR
-Message-ID: <axBjnrzbdiNAjumX@devvm16445.scu0.facebook.com>
-References: <20261130174609.314114-1-sdf.kernel@gmail.com>
- <87bj75zanl.fsf@all.your.base.are.belong.to.us>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ObBfb3HB
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id D13081F00893;
+	Wed,  2 Dec 2026 18:33:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796236415;
+	bh=a9KYKrZDHwO2HCkKrZYL1ibAN4+zEn6P4y4XzaADgPk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ObBfb3HBF6ZnbOYkGloiQy4xf2mvxeHNJLyofHBKNjKgjDN8x5pdutImg6RlC9cW9
+	 baXy3FBkJQA14xMFpEw98o61cbhIZOhuTfGUJSUmpMfMbj2yHhpZjtLYLbtaEaGaux
+	 F//z6LT5/j3t5YW0I7Qpnzy/PHbmd64+2cjGcd3PG6435K6nvXWd6fBa05UOnLU/+y
+	 zTIRGEgbz5rk12OHcv5sQwQaKrslhqe0zmZkTP2+iuoEaSprmabmExU3grjUDJAgk5
+	 vdiOZjj8Ry32SPqS7e296frM+kxzq+u6GRnvgJa19EfwC6TFiUbNwPFISHZ5UkWl94
+	 HA7OHzdiuJjFg==
+Date: Wed, 2 Dec 2026 20:33:28 +0200
+From: Jarkko Sakkinen <jarkko@kernel.org>
+To: Jason Gunthorpe <jgg@nvidia.com>
+Cc: Jiri Pirko <jiri@resnulli.us>, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org,
+	x86@kernel.org, kvm@vger.kernel.org, linux-doc@vger.kernel.org,
+	david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org,
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com,
+	drdeeglaze@gmail.com, James.Bottomley@hansenpartnership.com,
+	aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com,
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com,
+	ankita@nvidia.com, suzuki.poulose@arm.com, kas@kernel.org,
+	rick.p.edgecombe@intel.com, elena.reshetova@intel.com,
+	dave.hansen@linux.intel.com,
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com,
+	zohar@linux.ibm.com, yeoreum.yun@arm.com, aneesh.kumar@kernel.org,
+	dave.jiang@intel.com, nik.borisov@suse.com,
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 1/9] attestation: Add the base family
+ specification and generated files
+Message-ID: <axBkeOAUBWE4ajTT@kernel.org>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-2-jiri@resnulli.us>
+ <179573913907.519186.8407997114208887089.b4-review@b4>
+ <awl4L8vEV5bvwE-Z@FV6GYCPJ69>
+ <20261130202539.GA114472@nvidia.com>
+ <axAf-XzKgcyP1Fmb@FV6GYCPJ69>
+ <axA7fTsB1rH6V9WC@kernel.org>
+ <20261202154716.GE868208@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,52 +77,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <87bj75zanl.fsf@all.your.base.are.belong.to.us>
+In-Reply-To: <20261202154716.GE868208@nvidia.com>
 
-On 12/01, Björn Töpel wrote:
-> Stanislav Fomichev <sdf.kernel@gmail.com> writes:
+On Wed, Dec 02, 2026 at 11:47:16AM -0400, Jason Gunthorpe wrote:
+> On Wed, Dec 02, 2026 at 05:38:37PM +0200, Jarkko Sakkinen wrote:
+> > What does provider need to provide dissected into pieces at
+> > apples/oranges abstraction level? ;-) Assets could be e.g., machine
+> > certificates, event logs (signed probably?), attestation keys,
+> > endorsement certificates, encrypted credentials (e.g.,
+> > TPM2_ActivateCredential).
 > 
-> > From: Stanislav Fomichev <sdf@fomichev.me>
-> >
-> > Recently added iperf throughput runs (918696-924166) have not been stable:
-> >
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":99.60508305201279}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":90.65816851430006}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.02795621872379}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":98.78863365714747}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.38157195808748}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":93.64137239021106}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":101.73578035463773}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":78.15304223077422}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.79536587818043}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":91.48843017237692}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":75.27885187718259}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":103.5323033205535}
-> >   ktap-metric-json: {"goal":"higher","name":"throughput","value":92.04284599832805}
+> This is a question we need to answer..
 > 
+> One of my big use cases is that a collection agent like systemd-report
+> can have a hope of working agnostically without knowing details of the
+> ROT.
 > 
-> Nice getting RR stats in! Curious; the kperf copy runs, are they as
-> stable as the devmem runs now?
+> It should be able to list all the unsigned evidence, dump it with the
+> kernel's labels, pick a signed evidence and use that to sign the
+> entire collected data report it sends to the verifier.
 > 
-> For the series:
-> Reviewed-by: Björn Töpel <bjorn@kernel.org>
+> So, check what systemd-report needs to collect to give to a verifier
+> to evaluate a TPM quote and that is a very good starting point.
+> 
+> From there we would want to see some well established cross-ROT
+> topics, like maybe sealing?
+> 
+> For TPM it might be interesting to explore passing the raw TPM
+> commands like tpmrm does in a structured way to give a one stop shop
+> for the interface.
+> 
+> Then locality perhaps, IDK what we need to do there in userspace, but
+> with DRTM we need to be able to use locality 2..
+> 
+> > Unless you got TPM2 covered I could probably write a provider within
+> > hours when I sit down and do it (even without AI) as long as I
+> > know what it needs to output. It's not a big stretch  and then
+> > it is easier to review the patch set overall.
+> 
+> Yeah, exactly, it does not seem like a stretch.
 
-Thanks for the review! For the last 3 runs (936648 936169 935688),
-the copy runs look more stable:
+It's not and it is great any device test feature :-)
 
-# # ktap-metric-json: {"goal":"higher","name":"throughput","value":83.663}
-# # ktap-metric-json: {"goal":"higher","name":"throughput","value":84.432}
-# # ktap-metric-json: {"goal":"higher","name":"throughput","value":83.966}
+I'm working ATM with edutech for high schools i.e., Linux laptops, Info
+displays and the whole shebang, and the plaform is deployed to at least
+40% of highschool in Finland, and steadily growing number of schools
+at different parts of Germany.
 
-Zerocopy not so much:
-# # ktap-metric-json: {"goal":"higher","name":"throughput","value":66.633}
-# # ktap-metric-json: {"goal":"higher","name":"throughput","value":66.293}
-# # ktap-metric-json: {"goal":"higher","name":"throughput","value":78.66}
+I.e. there's lot's of kids in two countries and that makes security
+a challenge because leaking private information of underaged due
+ignorance is the one way route for big troubles. It will never
+happen :-)
 
-And zerocopy being slower than the copy is something that needs to
-be fixed anyway. Zerocopy needs a kernel fix
-(https://github.com/facebookexperimental/kperf/pull/46) and a host
-setup (which I'm gonna follow up separately).
+Without tech bombing details there's cloud, there's Kerberos realm and
+other stuff, which is not that far away from Entra's machine auth
+(Intune). Laptops SB-booted at KEK (not MOK) level and things talk to
+each other with TPM2 handshakes.
+
+I'm interested on ecosystem fit of this, and leveraging opportunities
+over in-house ad-hoc code. I'm also interested could Himmelblau IDM
+leverage this feature, which I can investigate a bit.
+
+It's a project I have one draft PR in progress because I need it for
+building a bridge to our cloud without having to have in-premises AD
+server: https://github.com/himmelblau-idm/himmelblau/pull/1982
+
+> 
+> At this point I think it is helpful to draft some YAML files that we
+> can look at. The main goal at this moment is to be confident in the
+> uAPI design
+
+One question.
+
+In TPM2 (old AMD Zen 2 laptop):
+
+$ tpm2sh memory
+HANDLE     CLASS      DETAILS
+01c00002   nv-index   rsa-2048:sha256
+01c0000a   nv-index   ecc-nist-p256:sha256
+
+$ tpm2sh memory 01c0000a | openssl x509 -text -noout | head
+Certificate:
+    Data:
+        Version: 3 (0x2)
+        Serial Number: 1298017026 (0x4d5e2b02)
+        Signature Algorithm: ecdsa-with-SHA256
+        Issuer: C=DE, O=Infineon Technologies AG, OU=OPTIGA(TM), CN=Infineon OPTIGA(TM) TPM 2.0 ECC CA 042
+        Validity
+            Not Before: Sep 16 22:18:38 2020 GMT
+            Not After : Sep 16 22:18:38 2035 GMT
+        Subject:
+
+Downloading and signing the chain is probably user space activity i.e.,
+a border line for the feature in the user space side, or is this even
+the right conclusion?
+
+> 
+> I'd like to see a draft YAML for AMD also since it is so complicated
+
+AMD Secure Processor's VCEK/VLEK signed attestation, and not fTPM 
+related, right? Again, finding the border line by asking trivial
+questions ;-)
+
+> 
+> And I'm hoping to work on SPDM today.
+
+My stance: don't mind if you don't and don't mind if you do type of
+situation. E.g., if you want help with the TPM2 provider, I could
+help and having a real cloud ecosystem to draft architecture on
+would likely help too.
+
+> 
+> Jason
+
+Br, Jarkko
