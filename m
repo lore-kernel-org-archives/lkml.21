@@ -1,65 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179262;
-	b=zFdOtT+eiyFsvlQ6NAx18ujcyOUs4sS0OnnWBIb94oy/FaW7TYza2MWdmvOzvo4PapNV
-	 /+VlIp66Ev+gcYcL+qbVrvGpyEVJsfTde88YTjyrzUBMhZDQvL/e0d+JgIAFf04IZdCPM
-	 G2zcIqBig7iJjnuqn8Z6JfpJR428sH/KNkOnpyiAh3rVRPLzrqfWCsCWWBVrIAhvAFBv/
-	 eW4TJ4CBDcfKEkD5/JdJqlta5Yoj+EmwG3x2X86oQidlDG+GPxCswA7IENSr2Qm/bDIJz
-	 mF4xxQY5HIrlKFhhpW7wwWk5T+GRDAAtRrK1emIFbCCYw9/1GIa0bhP6PRTPlIt4j7g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179262;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=p2uz76Mw+tyrjkI3sAcpzcwfx3gx/GO2TTSzslRkBrk=;
-	b=QGmr2RQZrXOyuN6mOzIPLCG1MzxsGfr++JpSEscbjXzEPH1lsV4KkjRvfNKT69q9L9j0
-	 6EqjwPics6H/tSOltyuD7DKI9jMsd+kso3Pr4R5LBPGYrT6x+NXJ+PhW+wbzKII4iHfIT
-	 o8jXAacRcJNLjDg0XTADN3SAesmsAoZxpzrrrvKZ7fOAoiQrUg0N491tibd3dOd28NI8U
-	 XqgAJT2ye4aQlWYMskIy18+G1DH71nuhmslFKCvaQ8ZA2C/RkM11vBAsco7qt5mXGIme+
-	 l0nU8tsD+7R/j4Pgy00vH6ABdnQkr3wWvLXb1nzd++XYSSXh87sIN/DykKCjWaAhJ6g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=dFdybVEr;
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 09B5D606A33A;
-	Wed,  2 Dec 2026 02:40:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B5D606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796179327;
+	b=zoffK6Bl7LvlTk2NM+qMX9ShsUs6ruMIYDWqwluZP8RA+9cUw0QseGBkn8uKMq9Kixjb
+	 KNlhKZeN0Yg+EBgQBZNrLRZZ5/1ghPeeGKvXPekELgRVJtjDYLEIlZ3NBJtVficZEOk8X
+	 RLPfdBva0MNu5z7rvsMRPWi/entUi2f416iw/9xdSE0Tx2GG1OaBmXaAQIMBHe5ZlZz1L
+	 s9Ai0XqTWRj/bExSRoBnAS/t9BPnWnjaxouMlqDZsx9zfO85ueJA6PzkIbG2LZ2lIMGt7
+	 PN8dwitWSoTWv6vVd/P2oE7V11fx+JnVJLA9wkUy47mER1o7xUdcXEJG0WQbM6PxZHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179327;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5+4jmSXkzMt0Hbvz6cNfAEAO3tyvtUrby5FcGqxcsNw=;
+	b=Z73iaiTMm8UuFIvQEc3bhqDjIbSat03ksENPewO0b3/ib8jrexYjhPioW6X5FgtAnf7W
+	 Iv5P3MInHTRY74Y6HFkJx92Jbge7dSVJhvgag3IRzEnIeIGQK7Cz2F/6M4MxmIEv5lVlS
+	 YjlIA+O2Da2+TY1iz/M0artSOLpkuT9ALsej4HD7kF52YQlVXNMUomTzP1PRU9cNAEx9o
+	 P0cgqNyNdd/bJ+2CkQxUZq8XyYPwbdfNDBfcGype5nHGNPZc8GM++VvRDtbukx/CuFqs3
+	 mp4rxVpTzFoW42mMYl4g1NGq5kaRWtiBLDKOy4+tTp24ZH6H4VuXMHfBilOPCc+RAYQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=Fgj4cwlf;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7ECE4606A31A;
+	Wed,  2 Dec 2026 02:42:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7ECE4606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=dFdybVEr
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=dFdybVErwU88uF1rXjHuf+V3EGqR6E2uv3AQbWNia8zPlcvuXy5ZFkwSkma6ooELxEujOnCZXcUXT
-	 AkVIb+DBE0QI+cD7fRM3SHBAS6nuihaatEFbxbhWHBr0WBCfa5CxIZ9FcfikzlYCPKbG25KDlGnaL4
-	 4VqdJUobOgfTgMWc=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b0f853ab65-2b77e;
-	Wed, 02 Dec 2026 10:40:58 +0800 (CST)
-X-RM-TRANSID:2ee46b0f853ab65-2b77e
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from  (unknown[10.55.1.70])
-	by rmsmtp-syy-appsvr08-12008 (RichMail) with SMTP id 2ee86b0f853742e-33f85;
-	Wed, 02 Dec 2026 10:40:58 +0800 (CST)
-X-RM-TRANSID:2ee86b0f853742e-33f85
-From: Aibing Chen <chenaibing@cmss.chinamobile.com>
-To: Allison Henderson <achender@kernel.org>
-Cc: netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH net v6 1/2] net/rds: drop rds_trans_sem around laddr_check()
-Date: Wed,  2 Dec 2026 10:40:53 +0800
-Message-ID: <20261202024054.1945-2-chenaibing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <20261202024054.1945-1-chenaibing@cmss.chinamobile.com>
-References: <20261202024054.1945-1-chenaibing@cmss.chinamobile.com>
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=Fgj4cwlf
+ARC-Seal: i=1; a=rsa-sha256; t=1796179279; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=BXbhA03bnoDsqvisBZ02MR3p+Zf+EhjMG7WxV4RtKBbnBCg+YhKLqUwEKPC4kyv0xTbLBvSMfNOVrEMdy0c61PmDEh3Okhlh0MgSnhBhqJ4EWFVlkqnmeA5El4LbuokNOPFAFcgI1hFNpA4vLaDlIbIYqcInSbrHesYKQeLiRlI=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1796179279; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=5+4jmSXkzMt0Hbvz6cNfAEAO3tyvtUrby5FcGqxcsNw=; 
+	b=CmimQ2i9uGow3N3UZzSTY66L9tWmNWeoBKJH0gJ7pOtbAjY1YP2AH0rHuNozWt3gThPtNWCb9fZn6eHlqcn7m+67pPSA6huDX+NG00J3gAq1n9IampX1O7+dq/CtkbfCxnIwwuI5gsAvqXQCpGCIQyjOX9MM8zQmXk9qS6GTO4Y=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=Fgj4cwlftV9rguQBX6AoN0LnnIm/pW6h2zH+0X37ypbtEu4XYswS08piv35jnE7terJifNwKQrOJnrE80Kyfa5lER2I2rwy/wl95gh6Iambsd6FJfHUNgJKGYCiDykwIe17OKUMtHBBrS29sygG0VJOBrbZJLQq8YRmVsyAmYjk=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=5+4jmSXkzMt0Hbvz6cNfAEAO3tyvtUrby5FcGqxcsNw=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1796179275929630.7409164126041;
+	Wed, 2 Dec 2026 03:41:15 +0100 (CET)
+Date: Wed, 02 Dec 2026 04:41:14 +0200
+From: Igor Velkov <iav@iav.lv>
+To: Anand Moon <linux.amoon@gmail.com>
+Cc: Shawn Lin <shawn.lin@rock-chips.com>, Manivannan Sadhasivam <mani@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>, =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, Heiko Stuebner <heiko@sntech.de>, linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, iav@iav.lv
+Subject: Re: [PATCH] PCI: rockchip-host: Support hibernation with endpoints in D0
+Message-ID: <20261202-re-anand-rockchip-rails-test@iav.lv>
+In-Reply-To: <CANAwSgQ71TH6Y5oxsT4ztbFsZeUZ9Rt3PKSHNjcttwWdEnmCTw@mail.gmail.com>
+References: <20261119-b4-rockchip-pcie-hib-v1-1-05df24cc77e6@iav.lv> <CANAwSgRaHubdh8o5Zd3k5Sa_jf5fWuEuCXqbQu7gGL71MwC+8g@mail.gmail.com> <20261119-re-anand-rockchip-hib-rails@iav.lv> <CANAwSgSs75e6ACaP-bw_JGJ1=VrMGmvduDCx6HMhXSmLsOJddg@mail.gmail.com> <CANAwSgQ71TH6Y5oxsT4ztbFsZeUZ9Rt3PKSHNjcttwWdEnmCTw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,83 +64,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rds_trans_get_preferred() calls ->laddr_check() while holding
-rds_trans_sem for reading.  The IB transport's laddr_check() creates a
-temporary rdma_cm id and destroys it again, and rdma_destroy_id() takes
-rdma_cm's handler_mutex.  The CM callback path takes handler_mutex before
-entering RDS through rds_conn_create(), which ends up in
-rds_trans_get_preferred() and takes rds_trans_sem, so lockdep reports a
-circular locking dependency between the semaphore and the handler mutex
-class.
+On Tue, 1 Dec 2026, Anand Moon wrote:
+> Could you give this patch a try? My RK3399 dev board is currently broken,
+> so I can't test it myself.
 
-All handler_mutex instances share one lock class and the probe id's mutex
-is private to it, so this is a lock class conflict rather than a single
-deadlock, but rds_trans_sem should not be held across a call that reaches
-into another subsystem's locking.
+Hi Anand,
 
-Take the module reference for the candidate transport while holding
-rds_trans_sem, drop the semaphore, and only then call ->laddr_check().
-The module reference keeps the transport and its callback alive, and
-rds_trans_sem is no longer held when handler_mutex is taken.  A transport
-that fails its check is put and the scan continues.
+Tested on v7.4-rc3 (your base), with ep_gpio renamed to perst_gpio.
 
-Reported-by: syzbot+ccdb5058c3df2d94811c@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=ccdb5058c3df2d94811c
-Suggested-by: Allison Henderson <achender@kernel.org>
-Link: https://lore.kernel.org/all/d83709308a038467b3a4849d814978b84328d2bc.camel@kernel.org/
-Fixes: ec16227e1414 ("RDS/IB: Infiniband transport")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aibing Chen <chenaibing@cmss.chinamobile.com>
----
- net/rds/transport.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+Helios64, where vpcie3v3 is switchable: s2idle fails 2 of 2 with the
+diff ("PCIe link training gen1 timeout!", resume_noirq returns -110),
+8 of 9 without it. The JMB585 gets power back while PERST# is still
+asserted and the link does not train. The one failure without the diff
+is a config read abort after resume, which plain rc3 also shows.
 
-diff --git a/net/rds/transport.c b/net/rds/transport.c
-index f8001ec80..904b9351e 100644
---- a/net/rds/transport.c
-+++ b/net/rds/transport.c
-@@ -86,7 +86,6 @@ struct rds_transport *rds_trans_get_preferred(struct net *net,
- 					      const struct in6_addr *addr,
- 					      __u32 scope_id)
- {
--	struct rds_transport *ret = NULL;
- 	struct rds_transport *trans;
- 	unsigned int i;
- 
-@@ -101,15 +100,26 @@ struct rds_transport *rds_trans_get_preferred(struct net *net,
- 	for (i = 0; i < RDS_TRANS_COUNT; i++) {
- 		trans = transports[i];
- 
--		if (trans && (trans->laddr_check(net, addr, scope_id) == 0) &&
--		    (!trans->t_owner || try_module_get(trans->t_owner))) {
--			ret = trans;
--			break;
--		}
-+		if (!trans ||
-+		    (trans->t_owner && !try_module_get(trans->t_owner)))
-+			continue;
-+
-+		/*
-+		 * ->laddr_check() may create and destroy an rdma_cm id, which
-+		 * takes rdma_cm's handler_mutex.  Don't hold rds_trans_sem
-+		 * across it: the module reference keeps trans alive.
-+		 */
-+		up_read(&rds_trans_sem);
-+
-+		if (trans->laddr_check(net, addr, scope_id) == 0)
-+			return trans;
-+
-+		rds_trans_put(trans);
-+		down_read(&rds_trans_sem);
- 	}
- 	up_read(&rds_trans_sem);
- 
--	return ret;
-+	return NULL;
- }
- 
- struct rds_transport *rds_trans_get(int t_type)
+ROCK Pi 4A: vcc3v3_pcie and vcc_0v9 are regulator-always-on, so the
+diff does not cut them; 10 of 11 with it, 11 of 12 without.
 
+The enable counts look balanced already: suspend and resume toggle
+only vpcie0v9. Which failure does the change fix?
 
+--
+Igor Velkov <iav@iav.lv>
