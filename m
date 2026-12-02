@@ -1,67 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.59.177.22
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796177765;
-	b=ahlQ8uIGseuu/0MduwVEQirjGdDfojOlO1M0Rwqg+nXEHdo/hNJ+2vI6G8TcHA3r3VQS
-	 /pppBoVY3r3WKBbJZLUpAU/57f8fS6FqCNwb3kV5LiVM16NNl1DgAW/q4PuLskcxF1PLB
-	 VN7kvkvBEIpDbmz3I1+inqVUTBRAAsLpXJmeFqFJ3iBhbY9BIdk7O3Bm5CdBVK2Evb++J
-	 9qHTU4cSzzTRCNaJO2Z+yiPEROlxDBd+GBS8dI80aHTqlPP3zStc7fe8uPqB9V7JKOaZT
-	 9bZ6uhdKOrQaEXqzep5d5EeSwHRYX5W9hrrnilhkjYE53NOLENB3beEB5At1BuKrsGg==
+	t=1796177781;
+	b=njv6EeWK4Lcz0uvDHV8ssg5a237oY/7dprG2pdIAP+404dsTHr98qh10+0ZIF4kUXqOg
+	 Lmiay0DclnfvTPF2SamvEZ6TPVISejZqO/zifgvCL+tS71MNTygidj+vc3uvw4mQLsmwv
+	 85yjtf8z5VaJSGVhibD2+EpBb3PM38ZVGkiHTnGwV2WFuKzllw6ctrDXFlMnFEogg4RiS
+	 jC3YDzBWD8k+1h+yMCpjbtvCPowm7HaTB/j4S3Tddz5ayQcp6X9fvt3Tj5LTFNYQzHpVF
+	 +TRjSDqbI9C1xHJwNLFaYg0IPM1q5/dQmTijka8zduRzimxZiCTEVQmmmqw2v2X7fNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796177765;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=bLGNKsIFvqIv6euewSobd/1O9BflyhZpVovL+b6BlOk=;
-	b=MxP7+Szhz6HguKx9RRGePJFko10bJ4IIdk47JEJL2Nq6qqaM6sQ+RIv6FzG25bSjXiZL
-	 /VR4xOOh0OktCMBPHOkdB7DUwIC3pgRxXIkgInZ8Cs1zCOLuoC36T+WWFJjuRpWX7ABVu
-	 D0ISuAIIIcKXoxpngvFwBOmMQr0hxPcG/HX+zI/1K4Z8nCiz7yIh+srf1iNGwrw0e1FMl
-	 fC1SQ9cQpaXhHbdSy3Gh/f4k4GYacktghNWlytzlAXw5drdc7pTXpAnYRlL+u/m8XNvh5
-	 HZKc5d7jyUNtuRE+y4TSEzA675QL021BKxt0uR0SVjr0wGiwTP9K9MRFEv+FpyZ2/sw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796177781;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:User-Agent:
+	 MIME-Version:Content-Type;
+	bh=qdKGx+z6joJIgZxb/rG8yJpHt3MT3r51za2hmiHxjdU=;
+	b=BTJ1BB/wZDiLAK5bLN7H2H32bAzc4eAjC1qylDVtrjgz1WvQHLtcyPCwDmTyOw4gFhRz
+	 gGIHQbBVy/ymFUIc8HsPB/BbWZk5nfwIKXpnB23fN/PAyNjmkmJek7itfrvldOOYOH6BO
+	 ajmgP6J9VJwOAF6gc11Zn5VvPWwSye3C6UztekF+gu1U7+PYqYnjdTht6GLa4j4CCYdSP
+	 QY3tPdy6w5nUPKBWV0/P6wZMLAMlfUBZz9fE1dA1pf6+t32DO+7fQSYX5WqrUQcAGFIMb
+	 z8oZs1bOO/teH3JBcOXVeA6o5qhpIqKDCNN36a5OP/Pa2ClcMFOY1+HhsnVLcFVoBVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=PoYILgFd;
-	arc=none smtp.remote-ip=52.59.177.22
-Received: from smtpbgeu1.qq.com (smtpbgeu1.qq.com [52.59.177.22])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=h+mtEQYA;
+	arc=none smtp.remote-ip=115.124.30.124
+Received: from out30-124.freemail.mail.aliyun.com (out30-124.freemail.mail.aliyun.com [115.124.30.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB41606A31A;
-	Wed,  2 Dec 2026 02:16:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB41606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC54A606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:16:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC54A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=PoYILgFd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1796177728;
-	bh=bLGNKsIFvqIv6euewSobd/1O9BflyhZpVovL+b6BlOk=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=PoYILgFd9TNle8RBU/umeDyrl/9czEoj+spj470vq7Ra7QDU1cidn2CaK5C0IAKVk
-	 wRUXmv4b+5jjIgZQ2LhkrsvyIVK53KFEPex9ZasFbuM+FOeT7bDLRGrHT8gICmEbF7
-	 5ptK1a73PdQqFvT52GKgASeCDCbPK1seivhG+Ha8=
-X-QQ-mid: esmtpgz11t1796177714ta7361e61
-X-QQ-Originating-IP: +1fPSc3roSXKtcPhkDOhMbUwK8Kqh0hAkDF6AIoWQYQ=
-Received: from PEC004119 ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Wed, 02 Dec 2026 10:15:12 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 7117488987272035375
-EX-QQ-RecipientCnt: 7
-From: Haowen Tu <tuhaowen@uniontech.com>
-To: broonie@kernel.org
-Cc: lgirdwood@gmail.com,
-	perex@perex.cz,
-	tiwai@suse.com,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Haowen Tu <tuhaowen@uniontech.com>
-Subject: [PATCH] ASoC: max9867: Clear stale rate constraints when changing sysclk
-Date: Wed,  2 Dec 2026 10:15:10 +0800
-Message-ID: <045AECFC117AD938+20261202021510.2646207-1-tuhaowen@uniontech.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=h+mtEQYA
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796177771; h=From:To:Subject:Date:Message-ID:MIME-Version:Content-Type;
+	bh=qdKGx+z6joJIgZxb/rG8yJpHt3MT3r51za2hmiHxjdU=;
+	b=h+mtEQYANhvpoWP5mMXj1tBGR0qnifOdCzOPHCgRe73HLhm2t6sJzu6f9MTBGgiktYQOFeg1dkzanBaOezjIEE9wCXo7xsv1sI/MjlGEL2gW80F2UQ2JJd+BoRlADdSEPW+RcjTmQ/tjqtOfLowf1ub8Un2Y1AmBcv1FKbKXp7I=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033045133197;MF=ying.huang@linux.alibaba.com;NM=1;PH=DS;RN=20;SR=0;TI=SMTPD_---0XG5dJ60_1796177768;
+Received: from DESKTOP-5N7EMDA(mailfrom:ying.huang@linux.alibaba.com fp:SMTPD_---0XG5dJ60_1796177768 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 10:16:09 +0800
+From: "Huang, Ying" <ying.huang@linux.alibaba.com>
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,  Andrew Morton
+ <akpm@linux-foundation.org>,  Michal Hocko <mhocko@kernel.org>,  Shakeel
+ Butt <shakeel.butt@linux.dev>,  Qi Zheng <qi.zheng@linux.dev>,  David
+ Hildenbrand <david@kernel.org>,  Gregory Price <gourry@gourry.net>,  Zi
+ Yan <ziy@nvidia.com>,  Rakie Kim <rakie.kim@sk.com>,  Kairui Song
+ <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Axel Rasmussen
+ <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,  Wei Xu
+ <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin Wang
+ <baolin.wang@linux.alibaba.com>,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org,  kernel-team@meta.com
+Subject: Re: [RFC PATCH 2/2] mm/vmscan: don't demote in memcg limit reclaim
+ while the node has room
+In-Reply-To: <20261201155714.294531-1-joshua.hahnjy@gmail.com> (Joshua Hahn's
+	message of "Tue, 1 Dec 2026 07:58:52 -0800")
+References: <20261130215258.2202513-1-joshua.hahnjy@gmail.com>
+	<20261130215258.2202513-3-joshua.hahnjy@gmail.com>
+	<87qzg1yv12.fsf@DESKTOP-5N7EMDA>
+	<20261201155714.294531-1-joshua.hahnjy@gmail.com>
+Date: Wed, 02 Dec 2026 10:16:07 +0800
+Message-ID: <87fqwgzau0.fsf@DESKTOP-5N7EMDA>
+User-Agent: Gnus/5.13 (Gnus v5.13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,59 +74,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrsz:qybglogicsvrsz3b-0
-X-QQ-XMAILINFO: MQ+wLuVvI2LQth0qPp1GHR9H6Ur56WcbQk5km1DC81K4LaaKX6N2FGZD
-	zwub1+TSrz9ncjjrBYJTBcWMVFTRNwHGrdSLAKY4rNl9IF31bkb6XvpHdc25q/CNKEl8laH
-	u0oFWmSVY13EGVEHSOaZI/D7/dRfwfMF7KuGF0AbdDfARFd1RmdxJi5O9vdrtTwOQloMUex
-	bjfvASi4r6nFuKCzWr/q7eBnUtxxaXnxoJRxlucloWYy36eNRKBcqk5+tVrFaCjgYWXMqVN
-	OprHFg0HNeSTzVX8aiJVfACFIRDgTaDsseFm9Ar8Fp8WfLQZnlNnCah6uL0fObWJqb74YYn
-	GxxLDVFJ645Im0tgjinwthEB9sv4acWhwIMQpX7KAEl2ernxdOU8hlquYq/j1JGJl1HewJO
-	6tHnt5TIMnOUiu/X9GTRaED3/W4oNal5yj97SmsksnRsvVZTNNRJE8QxDU1OgAA0HaMZ/Wr
-	f5uE7pCATcnvVN/6eGj5TjIrdy+dRhKo3mbrobHzFJAY6AONBBzhSPWGnIGvjqNEXDlduyN
-	dbmwecsi1nqRHHk6nke3sBpBVVQsVoXii6ekyce5UNamtULx/D8yHNAbdmE8WcGbDHaDrXk
-	rN9gIiFROqmiP+gwrK8RocRLZ7NRWUFKxP0+3SPJLnie8GaU7JT8BozhQUYYYSbE+8Jtqph
-	MGvr5mA9x8THtOuwt2OjIxAIvqLJtIiaj5A4CrikM00DgGb5VZBH1kjyukZMMhQGnPOf2S0
-	jDEe5F1K6jlFwnzgqobOEpwMz8c13Z5NxxdvBD6gaBUBIxn9QUpIWgAxnuwVQwXjz6T1Vv/
-	JkXcDsLPQbLyZsh349FyuSZGqstVolUFeVSNxqdHds11iN1PXS54vUJjkzaojFivPPjhriV
-	sIdl+jp+8Z6M1VbXRTfu9LRKC4rf+wlbabbTmGYcwubENC2EKkV/IofvgwMbqdNgRiruB1g
-	GBNSNwKsVuOy9ju3IPdKeasEBySgVTZfgg8BLE7WXhEZ/O4OKwwM4zaLyoY5mq6C6tae+MF
-	MO+ywFXk4uSRd77VJjwH/CwAQKul/s2tdt88VMXA==
-X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset=ascii
 
-max9867_set_dai_sysclk() selects a rate constraint list for clocks that
-are multiples of 44.1 kHz or 48 kHz, but leaves the previous list in place
-when a subsequent valid clock belongs to neither family.
+Joshua Hahn <joshua.hahnjy@gmail.com> writes:
 
-For example, changing sysclk from 11.2896 MHz to 13 MHz leaves the
-44.1 kHz list installed. max9867_startup() then applies that stale list
-to the next stream, excluding rates such as 8 kHz that would not be
-restricted when starting with a 13 MHz clock.
+> On Tue, Dec 01, 2026 at 09:45:13PM +0800, Huang, Ying wrote:
+>> Hi, Joshua,
+>> 
+>> Joshua Hahn <joshua.hahnjy@gmail.com> writes:
+>> 
+>> > When a memcg hits a memory limit, reclaim demotes folios from toptier
+>> > nodes and only swaps out the ones it fails to demote. Demoted folios
+>> > stay charged, so it does not bring the memcg closer to the limit.
+>> > It still counts towards reclaim progress though:
+>> > - try_to_free_mem_cgroup_pages(): If demotion can satisfy the nr_pages,
+>> >   pages are not swapped out.
+>> > - try_charge_memcg(): Demoted pages count towards progress, so retries
+>> >   are not used up.
+>> >
+>> > When toptier nodes have room, this is the undercommit case that commit
+>> > 3f1509c57b1b ("Revert "mm/vmscan: never demote for memcg reclaim"")
+>> > describes at the end. A memcg at its limit keeps demoting its own memory
+>> > to the lower tier with no bound, as long as demotion target nodes have
+>> > capacity to take the demotions. This leads to memcg-limit bound
+>> > workloads on otherwise empty machines to run mostly out of the lower
+>> > tier. If NUMA balancing tiering mode is on, the demotions constantly
+>> > churn against promotion that then brings those pages back to DRAM.
+>> >
+>> > This has been observed in Meta production workloads, where we see
+>> > pgdemote_direct taking up about 80% of pgsteal_direct, and CXL bandwidth
+>> > continuously being hammered while DRAM still has 60% of its memory free.
+>> >
+>> > In can_demote(), for non-proactive cgroup reclaim, don't demote from a
+>> > node that pgdat_free_space_enough() considers to have enough room, as
+>> > long as memcg can swap. This is the same check that promotion makes
+>> > to determine when the toptier is full.
+>
+> [... snip ...]
+>
+>> > +	if (sc && cgroup_reclaim(sc) && !sc->proactive && memcg &&
+>> > +	    mem_cgroup_get_nr_swap_pages(memcg) > 0 &&
+>> > +	    pgdat_free_space_enough(pgdat))
+>
+> Hi Ying, I hope you have been doing well, thanks a lot for taking a
+> look at the patch!
+>
+>> pgdat_free_space_enough() is much larger than WMARK_PROMO.  Is it better
+>> to use a watermark that is closer to it?
+>
+> Yeah, that's a good point. Thinking about it again, I guess space_enough
+> is only the ratelimiting threshold, so it wouldn't make much heuristic
+> sense here anyways. Maybe pgdat_balanced() is a better fit here? Then
+> this check here will be in agreement with kswapd.
 
-Clear the constraint pointer before selecting a list for the new clock.
-Do this after validating the frequency so rejected clock settings leave
-the previous configuration intact.
+I'm not sure whether it's good to use pgdat_balanced() directly.  Could
+we use a simplified version with just some extra free space to deal with
+stats drift?
 
-Fixes: 715ee1916b95 ("ASoC: max9867: Calculate LRCLK divider")
-Signed-off-by: Haowen Tu <tuhaowen@uniontech.com>
+> Hopefully the rest of the commit makes sense to you.
+
+Yes.  I think that it's a real problem we need to deal with.
+
+> Thanks again,
+> I hope you have a great day!
+
+You too!
+
+> Joshua
+>
+>> > +		return false;
+>> > +
+>> >  	/* Filter out nodes that are not in cgroup's mems_allowed. */
+>> >  	mem_cgroup_node_filter_allowed(memcg, &allowed_mask);
+>> >  	return !nodes_empty(allowed_mask);
+>> 
+
 ---
- sound/soc/codecs/max9867.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/sound/soc/codecs/max9867.c b/sound/soc/codecs/max9867.c
-index 1e99fbd8aca2..224c195d95f3 100644
---- a/sound/soc/codecs/max9867.c
-+++ b/sound/soc/codecs/max9867.c
-@@ -449,6 +449,7 @@ static int max9867_set_dai_sysclk(struct snd_soc_dai *codec_dai,
- 			freq);
- 		return -EINVAL;
- 	}
-+	max9867->constraints = NULL;
- 	if (freq % 48000 == 0)
- 		max9867->constraints = &max9867_constraints_48k;
- 	else if (freq % 44100 == 0)
--- 
-2.50.1
-
+Best Regards,
+Huang, Ying
