@@ -1,55 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196597;
-	b=h7A4BjG2WNCqzpjXUNWwlRmm1UsHNb+G/sl6C6KSlDbJUBjGXbnpbSZEUxhlpq2ecakJ
-	 +lnmGgWTFm9QRmCGb0KeoCpbTJW4Sz05uCxTtk3k/kwhzgIf3Au1Ac1Pnip6l/YGiw/rT
-	 wCg5CUBM0pS26AqaElcQwFQJm4nHw5ag1gcGt1TfTZ1rn0KURLk41V0ShsfDQhD/UrVuj
-	 O4QP9+7LNxs5kH7zCI1+1Q6pLgDC2tKefsRt2DaOjmrbqwiz1yQ8f1yl2HqGuqCKFE6fT
-	 SNnYeKIAiJr1cIKr4Ugsivh1AzuBRXVm5IKPkpf84YDKUWXNOb2gkTHj1WuIHejbvQQ==
+	t=1796196601;
+	b=py4qs2uYGtQ6Y+UtptLVrzId7TzBnVzXM2u0iF5j7uFVpi3SSNXlgnxvAILefujnemPQ
+	 QrpG8wtFm6o8OBc+9GT5+Mx76hz1uOEuYJpjGWSSF5vfpiEEUpwt0uT7eZHKNwA36xFcQ
+	 tjbPrudLTGUmzNGi+8GC8GCofN250B4nx47B/ARTJNjzJYZit/N77dKsXQCUkcf4YKOpF
+	 j7wE4+LBGX5X+NhCGgoMN+SXa321kmR9u1YYHraFOjtUuEgyPJr4J+vvVk5NXoJGuu+T7
+	 fG8nxk7Ne5dlxrc3ntHhPRz3cL9yM0GJVa8RYOHvT6PgDKwr8N94DP3hwJElKOVwT/A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196597;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=TE2wKPeRz529zxDPg8HPb38I9fSQc+k3yhcHIWppU0s=;
-	b=KQRDd7ysIWt3iYS9fKVSFhJ4nE58IQjgYrWU2YRnai1XvQywsMUnuFkIjvX2wv9iNrrE
-	 JldWF/t3ZjvWnBsgfsv16XOP90T9KBChAA+MstXgQwST8fkV6izDX+bp0NbaPKZJBIHdQ
-	 t12vLLGeMSGhj0tHsdwyeiICPH/JCEGgHhPZjW64IDpfkgUqHIi8ERa2WjNANLQHKX2KX
-	 VdzR5jz3fuZNx+I/O3Mdq/fwNs/BxSus5lGImX0CQ3+0DeXbMxAwWSx9z0HH/QszMsNra
-	 YTYgFzoVKJpeP+QAHLu7LawuAZYtb5Q+jSbeTVJ2jW5xReEISEuC+7YResoeA5m+uqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196601;
+	h=DMARC-Filter:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=2zhFhN8A+ozVorEOQW6YMxqcdhJ42d4IghOF1DOx+JA=;
+	b=5lsm96nih0+NIkwfivoChWZhKxhrT1ICQlARR8d2cX9Ong/Qh2NWekROVyOY2v5Zr55y
+	 KXcT8NlG8xlpl5WVmRRoX2Dz5na2lh2QuyR/Blp4tGiw6r+F6jOpdyMpdDP7Ot2P8wYPu
+	 KulDlwy6cRZvSIbIVJ8wOB4vMTPxvMu68o0rxxPHkUffKDj+gPbON897Nu7I1VS6BRu6h
+	 /ryULbHBr2dvapD3LcAcVIuE2DiYE1k+s/iNypMpt3VG8R41tUEdKQq8YCW/8TGkBqIgk
+	 xBYqeFlhsLOTyFPfwGUBrYIiFloHP1cHk7hCyUZFdeEFYKkyl1/7aBGVX+2a6/kxjlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egCaZk+u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=weissschuh.net;
+	spf=pass smtp.mailfrom=weissschuh.net;
+	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=iaMqI8LV;
+	arc=none smtp.remote-ip=159.69.126.157
+Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3026606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:29:56 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A5BF606A32F
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:29:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A5BF606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=egCaZk+u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 872A71F0089F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:29:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796196596;
-	bh=TE2wKPeRz529zxDPg8HPb38I9fSQc+k3yhcHIWppU0s=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=egCaZk+uZYFTirN0lr2cI+GRQnLLc2+4QYhK3NMEN8aBBsUwaBS7YnmMhKPDOTnn2
-	 sFLT0l1jDcfbmlXaa52mcy5DYjju5UAkblXzJmPu42DrQ1DFKgqkp7Xjbkb7N9IeCT
-	 6iTkmKgCx4QZQJlDhbuZjBNu07oxdlkkM8tuxNbGB0460yNDN2vwhV5gFJMyDUcx+q
-	 1+KmXuHqkgEuCiERVimUbBxi2IXMv0yDQRb9SvZNcrWduK/RVY7QzrD/AgGRynxOOl
-	 nG0xIP2BNWN2399OMQFMfmE3P+85bmFFLyO/sz/dE5dmOSPxYmMiVdMOtg+FCosSrp
-	 7YEvBtIQ/Qhcw==
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b547d6c07bso16811540a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:29:56 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGS3KG5V53BDRnLESYvcBfKMGzt4sCqWIBB3BP3N2nQnYceK1gvb8v/QYR/NDSC7FjtDkbJGOESorJTZA8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/mLZY+r+uDuTmUwCnC4KTE4z3ChPzHetUmjVf8aouIykv7RfXK
-	pF8fmBnYU31BL7nZyFQqoZrwzdm/9rETd7yAZq5gVxqS0YcP2slsEHksgOLJmLvQrv/godmz/ks
-	W/FRXDGUyDAfwokbya7boALqjD198T4Gnm/teF+o1KQ==
-X-Received: by 2002:a05:6402:3717:b0:6b5:5ee4:c9d8 with SMTP id
- 4fb4d7f45d1cf-6ba37ea91ccmr32893113a12.32.1796196595223; Tue, 01 Dec 2026
- 23:29:55 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=iaMqI8LV
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
+	s=mail; t=1796196597;
+	bh=UK8N9mHR1mxSFsJEvuQsP2xW12z7fi5DkkhGq7bClZk=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=iaMqI8LVe6/cX5pKXXop4Mr+T2kgUhQz0oyAEFrSzuOvGHg6H2J4PoVexVQoRkujT
+	 H3nrUBJHnPCQ/Hzib8Jn2C7gxyZCQ/5fsLqF1KwoQnSNgajXZMdbVnrwWFr4/GKDtn
+	 hwuPScjMYj4hrve1pCg14mn7yOcVeRF2q7ONnpX4=
+From: =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Date: Wed, 02 Dec 2026 08:29:48 +0100
+Subject: [PATCH v2 3/4] tools/nolibc: add support for fcntl()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,106 +52,274 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
-In-Reply-To: <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
-From: Chris Li <chrisl@kernel.org>
-Date: Tue, 1 Dec 2026 23:29:43 -0800
-X-Gmail-Original-Message-ID: <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
-X-Gm-Features: Aa3M54oMpi5iZU5LgDkvRXQ7YIgoK68uvLmHozuqpiehpPCcEOkgwE0eSOlgEK8
-Message-ID: <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
-Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Alexandre Ghiti <alex@ghiti.fr>, Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	"Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
-	Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, Hugh Dickins <hughd@google.com>, 
-	Baolin Wang <baolin.wang@linux.alibaba.com>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261202-nolibc-fcntl-v2-3-651ff5781baa@weissschuh.net>
+References: <20261202-nolibc-fcntl-v2-0-651ff5781baa@weissschuh.net>
+In-Reply-To: <20261202-nolibc-fcntl-v2-0-651ff5781baa@weissschuh.net>
+To: Willy Tarreau <w@1wt.eu>
+Cc: linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>, 
+ Danish Khateeb <danishkhateeb03@gmail.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796196597; l=6783;
+ i=linux@weissschuh.net; s=20221212; h=from:subject:message-id;
+ bh=UK8N9mHR1mxSFsJEvuQsP2xW12z7fi5DkkhGq7bClZk=;
+ b=aynefNxKPYhYjJBXfmkOG2nk+L9NjoxF/u/sPFE0byr0n3oAmUFtCpLjZDpvLctCMuDktlJao
+ gKHJYqEl3+kBQT39oglc8ONmYtrhnHD65P+ddqALZ4X2WxMXSaiZvbl
+X-Developer-Key: i=linux@weissschuh.net; a=ed25519;
+ pk=KcycQgFPX2wGR5azS7RhpBqedglOZVgRPfdFSPB1LNw=
 
-On Tue, Dec 1, 2026 at 10:17=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wrot=
-e:
->
-> On Tue, Dec 1, 2026 at 9:57=E2=80=AFAM Alexandre Ghiti <alex@ghiti.fr> wr=
-ote:
-> >
-> > When an anonymous folio is reclaimed, workingset_eviction() stores a
-> > "shadow" (the eviction cookie) in the swap slot so that a later swap-in
-> > can be recognised as a refault and, if the refault distance is short
-> > enough, the page can be re-activated. This is how anon workingset/refau=
-lt
-> > detection has worked since commit aae466b0052e ("mm/swap: implement
-> > workingset detection for anonymous LRU").
-> >
-> > zswap writeback breaks this in two independent ways:
-> >
-> >   - Over-count at writeback: the shrinker allocates a buffer folio in t=
-he
-> >     swap cache, and the allocation path counts that folio as a refault.
-> >
-> >   - Lost eviction cookie at reclaim: adding the buffer to the swap cach=
-e
-> >     overwrites the slot's shadow, so the original cookie is lost; when =
-the
-> >     buffer folio is finally reclaimed a fresh, inaccurate cookie is min=
-ted
-> >     in its place.
-> >
-> > This series preserves the shadow within zswap itself, without any new
-> > swap-table or swap-slot state. At writeback, instead of erasing the fre=
-ed
-> > zswap entry, the captured shadow is parked in the zswap tree in its pla=
-ce,
-> > so it outlives the writeback buffer folio.
-> >
-> > Finally, the refault evaluation is moved out of the swap-cache allocato=
-r
-> > into the swap-in callers, so allocating the writeback buffer is no long=
-er
-> > miscounted as a refault.
->
-> I admittedly did not look at the individual patches yet, but this
-> seems to be too invasive. I also wonder how this would interact with
-> incoming vswap and swap tiering work. Seems like it would become a
-> generic problem whenever we need to move a page between swap tiers, we
-> have to allocate a folio in the swap cache, but we want to keep the
-> shadow intact and avoid reactivation.
+Add the fcntl() function.
 
-I feel it is too invasive as well.
+Special handling is necessary for 'struct flock'.
+The definition from the UAPI headers is not large-file capable.
+Provide a custom definition which is compatible with 'struct flock64'
+on 32-bit systems and 'struct flock' on 64-bit ones.
 
->
-> Seems like both problems can be fixed if we can teach the swap cache
-> about a folio being added for paths other than swapin? Patch 1 reads
+Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+---
+ tools/include/nolibc/fcntl.h                 |  48 +++++++++++
+ tools/include/nolibc/types.h                 |  15 ++++
+ tools/testing/selftests/nolibc/nolibc-test.c | 120 +++++++++++++++++++++++++++
+ 3 files changed, 183 insertions(+)
 
-I am actually thinking the opposite. How about we avoid loading into
-the swap cache if it is not a page fault? The swap cache's folio
-loading assumes it is for a page fault; there are other counter side
-effects as well as shadows. If we keep it that way. During writeback,
-let zswap load into a folio, mark the zswap entry as writing back, and
-submit it to the block layer. Then when the io completes. There are
-two case. If there is no page fault for this entry, free the zswap
-entry and you are done. If a page fault occurs, the page fault handler
-can notice this zswap entry is writing back. Serve the swap cache
-normally by installing a new folio into the swap cache, but don't
-delete the zswap entry until the writeback completion callback. The
-data on the block device is outdated (useless).
-Do I miss any race condition with this approach?
+diff --git a/tools/include/nolibc/fcntl.h b/tools/include/nolibc/fcntl.h
+index d4b6af60d4cc..86341430825a 100644
+--- a/tools/include/nolibc/fcntl.h
++++ b/tools/include/nolibc/fcntl.h
+@@ -71,4 +71,52 @@ int creat(const char *path, mode_t mode)
+ 	return open(path, O_CREAT | O_WRONLY | O_TRUNC, mode);
+ }
+ 
++/*
++ * int fcntl(int fd, int cmd, ...);
++ */
++
++static __attribute__((unused))
++int _sys_fcntl(int fd, int cmd, unsigned long arg)
++{
++#if defined(__NR_fcntl64) && __BITS_PER_LONG != 64
++	switch (cmd) {
++	case F_GETLK:
++		cmd = F_GETLK64;
++		break;
++	case F_SETLK:
++		cmd = F_SETLK64;
++		break;
++	case F_SETLKW:
++		cmd = F_SETLKW64;
++		break;
++	}
++
++	return __nolibc_syscall3(__NR_fcntl64, fd, cmd, arg);
++
++#else
++	__nolibc_static_assert(sizeof(struct flock) == sizeof(struct __nolibc_kernel_flock));
++	__nolibc_static_assert(offsetof(struct flock, l_start) ==
++			       offsetof(struct __nolibc_kernel_flock, l_start));
++	__nolibc_static_assert(offsetof(struct flock, l_len) ==
++			       offsetof(struct __nolibc_kernel_flock, l_len));
++	__nolibc_static_assert(offsetof(struct flock, l_pid) ==
++			       offsetof(struct __nolibc_kernel_flock, l_pid));
++
++	return __nolibc_syscall3(__NR_fcntl, fd, cmd, arg);
++#endif
++}
++
++static __attribute__((unused))
++int fcntl(int fd, int cmd, ...)
++{
++	unsigned long arg;
++	va_list args;
++
++	va_start(args, cmd);
++	arg = va_arg(args, unsigned long);
++	va_end(args);
++
++	return __sysret(_sys_fcntl(fd, cmd, arg));
++}
++
+ #endif /* _NOLIBC_FCNTL_H */
+diff --git a/tools/include/nolibc/types.h b/tools/include/nolibc/types.h
+index 4373bd8a5b5f..fba1e6d704e2 100644
+--- a/tools/include/nolibc/types.h
++++ b/tools/include/nolibc/types.h
+@@ -32,6 +32,21 @@ struct timeval {
+ #include <linux/time.h>
+ #undef timeval
+ 
++struct flock {
++	short l_type;
++	short l_whence;
++	__kernel_loff_t l_start;
++	__kernel_loff_t l_len;
++	__kernel_pid_t l_pid;
++#if defined(__sparc__)
++	short __pad;
++#endif
++};
++
++#define flock __nolibc_kernel_flock
++#include <linux/fcntl.h>
++#undef flock
++
+ /* Only the generic macros and types may be defined here. The arch-specific
+  * ones such as the O_RDONLY and related macros used by fcntl() and open()
+  * must not be defined here.
+diff --git a/tools/testing/selftests/nolibc/nolibc-test.c b/tools/testing/selftests/nolibc/nolibc-test.c
+index fce755ffed14..84c957c74371 100644
+--- a/tools/testing/selftests/nolibc/nolibc-test.c
++++ b/tools/testing/selftests/nolibc/nolibc-test.c
+@@ -907,6 +907,86 @@ int test_dirfd(void)
+ 	return ret;
+ }
+ 
++int test_fcntl(void)
++{
++	int fd, ret, status;
++	struct flock flock;
++	ssize_t written;
++	pid_t pid;
++
++	fd = memfd_create(__func__, 0);
++	if (fd == -1)
++		return __LINE__;
++
++	written = write(fd, "0123456789", 10);
++	if (written != 10) {
++		ret = __LINE__;
++		goto out;
++	}
++
++	memset(&flock, 0, sizeof(flock));
++	flock.l_type = F_WRLCK;
++	/* Lock bytes 3456 */
++	flock.l_whence = SEEK_END;
++	flock.l_start = -3;
++	flock.l_len = -4;
++
++	ret = fcntl(fd, F_SETLK, &flock);
++	if (ret) {
++		ret = __LINE__;
++		goto out;
++	}
++
++	pid = fork();
++
++	switch (pid) {
++	case -1:
++		ret = __LINE__;
++		goto out;
++
++	case 0:
++		close(STDOUT_FILENO);
++		close(STDERR_FILENO);
++
++		memset(&flock, 0, sizeof(flock));
++		flock.l_type = F_WRLCK;
++		flock.l_whence = SEEK_SET;
++		flock.l_start = 5;
++		flock.l_len = 1;
++
++		ret = fcntl(fd, F_GETLK, &flock);
++		if (ret)
++			exit(1);
++
++		if (flock.l_type != F_WRLCK)
++			exit(2);
++
++		if (flock.l_start != 3)
++			exit(3);
++
++		if (flock.l_len != 4)
++			exit(4);
++
++		if (flock.l_pid != getppid())
++			exit(5);
++
++		exit(0);
++	}
++
++	pid = waitpid(pid, &status, 0);
++	if (pid == -1 || !WIFEXITED(status) || WEXITSTATUS(status) != 0) {
++		ret = __LINE__;
++		goto out;
++	}
++
++	ret = 0;
++
++out:
++	close(fd);
++
++	return ret;
++}
++
+ int test_getcwd(void)
+ {
+ 	char cwd_syscall[PATH_MAX];
+@@ -1813,6 +1893,7 @@ int run_syscall(int min, int max)
+ 		CASE_TEST(getdents64_null);   EXPECT_SYSER(1, test_getdents64("/dev/null"), -1, ENOTDIR); break;
+ 		CASE_TEST(directories);       EXPECT_SYSZR(proc, test_dirent()); break;
+ 		CASE_TEST(dirfd);             EXPECT_SYSZR(has_working_64bit_syscall_arg, test_dirfd()); break;
++		CASE_TEST(fcntl);             EXPECT_SYSZR(1, test_fcntl()); break;
+ 		CASE_TEST(getrandom);         EXPECT_SYSZR(1, test_getrandom()); break;
+ 		CASE_TEST(gettimeofday_tv);   EXPECT_SYSZR(1, gettimeofday(&tv, NULL)); break;
+ 		CASE_TEST(gettimeofday_tv_tz);EXPECT_SYSZR(1, gettimeofday(&tv, &tz)); break;
+@@ -1908,6 +1989,44 @@ int test_difftime(void)
+ 	return 0;
+ }
+ 
++int test_flock_type(void)
++{
++	/* Kernel type */
++	struct flock64 fl64;
++
++	/* Nolibc type */
++	struct flock fl;
++
++	if (sizeof(fl) != sizeof(fl64))
++		return __LINE__;
++
++	if (!struct_members_identical(l_type, fl, fl64))
++		return __LINE__;
++
++	if (!struct_members_identical(l_whence, fl, fl64))
++		return __LINE__;
++
++	if (!struct_members_identical(l_start, fl, fl64))
++		return __LINE__;
++
++	if (!struct_members_identical(l_len, fl, fl64))
++		return __LINE__;
++
++	if (!struct_members_identical(l_pid, fl, fl64))
++		return __LINE__;
++
++	if (sizeof(fl.l_start) != sizeof(off_t))
++		return __LINE__;
++
++	if (sizeof(fl.l_len) != sizeof(off_t))
++		return __LINE__;
++
++	if (sizeof(fl.l_pid) != sizeof(pid_t))
++		return __LINE__;
++
++	return 0;
++}
++
+ int test_time_types(void)
+ {
+ #ifdef NOLIBC
+@@ -2137,6 +2256,7 @@ int run_stdlib(int min, int max)
+ 		CASE_TEST(abs_noop);                EXPECT_EQ(1, abs(10), 10); break;
+ 		CASE_TEST(alloca);                  EXPECT_ZR(1, test_alloca()); break;
+ 		CASE_TEST(difftime);                EXPECT_ZR(1, test_difftime()); break;
++		CASE_TEST(flock_type);              EXPECT_ZR(is_nolibc, test_flock_type()); break;
+ 		CASE_TEST(memchr_foobar6_o);        EXPECT_STREQ(1, memchr("foobar", 'o', 6), "oobar"); break;
+ 		CASE_TEST(memchr_foobar3_b);        EXPECT_STRZR(1, memchr("foobar", 'b', 3)); break;
+ 		CASE_TEST(time_types);              EXPECT_ZR(is_nolibc, test_time_types()); break;
 
-This fits into my original design where the swap cache is the top
-half, tightly coupled to the user page fault. Moving data between
-backends is at the bottom half of the swap entry.
+-- 
+2.56.1
 
-Chris
-
-> like it does this, but seems like we still need patch 3 to keep the
-> shadow alive inside zswap on writeback. I think patch 1 only moved the
-> refault out of the swap cache but kept allocating a new shadow?
->
-> I wonder if both problems can be tackled at once if we handle this
-> within the swap cache, and if the implementation would be simpler.
