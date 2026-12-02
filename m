@@ -1,78 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181741;
-	b=TV96NxQgZqDQYdWR+4NlKw6ts82B3pFDuW07adiZII3pH3tSzb6uGQNUJCyY8rfLgv82
-	 7jgsJtZoEp6XE8D8xmWO9ztr954sVFPClXOKFPQIYPcw5ju9KejUFiAt9v7iNFiL1t2Ma
-	 3zXUcV0mqdv8zcd1KwMw3b2iy32MMWpA54WBF5k7zA0PTclPGFt8u9bjlc6qwAsRD7QBT
-	 h+ttWTqFUZTIvx77+el4hZTZUmQpIq3n4nd9n7a6Idaz+HOxr6dirqfCplQKF4/LwdAJl
-	 6Th5WNKZ/FIJkPnkkRDI/v0X/W7pVykLUytzRhbP3bPm2GpkzbPr/4J5HD27aJX13fA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181741;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=DdfEBdEC3EBSBk3qK8bXKlJHSjFxgDiwedS9KM8BtFE=;
-	b=hnHeNZw2ck2qu15+zJsY7qFcnV+azxSQJUIbQlwsfU59SJ+/8cBj/R2fvJsUJpIXAlyJ
-	 P6kccqzcIqbVtcQJTTswdat9XG1jY+TZoalczTWjnmQukQIzntsdXTqI+N3TwV1i7R4Wi
-	 hkSgw4DURakPDQZoZBBay7DZl2DgQe6ZpULeJZ+CCpBqZmvO5rHtxfO+hs60NF3tzm0au
-	 rVutjI0GG1P7jK2j0KTZQRhTwmndgCF5GoKal4lEhzRnb1FMozBl/nfMbmvIaU4wm+kXF
-	 6agTj4WRHimRClQGc01irkb1bgVexBsYoayISA75xAI/456cw+NUxOknNlxVqEtzzmQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kHc1Yxbi;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.135
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796181992;
+	b=LPusrG1aLZv2+js11o6k6JUPbHK65n6brEFQ4PcPuq2k2aXs9SVvoX1SwIDUXv+Zas0z
+	 EkOelMwUY76RbnLS0lGEcLYu8Ju/BK6Q2vkfmdAh7Sa84YYLsT526cZDfedwh/xezu4nu
+	 /mjfHg911X+5Z5ZVW9CG/mzsDJ6tT/SvbXcHEP9VtWaUjlsC1VUIgSLKTE8OSiuwMEziS
+	 C5TT1lclne7T+Cy5Egc8BFGhW1K4EzUa9huY6v0a1y8R80N2uBnSm4wkg3brk7yjUw81I
+	 XMPQc88hEt4+VzPieWsqARbxtpwzmQY6MFeEUAO5eNbxqkFrHZ8YvLSVKgSVVsYeS2A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181992;
+	h=DMARC-Filter:Received:Received:X-MS-Exchange-Authentication-Results:
+	 Received-SPF:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cf8byvwiw+0Kw4olI6K8yaZMhJhYNWXOr1vQO6HRrZw=;
+	b=HUcAOjAVKFA6BHtgsT76rlsr6cIvZ/adeRHUOV6gV4+CUK7GxbDbN/IYFC1uimP3qtkI
+	 epdAUbKImRX8a6fopzSqOYjHYVlQvFdl62nWXl7NAYUVXsJnccFalXjCkGNUurjtqFB+/
+	 uwqF5h8XCDrqBoC7WHM4bIFRzp/zcpOOesJS4ZymcG7Gbk6XRTuzlp33bcuSLpNV0HPZq
+	 T0spPuoTn/gSpcGFsflO4fvIxj04uey1zO+7g5LBDta33BBKksA6JtUqaDkwwb+ihrhfa
+	 fusSKmeg/Oduh5yVjXglbGk5zGQJf5lcDfnIqoK87ROhOxltKtoeo68jJA4ijYJqRSg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=cixtech.com;
+	spf=pass smtp.mailfrom=cixtech.com;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.135
+Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023135.outbound.protection.outlook.com [52.101.127.135])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72459606A32D;
-	Wed,  2 Dec 2026 03:22:21 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=kHc1Yxbi
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 797051F00893;
-	Wed,  2 Dec 2026 03:22:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796181741;
-	bh=DdfEBdEC3EBSBk3qK8bXKlJHSjFxgDiwedS9KM8BtFE=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=kHc1YxbiZl9NSzdpegLWruIqYE/hAEZ1qSZ/DtnmEiNcJfwojWw9dREq7cIinWQ5J
-	 dnYKs1R6/KpiDc2AWOgSO4Qbtvjfh+Gn+fCZ/DVsqeNEXBPY/c0HzSc2c6rBll7WfH
-	 PoBjS413bMiTjkVevWw5qaqSDvWlSNh7anH9fMHo=
-Date: Tue, 1 Dec 2026 19:22:18 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Kairui Song <kasong@tencent.com>
-Cc: linux-mm@kvack.org, Johannes Weiner <hannes@cmpxchg.org>, Muchun Song
- <muchun.song@linux.dev>, Qi Zheng <qi.zheng@linux.dev>, Ying Huang
- <ying.huang@linux.alibaba.com>, Chris Li <chrisl@kernel.org>, Baoquan He
- <baoquan.he@linux.dev>, Nico Pache <nico.pache@linux.dev>, Usama Arif
- <usama.arif@linux.dev>, Michal Hocko <mhocko@kernel.org>, Roman Gushchin
- <roman.gushchin@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, David
- Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
- "Liam R. Howlett" <liam@infradead.org>, Barry Song <baohua@kernel.org>,
- Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie
- <yuanchu@google.com>, Wei Xu <weixugc@google.com>, Vlastimil Babka
- <vbabka@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Nhat Pham
- <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, Zi Yan
- <ziy@nvidia.com>, Gregory Price <gourry@gourry.net>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Baolin Wang
- <baolin.wang@linux.alibaba.com>, Ryan Roberts <ryan.roberts@arm.com>, Dev
- Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>, Hugh Dickins
- <hughd@google.com>, SJ Park <sj@kernel.org>, David Rientjes
- <rientjes@google.com>, Yu Zhao <yuzhao@google.com>, Vernon Yang
- <vernon2gm@gmail.com>, Zicheng Wang <wangzicheng@honor.com>, Tal Zussman
- <tz2294@columbia.edu>, Kairui Song <ryncsn@gmail.com>, Xiang Liu
- <liuxiang.277@bytedance.com>, Ehab Ababneh <ehab.ababneh@intel.com>, Zhao
- Zhenzhuo <zhaozhengzhuo@uniontech.com>, Lian Wang <lianux.mm@gmail.com>,
- Joanne Koong <joannelkoong@gmail.com>, Kunwu Chan <kunwu.chan@gmail.com>,
- Hui Zhu <hui.zhu@linux.dev>, Maxim Muzafarov <maxmuzaf@gmail.com>, Tianyi
- Chen <hi@tychen.cc>, linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
- damon@lists.linux.dev, linux-doc@vger.kernel.org, Ridong Chen
- <ridong.chen@linux.dev>
-Subject: Re: [PATCH v7 00/19] mm/mglru: frequency guided promotion
- (MGLRU-FG) and flag cleanup
-Message-Id: <20261201192218.3cbb143406a2744a33e555ec@linux-foundation.org>
-In-Reply-To: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
-References: <20261202-mglru-fg-v7-0-5965a96d86d0@tencent.com>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59E7C606A33D;
+	Wed,  2 Dec 2026 03:26:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59E7C606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=cixtech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cixtech.com
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=vXgjsHkbyoQxIQJmfVWO3Fn4HzazoSx2JNX34yRpyE0w5R8KRujk3Vwj9ZADaeTTg5cInHMaFPT7B/SFoze9P/IVf03DokVR1Kz4zVmNPDuC4JrXxD+QOJud1c6aTSfW2Fm6MFL/64Gbv0yhTPgDMRA83VWU/NDfugOi4GBPu9ThuURo51ak83n0zjy0UcQPwKwz6VVsowAYUtBYideem1nm4blHViLx0c7xLuAcbo1Q8iqzjOt1W8LsC87PZRkNZTl1U8XEYnAawFDqPxMvwpK9Oia0/vlSRw1W1T0Sh9uNBxPk5xQ1Io3UhrC6qUygcU4zKqa3LQwWU0gqPtyL5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cf8byvwiw+0Kw4olI6K8yaZMhJhYNWXOr1vQO6HRrZw=;
+ b=ACjlYc4u1Lan8LIyjNjfe8w6r4ALzGPMnCqHFDl/C9QA8jDib3hGq7cmXGI/gDbW5xU3iQXDeCllNai4nzHDYaC+TMrnA7Ih/Y8tTD54z/LzQxikplgbNpgZUzVFEHXdM/fZmcbYS6aLQPDwIH4p+MJfC990qemG5tbZhuDIbkI8tT2XoOm2NtURVHwb2pbO82yx5PZA+ONdhQdYTuAipLBj++nB6rswwR5W7kZCIK2rMoJMrWW0PZ+SFDI0NqmYbpsTKhyOJrZ/pt3VI2IEQfn70M2zXTVr1foXkDOdfxu4SVhVrlZ1StyYATOo4fcwd6YkPv9fEVMqGOpEfJq4mA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 222.71.101.198) smtp.rcpttodomain=arm.com smtp.mailfrom=cixtech.com;
+ dmarc=bestguesspass action=none header.from=cixtech.com; dkim=none (message
+ not signed); arc=none (0)
+Received: from SG2P153CA0039.APCP153.PROD.OUTLOOK.COM (2603:1096:4:c6::8) by
+ SEYPR06MB5350.apcprd06.prod.outlook.com (2603:1096:101:6a::7) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.4; Wed, 2 Dec 2026 03:26:17 +0000
+Received: from SG1PEPF000082E8.apcprd02.prod.outlook.com
+ (2603:1096:4:c6:cafe::4d) by SG2P153CA0039.outlook.office365.com
+ (2603:1096:4:c6::8) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
+ Dec 2026 03:26:17 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 222.71.101.198) smtp.mailfrom=cixtech.com; dkim=none (message not signed)
+ header.d=none;dmarc=bestguesspass action=none header.from=cixtech.com;
+Received-SPF: Pass (protection.outlook.com: domain of cixtech.com designates
+ 222.71.101.198 as permitted sender) receiver=protection.outlook.com;
+ client-ip=222.71.101.198; helo=smtprelay.cixcomputing.com; pr=C
+Received: from smtprelay.cixcomputing.com (222.71.101.198) by
+ SG1PEPF000082E8.mail.protection.outlook.com (10.167.240.9) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 03:26:17 +0000
+Received: from cix (unknown [172.16.64.42])
+	by smtprelay.cixcomputing.com (Postfix) with ESMTPSA id 276D7427EFDB;
+	Wed,  2 Dec 2026 11:26:16 +0800 (CST)
+Date: Wed, 2 Dec 2026 11:26:15 +0800
+From: Cunyuan Liu <cunyuan.liu@cixtech.com>
+To: boris.brezillon@collabora.com, steven.price@arm.com,
+	liviu.dudau@arm.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, gary.yang@cixtech.com, fugang.duan@cixtech.com,
+	daniel.almeida@collabora.com, aliceryhl@google.com,
+	p.zabel@pengutronix.de, daniel@fooishbar.org
+Cc: dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+	robin.wang@cixtech.com
+Subject: Re: [PATCH v3 0/7] Add initial GPU support for CIX Sky1
+Message-ID: <aw-P12DU0yDI_M5X@cix>
+References: <20261119123850.2994625-1-cunyuan.liu@cixtech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,102 +99,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261119123850.2994625-1-cunyuan.liu@cixtech.com>
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SG1PEPF000082E8:EE_|SEYPR06MB5350:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0df24c47-2ddf-4f52-68a6-08df502406be
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|7416014|376014|1800799024|36860700016|22082099003|18002099003|921020|56012099006|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	giCwD8C8HGYTL/eRgigx1v2wLypOuRwU8xeSUYWX+bZjNnSMqy/ozsIbDm5Azp+OwG0tvStO6R3NWLtiVmZjsupyY52zqXlfphyKTunkEJvmwUZVNhR2po3diDvAT1nZMOleRBRB1zem4pPFQEjOnTjbrDLF2COcVTl0jNSmWQsDTX6CzXagQhtA9GLjcsh/6l0+LZQv1i3QrQegmgz5zeSaiclxHEYvhQXAfr/n14f8X+8OjMtGWkP6zoRcFEiYzG+Yab7HpqLpSEDFpa7WYhLHp/8nXVKkSGj8FFedeGePCWuM6gSZw0dPjpKipNjNn7NNTUTLL5hmerlnmdKCDGSAp8t+XiOuJcce+Kbt5cmjje+ARBOsQav1fCzDjcYotRvygEzAl2jcXGkM9pwTu5HRmy62GN5zp15Mz+cnwNr4kukJV7q3uEjmuLu3QGD+smEVC7bewC661ottVxf3c8Yav9SkmQqj6b6MUN8RWAZf7pgow2gVI4x0j24Ip2mIveV279lU3awBI4h/nhG0B4vRunyl89oaDHd6xzM6b4jxj4SK+8v40grcgEbBqCDSlwLunNeEfkCrESLeQORRj9lSL04y08JJZs6CeaoBGz3ZXW4olArQuN/9774ndKVwGpQ2X9qPl9fNnqCzDruuWPStPK/EOAudBlXhVAfbS9eEy9GCjE9lnerY06XXJv54jq4or8/CFaYz2amGRDNHlA==
+X-Forefront-Antispam-Report:
+	CIP:222.71.101.198;CTRY:CN;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:smtprelay.cixcomputing.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(7416014)(376014)(1800799024)(36860700016)(22082099003)(18002099003)(921020)(56012099006)(10067099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	b00h/7lk0VhVhEolW4Sy5rRI7NmPba2xGaMfgGWrEO41N3qB+O/W5QmEkAUrKBsiBBc2EdWydY9dsTKTlnLonyYr3GbWtDcXTXFE0ExA6e7wsbBPBScV7WOlvoH1usI9vpqq2Gxjhk3EKmgYZ43/49vjPzW+uDJBhP4PyQJ+8NAHTG1DdPB7NYswQ6/mVsDfElEcKa6nn1ltUtkhmtcJ4Etl2MCHSODshEWrVpFsk2ugIzTzF3THWXSltFUFWJc4wSv/NGEToVAIxTTAMCroOj4A3P0PBJ+MIpTZlFpyee5iAb1t3KblnCFHUnp3Etx0RU03lxXUKNfHzJICS1ffUsT4CLJzHBnq/XZOii1bsxHedsUN0KsIvnxt9PTTzHzFivQPUFwpZALgseoutm3QmgKUB5xld5C0LLdSLvrycI9RrTcbbeDwPFIg2r5nZawH
+X-OriginatorOrg: cixtech.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 03:26:17.0249
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0df24c47-2ddf-4f52-68a6-08df502406be
+X-MS-Exchange-CrossTenant-Id: 0409f77a-e53d-4d23-943e-ccade7cb4811
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=0409f77a-e53d-4d23-943e-ccade7cb4811;Ip=[222.71.101.198];Helo=[smtprelay.cixcomputing.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	SG1PEPF000082E8.apcprd02.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEYPR06MB5350
 
-On Wed, 02 Dec 2026 04:18:40 +0800 Kairui Song <kasong@tencent.com> wrote:
+Hi Liviu, Boris, Steven
 
-> This series implements MGLRU-FG following the idea proposed at LSF/MM/BPF
-> this year [1], based on current mm-new. Depending on the workload, it
-> improves the performance or reduces IO by roughly 10% to over 50%,
-> fixes multiple long-standing issues with MGLRU metrics, and drops one
-> page flag.
-> 
+Gentle ping on the driver patches in this v3 series.
 
-I gave this a 2-hour workout on 64 vCPU QEMU.  Everything checks out. 
-It might have found one thing:
+Also, I noticed Karunika's Mali v15 series [1] adds a generic
+devfreq_disabled flag in panthor_soc_data (patch 7/9) and caches parsed
+GPU_ID fields in ptdev->gpu_id (patch 4/9). Should I drop patch 2/7 in
+v4 and rebase Sky1 on top of Karunika's devfreq_disabled and GPU_ID
+changes once that series lands?
 
-: The test gives a 128 MiB cgroup a 4 MiB file that it reads repeatedly
-: and a 512 MiB file whose reads force reclaim.  The 4 MiB file is the
-: hotset: 1,024 pages we expect to survive the cold-file scans.
-: 
-: With three hot-file reads per scan, the kernel before the series (A)
-: kept all 1,024 pages after warmup.  The 19-patch kernel (B) sometimes
-: evicted every one: in 6 of 10 cycles in one run and 3 of 10 in another.
-: Reading the hot file then took about 2.4-3.2 ms on B versus about 1.3
-: ms on A.  B also scanned more pages.
-: 
-: The result depends on access rate: with one hot-file read per scan, B
-: kept the pages and A mostly lost them.  So the series helped one
-: workload but regressed this more frequently read one.  The trace points
-: to hot pages being selected for eviction, but the run did not establish
-: a safe correction or isolate which of the 19 patches causes it.
+[1] https://lore.kernel.org/all/20261124161952.1053586-1-karunika.choo@arm.com/
 
 
-And it proposed a little GUP speedup:
-
-From: Andrew Morton <akpm@linux-foundation.org>
-Subject: mm/mglru: skip refs decoding for already referenced GUP folios
-Date: Tue, 01 Dec 2026 17:59:24 -0800
-
-GUP-fast calls folio_inc_lru_refs_fast() for every folio it pins. After
-its first reference, a folio with PG_referenced set still incurs the
-generation decode, refs decode and static-key test on every pin. The
-v7 GUP helper is measurably slower than the preceding queue endpoint
-in this repeated-pin workload.
-
-Test PG_referenced first. If set, both the MGLRU refs count and the
-classical LRU referenced state are already nonzero, so the helper has
-nothing to change. Otherwise, check the remaining MGLRU refs bits and
-atomically set PG_referenced only when needed. Reevaluate all tests
-after a failed cmpxchg. This retains the original behavior for MGLRU
-on, off and during switching, including a folio still on a generation
-list after the static key turns off.
-
-In fresh 7.4.0-rc4 guests with the 19 v7 patches, GUP_FAST_BENCHMARK
-pinned 16 MiB of 4 KiB pages in 64-page batches for 8192 calls per
-thread. Across two interleaved baseline/fix pairs, the single-thread
-median kernel get time fell from 52.9/53.8 to 49.3/50.1 us per call.
-The 64-CPU medians fell from 88.3/85.7 to 79.8/85.8 us, with wider
-run-to-run variation. GUP selftests passed 60/60 with MGLRU enabled
-and 60/60 with it disabled; MADV selftests passed 24/24 with MGLRU
-disabled. No kernel warnings were observed.
-
-Link: https://patch.msgid.link/20261202-mglru-fg-v7-10-5965a96d86d0@tencent.com
-Cc: Kairui Song <kasong@tencent.com>
-Cc: linux-mm@kvack.org
-
- include/linux/mm_inline.h | 15 +++++----------
- 1 file changed, 5 insertions(+), 10 deletions(-)
-
---- a/include/linux/mm_inline.h
-+++ b/include/linux/mm_inline.h
-@@ -538,21 +538,16 @@
- static __always_inline void folio_inc_lru_refs_fast(struct folio *folio)
- {
- 	unsigned long new_flags, old_flags = READ_ONCE(*folio_flags(folio, 0));
--	unsigned int refs;
--	bool has_gen;
- 
- 	BUILD_BUG_ON(LRU_REFS_REFERENCED >= LRU_REFS_ACTIVATED);
- 	do {
--		has_gen = lru_get_gen_flags(old_flags) >= 0;
--		refs = lru_get_refs_flags(old_flags);
--		if (has_gen || lru_gen_enabled()) {
--			if (refs)
--				break;
--		} else if (refs & LRU_REFS_REFERENCED) {
-+		if (old_flags & BIT(PG_referenced))
- 			break;
-+		if (lru_get_gen_flags(old_flags) >= 0 || lru_gen_enabled()) {
-+			if (old_flags & LRU_REFS_FLAGS)
-+				break;
- 		}
--		new_flags = old_flags;
--		lru_set_refs_flags(&new_flags, refs | LRU_REFS_REFERENCED);
-+		new_flags = old_flags | BIT(PG_referenced);
- 	} while (!try_cmpxchg(folio_flags(folio, 0), &old_flags, new_flags));
- }
- 
-
+Best regards,
+Cunyuan
