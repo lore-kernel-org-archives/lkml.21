@@ -1,81 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220780;
-	b=ClVZlk/sEa6Wk3Gxm52Vb8xmAYbxSfQ485M3/LDK8R5CAJ99h9wt96Kjvv/LBtNHfStq
-	 Qh9blWYSrPQq3CWEryIlSQda6/+sSNu+ggaxXsqXOJtLjJH6TbvpgU8rK38fEYAHsUo/Q
-	 ZPcLjlwWkOD3DG+HRULIqDlnKcgG3O1Ruykzh1mLNflG0KW/n+mdXISoGw8p+uqVLjkI0
-	 RX7QhWQjYMv/oeYcXgkOVb+DNGOaG/v3KLtbPna5AggVDHwGVFviDYogc3fJqKfQYrUQr
-	 mGRTWAZAo/SQtVAsjbcPyCoVaen1fHG1we1ToYBFRvpBN9A9gF5bHVIbLhRWvXtTyLQ==
+	t=1796220781;
+	b=p9l8IeBDnK6G2eylQMhqFm/LzGl4NvfCDwH41GwKLsov9sFHx+CqidbMThMi4SHiziSR
+	 jbCVioF/xXq3NFsF5G9qasZNb/UekDVvVhVz8v13QQnZCq+FQknw57E1PvSQw+Ow6/OU6
+	 UnsfEDFucR0ve3A554Ow9BR5a6+M3XZ4g/Uu9kt7CD8evj0z4YY1x0lvygvUE9Wt1lLji
+	 Qll2X7rVoEtgx/thAFN95OyEoF1wX8u+cT+gwgIR5HKEtBjD0LbD1DLqaSAt2A+4ND4wO
+	 tcjIrkR8wt2Ab2+xmnMdto0szYn837GhRUSkYEP40JDRUCN8q0WkeWGAtpswaiqpQcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220780;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=5DTe/jHdNWQdJf8dsCX4naLhT0+TB+2PDujEeKYiDqM=;
-	b=ORS/VVBBRvlcenrqEAN5+5/3JosRzXneHXuyHW1MNkxIl2iZ2hCq8kajVK8/rfmiqhwk
-	 CuvxIb6dOS0e2bovAQJY09lcCJhBwjkv6k+8rc+sJVZtQXU8IvJ175bxUbR1NW6kThIjL
-	 /ZS+696FWvh/dXCpEudZOXqO0paoKI2jBMPL9I4dFi8NAUJVYWqHWJfM8kpfBjs6IK/UP
-	 3VAiNvBviwUsgQ3zO0RHXH0cczAp8Ok1EzEIHztkgcR6ozAKZZLrul7qQNHt8/vxGCJpW
-	 /yuVLOtN/by3pcS0jdEfnvaKDXs4T0+9F9aolj3zsAF1MNcuivDrfzMjfVaMA9ai77A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220781;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer:X-TM-AS-GCONF:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=QGXLSRhpumibq41x2RRxRFbfvjyOhsfYz4s8B6xCeIs=;
+	b=DXT7qx6bvNvqcbJsbbL6nwuc8cucAZxyA3qgsY68U+MjGayQu+JlaVTmxDNL5IzwtXvX
+	 G7N9nn09t+cDZN4gbVs9xZybGnUh/ymAU/LyA/F4Pa4APrmHAnDBcbFMRHDttNlS0PzYj
+	 J7pUCHuCPaYqMdHuo66uj7LzDFbQ73Y5nf4M26GR1fsBDpqz4kJfa+xl2OaksgRH9Ldoi
+	 zL30HYWVavRuQfJOs2SCVOscGxf9PHL4RncSsT47Ka3xV50OQREj4gizr4KEr3EOOY5WQ
+	 YbxnFe3TL/XOXXNjF3S7ywzHwjt6mQD+uCNnqdNI6g2OQ4e9xNEmJZhd8u3hqcvTUhQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QRCUm3ZS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="m/RLldE0";
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hG+PRG+D;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE36C606A680
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:12:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE36C606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A58B4606A6A3;
+	Wed,  2 Dec 2026 14:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A58B4606A6A3
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=QRCUm3ZS;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=m/RLldE0
-Date: Wed, 2 Dec 2026 15:12:55 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1796220777;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5DTe/jHdNWQdJf8dsCX4naLhT0+TB+2PDujEeKYiDqM=;
-	b=QRCUm3ZSv+wxJvDpV5XFIBV0B62WhOFr1dZqMp/QzcvzRZeTwJCbyAb9T+YwPwZjXQS3t3
-	756cQt8yf0D7Is+4wbWwqHEMwoIW7Dr0HBDDAzuaQRswo6QOkda8l1AhxZR6DOL7IkkhA+
-	XfnjY1zMpXrh6Xl1OGgkmlcf0DY7+QAQey7Usytfa5GB7tB79FBl3j1ZUaXeMadrSUe642
-	N8Y6KFUrDs9k1q12gm792Qjw5z7PfIKaG9b+I/cqiB4qZrmseqNXxAnreYxQgO+khbz47/
-	06zhGo8p/8ZNKk/v4tMDK8huuWZ7lwoX3Lfad8zomQt4t2O4czVVTewPc2SbSQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1796220777;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5DTe/jHdNWQdJf8dsCX4naLhT0+TB+2PDujEeKYiDqM=;
-	b=m/RLldE0QDfFIDZKUS9tTWf9P0egu3hMLswTsoRs/laOuv60HnyNdoSietycQQUJHYHJdn
-	9n04zixbjbpl/+CA==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: linux-kernel@vger.kernel.org,
-	syzbot <syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: Re: [PATCH v3] sched: Reset cpumask if __migrate_task() failed for
- migration_cpu_stop()
-Message-ID: <20261202141255.mZhPlX_h@linutronix.de>
-References: <20261120171658.Cf9qIU-Y@linutronix.de>
- <20261125172018.GD2668564@noisy.programming.kicks-ass.net>
- <20261125193735.qrxCdHTx@linutronix.de>
- <20261126104049.GC49833@noisy.programming.kicks-ass.net>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=hG+PRG+D
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2AM38t381255;
+	Wed, 2 Dec 2026 14:12:09 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=QGXLSR
+	hpumibq41x2RRxRFbfvjyOhsfYz4s8B6xCeIs=; b=hG+PRG+DvF/6GPsaCOKbVy
+	xFAMMbbKs8sQTYm0U8VrJw5/AFEctTjH704IKaArVLFlP64/RHCUVqUf9VGaqxdC
+	WCrJj+tbQSYHzfAjq81THY/i2oUHammHLZ8eJY/IkMZMc2IYEn2nFfAwfC8JaZ33
+	jwUpFejO0NWalUnKvoF+V8VWxlx9gqC9+OCJeMYV0smG9gU5ifawjKwUG3yXomVo
+	G+5Wg10VexzCa5q7nyBP75rVucezRhSikTK7xj7+DuFS4wV7drpqmlXV8FaLYR3F
+	a8GxdW4uywRiuDcOijTG0XNzUBDXzfCvXyaXL7X/DNZ0fFYAJIJVyl1yRdvhQlbQ
+	==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pf4276d-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 14:12:09 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2BWaej3858260;
+	Wed, 2 Dec 2026 14:12:08 GMT
+Received: from smtprelay05.fra02v.mail.ibm.com ([9.218.2.225])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4ja2uv3rwh-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 02 Dec 2026 14:12:08 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (smtpav03.fra02v.mail.ibm.com [10.20.54.102])
+	by smtprelay05.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B2EC4tQ42860852
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 2 Dec 2026 14:12:04 GMT
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id E897D20040;
+	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+Received: from smtpav03.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 93AC32004B;
+	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+Received: from a46lp73.lnxne.boe (unknown [9.87.84.240])
+	by smtpav03.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Wed,  2 Dec 2026 14:12:03 +0000 (GMT)
+From: Steffen Eiden <seiden@linux.ibm.com>
+Date: Wed, 02 Dec 2026 15:11:41 +0100
+Subject: [PATCH 03/12] KVM: arm64: Share timer and smccc code with s390
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,102 +86,294 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-In-Reply-To: <20261126104049.GC49833@noisy.programming.kicks-ass.net>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-smccc-v1-3-48340e2737b6@linux.ibm.com>
+References: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+In-Reply-To: <20261202-smccc-v1-0-48340e2737b6@linux.ibm.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>,
+        Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org, Steffen Eiden <seiden@linux.ibm.com>
+X-Mailer: b4 0.14.3
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX3ySi9+fU70qj
+ Ayk1QY5zfEstbcO9CAkNVbGoGbEZd1iUvwhv48OYYRSpFs3mvXoT+xW0mqkH5kptVp2P9Bf6I5E
+ gVCs3zkhjy6F5BkGbYuJv0rS2CMd8IY=
+X-Proofpoint-ORIG-GUID: bPefGgzaaKEz2AJy46iRTEWZU577X0xk
+X-Proofpoint-GUID: bPefGgzaaKEz2AJy46iRTEWZU577X0xk
+X-Authority-Analysis: v=2.4 cv=R6eWitRX c=1 sm=1 tr=0 ts=6b102739 cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=iQ6ETzBq9ecOQQE5vZCe:22 a=VnNF1IyMAAAA:8
+ a=ok6EuN7hVjgshGn-kAMA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA1NiBTYWx0ZWRfX8WS5NPtCkVDC
+ qC2MCI6DvLkcaKqQlT2Xaxs2Pm6oRbirOzxGuMYe6cVjs1w33YiWBzUQUUrswhjASibOgJ7Tny1
+ 5JyeKQOFSqr7EfXOvSjb1inf3nEyBNCeb+NkoRWhYuz8XTe2n5obJGVxxwdIgsIHm+ymVzx/QVf
+ ZUFuhIy3/tuJxZyE0CsYtUNAbFtLJGOKupmfJUab10u2SsT+Ef3ZvdrrKWOUc7Jo8eB9tEca5Vi
+ FYrUkdfCoiI2jHvWPlzu9Lh/VPm0Sc1o+9SPQLDn9EIu0sh1aW2WUw9HIgN8EQLZJuuER8ei5Zd
+ dPku0URug3bRd6ivdtUhpGynK+mQ3K9Ahkv0WtpT/ehzUysq2cm1ksos7OC+XdHu969K3Detozb
+ vYvUS82v4qkildKxY4WM65/1LGYmsyM91v3dghcrzXrESdLzMKXdWiDVHQJSTGffrkPmhoa62mW
+ YbG2QQwGlK8omBnl4ew==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ phishscore=0 suspectscore=0 malwarescore=0 clxscore=1015 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020056
 
-On 2026-11-26 11:40:49 [+0100], Peter Zijlstra wrote:
-> > > So the problem begins here, by selecting a CPU that isn't guarded to
-> > > remain online until after the operation completes.
-> >=20
-> > Right, we don't enforce this so everyone without a CPU-HP lock held has
-> > a problem here. From irq_thread_check_affinity() perspective, it is fine
-> > because once the CPU goes down, there will be another update aligning
-> > the thread with the CPU that has been picked to serve the interrupt.
->=20
-> Right, that is true in this case. But will that always be true for
-> people that 'forget' hotplug.
+Share the whole smccc related files. s390 will use the whole unmodified
+infrastructure. Share useful timer related functions. As timers work
+differntly on s390 only a subset can be reused. Share functions for
+managing SMP guests.
 
-We could have one interface for tglx and one for everyone else with a
-warning with the HP lock is missing. I added a warning there and the
-first one was kthread_affine_node() with a warning why it is okay if we
-miss the CPU=E2=80=A6
+Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
+---
+ arch/arm64/kvm/arch_timer.c |  8 ++++++++
+ arch/arm64/kvm/arm.c        | 15 +++++++++++++++
+ arch/arm64/kvm/hypercalls.c |  4 ++++
+ arch/arm64/kvm/psci.c       |  3 +++
+ arch/arm64/kvm/pvtime.c     |  2 ++
+ arch/arm64/kvm/trng.c       |  2 ++
+ 6 files changed, 34 insertions(+)
 
-=E2=80=A6
-> Right -- so the printk is gated with p->mm, which kthreads will mostly
-> fail. So even if the timing was different and we'd have hit
-> select_fallback_rq() we'd not have seen a printk().
->=20
-> However, the 'fixup' is different, select_fallback_rq() will set the
-> widest possible mask, while this will set only the one CPU.
+diff --git a/arch/arm64/kvm/arch_timer.c b/arch/arm64/kvm/arch_timer.c
+index 2de8ce48a7a0..626cfa71133a 100644
+--- a/arch/arm64/kvm/arch_timer.c
++++ b/arch/arm64/kvm/arch_timer.c
+@@ -248,6 +248,8 @@ static bool vcpu_has_wfit_active(struct kvm_vcpu *vcpu)
+ 		vcpu_get_flag(vcpu, IN_WFIT));
+ }
+ 
++#if ARM64_S390_COMMON == 1
++
+ static int nr_timers(struct kvm_vcpu *vcpu)
+ {
+ 	if (!vcpu_has_nv(vcpu))
+@@ -314,6 +316,8 @@ static u64 kvm_timer_earliest_exp(struct kvm_vcpu *vcpu)
+ 	return min_delta;
+ }
+ 
++#endif /* ARM64_S390_COMMON == 1 */
++
+ static enum hrtimer_restart kvm_bg_timer_expire(struct hrtimer *hrt)
+ {
+ 	struct arch_timer_cpu *timer;
+@@ -406,6 +410,8 @@ static bool kvm_timer_pending(struct arch_timer_context *timer_ctx)
+ 	return cval <= now;
+ }
+ 
++#if ARM64_S390_COMMON == 1
++
+ int kvm_cpu_has_pending_timer(struct kvm_vcpu *vcpu)
+ {
+ 	return vcpu_has_wfit_active(vcpu) && wfit_delay_ns(vcpu) == 0;
+@@ -451,6 +457,8 @@ void kvm_timer_vcpu_terminate(struct kvm_vcpu *vcpu)
+ 	soft_timer_cancel(&timer->bg_timer);
+ }
+ 
++#endif /* ARM64_S390_COMMON == 1 */
++
+ static void kvm_timer_update_status(struct arch_timer_context *ctx, bool level)
+ {
+ 	/*
+diff --git a/arch/arm64/kvm/arm.c b/arch/arm64/kvm/arm.c
+index 0d4d4849564c..4b52dfdcec48 100644
+--- a/arch/arm64/kvm/arm.c
++++ b/arch/arm64/kvm/arm.c
+@@ -318,6 +318,7 @@ void kvm_arch_create_vm_debugfs(struct kvm *kvm)
+ 	kvm_s2_ptdump_create_debugfs(kvm);
+ }
+ 
++#if ARM64_S390_COMMON == 1
+ static void kvm_destroy_mpidr_data(struct kvm *kvm)
+ {
+ 	struct kvm_mpidr_data *data;
+@@ -334,6 +335,7 @@ static void kvm_destroy_mpidr_data(struct kvm *kvm)
+ 
+ 	mutex_unlock(&kvm->arch.config_lock);
+ }
++#endif /* ARM64_S390_COMMON == 1 */
+ 
+ /**
+  * kvm_arch_destroy_vm - destroy the VM data structure
+@@ -865,6 +867,7 @@ void kvm_arch_vcpu_put(struct kvm_vcpu *vcpu)
+ 	vcpu->cpu = -1;
+ }
+ 
++#if ARM64_S390_COMMON == 1
+ static void __kvm_arm_vcpu_power_off(struct kvm_vcpu *vcpu, u32 mp_state)
+ {
+ 	WRITE_ONCE(vcpu->arch.mp_state.mp_state, mp_state);
+@@ -912,6 +915,8 @@ bool kvm_pkvm_vcpu_is_powered_off(struct kvm_vcpu *vcpu)
+ 	return READ_ONCE(vcpu->arch.mp_state.mp_state) == KVM_MP_STATE_UNINITIALIZED;
+ }
+ 
++#endif /* ARM64_S390_COMMON == 1 */
++
+ int kvm_arch_vcpu_ioctl_get_mpstate(struct kvm_vcpu *vcpu,
+ 				    struct kvm_mp_state *mp_state)
+ {
+@@ -981,6 +986,7 @@ bool kvm_arch_vcpu_in_kernel(struct kvm_vcpu *vcpu)
+ 	return vcpu_mode_priv(vcpu);
+ }
+ 
++#if ARM64_S390_COMMON == 1
+ #ifdef CONFIG_GUEST_PERF_EVENTS
+ unsigned long kvm_arch_vcpu_get_ip(struct kvm_vcpu *vcpu)
+ {
+@@ -1040,6 +1046,8 @@ static void kvm_init_mpidr_data(struct kvm *kvm)
+ 	mutex_unlock(&kvm->arch.config_lock);
+ }
+ 
++#endif /* ARM64_S390_COMMON == 1 */
++
+ /*
+  * Handle both the initialisation that is being done when the vcpu is
+  * run for the first time, as well as the updates that must be
+@@ -1164,6 +1172,7 @@ void kvm_arm_resume_guest(struct kvm *kvm)
+ 		kvm_resume_vcpu(vcpu);
+ }
+ 
++#if ARM64_S390_COMMON == 1
+ static void kvm_vcpu_sleep(struct kvm_vcpu *vcpu)
+ {
+ 	struct rcuwait *wait = kvm_arch_vcpu_get_wait(vcpu);
+@@ -1249,6 +1258,7 @@ static int kvm_vcpu_suspend(struct kvm_vcpu *vcpu)
+ 	 */
+ 	return 1;
+ }
++#endif /* ARM64_S390_COMMON == 1 */
+ 
+ /**
+  * check_vcpu_requests - check and handle pending vCPU requests
+@@ -1607,6 +1617,7 @@ int kvm_arch_vcpu_ioctl_run(struct kvm_vcpu *vcpu)
+ 	return ret;
+ }
+ 
++#if ARM64_S390_COMMON == 1
+ static int vcpu_interrupt_line(struct kvm_vcpu *vcpu, int number, bool level)
+ {
+ 	int bit_index;
+@@ -1641,6 +1652,8 @@ static int vcpu_interrupt_line(struct kvm_vcpu *vcpu, int number, bool level)
+ 	return 0;
+ }
+ 
++#endif /* ARM64_S390_COMMON == 1 */
++
+ int kvm_vm_ioctl_irq_line(struct kvm *kvm, struct kvm_irq_level *irq_level,
+ 			  bool line_status)
+ {
+@@ -3157,6 +3170,7 @@ static int __init init_hyp_mode(void)
+ 	return err;
+ }
+ 
++#if ARM64_S390_COMMON == 1
+ struct kvm_vcpu *kvm_mpidr_to_vcpu(struct kvm *kvm, unsigned long mpidr)
+ {
+ 	struct kvm_vcpu *vcpu = NULL;
+@@ -3187,6 +3201,7 @@ struct kvm_vcpu *kvm_mpidr_to_vcpu(struct kvm *kvm, unsigned long mpidr)
+ 	}
+ 	return NULL;
+ }
++#endif /* ARM64_S390_COMMON == 1 */
+ 
+ bool kvm_arch_irqchip_in_kernel(struct kvm *kvm)
+ {
+diff --git a/arch/arm64/kvm/hypercalls.c b/arch/arm64/kvm/hypercalls.c
+index c00b0044ef11..1314e2e11ac1 100644
+--- a/arch/arm64/kvm/hypercalls.c
++++ b/arch/arm64/kvm/hypercalls.c
+@@ -67,6 +67,8 @@ static void kvm_ptp_get_time(struct kvm_vcpu *vcpu, u64 *val)
+ 	val[3] = lower_32_bits(cycles);
+ }
+ 
++#if ARM64_S390_COMMON == 1
++
+ static bool kvm_smccc_default_allowed(u32 func_id)
+ {
+ 	switch (func_id) {
+@@ -691,3 +693,5 @@ int kvm_vm_smccc_set_attr(struct kvm *kvm, struct kvm_device_attr *attr)
+ 		return -ENXIO;
+ 	}
+ }
++
++#endif /* ARM64_S390_COMMON == 1 */
+diff --git a/arch/arm64/kvm/psci.c b/arch/arm64/kvm/psci.c
+index b01f8d44033f..582dbf4d6c00 100644
+--- a/arch/arm64/kvm/psci.c
++++ b/arch/arm64/kvm/psci.c
+@@ -16,6 +16,7 @@
+ #include <kvm/arm_psci.h>
+ #include <kvm/arm_hypercalls.h>
+ 
++#if ARM64_S390_COMMON == 1
+ /*
+  * This is an implementation of the Power State Coordination Interface
+  * as described in ARM document number ARM DEN 0022A.
+@@ -484,3 +485,5 @@ int kvm_psci_call(struct kvm_vcpu *vcpu)
+ 		return 1;
+ 	}
+ }
++
++#endif /* ARM64_S390_COMMON == 1 */
+diff --git a/arch/arm64/kvm/pvtime.c b/arch/arm64/kvm/pvtime.c
+index 053fe831fa54..84e9b1937725 100644
+--- a/arch/arm64/kvm/pvtime.c
++++ b/arch/arm64/kvm/pvtime.c
+@@ -10,6 +10,7 @@
+ 
+ #include <kvm/arm_hypercalls.h>
+ 
++#if ARM64_S390_COMMON == 1
+ void kvm_update_stolen_time(struct kvm_vcpu *vcpu)
+ {
+ 	struct kvm *kvm = vcpu->kvm;
+@@ -131,3 +132,4 @@ int kvm_arm_pvtime_has_attr(struct kvm_vcpu *vcpu,
+ 	}
+ 	return -ENXIO;
+ }
++#endif /* ARM64_S390_COMMON == 1 */
+diff --git a/arch/arm64/kvm/trng.c b/arch/arm64/kvm/trng.c
+index 99bdd7103c9c..fbec1329d953 100644
+--- a/arch/arm64/kvm/trng.c
++++ b/arch/arm64/kvm/trng.c
+@@ -8,6 +8,7 @@
+ 
+ #include <kvm/arm_hypercalls.h>
+ 
++#if ARM64_S390_COMMON == 1
+ #define ARM_SMCCC_TRNG_VERSION_1_0	0x10000UL
+ 
+ /* Those values are deliberately separate from the generic SMCCC definitions. */
+@@ -83,3 +84,4 @@ int kvm_trng_call(struct kvm_vcpu *vcpu)
+ 	smccc_set_retval(vcpu, val, 0, 0, 0);
+ 	return 1;
+ }
++#endif /* ARM64_S390_COMMON == 1 */
 
-Yes, the current CPU we were on anyway.=20
+-- 
+2.56.1
 
-> Then there also are __balance_push_cpu_stop() and
-> sched_non_preferred_cpu_push_stop() that use __migrate_task(). AFAICT
-> both of those should also be able to hit this task, both of them run it
-> through select_fallback_rq().
->=20
-> Does something like so make sense? That routes them all through
-> select_fallback_rq().
-
-The box freezes. migration_cpu_stop() takes the rq and then
-select_fallback_rq() does the same:
-
-| =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
-=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
-| WARNING: possible recursive locking detected
-| 7.4.0-rc5+ #16 Not tainted
-| --------------------------------------------
-| migration/0/21 is trying to acquire lock:
-| ffff88817bc2e220 (&rq->__lock){-...}-{2:2}, at: ___task_rq_lock+0x4d/0x100
-|
-| but task is already holding lock:
-| ffff88817bc2e220 (&rq->__lock){-...}-{2:2}, at: migration_cpu_stop+0x72/0=
-x360
-|
-| other info that might help us debug this:
-|  Possible unsafe locking scenario:
-|
-|        CPU0
-|        ----
-|   lock(&rq->__lock);
-|   lock(&rq->__lock);
-|
-|  *** DEADLOCK ***
-|
-|  May be due to missing lock nesting notation
-|
-| locks held by migration/0/21: 2, on CPU#0:
-|  #0: ffff888102b55f80 (&p->pi_lock){-...}-{2:2}, at: migration_cpu_stop+0=
-x5c/0x360
-|  #1: ffff88817bc2e220 (&rq->__lock){-...}-{2:2}, at: migration_cpu_stop+0=
-x72/0x360
-|
-| stack backtrace:
-| CPU: 0 UID: 0 PID: 21 Comm: migration/0 Not tainted 7.4.0-rc5+ #16 PREEMP=
-T_{RT,(lazy)}
-| Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 2026.11+ds-1 11/=
-26/2026
-| Stopper: migration_cpu_stop+0x0/0x360 <- affine_move_task+0x459/0x620
-| Call Trace:
-| Call Trace:
-|  <TASK>
-|  dump_stack_lvl+0x5b/0x80
-|  print_deadlock_bug.cold+0xc0/0xe2
-|  __lock_acquire+0x1515/0x27e0
-|  lock_acquire+0xc2/0x2b0
-|  _raw_spin_lock_nested+0x2a/0x40
-|  ___task_rq_lock+0x4d/0x100
-|  set_cpus_allowed_force+0x45/0xd0
-|  select_fallback_rq+0x128/0x140
-|  migration_cpu_stop+0x34c/0x360
-|  cpu_stopper_thread+0x9d/0x140
-|  smpboot_thread_fn+0xf5/0x240
-|  kthread+0xe4/0x120
-|  ret_from_fork+0x2ba/0x390
-|  ret_from_fork_asm+0x11/0x20
-|  </TASK>
-
-Sebastian
