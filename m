@@ -1,75 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233755;
-	b=1TPWKlcfaqezqQeL3Akjc0w3DjyjSPuKOmtla3BGpfwyHYagWdh5BPMavtLByuYTEtYz
-	 9k6Wuryt21SfggcnoS2YucBhS1VtJ3rJvT98i6BKM9B/eh3q+m/t6TjsgIqvcT/Z4piYi
-	 WzfGU8uSIV678nHONQGHfjRBhkv6TV0tXV0zdo4aH3BH4w1ZvxGO0QbL2S30byVuA6W54
-	 dnY92Wee0Hxh3A/4lL9juS0Q6kr4UMjRaquHxG6TtHJoKPncmj5GR6Mmt8kq+/26XDsyc
-	 Lqhrw4vqmCl/PIa/lG7SYglAMOam7KtIRt8r/MVPw4+JtDkM7iWmJM9aqYUBBSlQG7A==
+	t=1796233807;
+	b=AaiKAHrDGfjRK8XZ/+d0gnF/Xg/cwZCqANlYkgciqjVjvebwwvK+PCtpjnIvb3x0xCYk
+	 9hu+J0be6cqUvOegby3KYaasHu9wrFWPLvXiT0PhT5iyGRoAiPINvoEQaSh5Mdg7zKi8q
+	 PF2KC9aZjv7N77pSTfvcHj+3jMV5VeH2gLOOcpWVDZWBpNyhTvdHicpo59e9wsc0c4deN
+	 2AVqSg2auB8ozsSBkkKDiAKNQFTCgJbfapaFxs4PsPlj7N3qsbzwO4JK2+4FMnsuDfpk5
+	 dXRNvb9TSLR+HRoMTwjbtd+8W2Zq15SC0s09wTHDB1ONN74FSoBmfFhJjGTyz4sC12Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233755;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=qxRYVwuWYYJ2iEBW1c+U+gS1S4dXPRyDcYbrTpAFpjY=;
-	b=KPw2vVpWA9mG7FJ8cojTNUXURqBR/dHd5prqvSqktc5+Zj5+4OIQtjQZbx+aawQYuwD0
-	 0KeoXtPZvVQkPO6cytTB6SwPTZltwUGPAlwgRYAzA0oa7NLceA73OacynCsGJdGn7Qemn
-	 2dolawnokuPc+Ktl1FTy+nP+/JyZln1ozPZsf5IKJz20+GooEzFl1v4/E5Cu/jCP8VGwU
-	 f6Cr7H15uroaEB2u95rIIJF+YO+bpTQuj+BkrDuw2ehUrcrZCFRRHoSIKVk0fbhdNJ31e
-	 1cv7wiA/fJfbIprxvsWsKxPaUnzKTVDKUivqs0U/EhIWm5rlDxieiRHy8vAZvg0ANTw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233807;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=pXMEptBKrfC+vfLwXocXt734WQ/51jDjWfNRalC7pQU=;
+	b=hzGR1OSMGPf3rhp7l97dlu0wFyYrztIwLl95G6zuhAG3YKkjr3qQMtEYPaxi246VXgWP
+	 HUHKWmT27WdXEL+LdDnl9fOB9mSvmw7ZMR6F2qpXBnBQwKtJApswXqe9/anvOe4ECcYPZ
+	 M51AMDq4SfqQccUFyH3CncPrd9ARjn8uNWKWKa8Vx6qA5BONioG4CzS9Drl5gYrxdCwkp
+	 qvTSfTqsS8kkNQL3a/wqC0HgMiT6dQ7lSDjnQx+ADENqB5C1EqGxCR/eHNh48xQ/siuU6
+	 rQ847/2jLeksCPI5lOlTuL8mxtPeP+c+6IWCLCakI9ZZES+qSh66ElAOzR5XIYE4uQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DR0DKdEW;
-	arc=none smtp.remote-ip=209.85.160.69
-Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HltYlvkU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34B1F606A338
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:49:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34B1F606A338
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--penghuang.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FEF606A322;
+	Wed,  2 Dec 2026 17:50:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=DR0DKdEW
-Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-492f39f29c4so13245478fac.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:49:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796233754; x=1796838554; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qxRYVwuWYYJ2iEBW1c+U+gS1S4dXPRyDcYbrTpAFpjY=;
-        b=DR0DKdEWr/LmcOuQpYUYtRo80ePv51mz9Ec+omQ68i4m3DnH0A3+YIIStMNH45Tfis
-         7dYvIhwdsm0GWm1iIy04d35mywybpuj8Ff93wP40Jmz9AzUs+U2Yf207CHeN+d/aOJna
-         kfDAYt5G9FilQxR8NyExQaBBBMd9zHrjj3LUXwslX/AOpk4UZKdL3Zub4BlU7KYYqEtE
-         0euywbmMuZuPG00zDyja+GJdqqz2V6/n6yiLigw1u2qggA7T+CN58JVrw/DPkePJ5F52
-         3BWfo++8ZGmAz6UsYenDF4FkGlOTYWy8TkgcA5XiXTiY3KjyYD0iqwNhXwMIsm0HNHP1
-         rAsw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796233754; x=1796838554;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qxRYVwuWYYJ2iEBW1c+U+gS1S4dXPRyDcYbrTpAFpjY=;
-        b=PLXAAg8kQn2+hc2miS8aVBPC7IPCnvbgoe3nIQZxFzEFaIcTpADsGU3HJk6344u5G9
-         rSD2gghsNgnEhCaKm5luiEAKEyocdt8kX278ag7PbZYp/P0sjGVPwSo1bc7ZdqgdVYUt
-         kBVrSTUxVac86Pckw1XGkA/oYfcFdWgC4ersl6xejkBV2liYRpOX9C+lKC1U9h6ivH1Y
-         3VQ5p5Cov1E7Knmq88+dYlslXLOxtOVjlrznYIhAab+mHNd+6e8WA2wYLC7tnSF0aAzq
-         noGnK1kemCjYM23JAiXdW7i9xMCbMVQLuQxKpdU2PZIc515Ez/lTw3XtxWbKZkfmPZsK
-         /2Qg==
-X-Forwarded-Encrypted: i=1; AL+hErFw7/AEXVQAZWdpdmfsLNKV5U1zzcO2BsU/Cj2Q1p8F8q7XrCxO93jGmuBCawmPQZ5adr5Ti93xztq0zdc=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/SWmxB4T5oN2otkcG5cDJfjQ2bnglbaqHVtepeLHCvLHuiEhLh
-	dWJbg9zxc5aUSOqh7WsQcJ5iC0wCsqs+Ml09vitFtfr7LdtY3KEA/4Wt2w6YdxC6u2JJXZRZj/Q
-	tEfhZkur6gpRBc5DpoA==
-X-Received: from oapf31.prod.google.com ([2002:a05:6871:71f:b0:4a8:57aa:3e44])
- (user=penghuang job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6871:4726:b0:4a8:d5f:a1f9 with SMTP id 586e51a60fabf-4bc8308c4d2mr41252973fac.30.1796233753699;
- Wed, 02 Dec 2026 09:49:13 -0800 (PST)
-Date: Wed,  2 Dec 2026 09:49:12 -0800
-In-Reply-To: <axA_8qPG-WBr9t0l@scheduler.schedules>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HltYlvkU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E1D1F00893;
+	Wed,  2 Dec 2026 17:50:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796233807;
+	bh=pXMEptBKrfC+vfLwXocXt734WQ/51jDjWfNRalC7pQU=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=HltYlvkUp1rayqCdJ9tl8EsdDTP5E/Pwy87OQda1+IFd1ycJmiy2XqvR/2EHS5WYy
+	 cuk9kWbB8MLRlvVy/RNzviwQ1a97/bxi16LhhGY5mmg/OwNOm6IgiQunNj4jrz9Ma5
+	 EfK018rtXlf5eK9hciF5X3VPrC4uWd/tyyAe3Km/YUe81+fz8kw6c02CCAIGz8aDIw
+	 BxBH+YBwqZJUfpbvxZ20j0xKvcHnd8wpajdLVktG5GyTFEV9DIcelP2OPTp3w1Oom9
+	 xjObEJOI5snWRqX1xcWnPBbihZ5j6PDq0iNBZx8tn+ZkgDtzhrxMkQ3c+iqwcc0OpH
+	 Wvp3PgAXuAJ8Q==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9A43808236;
+	Wed,  2 Dec 2026 17:50:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,42 +52,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261201062738.1047159-1-penghuang@google.com>
- <aw8ixo21YMqkLQe9@scheduler.schedules> <20261201211018.41673-1-penghuang@google.com>
- <axA_8qPG-WBr9t0l@scheduler.schedules>
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261202174912.648822-1-penghuang@google.com>
-Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
- high-priority waiters
-From: Peng Huang <penghuang@google.com>
-To: Kayra Cizmeci <kayracizmeci@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Waiman Long <longman@redhat.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, linux-kernel@vger.kernel.org, 
-	linux-mm@kvack.org, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Clark Williams <clrkwllms@kernel.org>, linux-rt-devel@lists.linux.dev, 
-	Peng Huang <penghuang@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v2 1/3] Bluetooth: btintel_pcie: Add yoyo configuration
+ for
+ trigger tlv
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179623380575.2098082.7121855335681830045.git-patchwork-notify@kernel.org>
+Date: Wed, 02 Dec 2026 17:50:05 +0000
+References: <20261202113103.69237-1-ajay.k.v@intel.com>
+In-Reply-To: <20261202113103.69237-1-ajay.k.v@intel.com>
+To: Ajay KV <ajay.k.v@intel.com>
+Cc: linux-bluetooth@vger.kernel.org, chandrashekar.devegowda@intel.com,
+ kiran.k@intel.com, linux-kernel@vger.kernel.org, luiz.dentz@gmail.com,
+ marcel@holtmann.org, stable@vger.kernel.org,
+ chethan.tumkur.narayan@intel.com, lakshmipathi.k@intel.com
 
-On Wed, Dec 02, 2026 at 07:39:16PM +0300, Kayra Cizmeci wrote:
-> Can't we select one of the readers as the owner?
+Hello:
 
-I thought about that too, and ran into two things:
+This series was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-With a single reader slot, overlapping readers slip through: if reader A
-takes the slot and reader B enters while it's taken, once A unlocks B is
-still blocking the writer with no owner recorded.  We'd also need extra
-sync in up_read() so the owner task can't exit under PE.
+On Wed,  2 Dec 2026 13:31:01 +0200 you wrote:
+> This patch enables TLV-based debug configuration for Trigger TLV
+> Type.
+> 
+> A Trigger TLV binds a timepoint to a 64-bit bitmask of debug region
+> IDs. It collects nothing by itself: it records which regions a dump
+> should contain when the matching timepoint is reached. Looking the
+> trigger up and acting on its region mask is done by a later patch.
+> 
+> [...]
 
-Keeping a full reader list on the rwsem lets us hand off to the next
-reader, but puts lock/list contention on every down_read()/up_read().
+Here is the summary with links:
+  - [v2,1/3] Bluetooth: btintel_pcie: Add yoyo configuration for trigger tlv
+    https://git.kernel.org/bluetooth/bluetooth-next/c/2380d118c38e
+  - [v2,2/3] Bluetooth: btintel_pcie: Collect dump regions from yoyo region TLVs
+    https://git.kernel.org/bluetooth/bluetooth-next/c/b7e5315f30f0
+  - [v2,3/3] Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints
+    https://git.kernel.org/bluetooth/bluetooth-next/c/738af1958d2e
 
-Happy to hear if you have a cleaner way around that!
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
-Thanks,
-Peng
+
