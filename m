@@ -1,67 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.186
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.183
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230957;
-	b=jeFZ7K7Vg/LCAb3kpDs/YEBlTkYOFCnj4n5+yAsPH45mE5GtSL3hAlSf9hUtKMmz7n0n
-	 wQPih4XPw42IVdG8Ks+H3gT4x/QR8O+4lRLidziORaxkEmOtXc9NJczrvYux+j9DUYLPj
-	 +DYDN+QMHJuyuia+jVXkmny/1Hb2NVHBmR6/ioMAJkthMR6FjFyBxoc2sZRlDFbf+Y9s0
-	 8MGXASSdPltPsHp5oWTQq3XfzjeBiv4zQ+6oW12meyr1SOTOHO3yVgjjYJ1ASFSP3NYMF
-	 2eQmKMN8cczPLIXvj3P+8O0n1Rw3dZYa5j0OsE0HNiHk5IfeA2vaBqCMN77+wnGEqhw==
+	t=1796230998;
+	b=bswDDbxo31wvOPaT1gKzRfohxBu/0I9udTMtpoHc9I3ibJ6rPUv8w6WQeQGR+zyKtSo6
+	 G+O3+tlDJ99mbtBNESUhtX1cMkeu2b1PSGJasa/kkMqKqBFwww56FVMXlC+NdNeKU3WUe
+	 4G+22bshkBwMlmSrK0oyFm7pjPwTGAHAXX7vLAq0yO+hyfg2DUPiimf8eWJqf5Ze4BEy4
+	 qQLojVtj7I7dgTgCk+HWYhKKmTt9BOIzdDO4qCA5kbsvG6IsHqiC8moLbQHqdbvFlIlus
+	 joqGZtBe8yM8MNBFZxQ08ulaNp3OrGVXxq2K2+jMrfMvDeKNbZm8oHquxJ8XgmQAm9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230957;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230998;
 	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
 	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
 	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
-	bh=QYrbrmkH6Z5lm7Hn4Irq4PaG9Z39v78PylmR7WpT+Uo=;
-	b=yG3gVBbWqzUZ4IuWdFOu7zd0JL+zBD6AN8D+ztSMgfV2IYFG0g9NOP1omy2yK/Mse5I4
-	 wfc6ttCztuh1NbFOEDvuJK3cfaAA18wxs6gpSCy0ORLJn578njdojpT25U5qQNhNdBaz0
-	 xLqyerq0LEyGCNFXRhIm5fo+btzzBeiFN+D2uPKcPZRrXIqX2uZ/2Nf5mevmpqIfKjq8J
-	 qUu8KMZcZJVHXcwtirOlO6R3N98RY0+TQGBBjPv8/fAwJn6A7E/CBEYBflzTG7QkTExJy
-	 JMwbqCKRG0A8Ez/nae7eiFHjJ6U604Lwgv8Ykv1ShECxF0GLXM58MgSsPvhhnpWpm1w==
+	bh=ZJFnDmeYs17QmISclfY3XNdEJA0nXuuFDiie0fDJIMI=;
+	b=qKUrNQ4aFQj7y6tnJlPmPX3RnHGQTmHip/1uDJu3sHOnUJdvo3YNY60jrQqOLOFq2sT0
+	 v5puuYthzG0QYZaFyYswlTIMY2S0mXAN6JAWQRU69jgnjQDw5jPirwdLlGn7lqbI5rbqp
+	 vcO3hGry7b1hf49Z/DeYK+BU7Tm7j95p1IAvgQOuKL6ITWsvx5TmDxdIOAp0PkNopmj1c
+	 2JsbWzmp+vFrGgvcyLDLRbjy13EF1uTn0ZEXAx2vGd/yr/XQzn6oPZnN6Qyrb21P2ngf1
+	 RqwiMolEyFnk6kMiQcopg8CCd7qzcsq3MARpH0Bt28M3bNrmCTDMmFSfW0g4JW+S00w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=xs4all.nl;
 	spf=pass smtp.mailfrom=xs4all.nl;
-	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fQTQ1Wxx;
-	arc=none smtp.remote-ip=195.121.94.186
-Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.186])
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=LKvkkiZB;
+	arc=none smtp.remote-ip=195.121.94.183
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.183])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B8EE606A327
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:02:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B8EE606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5289A606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:03:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5289A606A31A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=fQTQ1Wxx
-X-KPN-MessageId: 2bd274c7-ee72-11f1-b88c-00505699b430
-Received: from mta.kpnmail.nl (unknown [10.31.161.189])
+	dkim=pass (2048-bit key) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=LKvkkiZB
+X-KPN-MessageId: 4075abe0-ee72-11f1-8e60-005056992ed3
+Received: from mta.kpnmail.nl (unknown [10.31.161.191])
 	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
-	id 2bd274c7-ee72-11f1-b88c-00505699b430;
-	Wed, 02 Dec 2026 18:02:35 +0100 (CET)
+	id 4075abe0-ee72-11f1-8e60-005056992ed3;
+	Wed, 02 Dec 2026 18:03:10 +0100 (CET)
 Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.190])
 	by mta.kpnmail.nl (Halon) with ESMTP
-	id 2bd10abd-ee72-11f1-b7ab-0050569981f5;
-	Wed, 02 Dec 2026 18:02:35 +0100 (CET)
+	id 4073c801-ee72-11f1-b893-00505699891e;
+	Wed, 02 Dec 2026 18:03:10 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=xs4all.nl; s=xs4all01;
 	h=content-type:mime-version:subject:message-id:to:from:date;
-	bh=QYrbrmkH6Z5lm7Hn4Irq4PaG9Z39v78PylmR7WpT+Uo=;
-	b=fQTQ1WxxT5AUd6GLcYrCIO8au1hC9WVOy3vxVXZYoPOgzRd7c8IrJhTlcJ/EXapuIVoH60LYwkVjZ
-	 cHcRof/BbtO5MEw+N6kb/dkOfu9crkDugUjV/IoK/vZf/CCl5W4LKVRFmKlVQ1dsCllgmab8VaoC9y
-	 MZDpWl8h+ubstwGnSbvwIB/3aWCpKxIR5mOpl5U5ECYqX+NeMU8sc0T3mxuzI+/zldlkePnaQ7QIBB
-	 iAu3waz6ke4gKaQVbSgCDfWC7q2Z2jsOuBWlRHcS6fi3FLru45hQQ5GBjast7epEUVR6xZYv13M8rJ
-	 Ht0qFVXk63RRpb1xmLFkxMzVUyun7eQ==
-X-KPN-MID: 33|H538QPT1TGZj9qSRmrwhUYoGNsZiIvGmjvF/PBooQnXc5G6FyQtBQRxIq13DzLO
- gYGDrm/lMwnNn0g5/RMUWWg==
-X-CMASSUN: 33|rciqdbgYEjelff6OWFFGcT2uVERpK4w/TEiGqEsLr0kar0zJzTwKvcDHbdd1uar
- S0y/XzjJwMuvDz3orFZKHpA==
+	bh=ZJFnDmeYs17QmISclfY3XNdEJA0nXuuFDiie0fDJIMI=;
+	b=LKvkkiZB9P88LX3QEwEX7ONKOcqzKG/+RB757jdPXeBWISp71vvTsTKXsX3Nv4dVqHzJf1+RtmPd2
+	 pbVm4QULH1Dd/c19ncKa2/clHsrzWDbTffuN040KnvLIBfMAzEt7MaaXaX6k++mw2YwoEopoYKsCtn
+	 0MS5ijZfwUQXJA/kUwCkPJcjbrZEIEltEi5Ftet8aAs52dxRnJ26huCukFQturx3hBPRj/HV3xzrP7
+	 BpvSIg2Smx44SmqKvJMKrHtxpvNgHMV3YTAxrJhQfa2Wp2GO0b6gofQrKTbry6zei9Hj7sWZ+y6HdW
+	 QJZ5CyP3zpc2WsaZlSKzFaz6yqmHv/A==
+X-KPN-MID: 33|sKRqUcKjvpa31Y/NDm9koyftr59ANGdX4/SEzxp5rRAC+Wbhgqjdg+TykHJUaFM
+ ddukQ64G5IzfFBOdRSiUaPZeEp5WTlLK4i+WMT0XjGKw=
+X-CMASSUN: 33|gILnGo51IfYeFMwUSLz6np5cWH5lxCLlMl0srcx8R5eCbCDLFNysq+KEiX+oZX8
+ L7xzlL3gahBbvCoXAVsJwsQ==
 X-KPN-VerifiedSender: Yes
 Received: from cpxoxapps-mh07 (cpxoxapps-mh07.personalcloud.so.kpn.org [10.128.135.213])
 	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
-	id 2bc1261b-ee72-11f1-94bb-005056995d6c;
-	Wed, 02 Dec 2026 18:02:35 +0100 (CET)
-Date: Wed, 2 Dec 2026 18:02:35 +0100 (CET)
+	id 40697259-ee72-11f1-94bb-005056995d6c;
+	Wed, 02 Dec 2026 18:03:09 +0100 (CET)
+Date: Wed, 2 Dec 2026 18:03:09 +0100 (CET)
 From: Jori Koolstra <jkoolstra@xs4all.nl>
 To: Shakeel Butt <shakeel.butt@linux.dev>,
 	Christian Brauner <brauner@kernel.org>
@@ -71,12 +71,12 @@ Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	Meta kernel team <kernel-team@meta.com>,
 	linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Message-ID: <999416285.3598292.1796230955292@kpc.webmail.kpnmail.nl>
-In-Reply-To: <20261118220154.2965621-3-shakeel.butt@linux.dev>
+Message-ID: <685081110.3598399.1796230989950@kpc.webmail.kpnmail.nl>
+In-Reply-To: <20261118220154.2965621-4-shakeel.butt@linux.dev>
 References: <20261118220154.2965621-1-shakeel.butt@linux.dev>
- <20261118220154.2965621-3-shakeel.butt@linux.dev>
-Subject: Re: [PATCH 2/6] kernfs: don't copy times and link count into the
- inode on refresh
+ <20261118220154.2965621-4-shakeel.butt@linux.dev>
+Subject: Re: [PATCH 3/6] kernfs: don't take kernfs_iattr_rwsem for the
+ directory counters
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,139 +95,94 @@ Importance: Normal
 > Op 18-11-2026 23:01 CET schreef Shakeel Butt <shakeel.butt@linux.dev>:
 > 
 >  
-> Every permission check and getattr copies a node's times, if it has
-> iattrs, and a directory's link count into the shared inode.  Since the
-> previous patch, getattr reports both from the node, and permission
-> checks use only the mode, owner and group.  The only other users of a
-> kernfs inode's times are the mmap write fault and the atime update,
-> which just update the inode's copy.  The inode's link count matters
-> only to the IN_DELETE_SELF check, which needs 0 once __kernfs_remove()
-> clears it.
+> kernfs_link_sibling() and kernfs_unlink_sibling() take
+> kernfs_iattr_rwsem for writing to update the parent's dir.subdirs and
+> dir.rev.  Every permission check and getattr takes the lock for
+> reading, so under load the writer waits, while it holds kernfs_rwsem
+> and, for cgroups, cgroup_mutex.
 > 
-> Copy only the mode, owner and group, which also takes work off every
-> permission check.  Set a directory's link count when its inode is set
-> up.  Every caller that sets up a directory inode holds kernfs_rwsem,
-> and __kernfs_remove() holds it for writing while it clears the count,
-> so the two cannot race.  Assert that, and note in the kernfs_get_inode()
-> comment that it is not for directories; its one user outside kernfs,
-> cgroup_may_write(), gets a file.
+> Both writers hold kernfs_rwsem for writing, which is enough.  Commit
+> 0559f63057f9 ("kernfs: fix missing kernfs_iattr_rwsem locking") added
+> the lock to keep the link count stable for getattr, which now reads it
+> from the node; the refresh no longer copies it.  The other readers,
+> kernfs_dir_changed(), kernfs_set_rev(), kobject_has_children() and
+> resctrl, never took the lock.  A racing stat() sees the old or the new
+> link count.  While a subdirectory is renamed within the directory, it
+> can also see one less, as it could before.
 > 
-> getattr fell back to the inode's link count for a directory being
-> removed.  That count is no longer kept up to date, so report 0 instead:
-> KERNFS_REMOVING is never cleared, and lookups already fail.
+> Drop the lock, mark the accesses, and assert that kernfs_rwsem is held.
+> 
+> kernfs_iattr_rwsem write acquisitions (lock_stat), before -> after:
+> 
+>   5 dummy netdevs created and removed     1850 -> 1110
+>   100 cgroup mkdirs and 100 rmdirs        7500 -> 4500
 > 
 > Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
 > ---
->  fs/kernfs/inode.c | 32 ++++++++++++++++++--------------
->  1 file changed, 18 insertions(+), 14 deletions(-)
+>  fs/kernfs/dir.c   | 12 ++++++------
+>  fs/kernfs/inode.c |  3 ++-
+>  2 files changed, 8 insertions(+), 7 deletions(-)
 > 
+> diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+> index fb1dcf35d900..ef23eac684c6 100644
+> --- a/fs/kernfs/dir.c
+> +++ b/fs/kernfs/dir.c
+> @@ -387,6 +387,8 @@ static int kernfs_link_sibling(struct kernfs_node *kn)
+>  	struct kernfs_node *kn_parent;
+>  	struct rb_node **node;
+>  
+> +	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
+> +
+>  	kn_parent = kernfs_parent(kn);
+>  	node = &kn_parent->dir.children.rb_node;
+>  
+> @@ -410,11 +412,9 @@ static int kernfs_link_sibling(struct kernfs_node *kn)
+>  	rb_insert_color(&kn->rb, &kn_parent->dir.children);
+>  
+>  	/* successfully added, account subdir number */
+> -	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
+>  	if (kernfs_type(kn) == KERNFS_DIR)
+> -		kn_parent->dir.subdirs++;
+> +		WRITE_ONCE(kn_parent->dir.subdirs, kn_parent->dir.subdirs + 1);
+>  	kernfs_inc_rev(kn_parent);
+> -	up_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
+>  
+>  	return 0;
+>  }
+> @@ -436,15 +436,15 @@ static bool kernfs_unlink_sibling(struct kernfs_node *kn)
+>  {
+>  	struct kernfs_node *kn_parent;
+>  
+> +	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
+> +
+>  	if (RB_EMPTY_NODE(&kn->rb))
+>  		return false;
+>  
+>  	kn_parent = kernfs_parent(kn);
+> -	down_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
+>  	if (kernfs_type(kn) == KERNFS_DIR)
+> -		kn_parent->dir.subdirs--;
+> +		WRITE_ONCE(kn_parent->dir.subdirs, kn_parent->dir.subdirs - 1);
+>  	kernfs_inc_rev(kn_parent);
+> -	up_write(&kernfs_root(kn)->kernfs_iattr_rwsem);
+>  
+>  	rb_erase(&kn->rb, &kn_parent->dir.children);
+>  	RB_CLEAR_NODE(&kn->rb);
 > diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
-> index 3616161a56cb..2d8da8b4e7da 100644
+> index 2d8da8b4e7da..2f463c0354a5 100644
 > --- a/fs/kernfs/inode.c
 > +++ b/fs/kernfs/inode.c
-> @@ -157,27 +157,23 @@ static inline void set_inode_attr(struct inode *inode,
+> @@ -167,7 +167,8 @@ static bool kernfs_dir_nlink(struct kernfs_node *kn, unsigned int *nlink)
 >  {
->  	inode->i_uid = attrs->ia_uid;
->  	inode->i_gid = attrs->ia_gid;
-> -	inode_set_atime_to_ts(inode, attrs->ia_atime);
-> -	inode_set_mtime_to_ts(inode, attrs->ia_mtime);
-> -	inode_set_ctime_to_ts(inode, attrs->ia_ctime);
->  }
->  
->  /*
-> - * Get the link count of a directory: its subdirectories plus two.
-> - * Return false for other nodes and for a directory being removed.
-> + * Get a directory's link count: its subdirectories plus two, or 0 once
-> + * its removal has started.  Return false for other nodes.
->   */
->  static bool kernfs_dir_nlink(struct kernfs_node *kn, unsigned int *nlink)
->  {
-> -	if (kernfs_type(kn) != KERNFS_DIR || (kn->flags & KERNFS_REMOVING))
-> +	if (kernfs_type(kn) != KERNFS_DIR)
+>  	if (kernfs_type(kn) != KERNFS_DIR)
 >  		return false;
-> -	*nlink = kn->dir.subdirs + 2;
-> +	*nlink = (kn->flags & KERNFS_REMOVING) ? 0 : kn->dir.subdirs + 2;
+> -	*nlink = (kn->flags & KERNFS_REMOVING) ? 0 : kn->dir.subdirs + 2;
+> +	*nlink = (kn->flags & KERNFS_REMOVING) ? 0 :
+> +		 READ_ONCE(kn->dir.subdirs) + 2;
 >  	return true;
 >  }
 >  
->  static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode)
->  {
->  	struct kernfs_iattrs *attrs;
-> -	unsigned int nlink;
->  
->  	inode->i_mode = kn->mode;
->  	attrs = kernfs_iattrs_noalloc(kn);
-> @@ -187,9 +183,6 @@ static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode)
->  		 * persistent copy in kernfs_node.
->  		 */
->  		set_inode_attr(inode, attrs);
-> -
-> -	if (kernfs_dir_nlink(kn, &nlink))
-> -		set_nlink(inode, nlink);
->  }
->  
->  int kernfs_iop_getattr(const struct mnt_idmap *idmap,
-> @@ -207,8 +200,8 @@ int kernfs_iop_getattr(const struct mnt_idmap *idmap,
->  	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
->  
->  	/*
-> -	 * Other refreshes may store older times or link counts in the
-> -	 * inode at the same time.  Report the values from the node.
-> +	 * The inode's times and link count are not kept up to date.
-> +	 * Report them from the node.
->  	 */
->  	attrs = kernfs_iattrs_noalloc(kn);
->  	if (attrs) {
-> @@ -225,6 +218,8 @@ int kernfs_iop_getattr(const struct mnt_idmap *idmap,
->  
->  static void kernfs_init_inode(struct kernfs_node *kn, struct inode *inode)
->  {
-> +	unsigned int nlink;
-> +
->  	kernfs_get(kn);
->  	inode->i_private = kn;
->  	inode->i_mapping->a_ops = &ram_aops;
-> @@ -238,6 +233,14 @@ static void kernfs_init_inode(struct kernfs_node *kn, struct inode *inode)
->  	/* initialize inode according to type */
->  	switch (kernfs_type(kn)) {
->  	case KERNFS_DIR:
-> +		/*
-> +		 * The link count is set only here; getattr reports it from
-> +		 * the node.  Holding kernfs_rwsem keeps this from racing
-> +		 * with __kernfs_remove() clearing it.
-> +		 */
-> +		lockdep_assert_held(&kernfs_root(kn)->kernfs_rwsem);
-> +		if (kernfs_dir_nlink(kn, &nlink))
-> +			set_nlink(inode, nlink);
-
-This actual i_nlink value is not intended to mean anything anymore right? It should
-just set the i_nlink > 0. The current code would suggest to me that somehow there's
-an attempt to keep the i_nlink value to mean something, unlike the comment says.
-I think there is only one other user of kernfs_dir_nlink(), so you could then also
-get rid of that function and set some special value here.
-
-Also, the kerneldoc of kernfs_add_one() (fs/kernfs/dir.c:818) still says:
-
-    This function increments nlink of the parent's inode if @kn is a directory
-
-as well.
-
-It's a bit of a nit, so anyway:
-
-Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
-
->  		inode->i_op = &kernfs_dir_iops;
->  		inode->i_fop = &kernfs_dir_fops;
->  		if (kn->flags & KERNFS_EMPTY_DIR)
-> @@ -267,7 +270,8 @@ static void kernfs_init_inode(struct kernfs_node *kn, struct inode *inode)
->   *	locked.
->   *
->   *	Locking:
-> - *	Kernel thread context (may sleep).
-> + *	Kernel thread context (may sleep).  Not for directories: kernfs
-> + *	sets up their inodes itself, with kernfs_rwsem held.
->   *
->   *	Return:
->   *	Pointer to allocated inode on success, %NULL on failure.
 > -- 
 > 2.53.1-Meta
+
+Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
