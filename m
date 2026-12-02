@@ -1,54 +1,122 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.250
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.8
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1796200581;
-	b=JYkpcr9Wndab70kxNEgPoUlIFz5oNy7Wzo/uEIjHkk2qCaINkbt5KeeijWLpGC7XmgOT
-	 o8cUS+pCZr87rzSDlR3MeJr5kxlnoCx+OOQMIzdpdljQMJkgpAHk3/j10azsho1DFX2kA
-	 Am83Eipydi4WZmxgIrp9rrI1rnD1pVZxWTGnfmJmLsEbPzZYl2kEVLwZ0gQAe44FWPFmh
-	 o5CKwPwEHlSudAd4c5iXDhjUx5V31RZiz2Wd8o74Pf2d2g3TnBR6W/KhCXKSaomwkWa7N
-	 lpeDCRpALlUn/SDHnat97S6KZEGwlXEvexkiqBOcXamHWG/LL/xatYEX8qkC7xdWScw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=L5V1NCY6W/P5ICCAwCcCECZS8W3R4Z9QLH9Z25WgCCHGwqMwEqk7s20kxNJg5UuExoSY
+	 a8/yg+bWAnKYVAYXPYbsokX4Fu08VAKlWKngLcLZpRIrgOV31XwtK0R96ZP7KzAFC1+lc
+	 vwfMKLpjMjOnzQQ3LUnbz2fo+1X7BAS2nGFd7PO3200d+sSr++jU9riQwV7N/ZG4dmhOv
+	 0+/hJRQBOQwrsMSjXDl/Q41BxKHZjemGp/wJgv2/U45ETYErUAP2+TGcp+Nny0PleiPmU
+	 FTWeRXvx7IOEX9pBVdnt5fX03zyfuaqpaVuaA6J5flJmyyjA6yxtUZ6Oa2wy0CeAXUQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796200581;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xNz/dv/lvNRaZkvUC9Vh65Yp8Wnyl69y/2MGn28lTbM=;
-	b=O20ru2+YsHQgssFQOdfl416iLpAYKdT+I3mwl/706arNruJkmzuIZaw7fo/vcBXATrgf
-	 hKHLy/hgveP3nBiGn6urHjzaga19LWkg2LLujnQqirFnHs6rsgcT/sLv9u31y67vM16kC
-	 TCnBIEUClqn3cprxhhgCAkQx06YsIKNJfS5e4Po15EGgL1jE0pUClnWmncBjsLCqHosL0
-	 I8i/yWlBZ3sIXOrOyMdWVB/EQSfPq7xdckddTE1TlUHzclrKVtZR2H/enwGHFc8GNLuQP
-	 pFDRBfMY4ufL/a1S8VxEbINMHT4Ox9Zex34CfG7zLzsFoZqvWkQVPRbzjkd6Ydo31Hg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L6ObzII2;
-	arc=none smtp.remote-ip=91.218.175.250
-Received: from mta0.migadu.com (out-250.mta0.migadu.com [91.218.175.250])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RRVXEZc6bvV4cRdEMdPsEzXPNyrkHgtAmZJWyn6YFGo=;
+	b=IJHfP1QzJS9a8w/ZmFNGhQnnSCZFw13UZQn1ju3w5yZ6w1whJZJrz+IX0n06ClIU/l2Z
+	 ybD7mCkFh2K2PMyr43lGATrIPNyOXsKa++gFtcbXb78tmKVyE/gltlxhqrgNmL+wIlBIl
+	 6B/pUD5nCsG8CPs1d2cq894xWT9GhvSeMjlsnxvYDvXKuCJdCjBcrTxlDeVk7+jkkc285
+	 EdMiLkywDT1r03A4cyYKKkTqF2syZlmfeaZuOV3VfQ0lyPmhA7yoQp6+x628/BMFu6d88
+	 1sf0ToRHw9pIV6kYH/rRoj6bGjjF3jp/dU7nJrb8H/z+0GOUiv4/16w6Zl0843yI89Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bIJEopRA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.194.8
+Received: from SN4PR0501CU005.outbound.protection.outlook.com (mail-southcentralusazon11011008.outbound.protection.outlook.com [40.93.194.8])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79BA9606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 08:36:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79BA9606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B794606A322;
+	Wed,  2 Dec 2026 08:36:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B794606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=L6ObzII2
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=WoCrT0yhlo660oyR68yGhzYn9FKTcu23T8hxA6cPquY=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796200578; v=1; x=1796805378;
- b=L6ObzII23YBrTbfayOHxY1099OLd+edUfkaNPhsPJgTJiImASLBNe5qOE6+f2ZjOVVlVXDUt
- G2PDkFDa1XYqD8yZR6tnZgarkGXq52mv3wQMLEpV8P4z5nHZrg5uTJs0h2yG0E+szUiO3vqPBh9
- IkXE+tgq3J0VxR5qdSYcQmUI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id e0241c6707ae3cdf;
-	Wed, 02 Dec 2026 08:36:18 +0000
-X-Mizu-Trace-ID: e0241c6707ae3cdf
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a6e5f5e3-5d77-4fee-9287-cf37de34f1a6@linux.dev>
-Date: Wed, 2 Dec 2026 16:35:57 +0800
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=bIJEopRA
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ogSfNnDEtwCvy0cIpHGfndgrbnEjobnGIDZuJFONYs9SVJgMVGtUxOU4QC+jDX3zJGx5wMdVwUrDUdQi/rVu2XOszF0MY87zIYkrm/WqV/tN7CZyIo2Tb58cMhGzVRfmv9KFsu5TizgxXMX8gPwjWnr6ACLGlseBYLCEcJpmDFi7jcU1reLGoPSs+OhPlaKvRxf3ol7MH6cHsF76h07ZAR/QB3v3JpzKa9ivZZiMGOdPGlsVNv8GoIDU91a1yLrl7gtEkMpwenseNvN6sdmOuqBKkkLPuH99i0FX+fgK6SFGsvuIBNVgh7ihZwpgxjPjZEKGrmdqnXtp+fkeZSg6aw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RRVXEZc6bvV4cRdEMdPsEzXPNyrkHgtAmZJWyn6YFGo=;
+ b=xFEtJQlfELo4XgRfrmpViqwh4uddl5qCDpHANV1/LBTWzrTo6hynmlBXX3lG4K9BAg220ig1R1nQZfnnAJH0+9pjoaS8zjuvUFIm9SQ5YeZ3PmpGoyadEttWqt3gg0UUjz0w9AcxWOSEV/eMZ6WtZlyuHXircd4LDzQIGgiRJ9pQes56/PbxoesmpDDldfdVpdyjGY7a0V76MvqoFKjU4b3xPdLfBDuaqmvlLJ955LAOf7ifuBhIJ0Ld8XyilGcQlgmKd8ni9umikOG1tYvE4sUIPIhKaRks7MGxlbIjm8DIQYANv6aYqwWUbyyYa6L79lui/gR/yeHN/XRRH1G3NA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RRVXEZc6bvV4cRdEMdPsEzXPNyrkHgtAmZJWyn6YFGo=;
+ b=bIJEopRA/xqe28K0tzes5rX7IfQWbnZSs4WJY5mXea5KJe1vwdFghK2NnveBS/Efdbh24Yxzd1xgzCH4XHsI/wPHv/pPiO+i+K1ISRzca2N3h4bxdxr/Ij8mANb52+yrtx8UgCUHxiCho0Ym6QlPjZFdH81BkKWiRGRf3Y7MPfom6gq+G/z24u4SO6RV2Wglex506RHrJ2oEExcfGNPMipPp2ZuTlbxk0sqerOmW+HUp+enhtksoV+q1LaMm3AbXvddobwZ/U+OwGcUu9A20/oEEHU0otzdWSpyBAYyKbHq+O29v6gMLeqMWbKFCHk5oBtEO00N98T5akLwAouWsbQ==
+Received: from SJ0PR13CA0085.namprd13.prod.outlook.com (2603:10b6:a03:2c4::30)
+ by SA0PR12MB4400.namprd12.prod.outlook.com (2603:10b6:806:95::13) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 08:36:15 +0000
+Received: from BY1PEPF0001AE1C.namprd04.prod.outlook.com
+ (2603:10b6:a03:2c4:cafe::6a) by SJ0PR13CA0085.outlook.office365.com
+ (2603:10b6:a03:2c4::30) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.5 via Frontend Transport; Wed, 2
+ Dec 2026 08:36:15 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.117.160) by
+ BY1PEPF0001AE1C.mail.protection.outlook.com (10.167.242.105) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:36:15 +0000
+Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
+ (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
+ 2026 00:36:00 -0800
+Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
+ rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.57; Wed, 2 Dec 2026 00:35:46 -0800
+From: Alok Kumar <alkumar@nvidia.com>
+To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+	<linux-pci@vger.kernel.org>
+CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
+	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
+	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
+	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+	<peter@colberg.org>, <xinmengs@nvidia.com>
+Subject: [PATCH v6 16/34] gpu: nova-core: gsp: add the vGPU commands to GmcCommandId
+Date: Wed, 2 Dec 2026 13:58:40 +0530
+Message-ID: <617cccef5b6c56c4aa630762a3aae6cd301c5a69.1796191007.git.alkumar@nvidia.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <cover.1796191007.git.alkumar@nvidia.com>
+References: <cover.1796191007.git.alkumar@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,232 +126,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 06/11] mm/vmalloc: undo what vmap_page_range() mapped
- on failure
-To: Suren Baghdasaryan <surenb@google.com>
-Cc: Uladzislau Rezki <urezki@gmail.com>, Dev Jain <dev.jain@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Madhavan Srinivasan <maddy@linux.ibm.com>,
- Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
- "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
- Shrikanth Hegde <sshegde@linux.ibm.com>,
- Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>,
- Dmitry Vyukov <dvyukov@google.com>, Dennis Zhou <dennis@kernel.org>,
- Tejun Heo <tj@kernel.org>, Christoph Lameter <cl@gentwo.org>,
- linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org,
- kasan-dev@googlegroups.com, linux-mm@kvack.org
-References: <20261116071325.263682-1-hao.ge@linux.dev>
- <20261116071325.263682-7-hao.ge@linux.dev>
- <CAJuCfpEZ15zhoBsHuO1CD2JpYOQ5SrjOaZ_RkR=y8Gne557qMQ@mail.gmail.com>
-Content-Language: en-US
-From: Hao Ge <hao.ge@linux.dev>
-In-Reply-To: <CAJuCfpEZ15zhoBsHuO1CD2JpYOQ5SrjOaZ_RkR=y8Gne557qMQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
+ rnnvmail201.nvidia.com (10.129.68.8)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BY1PEPF0001AE1C:EE_|SA0PR12MB4400:EE_
+X-MS-Office365-Filtering-Correlation-Id: 2ec533f3-3871-4b14-09bd-08df504f540b
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|1800799024|7416014|376014|82310400026|36860700016|23010399003|11063799006|6133799003|261009223027099003|18002099003|22082099003|3023799007|10067099003|56012099006|261028144727099003|261102123227099003|261026140227099003|261026121527099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261021123027099003;
+X-Microsoft-Antispam-Message-Info:
+	6Bhv02ZPbW5cULGinfjD4wHqzLcmJUcBXzg3bM4klu8jDfCNLRPOuc27vu9giNIuPnTVZ1Cw9c2fIQe9AE4Z/bLQY8BRwZns6d5tr6H3jA6qNrYY/4Kk/l8RGCwEiUmYS/nFC40FyJRsFQZ2Aanivsy719CVOkhup4fgeV594m3KceQscCYl0M4EUrvnYdbP6Pz20KMMSmts0+AKMaWiVD5piajly9iOdVvQj5FA89n/ZOOOzOGPKAXHs4yiqXr36/ScNqA4xijaEuRwvUcd/CY68LpSAEuOjgeCUgnW5l3a8SaEM5ZegqQ2+P1xVWe7rZxJBWMV+cUCZKZG3IkwMVf+y5Wpw1W/LIZSlWeervljWZEqBVhn55vsrnW/5u7CMAm0zfRXPoagmd60JXu3JJLFT3FHz48qc4b4A4aW5Ll5i6KZFYS8/sOyKl7YetXL5lbYN5ujedi8zh+Vi8fkrKVe7Og1TFDO0lXhK4H8pVvtjk1mUAESTz+6kzbQLBcgz6Q/vw3baTUUgKfXRoLl0lKZPPfm3vdBa78HrzBL7YlpOfQL62E+0rfMwId1YhrLmyqSfbXqHWVz/K90PjtFhC/kcMBKyiX+Mt85IPKl2mrE8YzZwe7k+KmRNb7804rcxkfGnuIHlHqcUY7VadRbgwGC1T83iZApzwKM3MZrqHwJi9rWAGF1MPdpq5AEebqE/Y9LALqABZX4utcka4ADpg==
+X-Forefront-Antispam-Report:
+	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(376014)(82310400026)(36860700016)(23010399003)(11063799006)(6133799003)(261009223027099003)(18002099003)(22082099003)(3023799007)(10067099003)(56012099006)(261028144727099003)(261102123227099003)(261026140227099003)(261026121527099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021123027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	fnVmnowyoG7I9BFUO9QxgRPyJikibrTj52jKCyHoIK6uU3nsj9IojzuQHdYloYNEqDgWFnudJBx0H9Wo4ZXfeulUdoMOLai6/jkFKpX00s1NCS/2NubCcpQBu2Fqutz25FTzEOqf02PNRRyhNokGS/O5QxB8ezL6LO+UmO7iBA46Nh/ShGGrMTfnJ85OcXp6yygipYvEwsxWiAo5EF9butfWt6lvBC1RSr+QClGcVE3VpgQauUFczbEjbem0jz/Hh079txoPFKv2k7eF2xNdEqkgtQVuMvnh2PXHX/DDaflmLEZRuJ6DbOaEEWX0uvDnFs24z8iaNTqM2O6mciRiltTFnf51g49oveEx3XfSrrUe66mWdkYRU+V2cLsRLn9P2rY/8Y/BQQxoRlFKLJyR3BHH0c9ct1ht7TJIYmDrtG5VgGe6eUme6jAcN/ayHL2V
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:36:15.2296
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 2ec533f3-3871-4b14-09bd-08df504f540b
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	BY1PEPF0001AE1C.namprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA0PR12MB4400
 
-Hi Suren
+From: Alexandre Courbot <acourbot@nvidia.com>
 
-On 2026/11/21 06:29, Suren Baghdasaryan wrote:
-> On Mon, Nov 16, 2026 at 7:14 AM Hao Ge <hao.ge@linux.dev> wrote:
->>
->> ioremap and arch setup code map their ranges with vmap_page_range().
->> When the walk fails half way, or the KMSAN metadata fails after the
->> walk, the ptes installed so far stay behind. The caller frees the
->> vm_area on the error path, so the next mapping that lands on the same
->> range trips the BUG() in vmap_pte_range().
->>
->> vmap_range_noflush() now takes a mapped_end argument that the walk
->> levels advance as they install, and vmap_pte_range() BUG()s before
->> it installs over a pte that is already set. The ptes below mapped_end
->> are therefore all ours, while a pte above it can only have been put
->> there by somebody else, for example when the caller's range overlaps
->> an existing mapping. On a walk failure the undo is limited to
->> [addr, mapped_end), going further would clear ptes that are not
->> ours. If the walk completed and only the KMSAN metadata failed, the
->> whole range was installed by this call and all of it is undone.
->>
->> All callers are sleepable, the teardown passes can_resched = true.
->>
->> Signed-off-by: Hao Ge <hao.ge@linux.dev>
->> ---
->>  mm/vmalloc.c | 52 +++++++++++++++++++++++++++++++++++++++-------------
->>  1 file changed, 39 insertions(+), 13 deletions(-)
->>
->> diff --git a/mm/vmalloc.c b/mm/vmalloc.c
->> index d99d7710e1ba..5c1eacc2a0ac 100644
->> --- a/mm/vmalloc.c
->> +++ b/mm/vmalloc.c
->> @@ -117,7 +117,8 @@ static __always_inline unsigned long vmap_set_ptes(pte_t *ptep,
->>
->>  static int vmap_pte_range(pmd_t *pmd, unsigned long addr, unsigned long end,
->>                         phys_addr_t phys_addr, pgprot_t prot,
->> -                       unsigned int max_page_shift, pgtbl_mod_mask *mask)
->> +                       unsigned int max_page_shift, pgtbl_mod_mask *mask,
->> +                       unsigned long *mapped_end)
->>  {
->>         pte_t *pte;
->>         u64 pfn;
->> @@ -143,6 +144,7 @@ static int vmap_pte_range(pmd_t *pmd, unsigned long addr, unsigned long end,
->>
->>                 size = vmap_set_ptes(pte, addr, end, pfn, prot, max_page_shift);
->>                 nr_pages = PFN_DOWN(size);
->> +               *mapped_end = addr + size;
->>         } while (pte += nr_pages, pfn += nr_pages, addr += size, addr != end);
->>
->>         lazy_mmu_mode_disable();
->> @@ -188,7 +190,8 @@ static int vmap_try_huge_pmd(pmd_t *pmd, unsigned long addr, unsigned long end,
->>
->>  static int vmap_pmd_range(pud_t *pud, unsigned long addr, unsigned long end,
->>                         phys_addr_t phys_addr, pgprot_t prot,
->> -                       unsigned int max_page_shift, pgtbl_mod_mask *mask)
->> +                       unsigned int max_page_shift, pgtbl_mod_mask *mask,
->> +                       unsigned long *mapped_end)
->>  {
->>         pmd_t *pmd;
->>         unsigned long next;
->> @@ -203,10 +206,12 @@ static int vmap_pmd_range(pud_t *pud, unsigned long addr, unsigned long end,
->>                 if (vmap_try_huge_pmd(pmd, addr, next, phys_addr, prot,
->>                                         max_page_shift)) {
->>                         *mask |= PGTBL_PMD_MODIFIED;
->> +                       *mapped_end = next;
->>                         continue;
->>                 }
->>
->> -               err = vmap_pte_range(pmd, addr, next, phys_addr, prot, max_page_shift, mask);
->> +               err = vmap_pte_range(pmd, addr, next, phys_addr, prot,
->> +                                    max_page_shift, mask, mapped_end);
->>                 if (err)
->>                         break;
->>         } while (pmd++, phys_addr += (next - addr), addr = next, addr != end);
->> @@ -245,7 +250,8 @@ static int vmap_try_huge_pud(pud_t *pud, unsigned long addr, unsigned long end,
->>
->>  static int vmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned long end,
->>                         phys_addr_t phys_addr, pgprot_t prot,
->> -                       unsigned int max_page_shift, pgtbl_mod_mask *mask)
->> +                       unsigned int max_page_shift, pgtbl_mod_mask *mask,
->> +                       unsigned long *mapped_end)
->>  {
->>         pud_t *pud;
->>         unsigned long next;
->> @@ -260,10 +266,12 @@ static int vmap_pud_range(p4d_t *p4d, unsigned long addr, unsigned long end,
->>                 if (vmap_try_huge_pud(pud, addr, next, phys_addr, prot,
->>                                         max_page_shift)) {
->>                         *mask |= PGTBL_PUD_MODIFIED;
->> +                       *mapped_end = next;
->>                         continue;
->>                 }
->>
->> -               err = vmap_pmd_range(pud, addr, next, phys_addr, prot, max_page_shift, mask);
->> +               err = vmap_pmd_range(pud, addr, next, phys_addr, prot,
->> +                                    max_page_shift, mask, mapped_end);
->>                 if (err)
->>                         break;
->>         } while (pud++, phys_addr += (next - addr), addr = next, addr != end);
->> @@ -302,7 +310,8 @@ static int vmap_try_huge_p4d(p4d_t *p4d, unsigned long addr, unsigned long end,
->>
->>  static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
->>                         phys_addr_t phys_addr, pgprot_t prot,
->> -                       unsigned int max_page_shift, pgtbl_mod_mask *mask)
->> +                       unsigned int max_page_shift, pgtbl_mod_mask *mask,
->> +                       unsigned long *mapped_end)
->>  {
->>         p4d_t *p4d;
->>         unsigned long next;
->> @@ -317,10 +326,12 @@ static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
->>                 if (vmap_try_huge_p4d(p4d, addr, next, phys_addr, prot,
->>                                         max_page_shift)) {
->>                         *mask |= PGTBL_P4D_MODIFIED;
->> +                       *mapped_end = next;
->>                         continue;
->>                 }
->>
->> -               err = vmap_pud_range(p4d, addr, next, phys_addr, prot, max_page_shift, mask);
->> +               err = vmap_pud_range(p4d, addr, next, phys_addr, prot,
->> +                                    max_page_shift, mask, mapped_end);
->>                 if (err)
->>                         break;
->>         } while (p4d++, phys_addr += (next - addr), addr = next, addr != end);
->> @@ -329,7 +340,7 @@ static int vmap_p4d_range(pgd_t *pgd, unsigned long addr, unsigned long end,
->>
->>  static int vmap_range_noflush(unsigned long addr, unsigned long end,
->>                         phys_addr_t phys_addr, pgprot_t prot,
->> -                       unsigned int max_page_shift)
->> +                       unsigned int max_page_shift, unsigned long *mapped_end)
->>  {
->>         pgd_t *pgd;
->>         unsigned long start;
->> @@ -346,11 +357,12 @@ static int vmap_range_noflush(unsigned long addr, unsigned long end,
->>         BUG_ON(addr >= end);
->>
->>         start = addr;
->> +       *mapped_end = addr;
->>         pgd = pgd_offset_k(addr);
->>         do {
->>                 next = pgd_addr_end(addr, end);
->>                 err = vmap_p4d_range(pgd, addr, next, phys_addr, prot,
->> -                                       max_page_shift, &mask);
->> +                                       max_page_shift, &mask, mapped_end);
->>                 if (err)
->>                         break;
->>         } while (pgd++, phys_addr += (next - addr), addr = next, addr != end);
->> @@ -364,18 +376,32 @@ static int vmap_range_noflush(unsigned long addr, unsigned long end,
->>  int vmap_page_range(unsigned long addr, unsigned long end,
->>                     phys_addr_t phys_addr, pgprot_t prot)
->>  {
->> +       unsigned long mapped_end = addr;
->>         int err;
->>
->>         if (WARN_ON_ONCE(!PAGE_ALIGNED(addr) || !PAGE_ALIGNED(end)))
->>                 return -EINVAL;
->>
->>         err = vmap_range_noflush(addr, end, phys_addr, pgprot_nx(prot),
->> -                                ioremap_max_page_shift);
->> -       if (!err)
->> +                                ioremap_max_page_shift, &mapped_end);
->> +       if (err) {
->> +               /* Undo the part the walk installed before it failed. */
->> +               if (mapped_end > addr)
->> +                       __vunmap_range_noflush(addr, mapped_end, true);
->> +       } else {
->>                 err = kmsan_ioremap_page_range(addr, end, phys_addr, prot,
->>                                                ioremap_max_page_shift);
->> -       if (!err)
->> -               flush_cache_vmap(addr, end);
->> +               if (err) {
->> +                       /*
->> +                        * Only the KMSAN metadata failed, the walk mapped
->> +                        * the whole range. Undo it all. The callers are
->> +                        * ioremap and arch setup code, always sleepable.
->> +                        */
->> +                       __vunmap_range_noflush(addr, end, true);
->> +               } else {
->> +                       flush_cache_vmap(addr, end);
-> 
-> This again skips TLB flushing after __vunmap_range_noflush(). I'm not
-> sure that's ok even if there was no explicit access.
+The vGPU manager sends GMC commands and receives GMC events that
+`GmcCommandId` does not list, so they cannot be recognized.
 
-I haven't forgotten this issue; I've been reviewing relevant materials recently.
-I think I can answer this now.
+Add them, and make the `gmc` module visible to the rest of the crate so
+the vGPU code can implement its commands.
 
-You're right, calling __vunmap_range_noflush() unconditionally like this is unsafe.
-A translation table entry may be cached in the TLB as the result of a speculative
-access, so we cannot tell that the range is not in the TLB,
+Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+---
+ drivers/gpu/nova-core/gsp/cmdq.rs |  2 +-
+ drivers/gpu/nova-core/gsp/fw.rs   | 14 ++++++++++++++
+ 2 files changed, 15 insertions(+), 1 deletion(-)
 
-I'm still polishing v6. Thanks for spotting this one, you saved me from planting another
-landmine!
-
-Thanks
-Best Regards
-Hao
-
-> 
->> +               }
->> +       }
->>
->>         return err;
->>  }
->> --
->> 2.25.1
->>
+diff --git a/drivers/gpu/nova-core/gsp/cmdq.rs b/drivers/gpu/nova-core/gsp/cmdq.rs
+index 44365958f87b..706754cf178b 100644
+--- a/drivers/gpu/nova-core/gsp/cmdq.rs
++++ b/drivers/gpu/nova-core/gsp/cmdq.rs
+@@ -1,7 +1,7 @@
+ // SPDX-License-Identifier: GPL-2.0
+ // SPDX-FileCopyrightText: Copyright (c) 2025-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ 
+-pub(super) mod gmc;
++pub(crate) mod gmc;
+ // No caller sends an RPC command: GSP_INIT and GSP_SUSPEND replaced the RPC commands that the
+ // driver used during boot and shutdown. The r000 GSP-RM still accepts RPC commands once it is up,
+ // so the RPC send and reply paths stay, and are built as dead code.
+diff --git a/drivers/gpu/nova-core/gsp/fw.rs b/drivers/gpu/nova-core/gsp/fw.rs
+index fa2600b0ebeb..7a2a45192c9a 100644
+--- a/drivers/gpu/nova-core/gsp/fw.rs
++++ b/drivers/gpu/nova-core/gsp/fw.rs
+@@ -716,6 +716,20 @@ pub(crate) enum GmcCommandId with TryFrom<Bounded<u32, 24>> {
+         ExecGenericBootloader = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_GENERIC_BOOTLOADER,
+         ExecHsBinary = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_EXEC_HS_BINARY,
+         GspSuspend = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_GSP_SUSPEND,
++        QueryVgpuProperties = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_VGPU_PROPERTIES,
++        QueryAssignedVfVgpuType = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_QUERY_ASSIGNED_VF_VGPU_TYPE,
++        BootloadGspVgpuPluginTask =
++            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_BOOTLOAD_GSP_VGPU_PLUGIN_TASK,
++        ShutdownGspVgpuPluginTask =
++            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_SHUTDOWN_GSP_VGPU_PLUGIN_TASK,
++        ShutdownGspVgpuPluginTaskComplete =
++            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_SHUTDOWN_GSP_VGPU_PLUGIN_TASK_COMPLETE,
++        CleanupGspVgpuPluginResources =
++            bindings::GMCAPI_COMMANDS_GMCAPI_CMD_CLEANUP_GSP_VGPU_PLUGIN_RESOURCES,
++        VgpuPluginTriggeredEvent = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_PLUGIN_TRIGGERED_EVENT,
++        VgpuMgrScrubGuestFb = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_SCRUB_GUEST_FB,
++        VgpuMgrAllocGspCeutils = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_ALLOC_GSP_CEUTILS,
++        VgpuMgrFreeGspCeutils = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_VGPU_MGR_FREE_GSP_CEUTILS,
+         MmuFaultQueued = bindings::GMCAPI_COMMANDS_GMCAPI_CMD_MMU_FAULT_QUEUED,
+     }
+ }
