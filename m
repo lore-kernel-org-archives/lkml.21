@@ -1,60 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=219.143.121.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796204130;
-	b=mbZjcMRuhuHAg/2i6sV0/duDgNvDxvmB6ElhGq31mveHYDBIwcU9Xn/dof8JNn9voW4Y
-	 rc+zNZnZQtzZ0MmkUIfkOXFV5lRdjb2GkhPxGswbsnYPbt8OfuGZ13DR09itYFoOoFQHu
-	 ft6AoGNwSwTfis0fXnEp39V6U/6W9573VCg67/J+uXIQg+D56ga2v5Wqvclph5Mfcb6iL
-	 xOHmfxCg93kAsQzUyD+G9s5M0QOaUyyjqfCK6sHUeXOWTzuQmulj1B+ebpd4fuWo6fBxh
-	 5sUW+APAf9qD7Shp2cPheG8PozGo24wghyR4HHlqF4Mh6ortJTKpGs1tWCjPdHcmpIg==
+	t=1796204136;
+	b=pJfFaJ68m6vFiP3uYetzb1PffUahubMT3q1Gxi+pAE+sgHqG8985aNzhMq30x19DWLVZ
+	 ODzUbGwIjB042cVcKVqArtqBn8IURyiSsb1CcAZA6AgHouBF7aqGqoQ/SRP6xmbYgapW1
+	 xG1RjROHW6SNL+FjwMmjJhEJIitB714nT1JECdlln5IxMe6YtrIDYIPhnFqIn6HY0uhyl
+	 Q7T3vH/lgz7vYPDz0MilfZf40fu/aanoabCYMuoXDfaB05+STxLIT9fZN7whuteGD/jQ9
+	 VUMcc2PNi5kBTDpiyfQ1YTZCp3NCXIFsdyEVpyQiaO7xVLTAjDWIjox6UtKpTwHvZ2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796204130;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dUR46Ii1YTkqRoAr+HPzpQFUnVpOOGLVmGvcm1zRqto=;
-	b=uSy4riGOjt/HiR6oqi+4BoVmKsn9k3J4Ob0fcdP2Y2YI/v3JzcMcewJPct0DKvdyVOYS
-	 1zOARbYDdH1rs8K9r28NJOzEOIN6Hla4/NK4KO5+KNpB4hinYxIoryQxH+MlXBfs1V2q/
-	 obpnOeT//+UrL5ON7l1CfE7rcY5wkuhqzEgv5LerzEujMC03+XR783pc5avyliYn77pdO
-	 5oz72xZVHQk31L7vXACYDDizXTA7pB75rnP1qYTzGaB5f2Iix/Jyvbl8bXH9uckU5CD8b
-	 DMccMOurDmchW3WMTnAORhJjzHOZn9xUil8ObqIJ1ULlOgKwDoJ/P3acmcaR6DtW+IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204136;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-FangMail-Miltered:X-FangMail-Envelope:X-FangMail-Bounce-Flag:
+	 X-FangMail-Outinfo:X-CLEAN:Message-Id:X-Fangmail-Anti-Spam-Filtered:
+	 X-Fangmail-MID-QID;
+	bh=8inOB5lbTYZHRGVfcS6kl50ZuF1athRBHup3knC32D8=;
+	b=tVB3RJLfJcHKmJCS17ibLSpe5vz0QguGB8+rHb0oSCdo40ToyPG7JiDUADEa7nuGgxU9
+	 K7KlL3GCtG+Rt4W/h0YJHUO4a9IepwHp1Prg0C2FL2e95cz1HvmxEl1/omlRPIhurK9CI
+	 qMgePyS3Pn+3h8CfiQiEmUYVUmOkc9bElo8RgVQud2/TkIve8a3xa3UqLVKhlWPR/jw8t
+	 i8qOoicPLN60UI3y7uLpMSc/DNIvdJw+PytZJHYDyCyw1ccUt63J3CEbidwph6Iq2pUKT
+	 XPH7n2WcRIMPhR5RoNI7xyPGb8Un9RYIAZ4Dxqw9wwqSitnTebk/ezQwHSlnvLtDN4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="W/snhsoJ";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=isoftstone.com;
+	spf=pass smtp.mailfrom=isoftstone.com;
+	arc=none smtp.remote-ip=219.143.121.9
+Received: from spam.isoftstone.com (smg.isoftstone.com [219.143.121.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 732D5606A31A;
-	Wed,  2 Dec 2026 09:35:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W/snhsoJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 643E31F0089C;
-	Wed,  2 Dec 2026 09:35:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796204129;
-	bh=dUR46Ii1YTkqRoAr+HPzpQFUnVpOOGLVmGvcm1zRqto=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=W/snhsoJluyNy++x+uYsgFxhnvFos3LBJ5JtYhIrv6stb0giC4qcZmMz66BkC85Pb
-	 ZhhoM0lvGUPk6MqZ/4m0+lrG4wcuWk2jzbtxpDL58FECBFxdZG3zCHqrqIU9ld6AOb
-	 eMxk4EHX3i0IaGICaQ/cEZ+Eht5P12sVjLegj/tj1RHbVwRzXKy0I6nrB87h6QSDJF
-	 QXLkI5rv+OjIUNIdD466bs89BznqLTFaSwf+ns0n5/LIihhq99wfDLboOM/lJ4gBwz
-	 3diXj1GbqrbzsIG6KiON4bQb4mzqe/eBO+ObEOS0XvhVsaPeeEvlFBsKrB09H8Pi0B
-	 nHjgFbdRJIPbw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Santosh Shilimkar <ssantosh@kernel.org>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Aneesh V <aneesh@ti.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Grant Likely <grant.likely@secretlab.ca>,
-	Benoit Cousson <b-cousson@ti.com>,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 7/8] memory: emif: Avoid __fls(0) and underflow in of_get_ddr_info()
-Date: Wed,  2 Dec 2026 09:33:54 +0000
-Message-ID: <144a9050516939f090b0e7e176b24e0e9ededaad.1796203994.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796203994.git.lee@kernel.org>
-References: <cover.1796203994.git.lee@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E4D6606A31A;
+	Wed,  2 Dec 2026 09:35:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E4D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=isoftstone.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=isoftstone.com
+Received: from ldzh.. (unknown [221.226.109.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: dlzhangak@isoftstone.com)
+	by spam.isoftstone.com (FangMail) with ESMTPSA id 4jfXg23kdKz5Z5R;
+	Wed, 02 Dec 2026 17:35:26 +0800 (CST)
+From: Daolong Zhang <dlzhangak@isoftstone.com>
+To: Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>
+Cc: kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Chenyi Qiang <chenyi.qiang@intel.com>,
+	Daolong Zhang <dlzhangak@isoftstone.com>
+Subject: [PATCH] KVM: x86: Validate all KVM_SET_VCPU_EVENTS inputs before mutating state
+Date: Wed,  2 Dec 2026 17:35:26 +0800
+X-Mailer: git-send-email 2.48.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,53 +59,83 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-TLS: YES
+X-ENVELOPE-SENDER: dlzhangak@isoftstone.com
+X-SOURCE-IP: 221.226.109.28 unknown Wed, 02 Dec 2026 17:35:26 +0800
+X-FangMail-Miltered: at fangwg01 with ID 6B0FE65E.001 by FangMail milter!
+X-FangMail-Envelope: 1796204126/4jfXg23kdKz5Z5R/6B0FE65E.001/221.226.109.28/[221.226.109.28]/ldzh../<dlzhangak@isoftstone.com>
+X-FangMail-Bounce-Flag: 1796204126.6B0FE65E.001
+X-FangMail-Outinfo: 1796204126/6B0FE65E.001/4jfXg23kdKz5Z5R/dlzhangak@isoftstone.com/1
+X-CLEAN: YES
+Message-Id: <1796204126.6B0FE65E.001.4jfXg23kdKz5Z5R@fangwg01>
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B0FE65E.001/4jfXg23kdKz5Z5R
 
-of_get_ddr_info() uses `x & (x - 1)` to test whether the "density" and
-"io-width" device tree properties are powers of two before calling
-__fls().  When either property is missing or zero, `0 & -1` evaluates
-to zero and __fls(0) is called, which has undefined behaviour.  Small
-power-of-two values (density < 64 or io-width < 4) also underflow when
-subtracting 5 or 1 from the bit index.
+In kvm_vcpu_ioctl_x86_set_vcpu_events(), the validation checks for
+KVM_VCPUEVENT_VALID_SMM (when !CONFIG_KVM_SMM) and
+KVM_VCPUEVENT_VALID_TRIPLE_FAULT (when KVM_CAP_X86_TRIPLE_FAULT_EVENT is
+not enabled) are performed after mutating vCPU state.
 
-Use is_power_of_2() and check the minimum valid values (64 Mb for
-density and 4 bits for io-width) before calling __fls().
+As a result, when KVM_SET_VCPU_EVENTS (or KVM_RUN with
+KVM_SYNC_X86_EVENTS) fails with -EINVAL on either check, KVM has already
+executed process_nmi(), overwritten exception/interrupt/NMI/SIPI state,
+and, in the triple fault case, even left nested virtualization and
+toggled SMM via kvm_smm_changed(), while returning early without queuing
+KVM_REQ_EVENT.
 
-Fixes: e6b42eb6a66c ("memory: emif: add device tree support to emif driver")
-Closes: https://sashiko.dev/#/bug/linux-c8a6e639-7c1a-4114-99be-f6df07f04fb4
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
+Move both checks to the top of kvm_vcpu_ioctl_x86_set_vcpu_events()
+before process_nmi() so that rejected calls leave the vCPU state
+untouched.
+
+Fixes: ed2351174e38 ("KVM: x86: Extend KVM_{G,S}ET_VCPU_EVENTS to support pending triple fault")
+Fixes: 4b8e1b32013d ("KVM: allow compiling out SMM support")
+Signed-off-by: Daolong Zhang <dlzhangak@isoftstone.com>
 ---
- drivers/memory/emif.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ arch/x86/kvm/x86.c | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/memory/emif.c b/drivers/memory/emif.c
-index 886c2ca0dc19..cb2c49028d6c 100644
---- a/drivers/memory/emif.c
-+++ b/drivers/memory/emif.c
-@@ -10,6 +10,7 @@
- #include <linux/cleanup.h>
- #include <linux/err.h>
- #include <linux/kernel.h>
-+#include <linux/log2.h>
- #include <linux/reboot.h>
- #include <linux/platform_data/emif_plat.h>
- #include <linux/io.h>
-@@ -892,13 +893,13 @@ static void of_get_ddr_info(struct device_node *np_emif,
- 	of_property_read_u32(np_ddr, "io-width", &io_width);
+diff --git a/arch/x86/kvm/x86.c b/arch/x86/kvm/x86.c
+index afcac1042947..2f64415fec2e 100644
+--- a/arch/x86/kvm/x86.c
++++ b/arch/x86/kvm/x86.c
+@@ -5650,6 +5650,16 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
+ 	    (events->exception.nr > 31 || events->exception.nr == NMI_VECTOR))
+ 		return -EINVAL;
  
- 	/* Convert from density in Mb to the density encoding in jedc_ddr.h */
--	if (density & (density - 1))
-+	if (!is_power_of_2(density) || density < 64)
- 		dev_info->density = 0;
- 	else
- 		dev_info->density = __fls(density) - 5;
++	if (!IS_ENABLED(CONFIG_KVM_SMM) &&
++	    (events->flags & KVM_VCPUEVENT_VALID_SMM) &&
++	    (events->smi.smm || events->smi.pending ||
++	     events->smi.smm_inside_nmi))
++		return -EINVAL;
++
++	if ((events->flags & KVM_VCPUEVENT_VALID_TRIPLE_FAULT) &&
++	    !vcpu->kvm->arch.triple_fault_event)
++		return -EINVAL;
++
+ 	process_nmi(vcpu);
  
- 	/* Convert from io_width in bits to io_width encoding in jedc_ddr.h */
--	if (io_width & (io_width - 1))
-+	if (!is_power_of_2(io_width) || io_width < 4)
- 		dev_info->io_width = 0;
- 	else
- 		dev_info->io_width = __fls(io_width) - 1;
+ 	/*
+@@ -5707,11 +5717,6 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
+ 			else
+ 				vcpu->arch.hflags &= ~HF_SMM_INSIDE_NMI_MASK;
+ 		}
+-
+-#else
+-		if (events->smi.smm || events->smi.pending ||
+-		    events->smi.smm_inside_nmi)
+-			return -EINVAL;
+ #endif
+ 
+ 		if (lapic_in_kernel(vcpu)) {
+@@ -5723,8 +5728,6 @@ static int kvm_vcpu_ioctl_x86_set_vcpu_events(struct kvm_vcpu *vcpu,
+ 	}
+ 
+ 	if (events->flags & KVM_VCPUEVENT_VALID_TRIPLE_FAULT) {
+-		if (!vcpu->kvm->arch.triple_fault_event)
+-			return -EINVAL;
+ 		if (events->triple_fault.pending)
+ 			kvm_make_request(KVM_REQ_TRIPLE_FAULT, vcpu);
+ 		else
 -- 
-2.56.1.911.g883d8bcb20-goog
+2.48.1
 
