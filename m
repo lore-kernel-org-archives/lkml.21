@@ -1,88 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796202665;
-	b=DWwJ77UBZhXGquf3TR0D+ogHdHHD9Cb5mGAM4JINYLSPWohxElDUGl+3c6wXGxKYYIRP
-	 +EqYM0PJhKN8cJzztacWEMwNtpG2Tjyf4voG5OpcWHWpqNDRxnIGEaW3hUdQn/Bi2gGqL
-	 KZ6DerSQHughh+t7I8FKx5E8RP5/MLvp61Noy7H74n4YypDFeHa1YapdhtJCTgTEIzjMC
-	 kTfvu3iW3og02cx5g6VXmQFjoFaEt0Rxi8vuA3qihsrngCKte4RcASJ48JUPPFArkmZB3
-	 JW1alBK33CKUdVdhkOM3q2jIBAlO5igBU+FJy4iNVzTTfcJetFb9pjQ9S+yi7Q7e71Q==
+	t=1796202732;
+	b=AJ8YPEBNRxxFwtpgWvfaW/Q14Kj0v0I2ga2zBSaGNRjDgrHa7ko7laTuvoxbN6qiKV2V
+	 3yQjT8FDkdmyOPf7ibyeosYyOCRKXAuR5/AuzitcT2bpUOkRtWheihYTG6pdWh6Ue2whX
+	 mEqiQxakOQ95CLgGkP1xbS61lo0OxgrzmhxBDOmw6/f73JWnPCq7pT//ZF3WRjIhBUXBY
+	 3udxAc22FhQa68Il8UUvOqn32CLHMVMiv8oJXJLJfVK7Zgv8eklicWrfzjbnvIa6wmD8L
+	 WbO6GbZD58DmiOJF1okW+xk1suci7sRf+d/8dXokEfVp2x7HnwZYbcEVClEMgqFyfTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796202665;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=BcqdIRcFQmGO3ivPf/H4oWqUwBi0uSxTYy0rM/eMXMo=;
-	b=tnK3ACf57DS5HwLebrcckxa4Bpuo9Kmaa+MWpBWKhJeF5yGTrMvfjpO1+sVn3IgtK6Vb
-	 ROqJ/HEKROnavvbn5A/nS6R7Jo/6O/yhwaszHyll8qUL9fKMacd1OW4mt/cCUY3VC1Fn6
-	 N1btKvkoaXMv4F2W03Cx8rx8e8AYcNArobDkUliQ3jmz1YVvFTwV69/eFLBkodxg5cY4A
-	 4TMWiE2rOzOB4SrVskIKhgflu7Y8d8R2i7JcspQyEJfuVMmovvm2th6mXf6rhSnmsetKt
-	 45sRFksKIDIxvUV2Syw6T4KfJ+0YKQZ8BnhbetXwZVOMclThJ3qSe631N4UcEiCEJfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796202732;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:Content-Language:To:Cc:References:From:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=4Q7XqV/lEcioUghgV6mdxs2NJcO2FQ667lhpTSPKKNg=;
+	b=uul1Df2b9lIU6+uG89F/3HD2IfjbVpr0iy//ftRyZ6TBJKHPNOgPs8b6ugWrRvV9SQB7
+	 9ey/SSlJ5YRitorXNrJ5j4S/Yv2w5OwCF6JbkFDLOf0/djgl1ondBnJpLisMS1LyZQTcE
+	 NsRw/D2pGPLRXHCxg2Jqc1jIpr3kAHqD44mu6nmxGxOw3AbfgHG1GRZ8GSyNv6mDYfdno
+	 hATTiasi/605xs1ZYU4iA85ARxRC3BEuRjMDJiTJnEPx37qQ6DltxSYW/TaJaz2xBeh6F
+	 OrxV0GcNhiekdRvZ9mZWr3+dwA/nVpPjLdfon9vEPe3542vCj4PlwhGWBUVdLJtw0Bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=ursulin.net;
-	spf=pass smtp.mailfrom=ursulin.net;
-	dkim=pass header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b="CMY/NDhA";
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvA4Eq48;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F158B606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:11:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F158B606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ursulin.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ursulin.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6C5606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:12:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=CMY/NDhA
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-4ac109a8a12so7576653f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 01:11:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=ursulin.net; s=google; t=1796202663; x=1796807463; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=BcqdIRcFQmGO3ivPf/H4oWqUwBi0uSxTYy0rM/eMXMo=;
-        b=CMY/NDhA7e2KNnMQaKG9wCZT87P2002cO78oCFH4rrSv0KvShlsXeccK+fhApPzdzp
-         nJmuTCeM/Mdbg+cHSEUCUYhnf+7yvYYvVRKBtxO5tTGklEKeh+s30wy6yB7x1l36xMYB
-         nrZzPHGDzjiawdIbNSVFSSJ3N0prwPzNMSBidaA3XODY6mzIEvKegKpNiGGXhIig+Gsi
-         GpzqSQVZld5Pukzs37ElupfYmikmSDinpGakcXb7zVM7RO9dqDkUjWkmpLFme2TcjugI
-         nRNbFrxYfc833uPwJ4CNVswndGqV8Pf3AFG0i+iLIYpGPjt3ybfGSsq4SYsjhZIQwQM0
-         oOYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796202663; x=1796807463;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=BcqdIRcFQmGO3ivPf/H4oWqUwBi0uSxTYy0rM/eMXMo=;
-        b=geiK83i3BZS7ZWW+rE0QHz2XhFfUz0dbtwovdtTw8PsdB96FSPr4eSvJQDJGlsfXwa
-         SbP2OJdmUVMmGFaqkyY1iaeIDw1ml6vzCHLvWrotk8Acox+1s+v+MHpuC8xcUjP4qIwu
-         3Wj15P+fVOOosIdemgBgmWDMrQes9+6yGNjx/Qw9mBB7kKcfDob3swgX0M4+EBzODAnL
-         kWnnojZh8tg251obuvLBIs95fOjg0xPoYWQTgP7b64LKn9yFGu67dKVgTHqfYDBGCN9D
-         c4ISL9ElgHOF9Fm+yrziGIyLvWFi/6M3Zivxf5J29m852nY/FnoLSXn7WHtxaf92Ftdr
-         SgEA==
-X-Forwarded-Encrypted: i=1; AL+hErFdQpFquZ/pgntQ1wZ26WX+DkqmkKpmelfLRa+ZhTwzobMSCMkmU0nclW0SgkJI8JJEt5Hl+vJ+v1HsLwM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qP/Z8RLV0IFQxBpuC4erz+8E1MsXNKYwl3yM2tDR1s4PeOGlG
-	y+0nV9yUzonDGIwK+CZKMZMIVeO01PZw4qe0TVpZ1PMy112PPqKuOZTilgjeemJs/x0=
-X-Gm-Gg: AZFdTZdaJ5LCHeGPyypOl1LP57nob67ibEYLPI6tuex1eNa9DhRUx0GVAwPSLogK/V5
-	QL5ZGSfC+bqSM5gM/pXoDGUuXyZFF6prJDq5wDp6RplNa2/FYKhOvp3rqzevNycGJUcLXXhioSu
-	+6BOSgPaMRnajN3uaeSX/wuY/wZNofRs0MCJpBYfxPeEku4jQbQRR38CMT+oSznrY57cW4Ejb0s
-	zeumGGBfEUf81U1lJPvxKxVA4LwXPEeC7TQ/SJC6iGNwJFHt+3mB2fygu0JIT/nU07E9jmQu/3l
-	xbh26vH7VP3uIwof5+0kw5Quys0tIcBK/jDVfH2xwbYIEeubYHGwbZ0DcuWj/f5ziXPdENGSrQd
-	WzslQSLy3LvcRXcNF1Spo4lFf26+aXbeHP56vPIaXmGHtH1fcaposFf2iElxecTWjVmbAybnAvs
-	0BGrpxgzONj9lKCnCBBzwHj54ZIhTHOmLAoWmyeLmA3jgESrNP45P6Q6rJO3mT6ud79zT+Inklr
-	YatPiZ3nOfao97MckC0lO0cu1rnDzGAQLao13csyVIdQay/oE5o5sUZ/taykWgbVruH3Mvm7omj
-	x/q2Vbw5tEl8bd1B1Vtew7tGiTSbW2FGssPKOwTNX5qq
-X-Received: by 2002:a05:600c:3b1a:b0:4a7:8fe8:130c with SMTP id 5b1f17b1804b1-4bb8881d4damr839297545e9.28.1796202663100;
-        Wed, 02 Dec 2026 01:11:03 -0800 (PST)
-Received: from [192.168.0.116] ([81.79.79.1])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb906635c7sm737736515e9.2.2026.12.02.01.11.02
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 01:11:02 -0800 (PST)
-Message-ID: <0efbca00-a2d6-4602-9e97-ee3d1573cb73@ursulin.net>
-Date: Wed, 2 Dec 2026 09:11:02 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dvA4Eq48
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 766D91F00893;
+	Wed,  2 Dec 2026 09:12:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796202731;
+	bh=4Q7XqV/lEcioUghgV6mdxs2NJcO2FQ667lhpTSPKKNg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=dvA4Eq48Vad+zPoBrC2UU8r4fXid12RzwHldfTJ6C2l51lLOAURxiHv+q7ZjPG5co
+	 NeLdkkhMupdenZFMD928t0OrMY6OPZLrgHpolnaYW71MDDwK2bPvUFAe+XGfLTmTNo
+	 ZQI34CpRnKrc5dJaZKyxIzUjI44yvWRqAXLDNS49AO1Di9pELj1KrMiA6QZa/aO1UU
+	 /iNJb2z06kwTeuASoZiLhtBz6AstT3IVicPqpH8cyKJTJXNI+FBPu4naF2NvQmm5dO
+	 qktNak5fXtR8eWJUvH7/m4d/aAqtRrYiXT2XiGL6T76L4Xk/fxcsENRlUPM+/jyDCJ
+	 RBlNgzsb289mQ==
+Message-ID: <e668e44e-fedc-4d89-b964-f0cff4a94db1@kernel.org>
+Date: Wed, 2 Dec 2026 10:12:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,128 +52,124 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/2] drm/sched: Eliminate NOP dependencies at insertion
- time
-To: Boris Brezillon <boris.brezillon@collabora.com>,
- Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
- Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
- Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Sumit Semwal <sumit.semwal@linaro.org>,
- =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
- Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
- linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
- linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
-References: <20261202-panhtor-dep-skip-v3-0-81c141ee0461@collabora.com>
- <20261202-panhtor-dep-skip-v3-2-81c141ee0461@collabora.com>
-Content-Language: en-GB
-From: Tvrtko Ursulin <tursulin@ursulin.net>
-In-Reply-To: <20261202-panhtor-dep-skip-v3-2-81c141ee0461@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Subject: Re: [PATCH] mm/compaction: do not skip the free scanner's periodic
+ lock drop
+Content-Language: en-US
+To: "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, David Hildenbrand <david@kernel.org>
+Cc: Mel Gorman <mgorman@techsingularity.net>,
+ Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>,
+ Brendan Jackman <brendan.jackman@linux.dev>, Zi Yan <ziy@nvidia.com>,
+ Dev Jain <dev.jain@arm.com>, linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org, kernel-team@meta.com,
+ Harry Yoo <harry@kernel.org>
+References: <20261116125746.2897395-1-kas@kernel.org>
+From: "Vlastimil Babka (SUSE)" <vbabka@kernel.org>
+Autocrypt: addr=vbabka@kernel.org; keydata=
+ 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
+In-Reply-To: <20261116125746.2897395-1-kas@kernel.org>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
+On 11/16/26 13:57, Kiryl Shutsemau (Meta) wrote:
+> isolate_freepages_block() drops zone->lock, checks for a fatal signal
+> and calls cond_resched() at every pfn that is a multiple of
+> COMPACT_CLUSTER_MAX.
+> 
+> With a stride above one, the scan steps over a compound page, or over a
+> high-order free page it has just isolated, to a pfn that is not a
+> multiple of the stride.  From there it never reaches a multiple of
+> COMPACT_CLUSTER_MAX, so the rest of the pageblock is scanned without the
+> check, possibly with zone->lock held and interrupts off.
 
-On 02/12/2026 09:00, Boris Brezillon wrote:
-> All dependencies get added through drm_sched_job_add_dependency() or
-> variants that call drm_sched_job_add_dependency() internally. At this
-> point, the job is already attached an entity, and we can do the
-> same-entity check there, so we don't insert the fence in the XArray in
-> the first place.
+I'm adding this paragraph here:
+
+On the other hand, the lock drops can become more frequent than intended
+and thus making scanning progress slower with a stride above one or in
+the presence of high-order pages.
+
+> Count probes instead, and check every COMPACT_CLUSTER_MAX of them.
 > 
-> Note that we keep the elimination logic in
-> drm_sched_entity_add_dependency_cb() too, because dependencies returned
-> by ::prepare_job() could also potentially be coming from the same
-> entity.
-> 
-> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> Fixes: 4fca9730c51d ("mm, compaction: sample pageblocks for free pages")
+> Signed-off-by: Kiryl Shutsemau (Meta) <kas@kernel.org>
+
+Applied to page_alloc/for-7.5/misc, thanks!
+
 > ---
->   drivers/gpu/drm/scheduler/sched_entity.c |  8 +-------
->   drivers/gpu/drm/scheduler/sched_main.c   |  5 +++++
->   include/drm/gpu_scheduler.h              | 20 ++++++++++++++++++++
->   3 files changed, 26 insertions(+), 7 deletions(-)
+>  mm/compaction.c | 12 +++++++-----
+>  1 file changed, 7 insertions(+), 5 deletions(-)
 > 
-> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
-> index 03e68b4102d5..39419b3ac552 100644
-> --- a/drivers/gpu/drm/scheduler/sched_entity.c
-> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
-> @@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
->   	struct dma_fence *fence = entity->dependency;
->   	struct drm_sched_fence *s_fence;
->   
-> -	if (fence->context == entity->fence_context ||
-> -	    fence->context == entity->fence_context + 1) {
-> -		/*
-> -		 * Fence is a scheduled/finished fence from a job
-> -		 * which belongs to the same entity, we can ignore
-> -		 * fences from ourself
-> -		 */
-> +	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
->   		dma_fence_put(entity->dependency);
->   		return false;
->   	}
-> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
-> index 85a49e219837..5f123a5e39ff 100644
-> --- a/drivers/gpu/drm/scheduler/sched_main.c
-> +++ b/drivers/gpu/drm/scheduler/sched_main.c
-> @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
->   	if (!fence)
->   		return 0;
->   
-> +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
-> +		dma_fence_put(fence);
-> +		return 0;
-
-I thought we could be braver and unwrap, snipping at the root much more 
-than just the plain fences. As written it is not super exciting, but I 
-am also not saying the two have to come together. It can be considered 
-as a follow up.
-
-> +	}
-> +
->   	/* Deduplicate if we already depend on a fence from the same context.
->   	 * This lets the size of the array of deps scale with the number of
->   	 * engines involved, rather than the number of BOs.
-> diff --git a/include/drm/gpu_scheduler.h b/include/drm/gpu_scheduler.h
-> index 3b0978fa8cf0..b2e9f6df68e6 100644
-> --- a/include/drm/gpu_scheduler.h
-> +++ b/include/drm/gpu_scheduler.h
-> @@ -734,6 +734,26 @@ void drm_sched_entity_modify_sched(struct drm_sched_entity *entity,
->   				   struct drm_gpu_scheduler **sched_list,
->   				   unsigned int num_sched_list);
->   
-> +/**
-> + * drm_sched_entity_can_skip_dependency() - Check if a dependency can be skipped.
-> + * @entity: entity the dependency will be waited on
-> + * @fence: fence representing the dependency
-> + *
-> + * Returns true if the dependency can be skipped, false if it can't.
-> + */
-> +static inline bool
-> +drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
-> +				     struct dma_fence *fence)
-> +{
-> +	/*
-> +	 * Fence is a scheduled/finished fence from a job
-> +	 * which belongs to the same entity, we can ignore
-> +	 * fences from ourself
-> +	 */
-> +	return fence->context == entity->fence_context ||
-> +	       fence->context == entity->fence_context + 1;
-> +}
-
-I'd put this into sched_internal.h unless we know someone really wants 
-to use it and has a good enough reason.
-
-Regards,
-
-Tvrtko
-
-> +
->   /**
->    * struct drm_sched_pending_job_iter - DRM scheduler pending job iterator state
->    * @sched: DRM scheduler associated with pending job iterator
+> diff --git a/mm/compaction.c b/mm/compaction.c
+> index f1b2060eb201..4465c1551406 100644
+> --- a/mm/compaction.c
+> +++ b/mm/compaction.c
+> @@ -579,7 +579,7 @@ static unsigned long isolate_freepages_block(struct compact_control *cc,
+>  				unsigned int stride,
+>  				bool strict)
+>  {
+> -	int nr_scanned = 0, total_isolated = 0;
+> +	int nr_scanned = 0, nr_probes = 0, total_isolated = 0;
+>  	struct page *page;
+>  	unsigned long flags = 0;
+>  	bool locked = false;
+> @@ -599,13 +599,15 @@ static unsigned long isolate_freepages_block(struct compact_control *cc,
+>  		/*
+>  		 * Periodically drop the lock (if held) regardless of its
+>  		 * contention, to give chance to IRQs. Abort if fatal signal
+> -		 * pending.
+> +		 * pending. Count probes rather than pfns, as the scan does not
+> +		 * always land on a multiple of COMPACT_CLUSTER_MAX.
+>  		 */
+> -		if (!(blockpfn % COMPACT_CLUSTER_MAX)
+> -		    && compact_unlock_should_abort(&cc->zone->lock, flags,
+> -								&locked, cc))
+> +		if (!(nr_probes % COMPACT_CLUSTER_MAX) &&
+> +		    compact_unlock_should_abort(&cc->zone->lock, flags,
+> +						&locked, cc))
+>  			break;
+>  
+> +		nr_probes++;
+>  		nr_scanned++;
+>  
+>  		/*
 > 
+> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
 
