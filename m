@@ -1,57 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796242981;
-	b=wdfZxf4xEa8Fer7mhlCYNmZrVSzg/0/acJ4M7pbvX0wJB5ktcYTXiELPjMWPlSu9va6i
-	 5kY0SmZVcgA6CAj7UG89esRoMA3fG9M9pjOXptbMH6IE+q02Osan5dKjy52JCeRaM6c/j
-	 rADWDLEM16QjafLYD5LGdb4rKfbZS4G/x4wCcdvaJPk0+y3K4ByLjvEpGieD6zFI1DINs
-	 o/6hZkZSATMveVZU2c9I8R/4ZrbnG8LrpNuJFxQI7x9R9/8FquW1LrNXkNWP8r2IU9AIj
-	 0L5XDa+W3WKktwc/tbvfhbNtxHHIUmcccwXQ6gp5/tauM3xxMxM+rhWQ5pW5QO3CtLw==
+	t=1796242987;
+	b=2rrd2HalMw08uY22reE4hgZKo5+GLBqW1CglMcs+2sZ5q1zcDLqKBTmd1IAIQoiltS47
+	 mG4n0vUaU+GIjyZsNGOdoQ9hyujkJw2/k1FCL76YqHi/ZwHGeXM85e63b2CqLFneTJ57n
+	 QhK2scjs9EMnRBHcPK4CZ9idwVafr+jpkrBc097pK3fYyvOXiUyUsmvfMVSs0slXTMmMy
+	 A2narSyfAEtqMoHUyFRjb7Ve6v9QHLu3RjSoAZFIuyX5mvDu9N/DjTMrrOFeoIwcKCp/9
+	 wm3S/KAXSEWa0orRqUjHO7gGR4DEo+F1xWXqXAuMliB5qLTWHxfgGBi0oZwdFmQuBUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796242981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796242987;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=1HNADMvQRWQwJ5ca6Gbd2RiUxve8SHIFF+3PcKHXEDs=;
-	b=FvCA8UnBXN6MkAzPEwsONF6nMouXsuoX2wPmCLnPMg0YgKquD0XOPBfMPQJ5Y6Sf6Cma
-	 SEceC6gBINRQ5fWd9p2RCIWRAtd0oo8R2A5mB6Lc9V84I0VvJCSdkoh2H0CuNk+am9Lcz
-	 t31I8MHtLUePSeXp2xzuAzB7Hu1ew5AK4YgtajiZ7XCxXRTMGTSclCn4+fq7ecwM2CG5I
-	 ksURPdk4jeThJQyGvpSrhxXFscpxATtcsTLpbg1eqSyHWOtS1oRt1DYXNZJ3J9s6wC6d9
-	 /X8nsW7d4dHQmhRufRL2H6MpYYR372vNgrX9/leBz5a/KzceDIgxz44Pu/q8/K/UOSg==
+	bh=CCl/Itae2C4tPa40qy4B01z13D6yp9aWSyueEsyleMw=;
+	b=LqetOH1mNt7zc234wk5aY1qpeKvav833DsAxhrtugCwmVEhK49/rzPumjCWrFDGb9AJr
+	 czhxZCjkvTnS5uxtkM30tvWw7ejgbT/mkoxuugfVHJTyDuK1C4wDixMaNqxwOmFCr7tVj
+	 sfUmhkSLyf57C6kXQQ57cSUv5U6dIBrY0e7PgTBRjUlMKmcjONcNMb7QiDE6ZQgSBr00J
+	 ldQACJkWy2383yDmAhrOAOJy86OMrOVpnYZWVMalLkGvXbcHaD4234L5EXSTiD7yTiHct
+	 Xd0uFAOIRJTyqZbZuGmXdfpYNQk626t+nqVxlV81vxNrkV6cZFfph92aT/IbgWL3sUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKPwy+oo;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="G/ZlAMkC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64579606A681;
-	Wed,  2 Dec 2026 20:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 078A7606A33E;
+	Wed,  2 Dec 2026 20:23:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iKPwy+oo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 351B71F0093A;
-	Wed,  2 Dec 2026 20:22:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=G/ZlAMkC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 74A581F0089F;
+	Wed,  2 Dec 2026 20:23:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796242980;
-	bh=1HNADMvQRWQwJ5ca6Gbd2RiUxve8SHIFF+3PcKHXEDs=;
+	s=k20260515; t=1796242986;
+	bh=CCl/Itae2C4tPa40qy4B01z13D6yp9aWSyueEsyleMw=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iKPwy+ooWW0sD4b542RvTXpUZZlK8HKdU5Ize1w7sKDaeIwrn8Cxc69VBCWvq6ouT
-	 9A+BVFB4W7X0kqe3GaV0uJqJY8wSrSeYk2LNgY+GM90sxUk+i4pixiydpGpu63CyT9
-	 sRQpN/lFhhX+nTXfJA1wJ1/g4Eh9qn/iwVkIswk6rjvopjHs57nzOuSkj8Dd9Dg/Ph
-	 A8vAJQ5y2H4mqff6xO/0ITppbOBvbnnn48tsX2AUEcm54EM77vKyJVW/OdQxS4S2kA
-	 Rp8fdqQrz32XzZratQHE/DkKWHBm0ylVAEPx9L+GuM4KJmfXDPwpZFjWJLn6EzoHIN
-	 6OK7su0tYJ8cw==
+	b=G/ZlAMkCgy/VDw0KvlYAj8bioiclqLj4qNGC6+dKpAMZSFdHmWTzaYnLZvnlEraSE
+	 EPl8kZTn0FXR2mkEClAbTuWmmPmM+MRvZjo15ct1/Q+sRRutwujamNQXEm1zYhC1DX
+	 OSOcyHd4XXTeUsceeXbezJfQLvDAGR1JXADQ/3AP8qw7zMiLLmHPE4DD2zrrcwoXCL
+	 Fk4Oc6v/Mv73xiskh+olrQ1WAC5toP/SIdOJfBLPm1Wu+awUP5Hz7Wba7mZlPk0HB8
+	 KIxpiEimctPr/owTtT2//74Csl0wId62oTXlL7VHHJV6esw9nyKMGQz5WFgZIJP24h
+	 sDHXAx+tDpbwA==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	"Mark A. Greer" <mgreer@mvista.com>,
-	Alexander Bigga <ab@mycable.de>,
 	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Gary Bisson <gary.bisson@boundarydevices.com>,
-	linux-rtc@vger.kernel.org
-Subject: [PATCH v2 05/10] rtc: m41t80: use devm helpers for square-wave clock registration
-Date: Wed,  2 Dec 2026 20:22:34 +0000
-Message-ID: <60f1df7bae6f4a373512a76238ea4adfea55da17.1796242916.git.lee@kernel.org>
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	dmitry pervushin <dpervushin@embeddedalley.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rtc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Peter Hartley <peter.hartley@sigmatel.com>,
+	Wim Van Sebroeck <wim@iguana.be>,
+	Wolfram Sang <wsa@kernel.org>
+Subject: [PATCH v2 07/10] rtc: stmp3xxx: unregister child watchdog platform device on unbind
+Date: Wed,  2 Dec 2026 20:22:36 +0000
+Message-ID: <e055dc62e1d7f3a802d0373bee59fcdfc2cfdade.1796242916.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796242916.git.lee@kernel.org>
 References: <cover.1796242916.git.lee@kernel.org>
@@ -67,21 +73,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-m41t80_sqw_register_clk() registers m41t80->sqw and its OF clock
-provider using unmanaged clk_register() and of_clk_add_provider(), and
-neither probe failure nor driver unbind unregisters them.  Because
-m41t80->sqw is embedded inside the devm-allocated m41t80_data
-structure, unbinding the device or failing devm_rtc_register_device()
-frees m41t80_data while leaving the clock and OF provider registered,
-causing a resource leak and a use-after-free when clock callbacks or
-debugfs clk_summary access sqw_to_m41t80_data().
+stmp3xxx_wdt_register() creates and registers the child
+"stmp3xxx_rtc_wdt" platform device without tracking or unregistering it
+when the parent RTC driver unbinds, and also assigns static wdt_pdata
+directly to dev.platform_data where platform_device_release() passes it
+to kfree().  After unbind, devres unmaps rtc_data->io and frees
+rtc_data while the parent drvdata is cleared, so subsequent watchdog
+operations or reboot notifications invoking stmp3xxx_wdt_set_timeout()
+dereference torn-down parent state.
 
-Use devm_clk_register() and devm_of_clk_add_hw_provider() tied to the
-I2C client device so both the provider and clock are automatically
-unregistered before m41t80_data is freed.
+Register the child platform device via platform_device_register_data()
+so its platform data is heap-allocated, and tie
+platform_device_unregister() to the parent device with
+devm_add_action_or_reset() so the watchdog device is torn down before
+parent resources are released.
 
-Fixes: 1373e77b4f10 ("rtc: m41t80: add clock provider support")
-Closes: https://sashiko.dev/#/bug/linux-4d3dfb5c-0f65-4bb5-94e8-653bc0543df5
+Fixes: 1a71fb84fda6 ("rtc: stmp3xxx: add wdt-accessor function")
+Closes: https://sashiko.dev/#/bug/linux-4ddbfe9c-a03c-4a01-a3ce-357545121630
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
@@ -89,32 +97,67 @@ Signed-off-by: Lee Jones <lee@kernel.org>
 v1 => v2:
  - No changes
 
-Cc: "Mark A. Greer" <mgreer@mvista.com>
-Cc: Alexander Bigga <ab@mycable.de>
 Cc: Alexandre Belloni <alexandre.belloni@bootlin.com>
-Cc: Gary Bisson <gary.bisson@boundarydevices.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>
+Cc: dmitry pervushin <dpervushin@embeddedalley.com>
+Cc: linux-arm-kernel@lists.infradead.org
 Cc: linux-rtc@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Peter Hartley <peter.hartley@sigmatel.com>
+Cc: Wim Van Sebroeck <wim@iguana.be>
+Cc: Wolfram Sang <wsa@kernel.org>
 
- drivers/rtc/rtc-m41t80.c | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ drivers/rtc/rtc-stmp3xxx.c | 29 +++++++++++++++++------------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/drivers/rtc/rtc-m41t80.c b/drivers/rtc/rtc-m41t80.c
-index 1385cb43864b..f2769ac94acf 100644
---- a/drivers/rtc/rtc-m41t80.c
-+++ b/drivers/rtc/rtc-m41t80.c
-@@ -604,9 +604,10 @@ static struct clk *m41t80_sqw_register_clk(struct m41t80_data *m41t80)
- 	of_property_read_string(node, "clock-output-names", &init.name);
- 
- 	/* register the clock */
--	clk = clk_register(&client->dev, &m41t80->sqw);
-+	clk = devm_clk_register(&client->dev, &m41t80->sqw);
- 	if (!IS_ERR(clk))
--		of_clk_add_provider(node, of_clk_src_simple_get, clk);
-+		devm_of_clk_add_hw_provider(&client->dev, of_clk_hw_simple_get,
-+					    &m41t80->sqw);
- 
- 	return clk;
+diff --git a/drivers/rtc/rtc-stmp3xxx.c b/drivers/rtc/rtc-stmp3xxx.c
+index 7afcd14aeee5..98c2f8579689 100644
+--- a/drivers/rtc/rtc-stmp3xxx.c
++++ b/drivers/rtc/rtc-stmp3xxx.c
+@@ -92,24 +92,29 @@ static void stmp3xxx_wdt_set_timeout(struct device *dev, u32 timeout)
+ 	}
  }
+ 
+-static struct stmp3xxx_wdt_pdata wdt_pdata = {
++static const struct stmp3xxx_wdt_pdata wdt_pdata = {
+ 	.wdt_set_timeout = stmp3xxx_wdt_set_timeout,
+ };
+ 
++static void stmp3xxx_wdt_unregister(void *data)
++{
++	platform_device_unregister(data);
++}
++
+ static void stmp3xxx_wdt_register(struct platform_device *rtc_pdev)
+ {
+-	int rc = -1;
+-	struct platform_device *wdt_pdev =
+-		platform_device_alloc("stmp3xxx_rtc_wdt", rtc_pdev->id);
+-
+-	if (wdt_pdev) {
+-		wdt_pdev->dev.parent = &rtc_pdev->dev;
+-		wdt_pdev->dev.platform_data = &wdt_pdata;
+-		rc = platform_device_add(wdt_pdev);
+-		if (rc)
+-			platform_device_put(wdt_pdev);
+-	}
++	struct platform_device *wdt_pdev;
++	int rc;
+ 
++	wdt_pdev = platform_device_register_data(&rtc_pdev->dev,
++						 "stmp3xxx_rtc_wdt",
++						 rtc_pdev->id, &wdt_pdata,
++						 sizeof(wdt_pdata));
++	rc = PTR_ERR_OR_ZERO(wdt_pdev);
++	if (!rc)
++		rc = devm_add_action_or_reset(&rtc_pdev->dev,
++					      stmp3xxx_wdt_unregister,
++					      wdt_pdev);
+ 	if (rc)
+ 		dev_err(&rtc_pdev->dev,
+ 			"failed to register stmp3xxx_rtc_wdt\n");
 -- 
 2.56.1.911.g883d8bcb20-goog
 
