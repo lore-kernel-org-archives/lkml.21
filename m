@@ -1,109 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.21
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796245391;
-	b=B+U5CcGmBPsAZf9chzEWurLJNcGtkYxGWxslbXAWMGnZSvb4nccubkj3vbs4kgDT+RW4
-	 swT5+0Qe/e82EvNAAjUzET/ZkpPwd6DH/3uHiXnvaEEzEcDbatMxxpaYyu1v2IV25Hb+6
-	 L+gBsa2mSlLGw2oWn0W+dKaMwGDaGpv1lpX2ENkZaIxfRshB5Wrh1YYKGy0m0CVLMgJW5
-	 8BKnhYtF0omVRHMoouSTm+WZ4g0UUPtFyRX/GEnnN+sJeqgVhsK/7QEg9jBtlEK1LPrCX
-	 TNPP9ZoKnlZudb+QNkjkCXVO17nO0I8uS1oGPwqF3xinTvXrUfj35T4FCIk0NeK8gzw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796245391;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Uy+Gd4zwT1mka7QTO1u8n9jJ8i7o2KCPe1RiWxUDbaw=;
-	b=oDwTPRO40GJdPu9h1cNdA5VO+mrSZu6KteEg4ia/0rUJ/y9tcRDa2PMFJQDXrkxbCgkp
-	 cHr2VvwtzVYrLJLlQ8O4gK3lL1Th26t9bpdOWV3U/uEkUom3CsjrzEJW0qubsf1kKa7jt
-	 TzdoqHuuTDx55IgAjZprxgGo+RolDUCFixVJ3Ju97epmut6G4mVwdtzvNMKceZrJcd6eu
-	 kxXTPw5dCE4VzXb4GGXzpIyZ8rv7WWikc9X5CARqw1NXOcvOcK1uJ+s5VkbVA3n0Vrx9q
-	 Hod7IzcJ2zsfmEg5+bjQYpzpGPFnDGoN8Ae2jZsW+qCPS9OhKf6JJ56VUztDdkt/x4A==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=U5wiaTSP;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.46.21
-Received: from CO1PR03CU002.outbound.protection.outlook.com (mail-westus2azon11010021.outbound.protection.outlook.com [52.101.46.21])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796245413;
+	b=REIw8O4C/dCKW2n4phnQIA+IbfyJLsRpsN87vT0EyYnl3D5Ieoczj0n4ThDAe7EEjo/1
+	 rK4b8jROPf+OszopICik4QEltxsZ9eYd79gwaxePvnthp21Z8zQvv1O/vG5pCPnMFz+ix
+	 /xRboRZZIY2hKHfnbx1VtmpRSok46hAlbTKcJvoo7ChWpw8QSfv/QEJemgQ3YdMyx489v
+	 pt6byDOLKzX9svV9YROCcDz12GozokVss07d+uZ+69T1XVDDgw93HkwoscRNpBjtsSbiB
+	 6tEuAMPn90fRjS00kcWxuJ3doeeK922avQgzFM5xU7yUeHSGmGe4exJNaz+CGyx41gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796245413;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=IyN54lSKqw7MvMwkunNGQppa8vtuB43jF/7iMfBwP8g=;
+	b=yDRB5cT8LYYycE4jIx66NzRJkFaNI7GlwrU3uAGA26B9aopK5f1eVfWRvJWFGJ4EMj0R
+	 d+5yfXbYC8NK/toB9SfMwej0nzbJnXMg0PGBf6IseHOXjZ+PsCHlbsSW5QgOeruNRT9Rb
+	 QWV7t6BCgqJTkWSmeNLByKv7AwFH7BfSFlmJvq4d31jaU1ErMLX5xEGg2QDkRlqmLdWGY
+	 9aDrYraH9QhOngIHjniLS9NByNC3Liem+sUcbf4JrZALN1DswsJNCpLqC2NAQevHu+dfa
+	 sCdaAz/fMWspavFS9l05tgtOH/kZAHqQVAT72pXotRTWVJiVHwEOA0bBuSWmCqim1TA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qpgdg10x;
+	arc=none smtp.remote-ip=74.125.224.48
+Received: from mail-yx1-f48.google.com (mail-yx1-f48.google.com [74.125.224.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8836606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:03:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8836606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62CF8606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 21:03:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62CF8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=U5wiaTSP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=JA3FTF6BWrgYrYFkbpdkScILxBSsgAJ7vEWWaYyGu9aYtuKqRQd9k9FrZb/1MgXFJ+rI2IEaB/2w//2JHRlMFe0Xkm6Jnfj925a1J9QFKiFvtWRBOMJPws2ikYaw1g9uA1Jc8W+eHtWsGgj+GHxgLTdvdr4w89Q+X1W4x/IaoagwTm578oa2trZpwMwMNrVClkJLPm1egKRqSwYKblV5VvNwnk1Ei00VK1A5EtgT+vnT+7PuqAEGscVw2yvJGFc9K5RbEEPicDLpDPtTjkP1mnfdJjkvdZDO9yhE0gdMn0Hj7jng0vWTeE4aYMjxVjny9pY//jK/plMlKdbhrKA9cQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Uy+Gd4zwT1mka7QTO1u8n9jJ8i7o2KCPe1RiWxUDbaw=;
- b=PzR0IcZl0/AwCVHQ8qrzKlotRhmsBejiU83s9qw0W+6igpXQRDZKlgCz9GvL8t79cv+fZsY+Rrxwo8a+qVaNgIvXMjsmRw7uD86hFi1DBbm9N3ZBdh8dI+aofCv4x29aP5EYHDs8xYzdRaDJlxv2+ry4WhXRFKA+/Ih8wn6gdwHnDiNE0ggIXAtXtfpOOuMXd1JA5bF4YO6EEhsnXBi9ETly33CxLxBPWOvqpIWp7aj5dMZehDpGo6rA5RauRU4njhnk9AWl2rvqCLJ2IswQ+HNHmpSdik3cz8EEe9x0ZYNsZa2zFaW9JxFaQWpM2lcthx+cqpQGb4sH5qxe7aFVGg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=kernel.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Uy+Gd4zwT1mka7QTO1u8n9jJ8i7o2KCPe1RiWxUDbaw=;
- b=U5wiaTSP3OtUUiZIDqSI4qXTcsuLHXv98DNvSdHYYayYruoEfyVhiOHlbhZs1Ay0x9DsApZ0FRa8aMijTR5JrCMzi9X6ynhj0OjukWjTPwtIJbv3D/LFwXBzRoX2StqLVfhrN5N+ri7U7d/yFZkKAuWJwbJdAC9qIOo44BmE3eU=
-Received: from CH0PR13CA0021.namprd13.prod.outlook.com (2603:10b6:610:b1::26)
- by IA5PR12MB999300.namprd12.prod.outlook.com (2603:10b6:208:608::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 21:03:02 +0000
-Received: from DS8PEPF000000E3.namprd05.prod.outlook.com
- (2603:10b6:610:b1:cafe::92) by CH0PR13CA0021.outlook.office365.com
- (2603:10b6:610:b1::26) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 21:03:02 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- DS8PEPF000000E3.mail.protection.outlook.com (10.167.23.200) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 21:03:02 +0000
-Received: from satlexmb10.amd.com (10.181.42.219) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 15:03:02 -0600
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 15:03:01 -0600
-Received: from xsjlizhih51.xilinx.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 2 Dec 2026 15:03:01 -0600
-From: Lizhi Hou <lizhi.hou@amd.com>
-To: <ogabbay@kernel.org>, <quic_jhugo@quicinc.com>,
-	<dri-devel@lists.freedesktop.org>, <mario.limonciello@amd.com>,
-	<karol.wachowski@linux.intel.com>, <max.zhen@amd.com>
-CC: Lizhi Hou <lizhi.hou@amd.com>, <linux-kernel@vger.kernel.org>,
-	<sonal.santan@amd.com>
-Subject: [PATCH V1] accel/amdxdna: Downgrade user triggered error messages to debug
-Date: Wed, 2 Dec 2026 13:02:55 -0800
-Message-ID: <20261202210255.3268104-1-lizhi.hou@amd.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qpgdg10x
+Received: by mail-yx1-f48.google.com with SMTP id 956f58d0204a3-67db35e7953so13848141d50.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 13:03:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1796245411; x=1796850211; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IyN54lSKqw7MvMwkunNGQppa8vtuB43jF/7iMfBwP8g=;
+        b=Qpgdg10xhqHrHLqIgFKTK9h5QJ+2g2IR0QbC0QiggnN7R6A42ycRSvLwHRb2gxJLYk
+         DdjCugg0u3AZlN2OLMzBYUE2FWa+n8sMMEn8u5wk4avgCMKYpojSzGvGfAGiFhKKQ5zi
+         qlJFEY6avseAOJJEwToNJ8FlIou1IRGMNmgm6BsFMKzNSMWIgAKktyMRC8Td7F4WlFE9
+         t4qRIQjPNPwMsAAMoGnaQFBcTHqV/eJCbLe2gtHZ+ihqb1xBFbS+WbdDtS5nfMwhf+gF
+         XXZwkH/1yN/jCTm+cjc/pB7MZrHjfDCotWyKdLg7+HGI/QwToj5f9u0lRv8kfBPz/eCu
+         0azw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796245411; x=1796850211;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=IyN54lSKqw7MvMwkunNGQppa8vtuB43jF/7iMfBwP8g=;
+        b=Abp7b26ZzuSgQK63jvM+Lwgh4RKm8laNW+98vJkXVnF1bxkVlpIDPnihT9gdTHA7FX
+         Iq9SCXg5/OvswF3M1cnBEigH3g/TSQBYTy1tyZXfRzMVbPghNKuMzezOtTqWSd3hiayk
+         AT4/rnOIFbvx5WhaitrZqYPTPqSfqdpu01mxJPOJlXBTZQHt8Qwd7QQ8jHza7/1rR9TY
+         7cXkSw0wKVFJfnLu1AC+NZBZwx+KWspLiVoB6jikbdiUGrcbYEbdpHA9wBDcb+LUumWP
+         qufaZ8r1sStH7wLP73rX5txKJbeHpZhF4hb9337EPbuRteXmdNrM3hE29XpVbEj8LskK
+         5xnw==
+X-Forwarded-Encrypted: i=1; AL+hErEvOAiiFkiG8cspXoULaeKKKOtYxlRQZ4HzUpxT4yyw0s98mp1TKZsb4WBDZIXEAnXt0HqxdbKWbr0357k=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+5ZGMvn8ABSo88WB5inE4xLNYTx8z0CqE74GXBhfz/nekIX0Ib
+	Q2fK6Ir/VKcecAfV36RUUB/Dvo0db0ZgtpqB1zRIr0jzTYU4fmLnDLtHVIUZebayB+A=
+X-Gm-Gg: AZFdTZcp0zi3IE/vKnFD32KXHPLYBavVaAWQq4BhQJDEPqAx4SOSUHWJU2oErr9MzIE
+	7f97o47jqYvCKIvW8ONwX8Zs+e880RmJGHarTshfpvZ267vrET1zf42g9E8GlEUvAudIk2nIHCh
+	bUWryT+Ompx/AWcJlrX7fXngrMh+Kv2JJlat3mKEt6LMXSmultOtjU7UxbC4wqeh4qCqX4lXU2E
+	Shrmhy3lUqoJQ8RZW3rtEcB7dh2O/L5waqihsBD/ELiv5I2pbDQ45/eKzjOJSQrqynvVfkkBgoN
+	ip0b9SJNOljlU/pxA7EN7nwvPx5rhRaX11XNYVevCNRwVwETKw4bq1Od5MaZOAe7UN47GK8SdFZ
+	MSFPXrBSVwnYe1DmOfdQNXgzlxr6NzOfMUdEsOsobraMZfbfi8q/7WXSEVjRNkCubEdgD095j82
+	TmlpV8yMAM0lP2WEk+UYIsVC9ti5S2DPzwiZDeyqUUS45dRZgLnG28Z+ERXIrEXTEcyprokC8/4
+	neRZ87sa890wRgWPmUXDyirt7ORWpAdleKFT/pCGr5RozKyYo9L8OEr0lR8E+GoMgSYVTpj/9s5
+	1vUKGFAIlTYPAUAkEEv1ncIuVB1nLeF1KFGsKtyiHpKFfZw4PLGihKT7pYDREXITa3gigdp9Lt4
+	op9FZxEltyIz1Aye7beeG1yCplvtM3uEWb5bx3/wcXDrOXMfjYqs/AoiKt9yOzTvvbaxPtHlc9h
+	+OByHGo6gTsbPQruugUi6MMS4xYKo7xCoxBe1LcZU=
+X-Received: by 2002:a05:690c:698c:b0:8b0:acc6:8e81 with SMTP id 00721157ae682-8b52031d1c0mr163659677b3.1.1796245411349;
+        Wed, 02 Dec 2026 13:03:31 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:f726:86c4:c7ef:c27? ([2600:1700:6476:1430:f726:86c4:c7ef:c27])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b52033f617sm160442267b3.39.2026.12.02.13.03.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 13:03:30 -0800 (PST)
+Message-ID: <1ea0a32aafb3c158f86f89ee7e6e2b2455590181.camel@dubeyko.com>
+Subject: Re: [PATCH v3] hfsplus: validate B-tree map chain at mount
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Shawn Shao <shawnq1@163.com>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
+	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Wed, 02 Dec 2026 13:03:29 -0800
+In-Reply-To: <20261202075625.272796-1-shawnq1@163.com>
+References: <20261128082828.3075144-1-shawnq1@163.com>
+	 <26bf2beb0e958385812405d43eed469333f31b94.camel@dubeyko.com>
+	 <d76c3f22c1a14028051b46d4efb3d8c118ec693b.camel@dubeyko.com>
+	 <20261202075625.272796-1-shawnq1@163.com>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,520 +139,542 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS8PEPF000000E3:EE_|IA5PR12MB999300:EE_
-X-MS-Office365-Filtering-Correlation-Id: bb18d0b1-305f-4ea4-0fb0-08df50b7a738
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|23010399003|1800799024|376014|36860700016|11063799006|261009220027099003|261009221727099003|261009223327099003|18002099003|261009223027099003|261009221227099003|3023799007|10067099003|261028144727099003|261102123227099003|261021121427099003|261021123027099003|261022105027099003|261026140227099003|261026121527099003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	Km3SXmlRj5rsybqHgkc6K1Q51aNAPv3+XoEv8NiRmsvjpOr1gO9WfzxuvDyg4oMullGp/nkS/c5C/UlNom4fJWIBdNHw6arwXyFpuf1wsXDu0E+qGR0vOlKJY5UfwhM5vgzhtCtXsv8BNQz+SSMJ4LVNgiAv2y1XdV8+zlD2WmZ5rzqTFfMXLa1uJVzwTWONYnDVkk83qeMtOL8F5hoZx67Rh1y5tBhr8WtkP5w6khINdE4SUo/jEohexKiG2K+YGD0TOprGKezdgo6GNLDS4kMQPkOeWbexYXlqNkttx3gZIF0vlbiNhdNNwr4MICm+KMiRUf/mthNSbBt/u0gPRAaF4mXjPMu916Vpy6pQ6gba6ItTPDN0KX8fCsvghvsJhmdmrcHqB6MXgolrWZc3jCVjLsr1QqXDnFm/cY+NqBsN4jTdoSv1D8MHYDcoxa3lf3R66Nnnr80gjr3jo++i89rehLQyYl5Zsw5/eVuUAs3qje4PqJVl3aEeL/D9ZG9Lk/YFGl+k8Z7avLgb4CfxNqv/Kbg7+CauLHeVUcQsm5frkdNmHNSXPvFaBfpq9/zAww5R0s9c0QLTmyLfBTulpHnRdbSH6K1H91f9WRUaUKnxQjZ3dnK1RLaT/pMo2luE/tD2UQEA0tOrQ36rkoIKjQTL+5wyfeD9ZypLsC1WeryBo00qfxbXm3Ecl8QEoyOMZeziqUrkJnzwyaSvQYAW8w==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(1800799024)(376014)(36860700016)(11063799006)(261009220027099003)(261009221727099003)(261009223327099003)(18002099003)(261009223027099003)(261009221227099003)(3023799007)(10067099003)(261028144727099003)(261102123227099003)(261021121427099003)(261021123027099003)(261022105027099003)(261026140227099003)(261026121527099003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	UgGgPHX5gMRkOQljd0w/yTAyq8sQ513kc/yV4eb7hPvIrRQOmS4wM96XQLb1q4MxluFiHXV0jtS+2u0Whv5szurrns3MoD/aMRhrLRcvrWFyWKcI66WBoPeaUIfbjcUc0+o/IvML6fjpI7GYytbU9b2ZW1v38tka11QsqiaQ7K1JLm7rZ9eJI+FI63kDLHNwbgHsSVtfw92/hMIdYD1TsQqLAR72j+1Of4PATHTk30DY5ZoYufwlFd11+IgnkGHoeitsmOB4tIuuzScExr/MwEINkKYe8LKFysfVrRWFSlbsJ9aADHzXbGEfVI17VozaDqWThk6lju3tJyXfD2CAOqyMjg1Y33wo1QjstQxpegZYyc3MVhf6Uc15+1kIoIo/Fu/g3IRf3ciGxGwdgup6xXuCl+2gsMHJmrIWdvkG1QXIA/unRNO6pAzOlLSVh/Pi
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 21:03:02.3909
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: bb18d0b1-305f-4ea4-0fb0-08df50b7a738
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DS8PEPF000000E3.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA5PR12MB999300
 
-Many driver messages that report a rejected ioctl argument are logged at
-error level. Probing optional parameters and passing bad arguments is
-ordinary user space behaviour, and the handlers already return an error
-to the caller, so these are not driver errors.
+On Wed, 2026-12-02 at 07:56 +0000, Shawn Shao wrote:
+> HFS+ map traversal follows the next links in the B-tree header and
+> map
+> nodes. A malformed link can make a map walk repeat indefinitely or
+> reach
+> a node outside the tree file. Checking only the first bitmap bit does
+> not
+> validate the chain used by later map operations.
+>=20
+> Validate the header and complete map-node chain while opening the B-
+> tree.
+> Bound traversal by the declared node count and the complete nodes in
+> the
+> tree file, and require the map records to cover the declared node
+> count.
+> Use shared next/prev helpers to validate node type, file bounds, and
+> reciprocal links in leaf and index chains, and use them for B-tree
+> cursor
+> movement, node unlink/split, and map allocation/free.
+>=20
+> When the map chain is corrupt, warn and keep the filesystem read-only
+> so
+> that it can be repaired with fsck.hfsplus.
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Signed-off-by: Shawn Shao <shawnq1@163.com>
+>=20
+> ---
+> Changes in v3:
+> - Replace the fast/slow pointer walk with a bounded map-chain check
+> at
+> =C2=A0 B-tree open.
+> - Add shared validated next/prev helpers and use them in node
+> traversal,
+> =C2=A0 split/unlink, and map allocation/free paths.
+> - Check physical node bounds and bitmap coverage; force read-only on
+> a
+> =C2=A0 malformed map chain and recommend fsck.hfsplus.
+>=20
+> Testing:
+> - x86-64 bzImage build passed with CONFIG_HFSPLUS_FS=3Dy.
+> - Fixed cycle fixture mounted read-only and printed the fsck.hfsplus
+> =C2=A0 recommendation; its oracle reported CYCLE_MOUNTED_READ_ONLY.
+> - Normal-map control mounted writable; its oracle reported
+> =C2=A0 CONTROL_MOUNTED_WRITABLE.
+> - The initramfs fixture compiled with -static -O2 -Wall -Wextra -
+> Werror.
+> - git apply --check, git diff --check, and checkpatch --strict
+> passed.
+>=20
+> Reproducer, configuration, and both console logs:
+> https://gist.github.com/shaos26/9280cbfdae1690b6b20c86bfe0c8db8e
+>=20
+> =C2=A0fs/hfsplus/bfind.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0 32 +++++--=
+----
+> =C2=A0fs/hfsplus/bnode.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 145
+> ++++++++++++++++++++++++++++++++++++++++--------
+> =C2=A0fs/hfsplus/brec.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0=
+ 5 +-
+> =C2=A0fs/hfsplus/btree.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 | 108 ++++++++++++=
+++++++++++++++----------
+> =C2=A0fs/hfsplus/hfsplus_fs.h |=C2=A0=C2=A0 4 ++
+> =C2=A05 files changed, 220 insertions(+), 74 deletions(-)
+>=20
+> diff --git a/fs/hfsplus/bfind.c b/fs/hfsplus/bfind.c
+> index ca9813f58a6dd..d91fd95f853bc 100644
+> --- a/fs/hfsplus/bfind.c
+> +++ b/fs/hfsplus/bfind.c
+> @@ -227,49 +227,45 @@ int hfs_brec_read(struct hfs_find_data *fd,
+> void *rec, u32 rec_len)
+> =C2=A0
+> =C2=A0int hfs_brec_goto(struct hfs_find_data *fd, int cnt)
+> =C2=A0{
+> -	struct hfs_btree *tree;
+> -	struct hfs_bnode *bnode;
+> -	int idx, res =3D 0;
+> +	struct hfs_bnode *bnode, *sibling;
+> +	int res =3D 0;
+> =C2=A0	u16 off, len, keylen;
+> =C2=A0
+> =C2=A0	bnode =3D fd->bnode;
+> -	tree =3D bnode->tree;
+> =C2=A0
+> =C2=A0	if (cnt < 0) {
+> =C2=A0		cnt =3D -cnt;
+> =C2=A0		while (cnt > fd->record) {
+> =C2=A0			cnt -=3D fd->record + 1;
+> =C2=A0			fd->record =3D bnode->num_recs - 1;
+> -			idx =3D bnode->prev;
+> -			if (!idx) {
+> +			sibling =3D hfs_bnode_find_prev(bnode);
+> +			if (!sibling) {
+> =C2=A0				res =3D -ENOENT;
+> =C2=A0				goto out;
+> =C2=A0			}
+> -			hfs_bnode_put(bnode);
+> -			bnode =3D hfs_bnode_find(tree, idx);
+> -			if (IS_ERR(bnode)) {
+> -				res =3D PTR_ERR(bnode);
+> -				bnode =3D NULL;
+> +			if (IS_ERR(sibling)) {
+> +				res =3D PTR_ERR(sibling);
+> =C2=A0				goto out;
+> =C2=A0			}
+> +			hfs_bnode_put(bnode);
+> +			bnode =3D sibling;
+> =C2=A0		}
+> =C2=A0		fd->record -=3D cnt;
+> =C2=A0	} else {
+> =C2=A0		while (cnt >=3D bnode->num_recs - fd->record) {
+> =C2=A0			cnt -=3D bnode->num_recs - fd->record;
+> =C2=A0			fd->record =3D 0;
+> -			idx =3D bnode->next;
+> -			if (!idx) {
+> +			sibling =3D hfs_bnode_find_next(bnode);
+> +			if (!sibling) {
+> =C2=A0				res =3D -ENOENT;
+> =C2=A0				goto out;
+> =C2=A0			}
+> -			hfs_bnode_put(bnode);
+> -			bnode =3D hfs_bnode_find(tree, idx);
+> -			if (IS_ERR(bnode)) {
+> -				res =3D PTR_ERR(bnode);
+> -				bnode =3D NULL;
+> +			if (IS_ERR(sibling)) {
+> +				res =3D PTR_ERR(sibling);
+> =C2=A0				goto out;
+> =C2=A0			}
+> +			hfs_bnode_put(bnode);
+> +			bnode =3D sibling;
+> =C2=A0		}
+> =C2=A0		fd->record +=3D cnt;
+> =C2=A0	}
+> diff --git a/fs/hfsplus/bnode.c b/fs/hfsplus/bnode.c
+> index 3a1a1fa6f2e25..20dfe5493bbdd 100644
+> --- a/fs/hfsplus/bnode.c
+> +++ b/fs/hfsplus/bnode.c
+> @@ -393,34 +393,39 @@ void hfs_bnode_dump(struct hfs_bnode *node)
+> =C2=A0
+> =C2=A0void hfs_bnode_unlink(struct hfs_bnode *node)
+> =C2=A0{
+> -	struct hfs_btree *tree;
+> -	struct hfs_bnode *tmp;
+> +	struct hfs_btree *tree =3D node->tree;
+> +	struct hfs_bnode *prev, *next;
+> =C2=A0	__be32 cnid;
+> =C2=A0
+> -	tree =3D node->tree;
+> -	if (node->prev) {
+> -		tmp =3D hfs_bnode_find(tree, node->prev);
+> -		if (IS_ERR(tmp))
+> -			return;
+> -		tmp->next =3D node->next;
+> -		cnid =3D cpu_to_be32(tmp->next);
+> -		hfs_bnode_write(tmp, &cnid,
+> -			offsetof(struct hfs_bnode_desc, next), 4);
+> -		hfs_bnode_put(tmp);
+> -	} else if (node->type =3D=3D HFS_NODE_LEAF)
+> +	prev =3D hfs_bnode_find_prev(node);
+> +	if (IS_ERR(prev))
+> +		return;
+> +	next =3D hfs_bnode_find_next(node);
+> +	if (IS_ERR(next)) {
+> +		hfs_bnode_put(prev);
+> +		return;
+> +	}
+> +
+> +	if (prev) {
+> +		prev->next =3D node->next;
+> +		cnid =3D cpu_to_be32(prev->next);
+> +		hfs_bnode_write(prev, &cnid,
+> +				offsetof(struct hfs_bnode_desc,
+> next), 4);
+> +	} else if (node->type =3D=3D HFS_NODE_LEAF) {
+> =C2=A0		tree->leaf_head =3D node->next;
+> +	}
+> =C2=A0
+> -	if (node->next) {
+> -		tmp =3D hfs_bnode_find(tree, node->next);
+> -		if (IS_ERR(tmp))
+> -			return;
+> -		tmp->prev =3D node->prev;
+> -		cnid =3D cpu_to_be32(tmp->prev);
+> -		hfs_bnode_write(tmp, &cnid,
+> -			offsetof(struct hfs_bnode_desc, prev), 4);
+> -		hfs_bnode_put(tmp);
+> -	} else if (node->type =3D=3D HFS_NODE_LEAF)
+> +	if (next) {
+> +		next->prev =3D node->prev;
+> +		cnid =3D cpu_to_be32(next->prev);
+> +		hfs_bnode_write(next, &cnid,
+> +				offsetof(struct hfs_bnode_desc,
+> prev), 4);
+> +	} else if (node->type =3D=3D HFS_NODE_LEAF) {
+> =C2=A0		tree->leaf_tail =3D node->prev;
+> +	}
+> +
+> +	hfs_bnode_put(prev);
+> +	hfs_bnode_put(next);
+> =C2=A0
+> =C2=A0	/* move down? */
+> =C2=A0	if (!node->prev && !node->next)
+> @@ -618,6 +623,100 @@ struct hfs_bnode *hfs_bnode_find(struct
+> hfs_btree *tree, u32 num)
+> =C2=A0	return ERR_PTR(-EIO);
+> =C2=A0}
+> =C2=A0
+> +/*
+> + * Header and map nodes use a forward-only chain. Leaf and index
+> nodes
+> + * have reciprocal links to nodes of the same type and height.
+> + */
+> +static struct hfs_bnode *hfs_bnode_find_sibling(struct hfs_bnode
+> *node,
+> +						bool next)
+> +{
+> +	struct hfs_btree *tree =3D node->tree;
+> +	struct hfs_bnode *sibling;
+> +	u32 link =3D next ? node->next : node->prev;
+> +	u32 back_link;
+> +	u64 file_nodes;
+> +	u64 node_limit;
+> +
+> +	file_nodes =3D (u64)tree->inode->i_size >> tree-
+> >node_size_shift;
+> +	node_limit =3D min_t(u64, tree->node_count, file_nodes);
+> +	if (!node_limit || node->this >=3D node_limit)
+> +		goto invalid_link;
+> +
+> +	switch (node->type) {
+> +	case HFS_NODE_HEADER:
+> +	case HFS_NODE_MAP:
+> +		if (!next || node->prev)
+> +			goto invalid_link;
+> +		break;
+> +	case HFS_NODE_LEAF:
+> +	case HFS_NODE_INDEX:
+> +		break;
+> +	default:
+> +		goto invalid_link;
+> +	}
+> +
+> +	if (!link)
+> +		return NULL;
+> +	if (link =3D=3D node->this || link >=3D node_limit)
+> +		goto invalid_link;
+> +
+> +	sibling =3D hfs_bnode_find(tree, link);
+> +	if (IS_ERR(sibling))
+> +		return sibling;
+> +
+> +	switch (node->type) {
+> +	case HFS_NODE_HEADER:
+> +	case HFS_NODE_MAP:
+> +		if (sibling->type !=3D HFS_NODE_MAP || sibling->prev)
+> +			goto invalid_sibling;
+> +		break;
+> +	case HFS_NODE_LEAF:
+> +	case HFS_NODE_INDEX:
+> +		back_link =3D next ? sibling->prev : sibling->next;
+> +		if (sibling->type !=3D node->type ||
+> +		=C2=A0=C2=A0=C2=A0 sibling->height !=3D node->height ||
+> +		=C2=A0=C2=A0=C2=A0 back_link !=3D node->this)
+> +			goto invalid_sibling;
+> +		break;
+> +	default:
+> +		goto invalid_sibling;
+> +	}
+> +
+> +	return sibling;
+> +
+> +invalid_sibling:
+> +	hfs_bnode_put(sibling);
+> +invalid_link:
+> +	pr_err("invalid %s link %u of node %u (type %u) in b-tree
+> %u\n",
+> +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 next ? "next" : "prev", link, node=
+->this, node->type,
+> +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 tree->cnid);
+> +	return ERR_PTR(-EIO);
+> +}
+> +
+> +/**
+> + * hfs_bnode_find_next - get a node linked after a B-tree node
+> + * @node: node whose next link is followed
+> + *
+> + * Return: the linked node with a reference held, NULL if there is
+> no
+> + * next node, or an ERR_PTR() if the link is invalid.
+> + */
+> +struct hfs_bnode *hfs_bnode_find_next(struct hfs_bnode *node)
+> +{
+> +	return hfs_bnode_find_sibling(node, true);
+> +}
+> +
+> +/**
+> + * hfs_bnode_find_prev - get a node linked before a B-tree node
+> + * @node: leaf or index node whose previous link is followed
+> + *
+> + * Return: the linked node with a reference held, NULL if there is
+> no
+> + * previous node, or an ERR_PTR() if the link is invalid.
+> + */
+> +struct hfs_bnode *hfs_bnode_find_prev(struct hfs_bnode *node)
+> +{
+> +	return hfs_bnode_find_sibling(node, false);
+> +}
+> +
+> =C2=A0void hfs_bnode_free(struct hfs_bnode *node)
+> =C2=A0{
+> =C2=A0	int i;
+> diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+> index f416e562d4397..3bb7b282d85bb 100644
+> --- a/fs/hfsplus/brec.c
+> +++ b/fs/hfsplus/brec.c
+> @@ -275,10 +275,7 @@ static struct hfs_bnode *hfs_bnode_split(struct
+> hfs_find_data *fd)
+> =C2=A0	new_node->type =3D node->type;
+> =C2=A0	new_node->height =3D node->height;
+> =C2=A0
+> -	if (node->next)
+> -		next_node =3D hfs_bnode_find(tree, node->next);
+> -	else
+> -		next_node =3D NULL;
+> +	next_node =3D hfs_bnode_find_next(node);
+> =C2=A0
+> =C2=A0	if (IS_ERR(next_node)) {
+> =C2=A0		hfs_bnode_put(node);
+> diff --git a/fs/hfsplus/btree.c b/fs/hfsplus/btree.c
+> index bd4dbdbc8f98c..1294200b2f600 100644
+> --- a/fs/hfsplus/btree.c
+> +++ b/fs/hfsplus/btree.c
+> @@ -212,6 +212,70 @@ static bool hfs_bmap_test_bit(struct hfs_bnode
+> *node, u32 node_bit_idx)
+> =C2=A0}
+> =C2=A0
+> =C2=A0
+> +/* Validate the header and the complete forward chain of map nodes.
+> */
+> +static int hfs_btree_check_map_chain(struct hfs_btree *tree)
+> +{
+> +	struct hfs_bmap_ctx ctx;
+> +	struct hfs_bnode *node, *next;
+> +	struct page *page;
+> +	u64 file_nodes;
+> +	u64 map_bits =3D 0;
+> +	u64 nodes;
+> +	int err;
+> +
+> +	file_nodes =3D tree->inode->i_size >> tree->node_size_shift;
+> +	if (!tree->node_count || tree->node_count > file_nodes)
+> +		return -EIO;
+> +
+> +	node =3D hfs_bnode_find(tree, HFSPLUS_TREE_HEAD);
+> +	if (IS_ERR(node))
+> +		return PTR_ERR(node);
+> +
+> +	if (node->type !=3D HFS_NODE_HEADER || node->prev ||
+> +	=C2=A0=C2=A0=C2=A0 !hfs_bmap_test_bit(node, 0)) {
+> +		err =3D -EIO;
+> +		goto out;
+> +	}
+> +	page =3D hfs_bmap_get_map_page(node, &ctx, 0);
+> +	if (IS_ERR(page)) {
+> +		err =3D PTR_ERR(page);
+> +		goto out;
+> +	}
+> +	map_bits =3D (u64)ctx.len * BITS_PER_BYTE;
+> +
+> +	for (nodes =3D 1; node->next; nodes++) {
+> +		if (nodes >=3D tree->node_count) {
+> +			err =3D -EIO;
+> +			goto out;
+> +		}
+> +
+> +		next =3D hfs_bnode_find_next(node);
+> +		if (IS_ERR(next)) {
+> +			err =3D PTR_ERR(next);
+> +			goto out;
+> +		}
+> +		if (!next) {
+> +			err =3D -EIO;
+> +			goto out;
+> +		}
+> +
+> +		hfs_bnode_put(node);
+> +		node =3D next;
+> +
+> +		page =3D hfs_bmap_get_map_page(node, &ctx, 0);
+> +		if (IS_ERR(page)) {
+> +			err =3D PTR_ERR(page);
+> +			goto out;
+> +		}
+> +		map_bits +=3D (u64)ctx.len * BITS_PER_BYTE;
+> +	}
+> +
+> +	err =3D map_bits < tree->node_count ? -EIO : 0;
+> +out:
+> +	hfs_bnode_put(node);
+> +	return err;
+> +}
+> +
+> =C2=A0/**
+> =C2=A0 * hfs_bmap_clear_bit - clear a bit in the b-tree map
+> =C2=A0 * @node: the b-tree node containing the map record
+> @@ -270,10 +334,10 @@ struct hfs_btree *hfs_btree_open(struct
+> super_block *sb, u32 id)
+> =C2=A0	struct hfs_btree *tree;
+> =C2=A0	struct hfs_btree_header_rec *head;
+> =C2=A0	struct address_space *mapping;
+> -	struct hfs_bnode *node;
+> =C2=A0	struct inode *inode;
+> =C2=A0	struct page *page;
+> =C2=A0	unsigned int size;
+> +	int err;
+> =C2=A0
+> =C2=A0	tree =3D kzalloc_obj(*tree);
+> =C2=A0	if (!tree)
+> @@ -381,19 +445,16 @@ struct hfs_btree *hfs_btree_open(struct
+> super_block *sb, u32 id)
+> =C2=A0	kunmap_local(head);
+> =C2=A0	put_page(page);
+> =C2=A0
+> -	node =3D hfs_bnode_find(tree, HFSPLUS_TREE_HEAD);
+> -	if (IS_ERR(node))
+> +	err =3D hfs_btree_check_map_chain(tree);
+> +	if (err =3D=3D -ENOMEM)
+> =C2=A0		goto free_inode;
+> -
+> -	if (!hfs_bmap_test_bit(node, 0)) {
+> -		pr_warn("(%s): %s (cnid 0x%x) map record invalid or
+> bitmap corruption detected, forcing read-only.\n",
+> -				sb->s_id, hfs_btree_name(id), id);
+> +	if (err) {
+> +		pr_warn("(%s): %s (cnid 0x%x) map chain is invalid,
+> forcing read-only.\n",
+> +			sb->s_id, hfs_btree_name(id), id);
+> =C2=A0		pr_warn("Run fsck.hfsplus to repair.\n");
+> =C2=A0		sb->s_flags |=3D SB_RDONLY;
+> =C2=A0	}
+> =C2=A0
+> -	hfs_bnode_put(node);
+> -
+> =C2=A0	return tree;
+> =C2=A0
+> =C2=A0 fail_page:
+> @@ -587,13 +648,12 @@ struct hfs_bnode *hfs_bmap_alloc(struct
+> hfs_btree *tree)
+> =C2=A0			ctx.len--;
+> =C2=A0		}
+> =C2=A0		kunmap_local(data);
+> -		nidx =3D node->next;
+> -		if (!nidx) {
+> +		next_node =3D hfs_bnode_find_next(node);
+> +		if (!next_node) {
+> =C2=A0			hfs_dbg("create new bmap node\n");
+> =C2=A0			next_node =3D hfs_bmap_new_bmap(node, idx);
+> =C2=A0			hfs_btree_write(tree);
+> -		} else
+> -			next_node =3D hfs_bnode_find(tree, nidx);
+> +		}
+> =C2=A0		hfs_bnode_put(node);
+> =C2=A0		if (IS_ERR(next_node))
+> =C2=A0			return next_node;
+> @@ -632,30 +692,20 @@ void hfs_bmap_free(struct hfs_bnode *node)
+> =C2=A0		return;
+> =C2=A0	}
+> =C2=A0	while (nidx >=3D len * 8) {
+> -		u32 i;
+> +		struct hfs_bnode *next_node;
+> =C2=A0
+> =C2=A0		nidx -=3D len * 8;
+> -		i =3D node->next;
+> -		if (!i) {
+> -			/* panic */;
+> -			pr_crit("unable to free bnode %u. "
+> -					"bmap not found!\n",
+> +		next_node =3D hfs_bnode_find_next(node);
+> +		if (!next_node) {
+> +			pr_crit("unable to free bnode %u. bmap not
+> found!\n",
+> =C2=A0				node->this);
+> =C2=A0			hfs_bnode_put(node);
+> =C2=A0			return;
+> =C2=A0		}
+> =C2=A0		hfs_bnode_put(node);
+> -		node =3D hfs_bnode_find(tree, i);
+> -		if (IS_ERR(node))
+> -			return;
+> -		if (node->type !=3D HFS_NODE_MAP) {
+> -			/* panic */;
+> -			pr_crit("invalid bmap found! "
+> -					"(%u,%d)\n",
+> -				node->this, node->type);
+> -			hfs_bnode_put(node);
+> +		if (IS_ERR(next_node))
+> =C2=A0			return;
+> -		}
+> +		node =3D next_node;
+> =C2=A0		len =3D hfs_brec_lenoff(node, 0, &off);
+> =C2=A0		if (hfs_brec_len_invalid(node, len)) {
+> =C2=A0			pr_err("invalid bmap record length: node %u,
+> len %u\n",
+> diff --git a/fs/hfsplus/hfsplus_fs.h b/fs/hfsplus/hfsplus_fs.h
+> index 6f240f87f8ff1..1ebbd78b3e30b 100644
+> --- a/fs/hfsplus/hfsplus_fs.h
+> +++ b/fs/hfsplus/hfsplus_fs.h
+> @@ -303,6 +303,8 @@ static inline unsigned short
+> hfsplus_min_io_size(struct super_block *sb)
+> =C2=A0#define hfs_bnode_unlink hfsplus_bnode_unlink
+> =C2=A0#define hfs_bnode_findhash hfsplus_bnode_findhash
+> =C2=A0#define hfs_bnode_find hfsplus_bnode_find
+> +#define hfs_bnode_find_next hfsplus_bnode_find_next
+> +#define hfs_bnode_find_prev hfsplus_bnode_find_prev
+> =C2=A0#define hfs_bnode_unhash hfsplus_bnode_unhash
+> =C2=A0#define hfs_bnode_free hfsplus_bnode_free
+> =C2=A0#define hfs_bnode_create hfsplus_bnode_create
+> @@ -384,6 +386,8 @@ void hfs_bnode_unlink(struct hfs_bnode *node);
+> =C2=A0struct hfs_bnode *hfs_bnode_findhash(struct hfs_btree *tree, u32
+> cnid);
+> =C2=A0void hfs_bnode_unhash(struct hfs_bnode *node);
+> =C2=A0struct hfs_bnode *hfs_bnode_find(struct hfs_btree *tree, u32 num);
+> +struct hfs_bnode *hfs_bnode_find_next(struct hfs_bnode *node);
+> +struct hfs_bnode *hfs_bnode_find_prev(struct hfs_bnode *node);
+> =C2=A0void hfs_bnode_free(struct hfs_bnode *node);
+> =C2=A0struct hfs_bnode *hfs_bnode_create(struct hfs_btree *tree, u32 num)=
+;
+> =C2=A0void hfs_bnode_get(struct hfs_bnode *node);
 
-Downgrade these messages to debug level so they remain available via
-dynamic debug without spamming the log.
+Sorry, I am going to reject your patch. Because, you cannot write and
+test all this code alone for several hours. I can ask my Claude AI
+agent to fix all of these issues. Why do I need your patches then?
+Don't get me wrong. I am not against of using AI to help us to fix
+bugs, to learn and to be more productive. But kernel work is not about
+asking AI to generate something without any understanding of this.
 
-Signed-off-by: Lizhi Hou <lizhi.hou@amd.com>
----
- drivers/accel/amdxdna/aie2_ctx.c     |  4 ++--
- drivers/accel/amdxdna/aie2_message.c |  8 +++----
- drivers/accel/amdxdna/aie2_pci.c     | 20 ++++++++---------
- drivers/accel/amdxdna/aie4_ctx.c     | 32 ++++++++++++++--------------
- drivers/accel/amdxdna/aie4_pci.c     |  8 +++----
- drivers/accel/amdxdna/amdxdna_ctx.c  | 14 ++++++------
- drivers/accel/amdxdna/amdxdna_gem.c  | 16 +++++++-------
- 7 files changed, 51 insertions(+), 51 deletions(-)
-
-diff --git a/drivers/accel/amdxdna/aie2_ctx.c b/drivers/accel/amdxdna/aie2_ctx.c
-index 0a6be8ba8e3ce..aa14f7157f970 100644
---- a/drivers/accel/amdxdna/aie2_ctx.c
-+++ b/drivers/accel/amdxdna/aie2_ctx.c
-@@ -548,7 +548,7 @@ static int aie2_hwctx_col_list(struct amdxdna_hwctx *hwctx)
- 
- 	hwctx->num_col = hwctx->num_tiles / ndev->aie.metadata.core.row_count;
- 	if (!hwctx->num_col || hwctx->num_col > ndev->total_col) {
--		XDNA_ERR(xdna, "Invalid num_col %d", hwctx->num_col);
-+		XDNA_DBG(xdna, "Invalid num_col %d", hwctx->num_col);
- 		return -EINVAL;
- 	}
- 
-@@ -953,7 +953,7 @@ static int aie2_hwctx_cu_config(struct amdxdna_hwctx *hwctx, void *buf, u32 size
- 		return -EINVAL;
- 
- 	if (hwctx->cus) {
--		XDNA_ERR(xdna, "Not support re-config CU");
-+		XDNA_DBG(xdna, "Not support re-config CU");
- 		return -EINVAL;
- 	}
- 
-diff --git a/drivers/accel/amdxdna/aie2_message.c b/drivers/accel/amdxdna/aie2_message.c
-index d95a18af9b091..078a53586e844 100644
---- a/drivers/accel/amdxdna/aie2_message.c
-+++ b/drivers/accel/amdxdna/aie2_message.c
-@@ -402,14 +402,14 @@ int aie2_query_status(struct amdxdna_dev_hdl *ndev, char __user *buf,
- 
- 	if (buf_sz < resp.size) {
- 		ret = -EINVAL;
--		XDNA_ERR(xdna, "Bad buffer size. Available: %u. Needs: %u", buf_sz, resp.size);
-+		XDNA_DBG(xdna, "Bad buffer size. Available: %u. Needs: %u", buf_sz, resp.size);
- 		goto fail;
- 	}
- 
- 	size = min(size, resp.size);
- 	if (copy_to_user(buf, buff_addr, size)) {
- 		ret = -EFAULT;
--		XDNA_ERR(xdna, "Failed to copy NPU status to user space");
-+		XDNA_DBG(xdna, "Failed to copy NPU status to user space");
- 		goto fail;
- 	}
- 
-@@ -452,14 +452,14 @@ int aie2_query_telemetry(struct amdxdna_dev_hdl *ndev,
- 
- 	if (buf_sz < resp.size) {
- 		ret = -EINVAL;
--		XDNA_ERR(xdna, "Bad buffer size. Available: %u. Needs: %u", buf_sz, resp.size);
-+		XDNA_DBG(xdna, "Bad buffer size. Available: %u. Needs: %u", buf_sz, resp.size);
- 		goto free_buf;
- 	}
- 
- 	size = min(size, resp.size);
- 	if (copy_to_user(buf, addr, size)) {
- 		ret = -EFAULT;
--		XDNA_ERR(xdna, "Failed to copy telemetry to user space");
-+		XDNA_DBG(xdna, "Failed to copy telemetry to user space");
- 		goto free_buf;
- 	}
- 
-diff --git a/drivers/accel/amdxdna/aie2_pci.c b/drivers/accel/amdxdna/aie2_pci.c
-index cc53c1fc39443..a6564aec0d5b8 100644
---- a/drivers/accel/amdxdna/aie2_pci.c
-+++ b/drivers/accel/amdxdna/aie2_pci.c
-@@ -668,7 +668,7 @@ static int aie2_get_aie_status(struct amdxdna_client *client,
- 	ndev = xdna->dev_handle;
- 	buf_sz = min(args->buffer_size, sizeof(status));
- 	if (copy_from_user(&status, u64_to_user_ptr(args->buffer), buf_sz)) {
--		XDNA_ERR(xdna, "Failed to copy AIE request into kernel");
-+		XDNA_DBG(xdna, "Failed to copy AIE request into kernel");
- 		return -EFAULT;
- 	}
- 
-@@ -680,7 +680,7 @@ static int aie2_get_aie_status(struct amdxdna_client *client,
- 	}
- 
- 	if (copy_to_user(u64_to_user_ptr(args->buffer), &status, buf_sz)) {
--		XDNA_ERR(xdna, "Failed to copy AIE request info to user space");
-+		XDNA_DBG(xdna, "Failed to copy AIE request info to user space");
- 		return -EFAULT;
- 	}
- 
-@@ -921,7 +921,7 @@ static int aie2_get_telemetry(struct amdxdna_client *client,
- 	elem_num = xdna->dev_handle->priv->hwctx_limit;
- 	header_sz = struct_size(header, map, elem_num);
- 	if (args->buffer_size <= header_sz) {
--		XDNA_ERR(xdna, "Invalid buffer size");
-+		XDNA_DBG(xdna, "Invalid buffer size");
- 		return -EINVAL;
- 	}
- 	telemetry_data_sz = args->buffer_size - header_sz;
-@@ -931,7 +931,7 @@ static int aie2_get_telemetry(struct amdxdna_client *client,
- 		return -ENOMEM;
- 
- 	if (copy_from_user(header, u64_to_user_ptr(args->buffer), sizeof(*header))) {
--		XDNA_ERR(xdna, "Failed to copy telemetry header from user");
-+		XDNA_DBG(xdna, "Failed to copy telemetry header from user");
- 		return -EFAULT;
- 	}
- 
-@@ -952,7 +952,7 @@ static int aie2_get_telemetry(struct amdxdna_client *client,
- 	}
- 
- 	if (copy_to_user(u64_to_user_ptr(args->buffer), header, header_sz)) {
--		XDNA_ERR(xdna, "Copy header failed");
-+		XDNA_DBG(xdna, "Copy header failed");
- 		return -EFAULT;
- 	}
- 
-@@ -1029,7 +1029,7 @@ static int aie2_get_info(struct amdxdna_client *client, struct amdxdna_drm_get_i
- 		ret = aie2_get_preempt_state(client, args);
- 		break;
- 	default:
--		XDNA_ERR(xdna, "Not supported request parameter %u", args->param);
-+		XDNA_DBG(xdna, "Not supported request parameter %u", args->param);
- 		ret = -EOPNOTSUPP;
- 	}
- 
-@@ -1100,7 +1100,7 @@ static int aie2_get_array(struct amdxdna_client *client,
- 		ret = amdxdna_drm_get_bo_usage(&xdna->ddev, args);
- 		break;
- 	default:
--		XDNA_ERR(xdna, "Not supported request parameter %u", args->param);
-+		XDNA_DBG(xdna, "Not supported request parameter %u", args->param);
- 		ret = -EOPNOTSUPP;
- 	}
- 
-@@ -1121,7 +1121,7 @@ static int aie2_set_power_mode(struct amdxdna_client *client,
- 
- 	if (copy_from_user(&power_state, u64_to_user_ptr(args->buffer),
- 			   sizeof(power_state))) {
--		XDNA_ERR(xdna, "Failed to copy power mode request into kernel");
-+		XDNA_DBG(xdna, "Failed to copy power mode request into kernel");
- 		return -EFAULT;
- 	}
- 
-@@ -1130,7 +1130,7 @@ static int aie2_set_power_mode(struct amdxdna_client *client,
- 
- 	power_mode = power_state.power_mode;
- 	if (power_mode > POWER_MODE_TURBO) {
--		XDNA_ERR(xdna, "Invalid power mode %d", power_mode);
-+		XDNA_DBG(xdna, "Invalid power mode %d", power_mode);
- 		return -EINVAL;
- 	}
- 
-@@ -1191,7 +1191,7 @@ static int aie2_set_state(struct amdxdna_client *client,
- 		ret = aie2_set_preempt_state(client, args);
- 		break;
- 	default:
--		XDNA_ERR(xdna, "Not supported request parameter %u", args->param);
-+		XDNA_DBG(xdna, "Not supported request parameter %u", args->param);
- 		ret = -EOPNOTSUPP;
- 		break;
- 	}
-diff --git a/drivers/accel/amdxdna/aie4_ctx.c b/drivers/accel/amdxdna/aie4_ctx.c
-index 25c801a89488c..b3cb347c00b78 100644
---- a/drivers/accel/amdxdna/aie4_ctx.c
-+++ b/drivers/accel/amdxdna/aie4_ctx.c
-@@ -366,14 +366,14 @@ static int aie4_hwctx_umq_init(struct amdxdna_hwctx *hwctx)
- 	/* Queue lives in user-allocated BO so device can access it under PASID. */
- 	umq_bo = amdxdna_gem_get_obj(hwctx->client, hwctx->umq_bo_hdl, AMDXDNA_BO_SHARE);
- 	if (!umq_bo) {
--		XDNA_ERR(xdna, "cannot find umq_bo handle %d", hwctx->umq_bo_hdl);
-+		XDNA_DBG(xdna, "cannot find umq_bo handle %d", hwctx->umq_bo_hdl);
- 		return -ENOENT;
- 	}
- 
- 	/* Ensure user BO can hold queue header and direct/indirect packet arrays. */
- 	if (umq_bo->mem.size < sizeof(*qhdr) ||
- 	    (umq_bo->mem.size < sizeof(*qhdr) + pkts_sz + indir_pkts_sz)) {
--		XDNA_ERR(xdna, "umq_bo size %zu is too small",
-+		XDNA_DBG(xdna, "umq_bo size %zu is too small",
- 			 (size_t)umq_bo->mem.size);
- 		ret = -EINVAL;
- 		goto put_umq_bo;
-@@ -728,7 +728,7 @@ static int fill_indirect_pkt(struct amdxdna_hwctx_priv *priv, u64 slot_idx,
- 	u16 i;
- 
- 	if (!entries || entries > HSA_MAX_LEVEL1_INDIRECT_ENTRIES) {
--		XDNA_ERR(priv->hwctx->client->xdna, "Invalid indirect entries %u", entries);
-+		XDNA_DBG(priv->hwctx->client->xdna, "Invalid indirect entries %u", entries);
- 		return -EINVAL;
- 	}
- 
-@@ -742,11 +742,11 @@ static int fill_indirect_pkt(struct amdxdna_hwctx_priv *priv, u64 slot_idx,
- 
- 		/* Validate uc_index against indirect packet bounds before publication. */
- 		if (uci >= HSA_MAX_LEVEL1_INDIRECT_ENTRIES) {
--			XDNA_ERR(priv->hwctx->client->xdna, "Invalid uc index %d", uci);
-+			XDNA_DBG(priv->hwctx->client->xdna, "Invalid uc index %d", uci);
- 			return -EINVAL;
- 		}
- 		if (upper_32_bits(dtrace_buf) > U16_MAX) {
--			XDNA_ERR(priv->hwctx->client->xdna,
-+			XDNA_DBG(priv->hwctx->client->xdna,
- 				 "Invalid dtrace buffer address 0x%llx", dtrace_buf);
- 			return -EINVAL;
- 		}
-@@ -813,19 +813,19 @@ static int validate_cmd_abo(struct amdxdna_dev *xdna, struct amdxdna_gem_obj *cm
- 
- 	op = amdxdna_cmd_get_op(cmd_abo);
- 	if (op != ERT_START_DPU) {
--		XDNA_ERR(xdna, "Invalid exec buf op, %d", op);
-+		XDNA_DBG(xdna, "Invalid exec buf op, %d", op);
- 		return -EINVAL;
- 	}
- 
- 	dpu = amdxdna_cmd_get_payload(cmd_abo, &payload_size);
- 	if (!dpu || payload_size < sizeof(*dpu)) {
--		XDNA_ERR(xdna, "Invalid DPU payload, size %u", payload_size);
-+		XDNA_DBG(xdna, "Invalid DPU payload, size %u", payload_size);
- 		return -EINVAL;
- 	}
- 	chained = READ_ONCE(dpu->chained);
- 	if (chained >= HSA_MAX_LEVEL1_INDIRECT_ENTRIES ||
- 	    payload_size < (u32)(chained + 1) * sizeof(*dpu)) {
--		XDNA_ERR(xdna, "Invalid DPU chained entries %u, payload %u",
-+		XDNA_DBG(xdna, "Invalid DPU chained entries %u, payload %u",
- 			 chained, payload_size);
- 		return -EINVAL;
- 	}
-@@ -834,7 +834,7 @@ static int validate_cmd_abo(struct amdxdna_dev *xdna, struct amdxdna_gem_obj *cm
- 		u64 dtrace_buf = READ_ONCE(dpu->dtrace_buffer);
- 
- 		if (upper_32_bits(dtrace_buf) > U16_MAX) {
--			XDNA_ERR(xdna, "Invalid dtrace buffer address 0x%llx", dtrace_buf);
-+			XDNA_DBG(xdna, "Invalid dtrace buffer address 0x%llx", dtrace_buf);
- 			return -EINVAL;
- 		}
- 	} else {
-@@ -843,11 +843,11 @@ static int validate_cmd_abo(struct amdxdna_dev *xdna, struct amdxdna_gem_obj *cm
- 			u64 dtrace_buf = READ_ONCE(dpu[i].dtrace_buffer);
- 
- 			if (uci >= HSA_MAX_LEVEL1_INDIRECT_ENTRIES) {
--				XDNA_ERR(xdna, "Invalid uc index %u", uci);
-+				XDNA_DBG(xdna, "Invalid uc index %u", uci);
- 				return -EINVAL;
- 			}
- 			if (upper_32_bits(dtrace_buf) > U16_MAX) {
--				XDNA_ERR(xdna, "Invalid dtrace buffer address 0x%llx", dtrace_buf);
-+				XDNA_DBG(xdna, "Invalid dtrace buffer address 0x%llx", dtrace_buf);
- 				return -EINVAL;
- 			}
- 		}
-@@ -1273,14 +1273,14 @@ static int get_cmd_bos(struct amdxdna_hwctx *hwctx, struct amdxdna_sched_job *jo
- 
- 	payload = amdxdna_cmd_get_payload(job->cmd_bo, &payload_len);
- 	if (!payload) {
--		XDNA_ERR(xdna, "Invalid cmd payload for chained cmd");
-+		XDNA_DBG(xdna, "Invalid cmd payload for chained cmd");
- 		return -EINVAL;
- 	}
- 	ccnt = READ_ONCE(payload->command_count);
- 	/* A command chain cannot exceed queue capacity. */
- 	if (!ccnt || ccnt > CTX_MAX_CMDS ||
- 	    payload_len < struct_size(payload, data, ccnt)) {
--		XDNA_ERR(xdna, "Invalid command count %u", ccnt);
-+		XDNA_DBG(xdna, "Invalid command count %u", ccnt);
- 		return -EINVAL;
- 	}
- 
-@@ -1293,7 +1293,7 @@ static int get_cmd_bos(struct amdxdna_hwctx *hwctx, struct amdxdna_sched_job *jo
- 
- 		abo = amdxdna_gem_get_obj(hwctx->client, boh, AMDXDNA_BO_SHARE);
- 		if (!abo) {
--			XDNA_ERR(xdna, "Failed to find cmd BO %u at index %u", boh, i);
-+			XDNA_DBG(xdna, "Failed to find cmd BO %u at index %u", boh, i);
- 			ret = -ENOENT;
- 			goto put_bos;
- 		}
-@@ -1483,13 +1483,13 @@ int aie4_cmd_submit(struct amdxdna_hwctx *hwctx, struct amdxdna_sched_job *job,
- 	XDNA_DBG(xdna, "ctx %s job %p received", hwctx->name, job);
- 
- 	if (!job->cmd_bo) {
--		XDNA_ERR(xdna, "No command BO in job");
-+		XDNA_DBG(xdna, "No command BO in job");
- 		return -EINVAL;
- 	}
- 
- 	op = amdxdna_cmd_get_op(job->cmd_bo);
- 	if (op != ERT_START_DPU && op != ERT_CMD_CHAIN) {
--		XDNA_ERR(xdna, "Invalid cmd opcode %d", op);
-+		XDNA_DBG(xdna, "Invalid cmd opcode %d", op);
- 		return -EINVAL;
- 	}
- 
-diff --git a/drivers/accel/amdxdna/aie4_pci.c b/drivers/accel/amdxdna/aie4_pci.c
-index ebb87afa6afb3..3222cc8b92550 100644
---- a/drivers/accel/amdxdna/aie4_pci.c
-+++ b/drivers/accel/amdxdna/aie4_pci.c
-@@ -964,7 +964,7 @@ static int aie4_get_info(struct amdxdna_client *client, struct amdxdna_drm_get_i
- 		ret = aie4_query_resource_info(client, args);
- 		break;
- 	default:
--		XDNA_ERR(xdna, "Not supported request parameter %u", args->param);
-+		XDNA_DBG(xdna, "Not supported request parameter %u", args->param);
- 		ret = -EOPNOTSUPP;
- 	}
- 
-@@ -990,7 +990,7 @@ static int aie4_set_power_mode(struct amdxdna_client *client,
- 
- 	if (copy_from_user(&power_state, u64_to_user_ptr(args->buffer),
- 			   sizeof(power_state))) {
--		XDNA_ERR(xdna, "Failed to copy power mode request into kernel");
-+		XDNA_DBG(xdna, "Failed to copy power mode request into kernel");
- 		return -EFAULT;
- 	}
- 
-@@ -999,7 +999,7 @@ static int aie4_set_power_mode(struct amdxdna_client *client,
- 
- 	power_mode = power_state.power_mode;
- 	if (power_mode > POWER_MODE_TURBO) {
--		XDNA_ERR(xdna, "Invalid power mode %d", power_mode);
-+		XDNA_DBG(xdna, "Invalid power mode %d", power_mode);
- 		return -EINVAL;
- 	}
- 
-@@ -1031,7 +1031,7 @@ static int aie4_set_state(struct amdxdna_client *client,
- 		ret = aie4_set_power_mode(client, args);
- 		break;
- 	default:
--		XDNA_ERR(xdna, "Not supported request parameter %u", args->param);
-+		XDNA_DBG(xdna, "Not supported request parameter %u", args->param);
- 		ret = -EOPNOTSUPP;
- 		break;
- 	}
-diff --git a/drivers/accel/amdxdna/amdxdna_ctx.c b/drivers/accel/amdxdna/amdxdna_ctx.c
-index 8601655cecdb5..1be859b7baa76 100644
---- a/drivers/accel/amdxdna/amdxdna_ctx.c
-+++ b/drivers/accel/amdxdna/amdxdna_ctx.c
-@@ -241,7 +241,7 @@ int amdxdna_drm_create_hwctx_ioctl(struct drm_device *dev, void *data, struct dr
- 		return -ENOMEM;
- 
- 	if (copy_from_user(&hwctx->qos, u64_to_user_ptr(args->qos_p), sizeof(hwctx->qos))) {
--		XDNA_ERR(xdna, "Access QoS info failed");
-+		XDNA_DBG(xdna, "Access QoS info failed");
- 		kfree(hwctx);
- 		return -EFAULT;
- 	}
-@@ -369,7 +369,7 @@ int amdxdna_drm_config_hwctx_ioctl(struct drm_device *dev, void *data, struct dr
- 	case DRM_AMDXDNA_HWCTX_REMOVE_FW_BUF:
- 		/* For those types that param_val is pointer */
- 		if (buf_size > PAGE_SIZE) {
--			XDNA_ERR(xdna, "Config param buffer too large");
-+			XDNA_DBG(xdna, "Config param buffer too large");
- 			return -E2BIG;
- 		}
- 
-@@ -615,7 +615,7 @@ int amdxdna_cmd_submit(struct amdxdna_client *client,
- 	if (cmd_bo_hdl != AMDXDNA_INVALID_BO_HANDLE) {
- 		job->cmd_bo = amdxdna_gem_get_obj(client, cmd_bo_hdl, AMDXDNA_BO_SHARE);
- 		if (!job->cmd_bo) {
--			XDNA_ERR(xdna, "Failed to get cmd bo from %d", cmd_bo_hdl);
-+			XDNA_DBG(xdna, "Failed to get cmd bo from %d", cmd_bo_hdl);
- 			ret = -EINVAL;
- 			goto free_job;
- 		}
-@@ -633,7 +633,7 @@ int amdxdna_cmd_submit(struct amdxdna_client *client,
- 
- 	ret = amdxdna_arg_bos_lookup(client, job, arg_bo_hdls, arg_bo_cnt);
- 	if (ret) {
--		XDNA_ERR(xdna, "Argument BOs lookup failed, ret %d", ret);
-+		XDNA_DBG(xdna, "Argument BOs lookup failed, ret %d", ret);
- 		goto cmd_put;
- 	}
- 
-@@ -709,13 +709,13 @@ static int amdxdna_drm_submit_execbuf(struct amdxdna_client *client,
- 	int ret;
- 
- 	if (args->arg_count > MAX_ARG_COUNT) {
--		XDNA_ERR(xdna, "Invalid arg bo count %d", args->arg_count);
-+		XDNA_DBG(xdna, "Invalid arg bo count %d", args->arg_count);
- 		return -EINVAL;
- 	}
- 
- 	/* Only support single command for now. */
- 	if (args->cmd_count != 1) {
--		XDNA_ERR(xdna, "Invalid cmd bo count %d", args->cmd_count);
-+		XDNA_DBG(xdna, "Invalid cmd bo count %d", args->cmd_count);
- 		return -EINVAL;
- 	}
- 
-@@ -759,7 +759,7 @@ int amdxdna_drm_submit_cmd_ioctl(struct drm_device *dev, void *data, struct drm_
- 		return amdxdna_drm_submit_execbuf(client, args);
- 	}
- 
--	XDNA_ERR(client->xdna, "Invalid command type %d", args->type);
-+	XDNA_DBG(client->xdna, "Invalid command type %d", args->type);
- 	return -EINVAL;
- }
- 
-diff --git a/drivers/accel/amdxdna/amdxdna_gem.c b/drivers/accel/amdxdna/amdxdna_gem.c
-index 8454f3780d737..3de8e1b55aea4 100644
---- a/drivers/accel/amdxdna/amdxdna_gem.c
-+++ b/drivers/accel/amdxdna/amdxdna_gem.c
-@@ -123,7 +123,7 @@ amdxdna_gem_heap_alloc(struct amdxdna_gem_obj *abo)
- 	mutex_lock(&client->mm_lock);
- 
- 	if (!mem->size || mem->size > xdna->dev_info->dev_heap_max_size) {
--		XDNA_ERR(xdna, "Invalid dev bo size 0x%lx, max heap 0x%lx",
-+		XDNA_DBG(xdna, "Invalid dev bo size 0x%lx, max heap 0x%lx",
- 			 mem->size, xdna->dev_info->dev_heap_max_size);
- 		ret = -EINVAL;
- 		goto unlock_out;
-@@ -1111,7 +1111,7 @@ amdxdna_gem_create_cbuf_object(struct drm_device *dev, struct amdxdna_drm_create
- 	u64 align;
- 
- 	if (!size) {
--		XDNA_ERR(xdna, "Invalid BO size 0x%llx", args->size);
-+		XDNA_DBG(xdna, "Invalid BO size 0x%llx", args->size);
- 		return ERR_PTR(-EINVAL);
- 	}
- 
-@@ -1220,7 +1220,7 @@ amdxdna_drm_create_dev_heap_bo(struct drm_device *dev,
- 	WARN_ON(!is_power_of_2(xdna->dev_info->dev_mem_size));
- 	XDNA_DBG(xdna, "Requested dev heap size 0x%llx", args->size);
- 	if (!args->size || !IS_ALIGNED(args->size, xdna->dev_info->dev_mem_size)) {
--		XDNA_ERR(xdna, "The dev heap size 0x%llx is not multiple of 0x%lx",
-+		XDNA_DBG(xdna, "The dev heap size 0x%llx is not multiple of 0x%lx",
- 			 args->size, xdna->dev_info->dev_mem_size);
- 		return ERR_PTR(-EINVAL);
- 	}
-@@ -1235,14 +1235,14 @@ amdxdna_drm_create_dev_heap_bo(struct drm_device *dev,
- 
- 	if (!xdna->dev_info->ops->hwctx_heap_expand &&
- 	    client->dev_heap_nid > 0) {
--		XDNA_ERR(xdna, "Heap expansion is not supported");
-+		XDNA_DBG(xdna, "Heap expansion is not supported");
- 		ret = -EOPNOTSUPP;
- 		goto mm_unlock;
- 	}
- 
- 	if (client->total_heap_size + abo->mem.size >
- 	    xdna->dev_info->dev_heap_max_size) {
--		XDNA_ERR(xdna, "Heap size 0x%lx + 0x%lx exceeds max 0x%lx",
-+		XDNA_DBG(xdna, "Heap size 0x%lx + 0x%lx exceeds max 0x%lx",
- 			 client->total_heap_size, abo->mem.size,
- 			 xdna->dev_info->dev_heap_max_size);
- 		ret = -ENOSPC;
-@@ -1282,7 +1282,7 @@ amdxdna_drm_create_dev_bo(struct drm_device *dev,
- 	int ret;
- 
- 	if (!aligned_sz) {
--		XDNA_ERR(xdna, "Invalid BO size 0x%llx", args->size);
-+		XDNA_DBG(xdna, "Invalid BO size 0x%llx", args->size);
- 		return ERR_PTR(-EINVAL);
- 	}
- 
-@@ -1541,7 +1541,7 @@ int amdxdna_drm_sync_bo_ioctl(struct drm_device *dev,
- 
- 	gobj = drm_gem_object_lookup(filp, args->handle);
- 	if (!gobj) {
--		XDNA_ERR(xdna, "Lookup GEM object failed");
-+		XDNA_DBG(xdna, "Lookup GEM object failed");
- 		return -ENOENT;
- 	}
- 	abo = to_xdna_obj(gobj);
-@@ -1572,7 +1572,7 @@ int amdxdna_drm_sync_bo_ioctl(struct drm_device *dev,
- 	} else {
- 		ret = amdxdna_gem_pin(abo);
- 		if (ret) {
--			XDNA_ERR(xdna, "Pin BO %d failed, ret %d", args->handle, ret);
-+			XDNA_DBG(xdna, "Pin BO %d failed, ret %d", args->handle, ret);
- 			goto put_obj;
- 		}
- 
--- 
-2.34.1
-
+Thanks,
+Slava.
