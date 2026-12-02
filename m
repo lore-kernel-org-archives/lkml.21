@@ -1,104 +1,118 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796212762;
-	b=x4M9RVY1IXd9zZG//iSJY5MzF4pPhmL4GERnohMdadU/gYjTahbUP27e8ocJ+GjlKxRg
-	 +pFYchqmbgrCDKVwXibcAAtJ6SO3+d2x86Y/S7rz2DGAzy6w57MNiRCvpY96zdMc6S1G2
-	 hTnzT324ce3ejdMGmWC/E/uXospdJF/rKxOT7wsM/hjAvIAmVvqLe2Hfg0IIInzTRaaTa
-	 NOdHcrnZhRcGM1JIt3lp7PJaRLNgJriS/sYkaUnP412/HiFnMrN0OGlBCBq0OQSMuX09T
-	 CYIx81gKxdzYN8cuBEF4caON7yE5ykES+Ps3ECm69w4k8/MnRrV819SZJbSNvgKzJJQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796212762;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=4cRncnlYcsrmwZlsYFuytt92AfjapdUAP2suCpmT+UI=;
-	b=n7+iyuSbvAo5h0zXNptWd1Mpx11ciKKouWOtQkVqE1IxYSZW3N0tR547amRNYkK7brxL
-	 I5V5pGavZk9tnafvOXdG++SN2SXMWzWj+8lmnCr44+HmSI0bE9bdtK7ZOX3rlCbKOYcuR
-	 GYUIWIOA4HLjtPeRQSS9uvvp0eKExBK3SRt/pf6unl8hz6iC1MGdJd6UfFnWOf3GKbkW4
-	 nBqMv8BveRHZYiuWa1IidotjUVPKb0uPEKehoNVAEqbTtkWgHJFUjWQyizK2wHdNJYgTJ
-	 J2/ozgB3qGTD6bRf1fuMhB53wPfBOaf08KF5osaJSTeidMV0hT00Opi50BouQeppefg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsuUUFsA;
-	arc=none smtp.remote-ip=209.85.210.179
-Received: from mail-pf1-f179.google.com (mail-pf1-f179.google.com [209.85.210.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796212793;
+	b=TbRVPDEVxpnRLB4LN37ngeHoszrxTEDQHWJwyEB6hDdK473jsnj8JAmIQCUrGPV1A2Se
+	 32tZPvjawDn2YE+8Dpv1ujdrx+Yv5ulp02ts0Xtc3CQ3npHzJW91PiFfGSeX/+FUE46c0
+	 8C3JIdCrVQtYUQowzEf3bEyroBqe1+z2HzuxzdcpcZWKHJrKF1ipUn5fS8GL5cqaAGDq3
+	 auaq81kAB3KMkKX97Cyo0GYy6yF0iVSOglirLwuH/Vh2tewUkYuV2ifVfUKeAeLZ06rWq
+	 QfcSVIMSAqR12rZUw/91I+FWIHmAvFUY8KpzsbG3FhytkXgeB5yMMkMjDV4w+wEr8nw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796212793;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=iTxsSMqh/U/cT9k5Rbl/juHjvSlp7xEziLUeh617afU=;
+	b=Sa7cuSiaybKzuQtuytoLuwq/HhimTu/HeDiFBMQBEmuwlQ7abGO3fyC+dbyaU8rO4J8H
+	 dMaQdvPHpcnSf5FirLt8bFPj6GACqMUW8sdH03RK0vcmyPxsBSljK+oQQn6OAK+3lD3iN
+	 KS7j7C94R0R/fwL+UFf/r3mJ7ZQX+gvB6SjX6wSNjQ6mM85YZJsk1SY7xk52b1O8OKqSv
+	 hOkXR6XtOqiUKOxsbvpoBOpMEOm7ZAwLjKRRDq4wxpaBzLGz7FW8xdiSg3Bpni/1MXXXP
+	 2sBw+P/IV7gnf01Q8w4iRGj3xcn1lczPISy/h1FGUTdcQ9hJsbFopJ4+7C6HelX75AA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GCQFpndL;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UuC5ts1n;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A5AA606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:59:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A5AA606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 916A3606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 11:59:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 916A3606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DsuUUFsA
-Received: by mail-pf1-f179.google.com with SMTP id d2e1a72fcca58-8c20d68c83fso7239737b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:59:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=GCQFpndL;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=UuC5ts1n
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796212791;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iTxsSMqh/U/cT9k5Rbl/juHjvSlp7xEziLUeh617afU=;
+	b=GCQFpndLpQI8A0SOyfZbxyNQFvPYEyNoDCJD8MpAYKOp/R7c5H7lW/ojoBDAis0AnQE+3Z
+	miUghopA1Uikwqk8x+ciTfTePLVFw7Vh5t0z2wFxHV1MizTsrjbkXbUDlD9AoHwfevtLQq
+	3cHIuZ8nXHEW526T634P8S+jLLVXNVU=
+Received: from mail-yw1-f199.google.com (mail-yw1-f199.google.com
+ [209.85.128.199]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-516-NU2dgf_mMzaorcZGHb-DkQ-1; Wed, 2 Dec 2026 11:59:49 +0000
+X-MC-Unique: NU2dgf_mMzaorcZGHb-DkQ-1
+X-Mimecast-MFC-AGG-ID: NU2dgf_mMzaorcZGHb-DkQ_1796212789
+Received: by mail-yw1-f199.google.com with SMTP id 00721157ae682-8b2fb1f981fso173208667b3.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 03:59:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796212789; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Z9HJnksmqrSAsUBd3kupqIg/QvLPaytpYo1HvTQmT7zwWSj3Se4Y3ZoTCd2wLniwxS
+         JJrmKy+Y5YXKseD4e2lzYnFTZJ1hE1GajwUTPnpngdM1namQWpb/JXlPLXMCULjMWZw8
+         29mZh7DSq5R+a7RCi6OvBU19Xlyo8V11q1giPlgtUCEyFFybFfNEgmwu0uKK5/Ab1tIt
+         /Ospb7dSNxQZ23wHFvDZY0592KnBe87IomxX2Zqdft8P8dfwVv0EmrMa1REiLRE8L3nB
+         Ez+pRkf3jvl2mxkUNOqsfToimZSCIArxx4k6Mqt+i6+KCmAbb6DuvrtVotT2sqQjL/FK
+         qW6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=iTxsSMqh/U/cT9k5Rbl/juHjvSlp7xEziLUeh617afU=;
+        fh=edgPhIPNwLuMtSkZ8jOjvHEuKRP8LYe8cz/I4RdnnBA=;
+        b=NCaDNb1lVpj23KbG3kZNBFqAI0jTBWPrRsJG6Nxmj1uQyZqTAdcF+2pI8qmX0U3/Jd
+         6FDkEYCal+3MWTchIkB0BHLwgkMFf4qrdGMdmE1sUW/9AtsdrVf/UNJ+giRlGf68e0zp
+         8KGorxTbreEcjtcxyHAmqRuaHx+I02SC20nb0WTTZwRdycuqJ+ioeAceMBakEr7gjNOB
+         ndxmrzCAduDmeByRk/NYo8qxyFR7BCcBtpRuDCo2Xs4rbS99gbVFaUDTsIAm02bK1qfa
+         DdPdIvIJcG3ogix70QvRw/0A45m9hyvQ9HC2PhSNX+kfbWtTrHMtP23N2nEChoPPNTnH
+         UzEg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796212761; x=1796817561; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4cRncnlYcsrmwZlsYFuytt92AfjapdUAP2suCpmT+UI=;
-        b=DsuUUFsA8pCJ74ANTkvsVC4a5oXMgfjkXMGMf3L2lrLoBVDswtEt5iQ/BqsBpl1Hwf
-         spKuNjzuDR9kd9cEKMvWtuWO/dfFTOKt+zPixihkEzO2lljM+YAvzCutr2xY4TXlEYE7
-         HeUVXf9IL+Z0v1PUSKSEafsoY8BgZxX7guIfjrBac51anzDQHqSJRxq6nq10fNL0P/Pt
-         Qr0ks0bgULjr4M2CSzNsuqOtqo0Af7q/HO6rOdInxOcb1VjkQjw6aolyG1IH8EEpWcen
-         y+3o1fipnUbsiGyXniE7fvRcUgvB29QqBfgYCCzwxNWQvL+rblJk+kCG3nh0xxJCTdzc
-         l/Sw==
+        d=redhat.com; s=google; t=1796212789; x=1796817589; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iTxsSMqh/U/cT9k5Rbl/juHjvSlp7xEziLUeh617afU=;
+        b=UuC5ts1nlNSIZpYnPzKCa6Y+LgirTkYeDAnr8tgt63EHslooS7iI6ZRQECByJinyj1
+         mM2655dE3xOT+8nOwL3xMtf8d3m88j2L8LU5uXICMTszsXJV94BQp6AORJVzMpG2J7yP
+         3XaP2yHpYRNNoYqDzDznRd1R773kfmF/hUAvFJ9RJTkWNktiGDyvDCfAgkETJsGRMrBU
+         nA3kXbEBrfr7y3vmuum2Z3lsA7dayHcV0TTI9zb8VYUrvXepwZrMrwtJaoagYTjDY4A6
+         MhvjGwfFalxECDYeNtv+VpcXwOUO3JE3rObwRYh8dTLj3bTAMYsWX/lUQp2MTUwRelsA
+         /MSw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796212761; x=1796817561;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=4cRncnlYcsrmwZlsYFuytt92AfjapdUAP2suCpmT+UI=;
-        b=mrQpjfB0vc1NMxxRx3zJJ6yDcwD2m4GO262kvFgbAs0iTwfoDysuxuep9jtiyU9EcC
-         5UpTtBGS8qebyc1EhIn1r/hbMtzflnFIN1JXGQKXgs4ihLC2KyiKB+8JKdM4mqZec97R
-         uwNDq3ggOkFOInf30ktiS0HmBrH/JSI2MG5si0HhWfRGErfW+8idZ7k8SCjD4nVIZL6p
-         GsalbUFrfQbioEiCtDhO1E7mMb/FX3xMynvlXDZhqhjL6qu5mdKWMJbPv8DK78fAV3if
-         GkxBmXqq6+DXJtYNLLMi9Z0JwiySEN9xJNaRU2L6HLT444w1W1RXKBhnjTCwmGw6JfnK
-         78Iw==
-X-Forwarded-Encrypted: i=1; AL+hErGVH4EVKhRypblE1jZ2utZaBOiXXezWH0wTz4hnWHikakU+SR2KJ8kfsrYsHslZUX3wi7TYTYoQybVx3/s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+3wPguS76BghkPLesgHxC0FE+jOF85OLCn6cWwYRp4WAhq+0uV
-	9RJVOi7kD2qu3MFRNpHO7Xe/MMj8Lu4ZPTBuiojmm9n5Uo4HLrf2WM2x
-X-Gm-Gg: AZFdTZd6Vjn3qVmelAvrSwud75443PvHjuE2ucBXyEBasA3s+fHZ4g8prVsDZ3cG/nq
-	lXwuHsynFo210vU1ShpipH4EVW84PGo232t6nlclkvdntrRJG1KN/Cc9QjbnJLartrMkstUwCov
-	89dXCxTbUvfRg7WHhJKGqi7IJo8VKAD0yk/mbZ0R+cKS0CUx8ZW8khuMkXnCCuD5ynKhoaDPClB
-	fKmxHHB8V1nbFDEHVZFR2vq7kFhB5GZHpidP66mex0ica9WiPdmCUpf6MvarG5jIQM3HeY9Yn5g
-	qxAgvnow0QOrOFXJvWKrd3kziNOk19g6aHo1Ts4BZ5X03d9w+0LjdWVNQXhsIpE+ziSKmBZb/FF
-	AzPfw7VWhqSx4VFrAc1q5AkiYoB0H+X22tQJ5IU5yHdWDJ07rAnb8LpjA9y3YH/NF8ICyBLhKaq
-	isZsQk8Hxj7kLyndrerECIDWBjRDFw7KC17uPFLhH8VUW0guKyMWYCsrOf71I9Ix2s2iXCzZXrc
-	rsyxrDsgSMzyP/sEObkWnr96SctR5VTCc2JYVREty2WXI6gSDxB9HrDM236H4kPW5PTNxoYoWtB
-	VpyZ7Ve7FoRadiHibqrFA7klZJegcshtbAUIRkL6XaKImXyrQ23wiCBa
-X-Received: by 2002:a05:6a21:62ca:b0:3e1:9071:acb2 with SMTP id adf61e73a8af0-4014e35c5a5mr31186547637.33.1796212761296;
-        Wed, 02 Dec 2026 03:59:21 -0800 (PST)
-Received: from Desktop ([182.161.246.158])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-cde6d03adafsm22410362a12.23.2026.12.02.03.59.17
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 03:59:19 -0800 (PST)
-From: JunYoung Lee <ljyoung04@gmail.com>
-To: peterz@infradead.org,
-	mingo@redhat.com,
-	acme@kernel.org,
-	namhyung@kernel.org
-Cc: mark.rutland@arm.com,
-	alexander.shishkin@linux.intel.com,
-	jolsa@kernel.org,
-	irogers@google.com,
-	adrian.hunter@intel.com,
-	james.clark@linaro.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	JunYoung Lee <ljyoung04@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 2/2] perf/core: Don't loop forever on a bad pmd in perf_get_pgtable_size()
-Date: Wed,  2 Dec 2026 20:59:02 +0900
-Message-ID: <20261202115902.586760-3-ljyoung04@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202115902.586760-1-ljyoung04@gmail.com>
-References: <20261202115902.586760-1-ljyoung04@gmail.com>
+        d=1e100.net; s=20260707; t=1796212789; x=1796817589;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iTxsSMqh/U/cT9k5Rbl/juHjvSlp7xEziLUeh617afU=;
+        b=R0WYk/x+CTVAAn8Jjirq2YA2VPxkrD63xP0MG3YJ+sm7bgYqrnMPxPIfEKsCeBOnNT
+         FNXUUwc5v8AanRASv4YbSP/+e3f/xybLns+/MTfGite11YtiXFvwrOd0UfSaGA0vmADN
+         HN//59MnPxxaCFP6UO1SJRBILh0jnZirEUywXZl9P0CiX2aoreRgfJWQo2AO9YeLmohp
+         MlMt6GWjJXUvHSM+OEZ2LpB4plTHo8f5U0SohHagAxk2S9vKy9pMgwmwbE3vZXIoZ5Qt
+         41S9L7AeKRQk/uxmsKDa8wIRfSW+4dwYJUUc3H7DpIV82335hVlzO/e8EHwdY/APl+3q
+         q9jQ==
+X-Forwarded-Encrypted: i=1; AL+hErHr87ZoCrEFI2tO8VtR7iNTM17mD2TNH9BRJNWvB86sNtNiLLUv/cN4QNrQy1WO0Xb0Ndkh5kpHy8gj0QY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/qoMhb30R390qeUoYdyA4+aQzdsAttw90whV3rh86sYMYVOk6J
+	CuGCB7YxXeHdqY99vJ82xeBMNNu5nZvrMoZEjZ0ft8tmhxF7akPyiB+1WhdVrLpo9JcsuXpTG4b
+	P6nWsKH2IfddYdHD3HltcIWP2IzNd2xjQSqnmKPnDRBM72xwTpmR9E9ehcjIK5T4jTow7/EDF/T
+	cbGDN42Ec0GDHfFO4CNUPa51InUhdcaqQSZs921n+y
+X-Gm-Gg: AZFdTZdSn4slI8zbI6Tsp3QsxT4WVY6FgAP9oHQK2+8ZD4hwq4mi8k2+fakaa09RaOC
+	kO46OVjos4JWnDlooes9H921M21oMVbi8N74Ro1V/BBMXw1zGulCUOneu87rsVDwwOkk+oqYpqn
+	j4WhuzTzyV96Qe1ZMhg2ayYQqKRSM/Wo+bCWPq88iqjHJbM8F6gpC37cNy71yByeXtyDiy9ahQB
+	NV4NRrFTfMWLOIE5vQ6zcNSVAHWhWDwq8u9rwiu0YNXJQ==
+X-Received: by 2002:a05:690c:3010:b0:8b4:f787:a170 with SMTP id 00721157ae682-8b52044088dmr192666837b3.13.1796212789045;
+        Wed, 02 Dec 2026 03:59:49 -0800 (PST)
+X-Received: by 2002:a05:690c:3010:b0:8b4:f787:a170 with SMTP id
+ 00721157ae682-8b52044088dmr192666747b3.13.1796212788661; Wed, 02 Dec 2026
+ 03:59:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,52 +122,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+References: <20261202003917.75965-1-evanfengff@gmail.com>
+In-Reply-To: <20261202003917.75965-1-evanfengff@gmail.com>
+From: Andreas Gruenbacher <agruenba@redhat.com>
+Date: Wed, 2 Dec 2026 12:59:37 +0100
+X-Gm-Features: Aa3M54pYCPyC35xYGfkmUTvWVE9xM9VEwiIT8DolDjjN-Ei30MM6KHdDvZMCJ50
+Message-ID: <CAHc6FU5_t4RuBkZkBgtSyVhk1iE+QNP0bxYZNM3hbZdy4T1e3A@mail.gmail.com>
+Subject: Re: [PATCH] gfs2: Fix the inverted barrier mount option
+To: Yifan Feng <evanfengff@gmail.com>
+Cc: Andrew Price <anprice@redhat.com>, gfs2@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-perf_get_pgtable_size() hands pte_offset_map() a copy of the pmd. For a
-bad pmd, such as an x86-64 espfix entry, pte_offset_map() fails and only
-clears the copy, so the walk reads the same entry again and retries
-forever with interrupts disabled. A PERF_SAMPLE_CODE_PAGE_SIZE sample
-with an IP in the espfix area hangs the CPU this way.
+Hello,
 
-Return 0 for a bad pmd instead.
+On Wed, 2 Dec 2026 at 01:39, Yifan Feng <evanfengff@gmail.com> wrote:
+> For an option that can be negated, result.boolean is true when the
+> option is given without "no".  So since the conversion to fs_context
+> "barrier" sets ar_nobarrier and "nobarrier" clears it.  A mount with
+> -o barrier sends no cache flushes to the disk, and -o nobarrier has no
+> effect:
+>
+>   # mount -o barrier /dev/vda /mnt
+>   # grep /mnt /proc/mounts
+>   /dev/vda /mnt gfs2 rw,relatime,localflocks,nobarrier,rgrplvb 0 0
 
-Fixes: a92cbb82c8d3 ("perf/core: allow pte_offset_map() to fail")
-Cc: stable@vger.kernel.org
-Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
----
-Changes in v2:
-- Split out of v1 into its own patch (Peter).
+thanks for the bug report; I agree with your assessment.
 
-Tested on 693c2e04e3f1 (kernelCTF LTS config, KVM guest, AMD host) with
-a root exclude_kernel=0 breakpoint event probing the 128 espfix slots:
-- With 1/2 only: the probe of the populated slot never returns, the
-  console fills with "bad pmd" messages and the guest stops answering.
-- With 1/2 and 2/2: all probes return with code_page_size=0 and no
-  "bad pmd" message appears.
+> Use result.negated.
+>
+> Fixes: 1f52aa08d12f ("gfs2: Convert gfs2 to fs_context")
+> Signed-off-by: Yifan Feng <evanfengff@gmail.com>
+> ---
+> Tested in QEMU: with -o barrier the disk gets 0 flush requests for 20 fsync() calls before the patch and 80 with it; -o nobarrier and the two remounts are the reverse.
+> Found and written with the help of an AI coding assistant.
+>
+>  fs/gfs2/ops_fstype.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/fs/gfs2/ops_fstype.c b/fs/gfs2/ops_fstype.c
+> index 6ec47376aecf..95ac305e99ab 100644
+> --- a/fs/gfs2/ops_fstype.c
+> +++ b/fs/gfs2/ops_fstype.c
+> @@ -1526,7 +1526,7 @@ static int gfs2_parse_param(struct fs_context *fc, struct fs_parameter *param)
+>                 args->ar_errors = result.uint_32;
+>                 break;
+>         case Opt_barrier:
+> -               args->ar_nobarrier = result.boolean;
+> +               args->ar_nobarrier = result.negated;
 
- kernel/events/core.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
+I would rather get rid of result.negated in gfs2_parse_param()
+altogether and use !result.boolean here.
 
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 4c7f173d7..dbede0eab 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -8710,6 +8710,14 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
- 	if (pmd_leaf(pmd))
- 		return pmd_leaf_size(pmd);
- 
-+	/*
-+	 * pte_offset_map() fails on a bad pmd and only clears our local
-+	 * copy, so retrying would read the same entry again and loop
-+	 * forever with interrupts disabled.
-+	 */
-+	if (pmd_bad(pmd))
-+		return 0;
-+
- 	ptep = pte_offset_map(&pmd, addr);
- 	if (!ptep)
- 		goto again;
+>                 break;
+>         case Opt_rgrplvb:
+>                 args->ar_rgrplvb = result.boolean;
+>
+> base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+> --
+> 2.39.3 (Apple Git-146)
+>
 
--- 
-2.56.1
+Thanks,
+Andreas
