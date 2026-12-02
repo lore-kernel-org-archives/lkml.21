@@ -1,57 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796196354;
-	b=28J0Cy8TKDatPaPKawwT7+qY1EUcnzQT2Sd/2eyiUWpeJmjm/Gnsp95bXec8eZDlKjYf
-	 wTaCPZoywA2RmZsIWVG7AL4yvG9DCJpcL2yCj87g7YPdE4mWedx2C2UlAMLPTE21p7bRy
-	 5T6RNeG2kvfh9G8dEt8Bx8hpT5ygSq8jiqKvIP88riMZf5mLocRSq1hvJ62CgDk4/rSE2
-	 OrMjYeJ8/xwkgq46w4cytVEDovRjOAid+dJVlFZ+lrzqcVxzXYwpyJebuChnqG7NITdK+
-	 rpQDUJYrrWw+mg0JmNzIBmkui7eFlQqPzLwmjgX7IpV5GAUpjCDQsTC8pjqaLtjkQQw==
+	t=1796196410;
+	b=FF84xSMVlAEkL1kjzlF507a1x8QfMxfdfaIrevIo/eXA1CRS4SCDTkqVCRewbvycODKe
+	 2BhBxmonsKYCejYliJHOklQi/yp+t4UdDXyqdWSXMLxomx0789AvYGz2P9fMSil+OliK9
+	 jjj/OZvGYLsZLHkFVH6KbT4IViEgVob46VS36OBKcDwF0MFsR1viEAKDW/VUdy1u+2Ehf
+	 GPquO8VmBlCAATCLqr/bUhpnHu5GQQOe4FaQ/1wcec02ZDcJrpLeVYiY9Vvw3Snr2sja2
+	 bqQ93LMutKLJvA6iZpghReB8gN/uEHGe76Ee/bRqkXlIsncUjxZNUD07XMQQwizrmGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796196354;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Z1U2ElfaiNZlHr+0SdOwaJKV21dTTczRz7ghsbt7HDM=;
-	b=OcLhjoFtPqxMWnqPN8CChxvyJcPpotdWJGQJ+paGvk+dPKJKxlvenHlOT+fokBM7MbTE
-	 ROHbgT3x3dsCaYq987tGWpsImDz4jwm6TqPgR0YOCBb8RZIS8upo61aP/Z94625oGpM9O
-	 H81x2JKifNL5jGtzIubN6aNG163yRk0MN3HdodQfvzc4QpLD2W7aBDAZBAfAuK8NmvmSE
-	 HWyO4YIySnzMdRCJMB6tXEVNvDiJQqngfO3PS78ftz4EYpaRVVX3pBr08O4oq55JByzdO
-	 2bdmVS2RKKA+iN/kSrSx2J14xuI6APNN5pv3zyk0uUHljKsZK0GfHBrQVNTV3/EFNaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796196410;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=nKnB7fJvjep0KZ8/vETw3Z4BKI7BN/J9Fixt/0WNCTE=;
+	b=oDOo63bit+ff75SiEpfj5X9EZ8e45RIZgavWIagJQIdq8rGTMMfOippsYTFV7CxQ6Dzw
+	 iD7q+kweKNksBqRiANvB5BImDg6Op3mKMZqRQPnnrI8VQ2x76B0C6FCj+NWCz2ptVub8p
+	 rKcWkVE2NO8nLbAtjD6UsdD9MHoPwlVKPPJ7d14wBmJj+KCKMbnY7wInXyOvzdqaTYqQv
+	 bqsGaearjGxgnH5GIsZyeIF0oJN0VwfP9BLk5lWQhqymprSjXYt9UePtggMPWWiC0UBRH
+	 yivoWUt2NRcsIqB3gu8m+ol39ID0KZFFqqi3QXg9d8l1ErbSFN0gU3yOmPF5iV9AT6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzC8mOaG;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcJPLARo;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B60D5606A31A;
-	Wed,  2 Dec 2026 07:25:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF0BA606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:26:50 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XzC8mOaG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B12E11F00893;
-	Wed,  2 Dec 2026 07:25:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NcJPLARo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6A4A51F00896
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:26:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796196354;
-	bh=Z1U2ElfaiNZlHr+0SdOwaJKV21dTTczRz7ghsbt7HDM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=XzC8mOaGaLIlbHWiw2Kv5dvl6b5/xgknEP2gHOBC3eO5jPNTYcq69soJQerDRyB4W
-	 FojQtV6CW5HWCtuNa8siu0qJkfHXWt0NYaOk8TyEF3Z1X8y/U5oeSV6QPoqYA6/g0+
-	 MzjuoSY0zzbzDV+iq7JOyWIPiUZolggv/9ntJvbN/ZJugcyIjnqQ3SSFNqf1vD29Mq
-	 PDrZ8xhay3d1uaVZr7Apw5V1MDJ667yodB/XqWdkPYBZBISCdbie8IzwkHCMoyktg/
-	 EhE3qYC8Q9jf9aCqU3kJBYSYN/2JEQluLJbuK4nJMShU9d6QunewYiGRi7+m9EDTZ0
-	 WbC2rUlcyFOKg==
-Date: Tue, 1 Dec 2026 23:25:50 -0800
-From: Josh Poimboeuf <jpoimboe@kernel.org>
-To: Sasha Levin <sashal@kernel.org>
-Cc: linux-kernel@vger.kernel.org, Bill Wendling <morbo@google.com>, 
-	Chuck Wolber <chuck@wolber.net>, Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, 
-	Marco Elver <elver@google.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Peter Zijlstra <peterz@infradead.org>, Thomas Gleixner <tglx@kernel.org>
-Subject: Re: [PATCH v3 11/19] objtool: Point the remaining coverage accesses
- in noinstr code at a sink
-Message-ID: <aw_HdaWNvTi7Bn9M@jpoimboe>
-References: <20261125020603.3934222-1-sashal@kernel.org>
- <20261125020603.3934222-12-sashal@kernel.org>
+	s=k20260515; t=1796196410;
+	bh=nKnB7fJvjep0KZ8/vETw3Z4BKI7BN/J9Fixt/0WNCTE=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=NcJPLARoJPyUiKysf6mtO9hUfB+x8pqf2OJyHf0xF2PNbVoiaVDS1lASmeNMVa98u
+	 +UgtexHL1lMidpXGyTXGxnFYPcHyXM8GfuC52kLHNTTJwLkjWSFNIzH+ymTxEUGt78
+	 NM9Hp21pUTUdzkE4tAUPBGsnvAN5C9B2JhQfQkxDPs1oZgvZl4MyFvwixktDk1WKMG
+	 /imJ7baJIvJGe03etM6jmS8zfpYCb0xk7o1GWyl1ZxS0H5vpsf8likuUxaPwTrWceT
+	 H7unz4omF1yBN6/y1ErsfPGPkTGBW6eaNEg4Y+PMzGhTGTF87CHhtVX5r1mKEZmKzP
+	 /jMJZA2O/nEjQ==
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3ad5529ae64so102709461fa.2
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 23:26:50 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHKODyoiXuSdiw319OiKdtXWNr4oJ0A86wTPGMZFLKJcZHzlOpekodbEMjd1aWmoJWNWM+T/EiRZnNv2o8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/A79NeaeTEUBNwYfOdfJxYyK8STMIqPba4dAoYsniNTxQKL2cI
+	JbcGPz7Eele+584t647+23eEhjhnpoiIw9Z9CmAVUFXRgKTLBWIKdSVctJ7EYlWvoyLPzs/Ywgv
+	4lgvyc6i7vS431wpsbgt/PL+8PoOXdWU=
+X-Received: by 2002:a05:651c:421c:b0:3ad:f19b:f8e5 with SMTP id
+ 38308e7fff4ca-3ae7f9f45cdmr91887421fa.17.1796196408598; Tue, 01 Dec 2026
+ 23:26:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,203 +59,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261125020603.3934222-12-sashal@kernel.org>
+References: <20260913145527.18148-1-iuncuim@gmail.com> <20260913145527.18148-2-iuncuim@gmail.com>
+ <20260924151758.GA75925-robh@kernel.org> <36bac55b-c7e9-40e3-b376-fb8d163fcd40@gmail.com>
+In-Reply-To: <36bac55b-c7e9-40e3-b376-fb8d163fcd40@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Wed, 2 Dec 2026 16:26:36 +0900
+X-Gmail-Original-Message-ID: <CAGb2v658Yd0pyUV1+=yaY25i30mVVs2kPF32TCRN6Djs-H0wxA@mail.gmail.com>
+X-Gm-Features: Aa3M54pwdELyFhgavk2bxvspHbOKEDMkVA9Lkm4BW2BMcAkvn80X5_MaPGh2CEg
+Message-ID: <CAGb2v658Yd0pyUV1+=yaY25i30mVVs2kPF32TCRN6Djs-H0wxA@mail.gmail.com>
+Subject: Re: [PATCH v6 1/5] dt-bindings: thermal: sun8i: Add A523 THS0/1 controllers
+To: Mikhail Kalashnikov <iuncuim@gmail.com>
+Cc: Rob Herring <robh@kernel.org>, Vasily Khoruzhick <anarsoul@gmail.com>, 
+	Yangtao Li <tiny.windzz@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Jernej Skrabec <jernej.skrabec@gmail.com>, 
+	Samuel Holland <samuel@sholland.org>, linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Philipp Zabel <p.zabel@pengutronix.de>, 
+	=?UTF-8?Q?Juan_Manuel_L=C3=B3pez_Carrillo?= <juanmanuellopezcarrillo@gmail.com>, 
+	Andre Przywara <andre.przywara@arm.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, Nov 24, 2026 at 09:05:55PM -0500, Sasha Levin wrote:
-> Not every reference to a coverage counter in noinstr code is an update
-> that a NOP can replace. Clang's source-based code coverage may load
-> the address of one of several counters into a register and update the
-> counter through it:
-> 
-> 	movq	$__llvm_prf_cnts+0x20,%rax
-> 	...
-> 	lock incq (%rax)
-> 
-> and its MC/DC bitmap updates load the byte of the bitmap first, to test
-> the bit. The update at the end can be replaced by a NOP, the load can't:
-> 
-> 	movzbl	__llvm_prf_bits(%rdi),%ecx
-> 	btl	%esi,%ecx
-> 	jae	...
-> 	lock orb %r8b,__llvm_prf_bits(%rdi)
-> 
-> Clang's gcov, whose counter updates aren't atomic, loads a counter,
-> keeps it in a register across a loop and stores it back. Removing these
-> takes following the values through the registers.
-> 
-> Change where they point instead. Retarget the relocation of every such
-> access to a sink, a new .bss section that objtool adds to the object,
-> and leave the instructions as they are. The counters of every function
-> are mapped to the same place in the sink with their offsets kept, and
-> the sink has room for the largest of them on either side of that place,
-> so that an indexed access stays within it whether it is relative to the
-> start of its counters or to their end.
-> 
-> With the configuration of the previous patch, a kernel built with
-> Clang 22, source-based code coverage and MC/DC gets 3319 counter updates
-> in noinstr code replaced by NOPs and 229 accesses pointed at a sink of
-> 2048 bytes. With Clang's gcov that is 2020 and 177. GCC's atomic counter
-> updates don't need a sink.
-> 
-> Clang's gcov can also update a counter through its address in a
-> register, which it loads as an immediate. Such an address looks just
-> like the end of the object in front of the counter, so those are left
-> alone. The kernel above has none.
-> 
-> The sink is ordinary memory, and nothing keeps a data breakpoint away
-> from it yet.
-> 
-> Suggested-by: Josh Poimboeuf <jpoimboe@kernel.org>
-> Signed-off-by: Sasha Levin <sashal@kernel.org>
+On Thu, Oct 1, 2026 at 11:30=E2=80=AFAM Mikhail Kalashnikov <iuncuim@gmail.=
+com> wrote:
+>
+> On 9/24/26 23:17, Rob Herring wrote:
+> > On Sun, Sep 13, 2026 at 10:55:23PM +0800, Mikhail Kalashnikov wrote:
+> >> From: Mikhail Kalashnikov <iuncuim@gmail.com>
+> >>
+> >> Add dt-bindings description of the thermal sensors in the A523 process=
+or.
+> >>
+> >> The calibration data for both thermal controllers (THS0, THS1) is spli=
+t
+> >> across two nvmem cells at different offsets, requiring the two cells
+> >> to be read and merged. To maintain backward compatibility, the name of
+> >> the old cell remains "calibration" and the new cell is named
+> >> "calibration-second-part".
+> >>
+> >> Signed-off-by: Mikhail Kalashnikov <iuncuim@gmail.com>
+> >> ---
+> >>   .../thermal/allwinner,sun8i-a83t-ths.yaml     | 34 +++++++++++++++++=
+--
+> >>   1 file changed, 31 insertions(+), 3 deletions(-)
+> >>
+> >> diff --git a/Documentation/devicetree/bindings/thermal/allwinner,sun8i=
+-a83t-ths.yaml b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-=
+a83t-ths.yaml
+> >> index 3e61689f6..792081af5 100644
+> >> --- a/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-t=
+hs.yaml
+> >> +++ b/Documentation/devicetree/bindings/thermal/allwinner,sun8i-a83t-t=
+hs.yaml
+> >> @@ -24,6 +24,8 @@ properties:
+> >>         - allwinner,sun50i-h5-ths
+> >>         - allwinner,sun50i-h6-ths
+> >>         - allwinner,sun50i-h616-ths
+> >> +      - allwinner,sun55i-a523-ths0
+> >> +      - allwinner,sun55i-a523-ths1
+> >
+> > Why the 2 compatibles? What's the difference between them?
+> >
+> > Surely this has been asked already, but nothing *in this patch* answers
+> > it.
+> English isn't my native language, and I don't quite understand what
+> you're asking. It would be better if you just said, =E2=80=9CI'd like the=
+ commit
+> message (or somewhere else) explaining why two compatible string are
+> required.=E2=80=9D
+> Thank you.>
 
-I think patch 10 isn't necessary; the patch 11 approach could be used
-universally.  But also even patch 11 is overly complicated and I suspect
-something like the below would be sufficient:
+Any chance you can send a v7 with a revised commit message?
 
-diff --git a/kernel/coverage/Kconfig b/kernel/coverage/Kconfig
-index d16fa049995c6..6e70065be06b9 100644
---- a/kernel/coverage/Kconfig
-+++ b/kernel/coverage/Kconfig
-@@ -42,6 +42,7 @@ config GCOV_KERNEL
- 	bool "gcov-based kernel profiling"
- 	depends on DEBUG_FS
- 	select CONSTRUCTORS
-+	select OBJTOOL if HAVE_NOINSTR_HACK
- 	help
- 	  This option enables gcov-based code profiling (e.g. for code coverage
- 	  measurements), with GCC or Clang. The coverage data of the kernel
-diff --git a/tools/objtool/check.c b/tools/objtool/check.c
-index 4ef5bf97d3335..171c31c40bdd8 100644
---- a/tools/objtool/check.c
-+++ b/tools/objtool/check.c
-@@ -4,6 +4,7 @@
-  */
- 
- #define _GNU_SOURCE /* memmem() */
-+#include <ctype.h>
- #include <fnmatch.h>
- #include <string.h>
- #include <stdlib.h>
-@@ -4820,6 +4821,107 @@ const char *objtool_disas_insn(struct instruction *insn)
- 	return disas_result(dctx);
- }
- 
-+/* GCC's __gcov<N>.<func> or Clang's __llvm_gcov_ctr* */
-+static bool is_gcov_counter(const char *name)
-+{
-+	if (strstarts(name, "__llvm_gcov_ctr"))
-+		return true;
-+
-+	if (!strstarts(name, "__gcov") || !isdigit((unsigned char)name[6]))
-+		return false;
-+
-+	for (name += 6; isdigit((unsigned char)*name); name++)
-+		;
-+
-+	return *name == '.';
-+}
-+
-+/* Clang source-based coverage: one section per function */
-+static bool is_llvm_counter_sec(struct section *sec)
-+{
-+	return !strcmp(sec->name, "__llvm_prf_cnts") ||
-+	       !strcmp(sec->name, "__llvm_prf_bits");
-+}
-+
-+static bool is_coverage_reloc(struct instruction *insn, struct reloc *reloc)
-+{
-+	struct section *sec = reloc->sym->sec;
-+	struct symbol *sym;
-+
-+	if (is_llvm_counter_sec(sec))
-+		return true;
-+
-+	if (!arch_pc_relative_reloc(reloc))
-+		return false;
-+
-+	sym = find_symbol_containing(sec, reloc->sym->offset +
-+					  arch_insn_adjusted_addend(insn, reloc));
-+
-+	return sym && is_gcov_counter(sym->name);
-+}
-+
-+static struct symbol *create_coverage_sink(struct objtool_file *file)
-+{
-+	struct section *sec;
-+	unsigned long size;
-+
-+	/* Counters only need 8 bytes, Clang MC/DC bitmaps may need more. */
-+	size = 8;
-+	for_each_sec(file->elf, sec) {
-+		if (!strcmp(sec->name, "__llvm_prf_bits"))
-+			size = max(size, sec_size(sec));
-+	}
-+
-+	sec = elf_create_section(file->elf, ".bss.coverage_sink", size, 0,
-+				 SHT_NOBITS, 8, SHF_ALLOC | SHF_WRITE);
-+	if (!sec)
-+		return NULL;
-+
-+	return elf_create_section_symbol(file->elf, sec);
-+}
-+
-+/*
-+ * noinstr functions can inherit code coverage writes from their inlined
-+ * functions, breaking noinstr rules.  Redirect all such accesses to a single
-+ * dummy "sink" at .bss.coverage_sink+0.
-+ */
-+static int fixup_noinstr_coverage(struct objtool_file *file)
-+{
-+	struct symbol *sink = NULL;
-+	struct instruction *insn;
-+	struct section *sec;
-+	struct reloc *reloc;
-+	s64 addend;
-+
-+	for_each_sec(file->elf, sec) {
-+		if (!sec->noinstr)
-+			continue;
-+
-+		sec_for_each_insn(file, sec, insn) {
-+			reloc = insn_reloc(file, insn);
-+			if (!reloc)
-+				continue;
-+
-+			if (!is_coverage_reloc(insn, reloc))
-+				continue;
-+
-+			if (!sink) {
-+				sink = create_coverage_sink(file);
-+				if (!sink)
-+					return -1;
-+			}
-+
-+			reloc->sym = sink;
-+			set_reloc_sym(file->elf, reloc, sink->idx);
-+
-+			addend = reloc_addend(reloc) - arch_insn_adjusted_addend(insn, reloc);
-+			set_reloc_addend(file->elf, reloc, addend);
-+		}
-+	}
-+
-+	return 0;
-+}
-+
- int check(struct objtool_file *file)
- {
- 	struct disas_context *disas_ctx = NULL;
-@@ -4845,6 +4947,12 @@ int check(struct objtool_file *file)
- 	if (!nr_insns)
- 		goto out;
- 
-+	if (opts.hack_noinstr) {
-+		ret = fixup_noinstr_coverage(file);
-+		if (ret)
-+			goto out;
-+	}
-+
- 	if (opts.retpoline)
- 		warnings += validate_retpoline(file);
- 
+> > Rob
+>
