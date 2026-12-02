@@ -1,122 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.62
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796200837;
-	b=u2ZZgIMGKusuzxmEoMekJMV5U62gBi8G3OpoNG0Ecl7KxWDlb+bG2LfeoVjCZv7KjL7I
-	 XdUj0WhEogSKCxSHCrQpQT3AkOo/YyPA4Rzzu6OvQe8rDV4hXHyIz5YM1v/zzsPm+3CQ3
-	 zy4v6DEVf59EayNRTwU0BOzH8yCgKac1i1+dAiSF/Pp8EDDZYQ4cHgIS1bGmLYO1tpmBg
-	 q9ElI9lik6Kc0BIxoePqmptf+4WGgA1sAVl/8xEMKqZWfj/6IZ03CXEJvPXWEPmEgbMKr
-	 I9cnrsp0IScDrUgMwNhqzfML75JrpPCXOFB5MSwPod3a/8zgFjlGMFeI6A+CjVNTyKw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796200837;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=KA5ESxVw0H4boOLdFa+JG4zfLoXnIdscH5794BbuP9A=;
-	b=171IAuPm865WP167RELN+YFZUClmy4fthbTgzwqJQWK+B1Nya4IzGzkbourytkTHTshu
-	 a8cNHhCpPn0A4wf4WZuz34qnTUfWBaW6rx2i93uUnB75fWDpVLJrWaiqz0bn0UwIf1FkS
-	 9vqPkPTawbf8+pT0xLNXhLhnUsbT6tq8vDu7kfBtHe5BsujdwKcXUWa+ZF98/2smdCv6+
-	 3D/+IWmsBr0pSUPFqseHbHtNKFDxcC+CZEOoWgj53DdfQJ5YzaZ1pJ3HASVkkMIWJe836
-	 rE2VAjHfzEyuhTa6OBgmrDHGU5dNHxaTK/PQuyEHzkpQ+oIsX1Pemuz6HSgEVzW5Ykg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=j1r01CYc;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.62
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012062.outbound.protection.outlook.com [52.101.48.62])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796200842;
+	b=kmjslS+03w4NcQDRTC9FFStcQIr24xHgFUNS/uONVjTgpAelcPx27qmOtmTTj9SDeP0z
+	 HQaa2LgKAwYgZQScYuVQ6oe5ku2yywbfTSO8OpO5V673GeymMzhEGJ3TlRLnBoWUK7qwZ
+	 QpJQrjAg2OLBjcpbMzErqotjynEPaLET5o27EAaiU14Twz0oJu/OQjJD1+ZjfKoKSYNb4
+	 RGRuP+AcR3MQ7rRYbBhKNexpCz800o/lc2szWXMZGdrYqbxPgk97FwZcfTLOvBZo1jf4A
+	 UM6ia6grDo8GJICU4Z02FWsX8aca/bsWA40FkhqAgEgOS5AwQFAHDtMJnsojmSHJ8BQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796200842;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=ockzD6GLMzML1n+IpcphdK+uxsER8mV+QtdMXTaAqBE=;
+	b=3zTkYZMb6BwspphZjEBhXMmaoD/yfrHUt3T2GNY844/t9KG2iATIwczolG1SArsMRG6h
+	 BOQYVMluNB75bDjxQqzmiJilmz13Pl4hj/2V3RdNARGZlVeuh1hqueUMy6bDlr4RND6tf
+	 1BoGGKIHSIjFliEYko3sLtGMIloTYYnp/Va8je/Vk1BNfOuNJe2LSLsfNQvEGcWQi1eJN
+	 i8gv8Fh4XV6F3Hr89JPYf6LVww/qQzn9PwAaJaFWsSyzKfAXxi8pBnd+S1e4BiwKrkelr
+	 t1Kht0wQ5KhnFyedBkkmU+hdW8hKpRGJRWU/WuZXTrzXcHpylH+8sot6+0D+ZFiZk6A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.196
+Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF9A8606A685;
-	Wed,  2 Dec 2026 08:40:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AF9A8606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=j1r01CYc
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IRVNn2T78ic0QaoDGOs+RQ5InMvF1tFvtBoYH61fC7CP5/ebOeYS+4OXx+JA66i0wYSkU3mEdLD3718X6EtwuERHGtkWOrC5UTCPAORarEvxKXG4xgJcpKmiAzsz/0hThXot1ce56Tz2exnauUpoFHek2eXHQz7J0P74wG8Fqc5HvWDVai2l5RsM6a7XeEGMnSrWZpU1uHQVxiauebxGDlviDQJNC9b78a/NIpIc4fqQ4aDROUUxWsyfazVPWBs+jmjv7gLa5cRELBX2DYyKXTNKbxVlfO8uSzMajSa7U+lU6z3GknW2RX/N67mJ4hURHz9yPyNDDXhDZgtLtNV22w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=KA5ESxVw0H4boOLdFa+JG4zfLoXnIdscH5794BbuP9A=;
- b=o5aQE0gZP/QB/E4RckrFgMICoU8pAuCZ1/5vjBlAswTexdv/A9smG+Vp268lZJCeJfa8qtCJSyV8B006RTBMwjqGlHHaGGyUZIQj9esJPR6m5QdjzR82POEPcpg2mmVKljV/fT3ZJH04ci0dgfZZz5jmuySxLwtv3A/hVjq3Dina4hAYvChOMIUte/gN0mQ7MncYyp2A9jXyzyz/0rNuo1B56cJ426Duo6JeP9hLBexnyS4o7FjKX0hNM7fc9VMVybybxWa7aLC2UQF2tMI7DJkcdCd0tzbpSHfkNiIDpQtoMYTuIJyrwxRpROyTHsYjBnXUB6JRH+nVrkLYZEIAgA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 216.228.117.160) smtp.rcpttodomain=kernel.org smtp.mailfrom=nvidia.com;
- dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=KA5ESxVw0H4boOLdFa+JG4zfLoXnIdscH5794BbuP9A=;
- b=j1r01CYcZKytmTZL8Y1oGP48Gdhx2S8cT/uv3zwKS0RIPmuy2Iucio5mdIvuiCkyQ15WOk8DJWwLFxWBE7YLUFnli5pZJPdIu+WkwwTCFdz4yf2Ylj4XP9ClL+CMVEwypMjnOaFfWJNxVZiA9rTNsUFH3YpdxsxK8zmdHQUdR8L06krjJd/9UuObpMwc4f3ZXq0G/p0Q69psp7grMvdf1dHVx0je2h9PEuOGIO1ytF8A8lTfUc7JLdc4HZD75CH4mxHSJmIw5U3ztLD9GLw9JU7JFFwF02a0hPJPfMNgRasuaLkmF5r8Afqxx33G8g2w4VG7/2to7G0Eo2RJUGyO5A==
-Received: from PH0PR07CA0034.namprd07.prod.outlook.com (2603:10b6:510:e::9) by
- SA1PR12MB8120.namprd12.prod.outlook.com (2603:10b6:806:331::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 08:40:27 +0000
-Received: from SJ5PEPF000001D6.namprd05.prod.outlook.com
- (2603:10b6:510:e:cafe::d) by PH0PR07CA0034.outlook.office365.com
- (2603:10b6:510:e::9) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 08:40:27 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 216.228.117.160) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=nvidia.com;
-Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
- 216.228.117.160 as permitted sender) receiver=protection.outlook.com;
- client-ip=216.228.117.160; helo=mail.nvidia.com; pr=C
-Received: from mail.nvidia.com (216.228.117.160) by
- SJ5PEPF000001D6.mail.protection.outlook.com (10.167.242.58) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 08:40:27 +0000
-Received: from rnnvmail201.nvidia.com (10.129.68.8) by mail.nvidia.com
- (10.129.200.66) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 2 Dec
- 2026 00:40:13 -0800
-Received: from kalok-SPC741D16QM3.nvidia.com (10.126.231.37) by
- rnnvmail201.nvidia.com (10.129.68.8) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Wed, 2 Dec 2026 00:39:58 -0800
-From: Alok Kumar <alkumar@nvidia.com>
-To: <dakr@kernel.org>, <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
-	<rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
-	<linux-pci@vger.kernel.org>
-CC: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
-	<skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
-	<simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
-	<boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
-	<lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
-	<tmgross@umich.edu>, <markus.probst@posteo.de>, <jhubbard@nvidia.com>,
-	<apopple@nvidia.com>, <joelagnelf@nvidia.com>, <ecourtney@nvidia.com>,
-	<cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
-	<alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
-	<kwankhede@nvidia.com>, <targupta@nvidia.com>,
-	<linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
-	<boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
-	<work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
-	<kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<peter@colberg.org>, <xinmengs@nvidia.com>
-Subject: [PATCH v6 34/34] gpu: nova-core: mm: keep BAR1 self-test page tables alive
-Date: Wed, 2 Dec 2026 13:58:58 +0530
-Message-ID: <9386dc0bd7b777272e001b830892ce1a3fa90aa1.1796191008.git.alkumar@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796191007.git.alkumar@nvidia.com>
-References: <cover.1796191007.git.alkumar@nvidia.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C034F606A687;
+	Wed,  2 Dec 2026 08:40:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C034F606A687
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07436318|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0208765-0.00028719-0.978836;FP=12889194641507524112|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034020;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=20;RT=20;SR=0;TI=SMTPD_---.kEtRdkh_1796200832;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kEtRdkh_1796200832 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Wed, 02 Dec 2026 16:40:32 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com
+Subject: [PATCH net-next v18 5/6] net: dsa: tag_yt922x: add support for Motorcomm YT922x tags
+Date: Wed,  2 Dec 2026 16:40:21 +0800
+Message-Id: <20261202084022.3716891-6-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
+References: <20261202084022.3716891-1-kyle.switch@motor-comm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,76 +71,233 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: rnnvmail202.nvidia.com (10.129.68.7) To
- rnnvmail201.nvidia.com (10.129.68.8)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ5PEPF000001D6:EE_|SA1PR12MB8120:EE_
-X-MS-Office365-Filtering-Correlation-Id: b541410b-6efe-424b-5a8b-08df504fea57
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|376014|7416014|23010399003|36860700016|1800799024|11063799006|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021123027099003|261021121427099003|261102123227099003|261028144727099003|261022105027099003|261026140227099003|261026121527099003;
-X-Microsoft-Antispam-Message-Info:
-	Xb4INUKg2R5pZgAMZkEQUf2fweHmM72pR4bQwcwtSbjy7ngiOrNiudvCye6NCjmHlkiEaKyW8lym71XadKNZSzlt4rt0hrhDhU4Zv9vDBhmFSk+NPPr65i5r6qWLvsPDh0YjbnlbksgOwplxntDZU9EDZfc8lTxv/FB1p0jHwbdGmXYmV9ZLH2M5zll2wJnpgt7XxAEn5rNA+J8m6cCNVnBqx0nqEbhsKOnC7VWUPihsl1O8LXqx9MGNclccLEdF8133oOXCEfyHrpxmnQvtzqFg/6wi4mJO/6VffYxk+m8tOK9AJc9BZh6drwtjpIKfOLNQQkuqX9QwaHl97WYSKHplD8GYt+N1hha5dqKlFr3oUQvrUEkZk1Rh3CjS+PxPanx4KAgaIXpoLKQfj66HoP4PSfcCnRq3yupU3RA31nanyFcYPVFxc21UNH04VmPKJwUnoN9MXjq1+ilTlsKJjh8kda17OeHpHwyEo6xQ65deLHB6LnnP8laSbdYJUl7MLR51bLIs+M+YLDUjt/VHQAXhSWdpvYSpGKy4r2EI6vVohkHJEwxgIPtgawwBj/9E95f4YHCUOWizI9Kjgu2UccaVSUxSox10rvzH0OODo6indTVlPnyKITRF+8EZSn2mt/wts/tS1Abq51KH5WM44wqsje5OX6PebyvWpwdCMz7h/a3p/LHB18q0ENCt6fDdOVRM3pj/eFHMSEq1AVkpiw==
-X-Forefront-Antispam-Report:
-	CIP:216.228.117.160;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc6edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(376014)(7416014)(23010399003)(36860700016)(1800799024)(11063799006)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021123027099003)(261021121427099003)(261102123227099003)(261028144727099003)(261022105027099003)(261026140227099003)(261026121527099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	6n+cmSVpeds0ITmRgLgo2yaJo4r6nP2gwSCUc4tp5O86Ywo4wocoos+hNHAQq/kpTL/8oR0miBwadRqgQvloQnsl6HWUfbif6Apj/puOI/2JYxpcyZ+4AAw/lRRYbqormN8RcgMjfQwjuz2z+IwE3DVnsbhG39PMHLBImXwbhkxsfIBy1Ak9f4e1kzUEfVX6PkxYHd/dgk89kgnugpHK5Qt2PEQdEjFIe4/dHvDLifoI7QZiSe9idb7NZcmfgWrLO6cfxJF04XENnWo75OHBMsjTPAT4mKWAjpKQJxCuhZ1ZGqq26bIEe9eRkxAp7p75rmoI3ZxndqDtlntHYBqfH3ij3e7Z8JziJGKjwCHfQnj/9yArO2zWHNDC21tdgHzYh2npMJ+GTxluH3NginDqyQawobtPWZ/dFZ/631SuGBFkjnS7dD1+2ZaPQwMG4BpO
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 08:40:27.3691
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: b541410b-6efe-424b-5a8b-08df504fea57
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.117.160];Helo=[mail.nvidia.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	SJ5PEPF000001D6.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8120
 
-From: Zhi Wang <zhiw@nvidia.com>
+Add DSA tag support for Motorcomm YT922x switches.  YT922x uses the
+same ETH_P_YT921X EtherType and the same 8-byte tag length as YT921x,
+but the tag layout differs, so a separate tag driver is needed instead
+of extending tag_yt921x.c.
 
-The BAR1 self-test creates temporary Vmm and BarUser instances on the
-live BAR1 page directory. Dropping them releases their page-table pages
-while parent PDEs still point to those pages. Reusing a freed page for
-another leaf table can make disjoint BAR mappings alias: unmapping one
-vGPU then invalidates its sibling's mapping.
+The new driver documents both the to-CPU and from-CPU tag layouts.
 
-Use the supplied persistent BarUser for all tests so the installed page
-tables remain owned until GPU teardown. Borrow its Vmm for the direct
-mapping tests and release the mutex guard before testing BarUser::map().
+Update the co-maintainer for the Motorcomm DSA driver.
 
-Fixes: d669686f8170 ("gpu: nova-core: mm: Add BAR1 memory management self-tests")
-Signed-off-by: Zhi Wang <zhiw@nvidia.com>
-Signed-off-by: Alok Kumar <alkumar@nvidia.com>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- drivers/gpu/nova-core/mm/bar_user.rs | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ MAINTAINERS          |   2 +
+ include/net/dsa.h    |   2 +
+ net/dsa/Kconfig      |   6 ++
+ net/dsa/Makefile     |   1 +
+ net/dsa/tag_yt922x.c | 133 +++++++++++++++++++++++++++++++++++++++++++
+ 5 files changed, 144 insertions(+)
+ create mode 100644 net/dsa/tag_yt922x.c
 
-diff --git a/drivers/gpu/nova-core/mm/bar_user.rs b/drivers/gpu/nova-core/mm/bar_user.rs
-index 64802ccec37b..7bf5f71b51fb 100644
---- a/drivers/gpu/nova-core/mm/bar_user.rs
-+++ b/drivers/gpu/nova-core/mm/bar_user.rs
-@@ -329,8 +329,8 @@ pub(super) fn run_self_test(
-     let test_vram = VramAddress::from_raw(test_vram_offset);
-     let test_pfn = Pfn::from(test_vram);
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 864777388be6..cc9117ea56b3 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -18934,6 +18934,7 @@ F:	drivers/net/phy/motorcomm.c
  
--    // Create a VMM of size 64K to track virtual memory mappings.
--    let mut vmm = Vmm::new(pdb_addr, chipset.mmu_version(), SZ_64K.into_safe_cast())?;
-+    // Page tables installed in the live BAR1 PDB must keep their owner until GPU teardown.
-+    let mut vmm = bar_user.vmm.lock();
+ MOTORCOMM YT921X ETHERNET SWITCH DRIVER
+ M:	David Yang <mmyangfl@gmail.com>
++M:	Kyle Switch <kyle.switch@motor-comm.com>
+ L:	netdev@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt921x.yaml
+@@ -18941,6 +18942,7 @@ F:	Documentation/devicetree/bindings/net/dsa/motorcomm,yt9224.yaml
+ F:	Documentation/networking/devlink/yt921x.rst
+ F:	drivers/net/dsa/motorcomm/
+ F:	net/dsa/tag_yt921x.c
++F:	net/dsa/tag_yt922x.c
  
-     // Create a test mapping.
-     let mapped = vmm.map_pages(mm, &[test_pfn], None, true)?;
-@@ -490,7 +490,7 @@ pub(super) fn run_self_test(
-         test3_passed = false;
-     }
+ MOXA SMARTIO/INDUSTIO SERIAL CARD
+ M:	Jiri Slaby <jirislaby@kernel.org>
+diff --git a/include/net/dsa.h b/include/net/dsa.h
+index 09f3043d57f0..63ad6e6729be 100644
+--- a/include/net/dsa.h
++++ b/include/net/dsa.h
+@@ -63,6 +63,7 @@ struct tc_action;
+ #define DSA_TAG_PROTO_MT7628_VALUE		35
+ #define DSA_TAG_PROTO_KS8995_VALUE		36
+ #define DSA_TAG_PROTO_LAN9645X_VALUE		37
++#define DSA_TAG_PROTO_YT922X_VALUE		38
  
--    // Release Tests 1-3's Vmm before Test 4 uses the GPU's BarUser on the same PDB.
-+    // Release the lock before `BarUser::map()` acquires it again.
-     drop(vmm);
+ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_NONE		= DSA_TAG_PROTO_NONE_VALUE,
+@@ -103,6 +104,7 @@ enum dsa_tag_protocol {
+ 	DSA_TAG_PROTO_MT7628		= DSA_TAG_PROTO_MT7628_VALUE,
+ 	DSA_TAG_PROTO_KS8995		= DSA_TAG_PROTO_KS8995_VALUE,
+ 	DSA_TAG_PROTO_LAN9645X		= DSA_TAG_PROTO_LAN9645X_VALUE,
++	DSA_TAG_PROTO_YT922X		= DSA_TAG_PROTO_YT922X_VALUE,
+ };
  
-     // Test 4: Exercise `BarUser::map()` end-to-end.
+ struct dsa_switch;
+diff --git a/net/dsa/Kconfig b/net/dsa/Kconfig
+index bdeb60af764b..3baa56563a97 100644
+--- a/net/dsa/Kconfig
++++ b/net/dsa/Kconfig
+@@ -244,4 +244,10 @@ config NET_DSA_TAG_YT921X
+ 	  Say Y or M if you want to enable support for tagging frames for
+ 	  Motorcomm YT921x switches.
+ 
++config NET_DSA_TAG_YT922X
++	tristate "Tag driver for Motorcomm YT922x switches"
++	help
++	  Say Y or M if you want to enable support for tagging frames for
++	  Motorcomm YT922x switches.
++
+ endif
+diff --git a/net/dsa/Makefile b/net/dsa/Makefile
+index 3cd53124448d..ce53586c7eee 100644
+--- a/net/dsa/Makefile
++++ b/net/dsa/Makefile
+@@ -46,6 +46,7 @@ obj-$(CONFIG_NET_DSA_TAG_TRAILER) += tag_trailer.o
+ obj-$(CONFIG_NET_DSA_TAG_VSC73XX_8021Q) += tag_vsc73xx_8021q.o
+ obj-$(CONFIG_NET_DSA_TAG_XRS700X) += tag_xrs700x.o
+ obj-$(CONFIG_NET_DSA_TAG_YT921X) += tag_yt921x.o
++obj-$(CONFIG_NET_DSA_TAG_YT922X) += tag_yt922x.o
+ 
+ # for tracing framework to find trace.h
+ CFLAGS_trace.o := -I$(src)
+diff --git a/net/dsa/tag_yt922x.c b/net/dsa/tag_yt922x.c
+new file mode 100644
+index 000000000000..ee5d44df0dc7
+--- /dev/null
++++ b/net/dsa/tag_yt922x.c
+@@ -0,0 +1,133 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Motorcomm YT922x Switch Extended CPU Port Tagging
++ *
++ * Copyright (c) 2026 Kyle switch <kyle.switch@motor-comm.com>
++ *
++ */
++
++/*
++ * To define the from cpu tag format 8 bytes.
++ *
++ * +----+----+-------+-----+----+---------
++ * | DA | SA | TagET | Tag | ET | Payload ...
++ * +----+----+-------+-----+----+---------
++ *   6    6      2      6    2       N
++ *
++ * To-CPU (RX) tag format, 8 bytes:
++ *
++ *   tag[0]: TPID (default: 0x9988)
++ *   tag[1]: VID lookup
++ *   tag[2]: bit 5:2  - RX source port
++ *   tag[3]: reserved (set to 0)
++ *
++ * From-CPU (TX) tag format, 8 bytes:
++ *
++ *   tag[0]: TPID (default: 0x9988)
++ *   tag[1]:
++ *	bit 8:0 - Dst port mask (bit n maps to port n+1)
++ *	bit 9 - Force Dst Port mask
++ *	bit 12:10 - Inter priority
++ *	bit 13 - Inter priority valid
++ *   tag[2]: bit 15  - Dst port 0
++ *   tag[3]: reserved (set to 0)
++ *
++ */
++
++#include <linux/etherdevice.h>
++
++#include "tag.h"
++
++#define YT922X_TAG_LEN 8
++#define YT922X_TAG_NAME		"yt922x"
++#define YT922X_TAG_PORTMASK_0	BIT(15)
++#define YT922X_TAG_PORTMASK_M	GENMASK(8, 0)
++#define  YT922X_TAG_PORTS(x)		FIELD_PREP(YT922X_TAG_PORTMASK_M, (x))
++#define YT922X_TAG_FORCE_DST	BIT(9)
++#define YT922X_TAG_PRIO_M	GENMASK(12, 10)
++#define YT922X_TAG_PRIO_EN	BIT(13)
++#define  YT922X_TAG_PRIO(x)	(FIELD_PREP(YT922X_TAG_PRIO_M, (x)) | YT922X_TAG_PRIO_EN)
++#define YT922X_TAG_RX_PORT_M	GENMASK(5, 2)
++
++static struct sk_buff *
++yt922x_tag_xmit(struct sk_buff *skb, struct net_device *netdev)
++{
++	unsigned long ports;
++	__be16 *tag;
++	u16 ctrl;
++
++	skb_push(skb, YT922X_TAG_LEN);
++	dsa_alloc_etype_header(skb, YT922X_TAG_LEN);
++	tag = dsa_etype_header_pos_tx(skb);
++
++	tag[0] = htons(ETH_P_YT921X);
++	ports = dsa_xmit_port_mask(skb, netdev);
++	/*To fill in the case where the port index is not 0 */
++	ctrl = YT922X_TAG_PRIO(skb->priority) | YT922X_TAG_FORCE_DST |
++	       YT922X_TAG_PORTS(ports >> 1);
++	tag[1] = htons(ctrl);
++	if (ports & BIT(0)) {
++		/* To fill in the case where the port index is 0 */
++		ctrl = YT922X_TAG_PORTMASK_0;
++		tag[2] = htons(ctrl);
++	} else {
++		tag[2] = 0;
++	}
++	tag[3] = 0;
++
++	return skb;
++}
++
++static struct sk_buff *
++yt922x_tag_rcv(struct sk_buff *skb, struct net_device *netdev)
++{
++	unsigned int port;
++	__be16 *tag;
++	u16 rx;
++
++	if (unlikely(!pskb_may_pull(skb, YT922X_TAG_LEN))) {
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	tag = dsa_etype_header_pos_rx(skb);
++
++	if (unlikely(tag[0] != htons(ETH_P_YT921X))) {
++		dev_warn_ratelimited(&netdev->dev,
++				     "Unexpected EtherType 0x%04x\n",
++				     ntohs(tag[0]));
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	/* Locate which port this is coming from */
++	rx = ntohs(tag[2]);
++	port = FIELD_GET(YT922X_TAG_RX_PORT_M, rx);
++	skb->dev = dsa_conduit_find_user(netdev, 0, port);
++	if (unlikely(!skb->dev)) {
++		dev_warn_ratelimited(&netdev->dev,
++				     "Couldn't decode source port %u\n", port);
++		kfree_skb(skb);
++		return NULL;
++	}
++
++	/* Remove tag and update checksum */
++	skb_pull_rcsum(skb, YT922X_TAG_LEN);
++	dsa_strip_etype_header(skb, YT922X_TAG_LEN);
++
++	return skb;
++}
++
++static const struct dsa_device_ops yt922x_netdev_ops = {
++	.name = YT922X_TAG_NAME,
++	.proto = DSA_TAG_PROTO_YT922X,
++	.xmit = yt922x_tag_xmit,
++	.rcv = yt922x_tag_rcv,
++	.needed_headroom = YT922X_TAG_LEN,
++};
++
++MODULE_DESCRIPTION("DSA tag driver for Motorcomm YT922x switches");
++MODULE_LICENSE("GPL");
++MODULE_ALIAS_DSA_TAG_DRIVER(DSA_TAG_PROTO_YT922X, YT922X_TAG_NAME);
++
++module_dsa_tag_driver(yt922x_netdev_ops);
+-- 
+2.25.1
+
