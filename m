@@ -1,69 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.70.183.193
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796215930;
-	b=VRK02GOe1mQ1ofAXWpKS0+JYZ3V0Pl/WOQK/4BEuQpZIover4IO8HhPT7WfZXbqyCaUu
-	 6lGYO3Qagj+M9TNzEbzsjjZ7CJ0LQ+TbGHvEARZH1Axtx10XNBb9+AMaUu0TsxBBufM+q
-	 2AnxsyM7XaQWO49Ill05rQjmtMcutJfDaWDtYsoa3i7bkL/U3i3B37sCbXLIgvnakwZVa
-	 G8EfDBht02Crd/1MTp2jNYP0FYRwzCEEmXW3BD1oslVvrT8krQ9gf5eIxv+LLZautn8KZ
-	 rYVCGyZM6klO157KDJZ+kRoQjMNXJspwrdvltBwSUokh9ClLmV2clcB5sLmcIhWhTrA==
+	t=1796215997;
+	b=Kg30Vn67be+DGxVHqbXjM8CTVGzYjiYOn5GJT9vhLLzka7Q+tly8xylRzAr7L9hbtrjb
+	 MpageUfvC1J/zamB3fmJfX30i/srqExJg7iljiXzFaq2aXyzMQ2+r270PrdpuHCuC4ymQ
+	 9UKzzmOIacMzp9mEoZfJ6qkQV5vGuleL0gETxAoMNMkV8PdNgDWY+GaoFXSwczTYgg+gL
+	 BOBLqH+pmoqvru9Xo4WaTNGI/T/SrdJ0zI/z2+Bsgm5s6T04g6OpOPot2w4QAcgGqD6JZ
+	 Wh2DZLlO+umo7+0oLo500CAzkXQV64bt23WVVVZv8dWWwoOnCIrN0lKxJHbzNay8/GA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796215930;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VvfKB0HvUDp6+UAmcbcDVTrr7i2R47g6VWTZc7sKvGk=;
-	b=k57jstEGHbTNn1KWzaHYht0Ed89ug+MQMGma2iANc8lfdbF8G+8ZumU9ad8pvbdVCj3i
-	 PXFqPKIxeFoygjZx6scMP9R8PiFe/TBZH++vE85vcv/YV4Ezxn9OMq3WgHjPOcWwZbTBl
-	 TBdS4SN8HtEjHLn7vtQgClcPpg6rtDs903T4ru4vSjzzKq046zRoC6TxmBs3Uz8oGgnOU
-	 XBhIdvcgPrVXGJEBGXBhHaIF3NX2zs2l5aihXcz8iAXmwkRssYBkGQdnY22M24PUBzr14
-	 xorhR10aoI0FZKetJl/MxT8rbw12XqgR5Wr2UbKCvrwpXBGskoTkyy1wsD3V2MUnT7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796215997;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-GND-Sasl:X-GND-Score:
+	 X-GND-Cause:X-GND-State;
+	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
+	b=Qt1klIbCQEuB0ohlqMu9mK/5YUd5bf90fnI8uynVhWMeyS9xyOG2oBfb1PevHm+3vMeV
+	 mu0ONupcwgsO/qjAqqlpnR8EPTYHR5PmlyXV8tXu0t4+gJVKIf9EAXMh1zNykg7/TH3W6
+	 W6xDWWnZVocGp5ucS+FAT896seDQaj9QQjK9zqweACGiTWe/AO0BlecPx1kTBNpaPB0ps
+	 QZCDL6fukHimOXNKFA1GKDLfPLJh9OJYl+M/UU/bmJPQEgRTLM9RA/blzNFkLHYYiy/zO
+	 3VIjNcNfPxORRHb+nAFiaTh8RMf6IiUL2ZwB2cIJOs+t+uq08A97QDZUlZOO5j+jJAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jJ3vYQw1;
-	arc=none smtp.remote-ip=91.218.175.147
-Received: from mta0.migadu.com (out-147.mta0.migadu.com [91.218.175.147])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=yoseli.org;
+	spf=pass smtp.mailfrom=yoseli.org;
+	dkim=pass header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV;
+	arc=none smtp.remote-ip=217.70.183.193
+Received: from relay1-d.mail.gandi.net (relay1-d.mail.gandi.net [217.70.183.193])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AC9C606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 12:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AC9C606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D63A606A322;
+	Wed,  2 Dec 2026 12:53:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D63A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yoseli.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yoseli.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jJ3vYQw1
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=DrHbbCQYS07luFtRTq0yTL9TaCGve8vr7+e08np25x0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796215926; v=1; x=1796820726;
- b=jJ3vYQw1HpPdcdfWnq6A9nWNaKxjbyxIV9RP0h5OkIqaAODT6CyDKUcjYoNoaFLZ20k5EpPZ
- wjp9Aw5wu/I82KmTbgkbODiv1Ih9wxdt0HyHCiE1l25JZW2XbidtOBoCGN8q+SRgXN/s1uHIRLE
- xDevybHkYNjl7V/NpcDKGl9c=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fa844c54ad351df8;
-	Wed, 02 Dec 2026 12:52:06 +0000
-X-Mizu-Trace-ID: fa844c54ad351df8
-X-Migadu-Flow: FLOW_OUT
-From: Denis Benato <denis.benato@linux.dev>
-To: linux-kernel@vger.kernel.org,
-	Basavaraj Natikar <basavaraj.natikar@amd.com>
-Cc: linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	"Benjamin Tissoires" <bentiss@kernel.org>,
-	"Jiri Kosina" <jikos@kernel.org>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	"Mateusz Schyboll" <dragonn@op.pl>,
-	"Denis Benato" <benato.denis96@gmail.com>,
-	"Mario Limonciello" <mario.limonciello@amd.com>,
-	"Akshata MukundShetty" <akshata.mukundshetty@amd.com>,
-	ratcashdev <developer@ratcash.net>,
-	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH] HID: amd_sfh: accept op_idx acks with sensor_id 13 on ROG Flow X16 GV601R
-Date: Wed,  2 Dec 2026 12:52:02 +0000
-Message-ID: <20261202125202.6797-1-denis.benato@linux.dev>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (2048-bit key, unprotected) header.d=yoseli.org header.i=@yoseli.org header.a=rsa-sha256 header.s=gm1 header.b=dZ3ywlFV
+Received: by mail.gandi.net (Postfix) with ESMTPSA id 2053D3EC10;
+	Wed,  2 Dec 2026 12:53:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yoseli.org; s=gm1;
+	t=1796215988;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=OKY1rhat340XSHakQuHsxZjGof2tKyFV88rYG10YJPc=;
+	b=dZ3ywlFVEy3BuYmE6gPOQSDoHkGQKTwbtJEr1Rgh87sfOKULELMajRSRrsYyj5nNz4WR8y
+	QAPDRwPL8Ckk0mBRzmcy8YBd/AZVo6N34kvMO1yBK7VXVFKNqy8bttXkpSOyorlu2WV5un
+	i4XGjtP664BKKdez9WcKsYEsGsMBUFPXpnK16xdhMiHPLdQS7JZgrTf7sdurtK9xGwf6j+
+	27f7bThErpw2NwH5ttXRRK/EOmfTKYcrGAVsN2D33xtbsGLdp/rrlktAG9lnBbXt776fwV
+	w1mmykWaNI82higqAtmsmOgiELu8oXMaVaNbuNMsErXoUfYXZrvjXDU6/WZCSA==
+Message-ID: <be143500-bc4a-4d51-b3d5-aba0e2d9196d@yoseli.org>
+Date: Wed, 2 Dec 2026 13:53:06 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,129 +59,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 00/10] m68k: mcf54415: fix ColdFire edma-related issues
+To: Angelo Dureghello <angelo@kernel-space.org>,
+ Greg Ungerer <gerg@linux-m68k.org>, Frank Li <Frank.Li@nxp.com>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>, Vinod Koul <vkoul@kernel.org>,
+ Frank Li <Frank.Li@kernel.org>, linux-m68k@lists.linux-m68k.org,
+ linux-kernel@vger.kernel.org, dmaengine@vger.kernel.org, imx@lists.linux.dev
+References: <20261201-wip-ks-stmark2-dma-fix-v1-0-99748ff19937@kernel-space.org>
+ <20261202092645.2315294-1-jeanmichel.hautbois@yoseli.org>
+ <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
+From: Jean-Michel Hautbois <jeanmichel.hautbois@yoseli.org>
+Content-Language: fr-FR, en-US, en-GB
+In-Reply-To: <ca3eb21f-8074-40fe-a1a9-0269ab60ad9b@kernel-space.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-GND-Sasl: jeanmichel.hautbois@yoseli.org
+X-GND-Score: -100
+X-GND-Cause: dmFkZTFPPVYVD+BwFUpsrvYH338QIOCSM1XLbqdudO86j4R8z/PNJqlGS12rapWsMMxVUMkJe5t9sXSzUu8ZZ26tSeYo3ILj5iFBu3VgO8xBH+SVvfir5SbbX/euOR4OLVICeGhwkqQQrsoXXiwfTeftVcXeWIsyV9BBMhWrkpwEvVEkRfJUYkv2qeNI95qwlEdA1jPz2MI0PIoi94ssxscMhgEhuOPIM09k/7L60Cd6Ud+yLZA/kbfsYfhqoEIILWbFcVEPipu61f1LRPYTXqDihIVZ5+ygVR+2m16rZaxvpcY9ihUN97memKBiRlrRzq1K1sofpP8ygPabBWS7h+JgYWIPlbNFXpUNffhkAjYfsO90F507k+tc0+MUXbf5lzcdn+k4BVwDWHUKIf4lxmOQ7KdA3+7fz9idfR+cI/Lq7ptZH+lFIxGRnOCXGtRSWreJgYUZL7G1EtbMabG+82ixVfsrr5iTc4CU+NXDqiMmxfl57IAwHbq/bX33IUNIaDRSq+pgBjpZ1oaN22JakUraiSDoZticBpdoUqs+UMP8lz+HCTzKLEmJOex31cE3MpD03NYp8T6cTEAAzFOnHbxpnN08tq3MaJZQ3jY93QBidqWvd9rU6tUqBunnfxJaM82VMx/6CwKXt9NzK/Erx8Aht/dCP53r6PkwNQWiHdrkOE2mPA
+X-GND-State: clean
 
-From: ratcashdev <developer@ratcash.net>
+Hi Angelo,
 
-The MP2 v2 firmware of the ASUS ROG Flow X16 2022 (GV601R) acks
-ENABLE/DISABLE of the operating-mode sensor (op_idx, 15) with
-sensor_id 13 in P2C_MSG0:
+Le 02/12/2026 à 13:12, Angelo Dureghello a écrit :
+> Hi Jean-Michel,
+> 
+> regarding dma pool, i contacted you 2 times, personally (june 2026) and on
+> the m68k list, with no answers, was not clear if you wanted to go on with
+> this. I was anyway blocked so had someway to go on to fix edma and dspi,
+> depending on global pool.
 
-  start: P2C_MSG0=0x000d0248 status=0 response=4 sub_cmd=2 sensor_id=13
-  stop:  P2C_MSG0=0x000d0258 status=0 response=5 sub_cmd=2 sensor_id=13
+You are right, and I owe you a proper apology. You asked twice and I 
+never answered. I simply did not have the time, which does not excuse 
+leaving you without a word.
 
-amd_sfh_wait_response_v2() requires sensor_id == sid, so sensor setup
-at probe stalls for the 10 s ack timeout and op_idx stays
-SENSOR_DISABLED. The "tabletmode" auxiliary device is then not created
-and no SW_TABLET_MODE switch is reported.
+> 
+> Just to be clear, DMA pool and all that is in this patchset is
+> written from scratch, not looking on your job at all.
+> I did it from scratch to understand this global pool area and being able to
+> fix edma, i can keep it locally.
 
-Add a DMI quirk with the sensor_id this firmware uses in op_idx acks
-and match op_idx acks against it.
+I never doubted it, and I am sorry my previous mail read as a claim on 
+your work. The links were only there for the history. Your ACR window is 
+precisely the piece my attempt was missing.
 
-Trees without the tabletmode auxiliary device (6.17, 6.18) only have
-the stall; there the patch needs its context adjusted, as struct
-amd_mp2_dev has no tm_auxdev and mp2_select_ops() does not set
-mp2_ver.
+<snip>
 
-Fixes: 3a807f3ff9ea ("HID: amd_sfh: Enable operating mode")
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
-Signed-off-by: ratcashdev <developer@ratcash.net>
----
-Notes:
 
-Tested on a GV601RM (BIOS GV601RM.500.U4, 10/28/2022) with
-next-20261201 and v7.3.4, each plus this patch: the 10 s stall in SFH
-probe is gone, amd_sfh.tabletmode is created and SW_TABLET_MODE toggles
-correctly when the screen is folded back (libinput disables the
-keyboard/touchpad, the desktop shows the on-screen keyboard). The
-switch keeps working across suspend/resume on both kernels. Not tested
-on GV601RE/GV601RW; they are matched on the assumption that they share
-the firmware.
+> To Greg: please disregard the patchset fully, don't want to overlap on any
+> Jean-Micheal job. Just know that your readX/writeX is ok for me, fix you
+> did on dspi and edma are working,
+> but the fix in 10/10 is needed in edma, unless i missed any recent fix
+> (not rebased from some days).
 
-The stall fix was not tested on 6.17/6.18 (no adjusted backport built).
 
-Questions for Basavaraj:
-- Is 13 the firmware's own id for the operating-mode sensor on this
-  MP2 generation? This machine's sensor mask (P2C_MSG3 >> 4 = 0x2a409)
-  also sets bit 13, which the driver does not decode. If 13 is the
-  native id, a mapping in the driver may be preferable to a DMI quirk.
-- Is there a firmware update that fixes the ack instead?
+Please don't withdraw it on my account. You have the hardware, and DMA 
+on ColdFire stays broken upstream until something like your series goes in.
 
-On the same machine asus-nb-wmi logs "This device has
-tablet-mode-switch quirk but got ENODEV checking it. This is a bug."
-(Cc Denis); with this patch SW_TABLET_MODE comes from amd_sfh_tabletmode
-instead.
+Greg, I would rather see Angelo's series move forward than mine.
 
-Tool use: the root-cause analysis (a debug build logging P2C_MSG0 after
-the op_idx commands), the patch and this changelog were drafted with an
-AI coding assistant (Claude Code). I reviewed the code, ran the debug
-build and tested the patch on the hardware above.
+For patches 8 and 9, keep them with EDMA_MASK_CH() in 9. I will drop my 
+v3 so that reviewers only have one version to look at, and once your 
+series is in, I will rebase what is left of it on top.
 
- drivers/hid/amd-sfh-hid/amd_sfh_common.h |  2 ++
- drivers/hid/amd-sfh-hid/amd_sfh_pcie.c   | 20 ++++++++++++++++++++
- 2 files changed, 22 insertions(+)
+Thanks for all the work on ColdFire,
+JM
 
-diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_common.h b/drivers/hid/amd-sfh-hid/amd_sfh_common.h
-index 4481a5035..eebe46149 100644
---- a/drivers/hid/amd-sfh-hid/amd_sfh_common.h
-+++ b/drivers/hid/amd-sfh-hid/amd_sfh_common.h
-@@ -77,6 +77,8 @@ struct amd_mp2_dev {
- 	u8 init_done;
- 	u8 rver;
- 	u8 mp2_ver;
-+	/* sensor_id the firmware puts in op_idx acks, 0 = op_idx */
-+	u8 op_ack_sid;
- 	struct auxiliary_device *tm_auxdev;
- };
- 
-diff --git a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-index a0a7cfaa2..84191bb7e 100644
---- a/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-+++ b/drivers/hid/amd-sfh-hid/amd_sfh_pcie.c
-@@ -48,6 +48,9 @@ static int amd_sfh_wait_response_v2(struct amd_mp2_dev *mp2, u8 sid, u32 sensor_
- {
- 	union cmd_response cmd_resp;
- 
-+	if (sid == op_idx && mp2->op_ack_sid)
-+		sid = mp2->op_ack_sid;
-+
- 	/* Get response with status within a max of 10 seconds timeout */
- 	if (!readl_poll_timeout(mp2->mmio + AMD_P2C_MSG(0), cmd_resp.resp,
- 				(cmd_resp.response_v2.response == sensor_sts &&
-@@ -278,8 +281,22 @@ static struct amd_mp2_ops amd_sfh_ops = {
- 	.remove = amd_mp2_pci_remove,
- };
- 
-+/* firmware that acks op_idx commands with a different sensor_id */
-+static const struct dmi_system_id dmi_op_ack_sid_quirks[] = {
-+	{
-+		/* ROG Flow X16 2022: GV601RM, GV601RE, GV601RW */
-+		.matches = {
-+			DMI_MATCH(DMI_SYS_VENDOR, "ASUSTeK COMPUTER INC."),
-+			DMI_MATCH(DMI_BOARD_NAME, "GV601R"),
-+		},
-+		.driver_data = (void *)13,
-+	},
-+	{ }
-+};
-+
- static void mp2_select_ops(struct amd_mp2_dev *privdata)
- {
-+	const struct dmi_system_id *dmi_id;
- 	u8 acs;
- 
- 	privdata->mp2_acs = readl(privdata->mmio + AMD_P2C_MSG3);
-@@ -289,6 +306,9 @@ static void mp2_select_ops(struct amd_mp2_dev *privdata)
- 	case V2_STATUS:
- 		privdata->mp2_ops = &amd_sfh_ops_v2;
- 		privdata->mp2_ver = MP2_VER_V2;
-+		dmi_id = dmi_first_match(dmi_op_ack_sid_quirks);
-+		if (dmi_id)
-+			privdata->op_ack_sid = (uintptr_t)dmi_id->driver_data;
- 		break;
- 	default:
- 		privdata->mp2_ops = &amd_sfh_ops;
 
-base-commit: 47d0d5ce3cfca63a04eabcbeef7086d06240ff97
--- 
-2.56.1
+> Regards,
+> angelo
+> 
+> 
+> On 12/2/26 10:26, Jean-Michel Hautbois wrote:
+>> Hi Angelo,
+>>
+>> Thanks for picking this up, and sorry for leaving your September question on my global pool thread[1] unanswered.
+>>
+>> Part of this series overlaps with work I posted earlier, so here are the links for reviewers.
+>>
+>> Patches 1 to 4 follow what Christoph suggested on that thread: DMA_GLOBAL_POOL filled with dma_init_global_coherent(), rather than arch dma_map_ops. The ACR window that keeps the pool out of the cache is the part I never got right, and I am glad to see it.
+>>
+>> Patches 8 and 9 fix the same bugs as 3/5 and 4/5 of my dmaengine v3[2], which Frank reviewed in June. I never sent the v4, my fault again.
+>>
+>> On patch 9, one detail differs. The loop still clears the error with EDMA_CERR_CERR(ch), which masks with GENMASK(4, 0). EDMA_CERR takes a 6-bit channel number (MCF54418RM, Table 19-13), so for channels 32 to 63 the write clears the flag of channel (ch & 31) and leaves the real one set. My 4/5 used EDMA_MASK_CH(ch) for that reason.
+>>
+>> How would you like to proceed? I can rebase my 3/5 and 4/5 on top of Greg's readX()/writeX() patch and send them as v4, or you can carry them in your series with their tags, whichever is simpler for you and Vinod.
+>>
+>> [1] https://lore.kernel.org/all/20250121-coldfire-global-pool-v1-0-382a7235c2aa@yoseli.org
+>> [2] https://lore.kernel.org/all/20260625-b4-edma-dmaengine-v3-0-44be00ace37d@yoseli.org
+>>
+>> Thanks,
+>> JM
+> 
+> -- Angelo
+> 
+
