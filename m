@@ -1,67 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796223252;
-	b=hT/+aMRm0yVu9n2vgMlYLAmKXSP8agKVtyhJftyc7d5kWVjLET7njQck7XrabUR8T8vW
-	 gbGuaXQBSMy6HuZPsCyDkhdZbSVqblo+gzS6XZIDifc79nuCYAdrY7hLsnEdQngRZklwm
-	 P7PVtN33UHEdn+4e1rbXOR3m4Q5ZTtN1rrbSmLBD0qcHxqlrL9Z82GhPGd413etXoTBwS
-	 Sr/j/LXvjPAZ5WeCW8UL08T69UUvy9rAp8hbc3YfLYwD6zW1W4Ux3a6aDtz01/NcsY7XC
-	 5KOcS7kOEKoyFPL4bELj0pZL4QL0OWLS+r74hvN4Rqhb93xrtsduAJYN1v59IpXeo4g==
+	t=1796223272;
+	b=JR8NhPFaJJgCzmbnw7xyfRiAC7JL8/5B4jPMPJoDWBzueoZGGzP9L5gXs/5HZ80+gSjF
+	 AUAPt+q6ukBGJ1b3hTKDEcnlXOngdNILxkIWOUSbM/Q/+VzZjcST25sINpwRvRT0mrO9H
+	 VKLqY9bQB8hbxuTF++77rmx5ViJ4ckLl2/Ec2AQoaKDOYEtp0o/qZwaivNpDg+FrtyRZs
+	 E2ZwC06zycitxr/65301b1BSMUZiXGeNKdCv9OrOchEwsmiX5VqCfiDQUWPkmPFX5Swny
+	 7OnGtrcF+LJAgrk5HGGbFNIW5SJ+yk0klgFpOrPQj0VwVh+e58lTInIjUIAqlNjS/1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796223252;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=eOJqyLzgwFOl/WiRf5CstfBtSV5MfYfp7M0Y6uAA/Mk=;
-	b=S+jHxLKd4Ph0n7SA9PwL68WvTOZLDy4Xx80mXupEO2UDQXswRvMg6w/0+S/7RTWknaIt
-	 La1Nu2/Q14PHb60OpqSfP/dfXRB6QtUhlZTCznXOZBdCYV9+lAX/7yZ8L2DH7DZ2KQbJ4
-	 BV+Y1ytoQn5HxPF7Jdmvw6xb9x+c8SQyubIBMf3maMCKs5qFzSBQpH7z3gpjziVqXu0mc
-	 O97dxFwBDeM265Z4AmDJYKz5J1Iv71ZloDv8xkBgi2+EjkLGCjn1v2Ngo8lzBmBbITJU3
-	 Rlier/cLwfi5qm1oP9iwm66ThYPhJEz/YKZSmO3VOntcfpK/wSPuViwj5LR7xibZlNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796223272;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5DFTNa/m5Xasq2NfZ+0ttONcr6IouaP4ep5kzBB4j4o=;
+	b=GwGQV0936JIMznHmS0wjjxIyLQLQabQIKOQk+r8aJUdV0sLnnBbYVoI2gwOzH2mQX4Et
+	 R6U0zxj/FLUJRZfj3JPBq45KQkYIXElqm5cqUG4J48XvlfTLUtk5Eta51Q3vFZmKLe5BI
+	 WeQGT5HUCCqPnznnouwJ4kylHwD2iXF1vIuHTBeh+8xWl7kZzxg/TJHTITtWhhxg5rU7i
+	 0pXaXK/D+EY4P/isYxgHO54DJiXb95xWDcNrUq8QXeQSa30jmBRm0EwxRW+kbZZ4BDreM
+	 cFK459Uiych9FWqmYsQxc/qfoJSXauf8h5J/gw9N8uUVf0blzLNuWiRC08sJQOsLy7g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dGi/30A7";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=efficios.com;
+	spf=pass smtp.mailfrom=efficios.com;
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=xjn8cdxv;
+	arc=none smtp.remote-ip=158.69.130.18
+Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2C74606A322;
-	Wed,  2 Dec 2026 14:54:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42C9D606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:54:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42C9D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dGi/30A7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF3AF1F000C1;
-	Wed,  2 Dec 2026 14:54:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796223251;
-	bh=eOJqyLzgwFOl/WiRf5CstfBtSV5MfYfp7M0Y6uAA/Mk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=dGi/30A7GdWeb5Sdb2J2+JUgKCBe2K63RU/eILZyKfrTSYEmo3bYqEX+S2hemH0f+
-	 SRYER/79RQsgAqT62vqH+OFEVsmOxduiHQSoGQ4DoQwMFyEGTL3oQ72kLvKq95Y0Z3
-	 4qpgjaEFv1FxpmSWu387NHSVvmySCfaGDHWbmZW2KJ2vJtUc54lo7UgADH0+wQQYAP
-	 wY7nPJV1DiI0rU5q2rHpQtd/5cwlwRWKzdtCab5NAWca2nlCIKVyQUNx27Uw55C0U+
-	 ceMmwdZKB97ELGuSZwcwHjXpA0GNl08CmcqMiRLU/gFCIAJeSIH2yD/EOXGi0F+/z9
-	 n/KiVvVbJIOXg==
-Date: Wed, 2 Dec 2026 08:54:07 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: David Heidelberg <david@ixit.cz>
-Cc: Conor Dooley <conor+dt@kernel.org>, linux-pm@vger.kernel.org,
-	Sebastian Reichel <sre@kernel.org>,
-	Richard Acayan <mailingradian@gmail.com>,
-	Alexey Minnekhanov <alexeymin@minlexx.ru>,
-	Konrad Dybcio <konradybcio@kernel.org>,
-	Mark Brown <broonie@kernel.org>,
-	Wesley Cheng <quic_wcheng@quicinc.com>,
-	Sebastian Reichel <sebastian.reichel@collabora.com>,
-	Robin Snyders <robin@snyders.xyz>, linux-arm-msm@vger.kernel.org,
-	Casey Connolly <casey.connolly@linaro.org>,
-	phone-devel@vger.kernel.org, Abel Vesa <abelvesa@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>, linux-kernel@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
-	Markus Rathgeb <maggu2810@mailbox.org>, devicetree@vger.kernel.org
-Subject: Re: [PATCH v3 01/12] regulator: dt-bindings:
- qcom,usb-vbus-regulator: Add pmi8998 and pm660
-Message-ID: <179622324686.2468587.10743203837082824254.robh@kernel.org>
-References: <20261121-pmi8998-vbus-v3-0-91ba2e61a877@ixit.cz>
- <20261121-pmi8998-vbus-v3-1-91ba2e61a877@ixit.cz>
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=xjn8cdxv
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
+	s=smtpout1; t=1796223270;
+	bh=5DFTNa/m5Xasq2NfZ+0ttONcr6IouaP4ep5kzBB4j4o=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=xjn8cdxvOt0NGEDa7i4572CEpzTLO1OzLHkbaey5IvuomJTGE+9MVwSSdD+5pauuD
+	 R7SsKEVLo58RrJ+tDg/ILQGZ9ztizbBxI/FbSC2NNaEW6R5EhoBFcq8vSgB84MwXl4
+	 iTqhSB2rp6ENeJJhm99wVfkVTmJDOEqzcfyqQuv9pvIl//oX7vt5vFSRPhpiVwOZnZ
+	 BkTq9xMKGuQglEMMBF1v73+up5luM3PgOtVmpUd6C7JFbGrhBHf1tupMNTz5c488KC
+	 L5VLIQJ0pKMfHSuimT5S77TiX+WH/gDLBucGPDf2oFEF8F+SC4LpnfTbNivi/BQn8S
+	 aZ2rIO163wHrg==
+Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfglB29ZYzYhS;
+	Wed, 02 Dec 2026 09:54:30 -0500 (EST)
+From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+To: sashiko-reviews@lists.linux.dev
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-rt-devel@lists.linux.dev,
+	tj@kernel.org,
+	hannes@cmpxchg.org,
+	mkoutny@suse.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v13 18/36] sched/deadline: Make a rebuild count a task in the root domain it runs in
+Date: Wed,  2 Dec 2026 09:54:20 -0500
+Message-ID: <20261202145428.341797-3-mathieu.desnoyers@efficios.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <sashiko-outbox-244012@kernel.org>
+References: <cover.1796146461.git.mathieu.desnoyers@efficios.com> <aff9227eb6cd2d2f2ff0a4833905e36452808bfb.1796146461.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-244012@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,24 +69,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261121-pmi8998-vbus-v3-1-91ba2e61a877@ixit.cz>
+Content-Transfer-Encoding: 8bit
 
+> When a rebuild leaves a sleeping task out because its allowed isolated CPUs
+> went offline, p->dl.dl_bw_gen stays behind dl_bw_gen while
+> p->dl.dl_bw_cpu still points to an offline CPU whose runqueue is attached
+> to def_root_domain.
+>
+> If the sleeping task is then moved via cpuset_attach to a cpuset with
+> active CPUs in def_root_domain (such as an active isolcpus="domain" CPU or
+> an isolated cpuset partition), can __dl_task_bw_move_cpu() and
+> set_cpus_allowed_dl() skip accounting its bandwidth in def_root_domain?
 
-On Sat, 21 Nov 2026 23:37:55 +0100, David Heidelberg wrote:
-> The VBUS register block on the PMI8998 and PM660 PMIC shares the design.
-> Define corresponding compatible string, having the
-> qcom,pmi8998-vbus-reg as a fallback.
-> 
-> As a part of the definition properly define existing chips using
-> min/max/multipleOf properties.
-> 
-> Signed-off-by: David Heidelberg <david@ixit.cz>
-> ---
->  .../regulator/qcom,usb-vbus-regulator.yaml         | 56 ++++++++++++++++++++--
->  1 file changed, 52 insertions(+), 4 deletions(-)
-> 
+Yes. In v14, __dl_task_bw_move_cpu() will not return -1 for a task
+with an old dl_bw_gen. cpuset_can_attach() will then reserve room in
+the destination, and set_cpus_allowed_dl() will count the bandwidth
+there.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
+Thanks,
 
+Mathieu
