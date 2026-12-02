@@ -1,88 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.240.27.123
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796172199;
-	b=GOXkuguClYLcOaXH3rb/8pe6TCVc5rXE4htlDJjWGdgW+cMOF2UGjwz3P4yKCykpZ3yP
-	 I11pOTVNkR6ocx4DgJsm6P1uDpcnhR19vineASdfoPyO9Hg21vypFNPNgjxF0gcwO/xON
-	 x4Il5OWVzpOu4SOm3a7AlPj3TViHREIXgu9I3lTmjaQZvpK6mV+pmGPaJ0DaadkgjFvv+
-	 64BGnTIJdpusp2e2lraRMuwlq79RokWht1hBbuN6cUZrsN3KsGYxVf5LVHm6N2bWxw9TQ
-	 C4H7BKF604GT0yVDngQWdBlRamri3In00QQ/uNLPjXiOIvtIs8hPgSSe0EcH420wPmg==
+	t=1796172325;
+	b=ZnIR91tk0ZFwxTpXsCgTsP980YO7KFvsJeLpVw8MiJ+V75DOK7IKs3FNrhpS1NPaJJvs
+	 fT+QHW3YYJN7wznKjXiRsemuvfttQJL/47y64V0Y7XQSRhU83BXkD6Rby13mLUR2/Pf8O
+	 6F08RkS6C6iPpbdB8Scc/mjEYHZhdUuyxwxlRDo6EEVs49/wCbWaDxG8nVU43VsWQOspd
+	 jdTi+nQjVAQNoSo3QLEZTIXVEzNo8Iqh3wXKT6RZ2c7fr/EmNy5QFo8xFfgPrNWrWzSEi
+	 ZTI+LTCAb5q8rQEhDCqifxWwacnd9RTfnMHFlhtR9P3iEAQXHKQ7FUhVfm47jdX2vUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796172199;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type;
-	bh=ZrMeLTokZx/+4406euuxnma1+9qjYH/zMwC5RsNeJkk=;
-	b=aNY0MWIJ3zmlwwOW00BNVFzvRnAMURH7fJ20AYaCB+ppv5fm58Ln/Sl/DyJQT9TYPgEQ
-	 X37dcKYhzL6eXi57akF84ff3x+8JCOED8Y7ax/f4VpGGYzwhJ4pxbQ0iGXu6PBma9N1B+
-	 1TlMO3gC8i0ac32wiFtijZpU5a7PByAzHuoTfp45KlMXgYovRddRys5kEg2FnKMTdX3Xg
-	 ehC5m5ct0zaUtrqGGeWaEVPEW3lmPIYmIunQEjTNiiT0wzJiXEc4xjUvMHHjod9kHNbwV
-	 ogmlLGI2CxH7xtD58ovrBKxmrE90r5gzQTeZKiS9nCi9AjHIkgZ1s6NbC4/pIyVA4ow==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796172325;
+	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-Virus-Scanned:
+	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding:
+	 Feedback-ID:X-SES-Outgoing;
+	bh=av6EGbRYbHB/eMYSasqv1s3/YVXH4QJJdA00ulVWBDU=;
+	b=qP1nHFt/6BWrelFHWqxq0jLLYKmTgpdAw1andWogyT497BHJF5En1VpvP3Eg0tI3Y43u
+	 w5gmnN2uYu9zitE2pJ9C03koZeBqQ8oJOCvej0uigPrDg2FM4N0/UfBPtdkeZkmktRxkl
+	 1gj490/RKJrYj7hi+/6ATIRhSemf76/ad2tnFjNBesNX2+uRZMmQ0e38/ZlWDuaD3at69
+	 48DQ16MNPtdsfFgPloWpiOz6YTsFZkNaKQxkxQjdKcZyA/U+ZdjNUafMdvvsTxmlQ4rHc
+	 CFmu5JQ/OnT1GKWonAeN8tPwon7fK10O9dU7NeV2VmJq20fOhlpvK8pWIhkUoNFpSog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwm6a8Y7;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=pass header.from=retsim.com;
+	spf=pass smtp.mailfrom=us-west-2.amazonses.com;
+	dkim=pass header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=NB0fQ6W+;
+	dkim=pass header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=UjdCkXzq;
+	arc=none smtp.remote-ip=54.240.27.123
+Received: from a27-123.smtp-out.us-west-2.amazonses.com (a27-123.smtp-out.us-west-2.amazonses.com [54.240.27.123])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B435C606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:43:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B435C606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ADE5606A329
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:45:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ADE5606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=retsim.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=us-west-2.amazonses.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zwm6a8Y7
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so9521142f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:43:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796172197; x=1796776997; darn=vger.kernel.org;
-        h=content-type:in-reply-to:from:content-language:references:cc:to
-         :subject:user-agent:mime-version:date:message-id:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZrMeLTokZx/+4406euuxnma1+9qjYH/zMwC5RsNeJkk=;
-        b=zwm6a8Y7fJNKnvOLNyh0D0vRzOedoFYrp3n5jdTsGrdx4ZbWqp0R4oP7LPkEuedls6
-         FXhtuP7SpeLhCRgHhCgvInHewYV1dLVc52ChynWo3ob8j2H5g7BXuDjgxWNdl4m+os/M
-         UUE4G1eXxk/hRSq8mt0WFawWvPCga5++7GDyo5eAVdvgseAKVoOLyS0c0lVNJGW1qTMT
-         cdxJR4mrmfOHij0msxYnWBGkXnoTiyFNnqFrXbTs+BhGdcSygxGTYy20wQZhWLD8gYkq
-         uefmt+DiN4RMjnoiWdJa/GYcVqqvzz3QY/Gd2faFatqgDwF7SKBTr7hJM80GaO3PgsOI
-         wMeA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796172197; x=1796776997;
-        h=content-type:in-reply-to:from:content-language:references:cc:to
-         :subject:user-agent:mime-version:date:message-id:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZrMeLTokZx/+4406euuxnma1+9qjYH/zMwC5RsNeJkk=;
-        b=bb89mzdIi6361Frk7waSnBgubDXvLRaT2RTYG0D9+Dbs/eB1q4vxKSPhYSY32I1guA
-         wxPNJrsD1QoChmvDdiQtIweSBmppT1PIQcyurp8nvbbHEIbap/E2gc4k7zzcHVuihZsx
-         15odN1l3LERzgKPa5dVw6L29DHqeOgu/eQZdjDxefA3oCRKyoIgbs/UWXTah9jyNHhmn
-         c0hmD2rpHUhCMVQtF0dkC8iFHDi3OkzsDj0wuii0apETqYTqmsi1jmw2S8/N4KX8muWA
-         BD8bRXIDUll0DgIuV4Y2XkDz5UK0Epm426ZePMZxU/pjuNRLj3HfuPjo/wqodZ1nkxE1
-         iTig==
-X-Forwarded-Encrypted: i=1; AL+hErGDNjA3YbSQvmDExKy+Tiw5u9ip5UfJqYKWaGYb/xeaC3r7IBPFzgvI9i6Q5jcBNRzRcek+ZcmnOeBG9LA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/WjK4bYah3hgJG/o0HmOAF8DTWIB5YC5wUS4nMYR5IrvbJoI2I
-	8w+nQ+yEWE5OMkZkpRkpAWec1PboH5cMok9c4KjORkfnvvkhSCi6baxA
-X-Gm-Gg: AZFdTZdTpty8X6CV/C8LhC7I2iyz64j/1rM0ygIw0TV/mQFi8pFdJRo1bH8ffKXvix7
-	vWE5NhBBIkHfadbc1CMFsu9KifZQLWnMsQDu5Xq/6M1Lhy2G/O/3u/+n0ps5oX4QfG/GQBcC5R7
-	RnH2AgUnwqe5QPIiE84S7vKk32rVJP675IAQDgzOyINgOk5XvqZL5WmObV/l/rs+r9TfIbBgB9V
-	MTJdMkt8lXUwzN5A4xA4f/gB6f+vvP25ZykSqsn+zf39z4iwcXs9/QcG0KV9AZU81e/+uIjfNW6
-	KPazLXCg67U03ZFYnhG9xDXlP7w5iAeiYcWuLBG1PBa0lSb1qEgjgZPHGiyIjkvQ1WVCNSx5zxg
-	LuNS2kWnkaMNxOtnOHjvluo1gtx4xtZmfrRkEIlw8HKZZfjJyBsUva0lVusPF2yMARB10Te3i/w
-	1jG6LEu00Z26v/G+8HmnMa992uei2BVOm+2FG2YVWM1a9YwTsdgY3mAHcZib2B6ZCHDikfWOhGK
-	YsBnVcnEtss2ojjXTCXxhvsq6UzvDmUXBOledcZglFS9Z0645mIbURQxnTVbH/fcgryoQAvb+v/
-	STFQXkwCw2itGOJ/uHqPZeQofKbBeW6XZxN4DSgWqJUdIImiu6pNSaJxqFX4V2lRkaqNXubwxO8
-	FVpfSqatr1IyqZ/W/BB08qiQHnjvkU2+L0j1IQQ==
-X-Received: by 2002:a05:6000:4b1e:b0:4a7:150e:cfe5 with SMTP id ffacd0b85a97d-4abb46bc772mr71036629f8f.42.1796172197077;
-        Tue, 01 Dec 2026 16:43:17 -0800 (PST)
-Received: from [192.168.0.41] (bl22-190-205.dsl.telepac.pt. [2.83.190.205])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm70707026f8f.56.2026.12.01.16.43.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 01 Dec 2026 16:43:16 -0800 (PST)
-Sender: Julian Braha <julian.braha@gmail.com>
-Message-ID: <51046021-fd56-48d4-bc51-25cbcd7a8a0c@gmail.com>
-Date: Wed, 2 Dec 2026 00:43:14 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=retsim.com header.i=@retsim.com header.a=rsa-sha256 header.s=abaygg6onarqet2uti4t4yyiczbpngnf header.b=NB0fQ6W+;
+	dkim=pass (1024-bit key, unprotected) header.d=amazonses.com header.i=@amazonses.com header.a=rsa-sha256 header.s=hsbnp7p3ensaochzwyq5wwmceodymuwv header.b=UjdCkXzq
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=abaygg6onarqet2uti4t4yyiczbpngnf; d=retsim.com; t=1796172324;
+	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:Content-Transfer-Encoding;
+	bh=av6EGbRYbHB/eMYSasqv1s3/YVXH4QJJdA00ulVWBDU=;
+	b=NB0fQ6W+G8kyhtGu9HQ1hBBJP4c1efFy+RVWPsT/x6B7gPcIQCx/nD+vN0KYZAMc
+	sNCXMafFm35OkXGAq6jlEaiof9fQGskVFMhuymw2yUCG6h/XqjlzRPhIDmoi69z4uO8
+	rr+66xzMobPfZloCJd7r63yPBktm4KiRNlDJK5yY=
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/simple;
+	s=hsbnp7p3ensaochzwyq5wwmceodymuwv; d=amazonses.com; t=1796172324;
+	h=MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:Content-Type:Content-Transfer-Encoding:Feedback-ID;
+	bh=av6EGbRYbHB/eMYSasqv1s3/YVXH4QJJdA00ulVWBDU=;
+	b=UjdCkXzqXGAopZCc/qGjn4fkop376Jo4Vpq25Nro9pMNDGbokhf+LqOu9o/B9z3Q
+	Qf0sAPED3F526lDgBYf3EB7AOR0LunUBC9LH/CzLnZUAExZ4wPE14awc8LDNUuFWf2i
+	SjiHap7nqWB9bmijCcqDnbRUgGqKbTm87Dp6Wf/M=
+X-Virus-Scanned: Debian amavis at 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,105 +60,39 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RESEND PATCH] powerpc/Kconfig: limit the PPC_85xx DATA_SHIFT
- range to STRICT_KERNEL_RWX
-To: maddy@linux.ibm.com
-Cc: mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
- ritesh.list@gmail.com, sshegde@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-References: <20261201224535.1812143-1-julianbraha@gmail.com>
-Content-Language: en-US
-From: Julian Braha <julianbraha@gmail.com>
-In-Reply-To: <20261201224535.1812143-1-julianbraha@gmail.com>
-Content-Type: multipart/signed; micalg=pgp-sha256;
- protocol="application/pgp-signature";
- boundary="------------ALSTYHyWblTUehtQs0CIGLwK"
+Date: Wed, 2 Dec 2026 00:45:24 +0000
+From: lewis@retsim.com
+To: Ryan Brue <ryanbrue.dev@gmail.com>
+Cc: alessio.belle@imgtec.com, dri-devel@lists.freedesktop.org, 
+	imagination@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
+	luigi.santivetti@imgtec.com
+Subject: Re: [PATCH 0/2] drm/imagination: fix teardown use-after-free after
+ removal
+In-Reply-To: <961d2251-8fcb-4421-ba5a-214338d19bf8@gmail.com>
+References: <010101a211d069dd-d7d74cfe-9be6-48c0-a9ac-df04d73fa3ed-000000@us-west-2.amazonses.com>
+ <961d2251-8fcb-4421-ba5a-214338d19bf8@gmail.com>
+User-Agent: Roundcube Webmail
+Message-ID: <010101a234369f5d-57c4ed4a-dbbe-41c1-b2b3-cfd9812a0710-000000@us-west-2.amazonses.com>
+X-Sender: lewis@retsim.com
+Content-Type: text/plain; charset=UTF-8;
+ format=flowed
+Content-Transfer-Encoding: 8bit
+Feedback-ID: ::1.us-west-2.jZ+gdeR9TqNTaB6Dq50UPG8S0IjuYZETsFsi7SlhF6Q=:AmazonSES
+X-SES-Outgoing: 2026.12.02-54.240.27.123
 
-This is an OpenPGP/MIME signed message (RFC 4880 and 3156)
---------------ALSTYHyWblTUehtQs0CIGLwK
-Content-Type: multipart/mixed; boundary="------------mnxk0L0xD0B5xNn0iSC9RBmW";
- protected-headers="v1"; hp="clear"
-Message-ID: <51046021-fd56-48d4-bc51-25cbcd7a8a0c@gmail.com>
-Date: Wed, 2 Dec 2026 00:43:14 +0000
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RESEND PATCH] powerpc/Kconfig: limit the PPC_85xx DATA_SHIFT
- range to STRICT_KERNEL_RWX
-To: maddy@linux.ibm.com
-Cc: mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org,
- ritesh.list@gmail.com, sshegde@linux.ibm.com, linuxppc-dev@lists.ozlabs.org,
- linux-kernel@vger.kernel.org
-References: <20261201224535.1812143-1-julianbraha@gmail.com>
-Content-Language: en-US
-From: Julian Braha <julianbraha@gmail.com>
-In-Reply-To: <20261201224535.1812143-1-julianbraha@gmail.com>
+Hi Ryan,
 
---------------mnxk0L0xD0B5xNn0iSC9RBmW
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+On 2026-12-01 04:06, Ryan Brue wrote:
+> pvr_remove() still warns about objects that are alive at teardown
+> (pvr_drv.c:1529, pvr_fw.c:1023, drm_mm_takedown(), pvr_context.c:549),
+> as before. I don't think your series claims to change that.
 
-On 12/1/26 22:45, Julian Braha wrote:
-> On PPC_85xx, enabling DEBUG_PAGEALLOC without STRICT_KERNEL_RWX activat=
-es
-> the DATA_SHIFT range of 20..24, but since the PAGE_SHIFT default is
-> outside the range (12), kconfig adjusts it to 20, causing 1mb alignment=
+Correct — those WARN_ONs are expected since outliving objects are
+deliberately leaked rather than reworking device lifetime here.
 
-> instead of 4kb. However, the larger alignment is only needed for the
-> separate kernel permissions provided by STRICT_KERNEL_RWX.
->=20
-> Since PPC_85xx uses page poisoning for DEBUG_PAGEALLOC and does not
-> support KFENCE, let's restrict this range to STRICT_KERNEL_RWX.
->=20
-> This out-of-range default was found by kconfirm, a static analysis tool=
+Thanks for testing this on v7.4-rc4 with lockdep and the device-lost
+path; I'll pick up your Tested-by if a v2 is needed, and I'm happy to
+coordinate rebase order with your v4 however maintainers prefer.
 
-> for Kconfig.
->=20
-> Signed-off-by: Julian Braha <julianbraha@gmail.com>
-> ---
->  arch/powerpc/Kconfig | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/arch/powerpc/Kconfig b/arch/powerpc/Kconfig
-> index c3b6cd655606..09e6027389b2 100644
-> --- a/arch/powerpc/Kconfig
-> +++ b/arch/powerpc/Kconfig
-> @@ -896,7 +896,8 @@ config DATA_SHIFT
->  	default 24 if STRICT_KERNEL_RWX && PPC64
->  	range 17 28 if (STRICT_KERNEL_RWX || DEBUG_PAGEALLOC || KFENCE) && PP=
-C_BOOK3S_32
->  	range 14 23 if (STRICT_KERNEL_RWX || DEBUG_PAGEALLOC || KFENCE) && PP=
-C_8xx
-> -	range 20 24 if (STRICT_KERNEL_RWX || DEBUG_PAGEALLOC || KFENCE) && PP=
-C_85xx
-> +	range 20 24 if STRICT_KERNEL_RWX && PPC_85xx
-> +	range PAGE_SHIFT 24 if !STRICT_KERNEL_RWX && PPC_85xx
->  	default 22 if STRICT_KERNEL_RWX && PPC_BOOK3S_32
->  	default 18 if (DEBUG_PAGEALLOC || KFENCE) && PPC_BOOK3S_32
->  	default 23 if (STRICT_KERNEL_RWX || DEBUG_PAGEALLOC || KFENCE) && PPC=
-_8xx && \
-> -- 2.56.0
->=20
-
-Sorry all, I accidentally resent v1, instead of v2:
-https://lore.kernel.org/all/20261014125553.2280686-1-julianbraha@gmail.co=
-m/
-
-- Julian Braha
-
---------------mnxk0L0xD0B5xNn0iSC9RBmW--
-
---------------ALSTYHyWblTUehtQs0CIGLwK
-Content-Type: application/pgp-signature; name="OpenPGP_signature.asc"
-Content-Description: OpenPGP digital signature
-Content-Disposition: attachment; filename="OpenPGP_signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-wnsEABYIACMWIQT6qjll++tIFxF8TUPElYPCBXNxIAUCaw9pogUDAAAAAAAKCRDElYPCBXNxIB0s
-AP4nh3wi6tvllm6QPkvY/TrZxfpftOx9Rx8JtUK0wK+NpgEAxN3mUkb59uhagOSBdXCJoorAl0Od
-U9XdToYObhNDbgc=
-=zUBV
------END PGP SIGNATURE-----
-
---------------ALSTYHyWblTUehtQs0CIGLwK--
+Thanks,
+Lewis
