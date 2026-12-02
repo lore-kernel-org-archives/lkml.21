@@ -1,101 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796227509;
-	b=UM8sy8KksJ0Fqfuza+VDgWJq5JPN7rOGBr/Ruq/tP8akwGFDmsj+drs+C8Dzvm6BfZyR
-	 SoGtpUsQWKC43zpcMN6eRrEf+P1/UABK5YMMbiqOZPjdkjeOjeXeye81nbIBg/ohqLLJa
-	 1ttyR8SkgmVx875+UZYz57lswo6u4vQsaYSzqKaGY0thXYf9fIp9FeT1XNZ0erAGUYWi5
-	 MC2XxHz4g04U/brvI3K6KiPz8yDCbNtTQ7MhbhAyW9a/bLlgx7GNtbpo05xb3od6dDrnP
-	 wb5cJft7NhfRRt5XoVvnwC3L2NC8BxnIHyN3u9I+affXl1DlfAvyMdVFstUHsdoFW7A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796227509;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=pVmQPaNQMERSLMhDSUg18co+hvwWhERFrg1W1qBJ6z0=;
-	b=qqO2otkMbUuBiDru2sbq7JP8pytIDMJiXRJriuJvLA5u1LOgZpfMUP7jI/6vg4u++4TL
-	 RG4eoXOpo8IBYMubdfbe0yyYPVn4MatMUsMrl5uhGMS+3nUnUaJqtL7HvgagVSt3+9+i2
-	 FbSi2XkiOfYIOePFy6Rk+x2NZ4CnRWWl443ARt9ZxZKzMqW+2FlJnVQ03rP9oJA6LyWiE
-	 skcbsrVs4sgshzJU7FzrRK0RVBb35kQuSm8zz/Zipd9Cg0giO5LC6P7zUi+hN823hDpRi
-	 WRcqC+CPOTKULnPf1AsMAXFxqUlZm/np2R3TvnIakSqoUAAyvhmGSXPhcT0VwctvHhg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qUuSCWo7;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
-Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E78606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:05:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67E78606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796227544;
+	b=oBb/AZeyzW2TChrWZlVJ/CVM9j5nAohIqt3DIwqH3aIFh2JrLC5GoRGnbLf8eaAClvXk
+	 NmY/jJgfJfUldwNKi0t7WzqweZsXMedye0mzFDhx6Nj1U6VSZGjNdntzaG/7iAdNXSCaU
+	 yEfksUfsVAh4thEI47iEkYz0mKTl4XGLSGxt/X/jqGitbuq3iExyHVUNTVxV5AS7dBgH5
+	 Ef3VvzzrejvvZ5ie7PO07hmrVqiYrFmpUNF8lc4Y5ywvMkTXVSHxUmbJJ3KlZEQNpKUbF
+	 lqisT7bmc7dgmOWruKlk/iHKScDAxR2zwZLeGiJraWwtF/YXbYHNKFK6WFoJ9jvX5bg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796227544;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding;
+	bh=KeXnqDPG5xJr3oM3GuaLkQ5AYgWr9+qydXklOZHCwrY=;
+	b=Xz9UIb4fpJ7fYGcXOI2z0yp2lnWHjTef66Mx5f4cZZiUTrpPolknbavhsr3ShLdfMsSv
+	 0m12klkMnY38aZHtc/bWL1GRCw5DPtbE4Vx128+bidfU5wvYCbfIK99N5fK6WoFXrQ6bR
+	 XVE2MnZYXrclT1vSDHdqFgbO+kt+a6WYModKV6yoZ9mGZfUPNGK3zNQCMEm+XAKQXWfoD
+	 4WVaDSuR3YM/ZVhMEP/IKhFh1MKe0iIDDzLFxnynKB2NAkyqX8bMV0mvI0/gTqRivgrX8
+	 JcaCKmogZkrxZ2aeNztKNxUWWLH0L3YhliJhkCC326HYBrUQJuIDqTqhcLu9TNlJ1vw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="Q/Mxk+tc";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6B941606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:05:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B941606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qUuSCWo7
-Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4fb5d96b3so204492947b3.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:05:09 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796227508; cv=none;
-        d=google.com; s=arc-20260327;
-        b=kwIAugL2wI8Mq8DhLehAN3q0/1rvfTMqCd68tsJwh8rJ0ubWtXRkDsNrFnGBxCGhgm
-         CkMDg7Gp+PytqzXvlfarCMp8lto1dTNgGzcfsMR88i/xtM/GmS0H2v1YiYDxG31nB+e6
-         3tsnwVDmWSTHZoQg6n5lptMZ4pWoDrQ0oJO9SvQdJWRdwMAftIW8v1n+g2CH1PMoj6Es
-         gdlb4C5uY+26vlvK1N7G54LHP1fAvtdfM/Jzfq8cT/ATX9q5duX3wH/zcRyUqbjel06Z
-         9ZqSI0hNJoN1cpBHuKNMFNjor/sq+zyC7bO0epmJsMaUsANak+4raTSWXY2FP88A+8rE
-         wlpA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pVmQPaNQMERSLMhDSUg18co+hvwWhERFrg1W1qBJ6z0=;
-        fh=plI5b36y4fIe8kALnzP6jxE16hw7xWgbNIL7cieoMRk=;
-        b=CPY+3MkZ983byOONyn4TKCxZRLu2QNHMhTtWaCA1kDZP99bcYa9FT8fQecc7QFb7Ap
-         Bp8gnFHfVdfDZYDd1LMbP7t46ZI0tNIgYnpyaQwP8/IEOYtZJr8bPr+AkW1pxI76uiVH
-         SAbJgxJtz+jiNL3lr96t5qXESqXjXAyC6+RnnVlUFgU6uUPK1TWuH6o+1HQvqg3OpPiQ
-         SMcG+cOzTxxyuio1BFblNRWtdpaCnFWlLxfCciiNVlRL4/jHDHaAV6nRoZ/MPzwOacFC
-         2Xo2SsHoK8Bo3ll8GGaFePOAqduCVDYyEVMqZfTkkb48F7mVM4AvPrijYalZfXBClsfu
-         MF8Q==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796227508; x=1796832308; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pVmQPaNQMERSLMhDSUg18co+hvwWhERFrg1W1qBJ6z0=;
-        b=qUuSCWo7wdyxtIwAjZLqQH6WM2P99LYvBosURKyhrA5CcOBP7q089nx60VIaB4dVRg
-         eLMFjU94z3GnVbM70J0D0lcIkiuod+yV/+7vbFdgf0xnYNSL7rwWz0ackwBE5U82GChw
-         87zELdM0N0KxQMoRcYONs+kwO7uxmj2n+eXxQyug58RmLzaee69/LGQGj25glyeF3ynb
-         EIaZuvLD688jPa01RsvHPIxBbJ1uN+WTI5kVkrhgMcp+v2Rt3cA2UzcPP1ncF8rMklwD
-         Q7bCIMkDTQB2Y6OSzcczsorFivZ+a9jlZxmZsLcoQ6MvfyjQ4KKxrfdaMfT4eDCuUSt0
-         m08Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796227508; x=1796832308;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pVmQPaNQMERSLMhDSUg18co+hvwWhERFrg1W1qBJ6z0=;
-        b=NbplEjYaIxD2jYNt5KCc7GcyVoRwi73hblESjUxSXAvu2SLF9gowYKLH/PEYla+Jpq
-         0nXmJibHVsh7jqaMrrx/0fg7xNljZjX3dZUWElc5sblyt3Xg2SzkOrA4j7EEdBFsrvL+
-         PXuth7fZmVfgLS0/ceTeuRVmadcE2NFi2dCg7P764O0ptySBRMNeUtqY+u3K2bpDSoKz
-         9O0Vp3KPYcNMqyxJkkqYFdLcE3RcipzBvKCPK1lAzu9pMJKxC0ewk+0aV6JY/Ex44/Gd
-         1oQrGWxiNB5lNUI1O+oIq35TNOwCLL0NEaQe0vf7TBFrs+5mpYDwCKolDqBjy6cnXAnK
-         uXvw==
-X-Forwarded-Encrypted: i=1; AL+hErFjO39JVWscbmPO8BhlDRfseFOS0fc2/tikJSSLD9hfDXdaWl8IhOZhes/T8K+t4QqCcx+EgT+2g/4N71A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LRCWOjNNXXeHVPEeV9ZCgkRZYVhHrYcvoal5lqj0Tv6re+X/3
-	lzZ/cZmCjf43HYky61KxfUoTr8x2NGSSyAVitDwY9EEFcdxVuCSW9jVZyzRNwZ8VfpCVeK5hmj/
-	ndzclY4xXXPz7pKvw582u4kALm9eI1mI=
-X-Gm-Gg: AZFdTZdbi2tM6+sobg4FkulELAbxcm8XFXe8sQ+Ka6dUEEqHYdcM/UC9qSCwGPv0Pwp
-	0+Yl7tLRMN3Ypekzetfb/qXC7/EHN/7nFDVAJHw5cF+vqXXcrcQBeSf4mzIs714WnH6Dfc7JJcP
-	5xNRAyDqqc5urv07S/tBvznOX7tArMDlRUjqvBUHmEX6/I6ngn2kcVGMxXJXIGZB6vpZVoqD2Sg
-	pHopeHSaDEzfmriphg99z2/U5mhoZkMDYT6XCbeA4fePweGcYeCpxGTXfCExVXueK9aBiPF1JVq
-	21Gg7rk6MBgZXPCIjK34gyNz5MbmbIZVqm/GSS7TkKTBD2O+YgThsBaFJMlIUseuxflSXA8Hxp+
-	0llyFY6NbEP5jWHfJrHHgYcdB6yyx1pNqpWtb/qiD18xyMQRYuNmBL3XbIitE1NbPT6zAPZ1mRq
-	7OApFcRkbFizE=
-X-Received: by 2002:a05:690c:e3cd:b0:8b3:b779:fb2c with SMTP id
- 00721157ae682-8b518f44b5bmr156034367b3.29.1796227508273; Wed, 02 Dec 2026
- 08:05:08 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Q/Mxk+tc
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 82BCA1570;
+	Wed,  2 Dec 2026 08:05:39 -0800 (PST)
+Received: from LeoBrasDK.cambridge.arm.com (LeoBrasDK.cambridge.arm.com [10.2.212.21])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5FF283F86F;
+	Wed,  2 Dec 2026 08:05:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1796227542; bh=V+NDSZOnE3dGfJ6LM7Rosb2C2Eer9zHkas3WtNIkHT0=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=Q/Mxk+tcGW3lLHSD7zIuoIqkZEysBRoU6BJ46DD+7vzRn0O4fl/sW00oKzmMK+9DP
+	 sh/7+eyZ2wvHeBI74QVE1qzdIilr7I2iz0rFuYruLmVlh2avQXwVlgljCP2ayp3UTB
+	 YG1iNm6IKCDF7tweEuXupQkMJHtetLScSTdF8C0U=
+From: Leonardo Bras <leo.bras@arm.com>
+To: Usama Arif <usama.arif@linux.dev>
+Cc: Leonardo Bras <leo.bras@arm.com>,
+	ljs@kernel.org,
+	maz@kernel.org,
+	oupton@kernel.org,
+	fuad.tabba@linux.dev,
+	joey.gouly@arm.com,
+	seiden@linux.ibm.com,
+	suzuki.poulose@arm.com,
+	yuzenghui@huawei.com,
+	catalin.marinas@arm.com,
+	will@kernel.org,
+	mark.rutland@arm.com,
+	kvmarm@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	riel@surriel.com,
+	shakeel.butt@linux.dev,
+	kernel-team@meta.com,
+	rkeilty@meta.com,
+	atish.patra@linux.dev,
+	dgreid@meta.com
+Subject: Re: [PATCH v2] KVM: arm64: Size the stage-2 memcache from kvm_mmu_cache_min_pages()
+Date: Wed,  2 Dec 2026 16:05:33 +0000
+Message-ID: <axBBzcEmztdE5ZHD@LeoBrasDK>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261202155915.2539852-1-usama.arif@linux.dev>
+References: <aw8PvUkTjrYv5dlq@LeoBrasDK> <20261202155915.2539852-1-usama.arif@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,104 +80,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201165256.1286791-1-ekffu200098@gmail.com>
- <20261201165256.1286791-4-ekffu200098@gmail.com> <axAtX70XNAKQOaMK@thinkstation>
-In-Reply-To: <axAtX70XNAKQOaMK@thinkstation>
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-Date: Thu, 3 Dec 2026 01:04:56 +0900
-X-Gm-Features: Aa3M54roAo4DVqfGLDy2YjczYRgip7W_mMNdwt1u5ZktZCXWZ-6ejqHdj2PuaUs
-Message-ID: <CABFDxMHC0f-9dnB53dfqyeeUOb+yCzq=Bkk5ggERF2UEzY69Pw@mail.gmail.com>
-Subject: Re: [PATCH 3/3] mm/slub: copy only the requested size in kvrealloc()
-To: Harry Yoo <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Christoph Lameter <cl@gentwo.org>, Danilo Krummrich <dakr@kernel.org>, David Rientjes <rientjes@google.com>, 
-	Hao Li <hao.li@linux.dev>, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Michal Hocko <mhocko@suse.com>, Roman Gushchin <roman.gushchin@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
 
-2026=EB=85=84 12=EC=9B=94 2=EC=9D=BC (=EC=88=98) =EC=98=A4=ED=9B=84 11:51, =
-Harry Yoo <harry@kernel.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
->
-> On Wed, Dec 02, 2026 at 01:52:51AM +0900, Sang-Heon Jeon wrote:
-> > If SLAB_STORE_USER is enabled, the requested size is tracked and
-> > kzalloc() zeroes only the requested size.
-> >
-> > But if kvrealloc() falls back to kvmalloc(), it copies the bytes beyond
-> > the requested size up to ksize(p), which might be non-zero even if
-> > __GFP_ZERO is set.
->
-> ksize() says "This should only be used internally to query the true size
-> of allocations. It is not meant to be a wqay to discover the usable size
-> of an allocation after the fact. Instead, use kmalloc_size_roundup().
-> Using memory beyond the originally requested allocation
-> size may trigger KASAN, UBSAN_BOUNDS, and/or FORTIFY_SOURCE"
->
-> > So copy only the requested size instead, like krealloc() already does.
-> >
-> > Fixes: 590b9d576cae ("mm: kvmalloc: align kvrealloc() with krealloc()")
-> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
-> > ---
-> >
-> >  mm/slub.c | 12 ++++++++++--
-> >  1 file changed, 10 insertions(+), 2 deletions(-)
-> >
-> > diff --git a/mm/slub.c b/mm/slub.c
-> > index 8e6e900fc39b..9742c2825a06 100644
-> > --- a/mm/slub.c
-> > +++ b/mm/slub.c
-> > @@ -7272,10 +7272,18 @@ void *kvrealloc_node_align_noprof(const void *p=
-, DECL_TOKEN_PARAMS(size, token),
-> >               if (!n)
-> >                       return NULL;
-> >
-> > -             if (p) {
-> > +             if (!ZERO_OR_NULL_PTR(p)) {
-> > +                     struct slab *slab =3D virt_to_slab(p);
-> > +                     size_t old_size;
-> > +
-> > +                     if (!slab)
-> > +                             old_size =3D ksize(p);
-> > +                     else
-> > +                             old_size =3D get_orig_size(slab->slab_cac=
-he, (void *)p);
-> > +
-> >                       /* We already know that `p` is not a vmalloc addr=
-ess. */
-> >                       kasan_disable_current();
-> > -                     memcpy(n, kasan_reset_tag(p), min(size, ksize(p))=
-);
-> > +                     memcpy(n, kasan_reset_tag(p), min(size, old_size)=
-);
->
-> Do we really need this when kvrealloc() frees a slab object and
-> allocates a vmalloc object(), why?
+On Wed, Dec 02, 2026 at 07:59:06AM -0800, Usama Arif wrote:
+> On Tue,  1 Dec 2026 18:19:42 +0000 Leonardo Bras <leo.bras@arm.com> wrote:
+> 
+> > On Tue, Dec 01, 2026 at 12:46:22PM +0000, Leonardo Bras wrote:
+> > > On Mon, Nov 30, 2026 at 08:05:32PM +0000, Usama Arif wrote:
+> > [...]
+> > > > >> I tried your MULTIPLIER * min_pages version under QEMU with
+> > > > >> kvm-arm.mode=nested: 4K pages, an IPA limit of 52 bits, and a 40-bit
+> > > > >> IPA VM whose L1 runs an L2. In all six runs, across two tests, L2's
+> > > > >> first fault that needs a refill hits that WARN_ON_ONCE() and KVM_RUN
+> > > > >> fails with EIO.
+> > > > > 
+> > > > > Out of curiosity, is it fully KVM, or are you using QEMU to emulate a 
+> > > > > 4k-pagesize host?
+> > > > 
+> > > > 
+> > > > QEMU emulates the host. I don't have hardware with FEAT_NV2, so L0 is a
+> > > > 4K kernel booted with kvm-arm.mode=nested in qemu-system-aarch64 with
+> > > > TCG (-cpu max, virtualization=on). Only the NV tests ran that way,
+> > > > the numbers above are from the Grace host.
+> > > > 
+> > > 
+> > > Ah, I see your point.
+> > > The issue is that QEMU TCG is not really great for gathering performance 
+> > > numbers :(
+> > > 
+> > > I can try running the tests for you in a NV2-enabled machine, if that's ok 
+> > > :)
+> > > 
+> > 
+> > Humm, but again, why do you need NV2? That path is tested on both 
+> > user_mem_abort and gmem_abort, it could easily be tested by replacing the 
+> > host kernel.
+> > 
+> > Do you have any limitation replacing the host kernel?
+> > 
+> 
+> (Replying here instead of the previous email for this part of the thread.)
+> 
+> Ah no limitation, and all the numbers are from a patched host kernel on
+> the Grace host. Only the NV tests ran under TCG, and they only check
+> for warnings. None of the performance numbers are from TCG.
+> 
+> It's the same code, but only with NV does the vCPU's memcache also
+> feed shadow stage-2s, which can be deeper than the VM's own stage-2.
+> That's why a multiple of the VM's kvm_mmu_cache_min_pages() hits the
+> WARN_ON_ONCE() with NV. IMO performance numbers are needed
+> from NV for this, but if they are, could you help as I dont have
+> hardware for it.
+> 
 
-The case that i identified is below, SLAB_STORE_USER enabled:
+Ah, I get it now.
+I think as long as your non-NV perf numbers are from real HW, it should 
+be fine. But sure, I can test it if it's relevant to anyone.
 
-1. process A allocates with kzalloc(80). write something to it and free.
-2. process B allocates with kzalloc(70). get the same object from A
-allocated. still 70-80 bytes have data from process A
-3. process B calls kvrealloc() with __GFP_ZERO and allocates a vmalloc obje=
-ct.
-4. then copy ksize(p) =3D 96 bytes which might include non-zero and did
-not originate from B.
-
-So, if you feel the existing logic is not harmful to production, I'm
-okay with that too. In that case, feel free to drop this patch.
-
-Let me know if I miss or misunderstand something. Thank you.
-
-> >                       kasan_enable_current();
-> >
-> >                       kfree(p);
-> > --
-> > 2.53.0
-> >
->
-> --
-> Cheers,
-> Harry / Hyeonggon
-
-Best regards,
-Sang-Heon Jeon
+Thanks!
+Leo
