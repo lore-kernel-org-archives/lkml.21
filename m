@@ -1,93 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796181441;
-	b=mQqrHf+Xe9N1tQ//1OF9EsAE0ugWu3j1aMMBpKV2X0LKwZqrfttxGsHGkzHleBignLqz
-	 oYSiQKLEHq9OdnhjIOyUcX5xYDlUWUHCMG87RqSwH5EmOmJnOeOjSF9AHz4YQosvSqvF0
-	 qbaCPwGrD6HUd4LtpaJCT20KfMaY8uc0TOumWdJqG6/ZrL1RZX1HNJX05wKHIqGpsuFz5
-	 zEJpHbY7HYQ/NV4LFjwEEm6oo+7Y7F4icxk1W2Rmp39l5rfJjUWWhBS9G0SexKTsQ0/8U
-	 9wEObu+/6G5Lr1DdvrEYOuTKKMCsUkHifhng0x0r00ALYG+V9GcjWuIyijeGTSvnOtQ==
+	t=1796181443;
+	b=3HUp6Rb9jtbIPMdmUrCtTxLEXNKOQnwuk00bVE2dwVENeWPvkkf3VSPXV2hLLS8Es+5r
+	 9ks0J0jrMKVtYyQQlJTnc5mnj+MbwcssmSlgbK8nyV6+3kRlKkTErfgt3BYmfj9bJek2G
+	 6DadHEDIRxHHosmZhJCTvOacaIV9MY+OzOGckwBp63OYQ9QSEKPaVAEdm1wfsmVGvrCeg
+	 llBUpWXIaQt8H9OovfSUmiFAsj18YbH3b01/HbRwLJkHYs3EuWz4K8SUM0PWNB+lyauvM
+	 QioaUpSAAxcjkWM7vWFC1XpTuwN+zKI6q5fw4qdZtgPlhIIKdP8wPvu5Do6hjcz9kSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796181441;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796181443;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=qgiP4k6BjedDifTzWKwOPNUd0hCoyCU7pgJRsc4ljjc=;
-	b=TwmD1qE0q1WWGNXgYaSvoJbmkRTAgRXL1LOx258EsG57OL64nhg48ObtO6KWWC1XZrIh
-	 Ok5jZkpOTEijxy+/oe8jOudPt3GlPLm/rwiilfrZbDSc/LSg3t6GS1/6e9C6yw0fn3ogV
-	 DhHtvO6u8Y/UKUUbg9pUx1zk9aaFnezFOG3gR9v0VHfI/5UhnPI9guudbmRU9ME/fkfMP
-	 CRvzpk7JuUhltOItauwuSdfENK9hkpnkPMQmBHXkb/5sS+rv4neiFYa9BcwQdXSVKX1Rq
-	 Or8V4xxCnEug5cl/GPEASy9BQh246jdt/0YfELrHh6p6dIiE0DFeqJ1Y401DU1CYyaQ==
+	bh=bbSxxNH8sArDHcuxohUCOAY1rFOSzDCQ4zlfJOJu/OA=;
+	b=UTAXKIm/aYlSZGf7Zg8SqlZQ6nadIAoTn+K3MafxXfM29ySb2XSf34uf/uHwwH4kwOLm
+	 oIz9n52C8xrVIRzM/vNUuhsj8Eof6cYXJ6mZoAbET9BCNkHu7bh+by5jupnSUF/il5YDL
+	 FhFVS0FEyFgwpiWifa+ONlgJcfMQApz9bGRDWijiPNKQlkJV0qXIxE8KimYksUvMMuT1X
+	 nLrjQmI3lcRQNKk54HLyHVReWRcrxo65sum7asw1nQlPkzZhlkJ803ktJa4BoItiX7xrB
+	 eF1onxX+KuZvnMFvy25yVxr+TVlt6IRbgjCTNs7R0g+Lm/E8nkzNAZ0HVM+RGmYg5jg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELIT4fYc;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bA8iXQfk;
+	arc=none smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA33060A261D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA33060A261D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A66F60A3813
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:17:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A66F60A3813
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ELIT4fYc
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-4bb5b8ef642so103257405e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bA8iXQfk
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so11212197f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:17:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796181439; x=1796786239; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796181442; x=1796786242; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=qgiP4k6BjedDifTzWKwOPNUd0hCoyCU7pgJRsc4ljjc=;
-        b=ELIT4fYcyZPIOLBQtNxOEcrTQNTspxBRAgPUd4lV//QeqKePRnUz7i5jVkORzjmaXc
-         eExuHvT/LeRW+4/G3HXJy5zaUItbR1tk8hJY4k/m8EU0shCECQIImI8gYiJJwKGX2YVj
-         Z6trri3dWB48cAkZ3bqxKEV2COj4IR28LsnkTZ4DK6IWSZE8ENzzR6+X02UD8poCbNXl
-         aTCairrUcw3UN0AhgO2SHPJE+utDbf68hbg4hTgdEnGAf5Efo9QPDoWToBLNGZrEDg/1
-         tiv7WoghAtx+CdHXCJQtwfN2P3SjYwGOKJkpp5yYe4eNCat7GhoDpp1x70FD3NfjPdAp
-         DJyA==
+        bh=bbSxxNH8sArDHcuxohUCOAY1rFOSzDCQ4zlfJOJu/OA=;
+        b=bA8iXQfk4ZXV2v3YSDUvRgiw+BPNxSg577zN7NS1JY6p9sAemrzwpAYGD6GuS/zFa4
+         7Ya6v21ILiEndNbhFs036wpQali1ACmmwhI0fncJADCmfpVr8RsVTM2GY11OLj5ZZT9v
+         yNtMf3kd3nB48nk52zI89HD3QS/vFfq0GNdRI84Al8dGRGGY6G3+B3byC9DXRmeAUEYN
+         zkIKB/e5Y2baMZJlTiMTf8Dnv9dEIYusihYVQQQrOhhtADeFt/R+i7FxnRb1K7IjwWKv
+         t2flmJhtLmcLBM8xDhlVJAW0C5pU0aAqhxBm2HIa4CjhiE73RL+yXI1JXLVUhfVI+taa
+         kbZw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796181439; x=1796786239;
+        d=1e100.net; s=20260707; t=1796181442; x=1796786242;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qgiP4k6BjedDifTzWKwOPNUd0hCoyCU7pgJRsc4ljjc=;
-        b=Fmw+zw0P1J3BtLzuZ7bp7WqcjdP6b3YuyXDQ5SQES3VZQC1vyLu1ItjVvoz7jl+W7a
-         inajuepiD0QLeNXQ9qse09pD0VqgoA5HijuEqizhlMC3Qn/WerJEGWU5cT2JGlWF6Kgq
-         8/E7MaNsS+23bkfccR68+W9BItwE6ZyqHGXzMk0aQsB1qG2pC7bdNE/QaktV8MK+K4/x
-         7t0tK7hnYPEohnpQXOno5RPy/lCujmM0i16XHsIIU3QIOkC/8UQ7QxrCEmcVwGk9XvVZ
-         3Wg+SqiArsXZM5bqzuNkYplSOQdfJ3q8DgBBg5Ot7prQjl9QW+1Xh+2BJRfb5coqULHB
-         QVXQ==
-X-Gm-Message-State: APuU4Z9nq1cYkM0SHKtLJtKelSvzK9/gZn63duuvftExVZ/PCMd8Punj
-	jclKV0STF7H3R0rCLbsaA6EImzfbwNC8EAhRMaCxWRvEYpkLTMGThV/N2XqrPJy62ghuq610
-X-Gm-Gg: AZFdTZc9v58Gv8+4IdVlKImRJTG3ozOzeN5c6J8LgugRNc4EZx1qQAwuBmLRjfnT8ZM
-	C1olBpVvRD5qjBngM9y9xgclCXNhNGag8Zg/eC32bxB+hgQA/PMmlanKQnBNK+HOr8QP1HmYJJB
-	+U46ib5sMZTM0vKAApItoJlirG4NsfHeNy/UxJVn8HPLyhjXqdSPVrH6KBiyJHJnCemIw2j6aaD
-	RxNQTNaAUx1LQCo8cTLxVVAnlpgO3HkzOAChkx3GKqVZQtC7F05UEeN0xuMhCBfiwFSB/HA8E66
-	4+6yBSMdRyWXrTNnb/ZWbrccKT6oQMuFKwaVUgCtYk3ePlzdvXMubLUpLZEtoYnHKBT1eEUXDq+
-	JMu+CzCyM/BthP9fIR+hhQBTY9uk2z+SktmSIIOP3OY7EblSdONWftApTQdzup6QdEgYKk5dcUq
-	NmxjajmeYFaUaEAAqrhQux9UuZQcwhtbTCKBCWuAOOPtL0nZ0nmNImHOAshW6BCTzBdkoiHS+LO
-	KvjKUFCheyFIuf5omCpIWQ7Uj/AXXR7b/20URq/PpCMCqofmu6N61u8zU7FwdBSzGA4oXh3DsNw
-	Rf8vs4724oh4+oPNgUQlNORHh5hg6Jrux+Cg2Q==
-X-Received: by 2002:a05:600c:848d:b0:4bb:6b6b:fbaa with SMTP id 5b1f17b1804b1-4bb8880fd0amr768523365e9.16.1796181439158;
-        Tue, 01 Dec 2026 19:17:19 -0800 (PST)
+        bh=bbSxxNH8sArDHcuxohUCOAY1rFOSzDCQ4zlfJOJu/OA=;
+        b=y1FZA5bwUwEDvMkcmDXd0sYBRbW/ulbn/+BuOxxDGWY9BLUtBBb2+BAyxC4k8slvDS
+         aTA1qLX1Hza1YgQeTGYzduNDGFiaDwvVhspetA2TNpK568zlDK+o1E5Vn/j2aZUTgtnM
+         h2s9qC8xo57t/x3q7Ucf9LTNqHCWMvQcwCKalZWkXX9T9HQnwt4+B+7PHEJdgRmuVzaZ
+         boqH4dKmZ2NCP0FeuWbtj9MaaIyhFCGz7RX8EbK/prE1tcDOF7Mmd7cqSZmBqEBINdMF
+         qixFIJRzYP+5ad1xa68o1Oyhn1APQWOn4hEgerBL84CIhVXjxwCjRo+ZQmeEYq/iayla
+         cAiA==
+X-Gm-Message-State: APuU4Z+Dcw3iWknC14MTqQeYQuZsBOKHe3yYvHLz5EdCx7rTqAy5xO4W
+	MpZz590s+2EkAb6V4GRMwcToofdTIbjyHaDmL5RX7jxN2qRMixNcQuA0Ws7y0aIRWX4/IWfH
+X-Gm-Gg: AZFdTZdFPCislVnNfRqSLoGQWFBIQRzZwZXqN3waHjEXSVL0S+BzXDeKcz69doifjZw
+	RLvimzUpOnvwLIDNEBYcq5Lp2uKk/d7OFh880vjV953uPb6l1WcNWnTEdwK24526MYMLfthzKMz
+	yupT6IEMC4qbsA04Px2bu5qjbpSCfKCde4y1Yj4FuvHZnGU/E905f7jx1c9Lem2ap6/2SmYI+UV
+	3VIE5b7+nIpjiDSG/QXne/gHZEAzH9g9FiZw8yoHseH+UiqVJOMBBf3mnAIvAu7V4kj4U3RoMve
+	8VYHIaHwQFr24cDo5FHFGtCQdVs4+4tuSqyd5Sf9MXSvsV/3vZJj+SVCiefYidsPYAUuchrCrgj
+	goHyCU6snB0aZCIkJ67UpI/0uB5OHADr0ntFEGMn5jnRRoQOiOmDW2jpU2fJpcyD9mTm1qWVW0Q
+	kq8wr5rYUyLyukZFGzSTcR85FT4/0noey7WQqUZoFuMKG8mbHT7xntypjQ9Yfs/mgVpaJQp31ob
+	6yf0hgoF8uNQesRQSgRnA8mm7YFhbUY3Ow9sb3egwXGLFZ9uB0pArxFvvKaGUy6aBQ1yqJqIMLr
+	4370iGLCKp/CP0gfg/GP9fZvczF8TOg+jc4SvQ==
+X-Received: by 2002:a05:6000:4545:b0:492:dddc:64df with SMTP id ffacd0b85a97d-4abb400bcbemr47998521f8f.16.1796181441711;
+        Tue, 01 Dec 2026 19:17:21 -0800 (PST)
 Received: from NULL.Home.net ([2001:8a0:7280:4000:12d:c3b9:cecc:8966])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.18
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b34e9c3ffesm61468691f8f.19.2026.12.01.19.17.19
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 19:17:18 -0800 (PST)
+        Tue, 01 Dec 2026 19:17:20 -0800 (PST)
 From: Eric Curtin <ericcurtin17@gmail.com>
 To: linux-kernel@vger.kernel.org
 Cc: Ryan Roberts <ryan.roberts@arm.com>,
-	Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	dm-devel@lists.linux.dev
-Subject: [RFC PATCH v2 10/13] dm: Initialise swap_bios from the runtime PAGE_SIZE
-Date: Wed,  2 Dec 2026 03:16:31 +0000
-Message-ID: <20261202031647.1690622-11-ericcurtin17@gmail.com>
+	"Michael S. Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Stefan Hajnoczi <stefanha@redhat.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	David Hildenbrand <david@kernel.org>,
+	Eric Van Hensbergen <ericvh@kernel.org>,
+	Latchesar Ionkov <lucho@ionkov.net>,
+	Dominique Martinet <asmadeus@codewreck.org>,
+	Christian Schoenebeck <linux_oss@crudebyte.com>,
+	virtualization@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	v9fs@lists.linux.dev
+Subject: [RFC PATCH v2 11/13] virtio: Handle boot-time PAGE_SIZE in balloon, blk and 9p transport
+Date: Wed,  2 Dec 2026 03:16:32 +0000
+Message-ID: <20261202031647.1690622-12-ericcurtin17@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261202031647.1690622-1-ericcurtin17@gmail.com>
 References: <20261202031647.1690622-1-ericcurtin17@gmail.com>
@@ -104,30 +114,103 @@ Content-Transfer-Encoding: 8bit
 
 From: Ryan Roberts <ryan.roberts@arm.com>
 
-DEFAULT_SWAP_BIOS is computed from PAGE_SIZE, so with arm64 boot-time
-page size selection it is not a compile-time constant and cannot be used
-as a static initialiser for swap_bios.
+With boot-time page size selection PAGE_SIZE is not a compile-time
+constant.
 
-Define swap_bios with DEFINE_GLOBAL_PAGE_SIZE_VAR(), which keeps a
-plain initialiser for a fixed page size and otherwise assigns the
-default once the page size is known at boot.
+- virtio_blk: check the serial_show() buffer size against PAGE_SIZE_MIN.
+- virtio_balloon: check PAGE_SHIFT_MIN in page_to_balloon_pfn(), and
+  compare the new VIRTIO_BALLOON_PAGES_PER_PAGE_MAX, based on
+  PAGE_SIZE_MAX, with VIRTIO_BALLOON_ARRAY_PFNS_MAX in set_page_pfns().
+  Select the free page reporting order of 5 with a run-time
+  PAGE_SIZE == SZ_64K test on arm64, instead of
+  CONFIG_ARM64_64K_PAGES.
+- 9p: define p9_virtio_trans with DEFINE_GLOBAL_PAGE_SIZE_VAR() so that
+  it is initialised at boot.
+
+No functional change for compile-time page sizes.
 
 Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
 Signed-off-by: Eric Curtin <eric.curtin@docker.com>
 ---
- drivers/md/dm.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/block/virtio_blk.c      |  2 +-
+ drivers/virtio/virtio_balloon.c | 10 ++++++----
+ net/9p/trans_virtio.c           |  4 ++--
+ 3 files changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/md/dm.c b/drivers/md/dm.c
-index 38eaae8ac9b4..d47412e0b957 100644
---- a/drivers/md/dm.c
-+++ b/drivers/md/dm.c
-@@ -126,7 +126,7 @@ EXPORT_SYMBOL_GPL(dm_bio_get_target_bio_nr);
- static int dm_numa_node = DM_NUMA_NODE;
+diff --git a/drivers/block/virtio_blk.c b/drivers/block/virtio_blk.c
+index 2b462005cdb6..c1b26c60ccfb 100644
+--- a/drivers/block/virtio_blk.c
++++ b/drivers/block/virtio_blk.c
+@@ -904,7 +904,7 @@ static ssize_t serial_show(struct device *dev,
+ 	int err;
  
- #define DEFAULT_SWAP_BIOS	(8 * 1048576 / PAGE_SIZE)
--static int swap_bios = DEFAULT_SWAP_BIOS;
-+static DEFINE_GLOBAL_PAGE_SIZE_VAR(int, swap_bios, DEFAULT_SWAP_BIOS);
- static int get_swap_bios(void)
+ 	/* sysfs gives us a PAGE_SIZE buffer */
+-	BUILD_BUG_ON(PAGE_SIZE < VIRTIO_BLK_ID_BYTES);
++	BUILD_BUG_ON(PAGE_SIZE_MIN < VIRTIO_BLK_ID_BYTES);
+ 
+ 	buf[VIRTIO_BLK_ID_BYTES] = '\0';
+ 	err = virtblk_get_id(disk, buf);
+diff --git a/drivers/virtio/virtio_balloon.c b/drivers/virtio/virtio_balloon.c
+index 8c1b47ec17a2..a2c9429586fb 100644
+--- a/drivers/virtio/virtio_balloon.c
++++ b/drivers/virtio/virtio_balloon.c
+@@ -26,6 +26,7 @@
+  * page units.
+  */
+ #define VIRTIO_BALLOON_PAGES_PER_PAGE (unsigned int)(PAGE_SIZE >> VIRTIO_BALLOON_PFN_SHIFT)
++#define VIRTIO_BALLOON_PAGES_PER_PAGE_MAX (unsigned int)(PAGE_SIZE_MAX >> VIRTIO_BALLOON_PFN_SHIFT)
+ #define VIRTIO_BALLOON_ARRAY_PFNS_MAX 256
+ /* Maximum number of (4k) pages to deflate on OOM notifications. */
+ #define VIRTIO_BALLOON_OOM_NR_PAGES 256
+@@ -139,7 +140,7 @@ static u32 page_to_balloon_pfn(struct page *page)
  {
- 	int latch = READ_ONCE(swap_bios);
+ 	unsigned long pfn = page_to_pfn(page);
+ 
+-	BUILD_BUG_ON(PAGE_SHIFT < VIRTIO_BALLOON_PFN_SHIFT);
++	BUILD_BUG_ON(PAGE_SHIFT_MIN < VIRTIO_BALLOON_PFN_SHIFT);
+ 	/* Convert pfn from Linux page size to balloon page size. */
+ 	return pfn * VIRTIO_BALLOON_PAGES_PER_PAGE;
+ }
+@@ -231,7 +232,7 @@ static void set_page_pfns(struct virtio_balloon *vb,
+ {
+ 	unsigned int i;
+ 
+-	BUILD_BUG_ON(VIRTIO_BALLOON_PAGES_PER_PAGE > VIRTIO_BALLOON_ARRAY_PFNS_MAX);
++	BUILD_BUG_ON(VIRTIO_BALLOON_PAGES_PER_PAGE_MAX > VIRTIO_BALLOON_ARRAY_PFNS_MAX);
+ 
+ 	/*
+ 	 * Set balloon pfns pointing at this page.
+@@ -1040,8 +1041,9 @@ static int virtballoon_probe(struct virtio_device *vdev)
+ 		 * host's base page size. However, it needs more work to report
+ 		 * that value. The hard-coded order would be fine currently.
+ 		 */
+-#if defined(CONFIG_ARM64) && defined(CONFIG_ARM64_64K_PAGES)
+-		vb->pr_dev_info.order = 5;
++#if defined(CONFIG_ARM64)
++		if (PAGE_SIZE == SZ_64K)
++			vb->pr_dev_info.order = 5;
+ #endif
+ 
+ 		vb->pr_dev_info.capacity = capacity;
+diff --git a/net/9p/trans_virtio.c b/net/9p/trans_virtio.c
+index 9fa63e3ebf67..181ed87f703f 100644
+--- a/net/9p/trans_virtio.c
++++ b/net/9p/trans_virtio.c
+@@ -795,7 +795,7 @@ static struct virtio_driver p9_virtio_drv = {
+ 	.remove		= p9_virtio_remove,
+ };
+ 
+-static struct p9_trans_module p9_virtio_trans = {
++static DEFINE_GLOBAL_PAGE_SIZE_VAR(struct p9_trans_module, p9_virtio_trans, {
+ 	.name = "virtio",
+ 	.create = p9_virtio_create,
+ 	.close = p9_virtio_close,
+@@ -814,7 +814,7 @@ static struct p9_trans_module p9_virtio_trans = {
+ 	.def = true,
+ 	.supports_vmalloc = false,
+ 	.owner = THIS_MODULE,
+-};
++});
+ 
+ /* The standard init function */
+ static int __init p9_virtio_init(void)
