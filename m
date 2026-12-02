@@ -1,160 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.26
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796230310;
-	b=b3LPBzF7r0Uo+mGcK0ALrloAyfondPEm73AZxzXdSpq8DLZOoKFSgom3/zQVh0+TBMDX
-	 BnUdFtfMSuBslhv4N33f73lFxivErwEq3nskDvci/XHClQpNF+GXGM735ftvB6hpPEmxb
-	 94ilFVhBbFlVecSS9aY+fheZ4AErMsZH7FdcCJcJ4Ly35HfzJp9kos9QXLPP/rr6gH2PR
-	 ngNUc3XXWGou49Z4+IY3mpGc2H9l7uEyDT1utY6/3L6Sfg85HJFdGlLCHsANAZwEK+M/t
-	 W15x8phPDECVdupD41JNsfZckMJuAiLTKVZX4FP3FYNrOkEgAdYD67QVShYXfqzl64w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230310;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=Ge5NsloPANLhy0Trx90sSXjppORB6Dn9SABp7jBktlg=;
-	b=3TwmHM3Yn8p0X2QKjmfVlnv+pSw9VVXT6UJWf29p+53qLl9DANlW+dh+S7LcMrrDxNcw
-	 P6lM6TG0uc1Nxo2HkI+NWNHyhkcNuYLf2NWOzIa+ubzAgeisBFKxw2Yk91DAKiWn84+X2
-	 XJCKQh87RC24fyJ8EpUnxQ/enyTclXaaN9bZ5cyr9nsKANiXbFWicsfAvvmp1AInW42ac
-	 dnadRISsq1ZGIv7Q1fd8MgN7pFWJa1HqOKAo5WRvK1orJKB9RfT08SFtBHP4GHM+pSz7T
-	 SsUlvqFLgo7ILrnNVvRpTaqH6BuQpVhI0UMLdyEsoBrmJqI0HVZW3fzGrBJtE8Pm6vQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bp.renesas.com;
-	spf=pass smtp.mailfrom=bp.renesas.com;
-	dkim=pass header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=JePwFX10;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.26
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11010026.outbound.protection.outlook.com [52.101.228.26])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796230333;
+	b=4Io/rJf/ZVLnn/IayzETzeLZVg39LkdodIbOCitMJoEW+Y/wbUs6LwWMVAfPDDqukPXG
+	 AfVdU2gRtAJi9kuh59ArqIO82px9igUnH/sF+mle1vpmIimN0lSfwpdYp32x94lKJfem4
+	 6M3NySRkm9+qq1dQbFxQqyOfijVwXnE2Peq91BdYw3IK2jMTKY6Qg8VIbAWMceW4yLQ1h
+	 Geks8T273fva5bauHMtgSwqPSbwruCx1ZKMB6YoCsN1sauhXnoLRGoLAIM7L0uqRSxk1/
+	 ZIAuHH0zTVMhGiLCO7fyMpIMsAdMp4bcS20TbbZAGnavE86csz985STaKqzIsaUWrVA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230333;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=d6xR999wWAQLGDaBDs+4nqRrbeje489eJKxNumTh30Y=;
+	b=TjAei4PNfzc/BkXYCeO7zRCWOS/MrewGEed+GEj+XL28VpzRrNVkHBkmvc/2bRxDkk9X
+	 CdB+tW2bOAHJ5SyG4Yfakq3V3k18f+mrQq2dVl2+koV6xQETYxWl5zQG51hv6h52LII2c
+	 G4Dvcau3H4w8sCof2Ow3O5welMGGgY+9A8ZuXJYsyYYWLI4CKfrCwiLRZMk8EpsfPi8+g
+	 tBVAs6qWEOthD72akVi8rkiCaAUkLWyvy6qsVSG9zx2zzf+41nX9i+t0R9L24diBeExyF
+	 +8OONr7dBRbBh2rjdvLD3t40aTGQf0Y546rKcSHB14CO3pfVwG0yblFqh2J3pG3XvjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=ursulin.net;
+	spf=pass smtp.mailfrom=ursulin.net;
+	dkim=pass header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=wukHxEmE;
+	arc=none smtp.remote-ip=209.85.128.53
+Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41856606A31A;
-	Wed,  2 Dec 2026 16:51:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41856606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bp.renesas.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bp.renesas.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E915E606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:52:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E915E606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=ursulin.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ursulin.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=bp.renesas.com header.i=@bp.renesas.com header.a=rsa-sha256 header.s=selector1 header.b=JePwFX10
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=RCoFEv2ZqIlOMXbYs3az6LgwuBAfUZppAkDAZTZ3zyJUaNwj9uZY7IpimqCaYerg6+kul8h9+TZfaERNiLdCP4j30Lgn8GkWBamzTqwgK5r8HUJ5Hxg6LaJbJcQrZqfK1XU8NBeMKfcaI1z5RHFTaLhfO4w1tHvD/gNtG1I5nwl+AHupVkUbwf/3IzO4+Fy8cqtLH9BJardbcBAK23ZhA4c3g185nLUjBApDl8+pv3xJ9SYKRGmvlmmy+n1qszmP6HKf03LDebXOIhzBJk//9oqu/cveTtL22tqwvK6+b816IAX+WjrygmXZVPLgaZS8sWO5jG6PWyPShgq5/4zpFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=Ge5NsloPANLhy0Trx90sSXjppORB6Dn9SABp7jBktlg=;
- b=o6bMcVWF3xxJhViGKNSkKmN0Oxe1tvyFxGJvHAgLpbQ/+qHdmLhj1DfE1NVJfPXGOFqHPC36yBF+ja7foWb00G4uGYdCQV7c1VsoMOIAm3xkJszcNB0XFCKu/FZTy+TFYfyuXRBk5rBgX0XDuQH2LvhN+psaNv29W/XawBPxRZ2x8qrJjtUN97zJ6mVzRfO0lIGXPH6Sh6bfkDDpKpxdb5VOxHcPyUP8s9G2ZDHzf6n83SsRPtwBK049ceGdL0k85a0PazMCYAVi/FjH9F1tUVkgKtpTGWCYblyankmQ4WBAqAMKY+ax0wnn89yapvyvTmqwlnEeDhdIQiVjKS3G5w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=bp.renesas.com; dmarc=pass action=none
- header.from=bp.renesas.com; dkim=pass header.d=bp.renesas.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bp.renesas.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=Ge5NsloPANLhy0Trx90sSXjppORB6Dn9SABp7jBktlg=;
- b=JePwFX10ZB4KtNde/z4SXI7nT83VUmTIBvpz5W/KhZU8MlHwOOeYGHrqnzO58MRaXRoB8wovOzwXLNGpaZZK65EWmuA0UNGbpTZEjE7vcD75o0m2fDpGzWyrYCQy92ojOe+KgioF8BHj+LAu6d4XVXDiZGGWQor14E554tu4t5M=
-Received: from TY4PR01MB443929.jpnprd01.prod.outlook.com
- (2603:1096:403:707::18) by TY5PR01MB661350.jpnprd01.prod.outlook.com
- (2603:1096:403:52b::7) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 16:51:45 +0000
-Received: from TY4PR01MB443929.jpnprd01.prod.outlook.com
- ([fe80::82b2:2570:827b:3e2a]) by TY4PR01MB443929.jpnprd01.prod.outlook.com
- ([fe80::82b2:2570:827b:3e2a%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 16:51:35 +0000
-From: Prabhakar Mahadev Lad <prabhakar.mahadev-lad.rj@bp.renesas.com>
-To: geert <geert@linux-m68k.org>, Prabhakar <prabhakar.csengg@gmail.com>
-CC: "magnus.damm" <magnus.damm@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
-	Cosmin-Gabriel Tanislav <cosmin-gabriel.tanislav.xa@renesas.com>,
-	"linux-renesas-soc@vger.kernel.org" <linux-renesas-soc@vger.kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, Prabhakar
-	<prabhakar.csengg+renesas@gmail.com>, Biju Das <biju.das.jz@bp.renesas.com>,
-	Fabrizio Castro <fabrizio.castro.jz@renesas.com>
-Subject: RE: [PATCH 2/4] arm64: dts: renesas: r9a09g056: Add ADC nodes
-Thread-Topic: [PATCH 2/4] arm64: dts: renesas: r9a09g056: Add ADC nodes
-Thread-Index: AQHdUBDk/gaOZqFoNkikKU7yeLDvPrdKUuIAgAAExhA=
-Date: Wed, 2 Dec 2026 16:51:35 +0000
-Message-ID:
- <TY4PR01MB4439297A38953121F8BA3837DFAA4C2@TY4PR01MB443929.jpnprd01.prod.outlook.com>
-References: <20260929124829.237997-1-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <20260929124829.237997-3-prabhakar.mahadev-lad.rj@bp.renesas.com>
- <CAMuHMdUCfhgLT19hyARVdQMkpv-=5ULPpaG4=631NXDoYxCz6w@mail.gmail.com>
-In-Reply-To:
- <CAMuHMdUCfhgLT19hyARVdQMkpv-=5ULPpaG4=631NXDoYxCz6w@mail.gmail.com>
-Accept-Language: en-US, en-GB
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=bp.renesas.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: TY4PR01MB443929:EE_|TY5PR01MB661350:EE_
-x-ms-office365-filtering-correlation-id: b2a7f92c-6afd-4181-3f24-08df509486e3
-x-ld-processed: 53d82571-da19-47e4-9cb4-625a166a4a2a,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|38070700021|10067099003|56012099006|261028144727099003|261022115727099003|261022105027099003|261021135927099003|261026121527099003|261026140227099003|261009223027099003|18002099003|22082099003|4143699003|11063799006;
-x-microsoft-antispam-message-info:
- AIll2xyfBLO7lH1E7nTQRNu5UYbcAP3/HnADj8HgsQL8AFdrSt6emLxwelvYDD6cNCn5pDG3+Ky3PhX7gfdmfmQozjQxbl1eP9sFkbxAc3lEmrP3q3ZD++6Ps0HofNQlpt6TolyYedRtjQodYQfiUwEyywKhVKLacx7fJSRM4Zn28keTYGNRVeeyxEdAdmdAETnOWfO9wagGL/gqq+0eelFg5B/zzGfgiM8ojMMJa0RhwmZuij4KCGuWi5veOk5YnCWsflsPIhSnA/X61Vs4eNlyYVVaxS9AOWT1OEauA7jazrMmkuCLaRfIqXOXnW+PreGGHXnkyBehu1utcNbM1sva/Oj4iI0/CHe5Ml9hKXvnHyzAvyCf1XW3ac8JSrVFOjO9DV7ssNTtb6OqLlesu3FT/AX22Icv3S4YWK8E/PHY2ag2KGrb6THWk88LXoBJaL6UQtcvBAr8JP0mHj3sHf4Qi1Z+3XBUNabqPGK1/Lvj0I/W8Gfcou9GjpC7ht17qQl5lz5Blpw61CtX/O8Fs60NTZwho9RgIKmgwvl09fejc6VdsaM5D8Vywa50cWc4bOwctZ8lbjOHbEUUe/bqngoyAccddTr2tORGBbPkg4xJv+bl9zFD4qzjL8KequXlsabRsAOnicq8UdkEU23wglB0rga5OpIgMVOYPTGqxdHUvxbDYACUR6z2vmumtvhjQPLdk9lnInWzwwPXXFYgblESGrTGNmfPzRVXsMiMXaQ=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY4PR01MB443929.jpnprd01.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(38070700021)(10067099003)(56012099006)(261028144727099003)(261022115727099003)(261022105027099003)(261021135927099003)(261026121527099003)(261026140227099003)(261009223027099003)(18002099003)(22082099003)(4143699003)(11063799006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?utf-8?B?emh3OXVDbGhkS0NrRDd3cjlZUThURmEvQzNJWFNtdUY2ZDNMa0pvYUMrYXpp?=
- =?utf-8?B?ZFY5M2F4U045WGdMRlJ0VUZ3RkdNV2hDY3VlSTRQTmF3ZlJoODg3Z0pNTDFh?=
- =?utf-8?B?TmNPMWQ2U0tZaGNTOGxlbm0zSDRtY2JDOEtsV0VNaHJsRHV3WFRoMGk0VnpG?=
- =?utf-8?B?NmxXUHFHSjZzSXF5MTc2WW9pVTNsTmtTNWsvTEp3VXUrMXBMSlN4Skc3aXBz?=
- =?utf-8?B?dk5tdHNRTjhnTzlGMi9GMHNoTkFHTG5vR2JKa3lOM1ZORlpMc0tkT1ZUSlpZ?=
- =?utf-8?B?L0FOZjJZWHhRVmZHQndxMlhNUHZ0WHAva1JKZ1NpSjJaM0pNNC9vM2Zlbnc1?=
- =?utf-8?B?UEhXSjMyZXhINE4yNG01UHpkTnE3TWUvMmdxSVZkVnRpdWdYWTRuMjhWaUlx?=
- =?utf-8?B?VTFYRWlZcVNETSsycXBwYXg3cnZPVVI5MHQzMnBpYVhOZkNlYmRPYlQvTmhG?=
- =?utf-8?B?NW1OdndxbnJONDEwRjR0c0M3bCtZYTZtUmRnTWFVRkNMQkRqdllVdnQvWWxl?=
- =?utf-8?B?SjVSUW42ZkNRcHV5bjhSeVJOTFZsVG9jM3htOW43MXcyUFdMN3o0Mkh4YzB2?=
- =?utf-8?B?MnVEZFp4K0VzTGZ6UkUvRzZMRlJ2Z2hMbnRiUHkzSGIvSGtoR2FLZmxmci9n?=
- =?utf-8?B?cHhENk5vazBFNjJVbHFKZUNodm5xcDVTODZwaUdPMUliNjVsNFF2alRZV1lL?=
- =?utf-8?B?a1FOMklucWZCZWE1cGdKSm96TkFpdkZKMTIwNFZ1QTFhVFpYUUJGWFpBdFFV?=
- =?utf-8?B?L0V4TnB0dzZiazBJQWp3SVI0MyswMnM0MnVGTFI3RklqV2d2bjVFSnVRTnFH?=
- =?utf-8?B?eWZsbTNnL3BFOWNNTm5MVUlVMWxCWUR1V01HcDJ0MzZsWS9SbjlmQ3pCMlN1?=
- =?utf-8?B?Kys2eGkxaklKbXdzU0JxKzREd0JiR3REWWtmMFg4L3hWblZZb3Vzc2gvdk5Q?=
- =?utf-8?B?YTViOXpqNnJZdGZHazVFZHZBVHBTN1UwN0ZqSmdaWTRLM3VHRlk0eld5VXpk?=
- =?utf-8?B?aW01cUErS3dQM3BaTmVSU1lHYUtuaHRyVzhzNUszWlJUVXN0Wm90ZG5jNFEy?=
- =?utf-8?B?UHhLQnlta2lBdVk1WFFkdkMyN2J3bm1LZGJRcjlRVDJHYlFWNTdFSzg5Wm1z?=
- =?utf-8?B?VjAxU2daVSs4NXg4a3d2NGI0bjZLRGJQWlo0OUlDTGpiN2tyTDlieUp4a0pW?=
- =?utf-8?B?MG4wTDNNU01sNm1YL2I4VlNmVm1zZ2hIUDBzQTZ6eWpTUDZ0ek5pcVVBNnZt?=
- =?utf-8?B?R0hpamwwOGZnUWQ2Zjc4aktjSWZLUCtEM3VDdHZNRENBYjk5M1h0dHgwUndj?=
- =?utf-8?B?SkpORUJISWg2ejBEb0hxR3crNU5OM2REaERuQkx2QlhOYkZZKzFpK2VDSW9y?=
- =?utf-8?B?Ulk1aExwODdCYjFpd2QrbVZtOWlvMlBkc0NzV3VuTzJUTUVrNEtXaGhjSHlK?=
- =?utf-8?B?QlZzSEZHVGY3TXdWekdQZnpUNWdRaWc1WVMycjFaeTYxTURzaG1ZZGxIQWNS?=
- =?utf-8?B?SDB5aDJVNWwzNmpSRlRxdDlETlFGWkVnUkxSbEdqbEt6VXhUR055V1VrSWtM?=
- =?utf-8?B?eExMSU5SVmFYa25TY2JHOEtYOGdramlWWThyVVdRS25OeGJtOFJMSHRhWTJL?=
- =?utf-8?B?ZHRzM0RkdkVObVJMTldVT1kyWEY0bSt3dW5sdm1CV2g5RGg1RFJuSExRd0dn?=
- =?utf-8?B?NzlMQ2lBQmxCNXhGOE9TTG52UVJqUCtuc3k1V0NHbkpab2ZtaHZjblBlcG1z?=
- =?utf-8?B?MTdFelZBSmZkZC9QN3IyZ2djTTJNMkZmWTNUbkc2RUE5MXdmSHhtMzZhU0pl?=
- =?utf-8?B?cEFNekdwcUhlMUtiUjJvNkIyejZldm5JTDBReWVub0FxY24yV2lDOEU2UnB5?=
- =?utf-8?B?cnVLQmlUYitXdktxRkRPRzZaYzZSaGRCbEQ1YXJoWVdtL3QzUDNhMXh3c3Er?=
- =?utf-8?B?VHZ1SzBBMFpKK2tNbEZrNkQvaGJDYjBTamZDd0huOHJZand2bXlHZHBMYVhw?=
- =?utf-8?B?Z3VKSXdaZ3Nqa2VWM0hiSFhxZ05uKzFhR3RJY1ZUSzN6YjFIWERKVVlpd0pM?=
- =?utf-8?B?cDNtSGNHVWw5U3gyOVdTZUN0RmxQeUZVWi9uaStvaXNRSm5DbEJEVHdpcUVL?=
- =?utf-8?B?WHA4QUU4TjduS0h4QmdScjdyR2JPb2p2YTBxRG5FVnZIcWlJMGM2eFMrL1ZM?=
- =?utf-8?B?cFFnK0VHdUd0Z1BlRmVMNGZnVmc4RWpEMEhGeCtKRUZRRmpJMERxSGkwK21L?=
- =?utf-8?B?bXlqV1RBQVFxMGdYVVAyVzNFcitTbFl3TTkxdFo3VmFoMVcxYXpTZnJES1FT?=
- =?utf-8?B?RXVFSGY4WDczc2lLUWcrL1R1d21Ob1AweFgzOGUzd0xhcExzc1hEVjZvS3Rv?=
- =?utf-8?Q?X5bEYuBBE/NwgqYvkORgvwU5V3vz+8fBwYBYG?=
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (2048-bit key, unprotected) header.d=ursulin.net header.i=@ursulin.net header.a=rsa-sha256 header.s=google header.b=wukHxEmE
+Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-4a35a60499eso103919325e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:52:12 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=ursulin.net; s=google; t=1796230331; x=1796835131; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=d6xR999wWAQLGDaBDs+4nqRrbeje489eJKxNumTh30Y=;
+        b=wukHxEmEY1HK0LMq0o0wZu2TKz2Hxw1t8tBDLl+/e4h+nNc654RwuRvapCXnpxy/aT
+         G9+qdvZPppzWwKeM3UyOCNZk7td11BwXjiNB2Eay4MCsTeMHgzL4nmm1UQZVsDevtl2I
+         Ok2XncY1KvX3Okmi4cC5gAqwnxHaOxBgbzdRcyRcCBNNC2AvZ+Ntsoe81JH/T6k/sXpO
+         eO0LblTsJG94mpMtbum/TXQ3aEzxru7qH6B03XRSDOVz5R2fNzVM0Potc93Mks5vKFCy
+         pnRgZrdKcNyLfDJgJ09vpCNU2VTEKG3NJJxcBvPazqIYuiVWl7CAneb6dtldwJUoy5Z0
+         nb9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796230331; x=1796835131;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=d6xR999wWAQLGDaBDs+4nqRrbeje489eJKxNumTh30Y=;
+        b=DVam59lf5JWhqFl0NqfIBTBB648SQQMkb95/JI9Fajn4ngbz9/L/gkMRC+9Q/ApvxP
+         iIDeRdnTz4vcYxGpE+pVEIBFRucq2mdnvQZIlIQNfwQkmXYqoBa1czvuBxHRqC2UFu0l
+         flM8wc/mDV0DhwQbzzbYqJB24SK8YvDeCTy/OGnQUcsUlRHfTRo6r18igjOtapNuYHII
+         U6CZ4bf48YLHxCV6bc67QQZgerZKjqdLR73E7Qy6kLzHD5dUzrjkzC33i+2LrvrXJn2u
+         9a7AR4HaBuEaQlyN9kQ9fSq8qIOk3unZ32jRjxrqOKa7a/mJ5YTqlxUL4DT+27g5spCA
+         hDCw==
+X-Forwarded-Encrypted: i=1; AL+hErHU7aWUr2JQTq3tm5j0RmlUlkBTbOQJz/69oRPefcRitubMSCtxHDWxsBcvL76ptIFox2D5c7oOesVHI2A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/P0WjXOMkja+R4cJ5hVtD2YKi2Jr9CneAbYhWvshMJpElLhnmz
+	e+RmB63kSWhTiQoZw0j7hBC6a/32DSfuLICexTfgQTi9gMVi4z4O8d6+6zjfSeXHtS4=
+X-Gm-Gg: AZFdTZdv3iblLX5tqb4BCA2BsuEFiKJtUjvni8XRtvpnRJm37IUtpV+Js52F1qmAFRH
+	xSc9nVYX2VcttNb0wHJezWGIm1zm2RWAnluBJoXrOVYDX8nki8qL0lUSC1OKPgTQol+3thMFnWc
+	h/YN8acQOKC6pIN8uzNGOYpMeoVGNWpsjZIWBikmL6OiEKrqXeXNLzjVN0m5wC/SnRsJoyTZWAY
+	P9pOoApDqAIaj05/h2Kx3W3UdhdqGyuKi4I5EOZTShB1Sjxg4aQxLP7u1euejmSw/DdzR31d642
+	09t7Csqou1grihnrIedCL2ayIwtaCd2ljdqSJgrZ3VaESD4TiM1ROjwbaF3Br2nGlwc6Qk07sKC
+	YaX2jY+8/okV9W11OJBk1c51WZXkJtaGVKq/sGMJqc48tfgJkkniTpw5No6Fq1mFOAfm+sy8/43
+	XruvVT4d8Uk0TkO5wCN8dltUBgh31n4RPOoY1iZvc/UhYLXDJDZoLYK/qyrxmevLxqBKGDNDf86
+	wHsu+xLI0ro0UREKZD4SoIdHPkZzWyABX3YxWoBjVjeVUqh2mKebacY5j0GKaG68SoiFNkRCQBg
+	glpq/9BngTGTbol44VpxzPOXKD7VsalW7D3ipPUtnMnE8Q==
+X-Received: by 2002:a05:600c:a0d:b0:4a1:825a:56fd with SMTP id 5b1f17b1804b1-4bb88826c1fmr789387435e9.32.1796230330893;
+        Wed, 02 Dec 2026 08:52:10 -0800 (PST)
+Received: from [192.168.0.116] ([81.79.79.1])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb853c9170sm1158101635e9.14.2026.12.02.08.52.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 08:52:10 -0800 (PST)
+Message-ID: <287283e4-261b-4ebb-92a5-14d5d2a2b443@ursulin.net>
+Date: Wed, 2 Dec 2026 16:52:10 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -164,66 +92,266 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: bp.renesas.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: TY4PR01MB443929.jpnprd01.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: b2a7f92c-6afd-4181-3f24-08df509486e3
-X-MS-Exchange-CrossTenant-originalarrivaltime: 02 Dec 2026 16:51:35.8032
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 53d82571-da19-47e4-9cb4-625a166a4a2a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: Rx/mGFteFVHB0DZYLORE3QN+qh2/1blHVZzHnE+GJl3MhG7PFG4V166zkVot2v1Ll/fW9VH24dRhCABdpyXOmyp8GhLAxSNCe/8+H/ieystifUI5yXi73zbFQ6UYca7g
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: TY5PR01MB661350
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at insertion
+ time
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+ Steven Price <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>,
+ Akash Goel <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>,
+ Lukas Zapolskas <lukas.zapolskas@arm.com>,
+ Chris Diamand <chris.diamand@arm.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>,
+ =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>,
+ Philipp Stanner <phasta@kernel.org>, dri-devel@lists.freedesktop.org,
+ linux-kernel@vger.kernel.org, linux-media@vger.kernel.org,
+ linaro-mm-sig@lists.linaro.org, Xianzhong Li <xianzhong.li@nxp.com>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+ <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+Content-Language: en-GB
+From: Tvrtko Ursulin <tursulin@ursulin.net>
+In-Reply-To: <20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-SGkgR2VlcnQsDQoNClRoYW5rIHlvdSBmb3IgdGhlIHJldmlldy4NCg0KPiBGcm9tOiBHZWVydCBV
-eXR0ZXJob2V2ZW4gPGdlZXJ0QGxpbnV4LW02OGsub3JnPg0KPiBTZW50OiAwMiBEZWNlbWJlciAy
-MDI2IDE2OjI0DQo+IFRvOiBQcmFiaGFrYXIgPHByYWJoYWthci5jc2VuZ2dAZ21haWwuY29tPg0K
-PiBDYzogbWFnbnVzLmRhbW0gPG1hZ251cy5kYW1tQGdtYWlsLmNvbT47IFJvYiBIZXJyaW5nIDxy
-b2JoQGtlcm5lbC5vcmc+Ow0KPiBLcnp5c3p0b2YgS296bG93c2tpIDxrcnprK2R0QGtlcm5lbC5v
-cmc+OyBDb25vciBEb29sZXkNCj4gPGNvbm9yK2R0QGtlcm5lbC5vcmc+OyBDb3NtaW4tR2Ficmll
-bCBUYW5pc2xhdiA8Y29zbWluLQ0KPiBnYWJyaWVsLnRhbmlzbGF2LnhhQHJlbmVzYXMuY29tPjsg
-bGludXgtcmVuZXNhcy1zb2NAdmdlci5rZXJuZWwub3JnOw0KPiBkZXZpY2V0cmVlQHZnZXIua2Vy
-bmVsLm9yZzsgbGludXgta2VybmVsQHZnZXIua2VybmVsLm9yZzsgUHJhYmhha2FyDQo+IDxwcmFi
-aGFrYXIuY3NlbmdnK3JlbmVzYXNAZ21haWwuY29tPjsgQmlqdSBEYXMNCj4gPGJpanUuZGFzLmp6
-QGJwLnJlbmVzYXMuY29tPjsgRmFicml6aW8gQ2FzdHJvDQo+IDxmYWJyaXppby5jYXN0cm8uanpA
-cmVuZXNhcy5jb20+OyBQcmFiaGFrYXIgTWFoYWRldiBMYWQNCj4gPHByYWJoYWthci5tYWhhZGV2
-LWxhZC5yakBicC5yZW5lc2FzLmNvbT4NCj4gU3ViamVjdDogUmU6IFtQQVRDSCAyLzRdIGFybTY0
-OiBkdHM6IHJlbmVzYXM6IHI5YTA5ZzA1NjogQWRkIEFEQyBub2Rlcw0KPiANCj4gSGkgUHJhYmhh
-a2FyLA0KPiANCj4gT24gVHVlLCAyOSBTZXB0IDIwMjYgYXQgMTQ6NDgsIFByYWJoYWthciA8cHJh
-Ymhha2FyLmNzZW5nZ0BnbWFpbC5jb20+DQo+IHdyb3RlOg0KPiA+IEZyb206IExhZCBQcmFiaGFr
-YXIgPHByYWJoYWthci5tYWhhZGV2LWxhZC5yakBicC5yZW5lc2FzLmNvbT4NCj4gPg0KPiA+IEFk
-ZCB0aGUgdGhyZWUgQURDIGRldmljZSBub2RlcyB0byB0aGUgUlovVjJOIFNvQyBEVFNJLg0KPiA+
-DQo+ID4gU2lnbmVkLW9mZi1ieTogTGFkIFByYWJoYWthciA8cHJhYmhha2FyLm1haGFkZXYtbGFk
-LnJqQGJwLnJlbmVzYXMuY29tPg0KPiANCj4gVGhhbmtzIGZvciB5b3VyIHBhdGNoIQ0KPiANCj4g
-PiAtLS0gYS9hcmNoL2FybTY0L2Jvb3QvZHRzL3JlbmVzYXMvcjlhMDlnMDU2LmR0c2kNCj4gPiAr
-KysgYi9hcmNoL2FybTY0L2Jvb3QvZHRzL3JlbmVzYXMvcjlhMDlnMDU2LmR0c2kNCj4gPiBAQCAt
-NjI2LDYgKzYyNiwxNTAgQEAgd2R0MTogd2F0Y2hkb2dAMTQ0MDAwMDAgew0KPiA+ICAgICAgICAg
-ICAgICAgICAgICAgICAgIHN0YXR1cyA9ICJkaXNhYmxlZCI7DQo+ID4gICAgICAgICAgICAgICAg
-IH07DQo+ID4NCj4gPiArICAgICAgICAgICAgICAgYWRjMDogYWRjQDExYzAwMDAwIHsNCj4gDQo+
-IFBsZWFzZSBwcmVzZXJ2ZSBzb3J0IG9yZGVyLg0KPiANCkkgd2lsbCBmaXggdGhhdCBhbmQgc2Vu
-ZCBhIHYyIChhbG9uZyB3aXRoIHBhdGNoICM0KQ0KDQo+ID4gKyAgICAgICAgICAgICAgIGFkYzE6
-IGFkY0AxMWMwMjgwMCB7DQo+ID4gKyAgICAgICAgICAgICAgICAgICAgICAgY29tcGF0aWJsZSA9
-ICJyZW5lc2FzLHI5YTA5ZzA1Ni1hZGMiLA0KPiA+ICsgInJlbmVzYXMscjlhMDlnMDU3LWFkYyI7
-DQo+IA0KPiA+ICsgICAgICAgICAgICAgICAgICAgICAgIGRtYXMgPSA8JmRtYWMwIDB4MjViNT4s
-IDwmZG1hYzEgMHgyNWI1PiwgPCZkbWFjMg0KPiAweDI1YjU+LA0KPiA+ICsgICAgICAgICAgICAg
-ICAgICAgICAgICAgICAgICA8JmRtYWMzIDB4MjViNT4sIDwmZG1hYzQgMHgyNWI1PjsNCj4gDQo+
-IA0KPiA+ICsgICAgICAgICAgICAgICBhZGMyOiBhZGNAMTFjMDJjMDAgew0KPiANCj4gPiArICAg
-ICAgICAgICAgICAgICAgICAgICBkbWFzID0gPCZkbWFjMCAweDI1YmE+LCA8JmRtYWMxIDB4MjVi
-YT4sIDwmZG1hYzINCj4gMHgyNWJhPiwNCj4gPiArICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgPCZkbWFjMyAweDI1YmE+LCA8JmRtYWM0IDB4MjViYT47DQo+IA0KPiBJIGNhbid0IGZpbmQg
-dGhlIE1JRC9SSUQgdmFsdWVzIGZvciB0aGUgc2Vjb25kIGFuZCB0aGlyZCBpbnN0YW5jZS4NCj4g
-TGFyZ2VzdCBEa1JRX1NFTG4gdmFsdWUgZG9jdW1lbnRlZCBpbiBUYWJsZSA0LjctMjIgKCJETUEg
-VHJhbnNmZXIgUmVxdWVzdA0KPiBEZXRlY3Rpb24gT3BlcmF0aW9uIFNldHRpbmcgVGFibGUiKSBp
-cyAweDFiND8NCj4gDQpUaGlzIGluZm8gaXMgbWlzc2luZyBpbiB0aGUgY3VycmVudCBIVyBtYW51
-YWwgdGhlIG5leHQgdXBkYXRlZCBtYW51YWwNCnNob3VsZCBoYXZlIHRoZSB1cGRhdGVkIGluZm8u
-IEkgZ290IHRoZSBiZWxvdyBpbmZvIGZyb20gSFcgdGVhbVswXQ0KDQpbMF0gaHR0cHM6Ly9naXRo
-dWIuY29tL3ByYWJoYWthcmxhZC9pbWcvYmxvYi9tYWluL2FkYy1kbWFjLnBuZw0KDQpDaGVlcnMs
-DQpQcmFiaGFrYXINCg0KPiBUaGUgcmVzdCBMR1RNIHRvIG1lLg0KPiANCj4gR3J7b2V0amUsZWV0
-aW5nfXMsDQo+IA0KPiAgICAgICAgICAgICAgICAgICAgICAgICBHZWVydA0KPiANCj4gLS0NCj4g
-R2VlcnQgVXl0dGVyaG9ldmVuIC0tIFRoZXJlJ3MgbG90cyBvZiBMaW51eCBiZXlvbmQgaWEzMiAt
-LSBnZWVydEBsaW51eC0NCj4gbTY4ay5vcmcNCj4gDQo+IEluIHBlcnNvbmFsIGNvbnZlcnNhdGlv
-bnMgd2l0aCB0ZWNobmljYWwgcGVvcGxlLCBJIGNhbGwgbXlzZWxmIGEgaGFja2VyLg0KPiBCdXQg
-d2hlbiBJJ20gdGFsa2luZyB0byBqb3VybmFsaXN0cyBJIGp1c3Qgc2F5ICJwcm9ncmFtbWVyIiBv
-ciBzb21ldGhpbmcNCj4gbGlrZSB0aGF0Lg0KPiAgICAgICAgICAgICAgICAgICAgICAgICAgICAg
-ICAgIC0tIExpbnVzIFRvcnZhbGRzDQo=
+
+On 02/12/2026 11:34, Boris Brezillon wrote:
+> All dependencies get added through drm_sched_job_add_dependency() or
+> variants that call drm_sched_job_add_dependency() internally. At this
+> point, the job is already attached an entity, and we can do the
+> same-entity check there, so we don't insert the fence in the XArray in
+> the first place.
+> 
+> Note that we keep the elimination logic in
+> drm_sched_entity_add_dependency_cb() too, because dependencies returned
+> by ::prepare_job() could also potentially be coming from the same
+> entity.
+> 
+> Signed-off-by: Boris Brezillon <boris.brezillon@collabora.com>
+> ---
+>   drivers/gpu/drm/scheduler/sched_entity.c   |  8 +-------
+>   drivers/gpu/drm/scheduler/sched_internal.h | 20 ++++++++++++++++++++
+>   drivers/gpu/drm/scheduler/sched_main.c     |  5 +++++
+>   3 files changed, 26 insertions(+), 7 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/scheduler/sched_entity.c b/drivers/gpu/drm/scheduler/sched_entity.c
+> index 03e68b4102d5..39419b3ac552 100644
+> --- a/drivers/gpu/drm/scheduler/sched_entity.c
+> +++ b/drivers/gpu/drm/scheduler/sched_entity.c
+> @@ -473,13 +473,7 @@ static bool drm_sched_entity_add_dependency_cb(struct drm_sched_entity *entity,
+>   	struct dma_fence *fence = entity->dependency;
+>   	struct drm_sched_fence *s_fence;
+>   
+> -	if (fence->context == entity->fence_context ||
+> -	    fence->context == entity->fence_context + 1) {
+> -		/*
+> -		 * Fence is a scheduled/finished fence from a job
+> -		 * which belongs to the same entity, we can ignore
+> -		 * fences from ourself
+> -		 */
+> +	if (drm_sched_entity_can_skip_dependency(entity, fence)) {
+>   		dma_fence_put(entity->dependency);
+>   		return false;
+>   	}
+> diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/drm/scheduler/sched_internal.h
+> index 32d3ddb820be..b7afed36b915 100644
+> --- a/drivers/gpu/drm/scheduler/sched_internal.h
+> +++ b/drivers/gpu/drm/scheduler/sched_internal.h
+> @@ -122,6 +122,26 @@ drm_sched_entity_is_ready(struct drm_sched_entity *entity)
+>   	return true;
+>   }
+>   
+> +/**
+> + * drm_sched_entity_can_skip_dependency() - Check if a dependency can be skipped.
+> + * @entity: entity the dependency will be waited on
+> + * @fence: fence representing the dependency
+> + *
+> + * Returns true if the dependency can be skipped, false if it can't.
+> + */
+> +static inline bool
+> +drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
+> +				     struct dma_fence *fence)
+> +{
+> +	/*
+> +	 * Fence is a scheduled/finished fence from a job
+> +	 * which belongs to the same entity, we can ignore
+> +	 * fences from ourself
+> +	 */
+> +	return fence->context == entity->fence_context ||
+> +	       fence->context == entity->fence_context + 1;
+> +}
+> +
+>   void drm_sched_entity_stats_release(struct kref *kref);
+>   
+>   /**
+> diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/scheduler/sched_main.c
+> index 85a49e219837..5f123a5e39ff 100644
+> --- a/drivers/gpu/drm/scheduler/sched_main.c
+> +++ b/drivers/gpu/drm/scheduler/sched_main.c
+> @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_job *job,
+>   	if (!fence)
+>   		return 0;
+>   
+> +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
+> +		dma_fence_put(fence);
+> +		return 0;
+> +	}
+
+I did some testing today and I can confirm that this is the part which 
+can eliminate most dependencies. More on why later.
+
+What I still cannot 100% remember if at some point in the past I tried 
+it and something wasn't quite safe, but at least in my today's testing 
+it looked okay.
+
+I am also unsure of and I think needs discussing is whether it makes 
+sense to allow drivers to choose whether to unwrap or not, or we should 
+follow the same approach for everyone.
+
+In my testing I captured stats from one second duration of the Cyberpunk 
+2077 benchmark on the Steam Deck. That's around 700 submitted jobs 
+across all GPU engines. Give or take, because I wasn't super precise 
+with capture start end.
+
+I looked at these numbers:
+
+  * How many unwrapped fences per add dep on average?
+  * How many we can squash with strict same context but earlier?
+  * How many we can squash with the same scheduled+finished fence check?
+  * How many XArray dependecies per job on average we end up with all of 
+the above scenarios.
+
+I think the most interesting data point is actually the last one.
+
+With the stock kernel I saw around ~0.9 XArray dep entries per job.
+
+Squashing with this patch gets that down to ~0.3 deps per job.
+
+Unwrapping everything and applying the new and existing filtering on top 
+is pretty much the same average deps per job. Which is I think the most 
+interesting number since it directly sets the limit to the reduction of 
+theoretical run_job<->pop_job round-trips before job can actually get 
+submitted.
+
+(Talking about round-trips, I am slightly unclear how on panthor this 
+ends up a firmware cycle? Not a workqueue cycle?)
+
+Anway.. back to the main story - why unwrapping changes the picture so 
+little? This is because ~80% of submissions are a single dep which 
+unwraps to a single fence. Which means vast majority of those get 
+eliminated.
+
+And even though when I unwrapped everything I saw around ~1800 real 
+fences, those ~20% of submissions with multiple deps still only resolve 
+to one dependency, never to zero like single dep submission almost 
+always do.
+
+So there we have it. It seems unwrapping does not buy us much. Perhaps 
+on the signaling side, given we can always resolve to a single fence 
+(which I find interesting on its own), we can say it's better to unwrap 
+to a single dma-fence than suffer the potentially inefficient signalling 
+side of dma-fence-array or dma-fence-chain?
+
+I guess I need to come up with a different benchmark and look at 
+different metrics. Like (soft)irq/s, power, not sure.
+
+Regards,
+
+Tvrtko
+
+P.S. For reference the full unwrap I tested with this patch:
+
+diff --git a/drivers/gpu/drm/scheduler/sched_main.c 
+b/drivers/gpu/drm/scheduler/sched_main.c
+index ba2a06e22707..ec50be7e44a4 100644
+--- a/drivers/gpu/drm/scheduler/sched_main.c
++++ b/drivers/gpu/drm/scheduler/sched_main.c
+@@ -71,6 +71,7 @@
+  #include <linux/sched.h>
+  #include <linux/completion.h>
+  #include <linux/dma-resv.h>
++#include <linux/dma-fence-unwrap.h>
+  #include <uapi/linux/sched/types.h>
+
+  #include <drm/drm_print.h>
+@@ -675,34 +676,52 @@ EXPORT_SYMBOL(drm_sched_job_arm);
+  int drm_sched_job_add_dependency(struct drm_sched_job *job,
+  				 struct dma_fence *fence)
+  {
++	struct drm_sched_entity *entity = job->entity;
++	struct dma_fence_unwrap iter;
+  	struct dma_fence *entry;
+-	unsigned long index;
+-	u32 id = 0;
+-	int ret;
++	int ret = 0;
+
+  	if (!fence)
+  		return 0;
+
+-	/* Deduplicate if we already depend on a fence from the same context.
+-	 * This lets the size of the array of deps scale with the number of
+-	 * engines involved, rather than the number of BOs.
+-	 */
+-	xa_for_each(&job->dependencies, index, entry) {
+-		if (entry->context != fence->context)
++	dma_fence_unwrap_for_each(entry, &iter, fence) {
++		struct dma_fence *dep;
++		unsigned long index;
++		bool found = false;
++
++		if (entry->context == entity->fence_context ||
++		    entry->context == entity->fence_context + 1)
+  			continue;
+
+-		if (dma_fence_is_later(fence, entry)) {
+-			dma_fence_put(entry);
+-			xa_store(&job->dependencies, index, fence, GFP_KERNEL);
+-		} else {
+-			dma_fence_put(fence);
++		xa_for_each(&job->dependencies, index, dep) {
++			if (entry->context != dep->context)
++				continue;
++
++			found = true;
++
++			if (dma_fence_is_later(entry, dep)) {
++				xa_store(&job->dependencies, index,
++					 dma_fence_get(entry), GFP_KERNEL);
++				dma_fence_put(dep);
++			}
++
++			break;
++		}
++
++		if (!found) {
++			u32 id = 0;
++
++			ret = xa_alloc(&job->dependencies, &id,
++				       dma_fence_get(entry),
++				       xa_limit_32b, GFP_KERNEL);
++			if (ret) {
++				dma_fence_put(entry);
++				break;
++			}
+  		}
+-		return 0;
+  	}
+
+-	ret = xa_alloc(&job->dependencies, &id, fence, xa_limit_32b, GFP_KERNEL);
+-	if (ret != 0)
+-		dma_fence_put(fence);
++	dma_fence_put(fence);
+
+  	return ret;
+  }
+
+
+> +
+>   	/* Deduplicate if we already depend on a fence from the same context.
+>   	 * This lets the size of the array of deps scale with the number of
+>   	 * engines involved, rather than the number of BOs.
+> 
+
