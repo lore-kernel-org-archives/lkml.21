@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171289;
-	b=2w1ntno3GCjUlacylCJPs6cyP7S1OqK+GG0eB/B0T6eGTvgCz5GouLmm0bCS8iMGJPLm
-	 +EoI2Ct6O4xAC0YlQk2KTF7X2P/KIYopTczti7m3rBhIr44BRaVGJDAmh+MJRqP2vQTu1
-	 Lyu+yeP5zh+/v13HUIcGFcKPL1Nv3VuYQWDsoIcXL4lkDVGP4Q4Y81E0GXfHBSGkhGOKy
-	 HwO/Fonf4vtmCw2FdQDpXUskcaZ4Dm47EKzIKJmuZtLjVlS4mjBCz9/92H3nW2KyO5xwW
-	 4s1onzBBNeao6B6dJHsS7LQw8dCaBypEHhzh+DWR5PWvyn2ObGi9pgvcfP8ZhILFkfQ==
+	t=1796171287;
+	b=DRIhY2+0Yalv5gnSttZSOVd7w3X4POOTfCTv6S2D+OgOfC6eKXU6fqjIpYWMPUumbck1
+	 1PNLrdNUWLLxhEumnJuBtA8ENtNpxZWEMu5OhH0H/du5mlqpMQAjFcEjF66p0x7W9LsDJ
+	 ndtpxTYVzOJ2bSzBW+3olMioYQuBr2480HoTsibJOnn+pXVXTjfPQl9Pl/xDfzlnG5oHO
+	 6VmbcHzVbJSThlTBElj1fvmdysbJT2KvXzlmRulkxmt8t4+NNXtj93qht4h9P+0h9o1XZ
+	 ztlhHtDS1niOzKY1NiDTWMXukWEtwrzASCorG4yXDWknFIeoytKl4+AaFXyzLJGrVWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171289;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171287;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=iUhg7hRPaM2T7lAm0166hHB+fQfCnI6vD9v2KZ0I5so=;
-	b=lg8+PWzHRxHB4S4FFYfgzAvnutYndci4wYatfRfYm063Nl0AuNoC7vv7vPy6uSedLyEB
-	 oDocUppfNOdqjaNq5GqoR5RPK9Pwv66J/8YWVfLLimrLsZ5brl+MNeP8ukbo04HpoH/FN
-	 45uZd8gKgakwcv5NUSzDAyEaFSu8U2dsz/54Tv7sGK5EGyhSnMWQBgDdFSmsuUZnYKBrW
-	 dqsbF2K9cu+0CN/rXuYFqhPHH4XUTUo9Mti6whG6yCoV1jrHo9G/F0lNgbh9ffoUqyKqU
-	 uxjifTC11b1YzM1NK+q05Nh4L2rBXcg7SZrMIxdLHdxtkfAj7yI7Ndk1PPItUMsXEWg==
+	bh=EBy4YVeiBS3nQ5gaiqi5Nqd9guXfffKr9fIIBgOcYww=;
+	b=jEteeWVIOMPS/2KN9wBPj+6JDfq1sZ+sCTLynKthPoM2uQHe4jneJtunqv3lQMoLlzQB
+	 ISmHxEjWZ+eP+7j0JkCvnhScJ/QcA9YigyAGmagWDImGfsvALaszLtNJ+6tszKXROjLAM
+	 vJ0k98mebhr0q0e22pH9H1pzM3PVymDnyq3N/Pt6HfBA2AbwYRBRWi89ufRYL/moLrTNW
+	 T7gTM5p81oHOxitFnnWIj5uSd3egKwIkWrhznJ6CbS3wKXEyQHCxWzVawDrq1IHKRQAai
+	 PFNaXOevBHi5GPOYA7sECt3AoXTOHnblKLdbJypF4Cur7GuVf1jOhU3By40ZwTfVx3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="h/4o6eq3";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn14Rtkt;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F591606A6B3;
-	Wed,  2 Dec 2026 00:28:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F591606A6B3
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35C9C606A327;
+	Wed,  2 Dec 2026 00:28:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35C9C606A327
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=h/4o6eq3
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=gn14Rtkt
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
-	s=smtpout1; t=1796171288;
-	bh=iUhg7hRPaM2T7lAm0166hHB+fQfCnI6vD9v2KZ0I5so=;
+	s=smtpout1; t=1796171286;
+	bh=EBy4YVeiBS3nQ5gaiqi5Nqd9guXfffKr9fIIBgOcYww=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=h/4o6eq3bO/ODIlFKT2f0Suan4HEXfqTiFE9J++KtcMUjdFCPHC7sdDMKQeS3zcyW
-	 REh/bq6/8QfdCuelqrirs7GVwyhR3482D5Cq0/V8nSt3TW2mpHS8rAOHID8RZ+PiB+
-	 PEyU31iqf20n6j+FBW6B7BKRpqlxTIPoNBg6bapJpuMQxfC/VomN5N4Om2sNEhGZmf
-	 QFyet52NKeqaadcSUjXV5gJySntO7E5B0zW4IRUjSMvJboq8gfXiE3C8UkZqUw0klU
-	 Aqif0bEYQQ2DMc050EXV2v3dT+/XCGryLu5U/d6rwGp1JfBl+93kLTYPegDtaDWY4j
-	 Fssw32yJEfdrQ==
+	b=gn14Rtktzdcp/Mii7/lA64IUb46KARvaJZ4562pX5n0eo1YRLoj1nO7kuHRwo3xTz
+	 hDDy1Cqophuq7ZCpeLTTR57d8a+wopVfAc7371JtYjBMWhxo70/pB8juIG4fbriRSg
+	 EpUtIBF2LRjmy1qlhtNQc1z7f+6Ou7HmaOnY3qIGesqejiX7GN4szhxlg/D+phyr7a
+	 /+/PtE+XZy1UhCvKmxPqNsWNbg5mtO1zVX19lzJihnUoa2RcZCnAsdvRFIMCydmT1O
+	 yCsRFSXPYNWaiWkfvCN2xhXGHTkAJsIfMIjt/6Y8vb5aqUK48A/CyTQ8dqY3dd9E6f
+	 hXvXv/KOkkF1Q==
 Received: from thinkos.internal.efficios.com (unknown [IPv6:2606:6d00:100:4000:cacb:9855:de1f:ded2])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWX3QfQzYyq;
-	Tue, 01 Dec 2026 19:28:08 -0500 (EST)
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jfJWV0HD5zYkJ;
+	Tue, 01 Dec 2026 19:28:06 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: tglx@kernel.org,
 	peterz@infradead.org
@@ -74,10 +74,11 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	linux-mm@kvack.org,
 	linux-fsdevel@vger.kernel.org,
 	linux-kselftest@vger.kernel.org,
-	kmehltretter@gmail.com
-Subject: [PATCH v2 09/13] selftests/rseq: Test the concurrency IDs after the affinity is widened
-Date: Tue,  1 Dec 2026 19:27:57 -0500
-Message-ID: <9f23cffbe62fe3281bc1bfe44891dccf58d26185.1796169827.git.mathieu.desnoyers@efficios.com>
+	kmehltretter@gmail.com,
+	stable@vger.kernel.org
+Subject: [PATCH v2 02/13] sched/mmcid: Add the allowed CPUs of each joining task to the mm
+Date: Tue,  1 Dec 2026 19:27:50 -0500
+Message-ID: <2028d140af6c087af493dc576315e0c1d5904936.1796169827.git.mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
 References: <cover.1796169827.git.mathieu.desnoyers@efficios.com>
@@ -92,204 +93,224 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Either the tasks or the CPUs own the concurrency IDs of an mm. When an
-affinity change widens the allowed CPUs of the mm, the IDs go back to
-the tasks if the thread count is below pcpu_thrs.
+max_cids, the CID range of an mm, depends on the number of CPUs its
+tasks may run on. The mm keeps the union of the allowed CPUs of its
+tasks. This set only grows. mm_init_cid() copies the allowed CPUs of
+one task into a new mm. A task becomes a user of the mm when it joins
+it in sched_mm_cid_fork(). Later affinity changes reach the mm through
+mm_update_cpus_allowed(). Since
+commit b0c3d51b54f8 ("sched/mmcid: Provide precomputed maximal value"),
+it does nothing for an mm with no user.
 
-Commit 7dbc307b6c72 ("sched/mmcid: Fix affinity-triggered switch back
-to per-task mode") fixed how pcpu_thrs is computed. Before it,
-pcpu_thrs was never above the thread count, so the CPUs kept the IDs.
-mm_cid_transition_test widens the affinity, but it only checks the
-bound. No test checks that the IDs go back to the tasks.
+So a change made between the copy and the join is lost. In this
+sequence, task C runs on CPU 0 only and calls execve(). Its parent P
+widens the affinity of C to CPUs 0-63:
 
-Add a case to mm_cid_bound_test. Three threads start on two CPUs, so
-the CPUs own the IDs. Each thread then widens its own affinity to all
-CPUs. It visits each CPU and reads its mm_cid there. Once the tasks own
-the IDs, the kernel aims at an mm_cid below 3. That is a target, not a
-bound. The case prints when the target is missed. It fails only when an
-mm_cid reaches the number of possible CPUs.
+  P (parent)                             C (in execve())
+                                         exec_mmap()
+                                           tsk->mm = new mm
+                                           mm_init_cid(new mm, C)
+                                             allowed CPUs of mm = 0
+                                             nr_cpus_allowed = 1
+  sched_setaffinity(C, CPUs 0-63)
+    set_cpus_allowed_common()
+      C->cpus_mask = CPUs 0-63
+      mm_update_cpus_allowed(new mm)
+        mm_cid.users == 0: return
+                                         sched_mm_cid_after_execve()
+                                           sched_mm_cid_fork()
+                                             mm_cid.users = 1
+                                             nr_cpus_allowed stays 1
 
-The case needs 8 possible CPUs, all allowed. With fewer possible CPUs,
-pcpu_thrs is at most 3 and the CPUs keep the IDs.
+max_cids and pcpu_thrs of the new mm then derive from one allowed CPU.
+So the mm switches to per CPU mode as soon as it has two threads. It
+switches back only below pcpu_thrs users, which is 1, so it stays in
+per CPU mode. There, each CPU keeps the CID it took. The CIDs stay
+below the number of possible CPUs, but they are no longer compact.
+Per-CID data in user space then spreads over more memory. In testing on
+a 64-CPU guest, C ran one thread per CPU, then stopped all but two.
+They read mm_cid 1 and 63, instead of values below 2.
 
-This case is the first to change the allowed CPUs while the workers
-run. So the workers now read the epoch with acquire semantics: the
-epoch publishes the new allowed CPUs.
+A fork() child has the same window, between dup_mm() and
+sched_mm_cid_fork(). clone3() with CLONE_INTO_CGROUP into a cpuset with
+more CPUs hits it: cpuset_fork() changes the affinity of the child
+there. In testing on tip sched/urgent, a process in a cpuset of two
+CPUs created a child this way, into a cpuset of all CPUs. The child ran
+one thread per CPU, then stopped all but two. In 43 of 80 attempts on
+guests with 4 to 64 CPUs, one of the two read an mm_cid of 2 or more.
+A child created by a parent already in the cpuset of all CPUs never
+did.
 
-The target is met on guests with 8 to 64 CPUs, on tip sched/urgent and
-after each kernel patch of this series:
+Fix this by starting a new mm with no allowed CPUs. Each task adds its
+own in sched_mm_cid_add_user() when it joins. The new mm of execve()
+comes from mm_alloc(), which already calls mm_init_cid(). So
+exec_mmap() no longer calls it.
 
-  #    3 threads widened to 64 CPUs: largest mm_cid 2 on CPU 63
+When the join widens the mm in per CPU mode, it also recomputes
+pcpu_thrs, as mm_update_cpus_allowed() does. Otherwise a race leaves a
+stale threshold. An affinity change can store the new CPUs of a task
+just before the task joins. The join adds them to the mm. The update
+then finds nothing to add, and returns before its own recompute. The
+mm would stay in per CPU mode too long. A Spin model of the CID
+management found this race.
 
-A v7.1.8 kernel does not have the commit above. There, the target is
-missed on a machine with 384 CPUs. The case still passes there:
+With this change, mm_cid_exec_affinity_test of this series passes on
+guests with 4 to 64 CPUs. In the clone3() test above, no attempt read
+an mm_cid of 2 or more, with this patch alone on tip sched/urgent.
 
-  3 threads widened to 384 CPUs: largest mm_cid 383 on CPU 383, above the thread count target
+"sched/mmcid: Serialize joins and exits with affinity changes by
+pi_lock" relies on this change. It no longer updates the mm of a task
+that has not joined yet, so the join must add the CPUs of the task.
 
+Fixes: b0c3d51b54f8 ("sched/mmcid: Provide precomputed maximal value")
+Suggested-by: Thomas Gleixner <tglx@kernel.org>
 Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: stable@vger.kernel.org
 ---
- .../selftests/rseq/mm_cid_bound_test.c        | 94 ++++++++++++++++++-
- 1 file changed, 91 insertions(+), 3 deletions(-)
+ fs/exec.c                |  1 -
+ include/linux/mm_types.h |  5 ++--
+ kernel/sched/core.c      | 52 ++++++++++++++++++++++++++++++----------
+ 3 files changed, 42 insertions(+), 16 deletions(-)
 
-diff --git a/tools/testing/selftests/rseq/mm_cid_bound_test.c b/tools/testing/selftests/rseq/mm_cid_bound_test.c
-index 4cb011b490f8..9795cc030e7f 100644
---- a/tools/testing/selftests/rseq/mm_cid_bound_test.c
-+++ b/tools/testing/selftests/rseq/mm_cid_bound_test.c
-@@ -28,6 +28,11 @@
-  * The number of IDs follows the union of the allowed CPUs of the threads,
-  * which only grows. The affinity is therefore narrowed before the fork(2)
-  * that creates the process under test.
-+ *
-+ * The widening case starts three threads on two CPUs, so the CPUs own the
-+ * IDs. The threads are then allowed on all CPUs. The kernel aims at giving
-+ * the IDs back to the tasks, so that three threads read an mm_cid below 3.
-+ * That is a target too: the case prints when it is missed.
-  */
- 
- #define _GNU_SOURCE
-@@ -46,6 +51,9 @@
- 
- #define MAX_THREADS	1024
- #define MAX_STEPS	64
-+#define WIDEN_THREADS	3
-+#define WIDEN_MIN_CPUS	8
-+#define WIDEN_SETTLE_US	20000
- 
- /*
-  * Exit status of the process under test: a mask of the bound and of the
-@@ -67,6 +75,7 @@ struct worker {
- static struct worker workers[MAX_THREADS];
- static unsigned int epoch;
- static cpu_set_t allowed;
-+static cpu_set_t all_cpus;
- static int nr_allowed;
- static int nr_possible;
- 
-@@ -107,7 +116,8 @@ static void *worker_fn(void *arg)
- 	if (rseq_register_current_thread())
- 		abort();
- 	while (!RSEQ_READ_ONCE(w->stop)) {
--		unsigned int e = RSEQ_READ_ONCE(epoch);
-+		/* Read allowed after the epoch that publishes it. */
-+		unsigned int e = rseq_smp_load_acquire(&epoch);
- 
- 		if (e == seen) {
- 			usleep(200);
-@@ -130,7 +140,8 @@ static unsigned int measure(int nr_workers, int *cpu)
- 	struct worker self;
- 	int i;
- 
--	RSEQ_WRITE_ONCE(epoch, e);
-+	/* Publish allowed to the workers with the new epoch. */
-+	rseq_smp_store_release(&epoch, e);
- 	tour(&self);
- 	max_cid = self.max_cid;
- 	*cpu = self.max_cpu;
-@@ -228,6 +239,49 @@ static int run_child(const int *steps, int nr_steps)
- 	return ret;
+diff --git a/fs/exec.c b/fs/exec.c
+index d188f014871d..20dea1509726 100644
+--- a/fs/exec.c
++++ b/fs/exec.c
+@@ -892,7 +892,6 @@ static int exec_mmap(struct linux_binprm *bprm)
+ 	tsk->active_mm = mm;
+ 	tsk->mm = mm;
+ 	sched_cache_exec_mmap(tsk, mm);
+-	mm_init_cid(mm, tsk);
+ 	exec_state = task_exec_state_replace(tsk, exec_state);
+ 	/*
+ 	 * This prevents preemption while active_mm is being loaded and
+diff --git a/include/linux/mm_types.h b/include/linux/mm_types.h
+index 1ed35d258d2e..dd2ecb900c45 100644
+--- a/include/linux/mm_types.h
++++ b/include/linux/mm_types.h
+@@ -1624,14 +1624,14 @@ static inline unsigned long *mm_cidmask(struct mm_struct *mm)
+ 	return (unsigned long *)cid_bitmap;
  }
  
+-void mm_init_cid(struct mm_struct *mm, struct task_struct *p);
++void mm_init_cid(struct mm_struct *mm);
+ 
+ static inline int mm_alloc_cid_noprof(struct mm_struct *mm, struct task_struct *p)
+ {
+ 	mm->mm_cid.pcpu = alloc_percpu_noprof(struct mm_cid_pcpu);
+ 	if (!mm->mm_cid.pcpu)
+ 		return -ENOMEM;
+-	mm_init_cid(mm, p);
++	mm_init_cid(mm);
+ 	return 0;
+ }
+ # define mm_alloc_cid(...)	alloc_hooks(mm_alloc_cid_noprof(__VA_ARGS__))
+@@ -1651,7 +1651,6 @@ static inline unsigned int mm_cid_size(void)
+ /* Use 2 * NR_CPUS as worse case for static allocation. */
+ # define MM_CID_STATIC_SIZE	(2 * sizeof(cpumask_t))
+ #else /* CONFIG_SCHED_MM_CID */
+-static inline void mm_init_cid(struct mm_struct *mm, struct task_struct *p) { }
+ static inline int mm_alloc_cid(struct mm_struct *mm, struct task_struct *p) { return 0; }
+ static inline void mm_destroy_cid(struct mm_struct *mm) { }
+ static inline unsigned int mm_cid_size(void)
+diff --git a/kernel/sched/core.c b/kernel/sched/core.c
+index 3ad27670d67f..80239800c566 100644
+--- a/kernel/sched/core.c
++++ b/kernel/sched/core.c
+@@ -10889,26 +10889,45 @@ static bool mm_update_max_cids(struct mm_struct *mm)
+ 	return true;
+ }
+ 
+-static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
 +/*
-+ * The process under test of the widening case. It starts on two CPUs.
-+ * Return a mask of the OVER_* values.
++ * Add @affmsk to the allowed CPUs of @mm. Return true if the set grew.
++ * Called from mm_update_cpus_allowed() on an affinity change, and from
++ * sched_mm_cid_add_user() when a task joins the MM CID management.
 + */
-+static int run_child_widen(void)
-+{
-+	int nr_workers = 0, ret = 0, cpu, err;
-+	unsigned int cid;
++static inline bool __mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
+ {
+-	struct cpumask *mm_allowed;
+-	struct mm_mm_cid *mc;
++	struct cpumask *mm_allowed = mm_cpus_allowed(mm);
++	struct mm_mm_cid *mc = &mm->mm_cid;
+ 	unsigned int weight;
+ 
+-	if (!mm || !READ_ONCE(mm->mm_cid.users))
+-		return;
++	lockdep_assert_held(&mc->lock);
 +
-+	if (sched_getaffinity(0, sizeof(allowed), &allowed))
-+		return CHILD_ERROR;
-+	nr_allowed = CPU_COUNT(&allowed);
-+
-+	err = set_workers(&nr_workers, WIDEN_THREADS - 1);
-+	if (err)
-+		return CHILD_ERROR;
-+	measure(nr_workers, &cpu);
-+	cid = measure(nr_workers, &cpu);
-+	ksft_print_msg("%4d threads on %d CPUs: largest mm_cid %u on CPU %d\n",
-+		       WIDEN_THREADS, nr_allowed, cid, cpu);
-+
-+	/* Each thread widens its own affinity at the end of its next tour. */
-+	allowed = all_cpus;
-+	nr_allowed = CPU_COUNT(&allowed);
-+	if (sched_setaffinity(0, sizeof(allowed), &allowed))
-+		ret |= CHILD_ERROR;
-+	measure(nr_workers, &cpu);
-+	/* The kernel changes the owners of the IDs from a work item. */
-+	usleep(WIDEN_SETTLE_US);
-+	measure(nr_workers, &cpu);
-+	cid = measure(nr_workers, &cpu);
-+	if (cid >= (unsigned int)nr_possible)
-+		ret |= OVER_POSSIBLE;
-+	if (cid >= WIDEN_THREADS)
-+		ret |= OVER_STRICT;
-+	ksft_print_msg("%4d threads widened to %d CPUs: largest mm_cid %u on CPU %d%s\n",
-+		       WIDEN_THREADS, nr_allowed, cid, cpu,
-+		       ret & OVER_STRICT ? ", above the thread count target" : "");
-+	if (set_workers(&nr_workers, 0))
-+		ret |= CHILD_ERROR;
-+	return ret;
+ 	/*
+ 	 * mm::mm_cid::mm_cpus_allowed is the superset of each threads
+ 	 * allowed CPUs mask which means it can only grow.
+ 	 */
+-	mc = &mm->mm_cid;
+-	guard(raw_spinlock)(&mc->lock);
+-	mm_allowed = mm_cpus_allowed(mm);
+ 	weight = cpumask_weighted_or(mm_allowed, mm_allowed, affmsk);
+ 	if (weight == mc->nr_cpus_allowed)
+-		return;
++		return false;
+ 
+ 	WRITE_ONCE(mc->nr_cpus_allowed, weight);
++	return true;
 +}
 +
- /* Keep the first @nr CPUs of @src in @dst. */
- static int narrow_cpus(cpu_set_t *dst, const cpu_set_t *src, int nr)
- {
-@@ -326,13 +380,46 @@ static void test_ramp(const cpu_set_t *all, int cpus, const char *name)
- 			 "%s: below the possible CPUs\n", name);
- }
- 
-+static void test_widen(const cpu_set_t *all)
++static inline void mm_update_cpus_allowed(struct mm_struct *mm, const struct cpumask *affmsk)
 +{
-+	const char *name = "widened from 2 CPUs: below the possible CPUs";
-+	cpu_set_t narrow;
-+	int status = 0;
-+	pid_t child;
++	struct mm_mm_cid *mc;
 +
-+	/* With fewer CPUs the kernel keeps the CPUs as owners of the IDs. */
-+	if (CPU_COUNT(all) < WIDEN_MIN_CPUS || nr_possible < WIDEN_MIN_CPUS) {
-+		ksft_test_result_skip("%s: fewer than %d CPUs\n", name, WIDEN_MIN_CPUS);
++	if (!mm || !READ_ONCE(mm->mm_cid.users))
 +		return;
-+	}
-+	narrow_cpus(&narrow, all, 2);
-+	all_cpus = *all;
-+	if (sched_setaffinity(0, sizeof(narrow), &narrow))
-+		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
-+	child = fork();
-+	if (!child)
-+		_exit(run_child_widen());
-+	if (child < 0)
-+		ksft_exit_fail_msg("fork: %s\n", strerror(errno));
-+	if (sched_setaffinity(0, sizeof(*all), all))
-+		ksft_exit_fail_msg("sched_setaffinity: %s\n", strerror(errno));
-+	if (waitpid(child, &status, 0) != child)
-+		ksft_exit_fail_msg("waitpid: %s\n", strerror(errno));
-+	if (!WIFEXITED(status) || (WEXITSTATUS(status) & CHILD_ERROR))
-+		ksft_exit_fail_msg("the process under test failed to run\n");
-+	/* The thread count is a target. Only the bound decides the result. */
-+	if (WEXITSTATUS(status) & OVER_STRICT)
-+		ksft_print_msg("widened from 2 CPUs: above the thread count target\n");
-+	ksft_test_result(!(WEXITSTATUS(status) & OVER_POSSIBLE), "%s\n", name);
-+}
 +
- int main(void)
++	mc = &mm->mm_cid;
++	guard(raw_spinlock)(&mc->lock);
++
++	/* Apply the update and check whether deferred work if required */
++	if (!__mm_update_cpus_allowed(mm, affmsk))
++		return;
++
+ 	__mm_update_max_cids(mc);
+ 	if (!cid_on_cpu(mc->mode))
+ 		return;
+@@ -11035,6 +11054,15 @@ static void mm_cid_fixup_tasks_to_cpus(void)
+ static bool sched_mm_cid_add_user(struct task_struct *t, struct mm_struct *mm)
  {
- 	cpu_set_t all;
- 	int nr_all;
+ 	lockdep_assert_held(&mm->mm_cid.lock);
++	/*
++	 * Update allowed CPUs to take any affinity change, which happened
++	 * before sched_mm_cid_fork() acquired the locks, into account.
++	 * In per CPU mode, also recompute pcpu_thrs for the wider set, as
++	 * mm_update_cpus_allowed() does.
++	 */
++	if (__mm_update_cpus_allowed(mm, &t->cpus_mask) &&
++	    cid_on_cpu(mm->mm_cid.mode))
++		mm->mm_cid.pcpu_thrs = mm_cid_calc_pcpu_thrs(&mm->mm_cid);
  
- 	ksft_print_header();
--	ksft_set_plan(3);
-+	ksft_set_plan(4);
- 
- 	if (!rseq_available())
- 		ksft_exit_skip("rseq is unavailable\n");
-@@ -351,5 +438,6 @@ int main(void)
- 	test_ramp(&all, 2, "2 CPUs");
- 	test_ramp(&all, 4, "4 CPUs");
- 	test_ramp(&all, nr_all, "all CPUs");
-+	test_widen(&all);
- 	ksft_finished();
+ 	t->mm_cid.active = 1;
+ 	hlist_add_head(&t->mm_cid.node, &mm->mm_cid.user_list);
+@@ -11226,11 +11254,11 @@ static void mm_cid_irq_work(struct irq_work *work)
+ 	schedule_work(&mm->mm_cid.work);
  }
+ 
+-void mm_init_cid(struct mm_struct *mm, struct task_struct *p)
++void mm_init_cid(struct mm_struct *mm)
+ {
+ 	mm->mm_cid.max_cids = 0;
+ 	mm->mm_cid.mode = 0;
+-	mm->mm_cid.nr_cpus_allowed = p->nr_cpus_allowed;
++	mm->mm_cid.nr_cpus_allowed = 0;
+ 	mm->mm_cid.users = 0;
+ 	mm->mm_cid.pcpu_thrs = 0;
+ 	mm->mm_cid.update_deferred = 0;
+@@ -11239,7 +11267,7 @@ void mm_init_cid(struct mm_struct *mm, struct task_struct *p)
+ 	mm->mm_cid.irq_work = IRQ_WORK_INIT_HARD(mm_cid_irq_work);
+ 	INIT_WORK(&mm->mm_cid.work, mm_cid_work_fn);
+ 	INIT_HLIST_HEAD(&mm->mm_cid.user_list);
+-	cpumask_copy(mm_cpus_allowed(mm), &p->cpus_mask);
++	cpumask_clear(mm_cpus_allowed(mm));
+ 	bitmap_zero(mm_cidmask(mm), num_possible_cpus());
+ }
+ #else /* CONFIG_SCHED_MM_CID */
 -- 
 2.47.3
 
