@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179177;
-	b=RRieLsQA3ZgoVbPe7L9l1NqgFrUgSCYwOjn2m5ficOlH3IOgK+xH143pJjnAac1A2N80
-	 DxlRxRWiQ3cndZwWZgEZXQdC2pMWuLBvvlaHZH+76JcpmPCAl19/H0Pl2tXqDa8uapXxD
-	 A1XDw00UCySmBYfaZMQo8K1pTAme2NhbluCH53kADSgoiDEgKgiJcrkBEn+BfmW/8ZiZL
-	 jc1VspOg5dlkB1nUzP34Zop0Utlx+RHm1uLidO3K/Egoe+NOB7oYPdK0Dz/2avlYMn65C
-	 OpmEyf4J2OdR/fKiz4PQV+8lvvbMGu+uJK2sg4pFwi3vDZRoA5VWVAu/H8E++RBKFLg==
+	t=1796179178;
+	b=vx+hyx6zK3J9keo1WuUkTM3d8LWUligIPPOy1HhqpIP8U+DzVYfAejdV7w++BcRRZtHG
+	 1AcV124NPPQdGSPFjF+GRTmIc8Ti/kIrt3qG6/PJwOaSzdxxRICw522+oXqiZtPSAEXln
+	 YT+KsYJNVcSO0c+5OAbvz+fkBkBIfCvWsoPPiKZZtRrRciY7vZVQQGhUGwUEQBHrNFZhj
+	 fnA0RzBogWBFWS7I9S0o8s20tBgiQp52it3ro+99iXKplvq0MZSQuXZHjFcb6FvPmoIBx
+	 dIUKEMKJU+GAykyJ0rm0wd/AF9JFOLy5elOSMDV5GXYoYs6G5Nt7ApFP53c+MY2sJvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179177;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179178;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=vGR2T8bmQigorWaWi0H/3t/L8Ok3QHm5tkAKSaLx8/0=;
-	b=MfP8VbWjXEPgq4rqoIXVnhp5lX/HFbVlna1RkKMXx5HxNKuls/YI1RPk9Cx+kl+EfYUP
-	 K0IfdYTnhzqar2Bh5it6+65S7wNnEYzPbPlx3LPY5842ylxUu6UxUP85CSr2XxkX86e2z
-	 wv6pXDDcaNRW6ZPH7QDo/7q3GOHX568iJ2Td1QKcuHhgZ+pbTrQTH3lptIrKGutovkyvH
-	 X/GiC40KIYxxvoYnBvOO7aw/x5gN/XXzB8RmpquVOcO1GHVpGf3vH3Phu7BzMwZN7FS+7
-	 4HybhfGcbqI3ArVzs70l7t67NOuk8FUNM+nYNOej9/c4m6dbhT8/OWKt0YBSuWjdTuA==
+	bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+	b=Aq3oadfOVzcTRbShrGkbxPdZE8HRLWo5i4p6kRB1d81dIgSqNE995gbnav5MzqVxTgKU
+	 jN1u/yiJGNw9O8rEk0zpctjxX8ktEWDJnmtS4Blg6dlf7RRsscuuPDH3rkzo/8xQUZb7F
+	 fAl0MngRXe4zTOmTiYfDNzx/p/lv0TFtUSBvSw55yoVpfhFsm5DX/L+nquc2SOHQ1dDHe
+	 QR6/zgCFF8APYV1yUho8V1ieKvEgWx8rrRyXMhbAfKfOgT8IhjBtkzn4qhFfly0dDEFDa
+	 L0CfQNOVQPZT3kQvnNoWr4nl9uSH86W6DTnKPcIFsIh1bIUI+q8nVTFqVfEnMwURFYA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="bGXbJq/8";
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCjwJi67;
+	arc=none smtp.remote-ip=209.85.210.200
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE9C9606CCF1
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE9C9606CCF1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25EF4606B7D3
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25EF4606B7D3
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bGXbJq/8
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f074b87307so89586705ad.2
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:36 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=nCjwJi67
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-89fb6a45c48so9805221b3a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796179176; x=1796783976; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1796179177; x=1796783977; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=vGR2T8bmQigorWaWi0H/3t/L8Ok3QHm5tkAKSaLx8/0=;
-        b=bGXbJq/85xAGZ6xBcj/xI85G3M/MgfSYHGmhqkLlaTtThNCtB1vqJAXmJdGgzo2yy8
-         eupk88cUD2w6hpq1dlT3zv1QOFtagG2nGZuk8FXkBwLhV8ta0wkap6hl1N7vzMnrXUXa
-         aoZ0m17v96qYmFduqx+XZKWwj0L9OkHK5IF4mi/+LrjbaGwkpf+G2PWrilzQeQ40YZ/a
-         szJm7yRb+DSUX/V0chTzhI2tl+NlZnbNF9ZB7j9hZmTE8z8d3TsemFYbqC9D7l/aDYIX
-         BC8XfN+Gf/pAGcRu8OJ4Hd1EX1IVwWoshw/MZeh7NBpBYdGks5ztP2iAr9ZIC32MQKjm
-         KWZw==
+        bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+        b=nCjwJi67URp+9dF+ejR/Wcb1+pfx2DDmH5XmWwwFNUK4E+XIFJsMVsDz4cJ4NM73ke
+         eG/4ELaBAHeRfH4E6E6V4ioqCtgkJjZe3SowvcvuegTU0W4n+B1fkf8qv0iDEdI2H616
+         PRmBK6i7Dm6ZeR7JNjPhyC3qep2aWgwkEPjHFRzPrQUwf/BJ6T50yzl7hQ8xCWKC2aQY
+         he9Q7DEyLJvjgWR4eEZY91RwfDifIOuhaQFLNOG60kSukDFSE+wc0Lfn1104Pna1QjUz
+         AhGmd1cLKTpuXzTHIfeEQpxx5U+zbCuOdoSmdgySkH6eutpr8/W6Pr+4YwPt12jOq2Bq
+         x/Mw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179176; x=1796783976;
+        d=1e100.net; s=20260707; t=1796179177; x=1796783977;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=vGR2T8bmQigorWaWi0H/3t/L8Ok3QHm5tkAKSaLx8/0=;
-        b=lToVH84oiD9FOzT5mGTwVmYcfJrKDfugPDd/h5rD93S6sIn9oPZGIJC6cXDRPJhTzm
-         4jIE7/jpQnd0rBjg/jB79PaS2V3mKmdOwrZcQYk9i45XXfQTvhaeMRJSTyWVKa728Zc7
-         rs9CmPfn8Z5MQV4LZle8MoI8uN/6Gmjup56H6/aDCcMJaS797HzPsKgcEOlVeseA9pTH
-         rqkY5wHti3NAXd9Hy3ZDVdletbzfNa4k5sG0SOEQ4gMKSMbOopuiTg8uqU1Zbzs6EX3/
-         4ozRLDDo0xUEFH304CpMtqH+AGtcEVGgA5560FgC0EP+L34WOWN5XVYHIWbkZf77aLNN
-         CwjQ==
-X-Forwarded-Encrypted: i=1; AL+hErEyOuaLbdf2jeLC9WH+yd78Rjls3qqm7GCtQmZdZUZNShhM9J/fWo5t4fR7CVN/ZewOVwy2HsAng6BJizU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8z1A15YEvJO3x402slPqD37nAqb/BmwKRZtIzBD5R6VVt9BM0l
-	fyhlMfudK4HAP7+9PXGfb4BlJLrcZhn9108MkG1wCNF80Y8w/zyInTrn4oEx6l21IHxrulJnGpm
-	KTiqMFLNwlVdt5OTGGVKA5g==
-X-Received: from plpw13.prod.google.com ([2002:a17:902:9a8d:b0:2f1:6dde:ca73])
+        bh=E442JYo85y3qiFHINqVIiTjIuoKvNijr60QcWJGv6Ro=;
+        b=mVCbpFVA7TJISp8eBfPJ2xMn/MDLWgAnFlsqRRQOvbRFC10bBVxYkfcYZY+4O5Z2Sa
+         aP3JGZHDuVl9i+kIYumkel+sJVMkPO4z3FkjuZcEHQm5NhyreDpEOnKUBfH1o8DjTh1h
+         RgAyW7oKT10LFR1kcR94xBsU3inljLgICnV7vOi0wuZqc2SnBwxi6+5msqfMVNzqw08x
+         PCPlLWdyfR4ew5wnZuWNpSVZHAbLHzAhRHxzMkGXz7x8pUc/rDeyAt2qOpGsgvAGn+Mk
+         70DjBJPmy9uQ8sc8gj8IRMQYJf/QD387pFgDxBVn1ntXC50+Kp3+CQtapZUB6cHDnI/1
+         bY5Q==
+X-Forwarded-Encrypted: i=1; AL+hErHPeeUTnbZ7XjWBlJtPRt6ag/zqUfReZcmBYh55y4Xj1FIrL2ul9qc1PhIVNVFih+uqinmxNkNI4Bg5H5E=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9Fc/bvtXUqjGUNWNYF4Jh1ZYLIpTHt47N0AewYJLbGHFdWWc1E
+	2IRTt1uDnWKgk1aSxomCxy1KjwQskXSMZOOe718r5dN83hknvq1FeahQG/5/pma0tcUxAqajTn8
+	IDZyEvgE5eTzObWBBHJiYuQ==
+X-Received: from pfbld1.prod.google.com ([2002:a05:6a00:4f81:b0:88f:f68e:660b])
  (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
- 2002:a17:903:2b0f:b0:2ef:d9b8:463 with SMTP id d9443c01a7336-2f03f186250mr409981955ad.35.1796179175681;
- Tue, 01 Dec 2026 18:39:35 -0800 (PST)
-Date: Wed,  2 Dec 2026 02:39:14 +0000
+ 2002:a05:6a00:4407:b0:89e:cfbb:e8a2 with SMTP id d2e1a72fcca58-8c8793b7dd6mr36946682b3a.4.1796179177082;
+ Tue, 01 Dec 2026 18:39:37 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:15 +0000
 In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202023920.595207-8-jthoughton@google.com>
-Subject: [PATCH v2 07/12] tracing: Don't read user memory without an mm
+Message-ID: <20261202023920.595207-9-jthoughton@google.com>
+Subject: [PATCH v2 08/12] powerpc/perf: Don't read user memory without an mm
+ in BHRB decoding
 From: James Houghton <jthoughton@google.com>
 To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
 	Arnd Bergmann <arnd@arndb.de>
@@ -110,131 +111,54 @@ Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
 	James Houghton <jthoughton@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Probe events (kprobe, eprobe and fprobe events) fetching user memory,
-event filters on user space strings (filter_pred_pchar_user()) and
-synthetic events with user space string fields can fire in any context,
-including kernel threads and tasks that have already gone through
-exit_mm(). There is no user memory to access there, so these accesses
-should simply fail.
+power_pmu_bhrb_to() reads the branch instruction at a user address to
+compute the branch target of a BHRB entry. It runs from the PMU
+interrupt.
 
-They currently call the user nofault helpers regardless. Without an mm,
-those don't reliably fail: the user half of the address space belongs
-to whatever mm happens to be lazily loaded, if any, so the event may
-record another task's memory.
+The BHRB is cleared when a task is scheduled in, but not when a task
+exits, so between exit_mm() and its final schedule, an exiting task can
+still have its own user branches in the BHRB. On ISA v3.1, which only
+records user branches, they stay there for the rest of the exit; on
+older processors, the kernel's own branches push them out after a
+while. If a CPU-wide event with a branch stack samples the task in that
+window, e.g. during exit_files() or exit_task_work(), power_pmu_bhrb_to()
+reads one of those user addresses with current->mm == NULL. (The task's
+own events are already gone, as perf_event_exit_task() runs before
+exit_mm().)
 
-Check for a NULL current->mm before these accesses, and fail as if the
-access had faulted.
+This doesn't read another task's memory: the mm that is still loaded is
+the exiting task's own, so the read either faults, if exit_mmap() has
+already torn it down, or returns the right instruction, if another
+thread still uses the mm. But a later patch in this series makes the
+uaccess helpers warn when current->mm is NULL, and this path can be
+reached by anyone allowed to open CPU-wide events (CAP_PERFMON, or a
+low enough perf_event_paranoid), so it must not get there.
 
-A NULL mm here isn't a kernel bug, as these events don't choose the
-context they fire in, so this also keeps them from triggering the
-warning that a later patch in this series adds to the uaccess helpers.
+Check for a NULL current->mm first, and treat it like a failed read.
 
-Each of these has read user memory without checking for an mm since it
-was added: user memory fetches in probe events in commit e65f7ae7f4da
-("tracing/probe: Support user-space dereference") and commit
-88903c464321 ("tracing/probe: Add ustring type for user-space string"),
-user space strings in event filters in commit 77360f9bbc7e ("tracing:
-Add test for user space strings when filtering on string pointers"),
-and user space strings in synthetic events in commit 0934ae9977c2
-("tracing: Fix reading strings from synthetic events").
-
-Fixes: e65f7ae7f4da ("tracing/probe: Support user-space dereference")
-Fixes: 88903c464321 ("tracing/probe: Add ustring type for user-space string")
-Fixes: 77360f9bbc7e ("tracing: Add test for user space strings when filtering on string pointers")
-Fixes: 0934ae9977c2 ("tracing: Fix reading strings from synthetic events")
 Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- kernel/trace/trace_events_filter.c |  8 ++++++++
- kernel/trace/trace_events_synth.c  | 15 ++++++++++++---
- kernel/trace/trace_probe_kernel.h  | 16 +++++++++++++++-
- 3 files changed, 35 insertions(+), 4 deletions(-)
+ arch/powerpc/perf/core-book3s.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
-index b3ac2519a62d..2161c78e0223 100644
---- a/kernel/trace/trace_events_filter.c
-+++ b/kernel/trace/trace_events_filter.c
-@@ -832,6 +832,14 @@ static __always_inline char *test_ustring(char *str)
- 	ubuf = this_cpu_ptr(ustring_per_cpu);
- 	kstr = ubuf->buffer;
+diff --git a/arch/powerpc/perf/core-book3s.c b/arch/powerpc/perf/core-book3s.c
+index 10ded865583c..88425e40854c 100644
+--- a/arch/powerpc/perf/core-book3s.c
++++ b/arch/powerpc/perf/core-book3s.c
+@@ -471,6 +471,13 @@ static __u64 power_pmu_bhrb_to(u64 addr)
+ 		return branch_target(&instr);
+ 	}
  
 +	/*
-+	 * Events may fire in any context, including kernel threads and exiting
-+	 * tasks, which have no user memory to read. That's not a kernel bug,
-+	 * so fail before the user copy helpers warn about it.
++	 * The PMU interrupt may hit a task without an mm, e.g. a kernel
++	 * thread, which has no user memory to read.
 +	 */
-+	if (unlikely(!current->mm))
-+		return NULL;
-+
- 	/* user space address? */
- 	ustr = (char __user *)str;
- 	if (strncpy_from_user_nofault(kstr, ustr, USTRING_BUF_SIZE) < 0)
-diff --git a/kernel/trace/trace_events_synth.c b/kernel/trace/trace_events_synth.c
-index e2870212e58d..d40d0c30db54 100644
---- a/kernel/trace/trace_events_synth.c
-+++ b/kernel/trace/trace_events_synth.c
-@@ -449,9 +449,18 @@ static unsigned int trace_string(struct synth_trace_event *entry,
- 		str_field = (char *)&entry->fields[*n_u64].as_u64;
- 
- #ifdef CONFIG_ARCH_HAS_NON_OVERLAPPING_ADDRESS_SPACE
--		if ((unsigned long)str_val < TASK_SIZE)
--			ret = strncpy_from_user_nofault(str_field, (const void __user *)str_val, STR_VAR_LEN_MAX);
--		else
-+		if ((unsigned long)str_val < TASK_SIZE) {
-+			/*
-+			 * Synthetic events may fire in any context, including
-+			 * kernel threads, which have no user memory to read.
-+			 */
-+			if (unlikely(!current->mm))
-+				ret = -EFAULT;
-+			else
-+				ret = strncpy_from_user_nofault(str_field,
-+						(const void __user *)str_val,
-+						STR_VAR_LEN_MAX);
-+		} else
- #endif
- 			ret = strncpy_from_kernel_nofault(str_field, str_val, STR_VAR_LEN_MAX);
- 
-diff --git a/kernel/trace/trace_probe_kernel.h b/kernel/trace/trace_probe_kernel.h
-index 4eb4acfa09ba..b8ff2a275f92 100644
---- a/kernel/trace/trace_probe_kernel.h
-+++ b/kernel/trace/trace_probe_kernel.h
-@@ -14,6 +14,13 @@ fetch_store_strlen_user(unsigned long addr)
- {
- 	const void __user *uaddr = (__force const void __user *)addr;
- 
-+	/*
-+	 * Probes may fire in any context, including kernel threads and exiting
-+	 * tasks, which have no user memory to read. That's not a kernel bug,
-+	 * so fail (like a fault would) before the user copy helpers warn.
-+	 */
-+	if (unlikely(!current->mm))
++	if (!current->mm)
 +		return 0;
- 	return strnlen_user_nofault(uaddr, MAX_STRING_SIZE);
- }
- 
-@@ -61,7 +68,11 @@ fetch_store_string_user(unsigned long addr, void *dest, void *base)
- 
- 	__dest = get_loc_data(dest, base);
- 
--	ret = strncpy_from_user_nofault(__dest, uaddr, maxlen);
-+	/* No user memory without an mm, see fetch_store_strlen_user(). */
-+	if (unlikely(!current->mm))
-+		ret = -EFAULT;
-+	else
-+		ret = strncpy_from_user_nofault(__dest, uaddr, maxlen);
- 	set_data_loc(ret, dest, __dest, base);
- 
- 	return ret;
-@@ -103,6 +114,9 @@ probe_mem_read_user(void *dest, void *src, size_t size)
- {
- 	const void __user *uaddr =  (__force const void __user *)src;
- 
-+	/* No user memory without an mm, see fetch_store_strlen_user(). */
-+	if (unlikely(!current->mm))
-+		return -EFAULT;
- 	return copy_from_user_nofault(dest, uaddr, size);
- }
- 
++
+ 	/* Userspace: need copy instruction here then translate it */
+ 	if (copy_from_user_nofault(&instr, (unsigned int __user *)addr,
+ 			sizeof(instr)))
 -- 
 2.56.1.911.g883d8bcb20-goog
 
