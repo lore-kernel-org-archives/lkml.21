@@ -1,93 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796171014;
-	b=qp1Q/WfeNAtGS+gQCrM0s6GpuGtOOazKAg+w4vPR9HbLPApaHt5e6F1x0IHtdhpkBBn1
-	 qxPqT0Z10Sqnwam2Zav9YXNVCp6GV7HL3bXG9SBkVmSDOhKEBGS93mrh80LuNrLYFRPU1
-	 K/chUsacbIjc2Y9nukoL/mzj9CTaQrm7U9ign5uPJq6hWMY8RmTaw1wJ9fRZfBJRU93Cr
-	 GxaarOd49zcfqIvEnWVWKoYnrr52UB4Q7bMyPQ60V1qjID0zIAnAZApUSUnBNVbo5OABX
-	 oGfLAJzwEGjDXNqWM76+CGHV5ffqNZXDM2oFD74mfx3ec6LW93LVZmQgWcfGQuuYUdw==
+	t=1796171033;
+	b=JxGxaVU5EXE3UUu9ZOczV6pktFkSKFwwvLNTuaRnoYDJAR1H1PRSXMrHZC+FIeJ2IyUt
+	 yHOAm+ZZSOPucOYBIa3SqSn3eI4A9jeKbrmgJQcMAwzJ3SpHMoYC1ruRHppWj5qKiHS08
+	 LctWz1i6KNEDfuQmz9AnJjKh6LM49Lds+ktG9QiKJK/qD6UxOZhWSicxO+OfTf4E9y35b
+	 3TFs1+JZdKiA6kpTKX2neuEtsIrVvq1jvqS9XvS/eIyhB03K7mDPs9uwnsrmCZNRtHAsX
+	 +VBk8wGPVjPsrcMUj4Mcs8MVRpdLIhNSMq4WflpTj5cAYCXHzBOIh2NANjaL29f3UTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796171014;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=YaSHoE8jt/2SITm9q9EVPFQBlwFeXQPys2l2BJ6Apr0=;
-	b=ZiiMOm7Am8GDphtmC9Wx54fPqNIJV6vdqNt9YE5vkGcjVFZnJIchvKuxritFD1UGBeqv
-	 Yawz9oCTsXJsbH6IfGUotOqCYmEheHz/GxsAg4OsI1jmmOBLMQam8eEMrWoLOwiOFLEt9
-	 mQ1+XgwoAIjsdaNLos/fLiQQsKdORQZRk3CdqGLtJI9Pw5azm73xIjhQZGOvUOaHiuRRW
-	 i64QXXUTSvyqjNkn7+N0yFKgAPI3kdV3wZ8xx08pY6QSGKxfgwZUo7DoXGL6VNTadcRO3
-	 eRgb6Fd1bn8zonCk9xko62+UJngYOIr4PnsCuoyCdvDZuP8SGCVWfqTF16u+FATPg/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796171033;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
+	b=1ngMwoJBt+3S0EMRJAbs8NNJZZyS2cNe83s8RdKSPCD/LFADaPCHU7nUrfyZeL2wf02v
+	 a307w6mmvO10ZLlpKLbNbBa1e5bNPy51sJ9dQEavvT2UQ1Ql0lIXd5R3NJF/uNY/49GU9
+	 AqLRLOtMDQtXalemHGIYx7hJ7/PN1eGfRT9kjvIKCCct3+h2/zy7HDpmburIJuE2Ix5Qp
+	 HGkm5ZhWJ7lUG+RvRRZYF0HUD9K4etn8i3m+eW/qzx7Udoczs6OUN6AEXVDiA3DGTQD+t
+	 BUcbrN3pCP8Dd0UhPBkXuNp2Tr9Jrj8u8DIR/GzcTclxo3rHSMyERCmzm/xUO+5Nj9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=D8bjBYDY;
-	arc=none smtp.remote-ip=195.10.208.46
-Received: from mout-b-106.mailbox.org (mout-b-106.mailbox.org [195.10.208.46])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prSTHvz1;
+	arc=none smtp.remote-ip=209.85.219.52
+Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0DA7606A6B9;
-	Wed,  2 Dec 2026 00:23:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0DA7606A6B9
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26275606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 00:23:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26275606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=D8bjBYDY
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-106.mailbox.org (Postfix) with ESMTPS id 4jfJQ95BRhzNkH6;
-	Wed, 02 Dec 2026 01:23:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1796171009;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=YaSHoE8jt/2SITm9q9EVPFQBlwFeXQPys2l2BJ6Apr0=;
-	b=D8bjBYDYN5qmZXOIbroBrwMVZRHP+8Qkl8NAjNwySSyoh/FBjQllzVDwl2DSY4tetnZ1Kp
-	oOLw6GesjeEaC9IsKhzwfejZqJF6Fp6kmRdryb0WluJ0h8dBZvEU570iMq9TlZcAmU0vVC
-	voQr+WpVCgyo99Q4mqWxPiQVVRbxsSE2L1FTxWKy0VaWUpHoQF0ijV/wEToadzumtumNlV
-	bHOfpX4neH+IGRXftFFQMjhPx1twT3oJksQ18jyiPtVCzsPhAx8If4dc65uFN8S87FcuUe
-	GK8vhXClrslF/SnRMyNeaoUoxVmjNUmnY3/VMn9r5V6T4F4AXZCuQyIZwKKPBA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of antonio@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=antonio@mandelbit.com
-From: Antonio Quartulli <antonio@mandelbit.com>
-To: intel-wired-lan@lists.osuosl.org
-Cc: Antonio Quartulli <antonio@mandelbit.com>,
-	Tony Nguyen <anthony.l.nguyen@intel.com>,
-	Przemek Kitszel <przemyslaw.kitszel@intel.com>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Janis Edvarts Lacis <janislacis06@gmail.com>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Jesper Dangaard Brouer <hawk@kernel.org>,
-	John Fastabend <john.fastabend@gmail.com>,
-	Stanislav Fomichev <sdf@fomichev.me>,
-	Sriram Yagnaraman <sriram.yagnaraman@ericsson.com>,
-	Kurt Kanzenbach <kurt@linutronix.de>,
-	Maciej Fijalkowski <maciej.fijalkowski@intel.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Joe Damato <joe@dama.to>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Sven Auhagen <sven.auhagen@voleatech.de>,
-	netdev@vger.kernel.org,
-	linux-pm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=prSTHvz1
+Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-92123f02faeso131862616d6.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 16:23:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796171032; x=1796775832; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
+        b=prSTHvz1i5XaeJdXcXb/bITWrtN+nrhCB77CVQV3HM+Gv+IvseNTFmpDpjJw0PfCVr
+         TeyjU5sDNBW8RTHDb3MryZ6MNmzDZbjnHvrSDoWBrNOTeZ8j9HEPZ9rdhe+hn3gHIQHa
+         /KpuVN0Nx69JpIYFKqSCC1pKkh+KTtYwPBzH/aK/uYE8TMt/Xm3XH6aIbGgr9Op6xFcl
+         jckbFGu8mbgRhZoq8AOZW6d6Op3FIglsD4a5yUHIXw6DsZshy4BkoxET/GrRDEUGoSwR
+         lKmWvK8xT2JkM6ywSmFh/T7xJL9xdCpPaE/8y5ZfPCyKoBVaYpAm3SYQNvI8GjCAYAA9
+         EQ/w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796171032; x=1796775832;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Lqt86qvr4gHSPmFQSS3snc3HxAI2x7KZUX8um99OfvY=;
+        b=pnoEktAGzCqBEXhcu233cqdiIMPz2avlOTLKXk3Qnz37TsSH5Fm6OOzw0MSXYnXEp/
+         kWxo+J7AZF4Em8w7r7yqSGh3S+/y/QTahCXNzEYK7XbLedbzYzfWGPNkbxDrXArzCpqk
+         1TCaM23kJaCvyD3r4cB7UmxHgy1xnkWWRSpQYDaUonHxVu5eVrAb5HJUbR4qQpQS0e00
+         vqtwWeAWhTRkuIOp+6tIWh9mTQIZUGtWeJ8jMplkv1Dd1oiZZ98M4mfGCfbB9PPqOJMr
+         N46KwYi+F+ydhgorELN+OdviOrI4yVVbzzQNqq2VHT9HXT+0/AQ4Gcf2P8JFF3bCVH9E
+         DlYg==
+X-Forwarded-Encrypted: i=1; AL+hErFcNNWhkqle+IP4LsUy21KH/G0YXElDa/Kzt7WBQyqewGF+08CJ/47BiIYXW94VTA7nWLBwpD6rL7uBGic=@vger.kernel.org
+X-Gm-Message-State: APuU4Z81+bCOkJRUcIo9ACbe96cuaLlobV++LHBjRs7kQl9mN5xPnkV/
+	l4PJObYTi4W/+iqzLHBg12N7ryWxku3wGefEak8I6sDr5h0ZpGdabblc
+X-Gm-Gg: AZFdTZeAtgoqWRLeFbyBQiz1SgDD1MMKsBaqQ7XwqyKOrqINy/Xvq2nBG+/YBKykMFE
+	n+zmLOcQeIuVxoWiAG2a/2n5JT6UFSE4lgCrK6A95sLRhCn3p8DGCLg8A7CG9y2CGLEtFKdn5hm
+	WksWY1UmxY7cMAtlv0tBuBorfHlm9+LsKRMtulL/KvLrdHp9+mYVgOdIOijbLWdF+6xk8e24HYK
+	LX1k5lR6RkV1+BVc1kdtojCfNEVIM668B5F2a/aOe3cKA/zPaxKrs92NvaSxYMlEPpd5L/YDxsg
+	Q4Gf6MbcnOn4Gz/fNOGGXrzHEmF2+TDoby1EsxLycT+rrzaVbdBbnrm0bimXIOEBWG+644QCdlq
+	eHJ/nykBbhTf9EMIuqVj2KPJoejpIm3hXZP/XlA2dHSu+yzVcrBFvR/ZBwtABtbpq8cSupUcDIU
+	0Fv2jL8s1fATs3E184JIKcX7J6eB0M+UBOf8fZNGG9kWYNE+8roBPCKtPZfSO66pTR7eBVROHkz
+	E7qW5mWtrCrILULq5dTCYnmnrH5rxm7NBqwyHQyNot418DIYkw+AGPS15Rg3MikmcnT2woOR2Mj
+	86iNQfOFt1mk5bSCTNPBYVBXb6FhLnd5GNeIEC39xRPrNT0F3V6Hbn2vNtgm2WiYgZ++hb6ZYHh
+	EHI868FPDAgUEgwnNsLp1NCoz9qoixsqFBucCgQ==
+X-Received: by 2002:a05:6214:c6d:b0:921:c8f6:3ed0 with SMTP id 6a1803df08f44-921c8f65995mr4271856d6.34.1796171032110;
+        Tue, 01 Dec 2026 16:23:52 -0800 (PST)
+Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134bf848dsm339508896d6.44.2026.12.01.16.23.50
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 01 Dec 2026 16:23:51 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: David Sterba <dsterba@suse.com>
+Cc: Chris Mason <mason@kernel.org>,
+	Josef Bacik <josef@toxicpanda.com>,
+	Johannes Thumshirn <johannes.thumshirn@wdc.com>,
+	Christian Brauner <brauner@kernel.org>,
+	linux-btrfs@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	bpf@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH net v7 7/7] igb: only allow runtime PM if the device can wake up
-Date: Wed,  2 Dec 2026 01:23:15 +0100
-Message-ID: <20261202002317.3140591-8-antonio@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202002317.3140591-1-antonio@mandelbit.com>
-References: <20261202002317.3140591-1-antonio@mandelbit.com>
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH] btrfs: don't drop noacl on a remount without acl or noacl
+Date: Tue,  1 Dec 2026 16:22:43 -0800
+Message-Id: <20261202002243.72027-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,95 +101,53 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jfJQ95BRhzNkH6
 
-igb lets the device be runtime suspended even if it can't signal a
-wake-up from D3. Such a device doesn't notice the link coming back, so
-the port stays down until it is resumed from user space.
+btrfs_init_fs_context() sets SB_POSIXACL in every new context, and
+btrfs_reconfigure() applies the flag when it differs from the mounted
+one.  So a remount that names neither acl nor noacl switches a noacl
+mount back to ACLs, and the ACLs stored on the files are enforced
+again:
 
-Only schedule a runtime suspend if pci_dev_run_wake() is true. Devices
-that can't wake up no longer runtime suspend, even with power/control
-set to auto. Checking it when scheduling the suspend, rather than at
-probe and remove as e1000e and r8169 do, keeps the runtime PM usage
-count balanced if the result changes while the driver is bound.
+  # mount -o noacl /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,relatime,discard=async,noacl,space_cache=v2,subvolid=5,subvol=/
+  # mount -o remount,noatime /dev/vda /mnt
+  # findmnt -no OPTIONS /mnt
+  rw,noatime,discard=async,space_cache=v2,subvolid=5,subvol=/
 
-Tested with the 82576 emulated by QEMU.
+mount(8) hides this when it is given the mount point only, because it
+then passes the current options again.  Before the conversion to the
+mount API the flag changed only when one of the two options was given.
 
-Fixes: 749ab2cd1270 ("igb: add basic runtime PM support")
-Cc: stable@vger.kernel.org
-Closes: https://bugzilla.ipfire.org/show_bug.cgi?id=13562
-Reviewed-by: Janis Edvarts Lacis <janislacis06@gmail.com>
-Signed-off-by: Antonio Quartulli <antonio@mandelbit.com>
+For a remount, set the flag only if the mounted filesystem has it.
+
+Fixes: ad21f15b0f79 ("btrfs: switch to the new mount API")
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
-v7: mention the wake-up condition in two comments (Sashiko)
-v6: no changes
-v5: check pci_dev_run_wake() when scheduling the suspend rather than
-at probe and remove, which keeps the usage count balanced (Sashiko)
-v4: no changes
-v3: no changes
-v2: no code changes; mention the tested hardware
+Tested in QEMU with mount(2), mount(8) from util-linux 2.38.1 and fspick()/fsconfig(). fstests -g quick plus 71 acl and remount tests give the same results with and without the patch (BTRFS_DEBUG, btrfs-progs 6.2).
+Found and written with the help of an AI coding assistant.
 
-Note: igc has the same issue: igc_probe() also allows runtime PM
-regardless of pci_dev_run_wake().
+ fs/btrfs/super.c | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
- drivers/net/ethernet/intel/igb/igb_main.c | 18 +++++++++++++-----
- 1 file changed, 13 insertions(+), 5 deletions(-)
+diff --git a/fs/btrfs/super.c b/fs/btrfs/super.c
+index b424cc836bd4..2770ad797a21 100644
+--- a/fs/btrfs/super.c
++++ b/fs/btrfs/super.c
+@@ -2204,7 +2204,10 @@ static int btrfs_init_fs_context(struct fs_context *fc)
+ 	}
+ 
+ #ifdef CONFIG_BTRFS_FS_POSIX_ACL
+-	fc->sb_flags |= SB_POSIXACL;
++	/* A remount without acl or noacl keeps what is in use. */
++	if (fc->purpose != FS_CONTEXT_FOR_RECONFIGURE ||
++	    (fc->root->d_sb->s_flags & SB_POSIXACL))
++		fc->sb_flags |= SB_POSIXACL;
+ #endif
+ 	fc->sb_flags |= SB_I_VERSION;
+ 
 
-diff --git a/drivers/net/ethernet/intel/igb/igb_main.c b/drivers/net/ethernet/intel/igb/igb_main.c
-index d7a4b41..6c29152 100644
---- a/drivers/net/ethernet/intel/igb/igb_main.c
-+++ b/drivers/net/ethernet/intel/igb/igb_main.c
-@@ -5642,6 +5642,15 @@ static void igb_watchdog(struct timer_list *t)
- 	schedule_work(&adapter->watchdog_task);
- }
- 
-+/* A device that can't wake up wouldn't notice the link coming back while
-+ * runtime suspended
-+ */
-+static void igb_schedule_runtime_suspend(struct igb_adapter *adapter)
-+{
-+	if (pci_dev_run_wake(adapter->pdev))
-+		pm_schedule_suspend(&adapter->pdev->dev, MSEC_PER_SEC * 5);
-+}
-+
- static void igb_watchdog_task(struct work_struct *work)
- {
- 	struct igb_adapter *adapter = container_of(work,
-@@ -5794,8 +5803,7 @@ no_wait:
- 					return;
- 				}
- 			}
--			pm_schedule_suspend(netdev->dev.parent,
--					    MSEC_PER_SEC * 5);
-+			igb_schedule_runtime_suspend(adapter);
- 
- 		/* also check for alternate media here */
- 		} else if (!netif_carrier_ok(netdev) &&
-@@ -9594,7 +9602,7 @@ static int __igb_shutdown(struct pci_dev *pdev, bool *enable_wake,
- 	 * suspend, and an RTNL holder resuming it meanwhile (e.g. ethtool)
- 	 * waits for the suspend to end: waiting for RTNL here would deadlock.
- 	 * Only try to take it: -EBUSY keeps the device active, and
--	 * igb_rpm_retry_task() schedules a new suspend.
-+	 * igb_rpm_retry_task() schedules a new suspend if it can still wake up.
- 	 */
- 	if (!runtime) {
- 		rtnl_lock();
-@@ -9764,13 +9772,13 @@ static int igb_runtime_idle(struct device *dev)
- 	struct igb_adapter *adapter = netdev_priv(netdev);
- 
- 	if (!igb_has_link(adapter))
--		pm_schedule_suspend(dev, MSEC_PER_SEC * 5);
-+		igb_schedule_runtime_suspend(adapter);
- 
- 	return -EBUSY;
- }
- 
- /* Resuming and releasing the device runs igb_runtime_idle(), which schedules
-- * a new suspend if the link is still down
-+ * a new suspend if the link is still down and the device can wake up
-  */
- static void igb_rpm_retry_task(struct work_struct *work)
- {
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-2.56.1
+2.39.3 (Apple Git-146)
 
