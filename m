@@ -1,95 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796238115;
-	b=mVNmncSNPX5yQSeMN6l+5OAp2Rr4996V24jWDUQOO0C8TODSVC6uqG++szt7AdcUDFX4
-	 1gR+AUhdDYIk6FQYEkIjkNTbmbgsnADf8YB91WXjdWyPF2STocnTC4skxr5jtX0siIp04
-	 19ol7Mqwnrw+jyqzws9oXC1GAKvQH1IoR/Jtu9tkyICnSev6NVgRnrqGJUsmc1bf5PO2z
-	 yyrkdfjl5CjI/O7FhI63m5pT/FEipWLw8L7eyBaf0/nuRKeomtwiO5yeWkKn7uqQWRS2m
-	 tqP12yNObz/JpVOZMNHuJQ1Dqynk4Je/22dp5OtHpFZkPhuroAeFEB+zIBwyX2Fe6Uw==
+	t=1796238217;
+	b=alIdOjSEqcRmncPrjgN9fonME3XEGERBdWkPcprj+zdZNQLLw0eacnfSUwOlNRiCIRIY
+	 4SGjkWv+4Wji6MKY6/HdQ2SzZhmav/dyrV+CVRGqPYj7gp82AMgPCWNLQDg1NYnIzWPzq
+	 6LNvJfrS7p7+rfMa7lUOwM4G6Q55Q5PPHrtbCEvZvUVJNq7KARsFKy7WydKSIXkeK5ufU
+	 EwHMlfhiidKldVnDEywccEAvAgZ6+st3oR4Q3lvQKt+ffTu4CARyVn6jQ/X1EnHn899yd
+	 ZkNd0W+9wwxF1Y33dMsOVUDGnVdqbCH5w9sOQ5n1NR00jSy0yHYwffFoc9uEjWSFUcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796238115;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=3/CVzTXrtSgywVumqpOqvFEflvRgmNKU1IlN3kjtUL0=;
-	b=oNa04hCp0nvInHHl1VHo46X0jEIR3oN162ym/yzcVjui0Wjqwb3PkK/WFa46kPFUabHX
-	 ygVyTQesbW0cNpIpNylQkrRAuLlZqJvHI2/pfnu0DnxjMBFnTxQQHJ5g5onTiM3bJK+yp
-	 Irwk3iO0M9WguxdocYiLgBreZUd2nscPdiXilnF778aZjXhkX+m3SodmOMmivyDUq0OvT
-	 hD9NUgx8P9zi++JubtKJJBIRWo3xPCbaPACF1Y8K5mZefmsC409SHeWQyrB/OZpuwHNW6
-	 9I61jFTdSijiA8dzp2+uwcpZPQ8V1GQzYb64RciRghwlJUpp/M38Ku+OAymKV0+G4CA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796238217;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=90QP6jgtgsSdbXPcIBUgSdl7PORyhXsgq/XnSdf5QZo=;
+	b=zwcjx1Fzv28Sf38ID3+GqT/BGc4FyYA9MN120WdQDrp/3wB/PBrDFfxtV81N85R6gE6X
+	 ibB9p/OpvtKPrVSV+J++Tsch0nv/xh/KTmVmfuu9BL/A1O8b7OLukGPRpkrg+tLBbVdHk
+	 hJcd3fTHab8LEIroV/6TBmN0bV+yPhHd1cYPCcC9/skSCcpp8vhlWTeW2bwIXBUK6/E+d
+	 3ip10/+Do6rTF5jijA/NZmgoyGbtvIyAQE1U/GsSVoYJx3txrwFM/MKviHZGyiFMaRXr9
+	 S7gY3PndR5L3rWFZAfMixr4JhGkHzhs0KyZSUSCystCVY1xDA0DdU2uQNze/bo3nXCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YH7fdcEC;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGiHeAKm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED29D606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:01:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED29D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A367606A322;
+	Wed,  2 Dec 2026 19:03:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YH7fdcEC
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb606491faso69277345e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:01:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1796238113; x=1796842913; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=3/CVzTXrtSgywVumqpOqvFEflvRgmNKU1IlN3kjtUL0=;
-        b=YH7fdcECs4Q8q18o0KJ6Mc9EIbHXDaN8m1smF0qIRs25ENxVA1m28BHDUQ0psCSiBT
-         uqtcIbQkeAp6gwcjCZl5hRMgnnwo1IyXuUQGvv1VVUHAb5slvAhx/YK7To6OdcxYWBM2
-         NnuoR7AEF7ARW9kPYy2vp2AvbX+8CLpfOXH0rD1neRjGLw8yKxm/EJLuIR9jnfgFg70l
-         CItwYgFr/dR72thBFj3gEcZJE8NbXUvXYt0z5cGbzNiG01bjZwDEkKrrMjCGdrVSSSNr
-         RBt7sJ3+uz6/xytuKzAnPotKvc0xbROSwmAcGB6c2DFXvM2EYU2tAln6duoxRaVt/ZCL
-         ihGw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796238113; x=1796842913;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=3/CVzTXrtSgywVumqpOqvFEflvRgmNKU1IlN3kjtUL0=;
-        b=n5Zi1RGkZ/QK8uD2s10T/mryZmIVoI3PyMrVXlA254Ep4W33JmW3Hj8w7CyHOUG0Ol
-         6yWWELwH7h35N9XcfoPhQX9cRkL5sZjkHqOcrCivJ6lAGx0yLElD0QPe8xRg4D30oIDh
-         DZ2ZWI4C7aZovX50spQPL8bHEIzKtJcz66GatXKf2wiyAkNRiBv9Ku5WzO1ubvnwI/51
-         QTTztWl+0wqLKcQootwB4ynhftPMVGhGix3rQDZjzV7OTWcSv/lRRN+ms3sff940j6XZ
-         cnNUngusJSJvkdYw+UGxqdoPqtvBusmibr845RzgxoSeWUBUM8Em9gzjSkE0pBEhADnE
-         jrQA==
-X-Forwarded-Encrypted: i=1; AL+hErHKCPadCKArGFa64JtM9aJRGCBjnFRYhv7we0QSfGfThenGW4l0zFKUnHAhkui5jjlnj4Y733XefQMIDMM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+HjWQtm1r3lALpZ6707VkxGy06qtVoS7Ig1s5oL4lrjUD0yByi
-	MrJzrhTjYs2Fd3VA9kYgKUOFm8pt7Rd2N7eL9tZojLNvIsxVppyNe+0FFi41izh/4Cg=
-X-Gm-Gg: AZFdTZchB0Fdzd2Q3JNDUddYEeoD0C1y5r8JMLZAOU89en55DObFo7Kg/GEKhjcQWD8
-	HjJXi214B+dtLAKm/9lFHMItrcyNWp46JPAKYWUCTEIXYyeaIIvBPEqlKpHBPBKZXPa2uYtxwH+
-	n6whd+dRi2SUUJ6OcKuKlDzDcdXAvp9qdb1qzhR/ZGdylO/CzXY7HOmsmRim8kSIsUTj186HB73
-	nfrORtbnxn8hoKSKzyctpMwGFSLXwuF672Y7qCyyrygsxAoIr7jMdlVOKG0FNPBbgWJ8mxzhBKz
-	ZQBju/mVizA2eYStXs2mp71qfhUY2MZaL2wWhVQtHlTdSOPyKxwWP13KjLwdvX+wQhlu44R4XHC
-	9oTvYEsDXSQg0MCmqmzWRpPbtlZDWx08v7KJ4Ej/fG6ySgsf+HOubfTjEaV4OLH+yEGNe5pFDOn
-	CVTmrcnXt9dihvjeixa44LBbB+PrC/YSCtQClHfV9fqql1SxsVgNpGnpD5DZS/U8HXZkzBiHJNc
-	zdAfjtOG9oXOfeWbuZcJezlAKcqseurB3wDFLLDgGCgtoMPvg/cLO+69Koaw5oiITdBEBJnFam2
-	QpjLZoo0TSHuamU9raTA4p6FDkSjtfnrif3887k=
-X-Received: by 2002:a05:600c:638e:b0:4bb:6c5e:b006 with SMTP id 5b1f17b1804b1-4bb887e265fmr775913025e9.3.1796238113446;
-        Wed, 02 Dec 2026 11:01:53 -0800 (PST)
-Received: from localhost (109-81-21-11.rct.o2.cz. [109.81.21.11])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbcf2c9e64sm59801215e9.3.2026.12.02.11.01.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 11:01:53 -0800 (PST)
-Date: Wed, 2 Dec 2026 20:01:51 +0100
-From: Michal Hocko <mhocko@suse.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	LKML <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 0/10] assorted oom fixes
-Message-ID: <axBrH2pLIMsyra5e@tiehlicka>
-References: <20261202095450.296675-1-mhocko@kernel.org>
- <ffd9a13b-b171-45ee-9685-11f5acce97a1@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nGiHeAKm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1501B1F00893;
+	Wed,  2 Dec 2026 19:03:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796238216;
+	bh=90QP6jgtgsSdbXPcIBUgSdl7PORyhXsgq/XnSdf5QZo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nGiHeAKm5KSAmsGtyUxYDcnyWqxSH2q8YMrblMs/T71ZBne0XvkXmkVwydfBRU+n3
+	 Htyq347hfv5B3pYnRjyZ+oVGWfRFLovLyV1vhQs8imEtBRSFOyvJh7nJ8nbX0Z/PPk
+	 HgqKUQJrdgior45DUIEVGZ+Cut6cvQrjxVOxx34RjpX0b+YTA3jRwGaTla3l4IZJSn
+	 CQU++n52t9xsvLj0bNivmlwRS1OwgB8mFcOl5eZvVe3LVkTPvJcIQPpKezVJ3u4a91
+	 Q/mBdMHDJz7/9rzrNK/Rl2bC9LpZNsDh4LQhCN8yeNJcSYwyMx9heGDKUwILwt14CE
+	 jyoFxtdchBOeA==
+Date: Wed, 2 Dec 2026 16:03:33 -0300
+From: Arnaldo Carvalho de Melo <acme@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+	Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v1] perf build: Mention NO_* and BUILD_BPF_SKEL=0 flags
+ in build messages
+Message-ID: <axBrhSL9wWt2ShPj@phoenix2>
+References: <20261202185614.3421941-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,22 +62,354 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ffd9a13b-b171-45ee-9685-11f5acce97a1@kernel.org>
+In-Reply-To: <20261202185614.3421941-1-irogers@google.com>
 
-On Wed 02-12-26 14:06:16, David Hildenbrand wrote:
-> On 12/2/26 10:53, Michal Hocko wrote:
-> > Hi David,
-> > these are assorted oom related fixes. There is nothing super critical in
-> > there but the patch1 is using a potential UAF for oom_disabled (v1 only
-> > feature) situations so I've marked it for stable explicitly.
-> > All these are based on Chris Mason's reports so thanks for those!
+On Wed, Dec 02, 2026 at 10:56:14AM -0800, Ian Rogers wrote:
+> A few errors in Makefile.config (libelf, libtraceevent, jevents, and old
+> Python) already mention the corresponding NO_*=1 flag, but most optional
+> dependency warnings and several errors only suggest installing the
+> missing package. Mentioning the disable flag directly in each message
+> avoids having to grep the Makefiles when building without those
+> dependencies.
+
+Reviewed-by: Arnaldo Carvalho de Melo <acme@redhat.com>
+
+- Arnaldo
+ 
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> ---
+>  tools/perf/util/PERF-VERSION-GEN | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 > 
-> Thanks, likely best for all to go through Andrew's tree. Unless this is 7.6
-> stuff that you could take through the memcg tree?
-
-I am fine both ways. If we should wait for the next release cycle then
-take patch 1 at least. That one doesn't have any dependencies so it can
-go through either your or Andrew's tree.
--- 
-Michal Hocko
-SUSE Labs
+> diff --git a/tools/perf/util/PERF-VERSION-GEN b/tools/perf/util/PERF-VERSION-GEN
+> index d7dc7c28508c0..3ed30e85ba94f 100755
+> --- a/tools/perf/util/PERF-VERSION-GEN
+> +++ b/tools/perf/util/PERF-VERSION-GEN
+> @@ -45,7 +45,7 @@ else
+>  	VC=unset
+>  fi
+>  test "$VN" = "$VC" || {
+> -	echo >&2 "  PERF_VERSION = $VN"
+> +	test "$quiet" = silent_ || echo >&2 "  PERF_VERSION = $VN"
+>  	echo "#define PERF_VERSION \"$VN\"" >$GVF
+>  }
+>  
+> -- 
+> 2.53.0
+ 
+> Update Makefile.config and Makefile.perf to mention the corresponding
+> flag in optional dependency warnings and errors:
+> - NO_BABELTRACE2=1, NO_LIBTRACEEVENT=1, NO_LIBBPF=1, and NO_RUST=1 in
+>   the remaining optional $(error ...) messages.
+> - NO_LIBDW=1, NO_LIBDEBUGINFOD=1, NO_LIBBPF=1, NO_SDT=1,
+>   BUILD_BPF_SKEL=0, NO_SLANG=1, NO_PYTHON_MODULE=1, NO_LIBLLVM=1,
+>   NO_LZMA=1, NO_LIBZSTD=1, NO_LIBNUMA=1, NO_BABELTRACE2=1,
+>   NO_CAPSTONE=1, NO_JVMTI=1, NO_LIBPFM4=1, NO_RUST=1, and NO_PYLINT=1
+>   in the corresponding $(warning ...) messages.
+> 
+> Also document NO_JEVENTS=1, NO_LIBLLVM, and NO_RUST in the top-of-file
+> option comments of Makefile.perf, and fix the LIBUNWIND comment which
+> still described it as opt-out after commit 13e17c9ff491 ("perf build:
+> Make libunwind opt-in rather than opt-out").
+> 
+> Suggested-by: Peter Zijlstra <peterz@infradead.org>
+> Link: https://lore.kernel.org/all/20261202141307.GL2883950@noisy.programming.kicks-ass.net/
+> Signed-off-by: Ian Rogers <irogers@google.com>
+> ---
+>  tools/perf/Makefile.config | 66 +++++++++++++++++++-------------------
+>  tools/perf/Makefile.perf   | 10 ++++--
+>  2 files changed, 41 insertions(+), 35 deletions(-)
+> 
+> diff --git a/tools/perf/Makefile.config b/tools/perf/Makefile.config
+> index aed2e952c8f3..ba919b6681b8 100644
+> --- a/tools/perf/Makefile.config
+> +++ b/tools/perf/Makefile.config
+> @@ -200,7 +200,7 @@ FEATURE_CHECK_LDFLAGS-libdw := $(LIBDW_LDFLAGS) $(DWARFLIBS)
+>  
+>  ifneq ($(NO_BABELTRACE2),1)
+>    ifeq ($(call get-executable,$(PKG_CONFIG)),)
+> -    $(error Error: $(PKG_CONFIG) needed by babeltrace2 is missing on this system, please install it)
+> +    $(error Error: $(PKG_CONFIG) needed by babeltrace2 is missing on this system, please install it or build with NO_BABELTRACE2=1)
+>    endif
+>  endif
+>  
+> @@ -225,7 +225,7 @@ FEATURE_CHECK_LDFLAGS-libzstd := $(LIBZSTD_LDFLAGS)
+>  
+>  ifneq ($(NO_LIBTRACEEVENT),1)
+>    ifeq ($(call get-executable,$(PKG_CONFIG)),)
+> -    $(error Error: $(PKG_CONFIG) needed by libtraceevent is missing on this system, please install it)
+> +    $(error Error: $(PKG_CONFIG) needed by libtraceevent is missing on this system, please install it or build with NO_LIBTRACEEVENT=1)
+>    endif
+>  endif
+>  
+> @@ -486,7 +486,7 @@ else
+>    else
+>      ifneq ($(feature-libdw), 1)
+>        ifndef NO_LIBDW
+> -        $(warning No libdw.h found or old libdw.h found or elfutils is older than 0.160, disables dwarf support. Please install new elfutils-devel/libdw-dev)
+> +        $(warning No libdw.h found or old libdw.h found or elfutils is older than 0.160, disables dwarf support. Please install new elfutils-devel/libdw-dev or build with NO_LIBDW=1)
+>          NO_LIBDW := 1
+>        endif
+>      endif # Dwarf support
+> @@ -578,7 +578,7 @@ ifndef NO_LIBELF
+>        CFLAGS += -DHAVE_DEBUGINFOD_SUPPORT
+>        EXTLIBS += -ldebuginfod
+>      else
+> -      $(warning No elfutils/debuginfod.h found, no debuginfo server support, please install libdebuginfod-dev/elfutils-debuginfod-client-devel or equivalent)
+> +      $(warning No elfutils/debuginfod.h found, no debuginfo server support, please install libdebuginfod-dev/elfutils-debuginfod-client-devel or equivalent, or build with NO_LIBDEBUGINFOD=1)
+>      endif
+>    endif
+>  
+> @@ -599,11 +599,11 @@ ifndef NO_LIBELF
+>            $(call detected,CONFIG_LIBBPF)
+>            $(call detected,CONFIG_LIBBPF_DYNAMIC)
+>          else
+> -          $(error Error: No libbpf devel library found or older than v1.0, please install/update libbpf-devel)
+> +          $(error Error: No libbpf devel library found or older than v1.0, please install/update libbpf-devel or build with NO_LIBBPF=1)
+>          endif
+>        else
+>          ifeq ($(NO_ZLIB), 1)
+> -          $(warning Warning: Statically building libbpf not possible as zlib is missing)
+> +          $(warning Warning: Statically building libbpf not possible as zlib is missing, build with NO_LIBBPF=1 to silence)
+>            NO_LIBBPF := 1
+>          else
+>            # Libbpf will be built as a static library from tools/lib/bpf.
+> @@ -619,7 +619,7 @@ endif # NO_LIBELF
+>  
+>  ifndef NO_SDT
+>    ifneq ($(feature-sdt), 1)
+> -    $(warning No sys/sdt.h found, no SDT events are defined, please install systemtap-sdt-devel or systemtap-sdt-dev)
+> +    $(warning No sys/sdt.h found, no SDT events are defined, please install systemtap-sdt-devel or systemtap-sdt-dev, or build with NO_SDT=1)
+>      NO_SDT := 1;
+>    else
+>      CFLAGS += -DHAVE_SDT_EVENT
+> @@ -642,7 +642,7 @@ endif
+>  
+>  ifndef NO_LIBBPF
+>    ifneq ($(feature-bpf), 1)
+> -    $(warning BPF API too old. Please install recent kernel headers. BPF support in 'perf record' is disabled.)
+> +    $(warning BPF API too old. Please install recent kernel headers or build with NO_LIBBPF=1. BPF support in 'perf record' is disabled.)
+>      NO_LIBBPF := 1
+>    endif
+>  endif
+> @@ -660,16 +660,16 @@ endif
+>  
+>  ifeq ($(BUILD_BPF_SKEL),1)
+>    ifeq ($(filter -DHAVE_LIBELF_SUPPORT, $(CFLAGS)),)
+> -    $(warning Warning: Disabled BPF skeletons as libelf is required by bpftool)
+> +    $(warning Warning: Disabled BPF skeletons as libelf is required by bpftool, build with BUILD_BPF_SKEL=0 to silence)
+>      BUILD_BPF_SKEL := 0
+>    else ifeq ($(filter -DHAVE_ZLIB_SUPPORT, $(CFLAGS)),)
+> -    $(warning Warning: Disabled BPF skeletons as zlib is required by bpftool)
+> +    $(warning Warning: Disabled BPF skeletons as zlib is required by bpftool, build with BUILD_BPF_SKEL=0 to silence)
+>      BUILD_BPF_SKEL := 0
+>    else ifeq ($(filter -DHAVE_LIBBPF_SUPPORT, $(CFLAGS)),)
+> -    $(warning Warning: Disabled BPF skeletons as libbpf is required)
+> +    $(warning Warning: Disabled BPF skeletons as libbpf is required, build with BUILD_BPF_SKEL=0 to silence)
+>      BUILD_BPF_SKEL := 0
+>    else ifeq ($(filter -DHAVE_LIBOPENSSL_SUPPORT, $(CFLAGS)),)
+> -    $(warning Warning: Disabled BPF skeletons as libopenssl is required)
+> +    $(warning Warning: Disabled BPF skeletons as libopenssl is required, build with BUILD_BPF_SKEL=0 to silence)
+>      BUILD_BPF_SKEL := 0
+>    endif
+>    ifeq ($(BUILD_BPF_SKEL),1)
+> @@ -730,15 +730,15 @@ ifeq ($(BUILD_BPF_SKEL),1)
+>        CFLAGS += -DHAVE_BPF_SKEL
+>      else
+>        ifeq ($(call get-executable,$(CLANG))$(call get-executable,$(BPF_GCC)),)
+> -        $(warning Warning: Disabled BPF skeletons as clang ($(CLANG)) and bpf-gcc ($(BPF_GCC)) are missing)
+> +        $(warning Warning: Disabled BPF skeletons as clang ($(CLANG)) and bpf-gcc ($(BPF_GCC)) are missing, build with BUILD_BPF_SKEL=0 to silence)
+>        else ifneq ($(call get-executable,$(CLANG)),)
+>          ifeq ($(call version-lt3,$(CLANG_VERSION),12.0.1),1)
+> -          $(warning Warning: Disabled BPF skeletons as reliable BTF generation needs at least $(CLANG) version 12.0.1)
+> +          $(warning Warning: Disabled BPF skeletons as reliable BTF generation needs at least $(CLANG) version 12.0.1, build with BUILD_BPF_SKEL=0 to silence)
+>          else
+> -          $(warning Warning: Disabled BPF skeletons as clang is too old)
+> +          $(warning Warning: Disabled BPF skeletons as clang is too old, build with BUILD_BPF_SKEL=0 to silence)
+>          endif
+>        else
+> -        $(warning Warning: Disabled BPF skeletons as bpf-gcc ($(BPF_GCC)) needs at least version 14.0.0)
+> +        $(warning Warning: Disabled BPF skeletons as bpf-gcc ($(BPF_GCC)) needs at least version 14.0.0, build with BUILD_BPF_SKEL=0 to silence)
+>        endif
+>        BUILD_BPF_SKEL := 0
+>      endif
+> @@ -831,7 +831,7 @@ endif
+>  
+>  ifndef NO_SLANG
+>    ifneq ($(feature-libslang), 1)
+> -    $(warning slang not found, disables TUI support. Please install slang-devel, libslang-dev or libslang2-dev)
+> +    $(warning slang not found, disables TUI support. Please install slang-devel, libslang-dev or libslang2-dev, or build with NO_SLANG=1)
+>      NO_SLANG := 1
+>    endif
+>    ifndef NO_SLANG
+> @@ -888,16 +888,16 @@ ifdef NO_PYTHON_MODULE
+>  else
+>  
+>    ifndef PYTHON
+> -    $(call disable-python,No python interpreter was found: disables Python support - please install python-devel/python-dev)
+> +    $(call disable-python,No python interpreter was found: disables Python support - please install python-devel/python-dev or build with NO_PYTHON_MODULE=1)
+>    else
+>      PYTHON_WORD := $(call shell-wordify,$(PYTHON))
+>  
+>      ifndef PYTHON_CONFIG
+> -      $(call disable-python,No 'python-config' tool was found: disables Python support - please install python-devel/python-dev)
+> +      $(call disable-python,No 'python-config' tool was found: disables Python support - please install python-devel/python-dev or build with NO_PYTHON_MODULE=1)
+>      else
+>  
+>        ifneq ($(feature-python-module), 1)
+> -        $(call disable-python,No 'Python.h' was found: disables Python support - please install python-devel/python-dev)
+> +        $(call disable-python,No 'Python.h' was found: disables Python support - please install python-devel/python-dev or build with NO_PYTHON_MODULE=1)
+>        else
+>           # The binding is built even when jevents generation is turned off
+>           # with NO_JEVENTS=1, which skips the check in that block below, so
+> @@ -916,7 +916,7 @@ else
+>             endif
+>             LANG_BINDINGS += $(obj-perf)python/perf$(PYTHON_EXTENSION_SUFFIX)
+>  	 else
+> -           $(warning Missing python setuptools, the python binding won't be built, please install python3-setuptools or equivalent)
+> +           $(warning Missing python setuptools, the python binding won't be built, please install python3-setuptools or equivalent, or build with NO_PYTHON_MODULE=1)
+>           endif
+>           ifeq ($(filter -fPIC,$(CFLAGS)),)
+>             # Building a shared library requires position independent code.
+> @@ -998,7 +998,7 @@ ifndef NO_LIBLLVM
+>      EXTLIBS += -lstdc++
+>      $(call detected,CONFIG_LIBLLVM)
+>    else
+> -    $(warning No libllvm 13+ found, slower source file resolution, please install llvm-devel/llvm-dev)
+> +    $(warning No libllvm 13+ found, slower source file resolution, please install llvm-devel/llvm-dev or build with NO_LIBLLVM=1)
+>      NO_LIBLLVM := 1
+>    endif
+>  endif
+> @@ -1031,7 +1031,7 @@ ifndef NO_LZMA
+>      EXTLIBS += -llzma
+>      $(call detected,CONFIG_LZMA)
+>    else
+> -    $(warning No liblzma found, disables xz kernel module decompression, please install xz-devel/liblzma-dev)
+> +    $(warning No liblzma found, disables xz kernel module decompression, please install xz-devel/liblzma-dev or build with NO_LZMA=1)
+>      NO_LZMA := 1
+>    endif
+>  endif
+> @@ -1044,7 +1044,7 @@ ifndef NO_LIBZSTD
+>      EXTLIBS += -lzstd
+>      $(call detected,CONFIG_ZSTD)
+>    else
+> -    $(warning No libzstd found, disables trace compression, please install libzstd-dev[el] and/or set LIBZSTD_DIR)
+> +    $(warning No libzstd found, disables trace compression, please install libzstd-dev[el] and/or set LIBZSTD_DIR, or build with NO_LIBZSTD=1)
+>      NO_LIBZSTD := 1
+>    endif
+>  endif
+> @@ -1057,11 +1057,11 @@ endif
+>  
+>  ifndef NO_LIBNUMA
+>    ifeq ($(feature-libnuma), 0)
+> -    $(warning No numa.h found, disables 'perf bench numa mem' benchmark, please install numactl-devel/libnuma-devel/libnuma-dev)
+> +    $(warning No numa.h found, disables 'perf bench numa mem' benchmark, please install numactl-devel/libnuma-devel/libnuma-dev or build with NO_LIBNUMA=1)
+>      NO_LIBNUMA := 1
+>    else
+>      ifeq ($(feature-numa_num_possible_cpus), 0)
+> -      $(warning Old numa library found, disables 'perf bench numa mem' benchmark, please install numactl-devel/libnuma-devel/libnuma-dev >= 2.0.8)
+> +      $(warning Old numa library found, disables 'perf bench numa mem' benchmark, please install numactl-devel/libnuma-devel/libnuma-dev >= 2.0.8 or build with NO_LIBNUMA=1)
+>        NO_LIBNUMA := 1
+>      else
+>        CFLAGS += -DHAVE_LIBNUMA_SUPPORT
+> @@ -1104,7 +1104,7 @@ ifndef NO_BABELTRACE2
+>      EXTLIBS += $(shell $(PKG_CONFIG) --libs-only-l babeltrace2-ctf-writer)
+>      $(call detected,CONFIG_BABELTRACE2_CTF_WRITER)
+>    else
+> -    $(warning No babeltrace2 found, disables 'perf data' CTF format support, please install libbabeltrace2-dev[el])
+> +    $(warning No babeltrace2 found, disables 'perf data' CTF format support, please install libbabeltrace2-dev[el] or build with NO_BABELTRACE2=1)
+>    endif
+>  endif
+>  
+> @@ -1120,7 +1120,7 @@ ifndef NO_CAPSTONE
+>      endif
+>      $(call detected,CONFIG_LIBCAPSTONE)
+>    else
+> -    msg := $(warning No libcapstone found, disables disasm engine support for 'perf script', please install libcapstone-dev/capstone-devel);
+> +    msg := $(warning No libcapstone found, disables disasm engine support for 'perf script', please install libcapstone-dev/capstone-devel or build with NO_CAPSTONE=1);
+>    endif
+>  endif
+>  
+> @@ -1138,7 +1138,7 @@ ifndef NO_JVMTI
+>      endif
+>    endif
+>    ifndef JDIR
+> -    $(warning No alternatives command found, you need to set JDIR= to point to the root of your Java directory)
+> +    $(warning No alternatives command found, you need to set JDIR= to point to the root of your Java directory or build with NO_JVMTI=1)
+>      NO_JVMTI := 1
+>    endif
+>  endif
+> @@ -1156,7 +1156,7 @@ ifndef NO_JVMTI
+>        endif
+>      endif # NO_JVMTI_CMLR
+>    else
+> -    $(warning No openjdk development package found, please install JDK package, e.g. openjdk-8-jdk, java-latest-openjdk-devel)
+> +    $(warning No openjdk development package found, please install JDK package, e.g. openjdk-8-jdk, java-latest-openjdk-devel, or build with NO_JVMTI=1)
+>      NO_JVMTI := 1
+>    endif
+>  endif
+> @@ -1169,7 +1169,7 @@ ifndef NO_LIBPFM4
+>      ASCIIDOC_EXTRA = -aHAVE_LIBPFM=1
+>      $(call detected,CONFIG_LIBPFM4)
+>    else
+> -    $(warning libpfm4 not found, disables libpfm4 support. Please install libpfm-devel or libpfm4-dev)
+> +    $(warning libpfm4 not found, disables libpfm4 support. Please install libpfm-devel or libpfm4-dev, or build with NO_LIBPFM4=1)
+>    endif
+>  endif
+>  
+> @@ -1194,7 +1194,7 @@ endif
+>  ifndef NO_RUST
+>    $(call feature_check,rust)
+>    ifneq ($(feature-rust), 1)
+> -    $(warning Rust is not found. Test workloads with rust are disabled.)
+> +    $(warning Rust is not found. Test workloads with rust are disabled. Please install rustc or build with NO_RUST=1.)
+>      NO_RUST := 1
+>    else
+>      NO_RUST := 0
+> @@ -1215,7 +1215,7 @@ ifndef NO_RUST
+>      RUST_TARGET_FLAGS_x86_64	:= x86_64-unknown-linux-gnu
+>  
+>      ifeq ($(RUST_TARGET_FLAGS_$(ARCH)),)
+> -      $(error Unknown rust cross compilation architecture $(ARCH))
+> +      $(error Unknown rust cross compilation architecture $(ARCH), build with NO_RUST=1 to disable)
+>      endif
+>  
+>      RUST_FLAGS += --target=$(RUST_TARGET_FLAGS_$(ARCH))
+> diff --git a/tools/perf/Makefile.perf b/tools/perf/Makefile.perf
+> index 977c937f3086..46cb5b82116d 100644
+> --- a/tools/perf/Makefile.perf
+> +++ b/tools/perf/Makefile.perf
+> @@ -57,7 +57,7 @@ include ../scripts/utilities.mak
+>  #
+>  # Define NO_LIBELF if you do not want libelf dependency (e.g. cross-builds)
+>  #
+> -# Define LIBUNWIND if you do not want libunwind dependency for dwarf
+> +# Define LIBUNWIND=1 if you want libunwind dependency for dwarf
+>  # backtrace post unwind.
+>  #
+>  # Define NO_BACKTRACE if you do not want stack backtrace debug feature
+> @@ -132,6 +132,12 @@ include ../scripts/utilities.mak
+>  # Define NO_MYPY if you do not want to run mypy during build
+>  #
+>  # Define NO_PYLINT if you do not want to run pylint during build
+> +#
+> +# Define NO_JEVENTS=1 if you do not want to generate pmu-events from json files.
+> +#
+> +# Define NO_LIBLLVM if you do not want libLLVM support.
+> +#
+> +# Define NO_RUST if you do not want Rust test workloads.
+>  
+>  # As per kernel Makefile, avoid funny character set dependencies
+>  unexport LC_ALL
+> @@ -315,7 +321,7 @@ ifneq ($(force_fixdep),1)
+>    ifneq ($(PYLINT),)
+>      ifneq ($(shell $(PYLINT) --version 2>/dev/null | \
+>            awk '/^pylint / { split($$2, v, "."); print (v[1]+0 > 2 || (v[1]+0 == 2 && v[2]+0 >= 16)) }'), 1)
+> -      $(warning Warning: pylint version is older than 2.16.0, skipping pylint checks.)
+> +      $(warning Warning: pylint version is older than 2.16.0, skipping pylint checks. Build with NO_PYLINT=1 to silence.)
+>        override PYLINT :=
+>      else
+>        override PYLINT := PYTHONPATH=$(srctree)/tools/perf/python:$(srctree)/tools/perf/pmu-events \
+> -- 
+> 2.56.1.911.g883d8bcb20-goog
+> 
