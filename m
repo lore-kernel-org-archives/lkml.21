@@ -1,47 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218475;
-	b=HTvO1ARuneQxTiaA3DiQLIDWPzRu7HpgcYsG2LNO7iF6PDveomnfQnyfl3zlhPWZ24Oi
-	 8TRo3WpR0awvqeTJ7UrmWX3Aaepeo5Qb+jksNAdF0lMDqQrwC+uv134M+lTBpjxm1tKeD
-	 bYateznYYpPbIB+ZTwBOkWRmoBKQ2rZJcp+Th3XSyBYECTfx3tGHE1oKrz4WCGLe9t+Ao
-	 wyBz81GAeIbAbh/nnm9v8JC3Dsla4oQ4UuhFfNLLhFe5q5d64bUMJ1z3wgvFR1o66dGZT
-	 cImnmafQ4605xsYjUrAQJflgUGm18aUuix8CtpabPyTjow8XBnNrUvXmG6tPqVrNweg==
+	t=1796218523;
+	b=G5J6N9HhGddHVPTZHQnqk0UcR+8ZHuuMOp9LwmcLBDJ2mtomd8mEYUOlQWPHKygJNINY
+	 D/3+ygjly921Ytg8a7BBvi4MrJy8ljhqPspLUVfUG0F6oIuucrRxkhelfq3/92UGGEcr6
+	 iXgBVPgoTmcxV72AfEvTka9qqbiM9Ne33oKIG1/JPNQN/vWzs4PjsU9wQaujOFMmDkRdm
+	 0L9vAqsPSEtBpo2v/FsM73ybiFHCwOvIgGS1RkYTyZh51FFqezLJXAw6WP/MDhYvDTlQZ
+	 7zUQMNFy32kx/bE0lkIbmtKVo6pdllqE9IwhmUcgnB4ztkWcVrNz0vZhBJmE0cmxvhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218475;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=LeIx6ZQQ4Pb9u2gaQ+yrK3Ymlz6Y5gfUXQeOTOmlbjc=;
-	b=lkDi3zYO+4i55pxXJ/P5q2ZnYvmFhMPH3y/mQs1dssaH62Mke+BxCembLcs7ZQ1+/RX8
-	 Ye3xxmFRSHP8kbWZutxO6wCVWHueR6BJ6hzjXAajXeSfXRuRpZDjDpc9hJwzsKpAxltTb
-	 +rZ9HD9WmLBFX0XCpG6pNXbI1X+NjuJEO8GKbiC3VQtJV4RkwGbJnATu3DTsPHf0Vuaow
-	 MsEJYPyJXat2IGtGvRa6jEr/iWfKgPJ4LA7r/FtEm5GdpTVmjYD2ASZGj552gVn5XvxSp
-	 nWu7LPzTbai2NpYtJt7OnmbYEYQjZrTvswBrc5WbjLrMjWHyTGOFDt4kLLkc6Uy2frg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218523;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=29+Qb6wt6hfcOpMDq3IaqLSbFdXky4AXg6OPVWkzf0o=;
+	b=auIGMceUgKOakIfLZMvDm/xgbT7+wmBdxjNtAf8Wb61zCjpB+bo3UvnT987GPjvRifgI
+	 /5JHGoI3rYMHaMuBUHbHHnKUjvRB3UEGWfEUR0BSfyedPzM2ky064ZifqwvbVILFy7XUM
+	 i/gALykIBS8Q06yrngnYChoX/bi1TJr6c8CY/IRlvuYeAwA2ZHF6wgMy3wJGwbYU0WZie
+	 r9guafc1It0pDsb9/7UGgcrDAzhbtTXZupZ+mEaSectQWbvRi6oqVcKPQwvGD9/KGeT0Q
+	 SeEUf5JO/Q+kDuAfhDGhn9gxfvTXgro0QUNE3iTaF4VzHZ2jAmi8qU5U4rxrrYd8PWQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuaUdsh7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwPPTfmE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80F25606A31A;
-	Wed,  2 Dec 2026 13:34:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E7C7606A327
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:35:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VuaUdsh7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3EA711F00896;
-	Wed,  2 Dec 2026 13:34:30 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwPPTfmE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9EACB1F0089F;
+	Wed,  2 Dec 2026 13:35:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218475;
-	bh=LeIx6ZQQ4Pb9u2gaQ+yrK3Ymlz6Y5gfUXQeOTOmlbjc=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=VuaUdsh7ZSw4S6jLowYA5Ru1QSnsgERzV7XAVGv6dlhhLz/QMNgl7yXVEFw8QGsCH
-	 UtW5ZfUx1N0fY+9JaIGG4WodzlO3wSpMawxuyXF4tfpcMYC6zTbXR5b36g5I7e7Tq6
-	 R8+MxHg12ckQq97TNvZ0Q2R304lJQUNPf+dDwaC+a/Kcsu3NyB0eDkBOXz6ZI7pZ1u
-	 4oNNkHCiIIhtQd1A/JJeME6nAl+hFpk7eZB+6zB4SkQT74L1BGyFTi0HgCFNvETgd6
-	 C6u4gn9Yp0p9QgEeRh1/LfNFlkWb2jQzqvapNf7atkwoer/1oJRy6OmeOUdt5tzRPH
-	 alSI3Hm6o91OA==
-Message-ID: <6fccf0ce-e686-44e1-955d-965c53d32b4c@kernel.org>
-Date: Wed, 2 Dec 2026 14:34:26 +0100
+	s=k20260515; t=1796218522;
+	bh=29+Qb6wt6hfcOpMDq3IaqLSbFdXky4AXg6OPVWkzf0o=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=UwPPTfmEvySKprvj9+dyyy0T1P2Sx6WcxhQRm/yZRZFTU0LkR5S9rp77i/fuID50Y
+	 Rj7MVhAhw9s8cz3sXSy+LMdV6SP3PiTocHWfVjafCHgMGze9NZMFHBNmeFN6DNEkOR
+	 GyP3UMBW82bcjQkaZ47GapeB5sxNOpn8CKXB3P+a0IMl9z0Btp55FCYB49EZ7mY8AY
+	 hZltd8Hr/70YKGOuYX4xz1mAO8LxeaQzfflZ7oX8cjLQZnABE3R/O/9iuFEI+GRwc7
+	 CdrNntRtfgL9c8I7IXoOQMOEc0et2aIhj3K1jB8gGtRnZ+CmMkSMNI6VFa3o0E8XsC
+	 r/OXLw7UEGx3A==
+From: Christian Brauner <brauner@kernel.org>
+To: Andrew Morton <akpm@linux-foundation.org>, 
+ Oleg Nesterov <oleg@redhat.com>
+Cc: Avi Weiss <thnkslprpt@gmail.com>, 
+ "Eric W . Biederman" <ebiederm@xmission.com>, linux-kernel@vger.kernel.org
+In-Reply-To: <aww3-2LIfZqiIWMK@redhat.com>
+References: <aww3-2LIfZqiIWMK@redhat.com>
+Subject: Re: [PATCH 1/2] signal: fix/simplify .si_signo checks in
+ dequeue_synchronous_signal()
+Message-Id: <20261202-klammheimlich-bekehren-infoabend-4a3ae1f0f5b4@brauner>
+Date: Wed, 02 Dec 2026 14:35:19 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,99 +60,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/huge_memory: check VMA end bounds in insert_pmd() and
- insert_pud()
-To: Elkin Cruz <elkin@google.com>
-Cc: Zi Yan <ziy@nvidia.com>, Andrew Morton <akpm@linux-foundation.org>,
- Baolin Wang <baolin.wang@linux.alibaba.com>,
- "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
- Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
- Barry Song <baohua@kernel.org>, Lance Yang <lance.yang@linux.dev>,
- Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org, llvm@lists.linux.dev,
- irogers@google.com, stable@vger.kernel.org
-References: <20261125221911.1425213-1-elkin@google.com>
- <6afabd96-1888-43d2-9ccb-73ca6702a004@kernel.org>
- <CAC_6YktVNFdtDLsNHgPEy-8_2YfZ42mUsuXJ6OKkm=T7zFnxHg@mail.gmail.com>
- <53788190-634b-4766-99ea-92f1b54c0964@kernel.org>
- <CAC_6Yku6CwKcKVzCskXKVtbzLf1nA8-f+OFZEobyBAriugfa9g@mail.gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <CAC_6Yku6CwKcKVzCskXKVtbzLf1nA8-f+OFZEobyBAriugfa9g@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-79e7b
 
-On 12/2/26 02:52, Elkin Cruz wrote:
-> On Thu, Nov 26, 2026 at 3:23 AM David Hildenbrand (Arm)
-> <david@kernel.org> wrote:
->> For the code here, couldn't we do something like
->>
->>         if (addr < vma->vm_start ||
->>             addr + HPAGE_PMD_SIZE >= vma->vm_end )
->>
->> ... not sure if we'd have to care about overflows.
+On Sun, 29 Nov 2026 15:34:35 +0100, Oleg Nesterov wrote:
+> - Use SI_FROMKERNEL() instead of the open-coded check.
 > 
-> Sorry for the belated reply.
+> - Pre-calculate the unblocked synchronous signal "mask" to avoid
+>   checking .si_signo twice.
 > 
-> I have checked with help of an AI agent and they argue that
-> vma->vm_end is exclusive
-> (addr + HPAGE_PMD_SIZE == vma->vm_end). Thus ">= would reject the
-> last PMD/PUD of every aligned VMA with VM_FAULT_SIGBUS", so it has
-> to be >.
+> - Use siginmask() instead of sigmask() to avoid shift UB if
+>   .si_signo >= SIGRTMIN (on 32-bit, or on MIPS where _NSIG is 128).
 > 
-> I can send a new v2 if you want with:
-> 
->         if (addr < vma->vm_start ||
->             addr + HPAGE_PMD_SIZE > vma->vm_end )
+> [...]
 
-Yeah that's what I meant.
+Applied to the master branch of the vfs/vfs.git tree.
+Patches in the master branch should appear in linux-next soon.
 
--- 
-Cheers,
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
 
-David
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: master
+
+[1/2] signal: fix/simplify .si_signo checks in dequeue_synchronous_signal()
+      https://git.kernel.org/vfs/vfs/c/3d9b28bf402b
+[2/2] signal: explain the still_pending check in dequeue_synchronous_signal()
+      https://git.kernel.org/vfs/vfs/c/b6801d3e012c
+
