@@ -1,73 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796229021;
-	b=Sbgb6uRQIzE/Usw7yhwT/q+X0sUx6rnMsqbjXWU4h/CKWAlI6W4fRdxqbGYP6pdZV+em
-	 gvPz5K1nC/0MqVz/NWKUTdOtG8+uxn2d2kWsHqRkqXx7NHLpSRPx2bCpL8bGnqrHsdJNl
-	 WQCKtxeY/EOIDWIi/O6vVK4Ue2Cdw0Jrt1rkJBoXvsgREYcERhOpWVVsEdKL2Z4FsyKaC
-	 gtgNXXxywI/CFhG8XEXqXxG4p/TTef6e6X+6u2qZMJIS3Bc6c+N9un2pC5GAA5WWfiNNb
-	 R70nno4CbVLu3qZIEaijDJMoGI57Z9/AVIe9KzyPbsfMv3jDLjPRrv2CwlXIf/cikfA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796229021;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-ZohoMailClient;
-	bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=;
-	b=brtB3L+qUs0nJ0o6CIHls2IUN8kkhtsZ+bu3kkdB/MnwJUXasM5ALU6pxKxVslxMj87+
-	 Z/PVqZAVpT7XqbI+svC/UWMBOAKjZuKSOVK1mDjBZgzlrohLjlD85YjP3PsMqT5BwA7OH
-	 wvuSmO8IhuopgBXBqcXUQDn/pwhDwVbcZoVfABoaJcTmz0+SxdAdzf6iZQ99BK89Ah2tW
-	 AwWKi/bGPVqKLgZRTf032aX/V/yaI8BYACJDSzmtKxXHluK1btmkGt+2G0p47yAItArkI
-	 nKeN60yNcGl3lP84oieocTjr4PLMoYADeq7B+EwtqR7J3Jlj/RY9YSqS9dZfJKloEXQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icenowy.me;
-	spf=pass smtp.mailfrom=icenowy.me;
-	dkim=pass header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=WCzYKZI+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.15
-Received: from sender6-op-o15.zoho.com (sender6-op-o15.zoho.com [165.173.180.15])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796229027;
+	b=JrpS1Tu4muYb7lJww9HanpEiFk2ahfUG56QcHXc68y1+NzVzEbfqbjxnGrNf9f2Kzl0P
+	 zbE48hvoXliq28MHKpx+SvLmZdX6M4ymVCoDkVj2la4inKclF1ovtBxGez9yyUEKFjxNL
+	 Tfc4oTr0e4GZ7GnVaeEKbnnfj/ePxTsAFnUx8JXzHozKt0FvQU6a7VszJfSG7nDoUEC91
+	 7dzwLZLvIzdac4zvpyLHG/sb9nfhl2LVuSfx9fF43EyZOPXiLejaLc0DDuyT4A65D929T
+	 tvFoukAwL2ztKCtcl0deX0Qi4ljYT7ZSoXbTWtTbyBcND2T0vkpvN3yoaY85DxAyU8w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796229027;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=tEuTr8mnw+rWwBGk05gHYN21htdLq9VY2IucQzwVM7A=;
+	b=0EYtneEgDhcYSqLR7T3jZq87L3wMcQ3f3hgo5odnNWo4BYc5qf2XD780/t/prRLseyay
+	 5hFVwLbeh03vs/tdyauTva01mHfUT1AltDQRf7tk0V/sHivX+keHsv+4NNksYl9BdJzws
+	 583nr9EwOzba//7SxvSeEDIqqT2ESpBeJRWmoSPvpqtVbDyZ9w6jz7uCLJOchxWO8PfvI
+	 uoZdGGMPQ3qrbl1pk81Cn/ouUNwaEGrwgIEbEnm6L5rMnUjMrf4OQMGypZSwZrNzfPu3h
+	 wHWGYOD2hbd0MmDjz9lInLp3b0pFwxnoYjZ6ZnPCpvY/EQDy0YlcXq7zNnxzn/EXqKw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPuEnPaf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF660606A323;
-	Wed,  2 Dec 2026 16:30:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF660606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=icenowy.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icenowy.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 376CF606A31A;
+	Wed,  2 Dec 2026 16:30:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icenowy.me header.i=@icenowy.me header.a=rsa-sha256 header.s=zmail2 header.b=WCzYKZI+
-ARC-Seal: i=1; a=rsa-sha256; t=1796228981; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=kr9YkXZ3dYd30cve8/M/X0NW9u9hGoU1DdoRLMbmk7ds+iThvhth63YxWahrAY97enUxZDnULKzm3+SrFO/j/Q4i6q3ArMeK4n2gN6d7B+az+1Q47EcmGAgYwCm8L3b7wXiLvGJ1kiNyoNlGVBBSQu6aDNgrRZdmXFkx+892Ly4=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1796228981; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=; 
-	b=dLUrWac9Zcr2P6cRKzrCe4pq6eIefRgb7/c4DXnnm2JN5fm+5yjW1uM/x1/03VkxrHNMFoFVNaiStkFLjbi2JG+weOdzjhj1k5DI7wtIieMwme7fJrCxeRcMyC0FAUdKu1iC6gCsBZZeYtHBpaXktwDcea1UhxWQdcGQslSvhlI=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=icenowy.me;
-	spf=pass  smtp.mailfrom=uwu@icenowy.me;
-	dmarc=pass header.from=<uwu@icenowy.me>
-DKIM-Signature: a=rsa-sha256; b=WCzYKZI+zBXMUjKTFThFo7fgsZzPWKP21VAb/iXUmkEstTrOozT1pZtjqLlXE90xDqMFYt0pK5soJpO2uJ7W1Z8sBGAb76dvHq1rK7rEVVZKMM6/iTsjin5CEQ+GNUg1a+jjjADoS0/xciLaK+7PuLg+YX1hPxCnI/rrXYUTR4uxKNa+qHOiPver5V77JgySCVdYXO4IwgAg0RXrgyT+B9QOBxnVmFUunLFUmCYOuQ45REBchqwMhpADQyKpDsvWHMg+XS2DlcJbdJkdhdiosMg2IYXvozszKlSpT9V3aKPihzSpskA/A2HRR20jfCNLpStJdIfr1j3UUKjOT+0r/w==; c=relaxed/relaxed; s=zmail2; d=icenowy.me; v=1; bh=X/O5Nnh8Z66HlsRZd5Nwjewi2FmcbkEPMwaCSctDSk0=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1796228979169540.6740492331701;
-	Wed, 2 Dec 2026 08:29:39 -0800 (PST)
-Message-ID: <f295a9bf9e7d2a10e439c992053ea90ba1026f45.camel@icenowy.me>
-Subject: Re: [PATCH v2 0/2] clk: sophgo: sg2042: Keep gates used by firmware
- enabled
-From: Icenowy Zheng <uwu@icenowy.me>
-To: Rob Herring <robh@kernel.org>, Jerome Brunet <jbrunet@baylibre.com>
-Cc: Han Gao <gaohan@iscas.ac.cn>, Stephen Boyd <sboyd@kernel.org>, Brian
- Masney	 <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>,
-  Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen Wang	 <chen.wang@linux.dev>, Inochi Amaoto
- <inochiama@gmail.com>, Yao Zi <me@ziyao.cc>,  Chen Wang
- <unicorn_wang@outlook.com>, Han Gao <rabenda.cn@gmail.com>,
- linux-clk@vger.kernel.org, 	devicetree@vger.kernel.org,
- sophgo@lists.linux.dev, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 00:29:33 +0800
-In-Reply-To: <20261202145034.GA768275-robh@kernel.org>
-References: <20261122-b4-sg2042-efi-rtc-v2-0-6d087e03e4e8@iscas.ac.cn>
-	 <179579169278.2788166.8963233310700352675.b4-review@b4>
-	 <20261202145034.GA768275-robh@kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.58.3 
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oPuEnPaf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 417D61F00896;
+	Wed,  2 Dec 2026 16:30:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796229026;
+	bh=tEuTr8mnw+rWwBGk05gHYN21htdLq9VY2IucQzwVM7A=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=oPuEnPafLU0l+/XB3m0wnUK+Sc2Sne7knrc3uBArHJHFfsI2fsegcn41K9xEJ9YK0
+	 4LYzK8JaiKtNH4Il2hU0fieMYGhET4pJpwQcXY6mIQtv3G2C9u2WscdLnvbXDtGvpO
+	 bXPBZT0CP73AE7tujK8hLMou8R9g1N53Nfqx2aQ+jIJ0tiSlBfgWnl/MivjlvzjeUB
+	 YrDpFY8A0KVvsnxy+QPtoV0KNqXhxvs2UaBcbSJObQLqwGraT+NDRQU8Fro+RXa8T5
+	 bfjggDw2IwRTXccxcwsyQXPELbp9KSy/cIv/yMbhMQlmiuvCOZHt3GPoH7fa+0b/ir
+	 YHFwCOPlw82bA==
+Date: Wed, 2 Dec 2026 16:30:22 +0000
+From: Lee Jones <lee@kernel.org>
+To: Cong Nguyen <congnt264@gmail.com>
+Cc: Pavel Machek <pavel@kernel.org>, ChiYuan Huang <cy_huang@richtek.com>,
+	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] leds: rt4505: Put the child node reference
+Message-ID: <179568524585.32537.8387613396737254401@kernel.org>
+References: <20261125130318.2590336-1-congnt264@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,96 +57,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ZohoMailClient: External
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125130318.2590336-1-congnt264@gmail.com>
+X-AI-Review-Draft: <20261125130318.2590336-1-congnt264@gmail.com>
 
-=E5=9C=A8 2026-12-02=E4=B8=89=E7=9A=84 08:50 -0600=EF=BC=8CRob Herring=E5=
-=86=99=E9=81=93=EF=BC=9A
-> On Fri, Nov 27, 2026 at 04:01:32PM +0100, Jerome Brunet wrote:
-> > > On Milk-V Pioneer, firmware uses I2C0 for the EFI RTC and the serial
-> > > flash for its own image and EFI variables. Both sit behind clock gate=
-s
-> > > shared with devices Linux drives, so runtime PM on the Linux side can
-> > > turn them off under the firmware, and GetTime() returns EFI_NOT_READY=
-.
-> > >=20
-> > > Let firmware list such gates in protected-clocks on the clkgen node,
-> > > and keep them enabled.
-> > >=20
-> > > qcom, the only current user of protected-clocks, does not register su=
-ch
-> > > clocks at all. That would break the I2C controllers Linux uses, as th=
-e
-> > > DesignWare driver needs the clock rate, so here they stay registered =
-and
-> > > are only kept on. I'm not sure this fits the intended use; suggestion=
-s
-> > > welcome.
-> > >=20
-> > > Tested on Milk-V Pioneer.
-> > >=20
-> > > Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
-> > > ---
-> > > Changes in v2:
-> > > - Drop the EFI MMIO patch, Ard is taking it through the EFI tree
-> > > - Use protected-clocks instead of scanning reserved nodes under /soc
-> > >   (Krzysztof)
-> >=20
-> > Hey Krzysztof,
-> >=20
-> > Using protected-clocks in the way proposed in this series would give it=
- a different
-> > behavior/meaning compared to what introduced it in Qcom:
-> >=20
-> > - Qualcomm skips registering listed clocks. A consumer requesting a lis=
-ted ID gets NULL.
-> > - SG2042 still registers listed gates and marks them CLK_IS_CRITICAL.
-> >   A consumer gets a valid clock handle, can read its rate, but releasin=
-g its enable
-> >   reference won=E2=80=99t turn off the hardware gate.
-> >=20
-> > Having different meaning for the same property is not ideal, is it ?
-> > Eventually that might be something we could fold into the framework, bu=
-t that can only
-> > happen if the meaning is consistent.
+On Wed, 25 Nov 2026, Cong Nguyen wrote:
 
-Well in fact the purpose isn't the same on QCOM and SG2042 here:
-
-- On Qualcomm platforms, all resources specified as "protected" in DT is
-really protected by the TEE. If Linux even dare to touch these resources,
-the TEE will consider this as tamper of TEE security and hang the system,
-so these resources should never be touched by Linux.
-- On SG2042, there's no security enforcement on these resources, and Linux
-has the permission to access them. However this will render some part of
-the EFI runtime service unavailable, so for the sake of EFI runtime service
-availability these resources need to be kept on by Linux.
-
-These two behaviors are not possible to be unified, although the latter
-isn't restricted to SG2042 and is common on EFI-booted embedded systems.
-
-Maybe a new name (instead of protected-*) could be chosen for the latter
-behavior. Considering it would behaves like the `assigned-clock*` family
-when in the clock framework, maybe something like `assigned-clock-on =3D <0=
+> rt4505_probe() gets the LED child node with device_get_next_child_node(),
+> which returns it with its reference count raised. The driver never calls
+> fwnode_handle_put() on it, so the reference is leaked on every probe error
+> after that point and on a successful probe once the device is removed.
+> The v4l2 flash sub-device takes its own reference on the node, and the LED
+> class device only stores the pointer.
 >
-/* doing nothing */, <1> /* keep the corresponding assigned-clocks entry on
-*/;` ?
+> Drop the reference with a device managed action registered right after the
+> node is taken, so it is released after the LED class device that was
+> registered later has been unregistered. leds-rt8515 puts the node of the
+> same kind after registering its LED and flash sub-device.
+>
+> Fixes: d9dfac5419d0 ("leds: rt4505: Add support for Richtek RT4505 flash LED controller")
+> Signed-off-by: Cong Nguyen <congnt264@gmail.com>
+> ---
+>  drivers/leds/flash/leds-rt4505.c | 10 ++++++++++
+>  1 file changed, 10 insertions(+)
+>
+> diff --git a/drivers/leds/flash/leds-rt4505.c b/drivers/leds/flash/leds-rt4505.c
+> index 6a47760645f1..d397b1237c93 100644
+> --- a/drivers/leds/flash/leds-rt4505.c
+> +++ b/drivers/leds/flash/leds-rt4505.c
+> @@ -338,6 +338,11 @@ static void rt4505_init_flash_properties(struct rt4505_priv *priv,
+>  	flash->ops = &rt4505_flash_ops;
+>  }
+>
+> +static void rt4505_child_put(void *data)
+> +{
+> +	fwnode_handle_put(data);
+> +}
 
-Thanks,
-Icenowy
+Do we need this?
 
-> >=20
-> > IMO what they are trying to do here might be more appropriate, but Qcom=
- was there first.
-> > OTOH, actually registering the clock in Qcom would not be a breaking ch=
-ange DT wise, the driver
-> > would start returning a handle where it would previously have returned =
-NULL.
-> >=20
-> > What is your view on this ?
->=20
-> > From a DT perspective, I don't think it matters too much if the OS=20
-> behavior varies in the way you describe. It would be nice if the=20
-> framework handled it rather than individual drivers though and providing=
-=20
-> read-only clocks seems more useful than hiding the clocks.
->=20
-> Rob
+Both led_classdev_register_ext() and v4l2_flash_init() take their own
+reference on 'init_data.fwnode' if they need to keep it around, so we
+only need the reference during rt4505_probe().
+
+What if we declare 'child' with:
+
+    struct fwnode_handle *child __free(fwnode_handle) = NULL;
+
+... and let cleanup.h drop it when rt4505_probe() returns?
+
+>  static int rt4505_probe(struct i2c_client *client)
+>  {
+>  	struct rt4505_priv *priv;
+> @@ -370,6 +375,11 @@ static int rt4505_probe(struct i2c_client *client)
+>  		dev_err(priv->dev, "Failed to get child node\n");
+>  		return -EINVAL;
+>  	}
+> +
+> +	ret = devm_add_action_or_reset(priv->dev, rt4505_child_put, child);
+> +	if (ret)
+> +		return ret;
+> +
+>  	init_data.fwnode = child;
+>
+>  	rt4505_init_flash_properties(priv, child);
+> -- 
+> 2.25.1
+>
+>
+
+-- 
+Lee Jones
