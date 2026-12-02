@@ -1,115 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219073;
-	b=1EZN9M2vaaaNO3UiYj2r74n4BkEPDmue1Uz6hSVNiX/tZa3CnMSstWuSbaHpvQMz5DWw
-	 pNHBAT/zFbCk544qwy03wzSKERlf2HsJqx5mNgdD2yvS05FUya9ac3dhyoPjbC1tRGv//
-	 Z4yMm5f6iGD1E0UNfvs26a+NE9GuJDrCOpmLDOuws1xr5He5PyPPTQbLA/Vfp5mEgCXhK
-	 UhwUTXMaFe7EoQHi+VW9cDaC34vc9K1qUgccuA6LpFRcJQAKZH5iive6W5TUKmxl0Cxsz
-	 JFMR2tb78+CCqVvkiaPtd1U94aKHgaOAXNctFPgvGPlCi+NsCjoqJYnHqKfnVyBn20w==
+	t=1796219132;
+	b=QA8Nb4o0c7D9VpQJloijfqZuYhiTttOs8JPWZVyL9bpzvFS/Gs2ZtXsphx0HFSvHgoz8
+	 XSjhfpvmFQSETpTp+OOfcCc5Iy94itWm04HEfK16c9TXaNawhptVVQBbkEhZL3L2lh3RL
+	 WClcLT7wJ6pSc6YPfJ5u5McLGc+W5Ms07jYcnhSFj69mSVl8PQqtLVP/ky/giaEQr2gYR
+	 DNH+mF8DY/bhlR749HcOTBQuLsuaJyHz06xfBSAO18q3lK65zOikVWcnibNsEEXvlbn1P
+	 Eqs+tmGYwk5dpjfJ2lIFMLSdf8nL7X8B+ueciPEHjptl4osK905BKBIPc136yf3MFCw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219073;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
-	b=OWw1K5JFlKO9DvHXYxsVCtIpy22GsFniBGI861FbcjNjSuqe7pO4Hx+dHI49W48uFCdL
-	 HdnWTA7CMij/ptLV7Up2dNKj2MzIrS9kkM23EzGk4xWcIhVhyZRBsaDaa+HXZYXc/vaCs
-	 xQD3GR/kvSa4LPxFV/a2bu3R8CKOtiJh/DOSlIegylsw3l1VK/uoAhb21Spn06pbMQYf+
-	 y/sBeGJLGVcAMsvL4qAoeL1eKMDDqu7P4q4vO30+KR+BY7VlRClxUTmOg8MW0+5Degg5r
-	 Fmk3nVYVTupzNRMSi1vTPnU9mG1UI/fLYUFnkXBoXb6e8Qq7kZD3Npiqz7JDtCJazUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219132;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=An4Lum8b5n+Ci/5ukitRRcPyRVSddKZYoAHlAXNkjFA=;
+	b=umWh7/wKX+VAdv1X02ytnjPJr9hYDFzpET9KAD1iVa+B+/z4PSjTk3mnUFfeFtixkQ3q
+	 Zmipshyge3dDYSk4oPrKpv9F/MJAVrbO5/tP7fsMTTM1yXf59uxMm11C0Hz8ytm5UYqux
+	 2zxNQy1bWzeWSHbwB0EwOegPS8vMICZz7RtKsLzc0ObqgeOKnkQM0NoCXrkYuEXYpryCi
+	 P8TW87NnuF/Mzej/O1NnVry0rMidOk9p4cDjzYmdACZC1Ln8kOS0G6F+asIo8Ljhg2uHo
+	 2rAwAGg9pjTIIYKIitdaa1QlEkJDi97nuGYsb5SQTxO59TJwMuf32bIhxb7fcndUqPQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DcYtEohb;
+	arc=none smtp.remote-ip=192.198.163.9
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65822606A31A;
-	Wed,  2 Dec 2026 13:44:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93E1B606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:45:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93E1B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D21D1F00897;
-	Wed,  2 Dec 2026 13:44:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219072;
-	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=AglCz28lQGYFTszeucy2Mk+ZLo+OA7GkFCMr4PsSG369JPk6gei93BdSPqhpU8+o9
-	 7+BwhsJiwtk/EP0yrcTUrSvlYRltrfnXOHr5c1zBAbT0emaGJA1SCxnyGkSNwQwe12
-	 2gWk8vfR/9VexQUCP3gwgEOvbHdP9FLxA28QDYN0hCdRcLKM84qaJuAeSW+Pvufqgo
-	 GLabQcMNbmRODadEqV2BXumsDbAvlUQyprC9hFDRed5czXxAYv7OWQw9nJiJ1ubfty
-	 ez/JOOKkrBNqmdSclqyfyeKmqqjladWN2TaWZwVJlj+v3sYs+ojXKrAxWf4tolbFHx
-	 FAHOE/2BzomJw==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
-Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
- Florian Fainelli <florian.fainelli@broadcom.com>, 
- Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
- mfd@lists.linux.dev, linux-rpi-kernel@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- linux-mediatek@lists.infradead.org, Benson Leung <bleung@chromium.org>, 
- Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
- Xu Yilun <yilun.xu@intel.com>, Tom Rix <trix@redhat.com>, 
- Michael Hennerich <michael.hennerich@analog.com>, 
- Chen-Yu Tsai <wens@kernel.org>, Marek Vasut <marek.vasut+renesas@gmail.com>, 
- James Ogletree <jogletre@opensource.cirrus.com>, 
- Fred Treven <fred.treven@cirrus.com>, Ben Bright <ben.bright@cirrus.com>, 
- Support Opensource <support.opensource@diasemi.com>, 
- Andy Shevchenko <andy@kernel.org>, 
- Charles Keepax <ckeepax@opensource.cirrus.com>, 
- Richard Fitzgerald <rf@opensource.cirrus.com>, 
- Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
- =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
- Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
- Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
- Samuel Kayode <samkay014@gmail.com>, 
- Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
- Alexandre Torgue <alexandre.torgue@foss.st.com>, 
- patches@opensource.cirrus.com, linux-renesas-soc@vger.kernel.org, 
- linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
- imx@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, 
- Linus Walleij <linusw@kernel.org>, 
- Thomas Richard <thomas.richard@bootlin.com>, linux@ew.tq-group.com, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- David Rhodes <david.rhodes@cirrus.com>, 
- Peter Griffin <peter.griffin@linaro.org>, 
- Alim Akhtar <alim.akhtar@samsung.com>, Tim Harvey <tharvey@gateworks.com>, 
- Neil Armstrong <neil.armstrong@linaro.org>, Sven Peter <sven@kernel.org>, 
- Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
- Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
- Luca Ceresoli <luca.ceresoli@bootlin.com>, 
- Saravanan Sekar <sravanhome@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, 
- =?utf-8?q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>, 
- Matti Vaittinen <mazziesaccount@gmail.com>, 
- Orson Zhai <orsonzhai@gmail.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- Chunyan Zhang <zhang.lyra@gmail.com>, 
- Fabrice Gasnier <fabrice.gasnier@foss.st.com>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>, Liviu Dudau <liviu.dudau@arm.com>, 
- Sudeep Holla <sudeep.holla@kernel.org>, 
- Lorenzo Pieralisi <lpieralisi@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
- linux-samsung-soc@vger.kernel.org, linux-amlogic@lists.infradead.org, 
- asahi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
- linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org, 
- Peter Tyser <ptyser@xes-inc.com>
-In-Reply-To: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
-References: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
-Subject: Re: [PATCH v5 00/17] mfd: Use named initializers for arrays of
- *_device_data
-Message-Id: <179621905524.59988.15018570618278620920.b4-ty@b4>
-Date: Wed, 02 Dec 2026 13:44:15 +0000
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DcYtEohb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796219132; x=1827755132;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=An4Lum8b5n+Ci/5ukitRRcPyRVSddKZYoAHlAXNkjFA=;
+  b=DcYtEohbG34D2BIg8gpY3eCu2F8Fy4fx6NqvusR2VKdmaO844fEgMrgg
+   fFUfh4LRJBKO8qio5cF4Pt85ZPJesAsqJUNGxXH0TmO3RQIYfMrY3nBAO
+   p3G31telNNO79O9AvMdVWL5NdViV49gumhxGZk1vAJ805YrxwJNORdFlp
+   rSMyi+Jys8aeIhhFINMYXRR2MKnGFHf7JlkpkYz2k7lpLxxM+vPuUlN2c
+   B2ThlpIVZv0Eteoji0Iaz3ZVd4205YZeXN4zOb0y3Em8Lu8qFnyYsjPBb
+   lcr+97HEB8Lr/dlXkzyUKSQGYBKQ1Iujg8VtSfnlsLvmuZQ4rwJ8VNobT
+   Q==;
+X-CSE-ConnectionGUID: mygPyJGaStKTTGjkmfwFjw==
+X-CSE-MsgGUID: DSwRWD2aT8awwqHvq1cp+A==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5000831"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5000831"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa103.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 05:45:31 -0800
+X-CSE-ConnectionGUID: H9UnniNIQ0+Xn/AIQE5twA==
+X-CSE-MsgGUID: uYOeFnBPSgCrhAQX1hy18Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="13826604"
+Received: from irvmail002.ir.intel.com ([10.43.11.120])
+  by fmviesa006.fm.intel.com with ESMTP; 02 Dec 2026 05:45:29 -0800
+Received: from pkitszel-desk.tendawifi.com (unknown [10.245.245.227])
+	by irvmail002.ir.intel.com (Postfix) with ESMTP id C85772FC61;
+	Wed,  2 Dec 2026 13:45:27 +0000 (GMT)
+From: Przemek Kitszel <przemyslaw.kitszel@intel.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	linux-kernel@vger.kernel.org
+Cc: Kevin Tian <kevin.tian@intel.com>,
+	Dmitry Ilvokhin <d@ilvokhin.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Przemek Kitszel <przemyslaw.kitszel@intel.com>
+Subject: [PATCH v2] cleanup: allow scoped_guard() together with goto
+Date: Wed,  2 Dec 2026 14:44:07 +0100
+Message-ID: <20261202134522.23563-1-przemyslaw.kitszel@intel.com>
+X-Mailer: git-send-email 2.51.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,58 +84,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
 
-On Mon, 23 Nov 2026 12:17:58 +0100, Uwe Kleine-König wrote:
-> there were two conflicting patch series with a similar goal:
-> 
->  - v4 of my series:
->    https://lore.kernel.org/cover.1794347059.git.u.kleine-koenig@baylibre.com
-> 
->  - Pawel's "mfd: use designated initializers for acpi_device_id"
->    https://lore.kernel.org/all/20261104-acpi-mfd-v2-0-64b9dee3baaf@thegoodpenguin.co.uk/
-> 
-> [...]
+The guidance in cleanup.h is to never mix "goto" and cleanup helpers in
+one function. That is needed for __free(), guard() and ACQUIRE(): they
+live until the end of the enclosing scope, so a label placed after them,
+like an error path, ends up inside that scope.
 
-Applied, thanks!
+scoped_guard() is different, it has an explicit scope. A label after it
+is outside of the guard, and people do not "goto" into its body.
+Error paths that unwind other resources by "goto" are common, and
+the blanket rule makes them look wrong to readers and to automated
+reviewers, which flag them repeatedly.
 
-[01/17] mfd: bcm2835-pm: Remove member of struct bcm2835_pm that is only used locally
-        https://git.kernel.org/lee/mfd/c/7654ec2d88fe
-[02/17] mfd: bcm2835-pm: Drop unused header
-        https://git.kernel.org/lee/mfd/c/4fde71ec5b9d
-[03/17] mfd: kempld: Simplify device abstraction
-        https://git.kernel.org/lee/mfd/c/f7a3792734d9
-[04/17] mfd: lp87565: Explicitly set driver data for the generic dt compatible
-        https://git.kernel.org/lee/mfd/c/4b57d265d7fc
-[05/17] mfd: mt6360: Drop irrelevant __maybe_unused
-        https://git.kernel.org/lee/mfd/c/58fd8eab11c3
-[06/17] mfd: rt4831: Drop irrelevant __maybe_unused
-        https://git.kernel.org/lee/mfd/c/df234b15e6f0
-[07/17] mfd: Drop unused assignment of i2c_device_id driver data
-        https://git.kernel.org/lee/mfd/c/cfe04a2e3580
-[08/17] mfd: Drop unused assignment of platform_device_id driver data
-        https://git.kernel.org/lee/mfd/c/5dfd85940708
-[09/17] mfd: intel-m10-bmc-pmci: Use named initializers for dfl_device_id array
-        https://git.kernel.org/lee/mfd/c/62323dda44be
-[10/17] mfd: Use named initializers for arrays of i2c_device_id
-        https://git.kernel.org/lee/mfd/c/24341678f6b1
-[11/17] mfd: twl6030: Use named initializers for of_device_id
-        https://git.kernel.org/lee/mfd/c/a4888eb36e82
-[12/17] mfd: Use PCI_DEVICE* macros to initialize pci_device_id arrays
-        https://git.kernel.org/lee/mfd/c/966e11d4a361
-[13/17] mfd: Use named initializers for platform_device_id array
-        https://git.kernel.org/lee/mfd/c/70bd8a4e7abe
-[14/17] mfd: Unify style of dmi_system_id arrays
-        https://git.kernel.org/lee/mfd/c/61973ca1c10a
-[15/17] mfd: Unify style of i2c_device_id arrays
-        https://git.kernel.org/lee/mfd/c/9cb6282f94d8
-[16/17] mfd: Unify style of of_device_id arrays
-        https://git.kernel.org/lee/mfd/c/148373786240
-[17/17] mfd: Unify style of pci_device_id arrays
-        https://git.kernel.org/lee/mfd/c/ccb0560566e7
+Allow scoped_guard() in functions that use "goto", and keep the rule
+against jumping into its body.
 
---
-Lee Jones [李琼斯]
+---
+v2:
+ - relax the rule for scoped_guard() only, guard() and ACQUIRE() stay
+   discouraged (Peter)
+
+v1: https://lore.kernel.org/all/20261125161205.65809-1-przemyslaw.kitszel@intel.com
+---
+ include/linux/cleanup.h | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+diff --git a/include/linux/cleanup.h b/include/linux/cleanup.h
+index 1fb8058b897d..8d978e518871 100644
+--- a/include/linux/cleanup.h
++++ b/include/linux/cleanup.h
+@@ -151,6 +151,11 @@
+  * mixed in the same function. I.e. for a given routine, convert all
+  * resources that need a "goto" cleanup to scope-based cleanup, or
+  * convert none of them.
++ *
++ * The exception is scoped_guard(), as its scope is explicit and ends at
++ * the closing brace of its body, so a label placed after it is never
++ * inside of it. It can be used in a function that uses "goto", as long
++ * as no "goto" jumps into the body of the scoped_guard().
+  */
+ 
+ /*
+-- 
+2.51.1
 
