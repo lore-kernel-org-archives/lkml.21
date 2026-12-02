@@ -1,107 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796243699;
-	b=YZVl5zZ2VYyKbySP6aPCconfqSPOSca67ZCrHfrtD3MkymT4BpX6yXJLm8Cj45zhPa8f
-	 F9pv6SSKT3UDU2P+L5plnBI+3Grz1BF6l72w9YJxfx+63BUgIS74pPC9YOWWbfELFBkFn
-	 etIc9mTg4gcJZQwAgL+UTbCHjAkIh17tI8LH1TafB4F9i+PtSDSk2jgQ/V2fAzhhTBsww
-	 tpnwK49j94/xLFtqwt8F0nILr/x0TVTQaI7QCC8s9Rq4o1aIHVVbOroOo1ahN39OtC9+Y
-	 uajjxf7BxajuXjOl9jZLasVCikPdO9hwWiVnQqbiAqDdyU3rvE2Q7ywk1xNi9ZgbwGQ==
+	t=1796243826;
+	b=zUe/vSB0POeFu6+zGH4iDXZj9R1+7QO9u1DOLOK+LXhhBahpEdDG7zmCNJZOohj2yZFl
+	 Mrn/GSivz0lJryQ/Ncsbkg2JfudGDIGz/SvTOqc0koArr6L7vms12olWSYCj9C5jsycDw
+	 ixqGj5PdjWM2vzxj0znM6Jwa9JKH7lsYKvMSHI92GPzqEo5HLEwZOuJ/hfLKPfgL04N9R
+	 iz5z5nvLVza65m12ippvIVuU1NpgIt8m8NPXmjxChIv8PfbFOevxh9gSql1kFMiUDq0Mz
+	 WvlybuBe4Y6yCwn1Oly+QJ+4LXwR4FOPh1+SSM9+OHGqqYoxz2qG0Tmwzyk13GqQ0IQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796243699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796243826;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=o9ALglt4b40bxzS7aeS+zsvQsrvtaEx4CjpYodY+CEQ=;
-	b=kiypKUk6822UCyeTvQhCg9e1sy2npeu00GgIgFVker9gTfn1Is9mfoKeo4SBQbsDvIMh
-	 p3rD9QdswO3vRkpiXb/wVw7CwZPx2hqBjPuDQCRn6BREltDNzOJvLCPocYZ1OrGnhgcpz
-	 LU/n1NbOkMmCi7P6yuleR57ZGSFKFx2xsBLEXZr2zka1ln0LhiWXgN3mgPN9TGc00AhZ1
-	 KcX8wVqu91QX+Rg13GiQBt0xvvpu7bpL4hrwJ/wWHjcJ8QDKIb+6z1Rcd4vHuyh6rCwwN
-	 nOr6zBXHLwLvhYxyuj2X3ZDZZKXfuT3uSR6DQU8bzt2oEHeHPXk5NNzZb/nJOTcgWog==
+	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=ff60NjfPncsafDA65rUHbSJ63hwbbvqC5F+ilV5DgAE=;
+	b=O8Ds+BNtBImjBt8t7rQ2EBh85bqyvgb7JWupwyBzsC+jQfGXQ8DbujLf+j8+mNhKky+B
+	 TFKcb3stlimeILFxUp7ZluxMd1EcN/v2u5tZN4Hor6ceiqqS/xNjhliF/VKXSrQ97ciF2
+	 dfuO4bGw8dfuG6/i56gf+7v/096jlVfTh7h0R2M1cX71sFf4h+qiHM87emoKeoMKxIkdO
+	 1lfFmkjwbmaUwIMupORvCQp+AABbbU40COx2AkfxL9zzNi38uJCm77h2AKW/YcbONjGKW
+	 BORWusjGiAlY/LwI/rN+mavQX+gcLhQlp41JRAiUyKU2meUC2Va8FjHf6fhIleFIDRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7MHDUmt;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g/2X+AHe";
+	arc=none smtp.remote-ip=209.85.161.44
+Received: from mail-oo1-f44.google.com (mail-oo1-f44.google.com [209.85.161.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65E7E606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:34:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65E7E606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93866606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 20:37:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93866606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T7MHDUmt
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bb6756bb1cso9054915e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:34:59 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g/2X+AHe
+Received: by mail-oo1-f44.google.com with SMTP id 006d021491bc7-70b875f6f13so10459924eaf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 12:37:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796243698; x=1796848498; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=o9ALglt4b40bxzS7aeS+zsvQsrvtaEx4CjpYodY+CEQ=;
-        b=T7MHDUmthl1rbhln246fV6u2fiFigbEe/aWW8F8I+wcGSJ1hwEr6pDDdWoJ8Yk9bQB
-         eqkweICRXa6BB8V+1dzj/TXxPitU+zu3n10I808oBPVjsjX1PiAl/YoK3D4wDbmrNDMT
-         DH9QxiZHJ9zpE+Gs2OgoYXNRoXj60Y4/etcke1yPjmV2G7VvzwVmBV8+LRGVD6WIFKQc
-         LIYNrDUi2iLTMFljxJf6pcIcsINkI+kBKSk9QL9kDXXx5peM7NC7jFF5HHtfdqdccb9i
-         fe38aIws/WD4WyW1bvEY3NGq3lUGYEUCCu6U/ZOrzS5AuxBCHd2ZkgKtvivES+zAmd7+
-         +iDQ==
+        d=gmail.com; s=20260707; t=1796243825; x=1796848625; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=ff60NjfPncsafDA65rUHbSJ63hwbbvqC5F+ilV5DgAE=;
+        b=g/2X+AHeE19utqwZKhTGUUQumDZkekk8Hp6jiB+0knhCbk9Ph8l3Ugen8nThQd79xI
+         D+hfoOZyMTAneHp11XxavtdJkLl8chpe+xYEQxEUZVGI0qqYm1md6gisbBxNmSGYBsnS
+         l2nzaZq6BwoA3xQCnIjBNIVBESvSTBrM6XjitGBzmAZlbHEx7jJL1/yRiskAcMfyJegI
+         fyUP9ZGUhwKM+bBvSg85vRABZn9d7ONpzLFaUe6DfK3kSJc2gijRGiO6t/w3UzWSLKta
+         rzj7sWPC3HAzXV0V3vVlp2PpTzt+sJMBaVkB5AmJpTkq+D/AReZ2+MZgNYDMhw+cTAFm
+         xzpQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796243698; x=1796848498;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=o9ALglt4b40bxzS7aeS+zsvQsrvtaEx4CjpYodY+CEQ=;
-        b=BE0JUCxNc5Z277w0tNf4w3dnBkZHOtDUEpg7bgnOBbdgjX+qbR+MZNiDn0OPjZEhM0
-         UZEFDV+hfAzBXwK0X2QFcLTlSoLvorlUkFBdYkojpQfyRhJCUVSPmOiS5mITmeOsvaIm
-         O9LcGU75eVzXsHUiHYC/EWd3iOAUjnqWMTTEGmUVVm2T146xUWkFTzqM4lKBb7CTFgL9
-         O37FzK/Nl0q1u58YOX+AlPSWZnWq34bl3J1ismlEB8ckglZoex3/4fFjqunhwvjBnCZy
-         pWKixGCgxnxp1zy2C1vKVnQ3soBwwrG5S/shB6OR8wPez+xGRRMgg35zBgKJsNZ3ZvjH
-         YBEw==
-X-Forwarded-Encrypted: i=1; AL+hErF1VgPIL4ayA0p8k4t0SScYrz8HYqMNweakxzj7+6lHj2zN2Z4gcgA3wsSkopVufyCFHoTTyLC0otgLdGY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VdbP20LRyUtldwxjIm5tXKsUXr/E1xgFQoW4dplh6k7dXKgFB
-	hVZHAWYbFuXTu2JFRAM9ng1aEKwTIuzuC24wk+4OqPn8+QAqOtc/B2Bk
-X-Gm-Gg: AZFdTZcx5CcVQp1wHdpBeIlB+q0o07I6Qa0MOjA+STSJNXdAxQ6GhY0FwjczyMF3skN
-	db9QAJRNfO/n9BxiVL+ED4zXtq6flN//ESp7bEHngAjjSz2KMO7TI28/ErA7c8WXamV1QDtmQOm
-	WIR/j0BR2XAbb/wLKY+jWbX3IHzeM/NwfntgCXV4phiTAE4KQJWoR51aoVDSQKZPfPgtgqk0VOj
-	v8XHF+g6oc1USPs7xal3dLZj2Tn5xtiw8ocCdPtfu4WeoTXiAL6re6P2npMYKlyo+AJjblftNZ8
-	FEU4MX8go26aOvkY2nwMdf42ifQ7wEWTTTsXDuyfYLhDyZczAxdetNic5fXgzUwqUSWNYRu/uRz
-	qrfn3HmFqIZVfnvh8kd6mdjcYYb+KXTkYc6EsQqLs88u3+8uuKPS5dUZIxZNE5KIYFsp+dBkGnQ
-	5iePTpzG2mQzWIXEzwUHfcKkpD+3AshHs28ybUvBUq84C6w18iPyh8h4C8ujrmjoQKyaxOwMnbh
-	7r8gxFxMlrhvHm7vM0aJXxhuvtRjaqq751t6IF+l/0z53NkRnpAPcOAt706k83c21TYqM9GOTz7
-	BL7MNvWr4Cc7lfCDYWwxX9HI5uzW5bzuVggwkmTAoy542QIdf29BJAg=
-X-Received: by 2002:a5d:59c3:0:b0:491:2367:1dca with SMTP id ffacd0b85a97d-4cef750a9femr674620f8f.3.1796243696322;
-        Wed, 02 Dec 2026 12:34:56 -0800 (PST)
-Received: from scheduler.schedules ([85.100.65.216])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4b33a596f9csm46383350f8f.12.2026.12.02.12.34.53
+        d=1e100.net; s=20260707; t=1796243825; x=1796848625;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=ff60NjfPncsafDA65rUHbSJ63hwbbvqC5F+ilV5DgAE=;
+        b=ODEtJi+SQ1t1/iDZrkdkKPONFiktfZJWNbj0UejvYQeSx5ftW3X4T9QmL0rEBLT4/z
+         o8xb4rSeQQ/+uk9c2cSJZxb/+SXUP3DQDYTDjRFWKD3f2CBn3TM1DXbh7S4IYBFsDNhN
+         R14slMzqJ7UEsHsuyt63+jev2Yz/6vB3Rm6VwFCDbz83EXqiLJK3kMYiP987Vtr/4qE5
+         G4ODXLUyLAn7fXbs0bx2huAx0jmr+o+VPNumAj3dbXxmlh9gOjeo5YzugV7NGEoO+fTs
+         efmGg0ioDWOGWp8vXagywdIkHGB6vCn/rNI0k7H664a7xpeYYAvtoFozf0EUQeqbrBQa
+         A+8Q==
+X-Forwarded-Encrypted: i=1; AL+hErHo7Kp1iCQCHUoF+xwvdwp4K8M2oSXNwFl/AgpEm4ReoOVAJo9gqpDyw2jSTcR29sDwa37BOWk5MKmG9c0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9rF0auSEQa+Cmizi3LGOINqQPPSoclGF2tmRJcbVSKnUf2Go1u
+	Zh9sLx2IVsLO4d1935DSZRODkUYVuyg0PbT4hVOAOBsQ/fYW1lwcCenf
+X-Gm-Gg: AZFdTZffkoep/tfOgTtabx4ucrFHefVtjRmsp58VpuBORYCUCfgihwDq6VcNS8RkC1t
+	eJXDBPlnuUcFoFEcb+nlD9na3UBUL/e3HofKHgpXJy/HbrFNZWyVvkbldKbHEuZwfR+/FWRudWV
+	a18WN+vLuafdUj7hLyPg+qJc5KpJFICmXJ048kamMc2uhUoeWLVmsIpgKYg9uwhY9ouwwUB3cOv
+	LLbZeNZ8A9k7qmD1hiN8VZactMfoqFAr6dIzouTO6aOZHB7YCPAnIhLtXFb4ELVbpbEpruJtlg7
+	GZYrIioyAj1DICYvPi9rQ7n+IBsr4cYqLcot1+8lz6DmpG8sMZ2FBgkUn0wXRzQVHbpAz9U+7Hl
+	0Ky4ho5QxDafCIW1IK9Oj34cesv4DdPmZmCHoOWGrKoeBsNVQHLxsmwgLD5yrnRdi+FH6iTiJLW
+	N9UdeIzkDyqov3ZxHbO7wi/GobokSd6qwbm5DGJ73gf10Hx/iJaXqaICRQX/6nxHzQIuixHzSVX
+	M0e0lj8h0/Se00IcUNzMwUEMDab8o3IbGbrRjNTY0V1BZ8tdFOnLfHhmuahfVNxwJ3i6c7jgdE5
+	XlTkUna3Y+beS8NQITHUq9U=
+X-Received: by 2002:a05:6820:1507:b0:71b:c1a8:d01a with SMTP id 006d021491bc7-71bc1a92909mr10174433eaf.31.1796243825564;
+        Wed, 02 Dec 2026 12:37:05 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:59::])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71b380bdff9sm29752516eaf.11.2026.12.02.12.37.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 12:34:55 -0800 (PST)
-Date: Wed, 2 Dec 2026 23:34:52 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: Peng Huang <penghuang@google.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Will Deacon <will@kernel.org>, Boqun Feng <boqun@kernel.org>, 
-	Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot <vincent.guittot@linaro.org>, 
-	Waiman Long <longman@redhat.com>, Dietmar Eggemann <dietmar.eggemann@arm.com>, 
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	John Stultz <jstultz@google.com>, Suren Baghdasaryan <surenb@google.com>, 
-	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
-	linux-rt-devel@lists.linux.dev
-Subject: Re: [RFC PATCH v2 0/6] rwsem: priority boost for holders blocking
- high-priority waiters
-Message-ID: <axB8mjCnXJpUhJXg@scheduler.schedules>
-References: <20261201062738.1047159-1-penghuang@google.com>
- <aw8ixo21YMqkLQe9@scheduler.schedules>
- <20261201211018.41673-1-penghuang@google.com>
- <axA_8qPG-WBr9t0l@scheduler.schedules>
- <20261202174912.648822-1-penghuang@google.com>
- <axBeZylFHcLfAt1u@scheduler.schedules>
- <20261202200435.1156855-1-penghuang@google.com>
+        Wed, 02 Dec 2026 12:37:04 -0800 (PST)
+From: Vlad Poenaru <vlad.wing@gmail.com>
+To: dsterba@suse.com,
+	linux-btrfs@vger.kernel.org
+Cc: mason@kernel.org,
+	osandov@osandov.com,
+	josef@toxicpanda.com,
+	fdmanana@suse.com,
+	boris@bur.io,
+	wqu@suse.com,
+	quwenruo.btrfs@gmx.com,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2] btrfs: fix bytes_may_use underflow after a failed tree block allocation
+Date: Wed,  2 Dec 2026 12:36:56 -0800
+Message-ID: <20261202203656.3429321-1-vlad.wing@gmail.com>
+In-Reply-To: <20261118170332.992625-1-vlad.wing@gmail.com>
+References: <20261118170332.992625-1-vlad.wing@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,50 +105,12 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261202200435.1156855-1-penghuang@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 12:04:35PM -0800, Peng Huang wrote:
-> On Wed, Dec 02, 2026 at 10:18:20PM +0300, Kayra Cizmeci wrote:
-> > TB runs on TA's donation (weight) but TA doesn't pay anything
-> > to make the donation. Normally on Proxy Exec, TA would pay the bill.
-> > While here, TB does. TB is running early because TA wanted to run early,
-> > and TA was waiting for it. If TA didn't waited TB there is no reason for
-> > TB to run early. IMO, it doesn't makes sense that TA is the only one
-> > demanding this, and TB is the one paying the bill.
-> 
-> Fair point, that's the main accounting difference from PE.
-> 
-> One way to look at it: in the kernel, rwsems protect shared metadata
-> (mmap_lock, i_rwsem, etc.) rather than RPCs, so the work inside the
-> critical section is almost always TB's own work (like a background
-> MADV_COLD or /proc read), not work done for TA.  For short holds
+Hi David,
 
-Yeah, but the urgency of the work is coming from TA. It doesn't matter
-whose work it is when we are doing the work early for TA. And we are not
-demanding to do the work early, TA does.
+Gentle ping on this one. It has Reviewed-by tags from Boris and Qu.
+Is anything else needed before it can go in?
 
-> (within a slice), TB runs its own critical section early and pays back
-> the lag when rescale_entity() restores its weight, much like rt_mutex
-> PI bills the holder.  For longer holds, TB actually gets the higher
-> share during the hold and only pays back up to its residual lag on
-> unlock (bounded within its cgroup share under FAIR_GROUP_SCHED).
-> 
-> So TB isn't really penalized unfairly; the real trade-off is the flip
-> side, that TA doesn't pay anything for bumping TB ahead of other
-> runnable tasks.  If you have any ideas on how to account this back to TA
-> (or bound it better) without hurting down_read()/up_read(), I'd love to
-> hear them!
-
-Well accounting it for TA would be similar to reimplementing Proxy Exec,
-that is why I wanted to try to do this with Proxy Exec.
-
-I'm gonna try to sleep now. (Not a big possibility tho, I drank more coffee and
-tea than I should at this point)
-
-Anyways...
-
-Cheers,
-
-Kayra
+Thanks,
+Vlad
