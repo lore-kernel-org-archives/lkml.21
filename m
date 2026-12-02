@@ -1,99 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796240211;
-	b=lzpLDsG6IssNNkBu0TF5ID7zqCgDRYIy+ZBvF2vPL8Z3h3VksZkRPpshzah5DT0CR5VV
-	 H8aivFIh7wje8OgASIS7dw0hAqdxwpODWi522f8wn19VJ6JYfq5LQ6TkoJgEjCpKBy77m
-	 KX1Gaa3fLAnqSWFkCBLNyekWdFHLgk6JKW/6JlvrFxNzee/KOPYX0FWqTjPb9hkZDtPkq
-	 0T0OY83dEF1xm99wW3D6qJM97fX0FLe/1OFTE2pt5w8954UrlZaYOHUhQp5tkPiJg/mjV
-	 um92v9oPOnCWYIuQuFeqpsg//mFR6V/YvCbSglnVcoXaVXQYqWQ4+Y6PMK/WtQCV5BA==
+	t=1796240469;
+	b=A2dHGWK6El9zdMf/4SyG1uv0G9HqY66sl8tWqygCvVfxNxdGb0pZKLpVjtcXlbYbx3oe
+	 K+Qzo6J23h0nAB8z7+Rv0DLTUvgJdvWhHMyNil4sS+giMC1cCiilAAXaVhSOyQCm2GCmS
+	 gw9DAKu0OUYt3ysrmPxx6ibhxUZYK4RJr88UO4/EE9AE+ZXVNo7bMOoItCxpZLQ41Q/uU
+	 PNxg0zEwIaUWh9P57EPdS7sl18zWGi3ZL6qWe/wrwQkqHTkukBzv8XE0LJqxnC4L9boL8
+	 wUBQlUsw1grRplkX9eG5VHK3NlN2ZvGnGLJ3jRsbkFBJKVkjakdimz2fnciVNyssF3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796240211;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=qwmOmieqOGzT4IoLKhV92eQ8oTB0H4jQlW85fEIHA+E=;
-	b=Rcyq8fqg8oQIbui+ohWExkH1rETNLt3s/t2HykIirYVgBSFa/m54bt5zy3RWRJmr9kHI
-	 Rf7v+iWcCsgQG2Go+wF9y0jDdVayU5cVqm72Ee8qnRWvoPfnlyOrds/Y4eYE8eweLvhd+
-	 e57Z7SZNjvehqT871zIVqEHC9sQgFsd2YNybyEKuV+4zOlzd/jVGi+fQoUVEeqwsn85xH
-	 IbmyORvqCLkTOeg43rZFKvm0NJ1SORSHXq0RFz1unsQlWPwv56LVL3sg9TTwhJLhWB/UJ
-	 ytLfPXzsDKytADOZWXKxd6plrhJVfv2FwdDJ6pGBpl1bXQeof+rP8LY5/K8YJfgKe1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796240469;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:Subject:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=aqHny3hNS3Twe6iThQ1AGrdXgv/cN4JJAR8ilxLKQkA=;
+	b=AVFZ6Pv6X4XhA5ZqsyblMX3QEVqu/1U+tYJ/3P+T3AF2Y7UKf68PiY3ZGhyufy/AUcDG
+	 P2B7KXbKY6NgB3SQlIxnc6xPiZCqo832f9OZGQZto0EDSlqnYu9SheUjJc0ipe/J7mgvG
+	 2RhDBVc1qTHLTS+Uobg21M4muIJBpt2hUGyunGoO7JHiT15GIG/l1+rIN7fUhQKn7/JVc
+	 sHBm+gILxPuVwaXHIgVkX9rIp62Fs2eOe8BRAIYnttU+6fHER05rfMBS1UgiXhGGV01VQ
+	 0g6CNUZzDK1Z/O5MOHURRTbniytFnsVIgOJF3wOICY7CnAaKp3vnhEAFK/lSokFKmLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlJIqQV+;
-	arc=none smtp.remote-ip=209.85.128.53
-Received: from mail-wm1-f53.google.com (mail-wm1-f53.google.com [209.85.128.53])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=lGQw6aFN;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QxKm3LBg;
+	arc=none smtp.remote-ip=202.12.124.141
+Received: from flow-b6-smtp.messagingengine.com (flow-b6-smtp.messagingengine.com [202.12.124.141])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CDF6606A32D
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:36:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CDF6606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99534606A32D
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:41:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99534606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IlJIqQV+
-Received: by mail-wm1-f53.google.com with SMTP id 5b1f17b1804b1-49d05d51553so92485695e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 11:36:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796240210; x=1796845010; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qwmOmieqOGzT4IoLKhV92eQ8oTB0H4jQlW85fEIHA+E=;
-        b=IlJIqQV+uZGQSEtShWnZOnL3Q5KEGo7GCz9ieoPoUnIEqaMulqTJSkdkc+trK9qMe3
-         oRPV57y7xENLHLu8j18lnZ+dfOGcTSnDC8LWkssirl7+YHiyuh53K2yop9jKTKXHCJ0o
-         QpcjXZlbqFYsM2Hw/LBhOyVOsFea9eIkwtepNXVRTN1A2GQhVvJwDblrIUKNUsFuMGgh
-         je/3lnSHRGZ2W0QuzWqM732eVUPzG6s/Z2TEku85hhkdqbBSzdfsFAnqVBZOvml1knE+
-         2aopvKV13iJmto6aET57N8g2Cnnp+cgqa28jWYL7Ib3OKxcqXX231IrZoAZcSa+4gXVs
-         ObSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796240210; x=1796845010;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qwmOmieqOGzT4IoLKhV92eQ8oTB0H4jQlW85fEIHA+E=;
-        b=mFetdv1ol3TzDCy05iM9rxDzlMp2wc7odlxe2yXlTc5RplbYOgF8bjV/4PXv9frUxQ
-         xDfFWT+fme5WrP7PRaANyuwsoG+TIPMeja0Zrk60oB087Au2BBzH3spQA0h7gCP2KmZB
-         MpVqTcLg03E8WBN6aX3sruBlUv7jfqjr6SRaxEC4OgfTuGZIM07nsIZ8x4vK+6VM6dvC
-         de8xwUn2/haSUmaDvbTIny5a8uXIzE6vK5b6LxSkryQ0lap9lDIiMyJki4535lTaAh9I
-         rgHORccPoGiyWPaXKevP3TaT4X+DtXYDI0ZZIWl5crmf18M1xbAIbc5uLKIipw6ShiJh
-         snYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEAfBlqjx9laxT9Ff35ixzgC6RYagGJ5eComiRtl9T6A9hWEckfvpK46ujaI8KJofBV0yzAPXxr25G31ps=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+VlGQ3pKW4mcAEiYJLSqXcL2SWycF4cobDnu7R4+gDpcPRzn5Y
-	eMQgxbMaW86RGHTnVBEb0+X39BlkJ110aWVsSyr04L7atMpCB1fG8RId
-X-Gm-Gg: AZFdTZfWKCJN96hRNMpTD5mGQjeAxzpzk3JBKgzcyPvAPhP9Kawp2jArNiYIw1s+gPF
-	6XJ4TNEwDl7HFbvUf0TlE0+gC60mBioqnT//CyH/OVz+/rY5Jll6yPxMKvgVCc4JbH8c1W1hjaI
-	Vi87Aa6NUz1SzQXVlo2HqrgXIoIYy3Ug1y4LrnMk8B2jFxdiBlQwHa9w3yWYrPz+EJWaQP2oBwU
-	iltI/YtB44jH8gHvVaSLVrylrzXAbJ1KxI4rMipcPRvfpsDb5Dq0gbGhZTyRwudnUoAavADc9tL
-	fLKGmKKACxIE7l3uW2Z7kYodvG6XeAHuxvlX5mwqrX7AKplaO8WF0ZPNoiVMQly/8JUL0lb2Jst
-	ANuLEqJDtji0FO8WPgx5omqzy/nEobeGvptg5HvfHT4DD/oaa3+vB4tqs5EXYQGxy0GAbR2RzYO
-	x7tBYz3dWrV+SsT4rYh0e53BroPggRwrebQmXHg1hddfWVRZ3Pcv/Miv2K6mW8QvCf1SZc+0kpk
-	Nfhm8O8Zt5koVUSMRl70vlHwmSrR7Pf0xFZz4nTWxTIvQXf/vPx1ahD2s4fVRCbs2eUrLkkB0/A
-	Gq1ROxIqtLtZQYooyibHdBR7EIC1zoL9VzME
-X-Received: by 2002:a05:600c:4514:b0:4bb:6823:3d3c with SMTP id 5b1f17b1804b1-4bb888169d0mr890354555e9.20.1796240209781;
-        Wed, 02 Dec 2026 11:36:49 -0800 (PST)
-Received: from localhost ([2a02:1210:8229:bc00:30f4:3c72:467d:59f3])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff53b41sm12466305e9.0.2026.12.02.11.36.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 11:36:49 -0800 (PST)
-From: =?UTF-8?q?Bj=C3=B6rn=20B=C3=A4rtschi?= <linuxsatellite@gmail.com>
-To: syzbot+144a1c0e22e53a08ef5a@syzkaller.appspotmail.com
-Cc: axboe@kernel.dk,
-	cgroups@vger.kernel.org,
-	josef@toxicpanda.com,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzkaller-bugs@googlegroups.com,
-	tj@kernel.org
-Subject: Re: [syzbot] [block?] [cgroups?] possible deadlock in blkg_conf_prep
-Date: Wed,  2 Dec 2026 20:36:31 +0100
-Message-ID: <20261202193633.1258494-1-linuxsatellite@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <6a807bfd.f7a79266.2f965f.0008.GAE@google.com>
-References: <6a807bfd.f7a79266.2f965f.0008.GAE@google.com>
+	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=lGQw6aFN;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=QxKm3LBg
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 246B113003F6
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:41:08 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Wed, 02 Dec 2026 14:41:08 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:message-id:mime-version:reply-to
+	:subject:subject:to:to; s=fm1; t=1796240467; x=1796244067; bh=aq
+	Hny3hNS3Twe6iThQ1AGrdXgv/cN4JJAR8ilxLKQkA=; b=lGQw6aFNCIL00vTqjX
+	cYJMR+tcAmrkH8ZLBE/eFoqakOgHxD1mVsGO5DDryVXmrgiQVEHSlV/GX5qixKlZ
+	DeGWhxB7M6adAviiOFjTEbM/9NbD2ERfOuYHCA2WJSNWhVk+Xwx2ni6TFG/saOUa
+	Pr4n734KtG5JkQghoiCjDbBvTPVazLtLukFpPLImRwM6iA54RaRbjMHsYp5zBnPR
+	42NFFSx7t3WpAFkfdc/mUbHl78JgXiC/1rAdzxTllexYqTvWpkdMq7rwrvOKX2+4
+	9WnrFUv8KfscPlDkmEIDgDvOHlCayVjuEQxS//o9lx86NDzxjHe00A3NfG606zTH
+	YlPw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
+	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
+	fm3; t=1796240467; x=1796244067; bh=aqHny3hNS3Twe6iThQ1AGrdXgv/c
+	N4JJAR8ilxLKQkA=; b=QxKm3LBg/OT//jQHZaJvVZctrjqF9XvbTfEXZNg451n9
+	WHi1evb1WZgpIW/wau+eRe4jv2c7vU1Dy1Ja4ksvzbkeAXGssuvcY09IbOIlrpbc
+	gyDKaPGxhqDYMMUdr5VsyL0gannvKVDgOdpBPYEHWNgTHiS2vAH4mGZeAHRKpIHz
+	tdLl3I/Qr0lS1bvg5yEQNc77kJzpSAPS2BO8veeG+cikx8B5xV4G/Wp+1k/u6Ca3
+	FCINQCVo2kz/5rCZ582QeC0WlZ64DwlJt1NUDW+kNWp33WZk2EDJbRn6t+ioaFzZ
+	XNRQY7VPO2+KS9mXawuQHyyEFYL73Isws/WozTt2ow==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796240467; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:UqAIs5Yl+nKtF3LRHiTOmhIvTdZCBQ8GtoYr0BVuUdxrzAE
+	mBZWwY/QGylYdO0IcO7jnCUSZRtKgXlFBHLaNB0lOiqYLBuzzC06D4ZS5chlcHtQ
+	HNPy+Nq+AtJiVyzzv3/k/jCQxo0w+zaGZq4NVSVse0dd4UTCuRlRxa2h2Mem2pkP
+	OHcu/m/lOfd1u0DhARFUklNp8Z1wsmlZlbS+Wp4+dCnmP781NvfYbW3cSHmR6a0T
+	v/HDRTLoNW/iAVb1h27aX8l277vv/0Jm9kXnIrgZF6nKUbTzJlCYguqBHZaqYoHR
+	QHRge1BRVfM9pgej9q25vcTCC+iZ9K2Dwlx5GNQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=10;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:ygsPzZHtaesbxftmHcfZy2FYGFpXbwy59jKl2ilrM0I=:Co/tmbuxkRRxQv5bAhDqvsGZ05hAdgcTOIYZeSKTdQQ=;
+X-ME-Sender: <xms:UnQQa6Mf9OEDE6P_uYHShCu4fnDJpOi9UqGAaMFnUVFZPbCOZ94LyA>
+    <xme:UnQQazy-MOmFp08DoV75cv5H7m8ZAchvBNVa3cLUv2tWSXYpGE9Xc6SkzvwodFzpX
+    _ijhXzdldIAXrh5abNB1_BR-yzMhVMtx0HDAhQiTiZBWIuxYY784-qh>
+X-ME-Proxy-Cause: dmFkZTFaLuNHKCmDhD2BA8L1mgcoMmy6BvPUUgkfoOIBomTaegByOv+KuwcI3IKxMKRmXq
+    XS+C9XnrDkhh81Y7fe4upMCVO6WpcGJrLOdqKm0bAMGiOOFmm1+t4BPhH2v8wbOyudQlxK
+    2khxDg1MQtPe6/RPKJNHjEmnbGAoE5SSL2F1B/FSmWSKvbbpuYHJ8OS4iEk52T8hBTIOLl
+    T8eQMgRvObZ1kZu14KgEUEW+6gf/6h+Eq0wqTIKmjQCnOOHtXLNYZnDp1L6iQDKuklqHT0
+    gYUp8D6ZHrRBR0vZHyjLhT5PrvQi5wHN11TR0pW3OvUqeP+UyY3wSf4B6HR1CoasJLqGY6
+    +cEFh1GypM6NaBB3OofVLLQMteISPN+SCwYJuv+LoXcgXnURXRrENDVMfk17xPHlTX34iK
+    tcjkyNrqGTCeKc3mCyOBIZTrGF/9b+n71a/Nn/0in8pQsCT4bXjOZVkG8SHF8B6vnYFfzo
+    3Bh4jSb2xtyb2uKWoi/AnPE+AkeUUx51Wj6H4BRFDMoAjOtKTu2A5t93gmFF/bOaxTHsRN
+    1qf4vQaC8EeaJlyNJdl+pn6eQyPt/HQ6J6Zt26KAfPYWZPu0qnb1G9KnUcj9S6HKGVTKhz
+    taXCq223tms3xtjYYF/SIPNtBMlrTy+tAKI580CEBRZ4CYFpzfCOI5XC4Tkw
+X-ME-Proxy: <xmx:UnQQazxkqxoIVQFD0Yfw38L7f9cSMsHm8BjOq525SKOGjoslTP-BOg>
+    <xmx:UnQQa9iZJcXqh0XsLxDSKK0Cd8hBZbC5_KrFsXVgp5kdqYlC_CSVmw>
+    <xmx:UnQQa_lsnsciVw0rTkosQiWSApFJaGyDbt2TXjfbuIAgwKSvJ_IiAQ>
+    <xmx:UnQQaziKl0ZP-uVbX_mhNcJwpLgajvRfTeag9F_VGu7Yq9vLZy9zYw>
+    <xmx:U3QQazK75oKaNxz0MeoELKN6WqWijWnOTEpF8gtRCk0jXTwua9tWLDuO>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id C460DB6006E; Wed,  2 Dec 2026 14:41:06 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,32 +114,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-ThreadId: AdewOW5Vc26R
+Date: Wed, 02 Dec 2026 14:40:46 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Tejun Heo" <tj@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>, driver-core@lists.linux.dev,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Message-Id: <20261202-b4-kernfs-id-wrap-v1-1-99d9a77c1300@bacik.io>
+Subject: [PATCH] kernfs: don't take a failed id allocation for a wrap
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-#syz fix: block: don't enter reclaim under rq_qos_mutex
+After one failed id allocation every new node of that kernfs root gets an
+inode number above 32 bits on a 64 bit kernel, and the 32 bit stat() and
+getdents() fail on it with EOVERFLOW until the root goes away.
 
-Commit 045cbfc369f5 (v7.4-rc1) switched the radix_tree_preload() in
-blkg_conf_prep() to GFP_NOIO, which removes the blkcg_mutex ->
-fs_reclaim edge of this cycle. That also covers the change proposed in
-"[PATCH] blk-cgroup: use GFP_NOIO for radix tree preload in
-blkg_conf_prep". syzbot has not seen the crash since the merge.
+__kernfs_new_node() stores the result of idr_alloc_cyclic() in the u32
+last_id_lowbits even when it is an errno. The next id is below that
+value, so id_highbits is incremented as if the low bits had wrapped.
 
-I checked it on v7.4-rc5 with a small trigger: write
-"<loop0 maj:min> wiops=100" to io.max of a fresh child cgroup, once per
-CPU via taskset. The splat only shows when radix_tree_preload() really
-allocates, i.e. on a CPU whose preload pool was never filled, so I used
-a 4-CPU guest.
+Reproduced with failslab on radix_tree_node while making cgroups, the
+inode number of the first cgroup made after the ENOMEM:
 
-- with 045cbfc369f5 reverted: lockdep reports the same blkcg_mutex /
-  q_usage_counter(io) / fs_reclaim cycle, with __radix_tree_preload()
-  <- blkg_conf_prep() as the new edge (2 of 2 runs);
-- with 045cbfc369f5 applied: 3 of 3 runs clean.
+    before: 0x1000002c0
+    after:  0x2c0
 
-The syzbot C reproducer did not trigger it in my guest, with or without
-the fix.
+Getting the last id once more is a wrap as well, and the stored errno
+covered for that after an ENOSPC.
 
-The analysis was done with the help of an AI assistant (Claude); I
-reviewed the results.
+Fix by only recording ids that were allocated, and by counting an id
+equal to the last one as a wrap.
 
-Björn
+Fixes: e23f568aa63f ("kernfs: fix ino wrap-around detection")
+Signed-off-by: Josef Bacik <josef@bacik.io>
+---
+ fs/kernfs/dir.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
+index 800af10d9511e..95563c73aed78 100644
+--- a/fs/kernfs/dir.c
++++ b/fs/kernfs/dir.c
+@@ -671,10 +671,12 @@ static struct kernfs_node *__kernfs_new_node(struct kernfs_root *root,
+ 	idr_preload(GFP_KERNEL);
+ 	spin_lock(&root->kernfs_idr_lock);
+ 	ret = idr_alloc_cyclic(&root->ino_idr, kn, 1, 0, GFP_ATOMIC);
+-	if (ret >= 0 && ret < root->last_id_lowbits)
+-		root->id_highbits++;
++	if (ret >= 0) {
++		if (ret <= root->last_id_lowbits)
++			root->id_highbits++;
++		root->last_id_lowbits = ret;
++	}
+ 	id_highbits = root->id_highbits;
+-	root->last_id_lowbits = ret;
+ 	spin_unlock(&root->kernfs_idr_lock);
+ 	idr_preload_end();
+ 	if (ret < 0)
+---
+base-commit: b8e026b973764a52b92c0cdc1d3cf96f2abc1058
+change-id: 20261202-b4-kernfs-id-wrap-99d9a77c1300
