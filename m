@@ -1,59 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.62
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203994;
-	b=cdGu96XLv4ymyFlIVzwsy7HlP9U8dS/Y50VO8WYJE4jRy68DlY04J3ObrNH/xDB2w0qK
-	 +RyrPVsPEMJS35/VEQMBoEUb7oZK6qEYtf8m3Kgz8+HTg2G6tG65KQ6a59inIws+QfYMU
-	 Oqo23Azu8R5vdyo3AMLuL1Ms/bx9NHRv3Pt3EBmNjzmhpsKXLvumnAcMHNpmflIxrEPOr
-	 WYjnvELOeuZhMzVj4UmxI6iSu11mPg2w/QJnHZKsJHoQGZV+Gz3/B6l6aaDDT0hjy0btB
-	 Yph22hKLC1i3PIzi4vl5FpUHCUySiD6utrS6kXrvIjlDt+BWhGiQbbiZ+azyUlu7r7w==
+	t=1796204031;
+	b=NVup74DrM8PocGdySjcsvbW20XmJzapyxVyt7DXil/LPPuZJD0dIlUOX1saB0vxUIR08
+	 Ec5YBHPoNOES1K3raypE+0/1HiQARMNAuayOU8rRV8+HpfsY4pQHrbOuMon/qRjth5gUL
+	 zZMTW//1s/5ceoFCEutC9sgSV53B+Nw4gQvD14b+//eQPJkeC8L7T7Ali509S+9pdCblB
+	 FBSP0PXXx/gAmma+u7NyJ3DicBhhl/aRv6BtpqUDG8TfAyT9Xgu0H/3pp74mZpb/3s2jH
+	 4xIsmhdZB3TvuxzffPfgG+G+9HQ/C2PqcNzonVO8K/aL3uj2t1uEvx0oIwSdFJh9FoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203994;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=xyN00PnNe/hxv+wqNc8EHFGr86YaY+AclfkByeD+cxQ=;
-	b=gq4rx7B+Aokjzs476alH8T8Re5yCuLxRwQTSkueYF4DwEg/oMVAfD3VKsRQYKeYSyvUx
-	 qenWXAajZUffw3dN8Vt/tx0JvtBAftHzY/y52tDgZAj5wMU6x9/NgV6MmtMfeYOKTDIVT
-	 oLOMeo+XVKA7uMz4bOP9uuh24luAoaOx1gKfbsM8ecxiRCtwB/5lJLBaE24yYduDnLEfu
-	 +JkUKQFtu82Ix+znTnTrwQrdEtndj1Pv0udPChmFFYFRe818j015sSn3la5JflLSBkO2i
-	 fBijDPvAkUzRjOgjcx8SKoyb5WVOLjpYAOE9aG2tgCOIl6OG0zj33BBVE2bnR35EaPA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796204031;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=NW6IcTO7uB4HzR5Np2x2jpRdhKzbzpRO2X6OLl1MuqU=;
+	b=xsi7I6H5ZMha08aHQCs7SwtNWkdPsT240EXMX5NeyFzJUuHLQNVLXvnsDYVivOn97pg0
+	 Hy1t1kkRKoQr6RVtt8YuqQkG8SnoYfWCDngqmdwc0+fZfENg0ceFdSkhZpFJ6k7X4mM/Z
+	 Y6bwshkcYcFfmbtVZbcLWCwVyF9OwTRIuVMfGLSdEsxOwx4IsUJR7kRnFZ7jr7JwM4iRX
+	 /USNljwPlbXVXOaWWlFFOc9YdwnyJmM0KUhXQZYCCWE7tiU7ofKxjsNZf/Mq5i3MDo74O
+	 uKUskaHSHRfMaK/QP+VQAHUuUvwwQQaflsaFPh2qD45lFvoV/npG+G6CP+SpYkFe9BQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atcDDNLR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=wyuan.org;
+	spf=pass smtp.mailfrom=wyuan.org;
+	dkim=pass header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=FXnpmQyg;
+	arc=none smtp.remote-ip=91.218.175.62
+Received: from mta0.migadu.com (out-62.mta0.migadu.com [91.218.175.62])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0B89606A322;
-	Wed,  2 Dec 2026 09:33:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DC75606A32E
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:33:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DC75606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=wyuan.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wyuan.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=atcDDNLR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 30BD31F00919;
-	Wed,  2 Dec 2026 09:33:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796203994;
-	bh=xyN00PnNe/hxv+wqNc8EHFGr86YaY+AclfkByeD+cxQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=atcDDNLRrz+L+H1P6Ut+n7jI9e5cKxy4xPvz2myiQt9u96d7jTLsSDvwBbY+kSrFt
-	 2zbGIEeMJSlh8w873wOL8HNJvg8MONiNdce1dKcwjYWG60S4Z9nzc8EsT67nM35jUI
-	 Jv/oew/2f0x/cpTNQTesAj5sOl11K2kP5iQQ8JT/1K58fNHggo3kaJ/44FugJEU7c0
-	 kJDe1cSIOtIWk21eXpE6rDqZsrUBjzRkOE1J7LeXMrkwy1Edq38wR1FCnnKjDpBcSy
-	 caQg6aKQJUPsOnAUuI3tLsu9PudKQQxzXhCRRO+2oznQBku30Z/sPPG8LV6885OCVS
-	 BfhUhV7rCV6aA==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Linus Walleij <linusw@kernel.org>,
-	=?UTF-8?q?Uwe=20Kleine-K=C3=B6nig=20=28The=20Capable=20Hub=29?= <u.kleine-koenig@baylibre.com>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Gregory Bean <gbean@codeaurora.org>,
-	linux-gpio@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=wyuan.org header.i=@wyuan.org header.a=rsa-sha256 header.s=key1 header.b=FXnpmQyg
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=L+AUYI/2aesQHFJQPg+tP8qXwO2oLp3+YTY4ozKaci4=;
+ c=simple/simple; d=wyuan.org;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796204029; v=1; x=1796808829;
+ b=FXnpmQyg8iQV9LYG+5vXIWbM7yjtVboOdZexLNlB9QrVXOxwAXBxNyxX8rD/jhVi1owPNoaH
+ JKBXo/cRl1INqOMMaLRmSvreWt2vEvt6nw5qHFpIixIjC27Q4jqo+qWTk8pNR4HMw0eQ48dAN0H
+ 3VU+kl5uPpzu2hdKMFZoiE74vRZsMl3Y0fmcfsFXSRVRKPERHsR4zSxNBSXeMMrMmagYZyi4D6W
+ u0qr+GkeYN78X/75Hj+t7Tf1jivHMnTdIjdOrSpWK5VYhcl+IpwnjvoGxJRWXY7CKYccHPlDpqB
+ A0R8WnUpopi7isAHiUMZXFGL1BF8qXcjmINquDYRNbjnA==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id f31b3010f864de8f;
+	Wed, 02 Dec 2026 09:33:48 +0000
+X-Mizu-Trace-ID: f31b3010f864de8f
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 2 Dec 2026 17:33:45 +0800
+From: Weijie Yuan <wy@wyuan.org>
+To: Chen-Yu Yeh <chenyou910331@gmail.com>
+Cc: alexs@kernel.org, corbet@lwn.net, dzm91@hust.edu.cn,
+	si.yanteng@linux.dev, linux-doc@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 12/12] pinctrl: sx150x: Register threaded IRQ after adding GPIO chip
-Date: Wed,  2 Dec 2026 09:30:06 +0000
-Message-ID: <8870b35b8eb43112b7aa44e401ec92970520178e.1796203691.git.lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <cover.1796203691.git.lee@kernel.org>
-References: <cover.1796203691.git.lee@kernel.org>
+Subject: Re: [PATCH v2 18/25] docs/zh_TW: process: sync 3.Early-stage.rst
+ with the English original
+Message-ID: <aw_l-a_DFqNNZfpj@wyuan.org>
+References: <20261123110217.170025-1-chenyou910331@gmail.com>
+ <20261123110217.170025-19-chenyou910331@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,66 +69,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261123110217.170025-19-chenyou910331@gmail.com>
 
-sx150x_probe() calls devm_request_threaded_irq() with IRQF_SHARED before
-devm_gpiochip_add_data().  If a shared or pending interrupt fires before
-the GPIO chip is registered, sx150x_irq_thread_fn() passes a NULL
-pctl->gpio.irq.domain to irq_find_mapping().  Because devres tears down
-resources in LIFO order, this ordering also removes the GPIO chip and
-its IRQ domain while the threaded IRQ handler is still active during
-probe failure or device unbind, causing a use-after-free.
+On Mon, Nov 23, 2026 at 07:02:09PM +0800, Chen-Yu Yeh wrote:
+> The translation carries no "update to commit" marker.  A comparison
+> against the current English text shows it never picked up several
+> later changes, and the prose was converted from zh_CN with a number of
+> sentences that drifted from the original:
+> 
+> - add the missing sentence from
+>   commit f1a693994b1c ("Documentation/process: use
+>   scripts/get_maintainer.pl on patches") that running the script on a
+>   patch is the preferred way to get the Cc list
+> - use the HTTPS LWN and Linux Foundation NDA URLs from
+>   commit 93431e0607e5 ("Replace HTTP links with HTTPS ones:
+>   documentation") and commit 997023047459 ("docs: Update the location of
+>   the LF NDA program"), and capitalize Git and write "git log" as in
+>   commit 4a0be1a25d98 ("Documentation: process: Capitalize Git, Quilt,
+>   and Mercurial consistently")
+> - retranslate sentences whose meaning had drifted: audio "dropouts"
+>   (rendered as exiting), "your author has seen" (rendered as "some
+>   author posted"), "no shortage of people with grand plans and little
+>   code", code "not cleared for release under a GPL-compatible
+>   license", a company that "legitimately" cannot disclose its plans,
+>   "a hostile reaction", and the Devicescape and AppArmor items
+> - spell Devicescape and AppArmor as in the original
+> - localize terminology (內核→核心, 代碼→程式碼, 項目→專案, 模塊→模組,
+>   用戶→使用者, 社區→社群, 文件系統→檔案系統, 信息→資訊, 補丁→修補程式,
+>   爲→為, 裏→裡)
+> - expand the tabs in the quoted block
+> 
+> update to commit 4a0be1a25d98 ("Documentation: process: Capitalize Git,
+> Quilt, and Mercurial consistently")
+> 
+> Signed-off-by: Chen-Yu Yeh <chenyou910331@gmail.com>
 
-Move devm_request_threaded_irq() after devm_gpiochip_add_data() so the
-IRQ domain is created before the handler can run and torn down after the
-IRQ is freed.
+Reviewed-by: Weijie Yuan <wy@wyuan.org>
 
-Fixes: 0a04d767af8c ("pinctrl: sx150x: Use irqchip template")
-Closes: https://sashiko.dev/#/bug/linux-a189ae4f-4985-46ad-acce-6092c69d60e0
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/pinctrl/pinctrl-sx150x.c | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+Thanks.
 
-diff --git a/drivers/pinctrl/pinctrl-sx150x.c b/drivers/pinctrl/pinctrl-sx150x.c
-index 0cf68fe22f89..bbc8c4f1f44a 100644
---- a/drivers/pinctrl/pinctrl-sx150x.c
-+++ b/drivers/pinctrl/pinctrl-sx150x.c
-@@ -1164,7 +1164,7 @@ static int sx150x_probe(struct i2c_client *client)
- 				     I2C_FUNC_SMBUS_WRITE_WORD_DATA;
- 	struct device *dev = &client->dev;
- 	struct sx150x_pinctrl *pctl;
--	u32 irq_type;
-+	u32 irq_type = 0;
- 	int ret;
- 
- 	if (!i2c_check_functionality(client->adapter, i2c_funcs))
-@@ -1288,7 +1288,13 @@ static int sx150x_probe(struct i2c_client *client)
- 					"unsupported irq trigger type %x\n",
- 					irq_type);
- 		}
-+	}
- 
-+	ret = devm_gpiochip_add_data(dev, &pctl->gpio, pctl);
-+	if (ret)
-+		return ret;
-+
-+	if (client->irq > 0) {
- 		ret = devm_request_threaded_irq(dev, client->irq, NULL,
- 						sx150x_irq_thread_fn,
- 						IRQF_ONESHOT | IRQF_SHARED |
-@@ -1298,10 +1304,6 @@ static int sx150x_probe(struct i2c_client *client)
- 			return ret;
- 	}
- 
--	ret = devm_gpiochip_add_data(dev, &pctl->gpio, pctl);
--	if (ret)
--		return ret;
--
- 	/*
- 	 * Pin control functions need to be enabled AFTER registering the
- 	 * GPIO chip because sx150x_pinconf_set() calls
--- 
-2.56.1.911.g883d8bcb20-goog
-
+> ---
+>  .../zh_TW/process/3.Early-stage.rst           | 192 +++++++++---------
+>  1 file changed, 96 insertions(+), 96 deletions(-)
