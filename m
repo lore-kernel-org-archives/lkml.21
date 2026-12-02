@@ -1,129 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796224011;
-	b=Un+HqX8769r3lN6SCntA20Hth+MuP4vU2+ywgVnDKNgGXl91+70p5SPLYf9UfntAFPuu
-	 wn2abyqCrLtn5A2OtqLdPD7HzbZa7/BabaWbVgZ5cvE5AwsZfs9h4q2kMV+Hqms4WSQBf
-	 69ea/dsLeZaxjKLBYTkqJHsRnaZpb4EOAKBTw+6mn0ORG4Bv9ckQNOkvN3U9bJ0zCqLQI
-	 NVCH825m55aR9Js1FDTEtgXIW8ERc5Yv8uq8tq/59+cZfAx7s6KuMsr1HbgGZ50DkG9ka
-	 dA8xZCyHM+TA0KxxhD73FbDnKrUBZVu6UhaztzjL8/KDI2fGlykC0z+jq/LRN99LqCw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796224011;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:DKIM-Signature:
-	 Received:Received:X-MS-Exchange-Authentication-Results:Received-SPF:
-	 Received:Received:Received:Received:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:CC:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-OriginatorOrg:X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=4Sg5tRYUDa7Khyi+x1SvOTIOz3RmGLRpZVC5bmZ+LsI=;
-	b=VdHC90PMMUTQj8XTjVRybr2Poimlw7tfNuyxh1NYbMY/GA1+dJf7b4LJgJSI1D3Xta7E
-	 IRmWffnAz8UmuF50N/xWY8d67HWlmqBQp2I6OhCYSB540FlrYgchTnvmgBpuVdcDnfwgH
-	 l8qR1uLOBZ3X5Fc07/0+0SpUXIH93yUxgWm2E0k5C37u3hB0qDtfNunJMlvClseaqv0dM
-	 EGYAduHnNCKFBt8gBulVZVz6CCdL08e6BKfJB4r3AHQ3Yqrs4cgvuJHSG3O0hmvTnLrP0
-	 wAYTXdODoYBqj2VVY9GRi+KzFn3z2pKhYsLLH7SOSe0UurijS8O3IrHXzays4jxO9VQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ti.com;
-	spf=pass smtp.mailfrom=ti.com;
-	dkim=pass header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=NxhABKbU;
-	dkim=pass header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=WMO8Ze2l;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=148.163.150.75
-Received: from mx0a-0002e601.pphosted.com (mx0a-0002e601.pphosted.com [148.163.150.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796224042;
+	b=wca5/N7ke29ze1I/z1BshAC/uOixH1dsxaxuJavhllA3ePuooAKxPlVcCkDrnaZ2KS0u
+	 EP7nX0lPmPLO3SxnPDonmaVaIjFXH/Ai7BuZeFlsfkYT6jLzxTAzhKVaUdxeiRp6gE431
+	 jkJp1nnKCrN2OVHSx+i5CKO5117izmE6PL6iP9jktv0zCzwjeayE/oc+IgKM6u7C7Iv+t
+	 hz11gNiEVORDaJwLZm3LMwqo7Bp7lzMvOfwNveo++lanqrjKqpXVc7NmCz4BPy82Xd7v1
+	 BHvd1QOUiyfmwxoRaCPKzn+6SGy4MXjuComBbgLIdpy00GmgtothmXPi+nZgEo+DWkw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796224042;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=+4FppXTSFkYF9pAiZN9c9y+daXk87rgp9xtJQ/Gb6UE=;
+	b=of2BLaJFkHvk8OCdBklZKk5qqj2wyBk80MLwgDtZcUT0gWtYNdXRBEIoxJFkFIP6zO//
+	 XQSh8LieJVjmcJZQHRU/8ZTy8Vnw2qmdYV4wavJwl9uyYvRSaTBuOH/kCmVjk/RV3z01o
+	 8T6De6eg+Ik/QhJLxulpzvFMYnoQTHyXtTQwQADn+htBXBueEQmbLKqb0xup0u1DulfvY
+	 RA4wEL60YhmbhI7x+Jbaawi4p7DC2eyfw+1QaBzhgVeuYkc1BpmRaEbFJ7rPE1PcoZwjA
+	 YnJDmjfplrG7mbTxNFSbEl9JSJBfd3mztBvOzqobNJMqNOEyP5gA1hpICXhFDhMdjKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YeKN5Hm5;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA4F3606A31A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 15:06:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA4F3606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ti.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ti.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03159606A31A;
+	Wed,  2 Dec 2026 15:07:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03159606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ti.com header.i=@ti.com header.a=rsa-sha256 header.s=proofpoint-05-2026 header.b=NxhABKbU;
-	dkim=pass (1024-bit key, unprotected) header.d=ticloud.onmicrosoft.com header.i=@ticloud.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-ticloud-onmicrosoft-com header.b=WMO8Ze2l
-Received: from pps.filterd (m0384305.ppops.net [127.0.0.1])
-	by m0384305.ppops.net (8.18.1.11/8.18.1.11) with ESMTP id 6B2ERhMC2842837;
-	Wed, 2 Dec 2026 09:06:42 -0600
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ti.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	proofpoint-05-2026; bh=4Sg5tRYUDa7Khyi+x1SvOTIOz3RmGLRpZVC5bmZ+L
-	sI=; b=NxhABKbUKBHDntPzyVncnSuQceFHgWyY9YMhXWc4c04j4PjSltxOpYl2L
-	xU9kYtF+i7oqtA8cNJJ54z2gEt7ptVvXh+fMAhX3CX4OEAj7dzsjQQPln2BEjrJx
-	ZIhTQgB2O2tG7reUNON571N0jzyFHVr5ArULaCjEPsX1Za4ne1konN/ChMnEbvmU
-	A30J+zqbgr5XUGt60mL6r06fiA7x3RPRJ/VUzvjsCMcUjhdyAlWBwPsppUddEGhb
-	2VLIog/y0OPq2Fp/d9v2glf7F6236cTXaC4E+7/JKdPNfCcljNl8iv4GEWXg5FFi
-	VubiftSW7Lb+EoPzMCtGUThACz/JQ==
-Received: from ch1pr05cu001.outbound.protection.outlook.com (mail-northcentralusazon11010063.outbound.protection.outlook.com [52.101.193.63])
-	by m0384305.ppops.net (PPS) with ESMTPS id 4jac6gb8fw-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 02 Dec 2026 09:06:42 -0600 (CST)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EOz5ngxdi4SpuvKX/gn7EsJIz0u7uW26fc2mFXZTzyNLd7MkuaCXnHp21MqI/iOKZpkiDoGiCdlyAPNYWpsS8h3k7TRlMJE2NlhKeBdRfrAqefb5qIdm2EVH4HiLNdP0kgMKq0ROMGwAXZ/akfby14HzTEjBDIbWOblpr/6Knha/RJOs2FJ9cfBDSjT7iIV7ZrLcgB0kFQz/J2DVmA+6hmzxpagUMofPA7iz0bJwarjLsGJYkw1HA7I3ZBVKu1cTD8PcpxQbC7t4wRxu2WLY8m/M4zJlXAcveKCx34FgczUvIHXYC5mNbP9dYuYIiEgmKREaLex3ETbfucUq3/fBQw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4Sg5tRYUDa7Khyi+x1SvOTIOz3RmGLRpZVC5bmZ+LsI=;
- b=gowl4VnAc5xYyhFqrZAgc9m9ZVUH2GLmDkqrvMY8szLFNB9l+9ZX270R4LfAgpppMhQ4D7LzuAb6hNq7Zxtuop3YiIkwvMjpQF4DuG6nUXHd0KCUX542olJhKFVcwDREucfnaFFy/EWoK3PtzQVk5HYowvvhixCOpZP4dYlvUpx+EhZLEMQqSESNYYesy/z3M6yWGr3KmHFbtbd/O0tUw/k2PK9EL9m7N7y24DPA2NlP5Xr2itnEUGKOVpNyzfXPtLnVb9b1CZx5/xaQt2e49F3Tpy6wdXgj07IHl0FESnivsZq5NSaxI/oEaYbZPzRW1ViBTk8PYF+ygHQIYnFfyQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 198.47.23.194) smtp.rcpttodomain=lists.infradead.org smtp.mailfrom=ti.com;
- dmarc=pass (p=quarantine sp=none pct=100) action=none header.from=ti.com;
- dkim=none (message not signed); arc=none (0)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YeKN5Hm5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=ticloud.onmicrosoft.com; s=selector1-ticloud-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4Sg5tRYUDa7Khyi+x1SvOTIOz3RmGLRpZVC5bmZ+LsI=;
- b=WMO8Ze2lpColwKYwWNUqlsw3imq/Br4emyzPvpVamPASaBx+Wx2gb+BiH0Qqfh5/uqLMbxMaz/89N4h0ck6luwfQrJmuHBU+HAeLCRA+uL1dD1z549EF2Mr5i2DBAEhD+iEYECbbj32uo+HzukGBuYxrGML6rWSMmmREtxXu6eE=
-Received: from CH0PR03CA0218.namprd03.prod.outlook.com (2603:10b6:610:e7::13)
- by SA6PR10MB8109.namprd10.prod.outlook.com (2603:10b6:806:436::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Wed, 2 Dec
- 2026 15:06:30 +0000
-Received: from BL2PEPF000352D0.namprd02.prod.outlook.com
- (2603:10b6:610:e7:cafe::22) by CH0PR03CA0218.outlook.office365.com
- (2603:10b6:610:e7::13) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.10 via Frontend Transport; Wed, 2
- Dec 2026 15:06:30 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 198.47.23.194) smtp.mailfrom=ti.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ti.com;
-Received-SPF: Pass (protection.outlook.com: domain of ti.com designates
- 198.47.23.194 as permitted sender) receiver=protection.outlook.com;
- client-ip=198.47.23.194; helo=lewvzet200.ext.ti.com; pr=C
-Received: from lewvzet200.ext.ti.com (198.47.23.194) by
- BL2PEPF000352D0.mail.protection.outlook.com (10.167.249.138) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.688.5 via Frontend Transport; Wed, 2 Dec 2026 15:06:28 +0000
-Received: from DLEE206.ent.ti.com (157.170.170.90) by lewvzet200.ext.ti.com
- (10.4.14.103) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 09:05:49 -0600
-Received: from DLEE207.ent.ti.com (157.170.170.95) by DLEE206.ent.ti.com
- (157.170.170.90) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45; Wed, 2 Dec
- 2026 09:05:49 -0600
-Received: from lelvem-mr05.itg.ti.com (10.180.75.9) by DLEE207.ent.ti.com
- (157.170.170.95) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.45 via Frontend
- Transport; Wed, 2 Dec 2026 09:05:49 -0600
-Received: from [10.249.36.63] ([10.249.36.63])
-	by lelvem-mr05.itg.ti.com (8.18.1/8.18.1) with ESMTP id 6B2F5mdc1637144;
-	Wed, 2 Dec 2026 09:05:49 -0600
-Message-ID: <375c5119-7078-4c0f-8c81-5d873887441f@ti.com>
-Date: Wed, 2 Dec 2026 09:05:48 -0600
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796224041; x=1827760041;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=+4FppXTSFkYF9pAiZN9c9y+daXk87rgp9xtJQ/Gb6UE=;
+  b=YeKN5Hm5vsqtOL+46F3joMVkzRVi8Bpt5oS2nv1VWSOVTlQd15Y/HAsy
+   IltXniiCaznaADgoAjk+3AFK/AKkgr/rXA4s1DRc15AL0Q17eAG4wEM+J
+   Tzk+THJipFXAxRGI6CffcDttvsTjs3M6MSxtYcPQQkQafeyiU+zMwBVu6
+   DpoIHL1SJT0woX/Ptx3yJw/mKpacrsFvpwbakKWie6csIGX/l3lzE5zK2
+   qju2CSyiEKO8SN/n12sFmh2saGKkh7dPq1MEXO6kZz23wH+3L4JNmZU7/
+   7jnmdAuEjtQ/5+vRHAHSSX9dHofVMiTHJaNXyrOwFwMAO63Pnx8RV68UU
+   w==;
+X-CSE-ConnectionGUID: iE7a0oeoSl+RKHkTTxqiiQ==
+X-CSE-MsgGUID: ESvqffWPQaSQQyqWtQwG0w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5088273"
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="5088273"
+Received: from fmviesa001.fm.intel.com ([10.60.135.141])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:07:20 -0800
+X-CSE-ConnectionGUID: tgjeo1E0ReOYO1Qb80wg1Q==
+X-CSE-MsgGUID: +gOGZ3flQuCyzJXYHkk6yg==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
+   d="scan'208";a="14071442"
+Received: from jjgreens-desk24.amr.corp.intel.com (HELO [10.125.108.34]) ([10.125.108.34])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 07:07:19 -0800
+Message-ID: <f83b2e82-b9cd-444c-b120-a8c5360c15f5@intel.com>
+Date: Wed, 2 Dec 2026 08:07:18 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -134,128 +73,136 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 08/22] firmware: ti_sci: Combine xfer allocation and
- transfer functions
-To: Sebin Francis <sebin.francis@ti.com>, Beleswar Padhi <b-padhi@ti.com>,
-        <nm@ti.com>, <kristo@kernel.org>, <ssantosh@kernel.org>,
-        <vigneshr@ti.com>, <u-kumar1@ti.com>
-CC: <linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-        Praneeth Bajjuri <praneeth@ti.com>
-References: <20261029181147.266771-1-b-padhi@ti.com>
- <20261029181147.266771-9-b-padhi@ti.com>
- <7d3e9a7b-125f-493e-89ad-1c9142de5576@ti.com>
+Subject: Re: [PATCH v3] ntb: ntb_tool: accept hexadecimal addresses in
+ peer_mw_trans again
+To: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>, Jon Mason <jdmason@kudzu.us>,
+ Allen Hubbe <allenbh@gmail.com>
+Cc: Koichiro Den <den@valinux.co.jp>, ntb@lists.linux.dev,
+ linux-kernel@vger.kernel.org, regressions@lists.linux.dev,
+ stable@vger.kernel.org, yangqixiao <yangqixiao@inspur.com>
+References: <20261201161658.6286-1-kaynak.oguzhan0@gmail.com>
+From: Dave Jiang <dave.jiang@intel.com>
 Content-Language: en-US
-From: Andrew Davis <afd@ti.com>
-In-Reply-To: <7d3e9a7b-125f-493e-89ad-1c9142de5576@ti.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: BL2PEPF000352D0:EE_|SA6PR10MB8109:EE_
-X-MS-Office365-Filtering-Correlation-Id: be44f8d7-ed36-47e7-7d55-08df5085d7a4
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|36860700016|23010399003|376014|4143699003|6133799003|18002099003|22082099003|13003099007|10067099003|56012099006|261022075727099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261021121427099003|261102123227099003|261021123027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	2rjQki5ER7wPzD1EeSOIKl7qbeu7v82HfCUcDuXdgIDm59Xuj5HkxDRgxnYlis2t21irVGHOZ2n8Qy7E0q/AM267zYobm7ck/pcoQj62wb5K3IEVEgvZNEAsAn/XEC2cGPfC/0TeytuB4guUtftxTwSgpiZ58YnRA1wGZQqh4kEvWDDyEd2926Vd5JuzTENqEAfR7QlEMvpuQqROZpEV+P8+UbwOhlXvSySNgtbtBL83L2PfRHS+IRC1OvzSA80LYT6prhLJk24SKb9TyALj6e+nSVLxcWdbFGOdaoG3SuMrsdQeqnScOlP9O0+P9xVFyVzHHIjzX9l3dO8hgxuB2haMYpOCSRyYOq+Tawi/zx7VU/kK4h7TFJVjvw9Y0n9uB2XBKsriJIa6TP6jBwejATTzKgLn39XWKnSqV3PdINbBkzoE1yeodL5OwQvwkYNLlBC4s9N2w+QXdx/ZN3cmLgXK2w7Lk/lR7qx4r1F2rFZwj9XFs9NnQBtckhxq61KkAlr/HrrWMVaQ3s7bDVe8InaO5F0tmagKxee/jR5SQ0QsIOHJpnuPqurQyMh9T/9mJf1QfuGEXCchBde58/t1WvX49YWQ0JMbnUvTHW2zVlGGNHOAt/wmNJPEt1xluAnXuxVSJFEJz5sUh3q6NA3WtYXWC3ZMZ+59PlZSRecJMj8=
-X-Forefront-Antispam-Report:
-	CIP:198.47.23.194;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:lewvzet200.ext.ti.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(36860700016)(23010399003)(376014)(4143699003)(6133799003)(18002099003)(22082099003)(13003099007)(10067099003)(56012099006)(261022075727099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261021121427099003)(261102123227099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	1+Jt3ostPQbYY0FwdCqi4LaHuH3Ho5M2ECY56lxY8/+eKFRZQZOUGQkuP/S7oT3xrLrYLE+X54cyP9rY6Fu0bccOZWi+i3Wg4t2fDkNRetDk7ZcqDkGdCn5d7DBU8LknB60d1a6xTZoaiuM9zx3WbY9V/VcXmCt+wBR5+V3y8TlvPQh3mn4jOI5rdMll8JeVYpTjl1V3901kdU1e25OTTpviIN0Sd+kZrcsdGnceq9tHPviGPU0+Qr7oIedpcFdrVQNl6NXFfIoF1RnydCHDhhTnxYtcnBKdB/0SP+O/T43BtMoisRwE8buOq1Rq3RG6S/8xmdUwYJpU4IVnnIUcmbScMsm6jNHvccxPbtcGl3v75TPvQK6ywxqY1exLJRLvhZAuJ1TlVAYMicjPVY+KGrXMQ5tLBK1B71/i5TAKqUjzJ53pYro0g/sF0+U65rz2
-X-Exchange-RoutingPolicyChecked:
-	jf8rXTZiRy4PnMjpn+ykGNE/ZZTGEjlHQR6SKvwPMuHOLUq0GvsvmulAkDq2lKVQf254we680EBREdf+6RTTxPRuc96CRqlP3opqZVJtfeh0MF1XPARKlWhrCHbjl+YivbI8EWtYtlUkQHrG2TMSLWYGK8mdZcshKOKdXJPthCLPMGxtyYA1bV6AjTFIP94DVK4EXDvrl9IqOxLzM8TUgPXgNvdLV9GR5G9VHeddaCyQM5DITsvsRWp9EyjWrirnYqbFIbzAWti/jysaBOvRYu6mXzELB2SmKcM4xz5MO0Wx1kQ1d/4crTJLv/i7v82VScoNo1q2v015T2JIUJFLNQ==
-X-OriginatorOrg: ti.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 15:06:28.7436
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: be44f8d7-ed36-47e7-7d55-08df5085d7a4
-X-MS-Exchange-CrossTenant-Id: e5b49634-450b-4709-8abb-1e2b19b982b7
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=e5b49634-450b-4709-8abb-1e2b19b982b7;Ip=[198.47.23.194];Helo=[lewvzet200.ext.ti.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	BL2PEPF000352D0.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA6PR10MB8109
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfXw1ZpNpZES2yr
- zYHTEwNCDheKh/YbqFmN1+BEDXdHI6G+3hCoC+uBn5+6Aj+uZ5quN3WEDxDwg/La89jR1QD89kF
- qvSXLoYFBa6iWeumZHAVqUf8EsJkz10=
-X-Authority-Analysis: v=2.4 cv=OvzaWC/t c=1 sm=1 tr=0 ts=6b103402 cx=c_pps
- a=FmVrivm6CVS+kYk2MGmjxQ==:117 a=WotqVVQAdb04rnGuttW3Kw==:17
- a=6eWqkTHjU83fiwn7nKZWdM+Sl24=:19 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s63m1ICgrNkA:10 a=AlMIdn_sM9wA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=Z8NIEmU8O1QQgoT56wFK:22 a=taLDd7a_hP9WKsMzeGRc:22 a=VwQbUJbxAAAA:8
- a=sozttTNsAAAA:8 a=9hIogg1wvs0hhk0fKsYA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
-X-Proofpoint-GUID: N2DLJFhW0lbITHs52bTAvEO8IgPpoX8C
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2MCBTYWx0ZWRfX/I+yB5LoGev3
- /LE1sjSHGNJz9nN8ejkUrxnfEjX6v8UohoM9x9WwaqQTlnGtlLNx4cBHrSCvKy5B8fGMbW5fv+l
- hV339kKoOe9n1N4J964yzlsZnwBvmORUX2A2wzXp7+0EaprZSH83L1NaMZu3MSGim147ZHxEcmm
- IRi3pKLp6tTpASdEM0KzRegu7/U29kfiEOX4b8ZEsDkSbJSs8oy2UHP6VZPcXM3WLHjQPyhWhkG
- jN78y4T0RzBMKDSVYeFwBTiWavMMt2q0bfecoNphhQxGr64G60jVLV+zbF92uGzIe3b7EpexCQB
- dI7+H/LF1obadeKUfoQNMEtdhRNTZp+FE9J0UhJ2hXUbDiczghK2z7p6jzcUbv25yF7qfS3f6Mk
- opXbTWpRxCLDIKfENHNu5dhXoW/OfFca9wM+cB9nfxPBNwJBB5UVMDSI3+SlIg7bFTEIDwpelyg
- +uKu/d+XTWerXt349xA==
-X-Proofpoint-ORIG-GUID: N2DLJFhW0lbITHs52bTAvEO8IgPpoX8C
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 adultscore=0 spamscore=0 priorityscore=1501 lowpriorityscore=0
- malwarescore=0 clxscore=1015 impostorscore=0 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020060
+In-Reply-To: <20261201161658.6286-1-kaynak.oguzhan0@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/2/26 8:17 AM, Sebin Francis wrote:
-> Hi Beleswar,
-> 
-> On 29/10/26 23:41, Beleswar Padhi wrote:
->> From: Andrew Davis <afd@ti.com>
->>
->> In each TI-SCI message function we allocate a xfer struct and use
->> it to perform a message transfer. There is now no reason to do these
->> in two steps. Instead make the ti_sci_do_xfer() function do the
->> allocation internally. That function already does the xfer free so
->> it make sense to have it also do the allocation. This reduces the
->> complexity of all the individual message functions.
->>
-> 
-> The error check that you are removing `if (IS_ERR(handle))` is not done for all ti_sci* functions, is it intentional?
-> 
 
-We don't remove `if (IS_ERR(handle))` in this patch, was this comment meant
-for patch [9/22]?
 
-If so then, yes that is intentional, the functions that keep the `handle`
-check all use the handle in their function body (to get `dev` to print
-a warning message on failure). For the rest of the functions that
-don't use `handle` directly the check is dropped.
+On 12/1/26 9:16 AM, Oguzhan KAYNAK wrote:
+> Commit 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and
+> size_t in tool_peer_mw_trans_write") changed the format of the
+> peer_mw_trans parser from "%lli:%zi" to "%llu:%zu". Unlike %lli, the
+> kernel's vsscanf() parses %llu in base 10 only, so an address written in
+> hexadecimal is read as 0, the ':' in the format no longer matches, and
+> the write fails with -EINVAL.
+> 
+> This breaks the usage documented at the top of ntb_tool.c
+> ("echo 0xADD0BA5E:16384 > $DBG_DIR/peer0/peer_mw_trans0") and the NTB
+> selftest. tools/testing/selftests/ntb/ntb_test.sh writes back the "DMA
+> Address" that mw_trans<N> prints with %pad, i.e. in hexadecimal. As the
+> address format comes from ntb_tool itself, the first memory window test
+> fails this way independent of the NTB hardware driver:
+> 
+>   Running mw0 tests on: 0000:00:04.0 /  0000:00:05.0
+>   ntb_test.sh: line 117: echo: write error: Invalid argument
+> 
+> Split the input at the ':' and parse both fields with kstrtou64() and
+> kstrtoul() in base 0. Both fields again take decimal, 0x-prefixed
+> hexadecimal and 0-prefixed octal, as they did with "%lli:%zi" before
+> that commit and as every other number ntb_tool reads does (kstrto*()
+> with base 0, or %lli). Unlike with "%lli:%zi", a negative value,
+> whitespace around a number and anything after a number (except the
+> newline from echo) are rejected; a malformed size no longer reads as 0
+> and unmaps the window. Document the rule next to the usage example.
+> 
+> Found by running the NTB selftest against a virtual NTB device in
+> QEMU; the fix was tested the same way: the unmodified selftest passes,
+> hexadecimal addresses and sizes are accepted ("0x1000:0x1000" maps 4096
+> bytes), and "-1:16384", "0x1000:-1", "0x1000:16384x", "0x1000:",
+> "0x1000" and ":16384" are rejected.
+> 
+> I directed an AI coding assistant (an LLM), which analysed the
+> regression, drafted the fix and this changelog, and wrote and ran the
+> QEMU tests; I reviewed and tested the result.
+> 
+> Fixes: 21fbdc4d0b1e ("ntb/ntb_tool: correct sscanf format for u64 and size_t in tool_peer_mw_trans_write")
+> Cc: stable@vger.kernel.org
+> Cc: yangqixiao <yangqixiao@inspur.com>
+> Suggested-by: Koichiro Den <den@valinux.co.jp>
+> Signed-off-by: Oguzhan KAYNAK <kaynak.oguzhan0@gmail.com>
 
-Andrew
+Reviewed-by: Dave Jiang <dave.jiang@intel.com>
 
-> Functions like ti_sci_msg_cmd_lpm_wake_reason, ti_sci_msg_cmd_query_fw_caps
-> 
-> Sebin
-> 
->> Signed-off-by: Andrew Davis <afd@ti.com>
->> Co-developed-by: Beleswar Padhi <b-padhi@ti.com>
->> Signed-off-by: Beleswar Padhi <b-padhi@ti.com>
->> ---
->> v3: Changelog:
->> 1. None to this patch.
->>
->> Link to v2:
->> https://lore.kernel.org/all/20260930160607.2674980-9-b-padhi@ti.com/
->>
->> v2: Changelog:
->> 1. None to this patch.
->>
->> Link to v1:
->> https://lore.kernel.org/all/20260929201746.4078803-9-b-padhi@ti.com/
->>
->>   drivers/firmware/ti_sci.c | 487 +++++++++++++-------------------------
->>   1 file changed, 170 insertions(+), 317 deletions(-)
->>
-> 
 > ---
 > 
+> Notes:
+>     v3:
+>     - Parse the size with kstrtoul(base 0) as well, so "0x1000:0x1000" maps
+>       0x1000 bytes instead of reading the size as 0 and unmapping, and
+>       anything after the size is rejected (Koichiro Den).
+>     - Both fields now use base 0, as before 21fbdc4d0b1e and as the rest of
+>       ntb_tool; document that in the usage comment (Koichiro Den, Dave Jiang).
+>     - Describe the AI assistance in the changelog instead of the tag used
+>       in v1 and v2, following Documentation/process/generated-content.rst.
+>     
+>     v2:
+>     - Keep rejecting a negative address: split at ':' with strsep() and
+>       parse the address with kstrtou64(base 0) instead of going back to
+>       %lli (Koichiro Den).
+>     
+>     v2: https://lore.kernel.org/all/20261127154157.3541-1-kaynak.oguzhan0@gmail.com/
+>     v1: https://lore.kernel.org/all/20261126031506.165973-1-kaynak.oguzhan0@gmail.com/
+> 
+>  drivers/ntb/test/ntb_tool.c | 20 +++++++++++++++++---
+>  1 file changed, 17 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/ntb/test/ntb_tool.c b/drivers/ntb/test/ntb_tool.c
+> index 7a88014..7a0f497 100644
+> --- a/drivers/ntb/test/ntb_tool.c
+> +++ b/drivers/ntb/test/ntb_tool.c
+> @@ -168,6 +168,8 @@
+>   * root@peer# head -c 7 $DBG_DIR/peer0/mw0
+>   *
+>   * # Map outbound memory window/check it settings (on peer device)
+> + * # (address:size; like the other numbers here, each may be decimal,
+> + * # 0x-prefixed hexadecimal or 0-prefixed octal; a size of 0 unmaps)
+>   * root@peer# echo 0xADD0BA5E:16384 > $DBG_DIR/peer0/peer_mw_trans0
+>   * root@peer# cat $DBG_DIR/peer0/peer_mw_trans0
+>   *
+> @@ -926,8 +928,10 @@ static ssize_t tool_peer_mw_trans_write(struct file *filep,
+>  	struct tool_mw *outmw = outmw_wrap->mw;
+>  	size_t buf_size, wsize;
+>  	char buf[TOOL_BUF_LEN];
+> -	int ret, n;
+> +	char *addr_str, *size_str;
+> +	unsigned long val;
+>  	u64 addr;
+> +	int ret;
+>  
+>  	buf_size = min(size, (sizeof(buf) - 1));
+>  	if (copy_from_user(buf, ubuf, buf_size))
+> @@ -935,10 +939,20 @@ static ssize_t tool_peer_mw_trans_write(struct file *filep,
+>  
+>  	buf[buf_size] = '\0';
+>  
+> -	n = sscanf(buf, "%llu:%zu", &addr, &wsize);
+> -	if (n != 2)
+> +	size_str = buf;
+> +	addr_str = strsep(&size_str, ":");
+> +	if (!size_str)
+>  		return -EINVAL;
+>  
+> +	ret = kstrtou64(addr_str, 0, &addr);
+> +	if (ret)
+> +		return ret;
+> +
+> +	ret = kstrtoul(size_str, 0, &val);
+> +	if (ret)
+> +		return ret;
+> +	wsize = val;
+> +
+>  	tool_free_peer_mw(outmw->tc, outmw->widx);
+>  	if (wsize) {
+>  		ret = tool_setup_peer_mw(outmw->tc, outmw_wrap->pidx,
 
