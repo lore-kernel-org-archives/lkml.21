@@ -1,78 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219256;
-	b=rkz4xUNxOFUGilgb3rSKKzjvNoZvz73n9YwdD+qYHIdbIrnkySPplqdJT85U0leG3fst
-	 n3Nh6HEYAQ5pzZ0TqjUgkX4CNZ7jb7Fp1XV30c2uIdX7SW27sTSbdvWvogGsOczzFy60i
-	 NkUkkCiT3ZFSgHhy06PC8ENYPPQ/7uBlIIbuKXkuB1x/7ujz2tv2vs3uEsudyvSFni9BV
-	 zzIXZ1jwg7oZ5++L9P1y5v0C8VnVBeUkO61ma66emHewuvu33uSclXwbuJnnoFhtcxuKm
-	 6NJB8WbS84/AeGqlmBI2LNzmovTX0CqaVDNAECebB/pN6jM+NCNL8kgsv++ipYUVuzw==
+	t=1796219267;
+	b=DtQedHynuJ0L3YTvC0od58x1IRqpSiKmKRL9VcAcoHxytgKaVSul7/ziQXtMqUsjmFoT
+	 Nm8Z0IIsUKY05dRLcFeDSsL1bbZfLI3/8ywufLCMBc6t77v41ZzQIID9aTF8L/671i1EK
+	 Hjn+u/nHDY+oVAXFU+IJEBjS4fCVR+1dNzEf2hJ0s1ldsKC2ts6AxFL1FztK42sj1tufx
+	 2gDuUEVgncf9mz2pSdzzGFtC+hESGbNultnd5hEnJ8OdTNy4gljwcF+U1mwEPTBSozPfg
+	 +EsvvtZMtmwxlt1nhqQD5jf3gXgTh+0FYNkh4xIXEew1ZiqunHaeumTqwrDOl5D2yaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219256;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CiXhhpeyKjRXCR4wqhB2lm3ygaKsv62MrzJFbL3zCUc=;
-	b=xd42kKGm3f1PAVbW2mObmPKtM8LFnJGeLgnHOUSHuYHAdUgmy8GCYyHSty643gbQr4+o
-	 1RZmbuY7BaESi19j5zC4zql5P9UfqmsMrWqT9/1ralb0NqDK5Lr+pxE9r7icp/HRjBo9T
-	 9W//5pIpVldYOUASsEN2QmZ169hCTYzSmpID1ao/VUgbTcJ0jALatYZhXGguUN6TSJpZf
-	 nLprvjl8+wouno3XRUxOEjV/e7e2BNSIauMgJ3z0uWCobnHr6XmxHGvr6UIf+CeN55PSs
-	 z9SwRZ/bbXWbRHwItdfP+7d6KOCr5q2DfcDp3e1Tuxd7Oak1JvqSzNCOTav6HAXTk1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219267;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=95VIbZHyLuwANTgBguKt2axDyRHmGau28YR2WFurTgM=;
+	b=oBKqCGY72bN+A0jwZ5+Y0Y8LhhTHkj10/28BBR5ORE1v2y+IQiIgR2WsnPLJ/C/tBUeZ
+	 nhrak3KgoNlpy2g8BLMxqf1jBvUTSpbRYUnF8HulsujnD2HB/SOvXtxkg0SHuakCXmBjI
+	 xA6uehgH2yxclRFw4HPEwi7LZqFs1dfN4djcIpiXTTIMyELobeZuqMhrzu85A8tkeCvoL
+	 z5NcEA77OehYcDzW32gxaPZu1I+CosymFa6Vhb6Fd/j6waTerquwlyJ3oRf7EFoGa3ZOM
+	 gdnptKOPCnkf2NqMjOCtbhmuAO6R7O6V9fZF9AMZdtB/D63SVYiiFv1AHZKzSvH1aiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ezJCj7YG;
-	arc=none smtp.remote-ip=148.251.105.195
-Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiWRyFOn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0BE1606A31A;
-	Wed,  2 Dec 2026 13:47:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0BE1606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24603606A322;
+	Wed,  2 Dec 2026 13:47:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ezJCj7YG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
-	s=mail; t=1796219253;
-	bh=OH2xPEvficnM99tWtKpoVS466piolu/9bEcYK39dDuk=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=ezJCj7YGoKSG405FjB6i01kTG5VajmUsYwy8H9dWyH02XOb+s7kYe62hJ6Zoa1Mcr
-	 Di830QbT4yBB1rQHdhFcPBtvAlFa/7PoJ466SsWs7Cb075rVuJDGCt5uPSangakBiw
-	 gePoA+wufpCvdhmYpW8ZH3Kuh+odRlGv7+34tKhN6bhA4VKKEp2xiFw0O0g+kq7z5Y
-	 33CYAx64r4FOwDOWfGSTKKe05el70a4cj0aN8CkQc04MW4zCjVJkC1XJDa2/ClUW3h
-	 YFVZpHhnxM4fYTY61vB4XjwfspykY+n4aABb3Zn5De6yfJff9lMkLj4egvxcIS03oA
-	 Fhd0eDyv0+Jzw==
-Received: from fedora1.home (unknown [100.64.0.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bbrezillon)
-	by bali.collaboradmins.com (Postfix) with ESMTPSA id EE3E217E079B;
-	Wed, 02 Dec 2026 14:47:32 +0100 (CET)
-Date: Wed, 2 Dec 2026 14:47:27 +0100
-From: Boris Brezillon <boris.brezillon@collabora.com>
-To: Philipp Stanner <phasta@mailbox.org>
-Cc: phasta@kernel.org, Steven Price	 <steven.price@arm.com>, Liviu Dudau
- <liviu.dudau@arm.com>, Akash Goel	 <akash.goel@arm.com>, Karunika Choo
- <karunika.choo@arm.com>, Lukas Zapolskas	 <lukas.zapolskas@arm.com>, Chris
- Diamand <chris.diamand@arm.com>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie  <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Sumit Semwal	 <sumit.semwal@linaro.org>,
- Christian =?UTF-8?B?S8O2bmln?=	 <christian.koenig@amd.com>,
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
- <xianzhong.li@nxp.com>
-Subject: Re: [PATCH v4 2/3] drm/sched: Add a
- drm_sched_job_add_dependency_unwrapped() helper
-Message-ID: <20261202144727.71174d87@fedora1.home>
-In-Reply-To: <812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
-References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
-	<20261202-panhtor-dep-skip-v4-2-f84482d7a49c@collabora.com>
-	<812d4ff157dfab49a019e85b04f609f10cfcbc5d.camel@mailbox.org>
-Organization: Collabora
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FiWRyFOn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F4981F000C1;
+	Wed,  2 Dec 2026 13:47:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796219267;
+	bh=95VIbZHyLuwANTgBguKt2axDyRHmGau28YR2WFurTgM=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=FiWRyFOnSTcfdQ1L00JP5Tn0J4P2sWhNSFRZaAH9lINypD3Z7m9my6utrmdxIoJHc
+	 l/qA5Su0Ksr0JuYxJbOP8RMDVpJkI/vqVkp6ZQob5Y0nmeXQ+aTLuGC1dcPU4djCYR
+	 MSNdsDcQ1mSOdLKlWkt4/d8Xmx+yULbpeDbLncEs4wWP6p+RX2olVQ9RFgLXEpEsH1
+	 R4+d7j0yARHGN+G9T8a55A4uKyavq7eIRgvZkReh+amCLZU4yKejic0cZDSATPF2Yd
+	 VvAB0zbhluD6tNqKuOq6zelF1z2H7NztAegUgrsnzs0TbFh7fR+IMDqbdCBwdzNL3J
+	 tE725pCL7WvMw==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+To: Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Borislav Petkov (AMD)" <bp@alien8.de>,
+	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
+	Zhang Peng <zippermonkey@icloud.com>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Zi Yan <ziy@nvidia.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>,
+	Chris Li <chrisl@kernel.org>,
+	Kairui Song <kasong@tencent.com>,
+	Kemeng Shi <shikemeng@huaweicloud.com>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Baoquan He <baoquan.he@linux.dev>,
+	Barry Song <baohua@kernel.org>,
+	Youngjun Park <youngjun.park@lge.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Sasha Levin <sasha.levin@oracle.com>,
+	Ingo Molnar <mingo@kernel.org>,
+	Peter Xu <peterx@redhat.com>,
+	Hugh Dickins <hughd@google.com>,
+	Axel Rasmussen <axelrasmussen@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Michal Hocko <mhocko@kernel.org>,
+	Qi Zheng <qi.zheng@linux.dev>,
+	Shakeel Butt <shakeel.butt@linux.dev>,
+	Yuanchu Xie <yuanchu@google.com>,
+	Wei Xu <weixugc@google.com>,
+	Baolin Wang <baolin.wang@linux.alibaba.com>,
+	Thomas Gleixner <tglx@kernel.org>,
+	"David Hildenbrand (Arm)" <david@kernel.org>
+Cc: linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH v2 0/2] mm: fixes for stale TLB entries due to delayed/batched TLB flushes
+Date: Wed,  2 Dec 2026 14:47:30 +0100
+Message-ID: <179621924204.4848.13404106535733158639.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
+References: <20261201-file_folio_flush-v2-0-994d587aec8e@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,80 +98,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026 13:53:58 +0100
-Philipp Stanner <phasta@mailbox.org> wrote:
+On Tue, 01 Dec 2026 17:25:04 +0100, David Hildenbrand (Arm) wrote:
+> These are the two remaining fixes from v1, whereby we fix two stale TLB
+> issues with TTU_BATCH_FLUSH during reclaim.
+> 
+> Patch #1: Don't defer TLB flushes when unmapping lazyfree folios. Handles
+>           mapping a new anon folio after reclaim discarded a lazyfree folio
+>           (do_anonymous_page(), migrate_vma_insert_page(), UFFDIO_COPY,
+>           UFFDIO_MOVE).
+> 
+> [...]
 
-> On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
-> >  =20
->=20
-> [=E2=80=A6]
->=20
-> > +/**
-> > + * drm_sched_job_add_dependency_unwrapped - unwrap the fence (if this =
-is a
-> > + * container) and add the resulting fences as job dependencies
-> > + * @job: scheduler job to add the dependencies to
-> > + * @fence: the dma_fence to add to the list of dependencies. =20
->=20
-> Not entirely true, this is the container containing the dependencies,
-> not the actual dependency. Right?
+Applied, thanks!
 
-It can be both: if it's a container fence, it's what you say, but if
-it's a singular fence, the fence is added directly to the XArray. It's a
-bit hard to express that in a short sentence, unfortunately...
+tree: mm/core.git
+branch: for-next-fixes
 
->=20
-> Maybe just call  it "dependencies" or "deps" and below "fence" then
-> singular, "dep"?
+Applied patches will appear soon in mm-next, followed by linux-next.
 
-Well, the fact it can be both a singular fence or a container makes me
-think we should keep the naming vague enough to apply to both. When you
-think about it, it is a single dependency we get passed. We just
-extract non-container fences out of it when we're being passed a
-container, and add the resulting fences get added the dep list.
+Please report any outstanding bugs that were missed during review, so we
+can either drop the patch series or decide how to fix it up.
 
->=20
-> > + *
-> > + * Note that @fence is consumed in both the success and error cases.
-> > + *
-> > + * Returns: =20
->=20
-> same nit, "Return: "
+It is encouraged to provide Acked-bys, Reviewed-bys, and Tested-bys even
+though the patches have already been applied. If possible, patch trailers
+will be updated.
 
-Will fix.
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. Further, this is not a guarantee that the
+patches will go upstream. If in doubt, please check the listed branch.
 
->=20
-> > + * 0 on success, or an error on failing to expand the array.
-> > + */
-> > +int drm_sched_job_add_dependency_unwrapped(struct drm_sched_job *job,
-> > +					=C2=A0=C2=A0 struct dma_fence *fence)
-> > +{
-> > +	struct dma_fence *inner_fence;
-> > +	int ret;
-> > +
-> > +	dma_fence_unwrap_for_each(inner_fence, fence) {
-> > +		ret =3D drm_sched_job_add_dependency(job, dma_fence_get(inner_fence)=
-);
-> > +		if (ret)
-> > +			break;
-> > +	}
-> > +
-> > +	dma_fence_put(fence);
-> > +	return ret;
-> > +}
-> > +EXPORT_SYMBOL(drm_sched_job_add_dependency_unwrapped); =20
->=20
->=20
-> But makes sense to me.
->=20
-> With the docu:
->=20
-> Reviewed-by: Philipp Stanner <phasta@kernel.org>
+[1/2] mm/rmap: don't defer TLB flushes when unmapping lazyfree folios
+      https://git.kernel.org/mm/core/c/1bde274f
+[2/2] mm/vmscan: unlock unmapped folios only after the deferred TLB flush
+      https://git.kernel.org/mm/core/c/aa304dfe
 
-Thanks for the review.
+-- 
+Cheers,
 
-Boris
-
+David
