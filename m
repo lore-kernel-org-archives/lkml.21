@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=133.167.8.150
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239335;
-	b=M2LLmg/uCGqiu7WH/hTGKc5DYhJpmq48AY3SxEXZgdedh9ncXAgqGCeHb7zusvR7pXaX
-	 JR3E77aDMCi9tm+aGtPEdfuWYlNNvaXKlhJpXtNaf0aODNexS0+L7Yyo+dcnAE0RvYuto
-	 HqhWJ9OBUAwh+d99SiXjqYoKxJbcRPv5fi+qgUdUCO5x845bSr5ViSqbQ2V7QkCowl1Ee
-	 gq/QRL+CSwhvnFd58qVFOVbEFwthyRYQ2ognQ0mRJKTxZwNStvY7vQw6NYNFavL8J8zQc
-	 GY6LQ2bDiPrvh3rbRWBBLN5Z4reNnf0MmhLWcCB7GP/x3AhvUquhkjqICM+svLFxc5A==
+	t=1796239343;
+	b=RibRsJBtOWv1GsCMJJlnOqQ1Q+xxjYkomgm/FC+cvjl7fS4JNFLXcR+LDvtl52pCJ3Wi
+	 BtTRUXeM16hYlZwKV0+6h6oSH4c3kKDt/QlArcOj2Mpg7CigG/Uj1GsGWcGEnnNrfiGcA
+	 sr1VC6w/jPQ46rR548lxnDMMms0mc+KJiKA+X0iYapsLzkCtp0CyvFwBZTSY9ptKRxSRZ
+	 DURmaIg2H5zMrojOfKRf/L3Sqimg6m3KKRNZFC4qAQ4H3JsOVFQzP/ZbgbEIvCgGrAb/p
+	 FQfvz6Uurn32GI5O6+aAE9PjaswfOlIeFEu8NscuzPjknvGgsqJTZtTL2NJjnTxQdgw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239335;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=YCg9fhEmWjr9zo82Ip3ik5gU42dzbjnxuD4B+WYbuRc=;
-	b=5oTWeD8LkhZZoIETF8l2ilxjgeI3YVspczgocRSkulUBEm9uy/kOw9PXNqeBpaRXpSOO
-	 fWtCoRq76eMES7U79D8jeHGrpfa/+D5Y+fDeouR290WG6HfzvtoA0KiqtBHK8woVDo32Q
-	 PJQ2IjDcKwPKjVxagU7+Gx9EJ2ZQPocKT+WLVM2sdcuqgUTn7kG4EtXQmbeM+TzEBg3ay
-	 S4bJOYJrBmyagVC7GDrRciDytcUajNXedybNCS4yakHbHHy1FqAc5YArsP0N2acuPz42w
-	 f5tz9KhFMbJnYpQ1jwiClOZqNNnFO9DhCi4c54Gi2Z5MpBVIBpRDWofzDgBVw4lC2sQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239343;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=TmfMBhfaad98D9SaPZcz0wnawIPUpdaDdz/dEEwTlDY=;
+	b=DGk47leGuHcdf+briZq4dLPoJWjKBl7MAb3J9q29qyHNLbp2CzUUHAcR9AsEeDxoJFRR
+	 7evWQqXiS4c0kn6qJEsGxuP1d1QGoNx1Sgb12x9BmXl2PgkJniJg7NPG2YAeFU2LY+fyI
+	 kfPpRXVeDaPnshAAqu3jnrwL/x/sqgBr22XIaplgDqddlwPoVHejP+34TjzaaWfT7i3Rs
+	 gc+npvImlHqREQceDfEExU3talueA7XEx5xKJjUqBn98aEzrrBwErAmEdN4rd5B5Cgo5O
+	 gHOwuSPP+lQPgu0uT1n86m4eLJbTDWGxx2i/mwtxL3exXEbAFoTZmSJDvEdyZVUhqEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mgml.me;
-	spf=pass smtp.mailfrom=mgml.me;
-	dkim=pass header.d=mgml.me header.i=@mgml.me header.a=rsa-sha256 header.s=rs20250315 header.b=tcP69FXP;
-	arc=none smtp.remote-ip=133.167.8.150
-Received: from www5210.sakura.ne.jp (www5210.sakura.ne.jp [133.167.8.150])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol870kPa;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5659E606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:22:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5659E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=mgml.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mgml.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EE1DC606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:22:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mgml.me header.i=@mgml.me header.a=rsa-sha256 header.s=rs20250315 header.b=tcP69FXP
-Received: from NEET ([104.28.236.130])
-	(authenticated bits=0)
-	by www5210.sakura.ne.jp (8.16.1/8.16.1) with ESMTPSA id 6B2JLVSO026271
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NO);
-	Thu, 3 Dec 2026 04:21:31 +0900 (JST)
-	(envelope-from k@mgml.me)
-DKIM-Signature: a=rsa-sha256; bh=YCg9fhEmWjr9zo82Ip3ik5gU42dzbjnxuD4B+WYbuRc=;
-        c=relaxed/relaxed; d=mgml.me;
-        h=From:Message-ID:To:Subject:Date;
-        s=rs20250315; t=1796239291; v=1;
-        b=tcP69FXPHxvq+/pjOdtYKer/kAdBOUfz2EjPSuGGgDYULMaXGDN4EUTR5Q4JC7g6
-         ds2CYulZvxq+KMqX4oUvizUZlMHVHcYH5PvaRl1Pbdv9LArN8IjENVnN1SDO55xm
-         7QtKjZ5lGpM3tgdJQQBYDki4mxSTFGMNGIrWp10zhR5gsc9ZltRCP/gbSaOgOSDA
-         qWe08RwE7CTT9Dyz+KF2eXDx2lmLoMeDzXik1Q4khyV1xHIWf/wxZ+3WsAr54pZs
-         TSLIAQnI0GpZbTQnPmmH/twoEo4hwgXX4vOttUcc5r9ZwdTYvTKLqa347OClnMzV
-         Qy/xbzw5t5kL4ENnvU0hXA==
-Message-ID: <8d84fe3f-1853-4ff3-99d7-72575f11672d@mgml.me>
-Date: Thu, 3 Dec 2026 04:21:31 +0900
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ol870kPa
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B2401F00896;
+	Wed,  2 Dec 2026 19:22:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796239342;
+	bh=TmfMBhfaad98D9SaPZcz0wnawIPUpdaDdz/dEEwTlDY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ol870kPaPA0V8Mky3aCEDsYj9l8mLnjJtgnzrwrsBdYOyCKA6pL5EB4N+t6A8VTnh
+	 HryJMPjRkwp9s9qh4c3MufnQFBWkOSTblNgrIOCEYuiseIs40RD7pof/oOehN94H0f
+	 OzKdTh1ykQ9+Dl3SuPHZg60YNfts810mqpUPEP2N2MGXSx3v2oHjJUvB/0XzhgcOJV
+	 JJTvlfkeTz82eXqmmbogkI9bIDmhmhjOArD1fD5m8cTI/fHKYwsBrqRyMzvCmS0lHE
+	 31eqpiqrnkQBVUe68h3ZiIAno2hQqaiEpm7nVdq7VzlqKM8+TV+IqrVYYOGcQR+GWs
+	 kZy5jRTv/N3BQ==
+Date: Wed, 2 Dec 2026 19:22:20 +0000
+From: Harry Yoo <harry@kernel.org>
+To: Michal Hocko <mhocko@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+	David Rientjes <rientjes@google.com>, Ben Gardon <bgardon@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, mhocko@suse.com, Andrew Morton <akpm@linux-foundation.org>, 
+	linux-mm@kvack.org, LKML <linux-kernel@vger.kernel.org>, 
+	Chris Mason <mason@kernel.org>
+Subject: Re: [PATCH 07/10] memcg, oom: wait for rcu_call callbacks before
+ retrying reclaim
+Message-ID: <axBt-bpsIh1CqjJL@thinkstation>
+References: <20261202095450.296675-1-mhocko@kernel.org>
+ <20261202095450.296675-8-mhocko@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,41 +61,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] nvmet-tcp: report a bounded MDTS instead of "no limit"
-To: "Ing. Alfonso Kuen Arroyo" <gerencia@idkmanager.com>,
-        Maurizio Lombardi <mlombard@arkamax.eu>
-Cc: hch@lst.de, sagi@grimberg.me, kch@nvidia.com,
-        linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <DLJ4T2GRQSA7.1NN9YA9M8XUDK@arkamax.eu>
- <178982875024.43804.2680537645505838340@idkmanager.com>
-Content-Language: en-US
-From: Kenta Akagi <k@mgml.me>
-In-Reply-To: <178982875024.43804.2680537645505838340@idkmanager.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202095450.296675-8-mhocko@kernel.org>
 
-Hi Alfonso and Maurizio,
+On Wed, Dec 02, 2026 at 10:54:00AM +0100, Michal Hocko wrote:
+> From: Michal Hocko <mhocko@suse.com>
+> 
+> In a memory cgroup with a small limit, the OOM killer can kill a task
+> while most of the limit is taken up by memory that is already queued to
+> be freed after an RCU grace period.
+> 
+> Memory that was passed to call_rcu() stays charged until its callback
+> frees it. The task_struct and the credentials of an exited child are
+> freed that way. With MMU_GATHER_RCU_TABLE_FREE, so are its page tables.
+> Reclaim cannot free such memory, and call_rcu() does not throttle its
+> caller.
+>
+> So tasks that fork short-lived children can fill the limit with
+> memory that only waits to be freed. When a charge then fails at the
+> limit, try_charge_memcg() reclaims and drains the per-CPU stocks. It
+> then calls mem_cgroup_oom() without waiting for a grace period.
+> 
+> Call rcu_barrier before retrying the charge after unsuccessful reclaim
+> (slow path) to reduce this potential issue.
+> 
+> Reported-by: Chris Mason <mason@kernel.org>
+> Signed-off-by: Michal Hocko <mhocko@suse.com>
+> ---
 
-Thank you both for working on this issue. We encountered I/O errors when 
-using a recent kernel as an NVMe/TCP target, which we suspect may be related 
-to the issue discussed here.
+I was wondering why we have to call rcu_barrier() for every retry
+instead of just once before OOM. Retrying memory won't free page
+tables anyway.
 
-Is there any ongoing work on this? If helpful, I'd be happy to send two patches:
+Apparently sashiko wondered it too.
 
-1. Implement nvmet_tcp_get_mdts() with NVMET_TCP_MAX_MDTS=10 (4 MiB), 
-   matching the existing command-length limit.
-2. Update the NVMET_TCP_MAXH2CDATA comment from “16M” to “4 MiB”.
+>  mm/memcontrol.c | 5 ++++-
+>  1 file changed, 4 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/memcontrol.c b/mm/memcontrol.c
+> index 84f4a8fd4d16..a8dd933273c8 100644
+> --- a/mm/memcontrol.c
+> +++ b/mm/memcontrol.c
+> @@ -2800,8 +2800,11 @@ static int try_charge_memcg(struct mem_cgroup *memcg, gfp_t gfp_mask,
+>  	if (nr_reclaimed && nr_pages <= (1 << PAGE_ALLOC_COSTLY_ORDER))
+>  		goto retry;
+>  
+> -	if (nr_retries--)
+> +	if (nr_retries--) {
+> +		/* Wait for any potential call_rcu memory freers */
+> +		rcu_barrier();
+>  		goto retry;
+> +	}
+>  
+>  	if (gfp_mask & __GFP_RETRY_MAYFAIL)
+>  		goto nomem;
+> -- 
+> 2.56.1
 
-Setting MDTS to 10 would fix our failures and avoid the 2 MiB case 
-discussed in the thread: a command exceeding the proposed 1 MiB MDTS but still 
-being accepted by the 4 MiB guard.  General MDTS enforcement could follow separately.
-
-An LLM-assisted review also suggested that passthrough MDTS calculation may bypass 
-this callback. However, I haven't reproduced that case, so I'd leave that path unchanged 
-for now.
-
-Would this be a helpful way forward? I'd be glad to coordinate with your plans.
-
-Thanks,
-akagi
+-- 
+Cheers,
+Harry / Hyeonggon
