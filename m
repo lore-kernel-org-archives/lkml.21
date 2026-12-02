@@ -1,97 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796174322;
-	b=1XWo2yLySSCVcf/+72SYtq+xcv34GVorTewSSY0h1gmOraV/rcR1Kvi34i4RZoZyxpWJ
-	 OOEfk4jbMHP0Xk7deA4GwZoWJuhtOpqcg4bdDkPthJQnykFUp6U2T0CWtRO6ws6WWlxEu
-	 hUqtb0oDJzvTHLM1M0FH6M6KIUxt9IJCbfeseV+IRzdzNe39392+SXRMb872I0mWNqZVr
-	 IT+HA3uhq/1Xw0a/SMwKcFtIwPjWg6oYbj48f41jGW5vSb+wK+RxN6z3M2Ftys6pPaQAL
-	 GN7bWtPocnWFlmZEmyygBEgfXg/pun1vWhkOWg9OxXvU4qCi4Kq0I++7yqIWdQyVzvA==
+	t=1796174343;
+	b=NPeLkCQFilwX84NCtAWYHBmEu8YNf+UfG41LyHSY+iZp5Po1gmb/mBwl9O6xmQrCE0HV
+	 +HMvmJt32RsZp8hKM6MrNtGl6y8OD+bpFafDm7VPpl/ab16tywz+9ptsyB7vrF+e71bsC
+	 CNgqOBvNDykI6pwuS1IHZpnRsCJ+/2VntRipum4COF8RTZF9cr6LgrM5v/MQFVhXDH89p
+	 7JmsY6Bm3ujLPCfjDjIlbnHqGDrUTNe72FkmY474rCfNFHUaDgHdqWIl4Vif0PHbXamQo
+	 XSBFhErhJjcrW5a9migybKnw7WIh1YVHr8sksR/fZ7opNvOcIoskPBiM0R6aG0Ms58A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796174322;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=+ghyuaDJJD2TeNWsd5re9JoEC7jGQ1YHrL5EOeB+t1g=;
-	b=TfurJNNTZnDtZquamD0Rw+tsUe0vAvNyVPN8CL/HPhr9TwE0k87vjl3aefvSvxVvFTiw
-	 vIsHbwn3ZfMlKOHkLo20riQIhvffmpyVW1XtGS6dTDqUn4yckmpqzEZh5XSqLJ3a13E6C
-	 dCMTKTTbK+jw6DGcxToFU4Zlai6Ueua/ONyf0HNgKwXFUUJv3zI7GTs9k3KM96ztW43Nu
-	 kbEWwmAR6wofQhFz+8En8MQ3UWzMFAUixS+D+jbMshwsv0ismroSBZhIaCew8wcU/kaGM
-	 zUunXkliWLIX+gmoOCXKrz5GKS+V71aVBmX70MztEtIuKSrN1s2sgQUwnYrLvTo/3qg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796174343;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=57m2aRe5sbhBo8YvC+YUDqjP6lI5kT+4gO5iP110Ujs=;
+	b=NMjWZ3i91caGoN+Pp4Kw2wQGLDMMtQHSeI+6p6amUqJ6PNsqY/g+tyoAWHL7CrPIS2dY
+	 g2qb9NBQWRs7Ok02sQ19U4gLkrkhMA2onLJRNyRBgQOg2AhQmFSNMFzsb1fzJ8keygmsZ
+	 eBB71mAfZfgZn0iIC3oteUe4exsFxu2ZEJfRiN7bDpf7F9/XmofrEUi2OimtRRRWl+SbE
+	 FhKcPjH39YFDekSaMs3Its920wtMojhTdvC8AR9dGmVqqfLYuMcd3dMLusMeV4+bRz+If
+	 tPCG1/FD/0/1S1b6tKlWPezMKYMHuEPCatTlRarAa5U9o3ZRMZ0Fo+bqsfXYOoES/qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z4tGvxAN;
+	arc=none smtp.remote-ip=91.218.175.142
+Received: from mta0.migadu.com (out-142.mta0.migadu.com [91.218.175.142])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 144F7606A323
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:18:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 144F7606A323
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so119244965e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 17:18:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796174310; x=1796779110; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+ghyuaDJJD2TeNWsd5re9JoEC7jGQ1YHrL5EOeB+t1g=;
-        b=fGBLkoNDcwmPo90AAJ7u4CJHnfA2FX7fzmA3CTKKfKXTI+YoZEgH3yJYdj9Z3u8YM9
-         ETT4pOJm7oWM5gJj10+SnZGP579mUyHcWdreEdIqVLiQOOtFj9zLWylkzD0Rknv3q0HM
-         d1VRT+CP5ueugJfWnQpI9Zp01S+QphuceseXNtauWIMOE87mG05/yHx8fzS9w2cmXKCD
-         /Kv53fAF3g6wUabPn8Qc9LL3tJqFc7JxiHNnFU1BRYl5GyqhMNSDkqrn2LJdHx6kRJw9
-         OE2aggBWyfUsZZGgK7V25pjSTzQHAznFl1WWkE1/5DIdvLVsVGptSIP0Hrp/RWbWZV55
-         MweQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796174310; x=1796779110;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+ghyuaDJJD2TeNWsd5re9JoEC7jGQ1YHrL5EOeB+t1g=;
-        b=Ihhqj8LZvErcKWyVC7FUeI7jDxVfZqQY+y+uoalBSFsteVKUWicl19767zVH1KtDI6
-         hzNdBnnV/kcST+rN3NioIItxIDacg8iAZmKFOjOGXl1aN1jnYn2sV4fpLnRIKAijpA6y
-         G3oJejVUYtb763/RjTWcQIwh4bSBdKL9bj6eKUXvy3Q4HPg1ALLTuJG9/TNi+ETkFneZ
-         LWiucHzw/Twk1IEjhDa4PpxmN7tN9LdkgWoQCMXSeQrqgx8zpgo9g+GennvO2CBJuCkx
-         RWUQInxLkRROmvrCYhA+Zb0ZWm0upxaxNredAki9KD+muutYyimP8emI6MjXK0Dx51wR
-         ayjQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUsngXRkwssw1BCLeW7WmCnDgGoNhR9FYkLNcEFULH2hJRPTaKPmGmMLhQYrieZv9n0BMsfLD7yfPeVPw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8cD66dyZJiMODpRlQt0yotxvENT1qBPazmWCSX8ykTg6DqwWbp
-	H2qjFp1e6Ghau8K3AgVGt5ekpQeCsdbrcsRQTHYVs0hcvpXDoAKusoSN
-X-Gm-Gg: AZFdTZfZvh8N/4hUFjjUbpHg5xmBzerfLUj2KVQHVTVXqD0+i45HLI0oNY5N6LyX7b5
-	72Aqv06iCCw6MkeMQeZ3Jz3EXio2xrjwtjSZW9lnSb8N8BBUgUUAZxBbJKO/3MaPBmLtlKM3Ymg
-	y2vqWqOvu+17CGBiIPZcmvYx88infNyxgGOiTiwCccxS8dnTbF1pkV+Cc85rv/rwmjqP9AnA6Tv
-	fRBLB3/2++nFWiF1qoSgTNfs2NbVeFierHG2Bjo5H11BrJlgpG6onoDsvCSqMNczWyUL7nNKf2D
-	nW8RVZ4uAxTonSWoSeQtWetC95Pc9BeORF0QspjsfSC/+rwGAWW/ME44hjvhlg8XrJsDk2vdl0u
-	aBW7zbkLZ3slEbDZxAmZDzaD+t7T2w9B5EKGa3NOIuwHCg7jIyA/mr2zw7b/aJKDWhFCtZemtA3
-	w/ZT4udyergfWsssn6dqqW5LIdq7p1gb552QYFIRKurBlj9KfiqiAtNLXd2lwZmkWJmCAa0+4W7
-	SPq4PcxDGYfD/IaNdIwsc9iNM/0rhCgGn9aDQLJ75rlm70zdHAqk3fe55j6MpsapYcqQLQBIurD
-	d0ddOIAoPPnAk6/r/LmuxZwUybCLX7eE97whF9PNeLuPR3S5dc3B01Lr1O8mgxbY844Qh33rjMZ
-	sd/RaD8pcu+1uSIJQd3npQ6BplhdJSbigsaAcqfQ8LLksKUXyM3E1PPkKIp9keCVUUrDWAgf4Vx
-	3OVcH/Iz5COS2FZ5v/IVnah+Yyer3+3B93SXAVSFoWWpyqQvM=
-X-Received: by 2002:a05:600c:4e87:b0:4a7:6bc7:f778 with SMTP id 5b1f17b1804b1-4bb88938d38mr793436345e9.30.1796174310300;
-        Tue, 01 Dec 2026 17:18:30 -0800 (PST)
-Received: from MacBook-Pro-von-Karl.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1052883905e9.2.2026.12.01.17.18.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 01 Dec 2026 17:18:29 -0800 (PST)
-Date: Wed, 2 Dec 2026 02:18:28 +0100
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Song Liu <song@kernel.org>, linux-trace-kernel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] tracing: Keep preemption disabled until the recursion
- bit is cleared
-Message-ID: <aw9xHDH3z3yI3sRL@gmail.com>
-References: <20261113011333.20813-1-kmehltretter@gmail.com>
- <20261124111425.487a2ec8@gandalf.local.home>
- <awymd-hlDBuj_JRD@gmail.com>
- <20261130113108.293e4d1d@gandalf.local.home>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C4A3606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 01:19:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C4A3606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Z4tGvxAN
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=HfQVmGNyiWmFEVgpcGZ/FAKp39T3M+L+eYu+XQnVCfs=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796174340; v=1; x=1796779140;
+ b=Z4tGvxANtWezNyRl0yVebM5CtLqcXOX0+qwPl0aXAbwidcO6/q+Vzfg31M+kBCWySM3s50eu
+ 0k/+b9uU6DP04cb69n1x5gR6Fle175XWT6bO0n7SaTNWzyUQQtnaUeOxrIzz91/NIJ9QaO3drED
+ pDsrFf5hbFj7s+ZIRFMSIm/Y=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id c5a5d7cad2492226;
+	Wed, 02 Dec 2026 01:18:59 +0000
+X-Mizu-Trace-ID: c5a5d7cad2492226
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <6fd8cc9d-57e7-46ee-ba38-df4e8e3132dd@linux.dev>
+Date: Wed, 2 Dec 2026 02:18:57 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,47 +58,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130113108.293e4d1d@gandalf.local.home>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/3] jffs2: clean up xattr refs in jffs2_del_ino_cache
+ instead of BUG_ON
+To: Richard Weinberger <richard@sigma-star.at>,
+ David Woodhouse <dwmw2@infradead.org>, Richard Weinberger <richard@nod.at>,
+ linux-mtd@lists.infradead.org
+Cc: linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Tristan Madani <tristan@talencesecurity.com>,
+ syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com,
+ Tristan Madani <tristmd@gmail.com>
+References: <20260501110246.50647-1-tristmd@gmail.com>
+ <20260501110246.50647-2-tristmd@gmail.com>
+ <5hmscKuSR3ughce1aoesBg@sigma-star.at>
+Content-Language: en-US
+From: Haris Iqbal <haris.iqbal@linux.dev>
+In-Reply-To: <5hmscKuSR3ughce1aoesBg@sigma-star.at>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 11:31:08AM +0100, Steven Rostedt wrote:
-> > Would you rather drop the patch, or go with one of these?
-> > 
-> >   1. Send the partial fix above as v2 (keeps your check, fixes >99%,
-> >      leaves the two short interrupt windows).
-> >   2. Reorder as in my patch using small noinstr helpers for the count
-> >      updates (closes both windows, objtool checks noinstr on x86, loses
-> >      the runtime check, adds a helper call).
+
+
+On 12/1/26 23:45, Richard Weinberger wrote:
+> On Freitag, 1. Mai 2026 13:02 Tristan Madani wrote:
+>> From: Tristan Madani <tristan@talencesecurity.com>
+>>
+>> jffs2_del_ino_cache() triggers BUG_ON(old->xref) when an inode cache
+>> entry still has xattr references.  This can happen during unmount:
+>> generic_shutdown_super() calls evict_inodes() before put_super(), but
+>> jffs2_evict_inode -> jffs2_do_clear_inode -> jffs2_xattr_delete_inode
+>> only clears xrefs when pino_nlink == 0.  For inodes with nlink > 0
+>> at unmount time, xrefs survive past eviction, and the subsequent
+>> jffs2_del_ino_cache() hits the BUG_ON.
+>>
+>> Replace the BUG_ON with a call to jffs2_xattr_free_inode(), which
+>> walks the xref list and frees each entry without writing delete markers
+>> to flash.  This is appropriate during unmount since the flash state
+>> will be reconstructed by the next mount scan anyway.
+>>
+>> jffs2_xattr_free_inode() already exists for this purpose and is used
+>> by jffs2_clear_xattr_subsystem() in the put_super path, but that
+>> runs too late -- after jffs2_del_ino_cache has already been called
+>> from evict_inode.
+>>
+>> Reported-by: syzbot+44664704c1494ad5f7a0@syzkaller.appspotmail.com
+>> Closes: https://syzkaller.appspot.com/bug?extid=44664704c1494ad5f7a0
+>> Fixes: aa98d7cf59b5 ("[JFFS2][XATTR] XATTR support on JFFS2 (version 5)")
+>> Cc: stable@vger.kernel.org
+>> Signed-off-by: Tristan Madani <tristan@talencesecurity.com>
+>> ---
+>>   fs/jffs2/nodelist.c | 3 ++-
+>>   1 file changed, 2 insertions(+), 1 deletion(-)
+>>
+>> diff --git a/fs/jffs2/nodelist.c b/fs/jffs2/nodelist.c
+>> index b86c78d178c60..9af269b78b241 100644
+>> --- a/fs/jffs2/nodelist.c
+>> +++ b/fs/jffs2/nodelist.c
+>> @@ -459,7 +459,8 @@ void jffs2_del_ino_cache(struct jffs2_sb_info *c, struct jffs2_inode_cache *old)
+>>   	struct jffs2_inode_cache **prev;
+>>   
+>>   #ifdef CONFIG_JFFS2_FS_XATTR
+>> -	BUG_ON(old->xref);
+>> +	if (old->xref)
+>> +		jffs2_xattr_free_inode(c, old);
 > 
-> Why are disabling preemption before the checks anyway. It's not the checks
-> that are causing the issue, it's the setting of the bits themselves.
+> jffs2_del_ino_cache() can get called under a spinlock, but jffs2_xattr_free_inode() down's a semaphore.
 > 
-> Why not this patch which disables preemption *before* setting the bits,
-> which should give you the same results?
+> Thanks,
+> //richard
+
+I was able to reproduce the above BUG_ON hit described.
+
+One alternate way to solve it would be to move the free into 
+jffs2_do_clear_inode().
+
+diff --git a/fs/jffs2/readinode.c b/fs/jffs2/readinode.c
+index 1caabff9dc91..9ff780e5f65f 100644
+--- a/fs/jffs2/readinode.c
++++ b/fs/jffs2/readinode.c
+@@ -1439,8 +1439,10 @@ void jffs2_do_clear_inode(struct jffs2_sb_info 
+*c, struct jffs2_inode_info *f)
+
+         if (f->inocache && f->inocache->state != INO_STATE_CHECKING) {
+                 jffs2_set_inocache_state(c, f->inocache, 
+INO_STATE_CHECKEDABSENT);
+-               if (f->inocache->nodes == (void *)f->inocache)
++               if (f->inocache->nodes == (void *)f->inocache) {
++                       jffs2_xattr_free_inode(c, f->inocache);
+                         jffs2_del_ino_cache(c, f->inocache);
++               }
+         }
+
+         mutex_unlock(&f->sem);
+
+
 > 
 
-This is simpler and avoids the preempt_count updates on the rejection
-path and gives the same results.
-
-That said, your triple-fault concern still applies here, since the
-recursion bit is still unset when preempt_disable_notrace() runs.
-
-I tested your patch on x86_64 (with and without VMAP_STACK) and arm64.
-With the transition bit disabled it matches my patch (~90% fewer
-recorded recursion sites) and the ftrace startup self-tests pass.
-
-On fault injection, a traced call right after preempt_disable_notrace()
-is still caught by the current ordering. Your version hangs with
-VMAP_STACK and triple-faults without it (under both TCG and KVM).
-Keeping the transition bit does not help.
-
-On the other hand, switching preempt_disable_notrace() to the real
-traced preempt_count_add() hangs the baseline too. Paths like
-preempt_schedule_notrace() already rely on it not being traced.
-
-So if you're fine relying on preempt_disable_notrace() staying
-non-instrumented, I'd rather go with your version.
-
-Thanks,
-Karl
