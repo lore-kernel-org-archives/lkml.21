@@ -1,49 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796233807;
-	b=AaiKAHrDGfjRK8XZ/+d0gnF/Xg/cwZCqANlYkgciqjVjvebwwvK+PCtpjnIvb3x0xCYk
-	 9hu+J0be6cqUvOegby3KYaasHu9wrFWPLvXiT0PhT5iyGRoAiPINvoEQaSh5Mdg7zKi8q
-	 PF2KC9aZjv7N77pSTfvcHj+3jMV5VeH2gLOOcpWVDZWBpNyhTvdHicpo59e9wsc0c4deN
-	 2AVqSg2auB8ozsSBkkKDiAKNQFTCgJbfapaFxs4PsPlj7N3qsbzwO4JK2+4FMnsuDfpk5
-	 dXRNvb9TSLR+HRoMTwjbtd+8W2Zq15SC0s09wTHDB1ONN74FSoBmfFhJjGTyz4sC12Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796233807;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=pXMEptBKrfC+vfLwXocXt734WQ/51jDjWfNRalC7pQU=;
-	b=hzGR1OSMGPf3rhp7l97dlu0wFyYrztIwLl95G6zuhAG3YKkjr3qQMtEYPaxi246VXgWP
-	 HUHKWmT27WdXEL+LdDnl9fOB9mSvmw7ZMR6F2qpXBnBQwKtJApswXqe9/anvOe4ECcYPZ
-	 M51AMDq4SfqQccUFyH3CncPrd9ARjn8uNWKWKa8Vx6qA5BONioG4CzS9Drl5gYrxdCwkp
-	 qvTSfTqsS8kkNQL3a/wqC0HgMiT6dQ7lSDjnQx+ADENqB5C1EqGxCR/eHNh48xQ/siuU6
-	 rQ847/2jLeksCPI5lOlTuL8mxtPeP+c+6IWCLCakI9ZZES+qSh66ElAOzR5XIYE4uQg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HltYlvkU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796233827;
+	b=ECYRJxHn9CdbBz1+nD2itZG40tdN8DgB8uhvVGokVsyXoS/Fq4M+Dsv9b/2N+qv6UDVU
+	 U1SvVF9PEgBO66ONc5HbTtBnOky/2n7giUZFKfUq3wcK+pIvF9b6oaxQqC+o424j1cr6U
+	 Lt5Xk5SrQwZ6GtzxdkLBXgOds5dkVInYf9Nxd3FIH5Pqsgxi2hGiVipaoFo9ZYJkoMRH8
+	 DFJuTf521tdfFHYdCQunbcua2DM0KsKS01vP1tbDUrUKcyABJYqNvD4Q5wNWvelON0WZp
+	 TvQiulRIGA1HBczn8rqU18d0mgAPiK7KQSh3NtWfwUg/SSqnN2zE5Nb5sf5d42EpXSQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796233827;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=jk+bt4p30cGu4jrssYERUbtfl33ZGXRQyS7XnLltm/c=;
+	b=GBOFHJ4X5KJ2UMOgnlPU6298Ci8LB4xb3DsiDbNuGLeJn0DUvXM74G2uAL978bHgqWGO
+	 K0wB17qSOUEkmty0ZYWRw89zirlNru6ojRuBIziZX2qAq7G1Rbfc5F9NAKa7S0Z7WGqkh
+	 beovUy1zoAnQtFd3LrkPAAbTiestUDdXcVHBoxg1M14izyWJFgw/YOCwQw6PaxLgsVEhw
+	 LXoQ54aUxvJ2VHz6TKPboPHE+ssY2Py/6ibUdcGOt1yuBfvcLj3Z3jP681sM3ncva+D2F
+	 cH3iJAzCUfg1chf1yR5EnhAmmwsoogZI3DJUdEp1LCql7oipqZ7OtSJ81PlLPmuW0fg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSjCVSkV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.42
+Received: from mail-ej1-f42.google.com (mail-ej1-f42.google.com [209.85.218.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74FEF606A322;
-	Wed,  2 Dec 2026 17:50:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4098A606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:50:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4098A606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HltYlvkU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00E1D1F00893;
-	Wed,  2 Dec 2026 17:50:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796233807;
-	bh=pXMEptBKrfC+vfLwXocXt734WQ/51jDjWfNRalC7pQU=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HltYlvkUp1rayqCdJ9tl8EsdDTP5E/Pwy87OQda1+IFd1ycJmiy2XqvR/2EHS5WYy
-	 cuk9kWbB8MLRlvVy/RNzviwQ1a97/bxi16LhhGY5mmg/OwNOm6IgiQunNj4jrz9Ma5
-	 EfK018rtXlf5eK9hciF5X3VPrC4uWd/tyyAe3Km/YUe81+fz8kw6c02CCAIGz8aDIw
-	 BxBH+YBwqZJUfpbvxZ20j0xKvcHnd8wpajdLVktG5GyTFEV9DIcelP2OPTp3w1Oom9
-	 xjObEJOI5snWRqX1xcWnPBbihZ5j6PDq0iNBZx8tn+ZkgDtzhrxMkQ3c+iqwcc0OpH
-	 Wvp3PgAXuAJ8Q==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id EB9A43808236;
-	Wed,  2 Dec 2026 17:50:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HSjCVSkV
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c516a1623d0so1734146066b.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:50:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796233826; cv=none;
+        d=google.com; s=arc-20260327;
+        b=HSeBduF7XCdrWfIyVdcG2f1ETTqy7eL1gI0hdbDYJUSFVuRXYL/ftUM0jW4mnjKHrh
+         S3jfK1VTBLPoSm8FuN1Lz+cfu6LnkJ8SGXOzN7obhJ6PUyHukAu6U5sC+JRSVLgQgYvM
+         j9AqX2RHZXa0qA+fzA7BCflflLf6icjs82Dn0alpNJJf1VVsmN9m9+NhKZGW7RAuSQTr
+         lMrM7RkEewB/TuDFA6VN2i6g9ROYBET6uLXNne9dnN6OU37zBCyqAWupwiN66xWr62CQ
+         a5AD4f0LiDtXz44Cx2LWBkUTx6r4xJs/H+aunv6KlEJVZWmsWtSWFqOdeh0/EdG94twt
+         0VxA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=jk+bt4p30cGu4jrssYERUbtfl33ZGXRQyS7XnLltm/c=;
+        fh=cvi9e687NNtOij8bET3HoOLmKeTVjxZUTzhihopSv4w=;
+        b=pvxezgBt3WUKlwaxMZHWVUhOy7qb9Alv1ntvCxjUTbyaSEjixAM477aAPJ+KY032Pq
+         hZ1zqdPeIuGQnBCkqMeYUdlm2dD6TvpE5bMHk+CR7GtzG0O52qG8RThNuC2i52R2okfd
+         KIZ6JBHCzcKUkKCYyjRPOzx5fMxORi8QMqvXGVG9XEMVnTyce6aFkCQaEJ/V8krDDwjf
+         4njaXwVcVW0sqzaEQotPu6AIT33wB2jUGEN/oAJ5t9CJjR8JzfIJHqlonNwsszRfrIBA
+         3JP92V4WpmDBQzzSzvO0ZwvOTvvr0aub8o6COLG+Gb66CrNfYacjPTlrnMCEFWRqGBHQ
+         qYTw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796233826; x=1796838626; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jk+bt4p30cGu4jrssYERUbtfl33ZGXRQyS7XnLltm/c=;
+        b=HSjCVSkVCV/T0dbeMIMkRNSmhfLjK+GYE1DnHBOOoWQCYK9wOqFmUwKCrBBMngq3dF
+         ntvzCAYnWunPZogzt9h/XN8zwyFdwMJqGxm2K/d3eYlNzQlT572jAujzVybdJhUtOv/a
+         /u8QtdcxS2e+fJWnL1o84qItYyIjSQ9qxOB0zNBqc3JX5kxjfW1HqGdo+VpPVBmxp967
+         it1q+PP+cGpK2Uo1ZqVwevL1PCP+/pYytkAeJ8ovAsWgLIvAfLwwExfdy5dlg/OFb3VA
+         aKsUtwyN4oQCwA5CWvVUNDhs05ZQ6thoxN3bcj2QLvZVLcSQTMsIbZvbmt40r5jP2EbY
+         KpFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796233826; x=1796838626;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jk+bt4p30cGu4jrssYERUbtfl33ZGXRQyS7XnLltm/c=;
+        b=taaJWHVngsRKewMYRWXto7ZpPWHo0RKu2B4/U6xSn34psDjMRfZvwBpLNKbtu5KDxq
+         OBkDL/94KQsLXUwL7kJEsE8DKFVACQdZUtNDVIelZ38e/i5PKFXYOQ8OH4ts7Rxzbill
+         Y7ZtHrOk3Bk0O7KhcBYLvpjUFaLclaMUNR5AFCc7XNp/JR4PQIpiq2ZlAgVVfThpNHss
+         NFT+l91yBgn8O7TZEAe2XyKuUWaE7V+XtEtuvUzEpF7PPMeQA3eJFtALQI6FsTI3q0/3
+         /NLy3kVx39uqGoLEFBwqherVc3DORULVeAmgTyynUpug1KfkbJ1M4AFOS8O98lYMiol2
+         UQdQ==
+X-Gm-Message-State: APuU4Z+s47wNW7FapMYe54rV1Kd2JkIqAkCfRXNAsI4QBk6swpATtR6N
+	XGMQYg7grqeIqir9NoKPLi3+r+ODGMFsa2TO22G8K7BiXdeKXNG8yAwnX37EWlMxEcW2Tt785l7
+	9xI0GMT46NoqyWjy8gPCCFw4C7cXeSFCcEniwHIk=
+X-Gm-Gg: AZFdTZcojA+mOvXBCw+btl05pK32jykRg5bLZI+GZJ+GZ41u+idYw2TVRoEGRB9ujcm
+	9t0+xKYh1ebMFrnNt1QgZ9oUbSvxp64tg4IEWjPTJw9vVMsMmuRxeWc+Sym/ZHhF70LMsYoHU4r
+	yW6Dllpnpv8fKcf8G3p2xMULHeIRZIOg9fInX7JVPkrkEcay3GQpR/Gdt0CScX5lfpFGJgA39MF
+	g/jC5ooQ/3RSNk+KIsXTcAwT0Cd7gh6ihrfxl8FYauujDOsVgzgJ22peU02Qano5bUnYy9KiBEg
+	RgkiXX/gL1Ta90RbGbFXNhjESqJUpF64azDif5t8HKeF5Da6XwWE1OQqPAgoIdvz+HlqwJADMYL
+	wXhXlXopCKy+9CUcIWg4IzPcJq0Zca5njwvgXBNV+PnIHHO+Vr8EInslI
+X-Received: by 2002:a17:906:994d:b0:c3e:cb50:b7c8 with SMTP id
+ a640c23a62f3a-c513a5e1cf5mr2775625166b.12.1796233825500; Wed, 02 Dec 2026
+ 09:50:25 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,49 +99,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH v2 1/3] Bluetooth: btintel_pcie: Add yoyo configuration
- for
- trigger tlv
-From: patchwork-bot+bluetooth@kernel.org
-Message-Id: 
- <179623380575.2098082.7121855335681830045.git-patchwork-notify@kernel.org>
-Date: Wed, 02 Dec 2026 17:50:05 +0000
-References: <20261202113103.69237-1-ajay.k.v@intel.com>
-In-Reply-To: <20261202113103.69237-1-ajay.k.v@intel.com>
-To: Ajay KV <ajay.k.v@intel.com>
-Cc: linux-bluetooth@vger.kernel.org, chandrashekar.devegowda@intel.com,
- kiran.k@intel.com, linux-kernel@vger.kernel.org, luiz.dentz@gmail.com,
- marcel@holtmann.org, stable@vger.kernel.org,
- chethan.tumkur.narayan@intel.com, lakshmipathi.k@intel.com
+From: =?UTF-8?B?0JDQvdC00YDRltC5INCT0LDRhtGD0Lo=?= <andrii2014hatsuk@gmail.com>
+Date: Wed, 2 Dec 2026 19:50:14 +0200
+X-Gm-Features: Aa3M54rAHkqGZRnsXssgcXOT3bZ_vUv7Nw93YUk0KcxdEGgg562vzdsFn8PcAVo
+Message-ID: <CAAYrM+rpjes5_HKJbGJ0Acp4wkDsL8Nj3mCfYUFt2yyyUyUK=Q@mail.gmail.com>
+Subject: [BUG] hp-wmi: Failed to apply initial fan settings and
+ platform_profile error on HP ENVY 13-ad1xx (board 83A7)
+To: platform-driver-x86@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hello:
+Hello,
 
-This series was applied to bluetooth/bluetooth-next.git (master)
-by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
+I am running Arch Linux with kernel 7.3.6-arch1-2 on an HP ENVY Laptop
+13-ad1xx (baseboard 83A7, KBC Version 39.35).
 
-On Wed,  2 Dec 2026 13:31:01 +0200 you wrote:
-> This patch enables TLV-based debug configuration for Trigger TLV
-> Type.
-> 
-> A Trigger TLV binds a timepoint to a 64-bit bitmask of debug region
-> IDs. It collects nothing by itself: it records which regions a dump
-> should contain when the matching timepoint is reached. Looking the
-> trigger up and acting on its region mask is done by a later patch.
-> 
-> [...]
+During boot and runtime, the hp-wmi and hp_bioscfg drivers report
+errors, and platform_profile fails to initialize:
 
-Here is the summary with links:
-  - [v2,1/3] Bluetooth: btintel_pcie: Add yoyo configuration for trigger tlv
-    https://git.kernel.org/bluetooth/bluetooth-next/c/2380d118c38e
-  - [v2,2/3] Bluetooth: btintel_pcie: Collect dump regions from yoyo region TLVs
-    https://git.kernel.org/bluetooth/bluetooth-next/c/b7e5315f30f0
-  - [v2,3/3] Bluetooth: btintel_pcie: Dispatch yoyo triggers at timepoints
-    https://git.kernel.org/bluetooth/bluetooth-next/c/738af1958d2e
+hp-wmi hp-wmi: Failed to apply initial fan settings: -22
+hp_bioscfg: Returned error 0x4, "Invalid command type"
+platform_profile: Failed to get profile for handler hp-wmi
 
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
+Could you please advise if board 83A7 needs a quirk or board entry in
+hp-wmi.c, or let me know what debug information (such as acpidump) I
+can provide to help resolve this?
 
-
+Best regards,
+Andrew
