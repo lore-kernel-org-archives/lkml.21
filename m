@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796234552;
-	b=v3U0F0uJxdliWVDURSzMeBUzC9g08NoM0sDVnHQPBZvLIheT7qTH09SiGHSnWPgzXu01
-	 uALfr7O9qE4mgrm7sI5lTH5KpPDporZI2XqK8WuK1tFuwNTSCjK55GV+Dq6ueMB20Ezu/
-	 InmqTxzGIDBPkqkFtu5rRL46931V0MITMlyX0JTdyCkF+/cF1ZSNoTQUWmtLN982PTnUB
-	 lY1l/NSUq9UqES6xz/SKLCvXD2ddS/A5VfexnHU5PXoHSj9lQWGaVeJaizU6bkY/yDC/0
-	 os3BHroeo94WmTfFwCOE9UKV0DUkgqaZMblWAbCW4MRHirhhNYbCGY/S7IM/LsEu8KA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796234552;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:MIME-Version:References:
-	 In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pNAnJESkPWfkITlo2v6e4Qf8wOkdie4ngUtKFBrAaV0=;
-	b=iBQ1rVxbm5nU91rf7C2WDC4NlWuk4R+atSPQcfpS67Xjf19/pDmsrlzE0jwK1iVSt7t+
-	 e6nJGLfv98ilGoZhStCnBbheGQMLPW8HY+4C5Zp3mom4bHhAatksf+pOhcJ99Oibs8lyK
-	 9t3cSGxcQhq0kn4ywYJLSJwnXCZJUDQrbmJK8pYtx+hSjxDS49WmLYfMPWZwYq5qK6c7y
-	 8JbwrBVGkVfDxf6gxfhjoO+KrOOsWKu7M1oNApRNSj+pDyHgBXE15gwnloNHic7wqpjCT
-	 hRpyIcjO5JL9opH+CQGAZEUXbf0Yp/qUcYaCp09Y1H78e4WSpCVxhCk0IZvSC2m6hmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Hh+YAZE/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796234559;
+	b=3rsn20KGnhU9PzwoecNpEdzO0tqsSCax2cvOEWnNN/1/vTpllIJgSoGkf4FeF+iY5uD8
+	 XRvjBXqE33l6icqqJ176H3rfiknbtnatbFEUysl/6xXhGAqSnQEX/LViXWiliZZy8UQNq
+	 cT4L3biHp/fgpWADMPquVR4T+VS+ghqEaX1W4GZ1CeCzFu557f9HwTYwnVfMiKV1Fyj9s
+	 cGqsnNKk/bb9Xkg1JnlwybneTMCuUsOJzpzgYqUuRAtJQYhR5Ar/Vu566bjyZRW42AQ87
+	 7YnH12FDa+T2aIWG6X8v+qIL1bp2ndGKeVjfGFpXZb+8PK22BS0y4Y1RuvcPBLmkWow==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796234559;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=4EwWM8uRwRF8w68aKpP+79ZVqFf/8cXUBEdReHNE/B8=;
+	b=dQWy3CGE1GVkmGMOA9WERPBvvDyP4JuTF8cBnAPPahOqYCIuZS0Nv3vfNbnmR5NABM34
+	 c0hcJ1gxhbtcw1EGqGKF59exVuNSXoKBV3fxXoGKMZ6xtWQbDoIFYWPfc/rdSQ4B8r+Co
+	 Q3oYobvkshkbxu/MG2lfmpQhrkUzFMO6q2/A6bH7Fe29KR2YiwxU6bNQXZJYUXyEcEDLB
+	 r9S5Hv1dllNyWt/XG5UP832xd4VNCxHFhDQH5zsePClDSkXcuwHrlUZ9DcjY4Aa7Ro5kt
+	 XUyjSADlFg+n0apa2Y9oYH6PhijSSgDSzdrStZT8VPM9jHmAxLFkfDWrEdpjbTcwlFA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3E7A606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:02:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3E7A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Hh+YAZE/
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so120011315e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:02:31 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796234550; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lkVVwpNFQljakvnDb7R/nM+0eMRTbuqTbIoLS6W4AyJO7dpRVBfclJppXQl40t4B8m
-         R65GnT02h+77aJt/Qsvloq8Vq0C9YUdEHdEeumaZI1S5SMLeepYeh0zPZw0nrTbn2kZs
-         HlriAPza0OO4vXK94oCdexwRIuk9bLGpsFqBNhghss+tD+VrPRlT8Q3wCvUpWcp/CawO
-         4FaXbjmpQQn3o56j20F3uLIL9t3coqluYtR4eqKt8OX5lrPJExzUNhrRTha0RvR7fymZ
-         sjYKCkRQhlfPlEI3xWTTj80z6yrDbtd10kTSVRNf1gxwIFpui8Sn/fRCc0LuNjGTUsvy
-         sN3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=pNAnJESkPWfkITlo2v6e4Qf8wOkdie4ngUtKFBrAaV0=;
-        fh=4k2h5HlketKzLJqj8BkfH6bfirMhjIfBoMnW97RFZsQ=;
-        b=j+FI8edrRYZpnZ9ik+hhCE1JZjU5tDYThRBVtnhi9gl3JMaBHVHj3FQc6c18Mi8VEE
-         Q6digHhs8DUMbiz8HjlMNrIscqT7AiTk+FGgPMREXBJcNmwCe81Z70pDaBzoRBgF7L7K
-         ZAQpcji81+YQQUxfSxSfsmYRx/u6Y77RgLWM7Nf94mvbrF9ERHIOEsDsnh+wjz0fY00O
-         L7xP7TGBX77FgxERXDGZDA51iB63fpiac+S0999lumlenim/TVKBG/iICdzteH8JlIcf
-         xPmUuTB5UmfcXDPtdDPLBfJp46abhZji3STioYX8nUdgghjMdcas80/vFkBgQPW/r0CA
-         BsFA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796234550; x=1796839350; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=pNAnJESkPWfkITlo2v6e4Qf8wOkdie4ngUtKFBrAaV0=;
-        b=Hh+YAZE/fgk5zG7ZFBagi99n6JkBDnPPiK8qfiCruMI3Rvuij4+vw2TRbJSIYHl9Te
-         z1lWv/rr4hY0J/LpHlBB6Rt0+rkGRYv1SGUxQPPfRsbCJ2g6FcHdBiRcOJq1vEeh9vxu
-         KWmrbWbLEQnAYg1otQQBPP5klxfYAscE5CKwTAhJqRlj6cs5vYp0SkC9jewqv2AmUC84
-         9sqFB3Upx6xNoArrJRdcDNJFbv/TPDoC/RwXBDCm9HY64LklwzkXKPGxf/SeMZSBh8XL
-         /KsYot/ggdAwgMSdyxJsuO5UVahkiTNLvJbH+Pvgo1EdBqf2ZNAbsC/NZSD453JUOtR3
-         N+ww==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F335606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 18:02:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F335606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-4f8281066c4so16026551b6e.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:02:38 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796234550; x=1796839350;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=pNAnJESkPWfkITlo2v6e4Qf8wOkdie4ngUtKFBrAaV0=;
-        b=uyjP+D79VPXYtjO15Oulk5m65DS0YY7wec62IsjaA7ay2wDNraeVPwS6iAYtY2uNTp
-         KwD4qhkOv0WMqY0nUoBB2Ojej2VfuhPPaRPOGpOhN536+mS9e6c0orPaxVgox2jD5z2g
-         HkXiPJkNOO06npI8TWvNUUoSqLTPde6UscIyvq2GMD08R/ZykJ1F86sJNyYk+r+daLuP
-         LFhiFroL9fX9AwNwIKdedYgzkxvDOOdakpQLVxLilyAqqcX1njYEzAiSYQq+1hf/fh5X
-         WBxJ74s4dXOiTMyjMijMpvn5CJp4z7A+ZnLst8NL1ZXJlSYxAe6dNI6/1f2Slfmi1DlJ
-         WiOA==
-X-Gm-Message-State: APuU4Z9bbt2RUSmEVrQWYtp6IVbbYSswewuC67hh72xZPOBnjJ9IuJFX
-	wcUTVLt+ts02GwOtMt6iYZce8UCXgPAbRHn+HJj08/A3+0IoJkk5PlOSFi35KkCevVmqGW17QFR
-	6Efg8SjDnwKMwZE706VA3/jbR+B1DiU4=
-X-Gm-Gg: AZFdTZecQVLcgnTlgZo2C1u1YwmDikr6xkrWggCQpid4Irydk6t1HOj639dTTNGFqrj
-	hoJ/XnTVTcpcKY6N++8GHv3pg/2D5A1faE99rCscYUSzuf/pWv+CwmFvRw5CZSBl/VE+E4gfFFi
-	cPWsfZV2GoX5BrCXhdKXGufQAuvS90o1kd+5iX+WVj1Zlg5ZKg5GFZ3ODDvu17MvDLW+Ax/HQZ9
-	9vmjZWFoYk4Swx7zptMcJlD6Ys/RF70/xoYPBhrL7Ib4mZxj32XqsfaiDsOWc9SAlU9s0Cr1pU5
-	5csRht82PTeLEna3hMcA8aiAkLqX7dSeljHE0Jl8cGzMcJ8/B9pzYZIS57W5gWJaniVYdnndyIZ
-	m6KuterX5eSkQdHsFY8kVyLlCMq8CCc0T4zwytg==
-X-Received: by 2002:a05:600c:5306:b0:4bb:6ac0:6dc1 with SMTP id
- 5b1f17b1804b1-4bb887c994cmr765230445e9.2.1796234549655; Wed, 02 Dec 2026
- 10:02:29 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796234557; x=1796839357;
+        h=content-type:to:from:subject:message-id:in-reply-to:date
+         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=4EwWM8uRwRF8w68aKpP+79ZVqFf/8cXUBEdReHNE/B8=;
+        b=b5DD4YtBK4j132H5z3QXw6ety9agTJAdHqKgF4k5Ylem0R6zmcJjmVL7dE/ywIWzhb
+         b+4Kmb3w1KWgDCuyhot9V9FSeHHlgPlxF1kZodV6lZRl4fbfPWNH9I73+S0WWkgx3RTX
+         bFrZ9+AHtZEfh6CQZCVilNIUBsVkE3VaivjKBMe9sCvbIpZLx+dJQGom2xS3aOvwTEnq
+         wdYGyx2+cbVdSibl1/eW2AOLgH9Y6zYAiOUk2Jsz15dnceyAuz6CS+w743bth1BL59G7
+         L2zYTxqg4JfkTaZvR1/fZs50cG/Gqx3D/RfALQ/X/oI74kToNuTx5QN5927KSTgsYCC+
+         voTw==
+X-Forwarded-Encrypted: i=1; AL+hErEY1Re/Im/bxxlPajAiaMvHNoASloQZ89ioXC2eICgtYjCtZ626i3Ezwv2kubPBzxL9fpc7Viclb9Q9qE4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++gurGZxdI1Jd5VRyVx5ujOUpQ4snkjzTXVSbF5wQH3yRBqj9L
+	0sS5cepwtGEldSl2To792u0BAj9moAY0cqUpKZOGo145CwUPKzqqdx0EEevRCzIez+HGO/NMcpU
+	uaf8Va4zTg5E6Pnu/C1JV5CirWR6VMr/sT1mK8dbD1y8V8zxTvYBA2Nd2sis=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,81 +58,248 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202031533.1665444-1-ericcurtin17@gmail.com> <20261202031533.1665444-7-ericcurtin17@gmail.com>
-In-Reply-To: <20261202031533.1665444-7-ericcurtin17@gmail.com>
-From: Ryusuke Konishi <konishi.ryusuke@gmail.com>
-Date: Thu, 3 Dec 2026 03:02:12 +0900
-X-Gm-Features: Aa3M54ooV4BcrxbM1Kg9KC5eMK31mbexizIGZlCZ7P3i1aaldraQSkKuASkOGDg
-Message-ID: <CAKFNMokNiowLHgz-P01vteozchuOiwqUpAUth0x5O4Q1H8H4OA@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 06/22] nilfs2: Test PAGE_SIZE at run time in the
- rec_len conversions
-To: Eric Curtin <ericcurtin17@gmail.com>
-Cc: linux-kernel@vger.kernel.org, Eric Curtin <eric.curtin@docker.com>, 
-	Viacheslav Dubeyko <slava@dubeyko.com>, linux-nilfs@vger.kernel.org
+X-Received: by 2002:a05:6808:50a1:b0:55b:f8cc:aef1 with SMTP id
+ 5614622812f47-57a0a930345mr40491090b6e.15.1796234557667; Wed, 02 Dec 2026
+ 10:02:37 -0800 (PST)
+Date: Wed, 02 Dec 2026 10:02:37 -0800
+In-Reply-To: <6a4763e3.9dc7bc9d.3d5df4.0007.GAE@google.com>
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b105d3d.8e3793c5.1bab8b.136e.GAE@google.com>
+Subject: Re: [syzbot] [block?] INFO: task hung in read_cache_folio (6)
+From: syzbot <syzbot+9db0864859224b833108@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, blum@kernel.org, dlemoal@kernel.org, 
+	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	objecting@objecting.org, rppt@kernel.org, syzkaller-bugs@googlegroups.com
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 2, 2026 at 12:15=E2=80=AFPM Eric Curtin wrote:
->
-> From: Eric Curtin <eric.curtin@docker.com>
->
-> With arm64 boot-time page size selection PAGE_SIZE is not a compile-time
-> constant, so it cannot be used in #if.
->
-> Replace the #if (PAGE_SIZE >=3D 65536) blocks in nilfs_rec_len_from_disk(=
-)
-> and nilfs_rec_len_to_disk() with ordinary C conditions. The compiler
-> still removes the dead code when PAGE_SIZE is constant.
->
-> No functional change for compile-time page sizes.
->
-> Signed-off-by: Eric Curtin <eric.curtin@docker.com>
-> ---
->  fs/nilfs2/dir.c | 14 ++++++--------
->  1 file changed, 6 insertions(+), 8 deletions(-)
->
-> diff --git a/fs/nilfs2/dir.c b/fs/nilfs2/dir.c
-> index 7686ca9228fc..afc05387f946 100644
-> --- a/fs/nilfs2/dir.c
-> +++ b/fs/nilfs2/dir.c
-> @@ -38,21 +38,19 @@ static inline unsigned int nilfs_rec_len_from_disk(__=
-le16 dlen)
->  {
->         unsigned int len =3D le16_to_cpu(dlen);
->
-> -#if (PAGE_SIZE >=3D 65536)
-> -       if (len =3D=3D NILFS_MAX_REC_LEN)
-> +       if (PAGE_SIZE >=3D 65536 && len =3D=3D NILFS_MAX_REC_LEN)
->                 return 1 << 16;
-> -#endif
->         return len;
->  }
->
->  static inline __le16 nilfs_rec_len_to_disk(unsigned int len)
->  {
-> -#if (PAGE_SIZE >=3D 65536)
-> -       if (len =3D=3D (1 << 16))
-> -               return cpu_to_le16(NILFS_MAX_REC_LEN);
-> +       if (PAGE_SIZE >=3D 65536) {
-> +               if (len =3D=3D (1 << 16))
-> +                       return cpu_to_le16(NILFS_MAX_REC_LEN);
->
-> -       BUG_ON(len > (1 << 16));
-> -#endif
-> +               BUG_ON(len > (1 << 16));
-> +       }
->         return cpu_to_le16(len);
->  }
->
+syzbot has found a reproducer for the following issue on:
 
-Looks good to me.
+HEAD commit:    9c9253b2eda8 Merge branch 'for-next/core' into for-kernelci
+git tree:       git://git.kernel.org/pub/scm/linux/kernel/git/arm64/linux.git for-kernelci
+console output: https://syzkaller.appspot.com/x/log.txt?x=17d61ce9580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=8a2c451d0965145f
+dashboard link: https://syzkaller.appspot.com/bug?extid=9db0864859224b833108
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+userspace arch: arm64
+syz repro:      https://syzkaller.appspot.com/x/repro.syz?x=10361ce9580000
 
-Since linux-fsdevel is not copied on this individual patch, do you
-expect us to pick it up through the nilfs2 tree rather than merging it
-together with the rest of the series?
-Either way, feel free to add:
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/e97e17cd8440/disk-9c9253b2.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/442e2353ae11/vmlinux-9c9253b2.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/5a8c4c1dadee/Image-9c9253b2.gz.xz
 
-Acked-by: Ryusuke Konishi <konishi.ryusuke@gmail.com>
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+9db0864859224b833108@syzkaller.appspotmail.com
 
-Thanks,
-Ryusuke Konishi
+INFO: task udevd:4760 blocked in I/O wait for more than 143 seconds.
+      Not tainted syzkaller #0
+"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+task:udevd           state:D stack:0     pid:4760  tgid:4760  ppid:4343   task_flags:0x400140 flags:0x00800011
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x13c/0x20c kernel/sched/core.c:7529
+ io_schedule+0x1c/0xe0 kernel/sched/core.c:8201
+ folio_wait_bit_common+0x69c/0xb38 mm/filemap.c:1327
+ folio_put_wait_locked mm/filemap.c:1508 [inline]
+ do_read_cache_folio+0x23c/0x5a8 mm/filemap.c:4171
+ read_cache_folio+0x68/0x88 mm/filemap.c:4221
+ read_mapping_folio include/linux/pagemap.h:1012 [inline]
+ read_part_sector+0xcc/0x708 block/partitions/core.c:724
+ adfspart_check_POWERTEC+0x94/0x5b8 block/partitions/acorn.c:451
+ check_partition block/partitions/core.c:143 [inline]
+ blk_add_partitions block/partitions/core.c:591 [inline]
+ bdev_disk_changed+0x6e4/0x117c block/partitions/core.c:695
+ blkdev_get_whole+0x15c/0x240 block/bdev.c:793
+ bdev_open+0x2b4/0x880 block/bdev.c:1002
+ blkdev_open+0x2d4/0x408 block/fops.c:682
+ do_dentry_open+0x5bc/0xfb4 fs/open.c:1000
+ vfs_open_consume+0x54/0x2ec fs/open.c:1131
+ do_open fs/namei.c:4851 [inline]
+ path_openat+0x1098/0x1910 fs/namei.c:5016
+ do_file_open+0x1c8/0x2e8 fs/namei.c:5045
+ do_sys_openat2+0x114/0x1ec fs/open.c:1443
+ do_sys_open+0xb0/0xe0 fs/open.c:1449
+ __do_sys_openat fs/open.c:1465 [inline]
+ __se_sys_openat fs/open.c:1460 [inline]
+ __arm64_sys_openat+0xa8/0xc4 fs/open.c:1460
+ __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
+ invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
+ el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
+ do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
+ el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+INFO: task udevd:4865 blocked in I/O wait for more than 143 seconds.
+      Not tainted syzkaller #0
+"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+task:udevd           state:D stack:0     pid:4865  tgid:4865  ppid:4343   task_flags:0x400140 flags:0x00800011
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x13c/0x20c kernel/sched/core.c:7529
+ io_schedule+0x1c/0xe0 kernel/sched/core.c:8201
+ folio_wait_bit_common+0x69c/0xb38 mm/filemap.c:1327
+ folio_put_wait_locked mm/filemap.c:1508 [inline]
+ do_read_cache_folio+0x23c/0x5a8 mm/filemap.c:4171
+ read_cache_folio+0x68/0x88 mm/filemap.c:4221
+ read_mapping_folio include/linux/pagemap.h:1012 [inline]
+ read_part_sector+0xcc/0x708 block/partitions/core.c:724
+ adfspart_check_POWERTEC+0x94/0x5b8 block/partitions/acorn.c:451
+ check_partition block/partitions/core.c:143 [inline]
+ blk_add_partitions block/partitions/core.c:591 [inline]
+ bdev_disk_changed+0x6e4/0x117c block/partitions/core.c:695
+ blkdev_get_whole+0x15c/0x240 block/bdev.c:793
+ bdev_open+0x2b4/0x880 block/bdev.c:1002
+ blkdev_open+0x2d4/0x408 block/fops.c:682
+ do_dentry_open+0x5bc/0xfb4 fs/open.c:1000
+ vfs_open_consume+0x54/0x2ec fs/open.c:1131
+ do_open fs/namei.c:4851 [inline]
+ path_openat+0x1098/0x1910 fs/namei.c:5016
+ do_file_open+0x1c8/0x2e8 fs/namei.c:5045
+ do_sys_openat2+0x114/0x1ec fs/open.c:1443
+ do_sys_open+0xb0/0xe0 fs/open.c:1449
+ __do_sys_openat fs/open.c:1465 [inline]
+ __se_sys_openat fs/open.c:1460 [inline]
+ __arm64_sys_openat+0xa8/0xc4 fs/open.c:1460
+ __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
+ invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
+ el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
+ do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
+ el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+INFO: task udevd:4939 blocked in I/O wait for more than 143 seconds.
+      Not tainted syzkaller #0
+"echo 0 > /proc/sys/kernel/hung_task_timeout_secs" disables this message.
+task:udevd           state:D stack:0     pid:4939  tgid:4939  ppid:4343   task_flags:0x400140 flags:0x00800011
+Call trace:
+ __switch_to+0x2b4/0x6e4 arch/arm64/kernel/process.c:792 (T)
+ context_switch kernel/sched/core.c:5615 [inline]
+ __schedule+0x13a0/0x2bd4 kernel/sched/core.c:7437
+ __schedule_loop kernel/sched/core.c:7514 [inline]
+ schedule+0x13c/0x20c kernel/sched/core.c:7529
+ io_schedule+0x1c/0xe0 kernel/sched/core.c:8201
+ folio_wait_bit_common+0x69c/0xb38 mm/filemap.c:1327
+ folio_put_wait_locked mm/filemap.c:1508 [inline]
+ do_read_cache_folio+0x23c/0x5a8 mm/filemap.c:4171
+ read_cache_folio+0x68/0x88 mm/filemap.c:4221
+ read_mapping_folio include/linux/pagemap.h:1012 [inline]
+ read_part_sector+0xcc/0x708 block/partitions/core.c:724
+ adfspart_check_POWERTEC+0x94/0x5b8 block/partitions/acorn.c:451
+ check_partition block/partitions/core.c:143 [inline]
+ blk_add_partitions block/partitions/core.c:591 [inline]
+ bdev_disk_changed+0x6e4/0x117c block/partitions/core.c:695
+ blkdev_get_whole+0x15c/0x240 block/bdev.c:793
+ bdev_open+0x2b4/0x880 block/bdev.c:1002
+ blkdev_open+0x2d4/0x408 block/fops.c:682
+ do_dentry_open+0x5bc/0xfb4 fs/open.c:1000
+ vfs_open_consume+0x54/0x2ec fs/open.c:1131
+ do_open fs/namei.c:4851 [inline]
+ path_openat+0x1098/0x1910 fs/namei.c:5016
+ do_file_open+0x1c8/0x2e8 fs/namei.c:5045
+ do_sys_openat2+0x114/0x1ec fs/open.c:1443
+ do_sys_open+0xb0/0xe0 fs/open.c:1449
+ __do_sys_openat fs/open.c:1465 [inline]
+ __se_sys_openat fs/open.c:1460 [inline]
+ __arm64_sys_openat+0xa8/0xc4 fs/open.c:1460
+ __invoke_syscall arch/arm64/kernel/syscall.c:35 [inline]
+ invoke_syscall+0x98/0x244 arch/arm64/kernel/syscall.c:49
+ el0_svc_common+0xec/0x23c arch/arm64/kernel/syscall.c:121
+ do_el0_svc+0x4c/0x5c arch/arm64/kernel/syscall.c:140
+ el0_svc+0x60/0x1d8 arch/arm64/kernel/entry-common.c:797
+ el0t_64_sync_handler+0x44/0x104 arch/arm64/kernel/entry-common.c:816
+ el0t_64_sync+0x198/0x19c arch/arm64/kernel/entry.S:606
+
+Showing all locks held in the system:
+locks held by pool_workqueue_/3: 1, on CPU#1:
+ #0: ffff800089aeb1e8 (rcu_state.exp_mutex){+.+.}-{4:4}, at: exp_funnel_lock kernel/rcu/tree_exp.h:311 [inline]
+ #0: ffff800089aeb1e8 (rcu_state.exp_mutex){+.+.}-{4:4}, at: synchronize_rcu_expedited+0x340/0x66c kernel/rcu/tree_exp.h:966
+locks held by khungtaskd/32: 1, on CPU#1:
+ #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: debug_show_all_locks+0x4c/0x188 kernel/locking/lockdep.c:6871
+locks held by kworker/0:2/875: 3, last CPU#0:
+ #0: ffff0000c002ad48 ((wq_completion)events){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #0: ffff0000c002ad48 ((wq_completion)events){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
+ #1: ffff800093ea7c20 ((work_completion)(&data->fib_event_work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #1: ffff800093ea7c20 ((work_completion)(&data->fib_event_work)){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
+ #2: ffff0000cf53a258 (&data->fib_lock){+.+.}-{4:4}, at: nsim_fib_event_work+0x198/0x320 drivers/net/netdevsim/fib.c:1490
+locks held by kworker/u8:6/1191: 3, last CPU#0:
+ #0: ffff0000c3ab7948 ((wq_completion)ipv6_addrconf){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #0: ffff0000c3ab7948 ((wq_completion)ipv6_addrconf){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
+ #1: ffff800094877c20 ((work_completion)(&(&ifa->dad_work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #1: ffff800094877c20 ((work_completion)(&(&ifa->dad_work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
+ #2: ffff80008ac11be0 (rtnl_mutex){+.+.}-{4:4}, at: rtnl_lock+0x20/0x2c net/core/rtnetlink.c:80
+locks held by klogd/4332: 1, on CPU#0:
+ #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #0: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: sock_def_readable+0xdc/0x5d0 net/core/sock.c:3737
+locks held by getty/4491: 2, last CPU#0:
+ #0: ffff0000d0cb10a0 (&tty->ldisc_sem){++++}-{0:0}, at: ldsem_down_read+0x3c/0x4c drivers/tty/tty_ldsem.c:340
+ #1: ffff80009331b2e8 (&ldata->atomic_read_lock){+.+.}-{4:4}, at: n_tty_read+0x350/0xffc drivers/tty/n_tty.c:2211
+locks held by udevd/4760: 1, last CPU#0:
+ #0: ffff0000c7eaa350 (&disk->open_mutex){+.+.}-{4:4}, at: bdev_open+0xc4/0x880 block/bdev.c:990
+locks held by kworker/u8:2/4778: 5, last CPU#1:
+ #0: ffff0000c004e148 ((wq_completion)netns){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #0: ffff0000c004e148 ((wq_completion)netns){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
+ #1: ffff800099e07c20 (net_cleanup_work){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #1: ffff800099e07c20 (net_cleanup_work){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
+ #2: ffff80008ac04868 (pernet_ops_rwsem){++++}-{4:4}, at: cleanup_net+0x108/0x6c4 net/core/net_namespace.c:684
+ #3: ffff0000d5e79650 (&wg->device_update_lock){+.+.}-{4:4}, at: wg_destruct+0x10c/0x2d8 drivers/net/wireguard/device.c:249
+ #4: ffff800089aeb0b8 (rcu_state.barrier_mutex){+.+.}-{4:4}, at: rcu_barrier+0xe0/0x578 kernel/rcu/tree.c:4002
+locks held by udevd/4865: 1, last CPU#0:
+ #0: ffff0000c7e22350 (&disk->open_mutex){+.+.}-{4:4}, at: bdev_open+0xc4/0x880 block/bdev.c:990
+locks held by kworker/u8:3/4928: 2, on CPU#0:
+ #0: ffff0000cbc6f148 ((wq_completion)bat_events){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #0: ffff0000cbc6f148 ((wq_completion)bat_events){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
+ #1: ffff800099e77c20 ((work_completion)(&(&bat_priv->tt.work)->work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #1: ffff800099e77c20 ((work_completion)(&(&bat_priv->tt.work)->work)){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
+locks held by udevd/4939: 1, last CPU#1:
+ #0: ffff0000c7eae350 (&disk->open_mutex){+.+.}-{4:4}, at: bdev_open+0xc4/0x880 block/bdev.c:990
+locks held by kworker/0:5/5028: 4, last CPU#0:
+ #0: ffff0000c002ad48 ((wq_completion)events){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #0: ffff0000c002ad48 ((wq_completion)events){+.+.}-{0:0}, at: process_scheduled_works+0x8d4/0x125c kernel/workqueue.c:3580
+ #1: ffff800094727c20 ((work_completion)(&helper->damage_work)){+.+.}-{0:0}, at: process_one_work kernel/workqueue.c:3472 [inline]
+ #1: ffff800094727c20 ((work_completion)(&helper->damage_work)){+.+.}-{0:0}, at: process_scheduled_works+0x8dc/0x125c kernel/workqueue.c:3580
+ #2: ffff0000c702e270 (&helper->lock){+.+.}-{4:4}, at: drm_fb_helper_fb_dirty drivers/gpu/drm/clients/drm_fbdev_helper.c:295 [inline]
+ #2: ffff0000c702e270 (&helper->lock){+.+.}-{4:4}, at: drm_fb_helper_damage_work+0x120/0xbc0 drivers/gpu/drm/clients/drm_fbdev_helper.c:336
+ #3: ffff0000c7240128 (&dev->master_mutex){+.+.}-{4:4}, at: drm_master_internal_acquire+0x24/0x78 drivers/gpu/drm/drm_auth.c:435
+locks held by syz-executor/17798: 8, on CPU#1:
+ #0: ffff0000d024e478 (sb_writers#6){.+.+}-{0:0}, at: file_start_write include/linux/fs.h:2765 [inline]
+ #0: ffff0000d024e478 (sb_writers#6){.+.+}-{0:0}, at: vfs_write+0x248/0xa0c fs/read_write.c:663
+ #1: ffff0000ec30ac80 (&of->mutex){+.+.}-{4:4}, at: kernfs_fop_write_iter+0x1b0/0x3b8 fs/kernfs/file.c:336
+ #2: ffff0000ca954788 (kn->active#56){.+.+}-{0:0}, at: kernfs_get_active_of fs/kernfs/file.c:73 [inline]
+ #2: ffff0000ca954788 (kn->active#56){.+.+}-{0:0}, at: kernfs_fop_write_iter+0x1f0/0x3b8 fs/kernfs/file.c:337
+ #3: ffff80008a3ee860 (nsim_bus_dev_list_lock){+.+.}-{4:4}, at: new_device_store+0x138/0x58c drivers/net/netdevsim/bus.c:184
+ #4: ffff0000f2480128 (&dev->mutex){....}-{4:4}, at: device_lock include/linux/device.h:1109 [inline]
+ #4: ffff0000f2480128 (&dev->mutex){....}-{4:4}, at: __device_attach+0x88/0x378 drivers/base/dd.c:1106
+ #5: ffff0000cc610258 (&devlink->lock_key#90){+.+.}-{4:4}, at: devl_lock+0x24/0x34 net/devlink/core.c:314
+ #6: ffff80008ac11be0 (rtnl_mutex){+.+.}-{4:4}, at: rtnl_lock+0x20/0x2c net/core/rtnetlink.c:80
+ #7: ffff0000ee8427c0 (&sb->s_type->i_mutex_key#3/1){+.+.}-{4:4}, at: inode_lock_nested include/linux/fs.h:1072 [inline]
+ #7: ffff0000ee8427c0 (&sb->s_type->i_mutex_key#3/1){+.+.}-{4:4}, at: __start_dirop+0xa0/0xf4 fs/namei.c:2924
+locks held by dhcpcd-run-hook/18205: 4, on CPU#0:
+ #0: ffff0000d11b1bc8 (vm_lock){++++}-{0:0}, at: lock_vma_under_rcu+0x1c4/0x498 mm/mmap_lock.c:339
+ #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: do_fault_around mm/memory.c:6101 [inline]
+ #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: do_read_fault mm/memory.c:6135 [inline]
+ #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: do_fault mm/memory.c:6278 [inline]
+ #1: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: do_pte_missing+0x8b8/0x2970 mm/memory.c:4800
+ #2: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #2: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #2: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: filemap_map_pages+0x180/0x1d34 mm/filemap.c:3947
+ #3: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_lock_acquire include/linux/rcupdate.h:309 [inline]
+ #3: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: rcu_read_lock include/linux/rcupdate.h:849 [inline]
+ #3: ffff800089ae59a0 (rcu_read_lock){....}-{1:3}, at: __pte_offset_map+0x4c/0x224 mm/pgtable-generic.c:302
+locks held by syz-executor/18211: 2, on CPU#0:
+ #0: ffff80008f813118 (&obj_hash[i].lock){-.-.}-{2:2}, at: __might_fault+0xb8/0x114 mm/memory.c:7607
+ #1: ffff0000f00b8270 (&lockref->lock){+.+.}-{3:3}, at: fs_reclaim_acquire+0xb0/0x110 mm/page_alloc.c:4405
+
+=============================================
+
