@@ -1,60 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796218523;
-	b=FtRjucCpU46gYVBTajtR9qUv85QzLv0L6CMgwnn9LLSfAEglVDTE4GP60BBrD9ykzi5Z
-	 R9WLUKg8gKG7LMlSXjko5cLP0cA3/7H4PTvVVX/zAj6doSeC5Mum4u4yDG9Ol4xk1UW7T
-	 tmdS1FUyVj71tmzaUoN7dTiNUzaZkSEz65DDgassUHF7gxOZWmLQHDkLm/CIHCMD6Rbga
-	 WKHzXqgUaIqWwdM5JgXeB3X48xa6AYdy4D4TxhiSfTmS5f7XOpS4k1UeQGK6PxdbjUSzI
-	 79Xf/mDm3T6TfUHd8hPyMfmcpO6t9pNMwIvho2ufn5QTIiEphlpRniMzfMAi5W6hRzg==
+	t=1796218593;
+	b=tLZhgxWbt73MlvkldH2rBdnS6i0eqB8Lq5yqiod4lN02r1bISK8iRkunmYy2//Wk1YEL
+	 rwZIS+Q8JmAxc4oRW5NigYH57pGe9AFy+0F43xfTNp2XX5pqVkquw6liAu7CTFcigekjK
+	 HnufZutFQFMMeNJvQ5V8XlvJirQsurLY0+UQZraQ/q060dTNutG0kh6jTOs4cIbU83pYh
+	 wwhcthwuAN94e/A0c7XcX1RbeqL2Ka0UPTC8OT4kWyTtG+XIOi3IvAI1fx4HLbH7PeyzQ
+	 1jP75wuOoQXFqxquc/B9KQ5zUYXEir9silZixm/ddZx8nb0AlxaXmbN4qf/6e/F5ONQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796218523;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-AI-Review-Draft;
-	bh=0EZ9GlQDsrAV6BagzIiZvYQSFnTPxThw6c9OJxceQTw=;
-	b=jSMdSRR27XxBj4oyVcponbNF0EmmFu9XKHLYThL3NHBSORNfIqP1M76/6jNlgWNRW7uj
-	 e5QfRyFSIuiZ8Yi0xZjLAza1bXPzY90Ei7scA5kf2q0b6hX8LVFBk1pF8o8pt1WGlSl2v
-	 cazL7KRwgTPctIn33H9qaKUUUEBNy05cRrTFRWIOk5CSunaA1bsiPM40LA09GGm6hBDbZ
-	 cdtieqEibAkq7a1PsdLE17EjJIADX1qe9FEi76ug2LV3jpNA7fFPbGwFpa9OgRFaBBUZw
-	 GeEVP1f8P5uu5IwrfdMRhzjJnEL78JAdJ/Gf0m5w6lNqSpmwAuMa1A9ufZPZviTuh2g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796218593;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=jjdScLFououM2LoN5bglgVuMXR/DqscvVXjvg72JGrc=;
+	b=A+vQ/Xq65H1ZdJN8nnRFFQIAz2ayiei0gqdij+cQePcbPHDu/pis7aA5yV9DAr63FPGz
+	 8UOLaHOl1HjGxBSWWWr0xjP47gIox74K4xYmHeodLoBMO7L5a6yZLda2PK2BLhUHKedlH
+	 v1kF1xs5EFBa4fjSEvtIF2guklTV83ToZVbWz4z2mSVuOFtyYgKQofPbqeoR9JhNtYG1G
+	 zraN1VR/zcJln3A55hnODoIFlipFfsvbH+dz9BJ3S/ITDc4tZMyy5gEhWfrntMiDxG+5T
+	 KJojNOJQEHs6HHupkd3SQ2M+aW0pvPqqA8/DXKJgf99Pch+SzRO2wHTwwcUWoQW7hBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb+5A15w;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HSHYfHn5;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E16B7606A31A;
-	Wed,  2 Dec 2026 13:35:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A86B606A31A;
+	Wed,  2 Dec 2026 13:36:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A86B606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xb+5A15w
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00CDD1F00893;
-	Wed,  2 Dec 2026 13:35:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796218522;
-	bh=0EZ9GlQDsrAV6BagzIiZvYQSFnTPxThw6c9OJxceQTw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Xb+5A15w7FsUiWD4j+vHcmzeFsg8Fb2SIn6tNhd1GqFewddXWmtTepkFlxG+tF55C
-	 fKFVe/pXrJNeboaEaqzDRLEuAIav5urC5DqWKc7FvklaECWHYNdqFUxeT1zSEM8E+a
-	 EQ7ve3LYp+O0o6nphV3D6rJJV5at+VyVUEypFrYOd1JH7Ky8cEIBF3DuPM/iDUv9gL
-	 M9Nf6X0WlyKTZfK7q79uKoAwb2MwdiMWHRSspejWcUPfXHRFdKZbm9357qcjmNdrpB
-	 t+fq8fMZvaGZ1xFKaSnYIHUgUPyhsaAsZQgqL+K4uJEOMzGM9bW1FbPuuIZCgEKT/3
-	 d3P41pyP6XvrA==
-Date: Wed, 2 Dec 2026 13:35:17 +0000
-From: Lee Jones <lee@kernel.org>
-To: Jens Emil Schulz =?iso-8859-1?Q?=D8stergaard?= <jensemil.schulzostergaard@microchip.com>
-Cc: Colin Foster <colin.foster@in-advantage.com>,
-	UNGLinuxDriver@microchip.com, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Richard Cochran <richardcochran@gmail.com>, mfd@lists.linux.dev,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH 4/4] mfd: ocelot: Read LAN9645x registers in a single SPI
-  transfer
-Message-ID: <179568544891.32537.5068972183702816273@kernel.org>
-References: <20261123-mfd-ocelot-add-lan9645x-support-v1-0-567d811fe1de@microchip.com>
- <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HSHYfHn5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796218590;
+	bh=zLrek6Rii4UzUMHIV9rtf5CcTgza1Ta5EVcjLPCcRew=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=HSHYfHn5Bfx6h2KI2u4lmBTHO4l7iFfAkXkmDJBfNtZuBSM66ys7gDNUwx5xQO7DC
+	 dUpjFUEuDChku+ASZLzFGS42b1/rvynPmOdgb4Lg3SIh3AgLtLvl/4apnH9RfteQwS
+	 qXwr8d1TO2ZwVvM6TOzNZzLS9ntB6zgkO3drurVUcFpRfinzu3XQORrmV+dIVHDp7n
+	 5YM0LPRCR1OPTtBw/rkYMNPv/hVV/yk4oEjeFCjlmsOkvk3XwvlnXKbeshjddgYD5P
+	 5As9RhKi5zvLNDi3+Irzql7za87BQEOz7uZckMDolivx27/PNd1m4kfFLXRzg/nmde
+	 mMGs6OWSS4oHg==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 44C6117E079B;
+	Wed, 02 Dec 2026 14:36:29 +0100 (CET)
+Date: Wed, 2 Dec 2026 14:36:17 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Philipp Stanner <phasta@mailbox.org>
+Cc: phasta@kernel.org, Steven Price	 <steven.price@arm.com>, Liviu Dudau
+ <liviu.dudau@arm.com>, Akash Goel	 <akash.goel@arm.com>, Karunika Choo
+ <karunika.choo@arm.com>, Lukas Zapolskas	 <lukas.zapolskas@arm.com>, Chris
+ Diamand <chris.diamand@arm.com>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard	 <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie  <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Sumit Semwal	 <sumit.semwal@linaro.org>,
+ Christian =?UTF-8?B?S8O2bmln?=	 <christian.koenig@amd.com>,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, Xianzhong Li	
+ <xianzhong.li@nxp.com>
+Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
+ insertion time
+Message-ID: <20261202143617.70bec705@fedora1.home>
+In-Reply-To: <132576bb9d5bac3f5a51f739436d2d2db4106341.camel@mailbox.org>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+	<20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+	<132576bb9d5bac3f5a51f739436d2d2db4106341.camel@mailbox.org>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,222 +82,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
-X-AI-Review-Draft: <20261123-mfd-ocelot-add-lan9645x-support-v1-4-567d811fe1de@microchip.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, 23 Nov 2026, Jens Emil Schulz Østergaard wrote:
+Hi Philipp,
 
-> A register read is three SPI transfers: the address, the padding bytes
-> and the value. The SPI controller handles each transfer separately, with
-> its own setup and interrupt.
->
-> Read the address, the padding bytes and the value of a LAN9645x register
-> in one full duplex transfer instead, which removes the handling of two
-> transfers from every read. The three transfer read works on the
-> LAN9645x as well, this only reduces the cost of a read. The transfer
-> buffer is allocated per regmap, so the regmap lock serializes its use.
->
-> With the interrupt driven Atmel SPI controller of a LAN966x host at
-> 25 MHz and a GPIO chip select, a register read takes 35.8 us instead of
-> 62.2 us, with a standard deviation below 0.1 us over seven runs of
-> 13800 reads.
->
-> Half duplex controllers and devices in 3-wire mode cannot transmit and
-> receive in one transfer, so fall back to the three transfer read for
-> them.
->
-> Signed-off-by: Jens Emil Schulz Østergaard <jensemil.schulzostergaard@microchip.com>
-> ---
->  drivers/mfd/ocelot-spi.c | 92 ++++++++++++++++++++++++++++++++++++++++++++++--
->  drivers/mfd/ocelot.h     |  3 +-
->  2 files changed, 92 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/mfd/ocelot-spi.c b/drivers/mfd/ocelot-spi.c
-> index 6d405627136d..4f2ef847c909 100644
-> --- a/drivers/mfd/ocelot-spi.c
-> +++ b/drivers/mfd/ocelot-spi.c
-> @@ -13,6 +13,7 @@
->   * Author: Colin Foster <colin.foster@in-advantage.com>
->   */
->
-> +#include <linux/cache.h>
->  #include <linux/device.h>
->  #include <linux/err.h>
->  #include <linux/errno.h>
-> @@ -45,7 +46,12 @@
->  #define LAN9645X_RESET_PADDING_BYTES	15
->  #define LAN9645X_REG_ACCESS_TIME_US	2
->
-> +#define OCELOT_SPI_ADDR_SIZE		3
->  #define OCELOT_SPI_MAX_PADDING_BYTES	15
-> +#define OCELOT_SPI_VAL_SIZE		4
-> +#define OCELOT_SPI_XFER_BUF_SIZE	(OCELOT_SPI_ADDR_SIZE + \
-> +					 OCELOT_SPI_MAX_PADDING_BYTES + \
-> +					 OCELOT_SPI_VAL_SIZE)
->
->  static const struct resource vsc7512_dev_cpuorg_resource =
->  	DEFINE_RES_REG_NAMED(VSC7512_DEVCPU_ORG_RES_START,
-> @@ -70,6 +76,12 @@ struct ocelot_spi_data {
->  	const struct resource *gcb_res;
->  	int reset_padding_bytes;
->  	int (*padding_bytes)(u32 max_speed_hz);
-> +	bool single_xfer_read;
-> +};
-> +
-> +struct ocelot_spi_regmap_ctx {
-> +	struct device *dev;
-> +	u8 buf[OCELOT_SPI_XFER_BUF_SIZE] __aligned(ARCH_DMA_MINALIGN);
->  };
->
->  static int vsc7512_spi_padding_bytes(u32 max_speed_hz)
-> @@ -105,6 +117,7 @@ static const struct ocelot_spi_data lan9645x_spi_data = {
->  	.gcb_res = &lan9645x_gcb_resource,
->  	.reset_padding_bytes = LAN9645X_RESET_PADDING_BYTES,
->  	.padding_bytes = lan9645x_spi_padding_bytes,
-> +	.single_xfer_read = true,
->  };
->
->  static const struct ocelot_spi_data vsc7512_spi_data = {
-> @@ -249,12 +262,78 @@ static const struct regmap_bus ocelot_spi_regmap_bus = {
->  	.read = ocelot_spi_regmap_bus_read,
->  };
->
-> +static int ocelot_spi_regmap_xfer_read(void *context, const void *reg,
-> +				       size_t reg_size, void *val,
-> +				       size_t val_size)
-> +{
-> +	struct ocelot_spi_regmap_ctx *ctx = context;
-> +	struct spi_transfer xfer = {};
-> +	struct ocelot_ddata *ddata;
-> +	const u8 *regu8 = reg;
-> +	u8 *buf = ctx->buf;
-> +	u8 *valu8 = val;
-> +	size_t off;
-> +	int err;
-> +
-> +	ddata = dev_get_drvdata(ctx->dev);
+On Wed, 02 Dec 2026 13:37:34 +0100
+Philipp Stanner <phasta@mailbox.org> wrote:
 
-Define and initialise this at the top.
+> Yo Boris,
+>=20
+> On Wed, 2026-12-02 at 12:34 +0100, Boris Brezillon wrote:
+> > All dependencies get added through drm_sched_job_add_dependency() or
+> > variants that call drm_sched_job_add_dependency() internally. At this
+> > point, the job is already attached an entity, and we can do the =20
+>=20
+> typo, attached *to* an entity
 
-> +
-> +	if (reg_size != OCELOT_SPI_ADDR_SIZE || val_size != OCELOT_SPI_VAL_SIZE ||
-> +	    ddata->spi_padding_bytes > OCELOT_SPI_MAX_PADDING_BYTES)
-> +		return -EINVAL;
-> +
-> +	off = OCELOT_SPI_ADDR_SIZE + ddata->spi_padding_bytes;
-> +
-> +	buf[0] = regu8[0];
-> +	buf[1] = regu8[1];
-> +	buf[2] = regu8[2];
-> +	memset(&buf[OCELOT_SPI_ADDR_SIZE], 0,
-> +	       ddata->spi_padding_bytes + OCELOT_SPI_VAL_SIZE);
+Will fix.
 
-Why not use memcpy()?  Or start from a pre-initialised space?
+>=20
+> [=E2=80=A6]
+>=20
+> > =C2=A0	}
+> > diff --git a/drivers/gpu/drm/scheduler/sched_internal.h b/drivers/gpu/d=
+rm/scheduler/sched_internal.h
+> > index 32d3ddb820be..b7afed36b915 100644
+> > --- a/drivers/gpu/drm/scheduler/sched_internal.h
+> > +++ b/drivers/gpu/drm/scheduler/sched_internal.h =20
+>=20
+> Personally, I'm not a huge fan of code in headers anymore since it
+> makes finding things more bothersome than when it'd be concentrated in
+> sched_entity.c; but I'm not sure whether the kernel has a policy on
+> that.
 
-> +	xfer.tx_buf = buf;
-> +	xfer.rx_buf = buf;
-> +	xfer.len = off + OCELOT_SPI_VAL_SIZE;
-> +
-> +	err = spi_sync_transfer(to_spi_device(ctx->dev), &xfer, 1);
-> +	if (err)
-> +		return err;
-> +
-> +	valu8[0] = buf[off + 0];
-> +	valu8[1] = buf[off + 1];
-> +	valu8[2] = buf[off + 2];
-> +	valu8[3] = buf[off + 3];
+For such simple helpers, it lets the compiler inline things directly
+rather than relying on LTO to figure it out (note that if both users
+were in sched_main.c, I would have put the helper there, but here we
+have one caller in sched_main.c and the other one in sched_entity.c).
+BTW, we have such inline helpers defined in header files spread
+throughout the codebase, so I'd be surprised if it was
+forbidden/discouraged. It's this sort of things where you have to trust
+you own judgment (is the helper short enough, is this violating API
+layering, ...). As for searching stuff in the code base, I think we
+have good enough LSPs with decent IDE integration that it shouldn't
+really be a problem. And for old school devs, "git grep to the rescue"
+;-).
 
-memcpy()?
+>=20
+> > @@ -122,6 +122,26 @@ drm_sched_entity_is_ready(struct drm_sched_entity =
+*entity)
+> > =C2=A0	return true;
+> > =C2=A0}
+> > =C2=A0
+> > +/**
+> > + * drm_sched_entity_can_skip_dependency() - Check if a dependency can =
+be skipped.
+> > + * @entity: entity the dependency will be waited on =20
+>=20
+> This reads confusing.
+>=20
+> "entity for whose job the dependency will be set"?
 
-> +
-> +	return 0;
-> +}
-> +
-> +static int ocelot_spi_regmap_xfer_write(void *context, const void *data,
-> +					size_t count)
-> +{
-> +	struct ocelot_spi_regmap_ctx *ctx = context;
-> +
-> +	return spi_write(to_spi_device(ctx->dev), data, count);
-> +}
-> +
-> +static const struct regmap_bus ocelot_spi_regmap_xfer_bus = {
-> +	.write = ocelot_spi_regmap_xfer_write,
-> +	.read = ocelot_spi_regmap_xfer_read,
-> +};
-> +
-> +static bool ocelot_spi_single_xfer_read(struct spi_device *spi,
-> +					const struct ocelot_spi_data *data)
-> +{
-> +	return data->single_xfer_read &&
-> +	       !(spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX) &&
-> +	       !(spi->mode & SPI_3WIRE);
-> +}
-> +
->  struct regmap *ocelot_spi_init_regmap(struct device *dev,
->  				      const struct resource *res,
->  				      const struct regmap_access_table *rd_table,
->  				      const struct regmap_access_table *wr_table)
->  {
-> +	struct spi_device *spi = to_spi_device(dev);
->  	struct regmap_config regmap_config;
-> +	struct ocelot_spi_regmap_ctx *ctx;
->
->  	memcpy(&regmap_config, &ocelot_spi_regmap_config, sizeof(regmap_config));
->
-> @@ -264,7 +343,16 @@ struct regmap *ocelot_spi_init_regmap(struct device *dev,
->  	regmap_config.rd_table = rd_table;
->  	regmap_config.wr_table = wr_table;
->
-> -	return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
-> +	if (!ocelot_spi_single_xfer_read(spi, spi_get_device_match_data(spi)))
-> +		return devm_regmap_init(dev, &ocelot_spi_regmap_bus, dev, &regmap_config);
+It's still confusing, I think, especially since there's no notion of
+job at this level. How about "entity that waits on this dependency"?
 
-Needs a comment.
+>=20
+> > + * @fence: fence representing the dependency =20
+>=20
+> Maybe call it dependency, or dep_fence?
 
-> +	ctx = devm_kzalloc_obj(dev, *ctx);
-> +	if (!ctx)
-> +		return ERR_PTR(-ENOMEM);
-> +
-> +	ctx->dev = dev;
-> +
-> +	return devm_regmap_init(dev, &ocelot_spi_regmap_xfer_bus, ctx, &regmap_config);
->  }
->  EXPORT_SYMBOL_NS(ocelot_spi_init_regmap, "MFD_OCELOT_SPI");
->
-> @@ -296,7 +384,7 @@ static int ocelot_spi_probe(struct spi_device *spi)
->  				     spi->max_speed_hz, OCELOT_SPI_MAX_PADDING_BYTES);
->
->  	dummy_len = max(padding, data->reset_padding_bytes);
-> -	if (dummy_len) {
-> +	if (!ocelot_spi_single_xfer_read(spi, data) && dummy_len) {
+I was just trying to be consistent with the existing helpers which name
+this parameter "fence".
 
-Comment.
+>=20
+> > + *
+> > + * Returns true if the dependency can be skipped, false if it can't. =
+=20
+>=20
+> nit: Official kernel doc style says that the return statement should be
+> marked with "Return: "
 
->  		ddata->dummy_buf = devm_kzalloc(dev, dummy_len, GFP_KERNEL);
->  		if (!ddata->dummy_buf)
->  			return -ENOMEM;
-> diff --git a/drivers/mfd/ocelot.h b/drivers/mfd/ocelot.h
-> index fa02590a5026..5d0301f0b194 100644
-> --- a/drivers/mfd/ocelot.h
-> +++ b/drivers/mfd/ocelot.h
-> @@ -32,7 +32,8 @@ enum ocelot_chip {
->   *			reset default of the chip around a chip reset.
->   * @dummy_buf:		Zero-filled buffer of at least spi_padding_bytes size.
->   *			The dummy bytes that will be sent out between the
-> - *			address and data of a SPI read operation.
-> + *			address and data of a SPI read operation. Not
-> + *			allocated when reads are done in a single transfer.
->   */
->  struct ocelot_ddata {
->  	enum ocelot_chip chip;
->
-> -- 
-> 2.52.0
->
+Will fix.
 
--- 
-Lee Jones
+>=20
+> > + */
+> > +static inline bool
+> > +drm_sched_entity_can_skip_dependency(struct drm_sched_entity *entity,
+> > +				=C2=A0=C2=A0=C2=A0=C2=A0 struct dma_fence *fence)
+> > +{
+> > +	/*
+> > +	 * Fence is a scheduled/finished fence from a job
+> > +	 * which belongs to the same entity, we can ignore
+> > +	 * fences from ourself
+> > +	 */ =20
+>=20
+> nit:
+> since you're already touching it, maybe wrapp the comment to 80 chars?
+
+Sure, I can do that.
+
+>=20
+> > +	return fence->context =3D=3D entity->fence_context ||
+> > +	=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 fence->context =3D=3D entity->fe=
+nce_context + 1;
+> > +}
+> > +
+> > =C2=A0void drm_sched_entity_stats_release(struct kref *kref);
+> > =C2=A0
+> > =C2=A0/**
+> > diff --git a/drivers/gpu/drm/scheduler/sched_main.c b/drivers/gpu/drm/s=
+cheduler/sched_main.c
+> > index 85a49e219837..5f123a5e39ff 100644
+> > --- a/drivers/gpu/drm/scheduler/sched_main.c
+> > +++ b/drivers/gpu/drm/scheduler/sched_main.c
+> > @@ -678,6 +678,11 @@ int drm_sched_job_add_dependency(struct drm_sched_=
+job *job,
+> > =C2=A0	if (!fence)
+> > =C2=A0		return 0;
+> > =C2=A0
+> > +	if (drm_sched_entity_can_skip_dependency(job->entity, fence)) {
+> > +		dma_fence_put(fence);
+> > +		return 0;
+> > +	} =20
+>=20
+>=20
+> But otherwise cool patch. Just the other day I had been wondering why
+> we do that check so late currently.
+
+Thanks for the review.
+
+Boris
