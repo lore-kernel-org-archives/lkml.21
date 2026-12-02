@@ -1,80 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796221966;
-	b=oiCgk08bJJU0Br53EBHza3o61qUXTmaPjMD9uc4z2FC0SwTK/adAtL1ZHHY3WYDfwcbm
-	 KQzfNpA1HALB7oTBKJ3HWn4AiEHF/u9o+ZaGJBe/faVdx4tHdPN/kPaY6TlZZhhWq+pYc
-	 Xuse9RGlS9giUqD8OHAMTK6V52+ZdSNAoAwm6lKCPYiCgAgUKVTPjPhMz27iPnO1wMEnS
-	 buY21X9f6vCFa/rmOhdlOo3ASdhBLQg6W3C2mYpiwR54sJKvG1cpm45KxPSTaW2ihVctU
-	 yy559GNd20F8bBN/B4XvJDkGimf1rSYNHcXqLmKwg2DZQ/AI8CLzrZi14eGeP/6QlNw==
+	t=1796221995;
+	b=d4dlkvCdm92p2rXUT6swZ0G4RufhTNdd/eAUcX/lOBA9K0PCxsXotujbPZSpKV9gRV5M
+	 OhTW0E3oRYsj5EKxnY4+SN7d07Rn7B5Eqi8fOmh3Y1hcN0duxOqvKMxpDbRu1bCXACtPq
+	 mwc/KZ6IeUnX3ltyfrTo1RccP0ux0ijQJbUBdwgP8PuBrqIFEmdSes5QcFPSptMvZxFnp
+	 +oztgej73LRVpi2qXAvrBaykAfW708Ejqeiy6zMEdS1EjefXK8NFrHPvVP1P4gG61J2YQ
+	 p2yGxH4s4cdCRIWLmvGKpTvUBKSywOtbTVa1bw80QcqbUGzJk+3ySuv3SVSXi+evRiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796221966;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
-	b=pFVpkBVlYLgT6Z7k4A8/nSwXPuovWPXLAJOfXUnN7S+/0UkUt1mGIvShub25R33O5YX4
-	 JnUSRc8g85Pws8GQIG+FkaOtAaN0L1qSo7kokQjnJNxsbnf4DDXBbctBCCKGq/DqX/0WY
-	 A3bCFlTXCHQGlESNezbYkXnUnY4xJD4qLtFzgIqye4JDCxr0M6hoFEm37RotbuptPZ32o
-	 O3qplyZHdmUQ3/LuNRpJUnYeoVH8xlB+DX9jI7F58qlYz5Vn2v5B2ivixRNdzD2TjzrUC
-	 gGvGqNN8+2B4+GSWoUEqJA75esKuVKkM4AuruVCzQa4DIW1x36MLi0vGaiG4BxPJ48A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796221995;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=VBAyRrozqgyZykICsNYPpfNDoGPJaigd9VeNhH7aFIU=;
+	b=yiMUbjYVoHYW7GRZgBfoffWdsI3MzDBGddE/IcJgPuVVmtyaCgsC0u8MmJcHqKUxrmg0
+	 MANHYXiEJJ9Ie0zyd7vs1DDpbfC56ZWzqGbDjkKHbdf4+YjxMVv0KYoU2Mjvi6DkA9FRI
+	 E3p5oeD/2SBq/dNXmnDMtc9NSLShWtSLMXofgq9Icuiq19b5utNtGTmVwabZgW8HWT8wI
+	 8IPirdWDGCh4P0lIupObCgib3HGaEhEcAyIVtqmnSVNdDZfDlfDjK6vvPXj/5HSUQ4MCT
+	 Q4qNZJNQezZ7rYn6bNtSnonIg+eWwsXZzheLaNP7CF3+1ubVh6juTTwp+JCKmhoqo6Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pzo9u9la;
+	arc=none smtp.remote-ip=162.62.57.49
+Received: from out162-62-57-49.mail.qq.com (out162-62-57-49.mail.qq.com [162.62.57.49])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADFE9606A31A;
-	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BCD1F606A322;
+	Wed,  2 Dec 2026 14:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BCD1F606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KnL7nppT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D4B51F00893;
-	Wed,  2 Dec 2026 14:32:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796221966;
-	bh=jJKVjJdfk0wPhSh6nGxz0njTeNSCMOi87B3Ek7fioQ8=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=KnL7nppTWRVmrBMX91le+nNYWqbux/U66ghtTgGERcwULYTZoYSM/OcrZwIraHYqQ
-	 vI04uN4adNpYKo0AOy25JLzpOubJX/5dtUfQ1gC9qrNRbt5i3u8Tvh2szu7ZSPHW2n
-	 AUpV2lOEYu8Hz17Djg214x9UKCNBRbL0Z6x+Vroua5MbU8GdiDebxe2wbQbQ5Bv6Zl
-	 SVsPUhR7AnJuy6Mcocwz9XK12wij1+mcm19wEBna9FosrMaPUL+anUlwwsTx+luGPD
-	 z06Nct5uoi+qsjoi/kOXaubDesGuh4SxI3axk7pBTTTCVmUufLlwgx3TtjdJEYzRwB
-	 dBqwAWQ1SZpQg==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xYlNz-000000069WK-4665;
-	Wed, 02 Dec 2026 14:32:44 +0000
-Date: Wed, 02 Dec 2026 14:32:43 +0000
-Message-ID: <86a4mnycqc.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: oupton@kernel.org,
-	fuad.tabba@linux.dev,
-	joey.gouly@arm.com,
-	seiden@linux.ibm.com,
-	suzuki.poulose@arm.com,
-	yuzenghui@huawei.com,
-	catalin.marinas@arm.com,
-	will@kernel.org,
-	mark.rutland@arm.com,
-	pbonzini@redhat.com,
-	seanjc@google.com,
-	shuah@kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	kvm@vger.kernel.org,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/4] KVM: arm64: nv: Allow the L1 VNCR page in cacheable PFNMAP memory
-In-Reply-To: <20261128011447.3588988-5-justin.he@arm.com>
-References: <20261128011447.3588988-1-justin.he@arm.com>
-	<20261128011447.3588988-5-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (1024-bit key) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=pzo9u9la
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1796221988; bh=VBAyRrozqgyZykICsNYPpfNDoGPJaigd9VeNhH7aFIU=;
+	h=From:To:Cc:Subject:Date;
+	b=pzo9u9la2jhfJe8DS1XI6lG8UGyIk+VD6LXghvyIBuaorUyjcJ+P5fclGfzHpRDye
+	 mh4mL9sH0+YKYB9XQ/EweYKgywaLbf1IWnl8u6C72PnZdmYU2y5fvJqlg26j+Dgn7k
+	 BjbWx8gEATV9/r1sanHi+09hoaKgaQ2zxCtxp6Xw=
+Received: from ikun.localdomain ([221.176.157.242])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id 83A0D86D; Wed, 02 Dec 2026 22:32:58 +0800
+X-QQ-mid: xmsmtpt1796221978tdd5pmud6
+Message-ID: <tencent_D418BD3910B101F7FD61B0E136A583DE8C0A@qq.com>
+X-QQ-XMAILINFO: MqswyhUqVe0CsHzib63LbtB5UaLffSg3PAFP2p+qs3UgLfzDF0LPf0ZuSdZSab
+	 7x392YM1+JW49YxMxYxmOMnDhYIOv9cD+Vw5uDKJSPlsEVFJCVPVVHM7yeeHKqB/UlWL+/DzsXuL
+	 KTAICsrVkhysQVSdDDmvLarVwXAkoy936ljSS6s6TCaclMh07SI/hxUiLAYVf1CZTcBpbJWoYfKK
+	 5VHXgZ6oldtrU7lM13b9keOopVDhuRMNp3m0fy1NDfLEZrgLHA0BfTuoacL+bPUYdd+kDu6i7RwX
+	 dsb033q40ejzlKx/qGEE7cxl65zFD6enpWHA/K0wT/kMFJKLvUgSTQ48yNOYH5eFSU7VhelBzJtt
+	 qBYd/FkTa9nkX9UM2hWDX5MzaQeQMg0eMYOP5nPDUVdCVQ5V52CO4kWqUukm1+ubIYbdDw82fXAE
+	 cN4Cto1e/T+Sspj6/oB8gWnRcG2YxCZ5owQIhtrVgsoS7VhlBVdOFNE0Ze6xqdaog1+JsK/0N7qt
+	 OQRsnQAD1CQ1vdWGvJ25vtRLHln2htw2GqdGJ2jxikUrgKMcwxUO+w1t61aL8tT04JtwUhHNVOn9
+	 ksJTKvqKy9U7Gz08lYgAh3ShgU5mDgyEe5XyTyAjwnbXYe5f5zndsvvIHXnTC0JnT7CR8AfsDiWh
+	 uHskKzHeBqbWFT1wNHs8YiT9L/B7nKStMJGU8x2Kdy6lrqR+qotavv6FI4dDMRDxu0l2u97pT6Xx
+	 dGODWXpjHJTVG6Dc5kb0dc1bC8rWn44+fXTvvhDmEBB7azgWx9OlyNLNWGNue1MWRzQW8+jK/ecX
+	 2XWCl/IVcdgAzT1EIf7lMGONzK5msglVOHp04v/yRdnydyobcWhhhvfo20GQ3ajZ/lFwwtluNeWv
+	 lozaEU/dQV12ZZJRpiJhQ/daX9A87rxiMh9198+WoxpcGV/M+fany1iyt/GEp+5kQzMN08QzEI82
+	 +Mq6heWJA/RyeeJToxq3dxHcy/vnX+nvq/rJBb95PWkPABxzz7U6PL5qfBzmqtaly9E8atfJzTxo
+	 Kzq1cn9whZ5M7mRrIz
+X-QQ-XMRINFO: Nq+8W0+stu50tPAe92KXseR0ZZmBTk3gLg==
+From: Alan <3164729207@qq.com>
+To: tytso@mit.edu
+Cc: adilger.kernel@dilger.ca,
+	libaokun@linux.alibaba.com,
+	jack@suse.cz,
+	ojaswin@linux.ibm.com,
+	ritesh.list@gmail.com,
+	yi.zhang@huawei.com,
+	linux-ext4@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] ext4: restore group extend counters when the bitmap update fails
+Date: Wed,  2 Dec 2026 22:32:50 +0800
+X-OQ-MSGID: <20261202143250.110348-1-3164729207@qq.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,159 +82,77 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, oupton@kernel.org, fuad.tabba@linux.dev, joey.gouly@arm.com, seiden@linux.ibm.com, suzuki.poulose@arm.com, yuzenghui@huawei.com, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, pbonzini@redhat.com, seanjc@google.com, shuah@kernel.org, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Sat, 28 Nov 2026 01:14:47 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> kvm_translate_vncr() refuses any PFN that isn't memory and injects an
-> SEA into the guest hypervisor. That is stricter than what the stage-2
-> fault path allows (kvm_s2_fault_pin_pfn()): a VM_PFNMAP or VM_MIXEDMAP
-> VMA whose host stage-1 attributes are cacheable is mapped cacheable at
-> stage-2 when FWB and DIC are present, and the guest can use such memory
-> as RAM (e.g. device memory that it onlines as a NUMA node). If the guest
-> then picks a page of that memory as the VNCR page of one of its own
-> guests, it takes an SEA as soon as it enters that guest.
-> 
-> For VM_PFNMAP and VM_MIXEDMAP VMAs, relax the check to match the stage-2
-> fault path, and remove the FIXME added by commit 4bd7dbe0b224 ("KVM:
-> arm64: nv: Inject SEA if guest VNCR isn't normal memory"). Look up the
-> VMA, and allow the PFN if the VMA is a cacheable VM_PFNMAP or
-> VM_MIXEDMAP one and the system supports cacheable PFNMAP at stage-2. No
-> linear mapping is required, because VNCR accesses use the EL2 fixmap and
-> require no cache maintenance.
-> 
-> Get the HVA with gfn_to_hva_memslot_prot(), as kvm_handle_guest_abort()
-> does. gfn_to_hva_memslot() returns KVM_HVA_ERR_RO_BAD for a read-only
-> memslot, and the VMA lookup would then fail. A VNCR page in a read-only
-> memslot is valid and is mapped read-only since commit 2684e02bac41
-> ("KVM: arm64: nv: Respect read-only PFN when mapping L1 VNCR").
-> 
-> mmu_invalidate_seq is sampled before the PFN is faulted in, so a VMA
-> change after the lookup is caught by the mmu_invalidate_retry() check
-> that follows, as for the PFN itself.
-> 
-> Tested on a host with FEAT_FGT, FWB and DIC, with an L1 whose whole RAM
-> is a cacheable PFNMAP (host RAM withheld with mem= and handed to the VMM
-> by a test driver with remap_pfn_range()) starting an L2 guest
-> hypervisor. Without the patch, L2 repeatedly takes an SEA at the same PC
-> and fails to boot. With the patch, L2 boots successfully.
-> 
-> The read-only case was tested on a Neoverse-N2 host. The guest
-> hypervisor's VNCR page is in a cacheable PFNMAP registered as a
-> read-only memslot, and a nested context reads VTTBR_EL2. When the HVA
-> is looked up with gfn_to_hva_memslot(), the guest hypervisor takes an
-> SEA. With this patch, the read returns the contents of the VNCR page.
+ext4_group_extend_no_check() publishes the new block and free block counts
+in the superblock before ext4_group_add_blocks() has marked the new blocks
+free in the block bitmap.  If that call fails (for example, because the
+block bitmap cannot be read), the error path returns without restoring the
+counts.  The modified in-memory superblock is written by
+ext4_commit_super() on unmount, so the filesystem ends up claiming
+capacity that the bitmap does not have; e2fsck reports block bitmap
+differences for the new blocks.
 
-Same as for patch #1: these two paragraphs are better kept either in
-the cover letter. Keep the commit message on point.
+The new block count still has to be published before
+ext4_group_add_blocks() because ext4_sb_block_valid() validates the new
+range against it.  Restore the original block and free block counts if
+ext4_group_add_blocks() or ext4_handle_dirty_metadata() fails, so a failed
+resize leaves the filesystem at its old capacity.
 
->
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  arch/arm64/include/asm/kvm_mmu.h |  2 ++
->  arch/arm64/kvm/mmu.c             |  2 +-
->  arch/arm64/kvm/nested.c          | 38 +++++++++++++++++++++++++++-----
->  3 files changed, 35 insertions(+), 7 deletions(-)
-> 
-> diff --git a/arch/arm64/include/asm/kvm_mmu.h b/arch/arm64/include/asm/kvm_mmu.h
-> index 32392abf2e21..e59c6603b137 100644
-> --- a/arch/arm64/include/asm/kvm_mmu.h
-> +++ b/arch/arm64/include/asm/kvm_mmu.h
-> @@ -385,6 +385,8 @@ static inline void kvm_fault_unlock(struct kvm *kvm)
->  		read_unlock(&kvm->mmu_lock);
->  }
->  
-> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma);
-> +
->  /*
->   * ARM64 KVM relies on a simple conversion from physaddr to a kernel
->   * virtual address (KVA) when it does cache maintenance as the CMO
-> diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
-> index 1db10d8d6db7..cbd563ba4dd9 100644
-> --- a/arch/arm64/kvm/mmu.c
-> +++ b/arch/arm64/kvm/mmu.c
-> @@ -1639,7 +1639,7 @@ static bool kvm_vma_mte_allowed(struct vm_area_struct *vma)
->  	return vma->vm_flags & VM_MTE_ALLOWED;
->  }
->  
-> -static bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
-> +bool kvm_vma_is_cacheable(struct vm_area_struct *vma)
->  {
->  	switch (FIELD_GET(PTE_ATTRINDX_MASK, pgprot_val(vma->vm_page_prot))) {
->  	case MT_NORMAL_NC:
-> diff --git a/arch/arm64/kvm/nested.c b/arch/arm64/kvm/nested.c
-> index 523d71d4df13..d3b77ed53ef6 100644
-> --- a/arch/arm64/kvm/nested.c
-> +++ b/arch/arm64/kvm/nested.c
-> @@ -1553,6 +1553,37 @@ static u64 read_vncr_el2(struct kvm_vcpu *vcpu)
->  	return (u64)sign_extend64(__vcpu_sys_reg(vcpu, VNCR_EL2), 48);
->  }
->  
-> +/*
-> + * Allow a non-memory PFN only if it comes from a cacheable VM_PFNMAP or
-> + * VM_MIXEDMAP VMA and the system supports cacheable PFNMAP at stage-2. The
-> + * VMA is looked up after the PFN has been faulted in: the caller must check
-> + * mmu_invalidate_retry() against a sequence count sampled before the
-> + * fault-in.
-> + */
+Tested on Linux 7.4-rc3 (d135ab453a7400) with QEMU blkdebug: a
+guest-visible EIO on the group 1 block bitmap made
+EXT4_IOC_GROUP_EXTEND return EIO.  Before the change, a normal unmount
+left a superblock block count of 16000 and e2fsck reported block bitmap
+differences for the new blocks.  After the change, the block count is
+restored to 12000 and e2fsck -fn returns 0 with no block bitmap
+differences.  The no-fault control extends the filesystem to 16000 and
+passes e2fsck -fn.
 
-This applies to normal mapping as well, doesn't it? We already have
-the non-gmem path doing VMA lookups, so this seems rather superfluous.
-Unless this is covering something else?
+Fixes: 18e3143848f1 ("ext4: add a function which extends a group without checking parameters")
+Cc: stable@vger.kernel.org
+Signed-off-by: Alan <3164729207@qq.com>
+---
+ fs/ext4/resize.c | 15 +++++++++++++--
+ 1 file changed, 13 insertions(+), 2 deletions(-)
 
-> +static bool vncr_pfn_is_cacheable(struct kvm_memory_slot *memslot, gfn_t gfn,
-> +				  kvm_pfn_t pfn)
-> +{
-> +	struct vm_area_struct *vma;
-> +	unsigned long hva;
-> +	bool ret = false;
-> +
-> +	if (pfn_is_map_memory(pfn))
-> +		return true;
-> +
-> +	if (!kvm_supports_cacheable_pfnmap())
-> +		return false;
-> +
-> +	hva = gfn_to_hva_memslot_prot(memslot, gfn, NULL);
-> +
-> +	mmap_read_lock(current->mm);
-> +	vma = vma_lookup(current->mm, hva);
-> +	if (vma && (vma->vm_flags & (VM_PFNMAP | VM_MIXEDMAP)))
-> +		ret = kvm_vma_is_cacheable(vma);
-> +	mmap_read_unlock(current->mm);
-> +
-> +	return ret;
-> +}
-> +
->  static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  {
->  	struct kvm_memory_slot *memslot;
-> @@ -1625,12 +1656,7 @@ static int kvm_translate_vncr(struct kvm_vcpu *vcpu, bool *is_gmem)
->  		writable = !(memslot->flags & KVM_MEM_READONLY);
->  	}
->  
-> -	/*
-> -	 * FIXME: This check is too restrictive as KVM allows cacheable memory
-> -	 * attributes for PFNMAP VMAs that have cacheable attributes in host
-> -	 * stage-1.
-> -	 */
-> -	if (!pfn_is_map_memory(pfn)) {
-> +	if (!vncr_pfn_is_cacheable(memslot, gfn, pfn)) {
->  		kvm_release_faultin_page(vcpu->kvm, page, true, false);
->  		fail_s1_walk(&vt->wr, ESR_ELx_FSC_EXTABT, false);
->  		return -EINVAL;
+diff --git a/fs/ext4/resize.c b/fs/ext4/resize.c
+index 5e3ad8393cf833..0a99ce4d1c2baf 100644
+--- a/fs/ext4/resize.c
++++ b/fs/ext4/resize.c
+@@ -1774,6 +1774,7 @@ static int ext4_group_extend_no_check(struct super_block *sb,
+ 				      ext4_fsblk_t o_blocks_count, ext4_grpblk_t add)
+ {
+ 	struct ext4_super_block *es = EXT4_SB(sb)->s_es;
++	ext4_fsblk_t o_free_blocks_count = ext4_free_blocks_count(es);
+ 	handle_t *handle;
+ 	int err = 0, err2;
+ 
+@@ -1805,10 +1806,20 @@ static int ext4_group_extend_no_check(struct super_block *sb,
+ 	/* We add the blocks to the bitmap and set the group need init bit */
+ 	err = ext4_group_add_blocks(handle, sb, o_blocks_count, add);
+ 	if (err)
+-		goto errout;
+-	ext4_handle_dirty_metadata(handle, NULL, EXT4_SB(sb)->s_sbh);
++		goto rollback;
++	err = ext4_handle_dirty_metadata(handle, NULL, EXT4_SB(sb)->s_sbh);
++	if (err)
++		goto rollback;
+ 	ext4_debug("freed blocks %llu through %llu\n", o_blocks_count,
+ 		   o_blocks_count + add);
++	goto errout;
++
++rollback:
++	lock_buffer(EXT4_SB(sb)->s_sbh);
++	ext4_blocks_count_set(es, o_blocks_count);
++	ext4_free_blocks_count_set(es, o_free_blocks_count);
++	ext4_superblock_csum_set(sb);
++	unlock_buffer(EXT4_SB(sb)->s_sbh);
+ errout:
+ 	err2 = ext4_journal_stop(handle);
+ 	if (err2 && !err)
 
-Otherwise looks OK to me.
-
-Thanks,
-
-	M.
-
+base-commit: d135ab453a7400a34930bdda1ef4bdc8acfac80e
 -- 
-Without deviation from the norm, progress is not possible.
+2.53.0
+
