@@ -1,58 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796219948;
-	b=dvsVHead/qqS3HwgkhXMunOdPAccQLhxLyJ4bmqrG0183EotpRPd/g0C77t4ryfhDrYs
-	 FGklLSoxmSXUy19eBhpV/DRuGuYnMzB9Wc+jiQFOC3gbLMpL3g86X+duLwWbxBeqOOtIj
-	 6/igPXJBhC1WeEpz/f7YRLDp60D1qEcZwiLidQ90FrvKaKVsBvZqaqzo6FWetoqpH2qTa
-	 Qm5yGh26Ab9H9k8YcUewiXlOIXAVF0UCBmkUBPYZA2He0/c57DFYKPZYSji4Wi/WhqFI7
-	 a37pkPP5y6peubUrQhi8/4ph4gLFYE4nJmUzr8uy1b9wiih5ZSeeFwxN/UdRgCKtxPw==
+	t=1796219979;
+	b=lb7TYsDYuYDWbxs+f8/Af7wWQ02V2hyB0AurJIwdBPdA8tU7sK0aCaMTtfiGMaZVwFqd
+	 VOZIJ+Tr1SYNVznNJBJ1AtdX7BkfLPDzPdbv5hQ5q9gXRibTW0YlGdA2rxSJHyILprAK2
+	 7AoOgAM/44uX10cyZ79p/05ENnwonosax9X5AarhVFb0jZjFmfkv9o53Ql31T6Z/4a+DC
+	 gFyQZbk8RXS/40jJlRnECzU0txxsmEB+SHPC44fabxyKJrqQTRJPrjSJFOg9g8XVyp4xM
+	 eLiR0ZxJlyPwpmCl9EJxZVlZYnxnrs0fjrDNcGsa+C2mCJw656DqePo/VGNZ0QaN8rA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219948;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
-	b=TnDPfjTWB0BoqiicfvlPWIzHAZ3lC3kdYDldIPRfKAgoitthme/ZqYxmn3bU07FlmRGT
-	 GZoALcwkLU0TVOPKuEuLDz7lwWDppTbNrrB4iLZaGQrCwVoFyCLW0ThCf/udJKePAfLXU
-	 poiNc5ik42yfXozVS8xIYI3FfCn37JMNQ9Ej1lMBZNFrzY7KVBeAzGSEHC/U74NCvUqlE
-	 qhHnepr09IRglNmwtBKyWmvm2x7W+NyqeOO7HjbfVuYVC3utZKYbdMaa59cjsPg1wmWoS
-	 MXkJnLFJgv5P8z0QzaejNzRBlVkbGOIGoWrgwqNhUJGsW77zr3t40uFpNJ3ENw5gzSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219979;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=WnQ4HvYawLROhaHKPTf3uWbVJUHJRv8cjLZUR+GjA+Y=;
+	b=aLbnogsPO3GJkL6olZYfaHHPDtKJoFykGdEC614QNC7+nS8y9tGgglqe5Eqnxam0pzij
+	 zY9novh21W7HBesg03wBNZSUqhwuFzaJVlH801r7lmZggYaCFLugmmMIfWNGnHZGU23VB
+	 LKWlUghN2oSnlEbD78RbNFi/xlxxxw6P4uJxcRKjqOz3fulNbeB+rqjETYZXn1UmV1fsJ
+	 fmBOAyu8SwfvjaJ+WVFftxXoJxrsEua2Zi+dZiZoadUwziFccXtCq0pXqMUfN8/WdFbgH
+	 8R7klmH0J9W1kz9BOWULJlheXFqxsiumaAxHO6Mh5rQmM9NVVRSjcrdDQBiZOFBaQYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtlkWcym;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 876B5606A31A;
-	Wed,  2 Dec 2026 13:59:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54BEA606A31A;
+	Wed,  2 Dec 2026 13:59:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JXBCmX2g
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 1565A1F00896;
-	Wed,  2 Dec 2026 13:59:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OtlkWcym
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 909081F00893;
+	Wed,  2 Dec 2026 13:59:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796219948;
-	bh=Plm7rRpbz92cX/l9ccn3hFcNBlAnAHEEpO9NylTeSMY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JXBCmX2gFicY7BLC0Dw7TGxk3IRqFIQ+dgj/08931Tq3ZUktsM379p034MYW1I27g
-	 +hIUpbVx89+COZSQy6IibfhtUr2xw/y05yjbeTDWwMBnm6lWnsbq8r8aavEqDwkMXj
-	 bYQfh7ltWcZEoPFvHoOA8rhDhoU2ZRGFWi9SbxI0izT/woQXuBw0QdKEzI4UgIRJTP
-	 kQdhEf51tN+oOkB6mSSXv3u1uwc0JcF9plnisCVHxqy8CiFhNpyc6DmXpokwuq9A0m
-	 KMt0xIiaFk8/Gqrs6PhtfR4wM+TTlZRDcTrtGG7eJjCgu2Mb+EcMlyzyBSE3jRwpOK
-	 MuoFbAZ8dPWWw==
-Date: Wed, 2 Dec 2026 14:59:03 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: James Clark <jjc@jclark.com>
-Cc: Arnd Bergmann <arnd@arndb.de>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Will Deacon <will@kernel.org>, Thorsten Leemhuis <regressions@leemhuis.info>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Linus Walleij <linusw@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Mark Rutland <mark.rutland@arm.com>, Matthias Kaehlcke <mka@chromium.org>, 
-	Robert Nelson <robertcnelson@gmail.com>, soc@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [PATCH] Revert "arm64: enable HAVE_SHARED_GPIOS for all ARM64
- platforms"
-Message-ID: <rn5onpjymzbdzemuxa6qd7jbm4kpm5stpqv6z3mtozizavmmqu@nibvjcnwtu7h>
-References: <20261202103853.3885406-1-jjc@jclark.com>
+	s=k20260515; t=1796219978;
+	bh=WnQ4HvYawLROhaHKPTf3uWbVJUHJRv8cjLZUR+GjA+Y=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=OtlkWcymbUuCYi0bl+rPBLIGCKHpmGkS40PO5IIPwEqPlHTl08NCfAvYe2BHwVhFY
+	 xKC2qy2IZwtYoWNTSAtLw5E5ShriqYTYzdE9rFlpxtSbJmWSXUkMRpqbvANaOqa7aB
+	 U7c3tF0S/UoMRH/05a2I2yreLbbBL6vqIf5zYjPFUyDYJwcX+Gm5BaJyuC1hKRSNmt
+	 CbTJkoxGW8Ax6yVsawCFwz+xvWVL+h4FrImDeVuhJLx50n+WtTHlvOFwhNdv211rjY
+	 KPUZtN/u9PzoU1XmjxVXsJBsQtjFC9TeDEAF1TA+F9XL4dGdEpkQgC+aRy7L2VfTsx
+	 GBr2ma48Nk2hQ==
+Content-Type: multipart/mixed; boundary="===============1965236226553636849=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,41 +49,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202103853.3885406-1-jjc@jclark.com>
+Message-Id: <9c78ab6b556b2a0b721de1419187467b53c54ef09dbbf7166e4d245c929c428b@mail.kernel.org>
+In-Reply-To: <20261202-followup-rt-stops-v1-2-22562be9ddb0@gmail.com>
+References: <20261202-followup-rt-stops-v1-2-22562be9ddb0@gmail.com>
+Subject: Re: [PATCH bpf-next 2/4] bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
+From: bot+bpf-ci@kernel.org
+To: mike.bazov@gmail.com,bpf@vger.kernel.org,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org
+Cc: martin.lau@linux.dev,eddyz87@gmail.com,memxor@gmail.com,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,john.fastabend@gmail.com,emil@etsalapatis.com,ihor.solodrai@linux.dev,rostedt@goodmis.org,mhiramat@kernel.org,mathieu.desnoyers@efficios.com,jp.kobryn@linux.dev,linux-trace-kernel@vger.kernel.org,linux-kernel@vger.kernel.org,mike.bazov@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Wed,  2 Dec 2026 13:59:36 +0000 (UTC)
 
-On Wed, Dec 02, 2026 at 05:38:53PM +0700, James Clark wrote:
-> This reverts commit f918e380449880824c415a39214b553aa7f64d5d.
-> 
-> Since that commit, the BeagleY-AI no longer boots. The reset GPIO of its
-> on-board USB hub is shared, so it is now handled by gpio-shared-proxy.
-> This exposes a bug in onboard_usb_dev, which loops in deferred probing
-> for about 90 seconds during boot, and systemd goes into emergency mode.
-> 
-> A fix for onboard_usb_dev has been posted [1] but has not yet been
-> reviewed. Revert this commit until the bug is fixed.
-> 
-> Closes: https://lore.kernel.org/all/20261030114705.3159093-1-jjc@jclark.com/
-> Link: https://lore.kernel.org/all/cover.1794018128.git.jjc@jclark.com/ [1]
-> Link: https://lore.kernel.org/all/1f23ba10-a4d1-4d59-b869-1d29975cb852@leemhuis.info/
-> Signed-off-by: James Clark <jjc@jclark.com>
-> ---
-> I am sending this revert at the request of Thorsten Leemhuis, the Linux
-> kernel regression tracker (see the last Link: above).
-> 
+--===============1965236226553636849==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-Honestly, I don't see a good reason to revert it. The commit uncovered an
-existing bug (didn't cause a regression due to its own bad logic) and this bug
-has a pending fix on the list (how far are we from getting it upstream
-anyway?).
+> bpf: Keep a per-CPU counter for marked programs on PREEMPT_RT
 
-We don't typically do this kind of revert-fix-bug-re-apply back and
-forth with new functionalities.
+TL;DR: Not a bug, but comments and an freplace error message elsewhere may now
+be stale on PREEMPT_RT. With freplace multi-attach or tail calls, the
+extension or target may also run in two tasks on one CPU.
 
-Unless there's a good reason to not queue the fix right now, I'd prefer
-to wait until it's in the tree.
+> diff --git a/include/linux/bpf.h b/include/linux/bpf.h
+> --- a/include/linux/bpf.h
+> +++ b/include/linux/bpf.h
 
-Of course it's not my decision to make so treat it as my 2 cents.
+[ ... ]
 
-Bartosz
+> @@ -2877,10 +2888,12 @@ static __always_inline bool bpf_prog_enter_run_ctx(struct bpf_prog *prog,
+>  #endif
+>  	run_ctx->saved_run_ctx = old_ctx;
+>  	run_ctx->prog = prog;
+> -	if (prog->percpu_state) {
+> -		if (!prog->sleepable)
+> +	/* sleepable prog should be using explicit bpf_preempt_disable() */
+> +	if (prog->percpu_state && !prog->sleepable) {
+> +		if (!IS_ENABLED(CONFIG_PREEMPT_RT))
+>  			preempt_disable_notrace();
+> -		/* sleepable prog should be using explicit bpf_preempt_disable() */
+> +		else if (this_cpu_inc_return(prog->stats->active) != 1)
+> +			return false;
+>  	}
+
+This isn't a bug, but are some comments outside this diff now stale on
+PREEMPT_RT, where a marked program is no longer run with preemption
+disabled?
+
+In bpf_enable_priv_stack() in kernel/bpf/verifier.c:
+
+	 * programs are serialized per CPU by bpf_prog_active, and struct_ops
+	 * programs that get a private stack run with preemption disabled, see
+	 * bpf_prog_enter_run_ctx(). A sleepable one can't, so it gets none.
+
+On RT the private stack is now protected only by the per-program counter in
+prog->stats->active.
+
+In bpf_tracing_prog_attach() in kernel/bpf/syscall.c, the comment "a target
+that is checked per task must run with preemption disabled: marked and not
+sleepable" and the message "Freplace prog with per-CPU state needs a target
+that runs with preemption disabled." no longer describe a target that passes
+this check on RT.
+
+There the extension is kept from overlapping with itself only by the
+target's own counter.  With several targets (freplace multi-attach), each
+target has its own counter, so can the extension run in two tasks on one
+CPU?
+
+The same applies to the tail_call marking in check_helper_call() ("The
+target runs without a recursion check of its own").  On RT, marking the
+dispatcher no longer stops the target from running in another task on the
+same CPU through a second dispatcher.
+
+The commit message only gives "drops the runs of other tasks" as the
+trade-off.  Should these comments and the freplace message be updated
+together with bpf_prog_enter_run_ctx()?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/46893049890
+--===============1965236226553636849==--
