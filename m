@@ -1,96 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.136
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796217869;
-	b=L69VeJMqM+cU/W1Cljm+NV09k+q4DqE3eGjS+DYErORWY7uzPGZkLPwS6XAhE71CNI9q
-	 tICvRiiBCDDyvU8hN5rQWOPoZQZ/rybIhAZB8RF93uMk5a1YdduoiVNMyspjMlBKmOjB3
-	 oQUFp6uvHcgEQrXA+CLt9wdWtynoobIgFA/GwfHqpLGD800Oc+UZV+6gwG2SS4+vi2SvE
-	 8pjBEqSjHJukRxcX8YOLE3uJ2YigyYZdN2qOicB5H5VxHJrUZl1o2v4zj8yLcO1amTR4i
-	 H+hUj0ASGixK6BwSoTT/B8A9l5xUCoPaQVZaXEla5NryWaP9mCauJvhAo03SP7Q7NGw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796217869;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eDwoh5w6XwP2OLua4M7Is7K8yUF1XtrSirMUJn6Egm0=;
-	b=m9ge4xsGzX4eQWk5SJTlk8voeS4nQ5vo5e0GZX15XZ0bYuisYklgKj4TBYzpxH1cO6CQ
-	 2sIgY3jGqjCg3FosUxa50rY+j2dlk+67BrHaNz1uzcRrKgitg5B1rFXxKM0g57MmS6a6v
-	 i181/Ytg4T4QSn9zSl40BlM0+uJV3qdfxzdBG+diEEwC3pTk/qiZ1e5YbDXRQAVMu5Wmw
-	 h3vtHRKd9QZVm6vJ2UWGh2/mQiQbERLWOHclW43GTjkp0VL6VZmUt90et1OcjWfPyvZ/M
-	 FoiDW81ePNgsO9JNg35fC2PmpqPlog3hKY98DbZF26PEmJG4SY5np0b+z2ZRebzwA5Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=valinux.co.jp;
-	spf=pass smtp.mailfrom=valinux.co.jp;
-	dkim=pass header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=WiFK1CsF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.228.136
-Received: from OS0P286CU011.outbound.protection.outlook.com (mail-japanwestazon11020136.outbound.protection.outlook.com [52.101.228.136])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796217874;
+	b=eJ0577z0KGsEoInAcrO8xyj0yXOQGfl+bHay23ijIZW9UzrX1YBf+MbQ/Kep9TYk5tv2
+	 WMczrRpLrUsBU55dZcwq0GfxEGoG9lOGOZspM87g6ndOM3oNjUw9Wm6p+BszzYPnzXJaK
+	 eyPY2gH+d1xXNpINqyEEMzCrn/VAdfIpsyW4idEpc+sD1v0ldOBzsbRDQD64EfhZncBQJ
+	 YJlKr0mTe8x+gTuKPgy0IZDX25HeNgi/OmX5aHMju4OyArQx3z8pYUJNYLWf+SyJumxQA
+	 BkTamoTZJCcRscUbJDo2ffyO84Ir9F76WslhP+/U/jf2cVM2vvd6PW1iNiQ5VWTiDYQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796217874;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
+	b=38PywjUjNLGt5/t1OkAXgNbRCL6KG3XijfpT+qPxasoK5WBroCdoB0wqqERyKEAoqRH4
+	 ng43VgZPzFZi40GnDLdI3QIZw8liRsGfC83ceo3yYX/tnrKJLnabYyOgf4HtAdLXL0Odt
+	 o9nbnXq4FpGZtYdX2as90ImYgxKrNfpjmgSM+su3LOWOdFsR+jMbrrXagQ05MO//Zlkar
+	 XufEw8LmPOwSEbCjvYHiG4W9vQ4dcRFdmHPAKWxh5ShmnEnHGHFxdtjh852W4banA2Wlx
+	 SdVOqO9KZqIBFn9ltryfy0kzEm5RNBUWL6ruXXiQKeb4/ISmLzhhtZd7OwXtT6LDbQg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H3Hzesvs;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A0XT8wu5;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3F0E606A31A;
-	Wed,  2 Dec 2026 13:24:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3F0E606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=valinux.co.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=valinux.co.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F859606A322
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:24:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F859606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=valinux.co.jp header.i=@valinux.co.jp header.a=rsa-sha256 header.s=selector1 header.b=WiFK1CsF
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=LayBAOSdzgQ5UWPsFcQo+9MKq/SltD0chfWBMjbK/Pxs1zdr52/8YRt5TJVAbFl5Gq1qR5nFUCL67I/HKxAz5Uo+W6xVhuX7ecocIgyhvnKvusOrg3mhbF1QkcGFY/1lxe4AF9WfyVu/LJIjRbd+vTJdO1tb+Ns+wYawiI7TPtrQo0y0Ey4cVLdKLGhmC9Ui8InyE9emoBNAxIR9Zy6uyhjhdSvLqyqxMof0DV0ODzKN/4/yvkSW6r5em/uLWWhjni8jzaJqcrxMHZ8A/UANxVXfNpV6Bk/kmPhAZTUK8YSVN+pKem6M9iteuBltxfHFWMMF+LLBpmsVxdLLSs2u1A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eDwoh5w6XwP2OLua4M7Is7K8yUF1XtrSirMUJn6Egm0=;
- b=shpLS8DNaBxDTYluK+mwSBoaNR+56g/aO3gNVJfkw2hFGN3qlhA0lwZU3J8XZo1q8CbFEExtsH7bknJCKlnELellGURD5bthdylDTdqUbY+GwXKCb3Uekr6XWeCMwOkHhg8jujSnzj3+3DqvXaZNsEa7XlfdkDJRTxvK9tq/mB8UHqn7B7K1Xig/DvgLFzhU7uc5HuwpCuLeu4EyQZp1aygucSeNW6oC26uw/DCmPaTN8ZiJ01bJ1dFYfgF6934APKUIoBGVBCOcmnWLLqDgL+G2BtHwy+OUmTGMXrJe4it1gWMTN7/iHYd0Aw8p+xVjlpelpdFQefxy6xnxt0LtKQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=valinux.co.jp; dmarc=pass action=none
- header.from=valinux.co.jp; dkim=pass header.d=valinux.co.jp; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=valinux.co.jp;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eDwoh5w6XwP2OLua4M7Is7K8yUF1XtrSirMUJn6Egm0=;
- b=WiFK1CsFnlybrz5HwfjxcJU+QBzbcTQDmnSdOTc3nwBmEiG8PmvIHvpw2oQfUaoFN8/RuRIMYwoUnsT9xa5KrdtGlpnMPDyIREFkwa+J1tg31xI7J9/N5WxXcAWep4A6Q7nQEdCmAYLWYZRtermX+cSsj1W71Z0MpfS/7lkV+kg=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=valinux.co.jp;
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM (2603:1096:405:325::11)
- by OS9P286MB7936.JPNP286.PROD.OUTLOOK.COM (2603:1096:604:475::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 13:24:26 +0000
-Received: from TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9]) by TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- ([fe80::cce5:2aa8:53f9:dba9%5]) with mapi id 15.21.0688.010; Wed, 2 Dec 2026
- 13:24:26 +0000
-Date: Wed, 2 Dec 2026 22:24:25 +0900
-From: Koichiro Den <den@valinux.co.jp>
-To: "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Robin Murphy <robin.murphy@arm.com>
-Cc: Will Deacon <will@kernel.org>, 
-	Magnus Damm <damm+renesas@opensource.se>, Jason Gunthorpe <jgg@ziepe.ca>, 
-	Lu Baolu <baolu.lu@linux.intel.com>, Geert Uytterhoeven <geert+renesas@glider.be>, 
-	Marek Vasut <marek.vasut@mailbox.org>, Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>, 
-	iommu@lists.linux.dev, linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled
- while in use
-Message-ID: <aw_TgBABUBI3r-GE@z790sl>
-References: <20261105024910.1879230-1-den@valinux.co.jp>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261105024910.1879230-1-den@valinux.co.jp>
-X-ClientProxiedBy: TYCP286CA0357.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:7c::15) To TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
- (2603:1096:405:325::11)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H3Hzesvs;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=A0XT8wu5
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796217874;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
+	b=H3HzesvsvAloBSaI8AnmSBhi0ob3OPfkMikrlZn8OPuY0ffqkSEFcH/iWMAD8w84iQf29b
+	SDhDPOPyh/MIfj6Zl29GLOA8MhEkHcKd8stE4ydmNv2wbT/eJiNj2SdAMhDTiyarNGjVtg
+	OvxEkgZHA7qnEOXPR1Lhy9hiXj1wr6Q=
+Received: from mail-ed1-f71.google.com (mail-ed1-f71.google.com
+ [209.85.208.71]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-57-MdfcGIwrPKefSUpfm86Qvw-1; Wed, 2 Dec 2026 13:24:31 +0000
+X-MC-Unique: MdfcGIwrPKefSUpfm86Qvw-1
+X-Mimecast-MFC-AGG-ID: MdfcGIwrPKefSUpfm86Qvw_1796217870
+Received: by mail-ed1-f71.google.com with SMTP id 4fb4d7f45d1cf-6b6fb975053so6785478a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:24:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796217870; x=1796822670; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
+        b=A0XT8wu522ZArPbqmeVpB0M/2rUWS0IpzZP61b2SjSlIDthWXzRIMfA2euWizXpMXA
+         nifEu0tKlYSL346j7vxiF8kgD7VMzeH1c5SEyYIZKzkfmD35RP+IAzt1BMG9dcE7RDwZ
+         N+Jrr3lReESbB5o6CDjBaiZO0kb9ecp1msc/0GqBOUDGGTOi5r63lOGwdCxjM6ciMvvk
+         x+Eo0W6pUuENLlYqsAh70sZmET98+pKPS93ZIHPBxy0JE78pt5Nni+5fN7VCXk5mKEcF
+         rU8lOqSp324bf5Zp+8ymEhwhIVY5JBAHo1nRFVY6ofnU1Il4OOeTELUE7Pb2ZaRkCePz
+         nlWg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796217870; x=1796822670;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=G/KtQurOrJzA/fa/nc09U85Lq+0dATh40cKDIJZ04fs=;
+        b=HTgdl/AOsaKqcfDnbZn3qi/mjv3dhSwamiTh7sQexVdbzJJ78gVBGJBKLBH0zlZm9L
+         IceYIogCeTm078rMT/w5lbRPM0PxV5KEz3tNplpcqsM+8SUVDo9VrD87vwIWqsJaVwcC
+         SIzHKe9mDnLWa87m+ypKmCzxm/y1TF+udA/xsC1uaCMabb0qYq0G2rUgnCiHWooj9ITH
+         IqynWIi4x+0GpFQa+V6WI51Vwh3SKbzPjyLnZOSepatoYOIPVvFNZJvSk77w+oE2RMN4
+         OmXwbAIEU0vBMuSvgxz42RVYhhGAqvQMpdu5OA7d/ER2+w6eWAYY34Hw8sddbpMUWy0m
+         J16Q==
+X-Forwarded-Encrypted: i=1; AL+hErEX/PEXGKB08oSE0hBu7RNRCS0eRu2EKgJTsmNXxP1hXHx704ePwq3+zsRLkkv4x64qleg5lVkWfqYI7NM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8g2kB14RiA5jz/nwHuUhCnXr3vhTKqitqjM+wfJvnXvfhOU8lC
+	X4GupfaM/O98qqnwNJd3YBI/TtEUf/NrPZoA4i/I9GIvqUuYNSU0bpc1sG8DGGw9Qe2ag3o3LZt
+	JDqu9nKxbrX5uJIXvOv73u3qN2HvbJ6SFLpvPI73CtrF/l9UhoHZaUcvIy4eYKvQ2rg==
+X-Gm-Gg: AZFdTZfdgzVFXzwgwc9LflRH5IjgBP3QMJl1mOI0MBfwrIfLTWlwazyYU+IDfVdRpU5
+	8h4wI41+YVVIswbrXqsJm5G5lTKe74BMppfhEPJeojRooOUBziYHZ2+DEqXVLfg6/5aQlrIrVFg
+	8Vr0Vdx7uN8k2Z95fG352ELRG8woCe804pcAZLNSusOAMjgRUBc2a0wp8KSe441v7LW9B+7IS2/
+	4r7DpFu80AmYjmurOfbiQ3hpQEJnIlToaJ4L+Luo8oz/KJtz3O3uJViICIEM8bWiGdto5MYCe6p
+	DQ2JFi8TwFUwlu40shvGLHDUut0pwOnPoJENyQP+Jd0B1YC78rWcYalSY83KGnYBjl7eOysOQjD
+	7nq004qIZ5kH7ZLL/5C8zeMIn772rjdi71LMDatXwvEeAd041DXmCRlB6J484ZNOmR/fN2XvCyI
+	zfSqYvgPBh0bcyZDeKMWkNqgposXu9wdkRwd9E1hhviIPfX2rPpTC/xs4UlEw13/RzXA8QUUmk1
+	KZZqJrInZZ2qY8EYMl3ivUaGCbfIcBWXTEf8wXkORc6nH2QqkdJ
+X-Received: by 2002:a05:6402:1c08:b0:6ba:bdfe:e47a with SMTP id 4fb4d7f45d1cf-6babdfee5c5mr18549313a12.41.1796217870052;
+        Wed, 02 Dec 2026 05:24:30 -0800 (PST)
+X-Received: by 2002:a05:6402:1c08:b0:6ba:bdfe:e47a with SMTP id 4fb4d7f45d1cf-6babdfee5c5mr18549303a12.41.1796217869669;
+        Wed, 02 Dec 2026 05:24:29 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc6192392fsm721589a12.15.2026.12.02.05.24.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 05:24:29 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Daolong Zhang <dlzhangak@isoftstone.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] ceph: add compression_hint mount option
+Date: Wed,  2 Dec 2026 13:24:27 +0000
+Message-Id: <20261202132427.599967-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <1796092809.6B0E3386.002.4jdlVG5Ycqz5sWq@fangwg01>
+References: <1796092809.6B0E3386.002.4jdlVG5Ycqz5sWq@fangwg01>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,101 +125,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: TY7P286MB6866:EE_|OS9P286MB7936:EE_
-X-MS-Office365-Filtering-Correlation-Id: b99308fc-f9c4-4e94-e2be-08df50779668
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|7416014|376014|366016|23010399003|1800799024|5023799004|6133799003|261009223027099003|18002099003|22082099003|56012099006|10067099003|261102123227099003|261022105027099003|261028144727099003|261026135527099003|261026140227099003|261026121527099003|261021123027099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	ThbBktMmXczby7s5qY8JJp8196+bzeiRE/bLGV6LaWjX6QbLk5Db7K0aSCpElwMcjHxudSx17B8KrCHiB4NQolgvJXW4PUsBDHJnkc9q2zxbzwxJjdyYx/4D3/5P0ETnB6YVZVDpB/own66kNgiOkESCRvwzTwkzLGdL2K9Zk+xb8sl+Ep1darfrG++J9uq+BvFPFLv8wu+FUWbfVC9YbhQBJtFOZZ9xg64iactl6IH/KCd1yWjFNw+KJqlwba9IT/pBXk3gALaMb0UCBn3IakP/8yjJIEE2uoMRFQiS2/7Xj1oitZno7zQsSIhEpSIzFBdEm8MMT0IKGFg8fGSk+ihOILsxG/ps9Tndf3kk74UXP7kqig1tFaLXvKBb4dX60iZAGo0clC1VAWH78RDwCrFmLe924nBhafYV/tnFNUtcWlpemGHoVEjy0FM1bhov7CcHYymTqzEZXqJwbrDw6buDzfW+fn3Bwfc3O2NMibi7y5wLNcpiUVZk+jTOox8DO4p56QmvZRzFS2lVq5nqCcn5AUBSnV78YNxrB1y6LUODTqY1VzaO0gd4KKKI1G9MQON2/b/nZu0fN4dwrl3+09/w7wau5g/0iRytoGKf7FjgiwzwyEnXGQw+Aq8GsRS2
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(7416014)(376014)(366016)(23010399003)(1800799024)(5023799004)(6133799003)(261009223027099003)(18002099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261022105027099003)(261028144727099003)(261026135527099003)(261026140227099003)(261026121527099003)(261021123027099003)(261021121427099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?NpChOLuEiGJYGi9TyHfamnZQK5JKbK8B/MJEdGgQUA2NjpQyjE7AAiVtlLfR?=
- =?us-ascii?Q?8/IaDqAZJKtwsoqyY7XE9bfJjOxEMi64C8H2SDLuNK8PVwZBpujFJSFHrbQy?=
- =?us-ascii?Q?8+rvylsEM4z2JSmp3xKK9kqyRaLJovxef+fRX8rDzYawT8/mY7VPCiW0MyTF?=
- =?us-ascii?Q?M6gpKkqin96o/fmJzhklQkVYqAIWsVNe1MUa6jJWHCQfrZd4t5dwN10umF2i?=
- =?us-ascii?Q?Pcqj4AtZSSuKF+Age96LRSHZTD2r6MkoJYJ+0lROyHTZ3rAFM/F91j+Sohrh?=
- =?us-ascii?Q?WfK17iYCiT1r0YL6pRsO76BTkj73sEywu1wIG2GmvoN0oqcUcjH7/VC/ZBAs?=
- =?us-ascii?Q?esdEO5gTVrm64rpB5BMZ16FlfPN3EyacQbBY9F+FTPGWaxsESKjYCJ9ux212?=
- =?us-ascii?Q?UI02+UwasMKxo04HTTiFd/5mcRj3jQSOq9n3Q/ZQtP8i+Vyf+tU3DahO4ZIr?=
- =?us-ascii?Q?LuYWf/GAts6Fba4gtFICD+dKxoHamoTZrr01RX9NLSEk3a1zZNYj9dISwLyc?=
- =?us-ascii?Q?qmNTkdx0Q3rMsRQLYF6DWWKRoPRbJi2G4czBqmdBG3n7JcnzA9xW+zUpgvqs?=
- =?us-ascii?Q?92kH2TCmFMVDy+Opyo/HET2T7oICZJcL8WK8gTaj77+R5weBiSJlgzyZpkvK?=
- =?us-ascii?Q?FGGlOk/bsLMUNXjbNA4NDFrpPdSWPGuZH2YxLH/03CmUHVcwJ/GdjXYUVf4W?=
- =?us-ascii?Q?b2JKytMpcmo0+clXgglO7s1wjaa25GQDneZreRy/l/ObKkdcPkXDSPCs1n7r?=
- =?us-ascii?Q?3DHg79gPmIo6YlI6gM03Vqg4FmzANlnqxjTkU56Vk28sArmwE1WfaHtahUfv?=
- =?us-ascii?Q?jQkhXefy70058MAscp2qTAvx0jXGUKkOi90D94xmv714QGUYr5bcxRonomqA?=
- =?us-ascii?Q?4lo4vYowtIrqlaJvgZQo1kzsnkHPWvFmd2F6WKAltZu/Lo+LeHG7hd0xFLA7?=
- =?us-ascii?Q?D7PpTStBgAM81eC821jJSpMJV/ERniwtwo1zZ2vOYsI8mTg1DYRGo6D1tZ6a?=
- =?us-ascii?Q?s7C0YuAoe5TBOK0WA2E18e0uwkHm7dy1cQKIfedx/QBYkLnbDv4Yo09RxP/W?=
- =?us-ascii?Q?rsmZZejZLGWaQMiuOor6uvvB37zCIICBT3GKihxhkEl8V5WC9DNXTO4vuucM?=
- =?us-ascii?Q?1c+QtlGzn7Hl1kY8KDqmvnm42suz1vHQi9+a51ijgvX21WFouyMFhDGXUZwT?=
- =?us-ascii?Q?5de/3w+vaXpN6ULaVa+sy20CZNxBV6TsqAD0Ne3YKRKtHPZrATitx5Pec0qF?=
- =?us-ascii?Q?LeOnZKbecIywfOo7VtkTiCQNnBbj/2q2AnXa8FrwmdwThaTQxGDWqfcM6yBs?=
- =?us-ascii?Q?EvmDFOPPuOcbrDu9AsVKM9pQ4eFvLq65XZ1TozErMzmlvU0yyEPkd8j3AzlC?=
- =?us-ascii?Q?ROX69UIShyEaxQw9YEcnWeyBq492FAW2gtZ7j/lFqaIGzh539nglF4Ad9HU8?=
- =?us-ascii?Q?tRf8w2dthIbcxst1depchosRjAHLQGz1u053Q3fq72hJMPgTJSE7K8heM1LI?=
- =?us-ascii?Q?LIi/hal/2hQ/uou29dV+deIkgPAB+6Z6UDUltEO9aifRY8kzxUPl0e2GVkPa?=
- =?us-ascii?Q?1CAazXMIiPkQ/4CXx0DRQnVFh+MXipAi4Ooqf+C1DaH7yMSi2Hi9T4nIIAas?=
- =?us-ascii?Q?Voxaub05O5SJ/1ElxYaAQcnu/1FNAkA/Yir3iqtXuejTLoiiLDKquzV7nnAR?=
- =?us-ascii?Q?Pv663mPecMNKdHXYropic/VFuzCIPkJ9M4FiMVf3+u3tu6zV9BfYT7ahqK8r?=
- =?us-ascii?Q?fO6MDimXaLCOeqdijLrKLuXouPtiowVOnjnq9zYS59lpAFL6cdNY?=
-X-OriginatorOrg: valinux.co.jp
-X-MS-Exchange-CrossTenant-Network-Message-Id: b99308fc-f9c4-4e94-e2be-08df50779668
-X-MS-Exchange-CrossTenant-AuthSource: TY7P286MB6866.JPNP286.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 13:24:26.5901
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 7a57bee8-f73d-4c5f-a4f7-d72c91c8c111
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: EvgFdubDDJlLPmXGE/TaOcCJEP1iEC7Lhqstt9UYcBgHeh7dIC3Djwnnqx4Wyr0COA2mKZ+2Px9YOtzYO1qvVA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: OS9P286MB7936
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Thu, Nov 05, 2026 at 11:49:08AM +0900, Koichiro Den wrote:
-> Hi,
-> 
-> Removing one PCI function can disable the micro-TLB still used by other
-> functions, causing their DMA to bypass the IOMMU. This series leaves
-> shared micro-TLBs unchanged on device release and cleans them up when
-> their domain's context is destroyed.
-> 
-> v2 was retested in the same manner as v1 (with the Linux PCI endpoint
-> framework exposing two functions to an R-Car S4 Spider host, by removing
-> an unused function that shares a micro-TLB with the remaining function.)
+Hi Daolong,
 
-Hi Joerg, Robin,
+With a compression hint, ceph_osdc_new_request() allocates two ops for a
+direct write but initializes only WRITE before allocating the messages. If
+a message allocation fails, cleanup releases both slots before the hint
+slot is initialized. A slot reused from a sparse read can still contain
+its already-freed extent pointer, so this can double-free it. Please make
+all op slots safe to release before a constructor failure, for both hint
+positions.
 
-If it looks fine, could you please queue this on renesas/ipmmu for 7.5-rc1?
+The initial (1, -1ULL) truncate pair also puts the hint before WRITE. In
+the experimental Crimson/BlueStore implementation at Ceph commit
+6d531bf08b7c, a first direct write to a new file can then abort the OSD:
+the hint creates the object, and WRITE queues a truncate to -1ULL, which
+BlueStore rejects. The classic OSD normalizes this sentinel. Please
+preserve the initial no-truncate semantics for Crimson as well, without
+reintroducing the missing-object problem for real truncates.
 
-Best regards,
-Koichiro Den
-
-> 
-> Best regards,
-> Koichiro Den
-> ---
-> v1->v2 changes:
->   - Move micro-TLB cleanup from device release to context destruction,
->     drop per-device reference counting. (Robin)
->   - Drop v1 patch 2, as it is no longer needed.
-> 
-> v1: https://lore.kernel.org/r/20261104162251.1749998-1-den@valinux.co.jp/
-> 
-> 
-> Koichiro Den (2):
->   iommu/ipmmu-vmsa: Propagate errors from iommu_fwspec_add_ids()
->   iommu/ipmmu-vmsa: Keep shared micro-TLBs enabled while in use
-> 
->  drivers/iommu/ipmmu-vmsa.c | 42 ++++++++++++++++----------------------
->  1 file changed, 18 insertions(+), 24 deletions(-)
-> 
-> 
-> base-commit: 528280c12a26c9da2449c42c5ab4a5c4fe6dbb9c
-> -- 
-> 2.54.0
-> 
+Thanks,
+Alex
