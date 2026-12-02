@@ -1,74 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.117.254.33
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1796198193;
-	b=lAyL4g+XMj24E/YffkThFMdYEEjTMjf/5HoZA7l+HLxtaZXSJ0urFvjaoUwqEk2rzUYp
-	 hnra+b4ynMmHrRvTUcALkZklDgkvrrs+LVmdccWG/3tLZMXQ1d4nT9ERvly191aZhG7uj
-	 zuBoeczzt4+AHz7vS7KyzqdNdt5+i9Lv/1Z/5nZbN3wY4jHQGGzve7X9dAzYslZ852CMC
-	 SzBj0z9FC8Jn37tAp6S78i4bKzMWfP7a3VtGh9c5GjD2WxCwjtMbVYUpdA0IqdIrqbHWJ
-	 g+1JPjHzBv9FvrOGXMGHN2A8Fm7+7GB8hM6bj0LcydPuxhs0Lz5MplxWRl9dw2ks05A==
+	b=xoDVXRy7/++7qVzSdzMl0v34HvtHlXH0F0nCUWRrX/miy6uRuqIMORuVyojcnnTaplqq
+	 uJGRnysJ7Is4jYsx1cSgjjqBH713c1TOlVjsNolmf3gpvc9FpCsSon5XJqxqRvQnsVNDS
+	 REKgi0qx0quccDbF1dXjrXNSV7fAgn4bM0JiObrjXdkPSGwOYs4co2k5kW6CdNwt1ZCwL
+	 /LqZUgitanPg5LQ+vniEMoMI+he7vICFNwShK4AtKJaJ2nNKMsSBD+Eegp0XmCiKISf5u
+	 9s7UXgB9pwbrn6dF+njkIxsCcz4A4NrHev2Vb31EsatLy4IRwhwC4KCXs6ArklGcpEw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1796198193;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:X-UD-Smtp-Session:Date:
-	 From:To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=rZuwBgU1sS7td+B+dcteF1qXy/smIHenpy7mjJgpjOk=;
-	b=ueEAHIU049C756kd0EaEnSo1SyUIZrHQMRQ7c5fG5Kb1+E4dG6C0i1PzH3dBe5pPVlcG
-	 5uwBpQQ+MSahLGsCyokzLr7sodiPYiIjku6hE4TyFqcMlHV3GgbnO/8DroQ62/8Mgwg//
-	 5qqAfVzd5emszXmGX61xz3BIuqQNj7/rNYJbjcIInkobIRDBUTS7U3xqJ2irnhnifq8ev
-	 xRFF6uGrDzklcjjaaCVtFA05EATZCcv0Ezj1ZF+b+bkH17Efm+/OaFhU4NdkzcB83Jumk
-	 00dcBCVzh0T46fUea4KnRPz1NytO6Sc5+EyVtUlE4+4jyWU8IU9U+Nw8W9aH3nGqYgw==
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x4fIIeac1yH7Ogszg8encjImoLgy/RXjKKnqB6XbrhM=;
+	b=IBiKdv5vhMjvn2hDcndg4ts8V0ZWMzFE2gKsv9zBppmpmz097hMcFdvM/RBRhqA1Ojn/
+	 fj0V2i0yT/TSYQCzVVMINmQnOUmjJ2UbPzCR5RKJrOFV4JQRNuvnYXzPvbG6vrQCsoFaa
+	 33joxCuPlQohIOXx4ciF3c8OjvBfVD20qeOdCiW+3jYc9b20PJBApFhKiK43A7RoENZkk
+	 DQ3/p+LW9l7io/8aRF9wjU2peIqPPRQTucA7/qEpssLlRkPnrR2BREqgLpeC7/D4MKn5k
+	 toxPTp/6LeBqJV1YxpU7Pr3UZ/l1as1rP5EiZbSHbUuqY69F88kb7OOIID6E24nr+NQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=sang-engineering.com;
-	spf=pass smtp.mailfrom=sang-engineering.com;
-	dkim=pass header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b="Aa8/wNTQ";
-	arc=none smtp.remote-ip=194.117.254.33
-Received: from mail.zeus03.de (zeus03.de [194.117.254.33])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY3DqbWt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73C2F606A322
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:56:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73C2F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=sang-engineering.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sang-engineering.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADA9D606A323
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 07:56:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sang-engineering.com header.i=@sang-engineering.com header.a=rsa-sha256 header.s=k1 header.b=Aa8/wNTQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	sang-engineering.com; h=date:from:to:cc:subject:message-id
-	:references:mime-version:content-type:in-reply-to; s=k1; bh=rZuw
-	BgU1sS7td+B+dcteF1qXy/smIHenpy7mjJgpjOk=; b=Aa8/wNTQNnGSMyPXNK7D
-	6BEjIKWDgtFiJg/hB7VkP1Xi+6NDMI/uwFqsl6mcSoOokVydEpFNI3vjCQP01AQh
-	AIFDN6XyL2Wtvqe9paszQ+n6Q1Ib8+pnzO2z8XewDfuavAAp6mIVdqFa77vKUOtU
-	t3vgeAzXlzJp4AFDHJ3UNjaqhe13yAMjtIX8Io+ReGWTVxAdXmXGXqdiCoDegFri
-	uM49b0/gfiWvlX/NeRJkJOApm0aM9CrEhy6jU7lfTWm//8+0LLROwTn7jIZGHhw0
-	AV9T4TZFYzJPOWjIGHvPtqvvlH4Wnd3ibMfnM3jZsxwZL/XDe1cfCHFBwKyRPmvR
-	3w==
-Received: (qmail 640461 invoked from network); 2 Dec 2026 08:56:23 +0100
-Received: by mail.zeus03.de with ESMTPSA (TLS_AES_256_GCM_SHA384 encrypted, authenticated); 2 Dec 2026 08:56:23 +0100
-X-UD-Smtp-Session: l3s3148p1@99Gk+qFhyOcujnvT
-Date: Wed, 2 Dec 2026 08:56:21 +0100
-From: Wolfram Sang <wsa+renesas@sang-engineering.com>
-To: Peng Fan <peng.fan@linux.dev>
-Cc: Andi Shyti <andi.shyti@kernel.org>, Lee Jones <lee@kernel.org>,
-	Support Opensource <support.opensource@diasemi.com>,
-	Charles Keepax <ckeepax@opensource.cirrus.com>,
-	Richard Fitzgerald <rf@opensource.cirrus.com>,
-	Chanwoo Choi <cw00.choi@samsung.com>,
-	Krzysztof Kozlowski <krzk@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Matti Vaittinen <mazziesaccount@gmail.com>,
-	linux-i2c@vger.kernel.org, mfd@lists.linux.dev,
-	patches@opensource.cirrus.com, linux-kernel@vger.kernel.org,
-	linux-omap@vger.kernel.org, Peng Fan <peng.fan@nxp.com>
-Subject: Re: [PATCH 1/2] i2c: add subsys_i2c_driver() macro
-Message-ID: <aw_PITyPXekXKI-v@ninjato>
-References: <20261201-add-i2c-subsys-mfd-v1-0-e7b1db408abf@nxp.com>
- <20261201-add-i2c-subsys-mfd-v1-1-e7b1db408abf@nxp.com>
- <aw9PM_y9LYe8hcEI@shikoro>
- <aw-_qlLgnGMK7mEK@fedora>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IY3DqbWt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77C2F1F00896;
+	Wed,  2 Dec 2026 07:56:30 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796198193;
+	bh=x4fIIeac1yH7Ogszg8encjImoLgy/RXjKKnqB6XbrhM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IY3DqbWt3sJaGhc/S45kKwEAvWQiIP1C03Vd8qEFm5qigxJNl49HjE4miX9leJQ+9
+	 PYjaWm4FT01PdzcHU/lXn4b5rVY/LiDufVETg2fvlQZmzlkCbgbZNKqkAy29LSjlc7
+	 PzasLdtmbtDNqlPXXyzZTRxbFWFCITLpy+43es3j7IG6UfYp6KYz63qgBQwf0m7Xhe
+	 sQRgS7ZmyJtbF0ON+jGApblA2RLaG3E9tYQ8Tygl52ROz2gutzq4tq5v3s2J+8B6kJ
+	 LPdsJ2nj32qM7O2aVAm99z5KYOXC9ZHNaraFTU8MCMvbeNRnLzORniKMn6urT4Lsr+
+	 YlrbIIE9agmeg==
+Date: Wed, 2 Dec 2026 08:56:27 +0100
+From: Christian Brauner <brauner@kernel.org>
+To: Thomas Gleixner <tglx@kernel.org>
+Cc: Daniel Wade <danjwade95@gmail.com>, Ingo Molnar <mingo@redhat.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Darren Hart <dvhart@infradead.org>, 
+	Davidlohr Bueso <dave@stgolabs.net>, Andre Almeida <andrealmeid@igalia.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Kyle Zeng <kylebot@openai.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] futex/pi: Reject owners that have no mm
+Message-ID: <20261202-bilden-mimik-absetzbar-9f6b714bb231@brauner>
+References: <20261116132622.34793-1-danjwade95@gmail.com>
+ <87h5gyqv01.ffs@fw13>
+ <20261201-fotoreporter-fastnacht-siegreich-312e2a63bbba@brauner>
+ <87v75cofql.ffs@fw13>
+ <87se0go9fa.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,46 +62,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="T3cpul206qn81pKR"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <aw-_qlLgnGMK7mEK@fedora>
+In-Reply-To: <87se0go9fa.ffs@fw13>
 
---T3cpul206qn81pKR
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Wed, Dec 02, 2026 at 12:42:01AM +0100, Thomas Gleixner wrote:
+> On Tue, Dec 01 2026 at 22:25, Thomas Gleixner wrote:
+> > On Tue, Dec 01 2026 at 21:31, Christian Brauner wrote:
+> >> I'm not sure. I found the same bug while working on cleaning up exec
+> >> again. Afaict, checking p->mm before the futex state check breaks exit
+> >> race handling. But I'm not an expert so double-check. An exiting task
+> >> drops its mm after its futex state went to FUTEX_STATE_DEAD:
+> >>
+> >> do_exit()
+> >> -> exit_mm()
+> >>    -> mm_exit_exec_release()
+> >>       -> futex_exit_exec_release()
+> >>          -> futex_cleanup_end()   // FUTEX_STATE_DEAD
+> >>    -> current->mm = NULL
+> >>
+> >> and it can still be found by its TID until it's reaped. IOW, a task that
+> >> has just exited also has no mm, because exit_mm() sets current->mm =
+> >> NULL after the futex state went DEAD. So a dead owner hits the new check
+> >> and the waiter gets -EPERM which means glibc aborts. So I think this
+> >> breaks things.
+> >
+> > Fair enough.
+> >
+> >> Checking under pi_lock means a dead task returns at the state check and
+> >> never reaches it. Only state OK with no mm gets -EPERM which is a umh
+> >> tha that never exec'ed.
+> >
+> > But that really needs to be spelled out in the change log and comments.
+> 
+> I just read it again and it was spelled out in the change log in passing
+> in the last sentence but then the comment in the patch really confused
+> me.
+> 
+> But what really bothers me is the fact that the fix focusses on that
+> particular exit issue which makes the kernel go belly up.
+> 
+> Though it does not address the actually underlying problem:
+> 
+>     task::futex::state is unconditionally initializied to FUTEX_STATE_OK
+>     in copy_process().
+> 
+> That was "correct" before the private hash came around, but only if
+> "correct" is defined as "does not explode".
+> 
+> So I rather go and make this very explicit and not focussed on the
+> potential exit/exec cleanup accessing current->mm.
 
-
-> Sashiko reported minor issue:
-> https://sashiko.dev/#/message/sashiko-outbox-243018%40kernel.org
-
-Ah, I didn't get this mail.
-
-> I am thinking to use below simplied version, do you expect a V2 or the applied
-> version is fine for you?
-
-Please send a next version. My for-andi branch is not in -next, so can
-be rebased.
-
-
---T3cpul206qn81pKR
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIyBAABCgAdFiEEOZGx6rniZ1Gk92RdFA3kzBSgKbYFAmsPzyEACgkQFA3kzBSg
-KbZfNg/4qCQshw7GHTL2cb+k0Se1Pb9aiKjSkxsXSpHWbHeZOmgy31Tfi5ukJLtF
-XQiJG5S0MOIEfHwOBMNew7iFbkQOPi3CauNvMjnnjOskf41PuRvGFcJi6zAw9ztl
-FHwReE7jDIR/8fjuQwTvWQVu5POrz8YPa6qWcdhdeLo3XWUzsbQ4zRsOFvNjX9Gm
-aZDIeDsFFYoXhlMLpXFXvAhWaPDUOwlGMjpeVXOCuTlA/6ST8H9G4KjIb2T2k10V
-QuN8kYrjtrmqPwwvqH3UqCLzsen0PbYgNNvpqIoScdv1PzXn6Tc0A7sjZchiC0Te
-PJF0V51XwJ27N1TzFWhV9zFV7jtkWJHByBTOezwjMMadldzoF5cIHb6njmQi5Emr
-Pm7fNMOLqHACXTfsQTIgwmpAOefo97eo/2opIeMnc/kl/pQzTjT/yJey8JMFcSUp
-uqRJ6SeXC9yxvAVwI5erpU/f636JgjNj4DRptnTcjPxOB/7WZ06IyND8pN76uuPv
-YQ2F1L2M4IcAxoQneQRv3g34iUMBWsMeNmDGogx2D0t8qmE4CzVBMT4kMQGcUdKA
-KZgDvDHBIg/+SvZAGKpbETfGw2eFRiMQf2vjO5XHbk65xoW430yNK3Sck4OWRsH8
-2qnbv6yhjbr5ddKF2UFFWdeTyuzAmidiYm/z4v5au+1qxaIYpg==
-=N3W/
------END PGP SIGNATURE-----
-
---T3cpul206qn81pKR--
+Sounds great.
