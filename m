@@ -1,91 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=46.30.211.244
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796203428;
-	b=j8E62tGB5sDZE/kJzaNjNM7FfOgytIOm4tAONNfhwZGfMYhQC4vgMu8PEqs+emrmZNPw
-	 hR7zTPsNiYt9V8qY2bANhMhs10yA9jvOs2mB50FTr6ZCcey1886By4eAh8mUiaVJtg/4p
-	 kLX0ElyxfqYGPzHHE/2ETRJn9/xkfvZwpA2wO5tJ6k76lw0t7quSRtTKODJ6k+vY5Jz4c
-	 dwh/nhP7M6B65dbWAQ8W9Vf3vlMcYoEGeIqYjBILT94E9cXv0MjUFTbiIdk+tzdDS+3na
-	 6riW/kTGx9ATq5zAeTb5mdClFaXopq2t5qLVVBK7cM05T8t6IAu4IXgoFu0HyEpohsg==
+	t=1796203474;
+	b=v1C3acdgynNU8WU7AOKxXKhVND5HDmr7Xxvh/NWili45vEK0jrMysnpHLmMRxExS18kA
+	 tzAvOzP8+hsNasqX2L8mAIlfHRVPPoHHDysyzCs+0MFScGpBel50pDqa3L5eokz9sB3+n
+	 wOIbYojwlxcfR0UYdkKgJ/mhwMtdPJLOLvPEfdupxXtTQI6VMksVbPRWdazyMn0zsyrSI
+	 VBbEjJ1MUncNJ4X0K89LuKefFzd4F3H8hPu4uw3dUYkkvbf/CcWOzCa+a6Cyrf1x0xL1w
+	 /8XtBO+WhVy5TEfSFX4lpRsO6ykpmN9REde3NPuNbUh87Pdf868y5esmB3Mr2pw796w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796203428;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:X-HalOne-ID:Received:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=efU5h+HLAxOVqAnl951np9r5zLEHoB2lR3Td8/Y71ZY=;
-	b=GOpphZc7HMZImfQCEto3wD5CLw29s3muQCvfomvsM0+L2n8xU+KXOMyP50U/kXX/MOy/
-	 805ZPgRxheqzZOtsYddncCLm1w9rVz8S5FMoD03fI582gDoAxlR/3govAMtZiEKChOO1H
-	 G4VrH3TXPeSFsfEFYPplHPrYjlx5ma77ft3jSfQZXyYU1dpJfw3MsUKzvE28k8HQVHGhZ
-	 i7v0nM6fEXUkxG92VJnLFH1X10ySjvRFU3MqD27uggTOQJf6Z1Ws40/i35pW8rMb7N2wq
-	 GVlggDfiISpwtonDAm5bL8ODkVRk4+ZTFzu3zEGUWXmEk8txnb9HrpDoDB8q+M2MkcA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796203474;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Thbx6ZTNKqPdffVCqCzW5Je4fhf9S5BVhvRQu400q+w=;
+	b=5Vvuqo/5AUQDLbnFJ3vFNieVahHjKrPARBaBEFbfWzVUr6S1YQbfN7khhxuy9Anf2aLt
+	 p4P4L1UrL38eju/lU6y375jFJujqYkc6q/+tEfXepruPA4IagMK68oYCBv/bBYF4eNH1+
+	 GH4trYVYfrGj/+x9USP1WnQmCMSL7ZgyU1JCRvFxC1KYwcFuVDWKTStV+NHYZP2ulhO1j
+	 IKDjSi18w0oDZf2NC2c91NqTp3JwO1e9vjLbPLdobvJrGhvZXKR6SD+y2nBtGNZ2Ek4n7
+	 Uvq6VT89T1xX0A5BJsqj93bo0sddoedWAF7H15s7fspOLjlCyiFfxXBA7HMwNMAEzYw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=konsulko.se;
-	spf=none smtp.mailfrom=konsulko.se;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=dgqOdiPs;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=uowBEWK7;
-	arc=none smtp.remote-ip=46.30.211.244
-Received: from mailrelay-egress5.pub.mailoutpod3-cph3.one.com (mailrelay-egress5.pub.mailoutpod3-cph3.one.com [46.30.211.244])
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=FocL7Mbj;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94174606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 09:23:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94174606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=konsulko.se
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=konsulko.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C79D6606A31A;
+	Wed,  2 Dec 2026 09:24:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C79D6606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=konsulko.se header.i=@konsulko.se header.a=rsa-sha256 header.s=rsa2 header.b=dgqOdiPs;
-	dkim=pass header.d=konsulko.se header.i=@konsulko.se header.a=ed25519-sha256 header.s=ed2 header.b=uowBEWK7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; t=1796203425; x=1796808225;
-	d=konsulko.se; s=rsa2;
-	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
-	 subject:cc:to:from:from;
-	bh=efU5h+HLAxOVqAnl951np9r5zLEHoB2lR3Td8/Y71ZY=;
-	b=dgqOdiPsZvQ62X25z3y6A+Ppyrcyh0R8kfEDecl4Tv5MLXqM39l5PBwj1WgSzOyEQ+GbD19QivmC4
-	 NUIdLjegCd1VzxjkCBk6CtG+6gLgj6ei6VkofnakPZQ2cDr3P1Fa6TFcKZ/qo/7bexIHwC0MepRsIK
-	 66vbpUjMw3BZnIuuudt9iPoBD48TLmBPJReKL7z6SO7oR/KejTpeO4OKN5QOHwLSOHHumzrpT4h8VG
-	 3GCWl5LqFSMH6p0KHVj0EBOZgHsOQXXhKRPsDMMSgYR7BA7t3QJk95yr5FYpJ78J+uQj28tb/GzE9n
-	 yajFeZhLROnhHDnNkr7cwbzdWJ/E4ug==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; t=1796203425; x=1796808225;
-	d=konsulko.se; s=ed2;
-	h=content-transfer-encoding:mime-version:references:in-reply-to:message-id:date:
-	 subject:cc:to:from:from;
-	bh=efU5h+HLAxOVqAnl951np9r5zLEHoB2lR3Td8/Y71ZY=;
-	b=uowBEWK77/dd9lz+ftSW5oTtr6aUz5H30OUClPFsQ4iWijux5SNJVrRk/owaD4G2/bBm9s+PdPnOh
-	 pzAN6v7Bw==
-X-HalOne-ID: 10a4fa5f-ee32-11f1-ba34-ada7ea9cd1ac
-Received: from vitaly-vul-HP-EliteBook.. (m90-129-126-215.cust.tele2.se [90.129.126.215])
-	by mailrelay6.pub.mailoutpod3-cph3.one.com (Halon) with ESMTPSA
-	id 10a4fa5f-ee32-11f1-ba34-ada7ea9cd1ac;
-	Wed, 02 Dec 2026 09:23:44 +0000 (UTC)
-From: Vitaly Wool <vitaly.wool@konsulko.se>
-To: Andreas Hindborg <a.hindborg@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Yury Norov <yury.norov@gmail.com>
-Cc: Burak Emir <burak.emir@gmail.com>,
-	Boqun Feng <boqun@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-block@vger.kernel.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Vitaly Wool <vitaly.wool@konsulko.se>,
-	Igor Belousov <igor.b@beldev.am>,
-	"Claude Opus 5 . 5" <noreply@anthropic.com>
-Subject: [PATCH 1/2] rust: bitmap: add BitmapArray
-Date: Wed,  2 Dec 2026 10:23:31 +0100
-Message-ID: <20261202092332.136789-2-vitaly.wool@konsulko.se>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202092332.136789-1-vitaly.wool@konsulko.se>
-References: <20261202092332.136789-1-vitaly.wool@konsulko.se>
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=FocL7Mbj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1796203442;
+	bh=Thbx6ZTNKqPdffVCqCzW5Je4fhf9S5BVhvRQu400q+w=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=FocL7Mbj+fghnU7AnYY5qczDEbl7VlyLAz+JARxGHWA8MRQRYPzSvrtrbwfREWueI
+	 iX+Mm5HBKms7Gjl3Nnw2Z32ei6lPBBjdhaGR0eRZf087QXY2KQv7+Il8EDG520Q6GT
+	 q73NxHZMFPUKrVZHSXhxmq5yeN5sEx/kkvrazrHE=
+Received: from [129.217.186.248] ([129.217.186.248])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.2/8.19.0.2) with ESMTPSA id 6B29O0Yx008437
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 2 Dec 2026 10:24:00 +0100 (CET)
+Message-ID: <3fe11ba8-ad5d-46a0-a0d3-6ec61f090079@tu-dortmund.de>
+Date: Wed, 2 Dec 2026 10:24:00 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,134 +56,134 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/3] veth: earlier txq wake and stop under
+ backpressure
+To: Jesper Dangaard Brouer <hawk@kernel.org>, netdev@vger.kernel.org
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller"
+ <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Tim Gebauer <tim.gebauer@tu-dortmund.de>,
+        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang <jasowangio@gmail.com>, Alexei Starovoitov <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        John Fastabend <john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>, bpf@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261125152311.805325-1-simon.schippers@tu-dortmund.de>
+ <c774f09d-9704-4da7-880d-21b6ac3d5983@kernel.org>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <c774f09d-9704-4da7-880d-21b6ac3d5983@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-A `BitmapVec` keeps up to `usize::BITS` bits inline and allocates its
-storage with `bitmap_zalloc()` beyond that. A bitmap embedded in a
-structure that is allocated anyway, with a maximum length known at
-compile time, then needs a second allocation and a pointer to follow,
-or `unsafe` code that wraps an array with `Bitmap::from_raw()`.
+On 12/2/26 09:15, Jesper Dangaard Brouer wrote:
+> 
+> 
+> On 11/25/26 16:23, Simon Schippers wrote:
+>> While working on the veth BQL series [1], I noticed that veth was
+>> sometimes faster with BQL enabled than without it. Debugging this showed
+>> two reasons, both in how veth handles a full ptr_ring since commit
+>> dc82a33297fc ("veth: apply qdisc backpressure on full ptr_ring to reduce
+>> TX drops"):
+>>
+>> - With BQL, the completions inside the NAPI loop wake the txq in the
+>>    middle of the poll. Without BQL, veth_poll() wakes the stopped peer
+>>    txq only at the end of the poll. The wake raises NET_TX_SOFTIRQ on the
+>>    consumer CPU, which then refills the ring from the qdisc itself
+>>    instead of consuming. Patch 2 wakes the txq in the middle of the poll,
+>>    so that the producer refills the ring on its own CPU. Patch 1 adds
+>>    PTR_RING_BATCH, which sets the wake point.
+>>
+>> - With BQL, veth_xmit() stops the txq after a successful produce.
+>>    Without BQL, it stops the txq only after a produce has failed, so
+>>    every refill ends with NETDEV_TX_BUSY and a requeue, which adds up to
+>>    many requeues under a flood. Patch 3 stops the txq as soon as the
+>>    ring is full, with a __ptr_ring_check_produce() right after the
+>>    produce, as in my tun patch [2].
+>>
+>> Here are some highlights for the whole series against net-next, with
+>> fq_codel on a veth pair with GRO on and TSO off, so that all traffic
+>> takes the NAPI ptr_ring path, as with an XDP program on the peer. In a
+>> virtme-ng VM on isolated host CPUs at a fixed frequency, 95% confidence
+>> intervals over 50 boots per kernel, 40 boots for two senders:
+>>
+>>    one sender, threaded NAPI     net-next        series
+>>    pktgen, 64 byte UDP           1078122 pps     +24.8 +-0.5%
+>>    iperf3 TCP                      32682 Mbit/s   +1.4 +-0.6%
+>>    iperf3 UDP, 64 byte               362 Mbit/s   +1.4 +-0.5%
+>>
+>>    two iperf3 senders, one queue
+>>    TCP, softirq NAPI               25798 Mbit/s  +51.9 +-0.8%
+>>    TCP, threaded NAPI              22480 Mbit/s  +15.0 +-1.2%
+>>    UDP, threaded NAPI                701 Mbit/s  +15.2 +-0.5%
+>>
+>> With a single sender and softirq NAPI the consumer runs on the sender's
+>> CPU and the ring does not fill. iperf3 stays within 0.4% there, and
+>> pktgen is 1.8% slower, which I could not separate from a shift of the
+>> code layout, see patch 3. No other regressions were found.
+>>
+> 
+> Nice results, and a careful test setup.
 
-Add `BitmapArray<WORDS>`, an owned bitmap of up to `WORDS` words of
-bits stored inline, which never allocates and dereferences to `Bitmap`
-like `BitmapVec`.
+Thanks!
 
-Signed-off-by: Vitaly Wool <vitaly.wool@konsulko.se>
-Tested-by: Igor Belousov <igor.b@beldev.am>
-Assisted-by: Claude Opus 5.5 <noreply@anthropic.com>
----
- rust/kernel/bitmap.rs | 91 +++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 91 insertions(+)
+> 
+> A note for others who test veth with a local sender. In my own veth
+> tests, the socket send limit can be the bottleneck, before the
+> ptr_ring or the qdisc. The test then measures the socket limit, not
+> the veth backpressure. So if you want to test the qdisc or the
+> ptr_ring, first make sure that one of them is the bottleneck.
 
-diff --git a/rust/kernel/bitmap.rs b/rust/kernel/bitmap.rs
-index 610d565535cc..7d7bd40e2e2b 100644
---- a/rust/kernel/bitmap.rs
-+++ b/rust/kernel/bitmap.rs
-@@ -8,6 +8,7 @@
- 
- use crate::alloc::{AllocError, Flags};
- use crate::bindings;
-+use crate::error::{code::EINVAL, Result};
- #[cfg(not(CONFIG_RUST_BITMAP_HARDENED))]
- use crate::pr_err;
- use crate::ptr::Alignment;
-@@ -320,6 +321,96 @@ pub fn fill_random(&mut self) {
-     }
- }
- 
-+/// An owned bitmap of up to `WORDS * usize::BITS` bits, stored inline.
-+///
-+/// Unlike [`BitmapVec`], it never allocates, so it suits bitmaps whose maximum length is known at
-+/// compile time and that are embedded in other structures. See [`Bitmap`] for available methods.
-+///
-+/// # Examples
-+///
-+/// ```
-+/// use kernel::bitmap::BitmapArray;
-+///
-+/// let mut b = BitmapArray::<2>::new(100)?;
-+///
-+/// assert_eq!(100, b.len());
-+/// b.set_bit(3);
-+/// b.set_bit(99);
-+/// assert_eq!(Some(3), b.next_bit(0));
-+/// assert_eq!(Some(99), b.next_bit(4));
-+/// assert_eq!(Some(99), b.last_bit());
-+///
-+/// b.clear_all();
-+/// assert_eq!(None, b.next_bit(0));
-+///
-+/// assert!(BitmapArray::<2>::new(129).is_err());
-+/// # Ok::<(), Error>(())
-+/// ```
-+///
-+/// # Invariants
-+///
-+/// `nbits` is at most [`BitmapArray::CAPACITY`] and at most [`BitmapVec::MAX_LEN`].
-+pub struct BitmapArray<const WORDS: usize> {
-+    /// Storage of the bitmap.
-+    words: [usize; WORDS],
-+    /// Length of this bitmap.
-+    nbits: usize,
-+}
-+
-+impl<const WORDS: usize> BitmapArray<WORDS> {
-+    /// The maximum length of a `BitmapArray` with `WORDS` words.
-+    pub const CAPACITY: usize = WORDS.saturating_mul(usize::BITS as usize);
-+
-+    /// Constructs a new [`BitmapArray`] of `nbits` bits, all clear.
-+    ///
-+    /// Fails with [`EINVAL`] if `nbits` is greater than [`BitmapArray::CAPACITY`] or than
-+    /// [`BitmapVec::MAX_LEN`].
-+    #[inline]
-+    pub fn new(nbits: usize) -> Result<Self> {
-+        if nbits > Self::CAPACITY || nbits > BitmapVec::MAX_LEN {
-+            return Err(EINVAL);
-+        }
-+        // INVARIANT: `nbits` was checked above.
-+        Ok(Self {
-+            words: [0; WORDS],
-+            nbits,
-+        })
-+    }
-+
-+    /// Returns length of this [`BitmapArray`].
-+    #[allow(clippy::len_without_is_empty)]
-+    #[inline]
-+    pub fn len(&self) -> usize {
-+        self.nbits
-+    }
-+
-+    /// Clears all bits of this [`BitmapArray`].
-+    #[inline]
-+    pub fn clear_all(&mut self) {
-+        self.words = [0; WORDS];
-+    }
-+}
-+
-+impl<const WORDS: usize> core::ops::Deref for BitmapArray<WORDS> {
-+    type Target = Bitmap;
-+
-+    #[inline]
-+    fn deref(&self) -> &Bitmap {
-+        // SAFETY: `self.words` is an initialized array that holds `CAPACITY >= nbits` bits,
-+        // `nbits <= MAX_LEN` by the type invariants, and the array lives as long as the returned
-+        // shared borrow of `self`.
-+        unsafe { Bitmap::from_raw(self.words.as_ptr(), self.nbits) }
-+    }
-+}
-+
-+impl<const WORDS: usize> core::ops::DerefMut for BitmapArray<WORDS> {
-+    #[inline]
-+    fn deref_mut(&mut self) -> &mut Bitmap {
-+        // SAFETY: As in `deref`, and the returned borrow of `self` is exclusive.
-+        unsafe { Bitmap::from_raw_mut(self.words.as_mut_ptr(), self.nbits) }
-+    }
-+}
-+
- impl Bitmap {
-     /// Set bit with index `index`.
-     ///
--- 
-2.39.5
+Exactly, the sender has to be faster than the NAPI consumer.
 
+The benchmarks in 2/3 show that pretty well: many qdisc requeues mean
+that the sender is faster than the consumer. With threaded NAPI,
+pktgen and a single TCP sender are fast enough to fill the ring, while
+a single UDP sender is too slow. With two senders, TCP fills it with
+both softirq and threaded NAPI, and UDP with threaded NAPI.
+
+I just ran a single UDP sender with 8 MB wmem and rmem. The throughput
+did not change, so the sender is still slower than the NAPI consumer,
+but I am pretty sure the socket limit matters.
+
+Thanks,
+Simon
+
+> 
+> veth does not orphan the skb. A local skb is charged to the sending
+> socket (skb->truesize in sk_wmem_alloc). Its destructor releases the
+> charge: sock_wfree() for UDP, tcp_wfree() for TCP. This happens only
+> when the skb is freed, or orphaned in ip_rcv_core() on the peer. So
+> every skb in the qdisc and in the ptr_ring counts against the sender's
+> socket.
+> 
+> The limits are:
+>  - UDP: SO_SNDBUF, default net.core.wmem_default, max net.core.wmem_max
+>  - TCP: net.ipv4.tcp_wmem, and TCP Small Queues via
+>    net.ipv4.tcp_limit_output_bytes
+> 
+> The default wmem_default is 212992 bytes, defined as
+> 256 * SKB_TRUESIZE(256). Each skb counts with its truesize, not its
+> packet length. Even a 64-byte UDP packet uses at least
+> SKB_TRUESIZE(256), so at most about 256 skbs fit. Larger packets fit
+> fewer. That is the size of the 256-entry ptr_ring alone, before the
+> qdisc holds anything. pktgen skbs have no socket, so pktgen is not
+> affected.
+> 
+> --Jesper
+> 
+>> With two senders and softirq NAPI, TCP through fq_codel was 36% slower
+>> than with noqueue. With this series the gap is 2%.
+>>
+>> The measurement setup, the test scripts, the isolation of the host CPUs
+>> and the benchmark runs, were done with Claude Code (Claude Opus 5.5).
+>> The scripts are in [3].
+>>
+>> [1] https://lore.kernel.org/netdev/20260612083530.1650245-1-hawk@kernel.org/
+>> [2] https://lore.kernel.org/netdev/20260803183641.96882-1-simon.schippers@tu-dortmund.de/
+>> [3] https://github.com/simoschip2000/veth-txq-wake-bench
