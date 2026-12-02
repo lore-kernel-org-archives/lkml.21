@@ -1,92 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796220089;
-	b=MWsNsH0I5T5ONyVnTyccGdqIHInQjKp+pCEnO5yjf/XEK6Jsz8ceboJXdDk1l2oqtqaP
-	 yMpRdmls1IGUJ7fZCgDeqNejzqa6r3vfeLvFLAb16D8vZ5pO8IZustCn2EAQIbbMLh05r
-	 g+dPvsJ5lPOnBgKKjWka1S/5wVMGhV5RgHEJnSZl6yz/9Jorj0BE9F+Sti6aEzdHyY0a7
-	 2LJV371H5ZfdegwAqXKgtuBFQkgk3IY49Rxk1qv1sQQN/KxNlUtsdoBObvCE5Lv5ytkks
-	 23WqpmNK41p+a4DrgCvId3EV2NMErHagxaOg6rYPosXMV+hcL8OV+ta/aIUHdKEGBVw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796220089;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=pmsz1M3ikMmg6y3DtHwoCY2+7/CK+3Jnn+M7/aOPLVo=;
-	b=ps2tvFzaZ/35jtcP18EhWSmZdgx88Fk7UBmqzHGLnl/WnCSs10pY6tB84Xg0CkESaR+E
-	 uFWihUABpkl9kDs2Xb6V5Kpc1fu5ue4vCeqipm5NSenu1BRsAZhcEIEWnUueCU8Hnmudz
-	 4RZtUP5PhIyKkq+RIOPYpvEu3Rs9JS4tNxqvuwsvzIVAyDddgoyi/20Hb0ol/uICf47Cb
-	 hb615e2DQOIqNKn2rvPN/oYfJgMOy8L3JGZm3snZ81tfeAd8BJhkdZ2Lv4CNAaKYEo0Mz
-	 NNVQqxYkAxjggmqPWL4ALFcU/ugf+DiXyHM3tDwDvD/1cwGj7NyWQ3UpQu5MyvG17ZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1+Bbx19;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.113
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796220078;
+	b=Y/41XhQOWBjP7MftY2WrG7C+qM6rRyfzaC5FflS2ZDrdoXzqF5sA6tQcIwqqZefdlfxH
+	 +BMkxHn3Xwqao+mjezmRovCtjp2hkI1g+sTjlGvtPI599aUiCvhG2TLEqQOio/BN8ESDF
+	 kSJawGzfV8qMxCP9sKvW55EKvrnAecqiH2YvLc04whHd9M2Z37PM4ZgqDx4wr0D7lWuG8
+	 +QCpSz4R7YTLSaj/eYcQRjoX1H/Bxxe6x8i0k4LDXq34Ogq4muFMZBWhOzVrNpqWe/uIE
+	 bazAl0DuFjL1tfQgs0r5F77s2z//mt7/okyLN0hWYqkHxJrxFU7WbXRFmkRrVgrX3zw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796220078;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=h/J8eShfi8eGrzfuQnqlbJiIBLSHGF6FVgE6A8dkENM=;
+	b=OBp0cjVSRzHQDgQUue+SIP0vqOF8CXbhLUyctu5E2oo+n5s0SbeOu0Juj4pLyCX2xsdy
+	 teMO/iw+Zz0C52BFJX/BCu2QAmlDT3eo2ExqaEle6yP9E2xJbvbL2hQy0kB+54pct6N9y
+	 Ze3XBibCDZU6B1RtXxbNh+A3M7aLWguCdmgutVJ66jurM0H+JplOBBEFusUtWa1avQ7ZT
+	 sx779TmErfgbXsZBGOyjpQ/tjRyBvWoTfzRuTBtF+85wfHxZMwDsWmZgpsvFEISNhdTbE
+	 9rVARuXXN/gf0ujySs7jMcwRJw9OQwZEDlxQgVRdyIpWyENKeSTNB9LwP4LB/RBg8JA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=garyguo.net;
+	spf=pass smtp.mailfrom=garyguo.net;
+	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=yFcUNvs4;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.101.113
+Received: from CWXP265CU010.outbound.protection.outlook.com (mail-ukwestazon11022113.outbound.protection.outlook.com [52.101.101.113])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 256A7606A334
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 14:01:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 256A7606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27197606A323;
+	Wed,  2 Dec 2026 14:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27197606A323
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=k1+Bbx19
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so122017255e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 06:01:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796220087; x=1796824887; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pmsz1M3ikMmg6y3DtHwoCY2+7/CK+3Jnn+M7/aOPLVo=;
-        b=k1+Bbx19ccXMW4lFCtacEgcTZ2PP+7aXnOq1W10QB+O/bxfAQCmITqvn1LUixsWiZd
-         0eUJuOnDJTk0TYObdfqD61hGD4RU2WN5etv5MEvpbTYuic1piUmIPexMxztpxxY9qQm1
-         onOvU351wMlriiqs5KABeKDjy5bgjVWnM0ez1EXikGy19onIOcwLQTAmx8XngsSvNvul
-         UPXv+yHPCVr+y1isE9NmqXC6ybwjmpoPpUJ8xxZSzi3El1vx0AImEC6khMhRVPaAHLLu
-         XjX3SQsj+iwjXKw3CUrtjMTu4TJy6c4OpwdhTIP0jHCkPpJJ5QPqZjqF8zW2MSbN0NJC
-         LyLQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796220087; x=1796824887;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=pmsz1M3ikMmg6y3DtHwoCY2+7/CK+3Jnn+M7/aOPLVo=;
-        b=OgNMrfMGpS2wuq97cYLyQQuYuttd5WFg18i5LKZWYIq/0ie/j06gHF5FLSh3sXYxAo
-         18dn5YJQ+ylQNBQ+/E0azqHdgVXor3WsbdAjDcAC0OKSzJgbT225GhDfNN6aLcxT0Xkj
-         s7Nf4yfeYc04Pt7y6gNNFAAyZFlqcqtWKy8Mw3zlbcFi0w/Pxs6yLofg5N9hlxOsPoAI
-         gQH7ARbWw/minoO6MD0Cwkf2C25U4uSv767y+SIncUMeDaW4EeRX7fcTE26chjlJkktY
-         mk13DnFV3jlZaMatizGbQh6pD0B+/ghyv3QKiURGlGC9ytwj3sC2njpj7ys6OusZEDz2
-         zwXQ==
-X-Forwarded-Encrypted: i=1; AL+hErFVZSZUIEGmjDETqM0y8qx4i4X4adZDbR4HIUs7Hbjlbr6suLF263vTkCpuXGB1kN1nPtTSoxGKnrO0Q34=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+kcVe1u0gj/5qV7qp7bUCB0i1pZPagZy8lkkbcF6yNqideAbYk
-	I2hu0VM0gR2N26R/iJy1K1DUzntAwjN0HupTLeQxF8XWYKNIxAOTEkQe
-X-Gm-Gg: AZFdTZcx4EIkKSXQ20fZp56G8BoAtxc9z2qKNiqJZIl8ZSUuc59QY7xFj2WIsneXiSb
-	cV/Uq1x7rq+4L0ppbEO6APNi0ue8WbbDxijf00grCRs38MuQYrwjtyS/9zUayHKG6QuwnKcdG3+
-	eIg1KKLDrXuP8Hzd1qD0iV3A56g4DRsDlYSvHVcQa7Z0BjQ/QP77OkYX9nHBUhwjBNgd606WGtC
-	SNufIo44SkWzCgV7Qp7HFSs218E4yhgYoCVa3EnTsbTBmCnlywfSwLPNn15DBtOQXVMvJ0uS1UD
-	MSfsxUBNFSNSw4ORAOvr7EyBCOvmrl6qUiTxav/ZqcqtRm1WVT15MXnGfbIAa+w1JL8wI+M1GNr
-	URuelfsCLs+KJrqaPcNKpUMUAYzKZEx60RyO41pgmNqLWUd3CraDxFzlNGgFZSYmstaJcWT55D7
-	/zcfouYwBv/NvyTBaeTAjzjhI0Ms4KCoLAoT6S+k0cMMrLdskzOV4pxzvX8oAHMK8g+RzmvMkTP
-	4POH5S2oXZBPfbAPYlF6GiPFC6BSuSUmceavpLDwwKQNWUSawMfrpZxhLuAa92Q4Wn1EsC64fyh
-	prXupoej9W6mWzI1SuOPNp1ssMA3I8sBLeZMgXPOICpY3soj80cmD5G0AHUNAi5W
-X-Received: by 2002:a05:600c:4e4c:b0:4b6:5dac:b61e with SMTP id 5b1f17b1804b1-4bb88938d2dmr753377545e9.32.1796220087412;
-        Wed, 02 Dec 2026 06:01:27 -0800 (PST)
-Received: from WIN-11-2.drag-and-code.local ([196.179.202.103])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbab390cf5sm678088995e9.7.2026.12.02.06.01.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 06:01:27 -0800 (PST)
-From: Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-To: tiwai@suse.com,
-	perex@perex.cz
-Cc: linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Ahmed Abdelmoemen <ahmedabdelmoumen05@gmail.com>
-Subject: [PATCH 0/3] ALSA: pcm: Fix OSS mmap buffer-lifetime issues
-Date: Wed,  2 Dec 2026 14:01:14 +0000
-Message-ID: <20261202140117.1164633-1-ahmedabdelmoumen05@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=yFcUNvs4
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=cIRo3IcoHSqUfDjDdIRJRPeEOe5eRgDOVO+qrzJB/F08mbRyvXOuiPpy/Gih248En9V6HmILEowJtUxihJerO+9IUyTr3D6XKIgEUbkQetH7/DmlnFi/5Hf8l2rngVCI0sLAermFpbrzBxdIQwMWJGFn+TdfSgigi69P2J+t8Sk1jL9JJgqjgXVjyxvuMXel9vCWRGjAuYx8dEnfISfRM2JlRJYWybWD6WT3lLmU3VyY4EHAbzWA5sFE0qPuutPe2BWWr3Hz9pV5We18QkzIK1GYiORsmbxThD2akVmE8N6P8Pp1XPwbGScmk0hM/mH66ryNaGzhr/ccdNsmWQA3Fw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=h/J8eShfi8eGrzfuQnqlbJiIBLSHGF6FVgE6A8dkENM=;
+ b=GZ/AZk6MX92exaNk8FTgxJHQtkSND3rL5vEaSTmLCL/WbMVNi/6nAQ1OiJSr7maK2mZLEZuKSaHPYUFpBjt+A2EDc/UJnbtXGvDyLYx/d4KtTzuSViVTdIrILbkryNuS8r878GCEx6JwpdgLNCSRk3UGXr7mPwXjCY0O5FbgZAY//IkXcZMojgWj/NfHql63wuFwM6U6ds2HC+os5oVEt9JEKvQzw8Napk6B+vAcskLrFevL8Id5TugdI4G0spSCpcJLM2g145FsW8cjQWnYQdfmUx6PkogKDalw1VRKCQqD+83BNM+moewIsCkeA6YCLeOhmQIUI0B+eIivT0Smuw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
+ dkim=pass header.d=garyguo.net; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=h/J8eShfi8eGrzfuQnqlbJiIBLSHGF6FVgE6A8dkENM=;
+ b=yFcUNvs4nFywG7QdcV2JluTtYFOcLANGNxDKZ/UhISUHNGVgtv82OUVJlSsVfpr/yd7Ltl4lzdPVbJcf6mzokOfOymcCApXkh47jwG3hvv6ze+iGsO3O98+CRYsKUQCT1U/PFLklspw8UaJaaUWnDx/CJQj0zhDx+Sm/KKPzGSE=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=garyguo.net;
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
+ by LO4P265MB6154.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:27a::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
+ 2026 14:01:09 +0000
+Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
+ 14:01:09 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 02 Dec 2026 14:01:07 +0000
+Message-Id: <DNAAVFHNUWQC.1SVOQS0MZ5UWW@garyguo.net>
+Subject: Re: [PATCH v4 0/5] Rust VFIO PCI support and NVIDIA vGPU driver
+From: "Gary Guo" <gary@garyguo.net>
+To: "Simon Song" <xinmengs@nvidia.com>, <dakr@kernel.org>,
+ <acourbot@nvidia.com>, <kvm@vger.kernel.org>,
+ <rust-for-linux@vger.kernel.org>, <nova-gpu@lists.linux.dev>,
+ <linux-pci@vger.kernel.org>
+Cc: <alex@shazbot.org>, <jgg@nvidia.com>, <yishaih@nvidia.com>,
+ <skolothumtho@nvidia.com>, <kevin.tian@intel.com>, <airlied@gmail.com>,
+ <simona@ffwll.ch>, <ojeda@kernel.org>, <alex.gaynor@gmail.com>,
+ <boqun.feng@gmail.com>, <gary@garyguo.net>, <bjorn3_gh@protonmail.com>,
+ <lossin@kernel.org>, <a.hindborg@kernel.org>, <aliceryhl@google.com>,
+ <tmgross@umich.edu>, <jhubbard@nvidia.com>, <ecourtney@nvidia.com>,
+ <cjia@nvidia.com>, <smitra@nvidia.com>, <kjaju@nvidia.com>,
+ <alkumar@nvidia.com>, <ankita@nvidia.com>, <aniketa@nvidia.com>,
+ <kwankhede@nvidia.com>, <targupta@nvidia.com>,
+ <linux-kernel@vger.kernel.org>, <zhiwang@kernel.org>, <zhiw@nvidia.com>,
+ <boqun@kernel.org>, <daniel.almeida@collabora.com>, <tamird@kernel.org>,
+ <work@onurozkan.dev>, <jgg@ziepe.ca>, <bhelgaas@google.com>,
+ <kwilczynski@kernel.org>, <dri-devel@lists.freedesktop.org>,
+ <peter@colberg.org>, "Liam R. Howlett" <liam@infradead.org>,
+ <linux-mm@kvack.org>, "Lorenzo Stoakes" <ljs@kernel.org>
+X-Mailer: aerc 0.22.0
+References: <20261127224928.1511382-1-xinmengs@nvidia.com>
+In-Reply-To: <20261127224928.1511382-1-xinmengs@nvidia.com>
+X-ClientProxiedBy: LO6P123CA0049.GBRP123.PROD.OUTLOOK.COM
+ (2603:10a6:600:310::9) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+ (2603:10a6:400:1cb::9)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,54 +112,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO4P265MB6154:EE_
+X-MS-Office365-Filtering-Correlation-Id: e1c55ecf-a1f7-457b-6916-08df507cb71a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|10070799003|376014|7416014|1800799024|366016|23010399003|5023799004|6133799003|261009223027099003|22082099003|18002099003|56012099006|10067099003|261021130227099003|261021135927099003|261021121427099003|261022113327099003|261022105027099003|261022075727099003|261021123027099003|261022115727099003|261028144727099003|261102123227099003|261026140227099003|261026130827099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	FrbClaKBd4OwEeQIijkKlEeL4y69B588OJ+pn439KlfLVCj+sZ+eTkFrJ0wSTf7zAwRYUmXd0AgVhXlQ9KbiZqJ4nIOxB173fQzenqgtrjfiSYkeSzj1nRpKb0qrN+VxB2oadx6rm2lrV1vfR5wYQmMLaZKiX+dR+fyVRQxOMuCGl9l77h4ipnOHFOdc2X8GBgEhF8OFyvR/7orn4Bb5SQSzoLLkKduR4z5rhNRwkj5bmxOUxX6ruSMgD0c25a4b/9EBBIBLcxkhstzt7qmkQdG2fJaovqjiguI98zlsfe+yVyoGMfkXcMQLMBQ+Q63l691VQD2vidGfoWWfhS4rxD8dKHRszBcknIRrPXmEqN1E3QYUzJvmrhJx/9e0LH08GDSSm3sgmDgCS+r5YO43lOON46R0zPGYHFYQJI45VetIjjGcfpLgEUNltZNQnxhp95nqGYylCfAlVKdOhuISsMFw9ttcchqVmn8A9hg0R/yO52u1FVhQZqAiCzqYixOfDYbz+21AvJ+tU0RTFmTy/fsHjnY3XN229RiO93q1VlZkfvFcKO+6Qpwy9XlUbkBCaG8cROtLqjCtaMmU7DIGSvcNcXo0unbq05Dnx9s5Ke0FUR8Vcn3tYPKMLNFTq9M6
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(376014)(7416014)(1800799024)(366016)(23010399003)(5023799004)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(10067099003)(261021130227099003)(261021135927099003)(261021121427099003)(261022113327099003)(261022105027099003)(261022075727099003)(261021123027099003)(261022115727099003)(261028144727099003)(261102123227099003)(261026140227099003)(261026130827099003)(261026121527099003);DIR:OUT;SFP:1102;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SjVzUGd3RE1ya2dNTVJ2aFFmSmlSTDJmOWRoTmowNnNzcFduMG1MN1lKQVQz?=
+ =?utf-8?B?SG42dDZXU0lZTHZSMlArOS9iS04xdXlQcmE5bHpmMXB4VmJURUttZTNPU1Bu?=
+ =?utf-8?B?cERNZUVPTG12M1RXT2NpKy9GaE42WU5xamVTaVRUL2dEUXhXYjQ4dzRsT0Fx?=
+ =?utf-8?B?NVJxZys3amdWaFBWQytXalIvSy9XTnpJT0JDdiswRmJGbmRONXNNY2N4R29h?=
+ =?utf-8?B?S3RodTFMQlI4UE1YK0tqT1BjYkdxcUdRUXpHc0tZVWs4ZVEyem1LTDY4Mmx0?=
+ =?utf-8?B?NUFUSU42KzZTYjNxN0QxWk52Nk5uc3U2cnNBcVp0a2pUNDJva3hxaFQzTGJK?=
+ =?utf-8?B?Wkp0LzU5ZXBxYWJ2WmJzYk5sQmtQRmJaMVlVdFdTbjBoS1lHeDFyeThyNDFE?=
+ =?utf-8?B?NVNjZE1HUFR1VjZQOFp5eWplYzJpMWNkUHRzcGJWRjl3UWM0M0VDbk9QSmxj?=
+ =?utf-8?B?U2tNcEUwcjlDVmUzMHlBcDg3Y3RlWkNIY0JtdnpxVXFpL1JNMm0vUUpwUUVJ?=
+ =?utf-8?B?MytoS3JFeXNTcVVUSXlPM3ZPUXVTKy9YTkkycDV5L3kyZ09SMkx4d21GOGxI?=
+ =?utf-8?B?M1ZKQzBWWFpaRkgxNFYvb1F4SldqNzNkU0RLN0RNU3lESnlUbEE3QjVYeG1p?=
+ =?utf-8?B?L09qTzdEa0RxU09CanNYUU5TbzlGeTVLTUQ0ZnNINXpzcHJxUngxMm5kK0ZZ?=
+ =?utf-8?B?Q0hJRUx0Tm9aanEzYUpPRVlYVFd2RERGWmw0REpZTmVodytYaGwvQlhNT2tm?=
+ =?utf-8?B?QVNFbWw3ZmRuMUQ5ZmoxL3pvYTVPK3dLZVBEUHFGNElZUXRQRDBhNGZENHZG?=
+ =?utf-8?B?bFprMHJnc3o5cE5xNG8wcG1ueGREdWs3R0x4Zm0vekRibXR2UGIvMWRCNTZZ?=
+ =?utf-8?B?d05NYzR2eFNhSWpsZXBmcngxWlVCLzVsRnFLcDhKaDBIcCtMWElPNndBUkFB?=
+ =?utf-8?B?Q2xkd3VZdHkyL1RRV0ZOZWNPcmp5SUNDTWdQZWRVeGdrVWFqNW1HMXRCZ0s1?=
+ =?utf-8?B?U3lDa0RqcERFV2Eyd1BTVExzV2I1VFgxQkhreDhDRFRoV0JwYzNEb2dNTEVv?=
+ =?utf-8?B?RUw4bnNMc3RsU3hqL09sdVA4M090M09hcmt3M1dIRWNhYWlzMkxLZHdGV0pV?=
+ =?utf-8?B?QXc3UXhxUUFpNGVpUndjYnFaek8vV1FaTWhPRkdJTGZNMldSTCtLZzJTNDJN?=
+ =?utf-8?B?cHRmbEgrK3o5Z3hCazZZMXI3UCt3TTBXT2c3TUNIYzZWQVdJNTE4ZXJlSVhN?=
+ =?utf-8?B?UDd6bDhISHQyLzlMeHZHeXZMSmVtYzRkLzdUeEx1R1c5OS9VWjRhcmkzVVo4?=
+ =?utf-8?B?VGtvOE40Nnc2bVJ1Z1UrcDBRVFNsODZqL2FwSWxabGhBek5ZdGxzenpMT0dn?=
+ =?utf-8?B?dW1SM2dNK05FOE42b0UzQXViNHZNKzFSS1I1RkJhUERwM1E1TmFNelBKRWFa?=
+ =?utf-8?B?L3U1b2lCZFdWSXR5Y1lGK2pKa2NLOURoVXExWXpBV1gzZ2hHY2h0SzJQMzU2?=
+ =?utf-8?B?Mm5WQTFSTmlyWmx1RjJoM0dleEtUUHdVc3VYdXN0WXVLc1ZHVTQvVXZKUHVS?=
+ =?utf-8?B?NFdOR2VVMHczVWM1UUtYS3JVM01JSVVZSUVPeWEvbHFtRWVLa0trRittOE9B?=
+ =?utf-8?B?UGd1UEdBUll4Qk0vbHJPdWpFT0lnaFFqOE5WckNiQi9PSWk1WVhZQnlubytO?=
+ =?utf-8?B?VGRWVHZ4eXBSMGU1L0dMWmtFaGNIUDVBYWlxTmozSDFMa3hucmRsdUpOZjdy?=
+ =?utf-8?B?eXN2Wmh3QUJMUEkwM3RpZERwNVA2Z1ZPeFVZRm1XdmFDc1ExdzBLYmNYK2E4?=
+ =?utf-8?B?Ymw2a2FvbHFNNVo0UUt5NTVWdlF6dFF0NDNoWDRPZkFBMkJWeTkyS3N2UGNX?=
+ =?utf-8?B?SWNJWGN2SWtkeGk2UXBDVUNyU1ZoQXllNzFHV2xPSExYWUM5WWxVSDNvZUkx?=
+ =?utf-8?B?NlZNbU03NEJSdmgwdzZQR004WGxXeDRZcUxCNG1lVzNoSUJmbHIyM0dNOEwz?=
+ =?utf-8?B?QmdjZTJmM09yVU9tODQ0RE9QZC9MVUZlbGVGM0k5elFsQXpJZ0RRcFNHRUdv?=
+ =?utf-8?B?UU4vWWdwL2pybmNsWnhqNk1IRUtsOWxEKzdJTWo2VStpSkt1MUpaMjZXdDQ4?=
+ =?utf-8?B?WHZFS0x6Rm9rWnNCbEFSejcxdWsrUmVYajYxU1pRZFFPaTZ2R2kvcW55OExh?=
+ =?utf-8?B?SzdVS1dhMXRlREMyU3VjbWxDL042TCtMMFkwQTdsL3FtOTBOdWtWc1pjeTRW?=
+ =?utf-8?B?di9qRkN3MnVOM1JhSjlIeHhURy9RTzVKUHh2VWxnUDF0VWRoem9EVDVZdVR5?=
+ =?utf-8?B?VlkxajBXUU54UTFobzVJMEc0VlRMZ2piSW5qTkRkVWZMTWgzTytBZz09?=
+X-OriginatorOrg: garyguo.net
+X-MS-Exchange-CrossTenant-Network-Message-Id: e1c55ecf-a1f7-457b-6916-08df507cb71a
+X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 14:01:08.9437
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 7R0iOELQdBRn22BpkOQ4DpYmxxZdab681pyEIXG/0tuIc1d/CHWc0pawfL54vzCrZjX18c9G4i98TfI1BgxibQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO4P265MB6154
 
-These three patches fix memory-safety issues in the ALSA PCM OSS
-compatibility path (sound/core/pcm_native.c, CONFIG_SND_PCM_OSS=y).
-I reported them earlier; as Greg noted that went to a public list, so
-here are the patches.
+On Fri Nov 27, 2026 at 10:49 PM GMT, Simon Song wrote:
+> This is v4 of the Rust VFIO PCI abstractions and the NVIDIA VFIO variant
+> driver [1]. The driver uses nova-core's typed SR-IOV PF interface to
+> create, reset and release vGPU instances while VFIO provides userspace
+> access to the PCI device.
+>
+> Patches 1-5 of v3 were applied to driver-core-next, so this version
+> carries the remaining patches. Patch 1 adds the VFIO device handling
+> common to all buses. Patch 2 adds two VmaRef accessors for patch 3, the
+> VFIO PCI abstractions. Patch 4 publishes the typed Nova PF interface,
+> and patch 5 adds the NVIDIA VFIO variant driver.
+>
+> This series is based on driver-core-next. Patches 1-3 need nothing else.
+> Patches 4 and 5 also depend on v5 of Alok's vGPU manager series [2] and
+> can follow once it has landed.
+>
+> Runtime PM is still not part of this series. It will follow once the
+> generic Rust runtime PM support [3] and the PCI bus handling for it are
+> available. Until then, vfio::pci::Registration keeps the device runtime
+> active while it is registered.
+>
+> Link: https://lore.kernel.org/nova-gpu/20261119215046.2892839-1-xinmengs@=
+nvidia.com/ [1]
+> Link: https://lore.kernel.org/nova-gpu/20261124135937.18583-1-alkumar@nvi=
+dia.com/ [2]
+> Link: https://lore.kernel.org/all/20261124113555.2480381-1-beata.michalsk=
+a@arm.com/ [3]
+>
+> Danilo Krummrich (2):
+>   rust: vfio: add PCI variant driver abstractions
+>   vfio/nova-vgpu: add the Rust VFIO variant driver
+>
+> Simon Song (1):
+>   rust: mm: add VmaRef::size() and VmaRef::pgoff()
+>
+> Zhi Wang (2):
+>   rust: vfio: add common VFIO device handling
+>   gpu: nova-core: publish typed SR-IOV PF APIs
+>
+>  drivers/gpu/Makefile                    |  15 +-
+>  drivers/gpu/nova-core/driver.rs         |  34 +-
+>  drivers/gpu/nova-core/nova_core.rs      |   3 +-
+>  drivers/gpu/nova-core/vgpu.rs           |   1 -
+>  drivers/gpu/nova-core/vgpu/vgpu_api.rs  | 171 +++--
+>  drivers/vfio/pci/Kconfig                |   2 +
+>  drivers/vfio/pci/Makefile               |   2 +
+>  drivers/vfio/pci/nova-vgpu/Kconfig      |  20 +
+>  drivers/vfio/pci/nova-vgpu/Makefile     |   3 +
+>  drivers/vfio/pci/nova-vgpu/nova_vgpu.rs | 418 ++++++++++++
+>  rust/bindings/bindings_helper.h         |   4 +
+>  rust/kernel/lib.rs                      |   2 +
+>  rust/kernel/mm/virt.rs                  |  14 +
+>  rust/kernel/pci.rs                      |  12 +
+>  rust/kernel/vfio.rs                     | 462 ++++++++++++++
+>  rust/kernel/vfio/pci.rs                 | 812 ++++++++++++++++++++++++
+>  16 files changed, 1930 insertions(+), 45 deletions(-)
+>  create mode 100644 drivers/vfio/pci/nova-vgpu/Kconfig
+>  create mode 100644 drivers/vfio/pci/nova-vgpu/Makefile
+>  create mode 100644 drivers/vfio/pci/nova-vgpu/nova_vgpu.rs
+>  create mode 100644 rust/kernel/vfio.rs
+>  create mode 100644 rust/kernel/vfio/pci.rs
 
-Common root cause: the DMA buffer is mapped to userspace with
-remap_pfn_range() (VM_PFNMAP), which carries no page refcount. The
-kernel therefore cannot revoke the mapping when the buffer is cleared,
-reallocated, or freed. Each patch removes one way to reach that state.
+Which tree is this created against? This doesn't apply against rust-next,
+linux-next nor drm-rust-next.
 
-Patch 1 - hw_params_state_check() skips the mmap_count guard for OSS
-streams via is_oss_stream(). That lets hw_params reconfigure (clear or
-reallocate) the buffer while userspace still holds a live mapping.
-Removing the exception makes the guard apply to all stream types.
+I checked that the status of all 4 versions of the series is "Failed to App=
+ly"
+on Sashiko so this series never went through Sashiko review.
 
-Patch 2 - the hw_params error path frees a managed buffer without
-checking mmap_count. With preallocate_dma=0 the pages go back to the
-allocator while a VM_PFNMAP mapping may still reference them - a
-use-after-free. The free is guarded directly, so it holds even
-independent of patch 1.
-
-Patch 3 - snd_pcm_mmap_data() allows mapping PAGE_ALIGN(dma_bytes); when
-the logical buffer is sub-page (e.g. 512 bytes via OSS SETFRAGMENT) the
-page tail can be exposed with stale contents. The tail is now zeroed
-before the mapping is established.
-
-Reproduction: on an unprivileged /dev/dsp with preallocate_dma=0, a
-mapping that outlives the buffer free (patches 1+2) can be used to read
-and write pages after they are reallocated to other kernel objects. PoC
-and a QEMU harness (x86-64, intel8x0/AC97, kernel 6.8.12):
-
-  https://github.com/bohmiiidd/linux-UAF
-
-The code paths are present in current mainline. Built and checkpatch-
-clean against 7.4.0-rc with CONFIG_SND_PCM_OSS=m.
-
-Feedback welcome - happy to respin.
-
-Ahmed Abdelmoemen (3):
-  ALSA: pcm: Remove is_oss_stream() bypass of mmap_count check
-  ALSA: pcm: Check mmap_count before freeing buffer in error path
-  ALSA: pcm: Clear mmap tail padding to avoid info leak
-
- sound/core/pcm_native.c | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
-
--- 
-2.43.0
-
+Best,
+Gary
