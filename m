@@ -1,59 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796231105;
-	b=jW3GDpaVfgKb4fRtcijQtR28W419IXZypzN+2DSy/Bpj8mnj8P8K7RSCFp/zFPD8eht9
-	 M4wAoJsALDBT1mFVK6CqVkecEvoBqLJpcaucXSkyRflxpTAXH16HHNgSYLqluc+I4T0Ov
-	 6FIZW4yF8KwrKlk19Yxlwi9zZTXhRvp121ozLKFXcw4S55+twlpxy0PJQ3hD0qIDXySHP
-	 kr6ZaqqsMRZpvRr1vMFlfRLNTH2pWVD1nMj201o8GKis3u3xEGR0k+DNP8wSsrM4YLkuY
-	 m5+yaqWSuBV6AI1t8xMeN/jkFQVVDxgiqiaos1eYS5TXCw+mq1NMgdIdt/l1kG+x4pQ==
+	t=1796231106;
+	b=yS1I9s424EbBaFYUMX0ffss+jNGvOAWh4HU8Niy3IkfmVD8ynun74WoUpOy4o1MDs+TE
+	 7GjHJ3tnX2inyFY50QVU9r2MUUBUvsAWitZa0/bfRUI4XWomuvPuxDhF/t1RNl4M0yl2V
+	 m5ZeVGbEUb2bAmRqwZCU3QngptQA3QMFOX9akiUYlHsxucVtFTmWhstHgB36uWMIzHxQr
+	 5tSlLpojdI51bogly5Mxsydnk+1G0fpyNGGpjOb2hp+RS7vCPph/c0WbpOOksp6XER5ya
+	 qWnLkni3MGZWZItwTkk3ig1nsTPtHuA3hZ59EhK/h0R+sPQmb6FXTaogEqLPbjgS3pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796231105;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=72hck0WU1uTbxXzW64CmsPZ+iXRYRNMhmn0CXmp57YE=;
-	b=bwJNyfyHxgI2YEiGhtSejLPZJiOcI8rxr818sfEZ99mfePKRPIdwzOeQ/2VzOvLiIqo4
-	 ce9ftvqBP9U7wX1fX4bQxWVuv5JnxkZeFTWD9UY/A/trYxbw/vk1SK5i5H6AHKBKqQtsW
-	 8vSbbU6Xc2hXW9Xc/Sr1EqMCyswA19PRzA4/ccsjypDwtIjkvDcwV3O0ncK0t0vbgtxxz
-	 2cBfk2IzZBE8iVUvI49Zwinl97kXuDeE0Nll0WFAd9l0ooHI3g+xxlxPBOWa9cWd3/FtU
-	 OoBu8PDe64yRORbp6y+RbRe7LcNUmNtZGHZ233OVao63UUqKqWhHub8jQAQ9LjnixRQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796231106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=TcJwQnWk1SPvHfGiCGnzwJ4hT2z/69SHrd52SfYJb3I=;
+	b=HpaqHH9LTHYgLP5bwnVAPHcCPspwPMitLw6UoA7S4/BYHuGQimT7sRWgvoOOoYFCjdwK
+	 LovYKSEObEOL6HpcmwRXLHKKspnPR5+kNlH2ojt3ARV8WCDXwgf+drASQCR5GawCPmZfL
+	 /8APjEclgz5OmDOgou0GU1D7oqMTExz1SEID0Ods9Ewha/gYokbaXp3zeWXY6snQ2ZyKd
+	 a4krvRlC9ur7sT27cP9w+KMjrAy8n2FNVpc13zHOEE5BUD9IUzU/BW5c5th77fna1VpAh
+	 Fr/l4me+3wuj3RvMroAFjGPX5ao8W41Sck/eM39P155u5alNL2JA0dEUl1sNieOFTsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nh9byu3t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8o83j2m;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3E6AC606A31A;
-	Wed,  2 Dec 2026 17:05:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E85F6606A32C
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 17:05:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E85F6606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nh9byu3t
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id A9D221F00893;
-	Wed,  2 Dec 2026 17:05:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796231105;
-	bh=72hck0WU1uTbxXzW64CmsPZ+iXRYRNMhmn0CXmp57YE=;
-	h=From:To:Cc:Subject:Date;
-	b=nh9byu3t3kuO6sto8OVu1ZIxksaecZ3T5m1wMGdDiW6xu70vG9CQJuUhg/JZ9QX7x
-	 a4t6nsQh9TAIYbjLQkonvyx8CEP0R3xcTiFi+BvSsx8AO/AQaOGBg6/75ksgI++QiD
-	 E4vJdpsgUrU0pwhlh6LBLiS/4cwhBF6cafLh5Fz9vpcN929Nw/ljqyPO2Rf19VlQ7Z
-	 5TRvBMrFOTL5mzp156mnZu3VNgYStDAQFSRiFdMs1Tq7rWL5GflXTyNxmMDbnHTgHV
-	 kLPbyx5ktxX4UY2Kcy3AGEitkPdQA6y9uthIoCrEofiI0Sifn6/YQpq7AmA/I/fVgy
-	 KOQ3dpQifdbPw==
-From: Joel Fernandes <jfern@kernel.org>
-To: linux-kernel@vger.kernel.org,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Shuah Khan <shuah@kernel.org>
-Cc: Joel Fernandes <jfern@kernel.org>,
-	rcu@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: [PATCH] rcutorture: Run TREE03 priority-boost and forward-progress tests separately
-Date: Wed,  2 Dec 2026 12:04:45 -0500
-Message-ID: <20261202170448.2675647-1-jfern@kernel.org>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u8o83j2m
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-cd69954c755so9659906a12.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 09:05:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796231105; x=1796835905; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TcJwQnWk1SPvHfGiCGnzwJ4hT2z/69SHrd52SfYJb3I=;
+        b=u8o83j2m6SHp3dfaF0ZI0UTSTS2Nshaa5pj9f9UTUUmly7QV/l4QPyulhyfqvCbrY/
+         5msjz4YVdlHFUF0ITjldKes+OxRJGFGxnlToPk1G9JlLVYemmIpsCXq5wp4UEHhuj6HH
+         MUd6s/yg+T1eczvunm4MjVuGhySGdRtFH06XudS3eN99KeEi0bp/DqB1kmrLOGhAPaE1
+         E4JB1FeuxLIHfLgjsrQe7RRfWq/q/zwjfD2voG+Z3aOnyvM3dM6bKZRiPWBdqgBsn79p
+         1JvjQQ8txMPIJLSsyjlIH66DYm/lcB1qKh6wihWyqa5jEpMZbgPjrwl4wQPsy67RXFbm
+         6usg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796231105; x=1796835905;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TcJwQnWk1SPvHfGiCGnzwJ4hT2z/69SHrd52SfYJb3I=;
+        b=K51zFoazi3MHOluhLFMwxJmJFQEz4iwt4itnP2LE+WU1yQnqFeC9bG4UrE6DRDT53s
+         uLbfQg2x0/ZrNal+WKMhNmm0QFnFzJmXwdpSM7Y5KS5HbgPmnGxHz1v16N2LvCKpJEvk
+         M6r7tHKMt3nNVeDsuZ+PEPOHU4+3H9/YycAXRR9ss7FaI/0H8nBQUBjowPm1Se/wh21m
+         mdT16s7Z15r5BuyGWNwowmTaPDkERN6OhGMtM0eCVy5PgT5YMaUuxX/QShGqWbyH86MB
+         4af4jHTK4f0goYtrUP670k6MpHyweOzXDrFGQ02cPXNax90uch1fi5Iz5C8+uBB5KQYX
+         1c0g==
+X-Forwarded-Encrypted: i=1; AL+hErGeWiPevjhTDMsaT98DprIde4/xuJLN2aNFN7yR3h+CuX0WTw4rA/g3T3ZAuIcOxwHYb/dz9Fb15aq3m88=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VV62lVAhBexk7Y8lORvAjV/o6jnqRDChyRrRoxt9AZYzjy+KW
+	Oqaj8Alq0MZsKPktTwxJywJUTtFdu9qzTZsU76prBTWlzzOMdvA4AMGL
+X-Gm-Gg: AZFdTZey+/M0sQeCHT1IyRbQygbSjKs+tvhMLHIg77lfzhkbaCjOa03QtHmaGimvOVA
+	fg8DEnL8VmVy++yuCcACpytg2FojnQa58EzNiIZ0XR7JFYBCnN9x6GOUJAlefR2WFwvB/W4xXX/
+	BYA5F7JMNQqAhWQIpE/1xehXtu8Qvg6B3i+dR39lbdmVD900uUHLMhKdq5KXXarApN6jGCQuIEP
+	Ot2pYec0bYyicrM819tcNqRh8Xaf/1lasoIGHSUHA8124w2wHcngpXU/LpI+4C91Wkhm1V62r1M
+	oEBZseLTYaIyee7ZaSd3joYjburFnCDUwZh+LXD3KzkLxoUkM8rSsIPv0PMPKK6npWgPgWWffzx
+	5X/xt5ZAXPfuXxTR9ZRE3qaQY2h9uuXXBfiMm6tPyVgGXghWb9s8Wsg7i4rXuT6X86zl3i/7Jt2
+	NT3CTWbv9Lej3dTmX3k8per66icnR2tR25tnlf3nWZ64ebztksuZKnPQQzE8tU7h6ZByrElVcae
+	ZF046w2gye2yZCpMI2nQOiFb2ZfKekP1PdHCH2+pHngjUukqxTa+v7a1nKcka4QbrJRAGM3uyU1
+	4xhLjYRjBhhh3yltEabREtPe5u2e3CQKeHMk4O5FIkUtdmWksAJaUd8teR7R5jIjISR3KIYDzKd
+	EHsez/s5X/tF5qA==
+X-Received: by 2002:a17:90b:2651:b0:3b4:fa58:73d4 with SMTP id 98e67ed59e1d1-3b4fa5874e6mr18807675a91.50.1796231105133;
+        Wed, 02 Dec 2026 09:05:05 -0800 (PST)
+Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c78641bdsm37248a91.9.2026.12.02.09.05.01
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 09:05:03 -0800 (PST)
+From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
+To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
+	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Daniel Scally <dan.scally@ideasonboard.com>,
+	linux-media@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] media: rppx1: Validate and process a copy of the parameters buffer
+Date: Thu,  3 Dec 2026 02:04:42 +0900
+Message-Id: <20261202170442.755465-1-hyeonjunhong330@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261202165731.GK3157946@ragnatech.se>
+References: <20261202165731.GK3157946@ragnatech.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,90 +105,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The priority-boost test holds a reader in an RCU read-side critical section for
-up to test_boost_reader_ms of CPU time, which can hold a grace period open for
-seconds. This interferes with RCU's forward progress testing causing OOM
-errors.
+Hi Niklas,
 
-This commit therefore runs TREE03 with only priority-boost testing by setting
-rcutorture.fwd_progress=0, and add TREE11, a copy of TREE03 with only
-forward-progress testing, by setting rcutorture.test_boost=0.  Add TREE11 to
-CFLIST so that both are run by default.  This costs one additional scenario
-however it prevents modifying new and existing tests which lowers risk of test
-regression.
+On 2026-12-02 17:57:31 +0100, Niklas Söderlund wrote:
+> Can't you base your work on Dan's series and list it as a dependency?
 
-Signed-off-by: Joel Fernandes <jfern@kernel.org>
----
- .../selftests/rcutorture/configs/rcu/CFLIST    |  1 +
- .../rcutorture/configs/rcu/TREE03.boot         |  1 +
- .../selftests/rcutorture/configs/rcu/TREE11    | 18 ++++++++++++++++++
- .../rcutorture/configs/rcu/TREE11.boot         |  9 +++++++++
- 4 files changed, 29 insertions(+)
- create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11
- create mode 100644 tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
+Yes, I can do that. I will rework this as a series on top of Dan's
+that moves the copy into the v4l2-isp helpers and converts the four
+drivers, and drop this patch in favour of it.
 
-diff --git a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-index 98b6175e5aa0..44a3d6e24d8e 100644
---- a/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-+++ b/tools/testing/selftests/rcutorture/configs/rcu/CFLIST
-@@ -1,6 +1,7 @@
- TREE01
- TREE02
- TREE03
-+TREE11
- TREE04
- TREE05
- TREE07
-diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-index 90318591dae2..0c2c8beba4cd 100644
---- a/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-+++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE03.boot
-@@ -6,3 +6,4 @@ rcutree.kthread_prio=2
- threadirqs
- rcutree.use_softirq=0
- rcutorture.preempt_duration=10
-+rcutorture.fwd_progress=0
-diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11 b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
-new file mode 100644
-index 000000000000..2dc31b16e506
---- /dev/null
-+++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11
-@@ -0,0 +1,18 @@
-+CONFIG_SMP=y
-+CONFIG_NR_CPUS=16
-+CONFIG_PREEMPT_NONE=n
-+CONFIG_PREEMPT_VOLUNTARY=n
-+CONFIG_PREEMPT=y
-+#CHECK#CONFIG_PREEMPT_RCU=y
-+CONFIG_HZ_PERIODIC=y
-+CONFIG_NO_HZ_IDLE=n
-+CONFIG_NO_HZ_FULL=n
-+CONFIG_RCU_TRACE=y
-+CONFIG_HOTPLUG_CPU=y
-+CONFIG_RCU_FANOUT=2
-+CONFIG_RCU_FANOUT_LEAF=2
-+CONFIG_RCU_NOCB_CPU=n
-+CONFIG_DEBUG_LOCK_ALLOC=n
-+CONFIG_RCU_BOOST=y
-+CONFIG_DEBUG_OBJECTS_RCU_HEAD=n
-+CONFIG_RCU_EXPERT=y
-diff --git a/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-new file mode 100644
-index 000000000000..fcb164650a22
---- /dev/null
-+++ b/tools/testing/selftests/rcutorture/configs/rcu/TREE11.boot
-@@ -0,0 +1,9 @@
-+rcutorture.onoff_interval=200 rcutorture.onoff_holdoff=30
-+rcutree.gp_preinit_delay=12
-+rcutree.gp_init_delay=3
-+rcutree.gp_cleanup_delay=3
-+rcutree.kthread_prio=2
-+threadirqs
-+rcutree.use_softirq=0
-+rcutorture.preempt_duration=10
-+rcutorture.test_boost=0
--- 
-2.54.0
+I have exams for the next two weeks, so I can only start on it after
+that. I can only compile test rkisp1, mali-c55 and c3-isp, so I will
+ask for testing on those in the cover letter.
 
+Thanks,
+Hyeonjun
