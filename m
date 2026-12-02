@@ -1,109 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251824;
-	b=nIr0MIab91f0gZZgFTooUTLpopapfLL2KiL51FKxOLa/JA0tiAVFyjjNtWokU6wI6NrC
-	 eApJ/7Plh+GPfe/HCHn16w8LTpaI2jwiwXoXsFFZ+ODr5Sdh4aIP2mDXuELFGgqKsQRyQ
-	 sPogRt/ztvALlpVxOnvvVh4tQ5GGZUe2CbaXd9OGKtTozgwGipPDsa/V+e/bSMCcdSHSN
-	 wYmi6bpyMOyQF7y/kAhFe+GIvjk8emOOfCSF3ItvvvMnrCW0dUpIByN6/uxjaL6vWXytE
-	 dxKaa61w9pUL63xwP2gpLnPmNJH49in1tlvf+uxeM6zUJASglC43YOZR10c8n+HXQIg==
+	t=1796251859;
+	b=IwbAMWYBbvatO751Si/uRJ4oXUk3MaDddgLdgWAIXWqbtHvA4rbkEM0v6TMZzrrUH2RW
+	 SKMXix5NW0sDCKiluM9CLZny2e/KWStlEcx2bHcyeSZpjxyfAUADW/PFvOS3gMHQMx2gG
+	 B4hZSyTFyt/323QIr1DfsIouEdciWq9eB4Nbj7C+lYYjYN9/SvzwcaaV3jw01IcP+RrhZ
+	 sJjUltF1LNBOHkA6C3k2ql4j1VXDj2snGBeB0zb8WFyJlaU8ISuMD47OafDEUtzEGhRSj
+	 lLUPs9ZF8vltRZAlHf9MJl9Qa9SUNwW+bPVSJFX6vEhjEoivPo5BFXMKs8nJ759dzVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251859;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=qJthQ+m5bhHpn00VKmp6Rp9mUjvxiqW3g+n9rTwQvH4=;
-	b=WE5q0kM6lqgay9EBDwKqptJa1b+2hCLm6MfMts0RvlMGQT49bxddP48SoWsymdGy4whC
-	 OycBhcdenhb1+jmwhathgtjOlJK+JaTqro+MlCA5iRQvbPgL7xOgpn8vh222gMK0NhxoJ
-	 BbI0oeulscY/NjwzxK25uz4EizHB5W2wjwVPqDtwKs7znd/mIfT4HKEYE/lGrylReGUeK
-	 M0xEBtWPLEegPVtNZkKMfX6iNMkEx/mUG7cEtVLAnsP5fHW58bczegNJXtsOj3JwTjOYY
-	 wxBGQojHZfNbkB9Xe5ATbhavl2Ho+PIO2hpUOZV20W2nE29cgB7N64nEv72uYZhEpiw==
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
+	b=Uje48NAbhp4StOEURTd9whr7wdMdBByAQJ/iY4fKTmDZqxgPgNY8b60/A6UgwA62d/Bs
+	 G7/DTBTxlxHh5UzTpEQv6hcRCVMLvkR6ebPbdOX0FWQRGkvRnk7UphY0OgbLZ1Qqh273X
+	 5CzNqNT7pmjEJpUXOqkpFfGedaHMHvf/cFcZT7pBQ10wsoORfv0uzNJppVmMBA4T1V1OH
+	 WoTcw45S1l7RRsMumkLh9dONKm9CDgv7f1ucdi5yOtqg/70RGQ8wATKmxaTAIzZsrc33A
+	 BVX4YcJYIDqfefDFiRoPbKquHbn6l3OfQSkgJ4RrSlgrGlDXqF/sgHXKiKXZkmy1wnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnXbgJMN;
-	arc=none smtp.remote-ip=74.125.82.44
-Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIkhYqWJ;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10859606A6BC
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:50:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 10859606A6BC
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B9DA606A330
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 22:50:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B9DA606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BnXbgJMN
-Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5adf7eacdso3439772c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:50:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eIkhYqWJ
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4a9a8d6cea8so4165315e9.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 14:50:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796251822; x=1796856622; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=qJthQ+m5bhHpn00VKmp6Rp9mUjvxiqW3g+n9rTwQvH4=;
-        b=BnXbgJMNPsLVeGk4MgyLGKuR0bsYWZDm7Rx9AxMAXC3z/shlvqJ4EoI266QuBHD4cn
-         5yJnBvk0/+WLaEKBh9KkB0q5N4FCnwaYxb9gPAIB42LeK1CNAvpqP/8emIbXvsrIefuz
-         yF2T9t77TtQnbihjj08SQsSR7feD6rZfA3ClZGsoDd7O1ntX7To1OfnUEF5ZyUQl5oZ8
-         Raoczwnx8oL27wCZ/c/eXNRLQMjiOS09D140gFvujLGwG5nGQf2Z8gLBgesmsyl6ovIa
-         RBE0M5qwpBjdmOAYr+O6dpasi7FCuW13uaI/oACZa42v5AewNj/k5ALNBTsh6Vi3ZD9q
-         ysOw==
+        d=gmail.com; s=20260707; t=1796251857; x=1796856657; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
+        b=eIkhYqWJc/e1is3KFOFXjg11S3ADBkOKoJ90aqpesXLvtyI6ZgpZaD42daC+Mo4CGi
+         r/UQHuFNJo0Tn/BHXypu9cZnG4mcfA0eu4WbU7lA66dqeCB0FImhG26oFnEsJMfwPOcc
+         1U66OmYpkR/RDFUBOTIi3+vtUklYx+eOAA4SZNfoT2n6uXoxrTj92SPwwnLwgMtx+BIe
+         VgZdvGQGKsrvHGDD31aMmldHjBM+DAOD8bf8LRIUo/Ln3czZ+IzI1DS4QGP5vfQTSLUR
+         idpO74PCDPVmYd6N3atIsrYORy6w75KJTcGa7Ell/rYneenOAFE1Q5EMfcgusPxzOdy8
+         /loA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796251822; x=1796856622;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=qJthQ+m5bhHpn00VKmp6Rp9mUjvxiqW3g+n9rTwQvH4=;
-        b=RIq59W8rYRisx808n9mZuXxC5jovdiCN/5pyk4XKK8txYTgh8SvQK6FQmV41O5hWzY
-         lzB+N7ZaErCdg5tjsS0fpyXhcj8nOK264vD1v9T14I5x5m921w/RnAV7DCFIw35rqyLY
-         SsJuGHX2oWNFiThLOigMjAdlzMb6pkGZgeNNNBJpEEvZKc5edF8ZEJ2P9j0aEUzKd/y9
-         QTH46SOx4sYuomipyqcI3AMAryB2i52Bc3h28fnZwtSgtmVKHOQHurR1N+91DQLhVpX0
-         hZErMq6VP3TWks5bWh5K8Z+XrkZCTbQtQPUnfyj4vVjOnr4X2KP+4PvQ1DDDJJp8JWOR
-         CZyw==
-X-Forwarded-Encrypted: i=1; AL+hErF20xwP5hPj0ihHd1MmHLjS3z6p0kDzuj0t5zcgVjsyeD/qkb7ckZuLpP5Q9Hz5UN5MLxucM4qdQukkF4s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9fkSEGm64qDudMrrorzYoHuamuOKnheWL+5oHtTxSffqMhfH29
-	GJoX810SuoKXaRClTJaSIiJMX1q8rotIDHTTkWAJ3ISfy56HLIilgX8s
-X-Gm-Gg: AZFdTZd+y53Y6U/ILx3+S2gl5ic/l+TK/9+cDbk+lrfNFRxRAj+pqD0PYkOwBnlFzYT
-	0dJ/sNGigYz8FQniMRKm5XvzltDzOR+ikPsgDu6baTPR40X5VbgQTeBhjgYj42u/tCHDjl0g5z7
-	EZKdd6WmDe53X4850WpilYHuT4TeYHfmiJ+phHC/ZWnzkPfoS7pfXJlG5YlGWMPAeGcn+f1KBLW
-	wGzsaWA22t9+Bb+DMVjlf/lL9ikcQXXpPANqbDddiV+3I3sVj260bNvJqHZudsm2Ch438Wx+gXf
-	XnNFHVYBxFg828hzu6TWsqtTJqisQH3oSn2wmV68dHJImS3Rk1hOVC0KQ2oWGe3SqKlqLieY01n
-	WqZmeWK3DdF6T9FKMz8jXLn+6F5N0BNkLvNK+qSg0DKi4w/L51wYprQMDxYZYe5JICTqXbDD7rO
-	L20/ASyVfmB+h5A73MbiTjafgUWmZwDnYi/TdwAs9anVpstfmJCtGD7M/nbD3jTJOiOxsIgpEGC
-	mjiP4ozLEgAq2cAC4Np+NTZ7EQBP9H20Ca/jbJ8WbHIAGDm/yNkP2ZQNtHzfbhyMlnzTq2SIwV7
-	nnC1cKqb1qhUOLCm2EZ/k19E+lg4
-X-Received: by 2002:a05:7022:1587:b0:168:3243:c911 with SMTP id a92af1059eb24-1b556903a3bmr50402920c88.37.1796251822188;
-        Wed, 02 Dec 2026 14:50:22 -0800 (PST)
-Received: from eldorado ([2600:8802:b00:1f88:d294:66ff:fe95:a98e])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b55684c85fsm151770048c88.14.2026.12.02.14.50.20
+        d=1e100.net; s=20260707; t=1796251857; x=1796856657;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=E28wtJcSiWvo1eyxj6BT0OgcCokqxSXR0RjlWRt6V1s=;
+        b=wrlBIk0MeR26ntiKO8Dg2P7Jy7ZIWy99n11VJKB+pEibxjpZCQBSW/bQei2tpDMavn
+         pOveRzmpTFwyRa/9YbJrBtlctq8MEAbPe4d3Hxju+SEygDkaxoqaGi+xGRq7ZEjAxZxg
+         Hn85jeAE2L7N7+LY8BGHfN3FfBIj5VmYyugG19N0iomdR50ORJtliUIQe+jNZzH0uK4Z
+         ey7+3dHIfCzr0y2dQ7K9oLQiHsgdePp1hLc46IJLwm7JsfixSSuzNw1KrXD6M/bQ6mJc
+         o4VYOwKERxqeG39s0+2HGwaite10yPwi3lZCXKzzs3fkPiNL5mHiPX6D+xvlgvFqKRXa
+         /Q9w==
+X-Forwarded-Encrypted: i=1; AL+hErE8i1lRn0OvCZ7pBqi5LcaA0rp6zx8ok/hsF8J/i1myQX0K9Rx3r8wl3WHc+q7lhYG+YPyMb2/76sQtLrc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8wVlDtFCIU4v6Eud0QDzzfSbXBpHBcoKDPH73xdq6aPb/RMcSY
+	p8VxEQAcI7kZraPKgptD/ctVCh7j3hyDM6g3FPfWJw/iuMdF25zaL8hY
+X-Gm-Gg: AZFdTZeeNUEZbQ7wjkiArr6mQIDuaKw0B8YFYCr5Ice/3V4jFPdH8SYCePlCvnDloPy
+	sBN7xrOXETYctotCQ7t8PhaB4E0PYZcZ+7Ho99Rr/4DpYcmbMCyzpQrC9+JT6TQYinBIZ0/obOi
+	TgGR32b+BqdM1/kyjMWG8Lkt5a8NECix7fiiy1bAp3cIOCZNPRjSjxbJjmwgMquX6aI/UngPQYt
+	SPLtJ/L4szUJcGvCcX3nQZzv2GTn2WvQd6Uraws+GzOdIYzLsFdbiwZHvCa721QZIHxjXlAiXWm
+	4j4eBdjc7AAhplTuvPeJfPcJt+mwbTllyCAeFkG9DkO2LfuZ04bHo3sX+DI42HKa++kYrE8plL7
+	DN3SXB7F91CLtLQURoeVsIqae3WzZ0caJPMMD4q/BEjPCIMZ2UMfSOYtfx6vPl5SdrjFQF/UjBR
+	9q1DQY8q1XD3jJ8jDrk1u8Nnl/CyIdugdJZCI6/YCT67V65WXTgPJfJGDRNZp4cyZJ8Z4PDJGTv
+	Ke6BbqH+EL8vdOyUymxZW+gNt/4ab5sjDpaBtOxoJDZlU/NdLZ0vqR41RtbuAaBlKr8jYbqLOy5
+	vNoeIc34Z8TSt+zMwcJ+7PwcMhMUoVH+J9B5DbNHjZfGYgyrXOlKSl/KmLbc9ZOL
+X-Received: by 2002:a05:600c:19d1:b0:49e:65f2:db64 with SMTP id 5b1f17b1804b1-4bbe197221amr3073035e9.5.1796251856751;
+        Wed, 02 Dec 2026 14:50:56 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe007079fsm22041225e9.15.2026.12.02.14.50.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 14:50:21 -0800 (PST)
-From: Florian Fainelli <f.fainelli@gmail.com>
-To: netdev@vger.kernel.org
-Cc: Florian Fainelli <f.fainelli@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Jijie Shao <shaojijie@huawei.com>,
-	Runyu Xiao <runyu.xiao@seu.edu.cn>,
-	David Yang <mmyangfl@gmail.com>,
-	Herbert Valerio Riedel <hvr@gnu.org>,
-	Danny Kukawka <danny.kukawka@bisect.de>,
-	Mugunthan V N <mugunthanvnm@ti.com>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	linux-kernel@vger.kernel.org (open list),
-	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v5 10/10] net: au1000: reject frames larger than the TX bounce buffer
-Date: Wed,  2 Dec 2026 14:49:57 -0800
-Message-ID: <20261202224957.3043478-11-f.fainelli@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261202224957.3043478-1-f.fainelli@gmail.com>
-References: <20261202224957.3043478-1-f.fainelli@gmail.com>
+        Wed, 02 Dec 2026 14:50:56 -0800 (PST)
+Date: Wed, 2 Dec 2026 22:50:55 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Mario Limonciello <mario.limonciello@amd.com>
+Cc: Anthony Pighin <anthony.pighin@nokia.com>, Bjorn Helgaas
+ <bhelgaas@google.com>, linux-pci@vger.kernel.org, x86@kernel.org,
+ linux-kernel@vger.kernel.org, Yazen Ghannam <yazen.ghannam@amd.com>,
+ stable@vger.kernel.org
+Subject: Re: [PATCH v2] x86/PCI: Work around AMD erratum #1146 on Family 17h
+ root ports
+Message-ID: <20261202225055.4434ef2d@pumpkin>
+In-Reply-To: <e972b506-a4d4-484a-b92d-ec0b776d76dd@amd.com>
+References: <20261201041109.2656367-1-anthony.pighin@nokia.com>
+	<20261202170954.148541-1-anthony.pighin@nokia.com>
+	<e972b506-a4d4-484a-b92d-ec0b776d76dd@amd.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,55 +103,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-au1000_tx() copies skb->len bytes into a MAX_BUF_SIZE coherent buffer
-without checking the length. The copy can corrupt neighboring DMA
-buffers or run beyond the coherent allocation.
+On Wed, 2 Dec 2026 15:42:49 -0600
+Mario Limonciello <mario.limonciello@amd.com> wrote:
 
-AF_PACKET with PACKET_VNET_HDR can deliver oversized frames through
-both plain sendmsg() and PACKET_TX_RING. In packet_snd(), a nonzero
-virtio GSO type bypasses the MTU checks, even when the supplied gso_size
-is large enough that virtio_net_hdr_to_skb() leaves the skb non-GSO.
-Genuine GSO packets can also reach the driver as oversized frames:
-au1000 has no TSO, and software segmentation using a user-supplied
-gso_size can produce segments larger than MAX_BUF_SIZE.
+> On 12/2/26 11:09, Anthony Pighin wrote:
+> > AMD Family 17h Models 00h-0Fh processors are affected by erratum #1146,
+> > "PCIe DPC RP PIO Error Reporting May Not Function Correctly". The RP PIO
+> > SysError register in the DPC Extended Capability has inverted enable
+> > bits, so its zero reset value enables System Error reporting of RP PIO
+> > errors on every root port, and the processor may mishandle such a System
+> > Error. No fix is planned. The documented workaround is to program bits
+> > [18:0] of the register to 0x7_0707.
+> > 
+> > With the register at zero, a config read to a root port whose link is
+> > down (e.g. after Link Disable or during an endpoint reset) completes
+> > with an RP PIO error that is escalated even when all RP PIO errors are
+> > masked. When that coincides with MMIO to an endpoint behind another root
+> > port of the same PCIe controller, the system takes a data fabric sync
+> > flood and resets. With the workaround, the same reads return all-ones
+> > and are logged by AER as Advisory Non-Fatal errors.
+> > 
+> > Apply the workaround on Family 17h Models 00h-0Fh to root ports that
+> > implement the DPC RP Extensions, at enumeration and on resume, since the
+> > DPC state saved across suspend does not include this register.
+> > 
+> > Link: https://docs.amd.com/v/u/en-US/55449-PUB-1.21
+> > Cc: stable@vger.kernel.org
+> > Signed-off-by: Anthony Pighin <anthony.pighin@nokia.com>
+> > ---
+> > v2:
+> > - Move the quirk to arch/x86/pci/fixup.c and limit it to Family 17h
+> >    Models 00h-0Fh, the family we were able to test on. On a part without
+> >    the inverted register, writing 0x7_0707 would enable the escalation
+> >    rather than disable it.
+> > - Erratum #1146 also appears to affect Family 17h Models 30h-3Fh
+> >    (revision guide 56323), whose root ports are 1022:1483. That ID is
+> >    shared with parts the guide does not cover, and we have no way to test
+> >    them directly, so extending the quirk is left for future work.
+> > 
+> > v1: https://lore.kernel.org/r/20261201041109.2656367-1-anthony.pighin@nokia.com
+> > 
+> >   arch/x86/pci/fixup.c | 27 +++++++++++++++++++++++++++
+> >   1 file changed, 27 insertions(+)
+> > 
+> > diff --git a/arch/x86/pci/fixup.c b/arch/x86/pci/fixup.c
+> > index 795d81c7a4de..c3d008e0032a 100644
+> > --- a/arch/x86/pci/fixup.c
+> > +++ b/arch/x86/pci/fixup.c
+> > @@ -1180,3 +1180,30 @@ static void quirk_tuxeo_rp_d3(struct pci_dev *pdev)
+> >   }
+> >   DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1502, quirk_tuxeo_rp_d3);
+> >   #endif /* CONFIG_SUSPEND */
+> > +
+> > +/*
+> > + * AMD erratum #1146 (Family 17h Models 00h-0Fh Revision Guide 55449). The
+> > + * DPC RP PIO SysError register has inverted enable bits, so its zero reset
+> > + * value escalates Root Port PIO errors to a System Error that the processor
+> > + * may mishandle. Write the documented value to disable the escalation.
+> > + */
+> > +static void quirk_amd_dpc_rp_pio_syserror(struct pci_dev *dev)
+> > +{
+> > +	u16 dpc, val;
+> > +
+> > +	if (boot_cpu_data.x86 != 0x17 || boot_cpu_data.x86_model > 0x0f)
+> > +		return;  
+> 
+> My current feeling is we don't need this check.  0x1453 should only be 
+> in this system.
+> 
+> > +
+> > +	dpc = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_DPC);
+> > +	if (!dpc)
+> > +		return;
+> > +
+> > +	pci_read_config_word(dev, dpc + PCI_EXP_DPC_CAP, &val);
+> > +	if (!(val & PCI_EXP_DPC_CAP_RP_EXT))
+> > +		return;
+> > +
+> > +	pci_write_config_dword(dev, dpc + PCI_EXP_DPC_RP_PIO_SYSERROR, 0x00070707);
+> > +	pci_info(dev, "AMD erratum #1146: disable DPC RP PIO System Error escalation\n");
+> > +}
+> > +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);
+> > +DECLARE_PCI_FIXUP_RESUME_EARLY(PCI_VENDOR_ID_AMD, 0x1453, quirk_amd_dpc_rp_pio_syserror);  
+> 
+> Can you do a second commit that adds the other platform you identified 
+> from errata?  I would prefer they're separate so that in case there is a 
+> regression we can revert one without affecting both.
+> 
+>  From what I can tell 0x1483 is used in a system besides 17h/30h, but I 
+> would expect this errata is technically tied to the PCI IP (NBIO) and 
+> the reuse in another system would mean this errata applies to that as well.
+> 
+> By doing a second commit we can at least clean up if that turns out to 
+> be a bad assumption.
+> 
 
-Drop oversized packets before touching the ring or copying any data,
-and account them in tx_dropped. Use an IRQ-safe skb free for netpoll.
+Even if the workaround isn't actually applied, the list of devices it might
+apply to ought to be somewhere other than just in the email.
+At least that would give someone who hits the issue later a reasonable
+chance of deciding that the fix does affect their device.
+Otherwise the info just gets lost.
 
-Identified by Sashiko AI review; implementation and validation assisted
-by OpenAI Codex. An extracted-function harness passed ASan/UBSan checks
-for 2049- and 4096-byte drops and a 2048-byte accepted frame, as well as
-TX ring regression cases. MIPS driver compilation and checkpatch passed.
-Sashiko AI review identified the additional sendmsg and GSO routes;
-OpenAI Codex assisted source-path verification and message revision.
-The complete AF_PACKET triggers and hardware operation were not tested.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
-Reviewed-by: Simon Horman <horms@kernel.org>
----
- drivers/net/ethernet/amd/au1000_eth.c | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-index 5bfafe52020f..2a15cd1f5655 100644
---- a/drivers/net/ethernet/amd/au1000_eth.c
-+++ b/drivers/net/ethernet/amd/au1000_eth.c
-@@ -1100,6 +1100,12 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
- 	int i;
- 	unsigned long flags;
- 
-+	if (unlikely(skb->len > MAX_BUF_SIZE)) {
-+		dev->stats.tx_dropped++;
-+		dev_kfree_skb_any(skb);
-+		return NETDEV_TX_OK;
-+	}
-+
- 	netif_dbg(aup, tx_queued, dev, "tx: aup %x len=%d, data=%p, head %d\n",
- 				(unsigned)aup, skb->len,
- 				skb->data, aup->tx_head);
--- 
-2.53.0
-
+David
