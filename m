@@ -1,143 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796187262;
-	b=AVUN9ON9IsmKvtGC1h6IMJ0Qweq1bh+Gh5IzwuEsRvuZb93U6b7m5OtaJLiU2ZztCm4/
-	 R80rz2fzNCHVsQH0DI1tHgvwPa5uDbZo5FZfF2cOed63sfzXGrI8eXRJsXk8jtUTRq5L6
-	 pxvXapGpT+tcIlZIHzP0gLR2pC+F2f/4LnmHRMN8eKqapRDMZlqd0of825MvPcQNuvaKG
-	 z+vIHQeeFrhC+DQTGVRe0KMfy0i538p4h8RXaHwhiY4A2X3viTw2IOPa0sSvEuFsyli0y
-	 1YbzIuqwxsTe9AnhFAzn0XERkAYfkFtVFpGm8eUEscuRrSRDO6asA5VrgKOEyam5SDw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796187262;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.19
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796187320;
+	b=OFjowmD9YTIPs0Me/cb0SfH4jeBdwnAU9yDQ6Dod2fFY9Fwl3OOfSSRhMmai3FEHITbs
+	 J9c+3oDShVkWPQoiBWkZBJuBeV3DiymEoxHKA/+ZpGOHFx6OBW0nkv6xQbQmyURQlPU9h
+	 IUiEsqg96bpXBCKOHNgVmtzDWxORLbs4oPCvvOy/cwCnnga9sOBx06wG+L611BLyPljcc
+	 jrDlUSQzoh+XhSMptZ6nYWJLHrXwvbQPNKDmA6Gct3H2Hi74AzXX+aCiSnooFTTH98zEo
+	 uCEMEJMuqi/F4N7ElwE5xHctEZ2HjOnEWbnfcXsJjHCMBo7n7p2CpdJETSCwLomp+xQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796187320;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Message-ID:Date:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=IS4EUITtyV4r83avyYZb+RIIP/+7lWIWsJ+DpKu8a/Y=;
-	b=2dtF7Zpi6ccLuGEjHj0f0dtTqoCRM9LUjP9qbkXwmNjlCukYli1ibhM2cidWG2r6fixZ
-	 c25eo5m14HqGU699363hF79rfPiky/Xp7oPYUpn5DsI5JSNq5B+DvgG113pWGYEAszCM4
-	 p8GrQTQrOutjkmdgVEzumuz5QIivMelIFq8c5gHyQaztjZiU7QO9NKvcrBOmW6oetTaIA
-	 0sjvztnIrFo5+OCgla7caUeU3s2PzfNF3npMPi3ZiFblsA/PijSM3DcEww3Qx3+hnm/h/
-	 gCpKSlYz47O248Pq/CUw8o3JrfcPbWepz3yGra9jJVs8/vzbLDcWlJfqpoVqjFkHUIA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XtBWQqRg;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=P+ODI/WC+egTh0eci7Nu0d94t3pL5SITTT1EAgY6MZg=;
+	b=wZqCozJVD2kyi8dDVGRwpEzM+7KdZkjxi3rmhSSbqAhBq9KpziUD7HMVL5mX14gvIOXd
+	 qKptp0poJdAPb6vRhGirqxhh5deiJk6BWjPNmbmsrQF55zsh0bfNZuK1u1C3VXcJwmSNy
+	 sxMJ5R5zZEWr7qiUcfCo7RjQJ3+/EDGEyESpepnK4h5VOvSZwCbeIdlRLPievI79P0GQK
+	 d6sXExy9Cd8bczGki4eGBb7mMHKyLO+i/K9T84SgmD/KpiHv4eMzW1l7exg+JMq87ZE8q
+	 C42n2MQ9i1O46KsNcCgxbANLA1rH1IDTFs9/oBApOA6+uxV+d6jNA7j2ii8QOm5rOAQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KDQzUNik;
+	arc=none smtp.remote-ip=192.198.163.19
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.19])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DCF5606A31A;
-	Wed,  2 Dec 2026 04:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DCF5606A31A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25779606A322;
+	Wed,  2 Dec 2026 04:55:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25779606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XtBWQqRg
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=KDQzUNik
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796187262; x=1827723262;
-  h=message-id:date:subject:to:cc:references:from:
-   in-reply-to:content-transfer-encoding:mime-version;
-  bh=IS4EUITtyV4r83avyYZb+RIIP/+7lWIWsJ+DpKu8a/Y=;
-  b=XtBWQqRgUHHPAq0dWEYHNt7iqaXKLAupYbCw+a/fJBrq6PUwCdNkQZIw
-   95rzfLNbmWvbfYKzfUi3Sm90/o6wac0pCvbBeqxHfSQvehebs8HmvvtYM
-   q6ZqRwQxIgCWnpSvmKs8xpPLiCIYSEaPDlRQsop3ynfuEjXpZWVNpdsEr
-   +qDrCUscUNpGSW9H1ORJf9wohcZb8j7FMnigQL5004FnZyvZ0hYZs4qMY
-   9nxZ4h3r+eAoK/EUI3HPIoX8nr65PiLrjvrEKPg75dSB3mBEtsQ78GCkx
-   hijfYdvuwNuxQQo6LX1Ja6xs6mDLHKA4cGPcpM1M1ok4CG53oUq0N4mzt
-   A==;
-X-CSE-ConnectionGUID: 3SC17KpAQmGmeBLpbL8xpQ==
-X-CSE-MsgGUID: sjY0eOhpRo2jqZeXy0wFkA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="4978096"
+  t=1796187319; x=1827723319;
+  h=from:subject:date:message-id:mime-version:
+   content-transfer-encoding:to:cc;
+  bh=P+ODI/WC+egTh0eci7Nu0d94t3pL5SITTT1EAgY6MZg=;
+  b=KDQzUNiksYAsIVG0QXGHCorrMG8YafiOV+OfW4fFTsL7MhLl/qu588ty
+   Gqym+eMDQzSj2hUfaEYQP/hF5HfLfbRMn7n3T4HWkpL4MS005jUdjAg8j
+   FMFsq7BA3elbHEgh0+LlXgp7DXiPBlKjnY6IEceVUiM0nqc9LyInj7Nf1
+   yUGbapTIWXIzy1AI3Ybp8cqhztUpTbYUTFK+OIbbrS1f9Ve/bg+JOQZzN
+   yYY1pBpOVzCEFgdwzA+IqyGbgJD3/CAR4Welr+KOQdZysYijb9y0KFcJ4
+   yPPjSCGuiIirZF/XY/ufURUXG8/rHzayXekre8ZqJORA4cojHIPnpSjD6
+   Q==;
+X-CSE-ConnectionGUID: 3z0JqPsvQ2uDV1w9/yV2qg==
+X-CSE-MsgGUID: IiPRaf/4SD2/vpz4qT2tQg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11983"; a="5108469"
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="4978096"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:54:21 -0800
-X-CSE-ConnectionGUID: wRts4uutQEuvaArvJxxrTw==
-X-CSE-MsgGUID: /MHJtiKzRBS6B9GQ+JHiKg==
+   d="scan'208";a="5108469"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by fmvoesa113.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:55:19 -0800
+X-CSE-ConnectionGUID: ig+1biOBRku1Gu/geY5CMA==
+X-CSE-MsgGUID: /sn8ugkES2ShbuiPDx0Zbg==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.27,246,1787036400"; 
-   d="scan'208";a="13800254"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa009.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 01 Dec 2026 20:54:21 -0800
-Received: from FMSMSX903.amr.corp.intel.com (10.18.126.92) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 20:54:20 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX903.amr.corp.intel.com (10.18.126.92) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57 via Frontend Transport; Tue, 1 Dec 2026 20:54:20 -0800
-Received: from CO1PR03CU002.outbound.protection.outlook.com (52.101.46.63) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.57; Tue, 1 Dec 2026 20:54:20 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=jozkxKTEZ3RSNsiODZANc4vrhsLtpzcAOqh0Se78LjXtqVr6Pdlpg6w9VZrn9XK2N4PnZsJag18i1FxhjmPuHlCLauoC1v4zXqlH+aELaJZr55zS24dWfNPUf1pay4lffjEddmOFSniJlbmPD15DIOB2qU6v6Q2Frvb3RPwL46E+kGb68sq7FO1TJqaV7SHE+/L/OUN0cxAxVeKmbJvaadsRlho0d2yGvr5tGtV40J/2a9WHrDqlntBh2g+HZvYu1KTPupL13l4dPcqFNdb8FrEIWXCqVZemN/3siabviETk3YYU4QzvZSeKEsAg7ApBaApLdK2fcMWU+AOrs9irBA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=IS4EUITtyV4r83avyYZb+RIIP/+7lWIWsJ+DpKu8a/Y=;
- b=ExJB3SdUnPrQNIXSF0BjcKbJaDRd4P/T13RZcxbESiPciIuT2Y7s6cTZnTmfTM2ikLkomhVAVIORbCoF+O/8FGSi/sFB8RMBKjsWSNxLP9spss7wfcqJQRZGioO16VWcNXkuln0K7idciAezimBOGH0dUG9u76Q5XWO9kd6jVkLgAGjm4YwP3r44tf0Vh5P/5QbRrWhBx3UtIrMyMIPbUGuTU4YO188HyTHgoiQWnymxirqPjG0omxXkupYgYa6eSRreGO0wjXiJe14LLfY3Ej+J6pxR2sqf5sdM7N2+KQfWlDijIdHaKXo1h6fvjqZmma84VAl7Oy9izynIIu/x6A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com (2603:10b6:a03:540::20)
- by LV2PR11MB472797.namprd11.prod.outlook.com (2603:10b6:404:302::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Wed, 2 Dec
- 2026 04:54:13 +0000
-Received: from SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc]) by SJ2PR11MB8370.namprd11.prod.outlook.com
- ([fe80::b6cf:ce77:3cdf:7cc%7]) with mapi id 15.21.0688.009; Wed, 2 Dec 2026
- 04:54:13 +0000
-Message-ID: <29f43167-b74d-4b6c-93d3-0af22140e345@intel.com>
-Date: Tue, 1 Dec 2026 20:54:09 -0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 09/19] fs/resctrl: Rearrange top-level files in info
- directory
-To: Babu Moger <babu.moger@amd.com>, <tony.luck@intel.com>,
-	<ben.horgan@arm.com>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
-	<bp@alien8.de>
-CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
-	<x86@kernel.org>, <fustini@kernel.org>, <tglx@kernel.org>,
-	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
-	<fenghuay@nvidia.com>, <rppt@kernel.org>, <arnd@arndb.de>,
-	<kmehltretter@gmail.com>, <dapeng1.mi@linux.intel.com>, <elver@google.com>,
-	<enelsonmoore@gmail.com>, <jlayton@kernel.org>, <seanjc@google.com>,
-	<ewanhai-oc@zhaoxin.com>, <binbin.wu@linux.intel.com>, <nikunj@amd.com>,
-	<ashish.kalra@amd.com>, <peterz@infradead.org>, <superm1@kernel.org>,
-	<thomas.lendacky@amd.com>, <prathyushi.nangia@amd.com>,
-	<kim.phillips@amd.com>, <ricardo.neri-calderon@linux.intel.com>,
-	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>
-References: <cover.1794437052.git.babu.moger@amd.com>
- <fe6f1e9ce6d812c1801115266720eef07831d6e0.1794437052.git.babu.moger@amd.com>
-Content-Language: en-US
-From: Reinette Chatre <reinette.chatre@intel.com>
-In-Reply-To: <fe6f1e9ce6d812c1801115266720eef07831d6e0.1794437052.git.babu.moger@amd.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: MW4PR04CA0165.namprd04.prod.outlook.com
- (2603:10b6:303:85::20) To SJ2PR11MB8370.namprd11.prod.outlook.com
- (2603:10b6:a03:540::20)
+   d="scan'208";a="13411175"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO [127.0.1.1]) ([10.239.47.46])
+  by orviesa002.jf.intel.com with ESMTP; 01 Dec 2026 20:55:14 -0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+Subject: [PATCH v6 0/6] Enable TDX module extensions
+Date: Wed, 02 Dec 2026 12:43:24 +0800
+Message-Id: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -147,128 +75,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SJ2PR11MB8370:EE_|LV2PR11MB472797:EE_
-X-MS-Office365-Filtering-Correlation-Id: eb4ad9ba-ae6b-44d1-571c-08df50304f59
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|366016|23010399003|1800799024|7416014|376014|10067099003|56012099006|261022075727099003|261026121527099003|261022105027099003|261028144727099003|261026140227099003|261021121427099003|261021123027099003|261102123227099003|261009223027099003|22082099003|18002099003|11063799006|4143699003|6133799003;
-X-Microsoft-Antispam-Message-Info: NWARyu4FIGV8cKMWtY44WljLNMasadDNG4iFxxaVkuSQ6l6AxGJKkXHWGS13UcLc2YoJHlQY2EoeqOPUAUntviAj7Z/QpA/iOo20P870uFXY9x5pRANU2MJfhGK3FHwqrawo6HOA8KHOeqJVyIcqTcL6BAySd+kwABiML1abP2KpoF54SWex8ybtZ2t2vuhSYnGeJIXHcNlDlU1JrDQoEHWjZ/Q1YBn5SP10EUn1Ovvxex3558FKmQK066my5JyIhN0fB8ggPNXG1Au3G9QZd1xW/KwF2SpAan2vrctRaJX9J3dbAnMc0jqpMVMBz6nTnSGkddujoPn3WVGRFIk7LS00HK/2sZesa4HHbgi0iwo3nv28TFyvFeK1TH2RooUK0ZM3jUJzgwQulgMKRC6rr1JcShTF6/Gv1kVlLabKj12nZ+1a12BXrE4zKOQK1KGQr7DSMV9n8Uas+/ltksrWnVD1IO5nLBvmn2fdW/s4jDTk6wT20fXDJL/zYhDr/8sxVfbYyrvAK+oN+9AIPpPCPogbfLnWSz+nhYM8pdH92ziMs4wJ2HUtxkvypXUm65JTyzMU2Xevj0rMsT1hE2QM7IDN536GO4Umci/H909MWSgWsbg84RVNoyc7tdEjulmgufN/FUrLkCw8h1o9q5YVllF82YvqalzBpqaMk3Sd4cI=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SJ2PR11MB8370.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(7416014)(376014)(10067099003)(56012099006)(261022075727099003)(261026121527099003)(261022105027099003)(261028144727099003)(261026140227099003)(261021121427099003)(261021123027099003)(261102123227099003)(261009223027099003)(22082099003)(18002099003)(11063799006)(4143699003)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?utf-8?B?Vkg1TmU0U3RVREtCaTB4cFZSWndBWXJVQUZDYTdCN3puMjYvQWgyZmttMUlW?=
- =?utf-8?B?cEwra2syWVhOUU5nVXBCUzhVcDNEeE5QWHVoQ2IxTGxWQnRDaE5haWtJeWpz?=
- =?utf-8?B?aHVIZ0xNV2RlaDI5SUhiOFptd2VLSXY3cWUrczlnTGNWUDFRMXB4eGJkK2Iw?=
- =?utf-8?B?V2x5Q1Y4ZklwRU1pVWxBWW91Ykw5SE43VEl6WnBvTlRiVFIxTGQ4aHZEdVZn?=
- =?utf-8?B?VThiQWJtd0pHYWdlaXRTbElSQ0s0UklPQUY5dWRINTJlcEVSTE92dkZVQkJK?=
- =?utf-8?B?TXVZckhoVDBTWC9WOStFNzFwUGNXTFZTRWVNanlTYzJsM2ZIN3J1ckpoTlB1?=
- =?utf-8?B?WDY3ZDdYTnorelZNRUZnWjhRT3hRR0hIWDBJa3MyMnlsVWNWdWV2aFhRNmVX?=
- =?utf-8?B?bllrbndvM1JaR0ZOOFJPbm8wTGdGZUZ5bC9qcWZwMFowbUpBazJYaUhON0ZQ?=
- =?utf-8?B?Y3BhTUx3dUhCdHpOalVsT21FdExuU0hRWXJPck9tWFhrSHF3aWpicFdLQ21Q?=
- =?utf-8?B?Sm9mN1J1TVdIUEFQc05vVVBwa2UwZnBLZXRkQ3NhdFEwYXlDc3FEK2lPWUtH?=
- =?utf-8?B?REVXTTNSVXdEQnZEcHo1U3lYdlRpZExFenFXQ0xYOC80SVFSSVNSRHdpVG9O?=
- =?utf-8?B?UXdLUWxXbDVrbWQ5aStxYkR3T0RucEY5YUlnYzcxR01zMnNkNjNkaXY4Njhj?=
- =?utf-8?B?TWRRY0Nob0dwSnNUd2psWjF2Vk5XU0x5UDR5enp5dDJMKzdWbDljc2xmaVZl?=
- =?utf-8?B?Y3B4TTMwWmlvYkdQQ2VvbnBvUjlhN3JmakJHUTlKRXJWSnB5QXZFV3hJcFpO?=
- =?utf-8?B?NDM4Y3NyK2VpVHNvRGI4VnZHUFNyQVBDZG9kR0lWUjJRV1pLMDJZU2ttdDZP?=
- =?utf-8?B?R2N6amhyZHV5VDhVb0ZVSSs1c1NmdkVFT1Q3SWVFZHhvZjdDRW8zeUIxRHRT?=
- =?utf-8?B?REQydnV1ZGxpRUxPZkVjbS9hSzNJYmVZKzY5N2JSMjNVZFlSb0ovZ0NtNzRu?=
- =?utf-8?B?SldlQ05MQTRCckdaTUI0d0M3ckpKUnpsWXMyRWRUUXdrWFp6TENuS2JtNEVm?=
- =?utf-8?B?T3QrOXRYR1VPOVZISnVHOG14cE5HeUk0c2t0dUJoY2pYUlhtNEhBNXUrb2Qz?=
- =?utf-8?B?WS9sOFMzYWNGSG90N0FiS3lSUGVVazAzdW9ONDV6bDJmQ0ZaMzB6MlpxTk0y?=
- =?utf-8?B?NTFHd01TV0hiTktNUWNZcysveFc0Q0JUd2hVRy9oMExYQlhkUjdnVHpPZUtN?=
- =?utf-8?B?VldITUJaSll6RVVJOVBrT0RTOUp4dHcvdXRPTVFlSnNrUEF1M3JjaXJpRE5J?=
- =?utf-8?B?aUNwUUo5L09iNEdmcnNqVWxnWVNraWdRQWRkcG5ab1YzRWp5VUhYZnFBa2xU?=
- =?utf-8?B?eDNaRE9Mb3lPZkx4NStURzBwNlRLVDZVZ0ZsQXdaSi96c1lEMmJXWXlvRUFa?=
- =?utf-8?B?eCtOS25mc1AxWEpmclZzY0l1MXhTZTJ3a3JtSFRkWTlKME1oWGJEZllHdUFY?=
- =?utf-8?B?MU9EY3VHeCtrcGhuRERuUVRNNEcrU2Q3Z2Vpd2tYTzRxeU1QVCtCSzZZM2Nk?=
- =?utf-8?B?R0hlSmc3N1ZVMUlXMVlKVlpRdWJld1RRYXhXaWRiR1lwbTlXbmsrV0ZPdkla?=
- =?utf-8?B?NWhJQ1BPV3c1SVRRcUp6YW5SWVo3bUFlMkhBMVRsci9QVFpnbW5xV1BHRVcw?=
- =?utf-8?B?eG8vbk5xRkpXekE2cDQzbHRmNGpJNTNZUFlPM1RVeGQ4Z041UG9ySW9ab2lo?=
- =?utf-8?B?WnJJMVd5c2wvRDhvc1dBMUJXTFROTnVWV3ZvL1d2VGJSS0ZHc0xaZ2FSbGVx?=
- =?utf-8?B?eWZTQk1Oc1J0a05SYzFPRzNrb1EyL0U2c2Z0OElsTTdyUXpOd05yK3o1bGRV?=
- =?utf-8?B?ZlhUMmR0b2ZmYnZMajdBNjFVckpXU1I2c2kzbXY4Z3RFQWUrVXhmOTY3VHdB?=
- =?utf-8?B?QkVwSGk5aVNNMi9ZOGs1SW5qdCtESSttT05NeHdNb0FsWTkrU2UzUVcwYXgw?=
- =?utf-8?B?cWJmZ0FvRE5oem9BaDEvVFlNRFZENGVWSTBndzFJcGZRT3dta2hkVVBacWJI?=
- =?utf-8?B?TlJqMFFrN0Z4c2swa2NFZEdXS0syc0pVdlV6bm9teStOenFRZXdQUHpWZTBz?=
- =?utf-8?B?eklQZmd6QWtZRnJPWkpNV21SOVlpMXQzU2dMRm0wdWhFOGk2cTVNVWVTblNm?=
- =?utf-8?B?QkIyb3BKRmJWWHZLckM1elRIVjdNVWRNNzU1dVFDb2ZndFFUaFlMZHpqcjJV?=
- =?utf-8?B?NEdFVFdCcTMwYmhiSmV5SEZaN0pwMTJyV09Va3JYUGlUV3pQbElMby9KNk9M?=
- =?utf-8?B?M0RBVE1hSjRSdk5HTExicSs1Z21TN3JMeWRlbnBtRVpCNU9SNFhmN2FISzM2?=
- =?utf-8?Q?WYbCgRNDFMOUaHZE=3D?=
-X-Exchange-RoutingPolicyChecked: AW3boSjHuKs3nAd2op+ZBPNvqMnISnFehhxrO0mQhgoPfBQx+StfvDCATt3UzTSpCHJqie54hZb1FjYoII5+O0OFDH4+OQoKC8Y/iXjB6bhPCELF3PUDHwuBV/WhT64YqGSqtShKFx+bnHzdcQPGokFVs/79WokPyCjNZSwLE7FTHjpXQx7ggFHkuWcH93KdJoWge6trYfHkUOjt0ZzSlFU1JXh4gDGCkrDkH02qzPToccjPHZzqUMD62ModOgiydxDknQ3wB7J4C03nbdOOGt9edpgzSeAe84M7Gb7qQaXCGKn9rGO41yzgK2+nlPtxIVrqRsiOZOlbuDgOUXpoLA==
-X-MS-Exchange-CrossTenant-Network-Message-Id: eb4ad9ba-ae6b-44d1-571c-08df50304f59
-X-MS-Exchange-CrossTenant-AuthSource: SJ2PR11MB8370.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 02 Dec 2026 04:54:13.0951
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: giwLJK7RI6YW+aoZ47CqHPzBbLNexqI+FM99xiXpA4Xz1xSXNNWO7EzyDr8wC72ecY6cM+IYvs9CUULcWET9krt/0mgMyE7h08GBEf4OkdM=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV2PR11MB472797
-X-OriginatorOrg: intel.com
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAOyhD2sC/23PSWrEMBAF0Ks0WkdGs+Ssco+QhYZSWuChI8vGT
+ eO7R3YCaXBqU3yEHr8eaIKcYEKvlwfKsKQpjUMN6uWC/NUOn4BTqBkxwhRpqcIlrLgfw9wBhrX
+ gYGnLSeTcE4Hqp1uGmNYDfP+oOeaxx+WawT4zktYtTaMpJ7rFFN9TNw/NOr91aZjXJg0FusaP/
+ S+Z4Wuu1cqPi5ydANfXPpVaVTEDOgivHJPeBGoi5UICt4wERg1rrQUNAu11rmkqY74f5y78wPZ
+ KlJDTZQvHBAcnmXdEupaaU7cdXMQTQvkJETsCMkbrlRSa/I/IP6TOCZEV8VpErYR1noczsm3bN
+ 6zGjHzLAQAA
+X-Change-ID: 20260916-tdx-module-ext-da1930f33c04
+To: x86@kernel.org, linux-coco@lists.linux.dev, 
+ linux-kernel@vger.kernel.org
+Cc: Kiryl Shutsemau <kas@kernel.org>, 
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com, 
+ kvm@vger.kernel.org, yilun.xu@intel.com, yilun.xu@linux.intel.com, 
+ xiaoyao.li@intel.com, sohil.mehta@intel.com, adrian.hunter@intel.com, 
+ kishen.maloor@intel.com, tony.lindgren@linux.intel.com, 
+ peter.fang@intel.com, baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, 
+ chao.gao@intel.com, artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=openpgp-sha256; l=5243;
+ i=yilun.xu@linux.intel.com; h=from:subject:message-id;
+ bh=Hyw6wZqBtT3h2YBUMl7Qe4AvFGCY0Tki4ia3a53t+Ig=;
+ b=owGbwMvMwCH2Zztz45IFPbcYT6slMWTzL1I67zN564moR4trp9XpbN6+bI3m7/D1du5/A1ZN+
+ SK1d5qKbkcnC4MYB4OhmCLLAo9ZTlPaZzFt/bTzGswcViaQIcIylZk5pXl6FaUOmXklqTl6yfm5
+ DFycAjBVvGsYGX5GBkT9LxNgbbHP+mWUZMG48SrPh2K+FU/+PJp2JOKo7xqGfwarZON2tq0XZHJ
+ 4Z5qZ4qXQLX5J/uHMI1UBX1d0VwT+YgQA
+X-Developer-Key: i=yilun.xu@linux.intel.com; a=openpgp;
+ fpr=A612D44FA98BA699FECC642BE2C8D72186AC3949
 
-Hi Babu,
+Hi,
 
-On 11/11/26 2:44 PM, Babu Moger wrote:
-> The "last_cmd_status" file reports the status of the last command
-> executed by the resctrl subsystem. Since it is documented after all
-> other files in the info directory, it is easy to overlook.
+In this version, the DPAMT support patch is replaced by a new patch
+(Patch 4), so it needs more review from TDX developers/reviewers.
 
-No. This just makes up this strange reason to justify a change that
-is actually needed by this series. The _actual_ reason is that the
-documentation contains "Finally, in the top level of the "info" directory
-there is a file named "last_cmd_status"", so it's written as if that is the
-last and only top-level file. Since this series introduces more top-level
-info files the existing structure needs to change to support that. 
+I also refactored changelog for all patches according to review
+comments, the RBs are kept, please speak out if you object.
 
-> 
-> Create a dedicated section for top-level files in the info directory
-> and move the "last_cmd_status" documentation there.
+If these patches (especially Patch 1 & 4) get good reviews and no major
+concern, Dave, please help take a look. Otherwise, feel free to ignore.
 
-Needs motivation _why_ this change is needed.
+== Changes ==
 
-Consider:
-  The resctrl documentation describes the "info" directory's files
-  directory by directory and closes with "Finally, in the top level of the
-  "info" directory there is a file named "last_cmd_status"." The text
-  assumes that "last_cmd_status" is the only file in the top level of the
-  "info" directory, leaving no place to document another one.
+We had an internal discussion about the DPAMT support for new features.
+The TDX patch series are always too big to merge quickly and DPAMT
+support makes them even bigger. So the direction is to make the initial
+implementation of the new features simple by ignoring DPAMT. Drop the
+previous DPAMT support patch by a new one (Patch 4) that disables all
+add-on features when DPAMT is on. In this case, the extensions will be
+inactive and no DPAMT missing error is possible.
 
-  Add a section for the files in the top level of the "info" directory, in
-  preparation for documenting additional top-level files. 
+Rick wondered if we really need an pr_info() to show the memory usage
+for the TDX module extensions. Yilun said he doesn't have strong
+perference, but the print is good for us to keep monitoring how the
+memory grows, and decide if we need to revisit the "automatically enable
+whatever feature is supported" policy. The print is kept in this version.
 
-> 
-> Suggested-by: Reinette Chatre <reinette.chatre@intel.com>
-> Signed-off-by: Babu Moger <babu.moger@amd.com>
-> ---
-> v7:  New patch to move the last_cmd_status in new section.
-> ---
->  Documentation/filesystems/resctrl.rst | 29 +++++++++++++++++----------
->  1 file changed, 18 insertions(+), 11 deletions(-)
-> 
-> diff --git a/Documentation/filesystems/resctrl.rst b/Documentation/filesystems/resctrl.rst
-> index d13a4998ee7e..2d672bbb69be 100644
-> --- a/Documentation/filesystems/resctrl.rst
-> +++ b/Documentation/filesystems/resctrl.rst
-> @@ -529,18 +529,25 @@ with the following files:
->  The upper bound for how many "CTRL_MON" + "MON" can be created
->  is the smaller of the L3_MON and PERF_PKG_MON "num_rmids" values.
->  
-> -Finally, in the top level of the "info" directory there is a file
-> -named "last_cmd_status". This is reset with every "command" issued
-> -via the file system (making new directories or writing to any of the
-> -control files). If the command was successful, it will read as "ok".
-> -If the command failed, it will provide more information that can be
-> -conveyed in the error returns from file operations. E.g.
+v5: https://lore.kernel.org/all/20261111-tdx-module-ext-v5-0-c74f764abc3d@linux.intel.com/
 
-Reading this I believe the original text has a typo:
-"more information that can be conveyed" -> "more information than can be conveyed"
+v4: https://lore.kernel.org/r/20261013-tdx-module-ext-v4-0-de5ffac65470@linux.intel.com
 
-This patch just copies it as-is but this seems like a good time to fix this.
-If you agree, could you please add the fix as well as a mention in the
-changelog ("Fix the description to say that the file provides more
-information "than" can be conveyed in the error returns.")
+v3: https://lore.kernel.org/r/20261006-tdx-module-ext-v3-0-db52cb05b918@linux.intel.com
 
-Reinette
+v2: https://lore.kernel.org/all/20260915102658.713079-1-yilun.xu@linux.intel.com/
+
+v1: https://lore.kernel.org/all/20260821032920.256225-1-yilun.xu@linux.intel.com/
+
+Quoting v2: https://lore.kernel.org/lkml/20260618081355.3253581-1-yilun.xu@linux.intel.com/
+
+Quoting v1: https://lore.kernel.org/all/20260522034128.3144354-1-yilun.xu@linux.intel.com/
+
+== Overview ==
+
+To date, SEAMCALL execution must either complete quickly to avoid
+stalling the host, or yield quickly at pre-defined interrupt
+checkpoints. This is acceptable for the existing SEAMCALL leafs,
+which perform simple, bounded operations.
+
+However, some new features such as attestation and TD migration require
+higher level security protocols inside the TDX module, which cannot fit
+within that constraint. TDX solves this by making those operations
+inherently preemptible and resumable like OS tasks. TDX provides a
+separate SEAMCALL execution environment - the TDX module extensions -
+for those operations.
+
+This capability allows for higher-level SEAMCALL ABI design - like
+"create a DICE-based attestation quote". Several new features, such as
+DICE-based attestation, TDISP and TD migration, use SEAMCALL leafs
+backed by the TDX module extensions.
+
+The TDX module extensions need memory for their execution environment
+to serve these SEAMCALL leafs, so they need extra setup steps during TDX
+module initialization. The bulk of this series implements these setup
+steps.
+
+At runtime, the host invokes these SEAMCALL leafs just as normal ones -
+if interrupted, simply re-invoke the leaf to resume.
+
+For more information on TDX module extensions, please refer to [1].
+
+[1] https://lore.kernel.org/lkml/20260618081355.3253581-1-yilun.xu@linux.intel.com/
+
+== Branch stack ==
+
+This is based on v7.4-rc1. You can find the full branch stack at [2].
+The DICE part is in the full branch as an example for extensions. But it
+does not include the other DICE feedbacks.
+
+The full branch contains:
+
+  This series: Patch 1~7: This series, including this cover-letter.
+  Use case:    Patch 8~N: The old DICE part as an example.
+
+[2] https://github.com/intel-staging/tdx/tree/tdx-module-ext
+
+== Test ==
+
+We made agreement with TDX module team about some ABI changes, it
+involves TDH.EXT.INIT, TDH.SYS.UPDATE.
+
+This series is written against these unreleased changes. So we did 2
+kinds of tests.
+
+ 1. Add some workaround patches in kernel then test on existing TDX
+    module & real HW. See the full branch listed in "Branch stack"
+    section.
+
+ 2. Customize the TDX module, mock the ABI change, run with the module
+    in a simulated environment with virtual SEAM support, no real
+    security in this environment.
+
+---
+Xu Yilun (6):
+      x86/virt/tdx: Move TDH.SYS.CONFIG operations into a wrapper
+      x86/virt/tdx: Configure add-on features on TDX module init
+      x86/virt/tdx: Add extra memory to TDX module for the extensions
+      x86/virt/tdx: Don't enable any add-on feature when DPAMT is on
+      x86/virt/tdx: Make TDX module initialize the extensions
+      x86/virt/tdx: Re-initialize the extensions on runtime TDX module update
+
+ arch/x86/include/asm/tdx.h                  |   1 +
+ arch/x86/include/asm/tdx_global_metadata.h  |   4 +
+ arch/x86/virt/vmx/tdx/tdx.h                 |   2 +
+ arch/x86/virt/vmx/tdx/tdx.c                 | 235 ++++++++++++++++++++++++++--
+ arch/x86/virt/vmx/tdx/tdx_global_metadata.c |  14 ++
+ 5 files changed, 245 insertions(+), 11 deletions(-)
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20260916-tdx-module-ext-da1930f33c04
+
+Best regards,
+-- 
+Xu Yilun <yilun.xu@linux.intel.com>
+
