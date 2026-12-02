@@ -1,64 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.196
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796211894;
-	b=J3BqRYL+U+cM4Ymv2uB3tJKYGCM9BqnPW4pXaXqdwGutdGIF24QzJKd7X02JDcZ5KwDz
-	 rx1C9DVxyfJGB3uafgSXEpYxbJhR7u3PTXSmS0mOBgOiBdPTLt0j2ub+wimkSM3+Q8B9M
-	 fPZiLTSfghDppF1z4mS4el6Bjv/LKRhVp9o8xJSS+NFSKOnaHTq03X9C0SiIGfrUFC9ql
-	 Qw/cv7I5VglGFqB56ez9T8Zx+r9HMiL5Ke1Gqo2xJJkYMMAvOxtlVpy3h6VtAirJbM8gj
-	 IiycN1ZMWrhMCrOJDnsWoafiEPTGadiVrP+DE3Kn09fq/GFivyBh3PQboRP/6ViWG7A==
+	t=1796211913;
+	b=TsEThtJW2jRGivWQjwat+nEHkP8XcXaZNAhgshEvmlPF5HT4QdplUnAtMHLonTs9n00/
+	 I29C9c35KiGc7Ne2fEAlNCxd8MNvkfUKGgbCiuSxOx12WLOiHuM7j2SKndaVqqUnJScWl
+	 6NHludAvu9IkK5v8QQdNvwXQXpzhMcmE2/QCylXIUGNU9JgUXmh71t1Kz98AgEeDBf6Cd
+	 hZXRwrk2agIOgEuIT2JCD7+6F68/CtVNGf7dVM1iZdSl0Vl2BEo1osAyB13kY5ui3pM7G
+	 BUcc/IvMV9Bs6WdilG9hqaDR9Ge73ZcHUzaRoy+4VhhCprmIX11WxeAeYGWBx4l3uQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796211894;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=W1j10uoXs3rgkvjvXO24lGrmkNSx4M5lSG3NrEdKHJk=;
-	b=hozyzO7WqlBqI0IljdLZUfMRveB10203t0+VX3myg1uVHzelBAk0dJbmOnoO3l8aC1yn
-	 PTtaA8pc2F35DDB+5MH5Gy2Bb8JNhg0Qr6lkng2GnxALwA1qfNdT8myp26Y8nmcmp37HS
-	 56vXklStgTAvdjTkpj/W0tKi3DB8IPunR5yD5nc3vgcO6V4k67zI9gH6gN7GZdWLIFqJw
-	 KD9D8Eap7iHga4BtIQLWqVAVhHzjjh7EAKb8qXvjEM7jfQeKiftytTPXIk9FBaGWjiGTU
-	 ttmRvcgnFFfG9a5JGlLZ7UVJgaQWgvLNEZzn9nQY/Y+xRzERrLJ0Wwf8Qcys/8U7yrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796211913;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=2s1+NJegdxllE4BCi7cWBqrLBK4WyoFg/n0u5nuShrQ=;
+	b=QOtiOgEquO6i2sxnEuRZGaZWzNYJQatIe6Vehgm9pYdU36oCeWC78ko1Y2TYdG21Ci2d
+	 c+5OicUptRh1VNe5Qi39VVRTQlfufkRTgwfwSKbyYBHUV2Duan2URbUqPOCRicfjaMPgU
+	 GwxV8PI+m+V2Yw5zlEleKTfhuHC6qZPihwpciRhSO9KY94RkR1X8udAo+q16QJM1AbRAL
+	 ptqyzh496EroVNiMPJs06Z//b2nSIok2ivokVJq7cvpK2WqvtU74XNmEoG5seRjQVju4i
+	 A/XcydvRR3d9dHmBCMkDv7Wu4WN22AEOEASa/YiYQoSTjmwCC/2vtxAcOUrttOluq4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=xiaopeng.com;
-	spf=pass smtp.mailfrom=xiaopeng.com;
-	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WcdpIqJM;
-	arc=none smtp.remote-ip=115.124.28.196
-Received: from out28-196.mail.aliyun.com (out28-196.mail.aliyun.com [115.124.28.196])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci5kWx3q;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDA1B606A322;
-	Wed,  2 Dec 2026 11:44:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDA1B606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60C32606A31A;
+	Wed,  2 Dec 2026 11:45:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=WcdpIqJM
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=xiaopeng.com; s=default;
-	t=1796211888; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=W1j10uoXs3rgkvjvXO24lGrmkNSx4M5lSG3NrEdKHJk=;
-	b=WcdpIqJMYkt+JWFlcWJaJrKV7CmJMtrp3S8s66yh57RlRSZzYmPSB/sK+W4xVfcBeFrybuzVL5pATm3wy9hPeuEnuSSaHy/vMBotFT0cShiG1LpDaRtNaIu6r0wqPZZwdso3QhjaKyo7xXKYNX8k9KEZo6mvNnTPXbtFdkEQVr8=
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07155123|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.00155726-0.000564291-0.997878;FP=13704562644704914650|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam011083006203;MF=fangxy@xiaopeng.com;NM=1;PH=DS;RN=12;RT=12;SR=0;TI=SMTPD_---.kF2vgwk_1796211886;
-Received: from localhost.localdomain(mailfrom:fangxy@xiaopeng.com fp:SMTPD_---.kF2vgwk_1796211886 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Wed, 02 Dec 2026 19:44:47 +0800
-From: Fang Xieyan <fangxy@xiaopeng.com>
-To: Qunqin Zhao <zhaoqunqin@loongson.cn>,
-	Peter Huewe <peterhuewe@gmx.de>,
-	Jarkko Sakkinen <jarkko@kernel.org>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>,
-	Yinggang Gu <guyinggang@loongson.cn>,
-	Lee Jones <lee@kernel.org>,
-	Huacai Chen <chenhuacai@kernel.org>,
-	linux-crypto@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	Lin Qiaojie <linqj@xiaopeng.com>
-Subject: [PATCH v3] tpm: loongson: reject an undersized DMA window
-Date: Wed,  2 Dec 2026 19:44:45 +0800
-Message-ID: <20261202114445.37551-1-fangxy@xiaopeng.com>
-X-Mailer: git-send-email 2.50.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ci5kWx3q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F19CE1F0089A;
+	Wed,  2 Dec 2026 11:45:11 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796211913;
+	bh=2s1+NJegdxllE4BCi7cWBqrLBK4WyoFg/n0u5nuShrQ=;
+	h=Date:From:To:Cc:Subject;
+	b=Ci5kWx3q8K6xvfQiqIwyi4cqqxXqRd1nmO0WlJmKJ/Z8WQmydeDqZlsGCv7alv4eh
+	 DeAX5R3uCC5Q8mQ6REpuJFEdX0A2U2z+f57QMNp1iqRwvXTDGH4XHA6iYrWc4L7xYm
+	 FEHWYs6A+uEqj3RXhs4QUYFLUh75/fBXYDnhm6eTWW9DaBa86wq52phaCSO3HoYAw/
+	 quHgg3LceIvjH+C5JyhSXCNNgCPz4i29ZgZK1ZUEHs8E6UERhOL6yBwYra8ODDt1at
+	 HT9zqx9k9QtCR6QtpV1atS/9PPG7MivDvvjmYsTtXF5aSncvSqUY88SIIxpkTg7WKL
+	 EfkcmqU9cOsyw==
+Date: Wed, 2 Dec 2026 11:45:09 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Josef Bacik <josef@toxicpanda.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>
+Subject: linux-next: manual merge of the vfs-brauner tree with the
+ vfs-brauner-fixes tree
+Message-ID: <axAExa0DxZkU2nW4@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,105 +57,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="q2Uq9CTSqcFxDdIh"
+Content-Disposition: inline
 
-The Loongson Security Engine MFD driver splits the DMA region described by
-the ACPI "dmam_size" property into 16 equal windows, so the TPM engine gets
-dmam_size / 16 bytes for a response, while the TPM core passes recv() a
-buffer of up to TPM_BUFSIZE (4096) bytes.  A dmam_size below
-16 * TPM_BUFSIZE therefore leaves the engine window too small for the
-largest response the core can request.
 
-tpm_loongson_recv() bounds the response against the caller's count only.
-When the window is smaller than count, a response longer than the window
-but no longer than count passes that check, and memcpy() reads past the end
-of the TPM engine's window into the following engine windows of the shared
-DMA region.  The over-read bytes are then returned as response payload.
+--q2Uq9CTSqcFxDdIh
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Reject such a configuration at probe time: if the TPM engine's window is
-smaller than TPM_BUFSIZE, report the value and return -EINVAL instead of
-registering a chip that cannot hold a valid response.  Read data_len once
-with READ_ONCE() as well, so the bounds check, the copy length and the
-returned length all refer to the same value.
+Hi all,
 
-Fixes: 5c83b07df9c5 ("tpm: Add a driver for Loongson TPM device")
-Suggested-by: Qunqin Zhao <zhaoqunqin@loongson.cn>
-Cc: stable@vger.kernel.org
-Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
-Signed-off-by: Fang Xieyan <fangxy@xiaopeng.com>
----
-Changes v2 -> v3:
-- Check the TPM engine's DMA window in probe and refuse to register the
-  chip when it cannot hold a TPM_BUFSIZE response, instead of reporting an
-  error on the receive path.
-- Drop the buffer_size bound from tpm_loongson_recv(); the probe-time
-  invariant covers it.
-- Subject and commit message now describe the DMA window sizing.
+Today's linux-next merge of the vfs-brauner tree got conflicts in:
 
-Base: d998a300b881 (mainline).
+  tools/testing/selftests/namespaces/.gitignore
+  tools/testing/selftests/namespaces/Makefile
 
-v2 discussion:
-  https://lore.kernel.org/all/20261202011913.65166-1-fangxy@xiaopeng.com/
+between commit:
 
-Boundary analysis: the probe-time check establishes
-buffer_size >= TPM_BUFSIZE before tpm_chip_register(), and
-tpm_try_transmit() clamps the buffer handed to recv() to TPM_BUFSIZE, so
-count <= TPM_BUFSIZE.  Rejecting data_len > count then keeps data_len
-within the TPM engine's own window, so memcpy() reads [0, data_len) from
-inside that window.  READ_ONCE() folds the former repeated loads of
-cmd_ret->data_len into a single load.
+  f133fdf1a0724 ("selftests/namespaces: test joining a user namespace from =
+a chroot")
 
-Testing: builds with W=1 for ARCH=loongarch (defconfig plus
-CONFIG_MFD_LOONGSON_SE=y and CONFIG_TCG_LOONGSON=y).  No runtime test, as
-no Loongson platform with a Security Engine is available.
+=66rom the vfs-brauner-fixes tree and commit:
 
- drivers/char/tpm/tpm_loongson.c | 15 ++++++++++++---
- 1 file changed, 12 insertions(+), 3 deletions(-)
+  cbe977960cb3d ("selftests/namespaces: test the CAP_SETFCAP rule for user =
+namespaces")
 
-diff --git a/drivers/char/tpm/tpm_loongson.c b/drivers/char/tpm/tpm_loongson.c
-index 9e50250763d1..bbb131097d39 100644
---- a/drivers/char/tpm/tpm_loongson.c
-+++ b/drivers/char/tpm/tpm_loongson.c
-@@ -4,6 +4,7 @@
- #include <linux/device.h>
- #include <linux/mfd/loongson-se.h>
- #include <linux/platform_device.h>
-+#include <linux/tpm_command.h>
- #include <linux/wait.h>
- 
- #include "tpm.h"
-@@ -19,13 +20,14 @@ static int tpm_loongson_recv(struct tpm_chip *chip, u8 *buf, size_t count)
- {
- 	struct loongson_se_engine *tpm_engine = dev_get_drvdata(&chip->dev);
- 	struct tpm_loongson_cmd *cmd_ret = tpm_engine->command_ret;
-+	u32 data_len = READ_ONCE(cmd_ret->data_len);
- 
--	if (cmd_ret->data_len > count)
-+	if (data_len > count)
- 		return -EIO;
- 
--	memcpy(buf, tpm_engine->data_buffer, cmd_ret->data_len);
-+	memcpy(buf, tpm_engine->data_buffer, data_len);
- 
--	return cmd_ret->data_len;
-+	return data_len;
- }
- 
- static int tpm_loongson_send(struct tpm_chip *chip, u8 *buf, size_t bufsiz, size_t count)
-@@ -58,6 +60,13 @@ static int tpm_loongson_probe(struct platform_device *pdev)
- 	tpm_engine = loongson_se_init_engine(dev->parent, SE_ENGINE_TPM);
- 	if (!tpm_engine)
- 		return -ENODEV;
-+
-+	if (tpm_engine->buffer_size < TPM_BUFSIZE) {
-+		dev_err(dev, "TPM DMA window too small: %u < %u\n",
-+			tpm_engine->buffer_size, TPM_BUFSIZE);
-+		return -EINVAL;
-+	}
-+
- 	cmd = tpm_engine->command;
- 	cmd->cmd_id = SE_CMD_TPM;
- 	cmd->data_off = tpm_engine->buffer_off;
--- 
-2.50.1
+=66rom the vfs-brauner tree.
 
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --cc tools/testing/selftests/namespaces/.gitignore
+index 43903588ff13f,f7d1867113e89..0000000000000
+--- a/tools/testing/selftests/namespaces/.gitignore
++++ b/tools/testing/selftests/namespaces/.gitignore
+@@@ -11,4 -11,4 +11,5 @@@ stress_tes
+  listns_pagination_bug
+  regression_pidfd_setns_test
+  uid_map_range_test
+ +userns_chroot_test
++ setfcap_test
+diff --cc tools/testing/selftests/namespaces/Makefile
+index b5f74e1d8d60a,0455b6544869d..0000000000000
+--- a/tools/testing/selftests/namespaces/Makefile
++++ b/tools/testing/selftests/namespaces/Makefile
+@@@ -15,7 -15,7 +15,8 @@@ TEST_GEN_PROGS :=3D nsid_test=20
+  		  listns_pagination_bug \
+  		  regression_pidfd_setns_test \
+  		  uid_map_range_test \
+- 		  userns_chroot_test
+++		  userns_chroot_test \
++ 		  setfcap_test
+ =20
+  include ../lib.mk
+ =20
+
+--q2Uq9CTSqcFxDdIh
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsQBMQACgkQJNaLcl1U
+h9AuXQf9Gn0EGULMipHBciBJqoc8ESwu0djuJH+CTKC0jQqSfMVGTvSiFmnd962H
+a9HuiNr7ZAsh8zHUoUyVpLWEK8t1FZlUn1VnhzWicoV4Jp8xleL/y+Hcw7RdBavE
++DMxu11W50Ljd9Q2NnXN1S+ymllUQIb5HYeTFM9AZVLoPqZhLxUwYEzC0Rwwg/oc
+esD09/tlFPo/A9jIeQjeD7c5utcHwYWbbvgp1addUQgMJP0pvwhighSzMlSR3UBC
+4BkSyEG51tAJ0eMpNACDMFuVWfDkehgJbDgRcUduGgYU2yoyOWl9hPtKqGnC3heo
+hRsyCfry2yvxz8uKmhf4P6zClzWXag==
+=L7XO
+-----END PGP SIGNATURE-----
+
+--q2Uq9CTSqcFxDdIh--
