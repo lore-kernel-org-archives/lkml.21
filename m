@@ -1,111 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228590;
-	b=M1usOUXKojueQU7aEh7SPysYoenu5FuN+n36mJ6M0zhrnzKSn5xNucBgJqLv8B7isM7m
-	 Ykhebc3opAKAH4luxuNcTQPTYLNPW3J5PhYTOOnMPtKX8rBHulimdqyM/9/7NqHtl2woB
-	 PA7jQsWn3NYxcmE8+iahOu1mkRAG3ZtKKPkBHQ1ElMfa99jOe8u5SU4+Vl6nm0inBich4
-	 KCFz7/Euh+DoVBpF+l/zlYyXNQEZOUZzUG953SgGRvS4JVLznixR2XqcWjfaFj/prxzjU
-	 5HOJuu2a1S6Xa2BdteyuuKJChn0+33nUzsx8h2DZeJxs8FmvLM8NM0KDTTPZZQQUfzA==
+	t=1796228616;
+	b=thEykUA49u4Zupqmunt4fzdxZeWIkixe65n5Q6fCbAJ+0bJcXGswd1JrbIk2a8TBpYye
+	 E2U3WLCgQm1cjWQtxuSxSZpQxcMrRhYWthuyLWBux8NMvEl/6ZTuVkDN/F8AwepJNJRZ/
+	 22KYfIXDp/R3Mtp/8iPDqFipgYe8lQ6egv2Lbb9U9HX/HaQs4fbf4VuTxhOat+XJh9zEl
+	 oOteYVh0G78ybW/zuuxPGXxAYi3iOYLOkyXysZV+4O8JieXZNGFHGbsyoR0ZeRI2xKoAz
+	 544o8yrt+LDWpbSToQaW/9TmjPa0Z2usIghzuDWlJMYKawNo5addcPhTq/z0HvrB9+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228590;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=VJGB883N6KL+ekBdH3J3sKjx4UYRLtSsVhWT48iG9Hc=;
-	b=Vvd4MhASgzR5//3qOD6OEY643riq7n9CVlt1e6wFXQinZZW/GTPp7Ylr3rfbBMRJ5lNF
-	 kwManNb5Z9E/XfjzHL8FxlEtSMch7YaQ0oLI4yHd6KenuICGe/TtOXioiU5hOK5bRxkV9
-	 g3aJsOj+Rj9H0sZE8Hu8y/8+IbPcl0DXRU9GqmRJY3xoSZ/b7Te/iHmhDaJk99INawShx
-	 rLVRKv8VtnS4pwMBbNTXd4OywUTF6QUOPd6A8dS20LyKq54biIS2HJK0Ign0TZ36aJL1n
-	 YONQvxufBalAs30qUFnjkk125/IghHsIccE2zgKuW6GGYGVNwLZ5c//EwOeEI5JqGZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228616;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=3BYhkOnMtA+IvI1Y+7wKoqFzQzksUVx8f0+fG8MXOXI=;
+	b=pd+6NYfk8uiHJNsVmcctfZNf1AqKFJ4OPUmww0naxvDEeYDni00q94zR8fjdXin1LbIa
+	 8yHwE15zjzhs2JxsUmhUHkH76kR/MSevwSeKkcSU3p5FEe6ctBWP6uccR9KH+zS3hV7zU
+	 z/4UtBJO8D3vwLe2NEVai+GQSIhB6YIu9MNqJS/U9Aoqw2LCdAufGZ3iKwD9/FfABIPZP
+	 dhYqAp7GC0ywF6dxYww22Qk085m+a0b8+t88A28PpEScaQ2NAhm3D4R7OtHGVDi/uy3I6
+	 v/TktuuOFJQd16ZBUAJTYgYJBsHekgSWwub1//9KEd8WajaOoLLyzYI4snqQJSnrqJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BAMF52Qk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SSyjnYcF;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPXCR7SJ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E66B7606A325
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E66B7606A325
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83681606A322;
+	Wed,  2 Dec 2026 16:23:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=BAMF52Qk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=SSyjnYcF
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2EQMlE418685
-	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 16:23:09 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	VJGB883N6KL+ekBdH3J3sKjx4UYRLtSsVhWT48iG9Hc=; b=BAMF52QkB4GfZNHq
-	eDLUkm2OexSxHopQ+HAXQ1ZbKC4LLvNGkTJ2lirREWaCCf/TV//qXqvmuwl8zuon
-	M+s0DX25N0S0jCqiD1b87QlKZiuRictMIZhkJThBoQv+LEmWbhkHhwl5m/li/8Vd
-	bKRJCjKT6qGFFqk4+BuPHmGlnIfg5xfmXXbaaKkprFPOTHSq94rR9yMhzTVm2UcV
-	5OlNmNupalCfpw0dg4GktXp7ISHg5jEfvDWt0d2FwkKIkV4fg9Z0GM33snYALCXA
-	hd/fwmIFhT4V361PloMXxcKeEmgfvt1PyRjWvqJdcYA85OQK6mU/98R4NexvRDl5
-	mQgGTA==
-Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jaj5a19ce-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:23:09 +0000 (GMT)
-Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5c97957d83bso497270e0c.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:23:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1796228588; x=1796833388; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VJGB883N6KL+ekBdH3J3sKjx4UYRLtSsVhWT48iG9Hc=;
-        b=SSyjnYcF5yMdToOI6csR9VIU7oe/odNkrMzyM/6w2PI2pulPX3at5VS78RJalYBFrc
-         WNvWclPWrRj/zGu6FJObAwZIG/A9DnmmVOO5Gjnve9aRuYdBbTc+h+jL7BKje1yHP9oc
-         oj0meqjs5naFWX1OOTJhgErhfEjTOCccWlvF5HAJO3IxdcshCFBQ0aAuR/FUmEKIkWNM
-         vqYewBkyNGQOCGedBDwbypqiZkcSaK1eYLRek0W0uX7YaSlFWyyAZlUt/yQhBqnlghK9
-         yx320sy/fPqQNDY1ZpgOpjUoJmh28hEn52Hlv0t2iKBDLBdixfqYB7QhJ5r9rwRJpkBH
-         V46A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796228588; x=1796833388;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:to:subject:user-agent:mime-version:date
-         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VJGB883N6KL+ekBdH3J3sKjx4UYRLtSsVhWT48iG9Hc=;
-        b=s7eIldGqpBmUQbb7sL9voLTJycYFCsdMBmPjbGbzD8WKHMNg6lrk9xlo71D7MN/ir4
-         gW+7CzeL4u3V9DpmTDfHuSfrVWAy1Iqh6vCnTBG86EnRiTx3auwXeQNk9BDiWHQrj565
-         ODaXgw6tmJiYKOnXXIqHUukJInQt9Gp6Am8frxMjHu9YVe9Mlb5V1cqs1IWo/AfFFPK3
-         7JB4N2YivmNl7UIOysTzjOWlFFC/HILbORR/yPA2tnVe/NSd1t4GjAdIhLGQl/QkW3xo
-         MAAZMjMlS+bPNamc3szEryfoxB0b19ROmamSb3bzlB7/z5N28AF/BxkaYHaTfMguLVlB
-         NnKg==
-X-Forwarded-Encrypted: i=1; AL+hErHD4T0dC3mbEIsharpsGz5t0V+4i+gWjvXYBcKEamBrHOPSbCdw99hPl6S2ty2sD7SCrXoSocm9OUNtOZY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9+Ymaf1W0qkXaL158TM4H+W7aRtCGdAF9lCZH7BOKbv1SgU5tW
-	zwQn5CFe/OuJ/gRbSbey9CuJo/pdutY/LY5LZxlvxdizFs74z97GhR/iqVrgK61GipM1M+O1mH8
-	RTEWDcgja0kEEfYrmwyClYsE1sslJ8zmsEMrdF+rKv/qX9Ea5XsalYYW24HP/06TE5XiI6k2SBQ
-	s=
-X-Gm-Gg: AZFdTZekwi8luETjAtBrPaXaIDxvD+/DEl4vtCCk5PeBxKdFgsThsJQn4Qu23CleemJ
-	HIwrBmtckZ9I31tIfpFn7VXfz6CL6FZWIi2jComolUmXdqDGpYbLQjZhundznBbSgd+n63ZhEQB
-	ILiaZMrsaDo2jJ2IYXfB9mwqC7eWNjWu8xgFufAcTAWJqQJoLPkR5M6jRoMz2Wk7p8ymY2nwUgc
-	l7ep5lHNzjAvGsOyFTTjc6UGqG1+S4qY+FRQU20wDzzoJK2Wuk/otDdvosHztSVudr0OvS+hhnU
-	Q2s5P+42cio7EQORvbXvwd5pS7rOkvXQdZy/c1fqQW2ZGcNBbqMHOqNlIAcYlDHU7tfwV+Eh353
-	YB5NchgRB0yRkCFxc3d+i4udlipmC95KtFhAERVKy7nl1clHNpuXPQWxlfyWBwmXGhmaJQw==
-X-Received: by 2002:ac5:c00a:0:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5ee8af8d7bfmr32494272e0c.5.1796228588164;
-        Wed, 02 Dec 2026 08:23:08 -0800 (PST)
-X-Received: by 2002:ac5:c00a:0:20b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5ee8af8d7bfmr32494228e0c.5.1796228587664;
-        Wed, 02 Dec 2026 08:23:07 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c513aebe94fsm1339937666b.49.2026.12.02.08.23.05
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 08:23:06 -0800 (PST)
-Message-ID: <ea255147-c15b-4b95-8062-3fee53dcaeb7@oss.qualcomm.com>
-Date: Wed, 2 Dec 2026 17:23:05 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dPXCR7SJ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAD681F00896;
+	Wed,  2 Dec 2026 16:23:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796228616;
+	bh=3BYhkOnMtA+IvI1Y+7wKoqFzQzksUVx8f0+fG8MXOXI=;
+	h=From:To:Cc:Subject:Date;
+	b=dPXCR7SJQQlFM+E7QLi0C/m/d9m4IpnZwj4jbgnzeMByJU233K3uhycM87j85tt8i
+	 EgXOh2EWAc8+qcjMiH9RA7X1W9h/WQ5GIOmc1xYfn5RdN10mcLN4rpYDyFj/Yz0rLx
+	 HShw0bIch0G4lfj2dWXgZo8fmq8tb8qG4domekVSWeSjYWR1uexzjzqse+leTQfP21
+	 t1Mk2G9Vi8UYQXDER+5BaqqfKjLECPFwCBGOkPtOVgHxyu4PcqZxpGVV6y/m05Yp6m
+	 dB/FxTyxipIAlgmc+1ZFJ+r1gR0kCTPwdeOZxUE/UFpqcCsejtQVofcHayi/HEwbkc
+	 +YAuzF3wSdm1g==
+From: Antoine Tenart <atenart@kernel.org>
+To: rostedt@goodmis.org,
+	mhiramat@kernel.org,
+	mathieu.desnoyers@efficios.com
+Cc: Antoine Tenart <atenart@kernel.org>,
+	vmalik@redhat.com,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	"Uladzislau Rezki (Sony)" <urezki@gmail.com>
+Subject: [PATCH v2] tracing/probes: fix race between probe execution and event file removal
+Date: Wed,  2 Dec 2026 17:23:07 +0100
+Message-ID: <20261202162333.168965-1-atenart@kernel.org>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,62 +61,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] arm64: dts: qcom: sm8150: Drop non-existing
- enable-gpio in PCI
-To: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        =?UTF-8?B?QmFybmFiw6FzIEN6w6ltw6Fu?= <barnabas.czeman@mainlining.org>,
-        Dang Huynh <danct12@riseup.net>,
-        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
-        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261106173719.276668-3-krzysztof.kozlowski@oss.qualcomm.com>
- <20261106173719.276668-4-krzysztof.kozlowski@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261106173719.276668-4-krzysztof.kozlowski@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: OIyDIspbkKER4-xJB83SDXwnLTFeHUUH
-X-Authority-Analysis: v=2.4 cv=TYYDJhQh c=1 sm=1 tr=0 ts=6b1045ed cx=c_pps
- a=+D9SDfe9YZWTjADjLiQY5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=EUspDBNiAAAA:8 a=gzbE7YxsFfvZY9qmZLkA:9 a=QEXdDO2ut3YA:10
- a=vmgOmaN-Xu0dpDh8OwbV:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA2NSBTYWx0ZWRfX/5cwxlPUP2Ll
- rFt6ALexXaG9ThTX9noazmYhK/s0OnjwveWXtqwSsKLZYqQUU/gRe+JqSV515QhN+YYKTJjOYBW
- 5DZEZgH3MYo5oBWvjKwo7iNrRXxRyEezwHXOdala8iDdhFUBDshSKLpRYm+FfREn6e0bsggDUsI
- KHvUrugWnmP8BWD0biPUFB7U9NNwyMc/DXj6s6w3V3luouGq/VnwEOLlwPBPbxK12o/sgltQim5
- qlG+OXWyLWpGCU8mkmeenn7iyiS3fEmxkxQQKAaucxVeXb21KRAdHXly0jzjzDpgnjzhwvwRvuG
- rDcXYngwUgCWfxHmALm/BSGAxyEfuEQZRY6FDYgirrbH8PpEWFsOBLg7hwuHu/fbh/69e211J6A
- jPwqzWpyudMAK9HxzCk26OoYEbCRcGboJgNK6/K/px1yFY5Q0lgqXoPXC4pk+Yq1Yuyckdo93cp
- xIaOfebuaPsMqmFcZLA==
-X-Proofpoint-GUID: OIyDIspbkKER4-xJB83SDXwnLTFeHUUH
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA2NSBTYWx0ZWRfX0iACD2Ks0KBD
- RpBSSAEQOBeecr0h7Q6HdV8D1vrx5QC0b7iSnNxA46fJkUa3d5q1R6WIVYuPdiT1ogZSbxHrbwN
- Rhe5xeyf+R/dniOW/LrqhoCsFIDoXN8=
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-02_04,2026-12-01_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 impostorscore=0 priorityscore=1501 adultscore=0 malwarescore=0
- phishscore=0 spamscore=0 clxscore=1015 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020065
+Content-Transfer-Encoding: 8bit
 
-On 11/6/26 6:37 PM, Krzysztof Kozlowski wrote:
-> Qualcomm PCI bindings do not allow enable-gpio.  Linux drivers do not
-> use it, either.
-> 
-> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> ---
+A probe being executed can race with its unregistration happening on a
+different CPU and lead to a UaF, which can trigger KASAN or crash the
+kernel.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+  BUG: KASAN: slab-use-after-free in kretprobe_trace_func+0x68d/0x7e0
+  Read of size 8 at addr ffff888173328390 by task hammer/1619
+  CPU: 32 UID: 0 PID: 1619 Comm: hammer Tainted: G S   7.4.0-rc1+ #1 PREEMPT(lazy)
+  Call Trace:
+   kretprobe_trace_func+0x68d/0x7e0
+   kretprobe_dispatcher+0x128/0x220
+   kretprobe_rethook_handler+0x10f/0x1d0
+   rethook_trampoline_handler+0x181/0x510
+   arch_rethook_trampoline_callback+0xcd/0x160
+   arch_rethook_trampoline+0x2c/0x60
+   entry_SYSCALL_64_after_hwframe+0x76/0x7e
 
-Konrad
+The race is the following:
+
+          CPU 0                             CPU 1
+
+  kretprobe_dispatcher
+    kretprobe_trace_func
+      file = link->file
+                              disable_trace_kprobe
+                               trace_probe_remove_file
+                                 // Frees link after an RCU grace period.
+                                 kvfree_rcu_mightsleep(link)
+                              unregister_trace_kprobe
+                                unregister_kprobe_event
+                                  probe_remove_event_call
+                                    event_remove
+                                      remove_event_from_tracers
+                                        // Frees link->file.
+                                        event_file_put
+      // UaF.
+      file->...
+
+Looking back at history, disable_trace_kprobe used to have the following
+snippet:
+
+  /* Synchronize with kprobe_trace_func/kretprobe_trace_func
+   * to ensure disabled (all running handlers are finished).
+   * This is not only for kfree(), but also the caller,
+   * trace_remove_event_call() supposes it for releasing
+   * event_call related objects, which will be accessed in
+   * the kprobe_trace_func/kretprobe_trace_func.
+   */
+   synchronize_rcu();
+   kfree(link);
+
+It made clear synchronize_rcu was not only there for link users, but
+also related objects. The comment was lost during refactoring in
+b5f935ee1339 ("tracing/probe: Add trace_event_file access APIs for
+trace_probe") but synchronize_rcu stayed, in trace_probe_remove_file.
+
+Later, a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API") removed the
+synchronize_rcu/kfree pair into a single kvfree_rcu call. This works for
+freeing the link but the side effect of protecting related objects was
+lost, leading to the UaF described here.
+
+We do not want to put back the synchronize_rcu call as it has a
+noticeable impact when removing probes. Instead, defer the freeing of
+the link after an RCU grace period.
+
+The other snippet of the commit mentioned in the Fixes tag was fixed in commit
+fe58f457ad8d ("tracing/osnoise: Call synchronize_rcu() when unregistering").
+
+Fixes: a6ed2aee5464 ("tracing: Switch to kvfree_rcu() API")
+Cc: Uladzislau Rezki (Sony) <urezki@gmail.com>
+Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+Signed-off-by: Antoine Tenart <atenart@kernel.org>
+---
+
+Since v1:
+- Do not add back the synchronize_rcu() call and use Steven's suggestion
+  instead (freeing the object after an RCU grace period).
+
+ kernel/trace/trace_probe.c | 11 ++++++++++-
+ kernel/trace/trace_probe.h |  1 +
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/kernel/trace/trace_probe.c b/kernel/trace/trace_probe.c
+index cff55dcae36f..c249256dea80 100644
+--- a/kernel/trace/trace_probe.c
++++ b/kernel/trace/trace_probe.c
+@@ -2812,6 +2812,7 @@ int trace_probe_add_file(struct trace_probe *tp, struct trace_event_file *file)
+ 		return -ENOMEM;
+ 
+ 	link->file = file;
++	event_file_get(file);
+ 	INIT_LIST_HEAD(&link->list);
+ 	list_add_tail_rcu(&link->list, &tp->event->files);
+ 	trace_probe_set_flag(tp, TP_FLAG_TRACE);
+@@ -2831,6 +2832,14 @@ struct event_file_link *trace_probe_get_file_link(struct trace_probe *tp,
+ 	return NULL;
+ }
+ 
++static void free_link_rcu(struct rcu_head *rcu)
++{
++	struct event_file_link *link = container_of(rcu, struct event_file_link, rcu);
++
++	event_file_put(link->file);
++	kvfree(link);
++}
++
+ int trace_probe_remove_file(struct trace_probe *tp,
+ 			    struct trace_event_file *file)
+ {
+@@ -2841,7 +2850,7 @@ int trace_probe_remove_file(struct trace_probe *tp,
+ 		return -ENOENT;
+ 
+ 	list_del_rcu(&link->list);
+-	kvfree_rcu_mightsleep(link);
++	call_rcu(&link->rcu, free_link_rcu);
+ 
+ 	if (list_empty(&tp->event->files))
+ 		trace_probe_clear_flag(tp, TP_FLAG_TRACE);
+diff --git a/kernel/trace/trace_probe.h b/kernel/trace/trace_probe.h
+index d1fb3520700f..aecc9f24951d 100644
+--- a/kernel/trace/trace_probe.h
++++ b/kernel/trace/trace_probe.h
+@@ -281,6 +281,7 @@ struct trace_probe {
+ struct event_file_link {
+ 	struct trace_event_file		*file;
+ 	struct list_head		list;
++	struct rcu_head			rcu;
+ };
+ 
+ static inline unsigned int trace_probe_load_flag(struct trace_probe *tp)
+-- 
+2.56.1
+
