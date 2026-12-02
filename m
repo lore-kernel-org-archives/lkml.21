@@ -1,63 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796251663;
-	b=F5uJAU+Cfck+CLqT5EyQYEaGgqtYWr44X1d0iQB6s2vuwUstgneGaoh1IPLONxLcf4ec
-	 UNLUssUicXcRdyr5Se+F0smeQay+NmzKPoUUSTqtR/GwRwQlvxLFlc5gX22ZntnWtwzrB
-	 VHN1I3xY/fGjOqr1Xh1eliLNWNqZUSnqyGySciN7qsRgLfl0TVzz2wDv8cbJ/CvAX04ap
-	 1j12eAnsG5Cy6xwSw2B1O91+khkl3SlWoG6vunxaIcKwMNprdH4Wu4Oc0++k4gjFYAThQ
-	 OFUOWbjfDVbL3guSWWE7d2AMQ4CYQcVaRdYHTy4xozytkUsujQdxKW6c0cvrExGm7SA==
+	t=1796251661;
+	b=exm6GMsXxvV/tQd+rjRpm5SbhWYAo8j4JZqqk/lWYEIDi9Wa08NE1f3VFmwmlDeNrsN9
+	 HbGhXcvf8cc+FV/uAykB6s4+BcL/Ny4rPfvZem40/Y2KvfbZHPGkw3Y594y/kLHb4baD/
+	 pR3f4+Ak0r1jzxFSWgF8GUPLD1gnH7kCh3IQOPGCBsqDMe397cZIODcsmIIyN67zQScFA
+	 aCxzJjgHZ+OUvgJsnyXiMhXkfEeU+Ov7/w8ssSzcwX//X3uXJ80psTC5RoapMQZizKD88
+	 O5k1u2iaY2Wif8QC4VqjQw23iw8Gw6ZBuN1uWxmldZn8s47Kv7OaosfjPdqJ/MsDifA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796251663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796251661;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=BCYEVxVIpm6VzbNoCZkqN4tdQSr8VkOzG3vQWv3ZO1Q=;
-	b=DU4dIFaNwZtnOqYz8eaBFFLV/dXFTkg4VXiyLhirAzeuRiSyoRD1A5utf7a6xL5r/VHQ
-	 0jWHK8gtiHFJIgXeQtDoQdd0VW88ZjmSMiNMvndM9bbVoiwA1OhReNcyrjfjxxr4dxzv0
-	 UlTGzqJB9DwbXulcJTvsXXiRFvGJ7F699b+teo/DCO+CWqrem3Nntg6r0nUXnNbv7qitj
-	 ZWnuly2wSFu05lOl9VQHFvO/8qoIeJy6jMXeXafI8PobjeRbZ6UWnFgyRSuELq4oJhs1w
-	 u5Gg/RF4jL4rBwVVHhk+WXHY1G4+WM296fsNc0Znj/oWO8P1SNmvgBiwfq2SMsCgGNA==
+	bh=aKwd2lakGOR8anohevj++ovsNiOuv0aGwbOIkLxy2vg=;
+	b=e3atAUaEKnEGMfXbP3LeLF5E/xYUrvNm6TgAk3GotGirqXjHUs8mUc0ay0khUzOS+Mlk
+	 eZWi/PQ3+qdbYV7/tauyjh8Z4pt6ao7EwKw+69zuJEqMrmvUxE4Xv1/gROtk5XMZC/L4K
+	 PWos0iR0k8sNn82saLoE4omF/UzL9L3ixiZoKdOmHF+AToYWjj4WpaHzbHLxNrRS2iOL1
+	 pTo/z70pajz1IeGsvRZhcMYBn1IbjER/duCiYXMEMhZ6ZSdXTP17AhzYjZttFYeC/eqdF
+	 2blNmWDYtdQI+d111/05DV8oe1Ql4UvJoiQXr/OptC07xqL9seokZ7P3ky5IcEZwr+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JURYMOHx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nb+XfsgO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4323606A33F;
-	Wed,  2 Dec 2026 22:47:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDEAE606A6BF;
+	Wed,  2 Dec 2026 22:47:41 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JURYMOHx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 43FA71F0092A;
-	Wed,  2 Dec 2026 22:47:42 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nb+XfsgO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F47D1F008A0;
+	Wed,  2 Dec 2026 22:47:40 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796251663;
-	bh=BCYEVxVIpm6VzbNoCZkqN4tdQSr8VkOzG3vQWv3ZO1Q=;
+	s=k20260515; t=1796251661;
+	bh=aKwd2lakGOR8anohevj++ovsNiOuv0aGwbOIkLxy2vg=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JURYMOHxtFxnyxECWrrIgH61nlsgSli2CStcKJVwGY58OycUV8hBx5xMjIWdNLP6G
-	 iPHWSQVQCdiBxUpe6I9Uch4KphkpzqclMfg4zj0L+KzqA8lA+Tnb11qfx9Uok3v4DO
-	 njM7qvtdbMGHzuzXXieHvBDVrzqtrprv5UvymUr3jzf8P2DERpTVka4r0PrPebl51x
-	 ECx+lpySNuXZOg6h2xJcXY5jwwvjdsQhLj7b6aE7txpSbn31gcLPlUOgRYbbFRYihg
-	 V3h04LNGHMf27BRu8GDHM5XygIvgibVZTNa73EMRxjpJx79CtdFIEgo1xUrnFS0W2n
-	 Nn3NiMK5V0rWg==
+	b=nb+XfsgOzzljNs6zowPRFB9zGsQR0VBQ4VS7l6eCUsHYx7d3/Aa5DlvEN1UphrJJA
+	 5ks7lqu3nKMAQFTgVmJ/1e25oz+GhgN+LLcpyQhNSjQzd79Cl6HGgfoJKM0zpv7B9W
+	 tkQsBaJV5ILnMIJGrHdbbOkRma7Czn8NkFFqS0jsnYbJqiCner04HE9rVRohq7k6n6
+	 gvpzi6jQsvNO6qlgd3kg2UKqZnrUL+EtspO1Fz/mJf0LB2DXbZPE3XKYvW/AF4341a
+	 /SG2qaYd27GrUY4684epuvqzEcZMgrU0SoVfQPMsAMCrKqdISZdGHS8LurbHwfH09J
+	 T6LBhxRZJJKnw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: konrad.dybcio@oss.qualcomm.com,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
+To: Konrad Dybcio <konradybcio@kernel.org>,
 	Abel Vesa <abelvesa@kernel.org>,
-	Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Amir Dahan <system64fumo@tuta.io>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	David Heidelberg <david@ixit.cz>,
+	Paul Sajna <sajattack@postmarketos.org>
+Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
+	linux-arm-msm@vger.kernel.org,
 	devicetree@vger.kernel.org,
-	alsa-devel@alsa-project.org,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: (subset) [PATCH v2 0/7] arm64: qcom: enable WCD9378 headset and DisplayPort audio on Glymur boards
-Date: Wed,  2 Dec 2026 16:47:20 -0600
-Message-ID: <179625164021.296460.11741841288081271642.b4-ty@b4>
+	linux-kernel@vger.kernel.org,
+	phone-devel@vger.kernel.org,
+	~postmarketos/upstreaming@lists.sr.ht
+Subject: Re: [PATCH v2] arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
+Date: Wed,  2 Dec 2026 16:47:19 -0600
+Message-ID: <179625164015.296460.15955522628832910733.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261127155520.358909-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261127155520.358909-1-srinivas.kandagatla@oss.qualcomm.com>
+In-Reply-To: <20261127-judyln-panel-glitch-fix-v2-1-f47fd12a04d9@postmarketos.org>
+References: <20261127-judyln-panel-glitch-fix-v2-1-f47fd12a04d9@postmarketos.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,23 +75,20 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Fri, 27 Nov 2026 15:55:13 +0000, Srinivas Kandagatla wrote:
-> Wire up the WCD9378 (Tambora) SDCA headset codec and the DisplayPort
-> audio DAI links on three Glymur boards: the reference CRD, the
-> Lenovo ThinkPad T14s Gen 7 (Mahua) and the ASUS Zenbook A16.
+On Fri, 27 Nov 2026 09:51:14 -0700, Paul Sajna wrote:
+> It was introduced without proper verification, and causes
+> graphical glitches on the display.
 > 
-> On all three boards swr2 is the SDCA primary and swr1 is a DATA-only
-> multi-master dependent (lanes 2/3); playback and capture run through
-> the LPASS RX/TX macros.  The WCD9378 SoundWire port-shaping arrays
-> live on the SoC swr2 node in glymur.dtsi since every Glymur-based
-> laptop uses the same codec wiring.
+> The default value of mdp_vsync_p is correct.
+> 
+> Fixes: c6c66aa3ef33 ("arm64: dts: qcom: sdm845-lg-judyln: Add display panel")
 > 
 > [...]
 
 Applied, thanks!
 
-[7/7] arm64: defconfig: enable SDCA class driver and WCD9378 codec
-      commit: cf58c9bc9519563bc429b37a5bc6345428ed6df9
+[1/1] arm64: dts: qcom: sdm845-lg-judyln: Drop qcom,te-source property
+      commit: 8b9ed8e58dd61600a1a3fe1adaea9095dd0d2339
 
 Best regards,
 -- 
