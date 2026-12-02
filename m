@@ -1,73 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796205671;
-	b=ZC7/O3iD1MObT3+i1yJ67Rz4w7OpKQ8KHEB7GxcdmMPSOj+hdaxh0Ew0fD1TEsv7T5Wj
-	 eDuCWUJwPG6GSkP14FuQaV6q8/UolPhbEagyrebLG/TXp2IF3iDsNi2SC9694hp0stBhj
-	 +JiXwG+BQpmVwTgnKwDOSRNatcgUBCjw8Uz9Ox1WpooE3VaSjVgCDzMki1+RnDMZvoRTH
-	 2AjesRgZ2j9d+vMq9GBIL2prw/EmrVYhO71T6X6DcjEDcNw5KxvuFo6YFUddL8c5jdx+g
-	 Wdlg2/awpZ6Vkpv7UOQIZ6RPCNiO/r598B/QeGfu9JfOY3sL4ayqeUV7nwa4R7IC0NQ==
+	t=1796205678;
+	b=h2AbHyNf/Z3hXyfhQkCh7DyinMf9dMmZeY81cbAQSLv2+foaFHShKrvVZmJLaARA/Njv
+	 MVKJjGuYAHgAqhATBjoNYufgpKlKQOGfLzTtZO1gErEXHanbMHr7S3JFgkmsi/eWUyapU
+	 0phqh1nZCIEfquckliO+lPOn134DeTpIIZh+lb0/fFPXGxTfNU/CNbCpvjzAKYgIfdE2M
+	 CLyfTUWmX096wpVWwbjySLxgi8H5S9ZmaCfyOX2G/xHWEaml5rHh6cfj8JHTt/BEaHjx3
+	 CEdPBlOVGpMDLbE9gsfP7rnZ3jYF2IhSswmtyRMTxnuHfgjgblG10I+ouOKNlOJjWfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796205671;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/nrigvQhG98v6/CXfAbt1d8JNZzqF5ZWKf3aNBrvPyI=;
-	b=C065KMRH7a+VDnXPGw5THO75LMLBU0ROj+4F85msBUeTFivSEZovu1nq/Nc3Nl+7uByx
-	 /X01j0nAdNE2/Sm5IA7hIkTihwZxVXf6NQBvLTYRGeLdbmtCdDoVlRigVYitQBtHYuP0R
-	 S0OlcFfIBJ5DVezDYcO0nlApuULNGO6bdNjfTD4D6gVvGXMPGK8BnzOB4FE84RspcSN/n
-	 2bcxZ6u4ZR+Af5P+j3LarZYg0172jb0t1w05abqYJCSJwEssaVqVcqni1HeRKnRkUhliZ
-	 l9G56q5N78kRws/5kHm61GOuAi60xp8Dbg3NsJtg1f4OavuFZDsFNybab+r26ucwgng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796205678;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=guhe0yp5XxSKDNsGzlh27dRcuovRGZjTLTuAlU2wmfg=;
+	b=Zac0uWOOY73HsOi7QeKo6S9g0GM/Kyph1Ncdd8q6OFOMvuQVW3D8+u8cb1EjfQvsfJGY
+	 3KHUnQuWzQSgaLp8BjlRy3ta5xgg75g7pI34ict0ugq4wkXrbjhcsNyu9Wtq6axeRl1eD
+	 pCltrPLR1vY4oKE0eofSHt9j1MtWP+RfmmNwwWsRivKTzCWHzXo+J4fCNaP3bO1IHppH/
+	 sPFrRxwOjoemw6zfGouXzg+wP35v4VUp5BrwzV/8wn++/BrW4VNxGc4vGU29j3huxLprg
+	 OoKWsjoVxsfloqnzcQUpUefcPehKdVnO0AuTuoAfVsfEqhy5swHkKLcZS9ssJS4f8iA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OzfixwOa;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id EE554606A32D;
-	Wed,  2 Dec 2026 10:01:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EE554606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mZA5Qxdu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GekYFVHA;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34F61606A331
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 10:01:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34F61606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=OzfixwOa
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mZA5Qxdu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GekYFVHA
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B26pGEi3829944
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 10:01:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	guhe0yp5XxSKDNsGzlh27dRcuovRGZjTLTuAlU2wmfg=; b=mZA5QxdutORHVn0G
+	eYCRD05z21XIYffB23EU4Bq58qK/qcUp/V9bfqXjWuFk9kVqR4LoAtiFpPwWMmYO
+	8MGVhQUDOStUXLC17lktvnVBq97xdy/XWJrCVsb/ef3NVMUtOtdQ9V4keZgjCocG
+	PoXVhiDzHq1LZ3GpFG4GyzCbYMZj3cJAaXbpemC2RkC8/fhulTG5G0KhY2Owa/5F
+	mZYN+cmN95jS05MxtyGmdn31WoUvthoehEetPaW0tt67FzvPnGrcyGxY0RXaKXXc
+	bgkObScL01xrpctW5kBb3vMNl6l+LKPbAMekhX7CoMwtMqGEsNjSDlVPzyaob4W3
+	S7WXFw==
+Received: from mail-qt1-f198.google.com (mail-qt1-f198.google.com [209.85.160.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4ja4m9jx6j-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 10:01:15 +0000 (GMT)
+Received: by mail-qt1-f198.google.com with SMTP id d75a77b69052e-55bb7f70b06so201228711cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 02:01:15 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=OzfixwOahxiqqpLGWcsbgutKoZH1q50qj1NqI6Rmsv/48HAref6hX+yH/WHZU8OynGnUR2qI9d/yY
-	 /FVCk4S7XD8oGxuj+0ogFSy5xgzaYcakrtk06avfeiGiOjxuQnjfnSFJbXjA0i32gtovyB7zc5fsmE
-	 +0PAIn0CLslvc74s=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b0fec5be86-ccb4e;
-	Wed, 02 Dec 2026 18:01:00 +0800 (CST)
-X-RM-TRANSID:2ee26b0fec5be86-ccb4e
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b0fec59904-cabc8;
-	Wed, 02 Dec 2026 18:00:59 +0800 (CST)
-X-RM-TRANSID:2eea6b0fec59904-cabc8
-From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-To: tytso@mit.edu
-Cc: adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	jack@suse.cz,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	linux-ext4@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	yangguikun19@qq.com,
-	syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com,
-	Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Subject: [PATCH] ext4: load the casefold encoding when it is enabled online
-Date: Wed,  2 Dec 2026 18:00:56 +0800
-Message-ID: <20261202100056.1419-1-zhaimingbing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+        d=oss.qualcomm.com; s=google; t=1796205675; x=1796810475; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=guhe0yp5XxSKDNsGzlh27dRcuovRGZjTLTuAlU2wmfg=;
+        b=GekYFVHAxaDE8Kw3CvJh7XL9UQ2yuHF38hebyQy+EgyRClkl7aSnaos7aq614MEYuN
+         vQDCx01UFvNqVfM/is6dg/K4wDyN5wU5gaRMCSx3lkeR6F/zuPEZnVgovroDAiH+j+kP
+         F885JzKf33x4MtQ90ZbCmXBgI9WGIr69fjesCnbdrraV/W6g65X4fP4oQigxG4jthW89
+         5oGxpB/F2vepzOT/MLGZxMcjcUlg+YWzKcSnppgdRc77U9Ul49S9i8v5TX8+32SN0aPD
+         xJir64HCQuVWGFPjICN5DIYdv/dY5aDrF0yhZUcehUQpuWoaJ4W5Dp7td2f0IlERo1ha
+         VagQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796205675; x=1796810475;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=guhe0yp5XxSKDNsGzlh27dRcuovRGZjTLTuAlU2wmfg=;
+        b=zjhT+wj9cJOa8OtVDIMoQ0zoxIizWdabYyu9qCAZr57Bjj449Eja+TG6H+WYovnPTA
+         BHDR2+H0oRLonswmEmKGtZo9CKEnFj8D302ZCv0uUIiQIiWH42RiYK0HigMbctRNUpiI
+         Kvcr/IONseRaEulH81ZytXL97LdpZ2UMtgxfWVi6TBd7BBkQBh7qt5ikItEmEL+Enaex
+         +4AZMYiQygP+BqDU+3dd+WPMEa5sFngTLORaXhF83sk33Vl11KxMe1ee8i9mCAzto+ip
+         qZu6phjwysjhAbzXB5k0GAmKqkEJ1DAUwOY49LW5be+f7dwoLPU6ugLlHmVQuUfEAyQS
+         eksQ==
+X-Forwarded-Encrypted: i=1; AL+hErEoLmMVMdoPKTmEmbOHDE8jJl8FsXq8i93x8nycLlRf+lTiAEDfvBQqT0cubq5k5WWWeVnvQS3VRw/TXLY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9jbaEaAXid/s1NwppX3Ar6SS2ZNPQiefIIY/NNVvmZ+eSrofRh
+	GdAF1XmDkncDHkADz44YInHDAhbiPYWEJjY4bgNcHbr1loYgynA2yYI+l0jIBW/2883IpBTO/lV
+	EVYwYE9IIuFzgJYwYv3mRmBEaWIr/4HOLnNXCwzYcW4IYTouekrQcMkmmEdtsS2FHxO0=
+X-Gm-Gg: AZFdTZexCl0gwYIwdmJeb79a8eFwDKdSOm3GSRKeyn2W6mPEQOYhDI3DhcRFvncctGz
+	+db/ZvQskCGi3jlbQzxg7AfKNcLKVHP8iZqEKTjDCFv2Tddc38inYAQns+9ySdUp3Onb/wWzKgS
+	ukJ5PEAXmzDvTC09SEYmJyF1VA40S2KSgDGxCuZRha2g1TagKUXIDLskaX20pUiAkbfdp/U5F0t
+	IWo4O2KJF1goz9TtvtZYO6DUcnSlm84b8p6jDZhLJ5h+HjENBfdrrBjh3eTHiqAvdVCyXu4KiiF
+	8+PTUH++prBpgYLpFkaA/UsTJT+qhe9EwKXjDZ5bJ/Hg6TLb11ke4+vj4OKZWhFcpD1JI4Ib01X
+	lLn1EvGAVezhB7lh6tsnjUlMPVLhx2VNHc7Fzk2RMRWLgd4sEZceAYX8VzUAUGG+dLq2xmA1ITz
+	0i2+NWYnSPJuTv1TFJomJivmNFR2IkP0og3F7zFrUeMg==
+X-Received: by 2002:a05:6214:dac:b0:917:8c2d:4283 with SMTP id 6a1803df08f44-9212e0ef986mr709334816d6.22.1796205674646;
+        Wed, 02 Dec 2026 02:01:14 -0800 (PST)
+X-Received: by 2002:a05:6214:dac:b0:917:8c2d:4283 with SMTP id 6a1803df08f44-9212e0ef986mr709333906d6.22.1796205673947;
+        Wed, 02 Dec 2026 02:01:13 -0800 (PST)
+Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-92134a0f5d7sm347274266d6.37.2026.12.02.02.01.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 02:01:13 -0800 (PST)
+From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Date: Wed, 02 Dec 2026 17:59:41 +0800
+Subject: [PATCH v8 09/23] media: qcom: camss: csid: Add support for CSID
+ 980
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,109 +117,682 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261202-add-support-for-camss-on-sm8750-v8-9-a07210023c55@oss.qualcomm.com>
+References: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
+In-Reply-To: <20261202-add-support-for-camss-on-sm8750-v8-0-a07210023c55@oss.qualcomm.com>
+To: Bryan O'Donoghue <bod@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+        Neil Armstrong <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        Robert Foss <rfoss@kernel.org>, Andi Shyti <andi.shyti@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Frank Li <Frank.Li@nxp.com>
+Cc: linux-phy@lists.infradead.org, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-i2c@vger.kernel.org,
+        Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>,
+        Atiya Kailany <atiya.kailany@oss.qualcomm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796205591; l=20150;
+ i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
+ bh=kvNNTmGgqPQMslwxibEliSE7FCxFc6GURHmVueRVjuM=;
+ b=XjFcuc1p3VjuE5E4eObHSRmEknNBEmvZtg1mbTbE16WN/BZJho22N++D1y7d9dod4btjbMsVY
+ 9Bq81mS50JMD0J3fQoNfstjKu25Uf8fSWz0Axd9IoM3GyaUp/IXDfl+
+X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
+ pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
+X-Proofpoint-GUID: UR6KjkG8aE_x9wj62Z_C-liIDgqs2_GO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfX58Y8jTID7ISj
+ s4y4UMPn2Kjcae+O0OEKJI8RpZ4GqkapclRA2cFw0WbL6UL1C2mBTKKywk2+uMNnwg/1d7WzAU1
+ J+4XPeiGwP99kaGeVq577klLKcekDvI=
+X-Authority-Analysis: v=2.4 cv=Y+1tIReN c=1 sm=1 tr=0 ts=6b0fec6b cx=c_pps
+ a=mPf7EqFMSY9/WdsSgAYMbA==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=iSYLME5DmbEMGSkuob0A:9 a=20kRSjUfBu3rvqth:21
+ a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10 a=dawVfQjAaf238kedN5IG:22
+X-Proofpoint-ORIG-GUID: UR6KjkG8aE_x9wj62Z_C-liIDgqs2_GO
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDAzOSBTYWx0ZWRfXzgGNZRidlqcg
+ I6W5NZNaLzsTovbsEaa+z9Znej6z6oXk1D7DanUQv8dS7n2eo8MuLZpqyveiIDqtgjNQSJwb7PM
+ F140sZBa8B4oCBt7kE25R4S7RC6LQbN+hihNl3WOqL79qWz6IjFLBrSJj4k9bQga9lbV/xYuFPH
+ pmcd4D16MYQu0ZFiUe4Omu6hZ698SONy4vVNST2AL97p4KkLaavyEm3JeaqgSfYvrrh9UITA9FZ
+ yVERgAuELPD2FLlkz5OgSfuZ26nKhT/kpHVsJpovaCbffFs3TREM45BZ2aMbLJjUTA5ooprc9U/
+ 3EP2IcbY52vt08icNQvcVvCaAyLGAYr2F354KCP5dttTjLiL50pugfEPdu4hS2LDuG8uaZPqKsl
+ 2gy8duzv7EfCNhkxJy2LJKHfBMdlpi2Vvowo8+4wQVo4OS/U5VqDRg2Xtq66CC9/WSkr/QA7z7D
+ uwlhlEsqG5+OFyH6MKQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_02,2026-12-01_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0 impostorscore=0
+ malwarescore=0 priorityscore=1501 suspectscore=0 clxscore=1015 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612020039
 
-EXT4_IOC_SET_TUNE_SB_PARAM can enable casefold on a mounted
-filesystem, but the runtime unicode map (sb->s_encoding) is only
-built by ext4_encoding_init() from the mount path.  With the feature
-bit set and sb->s_encoding left NULL, a lookup in a casefolded
-directory dereferences NULL:
+From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
 
-  KASAN: null-ptr-deref in utf8nlookup fs/unicode/utf8-norm.c:306
-   ext4_fname_setup_ci_filename fs/ext4/namei.c:1226
-   ext4_lookup fs/ext4/namei.c:1619
+Add resource information for CSID devices and the driver for CSID 980,
+which handles CSID register configuration, module reset and IRQ handling
+for BUF_DONE events.
 
-Load the encoding after enabling the feature, and refuse to enable
-it when the kernel has no unicode support, like the mount path does.
+In SM8750, the RUP and AUP updates of the Full CSIDs are split into two
+registers with a SET register, while Lite CSIDs still use a single
+register. The driver handles these differences.
 
-Fixes: 04a91570ac67 ("ext4: implemet new ioctls to set and get superblock parameters")
-Reported-by: syzbot+68178aa1e39c8606392e@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=68178aa1e39c8606392e
-Reported-by: Guikun Yang <yangguikun19@qq.com>
-Link: https://lore.kernel.org/r/tencent_B079992E4541FB5447D9A4067D6F8D40380A@qq.com
-Cc: stable@vger.kernel.org
+Also define the SOF and EOF event bits for the CSI2 input and CAMIF, and
+the RDIn IRQ mask register. These are definitions only; frame event IRQs
+are not handled yet.
+
+Co-developed-by: Atiya Kailany <atiya.kailany@oss.qualcomm.com>
+Signed-off-by: Atiya Kailany <atiya.kailany@oss.qualcomm.com>
+Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+Co-developed-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
+Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 ---
- fs/ext4/ext4.h  |  9 +++++++++
- fs/ext4/ioctl.c | 11 +++++++++++
- fs/ext4/super.c |  7 +------
- 3 files changed, 21 insertions(+), 6 deletions(-)
+ drivers/media/platform/qcom/camss/Makefile         |   1 +
+ drivers/media/platform/qcom/camss/camss-csid-980.c | 461 +++++++++++++++++++++
+ drivers/media/platform/qcom/camss/camss-csid.h     |   1 +
+ drivers/media/platform/qcom/camss/camss.c          |  77 ++++
+ 4 files changed, 540 insertions(+)
 
-diff --git a/fs/ext4/ext4.h b/fs/ext4/ext4.h
-index dc2c181337a16..001b95a78cfff 100644
---- a/fs/ext4/ext4.h
-+++ b/fs/ext4/ext4.h
-@@ -3494,6 +3494,15 @@ extern int ext4_convert_meta_bg_test(struct super_block *sb,
- #endif
- 
- /* super.c */
-+#if IS_ENABLED(CONFIG_UNICODE)
-+int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es);
-+#else
-+static inline int ext4_encoding_init(struct super_block *sb,
-+				      struct ext4_super_block *es)
+diff --git a/drivers/media/platform/qcom/camss/Makefile b/drivers/media/platform/qcom/camss/Makefile
+index 42a14e8fe1b7f28ba5ffcbe59769093b08db4d6b..1aef4267543dfa1c25dbbf351252862bf94a847d 100644
+--- a/drivers/media/platform/qcom/camss/Makefile
++++ b/drivers/media/platform/qcom/camss/Makefile
+@@ -8,6 +8,7 @@ qcom-camss-objs += \
+ 		camss-csid-4-7.o \
+ 		camss-csid-340.o \
+ 		camss-csid-680.o \
++		camss-csid-980.o \
+ 		camss-csid-1080.o \
+ 		camss-csid-gen2.o \
+ 		camss-csid-gen3.o \
+diff --git a/drivers/media/platform/qcom/camss/camss-csid-980.c b/drivers/media/platform/qcom/camss/camss-csid-980.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..d7e1c72ff41ca7bbb4c4010f9f2f9a3c24777532
+--- /dev/null
++++ b/drivers/media/platform/qcom/camss/camss-csid-980.c
+@@ -0,0 +1,461 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * camss-csid-980.c
++ *
++ * Qualcomm MSM Camera Subsystem - CSID (CSI Decoder) Module
++ *
++ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
++ */
++#include <linux/completion.h>
++#include <linux/delay.h>
++#include <linux/interrupt.h>
++#include <linux/io.h>
++#include <linux/kernel.h>
++#include <linux/of.h>
++#include "camss.h"
++#include "camss-csid.h"
++#include "camss-csid-gen3.h"
++
++/* Reset and Command Registers */
++#define CSID_RST_CFG				0xC
++#define		RST_MODE				BIT(0)
++#define		RST_LOCATION				BIT(4)
++
++/* Reset and Command Registers */
++#define CSID_RST_CMD				0x10
++#define		SELECT_HW_RST				BIT(0)
++#define		SELECT_IRQ_RST				BIT(2)
++#define CSID_IRQ_CMD				0x14
++#define		IRQ_CMD_CLEAR				BIT(0)
++
++/* Register Update Commands, RUP/AUP */
++#define CSID_RUP_CMD				0x18
++#define CSID_AUP_CMD				0x1C
++#define		CSID_RUP_AUP_RDI(rdi)			(BIT(8) << (rdi))
++#define CSID_RUP_AUP_CMD			0x20
++#define		RUP_SET					BIT(0)
++#define		MUP					BIT(4)
++
++#define CSID_LITE_RUP_AUP_CMD			0x18
++#define		CSID_LITE_RUP_RDI(rdi)		(BIT(4) << (rdi))
++#define		CSID_LITE_AUP_RDI(rdi)		(BIT(20) << (rdi))
++
++/* Top level interrupt registers */
++#define CSID_TOP_IRQ_STATUS			(csid_is_lite(csid) ? 0x7C : 0x84)
++#define CSID_TOP_IRQ_MASK			(csid_is_lite(csid) ? 0x80 : 0x88)
++#define CSID_TOP_IRQ_CLEAR			(csid_is_lite(csid) ? 0x84 : 0x8C)
++#define CSID_TOP_IRQ_SET			(csid_is_lite(csid) ? 0x88 : 0x90)
++#define		INFO_RST_DONE				BIT(0)
++#define		CSI2_RX_IRQ_STATUS			BIT(2)
++#define		BUF_DONE_IRQ_STATUS			BIT(csid_is_lite(csid) ? 13 : 3)
++
++/* Buffer done interrupt registers */
++#define CSID_BUF_DONE_IRQ_STATUS		(csid_is_lite(csid) ? 0x8C : 0xA4)
++#define		BUF_DONE_IRQ_STATUS_RDI_OFFSET		(csid_is_lite(csid) ? 1 : 16)
++#define CSID_BUF_DONE_IRQ_MASK			(csid_is_lite(csid) ? 0x90 : 0xA8)
++#define CSID_BUF_DONE_IRQ_CLEAR			(csid_is_lite(csid) ? 0x94 : 0xAC)
++#define CSID_BUF_DONE_IRQ_SET			(csid_is_lite(csid) ? 0x98 : 0xB0)
++
++/* CSI2 RX interrupt registers */
++#define CSID_CSI2_RX_IRQ_STATUS			(csid_is_lite(csid) ? 0x9C : 0xB4)
++#define CSID_CSI2_RX_IRQ_MASK			(csid_is_lite(csid) ? 0xA0 : 0xB8)
++#define CSID_CSI2_RX_IRQ_CLEAR			(csid_is_lite(csid) ? 0xA4 : 0xBC)
++#define CSID_CSI2_RX_IRQ_SET			(csid_is_lite(csid) ? 0xA8 : 0xC0)
++
++/* CSI2 RX Configuration */
++#define CSID_CSI2_RX_CFG0			(csid_is_lite(csid) ? 0x200 : 0x400)
++#define		CSI2_RX_CFG0_NUM_ACTIVE_LANES		0
++#define		CSI2_RX_CFG0_DL0_INPUT_SEL		4
++#define		CSI2_RX_CFG0_PHY_NUM_SEL		20
++#define		CSI2_RX_CFG0_PHY_SEL_BASE_IDX		1
++#define CSID_CSI2_RX_CFG1			(csid_is_lite(csid) ? 0x204 : 0x404)
++#define		CSI2_RX_CFG1_ECC_CORRECTION_EN		BIT(0)
++#define		CSI2_RX_CFG1_VC_MODE			BIT(2)
++
++#define MSM_CSID_MAX_SRC_STREAMS_980		(csid_is_lite(csid) ? 4 : 5)
++
++#define CSID_RDI_CFG0(rdi)                                  \
++	({                                                  \
++		__typeof__(rdi) _rdi = (rdi);               \
++		csid_is_lite(csid) ? 0x500 + 0x100 * _rdi : \
++				     0xE00 + 0x200 * _rdi;  \
++	})
++#define		RDI_CFG0_RETIME_BS			BIT(5)
++#define		RDI_CFG0_TIMESTAMP_EN			BIT(6)
++#define		RDI_CFG0_TIMESTAMP_STB_SEL		BIT(8)
++#define		RDI_CFG0_DECODE_FORMAT			12
++#define		RDI_CFG0_DT				16
++#define		RDI_CFG0_VC				22
++#define		RDI_CFG0_DT_ID				27
++#define		RDI_CFG0_EN				BIT(31)
++
++/* RDI Control and Configuration */
++#define CSID_RDI_CTRL(rdi)                                  \
++	({                                                  \
++		__typeof__(rdi) _rdi = (rdi);               \
++		csid_is_lite(csid) ? 0x504 + 0x100 * _rdi : \
++				     0xE04 + 0x200 * _rdi;  \
++	})
++#define		RDI_CTRL_START_CMD			BIT(0)
++
++#define CSID_RDI_CFG1(rdi)                                  \
++	({                                                  \
++		__typeof__(rdi) _rdi = (rdi);               \
++		csid_is_lite(csid) ? 0x510 + 0x100 * _rdi : \
++				     0xE10 + 0x200 * _rdi;  \
++	})
++#define		RDI_CFG1_DROP_H_EN			BIT(5)
++#define		RDI_CFG1_DROP_V_EN			BIT(6)
++#define		RDI_CFG1_CROP_H_EN			BIT(7)
++#define		RDI_CFG1_CROP_V_EN			BIT(8)
++#define		RDI_CFG1_PACKING_FORMAT_MIPI		BIT(15)
++
++/* RDI Pixel Store Configuration */
++#define CSID_RDI_PIX_STORE_CFG0(rdi)		(0xE14 + 0x200 * (rdi))
++#define		RDI_PIX_STORE_CFG0_EN			BIT(0)
++#define		RDI_PIX_STORE_CFG0_MIN_HBI		1
++
++/* RDI IRQ Status in wrapper */
++#define CSID_CSI2_RDIN_IRQ_STATUS(rdi) \
++	((csid_is_lite(csid) ? 0xEC : 0x114) + 0x10 * (rdi))
++#define CSID_CSI2_RDIN_IRQ_CLEAR(rdi) \
++	((csid_is_lite(csid) ? 0xF4 : 0x11C) + 0x10 * (rdi))
++#define CSID_CSI2_RDIN_IRQ_MASK(rdi) \
++	((csid_is_lite(csid) ? 0xF0 : 0x118) + 0x10 * (rdi))
++#define		INFO_RUP_DONE				BIT(23)
++#define		INFO_INPUT_SOF				BIT(12)
++#define		INFO_INPUT_EOF				BIT(9)
++#define		INFO_CAMIF_SOF				BIT(4)
++#define		INFO_CAMIF_EOF				BIT(3)
++
++static void __csid_full_aup_rup_trigger(struct csid_device *csid)
++{
++	/* trigger SET in combined register */
++	writel(RUP_SET, csid->base + CSID_RUP_AUP_CMD);
++}
++
++static void __csid_addr_update(struct csid_device *csid, int port_id)
++{
++	if (csid_is_lite(csid)) {
++		/* CSID Lites in v980 follow the legacy way of a combined RUP
++		 * and AUP commands without an explicit SET register.
++		 */
++		csid->reg_update |= CSID_LITE_AUP_RDI(port_id);
++		writel(csid->reg_update, csid->base + CSID_LITE_RUP_AUP_CMD);
++	} else {
++		csid->addr_update |= CSID_RUP_AUP_RDI(port_id);
++		writel(csid->addr_update, csid->base + CSID_AUP_CMD);
++
++		/* CSID Fulls in v980 split AUP and RUP commands, which requires
++		 * additional SET operation to make registers modification take
++		 * effect.
++		 */
++		__csid_full_aup_rup_trigger(csid);
++	}
++}
++
++static void __csid_reg_update(struct csid_device *csid, int port_id)
++{
++	if (csid_is_lite(csid)) {
++		/* CSID Lites in v980 follow the legacy way of a combined RUP
++		 * and AUP commands without an explicit SET register.
++		 */
++		csid->reg_update |= CSID_LITE_RUP_RDI(port_id);
++		writel(csid->reg_update, csid->base + CSID_LITE_RUP_AUP_CMD);
++	} else {
++		csid->reg_update |= CSID_RUP_AUP_RDI(port_id);
++		writel(csid->reg_update, csid->base + CSID_RUP_CMD);
++
++		/* CSID Fulls in v980 split AUP and RUP commands, which requires
++		 * additional SET operation to make registers modification take
++		 * effect.
++		 */
++		__csid_full_aup_rup_trigger(csid);
++	}
++}
++
++static void __csid_addr_update_clear(struct csid_device *csid, int port_id)
++{
++	/* Hardware clears the registers upon consuming the settings */
++	if (csid_is_lite(csid))
++		csid->reg_update &= ~CSID_LITE_AUP_RDI(port_id);
++	else
++		csid->addr_update &= ~CSID_RUP_AUP_RDI(port_id);
++}
++
++static void __csid_reg_update_clear(struct csid_device *csid, int port_id)
++{
++	/* Hardware clears the registers upon consuming the settings */
++	if (csid_is_lite(csid))
++		csid->reg_update &= ~CSID_LITE_RUP_RDI(port_id);
++	else
++		csid->reg_update &= ~CSID_RUP_AUP_RDI(port_id);
++}
++
++static void __csid_configure_rx(struct csid_device *csid,
++				struct csid_phy_config *phy)
++{
++	int val;
++
++	val = (phy->lane_cnt - 1) << CSI2_RX_CFG0_NUM_ACTIVE_LANES;
++	val |= phy->lane_assign << CSI2_RX_CFG0_DL0_INPUT_SEL;
++	val |= (phy->csiphy_id + CSI2_RX_CFG0_PHY_SEL_BASE_IDX)
++	       << CSI2_RX_CFG0_PHY_NUM_SEL;
++	writel(val, csid->base + CSID_CSI2_RX_CFG0);
++
++	val = CSI2_RX_CFG1_ECC_CORRECTION_EN;
++	writel(val, csid->base + CSID_CSI2_RX_CFG1);
++}
++
++static void __csid_configure_rx_vc(struct csid_device *csid, int vc)
++{
++	int val;
++
++	if (vc > 3) {
++		val = readl(csid->base + CSID_CSI2_RX_CFG1);
++		val |= CSI2_RX_CFG1_VC_MODE;
++		writel(val, csid->base + CSID_CSI2_RX_CFG1);
++	}
++}
++
++static void __csid_ctrl_rdi(struct csid_device *csid, int enable, u8 rdi)
++{
++	u32 rdi_ctrl_offset = CSID_RDI_CTRL(rdi);
++	int val = 0;
++
++	if (enable)
++		val = RDI_CTRL_START_CMD;
++
++	writel(val, csid->base + rdi_ctrl_offset);
++}
++
++static void __csid_configure_rdi_pix_store(struct csid_device *csid, u8 rdi)
++{
++	u32 val;
++
++	/*
++	 * Configure pixel store to allow absorption of hblanking or idle time.
++	 * This helps with horizontal crop and prevents line buffer conflicts.
++	 * Reset state is 0x8 which has MIN_HBI=4, we keep the default MIN_HBI
++	 * and just enable the pixel store functionality.
++	 */
++	val = (4 << RDI_PIX_STORE_CFG0_MIN_HBI) | RDI_PIX_STORE_CFG0_EN;
++	writel(val, csid->base + CSID_RDI_PIX_STORE_CFG0(rdi));
++}
++
++static void __csid_configure_rdi_stream(struct csid_device *csid, u8 enable, u8 port, u8 vc)
++{
++	u32 val;
++
++	/* Source pads matching RDI channels on hardware.
++	 * E.g. Pad 1 -> RDI0, Pad 2 -> RDI1, etc.
++	 */
++	struct v4l2_mbus_framefmt *input_format = &csid->fmt[MSM_CSID_PAD_FIRST_SRC + port];
++	const struct csid_format_info *format = csid_get_fmt_entry(csid->res->formats->formats,
++								   csid->res->formats->nformats,
++								   input_format->code);
++
++	/*
++	 * DT_ID is a two bit bitfield that is concatenated with
++	 * the four least significant bits of the five bit VC
++	 * bitfield to generate an internal CID value.
++	 *
++	 * CSID_RDI_CFG0(vc)
++	 * DT_ID : 28:27
++	 * VC    : 26:22
++	 * DT    : 21:16
++	 *
++	 * CID   : VC 3:0 << 2 | DT_ID 1:0
++	 */
++	u8 dt_id = vc & 0x03;
++	u32 rdi_cfg0_offset = CSID_RDI_CFG0(port);
++	u32 rdi_cfg1_offset = CSID_RDI_CFG1(port);
++	u32 rdi_ctrl_offset = CSID_RDI_CTRL(port);
++
++	val = RDI_CFG0_TIMESTAMP_EN;
++	val |= RDI_CFG0_TIMESTAMP_STB_SEL;
++	val |= RDI_CFG0_RETIME_BS;
++
++	/* note: for non-RDI path, this should be format->decode_format */
++	val |= DECODE_FORMAT_PAYLOAD_ONLY << RDI_CFG0_DECODE_FORMAT;
++	val |= vc << RDI_CFG0_VC;
++	val |= format->data_type << RDI_CFG0_DT;
++	val |= dt_id << RDI_CFG0_DT_ID;
++	writel(val, csid->base + rdi_cfg0_offset);
++
++	val = RDI_CFG1_PACKING_FORMAT_MIPI;
++	writel(val, csid->base + rdi_cfg1_offset);
++
++	/* Configure pixel store using dedicated register in 980 */
++	if (!csid_is_lite(csid))
++		__csid_configure_rdi_pix_store(csid, port);
++
++	val = 0;
++	writel(val, csid->base + rdi_ctrl_offset);
++
++	val = readl(csid->base + rdi_cfg0_offset);
++
++	if (enable)
++		val |= RDI_CFG0_EN;
++
++	writel(val, csid->base + rdi_cfg0_offset);
++}
++
++static void csid_configure_stream(struct csid_device *csid, u8 enable)
++{
++	u8 i, k;
++
++	__csid_configure_rx(csid, &csid->phy);
++
++	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
++		if (csid->phy.en_vc & BIT(i)) {
++			__csid_configure_rdi_stream(csid, enable, i, 0);
++			__csid_configure_rx_vc(csid, 0);
++
++			for (k = 0; k < CAMSS_INIT_BUF_COUNT; k++)
++				__csid_addr_update(csid, i);
++			__csid_reg_update(csid, i);
++
++			__csid_ctrl_rdi(csid, enable, i);
++		}
++	}
++}
++
++static int csid_configure_testgen_pattern(struct csid_device *csid, s32 val)
 +{
 +	return 0;
 +}
-+#endif
- extern struct buffer_head *ext4_sb_bread(struct super_block *sb,
- 					 sector_t block, blk_opf_t op_flags);
- extern struct buffer_head *ext4_sb_bread_unmovable(struct super_block *sb,
-diff --git a/fs/ext4/ioctl.c b/fs/ext4/ioctl.c
-index 83630cd40712c..f227304d3490c 100644
---- a/fs/ext4/ioctl.c
-+++ b/fs/ext4/ioctl.c
-@@ -1480,6 +1480,8 @@ static int ext4_validate_tune_sb_params(struct super_block *sb,
- 		if (params->set_feature_incompat_mask &
- 		    EXT4_FEATURE_INCOMPAT_CASEFOLD) {
- 			enabling_casefold = 1;
-+			if (!IS_ENABLED(CONFIG_UNICODE))
-+				return -EOPNOTSUPP;
- 			if (!(params->set_flags & EXT4_TUNE_FL_ENCODING)) {
- 				params->encoding = EXT4_ENC_UTF8_12_1;
- 				params->set_flags |= EXT4_TUNE_FL_ENCODING;
-@@ -1555,6 +1557,15 @@ static int ext4_ioctl_set_tune_sb(struct file *filp,
- 		return ret;
- 
- 	ret = ext4_update_superblocks_fn(sb, ext4_sb_setparams, &params);
 +
-+	if ((params.set_feature_incompat_mask &
-+	     EXT4_FEATURE_INCOMPAT_CASEFOLD) &&
-+	    ext4_has_feature_casefold(sb)) {
-+		int err = ext4_encoding_init(sb, sbi->s_es);
++static void csid_subdev_reg_update(struct csid_device *csid, int port_id,
++				   bool clear)
++{
++	if (clear)
++		__csid_reg_update_clear(csid, port_id);
++	else
++		__csid_reg_update(csid, port_id);
++}
 +
-+		if (err && !ret)
-+			ret = err;
++static void csid_subdev_addr_update(struct csid_device *csid, int port_id,
++				    bool clear)
++{
++	if (clear)
++		__csid_addr_update_clear(csid, port_id);
++	else
++		__csid_addr_update(csid, port_id);
++}
++
++/**
++ * csid_isr - CSID module interrupt service routine
++ * @irq: Interrupt line
++ * @dev: CSID device
++ *
++ * Return IRQ_HANDLED on success
++ */
++static irqreturn_t csid_isr(int irq, void *dev)
++{
++	struct csid_device *csid = dev;
++	u32 val, buf_done_val;
++	u8 reset_done;
++	int i;
++
++	val = readl(csid->base + CSID_TOP_IRQ_STATUS);
++	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
++
++	reset_done = val & INFO_RST_DONE;
++
++	buf_done_val = readl(csid->base + CSID_BUF_DONE_IRQ_STATUS);
++	writel(buf_done_val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
++
++	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
++		if (csid->phy.en_vc & BIT(i)) {
++			val = readl(csid->base + CSID_CSI2_RDIN_IRQ_STATUS(i));
++			writel(val, csid->base + CSID_CSI2_RDIN_IRQ_CLEAR(i));
++
++			if (val & INFO_RUP_DONE) {
++				__csid_addr_update_clear(csid, i);
++				__csid_reg_update_clear(csid, i);
++			}
++
++			if (buf_done_val & BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i))
++				camss_buf_done(csid->camss, csid_index(csid), i);
++		}
 +	}
- 	mnt_drop_write_file(filp);
++
++	val = IRQ_CMD_CLEAR;
++	writel(val, csid->base + CSID_IRQ_CMD);
++
++	if (reset_done)
++		complete(&csid->reset_complete);
++
++	return IRQ_HANDLED;
++}
++
++/**
++ * csid_reset - Trigger reset on CSID module and wait to complete
++ * @csid: CSID device
++ *
++ * Return 0 on success or a negative error code otherwise
++ */
++static int csid_reset(struct csid_device *csid)
++{
++	unsigned long time;
++	u32 val;
++	int i;
++
++	reinit_completion(&csid->reset_complete);
++
++	val = INFO_RST_DONE | BUF_DONE_IRQ_STATUS;
++	writel(val, csid->base + CSID_TOP_IRQ_CLEAR);
++	writel(val, csid->base + CSID_TOP_IRQ_MASK);
++
++	val = 0;
++	for (i = 0; i < MSM_CSID_MAX_SRC_STREAMS_980; i++) {
++		if (csid->phy.en_vc & BIT(i)) {
++			/*
++			 * Only need to clear buf done IRQ status here,
++			 * RUP done IRQ status will be cleared once isr
++			 * strobe generated by CSID_RST_CMD
++			 */
++			val |= BIT(BUF_DONE_IRQ_STATUS_RDI_OFFSET + i);
++		}
++	}
++	writel(val, csid->base + CSID_BUF_DONE_IRQ_CLEAR);
++	writel(val, csid->base + CSID_BUF_DONE_IRQ_MASK);
++
++	/* Clear all IRQ status with CLEAR bits set */
++	val = IRQ_CMD_CLEAR;
++	writel(val, csid->base + CSID_IRQ_CMD);
++
++	val = RST_LOCATION | RST_MODE;
++	writel(val, csid->base + CSID_RST_CFG);
++
++	val = SELECT_HW_RST | SELECT_IRQ_RST;
++	writel(val, csid->base + CSID_RST_CMD);
++
++	time = wait_for_completion_timeout(&csid->reset_complete,
++					   msecs_to_jiffies(CSID_RESET_TIMEOUT_MS));
++
++	if (!time) {
++		dev_err(csid->camss->dev, "CSID reset timeout\n");
++		return -ETIMEDOUT;
++	}
++
++	return 0;
++}
++
++static void csid_subdev_init(struct csid_device *csid)
++{
++	csid->testgen.nmodes = CSID_PAYLOAD_MODE_DISABLED;
++}
++
++const struct csid_hw_ops csid_ops_980 = {
++	.configure_stream = csid_configure_stream,
++	.configure_testgen_pattern = csid_configure_testgen_pattern,
++	.hw_version = csid_hw_version,
++	.isr = csid_isr,
++	.reset = csid_reset,
++	.src_pad_code = csid_src_pad_code,
++	.subdev_init = csid_subdev_init,
++	.reg_update = csid_subdev_reg_update,
++	.addr_update = csid_subdev_addr_update,
++};
+diff --git a/drivers/media/platform/qcom/camss/camss-csid.h b/drivers/media/platform/qcom/camss/camss-csid.h
+index a0a4ec41e9264c285a4a510b4e903a7316da1f63..30d00774a50ca24268c6e91d2473aa5610159200 100644
+--- a/drivers/media/platform/qcom/camss/camss-csid.h
++++ b/drivers/media/platform/qcom/camss/camss-csid.h
+@@ -229,6 +229,7 @@ extern const struct csid_hw_ops csid_ops_4_1;
+ extern const struct csid_hw_ops csid_ops_4_7;
+ extern const struct csid_hw_ops csid_ops_340;
+ extern const struct csid_hw_ops csid_ops_680;
++extern const struct csid_hw_ops csid_ops_980;
+ extern const struct csid_hw_ops csid_ops_1080;
+ extern const struct csid_hw_ops csid_ops_gen2;
+ extern const struct csid_hw_ops csid_ops_gen3;
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index 18a20a80e4261ed94ef0ca452e657dfbf50d3f5d..371697ec26e3479cc5d2c1058e419dacb6407bd8 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -4529,6 +4529,81 @@ static const struct resources_icc icc_res_sa8775p[] = {
+ 	},
+ };
  
- 	if (params.set_flags & EXT4_TUNE_FL_DEF_HASH_ALG)
-diff --git a/fs/ext4/super.c b/fs/ext4/super.c
-index 880f664d6c04b..9cdf610293dfe 100644
---- a/fs/ext4/super.c
-+++ b/fs/ext4/super.c
-@@ -4737,7 +4737,7 @@ static int ext4_inode_info_init(struct super_block *sb,
- }
++static const struct camss_subdev_resources csid_res_sm8750[] = {
++	/* CSID0 */
++	{
++		.clock = { "csid", "csiphy_rx" },
++		.clock_rate = { { 266666667, 400000000, 480000000 },
++				{ 266666667, 400000000, 480000000 } },
++		.reg = { "csid0" },
++		.interrupt = { "csid0" },
++		.csid = {
++			.id = 0,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID1 */
++	{
++		.clock = { "csid", "csiphy_rx" },
++		.clock_rate = { { 266666667, 400000000, 480000000 },
++				{ 266666667, 400000000, 480000000 } },
++		.reg = { "csid1" },
++		.interrupt = { "csid1" },
++		.csid = {
++			.id = 1,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID2 */
++	{
++		.clock = { "csid", "csiphy_rx" },
++		.clock_rate = { { 266666667, 400000000, 480000000 },
++				{ 266666667, 400000000, 480000000 } },
++		.reg = { "csid2" },
++		.interrupt = { "csid2" },
++		.csid = {
++			.id = 2,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE0 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 266666667, 400000000, 480000000 },
++				{ 266666667, 400000000, 480000000 } },
++		.reg = { "csid_lite0" },
++		.interrupt = { "csid_lite0" },
++		.csid = {
++			.id = 3,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE1 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 266666667, 400000000, 480000000 },
++				{ 266666667, 400000000, 480000000 } },
++		.reg = { "csid_lite1" },
++		.interrupt = { "csid_lite1" },
++		.csid = {
++			.id = 4,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_980,
++			.formats = &csid_formats_gen2
++		}
++	}
++};
++
+ static const struct resources_icc icc_res_sm8750[] = {
+ 	{
+ 		.name = "ahb",
+@@ -6421,9 +6496,11 @@ static const struct camss_resources sm8750_resources = {
+ 	.version = CAMSS_8750,
+ 	.pd_name = "top",
+ 	.pm_clks = { "cpas_fast_ahb", "cpas_ahb", "gcc_axi_hf" },
++	.csid_res = csid_res_sm8750,
+ 	.icc_res = icc_res_sm8750,
+ 	.icc_path_num = ARRAY_SIZE(icc_res_sm8750),
+ 	.csiphy_num = 6,
++	.csid_num = ARRAY_SIZE(csid_res_sm8750),
+ };
  
- #if IS_ENABLED(CONFIG_UNICODE)
--static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
-+int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
- {
- 	const struct ext4_sb_encodings *encoding_info;
- 	struct unicode_map *encoding;
-@@ -4777,11 +4777,6 @@ static int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *e
- 
- 	return 0;
- }
--#else
--static inline int ext4_encoding_init(struct super_block *sb, struct ext4_super_block *es)
--{
--	return 0;
--}
- #endif
- 
- static int ext4_init_metadata_csum(struct super_block *sb, struct ext4_super_block *es)
+ static const struct camss_resources x1e80100_resources = {
+
 -- 
-2.43.0
-
-
+2.34.1
 
