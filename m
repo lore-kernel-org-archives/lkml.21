@@ -1,57 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796239615;
-	b=p1XaavTMl+WHt7+3lDdhOKWJuezIrMO9ZgTkkZvx48VV0Vt8LnO27t2B25cCzGX0Rz51
-	 j4LGx+FQd3bSUnM+d0AsPqwt6CTyytgP5LdBg7UvUAtYz45UIAGlj3/uj2xceMf1OrnHS
-	 ZWkdf5J5wH8g50isRtVOLtkc4dRYgaUsMY0nB7NiC8tGufC/O+xmRGqSTwPt+RybkIDQ9
-	 I+UMpdRSe3UvJdc6PAjgGfIEH31Y1F93PAL69oAymWo2EI/VseM5w9NE5wi4qDBZlWHMN
-	 qsBYUeDb6MdMiqPEFMCBynmDtGZdEQtMoDU0VB09ysVulIoZo00HrsuZJJkebU/A6LA==
+	t=1796239621;
+	b=kCmyEY8V+VDf28uoQK2YDug0kCi6ZjVADKz/oSHRhi0QFEP6srMPfPOUSBOyrkFTxOx/
+	 4gi/PYbq6r+bIxPqODilygbX7VZaixFreEEwA+YdW7s5UeUZNt7+QscwX+0dvi3u7Ge0I
+	 6/GrnpYTz/gv8JR60SdeOkEFuRXmf2dyb4taMo5U/dokE0WBLRXPbtLWum+gPZDzJCEPu
+	 1pQ4igEimYR4Ek8VnmaAwXzdC6BY06lKqU8ntlGQ6mLPVLCqfN0D7sURpgwaTh4IYSlPf
+	 dtBKiaeYByIO/2ERvE5W6AmSSKWGOwhye7QG2qxvNr49WGnYg3hNHDPaBFraWIurlgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796239615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796239621;
 	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=4zZdHq1UT7CkUH1CDIQt9QZhZzmQO/ygjy3B4eGMHJw=;
-	b=pJYOL+e8d5tDqi88LTYxK90JKesnmkd3Y7voWGrRVdxVY4LdLsmdK+wXaRAeH71FjPZ8
-	 GVwyuQKe2DfgBhcoAM1YTbqsxvLJmM+jOY1xvZipviONarzqnPIbeLA1U7mG+qT6BDnzc
-	 SZqPQWzDHVo4BgVZla16GK1NglcsxmqgxJU8GqYbpiYPt03By6COKBqx5qWDkDQjROYV3
-	 d4xZI90JdaEVQbsGTB48SNI+gwxQgeQrcBcQvin0QFlpKCFAYCC/m3fuJQ2+r+W0rRVXe
-	 049c3vFp4lx7SK++ExOnKJvAEOuCChQV/L7kl8b6Ow7+ZHyMBuUZ0NPJCKRjZmcOlKA==
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=UDG7rQA1YW+C5ueP0zc1Km7HWHA24N4OSlURFJU8JyY=;
+	b=I8rj3B3AkLVIK/fdzWqpaF92W2jmc7Qym4PqCBPw8Dwdi6SfM8U/R1dne4oqFB0mZoMY
+	 Uv/BGmj6DDw81UddTKczLsDYvd+/hiINC/yYABMMjB7BDT2eT05qoO2ED8DWHs5G97JTu
+	 ly+q50QWqoCDI4/2w42RqLDbYt/gMNDt+X5fI4NbIJL0HABjtmWuZZakHVGOJV7Pikr8G
+	 4ODMCt8h4RLGlnEtlieAptgbBN9l1vAWN8QT5sUwHyzFCF47IiaohplLqdo1nnDYGsWBT
+	 OygZhDB1nUoYAzmJKageedkGCkQDjtBtgrB7j/HnKxP1rqZnMTQKZcqQsN2zb+9Ppug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pegaprox.com;
-	spf=pass smtp.mailfrom=pegaprox.com;
-	dkim=pass header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=ME+XSvEu;
-	arc=none smtp.remote-ip=109.224.244.20
-Received: from mail-24420.protonmail.ch (mail-24420.protonmail.ch [109.224.244.20])
+	dmarc=pass header.from=protonmail.com;
+	spf=pass smtp.mailfrom=protonmail.com;
+	dkim=pass header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PQiDb4Ee;
+	arc=none smtp.remote-ip=79.135.106.29
+Received: from mail-10629.protonmail.ch (mail-10629.protonmail.ch [79.135.106.29])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4DEC606A32C
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 19:26:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4DEC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pegaprox.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pegaprox.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8565A606A33B;
+	Wed,  2 Dec 2026 19:27:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8565A606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=protonmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=protonmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pegaprox.com header.i=@pegaprox.com header.a=rsa-sha256 header.s=protonmail header.b=ME+XSvEu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pegaprox.com;
-	s=protonmail; t=1796239609; x=1796498809;
-	bh=4zZdHq1UT7CkUH1CDIQt9QZhZzmQO/ygjy3B4eGMHJw=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=ME+XSvEukvXa74BGmA02nJrq7jgJ0fUwZcb3N6w3x0+ov6dA2IL7hcFmhSw7a62bk
-	 9lqrrqEmDhVlKhUh4XumBO7wFhxnZpngqaN4QNrhokCJRwmHW9XMAYyP+pK8FKZvia
-	 jgW1i4zLQtNLKqZKQa7CB/SCV1dAQ4FQ/RktrlUVszuSy+p0CzF4hTWwf5amIIu6W1
-	 GZq0dW3bLkujBugXFM12rKupvNQtQrs4nQfrcZ9P8QCKpf8Wk305q1ZroDYX2vue3K
-	 S4oMJcciYvVjP0pODnDNgEIE8HtVfMO6rLfv8A5/Acv8+d+JA9Kf0ifHVgRev7GXg4
-	 4gst7q6Y83Z1Q==
-Date: Wed, 02 Dec 2026 19:26:39 +0000
-To: "joseph.qi@linux.alibaba.com" <joseph.qi@linux.alibaba.com>
-From: Nico Schmidt <nico.schmidt@pegaprox.com>
-Cc: "akpm@linux-foundation.org" <akpm@linux-foundation.org>, "hch@lst.de" <hch@lst.de>, "heming.zhao@suse.com" <heming.zhao@suse.com>, "jlbec@evilplan.org" <jlbec@evilplan.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "mark@fasheh.com" <mark@fasheh.com>, "ocfs2-devel@lists.linux.dev" <ocfs2-devel@lists.linux.dev>
-Subject: Re: [RFC PATCH v14 00/10] migrate ocfs2 DIO from buffer_head to iomap
-Message-ID: <XvWUYQJNxCY7Tr8fJbQxT7oIAti_xMh1UlG85gH5_Yt9z70Lu21lVvsFdYSlQRgseote3jTXPnFgxH_m-9IC7Q-uznbqUjd570dn5FGdOR8=@pegaprox.com>
-Feedback-ID: 208290179:user:proton
-X-Pm-Message-ID: 14ad8f2917ecbbe3c45e7497b39603552d2a6a14
+	dkim=pass (2048-bit key) header.d=protonmail.com header.i=@protonmail.com header.a=rsa-sha256 header.s=protonmail3 header.b=PQiDb4Ee
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=protonmail.com;
+	s=protonmail3; t=1796239617; x=1796498817;
+	bh=UDG7rQA1YW+C5ueP0zc1Km7HWHA24N4OSlURFJU8JyY=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=PQiDb4EeeagiSo0olQMExw+ZE+Vd3+6lx0MFR7tRbaAFRwjQ3h3tuL89TBqllOPrW
+	 xKo3OVGcfFIqhtrU/V1DqzKVv2OXPSI/OFtwBKBCfxWi0t4f1TwLbN9fc3eVsSfgw6
+	 y+xqvlEobTs25DGoDz1++pjMl/bpQON1HfD6hyWOXeuosFjHNdLPFXVRMNnn9wYluj
+	 K8sa34v1+icd953cjmgqdwtqTwnEPlnd+Gqd/msYGb6T880VbPaMyqnDmmGteUMeAk
+	 Ym5tHcqOWspS4wjtR9wknL4qwmNb4ykTvyHIGukpnm4JGlTDCHRoZFrJOy1FzKQOnc
+	 w1F1RkD9iXHpQ==
+Date: Wed, 02 Dec 2026 19:26:51 +0000
+To: bengris32@protonmail.ch
+From: Roman Vivchar <rva333@protonmail.com>
+Cc: Sean Wang <sean.wang@kernel.org>, Yassine Oudjana <y.oudjana@protonmail.com>, Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Andy Teng <andy.teng@mediatek.com>, linux-mediatek@lists.infradead.org, linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH 4/4] pinctrl: mediatek: mt6797: Add EINT support
+Message-ID: <_vFb3r5kDATAykHHhW5Wad0nnzJc1mpx6XP-qFW3i924QTbZLO7I1dc6ssUnA0cCJLgwLDTTboyLm0Sdxm2Ib4UlQCGDraKgZDtqERSFpP4=@protonmail.com>
+In-Reply-To: <20261202-mt6797-pinctrl-improvements-v1-4-86e87235fcb8@protonmail.ch>
+References: <20261202-mt6797-pinctrl-improvements-v1-0-86e87235fcb8@protonmail.ch> <20261202-mt6797-pinctrl-improvements-v1-4-86e87235fcb8@protonmail.ch>
+Feedback-ID: 173184497:user:proton
+X-Pm-Message-ID: 02ef3cf7af74b9b3fc50f8beee0d611b18e39e9b
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,69 +67,39 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
 
-Hi Joseph,
+On Wednesday, December 2nd, 2026 at 6:47 PM, Ben Grisdale via B4 Relay <dev=
+null+bengris32.protonmail.ch@kernel.org> wrote:
 
-thanks for the quick answer. As offered, I ran v14 on our multipath SAN
-lab. In short: no data errors, the two-node and crash runs passed, and
-one small issue with error logging on misaligned reads (below).
+> From: Ben Grisdale <bengris32@protonmail.ch>
+>=20
+> The MT6797 EINT controller supports 192 external interrupts. 174 of
+> these are routed to GPIOs, though EINT70-EINT72 are unusable as noted
+> in the EINT table of the MT6797 functional specification [1].
+>=20
+> Among the GPIO EINTs, only EINT0-EINT15 provide debounce registers [2],
+> sharing the same debounce time configuration as MT6765. The functional
+> specification also marks EINT16 as debounced, but there is no debounce
+> register for it.
+>=20
+> The EINT signals for the EINT0-EINT16 pins are only routed to the
+> controller when they are set to their dedicated EINT function (mode 1).
+> The other GPIO EINTs are routed to the controller by default in GPIO
+> mode (mode 0).
+>=20
+> In addition to the EINTs wired to GPIOs, 12 EINTs are wired internally
+> to the PMIC, the C2K modem and SSUSB. Define virtual GPIOs for these
+> after the last real GPIO (GPIO262-GPIO273), as they have no physical
+> pin. The remaining EINTs marked as "RESERVED" [1] are not included.
+>=20
+> Add the EINT number of each pin and describe the EINT hardware. Also
+> use the Paris PM ops, which handle EINT wakeup sources during suspend.
+>=20
+> Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
+nal-docs/docs/MT6797_Functional_Specification_V1_0.pdf [1]
+> Link: https://www.96boards.org/documentation/consumer/mediatekx20/additio=
+nal-docs/docs/MT6797_Register_Table_Part_1.pdf [2]
+> Signed-off-by: Ben Grisdale <bengris32@protonmail.ch>
+> ---
 
-Setup:
-- next-20261127, with and without v14, x86_64, Debian 13 userspace,
-  the nodes are KVM guests
-- one TrueNAS iSCSI LUN (100 GiB, 512 byte logical blocks) over two
-  paths, dm-multipath with two path groups
-- mkfs.ocfs2 -b 4K -C 1M -T vmstore -N 4, o2cb, local heartbeat
-- the second node ran a 7.0 distribution kernel (Proxmox 7.0.6), so the
-  domain had the old and the new DIO path side by side
-
-Results:
-1. One node, base and v14: qemu-io growing a qcow2 with aio=3Dio_uring,
-   native and threads; fio O_DIRECT extending writes with io_uring at
-   iodepth 1 and 16, libaio and pvsync2; RWF_NOWAIT; local mode; ext4
-   on the same map as a control. No errors on either kernel.
-2. Two nodes writing at the same time (v14 with io_uring, 7.0 with
-   libaio): per node a 1 GiB extending sequential file and 512 MiB of
-   random writes into its own half of one shared sparse file, 64k
-   blocks, crc32c verify. Then each node verified the data of the
-   other with the page cache dropped. No errors.
-3. Crash: SysRq-b on the v14 node while both were writing. The other
-   node evicted it after the idle timeout, became recovery master and
-   replayed slot 0. Its verified writer saw no error; the longest
-   single write took 12.5 s.
-
-The issue: ocfs2_dio_end_io_r_pr() logs every error it gets, and with
-iomap an O_DIRECT read into a misaligned user buffer, which correctly
-fails with EINVAL, now reaches it:
-
-  (qemu-io,6254,1):ocfs2_dio_end_io_r_pr:3980 ERROR: Direct IO failed, byte=
-s =3D 0 errno:-22
-
-Reproducer: preadv() of 4096 bytes at offset 0 on an O_DIRECT fd, into
-a buffer at a page address + 1. A misaligned length (1 byte) does not
-log, an aligned read does not log. QEMU probes the buffer alignment
-exactly like this when it opens an image with cache.direct=3Don
-(raw_probe_alignment() in block/file-posix.c), so with v14 every VM
-start on OCFS2 logs this line. The buffer_head path returned the EINVAL
-without logging. Maybe leave -EINVAL out there, or do not log on the
-read side at all, as ext4 and xfs do. I did not test the same on the
-write side.
-
-Tested-by: Nico Schmidt <nico.schmidt@pegaprox.com>
-
-About the io_uring EIO from my first mail: it is not in the DIO code
-this series replaces, and it is fixed in mainline since 7.1. Up to 7.0,
-fs/direct-io.c set REQ_NOWAIT on write bios for IOCB_NOWAIT. ocfs2 sets
-FMODE_NOWAIT, so io_uring tries each write nonblocking first, and
-dm-multipath does not support REQ_NOWAIT: submit_bio_noacct() ends the
-bio with BLK_STS_NOTSUPP, dio_bio_complete() turns that into -EIO, and
-io_uring gets no -EAGAIN to retry with. Christoph's 38273e7b153d
-("direct-io: remove IOCB_NOWAIT support") removed that code, with the
-note that no filesystem on the legacy path sets FMODE_NOWAIT; ocfs2
-does. The commit has no stable tag, so 6.1 to 6.18 still fail. I will
-ask stable for it in a separate mail, with you on Cc.
-
-The testing and the analysis were done with the help of an AI coding
-assistant (Claude); I went through the results.
-
-Best regards,
-Nico
+Tested-by: Roman Vivchar <rva333@protonmail.com> # Xiaomi Redmi Note 4 (MTK=
+)
