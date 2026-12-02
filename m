@@ -1,101 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.121.94.186
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796230484;
-	b=X+5iSpvoSDVPp3r3stl2AOo0ac0dMZUAdI7ZCwAs5PufCyt79E4Z17JQBnP25wAA+Aal
-	 E3pcgXB7a9bwgKdJzC6ECqGZ9/H9bPBTEMADGqn3O8cXgVh+dr0V4UPkrwfNYKr301iWj
-	 Kq5OrYP3DGVSgIEloBra4bW6Et+j7TxPuHuzOE6sSz6LB6tzQ+VP79mOuhxr5TVQsZrJI
-	 q5H5AmkmsaOR9prdt09ZFggcWKLb70UtQeiQ14CKZKLzvyXeIyKbyVhFhmHvrmxTsmSAq
-	 qGDAWOtJA6rqhCJsWZUjB5cm9QlIBAK4jOH4AfoUnP2E6am4IA1tIIwtQL0xhcUunaA==
+	t=1796230525;
+	b=nLn9xVirQbd948btb+CRPrBcxfNW7ll1um/dsxDqUprRGI7IVvxBUHylkVmYuYjsvy39
+	 i9Up47l4Ysl1GiT1aO2kyFDHUIP92nnPxr8nkpgMzTi1Aoy+MT0gj2/nX8/S6HGLbbpGD
+	 D1zWkPR/mWHVOgndG5QQE3C9C9r48z8evqVufDsmBs9Eb81jbhppRdwVguOarXtF1ZLpg
+	 mkifP/ZkcnC4nC1vM+wYonVCzXdS8u9Q2ClOskiXB0l/ELbtTMQJumkbytmbpFg4A9UK4
+	 Lc5FAqTEbQJ6GANZzK+YAfvrjMrkegc//0XmkDzGVS0+MNq4sYoaIqpodiYcNcDWAsg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796230484;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=spAT2xiaAISgCUrTAdeuwvI6yLG8HjePEaLNe1Dk8HU=;
-	b=uxKEMMCLEDBEoCBeklN9pKmqfK/u/0mSYvy789Ws11UWAJ4OXIYgHb/W9aKdvlR62CDY
-	 TKLPRJUhDhxOCmGq2HkAChOVn0NwRLrPe3Og5TXlitQjm5d4i2VtXqKsk6Ir2YM3Bp6o4
-	 huAWIGkFf+NTUA8WadeRIo89K93sMgPxbz/zimW2Vv1400lgUEIwiAwFmcbvqEpifanjP
-	 GDgh7I39wiF0hzQhxT+9omK63DNTAbTotE+1MBuQoNrV8VDB7y9cUMRGAK1wexw4vrOsm
-	 w55DyACdSGfrvjZJzhfYofWESr6CU4VU3JCUVaDxqAlMokJo7vvzHWN/ReWO2YhAMQA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796230525;
+	h=DMARC-Filter:X-KPN-MessageId:Received:Received:DKIM-Signature:
+	 X-KPN-MID:X-CMASSUN:X-KPN-VerifiedSender:Received:Date:From:To:Cc:
+	 Message-ID:In-Reply-To:References:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Priority:Importance:X-Originating-IP;
+	bh=vxpIVcuN8wvqRIbRuRf/opXbeabLcO8JxmwbeN+M4LQ=;
+	b=Z2Le7jIOwU1kVou0PDtUtQQekPma0aad829wVxGjO07Qt0SNXpBnnTZuY/p0eaTUn7Tp
+	 e6Mj16ecmaZ/hsLhcp6aQhRkLoy8K+FcPiLDMZwtEn9gJp65SVTYdjtwkWFEMzSouD4Vc
+	 4eQeTLR95os4z4Pcj3Pf5bpu6uUfTgpb9hzJmYjYIOuZkR1qmmE4mxE9REuNekNEFtK7K
+	 qgx2Oqa5+G2Mpzxbm24xJGfJxYoZJQV9MLav42cXzksZzT9+pDKy3msfr2Ep1B0SkTAJp
+	 k/+iKXA31MwINYTfjLLdrnAPPz6YCQ1l4qQfsLQLsPYDeIFt9F5KHT7aZWgwY+47eVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDTbhMnu;
-	arc=none smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=xs4all.nl;
+	spf=pass smtp.mailfrom=xs4all.nl;
+	dkim=pass header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=YWVKd5ld;
+	arc=none smtp.remote-ip=195.121.94.186
+Received: from ewsoutbound.kpnmail.nl (ewsoutbound.kpnmail.nl [195.121.94.186])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA60C606A32E
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:54:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA60C606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6839606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 16:55:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6839606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=xs4all.nl
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xs4all.nl
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UDTbhMnu
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-386cf1041cdso14473634eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 08:54:43 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=xs4all.nl header.i=@xs4all.nl header.a=rsa-sha256 header.s=xs4all01 header.b=YWVKd5ld
+X-KPN-MessageId: 294a3687-ee71-11f1-b88c-00505699b430
+Received: from mta.kpnmail.nl (unknown [10.31.161.188])
+	by ewsoutbound.so.kpn.org (Halon) with ESMTPS
+	id 294a3687-ee71-11f1-b88c-00505699b430;
+	Wed, 02 Dec 2026 17:55:21 +0100 (CET)
+Received: from mtaoutbound.kpnmail.nl (unknown [10.128.135.189])
+	by mta.kpnmail.nl (Halon) with ESMTP
+	id 294c1828-ee71-11f1-be6b-00505699693e;
+	Wed, 02 Dec 2026 17:55:21 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796230483; x=1796835283; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=spAT2xiaAISgCUrTAdeuwvI6yLG8HjePEaLNe1Dk8HU=;
-        b=UDTbhMnujD4wSlLUBuQO3OhaV8vLAvep3Jzgb9oBPvcUgrHYEct3ofyzr5G6KbdWQp
-         o2hTINldAwGWe5Hi+mXnQxq9jQL/tkUT/aTWSojE9SNmn4zQtFSeOILEMqAZkF9ylnVV
-         Wcg/joAU2uLKsQKaZ/LQi7ospwgOAozWbW9VxvTCmxDu9Luzeu6aLRbxppqpPxFC9NmC
-         WIQ9q4ycTwfHvsk1SrrnzQU/OJhtvwp2zHoiy8YVmagrCXvD2nhzxM8EeCNestlSyEvj
-         h1CD3VPrGih6MkpUkXUT6AKfJ2brR6HH4wipIYiZT0LuKblLScdiqk6t1UOSMHsEOZPL
-         eT7w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796230483; x=1796835283;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=spAT2xiaAISgCUrTAdeuwvI6yLG8HjePEaLNe1Dk8HU=;
-        b=1AePgsbLzjFYFKvhKLSSC/WNbtfJ/7TBX3jAquasL1FQHsWqnQycZk1JLv3DQqS3q1
-         bp+I+5/uN28iQnhySOyx0fPqam23w3vWErg0qGuDphTERRN9OlgszQg9TPjiJ5V5KZ4t
-         htRZc7XaUWGZrKJ5QIya1qTFJkvBzkcGQAIXZOIogKtqWHa4cTovc4P8mLZ5ZUBC774j
-         u5ueq9O2D4yYNwBOQQWt55QC93SjS2rn10iJ6mF2YTJSJbe7NjhwYPvnuV1DrTGP0lkB
-         /KR0jQOdzcxk0F07ZWEO1aPsky1i90pyul4obzd5VMigDOHLk1oEx0eYYvHvZ/f9xQId
-         SDdQ==
-X-Forwarded-Encrypted: i=1; AL+hErHP9y0mSqmv6sC6kR7/z4Fj8pv6CpnwnNiELoh1obzkgChyApvjtt6l1W9IsBDHQtuqSc6I9Tmt86GJat0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9bN0bJiQuczoHzbznRjwSk/y6tJMUEG341SEzrfaodo2kpw0nF
-	+lex9DPpxFVBLF8YMnykJh04KVy6G0LeBdgU+z90aLubEK6SdTcIfb0k
-X-Gm-Gg: AZFdTZeGS+1auYvKwTEjy2zNVUn2RknRZ+YdUGVZaC5ujHXMBQa3H5Psv4Dcw4mLGON
-	gBiBoUJQNyDIOFUXsFdg/4Amub3fUgBc4goKLwKyhhqsqvApDtO0haiwV6tFwdxHldjokhntRBV
-	Rzwkwqf5JXFNizyiiKjAeEczXpdtKVBE7CIikLKi8B9esdHOwaQuC5gbKbAUOtOxQjUqodfEAm2
-	SA2QIcyQ4+nv9/dowa611XWVmt8KNyRO5LBM0POvRSIACcwVeD6lBbhFptINaQ50MfV/7Q9kRYY
-	l6ZYhAEeoAMcdjag7M7xufQ/YiDcjp1/YslDuQHPAdBAPr3TBN/3D+JMtT6eSfs11nP+6bl8Xtt
-	rLB0/9tgRmNescbiq2/fC5ZOAAfdAKee6heqvHt0vIRy+71JAgTjQBrE00jH4vtCiar+T17FahO
-	gtEtGwcHEzKV6WtBJoqFyiWkMhrlq4xemqamzkZRhJtYwvIQRK4/fsnKfOcmHwKIRhnSENDrmvi
-	mxWjJ03MGh3bEEsJD8IB8cSVDWX7b6m45ITNVPSz3nASDtoYONG1asEaKMGZjL0fYyW35nYR3Xo
-	0zv5uYXchkBy45W1Apmlu+1fXMF6X+DRWfeom3kPWoLnyHM5poH3EV935/QiSXsVGnzAfD+sljv
-	MKK5/NOEP0dHhWQ==
-X-Received: by 2002:a05:7300:c001:20b0:386:d2a2:135b with SMTP id 5a478bee46e88-386d2a213e1mr22655676eec.39.1796230482815;
-        Wed, 02 Dec 2026 08:54:42 -0800 (PST)
-Received: from hyeonjun-ThinkPad-X13-Gen-1.. ([124.197.199.8])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385646633d0sm206392559eec.3.2026.12.02.08.54.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 08:54:41 -0800 (PST)
-From: Hyeonjun Hong <hyeonjunhong330@gmail.com>
-To: =?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
-Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
-	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Daniel Scally <dan.scally@ideasonboard.com>,
-	linux-media@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] media: rppx1: Validate and process a copy of the parameters buffer
-Date: Thu,  3 Dec 2026 01:54:19 +0900
-Message-Id: <20261202165419.750564-1-hyeonjunhong330@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261202161251.GF3157946@ragnatech.se>
-References: <20261202161251.GF3157946@ragnatech.se>
+	d=xs4all.nl; s=xs4all01;
+	h=content-type:mime-version:subject:message-id:to:from:date;
+	bh=vxpIVcuN8wvqRIbRuRf/opXbeabLcO8JxmwbeN+M4LQ=;
+	b=YWVKd5ldzu9FwNjUzTHCAHQnUPif8CdKpgnY6xF+AtILThOCnaw7l0LlRxaHUT9rcYyEOwXrxj2mq
+	 jg2WUfKR1ah96xJlauK4d3ZeCujXIg78fXSw0kOMbzpBuseHjre+ramglBt83CH69rmvXiICseaJmN
+	 n8N4MrjON5qXAiP2sdNmqzDE5Tx8DGioGjKObfewWMlqfBtiYlkrS+Ok4s6n1c0DsaehHDeP9qbvWK
+	 WfDBgmxqcXL6bU0ayo6981VJkcrUzYb/f3F8O2yNpQijSK73B3hYxjL1LlmKku07YsB1tklZjJ7v43
+	 XuvYFNTX4zZpP8HJ7pS5qJngm+GAt2g==
+X-KPN-MID: 33|nXroYpl46Tk9otwXzB6P6Ks/jhKlYzXlt2fsqfV+t2wzoZ95jIrcJtegqDD0FfS
+ OChuA1xw/aB3nZ3+WBBXZ03ocr5EtM326E6/FWSqeSdA=
+X-CMASSUN: 33|LNNBNPCZ4/e9LO8VWh7Dh0dDfFgjqkqf3ATXkqZ5zagb5GSk7sdre8H02ECmCaD
+ 0t/RHJOia0a0gtJRqxVzvrg==
+X-KPN-VerifiedSender: Yes
+Received: from cpxoxapps-mh07 (cpxoxapps-mh07.personalcloud.so.kpn.org [10.128.135.213])
+	by mtaoutbound.kpnmail.nl (Halon) with ESMTPSA
+	id 29427fcf-ee71-11f1-acfd-00505699eff2;
+	Wed, 02 Dec 2026 17:55:21 +0100 (CET)
+Date: Wed, 2 Dec 2026 17:55:21 +0100 (CET)
+From: Jori Koolstra <jkoolstra@xs4all.nl>
+To: Shakeel Butt <shakeel.butt@linux.dev>,
+	Christian Brauner <brauner@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Tejun Heo <tj@kernel.org>, Ian Kent <raven@themaw.net>,
+	"T . J . Mercier" <tjmercier@google.com>,
+	Meta kernel team <kernel-team@meta.com>,
+	linux-fsdevel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Message-ID: <322304529.3597187.1796230521610@kpc.webmail.kpnmail.nl>
+In-Reply-To: <20261118220154.2965621-2-shakeel.butt@linux.dev>
+References: <20261118220154.2965621-1-shakeel.butt@linux.dev>
+ <20261118220154.2965621-2-shakeel.butt@linux.dev>
+Subject: Re: [PATCH 1/6] kernfs: report times and link count from the node
+ in getattr
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,36 +87,100 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Priority: 3
+Importance: Normal
 
-Hi Niklas,
 
-Thanks for the quick review.
+> Op 18-11-2026 23:01 CET schreef Shakeel Butt <shakeel.butt@linux.dev>:
+> 
+>  
+> getattr and permission copy a node's attributes into its inode while
+> holding kernfs_iattr_rwsem for reading, so several of them can write
+> the same inode at once.  That is safe only because every update of
+> these attributes takes the lock for writing, so they all write the same
+> values.  Commit aa1d058d48f2 ("kernfs: dont take i_lock on inode attr
+> read") relies on this.  Setting up a node's first iattrs from setxattr
+> does not take the lock, but a refresh that misses them writes no times.
+> 
+> The next patches let a directory's times and link count change without
+> that lock.  A slow refresh could then write an old value after a newer
+> one, and stat() could return a stale or torn time or link count.
+> 
+> Make getattr report the times and link count from the node instead of
+> the inode.  Permission checks use neither.  Nothing changes yet, except
+> that a stat() racing a node's first setxattr can report the new times.
+> 
+> Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+> ---
+>  fs/kernfs/inode.c | 32 ++++++++++++++++++++++++++++++--
+>  1 file changed, 30 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/kernfs/inode.c b/fs/kernfs/inode.c
+> index 53b1a2796e0b..3616161a56cb 100644
+> --- a/fs/kernfs/inode.c
+> +++ b/fs/kernfs/inode.c
+> @@ -162,9 +162,22 @@ static inline void set_inode_attr(struct inode *inode,
+>  	inode_set_ctime_to_ts(inode, attrs->ia_ctime);
+>  }
+>  
+> +/*
+> + * Get the link count of a directory: its subdirectories plus two.
+> + * Return false for other nodes and for a directory being removed.
+> + */
+> +static bool kernfs_dir_nlink(struct kernfs_node *kn, unsigned int *nlink)
+> +{
+> +	if (kernfs_type(kn) != KERNFS_DIR || (kn->flags & KERNFS_REMOVING))
+> +		return false;
+> +	*nlink = kn->dir.subdirs + 2;
+> +	return true;
+> +}
+> +
+>  static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode)
+>  {
+>  	struct kernfs_iattrs *attrs;
+> +	unsigned int nlink;
+>  
+>  	inode->i_mode = kn->mode;
+>  	attrs = kernfs_iattrs_noalloc(kn);
+> @@ -175,8 +188,8 @@ static void kernfs_refresh_inode(struct kernfs_node *kn, struct inode *inode)
+>  		 */
+>  		set_inode_attr(inode, attrs);
+>  
+> -	if (kernfs_type(kn) == KERNFS_DIR && !(kn->flags & KERNFS_REMOVING))
+> -		set_nlink(inode, kn->dir.subdirs + 2);
+> +	if (kernfs_dir_nlink(kn, &nlink))
+> +		set_nlink(inode, nlink);
+>  }
+>  
+>  int kernfs_iop_getattr(const struct mnt_idmap *idmap,
+> @@ -186,10 +199,25 @@ int kernfs_iop_getattr(const struct mnt_idmap *idmap,
+>  	struct inode *inode = d_inode(path->dentry);
+>  	struct kernfs_node *kn = inode->i_private;
+>  	struct kernfs_root *root = kernfs_root(kn);
+> +	struct kernfs_iattrs *attrs;
+> +	unsigned int nlink;
+>  
+>  	down_read(&root->kernfs_iattr_rwsem);
+>  	kernfs_refresh_inode(kn, inode);
+>  	generic_fillattr(&nop_mnt_idmap, request_mask, inode, stat);
+> +
+> +	/*
+> +	 * Other refreshes may store older times or link counts in the
+> +	 * inode at the same time.  Report the values from the node.
+> +	 */
+> +	attrs = kernfs_iattrs_noalloc(kn);
+> +	if (attrs) {
+> +		stat->atime = attrs->ia_atime;
+> +		stat->mtime = attrs->ia_mtime;
+> +		stat->ctime = attrs->ia_ctime;
+> +	}
+> +	if (kernfs_dir_nlink(kn, &nlink))
+> +		stat->nlink = nlink;
+>  	up_read(&root->kernfs_iattr_rwsem);
+>  
+>  	return 0;
+> -- 
+> 2.53.1-Meta
 
-On 2026-12-02 17:12:51 +0100, Niklas Söderlund wrote:
-> Can't this be fixed in the v4l2-isp helpers instead of fixing every
-> user?
-
-Yes, I think it can, and it would be the better end state.
-
-Today the copy is the driver's job. The kernel-doc of
-v4l2_isp_params_validate_buffer() says drivers should copy the buffer
-to kernel-only memory after v4l2_isp_params_validate_buffer_size() and
-then validate the copy. rkisp1, mali-c55 and c3-isp do that, rppx1 is
-the only user that passes the vb2 plane directly, so this patch only
-fixes one user. But nothing in the helper enforces it.
-
-A helper that does the size check, the copy and the block validation
-in one call, with the driver passing the destination, would make it
-hard to get wrong.
-
-That is a larger change though: it touches all four drivers and
-overlaps with Dan's "Introduce v4l2-isp reset buffers" series, and I
-can only compile test the other three drivers. So I would suggest
-taking this patch as the minimal fix for now, and I can look into the
-helper rework once Dan's series has landed.
-
-Would that work for you?
-
-Thanks,
-Hyeonjun
+Reviewed-by: Jori Koolstra (CIQ) <jkoolstra@xs4all.nl>
