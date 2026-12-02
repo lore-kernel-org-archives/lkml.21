@@ -1,100 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796219062;
-	b=i8ie+tgon3pd/20mPVt4mnNgBharm9Lj2f3OyIrUBc0npHQwtX7Pe7ksUCVjucm8CurR
-	 HHiMfwfYR5dmma2nbisE2UomUQ1WEoI1mbokS79uvWKAAuLnKWeStHXo8sP6Ktbk/RMZP
-	 D7EkJ27a+eJpUi7FbY++fzV99zQS8hCGph5+P5ex5jAumjizStK6OIZFpWlGa92bHhrVl
-	 U0jn/gmiyYFrIBcbiwgElec2MPMTKTed9K7cUYZ9MnOXFVQ72ZuD1/kG2gmiFbYEO/AX1
-	 ase32GliIsjeSwHrW7SO4hbWRWVlbp0DpRbWc0ce7ggoibBeoa71wfi2yB88oRcFqOA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796219062;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jnSrDgCRV3lYubmrhYN3FV6KS98GfF/SCo3oBE7GHLI=;
-	b=VcUfyYPdLW5khJhQ9BqqvGVKd4tu4F6rVT4uZgqlOoKvMad5aCu48HfYBLFjZNFRDUZu
-	 wUIv9m9xCScItQyfq+IAZ1GSFtd+DqTRoEUHjoRSHlpuYFU9cT6P4kGr0S3QNV+dDeP3c
-	 jXk7WwbxJ7c747Um8WtwGXoEQ+NWJmm3HZ3w4E9cFXjua3KjGYXbeSGBDKmguwU4d8wMx
-	 9rufB203yQq+2DkAqK1dhmpg5A7R6I+eryWn+jBPl9xDDhDrvjVbA5wE7CbKmc7TGHe70
-	 cq+fI2RbVhQkS23GkMSz3yXmobzcGLW7q63T84jNlAFGG6ELABth7bODIwEaHK+LsMg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=docker.com;
-	spf=pass smtp.mailfrom=docker.com;
-	dkim=pass header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=seC+HROm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.173
-Received: from mail-qk1-f173.google.com (mail-qk1-f173.google.com [209.85.222.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796219073;
+	b=1EZN9M2vaaaNO3UiYj2r74n4BkEPDmue1Uz6hSVNiX/tZa3CnMSstWuSbaHpvQMz5DWw
+	 pNHBAT/zFbCk544qwy03wzSKERlf2HsJqx5mNgdD2yvS05FUya9ac3dhyoPjbC1tRGv//
+	 Z4yMm5f6iGD1E0UNfvs26a+NE9GuJDrCOpmLDOuws1xr5He5PyPPTQbLA/Vfp5mEgCXhK
+	 UhwUTXMaFe7EoQHi+VW9cDaC34vc9K1qUgccuA6LpFRcJQAKZH5iive6W5TUKmxl0Cxsz
+	 JFMR2tb78+CCqVvkiaPtd1U94aKHgaOAXNctFPgvGPlCi+NsCjoqJYnHqKfnVyBn20w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796219073;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
+	b=OWw1K5JFlKO9DvHXYxsVCtIpy22GsFniBGI861FbcjNjSuqe7pO4Hx+dHI49W48uFCdL
+	 HdnWTA7CMij/ptLV7Up2dNKj2MzIrS9kkM23EzGk4xWcIhVhyZRBsaDaa+HXZYXc/vaCs
+	 xQD3GR/kvSa4LPxFV/a2bu3R8CKOtiJh/DOSlIegylsw3l1VK/uoAhb21Spn06pbMQYf+
+	 y/sBeGJLGVcAMsvL4qAoeL1eKMDDqu7P4q4vO30+KR+BY7VlRClxUTmOg8MW0+5Degg5r
+	 Fmk3nVYVTupzNRMSi1vTPnU9mG1UI/fLYUFnkXBoXb6e8Qq7kZD3Npiqz7JDtCJazUw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A97F1606A32A
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 13:44:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A97F1606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=docker.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=docker.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65822606A31A;
+	Wed,  2 Dec 2026 13:44:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=docker.com header.i=@docker.com header.a=rsa-sha256 header.s=google header.b=seC+HROm
-Received: by mail-qk1-f173.google.com with SMTP id af79cd13be357-9496577d4c4so1463569285a.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 05:44:21 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796219060; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bBijYhs/Z4u4lbruixbvALps3ePwVKawQaie9JUtwX1rfQDukEyycxHvr2Xyz0891Q
-         9f4e2E9mAYQFf5ZA6lWRLfvYGyPL4CQI/FI7b1ZruVUI4oLE7pYF6VyvN45qBMPxDfa+
-         1U8Ag3RUgzQoxPqDmSGtNgD5M2hAB/FG9hWW8GocSKBNdYJAf7qEmsfX0D8xTwK2N9YM
-         VOiV+GARGVDi344KV2YL9wRgreJLc871JSCkc8SDNxy3EJXeSSsVIbPNLg1zELdXqUtW
-         USBvBv6nQCLnY9k13Y7Jn67+B0UVe2COfsZYEqoK0VDvxga5BnprLSFQoeqoZnJzMehN
-         uJhA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jnSrDgCRV3lYubmrhYN3FV6KS98GfF/SCo3oBE7GHLI=;
-        fh=7EJ3ga++yXb0aw5fsDCxO6eidNtZxq63sSPzrc3KOvk=;
-        b=qo4JqSgUJu2Ku03O4TeWxE/OM9UcRC9+szVr3+M6XGpdPZd+W5E1po9BX4msvByOWC
-         3koTsCHH2jfBOdv/CeTQiVld1is06is7YvSUTh/8VCOJE9NJXmsngGVjPLPR/9Tw/K/F
-         o7U8yttB+9zu2WaV5Pfx1qHf0aKNZ3lFbN42II794A1++NZXQ5hcO/lcxmB6HKxuAf7v
-         XTTHjuX6hL9uM0zvys3Dozh1cOxOXGzB1L2Iy4bN636/hv/k7qbJmgK2BDuhGRbSw/AK
-         Bhzmh4bwIqTf6j4MTxMT9EipMnr5e2VNnnzVyNuNverm3MO30doTHoxMj10GP62n3+2o
-         XSxw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=docker.com; s=google; t=1796219060; x=1796823860; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jnSrDgCRV3lYubmrhYN3FV6KS98GfF/SCo3oBE7GHLI=;
-        b=seC+HROm0IX7hzVZlPRwzR3Q3b2K2TCU4/BYKt2uvEUxo6qSziV2PFn8WHUsAWyO66
-         mRM1CNy382mAtKivDGMaIKsYUeg/8h2tmD2E1TYccIEwyEnqwXrbo7ILce/JUyh7ZqSQ
-         30lURA6xJyhHtpRk5Ze8YausoQyP70uIxA4ng1mRxNHe8HVdFmFLqN1TC8SGKaopH1Av
-         h5B/HZSIxA4s8yTIK9rQam3UfBUTjezEOJEunE+b5rUs5uxNovo6INp6J6J1S4Pwj5XY
-         ZJrU4Ph5JHRaiB5usxQCsNIgN2HW9Ulw72cuItSc7Uz4dlWNd5My9hMQKx2GkbTGEnUJ
-         0EKw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796219060; x=1796823860;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jnSrDgCRV3lYubmrhYN3FV6KS98GfF/SCo3oBE7GHLI=;
-        b=K+R3vukfzIv4vk3jveRvXoZO5M8G8i9xXdM/6AObxATMjTZMgsztTpAk4RmzL0K3Sf
-         oxlqbCdWgMXUvRYLBFPMZMHUHCq6p1pEVMy0CpN0UY11Z9fbPaxl5SB3b9qrrWxVxeDy
-         /LOBxCvWrE4M2LaHqfUp2Waw76YMogzmf5tts7ldEIDpl8w5Md2EHBiF/Z37HiCZGxWk
-         b6htHHtNMxj/KYHyggVeebX+vLS4+J1nmJSTTaLIGKV35X3+fdF9r4WnW9iwgk+1jqix
-         bqxgQgCBUyqkBMhUjW2idz4oTShFIWPlWpnDAicOUxj9BQjvboTDCXndRwaDAY/BtlMY
-         duIQ==
-X-Forwarded-Encrypted: i=1; AL+hErEnZELb1DIXVBEDdrJh/YV3VMZcwmS1T+WCupD+B+jA9ZpGz0Vc7ww9S0oy5P/hBCjhs+NDou6hpalyeEI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/hBVy7DXyU6qzHrsgM3bzjixBR6/gAt8pbR/fKFl8xfrmWDIXu
-	owYLmLcz01J47IXHba3AHvJc2VjIIvoUO93onnZLxp8YPPFPHDoKd5kv1ra01W9n45rLGp8+lmk
-	eyfobUSBrnfE9dGp1ZfssdF1kkd8uP1CMb+9FRf0d6g==
-X-Gm-Gg: AZFdTZeiui1yEIisnuwgAPH5atOBXsAfavC0WrJOGbMXw3N18EMS9fNom7v6O3jNRBs
-	0blv+bZNXdqrTEoGTwld53t/QU1LH1tvLMsM2zLqtJtffCFoRlLa7TbcHwLR4+umI0HHAMBr0zF
-	0eJ6vt3FFvwgtQ/t66degdsiPnjOZv4HSYBboTseBudKhJLoqnxAxErt0xK2FZfH8FSz9rwyQKF
-	dGA1/LkL/SX5qOGoIBAQpk+L/dO8ICV6LxHBeoPo0pikJB0lkn+AGWPyJY5RewzkdblQWxNg5EV
-	Bhd6wQw5pdkX44rAzbeBECWJ1JHXoIvNXn0KJZRy76QTli+7Eer2kFWWRZ9TYeUYDgF+XRvsX7p
-	uiewQLiafZqe9c8EDdW/+a2IovqptlMvLWe2AyRMzrcm7idW4ow973/+m75Yrec0dix913A==
-X-Received: by 2002:a05:620a:1a09:b0:93f:22af:ccdc with SMTP id
- af79cd13be357-949b340223bmr7157805485a.4.1796219060398; Wed, 02 Dec 2026
- 05:44:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AglCz28l
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1D21D1F00897;
+	Wed,  2 Dec 2026 13:44:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796219072;
+	bh=AVoncKdjcELagHVTEBQFBWATImhfvjD7ekfLkzz6GpE=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=AglCz28lQGYFTszeucy2Mk+ZLo+OA7GkFCMr4PsSG369JPk6gei93BdSPqhpU8+o9
+	 7+BwhsJiwtk/EP0yrcTUrSvlYRltrfnXOHr5c1zBAbT0emaGJA1SCxnyGkSNwQwe12
+	 2gWk8vfR/9VexQUCP3gwgEOvbHdP9FLxA28QDYN0hCdRcLKM84qaJuAeSW+Pvufqgo
+	 GLabQcMNbmRODadEqV2BXumsDbAvlUQyprC9hFDRed5czXxAYv7OWQw9nJiJ1ubfty
+	 ez/JOOKkrBNqmdSclqyfyeKmqqjladWN2TaWZwVJlj+v3sYs+ojXKrAxWf4tolbFHx
+	 FAHOE/2BzomJw==
+From: Lee Jones <lee@kernel.org>
+To: Lee Jones <lee@kernel.org>, 
+ =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+Cc: Pawel Zalewski <pzalewski@thegoodpenguin.co.uk>, 
+ Florian Fainelli <florian.fainelli@broadcom.com>, 
+ Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>, 
+ mfd@lists.linux.dev, linux-rpi-kernel@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-mediatek@lists.infradead.org, Benson Leung <bleung@chromium.org>, 
+ Guenter Roeck <groeck@chromium.org>, chrome-platform@lists.linux.dev, 
+ Xu Yilun <yilun.xu@intel.com>, Tom Rix <trix@redhat.com>, 
+ Michael Hennerich <michael.hennerich@analog.com>, 
+ Chen-Yu Tsai <wens@kernel.org>, Marek Vasut <marek.vasut+renesas@gmail.com>, 
+ James Ogletree <jogletre@opensource.cirrus.com>, 
+ Fred Treven <fred.treven@cirrus.com>, Ben Bright <ben.bright@cirrus.com>, 
+ Support Opensource <support.opensource@diasemi.com>, 
+ Andy Shevchenko <andy@kernel.org>, 
+ Charles Keepax <ckeepax@opensource.cirrus.com>, 
+ Richard Fitzgerald <rf@opensource.cirrus.com>, 
+ Chanwoo Choi <cw00.choi@samsung.com>, Krzysztof Kozlowski <krzk@kernel.org>, 
+ =?utf-8?q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, 
+ Andreas Kemnade <andreas@kemnade.info>, Kevin Hilman <khilman@baylibre.com>, 
+ Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>, 
+ Samuel Kayode <samkay014@gmail.com>, 
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>, 
+ Alexandre Torgue <alexandre.torgue@foss.st.com>, 
+ patches@opensource.cirrus.com, linux-renesas-soc@vger.kernel.org, 
+ linux-sound@vger.kernel.org, linux-omap@vger.kernel.org, 
+ imx@lists.linux.dev, linux-stm32@st-md-mailman.stormreply.com, 
+ Linus Walleij <linusw@kernel.org>, 
+ Thomas Richard <thomas.richard@bootlin.com>, linux@ew.tq-group.com, 
+ Nicolas Ferre <nicolas.ferre@microchip.com>, 
+ Alexandre Belloni <alexandre.belloni@bootlin.com>, 
+ Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
+ David Rhodes <david.rhodes@cirrus.com>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, Tim Harvey <tharvey@gateworks.com>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, Sven Peter <sven@kernel.org>, 
+ Janne Grunau <j@jannau.net>, Neal Gompa <neal@gompa.dev>, 
+ Mathieu Dubois-Briand <mathieu.dubois-briand@bootlin.com>, 
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, 
+ Saravanan Sekar <sravanhome@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, 
+ =?utf-8?q?Jonathan_Neusch=C3=A4fer?= <j.neuschaefer@gmx.net>, 
+ Matti Vaittinen <mazziesaccount@gmail.com>, 
+ Orson Zhai <orsonzhai@gmail.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Chunyan Zhang <zhang.lyra@gmail.com>, 
+ Fabrice Gasnier <fabrice.gasnier@foss.st.com>, 
+ Jernej Skrabec <jernej.skrabec@gmail.com>, 
+ Samuel Holland <samuel@sholland.org>, Liviu Dudau <liviu.dudau@arm.com>, 
+ Sudeep Holla <sudeep.holla@kernel.org>, 
+ Lorenzo Pieralisi <lpieralisi@kernel.org>, 
+ Geert Uytterhoeven <geert+renesas@glider.be>, 
+ Magnus Damm <magnus.damm@gmail.com>, Heiko Stuebner <heiko@sntech.de>, 
+ linux-samsung-soc@vger.kernel.org, linux-amlogic@lists.infradead.org, 
+ asahi@lists.linux.dev, linux-arm-msm@vger.kernel.org, 
+ linux-sunxi@lists.linux.dev, linux-rockchip@lists.infradead.org, 
+ Peter Tyser <ptyser@xes-inc.com>
+In-Reply-To: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
+References: <cover.1795431460.git.u.kleine-koenig@baylibre.com>
+Subject: Re: [PATCH v5 00/17] mfd: Use named initializers for arrays of
+ *_device_data
+Message-Id: <179621905524.59988.15018570618278620920.b4-ty@b4>
+Date: Wed, 02 Dec 2026 13:44:15 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,126 +119,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202032044.1705331-1-ericcurtin17@gmail.com> <aw_jWZ_swp33wzh7@gremlin>
-In-Reply-To: <aw_jWZ_swp33wzh7@gremlin>
-From: Eric Curtin <eric.curtin@docker.com>
-Date: Wed, 2 Dec 2026 13:44:09 +0000
-X-Gm-Features: Aa3M54oSStCtf0fr_ZCIJRFm-L9c-4-7fpSwYr_5KTl-ubkqjftmQXy5q7qEtfU
-Message-ID: <CAPGL-ufCmU_qk=NQqU9irGg1oLvLbexCKcQt5ME1cXihxKCEhQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v2 0/5] RDMA: Prepare for boot-time page size
- selection on arm64
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: Eric Curtin <ericcurtin17@gmail.com>, linux-kernel@vger.kernel.org, 
-	Ryan Roberts <ryan.roberts@arm.com>, linux-arm-kernel@lists.infradead.org, 
-	=?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Alexander Lobakin <aleksander.lobakin@intel.com>, Muchun Song <muchun.song@linux.dev>, 
-	Mike Rapoport <rppt@kernel.org>, David Hildenbrand <david@kernel.org>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Sabrina Dubroca <sd@queasysnail.net>, 
-	Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, Tony Luck <tony.luck@intel.com>, 
-	"Guilherme G. Piccoli" <gpiccoli@igalia.com>, Richard Cochran <richardcochran@gmail.com>, 
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
-	Alexandre Ghiti <alex@ghiti.fr>, Yixun Lan <dlan@kernel.org>, 
-	Troy Mitchell <troy.mitchell@linux.spacemit.com>, Miguel Ojeda <ojeda@kernel.org>, 
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
-	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
-	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
-	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
-	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
-	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
-	Russell King <linux@armlinux.org.uk>, Samuel Holland <samuel.holland@sifive.com>, 
-	Chen Wang <chen.wang@linux.dev>, Inochi Amaoto <inochiama@gmail.com>, 
-	Gary Yang <gary.yang@cixtech.com>, Fugang Duan <fugang.duan@cixtech.com>, 
-	CIX Linux Kernel Upstream Group <cix-kernel-upstream@cixtech.com>, Kiryl Shutsemau <kas@kernel.org>, 
-	Rick Edgecombe <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
-	Jesper Dangaard Brouer <hawk@kernel.org>, John Fastabend <john.fastabend@gmail.com>, 
-	Stanislav Fomichev <sdf@fomichev.me>, Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>, 
-	Matthias Brugger <matthias.bgg@gmail.com>, 
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
-	Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
-	Geert Uytterhoeven <geert+renesas@glider.be>, Magnus Damm <magnus.damm@gmail.com>, 
-	Heiko Stuebner <heiko@sntech.de>, Guo Ren <guoren@kernel.org>, 
-	Nathan Chancellor <nathan@kernel.org>, Nick Desaulniers <ndesaulniers@google.com>, 
-	Bill Wendling <morbo@google.com>, Justin Stitt <justinstitt@google.com>, 
-	Sumit Semwal <sumit.semwal@linaro.org>, =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
-	Philipp Stanner <phasta@kernel.org>, linux-security-module@vger.kernel.org, 
-	netdev@vger.kernel.org, intel-wired-lan@lists.osuosl.org, linux-mm@kvack.org, 
-	linux-riscv@lists.infradead.org, spacemit@lists.linux.dev, 
-	rust-for-linux@vger.kernel.org, sophgo@lists.linux.dev, x86@kernel.org, 
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-mediatek@lists.infradead.org, linux-renesas-soc@vger.kernel.org, 
-	linux-rockchip@lists.infradead.org, linux-csky@vger.kernel.org, 
-	llvm@lists.linux.dev, linux-media@vger.kernel.org, 
-	dri-devel@lists.freedesktop.org, linaro-mm-sig@lists.linaro.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Mailer: b4 0.17-dev-80538
 
-On Wed, Dec 2, 2026 at 9:36=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel.or=
-g> wrote:
->
-> Obviously NAK to this, and everything you're doing. Stop.
->
-> On Wed, Dec 02, 2026 at 03:17:36AM +0000, Eric Curtin wrote:
-> > From: Eric Curtin <eric.curtin@docker.com>
-> > The patches here convert RDMA drivers. They apply on top of the core se=
-ries
-> > [1], whose patch 1 adds PAGE_SIZE_MIN/MAX, and are otherwise independen=
-t
->
-> The 'core series' is you taking somebody's previously submitted work, fee=
-ding it
-> into an LLM and putting your name on it.
+On Mon, 23 Nov 2026 12:17:58 +0100, Uwe Kleine-König wrote:
+> there were two conflicting patch series with a similar goal:
+> 
+>  - v4 of my series:
+>    https://lore.kernel.org/cover.1794347059.git.u.kleine-koenig@baylibre.com
+> 
+>  - Pawel's "mfd: use designated initializers for acpi_device_id"
+>    https://lore.kernel.org/all/20261104-acpi-mfd-v2-0-64b9dee3baaf@thegoodpenguin.co.uk/
+> 
+> [...]
 
-Could we avoid telling fibs please? The previous work is attributed
-for, one of the
-places is literally one line under where you left this comment? The
-previous work, is
-also 2 years old. At some point it should be ok for someone to pick up
-and continue
-working on a feature. We can safely assume I think, the intent for the
-original work
-was to iterate on it and get it into a mergeable state.
+Applied, thanks!
 
-I'm hoping to first iterate on the original patchset from yesterday,
-pausing this one.
+[01/17] mfd: bcm2835-pm: Remove member of struct bcm2835_pm that is only used locally
+        https://git.kernel.org/lee/mfd/c/7654ec2d88fe
+[02/17] mfd: bcm2835-pm: Drop unused header
+        https://git.kernel.org/lee/mfd/c/4fde71ec5b9d
+[03/17] mfd: kempld: Simplify device abstraction
+        https://git.kernel.org/lee/mfd/c/f7a3792734d9
+[04/17] mfd: lp87565: Explicitly set driver data for the generic dt compatible
+        https://git.kernel.org/lee/mfd/c/4b57d265d7fc
+[05/17] mfd: mt6360: Drop irrelevant __maybe_unused
+        https://git.kernel.org/lee/mfd/c/58fd8eab11c3
+[06/17] mfd: rt4831: Drop irrelevant __maybe_unused
+        https://git.kernel.org/lee/mfd/c/df234b15e6f0
+[07/17] mfd: Drop unused assignment of i2c_device_id driver data
+        https://git.kernel.org/lee/mfd/c/cfe04a2e3580
+[08/17] mfd: Drop unused assignment of platform_device_id driver data
+        https://git.kernel.org/lee/mfd/c/5dfd85940708
+[09/17] mfd: intel-m10-bmc-pmci: Use named initializers for dfl_device_id array
+        https://git.kernel.org/lee/mfd/c/62323dda44be
+[10/17] mfd: Use named initializers for arrays of i2c_device_id
+        https://git.kernel.org/lee/mfd/c/24341678f6b1
+[11/17] mfd: twl6030: Use named initializers for of_device_id
+        https://git.kernel.org/lee/mfd/c/a4888eb36e82
+[12/17] mfd: Use PCI_DEVICE* macros to initialize pci_device_id arrays
+        https://git.kernel.org/lee/mfd/c/966e11d4a361
+[13/17] mfd: Use named initializers for platform_device_id array
+        https://git.kernel.org/lee/mfd/c/70bd8a4e7abe
+[14/17] mfd: Unify style of dmi_system_id arrays
+        https://git.kernel.org/lee/mfd/c/61973ca1c10a
+[15/17] mfd: Unify style of i2c_device_id arrays
+        https://git.kernel.org/lee/mfd/c/9cb6282f94d8
+[16/17] mfd: Unify style of of_device_id arrays
+        https://git.kernel.org/lee/mfd/c/148373786240
+[17/17] mfd: Unify style of pci_device_id arrays
+        https://git.kernel.org/lee/mfd/c/ccb0560566e7
 
->
-> > of each other. Patches authored by Ryan Roberts come from his v1 [2],
-> > updated for v7.4-rc5. The full tree is at:
-> >   https://github.com/ericcurtin/linux/tree/boot-time-page-size-v2
-> >
-> > Testing: allmodconfig with the option enabled builds cleanly on arm64
-> > with all of these applied, and the defconfig kernel boots to userspace
-> > with 4K, 16K and 64K pages under QEMU/KVM (details in [1]). The code in
-> > this series is not otherwise exercised on hardware.
-> >
-> > Tool use: these conversions were prepared with an LLM coding assistant
-> > (opencode with Claude Sonnet), driven by build errors and followed by a=
-n
->
-> Sonnet... *shakes head*.
->
-> > automated review pass. I have not hand-audited every patch, so please
-> > review with that in mind and tell me where you would prefer a different
-> > approach for your subsystem.
->
-> "Please donate your actual human time to stuff I got an LLM to do and do =
-not
-> understand."
->
-> >
-> >  .clang-format                                 |    807 +
->
-> <... 12 MiB of text ...>
->
-> Sigh.
->
-> Please stop with this, you clearly haven't a clue what you're doing and w=
-e're
-> not interested in your faulty AI slop, thanks.
->
-> --
-> Cheers, Lorenzo
+--
+Lee Jones [李琼斯]
+
