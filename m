@@ -1,99 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=96.67.55.147
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796182643;
-	b=2+OvRZCVumGTnbxSwKzbfk3sjTkGWADWvhW2JwvKOoeOeEmtqmfzGbuZCgyS2/u7pHIs
-	 5SO2SPLDqvPo8jkb4r75+jnv6kKNv/BAfHsnhZ/bqIquKBjK5Nm3nmT1TViXpvApOXtNH
-	 BAd2VEnOrblpkQM5R+HTiSOA+DaC9K/vOY9wicrjSplEewdM/qDQBaA7CsboUnxDKdU+3
-	 cihFiE7oVk78cGIBYFPIxikYaiWFSRoZG/lJ6SD4bJysodE5ccElkT+lOhHSf/QMFio4O
-	 scb+IL+5PB0yEue9J1b4LCAfMvyfZAUvJ2nX2ClL4iApgCMWWHwy95EHhvA2XW1ZT/Q==
+	t=1796182759;
+	b=02Aftez0tHLTAhjGyZeVfLjJHlmzBdsMn2fOpsSaeA3FBCQsGPx8B1QQ1RjUqKKF1emH
+	 U7cbHlWyn0v+TA9bbxYUZIoKWMQS3tT6SzQZv1nreKtfPr4vCQj+bgxBLcm/XAc9e46l7
+	 qcHX1mJktp5iSMG1Y3XyPF1/xSHaZJ1LULOqM5BZWTPmmn119HPNUGwIN0ycQSRYf+/WZ
+	 rLfA+8T+kwPoqR6qMGQkYw8nfZpaZgJNtNX/AfGj0Zgc4RSGngsjqHq7i84AqMFManbFX
+	 Tl3+xV1bxDu+NweIHBUAY8shF0HOk55ATlTVr0V/ZiYYmfQp6UwZ70OQ1HV+907SJUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796182643;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 Date:In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=Ddwo/gm9XrdDhMlDPvwiUiryLqGfV1b2T9SzZAfcBm8=;
-	b=VVXmR3ZRZ1fPXgSwosXDEHKMUcNugm2wsYlPJQpWbXFNHP5tcbK0Zv3VW21h/4/7+Ts8
-	 RcWntD3hhonmlQ5anOtHu6no02i3LTE6effic/ICd7zZTHRtgV27BdQxK+ojrDcfvQL0X
-	 nPc85U3lFWKVxFBizzuNJcPai00RdnD01fN5Bjx2BJhoUaUNXysz0B1+pjX5Q2C4NQbaD
-	 SF3Ji42Me1h1LCp9sIH01TI/9rE6FpTzeGf+Sne36Z6p2IrjG/1AmqQ/hQBqB2YMYjuoZ
-	 i6oe6Ptg5oeC6HooEtpBWrYOnvDamReNyC+1iqb38cBLAO1xjR4d3IY+zrCAmQari2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796182759;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:From:To:Cc:Subject:References:In-Reply-To;
+	bh=FEuaRhX/LsJRwUF0D3ku0BozVx+K9pbYwjBT/FORh84=;
+	b=FqMPiR/xJi0DhdrUh4czjaG0kDKe7KYy+Ee7b/UdsmarsFGHfKhWc6/PWNSKdVjXL1+J
+	 icJXYU6uEYHkob/ou0EW2OrbdZYHPJzbQC+vAw7Lsv9snmLCV3FMxE3Ff96mEdTaUzHf+
+	 /RJfzb6gO2Nbq1uCg0p+G1s1niUpACjipySrWbtw9hkAaqKtNqMuMlseMV8HzceiXZN/n
+	 Vo1jz9t/VEL5CngzPoXGM8mKjmx1TFPvcwb5w4DJR+KaCAK2CeQ9bo0PUgYgDB6U1tS71
+	 YziRDgh2uAVbkrgRp+jhwQfmtQkfwblCzVBZa1hIQwZ3T6DKHt3kJCKMd0NHYBZYaUw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=surriel.com;
-	spf=pass smtp.mailfrom=surriel.com;
-	dkim=pass header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jbs+lU46;
-	arc=none smtp.remote-ip=96.67.55.147
-Received: from shelob.surriel.com (shelob.surriel.com [96.67.55.147])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=paul-moore.com;
+	spf=pass smtp.mailfrom=paul-moore.com;
+	dkim=pass header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QkAO+LQX;
+	arc=none smtp.remote-ip=209.85.219.49
+Received: from mail-qv1-f49.google.com (mail-qv1-f49.google.com [209.85.219.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CCB9606A32E
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:37:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CCB9606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=surriel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=surriel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1376F606A31A
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:39:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1376F606A31A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=paul-moore.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=paul-moore.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=surriel.com header.i=@surriel.com header.a=rsa-sha256 header.s=mail header.b=jbs+lU46
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=surriel.com
-	; s=mail; h=MIME-Version:Content-Transfer-Encoding:Content-Type:References:
-	In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender:Reply-To:Content-ID:
-	Content-Description:Resent-Date:Resent-From:Resent-Sender:Resent-To:Resent-Cc
-	:Resent-Message-ID; bh=Ddwo/gm9XrdDhMlDPvwiUiryLqGfV1b2T9SzZAfcBm8=; b=jbs+lU
-	46jfSrWDdVL3PrHWBwR1eQwfKZCg9Xeu/iikdqnf9jCZoRWrd6tH91u1Ae0yRBN3oWY4J6gYSE9Xf
-	do7cCq+NS766JCzVbgBIpA8t1aXyTrVPUrRJGR/hsAKAbcckGStybnavAFLdIPP9oYH3GLdRhlEnT
-	RyNMqSjSfEBkNPECKtn1W4MKLCPf4ta5uV4nik3QEbfEop4TZWU3MmMLoXIWoYNXQdHYWeMZPC00I
-	/6zr1+GBihwsyjNV2tTL9L7B3SuKroMbbwrjM/fn58d7f2/crVWgV1pD10PIjVRkx+OqEwd/eb46x
-	WvApToloMdJZHiaqXc35e32hfyfw==;
-Received: from [2601:18c:8100:a0e0:5a47:caff:fe78:8708]
-	by shelob.surriel.com with esmtpsa  (TLS1.3) tls TLS_AES_256_GCM_SHA384
-	(Exim 4.99.5)
-	(envelope-from <riel@surriel.com>)
-	id 1xYb7v-00000001kOQ-36rL;
-	Wed, 02 Dec 2026 03:35:27 +0000
-Message-ID: <8292b17b1ba085c97a62be401552da0d10ca2070.camel@surriel.com>
-Subject: Re: [RFC PATCH 1/2] x86/mm/tlb: Skip batch->cpumask updates when
- X86_FEATURE_INVLPGB is enabled
-From: Rik van Riel <riel@surriel.com>
-To: Bing Jiao <bingjiao@google.com>, x86@kernel.org, linux-mm@kvack.org,
- Dave Hansen <dave.hansen@linux.intel.com>
-Cc: Andy Lutomirski <luto@kernel.org>, Peter Zijlstra
- <peterz@infradead.org>,  Thomas Gleixner	 <tglx@kernel.org>, Ingo Molnar
- <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,  "H. Peter Anvin"	
- <hpa@zytor.com>, Andrew Morton <akpm@linux-foundation.org>, Huang Ying	
- <ying.huang@linux.alibaba.com>, Sebastian Andrzej Siewior	
- <bigeasy@linutronix.de>, Juergen Gross <jgross@suse.com>, Hou Wenlong	
- <houwenlong.hwl@antgroup.com>, Chuyi Zhou <zhouchuyi@bytedance.com>, Xie
- Yuanbin <qq570070308@gmail.com>, linux-kernel@vger.kernel.org
-Date: Tue, 01 Dec 2026 22:35:27 -0500
-In-Reply-To: <20261103012626.2699661-2-bingjiao@google.com>
-References: <20261103012626.2699661-1-bingjiao@google.com>
-	 <20261103012626.2699661-2-bingjiao@google.com>
-Autocrypt: addr=riel@surriel.com; prefer-encrypt=mutual;
- keydata=mQENBFIt3aUBCADCK0LicyCYyMa0E1lodCDUBf6G+6C5UXKG1jEYwQu49cc/gUBTTk33A
- eo2hjn4JinVaPF3zfZprnKMEGGv4dHvEOCPWiNhlz5RtqH3SKJllq2dpeMS9RqbMvDA36rlJIIo47
- Z/nl6IA8MDhSqyqdnTY8z7LnQHqq16jAqwo7Ll9qALXz4yG1ZdSCmo80VPetBZZPw7WMjo+1hByv/
- lvdFnLfiQ52tayuuC1r9x2qZ/SYWd2M4p/f5CLmvG9UcnkbYFsKWz8bwOBWKg1PQcaYHLx06sHGdY
- dIDaeVvkIfMFwAprSo5EFU+aes2VB2ZjugOTbkkW2aPSWTRsBhPHhV6dABEBAAG0HlJpayB2YW4gU
- mllbCA8cmllbEByZWRoYXQuY29tPokBHwQwAQIACQUCW5LcVgIdIAAKCRDOed6ShMTeg05SB/986o
- gEgdq4byrtaBQKFg5LWfd8e+h+QzLOg/T8mSS3dJzFXe5JBOfvYg7Bj47xXi9I5sM+I9Lu9+1XVb/
- r2rGJrU1DwA09TnmyFtK76bgMF0sBEh1ECILYNQTEIemzNFwOWLZZlEhZFRJsZyX+mtEp/WQIygHV
- WjwuP69VJw+fPQvLOGn4j8W9QXuvhha7u1QJ7mYx4dLGHrZlHdwDsqpvWsW+3rsIqs1BBe5/Itz9o
- 6y9gLNtQzwmSDioV8KhF85VmYInslhv5tUtMEppfdTLyX4SUKh8ftNIVmH9mXyRCZclSoa6IMd635
- Jq1Pj2/Lp64tOzSvN5Y9zaiCc5FucXtB9SaWsgdmFuIFJpZWwgPHJpZWxAc3VycmllbC5jb20+iQE
- +BBMBAgAoBQJSLd2lAhsjBQkSzAMABgsJCAcDAgYVCAIJCgsEFgIDAQIeAQIXgAAKCRDOed6ShMTe
- g4PpB/0ZivKYFt0LaB22ssWUrBoeNWCP1NY/lkq2QbPhR3agLB7ZXI97PF2z/5QD9Fuy/FD/jddPx
- KRTvFCtHcEzTOcFjBmf52uqgt3U40H9GM++0IM0yHusd9EzlaWsbp09vsAV2DwdqS69x9RPbvE/Ne
- fO5subhocH76okcF/aQiQ+oj2j6LJZGBJBVigOHg+4zyzdDgKM+jp0bvDI51KQ4XfxV593OhvkS3z
- 3FPx0CE7l62WhWrieHyBblqvkTYgJ6dq4bsYpqxxGJOkQ47WpEUx6onH+rImWmPJbSYGhwBzTo0Mm
- G1Nb1qGPG+mTrSmJjDRxrwf1zjmYqQreWVSFEt26tBpSaWsgdmFuIFJpZWwgPHJpZWxAZmIuY29tP
- okBPgQTAQIAKAUCW5LbiAIbIwUJEswDAAYLCQgHAwIGFQgCCQoLBBYCAwECHgECF4AACgkQznneko
- TE3oOUEQgAsrGxjTC1bGtZyuvyQPcXclap11Ogib6rQywGYu6/Mnkbd6hbyY3wpdyQii/cas2S44N
- cQj8HkGv91JLVE24/Wt0gITPCH3rLVJJDGQxprHTVDs1t1RAbsbp0XTksZPCNWDGYIBo2aHDwErhI
- omYQ0Xluo1WBtH/UmHgirHvclsou1Ks9jyTxiPyUKRfae7GNOFiX99+ZlB27P3t8CjtSO831Ij0Ip
- QrfooZ21YVlUKw0Wy6Ll8EyefyrEYSh8KTm8dQj4O7xxvdg865TLeLpho5PwDRF+/mR3qi8CdGbkE
- c4pYZQO8UDXUN4S+pe0aTeTqlYw8rRHWF9TnvtpcNzZw==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (2048-bit key) header.d=paul-moore.com header.i=@paul-moore.com header.a=rsa-sha256 header.s=google header.b=QkAO+LQX
+Received: by mail-qv1-f49.google.com with SMTP id 6a1803df08f44-9213eb1f3a7so107898966d6.0
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:39:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=paul-moore.com; s=google; t=1796182757; x=1796787557; darn=vger.kernel.org;
+        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FEuaRhX/LsJRwUF0D3ku0BozVx+K9pbYwjBT/FORh84=;
+        b=QkAO+LQX3LspaAGvs85GWDtx6Nw8q14r7EFhF89eRuGQ2UDb46hx19TwoysdOhgvA+
+         E7OIaUiGXDbpo3BBrWM6YflmZIsQChuFhv9m0DeZZUyW+FatNPV5VsUFZ/7jjSUE8yjA
+         xWI9TVP4wqkG24OEZG2YTtTLJsxDw2qbziogSzpcFanMwFRzzO0ytZRjDAutPzuoXLvY
+         xzOF2ecfAMgAmaW0ykMEaF664YTDOKtpZo+Fn5Wuz8do70+tZ6qqiU+dMUwZDsHU85XU
+         ShsCGIYeKRdxY6bCv5UvMphqq9C8lxiObAC4qgYzDS++y4kSd6Gmt56oSvgJltt12QPs
+         vZQw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796182757; x=1796787557;
+        h=in-reply-to:references:subject:cc:to:from:content-transfer-encoding
+         :content-type:mime-version:message-id:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=FEuaRhX/LsJRwUF0D3ku0BozVx+K9pbYwjBT/FORh84=;
+        b=cVKu1gug955JW678gD976UUNs5UXI4hbCzqu6bv9nj8f9diUEflTb9BLFXgSfyyzt1
+         c6hLv8raPu5uxbTGKzRg2HOJI0pEtcBFGrnJyiB9yM/SVWkiaxlprdYyXJ9oNyOLpHMD
+         DdsLHUc2TywfLy1Ugj7NB9RNI+QKGwOaEPJISZyOGoBlhXiezeGeH0uP5euHIZUIbkAr
+         Iv9gy1coGiwy5YO2oVgQTwggCWyGAzZAgHKUVP6UPmtTLNd/h96cv2K73yx/SMXGLwRF
+         mNF9FbkoEjh+uJxCunLlpF47IEOSDwzbTxE+cfllXr14ZWa2XSk31k4HQJcGez2rG5ko
+         0XKg==
+X-Forwarded-Encrypted: i=1; AL+hErGa8/BAfQOR+oemxwzY7tWmO4Raqjg7RyIBmcRo+OIwAbXwFLXbialeZRxHT3USLOUrNsSohD+1WpPQ5Jw=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8kNzNG81nRQoFV1UNhSGjwsWeCjPVfi3YpELAV/6/BtIR4cxwu
+	GERU+S+1H6G2zB8A/saCGn2t6fwk0KDUjG5IfhvmuXfBbNWXpX1Bfp/wWFP/NemEqg==
+X-Gm-Gg: AZFdTZePMlGwfUfE3lLxMHNn5D/UQLL91KVo3Zy77bGq+plcwX/v4J2g95rkyaJ/hZ1
+	kTUJssjjJ4RnZO2T55ySsOVgzVI2DLpsPzyWKmM3wybsWLjlOjA2V1CfWMTeF5e5OXf3E/CR16U
+	lTEtDkyJBzKfKTq4aFPQiGF9e3n5zwtt60GLR6ANrjKPvTrhXPoGzjleI0FvgohdbT8ihupCwck
+	p/GIIm8j37wgbrs3gk2cc0J1N8tCBkwn69cAABHvGjjRYGmczb9NS9Lxo+PwyOg5ETcUIpJUXmj
+	+gJ3oeOgEiPTH9PRD+0LoXN6OJ0sOu/bhHAlthWdw5oo3qPPRG5nq3LZcwBsndv4fWd1GzCMxYA
+	H4zk7YrxVLrcSd2RMmNzLum6/XcID3cennnaNkvptpY3pozvnS4wFqV5Mmbb0TR2MafgymdrUSc
+	ere9xg/kdl2lMcrcwN9/i+S/aQ9SToGClkqbUZHj2+2KDzzeB8jY7/8TPIIuKhzCnC1gyqCb9TS
+	lXbwSsXCa7oCYXENzo98U7+MvFgSw57QJh/IHAndnSPyP61y8Gmq7IFNgw74EfxJNPb5R6yfBI3
+	joHPexcINsWxFCOAahPGnJb9n4ZuktoJZgvzU89fM0tUZypjfpRP+0IE8emer4XF2ozfLoInyd6
+	sHSHzjYQy6NsuTlpjhlnynpab40repA==
+X-Received: by 2002:a05:6214:4a83:b0:921:1336:7615 with SMTP id 6a1803df08f44-92134bc6c38mr728342986d6.58.1796182757058;
+        Tue, 01 Dec 2026 19:39:17 -0800 (PST)
+Received: from localhost (pool-71-126-255-178.bstnma.fios.verizon.net. [71.126.255.178])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-921349cdfbasm341872996d6.17.2026.12.01.19.39.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 01 Dec 2026 19:39:16 -0800 (PST)
+Date: Tue, 01 Dec 2026 22:39:15 -0500
+Message-ID: <4a2b9a8f9ce820ae14135acab35c6da7@paul-moore.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,29 +90,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+MIME-Version: 1.0 
+Content-Type: text/plain; charset=UTF-8 
+Content-Transfer-Encoding: 8bit 
+X-Mailer: pstg-pwork:20261201_1910/pstg-lib:20261201_1337/pstg-pwork:20261201_1910
+From: Paul Moore <paul@paul-moore.com>
+To: Petr Vaganov <petrvaganoff@gmail.com>
+Cc: Stephen Smalley <stephen.smalley.work@gmail.com>, selinux@vger.kernel.org, omosnacek@gmail.com, James Morris <jmorris@namei.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] selinux: fix uninit-value in  selinux_socket_connect_helper()
+References: <20261130175134.88024-1-petrvaganoff@gmail.com>
+In-Reply-To: <20261130175134.88024-1-petrvaganoff@gmail.com>
 
-On Tue, 2026-11-03 at 01:26 +0000, Bing Jiao wrote:
-> Commit 72a920eacd8a ("x86/mm: Use broadcast TLB flushing in page
-> reclaim")
-> and commit 0b7eb55cb706 ("x86/mm: Only do broadcast flush from
-> reclaim if
-> pages were unmapped") changed arch_tlbbatch_flush() to flush all
-> non-global TLB entries via invlpgb_flush_all_nonglobals() when
-> X86_FEATURE_INVLPGB is enabled.
->=20
-> However, arch_tlbbatch_add_pending() still unconditionally ORs
-> mm_cpumask(mm) into batch->cpumask on every unmapped page even when
-> X86_FEATURE_INVLPGB is enabled.
->=20
-> Guard the batch->cpumask update in arch_tlbbatch_add_pending() with
-> !cpu_feature_enabled(X86_FEATURE_INVLPGB) to avoid unnecessary bitmap
-> operations on every unmapped page.
->=20
-> Signed-off-by: Bing Jiao <bingjiao@google.com>
->=20
+On Nov 30, 2026 sashiko-bot@kernel.org wrote:
+> 
+> During fuzz testing, the following issue was discovered:
+> 
+> BUG: KMSAN: uninit-value in netlbl_conn_setattr+0x3cc/0x5d0
+>  net/netlabel/netlabel_kapi.c:1144
+>  netlbl_conn_setattr+0x3cc/0x5d0 net/netlabel/netlabel_kapi.c:1144
+>  selinux_netlbl_socket_connect_helper security/selinux/netlabel.c:569 [inline]
+>  selinux_netlbl_socket_connect_locked security/selinux/netlabel.c:597 [inline]
+>  selinux_netlbl_socket_connect+0x23b/0x320 security/selinux/netlabel.c:615
+>  selinux_socket_connect+0xe8/0x140 security/selinux/hooks.c:5052
+>  security_socket_connect+0x83/0x130 security/security.c:4708
+>  __sys_connect_file net/socket.c:2049 [inline]
+>  __sys_connect+0x19f/0x270 net/socket.c:2066
+>  __x64_sys_connect+0x3e/0x50 net/socket.c:2072
+> 
+> Local variable address created at:
+>  __sys_connect+0x94/0x270 net/socket.c:2061
+> 
+> selinux_socket_connect_helper() does not validate addrlen against
+> sizeof(struct sockaddr_in) for UDP and RAW sockets, unlike TCP/SCTP.
+> A short connect(2) with addrlen=2 causes netlbl_conn_setattr() to read
+> uninitialized sin_addr from the kernel stack.
+> 
+> Add addrlen validation for AF_INET and AF_INET6 before the TCP/SCTP
+> block, folding in the existing AF_UNSPEC early return. Drop the
+> now-redundant checks from inside the TCP/SCTP block.
+> 
+> Found by Linux Verification Center (linuxtesting.org) with Syzkaller.
+> 
+> Fixes: 014ab19a69c3 ("selinux: Set socket NetLabel based on connection endpoint")
 
-Reviewed-by: Rik van Riel <riel@surriel.com>
+This doesn't look correct, I'm going to drop this "Fixes:" marking from
+the patch when merging, but otherwise this looks good.
 
---=20
-All Rights Reversed.
+Merged into selinux/stable-7.4, thanks!
+
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Petr Vaganov <petrvaganoff@gmail.com>
+> ---
+> v2: remove redundant addrlen checks from the TCP/SCTP block (now dead
+>     code after the unconditional check above); consolidate AF_UNSPEC
+>     early return into the new switch. Suggested by Sashiko AI review.
+> 
+> Link to v1: https://lore.kernel.org/all/20261130165425.79011-1-petrvaganoff@gmail.com/
+> 
+>  security/selinux/hooks.c | 22 ++++++++++++++--------
+>  1 file changed, 14 insertions(+), 8 deletions(-)
+
+--
+paul-moore.com
