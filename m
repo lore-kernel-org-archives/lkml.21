@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.118.77.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796228925;
-	b=h2K4yeSG0pXq4JQHbdOYiNrHGrSLWyT1JJ/wfaSGQPqAbrpWD2vVf6xlznUnvzcHSwU/
-	 u/fZTsgI6FbABL4dwjz+VmCrKKjcGtWq5ocmIxdWRPYo1qVMpcpBbzL5wYM95rFS5DR+U
-	 ho93I+eAxi6/yzEJ9xhOLAxZCAu+V/W7pGkyz89DmOMY3nMeZg1f1rjMHQjxnsZhaMB1g
-	 HLj2eE6YH+hPRUZyIiHQgapjxkxPO+LkVKiPCk+u1miDopSsasYh2S8fQcGX1tj1XzLVa
-	 OhQRULCHnFSDFF0Qsl4elxOu/4sT+dvQ/7YpWeM9Y1aDDDlKRzA3liQ7z8ZUwIfAfmA==
+	t=1796228927;
+	b=HXj5HID2OivknIiX5wrNuk0rQzuUx7fLZx3vSzFPUWXeG0nqO+uC1SE5G5loVvaufzTW
+	 EoBzXMA52iUY6UTeWdGXyWshc7cM2d++fOdODB/xDvk6N5Ts3mHMDNjmoE78km4IW/9BA
+	 D6TGNgvORb4TwYfmJDFhm9Y4l6desxziPCCZgOqH/PtLctwIzz5l3yxyagbWOdes5XXOD
+	 ZPVV2a1FvgoabncJOGIJOk1F9MLERy9HiQo/6kGZu3KUlQ387qZvKxVMvWVYP08xuPDvi
+	 jc67/jN1V6dYOo0a2E34NxER6xsZyKt/jmCGoYH9mpT06UoDgVoklqAP95s5iVCgJuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796228925;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Transfer-Encoding:Message-Id:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-CMS-MailID:X-Msg-Generator:Content-Type:X-RootMTR:X-EPHeader:
-	 X-CMS-RootMailID:References;
-	bh=7xtsv23Ga+zcUfg8vWF3g3+bBKm2zjQEvmmIB2ef8jg=;
-	b=iLBvdLb3Jh8vmXQBIDqn0Rh2z3tangsAgUxy3KhbawsW+b64ZQ+sQQBVEDPzjeWeKqgV
-	 sJ8XUiCC3jVOQ/o5cOAOxsLTO0UFCct2XjCGh5TNeA4SFyx2IsmxVMjLhhYLp8ytM+Rgp
-	 3iuiAOVU98OLJlfLZdX003zpWFf1CCgEgF7ksBltGcUfGNdEUk1CEuF0TpGg3KYOpe+/7
-	 xCC2kTLR/k2A9x50Olg7LCZNdj9GwgyFbdU7NB6HT6uNBk8cLIqsg+KMiJ5WwsTjvpqKz
-	 TPBSVWifpbJQkjMWUlTGBDw2RA9C5DyIbhv0jjfR8AHfLmAgVWR9iNqb3pC6rX2tw/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796228927;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=CGewMJ7B46ZnzMwMC9JH/q8K08/vwYRV2gSq0HloQ1E=;
+	b=tYBsgd2iFIirqShs3V3aoAi7OCY+izp3TwCI4uyyszoMtAH0laHQNZy4S7Xllb52flQx
+	 28IGudX9S7h/hHGczPs8pUOoGfZDxDTPQGdDcc4iUeaGzVaJLlQtM7f2EnRQ8D706Kd04
+	 0hgaUNb8tfwKvwsB75byslN+gDVOhi6AXZQEVxocj0AYwgdf+tMnLT9CcJzdD9yuKUurP
+	 Muu9t3mam3e+ZBiBWv7ib174KEBr2iCIOOyohcqr6Xsbzyd0Wh4Ai98lR37Q0u6pCvzMJ
+	 7IpTqTvc8FKN9wEvpBjPh/sUq4RhvuZ0YlQfZ/LVKdMndu3T4S+8f0hfRfoqUAKsXmA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sWCCz+Vj;
-	arc=none smtp.remote-ip=210.118.77.12
-Received: from mailout2.w1.samsung.com (mailout2.w1.samsung.com [210.118.77.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmCYXCZL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74E83606A6A6;
-	Wed,  2 Dec 2026 16:28:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74E83606A6A6
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 3A76F606A684;
+	Wed,  2 Dec 2026 16:28:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=sWCCz+Vj
-Received: from eucas1p2.samsung.com (unknown [182.198.249.207])
-	by mailout2.w1.samsung.com (KnoxPortal) with ESMTP id 20261202162842euoutp02712c26933537cfd2dd05bcb7d5cf236e~tfLASSs010412704127euoutp02L;
-	Wed,  2 Dec 2026 16:28:42 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.w1.samsung.com 20261202162842euoutp02712c26933537cfd2dd05bcb7d5cf236e~tfLASSs010412704127euoutp02L
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796228922;
-	bh=7xtsv23Ga+zcUfg8vWF3g3+bBKm2zjQEvmmIB2ef8jg=;
-	h=From:Date:Subject:In-Reply-To:To:Cc:References:From;
-	b=sWCCz+Vjeh5/xQYoP88qBa88CgWPuzS5mynd25M09cn/uVwfEiMRznMmMcCamwCb/
-	 0yJoGiSJvFQQIsOkqsMIkp16q0wL4WwWmpV0Ef3gqxJvxuEdGvr8rd5Ob292XDaslT
-	 vmfR+vaXKuRg49JhYJfeSq/McsGFFN/SN4cEx/c8=
-Received: from eusmtip2.samsung.com (unknown [203.254.199.222]) by
-	eucas1p1.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd~tfK-jXgrZ2746827468eucas1p1E;
-	Wed,  2 Dec 2026 16:28:41 +0000 (GMT)
-Received: from AMDC4942.eu.corp.samsungelectronics.net (unknown
-	[106.210.136.40]) by eusmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261202162839eusmtip207db2b37e326d692aeb941cd9a4faaef~tfK92gFSt0670206702eusmtip2B;
-	Wed,  2 Dec 2026 16:28:39 +0000 (GMT)
-From: Michal Wilczynski <m.wilczynski@samsung.com>
-Date: Wed, 02 Dec 2026 17:28:14 +0100
-Subject: [PATCH v9 16/16] MAINTAINERS: Add StarFive JH7110 display subsystem
- entry
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kmCYXCZL
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id B91151F00896;
+	Wed,  2 Dec 2026 16:28:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796228926;
+	bh=CGewMJ7B46ZnzMwMC9JH/q8K08/vwYRV2gSq0HloQ1E=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=kmCYXCZLtdRZ+Pg8xahpN4jbIad416/nBze4xxbT7htWEdK+2DIkw7vPUrzrTPEa7
+	 oAPmf71DDqxMsrIiGxKtTsmhZ6V69dzPYebys2/4g5DTT00ukkl1C/7BEA+JzWLAxg
+	 NCKeEsT2r5yN5qlHIOHO1VizG7o+4DeBXYaPLrkv3kvV/L2sQDU1CXmSO32ns84HJM
+	 J8K/JYlDtJa7D+5nDtp6CUQZBgaVCwlLF+2GKBMArukU4QeChGHlzxAv/7F37afsTb
+	 +4E6Hdj+FCS70cJjFxfLFyoTssybDjbzxQB7onLyoA6qtLhv1OzbEQ11egquHhz4wK
+	 gf8xhAgDSoZDA==
+Date: Wed, 2 Dec 2026 17:28:42 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Pufan Jin <cyan2254650260@gmail.com>
+Cc: Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Linus Walleij <linusw@kernel.org>
+Subject: Re: [PATCH] reset: core: translate GPIO specifier via of_xlate for
+ reset GPIO devices
+Message-ID: <alerrvj5dpuv36yav4snqrupyuitiziaemuewp63cg64yoou3g@zf2j3pyhyh2l>
+References: <20261128165814.740455-1-cyan2254650260@gmail.com>
+ <63bac83829bb0662340d044a19e4d79cb457a9f6.camel@pengutronix.de>
+ <jqqkkaphpuoxrn2t7xbymoqkgfw5vmp5qi6xfdhhejr2nj4cx7@vl4iym72nwge>
+ <c810e3df80c4b56f3b17575d291953000590a2a4.camel@pengutronix.de>
+ <d6adb69e-85b5-4568-ba7a-75e53945683d@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,92 +62,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261202-jh7110-clean-send-v9-16-6e546abf0ee8@samsung.com>
-In-Reply-To: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>,  Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,  Robert Foss
-	<rfoss@kernel.org>,  Laurent Pinchart <Laurent.pinchart@ideasonboard.com>, 
-	Jernej Skrabec <jernej.skrabec@gmail.com>,  Luca Ceresoli
-	<luca.ceresoli@bootlin.com>,  Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,  Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,  Philipp Zabel
-	<p.zabel@pengutronix.de>,  Emil Renner Berthing <kernel@esmil.dk>,  Hal Feng
-	<hal.feng@starfivetech.com>, Heiko Stuebner <heiko@sntech.de>,  Paul
-	Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,  Albert Ou
-	<aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,  Dominique
-	Belhachemi <db@domibel.de>, Andy Yan <andyshrk@163.com>,  David Airlie
-	<airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,  Yakir Yang
-	<kuankuan.y@gmail.com>, Dmitry Baryshkov <lumag@kernel.org>,  Michal
-	Wilczynski <m.wilczynski@samsung.com>,  Conor Dooley <conor@kernel.org>,
-	William Qiu <william.qiu@starfivetech.com>,  Xingyu Wu
-	<xingyu.wu@starfivetech.com>, Sandy Huang <hjc@rock-chips.com>,  Manivannan
-	Sadhasivam <mani@kernel.org>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	dri-devel@lists.freedesktop.org, linux-arm-kernel@lists.infradead.org, 
-	linux-rockchip@lists.infradead.org, linux-riscv@lists.infradead.org,  Marek
-	Szyprowski <m.szyprowski@samsung.com>,  Maud Spierings
-	<maud_spierings@murena.io>,  Graham Markall <hello@big-grey.co.uk>,  Icenowy
-	Zheng <zhengxingda@iscas.ac.cn>,  Chaoyi Chen <chaoyi.chen@rock-chips.com>, 
-	Joshua Peisach <jpeisach@ubuntu.com>,  =?utf-8?q?Uwe_Kleine-K=C3=B6nig?=
-	<u.kleine-koenig@baylibre.com>,  Cristian Ciocaltea
-	<cristian.ciocaltea@collabora.com>,  Byron Stanoszek <gandalf@winds.org>,
-	Owen O'Hehir <oo.hehir@gmail.com>
-X-Mailer: b4 0.15-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1574;
-	i=m.wilczynski@samsung.com; h=from:subject:message-id;
-	bh=R23U0BdtWZJARORVv+P6PTo+NNi5W1W0a0Fd097pnQY=;
-	b=owGbwMvMwCGWumv6zndzRCIZT6slMWQLuEuUn018y6xrpsDtvfn3l8JZGedKHuzwrj8vr7UpO
-	j6+4B1rRykLgxgHg6yYIsvZjdFGkv8YnpYff/wLZg4rE8gQBi5OAZhI5WeGfxZXgiz/lbuc+LFg
-	1Y0Xas9O3Yvd3VRTvmidWsbCw09kX3UxMpzJnfni3cFHivu/L3IomvN2RoHKxTBtod3cnHaXxHd
-	fN+ICAA==
-X-Developer-Key: i=m.wilczynski@samsung.com; a=openpgp;
-	fpr=CDB15B3219FE00E577C7E3FA65BA97B9EE9C1459
-X-CMS-MailID: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-RootMTR: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
-X-EPHeader: CA
-X-CMS-RootMailID: 20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd
-References: <20261202-jh7110-clean-send-v9-0-6e546abf0ee8@samsung.com>
-	<CGME20261202162841eucas1p13f6db260cacebe2845fc35b50a0ccefd@eucas1p1.samsung.com>
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <d6adb69e-85b5-4568-ba7a-75e53945683d@gmail.com>
 
-The JH7110 display subsystem spans a PHY driver, a DRM bridge driver,
-a parent device and their bindings, and has no existing maintainer entry.
+On Wed, Dec 02, 2026 at 04:08:37PM +0800, Pufan Jin wrote:
+> 
+> Hi Philipp, Bartosz,
+> 
+> Thanks for the review and feedback.
+> 
+> Agreed -- calling the deprecated gpio_device_get_chip() and invoking
+> chip->of_xlate() directly in drivers/reset/core.c is not the
+> right approach.
+> 
 
-Add an entry covering them so patches reach someone who can review them.
+Sigh... why do I feel like this is an LLM-generated response...
 
-Reviewed-by: Joshua Peisach <jpeisach@ubuntu.com>
-Tested-by: Byron Stanoszek <gandalf@winds.org>
-Tested-by: Owen O'Hehir <oo.hehir@gmail.com>
-Signed-off-by: Michal Wilczynski <m.wilczynski@samsung.com>
----
- MAINTAINERS | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+> Before I prepare a v2 series, I would like to check what GPIOLIB
+> interface design you would prefer for this use case.
+> 
+> Looking at what __reset_add_reset_gpio_device() needs from a parsed
+> struct fwnode_reference_args *args:
+> 1. The target struct gpio_device * (to set the reset-gpio auxiliary
+>    device's parent via gpio_device_to_device() and obtain parent->fwnode
+>    for PROPERTY_ENTRY_GPIO()).
+> 2. The chip-relative hardware GPIO offset (unsigned int *offset).
+> 3. The translated Linux lookup flags (unsigned long *lflags, using
+>    enum gpio_lookup_flags for PROPERTY_ENTRY_GPIO()).
+> 
+> Would an interface along these lines in gpiolib make sense?
+> 
+>   struct gpio_device *
+>   gpio_device_find_by_fwnode_args(const struct fwnode_reference_args *args,
+>                                   unsigned int *offset,
+>                                   unsigned long *lflags);
+> 
+> Inside gpiolib (with kernel-doc in drivers/gpio/gpiolib.c and prototype
+> in include/linux/gpio/driver.h):
+> - For OF nodes (is_of_node(args->fwnode)):
+>   Convert args to struct of_phandle_args, look up the matching
+>   gpio_device via of_find_gpio_device_by_xlate() (which handles
+>   custom of_xlate() and arbitrary #gpio-cells cleanly), invoke
+>   gc->of_xlate() safely under guard(srcu)(&gdev->srcu) and
+>   srcu_dereference(gdev->chip, &gdev->srcu), and convert the resulting
+>   of_gpio_flags to Linux lookup flags via of_convert_gpio_flags().
+>   This eliminates both the #gpio-cells == 2 restriction (TODO) and the
+>   manual flag matching (FIXME) in drivers/reset/core.c.
+> - For software nodes (is_software_node(args->fwnode)):
+>   Look up via gpio_device_find_by_fwnode(args->fwnode) and extract
+>   args->args[0] / args->args[1] (with nargs == 2 validation).
+> - Return ERR_PTR(-EPROBE_DEFER) if no matching gpio_device is
+>   registered yet, or the corresponding negative errno on invalid args.
+> 
+> Two related details I noticed while checking the surrounding code:
+> 1. In drivers/reset/reset-gpio.c, reset_gpio_probe() hardcodes
+>    priv->rc.fwnode_reset_n_cells = 2, which would trigger
+>    WARN_ON(args.nargs != rcdev->fwnode_reset_n_cells) in
+>    __fwnode_reset_control_get() once #gpio-cells != 2 is supported.
+>    Since drivers/reset/core.c already passes &rgpio_dev->ref_args via
+>    adev->dev.platform_data, reset_gpio_probe() can read nargs from
+>    platform_data.
+> 2. In drivers/gpio/gpiolib-shared.c, gpio_shared_dev_is_reset_gpio()
+>    compares ref_args.args[0] from the DT consumer (pre-xlate)
+>    against aux_args.args[0] from the reset-gpio swnode (post-xlate if
+>    translated here), and assumes 2 args. If a shared reset-gpios uses a
+>    custom of_xlate() like tegra186-gpio, that comparison would mismatch
+>    (though that can be tracked/handled separately if appropriate).
+> 
+> Bartosz, Philipp: does this API shape (name, signature, and header
+> placement) look reasonable to you, or would you prefer a different
+> naming or design?
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index bcade5bfbafe9fcb81f9b83ff9ff5fdfba04dd67..5f5da9faa806416f963394dda786994ace49b6b7 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -26806,6 +26806,17 @@ S:	Maintained
- F:	Documentation/devicetree/bindings/net/starfive,jh7110-dwmac.yaml
- F:	drivers/net/ethernet/stmicro/stmmac/dwmac-starfive.c
- 
-+STARFIVE JH7110 DISPLAY SUBSYSTEM
-+M:	Michal Wilczynski <m.wilczynski@samsung.com>
-+R:	Icenowy Zheng <zhengxingda@iscas.ac.cn>
-+S:	Maintained
-+F:	Documentation/devicetree/bindings/display/bridge/starfive,jh7110-inno-hdmi-controller.yaml
-+F:	Documentation/devicetree/bindings/display/starfive/starfive,jh7110-hdmi-subsystem.yaml
-+F:	Documentation/devicetree/bindings/display/starfive/starfive,jh7110-vout-subsystem.yaml
-+F:	drivers/gpu/drm/bridge/jh7110-inno-hdmi.c
-+F:	drivers/soc/starfive/jh7110-hdmi-subsystem.c
-+F:	drivers/soc/starfive/jh7110-vout-subsystem.c
-+
- STARFIVE JH7110 DPHY RX DRIVER
- M:	Jack Zhu <jack.zhu@starfivetech.com>
- M:	Changhuang Liang <changhuang.liang@starfivetech.com>
+If you're using an LLM, you may as well have it generate the code an
+post it, it will make the discussion easier if we're working with an
+actual implementation.
 
--- 
-2.34.1
-
+Bart
