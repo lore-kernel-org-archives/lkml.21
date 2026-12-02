@@ -1,124 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796179169;
-	b=z6FGONA+S8VUrpYOSPBtychYPgthlAlcXxqFvUMAY0PucDRivFxL/tdfgl1qubtGuf09
-	 l7rwOlp+hz50sqTQHBBVj8/jbaQ3mqH7EVfkmHVw28t97IdDmXR8Pe+VIS9DZDGjqjigp
-	 FUGOaXIYObFfo7JJACMfeiX/OF/TukVBnueCWEmD3Uk3oqhA0LdIFt7R70Gm6vL7Q2097
-	 oGj9myYxS+VmA1eLHefSCx9ZQqDnh8T0cK5PU+XKP6xAIw9EZjB41r3uBrTPViatBvctc
-	 FcIp4OWF6bpbJOYNyra3WVHvAqm2IJfeEgBp5pUwUmAoJLHdgEXXpiTZEQ8ll1lBa3g==
+	t=1796179170;
+	b=4bQqNVKzTLsjQIfb6SfpfzOE4joyyeAL7gF7NTYO77eI3xA+/mysIpjmCzGGGsUyDNR4
+	 Ntfs7xmrdFA2+PD7I4Lf/mPS70oDgLki2u9BRoUXBvbDB1VPH1qlBuVld733+IuLTvq4X
+	 oqnCu/EVArOPFzCaYgE2tOD4SmlSWtEMkepscsSGfeC6nZ5de3hwXb5//V6xpduWr09TP
+	 coiWVg5VTj0b1vjKO3Xg+4XTBSoOFnhVHWZbCYlP9hp8Ry6AHaJ+rXVC4VksU8Dw9rFRq
+	 dotVcghcDS/kGA+Vj6M0Qk+JLTZ14flkG4AoSaOX3bCwjUCtAaIUnYhnZ+Jd/Ac3UHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796179169;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796179170;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=dijhMtXFbapII1/GN4KXtAs5U3utgmr+jiMqilBHRlQ=;
-	b=flSiZXRCjHD1y+RyQkCl2K31UngjYV4eouJztFg0XrhjFws2pjuCSqhSP2JS3tWLcvpI
-	 rj0l6BHyXbO7ucn0biNu6qhR4zVSNPSxvU3GGppcEdqQNfg9H0NuN6vD/je9DvT1f8N8A
-	 VE3ZSCA2et0t97s1CiEOe0oRwWz0IBUgcLVAUxV6HbOeGTWGqQSZ2VwANgpHWsL6Vg9Hl
-	 r32OVLx2d2PrpH5UgQvwOk+f2hsTp2o8aelC25OQKcYnuVlIqtLVUHvMMP5ZJAzv22tLO
-	 j/CSyB/9yCl/gsFK2xdI6O0IRR+cebEPrzNw7qGr+wvhGAeJ+IcoB57AJvUQJmXAYiw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+	b=OSut/5oPJFuxLcxNpHZ5K+LPojFfV0mXgLPZhQ/qk0EEnW7MsbW44IXOZB09uXqBauvW
+	 OyJqYtTo/4co5MFuO9wVyFQ1Vp2WW7L8T4NPRBjtL+urP6MR9qtGhJLiWJ2+ObGu7loQT
+	 1mFXv3dda6kxmKvKjHb/KI0G/sCG2GuFzcnZC7iAR0fhJKqWID3z6+PBE7plmmWky+4MH
+	 Tk9BpuIXD7l889yg+0DAa4wycK3Lw26UEIjWVTbgpWP1rqH6vLrqrH7PpMb1OwOJNQ6/6
+	 CQXNxnjtforw1ac87y5gKd4lcjBhye1B8wmSIxeqbVMgTlrrWrruzfd6ODTJ6nyuBVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="v/HBmDJJ";
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kEv1hb89;
+	arc=none smtp.remote-ip=209.85.216.70
+Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05161606A6B5
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05161606A6B5
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9422D60A2606
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 02:39:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9422D60A2606
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jthoughton.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=v/HBmDJJ
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4b467581b98so116115935e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:28 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=kEv1hb89
+Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b3b4208826so8935155a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 18:39:29 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796179167; x=1796783967; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dijhMtXFbapII1/GN4KXtAs5U3utgmr+jiMqilBHRlQ=;
-        b=v/HBmDJJz4qNYxLrVt/GUSkpkhBij7gvw/J5VFpxU3fExgWk8X9TPOoB93hHu6SdkU
-         O5/kdSN3vJxxEW1pqRIJvSzYG15NkypuvM1fdGdNdwn2aiAsgEH3O0dlqon31PfPWz/V
-         2WpdTEqdjqgwer5yqIUl7x4RbAL/cmeOpefeYXzBCf1UjHbhyH3uE4GK0fMxiZ5/ny60
-         sY3mJTSF7wq0rKWayJmQueULEWGkeMCuVcjSobshHkvId0AkiIm6zPrayW4fFeEiAME/
-         HJgzM7WZ+xEBTCOJgqSuvkAGL8gaExhTpN9+Kz5fm60gUA6abTvj5cJWAQR6y8CL0H6t
-         UzYw==
+        d=google.com; s=20260707; t=1796179169; x=1796783969; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+        b=kEv1hb896QzyA4eKxU1WvnOtzonCkmLbyv6pXol1jmybxkmVPfarplHii3MjdlDD9h
+         1QsgYP7Qr2k3qIGhNC2wZHxrxSwcpusYG8n0jbDDijqG/w4cYuvmyLkvnMrRY26suRj0
+         +OOT9xU+O0MLZi0uWgW+imTjOg9vASdzRGjszEeRurkoqO5aonwk9VG9LhZLxBby8C75
+         +cLuXp178ob7WkKc1zhZ9bYIgCQhNfOMbHp4SjF5sgXYelL5rs67h+RrtesriGY6mhPD
+         b206QzccbOWZCsVRNF34jc7hlE2dCibU8tmojvo/HxEdFJP99cUSSKaLCbJdn3Q76pMu
+         Q9dw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796179167; x=1796783967;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=dijhMtXFbapII1/GN4KXtAs5U3utgmr+jiMqilBHRlQ=;
-        b=oyefxthphpxP/KYpJCOMcUaWmRsvyNyeIEuKyV6Dw5GQbky+AE76n5jjpv8cCGqiT9
-         +/vvhoIIQz8wbCjQh74b3tMpPVZsWwNKtaq/revzefIq2jQtTdQBC+uHNIcsjdPAkQfd
-         MqjsiNCp+wpO6zH/Z2TXZIB46FzaaVjq0OPrTK5qcpYjAgpNCOCNwkxNgVxPaczwgdfE
-         GCEfTNxiZnA5u8+hNpMur2TgUe8RBiVHAeNYCm/ZTRAWovEGItFy/kRF4tdXPYnohi/Z
-         LVE90BwQW0sQdgAXLdORcFPtmGB2yYNJuASNRueOBGgJgpsd2l++/7y/xFIW0ZNiajN4
-         KTeA==
-X-Forwarded-Encrypted: i=1; AL+hErExXfxfV7LW4EMchzrOeKqTtVRaV6najkfTuqevepijjJZnj21XirI3e4VFilJMhVdLz7qvxQAYs1Y88jI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/BCG7uzvma79Jeydg7FAcHqZnj+6xXdyUoc3XjJU3ZfaaJ+go3
-	quSbg/r04IJna0azZZiM/CgJOAL6BZMBo3qKl+Ych17joW1ABQMr02eb
-X-Gm-Gg: AZFdTZemHt6fZZZnhWhYou6T89Xuk8i45f9xpDcoJg9S91idfbM82fBm1F29TUZlbCA
-	2A2DEJLZT75NDnz8sCMtEFD1XH4LWY1Ph/xYck4Bj2YWRqNTp6ocoeuFZ1pk8LzWcx3kXFH0iY3
-	bPre6TlMbwvtwDR44M6gmIW4XriP5AAOiTH2QFJluag1b/nPJY1jZEpZS6kx69aSkQIQ1C3yWlo
-	5JuWMah9EKU9B5RGBFdEZM/iVrc/reb5XZV0ilb2PBzuKDwudhjRaBD6+YLOiDVTWVQ3Or2idAn
-	05FBaP2PL91hHu/A1nvbROrqCEROgL/ysa/ha1S18cSazWn8xMpQtDJOWaQYN/n8E2IVnMDiCzl
-	lR8Ow3BIbYkb5+t2rTSgt74VqXml07Q3L0tHg89Z7nYilxj20Wkv8k7/5PY5vnhQlsYVnk11xxl
-	J7SXBLAr0Slkpi2Z0Pz31dck1L7bHeGC+mOCX19swZvX3YqBDw1bFIHJTG+jk7I03VXvPM/FKvb
-	iLzU8coJRqmeixfvPeZJ11wMupfFtHjGhfE76FN0UUPueEIwsM8WrBg36EEQja3auAA/PCqtF2A
-	ruIGLYZ1tHCgwkXwCzkVPWi1sNqWRNT8T65qBc8noj5BCTL10XNNXAmKrqSaWHctz+85BSJ1dfq
-	AvL1qlLGGZFYzDugukiyvIoBcxa2UccQtFK9GPEGaZh5cPcRmUn6uncMDJUd1qDt/W4njwCUohC
-	7RB+v0GUWwLMydYOY12dtLSynQAjxPZkpPpBlTwjyTZGGHyr6js+CGNw==
-X-Received: by 2002:a05:600c:4e48:b0:4bb:c507:3d74 with SMTP id 5b1f17b1804b1-4bbc5073e19mr141565975e9.30.1796179167138;
-        Tue, 01 Dec 2026 18:39:27 -0800 (PST)
-Received: from localhost.localdomain (dynamic-2a02-3100-a5c9-8d01-34fb-c870-a93e-3922.310.pool.telefonica.de. [2a02:3100:a5c9:8d01:34fb:c870:a93e:3922])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90660cb4sm1056804345e9.2.2026.12.01.18.39.25
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 01 Dec 2026 18:39:26 -0800 (PST)
-From: Karl Mehltretter <kmehltretter@gmail.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Alexei Starovoitov <ast@kernel.org>,
-	Vlastimil Babka <vbabka@kernel.org>
-Cc: Karl Mehltretter <kmehltretter@gmail.com>,
-	Harry Yoo <harry@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Amery Hung <ameryhung@gmail.com>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Michal Hocko <mhocko@suse.com>,
-	Swaraj Gaikwad <swarajgaikwad1925@gmail.com>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	bpf@vger.kernel.org,
-	linux-mm@kvack.org,
-	linux-rt-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v3 2/2] mm: restrict can_spin_trylock() to preemptible context on PREEMPT_RT
-Date: Wed,  2 Dec 2026 03:35:06 +0100
-Message-Id: <20261202023506.35176-3-kmehltretter@gmail.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-In-Reply-To: <20261202023506.35176-1-kmehltretter@gmail.com>
-References: <20261202023506.35176-1-kmehltretter@gmail.com>
+        d=1e100.net; s=20260707; t=1796179169; x=1796783969;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uYM6bE3hfstdDWUjpvRSDQ+mOPm6FPie6rLt8UvL9Ag=;
+        b=bx04MBzqWzhrg7u7kto8deyszKITiDMubx4tZBMABvPspF/m6J7naBjCwQISdNTTa6
+         hyIxCc1yFF+cwJ3zPZjiFekfTBx3QPS9y970rIKB4iVrdV4eLub2wFqKDXhKlvzTvrSg
+         xlMOMMK7NrI7bnEOgteM8TluPyjv4JjG0gO60PBGNVUvEKpOybkLQ+F1AGJt8H4PaZLd
+         X8Qkye9+JGYu9nLTbH0TKdKi6vAAM8m7umLGSuHuvJkYVCzhUlYcETH5T4unbxXZXVtj
+         LBQ0GHC61aL0JHo0QYu3e8Tw2oyKUZSl+QmFxU26fO0x+le9IE+nx7Yzg7HfwKggzOPp
+         VJdg==
+X-Forwarded-Encrypted: i=1; AL+hErFTJ3BEVA48Kc1yI8C5eN5pLxL2g60/Wj7n40iWlOkpJfsq03vPOYLieEBZlhQ/6DCXR0sqn3LXswiyRRI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/WvWYdQR2gfH6/ho6qrqqT0cStKt10b4s8Kt5iMBof0qZEZYE8
+	/tq/Ken6aEkekfu/RlZXq6jBxxqqU9BCKqWK2mtYm2ubZ3gd4xln9eA18bVzIAwvccOMtglel20
+	mJyCibwhVMzzmBY3jb37k2g==
+X-Received: from pjbov16.prod.google.com ([2002:a17:90b:2590:b0:3b4:c0b:389d])
+ (user=jthoughton job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:90b:3e81:b0:3a8:337d:228a with SMTP id 98e67ed59e1d1-3b41c7bc57cmr25880218a91.6.1796179168402;
+ Tue, 01 Dec 2026 18:39:28 -0800 (PST)
+Date: Wed,  2 Dec 2026 02:39:09 +0000
+In-Reply-To: <20261202023920.595207-1-jthoughton@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,87 +78,82 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261202023920.595207-1-jthoughton@google.com>
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261202023920.595207-3-jthoughton@google.com>
+Subject: [PATCH v2 02/12] btrfs: Don't copy encoded read data to user memory
+ when canceled
+From: James Houghton <jthoughton@google.com>
+To: Andrew Morton <akpm@linux-foundation.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Jim Mattson <jmattson@google.com>, Jens Axboe <axboe@kernel.dk>, 
+	David Hildenbrand <david@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
+	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>, Albert Ou <aou@eecs.berkeley.edu>, 
+	Madhavan Srinivasan <maddy@linux.ibm.com>, Chris Zankel <chris@zankel.net>, 
+	Max Filippov <jcmvbkbc@gmail.com>, Dinh Nguyen <dinguyen@kernel.org>, 
+	Simon Schuster <schuster.simon@siemens-energy.com>, David Sterba <dsterba@suse.com>, 
+	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+	Andrii Nakryiko <andrii@kernel.org>, Eduard Zingerman <eddyz87@gmail.com>, 
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>, KP Singh <kpsingh@kernel.org>, 
+	Matt Bobrowski <matt@bobrowski.net>, Peter Zijlstra <peterz@infradead.org>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>, linux-mm@kvack.org, 
+	linux-arch@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	linux-block@vger.kernel.org, linux-btrfs@vger.kernel.org, bpf@vger.kernel.org, 
+	linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-riscv@lists.infradead.org, 
+	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org, 
+	kvm@vger.kernel.org, io-uring@vger.kernel.org, 
+	James Houghton <jthoughton@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-A BPF program on the sched_waking tracepoint runs in try_to_wake_up()
-with p->pi_lock held and IRQs disabled. bpf_task_storage_get() with
-BPF_LOCAL_STORAGE_GET_F_CREATE calls kmalloc_nolock() from there. On
-PREEMPT_RT can_spin_trylock() rejects only hardirq and NMI context, so
-the allocation goes on to trylock the per-CPU sheaves lock and
-n->list_lock. Both are rtmutex-based on PREEMPT_RT:
+btrfs_uring_read_finished() copies the data of an io_uring encoded read
+to the submitter's buffers with copy_page_to_iter(). It runs as io_uring
+task work, but io_uring may also run it with tw.cancel set from other
+contexts when the submitting task can't run it: from a kworker when the
+submitting task has exited (io_tctx_fallback_work()), or from
+io_cancel_local_task_work() when a DEFER_TASKRUN ring is torn down.
 
- - rt_spin_trylock() takes the rtmutex wait_lock under p->pi_lock. A
-   task that blocks on the same lock holds wait_lock and takes a
-   pi_lock in try_to_take_rt_mutex(). Lockdep reports this circular
-   dependency on the first event.
+In a kworker, current->mm is NULL, and the copy does not reliably fail:
+the user half of the address space belongs to whatever mm happens to be
+lazily loaded, if any, so the data may be written into an unrelated
+process.
 
- - If a waiter queued up after the trylock succeeded, rt_spin_unlock()
-   wakes it. That waiter can be p:
+Don't copy the data when the task work is canceled, and complete the
+command with -ECANCELED.
 
-     try_to_wake_up(p)              raw_spin_lock_irqsave(&p->pi_lock)
-       bpf_task_storage_get()
-         kmalloc_nolock()
-           get_from_partial_node()
-             spin_unlock_irqrestore(&n->list_lock)
-               rt_mutex_slowunlock()
-                 try_to_wake_up(p)  raw_spin_lock_irqsave(&p->pi_lock)
-
-   The CPU spins with IRQs disabled on a lock that it holds. The other
-   CPUs then hang in TLB shootdowns that wait for it.
-
-Commit 99a3e3a1cfc9 ("slab: fix kmalloc_nolock() context check for
-PREEMPT_RT") made kmalloc_nolock() refuse non-preemptible context on
-PREEMPT_RT. Commit 073d5f156292 ("slab: simplify kmalloc_nolock()")
-relaxed this to hardirq and NMI again. The check is now in
-can_spin_trylock().
-
-The allocator cannot know which locks its caller holds. A held raw
-spinlock implies !preemptible(), so allow preemptible context only. This
-restores the earlier RT restriction for kmalloc_nolock() and extends it
-to alloc_pages_nolock(), whose zone and per-CPU page locks are
-rtmutex-based on PREEMPT_RT as well. free_pages_nolock() falls back to
-its deferred list in those contexts.
-
-BPF programs on PREEMPT_RT normally run preemptible with migration
-disabled, and they keep allocating. Programs that run with preemption or
-IRQs disabled, such as kprobe programs, programs on sched_waking or
-programs holding a bpf_spin_lock, now get NULL, as hardirq and NMI
-callers already do.
-
-This patch depends on "bpf: Move arena allocations and frees outside
-arena->spinlock" to avoid breaking BPF arena allocations and faults on
-PREEMPT_RT; both patches must be applied in order, including in any
-stable backport.
-
-Fixes: 073d5f156292 ("slab: simplify kmalloc_nolock()")
-Signed-off-by: Karl Mehltretter <kmehltretter@gmail.com>
+Fixes: 34310c442e17 ("btrfs: add io_uring command for encoded reads (ENCODED_READ ioctl)")
+Reviewed-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: James Houghton <jthoughton@google.com>
 ---
- mm/internal.h | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ fs/btrfs/ioctl.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/mm/internal.h b/mm/internal.h
-index 96cb55d7816..aacd8ab962b 100644
---- a/mm/internal.h
-+++ b/mm/internal.h
-@@ -1676,10 +1676,14 @@ static inline bool can_spin_trylock(void)
- 	 * confuse PI logic, so return immediately if called from hard IRQ or
- 	 * NMI.
- 	 *
--	 * Note, irqs_disabled() case is ok. spin_trylock() can be called
--	 * from raw_spin_lock_irqsave region.
-+	 * Task context with a raw spinlock held is not safe either. The
-+	 * caller may hold a pi_lock, like a BPF program on a tracepoint in
-+	 * try_to_wake_up(). rt_spin_trylock() takes the rtmutex wait_lock
-+	 * and can take a pi_lock under it. rt_spin_unlock() wakes a waiter
-+	 * if there is one, which takes a pi_lock again. The locks held by
-+	 * the caller are not known here, so allow preemptible context only.
- 	 */
--	if (IS_ENABLED(CONFIG_PREEMPT_RT) && (in_nmi() || in_hardirq()))
-+	if (IS_ENABLED(CONFIG_PREEMPT_RT) && !preemptible())
- 		return false;
+diff --git a/fs/btrfs/ioctl.c b/fs/btrfs/ioctl.c
+index ba239d0d1a6d..51ac911c8afd 100644
+--- a/fs/btrfs/ioctl.c
++++ b/fs/btrfs/ioctl.c
+@@ -4633,6 +4633,16 @@ static void btrfs_uring_read_finished(struct io_tw_req tw_req, io_tw_token_t tw)
+ 		goto out;
+ 	}
  
- 	/* On UP, spin_trylock() always succeeds even when it is locked */
++	/*
++	 * If the request is being canceled, e.g. because the submitting task
++	 * has exited, this may run from a kworker or in a different task, so
++	 * don't copy the data to the submitter's buffers.
++	 */
++	if (unlikely(tw.cancel)) {
++		ret = -ECANCELED;
++		goto out;
++	}
++
+ 	if (priv->compressed) {
+ 		index = 0;
+ 		page_offset = 0;
 -- 
-2.39.5 (Apple Git-154)
+2.56.1.911.g883d8bcb20-goog
 
