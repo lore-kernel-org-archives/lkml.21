@@ -1,55 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796190500;
-	b=zWp7QMxOMykA4ldOl3YCafAMmpk46PgyzDt94nPV8JXpnqB1+myhNSBU3zp3JsM+1znG
-	 pEHE17N/wqHJP8A7uLVaJlw9HvcFexvSA05Akxyo5o6sS5T2DCkx8o5E1H4nDidgp8TS9
-	 aIt94l/lnQMd0eRGjQEr2bg3ta3iI+VUa3hTIZDGKiogpRPsi1Q/tXn9mbgp2u2lawVgL
-	 JScdmIyAh48iBLIF9qK8mim2hLtl8t3nhpCDth4WlRS2DBiZSiY9gc8djPjVqmTVHnrHl
-	 YXlMY9O1t3Yab9Q1krLMFNaCxm+xWZHuhupvV2p4dCRJtGiE23oSoyUhULolyWcH7uw==
+	t=1796190634;
+	b=ZGnMv2sdSr4xq86L0ss2JCt41d6PulJr7EoJqXs5HBVU1vVCgosYRx0jrx9heJqbwbW8
+	 0/InYt5gucIj4w8WCpdMXyjZCVQQurSkWUFdqV6/gPDiyNDoznGRaEe9lmLJJ0QFBn+er
+	 kEwbXw9VtlUVuKv/Rr3wd9x+Hye05Fzc3F8UDT0mwycG66LI0RPauIuixXoR9/eOIvoac
+	 noTCWCxxsu6ItJ9l1LR7rLON3Q5w6tGaFBl6LSwqvzzG5+teCe1X7KMgMC4PMtYuhAPXU
+	 /JRksXhyOOgjyqj/BH76ForsAsEMWRFOtaIekdw2Ix+ZntutRnBL+1fCRacrmNPPNOA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796190500;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=o9rZuXTzb50BkehyDTGKHH/mbuoMzPUAqs1Uvf47ZkM=;
-	b=AxxmX3DrRcIC0AqhP/3eK2Ke0yPrdFbGm2ISUKzsOlTlp8TwbUox2Momi+lZuyEQe32a
-	 /4LUPZtg42j5pG1iwy9GDDKsv3PE5ypBEM/lw4fk+rzJ6Wtvz2ltY+xx7Vg/ta/wrLqUk
-	 bkMlkOWb4lCJyFCOFlzxmy34cadA8Y3QZlU55AdylbRzf11jbAIKScDR8omi+AWXo5qQD
-	 Y2gH5Gamdz147tjZRWwKyJ4naX6BYEm3RebcxaOCbEPFgu84snVWq/crEK/O1ENlxpIsX
-	 kUVyzg6OyDWMiLsJtrf0amWESHUQrfyTLylac4VSo40vQB35crElbouHaoSzuDwJDIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796190634;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=LQOm/6q0BAF2W8sTDA9ghy3CHv6CSuqUGxXtXx1S8bo=;
+	b=j4lzlwN11TpucsIUz9aiHapjDeJtjMFognzz2PpZijyB0UtDKDSfCpS2xqjXFe3JaokP
+	 9QQ+hzpUHNQz+q/qg3PvK5DAyNfsRw6lFuMvSvDtz8pLZ4gqA+5S2bEoZDl9iU5L6kmZW
+	 w4GTsw0LXSYbs3I5hOcgXmNLuXyeN/zu0vgsL3SsovdgcSnRQezmE+RzNQnbsM8Z3H5Mz
+	 4YHkOcwgCsDd1XDCiRSId2EtnGqIP8oL0Cziyd//KvKE67sUBa5LOCtdyLfMCMHhxSXt3
+	 SYz4OlRlWO5DBrYyouRjBsD5KiQdjuN4byzdcbHuLRYzERjHrkBF4MOLZw3l7grxm5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1dlIZzQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfJHqkG9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 635FA606A33B
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:48:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 195A5606A33A;
+	Wed,  2 Dec 2026 05:50:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O1dlIZzQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 360FF1F00926
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 05:48:20 +0000 (UTC)
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZfJHqkG9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1556C1F000C1;
+	Wed,  2 Dec 2026 05:50:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796190500;
-	bh=o9rZuXTzb50BkehyDTGKHH/mbuoMzPUAqs1Uvf47ZkM=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=O1dlIZzQ/HsqBh/0bWgX0nTcnkm2+MN/XgyXw/AhHUjaKHgqx4rAmcPo+JPxixeIc
-	 KFi43ZQXGODKBrJYzOOROPgKorX0CK/xeyZYLaeAvCh4WG3fQniuIjqsEXTQAq529i
-	 zEazqvQzrz0wYbnx5kN+Soai6Hq3ccj1EHRRtutiCdMWfayAdDWS/UhI7ARZEtFE3L
-	 bZIgNg3h5C/ZhazjDEMupb9wawBfi7cZmKhG/y7Ro84pd3jBmwY2oWOgRnthJjvyrm
-	 qemdSs80ltf1bV2xZFiat71iSJQs4sWwau7966FGMunTvZCPX4MCJa0xZs3p+ADjk9
-	 GmXnMlCJId3Mw==
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c51bf011392so908491766b.3
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 21:48:20 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHE9JycNdWrvSffZ1KErmO7VDXCk06GnnDsffwQdg1sOWy/z4j3A5aoZ77cewDKKcfPC75fb9CaCSVa8ck=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9cviIWzQC1fYOOSkZVZAi/7d+aQuIZTnKX6oaipusGppvhDyp5
-	UJ0ybnVTsOM/swXd/XsL0b0zJ55W3/RnlO7E3NtYBmr5GAwOX7bg9fHJo6qe0BCLIY/rhzWLZJ1
-	VuJ4l8ExMNElDFyZggAB9Shenv7EjcDc=
-X-Received: by 2002:a17:907:3e1c:b0:c51:53bb:8d70 with SMTP id
- a640c23a62f3a-c5153bb8ed8mr2809340266b.16.1796190499108; Tue, 01 Dec 2026
- 21:48:19 -0800 (PST)
+	s=k20260515; t=1796190633;
+	bh=LQOm/6q0BAF2W8sTDA9ghy3CHv6CSuqUGxXtXx1S8bo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ZfJHqkG9ycVIS/2PhXQajqxrwXi6BD2/dgoQb/kEo/Iw1f4JaBLrRYFmUmH4ZIQGP
+	 gZ1tDsS3Jm591tiTLc3jbPsqMw8QR0MLAxnX4NCmpBw9/XJlQxS0OLMy15nhKayGyy
+	 +gaHcpjrsZrT7jdLJpuMJ5ZtYQC98imPuqq8ySznYnkH7sHqy7/jBX7XjNtR+EHld/
+	 9ivi2T8OcGm2BodzQI+nOh7ocxqQ6OiqhpDFlR6dqe8TnCfQ62a39NMERlEndq0D9m
+	 orX/FjCkXlSBrqNH7C8FvvpEpWGPzIpyr0aCgE58Q2jckklih4+eKWfeLgM3T4dOYC
+	 mJXHiM680Pw2w==
+Message-ID: <0d74aa02-9f93-43b7-bad3-fef36bccb10d@kernel.org>
+Date: Wed, 2 Dec 2026 14:50:31 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,115 +51,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201171413.2289887-1-yosry@kernel.org> <20261201171413.2289887-3-yosry@kernel.org>
- <aw9dKX9zu91u2VQ3@seanjc-mac.roam.internal> <CAO9r8zOQjcGmkFPNMJJUBcjqCXYCcu9wZRzS503_=a7jGLbJbQ@mail.gmail.com>
- <aw9w9k2viyG573Km@seanjc-mac.roam.internal> <73acc0fd-a6e1-4ff4-9c0b-65bb3c757e63@linux.intel.com>
- <CAO9r8zOTTTYBLWsn_GzQNd0DtZRMm-EiZ4FTMoossuzce7Oe8A@mail.gmail.com> <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
-In-Reply-To: <0f15903d-8354-496e-8d03-3ea3e15e38df@linux.intel.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 1 Dec 2026 21:48:06 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
-X-Gm-Features: Aa3M54pVVEHSG3GZBcNsPGW8MwuSo3YCoR-Lh8EPOPgAozW1C5uAsey_dvglBNU
-Message-ID: <CAO9r8zNZ4fQA9bkTXFwjo4QD1KO5QeVCqU1irTjCYRttg2nb7Q@mail.gmail.com>
-Subject: Re: [PATCH 2/2] KVM: x86/pmu: Clear PERF_GLOBAL_CTRL after switching
- to guest LVTPC
-To: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
-Cc: Sean Christopherson <seanjc@google.com>, Peter Zijlstra <peterz@infradead.org>, 
-	Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Paolo Bonzini <pbonzini@redhat.com>, x86@kernel.org, 
-	Mingwei Zhang <mizhang@google.com>, linux-perf-users@vger.kernel.org, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] zloop: log new device before marking it live
+To: Bilal Hashim <AeeSec@126.com>, Christoph Hellwig <hch@lst.de>,
+ Jens Axboe <axboe@kernel.dk>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <179615132148.19728.4925137631421296369@126.com>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <179615132148.19728.4925137631421296369@126.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 1, 2026 at 9:26=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.intel.c=
-om> wrote:
->
->
-> On 12/2/2026 12:32 PM, Yosry Ahmed wrote:
-> > On Tue, Dec 1, 2026 at 7:39=E2=80=AFPM Mi, Dapeng <dapeng1.mi@linux.int=
-el.com> wrote:
-> >>
-> >> On 12/2/2026 9:14 AM, Sean Christopherson wrote:
-> >>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >>>> On Tue, Dec 1, 2026 at 3:50=E2=80=AFPM Sean Christopherson <seanjc@g=
-oogle.com> wrote:
-> >>>>> On Tue, Dec 01, 2026, Yosry Ahmed wrote:
-> >>>>>> When loading the guest PMU context, clear PERF_GLOBAL_CTRL after
-> >>>>>> switching to guest LVTPC. Otherwise, the host perf NMI handler may=
- set
-> >>>>>> bits in PERF_GLOBAL_CTRL after KVM clears it (specifically on Inte=
-l,
-> >>>>>> through __intel_pmu_enable_all()).
-> >>>>> But disabling PERF_GLOBAL_CTRL should prevent taking any perf NMIs,=
- no?
-> >>>> If I am reading the code correctly, perf_event_nmi_handler() ->
-> >>>> intel_pmu_handle_irq() -> __intel_pmu_enable_all() will be executed =
-on
-> >>>> an NMI even if it wasn't a perf NMI (__intel_pmu_enable_all() is
-> >>>> called in the done label even if status is clear), but I might be
-> >>>> mistaken.
-> >>> That feels like a perf bug?  I would expect perf_load_guest_context()=
- to prevent
-> >>> trying to enable perf events.
-> > IIUC, perf not clearing PERF_GLOBAL_CTRL after
-> > perf_load_guest_context() is the reason KVM clears PERF_GLOBAL_CTRL
-> > here to begin with:
-> > https://lore.kernel.org/all/aR43LoV1ti5-2WRD@google.com/.
-> >
-> >> perf_load_guest_context() schedule out all host events, and
-> >> perf_event_nmi_handler() should early return and don't touch any PMU M=
-SRs
-> >> if active_events is 0. While the issue is that active_events currently
-> >> doesn't really track the active events as what it intends. Instead, it
-> >> seems to track the created events regardless of it's active. This is a=
- perf
-> >> bug.
-> >>
-> >> It's intended to clear GLOBAL_CTRL MSR before calling
-> >> perf_load_guest_lvtpc(), it prevents triggering PMI from hit into
-> >> perf_load_guest_lvtpc().
-> >>
-> >> It looks the better way to fix this issue is to make active_events rea=
-lly
-> >> track the active events (increase/decrease active_events in
-> >> x86_pmu_add()/x86_pmu_del()).
-> > If active_events is always 0 while the guest LVTPC is loaded, then we
-> > can probably drop guest_lvtpc_loaded, right?
->
-> I think so.
->
->
-> >
-> > Having perf clear GLOBAL_CTRL when no events are active (e.g. in
-> > perf_load_guest_context() and in the NMI handler) would also let KVM
-> > drop the MSR write completely. It seems like that's what Peter and
-> > Sean initially expected based on the discussion linked above
->
-> Currently GLOBAL_CTRL keeps enabled for all counters by default even thou=
-gh
-> there is no active event. Whether a single event is enabled depends on it=
-s
-> EVENTSEL "enable" field. GLOBAL_CTRL is usually used to ensure all counte=
-rs
-> are enabled or disabled simultaneously.
->
-> In theory, it can work by making perf_load_guest_context() clear
-> GLOBAL_CTRL, but it won't be a simple change and could break current x86
-> perf convention. It may cause some corner issues.
->
-> IMO, making active_events really track active events could be the simples=
-t
-> and straightforward way to fix this issue.
+On 12/2/26 03:55, Bilal Hashim wrote:
+> In zloop_ctl_add(), zlo->state is transitioned to Zlo_live and
+> zloop_ctl_mutex is unlocked before logging zlo fields with pr_info().
+> 
+> Once zlo->state becomes Zlo_live, a concurrent zloop_ctl_remove() can
+> remove the device and free zlo via put_disk() -> zloop_free_disk() before
+> pr_info() reads zlo->id, zlo->nr_zones, zlo->zone_size, zlo->block_size,
+> zlo->ordered_zone_append, and zlo->zone_append, resulting in a
+> slab-use-after-free read.
+> 
+> Move the two pr_info() calls before transitioning zlo->state to Zlo_live.
+> 
+> Fixes: eb0570c7df23 ("block: new zoned loop block device driver")
+> Signed-off-by: Bilal Hashim <AeeSec@126.com>
 
-Taking a closer look, I don't think this is viable:
-- active_events is global, not per-CPU.
-- If active_events tracks currently scheduled events (which is what we
-need here AFAICT), bailing in the NMI handler can miss a PMI if a PMI
-was in-flight or delayed when the event is scheduled out.
-- active_events is not necessarily 0 while the guest mediated PMU
-context is loaded. Other PMUs like Intel PT/BTS could have active
-events AFAICT.
+Looks good.
+
+Reviewed-by: Damien Le Moal <dlemoal@kernel.org>
+
+-- 
+Damien Le Moal
+Western Digital Research
