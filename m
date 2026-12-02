@@ -1,73 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796183575;
-	b=PhPSzX3gn8t6BPsZHdMIcds/m7L1qb8vFkdJsDm8qy6er8FPagRpJFbDP4uL6EOaP/qB
-	 wInUg//0vgB5wZoWGHrbLJluChyRh9cA+kTP5deGxwKaXmL5JzCsC35ul6UnMnf0XPTIm
-	 tMJFb73T1bQJ8aIrugdSkqpHLVbiGMum46/gDPSSOxQaPI11XF+6jRjW/zcE3fzV/j2SF
-	 wjeYlJcPvzaTVsCoxOYWsAnuitOTkeKw/R+Odi+nCSsJU0ihkFTgh5A1FB0TULutK9W/T
-	 nWDQt719o+jreDr5RDLt8H/zL3vRqPEy3ipMyht7LWFM32t0Qj2tj21da7gD2m12rMA==
+	t=1796183576;
+	b=HUZaOZze3FVFt7ByWEklzaesRzzw8gPEl5+3a0eWV4u0lJRTS5M3qtOI3++2yNPlc9Ex
+	 iBEBpS0vhDS424ydIaePKw97qPiTlmaaINus8zD0Y4svIkWIktXnI3P0t4pbAPL4ujudq
+	 cf4xp24Nq7ZTVrvD+YBDZ/mwfTYYQhjfr7gGtDcDJsnpNIaQCqaJTf+gTVj6K2rmaPIbt
+	 Giiz6PTfJhrcfry0JSEJxUV5K4b1PcZ2LM7Oyo2CGnVQbT5Ugaruj4uUeZj7r96cik9LS
+	 cch2gXM/tGKU3Y/l1uuUIIwXegyVnAoO348BeSgHzz6WQ80on/T3LoZFpFF4+yvVNPw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796183575;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796183576;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Received:Date:In-Reply-To:Mime-Version:
 	 References:X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=Y/EyYe5O5asuAwP0Fhq+nRSzA7v5aXSPP3mvSB8pV1k=;
-	b=tloKW18fIjO8TKbeRH0mYKbrt1TW/ZNjcIZKzt6BLGUjqV5TYzSr81pifPR/p/OBcV9M
-	 MZSKA5Me/QIzGwQVs+A2LHevakfPsDcpap8if4jLsdLBtHbIKUTtaODhd6wy4liQ8bCRE
-	 pJggVRXyuFgyeAr67wQZJqufVrEWtDEQbRVbFF24jDmuLg5OLY1m0173dnKJpsmYAi1ZD
-	 7ZzrBVHmI1OawogjBXRbyHRnMIG1RXZ0A7l4G1wYI+NUhyVGxeEnEYz3/y/tUNzu9whsC
-	 R9sorQNa57Ko1CRFQ7qeGDUKtIAIrrmuNQ+4hA8ew0kkK5KDPvhxvnDzOh5SBeQ4e9w==
+	bh=Ce/OQvRAKrr0P70PC80DfQtfPgL7jKArm55iM0QvKok=;
+	b=r/n8kg+J7QqzFoBA+S6YGClmj0uyWVvmyDx6yPZE29ytMu15+44Js4HK0e/QMKCIjgHw
+	 6gwhAur8JneoYzD9lFIfJVdazpA1ilXwNtXNzBx26ewr7ESIxAhNp0FPFxVZs3kLAD8yS
+	 5eYL1yPKzk+Vu6c6f6aMyA6acshOGCiAYvpWJwWTAuyp3mSnV5m7gPeAVKdWD9XHdFXN5
+	 qEIYVR40/VlOHunD5cFMwO5CDkb/QXtFVjDmzjtIcbK2+m00d7Wj7bGxee+ZDMGD+/96T
+	 +XyXEksfypxQqdILreiKPsuJNL5d9+TX/0nPuvsWM8cqA/94mjRngn8dG1qkKSRFjKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oqN7tgbS;
-	arc=none smtp.remote-ip=209.85.216.70
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OjsJ2J8q;
+	arc=none smtp.remote-ip=209.85.215.198
+Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78B2A606A69F
-	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:52:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78B2A606A69F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 58CFA606A682
+	for <linux-kernel@vger.kernel.org>; Wed,  2 Dec 2026 03:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 58CFA606A682
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jstultz.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oqN7tgbS
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b3a74ee77fso8266816a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:52:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=OjsJ2J8q
+Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cde00369ef5so7684997a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 01 Dec 2026 19:52:56 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796183575; x=1796788375; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Y/EyYe5O5asuAwP0Fhq+nRSzA7v5aXSPP3mvSB8pV1k=;
-        b=oqN7tgbS7BC0nQatCkN2zolsjwfQqjZeUKsI1BoCamL8g58IdeDuF38b3oZ21r8Nso
-         EWVDUK0eD8lF+TaoDMVmdgjEQMxy7Mox1Gf5uRPphmyMan8Nj0pvxfCw8Nqt2SI9BBeu
-         PsXReJoDH6vIsY4jKdymyEo2Tk22XvV4fdczCoSTJa8HXLQSO5Uj7pLAnLpyE59CGij1
-         5jrr2FM5S7mdJwjQMQKnKgN/J8WlIW+wrNU3MmysEDxJknIiz5uyCWKzFsHDpZCW8kSe
-         5wShTqD7TLXu72BqHiFcDLr67fCfMSC/bV97sWEamA3Ev97Z8QFMB+ML6axxtHm5rATb
-         b6eg==
+        bh=Ce/OQvRAKrr0P70PC80DfQtfPgL7jKArm55iM0QvKok=;
+        b=OjsJ2J8qg/rsMAlUh5hKqLsZlGRlhwsm5sCtFzYStjwZMzAwhRLkyy7Uy/3rJqKryP
+         +lsS5kUt8kMmBhXTDl3NRAUGmh/10/5rdzcfn8Qp1/SD6IvJtNhQAPzwVje5P/mmi0Qb
+         2WsZFF5F7u82auBYqlE2Z25kGbWqxBWBlauzVFx0/6GGDXgmDF5EkQ8ZDVK6/VlyrK0z
+         pehmrUEwnTSJ3rVYvMCAjr5VbSW5BUy85QEpSJXs4JyBQOg7OUDm+PV6YM2HrVCIa2vE
+         ap41Pn7ymG2dnzJla70AkCt8qPZuyre3MbaHaWbkoB05bqF3K0KhMLPXysfynja9GC92
+         00IA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796183575; x=1796788375;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=Y/EyYe5O5asuAwP0Fhq+nRSzA7v5aXSPP3mvSB8pV1k=;
-        b=fv1LNf7KzIj7fecPfI3aPCpCB8yBxK5U4Z6VchiI3KCJseAoruyJYbMdmTVEyCPOKi
-         ShSKKjbzqNWJIvZeupbZzhRTML63G+0CVw6NhzvfM3p1KufvB7TXvlbbfyEytDsxfJfS
-         DksIqhSW+qqOG/On/+jQrRwYrqrOM7xkDGTd5yKRXg0SryKgmCC1za0wpCe0ljbfbnoE
-         sbzYgDuWrOAHK1Xyyi8JzRK22BUhlxvcivqAezMTXUCsLwJzsc27sVYdpVrZD47/k9cb
-         VScZtetww/D0jwku51hcf3eGknYjdPBJUNwNDq3RIxtrb6YY6931VuEQS27qR5ULcUYP
-         27bg==
-X-Gm-Message-State: APuU4Z8Ia85s3Pfc8rwtczcm/qVf+5FnQx5GFgL/2VHxedua+zcP+gFp
-	Yw2pygLRsU0ixtNMWYYcZDuQr25RmFmfm5w+0XTCH1wVt1ZymHlAWIC1eqlbsLLjQhO9zke7I9H
-	P9g65T3xJ6V/CiZi1M63mZ4UBFW1noMmyUsRfXPnrBE656xBuCM78qxirla3EHMF4pFuhzIQt/h
-	TtWcIHdpa9qgCFHs0pA1kMnfVcyyh3HG0EwijATsDqSd0p9jJZ
-X-Received: from plbnc12.prod.google.com ([2002:a17:903:160c:b0:2eb:337a:cac])
- (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2b0f:b0:2f0:3278:706
- with SMTP id d9443c01a7336-2f03f181867mr362695365ad.54.1796183574446; Tue, 01
- Dec 2026 19:52:54 -0800 (PST)
-Date: Wed,  2 Dec 2026 03:52:34 +0000
+        bh=Ce/OQvRAKrr0P70PC80DfQtfPgL7jKArm55iM0QvKok=;
+        b=yxcMVisGOJFXE81i1XKY5J0jPDOq27aupZGJBbijJYQlgs4g9QweIGW8gjzUbE+Q1l
+         6BpstUOLJ8yCUuYIa8lTuB+S8dHy4iLipkGrW+uqOyW9WD+YXI1R0OkNF/tEwgZGqDQo
+         ykoD3XEIqBzSvpRLGfgP/J9wnQQ/JKwDCEwxKJstcxjF8DVsglY4Ss/FUqseH7kI00gR
+         a7cyA2AxH3LtRk1B5YhOZ5QsAPx6q8cvvPcLaxV4jyC0uoht7cj0J25aALr5V9LvKf41
+         eiUOcYNh0PX6DAxBRATPT0a9xZTaDGWM3xO8Ri/344dI31nTL3v/LYVN1iELcwV01dMn
+         z0Nw==
+X-Gm-Message-State: APuU4Z/M4gpuPOAQuzuAxQqguIqsIwNFGrSpLooghhRmXCVLYOIRaG4z
+	mw9vkNxIytmKhUrfMG4+hhqve2/FQsxbEsKNjuaLiGlyr8NUfw/4SsWsYO3c3Gf+IV6VM/qvBTZ
+	z5bnyV130znPYKVy5WyS8HvLgFiAuDmfkY4sE/QmAs4CKj9NgunBM2BGsQlw9pnsUVuq72zvKE6
+	/+JvpU5Jton+KbO4RUcLI1hC3Rj+ymQPO4OZoHAht4vDFUMWGA
+X-Received: from pjn16.prod.google.com ([2002:a17:90b:5710:b0:3b3:ecb7:e53b])
+ (user=jstultz job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:1802:b0:3b0:c11a:9026
+ with SMTP id 98e67ed59e1d1-3b41c95fa0cmr39074256a91.55.1796183575196; Tue, 01
+ Dec 2026 19:52:55 -0800 (PST)
+Date: Wed,  2 Dec 2026 03:52:35 +0000
 In-Reply-To: <20261202035248.1210026-1-jstultz@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -80,9 +80,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261202035248.1210026-1-jstultz@google.com>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-Message-ID: <20261202035248.1210026-7-jstultz@google.com>
-Subject: [PATCH v34 06/14] sched/mutex: Use READ_ONCE/WRITE_ONCE for
- concurrent blocked_donor accesses
+Message-ID: <20261202035248.1210026-8-jstultz@google.com>
+Subject: [PATCH v34 07/14] sched/proxy: Avoid transient blocked_donor cycles
 From: John Stultz <jstultz@google.com>
 To: LKML <linux-kernel@vger.kernel.org>
 Cc: John Stultz <jstultz@google.com>, Peter Zijlstra <peterz@infradead.org>, 
@@ -101,13 +100,13 @@ Cc: John Stultz <jstultz@google.com>, Peter Zijlstra <peterz@infradead.org>,
 	"Shubhang Kaushik (Ampere)" <sh@gentwo.org>, kernel-team@android.com
 Content-Type: text/plain; charset="UTF-8"
 
-With Mathieu's change adding proxy_clear_curr_donor(), it is
-able to clear curr->blocked_donor from a remote CPU under
-rq->lock and curr->blocked_lock while curr is reading/writing
-blocked_donor without holding the lock.
+If a lock cycle has been introduced, it is possible the
+backwards pointing blocked_donor could be set to a similar cycle
+before calling proxy_migrate_task()
 
-So switch the blocked_donor reads and writes to use
-READ_ONCE/WRITE_ONCE.
+So as we traverse the p->blocked_donor in preparation to migrate
+the tasks, clear the blocked_donor value each step, so we only
+visit each node once.
 
 Signed-off-by: John Stultz <jstultz@google.com>
 ---
@@ -139,63 +138,34 @@ Cc: Hui Su <sh_def@163.com>
 Cc: Shubhang Kaushik (Ampere) <sh@gentwo.org>
 Cc: kernel-team@android.com
 ---
- kernel/locking/mutex.c | 4 ++--
- kernel/sched/core.c    | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+ kernel/sched/core.c | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/kernel/locking/mutex.c b/kernel/locking/mutex.c
-index 942a939cee957..5d9a88e925ab9 100644
---- a/kernel/locking/mutex.c
-+++ b/kernel/locking/mutex.c
-@@ -1009,7 +1009,7 @@ static noinline void __sched __mutex_unlock_slowpath(struct mutex *lock, unsigne
- 		MUTEX_WARN_ON(__owner_task(owner) != current);
- 		MUTEX_WARN_ON(owner & MUTEX_FLAG_PICKUP);
- 
--		if (sched_proxy_exec() && current->blocked_donor) {
-+		if (sched_proxy_exec() && READ_ONCE(current->blocked_donor)) {
- 			/* force handoff if we have a blocked_donor */
- 			owner = MUTEX_FLAG_HANDOFF;
- 			break;
-@@ -1045,7 +1045,7 @@ static noinline void __sched __mutex_unlock_slowpath(struct mutex *lock, unsigne
- 			if (next_lock == lock) {
- 				next = get_task_struct(donor);
- 				__clear_task_blocked_on(next, lock);
--				current->blocked_donor = NULL;
-+				WRITE_ONCE(current->blocked_donor, NULL);
- 			}
- 			raw_spin_unlock(&donor->blocked_lock);
- 		}
 diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ff85346a9c49d..17871c8a5ab30 100644
+index 17871c8a5ab30..6a9fec7a26f67 100644
 --- a/kernel/sched/core.c
 +++ b/kernel/sched/core.c
-@@ -7050,7 +7050,7 @@ static void proxy_migrate_task(struct rq *rq, struct rq_flags *rf,
+@@ -7050,7 +7050,11 @@ static void proxy_migrate_task(struct rq *rq, struct rq_flags *rf,
  	 * before we release the lock.
  	 */
  	proxy_resched_idle(rq);
--	for (; p; p = p->blocked_donor) {
-+	for (; p; p = READ_ONCE(p->blocked_donor)) {
+-	for (; p; p = READ_ONCE(p->blocked_donor)) {
++	while (p && task_on_rq_queued(p)) {
++		struct task_struct *next = READ_ONCE(p->blocked_donor);
++
++		/* clear blocked_donor so we can't end up in cycles */
++		WRITE_ONCE(p->blocked_donor, NULL);
  		WARN_ON(p == rq->curr);
  		deactivate_task(rq, p, DEQUEUE_NOCLOCK);
  		proxy_set_task_cpu(p, target_cpu);
-@@ -7225,7 +7225,7 @@ find_proxy_task(struct rq *rq, struct task_struct *donor, struct rq_flags *rf)
- 		 * rq, therefore holding @rq->lock is sufficient to
- 		 * guarantee its existence, as per ttwu_remote().
+@@ -7060,6 +7064,7 @@ static void proxy_migrate_task(struct rq *rq, struct rq_flags *rf,
+ 		 * we hold the rq_lock.
  		 */
--		owner->blocked_donor = p;
-+		WRITE_ONCE(owner->blocked_donor, p);
+ 		list_add(&p->se.group_node, &migrate_list);
++		p = next;
  	}
- 	WARN_ON_ONCE(owner && !owner->on_rq);
+ 	proxy_release_rq_lock(rq, rf);
  
-@@ -7393,7 +7393,7 @@ static void __sched notrace __schedule(int sched_mode)
- 		struct task_struct *prev_donor = rq->donor;
- 
- 		rq_set_donor(rq, next);
--		next->blocked_donor = NULL;
-+		WRITE_ONCE(next->blocked_donor, NULL);
- 		if (unlikely(next->is_blocked)) {
- 			next = find_proxy_task(rq, next, &rf);
- 			if (!next) {
 -- 
 2.56.1.911.g883d8bcb20-goog
 
