@@ -1,78 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796303132;
-	b=pDhI+suoA80EJLv8yDs5abKHHgVHYApMd9o/jY7jeUU/KV5+jYvsx6y8B+N7r7yuZF3q
-	 o420JUodBxHEcgNyKLLXmwypBAHi6adQHJ442jvQYZW+qyWUM4JjmXJwnvcyccyWnw9xJ
-	 G7FuEafLInr5i6L/PApYsVGg5ylE1JeEUZmlG4hn0YmUvGvdTJOAPFyDx43OGtlYV3MiI
-	 n3lKYDg7KQf8lgnbdjpK/y26Qu+6XpTE0dvYsyskcZy+MjMGG5Z9Wh5zzHCHzu30R24DE
-	 XPluiZlasIt/PBkg/7nskbL2nz2gR77dzV0uXLlYnb/Qu/CJ8NuQNHbiW/ovk5b7P3g==
+	t=1796303135;
+	b=fygaUw7sAQVz7XuZBP8qFFwdiTGxFm8jnv5YfYi1kAo/ZRK5jlV0uy91xNu2cLkuxgpP
+	 ZHGOn51jXoWEAKmNaFhOPmRcnd7ox/Lnfras+R0gacZVElAQZgo+5atcHZ8Kj4r6EnpiU
+	 MVnelrVkntabJUpfh/3VQ1Nelfl/ViIXiFpylnf3tI2pmOcqMsjZFN53UL/UPRJYHoaPY
+	 u4haQWFrTOMWPFABAPwJTbtqTb4ofqlFXb+hmLyVY4z/x9+NApBYmwwEP3+dZGS+yPiZD
+	 79IPLvFcE0065+5J4kjqdv0UTSYP4ynWMoQ9k4w+3+Rw1auSz4f4trAMptpdPwXoJ8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796303132;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=ywJKjnaIIO58R0Imd/BRtqYvonWFjhOFJXLxhmWAPUU=;
-	b=V4Mp+ALgK7i0/1dgE6laRSwEB6ipn46c+IXjcUmK04hMV9+JVpmmRyJceAICR19cZATL
-	 sdk9MOxc7qNLB90jrjuaAPsI+u/8cESe+A81ca3mbranUgcnBz3R7mprOUoZQp9pLurB8
-	 Q2z57TqadIpWi1S6GDMHzy9IDHETE4XoG7buYr6dfJCfAqpzepJnAHA7MmCU6B/xmG+PJ
-	 R1+3je6RFNRhxFG1pSu19HSJ33+jOOdbTDT48p53x7j9DlCuHR09NHpCcOeMYdqoqH0qx
-	 TaHHt3D3y9M2YsJ5MzkBzvOP9Fqff5hKOgRFo/BVVARpzEPdp7fiQgmm+43TThtVeaw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796303135;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:Organization:X-Mailer:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CJgfZVjWhSO7j1DjuhbwrY1fZPSNV1Hd5uI4Z6RfLFM=;
+	b=gXeDFbTt+61JQv3ReuTbaLI4AIzjSruU26BlZVUod/JLI/qVyB3qxmUinAfSADY6Mfux
+	 tudjN6qvvj1CmQ2pQhz/unM5G3W93c9ikWPy+sJVNHB4JRvypjSXSCm5qwkM558+/VS9t
+	 1WGqX9RXPCBI2rRStg5ASNH75MragUGYOHl4cV5VdWwVjxCge2b525LCoyr/zHJlfSw3V
+	 T+kfB6K2gx7r7ZIQMSC8HUF/b7YTAdUArC5rAAgex4zDJt0AO5nMgRKRFCMcFVaicTyX2
+	 zZaV3oG/tsk1FvsexrKyBm33ExMB+61PMtb1lIzBv6jaKKeA+gcQNLi0iWd3jk75rbw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=ndK8IsqF;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b="HSciJ/TE";
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14102606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 13:05:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 14102606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6EF0606A336;
+	Thu,  3 Dec 2026 13:05:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6EF0606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=ndK8IsqF
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=ywJKjnaIIO58R0Imd/BRtqYvonWFjhOFJXLxhmWAPUU=; b=ndK8IsqF4+snFwUWwxGpBhFOoY
-	0X7CAWNA6StotX53ZbuR0XHUYDDyrqVw70lndmvSamxXC5mniQFEnTUGi4MS7hYGZn7iABLW8dFVl
-	bNuA9l2+/9kAHoZpxLfP7MVAwTSnq5Hi0R/oyI0il74m22v8qlvQ4xMvIaIZITLt70tnfpwDrLcp0
-	JaH1oV2s35/UT9vAkoR4qXdZjVItzt2qhtbJPzS8fDE8sgiH4UQBklVyADGzknwsJKvf0SgPpHEXM
-	bZr/+E6g+HsY+ll2jumkFBeuB3QUvxxEnuxAAj2hX41pVnNJYiS10fYJWN8Dlm4LIFIUs7REI+CCh
-	203h2N/w==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ6Uz-0000000DI9b-0c8N;
-	Thu, 03 Dec 2026 13:05:21 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 798FB30045A; Thu, 03 Dec 2026 14:05:19 +0100 (CET)
-Date: Thu, 3 Dec 2026 14:05:19 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Karl Mehltretter <kmehltretter@gmail.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org,
-	syzbot <syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com>,
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
-	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>
-Subject: Re: [PATCH v3] sched: Reset cpumask if __migrate_task() failed for
- migration_cpu_stop()
-Message-ID: <20261203130519.GC677025@noisy.programming.kicks-ass.net>
-References: <20261120171658.Cf9qIU-Y@linutronix.de>
- <20261125172018.GD2668564@noisy.programming.kicks-ass.net>
- <20261125193735.qrxCdHTx@linutronix.de>
- <20261126104049.GC49833@noisy.programming.kicks-ass.net>
- <20261128172430.69629-1-kmehltretter@gmail.com>
- <20261202144240.GG2668564@noisy.programming.kicks-ass.net>
- <axDIghJxSZK_eoV2@gmail.com>
+	dkim=pass (2048-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=HSciJ/TE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1796303132;
+	bh=sTA3JMTseGjXiVWZ2Dx0Q8GkdijMK8AC7lGfz/EC8/M=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
+	b=HSciJ/TE5ClFD1Pe+rshyy88TmZ6DClsJNrfgYPWi8FgkaCIpIZyzsjdKhQNWi/vP
+	 UV9TQw1UP6+ofQeG9Q+o1dqe9Ae6kIhJeO6GL53yubbPZsOAzVC23kiJe+Nk4ngu+T
+	 Oa8KlO3vpAA3ZPtTDCabkQw7vHlNpD4vdTemO6X397dGtVKnbYS7W6wWD2Hl84FwLg
+	 S/gBsj+n+KWEexAKsEfU6Mt++Cg4cNKetLqUJrYLgLkVR/h9uN6Fh8Trl7pIXgnZ5u
+	 Auzb38V6xOwlBOE49kfvYIi2sOIBnYuf3T8JDiwDFIccLbqRJY2gKe15lUqQRi0mZn
+	 o64uzr1sUqoRQ==
+Received: from fedora1.home (unknown [100.64.0.11])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange secp256r1 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bbrezillon)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id EA1B217E054F;
+	Thu, 03 Dec 2026 14:05:31 +0100 (CET)
+Date: Thu, 3 Dec 2026 14:05:24 +0100
+From: Boris Brezillon <boris.brezillon@collabora.com>
+To: Tvrtko Ursulin <tursulin@ursulin.net>
+Cc: Xianzhong Li <xianzhong.li@nxp.com>, Steven Price
+ <steven.price@arm.com>, Liviu Dudau <liviu.dudau@arm.com>, Akash Goel
+ <akash.goel@arm.com>, Karunika Choo <karunika.choo@arm.com>, Lukas
+ Zapolskas <lukas.zapolskas@arm.com>, Chris Diamand <chris.diamand@arm.com>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard
+ <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, David Airlie
+ <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, Sumit Semwal
+ <sumit.semwal@linaro.org>, Christian =?UTF-8?B?S8O2bmln?=
+ <christian.koenig@amd.com>, Philipp Stanner <phasta@kernel.org>,
+ "dri-devel@lists.freedesktop.org" <dri-devel@lists.freedesktop.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ "linux-media@vger.kernel.org" <linux-media@vger.kernel.org>,
+ "linaro-mm-sig@lists.linaro.org" <linaro-mm-sig@lists.linaro.org>
+Subject: Re: [PATCH v4 1/3] drm/sched: Eliminate NOP dependencies at
+ insertion time
+Message-ID: <20261203140524.64fbd216@fedora1.home>
+In-Reply-To: <4dc56c38-5038-443e-bbdb-c39475bf41cf@ursulin.net>
+References: <20261202-panhtor-dep-skip-v4-0-f84482d7a49c@collabora.com>
+	<20261202-panhtor-dep-skip-v4-1-f84482d7a49c@collabora.com>
+	<287283e4-261b-4ebb-92a5-14d5d2a2b443@ursulin.net>
+	<20261203103833.0f99048a@fedora1.home>
+	<20261203111718.76144d52@fedora1.home>
+	<PA1PR04MB12199827939B2E9933752769C924B2@PA1PR04MB12199.eurprd04.prod.outlook.com>
+	<20261203130502.3956873e@fedora1.home>
+	<4dc56c38-5038-443e-bbdb-c39475bf41cf@ursulin.net>
+Organization: Collabora
+X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-redhat-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,233 +89,95 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axDIghJxSZK_eoV2@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Thu, Dec 03, 2026 at 02:50:42AM +0100, Karl Mehltretter wrote:
-> On Wed, Dec 02, 2026 at 03:42:40PM +0100, Peter Zijlstra wrote:
-> > > >  		if (task_rq(p) == rq && task_on_rq_queued(p))
-> > > > -			rq = __migrate_task(rq, &rf, p, cpu);
-> > > > +			rq = move_queued_task(rq, &rf, p, cpu);
-> > > [...]
-> > > > -			struct rq *dest_rq = __migrate_task(rq, &rf, p, cpu);
-> > > > +			struct rq *dest_rq = move_queued_task(rq, &rf, p, cpu);
-> > > 
-> > > Don't you still need the is_cpu_allowed() check here? Both push stoppers
-> > > do select_fallback_rq() before taking rq->lock.
+On Thu, 3 Dec 2026 12:14:44 +0000
+Tvrtko Ursulin <tursulin@ursulin.net> wrote:
+
+> On 03/12/2026 12:05, Boris Brezillon wrote:
+> > On Thu, 3 Dec 2026 10:38:54 +0000
+> > Xianzhong Li <xianzhong.li@nxp.com> wrote:
+> >   
+> >> Hi Boris,
+> >>
+> >> I finished patch v4 patch verification with glmark2 on NXP i.MX952(GPU: Mali-G310-V2@1GHz, CPU: 4xA55@1.7GHz),
+> >> There is 7.33% improvement with patch v4, a little better than patch v1 and v2, see per-scene improvement as below
+> >>
+> >> TOTAL: [1591,1596,1593.50] -> [1708,1712,1710.25], +7.33%
+> >> [build] use-vbo=false: [1512,1544,1528.00] -> [1497,1523,1510.00], -1.18%
+> >> [build] use-vbo=true: [2797,2818,2807.50] -> [2877,2945,2909.25], +3.62%
+> >> [texture] nearest: [2813,2835,2824.00] -> [2907,2966,2941.75], +4.17%
+> >> [texture] linear: [2794,2798,2796.00] -> [2905,2972,2947.00], +5.40%
+> >> [texture] mipmap: [2848,2860,2854.00] -> [2931,3032,2977.50], +4.33%
+> >> [shading] gouraud: [2131,2138,2134.50] -> [2416,2431,2423.00], +13.52%
+> >> [shading] blinn-phong-inf: [1939,1941,1940.00] -> [2209,2211,2210.00], +13.92%
+> >> [shading] phong: [1497,1502,1499.50] -> [1671,1676,1674.00], +11.64%
+> >> [shading] cel: [1355,1358,1356.50] -> [1496,1501,1499.50], +10.54%
+> >> [bump] high-poly: [873,874,873.50] -> [936,938,937.25], +7.30%
+> >> [bump] normals: [2914,2950,2932.00] -> [3021,3084,3057.25], +4.27%
+> >> [bump] height: [2773,2843,2808.00] -> [2880,2906,2893.25], +3.04%
+> >> [effect2d] 3x3: [1115,1116,1115.50] -> [1214,1220,1217.75], +9.17%
+> >> [effect2d] 5x5: [418,419,418.50] -> [433,434,433.75], +3.64%
+> >> [pulsar]: [2392,2425,2408.50] -> [2507,2540,2521.00], +4.67%
+> >> [desktop] blur: [326,326,326.00] -> [423,425,424.00], +30.06%
+> >> [desktop] shadow: [1067,1073,1070.00] -> [1189,1219,1203.00], +12.43%
+> >> [buffer] map (non-interleave): [204,208,206.00] -> [205,207,206.00], +0.00%
+> >> [buffer] subdata (non-interleave): [202,206,204.00] -> [207,208,207.25], +1.59%
+> >> [buffer] map (interleave): [324,330,327.00] -> [321,323,322.50], -1.38%
+> >> [ideas]: [577,580,578.50] -> [559,563,560.75], -3.07%
+> >> [jellyfish]: [760,760,760.00] -> [800,807,804.50], +5.86%
+> >> [terrain]: [56,57,56.50] -> [58,61,60.25], +6.64%
+> >> [shadow]: [1169,1175,1172.00] -> [1387,1395,1391.75], +18.75%
+> >> [refract]: [163,163,163.00] -> [174,177,176.00], +7.98%
+> >> [conditionals] 0/0: [2678,2702,2690.00] -> [2788,2863,2829.75], +5.20%
+> >> [conditionals] 5/0: [1934,1934,1934.00] -> [2194,2201,2197.25], +13.61%
+> >> [conditionals] 0/5: [2679,2705,2692.00] -> [2799,2842,2819.75], +4.75%
+> >> [function] low: [2384,2387,2385.50] -> [2565,2596,2578.75], +8.10%
+> >> [function] medium: [1501,1502,1501.50] -> [1669,1677,1674.25], +11.51%
+> >> [loop] fragment-loop=false: [2351,2355,2353.00] -> [2558,2573,2565.75], +9.04%
+> >> [loop] fragment-uniform=false: [2354,2359,2356.50] -> [2553,2576,2562.00], +8.72%
+> >> [loop] fragment-uniform=true: [1562,1562,1562.00] -> [1746,1752,1749.50], +12.00%
+> >>  
 > > 
-> > All hold p->pi_lock, and hence IRQs and preemption are disabled, the
-> > affinity mask it locked and hotplug will wait for an RCU grace period
-> > due to deactivate_cpu or somesuch.
-> > 
+> > After a few more runs on my side, I can say that scenes with relatively
+> > high scores are just too erratic to be a useful comparison point
+> > (significant diffs between runs on the same setup). The most
+> > interesting ones are probably the ones with lower FPS (terrain, refract,
+> > ...), and on some of those, I can definitely see an improvement
+> > (terrain, for instance, seems to get a 40+% boost on my rk3588 setup).
+> > I've also run gfxbench(gl_manhattan), and got a reproducible 6-ish %
+> > improvement there. So yeah, I confirm the container unwrapping is
+> > helping some GL workloads, and for those which are not helped, I
+> > couldn't spot a diff above the usual noise we see between runs.  
 > 
-> yes, that makes sense for affinity and hotplug.
+> I am glad to hear this! Might be the smaller the CPU the bigger the gain.
 > 
-> I'm still wondering about migrate_disable().
-> 
-> Unlike try_to_wake_up(), the push stoppers call select_fallback_rq()
-> before taking rq->lock. If p is running on another CPU with migration
-> disabled at that point, is_cpu_allowed() only checks cpu_online().
-> 
-> Could p then re-enable migration and move back to rq before
-> rq_lock() in sched_non_preferred_cpu_push_stop()?
+> Do you know if the above benchamrks see a reduction in number of deps 
+> after unwrapping, or it is about dma-fence-array/chain signalling 
+> overheads?
 
-I am not quite seeing the race; everything is serialized by p->pi_lock,
-no?
+After unwrapping+self-dep elimination, I sometimes end up with no deps.
+Most of the time the relationship is 1:1, and occasionally 1:2 or 1:3,
+but I've seen anything above that. I also don't think I've seen
+reduction at all (like 2 containers being turned into a singular
+fence), because it's quite rare to be passed more than one container.
+The perf gain really comes from the advantageous pipelining we get by
+eliminating entity self-deps. The proof is, if I'm unwrapping but
+leaving the self-deps in place and forcing a
+DRM_SCHED_FENCE_DONT_PIPELINE behavior, I end up with the same results
+I have without unwrapping, which is expected because a container fence
+is neither an entity self-dep nor a HW-queue/gpu_scheduler self-dep,
+so it can't be eliminated in drm_sched_entity_add_dependency_cb().
 
-Draw me a picture?
+> AFAIR at least the chain is quite bad in this respect, at 
+> least in the pathological case when fences signal one by one with large 
+> enough gaps.
 
-The below patch boots without burning the machine down.
-
----
---- a/include/linux/sched.h
-+++ b/include/linux/sched.h
-@@ -1933,6 +1933,7 @@ extern int dl_bw_alloc(int cpu, u64 dl_b
- extern void dl_bw_free(int cpu, u64 dl_bw);
- 
- /* set_cpus_allowed_force() - consider using set_cpus_allowed_ptr() instead */
-+extern void __set_cpus_allowed_force(struct task_struct *p, const struct cpumask *new_mask);
- extern void set_cpus_allowed_force(struct task_struct *p, const struct cpumask *new_mask);
- 
- /**
---- a/kernel/cgroup/cpuset.c
-+++ b/kernel/cgroup/cpuset.c
-@@ -4305,7 +4305,7 @@ bool cpuset_cpus_allowed_fallback(struct
- 	rcu_read_lock();
- 	cs_mask = task_cs(tsk)->cpus_allowed;
- 	if (is_in_v2_mode() && cpumask_subset(cs_mask, possible_mask)) {
--		set_cpus_allowed_force(tsk, cs_mask);
-+		__set_cpus_allowed_force(tsk, cs_mask);
- 		changed = true;
- 	}
- 	rcu_read_unlock();
---- a/kernel/kthread.c
-+++ b/kernel/kthread.c
-@@ -570,8 +570,7 @@ static void __kthread_bind_mask(struct t
- 		return;
- 	}
- 
--	scoped_guard (raw_spinlock_irqsave, &p->pi_lock)
--		set_cpus_allowed_force(p, mask);
-+	set_cpus_allowed_force(p, mask);
- 
- 	/* It's safe because the task is inactive. */
- 	p->flags |= PF_NO_SETAFFINITY;
-@@ -864,8 +863,7 @@ int kthread_affine_preferred(struct task
- 	list_add_tail(&kthread->affinity_node, &kthread_affinity_list);
- 	kthread_fetch_affinity(kthread, affinity);
- 
--	scoped_guard (raw_spinlock_irqsave, &p->pi_lock)
--		set_cpus_allowed_force(p, affinity);
-+	set_cpus_allowed_force(p, affinity);
- 
- 	mutex_unlock(&kthread_affinity_lock);
- out:
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -2627,27 +2627,7 @@ struct set_affinity_pending {
- 	struct migration_arg	arg;
- };
- 
--/*
-- * Move (not current) task off this CPU, onto the destination CPU. We're doing
-- * this because either it can't run here any more (set_cpus_allowed()
-- * away from this CPU, or CPU going down), or because we're
-- * attempting to rebalance this task on exec (sched_exec).
-- *
-- * So we race with normal scheduler movements, but that's OK, as long
-- * as the task is no longer on this CPU.
-- */
--static struct rq *__migrate_task(struct rq *rq, struct rq_flags *rf,
--				 struct task_struct *p, int dest_cpu)
--	__must_hold(__rq_lockp(rq))
--{
--	/* Affinity changed (again). */
--	if (!is_cpu_allowed(p, dest_cpu))
--		return rq;
--
--	rq = move_queued_task(rq, rf, p, dest_cpu);
--
--	return rq;
--}
-+static int __select_fallback_rq(int cpu, struct task_struct *p);
- 
- /*
-  * migration_cpu_stop - this will be executed by a high-prio stopper thread
-@@ -2670,7 +2650,7 @@ static int migration_cpu_stop(void *data
- 	local_irq_save(rf.flags);
- 	/*
- 	 * We need to explicitly wake pending tasks before running
--	 * __migrate_task() such that we will not miss enforcing cpus_ptr
-+	 * move_queued_task() such that we will not miss enforcing cpus_ptr
- 	 * during wakeups, see set_cpus_allowed_ptr()'s TASK_WAKING test.
- 	 */
- 	flush_smp_call_function_queue();
-@@ -2708,19 +2688,16 @@ static int migration_cpu_stop(void *data
- 		}
- 
- 		if (task_on_rq_queued(p)) {
-+			int cpu = arg->dest_cpu;
-+
-+			if (!is_cpu_allowed(p, cpu))
-+				cpu = __select_fallback_rq(rq->cpu, p);
-+
- 			update_rq_clock(rq);
--			rq = __migrate_task(rq, &rf, p, arg->dest_cpu);
-+			rq = move_queued_task(rq, &rf, p, cpu);
- 		} else {
- 			p->wake_cpu = arg->dest_cpu;
- 		}
--
--		/*
--		 * XXX __migrate_task() can fail, at which point we might end
--		 * up running on a dodgy CPU, AFAICT this can only happen
--		 * during CPU hotplug, at which point we'll get pushed out
--		 * anyway, so it's probably not a big deal.
--		 */
--
- 	} else if (pending) {
- 		/*
- 		 * This happens when we get migrated between migrate_enable()'s
-@@ -2846,7 +2823,7 @@ do_set_cpus_allowed(struct task_struct *
-  * Used for kthread_bind() and select_fallback_rq(), in both cases the user
-  * affinity (if any) should be destroyed too.
-  */
--void set_cpus_allowed_force(struct task_struct *p, const struct cpumask *new_mask)
-+void __set_cpus_allowed_force(struct task_struct *p, const struct cpumask *new_mask)
- {
- 	struct affinity_context ac = {
- 		.new_mask  = new_mask,
-@@ -2858,8 +2835,7 @@ void set_cpus_allowed_force(struct task_
- 		struct rcu_head rcu;
- 	};
- 
--	scoped_guard (__task_rq_lock, p)
--		do_set_cpus_allowed(p, &ac);
-+	do_set_cpus_allowed(p, &ac);
- 
- 	/*
- 	 * Because this is called with p->pi_lock held, it is not possible
-@@ -2869,6 +2845,12 @@ void set_cpus_allowed_force(struct task_
- 	kfree_rcu((union cpumask_rcuhead *)ac.user_mask, rcu);
- }
- 
-+void set_cpus_allowed_force(struct task_struct *p, const struct cpumask *new_mask)
-+{
-+	guard(task_rq_lock)(p);
-+	__set_cpus_allowed_force(p, new_mask);
-+}
-+
- int dup_user_cpus_ptr(struct task_struct *dst, struct task_struct *src,
- 		      int node)
- {
-@@ -3595,7 +3577,7 @@ EXPORT_SYMBOL_GPL(kick_process);
-  * select_task_rq() below may allow selection of !active CPUs in order
-  * to satisfy the above rules.
-  */
--static int select_fallback_rq(int cpu, struct task_struct *p)
-+static int __select_fallback_rq(int cpu, struct task_struct *p)
- {
- 	int nid = cpu_to_node(cpu);
- 	const struct cpumask *nodemask = NULL;
-@@ -3635,7 +3617,7 @@ static int select_fallback_rq(int cpu, s
- 			}
- 			fallthrough;
- 		case possible:
--			set_cpus_allowed_force(p, task_cpu_fallback_mask(p));
-+			__set_cpus_allowed_force(p, task_cpu_fallback_mask(p));
- 			state = fail;
- 			break;
- 		case fail:
-@@ -3660,6 +3642,12 @@ static int select_fallback_rq(int cpu, s
- 	return dest_cpu;
- }
- 
-+static int select_fallback_rq(int cpu, struct task_struct *p)
-+{
-+	guard(__task_rq_lock)(p);
-+	return __select_fallback_rq(cpu, p);
-+}
-+
- /*
-  * The caller (fork, wakeup) owns p->pi_lock, ->cpus_ptr is stable.
-  */
-@@ -8415,7 +8403,7 @@ static int __balance_push_cpu_stop(void
- 		rq_lock(rq, &rf);
- 		update_rq_clock(rq);
- 		if (task_rq(p) == rq && task_on_rq_queued(p))
--			rq = __migrate_task(rq, &rf, p, cpu);
-+			rq = move_queued_task(rq, &rf, p, cpu);
- 		rq_unlock(rq, &rf);
- 	}
- 
-@@ -11326,7 +11314,7 @@ static int sched_non_preferred_cpu_push_
- 		update_rq_clock(rq);
- 
- 		if (task_rq(p) == rq && task_on_rq_queued(p)) {
--			struct rq *dest_rq = __migrate_task(rq, &rf, p, cpu);
-+			struct rq *dest_rq = move_queued_task(rq, &rf, p, cpu);
- 
- 			if (rq != dest_rq)
- 				schedstat_inc(p->stats.nr_migrations_cpu_non_preferred);
+I guess it really depends on what's in the timeline syncobj. If all deps
+come from the same GPU queue, it should nicely map to a single fence at
+unwrap time. If they come from different queues, you might get more
+than one, but my understanding is that, as long as fences that are part
+of the chain signal in a reasonable amount of time, the chain shouldn't
+grow unexpectedly big, because signalled elements get collected each
+time a walk happens.
