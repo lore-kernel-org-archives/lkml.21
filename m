@@ -1,100 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796310329;
-	b=Ukqs9t0mTCD5InBv1HzkMZCl0jlLajLtJE4pBlG0sXrCCOCzRQTmwBHxI8+r6VgvLOWN
-	 kZt8k0V75kygnhM7OTnfXE0/SIG5aCb128KPsnNDEByuVQjgcmaB2WO5zvhE9RLAGSook
-	 w8eTCkNbGeqiiBnUJKTn9n7XWRcWwfXHkXDTTVAymBXnq7EmhXQH/BMUcfr20q8L4OiTa
-	 Y0W/pcDXurjsRfSGQsy6+BQcuAgtAtsP13c38MLW3CNH6Xvj4NZYrf1jRjOE9PCWYHtKM
-	 va/gGHnIv9FHQ+exxmU1/bkZO45oGbYb9V5JpsDzcAWcsEvYsnugMdG4ApfwKDlNxFw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310329;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=/PO3Vf+Fdysxs2mCQYKBrg5HIY31eVHzT2V5D+Rx230=;
-	b=tMYR3h5FjuVFwpxOivmauG7caGbA+pexeqlYzlaXl3LYCcQZr7jMQUXvZWzr2CGJKVF7
-	 id0OaXZnUuflPICpZjdnN13WMexVF9znP+mCme4qtY5fNDfr+5TF8E/G8x3QwHXQBwrvb
-	 7Dc/+GJIjWA6ZYk4yszCqABO9b1CbDAiZogZOHsTk/GG2vqGLrsRJ3GGZ66F9yQ1/oFE8
-	 A1O9UUKAWTeLbHBDQtgGz4xe8wkXBX8+Vb69Pd/qAI5bfjoFuSyk9kXGivL+N0Yk/erh9
-	 PB/dYgFQ3Y2JlcAJPNBXTB7L3YKvmwQvk2XG+IEeXfWZWB7Ze8EgZ5aQgYP7ocXwDow==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYiXuTGq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=68.232.154.123
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796310352;
+	b=PEkF75HHeNeqRZXJwlGB99/iDhkWDTjwZ6nqBl0pmPjVJX61hBDcnD1vmKrMy/PaXvx2
+	 bCJooJUCO2nbgl5bzp/wZuwXpt7SzUSGoHH3jjX4ZdwZ4JoLXtgvBJ9lQBO9w6kOeK5t+
+	 I09tIi68NWBM+R2Z1wJkCI0R+0F15hjI1jpweYld98XBYsmQ6kAfrz0JXVNQq2oDMPvfi
+	 pvAJxa6YJF6xswEHjAXayoEKlIHVOl25JnX1Htm8DpU1GT3xJDUP3IR0X9cul4Iqbj8wq
+	 tyqgtCp2OkqGg/3YLprVq8P45xTjhZCl/kNwY5OGOmH8TZ8qmI4WjXoLUIDJMrrbHgw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310352;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-Amp-Result:Received:Received:Received:Date:From:To:CC:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=S0ghRSHtcJcgEWHRKlR3l0lm8i/+lMymn27BBFGaDLU=;
+	b=OY777PI+aysuQHVzVlsMcnS8kbwk+EcCiQkZz9nyawdj3eaqOmVkrltaXIVTtXGfzm1j
+	 wt9D6Yke0Wtk9624URlp1hodi17CyaJbU2eIq2/7tL6wTnUge+nLyucO93XevnOcMnsqA
+	 VRf5/WLne03NgpK/5zSsXaHr8Y9Qo7cwoyhDMsmWvlZTrbs5ZoOFcw5JuaK47E/Ttx/GN
+	 J79l/EMMx4VZiZfmEzWAfJw2VyvDYo8phH2VDyvDka3Y8ddxEhbwgWKjVcD40+cznb+go
+	 XFBKjJVA/j1cZ/NqfJO5ivb52WCaQToob995omwT2wGJuP5WLPGcdVGsGSpV8zknEug==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=microchip.com;
+	spf=pass smtp.mailfrom=microchip.com;
+	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ip9bLNY0;
+	arc=none smtp.remote-ip=68.232.154.123
+Received: from esa.microchip.iphmx.com (esa.microchip.iphmx.com [68.232.154.123])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60DF8606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:05:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60DF8606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1EAA1606A32D;
+	Thu,  3 Dec 2026 15:05:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1EAA1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lYiXuTGq
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c515369b627so1670149366b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:05:29 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796310328; cv=none;
-        d=google.com; s=arc-20260327;
-        b=TyTijO7Z0f5T7BfZ0dQxkAWaoQEB3FIazWZVMN1E5Ux6wiW5kLqv5S1Dk9V/RvmeBg
-         +p7es8Q1dj1dyz+jpLv1yj36RkifonHqdxfugIkZ/3WOmulf2fdkHFKvyRaUSzHM6gH+
-         TW8O2e4tFrItL+2UaPXUftQQFD2IcdKfb9gaVHLhXNDB4+dLDTS5Wb5Roa32EAhqvM++
-         YvDB45dRgG2rXUMe3+rl4gG0wCGQizjv6/H7LK1K+4nsPUSO3L7SRxdJgKhH+jwRoQ+c
-         /fW9dgAE81XXG6phxozL90//1Se9sID/094I/75pMuTCnMC+y41OTdVw3ZOFUmBJ+S2e
-         fY+w==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=/PO3Vf+Fdysxs2mCQYKBrg5HIY31eVHzT2V5D+Rx230=;
-        fh=LYFbv9T5OXBEBzEVtqOy5aM1jThg9mEnTwVjBLBkMJQ=;
-        b=Ojf7hyphHKVQ+Z+QpK2Ha3Th1+4DGnbCfVvATctlHOyZedj/X4FXmEwD4RGayLL0hn
-         LPuc1X5LXpZJTLgLfqm711YV6AdIaloErNEPoyOadJWen7Vr0Qn4ecmFWMC0notNqIFB
-         HyJQeXXMpb7IvPlO7vt3+34i//YilhUKU8oYvrDtS5HCE3S/QwYCrZ9WjOTPNrZMCo5W
-         Hbw+LBX8Bas2CSXQOKBztr1ZcvTVHgfEP6OXEa8WQkerto9TESRdIgSEu1nWHHQLQCz2
-         +Sgq4sf6A8j1lYAWRLYoZi/pzVgtJAAA0kY1vhMY61Gt5e7APb2LrUl2FhdF5I3p1Ray
-         LDFA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796310328; x=1796915128; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=/PO3Vf+Fdysxs2mCQYKBrg5HIY31eVHzT2V5D+Rx230=;
-        b=lYiXuTGq59SkBGFQouG+ChzmhYdY2hG/olV1Ykx2546nsBCMGYQ0O+kwKNAEFHsGBb
-         meOIC24gvZPV35rpiZLvggyRE5MHBHtXGFLck8eAfPJqU+1FgKYlWSqRXcZv1MZ475qk
-         0nTq33j4ESCL2jDuOxBkNAdhMOjZMlogfMJDR5HHwWqtOqUqMRwLzCgtrJX+0rouLVMi
-         u50jTBhDYpRbA0PpJuPjuoNqCy6Z/j6DHaEPoUDWeeEyoSPSuLZFyCYLDn9x8K9b1IAl
-         Dc2XSB2z2De3V2ogVo1o5pFIhYFvDr2VGw/6J4pA5N5lQxCAjf6/31/pXUnnvUJfFQoA
-         Ilkw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796310328; x=1796915128;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=/PO3Vf+Fdysxs2mCQYKBrg5HIY31eVHzT2V5D+Rx230=;
-        b=xeOYG/kdV5dyGT6MCO5cNuLq74MPopNKeAL/oHjZroV9EPwLElSrTnwo+CTrWoLmYG
-         mea4dDG1oMpmEGzb+LjxrYpdfieW8OMfDetWo/T+P45z9AnK2few4tCjsvqmokIE2VE+
-         OK7Q4chZkPPPoWQpt3fnOkv044PxDSmFHBdWkO8q1rUE+iFUBTDS7qmIOY9MB/wmiTQ2
-         fj518b6qS8JUdXjhwE1S67a3wE/LTM7+k9DvOsu6ZrlAZdgjqhIj2+KOYKiqyRdUI1zF
-         i3M4EOyqa5jesIJlnCY3r2VOaRmv5IN3OvkP2N/LApx+zfqQmkBn97TErrnsI7uETQhC
-         shgg==
-X-Forwarded-Encrypted: i=1; AL+hErFu7MgmEh4jNVWv9rPxA7zU92z9i/mgSdm97A5yh1SLDaTT+xkTZWmRC7zmr3o+jZEVFBWd6YZLzyoIwXM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8ymEsDDJ4IFGvDQs+IHLfyrpmU5kDsXgsHiZf+xqLMgid+Lxxh
-	AOj/n4znTB6Yt5eEt9pJkpv/FDOiAuC5oAptlGXfKHtSB4Ui45OZwL6JLBDez75vbCQDJyJ8w5C
-	FUioYp2jz36A7dcWF1EyUSFhDPSp93OU=
-X-Gm-Gg: AZFdTZfuo8/ElO/M98rffJOeHRlgermogQHtrBaAdoQCUog4jYj3Jr4x2dke9PfRKoY
-	IAuc6vNjEgFCBPUj+Qjvt8GZQbZEnrzgIYXa8pPOAjetMmSG+P23gO/UPNXlEGwseFYs+x51AUI
-	QKMYrqlJ8B2+7cAj7laZsZkhVG3+ef6OJyHc9u+taqB9WMIvWuMNRabRxXknovGBVTK7JhRt9i8
-	dLX33MMUrXZBWQg+x+nv0u0+tvxP3ti/S7uQCOW2KUBA4KH2ZR3ChpFmVBVadhDgF0RJE+ZqevX
-	QyyjlVP1YYgJKZlf1ePob20fGlTU3Z4kdg3qWSzeq+6FgF3efSIWOg/GQ5HqL7JYmyC/c8HK7Ds
-	hlAflwUkjcb382JY5+4miJ9UaN/OjyxcUzluExIgDOqiaDphHUIV2d6g2dKy3RYHAUOqeFA==
-X-Received: by 2002:a17:906:1103:b0:c41:1e13:4ba9 with SMTP id
- a640c23a62f3a-c513a52dc83mr2626962366b.6.1796310327468; Thu, 03 Dec 2026
- 07:05:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=mchp header.b=Ip9bLNY0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=microchip.com; i=@microchip.com; q=dns/txt; s=mchp;
+  t=1796310360; x=1827846360;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=J0QVzZFGGxuT6e+Di3htab7DBZ7vMTIe5oCs018iVgM=;
+  b=Ip9bLNY0iGmJSBzJ0Hom0UPovVffxbfSd+nNmXYozZnjrmESAEC1OfMX
+   KAMda8+j1p3IzSbVv4Ay6auPLxhWLX/Ow5sxMLC6VCGgJSzWnOux7Nn+k
+   TTgqpC1wbkjJ0kEunGPN43uPWB7ZHtQtnnz36x1hQJMkr+jNUze47X2i4
+   FJBj3aM2NpWQsT6U0C+kMASlAqbG4vTkTyRSQy3AephJaieFGz0k12e5E
+   91FxnP+GkBfIHWrO50PNfKjYDSQqWUKGJFUuKkF5cY69b6JvDM0Unty1E
+   qBGw+dApWEzRGq0jQ16M50uXr1wLZf57ysEhSkwnz0gvivZICzlVqB9Fu
+   g==;
+X-CSE-ConnectionGUID: aQz01xlTRnewyFiXwOmibA==
+X-CSE-MsgGUID: u65kE7Y4TpKBf6N2m+EF7A==
+X-IronPort-AV: E=Sophos;i="6.29,248,1794898800"; 
+   d="scan'208";a="234433924"
+X-Amp-Result: SKIPPED(no attachment in message)
+Received: from unknown (HELO email.microchip.com) ([170.129.1.10])
+  by esa6.microchip.iphmx.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 08:05:58 -0700
+Received: from chn-vm-ex03.mchp-main.com (10.10.87.152) by
+ chn-vm-ex1.mchp-main.com (10.10.87.30) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.2.2562.57; Thu, 3 Dec 2026 08:05:50 -0700
+Received: from DEN-DL-M70577.microsemi.net (10.10.85.11) by
+ chn-vm-ex03.mchp-main.com (10.10.85.151) with Microsoft SMTP Server id
+ 15.1.2507.58 via Frontend Transport; Thu, 3 Dec 2026 08:05:47 -0700
+Date: Thu, 3 Dec 2026 16:05:46 +0100
+From: Daniel Machon <daniel.machon@microchip.com>
+To: Ian Rogers <irogers@google.com>
+CC: Horatiu Vultur <horatiu.vultur@microchip.com>,
+	<UNGLinuxDriver@microchip.com>, Andrew Lunn <andrew+netdev@lunn.ch>, "David
+ S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, "Jakub
+ Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<llvm@lists.linux.dev>, Elkin Cruz <elkin@google.com>
+Subject: Re: [PATCH net v2] net: lan966x: Free skb when PTP TX timestamp
+ request fails in xmit
+Message-ID: <20261203150546.rhaq55k3igtbdbd4@DEN-DL-M70577.microsemi.net>
+References: <20261201174325.1434854-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,68 +83,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
-In-Reply-To: <20261203104244.1015716-1-a.s.protopopov@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 3 Dec 2026 16:05:15 +0100
-X-Gm-Features: Aa3M54qAMSgJDd6JCBOKrccdwximbfS-t-THwwJ1d0sxpzr_echVwAtlfyrUdn4
-Message-ID: <CAOQ4uxiK4fFWXXjfT00HKX2Ew+ns=MxT8jKGVYwnhz--M-ZFtg@mail.gmail.com>
-Subject: Re: [PATCH] ovl: put the copy-up credentials when the copy_up hook fails
-To: Anton Protopopov <a.s.protopopov@gmail.com>
-Cc: Miklos Szeredi <miklos@szeredi.hu>, Christian Brauner <brauner@kernel.org>, 
-	Paul Moore <paul@paul-moore.com>, Stephen Smalley <stephen.smalley.work@gmail.com>, 
-	Vivek Goyal <vgoyal@redhat.com>, linux-unionfs@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <20261201174325.1434854-1-irogers@google.com>
 
-On Thu, Dec 3, 2026 at 11:31=E2=80=AFAM Anton Protopopov
-<a.s.protopopov@gmail.com> wrote:
->
-> The security_inode_copy_up() function calls the inode_copy_up hook of
-> every LSM in turn and stops at the first error. SELinux and Smack
-> allocate new credentials with prepare_creds() and return them in
-> *new. If an LSM which runs after them fails the hook, for example a
-> BPF LSM program which denies the copy-up, ovl_prepare_copy_up_creds()
-> returns the error and the credentials leak. Nobody puts them: the
-> cleanup of the copy_up_creds class skips error pointers.
->
-> Put the credentials before returning the error. put_cred() accepts
-> NULL, so this is also right when no LSM allocated them.
->
-> Fixes: d8ad8b496184 ("security, overlayfs: provide copy up security hook =
-for unioned files")
-> Signed-off-by: Anton Protopopov <a.s.protopopov@gmail.com>
-> ---
->  fs/overlayfs/copy_up.c | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
->
-> diff --git a/fs/overlayfs/copy_up.c b/fs/overlayfs/copy_up.c
-> index c147ad155b79..6195e5d47174 100644
-> --- a/fs/overlayfs/copy_up.c
-> +++ b/fs/overlayfs/copy_up.c
-> @@ -732,8 +732,10 @@ static const struct cred *ovl_prepare_copy_up_creds(=
-struct dentry *dentry)
->         int err;
->
->         err =3D security_inode_copy_up(dentry, &copy_up_cred);
-> -       if (err < 0)
-> +       if (err < 0) {
-> +               put_cred(copy_up_cred);
->                 return ERR_PTR(err);
-> +       }
->
->         if (!copy_up_cred)
->                 return NULL;
->
-> base-commit: 7475ea8b58616b33c04afb976cf0fbaad9dd63fb
+> When all LAN966X_MAX_PTP_ID timestamp slots are in flight,
+> lan966x_ptp_txtstamp_request() returns -EBUSY without queuing or freeing
+> skb, and lan966x_port_xmit() returns that negative errno directly from
+> .ndo_start_xmit. Because dev_xmit_complete() treats negative return
+> values (< NET_XMIT_MASK) as packets already consumed by the driver, skb
+> is never freed or requeued, leaking the sk_buff and its socket
+> sk_wmem_alloc accounting (which can eventually stall the sending PTP
+> socket once its send buffer fills).
+> 
+> Free skb with dev_kfree_skb_any(), account the drop with
+> dev_core_stats_tx_dropped_inc(dev), and return NETDEV_TX_OK on failure.
+> Using dev_core_stats_tx_dropped_inc() ensures the software drop is
+> included by dev_get_stats() alongside lan966x_stats_get(), which reads
+> hardware counters only and ignores dev->stats.
+> 
+> Discovered by compiling an x86_64 allyesconfig kernel with Clang's
+> -Wimplicit-int-enum-cast and verified by code inspection of
+> lan966x_ptp_txtstamp_request(), lan966x_port_xmit(), and
+> dev_xmit_complete(); Gemini assisted with auditing the warning and
+> drafting the patch and commit message. The issue was not triggered at
+> runtime and the fix is compile-tested only (LLVM=1 W=1 -Werror) because
+> Microchip LAN966x hardware is not available.
+> 
+> Fixes: 77eecf25bd9d ("net: lan966x: Update extraction/injection for timestamping")
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-Hi Anton,
+The v2 looks good.
 
-A fix is already staged, by the LSM maintainer:
+Thanks!
 
-https://lore.kernel.org/linux-fsdevel/7695c09e696343176f9d1e1c3a3f4105@paul=
--moore.com/
-
-Thanks,
-Amir.
+Reviewed-by: Daniel Machon <daniel.machon@microchip.com>
