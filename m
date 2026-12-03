@@ -1,60 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333929;
-	b=KVeagaRxkIHBfE9kM9i/SusVVRmUF4l2J4HOvmqY1P+/yM0YN8OmOgY4k5J7uhqnzLfa
-	 M3N8sWgP8ufRCZWR39KG+9t13c9q2Hzy1CCvCuHQpVXz7Vc9tMTNsG25LnX2pyX1Yjjc2
-	 RM+408qx9pMHKJky4YW/101dzMmTrvnufnnRCVAPOem2eToaGyoP+TGCSvKUU5l3kRw5+
-	 8eqm4f923tvMxJK8ubIwE61AnuZj9DqlBH5iYKbkqqCneqH/cZjf6WW/i99gA3g1dPLlF
-	 4igrkbRQGQcXqAjuJ5gB1YK7Qzuka2I2aMIE2bUpgCPp1+wxwiO8mxFEP0INIVvzECw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333929;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key:
-	 Autocrypt:OpenPGP;
-	bh=5AUlQJuHVuQUoAUTp5joDGn99XknjQAP/5KQivUNGsg=;
-	b=Fd0Rqiszv/0OKWkqVSZQ/Vb8Ccahhb815BfL1kqw8J6gMMD4asfDn/06Drjvr62iQswp
-	 xhbzwVLNLxRRf/CLkRtSusLwXW2drZkaZ408F4omwNcV9Y/8f/wBod2UUFuA2++f4B1Df
-	 nR9Hftw6cEmjpOdUVJedKVlYzgSYxNpXJSTd+ruWzi/ZBxdzY0JmpNGyzkEZ0QqXknFGx
-	 Sj6he0qh0yeEWDEAJdIkRVYoyifdrG6TI0SnLg/s+IXvavXTWOIYqE/N3KqAfEBZ90O8I
-	 26F0WZicAOzkDtUVkPGhRH9GaQRbJqT2CMSiRQfhtLdTMLdPNWdoNsXUA4/R71tGQVA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.de;
-	spf=pass smtp.mailfrom=posteo.de;
-	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=S+DMtMNw;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796333988;
+	b=RArpnziETUm6DDeaRCyBtvU5qUywoOY6Z+D1fipErXcUq9q1KpktEg2y66G5GTqknJNy
+	 BU5byd38Pzjh3bzrmBOHkNJ8R7XteDultHd5xhCyhbgEFcCWDrbMl2Qb2t0D9EHhrwn9Z
+	 s7vo2Nd3YIZJ5Pq284fuyc9FrnQHWWuSm7HCq1scsF7JIvTxCLic7NsOz6GYOOsnwqLx3
+	 +KbAMLwKRMPRsY2riSdk7eONgi9e3QSZJaDGp6tT23BlTl4SH/M12B4h5DAZXu+ofIPWW
+	 SRTCD+6hblcKxgobu+C1P+q37YUxQqyJBW1C3DZeLtJ69dI1ed/kvRIFoJv0n7d3J2w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333988;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
+	b=mnqfDl1Uh38fyjD7WGUECmRV7ol2vfQaoMgcEr2P+BPPDv4M56Re5Ov/XgtMUb6fL4A5
+	 MFpVkJ2qCVwKI4dVVSXb2X9vYOSPCJOVUuNGt1o2oebQDPW+/PiQbziVKclmPubw6XgHI
+	 QuA1egDtDmElc6MWKlc0b6ZYWIwhUNT1GsmiRQQd29yi7HqxGc1hjPWRC4/U++St4k9kG
+	 zTRzWieO6eArUd558bqNnoijpWUC6tzTfXIzdsBwi4STS2VYFA6GfZsaKEgcAyTjM25Ym
+	 mKidcKgV2OYgD29iUWw8LEgYaMOvvv0Mu8Ys+/4xog5n2j0NTevNhBPoPhZcy+QsQGQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mt9czhT5;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BED606A333
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:38:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BED606A333
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 844D1606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:39:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 844D1606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=S+DMtMNw
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id D3BF024010E
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:38:47 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
-	s=1984.8680eb; t=1796333927;
-	bh=5AUlQJuHVuQUoAUTp5joDGn99XknjQAP/5KQivUNGsg=;
-	h=From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:To:Cc:Autocrypt:OpenPGP:From;
-	b=S+DMtMNwPu5QPw6AoT6pGHwB94fGzYSECQhb6uj+8FzKEPGwWXkF63QvA9xpqGcJ+
-	 18S7xUvPAIMPZ6QPKppy1I+j253HbEYnKsEUMAZSS+a9hRGKRFbmrCE1ZmTli34OrY
-	 i6vBRZDwDMZmzq3dK1KzcJJXJwm2qPP06WkZfvHOjV0BX5D7U2bFQVQWG8J3j0/46o
-	 yRqRD7/w+ZPD+L50L3sADcfTatCcwRrsvw6qjQy3OSXpxaMZ7NuuP2RRGPHlJbFx0D
-	 Tf7kARX/Osm08isnmP+yJyNeyJG40DvEGJ3I1Knvazp6EuC983RHQIJNqWdqR3N5No
-	 tkDc+mE9LUCnw==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jgSg76py6z9rxF;
-	Thu,  3 Dec 2026 22:38:43 +0100 (CET)
-From: Markus Probst <markus.probst@posteo.de>
-Date: Thu, 03 Dec 2026 21:38:46 +0000
-Subject: [PATCH v29 4/4] MAINTAINERS: rust: leds: Add rust abstraction
- entry
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Mt9czhT5
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-7f4dda21facso35837a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:39:48 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796333987; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qW+6TNAUYPEnt40c25mWgqG1MayrlRmqWep7I+PFQSeDbFw7C99soDx6u7gU0a9ng3
+         2up+ZRY3LJuURjiVcW/xuM4MmslTTPuBbqJdL7u34LrHC8zbdOOss2oWELzgq7kdB4KV
+         aRiCrXzni1i9JUJkHDJleICfLUP/XyLmsvFAIenM6AoU3wJS/egdcSIxlbB6VfEHFAn5
+         uIhzbN6slBChb/iAxhcCv9GNjAUWT0ABuVvHxNJa7ixHnSqmzliPVmnQP5o5AF43aThu
+         5sduV/SNgSTg4y1UGliHYF8OaJL5dGFSOIuAgmBpErbBVgWVlQcVJ/Tv0Ks+cFZKDqNL
+         bB8A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
+        fh=ZT3FAjMmWhuFi7q5dHJDAxBobKs3RKh1g/gNyeQdHPE=;
+        b=WOwbaorewR+H0aJvnticATXhsLiQz2y17lELPdqooJzO9aCQd4LnSeheQrjl2mnZn2
+         vs3aSz9Ze3RoJFbmH0DrPvjzGJjtK16hJPMCuOtwhwvSsOOeEKxnX4hgOiqwH7JEnHOi
+         c4//aKpumQWD9psPcAkbt0zm+DAWrVwZRnGIVUHjyxswUq/jyC0SCi7tu1+lbgHYHW3F
+         dmJE7fLB9ib9h//qv5xDm8qFX9hD2++uF80u7vbcDBVFSHlMTXNg2igetp8qJVvwswfQ
+         7mtD02hDbqDYQ7at6SDArnUF0teJVC+p9EYv5izvGI0Wu6aYht5xH4QGo2cgZbIr1r7/
+         25ow==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796333987; x=1796938787; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
+        b=Mt9czhT5IOGLyyljyF1Dpr+IYvVkwlEvwHFIzfmfGNg/VfRUHMtkDfNfwzSl32abxb
+         hls4svKKWFny4ev3CKjAuAW4MbnKelvDW0cPjH5TjUh+EYZH+WyJBnMrFNbYulhq87KH
+         ZCLhFKEg7xIBY4WvxjjRBYCALfFe14QXm3Z320jnxYCSoO8Qab1gyr87ZUBaj0NR4H3F
+         3aLe48HKfYqzy+HoXFI01sUPpIYOdZJw/yZfnHB5egfE5zQolC92yntiBDvmYJpKg1e3
+         0/AdbV8lJBNgVhRugWv8oaWbVL0SdJpLNyh0l0tNvOvnzeNnL4FVPvc+1f9rjBwBg6tm
+         OOVQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796333987; x=1796938787;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=HrUiqkZEb+SxjnLX8ZSaOB6bfSpou6Em/c/7i5hVCLU=;
+        b=10YKgTveUnpKJarlaY5fiaeKgLyPU08CMQ5id1RmmqTNfi746sDKGBcrjE99hTLlsO
+         g208u9AFlqlbBSb+M2NJcnxCkTOUbCAz8P3BC5lFetWL/kHeY9BdGODzj8XXxuqHYTWa
+         Mt0NlmKRq23rtyTi5GYa3PIeSm1qYHoqw8Pv2XGu+wdaayuLU4Nv1bu/MoXxmoFiB6H1
+         J4ZekLdhhCXcxm83mBS90pPV2XSVcp29ZoRGhtI2g0WH4nSnFQ8PltkDGxIaqx+TvY9a
+         l0F1q2UedUfLgr52gk9yhB5U7qb4jmU6F3EXdzrUnj5brfG878ZCupuXkA3t90ovLphK
+         WUJQ==
+X-Forwarded-Encrypted: i=1; AL+hErFGZsA9EfZszZYSIWP+Fd5+fERT6aOrBm5CzuOCTTxhAj/hqVDZo6eSJjFjBg6PkBQhdebzRV4nVv+aheA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/ApJDPLRXSj0fU1Kwe1C84Ear1oitJ9PntLrKKjvHTghO6SST4
+	1mbEzVn935VpFqHoobrCyr2MgqDnZT6GfaZKY8c32Rjs3ujeaNm0txIp6cu6juqzDhMx98xmyuC
+	7t2Busw26GENSSTMcSjtRHpqZx0740cE=
+X-Gm-Gg: AZFdTZfdkbb+NJYN1ei4WaVS7uM7vjyNfSxTVZJGQ3mrb/KOJHaRNpBlld0W01yNcsf
+	pMKPa0P6DAt2/0ZAog8oTPZttuUbDte4Z3ycdPwbgxhiHLQ/29+Jta8AaO0wHhNvMDXzwI2woYt
+	FslFmtVCaEZ1DIJOMioRh0ehSpl6FR1bP1ry3CWOc8K8ob9/4MGdG2HlTOfmguXtbXL0e1kZ2G6
+	+eVtKgfyMDT+za9amj7aKSE6ryVpyGj0jIgL59Hf1ZDYKHdbsyL7fMyr/mhg0sAc67EaMuan5JD
+	gDcJLCjzmzVGCRNTrga3ZPqTWLKdtWLP1iM9vXNHG39pYnD0nHsK+/WzRwhMlzCkBHBGUGwL8Ez
+	5OW6P8CWqkPc+2JXy0og8UDDTruR8hzi8IsYo7/pVubrwAZRAqaJhGoNLcnXoyjmFR5zI+rPiqY
+	jlG1GbF9luZsg2uIUKB5eTNOXIBKuwMz4d/MDSQsycRxZeuRVOVPOw6NLbN6g=
+X-Received: by 2002:a05:6820:5291:b0:71b:c1a8:c624 with SMTP id
+ 006d021491bc7-71be2d0c596mr2965081eaf.2.1796333987377; Thu, 03 Dec 2026
+ 13:39:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,120 +105,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-rust_leds-v29-4-dc8a8ccb96d7@posteo.de>
-References: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
-In-Reply-To: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
-To: Nick Dowsett <nick42d@gmail.com>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
- Miguel Ojeda <ojeda@kernel.org>, Alex Gaynor <alex.gaynor@gmail.com>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Ira Weiny <iweiny@kernel.org>, Boqun Feng <boqun@kernel.org>
-Cc: rust-for-linux@vger.kernel.org, linux-leds@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org, 
- Markus Probst <markus.probst@posteo.de>
-X-Developer-Signature: v=1; a=openpgp-sha256; l=693;
- i=markus.probst@posteo.de; h=from:subject:message-id;
- bh=CABVNT4OvvsE8aTWkYND7/Mf4T6XxscTalxkoz8SyN8=;
- b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEeFXZ4bkKp58Mg3SiQpn7+L+gmm8kV5kUkxcj
- 80Aj0euOySJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxHhVxsUgAAAAAAEAA5t
- YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9L6sw//eteAX81B3PTLFfQN1HPjoUTxh9zLbO7
- qw+5gY8dUFHOEo7Z0wchcAqAkDemN43jDRrTsStf05/OsReEP3KS67LSFrX9zVPMFlw1s6LzhGt
- NsADDUyXG0KISPybt1JvdUWWRxevswGA8/w8PPicc/eU/JVsF098hfOREip8MZh5WuedwwRjvcR
- ewpV3my2szstVfk2Uq+LALFode1Q8gnJzIpTxNJTHknGmsL9zjnxxCezVEAWHzIw6YF4/KbPUhw
- wBfFP1jfqVD/eN2GHyxmhYczgq+bc305oRLqTcNNKFSZjf9nHI1oK8rlSRJEK9VgVMx65Ark9wY
- 5tYL9jtVoj0W0XDl7JHsqdhpxmpWTT4BNGKpeZJxcAIUXrO9txUQh1z9XkUi1ZZZvCXfyh8NT/e
- biF1a8FqoEpOv1DTctNrSp37Fo7WvX8rJUtKbb155J9IwF75Rel91Lv8ttJrHU1wXZSeThYXAxp
- SY7J2GI21uwDVk6BdkN605mu2rbNQ4S5M4TInPkRkhIIUydHdKTv9TYopsJ5/IDhfgtJ2G9SKcg
- ih91yW5pg7AT4uRHgcGVe71Y064jH31Ukidm8E3wL9a37M5aI7fA5CiSN6lNbuJq1t4c2bIs+GN
- b2pWFbJBIUlN0j6r/sgJLoPzYdrcMYvHOWSVS3y6D+SdYfpX6dnY=
-X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
- fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
-Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
-  keydata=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
-  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
-OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
+References: <20261202212247.2174902-1-julianbraha@gmail.com>
+In-Reply-To: <20261202212247.2174902-1-julianbraha@gmail.com>
+From: Alex Deucher <alexdeucher@gmail.com>
+Date: Thu, 3 Dec 2026 16:39:36 -0500
+X-Gm-Features: Aa3M54pNhhXNLgwbbaDsh1x2rInHcnIoPcyZtpxv5-A_FFic-te4J6Q--PuZ2Ho
+Message-ID: <CADnq5_MRZJAtgp8Uh+2oQBXP+jYvQbDy+O3gvvACokz5NmZGXg@mail.gmail.com>
+Subject: Re: [PATCH] drm/amdgpu: cleanup dead dimgrey_cavefish_reg_init.c
+To: Julian Braha <julianbraha@gmail.com>
+Cc: alexander.deucher@amd.com, christian.koenig@amd.com, airlied@gmail.com, 
+	simona@ffwll.ch, linux-kernel@vger.kernel.org, amd-gfx@lists.freedesktop.org, 
+	dri-devel@lists.freedesktop.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Add self as maintainer.
+Reviewed and applied.  Thanks!
 
-Signed-off-by: Markus Probst <markus.probst@posteo.de>
----
- MAINTAINERS | 9 +++++++++
- 1 file changed, 9 insertions(+)
+Alex
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 84cb98ef4c49..d4fc9f48db34 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -15144,6 +15144,15 @@ F:	drivers/leds/
- F:	include/dt-bindings/leds/
- F:	include/linux/leds.h
- 
-+LED SUBSYSTEM [RUST]
-+M:	Markus Probst <markus.probst@posteo.de>
-+L:	linux-leds@vger.kernel.org
-+L:	rust-for-linux@vger.kernel.org
-+S:	Maintained
-+F:	drivers/leds/*.rs
-+F:	rust/kernel/led.rs
-+F:	rust/kernel/led/
-+
- LEGO MINDSTORMS EV3
- R:	David Lechner <david@lechnology.com>
- S:	Maintained
-
--- 
-2.56.1
-
+On Wed, Dec 2, 2026 at 4:23=E2=80=AFPM Julian Braha <julianbraha@gmail.com>=
+ wrote:
+>
+> Commit 0d055f09e121 ("drm/amdgpu: drop navi reg init functions") removed
+> several other navi register init files, but seems to have accidentally
+> missed this file:
+>     drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
+>
+> It is not referenced in any Makefiles and not included by any other
+> C source files, making it dead code. Let's remove it.
+>
+> Signed-off-by: Julian Braha <julianbraha@gmail.com>
+> ---
+>  .../amd/amdgpu/dimgrey_cavefish_reg_init.c    | 54 -------------------
+>  1 file changed, 54 deletions(-)
+>  delete mode 100644 drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.=
+c
+>
+> diff --git a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c b/dri=
+vers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
+> deleted file mode 100644
+> index e9f177e9e3cf..000000000000
+> --- a/drivers/gpu/drm/amd/amdgpu/dimgrey_cavefish_reg_init.c
+> +++ /dev/null
+> @@ -1,54 +0,0 @@
+> -/*
+> - * Copyright 2020 Advanced Micro Devices, Inc.
+> - *
+> - * Permission is hereby granted, free of charge, to any person obtaining=
+ a
+> - * copy of this software and associated documentation files (the "Softwa=
+re"),
+> - * to deal in the Software without restriction, including without limita=
+tion
+> - * the rights to use, copy, modify, merge, publish, distribute, sublicen=
+se,
+> - * and/or sell copies of the Software, and to permit persons to whom the
+> - * Software is furnished to do so, subject to the following conditions:
+> - *
+> - * The above copyright notice and this permission notice shall be includ=
+ed in
+> - * all copies or substantial portions of the Software.
+> - *
+> - * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRE=
+SS OR
+> - * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILI=
+TY,
+> - * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SH=
+ALL
+> - * THE COPYRIGHT HOLDER(S) OR AUTHOR(S) BE LIABLE FOR ANY CLAIM, DAMAGES=
+ OR
+> - * OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE,
+> - * ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR
+> - * OTHER DEALINGS IN THE SOFTWARE.
+> - *
+> - */
+> -#include "amdgpu.h"
+> -#include "nv.h"
+> -
+> -#include "soc15_common.h"
+> -#include "soc15_hw_ip.h"
+> -#include "dimgrey_cavefish_ip_offset.h"
+> -
+> -int dimgrey_cavefish_reg_base_init(struct amdgpu_device *adev)
+> -{
+> -       /* HW has more IP blocks,  only initialize the block needed by dr=
+iver */
+> -       uint32_t i;
+> -       for (i =3D 0 ; i < MAX_INSTANCE ; ++i) {
+> -               adev->reg_offset[GC_HWIP][i] =3D (uint32_t *)(&(GC_BASE.i=
+nstance[i]));
+> -               adev->reg_offset[HDP_HWIP][i] =3D (uint32_t *)(&(HDP_BASE=
+.instance[i]));
+> -               adev->reg_offset[MMHUB_HWIP][i] =3D (uint32_t *)(&(MMHUB_=
+BASE.instance[i]));
+> -               adev->reg_offset[ATHUB_HWIP][i] =3D (uint32_t *)(&(ATHUB_=
+BASE.instance[i]));
+> -               adev->reg_offset[NBIO_HWIP][i] =3D (uint32_t *)(&(NBIO_BA=
+SE.instance[i]));
+> -               adev->reg_offset[MP0_HWIP][i] =3D (uint32_t *)(&(MP0_BASE=
+.instance[i]));
+> -               adev->reg_offset[MP1_HWIP][i] =3D (uint32_t *)(&(MP1_BASE=
+.instance[i]));
+> -               adev->reg_offset[VCN_HWIP][i] =3D (uint32_t *)(&(VCN0_BAS=
+E.instance[i]));
+> -               adev->reg_offset[DF_HWIP][i] =3D (uint32_t *)(&(DF_BASE.i=
+nstance[i]));
+> -               adev->reg_offset[DCE_HWIP][i] =3D (uint32_t *)(&(DCN_BASE=
+.instance[i]));
+> -               adev->reg_offset[OSSSYS_HWIP][i] =3D (uint32_t *)(&(OSSSY=
+S_BASE.instance[i]));
+> -               adev->reg_offset[SDMA0_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
+E.instance[i]));
+> -               adev->reg_offset[SDMA1_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
+E.instance[i]));
+> -               adev->reg_offset[SDMA2_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
+E.instance[i]));
+> -               adev->reg_offset[SDMA3_HWIP][i] =3D (uint32_t *)(&(GC_BAS=
+E.instance[i]));
+> -               adev->reg_offset[SMUIO_HWIP][i] =3D (uint32_t *)(&(SMUIO_=
+BASE.instance[i]));
+> -               adev->reg_offset[THM_HWIP][i] =3D (uint32_t *)(&(THM_BASE=
+.instance[i]));
+> -       }
+> -       return 0;
+> -}
+> --
+> 2.56.0
+>
