@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269742;
-	b=X3PwwAxgE9tuVXSPmsOiWyEYkfFkT4SturgCS6Fk2UtEocQMbGOYXTzgz7QVB38xA2ap
-	 +JQnop5tLXgWj0thIuZ+7VW90elmdfnRykV1SSnx7/NwW/rgOPLogmRC9PQthUDC1sR7U
-	 ARKaE3TAqcIjBL+dpmgfNjo2xhai6vqQPx8C7gOYqkc1REp5iHK/tjcRX6WIAm+TffM68
-	 2z0LSMqrvroJ4nIvhCNA9dh0XZjSMxv4LVtGhkoj69ojDv7i0WKZdBXqezHVJdRqtWKt7
-	 Yls3NXrdBpZSORPSAVRkzBJD9M8vwJkNBMzNF4SQphEV6RG00O238DUK0BajeTdhedQ==
+	t=1796269738;
+	b=tg/u+fd4O1A/7amtSLepi/jecPWDCciEUygtI2W+pPwWV1XXEUzFR6M5IeH/Rqy9hdev
+	 WgiKvYjNr0JkDH1dtvsmKxKSJS24mbaaHikr3TgA/SNwTV6e6YOliup/AHsG+t0O7Fqk6
+	 gF8mh5lVqUckZl/N2U93y644zI7D6ILqZUVEUoL8Izk6zKItpfLRvxw+r2aUfGEnzVxC/
+	 H56nDAZOVoZC5kFFyoZ6dfXbKod1zZiNzKHmw8LWySR9Ricxi90RtcePpXIfqEXW42ofs
+	 n6HaPyFbeCBO2Ph9o4VyBcOVvMZR9xl0Gvv88IvLkO2DKfdwQhx3qZZ6y/4gAz0D4Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269742;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269738;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=11CXH9gLpLOXCP4czHRdgdlW4mbYQ8HEzLny5dbHoUM=;
-	b=XpWEt/6JfgSXPhnWbztSm6lrpW766DJ7WfJk68BMu6ys6t5vmfpKQG+URgTu8iqP5fct
-	 bTkLaJl9Wn3h+IuXLowr7EVBWbfQi2gCf0F+gVz3sO7dNFE1lulfpcBU5Tdz/EtBJxOb4
-	 AO9py+qoZ0fUZ8e4WRCihyFEcRchHfPcerTEfZWktPOS61g/IuZ9iYXJ7HXhjBXGJXsRq
-	 t8h1To+qoJpWbAdFXHN6uito54fnzb+112vx8tHutBSH7RAqtVM2BGGb5itYUVnQoskly
-	 9HhBfPmtwMYyXe7hVt9lwUPBGnkC3c0YaQ3psHSEm0hmVU65rwV19tGG+bPDoiNAirw==
+	bh=mgrYuh+LX1rRMl9Kqh1/1gwuQtMkVQ5+Ma93rG1mTdM=;
+	b=LfsEWtePsMUVbY1VwyCPBffyMnulk7N7QQq3fkPd+0qEXbMxT/JqEAfoLsypzZgAjpO4
+	 KjhmBhh5i9Zh4vx24xQBAlURXi8FLcQihiOTOunnmbLehAMlTWGfP8nexuPKlmyd652yn
+	 Gg1JS3o0KzIUIDLPUq098wEiFH1Fe6qBFInRuhEyX23qRRPqT/UR3uRec6OeJXMC64AdE
+	 E1eJSnmN9WAg762mqC18dmD++mYzgvPQ3+XNizSAfdeQK2Ogi6AG5LhQ/aMh0PN67FazL
+	 IKfrPJJBIsbmd+x5AVITaqZn0exDEwUwd9t45e6UZD6sQufde4P0fZSpTudMHGTCoeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3osXWf6;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFBefi6q;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80484606A68C;
-	Thu,  3 Dec 2026 03:49:02 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55C0E606A683;
+	Thu,  3 Dec 2026 03:48:58 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i3osXWf6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CF7B41F008A0;
-	Thu,  3 Dec 2026 03:49:01 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IFBefi6q
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 974531F0089F;
+	Thu,  3 Dec 2026 03:48:57 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269742;
-	bh=11CXH9gLpLOXCP4czHRdgdlW4mbYQ8HEzLny5dbHoUM=;
+	s=k20260515; t=1796269738;
+	bh=mgrYuh+LX1rRMl9Kqh1/1gwuQtMkVQ5+Ma93rG1mTdM=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=i3osXWf6Gasr0SsBs5DZFkyOg4qvq0oSAyndzuVnkgEHNL0vNXgviaOGiXra9GAaJ
-	 vrHBmO0cruO6dcaYAV4RTcB5Q5XCsvfFmzJ/G8wZ3/UIxYYFW5dhMdYRW8N2r8U7oq
-	 jjDTmYzfE+LsCVesBlCu95o8N19K5Abn/T62NkCfCEq8QUd2pXNYCi1C5VpAgbEP3Q
-	 sgf6Jc5TaHwT27TIC5LzaXTvYE9POpXBdohDjqyy0bprB5RTBgaRc0RB0cYKCcRhe5
-	 a86pVfh3PO/34bCPAPFuvTN0YkKbmSANzZ4WqLqoVbmyjHB3ACdX8zIrJligOud5Qs
-	 /iaHlcSBxxauQ==
+	b=IFBefi6qap6zLgxX+vn6eoFDLNPvtMZfh86oBjOBjr4wkVDtXYgYgKI8q6y52nonT
+	 IxdPcRj7VPVrVrEDPkJZBOx2w5HbujJt165kZt3tZ2vLJk07nn3LfM3Vjeo3L3pCe5
+	 nI82fBccFv4ickPF4kcyZQ0QuQqDHcyPtBXJot4Tg2G7Z7OKPSItOtrlpcq+XSywtd
+	 ixepxQ3ReYeKdpRS726rshYMYTS2zLmtmloJZiIJ+fxJu9ryj0fXuM8zKCNhWF9cZL
+	 Mx0vVdkssAw8c8MsZyjxZCjAP8IlhRMlBToULV65jR8//qADQV7l8T6WhhTnwGkSbM
+	 2XML+aMvLowsw==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Konrad Dybcio <konradybcio@kernel.org>,
-	Abel Vesa <abelvesa@kernel.org>,
-	Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Cc: Hrishabh Rajput <hrishabh.rajput@oss.qualcomm.com>,
-	linux-arm-msm@vger.kernel.org,
+To: brgl@kernel.org,
+	konradybcio@kernel.org,
+	abelvesa@kernel.org,
+	quic_eberman@quicinc.com,
+	Haoxiang Li <haoxiang_li2024@163.com>
+Cc: linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] firmware: qcom: scm: Detect Gunyah by Qualcomm's hypervisor UID too
-Date: Wed,  2 Dec 2026 21:48:31 -0600
-Message-ID: <179626972597.564856.9544085107523676971.b4-ty@b4>
+Subject: Re: [PATCH] firmware: qcom: tzmem: Clean up SHM bridge on pool add failure
+Date: Wed,  2 Dec 2026 21:48:26 -0600
+Message-ID: <179626972571.564856.750963519715571294.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261109-qcom-scm-gunyah-uid-v1-1-2776343f9a3b@gmail.com>
-References: <20261109-qcom-scm-gunyah-uid-v1-1-2776343f9a3b@gmail.com>
+In-Reply-To: <20261118132343.2350034-1-haoxiang_li2024@163.com>
+References: <20261118132343.2350034-1-haoxiang_li2024@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,22 +67,21 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Mon, 09 Nov 2026 00:30:23 +0000, Stanislav Aleksandrov wrote:
-> qcom_scm registers the Gunyah watchdog only when the hypervisor reports
-> the Gunyah UID. On the Samsung Galaxy XR (Qualcomm Halliday), Gunyah
-> reports Qualcomm's hypervisor UID instead, so gunyah_wdt never probes
-> there, and no other watchdog is available.
+On Wed, 18 Nov 2026 21:23:43 +0800, Haoxiang Li wrote:
+> If gen_pool_add_virt() fails after qcom_tzmem_init_area() succeeds,
+> qcom_tzmem_pool_add_memory() frees the DMA memory and area descriptor
+> but leaves the SHM bridge and its handle allocated.
 > 
-> Accept Qualcomm's hypervisor UID too. gunyah_wdt still checks for the
-> watchdog: where the hypervisor reports this UID without it, the probe
-> returns -ENODEV.
+> Since the area has not been added to pool->areas, pool destruction
+> cannot reclaim these resources. Call qcom_tzmem_cleanup_area() before
+> freeing the DMA memory to delete the bridge and release its handle.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] firmware: qcom: scm: Detect Gunyah by Qualcomm's hypervisor UID too
-      commit: 13d0dc9cd5f7836e7a3c4f9a34fcf3e03c5823c3
+[1/1] firmware: qcom: tzmem: Clean up SHM bridge on pool add failure
+      commit: 5abc75a5f8dfbdc05928946c52e14e3c5f2fc356
 
 Best regards,
 -- 
