@@ -1,84 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277122;
-	b=J5HaPhdUazbbMooVht97SlbSpQd2euXJfWGsfpFXqbm66lEOiqex+m/emO3hSeYKMq9r
-	 jBoPlijKiMmGV/uiOyCgo5CrTt0eWUOxcHoJIA7kJOQSENGrUeH0U3hECO7n/4r+C3wuU
-	 0jv9ZtGdkP3//HYbHwehqjMED7yy5oed8PvkMhpBGGQpvf3DwHNVYn3qDqb617Y3dFDYf
-	 BqCZNqFwH09HaqzCO5ytBwZ7vZNegHRkViUVotmuVNoWu3WBl3dSNfkEJxXX/s56JA4rj
-	 9yzPz82d874oK6Vhn6L+PRA+iCkc9bCeq/1Z7eMBSZ8Up6A7w7XfKxnGSfv5Lh15AEg==
+	t=1796277131;
+	b=03PTUzugelhS+PlHEDViWtcaRVfXLjlFuYGdwIO8Orbxj1zh3XqdkDWiQf3ussFtYFLZ
+	 enY3LR5QnIRLhGHcMV0lBZ3uzfzz4W6Scm7ZehhVGKNMJJL8uE1Whkj7q3ReoRk7qpvna
+	 3umjpQ478j5euvRRkG0hvsh5B8UiVH1mELKPaEpPM/nXu1wwZULgt3CrT5afsleU2l0N5
+	 7Uh7DaMETt1xlRni+3pxUJVSeCAhc7HvGcDi9fquUff1SUgRfF48lcivDVscfFSAT1+Fb
+	 H9tS6zWYKUWUUjJMDXyL0OTROMHdnk9JBj9nJ/hUIYZf5hOmqRMR+uPB6wdefyivVzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277122;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=7IBGHUpdgqxlG8Ib4SYPgG9YymN1D+dfFEnn8TwosIE=;
-	b=Esu2OEXrlIS9zhgeFe9ABFYxqRIqMdapdRAWhrP9avQ2YmUGvMoSKklO1biKBbE+aNC1
-	 glpxdoolsOkBT1l8Q4VaMUe71UdZiWsfkXcS8YymEHgh7XiQxozM7LPhTwqoLF6vBBiJb
-	 ihb0+cp6T0Ar+4wWp9kJUlN3xnIq5PR4iv62/dfuukVp0RAH2Qp0YWpiHYky+cOJnua96
-	 4ni1WqGwsQI4H3jkOvg8CNA0twNP1Wmnk10GuH9+wXKleQs/k4araiBsG+Tx84bVMqdV+
-	 /KEhInIvMC5AM7Ucb85r709Nv6gmzcha6EuN0wKwTHEhB1pMSv9Gm/6zZHAVmsOjOHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277131;
+	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
+	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=sBJAtLckvZbP++52kDMQbsrTKgKIFqz7O/uhs9HxJpo=;
+	b=QKQnmDHvAAJBS1ATzUr3zH4aUU2ZSc8IQiTmBXikxsjkzGXljwAjB2NSN+A57mTAhqBx
+	 zAPBl0GDo9/a1vePd0WFgR1anE31/Pxrei/0YXNG7qWnyVdzRuN1zsABWJrTJ9mmSfn8K
+	 6CzhUhr9++ZseaqdIeYf5rK4hzwcaqaxyUT0roUUoXtqpDoN+NVOmh3yLQLX8x1MwbfUh
+	 yjZfkPUiKlTu2UVJN9Yvid1/p/B6ZYjKemzsjj5Lylsapd6uMvHIc08qzrri63MNSd8N+
+	 aRDvSlbK882FwnLxa46CTbCm1RqgzdAjx/Pbrc1utEN0sJtl8xgZomNS8zjKO5hFc3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P3tnIBDm;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	dmarc=none header.from=mucse.com;
+	spf=pass smtp.mailfrom=mucse.com;
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA8DA606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:52:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA8DA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=P3tnIBDm
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796277122; x=1827813122;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=7IBGHUpdgqxlG8Ib4SYPgG9YymN1D+dfFEnn8TwosIE=;
-  b=P3tnIBDmS64LpiwOsr+E1TPyyLq16qenvPNCWWdwBuGcjY7ym7H2qmep
-   ajUhr7n9OqWXvJZ09+zqxqzrsx0NnLGbXhxyv3VYG90X8veCuEqNxTDas
-   +1KYBX66B5kKE/7vtTvPg92S/KfoAsfO49kob6+C+QFD1+Epb/YWrXfnC
-   uD46XeeFB90ozh/xKZlx4n5OQ41AICjNl4VSgQ72Kbk5HPa1D0BN4ri11
-   RxuDEa5sARNbJpcZ/YAyb0sgqynM+cOg55AfIXAkqHp4QUI2LbSVMumMT
-   xbklQCxUUG9036Ym6dVxJjiffYCGoyjphqw+i1FqJQ6x1PYw1FPmsGlIz
-   A==;
-X-CSE-ConnectionGUID: YO7sVXNFSweg+z2vCQNt6g==
-X-CSE-MsgGUID: eBzvUhT3ThGoN4woll/4LA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5126278"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5126278"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 21:51:57 -0800
-X-CSE-ConnectionGUID: JJ/tFzfRRayavg3o64vK1g==
-X-CSE-MsgGUID: Og8FnRNITseTdAo1xT60Ug==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13704351"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by orviesa002.jf.intel.com with ESMTP; 02 Dec 2026 21:51:53 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYzjR-00000001h0d-3LC2;
-	Thu, 03 Dec 2026 05:51:49 +0000
-Date: Thu, 3 Dec 2026 13:51:30 +0800
-From: kernel test robot <lkp@intel.com>
-To: Shivang Upadhyay <shivangu@linux.ibm.com>,
-	linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	maddy@linux.ibm.com, mpe@ellerman.id.au, npiggin@gmail.com,
-	chleroy@kernel.org, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-	jpoimboe@kernel.org, peterz@infradead.org, shivangu@linux.ibm.com,
-	ardb@kernel.org, will@kernel.org, sv@linux.ibm.com,
-	joe.lawrence@redhat.com, song@kernel.org, mingo@kernel.org,
-	mbenes@suse.cz
-Subject: Re: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
-Message-ID: <20261203134446.vzB3KVC8-lkp@intel.com>
-References: <20261202074059.899491-11-shivangu@linux.ibm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB817606A322;
+	Thu,  3 Dec 2026 05:52:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB817606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mucse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mucse.com
+X-QQ-mid: zesmtpgz5t1796277057t340b18b0
+X-QQ-Originating-IP: mC/2Jp7qsgPDSc0KJqw+2mJLZd5rKEa/hbMMg6eXoDI=
+Received: from localhost ( [203.174.112.180])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Thu, 03 Dec 2026 13:50:55 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2418263113051722510
+EX-QQ-RecipientCnt: 11
+Date: Thu, 3 Dec 2026 13:50:54 +0800
+From: Yibo Dong <dong100@mucse.com>
+To: willemb@google.com
+Cc: netdev-bot+sashiko@kernel.org, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, horms@kernel.org, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, yaojun@mucse.com
+Subject: Re: [PATCH net-next v3 5/5] net: rnpgbe: Add hardware and queue
+ statistics
+Message-ID: <F0B13519B379C604+20261203055054.GA838474@nic-Precision-5820-Tower>
+References: <DB48C65C5764A9FD+20261124060623.411536-1-dong100@mucse.com>
+ <179558856602.3135.7505371780005583025@kernel.org>
+ <F283E54B74613F72+20261125073614.GC752553@nic-Precision-5820-Tower>
+ <willemb.1db2b1b74ff94@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,43 +63,181 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <20261202074059.899491-11-shivangu@linux.ibm.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <willemb.1db2b1b74ff94@google.com>
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz3a-1
+X-QQ-XMAILINFO: M8wyAK0xhE1uXGZVn9YJPIwbBkp15Gd0LmfCJpEzlmfATfJejPacARWX
+	aQITzSmjoin8WLLa7jlqZZNuFnvi0izB6VZkgAZ63MHrxbV5lP5rur3gXvBZ6QB+mvfSB8C
+	MX2SQLAYU+XQdDocTLrhbFHvjZBkGLoQ3iOh6t67CDNxIkaToNnQPma7v3SrktdCp9BTei6
+	f5K0yO8ivVj98mVF7y1JVILzg9KRcH/bvVRrUrlzAtC+v6n3oUd+I/A9F/n4XW/YSSwg0Uu
+	+4wo1fm+/F3yoPH98mwFQIZvxgo51FtNouEiONykWG9Wme3TQPSBdmo/of3XiE/Pgtv7g5q
+	GdcVX+avSdMEhde2Slj84xcx+zPa/Bgq7PtMqy+say+zsKPDcXUhJ6enKHpEwxxzKBV+uuJ
+	CwDfA2DGoI05pSWj6t4CjdC5N/1/KmHpLyKhuFNQCrDX7SCL1Q2zLQGxqby8rmzr8YkTxwf
+	uB2N8AMchgQ7hRqXkb1I1znWsLhiNZ7dmNQDcGMKqaedPrs07Xi1SgnT65Hb1Hr2Czu08k4
+	TzDUuEEPowrGFcnb9SP+w8aDpkBILhu/WgddNKwVxhci0QU14nqID9HwnSGwe4WJRncaY3d
+	m52JEnsXvlKDrstYX4I4ZgZM67GEEPICsM4qjkvy6lJM+oG5dCBK65MWyBhuOvKg4uNXpx8
+	ll1/ipfX631IcCv1E3MOIWLAMSHFMEYOT7rmWEcYypOB+0ABYfnaSbE4YEXOjtXxqEKyLkE
+	H1AX09u+eizqCOfPR4Hne7Yme+32xBSSu3aGv4FckOJ4S+2elBgqdRFIMXCQyNZuyv4XxFa
+	qZyNmdyLf2w7r0RLYL+LC4bsBZgmGZcxQgfA6L4fe7zPacCWlfpodHL+4IrTkLlF7Iy6ECI
+	z1U6PjzK+FprKltwYxXMz81b43zdV8dPke22RZ1tuQjNoKd5UWq7aLTfvD4rJvGipVXN+TA
+	jnm2m/gABcru6Stly/YEZgcuaycy6NAgy3GdpVvfJd5PdhYHHY55BqA5/exyOn49Kgpidak
+	YpW1QHfjGzbEqyTYJ7nz7ugR/pxM8QCq09jLK9Mfx8J4ETJaUo1BwAsfkj7B1h6MCjh/8yy
+	A==
+X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
+X-QQ-RECHKSPAM: 0
 
-Hi Shivang,
+On Wed, Dec 02, 2026 at 11:04:19PM -0500, willemb@google.com wrote:
+> Yibo Dong wrote:
+> > On Wed, Nov 25, 2026 at 06:36:06AM +0000, netdev-bot+sashiko@kernel.org
+> > wrote:
+> > > Thank you for your contribution! Sashiko AI review found 1 potential
+> > > issue(s) to consider.
+> > >
+> > > Critical: 0 · High: 0 · Medium: 1 · Low: 0
+> > >
+> > > If you believe none of the issues are legitimate, please reply to each
+> > > issue of Medium severity or higher and explain why the AI is wrong.
+> > > If any of them are legitimate and you plan to respin, please let
+> > patchwork
+> > > know by including "pw-bot: cr" as a separate line at the end of your
+> > reply
+> > > (one such reply per series is enough).
+> > >
+> > > - [Medium] After this patch the driver reports two RX totals that
+> > >   disagree.
+> > >
+> > > --
+> > >
+> > > net: rnpgbe: Add hardware and queue statistics
+> > >
+> > > This commit adds hardware RX CRC-error and multicast counters to
+> > > ndo_get_stats64, accumulated from the service task. It also reports
+> > > per-queue RX/TX packet and byte counters through netdev queue stats, and
+> > > exposes per-queue TX DMA mapping failures through ethtool statistics.
+> > >
+> > > > diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
+> > b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
+> > > > index b7b0c45a0f664..fe320c4f389ba 100644
+> > > > --- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
+> > > > +++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
+> > >
+> > > [ ... ]
+> > >
+> > > > @@ -615,6 +620,8 @@ static int rnpgbe_clean_rx_irq(struct
+> > mucse_q_vector *q_vector,
+> > > >
+> > > >  		/* probably a little skewed due to removing CRC */
+> > > >  		total_rx_bytes += skb->len;
+> > > > +		delivered_bytes += skb->len;
+> > > > +		delivered_packets++;
+> > > >  		rnpgbe_process_skb_fields(rx_ring, skb);
+> > > >  		rx_desc->wb.cmd = 0;
+> > > >  		napi_gro_receive(&q_vector->napi, skb);
+> > > > @@ -626,6 +633,8 @@ static int rnpgbe_clean_rx_irq(struct
+> > mucse_q_vector *q_vector,
+> > > >  	u64_stats_update_begin(&rx_ring->stats->syncp);
+> > > >  	rx_ring->stats->packets += total_rx_packets;
+> > > >  	rx_ring->stats->bytes += total_rx_bytes;
+> > > > +	rx_ring->stats->delivered_packets += delivered_packets;
+> > > > +	rx_ring->stats->delivered_bytes += delivered_bytes;
+> > > >  	rx_ring->stats->length_errors += total_rx_length_errors;
+> > > >  	atomic64_add(total_rx_dropped, &rx_ring->stats->dropped);
+> > > >  	u64_stats_update_end(&rx_ring->stats->syncp);
+> > >
+> > > [ ... ]
+> > >
+> > > > diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
+> > b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
+> > > > new file mode 100644
+> > > > index 0000000000000..efd2284fd93af
+> > > > --- /dev/null
+> > > > +++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
+> > >
+> > > [ ... ]
+> > >
+> > > > +static void rnpgbe_get_queue_stats_rx(struct net_device *netdev,
+> > int idx,
+> > > > +				      struct netdev_queue_stats_rx *stats)
+> > > > +{
+> > > > +	struct mucse *mucse = netdev_priv(netdev);
+> > > > +	const struct mucse_queue_stats *queue;
+> > > > +	unsigned int start;
+> > > > +
+> > > > +	queue = &mucse->rx_stats[idx];
+> > > > +	do {
+> > > > +		start = u64_stats_fetch_begin(&queue->syncp);
+> > > > +		stats->packets = queue->delivered_packets;
+> > > > +		stats->bytes = queue->delivered_bytes;
+> > > > +	} while (u64_stats_fetch_retry(&queue->syncp, start));
+> > >
+> > > [Severity: Medium]
+> > > Can this leave the qstat RX totals permanently out of step with the rtnl
+> > > RX totals?
+> > >
+> > > rnpgbe_get_stats64() adds rx_stats[i].packets and rx_stats[i].bytes into
+> > > rx_packets and rx_bytes. In rnpgbe_clean_rx_irq(), the driver-drop paths
+> > > increase those counters but leave delivered_packets and delivered_bytes
+> > > alone. One example is the skb == NULL path at EOP:
+> > >
+> > > 	if (!skb) {
+> > > 		atomic64_inc(&rx_ring->stats->skb_alloc_failures);
+> > > 		...
+> > > 			total_rx_bytes += size;
+> > > 			total_rx_packets++;
+> > > 			total_rx_dropped++;
+> > >
+> > > The MUCSE_RX_DROP_RESOURCE EOP path and the rnpgbe_cleanup_headers()
+> > > failure path with size >= ETH_HLEN behave the same way.
+> > >
+> > > This callback reports only delivered_* as qstat rx-packets and rx-bytes.
+> > > rnpgbe_get_base_stats() uses the same callback through
+> > > netdev_stat_queue_sum() for the inactive queues. So after the first
+> > > driver RX drop, the rtnl totals stay higher than the qstat totals. An
+> > > skb allocation failure under memory pressure is enough to cause that
+> > > drop. Nothing resets these counters, so the gap never closes.
+> > >
+> > > The generic selftest expects the two sets of totals to match:
+> > >
+> > > tools/testing/selftests/drivers/net/stats.py:pkt_byte_sum()
+> > >     # Compare stats, rtnl stats and qstats must match,
+> > >     ...
+> > >         if stat_cmp(rtstat, qstat) > 0:
+> > >             raise KsftFailEx("Qstats are lower, fetched later")
+> > >
+> > > The commit message says the split is intentional. Even so, could both
+> > > interfaces report the same packet and byte counters? One option is to
+> > > use packets and bytes here. Another is to keep driver drops out of the
+> > > rtnl rx_packets and rx_bytes totals.
+> > >
+> > After checking the documented semantics, I think these counters can
+> > legitimately differ when the driver drops a good received packet.
+> 
+> > include/uapi/linux/if_link.h defines rx_packets as including good packets
+> > received by the host but subsequently dropped, even within the driver.
+> > In contrast, Documentation/netlink/specs/netdev.yaml defines qstats
+> > rx-packets as packets successfully received and passed to the stack.
+> > The corresponding byte counters follow the same distinction.
+> 
+> > The pkt_byte_sum selftest can consequently fail after such a drop.
+> > Changing either set of counters solely to satisfy that equality would
+> > conflict with its documented semantics.
+> 
+> tools/testing/selftests/drivers/net/stats.py:90-125 (pkt_byte_sum)
+> explicitly tests RTNL and qstats rx_packets/rx_bytes to match. And, no
+> other in-tree driver maintains separate delivered_packets/delivered_bytes
+> counters. For example, fbnic and mpnic report the same underlying
+> per-queue counter to both APIs.
+I understand that both drivers expose the same underlying counters
+through rtnl and qstats. However, their accounting for a good packet
+dropped because skb allocation failed appears to differ: fbnic
+excludes it from the packet and byte counters, while mpnic includes
+it.
 
-kernel test robot noticed the following build errors:
+For rnpgbe, should both APIs include such packets, or should both
+exclude them, with drops still reported separately?
 
-[auto build test ERROR on powerpc/next]
-[also build test ERROR on powerpc/fixes linus/master v7.4-rc5 next-20261202]
-[If your patch is applied to the wrong git tree, kindly drop us a note.
-And when submitting patch, we suggest to use '--base' as documented in
-https://git-scm.com/docs/git-format-patch#_base_tree_information]
+Thanks for your feedback.
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Shivang-Upadhyay/objtool-Make-symbol-offsets-section-relative-in-linked-objects/20261202-131048
-base:   https://git.kernel.org/pub/scm/linux/kernel/git/powerpc/linux.git next
-patch link:    https://lore.kernel.org/r/20261202074059.899491-11-shivangu%40linux.ibm.com
-patch subject: [PATCH v3 10/11] powerpc: Always build objtool for powerpc
-config: powerpc64-randconfig-1001-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203134446.vzB3KVC8-lkp@intel.com/config)
-compiler: clang version 18.1.8 (https://github.com/llvm/llvm-project 3b5b5c1ec4a3095ab096dd780e84d7ab81f3d7ff)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203134446.vzB3KVC8-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203134446.vzB3KVC8-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
-   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
-   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
-   ld.lld: warning: address (0xc000000000000100) of section .text is not a multiple of alignment (4096)
->> make[4]: *** [arch/powerpc/Makefile.postlink:48: vmlinux.unstripped] Error 255 shuffle=359930169
---
->> vmlinux.unstripped: error: objtool: _etext(): can't find starting instruction
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
