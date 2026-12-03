@@ -1,91 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796266374;
-	b=W1UB8LUDv2ilVlSvET9cqWzzwQwQEiQm2BiT0XLZsZGzFib4+i5eHaxSaZoCKGrql+M/
-	 rPDtCqcpAbVvwMIFw7JnD6tmW8AX5AMBvwFyLoWfgkXwhJFDsqcFLyM5TsMEWwbkiDtJC
-	 GB6PLUmJhpEanErE0Z3Cg6Te+KrpqPQx5qwlZfvU03IRY9GbhGfZL6c4VZuDt9lRdXwiF
-	 OliNqr+QXvUzXarTolw+q+DQbTrW7Oh6l1+b+KO02u1ueosjp3Ch3b4gajfqQHVstIkyl
-	 CA336GvKqS4/DjYkuelC+dtUBajkN9qsjHYGSKgfhbYrgoXFQoDi9UiiJOhYYnWA1Wg==
+	t=1796266555;
+	b=IBOU9dBullbv0kkQDzYrLtHFvNfjGLtev+e1QpIBL94fGf2/+I92Ko23GSL9Zo2GHHwz
+	 9g0sS2yi32bCvvzK1/Ie3jbKXP4C4OVl+qIM74003tvo/UrZR/ya9Y+24Eas22LUbWLJ8
+	 h8MHPyI8G3vpsP3Srt9g77gkX44mAHjTs6+oVUb58IpatGmZcpXTV45kJqIg0oriWR2i3
+	 ISGgXEN4sKpMmbxBl0ssfEMhjozKC9vC9ouV9764RGYP0sHNg67yaXvgT1Q9uAXqSQ60j
+	 T3jEsTZgBYeFhQJIh2hS8+doVdHZyaexgexONPtL7eQfkO98TOEzytt3iPHzYxrjERg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796266374;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=+SytFZ9R5aUqrIVAYE+kWEG3TiOuJIyk3LUYjl6zoDg=;
-	b=w6aJ7s8cYUR7psPYe/oafXr3/WWs9kQx3qTXCdoAmisd03mboRn5uv0kmauiksNFiECP
-	 mg+UYKFnW4VNRAjvwCnj0eDKsiMpPsgRZ/DO/6Uvara9m/9UhaANR5yg/S3JdyV2dr5JY
-	 Wn0xyTFz5bR7Uf7g1nLDKCu9DvXJUhXaonILusDFOfy2IbaJb4z3ONfWWiguDcZ15I34D
-	 wLH0pQf1PLd1Vgked/1AYemFv6qUlI7Iqrf1/F/fEQQocEjgbKo4lVuFIXC4DPW4Yd6B6
-	 5hYhCF4BU2EkXVm+eYCwRJe/X2kZKKsLEz+kBluN6fQJ0t4tcG2FXDCaM0yRlfCCqfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266555;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
+	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
+	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
+	bh=cUEGAAjnBUOvaZGp2QZritvn7s8BnO2O/oNhWRZTUVk=;
+	b=iKc0MfTM9iUD3S9tTlSq7E86lYvIMBmvGhc7Y8NSc54d9Gi1tdpEOsu0r8+eOXjfLIoR
+	 pomcTZFQdfb7fVbY9mFRgzGYtZanRJKmevI5OAjZRo4k2AOuX74ltBV3CgpF23iRgneEV
+	 VivhsUoUiKs51Z5r1ZDF0qWGehCNbs4kSxVu8Gv1H+2mZPTZdTeGp5coJnWVtw/8Ogz9o
+	 UYu9qVZas2xhjgl4W8LDcveU5H74t2KZIuAWc2arXxgIW1DHloCXz7vPzQtFOOQV5vBEH
+	 gCVEx6iPGjZgUSw66pE4B+m/GJVDVDv6nIlN5udxozqU5XQUYzdzX9kJtVNow2XtdDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oKH1eQAl;
-	arc=none smtp.remote-ip=209.85.210.173
-Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b="Lb/a0pCq";
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="u/OWhizS";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64730606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:52:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64730606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9E51606A322;
+	Thu,  3 Dec 2026 02:55:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9E51606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oKH1eQAl
-Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so6185282b3a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:52:54 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796266373; x=1796871173; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+SytFZ9R5aUqrIVAYE+kWEG3TiOuJIyk3LUYjl6zoDg=;
-        b=oKH1eQAlmA05+aH8Kk8aPS6Ec0mpGYc7yRu6gOZKydkUfSyXQFZtabzbcv3dfT4NYb
-         jKlGhir56tKV9hwbXcl5iQLxDy0X1KiZkDJMlcRAQrSJhPQCdbB5oRl6Z86+QZpwHK8i
-         j8BQFTiLsBFdvMjCJtA81kXxmdLookG1GV/Q8O7LCqRDKwo7U/pwX6shRHDRdtteRFdI
-         97B1lHZ+bufFyz8j2wtZJNv+g7JEFXNY1uKOiwB5jWtj2V+AgupY5HZqb7VhAYWiz1Mo
-         h3n2sEw9JwRHAMzHdij1dw/EHhgVRyI6Mb4vByeI7vQrqWtBVjcxvRZbjGWKwY/T5B1j
-         5l9Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796266373; x=1796871173;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+SytFZ9R5aUqrIVAYE+kWEG3TiOuJIyk3LUYjl6zoDg=;
-        b=eWYa/yznbgsgu9oiZUlkQvMMofebYxoKq37S7e4RbfmQyn6Rzy2ggjstOGnyYYuJrZ
-         mlPXpJyHYNmmIVaSW/wwCGYV3ktl+QZ80WCp1MRGAQgbDN/6tbIjWQtrSA5k4erKQzXx
-         njt2U2Yw868R01lOlK3SPSP9ggndWNs0A2lVB5HR1lvn74qk6+e525CM5eQRMqDe0xXk
-         HdmFDB8sEMjazmVxeplPTowQpLqA7b2xKkdZG9iTOeH/nKSvZ8L9Og5KU+LcU8FlpKtv
-         rtHQ2C+rHlM8wcbU4ddI0Hw2hxLSPfBauyXrK66ypYZiGZUjelBLzJvLhxF0U9T9y1aJ
-         lXHA==
-X-Gm-Message-State: APuU4Z/MTAhSYpeG+L4Bhbl32inOFxJicowsX3Pzv3kX2alVSl4PBDx7
-	XOt+ZC7U3e1LXGkauORdsRojvPfVFMKthXL2iVT+GT9Ko25h4DpLYkDf
-X-Gm-Gg: AZFdTZdm6jwNsZEvUWeEljZQjELbWZuBbvXxJFNidNxpNZ/n+ZlbW0nBKvXRym1nivw
-	yTOMkfbgLyfy7WDDJKlaQnT6AqeGa6MnMAwbiJ4JFaupVzMIiEuAaao/qSiLkhpDThxSRn6erKV
-	9c31CNwbKtX9IFX54p2imlV4JYYyjo9ARqfrc699r/+XgS/Ut90pRaJ/Ex7fGigJZgayq76nJzC
-	NV+hnZWLDMxlpQ+nhp4oahPzLJr6CPa9TdnhqOSTN1H4ZBGyM4NDs3yaqhM6qUP6XFVDaKTB7Mc
-	iZaQQooZgMVsu5fBUvFzmDFIR4V6CE5UgQxJysNY7Tgz79fHc25/HG+LRpHAiC11r3JUhJCaShs
-	b2fOXqlXfOyhuM2jRuuAfqnP/8H7kDtma3RuUD2h9iKOKbEeRbElfvn+iCGiURUQQC5fSNF6/io
-	DMA8xcJAYC9OiMFbs2hugSTcDdHv5NyTO2u90uuRzOj5m/3HiitGCRdpe2ZMsf2C30nmainSaqp
-	yntLQPZxq8ACuGKNOwGtcSWqVd+z+Avb+a6GSMlpRnQDAHT6uv6z+9dn6IymSHb8Wo122M1talk
-	8e2dNL13GuwAD+EyeWC982H2HvtYDVGPIRGv9DTV9f9QJNIlDSW7E37iGEwEXxiPIeiOPkG0E4a
-	6ldGpH5M7Ckp8RokzBz8=
-X-Received: by 2002:a05:6a00:21d5:b0:86a:c062:8af2 with SMTP id d2e1a72fcca58-8c8792a48f1mr37224337b3a.3.1796266373495;
-        Wed, 02 Dec 2026 18:52:53 -0800 (PST)
-Received: from localhost ([211.249.71.105])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f16b41sm22845141b3a.56.2026.12.02.18.52.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 18:52:53 -0800 (PST)
-From: Jaewon Jung <jaewon8868@gmail.com>
-To: Steven Rostedt <rostedt@goodmis.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: linux-kernel@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH] tracing: Make event_enable_count_probe() count atomic
-Date: Thu,  3 Dec 2026 11:51:46 +0900
-Message-ID: <20261203025249.2117813-1-jaewon8868@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=Lb/a0pCq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=u/OWhizS
+Date: Thu, 03 Dec 2026 02:55:44 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796266546;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cUEGAAjnBUOvaZGp2QZritvn7s8BnO2O/oNhWRZTUVk=;
+	b=Lb/a0pCqpGqHZUGR5qJyERn1Y07ToFOKStOH7fnkzbu4CLpRtW9X4mPKLSkXueDNWlsg9W
+	Y4y4RHvtaVMk4mPh6I3n6Ajk3wVUabwkEFpGshK+19Ow4oEowycwGwA6nc9P/kDkWkf5Ty
+	EWyB1SRMxeO6gkoKb1SUWCTsNHIa+ogNX203w4kIkulpiLaSvyROribeo1d/EVB6MDcA8m
+	inQ1vbze6ftLTBAQsxcTq0SXl3HTVaGxtN/0WqfioroyghBD0hYp9mgc1vaJhS36L90uac
+	WAoD8CACBi+/YWpB5rMToISropIsChe4xoN3DcHINRwwx77ZGicG/DhBoqko4Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796266546;
+	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
+	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
+	 content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=cUEGAAjnBUOvaZGp2QZritvn7s8BnO2O/oNhWRZTUVk=;
+	b=u/OWhizST1xigEvNATSK4it1K7BYoSVMPyJOk39B7lQdVzgfnKVdaWdwRMuj+wgCDDXDL2
+	H4VHaOrl+txf4iDg==
+From: "tip-bot2 for Mario Limonciello" <tip-bot2@linutronix.de>
+Sender: tip-bot2@linutronix.de
+Reply-to: linux-kernel@vger.kernel.org
+To: linux-tip-commits@vger.kernel.org
+Subject:
+ [tip: x86/misc] Documentation/amd-debugging: Update amd-debug-tools URL
+Cc: Mario Limonciello <mario.limonciello@amd.com>,
+ "Borislav Petkov (AMD)" <bp@alien8.de>, x86@kernel.org,
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261119-master-v2-1-00c5a7d76ef1@amd.com>
+References: <20261119-master-v2-1-00c5a7d76ef1@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,83 +79,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Message-ID: <179626654449.1190409.8243691563453168699.tip-bot2@tip-bot2>
+Robot-ID: <tip-bot2@linutronix.de>
+Robot-Unsubscribe:
+ Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
+Precedence: bulk
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-Concurrent callbacks race on the plain count read and decrement.  This can
-lose updates or turn 0 into -1 (unlimited).  Use atomic64_t and cmpxchg
-for the decrement.
+The following commit has been merged into the x86/misc branch of tip:
 
-Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disable events")
-Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+Commit-ID:     8ef08ee1b5d1ad2ccbeaf50e12265c2a04915903
+Gitweb:        https://git.kernel.org/tip/8ef08ee1b5d1ad2ccbeaf50e12265c2a049=
+15903
+Author:        Mario Limonciello <mario.limonciello@amd.com>
+AuthorDate:    Thu, 19 Nov 2026 12:35:47 -06:00
+Committer:     Borislav Petkov (AMD) <bp@alien8.de>
+CommitterDate: Wed, 02 Dec 2026 18:53:37 -08:00
+
+Documentation/amd-debugging: Update amd-debug-tools URL
+
+The amd-debug-tools project has moved development from git.kernel.org to
+GitHub so that it can take advantage of forge flows that don't exist at
+git.kernel.org.
+
+* pull requests
+* CI
+* automated PyPi releases
+
+Update the link in the s2idle debugging tool section to point at the new
+location.
+
+Signed-off-by: Mario Limonciello <mario.limonciello@amd.com>
+Signed-off-by: Borislav Petkov (AMD) <bp@alien8.de>
+Link: https://patch.msgid.link/20261119-master-v2-1-00c5a7d76ef1@amd.com
 ---
- kernel/trace/trace_events.c | 24 +++++++++++++++++-------
- 1 file changed, 17 insertions(+), 7 deletions(-)
+ Documentation/arch/x86/amd-debugging.rst | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-index 4722d9a8b222..a9528c4bdd8f 100644
---- a/kernel/trace/trace_events.c
-+++ b/kernel/trace/trace_events.c
-@@ -4399,7 +4399,7 @@ EXPORT_SYMBOL_GPL(trace_put_event_file);
- #ifdef CONFIG_DYNAMIC_FTRACE
- struct event_probe_data {
- 	struct trace_event_file	*file;
--	unsigned long			count;
-+	atomic64_t			count;
- 	int				ref;
- 	bool				enable;
- };
-@@ -4444,7 +4444,7 @@ event_enable_count_probe(unsigned long ip, unsigned long parent_ip,
- 
- 	edata = *pdata;
- 
--	if (!edata->count)
-+	if (!atomic64_read(&edata->count))
- 		return;
- 
- 	/* Skip if the event is in a state we want to switch to */
-@@ -4452,8 +4452,16 @@ event_enable_count_probe(unsigned long ip, unsigned long parent_ip,
- 				       &edata->file->flags))
- 		return;
- 
--	if (edata->count != -1)
--		(edata->count)--;
-+	for (;;) {
-+		s64 count = atomic64_read(&edata->count);
-+
-+		if (!count)
-+			return;
-+		if (count == -1)
-+			break;
-+		if (atomic64_cmpxchg(&edata->count, count, count - 1) == count)
-+			break;
-+	}
- 
- 	update_event_probe(edata);
- }
-@@ -4480,10 +4488,12 @@ event_enable_print(struct seq_file *m, unsigned long ip,
- 		   edata->file->event_call->class->system,
- 		   trace_event_name(edata->file->event_call));
- 
--	if (edata->count == -1)
-+	s64 count = atomic64_read(&edata->count);
-+
-+	if (count == -1)
- 		seq_puts(m, ":unlimited\n");
- 	else
--		seq_printf(m, ":count=%ld\n", edata->count);
-+		seq_printf(m, ":count=%lld\n", count);
- 
- 	return 0;
- }
-@@ -4652,7 +4662,7 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
- 		goto out_put;
- 
- 	data->enable = enable;
--	data->count = count;
-+	atomic64_set(&data->count, count == -1UL ? -1 : (s64)count);
- 	data->file = file;
- 
- 	ret = register_ftrace_function_probe(glob, tr, ops, data);
--- 
-2.43.0
-
+diff --git a/Documentation/arch/x86/amd-debugging.rst b/Documentation/arch/x8=
+6/amd-debugging.rst
+index 3176a12..6ebb3c8 100644
+--- a/Documentation/arch/x86/amd-debugging.rst
++++ b/Documentation/arch/x86/amd-debugging.rst
+@@ -42,7 +42,7 @@ s2idle debugging tool
+=20
+ As there are a lot of places that problems can occur, a debugging tool has b=
+een
+ created at
+-`amd-debug-tools <https://git.kernel.org/pub/scm/linux/kernel/git/superm1/am=
+d-debug-tools.git/about/>`_
++`amd-debug-tools <https://github.com/rocm/amd-debug-tools>`_
+ that can help test for common problems and offer suggestions.
+=20
+ If you have an s2idle issue, it's best to start with this and follow instruc=
+tions
+@@ -321,7 +321,7 @@ Tool assisted Parsing
+ ---------------------
+ As mentioned above, parsing by hand can be tedious, especially with a lot of
+ messages.  To help with this, a tool has been created at
+-`amd-debug-tools <https://git.kernel.org/pub/scm/linux/kernel/git/superm1/am=
+d-debug-tools.git/about/>`_
++`amd-debug-tools <https://github.com/rocm/amd-debug-tools>`_
+ to help parse the messages.
+=20
+ Random reboot issues
