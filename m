@@ -1,57 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267698;
-	b=RR6RW+GlsQo6rOVLvRs1GDkg7rha8y42MpwLfS4dxabiTiI7pjTSiTmWNbkPFP55H64h
-	 naYQwQNrFIIYNx116DcVasHp5YkIiz4NDnGfdwiZmUrJypvcR9cuGHk6HyjBRozoejyp/
-	 kOYMaHgA3f0dMPLTUutx7n/jbHdIX3MIPDnfm8dK1dcJ6x3ggxBgWFQ+d/gtym7laJQSn
-	 Zk6qdwT3GEc3rYyWY0RfdDp7w3NYPnBIFhU12+3qEn3kiTNGF/deoKUgXokP0Sjzi+6aU
-	 FXOoLfyyMHdp86kR9z6LD/UpLyFW9dMdXRO4jWUkyzplGdQdAQ9xMSlxhN6RgChUMDA==
+	t=1796267703;
+	b=zR/UogAqsqKefMRpntlhXnLLZp2AdOaV8zCKPwpXzrXU+DlYrMW2rPFAFenkaxmeOsRZ
+	 iIFezKGoh/B+bL128CZcQ/ZaN8bcp67NCJChA/g03t9WfunJxcZhJBzTY+CP9ZLUFvfVM
+	 iNn0tjCnID5xy4F/lLIdmYSjVPNlmIto7emwY5T/IZRxYdAfdGzxat110tKZKwP9g7/p8
+	 i0Xf0zWTR6x0qAZgsPNwz7qNwO9q7gcKZjgU5Hinqg/b81maDAWM2A/YriyOi8y5czjRf
+	 7QxrG3UE+MresuYwjdwaGGpMXYAqubnKcksfyQWznK1P2IPXjn5/lMcr0xXyGlb7oOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267698;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=mF6hsJHbOn7A5y81c6nSrj7rkUaq/t8qdGrjrsmBvWM=;
-	b=z83IRtcLUidHoelSM++IZF8TgA42nGrtOcHmkpoNmJMxzDEaZ1UFlDGYWdKJ6opw+93f
-	 dEOZbHVXe4LA6xm7LWIbwUcgDnuNiBcg4BoFvmcEYepvQdjEVcBh8ZKYyh+WykNw5Wdbh
-	 Bve2WLdggUe/eWt3PzgBv7Kx1ufewJP50p4hcBNUmjaPIwbAS64sd+G0HRn1RjO2kgCiS
-	 ppJ8BOeWQjyEwo9IaMoPcEBH0mWqpk6CLk0m1zWQbb0fY1Ej49gtfkjP6Ivnw0LYqlf+S
-	 zMuXMsZF3G4Q8cIm/9vy5eLvJW1vjSAAHFZJWwuMxknF4V+tsVc0Qk1T1ZxsI/6RKqQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267703;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Content-Type:Mime-Version:Subject:From:
+	 In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:References:
+	 To:X-Mailer;
+	bh=/nQWXXk+wjHHxlnVHtb2MEz0qUmRq45jB7dqP6+rpkY=;
+	b=GbMHzlUSM/mEJmUGWb7sBPVOI+nR4bHbdgXpyQC6CJfL3Vbs221GwxlPU23LqmFtFVVH
+	 f2GqVptRK9B748g/oFJ4ub/x34xEr8txu69OH+/+odNSaV4GNAQjcCiqR1bCarfMMd+oV
+	 5dPvZS4WE5zFeUHwhVCKxTSb10w/VQrTRdRUHvRm5JxsLIhLKGxBUwAaTO0QtkH801vI6
+	 b6KaL8csTQqkGubxlVBNFZ/2VFcSNwJW8TDbajqjjvm/PHjMFtrAGSUUYr2jfmQS8YikF
+	 o4mDpRQYhSwKyelv0vQ6GsjmynPV9oWdAsbTbkiq5Hi98wEn/AHV/1wrKPGsq3ZULJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ChWFMtM4;
+	arc=none smtp.remote-ip=95.215.58.226
+Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC28606A322;
-	Thu,  3 Dec 2026 03:14:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FC28606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowADH0JGo3hBroVlFAg--.30130S2;
-	Thu, 03 Dec 2026 11:14:48 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: "Mukunda,Vijendar" <vijendar.mukunda@amd.com>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Vinod Koul <vkoul@kernel.org>,
-	Bard Liao <yung-chuan.liao@linux.intel.com>,
-	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-	Mastan Katragadda <Mastan.Katragadda@amd.com>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	"Dommati, Sunil-kumar" <Sunil-kumar.Dommati@amd.com>,
-	Venkata prasad Potturu <venkataprasad.potturu@amd.com>
-Subject: Re: [RFC PATCH] soundwire: amd: report clock-stop exit failures
-Date: Thu,  3 Dec 2026 11:14:46 +0800
-Message-ID: <20261203031446.48659-1-pengpeng@iscas.ac.cn>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <fbaae15c-f3f7-4125-96aa-41b6bb4f174b@amd.com>
-References: <20260623140315.78919-1-pengpeng@iscas.ac.cn> <fbaae15c-f3f7-4125-96aa-41b6bb4f174b@amd.com>
-Content-Type: text/plain; charset="utf-8"
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41341606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:15:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41341606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ChWFMtM4
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=CMMY9FVNtW3JeEL1DPoShoMZp4vzhYmU7Uteq0wremk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796267700; v=1; x=1796872500;
+ b=ChWFMtM4Y7lUQknobUxtA4m9ftSXFENfaO0MX/wYt0RPSWptyjIGYctkVAznYj7RWpy80+VC
+ x5F6CXbSEG9/qKHZnaduTVKh2OuVFYVq/vkwX5URsh5TFFZRqCDszhw4pbvyKvPVuYwsYS9jLOr
+ FfoyFe4Ms/iM/7wTp8438bss=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 9f9d45ed4135bf45;
+	Thu, 03 Dec 2026 03:14:59 +0000
+X-Mizu-Trace-ID: 9f9d45ed4135bf45
+X-Migadu-Flow: FLOW_OUT
+Content-Type: text/plain;
+	charset=us-ascii
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,37 +57,72 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowADH0JGo3hBroVlFAg--.30130S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYQ7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
-	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
-	80aVCY1x0267AKxVWxJr0_GcWle2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jrv_JF1lYx0Ex4A2jsIE14v26r1j6r4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
-	4I1lFIxGxcIEc7CjxVA2Y2ka0xkIwI1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2
-	AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC2
-	0s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMI
-	IF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF
-	0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87
-	Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjfUouWlDUUUU
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
+Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
+Subject: Re: [PATCH] mm: use softleaf_migration_mkreadable() in
+ change_protection()
+From: Muchun Song <muchun.song@linux.dev>
+In-Reply-To: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
+Date: Thu, 3 Dec 2026 11:14:41 +0800
+Cc: Muchun Song <muchun.song@linux.dev>,
+ Andrew Morton <akpm@linux-foundation.org>,
+ Oscar Salvador <osalvador@suse.de>,
+ David Hildenbrand <david@kernel.org>,
+ Zi Yan <ziy@nvidia.com>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>,
+ "Liam R. Howlett" <liam@infradead.org>,
+ Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>,
+ Dev Jain <dev.jain@arm.com>,
+ Barry Song <baohua@kernel.org>,
+ Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>,
+ Lorenzo Stoakes <ljs@kernel.org>,
+ Suren Baghdasaryan <surenb@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Pedro Falcato <pfalcato@suse.de>,
+ Jann Horn <jannh@google.com>,
+ linux-mm@kvack.org,
+ linux-kernel@vger.kernel.org,
+ Tal Zussman <tz2294@columbia.edu>
+Content-Transfer-Encoding: 7bit
+Message-Id: <9E9DEA08-88A6-4C5F-AED8-B2DA1F8B6472@linux.dev>
+References: <1b920241d08ed3c39c2cd19a5507529bb3af95a2.1796187429.git.chris@chrisdown.name>
+To: Chris Down <chris@chrisdown.name>
+X-Mailer: Apple Mail (2.3901.200.71.1.16)
 
-Hi Vijendar,
 
-That explains why making the timeout fatal would be a regression on
-ACP6.3/7.x. I'll drop that part of the RFC. The helper already logs
-when the clock remains stopped; another generic timeout message would
-not change the recovery behavior.
 
-The separate state issue is that clk_stopped is cleared even if
-sdw_bus_exit_clk_stop() returns an error. I would keep the PM return
-policy unchanged and address that flag only in a change that also
-defines when the bus can safely retry or recover.
+> On Dec 2, 2026, at 12:59, Chris Down <chris@chrisdown.name> wrote:
+> 
+> change_protection() downgrades a writable migration entry to a readable
+> one in change_softleaf_pte(), change_non_present_huge_pmd() and
+> hugetlb_change_protection(). Each of them open codes the same choice:
+> the new entry is readable exclusive if the folio is anonymous, since a
+> writable anon migration entry implies AnonExclusive, and plain readable
+> otherwise.
+> 
+> PAGEMAP_SCAN's write-protect path needed the same downgrade, so
+> softleaf_migration_mkreadable() was added to leafops.h for it. Let's use
+> it in change_protection() too. Each site still handles the soft-dirty
+> and uffd bits itself as before. hugetlb_change_protection() only looked
+> up the folio for this choice, so its local goes away.
+> 
+> The other places that choose between readable exclusive and readable
+> migration entries, such as try_to_migrate_one() and
+> __split_huge_pmd_locked(), carry over the exclusive state of the page or
+> of the old entry rather than downgrade a writable one, so they are left
+> alone.
+> 
+> No functional change intended.
+> 
+> Suggested-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> Signed-off-by: Chris Down <chris@chrisdown.name>
 
-Thanks,
-Pengpeng
+Nive cleanup.
+
+Acked-by: Muchun Song (ByteDance) <muchun.song@linux.dev>
+
+THanks.
 
