@@ -1,64 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796354381;
-	b=j6pduOTk2xuqpL9pWCNBpcasaQUyxxDN8Q4CClFbMvP8RswXFKRD6ADd6aCR1tHBDiN/
-	 u/PGUGMRVbqRhh6Uwgq72LNmYPplnlmjFo/nJh2FhZtAmKbvKm3QUcFrYYLXxM8WqLb2e
-	 gb19ChWf9KCNLiEuX4WUKqphtiOi4Tj/GQa1m76XLmd1Sl2C/vmrHRHZLYwB8uP6NLlfR
-	 9bopBJof/MGzugr105WSQR5hDkUUOEfVjt9Cz1dgvs58Ng5jdzMUM615hPaAJSg7bGkuW
-	 TFRR+wLG5IyjwR+g2Ku5ifkZklpiumCXIr5XWLPYmBwVWKR2dsL5jzkJL/+UTT8SKLQ==
+	t=1796354532;
+	b=CbOzKiPwUVLari/9QNEcuc0TaGbTGHWJuWAw6LJWhOXipKLSQ1qAjC9E4i/GBbrz5je5
+	 HSzuCGiDm0fabJC0PvZ1LL5DSSPMPTtN1oscfmX1Xg6XNx6Ehp0qn4+MrgZ6LJdbL66mD
+	 jmlQnocAXlNBQkkdKTyiZZUY8fmaRF7sCxtbPA/zXcey+l1vMLE4NpVxakUluvBl4Cmn6
+	 bmhcpgsg8U0nL//eHVhCw+FxDBPaowhVdedtAU0ZTxqHTbmnhpY7J4M/5SUfuWLaznzi3
+	 qO04I+RdhtUAK/TwNBd808zZf8njJOs9T7TgX4v5ymrCjHm2waTPvzFx1eujdhrYwdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796354381;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6AuJngtMZBL/poWstyGxQx2xx9u5yH+lIppTnSNJy7U=;
-	b=0yoFjy/lsrbXkZil8mTuIeNSBjocEeXinRp2cW+1pgyTzV9Jdj9mb2/NyvgkOHJeyP/A
-	 PEnaq5rXXd/kcbN21aeUqdgSv6cMns0crex+WA9Pr/zy3UkLBDybWmBAX1aPV+YBbFSqC
-	 wiZAqhVwQiDL8opDMJr6+6A9cEyAXZpI5uGG4k5ZTOPEdjBvLY81Eih5nZKCWQh8aNrV6
-	 +W+U8QgRRvTWrNNrd2wx2fuxKmIyofl+D9mKGjNt1lbjt6mJVs/C8fh7YJlW9kDc1cd6N
-	 Oki/fAjXUdPqIvfODVYBFIUy75axvre4aQ9m/rncHAHSUyreDpdRPZkIOdNyJDiAIew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796354532;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=8h5x4XydBmC4yWPcqRdUciuWmuriYXJLN2lRcdVByyo=;
+	b=NNVvEVWMkD1nOEUNvYBOyppWiCBTw4Z1d71cl4YHav6JDbgulO5cUXa7mzp7zA60DJqy
+	 rryBQJzumPUh3XFs2irg+jGNwV6R5bMtJg17y2xPBlkC+Yu0/4+rg4h61SMoXVrRnYEjo
+	 aXp4vaLXx9hPC5hyPKZUuhvEbusuFGG1TX4MQgr9V/r9KM/VfKFwnXO/S64Pejuf5lSv7
+	 pC+GEf5Xekqs5t3+eXGAPm5R9eV6Jx6caEJ5fdRXFfWDVFyvqJFFn4DKV/7uobgMKjKVR
+	 1CCMUp0TW5XAdKxzeH1D1cqvZ0Ddp6DBDrSVxcewuGU1THx9uDkhzUPXECm/0HJd9Dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=o9PIzhvC;
-	arc=none smtp.remote-ip=115.124.30.118
-Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LWgU2C13;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98A86606A330;
-	Fri,  4 Dec 2026 03:19:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98A86606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBD6606A322;
+	Fri,  4 Dec 2026 03:22:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=o9PIzhvC
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796354378; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=6AuJngtMZBL/poWstyGxQx2xx9u5yH+lIppTnSNJy7U=;
-	b=o9PIzhvCBQTVdECuARnRK+un+tXn9TG/ErJw0lITs1jNeSJlmqm+0qk4vIX90c6NXFCBIko/4yiwlBUJW0S3xySymP8AKmq5WLX0CQGnyjv9jYt5rmOkOtTaYOGXf5y0vROfHh4fQMZKwGUUej8n+pkdFq+9ZgcPQ/tuhIWV5i8=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=12;SR=0;TI=SMTPD_---0XGFrZpa_1796354368;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGFrZpa_1796354368 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Fri, 04 Dec 2026 11:19:37 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: rafael@kernel.org,
-	viresh.kumar@linaro.org
-Cc: linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	zhongqiu.han@oss.qualcomm.com,
-	christian.loehle@arm.com,
-	ananthu.cv@oss.qualcomm.com,
-	pierre.gondois@arm.com,
-	zhangpengjie2@huawei.com,
-	zhenglifeng1@huawei.com,
-	zhanjie9@hisilicon.com,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH v7 0/2] cpufreq: Keep global boost enabled after partial enable
-Date: Fri,  4 Dec 2026 11:19:24 +0800
-Message-ID: <20261204031926.278915-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=LWgU2C13
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 14B9B1F000CE;
+	Fri,  4 Dec 2026 03:22:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1796354532;
+	bh=8h5x4XydBmC4yWPcqRdUciuWmuriYXJLN2lRcdVByyo=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=LWgU2C13DnSRlSTwRPsMrnIJ8RAhjjrv7vz6p8MoGZFBS+QrbRwL4NuqGAvGZBswP
+	 jNIzf5qdXXe8CRIbvFtF33h2t7nEqEIx13lJ/XEyqjL6mP8YvRqLQ0P0ynH8yTVBGe
+	 +4fNl0sGryM4MO9F48nO6yMQFeufZnp0cGxUKSVs=
+Date: Thu, 3 Dec 2026 17:48:53 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Sebastian Reichel <sebastian.reichel@collabora.com>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	Heiko Stuebner <heiko@sntech.de>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>,
+	Krishna Kurapati <krishna.kurapati@oss.qualcomm.com>,
+	Chaoyi Chen <chaoyi.chen@rock-chips.com>,
+	Igor Paunovic <royalnet026@gmail.com>,
+	Alexey Charkov <alchark@flipper.net>, linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-phy@lists.infradead.org,
+	kernel@collabora.com
+Subject: Re: [PATCH v19 5/6] usb: dwc3: core: only access GUSB3PIPECTL under
+ lock
+Message-ID: <2026120340-designing-playroom-0d07@gregkh>
+References: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-0-b79fb5f4b42a@collabora.com>
+ <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,89 +65,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261114-b4-rockchip-dwc3-rockchip-glue-v19-5-b79fb5f4b42a@collabora.com>
 
-This series treats global boost as a persistent permission that userspace
-can configure even when no active policy currently supports boost.
+On Sat, Nov 14, 2026 at 02:02:04AM +0100, Sebastian Reichel wrote:
+> Update dwc3_enable_susphy() to take dwc->lock while updating
+> GUSB3PIPECTL to protect the read-modify-write cycle from other users
+> accessing the same register, which is soon introduced.
+> 
+> Note: technically there is already dwc3_ss_phy_setup() as a second user,
+> but it runs and finishes before any call to dwc3_enable_susphy() should
+> happen.
+> 
+> Signed-off-by: Sebastian Reichel <sebastian.reichel@collabora.com>
+> ---
+>  drivers/usb/dwc3/core.c | 19 +++++++++++++++----
+>  drivers/usb/dwc3/glue.h |  2 +-
+>  2 files changed, 16 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/usb/dwc3/core.c b/drivers/usb/dwc3/core.c
+> index daf5aec07fbf..0cb1b33a7c98 100644
+> --- a/drivers/usb/dwc3/core.c
+> +++ b/drivers/usb/dwc3/core.c
+> @@ -108,11 +108,13 @@ static int dwc3_get_dr_mode(struct dwc3 *dwc)
+>  	return 0;
+>  }
+>  
+> -void dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+> +static void __dwc3_enable_susphy(struct dwc3 *dwc, bool enable)
+>  {
+>  	u32 reg;
+>  	int i;
+>  
+> +	lockdep_assert_held(&dwc->lock);
 
-The first patch initializes ret to 0 so the no-active-capable-policy case
-records the requested setting and returns success. The active-policy loop
-is unchanged: active, boost-capable policies are still updated through
-policy_set_boost(), and real callback failures are preserved. This
-intentionally removes the no-policy -EOPNOTSUPP result introduced by
-77cf053b041f, which userspace sees as an -EINVAL write failure.
+Can't you also use __must_hold()?
 
-This also handles the CPPC default-enabled case: userspace can disable
-boost before a capable policy becomes available instead of having a failed
-write leave the global permission enabled.
 
-The second patch is the existing partial-enable change. If enabling at
-least one policy succeeds before a later failure, global boost remains
-enabled so that the valid mixed per-policy state remains locally
-repairable. Disable and no-success failure paths retain their previous
-behavior.
-
-The two patches are functionally independent. Patch 1 changes only the
-no-active-capable-policy case; patch 2 changes only a failed enable after
-at least one successful policy update.
-
-Changes in v7:
-- Keep patch 1 code unchanged and collect Christian's and Zhongqiu's
-  Reviewed-by, Viresh's Acked-by and Pengjie's Reviewed-by.
-- Add Christian's Reviewed-by to patch 2.
-- Rename the patch 2 policy_success boolean to restore, as suggested by
-  Viresh. Initialize restore to true and clear it only after a successful
-  enable, preserving the v6 failure semantics. In particular, an enable
-  with no successful policy update and every failed disable still restore
-  the old global value.
-- No functional change from v6.
-
-Previous version:
-  https://lore.kernel.org/all/20261201023001.1131130-1-jiangtianfeng@linux.alibaba.com/
-
-Viresh's restore naming suggestion:
-  https://lore.kernel.org/all/axFKMdliDVkbXG6b@vireshk-B250M-D3H/
-
-Validation:
-- Executable boolean model covering 28 state/old-value/call-sequence
-  combinations, including no active capable policy, all-success,
-  zero-success failure, partial-success failure and same-value success;
-  v6 and v7 results are identical. This is a state model, not kernel
-  runtime testing.
-- ARM64 W=1 build of drivers/cpufreq/cpufreq.o with Buildroot GCC 13.3.0
-  and binutils 2.43.1.
-- Complete ARM64 Image build; size 43,010,560 bytes, SHA-256
-  070d6a30ab0343a584630737561a0439c8b2301735a0a881ac3a3f5049eabc5b.
-- Final v7 patches: checkpatch 0 errors and 0 warnings for both patches.
-
-Independent reviewer feedback:
-- Zhongqiu reported code reading and QEMU testing with a fake cpufreq
-  driver that injects ->set_boost() failures, including the no-policy,
-  partial-enable and online/offline behavior matrix:
-  https://lore.kernel.org/all/c01a0ff4-abda-4aad-9e29-e04780188edc@oss.qualcomm.com/
-- This is Zhongqiu's independently reported testing, not testing performed
-  by this submission. No Tested-by tag has been inferred from it.
-
-NOT_RUN:
-- CPU hotplug, suspend/resume, driver unregister/global-write concurrency,
-  lockdep and KCSAN testing.
-- CPPC, ACPI, AMD and ARM hardware frequency/QoS testing.
-- Local runtime fault injection for policy_set_boost() failures.
-- The existing policy-online callback-failure handling is unchanged and is
-  not claimed to be fixed by this series.
-
-Qoder, an AI coding assistant, helped analyze the review history, design
-and draft the preparatory change, and review the state matrix and failure
-paths. The submitter reviewed the resulting changes and is responsible for
-the final validation and submission.
-
-Jiangtian Feng (2):
-  cpufreq: Allow global boost updates without active capable policies
-  cpufreq: Keep global boost enabled after partial enable
-
- drivers/cpufreq/cpufreq.c | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
-
-base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
--- 
-2.47.3
