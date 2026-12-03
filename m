@@ -1,86 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.77.92
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336021;
-	b=D0wtMQjm+2Ol4+CdG9gd/aCA1tgpzEGSRogxyjlV3KIOeRIagU3pxS7NsvCQN2B3ytMQ
-	 kmXVLN+y/+mA3LDv3qzQlkmzlQWEh58gMl7UGH6ORFTchiNRW+qw0JJbJswqgMyjID7FG
-	 or25URHrOUbwXe8Wr65DR92dmAKqIzWu44jcFFLBlBdubyZt/5c57tRcXjwS7mD6WULdp
-	 lO58VBEXANk26DUUWPZdgEo7wmL7T0vszvEs2okKtnJu7EGb9Js3PUAJ/0sGEtUZf8ksZ
-	 29RHWfsCHNJSYq7UZrJ3IfBhJ5HcfomMMCJ1UDvfEkR+5gNtHmTz8MTZJD8OdiJbx7A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336021;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=uIJCnwqJ/gEwvY3wGNuPmAcCs++pmRJPNoP8pv37wY0=;
-	b=TS6VJVyz6Zu5TFRHeLTFjg1v4yf7Yez5H+sk1yBuAP5sDrDv3V9NeLimyOasEd9r2U0s
-	 MefofrbLQiCxqIfkUi/GJzpon6vK4AtUlolXNrY3fQrN1kv5JClUb284GFMDa0/D2xYiZ
-	 r3kC4JJIQvNNjUOPQjxOLY5YO2Q1k2xyCI5c5xUwWAsO6jRUuzR5Md0+3vVo7sqtwr0eC
-	 8f76+WXTyWvJWi9OCB4mccoqj1x9ESQpscXje5m1Eq/MG2EBQOkcurrsilxCarDmy7+dt
-	 vjaFb6RecdxYLfz174ySVB72C4IiTJ02Oezt0YywCgbITzDC2Jq1ZEJ5iYoYoMHUaoA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.de;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=rjUKkQZC;
-	arc=none smtp.remote-ip=44.246.77.92
-Received: from pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.77.92])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.65
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796336038;
+	b=QKK6VerGucfoYZMtw7s+fJLy6TvQpPcHqWgUY8CbRemfilaY0rBgB6XCxV0X+lIA4uKB
+	 FBIMFqDzD4Uck84WE4WIr/SYxvTcnSzenkrc6YyBtNm6yMkzFlUmIzBgbTIFEGOJXMT36
+	 ArazgXoDOoH+w+jQc1p0z3qqdonrzp//Wjru6O9lv72bCvjEPZlk7kWrI5R5gXulHsyzP
+	 XX/rRlRcVnSg+K+/zfgO2hmeIA1Es/Xnr7QpDs9zrTRlLvs7uCpkuIXGDOmfhM+5vcN5e
+	 T2iVm+AreErfgieNd7IvBFBy+Cg2VFrEHL7OhPPtxibWF93ckTUNpLZToUo1saAtQiA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336038;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=mXRkSIbK/5rYSMX/h/krooVuEZeq+EHUS49jpluDc6c=;
+	b=0KA0We74ts703/nqqDtkPWtt7ej2yNzUOOsAQd4v12oB93dBAcFcqujrlWez03qKPYcI
+	 F3Z6TTTYGTtXY1ece249KaPcdCrFoedGLh1rUE+ZoOGmrvndrANieTgbdR+9+masgC5Q9
+	 rgVncRH/ZZt/EsQnsXfKEhtdwxZn8K0+WVVIN1iCXaFLoKGalNrN1GVpZCgR+YHdLt5hg
+	 /xaR9AmnpFMJGxC9ZhBQ3zjwEoMvDh2sNna/WURPsxoPArqa9+n1mM76LOsjiBoxCFxI/
+	 swDeDFPrMshkb3Y1mrWR78/a9JGLoR9OchAu3G8WdvMpXHgf6hLDsmstxa1yMrSsfiQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b="R/T1Gltj";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.65
+Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011065.outbound.protection.outlook.com [52.101.65.65])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6659E606A322;
-	Thu,  3 Dec 2026 22:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6659E606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6660D606A322;
+	Thu,  3 Dec 2026 22:13:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6660D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amazon.de header.i=@amazon.de header.a=rsa-sha256 header.s=amazoncorp2 header.b=rjUKkQZC
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.de; i=@amazon.de; q=dns/txt; s=amazoncorp2;
-  t=1796336021; x=1827872021;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=uIJCnwqJ/gEwvY3wGNuPmAcCs++pmRJPNoP8pv37wY0=;
-  b=rjUKkQZCGDrg666qgdNiQ7HWJZ0/cJsuuOomFEe4H3Z7eZmJFklIYmfS
-   a0D1nCIlEe50dUh8aq7j9hP+2WrQ8Mblt0JPvOzo3Fogz3JtlHR9sDhNL
-   y31Tw8+gRmgSp6EdTRU+j67/3AKvXkyX0ui6p1iCK8p8NfZ79822EL9Ig
-   XHhxbPoyGKlE4CAJr8MuUF/qSZ2OMKk4UN1q1shWkkVSCUSIQ4fxlj7jH
-   76Vr4EilhC0I7R3WjmzA3Y7r3/Aa5xNwJXLB5iqVw6Cbh6hZTUysHuee6
-   Ch/K4uiVJwXiGI+4Dc4HiyAMaWFYRCg5Z5s+FFE2luEdmYPeVbUfO4bpj
-   Q==;
-X-CSE-ConnectionGUID: XMEF+HbHQf6IR4uzkSUbyA==
-X-CSE-MsgGUID: i0ynyt+rTZWYcmEoVXF2Fg==
-X-IronPort-AV: E=Sophos;i="6.29,77,1794873600"; 
-   d="scan'208";a="35826080"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-004.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 22:13:39 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:28417]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.42.230:2525] with esmtp (Farcaster)
- id 457a9b4a-fe30-4c44-87d5-d252ed84a890; Thu, 3 Dec 2026 22:13:38 +0000 (UTC)
-X-Farcaster-Flow-ID: 457a9b4a-fe30-4c44-87d5-d252ed84a890
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 22:13:38 +0000
-Received: from dev-dsk-araoof-1b-23e02486.eu-west-1.amazon.com (10.253.65.187)
- by EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Thu, 3 Dec 2026 22:13:35 +0000
-From: Ahmed Abdelraoof <araoof@amazon.de>
-To: Ingo Molnar <mingo@redhat.com>, Peter Zijlstra <peterz@infradead.org>
-CC: Juri Lelli <juri.lelli@redhat.com>, Vincent Guittot
-	<vincent.guittot@linaro.org>, Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>, "Mel
- Gorman" <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>, "K
- Prateek Nayak" <kprateek.nayak@amd.com>, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>,
-	<linux-doc@vger.kernel.org>, <linux-kernel@vger.kernel.org>, Anselm Busse
-	<abusse@amazon.com>, Ahmed Abdelraoof <araoof@amazon.com>
-Subject: [PATCH 1/4] sched/core: Decouple the core scheduling unit from cpu_smt_mask
-Date: Thu, 3 Dec 2026 22:13:04 +0000
-Message-ID: <20261203221307.86078-2-araoof@amazon.de>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203221307.86078-1-araoof@amazon.de>
-References: <20261203221307.86078-1-araoof@amazon.de>
+	dkim=pass (2048-bit key, unprotected) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=R/T1Gltj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=QHM53nT4meuX8m4ev2cDO2o831cxw2TGRQJyQ07ReKrIkzTxvxsjNKfckbwj3CFnt9NwXhjZfWIU1hZLYWAExz0xphlHcy//kx4Ffq9OH1tVB/RCycrLgUreTJ09nDO8K0CxF3yp8a2Hu6q6dbcx+Ps4gFkPkZQqgViYeBJIUlhegODklSvUb9b6c6w6HZpkmhJ83y9/ZHqUn0ggWVqJUplAfio8aGzmR+q+OTxcuRGMR+0/j+R2Zmd464wPRpCKLTNFDeFNKWE5MKSCLv3FXvpLXptw4VdWQ5ljwa0F38pcKzKcv70XdS6YRiiJpoikh3lPeWCySd9L9/BWnCcA9w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=mXRkSIbK/5rYSMX/h/krooVuEZeq+EHUS49jpluDc6c=;
+ b=s/MymxVVQym2GrVvaqeMgLQy9j2RGVCgTlzhZcWuqa6Vp11dSC8yFbomNyN9NngJN1jZ9rZeMK+DqV1RTPQOjMo2oPDWzCNb6i3E0uowysGnBNNnNUYJ8CwJV78DvMGSbz6VYfuvpiq7xr3VUrldvw6sLIk19jOPj8zw9tQAtZ5Mq0HdtM1BiSKxbmRN2bJaE/XABjXMB9W90rAIf17mjAGWT0J6vT1Kbsj+LPRnG1OkptNzEEzs/qM7e2gJlzxYPIz60UIPix0xZhle54ONhuc+yj68C2dHHbvrl/wfMcMZ/FLcW2Zj8tLTiijMGHhz9Nj963kr6JP42zAj/fkfPQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=mXRkSIbK/5rYSMX/h/krooVuEZeq+EHUS49jpluDc6c=;
+ b=R/T1GltjoDP6//09eMaZSasFO6YfJ1zgkp1G2vOJm6g4Kf+AZudYFXgm9D0Yu+6uvPdbH2oG0tWN9GZZ76pg5QcInzQeNq6pZuoxZfCy9oljK9ON4Ixa4WNcaloYnRMOanknVZP950oLIM/Q8CX7zExUmWIzoKFy0bIuXLIufusN0gI0eF0UcNHKRiayjp/Oy8c57wAtm02+MIrx+5hMYj7twWgDu7FMH7wUTS9Px+3ofXCprlMHF8lhVJAY3KXeKkHqMc/XhelvRMFAU7TkI3EX4TYtbj+cwJHIcgYvvU+d3OaFs3JwH5rvCgl+YBkGarCadgkCR+OQDIbxXbirUQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AMBPR04MB12335.eurprd04.prod.outlook.com (2603:10a6:20b:732::20) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.13; Thu, 3 Dec
+ 2026 22:13:54 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
+ 22:13:54 +0000
+Date: Thu, 3 Dec 2026 16:13:46 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: s-adivi@ti.com
+Cc: Vignesh Raghavendra <vigneshr@ti.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>,
+	Peter Ujfalusi <peter.ujfalusi@ti.com>, Nishanth Menon <nm@ti.com>,
+	Santosh Shilimkar <ssantosh@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org, sebin.francis@ti.com
+Subject: Re: [PATCH v13 17/20] dmaengine: ti: k3-udma-v2: New driver for K3
+ BCDMA_V2
+Message-ID: <axHpmhtX_9hYPVHU@SMW015318>
+References: <20261124-dma-upstream-v13-v13-0-bd4251fdc6d4@ti.com>
+ <20261124-dma-upstream-v13-v13-17-bd4251fdc6d4@ti.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261124-dma-upstream-v13-v13-17-bd4251fdc6d4@ti.com>
+X-ClientProxiedBy: CPAP307CA0011.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380:3::8)
+ To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,211 +103,193 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA001.ant.amazon.com (10.13.139.88) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AMBPR04MB12335:EE_
+X-MS-Office365-Filtering-Correlation-Id: e0a00915-f877-48b6-7f07-08df518ab7c1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|7416014|376014|19092799006|1800799024|366016|23010399003|11063799006|4143699003|6133799003|261009221227099003|261009223027099003|3023799007|18002099003|22082099003|10067099003|56012099006|261026140227099003|261021121427099003|261022075727099003|261022105027099003|261102123227099003|261028144727099003|261021123027099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	9x4UHRMgzGlOazQ1UmHX7IMrAaFdUtDAWouSIMneJYrNfWsiLK0ubP0YHXAOMQyuUSsdIOTy+4SNcAg207DunZpMJFfA9yYCAmvKF7xftNgvbLU1wzUSBdQA4xfmpXEqrOGZoUftvnx5AaZ4sr7b4K2zZtcmFXtGG1Pd6zl5yoCLT67I8DeQa9/GAq7Bxd74bmW2W47x7c/aehB/d1NuUIdj1QZOvvLbmAQrR/yF+Wq00KkIrOgwmRBpCd0iERhq7xilMWrizy772HnOS2cn8TdgY/wgshYOWdtWK6OuyDZcOBDNsC3Z2O0o3/RjyaYiXoHZCYk3ofprqI9wN9Ei6CnNNeXr3yPdgexwzFmlKhnBCs1nVjAf6wcjRUBMvkjMysZPYpytzUuLMnzuwZj083kXEUh9wlaXVliwObGA2VOxfgwZOzZJeNGGZZwTOfi/7mnQ/HdpgdI4fcgXbfihn0Im1lzu7k/drn8TEMx6nFABaEwgZSR65L2cBowHhewNcZOeEUbLzF7qgMFfLpDCjVY8vVoBhtD0xmBcQmwpBF9Q2LzQ+3E7Mc+IybbJW3kISGkwMzijSe45rT1FQNW0mVuad9XuVKzT8812NDgAJS8Q9CrONUq1qMx8zFewQaDNHWcyd99gGp5NiLDD4VbA0U2StpMJYoLy1IYwqlOBt5w=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MI3PR04MB12438.eurprd04.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(7416014)(376014)(19092799006)(1800799024)(366016)(23010399003)(11063799006)(4143699003)(6133799003)(261009221227099003)(261009223027099003)(3023799007)(18002099003)(22082099003)(10067099003)(56012099006)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(261102123227099003)(261028144727099003)(261021123027099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?KZOLyexiER4fSCmCeJNJ4rPGg5EZAEcDbN/9uZmxOWlLAkvUhaGUGcbBSs6Y?=
+ =?us-ascii?Q?tJN7XjMRf8KPZZZvKG4WhiXbpbQg5T+Dprawk07U4305CCad6L2X2HDR3oSa?=
+ =?us-ascii?Q?DpRKzeBNBR+KGaXaqKW2qvkXJTkuQ7drRcm6ncR61XZsAGqxOfdd9orPYZU2?=
+ =?us-ascii?Q?hgxwvHzj6XM8VzCnKjdeYcRgNJBbGNMCiYpq9BBqHHeIwsRo3AacXQFUSF+c?=
+ =?us-ascii?Q?fa0+Iqes6QEP7SAqKKyivAmvzhvvbjAMhMg1ZMD0gCHancvvqBp4aTtcKcTh?=
+ =?us-ascii?Q?SRw95mH5sFk2ragiGpjNElwdxdRyQzTb3QDgCLrbcR+rkn0D7xI6KaZAJRkR?=
+ =?us-ascii?Q?05mxYix4dWlTOC0IIJcnNDBhA7wTwMTbFDW3tLvCNstiVaOYbKpd5iQpSYB1?=
+ =?us-ascii?Q?E9LFT0xbF43qJN2quKqUQYDBb0rjqFpLDXxkbVIXOyxtO1q64c3HypIecE2O?=
+ =?us-ascii?Q?DXVTTjN0cZ2EodJzwp/dV/nRHOVBFohsRo14/xCTFbP/7ES3jFF/0hJrDwnu?=
+ =?us-ascii?Q?Vbm8iBOI5Cu56XOv6lIEEsj2eHGWuVUsZNGCe8+sygEgK1EZ/Ov7gAz6FUj+?=
+ =?us-ascii?Q?mLZeolCNdzEMx6GhpkxqUVHvsT4yfQyh6g+qX3voonEVn4Ar/ZAn1xUvWC0K?=
+ =?us-ascii?Q?UTCOVKRddWnOIvyj9xElaEJaxZ5scTuSI6P3eXcaPOir6gHqbR9juW8PwtvR?=
+ =?us-ascii?Q?SYpvd/LQA02GE8JYqwVAoRANjKYpSPQ6r4/BnSQb1jAx6Yt5X2Vri0DZQIX1?=
+ =?us-ascii?Q?N6yUG+Qft+CJqoONPfahfG08yYgmagxCdY/UVjVKXL/qTFp3AyZQfHIiZp21?=
+ =?us-ascii?Q?PTm31pn66LrS4nFTx0BSypKQV1E3p/8xvzTfcM5y1cuYcM3lWhR4s8MypPte?=
+ =?us-ascii?Q?cwxfWoBD+QQ2ytPVroRwPvk54bfGqZ5Wr0/XULhT8AN/wB0vb4+0D41kdm9B?=
+ =?us-ascii?Q?20MP5QmX+GBbkS+3k0WOibNJsRr3IxsglcKxBP1xD68lM3pEOYL31QpvOfkM?=
+ =?us-ascii?Q?O5zZuepk3fgprvkhi0nLxbMH6QHPPd4r4grcu1rld3gGrTCrDEEVpTMY9vLk?=
+ =?us-ascii?Q?pER+1hpdMNl7C5GbPe4sfMio1w2wMbOXK9JyKNhlmdyKmLPZg784Jgn06ToS?=
+ =?us-ascii?Q?NulOY/bFUFHIM+5+JTuXmyMyT2fGy1SSW/h3kUlgD7YohpwaastO9GT++Upd?=
+ =?us-ascii?Q?qnP77VTwbCH/wUUdKzQkPYtk7k+cumZRVx8sKf7+8vK1IxQy0v4Yx95V3lwm?=
+ =?us-ascii?Q?kgkJvNn88kirorzEeAC3tmCHxnLeSMoYHpNDjNbLLqDzIbd7qlY469LA/7+l?=
+ =?us-ascii?Q?/dSw7nZUCjIwXzEetp39dwSZ1Nhr5oGAkvfbkOX6Bf6rYk0Xjgho5bfOZx74?=
+ =?us-ascii?Q?ZDJuJ5Np7dGCzDnJu2lVUfRsuAQSxzFxx+nTTOTbE/PVbOvvkd35scHfcuiG?=
+ =?us-ascii?Q?QIR7YD3UK3FUI2QV+3Mx0EQ6MV+x4/rsJ8/cE32hBylvBtGW8VjRsOkzB7IJ?=
+ =?us-ascii?Q?ngMD4Me/vhoHYxSIOtPGhupxrThWYMp9d7POoSFdIDUJLOFA6rW4e8bvvlaB?=
+ =?us-ascii?Q?leNNyr9KhqW5zJcpK6Ibr23XCf3UA0RSUhwcNqBu9V8oh30f3lRhX5xwOKoW?=
+ =?us-ascii?Q?Wu0GfkNJEgCy8tPAkpUx4u3MVEGJow/BczmBsOD4sRg8pRIijPmUrPgXJ1rQ?=
+ =?us-ascii?Q?CHXOjYPRGnNC/exD0ak5xFIopoknNLUeDwOZfxTttS8qa08od4fz7nQyIpi5?=
+ =?us-ascii?Q?JkYnG/eeIVE0IwoaaVIWCOumyxjmx/HdeXFIMqwjke33wlh6BFJT?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: e0a00915-f877-48b6-7f07-08df518ab7c1
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 22:13:54.2456
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: RZZ+mlB5pTJP21o7AlZ/SR4gFUhdP2DmlI/+KDjg5kLgITj7xotF+DsvDU29sE6d97HUcjSfpI/xrVAYg1JVtXNZ5un8jS/d46COVyuWTWm2HTtDbYRxgJWXBWGlnR5c
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMBPR04MB12335
 
-From: Anselm Busse <abusse@amazon.com>
+On Tue, Nov 24, 2026 at 05:15:19PM +0530, Sai Sree Kartheek Adivi via B4 Relay wrote:
+> [You don't often get email from devnull+s-adivi.ti.com@kernel.org. Learn why this is important at https://aka.ms/LearnAboutSenderIdentification ]
+>
+> From: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+>
+> Add support for BCDMA_V2.
+>
+> The BCDMA_V2 is different than the existing BCDMA supported by the
+> k3-udma driver.
+>
+> The changes in BCDMA_V2 are:
+> - Autopair: There is no longer a need for PSIL pair and AUTOPAIR bit
+>   needs to set in the RT_CTL register.
+> - Static channel mapping: Each channel is mapped to a single peripheral.
+> - Direct IRQs: There is no INT-A and interrupt lines from DMA are
+>   directly connected to GIC.
+> - Remote side configuration is otherwise handled by DMA, so PEER
+>   register writes are not needed for START / PAUSE, but a PEER register
+>   FLUSH write is still required during TEARDOWN as a hardware
+>   workaround.
+> - Unified Channel Space: Tx and Rx channels share a single register
+>   space. Each channel index is specifically fixed in hardware as either
+>   Tx or Rx in an interleaved manner.
+>
+> Also, since a version member is introduced in the match_data, Add
+> version v1 in match_data of SoCs using v1 DMA.
+>
+> Reviewed-by: Vignesh Raghavendra <vigneshr@ti.com>
+> Signed-off-by: Sai Sree Kartheek Adivi <s-adivi@ti.com>
+> ---
+>  drivers/dma/ti/Kconfig            |   15 +-
+>  drivers/dma/ti/Makefile           |    1 +
+>  drivers/dma/ti/k3-udma-common.c   |  132 +++-
+>  drivers/dma/ti/k3-udma-v2.c       | 1377 +++++++++++++++++++++++++++++++++++++
+>  drivers/dma/ti/k3-udma.c          |    9 +
+>  drivers/dma/ti/k3-udma.h          |  124 ++--
+>  include/linux/soc/ti/k3-ringacc.h |    3 +
+>  7 files changed, 1586 insertions(+), 75 deletions(-)
+>
+> diff --git a/drivers/dma/ti/Kconfig b/drivers/dma/ti/Kconfig
+> index a389ae04ec930..e6a2cf37062e7 100644
+> --- a/drivers/dma/ti/Kconfig
+> +++ b/drivers/dma/ti/Kconfig
+> @@ -49,6 +49,19 @@ config TI_K3_UDMA
+>           Enable support for the TI UDMA (Unified DMA) controller. This
+>           DMA engine is used in AM65x and j721e.
+>
+> +config TI_K3_UDMA_V2
+> +       tristate "Texas Instruments K3 UDMA v2 support"
+> +       depends on ARCH_K3 || COMPILE_TEST
+> +       depends on TI_SCI_INTA_IRQCHIP
+> +       select DMA_ENGINE
+> +       select DMA_VIRTUAL_CHANNELS
+> +       select TI_K3_UDMA_COMMON
+> +       select TI_K3_RINGACC
+> +       select TI_K3_PSIL
+> +        help
+> +         Enable support for the TI UDMA (Unified DMA) v2 controller. This
+> +         DMA engine is used in AM62L.
+> +
+>  config TI_K3_UDMA_COMMON
+>         tristate
+>
+> @@ -62,7 +75,7 @@ config TI_K3_UDMA_GLUE_LAYER
+>
+>  config TI_K3_PSIL
+>         tristate
+> -       default TI_K3_UDMA
+> +       default TI_K3_UDMA || TI_K3_UDMA_V2
+>
+>  config TI_DMA_CROSSBAR
+>         bool
+> diff --git a/drivers/dma/ti/Makefile b/drivers/dma/ti/Makefile
+> index 41bfba944dc6c..296aa3421e71b 100644
+> --- a/drivers/dma/ti/Makefile
+> +++ b/drivers/dma/ti/Makefile
+> @@ -3,6 +3,7 @@ obj-$(CONFIG_TI_CPPI41) += cppi41.o
+>  obj-$(CONFIG_TI_EDMA) += edma.o
+>  obj-$(CONFIG_DMA_OMAP) += omap-dma.o
+>  obj-$(CONFIG_TI_K3_UDMA) += k3-udma.o
+> +obj-$(CONFIG_TI_K3_UDMA_V2) += k3-udma-v2.o
+>  obj-$(CONFIG_TI_K3_UDMA_COMMON) += k3-udma-common.o
+>  obj-$(CONFIG_TI_K3_UDMA_GLUE_LAYER) += k3-udma-glue.o
+>  k3-psil-lib-objs := k3-psil.o \
+> diff --git a/drivers/dma/ti/k3-udma-common.c b/drivers/dma/ti/k3-udma-common.c
+> index ff5c9aedaecf3..42d918c6ba168 100644
+> --- a/drivers/dma/ti/k3-udma-common.c
+> +++ b/drivers/dma/ti/k3-udma-common.c
+> @@ -178,8 +178,13 @@ bool udma_is_desc_really_done(struct udma_chan *uc, struct udma_desc *d)
+>             uc->config.dir != DMA_MEM_TO_DEV || !(uc->config.tx_flags & DMA_PREP_INTERRUPT))
+>                 return true;
+>
+> -       peer_bcnt = udma_tchanrt_read(uc, UDMA_CHAN_RT_PEER_BCNT_REG);
+> -       bcnt = udma_tchanrt_read(uc, UDMA_CHAN_RT_BCNT_REG);
+> +       if (uc->ud->match_data->version == K3_UDMA_V1) {
+> +               peer_bcnt = udma_tchanrt_read(uc, UDMA_CHAN_RT_PEER_BCNT_REG);
+> +               bcnt = udma_tchanrt_read(uc, UDMA_CHAN_RT_BCNT_REG);
+> +       } else {
+> +               peer_bcnt = udma_chanrt_read(uc, UDMA_CHAN_RT_PERIPH_BCNT_REG);
+> +               bcnt = udma_chanrt_read(uc, UDMA_CHAN_RT_BCNT_REG);
+> +       }
 
-Core scheduling uses cpu_smt_mask() to identify which CPUs (SMT threads)
-belong to the same core scheduling equivalence group. That said, SMT
-siblings are not the only CPUs that share microarchitectural state.
-Cores behind a shared L2 cache can observe each other through it much
-as SMT siblings can through the core.
+use callback other method, don't check K3_UDMA_V1, incase V<n> change again
+to make compare complex.
 
-Add sched_core_isolation_mask() as the single definition of that unit
-and use it for every core scheduling user of cpu_smt_mask(). The helper
-returns cpu_smt_mask() for now, so there is no functional change.
+>
+>         /* Transfer is incomplete, store current residue and time stamp */
+>         if (peer_bcnt < bcnt) {
+> @@ -326,6 +331,7 @@ udma_prep_slave_sg_tr(struct udma_chan *uc, struct scatterlist *sgl,
+>         size_t tr_size;
+>         int num_tr = 0;
+>         int tr_idx = 0;
+> +       u32 extra_flags = 0;
+>         u64 asel;
+>
+>         /* estimate the number of TRs we will need */
+> @@ -349,6 +355,16 @@ udma_prep_slave_sg_tr(struct udma_chan *uc, struct scatterlist *sgl,
+>         else
+>                 asel = (u64)uc->config.asel << K3_ADDRESS_ASEL_SHIFT;
+>
+> +       /*
+> +        * BCDMA V2 stalls and stops processing further TRs if a TR's ICNT0
+> +        * is not a multiple of 16 bytes. Setting EOP on every TR (not just
+> +        * the last one) avoids that stall condition. Intentional, not a bug.
+> +        */
+> +       if (uc->ud->match_data->type == DMA_TYPE_BCDMA &&
+> +           uc->ud->match_data->version == K3_UDMA_V2 &&
 
-Signed-off-by: Anselm Busse <abusse@amazon.com>
-Co-developed-by: Ahmed Abdelraoof <araoof@amazon.com>
-Signed-off-by: Ahmed Abdelraoof <araoof@amazon.com>
----
- kernel/sched/core.c  | 33 ++++++++++++++++++---------------
- kernel/sched/sched.h | 18 ++++++++++++++----
- 2 files changed, 32 insertions(+), 19 deletions(-)
+Add new field at match_data, to avoid complex check and direct use
 
-diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-index ea89471d4743..cdd944bb274d 100644
---- a/kernel/sched/core.c
-+++ b/kernel/sched/core.c
-@@ -433,11 +433,11 @@ static void sched_core_lock(int cpu, unsigned long *flags)
- 	__context_unsafe(/* acquires multiple */)
- 	__acquires(&runqueues.__lock) /* overapproximation */
- {
--	const struct cpumask *smt_mask = cpu_smt_mask(cpu);
-+	const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
- 	int t, i = 0;
- 
- 	local_irq_save(*flags);
--	for_each_cpu(t, smt_mask)
-+	for_each_cpu(t, isolation_mask)
- 		raw_spin_lock_nested(&cpu_rq(t)->__lock, i++);
- }
- 
-@@ -445,10 +445,10 @@ static void sched_core_unlock(int cpu, unsigned long *flags)
- 	__context_unsafe(/* releases multiple */)
- 	__releases(&runqueues.__lock) /* overapproximation */
- {
--	const struct cpumask *smt_mask = cpu_smt_mask(cpu);
-+	const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
- 	int t;
- 
--	for_each_cpu(t, smt_mask)
-+	for_each_cpu(t, isolation_mask)
- 		raw_spin_unlock(&cpu_rq(t)->__lock);
- 	local_irq_restore(*flags);
- }
-@@ -465,7 +465,7 @@ static void __sched_core_flip(bool enabled)
- 	 */
- 	cpumask_copy(&sched_core_mask, cpu_online_mask);
- 	for_each_cpu(cpu, &sched_core_mask) {
--		const struct cpumask *smt_mask = cpu_smt_mask(cpu);
-+		const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
- 
- 		sched_core_lock(cpu, &flags);
- 
-@@ -480,14 +480,17 @@ static void __sched_core_flip(bool enabled)
- 			sched_core_lock(cpu, &flags);
- 		}
- 
--		for_each_cpu(t, smt_mask)
-+		for_each_cpu(t, isolation_mask)
- 			cpu_rq(t)->core_enabled = enabled;
- 
- 		cpu_rq(cpu)->core->core_forceidle_start = 0;
- 
- 		sched_core_unlock(cpu, &flags);
- 
--		cpumask_andnot(&sched_core_mask, &sched_core_mask, smt_mask);
-+		/*
-+		 * Skip already toggled cores
-+		 */
-+		cpumask_andnot(&sched_core_mask, &sched_core_mask, isolation_mask);
- 	}
- 
- 	/*
-@@ -6700,7 +6703,7 @@ DEFINE_LOCK_GUARD_1(core_lock, int,
- 
- static void sched_core_cpu_starting(unsigned int cpu)
- {
--	const struct cpumask *smt_mask = cpu_smt_mask(cpu);
-+	const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
- 	struct rq *rq = cpu_rq(cpu), *core_rq = NULL;
- 	int t;
- 
-@@ -6709,11 +6712,11 @@ static void sched_core_cpu_starting(unsigned int cpu)
- 	WARN_ON_ONCE(rq->core != rq);
- 
- 	/* if we're the first, we'll be our own leader */
--	if (cpumask_weight(smt_mask) == 1)
-+	if (cpumask_weight(isolation_mask) == 1)
- 		return;
- 
- 	/* find the leader */
--	for_each_cpu(t, smt_mask) {
-+	for_each_cpu(t, isolation_mask) {
- 		if (t == cpu)
- 			continue;
- 		rq = cpu_rq(t);
-@@ -6727,7 +6730,7 @@ static void sched_core_cpu_starting(unsigned int cpu)
- 		return;
- 
- 	/* install and validate core_rq */
--	for_each_cpu(t, smt_mask) {
-+	for_each_cpu(t, isolation_mask) {
- 		rq = cpu_rq(t);
- 
- 		if (t == cpu)
-@@ -6739,14 +6742,14 @@ static void sched_core_cpu_starting(unsigned int cpu)
- 
- static void sched_core_cpu_deactivate(unsigned int cpu)
- {
--	const struct cpumask *smt_mask = cpu_smt_mask(cpu);
-+	const struct cpumask *isolation_mask = sched_core_isolation_mask(cpu);
- 	struct rq *rq = cpu_rq(cpu), *core_rq = NULL;
- 	int t;
- 
- 	guard(core_lock)(&cpu);
- 
- 	/* if we're the last man standing, nothing to do */
--	if (cpumask_weight(smt_mask) == 1) {
-+	if (cpumask_weight(isolation_mask) == 1) {
- 		WARN_ON_ONCE(rq->core != rq);
- 		return;
- 	}
-@@ -6756,7 +6759,7 @@ static void sched_core_cpu_deactivate(unsigned int cpu)
- 		return;
- 
- 	/* find a new leader */
--	for_each_cpu(t, smt_mask) {
-+	for_each_cpu(t, isolation_mask) {
- 		if (t == cpu)
- 			continue;
- 		core_rq = cpu_rq(t);
-@@ -6789,7 +6792,7 @@ static void sched_core_cpu_deactivate(unsigned int cpu)
- 	core_rq->core_forceidle_start = 0;
- 
- 	/* install new leader */
--	for_each_cpu(t, smt_mask) {
-+	for_each_cpu(t, isolation_mask) {
- 		rq = cpu_rq(t);
- 		rq->core = core_rq;
- 	}
-diff --git a/kernel/sched/sched.h b/kernel/sched/sched.h
-index 32f76551a0c5..948f70af6fa6 100644
---- a/kernel/sched/sched.h
-+++ b/kernel/sched/sched.h
-@@ -1565,7 +1565,7 @@ static inline raw_spinlock_t *__rq_lockp(struct rq *rq)
- }
- 
- /*
-- * A CPU coming online is set in cpu_smt_mask() before
-+ * A CPU coming online is set in sched_core_isolation_mask() before
-  * sched_core_cpu_starting() links its rq->core to the core leader.
-  * Until then it does not share the core-wide lock, so it must not be
-  * touched as part of the core.
-@@ -1576,11 +1576,11 @@ static inline bool sched_core_sibling(struct rq *rq, struct rq *rq_i)
- }
- 
- #define for_each_core_cpu(i, rq) \
--	for_each_cpu(i, cpu_smt_mask(rq->cpu)) \
-+	for_each_cpu(i, sched_core_isolation_mask(rq->cpu)) \
- 		if (sched_core_sibling(rq, cpu_rq(i)))
- 
- #define for_each_core_cpu_wrap(i, rq) \
--	for_each_cpu_wrap(i, cpu_smt_mask(rq->cpu), rq->cpu) \
-+	for_each_cpu_wrap(i, sched_core_isolation_mask(rq->cpu), rq->cpu) \
- 		if (sched_core_sibling(rq, cpu_rq(i)))
- 
- extern bool
-@@ -1588,6 +1588,16 @@ cfs_prio_less(const struct task_struct *a, const struct task_struct *b, bool fi)
- 
- extern void task_vruntime_update(struct rq *rq, struct task_struct *p, bool in_fi);
- 
-+/*
-+ * The core scheduling isolation unit: the set of CPUs that share one runqueue
-+ * lock and that are constrained to run tasks carrying a single cookie at any
-+ * instant.
-+ */
-+static inline const struct cpumask *sched_core_isolation_mask(int cpu)
-+{
-+	return cpu_smt_mask(cpu);
-+}
-+
- /*
-  * Helpers to check if the CPU's core cookie matches with the task's cookie
-  * when core scheduling is enabled.
-@@ -1615,7 +1625,7 @@ static inline bool sched_core_cookie_match(struct rq *rq, struct task_struct *p)
- 	if (rq->core->core_cookie == p->core_cookie)
- 		return true;
- 
--	for_each_cpu(cpu, cpu_smt_mask(cpu_of(rq))) {
-+	for_each_cpu(cpu, sched_core_isolation_mask(cpu_of(rq))) {
- 		if (!available_idle_cpu(cpu)) {
- 			idle_core = false;
- 			break;
--- 
-2.47.3
+	extra_flags = uc->ud->match_data->extra_flags;
 
+check others, avoid direct check version number
+
+Frank
