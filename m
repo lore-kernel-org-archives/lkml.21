@@ -1,55 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796260448;
-	b=bEen8wZ1a+20/3AfQPmN+FMM0kzKIWfPBG4a7n5PoiV53sh4lQ1u//0Vef/3Zo7TO3Xw
-	 GgDFWXLVOpPecRhM8ac01lOFgVCG8Bvhsr6M0Ms80YMeJSt/ANRyE93ZuMgIVLGb5hiwQ
-	 jfKMQTRgxby0TVtVySiwiGR2yYICAwQ20NlS31SFvoH/Cw50qgLxd1fdfKffx9GDVUIG2
-	 694JHZnHclBTqne1Q7cO/mSJq1NLEJpTVZ6VErmRpRunhHsPJF6qymSm6GOzmMFHJQq7u
-	 hrwEXjoTNMaY8rPL7YyMQ3jOpL21Lkewmfe/2JmcNJICF+7uV3D/Cufw6DRvfCF+pYw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796260448;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=bztQMUOjoBw6ebZ0DpwhZ7ue5gmBfVEXIlZOQ4ZawqI=;
-	b=wKH8mdmDe84mgXvCWh0CqkVrIXJTB6+AJvBhnK6by8lV9YfC6E2RBSMDGiK6guNIN/OP
-	 1VDKfXHWiuCpkot7PrF09Uohesw1AQYWO8zVwlffscRa7g/xwkom1ccvcuZegJKS6BaTW
-	 8NvXyiqo3ofZo3v3cqh9a3hhb9rsM8wrbMFmwvhdD3RFEO30VFFaJRDQ2OS2fUBPH/S4m
-	 TMlC49LPpiZz6aaN6id+CTA9VSklw6WD6WrGhyhTCrJgjrgrupqTK6YZrrx3x0thrZLGT
-	 ANzHdpkqrmCNL9YJbUDdPrEScly3P7NPNF6zrOUvi3qORlBSQDNMF9cXVfwM4qogUjw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLob41N0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.58
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796260587;
+	b=twvYNb90rTY13WJAnldwl9mIb/tC2bRmw2t3L/Fh8woEHz5pEG37WSMvIK96a1f0P3cz
+	 rSnNMi93jXXdaKA6MXK+v9osrpI+nz+KA/3HTXQ8G5qEbBLuQHwCHwe6LCpA+Rk9WaEq9
+	 8FlbtMVBYtl+2ryvr0zKADXXuRZH9zhoEhrO26no+zzjbu1mfis+r/0K0YSbCjB+2FWFo
+	 NClEy7CaxH4xZ+IqgUy8eZk66Rn2EGwuWyOX3aZ6ugZBMPSYwKFrsIQyu8ntBrv5jlpIu
+	 ukJa8FnEdY1u3rNvzqAyVWUKJA2sZxy5g5rIbln5pwxoryFgXVXGQ1nkwi9ZgAO/bfA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796260587;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=cWfUnc/uFviQnyI5CdijdXmpf1oufLyDXXgh4QIkxfc=;
+	b=ukvxZI/U/l4ebpW830ROr4bUvfYNkScCOS4Ftrb6GfTIKJuHbPV0hOh+jCR2Es1YaIEX
+	 F2XoG1BXpZnL3+547sl+ZxCYfdkm6a1DWAh21aRMH9kic9YOrMLgoSO2wKDHoKEdMi9L1
+	 dhHTpWkf3fGAZ9GkxCnkC8cJpwEsOG4XqUO0m6LqahOb3OBYS56hXHKDnKfO8lhupE65H
+	 wSUfAzum5DJwjA64F9A1zpT8ez7LgMZiSUabWPxriIs+vjXOcBoHVqnLt0R/C+15xGAZw
+	 dKJpeJX2fUS6+RIWQ7HWfCyshAcI0700GnnWZCdcBKQdyxx77l3W2V6rt7Na8bCnkzw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GPaBpJxU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.58
+Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012058.outbound.protection.outlook.com [52.101.53.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67B33606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:14:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D936E606A322;
+	Thu,  3 Dec 2026 01:16:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D936E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dLob41N0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5411F0092C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:14:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796260448;
-	bh=bztQMUOjoBw6ebZ0DpwhZ7ue5gmBfVEXIlZOQ4ZawqI=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=dLob41N0ejjX4+z9q/5Edaj4LSdx0NiLSQ4YVpncexxeO9u6py3LHXe6PGBBMKu/q
-	 yogguI/3hNUINeu/UHYJjFNTzKGLkaU+5R8ZoOsYBAJrmeJxBXX4zPPe8PqScjZDpm
-	 IXuRmgD7Uyyo2ZhN4F171SBnyZZ8UeIlcUDha979Q/8eBn0f4nTqDtenuN9yo4ZAs/
-	 14Or44bwtDR9xGeL/Po0CJBNrxPx2v4JQkUsy8s+AIA59cZxzmH0iaYYbXTQzV23hs
-	 qDYwi8gDmcOfQ+49JihjdsBSrNVA7FD/cR/dTdkmfbPrsGDVYDDHqJ1wnZ9u4k8GAT
-	 IaEnHjW4pvzhQ==
-Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5235be7be9so232017866b.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:14:07 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGnE33BKsRPRQVXntsVzZIist0rMXz4Rf6Wm+ki+2C8YbJ1nd4NvI2gA51MZo1FNQD4lEulWV6UOnKSdXU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+8vzQPI6V7IF4X8d/X8/4l/mV9fJTuCXfrznOMAyWrbIESE5Td
-	Z+PVNj/YB3V2DONTK7u9jkZgxjjMI6KJu4iBENtroppUIpxBqi/pc6jC35lJTa3vt0DW0YTifL/
-	3tE45626u8jONoQn2h1NUbPMqFeWg214=
-X-Received: by 2002:a17:907:da02:b0:c2d:c247:5400 with SMTP id
- a640c23a62f3a-c513a8493eemr3278644866b.27.1796260446832; Wed, 02 Dec 2026
- 17:14:06 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=GPaBpJxU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ia/c6Pnacu38rroreqN/9wDFmF4KBJTxar5m6lzbYLb/sJA7l2ZCXSRl+GWZN5f9E28jkvt7TDopvJvJqG+6qfy1+qbROBnNQQPQj9lJ8RNXGx35iuxC3GFHgdWtZu2RbbKc3M89T3aGEmVDqMXV81H5MIILExZ9a3+1fTB5WtAwKHl9XMT/WxROeOjYlPchVOBsKvSV+CoU7sOMfMhIPfkAQixStaOWOfzIQo0ZVs40eEGQC5RPiAeoeo37e8cVNKPFvtSWk4cjS+JcWqCVxdZHEgCkJabmNEM2I0yUlPj9NbMlGP+fT/ASpZfITmykYYvr3bzj4CEDogyJanz+zg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=cWfUnc/uFviQnyI5CdijdXmpf1oufLyDXXgh4QIkxfc=;
+ b=ZVYVQ5k6h+nzs/LrVJkKpCCfuRZf4AAWdVW2hPOkXZ/QILi7W0QEzxenvMKhwyMlsVgAZP4UwskJI8ISe9FHENUCMUdytFYu8IuUiHqvjm7J4Zg9ED9hiiEvbWMZIHqe0CG2D0Z4TTjDEKtpTYUWRS0pDNik91Aassynz4nzbDTT6HhFpkTuVEATqw3Ww8/j2qgny+Dxtra2dNHHDT3qNtjB4Z6KW9DfjIgHIocwg8J6d4BnCGlehwG45+XYcdY5kAYcF74KC0/8Es9YJtYFXgqCmSC1+WuQzc9ldQHDyo7/+YUQ2DS/3jqjakTYUR9NzR3qMaLnHQaWdYhQrgM9Iw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=cWfUnc/uFviQnyI5CdijdXmpf1oufLyDXXgh4QIkxfc=;
+ b=GPaBpJxUfE1YGx338cTAZWgST1Zyn6I0MnZAPSZKResq6NRGFoQyJ8H+PuxLMPDk9Tw3R6yPgJ//v8iPLn5uH7+95PX2mZgNSb4oiuTNraSIw/lX/z+UvXLerVzWZGPgytem1uMUoAMD3STtOd5HbJRX3RA0yImLVEunFv8GTuWwgWEQNmN92Cwc5EgJ0TEhDNQjmuiFIriAd4aprgRKMrYXuSQjFlbEjn8ehYGEyXpQYwIxs/TwNOrneZ3eGbzlfC0QVSPtksByhiK39Cc1t/q7bRX7SRUKBFCT2Y43pNU8bU3cpDHcfBvfEwvHtevTAEA/lsesGNs/QdDPKkf76A==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
+ by SA1PR12MB8697.namprd12.prod.outlook.com (2603:10b6:806:385::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 01:16:21 +0000
+Received: from SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
+ ([fe80::9a18:413c:9702:8f59%6]) with mapi id 15.21.0662.012; Thu, 3 Dec 2026
+ 01:16:21 +0000
+Date: Wed, 2 Dec 2026 20:16:19 -0500
+From: Yury Norov <ynorov@nvidia.com>
+To: Alexandre Courbot <acourbot@nvidia.com>
+Cc: Yury Norov <yury.norov@gmail.com>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+	Bjorn Helgaas <bhelgaas@google.com>,
+	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+	Alistair Popple <apopple@nvidia.com>,
+	John Hubbard <jhubbard@nvidia.com>, Timur Tabi <ttabi@nvidia.com>,
+	Eliot Courtney <ecourtney@nvidia.com>, Zhi Wang <zhiw@nvidia.com>,
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org,
+	nova-gpu@lists.linux.dev, dri-devel@lists.freedesktop.org,
+	linux-pci@vger.kernel.org
+Subject: Re: [PATCH v3 1/3] rust: bitfield: add missing doccomments for
+ associated constants
+Message-ID: <axDC4zo-17hGEbj7@yury>
+References: <20261201-nova-gsp-dbd-v3-0-3ec5deeaed2e@nvidia.com>
+ <20261201-nova-gsp-dbd-v3-1-3ec5deeaed2e@nvidia.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261201-nova-gsp-dbd-v3-1-3ec5deeaed2e@nvidia.com>
+X-ClientProxiedBy: LV3P220CA0059.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:408:2c1::10) To SN6PR12MB2814.namprd12.prod.outlook.com
+ (2603:10b6:805:72::33)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,101 +114,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-MjzJxXqkSVV4UkAUwqo1ZbvQ@mail.gmail.com>
- <CAKEwX=PmXNgxfaKSGD8NvpMx68pyvH5HU6cTKRKFXZh8nK6Yuw@mail.gmail.com>
- <CAO9r8zPqGhpkwXaWj4Odxf0Pd4aLpMEyctnGqYLerVbyjHU6LQ@mail.gmail.com>
- <CAKEwX=PPfqKKDFUPSoxEqnbjywCJzXdNzUS8HcC7PgYVsHtM7g@mail.gmail.com>
- <CAO9r8zND4+r5WhixfvSfdYQ51GX+2m0G6E=e8Xf1nivvr91woQ@mail.gmail.com> <CAEmasaV911ikTVF2Tx1y8Rkd1Ewk5v9o4gri5mB+dpJgahy6gg@mail.gmail.com>
-In-Reply-To: <CAEmasaV911ikTVF2Tx1y8Rkd1Ewk5v9o4gri5mB+dpJgahy6gg@mail.gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 2 Dec 2026 17:13:54 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zNNUN7tCbD41i6pbuLG2zirD899Fyw8oFAdCWR4kb2JXQ@mail.gmail.com>
-X-Gm-Features: Aa3M54ojf_QoD0CwH5JJKX9HenJnO_-UstgE-wCxzQ4k2AwcXlEVlhFToxErE6I
-Message-ID: <CAO9r8zNNUN7tCbD41i6pbuLG2zirD899Fyw8oFAdCWR4kb2JXQ@mail.gmail.com>
-Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
-To: Alexandre Ghiti <alexghiti@meta.com>
-Cc: Nhat Pham <nphamcs@gmail.com>, Alexandre Ghiti <alex@ghiti.fr>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Lorenzo Stoakes <ljs@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
-	Mike Rapoport <rppt@kernel.org>, Suren Baghdasaryan <surenb@google.com>, Michal Hocko <mhocko@suse.com>, 
-	Hugh Dickins <hughd@google.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
-	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
-	Barry Song <baohua@kernel.org>, Youngjun Park <youngjun.park@lge.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Joonsoo Kim <iamjoonsoo.kim@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SA1PR12MB8697:EE_
+X-MS-Office365-Filtering-Correlation-Id: 313d4c90-0035-414e-15c3-08df50db0a1e
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|1800799024|366016|10070799003|376014|7416014|6133799003|18002099003|22082099003|261021135927099003|56012099006|11063799006|4143699003|261026121527099003|261102123227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	31Q/aPHQZC1Urt4sFuJg6j7XLiieanQsFOrgUoWro/DXot0tOoXI/2WINj3yVNR7VLwl7qsg/O8S0vkaVm6b0KIsIBy6pm7Rs7IrfeFEAfw5VC4/lOyrKXiYmKKb1WcH6ue+bKrCD2kpRaamj4uhc6QSmYIgOSfi3pXPIV0nEVg5SlMhbjcsJoYO8lDSu5EN/f/z+l/TqX8bSsz/oOBr1Xtr7yWHIsAtstP34bdXTkXqF97ntxSDqMG6RiIIBLEfNQHdZCYy1NvRKggc9nRzKHPvksfmI4kgLjA9WUnSzvKdU8vcOnZpzkNW/4y35YfAYz2xKIJ3HbfcrqiMQBfQAyysBRG2xaIalJQ3P61mV88OcLMtfMlS6fvgwb6LT/NnILEAA9BmcJT+e37b2Lpl8qtjHgZl+YD6hUdp56fsdKp0Mlxpz3vRm7DvJyGP/sJK4h5hs+Qo8CoDamDf6PfCcsUV5V/hQWFVk2tTiFiw/5kA36B1iTbqswZm6nREGp6eEwrQwNmXP8hJ5m6ceGThnU5Niqb1SWsSTwWUvGZHy/diYaJ5507wsob2Ia8+o1AdxXbQkVushMz/37mUv3fAg7QCikMaYjwxKP4ERJ4V35VdIe+hKWXC2D0IrDsgj6WksV9ZBbF2AsLKxWZq/TDnfT6L4D+nJo87UxolrktRDjo=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(10070799003)(376014)(7416014)(6133799003)(18002099003)(22082099003)(261021135927099003)(56012099006)(11063799006)(4143699003)(261026121527099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?stbR5iGTPkTxbp6inC0KvOPnoP0XWmA3HABKb63sCWqKYpNqqC7RhgYBSkCy?=
+ =?us-ascii?Q?bkBlB9RZbdUAscsq9fi1l0ABwxviiFBB7sy1vOOxDc7NT77iUl9JidV6lki/?=
+ =?us-ascii?Q?G07JothqRQgdlNGom3K6bfHKqnMwnXPML/1nY1cqDYKjZbWeBYxZ3J32NOOI?=
+ =?us-ascii?Q?5klXCWBUg/MufyVDYE7o4Uqx+DDgyZoG9pzEpeuc0MSqOWYEGUuqLGefibVr?=
+ =?us-ascii?Q?kOiZVYr3awSusVMVDbeeRcsXxWiRkk2rwHt/M7eOn+QekcUwaaqc2WBJd/Ze?=
+ =?us-ascii?Q?DqpxY6KfdpodR8QY+g7ueJiXgY9DX5n+c4yguFkeUJyt6UIgF1Ou4Tijl85N?=
+ =?us-ascii?Q?NSMjSt3deFOuJoqJgEMWC54mbwpWrdB24i6QIc7a4pmgsyKkuIotaHrh5GAs?=
+ =?us-ascii?Q?MNCcNezhttkrRzvBPidPXa7YZ5bcJtsUAGSfMLBGQ+CbttBZzResJErpmVcj?=
+ =?us-ascii?Q?U8JQEfVfbAsU5/DEEuF8mlBvWoPHzA0kugki1PCIZ4dcP28jFwy28EOVso0p?=
+ =?us-ascii?Q?glj6oWGckH/qYoKJPa1Reah/4cLGCdWN4FdfEhoIcZg1+Org1vAtIJzutOI4?=
+ =?us-ascii?Q?KpP47w3vuTK7nJ8MesC3B5DRVc8S7XYvmRIklrEfGoxqPpM3Nwz9pIIvTIyK?=
+ =?us-ascii?Q?j++VoXIIIJpIWxTn72XaFTfBvZaXzjDgm4nm1DatbIxYndP6zxoSqjM4M77D?=
+ =?us-ascii?Q?TpVht4pbjqeyDyHRuf2mSJm9Dcz+yKYiyaOo/OC5wLzKMEKR3lYS+Zevq8gm?=
+ =?us-ascii?Q?wFA4xHg1JMbh5DM44ZGCRClDtrPBVp8cL7QrMkvDvQbqcz6D6z9LAej/tY37?=
+ =?us-ascii?Q?5MOmBZHxhxAZtfiX6Fe3iIppcoOZU/al2+Gtd6pGjum8pKXovnclY7PcNP4n?=
+ =?us-ascii?Q?/T8JMp3qIQOVecp8uHd4U7i88Xqjh62kKkx3P5maJh9aaTPD727YKcY0v37j?=
+ =?us-ascii?Q?VGzbbMsY9LDGTQ2dUzcBnftq6hGoWarlYvJJIq3p2fF/jApBD7nychK/VYyC?=
+ =?us-ascii?Q?5p1WDzXpT4Sahn9ukN6W6p7/Ntzgr9/hvjdm+MgP9AOOMjUFqP1oW5CNDqmd?=
+ =?us-ascii?Q?mU14Qs9xS+Yu0E2ITRJ8GJl5SY4wbNvuxqzgCWAOVvW+yOewg51R46tfl3Gq?=
+ =?us-ascii?Q?rp45L5a+K31Pu1cTOTT4WzChXDH7AHnCA4lQsc2ZedEF9Z3XSbknNThB9N3F?=
+ =?us-ascii?Q?OqvGpzWjtDjdpP5K5GQdHxQSovqalZewNVUZPZhndJwTTUSKFmOGvqcwScHX?=
+ =?us-ascii?Q?NlTKqR5aGBX+h5b1lMMsR4KhO9mlcRCapezzlJk3PMXbibbGsWW/hZaM1XzT?=
+ =?us-ascii?Q?iIXSapCuTUfaZPrVTthou5t5nGEEbfzRapRsTu9YShfTgbIpASAPHoWYCoiB?=
+ =?us-ascii?Q?vnBO2P3k47SqvDXlLaHNl3N8lEonhrcic452cD0IMJiWvvR4sNQDRwzOrjAC?=
+ =?us-ascii?Q?aIBYWrcJiNn2irHNQRbI9Gynsoq8h0fvGE51miI7PqxCmGbL5qGg3Fwppy0M?=
+ =?us-ascii?Q?HDK0zujnD4KfLRZM/r+W+JBuCdwkRmhJPIzekqcsw9y2+rkEGFh2GzsCYEWQ?=
+ =?us-ascii?Q?GiNojXUBNfOTABjgRcShwmPsxrun3hcKbYgIY0wiZ7zC4b4rItI+hwo55AM0?=
+ =?us-ascii?Q?Ha3jgVhpHxwS5MJkGGWoDKkVp8bpDqCVpX/HvOljLSTADFj5Sn0C8PQ5XQof?=
+ =?us-ascii?Q?Rcs/JUagYht0/er/Ra0ynpF88C0F5sOCPFoN4tmO4G8W+nHKJD2pE9U6qdgz?=
+ =?us-ascii?Q?0A+wMPMMqfiYWuXEXF5/kqGV0H4k0L1IiVawbCd8YPs8lVCFi3Hy?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 313d4c90-0035-414e-15c3-08df50db0a1e
+X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 01:16:21.3070
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: koKgjyuuqqxazS3EIlawndoKwQJDo++6X37hKfYbO94NwCoZWKMbjqV6NHDsXDviT2T0hlx9FRT5V8uCBALg/w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1PR12MB8697
 
-> > > > > Yep. We rely on swap cache as the synchronization point, so
-> > > > > unfortunately it will be a problem for all form of backend transfer
-> > > > > down the line.
-> > > > >
-> > > > > >
-> > > > > > Seems like both problems can be fixed if we can teach the swap cache
-> > > > > > about a folio being added for paths other than swapin? Patch 1 reads
-> > > > > > like it does this, but seems like we still need patch 3 to keep the
-> > > > > > shadow alive inside zswap on writeback. I think patch 1 only moved the
-> > > > > > refault out of the swap cache but kept allocating a new shadow?
->
-> If you prefer, I can come up with a new variant of patch 1 that
-> teaches swapcache about swapin and other paths so it does not wrongly
-> count the refault during writeback.
->
-> But patch 3 is still needed because otherwise a new shadow would be
-> minted when the buffer is freed.
+On Tue, Dec 01, 2026 at 04:16:19PM +0900, Alexandre Courbot wrote:
+> The associated constants describing the range, mask and shift of each
+> field do not carry any doccomment. This triggers the `missing_docs` lint
+> on bitfields declared with `pub` visibility.
+> 
+> Add a simple doccomment to get rid of that warning.
+> 
+> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
+> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
+> Reviewed-by: Gary Guo <gary@garyguo.net>
+> Reviewed-by: Danilo Krummrich <dakr@kernel.org>
 
-My beef is actually with patch 3, because I don't think carrying over
-the shadow belongs in zswap. How much improvement does patch 3 give us
-on top of 1+2?
+Would be nice to have before and after examples in this sort of
+patches. Other than that,
 
-> > > > > >
-> > > > > > I wonder if both problems can be tackled at once if we handle this
-> > > > > > within the swap cache, and if the implementation would be simpler.
-> > > > >
-> > > > > Porting this solution to vswap kind of gives you the generic solution
-> > > > > that you're interested in.
-> > > > >
-> > > > > In vswap world, we add a per-swap-cluster array for the backend. So
-> > > > > instead of moving the shadow to the zswap tree during writeback, we
-> > > > > will move the shadow to that array instead (and everything else in
-> > > > > this patch series stay the same). That is plenty generic - it will
-> > > > > work for all form of backend transfer mechanisms that rely on swap
-> > > > > cache as the synchronization point.
-> > > > >
-> > > > > (I'm not sure if we'll have enough tags in 32 bit systems though -
-> > > > > might have to add a type field for that setup).
-> > > > >
-> > > > > So basically, this is another reason that you kind of need vswap for
-> > > > > efficient and sound backend transfer :)
-> > > >
-> > > > I agree that vswap provides a better place for this, but I honestly
-> > > > don't like shoving the shadow into the zswap entry in the meantime.
-> > > > Would this be cleaner / more generic if it's done within the
-> > > > swapcache? We can always move it to vswap later as needed.
-> > >
-> > > What do you mean by "within the swap cache"? The swap table slot that
-> > > used to hold the shadow now carries the swap cache folio, so we can't
-> > > really store it there. I guess we can tinker with the folio's fields?
-> > > Not sure if that's cleaner though...
-> >
-> > Hmm yeah.. I honestly wonder if we should table this (patch 3
-> > specifically) until vswap lands. More motivation for landing vswap :P
-> >
->
-> Yes the virtual_table of vswap would be "prettier" (even though my llm
-> and I did not find an easy way to use it during writeback @Nhat).
->
-> But as Nhat said (and unless someone has a better idea), this is the
-> only thing that would change with vswap, so it won't make it easier to
-> review.
->
-> In addition, this fix then becomes totally un-backportable to stable
-> releases (this bug has been present since 5.9).
+Acked-by: Yury Norov <ynorov@nvidia.com>
 
-I am not sure if this is stable-worthy to be honest. It's a
-performance thing and it has been a while, so I don't think that's an
-issue. Perhaps it doesn't look much better on top of vswap, but I
-think maintaining the shadow when moving a page between swap backends
-at least fits better there conceptually.
+> ---
+>  rust/kernel/bitfield.rs | 3 +++
+>  1 file changed, 3 insertions(+)
+> 
+> diff --git a/rust/kernel/bitfield.rs b/rust/kernel/bitfield.rs
+> index 8d7d78175336..22b1575c177c 100644
+> --- a/rust/kernel/bitfield.rs
+> +++ b/rust/kernel/bitfield.rs
+> @@ -386,9 +386,12 @@ impl $name {
+>          @private_field_accessors $vis:vis $name:ident $storage:ty : $hi:tt:$lo:tt $field:ident
+>      ) => {
+>          ::kernel::macros::paste!(
+> +        #[doc = concat!("Bit range of the `", stringify!($field), "` field.")]
+>          $vis const [<$field:upper _RANGE>]: ::core::ops::RangeInclusive<u8> = $lo..=$hi;
+> +        #[doc = concat!("Bit mask of the `", stringify!($field), "` field.")]
+>          $vis const [<$field:upper _MASK>]: $storage =
+>              ((((1 << $hi) - 1) << 1) + 1) - ((1 << $lo) - 1);
+> +        #[doc = concat!("Bit shift of the `", stringify!($field), "` field.")]
+>          $vis const [<$field:upper _SHIFT>]: u32 = $lo;
+>          );
+>  
+> 
+> -- 
+> 2.56.1
