@@ -1,55 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280587;
-	b=N3vRbr+KlLVBA6XOZCn92a1Z9ylf0dQQOd0lhSY7iBzTO0gmdNk/clOg9dwfKZF6t6+e
-	 haDoQ/uU9XDq0GwlgAObNNWyvDS5AYwu37dVym0iEgaLHWg8PrXFcuoT4ZS/MKOCMNFN7
-	 H3Oy5htA2DNmVb2KlDbriYuxBJaxmLrsp3zjqKVxZMlemlNbuhqk3BkF1jjpETzIbkYTJ
-	 Vn4QXpJq1iPGYzdhgCFRGu6C5ZLQ5Tc5Ms5TmCryE2/fmJzo7NVuKI5k1au4B0k1g1ZYX
-	 jBT+WDRA1qFOnpU/Q+g4+80A1RQ7nmfpfRLOD7I4F4PrIUPR72a+tE82vppWsjspiKw==
+	t=1796280693;
+	b=hAHDfHvj33TTtMMaFZSRSLaKQ2B1HQDv3e71oERKE2Do2JYE3AX6tSy9xrHvI3lGz9iy
+	 8nohwdyFhVS1WIsp1w/NjHNGTDTPKhMupia+Pj5ZCPLLxpfzg6L4ZK2H1FQHsFKJ2HgLw
+	 XqTkaVVHNi/uZtmcll1TcuJxEo0qvBXFKUNjIcgdbvwgy3PDDHdamyFYj5l6IenzTReW1
+	 s9HNaxzD6+KJy/DisRHQTVVTAfLs2uAQEsYkQdYpLX2ivq7iJJ4swLhqytLq0JTw+ludF
+	 zghJXQ3LeXAxwSx2t+HNFVK+Q7c51nCDpA6tWszeOQ3Dt+dsdl39Jsh1FGZIY08KnCg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280587;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=;
-	b=LraqmRZBP9wXAa5O0Sl2Lmb9byhNHV5zrcJCOYCcUk3j9bskBZBbiDh5J+wbdEN81e5X
-	 a+MRR5tBuoa90yn7qNO5xFxlKMsO0NsqRlwz6vnGLyZTfz8uAIwIOzqd1rK2v/fFUJq4D
-	 tcemskER5faABcuEoM2SmFzoCEuOFWi+df1k4YeA0FfgLMvAZUA+9TL9U1fox5VaQ0tEA
-	 0CAac5P/Gim5No86ZqW8SzUMyh6qXs29t9piBfu5I5Rn6elNERyKasDebaQC4ArMs9WN6
-	 l3xrl3/8WhzRxfuOvLLjOwxwLp1pC7v74djJJP8VnXO/0L2uYAnefDT3g+FpEIuel5w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280693;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JDrwJPL6FjlCyBnUAgQAO9JR4Vrz1VO2f0AFPsjBsuw=;
+	b=QDHeGi3m1s8FVNKFGieiLs62cD5fu4U1J33JjfAPxWf5Cbs9RqEJW3Dv8FI+G2GO8eMf
+	 VJmqyI6SMwK2eji7luRTPJRcbcPU0DKKnRlylYMoioS7RJ4RGlXtdu70INJB1t4JpDCtX
+	 cROARSwaczHxx7BgQFj1Umoh8PXMDGUZmZqAet8gawG+Zm13iU2c4FmDPAXgVXal+Wkt1
+	 8QoWYIyr89hCUfofW8YiKOd4lOG35WkSuH8CMS/jdADtIWV5FSr+iR0kyWEPioLwuV8k1
+	 C9f9lQvBW06CZuEcKK5GTJhRiGnm0ter5I/YpBDnwTA+bLvFGy5ZK47AoERayj9AdhA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl4LxSjM;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPGNTVdx;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AA5F606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:49:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 182D2606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:51:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 182D2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Zl4LxSjM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EBD951F0089A
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:49:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280587;
-	bh=2jzuaE1bWX/6j5HY/Qd80Mpre3xGAo8PM/oLCqQdDpc=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Zl4LxSjM+sqt7uBGElj38ej6U4fbhItNp0ExhK/agkd9ceqHddUtdcYCjwcTrs10N
-	 6zPcEBETEycoh2SnaFXknsip6bg251q1lzHoTT/6+xDQqHiXFDLrYT7Ia7FPAHhEq+
-	 cWU9unAgcHiFVqVcxVnH82NvZsBfIRzjARHsk49q6YcRyL1Yuc9KwwDXKDFMKCqXYh
-	 yrJ4VTRjW7RqX4S22N01MMYzOGAapoZuE9YRTfmru1LHzX//mKrZh7AuVUnWOSVmg7
-	 ZH75rnveoeS4p8bIMKM6e6KPH+NVAp/I5Sgp8HrCy5SJn6OvQztzU3ArRcgnsvIIt9
-	 YEpIHsBirfvBA==
-Received: by mail-qv1-f46.google.com with SMTP id 6a1803df08f44-91ebf4cd218so122375636d6.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:49:46 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErETKbtLk756JgP8ixGgRsWffePtp9XSxKxf7ReMAIcEFjFOsjOxn0Fv+GI5Gtl0j/O3o1A6tGbs86OhPG4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+r/rdUsa7A2k/wyWIYweSTquUr0iFYogsP4ni0zuYbIVhOkKiS
-	Tz7peT70xQLjNgcKpOKLEifyhfrwUfbGCeQ5i8yh0LEElM7PHGg6FNL9HWQcfpqMswMEtYzNIKy
-	3jcO3MymxQKO4vtmDCtbK/4q40Bk/eG8=
-X-Received: by 2002:a05:6214:495:b0:921:230d:4aeb with SMTP id
- 6a1803df08f44-9213497c411mr830253406d6.3.1796280586255; Wed, 02 Dec 2026
- 22:49:46 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YPGNTVdx
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-49412eb1474so9337753f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:51:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796280691; x=1796885491; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JDrwJPL6FjlCyBnUAgQAO9JR4Vrz1VO2f0AFPsjBsuw=;
+        b=YPGNTVdxyRvkANqu85VGz8g3AaNSn6qlp6PimdeafW2NruMDhXSPC12J0U+vvG0ege
+         ZcE2OfazzS+arzssBHfE5hKmS5EEJMNKHhHcVfXaP2z8xz07OTzLbkavAb3eV8hd2WTP
+         BtuuKoycjzPM+QdDdhe7oWR2AeDxFSY2e4w0F2x04FKLOkkeJib3jZYYsE+zxqg6QvoL
+         YBJ5Fpcxa+wgBUhi3l0oRBs6OfD0yy2qGTMbUZMB/Wea/qKwMk4QQzKTK3zAOz0scn5C
+         26S5EAHLiGTQvPtWX/uQv6YVJw6on3kuQjKuDKofCMnTMewHQ9GxfS0I0DDnOXVRYLtB
+         8ZSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796280691; x=1796885491;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JDrwJPL6FjlCyBnUAgQAO9JR4Vrz1VO2f0AFPsjBsuw=;
+        b=TGEvJJg/3k40yiq+yn3x6QC/okHVYXdt08b2RihtXXuHrWnE4B7oPH5Cr3N53EkPBP
+         y/MyniERmC+AXgHQeXl9ituSVjYxCPf86BwP00DsBMMKmOZw9H4Ot2HLB3nNB3E9OpUH
+         sZMALXe/Yb+/oauHIsWUHdYdJvU8HN2lX3nsvDD30fL33HqUNCBDcYd3MNUV76/hoM+j
+         B0QB8EdPo5POTsiy2PZFEnoVep7OyQixuOcMr4m3skcTrskL+w9Q4JByaFlD+xwZZ9UK
+         iOCgQG7eR3huvvSQr8C0aKyh+77vjwrUu3nPiSKda4wRLZwWX5FQIePTECIto97huFEB
+         oxpw==
+X-Forwarded-Encrypted: i=1; AL+hErG/XQnb8n1HXYRaCSwuUpd9PJCWCiyxlwbFWNWPuB8Irb+x5A84v9UxKbV09ie2bgCHPWceHN5h2KlxeoY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+QZg4pt6grn5WL1OLMFpYWIOqTRPeWXg21Gh3cRrcKywa+6chx
+	5KQKXjOrkeUvcupDOEPbYixuqn1LVi3z/CPdk/rkesOKO2YM9CKTmlkn
+X-Gm-Gg: AZFdTZf+JjLW2x20e41tHQftNEKvUAwOqTo+yBjykuatmR3MLAwN+YM/Vt92V3MWNh7
+	a/jUCaS/QOLFsO5mtE3UhEa/LjqCmhcIJ5Jucu/zQTVxlBK9yW56bvnRCmQWX4Zj5cOfWsfIywj
+	4X7ovaYyNWqVWRlCtEvELZXUb/CtpNJCXQnpAgkD9cfj+mUHiEdJHsehKT9wJaZP5e+6bzOjYiL
+	BWLW0aNpNLxKnYT2b+J1ipmTPuQJfWBA+CW/zkIqxFqzbtVJ/HdA49M4q2j9Vut3WH1pg8Bjbf8
+	qNsP1/9MXPM40vZX5j5iFdire4JdFbeQukPCRN8U5GuDaEb/E8SBZRxLNeu6dSwah8czrAlayE3
+	iGG0EB+AF8QUdNOnKPSi+p3W2UQfA86JvNdxevdpah4P4b1gLEg3EA65A+DB29NFBNUWWntHlyw
+	73onKtcKtGabLkPwafR0SJ0MJfmsFvKSu51jfd8WHAemlfZgSArlNwM6F104RF7Xxm36bB6g5gd
+	CxgUbieVo9eNqJ19Tf0QGHkw88elqFRqhUpBe1DkATVzNKY5oNwV25sSdkR0O0RME4pRzA0k18U
+	bEy383G8AjX9DGfTYV0B5LPPJ/3jezI=
+X-Received: by 2002:a05:6000:1848:b0:4c8:802e:4300 with SMTP id ffacd0b85a97d-4c8802e4669mr19530834f8f.33.1796280691271;
+        Wed, 02 Dec 2026 22:51:31 -0800 (PST)
+Received: from thinkpad.lan ([2a06:c701:4778:ae00:1570:7564:8573:37])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989e3sm84253590f8f.52.2026.12.02.22.51.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 22:51:30 -0800 (PST)
+From: Avi Weiss <thnkslprpt@gmail.com>
+To: akpm@linux-foundation.org,
+	pmladek@suse.com,
+	dianders@chromium.org
+Cc: tglx@kernel.org,
+	yaoma@linux.alibaba.com,
+	yaozhenguo1@gmail.com,
+	mrungta@google.com,
+	liusong@linux.alibaba.com,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] watchdog/softlockup: Fix CPU utilization across counter wraparound
+Date: Thu,  3 Dec 2026 08:51:13 +0200
+Message-ID: <20261203065113.686608-1-thnkslprpt@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,65 +100,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201042201.3199928-1-song@kernel.org> <undine-1796219381766788557-2cd50063816d16a4@undined.local>
- <20261202121150.15e37fc8@gandalf.local.home> <undine-1796261589185057774-8ff3144da289638c@undined.local>
-In-Reply-To: <undine-1796261589185057774-8ff3144da289638c@undined.local>
-From: Song Liu <song@kernel.org>
-Date: Wed, 2 Dec 2026 22:49:34 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-X-Gm-Features: Aa3M54q6jR9x-lACfgwhVAjFNHY_u_nV6eO9coevV2Uavf09HAZDX2CQkuA5pPc
-Message-ID: <CAPhsuW44j91FSAmn99PD947Fh4EtpG3x0bH65jtxpd4aETMc8A@mail.gmail.com>
-Subject: Re: [PATCH v3 00/22] Move notrace from inline to __always_inline
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, live-patching@vger.kernel.org, 
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linuxppc-dev@lists.ozlabs.org, linux-riscv@lists.infradead.org, 
-	bpf@vger.kernel.org, mark.rutland@arm.com, peterz@infradead.org, 
-	tglx@kernel.org, frederic@kernel.org, paulmck@kernel.org, 
-	catalin.marinas@arm.com, will@kernel.org, maddy@linux.ibm.com, 
-	mpe@ellerman.id.au, npiggin@gmail.com, chleroy@kernel.org, pjw@kernel.org, 
-	palmer@dabbelt.com, aou@eecs.berkeley.edu, alex@ghiti.fr, ast@kernel.org, 
-	daniel@iogearbox.net, andrii@kernel.org, ojeda@kernel.org, 
-	kernel-team@meta.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 6:33=E2=80=AFPM Masami Hiramatsu (Google)
-<mhiramat@kernel.org> wrote:
->
-> On Wed, 2 Dec 2026 12:11:50 -0500, Steven Rostedt <rostedt@goodmis.org> w=
-rote:
-> > On Wed, 02 Dec 2026 22:49:41 +0900
-> > "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-> >
-> > > More importantly, there is a structural maintainability problem.
-> > > It is impossible to know in advance whether a `static inline` helper
-> > > function will actually be inlined or generated as standalone code.
-> > > Unlike `noinstr` on x86, there is no compile-time check tool
-> > > (such as objtool) detecting - across different architectures -
-> > > calls from a function marked `notrace` to a function that is
-> > > traceable.
-> > >
-> > > So, I am opposed to making global semantic changes before such tools
-> > > are in place.
-> >
-> > Could simply add a config to make all inline nops. If you really need
-> > something inlined, you use __always_inline.
->
-> As David mentioned, depends on the optimization level, normal
-> "static" functions can be inlined silently. Maybe what Song need is
-> a config option to set "-fno-inline". :(
+update_cpustat() keeps the low 16 bits of each quantized CPU time
+counter. Subtracting two u16 values promotes them to int, so a counter
+that wraps gives a negative delta.
 
-Static functions being inlined silently is not an issue for livepatch.
-The binary diff algorithm will figure out which function(s) really need
-livepatching.
+Store the difference in a u16 to recover the modular delta before
+scaling it. Keep the percentage in an unsigned int until after applying
+the 100% cap.
 
-The issue is "inline annotation" plus "not inlined" (compiler decision)
-means not livepatch-able. The proposed fix is to make inline
-annotation does NOT automatically include "notrace".
+Fixes: d7037381d002 ("watchdog/softlockup: Low-overhead detection of interrupt storm")
+Signed-off-by: Avi Weiss <thnkslprpt@gmail.com>
+---
+ kernel/watchdog.c | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Does this make sense?
+diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+index 64da2e500144..b75564260562 100644
+--- a/kernel/watchdog.c
++++ b/kernel/watchdog.c
+@@ -489,8 +489,8 @@ static u16 get_16bit_precision(u64 data_ns)
+ static void update_cpustat(void)
+ {
+ 	int i;
+-	u8 util;
+-	u16 old_stat, new_stat;
++	unsigned int util;
++	u16 old_stat, new_stat, delta;
+ 	struct kernel_cpustat kcpustat;
+ 	u64 *cpustat = kcpustat.cpustat;
+ 	u8 tail = __this_cpu_read(cpustat_tail);
+@@ -501,7 +501,9 @@ static void update_cpustat(void)
+ 	for (i = 0; i < NUM_STATS_PER_GROUP; i++) {
+ 		old_stat = __this_cpu_read(cpustat_old[i]);
+ 		new_stat = get_16bit_precision(cpustat[tracked_stats[i]]);
+-		util = DIV_ROUND_UP(100 * (new_stat - old_stat), sample_period_16);
++		/* Take the delta modulo 2^16 before scaling it. */
++		delta = new_stat - old_stat;
++		util = DIV_ROUND_UP(100U * delta, sample_period_16);
+ 		/*
+ 		 * Since we use 16-bit precision, the raw data will undergo
+ 		 * integer division, which may sometimes result in data loss,
 
-Thanks,
-Song
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.53.0
+
