@@ -1,59 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796277131;
-	b=03PTUzugelhS+PlHEDViWtcaRVfXLjlFuYGdwIO8Orbxj1zh3XqdkDWiQf3ussFtYFLZ
-	 enY3LR5QnIRLhGHcMV0lBZ3uzfzz4W6Scm7ZehhVGKNMJJL8uE1Whkj7q3ReoRk7qpvna
-	 3umjpQ478j5euvRRkG0hvsh5B8UiVH1mELKPaEpPM/nXu1wwZULgt3CrT5afsleU2l0N5
-	 7Uh7DaMETt1xlRni+3pxUJVSeCAhc7HvGcDi9fquUff1SUgRfF48lcivDVscfFSAT1+Fb
-	 H9tS6zWYKUWUUjJMDXyL0OTROMHdnk9JBj9nJ/hUIYZf5hOmqRMR+uPB6wdefyivVzQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796277131;
-	h=DMARC-Filter:X-QQ-mid:X-QQ-Originating-IP:Received:X-QQ-SSF:
-	 X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:X-QQ-SENDSIZE:Feedback-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=sBJAtLckvZbP++52kDMQbsrTKgKIFqz7O/uhs9HxJpo=;
-	b=QKQnmDHvAAJBS1ATzUr3zH4aUU2ZSc8IQiTmBXikxsjkzGXljwAjB2NSN+A57mTAhqBx
-	 zAPBl0GDo9/a1vePd0WFgR1anE31/Pxrei/0YXNG7qWnyVdzRuN1zsABWJrTJ9mmSfn8K
-	 6CzhUhr9++ZseaqdIeYf5rK4hzwcaqaxyUT0roUUoXtqpDoN+NVOmh3yLQLX8x1MwbfUh
-	 yjZfkPUiKlTu2UVJN9Yvid1/p/B6ZYjKemzsjj5Lylsapd6uMvHIc08qzrri63MNSd8N+
-	 aRDvSlbK882FwnLxa46CTbCm1RqgzdAjx/Pbrc1utEN0sJtl8xgZomNS8zjKO5hFc3w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mucse.com;
-	spf=pass smtp.mailfrom=mucse.com;
-	arc=none smtp.remote-ip=54.243.244.52
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796277193;
+	b=CS42+VBMOaEoa+Q4KLo9YRq8JbjFpz7GAp99NX4BSnzUrhPkVg2fHl6b1Q/SlIhjFqS4
+	 Bzd1oGLZ53Xb76IsJuMduGmFjOlWD1NePBcluKeOTwNBuV7keKqrRDBJp+Fjk/ZCYo5+W
+	 dBH0zSzMItky3I7vE/6dfFA0/dbUkx60kY8j/5RewtIhTLnh2ptqnbhosLiSmXd7nkZ+q
+	 QdYhhGvZDsAbxSRa/2/Wn4DwlFchvt8JP7mD/sMDhlZ2FuF+jdlApU1TGvHjlmMiVjOde
+	 2wBqirNbaJ7WChCcR1TWwY02i80mz7LpppWpKC0klI5bH0V/vrYE0pS1v9GknKXX9Dg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796277193;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QXEma1kG48Awbh8BimIgxu+ChmYaQdLyqyo9mN2d1Ck=;
+	b=r7xQmCAqnNoZo59FlXFU0FHw4bWRC+cQby/OoJ/cwPM896B0ZiTtHhwuNi5AXHp0thVf
+	 3rJvrDebNF7aw8zbnBXqHReyyGE2cuGDPb6y10i0G4Y0uwHEfHGkEdaH42SKoybLAEg++
+	 Ll9DDSIzZq0IF2XERPZsGQKEn+o379NYv6Ynp7bBLtRpIB/W2zoLLcgsqlrLwe1QQYkJp
+	 mg0ddSPaVeTsj8XHBC18aJNdwVz0O4m1LMxDFXRBzl9ikWaLBtOdCZuKhKkIvc/zbPJ5Q
+	 5Ok7i72DiesVh8R9KiG+1gdzL9E0JDYfgdGfrNDKLwd6F0RpHLmg3Pa1vL+mjsNejUg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHpJfa7o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB817606A322;
-	Thu,  3 Dec 2026 05:52:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB817606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mucse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mucse.com
-X-QQ-mid: zesmtpgz5t1796277057t340b18b0
-X-QQ-Originating-IP: mC/2Jp7qsgPDSc0KJqw+2mJLZd5rKEa/hbMMg6eXoDI=
-Received: from localhost ( [203.174.112.180])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 03 Dec 2026 13:50:55 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 2418263113051722510
-EX-QQ-RecipientCnt: 11
-Date: Thu, 3 Dec 2026 13:50:54 +0800
-From: Yibo Dong <dong100@mucse.com>
-To: willemb@google.com
-Cc: netdev-bot+sashiko@kernel.org, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
-	pabeni@redhat.com, horms@kernel.org, linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org, yaojun@mucse.com
-Subject: Re: [PATCH net-next v3 5/5] net: rnpgbe: Add hardware and queue
- statistics
-Message-ID: <F0B13519B379C604+20261203055054.GA838474@nic-Precision-5820-Tower>
-References: <DB48C65C5764A9FD+20261124060623.411536-1-dong100@mucse.com>
- <179558856602.3135.7505371780005583025@kernel.org>
- <F283E54B74613F72+20261125073614.GC752553@nic-Precision-5820-Tower>
- <willemb.1db2b1b74ff94@google.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54A8606A322;
+	Thu,  3 Dec 2026 05:53:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DHpJfa7o
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796277193;
+	b=fFnAp9ezmYE5/gDTsGC/uQ/W/REDcpnjT6hqsntRdffEI2ds4sR01tok7vDuiqE8Xp9L
+	 PnMoVrU9olC8z1yLwY9YDoyAKwlng0oRChRqmd/Wsv2OhFOuTJ2FVPVozjWeeIoIInqgJ
+	 Ta8bQbBtYADjprCZ3drycjA5+XGBBz3Qz4elhbbxVFv3AvJKjLG3bH4r7pFkcBCkETCF7
+	 JByCjIySv3oz8hw/+6bteAxM8gJ4i1cAOmpSoAciiiEZdqKO7WqrZzopx+O/vShoeAzru
+	 khVC3Cq1FWTQpHOrvFo9I4YfCW24MsaEy+H0ycg6f9PXj6EE2VQpVuOhtCjCBycOodA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796277193;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=QXEma1kG48Awbh8BimIgxu+ChmYaQdLyqyo9mN2d1Ck=;
+	b=lDnm7c7jXgJRna/JxWSojc2lz5LBg+j0BAfhqQMifQoS31cppXu4xsc5enPhlq2oBBy8
+	 2SHI2NFOZmDdMi7Wa5nNEXS7llhZQi3NdqPQqWTk7NU98wuYyuJONMy2Gsd31MM/CQgaw
+	 xx+mbwc3KcXn7PGGn5ZBaNwE2zDR7nI2N6HQ8446daBJsFPp0/RRNjKqqJFPMqd4l08jl
+	 7bYdXOW/vlqTRsi8Y/B43E0UaxrxWj2v8XSaE9c2Yxj193rn/j/2IvtkTBNfLSxmQIElI
+	 T1grOJYkl0fqn0G2gCEyYBG4lVxfEC21DDuBsI983lzNBxHVLjxHQCP4G9A2IaTrH1Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id B79D51F000C1;
+	Thu,  3 Dec 2026 05:53:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796277193;
+	bh=QXEma1kG48Awbh8BimIgxu+ChmYaQdLyqyo9mN2d1Ck=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=DHpJfa7o0RgAN5a5l9MpTvwQQ5XDVk+4qlPpGm5OlPSvO6yf6ktz4KUxDaoDUFxEi
+	 rJV/vK+KzXnvdynFHMJ/4i9AOggU5jBRGu1MPnCDgP0ziA3PccAO23+Q6SkbleXD9E
+	 9JJqOeOv4XLnDLNeJF3JYHbgDaraarqo9lHZK5T2x0EDvLy5Oa6hVChAka8TcOxN59
+	 glyK4X0aGsGCEeriTLuioe8kmpR/IdwxIFLLKEMzu/Szo+BAtADZ35oFNjl2Xoc8Ve
+	 LWxCkeGFUJDDYU99pMN/wvQGmSxCJ5lZrAQJ7pOhL0aY/2o+04Of+Ucc2aWX2auK3C
+	 vIgFWOGa2PkXA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1A3594F7FF;
+	Thu,  3 Dec 2026 05:53:12 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Thu, 03 Dec 2026 00:53:12 -0500
+Subject: [PATCH net v4] dibs: loopback: reset the client id when the owner
+ unregisters a DMB
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,181 +83,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <willemb.1db2b1b74ff94@google.com>
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:mucse.com:qybglogicsvrgz:qybglogicsvrgz3a-1
-X-QQ-XMAILINFO: M8wyAK0xhE1uXGZVn9YJPIwbBkp15Gd0LmfCJpEzlmfATfJejPacARWX
-	aQITzSmjoin8WLLa7jlqZZNuFnvi0izB6VZkgAZ63MHrxbV5lP5rur3gXvBZ6QB+mvfSB8C
-	MX2SQLAYU+XQdDocTLrhbFHvjZBkGLoQ3iOh6t67CDNxIkaToNnQPma7v3SrktdCp9BTei6
-	f5K0yO8ivVj98mVF7y1JVILzg9KRcH/bvVRrUrlzAtC+v6n3oUd+I/A9F/n4XW/YSSwg0Uu
-	+4wo1fm+/F3yoPH98mwFQIZvxgo51FtNouEiONykWG9Wme3TQPSBdmo/of3XiE/Pgtv7g5q
-	GdcVX+avSdMEhde2Slj84xcx+zPa/Bgq7PtMqy+say+zsKPDcXUhJ6enKHpEwxxzKBV+uuJ
-	CwDfA2DGoI05pSWj6t4CjdC5N/1/KmHpLyKhuFNQCrDX7SCL1Q2zLQGxqby8rmzr8YkTxwf
-	uB2N8AMchgQ7hRqXkb1I1znWsLhiNZ7dmNQDcGMKqaedPrs07Xi1SgnT65Hb1Hr2Czu08k4
-	TzDUuEEPowrGFcnb9SP+w8aDpkBILhu/WgddNKwVxhci0QU14nqID9HwnSGwe4WJRncaY3d
-	m52JEnsXvlKDrstYX4I4ZgZM67GEEPICsM4qjkvy6lJM+oG5dCBK65MWyBhuOvKg4uNXpx8
-	ll1/ipfX631IcCv1E3MOIWLAMSHFMEYOT7rmWEcYypOB+0ABYfnaSbE4YEXOjtXxqEKyLkE
-	H1AX09u+eizqCOfPR4Hne7Yme+32xBSSu3aGv4FckOJ4S+2elBgqdRFIMXCQyNZuyv4XxFa
-	qZyNmdyLf2w7r0RLYL+LC4bsBZgmGZcxQgfA6L4fe7zPacCWlfpodHL+4IrTkLlF7Iy6ECI
-	z1U6PjzK+FprKltwYxXMz81b43zdV8dPke22RZ1tuQjNoKd5UWq7aLTfvD4rJvGipVXN+TA
-	jnm2m/gABcru6Stly/YEZgcuaycy6NAgy3GdpVvfJd5PdhYHHY55BqA5/exyOn49Kgpidak
-	YpW1QHfjGzbEqyTYJ7nz7ugR/pxM8QCq09jLK9Mfx8J4ETJaUo1BwAsfkj7B1h6MCjh/8yy
-	A==
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261203-b4-disp-b330a4df-v4-1-bafca73822d0@proton.me>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWMzQrCMBAGX6V8ZxfWJBbxVcRDfra6HmLJVhFK3
+ 92oxxmYWWHSVAynYUWTl5o+aoewG5BvsV6FtHSGYzfuHXtKgYraTMl7jqFMxDEdsnfhyGVEz+Y
+ mk75/yzOqLLj8pT3TXfLynWHbPlfvW+x5AAAA
+X-Change-ID: 20261203-b4-disp-b330a4df-0ab5c32480d6
+To: Alexandra Winter <wintera@linux.ibm.com>, 
+ Dust Li <dust.li@linux.alibaba.com>, Paolo Abeni <pabeni@redhat.com>, 
+ "David S. Miller" <davem@davemloft.net>, 
+ "D. Wythe" <alibuda@linux.alibaba.com>, 
+ Sidraya Jayagond <sidraya@linux.ibm.com>, 
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, 
+ Mahanta Jambigi <mjambigi@linux.ibm.com>
+Cc: linux-rdma@vger.kernel.org, Tony Lu <tonylu@linux.alibaba.com>, 
+ Hidayath Khan <hidayath@linux.ibm.com>, 
+ Julian Ruess <julianr@linux.ibm.com>, linux-s390@vger.kernel.org, 
+ Wen Gu <guwen@linux.alibaba.com>, linux-kernel@vger.kernel.org, 
+ Wenjia Zhang <wenjia@linux.ibm.com>, netdev@vger.kernel.org, 
+ Simon Horman <horms@kernel.org>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796277191; l=3715;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=rx/BIbAOfzFyvtPFhEbbmKHe7k8VOZT25wIKuqX2Y1E=;
+ b=EdImmJ1Lhn4PlgHIgp6qZWro2nUfpQnwoSk7xltUIlwjEmAF2HMKGRnVh1FH0Q2DkiTeA5ONA
+ nYqQAid+wN6AUxncItI9Bja+YZYgU3WvzOBefJsmooQ2HhrGiUvWMFh
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 02, 2026 at 11:04:19PM -0500, willemb@google.com wrote:
-> Yibo Dong wrote:
-> > On Wed, Nov 25, 2026 at 06:36:06AM +0000, netdev-bot+sashiko@kernel.org
-> > wrote:
-> > > Thank you for your contribution! Sashiko AI review found 1 potential
-> > > issue(s) to consider.
-> > >
-> > > Critical: 0 · High: 0 · Medium: 1 · Low: 0
-> > >
-> > > If you believe none of the issues are legitimate, please reply to each
-> > > issue of Medium severity or higher and explain why the AI is wrong.
-> > > If any of them are legitimate and you plan to respin, please let
-> > patchwork
-> > > know by including "pw-bot: cr" as a separate line at the end of your
-> > reply
-> > > (one such reply per series is enough).
-> > >
-> > > - [Medium] After this patch the driver reports two RX totals that
-> > >   disagree.
-> > >
-> > > --
-> > >
-> > > net: rnpgbe: Add hardware and queue statistics
-> > >
-> > > This commit adds hardware RX CRC-error and multicast counters to
-> > > ndo_get_stats64, accumulated from the service task. It also reports
-> > > per-queue RX/TX packet and byte counters through netdev queue stats, and
-> > > exposes per-queue TX DMA mapping failures through ethtool statistics.
-> > >
-> > > > diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
-> > b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
-> > > > index b7b0c45a0f664..fe320c4f389ba 100644
-> > > > --- a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
-> > > > +++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_lib.c
-> > >
-> > > [ ... ]
-> > >
-> > > > @@ -615,6 +620,8 @@ static int rnpgbe_clean_rx_irq(struct
-> > mucse_q_vector *q_vector,
-> > > >
-> > > >  		/* probably a little skewed due to removing CRC */
-> > > >  		total_rx_bytes += skb->len;
-> > > > +		delivered_bytes += skb->len;
-> > > > +		delivered_packets++;
-> > > >  		rnpgbe_process_skb_fields(rx_ring, skb);
-> > > >  		rx_desc->wb.cmd = 0;
-> > > >  		napi_gro_receive(&q_vector->napi, skb);
-> > > > @@ -626,6 +633,8 @@ static int rnpgbe_clean_rx_irq(struct
-> > mucse_q_vector *q_vector,
-> > > >  	u64_stats_update_begin(&rx_ring->stats->syncp);
-> > > >  	rx_ring->stats->packets += total_rx_packets;
-> > > >  	rx_ring->stats->bytes += total_rx_bytes;
-> > > > +	rx_ring->stats->delivered_packets += delivered_packets;
-> > > > +	rx_ring->stats->delivered_bytes += delivered_bytes;
-> > > >  	rx_ring->stats->length_errors += total_rx_length_errors;
-> > > >  	atomic64_add(total_rx_dropped, &rx_ring->stats->dropped);
-> > > >  	u64_stats_update_end(&rx_ring->stats->syncp);
-> > >
-> > > [ ... ]
-> > >
-> > > > diff --git a/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
-> > b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
-> > > > new file mode 100644
-> > > > index 0000000000000..efd2284fd93af
-> > > > --- /dev/null
-> > > > +++ b/drivers/net/ethernet/mucse/rnpgbe/rnpgbe_stats.c
-> > >
-> > > [ ... ]
-> > >
-> > > > +static void rnpgbe_get_queue_stats_rx(struct net_device *netdev,
-> > int idx,
-> > > > +				      struct netdev_queue_stats_rx *stats)
-> > > > +{
-> > > > +	struct mucse *mucse = netdev_priv(netdev);
-> > > > +	const struct mucse_queue_stats *queue;
-> > > > +	unsigned int start;
-> > > > +
-> > > > +	queue = &mucse->rx_stats[idx];
-> > > > +	do {
-> > > > +		start = u64_stats_fetch_begin(&queue->syncp);
-> > > > +		stats->packets = queue->delivered_packets;
-> > > > +		stats->bytes = queue->delivered_bytes;
-> > > > +	} while (u64_stats_fetch_retry(&queue->syncp, start));
-> > >
-> > > [Severity: Medium]
-> > > Can this leave the qstat RX totals permanently out of step with the rtnl
-> > > RX totals?
-> > >
-> > > rnpgbe_get_stats64() adds rx_stats[i].packets and rx_stats[i].bytes into
-> > > rx_packets and rx_bytes. In rnpgbe_clean_rx_irq(), the driver-drop paths
-> > > increase those counters but leave delivered_packets and delivered_bytes
-> > > alone. One example is the skb == NULL path at EOP:
-> > >
-> > > 	if (!skb) {
-> > > 		atomic64_inc(&rx_ring->stats->skb_alloc_failures);
-> > > 		...
-> > > 			total_rx_bytes += size;
-> > > 			total_rx_packets++;
-> > > 			total_rx_dropped++;
-> > >
-> > > The MUCSE_RX_DROP_RESOURCE EOP path and the rnpgbe_cleanup_headers()
-> > > failure path with size >= ETH_HLEN behave the same way.
-> > >
-> > > This callback reports only delivered_* as qstat rx-packets and rx-bytes.
-> > > rnpgbe_get_base_stats() uses the same callback through
-> > > netdev_stat_queue_sum() for the inactive queues. So after the first
-> > > driver RX drop, the rtnl totals stay higher than the qstat totals. An
-> > > skb allocation failure under memory pressure is enough to cause that
-> > > drop. Nothing resets these counters, so the gap never closes.
-> > >
-> > > The generic selftest expects the two sets of totals to match:
-> > >
-> > > tools/testing/selftests/drivers/net/stats.py:pkt_byte_sum()
-> > >     # Compare stats, rtnl stats and qstats must match,
-> > >     ...
-> > >         if stat_cmp(rtstat, qstat) > 0:
-> > >             raise KsftFailEx("Qstats are lower, fetched later")
-> > >
-> > > The commit message says the split is intentional. Even so, could both
-> > > interfaces report the same packet and byte counters? One option is to
-> > > use packets and bytes here. Another is to keep driver drops out of the
-> > > rtnl rx_packets and rx_bytes totals.
-> > >
-> > After checking the documented semantics, I think these counters can
-> > legitimately differ when the driver drops a good received packet.
-> 
-> > include/uapi/linux/if_link.h defines rx_packets as including good packets
-> > received by the host but subsequently dropped, even within the driver.
-> > In contrast, Documentation/netlink/specs/netdev.yaml defines qstats
-> > rx-packets as packets successfully received and passed to the stack.
-> > The corresponding byte counters follow the same distinction.
-> 
-> > The pkt_byte_sum selftest can consequently fail after such a drop.
-> > Changing either set of counters solely to satisfy that equality would
-> > conflict with its documented semantics.
-> 
-> tools/testing/selftests/drivers/net/stats.py:90-125 (pkt_byte_sum)
-> explicitly tests RTNL and qstats rx_packets/rx_bytes to match. And, no
-> other in-tree driver maintains separate delivered_packets/delivered_bytes
-> counters. For example, fbnic and mpnic report the same underlying
-> per-queue counter to both APIs.
-I understand that both drivers expose the same underlying counters
-through rtnl and qstats. However, their accounting for a good packet
-dropped because skb allocation failed appears to differ: fbnic
-excludes it from the packet and byte counters, while mpnic includes
-it.
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-For rnpgbe, should both APIs include such packets, or should both
-exclude them, with drops still reported separately?
+dibs_lo_unregister_dmb() resets the DMB's dmb_clientid_arr[] entry only
+on the last put. If an attacher still holds the DMB, as when an SMC link
+group is freed while a peer is still attached, the entry stays set after
+the attacher's dibs_lo_detach_dmb() frees the DMB.
+dibs_unregister_client() then warns at rmmod smc and returns -EBUSY,
+which smc_ism_exit() ignores: smc stays in clients[] and dibs->subs[],
+and a later dibs_dev_add() or dibs_dev_del() (rmmod dibs, ISM hotplug)
+calls into the unloaded module.
 
-Thanks for your feedback.
+Reset the entry when the owner unregisters, before its put, as
+ism_unregister_dmb() does. The index stays allocated until the last put,
+and the attacher's writes no longer raise an interrupt for a client that
+gave the DMB up.
+
+Fixes: cc21191b584c ("dibs: Move data path to dibs layer")
+Cc: stable@vger.kernel.org
+Reviewed-by: Alexandra Winter <wintera@linux.ibm.com>
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+v4 is 1/2 of v3 alone, as Alexandra proposed [1]. 2/2 ("net/smc: do
+not reuse the DMB of a nocopy device") is not in this posting: the
+question of the reuse pool is open, and Sashiko flagged a stale
+descriptor in 2/2 [2]. This patch does not depend on 2/2.
+
+On net, when a link group is freed while a peer still holds one of
+its DMBs, rmmod smc warns in dibs_unregister_client(), with the DMB's
+entry still set. With this patch alone the entry is reset, rmmod does
+not warn, and smc loads and connects again. x86 KVM guest, KASAN,
+v7.4-rc2, with net/smc and drivers/dibs from net built as modules
+with test counters; a test-only knob cut the 600 s link group free
+delay to 3 s. Not run again for v4: the patch is unchanged, and so are
+drivers/dibs and net/smc on net since that run.
+
+Test patch and logs on request.
+
+v4:
+ - 2/2 left out; no change to this patch.
+ - On net c1c39137dcc3.
+v3: https://lore.kernel.org/all/20261128-b4-disp-2c190c90-v3-0-c566f64196c8@proton.me/
+v2: https://lore.kernel.org/all/20261114-b4-disp-4e6374c2-v2-0-3b7050bddef7@proton.me/
+v1: https://lore.kernel.org/all/20261113-b4-disp-19244662-v1-0-39b256b70ca7@proton.me/
+
+[1] https://lore.kernel.org/all/25c88570-8cd6-4058-b82e-cde76dd6cac8@linux.ibm.com/
+[2] https://lore.kernel.org/all/sashiko-outbox-239731@kernel.org/
+---
+ drivers/dibs/dibs_loopback.c | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/dibs/dibs_loopback.c b/drivers/dibs/dibs_loopback.c
+index 44a2e74c2efc..566e61a013d0 100644
+--- a/drivers/dibs/dibs_loopback.c
++++ b/drivers/dibs/dibs_loopback.c
+@@ -138,6 +138,13 @@ static int dibs_lo_unregister_dmb(struct dibs_dev *dibs, struct dibs_dmb *dmb)
+ 
+ 	ldev = dibs->drv_priv;
+ 
++	/* Reset before the owner's put: after it, an attacher's detach can
++	 * free the index for a new DMB.
++	 */
++	spin_lock_irqsave(&dibs->lock, flags);
++	dibs->dmb_clientid_arr[dmb->idx] = NO_DIBS_CLIENT;
++	spin_unlock_irqrestore(&dibs->lock, flags);
++
+ 	/* find dmb from hash table */
+ 	write_lock_bh(&ldev->dmb_ht_lock);
+ 	hash_for_each_possible(ldev->dmb_ht, tmp_node, list, dmb->dmb_tok) {
+@@ -155,13 +162,8 @@ static int dibs_lo_unregister_dmb(struct dibs_dev *dibs, struct dibs_dmb *dmb)
+ 		hash_del(&dmb_node->list);
+ 	write_unlock_bh(&ldev->dmb_ht_lock);
+ 
+-	if (last) {
+-		spin_lock_irqsave(&dibs->lock, flags);
+-		dibs->dmb_clientid_arr[dmb_node->sba_idx] = NO_DIBS_CLIENT;
+-		spin_unlock_irqrestore(&dibs->lock, flags);
+-
++	if (last)
+ 		dibs_lo_free_dmb(ldev, dmb_node);
+-	}
+ 	return 0;
+ }
+ 
+
+---
+base-commit: c1c39137dcc3134010566ff29a81c93124efa539
+change-id: 20261203-b4-disp-b330a4df-0ab5c32480d6
+
+Best regards,
+--  
+Bryam Vargas <hexlabsecurity@proton.me>
+
 
