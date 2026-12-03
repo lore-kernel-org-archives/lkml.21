@@ -1,64 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326621;
-	b=qXGFgvFfai6DFStju+JdvC1DGtNovh1/O2ky3+cSCEd2Jf6pVdQGZ85K5uRlbpatZhHh
-	 8HZose4OOIX+0Y0pGHbENOKSpPPFJ7ec6f/O0WtRwaRd28Zwb2TBJduc2HI0peja8WMvf
-	 Ot7BDyfcMGrPySxV+kOeIxkN2y0we/FzXLLfkiew/2pfig9TbO8Q9xBrcFysjeARpIqvy
-	 qtLF/Kx6XAyPDSdwgw/Kh9qdFeyHDYY49/Gy/77HYU1wOk/KtpmmXKxn/Pzw7BcAZfL9k
-	 vELJU9wrbSHwwHhflInCfR6/NU4dM7krlsq7f7jHs3WxkkcReDCfMZfHSNyYeWzdHIA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326621;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=jLMWOlaTWn48PeDz+fLHEvdE4q6wHP+yYmAZkK+gV/w=;
-	b=QazEW06yPBxDGYD1LLcEG2Qbbg1ON9nBwYHGlItCl8QKp2mwUgm2OD/ihRtQn169Q3k9
-	 uMba8Y+7QP2z+Z7tGToSNWaMVz2cgjI4mUa/8wk+htZqKvA+5JwdZchF1iycKjvLuaEFM
-	 q1Ubma1OEiB1WnkLj8RGrYNhaV4MQfkSwOO6zn9mSV6SfzszrR88CoRjWXs2spKWfqxzQ
-	 4ySA+ZIJP+2bdkXh0ZRdM8iM0HqBQRugIaFzuFXP8uBoZBVWczhchagoBScqb51dGqgVK
-	 RNztuh5HOOjEwW9pdgBHbhj4v0IbS9opcFaZSZY6oooI+w6c83hNDdLCXQkClCBYHvw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BF36haVO;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796326627;
+	b=jEr36nWgWupLNnI/hdniDqiN8w1ZQNOoBwvS8SHUIgXi3O4/S1pOD5faX/YSS/9WqKv1
+	 0DijgROZqHx1bhqmoq+SszyDFFOExfdlK0pe1MJ5fke5ATSUQl4UE0bsJPINr2x6ih4sy
+	 nmnXmA6V62m7ojYzRRaPwqeGb+MF0iHlFbfFSrB7vYF/1MAL7b5zdzWrAItG+SDN90yMx
+	 mmFM8Ve3tV+4erFU5Mp9IcJ4689Is2JlYql1OgnTZC0jNnNQGknlwVM5Z5hbWTJJbQmsr
+	 /q/b43+NyxktSte9XnUBguSRgFquRc8OEgUKm0sLT41FO/HUllTCxig5BA3/C7A7gYA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326627;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=TQRXLUQQ7EDo1aaQxHOsWlUZXfqQ3okUceMpccUTbiQ=;
+	b=h+R92RGlzEBakSx/rV3Zkv8s8Jk5TZnI10Ix5+wBRPVjavh9yvjBS+8Um8GX2Ieqgk3D
+	 5ClP5AHbeLVJnQUPWYegCb4B5kPn9FBLOTKYCQB/yz43zhftq3HQ7koSHuknZ5iIFOqUq
+	 WMuaUzTZGuJWxSMe+yXy3z/+YfPLsXo2J5fVuuQCaJlofxWFdemhnT/JxECiFsbR+1WRl
+	 fgpd7hTMEOtvURtx7fM5M5952uvLpsd0WIsM+KzqPle8UxJH3f/FoDhckrsmMdkXr0yOP
+	 ejJW3rdbEdnBEoEcrEu9Vid/b7col3W+ZYbLuQpdBkCsCKmTaUY7mQzBB09+NKaTyvg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dQ1Gclym;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.45
+Received: from mail-yx1-f45.google.com (mail-yx1-f45.google.com [74.125.224.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3598360A261A;
-	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B34660A3808
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:37:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B34660A3808
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=BF36haVO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4FD6D1F000CE;
-	Thu,  3 Dec 2026 19:37:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=dQ1Gclym
+Received: by mail-yx1-f45.google.com with SMTP id 956f58d0204a3-67db5e13b0cso176919d50.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:37:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796326626; cv=none;
+        d=google.com; s=arc-20260327;
+        b=BvQCh1mrp3tUy6yZumkgH3RIlX/aplwXdMZbQ1gySvnAfIHcAhaUelqCNfO5f9OLat
+         qK7rkOi54xr/dXZjgqOd907Ln2WCBjRVlme3uQRG0B7sN+ynrUe/dwJv17d5IbddtMjG
+         Gb7UUPBj/7Jp1iMeEORavARYcvKD9qyMkifCoW4s/rawYE6JjHOkS7hVTvIajbiGDQTn
+         WHOO0zsvpCughqkJGAOUNA0QDKNl2r8/MvuEqUGEGzUIQD4KfaFxlgpHdEBwsVhS9W2P
+         QPhKBlg1kSMM16DVvw6vFSAWVQ+NLVS6LYXJ5iUkqTk0ru8YBAvr2nH9EQG7ClABAI6p
+         8gGQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=TQRXLUQQ7EDo1aaQxHOsWlUZXfqQ3okUceMpccUTbiQ=;
+        fh=wZze+hsOo0qJeNJV4Z75dFMRIa5dqmKx1JSW7P8bgDA=;
+        b=iUWs97tMhEBAT8VE/hLWNAwIaefuPSxM09QNshM9Iipd8PAFzWuXk3g1FGC76ayfMZ
+         H6f4f4HrrGl0Dz2PGKw3U9mVcYhWOulkP/9LpPa080rS2Cya48BYSyKdcr/ZODb+sjVH
+         6B4H+e7mGM1QEg+uxCycs1Vtd2DZeenkTOpzyth8L29jOSDNDlxvQcvijE0bp98VBfYe
+         iay9UU3fsa5s2jH/mvVDK9JLnaTawBLEbcYBTf42PC+h0fjMmGgHbu4h9FRyWKdiOmgC
+         ZZIuA2FY1JjyptgqkGPEtWAZppIjGfnt2cgdNUYobKGCedu60AAN4VPYUq8reZPAwmZj
+         +YVw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796326620;
-	bh=jLMWOlaTWn48PeDz+fLHEvdE4q6wHP+yYmAZkK+gV/w=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=BF36haVOnqbVrtt5iIX9FIR1s77WgdCNJbLhlcKwfwKlOAo+Ax8Q05aj9/P7LJadY
-	 BjbflPPljg42LBgTK+CCOsRt36iMlR9hzbS4TztdnZ40OVTbvHX0UW8OexHZmcKHAH
-	 Q+ltJio9qzwabo8gLPrjrbbLZbDA3cbsI5QNRNO4=
-Date: Thu, 3 Dec 2026 11:36:59 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: Mimi Zohar <zohar@us.ibm.com>, Dan Carpenter <dan@pereq.eu>, Herbert Xu
- <herbert@gondor.apana.org.au>, Nicolai Stange <nicstange@gmail.com>,
- Karthik Bhargavan <karthik@pereq.eu>, =?ISO-8859-1?Q?Cl=E9ment?= Blaudeau
- <clement@cryspen.com>, "linux-kernel@vger.kernel.org"
- <linux-kernel@vger.kernel.org>, "stable@vger.kernel.org"
- <stable@vger.kernel.org>, "linux-crypto@vger.kernel.org"
- <linux-crypto@vger.kernel.org>, "linux-integrity@vger.kernel.org"
- <linux-integrity@vger.kernel.org>, Roberto Sassu
- <roberto.sassu@huawei.com>, Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-Id: <20261203113659.a6384cb3f8c412a754d9ab57@linux-foundation.org>
-In-Reply-To: <20261203184528.GD2267@sol>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
-	<20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
-	<axEJzXaPNmEYtgSG@stanley.mountain>
-	<20261203064437.GA69004@sol>
-	<dc14dcfbd1a0ff17aabc36593276341fe78e3cf4.camel@us.ibm.com>
-	<20261203184528.GD2267@sol>
-X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796326626; x=1796931426; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=TQRXLUQQ7EDo1aaQxHOsWlUZXfqQ3okUceMpccUTbiQ=;
+        b=dQ1Gclymu8CdC0i7evRvvave99Z5HWOl7UDW2in7PzbhhimoOg3rC7vO3RP93ySeb4
+         xktBwMKEJbCqtrNxpXVUkv01K6N/Y4q4RQ7dEbhBKmtVq8MGx0AFGo1NTUWw+FnTVIZE
+         CbXXeaqtpQ8wN+EfNqm5dPci2njVHQjVcSiE5bck+hl41a+342tnw0juIOE2KsiTLikz
+         1vrO9w3Lr18C2SwHZc9ocwDLY9MhMC82Pa5egfH/J9JWI7VpCKCSDF4ZN80pShSfe4R6
+         6sEzhrz3XwtC0h2qv5gN2L3J3LeXWaW/8XnFFACtk3v1au1newARU+aHQQF4YHTg+HBV
+         3NSg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796326626; x=1796931426;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=TQRXLUQQ7EDo1aaQxHOsWlUZXfqQ3okUceMpccUTbiQ=;
+        b=KbmMHpd6YZlVyVnTUpYLrH5tnQT3UKG4fw4PxTbSFuBg7G+dbtB60AJ4sm6WSRYHl+
+         PKfbjMszgmWK24FVAiT388fHOz8LcPI72RCkjhxwjjj5nGdx9e5T3AR7LCpT5OvVPU7v
+         fzSSBxA3iJpXF4WiGP675li+E+Bu4sZWFKRmPbQk0e0BOPcscdfNc/Skp2/eZfZoaVCl
+         nZ3W4Il2O1fIS6lTV1pRAOrDF9EfaqHESIzxQTihGfsg/HnEvgEuliYLbFbA2AzoRoEo
+         JToHEEonHNjoDO/F1iuBzm6ZS0DC+Xd7wBdzATmv2S7uDX380pg6KOJgkYk5ylM+wJDh
+         6cxw==
+X-Forwarded-Encrypted: i=1; AL+hErHxXg/SLawoG9cNOXbxlU/b+JbMirGa0n2qRsxArdYYRv4hNjHwyCeQiRL0CEcdP06M5diR0vtBRi983Z4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5pXGbZHbR6Qvjq3dC8I9Id4g3hkZKySLOo2ZeEK6B+ViWSSxp
+	YTripMQ3uFDRrqKP3wSer+rk76vOc/kEpKfFQQfZLi+Gf+4X1igJZgBQ55LnAY9jYEYCa55Y60V
+	buICbIlM+D15H9hrnoaCtudPUW9zyeAA=
+X-Gm-Gg: AZFdTZdylRtMvc/+waXpgmImMKr6bhiUd/zvXnpXdYsZ6PnYcrYJz5vD4+RxElA3Mvy
+	ClkvaBrEm21F+mf5hbO1nEwcalSt9lLz4DzIEhMttGQhtWlQumD9+AfJXtwFE3+FEt7uVvrlphb
+	td8MoBo9DbiQOeTpjnibQ6b203OjFn1GLtwF8ti89phaTM+F//iHhG0vOYp02vTFzVukui36Pnp
+	pjXydIMvb4aYBlHSTFdxp4z1jNZnAkwiLVRdh8IDO1HpE5vphIkfqEBp/hnFYZ0MoTDy9PrzNiH
+	wjE6e88lpmN4jHP+3DHuc4m/oncghXXuY3AjZLZCJ7kXuRN+/gIA8GGYSH6+NdxNQpV/Ii7USpf
+	VdrYI8nr+bFutfiF3fXFn0BKJ5npHrbghq6jvu/YTg07ejgMVJ6usxssTCrq0zhiH2s/i
+X-Received: by 2002:a05:690e:1905:b0:67b:e67a:da38 with SMTP id
+ 956f58d0204a3-67df4423620mr19431198d50.21.1796326626475; Thu, 03 Dec 2026
+ 11:37:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,25 +103,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+References: <20261202-max17135-v1-0-beae6b70d575@gmail.com>
+ <20261202-max17135-v1-2-beae6b70d575@gmail.com> <sashiko-outbox-246267@kernel.org>
+In-Reply-To: <sashiko-outbox-246267@kernel.org>
+From: Michiel van Beers <michielvanbeers@gmail.com>
+Date: Thu, 3 Dec 2026 20:36:55 +0100
+X-Gm-Features: Aa3M54r-Y7QzU7faXA2Vt6gLfdoKfBNtyLjIQd_bJS5YKnTjHEd6dm5TkrnVfaw
+Message-ID: <CALcvxfELVjWeUDeCL0mWQCAwb652nYf5GAwSQtsGZCXnubC_=Q@mail.gmail.com>
+Subject: Re: [PATCH 2/3] regulator: Add Maxim MAX17135 driver
+To: sashiko-reviews@lists.linux.dev
+Cc: devicetree@vger.kernel.org, linux-hwmon@vger.kernel.org, robh@kernel.org, 
+	conor+dt@kernel.org, Mark Brown <broonie@kernel.org>, 
+	Liam Girdwood <lgirdwood@gmail.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 3 Dec 2026 10:45:28 -0800 Eric Biggers <ebiggers@kernel.org> wrote:
+On Wed, Dec 2, 2026 at 5:54=E2=80=AFPM <sashiko-bot@kernel.org> wrote:
+> Can constraint clamping during devm_regulator_register() prematurely mark
+> ddata->vcom_programmed true when the device tree defines a voltage range
+> (min < max)?
 
-> > Eric, that sounds fine. At some point, the original IMA v1 signature format
-> > should be deprecated and removed. It played an important role at the time, but
-> > was replaced relatively quickly with sigv2 to support other hash algorithms.
-> > 
-> > Would you be willing to review Dan's fixes?
-> > 
-> 
-> For the series:
-> 
-> Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+I have a fix ready for this and will include it in v2, together with any
+other feedback. The driver then reads DVR once in probe, before the VCOM
+regulator is registered, and remembers whether the chip is calibrated. A
+voltage that the core applies during registration no longer sets
+vcom_programmed, so an uncalibrated chip keeps VCOM off until a consumer
+sets a voltage.
 
-Thanks.  I'll grab this series as presumably any new arrangements will
-take a bit of setup.
+Warm regards,
 
-As usual, if someone else merges this material I'll drop the mm.git
-copy.
+Michiel
