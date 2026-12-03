@@ -1,64 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.141
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291203;
-	b=cpol9UhLAQHii4kxEuhkMWnPMqXgTdWX2Etb0wyT7idye191+Gdbptr54ZBgx5PryBSO
-	 jLCcOjD471A2cGkkhJdBtrJ9u3nczQnyRGx3S2OGStcucnAN3UORoHYe+/2IHKqLcZii3
-	 Vc6fG2egmB2aF0SG+Hz11kS/y/kMMHKX9SfsmzRkc7IhCoKW/uZgfNEc6PDuZtHrFHmDb
-	 wQVHEmaYgnDmPd8uZUnfbA5YU0/Gh5WIgHNP1m9zcz/iuPzVdc85y+dpG2Ssigwq30gMk
-	 uKa1PREEp5WDEkZJmJj6kzfXemetryQz1KYlQ23P1eOBYP3Lu2Rqu9HGKn412jVYEIg==
+	t=1796291204;
+	b=rGyPXpkkgGgKzwa1xuAVA7+Ds5TquBQ0bpx7v9lizWdw/3pNg/+xIVVOqGHQJbV0mVl3
+	 ND5/H5b3XSyu//FYIn3tmxy8BH7cwBQ62Ekj0hAcIwMb2vPldsd2Kf7CkCuLQUS8+I91h
+	 xSqJHNiiD6F9S+TEhqBCo1UQqBqzwL0mKL7Mx20Qs8agJklxVwJuPd33hglaYBDcEKqG7
+	 ONAnubRMBd07dxiCJQg9szY9mMywxRtVcLscHatd2SreD9Nyx3sRlaJr6lIWKKu/9jxgn
+	 /MkxTEfJw32CJBPgUkyJBxh45/mK2CEluFHPLONsiB1A7mLu9mFj5EtrnI8xc6tQBDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291203;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=MMKIBUJij69HTF98A89K3bMFiRdCWdxS0A142OxZSGY=;
-	b=s/g73qfXsqDiADZBsVscVM8b7FKYOybE1n7pXMZwlqqUNEbCIdHpWT+i3g31VI/WJQCO
-	 m9aGkqDQhwAjRozI+Fio2A5mU9iR/OyUmrY9IciGMIoeXk78ijvwM/E8zsAjOe9VwNbrK
-	 hvuMAsCi/B2652Hp5022PS2gPfhx1hTAaoEZ3sg27IseZj+gbtdH3DCIBAsCECLyMyiE/
-	 16+acmrBiO+7cx4pU2lsPr8g2il4O6sGlarkmKxGl8yFtNxTrYYWcaMKopU5gEYhj5Fh6
-	 Jfo73N6um+GQy1Ln86/BQ5Bwcj54wjA3gvVT362QT0/Lq9qEyOZCPpDxX/EkuV+fXNA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291204;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=R2MFS61qSxivJSQ9ZlTMQ2gnqU+YRqtM76TvqmZaX38=;
+	b=ANbpqRcofVZSfYBHgdkjhqWoiddKCTtu6L2p5hfndF2dKt1nc8wfG2fpeIJNb6YNrXo/
+	 nW4C4sw9yun056l7+x6SqLbQfNcDcEIxn9BL607yruu+xxTmZVEFzl+XZ+7Nm0iRE4VEv
+	 gDk38rU3bN+cR3AahCViWuGSCxPO/CK/8vrKjblkQAKQDeWJzIGzbyU4vfni5owBSWVfl
+	 HDR4z8Bit27U8GBCnUTD4QnAjeMl5DE89QFkkytwBzDg/To1UKKqFOMNxtqUMBf4bp52b
+	 yjfGCmIbcTDJNJHTBpAlSJAcPeQSVZvFo5PyJ0r+lDV21NbkbjQAbGR9DfB47FQ3eOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="S/E+Z+Is";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=f0HVsIf5;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NFZp7NgC;
+	arc=none smtp.remote-ip=103.168.172.141
+Received: from flow-a6-smtp.messagingengine.com (flow-a6-smtp.messagingengine.com [103.168.172.141])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82E91606A69C;
-	Thu,  3 Dec 2026 09:46:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A6AD606A69D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:46:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A6AD606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S/E+Z+Is
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28FB01F00898;
-	Thu,  3 Dec 2026 09:46:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291203;
-	bh=MMKIBUJij69HTF98A89K3bMFiRdCWdxS0A142OxZSGY=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=S/E+Z+Is7MTzUXXzbAlTggEobwh5CWo9Rck24BS49SMekAnWlOm1lzUGV1L763gMK
-	 jGAKT6755VGw9HD9AFT42P8zBngDb866BwCoG4nzmt0Y4cOY+skdE6+ZWtr7NFKPmV
-	 qIxdzByxmysuRXAF1uWLILbiv2pnjDNjVX2NYE08pW+4hZQT39HIfzsYvOyajm6Q3q
-	 4fUYOcIBnfcVuZwjy2pAt/NWOjLRIGbg51c1l8Kfd4ut2RPvLxp/ZEK3OWdFeX8qK4
-	 e9VWnbS/7zzd8pgA4jppAPjjqdtSmGW3JNhXtrjn0nlu9QKOooqRZELAWjDNg7IEKf
-	 k7UkI+aT+bgZA==
-Subject: Re: [PATCH net-next v14 5/6] net: wwan: t9xx: Add FSM thread
-From: netdev-bot+sashiko@kernel.org
-To: jackbb_wu@compal.com
-Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
- johannes@sipsolutions.net, andrew+netdev@lunn.ch, davem@davemloft.net,
- kuba@kernel.org, pabeni@redhat.com, wen-zhi.huang@mediatek.com,
- shi-wei.yeh@mediatek.com, Minano.tseng@mediatek.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, robert_yu@compal.com, Jeff_Chang@compal.com,
- edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
- linux-doc@vger.kernel.org
-Date: Thu, 03 Dec 2026 09:46:41 +0000
-Message-ID: <179629120173.3146.3576973350427912504@kernel.org>
-In-Reply-To: <20261202-t9xx_driver_v1-v14-5-08ebc870ea94@compal.com>
-References: <20261202-t9xx_driver_v1-v14-5-08ebc870ea94@compal.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=f0HVsIf5;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=NFZp7NgC
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id B2B7D1380379
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:46:42 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 04:46:42 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1796291198;
+	 x=1796294798; bh=R2MFS61qSxivJSQ9ZlTMQ2gnqU+YRqtM76TvqmZaX38=; b=
+	f0HVsIf5cTG3GN3Xd56W8phuUnQTXlFm/uBZo54hnH/xDzTE4twY5/lBE790DlEs
+	fwJeZoWF3wfXaJzgJvq3kpmC2dZgp6t93ISKCpbfcB9TiVu+325I+Yj4VCRn28TN
+	QPKW655CrsW/90ucqcgmhLpSjWnoZjB49L/2Nrv5h+buVI+7S+fU+vNhSlis1KdU
+	VhxHLYwgOZjwLlLrk+iKOj2W11DEoLK7XpVOMKo6bXfnxLhvv80W8cyrINnBfzDx
+	5ZmlgC5KGJ2jBNfvexdMYSShU1d1fFlHyEswZofMTpqmdMOdg9KVW0stSl8QeJXi
+	opK5Jc1fBEkCNJzLhB8YEQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796291198; x=
+	1796294798; bh=R2MFS61qSxivJSQ9ZlTMQ2gnqU+YRqtM76TvqmZaX38=; b=N
+	FZp7NgCidFSjC3bkR0tQQHnEHqBNhHeDxD4oU8R1Q5ZQGHmE6YHi4eTHW/Ls4bfd
+	XTLqZfqlmSeILOw0lIPjsraZzOkkUGlo63hdbB8wLEwkIUqfCNKI11CDvCnhL6ax
+	pVumFuxn4e9G+53uDe+Vc7r5gX3X6BSlVR0TI9n1C/Weo4ZOr1DTynxBohCxtKmu
+	i60VC7g7Mp3uA9/sG31f1XgRc7GBWMxJCnvyxB1SkbhxPaC0p9L4P5NtvBjv8gGP
+	CezCP8f9ZxzU8j6dpUSL5TzxrfQCWFkB9DLlIXWMfLQ4Ow5XARIBkL7u46xvDkqY
+	eT23G+dpiETyoWl3qXNxA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796291198; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:SNpDfBBJqSfYCK+uqsCW3Vc/2dwnEgHLe7LmF2UJ10Y6H3y
+	FP+s+sewgziLXG7iSLms5xJhLhShDS3vcPk5+OgdcR8SvSMFdn8Qieoj6gvkEizf
+	9OCScWJ0tCGniO3OT/Gglv6oDP+7hzPxziA1UkgTr89AZvL9Xvo6eLpe4ye/lGZf
+	y//BcmNkLLjzvuBYSlFzdE+8oqKBzmx2/tiWZFfrtGJXu9CESFGyH/fSmB5y/opp
+	rDvXfo7PkX6p0PsEU7iux9RtnnpNgHkTCsS+mZllN8NMQPcFG7y5Jzh5BzEpX8ud
+	TyElyqhCoTAAmB3HMGRZsEwL2Yt8DVKcF/AtxSA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:nlcIZDL6TJsrobcf/HiDW42XDKfeHJtDywy0e7iEHds=:+cLKFut3JF+M6UY6R2sdW4Bo5T72MnGX2RLT/gFb9MI=;
+X-ME-Sender: <xms:ejoRa3e_VELo4VmvzR1D9um-5hK_6V5BKXgMYaKo4RmyFgziucS4fg>
+    <xme:ejoRa4BDXfGmnbfhCVUSLAwRpH94QqtdtrF2lRH8_gSvbXZiuztQoqSctTMZcll2L
+    ggxSHX5ryT9_6ISl0_F2awRgejFqydNA24gpTwoAr-HcxwvTlc6Zcw>
+X-ME-Proxy-Cause: dmFkZTFHlNW8FhhrPdhImTtuReNk0Pu5QRHjvlmdaHUHe5j6GQn/Py14dGzDoEwuvs8sUi
+    WTJCNZV7ONpoIwHDTVIXARUkJdce09LGAqReyXYow2Vs6SNGhOgM537eOllFun/glR5iuq
+    3NbaWDeHVOz2/S9zeljWmHtIXCJNHny/vQr+xaR5Oj6rYGcb4gNduHlpKRuV+JY4oDbaiQ
+    Po3nzZWiuOfuWA65lUBF9F40NSCXSKWvxr/xLuQ+sJNT3nEdTkgb9hgAlhee97ubSE+Fjg
+    pVvflVYgqEuo62Exke+XU1CuPyWWt1jCgfv1Ml1tgD3v5jn9qrC64h8Sm+hOKnDUYKt1RU
+    xlEQ8/bIEw3hkLMEzdta4KIMzpyYmX1biBe5zx/k/satQEQHM4cJWDNcKpK9lQOZJXIAU+
+    LFi3fbl4pFYPaHYPJ6/FxQdQimluX6VDSm6UoJVv1FsR46zLYjhMYSkclGNro8xjhTHnV5
+    Dul/ltVZ9JjiGuFB2TQmBs4RJg3MFax1VrI3zji71rllXhMp6xG0O9JzMZI0VRv/enYwLL
+    dnJ/Qb5qb4tS8lz+yYE/soqyKwobe5DKXL4jFv1Mhy59u5FmTSkt3IUUM9d4Fa9uaqL3Yq
+    08r4srH0fJQasXY0Ad3lS1q9g9rMDFHZBYYmWUDBjS2InzmiprE0gULiPbLw
+X-ME-Proxy: <xmx:fDoRaxLBRa7o-K6IJVVMnzOHCHwQl43s9_sEp7kcr7r0GyleQPn2Ow>
+    <xmx:fDoRa7bmOdrHA1O7qRgNXVYeouXgjPTfSETseGGEBbLFr7v6SBoZcA>
+    <xmx:fDoRazADBWtvLnm_aQNDQ4rqa_loIqwTuVJqLBna4A-sroDCz8wFgg>
+    <xmx:fDoRa1ZOJJmsOiRujJpeVXAtliOYY4N381YoURCNbfYMQtgrkZR0HQ>
+    <xmx:fjoRa_zGKmg7-1Ml1I7NPnHo4rYzKilvVzoUxihrCs2dgOu_NI-YyA5E>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id CE6BAF8009C; Thu,  3 Dec 2026 04:46:34 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,426 +115,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-ThreadId: APlbY2K1SXY7
+Date: Thu, 03 Dec 2026 10:46:14 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Biju Das" <biju.das.au@gmail.com>
+Cc: linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, "Biju Das" <biju.das.jz@bp.renesas.com>,
+ "Magnus Damm" <magnus.damm@gmail.com>, "Rob Herring" <robh@kernel.org>,
+ "Wolfram Sang" <wsa+renesas@sang-engineering.com>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Conor Dooley" <conor+dt@kernel.org>
+Message-Id: <50bdbd4a-53c9-4cb0-82a7-e80315271569@app.fastmail.com>
+In-Reply-To: <20261124-sdhi_rzg3l-v3-1-67cdc83b7e48@bp.renesas.com>
+References: <20261124-sdhi_rzg3l-v3-0-67cdc83b7e48@bp.renesas.com>
+ <20261124-sdhi_rzg3l-v3-1-67cdc83b7e48@bp.renesas.com>
+Subject: Re: [PATCH v3 1/3] arm64: dts: renesas: r9a08g046: Add SDHI nodes for RZ/G3L
+ SoC and SDHI1 pincontrol on SMARC EVK
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Thank you for your contribution! Sashiko AI review found 5 potential
-issue(s) to consider.
+Hi Biju,
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 1
+On Tue, Nov 24, 2026, at 17:57, Biju Das wrote:
+> From: Biju Das <biju.das.jz@bp.renesas.com>
+>
+> Add device tree nodes for the three SDHI controllers (SDHI{0,1,2})
+> on the RZ/G3L SoC (r9a08g046) and enable SDHI1 on the RZ/G3L SMARC
+> EVK platform with pincontrol and GPIO-based voltage switching
+> regulator support.
+>
+> Signed-off-by: Biju Das <biju.das.jz@bp.renesas.com>
+> ---
+> v3
+> - Fixed syntax error in sdhi1 #else branch.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks for the update!
 
-- [Medium] If the bare STARTUP from the IDLE report cannot be queued, the
-  earlier boot's HS2_DONE bits stay set.
-- [Medium] The stale-HS2 check in mtk_fsm_startup_act() is a check-then-
-  act race.
-- [Medium] The free paths mask a queue's L2 QUEUE_ERROR/XFER_DONE sources
-  but never clear status latched while they were masked, and the alloc…
-- [Medium] net: wwan: t9xx: TX queue stop timeout stalls TRB thread when
-  ring is full
-- [Low] Some comments describe a TX queue whose stop failed as down for
-  good, but the code can bring it back.
+> @@ -312,6 +389,21 @@ &scif0 {
+>  	pinctrl-names = "default";
+>  };
+> 
+> +#if RZ_BOOT_MODE3
+> +&sdhi1 {
+> +	pinctrl-0 = <&sdhi1_pins>;
+> +	pinctrl-1 = <&sdhi1_uhs_pins>;
+> +	pinctrl-names = "default", "state_uhs";
+> +
+> +	vmmc-supply = <&reg_3p3v>;
+> +	vqmmc-supply = <&vqmmc_sd1_pvdd>;
+> +};
+> +#else
+> +&sdhi1 {
+> +	status = "disabled";
+> +};
+> +#endif
+
+I'll move the #if/#else/#endif inside the node while applying to
+reduce duplication.
+
+> +
+>  #if !SW_SD2_EN
+>  &ssi0 {
+>  	clocks = <&cpg CPG_MOD R9A08G046_SSI0_PCLK2>,
+
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
+i.e. will queue in renesas-devel for v7.5.
+
+Gr{oetje,eeting}s,
+
+                                                Geert
 
 --
-
-net: wwan: t9xx: Add FSM thread
-
-This adds an FSM kthread that serializes device and OS events. It drives
-the HS1/HS2/HS3 runtime feature handshake for the MD and SAP sides, and it
-moves port manager and CLDMA bring-up/teardown onto FSM state transitions.
-It also registers the CLDMA IRQ, adds err_work for queue error recovery,
-and reorders HIF teardown around a new mtk_cldma_quiesce().
-
-> diff --git a/drivers/net/wwan/t9xx/mtk_fsm.c b/drivers/net/wwan/t9xx/mtk_fsm.c
-> new file mode 100644
-> index 0000000000000..06921251cbfb4
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/mtk_fsm.c
-> @@ -0,0 +1,1029 @@
-
-[ ... ]
-
-> +static void mtk_fsm_idle_evt_handler(struct mtk_md_dev *mdev,
-> +				     u32 dev_state, struct mtk_md_fsm *fsm)
-> +{
-> +	u32 dev_cfg = dev_state >> DEVICE_CFG_SHIFT & DEVICE_CFG_REGION_MASK;
-> +	int hs_id;
-> +
-> +	if (dev_cfg == DEV_CFG_MD_ONLY)
-> +		WRITE_ONCE(fsm->hs_done_flag, FSM_F_MD_HS_START | FSM_F_MD_HS2_DONE);
-> +	else
-> +		WRITE_ONCE(fsm->hs_done_flag, FSM_HS_START_MASK | FSM_HS2_DONE_MASK);
-> +
-> +	/* Only an IDLE reached from an earlier stage starts a new boot's
-> +	 * handshake round; another report within IDLE queues nothing.
-> +	 */
-> +	if ((fsm->last_dev_state & REGION_BITMASK) != DEV_STAGE_IDLE) {
-> +		WRITE_ONCE(fsm->boot_seq, fsm->boot_seq + 1);
-> +		if (mtk_fsm_evt_submit(mdev, FSM_EVT_STARTUP, FSM_F_DFLT, NULL, 0))
-> +			dev_err(mdev->dev, "Failed to submit STARTUP evt\n");
-> +	}
-> +
-> +	/* The notification carrying this state is one-shot, so there is no
-> +	 * retry to wait for: open the handshake channels whether or not the
-> +	 * STARTUP above was queued.  A bare HS1 drives ON->BOOTUP as well.
-> +	 */
-> +	for (hs_id = 0; hs_id < HS_ID_MAX; hs_id++)
-> +		mtk_fsm_unmask_ext_evt(fsm, fsm->hs_info[hs_id].mhccif_ch);
-> +}
-
-[Severity: Medium]
-If mtk_fsm_evt_submit() fails here, for example because kzalloc_obj()
-returns NULL, what clears the HS2_DONE bits recorded for the earlier boot?
-
-For a new boot, the only code that drops them is the bare STARTUP branch
-of mtk_fsm_startup_act():
-
-    if (fsm->state != FSM_STATE_BOOTUP)
-        mtk_fsm_switch_state(fsm, to_state, event);
-    else
-        fsm->fsm_flag &= ~FSM_HS2_DONE_MASK;
-
-A new HS1 clears only its own side's bit:
-
-    fsm->fsm_flag &= ~hs_info->fsm_flag_hs2;
-
-Take an MD+SAP device in BOOTUP. SAP has finished HS1/HS2 and MD has sent
-HS1. The modem reboots and reports IDLE, and the STARTUP allocation fails.
-boot_seq is still bumped and both channels are still unmasked.
-
-The new MD HS1 and HS2 then complete and set MD_HS2_DONE. The READY test
-passes because SAP_HS2_DONE is still set from the earlier boot:
-
-    hs_done_flag = READ_ONCE(fsm->hs_done_flag);
-    if (((fsm->fsm_flag | event->fsm_flag) & hs_done_flag) == hs_done_flag) {
-
-When the new boot's SAP HS1 arrives, the FSM is in READY and the HS1 is
-refused with -EPROTO. Would the SAP control path then stay down while the
-FSM reports READY?
-
-This also seems to contradict the commit message:
-
-    Before READY, the IDLE report of the new boot drops the HS2 results
-    recorded so far
-
-Could the HS2_DONE bits be dropped in a way that does not depend on the
-event allocation succeeding?
-
-[ ... ]
-
-> +static int mtk_fsm_startup_act(struct mtk_md_fsm *fsm, struct mtk_fsm_evt *event)
-> +{
-
-[ ... ]
-
-> +	} else if (event->fsm_flag & FSM_HS2_DONE_MASK) {
-> +		/* This side's HS1 was handled before the device last reported
-> +		 * a new boot, so the HS2 answers the earlier boot's handshake.
-> +		 */
-> +		if (hs_info->boot_seq != READ_ONCE(fsm->boot_seq)) {
-> +			dev_warn(mdev->dev, "HS2 of an earlier boot (hs%d), dropping\n",
-> +				 hs_info->id);
-> +			dev_kfree_skb(skb);
-> +			return 0;
-> +		}
-> +		if (fsm->fsm_flag & event->fsm_flag) {
-> +			dev_warn(mdev->dev, "Duplicate HS2 (hs%d), dropping\n", hs_info->id);
-> +			dev_kfree_skb(skb);
-> +			return 0;
-> +		}
-> +		ret = mtk_fsm_parse_hs2_msg(fsm, hs_info, skb);
-> +		if (!ret)
-> +			ret = mtk_fsm_send_hs3_msg(hs_info, skb);
-> +		dev_kfree_skb(skb);
-> +		if (ret)
-> +			goto hs_err;
-> +		fsm->fsm_flag |= event->fsm_flag;
-> +	}
-> +
-> +	hs_done_flag = READ_ONCE(fsm->hs_done_flag);
-> +	if (((fsm->fsm_flag | event->fsm_flag) & hs_done_flag) == hs_done_flag) {
-> +		to_state = FSM_STATE_READY;
-> +		mtk_fsm_switch_state(fsm, to_state, NULL);
-> +	}
-
-[Severity: Medium]
-What keeps fsm->boot_seq stable between the boot_seq check and the READY
-switch below?
-
-mtk_fsm_idle_evt_handler() bumps boot_seq from the MHCCIF work and shares
-no lock with the FSM thread. The new boot's IDLE report can land after the
-check but before mtk_fsm_switch_state(..., READY). In that case the
-earlier boot's HS2 is still parsed, HS3 goes to the rebooted device, and
-READY is reached.
-
-The bare STARTUP and new HS1 events queued for the new boot then hit:
-
-    if (fsm->state != FSM_STATE_ON && fsm->state != FSM_STATE_BOOTUP) {
-        ret = -EPROTO;
-        goto free_skb;
-    }
-
-so the modem stays down until the device is rebound.
-
-The only exception the commit message lists is an HS2 of the earlier boot
-"that completes READY before the new boot reports IDLE". Is the window
-where the report arrives during HS2 handling meant to be covered by that
-too?
-
-[ ... ]
-
-> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> index f5ede24fcd14e..0f070072f5d00 100644
-> --- a/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-> +++ b/drivers/net/wwan/t9xx/pcie/mtk_cldma.c
-
-[ ... ]
-
-> @@ -461,20 +649,28 @@ static void mtk_cldma_rearm_queues(struct cldma_drv_info *drv_info)
->  		if (txq) {
->  			spin_lock(&txq->ring_lock);
->  			req = txq->req_pool + mtk_cldma_tx_start_idx(txq);
-> -			mtk_cldma_setup_start_addr(drv_info, DIR_TX, i,
-> -						   req->gpd_dma_addr);
-> -			if (READ_ONCE(txq->tx_started)) {
-> -				/* An XFER_DONE may have been lost in the reset;
-> -				 * without this free_idx never advances.
-> +			if (txq->is_stopping) {
-> +				/* Its stop failed: its requests are kept and
-> +				 * the queue stays down until it is freed.
->  				 */
-
-[ ... ]
-
->  			mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_ERROR);
->  			mtk_cldma_unmask_intr(drv_info, DIR_TX, i, QUEUE_XFER_DONE);
-> -			if (READ_ONCE(txq->tx_started))
-> +			if (READ_ONCE(txq->tx_started) && !txq->is_stopping)
->  				mtk_cldma_start_queue(drv_info, DIR_TX, i);
->  			spin_unlock(&txq->ring_lock);
-
-[Severity: Low]
-This isn't a bug, but the comment says the queue stays down until it is
-freed. A few lines below, QUEUE_ERROR and QUEUE_XFER_DONE are unmasked for
-this txq as well.
-
-After a re-arm, a new QUEUE_ERROR goes
-mtk_cldma_isr()->mtk_cldma_err_work()->mtk_cldma_err_tx_one(), which stops
-the queue again. If that stop succeeds, it flushes the kept requests with
--EPIPE and runs:
-
-    txq->is_stopping = false;
-
->From then on mtk_cldma_submit_tx() and mtk_cldma_start_xfer() accept
-requests again.
-
-Two other comments also describe this state as permanent: the struct txq
-comment in mtk_cldma.h ("from then on if a stop of this queue failed") and
-the one in mtk_cldma_tx() ("the stop is not retried").
-
-Should these comments say that a re-arm followed by a new error can bring
-the queue back? Or is the unmask here not meant for a queue with
-is_stopping set?
-
-[ ... ]
-
-> @@ -528,12 +724,32 @@ static void mtk_cldma_txq_free(struct cldma_drv_info *drv_info, u32 txqno)
->  	}
->  	txq->tx_started = false;
->  
-> +	/* Mask before waiting on anything: a QUEUE_ERROR latched after the
-> +	 * flushes below would outlive this queue and be acted on for the
-> +	 * next occupant of the same queue number.
-> +	 */
-> +	mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_XFER_DONE);
-> +	mtk_cldma_mask_intr(drv_info, DIR_TX, txqno, QUEUE_ERROR);
->  	irq_id = mtk_pci_get_virq_id(mdev, drv_info->pci_ext_irq_id);
->  	synchronize_irq(irq_id);
-
-[ ... ]
-
-> +	synchronize_irq(irq_id);
-> +	atomic_andnot(BIT(txqno), &drv_info->tx_err_qs);
-> +	flush_work(&drv_info->err_work);
-
-[Severity: Medium]
-Does masking QUEUE_ERROR here keep a late error away from the next
-occupant, or does it only postpone the error to the next unmask?
-
-mtk_cldma_get_intr_status() computes the pending bits as status & ~mask:
-
-    *tx_sta = (*tx_sta) & (~tx_mask);
-
-That suggests the L2 status register keeps latching bits for masked
-sources. The only code that clears QUEUE_ERROR status is mtk_cldma_isr(),
-and only for unmasked bits it has just seen. The atomic_andnot() and
-flush_work() here clear only the software copy.
-
-On reopen, mtk_cldma_txq_alloc() unmasks without first clearing the
-queue's status:
-
-    mtk_cldma_unmask_intr(drv_info, DIR_TX, txq->txqno, QUEUE_ERROR);
-
-mtk_cldma_dev_init() only clears the PCIe L1 bit. mtk_cldma_rxq_free() and
-mtk_cldma_rxq_alloc() follow the same pattern on RX.
-
-Here is one sequence. mtk_cldma_err_tx_one() fails to stop the queue, so
-QUEUE_ERROR stays masked, and the queue raises the error again. A later
-close then stops the queue without a reset, which would leave that bit
-latched.
-
-When the channel is reopened, the stale error would fire at unmask.
-mtk_cldma_err_tx_one() would then stop the new queue and complete its HWO
-descriptors with -EPIPE. If that happens after the first HS1 kick, which
-the device does not retry, would the handshake fail?
-
-On RX, the stale error would set need_restart and stop/restart the newly
-armed ring.
-
-Should the free or alloc paths clear the queue's QUEUE_ERROR (and
-XFER_DONE) status before unmasking?
-
-[ ... ]
-
-> @@ -960,15 +1308,100 @@ static void mtk_cldma_txq_flush(struct cldma_drv_info *drv_info,
->  		trb->status = status;
->  		trb->trb_complete(skb);
->  
-> -		/* The service may already have been torn down; completing the
-> -		 * TRB is still correct, there is just nobody left to wake.
-> +		/* The service may never have been started; completing the TRB
-> +		 * is still correct, there is just nobody left to wake.
->  		 */
-> -		srv = trans->trb_srv[0];
->  		if (was_starved && srv)
->  			wake_up(&srv->trb_waitq);
->  	}
->  }
->  
-> +static void mtk_cldma_err_tx_one(struct cldma_drv_info *drv_info, u32 qno)
-> +{
-> +	struct txq *txq;
-> +	int ret;
-> +
-> +	/* pairs with smp_store_release() in txq_alloc */
-> +	txq = smp_load_acquire(&drv_info->txq[qno]);
-> +	if (!txq)
-> +		return;
-> +
-> +	/* is_stopping keeps submit_tx from publishing into the ring between
-> +	 * the stop and the flush.  rearm_lock: not while start_xfer is
-> +	 * between its check and the kick, and held to the end so that two
-> +	 * stops of this queue run one after the other and the flag is left
-> +	 * as the later one found the queue.
-> +	 */
-> +	mutex_lock(&drv_info->rearm_lock);
-> +	spin_lock(&txq->ring_lock);
-> +	txq->is_stopping = true;
-> +	spin_unlock(&txq->ring_lock);
-> +
-> +	ret = mtk_cldma_stop_queue(drv_info, DIR_TX, qno);
-> +	/* -ENODEV: the link is dead, nothing is walking the ring */
-> +	if (ret && ret != -ENODEV) {
-> +		/* the device may still be walking the ring: unmapping its
-> +		 * buffers here would leave it reading unmapped memory.
-> +		 * is_stopping stays set so nothing submits to it again;
-> +		 * QUEUE_ERROR stays masked until an instance re-arm.
-> +		 */
-> +		dev_err(drv_info->mdev->dev,
-> +			"TX queue %u stop failed (%d), keeping its requests\n",
-> +			qno, ret);
-> +		mutex_unlock(&drv_info->rearm_lock);
-> +		return;
-> +	}
-> +
-> +	spin_lock(&txq->ring_lock);
-> +	WRITE_ONCE(txq->tx_started, false);
-> +	spin_unlock(&txq->ring_lock);
-> +	mtk_cldma_txq_flush(drv_info, txq, -EPIPE);
-> +
-> +	spin_lock(&txq->ring_lock);
-> +	txq->is_stopping = false;
-> +	spin_unlock(&txq->ring_lock);
-> +	mutex_unlock(&drv_info->rearm_lock);
-> +	/* handled: re-arm what the ISR left masked */
-> +	mtk_cldma_unmask_intr(drv_info, DIR_TX, qno, QUEUE_ERROR);
-> +}
-> +
-> +/* Handed to the worker because it owns free_idx and is the only context
-> + * allowed to program an RX queue; a stopped queue raises no further
-> + * interrupt, so nothing else would re-arm it.
-> + */
-> +static void mtk_cldma_err_rx_one(struct cldma_drv_info *drv_info, u32 qno)
-> +{
-> +	struct rxq *rxq;
-> +
-> +	/* pairs with smp_store_release() in rxq_alloc */
-> +	rxq = smp_load_acquire(&drv_info->rxq[qno]);
-> +	if (!rxq)
-> +		return;
-> +
-> +	atomic_set(&rxq->need_restart, 1);
-> +	queue_work(drv_info->wq, &rxq->rx_done_work);
-> +}
-> +
-> +/* The latched bits are consumed up front, so an early exit on one direction
-> + * must not swallow the other's error.
-> + */
-> +static void mtk_cldma_err_work(struct work_struct *work)
-> +{
-> +	struct cldma_drv_info *drv_info = container_of(work, struct cldma_drv_info, err_work);
-> +	u32 tx_err, rx_err;
-> +	int i;
-> +
-> +	tx_err = atomic_xchg(&drv_info->tx_err_qs, 0);
-> +	rx_err = atomic_xchg(&drv_info->rx_err_qs, 0);
-> +
-> +	for (i = 0; i < HW_QUE_NUM; i++) {
-> +		if (tx_err & BIT(i))
-> +			mtk_cldma_err_tx_one(drv_info, i);
-> +		if (rx_err & BIT(i))
-> +			mtk_cldma_err_rx_one(drv_info, i);
-> +	}
-> +}
-> +
->  static int mtk_cldma_tx(struct cldma_dev *cd, struct sk_buff *skb)
->  {
->  	struct trb *trb = (struct trb *)skb->cb;
-
-[Severity: Medium]
-If mtk_cldma_stop_queue() fails here while the ring is full, can the
-TX requests for this queue ever be completed?
-
-is_stopping stays set and the flush is skipped. Unless the device
-still completes descriptors, txq->req_budget stays at 0.
-
-The new is_stopping check in mtk_cldma_submit_tx() sits ahead of the
-req_budget check, so that the trb thread gets -EPIPE rather than
--EAGAIN. However, mtk_cldma_get_tx_budget() still returns req_budget
-without looking at is_stopping.
-
-mtk_ctrl_chs_is_busy_or_empty() only dispatches a TRB_CMD_TX at the
-head of skb_list when mtk_cldma_get_tx_budget() is non-zero. With a
-zero budget it keeps reporting the queue as busy, so
-mtk_ctrl_trb_thread() never calls mtk_ctrl_trb_handler() for it.
-
-That means mtk_cldma_submit_tx() is never reached. The queued TX skbs
-and any new ones are never completed with -EPIPE. Nothing on this
-stop-failure path wakes srv->trb_waitq either.
-
-A blocking writer in mtk_port_send_data() would then sleep in
-wait_event_interruptible() until it is signalled or the device is
-removed. The commit message instead promises that "a queue whose stop
-times out keeps its requests and refuses new ones".
-
-Should mtk_cldma_get_tx_budget() report a queue with is_stopping set
-as dispatchable? It already reads under ring_lock, which the locking
-comment on struct txq allows for this flag. And should the
-stop-failure path wake the trb thread, so that requests already
-queued are failed instead of left waiting?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-t9xx_driver_v1-v14-0-08ebc870ea94%40compal.com
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
