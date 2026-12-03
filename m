@@ -1,131 +1,126 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.128
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796309476;
-	b=uNbdZJsRlTreJSLXVy87ZRCXnZjJRe3UdfUtBgl4Kc5oWhfPCuiW8ZaA+1WliUlpK4XU
-	 CnL7db/1eBsak4U3Hmz4AU3sbdMsY7ywJXq/1x1/vAqg19GGyNURCR6wddErTscQmZXjR
-	 qZCTJqLuk/ijJr1/Mvh++XKtJaW2AVdsQOb751bIC4ywHYX6rRPAtseZ+sSo1QzqEWaLC
-	 z5m9ROsxn5G0K8C5+uqWenvuthQaqyJegf9Fc1O3sQw7YWBoXVWWoMyPbB9YXD6yfTUBh
-	 dbBb58u7foCjcppEPXa8+jTHpKZMhROqZAWRdjn5tTpownYPIfy8ldl/gQCjRK9uUzQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796309476;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Authentication-Results-Original:Received:Received:From:To:CC:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-CodeTwo-MessageID:
-	 X-CodeTwoProcessed:X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=3DhhtDuxLBZHXSHOSQiadKEihCPnCnIuDcWlFlYfXpo=;
-	b=LT/Ad+jUaK2W1crCCqlWlzWXvnGhBHw1UD2ItvZDT9VU80G1PyDKvx1ldo7I4dmvxSqN
-	 GphlS6D1iA+L4pUZ9XAoQpVv5PMRwqnPWZUF/r69ddViRSlR82114c5V9/wRdpfomaHKx
-	 9IlJttziz6r+LaIE+1/KlaTdzm2hblCoK9VnDfn2yuwGWT4YmajTjnWlCyfHheHvfdGis
-	 Qe9k8WT+WTIprAaqWS7Ukl/i3SY0sezSkMjrJ9XM0lkRhiNboX3TYUQ88n4DtOGmTNS9N
-	 Au3Ean8Q9KwrFRlOruiiwGBE0A1LfKVt0uWC13kEhWf+U+ED0qIy66nS0+Eueo12feg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ginzinger.com;
-	spf=pass smtp.mailfrom=ginzinger.com;
-	dkim=pass header.d=ginzinger.com header.i=@ginzinger.com header.a=rsa-sha256 header.s=selector1 header.b=0nUnIeX6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.128
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11021128.outbound.protection.outlook.com [52.101.65.128])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796309483;
+	b=hFLgRZI+7FaZt/2gxmpxlRMkce6OT649qZTggvRPXnsRtG2BBmunJg8X5rdqp0JJs4J3
+	 G27HGuhWNEJaJwB3gHUBGaD/V9sie6S4HbttEqhQMVYBORP3vEDpvnoD8bLYeKkDdEOMb
+	 ImSsBAKKJE5L7E3AVtQhg0cRAITFEmsHK1FaLv8q+YQeCu5mVHzdRaVPuPeRQwAtjRgBb
+	 t6kmWzAfWlDQdjhDFVJqwpXgq99aQz4HHBuZR4r6pcJtkZe70GZOzrEWlt6nhfuSruZfs
+	 1t7zMeSp/g9CDRrhonK+bYzVFBvYJ4vijJ8//PK08pd8W4EwfLzSP2JHsUw4KChKbFA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796309483;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=F/h732FxB/3BdzlzsliNfmynuOxX94WWtCE0JczmyT0=;
+	b=m2xfNQ2gKHXdpAKAIHG8ct4ifdXsvr6/Um96wurAKIxUz4KZ42j8L049VXShtMQmSU9i
+	 Lv13XZ1kjJUqxj+334YXFr/BositmCZCWCNzBjsrUeOiX7zh2zGKMZWmNDO2DMyFf4rad
+	 sbAU7jAi/+PKv4ZJBc2tvMwSbeNhrKUzc1iTMp0PLy5OnOD9VA5ldrn58r7yMO984pP6I
+	 d7Bpou3kDfI25tgtRW4bi8tPNnCCb9JpBj0Ge+5PRPb0a7WKDbyLtGW5Em7zOS8OFDr/x
+	 kjINttF2ubbx5VXWus3YJ683IO9t+EhdJrfbCL6ogIwBx/0Vif5KYBoopkMTLVG6d5Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=S8IKsf1R;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w5VyFuRw;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 335DD606A32D;
-	Thu,  3 Dec 2026 14:51:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 335DD606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ginzinger.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ginzinger.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1989C606A688
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:51:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1989C606A688
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ginzinger.com header.i=@ginzinger.com header.a=rsa-sha256 header.s=selector1 header.b=0nUnIeX6
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kC/l2PXTb8sS4ClDDtM5kh58Xw4kH3P3vr1ItnRiAgv9pCEhH7KTN1upWjRL2YLDrU88PRY/7Mbj2BZdHcY4mTlz6hWH7jTuuTukWJWRg2HFl/idSgvZ1DMQCRXmtdwjTjwh9lwcnKMm+qL3Fp43i8Xd6TMlPrSbErqSjlTyZ7V2hTVoKJCVqZPo4va+eVamYye2kyYxQOOuf3YqJ0m5gzI2gtUwGxnVdtHHdMFGibHU6NHpjYbga0H5pG6DhrByPfgkb4TjVYj3j/xIkszyFqWMwLJSY0OwFUfaG/DOnzhMP+6oC7eNQpFswe59jLJsdne2WZWT/CgMBqi0uR/FcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=3DhhtDuxLBZHXSHOSQiadKEihCPnCnIuDcWlFlYfXpo=;
- b=ks0E1Q+5U4x2rBKTCNXcGAOnVhxNYO0Xx6j8f8e++3xfC5lzbVMHq4XzGqOwEV0eqWSzUL7rhH37JTL/cUsAn1c37jNBJhykc+6AHo4Bqnm9ds+8Evc1Ib4oqpimESWmmvGlynCcePVUkisnJ5EE3FcpLX9Z6lyiciX2vNJUnpffZXn17FyExdol1EvCWV5wCBl9l5MbUW3+hQkO1lb/BajUobWE2MnfGyCPnDA/112VRZfamVyEysvoaf9eh7pUB9oY7XgC3mkImSdtdwONMrd9az0haNrWIkfRU4jiu0FyNtuLr0+j4yG/qYgrzFSt/+IsA790Pxx2OncxkpGjmg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 20.93.157.195) smtp.rcpttodomain=gmail.com smtp.mailfrom=ginzinger.com;
- dmarc=pass (p=none sp=none pct=100) action=none header.from=ginzinger.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ginzinger.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=3DhhtDuxLBZHXSHOSQiadKEihCPnCnIuDcWlFlYfXpo=;
- b=0nUnIeX6xAiwDI0Sik1x58h+yPMf2vMJHBhOtB6OvNEpeOB0wJm3OS712GS33FSDL18H295oqiviUPY7Vb1C0sgcaDDcHHOld1YUYIHaWniE55EuvL3HfrUVD5xV/t5XKs6LPrhlaCVg3GwBPV4+nBV3smsNnBWlPJs9noFkRONyoGT9ZhU7oi/u45k4mijH+7AXIj0I2Os4fQcnGqhNHPry1v7huA9FOLp6Sc/ytuR5LG3P4V2furWAp0pludG/Y/RMH8Q8U7ad/7U635LlX0R3IZZ3FzFVM2wynN8J8pUIpnvRG/eD8PhWD13vNoM7Ftkl4AR0kXddIS7Db/7DgQ==
-Received: from DB9PR06CA0009.eurprd06.prod.outlook.com (2603:10a6:10:1db::14)
- by DU0PR06MB8575.eurprd06.prod.outlook.com (2603:10a6:10:35a::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.11; Thu, 3 Dec
- 2026 14:51:10 +0000
-Received: from DB1PEPF000509E3.eurprd03.prod.outlook.com
- (2603:10a6:10:1db:cafe::40) by DB9PR06CA0009.outlook.office365.com
- (2603:10a6:10:1db::14) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
- Dec 2026 14:51:10 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 20.93.157.195) smtp.mailfrom=ginzinger.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=ginzinger.com;
-Received-SPF: Pass (protection.outlook.com: domain of ginzinger.com designates
- 20.93.157.195 as permitted sender) receiver=protection.outlook.com;
- client-ip=20.93.157.195; helo=westeu11-emailsignatures-cloud.codetwo.com;
- pr=C
-Received: from westeu11-emailsignatures-cloud.codetwo.com (20.93.157.195) by
- DB1PEPF000509E3.mail.protection.outlook.com (10.167.242.53) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 14:51:10 +0000
-Received: from GV1PR07CU001.outbound.protection.outlook.com (40.93.214.98) by westeu11-emailsignatures-cloud.codetwo.com with CodeTwo SMTP Server (TLS12) via SMTP; Thu, 03 Dec 2026 14:51:09 +0000
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=ginzinger.com;
-Received: from VI1PR06MB5549.eurprd06.prod.outlook.com (2603:10a6:803:d6::26)
- by AS5PR06MB10127.eurprd06.prod.outlook.com (2603:10a6:20b:6ca::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 14:51:07 +0000
-Received: from VI1PR06MB5549.eurprd06.prod.outlook.com
- ([fe80::2c95:365d:522:dd25]) by VI1PR06MB5549.eurprd06.prod.outlook.com
- ([fe80::2c95:365d:522:dd25%6]) with mapi id 15.21.0662.012; Thu, 3 Dec 2026
- 14:51:07 +0000
-From: Martin Kepplinger-Novakovic <martin.kepplinger-novakovic@ginzinger.com>
-To: lgirdwood@gmail.com,
-	broonie@kernel.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	yibin.gong@nxp.com
-CC: linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-pm@vger.kernel.org
-Subject: [PATCH 2/2] regulator: pca9450: Make i2c-reset a warm reset
- optionally
-Date: Thu, 3 Dec 2026 15:50:51 +0100
-Message-ID: <20261203145051.489939-2-martin.kepplinger-novakovic@ginzinger.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
-References: <20261203145051.489939-1-martin.kepplinger-novakovic@ginzinger.com>
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain
-X-ClientProxiedBy: VI5PEPF00000931.AUTP296.PROD.OUTLOOK.COM
- (2603:10a6:808:1::82b) To VI1PR06MB5549.eurprd06.prod.outlook.com
- (2603:10a6:803:d6::26)
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=S8IKsf1R;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=w5VyFuRw
+Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
+	by mailflow.phl.internal (Postfix) with ESMTP id 4D3ED1380368
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:51:21 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-01.internal (MEProxy); Thu, 03 Dec 2026 09:51:21 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796309481; x=1796313081; bh=F/h732FxB/3BdzlzsliNf
+	mynuOxX94WWtCE0JczmyT0=; b=S8IKsf1RQ0inUADATrpcRvMHlh7vK2Q8kUcs4
+	91rnF8DoagorPTcJ6rywtbYZaVnGj4+PzqRfB8ygmdmo92vuuPa2e0Ix6L4ja8st
+	tYfnRO+v4SEkKVt3qxN/ro0kuDXeVK5QE7/vaqhiRr3qwi/lO75erjQ0qtCdbK9e
+	Z3vnVPhS++VfYoFxQ6n9UEAiliZUBDbN5Me6zY4xdrfNK4kbWMKSYLDN5iYBMI9G
+	b7I7o76Q+Nm7JVL2WUmDGzKAR41aOSa8epij0oMzgKYzsirbJrmmSdUkGpxIqm0X
+	2tq0sD4akZupp9jBHZTQmz9VuFjiVLHInXMfnQ2jMK+MGKUbw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796309481; x=1796313081; bh=F/h732FxB/3BdzlzsliNfmynuOxX94WWtCE
+	0JczmyT0=; b=w5VyFuRw2TjEvb4aj6pkuooft2aPTIeWAZWRD+ZNUrjiUCZzikd
+	s/rd2KJ37YmIXNtL5S62QfXHfWm0cGsCXF1axAIz1UxcGgMVqpQgi9lKP0FSGvEW
+	0ZivpOtwxHZ7l+HIRcsYG79nx3nsXNr7UMp6L4Op9Lky1TKyotITWNlzn2k7Z0S/
+	wpBy2QPOSUBWRX+nXCD9b7CV5UflMDV0ZB5GciDchR1X96GqOrzfCATsVwMFanf7
+	TcFh1HVm0OZb0nLLsA5lop7l468ZjyRd3eUtKa7GN9I7vOD698IxRATj/nHPw99g
+	NFKYBrhgwyf8r43zQJobVYtRAMOdAQlBOhg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796309481; d=fastmail.com;
+	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:Vv6VdJs4gdq+5+Q/cnzTpdVBH59qiV5MfNXXkGGxMar1gcB
+	jY0oYHnPY9azoPl8mCCIqQe1K7JN6fOhLyEeBfRtSShlXFDCuhQ0a/j1p5i8xKiB
+	qwz+qMsNU2kFnKGhO2zpad9/61dd6GJ0HYHwgc5U9bZJf9UqybarL6D4e4/k90ru
+	FOqeCa17h/eamZ1hWh/m+T8CFiAVe0kFkYnZVpOq/NSeowkEZH1f/v7Xw4IUcaSR
+	mQ2NbgEdvPLMwBfzOkip+36myLvx++7/r0W0eFeZ4Bw6xYOLrWZpb1AifJPiy4TO
+	717N+W7o1S1CNKKpT8vDMq3ndVvfBU+971eWPgQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:pZUoqrUCAx3k3TK8PYUTxBOhoHgq1nsfTw/oBG5RtX4=:u6OkwhgSapacnCZYffERez8up4OnpgLDnmwCrhhDRLw=;
+X-ME-Sender: <xms:6IERa2xhektboWc0drWdUW6ChZ-J-vvaB0WPPM3H7rhT6u3NWKGeOw>
+    <xme:6IERa3fKsr5yZXUO9pTmgM9oZkTL0shk1bSVbz1V-C1CxN09jb5j6fsld2u5DxMWP
+    5fryA7q9GdGNOWPtOkE1Ee-GjdCzH1lZH-is4MjLVnZFnw29rcQKnA>
+X-ME-Received: <xmr:6IERa7umJctAikcwTyIKivghgxWUosAfkf2osA5L6BxAVTxNNuixF8qO_G1SAQ>
+X-ME-Proxy-Cause: dmFkZTF27c8hsgPdrK0YfBLnRDk/ZSTA4FrbyhNJfOfwuBcJ9y6JumH3J43eO94hKFFpOu
+    Tl9AYm0BclR4ShrWWksUlyTBj9Nb6/vznWps0+4WyZxvxMX6gb5v1HqxRHYvBFDu7CMYT/
+    i0R4RVk8cSkVyAvewUw4l8OjnVdll11S4EUunHl4olnePSd+Wnmpig2Id9Dp/JM0c4CPvi
+    r2kDu4Tyz0Ad2IpRWIdwrMw9JUuRChs+lapSLMiFG/KuO19uwi3R/MGZEsj+6PJG8gtagC
+    DFCHXz8LuG6HJpWzPWOJNy6A9HXnE1xvX/a9M5w5DnywXCOW6rMPYn05lXRZCQ5UAmK7qQ
+    28+J4yb3PiPPpkzYCapt88RBlwJFK9KzecR61WVe+QjFrFhVSsd/pcL0WfHv5OW3OUk2Jb
+    4FDXA47/jqvhDdEF1OU4yE/5jfKlQbUg7tFLJNLzo61TBOouPx4BOS31xAiQLrATnbxRdV
+    tC8ubi30TJJjyX6J/SCEYsGadEZTkSK+qLzUO5Jv+jQ5rFgkVhrUEEWX5i//uMXYI0+Iea
+    seK0xCSnoLTKU4dAh9NM+tsJo93bvMk6vyRiJLjPtfbMybSIImhQkxJ55jQI2vqvuIgAIj
+    hw9wKzieMlbRHf3x5gGQdD0Uy9DqUwp42iACtVOi3nwFFesKjYmeRPU3pZ8A
+X-ME-Proxy: <xmx:6IERa8A-Vs9YuZGOvNESgQCBU-ygDY2rLF8b6mCbqSu_hbi2fFilhw>
+    <xmx:6IERazHLlP9DALISiajPq9x1o0KgRgRXG_CxfEHYTz0HsLxj7Crg4Q>
+    <xmx:6IERa8sJ9ZAgdGIM7qXZBSZTGKVxfTRBGqCvmxPHAq5v8tkTei4fTQ>
+    <xmx:6IERa5keATNWqnRRtbT71SSMw3MgPpCO6f4kNtC0jKf-Xha9wHbI9Q>
+    <xmx:6YERa3AO2Pbys2YLtsevd8DgP5NBN1xfEjbsoYWV3tArn9gnK4KLtXIj>
+Feedback-ID: i7c6e4a98:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 09:51:14 -0500 (EST)
+From: Evan Zane <evan.zean@fastmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Drew Fustini <fustini@kernel.org>,
+	soc@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Evan Zane <evan.zean@fastmail.com>
+Subject: [RFC PATCH v2 0/4] ARM: Add initial support for Novatek NT9856x SoCs
+Date: Thu,  3 Dec 2026 14:49:47 +0000
+Message-ID: <cover.1796308246.git.evan.zean@fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,116 +130,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic:
-	VI1PR06MB5549:EE_|AS5PR06MB10127:EE_|DB1PEPF000509E3:EE_|DU0PR06MB8575:EE_
-X-MS-Office365-Filtering-Correlation-Id: c83dee49-aeeb-4621-b766-08df514cde8a
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|366016|1800799024|376014|52116014|23010399003|38350700014|261021121427099003|56012099006|10067099003|261026121527099003|261028144727099003|261026140227099003|261021123027099003|261022105027099003|261102123227099003|261009223027099003|18002099003|22082099003|11063799006;
-X-Microsoft-Antispam-Message-Info-Original:
- 3l/fttZh61j+6TWH+MbafCgR2zjucaBGDINt8BfO3u3rl8IlUbcYBsJdV71WFhuTGFrN4evwjCN3NVhqUTQjbdBxclhtbBati4KvdYaFXer/4NPdTceGLST548JMEjtBYZjZ5YpynxDRwqk8biHdHS5lXUuy25ZkK+EHTIOcGVct/IfsXh5YreA1dAqInGSuct1BeT9ZiB9bNHomq58WtzSvNrx+8j7LfAtXAWY7Bh4zyJbio0Mu7VbJ+0FHDudVzQ+b2bLufhcoaQfvADIfJHItHn/hPmmO51LvEd54lQY94mAN+uHfTV+Z+FnKDAJ+1yQMN2mM0+M6rIGLA4TQMEqN+upnEIW/iaI3IYx6CTMSN5F10Y3yPsGIyTxGvOWNiVHzxNr+Tp9c8QuwauapWgZQNpUZ8Gv+HlPzynwwr1rl2e+tklz8alrNW4J4uKj/EQ8ryp6HPCfCeyPdm01tzNex2xoNE2fUtYsumArSN4ME+drG5i3RskxyyuRzcgtof1JqKvghvUyetYk+oeCLRlIOnh2C698+1mVSRnZ6EL0BFO5JuaLAZvpPFQ1je1wKmMJpZ2LceYulT6vTEz5GgUexDFI/6JpGEPU8IBcTK8Zk+npgxNfEOJvWxrhW9lK2aqyZhMUCdNoOiGuG09J1Jl48ZowCf8TW/uAM6C90fxhRILSgrlt5en4FUTZ7XaUridIw7zB+yDV2YRigGbL2HPu7uQ0ERTGtJG4dl8hA7sU=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:VI1PR06MB5549.eurprd06.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(52116014)(23010399003)(38350700014)(261021121427099003)(56012099006)(10067099003)(261026121527099003)(261028144727099003)(261026140227099003)(261021123027099003)(261022105027099003)(261102123227099003)(261009223027099003)(18002099003)(22082099003)(11063799006);DIR:OUT;SFP:1102;
-X-Exchange-RoutingPolicyChecked: fBi5HfRYiFljjkB5kEcG59akUXdsgkNqgCUqVSxfaonO94SjY9vg14UbPNBaExZUTPdvXa847YXlMwt+v2lPsdb2o1leDdwxI6LmpK6pUV7E0Pcd6iHRgD9sYHP1mwo1AW7SqhGY4L9geXj/1UCfTZpW6hnKpvhWC+fac3t1sQDQHmAw7e80lRee0qsXSge0mYfUENsWGkBPfM5MUHCgC0k5ejag6GvOtSg7BL/7/IjGJJVly7B6TpvsVL1tdfvJlaCS0lCwuO1RJGVshNs7oS0Jf0ZZz4kJTcG+YWfjPLFS/rxI2roucsI/4UIqdJyjTx6CpKZBpo1YGHuUB6nPTA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS5PR06MB10127
-X-CodeTwo-MessageID: d2cb7dfa-3db2-4f94-a659-2e7906bd0da4.20261203145109@westeu11-emailsignatures-cloud.codetwo.com
-X-CodeTwoProcessed: true
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- DB1PEPF000509E3.eurprd03.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	e294f007-4a17-4547-a6f1-08df514cdc04
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|82310400026|1800799024|35042699022|376014|14060799003|36860700016|23010399003|22082099003|18002099003|13003099007|261009223027099003|10067099003|11063799006|56012099006|261022105027099003|261028144727099003|261026121527099003|261026140227099003|261021123027099003|261102123227099003|261021121427099003;
-X-Microsoft-Antispam-Message-Info:
-	2vs/3TeJ0smfi2UAmRDECQv5AVazc+DVONlLezIqmW81O0TgQph6vDqonPkRmxbMjmrhulOEuvOBmhmLeZ0r7+z1ajrOJWiwcx+wn1PSNVks2FJv5biKlaFOiketDUi5WYsL5s8rCPr0f/cpcD3cbkeFJKR2/oIS9vatgyW1ZUhPbIan5obI7tyLuOe7MSrwjJV3t6UVTX5357xygYxKv4g7WsNVPR2P9QEdEFn7Q2AtDGGZdCo7ZAtAw/yR6PtQWEEING+ITbIUZcz4ADKDJYO5iwOA1DKyjUvFszyvH2iuwb61/OF0iQoen/A2P6wPxtucTMureBWXCUTfE8QOpcPxv+syVYvOixs5v6zcd2P+nT/DFpc+eHyMF3zYDuRwIKnQWHcGmuthr/d2RkoPyHAputGdWwrXc1MfC7i3OIazxxSeAzm4vwCQ/+h85fCVF/TcCBaIXRtPrxF/5Mv6Lp2Aa23ppRgrFdMB7RgBA1uFveh30QFjdeMYqawhaPwkNDm9iYiWFJ4fFklrNAQJfQVwrNnn3zQ1DqYcW/CvEltrv2xITQQBOmvVq6UA2QIRpAI/k9XJckZljSIY6vTdxekSPJ5xn7J3MPb/GaePtmSpORdDl1nVi+DKsQNR27gtjoTSLswTWiCIL80ygyqYHHilkXoDJQ58I4kcrQHOj0sgknPAAok/WNxnfv3aECI+2Li2J24pW11oi1ruxEOp3w==
-X-Forefront-Antispam-Report:
-	CIP:20.93.157.195;CTRY:NL;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:westeu11-emailsignatures-cloud.codetwo.com;PTR:westeu11-emailsignatures-cloud.codetwo.com;CAT:NONE;SFS:(13230040)(82310400026)(1800799024)(35042699022)(376014)(14060799003)(36860700016)(23010399003)(22082099003)(18002099003)(13003099007)(261009223027099003)(10067099003)(11063799006)(56012099006)(261022105027099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021123027099003)(261102123227099003)(261021121427099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	JVKJ4p4cpOxr8cUd+3Xr69hIEES0BFb2N8EhoNGLsggnuK74KT9dNrCsGPXe67AApYpwsP3mRGvcM9hvXVC/kKwUEsgdtBX+i/TgHllQqy+EaLBv/Lsh6Ar5X7nqk00qJ2k/XblF8/TWQVncU6OYGC9+54Q/LyPchMGNDBlxb+HOOVVMsVFa3+9JvuSAW/wH6E/acaBc3HoHx0Uly9RK+nDcYS/m4GA0A/Rn1wFcLgXLx18U4Kth2a3s6oFb/wpF2GN1lATJ1ai8SGfldnkHfMzsECdhHe2b8QDsNm4kzTukwbHEMU1PGBwa30ssrEh+mP577zJe+HSWz0gkUt/pTgzyYo5VjGV1gRaEPktjSFMsJdEQjXo7sucIwrlzz4sh4DkrKO7lYGTrWwKMC/3EEq4bgcsc9qZeUmKvuhQOqqUmvXII9buWNzx/waZR/0Hi
-X-OriginatorOrg: ginzinger.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 14:51:10.1302
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: c83dee49-aeeb-4621-b766-08df514cde8a
-X-MS-Exchange-CrossTenant-Id: 198354b3-f56d-4ad5-b1e4-7eb8b115ed44
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=198354b3-f56d-4ad5-b1e4-7eb8b115ed44;Ip=[20.93.157.195];Helo=[westeu11-emailsignatures-cloud.codetwo.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509E3.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU0PR06MB8575
+Content-Transfer-Encoding: 8bit
 
-When resetting via i2c-reset pin, the pca9450 does a cold reset by default
-("Power recycle all regulators except LDO1, LDO2 and CLK_32K_OUT"). Add
-support for doing Warm Reset ("Toggle POR_B for 20 ms") instead if needed.
+The Novatek NT98560, NT98562 and NT98566 share a Cortex-A9 CPU, a GIC
+and an ARM global timer. This series adds platform support for these
+SoCs and a device tree for the NT98566 EVB 2V3. The EVB uses the
+existing 8250 driver for its UART0 console at 115200 8N1.
 
-Implement this using the DT property nxp,i2c-warm-reset.
+Changes since v1
 
-Chapter 7.4 of the datasheet has the details, see
-https://www.nxp.com/docs/en/data-sheet/PCA9450.pdf
+- Use the SoC part numbers and split out the shared hardware description.
+  The NT98560 leaves external DRAM to the board. The NT98562 describes
+  64 MiB of DDR2L, and the NT98566 inherits its DTSI and overrides the
+  memory size for its 128 MiB of DDR3.
+- Add the EVB DTS and DTB build target in patch 4. The root binding
+  requires the board compatible followed by "novatek,nt98566".
+- Use one MAINTAINERS entry for the platform, add the SPDX identifier to
+  the DTS Makefile, and fix the CPU property order and UART node spacing.
 
-Signed-off-by: Martin Kepplinger-Novakovic <martin.kepplinger-novakovic@gin=
-zinger.com>
----
- drivers/regulator/pca9450-regulator.c | 8 +++++++-
- include/linux/regulator/pca9450.h     | 1 +
- 2 files changed, 8 insertions(+), 1 deletion(-)
+The four patches apply to v7.4-rc5. The ARM zImage builds with W=1 and
+ARCH_NOVATEK and MACH_NT9856X enabled. The root binding passes
+dt_binding_check, and the EVB DTB passes dtbs_check.
 
-diff --git a/drivers/regulator/pca9450-regulator.c b/drivers/regulator/pca9=
-450-regulator.c
-index f1c787e6db8bf..8423abc55612f 100644
---- a/drivers/regulator/pca9450-regulator.c
-+++ b/drivers/regulator/pca9450-regulator.c
-@@ -45,6 +45,7 @@ struct pca9450 {
- 	int irq;
- 	bool sd_vsel_fixed_low;
- 	int default_t_off_deb;
-+	int sw_reset_cmd;
- };
-=20
- static const struct regmap_range pca9450_status_range =3D {
-@@ -1195,7 +1196,7 @@ static int pca9450_i2c_restart_handler(struct sys_off=
-_data *data)
- 	struct i2c_client *i2c =3D container_of(pca9450->dev, struct i2c_client, =
-dev);
-=20
- 	dev_dbg(&i2c->dev, "Restarting device..\n");
--	if (i2c_smbus_write_byte_data(i2c, PCA9450_REG_SWRST, SW_RST_COMMAND) =3D=
-=3D 0) {
-+	if (i2c_smbus_write_byte_data(i2c, PCA9450_REG_SWRST, pca9450->sw_reset_c=
-md) =3D=3D 0) {
- 		/* tRESTART is 250ms, so 300 should be enough to make sure it happened *=
-/
- 		mdelay(300);
- 		/* When we get here, the PMIC didn't power cycle for some reason. so war=
-n.*/
-@@ -1223,6 +1224,11 @@ static int pca9450_of_init(struct pca9450 *pca9450)
- 	else
- 		reset_ctrl =3D WDOG_B_CFG_COLD_LDO12;
-=20
-+	if (of_property_read_bool(i2c->dev.of_node, "nxp,i2c-warm-reset"))
-+		pca9450->sw_reset_cmd =3D SW_RST_WARM_COMMAND;
-+	else
-+		pca9450->sw_reset_cmd =3D SW_RST_COMMAND;
-+
- 	/* Set reset behavior on assertion of WDOG_B signal */
- 	ret =3D regmap_update_bits(pca9450->regmap, PCA9450_REG_RESET_CTRL,
- 				 WDOG_B_CFG_MASK, reset_ctrl);
-diff --git a/include/linux/regulator/pca9450.h b/include/linux/regulator/pc=
-a9450.h
-index bf94df5fafe30..599bf43713a17 100644
---- a/include/linux/regulator/pca9450.h
-+++ b/include/linux/regulator/pca9450.h
-@@ -273,5 +273,6 @@ enum {
-=20
- /* PCA9450_REG_SW_RST command */
- #define SW_RST_COMMAND			0x14
-+#define SW_RST_WARM_COMMAND		0x35
-=20
- #endif /* __LINUX_REG_PCA9450_H__ */
---=20
-2.47.3
+Previous posting
+https://lore.kernel.org/r/cover.1796227386.git.evan.zean@fastmail.com
 
+Evan Zane (4):
+  dt-bindings: arm: novatek: Document NT9856x platforms
+  arm: novatek: Add NT9856x SoC support
+  arm: dts: novatek: Add NT98560, NT98562 and NT98566 SoCs
+  arm: dts: novatek: Add NT98566 EVB 2V3
+
+ .../devicetree/bindings/arm/novatek.yaml      | 32 ++++++++
+ MAINTAINERS                                   |  8 ++
+ arch/arm/Kconfig                              |  2 +
+ arch/arm/boot/dts/Makefile                    |  1 +
+ arch/arm/boot/dts/novatek/Makefile            |  2 +
+ arch/arm/boot/dts/novatek/nt98560.dtsi        |  7 ++
+ arch/arm/boot/dts/novatek/nt98562.dtsi        | 12 +++
+ arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts | 21 ++++++
+ arch/arm/boot/dts/novatek/nt98566.dtsi        | 11 +++
+ arch/arm/boot/dts/novatek/nt9856x.dtsi        | 75 +++++++++++++++++++
+ arch/arm/mach-novatek/Kconfig                 | 22 ++++++
+ 11 files changed, 193 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/arm/novatek.yaml
+ create mode 100644 arch/arm/boot/dts/novatek/Makefile
+ create mode 100644 arch/arm/boot/dts/novatek/nt98560.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt98562.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
+ create mode 100644 arch/arm/boot/dts/novatek/nt98566.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt9856x.dtsi
+ create mode 100644 arch/arm/mach-novatek/Kconfig
+
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
