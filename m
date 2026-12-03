@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796262103;
-	b=d1Y4NQwh5amT5lrhZPJggXUrzYESTtVLGQ1JS1uDEULBVwMF8SwRvd/m3OqVuIowQ1j5
-	 Dwj7m+A/kLVngunuyOpx7GKrOO+WauD5vyx+bsjT6Jaentr7ZtGSR6Li1E13hHEcn9iZf
-	 1oaXus2SmfTHBlSYMhFmm1BTjbE7/ycjEIEJ8Ii62zk9N/38f3I/lcOjVJKfBXSLMFjMe
-	 Jn2gk3DGz9sX9ManiHhnjTQZJOhB5svubKVvO9AAFiiLP7xWc+hjtxqu3Ij5BGqXzPFB3
-	 u9Fc/Xc7SxsSipLyA1QH1wT3Zp0JlZur9Vz8FJwYT0v0W7jks2NwjybUYL69CGeF64g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262103;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=quNn1aNzpI15uf5zTOS+zYnchLCGgTqb8g9zifI/XBc=;
-	b=k1RB/rhX+hv5uXgfxiuND2Ny8tEZxm1e/sV1TINIZFrTC6GK5AdaNtEiIwlZa4ow28WE
-	 51JooN0ZoDo3KTr1FZp2lKkxE+5fXu/EBOhMmyZqYBI3SgQn/71kuZ3FnijqXGPuwj9is
-	 yW1j4f6sZaRQ4clMA3bJMhLYTYwxeJJJ5SCPu7iCjq3/janjJi/H4d7bmY40I0ltbam+b
-	 xuHINDBxGDp94gSUPSieHfC27QcqwnVFpkXyMBhrFCvIAqMpixrU1aUpVw3z+7EnKeNmC
-	 CRpl503ac1zC8EHqnPmXbC9qKg1STfGAorhuxI4EDmpD9rG2j+se0IEtu9uOW1AEjrQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IW0r2lP9;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.90
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796262117;
+	b=Bg0973s0jrz7jNlhv6xuVNCrfEoVmdEoOwt8/rnbZ5OR3sY0i0pY1CwXVQFuOJX9/67L
+	 kjlZU6xoFHSR3dNcbRPQAY4nq9+5aOmZ/NV/pTj1h7a/nPCNT8/yYOzAZgjEG2P+nPO7q
+	 TW1moyGBxEpEz+pQJiGvTZ+IZrbB6AtMFBj6cRcDKYFL5lyn5OB8rKBXYCS170t/AD7Md
+	 ahoCxIvb9WmeD0+JpDNfFNFYJr+vtivSAuKWYj8p2s+Lvkn8+avQArhTeJvWxYNPoo+up
+	 N5PeC3JVWvh4pljNQv5Qnt2ypaYOQ8daGJx7W/lUbI03ofIgQOdGjsG9HVdsMWf+8lA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262117;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MRpw0TlJdr6fubQmJVDereROd9uF/mjbjZayf406qLE=;
+	b=T1e6ew0dB/CDbZDpkIC6YYQpfYT55CXHkynqBId5gbGWZSjNxi+66CnOXPicrowsIL2J
+	 T8Ey0FyNKUDkYaBiPPFYWBs2v96mzhYWrBxYXKNY2tApr/sKbY56KmMSpKbwNSIWM4Tdv
+	 sUTcMlqpYzYK1iuLXWqM4NIXuaAjWShUWe+eoROefYt5u1PAU0lmeAiolLYpLMEmMdevf
+	 iVlAZKFY9e6mILNHQVL3+VbGBhCuYnfPbnESDAaqxc6ua55pPGeaQpcQFFMxjNZb3fajU
+	 0d5GD461ib4VDSnnr7bY/wiX5B2EMki5jtRWi+RDBgkKo4M+XJs07ti1HSnOrg+Ndxg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U7A0QFm0;
+	arc=none smtp.remote-ip=95.215.58.90
+Received: from mta1.migadu.com (out-90.mta1.migadu.com [95.215.58.90])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E8A2606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:41:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E8A2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF21606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:41:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ACF21606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IW0r2lP9
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so127365355e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:41:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796262102; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ep6/j4s4hJF8Hm247qoRq70LXFnVtUH1KINqjqvHq/T07GNro2kRYvSP4Uj8Y9mrwf
-         CsjgoM6BaJnb9RiM2wZv7PIfxX5SUu8j/JMGJHvpdZEue+FQqHAVAYFX6/1/RKzqbo+C
-         pnXpZ3EwIplnvIR6N+nGno5+1WBVeMKC2P3Q3YgQ1r43VRWnxYJNoCHSi+9wDUYyefhm
-         39qlE0X/mKrVpsC31vKx/YvJ6fy8bFyE3cP58XgsIVvcO/WaKA5eZFH1SbIuWmjbS1Jc
-         GGL/Dhgr08j5nrcRaWOM1Nnhv+yx3HVLO/cmyWSqEPxORyZNBxQjkyzHIjwW8Cm7rrL0
-         Q4PA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=quNn1aNzpI15uf5zTOS+zYnchLCGgTqb8g9zifI/XBc=;
-        fh=6ASOdg3EZC4oEdnqDizwcEGQdW730xLw83C9TOt8BY8=;
-        b=ChCnbdDqU72Tcl4QL/592wPOiKQgiy2wxYXw2zrBAzFnppwFYllF8tekjvi6lKgUj7
-         uljoft8HhXVnGPcTmdNtodH+wp7PlAh+Vn1QLWnWpplmTIvDMbES+eJQmzCBANPG8aM/
-         7mpiAyZsI0INtjUcAvU6NoQ1i/+mYugNF0rZ7KlKH1SOlrp6yc1mlPkApZQW8vBdK1TN
-         AutXSpVYR5HRAgpp57g1eigLwB3k9jN4Wz1RlLbkO0OeDNCVa6pTE0kz4XzLGVqYbKFn
-         vBjgygaT7iLoZSPy4RsQR/L6EnnZDRUcihbvorhAaudghU0JZDqcjCjocS9E9KrOuK8a
-         KZOw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796262102; x=1796866902; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=quNn1aNzpI15uf5zTOS+zYnchLCGgTqb8g9zifI/XBc=;
-        b=IW0r2lP9mIdI2bHeuHcQfJkwh/Vw9fPPzPqdZXF0FZk7P37ba2lCXh9RjLW2cPJdso
-         9ohC6DxxxbrtMJO9DHPc60bnArS/YFt847Hsm83f2IULpK2IezE5qmUlqpZiFmTqYGSO
-         F7Oo3cIPkFXEpEyG96/c0G8GYZ2xkfT4qzS1HQDRlFr+MmFgebU/ZSgPnqyGJwoJGFbl
-         5a2z5MBWGBi6OYdxUCqBr0SCmY13/KuVip7Bp56AskPj7V/iY+er9gWZ9ToeVU0zP+bQ
-         RMVSepO2fBCoXu/xd8GdntBYNDG094ztOMfYjIizokKdziKkfXHT5urT7JCKL7g9ekC1
-         qZAg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796262102; x=1796866902;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=quNn1aNzpI15uf5zTOS+zYnchLCGgTqb8g9zifI/XBc=;
-        b=Shej42DGGjEMy/XiIoBtkbBJlTv4XFajjIULE2IXBnhBDNLnezME5Tir56jqLCvKRW
-         cIgNvE9VdoBET+XhDcZ3PECvLMTXkj2/717qTIedYQvZ9miea7QhHEJLN60qcRW3htzJ
-         mT9zA/F6Qf0p+xComfM9HlZsC3lv84PHXFMGooFKpt8T9+AkMahZTCyjn5/y4I8OnOBQ
-         n3d9aCThDm2q8Xmfej+9DLM8WGFzjNswvy/a9ODry7dXkxcRsehQ1f8hrTCfzcfx31nW
-         FXnmxnmllI58QEWgTekun75AluDXmMLoZF6OFygF5X77ITniXmLUfF0XV/9OCwrzecLm
-         zO1A==
-X-Forwarded-Encrypted: i=1; AL+hErG9j0ohG0kOWA4iwnCEWjyjGtsV8YPJOinV3A5xx5Gs4Xo53ahiNIEoBlm0izenRi1MW+lLdYV4ERVAub4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/LCrILnZXYC5rkiXKJ6xddhylp3HlD+L+q7YTN7iBsSpiD723/
-	iDmKSpNJbsB6mC1p4xvtYwkTw72f3GrBoW7D4Ujys27qgYabysXNHDDy2JFp0G3lh9Qv/BvleLM
-	lMigAryZm5O00c67qZ3ClhFy6aTAF2RVGFOABJ1g=
-X-Gm-Gg: AZFdTZfcE5X0TyCi/JYIsv3tCXxBiOA6b8S2ihw50tuwhSEuDY6+FHvkJwfpVn6zeFA
-	4sF82dzfW/iBuKX7zRUXQIp5PprV+AV+kAAGXmqV9ck66B1iDox5D+NiFv+qjpEFPznFgYAcqeV
-	nVxNJxx2JOEN0/GkHuj8OOEFKVkCPbBWloXwNwD1Es5re519gwDD4jX4PqnG0Vvo23KJwnETxL7
-	41v75+eLX3ZO8SEt002LEloJuHANPYVsZqWWSjalbGc/tD9s/FD95WPKudwcqoEiI4ni/4ipCGj
-	2Oa9s/JBJyYg2muzx8CVBA9oGJQR70NJkD9UUoDUdIHFStLyix1hDCxVQugXZCho/b0RiLs9Ys5
-	vER39SaUew/9Sn5ORi33it7IsRt+2vprrhLuW47YPnxFYLJvV+2n7BG+dmv82OQk+DjuIWh1suH
-	Q9a4YLb+ChCGln6PrGqQ==
-X-Received: by 2002:a05:600c:4e0e:b0:4a1:da58:1ee with SMTP id
- 5b1f17b1804b1-4bb88938dc9mr871632325e9.31.1796262101178; Wed, 02 Dec 2026
- 17:41:41 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=U7A0QFm0
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=cVWuZQNVIBnD+LRak2dljK+D7PSJonynZ3N86Tmb+gc=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796262114; v=1; x=1796866914;
+ b=U7A0QFm0SSr6Z17otSKUbIFGIGWrVYF7nyWGuDMtpOnmYZQrk0XMzTtPMKJywdtOVUSbRfxA
+ JUmyO40Cuw1e5SyKKqmqCXxthdH0N6swRLCSNZf0n2nhIxrkbiUvRNnskGlRL1qTrGBVZOueQCp
+ SqJ/32d+TNjtXSCXEq5GtXxU=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 3245349a441b6b35;
+	Thu, 03 Dec 2026 01:41:54 +0000
+X-Mizu-Trace-ID: 3245349a441b6b35
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org,
+	yangtiezhu@loongson.cn
+Cc: sashiko-reviews@lists.linux.dev,
+	hengqi.chen@gmail.com,
+	loongarch@lists.linux.dev,
+	bpf@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v4 6/6] LoongArch: BPF: Add support for arena atomics
+Date: Wed,  2 Dec 2026 17:41:39 -0800
+Message-ID: <20261203014139.7077-1-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <sashiko-outbox-243049@kernel.org>
+References: <sashiko-outbox-243049@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,97 +70,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261128142729.3756679-1-kunwu.chan@gmail.com>
- <20261128142729.3756679-3-kunwu.chan@gmail.com> <f9578a29-46c1-464e-9861-f3967a00275d@paulmck-laptop>
- <20261202174020.GA4092025@joelbox>
-In-Reply-To: <20261202174020.GA4092025@joelbox>
-From: KunWu Chan <kunwu.chan@gmail.com>
-Date: Thu, 3 Dec 2026 09:41:30 +0800
-X-Gm-Features: Aa3M54pogr2jllm7FnBzMZ_9GoeaRBFRYRZ6gY07SIARKla4X-qOgZK6xFRmRrI
-Message-ID: <CAN_Opa_3pbQ+BLe6szQivqbUPLJ0RuGpCbiRj+_dh6broMJ+3A@mail.gmail.com>
-Subject: Re: [PATCH v3 2/7] rcutorture: Require debug_objects flag for
- debug-objects test
-To: Joel Fernandes <jfern@kernel.org>, paulmck@kernel.org
-Cc: dave@stgolabs.net, josh@joshtriplett.org, frederic@kernel.org, 
-	neeraj.upadhyay@kernel.org, joelagnelf@nvidia.com, boqun@kernel.org, 
-	urezki@gmail.com, rostedt@goodmis.org, mathieu.desnoyers@efficios.com, 
-	jiangshanlai@gmail.com, qiang.zhang@linux.dev, linux-kernel@vger.kernel.org, 
-	rcu@vger.kernel.org, Kunwu Chan <chentao@kylinos.cn>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Makes sense. Thanks, Paul and Joel!
+On 2026/12/1 10:11, sashiko-bot@kernel.org wrote:
+> Can an unaligned BPF_PROBE_ATOMIC read-modify-write access trigger a kernel
+> Oops in do_ale() instead of recovering through ex_handler_bpf()?
+>
+> check_ptr_alignment() returns 0 unconditionally for PTR_TO_ARENA, so the
+> verifier allows unaligned arena addresses to reach the atomic instructions
+> emitted by emit_atomic_rmw().  On LoongArch, AM* atomic instructions require
+> natural alignment and raise EXCCODE_ALE when unaligned.
+>
+> However, neither do_ale() nor emulate_load_store_insn() consults
+> fixup_exception(regs) on kernel alignment faults:
 
+Yes, this is a real issue. I reproduced it with an atomic one byte off
+an aligned arena address, the kernel panics at the first amadd_db.w:
 
-On Thu, Dec 3, 2026 at 1:40=E2=80=AFAM Joel Fernandes <jfern@kernel.org> wr=
-ote:
->
-> On 12/02, "Paul E. McKenney" <paulmck@kernel.org> wrote:
-> > On Sat, Nov 28, 2026 at 10:27:24PM +0800, Kunwu Chan wrote:
-> > > rcu_test_debug_objects() checks for missing callback and barrier
-> > > operations only when ->debug_objects is set.  With the flag clear,
-> > > execution falls through to the test even if those operations are
-> > > missing.
-> > >
-> > > With CONFIG_DEBUG_OBJECTS_RCU_HEAD=3Dy and rcutorture.object_debug=3D=
-1,
-> > > the trivial flavor can therefore call a NULL function pointer.
-> > >
-> > > Skip the test for flavors that do not set ->debug_objects.
-> > >
-> > > Signed-off-by: Kunwu Chan <chentao@kylinos.cn>
-> >
-> > Nice, but one issue below.
-> >
-> >                                                       Thanx, Paul
-> >
-> > > ---
-> > >  kernel/rcu/rcutorture.c | 9 +++++++--
-> > >  1 file changed, 7 insertions(+), 2 deletions(-)
-> > >
-> > > diff --git a/kernel/rcu/rcutorture.c b/kernel/rcu/rcutorture.c
-> > > index 67fc770abc102..1648e6369d809 100644
-> > > --- a/kernel/rcu/rcutorture.c
-> > > +++ b/kernel/rcu/rcutorture.c
-> > > @@ -4774,8 +4774,13 @@ static void rcu_test_debug_objects(void)
-> > >             return;
-> > >     }
-> > >
-> > > -   if (WARN_ON_ONCE(cur_ops->debug_objects &&
-> > > -                   (!cur_ops->call || !cur_ops->cb_barrier)))
-> > > +   if (!cur_ops->debug_objects) {
-> >
-> > Could you please do something here like a:
-> >
-> >               WARN_ON_ONCE(IS_BUILTIN(CONFIG_RCU_TORTURE_TEST));
-> >
-> > This allows us to spot this sort of misconfiguration in things like
-> > torture.sh, so that we can fix them.
->
-> Paul's suggestion makes sense to me, I have proactively applied this 7 pa=
-tch series
-> for v7.6 for further review and testing. Thanks!
->
-> Don't need to send another iteration if this is the only change for this
-> particular patch, here is the final patch:
-> https://git.kernel.org/pub/scm/linux/kernel/git/rcu/linux.git/commit/?h=
-=3Ddev&id=3D46640c462c609b28547d1f41a40c43640bc4dad7
->
-> thanks,
->
-> Joel Fernandes
->
-> >
-> > > +           pr_alert("%s: %s does not support debug-object testing\n"=
-,
-> > > +                    KBUILD_MODNAME, cur_ops->name);
-> > > +           return;
-> > > +   }
-> > > +
-> > > +   if (WARN_ON_ONCE(!cur_ops->call || !cur_ops->cb_barrier))
-> > >             return;
-> > >
-> > >     struct rcu_head *rhp =3D kmalloc_obj(*rhp);
-> > > --
-> > > 2.43.0
-> > >
+  Kernel ale access[#1]:
+  ...
+    ERA: ffff8000020136f4 bpf_prog_53d40cccca5faaf3_unaligned+0x10c/0x284
+  ESTAT: 00090000 [ALE] (IS= ECode=9 EsubCode=0)
+   BADV: ffff80008d600001
+  ...
+  Kernel panic - not syncing: Fatal exception
+
+The exception table entry added by this patch is fine, the problem is
+that the trap code never looks it up for ALE. This is fixed by Tiezhu's
+patch "LoongArch: Call fixup_exception() for unaligned accesses", which
+calls fixup_exception() on the failure paths of do_ale() and
+emulate_load_store_insn():
+
+https://lore.kernel.org/loongarch/20261203012908.27076-1-yangtiezhu@loongson.cn/
+
+With that patch, a new arena_atomics/unaligned subtest (32-bit fetch
+add and fetch or, 64-bit xchg and cmpxchg, all one byte off) passed on
+Loongson-3C6000, with both CONFIG_ARCH_STRICT_ALIGN=y and
+CONFIG_ARCH_STRICT_ALIGN=n:
+
+  $ sudo ./test_progs -a arena_atomics/unaligned
+  #3/10    arena_atomics/unaligned:OK
+  #3       arena_atomics:OK
+  Summary: 1/1 PASSED, 0 SKIPPED, 0/0 FAILED
+
+The test is archived in the v1 thread of that patch:
+
+https://lore.kernel.org/loongarch/20261202134056.40836-1-dongtai.guo@linux.dev/
+
+I will send it formally after the LoongArch BPF JIT support is merged.
+
+Thanks,
+George
