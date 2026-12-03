@@ -1,86 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.169
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796295473;
-	b=27cHM/lL7xARZ+FExoygkk52FdZ/z6bGO5uVGkufCaQazt2xGx3gfDRufo0402BzUM1t
-	 Qcaji4fAe9Bf8tlUGAmbu6k8LXeEa2PGUqpq9l4rTaWDkFYnhFp+Qjsq5aLnnuaz7Hosv
-	 POrPy1Qkk7bfmg/ti6idg7d6BWAEOdvSme1ugJGzzMeOCzgUxhjtwbOei/4hEjPZrxG1t
-	 VtG+YEfbuOgREf2f1JE9pP0ArIObo49RJm3KDx+ua8cTx/jOouIP+4b0/IXU4aOEMMujO
-	 URCjmN4mmUkkZhl04lPV6pGJNr7hPUPWi2JzWSHu9caVONEzPestDp6AxboE9cfih5g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796295473;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Content-Language:To:Cc:From:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=9BVJiToG0Gj79FJfB+S+/TfJQikjd4c+3gLQBELMhHY=;
-	b=F5FnSFc3HjzWzaDIJBNtaQ13DEfTwcUPIoIJ16rxEoiAzZjx1XKHA77r18mCG974xPBP
-	 i/EvRehueNljFUSI+hN+ZSPNAHAjMXw2rXFTxvazdYjwWxClEFCbwhTTfVX5jktFQUR+y
-	 7YfhEFIGsNC0rSlT+7IoQ2UfN8MitC2Y8EDlC0VfWsveQxXO9WwEmrC58l91UUMpqQPVX
-	 HqieZJ3Px1vxe+IHUTkwoSrdq3xeA9OZsnIM01/jsjiTrpaA7NvarQFdiNrlUU/nQyYzh
-	 xlEKWrZBWvcFcuLb7HT4mEMwPQSdZqJEqdLR8D6OK4kaNlO5nFG7SB2qWg1fw8Go4WA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hRcE9W3U;
-	arc=none smtp.remote-ip=209.85.208.169
-Received: from mail-lj1-f169.google.com (mail-lj1-f169.google.com [209.85.208.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.30
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796295489;
+	b=I8tHgHXNuwLgGygM72xLYt/xX82xc+Vkbv8aJ7ir1f/2qhVyD69O2PSJAtPgi6LQB2oY
+	 dEhDRTddJKpPPsR9c78UvCCmALGjbWFytlb8u/J5huEg77Z1wM7Or7rd2hyZBzAD5qgNt
+	 NH0w2deSjacJj9D1/tXjlb6c6MCkuhxW1TKAo+MN43InYFhey8L7q14+9Wxo5ImPFYhvh
+	 0POG/hJRGpxeioMiLe1P8CBNa6UogOQMPpeStYN0VI+OZFlCw+cWt5Wdykw38CJdHY5BQ
+	 mCQtgRyhXtVrOajMn8wC0U7r6DdOhw2XisZWN9zGOKN1/fVrQOzSxqHdJbJSxhL0okw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796295489;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Y/jRcL6qWebA1INQix3siBJOUuLY+sM086XF8OXfztE=;
+	b=MjXmYNI6YIlxnO+qdWw5z/cEP5nirYSh2ZRwzmKYZfw/hvmatc1sk2CGZaCJpbA37ajG
+	 /ALJk3Af29Wp8toiIRcz0mpbxfx7/bnnwM1SFg6PaFj1lPcj1JPSjuz034elStcTaTZXB
+	 oXtUDm6bVBGKzHc7my/xMqBcVOQGqY9jh/GyQRaNvDEw0Ijww/sSrH9HZOzYpeZrR+DVy
+	 ct1ifIpl3ftwGTtg+I9e0pQlCKgFs6uf2TxJt80DNHVn4yj106f3cmuxTQdcBHNf3BqdQ
+	 JGA5lJr51G83Ts4VJDrK/V+eqHfDk+WZa846KtF3OP6xiBg0WaX4FlelEfeyedRcPPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zjS8M1DU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.30
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012030.outbound.protection.outlook.com [52.101.48.30])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FC36606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:57:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FC36606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2099606A322;
+	Thu,  3 Dec 2026 10:58:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2099606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hRcE9W3U
-Received: by mail-lj1-f169.google.com with SMTP id 38308e7fff4ca-3aff2ab0808so4233821fa.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:57:52 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796295471; x=1796900271; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:subject:from:cc:to
-         :content-language:user-agent:mime-version:date:message-id:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=9BVJiToG0Gj79FJfB+S+/TfJQikjd4c+3gLQBELMhHY=;
-        b=hRcE9W3U3uVXJdOaW0+LObr+JURTJ/1qeVKFANd2H0ZiFH1IY0hkkUrR15B/gqxYbk
-         G8MXupHXqB5DHTk/n1IpRNZf5qwLQdYkveyHT6kOkvjYGrNWRJnJQq+ONpcSzEMDKrr+
-         XCgqWTkVs4JEAy1PPx/E8PkVFGMo/RTU/J+g7nbiXQYYXTpKeaVg5jgUO2sLaezyLtxS
-         nn4HjpWtEHBEUEpAYXa/WDxOzJGdM/OPyCJkdScWJtakwiJvl+Eu+VK8TEOZqPqNoRNY
-         CG37aXmtKyWDhH145gMHRKjYutmiTN/TPpWlyxQFDyFueyF0jxOmsInYvzi7TQjL22hx
-         i25w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796295471; x=1796900271;
-        h=content-transfer-encoding:content-type:subject:from:cc:to
-         :content-language:user-agent:mime-version:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9BVJiToG0Gj79FJfB+S+/TfJQikjd4c+3gLQBELMhHY=;
-        b=IxtJAiOqKJXxsKwSrB2fd+HxGsvxjc5x2EHbReUvBn5fRtS/t9XmT7tNOGafDYoXbI
-         XAGA8BFSjH2UDzIkI2e/B1uJdqkFrR82BdtDQO/aLSltkhj3QuZNh5YlJtyBC/P6JZwt
-         mpFxpSmoV3N+qNIjh2MWpdgWhx6j/oopZ+WxWaHMEw6PVd4K6BhURdd+R1WXeY70NyG0
-         xIaPVvJ1zVuZJfYtOQL/g4nr7AGIJJ94lendk3sp9IeRGoHcZroTmtlRewFi3Slro6ER
-         9T0Q8A9HrISZDhmhY8+aHv0y0QRpGZFcXUxDH+F8LVnEedzVGNYIVeOTRTCDAB83pbpx
-         BMMg==
-X-Forwarded-Encrypted: i=1; AL+hErEHpQ5U+GdbUOCjp1s2oxBPa3GM+K4Z8LtqxGduoULYa87dSd7YDf9wQk5WWaic+P1DFQL6qzDJuukvC5g=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8R2jvSza6SbDp7QJC1RHISvrXmKPywkORNZnQoxJGm7IoQy82Z
-	wwJjDJ6kTgCu9AuwU7cbV6LVVTWs1ZkUFhJwUAIBthixd9GAh430BMBq
-X-Gm-Gg: AZFdTZcTvuGI7ZUfu85UCZtUVF0r3sigH/YgHCwwhfW/Ia/w2x+Dc984Doy66zVYk0p
-	cKHinPHpGY2cArFjw8WtvdlcbfLtPMixmDZjA5FjlJGxLgfMyv2rU5hILZA9EfqEAD9a/OEoDhZ
-	eS9nY6la5YBYQf0beMhEK61HzUQHOFqhh1UqXQ3grI9XZ1QDSHpdM4hKw4cce3JBAqp7M2oQbAF
-	Y558fEBo/Yy/0fPWlDJjO/srv+4J4dK+x/kZ25bIHwn3JGRNBB+sXA3XDHo7S833tQ0SYsj2K6o
-	5Z0kVksVXmPlj46K340o8Z2SRBtb7UkidyJfGe8RPiluFUlv4PzOSKygmi0pSLEeGjYiQ4e3Tw1
-	xHtIfaPhC+29gX80OyJRSdo36QnSKhZy6JBXrYfE3ANyZwu+vaIAcpKLVikCjDHwH9vIsUgmL4L
-	Peg9MoUC2hYRl6Z/DIoEUsxP0UksW4fGNf6BgBsebKHinVq7ysRiAtIYol7Uxq3+qaA4QPPFIxH
-	sfjqqJdSZwrhA8oGMk1uHzipc0ktgMKItGhlrWoF6PYuWfkBg4da0LGTwt/XPqLd1iP+mXTKZR1
-	gkuVNWz0L9nKW0ha90RhazZnIYchD7Aj7XRK35H4j5/DmtlLhYWu+SCudOF+Kzdy5x8GMYo=
-X-Received: by 2002:a2e:b8c3:0:b0:3ac:dc93:c82f with SMTP id 38308e7fff4ca-3ae7f9d997emr134830051fa.11.1796295470882;
-        Thu, 03 Dec 2026 02:57:50 -0800 (PST)
-Received: from [10.128.170.180] ([77.234.210.12])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3ae8044e8e0sm112934521fa.5.2026.12.03.02.57.50
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:57:50 -0800 (PST)
-Message-ID: <3b9f8264-c72e-4050-ade4-424255bf05d4@gmail.com>
-Date: Thu, 3 Dec 2026 13:57:43 +0300
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=zjS8M1DU
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Z6t+f8auu9F7biJizGYd3JZSmi/hRndbswEn6L++yZJrKM0S2VKtPK5k4kIy+kkDiZkINl14rNpw0HC2Nly/iqegfKbTgyfeGpQsN39jfsAz443scWsPcyrSXbvUF0K7ILtsMaDoCzOA0ybRNIpkn2/Gl5lfRuUNIqiChqi0zul+mk0F8m2vky7k/KxEwI5v5dj+jmzdPD0aoBS8blZ5VnScE/yMGazeW/UV2HpVWFl00ZgzPzpWcRKyI0mTT3+s58WAXs8kRNIEuPxNXOSeqd17ISnbayiJjRajvdk9fFXIPsyrw5Ue/JEQoc+bFwEX5oQbPPHk7WesicipZ6B0hg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Y/jRcL6qWebA1INQix3siBJOUuLY+sM086XF8OXfztE=;
+ b=o181Q3QD+okVQswvo5yEaFqbo3ecmdcUa4INCyldvU+oZshxJI/HEmvAgFsGSF+fGHUdNmnuSMN1GpL2q38xSp0oj41pJfg6Vi7LlkFnpLHBNoEi1XMAeMu3Oy89d2pMxSur1ZV5aQY3llYbXUzewvtVn5N0/2QkCIsyAM1hsjlS2RfPegptlgwTRsAWoIVmsHKq1pyJD28xIyYLXbIRrJOtGCznia9kbXbpmKGUMuJD+PkZOwgaoZkQ4h4SpqyHDfPu2+W0a2cNfW1o6naD6kmYyhuVUw10jZLp+uZ2KEUvTXGcdKLQBF4wAtIV/ifzi22e9qnZDHsfmW+atp3bVQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=vger.kernel.org smtp.mailfrom=amd.com;
+ dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
+ header.from=amd.com; dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Y/jRcL6qWebA1INQix3siBJOUuLY+sM086XF8OXfztE=;
+ b=zjS8M1DUlva6LZ1afYQ6f2xvlUjH+9YLvZB7Gs9wIjwcgixFfCMSECkUGxffCA9ygJ94oOR+K6lCjH5RezMQH0vR/WYDlgwhfzCADcNN4Wnd69KMtc1t1u1mnOSj1DEFEM9yRVMf9dDuhSk8mO5g2T8ZteC6Qk/Scoxgg0FaY6E=
+Received: from DM6PR02CA0207.namprd02.prod.outlook.com (2603:10b6:5:1f4::49)
+ by DS0PR12MB7772.namprd12.prod.outlook.com (2603:10b6:8:138::9) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 10:58:02 +0000
+Received: from DS2PEPF00006E20.namprd05.prod.outlook.com
+ (2603:10b6:5:1f4:cafe::71) by DM6PR02CA0207.outlook.office365.com
+ (2603:10b6:5:1f4::49) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.688.12 via Frontend Transport; Thu, 3
+ Dec 2026 10:58:02 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
+Received: from satlexmb07.amd.com (165.204.84.17) by
+ DS2PEPF00006E20.mail.protection.outlook.com (10.167.23.213) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 10:58:02 +0000
+Received: from kali.amd.com (10.180.168.240) by satlexmb07.amd.com
+ (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
+ 2026 04:57:55 -0600
+From: Vasant Hegde <vasant.hegde@amd.com>
+To: <linux-perf-users@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+	<peterz@infradead.org>, <mingo@redhat.com>, <acme@kernel.org>,
+	<namhyung@kernel.org>, <mark.rutland@arm.com>,
+	<alexander.shishkin@linux.intel.com>, <jolsa@kernel.org>,
+	<irogers@google.com>, <adrian.hunter@intel.com>, <james.clark@linaro.org>
+CC: <x86@kernel.org>, <dave.hansen@linux.intel.com>, <tglx@kernel.org>,
+	<bp@alien8.de>, <hpa@zytor.com>, <iommu@lists.linux.dev>, <joro@8bytes.org>,
+	<suravee.suthikulpanit@amd.com>, <sandipan.das@amd.com>, <ctshao@google.com>,
+	Vasant Hegde <vasant.hegde@amd.com>, Jia-yi Chen <jychen@google.com>
+Subject: [PATCH] x86/events/amd/iommu: Count IOMMU events by counter delta
+Date: Thu, 3 Dec 2026 10:57:25 +0000
+Message-ID: <20261203105725.315334-1-vasant.hegde@amd.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,324 +110,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Content-Language: en-US
-To: jaegeuk@kernel.org, chao@kernel.org
-Cc: linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org
-From: Vyacheslav Kovalevsky <slava.kovalevskiy.2014@gmail.com>
-Subject: f2fs: creating, syncing and removing directories in parallel
- increases number of orphan inodes and used space
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: satlexmb07.amd.com (10.181.42.216) To satlexmb07.amd.com
+ (10.181.42.216)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS2PEPF00006E20:EE_|DS0PR12MB7772:EE_
+X-MS-Office365-Filtering-Correlation-Id: cce53eb3-6909-4aeb-04f1-08df512c4cff
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|36860700016|376014|7416014|1800799024|18002099003|921020|10067099003|56012099006|11063799006|261026140227099003|261028144727099003|261021123027099003|261009223027099003|261021121427099003|261022105027099003|261022075727099003|261102123227099003;
+X-Microsoft-Antispam-Message-Info:
+	MeKkT7P8AXxgKFH/pjSqRzDVXXpj7l43KZ1kC4Qw6Kzi7cJPhzuVl28HmysII1LiZTFE/EwwOvAMeANnhMgjGWMTcxy8zhmzD++KNCVApjaMESUTXsru+yipO6A61rb19kb73mxjdHxk/5k1zdMTP/mrBhr4KE2H/lnR63HqVdQWuMX4boaX0NzSSEYyia6jN59ASlntVfNirIq8zWOxOHT9MrCGBd08Rjxh0gBx6a3H9w8njkuNKeJJf/GQTUSH9L5cLqKQ0KcvuIOucru0JuPwjADiOTAdGsyi91RDZ6i1mm81qU2Xq/bAcYF+6a/w223BqiUzv+a8w7kZ12e0CM6Ih20Fg7psd4vWiVeQHMO3di1bbllb8e383iilKRDgiujEASS0Oi2EN2POJqHxI7SELqmepz5CSNZBfHR/idVBgNsCqM+33PGpTrQve5u3shSy47crqIibu5o1ewtPMbm53j+VTVnpEGy9QdXndIpLL7373X1uOXy+bsH9ZJKy5OEJce02bEYHLuUia2ap6MA5QaRM/jGm4SaTcoXVfOmXWh0j+8TwmcS1W6Ouvc/0EBi8c3sG7PEp1CLDWQ0ZmqI9GPEYYwFVTk9MZB15kfOSibLHT625DRXG7s1AO9avjUWIRIlGx9ZjALXh5SffdrfEzzRhgXR+8AHf8eN13H3Kts0BUyJP+oMirTJSdUw3LtrLm/l5+lVZ0f8bv6e4EJLWMVAjqRwjHBBkKWcnKLzzGZnU4b8csw8UJiVg85cK
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(36860700016)(376014)(7416014)(1800799024)(18002099003)(921020)(10067099003)(56012099006)(11063799006)(261026140227099003)(261028144727099003)(261021123027099003)(261009223027099003)(261021121427099003)(261022105027099003)(261022075727099003)(261102123227099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	jen1gZTsQscCBWqwMhF5AbD7LeWgx9++CirvfD++oj1038UQB8jayoLs/1KG4vu4UW/axkNNes9J8Zk7odI1vvRQYxJ+2nRXYoYTUVAtt4yv5wiD0bZ1kECcvFWxTdkMFBnok+37Pk9Ejyq7Hxe1k85bzCVtMtxttuT7xQoTAmvy4EVuQlIVi7lMU32El0uI3tjUI6cXCQfeUZVFQ9YJJTe0lz89BN78RshZmlHqMBX6iaWA/z5XA5n3CLLY2GelQay1knZHC5G3LRyMfcUsTboAqA0LebJW/KYbEOR5UWugfonBZgLg4e3ZBd+Rmc4TJppPJIKCnW1BamLdZ+6NE19mWN5JaypVAN1otcpf+qE3jg+Do74s/7XwjKeUKjLmg4/JDF/DfdCgDszU+V9ViHO7tMXnfjJhyvn89S4UOFiGBWftR71gxt5W10bmsqSj
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 10:58:02.1329
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: cce53eb3-6909-4aeb-04f1-08df512c4cff
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS2PEPF00006E20.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS0PR12MB7772
 
-Hello, there seems to be an issue with F2FS (default configuration).
+perf_iommu_read() adds the raw 48-bit counter into event->count. The
+register is not cleared on read, and it starts at zero only when the
+event is started, so a later read adds those counts again. perf stat -I
+reads the event more than once.
 
-Consider this sequence of operations:
+Remember the last value in hw.prev_count and add only the delta,
+including a 48-bit wrap. On PERF_EF_RELOAD, prev_count is set to the
+zero written to the counter. Otherwise it is read from the counter at
+start.
 
-1. Create a directory
-2. Call sync()
-3. Sleep for some time (less than 1ms, 100us works best on my machine)
-4. Remove the directory
-5. Repeat from step 1
+Fixes: e10de314287c ("x86/events/amd/iommu: Fix invalid Perf result due to IOMMU PMC power-gating")
+Cc: Suravee Suthikulpanit <suravee.suthikulpanit@amd.com>
+Reported-by: Jia-yi Chen <jychen@google.com>
+Tested-by: Jia-yi Chen <jychen@google.com>
+Signed-off-by: Vasant Hegde <vasant.hegde@amd.com>
+---
+ arch/x86/events/amd/iommu.c | 33 +++++++++++++++++++--------------
+ 1 file changed, 19 insertions(+), 14 deletions(-)
 
-When running multiple instances of this script (each one creates its own 
-directory with fixed name), the number of orphan inodes grows (and free 
-space decreases).
-
-Example: running 10 instances on 2 CPU virtual machine on 500 MB ram 
-disk. `sar` command output (last measure after all instances stopped):
-
-```
-Linux 7.4.0-rc5 (ubuntu)     12/03/26     _x86_64_    (2 CPU)
-
-09:58:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-09:58:33          436        62     12.45     12.45    111613    3      
-0.00 /dev/ram0
-
-09:59:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-09:59:33          405        93     18.60     18.60    103771 7845      
-7.03 /dev/ram0
-
-10:00:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-10:00:33          375       123     24.64     24.64     96074  15542    
-  13.92 /dev/ram0
-
-10:01:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-10:01:33          349       149     30.02     30.02     89218  22398    
-  20.07 /dev/ram0
-
-10:02:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-10:02:33          325       173     34.80     34.80     83121  28495    
-  25.53 /dev/ram0
-
-10:03:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-10:03:33          302       196     39.31     39.31     77375  34241    
-  30.68 /dev/ram0
-
-10:04:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-10:04:33          282       216     43.43     43.43     72126  39490    
-  35.38 /dev/ram0
-
-10:05:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-10:05:33          262       236     47.29     47.29     67193  44423    
-  39.80 /dev/ram0
-
-10:06:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-10:06:33          244       254     50.98     50.98     62497  49119    
-  44.01 /dev/ram0
-
-10:07:23     MBfsfree  MBfsused   %fsused  %ufsused     Ifree  Iused    
-%Iused FILESYSTEM
-10:07:33          234       264     53.05     53.05     59854  51762    
-  46.38 /dev/ram0
-```
-
-Triggering GC or removing all directories in the file system does not 
-frees orphan inodes, only remounting does. See below for debug 
-information and steps to reproduce. As a side note, this seems to cause 
-a slight performance degradation as the number of used inodes grows.
-
-NOTE: I am not sure if this is intended behavior or whether this issue 
-can affect real users at all. Would like to read your comments, thanks.
-
-
-System info
-===========
-
-Linux version 7.4.0-rc5, also tested on 7.0.0-34-generic (Ubuntu 26.04.1 
-LTS)
-
-
-How to reproduce
-================
-
-Test (C++):
-
-```
-#include <err.h>
-#include <errno.h>
-#include <fcntl.h>
-#include <filesystem>
-#include <random>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/mman.h>
-#include <sys/stat.h>
-#include <sys/types.h>
-#include <time.h>
-#include <unistd.h>
-
-int main(int argc, char *argv[]) {
-   if (argc != 3) {
-     fprintf(stderr,
-             "expected directory name and delay in microseconds as 
-arguments");
-     return EXIT_FAILURE;
-   }
-   char *dir = argv[1];
-   long delay = atoi(argv[2]);
-
-   std::random_device rd;
-   std::mt19937 gen(rd());
-   std::exponential_distribution<double> dist(1.0 / (double)delay);
-
-   int status;
-   while (1) {
-     status = mkdir(dir, S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH);
-     if (status) {
-       fprintf(stderr, "failed: mkdir %s (%s)\n", dir, strerror(errno));
-       return EXIT_FAILURE;
-     }
-
-     sync();
-
-     struct timespec rem;
-     struct timespec req = {.tv_sec = 0, .tv_nsec = ((long)dist(gen)) * 
-1000L};
-     nanosleep(&req, &rem);
-
-     std::error_code ec;
-     // NOTE: can use rmdir directly, but the effect will be smaller
-     std::filesystem::remove_all(dir, ec);
-     if (ec) {
-       fprintf(stderr, "failed: remove %s (%s)\n", dir, 
-ec.message().c_str());
-       return EXIT_FAILURE;
-     }
-   }
-}
-```
-
-Steps:
-
-```
-root@ubuntu:/# modprobe brd rd_nr=1 rd_size=512000
-root@ubuntu:/# mkfs.f2fs /dev/ram0
-
-     F2FS-tools: mkfs.f2fs Ver: 1.16.0 (2023-04-11)
-
-Info: Disable heap-based policy
-Info: Debug level = 0
-Info: Trim is enabled
-Info: Segments per section = 1
-Info: Sections per zone = 1
-Info: sector size = 512
-Info: total sectors = 1024000 (500 MB)
-Info: zone aligned segment0 blkaddr: 512
-Info: format version with
-   "Linux version 7.4.0-rc5 (root@ubuntu) (gcc (Ubuntu 15.2.0-16ubuntu1) 
-15.2.0, GNU ld (GNU Binutils for Ubuntu) 2.46) #1 SMP PREEMPT_DYNAMIC 
-Thu Dec  3 09:27:09 UTC 2026"
-Info: [/dev/ram0] Discarding device
-Info: This device doesn't support BLKSECDISCARD
-Info: Discarded 500 MB
-Info: Overprovision ratio = 10.000%
-Info: Overprovision segments = 24 (GC reserved = 17)
-Info: format successful
-root@ubuntu:/# mkdir /mnt/fstest/
-root@ubuntu:/# mount -t f2fs /dev/ram0 /mnt/fstest/
-root@ubuntu:/# mkdir /mnt/fstest/dir
-root@ubuntu:/# g++ test.cpp
-root@ubuntu:/# ./a.out /mnt/fstest/dir/0 100 &
-root@ubuntu:/# ./a.out /mnt/fstest/dir/1 100 &
-root@ubuntu:/# ./a.out /mnt/fstest/dir/2 100 &
-... # spawn 10 (can be less or more) instances in total
-```
-
-FS stats can be monitored with `sar -F --fs=/dev/ram0 10`.
-
-Debug output in the end:
-
-```
-root@ubuntu:~# cat /sys/kernel/debug/f2fs/status
-
-=====[ partition info(ram0). #0, RW, CP: Good]=====
-[SB: 1] [CP: 2] [SIT: 2] [NAT: 2] [SSA: 1] [MAIN: 242(OverProv:24 Resv:17)]
-
-Current Time Sec: 717 / Mounted Time Sec: 41
-
-Policy:
-   - IPU: [ FORCE HONOR_OPU_WRITE ]
-
-Utilization: 46% (51762 valid blocks, 0 discard blocks)
-   - Node: 51761 (Inode: 51761, Other: 0)
-   - Data: 1
-   - Inline_xattr Inode: 51760
-   - Inline_data Inode: 0
-   - Inline_dentry Inode: 51760
-   - Compressed Inode: 0, Blocks: 0
-   - Swapfile Inode: 0
-   - Donate Inode: 0
-   - Orphan/Append/Update Inode: 51750, 0, 0
-
-Main area: 242 segs, 242 secs 242 zones
-     TYPE           blkoff    segno    secno   zoneno  dirty_seg 
-  full_seg  valid_blk
-   - COLD   data:        0       59       59       59          0       
-0          0
-   - WARM   data:        0      120      120      120          0       
-0          0
-   - HOT    data:        2        3        3        3          1       
-0          1
-   - Dir   dnode:      473      110      110      110        202       
-0      51761
-   - File  dnode:        0        1        1        1          0       
-0          0
-   - Indir nodes:        0        2        2        2          0       
-0          0
-   - Pinned file:        0       -1       -1       -1
-   - ATGC   data:        0       -1       -1       -1
-
-   - Valid: 6
-   - Dirty: 201
-   - Prefree: 0
-   - Free: 35 (35)
-
-CP calls: 5954685 (BG: 5)
-CP count: 2055736
-   - cp blocks : 55399824
-   - sit blocks : 58307
-   - nat blocks : 1337406
-   - ssa blocks : 24992
-CP merge:
-   - Queued :    0
-   - Issued : 3102788
-   - Total : 5954685
-   - Cur time :    0(ms)
-   - Peak time :    1(ms)
-GC calls: 1 (gc_thread: 1)
-   - data segments : 0 (BG: 0)
-   - node segments : 0 (BG: 0)
-   - Reclaimed segs :
-     - Normal : 0
-     - Idle CB : 0
-     - Idle Greedy : 0
-     - Idle AT : 0
-     - Urgent High : 0
-     - Urgent Mid : 0
-     - Urgent Low : 0
-Try to move 0 blocks (BG: 0)
-   - data blocks : 0 (0)
-   - node blocks : 0 (0)
-BG skip : IO: 0, Other: 1
-defrag blocks : 0
-
-Extent Cache (Read):
-   - Hit Count: L1-1:0 L1-2:0 L2:0
-   - Hit Ratio: 0% (0 / 0)
-   - Inner Struct Count: tree: 0(0), node: 0
-
-Extent Cache (Block Age):
-   - Allocated Data Blocks: 1
-   - Hit Count: L1:0 L2:0
-   - Hit Ratio: 0% (0 / 0)
-   - Inner Struct Count: tree: 0(0), node: 0
-
-Balancing F2FS Async:
-   - DIO (R:    0, W:    0)
-   - IO_R (Data:    0, Node:    0, Meta:    0
-   - IO_W (CP:    0, Data:    0, Flush: (   0    0    1), Discard: (   0 
-12002)) cmd: 14052 undiscard:27802
-   - atomic IO:    0 (Max.    0)
-   - compress:    0, hit:       0
-   - nodes:    0 in 50354
-   - dents:    0 in dirs:   0 (   0)
-   - data:    0 in files:   0
-   - quota data:    0 in quota files:   0
-   - meta:    0 in  559
-   - imeta:    0
-   - fsync mark:    0
-   - NATs:         0/    54597
-   - SITs:         0/      242
-   - free_nids:      2836/   181196
-   - alloc_nids:         0
-
-Distribution of User Blocks: [ valid | invalid | free ]
-   [-----------------------|-------------------------|--]
-
-IPU: 0 blocks
-SSR: 9150170 blocks in 24731 segments
-LFS: 134144 blocks in 261 segments
-
-BDF: 16, avg. vblocks: 254
-
-Memory: 211498 KB
-   - static: 133 KB
-   - cached all: 7712 KB
-   - read extent cache: 0 KB
-   - block age extent cache: 0 KB
-   - meta entry: 34 KB, meta cache: 2236 KB
-   - node entry: 3147 KB, node cache: 201416 KB
-   - paged : 203652 KB
-```
+diff --git a/arch/x86/events/amd/iommu.c b/arch/x86/events/amd/iommu.c
+index b4ed454a0636..2c9d8e8713c5 100644
+--- a/arch/x86/events/amd/iommu.c
++++ b/arch/x86/events/amd/iommu.c
+@@ -317,6 +317,8 @@ static void perf_iommu_disable_event(struct perf_event *event)
+ static void perf_iommu_start(struct perf_event *event, int flags)
+ {
+ 	struct hw_perf_event *hwc = &event->hw;
++	struct amd_iommu *iommu = perf_event_2_iommu(event);
++	u64 count = 0;
+ 
+ 	if (WARN_ON_ONCE(!(hwc->state & PERF_HES_STOPPED)))
+ 		return;
+@@ -332,38 +334,41 @@ static void perf_iommu_start(struct perf_event *event, int flags)
+ 	perf_iommu_enable_event(event);
+ 
+ 	if (flags & PERF_EF_RELOAD) {
+-		u64 count = 0;
+-		struct amd_iommu *iommu = perf_event_2_iommu(event);
+-
+ 		/*
+-		 * Since the IOMMU PMU only support counting mode,
+-		 * the counter always start with value zero.
++		 * Counting mode only. Start from zero so the following
++		 * reads add only what this event collects.
+ 		 */
+ 		amd_iommu_pc_set_reg(iommu, hwc->iommu_bank, hwc->iommu_cntr,
+ 				     IOMMU_PC_COUNTER_REG, &count);
++	} else if (amd_iommu_pc_get_reg(iommu, hwc->iommu_bank, hwc->iommu_cntr,
++					IOMMU_PC_COUNTER_REG, &count)) {
++		count = 0;
+ 	}
+ 
++	local64_set(&hwc->prev_count, count & GENMASK_ULL(47, 0));
++
+ 	perf_event_update_userpage(event);
+ }
+ 
+ static void perf_iommu_read(struct perf_event *event)
+ {
+-	u64 count;
+ 	struct hw_perf_event *hwc = &event->hw;
+ 	struct amd_iommu *iommu = perf_event_2_iommu(event);
++	u64 prev, new, delta;
+ 
++again:
++	prev = local64_read(&hwc->prev_count);
+ 	if (amd_iommu_pc_get_reg(iommu, hwc->iommu_bank, hwc->iommu_cntr,
+-				 IOMMU_PC_COUNTER_REG, &count))
++				 IOMMU_PC_COUNTER_REG, &new))
+ 		return;
+ 
+-	/* IOMMU pc counter register is only 48 bits */
+-	count &= GENMASK_ULL(47, 0);
++	/* The counter is 48 bits and wraps. */
++	new &= GENMASK_ULL(47, 0);
++	if (local64_cmpxchg(&hwc->prev_count, prev, new) != prev)
++		goto again;
+ 
+-	/*
+-	 * Since the counter always start with value zero,
+-	 * simply just accumulate the count for the event.
+-	 */
+-	local64_add(count, &event->count);
++	delta = (new - prev) & GENMASK_ULL(47, 0);
++	local64_add(delta, &event->count);
+ }
+ 
+ static void perf_iommu_stop(struct perf_event *event, int flags)
+-- 
+2.31.1
 
