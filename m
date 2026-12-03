@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270381;
-	b=LeHi/4VssuGWIPL5tLjP/FK/nTsv3adKQhNLVa1tZnRzi56FM0gtnEEOiz5uV6OVLIEZ
-	 r4zQr0lEp3cdtr2AnI3h5HIBt52RHw/mTl2XuWqcSozAfjxf1km9+hpAYtzJ2+2E6aobR
-	 avKLxFPtQm8YwedPseH9gulMCIt7exbK7csFuivXnEJ5uQPAzXtf5yzQvZfxDlt1oh3Hp
-	 EATwoAnHb6Q8ICeJRIkRU98lg4ZxdvDfL1lpl+pHXINodJwVQ51fnkYCbLmxEkRVUgbnQ
-	 w0TWbIdNwaJ5pGwCdpBg/KSPmRgvA5JNj0WDVkAaKgbtpUlFWGoXHDSLXVBiKt2FXCQ==
+	t=1796270384;
+	b=0v9XEGwSQZ2Xcfy0dqw3nKoDbpH805iglan0o59GhU8FU3ondmPnBQZi//O+W+9+9bkD
+	 r68X4uYyYoWGKSbWBUnENXDjU8wutRp45lOEZwWNfmbCZ7pGz5D/TBtaGFOCOkxwuzD4L
+	 yVbJtwJIi7uJcn+50ZrYug95TojjtDAprSrBVD5hJdwUVrdO3j/P87WAeoHL9/9cdNIaU
+	 wylI9KlG6COcSNEqm1bjmf88JZEQg8SjEmI0Xf+MILyVXrReM2j4ngUcTnXKR6ZbbCg/B
+	 pRVjY0wByFIaeHdW5w0FzFM733dZANc2k//XnrdcJwMB+7BlZOZHDOPPrFSZKkOkNYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270381;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270384;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=yxyurfhNplXDYNzEX/ejfJMkAVWGC6OvjxA8Trm0AMw=;
-	b=rUwaRJRwUs4NE0SImhLY+OgKpD/XhgiOjIxOP+1Q+twvwnFmoHDlgoWj/p4oISrWIcqV
-	 o0tTsf3DLnJmwqhSGX6In9UQhbDq+byB1jJ7mjke9HxJpanrnkjfW2s+pEJP1f2LG490I
-	 o6pwUlU5Gp6cbH6rbNZTfr5U2IbTFZLNXR+Ajt8LzEOUVE/PTdf/6vKCJKCaqK8Cocjkv
-	 9/9nMvmpznNDQrWEcWUt5f3Qml7LKpBHgkSNBJumTolavU3v4qMbPge1lzENNgZ47ImnX
-	 weSrhdyb49hBinKUuoNNUEYRl/f6jk50HUsHh4BiiCmOFxshisjWEN60F3xRzWJHdPw==
+	bh=MJiLN/tC85uwK5U1vQAq6lJKIGyArUnR6Zu9z55tAiA=;
+	b=41NemrO9kDZJ+qTu6/ZybcBAxW4ENqtLzkSxW3BzbWAlkmSybCgqTJAfnB0YMRBTb899
+	 WOZ39VoIUYZER5wRoWxl0XNilUOKj5FLxzKwfc9tB8TjNfCqc6cSI3VbAai2aL9PP/GFp
+	 W/opZFlfZog5hpmXW09SnSALcjBKhVosE4xX1yoPoZDUM7g1V3PoOb+5NVdGoOGfWsXTQ
+	 pl9SaYXQogV8WGF8+EnabchCSQIKJcjuPwDZLFALUEfmIfbyTwXl3F0kXzEFm/TcVWgM9
+	 9XqqrdBkuTeAmdUE/qIF9aF8pg0cQFcYQJ5BAg1uwEqlO/cqQWrQ+VZskpEdCs5Zjww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NomIh3rz;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwguwIi4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E8E606A322;
-	Thu,  3 Dec 2026 03:59:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 223BF606A339;
+	Thu,  3 Dec 2026 03:59:43 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NomIh3rz
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B56EC1F00893;
-	Thu,  3 Dec 2026 03:59:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fwguwIi4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4EA31F000C1;
+	Thu,  3 Dec 2026 03:59:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796270380;
-	bh=yxyurfhNplXDYNzEX/ejfJMkAVWGC6OvjxA8Trm0AMw=;
+	s=k20260515; t=1796270383;
+	bh=MJiLN/tC85uwK5U1vQAq6lJKIGyArUnR6Zu9z55tAiA=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=NomIh3rzrbZklG93D3eGUmijOzLSRNN+nm12Y7CMzggswzBS3TCA9qQKGVomOFThI
-	 3KKMolsCtsTHRd3ZRz3WbSlALk1xJO/MWTRTqfo81jMPAxUcm49Ava4oFmG+tBvgnA
-	 OzVKQZywbZSegzfgP5E8fSzNy59cGoujExkfF6m5xCoukExkDmuutDFzrukET2r0W2
-	 tyWsSj5CaKqjrU5Sdbnh7wQBqMw2b/m7lGBTdpMLuXQIa5r5/inH8KpgxXKmbS3IG8
-	 70LCLqbebayp/REnRQjzPwV+BcXsznG8Jzlj1wvuiVOznYG3kiFAijxGpFvWpJt3Cc
-	 6SkgCEgC3nkmg==
-Subject: Re: [PATCH net-next v7 2/5] erspan: take the COS from the mirrored
- frame, not from the tunnel family
+	b=fwguwIi4CXAO1BYtINMj/M92dcCt/3B4ehsDH0E/r8sHVRFPj9O6KsMEBXH3+KSyk
+	 S8acxj9KYpEW/CAH5AdwbO+vsgJQZKL6MgujRTztjy0kFYOOkjWJ/CJLB+mOOV21Xf
+	 RSpPp1t7qyEoXcljOaJQWN/korVI8OOnaoJX1FxwiOAHrpTt1F8W7AlYhhVG8u1l8b
+	 /g0jRdJ7TvtGx1AET6zWPox6FkMNjD84C1z5znN/j/zE/LBZjs2CPZi8P1QnNBTXMR
+	 ju67HlbHc2Ai4zIluYjTa7DYHKI+R9fEjPZE4L2lWtoQfzib4rK1bxnaW0Wxq+ak6V
+	 EkMz5YlNqEa5w==
+Subject: Re: [PATCH net-next v7 5/5] selftests: net: add a test for ip6gretap
+ and ip6erspan with VLAN tags
 From: netdev-bot+sashiko@kernel.org
 To: littlesmilingcloud@gmail.com
 Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
@@ -50,11 +50,11 @@ Cc: netdev@vger.kernel.org, edumazet@kernel.org, kuba@kernel.org,
  mvohra@vmware.com, matthias.may@westermo.com, mazin@getstate.dev,
  shuah@kernel.org, linux-kselftest@vger.kernel.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 03:59:39 +0000
-Message-ID: <179627037924.3146.7104138756725327763@kernel.org>
-In-Reply-To: <20261201005941.1536429-3-littlesmilingcloud@gmail.com>
-References: <20261201005941.1536429-3-littlesmilingcloud@gmail.com>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 03:59:42 +0000
+Message-ID: <179627038245.3146.4048768052055131695@kernel.org>
+In-Reply-To: <20261201005941.1536429-6-littlesmilingcloud@gmail.com>
+References: <20261201005941.1536429-6-littlesmilingcloud@gmail.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,94 +67,134 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The commit "erspan: take the COS from the mirrored frame, not
-  from the tunnel family" fixes two old bugs in erspan_build_header()…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] In tools/testing/selftests/net/ip6_gre_vlan_inherit.sh,
+  setup() and tunnel_create() ignore the exit status of every command…
 
 --
 
-erspan: take the COS from the mirrored frame, not from the tunnel family
+selftests: net: add a test for ip6gretap and ip6erspan with VLAN tags
 
-The patch adds a helper, erspan_frame_tos(). erspan_build_header() and
-erspan_build_header_v2() now use it to read the TOS for the ERSPAN COS
-field from the mirrored frame, not from the tunnel family. The helper
-reads the two bytes with skb_header_pointer(), and the patch drops the
-is_ipv4 argument and the stale forward declaration in ip_gre.c.
+This adds ip6_gre_vlan_inherit.sh. It sends IPv4 and IPv6 packets with a
+given TTL and TOS through ip6gretap and ip6erspan, with and without a VLAN
+device on top of the tunnel. On the receiving side, tc flower and u32
+check the inherited outer hop limit, traffic class and ERSPAN COS.
 
-> erspan: take the COS from the mirrored frame, not from the tunnel family
->
-> erspan_build_header() and erspan_build_header_v2() take the TOS for
-> the COS field from ip_hdr(skb)->tos when the tunnel is IPv4 and from
-> the IPv6 traffic class when the tunnel is IPv6. But is_ipv4 describes
-> the tunnel, not the mirrored frame, so
+> diff --git a/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh b/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
+> new file mode 100755
+> index 0000000000000..94aed82e9441c
+> --- /dev/null
+> +++ b/tools/testing/selftests/net/ip6_gre_vlan_inherit.sh
 
 [ ... ]
 
->  - a frame that is neither gets its COS from whatever lies at the
->    network header offset, which for a short frame is past its end.
+> +setup()
+> +{
+> +	setup_ns ns1 ns2 || exit "$ksft_skip"
+> +
+> +	ip -n "$ns1" link add veth1 type veth peer name veth2 netns "$ns2"
 
 [ ... ]
 
->  - a 14 byte non-IP frame gives a KMSAN report when the packet is
->    received on the other side; with the patch it does not.
->
-> Signed-off-by: Anton Danilov <littlesmilingcloud@gmail.com>
+> +	tc -n "$ns2" qdisc add dev veth2 clsact
+> +	# Encapsulated packets with the inherited hop limit and traffic class.
+> +	# flower reads a numeric ip_proto as hexadecimal: 0x2f is GRE.
+> +	tc -n "$ns2" filter add dev veth2 ingress pref 1 handle 101 \
+> +		protocol ipv6 flower ip_proto 0x2f \
+> +		ip_ttl "$TTL" ip_tos "$TOS" \
+> +		action continue
+> +	# ERSPAN packets with the expected COS.
+> +	# shellcheck disable=SC2086 # COS_MATCH is a value and a mask
+> +	tc -n "$ns2" filter add dev veth2 ingress pref 2 \
+> +		protocol ipv6 u32 \
+> +		match u8 47 0xff at 6 \
+> +		match u8 $COS_MATCH at "$COS_OFF" \
+> +		action pass
+> +}
+> +
+> +tunnel_create()
+> +{
+> +	local kind=$1; shift
+> +	local -a args
+> +
+> +	case "$kind" in
+> +	ip6gretap)
+> +		args=(type ip6gretap);;
+> +	ip6gretap_key)
+> +		args=(type ip6gretap key 1);;
+> +	ip6erspan_v1)
+> +		args=(type ip6erspan seq key 1 erspan_ver 1 erspan 1);;
+> +	ip6erspan_v2)
+> +		args=(type ip6erspan seq key 1 erspan_ver 2
+> +		      erspan_dir ingress erspan_hwid 1);;
+> +	esac
+> +
+> +	ip -n "$ns1" link add tun "${args[@]}" \
+> +		local 2001:db8:1::1 remote 2001:db8:1::2 \
+> +		tclass inherit hoplimit inherit encaplimit none
 
-[Severity: Low]
-Should this patch have Fixes: tags?
+[Severity: Medium]
+What happens here if the tunnel cannot be created? The exit status of
+this ip link add is not checked. The same is true of the clsact qdisc and
+the flower and u32 filters in setup(), and of the VLAN, address and
+neighbour commands below. The case statement above also has no default
+branch. setup_ns is the only step whose failure is handled.
 
-It fixes two old problems in erspan_build_header() and
-erspan_build_header_v2() in include/net/erspan.h:
+These steps can fail when CONFIG_IPV6_GRE is not built, when iproute2
+does not know erspan_dir, erspan_hwid or encaplimit none, or when
+cls_flower, cls_u32, act_gact or sch_ingress is missing.
 
-- For short non-IP frames, the ip_hdr(skb)->tos / ipv6_hdr(skb) read at
-  the network header is unbounded, and KMSAN reports it.
-- The COS is wrong when the mirrored frame's family differs from the
-  tunnel's.
+In those cases test_kind() still goes on into send_and_check(). The
+counters never increase, so each busywait in send_and_check() runs for the
+full BUSYWAIT_TIMEOUT of 20 s. It does not sleep between polls, so it keeps
+forking tc and jq the whole time:
 
-The previous patch in the series, "erspan: bound the VLAN tag read in
-erspan_build_header{,_v2}()", has these tags:
+tools/testing/selftests/net/lib.sh:busywait() {
+	local timeout_ms=$1; shift
 
-    Fixes: 84e54fe0a5ea ("gre: introduce native tunnel support for ERSPAN")
-    Fixes: f551c91de262 ("net: erspan: introduce erspan v2 for ip_gre")
-    Reported-by: syzbot+9e27778c0edc62cb97d8@syzkaller.appspotmail.com
-    Closes: https://syzkaller.appspot.com/bug?extid=9e27778c0edc62cb97d8
-
-Its message also says it depends on this patch:
-
-    With this patch and the next one, which bounds the remaining
-    read of this kind, the same frames give no report on erspan.
-
-Without Fixes: tags here, stable selection could take only the first
-patch. Stable kernels would then keep the uninitialized TOS read and the
-wrong COS.
-
-The old read can be reached on existing kernels. erspan_xmit() checks the
-length only through pskb_inet_may_pull_reason(), and that pulls nothing
-for a non-IP skb->protocol:
-
-include/net/ip_tunnels.h:pskb_inet_may_pull_reason() {
-    ...
-	default:
-		nhlen = 0;
-	}
-
-	return pskb_network_may_pull_reason(skb, nhlen);
+	loopy_wait : "$timeout_ms" "$@"
 }
 
-Blame on the baseline shows where the two reads came from:
+Would this give up to 24 FAIL lines saying "outer hop limit and traffic
+class not inherited" or "COS not taken from the inner header"? That would
+be about 8 minutes of busy-spinning and a non-zero exit, where a skip is
+expected.
 
-- the one in erspan_build_header() with a3222dc95ca7
-- the one in erspan_build_header_v2() with f551c91de262
+Could these setup steps be checked so that the test exits with $ksft_skip,
+as it already does when setup_ns fails?
 
-Would it work to use the same two Fixes: tags as the previous patch,
-plus the commit that added the ip6erspan callers that pass is_ipv4 as
-false? A note saying that this patch completes the syzbot fix could
-also help.
+> +	ip -n "$ns1" link add link tun name tun.10 type vlan id 10
+> +	ip -n "$ns1" link set dev tun up
+> +	ip -n "$ns1" link set dev tun.10 up
+
+[ ... ]
+
+> +	RET=0
+> +	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
+> +		">= $((inherit + COUNT))" inherit_count > /dev/null
+> +	check_err $? "outer hop limit and traffic class not inherited"
+> +	log_test "$kind: $what, hop limit and traffic class"
+> +
+> +	[[ "$kind" == ip6erspan* ]] || return 0
+> +
+> +	RET=0
+> +	busywait "$BUSYWAIT_TIMEOUT" until_counter_is \
+> +		">= $((cos + COUNT))" cos_count > /dev/null
+> +	check_err $? "COS not taken from the inner header"
+> +	log_test "$kind: $what, ERSPAN COS"
+> +}
+
+[ ... ]
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201005941.1536429-1-littlesmilingcloud%40gmail.com
