@@ -1,84 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796308666;
-	b=4dOYwxAF8cg8N+m97AO5UEK/RZo35Joe7JdKo7RQYXMj5uHcZIF/yyWi55BiTpSlPh/B
-	 03Fo4ZryCaB4EV4O+F7kxni6JxQqLhtIu2CUsveyaKY2NS10FBWtXRYtVao+PEKj2FAzl
-	 W99zeh+ncDXfzivnc7ca9wNGqNZ+7NcZTlwVNWxj554txUEkTcp8JmFMfRW/TW7hACOct
-	 BSAL9EDGJajOYStGNCoaBUCQm0NI2mICS0Ih6T/YK2p4g1mTOkS9IIS5rwThnKoYfG/82
-	 Ftip+6mZs2ABHbaEauKSRAiBUg48lQ4Kq7kSvZPNMdAQzT4MOKaW5Mjqa9BnqILt8vg==
+	t=1796308686;
+	b=MuGqY4aC3vsRtkruQ50GuYUyJnEp/iXllaw1Vo9d3NZpZxR1T+f7YmsVVyzoGZCMQs2o
+	 bSPtTUhYiFoN9732g6U7K2M6uugyNPM7gwL64xhVF26ZJ8llz64J+TEfu5qxzvtyxxR/K
+	 mEs7+BR9w+ydLm1uCT9qfSgAwwlsWdZgCpRRB3H7SGtf4qWGEolMeVj9rtXD3irjVEzHs
+	 5jRDOWDd6D7235ZY6KzitYsdvDPB3O+fWeOt7DyeMqkdpDBBXIXLKez/Kxjn3oFmHapIO
+	 p8o3h+DAT5ftJs1x3U1qN/xzvQiLo3m+f9msqiQ3elnKAAq7PZBN93uCYViXqmSHKdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796308666;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=u/sZ43CtsatgcLByph+Mszo24qr8McsuK03/fpBzrCs=;
-	b=5hx7taLhBtCIdeZBpyf6/v2L/fziAi0LKniHXTrT4FiUyekidXyPUD/+xCuBoM5KHhNP
-	 oeCBPgnjMWiqsE0Qu5wJO6ipmk1nrLrTYDG/Ys+gLSiajL6RUc59lXlS+DaQ5axdLVbTF
-	 Hr+kSRzsasH1q6KJgCc2KMPFrntFfaeEDNXrXLgJGk1/uLinczpVQK/lCnEKH/rCAXBak
-	 DmV8hWb41tPXQZH4KQC5VlccEtXRFuO4NbGQWtgB6r7i/Nbd5Ub/uCKTp5kqLKMPkdmA5
-	 Q+md1nSbeUOcTynEBgnnXqvZnSJ91l/wOsyGA2FtWm9pix2yx5H5PxdXyD4jtuCoTGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796308686;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=MglQHv94OfOpnnO5DzRjTVhUg0ufYuB2e8wK9a2KcLk=;
+	b=R4W8Xse1Ki7il7xHrHXq+IeMHb66sl6+48TPnMJrSQuuCNUSYpS6eblAZlGOsLmrpCYN
+	 1wiw17ecBswIg50PmudB6RFrqxyrwUKyx2BC34iEYU/OYrrbhd/GDbA3+UqHyoZpIp33e
+	 Ogk3dguc01ORkPaiOuDLu3lGXaucIfGqQMJMFF8SOgukdW/86uSu9EwLfDbW4zth4Tk/W
+	 lZ57X/NsxQ2fjVjAykULBfTAy/S2nop+Z7lE6vOT2w8576m1dJpYjsfv9KEfdW9JDOzh3
+	 QfQKMSqrdlobqXXQce3zCmKP7LyLdmEp99iFp6cVaefEpLiGNtK6d4xUcLwBBbaG5fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iqcgrCtn;
-	arc=none smtp.remote-ip=95.215.58.17
-Received: from mta1.migadu.com (out-17.mta1.migadu.com [95.215.58.17])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0397606A337
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:37:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0397606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OqUAgsiL;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BB8A606A32D;
+	Thu,  3 Dec 2026 14:38:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BB8A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iqcgrCtn
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3tXayMbI/mYd3TxIlp6Hqm1HgvWj3yM63x9AbrEnjCE=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796308662; v=1; x=1796913462;
- b=iqcgrCtnSGIhv7kR2cVyR/FOMY+O20JonQQFG5lOnT90rwztW3pIZPMg2FbHIjjy05N2V7gC
- fNzQqtPxONFAxCqsTRPtpgyQ2coPhvdAhDNSKiA6H5z+wjLYCc2Sg9khm9Y9Ib5aKRn/Rb45aCl
- aulv+XTc5mrfZoSsX+Q68qZM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 7f613f6d896ef488;
-	Thu, 03 Dec 2026 14:37:42 +0000
-X-Mizu-Trace-ID: 7f613f6d896ef488
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 14:36:57 +0000
-From: Hao Li <hao.li@linux.dev>
-To: Harry Yoo <harry@kernel.org>
-Cc: Vlastimil Babka <vbabka@kernel.org>, 
-	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
-	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
-	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
-	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
-	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
-	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
-	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
-	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
-	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
-	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
-	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
-	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
-	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>
-Subject: Re: [PATCH slab/for-next v2 14/14] mm/slab: do not set
- SLAB_MAY_ACCOUNT for all caches
-Message-ID: <axF9JUMywglaob8D@fedora>
-References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
- <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-14-7c680f02a734@kernel.org>
- <axF1jxUBKq0Y00tw@fedora>
- <axF7O_lIG4zf9L-9@thinkstation>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=OqUAgsiL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=MglQHv94OfOpnnO5DzRjT
+	VhUg0ufYuB2e8wK9a2KcLk=; b=OqUAgsiLhGK3aGCE0l25ByaxB77jscv3tYef7
+	NqcIfdNUVSJ9R+oXUX+W7c9dkXbrLUqtYHxTrlWGY2hGb4LjrwVIMRa+B7ZtVP5t
+	fPpC8mruP9a9RHcXThM3Qb+Tpf7Rg5EHdUawufC004PuOAJbb3n9Ys4UQcWng/3F
+	xECZE0=
+Received: from [127.0.1.1] (unknown [114.214.181.162])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgBHuCy9fhFrgoMjAQ--.651S2;
+	Thu, 03 Dec 2026 22:37:49 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+ Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+ linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off
+ into a helper
+Date: Thu, 03 Dec 2026 22:37:49 +0800
+Message-ID: <179630866936.3175234.9569113122711398222@mail.ustc.edu.cn>
+In-Reply-To:
+ <CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>
+References: <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>    
+ <CAFEp6-2PjOg6wJ5SotsdGkkOvqeDHLbZo8w9s746LgfJTnpfvw@mail.gmail.com>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,52 +68,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axF7O_lIG4zf9L-9@thinkstation>
+X-CM-TRANSID:3pYKCgBHuCy9fhFrgoMjAQ--.651S2
+X-Coremail-Antispam: 1UD129KBjvdXoW7Xry3JF4kZF4kWFyrJr4rGrg_yoWDGrc_ur
+	W5Kr9rG3WqqFWqya1fGFy7uFZxKw4j9ry5Jr47Aan2k3s5ArZ8G398twn5Zr1xtayIyrnr
+	XrZ3G34Ika4jvjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUb28YjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Jr0_Gr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_JrI_JrylYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwCY1x0262kKe7AKxVWUAVWUtwCF04k2
+	0xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI
+	8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1VAFwI0_JF0_Jw1lIxkGc2Ij64vIr41l
+	IxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIx
+	AIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2
+	jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU0xZFpf9x07je2NtUUUUU=
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREKB2sQqiJ67AAVst
 
-On Thu, Dec 03, 2026 at 02:27:25PM +0000, Harry Yoo wrote:
-> On Thu, Dec 03, 2026 at 02:17:21PM +0000, Hao Li wrote:
-> > On Wed, Nov 25, 2026 at 09:37:15PM +0000, Harry Yoo (Meta) wrote:
-> > > Now that all caches whose objects may be allocated with __GFP_ACCOUNT
-> > > specify SLAB_MAY_ACCOUNT (or SLAB_ACCOUNT, which implies it), stop
-> > > assuming any cache may be used with __GFP_ACCOUNT. This avoids wasting
-> > > the objcg slot in slabobj_ext for caches that are never charged to a
-> > > memcg.
-> > > 
-> > > Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
-> > > ---
-> > > diff --git a/mm/slab_common.c b/mm/slab_common.c
-> > > index 193b5a03bc47..464695504248 100644
-> > > --- a/mm/slab_common.c
-> > > +++ b/mm/slab_common.c
-> > > @@ -367,12 +367,10 @@ struct kmem_cache *__kmem_cache_create_args(const char *name,
-> > >  		goto out_unlock;
-> > >  	}
-> > >  
-> > > -	/*
-> > > -	 * For now we assume any cache can be used with __GFP_ACCOUNT and thus
-> > > -	 * may need to store objcg pointers for objects
-> > > -	 */
-> > > -	if (!mem_cgroup_kmem_disabled())
-> > > +	if (flags & SLAB_ACCOUNT)
-> > >  		flags |= SLAB_MAY_ACCOUNT;
-> > > +	if (mem_cgroup_kmem_disabled())
-> > > +		flags &= ~SLAB_MAY_ACCOUNT;
-> > 
-> > Btw, say maple_node/sk_buff/... could be merged with cacheX before. After this
-> > patch, cacheX loses SLAB_MAY_ACCOUNT while we still set SLAB_MAY_ACCOUNT for
-> > maple_node explicitly, so they can't be merged anymore. Not sure if it matters,
-> > though.
-> 
-> Hmm you mean SLAB_ACCOUNT and SLAB_MAY_ACCOUNT should be cleared at
-> run-time during merging decision with cgroup.memory=nokmem? 
+Hi Loic,
+Sorry for the late reply, and thanks for reading it. Point by point:
 
-Ah, not really. I mean, assuming kmem is enabled, before this patchset
-all caches have SLAB_MAY_ACCOUNT. After applying it, some have the flag and
-some don't, so `if ((flags & SLAB_MERGE_SAME) != (s->flags & SLAB_MERGE_SAME))`
-in find_mergeable() might not hold anymore.
+1. Shape of the walk: taken, no change planned.
+2. The -ENOTUNIQ case is worse than a loud error: it hits the plain break
+   at camss-video.c:284-285, so the walk ends and the helper returns 0,
+   with nothing started, stopped or logged. Every entity on the walk has
+   one sink pad (camss-vfe.h:22-24, camss-csid.h:21-23), so the helper is
+   correct as used today.
+3. A VFE with two enabled source links is real for the pixel-path work,
+   but that loop is Bryan's series to shape and I would rather not guess
+   it here.
+4. Merge as-is or handle it now: still waiting for Bryan. If he wants it
+   now, v3 is three lines at 284 - treat -ENOLINK as the end of the
+   pipeline, return any other error - so an -ENOTUNIQ graph fails in
+   video_start_streaming instead of half-starting.
 
--- 
-Thanks,
-Hao
+No v3 has been sent; v2 still applies to current master.
+Regards, Qianhui
+---
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
