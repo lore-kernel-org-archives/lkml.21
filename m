@@ -1,47 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290324;
-	b=0NpRH5HGUOAXFLyatHs6Omtl8Mf9VGH7qUNuN3JqGQGi7zNsKZ0Zzp4uzCK+clOG0vdV
-	 Sm2SAJ0afFMgjpmK8wapUpefovCLbkox1g36jCYKrpUTQOiYlMmi9nvaqnNgr2ANfiZtF
-	 XICBUIr63CeCUR/oDXWznfKFM8HZmXwBQt26JOoQTh7iEKPmsuwSMrhcna45HYhdHtx8c
-	 nT30Q6n79JzcIcRHAYtmyef10ntp3r3B25wV0KNegNAkss8rOeCSXkNjOFnLf/1BWVgQn
-	 mcsAWlu99l6rKs5fvDoMSKt9/ijC8XvAspErDqO3v/JenG5h3DqbWoS+X6nYKCJoNgA==
+	t=1796290325;
+	b=bTzvdd2rlT0BG0q4lwGabfktvDRT6OgBXp3pJsXu73qoQrmtJZmvorypu3llA36DS6Lr
+	 KhqdNN7ZnC93yvPsq6LqXZ+5mvcX/GRtXSOCCcDEHAbTZl+NNNIZysDWD/0CfS7QaqjXa
+	 X5SNa6JEsUFeM9tanAmzrr9BhphIVYywUvQOatFzLtWyRgOTHjjdI2hG8aI53mmJ203+R
+	 hYgU6UePa95nbtxqC67LzK1gGD496WNyD1NhDzeuJB29x8Cf/gA9ae/3f5dQ8Rrt0smo9
+	 kN95L/HaKzVmT39PG0khjYujc8fbJDuCl7typP73n7fwRc6/tYi0SM9KVUU7f2lpEew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290324;
-	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=Qq35euVrcSM3NYdNQxob1o9YToSncvi8R7PZk+/pz34=;
-	b=26UcpLUuoj9fnGqJujI5UQoeW0ik9y/QzdRpGTcG7vF4s2Hi7t0xMjIgLEb/O79ttpX9
-	 EiyvjV5eossyOJv/WM+ukbmPYUzgMUJdf+wpnBlbXzw1B8w+c1epZQTTi3SJM3Yqh/g+8
-	 0Y2jMx6KXSiusF17VN9VWzvX5u9N+fXWab1rGncPjnoUGkJ4SQsdScxUylCMQaAuvXwjR
-	 MLq2hdx+CWGHL86QYOUdk8Q5vpDZ7n4deIioVuVBRjeu/pb1jLP4xS2OVyjITDtxXbgfL
-	 EduwvOoORY3Cuprbr9mjCx/T3kWC5DcWPAYt8Goo05dif8FQd5zFJD0so8NqoOSntmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290325;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=zb+9a3qREEKVP43Qe67OgeGnwtaSL3JaAoCBkc7q9Sk=;
+	b=bbtDEOg6SrClhr5gD6mw7oivH1yFiuv+WnuzTbId5SqyqjnQDgF441zs1SzB6RwrHpbX
+	 b/GLVfyoYxfalQZJOaIPBcg8CryRJVYnFvQ6hgVQJo9jU3w4bvFYvuS/3PQAN29Ctcr48
+	 dSCXIgmqT1yJf4yBI2d5tdJwRi5ED4juEnT+/R19sWwLDOMetjRMHhy2bwpLuW4nAcAUZ
+	 fj5vXiz/MNGt0B1gxtyEFgh4IxI6gJcFcoP7f1OIaRkPYAfASKBKc8RJntmUEBWYZbVRC
+	 kJ2IP5+/2fgZ4tjKmxkRxNBdZv6MHnSCBGrqkYd7LmLkOcqiEaqIq8NMekjswQ7V2wA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.94.104
-Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=A0LnPvzU;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665F4606A330;
-	Thu,  3 Dec 2026 09:32:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665F4606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.170])
-	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jg8XF36dSz1rqbQ;
-	Thu,  3 Dec 2026 17:31:41 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.128])
-	by mail.maildlp.com (Postfix) with ESMTP id E2F6140561;
-	Thu,  3 Dec 2026 17:31:58 +0800 (CST)
-Received: from [10.174.179.19] (unknown [10.174.179.19])
-	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAXSukNNxFrPjIaGw--.12660S3;
-	Thu, 03 Dec 2026 17:31:58 +0800 (CST)
-Message-ID: <27dc0f03-f986-4157-aa5f-c26b418255a7@huaweicloud.com>
-Date: Thu, 3 Dec 2026 17:31:56 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C59FC606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:32:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C59FC606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=A0LnPvzU
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bb64c99d2fso122572035e9.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:32:04 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796290323; x=1796895123; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=zb+9a3qREEKVP43Qe67OgeGnwtaSL3JaAoCBkc7q9Sk=;
+        b=A0LnPvzUQr3VwnSaCMZTjRNvFGvNwBknDlV5709ten8ssIEoQW4+XY90beAkc1P5F0
+         q0GOcr1G/KXBRdRCrq3HCAEAgzY3/a0WyspZpHF44XijPKA61/ofmAsN64PIZ+xRGKEl
+         RCrPWauVcgW0UBGcASTKDQpBOS2jpbId+OqscUV0pX0/lgkEE0eDy2e2U0s9dTZ4DYxg
+         a3lMHzqC2uUvszonNs9Tw2BJ3Qf9N4FjTt4bTIjgDqIJtbaIZplQkiSWnwLBMvcqmrAC
+         Ks2tIEO2ExudSfOh+tfz4OGYJjEYrnYtpJ1t+2+twG7Jmo82iwgVES1XGwELBlMPZnaQ
+         zpuw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796290323; x=1796895123;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=zb+9a3qREEKVP43Qe67OgeGnwtaSL3JaAoCBkc7q9Sk=;
+        b=2fqWfnw7LPAhWNwZgSRaM/G0L4kcey1OjxGnHKOcJ22y6HOngcmqc3Rkpj0AoVLCgf
+         Jn2YIhoaejmSkG0C3pS+CQeGcuViXW3ZMF5qUvfU0++XusPIlzI7FM38gJRhpEwhqUSR
+         vfVmolwVi5GzSx63oD3toqdr9WUv+I782rdND4t40J3teLztHxmosIHyrUp5zPGIrHqD
+         4T/vl5fu59VMkT57+ucc44a9sv/2nKW2nYUlidiaTXoFXUWikCidn+UygO4mnTwcguIi
+         qSeYzZP1nJxM/A3O4n19MmdFhx82u+1/ejxF98nGFJUouBqqCjDWRCoHyUgSVUvsO0n5
+         B33g==
+X-Forwarded-Encrypted: i=1; AL+hErHJyrq23CIGM3rvgJCRkv3e3URk6bmwnGFVHIVYySFatlc0es4uWcBe9fumzlKBIn3EvZnl5fUZwLnwyJg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z98uKLmlLdNOOJWld4/IcEuL24jmYPwKB3f5AwqB0323UUZeykM
+	QjDTshr3HJo8lEbLhDDaatmCrKYtfX9657yryv+2vuPea8nLVcMrmN/wI8QdWhKUD7c=
+X-Gm-Gg: AZFdTZfnReAyuZmwkOai7Nwumlb/z2ai+MukGSNTb4VXolk7dh6A0aLKk0wuouGdfTI
+	KtT6WJNh7ae277Yseluigoskh/NeBX9ckQLrWMOx4OlDhshV2X1qv0m3+a3IKRZzqJ/ndCm0H6f
+	NExvOBO7DB56/mAt2LH2gOrbwqeYXH0yiylG/ZgfO6W402vnNi8/VWx/TwlHplm6UxtyGag3kUt
+	nJTg4Dp8jJSnRTsqpBpOualUjXSdmPE7SA0MBYE/tltO/iGv3jIE94+2+1crY207WClRHebIrsY
+	giAvsyJRfPFeeAh9BlTLNkMtBLbqcaKywd68xpFLrI/s3oICzVhOCuaReNQ8UafRBfs+bQPEgey
+	mTwIQfuuxckbTS0a7s3kjaNCR65vfEXXvTj9IKZxTXpxxvZfuRqe+vcWotvYQPl59lMdwknUVq0
+	w/fjxeRC4DiKaGCvXB02e3Suw/C53F0w9dbKWeqHZ/Jops8WW9/O+tHWPl1nPxMDUxy+Mw7ZM3T
+	YHJGbeXIlES3YC+Zx4pyUWSJ7Z9xCsnmag2IJk31/CLosrkg7o8lZ1MOmcIc3SzS2WeO8+SgWUr
+	AzG917z9rWQDH8PlE6c8e2ZLYZR1ksr4pqO8m6QgpAW2ZGs9yAUp0yIbuH+VyzHCg4GQtE0MyiJ
+	3k0UKH/jJ
+X-Received: by 2002:a05:600d:82c5:b0:4a3:5aee:2c25 with SMTP id 5b1f17b1804b1-4bb88822642mr974432365e9.31.1796290322895;
+        Thu, 03 Dec 2026 01:32:02 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbdff50723sm91248695e9.0.2026.12.03.01.32.02
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:32:02 -0800 (PST)
+Message-ID: <e331d5ec-35df-4df4-8126-64164e96cb31@linaro.org>
+Date: Thu, 3 Dec 2026 10:32:01 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,129 +94,109 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 11/13] ext4: update extent status cache when zeroing
- extents
-To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
- Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
- "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
- <20261127-ext4-endio-zero-bug-v2-11-4106968e4d15@linux.ibm.com>
-Content-Language: en-US
-From: Zhang Yi <yi.zhang@huaweicloud.com>
-In-Reply-To: <20261127-ext4-endio-zero-bug-v2-11-4106968e4d15@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
+From: neil.armstrong@linaro.org
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 1/3] drm/panel: novatek-nt37705: Fix prepare error cleanup
+To: Hsieh Hung-En <hungen3108@gmail.com>, jesszhan0024@gmail.com,
+ dianders@chromium.org, akoskovich@pm.me, luca.weiss@fairphone.com
+Cc: dmitry.baryshkov@oss.qualcomm.com, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+ Sashiko <sashiko-bot@kernel.org>
+References: <20261203051011.447841-1-hungen3108@gmail.com>
+ <20261203051011.447841-2-hungen3108@gmail.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261203051011.447841-2-hungen3108@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-CM-TRANSID:gCh0CgAXSukNNxFrPjIaGw--.12660S3
-X-Coremail-Antispam: 1UD129KBjvJXoWxAr4kGFWDuF4UWFWkCr45Wrg_yoW5Zr13p3
-	92krn5Cr4jq342gwnavF1jgF1a93yrKrWUWry3tr1a9a4Ygr1vgry8K34FgF1Fgrs5W3WY
-	vF4Iy3s8Ka17CrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
-	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
-	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
-	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
-	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
-	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
-	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
-	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
-	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
-	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
-	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
-	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
-X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
-> In case of zeroout fallback, make sure to mark the zeroed ranges as written
-> in the extent status tree. Be careful of only doing so once we are sure the
-> zeroout has succeeded and we have converted the extent to written.
+On 12/3/26 06:10, Hsieh Hung-En wrote:
+> If mipi_dsi_picture_parameter_set() or mipi_dsi_compression_mode() fails
+> in nt37705_prepare(), the error is returned directly without asserting
+> reset_gpio or disabling the regulators. Because drm_panel_prepare() does
+> not mark the panel as prepared on failure, nt37705_unprepare() will not
+> be called, leaving reset deasserted and leaking the enable count on all
+> three supplies (vddio, dvdd, vci) so they can no longer be powered off.
 > 
+> Route all failure paths after nt37705_reset() through a shared error
+> cleanup path that asserts reset_gpio and disables the supplies.
+> 
+> Fixes: 9ffe0df0262b ("drm/panel: Add driver for Novatek NT37705 panel")
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/r/sashiko-outbox-165407@kernel.org
+> Signed-off-by: Hsieh Hung-En <hungen3108@gmail.com>
+> ---
+>   drivers/gpu/drm/panel/panel-novatek-nt37705.c | 13 ++++++++-----
+>   1 file changed, 8 insertions(+), 5 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt37705.c b/drivers/gpu/drm/panel/panel-novatek-nt37705.c
+> index 342e58591bab..a37bbd569ee5 100644
+> --- a/drivers/gpu/drm/panel/panel-novatek-nt37705.c
+> +++ b/drivers/gpu/drm/panel/panel-novatek-nt37705.c
+> @@ -209,9 +209,7 @@ static int nt37705_prepare(struct drm_panel *panel)
+>   	ret = nt37705_on(ctx);
+>   	if (ret < 0) {
+>   		dev_err(dev, "Failed to initialize panel: %d\n", ret);
+> -		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> -		regulator_bulk_disable(ARRAY_SIZE(nt37705_supplies), ctx->supplies);
+> -		return ret;
+> +		goto err;
+>   	}
+>   
+>   	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
+> @@ -219,18 +217,23 @@ static int nt37705_prepare(struct drm_panel *panel)
+>   	ret = mipi_dsi_picture_parameter_set(ctx->dsi, &pps);
+>   	if (ret < 0) {
+>   		dev_err(panel->dev, "failed to transmit PPS: %d\n", ret);
+> -		return ret;
+> +		goto err;
+>   	}
+>   
+>   	ret = mipi_dsi_compression_mode(ctx->dsi, true);
+>   	if (ret < 0) {
+>   		dev_err(dev, "failed to enable compression mode: %d\n", ret);
+> -		return ret;
+> +		goto err;
+>   	}
+>   
+>   	msleep(28); /* TODO: Is this panel-dependent? */
+>   
+>   	return 0;
+> +
+> +err:
+> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
+> +	regulator_bulk_disable(ARRAY_SIZE(nt37705_supplies), ctx->supplies);
+> +	return ret;
+>   }
+>   
+>   static int nt37705_unprepare(struct drm_panel *panel)
 
-I don't think this is correct, because it violates the EXT4_EX_NOCACHE
-rule. In the writeback context, we do not hold i_rwsem or
-invalidate_lock, so we must not load or insert any extent cache outside
-the range being mapped or converted. Otherwise, this would resurrect the
-issue fixed by 402e38e6b71f. The comment in
-ext4_convert_unwritten_extents() before calling ext4_map_blocks()
-already explains this.
-
-In the non-EXT4_EX_NOCACHE case, I think the range inserted by
-ext4_split_convert_extents() should already cover the zeroed part. As I
-understand it, there should be no need to insert it separately, right?
+Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
 
 Thanks,
-Yi.
-
-> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
-> ---
->  fs/ext4/extents.c | 26 +++++++++++++++++++++++++-
->  1 file changed, 25 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
-> index 0f5d9f3c42a9..e8ebc518e58b 100644
-> --- a/fs/ext4/extents.c
-> +++ b/fs/ext4/extents.c
-> @@ -3341,8 +3341,15 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->  	ext4_lblk_t ee_block;
->  	uint64_t lblk, pblk, len;
->  	int is_unwrit;
-> -	int err = 0;
-> +	int err = 0, i, nr_zeroed = 0;
->  	loff_t map_end, ex_end;
-> +	/*
-> +	 * zeroed[] is used to record ranges successfully zeroed so only these
-> +	 * can be added to the cache
-> +	 */
-> +	struct {
-> +		uint64_t lblk, len, pblk;
-> +	} zeroed[2];
->  
->  	depth = ext_depth(inode);
->  	ex = path[depth].p_ext;
-> @@ -3397,6 +3404,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->  			if (err)
->  				/* ZEROOUT failed, just return original error */
->  				return err;
-> +
-> +			zeroed[nr_zeroed].lblk = lblk;
-> +			zeroed[nr_zeroed].len = len;
-> +			zeroed[nr_zeroed++].pblk = pblk;
->  		}
->  
->  		/* zeroout right */
-> @@ -3413,6 +3424,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->  			if (err)
->  				/* ZEROOUT failed, just return original error */
->  				return err;
-> +
-> +			zeroed[nr_zeroed].lblk = lblk;
-> +			zeroed[nr_zeroed].len = len;
-> +			zeroed[nr_zeroed++].pblk = pblk;
->  		}
->  	} else if (flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN) {
->  		/*
-> @@ -3435,6 +3450,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->  		if (err)
->  			/* ZEROOUT failed, just return original error */
->  			return err;
-> +
-> +		zeroed[nr_zeroed].lblk = lblk;
-> +		zeroed[nr_zeroed].len = len;
-> +		zeroed[nr_zeroed++].pblk = pblk;
->  	} else {
->  		/*
->  		 * We no longer perform unwritten to unwritten splits in IO paths.
-> @@ -3450,6 +3469,11 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
->  
->  	ext4_ext_mark_initialized(ex);
->  
-> +	for (i = 0; i < nr_zeroed; i++)
-> +		ext4_es_insert_extent(inode, zeroed[i].lblk, zeroed[i].len,
-> +				      zeroed[i].pblk, EXTENT_STATUS_WRITTEN,
-> +				      false);
-> +
->  	err = ext4_ext_dirty(handle, inode, path + depth);
->  	if (err)
->  		return err;
-> 
-
+Neil
