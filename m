@@ -1,72 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796338867;
-	b=yjuWzmspE8Ce7MHrSrDmgNT+aIqmXD/tjRf8hnDJsPwsB4Mc7ZOt+B7toATeMMRBgzJD
-	 w663FkUUzlL9r79NsbNMV+Vugb5TZIMGtrpSaJq3vvT49hSiJgMAF4ms0egXbof5Hkk/Q
-	 La8yG6SgCnJC9mUUy1sFPCJ+KtVQat+LVolBXI2dZjOIiuPjXlJthpsWU4wcUExaP1zXD
-	 agDWm2IR1tr2Pw2Euk/dsw/r9GlWye39Go0tBPGRrn1Omxp4SoFy4uyB+o9TdknEQFSIt
-	 H5EKCTKPsz32aDeu3u48DCzigQMRSOcgv+2vFQkrK0P9A809Skftk/4g/EMOlxEKKHQ==
+	t=1796338868;
+	b=ol2xvpvx/Uc1UgQCdZyDodMyNtciFQQhYZ5tjFkCIoXabLhhfMh6d8eJfCxdxdbw//eC
+	 Fmx8KQN4WJvUiAK1allCoD4sE7+MHaWwXFukRtNUerYhBZ8g1hOs1OZ4VgQDF8QGhe0I8
+	 9OnJF/8V3LakX0oQdmxsUvfzhSioC2vZHjaq2w54sw7OLjsztgZEUGI6aVc/o2d6a/7LA
+	 eMd8HBg9PlvQZTu41ZgMktO93hrQZcdfgfHLsqdlE9+t1C4QT18e6Q4Y0Y6eKO+2UZzRu
+	 e3Tirz/cpBtgN7bj+k6SBtT3cvunznXB2J+l+86oZV4xmanCIxRRb781saiUnwLNHoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796338867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338868;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=zuQuY1bZtwioU/RpfrVpJDyRuTAKLnjo3V1aVc5MiK8=;
-	b=hcAU4YBE+qM0VQwIOU3hjJYK8VHTQQFIAWiXUBtMKKrV1nngZMnp7f4UkcIbRFBHxCGy
-	 6IfCUClZgZ9negPZnbj44Zr32j5pFZc8sqKUE9Njw6fTjXOsI9WC+OizWHD6avFhGhcmf
-	 AbeVChJAeXoxR3zsdqXBQCqdM5YQDou6i9yTy65QW8EnMAh0CbKxzyYtEALZoapeZ23SV
-	 NaBCytJgpxHF5H6og5jFeNm1Jm0hMLdyP05UI/iZVzzXCnM88QbeNog9J85vVnhcdBN7o
-	 u8jFz+yFfoSCnU+rc0DOsqcq9VF605dcEY9A1ooqn2M19x70fLv/zUyC0WBMy2fOV1A==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=5e5H5LSqszsHJYXAz87CFRemlwS2UUQ7VT0uwHAWamg=;
+	b=CgeeQhUNoRpDUeyU6plfDMUa4ugqjOerd0PrA+yhbaePh2nLgJePqrnTConpOv6cIuRv
+	 Vhto7tY2mUipgfMzQbnc01EnbyWq1vB2THLJ206nDrXHRwbMMZAz6v3cjvqrnGcQZTk9f
+	 UGPNDKjabTfAocKY15z3VWsH4adp7h3+jFgLckwq4ghunT3kDmJivDU29CgNGcQ5Zbu2x
+	 Idx2kPco41JWbsKryz9D+62SJoDjo6bb5CL2+p/hi7fLg2cWrnpvmLe7TZ3Tp1mYUi5b9
+	 WbiEfo+X3+VzAZ7/vu74UUQuDeIDPk2DMPz1zQd5UcB3J2DnJQfjq/1VXrnYreWgtAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RmqP9tza;
-	arc=none smtp.remote-ip=209.85.215.197
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bXqcgdje;
+	arc=none smtp.remote-ip=209.85.210.199
+Received: from mail-pf1-f199.google.com (mail-pf1-f199.google.com [209.85.210.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C699606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:01:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C699606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39113606A334
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:01:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39113606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--jrhilke.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=RmqP9tza
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdebc913d7cso193136a12.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 15:01:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bXqcgdje
+Received: by mail-pf1-f199.google.com with SMTP id d2e1a72fcca58-8b930598cf0so627031b3a.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 15:01:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=google.com; s=20260707; t=1796338867; x=1796943667; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zuQuY1bZtwioU/RpfrVpJDyRuTAKLnjo3V1aVc5MiK8=;
-        b=RmqP9tzayB70faoqWFInJXbOKjr9+DcmbPFh1ufBHV52XcEDtX9xy2y70ehaRc/B6Z
-         qjLeOCpW/UakXEsTrxo9i6VYItKZH2/mEKK3KFAQGfrUvpIcNjnY/m8oWg6lHnIyEIq8
-         n3Du5384LHcXJnkgMgUeTxdENNH/bLQfglgYSnmenXouVPjM9Xla1Sl7FAJUufPJSPpP
-         IAcNc8HoeN6dFXOtse9bmGoZi737Tte6+n2qbX8i1+lmLHloM0TZo5mkeD0cEUOaRdFs
-         PDzxtD9EwdWaXc3ZMVTNAO7QwKx+HmgLvjPjVf2gpUlQO/NlkqzxpfTUfzYFvMNi2Ytz
-         0GEg==
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5e5H5LSqszsHJYXAz87CFRemlwS2UUQ7VT0uwHAWamg=;
+        b=bXqcgdjeLM6HPQ4qh55KIt5y82SRsH0Zwhrzqun0kTq/eJaJhuww1pmsDrR7e6qwpg
+         HBbCnHXkOF424Yi6cdaEa8k3OrqtKZk58f6tWQy+IiO/5Uwa6j3Be0QnfKkzvgfEo7Ch
+         uRTwhN/YmOOKYKU05Fu7qgyC+EhfHr8lwIsj2gT+7nthhhbc0H7dzTt7pupyjlV1DiDI
+         E4ndDGe3FLtz9BbmL1lidud0oubdTnLeuffWGMGBX5x7W0AzwNkt11SquH/eveBrmVhR
+         vgEz+/rXyYR4XqXJAJtGCcQaaqeohteWIMM5jDJ5/Y5i7mA2m8RzWhQv0HhX77mpYY/f
+         FoUg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1796338867; x=1796943667;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=zuQuY1bZtwioU/RpfrVpJDyRuTAKLnjo3V1aVc5MiK8=;
-        b=Pzcg4JIeTgZmZLJZa/448cC32qSHxQWKcArQ6AIiqyU4kcNamfAZz+vrQ0hw0MmQzh
-         yr6G1mte6FTOMTJLvc7kAVcMfzhDHFaIRo1BFaIdAneM8aCyzs+kP5gjyf6zWUED4dGw
-         zGRHSb2xrjv0m6CPmHwlt75uabCNfKchWOaP0RcwweMP8G/81hpoS+evjnuBw10PmsuI
-         t49zo5UKtLXr6e1d6N26KVrqDzE1jQjI2k2zOGrgXcRNF7UL+1m/M6A2iz0h82E38Ujj
-         Uj17ZvC0HyrZapATXy2Ak5yj3OxDqVKnQrZ9eU3qR/R4XvUw4ukr0AJ6HwuIlsK35rKa
-         xIeA==
-X-Forwarded-Encrypted: i=1; AL+hErHw0elj7j34DrcqtGJ4zL43hsl3LWAyyO282GImzqJu1syI3Bx96+QNogtUO+Mp3bl2wR3PPWpIEFl96qk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/VkpttoqJPiDBXSDznGj+CiLKEWrQF7J26859BDzOGk1dPYndL
-	BJhC7BBdLnRILfnRtYdUE9+hC6RDIazZA+hXmH/IutPrq3qaneREjgbhkGTViib40XtMZmLl1hQ
-	Ardx+H3jG
-X-Received: from pglk23-n2.prod.google.com ([2002:a05:6a02:6b97:20b0:cd8:2b49:af45])
- (user=jrhilke job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a21:4801:b0:3eb:a628:10ae
- with SMTP id adf61e73a8af0-4156174183amr222195637.28.1796338866601; Thu, 03
- Dec 2026 15:01:06 -0800 (PST)
-Date: Thu,  3 Dec 2026 23:01:04 +0000
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5e5H5LSqszsHJYXAz87CFRemlwS2UUQ7VT0uwHAWamg=;
+        b=22n9HzySeISq50k8OEziCvIOro3HVwSPBtk/I6TbwWYGhhZNXJJAqEAVGyj3snWfZ6
+         vKzUF36yoVCO99U6+LMI4ISfGDbJIzvNynoCf5VzNGxBNzJCf0mGbLFXFPhDdNe8ZRI/
+         hfPVf6QktXyjW5X7goUwXv2IqUSuGEacVmR5pmHy4FOjlH80NpKg2Jac1dxjHRPh5Vtw
+         n+yZyU4oPM8jvK7sSTGtXNUzY4L+sE73Rw2KuXl6JIf3bZnVlV+wVWcqEfwTEnZtJNWS
+         +ix4ovD+3zab1CLAf6uioSEXtR9taPydPWC78sg4eBVQdjpFN/FDxjRkXyrAzeU5Ru6e
+         OCyA==
+X-Forwarded-Encrypted: i=1; AL+hErFueKnqp3sYRWuXDBZ1gtEpC+gWE90XYzzq6OBDXmSGdBV4jKzGBFeX9ruoFb4RB4hHf8kGfalRDzJY7D0=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8rNdCiC1EmXVqR/4enxWfF6ZvarErK94k9h8ZHLgF6WxilpBe7
+	fv4+gMvRSL4gKN7nrbO8NXYKuoufPutipvXh13uCoMhvSrde+/vhfKKH/SLAwYAysGEhjKjntLt
+	VNIgE/HVF
+X-Received: from pfbjf4.prod.google.com ([2002:a05:6a00:6e44:b0:88f:3126:fa44])
+ (user=jrhilke job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a00:148a:b0:8b5:c1f1:e947
+ with SMTP id d2e1a72fcca58-8de2dfede06mr326270b3a.50.1796338867213; Thu, 03
+ Dec 2026 15:01:07 -0800 (PST)
+Date: Thu,  3 Dec 2026 23:01:05 +0000
+In-Reply-To: <20261203230106.32033-1-jrhilke@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,9 +79,11 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
+References: <20261203230106.32033-1-jrhilke@google.com>
 X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203230106.32033-1-jrhilke@google.com>
-Subject: [PATCH v11 0/2] vfio: selftests: Find supported devices for testing
+Message-ID: <20261203230106.32033-2-jrhilke@google.com>
+Subject: [PATCH v11 1/2] vfio: selftests: Require -f in setup.sh to unbind a
+ bound device
 From: Josh Hilke <jrhilke@google.com>
 To: Alex Williamson <alex@shazbot.org>
 Cc: Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>, kvm@vger.kernel.org, 
@@ -86,52 +91,108 @@ Cc: Josh Hilke <jrhilke@google.com>, David Matlack <dmatlack@google.com>, kvm@vg
 	Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-One last patchset to address a nit from David about verbiage. See
-changelog for details. Thanks Sean and David for the reviews!
+Make setup.sh refuse to set up a device that is currently bound to a
+driver other than vfio-pci unless -f is passed. Devices that are unbound
+or already bound to vfio-pci do not require -f.
 
-Changelog
+Validate all device arguments before modifying any device so a refused
+device does not leave partial state behind.
 
-v10 -> v11:
-- Print "No usable devices found (run without -q for details)" when -q
-  is passed without -a and no usable devices exist, instead of
-  "No devices with a VFIO selftest driver found.".
+Also add -h to print usage and exit 0, and document -f in
+Documentation/driver-api/vfio-selftests.rst.
 
-v9 -> v10:
-- Add patch 1 to require -f in setup.sh before unbinding a device bound
-  to a driver other than vfio-pci, and add -h.
-- Print the current kernel driver binding via lib.sh get_driver() on
-  each device line in list_supported_devices.sh.
-- Print "No devices with a VFIO selftest driver found." to stderr and
-  exit non-zero when no devices are printed, including under -q.
-- Add -h to list_supported_devices.sh to print usage and exit 0.
-- Use disable_denylist=Y in print_denylist_note() to match
-  is_denylist_enforced() and vfio-selftests.rst.
-- Add "Keep in sync with" comments on DEVICES and DENYLIST.
-- Refactor list_supported_devices.sh main() into format_device_line(),
-  scan_devices(), and print_devices().
-- Document setup.sh -f and list_supported_devices.sh in
-  Documentation/driver-api/vfio-selftests.rst.
+Suggested-by: David Matlack <dmatlack@google.com>
+Signed-off-by: Josh Hilke <jrhilke@google.com>
+---
+ Documentation/driver-api/vfio-selftests.rst   |  9 ++--
+ tools/testing/selftests/vfio/scripts/setup.sh | 41 +++++++++++++++++--
+ 2 files changed, 43 insertions(+), 7 deletions(-)
 
-v10: https://lore.kernel.org/kvm/20261201170849.296378-1-jrhilke@google.com/
-v9: https://lore.kernel.org/kvm/20261120012553.3745742-1-jrhilke@google.com/
-v8: https://lore.kernel.org/kvm/20261118064309.219592-1-jrhilke@google.com/
-v7: https://lore.kernel.org/kvm/20261106051726.3964374-1-jrhilke@google.com/
-v6: https://lore.kernel.org/kvm/20260602222941.3133236-1-jrhilke@google.com/
-v5: https://lore.kernel.org/kvm/20260602185615.3025904-1-jrhilke@google.com/
-
-Josh Hilke (2):
-  vfio: selftests: Require -f in setup.sh to unbind a bound device
-  vfio: selftests: Find devices that have VFIO selftest drivers
-
- Documentation/driver-api/vfio-selftests.rst   |  25 +-
- tools/testing/selftests/vfio/Makefile         |   1 +
- .../vfio/scripts/list_supported_devices.sh    | 310 ++++++++++++++++++
- tools/testing/selftests/vfio/scripts/setup.sh |  41 ++-
- 4 files changed, 367 insertions(+), 10 deletions(-)
- create mode 100755 tools/testing/selftests/vfio/scripts/list_supported_devices.sh
-
-
-base-commit: 076d7e989cb69f6ded7d60f2a080eb909930061b
+diff --git a/Documentation/driver-api/vfio-selftests.rst b/Documentation/driver-api/vfio-selftests.rst
+index 9d39a22519d6..cfe7a3a06602 100644
+--- a/Documentation/driver-api/vfio-selftests.rst
++++ b/Documentation/driver-api/vfio-selftests.rst
+@@ -48,12 +48,13 @@ Setting up Devices
+ 
+ .. code-block:: sh
+ 
+-    tools/testing/selftests/vfio/scripts/setup.sh 0000:01:00.0
++    tools/testing/selftests/vfio/scripts/setup.sh [-f] 0000:01:00.0
+ 
+ The script handles unbinding the device from its current driver and binding it
+-to ``vfio-pci``. Metadata about this device is stored in
+-``/tmp/vfio-selftests-devices`` so that the device can be cleaned up later
+-(bound back to its original driver).
++to ``vfio-pci``. If a device is currently bound to a driver other than
++``vfio-pci``, ``setup.sh`` refuses to unbind it unless ``-f`` is passed.
++Metadata about this device is stored in ``/tmp/vfio-selftests-devices`` so that
++the device can be cleaned up later (bound back to its original driver).
+ 
+ Execution
+ ---------
+diff --git a/tools/testing/selftests/vfio/scripts/setup.sh b/tools/testing/selftests/vfio/scripts/setup.sh
+index 49a499e51cbe..7eacd301f0c7 100755
+--- a/tools/testing/selftests/vfio/scripts/setup.sh
++++ b/tools/testing/selftests/vfio/scripts/setup.sh
+@@ -3,20 +3,55 @@ set -e
+ 
+ source $(dirname -- "${BASH_SOURCE[0]}")/lib.sh
+ 
++function usage() {
++	cat >&2 <<EOF
++Usage: $0 [-f] [-h] segment:bus:device.function ...
++
++Options:
++  -f  Unbind devices that are currently bound to a driver other than vfio-pci.
++  -h  Print this help message.
++EOF
++}
++
+ function main() {
++	local device_bdfs=()
+ 	local device_bdf
+ 	local device_dir
++	local force=""
+ 	local numvfs
+ 	local driver
++	local opt
+ 
+-	if [ $# = 0 ]; then
+-		echo "usage: $0 segment:bus:device.function ..." >&2
++	while getopts "fh" opt; do
++		case "${opt}" in
++		f) force="true" ;;
++		h) usage; exit 0 ;;
++		*) usage; exit 1 ;;
++		esac
++	done
++	shift $((OPTIND - 1))
++
++	device_bdfs=("$@")
++	if [ ${#device_bdfs[@]} -eq 0 ]; then
++		usage
+ 		exit 1
+ 	fi
+ 
+-	for device_bdf in "$@"; do
++	for device_bdf in "${device_bdfs[@]}"; do
+ 		test -d /sys/bus/pci/devices/${device_bdf}
+ 
++		if [ "${force}" ]; then
++			continue
++		fi
++
++		driver=$(get_driver ${device_bdf})
++		if [ "${driver}" ] && [ "${driver}" != "vfio-pci" ]; then
++			echo "${device_bdf} is bound to ${driver}, pass -f to unbind it." >&2
++			exit 1
++		fi
++	done
++
++	for device_bdf in "${device_bdfs[@]}"; do
+ 		device_dir=${DEVICES_DIR}/${device_bdf}
+ 		if [ -d "${device_dir}" ]; then
+ 			echo "${device_bdf} has already been set up, exiting."
 -- 
 2.56.1.915.g69d5ec7298-goog
 
