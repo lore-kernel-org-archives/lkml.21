@@ -1,84 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=121.127.44.73
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796326743;
-	b=Lg2/1m9wXY6QXnswe4+fH+RyVl6tuN+HylrQ7zqoPMQw1lBiMIkgqtAdw20QxglZeLcA
-	 o0gX0ZT1uH0BHl+bLQ++Zm0+kNAt+XgsUb6fnaNMxFdXaefV0NXjEQjd+lsTNvKrE8efR
-	 uWO9sLBFtU85MOn4C/h+oi4Lks0q1mek+Bq5NI6I+35IlgfA3+DWrwwXuG71fCVuYNNBr
-	 hPmcLZjtC9Yl3dMwS1Z1aTfeuofDhmCh8AOe9Wz6BxNepAL7pJ+01xeBjKeXao4FlL5fp
-	 63s63hWzg+Zeu/PpB4wrVXHHrz80ikv+Vx16y+1EiCmBrbKYPJVNO8YrrMYU/kyhd/Q==
+	t=1796326768;
+	b=zecnprsF6fRbEKuSdz3sZ3Dqg90vJ+lpwFImR3/Y96MlCl7EBpdJ5XIsZe0q5hPmLspx
+	 8JiiuIwKKNdvTUirAk0Q0wxZVcm8NM2Y/Xk4aLDoAX4xSg9Pc/zJ1IqPTIRDCvSSxHQu9
+	 Q0Aa+WaZG9QY74blBqh3FWUTZsBjJj6c8gT0WdpTm19XbmqUCvKEffQDA3vdeN+WT4W/e
+	 DXkXvpnpodoiYLbqxGsVSRAFVMjUKNRniuQWdUJYqVxaitZO6J1sLHhJ/pmh4WEeKcccg
+	 sH936om9i0vTmiyJW1PhHugVY4bMydWZealhambo+2lv/3fxnDzjQSf3Bm+u25woXBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796326743;
-	h=DMARC-Filter:DKIM-Signature:DKIM-Signature:CFBL-Feedback-ID:
-	 CFBL-Address:X-Forward-Email-ID:X-Forward-Email-Sender:
-	 X-Forward-Email-Version:X-Forward-Email-Website:X-Complaints-To:
-	 X-Report-Abuse:X-Report-Abuse-To:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
-	b=DWZrOoWWiw9XgTBPF8x6uXLIqbRybT2W2O/cmBgZI1wLcEz47ParG8Lx1n+2OJv+72oF
-	 aEO7CFjpb3x/hom6U6ujvFP+GSdQWeeom5TldNI10tWuI9qNpm3cO4qQyqcaWAPY85R0E
-	 EjlXdbzivD+IYiCZvAnuSqQjTpMs+WHV2NoKWroUsqfne7k/Y2QjJByAbBW77Q8DcPeZb
-	 euio3Ie9kTC2ZAHNFqe3YPPseOYM/huiwUca5DRlHb/0OHiaPt7k74IArU0Q0IycbM4e7
-	 kAFL4BUsZlj+Pt17PqqlOGNe9ppU3fnBbQ9znUorGUJmG0JHG+su/0zfsCRfV30WIUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796326768;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=MhBuSlPExkbSJ+zwejxzHeQjFpdD5VDKkHfiaN2cQ3Y=;
+	b=nEo3b3cc+89jUj/0BQTZQdNh+Dbo9VIy2+5jS/vCmd2f3yPRZiyJIVWLbIXNjRu0B8A5
+	 m8/BnhyHFBZvd2a78pSSTRDJ9kJIlRaKENOXJ6C0LSF8ECIzdEeVHHBP1TnuDqByBPZs9
+	 1GBTqVN/oSCDK83L1gM6DWzBOA8PfJDGwkdNLaWWOrp7xF1NR6nPyrsz7CfqBXEknm7wK
+	 DMOxgTtc7iWUs/VEDB2MrsnrJvi1/38bBx4pXYP5K7cTFeniIEJzSTewzXtzjqzepdFLC
+	 UqvWq+AvoXJ0pFdH/QjC59/HouQrpNeW0QfUd+U4tzQIUUFCGLtHVTqdgWG23ts8vvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lineageos.org;
-	spf=pass smtp.mailfrom=fe-bounces.lineageos.org;
-	dkim=pass header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=pkwUvH2V;
-	dkim=pass header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=USsGN0W2;
-	arc=none smtp.remote-ip=121.127.44.73
-Received: from smtp.forwardemail.net (smtp.forwardemail.net [121.127.44.73])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=JS7iJR9e;
+	arc=none smtp.remote-ip=216.40.44.17
+Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67F4060A3808
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:39:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67F4060A3808
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lineageos.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fe-bounces.lineageos.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4577460A3808;
+	Thu,  3 Dec 2026 19:39:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4577460A3808
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lineageos.org header.i=@lineageos.org header.a=rsa-sha256 header.s=fe-2eefaa527c header.b=pkwUvH2V;
-	dkim=pass (1024-bit key) header.d=forwardemail.net header.i=@forwardemail.net header.a=rsa-sha256 header.s=default header.b=USsGN0W2
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lineageos.org;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=fe-2eefaa527c;
- t=1796326735; bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
- b=pkwUvH2Vsm+UM70f/yvqxmbfhSjCfSdZU4jWZal+JMRGjENattXCTNsEn92q16ym426V2NrMD
- JgYWwuKKkMDUwFKYBETqtFAfCczQPT3SWXlYHTAq+JNSJoW7q+L65eSaa51M0ajl0HQQxodn6EQ
- 9B7KQInJKNjQbipYqxwXD2c=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=forwardemail.net;
- h=Content-Transfer-Encoding: MIME-Version: Message-ID: Date: Subject: Cc:
- To: From: CFBL-Address: CFBL-Feedback-ID; q=dns/txt; s=default;
- t=1796326735; bh=fVgxp67Oxn2zON+yZYfyGCOx2CHAmbRX0EOhXZyMAzA=;
- b=USsGN0W2YkUK1xMPbn7obW0UnD7phir8ptgrZnmVrLfX8KMoEOz3r5JMsL7QUg6NerQvZk1Fa
- UjQmgOvXDzoXNc3+3cKsfsR931A21A5DRNt5flqhXkXvsdYH60DvWNsWaeKKYIpPVmmXiRuLGVG
- E2azrt5X1sFDKwgHdR0FHOc=
-CFBL-Feedback-ID: 6b11c54eee74d5a95bc02f23:f5f62bd6a9ee61428cc923cce34b9956
-CFBL-Address: abuse@forwardemail.net; report=arf
-X-Forward-Email-ID: 6b11c54eee74d5a95bc02f23
-X-Forward-Email-Sender: rfc822; tturner@lineageos.org,
- smtp.forwardemail.net, 121.127.44.73
-X-Forward-Email-Version: 2.19.47
-X-Forward-Email-Website: https://forwardemail.net
-X-Complaints-To: abuse@forwardemail.net
-X-Report-Abuse: abuse@forwardemail.net
-X-Report-Abuse-To: abuse@forwardemail.net
-From: Thomas Turner <tturner@lineageos.org>
-To: semen.protsenko@linaro.org,
-	robh@kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	peter.griffin@linaro.org
-Cc: alim.akhtar@samsung.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-samsung-soc@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	tturner@lineageos.org,
-	alexey.klimov@linaro.org,
-	phone-devel@vger.kernel.org
-Subject: [PATCH] arm64: dts: exynos850-a217f: Move ramoops past the debug snapshot header
-Date: Thu,  3 Dec 2026 19:38:48 +0000
-Message-ID: <20261203193848.2516002-1-tturner@lineageos.org>
-X-Mailer: git-send-email 2.47.3
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=JS7iJR9e
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay06.hostedemail.com (Postfix) with ESMTP id C365EA649C;
+	Thu,  3 Dec 2026 19:39:25 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id E834C2F;
+	Thu,  3 Dec 2026 19:39:23 +0000 (UTC)
+Date: Thu, 3 Dec 2026 14:39:22 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Carlier <devnexen@gmail.com>
+Cc: Masami Hiramatsu <mhiramat@kernel.org>, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] tracing/filters: Fix MATCH_END_ONLY on dynamic char
+ arrays
+Message-ID: <20261203143922.416a7fa5@gandalf.local.home>
+In-Reply-To: <20261203145822.591395-1-devnexen@gmail.com>
+References: <20261203145822.591395-1-devnexen@gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,38 +61,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: E834C2F
+X-Stat-Signature: m5ipuo1wp54r6kbfb586y4maprzpkgpj
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/amREnalvcNLMKAZRZnpVrSS6vTdcWZ5c=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=MhBuSlPExkbSJ+zwejxzHeQjFpdD5VDKkHfiaN2cQ3Y=; b=JS7iJR9erv8Kt0jUg7QjcEfDIp7yuE47B4CPfC5G80ez7R57vrI1c82AcTKaOuvdtW/relA3mnHlKx/8Ztv2RNXEd0dlcDkMXOc69bW2I1e6ad2mKhmZk9gDIjVwQe5F3TTXhOyKpyF7eMqRG2CgNN/8Qq4hY0A30KYxf57u4es=
+X-HE-Tag: 1796326763-631585
+X-HE-Meta: U2FsdGVkX19DlBodFSezEw044uar5g6yelHXYbzMTOuHFV2gKM6QK1CwTftUCVDj7rspV9O0vxNIwuvgzGzUnZLg/VJaLm9Am1PY082qtXkiDBzxh5gUAtXuLS9dsU/Qkycq3xvGFFUOqw1WLJptPMG1wHo3gfp1AtkDYsyNsqZWd6KYlGlWsJ5usRJ1gIaZnCduFbjlUuMQCE7DXOD5nyozH6FZc1p1SkKGpbqumAP5mxQGogqKxIHPSoy9jMUlFU4cGuD6XjtIAnuQSdhDyWjkk403wxrTC2Gsi4bw+KOQLNAa5jO/p51T5OF7EvIDHb4rh8pokuAGO1lsxOzQci3b2zzYJ3e44A1F2QOfXZBgBvuoFTP8EjnEPueEgodEnSFlJFQ02TYPyiiGrM9BzjaVjJuqIHJ53WBoxMuV2LA=
 
-The ramoops region at 0xf0000000 was coming back empty after a reset,
-as S-Boot keeps its debug snapshot header there and reinitialises that
-memory on every boot.
+On Thu,  3 Dec 2026 14:58:22 +0000
+David Carlier <devnexen@gmail.com> wrote:
 
-The vendor kernel places its kernel log area right after the header, at
-0xf0010000, and that range is preserved across resets, so move the
-ramoops region there.
+> regex_match_end() assumes the length counts a trailing NUL, which is
+> wrong for a __dynamic_array() of char. On xfs_lookup,
+> 'name ~ "*.txt"' misses "foo.txt" and matches "a.txtz".
+> 
+> Remove it and use regex_match_end_str() for all MATCH_END_ONLY
+> filters. The char pointer path passes strlen() + 1, so it behaves the
+> same as before.
+> 
+> Fixes: a3291c14ecf0 ("tracing/filters: Fix MATCH_END_ONLY filter matching")
+> Suggested-by: Steven Rostedt <rostedt@goodmis.org>
+> Signed-off-by: David Carlier <devnexen@gmail.com>
+> ---
+> Changes in v2:
+> - Remove regex_match_end() and use regex_match_end_str() for all
+>   MATCH_END_ONLY filters (Steven)
+> - v1: https://lore.kernel.org/linux-trace-kernel/20261126215228.1205862-1-devnexen@gmail.com/
+> 
+>  kernel/trace/trace_events_filter.c | 24 ++++--------------------
+>  1 file changed, 4 insertions(+), 20 deletions(-)
+> 
+> diff --git a/kernel/trace/trace_events_filter.c b/kernel/trace/trace_events_filter.c
+> index 42a57cb57ff9..93fa6f6e3124 100644
+> --- a/kernel/trace/trace_events_filter.c
+> +++ b/kernel/trace/trace_events_filter.c
+> @@ -1082,16 +1082,6 @@ static int regex_match_middle(char *str, struct regex *r, int len)
+>  	return strnstr(str, r->pattern, len) != NULL;
+>  }
+>  
+> -static int regex_match_end(char *str, struct regex *r, int len)
+> -{
+> -	int strlen = len - 1;
+> -
+> -	if (strlen >= r->len &&
+> -	    memcmp(str + strlen - r->len, r->pattern, r->len) == 0)
+> -		return 1;
+> -	return 0;
+> -}
+> -
+>  static int regex_match_end_str(char *str, struct regex *r, int len)
 
-Fixes: 3836879a69ff ("arm64: dts: exynos: Add initial support for Samsung Galaxy A21s (SM-A217F)")
-Signed-off-by: Thomas Turner <tturner@lineageos.org>
----
- arch/arm64/boot/dts/exynos/exynos850-a217f.dts | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Actually I was also thinking this should rename regex_match_end_str to
+regex_match_end() and the dynamic one to regex_match_end_dyn()
 
-diff --git a/arch/arm64/boot/dts/exynos/exynos850-a217f.dts b/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-index b5b66c015e1e..774995e66034 100644
---- a/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-+++ b/arch/arm64/boot/dts/exynos/exynos850-a217f.dts
-@@ -86,9 +86,9 @@ reserved-memory {
- 		#address-cells = <2>;
- 		#size-cells = <1>;
- 
--		ramoops@f0000000 {
-+		ramoops@f0010000 {
- 			compatible = "ramoops";
--			reg = <0x0 0xf0000000 0x200000>;
-+			reg = <0x0 0xf0010000 0x200000>;
- 			record-size = <0x20000>;
- 			console-size = <0x20000>;
- 			ftrace-size = <0x100000>;
--- 
-2.47.3
+-- Steve
+
+
+>  {
+>  	int slen;
+> @@ -1203,7 +1193,7 @@ static void filter_build_regex(struct filter_pred *pred)
+>  		r->match = regex_match_middle;
+>  		break;
+>  	case MATCH_END_ONLY:
+> -		r->match = regex_match_end;
+> +		r->match = regex_match_end_str;
+>  		break;
+>  	case MATCH_GLOB:
+>  		r->match = regex_match_glob;
+> @@ -2061,18 +2051,12 @@ static int parse_pred(const char *str, void *data,
+>  
+>  		if (field->filter_type == FILTER_COMM) {
+>  			pred->fn_num = FILTER_PRED_FN_COMM;
+> -			if (pred->regex->match == regex_match_end)
+> -				pred->regex->match = regex_match_end_str;
+> -
+>  		} else if (field->filter_type == FILTER_STATIC_STRING) {
+>  			pred->fn_num = FILTER_PRED_FN_STRING;
+>  			pred->regex->field_len = field->size;
+> -			if (pred->regex->match == regex_match_end) {
+> -				if (!field->size)
+> -					pred->regex->match = regex_match_end_dynstr;
+> -				else
+> -					pred->regex->match = regex_match_end_str;
+> -			}
+> +			if (pred->regex->match == regex_match_end_str &&
+> +			    !field->size)
+> +				pred->regex->match = regex_match_end_dynstr;
+>  
+>  		} else if (field->filter_type == FILTER_DYN_STRING) {
+>  			pred->fn_num = FILTER_PRED_FN_STRLOC;
 
