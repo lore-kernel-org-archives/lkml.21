@@ -1,67 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311911;
-	b=rgYJbfIPE9AH7Fi/Gok0lYJnDV1DR9EHYC1nikpjwSqJ4yKQU+IdIOsXgcbvgKtTV6mV
-	 9ml7GEGIwsSwYOKgyuy/Wx9Tm+/Ew/fd1qhmQcyfng5j6N9GX1PbGcR4i3FpxYPoINum6
-	 ig5sNuvlY5/i6EMqgcQmv/9KxdMiJ/uxIL4lhlX/E9s6NGe/t7bjEmlCwOaSXg6zaRWHB
-	 R7uuZplNhMaFczQf0JmaSMgaZMSv+TsBJqIYgss4WnyOLf8Q0ZlyAgtDpsRAPkk51D52H
-	 5CC6cQwU1B6mn2mp9ZJgTF272aKCYVymUCGiggp7Hw+dqWfuLTexRjOd12bXeujgjUw==
+	t=1796312004;
+	b=5DMkpkLjzMkJ0g+4KUFbUeziS5zMvTLVtSWsomLiqu/D8EJXqRMlDCY62LE4XUVV3fn9
+	 2xLTFeKGxUTTEGFSlsD/KgiVXFEVRadIlMhFz/BC7ObS1kM5I9x99P0L9XiMZiSiTnC8f
+	 8v10ZCa9v9G6fcUICgdFlZV6XFORgfehYegq8g8vNQBnEhCCm3NZIGEwKHQ+3RFGkRlfE
+	 GWEoD3yUlFpUVVGEeTso70cdi4DiJ3bXQ91ovd5ZsDuHdJj3OzIMeFDQyfszCqKM5zcbz
+	 cp/7rJ1SJ4FE4Dxs3nPgFSI1wMQKvnwQ1mBEzT6++K9XHfzAHbwTJORHB2Y9jk7f7jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311911;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=WWpE9yn3EJ4CQt8UqlbcYOResri+enfTE5E3juhPG4o=;
-	b=cNLFI2y+LTPDr68Gwhng/FOWRdRRW3aqJZcQAHDI2ZuwHL4pk813xQ3TFbN+gLqIcctf
-	 w5XpU2mDx9ptTzbeXMkP1P3nCzl/BUYW222U1Ut2ZCYX7TDtvsQerQbb21m+nTUZ/qZSt
-	 gjyXng46WjMvZPnt+TZJgA2MZsapFHSODhfgN8QlMOu4c59072XgoVguXcsqPmA6P1/d8
-	 pik3yg+Aev6v2Of9aYRlhc6SlsxtXRgMh5h6jH/wnFMVSwXqke9XqduCiyJwCS11Wu6w9
-	 RORd67OWkfMkEgDGQYxok50LHae686G8AlaiyC6/CwEuVk/4aqvWJaGnpXnb48AWYuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312004;
+	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
+	 In-Reply-To:References:Subject:From:To:Cc:Date;
+	bh=D6r5YMA2xVYuLqdkmQG0NzPLpSa51k5KoPjWs+QFauI=;
+	b=Cj3MJatJusA58qSujPRFBmqwHgs/G9wKFnwbQuwheLeaOtOPlqWixeEhRj9ic9mYStV3
+	 0wB/iWJs0fSJJkV3cZmB3YcijAEXYdxMEsnzrJG66Q/CowGrS47BnecvL0NCXWnSPX+QY
+	 vpilJWdT7V9dJgcfhT2SfFKXrAYYYF/4tRD52pfptf3mcVfiXxyUT4rzOBpSCQQMAYzY/
+	 agfdaEKGvCKvFBCAaLEp9G/sv/B3JbFXccT+PIWQziyZ+o27yAS5MnsfExp5bl3g1C8I/
+	 x3oHWVD6N4xJmKCvZ98BaeNwXAcqWNs03vsl9ppRkQ+OEHtTtO4FOQwG7OiZ1i+a71g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b="nlYZZ/eP";
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doh5nHQe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 794A4606A32C;
-	Thu,  3 Dec 2026 15:31:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 794A4606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41697606A322;
+	Thu,  3 Dec 2026 15:33:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=nlYZZ/eP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=WWpE9yn3EJ4CQt8UqlbcYOResri+enfTE5E3juhPG4o=; b=nl
-	YZZ/ePdOM/WciaLTcgF6/IxtUp3F3uWsiD01e73wQRjSQ6jzeTALopG2dFMx+XGw+RMGzyiqVVD3S
-	ZPH6JPHtveiJc5BhhSy+SxQTB+MaqAqyepW1SW7kLZttE3mHZnDmz6v/dvBpVGzjwvTsvs9rmmQTL
-	04XgIdhENsormE4=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xZ8mG-0033Qj-OI; Thu, 03 Dec 2026 16:31:20 +0100
-Date: Thu, 3 Dec 2026 16:31:20 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Mieczyslaw Nalewaj <namiltd@yahoo.com>
-Cc: Linus Walleij <linusw@kernel.org>, olteanv@gmail.com, kuba@kernel.org,
-	davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
-	linux@armlinux.org.uk, luizluca@gmail.com,
-	maxime.chevallier@bootlin.com, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, alvin.sipraga@analog.com,
-	gusfmora@gmail.com, kuncy7@gmail.com, fabianotassotti@gmail.com,
-	gabonpivovich@gmail.com, contact@c127.dev, o.rempel@pengutronix.de
-Subject: Re: [PATCH net-next v19 00/15] net: dsa: realtek: rtl8365mb: add
- support for RTL8367S-VB
-Message-ID: <4ecdeefb-2f59-4b7e-a697-9bc9bd57f327@lunn.ch>
-References: <59c7992d-1c83-4bf1-a2f4-c853d4777190.ref@yahoo.com>
- <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
- <CAD++jLmmBNdUKhW+CRLT8t0uEzzHBtn_uOQ2cxmMfgQwPRz=Rg@mail.gmail.com>
- <c4502673-8701-431d-8ae1-16cb25a163b6@yahoo.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=doh5nHQe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0A01D1F00896;
+	Thu,  3 Dec 2026 15:33:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796312004;
+	bh=D6r5YMA2xVYuLqdkmQG0NzPLpSa51k5KoPjWs+QFauI=;
+	h=In-Reply-To:References:Subject:From:To:Cc:Date;
+	b=doh5nHQewMUX9Z9EQNv8xvhtjqaD4y6PfKy+/4reor86yM5lGGI+8RsPv+NGAd/yl
+	 qRW9LphCWn1m6CDwkdA3c6vLxe3Bov7YyJtwjJJCojrL+XKGUcJh3Oi3u1utWpqZGo
+	 0V6KLoTtKapOALxVDOnTWSw9Lkxzw8fbkOpvzTlMPGWuOMEa8Fist74i5Ul/ojdGPw
+	 YKQ21rJHENa5x15M8eo1JRpXxUflv+PqwOyMi8Vlp6epZr25nUjYGEywX9gzrDoudD
+	 GjloTkxRdiuKIcg3qMyXmDo6yHbvbYcsw5o6AdkXSO2N7HdnGZEX6lDZZMSZuuFvYB
+	 o3hUHhxg2l1hg==
+Content-Type: multipart/mixed; boundary="===============7650688439914283987=="
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,33 +49,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <c4502673-8701-431d-8ae1-16cb25a163b6@yahoo.com>
+Message-Id: <291a4a9daafdbd56768a4a64fbb633398875bd7c400072b79eb1ac32f0b2c294@mail.kernel.org>
+In-Reply-To: <20261203150338.2625598-4-cui.tao@linux.dev>
+References: <20261203150338.2625598-4-cui.tao@linux.dev>
+Subject: Re: [PATCH v15 3/4] selftests/bpf: add iocost cost model test
+From: bot+bpf-ci@kernel.org
+To: cui.tao@linux.dev,tj@kernel.org,josef@toxicopanda.com,axboe@kernel.dk,ast@kernel.org,alexei.starovoitov@gmail.com
+Cc: cgroups@vger.kernel.org,linux-block@vger.kernel.org,linux-kernel@vger.kernel.org,bpf@vger.kernel.org,andrii@kernel.org,eddyz87@gmail.com,daniel@iogearbox.net,linux-kselftest@vger.kernel.org,cui.tao@linux.dev,cuitao@kylinos.cn,ameryhung@gmail.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
+Date: Thu,  3 Dec 2026 15:33:21 +0000 (UTC)
 
-> Hi Linus,
-> 
-> Thanks for the heads-up! 
-> 
-> I definitely don't plan on splitting this series any further. At this point, 
-> I just want to get it across the finish line—I'm honestly exhausted
-> from fighting the review bots. That said, I do understand why this happens, as 
-> their feedback is often valid and catches real issues.
+--===============7650688439914283987==
+Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 7bit
 
-It is a common comment we are hearing for bigger patches. The review
-bot is probably slowing things down, more revisions of patchsets, but
-the quality is going up.
+> selftests/bpf: add iocost cost model test
 
-It is hard to know where to put the threshold for quality. "exhausted
-from fighting the review bots" might drive developers away, keep
-patches out of mainline, and without even basic review, the quality is
-worse?
+TL;DR: In iocost_model.c, iocost_test_env() may leave test_progs' cwd
+unreachable after unshare(), if fchdir() runs on success, possibly breaking
+later tests like test_sleepable_tracepoints, which expects getcwd() to start
+with '/'.
 
-Hopefully with time, developers will gain personal access to similar
-LLMs, and can avoid the loop via netdev. That should speed things up
-and maybe lead to a more closed loop between the LLM generating the
-code and the LLM reviewing the code, making less work for the
-developer stuck in the middle.
+> diff --git a/tools/testing/selftests/bpf/prog_tests/iocost_model.c b/tools/testing/selftests/bpf/prog_tests/iocost_model.c
+> new file mode 100644
+> --- /dev/null
+> +++ b/tools/testing/selftests/bpf/prog_tests/iocost_model.c
 
-	Andrew
+[ ... ]
+
+> +static bool iocost_test_env(void)
+> +{
+> +	static bool ready;
+> +	struct statfs sf;
+> +	int orig_ns = -1, orig_cwd = -1, supported;
+> +	bool ok = false;
+
+[ ... ]
+
+> +	if (!ready) {
+> +		orig_cwd = open(".", O_RDONLY | O_DIRECTORY);
+> +		orig_ns = open("/proc/self/ns/mnt", O_RDONLY);
+> +		if (unshare(CLONE_NEWNS) ||
+
+[ ... ]
+
+> +out:
+> +	if (!ok)
+> +		ready = false;
+> +	if (orig_ns >= 0) {
+> +		if (!ok)
+> +			setns(orig_ns, CLONE_NEWNS);
+> +		close(orig_ns);
+> +	}
+> +	if (orig_cwd >= 0)
+> +		fchdir(orig_cwd);
+> +	close(orig_cwd);
+> +	return ok;
+> +}
+
+On the success path the process stays in the new private mount namespace,
+since setns(orig_ns) only runs when !ok.  Yet fchdir(orig_cwd) runs
+unconditionally, pointing the cwd back at the vfsmount of the old
+namespace.
+
+Can this leave the cwd unreachable from the root for the rest of the
+test_progs process?  If the old namespace was created by an earlier
+test's setup_cgroup_environment() and nothing else uses it, it is freed
+and the cwd mount is detached.  Later unshare() calls would not move the
+cwd either, because copy_mnt_ns() only moves a pwd that lies in the
+namespace being copied.
+
+getcwd() would then return "(unreachable)/..." and realpath() on relative
+paths would fail with ENOENT.  For example, in a non-parallel ./test_progs
+run, test_sleepable_tracepoints runs after the iocost tests and its
+sys_exit subtest checks:
+
+    ASSERT_EQ(skel->bss->copied_byte, '/', "copied_byte");
+
+That first byte of the getcwd() buffer would be '(' instead.
+
+Would it work to call fchdir(orig_cwd) only on the !ok path, right after
+setns(orig_ns, CLONE_NEWNS), and to close orig_cwd only when it is >= 0?
+
+
+---
+AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
+See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
+
+CI run summary: https://github.com/kernel-patches/bpf/actions/runs/47135984243
+--===============7650688439914283987==--
