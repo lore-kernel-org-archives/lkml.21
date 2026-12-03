@@ -1,61 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317145;
-	b=DgyQbqxlZi+XjwID2fG568SEOSRP/qpQ39K7YVqVr1nSEkqQB6C+rsPHq/ztsdPWDD46
-	 JNuFhuFIMUyCmlJO5BbTijJ4iCU31ymvL1cTI+fuHF4lpC+ujyS/7WBMHdf0j0B2O9yJC
-	 u8XWSmW619MAtej++bx7uv+3TEowq6+oMNy2ygRi9+O2+OQf105zh3SYHGVq6RIKAZzeI
-	 enYVi/bdFLynsPI53N88W68fZjSk3Dl6mRl66FpcKkpqVJx/tCtBLjRLsAODbCnomCxtX
-	 d1IGy1QLaBsp/DqTIQzO37na12GiKatUCe2N6kIyysqnQkcH268+fDXgaxQZc0tSWFw==
+	t=1796317176;
+	b=a67KBwaXk/LeHrzv6iDa6SegOAnYeWuid/GgvT7JJSdz+X0nvndIbXgi6ugzXMqgM6n1
+	 kOH5KoT8JTZJCCFHuVctkR5pebc5XTtX/a7Z2MMIDH397OaLwC/qbdljyus3WXFI8GAQz
+	 srkw3KKTxzbbYasTklfVPOFgMs/OQqmPXgcQ64aO2fQW+ETomL0XIWj/XKsKXjoMmVLF4
+	 cP5w002mZ64Cuz70JPehFar8LNurl4qTQb3bGPDU4eR16FUP2Hir3b7n5TAnrRLPhI8AL
+	 qgitFZ5BDJEgBST6GD8iWpwpsbwyUwvGp3ZyTWZakSc+E9oQOce+QVZvfHcskHcG4fQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317145;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=xfE4jWkrFosHlNxDLWwSiv/qz9aJnPoDp2su6s/Fauc=;
-	b=tkmMeo8ZSfxOKRRvKOBghp9qPWlpUsdtP4jTHrq11bna9eyzGXg3v+faWulbIPJqlK+n
-	 v6knOG2h1XQzFxPD7qmDmd9vzQsBISSU2BdUB3I+gbNEKYiu5LbswS/2r5BcdoauKNQqm
-	 CsiZbLRzMSuLVaPJjVX3l5v7+HOzzg3wy3tYDIO/voZCHswIzV3uK3TE/dw6jCvqfrRhg
-	 LnNqyqZoLEft9+4Q4LZNqvlq48YBSzL+3GdV/tXkASPi4xaHpFy1SUeNHVyyA8y9GZu5i
-	 5d1KiH8moBw4rqfO6L2Kc6p+q/ZbmvJmMj1sJkVvxyz9+WPXP4q5ayFQqB6r4UvopQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317176;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
+	b=G+WqmLMYmrhpokHUh4ZJDPeiThfuYF+YVMaWgV1oZb87uAoC6479fJn4pz6RPv5Z5Rsr
+	 ZJzbLF79i4b4T592isa7UMb+jOX4zgxlofN9MA89zurII9QwiP9hf4PV7NLgwaFBejfLJ
+	 u/RwuoUeKK0/ekZY71EitlEMfKC0PH7w+ER2jPpXkGGXFfYXl25p1nueOd9Z9kdATorm8
+	 TRadUni/shybncc91DbaFy/TK7P3jlk2ZwGfSZab/pCoRF2ue1FHVo0qo65cN8sGvgFNg
+	 MLnovxsJC3frSEM0xkvvebsB0QExV0Zzk3n/vYc/YBhQ/Tmb2wvKCY/j9jZAWpdGVFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Q3ttv1J1;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J08fJ5rX;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C2C6606A336;
-	Thu,  3 Dec 2026 16:59:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C2C6606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01F89606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:59:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01F89606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=Q3ttv1J1
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=xfE4jWkrFosHlNxDLWwSiv/qz9aJnPoDp2su6s/Fauc=; b=Q3ttv1J15vfhYReee7SD+6Ck46
-	L5g3chOXSMcE0c1w2Se9kF5O9vaEvPnMeUR+7mLenxrEGWf2HIVi3VRU6vxTuU28/Q7MpUM2CNwZz
-	lnof94b+vASY5vfFj2pMiH7t/Njq5rmS8oOIjZ67aPklkpIWyPOu/Z8F2wRRp4WdUOP91RpftGTW1
-	AD8+yz24yPoxFV4XxpjcGvPGwHtCNWk/vAQobVPXrpv3bQFqv1NuXJ2DI1Y7Bh3UzWPCKKsgDsBRy
-	0CJQ+VNSJ51jX6+3lk2csKxurgCEOpHS8yh/HnDLeqicX7BXi8O8hITsKo5MAMzXWlj/02zQoHslp
-	qORmqrOw==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZA97-00000007SnR-19ts;
-	Thu, 03 Dec 2026 16:59:01 +0000
-Date: Thu, 3 Dec 2026 16:59:01 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: Carol L Soto <csoto@nvidia.com>
-Cc: jack@suse.cz, akpm@linux-foundation.org, linux-fsdevel@vger.kernel.org,
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-	John Hubbard <jhubbard@nvidia.com>
-Subject: Re: [PATCH v2] mm/filemap: bring a folio uptodate if all blocks
- below EOF are uptodate
-Message-ID: <axGf1SvDeY8TGboC@casper.infradead.org>
-References: <20261201212140.1168851-1-csoto@nvidia.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=J08fJ5rX
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b597143a81so5172323c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 08:59:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796317175; x=1796921975; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
+        b=J08fJ5rXnC/qL9XWHc01g5OtGG1D3jKpl+yJMGmCeQSTtmMFtD54jzPSiljJsVfYsd
+         Nw+JrTrXBpr+EWfMeyros3cwnBIHpD7NFNn7FucBlUhOSr64PXqwxN8TSQW4JrtHdZ6T
+         +9xmEwLzHqhTtXtEcagun3Oz/zf+ZD6bX1vK6JAKEhjk32GWQzIxa1URIhmpOT4Pil/p
+         8RnOS3vPgkmLuDrLeybbOzuVpWQrh/Le7ulQc510SnOkJEriQvUM2W2fgtdEGaEdrs/x
+         5V/4sOSu2UbPg+N0dhPsWK5TSmRaC5Fh070TnUg9GWuORtbhGNp1X+S5iFG7UjqvUdLW
+         iZkQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796317175; x=1796921975;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lFx++ui8TqwA+J9uJARKS1H78lHSD2u0EiLmb39DSbo=;
+        b=wuL8AWi3GmVmzQKEAEKKwAJaZzYPxOnTp2lOOmTibXQBO/n9iv43hFcqoBMmFIDL2H
+         XOFP8kIAjI2QrcBSUyW/J2Bansu+nIddttAuewh8vS6QmxvmT3Un+KnFdqJ+cR/p4q2m
+         378hKy2VYFWmov4gR5uczKWa8GyyVIVIlatYApXqqSn6GNZA9Gk+frf1OuQeyEEc+VZu
+         ud4wH5es5Fdy2sSJiZWteMST1QGrnzU4NkM78vz/UDKgWXL/NqpkbE9kEG2Kv4ByGow/
+         bbt0MHQDZlLJrBQoHYa0oaWqw9vDWsfEJsGNCUrYlUWN8E93JiDzTlLeUr36XrF5LMDz
+         uxZA==
+X-Forwarded-Encrypted: i=1; AL+hErEXBqdD1LYHSI/z6fZ4PrX9Dj1lB8NAOFmF45WLJFjdhzwEidicbEZbc6t1NdfmO8JRGedLvHx7S1i2xT4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9BG1eXJ/HDIdZrHl3UDwBoaa1s/00bzER8apk8g6tneV7c0uGv
+	vXXYDWfCqmpqiwNu3A38heI0RLGGRenfm/Ih8ybv6Q3ui4J1CqROYWqZHlvwWq0SO9Uu9ftCKS2
+	H/rOpYh+X/w==
+X-Received: from dlbrc1-n1.prod.google.com ([2002:a05:7022:ea81:10b0:1b2:649c:7a14])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b155:20b0:1b5:d170:5f01
+ with SMTP id a92af1059eb24-1b5d17087a5mr1432547c88.35.1796317174780; Thu, 03
+ Dec 2026 08:59:34 -0800 (PST)
+Date: Thu,  3 Dec 2026 08:59:30 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,30 +75,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261201212140.1168851-1-csoto@nvidia.com>
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203165930.404266-1-irogers@google.com>
+Subject: [PATCH net v2] tipc: validate peer address attributes in tipc_nl_peer_rm()
+From: Ian Rogers <irogers@google.com>
+To: Jon Maloy <jmaloy@redhat.com>, Tung Quang Nguyen <tung.quang.nguyen@est.tech>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Simon Horman <horms@kernel.org>, netdev@vger.kernel.org, 
+	tipc-discussion@lists.sourceforge.net, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, Elkin Cruz <elkin@google.com>, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 01, 2026 at 01:21:40PM -0800, Carol L Soto wrote:
-> When a filesystem block is smaller than a folio, a write that ends
-> before the last block of a new folio leaves the folio partially
-> uptodate. The write marks its own blocks uptodate and leaves PG_uptodate
-> clear. With 64 KiB pages and 4 KiB blocks, a 1280-byte write to a new
-> file is such a write.
+tipc_nl_peer_rm() documents TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID as
+mutually exclusive ways to identify the peer to remove, but checks them
+in two independent if-blocks with no fallback. If a TIPC_NL_PEER_REMOVE
+netlink request contains an empty nested TIPC_NLA_NET attribute (or only
+unrelated TIPC_NLA_NET_* attributes), 'addr' stays uninitialized on the
+stack and is passed to in_own_node() and tipc_node_find(). If both
+attributes are present, TIPC_NLA_NET_NODEID silently overwrites the
+address parsed from TIPC_NLA_NET_ADDR.
 
-Thanks, Carol.  This is a really interesting corner case, and it's a
-legitimate performance prblem that's worth fixing.
+Return -EINVAL when both attributes are supplied or when neither is
+present.
 
-I don't like the particular solution you've chosen, partly because I don't
-like spreading the 'may_read' information into the helper, but also because
-callers that set one of these flags are supposed to have a fallback.  eg,
-io_uring will use a helper thread to do the read_folio() call.  So if
-nginx switches to use io_uring, it's going to see the same contention
-on the folio lock because it'll always take the partially uptodate path.
+Found with Clang's -Wconditional-uninitialized on an x86_64 allyesconfig
+build; Gemini helped review the code path, draft the patch and commit
+message, and write the QEMU netlink test script. Without this patch on
+an unmodified kernel booted in QEMU (built with
+CONFIG_INIT_STACK_NONE=y, no kernel modifications or error injection),
+sending a TIPCv2 generic netlink TIPC_NL_PEER_REMOVE message with an
+empty nested TIPC_NLA_NET, with only TIPC_NLA_NET_ID, or with both
+TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID all fell through to
+tipc_node_find() and returned -ENXIO instead of -EINVAL.
 
-A solutioon that might be worth investigating is marking the folio uptodate
-in write_begin for the special case of an extending write.  We'll need to
-make sure we always zero the post-EOF tail of a page before it's mmaped,
-but we already do some of that to handle shared mmap writes beyond EOF.
+Build-tested with LLVM=1 W=1 (-Werror) and -Wconditional-uninitialized.
+Runtime-tested in QEMU with CONFIG_INIT_STACK_NONE=y,
+CONFIG_KCSAN_STRICT=y, and CONFIG_PROVE_LOCKING=y: all three malformed
+requests (plus zero TIPC_NLA_NET_ADDR and TIPC_NLA_NET_NODEID without
+TIPC_NLA_NET_NODEID_W1) return -EINVAL, unknown valid addresses/node IDs
+return -ENXIO, and live peer discovery plus offline peer removal
+('tipc peer remove address 1.1.2') over a veth pair between two network
+namespaces succeeds with no KCSAN or lockdep reports. No TIPC selftest
+exists under tools/testing/selftests/net/.
+
+Fixes: 43fcd906d9c1 ("tipc: support 128bit node identity for peer removing")
+Reviewed-by: Tung Nguyen <tung.quang.nguyen@est.tech>
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+
+Notes:
+    v2:
+      - Reproduced the unpatched behavior and runtime-tested the fix in QEMU
+        over TIPCv2 generic netlink and live veth/netns peer removal
+        (Paolo Abeni).
+      - Carried Reviewed-by from Tung Nguyen (code unchanged from v1).
+    
+    v1: https://lore.kernel.org/r/20261119170556.1518068-1-irogers@google.com
+
+ net/tipc/node.c | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/net/tipc/node.c b/net/tipc/node.c
+index 53b0993c2c23..d19ed94b8f41 100644
+--- a/net/tipc/node.c
++++ b/net/tipc/node.c
+@@ -2277,18 +2277,21 @@ int tipc_nl_peer_rm(struct sk_buff *skb, struct genl_info *info)
+ 	/* attrs[TIPC_NLA_NET_NODEID] and attrs[TIPC_NLA_NET_ADDR] are
+ 	 * mutually exclusive cases
+ 	 */
++	if (attrs[TIPC_NLA_NET_ADDR] && attrs[TIPC_NLA_NET_NODEID])
++		return -EINVAL;
++
+ 	if (attrs[TIPC_NLA_NET_ADDR]) {
+ 		addr = nla_get_u32(attrs[TIPC_NLA_NET_ADDR]);
+ 		if (!addr)
+ 			return -EINVAL;
+-	}
+-
+-	if (attrs[TIPC_NLA_NET_NODEID]) {
++	} else if (attrs[TIPC_NLA_NET_NODEID]) {
+ 		if (!attrs[TIPC_NLA_NET_NODEID_W1])
+ 			return -EINVAL;
+ 		*w0 = nla_get_u64(attrs[TIPC_NLA_NET_NODEID]);
+ 		*w1 = nla_get_u64(attrs[TIPC_NLA_NET_NODEID_W1]);
+ 		addr = hash128to32(node_id);
++	} else {
++		return -EINVAL;
+ 	}
+ 
+ 	if (in_own_node(net, addr))
+-- 
+2.56.1.911.g883d8bcb20-goog
 
