@@ -1,54 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796334486;
-	b=l0MR9V4BhYwBq1gwFo+k+UgN+ZgY3sjmVRFAdP6fn5k6AYBpnD3mv4Su9pDJ3joS9ah6
-	 5pXbkIeU5Z+hxmPUYoTAZp7x/aWV+tDCwWkx8o0evXZ1svD2kSGOQ9kDsINFVkhiKrDkv
-	 b2ktHqWd88sdgMmUVmffa4oNd3T5A/V5ZIRnQTtQawZ+JhQjvlruS3r5CcFWV9sYlfgNl
-	 aDcF8DA6opzWEkdhCLu2TkjcQVazjRp/ukJnyelItFsJpYCw1A1HV8kr4hfd572XNbkEt
-	 b2Y+lpncrcOCYuCMauq3on9w5SjoajBwGchY2109IhCiEz8JoVQnw5RsM9r9nWU9BNg==
+	t=1796334596;
+	b=qNmSGaaCddOUAcaYC1Kb8ctxGzmZQ7/B1xoE8dNHcGgtQJ3x9N09D0oGuP0YtKK8HkGp
+	 iNFJU3JK6y0ELkrKWc4Q2fY46sn3UZvz8LXsO4wAlmMW1bKPSpMloN03VWcgs/dRutKgO
+	 mvW63wD9/kRUeyQYqX+Y9UdkrXpweh+ck/23NOgNb5SyMbfDNRYHEp6rgADEByVZLXExP
+	 DqkYfRFkb8iVOLoHgtu3RZYsjQ202ebdx/Fnc2CQJNcHQsnX/vWeaQveYSQmyHEev44Fv
+	 FR7rwg13FOdoT5drIp6gNI3iJ7XjJ6LZ08yVJS4z+0F1FqDETyRRav5O2v54zUisPiw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334486;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=W0Fsa9Eeu337l51cV5nHmzvq/8r7kFkhXtTOWfhjHA0=;
-	b=ucPf6qFZkl3QjBBAchUimNvEv+4ZGRMO6JuQ+3GaZgBeahHBfCDcg7IbxWV5dWVC0oD/
-	 O3Xfqrf8RLi+GrTBHEF9WexlhgXYgLGjSBullUOydc+G2B2ihhf/q501zt4Qeauakv+VT
-	 Upid7HPCGtsOj0eBfUNEYt/3l7ZChtcTFGPWPhAD1g3IOP7q0W7T5A+XK8BaHJU2PUi1L
-	 f8gy/MOs2KMlQ6Wvn0UTpzkt+IMSdv4jQssqnoDhmRDKR5iIeJtd1hv0UWdChhxvDbyVB
-	 z/O2/ZVO+tzgMmfjJFDW7BZjKj+TX9aR1CCDSfqmmzK+9MgkZfnPSAamaKDz/gjoUmg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334596;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 User-Agent:Date:Message-ID:MIME-Version:Content-Type;
+	bh=YrHnEiAo9zOquepBOarHxAn+DPddMJKO614isEMXKoE=;
+	b=Of+3j4jyz3jKm3HlN3A82MGNt8utfR2iehQQ/U9Jz5BjK5Gx8wyzB8/6vkhjGrTmfA8h
+	 BEej3L865eL74IumfRIu+zeU8afYSGfqjhbnMy67bRa4ZfwPsHVr6fgzXjusA3DXlFOJg
+	 Nhrj8PwQi0VB00v4CVGmLDNBqVLo57b7Ws0/YljlEC6Z+3OezClvjiWJyHP/UtJqwisa+
+	 +Jgn9ZaGTBE6VVBuLGohCw2tqPuURSnil1SZ8sNTm7/ZyJ60OW0qPqgsjkKkecP96YU7S
+	 JCnK+Z/DZIlbs/oEva7UN30SaBUiJb+KVZvQiUca3WP8wo2VlhyeVFubU9/i9eM+1GQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL43UagP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2D0jP6S;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BD0606A322;
-	Thu,  3 Dec 2026 21:48:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0008B606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:49:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL43UagP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 637E11F000C2;
-	Thu,  3 Dec 2026 21:48:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P2D0jP6S
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AC41D1F000C2;
+	Thu,  3 Dec 2026 21:49:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796334486;
-	bh=W0Fsa9Eeu337l51cV5nHmzvq/8r7kFkhXtTOWfhjHA0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QL43UagPVc6C4nxnqFCsII93JQWAAVlwDuANa8JH/QVqNNINxlgcGqq208mI9lDCk
-	 WsplSexjOl5SJBOa3F93+xnJbf+KZTG0zyg+je3UN6s64nzXW+b0DIztVRLI+yHLrA
-	 FrStqcw+zcNGc8XB+loSkuD5gsT+JYwBZN+dg4b0ANs6y0L3Axi9QIzsRd5CNm412N
-	 Atf9ycBYVrWfaxVchlr28YZTgj10U7zA13v2Pdfj1vjcoQ46oUJiAlDDoB1ih6LlKV
-	 o8HR26EPqjt+uEJS4kYCy4WBoVFg8+AXtxXyhjIM7cJDW6CqvqceoFkdWvmeDAwxsS
-	 e8Be3N1qoFcRQ==
-Date: Thu, 3 Dec 2026 13:48:05 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: sashiko-reviews@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v13 2/5] riscv_cbqri: resctrl: Add cache allocation via
- capacity block mask
-Message-ID: <axHjlU_vABwrv6OJ@thelio>
-References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
- <20261203-dfustini-atl-sc-cbqri-dt-v13-2-eaa688b1624c@kernel.org>
- <sashiko-outbox-247572@kernel.org>
+	s=k20260515; t=1796334595;
+	bh=YrHnEiAo9zOquepBOarHxAn+DPddMJKO614isEMXKoE=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=P2D0jP6SCGh0WAoquwF03EyVctO7XHleEAFD6gYsfX/RrEpDmrtv03iLYlWuCgDR+
+	 z6ccfSH3g2bpPkZJRt0pIgLgNmYZ2t31GJC85moaha6bTNTbpmX6dcCjOaZTyhq7U9
+	 MQfqSTOy/UTdgRtINycrMcwG1T3PLs+Dyl3HJMg9GSCwqWVF3yAfsQC+SseF+NGZqq
+	 9xxMAObB4U41s9b1Ntak2udDOz8rDuznf75Iv3nOsDtmsulie2vOUgtYrwWOuFTxzj
+	 7E+vnc99CGt33OFx4BSx8NU+MkMcnHxoW9o6Py/tZ2x17g96O0hXedjIX1zyuExFhu
+	 MfdZpEEtDm9SA==
+From: Roman Gushchin <roman@kernel.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>,  Miaohe Lin
+ <linmiaohe@huawei.com>,  Naoya Horiguchi <nao.horiguchi@gmail.com>,  Mike
+ Rapoport <rppt@kernel.org>,  Pasha Tatashin <pasha.tatashin@soleen.com>,
+  Pratyush Yadav <pratyush@kernel.org>,  Alexander Graf <graf@amazon.com>,
+  David Hildenbrand <david@kernel.org>,  John Hubbard
+ <jhubbard@nvidia.com>,  Peter Xu <peterx@redhat.com>,  Xu Xin
+ <xu.xin@linux.dev>,  Chengming Zhou <chengming.zhou@linux.dev>,  Kairui
+ Song <kasong@tencent.com>,  Barry Song <baohua@kernel.org>,  Qi Zheng
+ <qi.zheng@linux.dev>,  Shakeel Butt <shakeel.butt@linux.dev>,  Axel
+ Rasmussen <axelrasmussen@google.com>,  Yuanchu Xie <yuanchu@google.com>,
+  Wei Xu <weixugc@google.com>,  Baoquan He <baoquan.he@linux.dev>,  Baolin
+ Wang <baolin.wang@linux.alibaba.com>,  Zi Yan <ziy@nvidia.com>,  Matthew
+ Brost <matthew.brost@intel.com>,  Joshua Hahn <joshua.hahnjy@gmail.com>,
+  Byungchul Park <byungchul@sk.com>,  Gregory Price <gourry@gourry.net>,
+  Ying Huang <ying.huang@linux.alibaba.com>,  Alistair Popple
+ <apopple@nvidia.com>,  Michal Hocko <mhocko@kernel.org>,  David Rientjes
+ <rientjes@google.com>,  Vlastimil Babka <vbabka@kernel.org>,  Harry Yoo
+ <harry@kernel.org>,  Hao Li <hao.li@linux.dev>,  Christoph Lameter
+ <cl@gentwo.org>,  Roman Gushchin <roman.gushchin@linux.dev>,  Chris Li
+ <chrisl@kernel.org>,  Kemeng Shi <shikemeng@huaweicloud.com>,  Nhat Pham
+ <nphamcs@gmail.com>,  Youngjun Park <youngjun.park@lge.com>,  "Liam R.
+ Howlett" <liam@infradead.org>,  Nico Pache <nico.pache@linux.dev>,  Ryan
+ Roberts <ryan.roberts@arm.com>,  Dev Jain <dev.jain@arm.com>,  Lance Yang
+ <lance.yang@linux.dev>,  Usama Arif <usama.arif@linux.dev>,  Kiryl
+ Shutsemau <kas@kernel.org>,  Dennis Zhou <dennis@kernel.org>,  Tejun Heo
+ <tj@kernel.org>,  Johannes Weiner <hannes@cmpxchg.org>,  Yosry Ahmed
+ <yosry@kernel.org>,  Muchun Song <muchun.song@linux.dev>,  Suren
+ Baghdasaryan <surenb@google.com>,  Pedro Falcato <pfalcato@suse.de>,  Jann
+ Horn <jannh@google.com>,  Rik van Riel <riel@surriel.com>,  Jason
+ Gunthorpe <jgg@ziepe.ca>,  linux-mm@kvack.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 09/17] MAINTAINERS: remove inactive slab reviewers
+In-Reply-To: <20261201-cleanup-inactive-mm-maintainers-v1-9-a20c7610600e@kernel.org>
+	(Lorenzo Stoakes's message of "Tue, 01 Dec 2026 18:59:01 +0000")
+References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
+	<20261201-cleanup-inactive-mm-maintainers-v1-9-a20c7610600e@kernel.org>
+User-Agent: mu4e 1.12.15; emacs 30.2
+Date: Thu, 03 Dec 2026 21:49:54 +0000
+Message-ID: <7ia4h5gughkt.fsf@castle.c.googlers.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,170 +89,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-247572@kernel.org>
+Content-Type: text/plain
 
-On Thu, Dec 03, 2026 at 10:27:02AM +0000, sashiko-bot@kernel.org wrote:
-> Thank you for your contribution! Sashiko AI review found 3 potential
-> issues to consider:
-> - [Medium] riscv_cbqri: data race on cpu_srmcfg_default in
->   __switch_to_srmcfg()
-> - [Medium] riscv_cbqri: uncached MMIO polling in
->   resctrl_arch_get_config()
-> - [Low] riscv_cbqri: include asm/cpufeature.h instead of empty
->   linux/cpufeature.h
-> --
-> 
-> commit 21e413228d8cd3e68495d3d480940fdf4b9ecd1e
-> Author: Drew Fustini <fustini@kernel.org>
-> 
-> riscv_cbqri: resctrl: Add cache allocation via capacity block mask
-> 
-> This commit wires RISC-V CBQRI capacity controllers into resctrl as L2
-> and L3 cache allocation resources and creates control domains via CPU
-> hotplug callbacks.
-> 
-> > diff --git a/drivers/resctrl/cbqri_resctrl.c b/drivers/resctrl/cbqri_resctrl.c
-> > new file mode 100644
-> > index 0000000000000..997dcb0a85766
-> > --- /dev/null
-> > +++ b/drivers/resctrl/cbqri_resctrl.c
-> > @@ -0,0 +1,873 @@
-> 
-> [ ... ]
-> 
-> > +#include <linux/cpu.h>
-> > +#include <linux/cpufeature.h>
-> > +#include <linux/cpuhotplug.h>
-> 
-> [Severity: Low]
-> Should this include asm/cpufeature.h instead of linux/cpufeature.h?
-> 
-> Everything in include/linux/cpufeature.h is guarded by
-> CONFIG_GENERIC_CPU_AUTOPROBE, which RISC-V does not select, so this
-> include expands to nothing.  cbqri_arch_late_init() currently sees
-> riscv_isa_extension_available() only through an accidental transitive
-> include via asm/cmpxchg.h, which could break if those headers change.
+"Lorenzo Stoakes (ARM)" <ljs@kernel.org> writes:
 
-This is valid. I will use asm/cpufeature.h in next rev.
+> Over the past 12 months 333 series touched the slab entry, drawing 1,487
+> replies.
+>
+> Roman Gushchin - 2 replies.
+> Christoph Lameter - 7 replies.
+> David Rientjes - 5 replies.
+>
+> Remove all three as reviewers.
 
-> > +void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 rmid)
-> > +{
-> > +	u32 srmcfg = FIELD_PREP(SRMCFG_RCID_MASK, closid) |
-> > +		     FIELD_PREP(SRMCFG_MCID_MASK, rmid);
-> > +
-> > +	WRITE_ONCE(per_cpu(cpu_srmcfg_default, cpu), srmcfg);
-> > +}
-> 
-> [Severity: Medium]
-> Can this WRITE_ONCE() to cpu_srmcfg_default race with the plain read in
-> __switch_to_srmcfg()?
-> 
-> When a resctrl group is removed, rdtgroup_rmdir_ctrl() calls
-> resctrl_arch_set_cpu_default_closid_rmid() remotely for each CPU in
-> rdtgrp->cpu_mask before sending the synchronizing IPI:
-> 
-> CPU0                                CPU1
-> rdtgroup_rmdir_ctrl()
->   resctrl_arch_set_cpu_default_closid_rmid(1, ...)
->     WRITE_ONCE(cpu_srmcfg_default)
->                                     switch_to()
->                                       __switch_to_srmcfg()
->                                         __this_cpu_read(cpu_srmcfg_default)
->                                           <-- data race
-> 
-> On RISC-V, __this_cpu_read() expands via raw_cpu_generic_read() to a plain
-> dereference without READ_ONCE().  Beyond triggering KCSAN, the compiler may
-> reload default_srmcfg between updating cpu_srmcfg and writing CSR_SRMCFG,
-> leaving the cached CSR value out of sync with hardware.
-> 
-> Reading cpu_srmcfg_default with READ_ONCE(*this_cpu_ptr(&cpu_srmcfg_default))
-> in __switch_to_srmcfg() would pair properly with this WRITE_ONCE().
-
-This is not a problem in practice because update_closid_rmid() runs
-resctrl_arch_sched_in() on those cpus right after the write. However, it
-wouldn't hurt to use READ_ONCE() in the next revision so that it pairs
-with the WRITE_ONCE() as x86 does.
- 
-> > +int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
-> > +{
-> > +	struct resctrl_staged_config *cfg;
-> > +	enum resctrl_conf_type t;
-> > +	struct rdt_ctrl_domain *d;
-> > +	int err = 0;
-> > +
-> > +	/* Walking r->ctrl_domains, ensure it can't race with cpuhp */
-> > +	lockdep_assert_cpus_held();
-> > +
-> > +	list_for_each_entry(d, &r->ctrl_domains, hdr.list) {
-> > +		for (t = 0; t < CDP_NUM_TYPES; t++) {
-> > +			cfg = &d->staged_config[t];
-> > +			if (!cfg->have_new_ctrl)
-> > +				continue;
-> > +			err = resctrl_arch_update_one(r, d, closid, t, cfg->new_ctrl);
-> > +			if (err)
-> > +				return err;
-> > +		}
-> > +	}
-> > +	return err;
-> > +}
-> > +
-> > +u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
-> > +			    u32 closid, enum resctrl_conf_type type)
-> > +{
-> > +	struct cbqri_resctrl_dom *hw_dom;
-> > +	struct cbqri_controller *ctrl;
-> > +	u32 at;
-> > +	u32 val;
-> > +	int err;
-> > +
-> > +	hw_dom = container_of(d, struct cbqri_resctrl_dom, resctrl_ctrl_dom);
-> > +	ctrl = hw_dom->hw_ctrl;
-> > +	val = resctrl_get_default_ctrl(r);
-> > +
-> > +	if (!r->alloc_capable)
-> > +		return val;
-> > +
-> > +	switch (r->rid) {
-> > +	case RDT_RESOURCE_L2:
-> > +	case RDT_RESOURCE_L3:
-> > +		at = (type == CDP_CODE) ? CBQRI_CONTROL_REGISTERS_AT_CODE :
-> > +					  CBQRI_CONTROL_REGISTERS_AT_DATA;
-> > +		err = cbqri_read_cache_config(ctrl, closid, at, &val);
-> > +		if (err < 0)
-> > +			val = resctrl_get_default_ctrl(r);
-> > +		break;
-> > +	default:
-> > +		break;
-> > +	}
-> > +
-> > +	return val;
-> > +}
-> 
-> [Severity: Medium]
-> Will calling cbqri_read_cache_config() on every resctrl_arch_get_config()
-> cause severe latency spikes under cpus_read_lock() and rdtgroup_mutex?
-> 
-> Every schemata write holds cpus_read_lock() and rdtgroup_mutex while
-> parse_cbm() calls rdtgroup_cbm_overlaps() twice per domain.  Inside
-> __rdtgroup_cbm_overlaps(), resctrl_arch_get_config() is called for every
-> CLOSID up to closids_supported() (up to 4096 RCIDs) before checking whether
-> the CLOSID is allocated.
-> 
-> Because each call runs a mutex-serialized synchronous MMIO READ_LIMIT
-> command with busy polling instead of an O(1) memory lookup, a single
-> schemata write can issue thousands of MMIO round-trips and stall CPU
-> hotplug and concurrent resctrl operations.  Without a per-domain shadow
-> cache, resctrl_arch_update_domains() also unconditionally reprograms
-> hardware even when cfg->new_ctrl is unchanged.
-> 
-> Caching the configured CBM per domain and RCID in cbqri_resctrl_dom would
-> make resctrl_arch_get_config() an in-memory lookup and let
-> resctrl_arch_update_domains() skip unchanged domains.
-
-I don't think this is a practical issue. Ascalon has only 16 RCIDs. I
-don't expect there to be any platform with more than 100. If there ever
-is such a system, then we could implement an optimization at that point.
-
-Drew
+Acked-by: Roman Gushchin <roman@kernel.org>
+for removing me.
