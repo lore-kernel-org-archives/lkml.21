@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286507;
-	b=RRBLIqzxHGzmjD9bhHJ2fzXNFtAU+wKkvXdAzsztwnJlQHWLaB7QCBy+iX9kkTvQ25kI
-	 cHapjD/iUI+/j5sq4cvF+tbAJpMF0mudfvyJUCXfzsLyYZANFopKU+/ixUD8l3Xttcuy0
-	 SZN+dKq31tzc00pX2cZytjc07Z6zb4fXxq8I9XW3UKgISoRvkSs8HmW1egQJDgqnMgZur
-	 c3BmLaiR8ykAmEsV4pykdmPPHSumAgM/4pAsjzodZDfri9fnPKjMDqZkxIaLcHBzhyv+3
-	 0lTh+/cztyt1eW1AQmEe0sj8Sc1CteLTI/eTF0TNl/pAQeuHhThaUg47PDr+cCMNt0A==
+	t=1796286509;
+	b=oBxosuM8YdjN0dNw5/+jwsqo9R7kNpnrRi8ujCsJnUswbC7Yx+p81HCIZxPMEIh/D2PP
+	 clxzBMQ+xaUk597OcyW+KMpjzed+4/eUbE7c02OsUduNBGpBzcM7ipLZ5V5HuQy2iLre0
+	 EoD4+o3vqgkB5Iemws4tnaEhNtYy4j/fc0K73sFm34ETYfExD9CrIVEFAnO2xSIUl6wbd
+	 WKZxN8rxuivcvLBKlyZoDYcerOWYD6Urh9UlkQQL+b6b2icwLDY8GUoEdwuP2Ya/6jQZv
+	 lur3OuJSluCw5n667EmxeuyjYbCdGa/uCTMYSnmlo6qAlFPyu3B80Xo5M+X0kmjsY2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286509;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=w+PtdFsy9KA2mWi6qHJJufCMSJAzRZY1eWPEB2puXJs=;
-	b=o/DHx6iyYwNKIjJp9dcZa1VDGEby4cIywpZNEP3xnMk3ePNs6zFFW0Rzz3nqE9TePt1+
-	 EY2+kjMhZEx6ZF6je4/MzwC/fpJb+bNHJxOQXiXu54VvpR0k2B1YiuHuTAeV/IHUSrz7Y
-	 TLrQ7Jw0TXuB8dGUdVaa7YCGSLXjj3XUq5W301pz1j7j507DTUgjCj5T1MRwoBTw8fpAI
-	 e0mleapawynZJEjVJeoxJL7CaJ7/sHGQ/ZR8D4Vf/AYY5C/lmKgy2h7LMI0jJVuo9rYdu
-	 IKE6mIDRp95ZMKzoNBZj5pHzpreebVvxYEcnosF0OpMuWJjRjhA2s2I4wgBsxYmbo0Q==
+	bh=OqSi2+KBfFbrsTRNQeoydmEXh0lBKHZTA6jUXwCzaP4=;
+	b=33ufIw5xkyLiG0c1cJIcBl6gGfbRxxJRNa6qzcH0Xx+bWQ/Y+wRP0GVpofI6HzotF/Pp
+	 XbspMIs22NoJi6/UpqidP7Dolk4PlzoI62to6Vz9W4yP3ZTjfJXqi0byFwcvSqOvY/KBF
+	 NFTSw5N5qq3uMQipYlto4tsenJTP2oxmYzgRUgWVFVxGoKMsKg7fXoOn3B6LraqBm7610
+	 iM2iuzHdI/s+zNg9BDWHTokhVb9aW8sEwe7tBePjtIG+6apU9t7JI1X0l7urliEa7JYc0
+	 6ZMPCHnmgj2vE8pXHPcrqUUygknnEGuXmO0LuSNtcdqMrJDy6Q5wRRy1oMMnkzfwCOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7W0k9DM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVNzkDb+;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A34F3606A338;
-	Thu,  3 Dec 2026 08:28:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59C7606A690;
+	Thu,  3 Dec 2026 08:28:29 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7W0k9DM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DC3BB1F0089B;
-	Thu,  3 Dec 2026 08:28:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVNzkDb+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ACD531F0089A;
+	Thu,  3 Dec 2026 08:28:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286507;
-	bh=w+PtdFsy9KA2mWi6qHJJufCMSJAzRZY1eWPEB2puXJs=;
+	s=k20260515; t=1796286509;
+	bh=OqSi2+KBfFbrsTRNQeoydmEXh0lBKHZTA6jUXwCzaP4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T7W0k9DMe1gpQ6ceIOIqfvugYL9U1XVKeiMFpvOxc/j7L0ILzrLKg2ZZ0VNZKkU2a
-	 nTFrCVo6X8Jgnf9qfunUoyGPmrLYfsis7OsNzLx/MMMTXT+0UcUN4tswXV2pgpQfVp
-	 +cxoDf7VjjqlwSauPmrBHQdBn45O98OoqCuje4Tte9GgVb0hOaBOUUDGFaqPPVd1cx
-	 i0CVAighlgp3qrcJ7VSm6yVXZeyiU37YaiPo6A/gQNaqSrgscSjeGuFFDjdR8TMmOd
-	 VlfdRKkafKr1qDXFi0kGlgYtWeuNJafOpLEsustBhQMKDt0HCt0APpyaCQvxZbmqdt
-	 sKqHzIo4EOHHw==
+	b=KVNzkDb+wH/hCX28fI1QGoldy5NhC4QIByl2b2oLZcu5czoXlbL4+TDWFNPpPMy03
+	 SXFkUtJCkZVMWeqDTlbchW+88eyP7y+ZtCKU269eRDElQnd6G/E49esZzBUVd0icJE
+	 A3RlmsRO0iraxkMNH2aWkiSluHRFG9N9jDFB1rw8+/0Z+qxS2nVDXBxBhB5SPo0zLu
+	 0gPdnmuH/genbnqbDLkXXRXWmlPdn2M2FLCJg51T49VIFgGIN1m0sovj7ouren6zIg
+	 JhB1VIkRupgjp7y6uKAxJ8epUTQgX5XAMd3P6YoMdHvLMTR+GcZgYwy2QdqtWTtm0x
+	 85qN2ncPrLf9Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Bjorn Andersson <andersson@kernel.org>,
+	Chen-Yu Tsai <wens@kernel.org>,
 	Jassi Brar <jassisinghbrar@gmail.com>,
-	Kumar Gutta <vnkgutta@codeaurora.org>,
-	linux-arm-msm@vger.kernel.org,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Raghavendra Rao Ananta <rananta@codeaurora.org>
-Subject: [PATCH 06/10] mailbox: qcom-ipcc: Remove IRQ domain via devm to avoid ISR use-after-free
-Date: Thu,  3 Dec 2026 08:28:06 +0000
-Message-ID: <461b81989c852bbc9f1340e98f81dba49b828667.1796286447.git.lee@kernel.org>
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-sunxi@lists.linux.dev,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Samuel Holland <samuel@sholland.org>
+Subject: [PATCH 07/10] mailbox: sun6i-msgbox: Free IRQ before disabling clock on teardown
+Date: Thu,  3 Dec 2026 08:28:07 +0000
+Message-ID: <e17ca9554022bed48cc3b0878e7825ccaf7ba6a6.1796286447.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286447.git.lee@kernel.org>
 References: <cover.1796286447.git.lee@kernel.org>
@@ -68,94 +69,103 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-qcom_ipcc_probe() registers qcom_ipcc_irq_fn() using devm_request_irq(),
-but qcom_ipcc_remove() manually removes ipcc->irq_domain before devres
-frees the interrupt.  If an interrupt fires during unbind,
-qcom_ipcc_irq_fn() dereferences the freed IRQ domain.
+sun6i_msgbox_probe() requests the interrupt using devm_request_irq()
+before initialising mbox->controller and mbox->lock, while
+sun6i_msgbox_remove() manually calls mbox_controller_unregister() and
+clk_disable_unprepare() before devres frees the IRQ.  An interrupt
+arriving during probe failure or device removal can access unclocked
+MMIO registers or freed controller data in sun6i_msgbox_irq().
 
-Register irq_domain_remove() via devm_add_action_or_reset() immediately
-after irq_domain_create_tree() and drop qcom_ipcc_remove() so devres
-tears down the IRQ, mailbox controller, and IRQ domain in strict reverse
-order.
+Retrieve the IRQ via platform_get_irq() and register it with
+request_irq() after initialising mbox->controller and mbox->lock, then
+explicitly call free_irq() before disabling the clock in both the probe
+error path and sun6i_msgbox_remove().
 
-Fixes: fa74a0257f45 ("mailbox: Add support for Qualcomm IPCC")
-Closes: https://sashiko.dev/#/bug/linux-f9f9c7a3-ce00-42b7-9a78-843c2f3712eb
+Fixes: 25831c44b0b7 ("mailbox: sun6i-msgbox: Add a new mailbox driver")
+Closes: https://sashiko.dev/#/bug/linux-b10c9846-995f-40c3-a18c-97b9cb0d0611
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Bjorn Andersson <andersson@kernel.org>
+Cc: Chen-Yu Tsai <wens@kernel.org>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Kumar Gutta <vnkgutta@codeaurora.org>
-Cc: linux-arm-msm@vger.kernel.org
-Cc: Manivannan Sadhasivam <mani@kernel.org>
-Cc: Raghavendra Rao Ananta <rananta@codeaurora.org>
+Cc: Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-sunxi@lists.linux.dev
+Cc: Philipp Zabel <p.zabel@pengutronix.de>
+Cc: Samuel Holland <samuel@sholland.org>
 
- drivers/mailbox/qcom-ipcc.c | 26 +++++++++++---------------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+ drivers/mailbox/sun6i-msgbox.c | 22 +++++++++++++++-------
+ 1 file changed, 15 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/mailbox/qcom-ipcc.c b/drivers/mailbox/qcom-ipcc.c
-index 19fea341bd12..7481f88527d2 100644
---- a/drivers/mailbox/qcom-ipcc.c
-+++ b/drivers/mailbox/qcom-ipcc.c
-@@ -287,6 +287,11 @@ static int qcom_ipcc_pm_resume(struct device *dev)
- 	return 0;
- }
+diff --git a/drivers/mailbox/sun6i-msgbox.c b/drivers/mailbox/sun6i-msgbox.c
+index 1cbc4d478beb..4c5669035420 100644
+--- a/drivers/mailbox/sun6i-msgbox.c
++++ b/drivers/mailbox/sun6i-msgbox.c
+@@ -12,7 +12,6 @@
+ #include <linux/mailbox_controller.h>
+ #include <linux/module.h>
+ #include <linux/of.h>
+-#include <linux/of_irq.h>
+ #include <linux/platform_device.h>
+ #include <linux/reset.h>
+ #include <linux/spinlock.h>
+@@ -48,6 +47,7 @@ struct sun6i_msgbox {
+ 	struct clk *clk;
+ 	spinlock_t lock;
+ 	void __iomem *regs;
++	int irq;
+ };
  
-+static void qcom_ipcc_irq_domain_remove(void *data)
-+{
-+	irq_domain_remove(data);
-+}
+ static bool sun6i_msgbox_last_tx_done(struct mbox_chan *chan);
+@@ -255,11 +255,6 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
+ 	/* Disable all IRQs for this end of the msgbox. */
+ 	writel(0, mbox->regs + LOCAL_IRQ_EN_REG);
+ 
+-	ret = devm_request_irq(dev, irq_of_parse_and_map(dev->of_node, 0),
+-			       sun6i_msgbox_irq, 0, dev_name(dev), mbox);
+-	if (ret)
+-		goto err_disable_unprepare;
+-
+ 	mbox->controller.dev           = dev;
+ 	mbox->controller.ops           = &sun6i_msgbox_chan_ops;
+ 	mbox->controller.chans         = chans;
+@@ -271,14 +266,26 @@ static int sun6i_msgbox_probe(struct platform_device *pdev)
+ 	spin_lock_init(&mbox->lock);
+ 	platform_set_drvdata(pdev, mbox);
+ 
++	mbox->irq = platform_get_irq(pdev, 0);
++	if (mbox->irq < 0) {
++		ret = mbox->irq;
++		goto err_disable_unprepare;
++	}
 +
- static int qcom_ipcc_probe(struct platform_device *pdev)
- {
- 	struct qcom_ipcc *ipcc;
-@@ -324,31 +329,23 @@ static int qcom_ipcc_probe(struct platform_device *pdev)
- 	if (!ipcc->irq_domain)
- 		return -ENOMEM;
- 
-+	ret = devm_add_action_or_reset(&pdev->dev, qcom_ipcc_irq_domain_remove, ipcc->irq_domain);
++	ret = request_irq(mbox->irq, sun6i_msgbox_irq, 0, dev_name(dev), mbox);
 +	if (ret)
-+		return ret;
++		goto err_disable_unprepare;
 +
- 	ret = qcom_ipcc_setup_mbox(ipcc, pdev->dev.of_node);
- 	if (ret)
--		goto err_mbox;
-+		return ret;
- 
- 	ret = devm_request_irq(&pdev->dev, ipcc->irq, qcom_ipcc_irq_fn,
- 			       IRQF_TRIGGER_HIGH | IRQF_NO_SUSPEND |
- 			       IRQF_NO_THREAD, dev_name(&pdev->dev), ipcc);
- 	if (ret < 0)
--		goto err_mbox;
-+		return ret;
- 
- 	platform_set_drvdata(pdev, ipcc);
+ 	ret = mbox_controller_register(&mbox->controller);
+ 	if (ret) {
+ 		dev_err(dev, "Failed to register controller: %d\n", ret);
+-		goto err_disable_unprepare;
++		goto err_free_irq;
+ 	}
  
  	return 0;
--
--err_mbox:
--	irq_domain_remove(ipcc->irq_domain);
--
--	return ret;
--}
--
--static void qcom_ipcc_remove(struct platform_device *pdev)
--{
--	struct qcom_ipcc *ipcc = platform_get_drvdata(pdev);
--
--	irq_domain_remove(ipcc->irq_domain);
+ 
++err_free_irq:
++	free_irq(mbox->irq, mbox);
+ err_disable_unprepare:
+ 	clk_disable_unprepare(mbox->clk);
+ 
+@@ -290,6 +297,7 @@ static void sun6i_msgbox_remove(struct platform_device *pdev)
+ 	struct sun6i_msgbox *mbox = platform_get_drvdata(pdev);
+ 
+ 	mbox_controller_unregister(&mbox->controller);
++	free_irq(mbox->irq, mbox);
+ 	/* See the comment in sun6i_msgbox_probe about the reset line. */
+ 	clk_disable_unprepare(mbox->clk);
  }
- 
- static const struct of_device_id qcom_ipcc_of_match[] = {
-@@ -363,7 +360,6 @@ static const struct dev_pm_ops qcom_ipcc_dev_pm_ops = {
- 
- static struct platform_driver qcom_ipcc_driver = {
- 	.probe = qcom_ipcc_probe,
--	.remove = qcom_ipcc_remove,
- 	.driver = {
- 		.name = "qcom-ipcc",
- 		.of_match_table = qcom_ipcc_of_match,
 -- 
 2.56.1.911.g883d8bcb20-goog
 
