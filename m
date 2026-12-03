@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291606;
-	b=mJEXS4F2+R8V9NlJnCLR9xzMp8jEt1XDo52gwGe2BLzp7rONeh2shhyg80Q0Z0EbGJlp
-	 prFWJtWBEHcF2Y/6pAiH/JIbIc2k0ATa7e4ouaHMaEo4v8S05BiRcbRYz4ggX9E36JDF+
-	 F0k+QsX+AcHWt9QjExzpN6vj/8mw6dcDpgZ25OubK+mCDotiH+vr7jMqe1Tm9g60qT5t5
-	 oZYDtSX1ch9Csga9CQc8Vn+R/dKIU+gfVFgjHyTgwjYGmoI2P8tzIZ4vfeEmRYELABVy+
-	 gdLXSxVE1DRmRsEa738quSk8JfZ5pZMDwSj8hnTQjrrKc2oz0xKPzPbG/JqwZ6oynvg==
+	t=1796291618;
+	b=kUivo2m6jJCF87+kUZ4qmF5Sh/i6HdKyI2Mipzx894PdmQhkmM0XiRwWHQ/cPit4r5cq
+	 8n0ff40I0a7LNx/z3vxI02f7JIJp4bM9Tsf1xhfMeSjUDywjtv2Zq1p6eNcvNaJBcQCel
+	 uZEJg/KtzyO4lLIDjFsKRwC0A6QKHEBXgCnjvLnVYlBJgJf5g0FKTU5deu2cSKOwkcRLC
+	 B6r/y5XP+l4kPP3rIvt1p0kBKNiD0nynZ1W52TGDjcUiEm6Kb4iLvCAvpzw8Xw74Pes9O
+	 FMXFSjYGIZJzUKelyiiKkaKoUcQhINwRsQuRxfxBbey1NZllz2wjuDz9bfot3LX2z4Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291606;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DitWT76IqiTpYINI2gNTsviX09T89byhvTm4mxLIyps=;
-	b=iCMY6ebLJwYdjn5IoyuFarp1NvWEb1oN/e+SHHGxDv7D2pg6B9QHtDumTFHJgVaO4fwd
-	 o3CAS+R7l7g1Z+5slarIHAfM7JmdMRgfTEm9oJC1EvosHKEy3I3vAq8fXvjEHrJOKXIwA
-	 lUKcl+NpknEF1ihQtSA+Cr3OSCoNHXmvprkIU2296/zBzdi8Pn+cPQiiR/f9XXEdFIvP1
-	 CNm/+k4ucLEvBTTtvp0ETRvRfdpY1a6PnDEd1ufSo50cg7ic/j4ItroxtkduX6zeBOYEz
-	 UodPvN0Os7FcluHMJz7+RSOOfnKLv+P+9wNUX38nD2dVfTMDjaxuCOWyOPY1AjQk2kg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291618;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+	b=D5MsFynp4+xDVZIXwtLa5/Rjg/8a0ydSGosDKR3yPRtQuiASvDEIPW4JQ3sNQAtvXwYV
+	 ohO/5HeZ0DwJoDXj0kvhg2934p/Pm6p+WnyZw+XMizMHKFrHLiCFhEsrEf9uN8N+wP3/a
+	 rwmiH4zWFP0wEdipZ2pGy75Q9tzCCsWTJWrVaqzdBa7VWg6ycjLsk52FFINFSNgEwVPIt
+	 /s7gKuiaTgiblOB05kshZHgmZbIGcaVz4+erZqPrJwmd9wwf2UD0QgyjJqAYSxKM1Gv/6
+	 xPbYDF/IwvrOEt/VfLoIdOquu547V4NLLoye0UZGvKLc4ks1X+4KZ204tnWGVk4w6Wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dsc2wqlS;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C16F6606A691
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:53:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C16F6606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=dsc2wqlS
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 32FE71516;
-	Thu,  3 Dec 2026 01:53:22 -0800 (PST)
-Received: from login2.euhpc2.arm.com (login2.euhpc2.arm.com [10.58.100.22])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 4CF0F3F7D8;
-	Thu,  3 Dec 2026 01:53:23 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796291604; bh=uGG2RN61rxhzV6S2MSL8FapLngPOSsyVrZYrkgqm9pc=;
-	h=From:To:Cc:Subject:Date:From;
-	b=dsc2wqlSuc6Td0cLEqxeONeq3uTKCaXvlkrPLcttncg8EfDFSsIvrHRN68VgyJAlk
-	 am8icdu5/MqBZCU18A1gpQ15Zb91uy7s1pfG70ackSn7g31SMljrRgfHOiuvo4cbgP
-	 s/YqZXoud5OK8g+5J5y5TbLWYXElehmlqQDx2ndE=
-From: Vladimir Murzin <vladimir.murzin@arm.com>
-To: linux-arm-kernel@lists.infradead.org
-Cc: linux-kernel@vger.kernel.org,
-	radu@rendec.net,
-	tglx@kernel.org,
-	lpieralisi@kernel.org,
-	maz@kernel.org
-Subject: [PATCH] irqchip/gic-v3: Rename nmi to pseudo_nmi
-Date: Thu,  3 Dec 2026 09:52:24 +0000
-Message-Id: <20261203095224.110598-1-vladimir.murzin@arm.com>
-X-Mailer: git-send-email 2.24.0
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9BD1D606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:53:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9BD1D606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a9be758734so9024682f8f.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:53:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=resnulli.us; s=google; t=1796291611; x=1796896411; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+        b=EUc2kwwJMPr+JNzEOIzZfiRA4wnMgJ854VNbDz1dOk7omS35+0nWHzBRlckiR/XtKU
+         m4+yoYkN4LhvKLmATlxULXFBElQOfPDI0+comWCQQUaFyL5ZmqO8Cf7wIrnJFa0b+UOy
+         htSPdPAxHjQVNqQHsP2k/68XmgFtQtlo8qvVvSPj5eM77iBQyXe/lSH6YUBAx4xk8lLr
+         9S5bVEs23pd5aQPgLZBl4Hgu/zVzZOuhcjgFSrVaT3x7SepatASFJjzG9fa3cep92cS4
+         V/oJCP7FAd8Ig5Bvv0ensTuFy5QmobLxAbsjNJiVx6XLNyVDhu4PSR/CWbOGwRdL4HeA
+         W9mw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796291611; x=1796896411;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LlB+imsVQh/q3gTLv5fXxRflRqbhTrodQ3P0dMl6D2I=;
+        b=c+yChEFFmx1ZMySKq3rZ0LIPSeOVDnCPGLyea4eiKW3MEJcdKedTemX8oMVLlQjUoK
+         IaWjSf2oj0WXupYUAH91IXdj7ZMZEHSe1XSC5KPsd9180DZk+zKUMPBTkbY+SKeLqiG+
+         jcs8iUi6PB1BO1rJwL/DQRcc3mbr+4NIrfFdUax9DBOkE9oFsu6U4G1epXLH03PHy/QS
+         X7WmOGIZtYquiIgSclCBZpdaq+/sMudse44JspbYMbqbpzjj3OdaAROUX5FEIZ911xaf
+         wYuEvROVgt+dQ6XDy2UnJn9BtvbcBQTuvQ33XgF7v3dAenoxgAe1dpoZINvlCQ6VyDYe
+         lcJA==
+X-Forwarded-Encrypted: i=1; AL+hErFE5QTStDj8Tj/O67IFLaBOEQVdrjGupfIbdayy7YXD1GX3vde61NafDCWnKtG4O2Y07CYPS5qyx+haLFk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8TTFFC26RJs7yStkAeFtmWJdKsXJPpdXImtSZvsxn01is8O/+s
+	Rk1XRPOB1QgNgPxVPpoXC7zUjQrnLAR0kRy4LVkTBgjl5uLSonaDZTTu8Y7KhilzqX0=
+X-Gm-Gg: AZFdTZfwQHs8yV8Q3172yTnc7btmlcywa7lgp8iQeAUQ721oM2SISt7OF/LOi7nBZl9
+	MREhuIji2KRePX3XbNYG8UaBhpIuijKtLSSvldX2U7f1eYOXyEp+sc8NsmrzcM0Lt9ot+LdgGrI
+	WjfSjmqL4iqdtvOGaVejGQ7QL6y4ZpsCPd8HLJJblu6obT+ENwDLx434NT8iSvAUdVF1xzWxS7b
+	5e4faaCyRDHnmQL6Oxhq+9o2evzIlxeyQVxJn0oHOMhW6oeZ4/4Eodr/Eprk93WD8ICpV+K1Msq
+	AGpkvUGYrshRqxlypjrMh8c0YpGSVEJ7w5t7fFGiX5XxeqLEUmpfrwMuW8V7V39/0EIjBvI+N4D
+	bUOQtP1x11l6YHwJ5vBoyTP6i76W90/tCYttS59ZQeiVufh2BUsE8SZrV6SumgZz/BFdoEFbdhf
+	tk5zd7/hd3IK1AH0yDdHeI8XkVDOJTgd5v3QYj/e9XoZx+XmZYYdhtybuel00Hjz9XzDT/69Lad
+	6PVmQAccOrkO+2NvHp9TI0zqPPB1kjf0EAxlqwEbNq4p7LY30cy5MzSLavzB61k3rd19LWFGJhJ
+	Kscri5OKx3U46Ro26ez8rn14xyuriS1zCp25ink=
+X-Received: by 2002:a05:6000:4b1e:b0:48c:7143:610c with SMTP id ffacd0b85a97d-4abb2910b8fmr79230515f8f.36.1796291610743;
+        Thu, 03 Dec 2026 01:53:30 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm5027600f8f.59.2026.12.03.01.53.30
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:53:30 -0800 (PST)
+Date: Thu, 3 Dec 2026 10:53:26 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Jarkko Sakkinen <jarkko@kernel.org>
+Cc: Jason Gunthorpe <jgg@nvidia.com>, linux-coco@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, linux-api@vger.kernel.org, x86@kernel.org, kvm@vger.kernel.org, 
+	linux-doc@vger.kernel.org, david.quigley@intel.com, lukas@wunner.de, ksinyuk@kernel.org, 
+	rodrigo.vivi@intel.com, cedric.xing@intel.com, sameo@meta.com, drdeeglaze@gmail.com, 
+	James.Bottomley@hansenpartnership.com, aik@amd.com, jpiotrowski@nvidia.com, qinkun@google.com, 
+	pgonda@google.com, jic23@kernel.org, alistair.francis@wdc.com, ankita@nvidia.com, 
+	suzuki.poulose@arm.com, kas@kernel.org, rick.p.edgecombe@intel.com, 
+	elena.reshetova@intel.com, dave.hansen@linux.intel.com, 
+	sathyanarayanan.kuppuswamy@linux.intel.com, peter.fang@intel.com, zohar@linux.ibm.com, yeoreum.yun@arm.com, 
+	aneesh.kumar@kernel.org, dave.jiang@intel.com, nik.borisov@suse.com, 
+	sergii.dmytruk@3mdeb.com
+Subject: Re: [PATCH RFC v2 8/9] attestation: Add the TDX family specification
+ and generated files
+Message-ID: <axE7wbSd4S7dVTV2@FV6GYCPJ69>
+References: <20261113160838.2512652-1-jiri@resnulli.us>
+ <20261113160838.2512652-9-jiri@resnulli.us>
+ <20261202201130.GA1083313@nvidia.com>
+ <axCOTHnGiBPYWppc@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,142 +106,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <axCOTHnGiBPYWppc@kernel.org>
 
-From: Lorenzo Pieralisi <lpieralisi@kernel.org>
+Wed, Dec 02, 2026 at 10:31:56PM +0100, jarkko@kernel.org wrote:
 
-Currently, the terms "NMI" and "pseudo-NMI" are used
-interchangeably. That creates confusion with upcoming FEAT_GICv3_NMI
-support. Rename helper functions and variables related to pseudo-NMI
-to make the code paths clearer and more explicit.
+[..]
 
-Signed-off-by: Lorenzo Pieralisi <lpieralisi@kernel.org>
-Signed-off-by: Mark Brown <broonie@kernel.org>
-Signed-off-by: Ada Couprie Diaz <ada.coupriediaz@arm.com>
-Signed-off-by: Vladimir Murzin <vladimir.murzin@arm.com>
-Reviewed-by: Jinjie Ruan <ruanjinjie@huawei.com>
-Tested-by: Jinjie Ruan <ruanjinjie@huawei.com>
----
- drivers/irqchip/irq-gic-v3.c | 28 ++++++++++++++--------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+>
+>One more why that came to mind from this: why yaml? Not for or against;
+>I just have not found out so far where the roots are for that pick.
 
-diff --git a/drivers/irqchip/irq-gic-v3.c b/drivers/irqchip/irq-gic-v3.c
-index 94873646d46f..d9049c0679ff 100644
---- a/drivers/irqchip/irq-gic-v3.c
-+++ b/drivers/irqchip/irq-gic-v3.c
-@@ -87,7 +87,7 @@ static DEFINE_STATIC_KEY_TRUE(supports_deactivate_key);
- #define GIC_LINE_NR	min(GICD_TYPER_SPIS(gic_data.rdists.gicd_typer), 1020U)
- #define GIC_ESPI_NR	GICD_TYPER_ESPIS(gic_data.rdists.gicd_typer)
- 
--static bool nmi_support_forbidden;
-+static bool pseudo_nmi_support_forbidden;
- 
- /*
-  * There are 16 SGIs, though we only actually use 8 in Linux. The other 8 SGIs
-@@ -117,7 +117,7 @@ static bool nmi_support_forbidden;
-  * - Figure 4-7 Secure read of the priority field for a Non-secure Group 1
-  *   interrupt.
-  */
--static DEFINE_STATIC_KEY_FALSE(supports_pseudo_nmis);
-+static DEFINE_STATIC_KEY_FALSE(supports_pseudo_nmi);
- 
- static u32 gic_get_pribits(void)
- {
-@@ -187,7 +187,7 @@ static void __init gic_prio_init(void)
- 				pr_warn("Broken GIC integration, security disabled\n");
- 		} else {
- 			pr_warn("Broken GIC integration, pNMI forbidden\n");
--			nmi_support_forbidden = true;
-+			pseudo_nmi_support_forbidden = true;
- 		}
- 	}
- 
-@@ -514,10 +514,10 @@ static void gic_unmask_irq(struct irq_data *d)
- 	gic_poke_irq(d, GICD_ISENABLER);
- }
- 
--static inline bool gic_supports_nmi(void)
-+static inline bool gic_supports_pseudo_nmi(void)
- {
- 	return IS_ENABLED(CONFIG_ARM64_PSEUDO_NMI) &&
--	       static_branch_likely(&supports_pseudo_nmis);
-+	       static_branch_likely(&supports_pseudo_nmi);
- }
- 
- static int gic_irq_set_irqchip_state(struct irq_data *d,
-@@ -600,7 +600,7 @@ static int gic_irq_nmi_setup(struct irq_data *d)
- {
- 	struct irq_desc *desc = irq_to_desc(d->irq);
- 
--	if (!gic_supports_nmi())
-+	if (!gic_supports_pseudo_nmi())
- 		return -EINVAL;
- 
- 	if (gic_peek_irq(d, GICD_ISENABLER)) {
-@@ -628,7 +628,7 @@ static void gic_irq_nmi_teardown(struct irq_data *d)
- {
- 	struct irq_desc *desc = irq_to_desc(d->irq);
- 
--	if (WARN_ON(!gic_supports_nmi()))
-+	if (WARN_ON(!gic_supports_pseudo_nmi()))
- 		return;
- 
- 	if (gic_peek_irq(d, GICD_ISENABLER)) {
-@@ -806,7 +806,7 @@ static inline void gic_complete_ack(u32 irqnr)
- 
- static bool gic_rpr_is_nmi_prio(void)
- {
--	if (!gic_supports_nmi())
-+	if (!gic_supports_pseudo_nmi())
- 		return false;
- 
- 	return unlikely(gic_read_rpr() == GICV3_PRIO_NMI);
-@@ -913,7 +913,7 @@ static void __gic_handle_irq_from_irqsoff(struct pt_regs *regs)
- 
- static void __exception_irq_entry gic_handle_irq(struct pt_regs *regs)
- {
--	if (unlikely(gic_supports_nmi() && !interrupts_enabled(regs)))
-+	if (unlikely(gic_supports_pseudo_nmi() && !interrupts_enabled(regs)))
- 		__gic_handle_irq_from_irqsoff(regs);
- 	else
- 		__gic_handle_irq_from_irqson(regs);
-@@ -1164,7 +1164,7 @@ static void gic_cpu_sys_reg_init(void)
- 	/* Set priority mask register */
- 	if (!gic_prio_masking_enabled()) {
- 		write_gicreg(DEFAULT_PMR_VALUE, ICC_PMR_EL1);
--	} else if (gic_supports_nmi()) {
-+	} else if (gic_supports_pseudo_nmi()) {
- 		/*
- 		 * Check that all CPUs use the same priority space.
- 		 *
-@@ -1958,15 +1958,15 @@ static const struct gic_quirk gic_quirks[] = {
- 	}
- };
- 
--static void gic_enable_nmi_support(void)
-+static void gic_enable_pseudo_nmi(void)
- {
--	if (!gic_prio_masking_enabled() || nmi_support_forbidden)
-+	if (!gic_prio_masking_enabled() || pseudo_nmi_support_forbidden)
- 		return;
- 
- 	pr_info("Pseudo-NMIs enabled using %s ICC_PMR_EL1 synchronisation\n",
- 		gic_has_relaxed_pmr_sync() ? "relaxed" : "forced");
- 
--	static_branch_enable(&supports_pseudo_nmis);
-+	static_branch_enable(&supports_pseudo_nmi);
- 
- 	if (static_branch_likely(&supports_deactivate_key))
- 		gic_eoimode1_chip.flags |= IRQCHIP_SUPPORTS_NMI;
-@@ -2050,7 +2050,7 @@ static int __init gic_init_bases(phys_addr_t dist_phys_base,
- 	gic_prio_init();
- 	gic_dist_init();
- 	gic_cpu_init();
--	gic_enable_nmi_support();
-+	gic_enable_pseudo_nmi();
- 	gic_smp_init();
- 	gic_cpu_pm_init();
- 
--- 
-2.34.1
-
+The spec is input to a generator: the uAPI header, the kernel's
+schema tables, the user library, ctlvctl's tables and the ABI check
+all come out of it. So it has to be something a tool reads and a
+reviewer can still read in a patch, with comments. The kernel
+already writes its netlink specs and DT bindings in YAML, and the
+tools to check a file against a schema exist. Nothing deeper than
+that. Looks like the best fit for the job.
