@@ -1,54 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796261815;
-	b=URywiSS3Y4TwA8w4a4JD+FmFtWWlKO1x/Sox5p0NVmxG6AP5oqoJeJErmjZ8wT7HZ+tA
-	 OLNhNiJ5HxUnPrHftmUsAlbwsd0iLTRP3dSb06u5FuvKesgeyKc0//56dtPCw/3QCv4Gr
-	 ktqtuzbc4UreplrNKm3sZggSoPua9Rq3/fenIdRBZsHaFvIjsmgcyqeU0DRn6d+YZI8Vn
-	 xxAcUvpSqRFqpp0DAAHUEYF2C19pkPvTU51xxjN2V0SZQRBV9Lf9UX6FbdmvkedIzDFoH
-	 /PUqPVfsGf3vBuwIfWHlSj3iPnHcEXAjdb3Ad+vJnetNQQ7a46bnj0aQTlMavTG7TiA==
+	t=1796261915;
+	b=vK9mYUGLWZPDGAgEdhd17hrFSHJPqiEjMziKfSZtLNfAI2Hs1fcDy1OqZbRvcjhgCrv+
+	 0IM5tWvh8xncU68I5v5HWYB147pBGCLG2jMho0aH7OEoeUYyDlRTdIRPT6BgzFMAxAX9P
+	 jNc0h/RTN9EryM76A7xgDNXdVVESXejeceOPckqP34USG/SI8onWxqqLIO05YAq9PwpyB
+	 +R26D8CWJMgZhWLlDeaKx+NOmheGOBcGG+bS9vGzl8QuuZz/o0bXQk2kf0cz4WJDOYBWb
+	 P9SynXtl+Rufvo7bDfec4jnKcaaKqA2ldZY58Ad8vVeWNHOvEeUZd00mNmWXokHe6Eg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796261815;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796261915;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=OrtfAzXoDGwI8QDv6g5lUV3Js9aU4SzEDyZPLaVUoKc=;
-	b=QJ4Rvm26OE55t/8N8q28nBBzfjvsR0u1m5QuaOfhuSWC2ooX/pAIT9xZBuifA+nSfjRy
-	 iYzQWMQBIge+uUzQj4JObA7o5fvs4dAe30LcBMSDby/1ZZMXNrHWd1B+aqkrXbOUd57p5
-	 MQYImtVKzW0VdERBZO5V1fLEAX8HAsmRxTkz6gDDku3kdeT/a2KXdX6F2iEDg9s8YDohr
-	 TOm6SmG83I541gvC9tTOW3d6ncrK48QhHhC6yTNRm1q8nVB/pWSwZKyWnnX0BGvjiUun1
-	 1KlAh0qMQpcay5JUA2w/Ku62BFAl0HRpmdUasn8LfQI8qGwscsgJ+h+Otlp1oGovkWQ==
+	bh=Tst8YKkUhkM0og91+QK/5/iuoyDdYGn79eJcVyLUNXg=;
+	b=C3hXYrR9W+Xzc1zGjeBSCyBN+WxREKMUGoov+LSEv8/mFPzYvKRMS3tjaPQ03S7peLQW
+	 18ofySfVfpmEc8Zj1Z+XaNKyVlNHiD45AnyRYNhIzDTpuZGTWKnd968AnNmugquEOp/2V
+	 LAqJLHR2wEw1oalnRDICH8Ghat3vz+WLEqTHM0sXyc9P4pxaDzrpQEbFb/ICH+94ggvcw
+	 3vRuD2ho/eU9lR5D2+oVO2V1zaOKjZL0p+elqj6bFqcgNRreDezPqMpICdf9HusZYBoAM
+	 84MyALZp1xlljTF56dzkGnHyGYpobxyMRSa731d6xfl9Q6ozQfQnRQWLkSQxxHWVcNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idbt9LHB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bcRXo08Y;
+	arc=none smtp.remote-ip=115.124.30.112
+Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 830D0606A322;
-	Thu,  3 Dec 2026 01:36:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4849606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:38:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4849606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=idbt9LHB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DEF71F000C1;
-	Thu,  3 Dec 2026 01:36:54 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796261815;
-	bh=OrtfAzXoDGwI8QDv6g5lUV3Js9aU4SzEDyZPLaVUoKc=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=idbt9LHBg76dst7QluktuaV3EdIQnzvGaJDJLdVvJKXJ6LxpfkLpN82LP2Xno8k6h
-	 G3R6lFG98cQBCbUXMcMq7FFoZnRiy/VD2wBvrnF7K0iX6jGFX8ErjtjYiOgeLuKvwz
-	 yYwrV+B21csnDeGtFI/t9TE6N7aG1SOQ2qpDx+rc16PnnT++36Mj5vFnLHRsCc+7CH
-	 bRitjmoocc0U+jRcolxTZItYNh6n0USz9c/r1fFf7gUBj2sXlVO7VIX7xcuz7fzyNy
-	 wDEog97sEmXxM38FTR1QKe/BjoY2oivdU3sVL3OJDizSoElVKcFeByrZMsSI8EDJFk
-	 wC//+woeXn6uQ==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/3] tracing: Fix deadlock and UAF when rmdir races with backup autoremove
-Date: Thu, 03 Dec 2026 10:36:52 +0900
-Message-ID: <undine-1796261812648239141-4f2f2ab240bb45a9@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261202133510.4005dcf9@gandalf.local.home>
-References: <179622391385.9100.2915051158917183404.stgit@mhiramat.c.googlers.com> <179622394255.9100.293386091590852963.stgit@mhiramat.c.googlers.com> <20261202133510.4005dcf9@gandalf.local.home>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=bcRXo08Y
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1796261911; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=Tst8YKkUhkM0og91+QK/5/iuoyDdYGn79eJcVyLUNXg=;
+	b=bcRXo08YL/snO84+a0Vf0jMG2NeMP8CFMhSfPFt23M7N9eQb9e40sO6V4pLos8b098eRlo0We1jYZbTl3uOHx3Im3o4uQoBD6/NhBA55vryLbbCPuuss1YZJrf6DVhp+aczppgSqvGxt3UxmmqPvdjJ/FnLR8XxNcJ2puxtG8m4=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R111e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam011083073210;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XGCLwCm_1796261908;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGCLwCm_1796261908 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Thu, 03 Dec 2026 09:38:30 +0800
+From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+To: andre.przywara@arm.com
+Cc: mark.rutland@arm.com,
+	lpieralisi@kernel.org,
+	sudeep.holla@kernel.org,
+	salman.nabi@arm.com,
+	vvidwans@nvidia.com,
+	nirmoyd@nvidia.com,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH 1/4] firmware: smccc: lfa: Stop PRIME retry after completion
+Date: Thu,  3 Dec 2026 09:38:14 +0800
+Message-ID: <20261203013817.1215179-2-jiangtianfeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261203013817.1215179-1-jiangtianfeng@linux.alibaba.com>
+References: <20261102165421.3651202-1-andre.przywara@arm.com>
+ <20261203013817.1215179-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,322 +69,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-On Wed, 2 Dec 2026 13:35:10 -0500, Steven Rostedt <rostedt@goodmis.org> wrote:
-> On Thu,  3 Dec 2026 00:05:42 +0900
-> "Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-> 
-> > Fixes: eca33fdab47b ("tracing: Remove the backup instance automatically after read")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> > ---
-> >  kernel/trace/trace.c |   78 +++++++++++++++++++++++++++++++++-----------------
-> >  1 file changed, 51 insertions(+), 27 deletions(-)
-> > 
-> > diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> > index 5914b970b34e..f4aa6c06ee8a 100644
-> > --- a/kernel/trace/trace.c
-> > +++ b/kernel/trace/trace.c
-> > @@ -574,11 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
-> >  	tr->ring_buffer_expanded = true;
-> >  }
-> >  
-> > +static int __trace_array_destroy(struct trace_array *this_tr,
-> > +				 bool from_autoremove);
-> > +
-> >  static void trace_array_autoremove(struct work_struct *work)
-> >  {
-> >  	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
-> >  
-> > -	trace_array_destroy(tr);
-> > +	__trace_array_destroy(tr, true);
-> >  }
-> >  
-> >  static struct workqueue_struct *autoremove_wq;
-> > @@ -593,16 +596,6 @@ static void trace_array_kick_autoremove(struct trace_array *tr)
-> >  	}
-> >  }
-> >  
-> > -static void trace_array_cancel_autoremove(struct trace_array *tr)
-> > -{
-> > -	/*
-> > -	 * Since this can be called inside trace_array_autoremove(),
-> > -	 * it has to avoid deadlock of the workqueue.
-> > -	 */
-> > -	if (work_pending(&tr->autoremove_work))
-> > -		cancel_work_sync(&tr->autoremove_work);
-> > -}
-> > -
-> >  static void trace_array_init_autoremove(struct trace_array *tr)
-> >  {
-> >  	INIT_WORK(&tr->autoremove_work, trace_array_autoremove);
-> > @@ -8942,7 +8935,6 @@ static int __remove_instance(struct trace_array *tr)
-> >  			set_tracer_flag(tr, 1ULL << i, 0);
-> >  	}
-> >  
-> > -	trace_array_cancel_autoremove(tr);
-> >  	tracing_set_nop(tr);
-> >  	clear_ftrace_function_probes(tr);
-> >  	event_trace_del_tracer(tr);
-> > @@ -8972,39 +8964,71 @@ static int __remove_instance(struct trace_array *tr)
-> >  	return 0;
-> >  }
-> >  
-> > -int trace_array_destroy(struct trace_array *this_tr)
-> > +static int __trace_array_destroy(struct trace_array *this_tr,
-> > +				 bool from_autoremove)
-> 
-> Nit, but do not do the line break here. Without it, it's only 84
-> characters. We live in the 21st century now and we can have lines up to 100
-> characters.
+The PRIME retry flag is set after CALL_AGAIN but never cleared. Once
+firmware reports completion, the driver can keep issuing PRIME calls
+without sleeping or checking the timeout budget.
 
-OK.
+Return success immediately when CALL_AGAIN is clear, while retaining
+the existing timeout, signal and CANCEL paths for incomplete or failed
+operations.
 
-> 
-> 
-> >  {
-> >  	struct trace_array *tr;
-> > +	bool wait_autoremove = false;
-> > +	int ret = -ENODEV;
-> >  
-> >  	if (!this_tr)
-> >  		return -EINVAL;
-> >  
-> > -	guard(mutex)(&event_mutex);
-> > -	guard(mutex)(&trace_types_lock);
-> > -
-> > +	scoped_guard(mutex, &event_mutex) {
-> > +		scoped_guard(mutex, &trace_types_lock) {
-> 
-> If you have two locks with the same scope, please only use one scoped_guard().
-> 
-> 	scoped_guard(mutex, &event_mutex) {
-> 		guard(mutex)(&trace_types_lock);
-> 
-> It does the same thing without the extra indentation.
+Link: https://lore.kernel.org/all/705b63c3-297a-4bf8-9eb2-b826e280e7da@nvidia.com/
+Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
+---
+ drivers/firmware/smccc/lfa_fw.c | 27 +++++++++++++--------------
+ 1 file changed, 13 insertions(+), 14 deletions(-)
 
-Ah, indeed.
-
-> 
-> 
-> > +			/* Making sure trace array exists before destroying it. */
-> > +			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> > +				if (tr != this_tr)
-> > +					continue;
-> > +				if (!from_autoremove && tr->autoremove_queued)
-> > +					wait_autoremove = true;
-> > +				else
-> > +					ret = __remove_instance(tr);
-> > +				break;
-> > +			}
-> > +		}
-> > +	}
-> >  
-> > -	/* Making sure trace array exists before destroying it. */
-> > -	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> > -		if (tr == this_tr)
-> > -			return __remove_instance(tr);
-> > +	if (wait_autoremove) {
-> > +		/*
-> > +		 * Wait outside event_mutex and trace_types_lock for
-> > +		 * trace_array_autoremove() to finish destroying this instance.
-> > +		 */
-> > +		flush_workqueue(autoremove_wq);
-> >  	}
-> >  
-> > -	return -ENODEV;
-> > +	return ret;
-> > +}
-> > +
-> > +int trace_array_destroy(struct trace_array *this_tr)
-> > +{
-> > +	return __trace_array_destroy(this_tr, false);
-> >  }
-> >  EXPORT_SYMBOL_GPL(trace_array_destroy);
-> >  
-> >  static int instance_rmdir(const char *name)
-> >  {
-> >  	struct trace_array *tr;
-> > +	bool wait_autoremove = false;
-> > +	int ret = -ENODEV;
-> >  
-> > -	guard(mutex)(&event_mutex);
-> > -	guard(mutex)(&trace_types_lock);
-> > +	scoped_guard(mutex, &event_mutex) {
-> > +		scoped_guard(mutex, &trace_types_lock) {
-> 
-> Same here.
-
-Got it.
-
-> 
-> 
-> > +			tr = trace_array_find(name);
-> > +			if (!tr)
-> > +				return -ENODEV;
-> >  
-> > -	tr = trace_array_find(name);
-> > -	if (!tr)
-> > -		return -ENODEV;
-> > +			if (tr->autoremove_queued)
-> > +				wait_autoremove = true;
-> > +			else
-> > +				ret = __remove_instance(tr);
-> > +		}
-> > +	}
-> >  
-> > -	return __remove_instance(tr);
-> > +	if (wait_autoremove)
-> > +		flush_workqueue(autoremove_wq);
-> > +
-> > +	return ret;
-> >  }
-> >  
-> >  static __init void create_trace_instances(struct dentry *d_tracer)
-> 
-> Actually, instead of duplicating the logic, consolidate it to something
-> like this. Not tested nor compiled, but I created this on top of this
-> patch, so you can fold it into this commit.
-
-OK, thanks! Let me send v2.
-
-> 
-> diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-> index 842efb5efd22..35ee03a97617 100644
-> --- a/kernel/trace/trace.c
-> +++ b/kernel/trace/trace.c
-> @@ -574,14 +574,14 @@ void trace_set_ring_buffer_expanded(struct trace_array *tr)
->  	tr->ring_buffer_expanded = true;
->  }
->  
-> -static int __trace_array_destroy(struct trace_array *this_tr,
-> +static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
->  				 bool from_autoremove);
->  
->  static void trace_array_autoremove(struct work_struct *work)
->  {
->  	struct trace_array *tr = container_of(work, struct trace_array, autoremove_work);
->  
-> -	__trace_array_destroy(tr, true);
-> +	__trace_array_destroy(tr, NULL, true);
->  }
->  
->  static struct workqueue_struct *autoremove_wq;
-> @@ -8946,71 +8946,63 @@ static int __remove_instance(struct trace_array *tr)
->  	return 0;
->  }
->  
-> -static int __trace_array_destroy(struct trace_array *this_tr,
-> -				 bool from_autoremove)
-> +static int try_remove_instance(struct trace_array *this_tr, const char *name,
-> +			       bool from_autoremove)
->  {
->  	struct trace_array *tr;
-> -	bool wait_autoremove = false;
-> -	int ret = -ENODEV;
->  
-> -	if (!this_tr)
-> -		return -EINVAL;
-> +	/* Making sure trace array exists before destroying it. */
-> +	guard(mutex)(&event_mutex);
-> +	guard(mutex)(&trace_types_lock);
->  
-> -	scoped_guard(mutex, &event_mutex) {
-> -		scoped_guard(mutex, &trace_types_lock) {
-> -			/* Making sure trace array exists before destroying it. */
-> -			list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> -				if (tr != this_tr)
-> -					continue;
-> -				if (!from_autoremove && tr->autoremove_queued)
-> -					wait_autoremove = true;
-> -				else
-> -					ret = __remove_instance(tr);
-> +	if (name) {
-> +		tr = trace_array_find(name);
-> +		if (!tr)
-> +			return -ENODEV;
-> +	} else {
-> +
-> +		list_for_each_entry(tr, &ftrace_trace_arrays, list) {
-> +			if (tr == this_tr)
->  				break;
-> -			}
->  		}
-> +		if (tr != this_tr)
-> +			return -ENODEV;
->  	}
->  
-> -	if (wait_autoremove) {
-> -		/*
-> -		 * Wait outside event_mutex and trace_types_lock for
-> -		 * trace_array_autoremove() to finish destroying this instance.
-> -		 */
-> -		flush_workqueue(autoremove_wq);
-> -	}
-> +	if (!tr->autoremove_queued || from_autoremove)
-> +		return __remove_instance(tr);
->  
-> -	return ret;
-> +	/* Return positive to flush autoremove work queue */
-> +	return 1;
-> +}
-> +
-> +static int __trace_array_destroy(struct trace_array *this_tr, const char *name,
-> +				 bool from_autoremove)
-> +{
-> +	struct trace_array *tr;
-> +	int ret;
-> +
-> +	if (!this_tr && !name)
-> +		return -EINVAL;
-> +
-> +	ret = try_remove_instance(this_tr, name, from_autoremove);
-> +	if (ret <= 0)
-> +		return ret;
-> +
-> +	flush_workqueue(autoremove_wq);
-> +
-> +	return 0;
->  }
->  
->  int trace_array_destroy(struct trace_array *this_tr)
->  {
-> -	return __trace_array_destroy(this_tr, false);
-> +	return __trace_array_destroy(this_tr, NULL, false);
->  }
->  EXPORT_SYMBOL_GPL(trace_array_destroy);
->  
->  static int instance_rmdir(const char *name)
->  {
-> -	struct trace_array *tr;
-> -	bool wait_autoremove = false;
-> -	int ret = -ENODEV;
-> -
-> -	scoped_guard(mutex, &event_mutex) {
-> -		scoped_guard(mutex, &trace_types_lock) {
-> -			tr = trace_array_find(name);
-> -			if (!tr)
-> -				return -ENODEV;
-> -
-> -			if (tr->autoremove_queued)
-> -				wait_autoremove = true;
-> -			else
-> -				ret = __remove_instance(tr);
-> -		}
-> -	}
-> -
-> -	if (wait_autoremove)
-> -		flush_workqueue(autoremove_wq);
-> -
-> -	return ret;
-> +	return __trace_array_destroy(NULL, name, false);
->  }
->  
->  static __init void create_trace_instances(struct dentry *d_tracer)
-> 
->
-
+diff --git a/drivers/firmware/smccc/lfa_fw.c b/drivers/firmware/smccc/lfa_fw.c
+index 3ff368dca949..383157ab7cea 100644
+--- a/drivers/firmware/smccc/lfa_fw.c
++++ b/drivers/firmware/smccc/lfa_fw.c
+@@ -495,7 +495,6 @@ static int activate_fw_component(struct fw_component *comp)
+ static int prime_fw_component(struct fw_component *comp)
+ {
+ 	ktime_t end = ktime_add_ms(ktime_get(), LFA_PRIME_BUDGET_MS);
+-	bool retry = false;
+ 	int ret = 0;
+ 
+ 	if (comp->may_reset_cpu) {
+@@ -509,7 +508,7 @@ static int prime_fw_component(struct fw_component *comp)
+ 	 * be called again.
+ 	 * regs.a1 will become 0 once the prime process completes.
+ 	 */
+-	do {
++	for (;;) {
+ 		struct arm_smccc_1_2_regs regs = {
+ 			.a0 = ARM_SMCCC_LFA_PRIME,
+ 		};
+@@ -527,21 +526,21 @@ static int prime_fw_component(struct fw_component *comp)
+ 			return lfa_to_linux_errno((s64)regs.a0);
+ 		}
+ 
+-		if ((regs.a1 & LFA_PRIME_CALL_AGAIN)) {
+-			if (ktime_before(ktime_get(), end)) {
+-				if (msleep_interruptible(LFA_PRIME_DELAY_MS)) {
+-					ret = -EINTR;
+-					break;
+-				}
+-			} else {
+-				pr_err("LFA_PRIME for component %s timed out",
+-				       kobject_name(&comp->kobj));
+-				ret = -ETIMEDOUT;
++		if (!(regs.a1 & LFA_PRIME_CALL_AGAIN))
++			return 0;
++
++		if (ktime_before(ktime_get(), end)) {
++			if (msleep_interruptible(LFA_PRIME_DELAY_MS)) {
++				ret = -EINTR;
+ 				break;
+ 			}
+-			retry = true;
++		} else {
++			pr_err("LFA_PRIME for component %s timed out\n",
++			       kobject_name(&comp->kobj));
++			ret = -ETIMEDOUT;
++			break;
+ 		}
+-	} while (retry);
++	}
+ 
+ 	if (ret)
+ 		lfa_cancel(comp);
 -- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+2.47.3
+
