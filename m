@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310837;
-	b=EySWDwXfp7P5bWI8FldsBsCDnP1JIKIR4IppasIT9sTnKoCw0XqNlzXDAu4SYsj73df8
-	 g+2wx8pu4Jy06a6Dgpw8bARuHiOkk11RnoFhp7C9NJQ9L0KPnZkD6u9zXxRLs8E2lnG1e
-	 JI8i5wQTrVu+bzs6NPRQ4uze3vBbqWp7I3Aw3ICMSrr/b+9+CLtJyIKzPG0PEh7QqkDim
-	 zXhmH6pRSKv5k252oIWOQymHFL9Zpq+vPbKwJymy8j45CXYEBwra/wWaiIJf2RgCsAnEb
-	 HT8rFQQpJ+VUFsp0miyyx6raRQTh9kMmpOwiY02DvFS/9PjPFtVCTqbbELxSdyZhlVw==
+	t=1796310845;
+	b=WADUtp4riMwUAdUNn7RCyTUpVAyaslCoq4CLWOQl24gyyEicPabLVYihVrk+UofdP9uV
+	 fD8B1zeYFz6MWe9gQVRpCW+AgNZ0iL9y/w5odegDmoamj7QTIJgpyBgh5AqdIRbH5aC93
+	 Y0Qsy8iVIxoIzfuyO3k74U/zeEFR8gs9bgbpx2qPamkVDFIebK8rRD8LA1pnTEVeuR5cg
+	 mmLe46TDt62LJzOxUrxM/XjGE9IfkGPELjjT8nEK0HniEdSn3BjEhbM4MbHEn3uTSg6ba
+	 x9N2dbD+bZOyFuDGDgR4sAB/c2qbRZgM0Xkj6PltWb0uZRQwIVMJhi32cQouhCNU1yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310837;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=DLxuzt0HSyXi+xl6G8LgQOw93JiU1smsu0M+bK9EVvQ=;
-	b=pdcHogKqES3GPcO/RKIrrKKsBHLgyMkfuihtnMXzvcitwyYPNRyuLSxqz5Y8BicdsnRA
-	 PfsTItwQEYG7UpCF5F8XtGYk9HM0ninsy9eJVLKmbA/mlY2KQmzMrBfi5Wxzs3ow7/t3f
-	 z0O4nVBMtXo8DMPXqq8A8E+EKzt0C7MjEMZApLeoSxNPLz+vroDIPdA5lp+BVTwr3pTpm
-	 GoOiUIV6YsY4UvbuY2grfAFR1oUEYOsYIhbmBjM3xeG00sOeeyCIi0CWJM3GLO5Q6Vj/a
-	 p1ipf+Jl5ib1BCZereNnnwzdh/ccX9ZZ5eVvBcwYub8FdTA3iGeHbvbNh7QdmJsSacw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310845;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XaWA2rlm2RJ5Ed0hp8ls+0jIr4YGHA/qPDPdicAqszE=;
+	b=zZCWLesHXuqpGIo4HBknpIM7VyK0YuGA55TsBnR0qYzNiHeUg0vk+WBoWJ2BE3gqNc4B
+	 G+PcePV6hnJsBPhbCxeRDYU0wV6pTDHniIS+KKp5Xz4Ni0twjO9fCUDNxjbqwmBb6hn5N
+	 hp07IsnBJNCaWYgKKTcIDsmvAfXT1Hf2uSQwjuKThIysfL8gZ7AD78ikKPBmPCos9eyX5
+	 vAXmvzKMtGuZIDbdKDfIBoNIptqfMToRGOCh0uaDVgRlrqsYehzlpS3recqTjXpklBaZY
+	 7kg7f0NdAueqArWVhoEtX+nKGjJ6Y2capt6L2oWUAmjsyRTgG+iImeOflPa6PeyQV/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Ycw/J3fR";
-	arc=none smtp.remote-ip=209.85.214.200
-Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZgziZwD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770AC606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:13:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 770AC606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73DB5606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:14:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ycw/J3fR
-Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso191410665ad.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:13:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796310836; x=1796915636; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DLxuzt0HSyXi+xl6G8LgQOw93JiU1smsu0M+bK9EVvQ=;
-        b=Ycw/J3fRfxdpEwggVyr2sJubjuntwbqqzrNCMP3ZhPjGM4ynBSZxpCitlwFaJtq6hG
-         /5P59in2kwCxXZY+yrLK9IpesQpFte75c/UKEKACsitr2YaMNagir4GpGXm/OABCbrd2
-         uULKpj9elAk7DmTG1Ubr7zKZd6MsIUUFzAI6l/nODeLMQyHLYbPW1cljlfYV50SjXlKY
-         N1RLNmsth6x8fvt8xby3ifbKp6hVXfIQ8kQuTepIPRv0ELJiU3qwcG6Xrih/P5LyS45q
-         SHk+KByMtV/glkC9NoKzWuw2Hn5y0X7KLPLCYddtuDHvsQR6gTeKBITivotkXZbyaWIk
-         lIag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796310836; x=1796915636;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=DLxuzt0HSyXi+xl6G8LgQOw93JiU1smsu0M+bK9EVvQ=;
-        b=E049W3X7seWpgoyOSpeEbRENlIP08PnOWPwx5hFT1dGqXXl9eRThhxFnU2/geQMuRf
-         pV7MnKgfqWI7JZrvrHcfoFsaJM9+7Av+l1cquYe/hW3hXO+pJxxAMwicIeuZ6H7fGFxi
-         S6VTy4nPsyaeJbC14VtsXnvalwKWUgJ2Dpv5PcIzlFmuasYelvq/at2p8Iini4zH84p5
-         /YO/5z9VvqqbJWu6MybdpEp0V2QgyXWkf5lwKF+UPHSErSpcIYWrRLq+ZdJnixSXCZ6v
-         uZfhEHyJGTsIQI6z+UoGhDyyrx1HaX5YHXciENeY0DARPf2WpNaTmupSYkf/E9aV7vb3
-         avog==
-X-Forwarded-Encrypted: i=1; AL+hErGKbkZG1IT9duPWcTXXPMyU5CotE5sYqsOPGOqpIl9de9MAXJCV+27fYSCiubTACo3Q3mZdy4fc4AB5O9s=@vger.kernel.org
-X-Gm-Message-State: APuU4Z++TbxfL+n8Es//KTe5PsPWT6Ed7nZ61EGsQUfXJVu6sy/3nnYN
-	TiSWBZWamOh5HQHpRRFVTpbTvIu1PGIkkI8wygJfCM5u8H3KY2g1k5MshsY0RGoRRgkLHR+58/5
-	DVDRwrA==
-X-Received: from plse12.prod.google.com ([2002:a17:902:b78c:b0:2f0:3c6e:a74c])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:41c2:b0:2dd:b795:9cb6
- with SMTP id d9443c01a7336-2f03f1cfad8mr479142925ad.21.1796310835461; Thu, 03
- Dec 2026 07:13:55 -0800 (PST)
-Date: Thu, 3 Dec 2026 07:13:54 -0800
-In-Reply-To: <179629562424.2309.16534864585011503528@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oZgziZwD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 08B7C1F00937
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:14:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796310845;
+	bh=XaWA2rlm2RJ5Ed0hp8ls+0jIr4YGHA/qPDPdicAqszE=;
+	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
+	b=oZgziZwDZpSBXlyY6i/zqa5+9pOg6/CUNm/9q0tHZP75ZLqQzi46HZOQGYcxH35va
+	 Ve7g/FSOWNNGj3AUGjeyImY6j1S7qWdG2PofPweWXIPAjNBGXviAcC0IgQjSPTQWsv
+	 rjfLyJsEQssp89mrOYhyBXoAfF9Jl3UKDBp/MpRks+VN947CXH/EKT0hO9yyWteaql
+	 1LuDdnrT4LxRPuicDl6BkYdjPbnl80W4dU0E4KnKjMAX5LwLN/4IzA5Z0WLXQQkxws
+	 r4/6lvbErixcDqcmOHogafWouv/ZvIrMwYPIwqPr7LQ6bmqI8ZkxUm4pWPFlumcXYh
+	 V7vYC+QT2ktyA==
+Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3adfcafaabbso142968061fa.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:14:04 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHCVlgtpCL3vrPj/r/gstHxbs/Cp13NiOvXicJzbMr9aEyONuYrnxrELeSuzH4ZEIgS1pnHxJRv0PBA3ns=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/KE9tqBifzJ5P3PuVC9n2Zznp4kbhT8XHPKUtIPNZa2Ckg7Yk5
+	JX8pRsCeRtxURa++37rW6NBFyQY3/363J6kpfmn0azKEo3O1hpJ4fY8TTP5xkbPvkmfqgtTpO0A
+	I9lKep/r3D22W7Z/Sh7Mf4WESYjiN1GU=
+X-Received: by 2002:a05:651c:2214:b0:3ac:4854:9701 with SMTP id
+ 38308e7fff4ca-3ae7f9da09dmr123673631fa.13.1796310843414; Thu, 03 Dec 2026
+ 07:14:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,58 +58,119 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <179628948570.2061.8987479680072097733@gmail.com> <179629562424.2309.16534864585011503528@gmail.com>
-Message-ID: <axGHMlz7L4FQ_pi9@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v2] KVM: x86/xen: defer timer event delivery on PREEMPT_RT
-From: Sean Christopherson <seanjc@google.com>
-To: Yang Luohan <ylh440104@gmail.com>
-Cc: kvm@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Paul Durrant <paul@xen.org>, 
-	Paolo Bonzini <pbonzini@redhat.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+References: <20261126-a733-cubie-a7s-dt-v6-0@gmail.com> <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
+In-Reply-To: <20261126-a733-cubie-a7s-dt-v6-4@gmail.com>
+Reply-To: wens@kernel.org
+From: Chen-Yu Tsai <wens@kernel.org>
+Date: Fri, 4 Dec 2026 00:13:49 +0900
+X-Gmail-Original-Message-ID: <CAGb2v66W29xPZaktoiTCnRoMU1JA0B1L962Z+4zoqjUViY0yHw@mail.gmail.com>
+X-Gm-Features: Aa3M54qet7BYshPoCHeXQPd0203JW05TY8e3c57X4jfHbztj1QRGp-ZJjgZPosk
+Message-ID: <CAGb2v66W29xPZaktoiTCnRoMU1JA0B1L962Z+4zoqjUViY0yHw@mail.gmail.com>
+Subject: Re: [PATCH v6 4/5] arm64: dts: allwinner: add Radxa Cubie A7Z board
+To: Enzo Adriano <enzo.adriano.code@gmail.com>
+Cc: andre.przywara@arm.com, robh@kernel.org, krzk+dt@kernel.org, 
+	conor+dt@kernel.org, jernej.skrabec@gmail.com, samuel@sholland.org, 
+	Maxime Ripard <mripard@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-sunxi@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Junhui Liu <junhui.liu@pigmoral.tech>, 
+	Jerome Brunet <jbrunet@baylibre.com>, Pablo Mazzini <pmazzini@gmail.com>, 
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>, Alexander Sverdlin <alex@sverdlin.org>, 
+	Jun Yan <jerrysteve1101@gmail.com>, Lukas Schmid <lukas.schmid@netcube.li>, 
+	Cristian Filipescu <filipescu.cristian@gmail.com>, Norman Herms <dockseed@proton.me>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 03, 2026, Yang Luohan wrote:
-> xen_timer_callback() runs from an hrtimer, so it executes with interrupts
-> disabled. It calls kvm_xen_set_evtchn_fast(), which acquires gpc->lock with
-> read_lock_irqsave(). On PREEMPT_RT rwlock_t is a sleeping lock, and taking
-> it in that context reports:
-> 
->   BUG: sleeping function called from invalid context at
->        kernel/locking/spinlock_rt.c:248
->   in_atomic(): 1, irqs_disabled(): 1
->   kvm_xen_set_evtchn_fast
->   xen_timer_callback
-> 
-> The callback already handles -EWOULDBLOCK by recording the pending timer
-> and raising KVM_REQ_UNBLOCK, and the delivery is then completed from
-> vCPU context by kvm_xen_inject_timer_irqs(). On PREEMPT_RT, skip the
-> fast path and let that deferred path run instead of taking a sleeping
-> lock from hardirq context.
-> 
-> Fixes: 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer delivery")
-> Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+On Fri, Nov 27, 2026 at 5:36=E2=80=AFAM Enzo Adriano
+<enzo.adriano.code@gmail.com> wrote:
+>
+> From: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+>
+> Add the device tree for the Radxa Cubie A7Z, an Allwinner A733
+> board with LPDDR4, a microSD slot and a 40-pin header.
+>
+> Enable the UART0 console, AXP318W PMIC on R-I2C0, MMC0, RTC and
+> green user LED, and describe the board regulators and pin bank supplies.
+>
+> The device tree is based on Enzo Adriano's Cubie A7S board description
+> and has been tested on A7Z v1.11 hardware.
+>
+> Signed-off-by: Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+> [enzo: use regulator-ps-output to satisfy the DT schema unit-suffix check=
+]
+> Signed-off-by: Enzo Adriano <enzo.adriano.code@gmail.com>
 > ---
->  arch/x86/kvm/xen.c | 6 +++++-
->  1 file changed, 5 insertions(+), 1 deletion(-)
-> 
-> diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
-> index 6aa00f7..5440b96 100644
-> --- a/arch/x86/kvm/xen.c
-> +++ b/arch/x86/kvm/xen.c
-> @@ -136,7 +136,11 @@ static enum hrtimer_restart xen_timer_callback(struct hrtimer *timer)
->  	e.port = vcpu->arch.xen.timer_virq;
->  	e.priority = KVM_IRQ_ROUTING_XEN_EVTCHN_PRIO_2LEVEL;
->  
-> -	rc = kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
-> +	if (IS_ENABLED(CONFIG_PREEMPT_RT) && !preemptible())
-> +		rc = -EWOULDBLOCK;
-> +	else
-> +		rc = kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
+> Changes since the DT series v5:
+> - Bring in the standalone Cubie A7Z v2 patch. Rename the PS supply
+>   node to regulator-ps-output because the -ps suffix is matched as
+>   a picosecond unit by the DT schema. The regulator properties and
+>   connections are unchanged. The hardware report is in the cover.
+>
+> Link: https://lore.kernel.org/r/20261125131435.33190-1-vinicius.eduardo.p=
+edrosa@gmail.com
+>
+>  arch/arm64/boot/dts/allwinner/Makefile        |   1 +
+>  .../dts/allwinner/sun60i-a733-cubie-a7z.dts   | 349 ++++++++++++++++++
+>  2 files changed, 350 insertions(+)
+>  create mode 100644 arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.d=
+ts
+>
+> diff --git a/arch/arm64/boot/dts/allwinner/Makefile b/arch/arm64/boot/dts=
+/allwinner/Makefile
+> index 9d1e740ff19e..62fab1d727d0 100644
+> --- a/arch/arm64/boot/dts/allwinner/Makefile
+> +++ b/arch/arm64/boot/dts/allwinner/Makefile
+> @@ -70,3 +70,4 @@ dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-h728-x96qpro+.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-avaota-a1.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun55i-t527-orangepi-4a.dtb
+>  dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7s.dtb
+> +dtb-$(CONFIG_ARCH_SUNXI) +=3D sun60i-a733-cubie-a7z.dtb
+> diff --git a/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts b/ar=
+ch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+> new file mode 100644
+> index 000000000000..049e6b67c23a
+> --- /dev/null
+> +++ b/arch/arm64/boot/dts/allwinner/sun60i-a733-cubie-a7z.dts
+> @@ -0,0 +1,349 @@
+
+A couple more.
+
+> +&mmc0 {
+> +       bus-width =3D <4>;
+> +       cap-mmc-highspeed;
+> +       cap-sd-highspeed;
+> +       /* v1.11 has an external 10k pull-up on PF6, v1.10 does not. */
+> +       cd-gpios =3D <&pio 5 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_UP)>;
+
+Add /* PF6 */ comment after this for easy reading.
+
+> +       disable-wp;
+> +       vmmc-supply =3D <&reg_swout2>;
+> +       status =3D "okay";
+> +};
+
+[...]
+
+> +                       reg_bldo4: bldo4 {
+> +                               regulator-name =3D "vcc18-codec";
+> +                               regulator-min-microvolt =3D <1800000>;
+> +                               regulator-max-microvolt =3D <1800000>;
+> +                       };
+
+This is unused. vcc18-codec leads nowhere. Drop all the properties
+andthe label and just keep an empty node here.
+> +                       };
 > +
+> +                       reg_bldo5: bldo5 {
+> +                               regulator-name =3D "vcc-pg";
+> +                               regulator-min-microvolt =3D <1800000>;
+> +                               regulator-max-microvolt =3D <1800000>;
+> +                       };
+> +
+> +                       reg_cldo1: cldo1 {
 
-This is a long-known issue, and is being addressed by switching away from rwlocks
-entirely.
+If there is no reference to it, drop the label. Generally don't add
+unused labels.
 
-Thanks!
 
-https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.org
+ChenYu
