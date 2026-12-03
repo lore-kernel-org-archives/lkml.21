@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796279693;
-	b=EzIcNsQHoEjULrC4h8jZ12JrFEJvI9ZZlE5d2NoDFCGzN/pARIRhVzZ/5u44gtOsCHlL
-	 VGm5+sFpovRnYR+Aiwfru07fyEFGQGJqTlEgvO0KOdjSha8fsMeD3P0V5lPvWralcdu3L
-	 sRvwCPHhDi91koW1d8jjCah0jxC835aqAMiHrnzKqJJ7NQfaPndtOkLDRha/N+N1DkTmU
-	 WGH6TWbNUbkpdg2OOBaLVtq4WlyxD0TerjHQ2UFQmnNFTeBrsk/+SAhl7wQF5gDP7aPxU
-	 u1p/S9/nL5O9g74hE5beUVtUIjA49JY7gpKkYuGmMFIxkMyGznADtBrqSLmTtjWITdw==
+	t=1796279709;
+	b=ySH4dulakBGlDNd8242S/Qgmf7sQLM98yrjv+BNkwytiIdpz1hbOzNkloaSJk3/v/ngY
+	 jTsoS3Y6RC2xAFDXDitzUsCGCeTL9A4IoD0aanRuv/cwNMX7syLYXWtZQ28dDgZCBYuZj
+	 WGpubAFwI2Ht28q94y5S8UZIHwWpnRX5sZM0m086Qva9XfKLFAVCkgLj4NxjqqfvtcrT9
+	 fg6CqYwy5hnejtMCGV+js8yOxOIq/pyKry+lswe37g0QaTX6aIwuH2yAKe3/Dinppfd2i
+	 lTuet2+OSLvhvDqAiuJhRlH8yWbN1mtUImmGLTaLIAq5l9nUJhKzs8U+oqPhbFgYS2g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796279693;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796279709;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=nwpQwTqcfxsqVl93rEc1rIuh2rl36fJeDKxsZRmMhlk=;
-	b=ysocxhzk1eGbNz6OtBVomJtu3aOZFZNGNhhCR5P69Z15PUn8oCkjOGzsH3MDSono//GT
-	 Oe8746DxhWC590iFqZLB8+SYKOOuX7jMu06An8U0Ojhzw8Nv8WoWhYO+3mIUb6LofUpnN
-	 lbXGIO/sDmRvoXHtimIPWD67HuzhIMmeX6PycEtmIDugkJnS37WFMYrNK/FyCU9izFHn8
-	 Mdudtylx7fCKBUChsukZEhPLDFPuLCYI1+E1AvXdWqF7BzFGF+0O4CgLcsRD5SJG9Mbfl
-	 pHYUAe5ktUnPzJePKZr1sM9WlSJ9K66/1fv+G6oZGaXS+fsDf33t/EbW/8vau9ySeCQ==
+	bh=9VxlA4HIi9lsB1fXgqCryTMcank9UUPkZPrGgWzYQWE=;
+	b=XP7503NftvycguNhWq5zRoO5KyJpEW2BmXl+64uuJkmeaWk7ZXMFO6wXrviDc9IIDjbX
+	 FBHvoas+AgmTP5dvoxT2PaqKkvVaAE1uqub6gEFu03sPKYYufjPoZtSRMNCw9Rx+qk/nm
+	 rmLzgLuSTNf7iwBvgwRjdDZkK+eQwEE2uLRuR9bJ63Qs9bPbca9OvQNxTr6T8uwtN2jso
+	 fvfRgfnqWMaDKlmZSZK2YM07SkNk8kmpFEUFbcKZwFUKr7VBb67CzuklqgfW9hz5S0KJB
+	 c9EInAnSvV8yGLy/ms0UC76sfyquYW+T02UXSxR7YZxbIrzUU0hX1OUCfhL5d/k3QVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDN5rqYU;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q0bigirO;
 	arc=none smtp.remote-ip=209.85.210.172
 Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 192B8606A33F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:34:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 192B8606A33F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F378606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:35:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F378606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CDN5rqYU
-Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8b67f25e6e1so6960436b3a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:34:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q0bigirO
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8a070781f63so6680858b3a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:35:08 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796279692; x=1796884492; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1796279707; x=1796884507; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=nwpQwTqcfxsqVl93rEc1rIuh2rl36fJeDKxsZRmMhlk=;
-        b=CDN5rqYU2nLwqqKuJXSeAwTYeW0B7nsi6iyhxiAfMsRku6hu+qkxk+rJiNKGNWYEIW
-         t+58cGH8VtTSDUzyNWUO+Iuvg1PuQv6b0XSh4J7rV3IEV+AU5EIC8yB64oTxL5tf6JK+
-         0mhSJfjGqs462Vt/LxlQ+vMd/uTQ2nlwuo5Vs6RGYjKZLIV9RJJoHsUW27AXaGdri2dI
-         x1Vzgf0KJXZ+ojAG14SS9czF1u++gDbZkgFan9katd9mUDg43xkLRlq/FOsG/L82V+kI
-         s5MQoIVWVa30S91TdKoUiLniQOBqyCXJqTegWPoGr5lEdqXVPGFMHf+ZX4Zo3kb6zjg0
-         kurA==
+        bh=9VxlA4HIi9lsB1fXgqCryTMcank9UUPkZPrGgWzYQWE=;
+        b=q0bigirOM0IXXr/47GwDwEvlXExxb1VVv5j6cA1poq4KMqHdkz+QTxR0RT0CS7NN8y
+         04BRhY9liCXdcexUnNtoEQDYbyARWiW1n8uX6PAoxJpzL+I7wefbk7hsw+3TDovAi1ub
+         asEZgJsAZ0ehzJoTWni6gA3rkUi6W6Ss8aaf+Z38R0a+o7Dm8nElqzVj2V8hq3uRsM5u
+         X7dtACZvXtpVpQPd+GEpZ/AjtQKR1mKqegqXRB0wDc74MG9BS5HlwpGD3jtcCUcx6aXj
+         +FeLdLpW0A1dXPymUr6pD7Xvi6eU62OJVK4ho+dGQ/H27ogmTNfa3YyLveBCev8yM/Ok
+         +2GQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796279692; x=1796884492;
+        d=1e100.net; s=20260707; t=1796279707; x=1796884507;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=nwpQwTqcfxsqVl93rEc1rIuh2rl36fJeDKxsZRmMhlk=;
-        b=xBwXfMQ3K5/Z4Z7fn/AwLToYbYeKuzGiRnWX6q3xtVmqUhgmYAhzeXwA7bViQWKvBQ
-         1Znv9Vir7p0YqYr5gCWp+4OS5PSVxDgHM1fGFPRVQ+A6vzXC6ZQH/v/mOqe+w2l6V0Ik
-         0mzXskwO9TZPJg3chkSfK8bilLWOHfiHsMSwkgxjIwbMXrG3EagNqH9a4Nw2u4LDWhMb
-         dlgtjTckcEofLxRi6To2lsT0lxVhGunOi8yxj2NzQp7zR2Xn36NJ3LSWn3Z7Y3y62PtY
-         +eZ9SV44+XHxojJyKl89Vl8iYUnhuJXvS/f6T4iSdyPi3ILYWUqZF4tLgXQnIU8Vs++6
-         FTZA==
-X-Forwarded-Encrypted: i=1; AL+hErF84wo1Cif63SfAA7VyOCcxZj43fp2SSNMmMLIS9utD+aTzDyNvS1HbBWhSSTtV5fXcI3t1MWr/GPLTLQ4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+13emo4sPTjlxbpmwjRb8911J3v8eemopPp9eamgjQEqqXancS
-	kDxSxS4T0O4fCtI81qePKx9qafSaWsBK+6sXqbjjpUsLhfwWq98pXMxc
-X-Gm-Gg: AZFdTZdZxd4if9QarA2mdZs9jh1ubdTmtT6x7v0SQd//ywiZ3BIcypnfgmjc/whIdu2
-	D97VsIf/i9luzm/4sVdcm8zmZv6ZwMgI73mw1Y4h0AyEjX4L0/mN0tukwIuidI/+cKj3MMSA+QH
-	N0ciOEu88cOWG2UIN6VQeT/6V934H4Jn6dBFVsv3EPtQWqufN/ShzvSTuPS2aF3+LUppaKKfm1W
-	ohjPtdyi63kWR/xumj24CEH7liJZpbulf7sC9QvEfioDxFRcTUHAvvKqykPHDxuQoYu3U8rv3fQ
-	xhZovm4Fl0TBGxJ1cGXrDgu/DpuPWi8+UFsWdSTyI7r44oFcV7sPS8Jtd6mPgdv+NwbCiSLWlLo
-	O5m8NrCnK6Zc7fPP+JUqsTIbWGfIeT55AshsRiAbwWWltQIU4iN5Y+KdeEAjRn9HkC9F3wuZZIl
-	YZIm9i2HKmNXIja84nKqJSV7CEZdFtOK14GItcQoMYfY7WmukTbTW9alSqaWMHaQj2u9FuSGPDC
-	sXvHX/RlNA+HYO0P47nLbqsFn5zFPMsEHiZgmsGLeLk8xVe9nGyQ9CSGP+MPIqJprft0Z0otP2Q
-	HaRQ8fEicjw0crfVdGHAG2+xThxFNgsho1mnzp8OygZOd2QJ6kiFbCQ93F8CWCx8Xp3gje+uwyI
-	dX9USuf2hJbm/jY1nAt6W6AFdRppKBXGwDsnnKwuJzjQINA==
-X-Received: by 2002:a05:6a21:115:b0:3e2:a07b:f383 with SMTP id adf61e73a8af0-4014e752d44mr46292037637.70.1796279692131;
-        Wed, 02 Dec 2026 22:34:52 -0800 (PST)
+        bh=9VxlA4HIi9lsB1fXgqCryTMcank9UUPkZPrGgWzYQWE=;
+        b=jRySfVvebZYQft1YdFJ3N2nSFCowrYVWJJfDi2clzafY1TZATBrAhy8chRb9XpJs+7
+         7ONza+keo5eCVi5VXbWZXYiSfeDZqDHRSVZRkkpfi2YqrtidJJJIy2kZUFzFoE8pyTA4
+         XVjSrsiBAtgk+J+BbgBuvtmOg3XBZPwRazjXojR07TRTgdP+jFDJu4qKCDcVCvoFRy55
+         xP4ypz00fK4DO0RZ+vgofe+/Y4pKdKVQS69efTSUZ4CPyJVaAWPePP39ys1Z6qhyChrE
+         d+NZo67gH5ad5oeWt549/cd2Vjhv5HHtvFqEy1VzFC/qBMPCz7JmBUKae9PbLZaYNQOx
+         Ny6Q==
+X-Forwarded-Encrypted: i=1; AL+hErEiXOAdi30dtB5Sjpk/5/PaY9zm/Eq1MlwPFhB4/hPSS8JTQVeMGafimtbGU9YrQmmk/DmZ5hFo+tyCZgI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z95KzG8u+ZZnPLvtFgBRYSN3kevKdU3OI+T7tRL7eJ7VCUchsX4
+	q7g8Uh6ZeYF1r7uaN8nVaVjg5eRtARN9ZgIGAip91c6repNFdmi85w4Y
+X-Gm-Gg: AZFdTZcmZ2RkGHhjD6pFrxcM1iFDCP+GvEM6/pQ2qMZks0cV81lq8yMt+8fLlgJKlDB
+	ZL8dW1nC5lN7XsLIPQhq2zpvibD4sq0nIdKLLsZpmf31BXBlVC8emXprD1rGZQW9TefL+n5Ps4K
+	2Qxh9ByXDV5RNUbUpb7Etrpk18Own/KY+12ivZ1GrT0he1nfAmDeDbRk3mlCz6jM+lwJBT0eM0D
+	cw8t2ZLwrlvg+boZ9GVm6eT16U2Hbc+hLvnVPjjIhVGUI75BIVMjtbqnAeeO9cUSeofm4DqFzgV
+	LZUlEdoCyoN1ji9LD9hVem1alEo/lCUEyVbKZjkYrerlXi6TN8xWeKFBqUehlNZ0jItA2ouGsOJ
+	mfLHzcnYJwMtu6k0WRvVncGuWDWz64W5ERNcYRPNB7PW7QoasbeYYL+KHiWeA3fRgwZ/x/UkuUB
+	SySWbF2IL+J8CU0QRDRhZcpWuzmolz/SHcGtTEdd7Z9FVTZ6lXJ00XbF5E9RJBa2XrEwMYw1bYd
+	IGJx1pZDMa2qBXdKK4Zy5c5VA4RXln140N1/KlbtKLfk6+0Tj8yCdQcqV1TH15dLdczrJ+AF1J1
+	DTe+fwi14VDQYR4t1d9PD5YSEds+ZnmMmRiVPfNJ3bxKPNXCwzAm29jXU/vYkF3p12yXq7nBlf5
+	taIh6BGhacqaiZEE7vHFOJpsgyCMwCGCQriEb7gDuP5No
+X-Received: by 2002:a05:6a00:1817:b0:8a0:5f63:5521 with SMTP id d2e1a72fcca58-8c8792bef60mr41237902b3a.8.1796279707448;
+        Wed, 02 Dec 2026 22:35:07 -0800 (PST)
 Received: from phuc-desktop.. ([183.91.15.56])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1e2f3sm22767820b3a.54.2026.12.02.22.34.48
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873c1e2f3sm22767820b3a.54.2026.12.02.22.35.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 22:34:51 -0800 (PST)
+        Wed, 02 Dec 2026 22:35:07 -0800 (PST)
 From: phucduc.bui@gmail.com
 To: Mark Brown <broonie@kernel.org>,
 	Florian Fainelli <florian.fainelli@broadcom.com>,
@@ -95,9 +95,9 @@ Cc: Liam Girdwood <lgirdwood@gmail.com>,
 	linux-kernel@vger.kernel.org,
 	Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
 	bui duc phuc <phucduc.bui@gmail.com>
-Subject: [PATCH 1/2] ASoC: bcm2835-i2s: Remove redundant clock start/stop in trigger path
-Date: Thu,  3 Dec 2026 13:34:33 +0700
-Message-ID: <20261203063435.13517-2-phucduc.bui@gmail.com>
+Subject: [PATCH 2/2] ASoC: bcm2835-i2s: Check clock enable return value
+Date: Thu,  3 Dec 2026 13:34:34 +0700
+Message-ID: <20261203063435.13517-3-phucduc.bui@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261203063435.13517-1-phucduc.bui@gmail.com>
 References: <20261203063435.13517-1-phucduc.bui@gmail.com>
@@ -114,92 +114,90 @@ Content-Transfer-Encoding: 8bit
 
 From: bui duc phuc <phucduc.bui@gmail.com>
 
-bcm2835_i2s_stop() is called from .trigger and .shutdown, and stops
-the clock when the DAI is no longer active and SND_SOC_DAIFMT_CONT is
-not set. In .trigger the DAI is always active, so the clock is never
-stopped there. In .shutdown, bcm2835_i2s_shutdown() stops the clock
-itself right after calling bcm2835_i2s_stop() once no stream is left.
-The check in bcm2835_i2s_stop() is therefore not needed and can be
-removed.
+bcm2835_i2s_start_clock() ignores the return value of
+clk_prepare_enable() and marks the clock as prepared even on failure,
+so bcm2835_i2s_stop_clock() later disables a clock that was never
+enabled.
 
-Likewise, the bcm2835_i2s_start_clock() call in .trigger has no
-effect, as the clock has already been started in .hw_params and is
-not stopped before the stream is started.
-
-Remove both, which also keeps clk_prepare_enable() and
-clk_disable_unprepare(), which may sleep, out of the atomic .trigger
-callback. Drop the now unused dai argument of bcm2835_i2s_stop() and
-the outdated comment in bcm2835_i2s_shutdown().
-
-No functional change intended.
+Return the error and only set clk_prepared on success. Propagate it
+from .hw_params, and skip clearing the FIFOs in
+bcm2835_i2s_clear_fifos(), which cannot be done without the clock.
 
 Signed-off-by: bui duc phuc <phucduc.bui@gmail.com>
 ---
- sound/soc/bcm/bcm2835-i2s.c | 16 +++-------------
- 1 file changed, 3 insertions(+), 13 deletions(-)
+ sound/soc/bcm/bcm2835-i2s.c | 25 +++++++++++++++++++------
+ 1 file changed, 19 insertions(+), 6 deletions(-)
 
 diff --git a/sound/soc/bcm/bcm2835-i2s.c b/sound/soc/bcm/bcm2835-i2s.c
-index 8702f1d062df..68be1ded6f93 100644
+index 68be1ded6f93..f367ca070e3a 100644
 --- a/sound/soc/bcm/bcm2835-i2s.c
 +++ b/sound/soc/bcm/bcm2835-i2s.c
-@@ -639,8 +639,7 @@ static int bcm2835_i2s_prepare(struct snd_pcm_substream *substream,
- }
+@@ -125,22 +125,29 @@ struct bcm2835_i2s_dev {
+ 	int					clk_rate;
+ };
  
- static void bcm2835_i2s_stop(struct bcm2835_i2s_dev *dev,
--		struct snd_pcm_substream *substream,
--		struct snd_soc_dai *dai)
-+			     struct snd_pcm_substream *substream)
+-static void bcm2835_i2s_start_clock(struct bcm2835_i2s_dev *dev)
++static int bcm2835_i2s_start_clock(struct bcm2835_i2s_dev *dev)
  {
- 	uint32_t mask;
+ 	unsigned int provider = dev->fmt & SND_SOC_DAIFMT_CLOCK_PROVIDER_MASK;
++	int ret;
  
-@@ -651,10 +650,6 @@ static void bcm2835_i2s_stop(struct bcm2835_i2s_dev *dev,
+ 	if (dev->clk_prepared)
+-		return;
++		return 0;
  
- 	regmap_update_bits(dev->i2s_regmap,
- 			BCM2835_I2S_CS_A_REG, mask, 0);
--
--	/* Stop also the clock when not SND_SOC_DAIFMT_CONT */
--	if (!snd_soc_dai_active(dai) && !(dev->fmt & SND_SOC_DAIFMT_CONT))
--		bcm2835_i2s_stop_clock(dev);
- }
- 
- static int bcm2835_i2s_trigger(struct snd_pcm_substream *substream, int cmd,
-@@ -667,7 +662,6 @@ static int bcm2835_i2s_trigger(struct snd_pcm_substream *substream, int cmd,
- 	case SNDRV_PCM_TRIGGER_START:
- 	case SNDRV_PCM_TRIGGER_RESUME:
- 	case SNDRV_PCM_TRIGGER_PAUSE_RELEASE:
--		bcm2835_i2s_start_clock(dev);
- 
- 		if (substream->stream == SNDRV_PCM_STREAM_CAPTURE)
- 			mask = BCM2835_I2S_RXON;
-@@ -681,7 +675,7 @@ static int bcm2835_i2s_trigger(struct snd_pcm_substream *substream, int cmd,
- 	case SNDRV_PCM_TRIGGER_STOP:
- 	case SNDRV_PCM_TRIGGER_SUSPEND:
- 	case SNDRV_PCM_TRIGGER_PAUSE_PUSH:
--		bcm2835_i2s_stop(dev, substream, dai);
-+		bcm2835_i2s_stop(dev, substream);
+ 	switch (provider) {
+ 	case SND_SOC_DAIFMT_BP_FP:
+ 	case SND_SOC_DAIFMT_BP_FC:
+-		clk_prepare_enable(dev->clk);
++		ret = clk_prepare_enable(dev->clk);
++		if (ret) {
++			dev_err(dev->dev, "Failed to enable clock: %d\n", ret);
++			return ret;
++		}
+ 		dev->clk_prepared = true;
  		break;
  	default:
- 		return -EINVAL;
-@@ -720,7 +714,7 @@ static void bcm2835_i2s_shutdown(struct snd_pcm_substream *substream,
- {
- 	struct bcm2835_i2s_dev *dev = snd_soc_dai_get_drvdata(dai);
- 
--	bcm2835_i2s_stop(dev, substream, dai);
-+	bcm2835_i2s_stop(dev, substream);
- 
- 	/* If both streams are stopped, disable module and clock */
- 	if (snd_soc_dai_active(dai))
-@@ -730,10 +724,6 @@ static void bcm2835_i2s_shutdown(struct snd_pcm_substream *substream,
- 	regmap_update_bits(dev->i2s_regmap, BCM2835_I2S_CS_A_REG,
- 			BCM2835_I2S_EN, 0);
- 
--	/*
--	 * Stopping clock is necessary, because stop does
--	 * not stop the clock when SND_SOC_DAIFMT_CONT
--	 */
- 	bcm2835_i2s_stop_clock(dev);
+ 		break;
+ 	}
++
++	return 0;
  }
  
+ static void bcm2835_i2s_stop_clock(struct bcm2835_i2s_dev *dev)
+@@ -154,6 +161,7 @@ static void bcm2835_i2s_clear_fifos(struct bcm2835_i2s_dev *dev,
+ 				    bool tx, bool rx)
+ {
+ 	int timeout = 1000;
++	int ret;
+ 	uint32_t syncval;
+ 	uint32_t csreg;
+ 	uint32_t i2s_active_state;
+@@ -173,8 +181,11 @@ static void bcm2835_i2s_clear_fifos(struct bcm2835_i2s_dev *dev,
+ 
+ 	/* Start clock if not running */
+ 	clk_was_prepared = dev->clk_prepared;
+-	if (!clk_was_prepared)
+-		bcm2835_i2s_start_clock(dev);
++	if (!clk_was_prepared) {
++		ret = bcm2835_i2s_start_clock(dev);
++		if (ret)
++			return;
++	}
+ 
+ 	/* Stop I2S module */
+ 	regmap_update_bits(dev->i2s_regmap, BCM2835_I2S_CS_A_REG, off, 0);
+@@ -424,7 +435,9 @@ static int bcm2835_i2s_hw_params(struct snd_pcm_substream *substream,
+ 			dev->clk_rate = bclk_rate;
+ 		}
+ 
+-		bcm2835_i2s_start_clock(dev);
++		ret = bcm2835_i2s_start_clock(dev);
++		if (ret)
++			return ret;
+ 	}
+ 
+ 	/* Setup the frame format */
 -- 
 2.43.0
 
