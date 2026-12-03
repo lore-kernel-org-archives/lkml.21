@@ -1,48 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796324284;
-	b=jYyHH4ogD6hPyEET5QZA28Ju40UKiK3HiNhyGbLrRt8c/kP470HiHX5+4EIHOSB2wSRY
-	 eTjpogUpC+jpCbulHxejvHQczqCp+JoQxsai46EJXFNl/WZAdPSqqZEutmdjZmKV7Yyol
-	 SdjI8WERJUl+wlqadvTcBiqz4QmvJBqAAMeq/nw1TMpukB2qKpheKS51dwfS6tWrvcA4k
-	 RekiZyanxHz2EXfh7KYP6M1vExKAqbR2qUBonwMte2f/aRf7iMKRSObWoqUaionD7b3uE
-	 omrzECu9xI10eBjgfKRcn+gMWf3XA+3QJsN8H7aqC+6d3kB/BM/YPBbk7ChdDkSx6OA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324284;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=qyIXUTcc30PqwhFMmJVB72XtLHAYbeqjnPp+zMx8kJo=;
-	b=xEif6lEJNQf2vizEnPeq43hXTxe8UVC0Ncoo6uoj48HOQkWu8QKzIy7kNJBnmUHzyUTM
-	 3YacvdER3X8SQIo4mOPB5dW+hzd8VDK0DJBFuzXwzF1/i+tj1EZ8Ur7CEsx0I3WtJmY1l
-	 ECwff2o6ZPD4JqkxPp88fXvA+utEzvBwALCKfgGOnkyI/nnPRlA6sgKdz53+ET+Oyp0yv
-	 K7rCLQvcRd50s6jAYKQZFR3HzatRQVJRloqNtvB6vE2c+oKavmfLYlwuTBhrQp3aIkZ/q
-	 2N8pp7Ma5IYIf19K2Fw9/y2KEgnVv/X1aiGBYWCAR807uK6b2K06xiPE1+BbIEKM+jw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SC/77Cd0";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796324283;
+	b=A5F9gS/1mIZgX2jM8lfUY+14ublxYZa+UFF2sDirWK1BDn+5ULO2QXZiw4iRllDio09B
+	 yTsdFoogNJWlMMcePwTqD7RdiFzBuaBZARa18F3MDDQFsRWCl6pi5oLGH3qETix62imTL
+	 3zrSUGmOqJMT1AcQ1HC8TV5iGvkXlG/ACMDBIVE2fKWyZg4zaj3uwwxv0zYeyOGRi13es
+	 NzE3Nxenp2JcNqA12ouylKFpntIYu+FoQcnam9vtvzI4z0pOAekCK3I7yKmK694pX+756
+	 JWWGZBiFyvYc6zTm+QV9d2uxelHIkUgjV89cS2VsBWnA1x0RCegSq2ozUV+Sr3xCqqQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324283;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=NONCdbdzvsY1jQyvZEvfik8ZCQ/2d5lmGaMMj1T4fzg=;
+	b=2+ejMiCTMXQ0LUDP+47lDMeazrJ0VlKFVcUlSU9y9GNxsrrjUZvipRkdgZH0i6EJmZH/
+	 tzRwCLyGjtUYMZYzYsNeTf9F/uyelAW1N/87BPsUHsITVMHGvZWEQR40M08+xi7NNW99g
+	 /2SFWfCttKGXcJevJU+Vcm7/kOzMmL3goC/zDUpa6MlNeUzbxAX9d4V7QXWTMOt3jr825
+	 Wc0Kh7vJfjQJY5jXe0L4nyo7CI2PKDoJT6TO5D+smOyAJetumIb3d96wqak6vwl36AejC
+	 nCd5KJqvMRwXnWEuSIJrJRAT2NxF8qe/erBWbJNsg1hJjLgkVixoOYfJ59U2/DTleyA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="CugnYa/2";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.174
+Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96E04606A32D;
-	Thu,  3 Dec 2026 18:58:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 094C3606A33E
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:58:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 094C3606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SC/77Cd0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9A191F000C1;
-	Thu,  3 Dec 2026 18:58:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796324284;
-	bh=qyIXUTcc30PqwhFMmJVB72XtLHAYbeqjnPp+zMx8kJo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=SC/77Cd0YCWPbNdNdewi3knnhp0z7kln4Y46yolc+1s6cCH9K+VD44Oi7sZTxvFu4
-	 YFyINNt+QmkoFrj4Ry2Abw/yuNZpjfLLmRoqg4/Hc1rs2LEnpxtPqYluMgoICSAivm
-	 KxnlS0NCx4u3gClJSc4zynohmqMdCcNduIzGzoTGHWaO1Vp3FFDbo38p9xpt+ffNhX
-	 Uai1LBM7Qr8BEpBGqBc+j9WI5k2ntR4K2SXoYTh9cvcHjk+BuMtlsGlsgbvadX2Zu1
-	 Yk39LcYmmhw0fzCu5sgwB1nQlTt0ONDytdjxqkOfkH/7rv4YQ1oKcWFfG8Tcf+4MgJ
-	 A4zBRbuGggIHQ==
-From: Daniel Gomez <da.gomez@kernel.org>
-Date: Thu, 03 Dec 2026 19:56:21 +0100
-Subject: [PATCH 2/2] nvme: enable multiple atomicity mode
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CugnYa/2
+Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-4f14642adb4so109102b6e.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:58:02 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796324282; cv=none;
+        d=google.com; s=arc-20260327;
+        b=np7xpMi10U8zMMISgMGeSZ60dlaOYsO+PlTRyNTXIhFPvGfEF3u2/xJbXMVXuXpHbG
+         H5J+jXCSP7sGWkCzEyHEU816NV6fVjvuVmCrP0EjQDUKAEmAM9YpS5gsFcEnm+7CCNDQ
+         O+22Q+3wfXE/5pwoEcPyqMRbhZqYeMieZXbo4SDU4lQsCpfsSA+rYj+K60CvToIWZHDl
+         Ox083/G+CR/wp9wG+1nbBpbA1uQ8tIJD+WJfAouXq99SQt+fmj5wtBE4mH9yCeENHv1N
+         lgXiM7NRq9dYFzpAYyCxacDvX2Ekqp3xIDI5VFhtvX76TfHRXPNpJ6fXIbCa5JKwxTvX
+         IbVQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=NONCdbdzvsY1jQyvZEvfik8ZCQ/2d5lmGaMMj1T4fzg=;
+        fh=IxD4t9Fxjyew1Z1vzSwhqNZ394I+sh4shojBEEP9Mck=;
+        b=gZs7v0Cvd81tW2AfY28KJbgsOgoTLOaEOmfnoo7VsSX1soJ3IIbL91QFWeZfFQ2IB2
+         JNXAhS0QssCMUIJDPoIj43bBeP2GSwqNlh8M+jMhLozCUyntJ/3ALlWkrrPq709Yk4+2
+         UiaSTtfCF0UaZ1m9cf7ideyIsGms8/IEy4/prEgppF4DdEf+ebbcGSnl20RQrMDOycpL
+         cFqbijQVSMOh7H6W1RZa1u7pCc+fqHqRoJV1s9MPW5izKZgRzPqR1iVrSNl1cF2bTph6
+         z6ZFIBj+hs7KGRNbmZCZzGjJ9H4R3sjpxWO8MUA5pB7VONspXyRGdVAn9pHvwez1g1qP
+         z2DQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796324282; x=1796929082; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=NONCdbdzvsY1jQyvZEvfik8ZCQ/2d5lmGaMMj1T4fzg=;
+        b=CugnYa/2XxNmG7D+P+thE0O07IA868pr4qp8mD/N3RL+zR73DX/gIERhe7JMQl9BI0
+         A+7rMDNn91Lb66j8uxodMvCX07NrZAA7iDv1hNn5d+wfJGiIQBvGL6nhTJQZohIQNP+f
+         USaG9c9rkqHJO1JvEdq5+RSQAbwL61aaxxFiSieSUYeRfkn/nZJ1eYhOynzOHEweDOrh
+         ydMK6k5pnkHXoHd1bstM6tRQjdLfpdysuhxgGc1XTa8PrSbbvWlhVC6z44QaFrswAUBb
+         FUPBBmMJhKP7Gxraw4sJnU7YPoyQy+GaodNWnrtdwRnYDUNqUc7En+02h9EYNSNpAo/4
+         ypsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796324282; x=1796929082;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=NONCdbdzvsY1jQyvZEvfik8ZCQ/2d5lmGaMMj1T4fzg=;
+        b=X799Ksabip7r3K31sZ1QQJ6D9Q74gm3eT0L4u6vOJfBPUSXFZdpgrrEMUouGDTzSXN
+         r6qOP/SXf8wM4z9bN6/g/TKb3J6zcPEFBYsFlwRKARkBVWrEm5j8hjlnhSDq76a95k44
+         BCssbfzfa98E7CSsM/Oz13NrnOU4AoFqFEvxwitL3fIZqrwJ0VLGnPSAi3Y0nV8Eftn3
+         2jOJwogIAo9WH1RDnzGuYOAjZds6/T2zUjdfa3jOaiALA9380D+/cjvZ6YirgVJLU0Oq
+         GxYS+zuAy6+IoDAzBBnYy+0lxZYeH36HoMmmcZ6ayEgqFAWJmyUzzPvu8DggkdFYTZgR
+         SWZQ==
+X-Forwarded-Encrypted: i=1; AL+hErHZWt3IoA4VX9x1iWHHKeGqBOojxKpsd1T8xOfzLLO9QHhnhIChhoRNgV5vga6pokPdor9ilLFK0JgRqi4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9amlAk+3lMKwgmX3DKk+7BfYTOCAh2ilwJtwMi3JbWbTuakN/8
+	bsbdV5GtMuAQeiDeWpoRDRF0zEqnCbtXf6uoeQTthRhxAjxgLm5luoGxjFa4Ruh3LmoueqkpmW7
+	9IjBrkRsdcB/+eWgxheP5VIgKDSBqcQw=
+X-Gm-Gg: AZFdTZecA8IaJOH+6zRZH7rDGD+MTPe96SJ3G2iFCR3cnaQblwwWALBi5SeeaT0w7XA
+	SxSMXj88wKrLD9/+xKyX4UySORvYLitQMcE1x+Lpi6Zto4yQPMBB+DIqVWRaI2rX0sbYCZqOvH3
+	CpMcWBeI32kD5ziSzHtdkM4rP5Yw9Ej7vX7fGO1JpIWvhiyw2CnS8abBtmywieHN0xZHCWcBVWQ
+	mtsuk1yWN6qv9N9JEreHFK1OuDbHbES4wJ1D7iLHYImi2IkZJQ16CpIZD121ZUVWJY4HePHOzkJ
+	lwIp2EmidRYZZqhBXe1wUBUVLIt1nxqvtcaj74vkKRwUtElAb0p3OoF7kjxJfSDxQm3MFslPv0S
+	1q/UHy9GUFvVxNkoIhZz2MHjOBZuO9+WyeobuLzW8E54SJlbesKe1KMOf5nhmLg4W/Q==
+X-Received: by 2002:a05:6808:4fd3:b0:564:30ff:6cca with SMTP id
+ 5614622812f47-57a0c9c7e91mr53715425b6e.60.1796324282017; Thu, 03 Dec 2026
+ 10:58:02 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Thu, 3 Dec 2026 10:58:01 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,198 +103,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-nvme-mam-v1-2-edad0281b1f7@samsung.com>
-References: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
-In-Reply-To: <20261203-nvme-mam-v1-0-edad0281b1f7@samsung.com>
-To: Jens Axboe <axboe@kernel.dk>, Keith Busch <kbusch@kernel.org>, 
- Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>
-Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-nvme@lists.infradead.org, Andres Freund <andres@anarazel.de>, 
- Pankaj Raghav <pankaj.raghav@linux.dev>, 
- Arthur Simchaev <arthur.simchaev@sandisk.com>, 
- Daniel Gomez <da.gomez@kernel.org>, GOST <gost.dev@samsung.com>, 
- Daniel Gomez <da.gomez@samsung.com>
-X-Mailer: b4 0.16-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796324276; l=6434;
- i=da.gomez@samsung.com; s=20240621; h=from:subject:message-id;
- bh=eA3/gE6dAF4oFe0tQN63rHrFMjkcipELAK+WmtavLYI=;
- b=QvL+eK4+xMRgtyeRC73uCAJWJo3wvpGLyHm6KxuR7KIRRfEeiPDv0AkzOzWgpwY7J7wdipmO+
- okVy7ORY1kFD4K93n7AUAfnUq9RPbbBT3Tbp5CrhO2GfJMtuCG0vfuF
-X-Developer-Key: i=da.gomez@samsung.com; a=ed25519;
- pk=BqYk31UHkmv0WZShES6pIZcdmPPGay5LbzifAdZ2Ia4=
+From: getfeus@gmail.com
+Date: Thu, 3 Dec 2026 10:58:01 -0800
+X-Gm-Features: Aa3M54rFaCNeaNJ8zrXOCnsFXAmTnbwpSnc0rqHpMIp0K8DHSmNDzxFYMYPAxBE
+Message-ID: <CA+m4KrD==FhrmtZtu+U9bjRX2ySxCVu3C43eRbHQ2a=5RC0vTg@mail.gmail.com>
+Subject: [PATCH v4 0/2] usb: typec: ucsi: gaokun: Validate and defer port updates
+To: Pengyu Luo <mitltlatltl@gmail.com>, 
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, platform-driver-x86@vger.kernel.org, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Daniel Gomez <da.gomez@samsung.com>
+Hi,
 
-Add support for Multiple Atomicity Mode (MAM), a superset of Single
-Atomicity Mode (SAM) where the controller divides a write command that
-crosses the atomic boundaries into per-window atomic writes. Honoring
-the mode lets contiguous atomic writes merge past the atomic unit
-limits.
+These patches distinguish a failed EC UCSI_REG_READ (0xd3) from a
+successful read with an empty update mask, and move the connector
+fallback out of the EC IRQ notifier so a later USB event can run.
 
-Set BLK_FEAT_ATOMIC_WRITE_MULTI when the namespace reports MAM (bit 6 of
-NSFEAT) and its atomic parameters are compliant (as per NVM Command Set
-specification since revision 1.1, section 2.1.4.5); otherwise warn and
-fall back to SAM. Derive the flag again on every scan.
+Changes since v3:
+- Remove redundant runtime count/mask checks and an unrelated rename.
+- Explain when an empty USB event requires a zero PAN acknowledgment.
+- Regenerate and apply both patches against the stated usb-next base.
 
-Set it on the multipath head too. Requests merge on a path's queue, but
-the head is the disk users see, and stacking the limits does not carry
-the flag.
+Patch 1 supersedes the PAN ACK patch (2/2) in the earlier platform
+series [1]; please do not apply that older patch. Its short I2C transfer
+patch (1/2) remains independent and applies with this series.
 
-A merged request may exceed the atomic unit and cross boundaries, so
-validate each of its bios and not the request as a whole.
+Both commits cross-built as an arm64 Image and modules. Host tests cover
+EC read failures, empty and matching updates, per-port fallbacks and the
+PAN ACK bytes, also with the short-transfer fix. This revision has not
+been tested on hardware.
 
-While here, rewrite the comment of nvme_valid_atomic_write() to cover
-both modes, and correct the SAM description.
+OpenAI Codex assisted with source review, tests and drafting.
 
-Signed-off-by: Daniel Gomez <da.gomez@samsung.com>
----
- drivers/nvme/host/core.c | 74 ++++++++++++++++++++++++++++++++++++++++--------
- include/linux/nvme.h     |  1 +
- 2 files changed, 63 insertions(+), 12 deletions(-)
+[1] https://lore.kernel.org/r/CA+m4KrC4-oEkg2_+_B=kn5ObqAd1ZB+f+hpe53Cmqx47LHnGDQ@mail.gmail.com/
 
-diff --git a/drivers/nvme/host/core.c b/drivers/nvme/host/core.c
-index f43582e5f6c4a..89e3e2dcc29f6 100644
---- a/drivers/nvme/host/core.c
-+++ b/drivers/nvme/host/core.c
-@@ -983,27 +983,21 @@ static inline blk_status_t nvme_setup_write_zeroes(struct nvme_ns *ns,
- 	return BLK_STS_OK;
- }
- 
--/*
-- * NVMe does not support a dedicated command to issue an atomic write. A write
-- * which does adhere to the device atomic limits will silently be executed
-- * non-atomically. The request issuer should ensure that the write is within
-- * the queue atomic writes limits, but just validate this in case it is not.
-- */
--static bool nvme_valid_atomic_write(struct request *req)
-+static bool nvme_atomic_write_fits(struct request_queue *q, sector_t sector,
-+				   unsigned int bytes)
- {
--	struct request_queue *q = req->q;
- 	u32 boundary_bytes = queue_atomic_write_boundary_bytes(q);
- 
--	if (blk_rq_bytes(req) > queue_atomic_write_unit_max_bytes(q))
-+	if (bytes > queue_atomic_write_unit_max_bytes(q))
- 		return false;
- 
- 	if (boundary_bytes) {
- 		u64 mask = boundary_bytes - 1, imask = ~mask;
--		u64 start = blk_rq_pos(req) << SECTOR_SHIFT;
--		u64 end = start + blk_rq_bytes(req) - 1;
-+		u64 start = sector << SECTOR_SHIFT;
-+		u64 end = start + bytes - 1;
- 
- 		/* If greater then must be crossing a boundary */
--		if (blk_rq_bytes(req) > boundary_bytes)
-+		if (bytes > boundary_bytes)
- 			return false;
- 
- 		if ((start & imask) != (end & imask))
-@@ -1013,6 +1007,36 @@ static bool nvme_valid_atomic_write(struct request *req)
- 	return true;
- }
- 
-+/*
-+ * NVMe has two atomicity modes, Single (SAM) and Multiple (MAM), and neither
-+ * has a dedicated command to issue an atomic write. In SAM, a write which does
-+ * not adhere to the device atomic limits will silently be executed
-+ * non-atomically. In MAM, such a write is executed atomically within each
-+ * atomic boundary window, but not as a whole. The request issuer should ensure
-+ * that the write is within the queue atomic writes limits, but just validate
-+ * this in case it is not.
-+ *
-+ * In MAM a request may carry several merged atomic writes, one per bio. Such
-+ * a request may exceed the limits as a whole, so validate each bio instead.
-+ */
-+static bool nvme_valid_atomic_write(struct request *req)
-+{
-+	struct request_queue *q = req->q;
-+	struct bio *bio;
-+
-+	if (!(q->limits.features & BLK_FEAT_ATOMIC_WRITE_MULTI))
-+		return nvme_atomic_write_fits(q, blk_rq_pos(req),
-+					      blk_rq_bytes(req));
-+
-+	__rq_for_each_bio(bio, req) {
-+		if (!nvme_atomic_write_fits(q, bio->bi_iter.bi_sector,
-+					    bio->bi_iter.bi_size))
-+			return false;
-+	}
-+
-+	return true;
-+}
-+
- static inline blk_status_t nvme_setup_rw(struct nvme_ns *ns,
- 		struct request *req, struct nvme_command *cmnd,
- 		enum nvme_opcode op)
-@@ -2039,12 +2063,24 @@ static void nvme_configure_metadata(struct nvme_ctrl *ctrl,
- 	}
- }
- 
-+/*
-+ * NVM Command Set specification, section 2.1.4.5, since revision 1.1: a
-+ * namespace in Multiple Atomicity Mode that reports its own atomic parameters
-+ * set these four alike.
-+ */
-+static bool nvme_mam_compliant(struct nvme_id_ns *id)
-+{
-+	return id->nabsn == id->nawun && id->nawun == id->nabspf &&
-+	       id->nabspf == id->nawupf;
-+}
- 
- static u32 nvme_configure_atomic_write(struct nvme_ns *ns,
- 		struct nvme_id_ns *id, struct queue_limits *lim, u32 bs)
- {
- 	u32 atomic_bs, boundary = 0;
- 
-+	lim->features &= ~BLK_FEAT_ATOMIC_WRITE_MULTI;
-+
- 	/*
- 	 * We do not support an offset for the atomic boundaries.
- 	 */
-@@ -2058,6 +2094,18 @@ static u32 nvme_configure_atomic_write(struct nvme_ns *ns,
- 		atomic_bs = (1 + le16_to_cpu(id->nawupf)) * bs;
- 		if (id->nabspf)
- 			boundary = (le16_to_cpu(id->nabspf) + 1) * bs;
-+
-+		if (id->nsfeat & NVME_NS_FEAT_MAM) {
-+			if (nvme_mam_compliant(id))
-+				lim->features |= BLK_FEAT_ATOMIC_WRITE_MULTI;
-+			else
-+				dev_warn(ns->ctrl->device,
-+					 "nsid %u: inconsistent MAM parameters, ignoring (NABSN %u NAWUN %u NABSPF %u NAWUPF %u)\n",
-+					 ns->head->ns_id, le16_to_cpu(id->nabsn),
-+					 le16_to_cpu(id->nawun),
-+					 le16_to_cpu(id->nabspf),
-+					 le16_to_cpu(id->nawupf));
-+		}
- 	} else {
- 		if (ns->ctrl->awupf)
- 			dev_info_once(ns->ctrl->device,
-@@ -2607,6 +2655,8 @@ static int nvme_update_ns_info(struct nvme_ns *ns, struct nvme_ns_info *info)
- 		lim.physical_block_size = ns_lim->physical_block_size;
- 		lim.io_min = ns_lim->io_min;
- 		lim.io_opt = ns_lim->io_opt;
-+		lim.features &= ~BLK_FEAT_ATOMIC_WRITE_MULTI;
-+		lim.features |= ns_lim->features & BLK_FEAT_ATOMIC_WRITE_MULTI;
- 		queue_limits_stack_bdev(&lim, ns->disk->part0, 0,
- 					ns->head->disk->disk_name);
- 		if (lim.features & BLK_FEAT_ZONED)
-diff --git a/include/linux/nvme.h b/include/linux/nvme.h
-index 6248711784b37..9be049d3d6100 100644
---- a/include/linux/nvme.h
-+++ b/include/linux/nvme.h
-@@ -602,6 +602,7 @@ enum {
- 	NVME_NS_FEAT_OPTPERF_MASK = 0x1,
- 	/* Since version 2.1, OPTPERF is bits 4 and 5 of NSFEAT */
- 	NVME_NS_FEAT_OPTPERF_MASK_2_1 = 0x3,
-+	NVME_NS_FEAT_MAM	= 1 << 6,
- 	NVME_NS_ATTR_RO		= 1 << 0,
- 	NVME_NS_FLBAS_LBA_MASK	= 0xf,
- 	NVME_NS_FLBAS_LBA_UMASK	= 0x60,
+Thanks,
+Lee Youngjoon
 
--- 
-2.56.1
+Lee Youngjoon (2):
+  usb: typec: ucsi: gaokun: Distinguish empty updates from EC errors
+  usb: typec: ucsi: gaokun: Defer missing USB events per connector
 
+ drivers/platform/arm64/huawei-gaokun-ec.c     |  16 +--
+ drivers/usb/typec/ucsi/ucsi_huawei_gaokun.c   | 135 +++++++++++-------
+ .../linux/platform_data/huawei-gaokun-ec.h    |   4 +-
+ 3 files changed, 89 insertions(+), 66 deletions(-)
+
+
+base-commit: 9357829ac604c28510b71b154cb6630af81226ff
