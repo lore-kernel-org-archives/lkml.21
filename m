@@ -1,79 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796288659;
-	b=45VfcfCyQchig8EIbNWfW6a0ipug56f2zPsouF/mHMXUiKdrp6OR4qIHFMj6ZD5GeSvf
-	 6U9Zuv/SN3zqKIHCcFrGLtHBkjxa06T7YhD5vLolqHP80vkOjlAoqoHUrSwcUSkRbnmDk
-	 lbmq5OPdfLU9n5qkuSLAowMnQosbm9KkDrKIL3aWR/EOpMg4un8hxFwd+lgHx+wxyLgxM
-	 dXCCea2CH6GW3epaBug5t37Ms3LoGXFKtxJZRBaTmSlh3Y594aTdL/ITQ1saWeTU9pmQ6
-	 n+awQ44GHhHP3wZcl7pT925gWGhH7fZTaPhxRsWC93CyrKfiD632GgTniYUm5yVPOKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288659;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4IV5G/aVMfZiTbyNNANqQ3pG9FJeD8aRgyQiLDUXO0M=;
-	b=sAi9DSpXBBOHH6El4ttk9GGe/ejP/FMTI6BzLOji2tF3yxmlZdRAOyT2sH//uv1H8lTy
-	 lf72iuq0NZN1XPPdED2ICxjJysEGhRB0twcMzyYBRukjW65dU33krH1njuBs8ezH5nsjg
-	 WgwO/iERKYy+kJUYWPYx56gdFTWY5lAtzWeixwbZJZl41N+yPQwnh+Eo5lol1MMH/r3P+
-	 euMstOGKc9UOrQm1J0zGnzBEJqe97Zp/SlQ0YvwcmW+/hBmnyIFdgJuyfDo3ke0JQLgax
-	 D8VBjiwb/ylN7NJotZiYgIhaw2Twb0wKVD3boq5eIvcivs/IFguGZ3rs5WH2Ebu0N/g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOKNLPva;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA0EA606A687;
-	Thu,  3 Dec 2026 09:04:19 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOKNLPva
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796288659;
-	b=mrpQJ0Ugi07b+lWcxMJ71HCcrRTIYyu19Gdwy9QuXrlQgGUK48/399tEfGy+EWVwqN88
-	 3Nl7QhvWNV8NZV6tl5up8/JSVizdJDOePe8AsD3FwIhKUCgzSLa42bGECqJ1Bmu42mQme
-	 lZpFYqnyPh28fp7TZ2TSYEiGkZGGsehQGoxkHPBmRMo+4Ouxhe5/KdnnNSY00dFQROIaq
-	 /W1bZszTWbLRWT1zjSYh+YwI5yyjnV4sn/FLh4w+qONCSWrD0+yv3dkSWTJ+G6fVVICcN
-	 s5iZEyriX4VMbdBzP6GVVdlEfYcOFfBp/18EJje+UzQRzv4IL60QqIrwGSk5xZZ8bdQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796288659;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4IV5G/aVMfZiTbyNNANqQ3pG9FJeD8aRgyQiLDUXO0M=;
-	b=wjpvX+79JdWzJeNh065R5aNeQS5F+MlQwKOWH4qYZKBRUDvzJHKb2088UA/TnwaHS3lN
-	 k85x86HexYxp2GkWzcnSiptazWf/SIJq1anZrTMHAWeqqykWWABTcON9XsFJTn8ohz4XF
-	 RppLwajLDeWM06IuCRxdfoUWgGhdHNiURCBpYcmjpSbG2t8zQ5XuAS7Z1zoTcov4NHXvd
-	 XIXie0ek/kO27MaRTANB1F+Piyh1vrBA96FxZsPOUXQY+JGOBLrwin4fL5e6UqUqPGoaW
-	 HvBCgFlmj2IrWXdIdNTNeEsrv/mL5bFfAP2eXICwpop++/pOS66vY8auLidr3FOp4Jg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796288747;
+	b=nSXOInx2PC/4LeldDuj9O9YvkReWMq7dyZO1oKEeKhPl6a4klU2yjc1+fjLjm7Fu47TN
+	 95aSvxMalFsoowYD6VcxV6oySPUguJjXw1ADjcnH9NNS2wNHVjN9aIV+WnmsNq+9/QwK6
+	 837z9Tsw64RxG3/Js1hadks3oJekAE7FnOZdi3eGulpoVUegOhnWpeqxw/kdIfQrJLoeP
+	 /6qY56hT/xIqcBybH399JKuOgv/yw74gQJyDhhXmSVb7aYwhSH9No6K67kNeudGwE9f5C
+	 em4CH0+KE4VEN4LLM7w6/BIxXUL3RnvZVTHzKaSQ83c4GMFsR/vqCgp49S1avBpEPyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288747;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=KA/uiNbEsJHU0kcuXUX14znpFkJUTGmx1Cd2SKFG+B8=;
+	b=yYoZLSzO+yJ+HOEiM6l2mJFKWzt8ObpEMd30O/SD25nJ7obIPknXQUt8b0+dasdiof5Z
+	 6KSKENFxatjmROt/4MK18htPed6QDTUFZbY+t8X8+0KCYG0FR6VTuCcgScWpOYCQfBXlk
+	 +aGbh/sPsv/+/jna95XeHOVWLIvwQ49QLPPQHFvTyCt2mVYzfJzStyF98HLL/kZEePvbA
+	 ds/G050K6Yu4V5PH4eptcwNIh126IpL9z0Mbfwshyc70hJ35c7Qz6Yk7DOFzMpZod9w1s
+	 VU0QrTlz9keStZSoTKbAW1UNCGuW4D6ValXWLHdd0NZISNq0f7QetSVvwbRLgTilBtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KD1loeZ1;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 3B2571F000C1;
-	Thu,  3 Dec 2026 09:04:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796288659;
-	bh=4IV5G/aVMfZiTbyNNANqQ3pG9FJeD8aRgyQiLDUXO0M=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AOKNLPvadZCAMXhttkN36BE5NF1HYfujBziWPvRVl30ZCprPYdBzyZTz+DXOcKdz5
-	 89LuiR0ZXsSlBQ8Bdg5REiMAdWpdIlkX5xPjU9zAretWL3rgOX6zZ/QN56rZuhmzM/
-	 cpGAPS2aSlqHAQxScovHcjrLNzd0cx8meuYInSl34Q7Kco3+aCDOQyLXys2ZDA4CD2
-	 02cKABk5QH7rDoFOmcAd7aIalLkF8A4mzG6gACZg8drS1ius0wAD8wloK9p18+MzOm
-	 Bpn2YDB7EYjFvTrXTI1+rm0HJGRTiv7jRZmhl4ct+jIRjgF2sGav8JnZgpdtqxWjV3
-	 1uwN6RVuJoFEg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B9A494F896;
-	Thu,  3 Dec 2026 09:04:16 +0000 (UTC)
-From: Ivan Pfarher via B4 Relay <devnull+ipfarher.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 10:04:15 +0100
-Subject: [PATCH v2 1/4] ARM: dts: allwinner: orangepi-zero-plus2: Add LPO
- clock for AP6212
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9FA8C606A32D;
+	Thu,  3 Dec 2026 09:05:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FA8C606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=KD1loeZ1
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 1F6011A1908;
+	Thu,  3 Dec 2026 09:05:45 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D0063604ED;
+	Thu,  3 Dec 2026 09:05:44 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6AB1511EA1893;
+	Thu, 03 Dec 2026 10:05:35 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796288742; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=KA/uiNbEsJHU0kcuXUX14znpFkJUTGmx1Cd2SKFG+B8=;
+	b=KD1loeZ1IITpq3pIYG6u7lkq93VjOLNrEWI6yPBu3so13T8lo2rHK+LOEDMsrdncZrXC5H
+	BVQxwNgED82AVjDRaCzTlf56uBwHhLFDLmOBBiN4N/XBBAKbQTBWDky0i5pbRTQsUu/Zq2
+	0K17sgk1bFAKX/w8vPRMYEgzZCMTyeabgXT12YloELGdDexaw1LP3Y5px8ROi5/9mq/cAm
+	mvrK0tpuLyaydtlXo2TjrGK7fGApnsIHA46F194iPxCjtVUffimWJ+BnE7Rm46SgEixdBK
+	RLjCJnqc4dRH6UpxjPwYHyQwMjrNL/YJ3lxCLhgHPziqH1MQa+GLMOwT3QVGeg==
+Message-ID: <1fcee81f-af10-4428-9317-e5585d0fe519@bootlin.com>
+Date: Thu, 3 Dec 2026 10:05:33 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,81 +62,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-orangepi-zero-plus2-fixes-v2-1-286df6b782f4@gmail.com>
-References: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
-In-Reply-To: <20261203-orangepi-zero-plus2-fixes-v2-0-286df6b782f4@gmail.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>, 
- Jernej Skrabec <jernej.skrabec@gmail.com>, 
- Samuel Holland <samuel@sholland.org>
-Cc: devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-sunxi@lists.linux.dev, linux-kernel@vger.kernel.org, 
- Ivan Pfarher <ipfarher@gmail.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796288655; l=1903;
- i=ipfarher@gmail.com; s=20261120; h=from:subject:message-id;
- bh=i1I+BTDlU/TRArK2ZIJEXHYlvw6ACAcFMMhUOCCU2Ow=;
- b=l2AYNm1r1DzMMV51GlntQWPaFN5eSB6eogv0ukXwp0ne0HaOInZGDkqAfbzlzGtrhEbSIIQkB
- 8GE2PGRxETmAf5bDG0W/L/apGH3Zl7yj913+pPavvShgXPH4Z336Hb9
-X-Developer-Key: i=ipfarher@gmail.com; a=ed25519;
- pk=3DMYyz/xl+KRAx2TNGJpheG+5QUm7lqHhKXFqVu2TmY=
-X-Endpoint-Received: by B4 Relay for ipfarher@gmail.com/20261120 with
- auth_id=1582
-X-Original-From: Ivan Pfarher <ipfarher@gmail.com>
-Reply-To: ipfarher@gmail.com
-Content-Transfer-Encoding: 7bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next] net: stmmac: dwmac-sun8i: set the RX FIFO flow
+ control in the RX mode setup
+To: Nicolai Buchwitz <nb@tipi-net.de>
+Cc: Andrew Lunn <andrew+netdev@lunn.ch>, Jakub Kicinski <kuba@kernel.org>,
+ davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Willem de Bruijn <willemb@google.com>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Russell King <linux@armlinux.org.uk>,
+ Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>,
+ thomas.petazzoni@bootlin.com, =?UTF-8?Q?Alexis_Lothor=C3=A9?=
+ <alexis.lothore@bootlin.com>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-sunxi@lists.linux.dev
+References: <20261203073137.958539-1-maxime.chevallier@bootlin.com>
+ <8447f007330b046b0e074e0a9950b931@tipi-net.de>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <8447f007330b046b0e074e0a9950b931@tipi-net.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-From: Ivan Pfarher <ipfarher@gmail.com>
+Hi Nicolai,
 
-The H3 version of the Orange Pi Zero Plus2 is the same board as the H5
-version, with the same AP6212 WiFi/BT module. Its LPO input is wired to
-the RTC clock output (net AP-CK32KO from X32KFOUT in the schematic), but
-nothing in the device tree references that clock, so it is disabled as
-unused during late boot. Without the LPO, the Bluetooth ROM answers
-HCI_Reset and nothing else, so the controller can never be brought up.
+On 12/3/26 08:59, Nicolai Buchwitz wrote:
+> Hi Maxime
+> 
+> On 3.12.2026 08:31, Maxime Chevallier wrote:
+> 
+>> [...]
+> 
+>> Let's move the threshold setup in the DMA configuration path, making it
+>> the only piece of code that touches this register. This is OK, as we
+>> just set the thresholds, we don't change the FC status. That's also
+>> what's done in other glues.
+> 
+> nit: IMHO other functions still touch this register, maybe reword?
 
-Reference the clock from the WiFi power sequence, as done for the H5
-version.
+Sure, I can reword
 
-Not tested on the H3 variant. The same change was tested on the H5
-variant of the board (Linux 6.6.160), where it makes the Bluetooth
-controller answer HCI commands. Build-tested only against current
-mainline.
+> 
+>>
+>> The thresholds are now configured unconditionnally, that's also OK as
+>> it doesn't affect anything else that TX FC, and only if it's enabled in
+>> HW.
+> 
+> unconditionnally -> unconditionally, that -> than
 
-This problem was investigated, and the patch drafted, in an interactive
-session with an AI coding assistant (Claude by Anthropic). The submitter
-reviewed the change and ran the tests described above.
+arg typos, sorry about that.
 
-Fixes: cd3f03df13d4 ("ARM: dts: sun8i: Add initial Orangepi Zero Plus 2 H3 support")
-Signed-off-by: Ivan Pfarher <ipfarher@gmail.com>
----
- arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts | 3 +++
- 1 file changed, 3 insertions(+)
+> 
+>> [...]
+> 
+>> diff --git a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>> index 613199da57c1..5a660d22b219 100644
+>> --- a/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>> +++ b/drivers/net/ethernet/stmicro/stmmac/dwmac-sun8i.c
+>> @@ -562,6 +562,12 @@ static void sun8i_dwmac_dma_operation_mode_rx(struct stmmac_priv *priv,
+>>          else if (mode < 128)
+>>              v |= EMAC_RX_TH_128;
+>>      }
+>> +
+>> +    v &= ~(EMAC_RX_FLOW_CTL_TH_ACT | EMAC_RX_FLOW_CTL_TH_DEACT);
+>> +    v |= EMAC_RX_FIFO_FLOW_CTL |
+> 
+> This bit is now always set. Is that fine with TX pause off?
 
-diff --git a/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts b/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
-index 97a3565ac..852723e94 100644
---- a/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
-+++ b/arch/arm/boot/dts/allwinner/sun8i-h3-orangepi-zero-plus2.dts
-@@ -45,6 +45,7 @@
- 
- #include "sun8i-h3.dtsi"
- 
-+#include <dt-bindings/clock/sun6i-rtc.h>
- #include <dt-bindings/gpio/gpio.h>
- 
- / {
-@@ -94,6 +95,8 @@
- 
- 	wifi_pwrseq: pwrseq {
- 		compatible = "mmc-pwrseq-simple";
-+		clocks = <&rtc CLK_OSC32K_FANOUT>;
-+		clock-names = "ext_clock";
- 		reset-gpios = <&pio 0 9 GPIO_ACTIVE_LOW>; /* PA9 */
- 		post-power-on-delay-ms = <200>;
- 	};
+yes it's fine, I've tested that. As long as TX_FLOW_CTL_EN is clear
+in TX_FLOW_CTL, we don't emit pause frames so we're all good :)
 
--- 
-2.43.0
+Maxime
 
+> 
+>> [...]
+> 
+> Thanks,
+> Nicolai
 
