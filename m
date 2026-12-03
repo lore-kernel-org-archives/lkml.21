@@ -1,106 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299927;
-	b=DrbLVX0I/RDlTn2LhjVjH2nEisjVgpv+Xa3MfJg1P8xNHY3nPaBCvQgiH4lvNwqNTl8C
-	 Hzgk/x+H7db+nCbEMM0hayoPH7LXUULmcdgf5/svfCjiPYO4+0K9KlkTN39PuGXsl3OQ+
-	 K6jt/ljPNN3TxMCuSn04PKxR0Q4FZT2zyxedRqMUg6Izu1TC/P/SJzG5iS801URKG4/c/
-	 annBBu1CUNzBvlS/cO3uThzRWDe4j1T9ks0Cs4TQM4GNgckkf36yrTTbX6UPlz445LwMZ
-	 WMn13nUFRal5HP9mDek0LFTpmSzAHJ82DV+KjEb1UbJjwl+aeARZAAXRXJVHdKm57HA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299927;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796299946;
+	b=l7axcLMM4nMnszQvuEEGg68ArgoKFpw1Y7pIWLo48OGA1xcexXKEmpibb28aFENYQyhB
+	 bGMThsF1tshULlpZ3xYeHYGarpyv2+3t/WHyn44+o1aLV/6fFNECNjyB1fu0MHekQ8Pbk
+	 VzkX2wTrQXDTfbHCYGm7KIyuQN4tK2vmfGNyW7p6xFN9rdaua5IdiqLh9kJui8HJ8s/5i
+	 VaWl74veZhAF3ZTM7xxXYMy0xoJA3cdQjO+so/j5EReoLXFN6+GoPU8NkrUh+5SfiO/IU
+	 ErDXRhXi0a7gp6McfyFaBCLoN7VTEyVaNm6XxJvXkaM/eNVHUyaiLfS+qboainva0Lg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299946;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XS9SB+t3pm7GH6TgKy6ewWaWTrIdahOUvUWXmsQpS3g=;
-	b=oplo9ERRcIgnYJceBt9o3o+bwt2awxS8cxnmGiVw7+8HB0CT4TT3ewVqKQZ6tajpjmsd
-	 9PtLozbz33gN45iWyZBkjp1qamhY2NzpYPpQO83sba3/Fo/p7gjPKGHDRsKfY087wifsy
-	 JWf4cysOR+WlzPPf+mktG49lx+vFLiu+y36JCzIa3ihJirNoRiayv8IK75rATifTnejt8
-	 Z51t93O2ORK9QFZi9QZqtgetDFucaOVV7iFiNZ0eeaiWdUsRB0aI23+rpHlFOWi6hlzAc
-	 DCsjhrJAL77acItiV1yEKMZm4P72too2xNZjspSjqoIZJ1qlFlmVQkqi7adVlFYDfkw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 From:In-Reply-To:References:MIME-Version:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=rZ0RDYtzvYa8NWkowJDd73OqcjWjEvRXb2r6xDHKn6o=;
+	b=32TVXKriDBYbUW/IkuRzpEyjsdTJBaOFU2Hv1MJX/fW/vRwneleKb85M/5RPeJjOoKN7
+	 rev8UDHSHeVOQ98gS8r2yRdTS7wyJLUytbgZuzslN/mhhuAfttLRVCTz/1WfU2XdZpTJv
+	 Kq62QgWBKeMju8c0SjrwE6QKbEWglrsUEFxFT2zIz4Y4RlJlqJoMWgJKL5pgjAunK5evz
+	 kx/8UMm+owDCry9UMzDlcBMdcr9QGDbr6MHQQAOfNvrC82WkCfm2IE6Bn7U9VP+hGkSTY
+	 bJP5rb2Cw7xKNfVXrH5N9KHsngc9JLn3IC7e8AKpDQTRTuyZjNbjzJbtOXjh3l4f7ow==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0uPtwoCW;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDfsdvr1;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.179
+Received: from mail-yw1-f179.google.com (mail-yw1-f179.google.com [209.85.128.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF3D4606A693
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:12:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF3D4606A693
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78EA5606A6B2
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:12:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78EA5606A6B2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0uPtwoCW
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-36a6ce64b95so4876972eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:12:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lDfsdvr1
+Received: by mail-yw1-f179.google.com with SMTP id 00721157ae682-8b4fb5d96b3so13737857b3.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:12:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796299945; cv=none;
+        d=google.com; s=arc-20260327;
+        b=R/Kro+kUidQccUvvOMd4HapiDjbosQQXQth7c9eZ1fz1i3788vgt3ecDdFClo0NdzY
+         38kkCBUhTn9AelPvxIyoTWK39SJErjPqMjjbgQM8aaloLGTqyTXLHedDcOnDUN50cItl
+         pR9zKaM2DEg5TIVXXtZWa+uMcSkf43opR3t2c0RevfYngM3pCSHp9UEoiZ6/ZOLIpS82
+         4wNvHgXfA8/dFnEqs6N+speFcf+G9sFx5m5H8VlTN5qZcEcSPl5cBgbE2GpHSSJz7HJs
+         kKyqofVun5VwRyO+qGcPH43c4XvyORR/fUxht+WyEl1ewfRLH8GEVyW4JcnVYHTsNUmG
+         BGkg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:mime-version:references:in-reply-to
+         :from:dkim-signature;
+        bh=rZ0RDYtzvYa8NWkowJDd73OqcjWjEvRXb2r6xDHKn6o=;
+        fh=6ef5w7Cd47OpENHsPr23S6EVaUxyZkLjmD/MiKppg9M=;
+        b=Fd/CRYD9KREAkgQFtbxpPx5kliL758VTO/fWVBexyaivxN8/EQIKvT7DrX+NKH66qD
+         H/KbV2N/BpJDlx0GCCIjVZVf+Gstdzr/3X05VV/tq9BrUHBsyyLBV4SQ8VqVId8Ri1kg
+         nxilsJ9cCaBUyELy9YET+QG0kug9gAzaQk0l5evb5fhN3kpsYoztyy5jjdvAI5kDlFBF
+         rgJB4e7TvUu/Ku9EYVyNFuaLSJmPvNMM+0TTJ8XoK09dyhTL5i64QXfApNVCWE5nRWAr
+         ML3BfVurJQB10YRrbH+h/bAVDDNDxMp6Tmz/uNnVZMxkWWMGenewi6vyymzl6XeHILh4
+         z3nQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796299926; x=1796904726; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=XS9SB+t3pm7GH6TgKy6ewWaWTrIdahOUvUWXmsQpS3g=;
-        b=0uPtwoCWfq+pVBtQzGRtyTGP8ZsS4G8DRTNJncJODrNLDV3AG5pV5f2u/9NVYgehZD
-         OCQA2hpmDcnpgC2EsAc3Wy+bBk1qu4GwwmANZMAYX8Gp4qRSSdponK86sbXixFnBymOU
-         tLfbbBrmaG5hv2rA+qjnQ5T3hcybm5GndOKR8Fy6ZrQFqNlgrvWA5cnmH2ZKBwyFAEgz
-         lSOSlpIA0f32qG1Z+TaTItpsjB4RXHmSBnBPAGcuLzPjofsIk23uJaUwt1yx+sgQGWNJ
-         QNmbirv3QTswK8/dIRyAzl/oPrwVAduSPcIzPhtdyJu8SEtz74sf84jx4VoS2c4FCxvV
-         bouw==
+        d=gmail.com; s=20260707; t=1796299945; x=1796904745; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=rZ0RDYtzvYa8NWkowJDd73OqcjWjEvRXb2r6xDHKn6o=;
+        b=lDfsdvr1rgl2znvqRgTAVEK3aEwDBImtxRqebPy2rYtrAmVy3DOoWYO6Gct/RJoquS
+         +oNPN7Pc69nDiotKP4GueIqQrPuMxHMb9EObc/ol9xGpitGqQzWZVK/pSRQcIKp58oHx
+         x3kVvVKQJHe+xoODKHnvpNtSNgiOCNrmcinX0VTq/bpoZCSbOKasv79FwY+O55fBABiq
+         uv2Ehwnxs7glOJPw/e5lid8kvTv8UKt9zcnsd8+2SypJzMW6MRajojll1+0Iw3eP61Y6
+         CQZxUJseLvXh1YwX+dz0EdAI1iMsgK+aA/RGMT3Nk0y8cQPaEXKXcg4yQzKPD+8HBXbC
+         Nz+w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299926; x=1796904726;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=XS9SB+t3pm7GH6TgKy6ewWaWTrIdahOUvUWXmsQpS3g=;
-        b=KmPLoFh+KrYJ58eSKijljPDu+KnVVKuTB9vaArBfx3doYyGDhSoy5ivCO5maXII4W9
-         jy6FcGeeeMXTQUkbA7ifwErmHOnfK/nbKOjGDcsSZnh9Lb5Hn+fklLkMBANkAhcoIBq+
-         GVeIXvzqnt/jc8Caw2Dd1U5zYE8MZn5cnEqkS4EitQl/txDwUmdRALZRH24GiSr0Ue0p
-         paVVdDW4Z0+VBEcGtB+uRj1AvC9s8MF4wWfaorMsd/zwOeHylzIjfzDRXSfZUIycAqw2
-         mpSDL8HOcftfdGwNEleWOHr46ACrCKSZ3Y9wyOMvANoCYumEvlhoHi7R2slEhffFaxS2
-         yUUQ==
-X-Forwarded-Encrypted: i=1; AL+hErF2OPb6TqTYVr0ZCONwlPQSQuyfHy9bkY8Ia34/RnYRi/jAMTIlObB89OYunEnUy0sf6zcsSlH6vceUAjo=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9LRvkDfiG0FHNJ0XqO+YyqmvU58Bobyr5J1AUQzSEQ+TSWL9X7
-	fWtCNIBQAsYnDYFaMYcajNQonnVwVtdw9eaIXNTEpUKvR7PwvlXhQ2nb
-X-Gm-Gg: AZFdTZenpbXwt23yhFD0snlrxPKv2f8KVA/88lkUs/j+10ScpWKPmEfBqwN8vxL6fng
-	/OshK8OjglTlP9r2GP3SsMaHbVriV2ujccI7qiKjoIXkUYgEZH1JgFn0n9yH/HNLW/J00V5g/ZM
-	T4oa3/I8SA8vaXWC2k2HRz/6qRj464FasH8lFNGTgrmoADxSZ2qv3Wa6sdp2CeVFz+wIQjluijn
-	psm92NJVt3jjKmCvU2Yj0A/9rEq6vi/h5uuhUFHIEGkwjQ2dipovqITMK9NsVq9DobBDxpv4r1j
-	KmRaxCV+w97FLaMo1F6zFRhzLWgvrs9oCFDc4q1pDfgqY8IKl8/Kc0hPRktyzBcj1Sm6xY1hIu/
-	4GDL+SNiC9JpXib1seude67rXskEGbv3ZzNWX7s8o2t9b9aa2i7Lteiu6o5wsMXGaitGMJtsDLH
-	Yq658RtAWM9lRSCxgWrA3kddY6GLL7cYFT1FyVPJgpcGJlsVWzZ+QJq8uECj4hMcqnPDPRZXRmR
-	PrDc8EQdKVkLvo/EiexmzDwDgF+5nnZYsIHaZPsFF3HMxoBcRnVCOvyHl1i0KNem/HHMULGe6SI
-	edOiRHKhj+YHp6oxY7YBeHFmLHIX
-X-Received: by 2002:a05:7023:a41:b0:1a3:87c8:7efc with SMTP id a92af1059eb24-1b5569026dcmr36892739c88.39.1796299925983;
-        Thu, 03 Dec 2026 04:12:05 -0800 (PST)
-Received: from ThinkPad ([192.220.23.71])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b556840494sm101600588c88.12.2026.12.03.04.11.59
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 04:12:05 -0800 (PST)
-From: Qiling Zhu <kmatzkaczor244@gmail.com>
-To: Mark Pearson <mpearson-lenovo@squebb.ca>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	Rong Zhang <i@rong.moe>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Henrique de Moraes Holschuh <hmh@hmh.eng.br>
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	ibm-acpi-devel@lists.sourceforge.net,
-	Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	linux-leds@vger.kernel.org,
-	vishnuocv@gmail.com,
-	vsankar@lenovo.com,
-	Andrea Rabbaglietti <rabbagliettiandrea@gmail.com>
-Subject: [PATCH v6 3/6] platform/x86: thinkpad_acpi: Don't poke keyboard backlight's LED core brightness
-Date: Thu,  3 Dec 2026 20:07:01 +0800
-Message-ID: <20261203120704.41431-4-kmatzkaczor244@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
-References: <20261203120704.41431-1-kmatzkaczor244@gmail.com>
+        d=1e100.net; s=20260707; t=1796299945; x=1796904745;
+        h=content-type:cc:to:subject:message-id:date:mime-version:references
+         :in-reply-to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=rZ0RDYtzvYa8NWkowJDd73OqcjWjEvRXb2r6xDHKn6o=;
+        b=ZpqSTXjVZuv+y8hMBdUD5VOWHyMydOiugxKhHY8C50sob8ea7yyTSSANBJmCAAhHIl
+         2rmGcUbUWSZdNdOl7kS7e3owjbVtF42mdrXMmJEX0gD9hpGkr5CXiq3b/8ydSaAI5eKN
+         xhfRu/GQ54HYteUK7MOyQy41OQkx3SvDeXSIdGHVKiKDc3hb6nG7KW4KTrKR8FzJq/Pf
+         g4u6U7EUD2KG3Y2Wa46HUdKbK7R12FAPlm8do41QYQNDuHXYXrQ0rV+VJRSnSgV3bGYY
+         Tw/0DPMvXgl2csJV8SCuR5VsW0caCUPFQRWVnai0F4CgfU/gn26uqtWTkFVUlfn4hWLP
+         Trkw==
+X-Forwarded-Encrypted: i=1; AL+hErFL1AwdmXPQjJk3Notv0p+t9VKt9We/dpNTXDMvEo/1zlYT4q9rGlaYg1SS9xxJX/BirCNLW9tIbh+faXY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z89B8RiqHNlraYhoMOGawLffGkxt5cYgKL/qSbH+pCZw4QHqcFC
+	ts7cyi5QaTLSCDaAqpS4BbW77Zicu7W+zA1kpkw4+wfm1RrVXVe7FCcfLxyTJBvOvXSYd8PRfW2
+	/Bf7e7doc2PobNjv5T0Z28mUPtXzky/A=
+X-Gm-Gg: AZFdTZcSdyFWcb9a6LCm1tjPIQrlzO7YaVoNr5HfROhMXNIIzPtjP+uDwyfDOtl8FxW
+	LE9/bGVcouogzLjr4TichgukoXU4tk9HrmDnHQRt3eiQ46vh3D+l2MkDUbJGdg2dSY7D5pk2PFB
+	2HyHdRnDuuiJmtD//SBw/sTy89Kfv7PFzLgSDqKMwAT8O+vYX4l/Ym4E1sKf4lgAKcDz+XtRD4U
+	fMJebnzHKo4xnzPnCyZB/mg47U8wEp+53d3aHCwNsIbxPy6la33T3HVrrvQy3tBrCcVnVgt9ZxU
+	llsuovwbWcLZ/m35jq0CoOeCuenPlycSTyp1C8zUO3kWEmFjEluWtQgVkhNfIuzpXIvcbAXtXaC
+	6amqNRzcJdmlPbhhWcpGM4nDhAGEskB1sRis8
+X-Received: by 2002:a05:690c:6b89:b0:8b4:dba5:f100 with SMTP id
+ 00721157ae682-8b5f5a775femr9192887b3.10.1796299945393; Thu, 03 Dec 2026
+ 04:12:25 -0800 (PST)
+Received: from 406964657835 named unknown by gmailapi.google.com with
+ HTTPREST; Thu, 3 Dec 2026 04:12:24 -0800
+From: MuXian Chen <a18165943161@gmail.com>
+In-Reply-To: <CA+gYdc1KpQwGfyd6zftf++yTSu3uQxdqCt4rh7vua9OKQR=RVA@mail.gmail.com>
+References: <CA+gYdc1KpQwGfyd6zftf++yTSu3uQxdqCt4rh7vua9OKQR=RVA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,130 +108,61 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Thu, 3 Dec 2026 04:12:24 -0800
+X-Gm-Features: Aa3M54rpmmZH7YpxXTaUyh6eV-4KsggQUNhMFPHmYjeS7w1F9GGpIsDHpNvokwo
+Message-ID: <CA+gYdc1maOPzg+wq8tsCwAGHXaEKhdPrH2d+4x8VFyX1ma8YEQ@mail.gmail.com>
+Subject: [PATCH v3 1/5] ASoC: amd: yc: stop the shared IRQ before tearing down
+ platform devices
+To: Vijendar Mukunda <Vijendar.Mukunda@amd.com>, 
+	Venkata Prasad Potturu <venkataprasad.potturu@amd.com>, Liam Girdwood <lgirdwood@gmail.com>, 
+	Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
+Cc: linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Mario Limonciello <superm1@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 
-A write to /proc/acpi/ibm/kbdlight writes the EC level and updates the
-cached level under kbdlight_mutex, but then assigns led_cdev->brightness
-directly after releasing the lock, without telling the LED core.
-Commit 06da5325d02e ("platform/x86: thinkpad_acpi: Stop setting
-led_classdev brightness directly") already removed this pattern from the
-sysfs path but had to keep it for the proc interface, which has no LED
-core path of its own.
+The IRQ handler dereferences adata->pdev[0], which is freed by
+platform_device_unregister().  The IRQ is released only afterwards via
+devres, so a spurious interrupt in that window dereferences freed
+memory:
 
-Stop writing to that cache.  kbdlight_set_level_and_update() now only
-writes the EC level and updates the cached level, under kbdlight_mutex;
-the sysfs path uses it, as a write that already goes through the LED core
-does not need to be reported back to it.  The proc write path instead
-calls kbdlight_notify_level(), which updates the cached level and reports
-the new one through brightness_hw_changed, like commit 07f48f668fac
-("platform/x86: ideapad-laptop: add FnLock LED class device") did for
-the ideapad FnLock LED.
+  BUG: kernel NULL pointer dereference, address: 0x10
+  RIP: acp6x_irq_handler
 
-Signed-off-by: Qiling Zhu <kmatzkaczor244@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
+Disable the interrupts and release the IRQ before unregistering the
+platform devices, and return IRQ_NONE if the drvdata has already been
+cleared.
 
+Signed-off-by: MuXian Chen <a18165943161@gmail.com>
 ---
-After a procfs write, led_cdev->brightness can retain its previous
-value.  This is acceptable:
+ sound/soc/amd/yc/pci-acp6x.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-- Reading the brightness attribute calls brightness_get(), which reads
-  the level back from the EC and refreshes the cache.
-- At this point in the series, kbdlight_suspend() also refreshes the
-  cache before suspend, so led_classdev_resume() does not write a stale
-  value back.
-- Software blinking may pick up the old value as its "on" level, as it
-  can after a Fn+Space change.
----
- drivers/platform/x86/lenovo/thinkpad_acpi.c | 44 ++++++++++++---------
- 1 file changed, 26 insertions(+), 18 deletions(-)
+diff --git a/sound/soc/amd/yc/pci-acp6x.c b/sound/soc/amd/yc/pci-acp6x.c
+index baf2bae..a961e38 100644
+--- a/sound/soc/amd/yc/pci-acp6x.c
++++ b/sound/soc/amd/yc/pci-acp6x.c
+@@ -133,6 +133,8 @@ static irqreturn_t acp6x_irq_handler(int irq, void *dev_id)
+ 	val = acp6x_readl(adata->acp6x_base + ACP_EXTERNAL_INTR_STAT);
+ 	if (val & BIT(PDM_DMA_STAT)) {
+ 		yc_pdm_data = dev_get_drvdata(&adata->pdev[0]->dev);
++		if (!yc_pdm_data)
++			return IRQ_NONE;
+ 		acp6x_writel(BIT(PDM_DMA_STAT), adata->acp6x_base + ACP_EXTERNAL_INTR_STAT);
+ 		if (yc_pdm_data->capture_stream)
+ 			snd_pcm_period_elapsed(yc_pdm_data->capture_stream);
+@@ -355,6 +357,13 @@ static void snd_acp6x_remove(struct pci_dev *pci)
+ 	int ret, index;
 
-diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-index 3ef857542..80601ed2c 100644
---- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
-+++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
-@@ -5113,12 +5113,11 @@ static int kbdlight_set_level(int level)
- 	if (!hkey_handle)
- 		return -ENXIO;
- 
--	guard(mutex)(&kbdlight_mutex);
-+	lockdep_assert_held(&kbdlight_mutex);
- 
- 	if (!acpi_evalf(hkey_handle, NULL, "MLCS", "dd", level))
- 		return -EIO;
- 
--	kbdlight_brightness = level;
- 	return 0;
- }
- 
-@@ -5147,6 +5146,21 @@ static int kbdlight_level_to_brightness(int level)
- 	return level;
- }
- 
-+static int kbdlight_set_level_and_update(int level)
-+{
-+	int ret;
+ 	adata = pci_get_drvdata(pci);
 +
-+	guard(mutex)(&kbdlight_mutex);
++	/* Stop the shared IRQ before the platform devices it dereferences
++	 * are unregistered.
++	 */
++	acp6x_disable_interrupts(adata->acp6x_base);
++	devm_free_irq(&pci->dev, pci->irq, adata);
 +
-+	ret = kbdlight_set_level(level);
-+	if (ret)
-+		return ret;
-+
-+	kbdlight_brightness = level;
-+
-+	return 0;
-+}
-+
- static bool kbdlight_is_supported(void)
- {
- 	int status = 0;
-@@ -5195,7 +5209,7 @@ static bool kbdlight_is_supported(void)
- static int kbdlight_sysfs_set(struct led_classdev *led_cdev,
- 			enum led_brightness brightness)
- {
--	return kbdlight_set_level(brightness);
-+	return kbdlight_set_level_and_update(brightness);
- }
- 
- static enum led_brightness kbdlight_sysfs_get(struct led_classdev *led_cdev)
-@@ -5253,20 +5267,6 @@ static void kbdlight_exit(void)
- 	led_classdev_unregister(&tpacpi_led_kbdlight.led_classdev);
- }
- 
--static int kbdlight_set_level_and_update(int level)
--{
--	int ret;
--	struct led_classdev *led_cdev;
--
--	ret = kbdlight_set_level(level);
--	led_cdev = &tpacpi_led_kbdlight.led_classdev;
--
--	if (ret == 0 && !(led_cdev->flags & LED_SUSPENDED))
--		led_cdev->brightness = level;
--
--	return ret;
--}
--
- static void kbdlight_notify_level(int level)
- {
- 	struct led_classdev *led_cdev = &tpacpi_led_kbdlight.led_classdev;
-@@ -5332,7 +5332,15 @@ static int kbdlight_write(char *buf)
- 	if (level >= 3 || level < 0)
- 		return -EINVAL;
- 
--	return kbdlight_set_level_and_update(level);
-+	guard(mutex)(&kbdlight_mutex);
-+
-+	res = kbdlight_set_level(level);
-+	if (res)
-+		return res;
-+
-+	kbdlight_notify_level(level);
-+
-+	return 0;
- }
- 
- static void kbdlight_suspend(void)
+ 	if (adata->acp6x_audio_mode == ACP6x_PDM_MODE) {
+ 		for (index = 0; index < ACP6x_DEVS; index++)
+ 			platform_device_unregister(adata->pdev[index]);
 -- 
 2.56.1
-
