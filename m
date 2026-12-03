@@ -1,85 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.53
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.52
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796313455;
-	b=edZTNqGN1O83dCl/8mwCGuBhUUpz1tMgqxdS9y0if4pgQbyBf6y4tsjRQp5iwRmH0Zhm
-	 VGbP4pXzBqBqP9JACmfEA/UGCyefWZ+O4vhegKN4KTe+3jlylhVa/kwBixtf7bZOlL5Vq
-	 UGSXgoZavIBrAszICWVrjuPp0Z2aga76PLS4o56Zfoiwtc3VfR3PjlCLVaVZEVN76nA5X
-	 puZvnQGkbDXBV9xi0fWn34Z1uoOZCSoY2cvr/znZLrFhEc2FXHDoOMqr7xsou+yNSAVOu
-	 kSdkSA9DZ8p4Bty2gEXvten/H5E/HJTGeoVAKv491+byEHz0cm2JGN7lC56u5l3aPtA==
+	t=1796313457;
+	b=MCaPlnfsmdchhZfK00iM4+xKCTT3MNNMQGbNJw6ep9ii81+Hi/w0dFwnAVo+Kdlk+3T7
+	 /vVn72USUiWKRhUlqv9oU9yBBuwHFunfCMG9zsIqR1XANPB0/tzm9NBLcyEFLur1X7ioU
+	 hbS1afH9f+BmSQDOV1ACJRag9eyLUzFICPbpJfCr7W1zZs+uAcBfay15YUP1CmWm/drEg
+	 jw5EmCNL2Z42etGpglbcaufwr4qTZRLYPjrCGKgcBiFdASdp0X5iV5sq2xbNEPbZ8NQTN
+	 qESyanwqRHcMoquHFXbBZwDqc1odYWUhnLqv6JFXywj7wpTA8f1Oo/Yj/8RnqWCfA4g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313457;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=MGWtvUtrCJ23UTdH+k1/9Ok/f9axAxZ9xj/EuCfggg4=;
-	b=F2DT/cHW2dTmDwBZRdpzxVHSj8uphs1/RMWR2mU1lKt3Jcgru/d3pA2npKTRUX7PCUZJ
-	 a5AeMNg7rUSBLCxc1/RtdEckqq4wxC/8wBF3t8lYJ1TUEN9ZPtw6UHj/jLCpPvciq4tm8
-	 +KGWBG9DlrglXwNrVhxLA6D3nzunZ7bSM0qUEnN/r558pOLxggUxpPQwxMSnU9tVAJ2KG
-	 wToM3r5/DFbY+xpYHScf5p7Cyt/2k4RhFkuYDVZCJykc7dfidAVt6xoTdzuqCsXOjbX93
-	 9Nx1YIyTISCqsFHjfRagkZIDviM+Osx7hVFRs/w8/xyHCiQ4lo62DnZXtBiXrzfK/6g==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=/X1/hjIs7oHhkGnE8xLoaZGtPHst9cVuk46qi7F4an0=;
+	b=fkucCV2nEuIK8CVumUkgOovgmKHxougBt5NDvrys9kw8dVZsMG91xKn0wHA3PRX+7CV8
+	 EOKiTFWgqDqfPT74YmZBAJmSg/mxWpfIUcrv73XDHXu6E/av+Qt8czcZQAF8pW9+dnDXp
+	 scDh+0TwTRyAUzRqIKPc1ON1rEHVwL6+9EQlfbIUXmgyfKX+C7ZQbB4rIjFNZWiRiHOGU
+	 qod1n8i8ZKFQduR9rKCTm5RpG8nfNyT3VlIKwuYwq8Yn9BLvEno56aO0quWsgqHKgdjEA
+	 SibmeGUNrjj9g4qFOcnGLvDyK47nK4vxzDXRhC0cBFUUqDhpYpLjTInu1ZO6TOGvQ3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JRZAcubQ;
-	arc=none smtp.remote-ip=209.85.208.53
-Received: from mail-ed1-f53.google.com (mail-ed1-f53.google.com [209.85.208.53])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XwJUFxTb;
+	arc=none smtp.remote-ip=209.85.208.52
+Received: from mail-ed1-f52.google.com (mail-ed1-f52.google.com [209.85.208.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 316AB606A697
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:57:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 316AB606A697
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C938606A6A2
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:57:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C938606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JRZAcubQ
-Received: by mail-ed1-f53.google.com with SMTP id 4fb4d7f45d1cf-6b8a1f59d5eso19641619a12.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:57:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XwJUFxTb
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b88d143160so16939361a12.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:57:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796313453; x=1796918253; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MGWtvUtrCJ23UTdH+k1/9Ok/f9axAxZ9xj/EuCfggg4=;
-        b=JRZAcubQjwTSgmxQu5EpDGG6XwVGGeEoG1Qll/THw1Sbnx58OV0VR0hsD8xmatHN0R
-         Lc9oA273F56TfSDQg91suJOSet+kMv6Di1VJKqQdXgsChqF+HE7Poidztdh4aglZjkzP
-         fHzJt+iasD7NSDmdvMqEwfXfamVkvPa+ub1BwQexNLy8S724KlkwPUV4Llxxp6/K/8kD
-         U1+kdTiOmGeGNoioCxdOGDN7DwQJDOqUc/NKAeTf7LfcqJUWyJCioEK0mP4l5VFrvPFe
-         yZEoGFKbou0oAQbYtGHLLY6d+iw7v+ucj/SmD0Aaxq7jhJ3wADUUiUv8OC906D4uQdvV
-         gbfw==
+        d=gmail.com; s=20260707; t=1796313455; x=1796918255; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/X1/hjIs7oHhkGnE8xLoaZGtPHst9cVuk46qi7F4an0=;
+        b=XwJUFxTbbg8vbkkCDlhfYAe3Pasc7mRkmX//mQykZocRoywcLi4C5ZZLno6aOY4n7a
+         9k866iF5ghKji0mnyMdVFcCijsbYI0wUq7nSwBv6F6I7qPYj3aT/05igtAZox9W69aYX
+         7OBSWkvyE1xRA729FwjIikrSWkUicGBl2CKj8FcHvmqLd3bV6HaYN8XZa5M8/+W4mzC5
+         dN8a3D1mfkoam1juLPKb5SvRFpO1Z74zZuTV+5Mh153qH+leM6fkMEcr19tpZEGocFIH
+         70lVyRXUfQRgRE1dAgmyU/Pi89UJ1+F2cgipMuNEj7cUJfSwYZXoNbObV/R+hwv4VWNK
+         inyg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796313453; x=1796918253;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MGWtvUtrCJ23UTdH+k1/9Ok/f9axAxZ9xj/EuCfggg4=;
-        b=L0muBV40drwu90J/SjDKPh8MRN9dNZjnlYzSxcfaqxu7eqAS7i69sJYm4ZNlBjBEFf
-         huFB5DPazU3BpWvC+spUanvCPmlPvqaTVevA+rde/AmMzr9geBLw0UA9Lu+i89GWd2PU
-         LrNZ5fwjxyPFX+qXlA1viZqAfdoJMfK9KWM/Rvxd9EMMMdCCzna5XhOj31l2S2hLPBI/
-         9vhjL9CrS712R1XzsC/eN3DsY7LR3NHS/Iw9ExkRumgicnUijRauWFYSt0HHyr3i6KLS
-         PrznqiLFLVY7JpcuUctpsg/xRV+zWPEa7Jx0/B75XHfWkiuBNqsGQx/MmmULLbzTd4DU
-         1GmA==
-X-Forwarded-Encrypted: i=1; AL+hErH2H1ywhjl9JKmLodLPfJUbGDDjtOoOvXkoQ0H2wVahpueQT/Fx9uF7Ab2587XTnxY45ekwrTFIMV0haus=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8sIqV19a2+lutdV9cXuqoRnvyvbCSZQGqrREg0gFW3N9p+BPg8
-	dse55/t7jDgWFohKsJuOl4on1GEk6R76qqQkLBzPPuyZi0EIF5ypBZjP
-X-Gm-Gg: AZFdTZcP0GLMf2yyYZdZRGt9LBbamnDdiHBuq1iMyupQr6yYS+mcpy7qK+sFSbHhco2
-	8EKKGde31PR3YJ4Vxik+3NVMv/p5pmv2Zy4UJjeEZuzx7pCekq1AGqi/d84514HhB9+n/+lMUbc
-	qdmB7t7u+nSbqVdgmhSCiPQvHrm1jxM0zQS16MSh7HWc1LzwtrGGdCAONy5z+at+N/LVfuDjdMD
-	YG4YOh2O6BLy2vGPAl8JlnST2EaggccChuFHnQeohLcEz0RKwHl6RJLrtjUQWHJaItDDw4ObdtI
-	EzGqXmS0L+j4c6gPcLmNMcnahUT3oaS1Bp53bBGCCiJISHiZl3YXh31v1zG5OV2zXjcfsNbkP/K
-	t5eld/RUlSdosDQ92jnzyZYNdR3s1cI6rAnUIkyNJC307hT4lsUYZE2Ka6jHpPoUcC8DDb08Yfg
-	fFz/K/fTz/ypYg/guyWGa5ngUkdpI4HSP/f1ecLUmfLQwswfET8kxmnTwDZQdKjKxmvQqTHbvqs
-	sudNLhPW5JtOqAC7qLqEULrNO4BK9g+3bmZSm8PpsDu+uXOlyd9uvs2i+asrVma5ys3CDXEK9mN
-	CKr8xBuRNgDDVL46O8CVw7YMCrHndQu04QtgUaBlTovxTsn6AVa7E/DR/u5zCBuOMh8RkCHcbUC
-	DUSfD4uin2xMDPcig4qvm5nCfYomTTiXdaeOA4jKteIsr
-X-Received: by 2002:a05:6402:5516:b0:6ba:85f6:9b4b with SMTP id 4fb4d7f45d1cf-6ba85f69da8mr27340764a12.41.1796313453270;
-        Thu, 03 Dec 2026 07:57:33 -0800 (PST)
+        d=1e100.net; s=20260707; t=1796313455; x=1796918255;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/X1/hjIs7oHhkGnE8xLoaZGtPHst9cVuk46qi7F4an0=;
+        b=HHBl4QOF1dxIc4HBroka+BcrxBxSxyMzGXnF2ns0d5jS+LA+xm85ges0zgiwpmCdP5
+         7zqCCqcf8R2tJiZ3b5MJXxesu/znkt9uRfZfqII2P0d2OyrAgU8luRVOe3FVQ306djEb
+         EAm+U3zAHQjt8d88FTgdpVeGD4uqyUE4cxq9dk17luNf0JYDi4yfeHdYDSUUrHM96AHL
+         B+7vfD5p+gkC1xMHFT2GugLo8ZYdR3U/lJHhRcQVMUl2R9gfc0ta+22d77MMUDY2bsHf
+         yjd++zWykyyfKHDjWtldsrPf6h5QNebV0e/bfBOlysBZlzcD8ezL2ty150q0LF0EPGmT
+         bR+w==
+X-Forwarded-Encrypted: i=1; AL+hErEgEi8/mnmiAi3eJk/cT0GD5ZGWeRmTQ/lQp8daAhDEgRxbeuWqJiA7p8AZ2bOdOClM5U4E7SzySQcxXdQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ml7DXFlWkcn/U68l39Yrgx4T8ws9D3ZnREuwEqZEGKCR8qQzE
+	93Pcs6fCnUpBJAR1Z6dzYhtjPA5WHRqldwH0Sh/shsYoa9IwGcQjunx+
+X-Gm-Gg: AZFdTZemwkCbu4i1iCqFi0xTtuwZA43NtILgknvu+ku7ygG7fAWvELh+HH6SvUq+TG5
+	gvtzku6x4yYqeT06p/svVSDLDlt486r4BQRF0vjoINDZu3DaU8G62Dqiq0q/nNMT0T66GLOx4eJ
+	TB+k/AyZIgSX3C5uKBuGJBrC18WDAhPpFLUaiKrYdECKGP1Xjf2xhlShxA83hzrLlZkbLxge4uC
+	RHBOORR9gGimxFInUOuxkFrbJr7wHRciXlNxdJWhKWXK8HujPXozsEnVtanAz+ZATOk1u3umW72
+	t31Wtzqg5Q9yv5oLDFJBG/aWAk64hlMoHVZd54bEf3J7mkDgkqPQK0HHANdjEBKDkIDccSNWAu1
+	EObbSp2u6prUY45AGTWuOG0ihgCNicX2S1Zj6gz/EtKvKkugEdA5kBJapFcvtFDSk3awp8Ncd2p
+	zz8Jodt72tgANu8lXNWjh/ESy7w1diyEjSlZJJq9BeFRH58wZFH0G2MbEJexy27WEnchxSFiuBo
+	z2tGVXUzMQNm9ffwZrjONUjuIOSXumRHMSMOVdIM3/uIL+P6ewXkBp/l2ppSokRc7q2NoSdU6dR
+	Ow7NyB5SDmxyLAv8HI6Iyz5FBqVdK4lZsB2Mvvi5F4IvwqFdIXfD1mjhxvcCmS9RAHC8bsHxnhR
+	T34EdRDDv0UztZyTZmisjJ0a2ujcOkpy9kjPoGVUtK0gk
+X-Received: by 2002:a05:6402:5411:b0:6bc:6b2e:9375 with SMTP id 4fb4d7f45d1cf-6bc6b2e96f0mr3840216a12.6.1796313454568;
+        Thu, 03 Dec 2026 07:57:34 -0800 (PST)
 Received: from thinkpad16.ts.appmire.be ([94.110.48.221])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.32
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6bc65ddf159sm1896383a12.10.2026.12.03.07.57.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:57:32 -0800 (PST)
+        Thu, 03 Dec 2026 07:57:34 -0800 (PST)
 From: Jeroen Trappers <jeroen.trappers@gmail.com>
 To: rafael@kernel.org,
 	daniel.lezcano@kernel.org,
@@ -98,9 +97,9 @@ Cc: rui.zhang@intel.com,
 	linux-pm@vger.kernel.org,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/3] thermal/drivers/apple: Add T7000 (A8) on-die temperature sensor driver
-Date: Thu,  3 Dec 2026 16:55:59 +0100
-Message-ID: <20261203155600.3911447-3-jeroen.trappers@gmail.com>
+Subject: [PATCH 3/3] arm64: dts: apple: t7000: Add die temperature sensors and thermal zones
+Date: Thu,  3 Dec 2026 16:56:00 +0100
+Message-ID: <20261203155600.3911447-4-jeroen.trappers@gmail.com>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
 References: <20261203155600.3911447-1-jeroen.trappers@gmail.com>
@@ -113,332 +112,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Apple A8 (T7000) has the temperature sensor block iOS drives with
-its AppleT700XTempSensor class. The per-sensor register offsets are the
-sensor-offset-* properties of the tempsensor0..4 nodes in the iPhone 6
-device tree. Each sensor accumulates samples between a start and a
-freeze of CTL0 bit 3; a read freezes it, reads the result word (bit 31
-valid, signed Q6 degrees Celsius) and the sample count, and starts the
-next interval, as iOS's timer callback does.
+Describe the A8's die temperature sensors and add three zones: the CPU
+complex (TCC sensor 2) and the two power manager sensors. The CPUs
+throttle from 70 C (apple-soc-cpufreq is the cooling device), 90 C is
+hot and 100 C, the alarm temperature in the boot chain's device tree,
+is critical, below the hardware failsafe (SoCHOT) at 120 / 125 C. The
+CPUs are the only cooling device, so the power manager sensors, which
+also see the GPU's heat, throttle them too.
 
-Only 32-bit accesses are made. The driver never writes the trims,
-CTL1/CTL2, the alarms or the SoCHOT thresholds, never sets a sensor's
-enable bit (a sensor the boot chain left disabled is skipped), and only
-starts sensors that a thermal zone uses, stopping them again on unbind.
-The TCC page is optional.
+The sensor page lies after the end of the pmgr node's range
+(0x20e000000 + 0x24000), like the watchdog's.
 
-It is a thermal driver rather than hwmon because the zones drive CPU
-cooling; the readings are also exposed through the thermal hwmon bridge.
+The trips were validated on the iPhone 6 (N61); they are conservative
+for the other T7000 devices, which share the SoC.
 
-Adapted from Berkay Kösebay's out-of-tree driver for the A9 (S8003),
-which uses the same block. The driver was drafted with an LLM coding
-assistant and reviewed by me.
+The nodes were drafted with an LLM coding assistant and reviewed by me.
 
 Signed-off-by: Jeroen Trappers <jeroen.trappers@gmail.com>
 ---
- MAINTAINERS                           |   1 +
- drivers/thermal/Kconfig               |  13 ++
- drivers/thermal/Makefile              |   1 +
- drivers/thermal/apple_t7000_thermal.c | 239 ++++++++++++++++++++++++++
- 4 files changed, 254 insertions(+)
- create mode 100644 drivers/thermal/apple_t7000_thermal.c
+ arch/arm64/boot/dts/apple/t7000.dtsi | 119 +++++++++++++++++++++++++++
+ 1 file changed, 119 insertions(+)
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 667f9f37b824..049c3b8c8377 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -2146,6 +2146,7 @@ L:	asahi@lists.linux.dev
- L:	linux-pm@vger.kernel.org
- S:	Maintained
- F:	Documentation/devicetree/bindings/thermal/apple,t7000-thermal.yaml
-+F:	drivers/thermal/apple_t7000_thermal.c
+diff --git a/arch/arm64/boot/dts/apple/t7000.dtsi b/arch/arm64/boot/dts/apple/t7000.dtsi
+index 0342455d3444..ecac3d3b59b4 100644
+--- a/arch/arm64/boot/dts/apple/t7000.dtsi
++++ b/arch/arm64/boot/dts/apple/t7000.dtsi
+@@ -12,6 +12,7 @@
+ #include <dt-bindings/interrupt-controller/apple-aic.h>
+ #include <dt-bindings/interrupt-controller/irq.h>
+ #include <dt-bindings/pinctrl/apple.h>
++#include <dt-bindings/thermal/thermal.h>
  
- APPLETALK NETWORK LAYER
- L:	netdev@vger.kernel.org
-diff --git a/drivers/thermal/Kconfig b/drivers/thermal/Kconfig
-index 810eeccedfba..4a2190b9f4a0 100644
---- a/drivers/thermal/Kconfig
-+++ b/drivers/thermal/Kconfig
-@@ -432,6 +432,19 @@ depends on ARCH_MEDIATEK || COMPILE_TEST
- source "drivers/thermal/mediatek/Kconfig"
- endmenu
+ / {
+ 	interrupt-parent = <&aic>;
+@@ -34,6 +35,7 @@ cpu0: cpu@0 {
+ 			reg = <0x0 0x0>;
+ 			cpu-release-addr = <0 0>; /* To be filled in by loader */
+ 			performance-domains = <&cpufreq>;
++			#cooling-cells = <2>;
+ 			operating-points-v2 = <&typhoon_opp>;
+ 			enable-method = "spin-table";
+ 			device_type = "cpu";
+@@ -47,6 +49,7 @@ cpu1: cpu@1 {
+ 			reg = <0x0 0x1>;
+ 			cpu-release-addr = <0 0>; /* To be filled in by loader */
+ 			performance-domains = <&cpufreq>;
++			#cooling-cells = <2>;
+ 			operating-points-v2 = <&typhoon_opp>;
+ 			enable-method = "spin-table";
+ 			device_type = "cpu";
+@@ -216,6 +219,14 @@ wdt: watchdog@20e027000 {
+ 			interrupts = <AIC_IRQ 4 IRQ_TYPE_LEVEL_HIGH>;
+ 		};
  
-+config APPLE_T7000_THERMAL
-+	tristate "Apple T7000 (A8) on-die temperature sensors"
-+	depends on ARCH_APPLE || COMPILE_TEST
-+	depends on THERMAL_OF
-+	help
-+	  Thermal zone sensors for the die temperature sensors of the
-+	  Apple A8 (T7000) SoC, as used in the iPhone 6 family and other
-+	  2014 / 2015 Apple devices. The sensors are read with the
-+	  calibration the boot chain programs.
++		die_temp: thermal-sensor@20e02b000 {
++			compatible = "apple,t7000-thermal";
++			reg = <0x2 0x0e02b000 0x0 0x1000>,
++			      <0x2 0x02230000 0x0 0x1000>;
++			reg-names = "soc", "tcc";
++			#thermal-sensor-cells = <1>;
++		};
 +
-+	  This driver can also be built as a module. If so, the module will
-+	  be called apple_t7000_thermal.
+ 		aic: interrupt-controller@20e100000 {
+ 			compatible = "apple,t7000-aic", "apple,aic";
+ 			reg = <0x2 0x0e100000 0x0 0x100000>;
+@@ -274,6 +285,114 @@ i2c3_pins: i2c3-pins {
+ 		};
+ 	};
+ 
++	/*
++	 * The CPUs throttle from 70 C, 90 C is hot and 100 C (the alarm
++	 * temperature in the boot chain's device tree) is critical, below
++	 * the hardware failsafe (SoCHOT) at 120 / 125 C. The CPUs are the
++	 * only cooling device, so the power manager sensors, which also see
++	 * the GPU's heat, throttle them as well.
++	 */
++	thermal-zones {
++		cpu-thermal {
++			polling-delay-passive = <250>;
++			polling-delay = <1000>;
++			thermal-sensors = <&die_temp 4>;
 +
- config AMLOGIC_THERMAL
- 	tristate "Amlogic Thermal Support"
- 	default ARCH_MESON
-diff --git a/drivers/thermal/Makefile b/drivers/thermal/Makefile
-index 3b249195c088..f2b6cbbe3307 100644
---- a/drivers/thermal/Makefile
-+++ b/drivers/thermal/Makefile
-@@ -64,6 +64,7 @@ obj-$(CONFIG_HISI_THERMAL)     += hisi_thermal.o
- obj-y				+= mediatek/
- obj-$(CONFIG_GENERIC_ADC_THERMAL)	+= thermal-generic-adc.o
- obj-$(CONFIG_UNIPHIER_THERMAL)	+= uniphier_thermal.o
-+obj-$(CONFIG_APPLE_T7000_THERMAL)	+= apple_t7000_thermal.o
- obj-$(CONFIG_AMLOGIC_THERMAL)     += amlogic_thermal.o
- obj-y				+= spacemit/
- obj-$(CONFIG_SPRD_THERMAL)	+= sprd_thermal.o
-diff --git a/drivers/thermal/apple_t7000_thermal.c b/drivers/thermal/apple_t7000_thermal.c
-new file mode 100644
-index 000000000000..7d80ddf6e2f5
---- /dev/null
-+++ b/drivers/thermal/apple_t7000_thermal.c
-@@ -0,0 +1,239 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Apple T7000 (A8) on-die temperature sensors.
-+ *
-+ * Copyright (C) 2026 Jeroen Trappers <jeroen.trappers@gmail.com>
-+ *
-+ * Adapted from the out-of-tree Apple S8003 (A9) temperature sensor driver
-+ * by Berkay Kösebay (GPL-2.0), which drives the same block.
-+ *
-+ * The block is the one iOS drives with its AppleT700XTempSensor class; the
-+ * per-sensor register offsets are the "sensor-offset-*" properties of the
-+ * tempsensor0..4 nodes in the iPhone 6 device tree. The hardware converts
-+ * with the calibration the boot chain programs: this driver never writes the
-+ * trims, CTL1/CTL2, the alarm registers or the SoCHOT thresholds, and never
-+ * sets a sensor's enable bit (a sensor the boot chain left disabled is
-+ * skipped). Only 32-bit accesses are made.
-+ *
-+ * Each sensor accumulates samples between a "start" (CTL0 set, bit 3) and a
-+ * "freeze" (CTL0 clear, bit 3). A read freezes the accumulator, reads the
-+ * result word (bit 31 valid, signed Q6 degrees Celsius in the low bits) and
-+ * the sample count, and starts the next interval, as iOS's timer callback
-+ * does.
-+ */
++			trips {
++				cpu_alert: cpu-alert {
++					temperature = <70000>;
++					hysteresis = <3000>;
++					type = "passive";
++				};
 +
-+#include <linux/array_size.h>
-+#include <linux/bitops.h>
-+#include <linux/bits.h>
-+#include <linux/device.h>
-+#include <linux/err.h>
-+#include <linux/io.h>
-+#include <linux/jiffies.h>
-+#include <linux/mod_devicetable.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+#include <linux/thermal.h>
++				cpu-hot {
++					temperature = <90000>;
++					hysteresis = <3000>;
++					type = "hot";
++				};
 +
-+#include "thermal_hwmon.h"
++				cpu-crit {
++					temperature = <100000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
 +
-+#define T7000_CTL0_ENABLE	BIT(0)
-+#define T7000_CTL0_ACCUMULATE	BIT(3)
-+#define T7000_BK_VALID		BIT(31)
-+/*
-+ * Every read restarts the accumulator, and the thermal core, sysfs and hwmon
-+ * may all read a zone: readers within this interval get the last sample, so
-+ * each one still averages over a useful window (about 400 samples a second).
-+ */
-+#define T7000_MIN_INTERVAL_MS	100
++			cooling-maps {
++				map0 {
++					trip = <&cpu_alert>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++		};
 +
-+enum t7000_page {
-+	T7000_PAGE_SOC,		/* power manager sensors */
-+	T7000_PAGE_TCC,		/* CPU complex sensors */
-+	T7000_PAGES,
-+};
++		soc0-thermal {
++			polling-delay-passive = <250>;
++			polling-delay = <1000>;
++			thermal-sensors = <&die_temp 0>;
 +
-+/**
-+ * struct t7000_sensor_desc - one sensor channel
-+ * @page: register page
-+ * @ctl_set: CTL0 set register
-+ * @ctl_clear: CTL0 clear register
-+ * @bk: result register
-+ * @count: accumulated sample count
-+ * @sign_bit: sign bit of the Q6 value (14 for sensor-accuracy 2, else 15)
-+ */
-+struct t7000_sensor_desc {
-+	enum t7000_page page;
-+	u16 ctl_set;
-+	u16 ctl_clear;
-+	u16 bk;
-+	u16 count;
-+	u8 sign_bit;
-+};
++			trips {
++				soc0_alert: soc0-alert {
++					temperature = <70000>;
++					hysteresis = <3000>;
++					type = "passive";
++				};
 +
-+/* Sensor IDs are the device tree's tempsensor indices (see the binding). */
-+static const struct t7000_sensor_desc t7000_sensors[] = {
-+	[0] = { .page = T7000_PAGE_SOC, .ctl_set = 0x000, .ctl_clear = 0x004,
-+		.bk = 0x018, .count = 0x024, .sign_bit = 14 },
-+	[1] = { .page = T7000_PAGE_SOC, .ctl_set = 0x044, .ctl_clear = 0x048,
-+		.bk = 0x05c, .count = 0x068, .sign_bit = 14 },
-+	[2] = { .page = T7000_PAGE_TCC, .ctl_set = 0x000, .ctl_clear = 0x408,
-+		.bk = 0x020, .count = 0x038, .sign_bit = 15 },
-+	[3] = { .page = T7000_PAGE_TCC, .ctl_set = 0x040, .ctl_clear = 0x438,
-+		.bk = 0x060, .count = 0x078, .sign_bit = 15 },
-+	[4] = { .page = T7000_PAGE_TCC, .ctl_set = 0x200, .ctl_clear = 0x468,
-+		.bk = 0x220, .count = 0x238, .sign_bit = 15 },
-+};
++				soc0-hot {
++					temperature = <90000>;
++					hysteresis = <3000>;
++					type = "hot";
++				};
 +
-+/**
-+ * struct t7000_sensor - one registered sensor
-+ * @base: its register page
-+ * @desc: its registers
-+ * @sampled: jiffies of the last valid sample
-+ * @temp: the last valid sample, millidegrees Celsius
-+ * @valid: whether @temp holds a sample
-+ *
-+ * The thermal core serializes the get_temp() calls of a zone.
-+ */
-+struct t7000_sensor {
-+	void __iomem *base;
-+	const struct t7000_sensor_desc *desc;
-+	unsigned long sampled;
-+	int temp;
-+	bool valid;
-+};
++				soc0-crit {
++					temperature = <100000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
 +
-+static int t7000_sample(struct t7000_sensor *s)
-+{
-+	const struct t7000_sensor_desc *d = s->desc;
-+	u32 ctl, bk, count;
-+	int temp;
++			cooling-maps {
++				map0 {
++					trip = <&soc0_alert>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++		};
 +
-+	writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_clear);
-+	ctl = readl(s->base + d->ctl_set);
-+	bk = readl(s->base + d->bk);
-+	count = readl(s->base + d->count);
-+	writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_set);
++		soc1-thermal {
++			polling-delay-passive = <250>;
++			polling-delay = <1000>;
++			thermal-sensors = <&die_temp 1>;
 +
-+	if (!(ctl & T7000_CTL0_ENABLE) || !(bk & T7000_BK_VALID) || !count)
-+		return -EAGAIN;
++			trips {
++				soc1_alert: soc1-alert {
++					temperature = <70000>;
++					hysteresis = <3000>;
++					type = "passive";
++				};
 +
-+	temp = DIV_ROUND_CLOSEST(sign_extend32(bk, d->sign_bit) * 1000, 64);
-+	/* An impossible code is a glitch; iOS substitutes 30 C instead. */
-+	if (temp < -40000 || temp > 150000)
-+		return -EAGAIN;
++				soc1-hot {
++					temperature = <90000>;
++					hysteresis = <3000>;
++					type = "hot";
++				};
 +
-+	s->temp = temp;
-+	s->sampled = jiffies;
-+	s->valid = true;
-+	return 0;
-+}
++				soc1-crit {
++					temperature = <100000>;
++					hysteresis = <0>;
++					type = "critical";
++				};
++			};
 +
-+static int t7000_get_temp(struct thermal_zone_device *tz, int *temp)
-+{
-+	struct t7000_sensor *s = thermal_zone_device_priv(tz);
-+	int ret = 0;
++			cooling-maps {
++				map0 {
++					trip = <&soc1_alert>;
++					cooling-device = <&cpu0 THERMAL_NO_LIMIT THERMAL_NO_LIMIT>;
++				};
++			};
++		};
++	};
 +
-+	if (!s->valid ||
-+	    time_after_eq(jiffies, s->sampled + msecs_to_jiffies(T7000_MIN_INTERVAL_MS)))
-+		ret = t7000_sample(s);
-+	/* No new sample (an interval without one, or a glitch): keep the last one. */
-+	if (ret == -EAGAIN && s->valid)
-+		ret = 0;
-+	if (!ret)
-+		*temp = s->temp;
-+
-+	return ret;
-+}
-+
-+static const struct thermal_zone_device_ops t7000_thermal_ops = {
-+	.get_temp = t7000_get_temp,
-+};
-+
-+/* On unbind, stop accumulating: the sensor is left as the boot chain left it. */
-+static void t7000_sensor_stop(void *data)
-+{
-+	struct t7000_sensor *s = data;
-+
-+	writel(T7000_CTL0_ACCUMULATE, s->base + s->desc->ctl_clear);
-+}
-+
-+static int t7000_thermal_probe(struct platform_device *pdev)
-+{
-+	struct device *dev = &pdev->dev;
-+	void __iomem *page[T7000_PAGES] = { };
-+	struct resource *res;
-+	unsigned int i;
-+	int ret;
-+
-+	page[T7000_PAGE_SOC] = devm_platform_ioremap_resource_byname(pdev, "soc");
-+	if (IS_ERR(page[T7000_PAGE_SOC]))
-+		return PTR_ERR(page[T7000_PAGE_SOC]);
-+	res = platform_get_resource_byname(pdev, IORESOURCE_MEM, "tcc");
-+	if (res) {
-+		page[T7000_PAGE_TCC] = devm_ioremap_resource(dev, res);
-+		if (IS_ERR(page[T7000_PAGE_TCC]))
-+			return PTR_ERR(page[T7000_PAGE_TCC]);
-+	}
-+
-+	for (i = 0; i < ARRAY_SIZE(t7000_sensors); i++) {
-+		const struct t7000_sensor_desc *d = &t7000_sensors[i];
-+		struct thermal_zone_device *tz;
-+		struct t7000_sensor *s;
-+
-+		if (!page[d->page])
-+			continue;
-+		if (!(readl(page[d->page] + d->ctl_set) & T7000_CTL0_ENABLE)) {
-+			dev_dbg(dev, "sensor %u not enabled by the boot chain\n", i);
-+			continue;
-+		}
-+
-+		s = devm_kzalloc(dev, sizeof(*s), GFP_KERNEL);
-+		if (!s)
-+			return -ENOMEM;
-+		s->base = page[d->page];
-+		s->desc = d;
-+
-+		/* Start accumulating, as iOS does, before the zone's first read. */
-+		writel(T7000_CTL0_ACCUMULATE, s->base + d->ctl_set);
-+		ret = devm_add_action_or_reset(dev, t7000_sensor_stop, s);
-+		if (ret)
-+			return ret;
-+
-+		tz = devm_thermal_of_zone_register(dev, i, s, &t7000_thermal_ops);
-+		if (IS_ERR(tz)) {
-+			/* No zone uses this sensor: leave it alone. */
-+			if (PTR_ERR(tz) == -ENODEV) {
-+				devm_release_action(dev, t7000_sensor_stop, s);
-+				continue;
-+			}
-+			return dev_err_probe(dev, PTR_ERR(tz),
-+					     "failed to register sensor %u\n", i);
-+		}
-+
-+		ret = devm_thermal_add_hwmon_sysfs(dev, tz);
-+		if (ret)
-+			dev_warn(dev, "failed to add hwmon for sensor %u: %d\n",
-+				 i, ret);
-+	}
-+
-+	return 0;
-+}
-+
-+static const struct of_device_id t7000_thermal_of_match[] = {
-+	{ .compatible = "apple,t7000-thermal" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(of, t7000_thermal_of_match);
-+
-+static struct platform_driver t7000_thermal_driver = {
-+	.probe = t7000_thermal_probe,
-+	.driver = {
-+		.name = "apple-t7000-thermal",
-+		.of_match_table = t7000_thermal_of_match,
-+	},
-+};
-+module_platform_driver(t7000_thermal_driver);
-+
-+MODULE_AUTHOR("Jeroen Trappers <jeroen.trappers@gmail.com>");
-+MODULE_DESCRIPTION("Apple T7000 on-die temperature sensors");
-+MODULE_LICENSE("GPL");
+ 	timer {
+ 		compatible = "arm,armv8-timer";
+ 		interrupt-parent = <&aic>;
 -- 
 2.47.3
 
