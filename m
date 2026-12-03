@@ -1,109 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.32
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796320673;
-	b=ttmRjBO3ZF2ZKJSbgWheHxc7DVWrQNFgsogGwbq3+wX0/G51UMJcYzJoyiTGoVWfRG3r
-	 Q8yanJ76ZvWEJ6cPmRou5hgkSpN4kGSJd+huLx66/SevUZS+vwg66zx58m3GaMd3Dow2m
-	 ddct/eoUL4vwLEuJTnGtgtgsRUIToszAkDw+ZF50sI9JY8dwNvDaoA9/+CMV/NBuztsS/
-	 W99PLSA6GBtsLP2JuFdg8kh3mefjHC5NpZFtr2ZMntNyfudDNypcqBJd2srmN56PISCcZ
-	 Oot/GxoPxrNG890PNZE2kBow4+dO4a9jgJsNudVXZU+a9VLf+TkFaGfIfmCvvLnky9w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796320673;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
-	 X-EOPAttributedMessage:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=J5yx66+zx9gI/CcgcDnhQkbhfRqImDnfnkdqTQ8n/1k=;
-	b=0hy91g8p6yWXYm+2Oy5T+5lNTS+PM+gwjo1wYEc8dZ2ghPQWLiNTuQzjgyU/op8fc9no
-	 tjaMFmOWNJUWU/RI5QZ0m8kBCpgqpcbvshaQgQq4ctQp2WwCsggA97zkLoxxt+a6FGZyg
-	 uBdWQ3vQ0QZt3N6E7bs455q+h+JdfwvTzQD8I4FiPpr8G/rlLY+5w4UxddPFvJ9ykgpib
-	 sNHTRCP/Ncl1hj8mQg/o0HpUIpe7QrM4zSC89j4bpmiejXD8qvtHRccJDZObgbjtzVLSw
-	 /2ubwy9QNAl2qv8Hv4igtYfxxp0IcXfl6VFmIArbGDQ5bGj5U0+zNisb5nVoLH23U3Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AgZAwUsz;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.32
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012032.outbound.protection.outlook.com [52.101.48.32])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.72
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796320721;
+	b=YqmNZbOmQVNk8zc4J14IM6E5X9L8hriBPPbRHTCeLLuPwplqd5J+y67pi4/pafvlLAUV
+	 rgcT672mBNjr8epaKj6u5651ETK3+gog4GXnkO42C066JebXPOt74h+QnjTbxW2lLmGF+
+	 /lJWCrAcrBVBU41KprTrAB0U7JhAVhXt3iOmPwZTXpTmB66I++q4ESL+qQ4XwhB+fszWe
+	 efoDWMq2nkWbpdlyGkkWvUrZ8n+VyRs94IHNBiq9R2BjuTAZf9g5zloCt7KJALKYLo7bD
+	 ose5vPfHvGMqfOd5awmDWI+xkS9uesw2PFxHVMUzk00sP65IshdEqEIbzX3CfxGUO6Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320721;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Received:Date:Mime-Version:Message-ID:Subject:
+	 From:To:Cc:Content-Type;
+	bh=1SLLK+y8444xn1yBjYxRv8Op60eeHo/WG1+7VTTUteQ=;
+	b=uY+eRcwPZD7t2LOivR+Q1DRXF6F9m5QH14BpVyqR3jLojyhCk54mTi0TvjaQ9wqYU0Ih
+	 31No4iDzpEMbYhItzMXf+Ai2pzvsCHWtvy5LocIXuk3GwLrauQoj/Q/sUA45pU2mKmCyY
+	 Jwq6GadNrjL8M6zv++yI67nSj/1rOV/Hr8kAcpzRqtF7BZrzsc/LX6twZyltCYK8Hy68O
+	 ctijUr2g9QfZd+u1nySL7PrAshatIm/RsbNzB0O/T32/U3Dji8Su+EkcOX5bowlenDxu4
+	 nPE1fgCL+QAugt8Dd5SEix9DrqqL8N8PwrfUhZOWjUF10kJ4+uaft/Glq4TJkdS8GZg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ix9wcGM3;
+	arc=none smtp.remote-ip=209.85.208.72
+Received: from mail-ed1-f72.google.com (mail-ed1-f72.google.com [209.85.208.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48DBE606A684;
-	Thu,  3 Dec 2026 17:57:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48DBE606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C6D606A33F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:58:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C6D606A33F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=AgZAwUsz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=Tg6m7aHqnUTyQ4cXWvcslDCTe6HlVXG4g7lPfEG2JylIYihSqxDvwWDLZ0hkWiOGDP74/MmEd5kUbeTU/ARSyJZ17ONXFxeUlc+z19gGC4rDgpUHKTgTuMADoO5ZOPBWm4jVv46B2M7QW7+p8QwJ/3Y9u+zr4iWZpsJgqXGY90oR8ee+qOHo2EyCl95sdUT4UJvjKmW9Gp29feGu9gsPDlHVJn0vsVg+zWZ++44Cf8M/U7fwjgkmrIqhUUrVmwf96oTWMCoHc5Q0uhG/pembPe04n/QhHDOvoiCpMTTWuDP51qi8N9j8y5NllV/h2OE3u7QJN0PIDFkYo0yLV8g1tw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=J5yx66+zx9gI/CcgcDnhQkbhfRqImDnfnkdqTQ8n/1k=;
- b=YdWous+G+t6vH/1kMltBh4Cj7GEuGQH/6qkJRuI+3H118Wc+wU5SJq5exjvBehWTPrQHAXywi/vWB4mHDKVPYKxUFO4j1M3WrXQ31d88D5bGbjAir8KOCK8RHCNE/6cKSUa6G89e9toBW9OQh/U+LrmNF3AXetyxoJ5xDqg9aQQUod/UpWsfq0QMFEOyD2sTX3LVJjcud77Bt/W9TCrPnSLcTQD2/gUBccCSzk1EhgSjxaQghPZz7nHpfU+Y/y/4I5k6Q6DSsgjv50oBD0FDSAtpiq3j/uTwuhMUUYCTC5JyetIp6+DG0hzBUoUx5llkPv6+rXnsDUGEPx0SrgQwXA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=linaro.org smtp.mailfrom=amd.com; dmarc=pass
- (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=J5yx66+zx9gI/CcgcDnhQkbhfRqImDnfnkdqTQ8n/1k=;
- b=AgZAwUszAMdcFDqcDmqn7N1yXb+C9E/5J75CswCiSYIBQVF4ImWLhRZQcyd6+kS6lZCNG6mOaR0RqPrMP9fkk0ObdFqqFglCptvXZN3/e0sEHfvUlTM0JzOiH0iC03Wbe52HxPWaonPAvuwFu5X40JRc2Qm1oC7REBhjuq7orGU=
-Received: from CH2PR12CA0028.namprd12.prod.outlook.com (2603:10b6:610:57::38)
- by SJ1PR12MB6075.namprd12.prod.outlook.com (2603:10b6:a03:45e::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
- 2026 17:57:42 +0000
-Received: from CH01EPF000BE94D.namprd02.prod.outlook.com
- (2603:10b6:610:57:cafe::26) by CH2PR12CA0028.outlook.office365.com
- (2603:10b6:610:57::38) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.615.8 via Frontend Transport; Thu, 3
- Dec 2026 17:57:42 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb07.amd.com; pr=C
-Received: from satlexmb07.amd.com (165.204.84.17) by
- CH01EPF000BE94D.mail.protection.outlook.com (10.167.244.202) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Thu, 3 Dec 2026 17:57:42 +0000
-Received: from satlexmb08.amd.com (10.181.42.217) by satlexmb07.amd.com
- (10.181.42.216) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Thu, 3 Dec
- 2026 11:57:36 -0600
-Received: from xsjblevinsk51.xilinx.com (10.180.168.240) by satlexmb08.amd.com
- (10.181.42.217) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Thu, 3 Dec 2026 11:57:35 -0600
-From: Ben Levinsky <ben.levinsky@amd.com>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>, Bjorn Andersson
-	<andersson@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>, Rob Herring
-	<robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
-	<conor+dt@kernel.org>
-CC: <michal.simek@amd.com>, <tanmay.shah@amd.com>, <ben.levinsky@amd.com>,
-	<linux-remoteproc@vger.kernel.org>, <devicetree@vger.kernel.org>,
-	<linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>
-Subject: [PATCH v4 4/4] remoteproc: amd_mbv_bram: Add RPMsg support
-Date: Thu, 3 Dec 2026 09:57:31 -0800
-Message-ID: <20261203175731.661503-5-ben.levinsky@amd.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203175731.661503-1-ben.levinsky@amd.com>
-References: <20261203175731.661503-1-ben.levinsky@amd.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ix9wcGM3
+Received: by mail-ed1-f72.google.com with SMTP id 4fb4d7f45d1cf-6b85c9f9af9so47529a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:58:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796320719; x=1796925519; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1SLLK+y8444xn1yBjYxRv8Op60eeHo/WG1+7VTTUteQ=;
+        b=ix9wcGM3lftFFEmOl/XojzvQQyh1qerVsoxjlXMWJPclHPwb3cIOaZX+N76GlnZY50
+         8Wxc/nuy63Hg0RoW07zcxO+mzaNbjDEH3CuxZmalWvbs+YvVJjj0kO5NdfEvUXJLPM+r
+         Dsf4MSBHFHEBp2qHP1RUstdBNiP/cg2xlw+GBx7ULg6srZ+HgUgOJycDdUWM/PxMNbAD
+         l/bzWd6ZaE6iuL08v1ScTKz5NV3zFDtONu8gxoMxGunwrnLjCybShZ7/LuPiqnkzdYST
+         p1eOG5xW2F++H/QWgAtvQsEplCaArez6/+8FNDklatmOt2GCRjz+0api64bzVI50KAw4
+         71+w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796320719; x=1796925519;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1SLLK+y8444xn1yBjYxRv8Op60eeHo/WG1+7VTTUteQ=;
+        b=yORonxSl+8+MrtFYoJFvYifTRhkuSzeL2Dwo1Gk3r3ib02jIUQxUVCCn8eVcX/iJrX
+         oo34EOz1RG7WG60i1eobNf+wcOqQW5q/sKkTPVhmrnQx7ojoQP5rqgRkfGR4g2W1VFL6
+         kSyDDLfOzhAronWD58NPKccbTycwtwn/553G65VR+HneDnbIcIIFu7+ACrr7o+AYywAE
+         3ANaz9B0hmwKMu4Q1XXOfZ0Z+LdU6+UB9fZLuU3NqORSFxisudtEBEp2ikjgpU18xNlP
+         D+ru0lA95hDgOUDjyRCOBxakhz4mbCsZQiaSNNFuEnk5F7e9QwvEi5r3G60xJpXykXA9
+         LVFw==
+X-Gm-Message-State: APuU4Z9sdnaHaHGoJWe6BE1VacssoDH0uq5ysgm29UBF0hguWomeMO0q
+	KYavjc3hmbs9vF1UR8ff6hvMVL7RLAOiaIZkzbyhAaaCJqqbw27WpIPwl9nfDvrroSenykVDwbp
+	eE8ypgLlCGDxqslQIrw==
+X-Received: from edud24.prod.google.com ([2002:a05:6402:18:b0:6ba:903e:952a])
+ (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6402:400f:b0:6b7:37f6:d307 with SMTP id 4fb4d7f45d1cf-6ba37ec45bfmr33450543a12.40.1796320718368;
+ Thu, 03 Dec 2026 09:58:38 -0800 (PST)
+Date: Thu, 03 Dec 2026 17:58:37 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,451 +74,639 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH01EPF000BE94D:EE_|SJ1PR12MB6075:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9054db15-02f1-4f7f-11e4-08df5166ed80
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|82310400026|23010399003|376014|1800799024|36860700016|11063799006|5023799004|6133799003|261009221727099003|261009223327099003|261009221227099003|261009223027099003|261009220027099003|22082099003|18002099003|10067099003|56012099006|261021123027099003|261021121427099003|261021130227099003|261021135927099003|261021133027099003|261028144727099003|261102123227099003|261022113327099003|261022115727099003|261022105027099003|261022075727099003|261026135527099003|261026121527099003|261026140227099003|261026130827099003;
-X-Microsoft-Antispam-Message-Info:
-	rfXNf7pC31p8rBsGfBfkLgN5u9lHjmB7RyPNB0Kx6XTE2Ssm/tLUacelXXH3RVe9L7lF2nj6+Dno5omdHrh78Fem2+cK+c6G8V4GMfAVsE9qieyHJPqcSWPagT9iMOvsFlgMAbmGefS2S/MS+QtHOjHrGBkL/zzkcRZhdRF/aww1u8e9vf7ruy6osYa2Q/rRhx48LE7QT6w2Gvzygnx15b9+X+t7BSj5soHPvdNyHKCBIhTbOo94y9iZqnOZwO8W2EMNVYSr8yHpzUqv7SFHZA1ecyJgiRUCC32NLRPZtzejKJT1oeXSRHT6kuclSXk5UYXTNoRGBKQuzAIrhhw0RWrOYko//0J82CIAEkRHh2P+XI9s9BvKhNt3jIFuRSfHK25uWywqbEuQu0zNS6g7rZkGmBl7KGG5nfaQ8fbF4EyCqn4KZ+y/4Y5Ykcd3FY70XgibEE7VnFXW+xZSVB3+HXLllwgD3JHTFIBsyrFSBOLpPCwwdpaE+YPqq4PmuwyN69IiCn/AX8GXPP2Q+1ELw8l4SR5pRBfbp33OgcQcpPZmKR8/R7cFjUkTOmI/ld466YDrBoouAVzdphkReiXi7UKjz7SwtusShhQnb+6XB7t4mNs+T3ZcMl6t2JF6YFKGi9O6zV0Zv+UYbcCIHd2nnQJ2XhB1xle7Eb43/VNbIXIRpB4mDgq+8PdJ57anYCeMRWOWl71NmWN1dhXpc8aqbA==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb07.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(82310400026)(23010399003)(376014)(1800799024)(36860700016)(11063799006)(5023799004)(6133799003)(261009221727099003)(261009223327099003)(261009221227099003)(261009223027099003)(261009220027099003)(22082099003)(18002099003)(10067099003)(56012099006)(261021123027099003)(261021121427099003)(261021130227099003)(261021135927099003)(261021133027099003)(261028144727099003)(261102123227099003)(261022113327099003)(261022115727099003)(261022105027099003)(261022075727099003)(261026135527099003)(261026121527099003)(261026140227099003)(261026130827099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	rz/kbLnorEEOlXKt3GLdQyjSorFVnUUdsC9BqFb1He9Y0hh397g+uhP/TKtPQsUrjrOSoFYkMOdo5XVFoKFRfnCnh1KADGovL645gPDOgNyYFS7Jk8eolID6mhHIQ+oLhZOho7e1nploJh2FXtc+jo9seBaEuxXQVQctdoksjFYqmMDQp1cNdaKOXw/RjDXUlsOP9AVtGDgKh2472pK5WRecmQxkeTRdH+tfJVRkO4MYlelQgL3C8Pd6521kpM5/DzoX6A7mbl9Go1YRurrWsyTrH5Yb6ivxswoIQXq+St61OyZVIkTgbRXV6AONPABc5R9tHU0GWK9f/73gvXOzVe0qqLZLHlHL5/y8amAd1GW5MLM+Ln4HoU0IWfThzsShLyKfwMjcheK22lGy1PE/SiygjnfjwEUelbWyhLZ6nVxc9+DYFD9IwpBoXEg+eEum
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:57:42.2678
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9054db15-02f1-4f7f-11e4-08df5166ed80
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb07.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	CH01EPF000BE94D.namprd02.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ1PR12MB6075
+Mime-Version: 1.0
+Message-ID: <9huzfqwent4i.fsf@tarunix.c.googlers.com>
+Subject: [RFC] OOM on unmovable kernel allocations with large free CMA (no
+ non-CMA -> CMA migration)
+From: tarunsahu@google.com
+To: linux-mm@kvack.org, Andrew Morton <akpm@linux-foundation.org>, 
+	David Hildenbrand <david@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, 
+	Vlastimil Babka <vbabka@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, 
+	Pratyush Yadav <pratyush@kernel.org>, dmatlack@google.com, 
+	Chris Down <chris@chrisdown.name>
+Cc: linux-kernel@vger.kernel.org, Zi Yan <ziy@nvidia.com>, 
+	"Liam R. Howlett" <liam@infradead.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Brendan Jackman <brendan.jackman@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, 
+	David Rientjes <rientjes@google.com>, Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>, 
+	Kairui Song <kasong@tencent.com>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
+	Wei Xu <weixugc@google.com>, Axel Rasmussen <axelrasmussen@google.com>, 
+	Yuanchu Xie <yuanchu@google.com>, Baoquan He <baoquan.he@linux.dev>, kexec@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
 
-Add RPMsg support using the mailbox framework for virtqueue
-notifications and reserved memory regions for the vrings and buffer
-pool.  Both are optional, the driver can still be used to only load,
-start and stop the remote processor.
 
-Received notifications are processed in a work item since the mailbox
-RX callback may run in atomic context and the virtio RPMsg receive path
-takes a mutex.
+Hi all,
 
-The mailbox client API doesn't provide stubs when MAILBOX is not
-enabled, hence the new Kconfig dependency.
+I would like to start a discussion on whether migration of movable
+memory to CMA area support is useful for others or not.
+Under high memory pressure, unmovable kernel allocations can trigger
+OOMs even though the CMA area has plenty of free memory. A C
+reproducer and a QEMU runner script are included at the bottom (Credit
+goes to AI).
 
-Signed-off-by: Ben Levinsky <ben.levinsky@amd.com>
----
- drivers/remoteproc/Kconfig              |   5 +
- drivers/remoteproc/amd_mbv_bram_rproc.c | 295 +++++++++++++++++++++++-
- 2 files changed, 299 insertions(+), 1 deletion(-)
+There are multiples way a CMA gets reserved like KHO and hugetlb_cma.
+Before this hit the production I am writing to audit it is necessary
+problem to be solved.
 
-diff --git a/drivers/remoteproc/Kconfig b/drivers/remoteproc/Kconfig
-index 70dec8c3fe4e..2d3c51cbcbad 100644
---- a/drivers/remoteproc/Kconfig
-+++ b/drivers/remoteproc/Kconfig
-@@ -26,10 +26,15 @@ config REMOTEPROC_CDEV
- config AMD_MBV_BRAM_REMOTEPROC
- 	tristate "AMD MicroBlaze/V BRAM-based remoteproc support"
- 	depends on OF && COMMON_CLK && (GPIOLIB || COMPILE_TEST)
-+	depends on MAILBOX
- 	help
- 	  Say y or m here to support a MicroBlaze/V BRAM-based remote
- 	  processor managed through the remoteproc framework.
- 
-+	  RPMsg communication additionally needs the mailbox controller
-+	  referenced by the mboxes property, such as AMD_PL_MAILBOX, and
-+	  RPMSG_VIRTIO.
-+
- 	  If unsure, say N.
- 
- config IMX_REMOTEPROC
-diff --git a/drivers/remoteproc/amd_mbv_bram_rproc.c b/drivers/remoteproc/amd_mbv_bram_rproc.c
-index e4a103cf8455..0b54a6cc3e62 100644
---- a/drivers/remoteproc/amd_mbv_bram_rproc.c
-+++ b/drivers/remoteproc/amd_mbv_bram_rproc.c
-@@ -15,14 +15,19 @@
-  * Reset is controlled via GPIO connected to Processor System Reset IP.
-  */
- 
-+#include <linux/bitmap.h>
- #include <linux/clk.h>
- #include <linux/dma-mapping.h>
- #include <linux/gpio/consumer.h>
-+#include <linux/mailbox/zynqmp-ipi-message.h>
-+#include <linux/mailbox_client.h>
- #include <linux/module.h>
- #include <linux/of.h>
- #include <linux/of_address.h>
-+#include <linux/of_reserved_mem.h>
- #include <linux/platform_device.h>
- #include <linux/remoteproc.h>
-+#include <linux/workqueue.h>
- 
- #include "remoteproc_internal.h"
- 
-@@ -31,13 +36,266 @@
-  * @dev: device pointer
-  * @reset: GPIO descriptor for reset control (active-low)
-  * @clk: processor clock
-+ * @rproc: remote processor instance
-+ * @tx_client: mailbox client used for virtqueue kicks
-+ * @rx_client: mailbox client used for remote notifications
-+ * @tx_chan: transmit mailbox channel
-+ * @rx_chan: receive mailbox channel
-+ * @notify_msgs: persistent mailbox payload storage indexed by notify ID
-+ * @pending_notify_ids: notifications awaiting process-context dispatch
-+ * @rx_work: work item that dispatches received virtqueue notifications
-  */
- struct amd_bram_rproc {
- 	struct device *dev;
- 	struct gpio_desc *reset;
- 	struct clk *clk;
-+	struct rproc *rproc;
-+	struct mbox_client tx_client;
-+	struct mbox_client rx_client;
-+	struct mbox_chan *tx_chan;
-+	struct mbox_chan *rx_chan;
-+	struct zynqmp_ipi_message *notify_msgs[256];
-+	DECLARE_BITMAP(pending_notify_ids, 256);
-+	struct work_struct rx_work;
- };
- 
-+static void amd_bram_rproc_rx_work(struct work_struct *work)
-+{
-+	struct amd_bram_rproc *priv =
-+		container_of(work, struct amd_bram_rproc, rx_work);
-+	unsigned long notifyid;
-+
-+	for_each_set_bit(notifyid, priv->pending_notify_ids,
-+			 ARRAY_SIZE(priv->notify_msgs)) {
-+		clear_bit(notifyid, priv->pending_notify_ids);
-+		if (rproc_vq_interrupt(priv->rproc, notifyid) == IRQ_NONE)
-+			dev_dbg(priv->dev, "no virtqueue for notifyid %lu\n",
-+				notifyid);
-+	}
-+}
-+
-+static void amd_bram_rproc_rx_callback(struct mbox_client *client, void *msg)
-+{
-+	struct amd_bram_rproc *priv =
-+		container_of(client, struct amd_bram_rproc, rx_client);
-+	struct zynqmp_ipi_message *mb_msg = msg;
-+	size_t offset;
-+	u32 notifyid;
-+
-+	if (!msg) {
-+		dev_warn_ratelimited(priv->dev,
-+				     "received mailbox notification without data\n");
-+		return;
-+	}
-+
-+	/* Each notification is one 32-bit notify ID. */
-+	if (!mb_msg->len || mb_msg->len % sizeof(u32)) {
-+		dev_warn_ratelimited(priv->dev,
-+				     "malformed mailbox notification: %zu bytes\n",
-+				     mb_msg->len);
-+		return;
-+	}
-+
-+	for (offset = 0; offset < mb_msg->len; offset += sizeof(u32)) {
-+		memcpy(&notifyid, &mb_msg->data[offset], sizeof(notifyid));
-+		if (notifyid >= ARRAY_SIZE(priv->notify_msgs)) {
-+			dev_warn_ratelimited(priv->dev, "invalid notify id %u\n",
-+					     notifyid);
-+			continue;
-+		}
-+
-+		set_bit(notifyid, priv->pending_notify_ids);
-+	}
-+
-+	schedule_work(&priv->rx_work);
-+}
-+
-+static void amd_bram_rproc_kick(struct rproc *rproc, int vqid)
-+{
-+	struct amd_bram_rproc *priv = rproc->priv;
-+	struct zynqmp_ipi_message *msg;
-+	int ret;
-+
-+	if (!priv->tx_chan) {
-+		dev_warn_ratelimited(priv->dev,
-+				     "cannot kick vq%d: no TX mailbox\n", vqid);
-+		return;
-+	}
-+
-+	if (vqid < 0 || vqid >= ARRAY_SIZE(priv->notify_msgs)) {
-+		dev_err_ratelimited(priv->dev, "invalid notify id %d\n", vqid);
-+		return;
-+	}
-+
-+	/*
-+	 * The mailbox core queues message pointers. Keep each notification word
-+	 * in persistent storage until the controller reports TX completion.
-+	 */
-+	msg = priv->notify_msgs[vqid];
-+	msg->len = sizeof(u32);
-+	memcpy(msg->data, &vqid, sizeof(u32));
-+	/* Order writes to WC vring mappings before notifying the remote. */
-+	wmb();
-+	ret = mbox_send_message(priv->tx_chan, msg);
-+	if (ret < 0)
-+		dev_err_ratelimited(priv->dev, "failed to kick vq%d: %d\n",
-+				    vqid, ret);
-+}
-+
-+static void amd_bram_rproc_free_mboxes(struct amd_bram_rproc *priv)
-+{
-+	if (priv->rx_chan) {
-+		mbox_free_channel(priv->rx_chan);
-+		priv->rx_chan = NULL;
-+	}
-+	if (priv->tx_chan) {
-+		mbox_free_channel(priv->tx_chan);
-+		priv->tx_chan = NULL;
-+	}
-+}
-+
-+static int amd_bram_rproc_request_mboxes(struct amd_bram_rproc *priv)
-+{
-+	int ret;
-+
-+	/* Without mailboxes the driver supports load, start, and stop only. */
-+	if (!of_property_present(priv->dev->of_node, "mboxes"))
-+		return 0;
-+
-+	priv->tx_chan = mbox_request_channel_byname(&priv->tx_client, "tx");
-+	if (IS_ERR(priv->tx_chan)) {
-+		ret = PTR_ERR(priv->tx_chan);
-+		priv->tx_chan = NULL;
-+		return dev_err_probe(priv->dev, ret,
-+				     "failed to request tx mailbox\n");
-+	}
-+
-+	priv->rx_chan = mbox_request_channel_byname(&priv->rx_client, "rx");
-+	if (IS_ERR(priv->rx_chan)) {
-+		ret = PTR_ERR(priv->rx_chan);
-+		priv->rx_chan = NULL;
-+		mbox_free_channel(priv->tx_chan);
-+		priv->tx_chan = NULL;
-+		return dev_err_probe(priv->dev, ret,
-+				     "failed to request rx mailbox\n");
-+	}
-+
-+	return 0;
-+}
-+
-+static void amd_bram_rproc_release_mboxes(void *data)
-+{
-+	struct amd_bram_rproc *priv = data;
-+
-+	/*
-+	 * Free the channels before cancelling the receive work. RX channel
-+	 * shutdown disables the controller interrupt synchronously, so no
-+	 * notification can queue the work again once it has been cancelled.
-+	 */
-+	amd_bram_rproc_free_mboxes(priv);
-+	cancel_work_sync(&priv->rx_work);
-+}
-+
-+static int amd_bram_rproc_reserved_mem_count(struct amd_bram_rproc *priv)
-+{
-+	struct device_node *np = priv->dev->of_node;
-+
-+	if (!of_property_present(np, "memory-region"))
-+		return 0;
-+
-+	return of_reserved_mem_region_count(np);
-+}
-+
-+static int amd_bram_rproc_get_reserved_mem(struct amd_bram_rproc *priv, int i,
-+					   const char **name,
-+					   struct resource *res)
-+{
-+	struct device_node *np = priv->dev->of_node;
-+	int ret;
-+
-+	ret = of_property_read_string_index(np, "memory-region-names", i, name);
-+	if (ret)
-+		return dev_err_probe(priv->dev, ret,
-+				     "failed to read memory-region name %d\n", i);
-+
-+	ret = of_reserved_mem_region_to_resource(np, i, res);
-+	if (ret)
-+		return dev_err_probe(priv->dev, ret,
-+				     "failed to parse memory-region %d\n", i);
-+
-+	/* The remote uses the physical address as device address. */
-+	if (res->end > U32_MAX)
-+		return dev_err_probe(priv->dev, -EINVAL,
-+				     "memory-region %d %pR is above 4 GiB\n",
-+				     i, res);
-+
-+	return 0;
-+}
-+
-+/* Validate all regions so that nothing is registered if one is invalid. */
-+static int amd_bram_rproc_check_reserved_mem(struct amd_bram_rproc *priv)
-+{
-+	struct resource res;
-+	const char *name;
-+	int count;
-+	int ret;
-+	int i;
-+
-+	count = amd_bram_rproc_reserved_mem_count(priv);
-+	if (count < 0)
-+		return count;
-+
-+	for (i = 0; i < count; i++) {
-+		ret = amd_bram_rproc_get_reserved_mem(priv, i, &name, &res);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static int amd_bram_rproc_add_reserved_mem(struct rproc *rproc)
-+{
-+	struct amd_bram_rproc *priv = rproc->priv;
-+	struct rproc_mem_entry *mem;
-+	int count;
-+	int ret;
-+	int i;
-+
-+	count = amd_bram_rproc_reserved_mem_count(priv);
-+	if (count < 0)
-+		return count;
-+
-+	for (i = 0; i < count; i++) {
-+		struct resource res;
-+		const char *name;
-+
-+		ret = amd_bram_rproc_get_reserved_mem(priv, i, &name, &res);
-+		if (ret)
-+			return ret;
-+
-+		if (!strcmp(name, "vdev0buffer"))
-+			mem = rproc_of_resm_mem_entry_init(priv->dev, i,
-+							   resource_size(&res),
-+							   res.start, name);
-+		else
-+			mem = rproc_mem_entry_init(priv->dev, NULL,
-+						   (dma_addr_t)res.start,
-+						   resource_size(&res), res.start,
-+						   rproc_mem_entry_ioremap_wc,
-+						   rproc_mem_entry_iounmap,
-+						   "%s", name);
-+		if (!mem)
-+			return -ENOMEM;
-+
-+		rproc_add_carveout(rproc, mem);
-+		rproc_coredump_add_segment(rproc, res.start, resource_size(&res));
-+		dev_dbg(priv->dev, "reserved memory carveout %pR\n", &res);
-+	}
-+
-+	return 0;
-+}
-+
- static int amd_bram_rproc_prepare(struct rproc *rproc)
- {
- 	struct amd_bram_rproc *priv = rproc->priv;
-@@ -68,6 +326,10 @@ static int amd_bram_rproc_prepare(struct rproc *rproc)
- 		return ret;
- 	}
- 
-+	ret = amd_bram_rproc_check_reserved_mem(priv);
-+	if (ret)
-+		return ret;
-+
- 	mem = rproc_mem_entry_init(priv->dev, NULL, (dma_addr_t)res.start,
- 				   resource_size(&res), da,
- 				   rproc_mem_entry_ioremap_wc,
-@@ -79,7 +341,7 @@ static int amd_bram_rproc_prepare(struct rproc *rproc)
- 	rproc_add_carveout(rproc, mem);
- 	rproc_coredump_add_segment(rproc, da, resource_size(&res));
- 
--	return 0;
-+	return amd_bram_rproc_add_reserved_mem(rproc);
- }
- 
- static int amd_bram_rproc_start(struct rproc *rproc)
-@@ -116,6 +378,9 @@ static int amd_bram_rproc_stop(struct rproc *rproc)
- 		dev_err(priv->dev, "failed to assert reset: %d\n", ret);
- 		return ret;
- 	}
-+	cancel_work_sync(&priv->rx_work);
-+	bitmap_zero(priv->pending_notify_ids,
-+		    ARRAY_SIZE(priv->notify_msgs));
- 
- 	/* Disable clock after asserting reset */
- 	clk_disable_unprepare(priv->clk);
-@@ -139,6 +404,8 @@ static const struct rproc_ops amd_bram_rproc_ops = {
- 	.sanity_check	= rproc_elf_sanity_check,
- 	.get_boot_addr	= rproc_elf_get_boot_addr,
- 	.parse_fw	= amd_bram_rproc_parse_fw,
-+	.find_loaded_rsc_table = rproc_elf_find_loaded_rsc_table,
-+	.kick		= amd_bram_rproc_kick,
- };
- 
- static int amd_bram_rproc_probe(struct platform_device *pdev)
-@@ -148,6 +415,7 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
- 	const char *fw_name = NULL;
- 	struct rproc *rproc;
- 	int ret;
-+	int i;
- 
- 	ret = rproc_of_parse_firmware(dev, 0, &fw_name);
- 	if (ret < 0 && ret != -EINVAL)
-@@ -161,6 +429,8 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
- 
- 	priv = rproc->priv;
- 	priv->dev = dev;
-+	priv->rproc = rproc;
-+	INIT_WORK(&priv->rx_work, amd_bram_rproc_rx_work);
- 
- 	/* Get the processor clock */
- 	priv->clk = devm_clk_get(dev, NULL);
-@@ -178,6 +448,29 @@ static int amd_bram_rproc_probe(struct platform_device *pdev)
- 		return dev_err_probe(dev, PTR_ERR(priv->reset),
- 				     "failed to get reset gpio\n");
- 
-+	priv->tx_client.dev = dev;
-+	priv->tx_client.tx_block = false;
-+	priv->tx_client.knows_txdone = false;
-+	priv->rx_client.dev = dev;
-+	priv->rx_client.rx_callback = amd_bram_rproc_rx_callback;
-+	for (i = 0; i < ARRAY_SIZE(priv->notify_msgs); i++) {
-+		priv->notify_msgs[i] =
-+			devm_kzalloc(dev, struct_size(priv->notify_msgs[i],
-+						      data, sizeof(u32)),
-+				     GFP_KERNEL);
-+		if (!priv->notify_msgs[i])
-+			return -ENOMEM;
-+	}
-+
-+	ret = amd_bram_rproc_request_mboxes(priv);
-+	if (ret)
-+		return ret;
-+
-+	/* Registered before the rproc, so it runs after the rproc is stopped. */
-+	ret = devm_add_action_or_reset(dev, amd_bram_rproc_release_mboxes, priv);
-+	if (ret)
-+		return ret;
-+
- 	rproc->auto_boot = false;
- 
- 	ret = dma_set_mask_and_coherent(dev, DMA_BIT_MASK(64));
--- 
-2.34.1
+I had rough discussion about this with David@kernel.org at LPC. It took
+me a while to find a free time to look at this problem again. Writing
+the findings below.
 
+Problem Summary
+---------------
+
+I have observed cases where unmovable kernel allocations (for example
+order-0 page table allocations in pte_alloc_one() / GFP_KERNEL_ACCOUNT)
+trigger the global OOM killer even though tens of GiB of CMA memory
+remain completely free and non-CMA ZONE_NORMAL is filled with ordinary,
+unpinned, unlocked movable anonymous pages (mlocked=0, unevictable=0).
+
+This happens because:
+
+1. In mm/page_alloc.c (__rmqueue()), movable allocations (ALLOC_CMA)
+   only prefer MIGRATE_CMA when:
+
+     zone_page_state(zone, NR_FREE_CMA_PAGES) >
+         zone_page_state(zone, NR_FREE_PAGES) / 2
+
+   i.e., free_cma > free_non_cma. Whenever free_non_cma >= free_cma,
+   movable allocations go into non-CMA first, and once
+   free_cma == free_non_cma they interleave 50/50 between non-CMA and
+   CMA.
+
+2. Unmovable kernel allocations (GFP_KERNEL, GFP_KERNEL_ACCOUNT,
+   GFP_PGTABLE_USER, slab, etc.) do not set ALLOC_CMA and cannot use
+   MIGRATE_CMA; zone_watermark_ok() subtracts NR_FREE_CMA_PAGES.
+
+3. Reclaim (shrink_folio_list() / kswapd / direct reclaim) has no path
+   to migrate ordinary movable pages from non-CMA ZONE_NORMAL into free
+   CMA pageblocks when non-CMA is exhausted. Without swap (or before
+   swap-out makes progress), the zone is declared all_unreclaimable and
+   the OOM killer fires despite large free_cma.
+
+This affects both ends of CMA sizing:
+
+- Small/moderate CMA (e.g. ~6-10% of RAM, such as cma=64G on a 1 TiB
+  server): free_non_cma > free_cma initially, so movable pages fill
+  non-CMA first without touching CMA at all, then interleave 50/50.
+  Once CMA-backed allocations (or short-lived tasks using CMA) are
+  freed, non-CMA remains packed with movable pages while tens of GiB
+  of CMA are free, and unmovable kernel allocations OOM.
+
+- Large CMA (e.g. ~90% of RAM): initially free_cma > free_non_cma so
+  movable pages go into CMA first, but once utilization crosses ~80%
+  (free_cma <= free_non_cma), movable pages spill into the remaining
+  ~10% non-CMA region. If CMA memory is later freed (e.g. a large
+  workload or CMA user exits), those spilled movable pages stay stuck
+  in the small non-CMA region with no migration back into CMA, leaving
+  almost no headroom for unmovable kernel allocations and triggering
+  OOM even when most of the 90% CMA region is free.
+
+Questions for Discussion
+------------------------
+
+1. Are others seeing this in production or testing (either with small/
+   moderate CMA like 10% / 64 GiB or large CMA like 90% of RAM)?
+2. Is this considered critical enough to address in core MM?
+3. If so, what approach makes the most sense:
+   - Migrating movable pages from non-CMA into free CMA pageblocks
+     during reclaim/direct-reclaim before declaring OOM (when an
+     unmovable allocation fails watermarks and free_cma is high)?
+
+
+
+Empirical Results
+-----------------
+
+We reproduced this on latest upstream mm-unstable (7.4.0-rc4, commit
+e685fdf67323) on bare metal and on QEMU:
+
+1. Bare-metal x86_64 server (2 NUMA nodes, 1 TiB RAM, 240 CPUs,
+   SwapTotal=0, cma=64G on Node 0):
+   - Initial: MemTotal=1031559 MiB, CmaTotal=65536 MiB,
+     CmaFree=65425 MiB, NonCmaFree=957184 MiB.
+   - Phase 1 filled non-CMA with ordinary movable anonymous pages (no
+     mlock, no pinning). For the first ~378 GiB on Node 0, CmaFree
+     stayed untouched at 65425 MiB; once free_non_cma dropped to
+     free_cma, allocations interleaved 50/50.
+   - Phase 1b released only the CMA-backed movable chunks (27512 MiB),
+     leaving CmaFree=27425 MiB (26.8 GiB) and NonCmaFree=4190 MiB,
+     with AnonPages=991840 MiB (~968.6 GiB) of ordinary movable pages
+     in non-CMA.
+   - Phase 2 forked a child (oom_score_adj=1000) that read-faulted 1
+     byte per 2 MiB stride (mapping ZERO_PAGE, allocating 0 bytes of
+     anon data and only unmovable 4 KiB PTE pages via GFP_PGTABLE_USER).
+   - Result: Global OOM kill on order:0 GFP_KERNEL_ACCOUNT
+     (pte_alloc_one) while Node 0 Normal still had free: 28255484 kB
+     (26.95 GiB), of which free_cma: 28007800 kB (26.71 GiB, 7001950
+     pages, including 6804 * 4 MiB contiguous CMA blocks) was completely
+     free, and inactive_anon across Nodes 0-1 was 1015649760 kB
+     (968.6 GiB).
+
+2. QEMU x86_64 guest (1 NUMA node, 6 GiB RAM, SwapTotal=0, cma=2G,
+   7.3.0-rc5+):
+   - Initial: MemTotal=5908 MiB, CmaTotal=2048 MiB, CmaFree=2041 MiB,
+     NonCmaFree=3809 MiB.
+   - After Phase 1b: CmaFree=1212 MiB, NonCmaFree=141 MiB,
+     AnonPages=4480 MiB (mlocked=0, unevictable=0).
+   - Result: Global OOM kill on order:0 GFP_KERNEL_ACCOUNT
+     (pte_alloc_one) while Node 0 Normal still had free: 1177552 kB
+     (1150 MiB), of which free_cma: 1155020 kB (1128 MiB, 288755 pages)
+     was completely free, and inactive_anon was 4681980 kB (4572 MiB).
+
+Bare-Metal Logs (1 TiB, 2-node x86_64, cma=64G, mm-unstable e685fdf67323)
+-------------------------------------------------------------------------
+
+Userspace output:
+  [initial] MemTotal=1031559M MemFree=1022609M CmaTotal=65536M CmaFree=65425M NonCmaFree=957184M AnonPages=1204M PageTables=17M
+  [parent] Phase 1: Filling memory with MOVABLE anon pages (fast_chunk=256 MiB, fine_chunk=8 MiB, stopping when NonCmaFree <= 4096 MiB)...
+  ...
+  [phase1-fill] MemTotal=1031559M MemFree=4054M CmaTotal=65536M CmaFree=1M NonCmaFree=4052M AnonPages=1019352M PageTables=2009M
+  [parent] Phase 1b: Released 3439 CMA-backed movable chunks (27512 MiB); kept 16545 non-CMA movable chunks (990688 MiB).
+  [after-phase1b] MemTotal=1031559M MemFree=31616M CmaTotal=65536M CmaFree=27425M NonCmaFree=4190M AnonPages=991840M PageTables=1955M
+  [child] Starting unmovable PTE pressure (pid=97176, target up to 40960 MiB PTEs)...
+  [child-pte] MemTotal=1031559M MemFree=30044M CmaTotal=65536M CmaFree=27425M NonCmaFree=2618M AnonPages=991817M PageTables=4407M
+  [parent] RESULT: Child pid=97176 KILLED by signal 9 (OOM!)
+  [after-child] MemTotal=1031559M MemFree=31123M CmaTotal=65536M CmaFree=26799M NonCmaFree=4323M AnonPages=991899M PageTables=2728M
+
+Kernel dmesg excerpt:
+  [    0.008909] cma: Reserved 65536 MiB at 0x0000000100000000
+  [    5.034599] Memory: 988516404K/1073281896K available (... 67108864K cma-reserved)
+  ...
+  [ 3622.384925] <task> invoked oom-killer: gfp_mask=0x440dc0(GFP_KERNEL_ACCOUNT|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=0
+  [ 3622.384949]  dump_header+0x43/0x130
+  [ 3622.384952]  oom_kill_process+0x19b/0x200
+  [ 3622.384957]  out_of_memory+0x4d0/0x5d0
+  [ 3622.384959]  __alloc_pages_may_oom+0xeb/0x1a0
+  [ 3622.384963]  __alloc_pages_slowpath+0xa55/0xef0
+  [ 3622.384967]  __alloc_frozen_pages_noprof+0x31a/0x3d0
+  [ 3622.384970]  alloc_pages_mpol+0x113/0x1c0
+  [ 3622.384974]  alloc_pages_noprof+0x80/0xa0
+  [ 3622.384976]  pte_alloc_one+0x19/0x70
+  [ 3622.384980]  __pte_alloc+0x1c/0x150
+  [ 3622.385021] Mem-Info:
+  [ 3622.385031] active_anon:196 inactive_anon:253912440 isolated_anon:0
+                 active_file:442 inactive_file:1018 isolated_file:2
+                 unevictable:4594 dirty:0 writeback:0
+                 slab_reclaimable:23182 slab_unreclaimable:368818
+                 mapped:3093 shmem:210 pagetables:1192489
+                 sec_pagetables:5160 bounce:0
+                 kernel_misc_reclaimable:0
+                 free:7737714 free_pcp:38 free_cma:7001950
+  [ 3622.385037] Node 0 active_anon:316kB inactive_anon:491776084kB active_file:1768kB inactive_file:0kB unevictable:18244kB ... anon_thp:491393024kB ... pagetables:2848468kB ... all_unreclaimable? yes
+  [ 3622.385042] Node 1 active_anon:468kB inactive_anon:523873676kB active_file:0kB inactive_file:4096kB unevictable:132kB ... anon_thp:523440128kB ... pagetables:1921488kB ... all_unreclaimable? yes
+  [ 3622.385058] Node 0 Normal free:28255484kB boost:186368kB min:251124kB low:777320kB high:1303516kB ... inactive_anon:491776084kB ... unevictable:18244kB ... managed:526196068kB mlocked:18244kB ... free_cma:28007800kB
+  [ 3622.385066] Node 1 Normal free:879556kB boost:815104kB min:880120kB low:1408420kB high:1936720kB ... inactive_anon:523873676kB ... unevictable:132kB ... managed:528300712kB mlocked:56kB ... free_cma:0kB
+  [ 3622.385082] Node 0 Normal: 9953*4kB (UMEC) 5402*8kB (UMEC) 2700*16kB (UMEC) 1448*32kB (UMEC) 728*64kB (UMEC) 320*128kB (UMEC) 98*256kB (UMC) 44*512kB (MC) 37*1024kB (UMC) 18*2048kB (MC) 6804*4096kB (C) = 28251668kB
+  [ 3622.385107] Free swap  = 0kB
+  [ 3622.385107] Total swap = 0kB
+  [ 3622.385110] 16777216 pages cma reserved
+  [ 3622.386443] oom-kill:constraint=CONSTRAINT_NONE,nodemask=(null),...,mems_allowed=0-1,global_oom,task_memcg=/,task=cma_normal_mova,pid=97176,uid=0
+  [ 3622.386465] Out of memory: Killed process 97176 (cma_normal_mova) total-vm:1412925328kB, anon-rss:1014465136kB, file-rss:0kB, shmem-rss:0kB, UID:0 pgtables:2764784kB oom_score_adj:1000
+
+QEMU Logs (6 GiB, 1-node x86_64, cma=2G, 7.3.0-rc5+)
+----------------------------------------------------
+
+Userspace output:
+  [initial] MemTotal=5908M MemFree=5850M CmaTotal=2048M CmaFree=2041M NonCmaFree=3809M AnonPages=0M PageTables=0M
+  [after-phase1b] MemTotal=5908M MemFree=1353M CmaTotal=2048M CmaFree=1212M NonCmaFree=141M AnonPages=4480M PageTables=9M
+  [parent] RESULT: Child pid=98 KILLED by signal 9 (OOM!)
+
+Kernel dmesg excerpt:
+  [   62.187905] cma_normal_mova invoked oom-killer: gfp_mask=0x440dc0(GFP_KERNEL_ACCOUNT|__GFP_ZERO|__GFP_COMP), order=0, oom_score_adj=1000
+  [   62.191406] active_anon:452 inactive_anon:1170495 isolated_anon:0
+                 free:301251 free_pcp:2200 free_cma:288755
+  [   62.191663] Node 0 active_anon:1808kB inactive_anon:4681980kB active_file:100kB inactive_file:0kB unevictable:0kB ... pagetables:111780kB ... all_unreclaimable? yes
+  [   62.191807] Node 0 DMA32 free:27452kB ... min:22516kB ... inactive_anon:2898872kB ... mlocked:0kB ... free_cma:0kB
+  [   62.192037] Node 0 Normal free:1177552kB ... min:22536kB ... inactive_anon:1783108kB ... mlocked:0kB ... free_cma:1155020kB
+  [   62.195826] Out of memory: Killed process 98 (cma_normal_mova) total-vm:52823176kB, anon-rss:4680740kB, file-rss:24kB, shmem-rss:0kB, UID:0 pgtables:102360kB oom_score_adj:1000
+
+How to Reproduce
+----------------
+
+1. Save the two inline files below as:
+   - cma_normal_movable_oom.c
+   - run_cma_oom_qemu.sh
+
+2. Bare-metal reproduction:
+   - Boot a kernel built with CONFIG_CMA=y and CONFIG_DMA_CMA=y, with a
+     CMA reservation (e.g. cma=64G on a 1 TiB host, or cma=8G on a
+     32 GiB host) and swap disabled (swapoff -a).
+   - Compile:
+       gcc -O2 -Wall -Wextra -static cma_normal_movable_oom.c -o cma_normal_movable_oom
+   - Run as root (from the root memory cgroup if the SSH session sits
+     in a memory-limited cgroup):
+       ./cma_normal_movable_oom <leave_non_cma_mb> <max_pte_mb> [fast_chunk_mb]
+     Examples:
+       # 1 TiB host with cma=64G:
+       ./cma_normal_movable_oom 4096 40960 256
+       # 16-32 GiB host with cma=4G-8G:
+       ./cma_normal_movable_oom 256 4096 64
+   - Check dmesg for "invoked oom-killer", "free_cma:", and
+     "Killed process".
+
+3. QEMU reproduction (~1 minute; requires qemu-system-x86_64, gcc,
+   static busybox, and a bzImage built with CONFIG_CMA=y and
+   CONFIG_DMA_CMA=y):
+     chmod +x run_cma_oom_qemu.sh
+     ./run_cma_oom_qemu.sh /path/to/bzImage
+
+Any feedback on whether others are seeing this and whether non-CMA ->
+CMA migration (or another mitigation) is worth pursuing would be very
+helpful.
+
+Thanks,
+Tarun
+===================================================
+Script that I used to trigger OOM to observe this.
+===================================================
+
+
+#define _GNU_SOURCE
+#include <errno.h>
+#include <fcntl.h>
+#include <signal.h>
+#include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/mman.h>
+#include <sys/wait.h>
+#include <unistd.h>
+
+struct mem_stats {
+	unsigned long mem_total_kb;
+	unsigned long mem_free_kb;
+	unsigned long mem_avail_kb;
+	unsigned long anon_kb;
+	unsigned long pagetables_kb;
+	unsigned long cma_total_kb;
+	unsigned long cma_free_kb;
+};
+
+static void read_meminfo(struct mem_stats *s)
+{
+	FILE *f = fopen("/proc/meminfo", "r");
+	char line[256];
+
+	memset(s, 0, sizeof(*s));
+	if (!f)
+		return;
+
+	while (fgets(line, sizeof(line), f)) {
+		unsigned long val;
+
+		if (sscanf(line, "MemTotal: %lu kB", &val) == 1)
+			s->mem_total_kb = val;
+		else if (sscanf(line, "MemFree: %lu kB", &val) == 1)
+			s->mem_free_kb = val;
+		else if (sscanf(line, "MemAvailable: %lu kB", &val) == 1)
+			s->mem_avail_kb = val;
+		else if (sscanf(line, "AnonPages: %lu kB", &val) == 1)
+			s->anon_kb = val;
+		else if (sscanf(line, "PageTables: %lu kB", &val) == 1)
+			s->pagetables_kb = val;
+		else if (sscanf(line, "CmaTotal: %lu kB", &val) == 1)
+			s->cma_total_kb = val;
+		else if (sscanf(line, "CmaFree: %lu kB", &val) == 1)
+			s->cma_free_kb = val;
+	}
+	fclose(f);
+}
+
+static void print_stats(const char *tag)
+{
+	struct mem_stats s;
+	long non_cma_free_kb;
+
+	read_meminfo(&s);
+	non_cma_free_kb = (long)s.mem_free_kb - (long)s.cma_free_kb;
+	printf("[%s] MemTotal=%luM MemFree=%luM CmaTotal=%luM CmaFree=%luM "
+	       "NonCmaFree=%ldM AnonPages=%luM PageTables=%luM\n",
+	       tag,
+	       s.mem_total_kb / 1024,
+	       s.mem_free_kb / 1024,
+	       s.cma_total_kb / 1024,
+	       s.cma_free_kb / 1024,
+	       non_cma_free_kb / 1024,
+	       s.anon_kb / 1024,
+	       s.pagetables_kb / 1024);
+	fflush(stdout);
+}
+
+static void set_oom_score_adj(int val)
+{
+	int fd = open("/proc/self/oom_score_adj", O_WRONLY);
+	char buf[32];
+	int n;
+
+	if (fd < 0)
+		return;
+	n = snprintf(buf, sizeof(buf), "%d\n", val);
+	if (write(fd, buf, n) < 0)
+		perror("write oom_score_adj");
+	close(fd);
+}
+
+static void *mmap_aligned_2m(size_t sz)
+{
+	const size_t align = 2ULL << 20;
+	uintptr_t raw, aligned;
+	size_t head, tail;
+	void *p;
+
+	p = mmap(NULL, sz + align, PROT_READ | PROT_WRITE,
+		 MAP_PRIVATE | MAP_ANONYMOUS, -1, 0);
+	if (p == MAP_FAILED)
+		return MAP_FAILED;
+
+	raw = (uintptr_t)p;
+	aligned = (raw + align - 1) & ~(align - 1);
+	head = aligned - raw;
+	tail = (raw + sz + align) - (aligned + sz);
+	if (head)
+		munmap((void *)raw, head);
+	if (tail)
+		munmap((void *)(aligned + sz), tail);
+	return (void *)aligned;
+}
+
+/*
+ * Phase 2 child: allocate pure unmovable kernel page tables (GFP_PGTABLE_USER)
+ * by sparsely reading 1 byte per 2 MiB across MAP_PRIVATE|MAP_ANONYMOUS VMAs
+ * (with MADV_NOHUGEPAGE). Each read fault maps the shared ZERO_PAGE (0 bytes
+ * of movable anon data allocated) while allocating a 4 KiB unmovable PTE page.
+ */
+static void run_unmovable_pte_child(unsigned long max_pte_mb)
+{
+	const size_t vma_size = 4ULL << 30; /* 4 GiB per VMA -> 8 MiB of PTEs */
+	const size_t stride = 2ULL << 20;   /* 2 MiB per PTE page */
+	unsigned long pte_pages = 0;
+	unsigned long max_pte_pages = max_pte_mb * 256;
+
+	set_oom_score_adj(1000);
+	printf("[child] Starting unmovable PTE pressure (pid=%d, target up to %lu MiB PTEs)...\n",
+	       getpid(), max_pte_mb);
+	fflush(stdout);
+
+	while (pte_pages < max_pte_pages) {
+		char *p = mmap(NULL, vma_size, PROT_READ | PROT_WRITE,
+			       MAP_PRIVATE | MAP_ANONYMOUS | MAP_NORESERVE, -1, 0);
+		if (p == MAP_FAILED) {
+			printf("[child] mmap failed after %lu MiB PTEs: %s\n",
+			       pte_pages / 256, strerror(errno));
+			fflush(stdout);
+			_exit(2);
+		}
+		madvise(p, vma_size, MADV_NOHUGEPAGE);
+		for (size_t off = 0; off < vma_size; off += stride) {
+			volatile char v = p[off];
+			(void)v;
+			pte_pages++;
+			if ((pte_pages % (512 * 256)) == 0)
+				print_stats("child-pte");
+		}
+	}
+
+	printf("[child] Completed %lu MiB PTEs without OOM\n", pte_pages / 256);
+	fflush(stdout);
+	_exit(0);
+}
+
+struct chunk_rec {
+	void *addr;
+	size_t sz;
+	bool mostly_cma;
+};
+
+int main(int argc, char **argv)
+{
+	struct mem_stats s, s_before;
+	unsigned long leave_non_cma_mb = 128;
+	unsigned long max_pte_mb = 2048;
+	size_t fast_chunk_sz = 64ULL << 20;
+	size_t fine_chunk_sz = 2ULL << 20;
+	struct chunk_rec *chunks = NULL;
+	size_t n_chunks = 0, cap_chunks = 0;
+	size_t freed_cma_chunks = 0, freed_cma_mb = 0, kept_mb = 0;
+	bool cma_interleave = false;
+	pid_t pid;
+	int status = 0;
+
+	if (argc > 1)
+		leave_non_cma_mb = strtoul(argv[1], NULL, 0);
+	if (argc > 2)
+		max_pte_mb = strtoul(argv[2], NULL, 0);
+	if (argc > 3)
+		fast_chunk_sz = strtoul(argv[3], NULL, 0) << 20;
+
+	/* Protect parent from being OOM-killed before child */
+	set_oom_score_adj(-500);
+
+	print_stats("initial");
+	read_meminfo(&s);
+	if (s.cma_total_kb == 0) {
+		fprintf(stderr, "ERROR: CmaTotal == 0 (boot with cma=...)\n");
+		return 1;
+	}
+	if (argc <= 3 && s.mem_total_kb > (64ULL << 20))
+		fast_chunk_sz = 256ULL << 20;
+	if (s.cma_total_kb > (8ULL << 20))
+		fine_chunk_sz = 8ULL << 20;
+
+	/*
+	 * Phase 1: Allocate ordinary MOVABLE anonymous pages (no mlock, no
+	 * pinning) until NonCmaFree <= leave_non_cma_mb. Use smaller 2 MiB
+	 * aligned chunks while CMA is actively interleaving so each chunk
+	 * lands predominantly in either CMA or non-CMA.
+	 */
+	printf("[parent] Phase 1: Filling memory with MOVABLE anon pages "
+	       "(fast_chunk=%zu MiB, fine_chunk=%zu MiB, stopping when NonCmaFree <= %lu MiB)...\n",
+	       fast_chunk_sz >> 20, fine_chunk_sz >> 20, leave_non_cma_mb);
+	fflush(stdout);
+
+	while (1) {
+		long non_cma_free_mb, delta_cma_kb;
+		size_t cur_sz;
+		char *buf;
+
+		read_meminfo(&s_before);
+		non_cma_free_mb = ((long)s_before.mem_free_kb - (long)s_before.cma_free_kb) / 1024;
+		if (non_cma_free_mb <= (long)leave_non_cma_mb)
+			break;
+
+		if (cma_interleave && s_before.cma_free_kb < (64ULL << 10))
+			cma_interleave = false;
+		cur_sz = cma_interleave ? fine_chunk_sz : fast_chunk_sz;
+
+		buf = mmap_aligned_2m(cur_sz);
+		if (buf == MAP_FAILED) {
+			perror("parent mmap");
+			break;
+		}
+		madvise(buf, cur_sz, MADV_HUGEPAGE);
+		for (size_t off = 0; off < cur_sz; off += 4096)
+			buf[off] = (char)(n_chunks + 1);
+
+		read_meminfo(&s);
+		delta_cma_kb = (long)s_before.cma_free_kb - (long)s.cma_free_kb;
+		if (!cma_interleave && delta_cma_kb > 0 && s.cma_free_kb >= (64ULL << 10))
+			cma_interleave = true;
+
+		if (n_chunks == cap_chunks) {
+			cap_chunks = cap_chunks ? cap_chunks * 2 : 1024;
+			chunks = realloc(chunks, cap_chunks * sizeof(*chunks));
+			if (!chunks)
+				return 1;
+		}
+		chunks[n_chunks].addr = buf;
+		chunks[n_chunks].sz = cur_sz;
+		chunks[n_chunks].mostly_cma = (delta_cma_kb >= (long)(cur_sz / 1024) * 3 / 4);
+		n_chunks++;
+
+		if ((cur_sz == fast_chunk_sz && (n_chunks % 16) == 0) ||
+		    (cur_sz == fine_chunk_sz && (n_chunks % 2048) == 0))
+			print_stats("phase1-fill");
+	}
+
+	/*
+	 * Phase 1b: Release only the chunks that landed almost entirely in CMA
+	 * (simulating short-lived processes or CMA users exiting). Now CmaFree
+	 * is huge again, while non-CMA ZONE_NORMAL remains packed with movable
+	 * anonymous pages that Linux will NOT migrate into CmaFree.
+	 */
+	for (size_t i = 0; i < n_chunks; i++) {
+		if (chunks[i].mostly_cma) {
+			munmap(chunks[i].addr, chunks[i].sz);
+			chunks[i].addr = NULL;
+			freed_cma_chunks++;
+			freed_cma_mb += chunks[i].sz >> 20;
+		} else {
+			kept_mb += chunks[i].sz >> 20;
+		}
+	}
+
+	printf("[parent] Phase 1b: Released %zu CMA-backed movable chunks (%zu MiB); "
+	       "kept %zu non-CMA movable chunks (%zu MiB).\n",
+	       freed_cma_chunks, freed_cma_mb,
+	       n_chunks - freed_cma_chunks, kept_mb);
+	print_stats("after-phase1b");
+
+	/*
+	 * Phase 2: Fork child to allocate unmovable PTEs while non-CMA is
+	 * filled with movable pages and CmaFree is huge.
+	 */
+	pid = fork();
+	if (pid < 0) {
+		perror("fork");
+		return 1;
+	}
+	if (pid == 0)
+		run_unmovable_pte_child(max_pte_mb);
+
+	waitpid(pid, &status, 0);
+	if (WIFSIGNALED(status)) {
+		printf("[parent] RESULT: Child pid=%d KILLED by signal %d (OOM!)\n",
+		       pid, WTERMSIG(status));
+	} else if (WIFEXITED(status)) {
+		printf("[parent] RESULT: Child pid=%d exited with code %d\n",
+		       pid, WEXITSTATUS(status));
+	}
+	print_stats("after-child");
+
+	/* Clean up remaining movable allocations */
+	for (size_t i = 0; i < n_chunks; i++) {
+		if (chunks[i].addr)
+			munmap(chunks[i].addr, chunks[i].sz);
+	}
+	free(chunks);
+	return 0;
+}
+
+
+=====================================================================
+Shell Script to run the above script:
+=====================================================================
+
+#!/bin/bash
+set -euo pipefail
+
+if [ $# -lt 1 ]; then
+	echo "Usage: $0 <path/to/bzImage> [mem_gb=6] [cma_gb=2]" >&2
+	exit 1
+fi
+
+BZIMAGE="$1"
+MEM_GB="${2:-6}"
+CMA_GB="${3:-2}"
+WORKDIR="$(mktemp -d /tmp/cma_oom_qemu.XXXXXX)"
+trap 'rm -rf "$WORKDIR"' EXIT
+
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SRC="${SCRIPT_DIR}/cma_normal_movable_oom.c"
+if [ ! -f "$SRC" ]; then
+	echo "ERROR: $SRC not found next to this script." >&2
+	exit 1
+fi
+
+BUSYBOX="$(command -v busybox || true)"
+if [ -z "$BUSYBOX" ]; then
+	echo "ERROR: static busybox is required to build the minimal initramfs." >&2
+	exit 1
+fi
+
+echo "=== Building static cma_normal_movable_oom ==="
+gcc -O2 -Wall -Wextra -static "$SRC" -o "$WORKDIR/cma_normal_movable_oom"
+
+echo "=== Building minimal initramfs ==="
+ROOT="$WORKDIR/initrd"
+mkdir -p "$ROOT"/{bin,dev,proc,sys}
+cp "$BUSYBOX" "$ROOT/bin/busybox"
+cp "$WORKDIR/cma_normal_movable_oom" "$ROOT/bin/cma_normal_movable_oom"
+chmod +x "$ROOT/bin/busybox" "$ROOT/bin/cma_normal_movable_oom"
+
+cat > "$ROOT/init" <<'EOF'
+#!/bin/busybox sh
+/bin/busybox --install -s /bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev 2>/dev/null || true
+
+echo "=== Kernel ==="
+uname -a
+cat /proc/cmdline
+
+echo "=== Running cma_normal_movable_oom ==="
+/bin/cma_normal_movable_oom 128 2048
+
+echo "=== dmesg OOM excerpt ==="
+dmesg | grep -E "invoked oom-killer|Out of memory:|Killed process|free_cma:|Normal free:|DMA32 free:|active_anon:|all_unreclaimable" | tail -n 30
+
+echo "=== Powering off ==="
+poweroff -f
+EOF
+chmod +x "$ROOT/init"
+
+(cd "$ROOT" && find . -print0 | cpio --null -ov --format=newc 2>/dev/null | gzip -9 > "$WORKDIR/initrd.cpio.gz")
+
+KVM_ARGS=""
+if [ -w /dev/kvm ]; then
+	KVM_ARGS="-enable-kvm -cpu host"
+else
+	KVM_ARGS="-cpu max"
+fi
+
+echo "=== Launching QEMU (${MEM_GB}G RAM, cma=${CMA_GB}G) ==="
+qemu-system-x86_64 \
+	-nographic -no-reboot \
+	$KVM_ARGS \
+	-smp 4 \
+	-m "${MEM_GB}G" \
+	-kernel "$BZIMAGE" \
+	-initrd "$WORKDIR/initrd.cpio.gz" \
+	-append "console=ttyS0 cma=${CMA_GB}G panic=-1 quiet" </dev/null
+
+==============================================================
+End of Script
+==============================================================
