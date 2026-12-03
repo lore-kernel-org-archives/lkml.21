@@ -1,69 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289628;
-	b=BtCT0uT80Q7QfW+FgNFaZQlzBBC0wO3QcjR9/yEuNOPNUbquQTbgVt37VOwnKmrd/CBk
-	 N5eLpcuqciBEkBVDAzS0K6DHmfZtoFvqOqp8hulOZwM268vmKwIzrW3k4NUkXlHqkv2jD
-	 S5A+DUKz2ObuFJme54018nroi8/hgKAUtbvNizwZrJPC5HgmjHVQKpXTQIKoTVYWVK5S+
-	 Qjmb9dciek/idWWZx14grSvB+oKQW7ocUY6PguD0Os6T3tsgDA75KuUFJaVV7rKSI1XnY
-	 ViO6Y9mhJYXnEaScvrXzLGq2BMKyqXjIYXAhGEMZe1A8LdL7qAtNoCB2DXe88eGyJqw==
+	t=1796289705;
+	b=Ww4mSZ0ANrs6NLaTgn/knYEgbkXOOd7J50hrkaldCZudWBC8PK4hjWvHvXl9JOZfW2Gh
+	 4TBv+hg+KouyVxecAFD+VBIxelCUxQ7dpzxSi/GyUfc0rL/oxf86K61aW4pv9MJFot7J2
+	 MW7mRUxnBK5L8v+fTzugEUM+qn40Dz/PzDFmYiDHTsLXa9sdi3DB4dj1Oq05aLcdRAQO3
+	 YOHRYJYzSBx475CZrOfzxbrM0DCgY+pgdm5Z/692Ya24aqCzAI7f/3j+94uXvd5AmJlsd
+	 z/8jzhVew//ax8yfhiQ92fcflc16vahle+kyj7PC+iCfcHXJ83WcHr3h62XB3Ccu/oQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289628;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 X-Zmail-TransId:X-Mailer:Message-ID:In-Reply-To:References:Date:
-	 Mime-Version:From:To:Cc:Subject:Content-Type:X-MAIL:X-TLS:
-	 X-ENVELOPE-SENDER:X-SOURCE-IP:X-CLEAN:X-Fangmail-Anti-Spam-Filtered:
-	 X-Fangmail-MID-QID;
-	bh=fzkYQX+7S9MnlmvHlXooh1sXXSi23cTGboQ5f+r93pI=;
-	b=BDgVY/T46mAxfqJlW2EZE2VTP8pGKO/FaTVqGqcilal1MJtb4kYzLVPh4iK94LRnaipN
-	 Q1PVFlMR/uf6Th2sQonOpHWss9k/C/fQiMvCoWB/dZh8LXPzRvsACtyGg9IMBaik6p/Kd
-	 2s16rhagGZtZBrlmtJvH90+CPWLyPLfjSNAexgvzcoviOWexlNUlOlPLmIzR+nooKI2r0
-	 YITcgfluJpa4OQV6AdnJ/n/ZhyNpmQ845VNio18Tsd727HQo6P3+XPkOGTx2nbvj2pU78
-	 u5W4yPgqJkCO2DUYfJAC8TDXFJr/XYXzwO01Kf9uW5ha5DhHoqNNfqvnXjs2y5j3Tog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289705;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=5gpoMFlkj6uEKKUTpX3+N5BoQEpNdvRrQNHXknd6Hus=;
+	b=CePC48GiM0Lhjt8k61VTOfbF3s8LgTW86jLGPsa1OuzFybPrDhdL015Nl9tlOSkDD5f5
+	 EoGrwxncvtudgzB4UPV0YxC4lzlpSPjJ5sAUSIzTqAMa7oS2T1oBxrSIV3GC61tZP1dJ3
+	 s+lN0prS1l2nUvSKL2VoBwIL7IEFlRRnzTvk/mYhFyZEN68rJh3YwtZdZXhfRREyfDkZj
+	 GDj/OGc8PXlTpq97ODd+TV1S/faKg8Hpdzuhyrr8xyUFMbzPZ1AEdUbJeze4JGgf0VCTL
+	 tsYF/9ywDOE5l8sCeQQugsr6AlR7+7AqQWDy9c0tXCjW6PQQB6Sdav+O8qxY7Vm+yVg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=zte.com.cn;
-	spf=pass smtp.mailfrom=zte.com.cn;
-	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=EUKIA4b5;
-	arc=none smtp.remote-ip=160.30.148.34
-Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.34])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mE3NCOP+;
+	arc=none smtp.remote-ip=74.125.225.136
+Received: from mail-wm2-f8.google.com (mail-wm2-f8.google.com [74.125.225.136])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7D8E606A690
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:20:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B7D8E606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1139C606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:21:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1139C606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=EUKIA4b5
-Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jg8H65Ky9z4yjjK;
-	Thu, 03 Dec 2026 17:20:18 +0800 (CST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
-	s=z202610; t=1796289618;
-	bh=fwb4YMASGoSuEZdRNPSzwY+CV/FSfcTcx8txF5J+vP4=;
-	h=In-Reply-To:References:Date:From:To:Cc:Subject;
-	b=EUKIA4b5x4EJ1OQsMYXoekRJBJi04eZa9I4PuHQTvi6RF3TxmrGwlCv76kTqjc40l
-	 BNFebt0rUCO1mO004e+Ejdco+YbBBjZM6ZHU55dpluH1AccWp/8ZnNPKXwPv++pYfs
-	 1JmzciZFFpWxyR54HIvtmaCr4YG6YVhS7bLR6E4R1iQX7tdA8j3RTUC3ghu5evZl3C
-	 nTvBjQzAQ4RQGXhqTQpLuJQFmqIqB/RGG2JcR4Wu/9kWssiFsOLON9ak73qh82KkdR
-	 evAstfL6vY/592KxuNGrRmoN4kRi9xwLzxXAaXnHoXwHwu9UKo7A/D0Y1wTDqyGB01
-	 cJwswHqUgyyYQ==
-Received: from xaxapp02.zte.com.cn ([10.88.97.241])
-	by mse-fl1.zte.com.cn with SMTP id 6B39K7MS018842;
-	Thu, 3 Dec 2026 17:20:07 +0800 (+08)
-	(envelope-from hu.shengming@zte.com.cn)
-Received: from mapi (xaxapp02[null])
-	by mapi (Zmail) with MAPI id mid32;
-	Thu, 3 Dec 2026 17:20:09 +0800 (CST)
-X-Zmail-TransId: 2afa6b113449d60-07aa7
-X-Mailer: Zmail v1.0
-Message-ID: <20261203172009974SZYL_qqDfq0vzeDR-Wz7g@zte.com.cn>
-In-Reply-To: <avWqRtXhDwSDqlgs@xhacker>
-References: 20261112110525378dgDlKhA-G74_y3b6ZeZkz@zte.com.cn,avWqRtXhDwSDqlgs@xhacker
-Date: Thu, 3 Dec 2026 17:20:09 +0800 (CST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mE3NCOP+
+Received: by mail-wm2-f8.google.com with SMTP id 5b1f17b1804b1-4bbaf1ae076so19959845e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:21:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796289703; x=1796894503; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5gpoMFlkj6uEKKUTpX3+N5BoQEpNdvRrQNHXknd6Hus=;
+        b=mE3NCOP+Fyw5dPIONseCM2C/sa68Huh6PToNR9kBeVVKwj0GvjBUtwS7SbOsXropiG
+         ZYeVy0WGEgkJ2bPhqrNlPwUtOsJ2qquvqVnnhvt+QoalYUb0j52dZtxPw+dJk8ABxOmY
+         UKwjuv0zHHV5jVdfjE8JXF8akSlh12erWXhG4Tv+aPhZQNZy/f9i5COGVe/9l5TY+z0N
+         u7oNRXAGP2S/Af7bCVSIgsUpDbtmq+fGQkIWVs6u5STwXGK51DVZBczv9w18kpyxtXpG
+         pIlY2t4dQJP765/zqipV/SXHhUnQg3op/SUpr0ClXNB4rly8KC5F7+CCsl0qeLOCAAPQ
+         C3fw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796289703; x=1796894503;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5gpoMFlkj6uEKKUTpX3+N5BoQEpNdvRrQNHXknd6Hus=;
+        b=i/c3ayXQNkJw+BeTXgBd/AXGPt7k4WGQYa8laGm/2SudzXZxXlIU8r7+cxSv6BicwT
+         NF/J0N29Y/pPqDc6bRwZ44rGpoeCZCOFxkpo+BrwMNRKkcKc4ZL7oV2Ia33CftwdtKXe
+         J9JscEZNEqP2pHF54R8dnLR44+oFLCgehVlK5s2Tccdvn+CSGRDZmJZz849cWEs5yM+n
+         oEUdaasgarrx+GrgBcMNOYCg3pCD+1OfQ3qctaipmZGU3wT8puYlEg6or9uslMJgHmFP
+         lCDAQ5Jxv/wmxwxmJMk0Ev5bh/btHPjwg3Il+02purSr6HKPG5JSvWTVhHjTthTRRaTG
+         fMRA==
+X-Forwarded-Encrypted: i=1; AL+hErHzuCp5jbihGkjc0utcRVl7vLpBc1i9H8E+/rvG4JdyaXIw3U1RmYn00Q6wdCjHxU/6FCcilARKDOW5qaQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9bMa3LZ+OwWJVIPLjh6c/N3QV4Ki2T8eHJvNss5tIekajP2WZR
+	/k6GoRFz/g7ZCpCCKYDVMcyaW1JazJv3/EvAWcDURVEG6/YhEcFR3q2M
+X-Gm-Gg: AZFdTZesqoJzY2cX4YfJZy/K0on+aynS+eZi5uLzpJWoE1gfR21MyjNxwaSMT5ETJBJ
+	+rkAwd3wk4jqYEscLOzT3tkguIZ6uqruF3L9oSi7T3/p7Ir7PcQVQ9G0owkDgQb1EfsFGLzO/MX
+	CAkf028ZBhmxaXUy0ROcc1jO7jNUOENp4ZOOQ344kYXa9A3/bi44c4HdZazon62mKQQR3Y2OOiB
+	h6mn1iAOu6pLSET4GbCKXZu9XESMzKJ0QV5/92Kt0syG1Cs3TAaPWvQwCHoL1BGBW6I2gQ2WdwJ
+	zMYT1Z+oKUGkGSAbyOrbpW1PY674UazcHGH7bPiL2On+j3TjytOV0vlBJtY0NNxOH0UJsjzpyvM
+	w3XkXZGyq99WrOQP/pblUzsdKelERNFah9HALjI9Tkca0Gkis+OGr5B5dg5kbDC+8QtuWdBLrs8
+	slIKJtp7R+YUkNOuAmrL5uN4j8zBXBt0T+VeUDf5d+W4s8utHJy4axv89ELstkKt7XhddLRoLKB
+	oq6xBojGPx0i8yooKCFN5Gi1H7QECxiv9Smj5GMT0ecGI3d2Si0wHdQInJWQ2G0zxsCLSBxPLmT
+	JeBWpJbeFLukW/OuijLmufXUwcd9ni0=
+X-Received: by 2002:a05:600c:a0b:b0:4b7:6a8b:9df2 with SMTP id 5b1f17b1804b1-4bb8882432bmr835442275e9.25.1796289703222;
+        Thu, 03 Dec 2026 01:21:43 -0800 (PST)
+Received: from fedora41 ([2a01:e0a:1058:7c30:e315:b955:cb8b:b86b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fec7sm78657105f8f.26.2026.12.03.01.21.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:21:42 -0800 (PST)
+From: Timo Joannin <timo.joannin@gmail.com>
+To: oneukum@suse.com
+Cc: bjorn@mork.no,
+	gpsuarez2512@gmail.com,
+	gregkh@linuxfoundation.org,
+	hanguidong02@gmail.com,
+	linux-kernel@vger.kernel.org,
+	linux-usb@vger.kernel.org,
+	syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com,
+	timo.joannin@gmail.com
+Subject: Re: [PATCH] usb: cdc-wdm: fix double submission of URB
+Date: Thu,  3 Dec 2026 10:21:36 +0100
+Message-ID: <20261203092136.247497-1-timo.joannin@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <73cba3ca-f937-4588-9a00-28d178b4f76f@suse.com>
+References: <73cba3ca-f937-4588-9a00-28d178b4f76f@suse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,72 +102,26 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: <hu.shengming@zte.com.cn>
-To: <jszhang@kernel.org>, <yang.yicong@picoheart.com>
-Cc: <pjw@kernel.org>, <palmer@dabbelt.com>, <aou@eecs.berkeley.edu>,
-        <alex@ghiti.fr>, <akpm@linux-foundation.org>,
-        <baolin.wang@linux.alibaba.com>, <wangruikang@iscas.ac.cn>,
-        <linux-riscv@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
-        <zhang.run@zte.com.cn>, <luo.haiyang@zte.com.cn>
-Subject: =?UTF-8?B?UmU6IFtQQVRDSF0gcmlzY3Y6IG1tOiBMaW1pdCBwZXItcGFnZSBUTEIgZmx1c2hlcyBmb3IgbGFyZ2UgUFRFIGJhdGNoZXM=?=
-Content-Type: text/plain;
-	charset="UTF-8"
-X-MAIL:mse-fl1.zte.com.cn 6B39K7MS018842
-X-TLS: YES
-X-ENVELOPE-SENDER: hu.shengming@zte.com.cn
-X-SOURCE-IP: 10.5.228.132 unknown Thu, 03 Dec 2026 17:20:18 +0800
-X-CLEAN: YES
-X-Fangmail-Anti-Spam-Filtered: true
-X-Fangmail-MID-QID: 6B113452.000/4jg8H65Ky9z4yjjK
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-> On Thu, Nov 12, 2026 at 11:05:25AM +0800, hu.shengming@zte.com.cn wrote:
-> > From: Shengming Hu <hu.shengming@zte.com.cn>
-> > 
-> > On systems without Svvptc, update_mmu_cache_range() performs one local
-> > TLB invalidation per PTE. With 4 KiB pages, installing a PTE-mapped
-> > 1 MiB anonymous folio requires 256 SFENCE.VMA instructions, or 256
-> > SINVAL.VMA instructions bracketed by SFENCE.W.INVAL and
-> > SFENCE.INVAL.IR.
-> > 
-> > Apply the existing local TLB range-flush policy to PTE batch updates.
-> > When nr exceeds tlb_flush_all_threshold, use local_flush_tlb_all_asid()
-> > to replace per-page invalidations with a single ASID-wide SFENCE.VMA.
-> > This orders the PTE writes before subsequent implicit page-table
-> > accesses and invalidates translations for the entire batch. As with
-> > range flushes, this may also evict unrelated translations for the same
-> > ASID.
-> > 
-> > Benchmark results from will-it-scale's page_fault1_processes under
-> > QEMU 9.1.93 (qemu-9.2.0-0.3.rc3.fc40), with svvptc=false and
-> > CONFIG_TRANSPARENT_HUGEPAGE=y (higher is better):> 
+Hi Oliver,
 
-> Can you test on real hw rather than on qemu to get the performance numbers?
+Thanks for your reply.
 
-> > 
-> > Folio size      Before       After     Change
-> > =============================================
-> > 4 KiB           116537      113503      -2.6%
-> > 512 KiB        1431962     1977519     +38.1%
-> > 1 MiB          1528457     2208209     +44.5%> 
+> Are you sure we can divorce testing and setting the bit?
+> It seems to me that this leaves the race open the open way
+> round.
 
-> Since one page is the most case, if we really regressed about 2.6%, then I
-> think we need to evaluate whether the gain deserves the pay.
+Yes I believe we can divorce testing and setting the bit
+in service_outstanding_interrupt(). I verified and every
+path entering service_outstanding_interrupt() holds
+the desc->iuspin lock throughout the test_bit(),
+desc->resp_count decrement and the set_bit() sequence.
+And every other path that sets WDM_RESPONDING (wdm_int_callback()
+and wdm_rxwork()) also holds desc->iuspin.
 
-Thanks both for your feedback, and sorry for the late response.
+Does that seem valid to you, or did you refer to another path?
 
-I tested this patch on an 8-core RISC-V machine.
-Unfortunately, the results on real hardware are not as
-promising as those on QEMU.   :(
-
-The 4 KiB page case shows only a 0.x% performance
-regression, while the improvements for larger folios
-(512 KiB and 1 MiB) are also marginal, at only 0.x%.
-
-Given that 4 KiB pages are by far the most common case,
-this optimization does not seem to provide significant
-benefits on real hardware.
-
---
-With Best Regards,
-Shengming
+Thanks,
+Timo Joannin
