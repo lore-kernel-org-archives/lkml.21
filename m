@@ -1,89 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293241;
-	b=b2LvkVbBSgc9h8DTMAiVU74dgte+mgZIO2T3X4bx/xTUg2NdjBbMrMabzgIsQZnQgfW8
-	 3n8sG882Ow9NvPyelBpAQ9nTXA+4npKrYAna95x+syYMkTyNuDPv2/dIp7Atsc/4v1AoM
-	 tbZD5w3ejfD7eL7PIISkrcyU2OgwgSszw/jdHQqmV/MT0vgdU4WlqCiOqlEiMX2UNQDpS
-	 CiSuSZ5G/Yp0rDpBWo4ikD814ZckDjcKZiTQslz+N23clGj1g3o29riyGCfGuIrM6D8+L
-	 p6LZRY2ymBDG636/Gxc0Y7dBnEalPEn5KEutR8uBCbd8ZMItrBil+K0VbDdmWLwNhww==
+	t=1796293306;
+	b=pmZOaduqLuB/YWnpWQeESZco6pipheXu2wUgYYkrMO2uk5FRXqZYZEwZffQvAP5t+OWg
+	 v9hsYFuMXwt6JvgyNPCcc4PFTL4zYBrdE2Wjo2/AerQKluv+70XpJoKcILCGrbe6kZxS+
+	 VV1cBkvS+JPeX9/WJoCQ9bDTdOFjrM/l7qN8ktbIkOH+n7WzMvewx76P5VW0NM54k2Lv8
+	 Lys/1zzfhXpjuB8qp7LnONB3eD1i03xB+Ks6GfDId39MgapfPpgjerNV5y+z4mMYHLDQm
+	 lBuPpBI648enW1+FxmajJzoQZFmHJxyBBhv+XRrMF8w0NJh3GMp4Ngy1s28r7QTWkkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293241;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=S7kuhXbLfS211m9kD4sJ08RJoIcPr5QygyQKUFWBxe0=;
-	b=miAAgU7akxIcT9nD6WFgOA9gUYz6GoTHEXMyFXFYN9ZJp2/YnFG2PsJmK2EzUjC+DIMl
-	 FmTEG2cVnOsnAwrwf9Lhfpiefv0FhsO4eX21nL5o+sg+5I76oubbINgRXaUDMZkMwr5fV
-	 1FjO+FEXGhVAH4bmEYvv8m2lrKPhMx7MAyzLgf4WdnyVCx5FnkxwnaePKldpED09FY6Gt
-	 ZePhkP98RuEqEvmWVuDW+P2NVF3ZnOroNVtP7+Ljtjn4tUdTXXX6DWZU0OsTa0eExy0ao
-	 x2Out5MfqDePVZ6GGzxdwjGvhs+2k8XNUktlyh01aaBoxUvdzkhexEQYXDx0qaeE6AA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293306;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Level:X-Spam-Flag;
+	bh=Wm2RMNmO5sQ3AsY79k4N2vro7aIeWTOscEH7zaRxlgA=;
+	b=aVDRcGWVPg/P8epYbd39UqeFovYetPSAJuUhlYQLby7j5QqhCD3/4Xs3Hnao7mc4E4kM
+	 W312Vh7msCxfarDfi40MIBVthwLYQDkzm9M60ExI9vBrM1ckBnrz7Y2S6AAHllxUzS6LI
+	 wa1wneOflW9v4gNSJuq8NeDBAfz4h3yEsZYoPnI9t0PZrRl7pKjNS5p43cfX2FXGLBWeo
+	 zkE2zo9Am1l8+fQ8T1SCnOMLXOK8XO66kuwVPETomDGmjWzXNFbi+2AWCU6/GVq/8ro4T
+	 3iZYGz0Ix5OqbpgKCn9GrAHnkOfB5azh017pK82JznXxjZ5RBV04SNLX1e+3sImR6mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T2KC4rwD;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oHYjhIye;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="XDfkj3/+";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oHYjhIye;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="XDfkj3/+";
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6275606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:20:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6275606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8B2606A32C;
+	Thu,  3 Dec 2026 10:21:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5A8B2606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=T2KC4rwD
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bba5e17cbeso78221455e9.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:20:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796293239; x=1796898039; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=S7kuhXbLfS211m9kD4sJ08RJoIcPr5QygyQKUFWBxe0=;
-        b=T2KC4rwDzu+xxLOFo8UK+woz/CMjx0f+rYqnAe58EQ0nzWYfiPVQe6QL5HBpoSIGaG
-         Ere5Kb2QCRE/GrtkRqPO93XggI6UxAnmP4vqg9hIqe/XkVM7fIuDN2Az7V+qXZnjoBlH
-         o+1s79QfNQHEh57yqKR5dvtg5AQESyHLaBxGI1lNDLKA1hkxrCfLCt6kKD9yHq64VB47
-         G1K+reoDch61ysh55pEBQWc3nEun43P/oeSSNnWWxpjNTGuMCgz57xGPG4/SBmeWGEXC
-         u8kD0FVYW7WBLVBvinpCjq7N/wwAKK2HkDYGxBYbpapXxXdO7KhSFzLbXAKtNQiHXgDU
-         Y9OQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293239; x=1796898039;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=S7kuhXbLfS211m9kD4sJ08RJoIcPr5QygyQKUFWBxe0=;
-        b=e2VNjxgKXE3Lh2/qPEd3/OffqhOiPfXBSmBuu6vfwMc0KfKlaPUk5SE8pypuqZCF1Y
-         9BMiwDsTxET4Z7vlrdmT1REMGnONflk54W3aJt3zJO4uF11aKleFbQ03NGwl/JTZFBkN
-         Lvth4BXtWhXRrQBlP3TIPqlFVCoWTPPXZVx96Dvy7SFyJiIJ6C4E04c0MzWa7IeGQqP6
-         quar8zmUfD7uoqPlqosIxCV8ZzRZjNHLIn4akNAKgsyeO4rXZccKGE1wO8DTYkxH/D24
-         8BkqDwmelKaDNAcLk72rC674n9eJQdxWM0vUiCWV+Ef6NjIOJv4H4PAKCKGXbNm+PhAw
-         KOFg==
-X-Forwarded-Encrypted: i=1; AL+hErHB482rTAsUITF4TPYm8RT3oLiUweqSe31pjTOkaU3lOJbKV5Jn1iiRweqYllsCQSECs4tq1Jb1N38Cgew=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9qGcMF1wBABtKL996ry6lNYebtmKEdF71uCPsUA8b5J3beXDLd
-	iLM4NI6sQV4oxEtazR9gOUPganbt+2zdbeM50CkR31s3wzl/Q8hiBaLg+TMUTmWJ5Sw=
-X-Gm-Gg: AZFdTZdqQj/o6NjwQj7xNnn8pW76M66JPlVfPmZXZsiZ//cMoYixpkEAJupF22cAaZi
-	npHfobKm7Jt3O+jwLob1nFWId+M8Nls53aN7gEoup+02xjd9FeXeEWRAvCAV+MCZN1qx2PIPIH4
-	ljj5Waai/gKX32Iwy0X0RnMwidI4WAz4kIYD9U3fKSbH+q+xmBJXSbchvmnjlct1mPICfGAAx75
-	5/cvrsjkPfcaFQMavz0yoZBeryx2DriTzGUQHxzzw9/gPSvW4Lom9B3R9tzl1hSeyypr2baeaJm
-	3L/V0OGzlqRZU8KZHHBW7aCl1DqCK39T1hiHuj25arTowQ/glUthnXzwgmcQ9Y+hVNeKQ20ziXL
-	YYAr17u945dZuNU7iQBpq6mq3yQgpkGvGeQpOJJQrLjtwR2UYn7UYsdXmkhwRfzCPIVvArNZG72
-	2Sptk3MA9pLREQAVa0YI0T5JDO/N8bk2ow+UnARNrt7G56O2zPdSXS+4Qxz3Xq0EvkqEHr+lFKd
-	OqGlwRjYoLZZrAXCt/IeJ+UPvPuICWbs470LSuAESx+VcP6b3z8KMPpPiRRzVz8fjhMQkegOHbz
-	6pHzD85XozpbFBd7MomRa5xH41JQJueKhfDcRsnXYYfMMUfC2k1z+r+mGlmWRvZOjflMY1wHoNk
-	hKsS7A/M=
-X-Received: by 2002:a05:600c:3b16:b0:4bb:e287:f4f3 with SMTP id 5b1f17b1804b1-4bbe287f78cmr24979195e9.15.1796293239038;
-        Thu, 03 Dec 2026 02:20:39 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f1b2sm77187021f8f.25.2026.12.03.02.20.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:20:38 -0800 (PST)
-Message-ID: <9dd703d1-af65-444f-adc1-e07fc281a5d7@linaro.org>
-Date: Thu, 3 Dec 2026 11:20:34 +0100
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oHYjhIye;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XDfkj3/+;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=oHYjhIye;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=XDfkj3/+
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 77D755BE57;
+	Thu,  3 Dec 2026 10:21:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796293304; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Wm2RMNmO5sQ3AsY79k4N2vro7aIeWTOscEH7zaRxlgA=;
+	b=oHYjhIyeb3gvOw+t1t05T4SESDo6KAyFE1ZR1P7I73ebchoT2w0uMy7AyTYs/oKANmMkdd
+	i/f8iQCfZXR61s5L4Ul4bVh33crE76xH8h3yRV5mxjBr2ilKQG0fmZ/dkRTL6QcbiaO9LP
+	88ZCe+E8yjUsmsuvd8ZRkwdF4I5HF3g=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796293304;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Wm2RMNmO5sQ3AsY79k4N2vro7aIeWTOscEH7zaRxlgA=;
+	b=XDfkj3/+WSFvO5MRmid4xJEPuco1PKlCsg8jjl+DYw+c4QDISZwZImrz3sp0e9jgo8NjBN
+	0q1JxCXPiiUrTPAg==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1796293304; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Wm2RMNmO5sQ3AsY79k4N2vro7aIeWTOscEH7zaRxlgA=;
+	b=oHYjhIyeb3gvOw+t1t05T4SESDo6KAyFE1ZR1P7I73ebchoT2w0uMy7AyTYs/oKANmMkdd
+	i/f8iQCfZXR61s5L4Ul4bVh33crE76xH8h3yRV5mxjBr2ilKQG0fmZ/dkRTL6QcbiaO9LP
+	88ZCe+E8yjUsmsuvd8ZRkwdF4I5HF3g=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1796293304;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Wm2RMNmO5sQ3AsY79k4N2vro7aIeWTOscEH7zaRxlgA=;
+	b=XDfkj3/+WSFvO5MRmid4xJEPuco1PKlCsg8jjl+DYw+c4QDISZwZImrz3sp0e9jgo8NjBN
+	0q1JxCXPiiUrTPAg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 4E98C134F6;
+	Thu,  3 Dec 2026 10:21:44 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 8TUpC7hCEWu6GQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Thu, 03 Dec 2026 10:21:44 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 6D0D98D7F0; Thu, 03 Dec 2026 11:21:39 +0100 (CET)
+Date: Thu, 3 Dec 2026 11:21:39 +0100
+From: Jan Kara <jack@suse.cz>
+To: Ding Feng <dingf3ng@gmail.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Jan Kara <jack@suse.cz>, Baokun Li <libaokun@linux.alibaba.com>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, linux-ext4@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] ext4: apply RLIMIT_FSIZE to FALLOC_FL_INSERT_RANGE
+Message-ID: <utowvqymbl3vrnmrgfrluxzd4gvw5q2sxgfl3os5q4lrnbthcw@fhmvsn376pa6>
+References: <20261203052448.53714-1-dingf3ng@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,95 +111,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v3 4/4] drm/panel: novatek-nt36536: reject enable when
- prepare failed
-To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>,
- Jessica Zhang <jesszhan0024@gmail.com>, dri-devel@lists.freedesktop.org
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261202090911.3987891-1-xiaqinghuan@mail.ustc.edu.cn>
- <20261202090911.3987891-5-xiaqinghuan@mail.ustc.edu.cn>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261202090911.3987891-5-xiaqinghuan@mail.ustc.edu.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203052448.53714-1-dingf3ng@gmail.com>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	TAGGED_RCPT(0.00)[];
+	ARC_NA(0.00)[];
+	FREEMAIL_TO(0.00)[gmail.com];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,dilger.ca,suse.cz,linux.alibaba.com,linux.ibm.com,gmail.com,huawei.com,vger.kernel.org];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email]
+X-Spam-Score: -11.30
+X-Spam-Level: 
+X-Spam-Flag: NO
 
-On 12/2/26 10:09, Qianhui Xu wrote:
-> drm_panel_prepare() cannot report a failure to its caller, so the enable
-> part of the bridge chain still runs with panel->prepared unset. Provide
-> an enable() callback that returns -EIO in that case, so the panel is not
-> marked as enabled and the backlight stays off.
+On Thu 03-12-26 13:24:48, Ding Feng wrote:
+> ext4_insert_range() grows i_size by len but checks the new size only
+> against s_maxbytes, so an insert can take a file past the caller's
+> RLIMIT_FSIZE. On the same file, ftruncate() and an extending fallocate()
+> fail with EFBIG and SIGXFSZ, and XFS refuses the insert.
 > 
-> Checking this in drm_panel_enable() instead was considered: the state
-> lives in the core, but drm_panel_enable() is void and there is no way to
-> tell "prepare was never called" from "prepare failed". Panels that never
-> implement prepare(), or whose bridge ops skip drm_panel_prepare(), would
-> then be skipped as well, so the guard stays local to the driver that can
-> actually fail.
+> With a 4096-byte file and RLIMIT_FSIZE 4096, on v7.4-rc5 (x86_64, QEMU):
 > 
-> Fixes: 75a5dbd1f4f7 ("drm/panel: Add Novatek NT36536 panel driver")
-> Cc: <stable@vger.kernel.org>
-> Signed-off-by: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+>   ext4  FALLOC_FL_INSERT_RANGE(0, 4096)  ->  0, size 8192
+>   xfs   FALLOC_FL_INSERT_RANGE(0, 4096)  ->  EFBIG, size 4096
+> 
+> The same gap in the SMB client was fixed as CVE-2026-98127 ("smb/client:
+> validate new EOF for insert range").
+> 
+> Check the new size with inode_newsize_ok(), which sends SIGXFSZ and
+> returns -EFBIG when it exceeds RLIMIT_FSIZE.
+> 
+> Fixes: 331573febb6a ("ext4: Add support FALLOC_FL_INSERT_RANGE for fallocate")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+
+Fix already posted and reviewed here [1].
+
+								Honza
+
+[1] https://lore.kernel.org/all/20261116185810.82581-1-dennylin0707@gmail.com/
+
 > ---
->   drivers/gpu/drm/panel/panel-novatek-nt36536.c | 7 +++++++
->   1 file changed, 7 insertions(+)
+> Reproducer, run as ./insert_range /mnt/ext4/file. With this patch ext4
+> gives EFBIG and keeps the size at 4096, like XFS; an insert with no
+> limit still succeeds.
 > 
-> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-> index e372e346d8b77..d38ddf271b0cd 100644
-> --- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-> +++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-> @@ -123,6 +123,12 @@ static int novatek_prepare(struct drm_panel *panel)
->   	return ret;
->   }
->   
-> +static int novatek_enable(struct drm_panel *panel)
-> +{
-> +	/* The bridge enable chain can continue after a failed prepare callback. */
-> +	return panel->prepared ? 0 : -EIO;
-> +}
-> +
->   static int novatek_off(struct mipi_dsi_multi_context *dsi_ctx)
->   {
->   	mipi_dsi_dcs_set_display_off_multi(dsi_ctx);
-> @@ -186,6 +192,7 @@ static int novatek_get_modes(struct drm_panel *panel,
->   
->   static const struct drm_panel_funcs novatek_panel_funcs = {
->   	.prepare = novatek_prepare,
-> +	.enable = novatek_enable,
->   	.unprepare = novatek_unprepare,
->   	.get_modes = novatek_get_modes,
->   };
-
-This is a hack, fix it in the core instead
-
-Neil
+> 	/* A 4096-byte file under RLIMIT_FSIZE 4096: FALLOC_FL_INSERT_RANGE of 4096 bytes at 0. */
+> 	#define _GNU_SOURCE
+> 	#include <fcntl.h>
+> 	#include <signal.h>
+> 	#include <stdio.h>
+> 	#include <string.h>
+> 	#include <sys/resource.h>
+> 	#include <sys/stat.h>
+> 	#include <unistd.h>
+> 	
+> 	int main(int argc, char **argv)
+> 	{
+> 		struct rlimit rl = { 4096, RLIM_INFINITY };
+> 		char buf[4096];
+> 		struct stat st;
+> 		int fd;
+> 	
+> 		fd = open(argc > 1 ? argv[1] : "file", O_CREAT | O_RDWR | O_TRUNC, 0644);
+> 		memset(buf, 'a', sizeof(buf));
+> 		pwrite(fd, buf, sizeof(buf), 0);
+> 		signal(SIGXFSZ, SIG_IGN);
+> 		setrlimit(RLIMIT_FSIZE, &rl);
+> 		if (fallocate(fd, FALLOC_FL_INSERT_RANGE, 0, 4096))
+> 			perror("INSERT_RANGE");
+> 		fstat(fd, &st);
+> 		printf("%s: size %lld\n", argv[1], (long long)st.st_size);
+> 		return 0;
+> 	}
+> 
+>  fs/ext4/extents.c | 4 ++++
+>  1 file changed, 4 insertions(+)
+> 
+> --- a/fs/ext4/extents.c
+> +++ b/fs/ext4/extents.c
+> @@ -5875,6 +5875,10 @@ static int ext4_insert_range(struct file
+>  	/* Check whether the maximum file size would be exceeded */
+>  	if (len > inode->i_sb->s_maxbytes - inode->i_size)
+>  		return -EFBIG;
+> +	/* The insert grows the file by len, so RLIMIT_FSIZE applies */
+> +	ret = inode_newsize_ok(inode, inode->i_size + len);
+> +	if (ret)
+> +		return ret;
+>  
+>  	/*
+>  	 * Persist the pending zeroed EOF block to ensure i_disksize
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
