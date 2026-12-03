@@ -1,65 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796325781;
-	b=GvNuNVWOM5Vnybm9T3JD9Wlu+ven+wyGD6m1ysRZFPegq8bcV6P5hIMVNOPu+IoKQhur
-	 DKGdZeqRGa9yeAEl5OOtD4z2bSN7brNK1QU75RQgtW4MQ54n8/6LOZYpr6/PMkbtC+4U/
-	 80fOKX58Dm/0zR0uRTGwitICz0LfA7sT1obpYM/0lA7POuvyZSWehiPvZHKhAwjUF0esL
-	 PKeZdfDCujrVq4EqyYdMKbYhwBe09UxTXjQGrbC4K6tOfSA2ldZVyCVIJ7CWrp77UMTZW
-	 EqvXksmqlr5jfuCU/5b8+IsfrNxM6c2a9CB77IU/+qUL9XBrFbJRGaiCKMajpeIUzSQ==
+	t=1796325805;
+	b=C2midB26CgA+uxjGQqXyJ3NRSlquVk+RBzUKTNFkoByumTImSer1d/0QL9TOqXbm2JKA
+	 g3NZFtCw5aC7Boquja90m9YiXtF2NCzBf2XRwxoc4x/MWwiZlyX92vpQe0mjP/TmRH0U3
+	 2rEJDTci/wfZRcmOQmwhIJqN+M7+d1jXlXp44Gb7c/kl5hZdOUVN2PMxUicRcp7AVspIb
+	 vxnKYIXSlyoZKTNGZ0Ki2OlYYZkQ5gbllNrS+fQ3fnbuZuwGMLyWA/ZthGNp8Dv/9p+gF
+	 CzvcMQsP9Lz5J5KUZ63OhgncGFgHD2gaaH+cE8xlNZqfFs34Jl3Z2qiPkwfPeon48Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796325781;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=NdsUguSOoMv0mqUBtJcn23t6OwloRU/oHnuHIRPDjZA=;
-	b=YLrnUqAyzOa3DzmXeimmwmzDK4Oh8zLd3IgeYAyPEtUcJbwg8alhoCC7p8U3yeqeJ3Lv
-	 5Q4JkQlgT3a2eEvTT7oJ/oSCzvaddgCEzQ/W5QSw/gr8OZC9XYtfaOD3BZIjSc9Y7uK40
-	 YceCEW9yBbpoDE8rOKWMmoYrNZwckSRVUzLwCJlHmk+pEe6kIImOZRy22qRrRLHZhMTjL
-	 nHU7hNuUA3iuxfr96RXjWEBWGWliUPw6ed/sIE+qvwM8e/5Cp8jPlAckGjXNa3bqOSHQC
-	 numnU5Ytwuw/3hOogV9s7x8LLLtQpzlMd6meO88uUf6yMt7OWM4d7Mi2/gbniMnIbNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796325805;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=PfrwpwzXmX3QZxZ2rtHi0P13TYe6fGxI46QtZvgqiq0=;
+	b=FI4JKcb49IqEm5OJPzck3wJ7wihd2jIFIqvVkDylYb+CEAprmQxTy1kd9mNnx+bZzLv+
+	 AyByR6GuQWxe0kONxXb/cZrai9E8Afsyl8awpCFsj/RofXrcKlkbFHj9hTW0Y9D+VagDq
+	 qJzxb7khcHGqExk8hKjWEVVmE2C6A/9vjLbWiuvDjBAaHmyH7NOvnhkcmAUVMYzKtNF3q
+	 MjYB0XYNqTx4LYPnji10YstcZAo2X5NEAbUDnQjW7ZEm3US+CGMSWv+GrzzbNkSsDhgRc
+	 qq9VrjEkdLFEmR/opT6U3o9g8rjOSMyGRD/bD3WeJHvgSOV8T5O8k69ZyxY6OjPh64w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWufvk9O;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Pp3Epf4Q;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A8CA606A335;
-	Thu,  3 Dec 2026 19:23:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A6E3B606A695
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:23:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A6E3B606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nWufvk9O
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BBD71F00933;
-	Thu,  3 Dec 2026 19:23:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796325780;
-	bh=NdsUguSOoMv0mqUBtJcn23t6OwloRU/oHnuHIRPDjZA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nWufvk9OTZCd0k8CzLoa+e+TtXfZ27XdmxyK4wy6JrDW52eUJ2v53m0K1iFJ7vnXp
-	 2XxbiULfEwXT9mLIOzjMP8JF+LJoVEad6PL2uMFIJ7JldHW8m4FzsgYlr7jEdscD2a
-	 Xv1Y4B+paEl3Vt+v52gghCCMgaDAJV2BenyeOUKRrEjwr+5Y/bvNJInAMjkNbNVb88
-	 3AvHbwmAbC9hOD8t3TWv5NtuAIjO8/ukyzqU/ClH6SwHXRjMUVSQC/m/ZV1GKl7OQX
-	 DFDlLo5YnJmQVGwhR/QQbfY/d3eO2E6GgWnHLgTeGMh0ozTo8vtQ+XM06UivDmYeOQ
-	 rBiMEuGcVURFQ==
-Date: Thu, 3 Dec 2026 11:22:59 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Arnaldo Melo <arnaldo.melo@gmail.com>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Athira Rajeev <atrajeev@linux.ibm.com>,
-	Ingo Molnar <mingo@kernel.org>,
-	Thomas Gleixner <tglx@linutronix.de>,
-	James Clark <james.clark@linaro.org>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Clark Williams <williams@redhat.com>, linux-kernel@vger.kernel.org,
-	linux-perf-users@vger.kernel.org,
-	Arnaldo Carvalho de Melo <acme@redhat.com>
-Subject: Re: [PATCH v13 00/19] perf coverage: A harness for perf, and the
- fixes it found
-Message-ID: <axHBkx-zqTG3Vccu@google.com>
-References: <20261125192312.34134-1-acme@kernel.org>
- <66F9D915-DB49-4567-B42E-9721EFFE03E7@linux.ibm.com>
- <awxey0an0NZxalnu@phoenix2>
- <awyyY4BlXb8lOrWX@google.com>
- <E26EB089-ECC5-404F-99C7-47A6A60A781C@gmail.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Pp3Epf4Q
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-847e2926d94so499690a34.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:23:24 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796325804; x=1796930604; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PfrwpwzXmX3QZxZ2rtHi0P13TYe6fGxI46QtZvgqiq0=;
+        b=Pp3Epf4QrvzgeHeoYYuZXhjPlI7JFtM5YNszmQLuilNS/DG3dW1QGRRnClklvC8gsW
+         0ljcAlO4PxDhpQvwxEXQxEMDAYZNSnlB7yj0ap5bHjjzQDVTXHzRzlmwea66/6wbtv+x
+         6PVnxHKOguHnTLhb7j20WybvjwTGDIw0HDL15r0kzgdH7OPMbMtzR4+JVNDqmXd3mQbz
+         PeixTxQAzrlpXDc8BHdZwG08j8qwvU3A054bPGS0AI7rjWIJfoXo6YmfRK/8lxFvlq8Z
+         ajMnPKLAtIPmHBsWtz65y2D2iY+TkJo99dq9+og/S1SnrmyNcHrRGWTKHNujjJqa4wdr
+         OMFw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796325804; x=1796930604;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PfrwpwzXmX3QZxZ2rtHi0P13TYe6fGxI46QtZvgqiq0=;
+        b=w75GBcRfFUCdPvgWwJVlkx8a7nupVPA36n7p/hYHDmhoYiMc/hGNDo75GPNGSx6EqV
+         sB9TX41DHO4+Wvmy8gFG4QUCRo+sRoODjm0HxTrSQ+tV8fGAa/4cpt+Z3LEdGCzZe01F
+         5tw6B7T5ROjOzMSMfjYWml1neQcukWt2uqwga7Yp5vWLpaeCL5ah/S8iRNX+dgv6AHRf
+         9WXwJypjsUi3HLuK86+bpVMR8fIstA4iKKulJ1Ielzg2BGA+gzxAHZS+kZdtKz7t8Aqp
+         raJ8KTcg4rRCG2wDrFen+MX608ILK94RE32oZq73gGMcwjEkfh98anxK5IbHxjGLk/cK
+         qJIQ==
+X-Forwarded-Encrypted: i=1; AL+hErHq8bmu1VmOKwuFi0madmtQYjb5X67UMElIV7FmgZH2cpZKS07hI7bjwMJoSGLjDa+agTM5Q9N9F6IxUIM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9hxGenPe5+QfX4v1MGhdDzpGKGFJKXQgH0U1ve3WnliWmZKw4w
+	CXCIuVHGsSyGVDVNmyfBGtiMN2L0XmsDA9JEmfw0z6W6pgiU8whVkDoGKcnDBf5VbQo5f/1pUXc
+	MZ7aoNCIMHCRWkcA5n+nOrOGnNg==
+X-Received: from japw3.prod.google.com ([2002:a05:6638:303:b0:619:df4c:2d74])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:a75c:20b0:71a:f235:d69d with SMTP id 006d021491bc7-71b3957d96fmr25961649eaf.71.1796325803463;
+ Thu, 03 Dec 2026 11:23:23 -0800 (PST)
+Date: Thu,  3 Dec 2026 19:23:22 +0000
+In-Reply-To: <aw-aXyxQlurQrbuM@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,25 +78,49 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <E26EB089-ECC5-404F-99C7-47A6A60A781C@gmail.com>
+Mime-Version: 1.0
+References: <20261119185215.632334-1-coltonlewis@google.com>
+ <20261119185215.632334-19-coltonlewis@google.com> <aw-aXyxQlurQrbuM@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
+Message-ID: <20261203192322.2294915-1-coltonlewis@google.com>
+Subject: Re: [PATCH v10 18/33] KVM: arm64: Enforce PMU event filter at vcpu_load()
+From: Colton Lewis <coltonlewis@google.com>
+To: Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Marc Zyngier <maz@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Peter Zijlstra <peterz@infradead.org>, 
+	Ingo Molnar <mingo@redhat.com>, Paolo Bonzini <pbonzini@redhat.com>, 
+	Russell King <linux@armlinux.org.uk>, Jonathan Corbet <corbet@lwn.net>, 
+	Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Sun, Nov 29, 2026 at 09:45:00PM -0300, Arnaldo Melo wrote:
-> On November 29, 2026 8:16:51 PM GMT-03:00, Namhyung Kim <namhyung@kernel.org> wrote:
-> >Arnaldo, how do you want to process the series?  I'm not sure if they
-> >are independent or not.
-> 
-> The two series are independent, but I think we should merge the tested one first, this series that Athira tested and provided his tested-by tag.
-> 
-> I hope the other one gets tested next, but IIRC there's some Sashiko comments I need to address that I'm waiting a while to respond to.
-> 
-> I have one more than depends on this coverage infrastructure that I'll submit after this one is merged.
+Oliver Upton <oupton@kernel.org> writes:
 
-I've applied the series except the patch 2 and 8 to perf-tools-next.
-I'll check if the other series still applies cleanly.
+> On Thu, Nov 19, 2026 at 06:52:00PM +0000, Colton Lewis wrote:
+>> +	guest_counters = kvm_vcpu_pmu_guest_counter_mask(vcpu);
+>> +	if (!test_bit(idx, (unsigned long *)&guest_counters))
+>> +		return;
+>
+> That's a KVM bug.
 
-Thanks,
-Namhyung
+Ack, I'll turn this into a KVM_BUG_ON() in v11.
 
+>> +	guest_include_el2 = (val & ARMV8_PMU_INCLUDE_EL2);
+>
+> We have the "kvm_pmc_counts_at_elX()" helpers, those seem like they'd be
+> useful here.
+
+Agreed. I'll switch to those.
+
+>> +	if (unlikely(is_hyp_ctxt(vcpu))) {
+>
+> We can do without the unlikely() here.
+
+Ack, will drop.
