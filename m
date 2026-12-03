@@ -1,56 +1,73 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314477;
-	b=SlMq6lL/EC5+/u3Otyejn1Z/zI02MbFTjMxFxaGzu2r1slNZm+a4YMpu4bTsgCz1qBQs
-	 ohuN32AFOm35BZZZa+MmC9fWpGwGkBB4NZ4qbmRXAiedlJs+kjL1YrDl85MjWvmHut2E5
-	 nRg1v3ARWHsKwVuXdR8FsMAFzl41Lswk6tTHHuGII+EKXzO+lAtU3yQLMEigL9OmWa/SZ
-	 dZPMR8xMoKmKPxd7SXFniXzqOn6EXA2IvAssde9xF7yizRD3oavQBvdSylgPKCQZd34R3
-	 dYJOttxSZa5YtryNC+j9raPU4u5iA1ZGJHn+sO69+U7+ZZ6gSNrPIN3xAtFFdZPzeKQ==
+	t=1796314523;
+	b=i/BPKx5zI/vkoEhIuTHjKveeMkdLDC+v9dDe2MyKK7sIvDWC1IG+X8A3Mh5ZwTVWXjgN
+	 sKSIr/RyaBVazM3NobRC4nllo1u0T9ld58d8oxe7T3o0EklvwwSuwRJATkMyt+gNNEmqp
+	 ueuJ6vEO3y5bI3sWqka26eH5mZm5xIa+zFnbNQnzqpALB0Pwj5grxP6IKKhfXYYheDbZ4
+	 Qj12E3sNft7Ptuz2A+0K0qf2RLI3tpEPYiwpQOLVrk086jnALlBtojFZySzi+pT/7bvNx
+	 ty1y6cnlIwWo10dc4RsUFuDZ0cKaxeo/rJW4EhDx/4Lej48IAssOmSH6pqSeATE4+fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314477;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=j73hOw7EXaegdJpLyqmRNkwRoAKGFJUwdk5jW4qjc5Q=;
-	b=sqStDk3iOC5lDLzGafnNXa2ylp0zPQq+dy0vw4skmhQMK6zuxC1xa2hmiNcYu7TNKB/1
-	 K1fRtAUB2em72KkN8PHotaLN+I/h8VbBufOgXRFnHay0H1yCBwm/6yXieNC8fq8iYV8pO
-	 t7Jw5yqQjQvcy3D37sHTYmxAs86rJGrwrjn28IFT6hkqX7YI0BIx+ymjc+1G4tGa1xCl1
-	 s5jrYl2+CBZxgjluApv0gl9JSUj6NDYj1WnXbclOlv1wXE1IoNx2YQk2FyAJ0fkbcdozA
-	 iLPhKPJrznAU7XxZZbSBC2VnfrhxuKz2lGny7GwGudBC16lfLKtVFgqCYm6Fl9kP1Ag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314523;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=5slSw25mhvdeZWEPk06jMDaYXPPeRTIzF3FHrBFznU4=;
+	b=qIljoBoUBaiXTdiUyoWwr8uHLIRdgqO1np6hEQkvxVblZ8QTWxQq/Lmia6YsyhAWP8tc
+	 UYzlWaeilEIsi+cEr/mwQtwzHElBKY73vE9am3mFOnup0jgf7HssfXsMC+PgQPnSk5gnv
+	 J4DmX3+BpVuGms2fqSMNWRUDiXM39fgaReSK/wBaJpnfRPB5C/IhEqbw4NVb9o0+F0joz
+	 WsO6VoQc69vuagNWLwQEY6mju3dlvRkY32MwT+lcxjZbCnKtwF5xwgOqvJmreAg17jYZl
+	 oz+68eOiuJX8rnCiZsJhI/J3IXR+lo5aKVgNcZMFTAzyDFlrq4cc8Vbfj5OjoMIoyKQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRlC48Rw;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQWhuKny;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1FA91606A334;
-	Thu,  3 Dec 2026 16:14:36 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2F4B606A337;
+	Thu,  3 Dec 2026 16:15:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BRlC48Rw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 80CC11F00893;
-	Thu,  3 Dec 2026 16:14:36 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aQWhuKny
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0AAFD1F00896;
+	Thu,  3 Dec 2026 16:15:21 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314476;
-	bh=j73hOw7EXaegdJpLyqmRNkwRoAKGFJUwdk5jW4qjc5Q=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=BRlC48RwnrH8j3KNx2gQHVe5aFHDDtHUdmU7OYNWTm3oBl2qorJ2FfBfAXARwKXpO
-	 ulKJMfmWgwT6wbpnshWQCL5e7b+KtgMcOvfJCDjpr6KQ3C3EHgUw+g4hcY/4nXf2dL
-	 tahma4QbtC8/lnQpdLoCSwQRFVcxSawdgtqvWICDAu8gjaotQ5JqbYktA7Go3HGuDF
-	 PUb7yxEMLRLzIInnd1nOQYGeUB+9MfZb0Z3MQ2lM2klOpLLcG4g9xIN74sI8o0PEwI
-	 Pk72VrVsr2I0VVuG5Du3s7hVbueTKuvIFvIMKIDMzTzOQbwKbaONZFALTan1BXp/rp
-	 PtIr5hgxVlfHQ==
-Date: Thu, 3 Dec 2026 10:14:35 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: weidongw@illinois.edu
-Cc: Damien Le Moal <dlemoal@kernel.org>, Niklas Cassel <cassel@kernel.org>,
-	linux-ide@vger.kernel.org, Philipp Stanner <pstanner@redhat.com>,
-	Bjorn Helgaas <bhelgaas@google.com>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	Vaibhav Gupta <vaibhavgupta40@gmail.com>
-Subject: Re: [PATCH] ata: libata-core: Do not use pcim_enable_device() on PCI
- resume
-Message-ID: <20261203161435.GA814283@bhelgaas>
+	s=k20260515; t=1796314523;
+	bh=5slSw25mhvdeZWEPk06jMDaYXPPeRTIzF3FHrBFznU4=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=aQWhuKnyiq6Uiqbynz2eyhfI+OatBQTNLKIo7AfjvFWms+49l1FCkf328k++CP7QQ
+	 tDcSX7qdI7penvZ2gRbiF0+RBsHxQ7thtu3ota4nIAUCe9JnInFs8NOxp+f2p+kvd8
+	 N9irncoReiUWfAuzgn4W0elau7Y7pTUZ+ySPV9UlyIBNSd9w2oGzvUGYJAUuDYPYae
+	 GcFzZSsVcrDAlrYvxCMQ81siQ4g/6AB3PXe27ffUX/lboSq/T7hiz7HgBqazrASLtj
+	 B8UHWXQ6xXrkj42yDGM4BdNa+fMnkXBIpECfLFA2YdCFo324sUo4GeAyAjFJhYtEZE
+	 1KG5Iw63tbbtg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 355EF198003A;
+	Thu,  3 Dec 2026 11:15:20 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 11:15:20 -0500
+X-ME-Sender: <xms:lJURaxGPD-62RBiwUuvehRoksHt5HrMSDbLtQuXkBAvSpqxUCe2y_g>
+    <xme:lJURaxIEZNSR2SAUQoAThVjpV2KOIRsHcrOWNz2OcXgFMG7ooNnix0Tp1j0UTzbJI
+    2XRdlXRlxbHT6y2QbpQzRyf05tIYENPi6IwHIRsMWbuyOdxGZWPhhyx>
+X-ME-Proxy-Cause: dmFkZTFG6foWzo6yftxjdr265sX7MnV7kNxbgfEcq57JkbfF7sXvNHT21Y5jInMb92KhQh
+    qZuEmoeMHUHqNw/RtNT5GQfpJccjiYcBNxmzhgbAxxSLJQuJUvpLYg9O3Z6Os/dPz89OCF
+    poSywk8NMDk4pVSt7Nt5XALGZMuuvr74lzaw/uL2wcXYLg174gOG26E5W/BRNtjNmzRuu0
+    //vQPM2HIM8mwETDY4pcFO65KZQ/H3cJCIYmbEdkZTFXN8SKebX2WAAByboFixIxlPcyjd
+    gh4KXwhGXX+ZGNLz8pDMT9nXiIw4cItDj8SH7zg14L2kAXxB7fldvWpSB3XrAZF2JZmXCg
+    JKB/cQCs0zr9n3Zgj6JiqfVCWll7H4dsxsWmjwhZItauel9DeslDmxHRktcmQsgWkbsdPM
+    QbCpT1lpGGl05fCNJ7Wm2iUFqplnQCsNZz8RUf55pC4rWch1tT2qgOQUsPRhDRzLokkqCk
+    //kY4vABGiMzh1rIdG5Bel1/zozlNeO+JfwzFCEHzvuyEy6UMIO/Qnha6atd4dpNcGVbMs
+    xj1/eswQ+pwz0nr8wc8b7exqQKnikin/tmsTG/3N8UmfFGKvIWnXG40kBEqGGbwyEJqwsq
+    UH5D80tWAoWSEoTMRTsV7HLLBguVk1g4+H08Gp9Td+Gqx3E15VbWcnRltbig
+X-ME-Proxy: <xmx:mJURa_XmhAviwRolSVl5CwTlOu5ycVrYXn1XP_QhTlHkJxtv1nptPw>
+    <xmx:mJURawpqYQgnowDciiXvEXUuCPVS9lazOvC0w1KJ9iH917PNCzNOww>
+    <xmx:mJURa0d_Y4gi2KADr3BqyeNAjSgtzVxWXvjwWx9CYRZSJyKqozRyMQ>
+    <xmx:mJURa2F6DX9IwgJpvYJEev1t0n88RqMrchj2TANg15x7OsDwl_bSHw>
+    <xmx:mJURay1I9Ho5RHzP0nVlds4-oTyMUSHd0j3v4qIOsJGumA7uFo_NLnDl>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 31435F80096; Thu,  3 Dec 2026 11:15:16 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,146 +77,57 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261128-kbug-l080-v1-1-90f7309990ea@illinois.edu>
+X-ThreadId: Aiv10jouAmtc
+Date: Thu, 03 Dec 2026 17:14:55 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Dave Hansen" <dave.hansen@intel.com>,
+ "Pankaj Gupta" <pankaj.gupta@amd.com>, "Thomas Gleixner" <tglx@kernel.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Borislav Petkov" <bp@alien8.de>,
+ "Dave Hansen" <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "Jonathan Corbet" <corbet@lwn.net>, "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Randy Dunlap" <rdunlap@infradead.org>, linux-doc@vger.kernel.org
+Cc: "Arnd Bergmann" <arnd@arndb.de>, "Dapeng Mi" <dapeng1.mi@linux.intel.com>,
+ "Marco Elver" <elver@google.com>, "H . Peter Anvin" <hpa@zytor.com>,
+ "Tom Lendacky" <thomas.lendacky@amd.com>,
+ "Kiryl Shutsemau (Meta)" <kas@kernel.org>,
+ "Ilias Apalodimas" <ilias.apalodimas@linaro.org>,
+ linux-kernel@vger.kernel.org, "Mike Rapoport" <rppt@kernel.org>,
+ linux-mm@kvack.org, linux-efi@vger.kernel.org, Pankaj.gupta.linux@gmail.com,
+ "Ethan Nelson-Moore" <enelsonmoore@gmail.com>,
+ "Karl Mehltretter" <kmehltretter@gmail.com>
+Message-Id: <fbce8196-0017-41f6-bd3b-c21a7bd19339@app.fastmail.com>
+In-Reply-To: <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
+References: <20261203113547.250526-1-pankaj.gupta@amd.com>
+ <6d2eb0f7-a071-424f-84ea-f6a0429270b3@intel.com>
+Subject: Re: [PATCH v2] Documentation: kernel-parameters: memmap= and mem= in
+ confidential guests
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-[+cc Vaibhav]
 
-On Sat, Nov 28, 2026 at 09:11:28PM -0600, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
-> 
-> ata_pci_device_do_suspend() drops the enable reference taken at probe
-> time with pci_disable_device(), and ata_pci_device_do_resume() takes it
-> back with pcim_enable_device().
-> 
-> Since commit f748a07a0b64 ("PCI: Remove legacy pcim_release()"),
-> pcim_enable_device() adds a new pcim_disable_device() devres action on
-> every call instead of reusing a single devres entry. The action
-> registered at probe time is not removed by the pci_disable_device() on
-> suspend, so each suspend/resume cycle leaves one more disable action on
-> the device while the enable count stays at one.
-> 
-> When the driver is then detached (unbind, module unload, hot-unplug),
-> every action calls pci_disable_device(). The first one drops the enable
-> count to zero; each further one triggers
-> 
->   WARNING: disabling already-disabled device
-> 
-> in pci_disable_device() and makes the enable count negative. With a
-> negative count, a later bind of the device no longer disables it on
-> detach, as pci_disable_device() only does so when the count reaches
-> exactly zero.
-> 
-> Use pci_enable_device() in ata_pci_device_do_resume(). It balances the
-> pci_disable_device() of ata_pci_device_do_suspend() and leaves the
-> probe time devres action as the only one.
-> 
-> pata_cs5520 is the one user of ata_pci_device_do_resume() whose suspend
-> callback does not disable the device. It was only balanced because
-> every resume added both an enable reference and a disable action. Open
-> code its resume without the enable call so that its enable count does
-> not grow with the change above. As the count was already above zero
-> there, the enable call did not touch the hardware, so this does not
-> change what is done to the device.
-> 
-> This does not cover a detach while the device is still disabled, that
-> is after a failed ata_pci_device_do_resume() or a removal before the
-> resume callback ran. The probe time action then still calls
-> pci_disable_device() with a zero enable count. Before the commit below,
-> pcim_release() checked pci_is_enabled() for that; pcim_disable_device()
-> does not, and libata cannot cancel that action. This needs a change in
-> drivers/pci/devres.c and is left for a separate patch.
-> 
-> Found by code inspection with an automated source scanner. Reproduced
-> in QEMU with ata_piix: after two suspend/resume cycles with pm_test set
-> to "devices", unbinding the driver triggers the warning above and
-> leaves the enable count at -2. With this patch the unbind is clean and
-> the count is 0. The pata_cs5520 change is compile tested only.
-> 
-> The fix and this changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
 
-I think a better fix would be to remove ata_pci_device_do_resume() and
-a lot of the related PCI power management completely.  Most of that
-should be done by the PCI core itself, without involving the drivers.
+On Thu, 3 Dec 2026, at 16:20, Dave Hansen wrote:
+> On 12/3/26 03:35, Pankaj Gupta wrote:
+>> +			This option is best effort and may break the mutual
+>> +			consistency of the various memory descriptions provided
+>> +			by the platform firmware.
+>
+> I'm not sure folks are going to know what "mutual consistency" means.
+> *I'm* not sure what it means.
+>
 
-Vaibhav actually did this work several years ago, but it wasn't merged
-for lack of testing:
+I could explain what I meant by this but I suppose that is not your point.
 
-  https://lore.kernel.org/lkml/20200817092245.10478-1-vaibhavgupta40@gmail.com/
+> Why don't we just say it can and will break things and stop there? If
+> folks want to know more details, they have git blame and the changelog.
 
-> Fixes: f748a07a0b64 ("PCI: Remove legacy pcim_release()")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
-> ---
-> The case of a detach while the device is still disabled (failed resume)
-> is left out, see the commit message: it would need a pci_is_enabled()
-> check in pcim_disable_device(). I can send that as a separate patch if
-> the PCI side agrees.
-> 
-> pata_mpiix never enables the device at probe but uses these helpers;
-> that older imbalance is not touched here.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1):
->   drivers/ata/libata-core.o drivers/ata/pata_cs5520.o; no new warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  drivers/ata/libata-core.c |  8 +++++++-
->  drivers/ata/pata_cs5520.c | 12 ++++++++----
->  2 files changed, 15 insertions(+), 5 deletions(-)
-> 
-> diff --git a/drivers/ata/libata-core.c b/drivers/ata/libata-core.c
-> index f41ab71fc9e2..587a393d2753 100644
-> --- a/drivers/ata/libata-core.c
-> +++ b/drivers/ata/libata-core.c
-> @@ -6622,7 +6622,13 @@ int ata_pci_device_do_resume(struct pci_dev *pdev)
->  	pci_set_power_state(pdev, PCI_D0);
->  	pci_restore_state(pdev);
->  
-> -	rc = pcim_enable_device(pdev);
-> +	/*
-> +	 * Balance the pci_disable_device() done on suspend. The devres action
-> +	 * registered by pcim_enable_device() at probe time is still in place,
-> +	 * so do not use pcim_enable_device() here or one more disable action
-> +	 * would be added on every resume.
-> +	 */
-> +	rc = pci_enable_device(pdev);
->  	if (rc) {
->  		dev_err(&pdev->dev,
->  			"failed to enable device after resume (%d)\n", rc);
-> diff --git a/drivers/ata/pata_cs5520.c b/drivers/ata/pata_cs5520.c
-> index 3163c8d9cef5..4337db7f9359 100644
-> --- a/drivers/ata/pata_cs5520.c
-> +++ b/drivers/ata/pata_cs5520.c
-> @@ -225,11 +225,15 @@ static int cs5520_reinit_one(struct pci_dev *pdev)
->  {
->  	struct ata_host *host = pci_get_drvdata(pdev);
->  	u8 pcicfg;
-> -	int rc;
->  
-> -	rc = ata_pci_device_do_resume(pdev);
-> -	if (rc)
-> -		return rc;
-> +	/*
-> +	 * The device was not disabled on suspend, so do not enable it again
-> +	 * as ata_pci_device_do_resume() would: that would leave the enable
-> +	 * count unbalanced.
-> +	 */
-> +	pci_set_power_state(pdev, PCI_D0);
-> +	pci_restore_state(pdev);
-> +	pci_set_master(pdev);
->  
->  	pci_read_config_byte(pdev, 0x60, &pcicfg);
->  	if ((pcicfg & 0x40) == 0)
-> 
-> ---
-> base-commit: 3391ac405dca60fb78c1ae129240848b631b11eb
-> change-id: 20261128-kbug-l080-76a77362904c
-> 
-> Best regards,
-> --  
-> Weidong Wang <weidongw@illinois.edu>
-> 
-> 
+I'd prefer to refer at least in some way to the fact that it may not be
+possible to reconcile these with descriptions coming from the boot
+environment. But I suppose even mem= and memmap= themselves could be
+contradictory.
+
+I'm fine with reducing this statement to "this may break stuff when
+used incorrectly"
+
+
+
