@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796333811;
-	b=piWLezSplQG576cLp/kgH4/RTFHDyyQ5RpaqKpxTezaS/ghdkHJ5WFs0bT3XyPs0CLY7
-	 GbWVXePskdxHyU0B7LP5JX5l5xfFnDFKn5YIjtEr8wZz35AaseUj9AHvim2oIFNiZUk6G
-	 4JqGgVjcmCbJPtuKxXusOeVbfOLkiZ4Kx4btSfSsjjTlbGn/85g0FYYU9jtBGf5GoqObX
-	 4I2ebixhaF3cvbsxaeW0FMHZLRMe8EnC/XCG+NgDNthafIXVh5YFA6M+nzZ6eBx88bhls
-	 HeHc8EToc7eOHC6ku+x2xfXtxdWVJa6Zs6S0kRmHOwxcOJlbdushK7NYl/C18ARwbeQ==
+	t=1796333919;
+	b=B4ZWqSw7r8CJL9AMlShlIBkpIixMI2rA1y/lBUv1lLgNEhZm38AE6P5t124mMT9EJ3jA
+	 +0CzVQPL2wH+HB5Li2drS+htni6/KkYQZ0s0f0RQ4GObhzDLUtjgWh+u7CrUKdAdbWKC2
+	 ov1NIQYWLRjnB6eH7txrG+KyemNC4nsL9bZe3e+6GrkbH4pCHu8yoAU4RM5HXSgXvLuax
+	 u4O1QzrKxHRfcGyoIIvZFH6DDVIKqLE8HJ/IqXUmAyMQpXbFzj612uU0qPZ9yv2lXHmQP
+	 rEEgViGOLzgFgJhpfOVBm49rx7nH+qI9lTjKBQW/S4CkguX9bwW5y1A/pv/MvcmZsOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796333811;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Mime-Version:Content-Type:
-	 Date:Message-Id:From:To:Subject:Cc:References:In-Reply-To:
-	 X-Scanned-By;
-	bh=Vfp2kYf8/L0aUgsr0lCIn5Ih/W8SIShCdvdXrqzCQnc=;
-	b=G7U2UEdnphzQvl8gkwHKjsBrwya20v2kSv7+dSLA1lBh8fOJYhA+coOrnvmG7FDDtGIM
-	 UH+358V6/ouMDjnWbz0jMuIWYQrZfq0Isg/HJaO3wYQGe5Ru46xWb4KcoxL4TszPEm6l/
-	 ax7TDSRrrLl7YwBFEglD2S68+RB9UoPHhXmh35krOi5TUu+lErS6dlcMSePC2kemsfXqb
-	 lvZ0OngYlNbf+AskpDocOiGMm6nJGIQ+SrDZ7AdWqOCjf1tzWUyiaiEWgPcdi6RFBolNJ
-	 +muKDt144nP2qjibWkiTYenOYziBO5lcchhW+yo/s5JUUp44XUq9myqtmlM+zZTgrYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796333919;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Developer-Signature:X-Developer-Key:
+	 Autocrypt:OpenPGP;
+	bh=sEE7EfRDOSyJqsWWJPZ66uw6i3ULzcO7vP+ULH+mU6s=;
+	b=T0C7yz0p+vyAhVNRpOkJ611BBNKn2aEkhpWWHka2IhJVX/86VN6ivQoy7lRpQGaejJ15
+	 Lf01REoNJGmEGjsKSJG2ippFFjNB/KcNed6/wz7tUu4amFULTf5zpeE9ISo6eLZBYDt+j
+	 lSRqFVzowp+pPWgUAoNhHjcFlZT+Pw+xybFIZe4e/BfCm7pCri1OLTfjYrzkxa5Nwv7zq
+	 3KuSUyipvwAZ7i3O2ERpTCnV48X1OuBbUgoYVgWm4HXO/BqviNXVg647puzYkr6uBhCjg
+	 WgDsvxy9iicjzvuxD5Y+zuyM8+AprdzbPjxzb7Ao7/gCZveaH8TgVUSfRnpDExD06TA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=REoaWz4g;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	dmarc=pass header.from=posteo.de;
+	spf=pass smtp.mailfrom=posteo.de;
+	dkim=pass header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kXYUP473;
+	arc=none smtp.remote-ip=185.67.36.66
+Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81082606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:36:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 81082606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D6FB606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:38:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D6FB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=REoaWz4g
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796333809;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=Vfp2kYf8/L0aUgsr0lCIn5Ih/W8SIShCdvdXrqzCQnc=;
-	b=REoaWz4gvleByc/MSn6hUd5U799HZSvTMGaBbN3CLJyh6WldtQd2i5MZuU/GHqsybJotB2
-	tF211z92tMPlaMaRRn4El9nhMxlCvxP76spRXPq3J0kAr59E2ceIbRGPFc91fA31smH/Qd
-	z3Eu/dOV2L7o/VuByZwI+gXau6TlI7g=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-426-0YXBaEc4N2-5Icv3JprwLw-1; Thu,
- 3 Dec 2026 21:36:43 +0000
-X-MC-Unique: 0YXBaEc4N2-5Icv3JprwLw-1
-X-Mimecast-MFC-AGG-ID: 0YXBaEc4N2-5Icv3JprwLw_1796333801
-Received: from mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 5A47D18FE266;
-	Thu,  3 Dec 2026 21:36:41 +0000 (UTC)
-Received: from localhost (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 5A1C03002D1F;
-	Thu,  3 Dec 2026 21:36:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=posteo.de header.i=@posteo.de header.a=rsa-sha256 header.s=1984.8680eb header.b=kXYUP473
+Received: from submission (posteo.de [185.67.36.169]) 
+	by mout02.posteo.de (Postfix) with ESMTPS id 43C5B240106
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:38:36 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.de;
+	s=1984.8680eb; t=1796333916;
+	bh=sEE7EfRDOSyJqsWWJPZ66uw6i3ULzcO7vP+ULH+mU6s=;
+	h=From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:To:Cc:Autocrypt:OpenPGP:From;
+	b=kXYUP473dOcxZ1hgQcSS9WRi+uoWZO+8j+8csQQnlqnyPPfLth9awQDNbiemQyV5U
+	 A6Z4JdtCWzuLuZMK/ZhYMMuvqCyyqXyn/o8tuDay7/MdfCD5be1MnsqwVmgylomLfp
+	 MfZaX2VFkUOaTKtQ8cY7/9ZW3PXDMUHDaG6hLu6pHfhtPvy1Fr4Vrc2Q9TMya93kCN
+	 GHCH9Cx7VqIDpd5mhCcgLBBu+PlW/WGRCd9wnRM5tfyiFuOhzsmCCnJfHiQW5ndoga
+	 9nJqyEBXufaYLyDIbj176M93ApnKG13iaDSNvJ0jzosUJuP+i9p1DhVaGsiW3m5aig
+	 B2pvs04DhAGhg==
+Received: from customer (localhost [127.0.0.1])
+	by submission (posteo.de) with ESMTPSA id 4jgSfw04rdz9rxF;
+	Thu,  3 Dec 2026 22:38:31 +0100 (CET)
+From: Markus Probst <markus.probst@posteo.de>
+Subject: [PATCH v29 0/4] rust: leds: Add led classdev abstractions
+Date: Thu, 03 Dec 2026 21:38:35 +0000
+Message-Id: <20261203-rust_leds-v29-0-dc8a8ccb96d7@posteo.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,118 +63,299 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: multipart/signed;
- boundary=cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee;
- micalg=pgp-sha512; protocol="application/pgp-signature"
-Date: Thu, 03 Dec 2026 18:36:38 -0300
-Message-Id: <DNBF6QTUHJ47.1DKL5YSHI4K2V@redhat.com>
-From: "Bruno Meneguele" <bmeneg@redhat.com>
-To: "Eric Biggers" <ebiggers@kernel.org>
-Subject: Re: [PATCH] crypto: cmac,xcbc,ccm - accept CRYPTO_ALG_REQ_VIRT in
- template type check
-Cc: <linux-crypto@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <herbert@gondor.apana.org.au>, <davem@davemloft.net>,
- <stable@vger.kernel.org>
-References: <20261203210119.42352-1-bmeneg@redhat.com>
- <20261203211816.GA601100@google.com>
-In-Reply-To: <20261203211816.GA601100@google.com>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.4
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3XU22rcMBAG4FdZfF0HzUgjaXLV9yil6NgYmmxqb
+ 5aWkHfveEOwFNGbBRt/I2n077xOW1mXsk33p9dpLddlW85P8oD85TSlh/D0s8xLlhcTKiQAMPP
+ 6sl1+/Cp5mwMTV5ewusqTfP+8lrr8uRX79l2eH5btcl7/3mpf/f72owo1Va5+VnPmYKBqItL+6
+ /N5u5TzXS7TXuXKreRWskhvE1AOwMrqzxLUB7UKlG0pKLFFBSBrvDeVBwuHlZ/OgljylCH5WFC
+ lwWJrXWdRbM2RwBtw0dFg9WE1dscFLRYhEHOiiBkGaw5rsF/XiDXVRHCFMoEdLLW2X5fEsivsI
+ roS47hne1hS0Fm72yonqbnklMc+u8Zq1VknNinLPhltfcHB+tb2695SpRwojIHAqcHyYaXTnd1
+ zhUGs3HEJZcgVNrmyfa9wz1U1rEOULUVTBwv/t3C7I1WByXEe+4xNrhx0mcQ9V4ooKkMclBv6j
+ Lq13X8B91wVhkrRKh9pyAY2ueK+V7jnymcuJimTox3XbXLF0Ns9VxBAaQfZ+TT2uckV99nAPVd
+ ee+20ljtWZbBHrkB9Ou+eK0zINvvgC8XBHrmSkdPvec9V9KnK1DM1kGvt2/sQXMvvFxmkl/dJO
+ MWwlTmdHx+Xy/3p6u5khCaSj9/+Ad5Lint9BQAA
+X-Change-ID: 20251114-rust_leds-a959f7c2f7f9
+To: Nick Dowsett <nick42d@gmail.com>, Lee Jones <lee@kernel.org>, 
+ Pavel Machek <pavel@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
+ Miguel Ojeda <ojeda@kernel.org>, Alex Gaynor <alex.gaynor@gmail.com>, 
+ Gary Guo <gary@garyguo.net>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+ Danilo Krummrich <dakr@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+ Bjorn Helgaas <bhelgaas@google.com>, 
+ =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
+ Boqun Feng <boqun@kernel.org>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Ira Weiny <iweiny@kernel.org>, Boqun Feng <boqun@kernel.org>
+Cc: rust-for-linux@vger.kernel.org, linux-leds@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-pci@vger.kernel.org, 
+ Markus Probst <markus.probst@posteo.de>
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6819;
+ i=markus.probst@posteo.de; h=from:subject:message-id;
+ bh=Yoq+WGDAdh7WGaVTLGU5r32qhWA97VOrL4HD5w2q6Dw=;
+ b=owEBiQJ2/ZANAwAIATR2H/jnrUPSAcsmYgBrEeFWRakhwzlUknlmcgyNa5sPJXjP9dkjpL+3h
+ H5jlySyS9aJAk8EAAEIADkWIQSCdBjE9KxY53IwxHM0dh/4561D0gUCaxHhVhsUgAAAAAAEAA5t
+ YW51MiwyLjUrMS4xMiwyLDIACgkQNHYf+OetQ9LCvw/+P2XFdEsC89q09ZyRmqIWbII5nz9/CIp
+ EVaR8KYTHreMuANTAv94jbL2Ir7K2wEVMW5AmnT5q8Ls+ObxmVx+Suz25y477Qi6P5ZX9RGl4zk
+ 6EJdy6uS1vIKQilBX4Y2nRhXa/3yjv3FGnXk97T8r/tMurT/g/RSvXkHYzhRZcAFK7vvc/J0i0q
+ viYW+yMgZrW/2NhdIuzBRaryWf858+c+s0k4Yv/9lGwadqOZI2n7S/ZyBdErmdGMTkwSZzaR6aG
+ lhofRPEqagaXdQjsW8uFkHL8R0AgAEhUlOi2xZD5YJpzreZrUI2Jspqwm4hXjnHkfPLMqGCse6F
+ 4CGIpQ8HCJxZJc3rsnZbLO8gn/N2e57FIXIoyV/19Mt5Q+oEXZ9IglqT2vpg+a/HQOCDrIAxo1c
+ fHuHSg4By5JEIDxiWy5uIwzjO8NFOHZ8XNUJfW6aGegJDWgmNV7s5f44AGlmrErbqXtXoV2CYem
+ tP8YjA7sxB0MVtO2EwOQIm6MrJ66ZLmFzBwK1V/7WAcnPSqB6QGc4XQbRXSGwRf41UtFcjUaWqF
+ wZcWab0Qc0HyglRob0Zo2vrrJMiRj5OOtmzMPUI9ugaHutArOpgGjKtvLExis6F1Ljsi+DHmZjd
+ cSERgW62CNDnnYKuO9ldwzSnZ00eL3U98wlbQWaeH9fTiBMmtQ0o=
+X-Developer-Key: i=markus.probst@posteo.de; a=openpgp;
+ fpr=827418C4F4AC58E77230C47334761FF8E7AD43D2
+Autocrypt: addr=markus.probst@posteo.de; prefer-encrypt=mutual;
+  keydata=xsFNBGiDvXgBEADAXUceKafpl46S35UmDh2wRvvx+UfZbcTjeQOlSwKP7YVJ4JOZrVs93qReNLkO
+  WguIqPBxR9blQ4nyYrqSCV+MMw/3ifyXIm6Pw2YRUDg+WTEOjTixRCoWDgUj1nOsvJ9tVAm76Ww+
+  /pAnepVRafMID0rqEfD9oGv1YrfpeFJhyE2zUw3SyyNLIKWD6QeLRhKQRbSnsXhGLFBXCqt9k5JA
+  RhgQof9zvztcCVlT5KVvuyfC4H+HzeGmu9201BVyihJwKdcKPq+n/aY5FUVxNTgtI9f8wIbmfAja
+  oT1pjXSp+dszakA98fhONM98pOq723o/1ZGMZukyXFfsDGtA3BB79HoopHKujLGWAGskzClwTjRQ
+  xBqxh/U/lL1pc+0xPWikTNCmtziCOvv0KA0arDOMQlyFvImzX6oGVgE4ksKQYbMZ3Ikw6L1Rv1J+
+  FvN0aNwOKgL2ztBRYscUGcQvA0Zo1fGCAn/BLEJvQYShWKeKqjyncVGoXFsz2AcuFKe1pwETSsN6
+  OZncjy32e4ktgs07cWBfx0v62b8md36jau+B6RVnnodaA8++oXl3FRwiEW8XfXWIjy4umIv93tb8
+  8ekYsfOfWkTSewZYXGoqe4RtK80ulMHb/dh2FZQIFyRdN4HOmB4FYO5sEYFr9YjHLmDkrUgNodJC
+  XCeMe4BO4iaxUQARAQABzRdtYXJrdXMucHJvYnN0QHBvc3Rlby5kZcLBkQQTAQgAOxYhBIJ0GMT0
+  rFjncjDEczR2H/jnrUPSBQJog714AhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJEDR2
+  H/jnrUPSgdkQAISaTk2D345ehXEkn5z2yUEjaVjHIE7ziqRaOgn/QanCgeTUinIv6L6QXUFvvIfH
+  1OLPwQ1hfvEg9NnNLyFezWSy6jvoVBTIPqicD/r3FkithnQ1IDkdSjrarPMxJkvuh3l7XZHo49GV
+  HQ8i5zh5w4YISrcEtE99lJisvni2Jqx7we5tey9voQFDyM8jxlSWv3pmoUTCtBkX/eKHJXosgsuS
+  B4TGDCVPOjla/emI5c9MhMG7O4WEEmoSdPbmraPw66YZD6uLyhV4DPHbiDWRzXWnClHSyjB9rky9
+  lausFxogvu4l9H+KDsXIadNDWdLdu1/enS/wDd9zh5S78rY2jeXaG4mnf4seEKamZ7KQ6FIHrcyP
+  ezdDzssPQcTQcGRMQzCn6wP3tlGk7rsfmyHMlFqdRoNNv+ZER/OkmZFPW655zRfbMi0vtrqK2Awm
+  9ggobb1oktfd9PPNXMUY+DNVlgR2G7jLnenSoQausLUm0pHoNE8TWFv851Y6SOYnvn488sP1Tki5
+  F3rKwclawQFHUXTCQw+QSh9ay8xgnNZfH+u9NY7w3gPoeKBOAFcBc2BtzcgekeWS8qgEmm2/oNFV
+  G0ivPQbRx8FjRKbuF7g3YhgNZZ0ac8FneuUtJ2PkSIFTZhaAiC0utvxk0ndmWFiW4acEkMZGrLaM
+  L2zWNjrqwsD2zsFNBGiDvXgBEADCXQy1n7wjRxG12DOVADawjghKcG+5LtEf31WftHKLFbp/HArj
+  BhkT6mj+CCI1ClqY+FYU5CK/s0ScMfLxRGLZ0Ktzawb78vOgBVFT3yB1yWBTewsAXdqNqRooaUNo
+  8cG/NNJLjhccH/7PO/FWX5qftOVUJ/AIsAhKQJ18Tc8Ik73v427EDxuKb9mTAnYQFA3Ev3hAiVbO
+  6Rv39amVOfJ8sqwiSUGidj2Fctg2aB5JbeMln0KCUbTD1LhEFepeKypfofAXQbGwaCjAhmkWy/q3
+  IT1mUrPxOngbxdRoOx1tGUC0HCMUW1sFaJgQPMmDcR0JGPOpgsKnitsSnN7ShcCr1buel7vLnUMD
+  +TAZ5opdoF6HjAvAnBQaijtK6minkrM0seNXnCg0KkV8xhMNa6zCs1rq4GgjNLJue2EmuyHooHA4
+  7JMoLVHcxVeuNTp6K2+XRx0Pk4e2Lj8IVy9yEYyrywEOC5XRW37KJjsiOAsumi1rkvM7QREWgUDe
+  Xs0+RpxI3QrrANh71fLMRo7LKRF3Gvw13NVCCC9ea20P4PwhgWKStkwO2NO+YJsAoS1QycMi/vKu
+  0EHhknYXamaSV50oZzHKmX56vEeJHTcngrM8R1SwJCYopCx9gkz90bTVYlitJa5hloWTYeMD7FNj
+  Y6jfVSzgM/K4gMgUNDW/PPGeMwARAQABwsF2BBgBCAAgFiEEgnQYxPSsWOdyMMRzNHYf+OetQ9IF
+  AmiDvXgCGwwACgkQNHYf+OetQ9LHDBAAhk+ab8+WrbS/b1/gYW3q1KDiXU719nCtfkUVXKidW5Ec
+  Idlr5HGt8ilLoxSWT2Zi368iHCXS0WenGgPwlv8ifvB7TOZiiTDZROZkXjEBmU4nYjJ7GymawpWv
+  oQwjMsPuq6ysbzWtOZ7eILx7cI0FjQeJ/Q2baRJub0uAZNwBOxCkAS6lpk5Fntd2u8CWmDQo4SYp
+  xeuQ+pwkp0yEP30RhN2BO2DXiBEGSZSYh+ioGbCHQPIV3iVj0h6lcCPOqopZqyeCfigeacBI0nvN
+  jHWz/spzF3+4OS+3RJvoHtAQmProxyGib8iVsTxgZO3UUi4TSODeEt0i0kHSPY4sCciOyXfAyYoD
+  DFqhRjOEwBBxhr+scU4C1T2AflozvDwq3VSONjrKJUkhd8+WsdXxMdPFgBQuiKKwUy11mz6KQfcR
+  wmDehF3UaUoxa+YIhWPbKmycxuX/D8SvnqavzAeAL1OcRbEI/HsoroVlEFbBRNBZLJUlnTPs8ZcU
+  4+8rq5YX1GUrJL3jf6SAfSgO7UdkEET3PdcKFYtS+ruV1Cp5V0q4kCfI5jk25iiz8grM2wOzVSsc
+  l1mEkhiEPH87HP0whhb544iioSnumd3HJKL7dzhRegsMizatupp8D65A2JziW0WKopa1iw9fti3A
+  aBeNN4ijKZchBXHPgVx+YtWRHfcm4l8=
+OpenPGP: url=https://posteo.de/keys/markus.probst@posteo.de.asc; preference=encrypt
 
---cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8; format=Flowed
+The abstraction is used by
+- https://lore.kernel.org/rust-for-linux/20260724-synology_microp_initial-v18-0-fb2f49f10e77@posteo.de/
+- https://lore.kernel.org/all/20261122-clevo-laptop-v1-0-881debf4d4b0@gmail.com/
+.
 
-On Thu Dec 3, 2026 at 6:18 PM -03, Eric Biggers wrote:
-> On Thu, Dec 03, 2026 at 06:01:19PM -0300, Bruno Meneguele wrote:
->> Since commit 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API=
-"),
->> crypto_ahash_init_tfm() allocates a fallback for every async driver by s=
-etting
->> CRYPTO_ALG_REQ_VIRT flag in both type and mask.
->>
->> However, the cmac, xcbc and cbcmac templates validate the request with:
->>
->>   crypto_check_attr_type(tb, CRYPTO_ALG_TYPE_SHASH, &mask)
->>
->> which compares the whole flag word, including the previously set
->> CRYPTO_ALG_REQ_VIRT flag, which is now missing during comparison, causin=
-g it to
->> return -EINVAL.
->>
->> The error propagates to crypto_ahash_init_tfm(), even before a driver's =
-own init
->> runs, causing the driver to fail on its self-test.  For instance, on NVI=
-DIA
->> Tegra:
->>
->>   alg: hash: failed to allocate transform for tegra-se-cmac: -22
->>   alg: self-tests for cmac(aes) using tegra-se-cmac failed (rc=3D-22)
->>
->> With this commit these templates pass CRYPTO_ALG_TYPE_SHASH|CRYPTO_ALG_R=
-EQ_VIRT
->> instead, so requests that need REQ_VIRT set are accepted, and requests t=
-hat need
->> it clear, are still rejected.
->>
->> Fixes: 9d7a0ab1c753 ("crypto: ahash - Handle partial blocks in API")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Bruno Meneguele <bmeneg@redhat.com>
->> ---
->>  crypto/ccm.c  | 3 ++-
->>  crypto/cmac.c | 3 ++-
->>  crypto/xcbc.c | 3 ++-
->>  3 files changed, 6 insertions(+), 3 deletions(-)
->
-> The "Handle partial blocks in API" design is still a bit perplexing to
-> me.  But I *think* a better for this issue would actually be
-> crypto_check_attr_type() itself:
->
->     if (type =3D=3D CRYPTO_ALG_TYPE_SHASH || type =3D=3D CRYPTO_ALG_TYPE_=
-SCOMPRESS)
->             type |=3D CRYPTO_ALG_REQ_VIRT;
->
-> That would be consistent with the documentation for
-> crypto_check_attr_type()'s type parameter, which says it's the algorithm
-> type.  It doesn't say that you can pass other flags too.  It would also
-> ensure that other templates like hmac-shash aren't missed.
->
+The following changes were made:
+* add basic led classdev abstractions to register and unregister leds
 
-Well pointed and agreed.
-I'll prepare a v2.
+* add basic led classdev abstractions to register and unregister
+  multicolor leds
 
-> Of course, if we take a step back, this issue also makes it clear that
-> ~6 drivers in drivers/crypto/ (the ones that register one of the
-> affected algorithms) haven't been tested in the last 18 months.  Such
-> untested crypto drivers do not belong in the kernel in the first place.
->
+Changes since v29:
+* rebase onto v7.4-rc5
+* require CONFIG_LEDS_CLASS=y and CONFIG_LEDS_CLASS_MULTICOLOR=y
+* use zerocopy to avoid unsafe transmute
+* use transparent struct for MultiColorSubLed, as it is a more idiomatic
+  design
+* fix invalid intra-doc link, causing rustdoc to fail
+* add `MultiColorSubLedBuilder`
 
-I found it while testing NVIDIA Tegra Secure Engine driver and made me wond=
-er
-the same thing (I do have another patch to submit specifically for this dri=
-ver).
+Changes since v28:
+* fix issues reported by Sashiko:
+  - fix documentation typo
+* use try_transmute instead of unsafe transmute for Color::try_from
 
+Changes since v27:
+* rebase onto v7.4-rc2
 
+Changes since v26:
+* use Atomic (Boqun)
 
---
-Bruno Meneguele
-PGP Key: http://bmeneg.com/pubkey.txt
+Changes since v25:
+* fix issues reported by Sashiko:
+  * fix vertical import
+* add drivers/leds/*.rs to MAINTAINERS file (Kari)
+* s/add/Add/ in commit message
 
+Changes since v24:
+* remove `LedOps::Bus` (Gary)
+* support type-erased `Device` and `MultiColorDevice` types (Gary)
+* use `Device` and `MultiColorDevice` as arbitrary self types in
+  callbacks. Remove separate `classdev` argument (Gary)
+* remove unnecessary imports in doc example
 
---cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee
-Content-Type: application/pgp-signature; name="signature.asc"
+Changes since v23:
+* add separate patch for MAINTAINERS file update
 
------BEGIN PGP SIGNATURE-----
+Changes since v22:
+* readded CStrExt import, because it is imported with `as _` in prelude.
+  A `# CONFIG_RUST is not set` sneaked into my .config while
+  development, so the compile error was unnoticed.
 
-iQFGBAABCgAwFiEEdWo6nTbnZdbDmXutYdRkFR+RokMFAmsR4OYSHGJtZW5lZ0By
-ZWRoYXQuY29tAAoJEGHUZBUfkaJDQl8H/A2GstHfnoI4pl9qQFqulrr8stI4ixa6
-PtycfaAVoK3CDu2AC7YySwRIJ+llTIoh29nIyQHFFQdT8XAIG1Jo+n3ckfKDDtCm
-1AvDderOgV4pRb6FNE3HClpTl/ehtr98MA4+FauXuCrFxa6RBKoOLbMANVZlkXm2
-8vRl9stWEj//We2E/+t9AcjIzkaqox6a5DUCEIIJFUQ1AiXgYObNGNf5+spm5SPz
-PCkqqxRnDe6MJTz9PaiXeaF4gRJb+ceuMD79GpOGJ5Vojr6RzIBo8EPr/iTk5T12
-qlSf0lzdXhUjBS9npMOEM1w6izc+itPkrSsifcNXeSKgjuvJi1wttU8=
-=EFkd
------END PGP SIGNATURE-----
+Changes since v21:
+* use 'init for lifetime that is only alive during initialization
+* remove unnecessary CStrExt import
 
---cb4ea5142ce0fa2d0ef33c695446e982b73e5d960e3af97f2e6ea837f9ee--
+Changes since v20:
+* resolve Sashiko regressions:
+  * fix typo
+  * fix fwnode refcount decremented too early
+
+Changes since v19:
+* rebase on v7.2-rc1:
+  * Add `max_intensity` to `MultiColorSubLed`
+* use safer `KBox::pin_slice` instead of `KVec`
+  (len might not equal capacity)
+* explicitly call `FwNode::dec_ref` instead of dropping a reconstructed
+  `ARef<FwNode>`.
+* remove direct access to `intensity` and `brightness` fields,
+  which may get mutated concurrently by the C side
+* fix safety comments pointing to functions from previous revisions
+
+Changes since v18:
+* add inlines
+* fix invalid documentation
+* improve led color duplicate checking
+
+Changes since v17:
+* use lifetimes instead of Devres
+
+Changes since v16:
+* use for loops for duplicate checking
+
+Changes since v15:
+* fix issues reported by Sashiko bot:
+  * fix returning error not possible on `brightness_get` callback
+
+Changes since v14:
+* fix issues reported by Sashiko bot:
+  * add missing inlines
+  * add missing Sync trait bound
+  * fix vertical import layout for public export of private types
+  * fix potential memory leak, if a multicolor led device with over
+    `u32::MAX` subleds is registered
+* remove default_trigger option
+* fix missing CAST doc
+
+Changes since v13:
+* rebased onto v7.1-rc1
+
+Changes since v12:
+* add `led::DeviceBuilder::name()` and `DeviceBuilderState'
+* add `led::Color::as_c_str`
+
+Changes since v11:
+* use `led::DeviceBuilder` instead of `led::InitData`
+* use static_assert instead of const { assert!(...) }
+* restructured patches to avoid moving `led::Device` from
+  rust/kernel/led.rs to rust/kernel/led/normal.rs in the 2. patch
+
+Changes since v10:
+* allow in-place initialization of `LedOps`
+* run rustfmt for code inside `try_pin_init!`
+
+Changes since v9:
+* add missing periods in documentation
+* duplicate `led::Device` and `led::Adapter` instead of using a complex
+  trait
+* fix imports not using prelude
+* adapt to CStr change
+* documented `led::Color::Multi` and `led::Color::Rgb`
+
+Changes since v8:
+* accept `Option<ARef<Fwnode>>` in `led::InitData::fwnode()`
+* make functions in `MultiColorSubLed` const
+* drop the "rust: Add trait to convert a device reference to a bus
+  device reference" patch, as it has been picked into driver-core
+
+Changes since v7:
+* adjusted import style
+* added classdev parameter to callback functions in `LedOps`
+* implement `led::Color`
+* extend `led::InitData` with
+  - initial_brightness
+  - default_trigger
+  - default_color
+* split generic and normal led classdev abstractions up (see patch 3/4)
+* add multicolor led class device abstractions (see patch 4/4)
+* added MAINTAINERS entry
+
+Changes since v6:
+* fixed typos
+* improved documentation
+
+Changes since v5:
+* rename `IntoBusDevice` trait into `AsBusDevice`
+* fix documentation about `LedOps::BLOCKING`
+* removed dependency on i2c bindings
+* added `AsBusDevice` implementation for `platform::Device`
+* removed `device::Device` fallback implementation
+* document that `AsBusDevice` must not be used by drivers and is
+  intended for bus and class device abstractions only.
+
+Changes since v4:
+* add abstraction to convert a device reference to a bus device
+  reference
+* require the bus device as parent device and provide it in class device
+  callbacks
+* remove Pin<Vec<_>> abstraction (as not relevant for the led
+  abstractions)
+* fixed formatting in `led::Device::new`
+* fixed `LedOps::BLOCKING` did the inverse effect
+
+Changes since v3:
+* fixed kunit tests failing because of example in documentation
+
+Changes since v2:
+* return `Devres` on `led::Device` creation
+* replace KBox<T> with T in struct definition
+* increment and decrement reference-count of fwnode
+* make a device parent mandatory for led classdev creation
+* rename `led::Handler` to `led::LedOps`
+* add optional `brightness_get` function to `led::LedOps`
+* use `#[vtable]` instead of `const BLINK: bool`
+* use `Opaque::cast_from` instead of casting a pointer
+* improve documentation
+* improve support for older rust versions
+* use `&Device<Bound>` for parent
+
+Changes since v1:
+* fixed typos noticed by Onur Özkan
+
+Signed-off-by: Markus Probst <markus.probst@posteo.de>
+---
+Markus Probst (4):
+      rust: leds: Add basic led classdev abstractions
+      rust: leds: Add Mode trait
+      rust: leds: Add multicolor classdev abstractions
+      MAINTAINERS: rust: leds: Add rust abstraction entry
+
+ MAINTAINERS                     |   9 +
+ rust/bindings/bindings_helper.h |   1 +
+ rust/kernel/led.rs              | 312 ++++++++++++++++++++++++++
+ rust/kernel/led/multicolor.rs   | 478 ++++++++++++++++++++++++++++++++++++++++
+ rust/kernel/led/normal.rs       | 230 +++++++++++++++++++
+ rust/kernel/lib.rs              |   2 +
+ 6 files changed, 1032 insertions(+)
+---
+base-commit: c8cbaa094f4f7cc4e4d5a1e3ea7be5dfb362dcbb
+change-id: 20251114-rust_leds-a959f7c2f7f9
 
