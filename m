@@ -1,89 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.150
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280903;
-	b=YM6hX7LtJNUB2rDfeq44wjL6iZgmXwfRncabQj1Y7yXHi0qXRrxakKYo5K87ZAZGeF6r
-	 AXQtoCUH8wH2YX5msVZzolFj7bxEVtf7+Q7vyLgPzMwroMrwdYn8a2BC1qHn3wLCx80lM
-	 mFTOoR4ssuI5i9M3Wu60sIoecSmtaWR3ElhmUC+EWlfItmz80WWpjrObOC39n6EbzgRYG
-	 nXRFRoEqodVVkUH3igRKMt2cw1PjDDtya3aCs7c846CngxUI/whz2z5hCazJpas/lmVGb
-	 a7l54NCihpWX1T9HTlMnWBRbCQ/c94Wpk6CD/KEpyNrAeUYx5vMxJXOowGJeZiZMrcg==
+	t=1796280932;
+	b=t5R1EaNTHLr883A7gO1GSS5LQfJcRYRWPiU9c5kRJJqqU61Few+TEp7LduC0+FBkHFiH
+	 xT0PzcAHjx5m1vP/mSlVektLRR/nhbnlTfQXcuP7yExQEf9CAXsk7/9V7NZ3j9PM2VWGe
+	 owyMmwAedK7sAtkr+y9Zb7Pf7iHIkqOz3iTT44WdP98vOQ0R6b+UCTv33J2b28popU1Rx
+	 GcLZs/ykkxIgfUtCeoqDlAfbZPttRc2roQqZ0RY1J0f0R+x8Jv8jLk5c6slM9l7+axOEl
+	 3uWB+WQAli5O947aGH2UN2SiRV6RfZdbz/cd0TgK8EH0MBaiGUSC2TsNiEW4gyx/N/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280903;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
-	b=rk/6vDkk28gWYP/TosBVm4vJECX5jaMk7cIU3Y+svyz/wLdqq1QjWG79e9ihwd2lxKkc
-	 KzynidcPJHchEDzmqwgYxUDHvG1w0bpZaDA0Jwtv5jYXCS6e7FgZMul2gf87PE+3r7c6Z
-	 6kpIO/x3wI+IzqIjvw557UV+Dgt9bIbVhMttbWeUwwmqUwvbi/h54vBJ8wnWM47SHi7er
-	 06jSX/F8FmrdlcVn185DS6038YeXKUrBr8c9sron010DM7Tfy5mm/kQ/hhurV1QfcWanj
-	 SJUrSOSrrutxfdVhx1lmVgtkS6s1jsRfrzT3ho6TTcqPTrcVm+7uYW2qnxAXnoNFIpg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280932;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=rG0+r0M9KtGM3XcBZ5duoZ8s+kFzrglAvnJJGkgOGD8=;
+	b=xT+SbfbGgoagra9UKwU2ioL3ZErRaD2XzdYQLxWbcGQ6LvLHFzDfx/0I9mLQT7N9Zro2
+	 fZnCAmVEuymkQl8azmMq4zTMxld9jrbfsjZinl8Y8b0x9kD8N9H7tET+dOiOYl2z40cKF
+	 6W9ipVkpwR/kOIuqWzU+DATI8hAdcHGfITrMxKAu0akmboOsTpMLNGjP8FhOTwtshUmw4
+	 XP0oJwLr1gTL/WW8MXuHwyeq32zujmRAhLdbdT/M4xOqPrCveY7RgJ6tci67iBBAc23BJ
+	 3kEaM5RTLNu5SQPV3gPDKDxb1s6glnMqtv/3o6TkBXskV5Y74YjVH6IvtRwOWz5Ufug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="B/yZv3x6";
-	arc=none smtp.remote-ip=209.85.208.178
-Received: from mail-lj1-f178.google.com (mail-lj1-f178.google.com [209.85.208.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=arndb.de;
+	spf=pass smtp.mailfrom=arndb.de;
+	dkim=pass header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=odJ68Lhb;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=2rC4R1Bi;
+	arc=none smtp.remote-ip=103.168.172.150
+Received: from fout-a7-smtp.messagingengine.com (fout-a7-smtp.messagingengine.com [103.168.172.150])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0B56606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:55:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0B56606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88F8E606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:55:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88F8E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arndb.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arndb.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=B/yZv3x6
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3adef977ad9so103924841fa.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:55:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796280901; x=1796885701; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
-        b=B/yZv3x6txkwv+qVcp15ObTy8SppoG6RpTXs1lqZkR7qm7P+XivPRvd+Jt+B4f961d
-         4ViwhBzGB28BsWCJSiabyI6MR27GKrN7JHWtbDcHIefj6mD2xiBDVTwrf1/NPprhQb9p
-         Vy5p0PWt21+GicHPGFYVGP3SBoirAdIb4XuLyr/jVzrCuJ4RNu5E2V2SDAICRvteWBXk
-         Ee48kAO0yW29MlP4efsilA7wFNhyFUTpIBHwHBrQsfk6o+5bxiX4M//pZuzlFub9TTrr
-         l5gYAxBWCA+gPO8+wstyUu1WF1Xr86qpVT+kUZsdLvV+dS59UFg0jOl0uK/2cmBH34Lz
-         51Lw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796280901; x=1796885701;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=LSa3ZPalZUNTDD4TocONtp9bgK0w3CuqBWjTn7cBiD4=;
-        b=iq4w1fZUnbu05XxfEQU7r64SH/GVyHx9bYOwkgIwN8EF3owqt/zLY3Im+w+N00fECQ
-         V4TLDiP6OMUHQCyA+y7+JESu51PhMgr5/2S70T5IHCX2vbRZAj9vFGjUebVJl21IHMqV
-         ikEXD5DoQODwP7PsGLl1LJqsefzJ2sx4zQidUFYd3hyWSC8917cPaDG66ksWNW21qsQJ
-         2r2EKw3/sywJHsBb6jatwairpNcFDnC+1sX5XQfqnnHH1y+aCn+CQ6hXG4TygloMD/Cj
-         TXJueVFUGwm39cJfSoGzPy4VbCGaxw2K7tGqInp61Ebku9Hg3RKwXwd7GWzyebT2WI67
-         u29g==
-X-Forwarded-Encrypted: i=1; AL+hErH9KbGlmYTYKKAffzDpo7GaRktdcMoaKeoSJ5K6Y8csEXEC11OiWopCwzMD27lfp+yU0JYPsIO8Lc+ntwQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z99sLLBMBIa7UYISQMerCHY/b4eJlL5l5zgXzHDzl4/EHThnFcX
-	/Iv11L30qCnG5bTnD5GrD/u2X2zmR3vwoD9avNqBoBngk3v7f6WN7HVN
-X-Gm-Gg: AZFdTZf7YqfWPACWra3n2WZivfhHuWXEbNM0CXP23czKJwGHLo2j6bCKVHk/aF8jiEB
-	vpwFzGu31lrxJl6XrHwAlmu5IrtQGt4e5c1zv1o43e+32X53IniVZAZJxy+gsGUiLtnIlnD/Wyu
-	8HwgYdLmLTavjL/tYBu5ETaZPyUPL64ARC20rsDkD52uHoZCOs4cvyQ7fIK7prrWEUdhzEorQxB
-	L+tbwdkaLGiZPFgN9BjU4tOb1mtSPOEncFeiXpsa/pRm+feHxr8flVeZ4C1C2R7wPl6xuypqDyS
-	WlgYX43f0W9CNUC99KEJf+w8bmA08kvmCFMS7iPuH6K+Ep2nHSFPZanlFmmVF0wQMuUaHUTswnE
-	KPNnu2TI1wD1JeWIJBAPHjF7gPiRi3yFYhsDkXZCdid33BZIdCjdnwXphg+SCtOCCSYD1g4EBwa
-	xLttG5RFMUspXWpny6o+r5h/LN/oJHc5ylI99JI5WhCPGwKqE8d5z7fm2gBGrF6BRMruqIcv9gB
-	+lAiO3/ZUcixHrqwmvWNZOKValkA9OBxDzLfmp7Vpa6pBmKUrYm/czsWu33O2Ug0kd69GG2hESI
-	qe8jL2G/TaeXT6BspUpvJsiqezWFHpeurCU+lRF/zrgHyIgYVM6JFsFIgDnLPf0BJhWl/s/Wgji
-	WnbrRJBLo
-X-Received: by 2002:a05:6512:114d:b0:5bf:d653:ff30 with SMTP id 2adb3069b0e04-5c1bc6f6ca8mr13957104e87.7.1796280900636;
-        Wed, 02 Dec 2026 22:55:00 -0800 (PST)
-Received: from ?IPV6:2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703? ([2a10:a5c0:800d:dd00:8fdf:935a:2c85:d703])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c335ff46f4sm5135912e87.19.2026.12.02.22.54.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 22:54:58 -0800 (PST)
-Message-ID: <5d4fa0ce-3804-438e-ae07-8418ad00256f@gmail.com>
-Date: Thu, 3 Dec 2026 08:54:56 +0200
+	dkim=pass (2048-bit key, unprotected) header.d=arndb.de header.i=@arndb.de header.a=rsa-sha256 header.s=fm3 header.b=odJ68Lhb;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=2rC4R1Bi
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfout.phl.internal (Postfix) with ESMTP id 6E25FEC0174
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:55:30 -0500 (EST)
+Received: from ams-imap-03 ([10.64.2.23])
+  by ams-compute-02.internal (MEProxy); Thu, 03 Dec 2026 01:55:30 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arndb.de; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1796280927;
+	 x=1796367327; bh=rG0+r0M9KtGM3XcBZ5duoZ8s+kFzrglAvnJJGkgOGD8=; b=
+	odJ68LhbUgWbVnPhA5GbI3CtECGTcIXYI9V1BfJXrmijKhrNurImQltd1T/89psI
+	xaAx/MFZF/oiMgPTC7HBdBHmZBG61fvcY7A6KrDkIJFdjZKxyUzjfCpKMX8f8l2a
+	4Y6pLKArat8tXXN+nN+48xpiDPJ5/6Pps9C1jLXdk+UbZTkuwixiRqRs4He/syiS
+	RvvsEBo9Unca+86XOOPxsR4TGXmV8LQKQ2Qz0uslLfles+qSXJueSMPkV6L5OLy+
+	mG/4ebYNkSJgA3lt+rmNP/yzXkOA5edDXJEra7aigHYEeSEYM3q87wI6m6bGRT86
+	qo1ISMJvt+690OCUztUR8g==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=1796280927; x=
+	1796367327; bh=rG0+r0M9KtGM3XcBZ5duoZ8s+kFzrglAvnJJGkgOGD8=; b=2
+	rC4R1BibxRu5bXJbPXP/wUPU6YcGlD9LjYvgJ2sey4rZF8NUKNgcPWvneUx/9Lv+
+	jxBYPC6qiMNhHd+yI3Z44qHuKea0X5ec0/RfHOjrA4mww/YJE6M51SAb7eDlT8V7
+	QRQ5argso00RtVEwUMoC1rH2551Pub+0CkgCWUzmKPh1Cl9mPhd9LrLzz/FQQZeJ
+	m97EkUiN6rGP5E90AzTejXU9z+EAwjLgc5XhLZZ/c8Nkny4aVvCkA3XQj+nCzxGR
+	67K4ZIZOLiVc81lsDgE7BTOmcg/IZrbW4wW+fSjQxRFbF4geu8DjkHYDeu/dBnP4
+	lThyfWZnDpgPm7oheXHAQ==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=arndb.de a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796280927; d=arndb.de;
+	mf=PGFybmRAYXJuZGIuZGU+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:YM9hZON8GcC02r2sYOc/JGZC4d9FvW1VA4AwLBKwFMXYmh1
+	xGikcmLyehjwOx8Lzo1DWWZwO564K/9aTxF6NCQloNB2TXrxAXccixIAksTuxHnQ
+	iD0Bdw+NKKG1PVzDv1SmCU5F51uqr6JehbLiPzikq6nWiNbNDSdGJfBK6C8uZzx7
+	fsho/JCgodYJtCijg7XAia1o7RwhFysdPA8Xys+W+9eHrAsOIa6ANtGM89DmdgRd
+	Tu57eSe7yVSOZnnnerAXNX+LsRLZVTu5U13cjoTKyKQd03r0Vmai5cpgdTuYWmCt
+	iaVs1HnPCtxjNF5iwk3b/+KHPqmaTD4ZP2N2Sog==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:KuE4iuDVUIEg5y0wSrC3yJP7lhHLnLXcuCwoaRSoIC0=:xwYkFWEUJNLKdUVrxYR9K/QE3wFVUkIxqsQqB4F6+mo=;
+X-ME-Sender: <xms:XRIRa-leX7anAk231gX3ciaZX3uFg_pv2Vpt--jbPgFPQ66i5C94CA>
+    <xme:XRIRawqTO77Xk8GuC2LfXjXF8rT2kOspXNiZvHoKJ4ZS27GKxwNuAYLKlFvL3Mt4B
+    FxK2kINE9AawYs4tgolFTLw0LnQNcO1xeLzcqsRAexI1fkOGX0Tmt4>
+X-ME-Proxy-Cause: dmFkZTFnSF400pKhGuw5OoCESxypIhCsx47M/dU8XTKZ5xu4v0ReRNWTq5De7n/EYUo9KF
+    txaSYNUjQ6TAC2Zogj600t/fd7ZRxGo4iBvK//QU08uAvFZcWNQO2eRRTEkZiN1OjuDzvo
+    Qyn7Pk16qSyGdo+YlMrwwq0z54dR/+zSRFAXckRTC3Lk0AYcpq88uRVUKuQXYi0oGIYtmI
+    zGMDmUvIBQZPoVp8LUFVVokCZult6NCD4pqS7ynvTzWNRRODJYp5tuQROsBvs2/38hmarL
+    liamN2DxHfh4FjmxYP5Er7oUUbEEIrEWRr6gdObtyqw1YLs5VvsnVYJbO2ZU4RrGnh3qJ9
+    HfulHA5eJSoieAQW1YMvbbDWgBYUJFekwKXWIYRMuhsxhVjYswKJk1hc5eZQLysKlqv1uH
+    Ca6Gg4kXR9eEVB73Htx0heF6SqWKF661Rm5ZS5ux8Xb7aLlhfZf5rYN9PAViZVXCZ+LEfq
+    NfqnVzh5uwI+ZPpjdykCVfVbcRt68/SsX6f9rsoWX3h7DkBPgQ3Zt5u8PU6MLZJ5oZu+D9
+    ThOQWrKDIbR/E50vH2PbSdwTj7yQ3tQyTV0iapmSpPrbgwfzPKzZjGdHD1woTigJEQ/yXK
+    m6BvYIE/S3tb70LEJKNemLmuALl2pyLmKDPmSltrhY0xD/kCr1SgcvgogAFw
+X-ME-Proxy: <xmx:XhIRa0TQ0UYXop6utOT534ZzZlESuoAQqQDEhF9pUo7iF-BrsBunlA>
+    <xmx:XhIRa7E0EIMeLMgHYcAeyi1o_Vnw3oRYzOlgLLpjwuzpoKOK_qGdUg>
+    <xmx:XhIRa5FE39SwlMBbWRiFDavL8r8O-NZd5KNhiMnPRvBe5gUEBn9S4g>
+    <xmx:XhIRa5SWhr37YN1vBQ1_RKyEzzbGFDQohCu09f_rqOR-tVmy1pP0qg>
+    <xmx:XxIRawTPTNDyWK5pC7JINXu31MOBas-G7mxNaQB4tRh4itAaUmvY5LNv>
+Feedback-ID: i56a14606:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 210D332A0099; Thu,  3 Dec 2026 01:55:25 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,163 +115,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/4] dt-bindings: iio: dac: Add ROHM BD7971x
-To: Conor Dooley <conor@kernel.org>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
- Matti Vaittinen <matti.vaittinen@linux.dev>,
- Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
- =?UTF-8?Q?Nuno_S=C3=A1?= <nuno.sa@analog.com>,
- Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <003d2b6ccbf816cee396698808555a62cb3068bc.1796049052.git.mazziesaccount@gmail.com>
- <20261202-stingy-hungry-8fe162c0d9d4@spud>
-Content-Language: en-US, en-AU, en-GB, en-BW
-From: Matti Vaittinen <mazziesaccount@gmail.com>
-In-Reply-To: <20261202-stingy-hungry-8fe162c0d9d4@spud>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: Aq75c4mnC_RV
+Date: Thu, 03 Dec 2026 07:55:04 +0100
+From: "Arnd Bergmann" <arnd@arndb.de>
+To: "Jerrin Shaji George" <jerrin.shaji-george@broadcom.com>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>
+Cc: "Cyprien Laplace" <cyprien.laplace@broadcom.com>,
+ "Keerthana K" <keerthana.kalyanasundaram@broadcom.com>,
+ "Broadcom internal kernel review list" <bcm-kernel-feedback-list@broadcom.com>,
+ linux-kernel@vger.kernel.org
+Message-Id: <cb36d040-e98b-4496-9843-6fc813ac76cf@app.fastmail.com>
+In-Reply-To: <20261202213821.22333-3-jerrin.shaji-george@broadcom.com>
+References: <20261202213821.22333-1-jerrin.shaji-george@broadcom.com>
+ <20261202213821.22333-3-jerrin.shaji-george@broadcom.com>
+Subject: Re: [PATCH v1 2/2] vmw_balloon: Add arm64 support
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 02/12/2026 20:05, Conor Dooley wrote:
-> On Wed, Dec 02, 2026 at 03:38:53PM +0200, Matti Vaittinen wrote:
->> From: Matti Vaittinen <mazziesaccount@gmail.com>
->>
->> The ROHM BD7971[0-3] are very similar to the ROHM BD7970[0-3]. Main
->> difference is the amount of bits in the DAC word, BD7970x having 8-bit
->> DAC and BD7971x having 10-bit DAC.
-> 
->  From the driver there's more differences than this, and that's what
-> justifies the devices not being comatible with one another.
+On Wed, Dec 2, 2026, at 22:38, Jerrin Shaji George wrote:
+> This patch adds arm64 support for the VMware balloon driver. On
+> arm64 the hypervisor handles the balloon's x86 I/O port protocol
+> through HVC #0x86.
+>
+> The hypervisor assumes 4 KiB pages, so depend on ARM64_4K_PAGES, and
+> keep big-endian excluded.
 
-Thanks for the review (once again) Conor!
+CPU_BIG_ENDIAN is no longer available on arm64, so no need for that.
 
-I think the compatibility breaking changes are actually resulting from 
-the DAC-word size change. The bd7970x (previous, 8-bit DAC IC family) 
-SPI-protocol had only 8 bits reserved for the DAC-word. The SPI command 
-was placed in the 4 bits directly after the 8 DAC bits. Hence, the 
-10-bit DAC word we have on BD7971x family, required SPI protocol to be 
-changed. Furthermore, the size of the DAC-word needs any ways to be 
-visible to the users so they can use the full range. Hence, the DAC-word 
-change from 8-bit to 10-bit really broke the compatibility.
+Can you clarify the requirement for 4KiB pages? Is that not just
+a bug in the hypervisor that will eventually get fixed?
 
-But yes, from the driver side the changes look following: The SPI 
-command was moved to the first 4 bits of the transfer, DAC word was 
-increased to 10-bits and it was also moved 2 bits left, while remaining 
-last 2 bits are now required to be zero.
+> Return -ENODEV unless the guest is VMware. On arm64 that means the SMCCC
+> conduit is HVC and the DMI system vendor is "VMware, Inc.", which
+> VMware's arm64 firmware reports in SMBIOS.
 
-I can mention above to clarify things if you feel it is important, but 
-this really was required (well, DAC word shifting and zeroing the last 2 
-bits was not) because the DAC size changed. Hence, from hardware 
-description point of view, the DAC change was the big thing.
+This looks like a layering violation to me, I feel the device driver
+should not directly look at top-level DMI data or the conduit, as both
+could change in future versions of the hypervisor, or may be the same
+for other hypervisors versions that don't have the same interface.
 
-> Please note
-> that here.
-> With an explanation,
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
-> 
-> pw-bot: changes-requested
-> 
-> Thanks,
-> Conor.
->>
->> Support BD7971x by adding compatibles:
->>   - rohm,bd79710
->>   - rohm,bd79711
->>   - rohm,bd79712
->>   - rohm,bd79713
->>
->> Signed-off-by: Matti Vaittinen <mazziesaccount@gmail.com>
->> ---
->>   .../bindings/iio/dac/rohm,bd79703.yaml        | 34 +++++++++++++------
->>   1 file changed, 23 insertions(+), 11 deletions(-)
->>
->> diff --git a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
->> index 1ec44e62f50b..4a37c7c39789 100644
->> --- a/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
->> +++ b/Documentation/devicetree/bindings/iio/dac/rohm,bd79703.yaml
->> @@ -5,18 +5,24 @@
->>   $id: http://devicetree.org/schemas/iio/dac/rohm,bd79703.yaml#
->>   $schema: http://devicetree.org/meta-schemas/core.yaml#
->>   
->> -title: ROHM BD79700, BD79701, BD79702 and BD79703 DACs
->> +title: ROHM BD7970x, and BD7971x DACs
->>   
->>   maintainers:
->>     - Matti Vaittinen <mazziesaccount@gmail.com>
->>   
->>   description: |
->> -  The ROHM BD7970[0,1,2,3] are 8-bit DACs. The BD79700 has 2 channels,
->> -  BD79701 3 channels, BD79702 4 channels and BD79703 has 6 channels.
->> -  Datasheets for BD79702 and BD79703 can be found from
->> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
->> -  and for the BD79700 and the BD79701 from
->> -  https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
->> +  The ROHM BD7970[0-3] are 8-bit DACs and BD7971[0-3] are 10-bit DACs. The
->> +  BD797x0 has 2 channels, BD797x1 3 channels, BD797x2 4 channels and BD797x3
->> +  has 6 channels.
->> +  Datasheets:
->> +   - BD79702 and BD79703
->> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79702fv-lb_bd79703fv-lb-e.pdf
->> +   - BD79700 and BD79701
->> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd79700fvm-lb_bd79701fvm-lb-e.pdf
->> +   - BD79710 and BD79711
->> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd7971xfvm-lb-e.pdf
->> +   - BD79712 and BD79713
->> +     https://fscdn.rohm.com/en/products/databook/datasheet/ic/data_converter/dac/bd7971xfv-lb-e.pdf
->>   
->>   properties:
->>     compatible:
->> @@ -25,6 +31,10 @@ properties:
->>         - rohm,bd79701
->>         - rohm,bd79702
->>         - rohm,bd79703
->> +      - rohm,bd79710
->> +      - rohm,bd79711
->> +      - rohm,bd79712
->> +      - rohm,bd79713
->>   
->>     reg:
->>       maxItems: 1
->> @@ -35,14 +45,14 @@ properties:
->>     vfs-supply:
->>       description:
->>         The regulator to use as a full scale voltage for outputs AO1 and AO2
->> -      on BD79702, and for AO1, AO2, and AO3 on the BD79703. The voltage
->> -      should be between 2.7V .. VCC. Not present on BD79700 and BD79701.
->> +      on BD797x2, and for AO1, AO2, and AO3 on the BD797x3. The voltage
->> +      should be between 2.7V .. VCC. Not present on BD797x0 and BD797x1.
->>   
->>     vcc-supply:
->>       description:
->>         The regulator supplying the operating voltage. Should be between
->> -      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD79700 and
->> -      BD79701, for AO3 and AO4 on BD79702, and AO4, AO5, and AO6 on BD79703.
->> +      2.7V ... 5.5V. Is used also as a Vfs for all outputs on BD797x0 and
->> +      BD797x1, for AO3 and AO4 on BD797x2, and AO4, AO5, and AO6 on BD797x3.
->>   
->>   required:
->>     - compatible
->> @@ -57,6 +67,8 @@ if:
->>           enum:
->>             - rohm,bd79702
->>             - rohm,bd79703
->> +          - rohm,bd79712
->> +          - rohm,bd79713
->>   then:
->>     required:
->>       - vfs-supply
->> -- 
->> 2.56.1
->>
-> 
+There is probably an ACPI device that you could probe for by
+changing the module into a normal platform_driver.
 
+> +	/* x1 carries the full target when 64-bit targets are negotiated. */
+> +	asm volatile ("hvc %[magic]"
+> +		: "+r" (x0), "+r" (x1), "+r" (w2), "+r" (w3), "+r" (x4)
+> +		: "r" (w7), [magic] "i" (X86_IO_MAGIC)
+> +		: "cc", "memory");
+> +
 
--- 
-Matti Vaittinen
-Linux kernel developer at ROHM Semiconductor
-Oulu Finland
+Please change this to the regular smccc interfaces instead of
+duplicating the low-level details.
 
-~~ When things go utterly wrong vim users can always type :help! ~~
+     Arnd
