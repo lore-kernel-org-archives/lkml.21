@@ -1,77 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269729;
-	b=LeqANej7M6SvQb2rktPmo8d+VmlWOUrx4ykrAR3BqiNvruE+g9jH0jOjSSLeGZ2O+cEc
-	 6wzzs68Y/iH1y3F2JuLF2E1/lmdB9Jf/wgfZ24obNzUDToLNclwBlIqlikZxOrA05LYSx
-	 1dYZRhXZbHNf8cvQENktfqD5JkxkmZpxM1blicrdYsRVog6xBO+qg3SS5GyuwTHWSnofx
-	 PucWXtG5tS28/LUci6+tvPhQOx1ugbItOhu6YoHX0uQfYYQURaLvFwFYREpXf+al1/pl3
-	 sN1sgKtEFOEaDczgsms99CC2sGJTOigSyMia+8HJhnX3LhYRniy9pdhhYUjjaACGAjw==
+	t=1796269733;
+	b=r7uJyD1FF0AJ4k5rc7mpm46yP8ME8285fz+T/RZgZQ++/rMOaIwcXna8xjMYKfjbtx66
+	 wIUeR9RsQ+D8ygR3ZQJUOYjprAVbwP+627NzY5RcFp4PNvHj+PXKdTrDw78cU2w+6qkLR
+	 ZE9Zor8zmf2OScy1xeRCtVBqCZjNhgRJw00AWqbsa7AQV9HkQAxuWf0KIHZ+Ydihdki9P
+	 zy9gckXe4iRlWvxrtWMv6obh85A5yZpzOVCU18Yl10cG4/YFrLJ+w4fN2/y62Dn6N8Lia
+	 ETrx8He9jeWZKXV5+hp8aEAw36uYCKYJ/aDy8oZdy60RpWdDzXvGaxUuIedYIGYCQsQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269729;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=noqci4PsWIm8F54+w1NjUmAL/Zyfa7yIb0xfqbmBLcU=;
-	b=kmJ+1hJFOxlb3+P/11zASHmIXkTJUprQ5gaTf82uJP7LLFjdB3cGQ0gfSdJjLNVQjpvg
-	 96ZA2AeEPVHjb8BW+vpmqbEzaO6/HR/kHkDWs926rmK8l6C1c22PxtqxJuv/jsCn1hn43
-	 ghkTm4aZQKUBIas2rDV+y5V1YPbb6H9Y2Wm9LsXPuHtRrORAyTk0onp/BCNKZhNvsyXxb
-	 91fflG/l6/zofwDJW7gCRye8QXsnFZ6JCm39B3FHv+Vk0ZLhZQQq7FnhNs1seB+6st9AX
-	 neI6mMsscopA3KUBs8zxGoaJZkgH9nm4csvYllu6cn7rUnI7abn1s3GuQanGrHd89Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269733;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=Xg1yhZaAdOFSoLZtFsa+mEwiJwYvJOMLKYjuaC8jsDA=;
+	b=WWh3oEgK8zW5iGe0Yiine12H/2xKo5FjptdCZv5D/8+r37eO9m9XhH8V2PwQXRiWaYWf
+	 DSUfVd1CZHucWa+IERP8BzdzAkZG9XwSOm7yo6F6bRK0agXEmgQBMqCoKbeL9yaibw/FU
+	 HvqdexEBtJ+6B0eDq5fbWbsPlxqlO6lEOENsJwsqseBWxQL286TN+ui7DnhK++1y20YT6
+	 5YNpEayJTVQF2bEeOdavcjt+20I69qhIKyEgQtWte6ScRGZH/sK+Hyuvw10Eg9JgQL8ER
+	 KmU8pNmOcI0ZQ2x8M2cYZg74AMAuejQYP3A/qxpD7/oBHApWJHKafe+mMckWZJf2/dw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MoixylVo;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRI46APv;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 287B1606A330;
-	Thu,  3 Dec 2026 03:48:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 287B1606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46EB0606A685;
+	Thu,  3 Dec 2026 03:48:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=MoixylVo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796269728; x=1827805728;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=noqci4PsWIm8F54+w1NjUmAL/Zyfa7yIb0xfqbmBLcU=;
-  b=MoixylVozGpHs6K0ieP60lQIgVQajVaZWdSCifS4LvJ1JGMviRauofsF
-   VzN4VaeAB62Di5foF66j3HKMgvCa8WG4k1VQxTXbxpNvlkqUsgpnPbaqm
-   gl1YkNGVG189fRvHJjns/96ywDjZgeBialGp125gJCMmyfWSZqJLwwOJR
-   mCR8NXrJf6cpfYhN2LgVOg1teOkAq/fP9djE40OmXusL3982czmUwEhkd
-   aShkjhixtRtMUwRmkph4zbJYSG+jQRukn7PW2KEiqG9mge5FcPkBc1nWa
-   Tgf2z26IPM+s+NvIrcs11F5jwaXJNsxL0RHo8/paEVv3eQICPcrMAQ6Tx
-   Q==;
-X-CSE-ConnectionGUID: +IymhOFMQSuGB08nc2sQqg==
-X-CSE-MsgGUID: PABimxZWTQ2eWxZniONLeA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5118573"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5118573"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 19:48:47 -0800
-X-CSE-ConnectionGUID: AncPhlNpTvajIEOV4zpP6g==
-X-CSE-MsgGUID: IrzYBPZESJSC5XikGbRY4w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="13570728"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa003.jf.intel.com with ESMTP; 02 Dec 2026 19:48:45 -0800
-Date: Thu, 3 Dec 2026 11:37:44 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Xiang Mei <xmei5@asu.edu>
-Cc: Xu Yilun <yilun.xu@intel.com>, Tom Rix <trix@redhat.com>,
-	Moritz Fischer <mdf@kernel.org>, linux-fpga@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Yang Zi <2959243019@qq.com>,
-	co+9f3b5ea84e1e6799@bugs.sh, stable@vger.kernel.org
-Subject: Re: [PATCH v2] fpga: dfl: Fix NULL pointer dereference in
- dfl_fpga_feature_devs_enumerate()
-Message-ID: <axDkCNuqvEWC0uHH@yilunxu-OptiPlex-7050>
-References: <20261130230215.673652-1-xmei5@asu.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRI46APv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EE51F00898;
+	Thu,  3 Dec 2026 03:48:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796269732;
+	bh=Xg1yhZaAdOFSoLZtFsa+mEwiJwYvJOMLKYjuaC8jsDA=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=RRI46APvJzyPiBDg0E6O8IrNnPpI/8CL3DbnpCOII0CQOYpMODAKmqgCsPSM0W2fZ
+	 i0BG08TJ9QJxUGXtnu+6ed7IMdAMfNkBUFPbf1c+FkQMumpCY1GnJSgx+BL6b/Isb2
+	 fKnegralP/Z7OwfLbkE0wlC5fyVRji0QxGgD86L+A34ryfspiCRvvyR+ngSgF6ZgjW
+	 fohM+zfD33AtEmO3Gj69UAebyw+JO/s+S+N1v/XtvtvgpCE0dpjcfcA1Rwbnvss/tZ
+	 46pxB1LAtUr5/VI0BeQwP8p3RU70uw5UMzOHHLMZLjBQYvhukYuzfz4+qS0XorrHiT
+	 otfHdTO/jZArQ==
+From: Bjorn Andersson <andersson@kernel.org>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Akash Kumar <akash.kumar@oss.qualcomm.com>
+Cc: linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	devicetree@vger.kernel.org
+Subject: Re: [PATCH] clk: qcom: gcc-shikra: Use retention for USB power domains
+Date: Wed,  2 Dec 2026 21:48:21 -0600
+Message-ID: <179626972577.564856.10860094564185181006.b4-ty@b4>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
+References: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,68 +67,27 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261130230215.673652-1-xmei5@asu.edu>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 
-On Mon, Nov 30, 2026 at 04:02:15PM -0700, Xiang Mei wrote:
-> From: Yang Zi <2959243019@qq.com>
-> 
-> The build_info struct (binfo) is zeroed by devm_kzalloc(), but its
-> sub_features list head is not initialized there; INIT_LIST_HEAD() is only
-> called later inside parse_feature_fiu().  If parsing ends without ever
-> reaching parse_feature_fiu() (for example, when every feature header in
-> the list is an unsupported type), binfo->sub_features is still all-zero
 
-Have you hit the issue on any real device, or do you know which device
-has the all-unsupported feature header?
+On Tue, 17 Nov 2026 22:38:30 +0530, Akash Kumar wrote:
+> The USB subsystem does not expect to lose its state on suspend:
+> 
+>   xhci-hcd xhci-hcd.1.auto: xHC error in resume, USBSTS 0x401, Reinit
+>   usb usb1: root hub lost power or was reset
+> 
+> To maintain state during suspend, the relevant GDSCs need to stay in
+> retention mode, like they do on other similar SoCs. Change the mode to
+> PWRSTS_RET_ON to fix.
+> 
+> [...]
 
-> instead of a valid empty list head.
-> 
-> build_info_free() then runs list_for_each_entry_safe() over that list,
-> which reads head->next == NULL and dereferences a NULL pointer.
-> 
-> KASAN report:
-> 
->     BUG: KASAN: null-ptr-deref in build_info_free drivers/fpga/dfl.c:950 [inline]
->     BUG: KASAN: null-ptr-deref in dfl_fpga_feature_devs_enumerate+0x59ba/0x60d0 drivers/fpga/dfl.c:1611
->     Read of size 8 at addr 0000000000000000 by task syz.0.2/1096
-> 
-> Initialize binfo->sub_features right after allocating binfo so that
-> build_info_free() and the other sub_features consumers always see a valid
-> list head.
-> 
-> Fixes: 59c265babab6 ("fpga: dfl: store platform device id in feature device data")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Yang Zi <2959243019@qq.com>
-> Reported-by: co+9f3b5ea84e1e6799@bugs.sh
-> Tested-by: Xiang Mei <xmei5@asu.edu>
-> Signed-off-by: Xiang Mei <xmei5@asu.edu>
-> ---
-> v2 (resent by Xiang Mei on Yang Zi's behalf):
->  - Fix the whitespace-damaged diff of v1 so it applies; code unchanged.
->  - Add Fixes: and Cc: stable.
->  I hit the same bug independently and reproduced it in QEMU (ivshmem-plain
->  bound to dfl-pci via new_id); this patch fixes it.
-> v1: https://lore.kernel.org/all/tencent_EFA15EDE0B67CF3347A9EFD9A05E6A620D08@qq.com/
-> 
->  drivers/fpga/dfl.c | 2 ++
->  1 file changed, 2 insertions(+)
-> 
-> diff --git a/drivers/fpga/dfl.c b/drivers/fpga/dfl.c
-> index 6f5fa7b2fc54..700540ffd31e 100644
-> --- a/drivers/fpga/dfl.c
-> +++ b/drivers/fpga/dfl.c
-> @@ -1589,6 +1589,8 @@ dfl_fpga_feature_devs_enumerate(struct dfl_fpga_enum_info *info)
->  		goto unregister_region_exit;
->  	}
->  
-> +	INIT_LIST_HEAD(&binfo->sub_features);
-> +
->  	binfo->type = DFL_ID_MAX;
->  	binfo->dev = info->dev;
->  	binfo->cdev = cdev;
-> -- 
-> 2.43.0
-> 
-> 
+Applied, thanks!
+
+[1/1] clk: qcom: gcc-shikra: Use retention for USB power domains
+      commit: fa1dd94e3c296a13b7fa3a85fa1b99533a50d21c
+
+Best regards,
+-- 
+Bjorn Andersson <andersson@kernel.org>
