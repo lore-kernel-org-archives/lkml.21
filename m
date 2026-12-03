@@ -1,45 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299499;
-	b=fycG2f2YXolN05+FdUmAoyTv6zBA6uuaaudow/XQPFPFWf96fzkQdvloOvNf/i4RCQ3Q
-	 gU16O/x+3G59O3mtjiqGmnITgDOy3DaK5wgrUKMH7wFVaGnDObieBcgCaJx5QUZ14HF35
-	 fqkykpu+rKUTE6nv1qfwpVLYuXlwCshg5BW2jRD3oDIO4/D5vs52sL1u+IB3jqwk66ypu
-	 h7u0Y8UqdRIW2Hh69l9ZXtVP3m55ua8sn+NbNkoQACpW3ecz8Kh2eLy2AHvypqRTpYozK
-	 QWrSAF8EQRQYoPJs4C+CWQZ5soPAzQf6E0ZqPl/UX2B40dMlWRGDZw+Mymh+ZMtevqg==
+	t=1796299512;
+	b=40depdGh23SZb4u7d8bMMq7jm9eOZ+cobwIk4BrSAy0y0roPDGZw/LjQO1aeM54Qj5ok
+	 Ky2JU8ZOU3svbjQQjQAyHh1055uzzcCzyICc7v0k7ZnGtVMNN/HG6HA+Chts15m9a8TRj
+	 EzN9YgW7/1mWr57PkLdJsXrfRGvE1eo7GCAUr1iI2B+Cm5dZNwavh/sYFah9yOghoeEFT
+	 IsKIasujO9tfSiEFD/RkV76q0Od1VUeUmgNupf4SbwA2MBaj2da1RUMYAl5n4pIoSfeEH
+	 NyZKH3cpW2n+Cqmp1q0RdUoLSskHhjxeI5QJLKcnqMKBasaJ2Tu7tkF62hZMOIgc3kg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299499;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299512;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:X-Mailer:
 	 Content-Transfer-Encoding;
-	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
-	b=YquwiqJWqU1kjlRNwBHU9WMeVGcL7FqW5ieK9XLtWT9XOYwBoVB26VJWVLmT9xV3Bbww
-	 vos5UiRUskiEIhQPKZxVlIlXk9YsUFGO5KL7MBwJUs8kPX0SYlyIRJWqFQ4BiXoDPawqk
-	 xfiO5OaSxkM+QG++jEoIT9xN9/7rxEuhl9zpnIzlV+lMbbrdaW3SaxBPUhDyeZKAvNhVD
-	 62YSq9GQtgLi/YASn7YK4IBvBc2rZNJprMhWFceuwOwtxaWNm4sfnziFADiOYNBQvOgjL
-	 bubR7aBG09XQ8DHsB4p9oLFD5/iMArXJ2A1JDLrom0kDkWWlt7vlTWJwSPkSPgkdLaw==
+	bh=0VbhtGqLV1mOA/4OQR5DUwV+yaS/xz0g3TLOZt7UHq0=;
+	b=H3VCyNBj0B0JugnUkbevCk4uoOwTzIWbvUh2RX9NPrK+gVtWRLD94InsiYJX6CboGSVb
+	 u1utbdnEGiLE5aeVUYms+wAoJ3N5+z0vR30AX18iX9iOzW1TzRwtVG3fbskfeukqJEvcD
+	 RmrXaf7MPI3QfjmZg1KB2xMmfz8BR24BIi668riAjBh/n2apccb/O4E84xQHQNqyfcMqT
+	 ixyYwSTXyKJWZ5VGyG1ECc+Q8YDpBqhFO/eMv5U9CiH0gK21uv+Valzm5P6/Kpi9iAUtX
+	 dn4xK8rhk11t0YXRLwBScMxUN0BzcSaaur6YBInIskARN3zbXnAbTi3O7/QO3mtqJLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYgMv+zt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNWF9CGU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DEED606FD01;
-	Thu,  3 Dec 2026 12:04:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E001606BE85;
+	Thu,  3 Dec 2026 12:05:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SYgMv+zt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A73C71F000C1;
-	Thu,  3 Dec 2026 12:04:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hNWF9CGU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7C6621F00893;
+	Thu,  3 Dec 2026 12:05:11 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796299499;
-	bh=nC+ulJqMvilFgNHO2tTVhKAB5qSzbF3Geobxjj15X10=;
+	s=k20260515; t=1796299512;
+	bh=0VbhtGqLV1mOA/4OQR5DUwV+yaS/xz0g3TLOZt7UHq0=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=SYgMv+ztJ4M79S+txnANgasr6bvLzH27F/WhDZ4L1l/yIM16CmsoALBaVTnivyC8i
-	 CTjyqsJMCePycgOPvwuBsJRl8YC386+aBUNcYQknnzM0ZECBJE70JeohyhXqoPPGOl
-	 khmd6y/rb80k5+HHGk5johmfBTVNIldFAlpapElB1J0YaBCrhXmo7HUGVJJZINRjzR
-	 kuobQhAGCCMRaI7bnKpxMXfandaB+o2/MqY8xlgFsdMWIkfWbzcVATGdDQUOrT29Rl
-	 eZess017OafykrLCNe6dmVJttZNr0PGXy29jzdkIlnVeHR7K0Ndit+TQzYHWpqGu5m
-	 c3RQEWcbxajyQ==
+	b=hNWF9CGUAsrUkdQllcS8mtyW5y7cQAoSGPSzAXGBJyJJAqwFNeFFXrgmd7OaU96I/
+	 yv6B8bwn8PCgEfNxEJv8HxTO9lHntA2jkGpG+n07OXvvu/+42W8b9zL25bNu+mdGmV
+	 6/eOiKwmrRI3iCOK493A8FqwQA4hIMt0auFHy/WGh/Z5V2A6M6NBOoY8bvL787XvIF
+	 KkfqGLVDa+JSJpBJfRtDrFStJojRWxFOW+1jprlQ58vnOLfTs2GKEsszJBEiHKasxm
+	 w+aywd5DTu9aIvM65EGhCGOpMOmDyBx6VgDZuxuqEEKz7mWsgedSF2KmdiLYwkLFnh
+	 0HLPRxXuCXMUw==
 From: Leon Romanovsky <leon@kernel.org>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
 	"Rafael J. Wysocki" <rafael@kernel.org>,
@@ -101,9 +101,9 @@ Cc: linux-kernel@vger.kernel.org,
 	Greg Kroah-Hartman <gregkh@suse.de>,
 	linux-sound@vger.kernel.org,
 	Jason Gunthorpe <jgg@ziepe.ca>
-Subject: [PATCH v5 18/33] Input: serio - use the compatibility driver attachment API
-Date: Thu,  3 Dec 2026 14:03:40 +0200
-Message-ID: <20261203-device-trust-core-v5-18-485cc6eddd46@nvidia.com>
+Subject: [PATCH v5 23/33] driver core: Accept device trust policy on the kernel command line
+Date: Thu,  3 Dec 2026 14:03:45 +0200
+Message-ID: <20261203-device-trust-core-v5-23-485cc6eddd46@nvidia.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
 References: <20261203-device-trust-core-v5-0-485cc6eddd46@nvidia.com>
@@ -122,72 +122,254 @@ Content-Transfer-Encoding: 8bit
 
 From: Leon Romanovsky <leonro@nvidia.com>
 
-Manual serio binding holds serio_mutex, but generic sysfs probing does
-not take that mutex. The two paths can race while updating driver state
-or cleaning up a failed probe.
+Blocking devices until initrd attestation also blocks the hardware needed
+to reach the initrd and perform that attestation. A global policy alone
+cannot allow those dependencies while keeping other devices blocked.
 
-Use device_driver_attach_unrestricted() after the port ID check to
-centralize binding and cleanup. Acquire the device lock with
-device_trylock() to exclude generic probing, returning -EBUSY instead of
-waiting while holding serio_mutex. Map legacy -1 connect failures to
--ENODEV in the probe callback so they are not reported as -EPERM, while
-preserving errors returned by the attachment helper.
+Allow boot policy exceptions for specific bus devices before probing,
+including devices discovered later. Keep unmatched devices blocked unless
+the administrator explicitly chooses another default. This makes the
+exceptions usable with built-in drivers and avoids depending on userspace
+winning a race against early probing.
 
 Signed-off-by: Leon Romanovsky <leonro@nvidia.com>
 ---
- drivers/input/serio/serio.c | 29 ++++++++++-------------------
- 1 file changed, 10 insertions(+), 19 deletions(-)
+ Documentation/ABI/testing/sysfs-devices-trust   |   2 +
+ Documentation/admin-guide/kernel-parameters.txt |  14 ++-
+ drivers/base/base.h                             |   8 ++
+ drivers/base/trust.c                            | 116 +++++++++++++++++++++++-
+ include/linux/device/trust.h                    |   1 +
+ 5 files changed, 134 insertions(+), 7 deletions(-)
 
-diff --git a/drivers/input/serio/serio.c b/drivers/input/serio/serio.c
-index 54dd26249b02..f239217d7de4 100644
---- a/drivers/input/serio/serio.c
-+++ b/drivers/input/serio/serio.c
-@@ -83,26 +83,15 @@ static int serio_bind_driver(struct serio *serio, struct serio_driver *drv)
+diff --git a/Documentation/ABI/testing/sysfs-devices-trust b/Documentation/ABI/testing/sysfs-devices-trust
+index 54feb26ce135..e8629760a1c8 100644
+--- a/Documentation/ABI/testing/sysfs-devices-trust
++++ b/Documentation/ABI/testing/sysfs-devices-trust
+@@ -15,6 +15,8 @@ Description:
+ 		value may be selected by the bus before the device is
+ 		registered; otherwise it is "bus". The policy is resolved
+ 		to an active trust level before the device is probed.
++		A matching device_trust= kernel command-line entry overrides
++		the initial requested policy before registration.
+ 
+ 		Changes through this attribute require an explicit device
+ 		trust boot option. Any such option selects an implicit
+diff --git a/Documentation/admin-guide/kernel-parameters.txt b/Documentation/admin-guide/kernel-parameters.txt
+index 919000af842a..466665fc1262 100644
+--- a/Documentation/admin-guide/kernel-parameters.txt
++++ b/Documentation/admin-guide/kernel-parameters.txt
+@@ -1262,9 +1262,19 @@ Kernel parameters
+ 	device_trust	[KNL]
+ 			Enable device trust with blocked as the implicit default.
+ 
++	device_trust=	[KNL]
++			Set initial device trust policy before probing, including
++			for devices added after boot.
++			Format: <bus>:<device>=<policy>[,...]
++			Names match exactly as in /sys/bus/<bus>/devices/<device>.
++			Policies are bus, blocked, adversarial, and
++			unrestricted.
++			Entries override bus policy and device_trust.default.
++			See Documentation/driver-api/driver-model/device-trust.rst.
++
+ 	device_trust.default=
+-			[KNL] Set initial trust policy for all devices, including
+-			hotplugged devices.
++			[KNL] Set initial trust policy for devices without a
++			matching device_trust= entry, including hotplugged devices.
+ 			Format: { bus | blocked | adversarial | unrestricted }
+ 			No trust options selects legacy unrestricted mode, preserving
+ 			bus policy and existing authorization. Otherwise blocked is the
+diff --git a/drivers/base/base.h b/drivers/base/base.h
+index e51637ed3719..761d52f4c9ca 100644
+--- a/drivers/base/base.h
++++ b/drivers/base/base.h
+@@ -197,6 +197,14 @@ int device_private_init(struct device *dev);
+ 
+ extern const struct attribute_group device_trust_attr_group;
+ 
++#if IS_ENABLED(CONFIG_KUNIT)
++int device_trust_parse_cmdline(const char *options, const struct device *dev,
++			       enum device_trust_policy *policy);
++void device_trust_apply_boot_policy(struct device *dev,
++				    enum device_trust_policy policy,
++				    const char *options);
++#endif
++
+ /* Unrestricted-only manual attachment uses the caller's subsystem serialization. */
+ void device_trust_init_state(struct device *dev);
+ int device_trust_prepare_unrestricted(struct device *dev,
+diff --git a/drivers/base/trust.c b/drivers/base/trust.c
+index 684a6a7c1d8b..103b8d00eb84 100644
+--- a/drivers/base/trust.c
++++ b/drivers/base/trust.c
+@@ -1,11 +1,13 @@
+ // SPDX-License-Identifier: GPL-2.0
+ 
++#include <linux/ctype.h>
+ #include <linux/device.h>
+ #include <linux/errno.h>
+ #include <linux/export.h>
+ #include <linux/init.h>
+ #include <linux/string.h>
+ #include <linux/sysfs.h>
++#include <kunit/visibility.h>
+ 
+ #include "base.h"
+ 
+@@ -13,6 +15,17 @@ static enum device_trust_policy device_trust_default_policy __ro_after_init =
+ 	DEVICE_TRUST_POLICY_UNRESTRICTED;
+ static bool device_trust_configured __ro_after_init;
+ 
++/**
++ * device_trust_enabled - Test whether boot options enabled device trust
++ *
++ * Return: True if any device trust option was supplied at boot.
++ */
++bool device_trust_enabled(void)
++{
++	return device_trust_configured;
++}
++EXPORT_SYMBOL_GPL(device_trust_enabled);
++
+ static void __init device_trust_configure(void)
  {
- 	int error;
- 
--	if (serio_match_port(drv->id_table, serio)) {
-+	if (!serio_match_port(drv->id_table, serio))
-+		return 0;
- 
--		serio->dev.driver = &drv->driver;
--		if (serio_connect_driver(serio, drv)) {
--			serio->dev.driver = NULL;
--			return -ENODEV;
--		}
-+	if (!device_trylock(&serio->dev))
-+		return -EBUSY;
- 
--		error = device_bind_driver(&serio->dev);
--		if (error) {
--			dev_warn(&serio->dev,
--				 "device_bind_driver() failed for %s (%s) and %s, error: %d\n",
--				 serio->phys, serio->name,
--				 drv->description, error);
--			serio_disconnect_driver(serio);
--			serio->dev.driver = NULL;
--			return error;
--		}
--	}
--	return 0;
-+	error = device_driver_attach_unrestricted(&drv->driver, &serio->dev);
-+	device_unlock(&serio->dev);
-+	return error;
- }
- 
- static void serio_find_driver(struct serio *serio)
-@@ -744,8 +733,10 @@ static int serio_driver_probe(struct device *dev)
+ 	if (device_trust_configured)
+@@ -284,6 +297,88 @@ static struct attribute *device_trust_attrs[] = {
+ const struct attribute_group device_trust_attr_group = {
+ 	.attrs = device_trust_attrs,
+ };
++
++static const char *device_trust_cmdline __ro_after_init;
++
++static int device_trust_parse_policy(const char *options, const char *target_bus,
++				     const char *target_name,
++				     enum device_trust_policy *policy)
++{
++	enum device_trust_policy selected = DEVICE_TRUST_POLICY_BUS;
++	const char *entry = options;
++	bool matched = false;
++
++	if (!*entry)
++		return -EINVAL;
++
++	for (;;) {
++		const char *end = entry + strcspn(entry, ",");
++		const char *bus_end, *name, *level, *p;
++		unsigned int i;
++
++		bus_end = memchr(entry, ':', end - entry);
++		if (!bus_end || bus_end == entry ||
++		    memchr(entry, '=', bus_end - entry))
++			return -EINVAL;
++		name = bus_end + 1;
++		level = memchr(name, '=', end - name);
++		if (!level || level == name || level + 1 == end)
++			return -EINVAL;
++
++		for (p = entry; p < end; p++)
++			if (isspace(*p) || iscntrl(*p) || *p == '"')
++				return -EINVAL;
++
++		for (i = 0; i < ARRAY_SIZE(device_trust_policy_names); i++)
++			if (strlen(device_trust_policy_names[i]) == end - level - 1 &&
++			    !strncmp(level + 1, device_trust_policy_names[i],
++				     end - level - 1))
++				break;
++		if (i == ARRAY_SIZE(device_trust_policy_names))
++			return -EINVAL;
++
++		if (target_bus && target_name &&
++		    strlen(target_bus) == bus_end - entry &&
++		    !strncmp(target_bus, entry, bus_end - entry) &&
++		    strlen(target_name) == level - name &&
++		    !strncmp(target_name, name, level - name)) {
++			selected = i;
++			matched = true;
++		}
++
++		if (!*end)
++			break;
++		entry = end + 1;
++	}
++
++	if (matched && policy)
++		*policy = selected;
++	return matched;
++}
++
++VISIBLE_IF_KUNIT int device_trust_parse_cmdline(const char *options,
++						const struct device *dev,
++						enum device_trust_policy *policy)
++{
++	return device_trust_parse_policy(options, dev && dev->bus ? dev->bus->name : NULL,
++					 dev ? dev_name(dev) : NULL, policy);
++}
++EXPORT_SYMBOL_IF_KUNIT(device_trust_parse_cmdline);
++
++static int __init device_trust_setup(char *str)
++{
++	device_trust_configure();
++	if (device_trust_parse_cmdline(str, NULL, NULL) < 0) {
++		pr_warn("device_trust: ignoring invalid policy list '%s'\n", str);
++		return 1;
++	}
++
++	/* The command-line buffer survives init. */
++	device_trust_cmdline = str;
++	return 1;
++}
++__setup("device_trust=", device_trust_setup);
++
+ static int __init device_trust_default_setup(char *str)
  {
- 	struct serio *serio = to_serio_port(dev);
- 	struct serio_driver *drv = to_serio_driver(dev->driver);
-+	int error;
- 
--	return serio_connect_driver(serio, drv);
-+	error = serio_connect_driver(serio, drv);
-+	return error == -1 ? -ENODEV : error;
+ 	int policy = match_string(device_trust_policy_names,
+@@ -300,17 +395,28 @@ static int __init device_trust_default_setup(char *str)
  }
+ __setup("device_trust.default=", device_trust_default_setup);
  
- static void serio_driver_remove(struct device *dev)
++VISIBLE_IF_KUNIT void device_trust_apply_boot_policy(struct device *dev,
++						   enum device_trust_policy policy,
++						   const char *options)
++{
++	if (policy != DEVICE_TRUST_POLICY_BUS)
++		dev->trust_policy = policy;
++	if (options)
++		device_trust_parse_cmdline(options, dev, &dev->trust_policy);
++}
++EXPORT_SYMBOL_IF_KUNIT(device_trust_apply_boot_policy);
++
+ /**
+- * device_trust_init - Apply global boot policy before registration
+- * @dev: unregistered device with its initial policy set
++ * device_trust_init - Apply boot policy before registration or bus policy use
++ * @dev: unregistered device with its bus, name, and initial policy set
+  */
+ void device_trust_init(struct device *dev)
+ {
+ 	if (dev->trust_committed_level != DEVICE_TRUST_BLOCKED)
+ 		return;
+ 
+-	if (device_trust_configured &&
+-	    device_trust_default_policy != DEVICE_TRUST_POLICY_BUS)
+-		dev->trust_policy = device_trust_default_policy;
++	if (device_trust_configured)
++		device_trust_apply_boot_policy(dev, device_trust_default_policy,
++					       device_trust_cmdline);
+ }
+ EXPORT_SYMBOL_GPL(device_trust_init);
+diff --git a/include/linux/device/trust.h b/include/linux/device/trust.h
+index 6ce0fcd00caf..f39523df03ae 100644
+--- a/include/linux/device/trust.h
++++ b/include/linux/device/trust.h
+@@ -40,6 +40,7 @@ enum device_trust_policy {
+ 	DEVICE_TRUST_POLICY_UNRESTRICTED,
+ };
+ 
++bool device_trust_enabled(void);
+ void device_trust_init(struct device *dev);
+ int device_trust_prepare(struct device *dev, const struct device_driver *drv);
+ void device_trust_clear(struct device *dev);
 
 -- 
 2.56.1
