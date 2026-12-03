@@ -1,67 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.43
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317707;
-	b=3uEEYfm3EjNzrQyu+rZ/AY0dK9+0sB7j1VXUuEVqlyn3s44/flj1U0DcB1Fx7WxfcHr1
-	 yh0jqalatiGV7vK6hvi28jjZJZfNigCJHlBRbmtgTyslUHCZLhdLxmD8snErrarcAZbsI
-	 T4U4POS9n5/N3rJIYenCpUlMH6pXgbdqtrGakrg3Uw2Mx7cELJyYcqpaBkzaT+ricwyiE
-	 JIMRUVRVZh0t+WWCThI43TWE5Go8Y1nAEceCKXWJbvnFpkOli0Z3BVzckPuCDL57BROxx
-	 hgRhTnIOYd1Pebg8yTjeChZ0VbT3skdaHNEglYLHikQsdaJMRYHRrJoB+OclSsXJmLQ==
+	t=1796317718;
+	b=cj4gXklOeokZ9YPmSv+yVQwihUZtfA3N7GmVH3Udi4943HSkpfZia2RhoiOMV99Yws+8
+	 4M7ipKtBG/P1Yth7enrxBv5Ag67AHydMYP8dOz3UiNcIpd+kPbuMev58lSXOO/iXRZZkK
+	 gkbYOYBxKf2DTIzrEjrEoHxtmTI25JRh0BlqdBjxh44oT7vqrJEXgxuVwRUgEnzv161/P
+	 Te4ENyebuBTEg2sCeXR8qXrQA/f4OTTBDbtD2XLsmh9yvFT+K+hbbA9lwo1NeuUQuQxRG
+	 ecrmr2jFFkEFv8vxvvovscarkAT4VBwKjQP/vGiuCpoiiFgRMWSWDd2YhyaDjaIQ4YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317707;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=61z2PYqfeehJKMxM4agBiaDiAYC/85ENVP+3RUE1YCk=;
-	b=EWyNqbifA+rAmaar8E5EvbhuSlQuVQTyd3Q+JmK7aYepVtmoLDtkfiZLM1gO2GHjjLdv
-	 R1moF4nAC/YvzNFaolzEjGqC6WLcbteEAywamfU0BZLsdDeWJaex+CbqYRJrd2uPCMMIK
-	 jCB7Or53xU96UhUxsJwVycAEvxBwMx47x5OSaRShcD9BX1YkOce3g7IlrKRqNfCPSex3L
-	 xRTMu9hMmLE3FDau/45vKIpO2P/FN4FJbvYodgF47HlvZxuAN6AP1HRkdIMoTvTq5mszH
-	 r6vIMM4EGCOYlss9qKYcW+edbZJwwBIbl2m7jZo/G4uR1hNon/PGKIEh6N7NJZKdn9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317718;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=U3UovuSMPjJ293LYXUjJNu4NAWbuxT4txQuQhfidIlg=;
+	b=XhyfprKutfSw0M+chmf3NqaZQtcZ8XoRqwB69tGN8/N7h2Jnu0I9Canh48VXnzSZxENL
+	 2gmsJf3AD/ZU3rPR7HIPWyLfLOHMOV89RLxF2JlbUIToxzDXYm9cAi0Krtp4DwBc7qGhm
+	 r1wQgDSUNgYcomqJcp5rtdxy+on4YvfwLvlF65vxZV/GaAa6QfGdTxyLRQCicQLW6vStM
+	 dMYopMjrf8OG7j1YrzuublL369CcDe5YdvEVW9+rvmplOxuiIMtwY6ZPjMEPoa/Rd0QTl
+	 rVOCOKchr0ioAZxDUdi8NIMxBbXD4cvbzNRPQopwub/CbqcC4OwOJ00XsQAc7t7pDWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kemnade.info;
-	spf=pass smtp.mailfrom=kemnade.info;
-	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=gvxBHNDz;
-	arc=none smtp.remote-ip=178.238.236.174
-Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X74O0p1c;
+	arc=none smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AEC99606A322;
-	Thu,  3 Dec 2026 17:08:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AEC99606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 750C8606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:08:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 750C8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=gvxBHNDz
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
-	Reply-To:Content-ID:Content-Description;
-	bh=61z2PYqfeehJKMxM4agBiaDiAYC/85ENVP+3RUE1YCk=; t=1796317706; x=1797527306; 
-	b=gvxBHNDzEm3sgB2dZKGnAkYazDk5It67fsdnPQBzpGnnx9st5I8gLJemhNkE9LJBz1WMGgC96Hc
-	4PM6Cziid5V/wrb5QkMkreUEvHowDhwPOOL3gForvyXtDhpX/svCwPQt2Zw5kqTidEr4rJtAZiR8U
-	/edasZL1eTJQPeIK2FN21/IE/O0azDydIljhYn2Ud9jXY3Dv0wX5NbNHKQ8pnsTlikTZqFnMa6YV/
-	Mzvj9NfbH5PPQesgpXzJ5JxlcJPmwLiqN5sITMmfUzTNEuQAErV9QRPzRSrDV/yOC28SUoli84t9o
-	4EaFsMMa7pDGwWQ3rOkwtiqCWkrVp9aj/RYw==;
-Date: Thu, 3 Dec 2026 18:06:59 +0100
-From: Andreas Kemnade <andreas@kemnade.info>
-To: Kevin Hilman <khilman@baylibre.com>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>,
- Tony Lindgren <tony@atomide.com>, Rob Herring <robh@kernel.org>, Krzysztof
- Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Andi
- Shyti <andi.shyti@kernel.org>, Thomas Richard <thomas.richard@bootlin.com>,
- Wolfram Sang <wsa+renesas@sang-engineering.com>, Paul Walmsley
- <paul@pwsan.com>, Russell King <linux@armlinux.org.uk>, Sicelo
- <absicsz@gmail.com>, linux-omap@vger.kernel.org,
- linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org
-Subject: Re: [PATCH v2 2/3] ARM: dts: ti/omap: describe omap3 i2c via
- ti-sysc
-Message-ID: <20261203180659.4f15bff2@kemnade.info>
-In-Reply-To: <7hbj73ntym.fsf@baylibre.com>
-References: <20261110-i2c-sysc-v2-0-490cda69e350@kemnade.info>
-	<20261110-i2c-sysc-v2-2-490cda69e350@kemnade.info>
-	<7hbj73ntym.fsf@baylibre.com>
-X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=X74O0p1c
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1b59e19b33bso2603551c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:08:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796317717; x=1796922517; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=U3UovuSMPjJ293LYXUjJNu4NAWbuxT4txQuQhfidIlg=;
+        b=X74O0p1ckxMuP//Q/KLwO2kc96V9bcIoAsdIIHjsCDN1Tw3Fxa14Qq6d16M3KafeXp
+         m9VzjOpNOgLAMAGRVb4mr1Dsnw+wO+G+vW8RlBZvO6r3g0gfmqb6bJ+V5MI7jQRgeJKb
+         5DT8piB/Ef4MivHdmwEfUSYXaTzFawmFXR6B3upDA4hNa92Z3nzU8GLLqtA8a3gnheNE
+         DTN9j4rKhGKr5xCsK/Rmrf0DdCaWW+E9t+ZaDjNEqIwE1hX9IVFb6NkhapPbZD4HKRBc
+         VX5ofkFuEjYfUnq+fKwnZXgwCI6e6Picr3n5ay7RksMUdWZVZuzHuKpnT3Lw/5plKHD8
+         IJlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796317717; x=1796922517;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=U3UovuSMPjJ293LYXUjJNu4NAWbuxT4txQuQhfidIlg=;
+        b=03O3stlJd1qd3MRM+Jnl8UhSsHZZmllWoWgIffm7iRPTWoCu37PAx+WayFXdkP0YpU
+         Y1YL8guEI4gjCrl5PvB9oErLStaEg0lje4Gp7ofHCQ8MZRu306w+R+idf7HxDH0PcgMH
+         ETVz8Ue8u+UZYuxRHvvedNWQwYWjGhxoHycuvxksq4eKEHm4Q6BT+0ktW7Xvf3HsITll
+         NNLlLL14fGQeEvCe8qVWGbmfm1Uje9QB2GwxT/+GrE2yGN+KnjzoMAma+LBktHx7h9sb
+         w+r00u9tbdeWRdgQ09v8g1T67ogG+yQlNYkIl3JM+HC+UdjZM0tx00KalWznFlsnua5q
+         vXTw==
+X-Forwarded-Encrypted: i=1; AL+hErFcxqXRZEGAiYqlcKkOVDAaMJJ63iYnwIH5pNmn0WM1aedTCPi1iBwU0lEArBRft8ArZn54be1T0FNIk3s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/c3PnWqUxbCK7GZvYFaeT4evSLdttnnN/uweN03Yu5KrIYseTg
+	itOmvRzNHYDLYdMKppZRiV4eIi5+Hi0s1X5Ix0dXYih7CrqqRccUUCgH
+X-Gm-Gg: AZFdTZfpgcidgTQAjopRU4Re78s245P1PNgWpZBvSTO/aDAtEr1bKGePaGJZMufl6+m
+	qKxz9DMYnmpvIYduvCDheBHLC0xDO3JZYDtItw0UKl2fzZdnXsDaGE5HcmPdLBP4EYqYDF40NdU
+	ApzF1gzp4vjHwPFxmyvpeZnd6hJPToCgcd4GxgaAGuGXHakdyyzH7097bI7FEmKM/jJ8NvoAGGu
+	6xnisRMoSUntV9irfxPVXEKuvw7xz9Z9x1WZjixXG7qaVDQgEWqZ3V52Smf1q72r9l94wlbfmtP
+	Oy3XEQWSpzOdqvnz+LwCyzpEZKhxz5xOhbFzRoTS1bs8RWvbfwx22Y/0Sxhu7cdNViXTI8KJ04k
+	4nvuHdZ8pDvNHyuLSCHuVVIpZGxf4xd0fRylKZoSqvAq/c+3j6deu++hD0Tl7TlsX/kiaYjSaQs
+	Hx5ni9PMCPvO9lRAfodElpvWTg5UDgCHKve0iLoPtk+tOGYtvyOUxK3YbA8/l197Gl02HxXlNxh
+	Oy/M7BG7StQOsB2tRR3vLhWAFW+uts5VyjR3C78LYsuRJDyxo+NnCkV5Zf+sXRfmuLQGc1WQjB0
+	lezZEXWoFW5B+kocc1uRPQCVuOl61PEUojkCiYwPQ4ZRwAPYY+N8
+X-Received: by 2002:a05:7022:e0b:b0:1a3:8d5f:6f93 with SMTP id a92af1059eb24-1b556882ac7mr63330502c88.17.1796317717147;
+        Thu, 03 Dec 2026 09:08:37 -0800 (PST)
+Received: from localhost.localdomain ([103.149.158.169])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5567ff27bsm123486453c88.6.2026.12.03.09.08.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 09:08:36 -0800 (PST)
+From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+To: perex@perex.cz,
+	tiwai@suse.de,
+	lgirdwood@gmail.com,
+	broonie@kernel.org
+Cc: linux-sound@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+Subject: [PATCH 1/3] ALSA: hda: core: Fix command creation error handling
+Date: Thu,  3 Dec 2026 17:05:00 +0000
+Message-ID: <20261203170741.3873-2-sreekuttan2156239@gmail.com>
+X-Mailer: git-send-email 2.55.0
+In-Reply-To: <20261203170741.3873-1-sreekuttan2156239@gmail.com>
+References: <20261203170741.3873-1-sreekuttan2156239@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,47 +101,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026 15:28:17 -0800
-Kevin Hilman <khilman@baylibre.com> wrote:
+snd_hdac_make_cmd() returns -1 when one of the command fields is
+out of range. However, its return type is unsigned int, so -1 is
+converted to 0xffffffff.
 
-> Andreas Kemnade <andreas@kemnade.info> writes:
-> 
-> > ti,hwmods is deprecated, and the power management there is working a bit
-> > different than the one in the ti-sysc way. So if something is changed
-> > with pm incfluence, it has to be tested on both. To reduce that maintenance
-> > work, convert to ti-sysc. Also fixes an actual crash with OMAP3 and
-> > suspend.  That was caused by a commit enabling i2c access in later phases
-> > of suspend until the noirq phase. But that causes some state expectation
-> > mismatch between omap_device.c code and the i2c code leading to the
-> > following:
-> >
-> > Unhandled fault: external abort on non-linefetch (0x1028) at 0xfa060004
-> > [...]
-> > PC is at omap_i2c_runtime_suspend+0x1c/0xd8
-> > [...]
-> > Call trace:
-> > omap_i2c_runtime_suspend from _od_suspend_noirq+0x44/0xe0
-> > _od_suspend_noirq from dpm_run_callback+0x4c/0x1f0
-> > dpm_run_callback from device_suspend_noirq+0x208/0x594
-> > device_suspend_noirq from dpm_suspend_noirq+0x1c8/0x3a4
-> > dpm_suspend_noirq from suspend_devices_and_enter+0x10c/0x840
-> > suspend_devices_and_enter from pm_suspend+0x25c/0x3fc
-> > pm_suspend from state_store+0x114/0x130
-> >
-> > Fixes: 7da7fd7e66ac9 ("i2c: omap: wakeup the controller during suspend() callback")
-> > Signed-off-by: Andreas Kemnade <andreas@kemnade.info>  
-> 
-> I've queued this for v7.6 (after the driver change is merged), but I've
-> dropped the Fixes: tag locally.  If I keep fixes, it might get
-> auto-backported to stable, but the driver is not tagged so would not get
-> backported.
-> 
-The driver patch has also a fixes, but with the noirq fix in omap_device.c,
-this conversion to ti-sysc is not needed as a fix, so it does not require a fixes
-tag anymore, so definitively the right thing to drop the fixes tag.
+Since 0xffffffff can also be a valid encoded HDA command, callers
+cannot reliably distinguish an invalid command from a valid one.
 
-Regards,
-Andreas
+Change snd_hdac_make_cmd() to return an integer status and store
+the encoded command through an output parameter. Return -EINVAL
+when a command field is out of range and 0 on success.
+
+Update snd_hdac_read(), codec_read() and codec_write() to check
+the command creation status before executing the command.
+
+Also change codec_read() and snd_hdac_codec_read() to return an
+integer status and provide the codec response through an output
+parameter. This separates the response value from the error
+status and makes error handling clearer.
+
+Update snd_hdac_sync_power_state() to check the return status
+before using the codec response.
+
+This ensures that invalid commands are not passed to
+snd_hdac_exec_verb() and that codec responses are handled
+separately from errors.
+
+Signed-off-by: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
+---
+ include/sound/hdaudio.h |  2 +-
+ sound/hda/core/device.c | 69 +++++++++++++++++++++++++++++------------
+ 2 files changed, 51 insertions(+), 20 deletions(-)
+
+diff --git a/include/sound/hdaudio.h b/include/sound/hdaudio.h
+index 04fd4794bcee..7d9c034efc1b 100644
+--- a/include/sound/hdaudio.h
++++ b/include/sound/hdaudio.h
+@@ -155,7 +155,7 @@ bool snd_hdac_is_supported_format(struct hdac_device *codec, hda_nid_t nid,
+ 				  unsigned int format);
+ 
+ int snd_hdac_codec_read(struct hdac_device *hdac, hda_nid_t nid,
+-			int flags, unsigned int verb, unsigned int parm);
++			int flags, unsigned int verb, unsigned int parm, unsigned int *res);
+ int snd_hdac_codec_write(struct hdac_device *hdac, hda_nid_t nid,
+ 			int flags, unsigned int verb, unsigned int parm);
+ bool snd_hdac_check_power_state(struct hdac_device *hdac,
+diff --git a/sound/hda/core/device.c b/sound/hda/core/device.c
+index 6187ffaedbfa..d43c949af77c 100644
+--- a/sound/hda/core/device.c
++++ b/sound/hda/core/device.c
+@@ -219,27 +219,34 @@ EXPORT_SYMBOL_GPL(snd_hdac_codec_modalias);
+  * @nid: NID to encode
+  * @verb: verb to encode
+  * @parm: parameter to encode
++ * @cmd: pointer to store the encoded command.
+  *
+- * Return an encoded command verb or -1 for error.
++ * Return 0 on success, or a negative error code.
++ * The encoded command is stored in @cmd.
+  */
+-static unsigned int snd_hdac_make_cmd(struct hdac_device *codec, hda_nid_t nid,
+-				      unsigned int verb, unsigned int parm)
++static int snd_hdac_make_cmd(struct hdac_device *codec, hda_nid_t nid,
++			     unsigned int verb, unsigned int parm,
++			     unsigned int *cmd)
+ {
+ 	u32 val, addr;
+ 
++	if (!cmd)
++		return -EINVAL;
++
+ 	addr = codec->addr;
+ 	if ((addr & ~0xf) || (nid & ~0x7f) ||
+ 	    (verb & ~0xfff) || (parm & ~0xffff)) {
+ 		dev_err(&codec->dev, "out of range cmd %x:%x:%x:%x\n",
+ 			addr, nid, verb, parm);
+-		return -1;
++		return -EINVAL;
+ 	}
+ 
+ 	val = addr << 28;
+ 	val |= (u32)nid << 20;
+ 	val |= verb << 8;
+ 	val |= parm;
+-	return val;
++	*cmd = val;
++	return 0;
+ }
+ 
+ /**
+@@ -276,7 +283,12 @@ int snd_hdac_exec_verb(struct hdac_device *codec, unsigned int cmd,
+ int snd_hdac_read(struct hdac_device *codec, hda_nid_t nid,
+ 		  unsigned int verb, unsigned int parm, unsigned int *res)
+ {
+-	unsigned int cmd = snd_hdac_make_cmd(codec, nid, verb, parm);
++	unsigned int cmd;
++	int err;
++
++	err = snd_hdac_make_cmd(codec, nid, verb, parm, &cmd);
++	if (err)
++		return err;
+ 
+ 	return snd_hdac_exec_verb(codec, cmd, 0, res);
+ }
+@@ -1048,22 +1060,30 @@ bool snd_hdac_is_supported_format(struct hdac_device *codec, hda_nid_t nid,
+ }
+ EXPORT_SYMBOL_GPL(snd_hdac_is_supported_format);
+ 
+-static unsigned int codec_read(struct hdac_device *hdac, hda_nid_t nid,
+-			int flags, unsigned int verb, unsigned int parm)
++static int codec_read(struct hdac_device *hdac, hda_nid_t nid,
++			int flags, unsigned int verb, unsigned int parm,
++			unsigned int *res)
+ {
+-	unsigned int cmd = snd_hdac_make_cmd(hdac, nid, verb, parm);
+-	unsigned int res;
++	unsigned int cmd;
++	int err;
+ 
+-	if (snd_hdac_exec_verb(hdac, cmd, flags, &res))
+-		return -1;
++	err = snd_hdac_make_cmd(hdac, nid, verb, parm, &cmd);
++	if (err)
++		return err;
++
++	return snd_hdac_exec_verb(hdac, cmd, flags, res);
+ 
+-	return res;
+ }
+ 
+ static int codec_write(struct hdac_device *hdac, hda_nid_t nid,
+ 			int flags, unsigned int verb, unsigned int parm)
+ {
+-	unsigned int cmd = snd_hdac_make_cmd(hdac, nid, verb, parm);
++	int err;
++	unsigned int cmd;
++
++	err = snd_hdac_make_cmd(hdac, nid, verb, parm, &cmd);
++	if (err)
++		return err;
+ 
+ 	return snd_hdac_exec_verb(hdac, cmd, flags, NULL);
+ }
+@@ -1075,15 +1095,23 @@ static int codec_write(struct hdac_device *hdac, hda_nid_t nid,
+  * @flags: optional bit flags
+  * @verb: the verb to send
+  * @parm: the parameter for the verb
++ * @res: pointer to store the codec response
+  *
+  * Send a single command and read the corresponding response.
+  *
+- * Returns the obtained response value, or -1 for an error.
++ * Returns 0 on success, or a negative error code.
+  */
+ int snd_hdac_codec_read(struct hdac_device *hdac, hda_nid_t nid,
+-			int flags, unsigned int verb, unsigned int parm)
++			int flags, unsigned int verb, unsigned int parm,
++			unsigned int *res)
+ {
+-	return codec_read(hdac, nid, flags, verb, parm);
++	int err;
++
++	err = codec_read(hdac, nid, flags, verb, parm, res);
++	if (err < 0)
++		return err;
++
++	return 0;
+ }
+ EXPORT_SYMBOL_GPL(snd_hdac_codec_read);
+ 
+@@ -1145,8 +1173,11 @@ unsigned int snd_hdac_sync_power_state(struct hdac_device *codec,
+ 	unsigned int state, actual_state, count;
+ 
+ 	for (count = 0; count < 500; count++) {
+-		state = snd_hdac_codec_read(codec, nid, 0,
+-				AC_VERB_GET_POWER_STATE, 0);
++		if (snd_hdac_codec_read(codec, nid, 0,
++				AC_VERB_GET_POWER_STATE, 0, &state)) {
++			msleep(20);
++			break;
++		}
+ 		if (state & AC_PWRST_ERROR) {
+ 			msleep(20);
+ 			break;
+-- 
+2.55.0
+
