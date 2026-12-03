@@ -1,82 +1,119 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317833;
-	b=Zbj/nDYXArz+3huyekG8Xm9Vd2yJj8h0gY0Tyd4y5yvdfTsZ9lsQ1SvJCBkGqd/00iys
-	 dlTitU/sT40M5ZdH9VBJdbrj87gye0goy01nNyLtVAGeogevxVk4xZKUUwJRc0bQQ+Ef4
-	 WnziV02tFEY9dBNbLCAtwqTmABUzenCFjgSbSomxd7/PMQxZ9ocpc0zo35u6YHhDNSVKC
-	 RsLidw/fzn7ue0ut6HxqSdH3yLRF1uCFwZn9Rl1qZqdVW88smc/OM3TIKBGZH8dF3RC3s
-	 5I8yewTyD/j///6dgJVOWW+AtYVp7WNf9SGTrTRHGoPQD6Rr6oL38G7kf3DMa/81Xjg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317833;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=1ybTgb31tIAqMaYhIGvaDKEdnsCAw6qWjKKnHEMluMk=;
-	b=iHqdr/i6d5dWtTnJxPxjE9nBmnmQvDHYqxTgJrB5vND8p/eVlG0cSTzHRCPsglU5ZNMn
-	 N6pqy46negFZjtSU4EXqnBPOBYm0ZW8OInIiHtIPypk4v904amNxdRkwVpb8lW3EybAFV
-	 U0Snq+hICQwndjBF8WifKIUUVp3rxWkxTo4cSElWJGu2ZnygKygfG9C2cuE6LeEJvjhzg
-	 MJ6JmqKIUZpcciyWe2EI4qe08Lq7Kk0pcexIpsVb1cpQwGG+JRCN9oFY+UFnvurJwaMy2
-	 HrDqFNL/HRLwGtvoxxx3HA4tBA8GWOS2h/SR+uH1Z8iOsrxRbbLDtHEaK2dVfxF0M6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l22yf9Ml;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=116.50.60.190
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1796317850;
+	b=gLeY+RBzPbUjDt59T65IjIAGmH5mXL68KubzYEtG1LHHa0TSGm0eRLkqSPvoRyH3yT+F
+	 fd5siP8+2zpHA3/EQCfRRhHVFPBG4ERxy4Ony+Emps+auLGZsCp+ef3loir6up6hQQQTc
+	 qkZsE4qdVbpEQHsDtBBsjFZV9x5SD228yOS8/iXQclKApqHvRlQhjylltViz+qJejes4B
+	 3lksxwIItUoeNR8mEeQOjoXICef80nmYq+wXeclIQAKwhfLSxbKuTonik+9blcGq8BeIB
+	 uRmpyMB1LgrymT0ThmlzaTg6B/5YsNTuzfY8jt5K293W5NyQVTAo6SSRC2Yy/fHRREg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317850;
+	h=DMARC-Filter:Received:Received:Received:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:X-MailControlDKIMCheck:X-Forcepoint-DLP-Email:
+	 X-MailControl-OutInfo:X-Scanned-By:X-Mailcontrol-Refers-To:
+	 DKIM-Signature;
+	bh=h/KnnhhOCgeT6RC7FeBnAu9tf+y3ymXg9/JTR4+o4cc=;
+	b=ELrY11FywJUyUnMu60pnGyqr0cRm7zQYPxEhqbWuvOhM69G92XagKDmVi22yhNxJ5Kjo
+	 ybFEH8H5/9s4nupF8XY8g0LUgpLEuaiPyTaFrhh19VjRshSIwmp9DvVlNmAaBTrQUjWo4
+	 0/jipmp3YmUKcy4vClgHZYrx7pJqJUR7ARr+AMxlqP+mkXoDv9a2tPQFWNCvOZkxUDESz
+	 dJG4IxmDOs06+zgu68kfFVbkjdP/S8ZckpQaWSh5Mz4NuDRqjiMksao3GUuq8W9TxCg29
+	 wS1PZdJ/yfEXucQhG4tK+VIYETNNiaRB7NpBTXd/qPt3zx5MRx9Fs0QZ7BZbF2fVUBw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=lycorp.co.jp;
+	spf=pass smtp.mailfrom=lycorp.co.jp;
+	dkim=pass header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=google header.b=Tt6yPppH;
+	dkim=pass header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=kBl8FmyI;
+	arc=fail smtp.remote-ip=116.50.60.190
+Received: from cluster-r.mailcontrol.com (cluster-r.mailcontrol.com [116.50.60.190])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6B50606A322;
-	Thu,  3 Dec 2026 17:10:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6B50606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55692606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:10:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55692606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=lycorp.co.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lycorp.co.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=l22yf9Ml
+	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=google header.b=Tt6yPppH;
+	dkim=pass (2048-bit key, unprotected) header.d=lycorp.co.jp header.i=@lycorp.co.jp header.a=rsa-sha256 header.s=fpkey82084-1 header.b=kBl8FmyI
+Received: (from mailcontrol@localhost)
+	by rly05r.srv.mailcontrol.com (MailControl) with ESMTP id 6B3HAefG1611997
+	for linux-kernel@vger.kernel.org; Thu, 3 Dec 2026 17:10:40 GMT
+Received: from rly05r.srv.mailcontrol.com (localhost [127.0.0.1])
+	by localhost (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B3HAXWt1611767
+	(TLS bits=256 verify=OK)
+	for linux-kernel@vger.kernel.org; Thu, 03 Dec 2026 17:10:40 +0000 (UTC)
+Received: from localhost.localdomain (localhost.localdomain [127.0.0.1])
+	by rly05r.srv.mailcontrol.com (MailControl) id 6B3HAX9C1611763
+	for linux-kernel@vger.kernel.org; Thu, 3 Dec 2026 17:10:33 GMT
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by [10.82.0.115] (envelope-sender kenta.akagi@lycorp.co.jp) (MIMEDefang) with ESMTP id 6B3HAVXr1611722
+	(TLS bits=256 verify=OK)
+	for linux-kernel@vger.kernel.org; Thu, 03 Dec 2026 17:10:33 +0000 (UTC)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f04580de55so755495ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:10:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796317831; cv=none;
+        d=google.com; s=arc-20260327;
+        b=XkY3rTDatzU2eR4jiGya/OlPMyPYNEP8ZUXPuaBDGBJwwWmkTIZehTHweVvGFpGBJd
+         fwxK+heDAGxyBB70rc1tCcYc30jbL5l1QeMVBjBbcXZinCr79xp+L5Nqz7wchgBTyFuW
+         OdbM+9smEcWi07aVQ+Y8C55nBe2dlEYWyz44wzx1U7kPEPrcarYzq1UM2dbWeFme+umJ
+         P3D84jI1TJcQrR/XwTlSxA73hG5krNRO/68n0KdFc5KeoOUniTv7gFiWOi9pBmHmeNxP
+         s5bAgg4Ic0gs7z+j5tP1oJd8azltcbynkjpY28rDgEpj/ieQ93a9Ej7PR3FcsnqNzZeX
+         Z3cw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=h/KnnhhOCgeT6RC7FeBnAu9tf+y3ymXg9/JTR4+o4cc=;
+        fh=rftfPd++HxASdnaDBKvF3eKF8dsWJ+TGEF5rT/ZHgJQ=;
+        b=eXQ1TS8BWdUyzwnLD/VFsPRsD4XQ7/tyYT0EUDcNEmudQ4m2VWwtKDeLWdCsCPl7lf
+         QgId901a1CmtFMtKtqVBBRJeesPwdXReDxMvJ3OcDoZcloCVr9LtNeDwSONdJj99OqVn
+         cHYWxAKQE/cYkadYQwoE32DxqfIEIdHeMC2ZiDNs4fJ2751GX0n9H1gtZExNugr0zLfv
+         pe6COX0ArOhXEVMKbSScM3a/Ocb6kmDuIYQYMsMSSC6M+DE9RFFA7dWoTSwgVtYYznpz
+         8dcEhVfLvOjBIPSpEwTpoj0ZSt2SyJgraIFduJX1dr88Mi//+++A0cOZX+zbXhRyKN1b
+         0Rzw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796317832; x=1827853832;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=1ybTgb31tIAqMaYhIGvaDKEdnsCAw6qWjKKnHEMluMk=;
-  b=l22yf9MlQrsmiLCo4hpBpyMfsL55MkfYbEmwOJCXVH7S7xoLXchSB9Kf
-   x4nGrlQPi+kX3jmxVatfn58374asAywJohmLnUURKsZMRqmPBJTnIJtBa
-   xh1GQj/NsBZGuYfc7ffyi8TKBDnYgvaNUl+vpxiYhxksebAwzsBLTg1LD
-   l2IkAfBrzieURebT0alI4gY86t1hJhrITyEFTPBYpV6XF2t7RsdzuHgCs
-   xdeL6Q25HEOvS2a8gm1n9clkp8whe05v2h4YaaaCmZGzxCOByHKvuXxyl
-   YW2SPgY/XWOwfmN6xTQ0nwgXhemSB0IbvbNppwqy1oYNVUrUj3cWuhh68
-   Q==;
-X-CSE-ConnectionGUID: Q/Ge8BZ2TRmeSQNJ9hPDgg==
-X-CSE-MsgGUID: 33yqF3gLQHWrcHiPx7tIHQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5260344"
-X-IronPort-AV: E=Sophos;i="6.29,248,1794902400"; 
-   d="scan'208";a="5260344"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:10:32 -0800
-X-CSE-ConnectionGUID: tWXmJLuSRw6BRcn0AFL7rg==
-X-CSE-MsgGUID: 9r8vlys9TJSLldomGAohpA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="13720721"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:10:28 -0800
-Date: Thu, 3 Dec 2026 19:10:26 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Matti Vaittinen <mazziesaccount@gmail.com>
-Cc: Matti Vaittinen <matti.vaittinen@fi.rohmeurope.com>,
-	Matti Vaittinen <matti.vaittinen@linux.dev>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, linux-iio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/4] iio: dac: rohm-bd79703: Avoid copying chip-data
-Message-ID: <axGigi8EJnpqV17D@ashevche-desk.local>
-References: <cover.1796049052.git.mazziesaccount@gmail.com>
- <e6f29d1688fb1c567fa0d05533698095ecd8df2b.1796049052.git.mazziesaccount@gmail.com>
+        d=lycorp.co.jp; s=google; t=1796317831; x=1796922631; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h/KnnhhOCgeT6RC7FeBnAu9tf+y3ymXg9/JTR4+o4cc=;
+        b=Tt6yPppHMshVNUPS6nWT8wZDs8PrjCJE7AGwWlelLX7yjv5hy4s3xGDSoJoih9LqbQ
+         vkjHVljRXAr3/DU3eLk7OQPrV1jJ1n9rBjlwl3QZXEVoANcO00ChRPLeiCYXm839xOOE
+         ESEljTXkpsQNF+VLWHKM30OtH9MVdioW1PeNhTVeh2xXZMfUDl380i1OkqD07JZgz7g0
+         iyN6V57VxNrLumr9I2KivcdWOrirHhekjM5uct/85k0CGIeLqt9HoXoqp1ZYIK7G6T+d
+         7St2XzhnrltY4dL1nlPsqnYDgACcUrglhknz/DqJxoZ+Vv33aqcc/DxJhRi3vDqzfuZu
+         HnbQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796317831; x=1796922631;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=h/KnnhhOCgeT6RC7FeBnAu9tf+y3ymXg9/JTR4+o4cc=;
+        b=K5ZgfBhMBNLLbghYGk7qUSonCyVsz2+GmIn0zAYvE4qGCEa1vUGfG4N65dQJ3Kb/4J
+         98uIwwCZ4h9lUGbS3jP3V8WUhj8MrV1LQu6eMkiZazkmSJLs4VffiMS6RgoUBPLBtwbc
+         7KY+IpY2vLtJCq9G+7X+mZDwm9A1jpmbiD2/xj/Dr6QAQU9Hvn+xhMBjU22RWT85UvJw
+         bY6hygLpcs9g+Ln2XiiLoZynIbPJUzN1ztMmZMtGxxGbJOgFc8S/haIZ4lD+xpQih55u
+         HZrOCrl6u6WdFTC69a76s15gt0w0jJC9dRc0wk0/Nhtm2f4x6P1K5fnXZcba53fnRjmv
+         TMHw==
+X-Forwarded-Encrypted: i=1; AL+hErEsBGQwCxThGSgQosiMfBMl40XIhHIWQYyyJtOfRM55kWrJOXZO2spbQwck1VaVxE5hrqPuRFdDrmuC4J4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+3oVeTPFNz58Bev9SxBVEvMSEZwql2qbOmcKBH3skvKzrlW1eF
+	GMEBb7SOpfhSRa0vdaEmDrt7TDIBBrFiOZICviisfAtA15juKhzo1Uovjwp7F+7X7x+tXpkAaZL
+	bRf0P6WDUc24Wqu8GWDmhdKK6WjlmhqXIvyMZsxWzdN/Aax3g26/klmsjP0Lw13hlZoh1psti5T
+	pzSK/nriefflQZRPXCVgikGk0pZHb8jrM6Fqi6O8/MgQWkSlKEO5UmaIlZbnz+7Qq/ibpkByivv
+	9Skvg==
+X-Gm-Gg: AZFdTZdrDrabMr9AdJSUAfNKjzzH2Qte7G+s4SpkLfwJ4+p21ZP0QLDIvBMHRXujYPG
+	nDuAgA9wxkSY+MQs4UDxbeTEsBd2l9V6vt6lc1MA+au0SUP+9UT4e69Qlk/hR8mlz42LPnT7cMz
+	FNGar9UKoRtUyoY1pBhNEdlp5NWYAuHBlc9a0JBWQyQO4gjHC9V0Sd4GvY4e0=
+X-Received: by 2002:a17:902:cf08:b0:2f0:59dd:4d07 with SMTP id d9443c01a7336-2f059dd50f7mr440920385ad.38.1796317830865;
+        Thu, 03 Dec 2026 09:10:30 -0800 (PST)
+X-Received: by 2002:a17:902:cf08:b0:2f0:59dd:4d07 with SMTP id
+ d9443c01a7336-2f059dd50f7mr440920185ad.38.1796317830519; Thu, 03 Dec 2026
+ 09:10:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,34 +123,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <e6f29d1688fb1c567fa0d05533698095ecd8df2b.1796049052.git.mazziesaccount@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+References: <CAHAfc0cDXFSNcm-ekhMLjw6VfCV+3P_MfmxEFSXGvByjdMyrvQ@mail.gmail.com>
+ <CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1LN=6fijovzT6E0H55w@mail.gmail.com>
+In-Reply-To: <CAHAfc0e9QXPknL+safsVFdvcEFA+Q2F1LN=6fijovzT6E0H55w@mail.gmail.com>
+From: Kenta Akagi <kenta.akagi@lycorp.co.jp>
+Date: Fri, 4 Dec 2026 02:10:19 +0900
+X-Gm-Features: Aa3M54oYHviw13guLzhjMpWWJyNWTV5kS0oT3jh0HmkWTOZHRS0l10W8XLGcWBs
+Message-ID: <CAHAfc0eq5=YXpUKr5aQ-5aAUR1g+UGqfwTFn730ai33w=qKi8A@mail.gmail.com>
+Subject: Re: [PATCH 2/2] nvmet-tcp: advertise a 4 MiB MDTS limit
+To: Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
+        Chaitanya Kulkarni <kch@nvidia.com>,
+        Ibrahim Hashimov <security@auditcode.ai>,
+        Keith Busch <kbusch@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
+        gerencia@idkmanager.com, mlombard@arkamax.eu, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+X-MailControlDKIMCheck: cGFzcyBseWNvcnAuY28uanAgW3Bhc3Nd
+X-Forcepoint-DLP-Email: DLP-Accept
+X-MailControl-OutInfo: MTc5NjMxNzg0MDpGUEtleTEucHJpdjrUJCUJJBqHMb6JBNxxr/KdiuI8J7cTVk39YcgterBv2dAVfYKm4APr5evpvtaEW2sYA5z73GCt/Mvtz175F/nk+XAPoR09O8wjSo++RCATMo6DarFTZGNsIgzatAJ3N7i6bXx7tax3Dk+rDpxdZJK3paLmFT3dCkOerTKGtRRcq4AZDWI0HMPC7Tq4XFyoIzHYCDxVsNH4gcoeBB/TxnYySxgvWA9z+Mskj3fd7BGKHt/rcj8RqbnMokgIPyjELVhsYrXbKfOQWLSljxQeuatLTTp8QN+8Es+hC4Vdob99QncxAcSFc0rx/m0iyTdysqwLNgH6DPLX07/cftZnZ2fz
+X-Scanned-By: MailControl 20261030100711 (www.mailcontrol.com) on 209.85.214.199
+X-Mailcontrol-Refers-To: 6B3HAXWt1611767
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lycorp.co.jp; h=mime-version:references:in-reply-to:from:date:message-id:subject:to:cc:content-type; s=fpkey82084-1; bh=h/KnnhhOCgeT6RC7FeBnAu9tf+y3ymXg9/JTR4+o4cc=; b=kBl8FmyIsHezqQZBCiKC1eDHOCtyc6HG24c92FVpe1hBUctz0hNBTRfkiAKuioLmQmJHRJ+W+YApbe9vCgPUwOJohDW+tDbys9UxxqzxnshnCq84qoAY6NYDlu+AdPZVcOzcAXunaeDSCmSuCpF/cQK6CtvHnAGU9wsfyEi8dWJcxElPLCukHqVGVnc9xGYzRPO38W5A8e+ecNExyZJVPVAwkHfMG3CuhRXzLOM5bWysPGwuOSZXxq40kleUnJamksv2adMksVcJXxs6aRABeGsmgcWeysbtZVjUsS2/U7se937UHLk63iQ98OScrz8RHulPejyl9dCNeZP8SBCtRA==
 
-On Wed, Dec 02, 2026 at 03:39:08PM +0200, Matti Vaittinen wrote:
-> 
-> The bd79703 driver data has been divided into a static, chip specific
-> data, and to an instance specific data, which can be modified at run-time.
-> 
-> At the moment, only the instance-specific data is usable after probe,
-> and only chip-type dependent constant 'num_vfs_chan', is copied to
-> instance-specific struct.
-> 
-> Upcoming support for bd7971x family of chips will introduce a need to
-> use a few more chip-specific static values at runtime. Copying them to
-> dynamic private data struct would get wasteful.
-> 
-> Save some bytes and minimize data copying by storing a pointer to the
-> constant, chip-type specific data, instead of copying all the values into
-> the instance specific data.
+I'll resend this series as v2 to correct a malformed Fixes tag.
+I'll also add a Cc: stable tag to patch 1 to avoid context mismatches
+when backporting patch 2.
 
-Despite our discussion about SI unit suffices, this looks good.
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+Thanks,
+akagi
