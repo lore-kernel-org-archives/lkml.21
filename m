@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.227.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307667;
-	b=XMu+1hxNnrEGRn7NXHUL1NZwR9C4J+0SIdoEPXrkbVqIcdXxY/pMP83aWoptEsU/U/xt
-	 36w1V4YayPpRQipl1+VywFzNMnd3JY0S6AMDLcJavfDf4vJS+fFZE/SzfD7grA/FQE4Pv
-	 HxS8JFnl8MWogYIFxToUpE+2oWHNa4yFY9CvOPw8pzWmYDh+92Edq7/pCj2NeiZ3sOQ+Q
-	 odUGeFPHJHTin+dvAE6icahVrAnLXwvb7mWj7cFuoxVZ8bz+CJ9d0kI4rWlT5eo18j2Ea
-	 mUa9Ps3xI1UHrQVtMd7JC3Eq6K2SrgFWPZ3wU3nlrSVkTVs4werowL0q/BAndKnUddA==
+	t=1796307695;
+	b=EAKNQpgqX6gkfOiVT5t8Niqx68eGs5QMPfYZIT7T+eREDUjJCmERhmYjafrMFlYqvzIS
+	 2Gsm4QHuQLNi//ex0aPxfu4gZhKXw36J9P4B3cQlPstNJ/zwE4+yiZXHA//Iw1xQWLbVe
+	 1PRoTprPuQNxFlGHBKj8Dg6nfz0KccX4Eb6gH38+1AqDH33ztmd4oH/SGHCgZE5HrfjUH
+	 SUaFArb07Latti/bnOJHg6ZKYsT16/vOeYGGmBcQJWl6owu4mvELvNwdsjxhCjRMG/KNm
+	 KU1s688RXMqmwsd8XcQkNnNKSvSY+SAT+/fS5ncQgjSfQvYPiV8hoQJi7CqGGxSKufA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307667;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307695;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Ec92T1MWsIHA8L7kMcpj1ga9YQjSfsa7bmifS9nToy8=;
-	b=DJRhZtiKPPWiPpau6EL7yBNZOuW1dKm1Hwl+jYgPqlNL7PKB5KHLuj35A3Kjph969JLh
-	 UZu/xIrNg6RXRLrUSp3FbFR+72KWx4X1/abaoTrLIcmblo+XYDOsUOHh5gASDENW4VRFD
-	 7nL9U+4VY2v+PD14b5uTRWTWD13DfX7LwisvE7b5HpQkuQELCaCXxKSLmXf+vWrXANjCI
-	 SBivZlD3LJlJIrfHSqPQAi6HOE58F2n7mgfhMB/Hh3gsDPjYpQao3m0Orkvr7mK4+DtS/
-	 D+nVvDaPIg14G8vxdDswBn1r5eotqxTpCDDWZrkbSxuJKTHNNkqQcEzemXxQQGup7JA==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=eI8DgFk5Px6TSF/mqn0+efAcQOKEaPNjpohy/7mvHmI=;
+	b=Gwq2IVakTdKFL8m7gy6IbdyEq1gEp4OvCjYUxvIJ+5H9uzaeVC/GVi5EPOhLpg717xK+
+	 ochA8ykhnT2Dc2RQOAwbqegjVEDncWHh3rqa6LZ2GSlAA13Ot42246EUxs1wScp6VpY3k
+	 eMJ2DhhiS2SSrJceAvZnvnAGCyiUZSpYVKXItqIo8I8Ro6J+6W56ECKsHJcJfruji9iOU
+	 axIrNNPELamDZE1F/x3DPoBHvTl/9OAbAA6VbMflIUWbwB0CZtLyZIUseOnpvnwHSLCV/
+	 rWM52HkDDE9rcadBYiGf9zATXlt6hu6eMxUhoea8lRASuMXTKcW2E2ulIec19IViZvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhHx+NIq;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=je61luG3;
+	arc=none smtp.remote-ip=74.125.227.133
+Received: from mail-pj2-f5.google.com (mail-pj2-f5.google.com [74.125.227.133])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D163C606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:21:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D163C606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0C1E606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:21:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0C1E606A32D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NhHx+NIq
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-48e47347279so8902603f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:21:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=je61luG3
+Received: by mail-pj2-f5.google.com with SMTP id d9443c01a7336-2f03335ec43so50508475ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 06:21:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796307665; x=1796912465; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Ec92T1MWsIHA8L7kMcpj1ga9YQjSfsa7bmifS9nToy8=;
-        b=NhHx+NIqJpgWKjSapIAaqNyQe+dkfTF8XF2Pfk0gKW8vgTcJyOTWTjZ73Pww2Iy74W
-         1fb0f9Hr7L8j0Bh1SoZ7j8CrJl1O3xRktdRYS8zdqIHAtzhzCx3wwWexYnKbywJfx3RX
-         ApPPZLbiRA4v0KSVo2C0+JcGfimtLfI0Da6EnG8hJ0YxIPf+cAq9iMH/UftUUJgHxGGH
-         FvVM57Fj1qrLxsgF7piBRe90lsILKbNwam2sLt5b8iZBxKdnh/FWVbWxwf71ib08G3Kz
-         expbG1lHc/9yX0oKiuhlwbgebgBO30HUfDsTkriyJx9lvBFDIaZG8ycz3Z72LslUa5oJ
-         s4OA==
+        d=gmail.com; s=20260707; t=1796307694; x=1796912494; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eI8DgFk5Px6TSF/mqn0+efAcQOKEaPNjpohy/7mvHmI=;
+        b=je61luG3QkT6TOIE5p9uTNKVfAwyPAEkhchlKZ7u2vx6aYIT48+LjFjrAmlLrQog4E
+         /GmsVEcj5TKiII8kc1pwzk6fQd4RIXHYLdlWGGM17Dc3xJNFHltf3vB9kKJDW9rouJVl
+         utrVz7VSPQcLt8gkzkVb9N/a4vVnCw1DMUMnPm/TagPSTciVoCFkBPwWTsNaUufCHsZy
+         +30+2H9H9EpIXWvKV1VHvhDbZ6yAuqL0qHTKCBMsVmzanreFrq9ivDGQtReOKM7wwLna
+         iCRbfLsJqmd51iybRtmBA96mjF1IP76GGBcy00whiXqtHfos96aiTyJtozNFfUcz8lMR
+         FI/w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796307665; x=1796912465;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Ec92T1MWsIHA8L7kMcpj1ga9YQjSfsa7bmifS9nToy8=;
-        b=NCOSYfYzX/gwKkfWzkSLDrK7cfwxSGVMG382eBsU3YzbXeYNjIu+PsRnxCx4Vw+QYb
-         yYBSZOp4GzW8oizpIIs/VZnGnNzhz+3t7szED/7HjgeTMbAVbbdXBJAd32EhlFwWMb5o
-         eluicehL01gNzaHxcQmtun2YqZKq3phVpqz8459rNTnztHE6X0+d1KpcSFSdpbeu7C6S
-         Am68+YTlMqHCm89vfqNLwcXl2qDeuIZ0YgzLNGaDtmQfHXs3qyqd/0iPM0YeOu9AKBzD
-         swWQdu3OXoyQwkfnPKyUcgI7QE8gBZ3gNIJmcLRC0U5pJcX3RcLpk8z1qcQILt1m8BYT
-         E5gw==
-X-Forwarded-Encrypted: i=1; AL+hErHB4mvy4CyTVKEJpC4F3ab2C/57zXRIuV1Rom/DqLhGDYA8sB1R8GoXh9/3zLJ9NOm0VxLIiP9qmK6QbBU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9tGeUgfXnALQnmrTBJs9tCAOG5l9Sk5SmJWHB2FuMATjerv7ye
-	a3Z5fSUe/MHcAajwaDrZ4CyujsWbcB9NfR0DkCZrQLIR6nx3CB2dbuGq
-X-Gm-Gg: AZFdTZdFrY+lSGfPu/FQOh9R2eNzKNbd6E4xcWnsKxoaW5wSr847pwPwrKx2iJbbhjy
-	HZ7EmNpXG/QT3DdmSSWfzg+VPWx1b4QKohiWDwLkWeh8LlE/bCPXQ6UIMOwJ6HrRm+0cgqpJlGj
-	b92iyMUF2oeoUePQUVTOCmndfEbmJU3wtyOXcJmMKOIcZG93WM4e9W+yFfoxeIFQnRv0f+xXa2Y
-	oB74LW4HwtyL+Z4ExQZIJMgQtgxxcRkzjZVveuF3+gEpHl+HjhzDLXt8pDxPb4EisNPFLYpRQ2V
-	Iw2oag3yWrK4n6Nz3ukPuK/0IYDUfyiETv1ETs5KS4m/QRboFVi9k84Qjgj/QJGrTKB/RbYEAiA
-	xffuXfGY5NtwUEgSZR3HBvUd64odZbEhZhj/tiSl7RJxJfmKFC+FSHDx+CTC6+tt5FUmZlj1b3O
-	SnmFaNRZaY3yh9G8gWsSGLy0FgTabCA5B0dSVNdM4rBJwv4HluIiAR/uYReMnVVUw/2R7Z+cx0P
-	hCCEHU9xOjLlHc55VgGVYHpnDG/B7kY/O0t7s+8N7gF5PCdc1Hkfs3mFpgJ0B29h1LzH/Urk2l7
-X-Received: by 2002:a05:600c:4f4e:b0:4bb:6c71:b268 with SMTP id 5b1f17b1804b1-4bb8882672fmr894291285e9.6.1796307665267;
-        Thu, 03 Dec 2026 06:21:05 -0800 (PST)
-Received: from krava ([2a02:8308:a00c:e200::25dc])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4cea296f852sm6487136f8f.59.2026.12.03.06.21.04
+        d=1e100.net; s=20260707; t=1796307694; x=1796912494;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eI8DgFk5Px6TSF/mqn0+efAcQOKEaPNjpohy/7mvHmI=;
+        b=T0oJXQ2+FnZ7n3sGelbLPRD6oi1nXXHbxdYQ/LBnfMoqCeuvy0CbWYxqEL+xNueDsw
+         iLX9bbkvmrnIDY9bpHHK5pq2MBh2Kni0ktRtqgzLYRohCALdVIOez9/3SY2DxZ+JEnXG
+         aVE+H0lX1EShD6Xgb4i0DHQpdxIaGClQSTWe2zITMlXpx9VLdVoxa71S+Xxu5cUB3amh
+         7HFLw7kT2vtX+XTyFpsNRycXzBzwf16/iLbsN2Nkhz7gRwJ7OZFsLjj0YcFUpik+vPXS
+         ABRIst+MCF7uFB8LK3FAL61PgnwWRzQQAoxyRBNHq+JTyxubG/ayefgxWfaOt1CXNkAu
+         7w0A==
+X-Forwarded-Encrypted: i=1; AL+hErHJ9HFGFbNRpxUdsdWEFlwvrsiCQYEABepVuIP4DB9lUK6lNgopEgXXgT4U3mRndIvnR522THb5koplknA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/bxGcNpD4rhxcWrtr8JxVu1cRgTaEqrELw4QMYDuHS4C7FvNq+
+	n4q7a6Dn0VepHHachcAlU8t9fF3R+1iJ0LrD3MuIFJdgEi9ublezpgA=
+X-Gm-Gg: AZFdTZf8IYXg9L+c2aU+ujbGWQYFh/iRQbiqAYapumg5tQVCAliTwGyGZPehhe4li1K
+	5WXC81LC+lUV9+bSpuSOMZlMZEP6f+CJmncRIUKwO/qZhT9pXWoSc5WAp6b9yI5so6G5Ows8kOK
+	M6SUsTBwyD3ddzWvpy6PsAfbjZ7ZeOeP4pE3WoYLvONLJ/5ZXXk3At7kh49DERmFX/5l0ec4qGu
+	ZfZ1Y6fRwh84aKJs9L9Xw32SP18AROVV3v1PU6pfy2YGB0l5Z+d68et8eRbeBw+pldyLUMzrC7r
+	nKP/sGtrTbiLtJHK4g6epHzcN9pKUaDCljXqnxtXbKUwUGU9Z1D4m4FBySGSnY12uJPQks1kwUl
+	SQu4Vw83C6HopUJ/tuxMLrZSpQlX3+IvbI3Thm/g8m4TN8u/JVDP8UgGMQJ3MvXCvnT/QYXnLyc
+	P6z1HJfvYljwicDwiDA3jYlR3Hx+fgTZnFwkWVCA8eCaY9R0YTlFXRVCxbANadvSdrkpDTCzX7G
+	DMaHenD0kRCtvDf4jOGjXIjQL39BtMnzsTQ3JHxXI0gaFZgqlL0OlKf/BLlIQNLYJPQYFNGXVMe
+	BT8M0nFqJSr/IukrA95C
+X-Received: by 2002:a17:903:b4b:b0:2e2:d09f:d770 with SMTP id d9443c01a7336-2f03f18fcdbmr475343925ad.26.1796307694066;
+        Thu, 03 Dec 2026 06:21:34 -0800 (PST)
+Received: from localhost ([2a09:bac1:36a0:40::243:a1])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f0dbe86sm221141595ad.32.2026.12.03.06.21.29
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 06:21:04 -0800 (PST)
-From: Jiri Olsa <olsajiri@gmail.com>
-X-Google-Original-From: Jiri Olsa <jolsa@kernel.org>
-Date: Thu, 3 Dec 2026 15:21:02 +0100
-To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
-Cc: Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Masami Hiramatsu <mhiramat@kernel.org>, bpf@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org,
-	x86@kernel.org, Song Liu <song@kernel.org>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Quentin Monnet <qmo@kernel.org>, Alan Maguire <almagui@kernel.org>
-Subject: Re: [PATCH RFC bpf-next 07/31] bpf: Add support to attach inlined
- functions with kprobe multi link
-Message-ID: <axF6ziLLbpL3zG8d@krava>
-References: <20261202123035.10335-1-jolsa@kernel.org>
- <20261202123035.10335-8-jolsa@kernel.org>
- <DNAPZFULRRWT.3G4DOY5KK9616@gmail.com>
+        Thu, 03 Dec 2026 06:21:33 -0800 (PST)
+From: Murali Krishna <muralikrishna2444b@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: Murali Krishna <muralikrishna2444b@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Hangbin Liu <hangbin.liu@linux.dev>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Simon Horman <horms@kernel.org>,
+	netdev@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v3] selftests: net: add tests for the QRTR socket family
+Date: Thu,  3 Dec 2026 19:50:01 +0530
+Message-ID: <20261203142024.15053-1-muralikrishna2444b@gmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <179630210271.3146.11727363632224442979@kernel.org>
+References: <20261202120303.257866-1-muralikrishna2444b@gmail.com> <179630210271.3146.11727363632224442979@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,27 +108,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <DNAPZFULRRWT.3G4DOY5KK9616@gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 03, 2026 at 01:51:38AM +0000, Alexei Starovoitov wrote:
-> On Wed, Dec 02, 2026 at 04:30 AM Jiri Olsa <jolsa@kernel.org> wrote:
-> > +	if (!kallsyms_lookup_size_offset(addr, &size, &offset))
-> > +		return false;
-> > +	addr -= offset;
-> > +	return ftrace_location_range(addr, addr + size - 1);
-> 
-> gcc moves unlikely paths of foo() into foo.cold, which has no fentry call.
-> An instance in foo.cold is skipped, though foo() is traceable.
-> With the strict flag from patch 14 it fails the attach.
-> within_notrace_func() handles this case since
-> commit c7411a1a126f ("tracing/kprobe: Check whether the non-suffixed
-> symbol is notrace").
-> can we reuse it ?
-> 
+On Thu, Dec 03, 2026 at 12:48:22PM +0000, netdev-bot+sashiko@kernel.org wrote:
+> - [Medium] qrtr_endpoint.c gives the fake /dev/qrtr-tun endpoint the
+>   fixed node id TEST_SRC_NODE = 5.
 
-yes, I think so, it's better
+Agreed. qrtr_node_assign() gives the tun endpoint the id even when
+another node already has it, so a small fixed id can be taken for a
+real remote processor on a Qualcomm board. v4 still has this; v5 will
+use 0xfff0, near the top of the 16-bit v2 node field.
 
-thanks,
-jirak
+> - [Medium] qrtr.sh passes on only the binaries' failure status, so it
+>   exits 0 (PASS) whenever nothing actually runs
+
+Fixed in v4: if no test passes and none fails, qrtr.sh now exits
+with the kselftest skip code.
+
+> - [Medium] The commit message says the suite covers the CAP_NET_ADMIN
+>   boundary, but bind_privileged_port in qrtr_sock.c does not test it
+
+Fixed in v4: the test drops CAP_NET_ADMIN itself, so a single run as
+root checks both sides: with it, binding a low port succeeds; without
+it, binding the port just below the ephemeral range fails with EACCES.
+v5 also checks that the first port of the range is not refused
+without it, and only trusts capget() in the initial user namespace,
+since capable() checks that one.
+
+> - [Medium] The qrtr_endpoint.c header comment (lines 11-12) and the
+>   commit message say each frame is malformed in exactly one way
+
+Fixed in v4: zero_size and unaligned_length now fail only the check
+they are named for, and the comments say which checks cannot be
+tested on their own. In v5, size_exceeds_frame uses a frame that only
+the size check rejects when size_t is 32-bit.
+
+> - [Low] Since commit 3b536db8fb32, qrtr_create() in net/qrtr/af_qrtr.c
+>   returns -EAFNOSUPPORT for any network namespace other than init_net
+
+Right. v5 mentions init_net in the skip messages and in the comment.
+qrtr.sh does not need to detect it: as root outside init_net,
+qrtr_endpoint still runs the tests that need no socket, and a run
+where no test passes or fails is reported as a skip.
+
+v4: https://lore.kernel.org/r/20261203122145.144381-1-muralikrishna2444b@gmail.com
+
+pw-bot: cr
