@@ -1,79 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796289307;
-	b=hYqku3ncFiZVe8VKJSRsnqkK/3ddnbYbL/ZUAmtF6HufYXyYWsjGinQDs0Ys89boKbos
-	 Ajh2sbkd1bIUu3Q6hne4MqrlzASn9EhTUXcrc7m23F4IZl2TV8EembRhYWk+kn701ULBY
-	 ugfh2oCyOizcrRW9UBncA9CWrSSUesE2h7mJ7vM4psvngO/y+31eYyEBZE8Z6ziDAeGVq
-	 x+aZNGIpCAUne1l4ggvKnbXfn9kWR8xzc+Sqvi9bfBgFSQYySHd7DN15/EpprKeiErVen
-	 91Lpp5MIsTePN7Uf+XJwiCjYrdQdv5qsujPo40bEeAlo9uVTQZXfwO1euy5FsK8N77A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289307;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Us6FmfgGu+K5EbrSr40Xy0siF7ZaRKe/39s6Btl8ZYo=;
-	b=qcQNq8tgW5er1+m/JpGBepXwByBwMRWnphdE/bOgbC5J8ny0bP8/XKQuQ6y2vRGeeGlk
-	 QrMOwG5JRRQ2o2H4lPTwebSsVRuU6tF4GTNyRplTG2YUg6IvKqaamwSM4WUy4ati3E19g
-	 NTjFmqxr4Z0Bz1a2CW2JtXUUCX6JPQ43PM7LgdhEfBxhsq7kIzu9jDLuJopHHy4A4QVsb
-	 jnJFTdEbMwhey7vQXqxhzhduYjLCtAOFG6gtrfFIgSE6vIvOzsfynEcd7s6YH4Ni60ZK9
-	 MFRm5WVpSrb+ofVbR8PIBmJ3oWRFNl/Fy/pjtKA35Qkm6m6WxK2ADW56bnfvN3m7HXA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIpWWG0w;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED7C0606A689;
-	Thu,  3 Dec 2026 09:15:06 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WIpWWG0w
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796289306;
-	b=rFhr3yldgzFtja77ccVaN0IvlfB7BNyrvc0VeLYaeZy5E69qsqGC9E4kVcfWtb/DRw31
-	 /XOtT0Jjy5kTEPMbn8M/5mCaJV26t0olAd0gQfTIm6asulVhnRIVsPJ0S8INuoCkB18sM
-	 TNFUgTBd0+igZ6at8XynOoSsif3ptfxzTfDCZi6oaI3SiGxFPLPg7lz6VX95dHxc+soFp
-	 UMz/Xs9zYVsMuZJtei3CZORkXW+hvY8J7R3Hl1zxH5vzCNHuULku58qRgt8yBPx4eatDP
-	 zo8WyJCkalbfSS/Pgjwq4LBNJEij+tpH+W1YLNpjiwNU771BgxyYvroItSzd+In7Xrw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796289306;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Us6FmfgGu+K5EbrSr40Xy0siF7ZaRKe/39s6Btl8ZYo=;
-	b=1SVbQeZ5yq0ku2NJxuOmMwF46vvAiYDv5mXvD5qxFWkXzEQyGyN9mFVH9GM7ImgYMFa1
-	 4AEjhMko9gB0qrM4SXtq0IhfGNMC50YQWd7KK5zc1A6bx4cThycdtcVtllt4wI9NfdHAG
-	 ipD2uBXeYzCgI2Rnrt3j+3NY/5KVaAevnIJE+64T7vWi01VzNC8+CWDSbMw5xTwdmE8oG
-	 3WfAYxcYj/nmRpgRg/Rh2W+iM5VRovBsK8gcGiU8YdGGrC2ZzP4f72FUrNEC1R513Xqdo
-	 Ud2NC81+aE+fJaRRuVDnfU+lnngMW7sLa2jFswiyDIRQR27mu6EWWFh0G0i13O27PoQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.97
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796289308;
+	b=YE4ZmZttVuwm4StJU0tyR5CDeHvKeh5YDYpupPybag5Vk4BmyY00u94UXUA+XcPxoKqd
+	 PTZA35hulAJkLGWeKryWxZh+gcIYi/i/qvYc1jYYCsO4dbVKL35quvBVYIcCLvobpq6MQ
+	 mEWVuBfktTgt5PmJZOWz3CoH7dy7l6L4wWw1n0fhGNnaBaVdCwij0w8Jhg5XxcRycbJwK
+	 YmPyoRffHGs+F2Bt6lJ8nuacuByf6OVLUuPR3cnjls5QcYss0wRWFKcE7WNEAH+KhYaK0
+	 5dAqWasx1+mIn68tLgqfJm0wUNMPDFXw7e5Vh2RzYwtyiYMdrrSYJk+vEO5lOmPQduw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289308;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-DetectorID-Processed;
+	bh=PGEh0VQVrzymzhGvaPKevF2qNB5FIBo0Nd3S6bykFxE=;
+	b=oinY8Zivq5CGWtI6NF+sFCk8Grxz03D/lRfRetdMVz2EacIN5p9C9DUY7joVSRK8sMQf
+	 CL2vQbEfHYNnS/HmvYx9wPBE6njODKt1t0f9Rzm7Wcxha4DjIWp8FD5ussgFQ0qVM4rYN
+	 af+r0hSC31piEX99CspTMCz+S+XAoDnBw6SVpyKl3X4LF2MXi7tHVWnXEDkTyGsOnmpx7
+	 nrcU85y205iRisLmCExYlcae1TG++sugzQdL5OFjnss0wMBBepu9wf5e0cDm3Iebf+K6H
+	 Ek3YfiIjQTHeTLKHRRUgTrQkgQkUe+cdK5Gr3F7ra66rmnKbvIdkXjtkEtfYoxMYpUQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LUyvKzvX;
+	arc=none smtp.remote-ip=209.85.216.97
+Received: from mail-pj1-f97.google.com (mail-pj1-f97.google.com [209.85.216.97])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 093061F0089A;
-	Thu,  3 Dec 2026 09:15:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796289306;
-	bh=Us6FmfgGu+K5EbrSr40Xy0siF7ZaRKe/39s6Btl8ZYo=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WIpWWG0wHzk2h8fVDMqwhoh9zPxzJ8mKe0WffloSJf8E5EjLvtNO2ufICHiyVPYHg
-	 ff+TiYNdzTbcadgS2JgKTy5N/yHhDofRAl5f2a6zM215MEwrj42YbzxO8m+Fdb9SWz
-	 wSqt0PnNYKJLUNZu2LsbSqYXdtU7aThBXq3ajrCtW+t9cNXUOq3L9IEYx/zBAc5c6q
-	 p+BcY7ibvzdjdeuWrbBrUkK6CN2dekVvXAMAZcFpMdbWKMbVSZWf6Z28UMcgxpLeXd
-	 RMoOd6esTpmt0EFYSclVv1eEr4hICOoW3z3LgttnlzOlPRdbam696eDmATN8vC4xbQ
-	 0hTISa3Mk1b8w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 7B5F14F8C3;
-	Thu,  3 Dec 2026 09:15:04 +0000 (UTC)
-From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
-Date: Thu, 03 Dec 2026 04:15:09 -0500
-Subject: [PATCH net v3 7/7] net/smc: skip the urgent byte when it is the
- next unread byte
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BDFE606A68B
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:15:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BDFE606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=LUyvKzvX
+Received: by mail-pj1-f97.google.com with SMTP id 98e67ed59e1d1-3b59bcb3301so423343a91.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:15:05 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796289304; x=1796894104;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:dkim-signature:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PGEh0VQVrzymzhGvaPKevF2qNB5FIBo0Nd3S6bykFxE=;
+        b=XrXxf8ow0UP/qmc8Fg5IC1f81RFX1ljO6IZU1UmirGhUhuNX6L6QKPPm7gyZSZQnKc
+         ckPBikkzeBKuatsoZXGwWvK8tDhqPQZdqeUZ32FOMPMuHCVH65WN3R/8Dc6gapflYdfC
+         2k9ZEws4jHlyLKUfO3IGBGicRkaZwueBj0+owSrvJijWm1LJ2GKkzyUTdN6J2NS4KgDW
+         UWNiv69jmyxAwWkAYoNhizdBwR51ymUWJ6Dkpd7v1U85RAYCepGxr3qlcIHlCfAs/StW
+         1h4Mq00DxxVzqXEHgicfga2HmH+nE4AcEyYMZlk07/i+yyncMMsnPTHEiRcNcpQVg7vC
+         gONg==
+X-Forwarded-Encrypted: i=1; AL+hErEhcc7Jx7OylN8y064PYZqhzgjcw4wgvx/A8ruhQ6zfSbohEs1JKO6NvK/sGWORoCYSna10vpqmaUmN1FA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z85shcOFpd5fvn6JHnyoqKYnSgzstIv/c9V4RHANQ+VO6X2ILDM
+	sp4YadHDFFCkmCoWPiflBjUhjo3wIl86gYoP5FyHx9pM+M08vUIrbgur2ueBtnMWYoROPLqaz6h
+	eSKRAnfc+YTElsiMPR8WEM8EKKbnnFGWpG8uS+uaZUTcp+QkvV+SH0clAReXVEOQ9jYrQL0qB1+
+	9wjuhmE4Nqbp96oBxdMw3oBQjeKTozuvfaQQcoid4n6QoaplhXHVzc2itJj8mxUYAWzpRcVd4Y4
+	gMlj0WKpL4v4K+GDAaE/wGSaA==
+X-Gm-Gg: AZFdTZfItYlHFW7DEe5RNCX2HQ7sTC6e6GQ94kd1pcD4IDpGnHBk2f7XQ+8StYSvlVo
+	CJZX8loF6taDFqHs5beIi5GFKy5UfaEAzb7svwGCy+gUYDApxOfONqOS1BGhu8IcfP6XO7C5Slj
+	zSn9EYhM3P2GQXr/EOx1JrR8SkcWw8TqBgyCdL/TfXyAkZv8wYPaIoj8Rzi4JReUFKJ9w4us9ph
+	pWk5E+eJ/iR2PsGpHotb8+9Qdq9dsqJ3ZbbF49SP2w0sAFskYw0KClTrN7sNcOP879o3RIpQ/72
+	FzGSm9Ovm9ISD9frBnJ14Dx7MtcaK0DFlS7yeOnuWnvK+51uLaeR1OEoEUW9bGg0bn5XW5OpJ6B
+	AxsRkuFL6c5IiuCyE+oUO1unYTO6civ1wmBCUPTmsvT4OlAxKZRBGM1HHh1tRfk/OWZBj0H8ObH
+	IAh4PIEi5DtJ+BUfwIBADQrAcTeIBT0uix0+rvaPScdg==
+X-Received: by 2002:a17:90b:548c:b0:3a8:337d:228a with SMTP id 98e67ed59e1d1-3b5cb5f361dmr954945a91.6.1796289304224;
+        Thu, 03 Dec 2026 01:15:04 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-123.dlp.protect.broadcom.com. [144.49.247.123])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b5c7aa4d11sm1431933a91.4.2026.12.03.01.15.03
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:15:04 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-55bb7f70b06so15993701cf.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:15:03 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1796289303; x=1796894103; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PGEh0VQVrzymzhGvaPKevF2qNB5FIBo0Nd3S6bykFxE=;
+        b=LUyvKzvXptty15oTpKVjbe52EpVELadFH40Z4sPWhDHNUDixfD1iMmJ3HXWiaZ4BkP
+         GOqGeN03vDl4B5G6I5H/R62UvwMxY7yJH8NwDAYRBaRH9UkiaH2IPxVT3y6rCtUcxgqL
+         mcLi4l/mUVV0ICgXt1bm0qKHkBjNG2FF/vAyU=
+X-Forwarded-Encrypted: i=1; AL+hErHxNAOPXnDeGgdL29x8H921cFLik72Kk0LaQoFXAtGhyExCsBm5bc9yNaBcLCd+ibcPpK4AA5ZJE4MNSLU=@vger.kernel.org
+X-Received: by 2002:a05:622a:3d0:b0:536:6013:be8e with SMTP id d75a77b69052e-55e280318damr23200151cf.1.1796289303041;
+        Thu, 03 Dec 2026 01:15:03 -0800 (PST)
+X-Received: by 2002:a05:622a:3d0:b0:536:6013:be8e with SMTP id d75a77b69052e-55e280318damr23199911cf.1.1796289302610;
+        Thu, 03 Dec 2026 01:15:02 -0800 (PST)
+Received: from bld-bun-02.bun.broadcom.net ([192.19.176.227])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55d784517casm356148441cf.3.2026.12.03.01.15.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 01:15:02 -0800 (PST)
+From: Arend van Spriel <arend.vanspriel@broadcom.com>
+To: Ragul Balaji <ragulbaby@gmail.com>
+Cc: linux-wireless@vger.kernel.org,
+	Arend van Spriel <arend.vanspriel@broadcom.com>,
+	Johannes Berg <johannes@sipsolutions.net>,
+	brcm80211@lists.linux.dev,
+	Ho Jie Feng <hjf3108@gmail.com>,
+	brcm80211-dev-list.pdl@broadcom.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH wireless-next v2 05/11] wifi: brcmsmac: round short-GI L-SIG lengths up to whole symbols
+Date: Thu,  3 Dec 2026 10:14:40 +0100
+Message-ID: <20261203091446.3360602-6-arend.vanspriel@broadcom.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261127061147.506129-6-ragulbaby@gmail.com>
+References: <20261127061147.506129-6-ragulbaby@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,108 +117,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-b4-disp-ba1ad55e-v3-7-6834ff90c5d0@proton.me>
-References: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
-In-Reply-To: <20261203-b4-disp-ba1ad55e-v3-0-6834ff90c5d0@proton.me>
-To: Eric Dumazet <edumazet@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- "David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, 
- Mahanta Jambigi <mjambigi@linux.ibm.com>, 
- Sidraya Jayagond <sidraya@linux.ibm.com>, 
- "D. Wythe" <alibuda@linux.alibaba.com>, 
- Willem de Bruijn <willemb@google.com>, Dust Li <dust.li@linux.alibaba.com>
-Cc: Wen Gu <guwen@linux.alibaba.com>, 
- Guangguan Wang <guangguan.wang@linux.alibaba.com>, 
- Tony Lu <tonylu@linux.alibaba.com>, Ursula Braun <ubraun@linux.ibm.com>, 
- linux-rdma@vger.kernel.org, linux-s390@vger.kernel.org, 
- Hidayath Khan <hidayath@linux.ibm.com>, Simon Horman <horms@kernel.org>, 
- Wenjia Zhang <wenjia@linux.ibm.com>, linux-kernel@vger.kernel.org, 
- Stefan Raspl <raspl@linux.ibm.com>, netdev@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796289302; l=2679;
- i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
- bh=Ig6S9hD/OxH7CBPfPSVhol4mmZdvB2DPfR8traa6on8=;
- b=e/WdW4WKmaV8NBX/jCispwaD9yNybYgKsTbt2r9CjGJO6R/gJJN8Qc4JDO8Z2739P1Zu4twzx
- rSnMVVksY9aCCPlMIcrrkFACT8x8lZfwMbYt2AzdOUewzXzVhIqPZ34
-X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
- pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
-X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
- auth_id=893
-X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
-Reply-To: hexlabsecurity@proton.me
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-From: Bryam Vargas <hexlabsecurity@proton.me>
+On Fri, 27 Nov 2026 14:11:35 +0800, Ragul Balaji <ragulbaby@gmail.com> wrote:
+> The L-SIG length of a mixed-mode frame covers its HT part in 4 us
+> legacy symbols.  For a short guard interval, the HT PHY's TXTIME counts
+> the data symbols at the guard-independent bits per symbol, then rounds
+> their 3.6 us each up to 4 us units.
+>
+> brcms_c_calc_lsig_len() instead divides the bits by the short-GI rate,
+> which rounds the symbols down before scaling them and uses the rounded-
+> up rates of the MCS table, so it can count one symbol less than the
+> frame takes.  Count the symbols at the long-GI rate and scale them.
+>
+> Signed-off-by: Ragul Balaji <ragulbaby@gmail.com>
+> Signed-off-by: Ho Jie Feng <hjf3108@gmail.com>
+> ---
+>  drivers/net/wireless/broadcom/brcm80211/brcmsmac/main.c | 8 +++++---
+>  1 file changed, 5 insertions(+), 3 deletions(-)
 
-recv(MSG_OOB) returns the urgent byte and relies on
-smc_rx_update_consumer() to skip the byte's place in the RMB.
-recv(MSG_OOB) asks for that skip by setting urg_rx_skip_pend, but only
-when there is unread data in front of the byte. When the urgent byte is
-the next unread byte, e.g. after a one-byte send(MSG_OOB) to a reader
-that has read everything else, no skip is pending and urg_state is
-SMC_URG_READ: the byte is never skipped, and the sender, which waits
-for its urgent data to be consumed, stalls on its next send(). A
-zero-length recv(MSG_OOB) consumes the byte as well, but neither sets
-urg_rx_skip_pend nor calls smc_rx_update_consumer().
+[...]
 
-Set urg_rx_skip_pend whenever the reader has not passed the urgent
-byte, and call smc_rx_update_consumer() for any length.
+> @@ -7114,9 +7114,8 @@ brcms_c_calc_lsig_len(struct brcms_c_info *wlc, u32 ratespec,
+>  		 * the payload duration calculation matches that
+>  		 * of regular ofdm
+>  		 */
+> -		/* 1000Ndbps = kbps * 4 */
+> -		kNdps = mcs_2_rate(mcs, rspec_is40mhz(ratespec),
+> -				   rspec_issgi(ratespec)) * 4;
+> +		/* 1000Ndbps = kbps * 4, at the long-GI rate */
+> +		kNdps = mcs_2_rate(mcs, rspec_is40mhz(ratespec), false) * 4;
+>  
+>  		if (rspec_stc(ratespec) == 0)
+>  			nsyms =
+> @@ -7129,6 +7128,9 @@ brcms_c_calc_lsig_len(struct brcms_c_info *wlc, u32 ratespec,
+>  			    CEIL((APHY_SERVICE_NBITS + 8 * mac_len +
+>  				  APHY_TAIL_NBITS) * 1000, 2 * kNdps);
+>  
+> +		/* short-GI symbols (3.6 us) in 4 us units, rounded up */
+> +		if (rspec_issgi(ratespec))
+> +			nsyms = CEIL(nsyms * 9, 10);
+>  		/* (+3) account for HT-SIG(2) and HT-STF(1) */
+>  		nsyms += (tot_streams + 3);
+>  		/*
 
-Fixes: de8474eb9d50 ("net/smc: urgent data support")
-Suggested-by: Sidraya Jayagond <sidraya@linux.ibm.com>
-Cc: stable@vger.kernel.org
-Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
----
- net/smc/smc_rx.c | 24 +++++++++++++-----------
- 1 file changed, 13 insertions(+), 11 deletions(-)
+Please make the commit message more clear with a numeric example, such as
+MCS7, 20 MHz, short GI and a 1500-byte MPDU: 47 HT symbols require 43 L-SIG
+units, while the old calculation can produce 42.
 
-diff --git a/net/smc/smc_rx.c b/net/smc/smc_rx.c
-index 2680b91e882b..579ee008900c 100644
---- a/net/smc/smc_rx.c
-+++ b/net/smc/smc_rx.c
-@@ -342,12 +342,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
- 	valid = conn->urg_state == SMC_URG_VALID;
- 	if (valid) {
- 		byte = conn->urg_rx_byte;
--		if (len > 0) {
--			smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
--			if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
--					   &conn->urg_curs) > 1)
--				conn->urg_rx_skip_pend = true;
--		}
-+		/* The reader has not passed the urgent byte: have
-+		 * smc_rx_update_consumer() skip it once it is the next
-+		 * unread byte.
-+		 */
-+		smc_curs_copy(&cons, &conn->local_tx_ctrl.cons, conn);
-+		if (smc_curs_sdiff(conn->rmb_desc->len, &cons,
-+				   &conn->urg_curs) > 0)
-+			conn->urg_rx_skip_pend = true;
- 		if (!(flags & MSG_PEEK))
- 			conn->urg_state = SMC_URG_READ;
- 	}
-@@ -362,14 +364,14 @@ static int smc_rx_recv_urg(struct smc_sock *smc, struct msghdr *msg, int len,
- 		if (!(flags & MSG_TRUNC))
- 			rc = memcpy_to_msg(msg, &byte, 1);
- 		len = 1;
--		/* Urgent Byte was already accounted for, but trigger
--		 * skipping the urgent byte in non-inline case
--		 */
--		if (!(flags & MSG_PEEK))
--			smc_rx_update_consumer(smc, cons, 0);
- 	} else {
- 		msg->msg_flags |= MSG_TRUNC;
- 	}
-+	/* Urgent Byte was already accounted for, but trigger
-+	 * skipping the urgent byte in non-inline case
-+	 */
-+	if (!(flags & MSG_PEEK))
-+		smc_rx_update_consumer(smc, cons, 0);
- 
- 	return rc ? -EFAULT : len;
- }
+As this changes the L-SIG length placed in every HT short-GI mixed-mode TX
+header and A-MPDU, it should not be part of the shared-code refactor.
+Please send it as a standalone fix targeting wireless, with an appropriate
+Fixes tag.
 
--- 
-2.56.1
+This change better be tested on brcmsmac hardware. Do you have any devices
+to verify this. I can have a look what I have lying around here and give it
+a spin. Capturing a sniff would be ideal, but my setup lacks it.
 
-
+Regards,
+Arend
