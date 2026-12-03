@@ -1,63 +1,69 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269733;
-	b=r7uJyD1FF0AJ4k5rc7mpm46yP8ME8285fz+T/RZgZQ++/rMOaIwcXna8xjMYKfjbtx66
-	 wIUeR9RsQ+D8ygR3ZQJUOYjprAVbwP+627NzY5RcFp4PNvHj+PXKdTrDw78cU2w+6qkLR
-	 ZE9Zor8zmf2OScy1xeRCtVBqCZjNhgRJw00AWqbsa7AQV9HkQAxuWf0KIHZ+Ydihdki9P
-	 zy9gckXe4iRlWvxrtWMv6obh85A5yZpzOVCU18Yl10cG4/YFrLJ+w4fN2/y62Dn6N8Lia
-	 ETrx8He9jeWZKXV5+hp8aEAw36uYCKYJ/aDy8oZdy60RpWdDzXvGaxUuIedYIGYCQsQ==
+	t=1796269735;
+	b=J236qJxP+P3vDPN4cP9PFKKn2FuBZRjwFW9ML4/GDnd6uUhHoiLMgs4IxMn1fkW9tWBt
+	 +1ZB7esnPYhRipflPG67v43rOwVV2e6nxFIcH0Ps8Cs8Se2BLZVngWEYAGrW9PoiPaeYV
+	 gIlcczplzts3+1qgSjXOa7iAh61+loHK9NQayRNIriFf5XBodwHAsMKzZNY/12Lsez3k+
+	 b/2CvgD85ET+asAn9I9L8t1rFOwRJCEjytEgpoQUThsdUKeMmvRt+vOMgz01PSWWSJi5P
+	 2YHNBvVnqIGxs/Ye//gohb6hofr0Bh0e2QJCnhjmuLS2H6vkXe9PL9MT6Wgm88n4RYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269733;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269735;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=Xg1yhZaAdOFSoLZtFsa+mEwiJwYvJOMLKYjuaC8jsDA=;
-	b=WWh3oEgK8zW5iGe0Yiine12H/2xKo5FjptdCZv5D/8+r37eO9m9XhH8V2PwQXRiWaYWf
-	 DSUfVd1CZHucWa+IERP8BzdzAkZG9XwSOm7yo6F6bRK0agXEmgQBMqCoKbeL9yaibw/FU
-	 HvqdexEBtJ+6B0eDq5fbWbsPlxqlO6lEOENsJwsqseBWxQL286TN+ui7DnhK++1y20YT6
-	 5YNpEayJTVQF2bEeOdavcjt+20I69qhIKyEgQtWte6ScRGZH/sK+Hyuvw10Eg9JgQL8ER
-	 KmU8pNmOcI0ZQ2x8M2cYZg74AMAuejQYP3A/qxpD7/oBHApWJHKafe+mMckWZJf2/dw==
+	bh=z1ZPNJWv3F7dSNiXu+h5UKbips6EGoB+gynIdkp1o/Q=;
+	b=qf6XpERmxcwu2TcqAbH8sgZoRrpYQQJMQF0pqsbFuMjjIAZp4RrxEKR9H0NVPrwNKhI5
+	 KADcHjTvNbMA2d6qcgSimK2AC0plLaI4NmBvyEIXVj1McqzQD3KEWeTqKUP/tADCwLKSz
+	 RjTmWbIEbQOs+oJD7YyYUma2zjZnPdXAmrCp97l5HKPS6lAxRzcGCB3G1cvVMYc+g7Pvk
+	 OTZsrCLv0s1L4O4X8UrYnKJU9nrVw7qyMuXBugBdcW6qal/ssR8oaKqmbJcWpznqJ7DXK
+	 4zcjntyfi6ZCCl/yM3t/Jie1Y7q2oCeUi+9SCBnseUVPCddHd44Sj1S9FehyDgny8Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRI46APv;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOlPdv6I;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46EB0606A685;
-	Thu,  3 Dec 2026 03:48:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F303606A33D;
+	Thu,  3 Dec 2026 03:48:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RRI46APv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B8EE51F00898;
-	Thu,  3 Dec 2026 03:48:51 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AOlPdv6I
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 147811F00898;
+	Thu,  3 Dec 2026 03:48:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796269732;
-	bh=Xg1yhZaAdOFSoLZtFsa+mEwiJwYvJOMLKYjuaC8jsDA=;
+	s=k20260515; t=1796269735;
+	bh=z1ZPNJWv3F7dSNiXu+h5UKbips6EGoB+gynIdkp1o/Q=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=RRI46APvJzyPiBDg0E6O8IrNnPpI/8CL3DbnpCOII0CQOYpMODAKmqgCsPSM0W2fZ
-	 i0BG08TJ9QJxUGXtnu+6ed7IMdAMfNkBUFPbf1c+FkQMumpCY1GnJSgx+BL6b/Isb2
-	 fKnegralP/Z7OwfLbkE0wlC5fyVRji0QxGgD86L+A34ryfspiCRvvyR+ngSgF6ZgjW
-	 fohM+zfD33AtEmO3Gj69UAebyw+JO/s+S+N1v/XtvtvgpCE0dpjcfcA1Rwbnvss/tZ
-	 46pxB1LAtUr5/VI0BeQwP8p3RU70uw5UMzOHHLMZLjBQYvhukYuzfz4+qS0XorrHiT
-	 otfHdTO/jZArQ==
+	b=AOlPdv6Ib3yGfjLqUKCgjlv+LwFJ58TuUDItBK3rX+BPPIANM/DT7jn1iSGLYNQ+y
+	 /yVQF3viVZYe/O45dAahc/rVmeQJzkZd1V6btyfBXb2skoWtAAmuSZXz6dwlGqg+bN
+	 jDYFFq7IrRRyjfJB/LR34s+OwtJnSDWEyVCLvOEvJbOGKUkYsJUsyqqBC6DSD/Hict
+	 nGgDGX+W8bSQseJjgcONo1MrAyzdQr6ZrQDo6opPDBkwanYKHkNBallE1gpn+aLALw
+	 mn4srm9rbk8kJ+/LeKslQ7RqF2uw6FSfTB5Lz8V0c5tnAsFlgd+c8b0mjIwfYpkn/F
+	 p225fnyuCfFmQ==
 From: Bjorn Andersson <andersson@kernel.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Konrad Dybcio <konradybcio@kernel.org>,
+To: Abel Vesa <abelvesa@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
 	Rob Herring <robh@kernel.org>,
-	Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
 	Krzysztof Kozlowski <krzk+dt@kernel.org>,
 	Conor Dooley <conor+dt@kernel.org>,
-	Akash Kumar <akash.kumar@oss.qualcomm.com>
-Cc: linux-usb@vger.kernel.org,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Taniya Das <taniya.das@oss.qualcomm.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: Re: [PATCH] clk: qcom: gcc-shikra: Use retention for USB power domains
-Date: Wed,  2 Dec 2026 21:48:21 -0600
-Message-ID: <179626972577.564856.10860094564185181006.b4-ty@b4>
+	Tyler Baker <tyler.baker@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+	Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Subject: Re: [PATCH v2 0/6] clk: qcom: add clock drivers for Qualcomm Seca
+Date: Wed,  2 Dec 2026 21:48:23 -0600
+Message-ID: <179626972535.564856.11604588601293204058.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
-References: <20261117170854.3257471-1-akash.kumar@oss.qualcomm.com>
+In-Reply-To: <20261202-seca-clocks-v2-0-31319fd8ccb7@oss.qualcomm.com>
+References: <20261202-seca-clocks-v2-0-31319fd8ccb7@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,22 +77,30 @@ Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
 
-On Tue, 17 Nov 2026 22:38:30 +0530, Akash Kumar wrote:
-> The USB subsystem does not expect to lose its state on suspend:
+On Wed, 02 Dec 2026 12:28:02 +0100, Bartosz Golaszewski wrote:
+> Qualcomm Seca is an automotive SoC with 12 Oryon CPU cores that's a
+> slightly less powerful cousin of the Nord SoC.
 > 
->   xhci-hcd xhci-hcd.1.auto: xHC error in resume, USBSTS 0x401, Reinit
->   usb usb1: root hub lost power or was reset
-> 
-> To maintain state during suspend, the relevant GDSCs need to stay in
-> retention mode, like they do on other similar SoCs. Change the mode to
-> PWRSTS_RET_ON to fix.
+> Add the negcc, tcsrcc and nwgcc clock drivers along with bindings
+> documenting the hardware and update the RPMh clock driver with Seca
+> clocks.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] clk: qcom: gcc-shikra: Use retention for USB power domains
-      commit: fa1dd94e3c296a13b7fa3a85fa1b99533a50d21c
+[1/6] dt-bindings: clock: qcom: document the Seca Global Clock Controller
+      commit: 363e61d127d52c993a289c676317cfdbc7c8c40e
+[2/6] clk: qcom: add the Global Clock Controller driver for Seca
+      commit: 74c233cdfeb7b0b2d1d02dbc8d40dae9ef1e3790
+[3/6] dt-bindings: clock: qcom: document the Seca TCSR Clock Controller
+      commit: 2606a05944a6185871a367a6202200e916fc7153
+[4/6] clk: qcom: add the TCSR Clock Controller for Seca
+      commit: a222eaf811c92a143a2fadc58d0a055c89017799
+[5/6] dt-bindings: clock: qcom,rpmhcc: document the RPMh clock controller on Seca
+      commit: b26745aae313a9b2030bdd82b760360e2ee3df4d
+[6/6] clk: qcom: rpmh: add RPMh clocks for Seca
+      commit: 7e7c44eaf47a824430ca1400653c3e7b0d47c075
 
 Best regards,
 -- 
