@@ -1,50 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796268486;
-	b=aJcVbnPXxnvncW0Wa6LmuB+BL/pvF9r/8IMpzcNrCFFVUJoaZAF96aQl3mISJ3zZN9tk
-	 7j4uh3W676/kvoXl1OZ7kzb0fMbh3gIWBpTPgmGz5MWDslDlRtXoIkrT8h3tSlZriuYo+
-	 FDTzGpThreJxBtxnRaSAyCR6EzVZWm7So6z+iIIfT3HzSuv2+mXwPVYv7giqJ6kGKEYT/
-	 6+36oyruPT/dPB3BxRXPnJrOAAz8xLq/vGHTlQ9T7vDVkqebmhbob4GFFNP+K7JMdq9OT
-	 J1LjbNdPBsOUY+JgAwxyDhrWYY0CGpkUYKGGXY19/8aIzWEqjJLqYSie/gmvGwcBOfg==
+	t=1796268594;
+	b=uKG7ob5fjZ0L36Wynw45yZbuFJdzJLHLQhyMRRVnKjP8bY5sOfJaMW0NyN7eONGq2qtA
+	 5S2f09gkYZWrLsyfziF1K0qKGjX4tTBAmVyQjT2p4FV4tVfMXbSkph49fhHa1Jr+lEf+5
+	 Odm42JPKEH/y5EVssYCrRXg5cArYFgWQs3YT9DModdzDQjGuhfqNd2wyy/0F+NjvMufqY
+	 frzW1PXnE2o7IDteFCWfUAeYyBfvlwGi50K/EtM9qmKOr74mQLgCUO9prnNK5lxKBb8nZ
+	 Btnh82wYybYIno/p1a7q0w1pw7sX0tCZfGePGfpTWrfvof3U5AOFgpGvHeHHp1NUoMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796268486;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:Content-Type:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1796268594;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-Originating-IP:X-CM-SenderInfo;
-	bh=a/MSHsf2BZhyC0h+aCh00gj9UawxzlopQM/HQ1ar36U=;
-	b=Rhd5m1mU1qi/4WN6/HaB+2NLb8gJ9zaqVotZMEkWjLc45pkQU/XHB+gMVFgTaC8EdkkR
-	 wEe9WsmbhnFbATKdGjZvTKeazDgdJ8JpkJi3IWsAFSuFAIKuOLARDL2+mG7kxOfrZgmmZ
-	 o9t3Qnri3mlwXpldy/KTvfq5JfKnM2LiZLs+QVIgXbeW5IkilHLn1h1DhjZVOxly5gHE6
-	 F841bRsM59acpNV5/CMIz/lMD2QNMSSEDO7MUxlEQDqoDvdmI8MSnB6QcrZ32EQTcuLwv
-	 oWg+J8V9sufDoJyPzTrx65t8xQb833d4LQsnQIBRB3tXtR6x5EHWVjK1bb9HGZ5Qrkw==
+	 X-CM-SenderInfo;
+	bh=CLdg7x3B/2C6i6pM159gZWVWvAx11KOoJGgy8HjT1P8=;
+	b=eZGAtC6QNYm9i8HVdtxiv1/HjeOqUgxfMIAVNcGlPnzNqtTQmJ013fr1tRyM/dJQz2z2
+	 Ih9++J4apv8/ZThqvCM8tSrHl+YRBP01X8nSSukZZpXA/Tbi+pqLegQ/sg2/xetiEp2U2
+	 8Kj9X1VrPvslfS+72EJEN9XORl2ZC0s7LoPB905SrSEZFWozwkkxLtjB7gcpcRlb1AiUx
+	 5d9J4cWmVTE1I9iiPlDIBWh7+PzH+EmBk/vv2tUTVg/SKohZWQsvYl+vePCTTkWIr5tBK
+	 FI/QO5tQ6f/ZjJY2Pdy9AIDL79nT3aqj2cA6sg2oWDvywjRsUygm6oQEn0xWEsYKlAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iscas.ac.cn;
-	spf=pass smtp.mailfrom=iscas.ac.cn;
-	arc=none smtp.remote-ip=159.226.251.81
-Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bGT1y0mQ;
+	arc=none smtp.remote-ip=220.197.31.4
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C298606A680
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:28:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C298606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
-Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowADn9ZbD4RBrh4RFAg--.30172S2;
-	Thu, 03 Dec 2026 11:28:03 +0800 (CST)
-From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Lee Jones <lee@kernel.org>
-Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Ben Dooks <ben.dooks@codethink.co.uk>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mfd: sm501: unwind common init failures
-Date: Thu,  3 Dec 2026 11:28:01 +0800
-Message-ID: <20261203032801.55246-1-pengpeng@iscas.ac.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5BD606A322;
+	Thu,  3 Dec 2026 03:29:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5BD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=bGT1y0mQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
+	MIME-Version; bh=CLdg7x3B/2C6i6pM159gZWVWvAx11KOoJGgy8HjT1P8=;
+	b=bGT1y0mQqF/5NAJHXHjRIvCJagKUZdAmhZKcT8JieZ0wp/D6+75DKQGA00WPrw
+	4cGwG4hTbWeFoU9ZGhuM8DqhQnpU4xOT7KvKLoAFdk2Pu/l9bQuSwvhgM3yHaqpH
+	hfpF9pew2FVxEwvj7H+AAk7gcAQlISf5zFu5IXMWmm8FQ=
+Received: from localhost.localdomain (unknown [])
+	by gzga-smtp-mtada-g0-4 (Coremail) with SMTP id _____wD3XzIJ4hBr21e5Mw--.61753S2;
+	Thu, 03 Dec 2026 11:29:14 +0800 (CST)
+From: Pengpeng Hou <hppiscas@163.com>
+To: vkoul@kernel.org
+Cc: Pengpeng Hou <hppiscas@163.com>,
+	neil.armstrong@linaro.org,
+	mani@kernel.org,
+	heiko@sntech.de,
+	linux-phy@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Michael Riesch <michael.riesch@collabora.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] phy: rockchip: samsung-dcphy: select REGMAP_MMIO
+Date: Thu,  3 Dec 2026 11:29:11 +0800
+Message-ID: <20261203032911.55819-1-hppiscas@163.com>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20260702111149.GK2108533@google.com>
-References: <20260616004159.90144-1-pengpeng@iscas.ac.cn> <20260702111149.GK2108533@google.com>
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -56,36 +70,47 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowADn9ZbD4RBrh4RFAg--.30172S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUU5R7AC8VAFwI0_Jr0_Gr1l1xkIjI8I6I8E
-	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4
-	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
-	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMc
-	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
-	4I1l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxV
-	WUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r126r1DMIIYrxkI
-	7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F
-	4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1l
-	IxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUsiSdUUU
-	UU=
-X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
+X-CM-TRANSID:_____wD3XzIJ4hBr21e5Mw--.61753S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7uFWxCw4fAF1xtw48Jw17trb_yoW8Xry8pF
+	Z0ka4UGr1fGF48Aw47CFyruFWFqwsxJrW7Jr4UJ3Wa9rnrZryxC3ZY9Fyjqr90yr4kAF42
+	yF9xKa4xAayUArUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0JUU8n5UUUUU=
+X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7QqZYmsQ4gpBuAAA32
 
-Hi Lee and Ben,
+The DCPHY driver calls devm_regmap_init_mmio() but its Kconfig entry
+does not select the MMIO regmap backend. Select REGMAP_MMIO so that the
+backend is available whenever the driver is enabled.
 
-I wouldn't use the proposed common unwind unchanged.
-sm501_register_gpio_i2c_instance() associates the lookup table with
-the child and registers it with gpiolib. Unregistering the child and
-removing the lookup from gpiolib are separate operations; v1 didn't
-establish their ordering. The point at which the child's device is
-initialized matters for using devres there too.
+The issue was found by our static-analysis tool and manually reviewed.
 
-Ben, was the lookup table intended to live for the parent device or
-for the individual i2c-gpio child? I'd settle that before reusing
-the remove path on partial probe failure.
+Fixes: b2a1a2ae7818 ("phy: rockchip: Add Samsung MIPI D-/C-PHY driver")
+Cc: stable@vger.kernel.org
+Reviewed-by: Michael Riesch <michael.riesch@collabora.com>
+Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+---
+Changes since v1:
+Add the stable Cc and Michael's Reviewed-by.
+Previous version: https://lore.kernel.org/r/20261130131402.81012-1-hppiscas@163.com
 
-Thanks,
-Pengpeng
+Codex assisted with patch preparation and the changelog.
+Current review: Codex (Assisted-by: gpt 5).
+Static review only; this revision was not built.
+
+ drivers/phy/rockchip/Kconfig | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/drivers/phy/rockchip/Kconfig b/drivers/phy/rockchip/Kconfig
+index 39759bb2fa1d10ca275fa9e449199f0a43d3e82f..0b9be5a2b81529ab218f9a229976c5cddf240202 100644
+--- a/drivers/phy/rockchip/Kconfig
++++ b/drivers/phy/rockchip/Kconfig
+@@ -88,6 +88,7 @@ config PHY_ROCKCHIP_SAMSUNG_DCPHY
+ 	depends on (ARCH_ROCKCHIP || COMPILE_TEST)
+ 	select GENERIC_PHY
+ 	select GENERIC_PHY_MIPI_DPHY
++	select REGMAP_MMIO
+ 	help
+ 	  Enable this to support the Rockchip MIPI DCPHY with
+ 	  Samsung IP block.
+
+base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
 
