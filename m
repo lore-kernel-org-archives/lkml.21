@@ -1,93 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280385;
-	b=qEf9UT/vBttvhHh25iJZdFzQgf84KanmDWBj7pnm25W+hRi+yOykFNK0No96rF+yeNb2
-	 X4JxMPaO6ANx7tjZOIRwS9vMGNgDeEQPexSpfvy1xF+WV4gZfycZFPB4r78WSHlkwJpnm
-	 uXhSeBvtP01t1lDy1Sfl2PmGcjhzNojGRPEoksBquhEFbXkzZp+vbhfa1iYIBN5fIK+iS
-	 IQXQhMRbfkaLmXEk3e1byTG+hdcrcWamstrGLgF7GzpKQ/+CGLrXgng78bNVp9xEoA+H8
-	 miooaTpG4BRMTaXziPJU+Ah8MrAOoXOzHBbgPK9FWQiux/g68iqRssmIwmLI/pyJN7w==
+	t=1796280542;
+	b=Bmaqh+q6NLBbcFEF33xPbabEibhHwclT/CErS9cfktvmM0c3WNhe3XsDu4xsPh3OfzoP
+	 s0OdJhuveCamkT94uJYXpHbErB+o3aLJxUyrYuH1ilZieUbKB69U3+n7nqhWRijRglemr
+	 Zi9kiE15bObPytDaRBmF3jz/rgwZ/ZZC0X4VCmUsUUW8tIUms5c6YNrTxJV4CM5c4T/VQ
+	 f+S8ZL883SXBcWDxx6Q0Brle/x3Skip31yBNUzthAGaaW8ePwiRCiKvZN+ug0TbzhXpEI
+	 hMrcOxRD58EGWpouAOxT1CSaRqq1XVKKhXdpMtWdIG1UZnrr3eWCghHYKXpTWugcM1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280385;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:Reply-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=XjVMcA8cpcoZDrzhguijPI7oshSQ9srmGcNv9XWYVoQ=;
-	b=dB4ff7De1Ty0KQkaV6+MsV5+dWi/HnHIRcifixx+EmnPOxMJ+cf0NrjkTvDtd4XPZ5Ra
-	 EaWwjjl6z9c35WlNnFFmC8GasjKgw8FlbcLKq9Hl3eYw+l9jQJ+gelvmliT1ncdMVcDfM
-	 uXflwT0++/JZhngzpEa5X5pRbLDpDYU8saj8+pzIR5vQ662GXxmYbGR4LH8vUXrcf1rD4
-	 xRACVMjs2KRpyQMWmIRxqjmBa8EFsd9kB1rG57Q5LnI4Z2AuJtkzJMJ30e4LcQDMWSeUj
-	 R/72e3xJpO4ZWXq5hP7WDw/4HdRPDll4ghQHrO3pS4iAbN+0Yi2DBURw37U/pDs2UIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280542;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=cKRiTCtYi8kcvX3hfg1ekvTkKA6+08N3VnzuYgN39pA=;
+	b=nikGicX1mjuPVxGwj9v9e9fNxtGLwde7BEY3GyquqEKS2O6wlUmYcq1E1t8546EMUQrX
+	 dVHcQzrFqiMheq3sd6DvZdzO7Hn5tbrdv0gLfi5UZipzgtHlB3KvECYgH7cSaShamTwlF
+	 W+1aTiW9c8+K0bskeMtIt6cut/AMvVLYpnafFPt+aoBjxCXzJEnfNoOCectWfDmedBut8
+	 4vqst5fplYTHo4j6UJBaeVRFp0k0NDBqFcPe3AwfCIIsGBmU1Hnna9syujUzy3Mmeqm01
+	 T5/tkKXkZcvs3iMNKR39+jLhqzLAzauFtCc8m5U8f3mTOTk7U91fC32EEtZ56C3HdCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jzBvUGjR;
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80CE8606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80CE8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	dmarc=pass header.from=mail.zgclab.edu.cn;
+	spf=pass smtp.mailfrom=mail.zgclab.edu.cn;
+	dkim=pass header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HEXtGowp;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id DF0DD606A322;
+	Thu,  3 Dec 2026 06:48:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF0DD606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.zgclab.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.zgclab.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=jzBvUGjR
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B335TFn630240;
-	Thu, 3 Dec 2026 06:46:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:to; s=pp1; bh=XjVMcA8cpcoZDrzhguijP
-	I7oshSQ9srmGcNv9XWYVoQ=; b=jzBvUGjRWekjeyH1oVyPHHrMUy0UFN8RZqCo7
-	nK49baedLKPpdxGHUWe6KY7nSy+AWF7KC2kiL1Zl12jtZ9m5S1k+y2XUFijrrOUL
-	kYKI1/Owyg2lFVSku7YX610p15/1EBCr20GWCHSn8gN5xCrGUh6muQ3xuHP7qsjD
-	9ZzxbH2a9pIYS7vwnZE80p8Txsy3bK23qdxtJ8nyGxeZB+G1YY4UXB9UPC6+K+D9
-	+xtNZl6QcNWTNJ40AW2QaRssGPu9CrEmH+Q6CYpoGI9ebFA8BkYNLTPeZpzCe8Wn
-	Wy36YHqu/zeRUXGsAOvOpKLMt/+vynPlTS7kNO6V9LETcot8A==
-Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pmtdjag-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 06:46:14 +0000 (GMT)
-Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B334Z0k4012955;
-	Thu, 3 Dec 2026 06:46:13 GMT
-Received: from smtprelay05.dal12v.mail.ibm.com ([172.16.1.7])
-	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4j9ujnrb01-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Thu, 03 Dec 2026 06:46:13 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (smtpav02.wdc07v.mail.ibm.com [10.39.53.229])
-	by smtprelay05.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B36kCSZ23396976
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Thu, 3 Dec 2026 06:46:12 GMT
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 6A4A35805D;
-	Thu,  3 Dec 2026 06:46:12 +0000 (GMT)
-Received: from smtpav02.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 760A158058;
-	Thu,  3 Dec 2026 06:46:09 +0000 (GMT)
-Received: from linux.ibm.com (unknown [9.126.150.29])
-	by smtpav02.wdc07v.mail.ibm.com (Postfix) with SMTP;
-	Thu,  3 Dec 2026 06:46:09 +0000 (GMT)
-Date: Thu, 3 Dec 2026 12:16:07 +0530
-From: Srikar Dronamraju <srikar@linux.ibm.com>
-To: Josh Poimboeuf <jpoimboe@kernel.org>
-Cc: Brian Johannesmeyer <bjohannesmeyer@gmail.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        linuxppc-dev <linuxppc-dev@lists.ozlabs.org>,
-        linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] Revert "scripts/faddr2line: Combine three readelf calls
- into one"
-Message-ID: <axEQL1m8J67r2YcO@linux.ibm.com>
-Reply-To: Srikar Dronamraju <srikar@linux.ibm.com>
-References: <20260905012449.3872882-2-srikar@linux.ibm.com>
- <aqhDm60zSZIazrnC@jpoimboe>
- <aqiqScJg8Ey5QnKl@linux.ibm.com>
- <axDyXQcsAIA7O7v9@jpoimboe>
+	dkim=pass (1024-bit key) header.d=mail.zgclab.edu.cn header.i=@mail.zgclab.edu.cn header.a=rsa-sha256 header.s=dkim header.b=HEXtGowp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.zgclab.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=cKRiTCtYi8kcvX3hfg1ekvTkKA6+08N3VnzuYgN39pA=; b=HEXtGowpt9Qno
+	w05VTbzpfxYBk+Po+mkYdMxjxjI3pFgCUqU00ZGmmL+NKzV/InoeBg4w3uIMMlkI
+	KolMOa73BaCMnzIcyFE6e7RENpEdRe6cvloDLQM2YEMm4gb+853xX3j8pGLMtFXV
+	R/zjwFxHHmfaDpJBCuOgH5aLu+IEyU=
+Received: from mt7530_v2_final_00.eml (unknown [58.206.202.11])
+	by web3 (Coremail) with SMTP id ygQGZQC3Wo2_EBFr88PoAA--.45527S2;
+	Thu, 03 Dec 2026 14:48:31 +0800 (CST)
+From: Haoran Wang <wanghr2026@mail.zgclab.edu.cn>
+To: Chester A. Unal <chester.a.unal@arinc9.com>, Daniel Golle <daniel@makrotopia.org>, Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>
+Cc: David S. Miller <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v2 0/5] net: dsa: mt7530: disable regulators on teardown and setup failure
+Date: Thu, 03 Dec 2026 14:48:23 +0800
+Message-ID: <179628050300.1224.11499384961750115678@mail.zgclab.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,79 +55,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-In-Reply-To: <axDyXQcsAIA7O7v9@jpoimboe>
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: AGZ2jfbOiJ_rodqxFZWG1uO43x30EQSr
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAyNiBTYWx0ZWRfX5EJYJTqYkB2J
- 0oG3jzxDsrIGg3Zqiw+y+dOdaXSBHXpbI/+YfJTYaxSkTd5xlLs2N84BuEX4V26LIs5t6mj7n6K
- XT1ZFz4NviCMQUfV46NVU6MkLXI2tjeMciL4Dy8f75LVquSXRxRWAqRbZHF2XUaN4KyZCFDPZdh
- ocUZMDRbzlnkALgvKjyMTSGPVl8TSyuoAH+T7eXeFPrZgclhfDFItzQ4WB9ruI16vBMWhnJ5sam
- ZV2DYp4S3vqlrVqIVnN7k8mkGysld98lWU0GndVNxRgEC6jbtNbIBv7VYxpKKUmzG6a2/R3o5Qn
- yKdc1mCYhQSShzfgm6e0VQdzedm0Lo+lGyaKsn5dTLiu5QXH9HJlrEOxLNcbbbiF6qI4LtoECRR
- 4waPm0TtIKWqlfIcX2hO2F4MnqECAGY7Mv4hvcdiXkphSph9tCrqPjl6t92dq4uXd2acVpQemWw
- SsqqCXMSccnAVihWPTg==
-X-Proofpoint-GUID: XYkNXsvevegf1QTp_cnRM-VuGTOHlXkP
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAyNiBTYWx0ZWRfXxHmvxUXmR16x
- iRbTJhrc+9wwvQx6bD2+JRByx1PS38X8WnuvzNqzHGEwUD/Ps51pY4XQZoQ0AfTQ5HfnXAB9HT+
- zwMKxRCc+M+86IPxKMyOFEKMs+DZH7s=
-X-Authority-Analysis: v=2.4 cv=U9cHnuru c=1 sm=1 tr=0 ts=6b111036 cx=c_pps
- a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
- a=8nJEP1OIZ-IA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8
- a=HkoA1gvM_uc6Z5P5ou0A:9 a=wPNLvfGTeEIA:10
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-03_01,2026-12-02_07,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 adultscore=0 phishscore=0 malwarescore=0 impostorscore=0
- lowpriorityscore=0 clxscore=1015 spamscore=0 priorityscore=1501 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030026
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:ygQGZQC3Wo2_EBFr88PoAA--.45527S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7Cw47Kr1kKr4xJF17tFW8Zwb_yoW8GFyxpr
+	y7ua98ZrWkKa47CayfCF12vay5Xr4fJ3y3Grn7G3yqyw1Yyry8tr4qkFy8uFy5CrWxJw4I
+	yFy8Jw1xGrnrZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUBmb7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8I
+	j28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr
+	4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwAC
+	I402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GF1l42
+	xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWU
+	GwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI4
+	8JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4U
+	MIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I
+	8E87Iv6xkF7I0E14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUyFoXDUUUU
+X-CM-SenderInfo: pzdqwxbusqjlo62juzldeovvfxof0/1tbiAgEKD2sQnNHwhwAAsH
 
-* Josh Poimboeuf <jpoimboe@kernel.org> [2026-12-02 20:49:52]:
+This series fixes MT7530 regulator handling: the core and io regulators
+are enabled in mt7530_setup() but were left enabled when the switch is
+torn down without the driver being unbound, or when a setup step fails.
+It also moves the GPIO controller registration after the FDB flush and
+factors out the regulator disable into a helper that is reused on the
+error paths.
 
-> > As you can see, the last executed line line is
-> > 
-> > ELF_SECHEADERS=$(sed -n '/There are [0-9]* section headers, starting at offset\|Section Headers:/,$p' "$tmpfile" | sed -n '/Symbol table .* contains [0-9]* entries:/q;p')
-> > which it self is called from run_readelf
-> > 
-> > since sed -o errexit is set in the script, sed returns an non-zero error
-> > and that causes the script to exit if the line is not found.
-> 
-> Hm... since it's a silent failure it really seems like a pipefail.
-> 
-> Can you run "echo $" immediately after the script to get the exit code?
+Changes in v2:
+- Target net-next instead of net: the issues are edge cases rather than
+  regressions reported in the field.
+- Keep the regulator_disable() error reporting in the helper (Andrew).
+- Add a sw_teardown() callback symmetric with sw_setup() and use it from
+  mt753x_teardown() and the mt753x_setup() error path (Andrew).
+- Fix the Fixes tag on the last patch: the mt753x_setup() failure paths
+  were added by commit ba751e28d442 ("net: dsa: mt7530: add interrupt
+  support").
+- Add Andrew's Reviewed-by.
 
-echo $? returned 141 which meant the script failed due to SIGPIPE.
+Haoran Wang (5):
+  net: dsa: mt7530: disable regulators on switch teardown
+  net: dsa: mt7530: factor out mt7530_disable_pwrs()
+  net: dsa: mt7530: register the GPIO controller last in setup
+  net: dsa: mt7530: disable regulators on setup failure
+  net: dsa: mt7530: disable regulators on mt753x_setup() failure
 
-> And then after that, change the ELF_SECHEADERS line to:
-> 
-> ELF_SECHEADERS=$(sed -n '/There are [0-9]* section headers, starting at offset\|Section Headers:/,$p' "$tmpfile" | sed -n '/Symbol table .* contains [0-9]* entries:/q;p'; echo "PIPESTATUS=${PIPESTATUS[*]} SHELLOPTS=$SHELLOPTS" >&2)
-> 
+ drivers/net/dsa/mt7530-mdio.c | 14 +-----
+ drivers/net/dsa/mt7530.c      | 81 ++++++++++++++++++++++++++++-------
+ drivers/net/dsa/mt7530.h      |  2 +
+ 3 files changed, 68 insertions(+), 29 deletions(-)
 
-faddr2line output with this change.
-
-./scripts/faddr2line build/master/vmlinux __switch_to+0xfc/0x190 ; echo $?
-braceexpand:hashall:interactive-comments:pipefail
-PIPESTATUS=141 0
-+SHELLOPTS=braceexpand:hashall:interactive-comments:nounset:pipefail
-__switch_to+0xfc/0x190:
-__switch_to at arch/powerpc/kernel/process.c:1351
-
-
-Then I looked at why faddr2line is showing pipefail but not on my shell.
-So apparently I have a BASH_ENV pointing to a file that has set -o pipefail.
-
-Once I unset BASH_ENV, faddr2line works again.
-
-> and then run again and see what is shown for PIPESTATUS and SHELLOPTS.
-> 
-> -- 
-> Josh
-
--- 
-Thanks and Regards
-Srikar Dronamraju
