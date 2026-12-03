@@ -1,83 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.22
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796316367;
-	b=GN6yWFef6Ai+6PBPx/facLgfyPm2rj88gbbMsb+CDQa9ws6U0GaiO1fvvJ0XcwPk8QwI
-	 huNH6t6pUOwOv7iU6Qyjb1mAtVNZIq/lssCfRJOguTmNjQy0fqeZhJc3JPjAUf2sxdvb1
-	 YrFmtEA0ammIO312RU60ADSQe/Z345nvhNi58mQ44R49Kuz9/pljBmkjJekSYzEpj4ACJ
-	 Et+vIy4o8nunyaNJpc91D73SBg4a8LAtanTwAjVjIIjYPmQv7DeqG7WUgaA5g/EDO9BmK
-	 LohuSwLykAzkqDBbtcB7HYXa8kxunCm+jaFh/LYXhoYh1Q1JZQmPDa7CIAmdg8rciig==
+	t=1796316453;
+	b=S5IcIDQcyITG/sIJp5l98WPmw+P8mcQjjsoFMrhRUk9kfls2eKnBjIBBpfHxOz9+FPXh
+	 KgbdMrIyshiq1jC3x/3ocqLzT8S9VcswWNKWYpQ6WdV/xfzWOZH1ntVbHPdcMLdOG8nx9
+	 UGwPmo4QrB45QX1TbD3HLaFJ9FE99d7by4Rx/HtIfwrcc2mxGJidnlAuBjM8f7bcXnECN
+	 RY3GjQGhn1CG/+P7Q3uw24c4nz6qLsWotErKbs8gtUf4nmpTo4j77bMhWC2i/E+kFCeVx
+	 dqJ1DNDyF/U9enap/miZJLTko8yCZ2LrfuO2uaoKbJ4CYl0s4mayYmB1QZ8FC0x4G3g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796316367;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796316453;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
 	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=PZfCedQcPVNuoRxf3VrTdNTlA03LDBkAU51OzIG9x9g=;
-	b=Jycc2hyIzVIQ6dHBAcDJRTAGbTKg0vVpl7EgxP2yZk5SXt0OCg2VrfRxFE54TaI6gQ2l
-	 0zS3dRNnBemixSMUi4NuVseXBhFguYo4FKTDBiEPfM46Bg2/wMtUxRttSRIxdRd8jY0nJ
-	 eYgdDQHhS2deI5SBz1R12lA73uJ4aYgr5eNoYDuamP1/U7CjKnxHsAJUsfd8sZ/uo9xEC
-	 S3NF5lQ0ct08m0cz+CGLQ9OQF8yg7EBb6sTkvTaPC1u/IXs4estzmAWW4NsxpJ2ReCwW5
-	 XwE7oJVypFLqOUgEtdD5wf7S+2KQwdfhHqxKsh0D6lTKpFOgw0u58tpO+PJ9OxhfFEg==
+	bh=u16kE+gVD20jMhG76ePxu9pHa2+Z2nXTUkqP0wnA4oA=;
+	b=TtXjqGGf/U4XLLSiR8l7QqsA5T/Qlgmf9K0kvXxYvDloUpYXLicgjBbfQAfdag5sU1zr
+	 Egsy42zjlsX/LH46WR7C2zcVm9JXbmCGKST+s8GajYVYwwMEMkrrtj8IrWZerFbGB2uaK
+	 U8vwLoTVVsp1UbNiA6vdou6nd7VnHNFwJPYR4dEsZ8hnxttPEbTtnMaIE0Moywdh2jkT+
+	 XsJpafwNJTGCeXn4dJxWSzjRmM5Qxy2xWWiUUsb/k+KYGSJMQVZdx4px88Oe3aEVr5Mb+
+	 1FG5i+8JCLHFvy9PkijoN0C94agtPxZ8Wmy2wHYp9W54ZQOcV/eCI/kUGnMbqOBK93w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=LwCnM8Ov;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="pJ/pm8Qt";
-	arc=none smtp.remote-ip=125.209.209.19
-Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.19])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MUrC838L;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TQWdCT9m;
+	arc=none smtp.remote-ip=125.209.209.22
+Received: from cvsmtppost104.wmail.worksmobile.com (cvsmtppost104.wmail.worksmobile.com [125.209.209.22])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4461E606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:46:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4461E606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 650B4606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:47:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 650B4606A32C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=LwCnM8Ov;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=pJ/pm8Qt
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MUrC838L;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=TQWdCT9m
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1796316364;
-	bh=PDai9fgI0d4DoAbC4YfCTCiPD4vJZAJjMhT4kMlFTa4=;
+	s=s20171120; t=1796316450;
+	bh=PWZLyOuwMUI86LsZLxUSbHa8hl+ER5+wKi0JGSl8ci8=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=LwCnM8Ovu6fMdtUdyTbTbR4g68bToCJ7e5h9n2+7Rl9BsyHZke5aXsAzOood3TUsc
-	 ni60Nf83ziaeG1e3xsDQBC3uoTkErXLIrD9/rheqjIzZSeRIgYwwfdtmbMsJ8IpYa8
-	 ElTnOyZ0vp9mOFzhELIygBWLBulD6w17WxAESbFaSC2I7jvtsdebf0uqUzfvbyX0dN
-	 6tYCEcJZdpSb+3QqhKHKbtpdcDYL0QLqUXEbD6sFqEuUt3Eh0FEof9u9yC2fMVjjXJ
-	 OWrnDT/PKEvwhOsoFmYLaO1W6E0Q4PFh5ctSgiDOA2xag/hmJont4RzRYAgS5iHc2n
-	 aF2qwNX5qsHiQ==
-Received: from kr1-hmac-real-5 ([10.174.201.129])
-  by cvsmtppost103.wmail.worksmobile.com with ESMTP id a2S3bmm7QYCRUblVa825VQ
+	b=MUrC838LlIlyAq0vtgE+/QPI78wXfqmb9eniZ+JVapzUggokTNn0FgMxlw7BF46QW
+	 06uSBIl7L9ZVlps01XL01g2uFiAmAvWDlAU6Jg0TqCcXlJpCvdjgb9S7iGlxVqh6EC
+	 MJK3Ibbu5Tc/zD0+fkqTLKuTdlN8tWeDafhuKVJvDQoJLmqaa5EL2a3i4/Ac/H1B09
+	 tXr1vb5WlkyCDWRrY9QQ/3pUjqqSR999YWN4qXR4d8w9JI8+cx9rK46lvNQ2kfeOpz
+	 xA5B0BEXK9VGzmlQZO6zvxkqEAx8HUX/BzAnNvKIxH2VfMd2gs9AxDqOkBidU0thsp
+	 Jg75iwv8yETMg==
+Received: from kr1-hmac-real-0 ([10.174.201.129])
+  by cvsmtppost104.wmail.worksmobile.com with ESMTP id NKuFS7bDQouht+TI3J4tTA
   for <linux-kernel@vger.kernel.org>;
-  Thu, 03 Dec 2026 16:46:04 -0000
+  Thu, 03 Dec 2026 16:47:30 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1796316364; bh=PDai9fgI0d4DoAbC4YfCTCiPD4vJZAJjMhT4kMlFTa4=;
+	t=1796316450; bh=PWZLyOuwMUI86LsZLxUSbHa8hl+ER5+wKi0JGSl8ci8=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=pJ/pm8QtADTehQy9J4oOgMY/hkZ9lCOOOwVBmVLLaS0Eg3WMVnNo5xBU03utRy0F9
-	 7UAF7os7/XvRpD4sVmqrSf8hhVxHCmyQpmq6GGxESQF8r6yZ3oqIZuAQZcw1bdOtIE
-	 pVwCcTD6qmWwsQbIqJpQFqu3d3QoXAh3F2ZRsLcM/CkVKmua/oZL+cGgVsBlvI5XqN
-	 8FuqOq9nofqXgyvqYeHr0iyACa39GXxtIXBCiZDx3SG9vIuOLUnc1wOeNpvgd3yE2v
-	 3cl/9Rtev/rwcUAJcl51wij1ylqRP9TzgdJG3FRyubrYUvcNTzCBa8vav6hoVEKEFd
-	 Nf89TTXwhh2Jg==
-X-Session-ID: uoAvzpeNTuepRI4ZA3qA6w
-X-Works-Send-Opt: w/nXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAkYKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: Idn/KoMlFqJZ+HmdFovq+6E=
+	b=TQWdCT9m2XFw3i/8Ib9bOWrIcCWMeeReoUgSF5Fv+M526YEVw8hQ4gYLCGBQaecnn
+	 MfmWdXat21biySLrq355amSHCgDVRGrehy6qu9MEoU72W3ZZpaL6pbIYBs0xR2hwFt
+	 v6SyZx4R8GI/StRpg08a82hRq6mdzEdDc3mWRuTi9wODyoSdgIj7s+ykuo0Ob/W6gm
+	 3rM+BLf6IGVTa0M1BWQZE9T7P02yGT0n6mrYGaF/VV/+uw96lG4yzTUFSDzkyk3i1Z
+	 3Ds90EEzSgL6bxcugNbqK3AAH2yGYhLAqO1kGTNy1W0E7RZ8fF/BFesXCQfXahxCft
+	 LMXcKXxFMnUTg==
+X-Session-ID: Fuwzyg7zTdSrNsrv4OjC7Q
+X-Works-Send-Opt: wlKXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA+YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: Iwb/KoMlFqJZ+HmmFxgd+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id uoAvzpeNTuepRI4ZA3qA6w
+  by cvnsmtp102.wmail.worksmobile.com with ESMTP id Fuwzyg7zTdSrNsrv4OjC7Q
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Thu, 03 Dec 2026 16:46:04 -0000
+  Thu, 03 Dec 2026 16:47:30 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Andreas Gruenbacher <agruenba@redhat.com>
-Cc: David Teigland <teigland@redhat.com>,
-	Steven Whitehouse <swhiteho@redhat.com>,
-	gfs2@lists.linux.dev,
+To: Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>
+Cc: Milan Broz <gmazyland@gmail.com>,
+	dm-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] gfs2: validate log descriptor tag counts during replay
-Date: Fri,  4 Dec 2026 01:46:03 +0900
-Message-ID: <179620509057.2012504.1338760759852960966@skku.edu>
+Subject: [PATCH] dm crypt: validate TCW IV size
+Date: Fri,  4 Dec 2026 01:47:29 +0900
+Message-ID: <179614474316.1073624.12868478681785690474@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,87 +91,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Journal replay trusts ld_data1 as the number of metadata or
-journaled-data tags stored after a log descriptor. A corrupt journal can
-advertise more tags than fit in the descriptor block, making the replay
-scanners read beyond the buffer.
+The TCW IV generator always XORs an eight-byte sector number into the IV.
+It repeats the same eight bytes when the IV is wider than eight bytes, but
+uses cc->iv_size - 8 as the length of that second XOR.
 
-Check the format-specific tag capacity and require ld_length to account
-for exactly the descriptor and its payload blocks. Reject malformed
-descriptors before scanning their tags.
+The capi cipher parser can pair TCW with ciphers whose IV size is outside
+the eight- and sixteen-byte sizes used by the legacy TCRYPT format.  A
+wider IV makes the second XOR read beyond the sector variable on the
+stack:
 
-Fixes: b3b94faa5fe5 ("[GFS2] The core of GFS2")
+  BUG: KASAN: stack-out-of-bounds in __crypto_xor
+  Read of size 8 by task kworker/u8:0/13
+  Call Trace:
+   __crypto_xor (lib/crypto/utils.c:45)
+   crypt_iv_tcw_gen (drivers/md/dm-crypt.c:698)
+   crypt_convert (drivers/md/dm-crypt.c:1560)
+   kcryptd_crypt_read_convert (drivers/md/dm-crypt.c:2164)
+   process_one_work (kernel/workqueue.c:3497)
+
+  The buggy address is at offset 40 in crypt_iv_tcw_gen(), whose frame
+  has one object: [32, 40) 'sector'.
+
+An IV narrower than eight bytes would also make the first XOR overrun the
+IV buffer.  Accept only the two IV sizes supported by TCW.  The issue was
+found by an LLM-guided test generator.
+
+Fixes: ed04d98169f1 ("dm crypt: add TCW IV mode for old CBC TCRYPT containers")
 Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
+The issue was found while testing dm-crypt table combinations from a
+research prototype.  The reproducer creates a TCW target with a capi
+XChaCha20 cipher and issues a read.  With the patch target construction
+rejects the unsupported IV size with -EINVAL before I/O can begin.
 
-The reproducers mount crafted GFS2 images with a dirty journal whose
-single-block metadata or JDATA descriptor claims 8192 tags. Mounting the
-images and replaying their journals requires root in the initial namespace.
+Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN); the
+patch is against the device-mapper for-next tree at 2ee78e96ca18.
 
-The decoded JDATA trace is:
+ drivers/md/dm-crypt.c | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-  BUG: KASAN: use-after-free in databuf_lo_scan_elements (fs/gfs2/lops.c:1019)
-  Workqueue: gfs2_recovery gfs2_recover_func
-  Call Trace:
-   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
-   kasan_report (mm/kasan/report.c:595)
-   databuf_lo_scan_elements (fs/gfs2/lops.c:1019)
-   gfs2_recover_func.cold (fs/gfs2/lops.h:72 fs/gfs2/recovery.c:241 fs/gfs2/recovery.c:510)
-   process_one_work (kernel/workqueue.c:3497)
-
-The decoded metadata trace is:
-
-  BUG: KASAN: use-after-free in buf_lo_scan_elements (fs/gfs2/lops.c:795)
-  Workqueue: gfs2_recovery gfs2_recover_func
-  Call Trace:
-   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
-   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
-   kasan_report (mm/kasan/report.c:595)
-   buf_lo_scan_elements (fs/gfs2/lops.c:795)
-   gfs2_recover_func.cold (fs/gfs2/lops.h:72 fs/gfs2/recovery.c:241 fs/gfs2/recovery.c:510)
-   process_one_work (kernel/workqueue.c:3497)
-
-The patch was tested on v7.4-rc5 and rebased onto GFS2 commit
-2e177e272b59 ("gfs2: fix withdraw after SDF_JOURNAL_LIVE clearing").
-
- fs/gfs2/lops.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/fs/gfs2/lops.c b/fs/gfs2/lops.c
-index 657edd406dd1..57220afac091 100644
---- a/fs/gfs2/lops.c
-+++ b/fs/gfs2/lops.c
-@@ -792,6 +792,9 @@ static int buf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
+diff --git a/drivers/md/dm-crypt.c b/drivers/md/dm-crypt.c
+index 010a72020803..853f6e5af7ba 100644
+--- a/drivers/md/dm-crypt.c
++++ b/drivers/md/dm-crypt.c
+@@ -615,6 +615,11 @@ static int crypt_iv_tcw_ctr(struct crypt_config *cc, struct dm_target *ti,
+ 		ti->error = "Unsupported sector size for TCW";
+ 		return -EINVAL;
+ 	}
++	if (cc->iv_size != sizeof(u64) &&
++	    cc->iv_size != TCW_WHITENING_SIZE) {
++		ti->error = "Unsupported IV size for TCW";
++		return -EINVAL;
++	}
  
- 	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_METADATA)
- 		return 0;
-+	if (blks > buf_limit(sdp) ||
-+	    be32_to_cpu(ld->ld_length) != blks + 1)
-+		return -EIO;
- 
- 	gfs2_replay_incr_blk(jd, &start);
- 
-@@ -1000,6 +1003,7 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
- 				    __be64 *ptr, int pass)
- {
- 	struct gfs2_glock *gl = gfs2_inode_glock(jd->jd_inode);
-+	struct gfs2_sbd *sdp = GFS2_SB(jd->jd_inode);
- 	unsigned int blks = be32_to_cpu(ld->ld_data1);
- 	struct buffer_head *bh_log, *bh_ip;
- 	u64 blkno;
-@@ -1008,6 +1012,9 @@ static int databuf_lo_scan_elements(struct gfs2_jdesc *jd, u32 start,
- 
- 	if (pass != 1 || be32_to_cpu(ld->ld_type) != GFS2_LOG_DESC_JDATA)
- 		return 0;
-+	if (blks > databuf_limit(sdp) ||
-+	    be32_to_cpu(ld->ld_length) != blks + 1)
-+		return -EIO;
- 
- 	gfs2_replay_incr_blk(jd, &start);
- 	for (; blks; gfs2_replay_incr_blk(jd, &start), blks--) {
+ 	tcw->iv_seed = kzalloc(cc->iv_size, GFP_KERNEL);
+ 	tcw->whitening = kzalloc(TCW_WHITENING_SIZE, GFP_KERNEL);
 -- 
 2.43.0
 
