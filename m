@@ -1,83 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.225.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796300127;
-	b=FS4IXk1tsiDznHVXUX1q+U7KM7P3sDGZvqCSkRBoU6ej0sOry+SKvLAl/gAFKkYZUMnP
-	 n5CobJowst0GZX3JnJ6cbaBsFaYUguqQNRPw56iqmqPLzeq+M5TYRRRXy/fAd/ND0bHqx
-	 dlKHbRmUO7Ptc+ed1HK3gnrgeLjcDMJvqHPIxPub/JSdhhYKGxuIYCy+B4u388wBSJxbu
-	 kVs36k5Kzw4rP7QEa0cnJKQh/KKQq4AKFR06nM3lENtetdpRX7Hm97hliKojk3yRLNzen
-	 51t0aXDNCGa0uTbgELe7hGN8OB6ScBNNrHeXBE15ZeSbrtdhgbgyVFezFZFS2fYgTAw==
+	t=1796300180;
+	b=YNwyy19dKxO2Z0GtZ/Aiu9zxAw/Wkw71Sy9ca3URT1QejUvGVD8WklWbtRvnuhna4Kvx
+	 +u1MK6REWMbq2Gq6eflY6rwFDDrFk4wYW97v9lw9dQDsvS+dEJqxCXdXGGBNSMFmoDvCg
+	 WIvzI20ZwnTTI35hs3deVtm2a91nQLr1nPpKcc8kMbLh3f02zly4tz70E+ypUFWUVrm5h
+	 7J0nnMhxmmQQwkfoStO2FTLNYArNac3vGMOePaxup/bXcnUAT3tMzAqB82TOwM6Kb9KxT
+	 1kKs/+dLT3VYJe11vcYgo1bAqmFEQA7EhZ6xS84sALR/Smosr6jQ+4ckrDCQ3H+HG7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796300127;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=czJd/ejXoze1OHeGbbIIHf+5QnnCNB0LhK29H5ZIntU=;
-	b=aOKJmvwrrlfM5sK/NNkJNo32dDt5lXiaT90Rpjb/NE+g1LRTAFJtU8bh5Otrhv4bN+Et
-	 SmYYJO+M+gds71kkX/C8TvrE7wwKYR5N7oKJkfCaNu+BNkwy9gejl1NWLspyFpaQwP0gU
-	 LNQlx5m7s/Ls5s0koCdym0kjMtGhE08TWfQNl6MbYLVSd+VSexWFLk+U7U7gOwtiyoMwL
-	 vjMLSlEm6+RKolYbIE7/vKiDgAgvqC23+uwZkl3xqEO5sCD0ZfGmNU2vj7QLBgzotbXFk
-	 +srP1wbAvfq98AKySgao11IwlZfFvdX8mchkJ/hlwriHyOotT+XkkbwyzCHkYVKDHzQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796300180;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=IsjT/lPOYdSINJM4CvagOJaJ02DVgUBJxNRI/T1I8uY=;
+	b=B/H7DTosvtcXmnzA4D3paDJn26+299fPi2lN/sN4JZN5jWTLS9dMg/QMh42jXah0vkVG
+	 W+SR3sfFcySBF0lUdYNf0CCUT16uMAh3fEi26UgQMnr6NydY4baWW+2Dn4CyGmXILZbDH
+	 CJde1gzGSx0hQe7+BoHStRuI7r5SmiH7MgIUmSyU90wFz5dlljFXi2yavY1xhSwt405TG
+	 0QpPm/zFT6pUHqutBuyzn4Mgkcpba38EfTq7XOuHH2huih+w+Vn5iZl37VaWzEL1/chMi
+	 mgrj4P1SswRD/SDUSe16TedMpGNwiIYBsQjvaSku4C1ukBnDY4MBAIZ5ye9B4uULMNQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Elw701yi;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="0p9Dd/Py";
+	arc=none smtp.remote-ip=74.125.225.137
+Received: from mail-wm2-f9.google.com (mail-wm2-f9.google.com [74.125.225.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9715B606AC02;
-	Thu,  3 Dec 2026 12:15:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9715B606AC02
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA2B1606A696
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:16:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA2B1606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Elw701yi
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=czJd/ejXoze1OHeGbbIIHf+5QnnCNB0LhK29H5ZIntU=; b=Elw701yiU2H0SgDtDz/afzW0BL
-	UMoJzT8sQ36b8B5mNyIdhvX9R3EU+7khcsuTmyqyb78RSni9ayZRh5weUv+irHhd6gu9848BLqR4M
-	EWxUjSGr/8kxIqPFSKF8aJOtt1pOiekYHiWlmQqozWFfKF0VeQLMtBg+zb7y2QIP6uQsmoaLWC6qT
-	c4FlelLoZC2mCCkFmU5ErNwcEQcTfMuiKl6qm7dyaLVhdMghlXg+rN4nO4lkyKi1vOMTcYwMGH7rF
-	1VA4Xhqi25TZhdpTWg+9P+GxvQLs1CvDmJbdNNUdgwTkXFbxO7GFKGOhDbuP7rissAsQshefh/grf
-	7FteirtQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xZ5ic-0000000DFqA-1aHb;
-	Thu, 03 Dec 2026 12:15:22 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 6E768300673; Thu, 03 Dec 2026 13:15:20 +0100 (CET)
-Date: Thu, 3 Dec 2026 13:15:20 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Ian Rogers <irogers@google.com>
-Cc: Ingo Molnar <mingo@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Thomas Falcon <thomas.falcon@intel.com>,
-	Stephane Eranian <eranian@google.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] perf/core: Add PERF_EVENT_STATE_ON to fix
- filtered event enabled time
-Message-ID: <20261203121520.GN2883950@noisy.programming.kicks-ass.net>
-References: <80d983c5713537f5743b69e9b35ced1177e4732e.1795589380.git.irogers@google.com>
- <20261125123712.GP1813469@noisy.programming.kicks-ass.net>
- <20261125130233.GO2669272@noisy.programming.kicks-ass.net>
- <CAP-5=fVySYQe860+JMpTGm2RE=MPZQB_eKAoJrC-75mb+KY+GQ@mail.gmail.com>
- <20261201091858.GE2883950@noisy.programming.kicks-ass.net>
- <CAP-5=fWpyX6DKxRV_8o8XeCM00_3MhUNuLfyzHhfZBH9UMocXQ@mail.gmail.com>
- <20261202101737.GF2883950@noisy.programming.kicks-ass.net>
- <20261202142639.GE83911@noisy.programming.kicks-ass.net>
- <CAP-5=fXDz_Nrw0FmY+Dt6dnUkCeoZXTQbFL9PrzTJN_woK55VA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0p9Dd/Py
+Received: by mail-wm2-f9.google.com with SMTP id 5b1f17b1804b1-4bb5b21feccso29349775e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:16:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796300175; x=1796904975; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=IsjT/lPOYdSINJM4CvagOJaJ02DVgUBJxNRI/T1I8uY=;
+        b=0p9Dd/Pyk1qCazTbtgpdfxc7ThnjBLLMIQhAGEbSthlVj4byjESc3b6TxC0zQbJaRY
+         NUyUwIRHmsQLhDZHUN1B++9vpnlHqxEOJ5RCdYI6iIxvfdc4MhmM34NSQRQpIMB3yG1g
+         rSAMHg9SzBFPpodSPYvd+RB7+w6zCXOT5SQRGtTaWmRy2D6Rr7peSH1ctQF6QPqzyQ31
+         o5hHUSOQMoV/vEi10xWF1stq08lTRKfHkj2y4N7+sswvnxsjXHgpjQ9tMzE3+ktiHy5o
+         ekLQa91g/lyAhgXjclbnA/KYKO5Ouve/GtVzAMYbTaBtMcYO/0CjLTKm71OVT3QQSGzF
+         UADg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796300175; x=1796904975;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=IsjT/lPOYdSINJM4CvagOJaJ02DVgUBJxNRI/T1I8uY=;
+        b=Mhaa14/geIrF70k1NfrLuqFD9Fh3YGIdEQGZRi4t+AnVc2tzLDycehO4+gr4g2taJE
+         P8y1Ww6Rv/1AuZ93TfHdDyJlfgOVm7xtfKxr9/+DqZyhZfBsZbeC01Kksw16uNuHYS0l
+         N5nG1GAKNUOFVOzV+r7ZaK7MK2dWys+BoNPsCgdHZcpoTWk0opzeeNaSHJx7HY5uPcIL
+         z9IAeDv3esQIw2MtNdmib3dYimlikYksqtJiSld9k4uaKfHK4oFLALJu2w0QCQHTlPAA
+         gI0e8dOlKZBvv+MWU9K0DeYYmLduP/xXw/bI7mHrLDpmyk3YMRY+jibiCSIwm4KHkz7A
+         22Jg==
+X-Forwarded-Encrypted: i=1; AL+hErG7sJh1lG1WL4S29muW4HiZ27ZKe8D3/G+QaekT9+z7NeQaaq/7mdH7ooYSWh4bYRury0EW9MAM6YvNBQU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+WLXl8mXTQdYFLiaDzN5e8sK+JR9AUuBig9faS2eg561MDj/tB
+	2Yh9NAieSFzIm2k6BJC+VIJJBMeNGq+sHkMUxXsUT7tJfdp7U5NdsCav
+X-Gm-Gg: AZFdTZf4/AamX6x3f3wdcj+pNZmcox6ptDDasFxlN6xeOhwy+yUwO/xHzv4ch2Us8eQ
+	buJ+kitW1C2HJe4xU5PrkvBcTNJAuP02uXs3/ZPpiS7jDyLt/oQMYH3pQgYE/JXiODpBaGfNJel
+	N3HBbChZA0mXjgUqdPx9jG5uuIqOWtA5X5Vcs9VdqfqkvZkrY+sjfk9mqTgeoAcKa6bE9q3j85t
+	9jpYUMD+SjNUJkR+kbmwdOp+MB1HNnwhIe6lHFdBCNTBQByAbyy1cnK+LGoy9t1CIZbvbM79cj0
+	ANEqeB1L0khG60QUg/Ljgi4InuOzQxojxomYYCvtipOyFB7LdTeOCXxSPe7Apwi8PmmkrVxwbRj
+	OeRsjKg/0I21w9Zm74imUdh+tI3cIaWawRRibWAPB1ldQ3GrxJqChxoxNYC9Kfxsg26mNvLeIe7
+	2rv2cQODm2Pm/iazL8+Svv25XGs26RjtiSrbdj4DdRF1Smt4srfGRSGDM8PdUlAeDJNrrbRMrBn
+	qpZlf8phyDJn9aXZh9QCKweCcK8t5WADK5mijjdC2jKVgBydLYzi2oBWSmS5+5ZgOe2acDb+Hu8
+	bvTr1R9UvktXXvyc7C0iEoxH+Zmg5KA=
+X-Received: by 2002:a05:600c:6296:b0:4bb:c0b7:6caa with SMTP id 5b1f17b1804b1-4bbc0b76d2emr265741505e9.7.1796300175043;
+        Thu, 03 Dec 2026 04:16:15 -0800 (PST)
+Received: from fedora41 ([2a01:e0a:1058:7c30:e315:b955:cb8b:b86b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbc184d8dcsm288847515e9.1.2026.12.03.04.16.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 04:16:14 -0800 (PST)
+From: Timo Joannin <timo.joannin@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Oliver Neukum <oneukum@suse.com>
+Cc: =?UTF-8?q?Bj=C3=B8rn=20Mork?= <bjorn@mork.no>,
+	Greg Suarez <gpsuarez2512@gmail.com>,
+	Gui-Dong Han <hanguidong02@gmail.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Timo Joannin <timo.joannin@gmail.com>,
+	syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
+Subject: [PATCH v2] usb: cdc-wdm: fix double submission of URB
+Date: Thu,  3 Dec 2026 13:15:57 +0100
+Message-ID: <20261203121557.249197-1-timo.joannin@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,62 +100,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAP-5=fXDz_Nrw0FmY+Dt6dnUkCeoZXTQbFL9PrzTJN_woK55VA@mail.gmail.com>
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 02, 2026 at 10:24:26AM -0800, Ian Rogers wrote:
+Syzbot found a bug where "URB submitted while active".
+This is because service_outstanding_interrupt() doesn't check whether
+WDM_RESPONDING is already set and allows it to resubmit an already
+active URB triggering the warning.
 
-> > > - For event_sched_in() / merge_sched_in(), do you prefer keeping
-> > >   event_sched_in() reverting its speculative ACTIVE back to ON (with
-> > >   merge_sched_in() doing ON -> {ERROR,INACTIVE}), or would you rather
-> > >   see the state transition structured differently?
-> >
-> > I got rid of that speculative 'ON' thing, but I'm not convinced of the
-> > result, see below.
-> 
-> Replacing event_update_userpage()/group_update_userpage() in-place with
-> event_set_inactive()/group_set_inactive() looks much cleaner than the v4
-> detour. A few bugs I spotted in the draft patch above:
-> 
-> 1. In group_sched_in()'s partial_tail loop:
->    - `if (partial_tail) perf_event_set_state(event, PERF_EVENT_STATE_INACTIVE);`
->      is missing `if (event->state <= PERF_EVENT_STATE_OFF) continue;`,
->      so it will transition disabled (OFF) siblings in the tail to
->      INACTIVE.
->    - For a *pinned* group that fails on a sibling or commit_txn(),
->      group_error: moves all siblings to PERF_EVENT_STATE_INACTIVE while
->      merge_sched_in() only sets the leader to ERROR, leaving the
->      siblings stuck in INACTIVE (so if the leader is later re-enabled on
->      a filtered CPU or detached, those siblings remain INACTIVE).
->    - Similarly, if __event_sched_out(group_event, ...) in group_error:
->      consumes pending_disable and moves the leader to OFF, siblings
->      already transitioned to INACTIVE earlier in the loop remain stuck
->      in INACTIVE when merge_sched_in() exits at `state <= OFF`.
-> 
->    Since merge_sched_in() already calls group_set_inactive(event) for
->    flexible groups (and sets ERROR for pinned groups), having
->    event_sched_in() and group_error: simply roll back to ON (no
->    __event_sched_out() or partial_tail) avoids all three cases and keeps
->    the single ON -> {ERROR, INACTIVE} transition in merge_sched_in().
+An earlier attempt to check responding in service_outstanding_interrupt()
+was reverted in commit 1607830dadee
+("Revert "usb: cdc-wdm: close race between read and workqueue""),
+because wdm_int_callback() left WDM_RESPONDING stuck at 1
+and service_outstanding_interrupt() decremented desc->resp_count
+before checking the bit
 
-Yeah, fair enough.
+In wdm_int_callback check the desc->resp_count before setting
+the WDM_RESPONDING bit so that when desc->resp_count >= 1,
+we leave WDM_RESPONDING unchanged.
+In service_outstanding_interrupt() bail if WDM_RESPONDING is set
+before decrementing desc->resp_count.
 
-> 2. In __perf_event_enable(), without __perf_effective_state(), enabling
->    a disabled sibling while its group leader is INACTIVE needs to match
->    the leader's state:
-> 
->        if (leader != event && leader->state != PERF_EVENT_STATE_ACTIVE) {
->            if (leader->state == PERF_EVENT_STATE_INACTIVE)
->                event_set_inactive(event); /* or set_state + userpage */
->            return;
->        }
-> 
->    Otherwise the newly enabled sibling stays ON and accrues 0 enabled
->    time while the leader is INACTIVE (until the next rotation, or
->    indefinitely if counters are held by pinned events).
-> 
-> Happy to fold those into your version and re-test (including hybrid +
-> pinned-blocked/rollback tests) if this direction looks good to you.
+Reported-by: syzbot+eb8f169da355a394fe04@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=eb8f169da355a394fe04
+Fixes: 73e06865ead1 ("USB: cdc-wdm: support back-to-back USB_CDC_NOTIFY_RESPONSE_AVAILABLE notifications")
+Signed-off-by: Timo Joannin <timo.joannin@gmail.com>
+---
+Changes in v2:
+- Add comment in service_outstanding_interrupt()
+explaining that we're protected by the desc->iuspin
+spinlock for the test_bit(), desc->resp_count decrement
+and set_bit() sequence.
 
-Yeah, that seems sensible. Thanks!
+Compile tested only, there is no C reproducer
+for this issue, and #syz test is still down.
+
+ drivers/usb/class/cdc-wdm.c | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/drivers/usb/class/cdc-wdm.c b/drivers/usb/class/cdc-wdm.c
+index 7556c0dac908..d49cb8d74128 100644
+--- a/drivers/usb/class/cdc-wdm.c
++++ b/drivers/usb/class/cdc-wdm.c
+@@ -252,7 +252,6 @@ static void wdm_int_callback(struct urb *urb)
+ {
+ 	unsigned long flags;
+ 	int rv = 0;
+-	int responding;
+ 	int status = urb->status;
+ 	struct wdm_device *desc;
+ 	struct usb_cdc_notification *dr;
+@@ -311,10 +310,10 @@ static void wdm_int_callback(struct urb *urb)
+ 	}
+ 
+ 	spin_lock_irqsave(&desc->iuspin, flags);
+-	responding = test_and_set_bit(WDM_RESPONDING, &desc->flags);
+-	if (!desc->resp_count++ && !responding
++	if (!desc->resp_count++
+ 		&& !test_bit(WDM_DISCONNECTING, &desc->flags)
+-		&& !test_bit(WDM_SUSPENDING, &desc->flags)) {
++		&& !test_bit(WDM_SUSPENDING, &desc->flags)
++		&& !test_and_set_bit(WDM_RESPONDING, &desc->flags)) {
+ 		rv = usb_submit_urb(desc->response, GFP_ATOMIC);
+ 		dev_dbg(&desc->intf->dev, "submit response URB %d\n", rv);
+ 	}
+@@ -491,6 +490,13 @@ static int service_outstanding_interrupt(struct wdm_device *desc)
+ {
+ 	int rv = 0;
+ 
++	/* Don't submit or consume interrupt if URB already active
++	 * Safe to separate test_bit() and set_bit() because
++	 * we're protected by the desc->iuspin spinlock
++	 */
++	if (test_bit(WDM_RESPONDING, &desc->flags))
++		goto out;
++
+ 	/* submit read urb only if the device is waiting for it */
+ 	if (!desc->resp_count || !--desc->resp_count)
+ 		goto out;
+-- 
+2.56.1
+
