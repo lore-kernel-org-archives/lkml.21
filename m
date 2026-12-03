@@ -1,100 +1,123 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796263926;
-	b=vHXwlxQsiaZl/i2zQnOm5agYk3WwVDndrzfG2kyC9X+qahBslne3/YxVdQZ0Awtxbbcy
-	 QVGVbMuSwI+XsAG7LasK0kYzYV57upYVR+OWzVsVGZvgVqXEgfpOaydByQaaF9nRkolFR
-	 ub1Zux5/kahRGPSHteBeVKeMdbh8r0GY1ful7EW2lnOUJN51ZaJsvC9a1upwGHoQFb0BY
-	 Pney01EyjpYswt4KJhs86lOLtOgnnd1vS/iTwRZDd6cBe1gupmvk2cWN6MvWpnZ9KXTPq
-	 ifBd5Yqep01TxHLLZH0r1K891D8HKd4L+9c6SQPPBCiXj1f9O7yTv4yz0uCvVMaTfaQ==
+	t=1796263951;
+	b=ELwNSp/pLVLF1j70LbO+CIiVqfZ7JP3bci0sYgu1f323wyI7Lo6OgoZLLw+3oMC9/lBr
+	 x+7ooURejcyF/LkTYrqrZVTwuFMZlAvjhEnnwj2XnWc3Ipx+0G7Ct421KaUvEbdokjiln
+	 NVxXAZrLM76f3zfyEpReCXbW0r58lPZYvYp/1cFPIyTuY3kMSZkKIN+3IzwVq+D0vjM+w
+	 LNehIhmuYLCopS4+OD6xobclI1hvH/XH6npamacZf7+rm2HUVX7lKJVLbvaLs5VRvbrlY
+	 sssocRvKrFoa5ojKQgGT47rTdgDuvmClXsSqkG2pE1dVRPQxxinmwKuvn9RX9A2ROSA==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263926;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
-	b=zXq+Diu2r4vEOZnlnLS33Plh+2jWfcIzbtH5sS8eBpb6ZF45xQ//DdQ/jwt1JmPLa2Zp
-	 sJYbh8vJnjOHrQ1JF9NkUz2kG7Dyy4hWapE0S/Ut5mOhP/Y64OHrC8AJbeTDxkk9w7aQE
-	 ZoBBRHMmcVcMBA67QshKmR16b2wIjuIk2ljs+iRan9KHvs3LvWhc5Kb9dxr+G3WOv1dAe
-	 VT1ItlceV5xsUwiYbPVyNZB3zAAk1k8mMILFoHG4zoaEuhXTQowH/aND6LnzNyYh7r9rd
-	 goFAhkEG/snk5ediCogb43nCbRgK5T9C3uvEy98zIQjrTYeB8DvK3TiUMaXeSKftSfQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263951;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
+	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
+	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=GH7m8mP0yVD6yfIxvuRSfTDzlZRm1JEdrjfNJerWFVY=;
+	b=n2XIq9r5MuCklSLmmCS/HInc6tPOIooMb2fC+I0jX7sjJBNGUiL/a80k7ZHPzmOIb3+g
+	 l5W82eJWua869VyVp7005EoULjUEhmx3CTaTepLvsYptZjaY/Cs4QOQY1sRDjjiheeJTU
+	 89Gz0n3K1IXVdBaP5q3x6XzhAd+lk72veI4yXJ2FxVqY7aYnv/DJdkdjVnosNqx4wIJ9B
+	 78RV2h3rFsrZGyFqtiuLXvfApqrjoU+K1cnYKrVaesQ0z7tt7eUQ2/vzBT6laJkjEOTUd
+	 p6JsoenZCIIx+P6wl/Ch7n7YM852acpzp7xxfV+zWBtopQJiuER2C3i3LCRJW+PwW7A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iydnPxRk;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.49
-Received: from mail-ua1-f49.google.com (mail-ua1-f49.google.com [209.85.222.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QyHUIb1H;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JpB7JnM9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C4D606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:12:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C4D606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9314A606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:12:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9314A606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=iydnPxRk
-Received: by mail-ua1-f49.google.com with SMTP id a1e0cc1a2514c-99071945aa7so7179072241.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:12:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796263925; cv=none;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QyHUIb1H;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JpB7JnM9
+Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B305xdv3160915
+	for <linux-kernel@vger.kernel.org>; Thu, 3 Dec 2026 02:12:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	GH7m8mP0yVD6yfIxvuRSfTDzlZRm1JEdrjfNJerWFVY=; b=QyHUIb1HtNAfJRlj
+	k08T6rdbq8crwkh3DtBKe/7m0Yr9K0gPz3y+mPcwkUVMMUPc/MM0B8B1H9n4lSEg
+	tPRQ5Z7OY8lWnAyVwusHhbjhn9wAspsO+pZ6FLCMNGxqoFKEWFOSHFiamSHB0cUP
+	UYwx/jZFA4EC7SuoAZZpQW8RsiCCHYgs6Km1XW20/F7knYRamQT2XcyT9fWZXOyb
+	Q5K2TVwgQGPES9eAuwBXVSjlFWkxfxcwvQ4bC4hmme8dQVzHDwjcb8bZcgmPxHca
+	4AWv0qr3o8+6RfkDakmmhqR/UjmeaGNNev6ZI7h/suTe122gFau3BRsrmkX26oh0
+	yESlLQ==
+Received: from mail-yw1-f198.google.com (mail-yw1-f198.google.com [209.85.128.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jajuq37as-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:12:29 +0000 (GMT)
+Received: by mail-yw1-f198.google.com with SMTP id 00721157ae682-8b50256700cso205060717b3.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:12:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796263949; cv=none;
         d=google.com; s=arc-20260327;
-        b=IL8srxMmYDjHKoZVbrSG3ze2PmpvwYNC6vI6bP96eYsB9Mh2hhvpAHoI4Ak6oWjUSg
-         gyeoC9n4UYdrubz7+BxfMB4kkyIUj3wATpSNRqPJCo6M1rlw2pBrLmoRAJMT9iAsnGue
-         +eP0PWc1R1hkPpOCc+YdXUS2DJZCb987P40nRAnJ+CpbUGeZF+W9sqaG6Ltxskj7AGDs
-         SUFs6OPqRhzVdQws0F67nxjGuFD1MgYcbx+a63uw3/OGAHEq42lN3XNkn5xqgrjBYIS+
-         2TWfOuThP7C6Tz3koHozUdj6YJXW/aO8KIVueqwWaNX2JO73BaHeSRqANUzSHkDsOdo6
-         U0jQ==
+        b=afxtdNxgL2pkYhJBoSKMi8UAy77/FQK9IORAh3Hsb3BsN/hksYn0d73gTJdiK+CCtU
+         b/FLn/S3U2w/QBA6Yhs35NK3HChiAVwIUi7U0eoWBsjG9l0jKeoL2HhLHSSHOfEhTEV+
+         G4EVMFZISLubJNbFZ4pr5eIhpLWWvoNlUXAK0pPC+csOYr2sELoqk1fivX+TIjNJIPUg
+         LPlnLWvMx4fiHNm/hUf5Qr0KSSvLwZIraCVtrPx4crjvVzQmiWgJIy0N34f0QThWyvlA
+         pB/8vyGquAyY3D6try0fvhbWQoj3hVv3pLnBiZCoxa6t4LRZ+0B96IPbqEne40aOGTT6
+         lplQ==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
         h=content-transfer-encoding:cc:to:subject:message-id:date:from
          :in-reply-to:references:mime-version:dkim-signature;
-        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
-        fh=S9iuZ72VCjsfUxllnzoiSF/0XjnVzlS5vT8InJ3fAFM=;
-        b=N/Yl9JmOh1VnsaIBXEcPc0IIA3dvcAt3vbwk9Ob5Uom2zLKFgOQyGI9h4u4q+atli3
-         +mNbRUnlSZ244V3u6HW+mPgmDQCYNZ4fPzAXtWui7rKBZfw7sEiOWDPVN/Q7MIEJoj3g
-         lGpAB57IFPLfvXXfnWSgxPKMFfyvfjiLyi33FGftFnUKrVq6xbedeVuwDyMdhXcGU3jN
-         3Dd4KbCzmyY+9VcRa1GUJux1TAPiFi5oOWvg63vXJMMRVC2TqHFAb8mZCJ+t3TueBp8s
-         ZtXqdwyrTR9Jo9Vh8V7r4V6N1BhdeHAE1cvoyVLRAJV+mJi2hz90bkuQWeqPnndUK+kd
-         tgZw==;
+        bh=GH7m8mP0yVD6yfIxvuRSfTDzlZRm1JEdrjfNJerWFVY=;
+        fh=mG555vHIHBmDJd/eqI6O7m9pjD6sSh+4UNRS7lUKY7w=;
+        b=Fn/fTJjOLTGbuE0F2IlrmEsaGiltgEH+JNsCLEVfmKfHDhnVNWKm+2XbWoOAxadLKv
+         uNMDmbBnx1SjrXau4PINXB4sf2P3HXOLBTORRXZiV3l2xJ556DGmJipgDkAiqsphIhk0
+         UFIx3lZC85jj2vM9/OyW3X2/J+uPATsO8IaXn49i4CPpZUDA6b+z5z5b1p4bqjqtvAOg
+         SXB1XMxQk3+ALjIFrdcNbSAyiHmsK0jloP6fNoEW+yXG++przUz9hNAXTVqBOcuRDTdm
+         SPmtG9xnfeB+WmhwQOGbIh7cqfsj2N5AQ0kVo9Rjyuw2aPrs8nXmy5y5eJc8tyFeYnIm
+         CHjg==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796263925; x=1796868725; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1796263949; x=1796868749; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
-        b=iydnPxRk5P69yiA2DzWjVQUm3m7rvM3tgU/kNft5eQT9VZL12BrDpqryxJPwB5gewf
-         NdL2I9wNO5bD3a+9pwfyINoBuDtuSMkI5Va0S7ro1OTC6d4IAcB3o81dLSs1NbEn5utL
-         E/hfNFzFMlaM8XIc2kTVfgkryerpGTX/v/VaYIFUwSpAe++cVTpwpVtFCXEFZv3wMPuP
-         26KkOdUmlYTBBC6q3ml9+ZhV7C2mE/6N776BY31IhchsWNGvpPcoOfA2pIb2wtpSdmwf
-         h/rTVP0/gCM+QWtLw6nS7Iivr6vndrZ05SH6CV3p/WMTj0qE4svAv4D36Y2zjxK+I1rO
-         BAIw==
+        bh=GH7m8mP0yVD6yfIxvuRSfTDzlZRm1JEdrjfNJerWFVY=;
+        b=JpB7JnM9WsIa4zJh0QS7KqeSEDdXpT9pBHUVLlAXZEF1WkXTAvPdsa6/NiO0/qF3ZY
+         fDIkz1iODFhQo7PwJkO1u04Izem4VzrRZIZEGP67jrj5tVRbkLynB6RXjtGY3z3vUktt
+         5zI433Ws/wLiFvHNO6a92TOzez8YbstMkCFLD53c2Dv+jRjvSAOYz7WTslczHYkFS9v8
+         SY+I4m2afsdKAlN7JwvjqO1B4kyFaxVOg8NVdyk4utapA/ODMMkrUgep6UQZ0gRJ0ICd
+         jSDwc4UCIGXQukpoyv7pMgEWQ59p3aIi7Q0PPD1t2oMWK+1oMEFGxmFoa/i6pIdZ467L
+         ekww==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796263925; x=1796868725;
+        d=1e100.net; s=20260707; t=1796263949; x=1796868749;
         h=content-transfer-encoding:content-type:cc:to:subject:message-id
          :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=qRhiDGkVAlaqWqYIh8vDbPvJqv/IEUR7G8305GAIs8c=;
-        b=HQ3Y4UPh/rp6V2S5EtnhVgeWw7JMPy/x06BSLBDtvvt4FxdID4fAU+7dU/nsEMhJ8j
-         GFqMPKMdmTq/cehq1FbMfD2mRe2e4p7IMxcZhQHsmyNncGiP4/835wLhjCrMjTi8v9HQ
-         MjwKWjAfHXAxeSMUVDjUCFUGb9PQwz3da0IrifEdjcrUtDTkPrvOXCiirHKVriBvO0PP
-         0uD1xiZOeBSTxtQMOTDbKlJB6dC8ttPDY6oStpY4IrZ0hMv4jR0whDV8Z+Ijl79IVGBU
-         je5eNNuUsKYZrh5uytof6mfX0N/hxhT1n+FaV9Y4kLOdiqoSBYZGkOvMGtXl8pAWfQRL
-         FlWA==
-X-Forwarded-Encrypted: i=1; AL+hErHhNJXrA9Ig+r38DfICz++5MNYSr8BxjH8hsaETfsEOh4KiBNMTR9iuwduAMFK3veZXKgjAxn4Av2sLRU0=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9FF4trcqkQh44cPAoyuCSRR+4/X4KcEPvW1+y/KjV4R0w22H50
-	VqhLXkwrx13JTg0zPZMeX2UadL5eM/C0jSKUGLwn8fGkfrUZEqlvTKMMdoggY9OPwx/ykI6Guas
-	HV+bUYcil9FLzrWz0K2Ywk3H0htlA5ikfOWN2TKx7
-X-Gm-Gg: AZFdTZf90T0QRlDs0mZv6OXZW2QfrLk2tcR4W2SdSoqyujOjxWQshAkF/YmEOqqJKL6
-	Q3uBFc/ChtpSJoEHcwLY5EvLOmwM0Ypv8ZKcGieBaK9SDdQp23lkvZbfmK61PXLkzcB66r3pl4N
-	J/WkzPqKezxJ4o9XGFSQ5bYneFwoqlBeCt0hGKzG4MazjtkAbmFnsmoGWn24v/dL+sz6kmCOj/t
-	m05yXSX1YwSL5Av4QCwnCVUZ6tekwVZ5aQxfo/8FjN+RTPv0TCGXlVNczEmrvYhzDbrwakYhLdH
-	Ye3+SX2+Tt4AVLSCLVGjiU7XxgMrzX9a3CC676KN9IXANZjTpv/64lO1i5JCuKr/5xltWNXQ+72
-	7vMjZH5grA8Xpb8je+7mofr0xEx1qQBZ9ZGON
-X-Received: by 2002:a05:6102:41a9:b0:7c7:f976:ea9c with SMTP id
- ada2fe7eead31-7d7393aff31mr28747642137.13.1796263924369; Wed, 02 Dec 2026
- 18:12:04 -0800 (PST)
+        bh=GH7m8mP0yVD6yfIxvuRSfTDzlZRm1JEdrjfNJerWFVY=;
+        b=nbIVCkVKYMpAoJU/Rk1AZi/CiZ2PGmbSRkDXxUiAdcLy4V2oxWsoCnMHNKOU0OHTQ7
+         k6nyzBV1Z1CjSKwud6y9Wv24Pe/KcOXeT2Oj5w2Q8oN+qZQOEtMSeO+ov0TwoMX2y5CU
+         hT3jjeyw0iKllBCnHyyWVvjRgi7YP6PvVtRfKjAbHYEIuCxyh41PxiwaaKhZgZRG0Wd8
+         ga0vwTtS1heGmWm2aeWdeMIsuQO1gIVxmVIcdcJHa/Dm5n0PvWa4Y3zZU7XlXzNWpalt
+         Bc6it7hAL/Q42WRs9snR5oaF31a6v6FYQTu0YDaHVx5rTAlsXq76Jq1FL5SWEa8Oz4AL
+         U7eA==
+X-Forwarded-Encrypted: i=1; AL+hErHLLPf8K7kNFbHF31XxS9t5Eezp7ymyL68d0Fn9Bm8SWwl89b44nUGBiukTNZa9izAGtgZnwuapLu6VjCk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/Ded9J2otrXcdRzCbpW29Hl09t2oPDplUdtpJ7Kkkc4J4vkCIO
+	G9cZBAelZQYJg8t96cq4dTZzxoMV7V0sJWS/7ZLVVr9TUuND6ztqpR9wx4VQn4r5OEN3kYtGUsQ
+	PXFcNUAs2w7+9b0qHwYHQeAW/8bjjYRpXqBcI9Oe6ut5tyufoLhwR2lHfwCkgefrGe0xqdKl+uq
+	TKKp5RPr9dWPqBXN1AvWoDOzsHLx+fnHJ/9MGWjlIhkg==
+X-Gm-Gg: AZFdTZfs3ShFXTBnUGtFPCzWSfcvGClYY+UWkNr3HbZhlA9bPmWdHhfT8S0ICxjjkFE
+	bDgjvncyoIe7mAvSyhI+eKUwPHj3BPljbTrltfyjJByV6Z31LkOdA1cK9TMuknDNyulWI4AtvCD
+	k3f6yfqeJ0eCZy2R5BZzWJxDIc3e/5+hNzWMCoWURi1EPpCqLPeAs2I87X+g==
+X-Received: by 2002:a05:690e:4393:b0:67b:fd46:ef9b with SMTP id 956f58d0204a3-67df4425b01mr12434818d50.47.1796263948815;
+        Wed, 02 Dec 2026 18:12:28 -0800 (PST)
+X-Received: by 2002:a05:690e:4393:b0:67b:fd46:ef9b with SMTP id
+ 956f58d0204a3-67df4425b01mr12434807d50.47.1796263948276; Wed, 02 Dec 2026
+ 18:12:28 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,173 +127,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125041900.3243569-1-dylanbhatch@google.com>
- <20261126142919.GG49833@noisy.programming.kicks-ass.net> <20261126144151.GC83911@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261126144151.GC83911@noisy.programming.kicks-ass.net>
-From: Dylan Hatch <dylanbhatch@google.com>
-Date: Wed, 2 Dec 2026 18:11:52 -0800
-X-Gm-Features: Aa3M54o4VWLhAUqB2r7dQyT4ic8E9vwJD8ntdgB0B0Q-CGr8DOn4JLy12ZwIiH8
-Message-ID: <CADBMgpzT3M-i3Gw0HW+qCvGLMJ7x58KMfVegnj7sGhOohR9YDA@mail.gmail.com>
-Subject: Re: [PATCH v2 0/2] sched, livepatch: Fix transition stall for
- CPU-bound tasks
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek <pmladek@suse.com>, 
-	Joe Lawrence <joe.lawrence@redhat.com>, Song Liu <song@kernel.org>, 
-	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Shuah Khan <shuah@kernel.org>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>, 
-	Valentin Schneider <vschneid@redhat.com>, K Prateek Nayak <kprateek.nayak@amd.com>, 
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Thomas Gleixner <tglx@kernel.org>, live-patching@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261202-nvmem-byte-mask-for-split-macaddr-v4-0-039f1b0afeca@oss.qualcomm.com>
+ <7c3d76ef-3f87-478b-889a-cdc6e321d83c@kernel.org>
+In-Reply-To: <7c3d76ef-3f87-478b-889a-cdc6e321d83c@kernel.org>
+From: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+Date: Thu, 3 Dec 2026 10:12:17 +0800
+X-Gm-Features: Aa3M54qbITj107NxBJClvDbZlARYdydHrhdjT6wFh8F-LsWMNwz7zDkYltfq-Ew
+Message-ID: <CAPTcHHTbG+x9eJ4Eq53yDTEr8Ks4vChTDpcL5wdHT39qhkaXrQ@mail.gmail.com>
+Subject: Re: [PATCH v4 0/3] nvmem: Add byte-mask support for non-contiguous
+ byte selection
+To: Srinivas Kandagatla <srini@kernel.org>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <rafal@milecki.pl>,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
+X-Authority-Analysis: v=2.4 cv=B8QsQ+tM c=1 sm=1 tr=0 ts=6b10d00d cx=c_pps
+ a=g1v0Z557R90hA0UpD/5Yag==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
+ a=eoimf2acIAo5FJnRuUoq:22 a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8
+ a=8W43DKQahw_fqAUFH6gA:9 a=QEXdDO2ut3YA:10 a=MFSWADHSvvjO3QEy5MdX:22
+ a=FO4_E8m0qiDe52t0p3_H:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfX6OwA4NzQhwqd
+ /HXQF9BctyFGvN5L/XX7R/vBMeYE/TRVcLnvvQlt8LmDgh7kydJ7On9u/LICLlvWDrZ7HrdXBAD
+ glJZc8qPTzCcEvZi5jP1vdpjJxG+cfE=
+X-Proofpoint-ORIG-GUID: eu0-Nk_wdhY3D08sEynW4FRsw3Gdk8Gb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDAwOCBTYWx0ZWRfX4Z6hjnfMeMCO
+ gJOcg2K0R0CopNcD5UyBonHn/QeYPwKMTMk63h1nj6JrXDfNc5Mw6JhX1U4+l2QXBQ5/q++Eauz
+ yc46O4kB8lYBw4f0EJkzyFvORLyVafj1M4o43947lwr195ad0bOta1d5HuMOaGmbMJUPve8SKwT
+ ejUypMaZWJefW3ikAHO6Os1zsytskMQDWzEGeauDNgEKAH+3Dt7Nt4GZYYxYI/PBNmD7f+Qk7Al
+ uhANWsKv7aNjOsGovYQ3YZNxt8REj8ImEOAxf4zBKHDk90kFCRezRETF1tBg9Nhkw+tfc6zGBi/
+ Mx85e1nYoqWzeUUav9ehkUl8Y4PuNPb5WzQlxJyObY3h4GBaK4ROuXfKpx2ZvT6d7Ggp5Pss+fJ
+ Gl35F5UY0LrMCk3XneyAoQEteyyRu+9NHm+ZEJjdCRIETD/9HshWgAME3y9YUPGVCMUfubeKoTZ
+ eRcQTvEsneoniOs0P7g==
+X-Proofpoint-GUID: eu0-Nk_wdhY3D08sEynW4FRsw3Gdk8Gb
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_07,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ priorityscore=1501 bulkscore=0 adultscore=0 malwarescore=0 suspectscore=0
+ spamscore=0 phishscore=0 impostorscore=0 lowpriorityscore=0 clxscore=1015
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2611040001 definitions=main-2612030008
 
-Hi Peter,
-
-On Thu, Nov 26, 2026 at 6:41=E2=80=AFAM Peter Zijlstra <peterz@infradead.or=
-g> wrote:
+On Thu, Dec 3, 2026 at 12:28=E2=80=AFAM Srinivas Kandagatla <srini@kernel.o=
+rg> wrote:
 >
-> On Thu, Nov 26, 2026 at 03:29:19PM +0100, Peter Zijlstra wrote:
-> > On Wed, Nov 25, 2026 at 04:18:58AM +0000, Dylan Hatch wrote:
-> > > Commit 676e8cf70cb0 ("sched,livepatch: Untangle cond_resched() and
-> > > live-patching") moved klp_sched_try_switch() from _cond_resched() int=
-o
-> > > __schedule() and gated it on READ_ONCE(curr->__state) & TASK_FREEZABL=
-E.
-> > > This causes livepatch transitions to stall when CPU-bound kthreads,
-> > > PF_USER_WORKER threads (such as vhost-<pid>), or user tasks in long
-> > > kernel loops spin with cond_resched():
-> > >
-> > > 1. Even when __schedule() is entered via preemption or an unfreezable
-> > >    sleep (such as PF_NOFREEZE kthreads or PF_USER_WORKER threads
-> > >    sleeping in TASK_INTERRUPTIBLE), curr->__state does not have
-> > >    TASK_FREEZABLE set, so klp_sched_try_switch() skips the task.
-> > > 2. A sole runnable task spinning in the kernel never gets
-> > >    TIF_NEED_RESCHED set during sched_tick(). In klp_send_signals(),
-> > >    wake_up_state(task, TASK_INTERRUPTIBLE) is a no-op for a
-> > >    TASK_RUNNING task, and set_notify_signal() sets TIF_NOTIFY_SIGNAL
-> > >    without TIF_NEED_RESCHED, so the resulting reschedule IPI returns =
-to
-> > >    kernel mode without entering __schedule().
-> > >
-> > > Patch 1 fixes both issues by dropping the TASK_FREEZABLE check from
-> > > klp_sched_try_switch() (relying on stack_trace_save_tsk_reliable() in
-> > > klp_check_stack()) and kicking still-running unmigrated tasks via
-> > > resched_cpu() in klp_send_signals() (as well as waking interruptibly
-> > > sleeping PF_USER_WORKER tasks).
+>
+>
+> On 12/2/26 11:36 AM, Hongmei Xu wrote:
+> > Some hardware stores NVMEM cell data in non-contiguous bytes. For
+> > example, a MAC address cell may span 7 physical bytes with one byte
+> > unused, requiring the driver to skip that byte during readout.
 > >
-> > So I didn't get a reply on my v1 comment, and I still have the same
-> > quesiton; how isn't any of this a problem for the freezer?
+> > The existing 'bits' property can only selects a contiguous range of
+> > bits within a cell's declared region. This series adds a 'byte-mask'
+> > property to the fixed-cell binding and implements it in the nvmem
+> > core, allowing consumers to describe and read cells whose bytes are
+> > non-contiguous within the NVMEM device.
+>
+> This belongs to a custom nvmem layout driver not in the core.
+>
+> For that reason NAK in the current form.
+>
+> --srini
 
-Sorry about that, I was too hasty in preparing v2 and missed your comment.
+OK, will move it out of nvmem/core, implement it as a qualcomm
+specific nvmem layout driver.
+
+Regards,
+Hongmei Xu
 
 > >
-> > The intent was to make sure that a patch problem is a freezer problem
-> > and we fix both together.
+> > An example: assume a MAC address is assembled from efuse registers
+> > 0xFFFF4320[31:0] (bytes 0-3), 0xFFFF4324[7:0] (byte 4), and
+> > 0xFFFF4324[23:16] (byte 6), with 0xFFFF4324[15:8] unused (byte 5).
+> > Map the efuse region as an 8-byte nvmem device and define the cell
+> > skipping byte 5:
 > >
-> > Both cases above would also delay freezing, no?
+> >   efuse: efuse@ffff4320 {
+> >     compatible =3D "...";
+> >     reg =3D <0x0 0xffff4320 0x0 0x8>;
+> >     #address-cells =3D <1>;
+> >     #size-cells =3D <1>;
 > >
-> > It seems I have overlooked try_to_freezer() /
-> > kthread_freezable_should_stop(). Those should also do the patching
-> > thing. And then its a matter of adding either of those to whatever loop=
+> >     nvmem-layout {
+> >       compatible =3D "fixed-layout";
+> >       #address-cells =3D <1>;
+> >       #size-cells =3D <1>;
+> >
+> >       mac_addr: mac-addr@0 {
+> >         reg =3D <0x0 0x6>;
+> >         byte-mask =3D <0x5f>;
+> >       };
+> >     };
+> >   };
+> >
+> >   With byte-mask =3D 0x5f (0101_1111), bytes 0-4 and 6 are selected
+> >   (byte 5 is skipped), forming the 6-byte MAC address output.
+> >
+> > Signed-off-by: Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+> > ---
+> > Changes in v4:
+> > - Add nvmem-layout eFuse node in Nord dtsi to expose EMAC0/EMAC1
+> >   MAC address cells using the new byte-mask property
+> > - Update cover letter usage example to use nvmem-layout style
+> > - Link to v3: https://patch.msgid.link/20261117-nvmem-byte-mask-for-spl=
+it-macaddr-v3-0-c02177658f66@oss.qualcomm.com
+> >
+> > Changes in v3:
+> > - Align cell->raw_len to word_size in byte-mask branch to avoid false
+> >   unaligned error log
+> > - Remove redundant nvmem_validate_byte_mask() call from
+> >   nvmem_add_cells_from_dt(); validation already happens inside
+> >   nvmem_cell_info_to_nvmem_cell_entry_nodup()
+> > - Fix DT binding commit message: remove misleading "multiple reg
+> >   entries" comparison
+> > - Update cover letter description for bits property limitation
+> > - Link to v2: https://patch.msgid.link/20261116-nvmem-byte-mask-for-spl=
+it-macaddr-v2-0-96f4a0c08264@oss.qualcomm.com
+> >
+> > Changes in v2:
+> > - Move nvmem_validate_byte_mask() before the nbits block so byte_mask+n=
+bits
+> >    is rejected even when nbits is set (mutual exclusion bypass fix).
+> >  - Run nvmem_validate_byte_mask() after fixup_dt_cell_info() in the DT =
+path
+> >    so the provider callback can adjust cell info before validation.
+> >  - Set cell->raw_len =3D fls(byte_mask) instead of nvmem->size - cell->=
+offset,
+> >    limiting the physical read to only the bytes needed; avoids large
+> >    allocations and read failures on providers with protected trailing r=
+egions
+> >    (e.g. sec-qfprom).
+> >  - Tighten the device-size check to ALIGN(fls(byte_mask), word_size) so
+> >    word-alignment cannot push the read past the device end.
+> >  - Zero-fill output bytes beyond the last selected byte with memset.
+> >  - Simplify compaction loop guard from i < raw_len && i < 32 to i < raw=
+_len
+> >    since raw_len is now bounded by fls(byte_mask) <=3D 32.
+> > - Link to v1: https://patch.msgid.link/20261113-nvmem-byte-mask-for-spl=
+it-macaddr-v1-0-138f715f18c1@oss.qualcomm.com
+> >
+> > ---
+> > Hongmei Xu (3):
+> >       dt-bindings: nvmem: add byte-mask property for non-contiguous byt=
+e selection
+> >       nvmem: core: add byte-mask support for non-contiguous cell bytes
+> >       arm64: dts: qcom: Add eFuse nvmem cells for Ethernet MAC addresse=
 s
-> > you think are lacking.
-
-I think the freezer and livepatch needs/behavior don't align in a
-couple of ways:
-
- - PF_NOFREEZE kthreads are skipped by the freezer, but still must be
-livepatched. With your suggested freezer-based patch, the selftest in
-patch 2 still fails.
-
- - A kthread holding a lock cannot be frozen (can't call
-try_to_freeze()), but it can still be livepatched. Since the livepatch
-consistency model enforces only that the patched functions aren't
-being executed, this seems like an unnecessary restriction.
-
+> >
+> >  .../bindings/nvmem/layouts/fixed-cell.yaml         | 21 +++++
+> >  .../devicetree/bindings/nvmem/qcom,qfprom.yaml     |  1 +
+> >  arch/arm64/boot/dts/qcom/nord.dtsi                 | 22 +++++
+> >  drivers/nvmem/core.c                               | 95 ++++++++++++++=
+++++++--
+> >  include/linux/nvmem-provider.h                     |  8 ++
+> >  5 files changed, 141 insertions(+), 6 deletions(-)
+> > ---
+> > base-commit: d26955e57475434b59d43ba372b2a50d33d5e0ed
+> > change-id: 20261110-nvmem-byte-mask-for-split-macaddr-a4698a128057
+> >
+> > Best regards,
+> > --
+> > Hongmei Xu <hongmei.xu@oss.qualcomm.com>
+> >
 >
-> Perhaps something like so?
-
-I think this patch is useful as a complement to the existing patch 1.
-Since it switches freezable kthreads without an IRQ pt_regs frame, it
-may aleviate the unwind issue on non-ORC arches. Would it make sense
-to incorporate this (in addition to the klp_send_signals() logic) in a
-v3?
-
->
-> ---
-> diff --git a/include/linux/freezer.h b/include/linux/freezer.h
-> index 0a8c6c4d1a82..479e35b4f2cf 100644
-> --- a/include/linux/freezer.h
-> +++ b/include/linux/freezer.h
-> @@ -9,6 +9,7 @@
->  #include <linux/wait.h>
->  #include <linux/atomic.h>
->  #include <linux/jump_label.h>
-> +#include <linux/livepatch_sched.h>
->
->  #ifdef CONFIG_FREEZER
->  DECLARE_STATIC_KEY_FALSE(freezer_active);
-> @@ -56,6 +57,7 @@ extern void thaw_process(struct task_struct *p);
->  static inline bool try_to_freeze(void)
->  {
->         might_sleep();
-> +       klp_try_to_freeze();
->         if (likely(!freezing(current)))
->                 return false;
->         if (!(current->flags & PF_NOFREEZE))
-> @@ -87,7 +89,11 @@ static inline void thaw_processes(void) {}
->  static inline void thaw_kernel_threads(void) {}
->  static inline void thaw_process(struct task_struct *p) {}
->
-> -static inline bool try_to_freeze(void) { return false; }
-> +static inline bool try_to_freeze(void)
-> +{
-> +       klp_try_to_freeze();
-> +       return false;
-> +}
->
->  static inline void set_freezable(void) {}
->
-> diff --git a/include/linux/livepatch_sched.h b/include/linux/livepatch_sc=
-hed.h
-> index 065c185f2763..8b9acffa3b64 100644
-> --- a/include/linux/livepatch_sched.h
-> +++ b/include/linux/livepatch_sched.h
-> @@ -18,8 +18,18 @@ static __always_inline void klp_sched_try_switch(struc=
-t task_struct *curr)
->                 __klp_sched_try_switch();
->  }
->
-> +static __always_inline void klp_try_to_freeze(void)
-> +{
-> +       if (static_branch_unlikely(&klp_sched_try_switch_key) &&
-> +           !(current->flags & PF_NOFREEZE)) {
-> +               guard(preempt)();
-> +               __klp_sched_try_switch();
-> +       }
-> +}
-> +
->  #else /* !CONFIG_LIVEPATCH */
->  static inline void klp_sched_try_switch(struct task_struct *curr) {}
-> +static inline void klp_try_to_freeze(void) {}
->  #endif /* CONFIG_LIVEPATCH */
->
->  #endif /* _LINUX_LIVEPATCH_SCHED_H_ */
-> diff --git a/kernel/kthread.c b/kernel/kthread.c
-> index fdb8fb07f40b..87a13421da7a 100644
-> --- a/kernel/kthread.c
-> +++ b/kernel/kthread.c
-> @@ -198,6 +198,8 @@ bool kthread_freezable_should_stop(bool *was_frozen)
->
->         might_sleep();
->
-> +       klp_try_to_freeze();
-> +
->         if (unlikely(freezing(current)))
->                 frozen =3D __refrigerator(true);
->
-
-Thanks,
-Dylan
