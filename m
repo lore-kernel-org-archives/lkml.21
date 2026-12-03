@@ -1,97 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796256484;
-	b=csOu1aPA+ogJnyxR6uaOb1xYzyZ0aVFlaIgbk8PeDmOwdR/WmGxyY0zMDRkncbX6qq6T
-	 UCaOhsfkUCfkI0bPXafvLWRh2gCalGElUwOn6eFEuStwBMd49gKv/CM+JvwhnSC1QrA6L
-	 ujAUueYBJ9uF/PAiBnE0s354e6pjnHz7ng9o++LUv+DkhVrpA0GSILZyXNXK3ArUHx0PZ
-	 PoMxN6mz7sHukcDmpiPRlezov7miKxzVS0r0GukR+pBJ9dCuuNGWnuukfW9FkSNncYuuu
-	 XVNn/lZkOqlgfVfv863p0C6Y9uY+HVXK/KGPwMB3XIADNEw0jcas3JJ8rpk8RSuxmPQ==
+	t=1796256485;
+	b=YGLRuhUm0gQeGPjMZZbS/UloNUr1tqJyX5yXvQ7l2Y4pSH9lLmwj7cTkm6ddASGbjOe+
+	 C9UozggYyovGEEFzSX/kkv6q2iVA8EZLCHJgzDGtfIJdmOOqSE5Axc2fY57JSpwwbReao
+	 yXUsn90Y50tAQgT89dvSUFzsCtushiIXsgcofTU38bOY4q0Oe8nSD0TreCMfKcwyulZQc
+	 Sgo16tuCtFqYtV7SSWVGizHfVCrWWZm6XjxTNVEE3LVM5XrJ450MckxHUmHcKEXTPGKlb
+	 S2hanPIyh3Gv4IyhsRPyKCMsX2ABdh3GIMG+JNoF4L2BxV5vjgLu/3y4WygDhpwQcyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256484;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796256485;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=RNsELIjYrV98/8swDu+qMtmmARC6uZxsquVbrVdbgwY=;
-	b=Pl4K89okItPBrcbgPyrSCj/IbI7e1s7FvRsHuxwG0U0+s4sX3hKQCBp7fdJdoZg2YmG/
-	 qbSRjfVhjuCDNy3h7JAneiT/cb+3Rg44WHE+/XdIN2tFg2SrCMAcE4ikJN+Eqf+z+4VPZ
-	 8uh4x3YEhdM5iChsfJS85bfN5BxAKeihK9BIpgbeSaGYknhGjq7to3b5P8yk3pyxxSFyz
-	 56dvq0tLQc7KvAeY9PJ9sNYiD9pGBMscuvViPLEQT5r6ie0FJjwCw/8UmI0u6/ZMp/QL8
-	 2waggZ7b+8C9j5yWk61EFhoIUr7x4dCh4xYJNpC1VCd/3vzurtMnPev7aAC+g8H+K8w==
+	bh=UJN83YR2ErvZSLVsgt9+gTbEFxDl6qAurhH17MuRJ/U=;
+	b=MWdnF15VsIl7qeUDoQwI3QL0bGepzKIRdwGmDdEG9nZlM0hVj5c1/y9pUykze9cFNvW0
+	 BxitV5556xUa3jfIb05L6OCxv2aS/g3F8XusMysKLyb0DN9nsA4fXXXtbss8419bnF0Is
+	 O60Nru2C4Yd9GYreyZuUm3yaoST4aAwB/Ig57yV1wqKKXyd+MT2ab8MH9f+JHWd2gNImF
+	 Jg+Fym+rHLXCv/k5fBHUCQXCvtiMiMhQ9wduZ0YNKDzsJQiWdZflBtc7uTtwe35oJxuHz
+	 L2ojZ+Cv7fyJYsxMWrRJh+4pzO8gRq7gMcnaHX/RVfhcsefmyVQ6yM8V1gGQUsxRtCQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=baylibre.com;
 	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="A/LuapmI";
-	arc=none smtp.remote-ip=209.85.210.171
-Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dpi8xDwq;
+	arc=none smtp.remote-ip=209.85.216.41
+Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DC3606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:08:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1DC3606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E26AC606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:08:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E26AC606A332
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=A/LuapmI
-Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8c70c2ab5a2so5518143b3a.3
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:08:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=dpi8xDwq
+Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b5489c6b26so2739338a91.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:08:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796256483; x=1796861283; darn=vger.kernel.org;
+        d=baylibre.com; s=google; t=1796256484; x=1796861284; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RNsELIjYrV98/8swDu+qMtmmARC6uZxsquVbrVdbgwY=;
-        b=A/LuapmIiW+xujxCm9hSuw7bE9LJaecmf1/z2oZwbBvxSLjDyYSKTdde5TbzaWAOvZ
-         5r9/sDh5tKUtlBI4eBqx7+xzagg+Iu8SpQzlmBeyvkth4ZCGfOAHxt8qcDdDCEOJeX5U
-         SveucrnBMaZf8ZndDl/4iaS/C6HeSUOO3xcwx3cAJExRdnfsIsBVQoyM4yfrEI0Wb2v7
-         HPDgxYXSF55h4AD7Oyrnq6aSZgYbnlNEVvHCeEcZ5esBCMioAGeVQn/25K7uOFn6hcl2
-         gejkKElkspyEd9PNkVLU0FiX62YDtdzQndrQkCZuMg6qVxvLw7KTORlfcpIVAv7oYQ6S
-         9dwQ==
+        bh=UJN83YR2ErvZSLVsgt9+gTbEFxDl6qAurhH17MuRJ/U=;
+        b=dpi8xDwqQFGung0jqzRf/74K+i3L4/HJRbQs/X/d1B5QwAWk0z+xYryX1mngMD0jZ0
+         EVjMdM3XFYow/S35UTgfU9T092JdKPqcG88zPf+RjWacFc8nkfZZPg0W1Rdp+WlSTq3n
+         8h5EJbeBNx+lkhzs3e+gn/875zrR2uCKoYC7IUEn4Gb8piID+WeXz4NLFmdYgp9zehdJ
+         fG7fs9H/JpAXxa91DESSyrlxZXVSwHVzRrkqs5Npyb36F0iqORrKo4c67sy54jLV89L9
+         7NqTBuydlQDiE0VnrB7OVJpEH39yOi1jR0T/3zWUIQ+tAMVnCKWfwnK6uNuVrZ7Mr5O2
+         95xg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796256483; x=1796861283;
+        d=1e100.net; s=20260707; t=1796256484; x=1796861284;
         h=content-transfer-encoding:content-type:mime-version:date:message-id
          :subject:references:in-reply-to:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=RNsELIjYrV98/8swDu+qMtmmARC6uZxsquVbrVdbgwY=;
-        b=1dt9pAPkazCugd7jPXAG4pTzx0OLkpHD1sOkP1WKagHV6GNkNUrDKR4MqFP1iCi3rw
-         BiqngSULFQYIQbzyCXJICms3iw7rGwp1djYGWgjBNgEtXWvBllOaGRs9rhe8Q4MnzGkx
-         Uv5UBHN9EjjjbjCMNEDgLtO0JjfGZle7IxHxqlAuJOfgAdWsD6rMtT6MCnmcG7oFstrc
-         76tp9B6hcr/MW/r6MCt+I8cn7e4nZe47uip4LTVEjZQb+/JvBbe/oLS5N4eqs/LcW4Im
-         7pdaGlGf0sOJyPBQD9cYHPfCjF8bArQVOwGbuWVNRaY7K5AUNvaQ5PvcgMLzbo7EBbiL
-         6zRw==
-X-Forwarded-Encrypted: i=1; AL+hErFbmOUk1Ed+dR6ioM5g4B/lJJcdfSmEyJfMZOEeeEBYN/5hho+TiAI1NeoB0DG/0E2ZxBenmovfxSB4OIY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+EX7iAClWMoAPO4p3zi2qCqhYO2s4DoAyRYEGIpiXq0STsuQWP
-	ZbZ23SjWxXwBTM8HDvSiyKIdbEhQqQN7hm9HTAtCAqxCX5+PjTBZXk2RKzbgoJX4h5k=
-X-Gm-Gg: AZFdTZceYvn+G2QMW7QprzvmgGmyFvVC2nOuajFZGPlkgV29it+hqcXpOwB76KPROko
-	5Kdt7zI1KdA5x08BU4PNmuHXaSn1TbsBbHXmWwIAhAHJa3IZ5mkuhPT0cORy43gK0kjkUJa9AJ1
-	szK1zyLmGTFSH4u7Nj6EuTChbK72dlQSst7vtEI7kuEpXxVgeLqRM+VgfVrj8fPp4uaW6ijoDh4
-	NckVj6OR9EqQBup4cWakqX3kCyjsB6Rimn2NO2hyTbSkEdYlbDB+C8YHMSmcBawXaKIH5spiZg6
-	gV6PBSsKayp9OYwkC16Fi3DTinV7jcOiGFLuH8Aktfxu/2fXLCxzrmtAGXLEtCPwPQJSkovA1ON
-	vAwoSEnmf7y2VBxpSG3xSiOqLoHm0vu/XI8eE/PS+12co9kR3JIRR7Xz3nAzcl0pu8S7bzgTyul
-	OCexSnYAGBsSYVTAm77LZvcORVKeEgFRMixFtAuNwxSEsTFojwDeBtow9Qu0CtFuvEOrL2/gb+9
-	HGyNPzl1xohsR7EM73BRC7I+p5Rv1ZN5HFNW7K2ztt+Nr0ma4/hRRtDRBRAlRTR1Mj2EkDTYzdj
-	USwTcZzS0MZI3T6bBTGe42BRtA==
-X-Received: by 2002:a05:6a00:14cc:b0:8a0:681a:8f4a with SMTP id d2e1a72fcca58-8c87d8070b0mr40151727b3a.56.1796256482924;
-        Wed, 02 Dec 2026 16:08:02 -0800 (PST)
+        bh=UJN83YR2ErvZSLVsgt9+gTbEFxDl6qAurhH17MuRJ/U=;
+        b=pWZVN/shOnleHV58hFri8iY8Dz4Sk+99wp6Ph0PUpv2eTJXuqk4kNsa2oz5UkgJ1nl
+         7NwQit8cujgS18Ofh9NyTNkFuzwPFbB4e4ejc6tzkeLS5b1pij4RckZdSfV4Kp+FpCf0
+         EDV6wslKHsGaGcIOLjzc+toUEx9PqqxnQA9U+y5Qwp5+GJlxPb6Aaeiz0wJhlrvTJJ3p
+         +3jYkx5QHQ79mE0L64b6PI42omSV475oAScPUMO2A/8kn8rBFbQZy8733RLd9G4XI8a6
+         mjTrY2wdJhaX28RhEOQB1QmgCnNiNzJXSJuxHIkGOITdajjY2K8FCo1JWLYMkr5LQx2+
+         eLjA==
+X-Forwarded-Encrypted: i=1; AL+hErHrNz4HvhlMmYNAtvcU712i5uR76IVYk/rpBblSyiPcdO6aBsKlD0FQnASrdWmfiegl1DHH6sO1k7j/c9c=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9P4yS4Wz3XZIz/2xNduSXdGrCrBrt51wIKo+iS6orcybUTMlXX
+	Rm2Yxf9piywyRyoHE30fzQBehz8Q184xw8mvZefIAd+QyEC9fyXVLTOteSUQHs5MUS8=
+X-Gm-Gg: AZFdTZf/PPY+pEWoUGhaKCbqhZvSDEe/R7UOwRa9kgRN71DfDireNMajwn25nkbDWXC
+	5IbvFvVWL4KFpeTdf2H0xmrj/Vdha3zZGMjyL/5nVtOhqfSKVmnZQ5XSEkYyzeXldeYoD3mJTZN
+	DP6Io40peTPzCTvDnABlot3Tg9C+v9Ge42yBY/nOgtpJGdEWbSjKsMIMpX71JN0EINHA3AwuOnU
+	moCQdyKoV142Ap+yyDb8VGgFXE0DKZWrkFex4Je0MUah5pDuBkY+B5g/XHRP+O8uDVbp5S8UkB0
+	rKG59N7jGBGqKg+kWuB/TAzzf1zOFHruRucyK2klSftwr8m0tYh5WzCPjoX8VOD1p2pS86U2vU3
+	7QIvShtSjL8YuS4J7ryFxVPYhDyTW3goNRK0lLz74VaLKc29muCBlucBX4aOWPdj7vctO1j26A4
+	825fcGj5wGEZvTh/DsSQzTogtAKIDlJqrmQ4xldYGdUlt6r5oqNOgzKnt7Zi6W6oFL9mDciv43R
+	RCDJLBx2adqKjHvZwXs1Ypf3Ohk0mW4cDNynQ7jeRRSM8FiwpMlQtj9vhJefBEILDjtv+P4QXzD
+	MbguO/xdKnvWWFg7EQvU8mDm0g==
+X-Received: by 2002:a17:90b:3f0f:b0:3b4:1b37:ac89 with SMTP id 98e67ed59e1d1-3b41c8ff71dmr60337486a91.34.1796256483985;
+        Wed, 02 Dec 2026 16:08:03 -0800 (PST)
 Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id d2e1a72fcca58-8c872e45756sm22816059b3a.27.2026.12.02.16.08.02
+        by smtp.gmail.com with UTF8SMTPSA id 98e67ed59e1d1-3b5c784e74esm1406921a91.6.2026.12.02.16.08.03
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 16:08:02 -0800 (PST)
+        Wed, 02 Dec 2026 16:08:03 -0800 (PST)
 From: Kevin Hilman <khilman@baylibre.com>
-To: Thomas Fourier <fourier.thomas@gmail.com>
-Cc: Aaro Koskinen <aaro.koskinen@iki.fi>, 
- Janusz Krzysztofik <jmkrzyszt@gmail.com>, Tony Lindgren <tony@atomide.com>, 
- Russell King <linux@armlinux.org.uk>, 
- Kevin Hilman <khilman@deeprootsystems.com>, 
- "G, Manjunath Kondaiah" <manjugk@ti.com>, linux-omap@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261126101947.28547-2-fourier.thomas@gmail.com>
-References: <20261126101947.28547-2-fourier.thomas@gmail.com>
-Subject: Re: [PATCH] ARM: omap1: Fix request_irq() leak
-Message-Id: <179625648195.815688.11970076953705188740.b4-ty@b4>
-Date: Wed, 02 Dec 2026 16:08:01 -0800
+To: Andreas Kemnade <andreas@kemnade.info>, 
+ Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>, 
+ Tony Lindgren <tony@atomide.com>, Yuho Choi <oss.patchbox@gmail.com>
+Cc: Russell King <linux@armlinux.org.uk>, Pavel Machek <pavel@ucw.cz>, 
+ linux-omap@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261124151012.333306-2-oss.patchbox@gmail.com>
+References: <20261124151012.333306-2-oss.patchbox@gmail.com>
+Subject: Re: [PATCH] ARM: OMAP2+: Fix CPCAP node reference leaks
+Message-Id: <179625648309.815688.504241279146903775.b4-ty@b4>
+Date: Wed, 02 Dec 2026 16:08:03 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,21 +105,21 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.16.0
 
 
-On Thu, 26 Nov 2026 11:19:44 +0100, Thomas Fourier wrote:
-> omap_system_dma_probe() requests one IRQ per channel with request_irq().
-> If an error occurs afterwards, probe returns without freeing the
-> requested IRQs. As dma_chan is allocated with devm_kcalloc, it is freed
-> if probe() fails. If one of the allocated IRQ is called, it dereferences
-> dma_chan causing a use after free.
+On Tue, 24 Nov 2026 15:10:06 +0000, Yuho Choi wrote:
+> omap4_cpcap_init(), cpcap_late_init() and omap4_twl_init() call
+> of_find_compatible_node() to check whether the device tree has a
+> "motorola,cpcap" node. of_find_compatible_node() returns the node with
+> its reference count raised, but the callers only test the returned
+> pointer and never drop that reference.
 > 
-> Use devm_request_irq() to make cleanup automatic.
+> Put the node right after the check.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/1] ARM: omap1: Fix request_irq() leak
-      commit: 7c518e39a057d558f2525b34592445e43ccb711d
+[1/1] ARM: OMAP2+: Fix CPCAP node reference leaks
+      commit: 2e258945598d64477824ab81f510fb7e856da5fd
 
 Best regards,
 -- 
