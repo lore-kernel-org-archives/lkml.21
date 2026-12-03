@@ -1,55 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301125;
-	b=qM5ys20YXICAA2VLoixrlJhlhskaq6Eqcec6KUmtDstYKACzg/smqYbbUTW2Wd+lnA3F
-	 zfspr+/DT5MYwiN21RvCG91GMt0UJfiIc5nhMtEm5sjnODIxinm18NWay72fVAKHxHUyV
-	 sfBoHjcdW8L3fk1Wh2yWuh0anqy37Y6Chf+7H+aa0PGaYjYQ9h3+1SmHJ2MwWoR4k7IM7
-	 BsvKgnxjzYEPpM2xTaiL4sGrTUQSzJjs1I79peFerLDquRjCCuUWJ98260BLmhTX83QPp
-	 3bYynXeK2/tccqcE4sxVl3Ft3RPwf3KIh0hdZJLmZxT2BzBrRXpxQDYwGtPwcBnfaJg==
+	t=1796301130;
+	b=Z8+1ERlh1MhCJ/1Ksf0IXCzZUtlNL231xCzg12PNYADj3kxKf3xvntjgriDgJs7mv5i2
+	 FOxNlMeb5nUSnwRDV798uXEJ9Oz3cdYd15w/JOdJWz9/pkjZQQkAJJnkPHjOMdKSj060V
+	 htxBzdVlLlCL3tyLAGfaYuShtBxfGLJeBdi0RAqgAPeNnDZkVO5XP74n57S+VkW3MZNnI
+	 gcb2UrFyKDz3UpzlHhz1cJF6SRmL5o8AAeXOV3Wqx9ac1bFqbUxDu5daTHfJaMVrneZNr
+	 wOxe05QdYsoyvpb8U3k6Te5obciTy+S2HJV91//61roAiVWALhwc99OfKsx0KaiVErA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301125;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=;
-	b=wEdcKl5qVZl1XY/MgoTJGnj2Z8eb9PajFsbaB1ZhIRDBZ3tEDO0YQmXIs9wWFjm5DzHk
-	 qbI3HZ9MIGKOyQxYf7uqKC/BUKNrOLDUmFj2WbrtslDqCnbEc+eSLxXY31d7KkK6YhcJC
-	 N6xJi/yxLTIZQTzxdp9i1BzHBY9aFuGq/X5VRs6vNYGmECfOgLOS+K0U+sAl9l/Fy++ik
-	 ypjbWD6PaN9n/fFWsOK+5HFfAe8iA9Uwk1osT63deA9eMzgX1j6tuEKd2P3d79xj3ZRll
-	 c+PxT+EOnRPDq5OCbr+4Io0oauMzf6hP6TzChhsNmwQO94Tblpiwd5C7sCs7mySUskg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301130;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7LyAzMUYoXsM6aL198pvSxLK5eik/b+NtPei7NEGBZk=;
+	b=xqES0Pil2zS7N2ymryOK0LOyn5cqdh+28zo9X+GKYkrdmZ3YJz0Kcv10vCvQTaITZEGZ
+	 tHx4TYxlCZfNUOUzyRMnOKvYIGKQGv4xDv22DTGNUlV0oFdNo3XrYUOaZpnJ7GWklBQlW
+	 e4QE8j4s7TPKH467zMpeQkVQUqtjy4qu6Bx+aBXk1W8UmDdMbnIWZEaDZquaXzQiqTIwo
+	 MFOnDJ68rg/SeH8mjuC73g84kmtgiLPbYCnsHsQuXnTj76UaaCz8gDaQIXNKuOkv14bwA
+	 TEkRmjnyKJWMGhZBSrdoVL1xyXewy6iY38LSwTzqXLnMH7mCa5suetevc+VOocthuAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqN2cdic;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="OfFLu5O/";
+	arc=none smtp.remote-ip=209.85.214.178
+Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A098606A682
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:32:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBF29606A339
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:32:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBF29606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CqN2cdic
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDF3D1F00899
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:32:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301124;
-	bh=OOPO8Z8V89os1qPVt7VsNfxBdTN2pZBfAEX4rTIdIQY=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=CqN2cdicV9aw8ntyU3SHBFkOlBgJqO5yNU518J7DzgQEdFlmLRDYg6/evwY3aF5aV
-	 4BUXhim7XBFS0f07uy0979ySj16oSGoUn2Rn2ODGg4f1VTIN4XG4RsI1Arnp2ko2K9
-	 /QAYemjFLRkoP5mluq947MtPSJgAykA+pTbFGgq3ABK4iUhNN5yORRpDd+1FTFRe4H
-	 Rwm1z2dxZFfXPfOGmlnSsky6mu/7GKSIKoflK5c1WL0TPJoXtfJ1WzW2uJVNz23Z26
-	 J4W8oCqhoVechhUxa65ydq7QoOIdjmt5f59BSGmvFz+GspCqkBTIQP3q5pyS5Xfe8o
-	 Jz+wXp/auNCZw==
-Received: by mail-lf1-f45.google.com with SMTP id 2adb3069b0e04-5c14a204305so9624182e87.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:32:04 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE56bWIla1o67hIyFz1VX/6btxSr8TAJKSZM1Cl2eYueGRPD2D9PSZHK8HJj7PJuhJuM9i1a9saMQIxho8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8Zj5whQ/PU5SCJrmKqjofaSHXiMF1RGxYHtWrnHNsVp0e4h+uC
-	bWG+0rWT3MRzdFlw6k7im3Hfusr6OUruVNH8MIuMGWb2i/RufB6aJT6bigc70dCyeH5BImfLeOb
-	lFWTe7Hne3AW4rjJZ1MfTr2R2onVrUIk=
-X-Received: by 2002:a05:6512:b1d:b0:5c3:3af7:6d86 with SMTP id
- 2adb3069b0e04-5c33af76d9amr6625844e87.11.1796301123395; Thu, 03 Dec 2026
- 04:32:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=OfFLu5O/
+Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f11330e550so37697805ad.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 04:32:09 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1796301129; x=1796905929; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=7LyAzMUYoXsM6aL198pvSxLK5eik/b+NtPei7NEGBZk=;
+        b=OfFLu5O/0BuZVYK8xJwPFs68GK6SzZmipYFPrxp7UTpiKTg9Eq6E8fpMagQYluenDA
+         Cr/tGt7JCQAUHpWLZ2SaM710UGXfWO46qLJ7uj0YNkr1J1EJgeDdmR0EmWJbfq+7yeuO
+         rZY5Vhwlm2KTakguwyVFoueLvPXmQlgK+PN9slDw7m4WitXaDe/byJ172Y146qtnTR+F
+         E0+yiiCJHs72Wi+A9UiKs8GKbm2mxtHmWTzSqRg/lBTI0yL5xpmGL9vMeos8ZBVtekI7
+         Q2sh0ZiJ/B/rJsYTXkttJVB10NOSec/OHGwgEyCLbMMcZLuP4j9bZJvYPVcNY0c4CmRw
+         KytA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796301129; x=1796905929;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=7LyAzMUYoXsM6aL198pvSxLK5eik/b+NtPei7NEGBZk=;
+        b=iey5GNcAB+uBfIhjG5MKxpg/G/9kRK61rEYOM2IGRoancXbHy0nC1kRalV5XpCko10
+         PlKpxFstlBMjsMQJ8s+LoiiSU+pSRTSDgSFLqPf1+NWp5sVpAaprSNu3yo9gtJBhFpVJ
+         1kOcp5e10KwgwxKHNZYBdoE5Gp/qT1TG4vhsiIwdpeXUL9uQTe9qWLlNphKvDNrbeFIT
+         VMDD6oePUEK7fBML0hYNt4o7u0M8Kxcdoju3LfFRW2Cux7cDo7dCC1hTHzzzS/7m3FBa
+         WIVON2/I+zUBCmNyADun8gXsIU1VmFGR+jeCDswAcWyFSNWDN7B0lS0sV5++2Yi0eV2P
+         RIpA==
+X-Forwarded-Encrypted: i=1; AL+hErH6knHCiD7T/ATLpTS+Oq/2wXSyRE0ZRD2OkDd28/54qfYqH7soblIeP2cJVQhkK4XKQORdwXHQixwmnP8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9L12UWIPuepjXwpLF/OLJpSL9TOTQocPtMN6cRT0XEz4Qvj6Xm
+	XebV0cd1dBPqeWwxfhqKyyuxyxbnhmGHrdGUCGHbiAI27YpxMrSFLFTAh/hEgmTefkc=
+X-Gm-Gg: AZFdTZeccG6LFCtgSxUjCzFxXguYTWZRYzo+liBCltvBjrH8jY6xrOo4BoJ52obmDHv
+	LsLWzMcUKgt0G9r5VOHLsNURB2UblqzveQQRL1mVRABuam++OHLRe0s9uu94/A6BXKq+msQsqb1
+	WWxf0WNWxI3j0f3tRnR2BdOUin7qlPiju9XiqiU06YxH2H+ntsjlu71vfxGHpVbEbrjeMntIID+
+	YDZ0P3rFj7Wx20kmXnyHJlOSg2Q7wyFeoWzbRiMJGBNuTNchIgSrcbAQQHPKzABOQTexGsCDe/P
+	a58QNuKC89piqdk365mOV8TUOh/1LOdinHCXHQ9Jd6R1D3eJ4mpCe3vMbCuDO/8R/cjOeWv13Ys
+	PFWSM9hFa3xunH5c+CnOz+IXqAicOpwF0ShCpLyd62Ql8W0aeoErvSzSVxucz8uSZu7EudwRGvD
+	kYp2l0ZlaYKZIF+xv7JwE3yT3528fMrvIpck0/sNEO6hrC5k8hf5FWO3/hYX5vxasL91iT30tVK
+	Pz00AGomcRob5E1Ic/YNbYegZwmijR7P7RoMRZpuLhVWVBsIbZilGIhRLlv3Y/Cxxl/J+PKpTNH
+	yTKLKa1RjL4Z68ef0bIW8WwqkdyyqvSB7OTppCoI4EdqttDHkINS94MXwGT98esOyy8fLefLMmh
+	+Mh1elw==
+X-Received: by 2002:a17:903:3250:b0:2ef:e59b:f562 with SMTP id d9443c01a7336-2f03f203247mr511835465ad.58.1796301128955;
+        Thu, 03 Dec 2026 04:32:08 -0800 (PST)
+Received: from FJ7FR2JRQ3.bytedance.net ([63.216.146.179])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f138ca45a6sm81745605ad.30.2026.12.03.04.32.02
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Thu, 03 Dec 2026 04:32:07 -0800 (PST)
+From: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+To: anup@brainfault.org,
+	tglx@kernel.org
+Cc: radu@rendec.net,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+Subject: [PATCH v2 2/5] irqchip/riscv-imsic: Complete pending vector moves on the outgoing CPU
+Date: Thu,  3 Dec 2026 20:31:44 +0800
+Message-ID: <20261203123147.32183-3-zhangzhanpeng.jasper@bytedance.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261203123147.32183-1-zhangzhanpeng.jasper@bytedance.com>
+References: <20261203123147.32183-1-zhangzhanpeng.jasper@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,171 +105,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
-In-Reply-To: <20261203115053.300760-1-ulf.hansson@oss.qualcomm.com>
-From: "Rafael J. Wysocki (Intel)" <rafael@kernel.org>
-Date: Thu, 3 Dec 2026 13:31:50 +0100
-X-Gmail-Original-Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
-X-Gm-Features: Aa3M54p5XeUc9UETRgkorFRdfNLq1E1clRIQPJTkKgpKzcqkbBr95kPuzMwWpXg
-Message-ID: <CAJZ5v0iNyhmnDFfXUWU2h7xQorGGj+u9hru81BPAmduKRD_Vcw@mail.gmail.com>
-Subject: Re: [PATCH] driver core: Fix potential use-after-free for devs in
- deferred_sync list
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>, 
-	Saravana Kannan <saravanak@kernel.org>, "Rafael J . Wysocki" <rafael@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, driver-core@lists.linux.dev, 
-	linux-pm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Thu, Dec 3, 2026 at 12:51=E2=80=AFPM Ulf Hansson
-<ulf.hansson@oss.qualcomm.com> wrote:
->
-> In case sync_state has been temporarily paused, a supplier device may be =
-put
-> on the deferred_sync list to be handled when sync_state is resumed. The
-> device could be removed before that happens, which would lead to a
-> use-after-free.
->
-> Fix this by holding a reference to the device while it's on deferred_sync
-> list. Let's drop the reference when it's removed from the list in
-> device_links_supplier_sync_state_resume() or from
-> device_links_driver_cleanup().
->
-> Now as dev->links.defer_sync is shared between deferred_sync and the
-> transient lists used to call sync_state, the two cases can't easily be
-> distinguished when deciding who owns the reference for the device. Let's
-> therefore add a separate list node, links.sync_list, for the transient
-> lists, so each node and its reference have a single owner.
->
-> Fixes: fc5a251d0fd7 ("driver core: Add sync_state driver/bus callback")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-> ---
->  drivers/base/core.c    | 25 ++++++++++++++-----------
->  include/linux/device.h |  2 ++
->  2 files changed, 16 insertions(+), 11 deletions(-)
->
-> diff --git a/drivers/base/core.c b/drivers/base/core.c
-> index 44f79f427b6b..693c5d645f83 100644
-> --- a/drivers/base/core.c
-> +++ b/drivers/base/core.c
-> @@ -1219,11 +1219,11 @@ static void __device_links_queue_sync_state(struc=
-t device *dev,
->          */
->         dev_set_state_synced(dev);
->
-> -       if (WARN_ON(!list_empty(&dev->links.defer_sync)))
-> +       if (WARN_ON(!list_empty(&dev->links.sync_list)))
->                 return;
->
->         get_device(dev);
-> -       list_add_tail(&dev->links.defer_sync, list);
-> +       list_add_tail(&dev->links.sync_list, list);
->  }
->
->  /**
-> @@ -1241,8 +1241,8 @@ static void device_links_flush_sync_list(struct lis=
-t_head *list,
->  {
->         struct device *dev, *tmp;
->
-> -       list_for_each_entry_safe(dev, tmp, list, links.defer_sync) {
-> -               list_del_init(&dev->links.defer_sync);
-> +       list_for_each_entry_safe(dev, tmp, list, links.sync_list) {
-> +               list_del_init(&dev->links.sync_list);
->
->                 if (dev !=3D dont_lock_dev)
->                         device_lock(dev);
-> @@ -1278,12 +1278,9 @@ void device_links_supplier_sync_state_resume(void)
->                 goto out;
->
->         list_for_each_entry_safe(dev, tmp, &deferred_sync, links.defer_sy=
-nc) {
-> -               /*
-> -                * Delete from deferred_sync list before queuing it to
-> -                * sync_list because defer_sync is used for both lists.
-> -                */
->                 list_del_init(&dev->links.defer_sync);
->                 __device_links_queue_sync_state(dev, &sync_list);
-> +               put_device(dev);
+When a CPU is going offline, forced move completion can return the
+source vector to the matrix before running its pending local sync.
+This clears the vector's IRQ number while leaving its move_next link
+and dirty bit set. The outgoing CPU then runs local sync and can look
+up irq_data for IRQ 0 when checking the temporary MSI target.
 
-Sashiko has feedback on this change:
+Run local sync on the outgoing CPU if the source still points to the
+same destination. This forwards any pending MSIs and clears the link
+before returning the ID to the matrix. Drop the destination's reverse
+link after releasing the source CPU's lock.
 
-https://sashiko.dev/#/patchset/20261203115053.300760-1-ulf.hansson%40oss.qu=
-alcomm.com
+Fixes: 51611130d57d ("irqchip/riscv-imsic: Implement irq_force_complete_move() for IMSIC")
+Signed-off-by: Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>
+---
+ drivers/irqchip/irq-riscv-imsic-state.c | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
->         }
->  out:
->         device_links_write_unlock();
-> @@ -1300,8 +1297,10 @@ late_initcall(sync_state_resume_initcall);
->
->  static void __device_links_supplier_defer_sync(struct device *sup)
->  {
-> -       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-)
-> +       if (list_empty(&sup->links.defer_sync) && dev_has_sync_state(sup)=
-) {
-> +               get_device(sup);
->                 list_add_tail(&sup->links.defer_sync, &deferred_sync);
-> +       }
->  }
->
->  static void device_link_drop_managed(struct device_link *link)
-> @@ -1587,7 +1586,10 @@ void device_links_driver_cleanup(struct device *de=
-v)
->                 WRITE_ONCE(link->status, DL_STATE_DORMANT);
->         }
->
-> -       list_del_init(&dev->links.defer_sync);
-> +       if (!list_empty(&dev->links.defer_sync)) {
-> +               list_del_init(&dev->links.defer_sync);
-> +               put_device(dev);
-> +       }
->         __device_links_no_driver(dev);
->
->         device_links_write_unlock();
-> @@ -1867,7 +1869,7 @@ static int fw_devlink_dev_sync_state(struct device =
-*dev, void *data)
->         dev_warn(sup, "Timed out. Forcing sync_state()\n");
->         dev_set_state_synced(sup);
->         get_device(sup);
-> -       list_add_tail(&sup->links.defer_sync, data);
-> +       list_add_tail(&sup->links.sync_list, data);
->
->         return 0;
->  }
-> @@ -3249,6 +3251,7 @@ void device_initialize(struct device *dev)
->         INIT_LIST_HEAD(&dev->links.consumers);
->         INIT_LIST_HEAD(&dev->links.suppliers);
->         INIT_LIST_HEAD(&dev->links.defer_sync);
-> +       INIT_LIST_HEAD(&dev->links.sync_list);
->         dev->links.status =3D DL_DEV_NO_DRIVER;
->         dev_assign_dma_coherent(dev, dma_default_coherent);
->         swiotlb_dev_init(dev);
-> diff --git a/include/linux/device.h b/include/linux/device.h
-> index 6b082c638d45..ba6879502b60 100644
-> --- a/include/linux/device.h
-> +++ b/include/linux/device.h
-> @@ -485,12 +485,14 @@ enum device_removable {
->   * @suppliers: List of links to supplier devices.
->   * @consumers: List of links to consumer devices.
->   * @defer_sync: Hook to global list of devices that have deferred sync_s=
-tate.
-> + * @sync_list: Hook to a transient list of devices queued for sync_state=
-.
->   * @status: Driver status information.
->   */
->  struct dev_links_info {
->         struct list_head suppliers;
->         struct list_head consumers;
->         struct list_head defer_sync;
-> +       struct list_head sync_list;
->         enum dl_dev_state status;
->  };
->
-> --
-> 2.43.0
->
->
+diff --git a/drivers/irqchip/irq-riscv-imsic-state.c b/drivers/irqchip/irq-riscv-imsic-state.c
+index 453591443..07e703989 100644
+--- a/drivers/irqchip/irq-riscv-imsic-state.c
++++ b/drivers/irqchip/irq-riscv-imsic-state.c
+@@ -377,18 +377,23 @@ void imsic_vector_unmask(struct imsic_vector *vec)
+ 
+ void imsic_vector_force_move_cleanup(struct imsic_vector *vec)
+ {
++	struct imsic_vector *prev = READ_ONCE(vec->move_prev);
+ 	struct imsic_local_priv *lpriv;
+-	struct imsic_vector *mvec;
+ 	unsigned long flags;
+ 
+-	lpriv = per_cpu_ptr(imsic->lpriv, vec->cpu);
++	if (!prev)
++		return;
++
++	/* The caller runs on the old CPU and serializes affinity changes. */
++	lpriv = this_cpu_ptr(imsic->lpriv);
+ 	raw_spin_lock_irqsave(&lpriv->lock, flags);
++	if (prev->move_next == vec)
++		__imsic_local_sync(lpriv);
++	raw_spin_unlock_irqrestore(&lpriv->lock, flags);
+ 
+-	mvec = READ_ONCE(vec->move_prev);
++	lpriv = per_cpu_ptr(imsic->lpriv, vec->cpu);
++	raw_spin_lock_irqsave(&lpriv->lock, flags);
+ 	WRITE_ONCE(vec->move_prev, NULL);
+-	if (mvec)
+-		imsic_vector_free(mvec);
+-
+ 	raw_spin_unlock_irqrestore(&lpriv->lock, flags);
+ }
+ 
