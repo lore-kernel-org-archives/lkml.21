@@ -1,47 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796331005;
-	b=P0q02kfDJWItMnTbcBtuIBPKApOLkwy1PYFENwMmXOC2ajSylKcm92BP+L98CntkU7oS
-	 7xxlzZy1FM+UEdeen3UFwXlwjdl4eQw1KHrj0XnEKiLjBjSitzLrMYXXoPHmHIJ1TQknH
-	 4bU6tCeCLGr50j9U49O57o98oRW0A9YXpMEuAEMZ/wYR6R4kooSC+N7OUseALzBPI0wcQ
-	 sWFc3YT4AGAlgitIV5euGjRlTtl59JG+UkfKvSlc1DrvKSBuVsDNscFaGAKNhvMYumVZb
-	 hut9wEcbvhZ4yCgeTQoqa0kHRBGAkXQlMz6HSVu6WKEto6I2DcJiX0yNFCslirAA3PA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796331005;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:Content-Language:To:Cc:References:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lQDmShcoBFxEm0SimBxtrIrN58eoL4JI1Mh3muWhzr0=;
-	b=RS8Tq1aouiZtJAijLMT1Qh+RplZ+quF4nI2Ns+cIp0yH5YSeA4xW50JiqjCJl/fz8bNP
-	 OT3nx+O6I6hEZLJ+qNcUJ/+zHMidPc89A4yvi1qdL8ISh0o8gptV70h+xf0QYL9YcMOsh
-	 sj6aJYRI56aOoqJ09AlQkLp/8KYVQzyOAzTibdkbSkup6wYgMixVZZPOxX6O0abPRilr/
-	 flhPJhv2qmiGYiH6+3B6TN7aHgewUXus+0IGv1rIFkTRnHZbfEp7VRAgwy1k966R6IIcR
-	 nWsYf57fQ2YqZrkwwm/vi1ZWs9Oz390bBTjlWTduF7zbGI0FPci0PuP1/TNO7tNEYEg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5n3UADV;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796331063;
+	b=jBKSDXX5vIaISftqyf+AkGJb/H3xlGZcfds1EUHLmHj/fJVPDBjDaxMlH4N/IFJy4yg0
+	 toeR01H28zwmnpyYqQofyxgeIL38rE4p1aDRxuGLANMOrchir2blDer2fchAXYW1FQ6ji
+	 2nbM+GuA2oKmhbFrbjRKpP2mA5BA1o+Qo3/u1FdOiW/2Guawj7xYT8F78CkPeQ81CS8L9
+	 2SzdKXj6dblpRJHugzNbeYiTIA/guFERRYksL3/JnWzmuqHvadDm7SVTRKyV6OtzcSlpf
+	 suGrbwsvTvSn6W2wE1eieoW11bAVXW+XDqw1N6YzaB+VKBUzxzNf/Zikx4xI3AhY/lA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796331063;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	b=pC1nAKSTJbGcKwdNCuYCImzaU3kzEkq19qFmuGG/sjbcFehkrOsbWYLcoiqqSsq0zQ6u
+	 Rk1lMkFz9GzcYSO96lUV2LLqLgZvz9em+/daNkDGcy+wSwZX5PSZe/j3bcrZr+9BXMXOm
+	 0V1QKEx2tvvBGb/mhiw2Y/dKCdDeB8kC4CJ4zwKvJVZ/t4ESv63RZFxyAP91XpfUcLy59
+	 /Z9LGGhEX0BiiEIRmR7SV/JyVnkVxYSeR/ic7o+WKvTzbagDEVhTUsqxmy0aFp/M9CpL0
+	 ZDGzXxrt3D6Bj3fg03GfXCDPPozRIuzoPykYiKwOBfE+vd0l9FTfs2KnpYWGHGUzGuA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB7DB606A322;
-	Thu,  3 Dec 2026 20:50:04 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B7A2F606A322;
+	Thu,  3 Dec 2026 20:51:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X5n3UADV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 025DD1F000C2;
-	Thu,  3 Dec 2026 20:50:03 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Rps+MKda
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1796331063;
+	b=oQkHMAWG97DTMMdkB6qUK/0zOuEfnLFLSoFIzKcz+SIUZY/3PjvOEhbZKgbq/PvFtMye
+	 tOBDUPpScvPq9yj1KaNT6j0cqFmuakGgLPEiyaJMYHeVE+F1YNEUv4hd3EwbjyVQn7GeZ
+	 lqk49dapdvQ2o9JbFi1pUoGDOsjBYotTsY2rKP2oKFtftZvVp+DWRkXDL+iUQguKNUaN8
+	 Rmqp4MR8CiQe0H+/eUOdcwstXX8zf8loF4SeBr5FiqLbvv0188Mb1fAG1jKhD0QcEU701
+	 70NcsMB8QtFBNLJSRbs9REtWbOHXOTm+EFOewegjm3QTDytRDYMg6FVQHdke3iFtVAg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1796331063;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	b=ny1wZARj8QIipSOT432o3+IbKbRm3rSybXpUDwuSRZce8YgYDZh8+uF5waK3dD5ULaYm
+	 W6r+p9wzru2u6C7TD0ow2TeLUPNhKyIOcGFkkdH0Fv84ChcdjYBHdQoFjpDiSDnYsAOfi
+	 Whi6TL5yivmsJwuhOHp+v3OCzml2qnlm53h/PvhCrnlPmg0f4nHdl5TXv+HscdZwROhsF
+	 JNWhOVwIpCIo5JCQJ1JU2aQZo9M/lmKzFOyrGZg5ZFeP4M+AK5HBVHckTvvPCHAOTnMEE
+	 5Hebwh4kSmRos1kaeUhssaUoifAUS0+84/qF0i1tIWI2fg8GM3NldkA6cn4Mhp5AY8g==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id C62CF1F000CE;
+	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796331004;
-	bh=lQDmShcoBFxEm0SimBxtrIrN58eoL4JI1Mh3muWhzr0=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=X5n3UADVA3xyMP0/IgHcIQp2UcSSjzYJnLowHVZEPeWQCM9u/H7dvRHJrpOyIvOBP
-	 Kq7N3Z1srr8NKWVGExHujn7awIdi35MtGCNmVasyC4BLphir+9RkNHqQMqRn8fmaiu
-	 ZKrlQMLlte51I+CP9Qns+vviLMu/ZNQDiqpuFKoRTPlxtYUSVKHkwoDQ5fd4XRDGT/
-	 LV4mxtxpMQhiGFi52zUavoPcW4Laqpn5U5GfXlTdQ6c+5+JFypfWVpFk5ifi5ahjtJ
-	 Jvxj/X1AL48aaHpJ/feJuF1fgLbLDrdo0CFSApuXM1IGzELRr7XMtvnQtSI5wcdDIS
-	 IYBFKI7iuRV2Q==
-Message-ID: <f626a956-8ca4-4ae3-b27a-f0e8a36213d8@kernel.org>
-Date: Thu, 3 Dec 2026 14:50:02 -0600
+	s=k20260515; t=1796331063;
+	bh=K64VLTQraQbcuewybqVctGUR6RgJmWv18NxVi6lA/L0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Rps+MKda8FXy37INMsN2uYluPHZM2VZ8LjE2YWHesEJghWdi9Tz6fGHFnV05ozQdX
+	 mNqH0g5DOEgm19ExFARbvX8LlFBXSgoKKVfs4dldSmnCSsFtmcHOmjF2LgMrn4Hzac
+	 vL5Vv/mw09p9OwvpYFnUSrdJ4pRe9qhfesSCeMkCgX+rBvGHaw8wNim/BA94JpP7mK
+	 3vwIti4cmUS140v/nXZKUP9kS0ibFVNgRKSXS4avyZqqMLmOjfo7BDk9MFS5MvOMn0
+	 b0CrBlWHSg6+LYCQMkyHowUmTRci+dAYHXD3Heeh38sTexu9Q30Bp2SyTrv8X/p1OP
+	 zuuqv2eHIA3rA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 553164FAFA;
+	Thu,  3 Dec 2026 20:51:02 +0000 (UTC)
+From: Igor Velkov via B4 Relay <devnull+iav.iav.lv@kernel.org>
+Subject: [PATCH 0/4] Fix the USB hub description on Kobol Helios64
+Date: Thu, 03 Dec 2026 20:50:58 +0000
+Message-Id: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,110 +83,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] EDAC/altera: Fix Port B error injection in
- altr_edac_a10_device_trig
-Content-Language: en-US
-To: Yazen Ghannam <yazen.ghannam@amd.com>
-Cc: bp@alien8.de, tony.luck@intel.com, rounakdas2025@gmail.com,
- linux-edac@vger.kernel.org, linux-kernel@vger.kernel.org,
- Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>,
- stable@vger.kernel.org
-References: <20261116131641.3064859-1-dinguyen@kernel.org>
- <20261125212622.GR2156781@yaz-khff2.amd.com>
-From: Dinh Nguyen <dinguyen@kernel.org>
-In-Reply-To: <20261125212622.GR2156781@yaz-khff2.amd.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIADLWEWsC/x3MSwqAMAwA0atI1gba+kG9irioNtpAUWlUBPHuF
+ pdvMfOAUGQS6LIHIl0svK0JOs9g8nZdCNklg1Gm1kYV6OsSTxlxtmc4MJATpMqN1BSubSsLKdw
+ jzXz/03543w8J5I7uZAAAAA==
+To: Heiko Stuebner <heiko@sntech.de>, Rob Herring <robh@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Anand Moon <linux.amoon@gmail.com>
+Cc: Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org, 
+ linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Igor Velkov <iav@iav.lv>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1305; i=iav@iav.lv;
+ h=from:subject:message-id;
+ bh=AsYo/g3/4l8CHMmMXvPybZwgXT8oKTv3TKA7j6xgh4c=;
+ b=owGbwMvMwCVmNH1q96v4SmbG02pJDNmC14yvTEvSkLgUfnDp0bhYCYFVWk05akG39rIYXxO/t
+ rlw2p6nHaUsDGJcDLJiiiwTDmncylhy9a+/h/kDmDmsTCBDGLg4BWAi6/YxMlx0nSISZhO40vjf
+ gQUJoQl3ulat8swS+Sgpp1GprrBpMgPDH94yoTrDCVvdwleXPI/P2Xj+QU9pRO+a/wHSS36sfOG
+ cwAQA
+X-Developer-Key: i=iav@iav.lv; a=openpgp;
+ fpr=90C228DA68A4D5FD4F4837E03297958BEA5F7903
+X-Endpoint-Received: by B4 Relay for iav@iav.lv/default with auth_id=1060
+X-Original-From: Igor Velkov <iav@iav.lv>
+Reply-To: iav@iav.lv
 
-Hi Boris and Tony,
+The Helios64 board file gives the USB 2.0 half of the VL815 hub the ID
+of its SuperSpeed half, describes the RTL8156 adapter under the USB 2.0
+half only, and describes the USB-A connectors as child nodes, which the
+USB core has taken for hard-wired devices since v6.9.
 
-Ping on this patch?
+Patches 1 and 2 extend the vl817 binding; patch 3 needs them only for
+dtbs_check. VL815 gets no onboard_usb_dev entry: the board has no reset
+GPIO and keeps the hub supply on. Patch 4 is independent.
 
-Thanks,
-Dinh
+Tested on Helios64 with v7.4-rc5: both hubs and the adapter get their
+nodes, ports 1-3 of both hubs report hotplug, port 4 hard-wired, and the
+fault LED blinks on panic.
 
-On 11/25/26 15:26, Yazen Ghannam wrote:
-> On Mon, Nov 16, 2026 at 07:16:41AM -0600, Dinh Nguyen wrote:
->> From: Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>
->>
->> The INTTEST register on SoCFPGA only supports 16-bit writes; a 32-bit
->> write triggers an SError to the CPU.  altr_edac_a10_device_trig() was
->> already using writew() correctly, but Port B test bits (TSERRB at
->> BIT(16), TDERRB at BIT(24)) live in the upper half of the 32-bit
->> register.  Writing them to the base address silently truncates the
->> value to zero, so no test interrupt is ever asserted.
->>
->> Write only the 16-bit half that holds the trigger bits, and leave the
->> zero half untouched.
->>
->> Fixes: e5ef4cd2a47f ("EDAC/altera: Use correct write width with the INTTEST register")
->> Cc: stable@vger.kernel.org
->> Signed-off-by: Niravkumar L Rabara <niravkumarlaxmidas.rabara@altera.com>
->> Signed-off-by: Dinh Nguyen <dinguyen@kernel.org>
->> ---
->>   drivers/edac/altera_edac.c | 16 +++++++++++++---
->>   drivers/edac/altera_edac.h |  3 +++
->>   2 files changed, 16 insertions(+), 3 deletions(-)
->>
->> diff --git a/drivers/edac/altera_edac.c b/drivers/edac/altera_edac.c
->> index bb95dab847b3c..37ce2a87443e2 100644
->> --- a/drivers/edac/altera_edac.c
->> +++ b/drivers/edac/altera_edac.c
->> @@ -1741,16 +1741,26 @@ altr_edac_a10_device_trig(struct file *file, const char __user *user_buf,
->>   	const struct edac_device_prv_data *priv = drvdata->data;
->>   	void __iomem *set_addr = (drvdata->base + priv->set_err_ofst);
->>   	unsigned long flags;
->> +	u32 mask;
->> +	u16 half;
->>   	u8 trig_type;
-> 
-> When adding or modifying variable declarations, consider ordering the
-> lines from longest to shortest.
-> 
->>   
->>   	if (!user_buf || get_user(trig_type, user_buf))
->>   		return -EFAULT;
->>   
->> -	local_irq_save(flags);
->>   	if (trig_type == ALTR_UE_TRIGGER_CHAR)
->> -		writew(priv->ue_set_mask, set_addr);
->> +		mask = priv->ue_set_mask;
->>   	else
->> -		writew(priv->ce_set_mask, set_addr);
->> +		mask = priv->ce_set_mask;
->> +
->> +	local_irq_save(flags);
->> +	half = lower_16_bits(mask);
->> +	if (half)
->> +		writew(half, set_addr);
->> +
->> +	half = upper_16_bits(mask);
->> +	if (half)
->> +		writew(half, set_addr + ALTR_A10_ECC_INTTEST_PORTB_OFST);
->>   
->>   	/* Ensure the interrupt test bits are set */
->>   	wmb();
->> diff --git a/drivers/edac/altera_edac.h b/drivers/edac/altera_edac.h
->> index 9387056fd65e3..fe6d0289f5c35 100644
->> --- a/drivers/edac/altera_edac.h
->> +++ b/drivers/edac/altera_edac.h
->> @@ -244,6 +244,9 @@ struct altr_sdram_mc_data {
->>   #define ALTR_A10_ECC_TSERRB             BIT(16)
->>   #define ALTR_A10_ECC_TDERRB             BIT(24)
->>   
->> +/* Byte offset of bits[31:16] of INTTEST for a 16-bit write */
->> +#define ALTR_A10_ECC_INTTEST_PORTB_OFST  2
->> +
->>   /* ECC Manager Defines */
->>   #define A10_SYSMGR_ECC_INTMASK_SET_OFST   0x94
->>   #define A10_SYSMGR_ECC_INTMASK_CLR_OFST   0x98
->> -- 
-> 
-> Overall, looks good to me.
-> 
-> Reviewed-by: Yazen Ghannam <yazen.ghannam@amd.com>
-> 
-> Thanks,
-> Yazen
+---
+Igor Velkov (4):
+      dt-bindings: usb: vialab,vl817: Use usb-hub.yaml
+      dt-bindings: usb: vialab,vl817: Add VL815
+      arm64: dts: rockchip: Fix the USB hub description on Kobol Helios64
+      arm64: dts: rockchip: Make the fault LED the panic indicator on Kobol Helios64
+
+ .../devicetree/bindings/usb/vialab,vl817.yaml      |  25 ++-
+ .../boot/dts/rockchip/rk3399-kobol-helios64.dts    | 172 +++++++++++++++++++--
+ 2 files changed, 179 insertions(+), 18 deletions(-)
+---
+base-commit: 3e016cc87fb9ff7b4174f9338cbd31314428c1a7
+change-id: 20261203-h64-usb-fault-leds-e5dbe83d995a
+
+Best regards,
+-- 
+Igor Velkov <iav@iav.lv>
+
 
