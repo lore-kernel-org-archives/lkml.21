@@ -1,54 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796281083;
-	b=aIf37+2qNQmPp2XpVGhC+OaHPXKndNUQ1O+tSi/U+hew912DDTmb/INWx+H/06V960Yt
-	 dqhtW/pld+xD6iUun9uL2SyhlxDebVRyA/+IKYIZ0L0g7uH8xKw7DXY4z8J3/p1BcS/hA
-	 P2aVlEMZ4DnI3dJX2Hv7x5td+hVds8A6+yjkqxG0e59p74jKuRRqL7yQrNlZ4E0Fjh2NG
-	 BTMvsOLinp61O6q8tHIlU4mwEtjT059Tf2m7pIe3icc19z0ATg7lwZFQlua02oDx+f9RR
-	 z9FXBz2Pv1MB8gvgVc9k++3z2MlTI3wjEV3Aj0WmPtaZvPOkcIsBWCGMAWUJpkGp6JA==
+	t=1796281131;
+	b=4s+xEvl3wMyym7Gj5OYoD4WQ9Vi37JMR9u4ElY8BLPsW7X8b9l9kOuJv/aH2JU5Shb/3
+	 SC31pUgBOvwXkX+8MPJzM/RskUf9cG6LFSYvKHXaKtdvhrf4SBZBn8pi72KvmZzkExliR
+	 Usy14jg+KUiZsX6mV5l7LustCXHQPcKebVDSohCPrmLsj2RrbH9ASjX4I2ArKRwXCtZsu
+	 BMvs9XLNxdKQXiioiCE2+GRQuNuan+xsE/Aa1WM8gFlUAkrdRXwmK+cU0ywIm40JTQy61
+	 eVRy40ZxqsIg2jZg0txP0aNRcFJib1Q5UDMvipIFYyAkNid45ioHtx8u2qZzgk0FD5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796281083;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=bfKTL5klFBh6/xuTR5xhgnbjKQNFfyXgrVyw3d5rx70=;
-	b=kdwLHrQ0O+dSYwG8x4NPhKn45AoeoufyqivhXmHplROTJTXXF/fmYSWLtpGgJsBd6x1r
-	 wQroguu6LqmW6OB9nYC/2MnXzj2iVGfzqncgZFcTm3/4SXrTKcUlXZwcxOT2R+YWkRjVL
-	 Xg4kFGVTiEW8rrb0zbe6mpYmgvb6xWKSlGgIWdm84IhNgBGKnesNkh/D/4SHjYVOyR3a2
-	 /73zwdrEbAGAgsa2d8a0iXJYgtr2V9GcfNWc/z9cCvyzQzYWkjxB7jDFZLe01wnNLPUwS
-	 egvinDkQjNHxskycxrkrspIa2i+ho4mOmpD0k58JniPQMyetNP5A7P85dweGqZk+XHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796281131;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+	b=O01fVPUVNdCPDQbj4OTQxd6j8PfEKUvpTRSWsuDqxx+wz26hjixbX4X9Y8SoPmscLQ0A
+	 +IuiW8/9klRSyRFmKuaYd98opn1fn45nSPXpyVIF3aii2gPdPs23EcM4bfLvj/yApmuvH
+	 0u5cY3w/PoHP9PZ+f4V2HYqs71TGl10gL2r72urZUs6GPxNH1TgGqWf7GMFJjxK5YUc3L
+	 11pTuLlnYyN04Dy83IgU1tXUfHe46iJUiNc7jFdCET5rxt6LiUgC82V5YrvIgeZeVWyUV
+	 H5/QKADeH4g5v7Qx9ZO9tbo1pmvP8rSGy+ZxEGGwJtPhKJjZcnu3azUPAL/nPZKUrvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.161.69
-Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="RBEEi/OJ";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6096D606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6096D606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71b16de75bbso8563476eaf.2
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:58:03 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13556606A32F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 06:58:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13556606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=RBEEi/OJ
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4a35ac4475dso98187565e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 22:58:50 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796281129; x=1796885929; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+        b=RBEEi/OJCnXfHdJDNMU67e7uIyurmOzzOx2X8UOevsxnlYaIlKso7t0QgLIHLawvKP
+         nGe9UvzV5ATLS2UFiqoG+mc1cz8jxxhU8+5eqJOkwZDC4BYki5KaMlGwwh2tWvEFswzE
+         DfPj8j9eWF8boFcMzZT6Xv9AJ3lLTVh4HLCswXa75Sa7dFuWsU0ilR9nhtHC/4WizGvl
+         2BZSu1X1lcoKHt2nhz2Vr0f+gcwc1N8xLThoB5BMsR1ITpjm+MvqLolcRP12AcPpfc4l
+         T/0l/s0NSaX3jmUJpwCxqhzigB574IBGD6KX1naXNnt0X4sNWbSjmiv0dV1q9NHaV5JQ
+         VsFQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796281082; x=1796885882;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bfKTL5klFBh6/xuTR5xhgnbjKQNFfyXgrVyw3d5rx70=;
-        b=ixIzfG15X+qUV9b1NTI/rTV6QRYVZ6rpOIJnt+fbNVs84OQoN/Nn5ioRBAolvwNDJ9
-         eW8cwpdAuuh8boQPHrydncZHlrlb8SJdvlBR/mjRSz+iTvUR0IQRRSApeIoaAQSuOyW8
-         SO3c6uIIaRI/FDyHs7il2IsPz/gdMofmP3tzQvTLZqZKoc/vX/JeGKxSvfFCXgTufte+
-         Rfh1htJEKCSLSGsHMvch0B0tGDebcR3oq0YWNDUSfeWHcmJP3xaH5IcSWZCAW1Ptu3+0
-         eRUCsotCjgtq16wXK0aWp3SACzTUx+DsQt1U+Zt5CjgPcko0+sESGTdBPNqaeXC7jDBA
-         XMHg==
-X-Forwarded-Encrypted: i=1; AL+hErGhhcF4GUsELdHCGmzJTvn8CV8YSvdeHw0tKsHKKGHm4HNrFktdVpgQNVKTFcU6O5HJNYwyYyNdbb5hYF4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/PfaWb6MHX49mkLU4seNOzJg1HCP09v1Ot3SYme/IeUuU71EpW
-	5PhG+yXbv5QEbqROOadAh/QrqApztNWwgGnRFESpQc+n48Zkbw+3KTxmENe26dmx02X63tyriFT
-	wsTETw6PqFMT1WRMJ579MkPV6q6mUOIOCU39bqGrDEOrMmmAQRgoeqyDo6Rs=
+        d=1e100.net; s=20260707; t=1796281129; x=1796885929;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=MbHDe5ffU4wtTml33zfmJgMwEMDv8sCghOnrKlgm9pk=;
+        b=YSMmWqsjaGAhN45DaFwz+nx8M00UGeooo7opCHOVXmYlH+dYH0f+rpGuZl7rXtyBCi
+         wtGXH3iDtCd8IyzVyQZwo37Gk9eOfXTenYekA9NAlnVflVq6U/QZkXxoRXV2vWmxhQHW
+         fGWGycD6TkNP5rJMImHYpnZZy2+cfNU+TpZ4NHBaTBgZDy17Vl0fhmB0E2LmTh70fhaw
+         RHnoMBdQZQFHR/OjbLQdV22T9awbYBhq3JpIFOZ3KXo7LUW8n3TYsMchYsGIFLGpDRjc
+         Swjitw0R2OAjT4Ko9nlLSdTgj+Bgn1NCsUMS2TBBIeRl/t9t8yfg+orr6Q8+U0dFwybB
+         mxKQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwG8dOhYk8YpslDbQE9PPyQeQAi/DPTVn9H5EPk9fKVjCYJuWHu0dJ6FA5HUCEhpQDMDJ7yBHuCUfDS/o=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/jXPueeYuSRWvRlta9KYlj2MXMGGhcZeWVCdzaNcw2wV1zCBkR
+	ZKhyGLdJUerH7f2CcDUOdfGToFTyKUZsnXgaCzvUjjybHQieelGu5TFS
+X-Gm-Gg: AZFdTZfg+5IoW9rYIYBpk9aZDy4gKFzJnW4WTmW9F7m5mAavEZYhENRk2FjQViYExtA
+	T+5aZ4dv5UawVzZpVPEG0vqgpsMgyD5bZrq+J6GQISchSv4w/+9hCWETj7tDf/PxDjQzZqtq/r7
+	hE9MWMVHAJBoCkttFLgdRtakEB3syCRv6fm4J9DQKxdqG4bhXlq2vCqjr0tLGuaKapbtq3jSGM4
+	ves1+whlNfEWEsNHH8iSzzw4ca2H+wyr59JIT7UP1pJtsJUgTtBTfbEE3beqOQvQhyG06y+azSs
+	Pdn+MOToBi8JJqd+R09pthv77uPbs1iWkSC5zOxwOxFAg7DWjiemudqVLBw5k1tVnuATwEHjvmJ
+	hjwYJIb4VJOxFwGJ5p4u1a9OaLMYQNEp3oa3AD8/2rwaGjQLaU7AZfuGF8Zrlv9t7nfD28mhXnk
+	TvhkJaNC1+QpYrbT6J69uEBZ+2IV9XX0JP2R/hj6vmxr+Q/pIoOr2RvbFYZk2rnsAd6ClDpEkOV
+	QfQ2svkEO70mbL6XUJ/ffJI/X+ResoBQRyzgrnyIborHf1qrLuboZNqfYi5JN1v0MCWIwoJDB4J
+	rXPInKuJkD+iHtuy0Utv6DhE2dm4Z7Jn26H0dCrcVT8aABoUt+tNq21agtYzPRBioAM=
+X-Received: by 2002:a05:600c:1389:b0:4af:83ad:8f70 with SMTP id 5b1f17b1804b1-4bb88924f66mr837662355e9.35.1796281129322;
+        Wed, 02 Dec 2026 22:58:49 -0800 (PST)
+Received: from archlinux (46-133-72-180.mobile.vf-ua.net. [46.133.72.180])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb905f1489sm805868585e9.0.2026.12.02.22.58.47
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 22:58:48 -0800 (PST)
+From: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+To: gregkh@linuxfoundation.org,
+	mchehab@kernel.org
+Cc: linux-staging@lists.linux.dev,
+	linux-media@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Andrii Hatsuk <andrii2014hatsuk@gmail.com>
+Subject: [PATCH] staging: media: av7110: replace msleep(10) with usleep_range()
+Date: Thu,  3 Dec 2026 08:58:24 +0200
+Message-ID: <20261203065824.10020-1-andrii2014hatsuk@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,96 +97,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:a781:10b0:71a:e4a8:bebf with SMTP id
- 006d021491bc7-71b395bb303mr24083937eaf.90.1796281082466; Wed, 02 Dec 2026
- 22:58:02 -0800 (PST)
-Date: Wed, 02 Dec 2026 22:58:02 -0800
-In-Reply-To: <20261126-fix-krn-ntfs3-inline-read-v1-1-30d32e60a4f5@windriver.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1112fa.8e3793c5.1bab8b.1374.GAE@google.com>
-Subject: [syzbot ci] Re: fs/ntfs3: serialize size changes with mapping->invalidate_lock
-From: syzbot ci <syzbot+ci33500ef5eb641d2c@syzkaller.appspotmail.com>
-To: almaz.alexandrovich@paragon-software.com, devnull@kernel.org, 
-	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	mostafa.amin@windriver.com, ntfs3@lists.linux.dev, stable@vger.kernel.org, 
-	syzbot@syzkaller.appspotmail.com
-Cc: syzbot@lists.linux.dev, syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-syzbot ci has tested the following series
+msleep() for values under 20ms can sleep for up to 20ms.
+Replace msleep(10) with usleep_range(10000, 11000) in the PLL lock
+polling loop to ensure a more accurate delay, as suggested by
+checkpatch.pl.
 
-[v1] fs/ntfs3: serialize size changes with mapping->invalidate_lock
-https://lore.kernel.org/all/20261126-fix-krn-ntfs3-inline-read-v1-1-30d32e60a4f5@windriver.com
-* [PATCH] fs/ntfs3: serialize size changes with mapping->invalidate_lock
-
-and found the following issue:
-WARNING in pagecache_isize_extended
-
-Full report is available here:
-https://ci.syzbot.org/series/c16040ba-3e2a-4031-91a3-340e5cd61789
-
-***
-
-WARNING in pagecache_isize_extended
-
-tree:      axboe
-URL:       https://kernel.googlesource.com/pub/scm/linux/kernel/git/axboe/linux.git
-base:      b6a9fa34ce4187cb69d3c588a4bbffc31ce5db8f
-arch:      amd64
-compiler:  Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
-config:    https://ci.syzbot.org/builds/fe45e83c-56f0-4dc1-8f7a-8ff7cc57d73a/config
-syz repro: https://ci.syzbot.org/findings/ca80e5b5-60f4-449e-97dc-a1df732fb72e/syz_repro
-
-ntfs3(loop0): Failed to load $Extend (-22).
-ntfs3(loop0): Failed to initialize $Extend.
-------------[ cut here ]------------
-to > inode->i_size
-WARNING: mm/truncate.c:902 at pagecache_isize_extended+0x42f/0x500 mm/truncate.c:902, CPU#1: syz.0.17/5880
-Modules linked in:
-CPU: 1 UID: 0 PID: 5880 Comm: syz.0.17 Not tainted syzkaller #0 PREEMPT(full) 
-Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.2-debian-1.16.2-1 04/01/2014
-RIP: 0010:pagecache_isize_extended+0x42f/0x500 mm/truncate.c:902
-Code: 5d 41 5e 41 5f 5d e9 20 77 fe ff e8 cb 15 b3 ff 48 83 c4 18 5b 41 5c 41 5d 41 5e 41 5f 5d c3 cc cc cc cc cc e8 b2 15 b3 ff 90 <0f> 0b 90 e9 64 fc ff ff 44 89 e1 80 e1 07 38 c1 0f 8c ff fb ff ff
-RSP: 0018:ffffc9000375fad0 EFLAGS: 00010293
-RAX: ffffffff82161b7e RBX: 000000000003f000 RCX: ffff8881605e5a00
-RDX: 0000000000000000 RSI: 000000000007e000 RDI: 000000000008fff5
-RBP: dffffc0000000000 R08: ffffc9000375fa67 R09: 1ffff920006ebf4c
-R10: dffffc0000000000 R11: fffff520006ebf4d R12: 000000000000000c
-R13: 000000000007e000 R14: 000000000008fff5 R15: ffff8881b8bab3c0
-FS:  00007fd5818c86c0(0000) GS:ffff8882a77fc000(0000) knlGS:0000000000000000
-CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
-CR2: 0000001b2de63fff CR3: 000000010d756000 CR4: 00000000000006f0
-Call Trace:
- <TASK>
- ntfs_setattr+0x357/0x660 fs/ntfs3/file.c:745
- notify_change+0xbba/0xea0 fs/attr.c:556
- do_truncate+0x1c2/0x250 fs/open.c:68
- vfs_truncate+0x4b7/0x540 fs/open.c:118
- ksys_truncate+0xf3/0x1c0 fs/open.c:142
- __do_sys_truncate fs/open.c:154 [inline]
- __se_sys_truncate fs/open.c:152 [inline]
- __x64_sys_truncate+0x5b/0x70 fs/open.c:152
- do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
- do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
- entry_SYSCALL_64_after_hwframe+0x77/0x7f
-RIP: 0033:0x7fd5809a9b59
-Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
-RSP: 002b:00007fd5818c8028 EFLAGS: 00000246 ORIG_RAX: 000000000000004c
-RAX: ffffffffffffffda RBX: 00007fd580c35fa0 RCX: 00007fd5809a9b59
-RDX: 0000000000000000 RSI: 000000000008fff5 RDI: 0000200000022400
-RBP: 00007fd580a3a18b R08: 0000000000000000 R09: 0000000000000000
-R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
-R13: 00007fd580c36038 R14: 00007fd580c35fa0 R15: 00007fffd021e188
- </TASK>
-
-
-***
-
-If these findings have caused you to resend the series or submit a
-separate fix, please add the following tag to your commit message:
-  Tested-by: syzbot@syzkaller.appspotmail.com
-
+Signed-off-by: Andrii Hatsuk <andrii2014hatsuk@gmail.com>
 ---
-This report is generated by a bot. It may contain errors.
-syzbot ci engineers can be reached at syzkaller@googlegroups.com.
+ drivers/staging/media/av7110/av7110.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/staging/media/av7110/av7110.c b/drivers/staging/media/av7110/av7110.c
+index 432404ece..8679d5cd7 100644
+--- a/drivers/staging/media/av7110/av7110.c
++++ b/drivers/staging/media/av7110/av7110.c
+@@ -1818,7 +1818,7 @@ static int nexusca_stv0297_tuner_set_params(struct dvb_frontend *fe)
+ 		if (i2c_transfer(&av7110->i2c_adap, &readmsg, 1) == 1)
+ 			if (data[0] & 0x40)
+ 				break;
+-		msleep(10);
++		usleep_range(10000, 11000);
+ 	}
+ 
+ 	return 0;
+-- 
+2.56.1
+
