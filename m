@@ -1,85 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312560;
-	b=nMczzidasOKa9L0QxL2KqOiU2tiBuCG334uMiLF05+zRo3wR6Y/hO6PmRCIp5MXDy5LA
-	 E7lUi+C/Fnv7hUrovKdb8xY5TgVcDaTVE3jv15rHxfG7GtumljmrzeSzAMPrXNCDVnvuz
-	 6Cqx3YZxvR2J405ukhuvSQ4qMmEMlOjk62xiIw3S8gj3AOettRPfKO9B+LWcIndHZhHVX
-	 rriVNJMRGWQAaz1hIb5oJJEhDkvy0rnVQGzwBN3zrTFoGUf9RzVqU236AiOqlaH51QvML
-	 AxVsS8WpnVx9fgf6dygq8JTIUJKPL6VzQppzrV5GA+tZkp8Z9BREJrhI9S/dGLt1Ngw==
+	t=1796312579;
+	b=LQy8L6INQ6OefVXFOJbqt5AFKUoKUGmF2lK9mvTGmIjFqjLcdPPuGl6tEJvMpPv9OlDS
+	 dKVnW2u6wGATUMpr9UEP3w8pMQ6x/BDWLdV0YTtOax/JZldqueSNEBsuDQdSnb+dNvihr
+	 uc5NUA9rZ/zus48d/WUsPszrw+/1cQSW95wB5j9afHtW3LHz49JnjuaA2FCUVLrWhN8KL
+	 0lrnXob8aKi+0ljd7J9wyfmdXyGKyGltA+4BNcHbGETRfzAJng8M7okPk9nOVZHzgTPQy
+	 hnj8rkz8mKETuZLuOSYg2Aj+9qblfNyPTHe3PZyQlAUwSQTYoFzjyAdcv+uLfuKEpuQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312560;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312579;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
-	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-	b=GS7u4qSFYE+jrVSlx/Vo9wxLcHK7Sm12Kt5XlvBpWVE9EPkjJrsJ2Eo0e4Udh0Ir2r1e
-	 cOEb0aIW31kLhctBm93rKZhBYO4DqOkQzuIFziEg/bQDTxSuPohAo7bdVoJWYJNeVCfO9
-	 FnWjUu1PX1J3WXEw0q6mwWD15UtoygRnKAj/vmV8pydDagz3N7KacJe2fJEc5FiLbXafl
-	 G7zRnisPoik9rxbxKAAPZlYyC7YFHSmDPGDhuf/F1Shb9xEHelYESZ6A1FhY7x4kYyxA8
-	 /4848NRx5khTyZ1EIqw4yl/WjHXelkRLBGIPY+olneJjLI+fD+rd4WYEKUxy3Z1DDOw==
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1ZzDdz7x0HfjtfT5UQV2v58VfzErFnLrFdpamVgb6Z8=;
+	b=u9ujVw74+2Jb59/FphzGda2ZrRaAyrRNaLklTtOPpptFTm5sCXts1Ee4m7Xsohf4eFRR
+	 9qRNxZ1iyv/PFxTYQAyBYzJtd/VTg93EI1b/mmkrP3LQ1dBRBbyDyS369U6HMljwYr8JO
+	 2UO3LrQE/eG+ZTopROG7cawsIGl5gafUonwnfxjDYyAmuPrp2KNTucXElgetoChu+Uary
+	 9mwP8pEsQBcC9OO4Dum8JmhDwRPaaj+pdebasv+R61heH0zR2RplCjyj85JIBqctK3FGc
+	 xgXQyzdJp7/wl0sTCH2osuqWOb9ZGdWQ/KmPegZU5PjZBD+RBcRKolTJog4/kfPaQIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ePMnGAXb;
-	arc=none smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTXBgSQH;
+	arc=none smtp.remote-ip=209.85.214.180
+Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE8C9606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:42:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE8C9606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3D8C606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:42:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3D8C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=ePMnGAXb
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4a214c5c4c0so136699565e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:42:39 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kTXBgSQH
+Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0213202fdso75358475ad.3
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:42:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796312558; x=1796917358; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-        b=ePMnGAXbpvAHsJubyN2tUCYQMiB/vlTTD1+1Q5n1YkUdV12QFgIG2u8FyFZQ88m61/
-         fe1O6fiteY5qijlIXS6235LzFaNpMlrY0DsW8fGUQxntGxF1Prx+SjekMHV5cd9Lnnlh
-         3RrJBk+9bBxQId+5pzPOMlSkgWss14SLGoOysCc8NlLEf16yu3BP+70e/UK3EHTUe8WY
-         UsIJsBfvJp8M1wfRhhZXWWrdv1e++AlpNUywSEzBxmmgXDSX2B31tcSgMqOssaBM9/0J
-         bMApHT2Uw8sIUjOehBJKafDZ953hNj/Ru/wRduBCAt5bfAgMLrVPGyHhSjbs0v/Ls1KD
-         JP1w==
+        d=gmail.com; s=20260707; t=1796312578; x=1796917378; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=1ZzDdz7x0HfjtfT5UQV2v58VfzErFnLrFdpamVgb6Z8=;
+        b=kTXBgSQHII0DLdZsxdO6Ubnf7u9uKwUF7bJukGpM2feFNWOcchj+XO+sqPjw7hmvJp
+         xmQa2vMAXdjHzSRP3ZPnAAmui8pc8I0Lgvza4jwyRXJbypLhQ506peMzyJ858wzAkE00
+         yel3dJoYgnqqAGK5kQARZkQreJbMOYmL0yDtBv522DqQ/NOvjqiSDVN7agq/uEcQyz+O
+         aXd8tf0wSFUUaqWccF1q9Jx+oqsoY+JZlJFnIomG0RtAwftFxfdvhFLD2+fWhbO392k9
+         FRNVFrMzgLbeoH/EttCr1d8TGDAY61D/rp3DEKQpiivDIDPji1HFs2DTmzLt/UxWpGYM
+         fnkg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796312558; x=1796917358;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qlSYtnMFXbVz3ORnP9+L5lBwMobQDUSpwK+6V9K7pc4=;
-        b=gDFlY2PkGoBhVT4vMqEu78o/rsRHqfdTvNUmELnXUaPJnP16uqroTcaliQF40e0jWT
-         lbQ453KTZChY9cPZihEL3pTDuLuVz2G3EY6O/G5boZADdmemvNHh82uR7x7O4qXF6Hqh
-         vewWJmNMK6w2/c797TO/OjUTHkHo0y9aubtJ1SIA7gqRQ9yOGDXvFgSTyDpNrsEslTie
-         OlApzui5LAYosZSAVEyfxV7bZ7l5wEaBuioTrI7KckVAg50O4dPcUa+CWO4FuPxi3m3u
-         KsxZ2p/RLpeCevKDyI1dCfbSbmo/eXonWejgpJQJuVb02lYlIZBAHPxuIWCVEYC0udAv
-         H4EA==
-X-Forwarded-Encrypted: i=1; AL+hErGr2U4O9aJz73WwN38XQspz4U0AiZ3r0zmilgbLBZ/vxhtUqGGJyDPi7PtFR5fojSwz/RKMGw3XFo9mUl8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9CeUwgRj2D4ZVybwUCkghRL7N2C9qonHDuRXd5JfTZrrwd7emO
-	wKND8BVfpoT2C/JGpMYiWoiezZL39iDg2R4tzJFJRxaxN3COouJvYMm9+VW8YoOh6yY=
-X-Gm-Gg: AZFdTZfxalw9jNZ0Ni4z6emTNntHsaVen2gN+cspvLmJ7/mu+IFx30zT9amDvLV8cvT
-	6RpfCUJISSMuuzRiu5NOH6hwMwU3Q1Vc01JeS8iUUa4BA+zkQZf7dCyKSVhcIl8xprbaJt3oMou
-	rHMdkDWtLs/+LiGh8MhGroH64hFuHUUlBw3o+Z48eM5q+IB2JtvY3E0A4Q5b8cIcXPp5D8iQmZG
-	WZgeAmWMrHWCNAHLFdU9pXKKkcuIy8XReEYn/jNtMpbaDPnfJz+O9kcHRK9lKvq/mg0ITGzOFp/
-	u3535DCg3UlENk9zZ8ZzoP4YBYqiDIK189BtCcut5nXzt5kk2lYIG8c5MXUEnl2UCUz7FdnMbmj
-	vWhGbZMmHtklacNnB+b/UZpWSDJWvmieCj3PiV5Osgu+pnBoQvizDOE25lA1StZ0Xs5FYMqPxK1
-	/S/U8rp//eIPs7hkmJQ8Mtt9dBBFE3qnnQ08EIKJDUfEV9ar3y3CxFoC+Tb186JQqlPkYEN0MY0
-	IVU/sCZRp/i7lULrNnAgyOrhy2xUsJER4dW+haoNLijDmYNal9Y66c6i+HAhLWwCipue5x2ENu4
-	WSthUsKKo0Scr+FofbB5IHa5cliaVv6o+C4VZU1r8a8LCmkAog==
-X-Received: by 2002:a05:600c:5307:b0:4a7:9025:5c3b with SMTP id 5b1f17b1804b1-4bb88921468mr836466035e9.19.1796312558324;
-        Thu, 03 Dec 2026 07:42:38 -0800 (PST)
-Received: from localhost (82-67-6-57.subs.proxad.net. [82.67.6.57])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm81403225f8f.56.2026.12.03.07.42.37
+        d=1e100.net; s=20260707; t=1796312578; x=1796917378;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=1ZzDdz7x0HfjtfT5UQV2v58VfzErFnLrFdpamVgb6Z8=;
+        b=Z62MZ30fJ3BaWPmfNITzpNxfJw71MHIlwbU60ND4tXbSdeu951f81GIcqBJht83UIV
+         gCiRbSptHdn5ggzjFb+3nELZ+v/YGt6ZFUAvAltacb1589nb6/3LhIDSopJmUV7ZRLPx
+         sh6YW1dFbdUhAjruvro/IMQS0Lqd27f0bq/adc+1XhRKZAJ1KtlvJ3TH4rfVgnbY/uLa
+         kme+2NeDLvq0/DNpVOhKO63GskunydlLoX2b0QwbLwmW+dgIzd4/Swwc3qQavvPBP72E
+         cb0PSwjd3NU1ouynw9NRnFkNt6witF/2KjPUA/QIrYumrE0JnAHmtnUpnESEccsC2jVL
+         rU8w==
+X-Gm-Message-State: APuU4Z9zvkRg660qVdhVHobxFoaG5yuuePh20/BcTANDOB3yMYUiqWrY
+	OMFdzX5mtL7WA2Zu/i+QKmzXUbLisAjrjkkIG/EzLiCvxX14T4Flj66voROd9ClXcETkqQ==
+X-Gm-Gg: AZFdTZf+T5KYzQhPEMbUsFfTuJzQjnLFu88czNho7xrRFgLcOFawWwvsYycXyV5SUk9
+	c5RyHCgeOSHFhQQKeAixyjvSKJduZ6dAP4Zl5X7Qy0ffQGqCoDlrAjqB/yuDWxpH7EtgwD/C7x5
+	VZEjo9/SMlKWp83p9FF3cqWQ1AO6NO6Cfa1YE0onPulvblFpOopIHtZ/DX8r65syWW2JE37rAOs
+	xwMAGKewr/19TKxXpm/W+m53v004jROjJAMaEDgrykUSeCHmculJfyp72nc/4FTDKSwC6ZpIbJh
+	fLQdIUvSchs5szeCkAoDu/8imfnkVyPJLSGmzyNrykuApG77DcbgT+NLj+dwXbD4sDlVOaIW/88
+	rH057al1YSn/jSAe5fI+FbE/K5o5q2N+s+elN4ATckTZAt0ldA+onux21wrM13sJiOLvCnhjPpB
+	vTi4FKIFLC/m8hl1CtsvTZGAyfzw848Kvgsv9i5FN6VBd8favc/oN72bzwXjzmHSx1TU8O4Ccy+
+	eHBuZRzdY/HtAvwVYThh7qJlagqK9LSoTMrTAhPrblnLbp+ct5Wg3e2WvO2mlh+8tq59VaHfBUk
+	tCsX5aMxL5O4PLsnOP43AD3Aj1NWeqtPoCQL1Dm8DmlJccj42nj+qdilFxtLeej9+Za9+9SFyQr
+	DlUhgm/Lj
+X-Received: by 2002:a17:902:dacc:b0:2db:3b35:1ac6 with SMTP id d9443c01a7336-2f03ef5a25amr470669695ad.5.1796312577950;
+        Thu, 03 Dec 2026 07:42:57 -0800 (PST)
+Received: from thinkpad.tail59a646.ts.net ([112.199.224.229])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f03f1215d7sm218344885ad.65.2026.12.03.07.42.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 07:42:37 -0800 (PST)
+        Thu, 03 Dec 2026 07:42:57 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Thomas Gleixner <tglx@kernel.org>,
+	Anna-Maria Behnsen <anna-maria@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH] timers/itimer: Preserve nonzero remaining time for CPU timers
+Date: Thu,  3 Dec 2026 23:42:51 +0800
+Message-ID: <20261203154252.2554644-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,67 +94,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] clk: npcm7xx: Mark the dividers read-only
-From: Jerome Brunet <jbrunet@baylibre.com>
-To: Tomer Maimon <tmaimon77@gmail.com>
-Cc: "William A. Kennington III" <william@wkennington.com>, 
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>, 
- Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Andrew Jeffery <andrew@codeconstruct.com.au>, 
- Avi Fishman <avifishman70@gmail.com>, Tali Perry <tali.perry1@gmail.com>, 
- Patrick Venture <venture@google.com>, Nancy Yuen <yuenn@google.com>, 
- Benjamin Fair <benjaminfair@google.com>, linux-clk@vger.kernel.org, 
- openbmc@lists.ozlabs.org, linux-kernel@vger.kernel.org
-In-Reply-To: <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
-References: <20261130090802.714600-1-william@wkennington.com>
- <179603344431.3767986.8615044740354238245.b4-reply@b4>
- <20261130214633.4152707-1-william@wkennington.com>
- <CAP6Zq1iMg4H6+dWg2OXZ-8XXxOT9V_2tpsu089yPpouVeFqWwA@mail.gmail.com>
-Date: Thu, 03 Dec 2026 16:42:36 +0100
-Message-Id: <179631255656.3767986.10531041529023754732.b4-reply@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1149; i=jbrunet@baylibre.com;
- h=from:subject:message-id; bh=vTLjW+JymY8c74ZJcKSVDIAtCxJUA5RHnYnucIXVp0g=;
- b=owGbwMvMwCW2VtK+WnvWU3HG02pJDNmCvW/e3lh7v7Jba+0W5VWVk4SfzPhp1fUxpOTlK0Zhy
- 7pXWvZGHaUsDGJcDLJiiiw13NXi7yS1vsyarnMbZg4rE8gQBi5OAZjIin2MDI/EuMJ3p/gvkPJr
- FanddKvAY433pgN7/C7/9ec2NNkaIc7IcK7vfn1I0tLVdl2Htsfd1RG1nim2PTrxr9ijRS8aT2n
- OZAQA
-X-Developer-Key: i=jbrunet@baylibre.com; a=openpgp;
- fpr=F29F26CF27BAE1A9719AE6BDC3C92AAF3E60AED9
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-03 11:54:37+02:00, Tomer Maimon wrote:
-> Hi Jerome and William.
-> 
-> 
-> On Mon, 30 Nov 2026 at 23:46, William A. Kennington III
-> <william@wkennington.com> wrote:
-> 
-> > On Mon, Nov 30, 2026 at 11:10:44AM +0100, Jerome Brunet wrote:
-> >
-> > My bad, we have been carrying this a while and when I first glanced at it
-> > I thought it would be a good idea to just send as-is. You are right, I
-> > don't see a good reason to keep it.
-> >
-> > Unless Tomer knows of a hardware constraint I missed, let's drop this
-> > patch. Thanks for the review.
-> >
-> > William
-> 
-> This is a platform design decision, not a hardware limitation.
-> On NPCM7xx, BootBlock is intended to own clock configuration,
-> including the SPI clocks that feed the FIU.
-> BootBlock selects rates that meet the board and flash requirements,
-> and Linux reads and uses those rates without reprogramming the
-> dividers.
+getitimer() and setitimer() return the remaining time of ITIMER_VIRTUAL
+and ITIMER_PROF in a struct timeval, which only stores whole
+microseconds. get_cpu_itimer() and set_cpu_itimer() compute the
+remaining time in nanoseconds. When less than one microsecond is left,
+the conversion truncates it to zero, and an armed timer reads as
+disarmed.
 
-Are you sure it applies to *ALL* the clocks in this series ?
+The remaining time is not always a whole number of microseconds,
+because the CPU time samples are not always whole ticks. Steal time in
+a guest, IRQ time accounting and VIRT_CPU_ACCOUNTING_GEN all account
+parts of a tick.
 
-I mean AHB I understand but SD, EMMC, SPI or even GFX are all stuff
-that tend to change rate at runtime. That is not ever needed on your platform ?
+Commit 043c11572276 ("timers/itimer: Preserve nonzero remaining time for
+active timers") fixed the same truncation for ITIMER_REAL. Do the same
+for the CPU timers: return less than one microsecond as one
+microsecond.
 
+A periodic timer is always armed, so its it_value should never read as
+zero. Test: a KVM guest booted with nohz_full=1-7, one task per CPU
+with a 2ms periodic timer, calling getitimer() in a loop for 60 seconds.
+
+  ITIMER_PROF, CPU 1     zero reads: 99422 before, 0 after
+  ITIMER_PROF, CPU 3     zero reads: 46114 before, 0 after
+  ITIMER_VIRTUAL, CPU 5  zero reads: 111991 before, 0 after
+
+setitimer() returns the same zero as the old value. Same setup, 300
+seconds, 7 CPUs, calling setitimer() whenever getitimer() reads 1us or
+less:
+
+  zero old values: 19 of 198 calls before, 0 of 189 calls after
+
+Fixes: 858cf3a8c599 ("timers/itimer: Convert internal cputime_t units to nsec")
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+---
+
+Notes:
+    About the Fixes tag: before 858cf3a8c599 the conversion was done by
+    cputime_to_timeval(), which also truncated on configurations with fine
+    grained cputime (s390, powerpc native accounting,
+    VIRT_CPU_ACCOUNTING_GEN). With jiffies based cputime the remaining time
+    was always whole ticks. 858cf3a8c599 moved all configurations to
+    nanoseconds, so steal and IRQ time made the problem reachable
+    everywhere. I picked that commit, but an older one may fit better.
+    
+    Tested on next-20261202 with a debug config. The posix_timers selftest
+    passes before and after.
+    
+    I used Claude Code to find the issue, write the patch and run the
+    tests. I reviewed the patch.
+
+ kernel/time/itimer.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/time/itimer.c b/kernel/time/itimer.c
+index 38ffbc514bc0..0207f83dceea 100644
+--- a/kernel/time/itimer.c
++++ b/kernel/time/itimer.c
+@@ -60,11 +60,13 @@ static void get_cpu_itimer(struct task_struct *tsk, unsigned int clock_id,
+ 		thread_group_sample_cputime(tsk, samples);
+ 		t = samples[clock_id];
+ 
+-		if (val <= t)
++		if (val <= t) {
+ 			/* about to fire */
+ 			val = TICK_NSEC;
+-		else
+-			val -= t;
++		} else {
++			/* Less than 1us would read as 0 (disarmed) in a timeval */
++			val = max_t(u64, val - t, NSEC_PER_USEC);
++		}
+ 	}
+ 
+ 	spin_unlock_irq(&tsk->sighand->siglock);
+@@ -202,6 +204,9 @@ static void set_cpu_itimer(struct task_struct *tsk, unsigned int clock_id,
+ 		if (nval > 0)
+ 			nval += TICK_NSEC;
+ 		set_process_cpu_timer(tsk, clock_id, &nval, &oval);
++		/* Less than 1us would read as 0 (disarmed) in a timeval */
++		if (oval)
++			oval = max_t(u64, oval, NSEC_PER_USEC);
+ 	}
+ 	it->expires = nval;
+ 	it->incr = ninterval;
+
+base-commit: b4c794ff2b232e081d8ad3f0575eba2c49442949
 -- 
-Jerome
+2.53.0
 
