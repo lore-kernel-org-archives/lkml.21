@@ -1,81 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796310785;
-	b=V9Y7KDEAIerR5e9TPbgcLkZAz3lVtm7NY7QPtyV9PJlLO0Xr3413TcsaNQ+tXkze4Hh3
-	 bCjNkpep0W3MjrV+xCorLT967oDz3T7SKb1Rr5MQexWRRdfz1L8n9po+o0GEr9q0p2u7h
-	 qhlH+TpwBoDw3r6SPpytyfbBK4uPd8CPbnOPGdjhx91N/3iJucmF2eSJGUzeVmvLC86PZ
-	 YfjlbcBNxotRlRyQ+4Yp9Q1auPxSZOPfWvskCBy2nyceCSaPZWnkRBXBPLM+BObvYg2YL
-	 JnW/+G7emKKDA5AbO7wmqCN+jl6Tb7WKC1wCS+Z//hoA9XyDuYugQa3ASXgaD1EBVPg==
+	t=1796310837;
+	b=EySWDwXfp7P5bWI8FldsBsCDnP1JIKIR4IppasIT9sTnKoCw0XqNlzXDAu4SYsj73df8
+	 g+2wx8pu4Jy06a6Dgpw8bARuHiOkk11RnoFhp7C9NJQ9L0KPnZkD6u9zXxRLs8E2lnG1e
+	 JI8i5wQTrVu+bzs6NPRQ4uze3vBbqWp7I3Aw3ICMSrr/b+9+CLtJyIKzPG0PEh7QqkDim
+	 zXhmH6pRSKv5k252oIWOQymHFL9Zpq+vPbKwJymy8j45CXYEBwra/wWaiIJf2RgCsAnEb
+	 HT8rFQQpJ+VUFsp0miyyx6raRQTh9kMmpOwiY02DvFS/9PjPFtVCTqbbELxSdyZhlVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796310785;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:MIME-Version:Content-Transfer-Encoding:X-CMS-MailID:
-	 X-Msg-Generator:Content-Type:X-Sendblock-Type:CMS-TYPE:X-CPGSPASS:
-	 X-Hop-Count:X-CMS-RootMailID:References;
-	bh=7khDgVk4tNRziNMY5QAGkKQIuiGOralDj9PnWbNKwrk=;
-	b=ELpGx667wr8qUpfGrrQZcam9K3fuEqr4VJbm+mK49+fTb3M40h10LcCIUrj4mgdniZIo
-	 0IoYNKw1sa1oQOvcVjypzWdLyzGfEzoyqM0HMKuKe4XJ/pDTY2GVJZ9oKH+umXoo7qPut
-	 d8PVXmR1EFvAIfwWI2bA2mwaawJuaKc0eH81M4Z45sKGQTYEX3C9d7hOW6p6cmnm6eTwd
-	 msxQucI5TP6PN8NfuTN7ZqpzCm8hxyctyo1FIx7K3BDwJWOomUr/YAxvgLTUfSg1myl/r
-	 mFvysGH8RYFSAsmaeAXqfRDPqT7H/vopu9qJTa2rTzqLWxI+oGcBT4WNZYl2V9on9PA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796310837;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=DLxuzt0HSyXi+xl6G8LgQOw93JiU1smsu0M+bK9EVvQ=;
+	b=pdcHogKqES3GPcO/RKIrrKKsBHLgyMkfuihtnMXzvcitwyYPNRyuLSxqz5Y8BicdsnRA
+	 PfsTItwQEYG7UpCF5F8XtGYk9HM0ninsy9eJVLKmbA/mlY2KQmzMrBfi5Wxzs3ow7/t3f
+	 z0O4nVBMtXo8DMPXqq8A8E+EKzt0C7MjEMZApLeoSxNPLz+vroDIPdA5lp+BVTwr3pTpm
+	 GoOiUIV6YsY4UvbuY2grfAFR1oUEYOsYIhbmBjM3xeG00sOeeyCIi0CWJM3GLO5Q6Vj/a
+	 p1ipf+Jl5ib1BCZereNnnwzdh/ccX9ZZ5eVvBcwYub8FdTA3iGeHbvbNh7QdmJsSacw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kezRDVR7;
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="Ycw/J3fR";
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED66B606A681
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:13:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED66B606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770AC606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:13:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 770AC606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=kezRDVR7
-Received: from epcas5p4.samsung.com (unknown [182.195.41.42])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261203151303epoutp02547ff4bd8881e654c9957f5eea290007~txyPgJ0HC2697126971epoutp02B
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:13:03 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261203151303epoutp02547ff4bd8881e654c9957f5eea290007~txyPgJ0HC2697126971epoutp02B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1796310783;
-	bh=7khDgVk4tNRziNMY5QAGkKQIuiGOralDj9PnWbNKwrk=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=kezRDVR7oooDaaGJx9BGUPrqSVCu4y6/sV+Kf+/wAIdz7h/eqPqq1snoNEHqjprf/
-	 BFRM7egTZnqpoN8eUjBoPt/BLx/GNrzUpvwj0R3++8O1K4hGLtPq7owTlofXAYQuCJ
-	 i9hbOHVnugVs/R9Kb2re51pQznprtEWYYyG3gwXs=
-Received: from epsnrtp03.localdomain (unknown [182.195.42.155]) by
-	epcas5p1.samsung.com (KnoxPortal) with ESMTPS id
-	20261203151302epcas5p111b1101ad1854ffd8f6e17bc40e43568~txyOns3xq2111321113epcas5p11;
-	Thu,  3 Dec 2026 15:13:02 +0000 (GMT)
-Received: from epcpadp2new (unknown [182.195.40.142]) by
-	epsnrtp03.localdomain (Postfix) with ESMTP id 4jgJ6629p1z3hhT7; Thu,  3 Dec
-	2026 15:13:02 +0000 (GMT)
-Received: from epsmtip1.samsung.com (unknown [182.195.34.30]) by
-	epcas5p3.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae~txhEH1aRi0583205832epcas5p3u;
-	Thu,  3 Dec 2026 14:53:22 +0000 (GMT)
-Received: from bose.samsungds.net (unknown [107.108.83.9]) by
-	epsmtip1.samsung.com (KnoxPortal) with ESMTPA id
-	20261203145319epsmtip1b3bb6116806d21626a0e848e2e14db7c~txhBPy-OG3161331613epsmtip1R;
-	Thu,  3 Dec 2026 14:53:19 +0000 (GMT)
-From: Raghav Sharma <raghav.s@samsung.com>
-To: krzk@kernel.org, s.nawrocki@samsung.com, cw00.choi@samsung.com,
-	peter.griffin@linaro.org, alim.akhtar@samsung.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com, robh@kernel.org,
-	conor+dt@kernel.org, raghav.s@samsung.com
-Cc: linux-samsung-soc@vger.kernel.org, linux-clk@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, is.gandhi@samsung.com, ts.amit@samsung.com,
-	pokala.reddy@samsung.com, Krzysztof Kozlowski
-	<krzysztof.kozlowski@oss.qualcomm.com>
-Subject: [PATCH v4 04/14] dt-bindings: clock: exynos8855: add usb clock
- definitions
-Date: Thu,  3 Dec 2026 20:40:36 +0530
-Message-Id: <1653986196.21796310782299.JavaMail.epsvc@epcpadp2new>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261203151046.1562399-1-raghav.s@samsung.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ycw/J3fR
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f03aa5ff3bso191410665ad.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:13:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796310836; x=1796915636; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DLxuzt0HSyXi+xl6G8LgQOw93JiU1smsu0M+bK9EVvQ=;
+        b=Ycw/J3fRfxdpEwggVyr2sJubjuntwbqqzrNCMP3ZhPjGM4ynBSZxpCitlwFaJtq6hG
+         /5P59in2kwCxXZY+yrLK9IpesQpFte75c/UKEKACsitr2YaMNagir4GpGXm/OABCbrd2
+         uULKpj9elAk7DmTG1Ubr7zKZd6MsIUUFzAI6l/nODeLMQyHLYbPW1cljlfYV50SjXlKY
+         N1RLNmsth6x8fvt8xby3ifbKp6hVXfIQ8kQuTepIPRv0ELJiU3qwcG6Xrih/P5LyS45q
+         SHk+KByMtV/glkC9NoKzWuw2Hn5y0X7KLPLCYddtuDHvsQR6gTeKBITivotkXZbyaWIk
+         lIag==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796310836; x=1796915636;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DLxuzt0HSyXi+xl6G8LgQOw93JiU1smsu0M+bK9EVvQ=;
+        b=E049W3X7seWpgoyOSpeEbRENlIP08PnOWPwx5hFT1dGqXXl9eRThhxFnU2/geQMuRf
+         pV7MnKgfqWI7JZrvrHcfoFsaJM9+7Av+l1cquYe/hW3hXO+pJxxAMwicIeuZ6H7fGFxi
+         S6VTy4nPsyaeJbC14VtsXnvalwKWUgJ2Dpv5PcIzlFmuasYelvq/at2p8Iini4zH84p5
+         /YO/5z9VvqqbJWu6MybdpEp0V2QgyXWkf5lwKF+UPHSErSpcIYWrRLq+ZdJnixSXCZ6v
+         uZfhEHyJGTsIQI6z+UoGhDyyrx1HaX5YHXciENeY0DARPf2WpNaTmupSYkf/E9aV7vb3
+         avog==
+X-Forwarded-Encrypted: i=1; AL+hErGKbkZG1IT9duPWcTXXPMyU5CotE5sYqsOPGOqpIl9de9MAXJCV+27fYSCiubTACo3Q3mZdy4fc4AB5O9s=@vger.kernel.org
+X-Gm-Message-State: APuU4Z++TbxfL+n8Es//KTe5PsPWT6Ed7nZ61EGsQUfXJVu6sy/3nnYN
+	TiSWBZWamOh5HQHpRRFVTpbTvIu1PGIkkI8wygJfCM5u8H3KY2g1k5MshsY0RGoRRgkLHR+58/5
+	DVDRwrA==
+X-Received: from plse12.prod.google.com ([2002:a17:902:b78c:b0:2f0:3c6e:a74c])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:41c2:b0:2dd:b795:9cb6
+ with SMTP id d9443c01a7336-2f03f1cfad8mr479142925ad.21.1796310835461; Thu, 03
+ Dec 2026 07:13:55 -0800 (PST)
+Date: Thu, 3 Dec 2026 07:13:54 -0800
+In-Reply-To: <179629562424.2309.16534864585011503528@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,101 +77,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CMS-MailID: 20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae
-X-Msg-Generator: CA
-Content-Type: text/plain; charset="utf-8"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-X-CPGSPASS: Y
-X-Hop-Count: 3
-X-CMS-RootMailID: 20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae
-References: <20261203151046.1562399-1-raghav.s@samsung.com>
-	<CGME20261203145322epcas5p36e801a7df36ff9031d57cd259ac777ae@epcas5p3.samsung.com>
+Mime-Version: 1.0
+References: <179628948570.2061.8987479680072097733@gmail.com> <179629562424.2309.16534864585011503528@gmail.com>
+Message-ID: <axGHMlz7L4FQ_pi9@seanjc-mac.roam.internal>
+Subject: Re: [PATCH v2] KVM: x86/xen: defer timer event delivery on PREEMPT_RT
+From: Sean Christopherson <seanjc@google.com>
+To: Yang Luohan <ylh440104@gmail.com>
+Cc: kvm@vger.kernel.org, David Woodhouse <dwmw2@infradead.org>, Paul Durrant <paul@xen.org>, 
+	Paolo Bonzini <pbonzini@redhat.com>, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="us-ascii"
 
-Add device tree clock binding definitions for CMU_USB
+On Thu, Dec 03, 2026, Yang Luohan wrote:
+> xen_timer_callback() runs from an hrtimer, so it executes with interrupts
+> disabled. It calls kvm_xen_set_evtchn_fast(), which acquires gpc->lock with
+> read_lock_irqsave(). On PREEMPT_RT rwlock_t is a sleeping lock, and taking
+> it in that context reports:
+> 
+>   BUG: sleeping function called from invalid context at
+>        kernel/locking/spinlock_rt.c:248
+>   in_atomic(): 1, irqs_disabled(): 1
+>   kvm_xen_set_evtchn_fast
+>   xen_timer_callback
+> 
+> The callback already handles -EWOULDBLOCK by recording the pending timer
+> and raising KVM_REQ_UNBLOCK, and the delivery is then completed from
+> vCPU context by kvm_xen_inject_timer_irqs(). On PREEMPT_RT, skip the
+> fast path and let that deferred path run instead of taking a sleeping
+> lock from hardirq context.
+> 
+> Fixes: 77c9b9dea4fb ("KVM: x86/xen: Use fast path for Xen timer delivery")
+> Signed-off-by: Yang Luohan <ylh440104@gmail.com>
+> ---
+>  arch/x86/kvm/xen.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/x86/kvm/xen.c b/arch/x86/kvm/xen.c
+> index 6aa00f7..5440b96 100644
+> --- a/arch/x86/kvm/xen.c
+> +++ b/arch/x86/kvm/xen.c
+> @@ -136,7 +136,11 @@ static enum hrtimer_restart xen_timer_callback(struct hrtimer *timer)
+>  	e.port = vcpu->arch.xen.timer_virq;
+>  	e.priority = KVM_IRQ_ROUTING_XEN_EVTCHN_PRIO_2LEVEL;
+>  
+> -	rc = kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
+> +	if (IS_ENABLED(CONFIG_PREEMPT_RT) && !preemptible())
+> +		rc = -EWOULDBLOCK;
+> +	else
+> +		rc = kvm_xen_set_evtchn_fast(&e, vcpu->kvm);
+> +
 
-Reviewed-by: Peter Griffin <peter.griffin@linaro.org>
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Signed-off-by: Alim Akhtar <alim.akhtar@samsung.com>
-Signed-off-by: Raghav Sharma <raghav.s@samsung.com>
----
- .../clock/samsung,exynos8855-clock.yaml       | 21 ++++++++++++++++++
- .../dt-bindings/clock/samsung,exynos8855.h    | 22 +++++++++++++++++++
- 2 files changed, 43 insertions(+)
+This is a long-known issue, and is being addressed by switching away from rwlocks
+entirely.
 
-diff --git a/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-index 21928235d131..c68a64eb35c5 100644
---- a/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-+++ b/Documentation/devicetree/bindings/clock/samsung,exynos8855-clock.yaml
-@@ -32,6 +32,7 @@ properties:
-       - samsung,exynos8855-cmu-peric
-       - samsung,exynos8855-cmu-peris
-       - samsung,exynos8855-cmu-top
-+      - samsung,exynos8855-cmu-usb
- 
-   clocks:
-     minItems: 1
-@@ -143,6 +144,26 @@ allOf:
-       required:
-         - samsung,sysreg
- 
-+  - if:
-+      properties:
-+        compatible:
-+          contains:
-+            const: samsung,exynos8855-cmu-usb
-+
-+    then:
-+      properties:
-+        clocks:
-+          items:
-+            - description: External reference clock (76.8 MHz)
-+            - description: CMU_USB NOC clock (from CMU_TOP)
-+            - description: CMU_USB USB20DRD clock (from CMU_TOP)
-+
-+        clock-names:
-+          items:
-+            - const: oscclk
-+            - const: bus
-+            - const: usb20drd
-+
- required:
-   - compatible
-   - "#clock-cells"
-diff --git a/include/dt-bindings/clock/samsung,exynos8855.h b/include/dt-bindings/clock/samsung,exynos8855.h
-index 164d93de4654..b14e6d36bffb 100644
---- a/include/dt-bindings/clock/samsung,exynos8855.h
-+++ b/include/dt-bindings/clock/samsung,exynos8855.h
-@@ -371,4 +371,26 @@
- #define CLK_GOUT_HSI_UFS_EMBD_IPCLKPORT_I_FMP_CLK 15
- #define CLK_GOUT_HSI_UFS_EMBD_UNIPRO_HSI       16
- 
-+/* CMU_USB */
-+#define CLK_MOUT_USB_NOC_USER              1
-+#define CLK_MOUT_USB_USB20DRD              2
-+#define CLK_MOUT_USB_USB20DRD_USER         3
-+#define CLK_DOUT_USB_NOC_DIV3              4
-+#define CLK_GOUT_USB_CMU_USB_PCLK          5
-+#define CLK_GOUT_USB_SYSREG_USB_PCLK       6
-+#define CLK_GOUT_USB_D_TZPC_USB_IPCLKPORT_PCLK   7
-+#define CLK_GOUT_USB_PPMU_D_USB_IPCLKPORT_ACLK   8
-+#define CLK_GOUT_USB_PPMU_D_USB_IPCLKPORT_PCLK   9
-+#define CLK_GOUT_USB_S2MPU_S0_PMMU0_USB_IPCLKPORT_CLK 10
-+#define CLK_GOUT_USB_S2MPU_S0_USB_IPCLKPORT_CLK  11
-+#define CLK_GOUT_USB_S2PC_USB_IPCLKPORT_PCLK     12
-+#define CLK_GOUT_USB_SPC_USB_IPCLKPORT_PCLK      13
-+#define CLK_GOUT_USB_URAM_IPCLKPORT_ACLK         14
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_EUSB_CTRL_PCLK 15
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USBLINK_ACLK 16
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USBSUBCTL_APB_PCLK 17
-+#define CLK_GOUT_USB_AS_APB_EUSBPHY_USB_IPCLKPORT_PCLKM 18
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_EUSB_APB_CLK 19
-+#define CLK_GOUT_USB_USB20DRD_TOP_IPCLKPORT_I_USB20DRD_REF_CLK_40 20
-+
- #endif /* _DT_BINDINGS_CLOCK_EXYNOS8855_H */
--- 
-2.34.1
+Thanks!
 
-
+https://lore.kernel.org/all/20261105020104.2507083-9-dwmw2@infradead.org
