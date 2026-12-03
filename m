@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796270212;
-	b=sh81/PIzH10kO0i9A3zB3HmJFiyswxDQWYQHZyOpUgFdnLK+Ck2ZTgJ1oVQcN7rxMGwr
-	 raRje3peGPvW0VCa5bAMj9Y3KiqbAm5es5Ol0tffIwVe/EKNTGFug7m1AFTE6hacJQTIa
-	 2W/MQK3Z/hukLZjc6H9FIyjHIqUs39ZBzP133QhyWHYFHk6x76I+2RZmzOl60bdWVcluB
-	 AemKqpETTROIT7wCliT2WFLkHpoirfJ6MkDiD1VNH2+ViJMDNs6kBjsH2M3SwjWiSFdlC
-	 WIzNXlFv/j8xo4NLLyLfp/R5fVYqFftWmVnRegx4pfjASqm02Ryox797M1Z8ejj7I8A==
+	t=1796270277;
+	b=GSU7p+smo5lWG7PE2/rEKRXhpWtIGKwNrt6sksx/kwcaTxsIoGM9KVmt0Ri3eo2TEpb+
+	 uBgwWelswRnQgBzF3ufOYPLE/ZkGSvEMdBrXZZr7zpNdLeTWk+QZGSN3vnUqckkS8ZCtX
+	 XfB2vnHtzDYXDIbRFsoTDw80bWovoyB9kI+CqCKZX4mUs3xkloIkAj7ejNcbdL3gjmlpd
+	 Esm/rsin+FMQ37wo/AxmJ6+RhmaABri35Wq3ABI72DwLkZyjCtBaod7R9khgGfHfXISmT
+	 /VH4erEh7sdS7gMfcuGAPxfFPDm0glJAphCVowgIYYkWkRYcp6d4QDfDsWFQcF6J84Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796270212;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796270277;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=I1+loH2IaPJJcizQvOy2Jqk62PUC8A+MS+tjdC5uDcY=;
-	b=TgtXvCTCfiN5/OgQ6PubhRSWF6iJuc86rWe5+VRC6KXV7y1K273qwsVZaGOBMGqU85ic
-	 +IP83CWMBYpLNSRp9YhvxWUz6+QvWCYd+vGDiQwZnYl0da+a7X8WbtopjnOiyKid2n1ca
-	 K7r6OT39tCToYZkN4k7e7fWSWKCh9AwKJYf0kwkHWeGpsBueY2vpT7mCkviZzvbnij0KP
-	 BwjSy2UQklb3KXO7fatOvs2IOK7ISXK12baiRgWaEYQrgzdbV0zkjaWhdNJauVUnf73S2
-	 TSza5z/+5nJG7TfcZRyxI9G1WZpZztNU+1nbLh6OgQfaupC1P6fPB/Li3NgXzZTjRDA==
+	bh=346lT/dCX7ZSmJcH44Lw3nwRJ5ulemjD1GhWtVam98A=;
+	b=GEb6b8v06GJsQbhwpRLpZKhs2GK8G/3H9AOU1fx8+68RfqwV6SwLZWD//c6Nk9oaohCY
+	 9/gVyTlCcl0ugjC+dYBDOcgRAplYXm4WAKUN0k8R0meNYRAwy/1scVDgA6dOoJREe2nm4
+	 EfQChWdDUM3/lCsJ7u7SHHc6fHUpXDCvPrPMP2BWSwLyOAZKcOWkidTeepOrFa1lOkF+Q
+	 Xp0rxg5vENtRXPNk8qhbScpcUC3HFROaoyWyS3i7mkChPC1BIJ/1uRIOqsK5V8QWgswqQ
+	 OSLzM/C6JS1hjwVHDtQxXNg9OKzBQdgZXZeNYDJQ+6tkpXHBMR3gkZaYcLQRy+i8k3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=iscas.ac.cn;
 	spf=pass smtp.mailfrom=iscas.ac.cn;
@@ -25,29 +25,28 @@ Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 139D8606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:56:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 139D8606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 305AF606A333;
+	Thu,  3 Dec 2026 03:57:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305AF606A333
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
 Received: from localhost.localdomain (unknown [111.196.243.141])
-	by APP-03 (Coremail) with SMTP id rQCowADn9pd26BBrA95FAg--.15272S2;
-	Thu, 03 Dec 2026 11:56:39 +0800 (CST)
+	by APP-03 (Coremail) with SMTP id rQCowABnOpvB6BBrv+FFAg--.52388S2;
+	Thu, 03 Dec 2026 11:57:53 +0800 (CST)
 From: Pengpeng Hou <pengpeng@iscas.ac.cn>
-To: Claudiu Beznea <claudiu.beznea@tuxon.dev>
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
 Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
-	Wolfram Sang <wsa+renesas@sang-engineering.com>,
-	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
-	Alexandre Belloni <alexandre.belloni@bootlin.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	linux-i3c@lists.infradead.org,
+	Andreas Noever <andreas.noever@gmail.com>,
+	Mika Westerberg <westeri@kernel.org>,
+	Yehezkel Bernat <YehezkelShB@gmail.com>,
+	linux-usb@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] i3c: master: renesas: reset xfer status before each wait
-Date: Thu,  3 Dec 2026 11:56:37 +0800
-Message-ID: <20261203035637.68466-1-pengpeng@iscas.ac.cn>
+Subject: Re: [RFC PATCH] thunderbolt: icm: report switch runtime resume timeout
+Date: Thu,  3 Dec 2026 11:57:51 +0800
+Message-ID: <20261203035751.69041-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
-In-Reply-To: <236829b5-1bd9-44ae-ad05-71e0ea183fc8@tuxon.dev>
-References: <20260625030357.87402-1-pengpeng@iscas.ac.cn> <236829b5-1bd9-44ae-ad05-71e0ea183fc8@tuxon.dev>
+In-Reply-To: <20260623123603.GE3066@black.igk.intel.com>
+References: <20260623061811.62475-1-pengpeng@iscas.ac.cn> <20260623123603.GE3066@black.igk.intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,33 +57,29 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:rQCowADn9pd26BBrA95FAg--.15272S2
+X-CM-TRANSID:rQCowABnOpvB6BBrv+FFAg--.52388S2
 X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYs7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYV7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
 	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z2
-	80aVCY1x0267AKxVW0oVCq3wAS0I0E0xvYzxvE52x082IY62kv0487Mc02F40EFcxC0VAK
-	zVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUtVWrXwAv7VC2z280aVAFwI0_Gr0_Cr1lOx
-	8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0x7Aq67IIx4CEVc8vx2IErcIF
-	xwCF04k20xvY0x0EwIxGrwCF54CYxVCY1x0262kKe7AKxVWUAVWUtwCFx2IqxVCFs4IE7x
-	kEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E
-	67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVW8JVW5Jw
-	CI42IY6xIIjxv20xvEc7CjxVAFwI0_Cr0_Gr1UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
-	CwCI42IY6I8E87Iv67AKxVW8JVWxJwCI42IY6I8E87Iv6xkF7I0E14v26r4UJVWxJrUvcS
-	sGvfC2KfnxnUUI43ZEXa7VUbjQ6JUUUUU==
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW5JVW7JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jw0_WrylYx0Ex4A2jsIE14v26r4j6F4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v
+	4I1l42xK82IYc2Ij64vIr41l4c8EcI0Ec7CjxVAaw2AFwI0_JF0_Jw1l4I8I3I0E4IkC6x
+	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
+	zVAF1VAY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Gr0_Xr
+	1lIxAIcVC0I7IYx2IY6xkF7I0E14v26F4j6r4UJwCI42IY6xAIw20EY4v20xvaj40_Jr0_
+	JF4lIxAIcVC2z280aVAFwI0_Gr0_Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYx
+	BIdaVFxhVjvjDU0xZFpf9x0JUD-B_UUUUU=
 X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-Hi Claudiu,
+Hi Mika,
 
-I based this on the status field, not on a DAA failure on hardware.
-renesas_i3c_alloc_xfer() already initializes ret to -ETIMEDOUT, and
-the timeout paths also mask and clear IRQs. Reinitializing the
-completion is not by itself a reason to reinterpret every DAA result
-as an ordinary transfer error.
-
-I don't have a test covering the DAA cases you pointed out, so I
-won't pursue this change as proposed.
+No, I don't have a failure to report beyond the timeout itself. If
+the device was unplugged while suspended, there may be no firmware
+notification to wait for. Returning an error from runtime resume in
+that case would change intentional behavior. Please drop my RFC.
 
 Thanks,
 Pengpeng
