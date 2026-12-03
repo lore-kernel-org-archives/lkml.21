@@ -1,61 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.167.242.64
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796280279;
-	b=HOjLFlcUQsKz8t9u9p8dfVFKLkkXqsyhET/AwoT9aU905bQ1mY8TuudLRo7N89coYjof
-	 AFXvcHkwqRbro+HyffNLT7YrmM121qfImVZI3iTGa4zKGaEv0vvcI1mesMCri0t1bucKQ
-	 YWVTJSs7wLmZnq1uWoj5s55Zzaf7FSiSp0qo2ji414EOxZWALYLDWYHQBkbQ/n60hzutW
-	 hMIR7Q357sj/t58tcaFEP2W6qjKINHLMhoXvsTrzlR98JigN9kBUedBOEm3ah2FvgvViS
-	 qTNYzIHy2ZSIwytwTH2/mYwPzCkdoSBx0ifDhP3rqz7+SKmQfLHcnjmOBS0uRaqJp0A==
+	t=1796280293;
+	b=j9LAcTDmaMLtWJsf+5idBDMlWR++87QNQ4eKSWY4AqWHu90vJXSGc+HhNEi3QqJa7pMs
+	 M09erMSvF6ZLw88kdGWfdDYm+AZAeJt5BAUdtvDSMA1pHPU0/QPOMctmr/gDcbHLHjrcm
+	 6/M0sgI8PEcKd1EiSC5VilmM/hCdktW5rNSwePJK5LbncdevTfX1zJGvM/iZPSexWapQ1
+	 Y67xnq1Q+1CndMNOoqtir0MZn0QeyJOPrKd+udsrxY5eOtb/e6QJnGCa9spapY5FYXV5k
+	 ZWRhr1r7anDyFfqBkQ4q7aoerKyU1JKXAPvi8Fe4kZzFjQeR+AQ8jZSk2eu6Vb+Kk8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796280279;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
-	b=0XohyYg73BVBL4by0V06oHV88+mCs6W9ku3kilbLdh6b5Ssxyy9VQs+QwN+UTCw3JW75
-	 9/s+fCWZklWdONDVRUwT3jork681HHW1PHq4JeHpb11XdBlt0Gqg8mBWOm09j6Y3llh1v
-	 wEBfuKD1Og//ezkMi7FmSF+GRl39QeHFDLu8fgfBViIusdXcsRxd4fEN32cu6z/OlIc7h
-	 5YzSnywRnEabb47C5aIcMgJZVwbhh4kjKFlQXsbhWN1i03bdndd78ahno4MhuAKXIJqqL
-	 nZi1Jmaonr+suBIRPTSWk9PAU6qjs+pgjUC1LsU6F+2KfpZZyR/YuWU4HjV9v+8yjXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796280293;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Z6zoNs17BNvXLu7RfqNi5c032NfZ3rNar+K2ZAJQeis=;
+	b=hiMUaQDAW0UbD/2pcsc5ZudYGRQaoaGFNcW+JDGav8UkUZcztbq7lMYqdUGh1M6843bQ
+	 ejNbMzKkTgDFqopIf1LupIziXlf44QUPAJuLXxlZqJZTgz8lgU52usKu5YNzDIpxyt0AR
+	 dkAJRIzk/gA7wMlCERdix0xqoYCpv2+QdhMC2LIt5LD/Ix1FSKn3MMkOyJVHXaqJ9AdJO
+	 qggJ+u1T2bM3gWcgxtqxqEoXqouTBb+RbRDnAqwuN48GsVHQZEYq2MFPa0Wa1KYKhwtje
+	 dLIYb9ccCVvZGAZrSBnI01KDqYUxKYb4lE/9Q/ygTUUWy3YhUU5RGZelSu8Yd+ooS3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="K/yOa6rL";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ideasonboard.com;
+	spf=pass smtp.mailfrom=ideasonboard.com;
+	dkim=pass header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4;
+	arc=none smtp.remote-ip=213.167.242.64
+Received: from perceval.ideasonboard.com (perceval.ideasonboard.com [213.167.242.64])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC946606A322;
-	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EE0E606A32C;
+	Thu,  3 Dec 2026 06:44:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EE0E606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ideasonboard.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideasonboard.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=K/yOa6rL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0B4041F000C1;
-	Thu,  3 Dec 2026 06:44:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796280279;
-	bh=DYqT1QPmFJEYloZjH761/2z/3T2tcDeZMm5/5cjZy4A=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=K/yOa6rLWyaZaFmC6N0lKnTi0Lo4vIjhVnMwiBTe4LkaTp5XpsBItgQuQj32Utuk4
-	 /nzFknYNg+JFQmfG47XRv22Z4P3p+JHoBCf1tmBVYgRylz6hg8NcR3dYyt6O6Ujtzf
-	 0Y1ahBBKkgoLTMestjh4vi3ZfnXy8sYDCG43Xdwq1SbS7GrVANn/BRtLzMJgZTOFBT
-	 H7evriVNTp2qYvHB+DLwXEejIg9uA7djTOcfUhDoi4DGJdp4bfaqCBIYJJnti8Q/9b
-	 sibgrWgKQ/aChDfzGTETrsk4ak5cwK+2vIQl6w/EqYwmaXmEJlVvqvdD+RYxuVQHM5
-	 E39WQWSLlQ3lQ==
-Date: Wed, 2 Dec 2026 22:44:37 -0800
-From: Eric Biggers <ebiggers@kernel.org>
-To: Dan Carpenter <dan@pereq.eu>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	Nicolai Stange <nicstange@gmail.com>, Mimi Zohar <zohar@us.ibm.com>,
-	Karthik Bhargavan <karthik@pereq.eu>,
-	=?iso-8859-1?Q?Cl=E9ment?= Blaudeau <clement@cryspen.com>,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
-	linux-crypto@vger.kernel.org, linux-integrity@vger.kernel.org,
-	Roberto Sassu <roberto.sassu@huawei.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>
-Subject: Re: [PATCH 0/3] lib/digsig: fix some bugs in digsig
-Message-ID: <20261203064437.GA69004@sol>
-References: <20261202-digsig_send-v1-0-2797f094dac3@pereq.eu>
- <20261202125716.6d3b02ad55f627a480550617@linux-foundation.org>
- <axEJzXaPNmEYtgSG@stanley.mountain>
+	dkim=pass (1024-bit key, unprotected) header.d=ideasonboard.com header.i=@ideasonboard.com header.a=rsa-sha256 header.s=mail header.b=PsnTUEc4
+Received: from killaraus.ideasonboard.com (fp7965754b.ap.nuro.jp [121.101.117.75])
+	by perceval.ideasonboard.com (Postfix) with ESMTPSA id 30A848FD;
+	Thu,  3 Dec 2026 07:42:02 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=ideasonboard.com;
+	s=mail; t=1796280123;
+	bh=mjv5C1j7gGP+eFSkatwypYdEyCqUsIOwWUTF8gSsRd8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=PsnTUEc4foM2qbqIrx7UPWmqH2QrooorDmmvvxJZkphUMaBoVLAze/QrzHqUy1RY+
+	 0/iY/FwHBGb+2Z6FgopgOA2wfCHeQpof4Kg/H0CFkP9TBuQWd0TPAv66+MxDjCHtaB
+	 L6f66/XkzL2nFddbgBmRmp+PiDX+E5Snovim86gw=
+Date: Thu, 3 Dec 2026 15:44:39 +0900
+From: Laurent Pinchart <laurent.pinchart@ideasonboard.com>
+To: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>
+Cc: Geert Uytterhoeven <geert@linux-m68k.org>,
+	Paul Elder <paul.elder+renesas@ideasonboard.com>,
+	Stephen Boyd <sboyd@kernel.org>,
+	Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>, Ulf Hansson <ulfh@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Kieran Bingham <kieran.bingham+renesas@ideasonboard.com>,
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-pm@vger.kernel.org, linux-media@vger.kernel.org
+Subject: Re: [PATCH DNI v4 13/13] media: rcar-fcp: Check device revision at
+ probe time
+Message-ID: <20261203064439.GA535199@killaraus.ideasonboard.com>
+References: <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-0-1b2072e8c37e@ideasonboard.com>
+ <20261109-epaul-v7-3-rc1-x5h-vsp-fcp-v4-13-1b2072e8c37e@ideasonboard.com>
+ <CAMuHMdVh2RiRhBHmuYupK5H81njgaqNCuFWVUiHjTN17+8a+dQ@mail.gmail.com>
+ <20261202025919.GD372687@killaraus.ideasonboard.com>
+ <20261202165559.GJ3157946@ragnatech.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,64 +78,99 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <axEJzXaPNmEYtgSG@stanley.mountain>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261202165559.GJ3157946@ragnatech.se>
 
-[ +Cc linux-crypto@vger.kernel.org and linux-integrity@vger.kernel.org ]
-
-On Thu, Dec 03, 2026 at 09:18:53AM +0300, Dan Carpenter wrote:
-> On Wed, Dec 02, 2026 at 12:57:16PM -0800, Andrew Morton wrote:
-> > On Wed, 02 Dec 2026 15:20:27 +0300 Dan Carpenter <dan@pereq.eu> wrote:
+On Wed, Dec 02, 2026 at 05:55:59PM +0100, Niklas Söderlund wrote:
+> On 2026-12-02 11:59:19 +0900, Laurent Pinchart wrote:
+> > CC'ing Niklas.
 > > 
-> > > Pereq is doing formal verification work.  These are some bugs we found.
+> > On Mon, Nov 09, 2026 at 03:10:41PM +0100, Geert Uytterhoeven wrote:
+> > > On Mon, 9 Nov 2026 at 14:36, Paul Elder wrote:
+> > > > From: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> > > >
+> > > > Verify that the device revision register reports a valid value,
+> > > > otherwise reject the device.
+> > > >
+> > > > Signed-off-by: Laurent Pinchart <laurent.pinchart+renesas@ideasonboard.com>
+> > > > Signed-off-by: Paul Elder <paul.elder+renesas@ideasonboard.com>
 > > > 
-> > > * Dereferencing an error pointer on the error path
-> > > * Not implementing the RFC correctly
-> > > * Allowing garbage bytes after a signature
+> > > Thanks for the update!
 > > > 
-> > > Fixing the last two bugs is just about correctness and they don't
-> > > actually affect real life.
+> > > > ---
+> > > > Changes since v2:
 > > > 
-> > >  lib/digsig.c | 11 +++++++++++
+> > > You missed the changes since v3...
+> > > 
+> > > > --- a/drivers/media/platform/renesas/rcar-fcp.c
+> > > > +++ b/drivers/media/platform/renesas/rcar-fcp.c
+> > > > @@ -14,28 +14,80 @@
+> > > 
+> > > >
+> > > > -#define RCAR_FCP_REG_RST               0x0010
+> > > > -#define RCAR_FCP_REG_RST_SOFTRST       BIT(0)
+> > > > -#define RCAR_FCP_REG_STA               0x0018
+> > > > -#define RCAR_FCP_REG_STA_ACT           BIT(0)
+> > > > +#define RCAR_FCP_REG_VCR                       0x0000
+> > > > +#define RCAR_FCP_REG_VCR_CATEGORY              (1 << 8)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3_ES1       (1 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3W          (2 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3M          (3 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_H3           (4 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_D3           (5 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_M3N          (6 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_V3H          (7 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_E3           (8 << 0)
+> > > 
+> > > For R-Car V3U, the revision number is 9 (according to the documentation,
+> > > I haven't boot-verified this), which is missing.
 > > 
-> > Thanks.
-> > 
-> > hp2:/usr/src/mm> scripts/get_maintainer.pl -f lib/digsig.c 
-> > Andrew Morton <akpm@linux-foundation.org> (maintainer:LIBRARY CODE)
-> > linux-kernel@vger.kernel.org (open list:LIBRARY CODE)
-> > LIBRARY CODE status: Supported
-> > hp2:/usr/src/mm> 
-> > 
-> > Someone please change this!!
+> > Niklas, do you still have a Falkon board ? Would you be able to read the
+> > value of the RCAR_FCP_REG_VCR register ?
 > 
-> Someone needs to summon Greg.  Say his name three times.  :P
+> I added a print,
 > 
-> Realistically, it's probably going to fall to Mimi or maybe we could put
-> it under crypto?
+> diff --git a/drivers/media/platform/renesas/rcar-fcp.c b/drivers/media/platform/renesas/rcar-fcp.c
+> index 93584fdc19cf..132fbc4e0bdf 100644
+> --- a/drivers/media/platform/renesas/rcar-fcp.c
+> +++ b/drivers/media/platform/renesas/rcar-fcp.c
+> @@ -235,6 +235,8 @@ static int rcar_fcp_setup(struct rcar_fcp_device *fcp)
+>         /* Check the device version register. */
+>         version = rcar_fcp_read(fcp, RCAR_FCP_REG_VCR);
 > 
-> regards,
-> dan carpenter
+> +       pr_err("version: 0x%08x\n", version);
+> +
+>         for (i = 0; i < ARRAY_SIZE(versions); ++i) {
+>                 if (versions[i].version == version)
+>                         break;
+> 
+> And got this,
+> 
+> [    3.010125] version: 0x00000109
+> [    3.040161] version: 0x00000109
+> [    3.057781] version: 0x00000109
+> [    3.075450] version: 0x00000109
+> [    3.093067] version: 0x00000109
+> [    3.110683] version: 0x00000109
+> 
+> So 9 seems to be correct?
 
-lib/crypto/ is for standalone cryptographic algorithm implementations.
+Thank you very much.
 
-lib/digsig.c is a high-level keyring consumer (using the keyrings
-subsystem, which lib/crypto/ has no dependency on) that implements
-support for the IMA/EVM-specific obsolete v1 IMA/EVM signature format,
-hardcodes SHA-1 hashing, and uses a bespoke implementation of RSA PKCS#1
-v1.5 on top of the MPI library.  Only that last part is a cryptographic
-algorithm implementation (of an obsolete algorithm, of course).
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4H          (10 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_V4M          (11 << 0)
+> > > > +#define RCAR_FCP_REG_VCR_REVISION_X5H_V1       (12 << 0)
+> > > 
+> > > "git grep -l renesas,fcp -- arch/arm64/boot/dts/renesas/*dtsi"
+> > > shows a few more SoCs having FCP blocks.
+> > > 
+> > > Interestingly, the documentation for all of the recent RZ parts (G2UL,
+> > > G2L, V2L, G3L, G3E, V2N, V2H, T2H, N2H) claims they use 9, just like
+> > > R-Car V3U.
 
-I think it should be moved to be alongside its only caller in
-security/integrity/ and renamed to digsig_v1.c.  That would make it be
-owned by "INTEGRITY MEASUREMENT ARCHITECTURE" in MAINTAINERS.  Likewise,
-include/linux/digsig.h should be a local header in security/integrity/.
-Documentation/security/digsig.rst should just be deleted, I think.
+-- 
+Regards,
 
-Mimi, Roberto, Dmitry: does that sound good to you?
-
-Note: at some point I'd like to fix the kernel's RSA code, in which case
-digsig_v1.c would have something better to call than the MPI library.
-But security/integrity/ is still the right place for this file.
-
-- Eric
+Laurent Pinchart
