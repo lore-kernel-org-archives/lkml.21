@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796317214;
-	b=C4mgcqVSUQb8MlOVNKfVOxX41udgpg4HhMAce5IIZVWh+ZUI3rNJM5qbG7iCz5IDGZmP
-	 hqOHCkoM0w+4flcmU7mqbpy/CUiTkB/j6gceAt1H9hZwdim0vnTN+cp1Tqa3h+1AawcJW
-	 4DU4WdSYp7DYEA/gVSm5V94cm7pXv+g8RDkBV+nP1JyrZbw8ElR0Sd+ocCkpDc6tzNqMl
-	 AIZoUBxgsZcpPNkMXC0Zjwny353LybaYR0SRut6Ab3CBs/LirrY1YhqD2CIjBhuTCwOCN
-	 LpOw5I03zeyI9nPIp2SY2ML33yNI3aibMaOKa7BdUnVCth++SRPfv5rzNWRYZCpvRDw==
+	t=1796317260;
+	b=o20brfSB558hHWYyXsNtqOAk6GhZikamqsz8yZDx79HApimwJrcK1ucauWRHPnxjXWLW
+	 g3QGRz0d6exYtRPwnGtzfP/cNuuiCm3DD3fkSGTuagWGk652g/TVEdbpN5XBmBoIFVBP9
+	 3TQ4nIVSFNQ8o7A2CZJ7VfgtA2RFEtedpBxBdnZm6cdyfHVsPQzEeBgdLUHs6MU0FihuI
+	 IcAC0iLFb2HwrjoXcd3VQzrx/x1VOfqz6KQyn4bplF8vXmHAm5BoCzGkLu0ooUD+orLYC
+	 5JC4PJC+6xDMwZ+IwP/uVt3t/g1vG8tVC5SKtfmdDWQCGjg4oAfqDcX5bG8znQ7Q7jA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796317214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796317260;
 	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
 	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
 	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=qcaCo6hdDC++tSavh7DnXkHXCfld0KMuPssZwuCbmxc=;
-	b=pLWlKBL9mngeECf8OaKAa/AxWAeQf9cQjH4FN0INfqhCBGiSPDSZ1pkSjtcxwIKPB+1O
-	 FktSMfWitmVna/xLCkZJKJ7UtYdY/dXPpf4Ti8wtOBfrPNFli8X0oZm/q/uswuGC61Qrl
-	 /bEAPxkk/+5FUVR+7hk9VcjPak938Yq2FvY7G3MUahDhD5XK3cjzY0h/t0tDTbWpMZOuC
-	 DrzkuzhtIq3ARQ5FI90kGE8N9ycLNlKe+w4ckJl2E+HMD0IlJuCxd1eEEw0/FI6ZmfqLO
-	 Vp8bLN/Y5wOEeh5Jk3P7Sa5GPh8zrbmJ6d1rsj06hdCXSNo3FFBWZ51wtbzeiFv9ztg==
+	bh=LEtJ1k7gmUmxriVkZZeac+M7gnFcCYiTtf+VoMEkuuI=;
+	b=z3K+W4I2EyN9T2mydEIPQo9QTAdTA9IGmU2Uj4BjUQ4Fba7qk2Vng8nbSFJPsjrnuhNf
+	 xvb67HVDFNJh/XFk/q+x4OfTiQKOWnTTanjkkt5c002KjQh1VrpgcME8qii2fD54dd3MF
+	 /Sd97fuCw55GRwuYdDxEWrZA806ih/Vpqj+PfkYWM/Yki3PQApNzS9KJNKlUKvTQXNewm
+	 IEDPFPX/ZS0T8/bo5OnE490Fbx7cFUQzbDil/4NqCDguvVtjRmjCeJ0D9G6W7qRHbuard
+	 BFdNGm577XjPMCYHm5QkjgsGQD5DW7zp4X6CY+Z67JeNc+KDgfSZ68fLsbgVxwzxIdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGBst4c7;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8T0qMl9;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A75CF606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:00:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36557606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:00:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGBst4c7
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7BE061F00925
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:00:14 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=W8T0qMl9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABC3E1F0089A
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:00:59 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796317214;
-	bh=qcaCo6hdDC++tSavh7DnXkHXCfld0KMuPssZwuCbmxc=;
+	s=k20260515; t=1796317259;
+	bh=LEtJ1k7gmUmxriVkZZeac+M7gnFcCYiTtf+VoMEkuuI=;
 	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cGBst4c72xnDh+pA4I4038Iqe2GPzv2G3IMuGUD4i2j5X5xgfmJvT+VJXVjko6pOA
-	 nEcQ3Sgy8MQgcSD/1P3W5fiwUpeD6KntmGezJQqgqSIrnkXSt0Fw7YltMmaxB7oYAI
-	 Cus8MfrGt6MB6P8WLmrHZcQT+SHPAs+LaIDwSI+BLuPK1Teo1F5DeRAF0mGyzRWQnX
-	 6xV3MbmTP+bmzolv5H9jKLrW90e4NQHNZNFPWliIukHRminfhIqtuf6TzpTFJIvBW2
-	 0PoI4CxI0tOkj2smGu6mbiOBO6GN1JHV2vhnqaXr/oITLXCouV7UJfTHJ+Pg9+lGoH
-	 To9FdRx0OOxLA==
-Received: by mail-ej1-f51.google.com with SMTP id a640c23a62f3a-c51c294cef6so8863866b.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:00:14 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEy2wWuEJgHZAwqKoJAwvnqPSDRE9nhT5vgUWAclEx85b22EmN/a9qRSzao9dMOmNmvvUgCraOLuKdINWg=@vger.kernel.org
-X-Gm-Message-State: APuU4Z85OykFs+O45eE3wpc7idHtgy16zdhLZQ7HEOsZgoKhRoTfsuqY
-	NsJFj9C8K7Fiu2Z9LL/wtTEGt8jXEzL4va3/quAADqwZtuPfd5Z7GlW4MEMl0bwCXnbefjegenx
-	1uOG1NIGpCpb2jy4x89eB99Oh5wvgVt4=
-X-Received: by 2002:a17:906:694f:b0:c50:ff1c:22be with SMTP id
- a640c23a62f3a-c513aace676mr2717568666b.16.1796317213395; Thu, 03 Dec 2026
- 09:00:13 -0800 (PST)
+	b=W8T0qMl9ygkw3SwEpNxn7NMRQs6vOkrwYjb8xFBdnScKbXF0nZT0NAtXy143T55hX
+	 vUxowwf4sRm79gdv1HfxATP/T93MBT1VxoTz5BmwzOfc1isdu++GBwXclNNB3bhqAb
+	 v4CQqpppuYuosSCgFuz86KfRrE/jUtoqqYEhC8UDVTQEGxGZFelFwgV25dzjyrNVP6
+	 2/IesAWhcX7klT6PsVEUWUp2Ku7Pbf206YX4leUHxAZxio9s+vf5q/vsemplzbBJzi
+	 MCsOsay1hEyspojiKW+/2DcM61f0DMDUua+GFPpGZ15Nfi3ZdJroe0xZUrDzZZPKTY
+	 ufPNFbfu8/DRw==
+Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5255770bf8so53944866b.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:00:59 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFXqW8THUVEFrQuYVpwO+oV9N/QXKBB+VqeGN99j047TP0XyTDwZlcNuTuMQf/arc1fpBmeJ3B9Z/HjvI8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+DI16BRWVT+ipHBoOYkp4ITUci7S6EJPl4lSwhmY1qsAQlkC4X
+	14+g0pjdG0CpyCLYOsE4c6ff83PgD1tFU08Ubb6o8n3MAcivhhTl8BT3MxFP6S0XO0UWS+bWvwO
+	imdtYa80H5YVDfhEEFYViNdhnTSbiMEU=
+X-Received: by 2002:a17:907:3e28:b0:c51:9b3f:454 with SMTP id
+ a640c23a62f3a-c5248ff366bmr202949066b.18.1796317258616; Thu, 03 Dec 2026
+ 09:00:58 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,15 +63,14 @@ References: <20261201175729.790028-1-alex@ghiti.fr> <CAO9r8zNR+SGOEvLN6d6y7BHeK-
  <CACePvbWLoSo5d4XuEavM2_oeuPfy5whs6v6=j3tT-pGOgOQd8g@mail.gmail.com>
  <CAEmasaXP8O9WYzfGZTDBOyVsrd7pjvvg0AX_Q0fO6vAhjKSH6w@mail.gmail.com>
  <CACePvbWhyeromPDiyy6dL=O0P7RyY-sg+eTXTrstBt4fpdQHOg@mail.gmail.com>
- <CAO9r8zOPN4-yxxKKcqB6ArFtS=LRbKfTfZMWv87jKA+wFHMBjA@mail.gmail.com>
- <CACePvbUcTFT0t7nTQ=-RzRQe63Ro9o=qPFwxh=RorDjBaaKRJw@mail.gmail.com>
- <CAO9r8zMAhHU5YH71y6iEo6NoZtGMc3B8sJ02ou+xug8OMM=m-g@mail.gmail.com> <CACePvbUE1FMvTd5Z8=fOqb7REso_GOUfj+wcMkHrdi4fZJQ85A@mail.gmail.com>
-In-Reply-To: <CACePvbUE1FMvTd5Z8=fOqb7REso_GOUfj+wcMkHrdi4fZJQ85A@mail.gmail.com>
+ <CAEmasaXiZ3-0d82pWfwxuVJGURdGB0o+FO0KDGfk0er2Zr3X5Q@mail.gmail.com>
+ <CAO9r8zPkSR4jtC6g9e=SavuFSB==T8Ft2zxF+7xEs55jU==pAg@mail.gmail.com> <CACePvbUJ6Dz44TOy3PR8drF4=5hYL_mQ+3jjPR=--CZO_ZVhyQ@mail.gmail.com>
+In-Reply-To: <CACePvbUJ6Dz44TOy3PR8drF4=5hYL_mQ+3jjPR=--CZO_ZVhyQ@mail.gmail.com>
 From: Yosry Ahmed <yosry@kernel.org>
-Date: Thu, 3 Dec 2026 09:00:01 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zN=zqhBRZc3rTDKWqOcS202Wd=twUxrDW-mzAwk2rbXwA@mail.gmail.com>
-X-Gm-Features: Aa3M54q_SLO9PnUFj0HZNSIeU0yqwsA4E1cDsqc8F6_e5Hh8WvLvN5iRkqdOOgk
-Message-ID: <CAO9r8zN=zqhBRZc3rTDKWqOcS202Wd=twUxrDW-mzAwk2rbXwA@mail.gmail.com>
+Date: Thu, 3 Dec 2026 09:00:46 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zO4TgsuJZw65PWTTAz2PvRwiJ_0YGFO6Z-dgGK3_Lct8A@mail.gmail.com>
+X-Gm-Features: Aa3M54o79_yc4s_2oDyZe5ZCgZ6WSlQQhh0HDsLZc0LtzX6B8L8Mmi0E9RGVv1M
+Message-ID: <CAO9r8zO4TgsuJZw65PWTTAz2PvRwiJ_0YGFO6Z-dgGK3_Lct8A@mail.gmail.com>
 Subject: Re: [PATCH v5 0/3] mm: fix workingset refaults in the zswap writeback path
 To: Chris Li <chrisl@kernel.org>
 Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>, 
@@ -89,78 +88,49 @@ Cc: Alexandre Ghiti <alexghiti@meta.com>, Alexandre Ghiti <alex@ghiti.fr>,
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Dec 3, 2026 at 8:54=E2=80=AFAM Chris Li <chrisl@kernel.org> wrote:
+On Thu, Dec 3, 2026 at 8:58=E2=80=AFAM Chris Li <chrisl@kernel.org> wrote:
 >
-> On Thu, Dec 3, 2026 at 8:23=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wro=
+> On Thu, Dec 3, 2026 at 8:25=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wro=
 te:
 > >
-> > On Wed, Dec 2, 2026 at 5:51=E2=80=AFPM Chris Li <chrisl@kernel.org> wro=
-te:
+> > > > Thanks for checking and raising the swapoff case, that is a good
+> > > > point. I am thinking zswap writeback can just add a reference count=
+ to
+> > > > the swap entry for the writeback and release it when done. That
+> > > > ensures the swap entry will not be freed during writeback. Then mos=
+t
+> > > > of the races you mention for swap entry shouldn't need special
+> > > > handling.  Swap off is different, draining the page table is not go=
+ing
+> > > > to free those swap count own by the write back. Because swapoff is
+> > > > very slow and writeback is very fast in comparison. Mark the swap
+> > > > device as not in use then wait for outstanding writes to complete
+> > > > before trying to unmap the swap entry, we should be good? Can you
+> > > > check on that?
 > > >
-> > > On Wed, Dec 2, 2026 at 5:12=E2=80=AFPM Yosry Ahmed <yosry@kernel.org>=
- wrote:
-> > > >
-> > > > On Wed, Dec 2, 2026 at 10:55=E2=80=AFAM Chris Li <chrisl@kernel.org=
-> wrote:
-> > > > I think we still need to go through the swapcache to synchronize
-> > > > incoming page faults on the writeback page, otherwise we could end =
-up
-> > > > with 2 copies of the page, right?
+> > > I prototyped your approach with my favourite llm to see what it takes=
+,
+> > > and three things stand out:
 > > >
-> > > The incoming page fault is still using the current swap cache part. S=
-o
-> > > two page faults are fine there.  The write back is using a different
-> > > folio not insert into the swap cache.  However the folio being writte=
-n
-> > > back is not visible to the process so that is fine. The page fault
-> > > data will load from the zswap entry into the swap cache.
+> > > - the zswap entry has to stay until the write completes, so every
+> > > writeback now holds both the compressed and the decompressed data at
+> > > the same time. Since writeback is called under memory pressure, this
+> > > is to me the major negative point.
+> > > - struct zswap_entry needs a refcount (a racing swapin must not
+> > > decompress from an entry the completion frees) which makes the struct
+> > > grows from 48 to 56 bytes
 > >
-> > What happens if they race?
-> >
-> > - Zswap starts writeback, allocates a folio *not* in the swap cache
-> > and swaps in into it. Assuming writeback won't delete the entry from
-> > the xarray or free it as it does today.
-> Ack.
+> > Increasing the size of zswap_entry has to have a *very* strong reason
+> > behind it. 8 extra bytes is 0.2% of the uncompressed size of pages in
+> > zswap. If pages compress 3x, that's an extra 0.6% memory overhead on
+> > the compressed pool, which could be gigabytes of memory on a large
+> > host.
 >
-> > - A page fault happens on the same page, now the page fault allocates
-> > a new folio in the swap cache, and decompresses the compressed page
-> > again into it.
-> Ack.
+> First of all, it is likely we don't need to bump the zswap entry size.
 >
-> >
-> > Now we have two copies of the page in memory at the same time.
->
-> Ack.
->
-> > Userspace mappings point at one and zswap writeback is swapping out
-> > another. You can't have two folios pointing at the same swap slot, at
->
-> The folio being written back can be considered a bounce buffer
-> belonging to the block device side, it has nothing to do with the
-> upper part of swap, PTE etc.
->
-> > least not without a lot of special casing, or having the writeback
-> > folio just written out directly to the swapfile without getting the
-> > slot first. The data can also get out of sync if the mapped folio is
-> > written to before the writeback folio is written out.
->
-> That is the one byte refcount in the zswap entry we are discussing in
-> the other email. We can use some exploration to see exactly how bad
-> the change is; now, with LLMs doing most of the heavy lifting of
-> validation.
+> Previously, I suggested reducing the zswap entry size -8 by indexing
+> the pool handle or something similar. The idea is being pursued by
+> someone else but the review got stalled. So if you want to save space
+> there are other low-hanging fruit opportunities.
 
-I don't see how the refcount can help with having out of sync copies
-of the folio in memory. Also, I don't think the complexity is
-warranted here to be honest.
-
-> > Overall, I think it opens a large can of worms if we do not go through
-> > the swap cache. A lot of things can break.
->
-> Think about writing the compressed data to drive case. It is the same
-> set of complexity you need to deal with any way.
-
-Writing compressed data is a different use case that may warrant
-additional complexity. But I do imagine that if we do so, we still
-won't have multiple competing writes to the same swap slots. We'd
-probably carve out an area on disk to write compressed memory, or
-multiplex them onto swap slots? Not sure, I didn't think it through.
+That was not stalled, it is already merged :)
