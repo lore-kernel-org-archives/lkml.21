@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796284915;
-	b=WI4sIYANiBsr/FaDzTb2dMXd9wnKc7CfGjjxj6AXA0wpJsby6927L7WEJnH5TVH0Kwrr
-	 WDR+SMuaXAPnR83htXchd3dvJ1WJKLBWWQofCoACThcDbFct1l1IcVXp3+KsMGlaISlu+
-	 mz5kZBGUVPP8jSVxMJy+PMRVa05DB2QfYTVMm5SCtHk48sDb7iKfl7DgdzXH1ZlhrD+nW
-	 E8IexkmTMpEZZTF+qTJnQKffo5bfZutRl5qxZdkCjt+NZQ8TU6/AkynpE3rZIaafh7QTu
-	 N76cGuH98C7Kv3ris8X4buSbwAOCkqRiluJlDaj2O+EUp4/2QaUqQ9r11+ogK20pw4g==
+	t=1796284917;
+	b=ZjN/hHxYungIWfK62YjUOzN2aFZYoV2gsDwjILR9HBJn9Ibjd/3desh+WnPvczupt1py
+	 HeyMQxCV6j/gBJ5mAMvlLXSbjhxRBOe5Sd6ZCd5IubNHb4hRDnYirTayC7vQrZg7XDc2U
+	 6XuJkaD6DN95q6AL4KY8GLEPKunvUKTq4QgiO4K1bWetduduwgthoTumti+vklak6sBKj
+	 e9HiE9isfZjl0mUd8vDdgdziaHs73IJlTbBUWYoT3iDk91U7/RE/7mODuwANZO3EXOg0D
+	 C7rsvH2/Efzs1eS2V6dZVzy86pXAFtV1BBZLXy2NImSt5Je8zr54fMQorHjDV6rsE6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796284915;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796284917;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=vBi8/Mx0xtlD5bQ1hSif6l6um898TQw0v4TSrtyV5+A=;
-	b=UIRAZ/l3MLc2vAn01lBucDrU1ZbeQJNe331ewiemLK2Zi50l/IuivGqqS7HHmyTR10Lv
-	 Txmb/Qy+HzblBGkCCItmVec+gYb2zaqQ4892Mit6FtGWvifDDuwDYLiJOeCjei6RnV8KI
-	 Yp/8B3bkmCs5U5bfwurLMmcY5K0jvfL5jqslr9VOQJxVxoie2c8b7xorpRCiLSn2DnWwC
-	 59gTT9iUWAMrGxYcy7qtK2BcvYkDgt+bM/GSZywZFwQipOwd+utsD47cpKfOyB59Hwad1
-	 h3XkbraXAUWZBIU7BYeRWgv3PYN0LAEMIjupD7g32Qky2lacoHWoSrDrzCGzzmupD9w==
+	bh=uKLjXxGG5z8zM0Nk4vXsc1p9z+Ka//cmQJQ4A0UrP0s=;
+	b=gS3Zzt2aTEN8y2GYOktLnKl40yKSCMxrieT3eflx2aY4H6JXmo9FZ8qQQVVbcH90jPqk
+	 7FZUzFxKgAF/gyt0p3WRgrlli3wLnw3KaGMjfL5CqMjupBSaUmtbtDGA8ig2hVO6oi406
+	 sJprkfEhGg+Lixdk+tjud6fizh8A7m2b8LSO/nQlA7KNepX0nT614Iae3AUznHJr6pyzs
+	 tJML2nCbKBoDQoGm4uFX6+gs/gwBq7YnZhfH8PWAHym25YMO+4m115v+1nvHKiPC0ic1p
+	 NVBYNYcBuNHeDoHdoMwj1DkktmQfK19wFgrX3Hc5bo8m820PTobfWUxw8DnLEHW0BEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2lyKwJu;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fb9d6EPC;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D62C4606A322;
-	Thu,  3 Dec 2026 08:01:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74290606A33A;
+	Thu,  3 Dec 2026 08:01:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c2lyKwJu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0BEF41F00893;
-	Thu,  3 Dec 2026 08:01:53 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fb9d6EPC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE0A1F000C1;
+	Thu,  3 Dec 2026 08:01:56 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796284915;
-	bh=vBi8/Mx0xtlD5bQ1hSif6l6um898TQw0v4TSrtyV5+A=;
+	s=k20260515; t=1796284917;
+	bh=uKLjXxGG5z8zM0Nk4vXsc1p9z+Ka//cmQJQ4A0UrP0s=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=c2lyKwJukTOHLliy6cbufOB9zNTm+K60oEoA8xhTqs0FNA/IBj8jjp1bVpT0/lnNz
-	 VH7HPSySxZNeiFPtCg+wZExgKtFc7N3v0TnqF18aYxx9FLkJrIAQvrIXKgo/tz+i8D
-	 IDgLN/ZFrNKHl9msptHUG7IFRwD+j0UMdFfUeY0gUrOmSlMeCCeE2DQMTopVnfY+ri
-	 Ede+S0wpQmG+09gnILdHVHj1WTdoBCBwoLDItAxsVMO97Ap5KqH4jsg9BhR0pVBS5A
-	 T/txqf/wnmVSsjmGQUKGutW20GXgRovK0PYaSFPo/tT+9BT/5r/gPgJAv9khnIx0/t
-	 8AFdtvyaZCr5A==
-Subject:
- Re: [PATCH net v7 1/4] ice: stop the service task before the PF is unloaded
+	b=fb9d6EPCGdzVY3PgfByfDMKx+xEDJPalYnMZdq1RU9NULCKWOPJhcnSa3rXU+XGiQ
+	 g3a3YmRnfe3PT785lWBLCvRysQbh2RxGyU8acA+XGcbNAYqLhBqzFnt0VrfjnUwWSR
+	 oY00b0D9U+isuDbAy3XUpO4ynBQyU5HOZfCKo9OJZ34MMUmg7u6cMQX5iS65M40xlx
+	 bzrYYyCHuE91oV+v3HL0WBeE0xcY34PWgG6ZYZ9AKoo3yl+y6Tifo3zissowGXsKFn
+	 8HGJs4ImQs7GjKxY6hO0GVzI1/CznEb0jBEyqMNu0/5FfhCFmX++09FkGcKVz0Ck7u
+	 wRBPYWKfZSoNg==
+Subject: Re: [PATCH net v7 2/4] ice: do not leave switchdev mode while
+ subfunction ports exist
 From: netdev-bot+sashiko@kernel.org
 To: poros@redhat.com
 Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
@@ -55,10 +55,10 @@ Cc: netdev@vger.kernel.org, anthony.l.nguyen@intel.com,
  jbrandeb@kernel.org, patryk.holda@intel.com, sx.rinitha@intel.com,
  aaron.ma@canonical.com, intel-wired-lan@lists.osuosl.org,
  linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 08:01:53 +0000
-Message-ID: <179628491355.3146.6554967854382312283@kernel.org>
-In-Reply-To: <20261202071642.2527605-2-poros@redhat.com>
-References: <20261202071642.2527605-2-poros@redhat.com>
+Date: Thu, 03 Dec 2026 08:01:55 +0000
+Message-ID: <179628491563.3146.9047666199900210939@kernel.org>
+In-Reply-To: <20261202071642.2527605-3-poros@redhat.com>
+References: <20261202071642.2527605-3-poros@redhat.com>
 X-sashiko-severity: Low
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -78,146 +78,72 @@ you want to address the nit picks below when you respin.
 
 Low priority / nit picks for your consideration:
 
-- [Low] The patch fixes a second, older bug in the recovery mode branch
-  of ice_remove() (drivers/net/ethernet/intel/ice/ice_main.c), but the…
-- [Low] ice: clear_bit(ICE_SERVICE_SCHED) before disable_work_sync() in
-  shutdown
+- [Low] When SF ports still exist, the new refusal in
+  ice_eswitch_mode_set() (drivers/net/ethernet/intel/ice/ice_eswitch.c)…
 
 --
 
-ice: stop the service task before the PF is unloaded
+ice: do not leave switchdev mode while subfunction ports exist
 
-This patch moves the service task stop and the AdminQ waiter cancel in
-ice_remove() back to right after ice_free_vfs(). It adds
-ice_service_task_shutdown(), which also calls disable_work_sync() and
-timer_shutdown_sync() so nothing can re-arm the work or the timer. The
-recovery mode branch of ice_remove() now uses the same final stop.
+This patch makes ice_eswitch_mode_set() refuse a switch to legacy mode
+while subfunction ports exist, by checking pf->dyn_ports. Without the
+check, devlink core can let the change through when DCB is active and no
+rate nodes are exported. The representor xarray is then destroyed under
+a running switchdev session, which later leads to a use after free in
+devlink_nl_port_fill().
 
-> diff --git a/drivers/net/ethernet/intel/ice/ice_main.c b/drivers/net/ethernet/intel/ice/ice_main.c
-> index 47c6798c97e8f..b05eda1bf50ae 100644
-> --- a/drivers/net/ethernet/intel/ice/ice_main.c
-> +++ b/drivers/net/ethernet/intel/ice/ice_main.c
-
-[ ... ]
-
-> @@ -5375,7 +5391,7 @@ static void ice_remove(struct pci_dev *pdev)
->  	}
->  
->  	if (ice_is_recovery_mode(&pf->hw)) {
-> -		ice_service_task_stop(pf);
-> +		ice_service_task_shutdown(pf);
->  		scoped_guard(devl, priv_to_devlink(pf)) {
->  			ice_deinit_devlink(pf);
->  		}
+> diff --git a/drivers/net/ethernet/intel/ice/ice_eswitch.c b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> index 6e7bba4738989..44ef1fcfc6e4a 100644
+> --- a/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> +++ b/drivers/net/ethernet/intel/ice/ice_eswitch.c
+> @@ -356,6 +356,13 @@ ice_eswitch_mode_set(struct devlink *devlink, u16 mode,
+>
+>  	switch (mode) {
+>  	case DEVLINK_ESWITCH_MODE_LEGACY:
+> +		/* subfunction ports have representors too */
+> +		if (!xa_empty(&pf->dyn_ports)) {
+> +			NL_SET_ERR_MSG_MOD(extack,
+> +					   "Remove all subfunction ports before changing eswitch mode");
+> +			return -EOPNOTSUPP;
+                               ^^^^^^^^^^^
 
 [Severity: Low]
-This change looks right, but it seems to fix a second, older bug that
-the Fixes tag doesn't cover. Should this also carry a Fixes tag for
-1de25c6b984d ("ice: support FW Recovery Mode")?
+Should this be -EBUSY rather than -EOPNOTSUPP? The condition is temporary
+and goes away once the SF ports are deleted.
 
-The recovery mode branch of ice_remove() comes from 1de25c6b984d, and
-8a37f9e2ff40 never changed it. Before this patch the branch called
-ice_service_task_stop() once and returned. That function runs
-timer_delete_sync() first and cancel_work_sync() second.
+The same user sequence (eswitch switchdev, port add pcisf, eswitch legacy)
+can also be refused one level up, in devlink_nl_eswitch_set_doit() in
+net/devlink/dev.c. That check runs before the driver callback:
 
-If ice_service_task_recovery_mode() is running at that moment, it
-re-arms the timer unconditionally after the delete:
+	err = devlink_rates_check(devlink, devlink_rate_is_node,
+				  info->extack);
+	if (err)
+		return err;
+	mode = nla_get_u16(info->attrs[DEVLINK_ATTR_ESWITCH_MODE]);
+	err = ops->eswitch_mode_set(devlink, mode, info->extack);
 
-ice_service_task_recovery_mode() {
-    ...
-	ice_service_task_complete(pf);
+When rate nodes exist, devlink_rates_check() returns -EBUSY with "Rate
+node(s) exists.".
 
-	mod_timer(&pf->serv_tmr, jiffies + msecs_to_jiffies(100));
-}
+ice only exports rate nodes when DCB and ADQ are off, because
+ice_repr_set_tx_topology() returns early if ice_is_dcb_active(pf). As a
+result, user space gets -EBUSY from devlink core with DCB off, and
+-EOPNOTSUPP from the driver with DCB on, for the same operation.
 
-cancel_work_sync() only waits for that run to finish. After that,
-ice_service_timer() keeps re-arming itself no matter what
-ICE_SERVICE_DIS says:
+-EOPNOTSUPP usually means the operation is not supported, not that it is
+blocked until other objects are removed. Could tools that branch on the
+errno treat a retryable condition as a missing feature?
 
-ice_service_timer() {
-    ...
-	mod_timer(&pf->serv_tmr, round_jiffies(pf->serv_tmr_period + jiffies));
-	ice_service_task_schedule(pf);
-}
+The existing ice_has_vfs() check just above in the same function also
+returns -EOPNOTSUPP for a similar temporary condition. So the patch
+follows local driver style, and that mismatch with devlink core already
+existed.
 
-So the timer can still fire after the PF has been freed and the module
-has been unloaded.
-
-The commit message only says "The recovery mode branch of ice_remove()
-gets the same final stop". Trees that have 1de25c6b984d but not
-8a37f9e2ff40 would not see that this fix applies to them. Could the
-message also say that this path is fixed, and add the extra tag?
-
-Fixes: 1de25c6b984d ("ice: support FW Recovery Mode")
-
-[ ... ]
-
-> @@ -1707,6 +1707,22 @@ static int ice_service_task_stop(struct ice_pf *pf)
->  	return ret;
->  }
->  
-> +/**
-> + * ice_service_task_shutdown - stop the service task for PF removal
-> + * @pf: board private structure
-> + *
-> + * A caller that passed the ICE_SERVICE_DIS test before the stop can
-> + * still queue the work after it, and a run in progress can arm the
-> + * timer after its delete. The PF is going away, so make both
-> + * permanently dead, nothing restarts them.
-> + */
-> +static void ice_service_task_shutdown(struct ice_pf *pf)
-> +{
-> +	ice_service_task_stop(pf);
-> +	disable_work_sync(&pf->serv_task);
-> +	timer_shutdown_sync(&pf->serv_tmr);
-> +}
+> +		}
 > +
->  /**
->   * ice_service_task_restart - restart service task and schedule works
->   * @pf: board private structure
-
-[Severity: Low]
-ice_service_task_shutdown() starts with ice_service_task_stop(), and
-that clears ICE_SERVICE_SCHED right after cancel_work_sync(), before
-disable_work_sync() has run. That leaves the window this helper is
-meant to close still open for the SCHED bit.
-
-ice_service_task_schedule() tests the bits and queues the work in
-separate steps:
-
-	if (!test_bit(ICE_SERVICE_DIS, pf->state) &&
-	    !test_and_set_bit(ICE_SERVICE_SCHED, pf->state) &&
-	    !test_bit(ICE_NEEDS_RESTART, pf->state))
-		queue_work(ice_wq, &pf->serv_task);
-
-So this interleaving looks possible:
-
-  1. CPU0 in ice_service_task_schedule() passes the ICE_SERVICE_DIS
-     test and sets ICE_SERVICE_SCHED.
-  2. CPU1 in ice_remove() runs ice_service_task_stop(), which sets
-     ICE_SERVICE_DIS, finds nothing queued in cancel_work_sync() and
-     clears ICE_SERVICE_SCHED.
-  3. CPU0 calls queue_work(), so pf->serv_task is now pending while
-     ICE_SERVICE_SCHED is clear.
-  4. A worker starts running it before CPU1 reaches
-     disable_work_sync(), which then waits for that run to finish.
-
-ice_service_task() and ice_service_task_recovery_mode() both finish
-through ice_service_task_complete(), which then hits:
-
-	WARN_ON(!test_bit(ICE_SERVICE_SCHED, pf->state));
-
-If CPU0 instead does its test_and_set_bit() after the clear, the work
-is cancelled by disable_work_sync() and ICE_SERVICE_SCHED is left set
-on a PF that is going away.
-
-Neither case is a use-after-free, since disable_work_sync() still
-drains the run before the VSIs are freed, but rmmod can splat a
-warning. Would it be cleaner to open code the final stop so the bit
-is cleared last: set ICE_SERVICE_DIS, timer_shutdown_sync(),
-disable_work_sync(), and only then clear_bit(ICE_SERVICE_SCHED)? Once
-the timer is shut down, a run that calls mod_timer() on its way out
-is a no-op, and once the work is disabled nothing can queue it again.
+>  		dev_info(ice_pf_to_dev(pf), "PF %d changed eswitch mode to legacy",
+>  			 pf->hw.pf_id);
+>  		xa_destroy(&pf->eswitch.reprs);
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202071642.2527605-1-poros%40redhat.com
