@@ -1,104 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796283410;
-	b=0n3WMcd1jiJG5gl88VxDdCkKw6upd9ERdHNnxN3HJqSKyuYgzuv15252CtddjmxKb4Xj
-	 xOaCYnbtNoW2FGrEFtIfJv/JchxDoqzP9PEoIbarZtEcbICFVOPLCd6tKXaNxp/rA7gW3
-	 PbPgrZFPdM7v9VFaqY9fx0yqSI9eQyhhjBRcNg3WjcVTdIv4AezUDw3PLmvDRit5inpzJ
-	 IZy87jZ8HQTgYevZJ/umgcsOIUkrQ50u/StSg9JMLVqWHVg45iO4YULxIzzQEhoHYFXTD
-	 rhKWOUGnGijmKN/57kl2SmBllT9iv2w55uvxFs/kJYDB/hh+HtvNjpEhrsipGNyWqXQ==
+	t=1796283456;
+	b=VmLQWoTEQ5/XTap5U+jSLOjUXi6HPoekPnfSY8xj5WGZR7FzZ3vmmo3vDrPEBtbQ4X4w
+	 KruAZLb6RpkkctXco2Z1ctfrsAXp/C9Idmj5XAdqRNYodrK36bEUI/5MU/S/Vi0MnOWO4
+	 lIlmPP4OV8bnRfZNFKEa2obgW5ucD7A/lq6cBw3E+0ZIG+TiFKLyTAk8Q9FikvVrWhsdR
+	 zI9AxffKmrcKOqHK9BehqeQyXNsxA9Fa5rKJqrOYOi8i0WaQU7gITW8i3Ct7r0Jk1ZbEK
+	 5zBEc6DL6OzG+Qh36GHPNrhMFHiH/Kugk4h/9ckwfPzThkKriLAvNeQXVsd43BEJ4kA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796283410;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796283456;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=oFXxznXycnf0fI4pTgAHIDYxVbZkqC/tdz7qUeGTIv8=;
-	b=bB8WhfyXXLg8c23xlI90eXRK7+2XVS14UpYiBKWTfz+WyEyprS23c/blT1htov6lYIBZ
-	 2Anagr12f2UZ1Spno+oDAZDyPciVBJVXkdEBiPzLLWqeb873xbFBkG2gA1s/l/n2a6u/H
-	 vHBoCSA4jZD2K4FkRecdUHe/N9pAVdS8dwmzUx+gpLU+BlkZC/+8uu+QtHe0pQuEAuBuH
-	 imrfI47lp3dVBMPPSNrXzGWq1sDeD4Yqs99JDpXF/FIVALffo9uorx4a1wun7oMrwm8GT
-	 cFP0JyyiTza4261nSwKdgMoDZwj1J/VoWLJNSMWjVIfNx3pQbOwel6WvqxT56DTIoxg==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=wEZZcD+NtOpVfHc5TNKdJNdeVXGST2OsziRzfURlL8Q=;
+	b=i5nbb9GDLDGC1pFJi8Xw1iNYgfZMONFOuZO2ErfBw0swwTmj6vlUi7mXP5Eg8mVtcX26
+	 2d6ewytl12sZhLDw4IHSOIfCRFNQzWRQYSK3ZyW+UrPbZAX9HpdJ6La18FFMYuWg46WAk
+	 ysck+5Lh8SVKwIdg8FxfZUBLaNx/AqsMl02BCl/dqSaMPrmGG3UBPbwh2fPcD5A4EutnL
+	 OsXmrhkCtAcZt+Hrmd8oAKX8+bZd3alI/H6K/rcStP4LsYtX8mSA3S9tuZJzNM2r4aSlm
+	 VQyi6dR3R8fp5H2QicDsHjKuUkYVIgeSdEdd+v2ZgLabtVFNZylYWclSAvIYCAzXISg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8u9DPsB;
-	arc=none smtp.remote-ip=209.85.221.51
-Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQ+R6337;
+	arc=none smtp.remote-ip=209.85.214.171
+Received: from mail-pl1-f171.google.com (mail-pl1-f171.google.com [209.85.214.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80057606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:36:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80057606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8926606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 07:37:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8926606A330
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=a8u9DPsB
-Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-492f0a1b685so10122737f8f.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 23:36:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CQ+R6337
+Received: by mail-pl1-f171.google.com with SMTP id d9443c01a7336-2f066274caeso71961425ad.2
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 23:37:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796283409; x=1796888209; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=oFXxznXycnf0fI4pTgAHIDYxVbZkqC/tdz7qUeGTIv8=;
-        b=a8u9DPsBewVoANiLk5U0n7D4ovIY3DkzVrGevsJSofD0z7fpMWZcyNRkFYSm4+aBIT
-         TqiPPJHQ+GbI1OkNETT+nx12JvaMyjaPZn9C7Avph6iM6C3uo/PnPFWko6bnCYzITJ2m
-         MdTwTbYbMmn1nbQR8WENtRK6Yuz6rsVTBrd75/+WuD9baWOMeK6Dx9rUkUwz1NvEeeqD
-         AZsd1EhlkMxIv6wsxzH2DByAKXbOlL17Ib/J+NE+w2P6OEB8du0QV13YegN2jHTLBOSj
-         CU9VqoEQGxR+puuzxdOxmdfsNcEzTQg3UYEdZhMG0DJvoiND6qMT0gz9g7uDhuD8tIhG
-         yDeg==
+        d=gmail.com; s=20260707; t=1796283455; x=1796888255; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wEZZcD+NtOpVfHc5TNKdJNdeVXGST2OsziRzfURlL8Q=;
+        b=CQ+R6337MjBfssCYZvOgIiUC9jizxpnwt9Q+U/23hUh8g5ttOZFah4YUuMzwT7fX1d
+         tfJJd+6vtACqJA+TYFoiWnNNSRyY0Uw5ldtiQUzVLzDlUFvhpI+BTJqVRiYXlarMd4JC
+         dHnNvShZiBsKkeK4J8nRU4in2cp5Ft9vPQMLoHdEEkrjqXz9b12EfEWppCd16wYtEgbt
+         SSMT8H3OctfJl19uatadkyFAuZDho3R5EN1gZPmWr1wMtQynuok0g80VX5enW4Hd6CwU
+         0ONLuFIUW73KfQrlKsIGlQ4jhvMRKrVdy1NoEHboZOsfhX9Iz0QlmECfN4vgbBG4h8A3
+         CLeQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796283409; x=1796888209;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oFXxznXycnf0fI4pTgAHIDYxVbZkqC/tdz7qUeGTIv8=;
-        b=ZUHw5Q9NECZ7wK7ro+3li7qrox9BirtW70zVz5Y1YV/6IcR3LKwNH50cMvpXK0Z0bZ
-         cmYix+LM86gToMJ0EkJo6aDveUTRdV5zD0ZsGbpVNi7xLFJoRyiAL8pSJiu4YwiFf5JK
-         MCwbSSthntJMT6CO7s5qxZIlMzaFMT8xhTaC0YITxfdcvvPD/HNWp2UWQLFF5RjcfTOw
-         OUDJVgqy49V/rHjwnVPzbE36o3ykn/MRpoaW8QUxjiVwHbYtft07oWA0RctcJCnqgYwo
-         PWzfS3R3Yzu5h7aneNVBlZQcjjfmdIjBN+EcCuRsJskhbWWI/UlezgkmVPPf7yaqhQ+6
-         8r3A==
-X-Forwarded-Encrypted: i=1; AL+hErEQ92LPsluzCuJPb/TnbH4IQqE8go7IR424YIQUD8xuJbzY2tZG37pUKsk7fPB18PrJ2rkBwpe4/8x35FM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+iuLU9SWAT/1sYfMiI6nJTw5rrIgUcXooDp7cbWxeothymE8qQ
-	MPb6+PQvGPrErusr3HBWdkOiWqudX4uafPCCUj31VsOlxB5y1TKekPS8
-X-Gm-Gg: AZFdTZdfF3y7NUN0SKjc7vXoJN9II5kGRXNq9o/juNnQIbedONO4dzmnK5WqmkFm2MB
-	ZSJh56zVu1zK7Nwxs2H1ziv4TTU51BWuAY95TMEfSi6CzaHxMibKZ8wsbuNuNvoEfUqCQ1Hv8eN
-	1T08mul4JRUBxDZjUL0grJD2d34rlpDOjKgTfUNl1x0272cftPqeaHewfyGF9hzSaiMqFdTI0Pv
-	fZrc5byo0rbFbUDit+Z4G43VjguIYw+qAWpgv1jp2I6OsGzD4VEOGAysZe/KQpA+EWcF+QVi6U3
-	mygEcJPYQEN4OGUmFHmdTxBp9QiI6MUdSkz4HDqCLf8QddO2UDS4osRmbQcC6IRbashhM8OvpgZ
-	H3LCW1671G3U6sxdlIVQMXGJH2rXkFlKAEDZVRIOum2McU/njguKQB/YExJ7JJtMiDcivg0qsqB
-	0mbI3viTkXJlWexMfkXKKQMb4Ns/kIUWbyAvYBOhXUDWuIH2ai31w+ytZe9gSs5cS7snCvDUQJe
-	+anc7hogwlqakoaUlPgIG3i7xjJEt994SS6/VtJMGl2HJjwJPBEhM6RxZvmquDK9//SRi47RW/B
-	gQ7cer/N1fYx6VB74Lv67TBFT+ib0qmehiJ6OSyu+N1PU/Z00mYOyDuh1m2G1VfQYl2wg7u6JZj
-	j6yOjUMtIB2rSRgav8N+mLuKU+Xmsuw==
-X-Received: by 2002:a5d:6f07:0:b0:48f:fcac:a5e2 with SMTP id ffacd0b85a97d-4abb47b243dmr78359489f8f.38.1796283408695;
-        Wed, 02 Dec 2026 23:36:48 -0800 (PST)
-Received: from romain-ThinkPad-P14s-Gen-5-AMD.home ([2a01:cb11:543:b100:337d:192a:5086:8974])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6b205443sm87716493f8f.39.2026.12.02.23.36.47
+        d=1e100.net; s=20260707; t=1796283455; x=1796888255;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wEZZcD+NtOpVfHc5TNKdJNdeVXGST2OsziRzfURlL8Q=;
+        b=KINyQXZ56BSz+AtefEx+G+rfP6fFsl2QV9Yg1UnvflUkWEXUDrXPS85LpnZv3L0SqM
+         VouHxV5sqkrc8gvVSFzzDvjtUSiUWzsLqMsaKF4WfeHaFSqqtl241T+DsAmGgpsAP0gk
+         p6XtZ1AND9SKp8Ht2qQ0Jkagi9+eW1FT739PUwZ+4BaT0mVIcxPnUW5ce4jTAQC3cPND
+         AvvtNXvVuDkoU9CBH98SjaW68T0oFuNbC0swWb8mTjby8eKnqA/3uVeUSAWqGme6VC8z
+         j93wTWomSwBgsxPk+olYHLU7oWLg8HDFnN9gOlsZIiE7tgM0YIUDyNJGmDurGIEAcpZE
+         OWlQ==
+X-Forwarded-Encrypted: i=1; AL+hErFWsfUU0lLK6+Q5yeul8Wv0ZzNB6c3D03OAOv/GrIpIWPCSLG9gwS4/TqA/FJucfMAPW3nIvEus5wxzDXE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/huwlsLbydNvkxtbG77ESAGEjo0e57EFd22f+i7hkYbJDjVo0V
+	ZXy4zq/clDJHa+CdAO65BIWrZUTOSVeeVXvojInet1dUUjA/VqxYsgGn
+X-Gm-Gg: AZFdTZd490M+4+gGH10OSgwDWQJEz1dGEjg5H+UAsOBh73feXpdhh43D+dPWZRcj+Cx
+	sqq91jSYak4bO9XCtqCy6x2K1PCiS84tHXg98/nrCZ/zHRDNFEJkx9lTmCLyBPkDPtzIYpfzOiE
+	5dJxFiU9euqetd60v5ZS06CX4h+TuN7pYnNvZT99I+1ZzcQziUvg0+Ibugg9Aq7/ULsBZCc5lEU
+	/i1JtfnQ1aVPP7qqMkO0aqHhgWHxhkNSovQeX5UJatg1mMOfnQV8bQnjxtGdPM60ajq57uW/gTb
+	oST8ssvc4biasAbmfvJtwVNTkvoT4oiSnRP5tlbsE35bmIaZSNSzT2bIgMQ2F2o/+uc3E6rkqeT
+	O6LnEthCfAvF6NS8wFP4peHOlW2eDNcT9vjHcA88/lXVJv+5SMqc2PT1d20LujGA6HXUY55/c6V
+	QaU9WxAoEtivw5jLZndtQbki6RpucywHzak1O9HGYzJrhG8fOKv5XmNDC5sVWeQm4HFsuWJ66oW
+	73N5oWlAKL4KrBTDAM5wCkM/OQbCNuhVHV3ixAMCDUFlVs3ado4xavwhmaw33s6yoz1hg8bV7DI
+	dNLdwFQ1j+CF7PQ0nr/HJeu9QL0YkkXUD3IKk5blBZub/isAubzrr63LetvousuRmOQa2EetcVV
+	Xn/TrP8k8
+X-Received: by 2002:a17:90b:3d4d:b0:3b3:b636:763c with SMTP id 98e67ed59e1d1-3b41c8fe33bmr44845068a91.22.1796283454591;
+        Wed, 02 Dec 2026 23:37:34 -0800 (PST)
+Received: from thinkpad.tail59a646.ts.net ([112.199.224.229])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c731e338sm3122506a91.0.2026.12.02.23.37.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 02 Dec 2026 23:36:48 -0800 (PST)
-From: Romain TISSERAND <romain.tisserand@gmail.com>
-To: David Laight <david.laight.linux@gmail.com>
-Cc: Chen-Yu Tsai <wens@kernel.org>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>,
-	Samuel Holland <samuel@sholland.org>,
-	Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Frank Oltmanns <frank@oltmanns.dev>,
-	linux-clk@vger.kernel.org,
-	linux-sunxi@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] clk: sunxi-ng: nkm: use div64_ul() for the rate divisions
-Date: Thu,  3 Dec 2026 08:36:45 +0100
-Message-ID: <20261203073646.3099665-1-romain.tisserand@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261202224025.07df2dd1@pumpkin>
-References: <20261118162237.1664352-1-romain.tisserand@gmail.com> <20261202224025.07df2dd1@pumpkin>
+        Wed, 02 Dec 2026 23:37:34 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>
+Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>,
+	Hanxiang Xu <xuhx@hust.edu.cn>,
+	linux-perf-users@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] perf/core: Check for a NULL cpc before cancelling its hrtimer
+Date: Thu,  3 Dec 2026 15:37:26 +0800
+Message-ID: <20261203073728.2470032-1-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,30 +109,61 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi David,
+perf_pmu_register() allocates the per-CPU contexts one CPU at a time.
+When one of these allocations fails, it returns -ENOMEM and
+perf_pmu_free() runs with NULL entries for the CPUs that are not
+allocated yet. The loop in perf_pmu_free() skips those entries, but
+commit 35fbc5a85891 ("perf/core: Cancel hrtimer on
+perf_pmu_unregister()") put the hrtimer_cancel() before the NULL check.
+Such a failure then oopses instead of returning -ENOMEM:
 
-On Wed, 2 Dec 2026 22:40:25 +0000, David Laight wrote:
-> Exactly when does the truncation happen?
-> That is what actual values cause a truncation?
+  KASAN: null-ptr-deref in range [0x0000000000000108-0x000000000000010f]
+  RIP: 0010:hrtimer_active+0xc1/0x350
+  Call Trace:
+   hrtimer_cancel+0x15/0x40
+   perf_pmu_free+0x1cd/0x320
+   perf_pmu_register+0x4e1/0xb40
 
-None. Every NKM clock in sunxi-ng has N <= 32, K <= 4 and M <= 16, so
-n * k <= 128 and m <= 16: the divisor always fits in 32 bits and
-do_div() gives the exact result today.
+The allocations are small GFP_KERNEL ones, so this needs fault injection
+or a registering task that the OOM killer has picked. Found with failslab
+fault injection on the allocations in perf_pmu_register().
 
-> And if there is one, why does it only happen on 64bit.
+Cancel the hrtimer after the NULL check.
 
-Only in the sense that the divisor is an unsigned long: on 64-bit it is
-64 bits wide and do_div() takes a u32, so the conversion could in
-theory drop high bits; on 32-bit unsigned long is already 32 bits, so
-there is nothing to drop. With the real factor ranges it never happens
-on either.
+Fixes: 35fbc5a85891 ("perf/core: Cancel hrtimer on perf_pmu_unregister()")
+Cc: stable@vger.kernel.org
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+---
 
-So "on 64-bit it would be truncated" overstates it, sorry for the
-misleading wording and for the Fixes: tag: there is no bug to fix. The
-patch only quiets the coccinelle do_div() check the robot reported,
-with no functional change. If the maintainers want it, I will send a v2
-whose commit message says just that, without the Fixes: tag; otherwise
-it can simply be dropped.
+Notes:
+    Tested with a module that sets current->fail_nth before each
+    perf_pmu_register() call, in a KVM guest with 4 CPUs, KASAN and failslab,
+    on tip/perf/urgent 67b34211a9eb: the oops above without the patch; with
+    it, fail_nth 1-4 return -ENOMEM and fail_nth 5 registers the PMU.
+    
+    I used Claude Code to find the issue, write the patch and run the test.
+    I reviewed the patch.
 
-Thanks,
-Romain
+ kernel/events/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/events/core.c b/kernel/events/core.c
+index 4ab3919ac78e..726ed5538397 100644
+--- a/kernel/events/core.c
++++ b/kernel/events/core.c
+@@ -12999,9 +12999,9 @@ static void perf_pmu_free(struct pmu *pmu)
+ 			struct perf_cpu_pmu_context *cpc;
+ 
+ 			cpc = *per_cpu_ptr(pmu->cpu_pmu_context, cpu);
+-			hrtimer_cancel(&cpc->hrtimer);
+ 			if (!cpc)
+ 				continue;
++			hrtimer_cancel(&cpc->hrtimer);
+ 			if (cpc->epc.embedded) {
+ 				/* refcount managed */
+ 				put_pmu_ctx(&cpc->epc);
+
+base-commit: 67b34211a9eb103aba474bc179fab3dd2912f07e
+-- 
+2.53.0
+
