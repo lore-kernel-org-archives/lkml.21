@@ -1,58 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292496;
-	b=Qr3JQeiXOv7ZFi+b0wPUJwHjBaik9e6k5A2CW3ATqsRJhBooY6I6Cdl9VPL88nxtWDcU
-	 qGJR8yOE0/xDZ77NI3H2D/Ip3pz8v2iyDuNSduCbnUZxip6rpI3KqP3WSI/ZgdlmXUdPT
-	 EW5H26z1ufAi4nbwvxrwUtr+dztsnP178AowL0qFuMK89N8ugniYrXXOQk8BBJVsp9MAA
-	 kDrd47wlYKh2HKqUEhS1KqklkVDjQ2gxxgI6ilo2XEfrG+actq0ENh10D+UEjNMj4kpox
-	 aAsnFb8R43inyL6DJqCiDmH8t7xAkUZeCIRlUDaJjlo8ZCRIe11LAwEvTtozlueMF8g==
+	t=1796292539;
+	b=rKLNUvaXM/YbijvDEcD+lLLLZL4+DTGfFouWgdE0ROxE7xKSZWG+eGyOqgDDCDI4qQWu
+	 S+nCVpXYex3G2aIpGSw+lmQxzxlJ1YLKMrqWI/e/CHL0P+pB0bAfMviHVYhKFP+phrFk9
+	 v1aDk/wtclCkrvRlhdi8NbSwi7WQrucUToqxfVu/i1dLJWFQGPa4U+/XUF01NBrzsjQ07
+	 dFvQcnhbSVKa2qE/P0vRLtKKci5EEi+VDa0YiqFidc34v7W/yQWwHKhK78voWuQ5QBaUu
+	 JY02R+j4JIep2uzRzKoGprjmUVbqkJ89HHxuE+YCigNhDMNytHRZMhFgmo3taXkbo5w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292496;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JTp4AngGn5K0EOGVJtQUpD5Ns4ViObsuamkfq2RyhOU=;
-	b=nnmRUP8+MeTbQqrE01Y8oh3E0dd5oM7FqKq1z3OM+YUmYU/WkxQCU/+c1uiAvd2U2ZIs
-	 Hh5sf2ljGk+ncRAS+Z/yT+vywAY+WPd9iZTflu1obszPdy81kZ3XQBsN+Fd7XwlydE1uH
-	 9rNSZOSGoSpXQWp6vxAqaTmWF4Y4k05Hb8o09nHIIhrp5LwghitVMmoRAyW4TeNvNCMm8
-	 5pwE3ErP7g6nJQRhXrQN3kHe4EDYEiwXkplLZU/9nS7R1Tk8o28J+A+p5m2HqvH4nOKKJ
-	 Czm63TPijH93rJrsftTmojktpp7Ea6k3jYp+ch2ERCWL1jZuDvWE4ffZtZFPzPJEVeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292539;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=BxAoa82sxWd8UOOPLIkqjzjjLLugMiqGOr3WO6jfDiU=;
+	b=KCKbTLe2xyKmkDwMJ0fDHanuRCRUS4ddr+2ZyDBjB4/TqxnIGpKI7SGG//bJoWWDs+O5
+	 qAgjIrvT5/0HEerrZjTKkeFlvL5IpD8kRx0xBZNiVLdt/P0Vxqvc93oRezJS+RzIWOEih
+	 jYGmGBZ/GgO6Gki1EXWl577Uy1/eX1ZWCTYY6hsBw+ZpfOJ0cc0mLUKw5cjKJ7cVYfon1
+	 yYkBdnFxJTk6GEkH0+wKkEdb9iPhma7rvPunuJN85WkS3cpbsZWX0WsstlLaMyjiq1wPg
+	 1NXXazE4dUBWZSKSyLGYGQnSPUQJFWPQXstFRyYCexnXq6soaimew2unK+p1F1q5BFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="c+/0cjAq";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ESk71UwL;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id EF2E7606A330;
-	Thu,  3 Dec 2026 10:08:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2F983606A32C;
+	Thu,  3 Dec 2026 10:08:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2F983606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c+/0cjAq
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 49FDB1F00896;
-	Thu,  3 Dec 2026 10:08:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796292495;
-	bh=JTp4AngGn5K0EOGVJtQUpD5Ns4ViObsuamkfq2RyhOU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=c+/0cjAqfO+4SmlUwi2AKA7wf+zznd/LwkGHjGRDOP/cNstLUIMCpCvQmsqJA0oCc
-	 9Syj6gDD24iTOJJJjU/HECt/RHbPsNxcxrGjwpzdadtVzGgIE25VR1TAvcaxc8SeEu
-	 PZ0sELvIOtg0GAga1pMawuxiMeIzeLPM1WzovE1ia5E3OtOoJbpSH0fJfQEh8kGGXI
-	 VdTdZ1LBarqBh6D2oZQcTH7paHQKukOhttQqPa4xOGu+1mIF7Cq1TpefZMb+SpWH/R
-	 g8PPOHUycyPSS6C+wMKj1OLQzYfguaj968D+7S0S9hyvTzjFJytPD1qDnOLsPZ+lOg
-	 bBoOtmOoSXnRw==
-From: Nicolas Schier <nsc@kernel.org>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Dmitry Voytik <voytikd@gmail.com>
-Cc: Nicolas Schier <nsc@kernel.org>,
-	Nicolas Schier <n.schier@fritz.com>,
-	linux-kernel@vger.kernel.org,
-	linux-kbuild@vger.kernel.org
-Subject: Re: [PATCH v8] scripts/config: honor $KBUILD_OUTPUT by default
-Date: Thu,  3 Dec 2026 11:08:08 +0100
-Message-ID: <179629243417.508260.3537505855379476576.b4-ty@b4>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261117132513.52725-1-voytikd@gmail.com>
-References: <20261117132513.52725-1-voytikd@gmail.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ESk71UwL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796292539; x=1827828539;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=BxAoa82sxWd8UOOPLIkqjzjjLLugMiqGOr3WO6jfDiU=;
+  b=ESk71UwLzd9R0ZdW7sqX3vE7/WyAA61s6G+TJjLdT3Ap3tkjAm76Upeg
+   4cfTOgugslShb5h7yp3cmNDRFacK/0lIelDJsldx2EFQls2g2/3GrQy3u
+   otONTktLjrCoL/26TRtIhyD7XP7VeTMHMUYCp/Xo3RTITbXhdL7ZV3CMO
+   ula/jm8fVNKOJrmroozqVULUg2onC0J2s9/Wns96PnkQlNgd42CgTllu4
+   79leV6b2sYDLJC63MppQuSukga1cmIzBTI39xOHKmTXncQlvpxy1KVGtp
+   9eX5y7L+MU/JFKRZYQyA8tPMOoZx5YD+uHDr//9Ynb+/6EZkJ3z7xJgCb
+   w==;
+X-CSE-ConnectionGUID: reWA6c6lRzKp/ygLxSj63g==
+X-CSE-MsgGUID: 6TWNpIjQTtqUUl52auVppQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5167430"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5167430"
+Received: from orviesa010.jf.intel.com ([10.64.159.150])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:08:49 -0800
+X-CSE-ConnectionGUID: sP9WarCYSWqaL89VaNYAsw==
+X-CSE-MsgGUID: FVL+0CnfQ6mAxQ0dGFe+aQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5254199"
+Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 02:08:46 -0800
+Date: Thu, 3 Dec 2026 12:08:43 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: raffaele.tranfaglia@gmail.com
+Cc: Mark Brown <broonie@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>,
+	Jonathan Cameron <jic23@kernel.org>, linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+	linux-sound@vger.kernel.org, Neo Chang <YLCHANG2@nuvoton.com>
+Subject: Re: [PATCH v3 2/3] regmap: mask values to val_bits on write
+Message-ID: <axE_q4lxaX2PxV8U@ashevche-desk.local>
+References: <20261129-regmap-kunit-val-bits-v3-0-499917221d04@gmail.com>
+ <20261129-regmap-kunit-val-bits-v3-2-499917221d04@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,34 +86,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261129-regmap-kunit-val-bits-v3-2-499917221d04@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Tue, 17 Nov 2026 14:25:12 +0100, Dmitry Voytik wrote:
-> If $KBUILD_OUTPUT is set, use it by default if --file is not passed.
+On Sun, Nov 29, 2026 at 12:18:06PM +0000, Raffaele Tranfaglia via B4 Relay wrote:
 > 
-> Fix the issue when the script silently updates a stale .config in
-> the root directory, while the user expects ${KBUILD_OUTPUT}/.config
-> to be updated.
-> Handle properly if the config file is a relative path.
+> regmap_write() takes an unsigned int, also for regmaps with val_bits
+> smaller than 32. What happens to the bits above val_bits depends on the
+> bus and on the cache type:
 > 
-> [...]
+> - buses with a raw write() go through the value formatters, which drop
+>   the bits that do not fit in the formatted value;
+> - buses and users with only reg_write() get the value unmodified. Some
+>   of them, like the SMBus backends of regmap-i2c, then return -EINVAL;
+> - the cache may store a value that differs from the one written to the
+>   device.
+> 
+> For example the adux1020 driver writes ~u16, which is promoted to int,
+> to a 16-bit register. This works on I2C adapters and fails with -EINVAL
+> on SMBus-only ones.
+> 
+> Mask the value to val_bits in _regmap_write(), before updating the
+> cache, so that all buses and cache types behave the same. Do the same
+> for the values cached by _regmap_multi_reg_write(), which does not use
+> _regmap_write() on devices supporting multi register writes.
+> 
+> val_bits is documented as mandatory, but some users providing their own
+> reg_read() and reg_write() leave it at 0, for example because their
+> registers have different sizes. Do not mask values for these.
 
-Applied to kbuild/linux.git (kbuild-next-unstable), thanks!
+...
 
-[1/1] scripts/config: honor $KBUILD_OUTPUT by default
-      https://git.kernel.org/kbuild/c/3591da24
+> +	/* Make sure that the cache and the device see the same value */
+> +	val &= map->format.val_mask;
 
-Please look out for regression or issue reports or other follow up
-comments, as they may result in the patch/series getting dropped,
-reverted or modified (e.g. trailers).
+...
 
-Patches applied to the kbuild-next-unstable branch are accepted pending
-wider testing in linux-next and any post-commit review; they will
-generally be moved to the kbuild-next branch in about a week if no
-issues are found.
+> + * If the regmap_config sets val_bits, any bits of @val above it are ignored.
 
-Best regards,
+s/are/will be/ ?
+
+...
+
+>  		for (i = 0; i < num_regs; i++) {
+> -			unsigned int val = regs[i].def;
+> +			unsigned int val = regs[i].def & map->format.val_mask;
+>  			unsigned int reg = regs[i].reg;
+
+I believe I asked for a blank line here and split of the AND operator to make
+it look like the above.
+
+			unsigned int val = regs[i].def;
+			unsigned int reg = regs[i].reg;
+
+			val &= map->format.val_mask;
+
+			ret = regcache_write(map, reg, val);
+
+
+Blank line is style requirement to split definitions from the code.
+
+>  			ret = regcache_write(map, reg, val);
+
 -- 
-Nicolas
+With Best Regards,
+Andy Shevchenko
+
 
