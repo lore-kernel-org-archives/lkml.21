@@ -1,55 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796337945;
-	b=J1zaqhOdbWv1dkgIW1mjS40hYMgY5LLOjDjPKzcojBHo/M18heKkk3i269YylKOf0pgD
-	 axX/NMNZtpG03KUYdWw4Bj6PloZHCM1lCGRkFheyiGtxb+0xmF4ZKIPJ8LvJEV1+i/IJq
-	 VBDQuXcdphDPk/u/OdiBl/3dwQ0vhZnEHghKMqgqAXAdryI7h/ODSB9knJ//aKMyTEZF+
-	 F6Xv+YrfXKmlDT3838Lbsqs+2pJuf6oNzazJi8CHOfFQHMdHO3tzJb2mwu96a8bDtDqUx
-	 Kf/pvVP00DdNbJJFwgI4QCRQKu61s47YvVDGE59U9RTb0BIrnXeAQaHGhOXi+K2058g==
+	t=1796338167;
+	b=xroqDSd4l7sAAwp1TJNo5GBHNs5/RUc0pClrjPDPRkEguRe4PxpV+K9GzQnSjWCKye4s
+	 YmJkAUyBKZkMfcahobSQMG2ioPZIOW1XDuMXVd2djBcG7j2SWimZ5d8B1grzJ9hmqJBIs
+	 Ffo+YPXqLZ1RFCxgh5dEA/UegWDmtNpJ6d2HLW4gwQ3MVwT14eM83DK9RK0BSvCyuAZV0
+	 KN1Queu+PVJOydv2JiohR/4dz+iSqLaWWKHSCz2pHfwq+JyseKlF+mTU1MUfhKnZctN4A
+	 BGpSpVhb6CUkv0zCr7bKbOJhSYTukCsESsP2WIfG8v0/PK2opJYVC2zQWVM5yLWUl1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796337945;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MUUvM2hJLXH50gRTtDh4pLAjSCC2vHOhZxYOylfRrY0=;
-	b=zGIhYkeQ/uzi7YCr19lewAp6PgsGui2S6QVE6zUDD94Bq81hMrufn9g/poriLucolT9G
-	 o6GPce73TkPz3bfvRMJQ2iSGp8oaqMdxFV5wsFD0s1WKz8pNeRnusmatzH7BxZSqDhoWN
-	 dpPXmJpIFTE23EpBbrol3sKW7sqs6684DTNmglOAyab+tfc3IinickocF961BybnJx9Mv
-	 mzlnb+WXZ3DH34r5n2H6AEUuTbOupCmlnq5atN8SG311bKJQIZ7w/1TdcjyeIOLq6cF6j
-	 pVNNgua0y9w5sxTFOcYPHLrIcitxQ9ieLenR1GrlksPw5gRlWjntUfuCR19JUYRu/bg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796338167;
+	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=NQZoKi7bVf1MKVr631GoFjCCbTcfJ+Lo0XeGB217rM7q6MIY+L6iFAwABuUlWQPXGDxi
+	 e0r1J6/Cq1R9stV3PCl+xnTA/fYKGjRWPFjZ/yATpLEHjicaUxmu3b2nc4BQPYjv/5WJ0
+	 Km74kU8kkrTYV1y2dg/33JMOzqj3yKii/479GpQa3kmn1CPMCgmfTJeZJ8s0VINB/ITGQ
+	 Ydy9nDDaWQF+JiKbHdu16qXDvzIXCmv3jQZa96TqhbOajXAtLGINYY24nMME9ejMOkFe2
+	 b1J6KbFk1QIUFK2ReuZN3ikxKsVtCkmL/sMdWEAXdfGkXA1UPVydze2CjYB8jXuLVag==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJm10x3h;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1eGCt+d1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sCBkxRGt;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2709E606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:45:44 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330A5606A336;
+	Thu,  3 Dec 2026 22:49:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330A5606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cJm10x3h
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0DF1F00A0B
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:45:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796337944;
-	bh=MUUvM2hJLXH50gRTtDh4pLAjSCC2vHOhZxYOylfRrY0=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=cJm10x3hzIwgz1IYNlnX9aXEVdabgZVO9c/0Y8QGDlX0ebePRRSe6Rr0WadyaxlPx
-	 PxclhbxFo4AsjjR9blwtTyUimE9TG16oSu3Ec1KiUhgT2UpkBofSfwUCmyIXifmZa9
-	 giLY0mM55i8NzDfv0PJUb9VPRYIKCttbMiGI2M+L8z5dvUV5E1gGOOSPyUqNzPkMMk
-	 IOntT4l1g/y16NdSE4ctJ0Yodl95U6ZOKFfXw7ywXWKhLkZs2yjUd3gMSwduXjBcUc
-	 P4d/bPqMLb18gvqhTqSPdR6iuKvuy8nZtN4256HFyxW3Mh4ukPGC+wiRF2aDmcrAlH
-	 6hkT2s/qyq5ww==
-Received: by mail-qk1-f176.google.com with SMTP id af79cd13be357-93f20c3aaa5so20438685a.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:45:44 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGbkFcUaRlJ8FchT9yU9WAvuaC0705sQK+1j55ZbyPIH2Hed9k4M5Dd/wckX1ell0GOglQintM1uA/E60Y=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9rveAybDQUQsgH0Ex4S3DVcemdhYJDDcIhBuz+/yPIoOApDG7H
-	+BjETK5ASv7M1tAnAhZqmWwNj7jfUsoJ7Kz5pqqkfvy4E4U8dTlCiKfXup3VQ2UYOAWmYgi/GK8
-	0N7bC1iXryNxouORCnSOTy39JAf1fxQs=
-X-Received: by 2002:a05:620a:710d:b0:947:b201:fadb with SMTP id
- af79cd13be357-94a8279bbc2mr27723185a.29.1796337943977; Thu, 03 Dec 2026
- 14:45:43 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1eGCt+d1;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=sCBkxRGt
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796338165;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=1eGCt+d1Sbv1BOts/bPEtbgeOSOVIN1rY3qbf//qKSBNU4Hi0FHB6RJmlWjb4bMk1W3YZX
+	O+MJzFhDAktfdoibhP9xAZcEknpVN6bbAMQLlrv1BalR8L2nxYcaCeha4wWG78E67+F1aC
+	lgLH7ChY5O/UmjA1frHD6dtR27hpkRTAUqpHTt0KTxJ+rT0O+7MfpeNRTmkNgJdUe71Xvf
+	xuiLzhLImGRq4sDKNj61Rn14Y575RJfPRtDc0aKYZgyKSLR+PZ/5vYS+4baxxmhVYiCfvB
+	DDTfw6G2h5z+32VXuerUHWbnSzstYHXrOCrHOO5Xu5K/NzOcD9l+YzMidFgrFg==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796338165;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=39O0low0fS1+i4+aE/HGUx5t/29enWpPp2bdpyWEbEo=;
+	b=sCBkxRGt+vNHFEd6SJRGcQK0X06+wfm23vN2QKz3eb/7AnLqvH07X0jGKrUMKM8eYeAntB
+	kIsm1mGmfMdBahAw==
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	=?UTF-8?q?Zbigniew=20J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev,
+	debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	"Ahmed S. Darwish" <darwi@linutronix.de>
+Subject: [PATCH v2 00/11] tools: Introduce a kernel configuration checker
+Date: Thu,  3 Dec 2026 23:49:01 +0100
+Message-ID: <20261203224916.118064-1-darwi@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,70 +86,248 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261201-cleanup-inactive-mm-maintainers-v1-0-a20c7610600e@kernel.org>
- <20261201-cleanup-inactive-mm-maintainers-v1-7-a20c7610600e@kernel.org> <CACePvbXOHAfOwj6S2mgbkYXXoqcSi0-k5DFr7pRff_8phj+66g@mail.gmail.com>
-In-Reply-To: <CACePvbXOHAfOwj6S2mgbkYXXoqcSi0-k5DFr7pRff_8phj+66g@mail.gmail.com>
-From: Barry Song <baohua@kernel.org>
-Date: Fri, 4 Dec 2026 06:45:31 +0800
-X-Gmail-Original-Message-ID: <CAGsJ_4xL=jYVV2XBTW1kzRK7yRD9bph-N_6DVd7b88ngX3EuNw@mail.gmail.com>
-X-Gm-Features: Aa3M54q3FnU26PKItDthGy-0wXsEtgIp8GyqcKFL1JOr5MeLSF1rLTBltXJojb4
-Message-ID: <CAGsJ_4xL=jYVV2XBTW1kzRK7yRD9bph-N_6DVd7b88ngX3EuNw@mail.gmail.com>
-Subject: Re: [PATCH 07/17] MAINTAINERS: remove inactive swap reviewer
-To: Chris Li <chrisl@kernel.org>
-Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, Andrew Morton <akpm@linux-foundation.org>, 
-	Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>, 
-	Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>, 
-	Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>, 
-	David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, 
-	Kairui Song <kasong@tencent.com>, Qi Zheng <qi.zheng@linux.dev>, 
-	Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>, 
-	Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>, 
-	Baoquan He <baoquan.he@linux.dev>, Baolin Wang <baolin.wang@linux.alibaba.com>, 
-	Zi Yan <ziy@nvidia.com>, Matthew Brost <matthew.brost@intel.com>, 
-	Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>, 
-	Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>, 
-	Alistair Popple <apopple@nvidia.com>, Michal Hocko <mhocko@kernel.org>, 
-	David Rientjes <rientjes@google.com>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
-	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Kemeng Shi <shikemeng@huaweicloud.com>, 
-	Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>, 
-	"Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>, 
-	Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, 
-	Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, 
-	Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, 
-	Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>, 
-	Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>, Rik van Riel <riel@surriel.com>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 2, 2026 at 12:36=E2=80=AFPM Chris Li <chrisl@kernel.org> wrote:
->
-> On Tue, Dec 1, 2026 at 11:01=E2=80=AFAM Lorenzo Stoakes (ARM) <ljs@kernel=
-.org> wrote:
-> >
-> > Over the past 12 months 354 series touched the swap entry, drawing 1,56=
-8
-> > replies.
-> >
-> > Kemeng Shi - no replies.
-> >
-> > Remove them as a reviewer.
-> >
-> > Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
->
-> Thanks for the clean up. I emailed Kemeng a while back regarding the
-> reviewer status and got no reply either.
+Hi,
 
-It looks like Kemeng's email address is no longer reachable?
+Last September in Prague I proposed a kernel configuration checker:
 
->
-> Acked-by: Chris Li <chrisl@kernel.org>
+    https://youtu.be/hqnOmdpGBdQ
 
-+1. Since we haven't been able to reach Kemeng, I think it makes
-sense to remove him for now. We can always add him back when he
-becomes active again.
+This series adds kconfig-audit, a Python tool that checks a kernel .config
+against a YAML configuration policy and reports found issues by severity.
 
-Acked-by: Barry Song <baohua@kernel.org>
+It also adds a PREEMPT_RT configuration policy, support for policy
+overlays, documentation, and a make auditconfig target.
+
+Beside mainline policies, the tool is designed to let downstream projects,
+such as Debian and systemd, check their kernel configuration requirements.
+
+Special thanks to Julian Braha, Nathan Chancellor, Nicolas Schier, and
+Emanuele Rocca for all the v1 reviews.
+
+v1: https://msgid.link/20261106091922.7560-1-darwi@linutronix.de
+
+Changelog v2
+============
+
+(I) Standardize terminology
+---------------------------
+
+Rename the tool to 'kconfig-audit'.
+Use 'policy' for kernel configuration policies, instead of 'rules'.
+Use 'enabled', 'disabled', and 'neutral' for rule expectations.
+
+Adapt all code and documentation accordingly.
+
+(II) Introduce strict schema versioning
+---------------------------------------
+
+This allows repositories outside of the kernel tree (e.g. systemd) to
+include their own kernel configuration policies while being sure that such
+policies will continue to work for future kconfig-audit releases.
+
+Implement a light schema versioning scheme that is similar in spirit to
+Kubernetes object specs; i.e., with an `api_version` and `kind` fields.
+
+Policy files are now required to have on top:
+
+    api_version: kconfig-audit.kernel.org/v1
+    kind: Policy
+
+Overlay files are now required to have:
+
+    api_version: kconfig-audit.kernel.org/v1
+    kind: PolicyOverlay
+
+And the tool's schemas are now structured as:
+
+    $ tree ~/linux/tools/kconfig-audit/schema/
+
+      tools/kconfig-audit/schema/
+      ├── policy-overlay-v1.yml
+      ├── policy-v1.yml
+      └── rule.yml
+
+The Python code loads the appropriate schema according to `api_version`.
+
+After merge, forward compatibility is intended to be strictly enforced.
+
+Also introduce a new sub-command for listing supported APIs:
+
+    $ ./tools/kconfig-audit/audit.py list-api-versions
+
+      kconfig-audit.kernel.org/v1
+
+(III) Introduce a pattern priority mechanism
+--------------------------------------------
+
+Introduce pattern rules priorities, so that a .config symbol matching more
+than one pattern rule can be gracefully handled.
+
+For example, for the policy file below:
+
+    rules:
+      - name_pattern: CONFIG_DEBUG
+        expected: disabled
+        severity: medium
+
+      - name_pattern: CONFIG_DEBUG_INFO
+        pattern_prio: 1
+        expected: enabled
+        severity: low
+
+If the checked .config has CONFIG_DEBUG_INFO_DWARF4, then that symbol is
+expected to be enabled.  That's the case because the CONFIG_DEBUG_INFO
+pattern has a higher priority of 1, while the broader CONFIG_DEBUG pattern
+has a (lower) default priority of zero.
+
+Priorities are enforced by the schema from 1 to 100.
+
+(IV) Handle all kconfig symbol types
+------------------------------------
+
+Model kconfig symbols in a proper python objects data model.  For below
+policy:
+
+    rules:
+      - name: CONFIG_PREEMPT_RT
+        expected: enabled
+        severity: fatal
+
+      - name: CONFIG_CPU_FREQ
+        expected: enabled
+        severity: high
+
+      - name: CONFIG_DRM
+        expected: disabled
+        severity: info
+
+The checked .config:
+
+    CONFIG_PREEMPT_RT=1
+    CONFIG_CPU_FREQ="string"
+    CONFIG_DRM=0x1234
+
+will trigger error reports of a type mismatch for each symbol, since a
+kconfig tristate was expected instead.
+
+Due to the better kconfig symbols modelling, the tool also now complains
+about any invalid syntax in config files.
+
+(V) Add a configuration policies guide
+--------------------------------------
+
+Transform v1 documentation into a full configuration policies guide.
+
+Document kconfig-audit report format, exit codes, policy file format,
+overlay files format, rule matching semantics, rule precedence semantics,
+and a reference for the policy files grammar.
+
+(VI) Maintain stricter separation between YAML parsing and data model
+---------------------------------------------------------------------
+
+Remove all YAML dictionary access from the data model init code.
+
+The tool was already very careful about separating the data model from the
+parsed YAML dictionaries, but some minimal YAML parsing leaked into objects
+initialization logic. This is now fully removed.
+
+The tool's python code has below design:
+
+    KernelConfig      # internal model, typed .config symbols repository
+    KernelConfigFile  # parser
+
+    Policy            # internal model, typed policy rules repository
+    PolicyFile        # parser
+
+    PolicyOverlay     # internal model, typed overrides repository
+    PolicyOverlayFile # parser
+
+    Schema            # internal model, dictionary-like
+    SchemaFile        # parser
+
+(VII) Tighten policy checking
+-----------------------------
+
+Allow pattern rules with `expected: enabled`.
+
+Make explicit rules poke a hole in name_pattern rules, or modify it.  For
+example, below policy:
+
+    rules:
+      - name_pattern: CONFIG_CC_HAS_COUNTED_BY
+        expected: enabled
+        severity: fatal
+
+      - name: CONFIG_CC_HAS_COUNTED_BY_PTR
+        expected: enabled
+        severity: low
+
+If the .config has CONFIG_CC_HAS_COUNTED_BY_PTR disabled, then the conflict
+will be reported with a low (instead of fatal) severity.
+
+Moreover:
+
+* Report conflicting expectations when a symbol matches multiple pattern
+  rules.
+
+* Report an issue if an `expected: enabled` pattern matches no .config
+  enabled symbols.
+
+* Reject invalid .config syntax, repeated CONFIG_* definitions, and policy
+  overlays containing duplicate rules.
+
+* Let pattern rules matching non-tristate symbols report type mismatches.
+
+* Update the PREEMPT_RT policy for CONFIG_DEBUG_FS_ALLOW_{ALL,NONE} and
+  CONFIG_DEBUG_INFO.  Correct the CONFIG_DEBUG_KERNEL rationale.  Add entry
+  for CONFIG_RCU_NOCB_CPU.  Incorporate further review feedback.
+
+(VIII) Move the auditconfig Makefile target to PQ end
+-----------------------------------------------------
+
+Place the `auditconfig` Makefile target after the Python tool and its
+documentation, so it does not block review and merging of the tool itself.
+
+Thanks!
+
+8<-----
+
+Ahmed S. Darwish (11):
+  kconfig-audit: Add schema for policy files
+  kconfig-audit: Introduce a PREEMPT_RT configuration policy
+  kconfig-audit: Add the configuration checker code
+  Documentation: Describe kconfig-audit usage and design
+  kconfig-audit: Split policy schema for component reuse
+  kconfig-audit: Introduce policy overlays schema
+  kconfig-audit: Add support for policy overlays
+  Documentation: kconfig-audit: Describe policy overlays
+  MAINTAINERS: Add entry for kernel configuration audit
+  kconfig: Introduce auditconfig target
+  Documentation: Describe auditconfig build target
+
+ Documentation/admin-guide/README.rst          |   29 +
+ .../real-time/kernel-configuration.rst        |    3 +
+ Documentation/tools/index.rst                 |    1 +
+ Documentation/tools/kconfig-audit.rst         |  628 +++++++++
+ MAINTAINERS                                   |   10 +
+ scripts/kconfig/Makefile                      |   25 +
+ tools/kconfig-audit/audit.py                  | 1151 +++++++++++++++++
+ tools/kconfig-audit/policy/preempt_rt.yml     |  179 +++
+ .../schema/policy-overlay-v1.yml              |   49 +
+ tools/kconfig-audit/schema/policy-v1.yml      |   40 +
+ tools/kconfig-audit/schema/rule.yml           |  117 ++
+ 11 files changed, 2232 insertions(+)
+ create mode 100644 Documentation/tools/kconfig-audit.rst
+ create mode 100755 tools/kconfig-audit/audit.py
+ create mode 100644 tools/kconfig-audit/policy/preempt_rt.yml
+ create mode 100644 tools/kconfig-audit/schema/policy-overlay-v1.yml
+ create mode 100644 tools/kconfig-audit/schema/policy-v1.yml
+ create mode 100644 tools/kconfig-audit/schema/rule.yml
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
+-- 
+2.56.0
+
