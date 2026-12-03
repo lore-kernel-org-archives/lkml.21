@@ -1,47 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.0
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796311746;
-	b=qdijFZxv9Nbxrc9IQlw9gNa2fyCsR12pY94+1VH+9DyHdEdgJzoY4fyeaHiAur/Af0hB
-	 2Sfo00zxLiv3Uj1LpI5BQ+N3/H1YEY2KmcwwvntXPN2xSlfVqCkVB2sLAZXUG7fVaBkhg
-	 vpRQ0rDS2so+nOfeTXkHglpU1uiWagQ30ERX02d8mLxqURzgqeuAARPWL61TPrH4uJq5C
-	 SPHe5JY1sbpntMMWx46c43rvWTOovFwqHIBHEDWW7tnK5CM2EJjC53cAhzI8FoDc3TiAy
-	 SkJ/KB17IEawTHbwNnCq9F+GGXN3ZziUuOGphM6UyTeP3Hb1CSEJRjuz1aUETSfI/Ww==
+	t=1796311836;
+	b=FYFee4mL5pqBVMeD/dv7pxsYRUV9hs5yCoVx8U2+/9TaAbvMpiU+MeNKMnUP3Q13iBY+
+	 jQRCdo49/eNePsW7QBnd9yq6E7SShuBSngTu4MvOxHzHI4XHibrWc5vtvnDu11m18ex18
+	 IQvpSUMAR1G0VZancJiESex2LrripTAHZXzJkq6s8BZh4SQhVx2jzJjvwiGItbWWLq9f4
+	 NReczyYZ2JFBsHRlYNeh51j8DcPE1xU5piHn/2nVZE/dUAw7iGwJN/E7S8R7TD4El+8DB
+	 fBamgeTqS1NFF1w1h7QMAMKih9uD54jf9cLSkskO4k7oNZoGDWYld0RbB4o3Xv/l5xA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796311746;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=wOfl/7P/wMXO7vEhOEpdXD/5EOTNVIHn8uNjT9y1qwE=;
-	b=TriCcTx5iKC2P0oK+8GLq7M5H8mWdqPoEt8NcXYxLwfz4UGVnNHe4wSUjamz/GctFZSB
-	 yWKv14zcqyxGXRhn2QNuMWygf09ZnU5WoCQ1vs8KpIC5/7ZJWQayODWOb22ElMRiSlW39
-	 r1amqF6ii4BYNe3g9GUMp6l/LhpBeMVCoKTVlLhx3p/rHB04kOvle5glTTMgsLzknQeBD
-	 M9i69b3T/TGvAvlNajm1F7XiHUhPohoN87t+eOadORuUa8krhtKvXEIEB6MGvJTNCsZ/z
-	 6+Gh9mOVFbMvP//uEL9OfOe3kqQc1+za0gt5JdHnyzO1OrcmOwzR3MP2t8pfCduGSSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796311836;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cSQCxNdPUopRKelDz2jTKVDSQP9hHAwcTQUKd93uTDY=;
+	b=sf+nla9CQwyS8+0TPukmvyX9h9YjcT8/wZDI4yhjF5klgLX3whL4laJA9Qee+pAt8Njy
+	 7fj6/k00De5bQiIAzWa209Fq1G7f5MjD+x7vu81mHuo8iAolhTIly6L/2P/q0S/Lszaj0
+	 RZz8A3NHB23rkmylrFEvxWmYO2PYll8hDGZcdzvZOvrAg7SME5x7UHRqBLkRE5e+EjsjU
+	 AKkUkAATrCbadGNYxYP4PVwFMlxvn6QmtvAFib6TfC9X3xm4vXGE+3+VmZXlKJ+XuYp4C
+	 3I8aR9t+lBSbFY5Xp1YUS4FZv4cYKiYNUZIQaTsRZ2ebU9yMvABJpbomGoD18u0gv5Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1O5F1TU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HV9S0X5s;
+	arc=none smtp.remote-ip=74.125.229.0
+Received: from mail-dy2-f0.google.com (mail-dy2-f0.google.com [74.125.229.0])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB73B606A332;
-	Thu,  3 Dec 2026 15:29:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12DB4606A33C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:30:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DB4606A33C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=I1O5F1TU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D31C61F00923;
-	Thu,  3 Dec 2026 15:29:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796311745;
-	bh=wOfl/7P/wMXO7vEhOEpdXD/5EOTNVIHn8uNjT9y1qwE=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=I1O5F1TU9qXQvUQxnesZV89okMcKcXAHCNBZ5nV0qa/hh8X+SH6x9aDl5FM09I37g
-	 5VXY6iNHQ78sKx434VwfXYfH/VbaTwmJxxmXMLJnB8+7orR/HoXXoGVQ/5/eBvom4o
-	 toN0AH9uTKCDFxkxZ7zMJs0zvQLa0f1bgnMsbbORmrag4HYh/Oi5gHUe7a8Cf9pzSE
-	 qfvKSpj5az6lPjpyn3kPEkcwsfKQDAtVkp/hLNIIezEOY1iS3Pp1IhOCuK1ek17B/f
-	 HfWNPVrSxzgHX6l+lamkKFTgnyDoq63zR670/TApGH9qDxZMs/x5tIOJO9+7ntH7oI
-	 AAVdpiqM4j4Tg==
-Message-ID: <fe1051b7-3902-49c9-a984-4101e17b3d0e@kernel.org>
-Date: Thu, 3 Dec 2026 16:29:01 +0100
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HV9S0X5s
+Received: by mail-dy2-f0.google.com with SMTP id 5a478bee46e88-3117f9b9e64so1293541eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:30:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1796311835; x=1796916635; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cSQCxNdPUopRKelDz2jTKVDSQP9hHAwcTQUKd93uTDY=;
+        b=HV9S0X5sGcQaPsKDGP0O0NWUDHpsjX0YsFLXaAIwC9q4f8U2RbiGN99/hIjn2xVR5T
+         Em6IcqZ0AefpReiZXuM8SfM5HAVpTV2psoX2dBqj0/Z09uQV1xoLYZ5hj6fpQj6NrPrX
+         88d43gM+NYSvMz3t6c/ZLu6uZK/bSDajqliz8MnBaOyslpN+cIqSPfTv8ANx+T62W49m
+         1Yf/pv3yUbQ6yxNpELKZdD3q+iMkQSR9U/WLYSIoK1vrQuaeOFliSszXgECOZTc0dCsp
+         gAjPl04BETYbFurN8Z/j4MLm/UNXT7dS6lvfWIq4xuWCwGpSRLV0fskzARP6gd8gQ/sf
+         Vusg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796311835; x=1796916635;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cSQCxNdPUopRKelDz2jTKVDSQP9hHAwcTQUKd93uTDY=;
+        b=enV+eaL3z5MiXO50l+3vzLm971XzKaLDjd+gVC8Mw3wbZcRMTfFbiWjrL757+cduwl
+         jCMvdxMNkRGkokKhy7EHJUzwYsEfFc55U2J3n97kgyFcAUleKjsfxVecrEPEuHPR7JzW
+         2J19XpgToEzJP8aC22zD2YysQCcYaGJ89yjo8klF33C599UgK52lq381z1YpOIlCN3hG
+         VOZZ35mB2K8Y2s3cjuvUbmI+RUGc+y21nDuHBLDq6/9MPHUq0dD1Dpzg+PqGdwcAKeEM
+         hfguj2rlXkX5obu2MC4QCJncPN3tTAK+KViXMpC5G7RzOcGBEQE2UyKIuq73NU2n6pHC
+         YSvg==
+X-Forwarded-Encrypted: i=1; AL+hErEop9bLYyqCWko80EqX9FioElsKsNMeq15Y5OVlxICbRRChkwpup39ZjNnjfOwI9TcMo5n+VlJek44L7Vc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9QjdWjtyCBUuAHPPub/8VFAMC1JhGwN5RCytsBiRjHr1WgrQeq
+	0Omp64JDTG3olSiL//hK45+5Vn4NmB66xmqCJUG5E1RHNKOeo8NHnT+h
+X-Gm-Gg: AZFdTZcJQYeo5QIovuvecPD8gpay0myvJnu7Oxi2HJvwVJBTmjJioNSRGac8yPDH0dn
+	zFozwvA4uk2g3kHIKjYCZJEPDUj+5uiAuOOSXTsoqg58WqKeKn6XhetJfTIEckh+GAbkuZpweY9
+	OYT0xUj5hDYJlC98sV6WBY7JkNKl7NCT5noQDvXo6xfKZrZvIPMtQaxOfIjdTuwQNdN1EWVToZZ
+	qPWj1vU2IAha3yrh/EoPCZJ9zTOM5+FaCrbXGjF/pxXFML+OnUkdq6mN1S2ZpbSAzjtDfHiplrB
+	7J/GtLrzLZRLRN35nJC8lSSN6zbOtXTDLd6KElGJHQtxJPySaG7g8oq3QdClSPs41EJ/f74y5w0
+	D0mbGEcN1zra80wbiPLAW4c37PzO9/xXgUo5MofWBJlalLrglQ0ChScfVQU+0tlFpbzOkeiNw6e
+	LEilSg1C0cCIdaV+oAXnYByZhEX7mMUt69a97HsHCrCPmhMedvkavgERcfbTBR7FWxcf+wpBWjb
+	7TjPMSDYOAJc8j25q9jGWiIAkP3/GsaKq7ABslws5NRj1+llNlOwCROWetE/Akk2OTUVEWmJU/L
+	uOHLSkh0LZGZo0VSLhIDHL1cz3w2fSHBJImjMLjSlmpjsp+zK+/cwfIjpw==
+X-Received: by 2002:a05:7022:b1da:20b0:1b5:c305:2f72 with SMTP id a92af1059eb24-1b5ceba2877mr1973219c88.0.1796311834644;
+        Thu, 03 Dec 2026 07:30:34 -0800 (PST)
+Received: from arch-thinkpad.tail5a6161.ts.net ([181.173.162.145])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b56ef9fd16sm100901752c88.4.2026.12.03.07.30.31
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 07:30:34 -0800 (PST)
+From: Alvaro Parker <alparkerdf@gmail.com>
+To: Ard Biesheuvel <ardb@kernel.org>,
+	Ilias Apalodimas <ilias.apalodimas@linaro.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>,
+	x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>
+Cc: linux-pm@vger.kernel.org,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Chun-Yi Lee <jlee@suse.com>,
+	Alvaro Parker <alparkerdf@gmail.com>,
+	linux-efi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] x86/efi: Map firmware runtime regions before boot services regions
+Date: Thu,  3 Dec 2026 12:30:17 -0300
+Message-ID: <20261203153018.26852-1-alparkerdf@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,80 +105,204 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 3/3] selftests/mm: skip the ksm PROT_NONE test without
- FOLL_FORCE
-To: Nikolai Dokutovich <ndokutovich@gmail.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Shuah Khan <shuah@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Xu Xin <xu.xin@linux.dev>,
- linux-mm@kvack.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261201191644.44219-1-ndokutovich@gmail.com>
- <20261201191644.44219-4-ndokutovich@gmail.com>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261201191644.44219-4-ndokutovich@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/1/26 20:16, Nikolai Dokutovich wrote:
-> test_prot_none() fails when the kernel does not allow forced writes:
-> 
->     not ok 5 ptrace write failed
-> 
-> Check the permission at the start of the test and skip instead.
-> 
-> Signed-off-by: Nikolai Dokutovich <ndokutovich@gmail.com>
+efi_map_regions() gives every EFI region its virtual address in one walk
+over the memory map. Regions are placed top-down from EFI_VA_START and
+each keeps its offset within a 2M page, so the address of a region
+depends on the size and position of every region mapped before it. The
+walk covers the runtime regions and also the boot services regions,
+which are mapped because some firmware touches them after
+ExitBootServices().
 
-Reviewed-by: David Hildenbrand (Arm) <david@kernel.org>
+Hibernation needs two boots to arrive at the same layout. The kernel
+that loads the image calls SetVirtualAddressMap() with the layout it
+computed, and the firmware relocates its runtime code and its runtime
+services table to match. The restored kernel then goes on using the EFI
+page tables it built when it booted. Nothing checks that the two layouts
+agree.
 
+Firmware keeps its runtime regions in place from one boot to the next,
+but not its boot services regions. On a Lenovo ThinkPad P14s Gen 5
+(21G3, BIOS R2DET41W 1.26) the firmware allocates less boot services
+code when it wakes from S4:
+
+                  normal boot               S4 wake
+  BSCode    0x6f954000, 2987 pages    0x6f973000, 2956 pages
+  BSCode    0x6f4fb000, 1106 pages    0x6f521000, 1068 pages
+  BSData    0x68cbf000, 22592 pages   0x68cc6000, 22585 pages
+
+That is enough to move the 88M boot services data region, and every
+region mapped after it, up by one 2M step:
+
+                  normal boot           S4 wake
+  BSData    0xfffffffee94bf000    0xfffffffee96c6000
+  RTCode    0xfffffffee8eff000    0xfffffffee90ff000
+  RTData    0xfffffffee66ff000    0xfffffffee68ff000
+
+After a resume, the function pointers in the runtime services table are
+2M above the addresses at which the restored kernel mapped the runtime
+code. The first runtime service call faults, and EFI runtime services
+stay disabled until the next boot:
+
+  [Firmware Bug]: Page fault caused by firmware at PA: 0xfffffffee9264460
+  WARNING: arch/x86/platform/efi/quirks.c:797 at efi_crash_gracefully_on_page_fault+0x55/0xc0
+  Workqueue: efi_runtime efi_call_rts
+  efi: Froze efi_rts_wq and disabled EFI Runtime Services
+
+Map the firmware's runtime regions first, and the boot services regions
+after them in a second pass, so that the addresses of the runtime
+regions depend on the runtime regions alone. Boot services regions that
+the kernel marked EFI_MEMORY_RUNTIME to keep them reserved, see
+efi_arch_mem_reserve(), go into the second pass: they move with the
+other boot services regions. The order within each pass is unchanged,
+which keeps the relative offsets that EFI_PROPERTIES_TABLE needs, and
+the same set of regions is mapped as before.
+
+With this change both memory maps above put RTCode at
+0xfffffffeefcff000 and RTData at 0xfffffffeed4ff000, and that machine
+resumes from S4 with runtime services working.
+
+The cause was found and the patch was written with the help of an AI
+coding assistant (Claude Fable 5.2 in Claude Code), working from memory
+maps and logs taken on that machine.
+
+Fixes: d2f7cbe7b26a ("x86/efi: Runtime services virtual mapping")
+Signed-off-by: Alvaro Parker <alparkerdf@gmail.com>
+---
+
+Notes:
+    Tested with 7.3.6 (Arch config) on the machine above: one S4 cycle with
+    the patch. The wake boot's memory map was recovered from RAM afterwards
+    and was the "S4 wake" variant, so the unpatched layout would have
+    shifted on that resume. The unpatched kernel has failed on every such
+    resume here. On current mainline the patch is only compile-tested
+    (x86_64 defconfig, arch/x86/platform/efi/efi.o).
+    
+    Not addressed by this patch:
+    
+     - Nothing detects a mismatch. After a resume the kernel could compare
+       the firmware's systab->runtime with efi.runtime and disable runtime
+       services before the first call, instead of faulting in it.
+    
+     - An image written by a kernel without this patch and loaded by a
+       kernel with it, or the reverse, now always mismatches. x86 accepts
+       images across kernel versions, so this may call for a RESTORE_MAGIC
+       bump.
+    
+    The same failure was reported in 2015, with a patch that gave boot and
+    runtime regions separate VA ranges. It was not merged:
+    https://lore.kernel.org/r/1438230757-30840-1-git-send-email-jlee@suse.com
+    
+    A recent report with the same signature on another Lenovo machine:
+    https://bbs.archlinux.org/viewtopic.php?id=312435
+    
+    I can send the full memory maps of both boots.
+
+ arch/x86/platform/efi/efi.c | 72 ++++++++++++++++++++++++++++---------
+ 1 file changed, 56 insertions(+), 16 deletions(-)
+
+diff --git a/arch/x86/platform/efi/efi.c b/arch/x86/platform/efi/efi.c
+index f569d9a7c5ab..31af1b0876d4 100644
+--- a/arch/x86/platform/efi/efi.c
++++ b/arch/x86/platform/efi/efi.c
+@@ -703,6 +703,21 @@ static bool should_map_region(efi_memory_desc_t *md)
+ 	return false;
+ }
+ 
++/*
++ * Regions the firmware itself uses at run time. Boot services regions do
++ * not count, even when the kernel tagged them with EFI_MEMORY_RUNTIME to
++ * keep them reserved (efi_arch_mem_reserve(), efi_reserve_boot_services()):
++ * the firmware is free to place those differently on every boot.
++ */
++static bool efi_is_firmware_runtime_region(const efi_memory_desc_t *md)
++{
++	if (md->type == EFI_BOOT_SERVICES_CODE ||
++	    md->type == EFI_BOOT_SERVICES_DATA)
++		return false;
++
++	return md->attribute & EFI_MEMORY_RUNTIME;
++}
++
+ /*
+  * Map the efi memory ranges of the runtime services and update new_mmap with
+  * virtual addresses.
+@@ -713,31 +728,56 @@ static void * __init efi_map_regions(int *count, int *pg_shift)
+ 	unsigned long left = 0;
+ 	unsigned long desc_size;
+ 	efi_memory_desc_t *md;
++	int pass;
+ 
+ 	desc_size = efi.memmap.desc_size;
+ 
+-	p = NULL;
+-	while ((p = efi_map_next_entry(p))) {
+-		md = p;
++	/*
++	 * Virtual addresses are handed out top-down, in the order the regions
++	 * are mapped. Map the firmware's runtime regions first and the boot
++	 * services regions after them, so that the addresses of the runtime
++	 * regions depend on the runtime regions alone.
++	 *
++	 * Hibernation relies on that. The kernel that loads the image calls
++	 * SetVirtualAddressMap() with its own layout, and the restored kernel
++	 * goes on using the EFI page tables it built when it booted. Firmware
++	 * keeps its runtime regions in place from one boot to the next, but
++	 * its boot services regions can differ, for instance when it wakes
++	 * from ACPI S4. With both kinds mapped in one walk, such a difference
++	 * moved the runtime regions by a multiple of 2M and the first runtime
++	 * call after resume jumped to an address the restored kernel had not
++	 * mapped.
++	 *
++	 * Within each pass the regions keep the order efi_map_next_entry()
++	 * gives them, which is what EFI_PROPERTIES_TABLE needs.
++	 */
++	for (pass = 0; pass < 2; pass++) {
++		p = NULL;
++		while ((p = efi_map_next_entry(p))) {
++			md = p;
+ 
+-		if (!should_map_region(md))
+-			continue;
++			if (!should_map_region(md))
++				continue;
+ 
+-		efi_map_region(md);
++			if (efi_is_firmware_runtime_region(md) != (pass == 0))
++				continue;
+ 
+-		if (left < desc_size) {
+-			new_memmap = realloc_pages(new_memmap, *pg_shift);
+-			if (!new_memmap)
+-				return NULL;
++			efi_map_region(md);
+ 
+-			left += PAGE_SIZE << *pg_shift;
+-			(*pg_shift)++;
+-		}
++			if (left < desc_size) {
++				new_memmap = realloc_pages(new_memmap, *pg_shift);
++				if (!new_memmap)
++					return NULL;
++
++				left += PAGE_SIZE << *pg_shift;
++				(*pg_shift)++;
++			}
+ 
+-		memcpy(new_memmap + (*count * desc_size), md, desc_size);
++			memcpy(new_memmap + (*count * desc_size), md, desc_size);
+ 
+-		left -= desc_size;
+-		(*count)++;
++			left -= desc_size;
++			(*count)++;
++		}
+ 	}
+ 
+ 	return new_memmap;
+
+base-commit: d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
 -- 
-Cheers,
+2.56.1
 
-David
