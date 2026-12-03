@@ -1,96 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796323626;
-	b=gXEtwTS2lyhqdoDE5HSRWHpvzu/+la2VXgY2Tge8IgGVidShu2arUeMkuEw+YFemXmRW
-	 iiSZZlQNJFIGCvd0O9ScG9X3zQpCOH8UnIdvNiIZdFvKTvCAqejpCyjZTIFmfvuof9KIy
-	 Ez3kbiARnbxENJl4T4+ffgjD17MNIWduYSxkZi6qIFFKrBpX8asw2ais5wDpARvZl7TOM
-	 LHyJK1KaWpkyVSp3pNVLgO+127P681edG4KbNHoRrYMiBMOYHEaAs53K8S6FnRrayhFO+
-	 AnwI1rSMcyYC7Mf7Q7WqVJmjXuTryrmQ2gq473A6lEkNe60t7qcTuF71w3j0q2lkygQ==
+	t=1796323623;
+	b=e9Wx2L4KPq6ru4hD4o/hihjd+vrHZKo6Z81n1jmUG9KvgLmmlg4z8gpY//89aHU4RzyK
+	 OsMse/61+OgKx2Fkf1UDR1y/zcqOLDW+XnGXwGJcizJ8UPGtXkfoOpUhaCzIY4G6dw2lP
+	 n7hLpXxa57bsIrBq2jeQWHXH7/tSOxM2Ta/CjOJ0MXlhWxkNcai/n+r4+eZIzOpzEX2KP
+	 wUYoOlEzfUAoTkl8Sp/PMMiPjYv9Ib2H6lhlBbk6Hk2n2nePPhO4Z8eTFvO1KqorEwek0
+	 4W83+i0yuYaRQAJB+41KZaqyBsIKUqA4ESRUhq2nASq3Okz7Xndcabco3uI8bpqGfwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796323626;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796323623;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=ou3Ipimknqjro0vHp82Otdx+xeynGgni3JsuUNSTmOk=;
-	b=o6EhsUw/Kc//bfc4AJBfbKqC8zUjC3l2uQYpkFmbr6L4l5B4rXdUmAcaGwb2CEc3sTI9
-	 jpqsneCglBf7FdsRQMfsV0/cSlZn4RCuhJpS/xzOxXPagTTTnAh7aLQ9TGrT21sUXsCEH
-	 /j9xhtIV2teOoshZ7QNy61dTSRNQETUndS3mbiTjQeo3hIPGh4CWWaYJ3wzLst50yqsx5
-	 Zj2jpceyybPluFc68B5cLtxzJhf7vT2PKJnshD07/yUC75UN/OOlRNAYyWdYahGTf9XIQ
-	 nnMPsOAbKfC/JjKke+vncr7FW9d/RifqHLTwawwqMa7dEvffNUOZIJQnxWr/7oBG8/Q==
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=5BLXVCYwTd33WJbs/9zqq0gexpMGDviI6X8++Z36bjc=;
+	b=45OIc+jhbDHSf8qW/HpmGy9q6+9HW/SvocbP9keqDgodnQMHTN7NDpeLqsaU+KDw+w37
+	 EJBtw5GLZ247fQwouGqgfDIsbJbVKw1hlrimlfDQk4VQ3v+Poepf3xdtz9W0fgEaoojs8
+	 8Tg+1kA2T0sXwzwy5mI6tr9mBHq+OZFaQUVg12Hx3X0RbDX3e/HX+ksHVnW0UIyXJhegf
+	 gU4+jP0aVmDsLAzSxLRBLGDyt9E8ocMVkwBLBsULt+eBJhFWZT9gcDp3hI1G7uzvSrg2L
+	 sSQ5gbJSL+RZj17WpN1qBM0q8XWTGGIFpGSji4fJ3D5/5eC9k7ELSwejZa+OpKuLUzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjJ4Br6X;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AjkGcvI5;
+	arc=none smtp.remote-ip=209.85.128.44
+Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1017606A6A7
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:47:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1017606A6A7
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A131C606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:47:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A131C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JjJ4Br6X
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb6057b333so419925e9.3
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:47:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=AjkGcvI5
+Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4a3517554f7so688335e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:47:02 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796323624; x=1796928424; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+        d=linaro.org; s=google; t=1796323621; x=1796928421; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=ou3Ipimknqjro0vHp82Otdx+xeynGgni3JsuUNSTmOk=;
-        b=JjJ4Br6Xs/t1n1BKLPtzb4qDzSpVIjAlILvMrjhFABWSGUKSBE44nyaAAdYqvX4dGf
-         EmJQp9FJByp0SUXqTY3hM49LlrBce2fE16fSzmPgDKqCp0Km4MODpXtiPdZb+rPuQnQB
-         3zLUkTwseg/1VmcS7DmHm2Dg7+c6wFYVRqvguqSvxkTob7yAadoUgREY1jvrNTpCIg10
-         loHDc0qxcEIw0shpncKjAxefy+W6dO3tWMsv/9I2411xhSPE0PK5y6jfWU8kcVLsagoA
-         IivvbJoGXRGSv67gwR0+3TWeVjRbhRqt94kfLJja2GpbW7ebs242oAKkYE2+1VG5ZcHS
-         By1Q==
+        bh=5BLXVCYwTd33WJbs/9zqq0gexpMGDviI6X8++Z36bjc=;
+        b=AjkGcvI5NWQUr36SDinQ1RoCL+m6vin5a/qSBqSjFckN68QpzbTM6pvjbB8CdQmpr4
+         mbw7FdJKEaADDU+G+v0ZBW1Vh1zbhg5mk6BiGx7jGWEebh8EMlbUSc3z69me7FEHdCiM
+         O0xfet4sRdgBUq381mtNe2ih/ZcEQ5Iqs5uPHE70YRtUCs4fGb/rZe22TfmVkX+6vpBm
+         LYwyBpyV0IcLQBYMu5lMBHq4pnd0m/MNwfLqihqgb3NsZ0vPbSGoEOUtmq/Yh+IC8tJj
+         a4/VQTj4R3vb6S6clq5WT5QyP84Xr1J1/JcnkpB7P8bem0yqgw7dv2Z62jnhIuCPDVD/
+         fl+g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796323624; x=1796928424;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ou3Ipimknqjro0vHp82Otdx+xeynGgni3JsuUNSTmOk=;
-        b=RtF0zQOzdTP/IOsP9/DVMPipgts4V/6x918Yq7XPQe/3cxbDrMxukjQ+kjj/Jeq9w/
-         XGG2FY2b/7Trh4zTo6cBxYnjNWGIKJtzlBoISZN6Red0aeAPEuhUzww3Y4lH+5t68G1P
-         sCYAcsgBd7AiImGBirsQTQb4ivrk5zKKXEhkCRq6q5k/rznaRWIU0Ykk1p1A8boKi6H3
-         XrWsZMdKCFt2f55gX7jXjEBdaOOO051zndGWSCs2Q1Ph6JCLe3CuAJGOZ0FDt0oce8ph
-         yEMEJLWVvRqYgMqC3PdWL4CaPQbfWsWJTy9K7O9Bqt4x0uHQv8KpYbAWzYw0mdBDyAFP
-         XfOA==
-X-Forwarded-Encrypted: i=1; AL+hErGEU1oOl/QhbE8vCfkR4sPaYuL07VFrKhjD0YPMIlHo4zzR7Nzqz2GWrB+6orQTwnye3KxmcmUc3ZpKhJE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8+YvMvLK8uNWIy4XdqJKWWb7Vwnk1J+TkbseT9vjUfjGyhaXK/
-	RbejlHmMoEdX4nRaFKrXPq1JreTW0gjz1a84OzUHvP1rpyeAcc0D4lyy
-X-Gm-Gg: AZFdTZeyKf33ctU7x1KuDX4FM0m8H9hjkG9lvonD9vp/DlZLIFdfoe2GeFqKZVfHwyv
-	9M1TD1E0TA3ndWt9kGwR3QQWxNHmY9mCjq/mrssOYHgLUx+EFwL7o969nIxwdg4rS6wtzjTSxm/
-	ur5CUcdKGrrYTmKl1TqYnBKQTKguXlqdAt3FZ+MWD5oTeXV35baeI2JAnap1TIVWI+6IjTwBza8
-	HC/efm9QIBCupyAjbEA8+JknKoUMZdxQNHe3NUJ2ZLuF3H/U4eJP+SuGHDWq7pLmk108iKUPswe
-	wjnKh6bl/5kK7qeWVhOQznt7Uup9o/euKxM2Y5dPXZ0z3/ouLnyJgt49J7/tOdWYMvMz2J2x8UJ
-	ta2MfBcThetrrjfyRvAGmQcTA2V5baZJBEHhDBrOvwkFPCw9HyojOKZgRux3KPR7rexW3YsWBEV
-	xzcPXBGGYBSpPGn+Br9hXK6v1ECSI4Ck7FgDMv6wnMOd5a7WN+dcL/17+3lsGTisNnRF+TuKptx
-	S5u48AbLxHwDDj+pvusZ9Eq81E3lyXPtuZxgkY1WQr4yC4Wi0mP9exh0wSuDHUjwkHSADBGEutf
-	p1c6UNX1P35KIzupXzvNgh9hh7Tlk8/dYu0=
-X-Received: by 2002:a05:600c:198b:b0:4bb:c483:ec99 with SMTP id 5b1f17b1804b1-4bbc483edcfmr268036305e9.4.1796323624011;
-        Thu, 03 Dec 2026 10:47:04 -0800 (PST)
-Received: from deb05.proceq.com ([213.160.61.66])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d1724ace05sm868004f8f.12.2026.12.03.10.47.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:47:03 -0800 (PST)
-From: Mehmet Fide <mehmet.fide@gmail.com>
-To: Ping-Ke Shih <pkshih@realtek.com>
-Cc: Luka Gejak <luka.gejak@linux.dev>,
-	Bitterblue Smith <rtl8821cerfe2@gmail.com>,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	mehmet.fide@screeningeagle.com
-Subject: [PATCH rtw-next v17 3/3] wifi: rtw88: time the countdown downloads from the TBTT
-Date: Thu,  3 Dec 2026 19:47:00 +0100
-Message-ID: <20261203184700.3636262-4-mehmet.fide@gmail.com>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261203184700.3636262-1-mehmet.fide@gmail.com>
-References: <20261203184700.3636262-1-mehmet.fide@gmail.com>
+        d=1e100.net; s=20260707; t=1796323621; x=1796928421;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5BLXVCYwTd33WJbs/9zqq0gexpMGDviI6X8++Z36bjc=;
+        b=1EnzN+uQEXbgx5URQ49SWQCboLkoTPhrbNQQEfxhV6Dh4IeOb8XR80B8C3FtfG2u0k
+         HWwlgH7UJBpLQ708teh6BDfFULIJ2ib9rlANeQa0I8+wS6IiiyYkCZXzPV6y9qapEMwX
+         Di7+4QYguT9xjG/Jfk29Dfimi9JQxpiJEeDTphPDarcbj0jIsWJp3ymaQ6O/QY6/vn5q
+         pkpv0l9EUL7dsLzEu1A0Yd4RSbnpocfaPO8m1aEM6b9kloKY3UcBczvbFDfI3yWwTer+
+         GHoS/gL0+H/YCHXl82sH/HwC7XVlhW+z8Ju96b6BooFTVSd2pqekLOve7lCR1aDyY5MA
+         bpnQ==
+X-Forwarded-Encrypted: i=1; AL+hErG/q7ro8zhex1L0j0ZlXYjCtncDZ5avApAss1ZRt+PUW0DztyBcIBt6nD83VbvW3aZtklFkEs5NWv4sRMc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+0GUfHdTjHxUnLTmSaPMT08WbpBR3K/+QYMFq41GsK644Ba9nz
+	XGAanTiDYto9WxtAHhjtF/Kclz+Fs8BN04g88j3BD9p4xTUfzz3n9f+wEudIrTupAgypYuP7/NG
+	FjGmE
+X-Gm-Gg: AZFdTZd2UWdReUhSVGF7mTBJzPkW0VsACpEbh54JbWhcZr21GoCjsoe3d6doXTL0ICt
+	nrWUf8uEkzo22UjBfqGrR7nehL9GWxmSdhu9pJp4HldEnT9seNzlXYvuOVpcLgarngMuNEbr/lo
+	NWomQidBg1b2YlgJxdYY2woNwZHJ6/x/QyZghcdjPqjb9ys+VYgC7ainZW9YeUv7NAJNy4luydR
+	IhLVEtofXy5JbB5ItSP0GhgJzwmGQqtpq0cDhBurXeHt/18nURhVNH0c4RjHvpS/IYbV1IBwcbc
+	cZCo220RzBrszj4HOTDqC5iSXTBqAp1YVHk0KFnzvzRevivRGrwi03uCsaMR+RrxKZCEpF/rlF7
+	R3/wqrzBZd7ReapauzGBbxnicbPraCuDqEg5MrkaJM+JmuobJH8cImp/GY2DPZZBbbGkmsqVa+D
+	1Tb+8OO4ZM3Olgiz6CTLmonGBbJ/6ebNhxMmKxsGW3Urrv2lazZxKFLTxhp1qlAbvNJPIC3TN6O
+	m8FsvpxEUuXXirfZvKBcv60OQaEdJju8bOSr/AsoQT9dhH6TyABrcZ02nLFD9KI1VDFJHGpQC2t
+	G7emKMlg7lHM2XOmhWSQ9AH9Uj+gDVoPojU8LnOM2TIi9kL51ooDrPZNVJLK63a/ejPDmApdNJV
+	k+QoOldFh
+X-Received: by 2002:a05:600c:8b11:b0:4a1:df52:3e36 with SMTP id 5b1f17b1804b1-4bb8881d194mr915343365e9.27.1796323620697;
+        Thu, 03 Dec 2026 10:47:00 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bb90655f5asm870082355e9.1.2026.12.03.10.46.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 10:47:00 -0800 (PST)
+Message-ID: <16a5430d-592f-48f7-9625-12ae53d75450@linaro.org>
+Date: Thu, 3 Dec 2026 19:46:58 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,222 +94,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+From: Neil Armstrong <neil.armstrong@linaro.org>
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH v6 02/13] dt-bindings: soc: amlogic: meson-gx-hhi-sysctrl:
+ Add #phy-cells
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-kernel-dev@aliel.fr, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Kevin Hilman <khilman@baylibre.com>,
+ Jerome Brunet <jbrunet@baylibre.com>,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
+ Vinod Koul <vkoul@kernel.org>, Manivannan Sadhasivam <mani@kernel.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Ulf Hansson <ulfh@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-phy@lists.infradead.org,
+ dri-devel@lists.freedesktop.org, linux-pm@vger.kernel.org
+References: <20261201-meson-drm-create-hdmitx-phy-v6-0-5ccdf57a6cf5@aliel.fr>
+ <20261201-meson-drm-create-hdmitx-phy-v6-2-5ccdf57a6cf5@aliel.fr>
+ <07f3e282-f83b-4c89-9ec0-6887f63c1882@linaro.org>
+ <20261202-rough-furry-bird-6bae58@quoll>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261202-rough-furry-bird-6bae58@quoll>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: Mehmet Fide <mehmet.fide@screeningeagle.com>
+On 12/2/26 15:30, Krzysztof Kozlowski wrote:
+> On Wed, Dec 02, 2026 at 08:57:33AM +0100, Neil Armstrong wrote:
+>> Hi,
+>>
+>> On 12/1/26 21:12, Ronald Claveau via B4 Relay wrote:
+>>> From: Ronald Claveau <linux-kernel-dev@aliel.fr>
+>>>
+>>> The HDMI TX PHY found on GXBB, GXL, GXM and G12A SoCs is controlled
+>>> through registers of the HHI system controller and has no resources of
+>>> its own. Instead of describing it as a child node, let the HHI system
+>>> controller act as the PHY provider, so that the HDMI TX controller can
+>>> reference it with "phys = <&sysctrl>". The PHY itself is instantiated
+>>> by the meson-gx-hhi-sysctrl driver as an auxiliary device.
+>>>
+>>> Add the "#phy-cells" property (const 0) and forbid it for the other
+>>> system controller variants. Add it to the example.
+>>>
+>>> The HDMI TX PHY registers differ between SoC families, so the driver
+>>> needs to know which family it is running on. Add SoC-specific
+>>> compatibles (amlogic,meson-gxbb-hhi-sysctrl, amlogic,meson-gxl-hhi-sysctrl,
+>>> amlogic,meson-g12a-hhi-sysctrl) to select the PHY variant.
+>>
+>> There's multiple PHYs in the HHI register zone, you can't consider the HHI zone
+>> exposes an HDMI PHY and keep the dsi phy subnodes.
+> 
+> Heh, bindings should be rather complete so we see entire picture... but
+> there is a phy already, so what is that for? DSI phys you speak of?
 
-The countdown steps run one beacon interval apart with no relation to
-the TBTT, and a download close to a TBTT keeps beacons off the air. On
-an RTL8821CU and an RTL8822CU a TBTT during the download sent no beacon
-or the old one. On an RTL8822CE a TBTT up to about 100 us before the
-download also kept the next beacon out, so with a count of 2 no CSA
-beacon went out.
+HDMI, DSI and CSI phy
 
-Read the TSF and queue each step min(10 ms, interval / 4), but at least
-5 ms, after the first TBTT that is at least min(10 ms, interval / 4)
-away. A step that runs less than 5 ms after a TBTT, or less than that
-margin before one, waits until after the TBTT. The first count is now
-downloaded by the work too, not when mac80211 changes the beacon, so
-the first CSA beacon carries the count after the first step, as with
-drivers that fetch every beacon with ieee80211_beacon_get(). The replay
-after a hardware restart still downloads at once.
+> 
+> 
+>>
+>> I disagree with Rob, the HDMI phy subnode is a continuity of the
+>> actual bindings design, the current solution is wrong.
+> 
+> The existing phy subnode is wrong, because it has no resources.
 
-A late download delays the switch by a beacon interval instead of
-taking a count off the air; stations that took the switch time from an
-earlier count then switch up to that interval before the AP. At short
-intervals a USB download, 6 to 17 ms, can run past the next TBTT, and
-the USB chips then send a count more than once.
+Well, it's here already
 
-The USB chips raise no TBTT interrupt, hence the TSF read. The beaconing
-interface is always on port 0: rtw_core_port_switch() moves an AP
-there, and an IBSS runs alone.
+> 
+>>
+>> In subtance, HHI is a "system configuration register zone" which is
+>> mix of registers for core system functions like clocks, power domains,
+> 
+> And mix of registers means it is not a separate, dedicated and re-usable
+> device. If it was a device re-usable among different blocks/SoCs, then
+> it would have a fixed/constrained reosurces like reg. There is plenty of
+> such examples in case of PMICs (which are also modelled as MFD): they
+> consist of main regulator function and RTC/32khz clocks often on their
+> own I2C address.
+> 
+> If your addressing is mixed up with parent and you have no single other
+> resource, then IT IS the parent device.
+> 
+> 
+>> DSI analog PHY, HDMI phy (and plenty of other core registers).
+>>
+>> As of today, the bindings is:
+>>
+>> hhi: system-controller@0 {
+>> 	compatible = "amlogic,meson-gx-hhi-sysctrl", "simple-mfd", "syscon";
+>> 	reg = <0 0 0 0x400>;
+>>
+>> 	clkc: clock-controller {
+>> 		compatible = "amlogic,g12a-clkc";
+>> 		#clock-cells = <1>;
+>> 		...
+>> 	};
+>>
+>> 	pwrc: power-controller {
+>> 		compatible = "amlogic,meson-g12a-pwrc";
+>> 		#power-domain-cells = <1>;
+>> 		...
+>> 	};
+>>
+>> 	mipi_analog_dphy: phy {
+>> 		compatible = "amlogic,g12a-mipi-dphy-analog";
+>> 		#phy-cells = <0>;
+>> 		...
+> 
+> Nothing more for the phy, at least according to DTS example.
 
-Signed-off-by: Mehmet Fide <mehmet.fide@screeningeagle.com>
-Acked-by: Ping-Ke Shih <pkshih@realtek.com>
----
+Can you elaborate ?
 
-Notes:
-    v17: no change
-    v16: no change
-    v15: the CSA fields renamed for struct rtw_csa, no other change;
-    Acked-by from Ping-Ke on v14
-
- drivers/net/wireless/realtek/rtw88/fw.c       | 75 ++++++++++++++++---
- drivers/net/wireless/realtek/rtw88/mac80211.c |  8 +-
- drivers/net/wireless/realtek/rtw88/main.h     |  1 -
- drivers/net/wireless/realtek/rtw88/reg.h      |  1 +
- 4 files changed, 71 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/net/wireless/realtek/rtw88/fw.c b/drivers/net/wireless/realtek/rtw88/fw.c
-index d85364cdedaa..f13c68e622e7 100644
---- a/drivers/net/wireless/realtek/rtw88/fw.c
-+++ b/drivers/net/wireless/realtek/rtw88/fw.c
-@@ -3,6 +3,7 @@
-  */
- 
- #include <linux/iopoll.h>
-+#include <linux/math64.h>
- 
- #include "main.h"
- #include "coex.h"
-@@ -1815,15 +1816,60 @@ bool rtw_fw_csa_active(struct rtw_dev *rtwdev)
- 	return !!rtwdev->csa.vif;
- }
- 
-+#define RTW_CSA_TBTT_MARGIN_US	10000
-+#define RTW_CSA_TBTT_AFTER_US	5000
-+
-+static u64 rtw_fw_read_tsf(struct rtw_dev *rtwdev)
-+{
-+	u32 hi, lo, tmp;
-+
-+	hi = rtw_read32(rtwdev, REG_TSFTR + 4);
-+	lo = rtw_read32(rtwdev, REG_TSFTR);
-+	tmp = rtw_read32(rtwdev, REG_TSFTR + 4);
-+	if (tmp != hi) {
-+		hi = tmp;
-+		lo = rtw_read32(rtwdev, REG_TSFTR);
-+	}
-+
-+	return ((u64)hi << 32) | lo;
-+}
-+
-+static u32 rtw_fw_csa_margin(u32 interval)
-+{
-+	return min_t(u32, RTW_CSA_TBTT_MARGIN_US, interval / 4);
-+}
-+
-+static u32 rtw_fw_csa_after(u32 interval)
-+{
-+	return max_t(u32, rtw_fw_csa_margin(interval), RTW_CSA_TBTT_AFTER_US);
-+}
-+
-+static u32 rtw_fw_csa_hold(struct rtw_dev *rtwdev, u32 interval)
-+{
-+	u32 rem;
-+
-+	div_u64_rem(rtw_fw_read_tsf(rtwdev), interval, &rem);
-+	if (rem < RTW_CSA_TBTT_AFTER_US)
-+		return rtw_fw_csa_after(interval) - rem;
-+	if (interval - rem < rtw_fw_csa_margin(interval))
-+		return interval - rem + rtw_fw_csa_after(interval);
-+
-+	return 0;
-+}
-+
- static void rtw_fw_csa_queue(struct rtw_dev *rtwdev, struct ieee80211_vif *vif)
- {
- 	u32 interval = ieee80211_tu_to_usec(vif->bss_conf.beacon_int);
--	s64 delay;
-+	u32 delay, rem;
-+
-+	div_u64_rem(rtw_fw_read_tsf(rtwdev), interval, &rem);
-+	delay = interval - rem;
-+	if (delay < rtw_fw_csa_margin(interval))
-+		delay += interval;
-+	delay += rtw_fw_csa_after(interval);
- 
--	rtwdev->csa.due = ktime_add_us(rtwdev->csa.due, interval);
--	delay = ktime_us_delta(rtwdev->csa.due, ktime_get());
- 	ieee80211_queue_delayed_work(rtwdev->hw, &rtwdev->csa.beacon_work,
--				     usecs_to_jiffies(max(delay, 0)));
-+				     usecs_to_jiffies(delay));
- }
- 
- void rtw_fw_csa_start(struct rtw_dev *rtwdev, struct ieee80211_vif *vif,
-@@ -1838,7 +1884,6 @@ void rtw_fw_csa_start(struct rtw_dev *rtwdev, struct ieee80211_vif *vif,
- 	rtwdev->csa.vif = vif;
- 	rtwdev->csa.retry = retry;
- 	rtwdev->csa.count = ieee80211_beacon_cntdwn_is_complete(vif, 0) ? 1 : 0;
--	rtwdev->csa.due = ktime_get();
- 	rtw_fw_csa_queue(rtwdev, vif);
- }
- 
-@@ -1873,6 +1918,7 @@ void rtw_fw_csa_beacon_work(struct work_struct *work)
- 	struct rtw_dev *rtwdev = container_of(work, struct rtw_dev,
- 					      csa.beacon_work.work);
- 	struct ieee80211_vif *vif;
-+	u32 hold;
- 	u8 count;
- 
- 	mutex_lock(&rtwdev->mutex);
-@@ -1881,12 +1927,21 @@ void rtw_fw_csa_beacon_work(struct work_struct *work)
- 	if (!vif || !vif->bss_conf.csa_active)
- 		goto out;
- 
--	if (!rtwdev->csa.retry) {
--		if (rtwdev->csa.count == 1) {
--			ieee80211_csa_finish(vif, 0);
--			goto out;
--		}
-+	hold = rtw_fw_csa_hold(rtwdev,
-+			       ieee80211_tu_to_usec(vif->bss_conf.beacon_int));
-+	if (hold) {
-+		ieee80211_queue_delayed_work(rtwdev->hw,
-+					     &rtwdev->csa.beacon_work,
-+					     usecs_to_jiffies(hold));
-+		goto out;
-+	}
- 
-+	if (!rtwdev->csa.retry && rtwdev->csa.count == 1) {
-+		ieee80211_csa_finish(vif, 0);
-+		goto out;
-+	}
-+
-+	if (!rtwdev->csa.retry) {
- 		count = ieee80211_beacon_update_cntdwn(vif, 0);
- 		if (!count)
- 			goto out;
-diff --git a/drivers/net/wireless/realtek/rtw88/mac80211.c b/drivers/net/wireless/realtek/rtw88/mac80211.c
-index c50300d31cf7..7dc7e6102dbd 100644
---- a/drivers/net/wireless/realtek/rtw88/mac80211.c
-+++ b/drivers/net/wireless/realtek/rtw88/mac80211.c
-@@ -400,7 +400,7 @@ static void rtw_ops_bss_info_changed(struct ieee80211_hw *hw,
- 	struct rtw_coex *coex = &rtwdev->coex;
- 	struct rtw_coex_stat *coex_stat = &coex->stat;
- 	u32 config = 0;
--	int ret;
-+	int ret = 0;
- 
- 	mutex_lock(&rtwdev->mutex);
- 
-@@ -459,8 +459,10 @@ static void rtw_ops_bss_info_changed(struct ieee80211_hw *hw,
- 
- 	if (changed & BSS_CHANGED_BEACON) {
- 		rtw_set_dtim_period(rtwdev, conf->dtim_period);
--		ret = rtw_fw_download_rsvd_page(rtwdev);
--		rtw_send_rsvd_page_h2c(rtwdev);
-+		if (!conf->csa_active || changed & BSS_CHANGED_BEACON_ENABLED) {
-+			ret = rtw_fw_download_rsvd_page(rtwdev);
-+			rtw_send_rsvd_page_h2c(rtwdev);
-+		}
- 		if (conf->csa_active)
- 			rtw_fw_csa_start(rtwdev, vif, !!ret);
- 		else
-diff --git a/drivers/net/wireless/realtek/rtw88/main.h b/drivers/net/wireless/realtek/rtw88/main.h
-index 73184e55c614..f10733ddfd76 100644
---- a/drivers/net/wireless/realtek/rtw88/main.h
-+++ b/drivers/net/wireless/realtek/rtw88/main.h
-@@ -2064,7 +2064,6 @@ struct rtw_hw_scan_info {
- struct rtw_csa {
- 	struct delayed_work beacon_work;
- 	struct ieee80211_vif *vif;
--	ktime_t due;
- 	u8 count;
- 	bool retry;
- };
-diff --git a/drivers/net/wireless/realtek/rtw88/reg.h b/drivers/net/wireless/realtek/rtw88/reg.h
-index 877b82640e91..3a2255422d78 100644
---- a/drivers/net/wireless/realtek/rtw88/reg.h
-+++ b/drivers/net/wireless/realtek/rtw88/reg.h
-@@ -507,6 +507,7 @@
- #define REG_USTIME_TSF		0x055C
- #define REG_BCN_MAX_ERR		0x055D
- #define REG_RXTSF_OFFSET_CCK	0x055E
-+#define REG_TSFTR		0x0560
- #define REG_MISC_CTRL		0x0577
- #define BIT_EN_FREE_CNT		BIT(3)
- #define BIT_DIS_SECOND_CCA	(BIT(0) | BIT(1))
--- 
-2.56.0
+> 
+> Best regards,
+> Krzysztof
 
