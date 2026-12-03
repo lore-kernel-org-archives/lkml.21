@@ -1,79 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307583;
-	b=KHyFn0QACWEF/z+OxsbGtkIQBdyoa7kouZSuvfcm1ZE7fPkvmPXBaoZ6iZw4WOQJl/2+
-	 bhnCczPwTo2OR6YvHeeChOf+jmcYyPypgl1szYrxL1CjroOmuaMu1HgIbk37xYnK9lDu8
-	 KuT6g/vgrMiJHlby8JepGxlewauPgATqJIAM8UTBLcJ6cRsi7N+Fu6ze4wHKyCVJk/wv1
-	 YHwDh6wZxK5nVv9E+XXOr40Y5Fqy8f/Pm4pzzU2dLSnDHeVZ5NqhCWW4mdhTjSS4RzXV0
-	 EjCK+HlSRsB6QhbDIv0A05954uyqMh3Wv3XxBndh8WLh7C5JtMbUQKZ4D5M8Z1rtJRQ==
+	t=1796307593;
+	b=R8qO04WVXHA0Dlb4/u75jnkbwM1ncEdFVtM9nxvNmMrxnzXOxDMPiZOoKM1AeIX3whtL
+	 jWyVqYXy7katGejNH5ebOHM6IrZTc80ym67WUq1efj/H4ZxBn5/ZZsZGw9PDdIYA8b95i
+	 qf6YiZvEfaB1QfAqYCtFsn7w9LOI3zIc5Slj2qghpw3dyXZzD9qmk7LvQXhI91FsEbVjc
+	 AdG39yz1QYQehrS8G783VdvpCpx4uU2CptligHJeSjj4WbH4w/f5Jd1ROTioTSiDx+PPE
+	 7V6OXmPhSznH5r0Z9Iud0lDJ3vX1+1wzq0O3h7A5mpVoRDsvSpQc5MOB3Z6JyA4bRyw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307583;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=WCOowS1wmFKSbLweqq2fO+drGE0kByxdV5srNLAUDwg=;
-	b=J1nyn1ys5JjCjIyovblWVxS+pEHl+PtWapAz7/iO1z6CGWxVgzA5h5of9QngxTlq/+fq
-	 e87zisRoSZ+2RMFkP9+yRurJ484LnHS2714t4upxQZyJLu9LLTMVnFj50TdfmgZ4FasAy
-	 T7fjBxslkT814V91KJ7K93k4AwtTISxZLkXRXMd7HLLXkO59CzAqZvU+wT22sibRNO3lN
-	 O5VIWZ+LnkYKxseG2tc/gu1lB9+h7ks6xbDUaZ8/744RcynKAXxsmOcgg6Vx8TFUQFjdO
-	 ul0L3Zyhx52stmFtw9XD/3xuU+QkxvhkOOZS7uMzIvzOezOtuUg7rMJVK1+NL5jge0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307593;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=3G6JnAz4XLzI1V/CH9yMpCWCQim/LsQfyv0PrzKbw+k=;
+	b=vYBPpqleBV5KkaPVyqBOGP+f0m2bizp20K8BRRfkBC+qiiybys+XosGLDOd+hK5/w7XJ
+	 0jHEN354/vLkGQ7gPiieaL/QhjaCyM11HD1Jh/CtWZAehi1/oaGeDL9IhiTH07WIyO5B6
+	 wzImGWSBvTSdWMK/sVzUYXb8wLRnNL1s37padxziCK+JoyyiQfBFQvy4EVyAWCRla1/kb
+	 7eycfa6madq0vDgB5oKQC5yi1DoTzGkms0VFco4JL4X1kaQ4SNz6MfeyGYcq5ADp4/uTF
+	 hTCyUc51MVPQV2ZeWx2U0FQ/d1TBrmLdNyFZeu8u/bXpThLJBwh4dMqNnbyw1TBgbmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjFcDTgU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1rGcWbzl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b="JxdSUh5/";
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1A71606A322;
-	Thu,  3 Dec 2026 14:19:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75C25606A335
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:19:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75C25606A335
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BjFcDTgU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2FEFA1F00893;
-	Thu,  3 Dec 2026 14:19:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307583;
-	bh=WCOowS1wmFKSbLweqq2fO+drGE0kByxdV5srNLAUDwg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BjFcDTgUiNvIVX0YfR3WSQfPyO6CnDEchUdhYBW9I3zxWRqpViSv6DX6BEYY4569M
-	 kaBp7wQKtTCfSSDWI3C96r1OyFecyYD3hNkPPU3fN5+lqCrv7WGN+OnvFuG3oD5OhL
-	 X1gWrl9w1fIZpvVufW9vrvK6qt0NRJD7O6xEY2co5+ZMlTW0FKIIzQ+giOu7lnASwv
-	 pv9NJoDPJMCPLfTrjj6jt+ALR9YgVn+3gu6L6Hl+XagS/YwzitkDZ3yF5SoCSTcAhP
-	 sPQ7/YYGocUBQ8aO9rs9JdT35gW7jrmckVgrpmt5k2gzPklsiMf8kfYI98kh1fLvF7
-	 qVPj6p8+JtSiQ==
-Date: Thu, 3 Dec 2026 16:19:28 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: linux-mm@kvack.org, Adrian =?utf-8?Q?Barna=C5=9B?= <abarnas@google.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Andy Lutomirski <luto@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
-	Borislav Petkov <bp@alien8.de>,
-	Brendan Jackman <brendan.jackman@linux.dev>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	David Hildenbrand <david@kernel.org>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>,
-	Huacai Chen <chenhuacai@kernel.org>, Ingo Molnar <mingo@kernel.org>,
-	Kevin Brodsky <kevin.brodsky@arm.com>,
-	"Liam R. Howlett" <liam@infradead.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michal Hocko <mhocko@suse.com>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Russell King <linux@armlinux.org.uk>,
-	Suren Baghdasaryan <surenb@google.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Vlastimil Babka <vbabka@kernel.org>, Will Deacon <will@kernel.org>,
-	linux-arch@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org,
-	linux-s390@vger.kernel.org, linuxppc-dev@lists.ozlabs.org,
-	loongarch@lists.linux.dev, x86@kernel.org
-Subject: Re: [PATCH RFC v2 00/54] arch, mm: create a generic
- set_memory/change_page_attr core
-Message-ID: <axF6cBIo90Xpdbqr@kernel.org>
-References: <20261126-generic-set-memory-v0-1-v2-0-723f1e33c3d8@kernel.org>
- <20261203111354.77590C3c-hca@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=1rGcWbzl;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=JxdSUh5/
+Date: Thu, 3 Dec 2026 15:19:49 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1796307590;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3G6JnAz4XLzI1V/CH9yMpCWCQim/LsQfyv0PrzKbw+k=;
+	b=1rGcWbzlhROiM8VK/2uP4xBLD+2+uk0Sfbr3kkRRq+mvjtoMlCnQ3dRYJmgQqyYxz/71SA
+	pn1zid16stHKZT8Nd9YniYbyaVy8uKkcJw5eMOEp1XynTZYMH5puxNtUPii3F3RwrVW15E
+	2ZDwhJxVDf5ctdDQEwSNNsPrLdSyKeaXyXojfHsy83rpNJ+yeN9nXTyTI5CQNmGI1o3r5M
+	GP0/qrMNU30beDEjzzhwdWBO4BPmSDRiAV1tu7xZmV8EhRo0tCQEXo0otkYE3kuC8GE0U0
+	YOrYsm+BLvq4KsDEWbtJYEMN4dmpNbtltTuiaJTTpkWdyq7/BiDbmBU3y8eHKQ==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1796307590;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=3G6JnAz4XLzI1V/CH9yMpCWCQim/LsQfyv0PrzKbw+k=;
+	b=JxdSUh5/MDZHecmBy+Acoser6S1L1TA1TbWHbHD4Px1s5Y2YAMfYzLh/aB7rNxuA+XGm+R
+	AxUqIm6lrajgAZDg==
+From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: Karl Mehltretter <kmehltretter@gmail.com>, linux-kernel@vger.kernel.org,
+	syzbot <syzbot+6835d5c11145e4f77057@syzkaller.appspotmail.com>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Ingo Molnar <mingo@redhat.com>, Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>
+Subject: Re: [PATCH v3] sched: Reset cpumask if __migrate_task() failed for
+ migration_cpu_stop()
+Message-ID: <20261203141949.JSxiFc7A@linutronix.de>
+References: <20261120171658.Cf9qIU-Y@linutronix.de>
+ <20261125172018.GD2668564@noisy.programming.kicks-ass.net>
+ <20261125193735.qrxCdHTx@linutronix.de>
+ <20261126104049.GC49833@noisy.programming.kicks-ass.net>
+ <20261128172430.69629-1-kmehltretter@gmail.com>
+ <20261202144240.GG2668564@noisy.programming.kicks-ass.net>
+ <axDIghJxSZK_eoV2@gmail.com>
+ <20261203130519.GC677025@noisy.programming.kicks-ass.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,38 +89,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261203111354.77590C3c-hca@linux.ibm.com>
+Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <20261203130519.GC677025@noisy.programming.kicks-ass.net>
 
-On Thu, Dec 03, 2026 at 12:13:54PM +0100, Heiko Carstens wrote:
-> On Thu, Nov 26, 2026 at 01:14:13PM +0200, Mike Rapoport (Microsoft) wrote:
-> > With the generic CPA core in place it would be possible to:
-> > 
-> ...
-> > - enable collapse of large mappings on arm64 with BBML3 and on s390 and let
-> >   them use EXECMEM_ROX_CACHE
-> ...
-> 
-> I just sent a series, which (hopefully) adds all the missing bits and
-> pieces so s390 can use EXECMEM_ROX_CACHE, and enabled that too.
-> 
-> As I understand it you will start (more or less) from scratch?
+On 2026-12-03 14:05:19 [+0100], Peter Zijlstra wrote:
+> The below patch boots without burning the machine down.
 
-I'm waiting to (hopefully) hear from more people, but, yeah, I'm leaning
-towards starting with a fresh core and moving architectures to it one by
-one. 
- 
-> In any case I would pick up the s390 related patches from your series:
-> 3, 4, 5, and 45.
+It seems to work, I don't see any fallout.
 
-Yeah, they are independent and 3-5 actualy fix some corner cases :)
+=E2=80=A6
+> @@ -11326,7 +11314,7 @@ static int sched_non_preferred_cpu_push_
+>  		update_rq_clock(rq);
+> =20
+>  		if (task_rq(p) =3D=3D rq && task_on_rq_queued(p)) {
+There is now a=20
+	!is_migration_disabled(p))
 
-> Depending on your feedback with respect to set_memory_rwnx() maybe 46
-> too.
+here in tree as of rc5
+> -			struct rq *dest_rq =3D __migrate_task(rq, &rf, p, cpu);
+> +			struct rq *dest_rq =3D move_queued_task(rq, &rf, p, cpu);
+> =20
+>  			if (rq !=3D dest_rq)
+>  				schedstat_inc(p->stats.nr_migrations_cpu_non_preferred);
 
-Let's keep set_memory_rwnx() for now. 
-
--- 
-Sincerely yours,
-Mike.
+Sebastian
