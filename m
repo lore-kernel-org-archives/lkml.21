@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.99
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286838;
-	b=3Cs4Vq+aJTPG6V1pyRmtVTdtJGCRPCq3hnJch0bfoBka1m6YIPq93VXnNYs3iK4BDhK9
-	 BFbNgYe33IUzSc1VV5c1zCJDLdgjTwjZf0t8bMDdqT6dJPBvuVf+sq7r3POQ9Rj6Oz1T7
-	 I3GaWJ3NfzsV6paGBVdn/kS4jPaSLKhZYKmTnsMYkN5piTZV12Nodob6EWGrY0b1lMBMK
-	 wXi7GZhEQRmDhK3brGEnzYJBmhJC2iCvEyTai3ewcZTvCSBziVG4fP8r579i2onClTUvM
-	 Nd06Nde24zWSsaMfNBmiM8ikpUc/0ffzJfZF68OWUFs5N4straKTfGMhMahDrPXtzdg==
+	t=1796286834;
+	b=FGzq0vRAMPnkpmPutjONxrCB5RTKovp27GyQg3bGoytbSMro3XPb6TamGXUkfQ3Rz2d6
+	 s3HGazdrUYfokPfAzL/Wx44LnshdNfGqzF7tjwZvG/GEVMSg7FyHHkHr3VZ8iV5ej4FXo
+	 6KWi9+SLUhWI9q61nXfAy7sLkWjkjMi1H2e2YZQ7ICuXktLsfiAH+RlrCRrwJyCHURPma
+	 /J/7FXsQIru2h6Di/FYOU9ZBTJLhLK178t+oUQMEMRxp+98N0D/ctSQjkK4X1TXLpZiQd
+	 hGX5mWmkphwuFSTLsewtSb4gXY1fHGmRborx3YMxZ97o4q5GlqIOQ0z5qnha5bq0ywg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286838;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286834;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=CLg93UKxkoxSvI2/nsmX4VXtyQ51ttgXadAqY4Y+zWA=;
-	b=5mgAeT/Q5+o+qBOMUlbR37uL2udnF8E7lSRmAfha8+1SW0vmO20+wnBKUMzQj3OqUuB2
-	 MjmzZqRAFo48o45aixxAqA1vSGlHMG1FvXTFdOijCXOPVYBUtuIlPnh6VdQ7GQECO7Icr
-	 w3bpuJU/9SvV/6DVAs4x/cYfTja2TjqqiHRrorHjQp9jX3Cm1K6If7jr1l+sIbJ1aoaMV
-	 UlUN2+fRcUlHRexAxCGXmK0eY57QaO/TZFufPhmT0zK3RKPY5Xebo310twLiZZLtQ105C
-	 PaAcnxu+3QYzoyRfvnSIMqSoOb2jXsr6fVJOe47YRaRziPXjjetG1gQ5v28jhp7/lLA==
+	bh=vjpakzZvK8E1j7TZJX00grhmBTlgnq2+1VCvoltA9mk=;
+	b=y1MXCFz5mgWm7WdPUC72lLFbYcq0JuqU0PZAXSpuP0n/lHXdQj/yltoyxVPU0Re2yBUd
+	 4EW8YdyOOQIXoguVPuQwJkscQR1MglLaaHZnBsp5TQPXAjaLm4L047JnSbW0TE+zXRKRJ
+	 CrrLf0UDWHH6BGvwHccENL6h1DcF3lNjEWI5g+eCoONR/uMrJw/Izr7PSfjqrQfKNhfmU
+	 3x7EA2JaQkVGwjxNkfXJcc/gTQ4eX/XSgDu/lt/PSG2R9e+AtSwjKA9JR+aMq7mPow8WI
+	 kiNhZDDqNsoJp1FmDUbLT5UiqXQJFrRKHgQz1K7lqci44u/kWNxDk3/jZ49+asbN0Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hdsDIqXW;
-	arc=none smtp.remote-ip=115.124.30.99
-Received: from out30-99.freemail.mail.aliyun.com (out30-99.freemail.mail.aliyun.com [115.124.30.99])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jY099VfR;
+	arc=none smtp.remote-ip=115.124.30.118
+Received: from out30-118.freemail.mail.aliyun.com (out30-118.freemail.mail.aliyun.com [115.124.30.118])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC92D606A32D;
-	Thu,  3 Dec 2026 08:33:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC92D606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52E7606A322;
+	Thu,  3 Dec 2026 08:33:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B52E7606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=hdsDIqXW
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=jY099VfR
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1796286827; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=CLg93UKxkoxSvI2/nsmX4VXtyQ51ttgXadAqY4Y+zWA=;
-	b=hdsDIqXWXM3yp8QpG7aakfgZsJxVFm1rJ8DcqJ4UBYDj4GYqKfVbL3+PjBBGaDbBrVbajZChEM96p9Ahg7keGFhQewXlfOowwgefoQ6B8KvXFr1d8QCcP2JA5JrNm+fgDSEjA7OhEAlYtjejumTPGptr+3WTkOgNO5z2uFKlkWI=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGDVotN_1796286826;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGDVotN_1796286826 cluster:ay36)
+	t=1796286824; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=vjpakzZvK8E1j7TZJX00grhmBTlgnq2+1VCvoltA9mk=;
+	b=jY099VfR9KbKyuLaSCIPIWzuyv6W7wpXVc4FZEfhlESm34P8tnYN5m1SjHB2Fv4ETL8RUS6NcytIKF2ScX2We9JfY+VybC1NqO+XQLaQ0q7Jfz27E4b2Z+NsoQKC0I3w9wqUNYxSgfMBR/HzrBztVT+0g4cCcuRSYMj3shn4hg8=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=6;SR=0;TI=SMTPD_---0XGDVop2_1796286813;
+Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XGDVop2_1796286813 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 16:33:47 +0800
+          Thu, 03 Dec 2026 16:33:43 +0800
 From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
 To: jassisinghbrar@gmail.com
 Cc: thierry.reding@kernel.org,
@@ -49,12 +49,10 @@ Cc: thierry.reding@kernel.org,
 	linux-kernel@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH 2/2] mailbox: tegra-hsp: Reject duplicate shared mailbox clients
-Date: Thu,  3 Dec 2026 16:33:30 +0800
-Message-ID: <20261203083330.3300442-3-jiangtianfeng@linux.alibaba.com>
+Subject: [PATCH 0/2] mailbox: tegra-hsp: Reject duplicate mailbox clients
+Date: Thu,  3 Dec 2026 16:33:28 +0800
+Message-ID: <20261203083330.3300442-1-jiangtianfeng@linux.alibaba.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261203083330.3300442-1-jiangtianfeng@linux.alibaba.com>
-References: <20261203083330.3300442-1-jiangtianfeng@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,39 +64,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-A repeated request for an occupied shared mailbox changes mb->ops and
-mb->producer before mailbox core rejects it. The original client can
-then use the wrong direction or width, and shutdown may mask the wrong
-interrupt bit.
+These two small patches prevent a repeated mailbox request from changing
+the state of an active client.
 
-Reject an occupied shared mailbox before changing any of its state.
-The check is serialized by mailbox core's con_mutex, and a failed or
-normal release still allows a later request.
+The doorbell patch rejects a duplicate request while chan->cl is live.
+Using the client pointer rather than the channel pointer alone preserves
+retries after a failed startup while keeping exclusive ownership during
+normal use.
 
-Qoder, an AI coding assistant, helped analyze the duplicate-binding
-failure mode and draft this change and description. The submitter
-reviewed the change and is responsible for final validation.
+The shared mailbox patch rejects an occupied channel before changing
+mb->ops or mb->producer, preserving the original client's direction,
+width and interrupt mask.
 
-Fixes: 91b1b1c3da8a ("mailbox: tegra-hsp: Add support for shared mailboxes")
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/mailbox/tegra-hsp.c | 3 +++
- 1 file changed, 3 insertions(+)
+The failed-startup channel-slot lifetime issue is pre-existing and is
+intentionally outside this small series.
 
-diff --git a/drivers/mailbox/tegra-hsp.c b/drivers/mailbox/tegra-hsp.c
-index b1ea2beeaf8b..7902af16433c 100644
---- a/drivers/mailbox/tegra-hsp.c
-+++ b/drivers/mailbox/tegra-hsp.c
-@@ -645,6 +645,9 @@ static struct mbox_chan *tegra_hsp_sm_xlate(struct mbox_controller *mbox,
- 
- 	mb = &hsp->mailboxes[index];
- 
-+	if (mb->channel.chan->cl)
-+		return ERR_PTR(-EBUSY);
-+
- 	if (type & TEGRA_HSP_MBOX_TYPE_SM_128BIT) {
- 		if (!hsp->soc->has_128_bit_mb)
- 			return ERR_PTR(-ENODEV);
+Validation:
+- Independent static review found no High/Medium issues.
+- W=1 tegra-hsp.o builds after each patch.
+- Complete ARM64 Image build; size 44,833,280 bytes, SHA-256
+  f972a099b2da6e801c41d25558c3803af604bdbb1113adfdeda931b6e94e0d28.
+- Fixes tags were verified against full repository history.
+- Final patches have no checkpatch warnings; only the submitter's DCO
+  sign-off is pending.
+
+NOT_RUN:
+- Repeated client, BPMP, startup failure/rebind and IRQ runtime testing.
+- NOIRQ suspend/resume and hardware fault injection.
+
+Jiangtian Feng (2):
+  mailbox: tegra-hsp: Reject duplicate doorbell clients
+  mailbox: tegra-hsp: Reject duplicate shared mailbox clients
+
+ drivers/mailbox/tegra-hsp.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
 -- 
 2.47.3
-
