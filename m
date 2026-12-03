@@ -1,77 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=61.247.196.216
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796296767;
-	b=McCt/BTKauUd+ThnVWtdb1nWEgUAYRNsDkFKlNGAMjgK/b2ZYdBi6bioWZeOzgwTNb73
-	 hEBbI6+iocEKw7PQrSTvSs6p8QxMM4jbslJ9/X5W5sMvp/1WxY8tnndUB8pWG4bt+WJ+L
-	 jEuOoJ9xD5RMzDK1YTn2jvBouOOb5RhWGrFUDYJGVqkgR+mjw5sWJKyHYTPbrsQAqjdxp
-	 opKyT7c0BEOPc8Kvs5Ho17lXP1qZqSTP3u/w/HBb96nN0As3bZIAdAf5GZtigV6YDklz2
-	 alyBRezN4tijiNBg/wGW6Or1Go6V+3UcZtbEu5U54gmxaRqOLD4kyk0ZWC6x7DP7pAw==
+	t=1796296776;
+	b=5tdbdDBQDCO4/tpiBaD1uo2Dy2xGkF/5Iq8oe+dCMmqBv+r6jZaeveS89zeV8irnPEVW
+	 pVdy22xj9VlYuSk3toJxpQ7DL4NVEA5J8sEPLbvoULG6viP7H0OzihQYL7kTwHCof2VQL
+	 rvQz1T6etL/fmgMf5MQGShuQPpwuSiMHt+eSXrofdlP+KvOrdc3rGXE8To+YffECNyEKL
+	 pC4973vr82RqeCSkalaAWCROKX8IReHDeNpzyIBCw0DS8+12iHkSxV/Q06bfRuacdw/s5
+	 llmeQC0tC+lHsQOs9kHn667kkNqYMEvR/oJgnbMNsDcHvh30bfSYe0A2hFLg9iLUP2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796296767;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=0FEcoEF+iUBvsRK+dEyGuntwv9F2YGttvE0yh7GUs7w=;
-	b=4gcv9wVj9QGAK/BQXXpPFq63Rqpv7SUCEZ1IzfRDUSYAQqz/6AVY3lZ/cHa0PwSmGFTh
-	 Pud56FtbA/KyUK0o1yvG2pYX6TUL2LZ5mu1Z+WLuJzfcCaStUWl67wHcggrYEnqXncTFn
-	 8JB5r0XB0oai6psvYCxqkOkkN5mX0V4AZsxj6I+h61nHatM1hX5WIetm6g8guqfR0m8sV
-	 axyB+IlQYlDOl1uxMONHhYdkw1YHvZxvHHU24eLYazu4oF/+4mL1o2TzMMcGd9I5QxMmm
-	 FlDM3b911wIMbWaNIj1YwwGMGBGpSD8RJzekqh+fELT7sT4Ox6n+DTxTxh+VcVOlgoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796296776;
+	h=DMARC-Filter:X-Originating-IP:X-Works-Smtp-Source:Received:
+	 DKIM-Signature:X-Session-ID:MIME-Version:Message-ID:Date:From:
+	 In-Reply-To:References:Importance:To:Cc:Subject:X-Originating-IP:
+	 X-Works-Send-Opt:Content-Type:Content-Transfer-Encoding;
+	bh=x1TK++zaxN9BDN+dCYvyp+BEvE2JICMf/ChaELdbxNI=;
+	b=cZRAL8qrXasjsmdKmbvQtf8kwIA0IZV7nkXNARzdFyXVCupO5Tu3nluMmLz//XzNFSPx
+	 fWp5yyNxxZMXa9hEvVbVb+oN/tgRwFwqcXhYz62uWgEkAMkBlBZbKuxRM0iQLTJ8I6XF3
+	 zXI6T/LXlrG5KV2uji7PmTI5eGqTSQboPjutzAgml6KNxkDYiJDeqQAu+TS3V4+3zuGt9
+	 /yHBb8cuoSz1P+YZBTWlBBkdCu5/eMhVkIO8XDYd3nzmNvWQYgTZufo4bJmUBZA7sys8t
+	 5jMffzV/Q5h4iMtMoXPYqpAIbzmBiETb0n55SSuytSzE8qzJedRHQDFdGG/oZEnfa1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=havsrsAd;
-	arc=none smtp.remote-ip=192.198.163.13
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.13])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=naver.com;
+	spf=pass smtp.mailfrom=naver.com;
+	dkim=pass header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=Vt6AhEEF;
+	arc=none smtp.remote-ip=61.247.196.216
+Received: from mvsmtppost04.nm.naver.com (mvsmtppost04.nm.naver.com [61.247.196.216])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BAE30606A322;
-	Thu,  3 Dec 2026 11:19:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BAE30606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F439606A32C;
+	Thu,  3 Dec 2026 11:19:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F439606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=naver.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=naver.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=havsrsAd
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796296767; x=1827832767;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=0FEcoEF+iUBvsRK+dEyGuntwv9F2YGttvE0yh7GUs7w=;
-  b=havsrsAdPAeFFz3dTUmaHL+zHcbkAsN/VdNGat756iRY4dTX3oWlRq79
-   RH4Api8CsfsBxujtNYzUlpHWhLoq3TTk1s2J7agz0YdD/vjigE28m/BuP
-   VbR+j7Zye6b+G3J/fIfAQrIIsfez3Ec52G+YoCo90vAYqvSNqVfx/pMXa
-   +3Z4dkSuYsU8UtHBpbyQvtmyzXZ2kuunCyQFqtqYYtjGKi++toVd+sYYl
-   VLYrzSE5kCkYwDcNngZrtH1KDETOG8wn3+G2Rdu3o/lMLOfQse1WxkfY1
-   6HHrQRW7Y/0CjJlbXwU4vD2AeUv/JYI8WB30ORRGmDYLHoG09g6VwJJje
-   A==;
-X-CSE-ConnectionGUID: cwu6b3gpRqqIPAhaCIPjPg==
-X-CSE-MsgGUID: ApOK5GkBQOyWSoU8D/Dogw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5224010"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5224010"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa107.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:19:26 -0800
-X-CSE-ConnectionGUID: xbOqYq70SUCUUMlNaD8Klg==
-X-CSE-MsgGUID: KuD5r13PSfmHxuzZNzk5eQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13923910"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 03:19:25 -0800
-Date: Thu, 3 Dec 2026 13:19:22 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Lin Tzu Yang <rongh7426@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>, linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] iio: dummy: free the sw device on configfs release
-Message-ID: <axFQOkZurmA-2USI@ashevche-desk.local>
-References: <20261202101313.944902-1-rongh7426@gmail.com>
+	dkim=pass (2048-bit key) header.d=naver.com header.i=@naver.com header.a=rsa-sha256 header.s=s20171208 header.b=Vt6AhEEF
+X-Works-Smtp-Source: frYrKoMlFqJCpNmXFoKdWHF0
+Received: from nv1s-hmac-real-37 ([10.180.31.91])
+  by mvsmtppost04.nm.naver.com with ESMTP id jYoluXOSRvaWC8XTWLADpQ
+  for <multiple recipients>;
+  Thu, 03 Dec 2026 11:19:27 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=naver.com; s=s20171208;
+	t=1796296767; bh=x1TK++zaxN9BDN+dCYvyp+BEvE2JICMf/ChaELdbxNI=;
+	h=Message-ID:Date:From:To:Subject:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Vt6AhEEF4X8p7LUba/teDcrQPVLXyQepkI99dqhyPT7t7f5aQSERucClqAHLVhRYy
+	 5NgpVZ3GGNkgqBN3xLrOM9TJ/pW9fPyN5UBT7rQYNayMKabtEVPsL46Sp3p6UdXmQE
+	 5+MfRWqYF07qOhpIIS8U0YqDehXWVBSsemdZ7skg0cHxX2uzw/vp3xstw6Uj/wldIE
+	 S1hkxSJZLxUJtu4ibUtS18JDD7l557kdB7YdJdTYxYIxtkl+Xehxqd5VqWAOK6xq7h
+	 Tohng+QVOrQvG1lhIbv/Kj4q52VFsoRKXC7Yc/flm+yItcyG9ZDfxGaaTUqBewatvx
+	 e420Rh9MWmWaw==
+X-Session-ID: 18d037229550f7a358775a82d83db3b0969f6abeadf0f7799b982693e471ddf9
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,29 +59,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202101313.944902-1-rongh7426@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Message-ID: <b03b7612b0387b80fbf979683d8e62fe@cweb004.nm>
+Date: Thu, 03 Dec 2026 20:19:27 +0900
+From: =?utf-8?B?U2VvbmdoeWVvbiBMaW0=?= <forfortuna@naver.com>
+In-Reply-To: <20261203033538-mutt-send-email-mst@kernel.org>
+References: <20261120-virtio-can-ready-v2-0-0defda2af8cb@naver.com>
+	<20261120-virtio-can-ready-v2-2-0defda2af8cb@naver.com>
+	<20261203033538-mutt-send-email-mst@kernel.org>
+Importance: normal
+To: =?utf-8?B?TWljaGFlbCBTLiBUc2lya2lu?= <mst@redhat.com>
+Cc: =?utf-8?B?SGFyYWxkIE1vbW1lcg==?= <harald.mommer@oss.qualcomm.com>,
+	=?utf-8?B?TWF0aWFzIEV6ZXF1aWVsIFZhcmEgTGFyc2Vu?= <mvaralar@redhat.com>,
+	=?utf-8?B?TWFyYyBLbGVpbmUtQnVkZGU=?= <mkl@pengutronix.de>,
+	=?utf-8?B?VmluY2VudCBNYWlsaG9s?= <mailhol@kernel.org>,
+	=?utf-8?B?TWlraGFpbCBHb2x1YmV2LUNpdWNoZWE=?= <mikhail.golubev-ciuchea@oss.qualcomm.com>,
+	=?utf-8?B?RnJhbmNlc2NvIFZhbGxh?= <francesco@valla.it>,
+	<virtualization@lists.linux.dev>,
+	<linux-can@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>,
+	=?utf-8?B?SmFzb24gV2FuZw==?= <jasowangio@gmail.com>,
+	<stable@vger.kernel.org>
+Subject: =?utf-8?B?UmU6IFtQQVRDSCB2MiAyLzJdIGNhbjogdmlydGlvOiBmaXggdmlydHF1ZXVlIHVzZSBiZQ==?=
+	=?utf-8?B?Zm9yZSBEUklWRVJfT0s=?=
+X-Works-Send-Opt: 0rR4b4e4jHwYM6l9+HiTKHmwKNmwFovXFxEqaA2ZjJkaBd9YKBmm
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
 
-On Wed, Dec 02, 2026 at 06:13:13PM +0800, Lin Tzu Yang wrote:
-> iio_dummy_probe() allocates the struct iio_sw_device that embeds the
-> configfs group of a dummy device, but nothing frees it:
-> iio_dummy_remove() frees the iio_dev only, and iio_dummy_type has no
-> ->release(). Every mkdir/rmdir of a directory under
-> /sys/kernel/config/iio/devices/dummy/ leaks it.
-> 
-> Free it from the ->release() callback of the config_item_type, which
-> configfs calls when the last reference to the item is dropped, as
-> commit 8fb20cdf9c86 ("iio: trigger: free hrtimer and loop triggers on
-> configfs release") does for the software triggers.
-
-Sounds correct to me.
-Reviewed-by: Andy Shevchenko <andriy.shevchenko@intel.com>
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+T24gVGh1LCBEZWMgMDMsIDIwMjYgYXQgMDM6MzU6MzhBTSAtMDUwMCwgTWljaGFlbCBTLiBUc2ly
+a2luIHdyb3RlOgo+ID4gKyAgIHZpcnRpb19kZXZpY2VfcmVhZHkodmRldik7Cj4gPiArCj4gPiAg
+ICAgdmlydGlvX2Nhbl9wb3B1bGF0ZV9yeF92cSh2ZGV2KTsKPiA+Cj4gPiAgICAgZXJyID0gcmVn
+aXN0ZXJfdmlydGlvX2Nhbl9kZXYoZGV2KTsKPgo+IEJ1dCB0aGlzIG1lYW5zIGRldmljZSBpcyBu
+b3cgZW5hYmxlZCBvbiByZWdpc3RlciBmYWlsdXJlLgo+IFlvdSBoYXZlIHRvIHJlc2V0IGl0IG9u
+IGZhaWx1cmUgdGhlbi4KClRoZSBmYWlsdXJlIHBhdGggYWxyZWFkeSBkb2VzIHRoYXQ6IHdoZW4g
+cmVnaXN0ZXJfdmlydGlvX2Nhbl9kZXYoKQpmYWlscywgcHJvYmUgY2FsbHMgdmlydGlvX2Nhbl9k
+ZWxfdnEoKSwgd2hpY2ggc3RhcnRzIHdpdGgKdmlydGlvX3Jlc2V0X2RldmljZSgpIGJlZm9yZSBk
+ZWxldGluZyB0aGUgdmlydHF1ZXVlcy4gVGhlIHNhbWUgZ29lcyBmb3IKcmVzdG9yZSB3aGVuIHZp
+cnRpb19jYW5fb3BlbigpIGZhaWxzLgoKSSBjYW4gYWRkIGEgbm90ZSBhYm91dCB0aGlzIHRvIHRo
+ZSBjb21taXQgbWVzc2FnZSBpZiB5b3UnZCBsaWtlLgoKVGhhbmtzLApTZW9uZ2h5ZW9u
