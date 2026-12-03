@@ -1,56 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292329;
-	b=CnBiX6IRQfD2ocxL9GxTHx0UP2kXIk/tVSlF4zNOE+EunWVoS0WzevwcDDXCZNmyRT5Q
-	 rpUpf+6yHt7sJUrXCpgZ2hecgFznNsGvJEXLM36lgwhYm93GaXmFt3C+SIrl4MOS3EEPZ
-	 2HTkVMa5oGC/eFBmkMj1SmIyNNzwnQouoTBA8hhWf5+eONxZMz8XxsezQ6E4iX5YDoMHZ
-	 MImjMT4xeJg1kKy0KCd2cGsFjDuVZY02KKHqinZ0MZTn9LDW0ASjiwO8FkY0DbiJViQeY
-	 ZL65aHUlSdPfAX23hGndxwNCkbbCvemU7VO0t7y+xT7apNjnM+ujyadyCvHyU0mD29g==
+	t=1796292434;
+	b=G0WFtuMDTMV2O8lavIf0k4WoaCmu1Wobq1Dy/wrK6EHyXxTPuaC4gs6nX2pFekh4ojdg
+	 btgrWud/x/SSjzI1mYZkfHQ99zuwFZQEaeKBr57GmYGgFzQB3hw5Msy7ypO0pBXy8Jk6G
+	 hOGkTmBsX86wOkAnHB9ZlfCrIUTdJG0hqQomI2twRgOfbIUAG7Q+Hmp49wAI50O8FkQuh
+	 /r5uTRHNwXoMPk1ZFFT22drzdeJTKgWhmqXvG0XEf3TFlxBQ/u0DSD7g5fOA2UG3/uBZD
+	 +2mCARHYNhuJdpoJBx9YE43mFdu2315iLuAyK22Axys44sL+oWC8krHAKXOtX2YT5Pg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292329;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=QFKlcyxLMt8UB68tfmP+PSqL3WGSMzZKmegXLWkg7/M=;
-	b=cByVGSucMvi1AU8W5Q8K++hexkOpxLGXKWK2m+sYtZ6I6df85ub+tWswYPwd8zYmtSEr
-	 gXunXuLP1+QbPv7rLLDNG0eRCpS6w1ees2avYreTSMNDKtujck0Ei0QhXZH2nbYW39Raj
-	 cCUjgqTnycR75o9+qTLBCirlBvvpCDn8XTON64ccZCDeQqu13ly/eMa4lc3TwN4LGAgSa
-	 LM9Wn3Ap/kBoafuxQRdehUzs9piXpz3xp9RTVkntWdBDorJelk4PMXfJKuWfY8pPV5bwi
-	 OyImeMs3CTo97hRFbHGi4ZecsG/jwgnBFDpqkz+HFsgX47NUGNZapF1opduslLi0DcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292434;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=nom+beawWpn8hPzCB6Uw9xC4iL3T7v+IfC3sBmRYYnU=;
+	b=pr0AcDppWp79fMmrirPFqLh3Igb37NvsZvScWecrMfzpA+4iHKUgNy6Tl3QvfnNRSiTh
+	 nDjZILEEJAyTgYByqmpRBny49Qapcpzzuqv1weOxSQh3buFxl4NkLTIhZK4M3SpmbbDdl
+	 /a/UCpjOs942BXJ4bBStoEfELU+rgbnUo+oTC6XOOLJUQ7lMqnOIeYB+3Zbzad9HCsOIl
+	 msjPemn4bpiKBXUMh6HQ4M4LB3fThlO7fRbppa2Gv+rqLZE2CemiKM2tOyzdTq3+6Hsmk
+	 mccqWVMoqu1ORvVFjZASZUs+QnyDAcezApkHewlzyVNO1QD3KCKEXCh6u2VbeupbivA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxedocomputers.com;
-	spf=pass smtp.mailfrom=tuxedocomputers.com;
-	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=AamhyeRq;
-	arc=none smtp.remote-ip=157.90.84.7
-Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdisPl4h;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD822606A322;
-	Thu,  3 Dec 2026 10:05:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD822606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2109E606A322;
+	Thu,  3 Dec 2026 10:07:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=AamhyeRq
-Received: from [10.10.11.130] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
-	(Authenticated sender: a.erhardt@tuxedocomputers.com)
-	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id C834C2FC0059;
-	Thu,  3 Dec 2026 11:05:19 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
-	s=default; t=1796292320;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=QFKlcyxLMt8UB68tfmP+PSqL3WGSMzZKmegXLWkg7/M=;
-	b=AamhyeRqv7EEdCb+t/Ud0npw+bHgyrQHIFW50jHoMLVh51LlyLiqFxLM2amG+H5FnjtAav
-	Rb75h/inyiGFRT+/ZWAbeOHfNufyu1pRbAoCu61C2t63POrMuZjeGHKeqt4guXLlNGil44
-	sjdyZChzacWgiC4EUzPYz+EzzUMWxGc=
-Authentication-Results: mail.tuxedocomputers.com;
-	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
-Message-ID: <d0a8118c-fd4b-435f-ab66-a41e424edce4@tuxedocomputers.com>
-Date: Thu, 3 Dec 2026 11:05:19 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WdisPl4h
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F2C161F00893;
+	Thu,  3 Dec 2026 10:07:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796292433;
+	bh=nom+beawWpn8hPzCB6Uw9xC4iL3T7v+IfC3sBmRYYnU=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=WdisPl4hiZSFbPF6l1VidN4OqDzJybdT77dsZmUh6xMci/uGURgnwgGWFRwsTtexM
+	 QVnnEh9/Y6bHH/S5H28nh+2qpT+3LfjNspgSUjprmQG6x8XlXlrT8QTn27MahIHbbR
+	 5J2cN2hi3CQO4IGprX6/dg8uluzxhwwca9Wwm5L/VJyCbJiJA75Foht8tx2SVXbDEi
+	 jV8Y8ZaWs/G4pxUSPTKOt46JqKaIpuwfFxHLi/5KD+TM8AtuVKgkYRrb6zn641DjvC
+	 HiQKj7VfLWYTjKIbXekLwUbwjTlMF18nXtIQS+Brta82Y0MG8me6QUbJDWfrykNguM
+	 gfIhqN23A08Dg==
+From: Thomas Gleixner <tglx@kernel.org>
+To: Jelly Jia <Jelly.Jia@cixtech.com>
+Cc: vkoul@kernel.org, Frank.Li@kernel.org, robh@kernel.org,
+ krzk+dt@kernel.org, conor+dt@kernel.org, robin.murphy@arm.com,
+ sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ devicetree@vger.kernel.org, cix-kernel-upstream@cixtech.com,
+ dmaengine@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org,
+ joakim.zhang@cixtech.com, radu@rendec.net
+Subject: Re: [PATCH v5 2/6] irqchip: Add the Sky1 AUDSS auxiliary interrupt
+ controller
+In-Reply-To: <axAQ8Yw7TW0U7p9r@ubuntu>
+References: <20261120053529.371923-1-Jelly.Jia@cixtech.com>
+ <20261120053529.371923-3-Jelly.Jia@cixtech.com> <87ecc0q2im.ffs@fw13>
+ <axAQ8Yw7TW0U7p9r@ubuntu>
+Date: Thu, 03 Dec 2026 11:07:10 +0100
+Message-ID: <87h5guoey9.ffs@fw13>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,80 +65,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 0/3] HID: generic: add LampArray support via
- hid-lamparray helper
-To: Benjamin Tissoires <bentiss@kernel.org>, Jiri Kosina <jikos@kernel.org>
-Cc: Cristian Mazzotta <cmmazzo@icloud.com>, Armin Wolf <W_Armin@gmx.de>,
- linux-kernel@vger.kernel.org, linux-input@vger.kernel.org,
- linux-leds@vger.kernel.org, Tim Guttzeit <tgu@tuxedocomputers.com>,
- Werner Sembach <wse@tuxedocomputers.com>,
- Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>,
- Hans de Goede <hansg@kernel.org>, Pavel Machek <pavel@ucw.cz>,
- Rong Zhang <i@rong.moe>
-References: <20261020-hid-lamparray-v7-0-47418b667b47@tuxedocomputers.com>
- <a718cd15-8206-443f-bb4b-798f54cafb04@tuxedocomputers.com>
- <n4r1s38r-r33s-10ns-23r2-s32qo4n6700o@xreary.bet> <aw7aOP1a0Q5x9l-N@beelink>
-Content-Language: en-US
-From: Aaron Erhardt <aer@tuxedocomputers.com>
-In-Reply-To: <aw7aOP1a0Q5x9l-N@beelink>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-Am 01.12.26 um 15:38 schrieb Benjamin Tissoires:
-> Hi Aaron,
-> 
-> On Dec 01 2026, Jiri Kosina wrote:
->> On Tue, 1 Dec 2026, Aaron Erhardt wrote:
+On Wed, Dec 02 2026 at 20:37, Jelly Jia wrote:
+>>> +static int sky1_audss_irq_request_resources(struct irq_data *d)
+>>> +{
+>>> +	return try_module_get(THIS_MODULE) ? 0 : -ENODEV;
+>>> +}
+>>> +
+>>> +static void sky1_audss_irq_release_resources(struct irq_data *d)
+>>> +{
+>>> +	module_put(THIS_MODULE);
+>>> +}
 >>
->>>> Add a new hid-lamparray helper module and integrate it with the
->>>> hid-generic driver.
->>>
->>> Since this has been sitting around for a while without any feedback by a
->>> maintainer I think it's valid to raise the question whether this will ever be
->>> merged or what changes would be required to get it merged.
+>> What's the point of this exercise?
+>
+> These callbacks pin the IRQ driver module while a child IRQ is
+> requested, preventing the provider from being unloaded while a DMA
+> consumer still owns an IRQ. Runtime PM references do not pin the module.
+> This follows the same pattern as irq-pruss-intc.c.
+
+Ok. I wonder if this should be made generic as that's a general life
+time problem for all modular interrupt chip drivers. Let me think about
+it.
+
+>>> +	/*
+>>> +	 * There is no per-channel pending status in the CRU. Poll enabled
+>>> +	 * children without spurious-IRQ accounting, but retain level flow
+>>> +	 * control so disabled and oneshot-threaded children stay masked.
+>>> +	 */
+>>> +	irq_set_status_flags(irq, IRQ_LEVEL | IRQ_IS_POLLED);
 >>
->> Because maintainers are swamped by all the LLM-assisted patch submissions 
->> that we're being constantly bombarded by. Please be patient, thanks for 
->> understanding.
+>> Huch? The chained handler below ...
 >>
-> 
-> There's that, but also sashiko expressed some Critical and High warnings
-> in its replies. I don't think we should fix all of Sashiko's remarks,
-> but we better tackle the potential leaks with a second pair of eyes,
-> because otherwise there will be more CVEs coming your way :(.
-> 
-> Some of Sashiko remarks are easy enough to respin (uninitialed buf[0],
-> memset to 0 or reset in error path) and allow to have a much better
-> driver. And again, we don't require all of Sashiko's comments to be
-> fixed. Some can be just explained that they are unlikely to happen.
-> 
-> This greatly reduce the work we have to do on each patch series if we
-> (maintainers) don't need to understand every Sashiko complain and
-> analyse the validity of each of them.
-> 
-> Cheers,
-> Benjamin
+>>> +	if (!regmap_read(priv->regmap, INFO_AP_IRQC, &val)) {
+>>
+>> .. clearly reads the pending bits, no?
+>
+> INFO_AP_IRQC at offset 0x54 is an enable register, not a pending register.
+> The hardware documentation defines bits 0-7 as read/write AP DMA channel
+> interrupt enables, with a reset value of zero.
 
-I fully understand that. Thanks for your work and putting in the effort to
-maintain this subsystem despite all the LLM noise!
+Misread that.
 
-The unfortunate situation of this series is, that when I took it over at v4 it
-was apparently already going the wrong direction architecturally (despite being
-functional), but there was no human with experience in the subsystem giving us
-feedback until recently. There is no value in fixing Sashiko's concerns when
-there is something off at a deeper level. Yet, I understand that from your 
-perspective it makes more sense to wait for all remarks to be addressed first.
+> We therefore dispatch all enabled channels and let each DMA handler
+> check its actual status. IRQ_IS_POLLED avoids spurious-IRQ accounting
+> for the expected IRQ_NONE returns. I'll clarify this in the comments.
 
-See the thread with Rong on his recent patch series:
-https://lore.kernel.org/all/46649abf4d02743350f4358ca9ed4adc8be573da.camel@rong.moe/
+Yes, please.
 
-Earlier feedback would have been immensely helpful, especially because I'm
-quite new to this subsystem and this is not simply a regular hid-driver.
+>>> +	/* The parent CRU may turn its clocks off after the child suspends. */
+>>> +	disable_irq(priv->parent_irq);
+>>
+>> This operates on the interrupt which runs the chained handler, which
+>> means disable_irq() is _not_ synchronizing against a handler in flight
+>> on a different CPU because chained handlers do not set/clear INPROGRESS.
+>>
+>> Please explain how this is supposed to be correct under all circumstances.
+>
+> I understand that chained handlers do not set IRQD_IRQ_INPROGRESS.
+> For Sky1, the parent is a non-forwarded GICv3 SPI, and the current code
+> relies on the additional ACTIVE-state check in synchronize_irq().
+>
+> IRQ_DISABLE_UNLAZY ensures that disable_irq() masks the parent.
+> synchronize_irq() then checks IRQCHIP_STATE_ACTIVE through
+> gic_irq_get_irqchip_state(). Deactivation happens in chained_irq_exit(),
+> after all CRU accesses and child IRQ dispatches. In split EOI mode,
+> the earlier EOIR write only drops priority, without deactivating the IRQ.
+>
+> My understanding is that this waits until the resource accesses have
+> finished before suspend or teardown continues. This relies on GICv3's
+> ACTIVE-state support.
 
-Since Rong mentioned in his series that he has his own implementation in a
-local tree that would be a much better fit architecturally, I would suggest to
-pause or even stop work on this series in favor of his.
+So it works by chance and not by design.
 
-Best regards
-Aaron
+> Is there a case in this path that I have overlooked?
+
+I don't think so, but this needs a big fat comment....
+
