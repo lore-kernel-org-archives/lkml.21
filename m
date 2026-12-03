@@ -1,58 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796307973;
-	b=c13AKbci+1YG94hVrEyL3fsWee2vDPrHHmQbpiBpcclzPU6Y0jRgaB3JT0Z/Id+o026c
-	 OBzOo4+ECexnT3WLXXykJS8WSysw14MwgdtcZuhNlq7Z2UKGqrLJw1b/wIcLo58eTq9Tl
-	 13K105oF/FSsE/u+PhKLsA/06+CAFU/9pUGlndAjzJZRkC9mr4VoQtXde+dTGwlgH2rfy
-	 mfY0asfq1uFLnRSGFgNoHebIX5ST3iFA0zo0y3eMOLZmDncvsSKInM2OUrCgKjQsvGMEa
-	 Iom1zUT5teJawjqbEzFHktq9ASS0im6sH+XVHcleCM31wqHvi+kDe8AQ6/c5FkWK1Dw==
+	t=1796307988;
+	b=XwNcR4yizHQcePbjiJfOnw8XhlnxiKPH9OrrXXjZdew3scqZZQQ6WmcsnqSPuCpv8ljd
+	 E43jj/9093U+ve7X1XXa8E85WwD0siYSh0UdaRdYaXVDt1E53HP9ZiwnC5wQfBWnv4uML
+	 Ew2mVDhEB/4BMBJC8egzE/YbiFvNa5wS+ihtS6Xq7fnmDbcda3hVdeB/PRFUIqajpNqoB
+	 Ek0Hh4i1Ki2HkHvNC05QbFxokga7RE9ji5AMQzbPfl8q9lBSsoGCpA1eotXEjR12qa4+e
+	 vaRXOcKMw33gNUtBdT3ytAnxPP1dH+e/Z8x/C8tm42CByhkQ0AP4SsbBwlut8ARqDaA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796307973;
-	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date;
-	bh=v3UxafYWgLdbjIpHhDuxeUn+AyrKbEMdPYZZ2hin4BM=;
-	b=4E96z3pcV7EQ1JoP7KmKoSTTdm4DuTFIUom79END6g+Vrer96JjksHAIkald+X0kOPB4
-	 KZc4ufd+q5+rl97A6M6SzNRzV/fCihu7En+3Tr3ergevRksqlXNZ0Gup2Ifo8ew7uOXiS
-	 h6GD9WbZ64ZeLXtB+xeQK/7tJuQpKK/NuL4pl8GasilVMR9OoMG4VviCFrVNLu11sJdsu
-	 tIDqVNg0hZOebpC0G+jBpa20cDMWINRzWzmkHdIKuidHwJ9+GnWtcQ6vIXucuOjOkRzNR
-	 SCD9R3mTqjCIYdyQ6p/rTrkN86KYy4mcVoWMeSvZg36IUXo4yTtnwP4I2Q0zfigQfXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796307988;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=96nMNz4eBPVfhJs76UQC0+J7jgYW1EUN8RqkSBfXYuU=;
+	b=14LDtYyF4A5zIIynSoPJvoh2MuGBT/qT8/mdB6DxyihKXA0Upg7uKAWLVKET+6tdjr4d
+	 V0fC9wHB2mhjco8BKbxb7YqXgiTyfz0ipbujOf15c4V5saSBG4cJxbhSVpXcJJnxSom1v
+	 1ya9mkgOOx2IGq1VTeKBcWx6I1clXg4Dd04VH1EN4twnfjXPmDFiOE2gn9x8JslLwCcDE
+	 JMrbwtOogrf0jXbD++DC3+2gmsYbFnTTOO6hCXmKsnTMam5I/qf7Zvj/At51OJPixkyxx
+	 6/rax50XITqLfKKVkws5NB3yIvmK/mIWAEUwXRgRZmBr2XNkFb0/BiEcUFzTkApY02Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byJ4uC1a;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UrcUM9t7;
+	arc=none smtp.remote-ip=95.215.58.51
+Received: from mta1.migadu.com (out-51.mta1.migadu.com [95.215.58.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C0FB606A32C;
-	Thu,  3 Dec 2026 14:26:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B198606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 14:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B198606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=byJ4uC1a
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 134B21F00893;
-	Thu,  3 Dec 2026 14:26:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796307972;
-	bh=v3UxafYWgLdbjIpHhDuxeUn+AyrKbEMdPYZZ2hin4BM=;
-	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
-	b=byJ4uC1a3lynQsD1QIx5RPTWfXUBfKM9s60fsaxp9jPh59q0sqhNS0lih/lHfogI8
-	 zVoBk2FAtcUy/d3EYs91ocmJ01YDMO8vDBX9JDUHufVKGtB+Q35/7HHoNIDqrbfrIW
-	 z2dtJ52PzKEaimVeACRiFOoUkUXTHc2OxZClAXrFEzjlxXgJI4JuU7wdS6ncXMkGCF
-	 lnFk5SPohueNT4Ln0JuGkYdLPzAgQLgtQUbolOJWDgFc9T3a+aTMQLzPP/8qvPtAO5
-	 G6b3sg9Of3kWMBW4UtmR48halcAX0iNFsgM3Tc3Gy+tkzEv6XBgp7G+PO1xUiAOOJj
-	 2aFZaPVZdEEPA==
-Message-ID: <sashiko-outbox-247962@kernel.org>
-From: sashiko-bot@kernel.org
-Subject: Re: [PATCH 3/4] mm/filemap: don't drop dropbehind folios with
- interrupts disabled
-Reply-To: sashiko-reviews@lists.linux.dev
-To: "Usama Arif" <usama.arif@linux.dev>, "Andrew Morton" <akpm@linux-foundation.org>, willy@infradead.org, jack@suse.cz, david@kernel.org, axboe@kernel.dk, "Christoph
- Hellwig" <hch@lst.de>, hannes@cmpxchg.org, jlayton@kernel.org, brauner@kernel.org, tz2294@columbia.edu, ritesh.list@gmail.com, chentaotao@didiglobal.com, ziy@nvidia.com, bigeasy@linutronix.de, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, apopple@nvidia.com, byungchul@sk.com, gourry@gourry.net, joshua.hahnjy@gmail.com, matthew.brost@intel.com, ying.huang@linux.alibaba.com, clrkwllms@kernel.org, rostedt@goodmis.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, kas@kernel.org, riel@surriel.com, shakeel.butt@linux.dev, kernel-team@meta.com
-Cc: linux-kernel@vger.kernel.org
-In-Reply-To: <20261202142513.2951661-4-usama.arif@linux.dev>
-References: <20261202142513.2951661-1-usama.arif@linux.dev>
- <20261202142513.2951661-4-usama.arif@linux.dev>
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-Date: Thu, 03 Dec 2026 14:26:10 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=UrcUM9t7
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=fPq2xnPdH0E7yQqlP8WOy11TG6TE8WLMLPP0+q6c4Ck=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796307986; v=1; x=1796912786;
+ b=UrcUM9t7FnuSXIT+S8NOf1WX3rVDGuCtBuqospQhLdBEaDcqhQ1rLuFvXcVX3gTDssyqM9fC
+ 7pFQKBRhFQbrDy1PHhxsTjZUdo9CxAeLSdaYAGh+GVTDQyqtPyTUHXo4izcMk7b4/Y491wgqu3M
+ 95aVqET/rUg9izV5ietzRRoo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0d80a69b2cc2e80c;
+	Thu, 03 Dec 2026 14:26:26 +0000
+X-Mizu-Trace-ID: 0d80a69b2cc2e80c
+X-Migadu-Flow: FLOW_OUT
+Date: Thu, 3 Dec 2026 14:25:43 +0000
+From: Hao Li <hao.li@linux.dev>
+To: "Harry Yoo (Meta)" <harry@kernel.org>
+Cc: Vlastimil Babka <vbabka@kernel.org>, 
+	Andrew Morton <akpm@linux-foundation.org>, Suren Baghdasaryan <surenb@google.com>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
+	Shakeel Butt <shakeel.butt@linux.dev>, Roman Gushchin <roman.gushchin@linux.dev>, 
+	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Muchun Song <muchun.song@linux.dev>, Hao Ge <hao.ge@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+	linux-mm@kvack.org, linux-kernel@vger.kernel.org, kernel-team@meta.com, 
+	"Liam R. Howlett" <liam@infradead.org>, Alice Ryhl <aliceryhl@google.com>, 
+	Andrew Ballance <andrewjballance@gmail.com>, Matthew Wilcox <willy@infradead.org>, 
+	linux-fsdevel@vger.kernel.org, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Jiayuan Chen <jiayuan.chen@linux.dev>, netdev@vger.kernel.org, Kees Cook <kees@kernel.org>, 
+	David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Madhavan Srinivasan <maddy@linux.ibm.com>, 
+	Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>, 
+	Robin Murphy <robin.murphy@arm.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
+	Amir Goldstein <amir73il@gmail.com>, Casey Schaufler <casey@schaufler-ca.com>, 
+	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>, 
+	"Serge E. Hallyn" <serge@hallyn.com>, linux-security-module@vger.kernel.org, 
+	Richard Weinberger <richard@nod.at>, Anton Ivanov <anton.ivanov@cambridgegreys.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Eric Dumazet <edumazet@kernel.org>, 
+	maple-tree@lists.infradead.org
+Subject: Re: [PATCH slab/for-next v2 02/14] lib/maple_tree: specify
+ SLAB_MAY_ACCOUNT for maple_node cache
+Message-ID: <axF70-_7sA3e-82n@fedora>
+References: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-0-7c680f02a734@kernel.org>
+ <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-2-7c680f02a734@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,41 +86,32 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-memalloc-prof-dont-waste-slabobj-ext-metadata-v2-2-7c680f02a734@kernel.org>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue to consider:
-- [Low] mm/filemap: inaccurate Fixes trailer in folio_end_dropbehind()
-  fix
---
+On Wed, Nov 25, 2026 at 09:37:03PM +0000, Harry Yoo (Meta) wrote:
+> Maple tree users can pass accounted gfp flags down to node allocations
+> (e.g. arm64 KVM's smccc_filter uses GFP_KERNEL_ACCOUNT). Specify
+> SLAB_MAY_ACCOUNT when the object may be charged to a memcg.
+> __GFP_ACCOUNT without SLAB_MAY_ACCOUNT will not be allowed.
+> 
+> Path: mtree_insert_range(GFP_KERNEL_ACCOUNT) -> mas_nomem()
+>   -> mas_alloc_nodes() -> kmem_cache_alloc(maple_node_cache)
+> 
+> Cc: "Liam R. Howlett" <liam@infradead.org>
+> Cc: Alice Ryhl <aliceryhl@google.com>
+> Cc: Andrew Ballance <andrewjballance@gmail.com>
+> Cc: maple-tree@lists.infradead.org
+> Signed-off-by: Harry Yoo (Meta) <harry@kernel.org>
+> ---
+>  lib/maple_tree.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
 
-commit fa3358ee2feeec78d1d81bdc2f73fcecfd3a6f0b
-Author: Usama Arif <usama.arif@linux.dev>
+Looks good to me.
+Reviewed-by: Hao Li <hao.li@linux.dev>
 
-> mm/filemap: don't drop dropbehind folios with interrupts disabled
->
-> Forced-threaded interrupt handlers pass the in_task() check in
-> folio_end_dropbehind() but run with interrupts disabled on !PREEMPT_RT,
-> and invalidating the folio turns them back on. ext4 RWF_DONTCACHE
-> overwrites hit this with threadirqs until commit 7d7c9c83c822 ("ext4:
-> complete dropbehind writeback in task context"), and folios marked
-> dropbehind after their writeback was submitted still can.
->
-> Skip the drop when interrupts are disabled. The folio stays cached, as
-> it does when the completion runs in hardirq context.
->
-> Fixes: ae21c0c0ac56 ("ext4: support uncached buffered I/O")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Usama Arif <usama.arif@linux.dev>
-
-[Severity: Low]
-Should the Fixes tag reference fb7d3bc41493 ("mm/filemap: drop
-streaming/uncached pages when writeback completes") instead?
-
-ae21c0c0ac56 ("ext4: support uncached buffered I/O") only enabled
-FOP_DONTCACHE in ext4, whereas the in_task() check guarding
-folio_unmap_invalidate() in mm/filemap.c was introduced by fb7d3bc41493
-("mm/filemap: drop streaming/uncached pages when writeback completes").
-
---=20
-Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261202142513.2951=
-661-1-usama.arif@linux.dev?part=3D3
+-- 
+Thanks,
+Hao
