@@ -1,87 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796318002;
-	b=5OKiYCwprsRUVSDQ2uz/+xnokbs/I9rxtpbkL8CRktBaAH6GSdcp0siVul5EBpavmGlU
-	 XJvUt2tlkC5PACJnqAuPt+uP2vKwRNi1hUTYq3egW0qJ3JGimstSJv+s+n862cOzJe00y
-	 8Hk5UVvdOLXsaYFC7/w1j/SCril1gHVSFNI00wJhLp0LI4UCHemw0+bYZg2+130D8y23A
-	 H2KpW9VErs7uuM9QusyIc8YeWamqPccg6wefqusur4dpPtQ+gV9vDZCKosYB/mm6Q85u/
-	 tz4LHe15RS0WmkBJgwY8GUHDv8ZCkqUtu/BHF8itNgdQoXIVv7YgB7qQFOqzH1kzsng==
+	t=1796318105;
+	b=Tg6HOmYbPZwNcUb+Hbo3by4VlvP5P8vgkLAv8hoSvt7zPaoAYIi5NdCwoowaopbX7F3L
+	 4Zqu3KkurLfe10ceIwE7CfU1t20sDml4hxFSt4Kpsv+ZgNwesOa8Ufdasx8M2xOdOmd8q
+	 K96RBkQzVeuRGHjfeQ1vBEzbBliUXfALxTEn0P6QdhfF0JhOzAbGvAuRbnBZvilNVGAC+
+	 bItR/5Ji7xtFh2OnBIh3jp9TDiZa5fvY6GvulxyhRR1K0BAE1KfZDDYopVmLepnp+bJUY
+	 5VoDWKUahAtZId44oceARapPYTkY+5PCpcW8dLqWZvtz8iZsCsmuqxifrybhGa6m9wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796318002;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=8E+JHuGYAu4pJYUuY1EuXJFtviAA/93NE9EW4M5zY9M=;
-	b=Mx0ZRijolP6aIvdGglE9vuUOn1pLnh9Wp/qP4t5HvlwpaCRrcOPK5I8xmAsB9X3m/BmP
-	 SoM8PLG8qZv3EDGV1ElFbtk2s+meOC7Ij1J3GlU/XKLUtip9mxD4Ca9UvKNbzAHda+C0V
-	 vWdKsXzpb/E3Jnpn5xfxBeTjdEu0NdBiRcm5EHpnyQdQsDgY96LnNHY9HIG8s2hau6Q7z
-	 ysLlMw34Cl4OlPEBiV6VBJY0Ub0NEdLirZ5FXP/DlenZMwJw7+QkH30+tZWKkSwX5aps6
-	 /oZb6vt/QGpfT8JnIBKXe1+abUT/nD8FDPT0AT2UNCN5U5uqPAJ9KUJYCfBUqrcMFQQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796318105;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
+	b=FvmIyFRwxL2cKjwBTm4gssKorvkDyt81CjycD0tousRuePNRLJL9m/FEpi02Ii6RDybi
+	 AUOQ1zcrFHX9no3BxWR3KfSY27cv83bSrWTJ4AYSlmQvpd7C0G2nNn3d0zK0KYIKQHEYl
+	 mIKG9V/i2L7cLVZUNSZFu5uiDICGDFe1reh43eXeRVLtHpJzTlGjj/wT1r9FtlUjiC2Gd
+	 fF7IVi5VGCXMWKTwPk6+LmUbEAP7zNjawV2kSwx1wyzuDuWv/cBuywM+CA6iP09WZfivi
+	 tRs54yvHJ20OOmCdvvArg/tsGNbMp/T7AnF0vxFgCWAnaTKbF+6F0l+5htKFn+ZaIYQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcuoQQxd;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VpII2QBU;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 194C5606A322;
-	Thu,  3 Dec 2026 17:13:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 194C5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 924E6606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 17:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 924E6606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YcuoQQxd
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=VpII2QBU
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-341eff9e381so21785433eec.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 09:15:04 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796318002; x=1827854002;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8E+JHuGYAu4pJYUuY1EuXJFtviAA/93NE9EW4M5zY9M=;
-  b=YcuoQQxdycOCUs2CBmOh8859NB2HTW/N8gyscSRHrcLKRmD8LOJI3lie
-   3f4Oo9BdMbFE2fn3zzFU0lXPyi1v3jrf2XjnvHtr82pckNgs5vkoWfSwz
-   UqT3cGK6viqVzmG36yyWsVCAUlnCjEgBUFXfnhrYSVtqj7RvNQ7t1Gv8k
-   /qmSs2C6gFq64fGv6Z1rYFYQT4VojTZFoj1NUwVV4X4ZocgdnqYTr+t4Y
-   Aog2C4e//SPqVMhltKfxxU8XTCEuCEmoHRX/sve+QubC0G4Un2z0Nv2OP
-   BcvhqCgcyAwcXHQSY63pk0fyEzLGJUzgRMB+d9ThTemesu/IGf+T4NFBE
-   Q==;
-X-CSE-ConnectionGUID: sM8iK2/SSr2LraSQv2+GsQ==
-X-CSE-MsgGUID: Zlym40UHSsWpJKAuoK3Cww==
-X-IronPort-AV: E=McAfee;i="6800,10657,11985"; a="5174340"
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="5174340"
-Received: from fmviesa001.fm.intel.com ([10.60.135.141])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:13:22 -0800
-X-CSE-ConnectionGUID: rg1OgqicQAOQ2A99T72cLw==
-X-CSE-MsgGUID: I7Db99gdSK6l4Lm4BR3Ypg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,77,1794902400"; 
-   d="scan'208";a="14363985"
-Received: from inaky-mobl1.amr.corp.intel.com (HELO localhost) ([10.245.244.115])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 09:13:18 -0800
-Date: Thu, 3 Dec 2026 19:13:15 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Janani Sunil <janani.sunil@analog.com>
-Cc: Marcelo Schmitt <marcelo.schmitt@analog.com>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Ana-Maria Cusco <ana-maria.cusco@analog.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux@analog.com, devicetree@vger.kernel.org,
-	Janani Sunil <jananisunil.dev@gmail.com>
-Subject: Re: [PATCH 07/18] iio: adc: ad4170-4: Fix overflow in sample rate
- fractional part
-Message-ID: <axGjK6SiqLf3lzKd@ashevche-desk.local>
-References: <20261203-ad419x-release-v1-0-18578ab50524@analog.com>
- <20261203-ad419x-release-v1-7-18578ab50524@analog.com>
+        d=google.com; s=20260707; t=1796318104; x=1796922904; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
+        b=VpII2QBUxVl6oP/Ja1DNDUkBjlIkyDfyy5NZFGH+6cyGalEZD0/viyIKTrjB3moiI5
+         I75Y3ZQDoV/Nl/PCVx1mHsALxDJTfWaRRvxg1mnpu+Ft3GcjIcu6L0bByve0/HFC0dBo
+         dpvHiQsKL8mjPL3DbKfj84xHpf0b2oh21Ntc7UG6v8/FswvwBXdl9CxIa/5clXvk5+KU
+         kLMJBZyJdT4+Cy/Tarlu6X4pd/OxD6hUZlekEwdEEI+d7Sr4e7fk0y1YJTDYqq8dKykA
+         DNlX4uf/8Wi9mAosj01CV8CJslCjhp8cmgZoyBIZYrevfKdByP3cPsW/t0j330G0Q3TA
+         AO1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796318104; x=1796922904;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OXUECOg8N0F2thlVcenamPFVmIj/ry9x4PWPD2KOl0A=;
+        b=ULoxTcFTHnr8OgPpHswe1Ozl4E9A7CgCzoeez1N1YYZI4hqUdX5ZhLju2Bkkb+UACl
+         YPNjAZ1J/2M0nGhMcaIzCIfIz8yQnnxzfrPJHDB2kUmmsn5BIbDvVkk0Xtu/5/zltyuN
+         wb2Pmy9HVKJcNv4ZQEDtWusxebEtN37Y01s4dNrf2Eul9B8W2RMTCLMb61sUzkiQIHAv
+         ltWWpaUAh+cLBS726B91TQGkqmP6ZUZDlCoanD273jpuTje1YhB2ugAaK9ZKAo3KoHnv
+         x/Dd0BdTZQJDB0QfV66SgX5YSQc09m6hmJdVXeHkcAjYWoJWwsHM0V7ZUG6D+1i6WEzr
+         7+IQ==
+X-Forwarded-Encrypted: i=1; AL+hErHWJcxG/pDr443EAJNBQRm9tuMH/vtVerg+/MaunyZj0RcGmCXIa9cZClwxoxcu6szDRPO6mGI9OKiujvA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9wwAuuqif9P7AA42g/Q+1aqEx4zSGA+WW5zJFWwT2eE3k/Wd6i
+	AarNzoTOlOqkniJPxFHGdRoqIvFGNbB2OB/O3EYjekpTKPks7xPO0caeXu60h6Nx0j2F5tyrA0y
+	E/sRJjwHgog==
+X-Received: from dlgw19-n1.prod.google.com ([2002:a05:701a:cc93:10b0:1b5:7477:ff02])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:2214:b0:1b5:cae0:473c
+ with SMTP id a92af1059eb24-1b5cae047bfmr3375472c88.33.1796318103441; Thu, 03
+ Dec 2026 09:15:03 -0800 (PST)
+Date: Thu,  3 Dec 2026 09:14:04 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,48 +75,50 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-ad419x-release-v1-7-18578ab50524@analog.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
+Message-ID: <20261203171404.435213-1-irogers@google.com>
+Subject: [PATCH] swim3: Set .owner = THIS_MODULE in floppy_fops
+From: Ian Rogers <irogers@google.com>
+To: Jens Axboe <axboe@kernel.dk>
+Cc: Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
+	Finn Thain <fthain@linux-m68k.org>, Nathan Chancellor <nathan@kernel.org>, linux-block@vger.kernel.org, 
+	linuxppc-dev@lists.ozlabs.org, llvm@lists.linux.dev, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On Thu, Dec 03, 2026 at 04:19:47PM +0100, Janani Sunil wrote:
-> ad4170_fill_sps_tbl() computes the fractional part of each sample rate
-> with mult_frac(), which works in the type of its first argument. The
-> remainder times MICRO overflows unsigned int for remainders above 4294,
-> so the fractional part reported for FILTER_FS 65532 at the 16 MHz main
-> clock is 7.001085 instead of 7.629860. A slower main clock makes more
-> entries overflow.
-> 
-> Compute the fractional part with 64-bit arithmetic.
+bdev_open() calls try_module_get(disk->fops->owner) and bdev_release()
+calls module_put(disk->fops->owner). swim3 can be built as a module
+(CONFIG_MAC_FLOPPY), though it currently lacks a module_exit() handler.
 
-...
+Set .owner = THIS_MODULE in floppy_fops for consistency with other
+block_device_operations definitions and to prepare for annotating
+struct block_device_operations::owner with Clang's
+require_explicit_initialization attribute.
 
->  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc3_filt_fs_tbl[i],
->  				   &tmp1);
-> -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
-> +		tmp1 = div_u64((u64)tmp1 * MICRO,
-> +			       32 * ad4170_sinc3_filt_fs_tbl[i]);
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+Note: Found using Clang's require_explicit_initialization attribute;
+an AI coding assistant helped audit call sites, verify Fixes commits,
+and draft the changelog.
 
-A single line is okay in this case.
+ drivers/block/swim3.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-		tmp1 = div_u64((u64)tmp1 * MICRO, 32 * ad4170_sinc3_filt_fs_tbl[i]);
+diff --git a/drivers/block/swim3.c b/drivers/block/swim3.c
+index a03de4c4d35f..898a5e642c80 100644
+--- a/drivers/block/swim3.c
++++ b/drivers/block/swim3.c
+@@ -1068,6 +1068,7 @@ static int floppy_revalidate(struct gendisk *disk)
+ }
+ 
+ static const struct block_device_operations floppy_fops = {
++	.owner		= THIS_MODULE,
+ 	.open		= floppy_unlocked_open,
+ 	.release	= floppy_release,
+ 	.ioctl		= floppy_ioctl,
 
-...
-
->  	for (i = 0; i < ARRAY_SIZE(ad4170_sinc5_filt_fs_tbl); i++) {
->  		tmp0 = div_u64_rem(st->mclk_hz, 32 * ad4170_sinc5_filt_fs_tbl[i],
->  				   &tmp1);
-> -		tmp1 = mult_frac(tmp1, MICRO, 32 * ad4170_sinc5_filt_fs_tbl[i]);
-> +		tmp1 = div_u64((u64)tmp1 * MICRO,
-> +			       32 * ad4170_sinc5_filt_fs_tbl[i]);
-
-Ditto.
-
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.56.1.839.g22a8290db9-goog
 
