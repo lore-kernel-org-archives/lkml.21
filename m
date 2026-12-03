@@ -1,102 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796334477;
-	b=E9fQCo/hMmzTZNUtOr/ZL3bbsWe4qYyQM/2MgJyuD35GSTXhkYCqYSD1wAxGavPgwZOC
-	 +wA8gOP0C4nj3NBpYxrl0PcVJ8NqZcPji8hCofqziGzQcpyF0QIGa+WfWOtuSeMxsRekJ
-	 nL7NCgC+VJsm2r53c+xZ0XomU7Ea9iUHNeYP1KM0K4eB1IClySLJ7/wSOdfAa09MacNkM
-	 CgbB2Ce9sYe88ulmeS9BTqnMmHSqdcS1Fr3t5oHGAbMI5HD+vjzz2MacY+6cUZjKhYX8H
-	 JN/psFAMKIteC/ElO0GeI3lmbFjfPN0wcWNzkmggwECbktoMwx6zACXk9TSG2Yn2v2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796334477;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=AoenQjYZP9Ot+g2DvGhyiVHkAAoh96+wePVq75BxoEk=;
-	b=NvM2NYbtD3t9V5+OfVjIVPrcg5Ayx/Qbvl2GkNMle152Q80G64LY/k9kbIfPCz0OJwa/
-	 FFWA2a7QqYR071F1sqzjPNeA3ZdtkXktM1R2M4htARfXZx8OYmksxzGeZchoDFBc6jo0S
-	 wbtSS3cTtUnKDQ7HSUm48YzF8dYdY49kY+gYqxQIeBk21Ss88enUwMNNn5FAhjlspuS4t
-	 oc2IVCwfFdYvtFCiTyLRwbfCaKc0V/oaOiuPr4dkkiZx0KNkySGbZaynceP/WKHLlhYt4
-	 mVohi2YNI90T3tFDfCCHNhGz4sCH693bne/3xvh+8cJ6tOKlfsDeID/FQqbf5vH3XUA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDIT8W12;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.46
-Received: from mail-ej1-f46.google.com (mail-ej1-f46.google.com [209.85.218.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796334486;
+	b=l0MR9V4BhYwBq1gwFo+k+UgN+ZgY3sjmVRFAdP6fn5k6AYBpnD3mv4Su9pDJ3joS9ah6
+	 5pXbkIeU5Z+hxmPUYoTAZp7x/aWV+tDCwWkx8o0evXZ1svD2kSGOQ9kDsINFVkhiKrDkv
+	 b2ktHqWd88sdgMmUVmffa4oNd3T5A/V5ZIRnQTtQawZ+JhQjvlruS3r5CcFWV9sYlfgNl
+	 aDcF8DA6opzWEkdhCLu2TkjcQVazjRp/ukJnyelItFsJpYCw1A1HV8kr4hfd572XNbkEt
+	 b2Y+lpncrcOCYuCMauq3on9w5SjoajBwGchY2109IhCiEz8JoVQnw5RsM9r9nWU9BNg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796334486;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=W0Fsa9Eeu337l51cV5nHmzvq/8r7kFkhXtTOWfhjHA0=;
+	b=ucPf6qFZkl3QjBBAchUimNvEv+4ZGRMO6JuQ+3GaZgBeahHBfCDcg7IbxWV5dWVC0oD/
+	 O3Xfqrf8RLi+GrTBHEF9WexlhgXYgLGjSBullUOydc+G2B2ihhf/q501zt4Qeauakv+VT
+	 Upid7HPCGtsOj0eBfUNEYt/3l7ZChtcTFGPWPhAD1g3IOP7q0W7T5A+XK8BaHJU2PUi1L
+	 f8gy/MOs2KMlQ6Wvn0UTpzkt+IMSdv4jQssqnoDhmRDKR5iIeJtd1hv0UWdChhxvDbyVB
+	 z/O2/ZVO+tzgMmfjJFDW7BZjKj+TX9aR1CCDSfqmmzK+9MgkZfnPSAamaKDz/gjoUmg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL43UagP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29A6C606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:47:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29A6C606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D4BD0606A322;
+	Thu,  3 Dec 2026 21:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MDIT8W12
-Received: by mail-ej1-f46.google.com with SMTP id a640c23a62f3a-c50d3ac6b51so262849866b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:47:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796334475; cv=none;
-        d=google.com; s=arc-20260327;
-        b=syuKEmjIsMwwzkmwiqpxUwHDjioP5woxV/rAWsALYLMki883EM5KyGxPmeezqxUJ39
-         UzK+CX50djC8cJshrjeiHMemYftmXud4OXhcx26NW4WFoIDaAGmkPLrvkKj19INtJueq
-         xIhJSN8jnxBSdG3LDa9WKfSNCS7T9JsEAY8F7QjHAXTNOu97ZnKeah2tH+AtB6NVl6Pa
-         ZIjz8LCg5zfke0b7bQPREIP+GEpgqUV2R3JqU3IV1XWg/OH5TC/pwNeeRdiQaaWlXZw7
-         ugm1sDbMRVz1C6Ij0R9TQA9GYyZCq9Gy+yDSKAIWix6/Tn6sa1RNJwv1/w1xTCoBU5uK
-         gYpA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=AoenQjYZP9Ot+g2DvGhyiVHkAAoh96+wePVq75BxoEk=;
-        fh=4a0zqevgqj+FObrclfek6oQ4O+bR6R55/QRkB45LScw=;
-        b=NZ/lL46sIzzT06VIaS0fDAJiTzO8HDKSDIs7ihZSwSgenRA1YlXWY2qt1LrP0HrnGF
-         M4rtEEe4kltLxEfLVhhhI61hD2gV2qwqw+NjBhmopupvWN7bhAHvDfeWgUh4+fe3CpYV
-         Yl62HE4swSaKutHsrx0EDv8/YFb/33eGm6+gqicaes9QDvoA+wGxL9SIaC9Qn8klsdPZ
-         MeRDUbG1RK7FiBLowqcLIowAVDKgugaOWkwqqH8fefapeRjeIs9DWakA76xTN6CIgoeS
-         2wdgSjHBbj53Y1oSL8TINilE28dFwVKXPAfpeTYwY/ipZ5CvhmA2SVQS3T5oJbXPkt37
-         Vuwg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796334475; x=1796939275; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=AoenQjYZP9Ot+g2DvGhyiVHkAAoh96+wePVq75BxoEk=;
-        b=MDIT8W12mA0TGFPCck7QC4eeeEHNl9/yxH+r1jNTzJs+fDsTTkhKH273Ij9atV2Lqq
-         SVYa4c0TcYCOt59NYBEpjy+EpYtzhzMFjeoqA4RXB23WIZlMVcMFdOfsAJbWj7dhncd4
-         WTtYMQaFAc0mJ1MZwOrJipOHgn293MrI2/5i+52UoZ/AcLEsPa2uJS6kmuwEmAZwWJgt
-         A+qI65Jj2dpMM8KN9Qwl+LgkOqSKycrBjCS/H6pvRPiXuGNJwPtet16k6dD18QpFsg9j
-         Qf85AywOlkmG/gS6I2pUkj4P439ZrcAGCzIAP5UpA79n/tJ3Oy5UR4WpwOie8/bs8aqS
-         375g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796334475; x=1796939275;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=AoenQjYZP9Ot+g2DvGhyiVHkAAoh96+wePVq75BxoEk=;
-        b=OmyrMSpKpQXeyl1sckS+aiYKdXeZaKKo3C9OnwrqXGNVsLL5IzNdLDF/b5AHI0Rplq
-         Ad14n1oOrJ3SLYChdrZ2oLOnoXEbqIKX2USg09V/iF3QCccZ0TJBaHl7lmbOroRCAsfz
-         bGVMjTB1RlE6AHd3yt7p1tgJUbJfKoQgBcA7mTPYuDczdAs9/cIyL0crMuBeKGj4bqZ9
-         xgs17XUCEck6Vxe9Nqh2Yj3CNhsjBA1fs1gPHefH4zfClRuIE0PVNA5/B87h7hgAn8im
-         nUEgDMNjHiaCl4o+9BpTSgN/kDskWfVWpw7bUeQPKq6mGnoFq+O27qDZS1h+FCVzSt5j
-         MbnQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrU19USQHGGR3cKCdV7d9fPUAQmCDCcJSAT4s1ELXHoHCnIrHLQbaTvqvLCpHR979UQRCuNT8wVWtvHvA=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/OUkSlEuBwFaHwgwP4C5GtREHiH0A89y6Uo3JiHFU10ubiIB3k
-	QUU9IQIjqm+GQb9hHJ3qXHuPTR0r2XrYN76rg6W2XqjQHVBDjNHrZgB6hs0XLHuvHMkOl4tnlIH
-	iW41aTqW9Tz7H+7kPCk9HAh+FEgF0Imt1PXKLWhsh
-X-Gm-Gg: AZFdTZcdkpzSwWoIPTdxHQhKUGDvG4/XafcDsqdNOly2IjNkwLmXyYizJ2ohDx5K9Tk
-	3mgUP/UyX1dVGSeUH6ay63Iu3dxv3lcVvLbj/lj45vowCkGmNFubo1UO2FgDS9d83GMxlLhE5DA
-	WesExQ4kgQ7bK81g0anCNetni58583P3EHMIgwi1MHHlhNEA1P1ceKohhTS7NEqee/+VY2DxPhY
-	p8Vm/2S10LzdISaUtJLA+51LFFeGAOYFf53PPdsfDh1V37Kt2BqucDepu+hpwTEU1bAgwQnysc+
-	f4mxpRWFOL3EN4PXkmlAIol7ZIcyu8HhlYNvJt+F4Y0eXdr4Rqj/VtcIcGzWPOoYKEFGj5dPA3L
-	jqjMQ1jISllvLb2GpmAHnPBeMnOeSygqlxb6vBBtnZs2clchk1qYb9D1Ji+ltGZbr3UOuWjcBaO
-	7m8MG46nv9LFLQoq0BoqcmTSSFclm2Db00aRvVjoGdC9H7TYwctCtTFDhUMrSSA6fxMlGqLSZgY
-	lejrXs5Pn+0/+Ov/YdhoDvZL1W/kheKTg==
-X-Received: by 2002:a17:907:3e9a:b0:c48:a838:c17e with SMTP id
- a640c23a62f3a-c52490832f1mr282691566b.14.1796334475309; Thu, 03 Dec 2026
- 13:47:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QL43UagP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 637E11F000C2;
+	Thu,  3 Dec 2026 21:48:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796334486;
+	bh=W0Fsa9Eeu337l51cV5nHmzvq/8r7kFkhXtTOWfhjHA0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=QL43UagPVc6C4nxnqFCsII93JQWAAVlwDuANa8JH/QVqNNINxlgcGqq208mI9lDCk
+	 WsplSexjOl5SJBOa3F93+xnJbf+KZTG0zyg+je3UN6s64nzXW+b0DIztVRLI+yHLrA
+	 FrStqcw+zcNGc8XB+loSkuD5gsT+JYwBZN+dg4b0ANs6y0L3Axi9QIzsRd5CNm412N
+	 Atf9ycBYVrWfaxVchlr28YZTgj10U7zA13v2Pdfj1vjcoQ46oUJiAlDDoB1ih6LlKV
+	 o8HR26EPqjt+uEJS4kYCy4WBoVFg8+AXtxXyhjIM7cJDW6CqvqceoFkdWvmeDAwxsS
+	 e8Be3N1qoFcRQ==
+Date: Thu, 3 Dec 2026 13:48:05 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v13 2/5] riscv_cbqri: resctrl: Add cache allocation via
+ capacity block mask
+Message-ID: <axHjlU_vABwrv6OJ@thelio>
+References: <20261203-dfustini-atl-sc-cbqri-dt-v13-0-eaa688b1624c@kernel.org>
+ <20261203-dfustini-atl-sc-cbqri-dt-v13-2-eaa688b1624c@kernel.org>
+ <sashiko-outbox-247572@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,56 +58,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261203212054.2957430-1-jthoughton@google.com> <axHgyvVdj1H76ShL@seanjc-mac.roam.internal>
-In-Reply-To: <axHgyvVdj1H76ShL@seanjc-mac.roam.internal>
-From: James Houghton <jthoughton@google.com>
-Date: Thu, 3 Dec 2026 16:47:17 -0500
-X-Gm-Features: Aa3M54rIxSWJUXk87tlkVc5hTCFT96rx3BVsZjLER7TYt7V-wNN8a4iB8PJAKeA
-Message-ID: <CADrL8HUN9tO_3wOnU0hRWEK6nRJq5bCGWOq2digU9zNy8GTm8A@mail.gmail.com>
-Subject: Re: [PATCH v2 0/4] KVM: Don't let dirty ring resets pass dirty_index
-To: Sean Christopherson <seanjc@google.com>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Peter Xu <peterx@redhat.com>, kvm@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, 
-	syzbot+55eaa971f4924b62c9a5@syzkaller.appspotmail.com
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <sashiko-outbox-247572@kernel.org>
 
-On Thu, Dec 3, 2026 at 4:36=E2=80=AFPM Sean Christopherson <seanjc@google.c=
-om> wrote:
->
-> On Thu, Dec 03, 2026, James Houghton wrote:
-> > Fix a userspace-triggerable WARN in kvm_dirty_ring_push() reported by
-> > syzbot[1], and tidy up the memory ordering and annotations around the
-> > dirty ring indices while in the area.
->
-> ...
->
-> > v2:
-> >  - Rebase onto v7.4-rc5.
-> >  - Selftest: clear the bogus RESET flags after verifying that KVM doesn=
-'t
-> >    reset them, so that they can't race with KVM pushing to the entries
-> >    while the ring is being reaped[2].
->
-> Doh, I was just a hair late in giving an update.  I pushed v1 to kvm-x86/=
-generic
-> this morning, with a few comment tweaks to try to clarify some of the sub=
-tle
-> behavior around updating the index.  Can you take a look and make it sure=
- I got
-> the fixups right (and didn't break anything else in the process)?
->
->   4be77a92049629483a5ef993d7b76f6a7e914573 KVM: selftests: Verify KVM doe=
-sn't reset unused dirty ring entries
->   5510a1d5371805ee0d77876f7f8ae904b792ea33 KVM: Annotate concurrent acces=
-ses to dirty ring indices
->   32299d83582a9f7df297dbc1e3dfed30e009f3cd KVM: Use smp_store_release() t=
-o mark dirty ring entries as dirtied
->   1a56dadc3c69b8ba654f9b12f3397dc7d451a6f8 KVM: Don't reset dirty ring en=
-tries that KVM hasn't pushe
+On Thu, Dec 03, 2026 at 10:27:02AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Medium] riscv_cbqri: data race on cpu_srmcfg_default in
+>   __switch_to_srmcfg()
+> - [Medium] riscv_cbqri: uncached MMIO polling in
+>   resctrl_arch_get_config()
+> - [Low] riscv_cbqri: include asm/cpufeature.h instead of empty
+>   linux/cpufeature.h
+> --
+> 
+> commit 21e413228d8cd3e68495d3d480940fdf4b9ecd1e
+> Author: Drew Fustini <fustini@kernel.org>
+> 
+> riscv_cbqri: resctrl: Add cache allocation via capacity block mask
+> 
+> This commit wires RISC-V CBQRI capacity controllers into resctrl as L2
+> and L3 cache allocation resources and creates control domains via CPU
+> hotplug callbacks.
+> 
+> > diff --git a/drivers/resctrl/cbqri_resctrl.c b/drivers/resctrl/cbqri_resctrl.c
+> > new file mode 100644
+> > index 0000000000000..997dcb0a85766
+> > --- /dev/null
+> > +++ b/drivers/resctrl/cbqri_resctrl.c
+> > @@ -0,0 +1,873 @@
+> 
+> [ ... ]
+> 
+> > +#include <linux/cpu.h>
+> > +#include <linux/cpufeature.h>
+> > +#include <linux/cpuhotplug.h>
+> 
+> [Severity: Low]
+> Should this include asm/cpufeature.h instead of linux/cpufeature.h?
+> 
+> Everything in include/linux/cpufeature.h is guarded by
+> CONFIG_GENERIC_CPU_AUTOPROBE, which RISC-V does not select, so this
+> include expands to nothing.  cbqri_arch_late_init() currently sees
+> riscv_isa_extension_available() only through an accidental transitive
+> include via asm/cmpxchg.h, which could break if those headers change.
 
-The fix is in there correctly, thanks Sean! Your other changes look
-good to me. :) Sorry for the unlucky timing.
+This is valid. I will use asm/cpufeature.h in next rev.
 
-> > v1: https://lore.kernel.org/kvm/20261117212913.3634487-1-jthoughton@goo=
-gle.com
+> > +void resctrl_arch_set_cpu_default_closid_rmid(int cpu, u32 closid, u32 rmid)
+> > +{
+> > +	u32 srmcfg = FIELD_PREP(SRMCFG_RCID_MASK, closid) |
+> > +		     FIELD_PREP(SRMCFG_MCID_MASK, rmid);
+> > +
+> > +	WRITE_ONCE(per_cpu(cpu_srmcfg_default, cpu), srmcfg);
+> > +}
+> 
+> [Severity: Medium]
+> Can this WRITE_ONCE() to cpu_srmcfg_default race with the plain read in
+> __switch_to_srmcfg()?
+> 
+> When a resctrl group is removed, rdtgroup_rmdir_ctrl() calls
+> resctrl_arch_set_cpu_default_closid_rmid() remotely for each CPU in
+> rdtgrp->cpu_mask before sending the synchronizing IPI:
+> 
+> CPU0                                CPU1
+> rdtgroup_rmdir_ctrl()
+>   resctrl_arch_set_cpu_default_closid_rmid(1, ...)
+>     WRITE_ONCE(cpu_srmcfg_default)
+>                                     switch_to()
+>                                       __switch_to_srmcfg()
+>                                         __this_cpu_read(cpu_srmcfg_default)
+>                                           <-- data race
+> 
+> On RISC-V, __this_cpu_read() expands via raw_cpu_generic_read() to a plain
+> dereference without READ_ONCE().  Beyond triggering KCSAN, the compiler may
+> reload default_srmcfg between updating cpu_srmcfg and writing CSR_SRMCFG,
+> leaving the cached CSR value out of sync with hardware.
+> 
+> Reading cpu_srmcfg_default with READ_ONCE(*this_cpu_ptr(&cpu_srmcfg_default))
+> in __switch_to_srmcfg() would pair properly with this WRITE_ONCE().
+
+This is not a problem in practice because update_closid_rmid() runs
+resctrl_arch_sched_in() on those cpus right after the write. However, it
+wouldn't hurt to use READ_ONCE() in the next revision so that it pairs
+with the WRITE_ONCE() as x86 does.
+ 
+> > +int resctrl_arch_update_domains(struct rdt_resource *r, u32 closid)
+> > +{
+> > +	struct resctrl_staged_config *cfg;
+> > +	enum resctrl_conf_type t;
+> > +	struct rdt_ctrl_domain *d;
+> > +	int err = 0;
+> > +
+> > +	/* Walking r->ctrl_domains, ensure it can't race with cpuhp */
+> > +	lockdep_assert_cpus_held();
+> > +
+> > +	list_for_each_entry(d, &r->ctrl_domains, hdr.list) {
+> > +		for (t = 0; t < CDP_NUM_TYPES; t++) {
+> > +			cfg = &d->staged_config[t];
+> > +			if (!cfg->have_new_ctrl)
+> > +				continue;
+> > +			err = resctrl_arch_update_one(r, d, closid, t, cfg->new_ctrl);
+> > +			if (err)
+> > +				return err;
+> > +		}
+> > +	}
+> > +	return err;
+> > +}
+> > +
+> > +u32 resctrl_arch_get_config(struct rdt_resource *r, struct rdt_ctrl_domain *d,
+> > +			    u32 closid, enum resctrl_conf_type type)
+> > +{
+> > +	struct cbqri_resctrl_dom *hw_dom;
+> > +	struct cbqri_controller *ctrl;
+> > +	u32 at;
+> > +	u32 val;
+> > +	int err;
+> > +
+> > +	hw_dom = container_of(d, struct cbqri_resctrl_dom, resctrl_ctrl_dom);
+> > +	ctrl = hw_dom->hw_ctrl;
+> > +	val = resctrl_get_default_ctrl(r);
+> > +
+> > +	if (!r->alloc_capable)
+> > +		return val;
+> > +
+> > +	switch (r->rid) {
+> > +	case RDT_RESOURCE_L2:
+> > +	case RDT_RESOURCE_L3:
+> > +		at = (type == CDP_CODE) ? CBQRI_CONTROL_REGISTERS_AT_CODE :
+> > +					  CBQRI_CONTROL_REGISTERS_AT_DATA;
+> > +		err = cbqri_read_cache_config(ctrl, closid, at, &val);
+> > +		if (err < 0)
+> > +			val = resctrl_get_default_ctrl(r);
+> > +		break;
+> > +	default:
+> > +		break;
+> > +	}
+> > +
+> > +	return val;
+> > +}
+> 
+> [Severity: Medium]
+> Will calling cbqri_read_cache_config() on every resctrl_arch_get_config()
+> cause severe latency spikes under cpus_read_lock() and rdtgroup_mutex?
+> 
+> Every schemata write holds cpus_read_lock() and rdtgroup_mutex while
+> parse_cbm() calls rdtgroup_cbm_overlaps() twice per domain.  Inside
+> __rdtgroup_cbm_overlaps(), resctrl_arch_get_config() is called for every
+> CLOSID up to closids_supported() (up to 4096 RCIDs) before checking whether
+> the CLOSID is allocated.
+> 
+> Because each call runs a mutex-serialized synchronous MMIO READ_LIMIT
+> command with busy polling instead of an O(1) memory lookup, a single
+> schemata write can issue thousands of MMIO round-trips and stall CPU
+> hotplug and concurrent resctrl operations.  Without a per-domain shadow
+> cache, resctrl_arch_update_domains() also unconditionally reprograms
+> hardware even when cfg->new_ctrl is unchanged.
+> 
+> Caching the configured CBM per domain and RCID in cbqri_resctrl_dom would
+> make resctrl_arch_get_config() an in-memory lookup and let
+> resctrl_arch_update_domains() skip unchanged domains.
+
+I don't think this is a practical issue. Ascalon has only 16 RCIDs. I
+don't expect there to be any platform with more than 100. If there ever
+is such a system, then we could implement an optimization at that point.
+
+Drew
