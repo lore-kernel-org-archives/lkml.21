@@ -1,81 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796266329;
-	b=eJ17/3Sq73QlNU+/hLhEoEnx1k0XO/vnecHBIAFWqkPahSxjwFrk1dig196mNAy2R2MQ
-	 9o/wnmTBt8MxPbvuFUylpfamLt+HW3zdGPBCrupR/KvLyBjwbhlElm5BNEcZwdtSkUsV2
-	 Ot9HkbOzBEShmo0j5No9J4E0qm8vrES5zKf39847sMIxKLlv54HflMU+mKc6pH2XXFHD4
-	 oU46jl77II6dxtfKtHn+oTMtY+3+ruz0L7tauFieq0amAhpRMUYSkUanw9M6sGY081X02
-	 THD/AKInoXZu85ppuiCuisc+zrp8VaKFBgq7CW1SrgOj5d0+CXChY5u6+vfns3eZ3ew==
+	t=1796266374;
+	b=W1UB8LUDv2ilVlSvET9cqWzzwQwQEiQm2BiT0XLZsZGzFib4+i5eHaxSaZoCKGrql+M/
+	 rPDtCqcpAbVvwMIFw7JnD6tmW8AX5AMBvwFyLoWfgkXwhJFDsqcFLyM5TsMEWwbkiDtJC
+	 GB6PLUmJhpEanErE0Z3Cg6Te+KrpqPQx5qwlZfvU03IRY9GbhGfZL6c4VZuDt9lRdXwiF
+	 OliNqr+QXvUzXarTolw+q+DQbTrW7Oh6l1+b+KO02u1ueosjp3Ch3b4gajfqQHVstIkyl
+	 CA336GvKqS4/DjYkuelC+dtUBajkN9qsjHYGSKgfhbYrgoXFQoDi9UiiJOhYYnWA1Wg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796266329;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lwcufA1qus2hTBlT/yHgL9MHN/+Pkf//w0AlW+M7/b8=;
-	b=k6LEfD/KnVymFeJt+/lC9nEZ96AInA9b5944ad3xEa7qXrJXnnhrEDfPs0yDDUke6VsB
-	 RHN6hng2LhcdROstXurh8ji7cNQu58l8IpUMfHIjkYMOt/OBwyEF7npjAK44mJ1lYqof4
-	 M1VLjl9xBiXgfJmYuZ0V/1uqy6AjLDFVhOeN7gQfPW3XcXBOmnnJBcq+a44IkH+6bm3jw
-	 974OHseYp1jqVl1Ioq9qElwd5OHTnwnj7a1KtsANVbeQnsgG4OfWZQX2o7IFvT8bWDaDV
-	 Oknqm8UY3Yh6/nnF9o5Qb84m9dtaNjxmJw2OCS+icF6b+5wfYA5nF1TaPL3R7Yc2yUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796266374;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=+SytFZ9R5aUqrIVAYE+kWEG3TiOuJIyk3LUYjl6zoDg=;
+	b=w6aJ7s8cYUR7psPYe/oafXr3/WWs9kQx3qTXCdoAmisd03mboRn5uv0kmauiksNFiECP
+	 mg+UYKFnW4VNRAjvwCnj0eDKsiMpPsgRZ/DO/6Uvara9m/9UhaANR5yg/S3JdyV2dr5JY
+	 Wn0xyTFz5bR7Uf7g1nLDKCu9DvXJUhXaonILusDFOfy2IbaJb4z3ONfWWiguDcZ15I34D
+	 wLH0pQf1PLd1Vgked/1AYemFv6qUlI7Iqrf1/F/fEQQocEjgbKo4lVuFIXC4DPW4Yd6B6
+	 5hYhCF4BU2EkXVm+eYCwRJe/X2kZKKsLEz+kBluN6fQJ0t4tcG2FXDCaM0yRlfCCqfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DpyZnFlP;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oKH1eQAl;
+	arc=none smtp.remote-ip=209.85.210.173
+Received: from mail-pf1-f173.google.com (mail-pf1-f173.google.com [209.85.210.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6393606A32C;
-	Thu,  3 Dec 2026 02:52:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6393606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64730606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:52:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64730606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DpyZnFlP
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oKH1eQAl
+Received: by mail-pf1-f173.google.com with SMTP id d2e1a72fcca58-8b3577deeb0so6185282b3a.3
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 18:52:54 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796266329; x=1827802329;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lwcufA1qus2hTBlT/yHgL9MHN/+Pkf//w0AlW+M7/b8=;
-  b=DpyZnFlPzz3nEnL4ISfeJLD35WYufDHlruRIZSsQxmQBlvezDqx8Bsum
-   E9vTuHAYKGjkWuHGLpcwE/oOjYc8xhTbsgwqKjvaIJla6OJOxxRYjaQCy
-   NMSj7xG9rzc2DXHVbu+g3siSBOvs3Xlj4S+oYoCorR3Acn3UMjhG13duT
-   ncrBOaPYzyS7h0tyD2nBAPCp0D9zuChRRorpgUAxhQey/FNZeg/V0HIeA
-   vBfmmOOImRDycXR/5q63GQinTLAMiRs70DLJMONdbYCLQYtwImCX1f5N7
-   /I2WuRzF4ftxOT9kVqdLA5B+fBoAHhGglrRTu/Q6XuRlb2NX1tluKAvDz
-   g==;
-X-CSE-ConnectionGUID: kU3W8I+ZQM21kf40pGG9FA==
-X-CSE-MsgGUID: DBL1OBVaR7e1bnKPPBct3g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5207122"
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="5207122"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 02 Dec 2026 18:52:08 -0800
-X-CSE-ConnectionGUID: q42+ofbCRvO82Ol32axWrQ==
-X-CSE-MsgGUID: 9y59+s5bTjarb113nKUg6w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,247,1787036400"; 
-   d="scan'208";a="14002442"
-Received: from lkp-server01.sh.intel.com (HELO 0caa9d2d175c) ([10.239.97.150])
-  by fmviesa006.fm.intel.com with ESMTP; 02 Dec 2026 18:52:05 -0800
-Received: from kbuild by 0caa9d2d175c with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xYwvS-00000001gll-0X6I;
-	Thu, 03 Dec 2026 02:52:02 +0000
-Date: Thu, 3 Dec 2026 10:51:45 +0800
-From: kernel test robot <lkp@intel.com>
-To: han.junyang@zte.com.cn, andrew+netdev@lunn.ch, davem@davemloft.net,
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
-	horms@kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org, han.junyang@zte.com.cn, ran.ming@zte.com.cn,
-	han.chengfei@zte.com.cn, zhang.yanze@zte.com.cn
-Subject: Re: [PATCH net-next v7 1/2] dinghai: add MSI-X interrupt pools
-Message-ID: <20261203104704.ZrYQAe8h-lkp@intel.com>
-References: <20261202232629423IClgIi_V1HMg3FsUgAUla@zte.com.cn>
+        d=gmail.com; s=20260707; t=1796266373; x=1796871173; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+SytFZ9R5aUqrIVAYE+kWEG3TiOuJIyk3LUYjl6zoDg=;
+        b=oKH1eQAlmA05+aH8Kk8aPS6Ec0mpGYc7yRu6gOZKydkUfSyXQFZtabzbcv3dfT4NYb
+         jKlGhir56tKV9hwbXcl5iQLxDy0X1KiZkDJMlcRAQrSJhPQCdbB5oRl6Z86+QZpwHK8i
+         j8BQFTiLsBFdvMjCJtA81kXxmdLookG1GV/Q8O7LCqRDKwo7U/pwX6shRHDRdtteRFdI
+         97B1lHZ+bufFyz8j2wtZJNv+g7JEFXNY1uKOiwB5jWtj2V+AgupY5HZqb7VhAYWiz1Mo
+         h3n2sEw9JwRHAMzHdij1dw/EHhgVRyI6Mb4vByeI7vQrqWtBVjcxvRZbjGWKwY/T5B1j
+         5l9Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796266373; x=1796871173;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+SytFZ9R5aUqrIVAYE+kWEG3TiOuJIyk3LUYjl6zoDg=;
+        b=eWYa/yznbgsgu9oiZUlkQvMMofebYxoKq37S7e4RbfmQyn6Rzy2ggjstOGnyYYuJrZ
+         mlPXpJyHYNmmIVaSW/wwCGYV3ktl+QZ80WCp1MRGAQgbDN/6tbIjWQtrSA5k4erKQzXx
+         njt2U2Yw868R01lOlK3SPSP9ggndWNs0A2lVB5HR1lvn74qk6+e525CM5eQRMqDe0xXk
+         HdmFDB8sEMjazmVxeplPTowQpLqA7b2xKkdZG9iTOeH/nKSvZ8L9Og5KU+LcU8FlpKtv
+         rtHQ2C+rHlM8wcbU4ddI0Hw2hxLSPfBauyXrK66ypYZiGZUjelBLzJvLhxF0U9T9y1aJ
+         lXHA==
+X-Gm-Message-State: APuU4Z/MTAhSYpeG+L4Bhbl32inOFxJicowsX3Pzv3kX2alVSl4PBDx7
+	XOt+ZC7U3e1LXGkauORdsRojvPfVFMKthXL2iVT+GT9Ko25h4DpLYkDf
+X-Gm-Gg: AZFdTZdm6jwNsZEvUWeEljZQjELbWZuBbvXxJFNidNxpNZ/n+ZlbW0nBKvXRym1nivw
+	yTOMkfbgLyfy7WDDJKlaQnT6AqeGa6MnMAwbiJ4JFaupVzMIiEuAaao/qSiLkhpDThxSRn6erKV
+	9c31CNwbKtX9IFX54p2imlV4JYYyjo9ARqfrc699r/+XgS/Ut90pRaJ/Ex7fGigJZgayq76nJzC
+	NV+hnZWLDMxlpQ+nhp4oahPzLJr6CPa9TdnhqOSTN1H4ZBGyM4NDs3yaqhM6qUP6XFVDaKTB7Mc
+	iZaQQooZgMVsu5fBUvFzmDFIR4V6CE5UgQxJysNY7Tgz79fHc25/HG+LRpHAiC11r3JUhJCaShs
+	b2fOXqlXfOyhuM2jRuuAfqnP/8H7kDtma3RuUD2h9iKOKbEeRbElfvn+iCGiURUQQC5fSNF6/io
+	DMA8xcJAYC9OiMFbs2hugSTcDdHv5NyTO2u90uuRzOj5m/3HiitGCRdpe2ZMsf2C30nmainSaqp
+	yntLQPZxq8ACuGKNOwGtcSWqVd+z+Avb+a6GSMlpRnQDAHT6uv6z+9dn6IymSHb8Wo122M1talk
+	8e2dNL13GuwAD+EyeWC982H2HvtYDVGPIRGv9DTV9f9QJNIlDSW7E37iGEwEXxiPIeiOPkG0E4a
+	6ldGpH5M7Ckp8RokzBz8=
+X-Received: by 2002:a05:6a00:21d5:b0:86a:c062:8af2 with SMTP id d2e1a72fcca58-8c8792a48f1mr37224337b3a.3.1796266373495;
+        Wed, 02 Dec 2026 18:52:53 -0800 (PST)
+Received: from localhost ([211.249.71.105])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c873f16b41sm22845141b3a.56.2026.12.02.18.52.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 02 Dec 2026 18:52:53 -0800 (PST)
+From: Jaewon Jung <jaewon8868@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH] tracing: Make event_enable_count_probe() count atomic
+Date: Thu,  3 Dec 2026 11:51:46 +0900
+Message-ID: <20261203025249.2117813-1-jaewon8868@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,141 +95,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261202232629423IClgIi_V1HMg3FsUgAUla@zte.com.cn>
+Content-Transfer-Encoding: 8bit
 
-Hi,
+Concurrent callbacks race on the plain count read and decrement.  This can
+lose updates or turn 0 into -1 (unlimited).  Use atomic64_t and cmpxchg
+for the decrement.
 
-kernel test robot noticed the following build warnings:
+Fixes: 3cd715de2611 ("tracing: Add function probe triggers to enable/disable events")
+Signed-off-by: Jaewon Jung <jaewon8868@gmail.com>
+---
+ kernel/trace/trace_events.c | 24 +++++++++++++++++-------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-[auto build test WARNING on net-next/main]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/han-junyang-zte-com-cn/dinghai-add-MSI-X-interrupt-pools/20261202-232629
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261202232629423IClgIi_V1HMg3FsUgAUla%40zte.com.cn
-patch subject: [PATCH net-next v7 1/2] dinghai: add MSI-X interrupt pools
-config: um-allyesconfig (https://download.01.org/0day-ci/archive/20261203/20261203104704.ZrYQAe8h-lkp@intel.com/config)
-compiler: gcc-14 (Debian 14.2.0-19) 14.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203104704.ZrYQAe8h-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203104704.ZrYQAe8h-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
-   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_async_channels':
-   drivers/net/ethernet/zte/dinghai/en_pf.c:507:24: error: 'ZXDH_VF_ASYNC_CHANNELS_NUM' undeclared (first use in this function)
-     507 |                 return ZXDH_VF_ASYNC_CHANNELS_NUM;
-         |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:507:24: note: each undeclared identifier is reported only once for each function it appears in
-   drivers/net/ethernet/zte/dinghai/en_pf.c:509:16: error: 'ZXDH_ASYNC_CHANNELS_NUM' undeclared (first use in this function)
-     509 |         return ZXDH_ASYNC_CHANNELS_NUM;
-         |                ^~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_irq_pools_init':
-   drivers/net/ethernet/zte/dinghai/en_pf.c:514:58: error: 'struct zxdh_core_dev' has no member named 'irq_table'
-     514 |         struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
-         |                                                          ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:517:16: error: implicit declaration of function 'zxdh_irq_pool_alloc'; did you mean 'dma_pool_alloc'? [-Wimplicit-function-declaration]
-     517 |         pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
-         |                ^~~~~~~~~~~~~~~~~~~
-         |                dma_pool_alloc
-   drivers/net/ethernet/zte/dinghai/en_pf.c:517:14: error: assignment to 'struct zxdh_irq_pool *' from 'int' makes pointer from integer without a cast [-Wint-conversion]
-     517 |         pool = zxdh_irq_pool_alloc(zxdh_dev, 0, zxdh_pf_async_channels(zxdh_dev),
-         |              ^
-   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_irq_pools_destroy':
-   drivers/net/ethernet/zte/dinghai/en_pf.c:531:17: error: implicit declaration of function 'zxdh_irq_pool_free' [-Wimplicit-function-declaration]
-     531 |                 zxdh_irq_pool_free(pf_irq_table->async_pool);
-         |                 ^~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c: At top level:
-   drivers/net/ethernet/zte/dinghai/en_pf.c:534:5: warning: no previous prototype for 'zxdh_pf_irq_table_init' [-Wmissing-prototypes]
-     534 | int zxdh_pf_irq_table_init(struct zxdh_core_dev *zxdh_dev)
-         |     ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_irq_table_init':
-   drivers/net/ethernet/zte/dinghai/en_pf.c:536:49: error: 'struct zxdh_core_dev' has no member named 'irq_table'
-     536 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                                                 ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:544:14: error: invalid use of undefined type 'struct zxdh_irq_table'
-     544 |         table->priv = priv;
-         |              ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:547:29: error: 'ZXDH_VF_VQS_CHANNELS_NUM' undeclared (first use in this function)
-     547 |                 total_vec = ZXDH_VF_VQS_CHANNELS_NUM +
-         |                             ^~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:548:29: error: 'ZXDH_VF_ASYNC_CHANNELS_NUM' undeclared (first use in this function)
-     548 |                             ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
-         |                             ^~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:548:58: error: 'ZXDH_RDMA_CHANNELS_NUM' undeclared (first use in this function)
-     548 |                             ZXDH_VF_ASYNC_CHANNELS_NUM + ZXDH_RDMA_CHANNELS_NUM;
-         |                                                          ^~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:550:29: error: 'ZXDH_VQS_CHANNELS_NUM' undeclared (first use in this function)
-     550 |                 total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
-         |                             ^~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:550:53: error: 'ZXDH_ASYNC_CHANNELS_NUM' undeclared (first use in this function)
-     550 |                 total_vec = ZXDH_VQS_CHANNELS_NUM + ZXDH_ASYNC_CHANNELS_NUM +
-         |                                                     ^~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c: At top level:
-   drivers/net/ethernet/zte/dinghai/en_pf.c:572:6: warning: no previous prototype for 'zxdh_pf_irq_table_destroy' [-Wmissing-prototypes]
-     572 | void zxdh_pf_irq_table_destroy(struct zxdh_core_dev *zxdh_dev)
-         |      ^~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_irq_table_destroy':
-   drivers/net/ethernet/zte/dinghai/en_pf.c:574:49: error: 'struct zxdh_core_dev' has no member named 'irq_table'
-     574 |         struct zxdh_irq_table *table = &zxdh_dev->irq_table;
-         |                                                 ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:576:18: error: invalid use of undefined type 'struct zxdh_irq_table'
-     576 |         if (table->priv)
-         |                  ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:577:48: error: invalid use of undefined type 'struct zxdh_irq_table'
-     577 |                 zxdh_pf_irq_pools_destroy(table->priv);
-         |                                                ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:578:21: error: invalid use of undefined type 'struct zxdh_irq_table'
-     578 |         kvfree(table->priv);
-         |                     ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:579:14: error: invalid use of undefined type 'struct zxdh_irq_table'
-     579 |         table->priv = NULL;
-         |              ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c: At top level:
-   drivers/net/ethernet/zte/dinghai/en_pf.c:584:18: warning: no previous prototype for 'zxdh_pf_async_irq_request' [-Wmissing-prototypes]
-     584 | struct zxdh_irq *zxdh_pf_async_irq_request(struct zxdh_core_dev *zxdh_dev)
-         |                  ^~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_async_irq_request':
-   drivers/net/ethernet/zte/dinghai/en_pf.c:586:58: error: 'struct zxdh_core_dev' has no member named 'irq_table'
-     586 |         struct zxdh_pf_irq_table *pf_irq_table = zxdh_dev->irq_table.priv;
-         |                                                          ^~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:588:16: error: implicit declaration of function 'zxdh_get_irq_of_pool' [-Wimplicit-function-declaration]
-     588 |         return zxdh_get_irq_of_pool(pf_irq_table->async_pool);
-         |                ^~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c:588:16: error: returning 'int' from a function with return type 'struct zxdh_irq *' makes pointer from integer without a cast [-Wint-conversion]
-     588 |         return zxdh_get_irq_of_pool(pf_irq_table->async_pool);
-         |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_probe':
-   drivers/net/ethernet/zte/dinghai/en_pf.c:645:15: error: implicit declaration of function 'zxdh_pf_eq_table_init'; did you mean 'zxdh_pf_irq_table_init'? [-Wimplicit-function-declaration]
-     645 |         ret = zxdh_pf_eq_table_init(zxdh_dev);
-         |               ^~~~~~~~~~~~~~~~~~~~~
-         |               zxdh_pf_irq_table_init
-   drivers/net/ethernet/zte/dinghai/en_pf.c:656:9: error: implicit declaration of function 'zxdh_pf_eq_table_destroy'; did you mean 'zxdh_pf_irq_table_destroy'? [-Wimplicit-function-declaration]
-     656 |         zxdh_pf_eq_table_destroy(zxdh_dev);
-         |         ^~~~~~~~~~~~~~~~~~~~~~~~
-         |         zxdh_pf_irq_table_destroy
-   drivers/net/ethernet/zte/dinghai/en_pf.c: In function 'zxdh_pf_async_channels':
->> drivers/net/ethernet/zte/dinghai/en_pf.c:510:1: warning: control reaches end of non-void function [-Wreturn-type]
-     510 | }
-         | ^
-
-
-vim +510 drivers/net/ethernet/zte/dinghai/en_pf.c
-
-   503	
-   504	static int zxdh_pf_async_channels(struct zxdh_core_dev *zxdh_dev)
-   505	{
-   506		if (zxdh_pf_is_vf(zxdh_dev))
-   507			return ZXDH_VF_ASYNC_CHANNELS_NUM;
-   508	
-   509		return ZXDH_ASYNC_CHANNELS_NUM;
- > 510	}
-   511	
-
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 4722d9a8b222..a9528c4bdd8f 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -4399,7 +4399,7 @@ EXPORT_SYMBOL_GPL(trace_put_event_file);
+ #ifdef CONFIG_DYNAMIC_FTRACE
+ struct event_probe_data {
+ 	struct trace_event_file	*file;
+-	unsigned long			count;
++	atomic64_t			count;
+ 	int				ref;
+ 	bool				enable;
+ };
+@@ -4444,7 +4444,7 @@ event_enable_count_probe(unsigned long ip, unsigned long parent_ip,
+ 
+ 	edata = *pdata;
+ 
+-	if (!edata->count)
++	if (!atomic64_read(&edata->count))
+ 		return;
+ 
+ 	/* Skip if the event is in a state we want to switch to */
+@@ -4452,8 +4452,16 @@ event_enable_count_probe(unsigned long ip, unsigned long parent_ip,
+ 				       &edata->file->flags))
+ 		return;
+ 
+-	if (edata->count != -1)
+-		(edata->count)--;
++	for (;;) {
++		s64 count = atomic64_read(&edata->count);
++
++		if (!count)
++			return;
++		if (count == -1)
++			break;
++		if (atomic64_cmpxchg(&edata->count, count, count - 1) == count)
++			break;
++	}
+ 
+ 	update_event_probe(edata);
+ }
+@@ -4480,10 +4488,12 @@ event_enable_print(struct seq_file *m, unsigned long ip,
+ 		   edata->file->event_call->class->system,
+ 		   trace_event_name(edata->file->event_call));
+ 
+-	if (edata->count == -1)
++	s64 count = atomic64_read(&edata->count);
++
++	if (count == -1)
+ 		seq_puts(m, ":unlimited\n");
+ 	else
+-		seq_printf(m, ":count=%ld\n", edata->count);
++		seq_printf(m, ":count=%lld\n", count);
+ 
+ 	return 0;
+ }
+@@ -4652,7 +4662,7 @@ event_enable_func(struct trace_array *tr, struct ftrace_hash *hash,
+ 		goto out_put;
+ 
+ 	data->enable = enable;
+-	data->count = count;
++	atomic64_set(&data->count, count == -1UL ? -1 : (s64)count);
+ 	data->file = file;
+ 
+ 	ret = register_ftrace_function_probe(glob, tr, ops, data);
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+2.43.0
+
