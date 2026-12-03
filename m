@@ -1,162 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.95
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796264216;
-	b=SZmLaz4PnPvqyVsssiWE2pxi8RcwwSSkmMDbYuTUnrQjVmPGv7at770gCO4JQqI5x66l
-	 k8fCAj7x6+NPvcZoQY+6qvXHzBhDao2FY28yU3Rigocw08xUPdLCm6cbI5lL2Qr6ywjkG
-	 YlF8t68KLUH28rbcwFPa5bGwuK2PP6+ACDgAuwXUI/kToxNlqWJub/X7REL3knbReHf3Q
-	 NsHgnHTle+8I47GIRULN/x2LXk2xywzCZ1D5kHOd4YD1FFfX27xzJKgebCQ4uyvpnIIqX
-	 zau/AaoYm+QgO6poVdGDBzmqXcLmKFqS7JHcrG0YuHMDSJRqpZ48wZ+ius8daN2tV2A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796264216;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=rqsSLfsqs0pOX0kxCrh9SzzKyXN7w4TasyKyBP/1COY=;
-	b=HhgLD3NMn8D4eE/RLGySz0XIIDaXheD4JT2ujiF37S8QNkGz5fttcdy9Wr3ezqiVI5Tk
-	 xcJs0xaxihpjQ8YD5ozJqMl3U16A3xU8QAfjdk7MlioJh3BZ+jYYOboYHpFzd8DvKCLP0
-	 HFJRUuI/OQUgwBiWolTEDIIjUmS5qAfvXVuIBJEdGY2T/rzwmnZwrEEaC+dw/C9Dk7SZ5
-	 1N8+gLqfIyk25rndIvDW1ypkm0fJpOFISiO7e8Tl1pqnNmEHgVmIZs5VuWkyTf0lfWsqZ
-	 MGhRFCFRcU+1iBvCb/QVzGfypH6DPzALiWZIlMJ4CzLt9rpKRqMf5YVoFGv50ru16gg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=vt.edu;
-	spf=pass smtp.mailfrom=vt.edu;
-	dkim=pass header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=s2fIU3Ii;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.95
-Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11022095.outbound.protection.outlook.com [52.101.48.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=66.163.189.148
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796264272;
+	b=e/MCzBonNtXkzFSj0KRQI4z9jVArVtWh70M7AitRsmupIl4uxA94R11zPBAMGlm9WQuz
+	 bSNC7ThTLz/sSOxiWAUZTnC3heaypeK5e5ZVX7j8PtQM08XTS2UuoewFu1cT3c4AknoaG
+	 GIQfYJxns8Ux4dCwGuHI2g75rvRs+EE3UQNRLc0WMwpyjhXZ3/pM7aWBeX1tZOdxPPTk1
+	 VzmpZpVXQk0cpwgIRPyjrrIFQQ/5zqU+aJpxkhIOkJlrCMot2SFvnnie1J5nOdDZ8USyq
+	 RDLLRDNZnOYn3Yg75O7z4oeZ6y2EBm+6JgYMR0LUOjLGscwnYvKeLt2HnHLf3aRJhgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796264272;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:References:Content-Language:In-Reply-To:From:Content-Type:
+	 Content-Transfer-Encoding:X-Mailer;
+	bh=3SCBXI/e440adzEFhVgqwBnGYLLlAypFVmEJ6rWz9KY=;
+	b=JrVMnRUvOkb0hi6+4dWeidRq71Z10nICEx/UjUtctH/TCALpj8fJMtvSOHj4ZJf7cjHL
+	 J/g9JziX3ynpVu1Y7cK9tme181RtydfHjiyyx5PO7ejP4UQPLOu+LSCebhJttYoqgiLRw
+	 yoj27UWCT7scnziy1GyepvOXZ8lYPiCGoz46y/LWUm9UPq80eVg/pwaO8kBY8JTAWiikm
+	 VgoV7+cHoOl9PcAuJojGx1pRqOixuI4Ny7ujK9LNH1coMlIUqEtT0FCjKnMbDriGhrYr1
+	 Sf8CrTuztXTN4kzlGDDgXZWkYLkyO72bxNYtYcqN5cEr/31jtN/DHjvZQxL4sL1Iw0g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=StAPbwcN;
+	arc=none smtp.remote-ip=66.163.189.148
+Received: from sonic314-22.consmr.mail.ne1.yahoo.com (sonic314-22.consmr.mail.ne1.yahoo.com [66.163.189.148])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7DA6D606A322;
-	Thu,  3 Dec 2026 02:16:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7DA6D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=vt.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=vt.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28E24606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 02:17:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28E24606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=VirginiaTech.onmicrosoft.com header.i=@VirginiaTech.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-VirginiaTech-onmicrosoft-com header.b=s2fIU3Ii
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=nwSaD4SN5k6UH0lqxQccizuwXhvzK8G5tt+y5+TMHUW87YsNhghdWTCr9F29NiFzUm1eIi/tAqB+K7+8kzjiMTNiKHXGKMUo9ASJBBIKNlrDcNiVkIKwUsvJWCP5MOxU5svLASav0hHi7UdE3PiOdhcdNkTyJsRtFxesZm91CGxnicvLE3rF4v0up/d/xg+9VC1uQMAkd+ibRAjVu3b2j5lqC+ziN5oZrnojTh3BKHYRv84LXVun3NV3wZYN4JSaAHbyxe80Le0iGhPLrYCqv515IZ+MuCZUyB3rDGfMqgrr7a2qb7q98LYpbbo27281bNmXnlj/7yX3HNMg/Z0LYA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001; h=From:Date:Subject:Message-ID:MIME-Version;
- bh=rqsSLfsqs0pOX0kxCrh9SzzKyXN7w4TasyKyBP/1COY=;
- b=EiMyizR9NaT+RX+fc/KC7uLN/Vh9qsdaFP/abMA+fZi0/TZD5ruYBb3SCNMJ9vzUot5NJhs7XiscULNOwLfmXqd8gaORhhdU/Mi0TThXzCe1d9anyhI41r/VOaqO8Uvs2CF/tRE7oBB+6KTj8R/bld57VzFjxpXwqYpUnseWAakKp1OHxAeDvuwk0Johd3lbvdUsrur2ZYGZTWsfTe5QehC2rsQCnEBdVbjoHyTVghmqy1fz0mxYexXAPE5r146yvj7FIbRN6PTODemKZTWNXSeP34cGHTIM2G0xiK8J4dqjghFEv1jxwaWDpxiy50DyUINT0keXfS6QLTGL8RuFvQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=vt.edu; dmarc=pass action=none header.from=vt.edu; dkim=pass
- header.d=vt.edu; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
- d=VirginiaTech.onmicrosoft.com; s=selector1-VirginiaTech-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=rqsSLfsqs0pOX0kxCrh9SzzKyXN7w4TasyKyBP/1COY=;
- b=s2fIU3Iijoi7jNHDOLKkI3y01qRNiOXRVnhv6ZWGgsv6RYyMTPLInuPYHm7h9qQW17Faz8GpHf+hXO436oQRj1yr/n0usBVCM/qVy35HKNt1E+3BvTwoPZh83a85bqEo5ImEvhOIXyUnioxUPjHWfDoLtBJAbxptE1VIw9Vs/78=
-Received: from DM6PR05MB4137.namprd05.prod.outlook.com (2603:10b6:5:81::28) by
- SABPR05MB999134.namprd05.prod.outlook.com (2603:10b6:806:569::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 02:16:52 +0000
-Received: from DM6PR05MB4137.namprd05.prod.outlook.com
- ([fe80::a6db:3b91:d780:cd9b]) by DM6PR05MB4137.namprd05.prod.outlook.com
- ([fe80::a6db:3b91:d780:cd9b%5]) with mapi id 15.21.0688.009; Thu, 3 Dec 2026
- 02:16:52 +0000
-From: "Ravindran, Binoy" <binoy@vt.edu>
-To: "paulmck@kernel.org" <paulmck@kernel.org>
-CC: Frederic Weisbecker <frederic@kernel.org>, Neeraj Upadhyay
-	<neeraj.upadhyay@kernel.org>, Joel Fernandes <joelagnelf@nvidia.com>, Josh
- Triplett <josh@joshtriplett.org>, Boqun Feng <boqun@kernel.org>, Uladzislau
- Rezki <urezki@gmail.com>, Steven Rostedt <rostedt@goodmis.org>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Lai Jiangshan
-	<jiangshanlai@gmail.com>, Zqiang <qiang.zhang@linux.dev>, Josh Poimboeuf
-	<jpoimboe@kernel.org>, Miroslav Benes <mbenes@suse.cz>, Petr Mladek
-	<pmladek@suse.com>, Joe Lawrence <joe.lawrence@redhat.com>, Song Liu
-	<song@kernel.org>, Ingo Molnar <mingo@kernel.org>, Jiri Kosina
-	<jikos@kernel.org>, "rcu@vger.kernel.org" <rcu@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"live-patching@vger.kernel.org" <live-patching@vger.kernel.org>, Yafang Shao
-	<laoar.shao@gmail.com>, "Shastri, Jaidev" <jaidevshastri@vt.edu>
-Subject: Re: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Thread-Topic: [PATCH v4 1/3] rcu-tasks: Add helpers to visit tasks on the exit
- lists
-Thread-Index:
- AQHdfcUQnIWlHKLdE0+Y6XoN8dKWBLdG6O8AgAAHtTaAAB1WgIAARtsvgAAVAICAAeG/64AA6jiAgABl2cU=
-Date: Thu, 3 Dec 2026 02:16:52 +0000
-Message-ID:
- <DM6PR05MB4137D0C9F591C79FCA59F217D14B2@DM6PR05MB4137.namprd05.prod.outlook.com>
-References: <20261126-klp-series-v3-v4-0-2ad73e9c9254@vt.edu>
- <20261126-klp-series-v3-v4-1-2ad73e9c9254@vt.edu>
- <9c5f9c77-95f9-4850-9355-13e9ac0ba6d4@paulmck-laptop>
- <DM6PR05MB41373C11AD718D6D353B5583D14E2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <ea412dcb-b3e5-4a8e-841d-343699365b84@paulmck-laptop>
- <DM6PR05MB4137F26038663BCAF976D0A0D14D2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <3c5f8fce-56e8-43e4-bbfe-4bd5eed706a1@paulmck-laptop>
- <DM6PR05MB41375F7AE7D930B15E2959C0D14C2@DM6PR05MB4137.namprd05.prod.outlook.com>
- <8d1e7bd5-57c8-40b3-b150-5bc9d2f4f589@paulmck-laptop>
-In-Reply-To: <8d1e7bd5-57c8-40b3-b150-5bc9d2f4f589@paulmck-laptop>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=vt.edu;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM6PR05MB4137:EE_|SABPR05MB999134:EE_
-x-ms-office365-filtering-correlation-id: 1b328c9f-2a87-4adc-712c-08df50e37ed1
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|366016|7416014|376014|786006|23010399003|1800799024|10070799003|4143699003|11063799006|22082099003|18002099003|56012099006|10067099003|261028144727099003|261026140227099003|261022105027099003|38070700021;
-x-microsoft-antispam-message-info:
- 4wfpe8k+WMEn4nrRLNboHVF1lNv4DBbzlhQasfU5vfvpfPb2TlcCsnsT3N7M4DhFH67rFNIqSJVzLY3+9aDNoU17cyugULAuGOAaMKjJ2mxizL9Lv93wTpg6ojOuvvXxAR8Q3L/eEsL3dzPw1a9NkwFcp82MdBVNDdM19bUigCbDC/egJ+UZHkFdJelFZYhJOBrxiVooSZQYaxnoMyZ3xp65tmYZE3B1NCH+mdUZFUbDB7JLR8MpUcvV9Zr6FPsyrV8R65LhRwRnSuiHzTmiJI0J7tcT3hejwko58PqoVh9c5sqXg4rDICMgUJOj7TscYNME64GdhtZWS2UJmye230PJ78+ozfiVlnCIOLVmWO1+u+l3FhYXcERfeEYC0vBRCWeLzAN3aUNr158QN/Xk60umrbohAHBAv+lj5loX15+vm8uo5ZMmv06uf3gn5x5vMEq7FXHJJ92deaaaFVk9JnUa2DTmDTBKLqm8fc7nhgqV+pHGBCDzQQLjjQLoHYx8n3E+QbrB+oIyGA0hBytB7XhxsU7aVRSZPOaH0QQl/aWiOTztD5ey2WyonEhrlw+5GN4pFzXzUwFbBiE0FQyndp1aBmrPVZUVi2TYc2MsKtdkNWNtI222rvKhiKpZ4mL8a+1ptXQTv3/uQvqZxL/CrlpoQvw+2OBGHxlnr2enpYCQreWnosxAc/yDghT5tTKCA8utcmzcKnXdxKNMClky1rM5bxQdSMquihx8q94o/Nk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM6PR05MB4137.namprd05.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(786006)(23010399003)(1800799024)(10070799003)(4143699003)(11063799006)(22082099003)(18002099003)(56012099006)(10067099003)(261028144727099003)(261026140227099003)(261022105027099003)(38070700021);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?TetkRNre/uQTEjNGDTmUe9dTxp3Yx8UyElK7Pte4776dtSbeSVfWWYbRbF?=
- =?iso-8859-1?Q?q2rMQnVZreaAtSOF3AcB7ibj8vt86niCuCfU34FO0yL23HAIn15AGGyjJS?=
- =?iso-8859-1?Q?6sAIdRAtl7O954HDO1YCGvKmbm1eGIdlYD8zbPept/0ODbFADucI/PZj2E?=
- =?iso-8859-1?Q?IpyvxTEEOIUV8zLMWamS+H6MhItsawsZC7tqy1YO9b3xkphGMwt5LOExyv?=
- =?iso-8859-1?Q?vnPQ/aPq5Kabzfj2Nb/KwmFfbMgox4+u0WZn/L5QbEq+1rKfwvyEPttVJb?=
- =?iso-8859-1?Q?R9koijKRl9QN1W9LASrOYVbmwFQuSQF5cvRKr9Z0OwimHYwRoJzmNSEl85?=
- =?iso-8859-1?Q?jDk3LdfTnUkXLyPKZAMqiMxowxQkiypiRa08OO4V9fbKxAUyRWmttPE7DI?=
- =?iso-8859-1?Q?JUfaijmne7Eej54B7HjOnmheRZDFOWFmi6q8nzSjtbvJtMLe6ihL45LPZ/?=
- =?iso-8859-1?Q?/Qfc6JkdOWLgLNc/YZzbxc3GsEy2T9Nr4CstByJvo/80p6CRbPN53jmHuD?=
- =?iso-8859-1?Q?r3GPRVRJMxnyy2cPCNchCKol4YdaUzF+909IetpDKnmjCZKtGDOaq8HqFf?=
- =?iso-8859-1?Q?g8acRYcduS1/tU2LPtJv5Hwo8AkGb3x9goofOQZSInnyczC84R5Y/cNdjc?=
- =?iso-8859-1?Q?+uCz6HL0L7cWFZx3SQLPXijj01XRyflTrI+dO2kWI+mowfX5cDSrsd8A8O?=
- =?iso-8859-1?Q?91JtrFZdTCTApQ4Ay7nh0Yyh9Piv9qN+LOfYjBZTBktGtg0wuzLOLZN8kL?=
- =?iso-8859-1?Q?9/W6md0h5DkGf03EEfzfGqcg+1JRqkj7uh8tIuQN8ZFLOjk2jUmTbhGIKH?=
- =?iso-8859-1?Q?DbWnnc+JaYp71zwrSWjQHUcbK8We/b3mtVPcN5Q8iBGsvZUVsMQHH6/Csw?=
- =?iso-8859-1?Q?k3AZKpN7vEA+HyIxRwSTKhvhh46ri8togOSj5d2YCCqUFsdHAm6Erlrsqi?=
- =?iso-8859-1?Q?QdbrudL7yMpHfYL4FejyF/p+wchGssTqn0obolSUaTItrhPEIR7H6ZWeIf?=
- =?iso-8859-1?Q?W6WsX2XGXEorJYMcvB0MTEkGxvY1CUS7MM2flyNoMNuuFiPInCVBVRUBfE?=
- =?iso-8859-1?Q?uiJk/lcSxPkGCesT9MHo44aeS3pjwtXosCqPOfP7UJ4G5mrdgYbCVKx2mE?=
- =?iso-8859-1?Q?LfRFGGF+HADLQQTNqNk2vkiqDgKmSaMWAEsGkCKirJ7Qfe+K4Z0uvWTZlo?=
- =?iso-8859-1?Q?vHUuJ8K72vVYomXITXdFXpHRqBEdRzzvuFrsRrc7giColNDOQYe0Lb6VN8?=
- =?iso-8859-1?Q?bcNyEMCzLHcWd/xbIzVSsevKAP0ruRqincbXn8/tAWZ+GITwBY0gkMJV36?=
- =?iso-8859-1?Q?ar8LEPnOoVxPAQd2Rwh12N/ITnFIIEdgqBTwfOl1T0EEwi+1m6m9oK3Izx?=
- =?iso-8859-1?Q?SUVpmkKRIkToyB+o0CMFPuQYXQjb300vIcPuPjeUvGdwUCECoTduICzcAV?=
- =?iso-8859-1?Q?V1btM5iHKp28f5EcF64x+WjiBMg6QbRKWE7gZeuJMJYue5v4AK0iFAoL9E?=
- =?iso-8859-1?Q?btq4HrrMM5y1othZ0Q1mu3oMjaZFPHaVMF3d1Y0JcBsufq61oXW3OyA6mv?=
- =?iso-8859-1?Q?0xkLybv2akXRHEFhOVYWC4WtzZ7DxKba6tS5C2PD7r0LBWRZNyEGNZnihw?=
- =?iso-8859-1?Q?5bAK7t1aDDHOBXu/nJY/M52Zr+TsnDxdJQwheY5uSXKMUoLDGkgG5Lpq2T?=
- =?iso-8859-1?Q?V/kcdXwoNvKncgakjqCdlVp6WrUABrnqNZ2cOcfbYFlfZd2Mzc2+fX2Ug8?=
- =?iso-8859-1?Q?ZO3R/5H5/fQrCrbdbnYqnbN9V7QmH5fLpuYdtlpAG1ZLReg3sWLAvu2P7B?=
- =?iso-8859-1?Q?zFJzZaH7ug=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=StAPbwcN
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796264270; bh=3SCBXI/e440adzEFhVgqwBnGYLLlAypFVmEJ6rWz9KY=; h=Date:Subject:To:References:In-Reply-To:From:Content-Type:From:Subject:Reply-To:Content-Type; b=StAPbwcNVTdjv5ZjlP1jjy1h5jknt7bvUUXeIlc8eZh4wPbTTPjH2XATwXxS2LsNbUEU/eFqfB7TiOkHl6uiyo0TrAQKJzGDr2sdti6PTz48GZ2ngIHxHmOVskDf77fdgO7TEGdV+YJvMVz8A++1Tgb7/m4OZZaHsMwchg0BLhuf2lNnbpUOD8zoYCGSjZ0NDTpdDLBJ+F0j4M6teiUW4JiFPrlgxJPU9b0G3U67mTNMqk30ez3IjTIpryTdQ11aLLVb1UpWDgcepqCVpMG8zZi+zhLqc2Li4rK5hGGaqyvg3dF4PUJSqBChDCpnEcSq75xggym1kykWeRF7YDnd5g==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048; t=1796264270; bh=/TZqpAmcmLdJ37TkgL9+fTetGowNFlrEErJUcgMyN0N=; h=X-Sonic-MF:Date:Subject:To:From:From:Subject; b=ryARKLg2mCNzW4IPwkKTDa9i9Q6EKY3P7WIlHBUFQXaD8rF3CmtNmTV92OmMBKX9zN9mmRrGJreIvHmhwl10JP6UDVnI05X+D+sWOMsZx4oLcc1z/aILeIOx6teKT2ODVxG8aZA83r6tGiXkRz1eMY9uV9SmFer2HibYZWks4DLpOlbYpn5zbIoxOm0jNpdlfcKhzVxPhzqHNm/xLRdUZcYZ6qrzYuP8VAXkGCcXf8aiE1r0FkXK3UaBe9xglFRZx/0D3gDI0gWlC/+3oghWPzQGW83QLTYLCFhja4rYoVWTlV4L5TDMCRxU/k53V41kKTouiHAwcNcgjmeL0SC3+A==
+X-YMail-OSG: tnjeWRMVM1lEw_Ypcc_2wjkK6t0bFGcJSQ1Wcs9fP.duq8B143kMH1ZP_dQFhzQ
+ dGhJjx9bDrssufpyNIW5QKqwnK55AWzKqCF3nJstzuP1M402qxYFfnAplWWshbe.eBL1b8oh_01k
+ L.B.Uj3tKxfpo1Wxg7DMgOqXMnNqFlC2K6x7WgBg.F_N9Sd0wdL01TkXNDcTZJ8QA0qq5KWYxnsQ
+ kG.rpmduTR7z0TnyN7E9a_jdzOYtU7kGzV1DY50.L692d6.KvHDz9bwzt8NOR5MZoOj82A_6xlL3
+ sHQueJ8VC4ASDdX2PjbzcpGu4d.c.rZNy_p0QJF54x3ef_AODyuftSYrH_okwtmsMeSIK6SSs8Nw
+ FnJ.koZWPSdLkbBfWflDziUytmP2dladMJcVZ1_LRCEIbRFhKZYjM0ar4N8mLQu_674OBUczCGjt
+ odtRdaqh9hVQODRKfU6DWbljp7EY.s.2FCVE3PuAOK5CLyyQ_lxu1vTMDGL3fVGqcpabh32akf9x
+ swDq3LE2BkFs0ch1wHLYU0yptZXoXv2yHW9s1kkQYSVdHhIDmCxjIZWza_M1yhs0C5VodR20xprk
+ n_lulCnF3Kn4eFtjpi05AilDY9vtNXhWS7BQIoXDnYVBDtFAoKrAg7az2qbLwezWgtLkf5l_Av66
+ rRHiG.4oj4xICKWFmbwgvvu28QKeiCd.jpxWd4co8Mfr6JCOjibasdxMd9F6U3JMshHLlO7s_Gjh
+ tBrpwmB9WPzhOPhK0rmw_rdJoupDXRwhBXVr2BO6fmk5TjjBT4yGUT5UdLVOKVP6F06ileouhORt
+ zzugFAxAWEvEBPKA6gB8xV5kkSvuAqpo8A5a0CFw4i_x41wnLTOlZBqobuhO34FcFmy8vSPe5OVa
+ JmTp7OY0rnzxoEQADd76sqFInz7f9t3HJqTv7vO4nF2ysHHCQPgMSYlWsmJqb4eOuA3Fia4_ojzL
+ mZoodxg17b765BpackynyJV5nAoTQFBx98VdId8KLn1XKGHpWLQk0zQBWfyto74rjjbUbsPH11SP
+ Y0gNmpzjC7PGsQHgU1PNrvCGB4eqlwuTuw39iThBj.xwvf9BPg3OYr3RX_YquF1IAocBIApL_S1F
+ HbDRu5wAuoAcBi6ANm9nC6wWSXoNfcdFUh6xysSW6gpP7LAwUmFeg_AOT29RYsZhhR8R1E5QUpN_
+ Hx4w3s3DGdCrSgdZqX20Mq1Hre9Q7oJYQTVCVL81B2bc3TTkiDAtl_MuKZPxJNEwABa4TI63SzZk
+ cc5pvRhUaeJUxkew1YbVnDMONh2Lq4u5C2BQVJQeH_8DdU6A8.S0xnbZcGtMEmjxMuyhtUihMTe6
+ V1PQbD1K_pbSSDoWR9GF0DvHXh7eEknvnzkryZmdYqlDWI1kPu2oxGjM1K10orH5l_R8acENmZuW
+ oLtK7Vnd_4pxz_suzl3ZForxiWePm0_hC7SPJjupkbFiToy7_YW1m8ftvh5tpeJ.YhcvvF2dILpP
+ Mzcu0Pc6IwC1Ib_ZsGZFfTdIvBvoQ4Ojml5Qt_7IZZTUIDKmPHR78KNBBxF8ofRU87LORr2RO0Vy
+ 5YPIzpwSQ2vy3z7JlFMnONDPyD_nqcpBJAxVSY8GRIe7EtDgPZDtUbozPD_2TtKJGTS8aAnA9H3U
+ dnAq5FidY1VhVjpXnUEEnwjgPs6vG.jSB4MFxElX2CT36wTWsAD850yR7zy.DHaZrHAb540x7GR7
+ pSNF.CYDP4p1KulH7biChthUTTD_GQKn862htDy903Cax2gdebZSTkaXN672L8duG4kxPaVHTgFR
+ fxT3Lzs1wukasTQbWyT5lE8pzrd9oYvyuB.S3blw44JWrD7LDStS4xhbHh2VSGXR93nraypA9kto
+ mxSIHtWxm0uT8WJkqcVlvdr7hsGvdkLZICJaGAOM.nFRP3_.Uh9sfXSRjnj_UefwvFWXSwC0Ba5S
+ a4UG1kwlz9.kdKoDTbjJAV8JOi1.GWJBcNfby9hJuPr8BHzHpD0ZRSVYwzSFppojM.5UD6Ij22XY
+ J3Tj0F75s2hw6JHnK2L.zJXFuixrfip2wBqLOCMliXyhuog4tkfRkXwUGz7BAZU_7YTFWmrVvFH6
+ DFNvpDHQJkfeJsXkRTHrC0y75HPYKDD1t44w.7FmKkqv59o14KMXuqQwH6t81302BfUYnGUjIhkt
+ R0CGEZ45CKwjwlmn25t9lEw8Bcx9rpnHqnqLkIhkByfz.BgtYK3RLt4CIXKZFuBv9CFN1EhoUSYA
+ ahh3ey3oxe0wef5ul58ZLrkUVqfVc3f4cMyb6v_WLO25rFI3bTQlYzFB5a10I50z1RkpbcOOCYqg
+ 386wJrF2KZ4JreDpjllBoMHQIiqxXpyYfyILZYLFM
+X-Sonic-MF: <namiltd@yahoo.com>
+X-Sonic-ID: 3f777125-68e8-48c2-b2c9-790b6f3c0edf
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic314.consmr.mail.ne1.yahoo.com with HTTP; Thu, 3 Dec 2026 02:17:50 +0000
+Received: by hermes--production-ir2-7c4859dc89-4mhg8 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 43b9cb958367d01a0c81a7ba4ed5bcea;
+          Thu, 03 Dec 2026 02:17:44 +0000 (UTC)
+Message-ID: <8a4e4ee1-5d70-422a-b1dc-77d744a6a2e0@yahoo.com>
+Date: Thu, 3 Dec 2026 03:17:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -166,32 +84,339 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: vt.edu
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM6PR05MB4137.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1b328c9f-2a87-4adc-712c-08df50e37ed1
-X-MS-Exchange-CrossTenant-originalarrivaltime: 03 Dec 2026 02:16:52.5328
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 60956884-10ad-40fa-863d-4f32c1e3a37a
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: JaW8FR01pvIGxu6h+f8V40riIm06+w253aJD0IXT6NQ5gL61jTOLgM/q0+3t5S4L
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SABPR05MB999134
+User-Agent: Mozilla Thunderbird
+Subject: [PATCH net-next v19 09/15] net: dsa: realtek: rtl8365mb: use raw VID
+ for PVID on family D
+To: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+References: <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
+Content-Language: pl
+In-Reply-To: <59c7992d-1c83-4bf1-a2f4-c853d4777190@yahoo.com>
+From: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Mailer: WebService/1.1.27100 mail.backend.jedi.jws.acl:role.jedi.acl.token.atz.jws.hermes.yahoo
 
-=0A=
-On Wed, Dec 02, 2026, Paul E. McKenney wrote:=0A=
-> I very much like the SRCU approach:  About the same latencies in=0A=
-> the common case, much less code, simpler code, no need to rework for=0A=
-> CONFIG_PREEMPT_RT, less list walking, and the lists are traversed=0A=
-> single-threaded.=0A=
-=0A=
-Thank you. I will rework the series around SRCU and post it as v5,=0A=
-with the SRCU part credited to you. Unless the livepatch maintainers=0A=
-would prefer otherwise, v5 will drop the exit-list walks entirely.=0A=
-=0A=
-Before posting, I will also test forced transitions and look at whether=0A=
-a polled wait would avoid holding klp_mutex across synchronize_srcu().=0A=
-=0A=
-Thanks,=0A=
-Binoy=0A=
-=0A=
+Family D has no working VLAN member config (MC) table. Its PVID is a raw
+12-bit VID in a per-port register at 0x0700 + port, whereas family C
+stores a 5-bit MC table index, two ports per register, at
+0x0700 + (port >> 1).
+
+Running the family C code on family D therefore reads an MC table that
+does not exist, and writes an MC index into the VID register of port
+(port >> 1) instead of the one of the port being configured.
+
+Add the family D implementations of the PVID helpers,
+rtl8365mb_d_vlan_port_get_pvid(), rtl8365mb_d_vlan_port_reset_pvid(),
+rtl8365mb_d_vlan_pvid_port_set() and
+rtl8365mb_d_vlan_pvid_port_clear(), which skip the MC table. They keep the
+family C frame filter handling and rollback on error. The shared code
+reaches them through the vlan_port_get_pvid, vlan_port_reset_pvid,
+vlan_pvid_port_set and vlan_pvid_port_clear pointers in struct
+rtl8365mb_family_info, so it needs no is_d() check.
+
+Also clear the family D PVID registers when the VLAN support is set up.
+Unlike on family C, where VLANMC index 0 is the neutral PVID, the
+register holds a raw VID, and after a reset it keeps its hardware (or
+EEPROM) default. Without clearing it an unconfigured port could report
+a stale PVID from rtl8365mb_vlan_port_get_pvid(), and
+rtl8365mb_port_vlan_filtering() would accept untagged frames into it.
+rtl8365mb_c_vlan_port_reset_pvid() does nothing on family C.
+
+No functional change for family C.
+
+Nothing points to the new functions until the family D info is added
+together with the chip table entry in the last patch. They are
+non-static and declared in rtl8365mb_vlan.h because struct
+rtl8365mb_family_info in rtl8365mb_main.c references them.
+
+Tested-by: Gustavo Foletto Mora <gusfmora@gmail.com>
+Signed-off-by: Mieczyslaw Nalewaj <namiltd@yahoo.com>
+---
+ drivers/net/dsa/realtek/rtl8365mb_main.c |  11 ++
+ drivers/net/dsa/realtek/rtl8365mb_vlan.c | 201 ++++++++++++++++++++++-
+ drivers/net/dsa/realtek/rtl8365mb_vlan.h |   6 +
+ 3 files changed, 217 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_main.c b/drivers/net/dsa/realtek/rtl8365mb_main.c
+index 0aa4d96..4fd79db 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_main.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_main.c
+@@ -2480,11 +2480,22 @@ out_unlock:
+  */
+ static int rtl8365mb_vlan_setup(struct dsa_switch *ds)
+ {
++	const struct rtl8365mb_family_info *fi;
+ 	struct realtek_priv *priv = ds->priv;
+ 	struct dsa_port *dp;
+ 	int ret;
+ 
++	fi = rtl8365mb_get_family_info(priv);
+ 	dsa_switch_for_each_available_port(dp, ds) {
++		/* Put the PVID in its neutral state, if the chip needs it */
++		ret = fi->vlan_port_reset_pvid(priv, dp->index);
++		if (ret) {
++			dev_err(priv->dev,
++				"Failed to reset PVID on port %d\n",
++				dp->index);
++			return ret;
++		}
++
+ 		/* Disable vlan-filtering for all ports */
+ 		ret = rtl8365mb_port_vlan_filtering(ds, dp->index, false, NULL);
+ 		if (ret) {
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+index 1463d5f..58e1c24 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
++++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+@@ -44,6 +44,10 @@
+  *
+  * VLANMC index 0 is reserved as a neutral PVID, used for standalone ports.
+  *
++ * Everything above describes chips that have a VLAN membership configuration
++ * table. RTL8365MB_FAMILY_D chips do not have one: their PVID is a raw 12-bit
++ * VID in a per-port register, and no VLANMC entries are allocated.
++ *
+  */
+ 
+ #include "rtl8365mb_vlan.h"
+@@ -123,6 +127,12 @@
+ #define   RTL8365MB_VLAN_PVID_CTRL_PORT_MCIDX_MASK(_p) \
+ 		(0x1F << RTL8365MB_VLAN_PVID_CTRL_PORT_MCIDX_OFFSET(_p))
+ 
++/* Family D: the PVID is a raw VID, one register per port */
++#define RTL8365MB_D_VLAN_PVID_CTRL_BASE			0x0700
++#define RTL8365MB_D_VLAN_PVID_CTRL_REG(port) \
++	(RTL8365MB_D_VLAN_PVID_CTRL_BASE + (port))
++#define RTL8365MB_D_VLAN_PVID_CTRL_MASK			GENMASK(11, 0)
++
+ /* Frame type filtering registers */
+ #define RTL8365MB_VLAN_ACCEPT_FRAME_TYPE_BASE	0x07aa
+ #define RTL8365MB_VLAN_ACCEPT_FRAME_TYPE_REG(port) \
+@@ -174,7 +184,7 @@ struct rtl8365mb_vlan4k {
+  * This structure is used to get/set entries in the VLAN membership
+  * configuration database. This feature is largely vestigial, but
+  * still needed for at least the following features:
+- *   - PVID configuration
++ *   - PVID configuration (family C only, family D has no VLAN MC table)
+  *   - ACL configuration
+  *   - selection of VLAN by the CPU tag when VSEL=1, although the switch
+  *     can also select VLAN based on the VLAN tag if VSEL=0
+@@ -1228,3 +1238,192 @@ int rtl8365mb_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
+ 
+ 	return fi->vlan_pvid_port_clear(ds, port, vid);
+ }
++
++/**
++ * rtl8365mb_d_vlan_port_reset_pvid() - Put a port's PVID in its neutral state
++ * (family D)
++ * @priv: realtek_priv pointer
++ * @port: the port number
++ *
++ * On family D the PVID is a raw VID in a per-port register whose value after
++ * reset is not defined by the driver (it may come from the hardware default or
++ * from an EEPROM), so clear it to 0.
++ *
++ * Context: Can sleep. Takes and releases &priv->map_lock.
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rtl8365mb_d_vlan_port_reset_pvid(struct realtek_priv *priv, int port)
++{
++	return regmap_update_bits(priv->map,
++				  RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				  RTL8365MB_D_VLAN_PVID_CTRL_MASK, 0);
++}
++
++/**
++ * rtl8365mb_d_vlan_port_get_pvid() - Retrieve the port PVID (family D)
++ * @priv: realtek_priv pointer
++ * @port: port index
++ * @pvid: pointer to store the retrieved VLAN ID
++ *
++ * Family D has no VLAN MC table: the PVID is read straight from the per-port
++ * register.
++ *
++ * Context: Can sleep. Takes and releases &priv->map_lock.
++ * Return: 0 on success or a negative error code on failure.
++ */
++int rtl8365mb_d_vlan_port_get_pvid(struct realtek_priv *priv, int port,
++				   u16 *pvid)
++{
++	u32 data;
++	int ret;
++
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &data);
++	if (ret)
++		return ret;
++
++	*pvid = data & RTL8365MB_D_VLAN_PVID_CTRL_MASK;
++	return 0;
++}
++
++/**
++ * rtl8365mb_d_vlan_pvid_port_set() - Configure a port's PVID as a raw VID
++ * written to its dedicated register (family D)
++ * @ds: DSA switch instance
++ * @port: port index
++ * @vid: target VID
++ * @extack: netlink extended ACK for error reporting
++ *
++ * Reads back the previous PVID and frame filter first so both can be
++ * restored if enabling the new PVID fails partway through, matching the
++ * rollback behavior of the family C implementation.
++ *
++ * Context: Can sleep. Must be called with &priv->vlan_lock held.
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rtl8365mb_d_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++				   struct netlink_ext_ack *extack)
++{
++	enum rtl8365mb_frame_ingress prev_accepted_frame;
++	struct realtek_priv *priv = ds->priv;
++	u32 prev_pvid;
++	int ret;
++
++	lockdep_assert_held(&priv->vlan_lock);
++
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &prev_pvid);
++	if (ret) {
++		dev_err(priv->dev, "Failed to read current PVID\n");
++		return ret;
++	}
++	prev_pvid &= RTL8365MB_D_VLAN_PVID_CTRL_MASK;
++
++	ret = rtl8365mb_vlan_port_get_framefilter(priv, port,
++						  &prev_accepted_frame);
++	if (ret) {
++		dev_err(priv->dev, "Failed to get current framefilter\n");
++		return ret;
++	}
++
++	ret = regmap_update_bits(priv->map,
++				 RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				 RTL8365MB_D_VLAN_PVID_CTRL_MASK,
++				 vid & RTL8365MB_D_VLAN_PVID_CTRL_MASK);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port PVID\n");
++		return ret;
++	}
++
++	/* Changing accept frame is what enables PVID (if not enabled before) */
++	ret = rtl8365mb_vlan_port_set_framefilter(priv, port,
++						  RTL8365MB_FRAME_TYPE_ANY_FRAME);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port frame filter\n");
++		goto undo_pvid_write;
++	}
++
++	return 0;
++
++undo_pvid_write:
++	(void)regmap_update_bits(priv->map,
++				 RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				 RTL8365MB_D_VLAN_PVID_CTRL_MASK, prev_pvid);
++	(void)rtl8365mb_vlan_port_set_framefilter(priv, port,
++						  prev_accepted_frame);
++	return ret;
++}
++
++/**
++ * rtl8365mb_d_vlan_pvid_port_clear() - Remove a port's raw-VID PVID
++ * configuration (family D)
++ * @ds: DSA switch instance
++ * @port: port index
++ * @vid: VLAN VID for PVID
++ *
++ * Reads back the previous frame filter first so it can be restored if
++ * clearing the PVID register fails.
++ *
++ * Context: Can sleep. Must be called with &priv->vlan_lock held.
++ * Return: 0 on success, or a negative error code on failure.
++ */
++int rtl8365mb_d_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid)
++{
++	enum rtl8365mb_frame_ingress prev_accepted_frame =
++		RTL8365MB_FRAME_TYPE_ANY_FRAME;
++	struct realtek_priv *priv = ds->priv;
++	bool filtering;
++	u32 cur_pvid;
++	int ret;
++
++	lockdep_assert_held(&priv->vlan_lock);
++
++	ret = regmap_read(priv->map, RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++			  &cur_pvid);
++	if (ret) {
++		dev_err(priv->dev, "Failed to read current PVID\n");
++		return ret;
++	}
++
++	/* Port is not using this VID as PVID. Nothing to remove. */
++	if ((cur_pvid & RTL8365MB_D_VLAN_PVID_CTRL_MASK) != vid)
++		return 0;
++
++	filtering = dsa_port_is_vlan_filtering(dsa_to_port(ds, port));
++
++	/* Changing accept frame is what really removes PVID. But only do
++	 * that if VLAN filtering is enabled.
++	 */
++	if (filtering) {
++		ret = rtl8365mb_vlan_port_get_framefilter(priv, port,
++							  &prev_accepted_frame);
++		if (ret) {
++			dev_err(priv->dev,
++				"Failed to get current framefilter\n");
++			return ret;
++		}
++
++		ret = rtl8365mb_vlan_port_set_framefilter(priv, port,
++			RTL8365MB_FRAME_TYPE_TAGGED_ONLY);
++		if (ret) {
++			dev_err(priv->dev, "Failed to set port frame filter\n");
++			return ret;
++		}
++	}
++
++	ret = regmap_update_bits(priv->map,
++				 RTL8365MB_D_VLAN_PVID_CTRL_REG(port),
++				 RTL8365MB_D_VLAN_PVID_CTRL_MASK, 0);
++	if (ret) {
++		dev_err(priv->dev, "Failed to set port PVID to 0\n");
++		goto undo_set_framefilter;
++	}
++
++	return 0;
++
++undo_set_framefilter:
++	if (filtering)
++		(void)rtl8365mb_vlan_port_set_framefilter(priv, port,
++							  prev_accepted_frame);
++	return ret;
++}
+diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.h b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
+index 62ee59c..d8187bc 100644
+--- a/drivers/net/dsa/realtek/rtl8365mb_vlan.h
++++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.h
+@@ -34,6 +34,12 @@ int rtl8365mb_c_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
+ int rtl8365mb_c_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
+ 				   struct netlink_ext_ack *extack);
+ int rtl8365mb_c_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
++int rtl8365mb_d_vlan_port_get_pvid(struct realtek_priv *priv, int port,
++				   u16 *pvid);
++int rtl8365mb_d_vlan_port_reset_pvid(struct realtek_priv *priv, int port);
++int rtl8365mb_d_vlan_pvid_port_set(struct dsa_switch *ds, int port, u16 vid,
++				   struct netlink_ext_ack *extack);
++int rtl8365mb_d_vlan_pvid_port_clear(struct dsa_switch *ds, int port, u16 vid);
+ 
+ int rtl8365mb_vlan_port_get_pvid(struct realtek_priv *priv, int port,
+ 				 u16 *pvid);
+--
+2.53.0
+
