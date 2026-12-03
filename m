@@ -1,72 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.94.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290311;
-	b=WueYtERtgkd9R1zEMq8K+9OG7MUIKe7eWcO3ljeeyV4DCiCA1qDmcpndiiHKT588Ul1u
-	 oZ9v1MhBp18VRZoHGv1QD3BN1zhIZjpIFC3dyT5emU2+uNMCpQRnr5ZbOoai+gN+o6VLV
-	 Sm8rlAtCXwJWNe9OMwpj5xEsA8PuZkk0bTARSWGnGt8T7jhk0Qn5WIs7kG/ld5MKhJ9dG
-	 WowiCg9Vp05z5iV0kyI7ZK9vo8C4qzPkI/LBUA5PFDbjuK/ytu9wPLFzbM2oE6lnyqS93
-	 S24hRqpRjLEMjsYQRyO+6rgmcftJTj74I6xCvwiJe5lp6RgNnEwSFyLgBznhhMehb3A==
+	t=1796290324;
+	b=0NpRH5HGUOAXFLyatHs6Omtl8Mf9VGH7qUNuN3JqGQGi7zNsKZ0Zzp4uzCK+clOG0vdV
+	 Sm2SAJ0afFMgjpmK8wapUpefovCLbkox1g36jCYKrpUTQOiYlMmi9nvaqnNgr2ANfiZtF
+	 XICBUIr63CeCUR/oDXWznfKFM8HZmXwBQt26JOoQTh7iEKPmsuwSMrhcna45HYhdHtx8c
+	 nT30Q6n79JzcIcRHAYtmyef10ntp3r3B25wV0KNegNAkss8rOeCSXkNjOFnLf/1BWVgQn
+	 mcsAWlu99l6rKs5fvDoMSKt9/ijC8XvAspErDqO3v/JenG5h3DqbWoS+X6nYKCJoNgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290311;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Tc8BWQTLzW61UEX2DNKeL04Z9FnCN127u7TjISEcdZ4=;
-	b=vBIqk/OfnHiGVfhhHYH7AhOVmkIg+rSSAw9fYkBvPWyWB1j2xT0fR4yY6pQ5Kn2LCe66
-	 bUnTSUNjLOZelq2x0maXNFV2E2aJ+ygg0FQE/oeVtmCBOE9MWoFSWduHf0PFnWmhcKCiZ
-	 SqaNbWj5VaWlSnXd7SmnAImPwclRSCuSm0wQwjUcJJZUBh19ruH0ffv5G7CbHDtaTAsi+
-	 wG0RO3TbzodY0jTcMZB5YMD0z/31dK4aeirkfnxPTuNwacIdejg0gzFgkz9RSMXiCg7/s
-	 vXKSbtA5LLI8tZTNgLmf9W3gm+TKLuFCRE5Uc+42xVI/JsKFes5iuGF6oBOusrRPJWg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290324;
+	h=DMARC-Filter:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=Qq35euVrcSM3NYdNQxob1o9YToSncvi8R7PZk+/pz34=;
+	b=26UcpLUuoj9fnGqJujI5UQoeW0ik9y/QzdRpGTcG7vF4s2Hi7t0xMjIgLEb/O79ttpX9
+	 EiyvjV5eossyOJv/WM+ukbmPYUzgMUJdf+wpnBlbXzw1B8w+c1epZQTTi3SJM3Yqh/g+8
+	 0Y2jMx6KXSiusF17VN9VWzvX5u9N+fXWab1rGncPjnoUGkJ4SQsdScxUylCMQaAuvXwjR
+	 MLq2hdx+CWGHL86QYOUdk8Q5vpDZ7n4deIioVuVBRjeu/pb1jLP4xS2OVyjITDtxXbgfL
+	 EduwvOoORY3Cuprbr9mjCx/T3kWC5DcWPAYt8Goo05dif8FQd5zFJD0so8NqoOSntmg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=none header.from=huaweicloud.com;
+	spf=pass smtp.mailfrom=huaweicloud.com;
+	arc=none smtp.remote-ip=124.71.94.104
+Received: from dggmsgout13.his.huawei.com (dggmsgout13.his.huawei.com [124.71.94.104])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E387606A334;
-	Thu,  3 Dec 2026 09:31:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E387606A334
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 58f49adeeefc11f19a56ed5b684f684d-20261203
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:b56f4185-0f1b-45f2-af9b-152d750245f0,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:25,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTI
-	ON:release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:35d4ace81840a785ddcda3dfee8ed52f,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|102|850|865|898,TC:nil,Content:0|15|50|99,ED
-	M:5,IP:nil,URL:99|1,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OS
-	A:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULS
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 58f49adeeefc11f19a56ed5b684f684d-20261203
-X-User: wangyibo@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <wangyibo@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1160081633; Thu, 03 Dec 2026 17:31:41 +0800
-From: Wang Yibo <wangyibo@kylinos.cn>
-To: Jens Axboe <axboe@kernel.dk>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Bart Van Assche <bvanassche@acm.org>,
-	Ming Lei <ming.lei@redhat.com>,
-	David Gow <david@davidgow.net>,
-	Keith Teeple <keithrteeple@gmail.com>,
-	thanhnguyentuan2007 <thanhnguyentuan2007@gmail.com>,
-	linux-block@vger.kernel.org,
-	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] lib/sbitmap: test that free() clears alloc_hint and ws
-Date: Thu,  3 Dec 2026 17:31:39 +0800
-Message-Id: <20261203093139.283431-1-wangyibo@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261203083549.257985-1-wangyibo@kylinos.cn>
-References: <20261203083549.257985-1-wangyibo@kylinos.cn>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 665F4606A330;
+	Thu,  3 Dec 2026 09:32:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 665F4606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
+Received: from mail.maildlp.com (unknown [172.19.163.170])
+	by dggmsgout13.his.huawei.com (SkyGuard) with ESMTP id 4jg8XF36dSz1rqbQ;
+	Thu,  3 Dec 2026 17:31:41 +0800 (CST)
+Received: from mail02.huawei.com (unknown [10.116.40.128])
+	by mail.maildlp.com (Postfix) with ESMTP id E2F6140561;
+	Thu,  3 Dec 2026 17:31:58 +0800 (CST)
+Received: from [10.174.179.19] (unknown [10.174.179.19])
+	by APP4 (Coremail) with UTF8SMTPSA id gCh0CgAXSukNNxFrPjIaGw--.12660S3;
+	Thu, 03 Dec 2026 17:31:58 +0800 (CST)
+Message-ID: <27dc0f03-f986-4157-aa5f-c26b418255a7@huaweicloud.com>
+Date: Thu, 3 Dec 2026 17:31:56 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,96 +51,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 11/13] ext4: update extent status cache when zeroing
+ extents
+To: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+Cc: Theodore Ts'o <tytso@mit.edu>, Andreas Dilger <adilger.kernel@dilger.ca>,
+ Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>,
+ "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, linux-ext4@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261127-ext4-endio-zero-bug-v2-0-4106968e4d15@linux.ibm.com>
+ <20261127-ext4-endio-zero-bug-v2-11-4106968e4d15@linux.ibm.com>
+Content-Language: en-US
+From: Zhang Yi <yi.zhang@huaweicloud.com>
+In-Reply-To: <20261127-ext4-endio-zero-bug-v2-11-4106968e4d15@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-CM-TRANSID:gCh0CgAXSukNNxFrPjIaGw--.12660S3
+X-Coremail-Antispam: 1UD129KBjvJXoWxAr4kGFWDuF4UWFWkCr45Wrg_yoW5Zr13p3
+	92krn5Cr4jq342gwnavF1jgF1a93yrKrWUWry3tr1a9a4Ygr1vgry8K34FgF1Fgrs5W3WY
+	vF4Iy3s8Ka17CrJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUylb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I20VC2zVCF04k2
+	6cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rwA2F7IY1VAKz4
+	vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Xr0_Ar1l84ACjcxK6xIIjxv20xvEc7Cj
+	xVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I8E87Iv6xkF7I
+	0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40E
+	x7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x
+	0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_JF0_Jw1l42xK82IYc2Ij64vI
+	r41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8Gjc
+	xK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0
+	cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8V
+	AvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E
+	14v26r4j6r4UJbIYCTnIWIevJa73UjIFyTuYvjxUwxhLUUUUU
+X-CM-SenderInfo: d1lo6xhdqjqx5xdzvxpfor3voofrz/
 
-Bart Van Assche's commit ddca9a368588 ("sbitmap: Clear alloc_hint and
-ws pointers after freeing") made sbitmap_free() and sbitmap_queue_free()
-clear the pointers they free, so that repeated teardown is safe.  Andrew
-Morton asked for the sbitmap KUnit suite to be updated to cover this.
+On 11/27/2026 11:10 PM, Ojaswin Mujoo wrote:
+> In case of zeroout fallback, make sure to mark the zeroed ranges as written
+> in the extent status tree. Be careful of only doing so once we are sure the
+> zeroout has succeeded and we have converted the extent to written.
+> 
 
-Extend the suite to check that sbitmap_free() clears alloc_hint and that
-sbitmap_queue_free() clears ws, including a second free of each object
-to pin down the idempotency that the scsi error-cleanup path relies on.
+I don't think this is correct, because it violates the EXT4_EX_NOCACHE
+rule. In the writeback context, we do not hold i_rwsem or
+invalidate_lock, so we must not load or insert any extent cache outside
+the range being mapped or converted. Otherwise, this would resurrect the
+issue fixed by 402e38e6b71f. The comment in
+ext4_convert_unwritten_extents() before calling ext4_map_blocks()
+already explains this.
 
-This patch requires ddca9a368588 to be present in the tree.  The
-assertions before the second free make a missing dependency fail cleanly
-rather than passing a stale pointer to free_percpu()/kfree().
+In the non-EXT4_EX_NOCACHE case, I think the range inserted by
+ext4_split_convert_extents() should already cover the zeroed part. As I
+understand it, there should be no need to insert it separately, right?
 
-Link: https://lore.kernel.org/r/20261202112938.a596225d374bdf002bd1ad81@linux-foundation.org
-Signed-off-by: Wang Yibo <wangyibo@kylinos.cn>
----
- lib/tests/sbitmap_kunit.c | 44 +++++++++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+Thanks,
+Yi.
 
-diff --git a/lib/tests/sbitmap_kunit.c b/lib/tests/sbitmap_kunit.c
-index 284dcb5..98a544e 100644
---- a/lib/tests/sbitmap_kunit.c
-+++ b/lib/tests/sbitmap_kunit.c
-@@ -45,6 +45,7 @@ static void sbitmap_test_init(struct kunit *test)
- 	KUNIT_EXPECT_FALSE(test, sbitmap_any_bit_set(&sb));
- 	KUNIT_EXPECT_EQ(test, sbitmap_weight(&sb), 0U);
- 	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
- 
- 	/* An explicitly requested shift is honoured. */
- 	ret = sbitmap_init_node(&sb, depth, 3, GFP_KERNEL, NUMA_NO_NODE,
-@@ -285,6 +286,47 @@ static void sbitmap_test_iterate_set(struct kunit *test)
- 	sbitmap_free(&sb);
- }
- 
-+static void sbitmap_test_free_clears_alloc_hint(struct kunit *test)
-+{
-+	struct sbitmap sb;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_init_node(&sb, BITS_PER_LONG, -1,
-+						GFP_KERNEL, NUMA_NO_NODE,
-+						false, true), 0);
-+	KUNIT_EXPECT_TRUE(test, sb.alloc_hint);
-+
-+	sbitmap_free(&sb);
-+
-+	/*
-+	 * alloc_hint is a __percpu pointer, so test it as a boolean, as in
-+	 * sbitmap_test_init().  Clearing it makes repeated teardown safe,
-+	 * which is what the scsi error-cleanup path relies on.  Assert
-+	 * before freeing again: EXPECT would continue on failure and pass
-+	 * the stale alloc_hint to free_percpu() on a tree without
-+	 * ddca9a368588.
-+	 */
-+	KUNIT_ASSERT_FALSE(test, sb.alloc_hint);
-+	sbitmap_free(&sb);
-+	KUNIT_EXPECT_FALSE(test, sb.alloc_hint);
-+}
-+
-+static void sbitmap_test_queue_free_clears_ws(struct kunit *test)
-+{
-+	struct sbitmap_queue sbq;
-+
-+	KUNIT_ASSERT_EQ(test, sbitmap_queue_init_node(&sbq, BITS_PER_LONG, -1,
-+						      false, GFP_KERNEL,
-+						      NUMA_NO_NODE), 0);
-+	KUNIT_EXPECT_TRUE(test, sbq.ws);
-+
-+	sbitmap_queue_free(&sbq);
-+
-+	/* Assert before freeing again so a stale ws never reaches kfree(). */
-+	KUNIT_ASSERT_NULL(test, sbq.ws);
-+	sbitmap_queue_free(&sbq);
-+	KUNIT_EXPECT_NULL(test, sbq.ws);
-+}
-+
- static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_init),
- 	KUNIT_CASE(sbitmap_test_calculate_shift),
-@@ -294,6 +336,8 @@ static struct kunit_case sbitmap_test_cases[] = {
- 	KUNIT_CASE(sbitmap_test_resize),
- 	KUNIT_CASE(sbitmap_test_set_clear_bit),
- 	KUNIT_CASE(sbitmap_test_iterate_set),
-+	KUNIT_CASE(sbitmap_test_free_clears_alloc_hint),
-+	KUNIT_CASE(sbitmap_test_queue_free_clears_ws),
- 	{}
- };
- 
--- 
-2.25.1
+> Signed-off-by: Ojaswin Mujoo <ojaswin@linux.ibm.com>
+> ---
+>  fs/ext4/extents.c | 26 +++++++++++++++++++++++++-
+>  1 file changed, 25 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ext4/extents.c b/fs/ext4/extents.c
+> index 0f5d9f3c42a9..e8ebc518e58b 100644
+> --- a/fs/ext4/extents.c
+> +++ b/fs/ext4/extents.c
+> @@ -3341,8 +3341,15 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+>  	ext4_lblk_t ee_block;
+>  	uint64_t lblk, pblk, len;
+>  	int is_unwrit;
+> -	int err = 0;
+> +	int err = 0, i, nr_zeroed = 0;
+>  	loff_t map_end, ex_end;
+> +	/*
+> +	 * zeroed[] is used to record ranges successfully zeroed so only these
+> +	 * can be added to the cache
+> +	 */
+> +	struct {
+> +		uint64_t lblk, len, pblk;
+> +	} zeroed[2];
+>  
+>  	depth = ext_depth(inode);
+>  	ex = path[depth].p_ext;
+> @@ -3397,6 +3404,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+>  			if (err)
+>  				/* ZEROOUT failed, just return original error */
+>  				return err;
+> +
+> +			zeroed[nr_zeroed].lblk = lblk;
+> +			zeroed[nr_zeroed].len = len;
+> +			zeroed[nr_zeroed++].pblk = pblk;
+>  		}
+>  
+>  		/* zeroout right */
+> @@ -3413,6 +3424,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+>  			if (err)
+>  				/* ZEROOUT failed, just return original error */
+>  				return err;
+> +
+> +			zeroed[nr_zeroed].lblk = lblk;
+> +			zeroed[nr_zeroed].len = len;
+> +			zeroed[nr_zeroed++].pblk = pblk;
+>  		}
+>  	} else if (flags & EXT4_GET_BLOCKS_CONVERT_UNWRITTEN) {
+>  		/*
+> @@ -3435,6 +3450,10 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+>  		if (err)
+>  			/* ZEROOUT failed, just return original error */
+>  			return err;
+> +
+> +		zeroed[nr_zeroed].lblk = lblk;
+> +		zeroed[nr_zeroed].len = len;
+> +		zeroed[nr_zeroed++].pblk = pblk;
+>  	} else {
+>  		/*
+>  		 * We no longer perform unwritten to unwritten splits in IO paths.
+> @@ -3450,6 +3469,11 @@ static int ext4_split_extent_zeroout(handle_t *handle, struct inode *inode,
+>  
+>  	ext4_ext_mark_initialized(ex);
+>  
+> +	for (i = 0; i < nr_zeroed; i++)
+> +		ext4_es_insert_extent(inode, zeroed[i].lblk, zeroed[i].len,
+> +				      zeroed[i].pblk, EXTENT_STATUS_WRITTEN,
+> +				      false);
+> +
+>  	err = ext4_ext_dirty(handle, inode, path + depth);
+>  	if (err)
+>  		return err;
+> 
 
