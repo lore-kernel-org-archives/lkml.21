@@ -1,48 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796301231;
-	b=0CCUa0zQjwclizeTGeemzgmHCkX26tXFCoVRyS7QjV93UTuf9dqvVlJehvWbF453ao4C
-	 e3IvP9arOANW3sTBG6ey67fdJNoZgu7ysFQA1rS/I2UAyl1j6KoIJmZANx0h1vx16IsVV
-	 x4ZZ3a6st6tTlNHOBGPYGb3a0aYZYs/2FDjybgxarY2DNz0gUX8+wVe7d/QKIV8/otMRz
-	 8e5c6jJzTWjZJ7PONAjmH2Gnn3bTJCYYvqwRV0e7qfc/7p9GcpnTSa7Wn3IDGhY0vXnGs
-	 I7apwC2qYUHFOSHqX9eDKkBGepEPrfqmwOqSnQkg7QHnR1KJ1wJSkZQH7KspqC2Y7Zg==
+	t=1796301245;
+	b=49qBi5D1iBRJ1XrifjXrD8RR63FPxZKEzkFK9Qn+hC/P/C4FNlhccwlOIkkm3glQzQ2X
+	 CKcnhldr4AnY7bcQSPZuTyAa5tETvTRMMLxapJIhUJLoW5Yu+XKwtcD5ImkBoNl/8hyji
+	 6fcnwx7vE5HnfsU6bIv/y4yWX5cY3kF6pNWJwyUPrvgpq6YY64UoZjKG9q9RoQSusQ80U
+	 mBnCzNzm/vKDz+ZS44yfg+MMZoJVOBUfYKpEpireY2BU8uRblss9phdWOfwOZgB6N6QSK
+	 NsjzegQ5JKcWa91WygpO8OhvXQyBqJNHHwaUwoZUNH5y3qB6/DZrnt6d84zpuJkpsQA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796301231;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=4EDuP5Ubb8sbjtgu2o8grImwRwWqCJdky5DdYbQrD0U=;
-	b=Xk1FJUZPxRpnubNPX3JzwN/Ccz3Rv7ZeMzSI8rZjkiV45ux4RCixvNbG7WicYwSUP0Ys
-	 VQUmHzMAC6Ep8ARUNsKL/tK/S5SlHA8zg+XFHsvSXjDTgghbtdOZNsQcf4NILSGu30bHK
-	 RPrmI39MNncRaISuLkelgaGhFAL+A+evKo19yZo48sTjzIwH8ya0XyEBL1G1C8cUuKcPq
-	 SmpJyirjkP4lta1RME2vt59dhGcmjkyX3d3EAw7KBxGCpKwMt5KHorAGCmn0Nql5vfgMt
-	 e4caz2EleXk36sMt0PnANW9l5Q0IQoHCHr3N4Yo3N0rNkTZ21DODGpU92E7VV0ddHZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796301245;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=r+W0iJS7z9ZEXny32/4HZxGFrhbWCWiIeUj9yoml83A=;
+	b=iYK4IeZ72tKIqO9uckrJrd3dU38B1io1n1etemHNnQnA6MNeAj0Ef3qQc94XRcHT4AxH
+	 sZdGars3JfCO2P+LlIkg2kV5wnK8p6OIDxONBV2OOYwXUNvkcpYy8h6Ja/h68P0kmzby8
+	 EiAlzi3Mrn3McIdErLtcrMsPIk7f3Jxn0VKC1AFdKwZRLEa18bsgj460CJLc0JUG17J5v
+	 I34l+OU5oi+DBrNl8RoRY3ljuwvA3x96QUAdEBnZR6VfFaqjZWrmDKQldeln6AtdOYbTP
+	 ACP+3FyBIQjBkUjM0inYz/Qm/BRrtV5X6lGcJxVD87+EUwIWRwjuu+Ri0r4er/8Oa4A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e5eD4gmw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UWt4Gad6;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 914B2606A32F;
-	Thu,  3 Dec 2026 12:33:51 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 709B7606A322;
+	Thu,  3 Dec 2026 12:34:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 709B7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e5eD4gmw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E0E81F00898;
-	Thu,  3 Dec 2026 12:33:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796301231;
-	bh=4EDuP5Ubb8sbjtgu2o8grImwRwWqCJdky5DdYbQrD0U=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=e5eD4gmw1qAAxoiFh2oXl7+Rn20/M4fpUIVIXI+x0ze7Tm6aJSfid0OJ2uWNBH75L
-	 FsBdh3iV1n0H04QGs34MXb7cGRrZbouJlRy6crrVYOPnJYX7klV6KMNJUblszyWQmA
-	 IrweSgivq3bNboi8tmUmVoJSMbiYy/+J2PKP2DtViAzfGN5/96ENS8VeTJCywVIbVA
-	 LRACKwK6isuF79d+XMSkCHf141maFqkQz/g2EQc64+R6gL1o9FZj24CoEoKa6tG+so
-	 U4w/d7iHHeezdmNo1VHuVsIgzj5BUS5rhyV57KogV6rVT2KnMtL6ED9reBnbK52Xzw
-	 /15uRKFA1d6gQ==
-From: "David Hildenbrand (Arm)" <david@kernel.org>
-Date: Thu, 03 Dec 2026 13:33:24 +0100
-Subject: [PATCH v2 1/2] uprobes: skip mappings not managed by core mm
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=UWt4Gad6
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AYv6D3166129;
+	Thu, 3 Dec 2026 12:33:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=r+W0iJ
+	S7z9ZEXny32/4HZxGFrhbWCWiIeUj9yoml83A=; b=UWt4Gad6T++P8EUFLjuvdK
+	QjrcRLmytFKEuq4R5XiySP/1VF/d8TCZgIGvWpXyMhk7vDlHsF8IqviKw4Mjiuj9
+	OBNPsDhQdI7RnGVdNgddrsCB8e/HqtEpZ9Yp8UeEAaUG7kTcKu6sX0WD91c1h/YN
+	6flfa6YL/h4+37teQPqo7cw711ITCM37WnvCgWY9C/dlBe3Crp4xXFuMQ3cpBVI/
+	Kkc7XflFQvLxbFEWzdjC2gQaadqhNnZ5r7OUjU3PhnL2ji8rg0QbuUXHyfOEeG9U
+	Zn0QzNCXv1rMMpbOLSatdiuLcm9NgXzbLoOAxYGIVnYvey1l0Ob2YjA324XUrkGA
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4j7pkuewf4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 12:33:32 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6B3AJFjU3433119;
+	Thu, 3 Dec 2026 12:33:31 GMT
+Received: from smtprelay02.fra02v.mail.ibm.com ([9.218.2.226])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4ja0pq8dwe-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Thu, 03 Dec 2026 12:33:31 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (smtpav07.fra02v.mail.ibm.com [10.20.54.106])
+	by smtprelay02.fra02v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6B3CXRIm54067630
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Thu, 3 Dec 2026 12:33:28 GMT
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id D100D20043;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Received: from smtpav07.fra02v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 50A8620040;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav07.fra02v.mail.ibm.com (Postfix) with ESMTP;
+	Thu,  3 Dec 2026 12:33:27 +0000 (GMT)
+Message-ID: <d1f58d1b-1c5c-49d1-a59d-1f7efa839e30@linux.ibm.com>
+Date: Thu, 3 Dec 2026 13:33:27 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,163 +85,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 08/25] KVM: s390: arm64: Prepare for sharing arm64 SVE
+ and ftr-reg code
+To: Steffen Eiden <seiden@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
+        Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>,
+        Joey Gouly <joey.gouly@arm.com>,
+        Suzuki K Poulose <suzuki.poulose@arm.com>,
+        Zenghui Yu <yuzenghui@huawei.com>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+        Andreas Grapentin <gra@linux.ibm.com>,
+        Janosch Frank <frankja@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        David Hildenbrand <david@kernel.org>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+        Alexander Gordeev
+ <agordeev@linux.ibm.com>,
+        Sven Schnelle <svens@linux.ibm.com>,
+        Friedrich Welter <fritz@linux.ibm.com>,
+        Gautam Gala <ggala@linux.ibm.com>,
+        Hariharan Mari <hari55@linux.ibm.com>,
+        Hendrik Brueckner <brueckner@linux.ibm.com>,
+        Nico Boehr <nrb@linux.ibm.com>,
+        Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
+        Arnd Bergmann <arnd@arndb.de>, Paolo Bonzini <pbonzini@redhat.com>
+Cc: linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org,
+        linux-s390@vger.kernel.org
+References: <20261127-sysreg-v4-0-a6318d18aab5@linux.ibm.com>
+ <20261127-sysreg-v4-8-a6318d18aab5@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261127-sysreg-v4-8-a6318d18aab5@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-cow_pfnmap_pgoff-v2-1-2e06735c100d@kernel.org>
-References: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
-In-Reply-To: <20261203-cow_pfnmap_pgoff-v2-0-2e06735c100d@kernel.org>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
- Arnaldo Carvalho de Melo <acme@kernel.org>, 
- Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
- Alexander Shishkin <alexander.shishkin@linux.intel.com>, 
- Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>, 
- Adrian Hunter <adrian.hunter@intel.com>, 
- James Clark <james.clark@linaro.org>, 
- Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov <oleg@redhat.com>, 
- Andrii Nakryiko <andrii@kernel.org>, Nicolas Pitre <nico@fluxnic.net>, 
- David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, Jan Kara <jack@suse.cz>, 
- Stephen Smalley <stephen.smalley.work@gmail.com>, 
- Paul Moore <paul@paul-moore.com>
-Cc: Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, 
- linux-trace-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org, 
- linux-mm@kvack.org, selinux@vger.kernel.org
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4948; i=david@kernel.org;
- h=from:subject:message-id; bh=Vin2xEev290LaxSpHODCLd4xAB9rrJOiLup722908FI=;
- b=kA0DAAgWx+nLGEVVu3kByyZiAGsRYZyh8WAU7z1MUb8gwsOY6El3AIlTP31NZux96ZbB/VFAt
- Yh1BAAWCAAdFiEEUlPfMOnprn17Rg4Dx+nLGEVVu3kFAmsRYZwACgkQx+nLGEVVu3lfIgEAnWrM
- nGhNPEmN74bxDLjZp6oQ/QiEpyikfHYBJ1oolnkA/A4DDOyTeiU2BtixgRRyDFZgyLu8Bs/nL3O
- AiJfIwGgF
-X-Developer-Key: i=david@kernel.org; a=openpgp;
- fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=KZZHIgYD c=1 sm=1 tr=0 ts=6b11619c cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=VnNF1IyMAAAA:8
+ a=lJjG-OZhVx6VIE4jegAA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX9flwWqKXvoGI
+ sAijSTSUbKAGRIovOaJ5qNoDaGAFfVaWhWIPLWMlVmQZCuqiIL8E/YGeATzo8FFgrTbNTunbNuq
+ /XBbrL+h5+8banv8m41SK4u+X3+7A41/lRgsKy5yoD1jRiv6UrK86hb+1iwOrNRSZrjcsh6lmx4
+ 7zF+H+jrKW7jshLtXZlq9RF3lOPN95w59FIzZYdlfyXIM1EcqLCtUptU9W75wcsiaUcG/eplliY
+ VKmGbo90Aw2E4ReO/3b55PNU7cJ9D8o4QYGFqkW+uBRXtKpSp8Z5Q84ssfSEnFZA9LT4zQ0NgNM
+ kapOFfC+vzF5is1gqBopc4T1LpIH+nwCVyKmNCdxdmQ3otCd3z9DL79NNTLSyOHVS5qRmtChgFV
+ ZaEe/bP+uJOYL19d1e3UoOY33h6GcsaYyp7c9G/dO16CnVj26Z1dwVzye+YieMSzGgWJILPM/Md
+ cnV0f4rzRCfsOiirwXQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAzMDA0OCBTYWx0ZWRfX6o1k8iGZTHwV
+ 22/WBUT/HsVP0Ed16M6xHTmluR1FZA5PUnsNxg7pAvVwEavd/w/CES/Xt/ppYeZjpQB+HDT66MV
+ fSCaut2zwToTUXflhLylLKGwuiWA0rU=
+X-Proofpoint-ORIG-GUID: 8LSTeWwNBX8EtpYFTX7Vj2gV-WTZPCqT
+X-Proofpoint-GUID: 8LSTeWwNBX8EtpYFTX7Vj2gV-WTZPCqT
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-03_03,2026-12-02_07,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 bulkscore=0 malwarescore=0 adultscore=0 spamscore=0
+ suspectscore=0 lowpriorityscore=0 priorityscore=1501 clxscore=1015
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2611040001
+ definitions=main-2612030048
 
-Uprobe writes breakpoints and updates the reference counters of SDT
-markers through GUP, which refuses VM_IO and VM_PFNMAP mappings, and which
-cannot access the parts of VM_MIXEDMAP mappings that are not backed by
-"struct page".
+Am 27.11.26 um 15:22 schrieb Steffen Eiden:
+> Add required SVE and feature-register definitions to the arm64 on s390
+> host code. The definitions are required to be able to build shared SVE
+> related code.
+> 
+> Co-developed-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Andreas Grapentin <gra@linux.ibm.com>
+> Signed-off-by: Steffen Eiden <seiden@linux.ibm.com>
 
-However, valid_vma() and valid_ref_ctr_vma() never excluded such
-mappings. For example, cramfs XIP file mappings use either
-remap_pfn_range() or VM_MIXEDMAP mappings. For such file mappings,
-enabling a uprobe fails with -EFAULT, and disabling a uprobe that was
-enabled before such a mapping appeared fails with -EFAULT as well,
-leaking the uprobe.
+Acked-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 
-Further, since commit 83e3dc9a5d4d ("uprobes: simplify
-find_active_uprobe_rcu() VMA checks"), the uprobe lookups no longer check
-the VMA flags, assuming that a trap instruction in a VMA implies that we
-installed a breakpoint there. But we never install breakpoints into
-some VMAs, such as MAP_SHARED mappings. If the file itself contains a
-trap instruction at the offset of a uprobe, executing it in such a VMA
-will find the uprobe, and instead of delivering SIGTRAP, we let the task
-loop on that trap instruction forever.
 
-Let's fix it by only considering VMAs managed by core mm, using
-vma_is_mm_managed().
-
-Move the existing VMA flag checks in valid_vma() into a new helper
-valid_vma_flags(), and call vma_is_mm_managed() from there.
-
-Then, check valid_vma() also in find_active_uprobe_rcu(), and
-valid_vma_flags() in find_active_uprobe_speculative(), essentially
-reverting 83e3dc9a5d4d.
-
-In valid_ref_ctr_vma(), only call vma_is_mm_managed(): using
-valid_vma_flags() would be wrong as we don't need exec permissions.
-
-vma_is_mm_managed() refuses VM_PFNMAP and VM_MIXEDMAP mappings, which
-covers VM_IO mappings as well for anything we would probe. For example,
-remap_pfn_range() sets VM_IO together with VM_PFNMAP.
-
-This has low urgency and is likely not stable-worthy.
-
-Fixes: 2b1444983508 ("uprobes, mm, x86: Add the ability to install and remove uprobes breakpoints")
-Fixes: 83e3dc9a5d4d ("uprobes: simplify find_active_uprobe_rcu() VMA checks")
-Cc: Andrii Nakryiko <andrii@kernel.org>
-Cc: Oleg Nesterov <oleg@redhat.com>
-Reported-by: Chris Mason <mason@kernel.org>
-Acked-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
----
- kernel/events/uprobes.c | 30 ++++++++++++++++++++----------
- 1 file changed, 20 insertions(+), 10 deletions(-)
-
-diff --git a/kernel/events/uprobes.c b/kernel/events/uprobes.c
-index 6015289fd92c6..a6c178f99ea11 100644
---- a/kernel/events/uprobes.c
-+++ b/kernel/events/uprobes.c
-@@ -124,6 +124,22 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
- 	pr_warn("uprobe: %s:%d failed to %s\n", t->comm, t->pid, msg);
- }
- 
-+static bool valid_vma_flags(struct vm_area_struct *vma, bool is_register)
-+{
-+	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
-+					     VMA_MAYSHARE_BIT);
-+
-+	/* We can only write breakpoints to mappings managed by core mm. */
-+	if (!vma_is_mm_managed(vma))
-+		return false;
-+
-+	if (is_register)
-+		vma_flags_set(&forbidden, VMA_WRITE_BIT);
-+
-+	return vma_test(vma, VMA_MAYEXEC_BIT) &&
-+	       !vma_test_any_mask(vma, forbidden);
-+}
-+
- /*
-  * valid_vma: Verify if the specified vma is an executable vma
-  * Relax restrictions while unregistering: vm_flags might have
-@@ -134,14 +150,7 @@ static void uprobe_warn(struct task_struct *t, const char *msg)
-  */
- static bool valid_vma(struct vm_area_struct *vma, bool is_register)
- {
--	vma_flags_t forbidden = mk_vma_flags(VMA_HUGETLB_BIT,
--					     VMA_MAYSHARE_BIT);
--
--	if (is_register)
--		vma_flags_set(&forbidden, VMA_WRITE_BIT);
--
--	return vma->vm_file && vma_test(vma, VMA_MAYEXEC_BIT) &&
--		!vma_test_any_mask(vma, forbidden);
-+	return vma->vm_file && valid_vma_flags(vma, is_register);
- }
- 
- static unsigned long offset_to_vaddr(struct vm_area_struct *vma, loff_t offset)
-@@ -287,6 +296,7 @@ static bool valid_ref_ctr_vma(struct uprobe *uprobe,
- 
- 	return uprobe->ref_ctr_offset &&
- 		vma->vm_file &&
-+		vma_is_mm_managed(vma) &&
- 		file_inode(vma->vm_file) == uprobe->inode &&
- 		vma_test(vma, VMA_WRITE_BIT) && !vma_test(vma, VMA_SHARED_BIT) &&
- 		vma->vm_start <= vaddr &&
-@@ -2449,7 +2459,7 @@ static struct uprobe *find_active_uprobe_speculative(unsigned long bp_vaddr)
- 	 * that whatever we speculatively found is correct
- 	 */
- 	vm_file = READ_ONCE(vma->vm_file);
--	if (!vm_file)
-+	if (!vm_file || !valid_vma_flags(vma, false))
- 		return NULL;
- 
- 	offset = (loff_t)(vma_start_pgoff(vma) << PAGE_SHIFT) +
-@@ -2479,7 +2489,7 @@ static struct uprobe *find_active_uprobe_rcu(unsigned long bp_vaddr, int *is_swb
- 	mmap_read_lock(mm);
- 	vma = vma_lookup(mm, bp_vaddr);
- 	if (vma) {
--		if (vma->vm_file) {
-+		if (valid_vma(vma, false)) {
- 			struct inode *inode = file_inode(vma->vm_file);
- 			loff_t offset = vaddr_to_offset(vma, bp_vaddr);
- 
-
--- 
-2.56.1
+> ---
+>   arch/s390/kvm/arm64/arm.c   | 2 ++
+>   arch/s390/kvm/arm64/guest.c | 6 ++++++
+>   2 files changed, 8 insertions(+)
+> 
+> diff --git a/arch/s390/kvm/arm64/arm.c b/arch/s390/kvm/arm64/arm.c
+> index bd9d85235f43..29d3add0bbda 100644
+> --- a/arch/s390/kvm/arm64/arm.c
+> +++ b/arch/s390/kvm/arm64/arm.c
+> @@ -8,6 +8,7 @@
+>   #include <linux/kvm_host.h>
+>   #include <linux/cleanup.h>
+>   #include <linux/fpu.h>
+> +#include <linux/bitfield.h>
+>   
+>   #include <asm/access-regs.h>
+>   
+> @@ -24,6 +25,7 @@
+>   #include "trace.h"
+>   
+>   static unsigned long system_supported_vcpu_features(struct kvm_vcpu *vcpu);
+> +#define read_sanitised_ftr_reg(_id) 0
+>   
+>   #define __INCL_GEN_ARM_FILE
+>   #include "generated/arm.inc"
+> diff --git a/arch/s390/kvm/arm64/guest.c b/arch/s390/kvm/arm64/guest.c
+> index 4ea6fe2c270d..8b5ee9e79a4f 100644
+> --- a/arch/s390/kvm/arm64/guest.c
+> +++ b/arch/s390/kvm/arm64/guest.c
+> @@ -5,6 +5,12 @@
+>   #include <arm64/kvm_emulate.h>
+>   #include <arm64/kvm_nested.h>
+>   
+> +#define SVE_VQ_MIN	__SVE_VQ_MIN
+> +#define SVE_NUM_ZREGS	KVM_ARM64_SVE_NUM_ZREGS
+> +#define SVE_NUM_PREGS	KVM_ARM64_SVE_NUM_PREGS
+> +
+> +#define vcpu_sve_slices(_vcpu) 1
+> +
+>   #define __INCL_GEN_ARM_FILE
+>   #include "generated/guest.inc"
+>   #undef __INCL_GEN_ARM_FILE
+> 
 
