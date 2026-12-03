@@ -1,85 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.254.200.128
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796271935;
-	b=iEOv3+Ov87nyxW8ZSgmJZBZSRGuwGKUB8KNvDRGzzY6IhdOzbKj/fFMlOJlAgDmtE0nv
-	 Fu5vB9J8XOrBvCOY/QRCgF/6MMr2d5HPf6pbaQbL+7fROqoo3iboGsrI1nEHcuxDXsQJY
-	 FHT+u+l+TEZcPbvWNvMmvGpPTaBYZHa3ZftnSXluydZacD+9kOYvA5xzluC22/8ylUw6S
-	 8dgzRj6pOiVTTgIKXYtSw+AzAbtGVwPfSqu+VrPWPvfSr3Bi/KnKLU+aA4ZK3P0xysLY7
-	 Fo72CBRKSScrSIs0bKIHsGvqQ+3Qd6WfyaEDcS2swvJwZiudAa6O6SIAuR96tlbAXZA==
+	t=1796272006;
+	b=FdFiOLNrqRgMVim8UqO4FCFnTn+6J4BLOxfLJuJ0hGgllB6KD0+LZhO3c3bcYK+gv4oH
+	 fAUgIYFAVsdnSVgYi/D6oWkwTS9QMSQPDcENN6jyKOBHqi2gqfVtTeL7jNjkVxEItzKJa
+	 HXTPMXqrnfvXyYGkL4dgNwaQ5sBSoUvGf/Wk0NvD9dpc5+GmH8Py3Bi2RK5QSQFlQmG0C
+	 /QWYTIBZkf9WIX+b/2Da5yRFSuX1BkV8ZmaoTRaQxbnGmTYE0cCG5aabzC06gV3SQw0cO
+	 K9Slky816GPoLGpzpDDjB62Gbj/WloISRe/zjVJx30RN9McEA77GnCkK0TLUg3t1y+g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796271935;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 To:Cc:Subject:From:X-Mailer:References:In-Reply-To;
-	bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
-	b=x9j98qxZkf0/eofwHx8CsdAWkwOPtEmukaf8qmeqN0WxKcvtb+4IyLaL8hodILb4Seeq
-	 qiDFvLtL1AkreRM5gcjnAyIEyqRRy+l0fpwA6H2/RUpQxYq5CkUZEe6AzSTXBx3/J0buI
-	 xj6rDEOd4kSSwkuWY5x2mWjuaCjk9D8isSc7Dnj/GCYvC3N31DcCtTRNh+ao8aldxWwzp
-	 5Ds4E3aLxalw2Pmg0COn6boJdPBTTbUx9Jv8B8fVoHxPWgIG7J0hwwmkme6npZjlywK5q
-	 3ka1tVxeW9j58k2P5xkPfFEa2TyPXJESaGIevoRY/yfcZeTG71oHFsIVcM3FIRNmOSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796272006;
+	h=DMARC-Filter:DKIM-Signature:EX-QQ-RecipientCnt:X-QQ-GoodBg:X-QQ-SSF:
+	 X-QQ-FEAT:X-QQ-BUSINESS-ORIGIN:X-QQ-Originating-IP:X-Originating-IP:
+	 X-QQ-STYLE:X-QQ-mid:From:To:Cc:Subject:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding:Date:X-Priority:Message-ID:X-QQ-MIME:
+	 X-Mailer:X-QQ-Mailer:References:In-Reply-To:X-QQ-ReplyHash:
+	 X-BIZMAIL-ID:X-Address-Ticket:X-QQ-SENDSIZE:Received:Feedback-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=TSZTuEOBR024dZ122hqp9nevcL9zjzgr8nPExHRAGSc=;
+	b=AKtzhh7+jKwDz2vagixePkwepHNRc3q7FEGivXCfEkd5p6KKTOuc8MoTZv0a230b+Knq
+	 cfPP7O9OiTekV5Y0MTTlAMzsPcWFXWHOrlA3vAiZoYaMmoXnk8078Hoj5CxVQYCUFVpm/
+	 AQ6te5JJn+7h3KRH/cfDgjNN61ueac3zcMiy4HpCtZZhE4bJsK7iU5DjdLou1BA2r4vMa
+	 mlJtH/ZRjtCmQZ9shW1l3CC+bDUAduGB7ARq+f6409e+z8ayV9jCktpgev4TWlxdBTG00
+	 WajiZBSH7b69XKKvMszy+Rtm8dG1rEvm7Wd/plFwIJxLKodmbNcAkAoBOp9eV909R/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVBvMsGr;
-	arc=none smtp.remote-ip=209.85.215.174
-Received: from mail-pg1-f174.google.com (mail-pg1-f174.google.com [209.85.215.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=nJNunwIs;
+	arc=none smtp.remote-ip=54.254.200.128
+Received: from smtpbgsg2.qq.com (smtpbgsg2.qq.com [54.254.200.128])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 85656606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 04:25:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 85656606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4731E606A322;
+	Thu,  3 Dec 2026 04:26:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4731E606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=XVBvMsGr
-Received: by mail-pg1-f174.google.com with SMTP id 41be03b00d2f7-cd61cef87f1so6972199a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 20:25:35 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796271935; x=1796876735; darn=vger.kernel.org;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
-        b=XVBvMsGr5CE+Cq9f1HeJ7APfqOOSgLQ2652AxZmCzjXkuQZNFVwGMVCvD7H08Iq+OM
-         ly3rakDe6wYx6HGbBjVIER0TTbKBdmA3RYtLePNeNEPn+Sqat0chjWwx0bn7NhIL5gvY
-         SbiLijQ0ZIPtHHMA1laJx0liu+jro9WoeUzU168edTI2zgmwHDmi2AhbI9G5E+PEcy58
-         Mnbevx0g91PU/g2tgh+GvYoywuKh6DS+Z2V7WHoomIQfHzV2baY3Z12rtDe0gdpvbDIK
-         r8ZzRzQUkmjp9E8xM/Y4iooYvZZnFZcylXOjflLHs+C2XGw5JX8dkGuQa7a7mp/OPUvw
-         JJ0A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796271935; x=1796876735;
-        h=in-reply-to:references:from:subject:cc:to:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=2tiBGhEtzYyObLM8lw5atJDcluDceXStPZEpBW1Ee78=;
-        b=TZm+mi/z4fbPyuNwXvMLDHQ1Xfhl/bTk4gIb7YPrhCRebLn/n34V7v2F6+cnKTQ+pM
-         jfhYNIhtEESEJoaG2cX6LMVQ34Ly5SiJn8IS5M4UGO3LK/z6DQn+Vv+y/L7PdJ1VDl2c
-         N6eMm2ZBa8RAKnpt1mAQdIWaEj2HnV2B8NVT3dyvepOwO5+TyhiNRe/7vm4XnxjBo7vK
-         M9ennoJVvZ82F/6ee56HckvGEyQN0fZ6Pmyzq9t0fzPsR1s2dGpK8nSVbwYBj2wcIU9G
-         VZQ9Jh3MULnPGTJpU4OBqPYkPc9noVagqOh2jZyyYaf5WfCfsrDmPwGhqiw14orWOo1r
-         fDOA==
-X-Forwarded-Encrypted: i=1; AL+hErHguuQ3SCTpzrKZBP3YExE3HTJc7pTUaTaVOxN2qebmupaZoV8p1VCPeBInS9ow+jxZSUSZomPbIFnNMH8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8eNMKbk8KncA9W0vzV61VT7Cpj6ksr6fRTH45iTd/WluB224Q5
-	QudDAU6sKGzi+7ElOh1m8SPn5yllSI6ikZE52kymTzQiaQLDDsiIzmCU
-X-Gm-Gg: AZFdTZcRelBf0DRiVCfpxM5kc0uFNVAJC+uG+qIPFxF05FkYwVw6MsQsK1cwnkznZnY
-	y/NbEKRw1PxdQGoQryDitAghXbT6sCUJ8uleR/rAaaSD388sKUbEPO6O18MlVfLWmIJS/dd50+M
-	CTaVV2efInv1mZ/I0XV5G2ySGcR3KLp0mrXxU/NW+PRoQmKPMJcecV8j/KYv+v/pe0HvsAm3/D7
-	wTXCTdEay/7hOJvw8eqO5IIzyAQgS3AsGGH0kezgvgLB6sfdYFvHLZRt6PZqvqYLPj4waSErNIu
-	9k+nXiiXFzmc0XANkeXxuYTlfwULt9NGiHIRiGhcs2M9kzfF0NV1YSk0hNYN+1JVAnLzD6RbTeE
-	/a9VwccPQGp9lhs3C46bSfWFvdIZ5dO2KIWAuUl24hl08XPnQo5IUuxhlRpS8TtZl2sE/4B8Jo1
-	HtdeM9EeZ3bKGx29xgtNij92zSAv/t59zDEo4aisOtLxHhfDGa3KzuvkrHPG1Xk78nlLxPme4Fs
-	5T0OgU8SlBUF9QbGklEhpd29etPWIjkEjVashMXr+weUYh3VoWxhvgMTECXHnJe81vQ8Yubm1FB
-	23N8V/QrndfrarODk56JWzF78k0yiwLeh0l3PKeZmo6RCqppX2UvwKYPuL9cOsliYDmowUUqKx+
-	dFzJ5H3/V8WLzfytjuyr3iuKwO2h5f/bcrg==
-X-Received: by 2002:a05:6300:8811:b0:3f9:b4c0:d3bc with SMTP id adf61e73a8af0-4014c94a9dbmr43314658637.24.1796271934572;
-        Wed, 02 Dec 2026 20:25:34 -0800 (PST)
-Received: from localhost ([153.61.198.241])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8c87285c219sm23052944b3a.18.2026.12.02.20.25.33
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 02 Dec 2026 20:25:34 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=nJNunwIs
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1796271939;
+	bh=TSZTuEOBR024dZ122hqp9nevcL9zjzgr8nPExHRAGSc=;
+	h=From:To:Subject:Mime-Version:Date:Message-ID;
+	b=nJNunwIsBGQR38ssllnM7MTYpnnVRmgNjsHH0qX/7rLWYklzakZC4pE4CfkxYLrDb
+	 Mu65J1nP+v0sR7LLLQG2CowB1WBSOGjpJxm1qS+PCErleaBAhNRQuTUwTPzn7hymFz
+	 4PFx12P/4webUe7oWCQPqrwL6h31JEYxtAFVw7Cs=
+EX-QQ-RecipientCnt: 8
+X-QQ-GoodBg: 1
+X-QQ-SSF: 00400000000000F0
+X-QQ-FEAT: D4aqtcRDiqSlXlpbK7AkXTDcolCrkFqn3C7Hjr8FHuU=
+X-QQ-BUSINESS-ORIGIN: 2
+X-QQ-Originating-IP: iXApKqJL0auztL2QxqZiFR8dcur+UkDjUR+MJp5m+0Y=
+X-QQ-STYLE: 
+X-QQ-mid: lv3gz7b-6t1796271937tfac82417
+From: "=?utf-8?B?5YWz5paH5rab?=" <guanwentao@uniontech.com>
+To: "=?utf-8?B?SmlheWkgWmhhbmc=?=" <zhangjiayi1014@gmail.com>, "=?utf-8?B?R3JlZyBLSA==?=" <gregkh@linuxfoundation.org>, "=?utf-8?B?SmlyaSBTbGFieQ==?=" <jirislaby@kernel.org>
+Cc: "=?utf-8?B?Sm9zaHVhIFJvZ2Vycw==?=" <linux@joshua.hu>, "=?utf-8?B?bGludXgtc2VyaWFs?=" <linux-serial@vger.kernel.org>, "=?utf-8?B?bGludXgta2VybmVs?=" <linux-kernel@vger.kernel.org>, "=?utf-8?B?c3l6Ym90KzA5OGNlZmMwOTExYzY4ZGI1ZGFi?=" <syzbot+098cefc0911c68db5dab@syzkaller.appspotmail.com>, "=?utf-8?B?c3l6a2FsbGVyLWJ1Z3M=?=" <syzkaller-bugs@googlegroups.com>
+Subject: Re:[PATCH 2/2] vt: let the console port hold a reference to its tty
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,66 +64,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Thu, 03 Dec 2026 04:25:33 +0000
-Message-Id: <DNAT9A6S0YM9.1SRZDRBWBSIAZ@gmail.com>
-To: "Andrea Righi" <arighi@nvidia.com>, "Alexei Starovoitov"
- <ast@kernel.org>, "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii
- Nakryiko" <andrii@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>,
- "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
-Cc: "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu" <song@kernel.org>,
- "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>,
- "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
- <ihor.solodrai@linux.dev>, "John Fastabend" <john.fastabend@gmail.com>,
- "Vishal Verma" <vishal.l.verma@intel.com>, "Dave Jiang"
- <dave.jiang@intel.com>, "Alison Schofield" <alison.schofield@intel.com>,
- "Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, "Tejun
- Heo" <tj@kernel.org>, "David Vernet" <void@manifault.com>, "Changwoo Min"
- <changwoo@igalia.com>, "Josh Don" <joshdon@google.com>, "Vineeth Pillai"
- <vineethrp@google.com>, "Peilin Ye" <yepeilin@google.com>, "Zhi Wang"
- <zhiw@nvidia.com>, "Lee Trager" <ltrager@nvidia.com>, "Balbir Singh"
- <balbirs@nvidia.com>, "Shameer Kolothum" <skolothumtho@nvidia.com>,
- "Himadri Chhaya-Shailesh" <himadrics@protonmail.com>, "NchangRoy"
- <royfru44@gmail.com>, <bpf@vger.kernel.org>, <sched-ext@lists.linux.dev>,
- <nvdimm@lists.linux.dev>, <linux-cxl@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH 3/5] bpf: Let kernel code import pages into an arena
-From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
-X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
-References: <20261202182648.2239421-1-arighi@nvidia.com>
- <20261202182648.2239421-4-arighi@nvidia.com>
-In-Reply-To: <20261202182648.2239421-4-arighi@nvidia.com>
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: base64
+Date: Thu, 3 Dec 2026 12:25:37 +0800
+X-Priority: 3
+Message-ID: <tencent_3AE33D3111D129544DDAD431@qq.com>
+X-QQ-MIME: TCMime 1.0 by Tencent
+X-Mailer: QQMail 2.x
+X-QQ-Mailer: QQMail 2.x
+References: <20261202180556.4149260-1-zhangjiayi1014@gmail.com>
+	<20261202180556.4149260-2-zhangjiayi1014@gmail.com>
+In-Reply-To: <20261202180556.4149260-2-zhangjiayi1014@gmail.com>
+X-QQ-ReplyHash: 3791024274
+X-BIZMAIL-ID: 12350657445216867277
+X-Address-Ticket:version=;type=;ticket_id=;id_list=;display_name=;session_id=;
+X-QQ-SENDSIZE: 520
+Received: from qq.com (unknown [127.0.0.1])
+	by smtp.qq.com (ESMTP) with SMTP
+	id ; Thu, 03 Dec 2026 12:25:38 +0800 (CST)
+Feedback-ID: lv:uniontech.com:qybglogicsvrgz:qybglogicsvrgz3a-1
+X-QQ-XMAILINFO: M5znx2hx04lb7Wf0oiB03ktSK7dWZb6jhqQDx7AcvxNyEhUhi+wZjoad
+	WaRhzCkchammwLz/3vGdwYtCV7Vu689WZzsre/lkleFqA8C+ozkeBae52yJk9YcZ7PeiuH8
+	zyv4h7kckxy6gpaFurlh3R1cyDRfPBeb6j8OwMZy1WDe2DhQV4BT7EPQVt/NYiyl+Rb4Mis
+	Z6ckHGGXyNdOsMpzj7cmIPry/+dB5cvSfauH6tCZwRAasIk5DjU75cH6II8x29qsfukDI+V
+	IMVYhrk4VfPZQa7ya1DpKAMwsAzpBeiWGxQI+xGw4ZdD92LI9NIfiufN8JQJKpFj8VOmqCO
+	FIXAcn6txRmF8RTVsqojhViWYHMo6AZPyFRiigye4exO5rY+D5ZDtvELUPlt8j3UiApJ8V1
+	L9jVES7LtHouSWppmO1xIoESqxxvEFiWPWzqU4amRbGZEeXdPcY4FXENfsbeo5X70cbbE74
+	b9fr1RZsTVDXdCqRjsSkEpTapXlGh7rk+LYVdaC6wSB3bPepP+Xhdc0iwy43KHu8rr/f+PC
+	0eVPDy3qJ0e3jUc2S5guBH8jNSxUr0IlEMvYNidKlVnO36jo3ieu82z8Trd4W2abrklvJwV
+	JdqlXLYlQTjj3bSHaWI5FLmNpRSj7vXHe/fleUalAAYaiTrm2Ypd/Rk08YtoUqTAbxVCOiG
+	sXHQWYIWv53SG0slEXorO8QlqyIcdqzzvz+K/CYbc7tAADKBe2Ts+MROfl2KkBK7dmHhbba
+	gSkCw+0azksQaexHjOu2UFWdnqEYU+dNR2xO79h1V4vKgeRneje6cl4Q/y+eGvRYviuaU/f
+	nno9B0KwRsmuKuHejrruo6oiuMNKiQYT2KWHdv9J4lhybHWEFS+atqV6VmFGvPlj97AEm+z
+	MKHReKO+GkncJfU8ptQez2Widr0zh3rSsOQV0Ir44s5XqYoS7LFLiiDaax8qXbvoE+4h0Qk
+	mou90Qg9ePoXcVb4kJ1qmpkRZoPf9/wG8YidgYCqq1ySiwjwQNYoCSf3mGVozHffkDrDA3o
+	L8fGRG4YLQJE+nhRdH656E60gkvBGnrjf1thqLsEUnfWea43zA1t+GX1KWaAiBrMLKhJ44/
+	5IeZxeRaMLw
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-On Wed Dec 2, 2026 at 6:23 PM UTC, Andrea Righi wrote:
-> A paravirt transport, such as pvsched, can share guest memory with the
-> host without a file: the guest registers ordinary pages with a device,
-> and the host driver pins them. Such a driver needs to map the pages into
-> an arena, and to revoke them synchronously when the guest detaches or
-> the VM goes away, without waiting for BPF programs to free them.
->
-> Add a kernel API around the imports of the arena:
->
->   int bpf_arena_map_ext_pages(struct bpf_map *map, u64 addr,
->                               struct page **pages, u32 page_cnt,
->                               void (*release)(struct page **pages,
->                                               u32 page_cnt, void *priv),
->                               void *priv);
->   int bpf_arena_unmap_ext_pages(struct bpf_map *map, u64 addr,
->                                 void *priv);
->
-> The pages are mapped like the ones of a memfd and stay the caller's:
-> the arena calls release once it no longer maps them, whether
-> bpf_arena_unmap_ext_pages() revoked them, a BPF program freed them or
-> the arena was destroyed. bpf_arena_unmap_ext_pages() returns after the
-> release, so the caller can free the pages then. BPF accesses to revoked
-> pages fault like the ones to free arena pages.
->
-> Suggested-by: Vineeth Pillai <vineethrp@google.com>
-> Signed-off-by: Andrea Righi <arighi@nvidia.com>
-
-Only half of the patches reached bpf list.
-In this shape is unreviewable.
-
-pw-bot: cr
+PiBUaGUga2V5Ym9hcmQgaGFuZGxlciBydW5zIGluIGF0b21pYyBjb250ZXh0IGFuZCBjYW5u
+b3QgdGFrZSB0aGUgY29uc29sZQ0KPiBsb2NrLCBzbyBrYmRfa2V5Y29kZSgpIGFuZCBmbl9o
+b2xkKCkgZ2V0IHRoZSB0dHkgb2YgdGhlIGNvbnNvbGUgd2l0aA0KPiB0dHlfcG9ydF90dHlf
+Z2V0KCksIHdoaWNoIHJlYWRzIHZjLT5wb3J0LnR0eSBhbmQgdGFrZXMgYSByZWZlcmVuY2Ug
+dW5kZXINCj4gdmMtPnBvcnQubG9jay4gY29uX2luc3RhbGwoKSBhbmQgY29uX3NodXRkb3du
+KCkgc2V0IGFuZCBjbGVhcg0KPiB2Yy0+cG9ydC50dHkgZGlyZWN0bHksIHVuZGVyIHRoZSBj
+b25zb2xlIGxvY2sgb25seSwgYW5kIHRoZSBwb3J0IGhvbGRzDQo+IG5vIHJlZmVyZW5jZSB0
+byB0aGUgdHR5LiBBIHJlYWRlciBjYW4gdGhlcmVmb3JlIHJlYWQgdGhlIHBvaW50ZXIgYmVm
+b3JlDQo+IGNvbl9zaHV0ZG93bigpIGNsZWFycyBpdCBhbmQgdGFrZSBpdHMgcmVmZXJlbmNl
+IG9ubHkgYWZ0ZXINCj4gcmVsZWFzZV90dHkoKSBoYXMgZHJvcHBlZCB0aGUgbGFzdCBvbmUg
+YW5kIHRoZSB0dHkgaGFzIGJlZW4gZnJlZWQuDQo+IGtiZF9rZXljb2RlKCkgaGFzIGhhZCB0
+aGlzIHdpbmRvdyBzaW5jZSBjb21taXQgZTI1ZDQ3YTUyNjkzICgidnQ6DQo+IHN0YWJpbGl6
+ZSB0dHkgcmVmZXJlbmNlIGluIGtiZF9rZXljb2RlIHdpdGggdHR5X3BvcnRfdHR5X2dldCIp
+IG1hZGUgaXQNCj4gdXNlIHR0eV9wb3J0X3R0eV9nZXQoKS4gV2l0aCBvbmx5IHRoZSBwcmV2
+aW91cyBwYXRjaCBhcHBsaWVkLCB0aGUNCj4gc3l6Ym90IHJlcHJvZHVjZXIgdHJpZ2dlcnMg
+aXQgaW4gZm5faG9sZCgpOg0KPiANCj4gICBCVUc6IEtBU0FOOiBzbGFiLXVzZS1hZnRlci1m
+cmVlIGluIHR0eV9wb3J0X3R0eV9nZXQrMHg2NC8weGYwDQo+ICAgV3JpdGUgb2Ygc2l6ZSA0
+IGF0IGFkZHIgZmYxMTAwMDAzMDUyOTAwMCBieSB0YXNrIHN5ei1leGVjdXRvcjY4OC81NTM2
+DQo+ICAgLi4uDQo+ICAgIHR0eV9wb3J0X3R0eV9nZXQrMHg2NC8weGYwIGRyaXZlcnMvdHR5
+L3R0eV9wb3J0LmM6MzIzDQo+ICAgIGZuX2hvbGQgZHJpdmVycy90dHkvdnQva2V5Ym9hcmQu
+Yzo1MTcgW2lubGluZV0NCj4gICAgZm5faG9sZCsweDM3LzB4YzAgZHJpdmVycy90dHkvdnQv
+a2V5Ym9hcmQuYzo1MTANCj4gICAga19zcGVjKzB4ZjAvMHgxNTAgZHJpdmVycy90dHkvdnQv
+a2V5Ym9hcmQuYzo2NTQNCj4gICAga2JkX2tleWNvZGUgZHJpdmVycy90dHkvdnQva2V5Ym9h
+cmQuYzoxNTgwIFtpbmxpbmVdDQo+ICAgIGtiZF9ldmVudCsweGUwYy8weDFhNjAgZHJpdmVy
+cy90dHkvdnQva2V5Ym9hcmQuYzoxNTk4DQo+ICAgIC4uLg0KPiAgICB1aW5wdXRfd3JpdGUr
+MHhiMjYvMHhmZjAgZHJpdmVycy9pbnB1dC9taXNjL3VpbnB1dC5jOjY4Mg0KPiANCj4gICBG
+cmVlZCBieSB0YXNrIDEyNzA6DQo+ICAgIGtmcmVlKzB4MmI5LzB4NTgwIG1tL3NsdWIuYzo2
+ODAxDQo+ICAgIHByb2Nlc3Nfb25lX3dvcmsrMHhhYmYvMHgxZTAwIGtlcm5lbC93b3JrcXVl
+dWUuYzozMzk2DQo+IA0KPiAgIExhc3QgcG90ZW50aWFsbHkgcmVsYXRlZCB3b3JrIGNyZWF0
+aW9uOg0KPiAgICByZWxlYXNlX3R0eSsweDRjZS8weDVjMCBkcml2ZXJzL3R0eS90dHlfaW8u
+YzoxNTY2DQo+ICAgIHR0eV9yZWxlYXNlX3N0cnVjdCsweGI3LzB4ZTAgZHJpdmVycy90dHkv
+dHR5X2lvLmM6MTY2NQ0KPiAgICB0dHlfcmVsZWFzZSsweGUzYi8weDE0ODAgZHJpdmVycy90
+dHkvdHR5X2lvLmM6MTgyNQ0KPiANCj4gVXNlIHR0eV9wb3J0X3R0eV9zZXQoKSBpbiBjb25f
+aW5zdGFsbCgpIGFuZCBjb25fc2h1dGRvd24oKSwgYXMNCj4gdHR5X3BvcnRfb3BlbigpIGRv
+ZXMgZm9yIG90aGVyIGRyaXZlcnMuIHZjLT5wb3J0LnR0eSBpcyB0aGVuIHNldCBhbmQNCj4g
+Y2xlYXJlZCB1bmRlciB2Yy0+cG9ydC5sb2NrLCBhbmQgdGhlIHBvcnQgaG9sZHMgYSByZWZl
+cmVuY2UgdG8gdGhlIHR0eQ0KPiBmcm9tIGluc3RhbGwgdG8gc2h1dGRvd24uIEEgcmVhZGVy
+IHRoYXQgZmluZHMgdGhlIHR0eSBpbiB2Yy0+cG9ydC50dHkNCj4gdGFrZXMgaXRzIHJlZmVy
+ZW5jZSB3aGlsZSB0aGUgcG9ydCdzIHJlZmVyZW5jZSBzdGlsbCBrZWVwcyB0aGUgdHR5DQo+
+IGFsaXZlLiBUaGUgcmVmZXJlbmNlIGlzIGRyb3BwZWQgaW4gY29uX3NodXRkb3duKCksIHdo
+aWNoIHJlbGVhc2VfdHR5KCkNCj4gY2FsbHMgYmVmb3JlIGl0IGRyb3BzIGl0cyBvd24gcmVm
+ZXJlbmNlLg0KPiANCj4gV2VudGFvIEd1YW4gcHJvcG9zZWQgdGhlIHNhbWUgY2hhbmdlIHRv
+IGNvbl9pbnN0YWxsKCkgYW5kDQo+IGNvbl9zaHV0ZG93bigpIGluIEFwcmlsOyBpdCByZWNl
+aXZlZCBubyByZXBseS4NCj4gDQo+IEZpeGVzOiBlMjVkNDdhNTI2OTMgKCJ2dDogc3RhYmls
+aXplIHR0eSByZWZlcmVuY2UgaW4ga2JkX2tleWNvZGUgd2l0aCB0dHlfcG9ydF90dHlfZ2V0
+IikNCj4gUmVwb3J0ZWQtYnk6IHN5emJvdCswOThjZWZjMDkxMWM2OGRiNWRhYkBzeXprYWxs
+ZXIuYXBwc3BvdG1haWwuY29tDQo+IENsb3NlczogaHR0cHM6Ly9zeXprYWxsZXIuYXBwc3Bv
+dC5jb20vYnVnP2V4dGlkPTA5OGNlZmMwOTExYzY4ZGI1ZGFiDQo+IExpbms6IGh0dHBzOi8v
+bG9yZS5rZXJuZWwub3JnL2FsbC8yMDI2MDQxMDA2NTU0Ni4yMTA2NTkyLTEtZ3VhbndlbnRh
+b0B1bmlvbnRlY2guY29tLw0KPiBDYzogc3RhYmxlQHZnZXIua2VybmVsLm9yZw0KPiBTaWdu
+ZWQtb2ZmLWJ5OiBKaWF5aSBaaGFuZyA8emhhbmdqaWF5aTEwMTRAZ21haWwuY29tPg0KPiAt
+LS0NCj4gQm90aCBwYXRjaGVzIGFyZSBuZWVkZWQgZm9yIHRoZSBzeXpib3QgcmVwb3J0OyB0
+aGUgdGVzdCByZXN1bHRzIGFyZQ0KPiBiZWxvdyB0aGUgLS0tIGxpbmUgb2YgcGF0Y2ggMS8y
+LiBXaXRoIGJvdGggcGF0Y2hlcyBhcHBsaWVkLCBub25lIG9mIHRoZQ0KPiA3IFZNcyB0aGF0
+IHJhbiB0aGUgcmVwcm9kdWNlciByZXBvcnRlZCBhbnl0aGluZy4NCj4gDQo+IEFJIHRvb2xz
+IGFzc2lzdGVkIHdpdGggdGhlIGFuYWx5c2lzLCB0aGUgY29kZSBhbmQgdGhlIGNoYW5nZWxv
+Zy4NCj4gDQo+ICBkcml2ZXJzL3R0eS92dC92dC5jIHwgICAgNCArKy0tDQo+ICAxIGZpbGUg
+Y2hhbmdlZCwgMiBpbnNlcnRpb25zKCspLCAyIGRlbGV0aW9ucygtKQ0KPiANCj4gZGlmZiAt
+LWdpdCBhL2RyaXZlcnMvdHR5L3Z0L3Z0LmMgYi9kcml2ZXJzL3R0eS92dC92dC5jDQo+IGlu
+ZGV4IDZhNmViOGIuLjdjZmI5ZDcgMTAwNjQ0DQo+IC0tLSBhL2RyaXZlcnMvdHR5L3Z0L3Z0
+LmMNCj4gKysrIGIvZHJpdmVycy90dHkvdnQvdnQuYw0KPiBAQCAtMzg3NSw3ICszODc1LDcg
+QEAgc3RhdGljIGludCBjb25faW5zdGFsbChzdHJ1Y3QgdHR5X2RyaXZlciAqZHJpdmVyLCBz
+dHJ1Y3QgdHR5X3N0cnVjdCAqdHR5KQ0KPiAgIHJldHVybiByZXQ7DQo+ICANCj4gICB0dHkt
+PmRyaXZlcl9kYXRhID0gdmM7DQo+IC0gdmMtPnBvcnQudHR5ID0gdHR5Ow0KPiArIHR0eV9w
+b3J0X3R0eV9zZXQoJnZjLT5wb3J0LCB0dHkpOw0KPiAgIHR0eV9wb3J0X2dldCgmdmMtPnBv
+cnQpOw0KPiAgDQo+ICAgaWYgKCF0dHktPndpbnNpemUud3Nfcm93ICYmICF0dHktPndpbnNp
+emUud3NfY29sKSB7DQo+IEBAIC0zOTA4LDcgKzM5MDgsNyBAQCBzdGF0aWMgdm9pZCBjb25f
+c2h1dGRvd24oc3RydWN0IHR0eV9zdHJ1Y3QgKnR0eSkNCj4gICBCVUdfT04odmMgPT0gTlVM
+TCk7DQo+ICANCj4gICBndWFyZChjb25zb2xlX2xvY2spKCk7DQo+IC0gdmMtPnBvcnQudHR5
+ID0gTlVMTDsNCj4gKyB0dHlfcG9ydF90dHlfc2V0KCZ2Yy0+cG9ydCwgTlVMTCk7DQo+ICB9
+DQo+ICANCj4gIHN0YXRpYyB2b2lkIGNvbl9jbGVhbnVwKHN0cnVjdCB0dHlfc3RydWN0ICp0
+dHkpDQo+IC0tDQo+IDIuNTMuMA0KDQpSZXZpZXdkLWJ5OiBXZW50YW8gR3VhbiA8Z3Vhbndl
+bnRhb0B1bmlvbnRlY2guY29tPg0KDQpCZXN0IFJlZ2FyZHMNCldlbnRhbyBHdWFu
 
