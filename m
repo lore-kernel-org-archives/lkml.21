@@ -1,46 +1,46 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796291201;
-	b=NU7rZfQ+5nl/G8fIHxDBmPbNy+WXzEaBr6gVUNapF7//xxC33WnlEPa5bgazbiJ65WcE
-	 +bLcrxGC5Cd2YVhvQZHUS9JAw/o4v3lle70mWw3ZPnVTOHCfjFdzGIL/P1znaYtKXVP3e
-	 BgcxmmA4i1pfEg6gwSc66JcyzmEOxrGZ3p7c8IuUPFAXFqginl1QrrmlzT7ru2hOjUXmL
-	 Wb4kREq4klaa4EEvVX58DhygnM86wgtjk93dD4YfA7cqGXtVWLHGQaxXZuQquzP8lW261
-	 IyKLIH5KAQHHjsnwIO38o2FqXSEDk2+fO9ONiv7r5FD6Fn2OjHqeYJciQDARwQ+3Zng==
+	t=1796291198;
+	b=GK6JtF0NPOaSgHAeZICoHKboTRBIIwfr3cVIsfFnHRiehIM5JrPqsIQAvoYI7h7k/nc6
+	 lSW9HzAel7pD3iAv0fYPXchxxP9vPfxIknuzc6nuMoqx/jY45XoHoqnxvWoft8kH8l5Xk
+	 jFoqNk4a2eUVRTNdBdLx3H6pvuHvpwX46vrJR2Kq1lM1njdSgKljBcpkdBkvEbQWj8tXt
+	 wiUg9qBv1mSKbXuPcs0laK+SPERIz6BKwH6Q5WJpaA2rnru/Ff11tIRFu5RTOh5YaaMaS
+	 PHMNAe27+nhjSkvF1lQP/ty6PA0RKPThUiFLLicIcLGiW9zxIJM7hNFjG1jPDubMAfA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796291201;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796291198;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=wIu5oaCPpgSnkfGoZOVfQ8JxdG6q8hd2U1tpIGca7sQ=;
-	b=2fXJz6jbV8s0JzqNXzKc0JcD3AHhDPr+4izrPiWDsPSyNl2iKkKz3OCMGF1lQpZR8s7+
-	 jYZJn2uMoxnm1BQ+thX9i8WbYNFV9sJyN8sOI552v+8k0AqsWZWXsXZYq5Jo2uBEE1AEQ
-	 mpjSF+44KR8GS4pVi20MOkqanQeiOHRBG0dYTuMWZ04QaS16becBNcZqq5msQCeKuo+QD
-	 vV9RlP1uF0R6BHrE/D72Zhaaypg1gjhHowaqsLIj5c2IMXQzWsK8SxphKs6ueTornId15
-	 kvuBmshobFkF44DCZHQiz8OGhILaZD9Az5WvLPOePCu33g5v1g1dRfNVe5CV1Gpbiwg==
+	bh=iRg3d73rYHgiEb9FJsBgCzwSn03XnR5O/spiSxvjHug=;
+	b=T4chdFBF7XFIHeGdOLjM0DY6bXHf39DJTSHUES4i2jc7Z+eRe31e8cE7t9e+CBm+1Hha
+	 ZK2TZ7sp+ZPV9XlcO5MBOpuLWN8IQCOJJQUbnalqhb8Nm1dZNPAJT7NHvOhE2gfPWkT7N
+	 wDEWD21bunmdTxXxSsBekOTC5TwSx5r87Ermp8h6zWqkhDJugpsoCSPIpXw9Cl3QM3Eh2
+	 pq0LO3oAXscgobKtUbvSA+GoTEO7PtmqYJoS1X6nJF7p9R7ZZTZaMzLMj06cKqNFwgCJ5
+	 OL+vco74RqbQh7amRMgJO8gpb3NVeezE/B5Vdrm/kHqiLMU8m89qYgZBDK1KE4X+PuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN3W+MbZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YA07uFfE;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A36606A68F;
-	Thu,  3 Dec 2026 09:46:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 30AC5606A322;
+	Thu,  3 Dec 2026 09:46:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AN3W+MbZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 649491F0089B;
-	Thu,  3 Dec 2026 09:46:40 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YA07uFfE
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 77DB91F0089B;
+	Thu,  3 Dec 2026 09:46:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796291201;
-	bh=wIu5oaCPpgSnkfGoZOVfQ8JxdG6q8hd2U1tpIGca7sQ=;
+	s=k20260515; t=1796291197;
+	bh=iRg3d73rYHgiEb9FJsBgCzwSn03XnR5O/spiSxvjHug=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=AN3W+MbZXm3DxUasqJj7DwscAajs5u9GSu9R2Rry27xXwOZHG04EG9/xH7NXeL+R6
-	 sLJ3SyGA8+eMCufV0Xi3bXjWx6LWMB0HVK4lFZAZerexKoFFuBf8u2x91brQ1c0wJM
-	 CCZcCXNeAwFFtIJB4kkKrDfghSJIee9Iw64iAm1l+VOqhFXJlTP/sLVRKfmGXVIT8u
-	 Hs567tm4Ve7HDX+J0IMLcc0+06dLx6RJTUQCs2NjB4YWDChsQOl61oK6k7VepzGNwY
-	 aK3GbqKwwjMkzcjB/4vqvD5Vq62RXQulSTxw3GaHe2s7uqJaadAQQLmAKAngd260xP
-	 WiRezW54QA7QQ==
-Subject: Re: [PATCH net-next v14 4/6] net: wwan: t9xx: Add control port
+	b=YA07uFfEmESzuUB7Fle9klWbJ5Qw4Z+XDBaE8X/HiOWLBhcxubc5Bhh8onwP3IelX
+	 RzdtkRnulUna1aknSdPhCyJ9nOOMgSGdeeOd4T780UfzhdUJq2WjVSL1DWGmhIsdN2
+	 a2M3kS3SY+tnYAdvo3E2FfOcM3TnZpVNyXGO00YsFDvkrLPiVKriHHu0iKb7PsBMiy
+	 qFfTM0qTWLf72MM25k4/gFc9kNmV4gbw6m+JdG4rZ8YBs45Ajl/757eRSpAE6Zm2rw
+	 4oyKMq3Z7VNxdNf7NNf/h5GcYbV4QFFxNVkE+exeP4OnwWlvv0Q11gGI7R1GhVIBuE
+	 RpubcE8QUCHQg==
+Subject: Re: [PATCH net-next v14 1/6] net: wwan: t9xx: Add PCIe core
 From: netdev-bot+sashiko@kernel.org
 To: jackbb_wu@compal.com
 Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
@@ -52,11 +52,11 @@ Cc: loic.poulain@oss.qualcomm.com, ryazanov.s.a@gmail.com,
  edumazet@kernel.org, linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org,
  linux-doc@vger.kernel.org
-Date: Thu, 03 Dec 2026 09:46:39 +0000
-Message-ID: <179629119999.3146.8573557356536424800@kernel.org>
-In-Reply-To: <20261202-t9xx_driver_v1-v14-4-08ebc870ea94@compal.com>
-References: <20261202-t9xx_driver_v1-v14-4-08ebc870ea94@compal.com>
-X-sashiko-severity: Low
+Date: Thu, 03 Dec 2026 09:46:36 +0000
+Message-ID: <179629119600.3146.12340573869676520153@kernel.org>
+In-Reply-To: <20261202-t9xx_driver_v1-v14-1-08ebc870ea94@compal.com>
+References: <20261202-t9xx_driver_v1-v14-1-08ebc870ea94@compal.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -69,177 +69,226 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 3
 
-- [Low] mtk_port_alloc_and_add() (drivers/net/wwan/t9xx/mtk_port.c)
-  inserts the kzalloc()'ed port into port_mngr->port_tbl[] with…
-- [Low] mtk_port_internal_close() (drivers/net/wwan/t9xx/mtk_port_io.c)
-  clears PORT_S_OPEN with test_and_clear_bit() before…
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] After MRST._RST succeeds, mtk_pci_remove()
+  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:1004-1029) polls PCI_COMMAND via…
+- [Low] In mtk_pci_remove() (drivers/net/wwan/t9xx/pcie/mtk_pci.c), the
+  branch `else if (!mtk_pci_link_check(mdev))` is the 'PLDR failed and…
+- [Low] mtk_pci_hold_active()
+  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:645-660) sets FORCE_MAC_ACTIVE…
+- [Low] mtk_pci_err_handler
+  (drivers/net/wwan/t9xx/pcie/mtk_pci.c:1053-1055) provides only…
 
 --
 
-net: wwan: t9xx: Add control port
+net: wwan: t9xx: Add PCIe core
 
-This adds the t9xx port I/O layer and the port manager. Together they
-create and manage the control ports and pass TRBs between the ports and
-CLDMA. The patch also gives struct trb a kref, so the TRB handler holds a
-reference while it dispatches, and it stamps the TX sequence number at
-hardware hand-off.
+This commit adds the PCIe core of the MediaTek T9xx 5G WWAN modem driver.
+It covers probe and removal, MSI-X setup, the MHCCIF event channels and
+reset doorbell, and the register and interrupt helpers. Probe holds the
+device out of its low-power states. Removal and kexec shutdown reset the
+modem through ACPI MRST._RST, or the MHCCIF doorbell if that fails, and
+then restore config space.
 
-> diff --git a/drivers/net/wwan/t9xx/mtk_port.c b/drivers/net/wwan/t9xx/mtk_port.c
+> diff --git a/drivers/net/wwan/t9xx/pcie/mtk_pci.c b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
 > new file mode 100644
-> index 0000000000000..95b8ba4993cdc
+> index 0000000000000..12ad8ec202ea8
 > --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/mtk_port.c
+> +++ b/drivers/net/wwan/t9xx/pcie/mtk_pci.c
+> @@ -0,0 +1,1069 @@
 
 [ ... ]
 
-> +static struct mtk_port *mtk_port_alloc_and_add(struct mtk_port_mngr *port_mngr,
-> +					       const struct mtk_port_cfg *dflt_info)
+> +/* Keep the device out of its low-power states; only a failed probe or a
+> + * reset of the device releases it.
+> + */
+> +static void mtk_pci_hold_active(struct mtk_md_dev *mdev)
 > +{
-> +	struct mtk_port *port;
-> +	int ret;
+> +	struct mtk_pci_priv *priv = mdev->hw_priv;
+> +	u32 val;
 > +
-> +	port = kzalloc_obj(*port, GFP_KERNEL);
-> +	if (!port) {
-> +		ret = -ENOMEM;
-> +		goto err_alloc_port;
-> +	}
-> +	memcpy(&port->info, dflt_info, sizeof(*dflt_info));
+> +	val = mtk_pci_mac_read32(priv, REG_PCIE_MISC_CTRL);
+> +	mtk_pci_mac_write32(priv, REG_PCIE_MISC_CTRL, val | MTK_FORCE_MAC_ACTIVE);
+> +	mtk_pci_mac_write32(priv, REG_DIS_ASPM_LOWPWR_SET_0, MTK_DIS_LOWPWR_L1);
 > +
-> +	ret = mtk_port_tbl_add(port_mngr, port);
-> +	if (ret < 0) {
-> +		dev_err(port_mngr->ctrl_blk->mdev->dev,
-> +			"Failed to add port(%s) to port tbl\n", dflt_info->name);
-> +		goto err_free_port;
-> +	}
-> +
-> +	port->port_mngr = port_mngr;
-> +	ret = mtk_port_get_ops(port->info.type)->init(port);
-> +	if (ret < 0) {
-> +		mtk_port_tbl_del(port_mngr, port);
-> +		goto err_free_port;
-> +	}
+> +	if (read_poll_timeout(mtk_pci_mac_read32, val,
+> +			      val == U32_MAX ||
+> +			      (val & MTK_RESOURCE_ACTIVE_MASK) == MTK_RESOURCE_ACTIVE_MASK,
+> +			      MTK_RESOURCE_POLL_US, MTK_RESOURCE_TIMEOUT_US, false,
+> +			      priv, REG_PCIE_RESOURCE_STATUS) || val == U32_MAX)
+> +		dev_warn(mdev->dev, "device not active, resource status %#x\n", val);
+> +}
 
 [Severity: Low]
-This isn't a bug, but should the port be fully set up before it goes
-into port_tbl[]?
+If this poll times out before all the resource bits are set, should probe
+still continue?
 
-mtk_port_tbl_add() publishes the port with xa_insert() before
-port->port_mngr is set. It also runs before ->init() calls
-mtk_port_struct_init():
+The commit message says "a device in low power loses MMIO writes".
+However, mtk_pci_hold_active() returns void, and mtk_pci_probe() carries
+on regardless:
 
-mtk_port_struct_init() {
-	clear_bit(PORT_S_ENABLE, &port->status);
-	kref_init(&port->kref);
-	init_waitqueue_head(&port->trb_wq);
-}
+    mtk_pci_hold_active(mdev);
 
-Suppose a lookup such as mtk_port_get_by_name() found the port in this
-window. It would kref_get() a zero refcount, and the port would still
-have a NULL port->port_mngr. On ->init() failure the port is also freed
-with a plain kfree() after xa_erase().
+    ret = mtk_pci_atr_init(mdev);
 
-As far as I can tell, this cannot happen in the current series:
+The ATR table writes come next. After them come the MHCCIF EP2RC mask
+write through the BAR2/3 window, the IMASK writes and the MHCCIF unmask.
+Nothing checks that any of these writes landed. The read-back in
+mtk_pci_setup_atr() discards its value:
 
-- mtk_port_mngr_init() sets ctrl_blk->port_mngr only after
-  mtk_port_tbl_create() returns.
-- Every reader gets port_mngr either from ctrl_blk->port_mngr or from a
-  port that is already in the table.
-- Every ->init() returns 0, so the kfree() on init failure never runs.
+    /* Ensure ATR is set */
+    mtk_pci_mac_read32(priv, addr);
 
-Would it still be clearer to set port->port_mngr and call ->init() before
-mtk_port_tbl_add(), so the ordering no longer depends on those
-conditions?
+The all-ones case is caught later, when mtk_pci_link_check() makes probe
+return -ENOLINK. A plain timeout is not caught.
+
+Can probe then report success with the ATR window and the MHCCIF masks
+never programmed? Would it be better for mtk_pci_hold_active() to return
+an error on timeout and fail the probe?
 
 [ ... ]
 
-> diff --git a/drivers/net/wwan/t9xx/mtk_port_io.c b/drivers/net/wwan/t9xx/mtk_port_io.c
-> new file mode 100644
-> index 0000000000000..392d2ae54ef55
-> --- /dev/null
-> +++ b/drivers/net/wwan/t9xx/mtk_port_io.c
+> +static void mtk_pci_remove(struct pci_dev *pdev)
+> +{
 
 [ ... ]
 
-> +static int mtk_port_common_open(struct mtk_port *port)
-> +{
-> +	int ret = 0;
-> +
-> +	if (!test_bit(PORT_S_ENABLE, &port->status))
-> +		return -ENODEV;
-> +
-> +	if (test_and_set_bit(PORT_S_OPEN, &port->status))
-> +		return -EBUSY;
-> +
-> +	clear_bit(PORT_S_FLUSH, &port->status);
-> +
-> +	return ret;
-> +}
-> +
-> +static void mtk_port_common_close(struct mtk_port *port)
-> +{
-> +	set_bit(PORT_S_FLUSH, &port->status);
-> +	wake_up_all(&port->trb_wq);
-> +}
-
-[ ... ]
-
-> +int mtk_port_internal_close(struct mtk_port *port)
-> +{
-> +	int ret = 0;
-> +
-> +	if (!port) {
-> +		ret = -EINVAL;
-> +		goto end;
-> +	}
-> +
-> +	/* Claim the close: a second caller must not drop the reference again. */
-> +	if (!test_and_clear_bit(PORT_S_OPEN, &port->status)) {
-> +		pr_err("Port(%s) has been closed\n", port->info.name);
-> +		ret = -EBADF;
-> +		goto end;
-> +	}
-> +
-> +	mtk_port_common_close(port);
+> +	/* Reset last: the endpoint comes back at power-on defaults, so no MMIO
+> +	 * and no MSI-X teardown may follow it.
+> +	 */
+> +	ret = mtk_pci_pldr(mdev);
+> +	if (!ret) {
+> +		/* Already hot-removed: its config space is out of reach, so
+> +		 * there is nothing to wait for and nothing to restore.
+> +		 */
+> +		if (pci_dev_is_disconnected(pdev))
+> +			return;
+> +		polls = MTK_PLDR_READY_POLLS;
+> +	} else if (!mtk_pci_link_check(mdev)) {
+> +		dev_warn(dev, "PLDR failed (%d) and link is down, modem not reset\n", ret);
 
 [Severity: Low]
-Could an open run between the clear of PORT_S_OPEN and the set of
-PORT_S_FLUSH here?
+This branch issues no reset and leaves polls at 0. It has no early return,
+so mtk_pci_remove() still reaches the pci_restore_state() at its end. The
+comment there says "The reset returned the endpoint to its power-on
+defaults", which is not true on this path.
 
-If mtk_port_common_open() ran in that window, the order would be:
+The PLDR success branch returns early for a disconnected device, but this
+branch has no such guard.
 
-close: test_and_clear_bit(PORT_S_OPEN)
-open:  test_and_set_bit(PORT_S_OPEN)
-open:  clear_bit(PORT_S_FLUSH)
-close: mtk_port_common_close()->set_bit(PORT_S_FLUSH)
+pci_restore_state() does not check state_saved. If the earlier link check
+in front of pci_save_state() also failed, the snapshot written back is
+the pre-bind one taken in pci_bus_add_device().
 
-The port would then have both PORT_S_OPEN and PORT_S_FLUSH set.
-mtk_port_status_check() would fail every write with -EBADF until the
-port is closed again.
+The link check might also fail only briefly. One example is a device that
+answers with RRS after a partly executed MRST._RST returned -EIO. In that
+case the restore reaches the device with no readiness wait, and the
+config writes can be lost.
 
-This doesn't look reachable in the series:
+If the device really is disconnected, the config accessors return at once
+and the restore does nothing.
 
-- The internal ports are opened and closed only from
-  mtk_fsm_ctrl_ch_start() and mtk_fsm_ctrl_ch_stop().
-- Both run in the single FSM kthread.
-- mtk_fsm_stop() joins that thread with kthread_stop() before it calls
-  mtk_fsm_ctrl_ch_stop() itself.
-- The WWAN ports added later in the series do the same steps under
-  port->w_priv.w_lock.
+Should the restore be skipped when no reset was issued?
 
-The comment above enum mtk_port_status says callers serialise ->enable(),
-->disable() and open of a port. Should it mention close as well, since
-this sequence also depends on that?
-
-> +	mtk_port_put_locked(port);
-> +end:
-> +	return ret;
+> +	} else {
+> +		if (ret == -ENODEV)
+> +			dev_info(dev, "no MRST._RST, trying MHCCIF reset\n");
+> +		else
+> +			dev_warn(dev, "PLDR failed (%d), trying MHCCIF reset\n", ret);
+> +		mtk_pci_send_ext_evt(mdev, DEV_EVT_H2D_DEVICE_RESET);
+> +		polls = MTK_MHCCIF_RESET_POLLS;
+> +	}
+> +
+> +	/* Wait for the reset to show before the restore below: a config
+> +	 * write the device does not take is simply lost, and one it takes
+> +	 * before the reset is wiped by it.
+> +	 */
+> +	for (i = 0; i < polls && !mtk_pci_reset_seen(pdev); i++)
+> +		msleep(MTK_PLDR_READY_POLL_MS);
+> +	if (polls && !mtk_pci_reset_seen(pdev))
+> +		dev_warn(dev, "device not back %d ms after reset, its config space may not be restored\n",
+> +			 polls * MTK_PLDR_READY_POLL_MS);
+> +
+> +	/* The reset returned the endpoint to its power-on defaults: put back
+> +	 * the saved config space for the next driver that binds.
+> +	 */
+> +	pci_restore_state(pdev);
 > +}
+
+[Severity: Medium]
+Is 1 s enough after a successful MRST._RST? In that case polls is
+MTK_PLDR_READY_POLLS, which gives 50 x 20 ms. On timeout the code only
+warns and still calls pci_restore_state().
+
+drivers/pci/pci.c notes that devices may extend the post-reset period:
+
+    /*
+     * Devices may extend the 1 sec period through Request Retry Status
+     * completions (PCIe r6.0 sec 2.3.1).  The spec does not provide an upper
+     * limit, but 60 sec ought to be enough for any device to become
+     * responsive.
+     */
+    #define PCIE_RESET_READY_POLL_MS 60000 /* msec */
+
+The polling also starts as soon as the ACPI method returns. The core waits
+100 ms after a reset before it accesses the device; this code does not.
+
+The comment above the loop says a config write the device does not take
+is lost. So if the modem holds off readiness past 1 s with RRS, the
+restore writes are lost. The BARs and the Command register then stay at
+their reset values, while the PCI core believes they were restored. A
+later bind on the same pci_dev cannot reach the device's MMIO.
+
+Could the wait follow the core's timing? Alternatively, could the restore
+be skipped when the device never became ready?
+
+[ ... ]
+
+> +static const struct pci_error_handlers mtk_pci_err_handler = {
+> +	.error_detected = mtk_pci_error_detected,
+> +};
+
+[Severity: Low]
+What happens if the PCI core resets the function while the driver is
+bound? There are no .reset_prepare or .reset_done callbacks. A root write
+to the sysfs reset attribute, for example, goes through:
+
+pci_reset_function()
+  pci_dev_save_and_disable()   /* no reset_prepare, only pci_warn */
+  FLR, PM or bus reset
+  pci_dev_restore()            /* no reset_done */
+
+pci_dev_restore() puts back config space and MSI-X state. It does not put
+back the BAR0 MAC state that probe set up:
+
+  - the ATR tables: the BAR2/3 window to 0x10000000 and the transparent
+    AXIS DMA tables
+  - FORCE_MAC_ACTIVE in REG_PCIE_MISC_CTRL
+  - DIS_ASPM_LOWPWR
+  - IMASK
+  - the MHCCIF EP2RC mask
+
+After the reset, mtk_mhccif_isr_work(), mtk_pci_mask_ext_evt(),
+mtk_pci_unmask_ext_evt() and the reset doorbell in mtk_pci_remove() all
+access a BAR2/3 window that is no longer translated. The device can also
+drop back into low power, where writes are lost. The modem stays unusable
+until the driver is bound again.
+
+The commit message covers AER recovery and system PM, but not resets
+started by the PCI core.
+
+Should reset_prepare and reset_done be implemented, or should the commit
+message document this limitation?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-t9xx_driver_v1-v14-0-08ebc870ea94%40compal.com
