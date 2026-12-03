@@ -1,98 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796285006;
-	b=W3IYF+U4YYwfRYPNz7dP7jZFxBffuSlccoytIhNLldhltff8dSTSn9VKj3D6BymucQpQ
-	 5IRThun00xLj69FhEUjnlyRWF+JomtxZiHdNsvbfbJE8XQdra+UNNnp9sXExV3zgZikGn
-	 OCrUfYBrC7YGDSp1zgKK19z301NUZBqrWsnCTc1mR4TUMfo2z/Ztmv/YqJxFjPmAfqKOK
-	 VsonZ0n5GFtkQu6cLUNl3kyM4OJ8pK7ErWHWoX62j4umwQQRz3EC98Qas+MKGpIJ4iIXV
-	 4oPHoZ14SUcFR5jg4m+RWuJvPNXUokgL9VZUe8RSSpiuQSa4VFB42UeLaNJPTzLc0Gg==
+	t=1796285029;
+	b=yGiiiihjaETMb0bTjU2nROLUjXxfs//mDbo9PlDCnwn6PbdqK9mu4GWaz8zGHufChaON
+	 pQULse+cQARhwzpfCRqRB4Q1kPwy9AS6hABHGhXqZV+0j7l2BjUoe+g+NITVpHs8p5ot5
+	 rZATju/sJM8P00uIwjLM6HpT9thLBWIeDY7J6Ed70L0Pa6aYk5MfOr5mLmCNrzbPs0x9+
+	 PZo4NotWtqSqyX7b66BdR9duTnEE/kptroufJ48iRFE4VolXpMHcoVo6W/s1c59OwhySg
+	 jV3brxMzFiz59rCbhkFAKvSR6pIKtxKudv1p98mEYyYGLYqD+M0OOT4F8wRO5ooAIHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796285006;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
-	b=WnClrBV+r2Jdnwjur2f3HA7gymh9SvJiKnb8yohFmOlK1mYHNg2v/fl+lSF5PvYMhvWM
-	 rkLPu3Y5gf+zbAjhqkJqD6IVtLWnhmG6qEoS5RY3DeJ7GsvZhUx00EUZZKKUfl+JfvL4N
-	 bYCNPuUnMI9/chZjL65nO64e/pDGfcvR1ExvoX49dt9axhyjAooxLYhL3obrKx9sPhX9J
-	 OvshXdUCfo5WzuJ8mGB8CRAf1e2XjfJInHho6yLZuA8oUeQEOayZNbDYvcL2GdO+7LjB7
-	 sugEZVozLM6pA+gYlACy9W+5EycEsw4N6EifMI7az9Iz9xvHQTkk8z3YN5VkcjJ6MKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796285029;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Spam-Level:
+	 X-Rspamd-Server:X-Rspamd-Action:X-Spam-Flag:X-Spamd-Result:
+	 X-Spam-Score;
+	bh=pamvxRHzJmthP7FmJXTgZYCzrPrPyLLwCiYoJGGKvbk=;
+	b=gPBCNPrLhC9qoUY2fGBQLr+Wzc0n1FFajATFmrXGtgnzAzaFFhSV0KF/RMzktEAabd+7
+	 VXJRguifVeBH8fuu5zG5YXpqGO3nC6F8xtlVEdEV+2jKGtlMi2cAwgA921BFbx0TMlxwB
+	 STrOO7IvVp8PsL6P89d5SR6mOF8yotWGi3QLT4q9CHPjz+ctGRAWprARUzqWQxxJNLPqJ
+	 TGT9rvlFL5ytQQhpa3pFNTncyWYakS8pT9QvZZH/FaG4uaXQgVybbYPbvl8V1b+ChdjKC
+	 x8uuDW0Qe/FqOlE4zJs6bkksulaCvCF9sZqLFthgFYmWFNQNR4PlIp/d3x+2JAdgf6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=pereq.eu;
-	spf=pass smtp.mailfrom=cryspen.com;
-	dkim=pass header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=RDHD5GHf;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ncocAZZR;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UAqlnPwi;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=RZ2tWsCi;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ic4UCA6L;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1A4A606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:03:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B1A4A606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=pereq.eu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cryspen.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC27606A322;
+	Thu,  3 Dec 2026 08:03:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC27606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pereq.eu header.i=@pereq.eu header.a=rsa-sha256 header.s=google header.b=RDHD5GHf
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso281161f8f.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:03:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=pereq.eu; s=google; t=1796285004; x=1796889804; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
-        b=RDHD5GHfzrH2JBc0Hq4Qvv2xtc5k5oSMlnYyn+s1Xyi5PCLtbsb+3fHsGUVV5x1wGa
-         pxcC+edbEg3wni3DLuMlHp/roDhmZys71DP6Rmf9Hk4KdnRVoxm1ry82DP9vxvzLqX+i
-         gUlsz5UvEUdWR6Dd+yYJRxre15Cpso3mKyKZVChW7zyjTVJhMnrJbB8Waf/SfVCN8di7
-         4oAECsyd+/3nvZfEiOJTOHbuYV6ojP5Nd5pBsRWVPvy28RpUSTUFuE33gSe/ehTnMJKP
-         ewEoLFcIMbX5s7I0VvqL4t+rQHrBF+bJqUKM/QB6SWu0SoPcX48KUGmitsKKvcYjgIBv
-         UZgw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796285004; x=1796889804;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mDSnLYbme33YIR8ZYcaKfawWgilszP97sD8uGpqETnM=;
-        b=BmCHJsKT69z8ezYDaKqxmouKplH9QYn1tT22B06jmFxiLa0+NZ56/QsaIvQm7AHHcj
-         NHn+aHs8jaBFoyypso0Cy8CjL86yNabKXIqE9bScL8rtKEBZnIMNFfxVQXde7LSJvld5
-         RYhH2a2u2Z81BEPQnKzD5TdxU7NNcCP+EdBEHnlElSe61N/oqBu1691FhErVLHMmw1xc
-         G9Ld8oveJ9H13HRAw14Wpeq4K4Rm4Jvh3dMUUpy8kIAHz6cvCrO63Ad9l00RVZ3sshHu
-         Vzsjdx2N9ZtTmFnFK1YxU2wzW7xNvr+n0wkB1M4FqoGH2fhUBmn9g5Bszx+wyBUkFqM0
-         cGdQ==
-X-Forwarded-Encrypted: i=1; AL+hErFHjwkBs18GeWM8mrNh2vEL1vKW/kUgR4eMgxx/LExBK0jYl2usgFDb24BIhGtGqyJlxytMDqEv0UqV/jM=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9JPWYEsyUep5D07lc7gOJ+f5k+xT7cs828tZu8L7piHCpIcupO
-	ZCzD27KpCdjwaJyyqKWsR0e3x09j8YVy0Cacnbtm70bXjjgQihyTYrSSMycZ1gO4lPU=
-X-Gm-Gg: AZFdTZcPCtoYzEKgLxcRc32rGkICNYDoFXpG1h0NBqgXUGoI88dGVc9EXu7N3pHjE7D
-	zxYzL3otZCrne6w1Cu9LrUvp1SU4SCgk//+AUHlBws2O0EeKbWLFjAZZNXQDnHXzQCYLVPDRtAV
-	FdI9rwVBBBkHr27qSiyB02vE9TjzsV6A+xROn7KSOAJuxdc8ud2/uCDl9EeRhSKDn6EP8rVOcs/
-	Wz61GBfVqYJroc9gSGG3nbdWNGDZCiWPNa4tvvFM45ZFY19q2cYEx4F6+Lt4Ry+dE5OT4gPXP0D
-	BqKt3NXIbLqq20Pu7zUFBSgxcNM9WZsejmCO5s5NfLQW2Kaxf5UBdzsdQ7exbPSWnOumP43zcML
-	nxDFofl3+O8O1RhscX6ynW9L4KBlRlTRYb5Yg50pZLDdoixfk0p4mokpA+Taz8qf5TbHdNo73DD
-	DEpVY6jHWJZYMv9HFUGbAZjvMz1Hf+fJcGCnY4wgrC9O3aJf3xnVy32tYdDVmzbK3Y5zg+VVsAj
-	MC7x/VEF01ndulB6zuGbNcfs/fr2M8G9eRD3PISZWxbp4jAXJmctcGEonPH8V9chJWQJq10L0bw
-	O0CR2UWolhc5Llfhyw==
-X-Received: by 2002:a05:6000:2283:b0:4af:e519:cccc with SMTP id ffacd0b85a97d-4b546663d5bmr64578812f8f.12.1796285003895;
-        Thu, 03 Dec 2026 00:03:23 -0800 (PST)
-Received: from localhost ([2c0f:3d00:6be:8900:ce5e:9212:ea4b:f30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6c4353d6sm78904620f8f.56.2026.12.03.00.03.22
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 00:03:23 -0800 (PST)
-Date: Thu, 3 Dec 2026 11:03:19 +0300
-From: Dan Carpenter <dan@pereq.eu>
-To: Fabrice Derepas <fabrice.derepas@canonical.com>
-Cc: Ignat Korchagin <ignat@linux.win>, David Howells <dhowells@redhat.com>,
-	Lukas Wunner <lukas@wunner.de>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>, keyrings@vger.kernel.org,
-	linux-crypto@vger.kernel.org, kexec@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] crypto: asymmetric_keys - bound PE section ranges in
- pefile_parse_binary
-Message-ID: <axEiRyMvpdd9fN9Z@stanley.mountain>
-References: <CAOs+rJW1QymCXkr8-mU4kwMFvznnC98CXVvZMRjqpXwjJutdtA@mail.gmail.com>
- <20260815114533.2171445-1-fabrice.derepas@canonical.com>
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ncocAZZR;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=UAqlnPwi;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=RZ2tWsCi;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=Ic4UCA6L
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id C091F34376;
+	Thu,  3 Dec 2026 08:03:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796285026; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pamvxRHzJmthP7FmJXTgZYCzrPrPyLLwCiYoJGGKvbk=;
+	b=ncocAZZR9taKUhHsvE88CXu331vvWzDVQ1yTRzH1PG1IlVYuklnq0rbZttvywKb9dpxI2J
+	te+XNZcssAtS/PdwafjH6r4wnBlb6iJ57TQVYNDWmWJ15CWbWbAlXGHVax0++dFPPp5yIJ
+	XOI74Ylnr7EeobZBecz33Ph7CheIBoo=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796285026;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pamvxRHzJmthP7FmJXTgZYCzrPrPyLLwCiYoJGGKvbk=;
+	b=UAqlnPwidYs62MrO/DuJDXtsZVnk1nhMBSJmAyxhNb8DWi6ldRpLpGevaEBQQn3IW2EwmY
+	20knSbYqgwpuIdDA==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.de header.s=susede2_rsa header.b=RZ2tWsCi;
+	dkim=pass header.d=suse.de header.s=susede2_ed25519 header.b=Ic4UCA6L
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1796285024; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pamvxRHzJmthP7FmJXTgZYCzrPrPyLLwCiYoJGGKvbk=;
+	b=RZ2tWsCiIWppouhoSKILWBU/PCa0h/rj4Tb9kadMsTS9YuXHr2UF3eUeWDRK/07gbZtfvC
+	Ids6cq+I7L4I3Xhe8c3UuapQgBkFNM3d9kOP5K2A4c13BMJv8OBCT0ejS4E5pRVM9mDGuu
+	7wIiXH4sg8JA8M4urUNSDCISbnTPWp4=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1796285024;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=pamvxRHzJmthP7FmJXTgZYCzrPrPyLLwCiYoJGGKvbk=;
+	b=Ic4UCA6LQdSHhuIoy/cCWK3W/97YicI/gKvGxEAIpjoK/TDUxnv0KCtSfT8nkKf3vQQcny
+	xWbSUP5QHUcnMsBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 2A351134F6;
+	Thu,  3 Dec 2026 08:03:44 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id 7v8TOV8iEWvbCAAAD6G6ig
+	(envelope-from <hare@suse.de>); Thu, 03 Dec 2026 08:03:44 +0000
+Message-ID: <479362c5-864f-491b-8e9a-beb851e9ec4d@suse.de>
+Date: Thu, 3 Dec 2026 09:03:43 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,30 +108,101 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20260815114533.2171445-1-fabrice.derepas@canonical.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] dm zoned: fix the search for the secondary superblock
+To: Yingjie Wang <x-professor@outlook.com>, Alasdair Kergon <agk@redhat.com>,
+ Mike Snitzer <snitzer@kernel.org>, Mikulas Patocka <mpatocka@redhat.com>,
+ Benjamin Marzinski <bmarzins@redhat.com>
+Cc: "dm-devel@lists.linux.dev" <dm-devel@lists.linux.dev>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+ Damien Le Moal <dlemoal@kernel.org>, Dan Carpenter <error27@gmail.com>,
+ "stable@vger.kernel.org" <stable@vger.kernel.org>
+References: <20261130161425.3535695-1-x-professor@outlook.com>
+ <20261130161714.3536812-1-x-professor@outlook.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <20261130161714.3536812-1-x-professor@outlook.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Rspamd-Queue-Id: C091F34376
+X-Spam-Level: 
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Spamd-Result: default: False [-13.50 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	MX_GOOD(-0.01)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	URIBL_BLOCKED(0.00)[outlook.com:email,suse.de:dkim,suse.de:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo];
+	FREEMAIL_TO(0.00)[outlook.com,redhat.com,kernel.org];
+	MIME_TRACE(0.00)[0:+];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	TO_DN_EQ_ADDR_SOME(0.00)[];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	ARC_NA(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com,outlook.com];
+	RCVD_TLS_ALL(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[lists.linux.dev,vger.kernel.org,kernel.org,gmail.com];
+	MID_RHS_MATCH_FROM(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	DKIM_TRACE(0.00)[suse.de:+];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:dkim,suse.de:email,outlook.com:email,imap1.dmz-prg2.suse.org:rdns,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Score: -13.50
 
-On Sat, Aug 15, 2026 at 01:45:30PM +0200, Fabrice Derepas wrote:
-> Since we are now centralising section-table sanity in pefile_parse_binary(),
-> the natural fix is to reject n_sections == 0 there as well, e.g. by folding
-> it into the existing bound:
+On 11/30/26 5:17 PM, Yingjie Wang wrote:
+> If the primary superblock of a volume formatted with dmzadm is
+> corrupted, dmz_lookup_secondary_sb() fails to find the valid secondary
+> one in two cases:
 > 
-> 	if (ctx->n_sections == 0 ||
-> 	    ctx->n_sections > (ctx->header_size - cursor) / sizeof(*sec))
-> 		return -ELIBBAD;
+>   - After the first iteration, sb[1].block is advanced to the next zone,
+>     but sb[1].zone is set to the zone that was just examined.  Unless
+>     the superblock is in the first zone that is searched, dmz_check_sb()
+>     then rejects it because it does not appear to be in the right zone.
+>     With 256 MiB zones, this affects volumes larger than about 8.8 TB,
+>     which need more than one zone per metadata set:
 > 
-> A PE with zero sections is malformed (a signed kernel/EFI image always has
-> at least one), so rejecting it at parse is safe and closes the
-> ZERO_SIZE_PTR write too. I will include that in v3 and cover it in the KUnit
-> case.
+>       Invalid superblock position (is 131072 expected 65536)
 > 
-> Do you prefer it folded into this patch, or kept as a separate fix for the
-> canon[0] write? Either way I will respin as v3 with the KUnit case once you
-> let me know.
+>   - The number of random zones is used as the limit.  With multiple
+>     devices, the metadata is on the cache device instead, and nothing is
+>     searched at all if the zoned devices have no random zones.  Commit
+>     b38c0ad57f8e ("dm zoned: Fix metadata zone size check") fixed the
+>     same problem in dmz_check_sb().
 > 
+> Set the block and the zone together at the start of each iteration, and
+> use the number of cache zones if there are multiple devices.
+> 
+> This depends on the previous patch, which rejects superblocks that must
+> not be used for recovery.
+> 
+> Fixes: a92fbc446d1a ("dm zoned: convert to xarray")
+> Fixes: 34f5affd04c4 ("dm zoned: separate random and cache zones")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Yingjie Wang <x-professor@outlook.com>
+> ---
+>   drivers/md/dm-zoned-metadata.c | 13 ++++++-------
+>   1 file changed, 6 insertions(+), 7 deletions(-)
+> 
+Reviewed-by: Hannes Reinecke <hare@kernel.org>
 
-It's been a few months...  What's the status on this?
+Cheers,
 
-regards,
-dan carpenter
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
