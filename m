@@ -1,22 +1,22 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.20.114.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796267314;
-	b=I5Ut5G52PBIzZA3IbfAhmAW/4aWJkCOqX/nJ59a56UTRfhLywaxQkQsxvZruGo4gnuiI
-	 uSIiXcRzThxrSaRi/bE2yohlxmZPAhP84eic5aanNoMVAgguENxBMYVNHpXZd8KraFFnc
-	 el+u0KbkB1vEvT2Pb2FuxkEvJO/Cqn2fyeNNtIsEoCD+Vhb74H0WZmgekmeXDcc0goa4P
-	 ThnDe8/07Z2YMr76zEB06hMKj9cqbhKzaADSpZz9tZjo/a9QlpjQIynV4q6ZElqLPe6bI
-	 s/148SK4azz0F/IEA5c3FF0Tdx1ps4e16bqsz8zEZYKAmVXpIqpmm6618OEVpNVSbQA==
+	t=1796267309;
+	b=vYMygplJTeoNz5rfBJmaBV0b+yiGKKmlLk5qbNXBzyG/N+Dj+1IA0O+9LrnciJqT3skf
+	 iCsGicK5fWvcxe+LwXXh2GsIHLvPPyQo/pHYwsKglCCJ5sY7KKxeK+sob3m9yxzBJY3CW
+	 TdXlptqYeWhaS7U9d0zE2JPjTOycS3Za4VHTPilRH7COCv+aQyEyWXrFyJyeuDkcxWwtl
+	 HqTc/Icx63bNmLsGfg4M20HwtD+wArgq6gs9/gpIcngRSsaUuaNFfdW3c4luSGDIU0ubE
+	 Je1I6Q5juLyR5JnhbJY3580gU4cQmEp7djD4sMuifhFliQ5pvlo1eS2XqKknmJbcehA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796267314;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796267309;
 	h=DMARC-Filter:Received:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-ID:References:
 	 In-Reply-To:To:CC:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=tFnYmvspbjMN8eZmCevi0/J77akqOSoX6z7gFjiA+FA=;
-	b=EEgKQ2v2hdDnsQIITptsuVe/297h+x5Va2b3Y+BSWQY5HXkWd+WuZkZ4sHcdTAsjAfS4
-	 TOs0RGh6ItlA/aPq+ro//TASMWnokAaYy3Daj+zzuZviyLi2c2A3Cv1BVDhFndzKKAbWZ
-	 nn1fgCneWUavxd/I0euDp6PI3666aFktM+JGSnHWWQd/6/jQx5GVsg+cyBoeAYWaXRwZg
-	 jZknrys7y4bppIxCYGkeQICnMEx/NKRk9JAGR+HQYYXNJCFLY7tyOH6CapNqn//rgXdTZ
-	 yYlG2VV9R6i99sbvtNHdtqvZrusC1mPKzVCkUEmTNPqt/yH/TX2WH8w2ukGWNOdiNqw==
+	bh=pTpHXh+6GIcBH2u8eXmz9beVVwGcEeGGblkqfMDni5M=;
+	b=lb5Vg/FWnHi37oGYGhlQGKnuZ+cPiY3Qsa2UexvqEe97fPsgATsEEC7jLe0ihe9pznfp
+	 Y9FebPhg6HV4Qyl1kZ42JxsgyEyKRdGo3Gnf4QeAGCJmKkcPKvojc69utDQBkWZaenvIp
+	 LCrl0s3ztmJgmVUk+vlYaYUdLlwaD50OK3WfmzgeNnhjc5sktVGMtFl2GDIIA92to33fX
+	 yYI+XmjXL2bi1XwVaZeAt0+PgBCrfAQTyRlCNanLITOP0kB3XbM8jK16q8ggh6W/Oem1A
+	 BMK0yK7NxOczGdja0SP00riLJLK+4ggA28/9x5Z1jnm3YSzm502q7RZPZm+iOyIfuig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=aspeedtech.com;
 	spf=pass smtp.mailfrom=aspeedtech.com;
@@ -24,22 +24,22 @@ ARC-Authentication-Results: i=1; smtp.subspace.kernel.org;
 Received: from twmbx01.aspeedtech.com (mail.aspeedtech.com [211.20.114.72])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280B860A3809;
-	Thu,  3 Dec 2026 03:08:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 280B860A3809
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65F5D606A692;
+	Thu,  3 Dec 2026 03:08:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65F5D606A692
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=aspeedtech.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=aspeedtech.com
 Received: from TWMBX01.aspeed.com (192.168.0.62) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1748.39; Thu, 3 Dec
- 2026 11:08:25 +0800
+ 2026 11:08:24 +0800
 Received: from [127.0.1.1] (192.168.10.13) by TWMBX01.aspeed.com
  (192.168.0.62) with Microsoft SMTP Server id 15.2.1748.39 via Frontend
- Transport; Thu, 3 Dec 2026 11:08:25 +0800
+ Transport; Thu, 3 Dec 2026 11:08:24 +0800
 From: Billy Tsai <billy_tsai@aspeedtech.com>
-Date: Thu, 3 Dec 2026 11:07:34 +0800
-Subject: [PATCH v3 09/10] i3c: mipi-i3c-hci: Improve AST2700 PIO TX queue
- utilization
+Date: Thu, 3 Dec 2026 11:07:28 +0800
+Subject: [PATCH v3 03/10] i3c: mipi-i3c-hci: Support address-indexed DAT
+ slots
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,7 +51,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261203-b4-i3c-hci-ast2700-v3-9-e8b9553560ed@aspeedtech.com>
+Message-ID: <20261203-b4-i3c-hci-ast2700-v3-3-e8b9553560ed@aspeedtech.com>
 References: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 In-Reply-To: <20261203-b4-i3c-hci-ast2700-v3-0-e8b9553560ed@aspeedtech.com>
 To: Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li
@@ -65,155 +65,343 @@ CC: <tbevis@amazon.com>, <linux-i3c@lists.infradead.org>,
 	<linux-aspeed@lists.ozlabs.org>, <linux-kernel@vger.kernel.org>, Billy Tsai
 	<billy_tsai@aspeedtech.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=5937;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1796267304; l=12266;
  i=billy_tsai@aspeedtech.com; s=20251118; h=from:subject:message-id;
- bh=naI2rndtbyTmC7r/xbkQRTIQB0aXu747KKMILb2YuTU=;
- b=uvPk3e7mM7Vqgi9lWhKs/KTitCLbC2dzy6Yy8RSrLoPyjFOK/1Gg6Hk7O+SFPXpma06c8tLbV
- XAxfUqt5r0lAuk4i/IemAm/qpg/Qnch3WA/9XRL7j0qzUAfMdNKHmfd
+ bh=ZEArbW99/d8elY8GLPj1BDMwgVwpVLvCWRK2HM2uP1M=;
+ b=xvxNHXR+o+JYemq/7O5gcqx/j3pZ9Y2dziyNwJpamXQ0nSweFhbR3Br0+3N5ll4lbg5lj/x0w
+ WSgVuDvQViAD0NEe0GCl0GUYiJ7X5cyoXFHSx6Wr1OgLsM12EL6g5MJ
 X-Developer-Key: i=billy_tsai@aspeedtech.com; a=ed25519;
  pk=/A8qvgZ6CPfnwKgT6/+k+nvXOkN477MshEGJvVdzeeQ=
 
-The PIO TX path only pushes data once STAT_TX_THLD reports that
-tx_thresh_size words are free, with the threshold set to half the TX
-FIFO. The FIFO is therefore never filled beyond half from a single
-wait, which under-utilizes the queue, and sending buffers larger than
-the threshold makes software race against the hardware draining the
-FIFO, resulting in an unstable flow.
+HCI v1's DEV_INDEX allocation is sequential: the driver picks any free
+DAT slot, with no relationship between the slot number and the
+device's I3C address. ASPEED's I3C controllers have long needed to
+support more devices than the standard 5-bit DEV_INDEX field
+(addresses 0-31) allows, so they use a layout where the DAT slot
+number is itself the device's address, requiring DEV_INDEX to widen
+to 7 bits (addresses 0-127).
 
-The AST2700 vendor block exposes the TX FIFO read and write pointers,
-which give the exact number of free entries. When HCI_QUIRK_VENDOR_TX_AVAIL
-is set, size each burst from those pointers, using CIRC_SPACE() to
-derive the free-entry count, so the FIFO can be used up to its full
-depth. Other controllers keep the existing threshold-based flow.
+The existence of I2C devices on the bus identifies why the ASPEED
+controller design can't work with the driver assuming the 5-bit
+DEV_INDEX field: their addresses are fixed by the device or board
+configuration, not assigned by the controller, so they cannot be
+restricted to addresses below 0x20. The same is true for I3C devices
+that only support SETAASA: their dynamic address is their existing
+static address, again fixed by the device or board rather than chosen
+by the controller. With a 5-bit DEV_INDEX, only slots 0-31 exist, so
+any such device landing at 0x20 or above cannot be placed in the DAT
+at all, regardless of how many other devices are on the bus.
+
+Add HCI_QUIRK_DAT_INDEX_IS_ADDR for controllers with this layout:
+allocate address-indexed DAT slots and emit the wider DEV_INDEX field
+mask. Moving an entry on a dynamic address change can fail if its slot
+is already taken, so set_dynamic_addr() now returns an error that the
+reattach and DAA paths propagate. Controllers without the quirk keep
+the existing behavior.
 
 Signed-off-by: Billy Tsai <billy_tsai@aspeedtech.com>
 ---
- drivers/i3c/master/mipi-i3c-hci/aspeed.c | 11 +++++++++++
- drivers/i3c/master/mipi-i3c-hci/aspeed.h |  6 ++++++
- drivers/i3c/master/mipi-i3c-hci/core.c   |  3 ++-
- drivers/i3c/master/mipi-i3c-hci/pio.c    | 25 +++++++++++++++++++++----
- 4 files changed, 40 insertions(+), 5 deletions(-)
+ drivers/i3c/master/mipi-i3c-hci/cmd_v1.c | 35 ++++++++++++------
+ drivers/i3c/master/mipi-i3c-hci/core.c   | 19 +++++++---
+ drivers/i3c/master/mipi-i3c-hci/dat.h    |  6 ++-
+ drivers/i3c/master/mipi-i3c-hci/dat_v1.c | 63 +++++++++++++++++++++++++++++---
+ drivers/i3c/master/mipi-i3c-hci/hci.h    |  1 +
+ 5 files changed, 99 insertions(+), 25 deletions(-)
 
-diff --git a/drivers/i3c/master/mipi-i3c-hci/aspeed.c b/drivers/i3c/master/mipi-i3c-hci/aspeed.c
-index dd7a4ba7fe5e..19a8f5b9e6d7 100644
---- a/drivers/i3c/master/mipi-i3c-hci/aspeed.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/aspeed.c
-@@ -7,6 +7,7 @@
-  */
- 
- #include <linux/bitfield.h>
-+#include <linux/circ_buf.h>
- #include <linux/clk.h>
- #include <linux/device.h>
- #include <linux/i3c/master.h>
-@@ -182,6 +183,16 @@ void aspeed_i3c_ibi_restore_threshold(struct i3c_hci *hci)
- 		aspeed_i3c_ibi_write_threshold(hci);
+diff --git a/drivers/i3c/master/mipi-i3c-hci/cmd_v1.c b/drivers/i3c/master/mipi-i3c-hci/cmd_v1.c
+index 78ad2ec2bd93..d267aa19cb75 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/cmd_v1.c
++++ b/drivers/i3c/master/mipi-i3c-hci/cmd_v1.c
+@@ -139,6 +139,14 @@ static enum hci_cmd_mode get_i2c_mode(struct i3c_hci *hci)
+ 	return MODE_I2C_Fm;
  }
  
-+/* Free TX FIFO entries derived from the vendor FIFO read/write pointers */
-+unsigned int aspeed_i3c_avail_tx_entries(struct i3c_hci *hci)
++static u32 cmd_v1_dev_index(struct i3c_hci *hci, unsigned int dat_idx)
 +{
-+	u32 ptr = aspeed_i3c_read(hci, ASPEED_I3C_QUEUE_PTR0);
-+	unsigned int w = FIELD_GET(ASPEED_I3C_QUEUE_PTR0_TX_W, ptr);
-+	unsigned int r = FIELD_GET(ASPEED_I3C_QUEUE_PTR0_TX_R, ptr);
++	u32 mask = hci->quirks & HCI_QUIRK_DAT_INDEX_IS_ADDR ?
++		   W0_MASK(22, 16) : W0_MASK(20, 16);
 +
-+	return CIRC_SPACE(w, r, ASPEED_I3C_TX_QUEUE_ENTRIES);
++	return field_prep(mask, dat_idx);
 +}
 +
- static void aspeed_i3c_phy_write(struct i3c_hci *hci, u32 reg, u32 val)
+ static void fill_data_bytes(struct hci_xfer *xfer, u8 *data,
+ 			    unsigned int data_len)
  {
- 	writel(val, to_aspeed_vendor_data(hci)->phy_regs + reg);
-diff --git a/drivers/i3c/master/mipi-i3c-hci/aspeed.h b/drivers/i3c/master/mipi-i3c-hci/aspeed.h
-index 42ac03176519..d1cff5082c1d 100644
---- a/drivers/i3c/master/mipi-i3c-hci/aspeed.h
-+++ b/drivers/i3c/master/mipi-i3c-hci/aspeed.h
-@@ -39,6 +39,7 @@ void aspeed_i3c_write(struct i3c_hci *hci, u32 reg, u32 val);
- int aspeed_i3c_phy_init(struct i3c_hci *hci);
- void aspeed_i3c_ibi_grow_threshold(struct i3c_hci *hci, unsigned int ibi_max_len);
- void aspeed_i3c_ibi_restore_threshold(struct i3c_hci *hci);
-+unsigned int aspeed_i3c_avail_tx_entries(struct i3c_hci *hci);
+@@ -193,7 +201,7 @@ static int hci_cmd_v1_prep_ccc(struct i3c_hci *hci,
+ 			CMD_0_ATTR_I |
+ 			CMD_I0_TID(xfer->cmd_tid) |
+ 			CMD_I0_CMD(ccc_cmd) | CMD_I0_CP |
+-			CMD_I0_DEV_INDEX(dat_idx) |
++			cmd_v1_dev_index(hci, dat_idx) |
+ 			CMD_I0_DTT(data_len) |
+ 			CMD_I0_MODE(mode);
+ 		fill_data_bytes(xfer, data, data_len);
+@@ -203,7 +211,7 @@ static int hci_cmd_v1_prep_ccc(struct i3c_hci *hci,
+ 			CMD_0_ATTR_R |
+ 			CMD_R0_TID(xfer->cmd_tid) |
+ 			CMD_R0_CMD(ccc_cmd) | CMD_R0_CP |
+-			CMD_R0_DEV_INDEX(dat_idx) |
++			cmd_v1_dev_index(hci, dat_idx) |
+ 			CMD_R0_MODE(mode) |
+ 			(rnw ? CMD_R0_RNW : 0);
+ 		xfer->cmd_desc[1] =
+@@ -247,7 +255,7 @@ static void hci_cmd_v1_prep_i3c_xfer(struct i3c_hci *hci,
+ 		xfer->cmd_desc[0] =
+ 			CMD_0_ATTR_I |
+ 			CMD_I0_TID(xfer->cmd_tid) |
+-			CMD_I0_DEV_INDEX(dat_idx) |
++			cmd_v1_dev_index(hci, dat_idx) |
+ 			CMD_I0_DTT(data_len) |
+ 			CMD_I0_MODE(mode) |
+ 			cp_cmd;
+@@ -257,7 +265,7 @@ static void hci_cmd_v1_prep_i3c_xfer(struct i3c_hci *hci,
+ 		xfer->cmd_desc[0] =
+ 			CMD_0_ATTR_R |
+ 			CMD_R0_TID(xfer->cmd_tid) |
+-			CMD_R0_DEV_INDEX(dat_idx) |
++			cmd_v1_dev_index(hci, dat_idx) |
+ 			CMD_R0_MODE(mode) |
+ 			(rnw ? CMD_R0_RNW : 0) |
+ 			cp_cmd;
+@@ -284,7 +292,7 @@ static void hci_cmd_v1_prep_i2c_xfer(struct i3c_hci *hci,
+ 		xfer->cmd_desc[0] =
+ 			CMD_0_ATTR_I |
+ 			CMD_I0_TID(xfer->cmd_tid) |
+-			CMD_I0_DEV_INDEX(dat_idx) |
++			cmd_v1_dev_index(hci, dat_idx) |
+ 			CMD_I0_DTT(data_len) |
+ 			CMD_I0_MODE(mode);
+ 		fill_data_bytes(xfer, data, data_len);
+@@ -293,7 +301,7 @@ static void hci_cmd_v1_prep_i2c_xfer(struct i3c_hci *hci,
+ 		xfer->cmd_desc[0] =
+ 			CMD_0_ATTR_R |
+ 			CMD_R0_TID(xfer->cmd_tid) |
+-			CMD_R0_DEV_INDEX(dat_idx) |
++			cmd_v1_dev_index(hci, dat_idx) |
+ 			CMD_R0_MODE(mode) |
+ 			(rnw ? CMD_R0_RNW : 0);
+ 		xfer->cmd_desc[1] =
+@@ -322,19 +330,22 @@ static int hci_cmd_v1_daa(struct i3c_hci *hci)
+ 	 * Yes, there is room for improvements.
+ 	 */
+ 	for (;;) {
+-		ret = mipi_i3c_hci_dat_v1.alloc_entry(hci);
+-		if (ret < 0)
+-			break;
+-		dat_idx = ret;
+ 		ret = i3c_master_get_free_addr(&hci->master, next_addr);
+ 		if (ret < 0)
+ 			break;
+ 		next_addr = ret;
++		ret = mipi_i3c_hci_dat_v1.alloc_entry(hci, next_addr);
++		if (ret < 0)
++			break;
++		dat_idx = ret;
  
- #define ASPEED_I3C_CTRL				0x00
- #define ASPEED_I3C_CTRL_CLOCK_STALL_EN		BIT(14)
-@@ -55,6 +56,11 @@ void aspeed_i3c_ibi_restore_threshold(struct i3c_hci *hci);
- #define ASPEED_I3C_DAA_INDEX2			0x18
- #define ASPEED_I3C_DAA_INDEX3			0x1c
+ 		dev_dbg(&hci->master.dev,
+ 			"next_addr = 0x%02x, DAA using DAT %d",
+ 			next_addr, dat_idx);
+-		mipi_i3c_hci_dat_v1.set_dynamic_addr(hci, dat_idx, next_addr);
++		ret = mipi_i3c_hci_dat_v1.set_dynamic_addr(hci, dat_idx,
++							   next_addr);
++		if (ret < 0)
++			break;
+ 		mipi_i3c_hci_dct_index_reset(hci);
  
-+#define ASPEED_I3C_QUEUE_PTR0			0xd8
-+#define   ASPEED_I3C_QUEUE_PTR0_TX_R		GENMASK(24, 20)
-+#define   ASPEED_I3C_QUEUE_PTR0_TX_W		GENMASK(16, 12)
-+#define ASPEED_I3C_TX_QUEUE_ENTRIES		32
-+
- #define ASPEED_I3C_INTR_STATUS			0xe0
- #define ASPEED_I3C_INTR_STATUS_ENABLE		0xe4
- #define ASPEED_I3C_INTR_SIGNAL_ENABLE		0xe8
+ 		xfer->cmd_tid = hci_get_tid();
+@@ -342,7 +353,7 @@ static int hci_cmd_v1_daa(struct i3c_hci *hci)
+ 			CMD_0_ATTR_A |
+ 			CMD_A0_TID(xfer->cmd_tid) |
+ 			CMD_A0_CMD(I3C_CCC_ENTDAA) |
+-			CMD_A0_DEV_INDEX(dat_idx) |
++			cmd_v1_dev_index(hci, dat_idx) |
+ 			CMD_A0_DEV_COUNT(1) |
+ 			CMD_A0_ROC | CMD_A0_TOC;
+ 		xfer->cmd_desc[1] = 0;
 diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-index 3dfdaacb9ea6..4b0aa356f463 100644
+index 23853ca134fb..b8f8254ed19c 100644
 --- a/drivers/i3c/master/mipi-i3c-hci/core.c
 +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-@@ -1418,7 +1418,8 @@ static const __maybe_unused struct of_device_id i3c_hci_of_match[] = {
- 				  HCI_QUIRK_VENDOR_INTR_SUMMARY |
- 				  HCI_QUIRK_VENDOR_RESOURCES |
- 				  HCI_QUIRK_VENDOR_DAA_INDEX |
--				  HCI_QUIRK_IBI_PAYLOAD_THLD) },
-+				  HCI_QUIRK_IBI_PAYLOAD_THLD |
-+				  HCI_QUIRK_VENDOR_TX_AVAIL) },
- 	{},
- };
- MODULE_DEVICE_TABLE(of, i3c_hci_of_match);
-diff --git a/drivers/i3c/master/mipi-i3c-hci/pio.c b/drivers/i3c/master/mipi-i3c-hci/pio.c
-index a95ef7fc351c..b58edff234ea 100644
---- a/drivers/i3c/master/mipi-i3c-hci/pio.c
-+++ b/drivers/i3c/master/mipi-i3c-hci/pio.c
-@@ -14,6 +14,7 @@
- #include "hci.h"
- #include "cmd.h"
- #include "ibi.h"
-+#include "aspeed.h"
+@@ -608,7 +608,8 @@ static int i3c_hci_attach_i3c_dev(struct i3c_dev_desc *dev)
+ 	if (!dev_data)
+ 		return -ENOMEM;
+ 	if (hci->cmd == &mipi_i3c_hci_cmd_v1) {
+-		ret = mipi_i3c_hci_dat_v1.alloc_entry(hci);
++		ret = mipi_i3c_hci_dat_v1.alloc_entry(hci,
++				dev->info.dyn_addr ?: dev->info.static_addr);
+ 		if (ret < 0) {
+ 			kfree(dev_data);
+ 			return ret;
+@@ -628,9 +629,17 @@ static int i3c_hci_reattach_i3c_dev(struct i3c_dev_desc *dev, u8 old_dyn_addr)
+ 	struct i3c_hci *hci = to_i3c_hci(m);
+ 	struct i3c_hci_dev_data *dev_data = i3c_dev_get_master_data(dev);
  
- /*
-  * PIO Access Area
-@@ -397,11 +398,23 @@ static bool hci_pio_do_tx(struct i3c_hci *hci, struct hci_pio_data *pio)
- 	p += (xfer->data_len - xfer->data_left) / 4;
- 
- 	while (xfer->data_left >= 4) {
--		/* bail out if FIFO free space is below set threshold */
--		if (!(pio_reg_read(INTR_STATUS) & STAT_TX_THLD))
-+		unsigned int avail = pio->tx_thresh_size;
+-	if (hci->cmd == &mipi_i3c_hci_cmd_v1)
+-		mipi_i3c_hci_dat_v1.set_dynamic_addr(hci, dev_data->dat_idx,
+-					     dev->info.dyn_addr);
++	if (hci->cmd == &mipi_i3c_hci_cmd_v1) {
++		int ret;
 +
-+		if (hci->quirks & HCI_QUIRK_VENDOR_TX_AVAIL) {
-+			/*
-+			 * The vendor FIFO pointers give the exact free space,
-+			 * allowing better TX FIFO utilization than the
-+			 * threshold status.
-+			 */
-+			avail = aspeed_i3c_avail_tx_entries(hci);
-+			if (!avail)
-+				return false;
-+		} else if (!(pio_reg_read(INTR_STATUS) & STAT_TX_THLD)) {
-+			/* bail out if FIFO free space is below set threshold */
- 			return false;
++		ret = mipi_i3c_hci_dat_v1.set_dynamic_addr(hci,
++							   dev_data->dat_idx,
++							   dev->info.dyn_addr);
++		if (ret)
++			return ret;
++		if (hci->quirks & HCI_QUIRK_DAT_INDEX_IS_ADDR)
++			dev_data->dat_idx = dev->info.dyn_addr;
++	}
+ 	return 0;
+ }
+ 
+@@ -658,7 +667,7 @@ static int i3c_hci_attach_i2c_dev(struct i2c_dev_desc *dev)
+ 	dev_data = kzalloc_obj(*dev_data);
+ 	if (!dev_data)
+ 		return -ENOMEM;
+-	ret = mipi_i3c_hci_dat_v1.alloc_entry(hci);
++	ret = mipi_i3c_hci_dat_v1.alloc_entry(hci, dev->addr);
+ 	if (ret < 0) {
+ 		kfree(dev_data);
+ 		return ret;
+diff --git a/drivers/i3c/master/mipi-i3c-hci/dat.h b/drivers/i3c/master/mipi-i3c-hci/dat.h
+index 31becc6f9aec..622f8e248463 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/dat.h
++++ b/drivers/i3c/master/mipi-i3c-hci/dat.h
+@@ -10,6 +10,8 @@
+ #ifndef DAT_H
+ #define DAT_H
+ 
++struct i3c_hci;
++
+ /* Global DAT flags */
+ #define DAT_0_I2C_DEVICE		W0_BIT_(31)
+ #define DAT_0_DEV_NACK_RETRY_CNT	W0_MASK(30, 29)
+@@ -18,9 +20,9 @@
+ 
+ struct hci_dat_ops {
+ 	int (*init)(struct i3c_hci *hci);
+-	int (*alloc_entry)(struct i3c_hci *hci);
++	int (*alloc_entry)(struct i3c_hci *hci, unsigned int address);
+ 	void (*free_entry)(struct i3c_hci *hci, unsigned int dat_idx);
+-	void (*set_dynamic_addr)(struct i3c_hci *hci, unsigned int dat_idx, u8 addr);
++	int (*set_dynamic_addr)(struct i3c_hci *hci, unsigned int dat_idx, u8 addr);
+ 	void (*set_static_addr)(struct i3c_hci *hci, unsigned int dat_idx, u8 addr);
+ 	void (*set_flags)(struct i3c_hci *hci, unsigned int dat_idx, u32 w0, u32 w1);
+ 	void (*clear_flags)(struct i3c_hci *hci, unsigned int dat_idx, u32 w0, u32 w1);
+diff --git a/drivers/i3c/master/mipi-i3c-hci/dat_v1.c b/drivers/i3c/master/mipi-i3c-hci/dat_v1.c
+index ec0764a27c62..485ad0a44b34 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/dat_v1.c
++++ b/drivers/i3c/master/mipi-i3c-hci/dat_v1.c
+@@ -89,7 +89,7 @@ static int hci_dat_v1_init(struct i3c_hci *hci)
+ 	return 0;
+ }
+ 
+-static int hci_dat_v1_alloc_entry(struct i3c_hci *hci)
++static int hci_dat_v1_alloc_entry(struct i3c_hci *hci, unsigned int address)
+ {
+ 	unsigned int dat_idx;
+ 	int ret;
+@@ -99,9 +99,17 @@ static int hci_dat_v1_alloc_entry(struct i3c_hci *hci)
+ 		if (ret)
+ 			return ret;
+ 	}
+-	dat_idx = find_first_zero_bit(hci->DAT_data, hci->DAT_entries);
+-	if (dat_idx >= hci->DAT_entries)
+-		return -ENOENT;
++	if (hci->quirks & HCI_QUIRK_DAT_INDEX_IS_ADDR) {
++		if (address >= hci->DAT_entries)
++			return -EINVAL;
++		if (test_bit_acquire(address, hci->DAT_data))
++			return -ENOENT;
++		dat_idx = address;
++	} else {
++		dat_idx = find_first_zero_bit(hci->DAT_data, hci->DAT_entries);
++		if (dat_idx >= hci->DAT_entries)
++			return -ENOENT;
++	}
+ 	__set_bit(dat_idx, hci->DAT_data);
+ 
+ 	/* default flags */
+@@ -118,9 +126,43 @@ static void hci_dat_v1_free_entry(struct i3c_hci *hci, unsigned int dat_idx)
+ 		__clear_bit(dat_idx, hci->DAT_data);
+ }
+ 
+-static void hci_dat_v1_set_dynamic_addr(struct i3c_hci *hci,
+-					unsigned int dat_idx, u8 address)
++static int hci_dat_v1_set_dynamic_addr(struct i3c_hci *hci,
++				       unsigned int dat_idx, u8 address)
+ {
++	if (hci->quirks & HCI_QUIRK_DAT_INDEX_IS_ADDR) {
++		u32 dat_w0, dat_w1;
++
++		/*
++		 * The controller derives the device address from the DAT slot
++		 * index, so DAT_0_DYNAMIC_ADDRESS is never written: an address
++		 * change moves the whole entry to the slot named by the new
++		 * address instead.
++		 */
++		if (dat_idx == address)
++			return 0;
++		if (address >= hci->DAT_entries) {
++			dev_err(&hci->master.dev, "invalid DAT slot %u\n", address);
++			return -EINVAL;
 +		}
- 		/* we can fill up to that TX threshold */
--		nr_words = min(xfer->data_left / 4, pio->tx_thresh_size);
-+		nr_words = min(xfer->data_left / 4, avail);
- 		/* push data into the FIFO */
- 		xfer->data_left -= nr_words * 4;
- 		dev_dbg(&hci->master.dev, "now %d left %d",
-@@ -418,8 +431,12 @@ static bool hci_pio_do_tx(struct i3c_hci *hci, struct hci_pio_data *pio)
- 		 * also get some bytes past the actual buffer but no one
- 		 * should care as they won't be sent out.
- 		 */
--		if (!(pio_reg_read(INTR_STATUS) & STAT_TX_THLD))
-+		if (hci->quirks & HCI_QUIRK_VENDOR_TX_AVAIL) {
-+			if (!aspeed_i3c_avail_tx_entries(hci))
-+				return false;
-+		} else if (!(pio_reg_read(INTR_STATUS) & STAT_TX_THLD)) {
- 			return false;
++		if (test_bit(address, hci->DAT_data)) {
++			dev_err(&hci->master.dev, "DAT slot %u already in use\n",
++				address);
++			return -EBUSY;
 +		}
- 		dev_dbg(&hci->master.dev, "trailing %d", xfer->data_left);
- 		pio_reg_write(XFER_DATA_PORT, *p);
- 		xfer->data_left = 0;
++
++		dat_w0 = dat_w0_read(dat_idx);
++		dat_w1 = dat_w1_read(dat_idx);
++
++		__set_bit(address, hci->DAT_data);
++		dat_w0_write(address, dat_w0);
++		dat_w1_write(address, dat_w1);
++
++		dat_w0_write(dat_idx, 0);
++		dat_w1_write(dat_idx, 0);
++		__clear_bit(dat_idx, hci->DAT_data);
++		return 0;
++	}
++
+ 	u32 dat_w0;
+ 
+ 	dat_w0 = dat_w0_read(dat_idx);
+@@ -128,6 +170,8 @@ static void hci_dat_v1_set_dynamic_addr(struct i3c_hci *hci,
+ 	dat_w0 |= FIELD_PREP(DAT_0_DYNAMIC_ADDRESS, address) |
+ 		  (parity8(address) ? 0 : DAT_0_DYNADDR_PARITY);
+ 	dat_w0_write(dat_idx, dat_w0);
++
++	return 0;
+ }
+ 
+ static void hci_dat_v1_set_static_addr(struct i3c_hci *hci,
+@@ -172,6 +216,13 @@ static int hci_dat_v1_get_index(struct i3c_hci *hci, u8 dev_addr)
+ 	unsigned int dat_idx;
+ 	u32 dat_w0;
+ 
++	if (hci->quirks & HCI_QUIRK_DAT_INDEX_IS_ADDR) {
++		if (dev_addr < hci->DAT_entries &&
++		    test_bit(dev_addr, hci->DAT_data))
++			return dev_addr;
++		return -ENODEV;
++	}
++
+ 	for_each_set_bit(dat_idx, hci->DAT_data, hci->DAT_entries) {
+ 		dat_w0 = dat_w0_read(dat_idx);
+ 		if (FIELD_GET(DAT_0_DYNAMIC_ADDRESS, dat_w0) == dev_addr)
+diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
+index 4288a1b5b491..2e610373600e 100644
+--- a/drivers/i3c/master/mipi-i3c-hci/hci.h
++++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
+@@ -178,6 +178,7 @@ struct i3c_hci_dev_data {
+ #define HCI_QUIRK_RPM_PARENT_MANAGED	BIT(7)  /* Runtime PM managed by parent device */
+ #define HCI_QUIRK_DMA_ABORT_REQUIRES_PIO_RESET	BIT(8)  /* Do PIO queue SW resets after DMA abort */
+ #define HCI_QUIRK_DMA_REQUIRES_HC_ABORT		BIT(9)  /* Use HC_CONTROL ABORT to abort DMA */
++#define HCI_QUIRK_DAT_INDEX_IS_ADDR	BIT(10)  /* DAT entries are indexed by device address */
+ 
+ /* global functions */
+ void mipi_i3c_hci_resume(struct i3c_hci *hci);
 
 -- 
 2.34.1
