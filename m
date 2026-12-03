@@ -1,97 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796332895;
-	b=jWZAwPrBLtLk23Y8XZxtyxGKaRkseItO6tV0wlrIo1VBm78mbvrPOe/Fqsj8/QwPUFvK
-	 vyiKSl5rWhzHjI6QfXB9cFL1TktwCmRS3+KhFgatuZ54LeUbKjbqx6dXV2BHxl8c582x3
-	 l3F2iQxfING4RTIOSLilhr+LfQ7Goy5HoEWAS0ckBul0rnlHLKe5ugorW2aZ/4C7UgyZd
-	 JGaekr18e/0FI00lb7lrO+L5GuvDIzxLyQelZTnRcqAJpN50VOgAWxFHdW5NnglmYP7GF
-	 sN8ZPB0jcq4EKC37DjWvkN6ZOlwpe0afo6RLk+INasMmhgOl/AltfNf1z6gSlfm87vA==
+	t=1796332897;
+	b=LtlBa6BkfA+u5ZHhMbWd4ylwQdLiwS7p2fbNcsNPa8/1LVGGkitTDY58BNuukn6/EGdi
+	 RRD3QeSwaNHyHQwu0JMBVwg0fqcm+opXqMJ81oSY/Vn8tLM/tiFD5NfGOM3FFA2Nb/Htp
+	 nDWtvx7Lx1dNJ/5mdX4FVG+2f4vWZ1w4D6guqoZo5Da+HHeab1e33ncexKND4rYcmVwd6
+	 ikfVdPxMEs/MGb2HPhZTIZGuaTRvwmBtF9OEfzJMI6Zt0M/1qlhYw4bndGYzT8U4we/Y+
+	 /X9gITeQn3sLdv77tN+9HtIqoj4gkIz5waLhFXUTn+rTKBKLDfnNjSVEoLiNzRk2gGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796332895;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796332897;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=E7hlqVJk1RADpe4Qdsn2CxbEKlL0rKQ8KKfHU/NxgbY=;
-	b=NcHbOeGm8Sq31NGwM3tKH0kJLn6Ao2CIy0WWDzGRGFod6E6SuaPF+feVbCq+2yfl6i2G
-	 Ws1EONxnhmSkVPxeTZvOvgvloZLhrrbJ+A15sXAcTx6CorSGcGia+XUCQMErNRLhDd8K7
-	 l6ksk1zya2yOV2GLeu1O7WPvrkoDzpw72FgEWJtTcc3tgBhJQfH5A+A2BcSFHDc0PqiK7
-	 nePPFTIiaOiWHO38T3e6rqlt01ITJNHGHFSdstv277KpyCj+P43nu9sAzCDbLuSJqFQSJ
-	 Y9mQtChDfVZkJUuQ94/AR+Ok8NtDyX/vtlLb8MkHd5VK5fRdUkU01CydgTiA7NAHaRw==
+	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=24tDyp3iP7f+gBC26C3HwovODfZZRcZxoW/JUhrYvJk=;
+	b=QibRda4uJhE4sdFrxlDGmP9AjReJZz33n7JebXjDWAIk6vwKMNdbZU+SUbkj0Tj/9w9R
+	 AxHG030wAj2bbJvX0W2UlrlC08JSFz9c8CvFzBlE1LGEOynVirm6Pon139LKJ5hOFOc5D
+	 nyy9PctOOCCnFI0EoJGVWAjSPDcijXfQN2xX8p1QiKsvpPT+mzifmNP+QMADNw9svqcIY
+	 O81IOkL46kBxWUZMMXesw46jp7xm7xhLgfO7xnCk8KvJsMc9AskyMBYs1hxBOEUG5Ah7O
+	 rxAVFLnqUG5NHqjxE3CJo7zmOXPBo8zR204w04VgtuBjZVE3giiWsAmhJE8s7e1h+Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qvi9Zrtd;
-	arc=none smtp.remote-ip=209.85.210.46
-Received: from mail-ot1-f46.google.com (mail-ot1-f46.google.com [209.85.210.46])
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=U05PIBr6;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C7FA606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:21:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C7FA606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BD52606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 21:21:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BD52606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qvi9Zrtd
-Received: by mail-ot1-f46.google.com with SMTP id 46e09a7af769-843cf077f10so454534a34.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:21:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=U05PIBr6
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so1689525e9.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 13:21:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796332893; x=1796937693; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=E7hlqVJk1RADpe4Qdsn2CxbEKlL0rKQ8KKfHU/NxgbY=;
-        b=qvi9Zrtdb3pSiHQaseYkuLkG7ChXgE6qJG2+PvxT21rUkFzvP6BlloX+QtV339igSt
-         cVDQa2kcClTH8LWZ8nB1shjXcV0Mw6DsHCRBTjYyl2sju0wR6R7R13/SkRI+lEh7gpcf
-         80UuaE5yqmRNNPevQZR0wETq8HAXWA4Ysmb5c9AxXgKECWzgyRbfudShf9NhvaHMTVCO
-         m+py9ABI3Bb9c5c/j1k3L4H4MZqe7iyw9EhWyTHE5qZ+8H9djQOQY7nL54kJG8mOIzZs
-         H+rGzpwvNVSC8O2z1Jy0LcYW9wtAN+s2HZiUuXPTPanrG8WJ0bBSGcE/aJQF2aqiuI2e
-         qBgg==
+        d=baylibre.com; s=google; t=1796332895; x=1796937695; darn=vger.kernel.org;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=24tDyp3iP7f+gBC26C3HwovODfZZRcZxoW/JUhrYvJk=;
+        b=U05PIBr6ULKJQmcpcUjHYOgUBfA6WDlK5VV18x+n0eZdw3rfrfV2i+Gu9MKfYpzLNA
+         wLwLF9P6i0WXF2OlOz2crmzn895HFUbZjXkZaD3dR6kQhXDf/6VUzwar/7Vy7H+J3R67
+         vK7MWyRYkTowKDs+kwnNnpZ/gCaCBmx1yHHXVwewSRdkz6YocyiUIOE7O0zJKf8AaBc9
+         2tXscZW1UfTI6MF1YbY5uo3Uy5LbpTWMoZ1k+omkpEvBSmKOfuPP5REyS0aq9rO7siuT
+         KxrJwVzOUDFLRlI/BwxZo7XpX+TLelg/dDuw8H1JdxwVDZwgCs9bmT/e2LxbtT43daQS
+         RvLA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796332893; x=1796937693;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=E7hlqVJk1RADpe4Qdsn2CxbEKlL0rKQ8KKfHU/NxgbY=;
-        b=JUS9EBFxb6cmYfXgFRfkyejKS5aKPezY10z6M6Hb6Ls4HCEP7mg9I/ptYKDQqFF0Qu
-         ktkINHdgypkyT7w9D1kX/kOC1DrSZPFO9S9gUbUeVL9jK8Y0/UOQW/YkN+zFwKBvIKqu
-         UH/LG3Fqc4pfNTWibDlusRG/E3j5T+r++eaDFmS2vNb0QOWev/KIeA4iUqAuCdYk1hBd
-         RHLwHHHTB3Y3YVU5mLD2atKFXDbDxz37dKlFJGdrZWIyjj0o3Ayty9MuPi6gEJ0N9pJ+
-         0dtqSyobSVSvqDl3XBK5UIyaUurj6zutj7BwIpSlPaWsLolb758dzerapUQg7HlhgYTb
-         i5rg==
-X-Forwarded-Encrypted: i=1; AL+hErE9ME2cm9iNwjcs5ZvwMp2KI+qOV36ia6m6xq7KvLLM0N35ENElD0P/IlibVXgffnayhPSzI36c47uazAw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+nfeQHLqrRRnjjIUKogHi6q7bFHGiOU7LNuIYnNLSw24/IFjiO
-	3IPWCgcGEQycmi35xijP4DxaspuaKJpAOB5p2GZEAgBR9FTfDFDyae9g
-X-Gm-Gg: AZFdTZe2cQEHMT4+p6aNF8+miYroGH3RMSccOto/1iprdtTHy8TB/M0EEd1lOQiz4p3
-	tSSmsMk40GpRmXMZmDHqpnGvyY/vXCBx7oFrwwaF9pcAdxYaxMkNaDtWjDmcSH/36Si7HmuLYmf
-	PJtqeWN+apUFtb2K7ApWv39BC0sQ0qqKg/wV4079jgSDhaIDc2S1GdKw2ePEaralMYrUkG8D+cv
-	at/Q2yqfpAyOxLmA990yrnyFpJXZiJHygkC2u4bE/RAhVuqlgBCmgBVhmpicREfvrqeASshHJgd
-	uZBQRiYUNdEu7O5CQYekO3ozsc7VHBjwfn41L4kSh+swqZhkTQfreSeRrFY07mQWke92yPkLjRf
-	d/XetyHmEUR3UVcVmegrSISLcgyZH0qPeh5EY9h/7DK9lZZV1m64JkTaJ/p60uO1qMsPyyvIrbx
-	uZZXOn93CnGcmUa0vl61UfdbYS7CIEdkIS9rEoMqEr+lY3JdsJaPHQbNtXUVSS5TjGWfyYzeft+
-	7K5ghTtyARfJuPjsQveFYROf8XmfNXaOljaVMFlxAo/JbSxRl8hP9EzFkH2nbRshbn4y8gYo7g1
-	T66NR0YIpcz49wmXFM3Q8JgamzeOTkBKOBA2yg4AoxY3OfNm571HecDcaELmWTN7g1dOiSg5ptd
-	vEuqysov11JKoOBN1wuNOZ//iObIF/ZG08Rqu/vFBWyhsSCmO6w0GiMMXgEMkCtzE8HY=
-X-Received: by 2002:a05:6830:4388:b0:862:a0ce:f557 with SMTP id 46e09a7af769-863f8914f29mr105169a34.4.1796332893181;
-        Thu, 03 Dec 2026 13:21:33 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 46e09a7af769-863f81fc6d4sm149221a34.11.2026.12.03.13.21.31
+        d=1e100.net; s=20260707; t=1796332895; x=1796937695;
+        h=cc:to:message-id:content-transfer-encoding:content-type
+         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=24tDyp3iP7f+gBC26C3HwovODfZZRcZxoW/JUhrYvJk=;
+        b=T60/UuhV/zCsFCvPAQRiObzdNVyYWgeBRvAwgO2RqAM9cRAx4RfYBjXI7SZOqn6MeR
+         Uvg68SrWBXMR6xXKLli1bVPsRLiVQeljx7y8FK/W4KNpDwVxLHTQ2hsOFLleLZ6TrSZJ
+         HEvaQ8s5igpMkEpDaGQwmR63Q9p9MitDWmhbSXqPci/fpB3IRBZ/WWSUxGaWk6O3q8tJ
+         5Ijf0j0OM1fitcLMS5I0iIY2xBLr12iSQbDYalggRVcmXQFcL42mttsfc9nEiWxMtQwn
+         LG2xAIDRMK47sPdKq8F6QC/aKIW0SFSfPwN5ypZlY8B0HfJCXrSl2nFWSXSfmofMSWmP
+         Ovjg==
+X-Forwarded-Encrypted: i=1; AL+hErFtTJRk4UTlPrr72BfT496LqhTPe57oJvGNuMv0iGWA9Ig3VTQ2n12EoLt18EDKU3DQrEABtvKaeJqu52U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/iGDF/JhQt+Tr0q83XyUj/99yuZaQ9BtuHznuMMLJnvQ1Z2Q/K
+	K0bWnMjLSnC88Bm/C9BEo1jm/0YnmotSUkEFiO3bIN/qN98UAEDeHCWNxl0nG+Drg7M=
+X-Gm-Gg: AZFdTZc7l/VUQiDTAM0DyhmSKlBiigfRuEsCSPWbXTtdGNRAumvWb2ZdnWYvtiKMHc4
+	31f4DYXOTG9PDMucBEwIhmmGkWbrU9N1NA0FF2luOjH6p6EZp0eaDAjPxN6FzQ848hWGxA90fsb
+	TeULrOUoesdB8DQvUiF6/JESn2FdHZxk6CFPAPnLThcMqDLVaXaQ4ERGE1Z/SJ3LIwxotB17npj
+	YPZzFgxg0+1Nd9ItYw4fuvRbhILyDJlnxLLQpl8ywp4VaTx09OPOeVwxdlk21guDKyRXrU6FerV
+	NvygT+UAVWUxTMw/WJxyQefR6lGLkYVmA7VPGDWXoFx+/t4zeuUk54lT6sLBLS/E5hm1+a96nL9
+	+veG7cJWIE8i8uEg1aMV6+86iwLyPbozSaY8c7zYmqMv4tM1rlJq95K0vvAZo+fSCo/Xe2xSyLf
+	pF6bcqOK85PJnR8bJXU8YptMCKPddhPr2LoJAaPhtdD4qZPhtkK70PveJfgem97YN967LwWIsuG
+	NosEBUgnGueW130rz9FTPz0MtNNrRhMAwP6dBnslimbZf59s4REROopc8rlx1PjyM+bAPOVQeQ0
+	hFWFvNlZb1qH7KUpn0rDpZugIJz13Q0dDK912g==
+X-Received: by 2002:a05:600c:638f:b0:4bb:7581:2bb9 with SMTP id 5b1f17b1804b1-4bb8892692dmr812185695e9.22.1796332894889;
+        Thu, 03 Dec 2026 13:21:34 -0800 (PST)
+Received: from [192.168.1.123] ([2001:8a0:d6cd:9000:86f4:4e71:9fc8:3183])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4d17302b0d4sm1384466f8f.29.2026.12.03.13.21.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 13:21:32 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Dmitry Osipenko <dmitry.osipenko@collabora.com>,
-	David Airlie <airlied@redhat.com>,
-	Gerd Hoffmann <kraxel@redhat.com>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
-	Chia-I Wu <olvaffe@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] drm/virtio: Reset device before deleting virtqueues on init failure
-Date: Thu,  3 Dec 2026 21:21:18 +0000
-Message-ID: <20261203212127.2147347-2-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        Thu, 03 Dec 2026 13:21:34 -0800 (PST)
+From: Daniel Drake <ddrake@baylibre.com>
+Date: Thu, 03 Dec 2026 21:21:29 +0000
+Subject: [PATCH] drm/etnaviv: Add HWDB entry for VIPPico v3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,51 +90,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-vim3l-etnaviv-hwdb-v1-1-02a643521995@baylibre.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MWwqDMBAF0K0M99uBPERptlL6oWZaB2yURNKCu
+ HfBs4BzoEhWKQh0IEvVomtCINsQpnlIH2GNCARnXGed8Vz16xeWPQ1VK8+/OHJsbWfG6B99O6E
+ hbFne+r/T5+s8LxyNZGJkAAAA
+X-Change-ID: 20261203-vim3l-etnaviv-hwdb-d4160bd3974c
+To: Lucas Stach <l.stach@pengutronix.de>, 
+ Russell King <linux+etnaviv@armlinux.org.uk>, 
+ Christian Gmeiner <christian.gmeiner@gmail.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: etnaviv@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Daniel Drake <ddrake@baylibre.com>
+X-Mailer: b4 0.14.3
 
-When virtio_gpu_alloc_vbufs() or virtio_gpu_modeset_init() fails,
-virtio_gpu_init() deletes the virtqueues without resetting the device,
-and the virtio core does not reset it after a failed probe either. On
-virtio-pci modern the queues then stay enabled, so the next probe of the
-device fails in setup_vq() with -ENOENT. Reset the device before
-deleting the virtqueues, as virtio_gpu_deinit() does.
+This is the NPU found in the Amlogic S905D3 SoC.
 
-Fixes: dc5698e80cf7 ("Add virtio gpu driver.")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
+Feature bits taken from the Khadas common_drivers vendor driver, branch
+khadas-vims-5.15.y head 3a11a86a02e7.
+
+Signed-off-by: Daniel Drake <ddrake@baylibre.com>
 ---
-An LLM helped me write and run this reproduction test.
+This NPU will be supported by Mesa after a few changes:
+https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47056
+---
+ drivers/gpu/drm/etnaviv/etnaviv_hwdb.c | 32 ++++++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-Tested on drm-misc-fixes 502ea48d0d8f in a QEMU/KVM guest with
-virtio-gpu-pci. A test-only module parameter made virtio_gpu_init()
-fail once, before virtio_gpu_alloc_vbufs() or before
-virtio_gpu_modeset_init(), and the device was then bound again
-through sysfs. Without this patch every bind failed (3 of 3 runs for
-each failure point):
+diff --git a/drivers/gpu/drm/etnaviv/etnaviv_hwdb.c b/drivers/gpu/drm/etnaviv/etnaviv_hwdb.c
+index 54e353d61be2..666040d48667 100644
+--- a/drivers/gpu/drm/etnaviv/etnaviv_hwdb.c
++++ b/drivers/gpu/drm/etnaviv/etnaviv_hwdb.c
+@@ -260,6 +260,38 @@ static const struct etnaviv_chip_identity etnaviv_chip_identities[] = {
+ 		.minor_features10 = 0x108048c0,
+ 		.minor_features11 = 0x00000010,
+ 	},
++	{
++		.model = 0x8000,
++		.revision = 0x7131,
++		.product_id = 0x8000001,
++		.customer_id = 0x99,
++		.eco_id = 0x2000000,
++		.stream_count = 8,
++		.register_max = 64,
++		.thread_count = 256,
++		.shader_core_count = 1,
++		.nn_core_count = 2,
++		.vertex_cache_size = 16,
++		.vertex_output_buffer_size = 1024,
++		.pixel_pipes = 1,
++		.instruction_count = 512,
++		.num_constants = 320,
++		.buffer_size = 0,
++		.varyings_count = 16,
++		.features = 0xe0287cac,
++		.minor_features0 = 0xc1799eff,
++		.minor_features1 = 0xfefbfadb,
++		.minor_features2 = 0xeb9d6fbf,
++		.minor_features3 = 0xedfffced,
++		.minor_features4 = 0xd30dafc7,
++		.minor_features5 = 0x7b5ac333,
++		.minor_features6 = 0xfc8ee200,
++		.minor_features7 = 0x03fffa6f,
++		.minor_features8 = 0x00fe0ef0,
++		.minor_features9 = 0x0088003c,
++		.minor_features10 = 0x108048c0,
++		.minor_features11 = 0x00000010,
++	},
+ 	{
+ 		.model = 0x8000,
+ 		.revision = 0x8002,
 
-  [drm:virtio_gpu_init] *ERROR* failed to find virt queues
-  virtio_gpu virtio0: probe with driver virtio_gpu failed with error -2
+---
+base-commit: a5646fb87c1c70c9da9f2f173029d5b6cd4773cf
+change-id: 20261203-vim3l-etnaviv-hwdb-d4160bd3974c
 
-With this patch the first bind succeeded each time and card0 appeared.
-A failure after virtio_device_ready(), where the device is now reset
-twice, was tested the same way and the next bind succeeded.
-
- drivers/gpu/drm/virtio/virtgpu_kms.c | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/drivers/gpu/drm/virtio/virtgpu_kms.c b/drivers/gpu/drm/virtio/virtgpu_kms.c
-index 1d4d3bf46a20..c729545e41f5 100644
---- a/drivers/gpu/drm/virtio/virtgpu_kms.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_kms.c
-@@ -326,6 +326,7 @@ int virtio_gpu_init(struct virtio_device *vdev, struct drm_device *dev)
- err_scanouts:
- 	virtio_gpu_free_vbufs(vgdev);
- err_vbufs:
-+	virtio_reset_device(vgdev->vdev);
- 	vgdev->vdev->config->del_vqs(vgdev->vdev);
- err_vqs:
- 	dev->dev_private = NULL;
-
-base-commit: 502ea48d0d8fa5dd0c31dc449efb3d82deef8efe
+Best regards,
 -- 
-2.56.1
+Daniel Drake <ddrake@baylibre.com>
 
