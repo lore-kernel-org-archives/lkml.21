@@ -1,65 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796319998;
-	b=odQUo98AgKtNKHfNq2VxsUg8srCiSmDAii4XqqgDp52nhcbAlUuUsmkzBSGY3MTP2KfJ
-	 JQqryp2L4c5v2emFi9HSOysEGhggsdUpnKCgTOMh0qwDY15qIcG8GN0OeTl2fMKes95qn
-	 RQAMewrXxa16atUEfk84QsdgIgIhyE6CgZF1PBufa1jzfmm1cfmvNhM0Xal+07+0ds8kx
-	 DXzZr+XZO438CohRmEd5ZRKUT6ugVV9WnWrax9UC8uRfE93PXrufiJ0sSSAPBd3QeayTH
-	 DiqpQZG+By5O1WqXJt45KkSaZZTvc9GTpGitNpR/7H9wdl/hBjGx0pbrKmzLwxUba+g==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796319998;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=f1SF2yvqRwAdRRkxh2r6Z2FGaS1Fc0AzCSCd+rLMPk4=;
-	b=ikiDaa+RAcRfzl53DtBw6cBIdBjIdVyY4Q5laqt4VkmUink28R1oUunDCtUrT5jQVp7g
-	 pcXXPBRY8XRVlByAzVMZEyKGu0Ii84U23GhEjfE7nWq//9WA+u7ApoyttyMIqS6bRHvLs
-	 y9ivZYAlbuQMf+HS8xBKVp1WPUCtmCHPSqNksu6rcs1LBaQnZdn0PsfvtiE2L6vdLRrJZ
-	 wFP3SkwD7uTQ1mz9vz1C7W8wQ1g6n6Jn1omiggOLrmsZShOmulXMgZmOqmnNcSKoKPvPM
-	 DVvsIRLUNv3YU/pWbWufMK8BCVzkVFy12Wz92JvNxjoqyafNDIGQoq+swZGzR/5esug==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3ulT2w8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796320016;
+	b=gpAQrjBhDtyQLdQQtoX7ZKYiL9ZYxSf8XeVoHMRmLYxxWXouLGs3/blIbtyXMluvGZc3
+	 LnBZ5frBdxXnzn2tNdoowxXHkIYY9KlHFF5G+jE/M/R8T+NmSO3xnvJcMkOTFwg1JKPH9
+	 O8j5jes6TNEugNDdna96yoXdcZFYqqPwAgw6kId0wHSGGBV3pnBshW64x9pEkS9BSO2fm
+	 tHN9/PH9/Yw3khXNtcat+LOqgsXVOb6Hkvot2oih1lS+Ce7xF1TZwXOq5ftckBz6JyUfm
+	 yVqHyF8vGMDwNRllXs/Kw5EDphoLx+scpB3DYuFfvppFzjoipu+3FbzJCdbv07G887g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796320016;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ABK5JR4feRA/BvAHf4dXNs6SuxdDJFxhlNkjDlSLiO0=;
+	b=fAEBcv+vK/FuzMTaiPJKFIHpdc/jsV3CMDz6/OXSPXKDs6z1BR4czh5BE6B5zVSLcMRV
+	 zl7q3tRnwEy3axEHvpWi3iPF5vD2PKP7OhgA5wBKRL64VMW40VqkdzEr5qZVsOV1HQ725
+	 gJs2WPGldp5wJmaVraFDnaYT5HhpIonNySCx7rmAfkbgBSr3GpRihENtLv3pU5tJ3PQzL
+	 yxqVfsGlSdK3doI+CwbG6Pt9wKBg3XtR7af1wJhy+Verfhn7hv3kB5mvZ4LzxJE03hYL9
+	 2x8EqBR9NUyjQ0u04i9MLISFNFvJ+6Z5oXVvOzyqGiSXNfy61+IMlHGh2pDJuw6Fadw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N4qpt4Mm;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.13
+Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011013.outbound.protection.outlook.com [52.101.52.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E75A7606A683;
-	Thu,  3 Dec 2026 17:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80155606A32C;
+	Thu,  3 Dec 2026 17:46:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80155606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L3ulT2w8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3E04A1F0092A;
-	Thu,  3 Dec 2026 17:46:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796319997;
-	bh=f1SF2yvqRwAdRRkxh2r6Z2FGaS1Fc0AzCSCd+rLMPk4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=L3ulT2w8W4IjE8HN07QjOol1wEqJPGTL1qncO1WR0aJ9fcH2GD8P2Ej+JilChxeNM
-	 QgBHtezVCGfmvmIhv9Qs5hLnrgxbF329PScdxdo5aANSPQYzr+wVJYwuFE9qHE4KDv
-	 LgiYiB+CSYZejUpemD+j5idfyaRXsXEiQ4iMGmII6NryNq0AS2n+IzQBpwH9xDfk+I
-	 R3P5MuHOii+7CMPWdp/mFMRFFZ7cata6HbvwoQ84VSwtEOW+3nWkyBBd4ksxsN0KQf
-	 NeHmVgsW0ZE8siZzNc6VHVhzW8icmQu+UI4lqcG2PGLlBqGo+RYArQ4meaxiyGzUdx
-	 c1dEoUFsjt+Qg==
-Subject: Re: [PATCH net-next v13 15/15] net: ethernet: onsemi: s2500: Add
- driver support for S2500
-From: netdev-bot+sashiko@kernel.org
-To: Selvamani.Rajagopal@onsemi.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- parthiban.veerasooran@microchip.com, horms@kernel.org, corbet@lwn.net,
- skhan@linuxfoundation.org, rdunlap@infradead.org, richardcochran@gmail.com,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- edumazet@kernel.org, piergiorgio.beruto@gmail.com, willemb@google.com,
- netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- jerry.ray@microchip.com, ciprian.regus@analog.com
-Date: Thu, 03 Dec 2026 17:46:35 +0000
-Message-ID: <179631999583.3146.12032673410320909910@kernel.org>
-In-Reply-To: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
-References: <20261202-s2500-mac-phy-support-v13-15-a2908fad2693@onsemi.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=N4qpt4Mm
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=g6VLoEQzUwjzWWo6LLepAeFEEW6rjTJMhHcbez0utPH2zyXzDeDthZPHBFRIv1fVeOb9WfNb4owlBMzIXji3OSXrT3voUmBLWoE11XkQe2iFI0y8KisCD4bOGm+e83K7hsbS3eKKovW59zzKykpGcMLqQrd0GGBGN6h+u+fd0/8jTKQrDlp1zo5KNH1mojhZ8rmCJkeNgDOZsIGVT1qcW0gjxqXJnNfha/lRLjLerUcFB0uHvdQSMCkagQZrSyRIuTMobTno5fn3QbXIwxqYlGHe+49WCpKUa9Vsmyi86HHCcl7oByU6pYvJOm5jmTsvcAmuQYi+ezqgxhdbOQlFhg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ABK5JR4feRA/BvAHf4dXNs6SuxdDJFxhlNkjDlSLiO0=;
+ b=K4Qks46bbwWa9+8kpcRS6nrbPglnn/aFTpNko98L5qqNOUzyF21HxnUXpAgkIrvFsCG+0XDR9ntEPPrca5/J9zzxinvH36ajPNs8RfFfHQZ8uWDqyw8oqxU4VK3w3yKU62vlO6/zFUyFIc1ks2wK2zsfzxtRcXY2tzF+18CE0CNUvGncUWiNRdzqV2u+U0seAwDEbarsUAgN5A3fV1UVJiZEOV7Dk8f3uTteNM1duG064V4DfvV8IWLR+Sy87dioDqY2G6bjIeOGpwU8Q+b57dZlfl2U5jAb+i+wQCiM760SlxIqksknz7DkpCLSnB2bygZRWIMX5O+z73DJSQI0Gg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ABK5JR4feRA/BvAHf4dXNs6SuxdDJFxhlNkjDlSLiO0=;
+ b=N4qpt4MmBo48u4Frnxn8BAjnztc77OfKMDtoIZgOk7qwdf1Tbrjnaq9KTVAm7kRpx0EsbwJEd2ZdUAvbtvr+BX/yxEeRScIU1S7dYHHe9YX7kJDwmNOddlnkDNP+yKTebUVcrH4836yej4JQAEO679L4nrcRBRIc8X/gySPPun8=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from MN2PR12MB3485.namprd12.prod.outlook.com (2603:10b6:208:c9::22)
+ by SJ2PR12MB7991.namprd12.prod.outlook.com (2603:10b6:a03:4d1::12) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
+ 2026 17:46:51 +0000
+Received: from MN2PR12MB3485.namprd12.prod.outlook.com
+ ([fe80::7ac:5acc:f8b7:65c9]) by MN2PR12MB3485.namprd12.prod.outlook.com
+ ([fe80::7ac:5acc:f8b7:65c9%7]) with mapi id 15.21.0639.012; Thu, 3 Dec 2026
+ 17:46:51 +0000
+Message-ID: <1351cca0-816c-4bdf-960e-5f59cad0e641@amd.com>
+Date: Thu, 3 Dec 2026 09:46:48 -0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net 4/4] ionic: fix ethtool coalesce updates racing a PCI
+ reset
+To: netdev-bot+sashiko@kernel.org
+Cc: brett.creeley@amd.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ richardcochran@gmail.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, eric.joyner@amd.com, abhijit.gangurde@amd.com,
+ allen.hubbe@amd.com, nikhil.rao@amd.com
+References: <20261202-b4-pr60-v1-4-b1f6706e065b@amd.com>
+ <179625854521.3146.11030796304497825514@kernel.org>
+Content-Language: en-US
+From: "Rao, Nikhil" <nikhirao@amd.com>
+In-Reply-To: <179625854521.3146.11030796304497825514@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: BY1P220CA0050.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:a03:59e::12) To MN2PR12MB3485.namprd12.prod.outlook.com
+ (2603:10b6:208:c9::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,170 +101,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MN2PR12MB3485:EE_|SJ2PR12MB7991:EE_
+X-MS-Office365-Filtering-Correlation-Id: 1978226d-cf74-4cb4-9266-08df5165695d
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|1800799024|11063799006|4143699003|18002099003|5023799004|261009223027099003|22082099003|56012099006|10067099003|261102123227099003|261022075727099003|261026140227099003|261028144727099003|261021135927099003|261022105027099003|261021121427099003|261026121527099003;
+X-Microsoft-Antispam-Message-Info:
+	/3+DqHB7BwQqp+WtUZxGWTQYyrrBgMfakIPqjd+IXoIqCA5ERh4+Ql0UC5hsAIG4MUpLxWgloeSD3Rl+lb3xGkwTf6BWjQ1q0NpoGZnPDxow64OUN+nm7wPqZ1iEXA/3jJA7cxcbqWSto++NKKqLr+rVsMy58w9t6el4qW+nw8eg1/86nN3gV3D6vk0WlsguflPEhKN5vqnVV6ljTUVVISOABPDgOpR0Dm8N+74+kqX3vq/lu/VdcaEc4Z/XLvtOFD75GVdjgIj8tN2K8JKkTnvsEZRwemAEMjJBqC4uiYIEI+CDQE19j6zFlFPZ+qpkZr8JBBQv8HRmuy4fm/54irk41mVXQCq4IOIQcT7N5yJJGXTFtPOXLbzdgNoUK3NBMADq1qiKfh2Y/mOTJVfoYMURl3hjofH/HxxvDJGVFF1qIksPWzdDxABt5el3x+ERmBVLeeN9Jms3nIGkIUXtWfM4ZxlxuJfaiHop7JO8xJAq92JxFdyAXnhJ7aS0328ChUtYt5QR+xqCC9XWuHlRHLdlBxn29z3FSjB2kBFhtAttnz1oMSQLCPDJizjWIvdtxynvN46t1innJeOsRQ/iXhfQnhlQe4ExB08poup2OCxA6l8sz/udjdwAXxHHDXFOClTm3Y3LsmOO5r5EVpyaQ/SKL0al20suc3KFZ/SsnA4=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MN2PR12MB3485.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(1800799024)(11063799006)(4143699003)(18002099003)(5023799004)(261009223027099003)(22082099003)(56012099006)(10067099003)(261102123227099003)(261022075727099003)(261026140227099003)(261028144727099003)(261021135927099003)(261022105027099003)(261021121427099003)(261026121527099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?UXlNZk81dTJvdzZSRnRLSUtUSForL1oybGlkVUtxZjl3dUZuaXVRYzVpV1Iz?=
+ =?utf-8?B?clgzK2kreVp0YUdtV0lJY1BjeTN4RGorNjBKSHJMQUFMQVllaDY4Y1ozTmVD?=
+ =?utf-8?B?N3I3cjVaL09wbkN4dmg0c1FiZnI1RHV3dFdhSUZFUlk1enU1U2NQRmlLMXBD?=
+ =?utf-8?B?cXhoa1pDamtzTCt4SmtHdFRvbm5CMXZ4ejBuc2pGNXlzZXlqbFNzZU5wQkZC?=
+ =?utf-8?B?SHVCc3BPQjE4d2VJb3NNcGtGdjE2UG1pL1FRMDlrNWo5MjJ3TDdESVE3SExa?=
+ =?utf-8?B?eForVlpVVzN5VVFkaTBjbUVkT09kM1E2Y1doZGRzWGg1N2V5RFhMMHFVNFFN?=
+ =?utf-8?B?eDg3L3daQjdVVTg5NUl2YUtma2JudW12N2dUd1pwSGk2UUdtK21jNHRsWnlH?=
+ =?utf-8?B?SlhQWkFHUm9jdWFQbTRvMzFaUXc0WEx3WGJPWjJUTm1hSHVBQjdmMEw2MFBm?=
+ =?utf-8?B?dHBJQnNFamFxU05PclJYdzgzcER5algxaVJ5UlRJYXVPVU5pV2E0WEt5TzRV?=
+ =?utf-8?B?aHZuRWFtdEo5RXJVREJuZGNZMnVjeWRwSVk0N25kVGR1MHBxUTFtb2haeTZU?=
+ =?utf-8?B?ak1WMU5ZdmVPamZoTzNBcTZHNTJvbkNzbkpUMDR0aHV2WUpIclpFVUhDbUg4?=
+ =?utf-8?B?dUNOV2FWU1pwRXBHV0c1ajJUOGJCM28ydHJYRFp4K2ZDUm9nL1FKK2MwOVYr?=
+ =?utf-8?B?OS80M1d1TmF1NDVib0FacDV4dUN6YjRScmc5RjdSclc4ZTBGNUNJMGNuU2Yv?=
+ =?utf-8?B?YWpLbmNvR1RQY1hJNGVja0ZKcDZFd1BvMU5UelI3VVdoZFNveXArdFJQMTQ4?=
+ =?utf-8?B?M3grYk1CelRnTWt2djJzSXhiQkloU1VUZTJCQzNzS0hEeGtKbDFoUkVWbjBE?=
+ =?utf-8?B?VzgxRUtZRlBqY2U1b0c2OFJVY2RhOEk4TmVHMkxjRVY4VlJ2ZE1PM0p1S3k2?=
+ =?utf-8?B?QVk5SGI5dUhNQjA5aWJFL1ArUDcvTENNRWpYSmpMY1B2a0NpcmtOZkpUakhz?=
+ =?utf-8?B?M213eXp6eFNsQm16UDQrTk8zUTBoc1dqZlNTWkF6cHlWOGFDTnN2eUl1OCs2?=
+ =?utf-8?B?eTNXYW5MZmJIdTBUNkVnV3dVUUNxL0R0VEc2SGR3TWxySGtTVjJ4dkY2bE8y?=
+ =?utf-8?B?a2lmalZ2WXpPWWVjUC9EUG9qM3MwajFhbS96VWNRVGF6cW4rRTdwQnIzT1dK?=
+ =?utf-8?B?Vk1tZ3BjSFlNZ2c4T3EyV1NYSEVOTDM3OGZzNStCT1VwaXdzckQ0UmFsampo?=
+ =?utf-8?B?Y085YWJSQVlsVDNMMk9tVHlVeGp0UldOR05abFBQT1FMVWlxVktTZlgycFcv?=
+ =?utf-8?B?bWFUaDZKUmVqb0dJUnBoYVk5dzRiTXp3UDhrVmFJQVRzK0VidnlkaWZUSFU1?=
+ =?utf-8?B?RUVqaEVNMnZhVk4rZjF4VnMzNDNvR0tUenNQM1VFT04zWTROK3Q0L05XRHgz?=
+ =?utf-8?B?ODgvQmRyVlRPWFY2UGtEZ1BZblZ3SXVlTUhtaVNkemJlRmk3TFN3b2pRMDcx?=
+ =?utf-8?B?dTY5QnpJaktsV0N2YUpPSTJnbCtiUXR1RXF5dUVjNG5yaWltdXRaV0hoSlpl?=
+ =?utf-8?B?WFdOWm9FeWFKZGF2eFJsZTdqcVg3RDFoVlZpTEN2dXN3ZXpsVE1Za2VqV204?=
+ =?utf-8?B?VmRlVkdhS3ZvRVUrR205ZlA0QmZEK2pwLzFMQVlIMTJOZE5EWWlzdEtMMlRK?=
+ =?utf-8?B?SE1qZXk3clJ4bjR6UEpZdWdhQm9GZzhHblpCUmh0Y1MrbHFlNEloVlgrUVB2?=
+ =?utf-8?B?Qkp3NDd0d2FkNUM0aHJmdjhCOEYwMmJ1QUxHTTJWcDcwc052ZkJmaGxuMWw4?=
+ =?utf-8?B?ZnU1SmhmZnFFbGhZcXhoWDR6cFN6VUVHeTJ0c2NzYXVJTDZoKzNLeFh2UmxT?=
+ =?utf-8?B?NFJzVXpKSGZ0SVlmNzNKOURlMk5Cd2RPQm0xbHd5YW53S0IrT3Y2Yk9wVmFN?=
+ =?utf-8?B?bEZUZXBvRkpkdm1GL3lLSUlabTZEbGRKNVNUU3NkTERCNDRnZGZhWFUzN091?=
+ =?utf-8?B?MzNBQjJGL0xHcExvWWNNN0dNcUU1VFZsTzd2ajQxem9sNWs1TXArak9tTUhj?=
+ =?utf-8?B?czRkSnU2NVBsbU9mSjF3NTA0VmdvNXZoOC9ta3JSckgyYkNMYWt4L3dzZUFU?=
+ =?utf-8?B?dG5uRHd3VFdPUWRUVzVuUm1rQWJmTXVBZ2drUmdNUldLM0JoTFg4KzNsWm0y?=
+ =?utf-8?B?MjZpSWtQZDcyR2JmL1QvVnRwZnBiWjJlUFhYVUNmV3FWeW1oMGtaSS9hbDZB?=
+ =?utf-8?B?SHpiTkpIWU8yeG1objRoWXltbzNXRGlLbEhHUWt1VjZVRXhyaVRyeHpIdSs3?=
+ =?utf-8?B?OWoyMlFRZGFZazQ5bVB0WFFuRlFBVTBUbGI4bU9nTENFc1VWb2x3UT09?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1978226d-cf74-4cb4-9266-08df5165695d
+X-MS-Exchange-CrossTenant-AuthSource: MN2PR12MB3485.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 17:46:51.3226
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: poNaiJNxo/7ltTxMyrsoDE4Wmq9Kr7GGhWeqoFqQ8QCHNTq61cnuVL1BtJQxziLdL/A8cUlfVbwe3p22hTQQOw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB7991
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+On 12/2/2026 4:42 PM, netdev-bot+sashiko@kernel.org wrote:
+> [ ... ] 
+> [Severity: Medium]
+> Is the PCI reset the only path where this race happens? The firmware reset
+> path does the same teardown, also without rtnl:
+> 
+> ionic_lif_deferred_work()
+>    ionic_lif_handle_fw_down()
+>      mutex_lock(&lif->queue_lock);
+>      ionic_stop_queues(lif)    <- clears IONIC_LIF_F_UP
+>      ionic_txrx_free(lif)      <- devm_kfree(lif->rxqcqs[i]), sets it NULL
+>      ionic_qcqs_free(lif)      <- frees the rxqcqs/txqcqs arrays
+>      mutex_unlock(&lif->queue_lock);
+> 
+> Suppose an ionic_set_coalesce() call has already passed the
+> test_bit(IONIC_LIF_F_UP) check. It would then read lif->rxqcqs[i]->flags
+> after the qcq has been freed or set to NULL.
+> 
+> The fw_down teardown dates from c672412f6172 ("ionic: remove lifs on fw
+> reset"). ionic_lif_handle_fw_down() has held queue_lock since
+> 2624d95972db ("ionic: widen queue_lock use around lif init and deinit").
+> So this patch closes the firmware reset race as well.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+v2 will describe both resets and add Fixes: c672412f6172 ("ionic: remove 
+lifs on fw reset").
 
-- [Medium] A failed live MAC address change can leave unicast receive
-  permanently broken.
-- [Low] The commit message says `imply NET_SELFTESTS` was added "so that
-  users would be able to disable self-test and still compile".
+> [Severity: High]
+> This is a pre-existing issue, but does ionic_get_stats() have the same
+> check-then-use race with PCI reset and firmware reset? It runs under rtnl
+> only and tests the flag without any lock:
 
---
+It does. It predates this series and is not a BAR access; I'll fix it 
+separately.
 
-net: ethernet: onsemi: s2500: Add driver support for S2500
+> [Severity: High]
+> This isn't a bug introduced by this patch, but ionic_dim_work() also writes
+> this coalesce register, and queue_lock doesn't serialize it. Can it run on
+> a freed qcq after BAR0 has been unmapped?
+> 
+> ionic_qcq_disable() cancels the DIM work before it masks the interrupt and
+> disables NAPI:
+> 
+> drivers/net/ethernet/pensando/ionic/ionic_lif.c:ionic_qcq_disable() {
+>      ...
+>                  cancel_work_sync(&qcq->dim.work);
+>                  ionic_intr_mask(idev->intr_ctrl, qcq->intr.index,
+>                                  IONIC_INTR_MASK_SET);
+>                  synchronize_irq(qcq->intr.vector);
+>                  ...
+>                  napi_disable(&qcq->napi);
+>      ...
+> }
+> 
+> At the cancel, the queue is still enabled in hardware and the interrupt is
+> still unmasked. A NAPI poll can complete between cancel_work_sync() and
+> napi_disable() and queue the work again:
+> 
+> ionic_rx_napi() / ionic_tx_napi() / ionic_txrx_napi()
+>    ionic_dim_update()
+>      net_dim()
+>        dim->state = DIM_APPLY_NEW_PROFILE;
+>        schedule_work(&dim->work);
+> 
+> DIM is on by default, since ionic_lif_alloc() sets IONIC_LIF_F_RX_DIM_INTR
+> and IONIC_LIF_F_TX_DIM_INTR. Nothing cancels or flushes dim.work after
+> this point.
+> 
+> ionic_stop(), ionic_reset_prepare() and ionic_lif_handle_fw_down() then
+> call ionic_txrx_free(). It devm_kfree()s the qcq that contains the still
+> queued work_struct.
+> 
+> When ionic_dim_work() runs later, it does this on the freed qcq:
+> 
+>          ionic_intr_coal_init(lif->ionic->idev.intr_ctrl,
+>                               intr->index, intr->dim_coal_hw);
+> 
+> In the PCI reset case, ionic_reset_prepare() has also called
+> ionic_dev_teardown() and ionic_clear_pci() by then. That would make this
+> iowrite32 hit the unmapped BAR0.
+> 
+> This ordering seems to date back to 04a834592bf5 ("ionic: dynamic
+> interrupt moderation"). Should cancel_work_sync(&qcq->dim.work) be moved
+> after napi_disable()?
 
-This adds a driver for the onsemi S2500 10BASE-T1S MAC-PHY, built on the
-OPEN Alliance TC6 framework. It covers PTP, ethtool statistics and
-register dumps, and unicast and multicast address filtering. It also
-adds self-test support through net_selftest.
+Yes, v2 adds a patch that cancels it after napi_disable().
 
-> diff --git a/drivers/net/ethernet/onsemi/s2500/Kconfig b/drivers/net/ethernet/onsemi/s2500/Kconfig
-> new file mode 100644
-> index 0000000000000..4bd28dc560e64
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/Kconfig
-> @@ -0,0 +1,20 @@
-
-[ ... ]
-
-> +config S2500_MACPHY
-> +	tristate "S2500 support"
-> +	depends on SPI
-> +	depends on PTP_1588_CLOCK_OPTIONAL
-> +	imply NET_SELFTESTS
-
-[Severity: Low]
-The commit message says:
-
-  Support self-test. Also Add imply NET_SELFTESTS in Kconfig
-  so that users would be able to disable self-test and still
-  compile.
-
-Is that accurate? NET_SELFTESTS in net/Kconfig has no prompt:
-
-config NET_SELFTESTS
-	def_tristate PHYLIB
-	depends on PHYLIB && INET
-
-S2500_MACPHY selects OA_TC6, and OA_TC6 selects PHYLIB, so PHYLIB is
-always at least as high as S2500_MACPHY. For a symbol with no prompt,
-the implied value is combined with the default, and the default is
-already PHYLIB. So this line doesn't change the value of NET_SELFTESTS,
-and users can't turn self-tests off on their own.
-
-Building with NET_SELFTESTS=n (for example with INET=n) works because of
-the stubs in include/net/selftests.h, not because of the imply.
-
-The guard in s2500_get_sset_count() also looks unnecessary, because the
-stub net_selftest_get_count() already returns 0:
-
-	case ETH_SS_TEST:
-		if (!IS_ENABLED(CONFIG_NET_SELFTESTS))
-			return -EOPNOTSUPP;
-		return net_selftest_get_count();
-
-Could the commit message be updated to say what the imply actually does?
-
-> diff --git a/drivers/net/ethernet/onsemi/s2500/s2500_main.c b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
-> new file mode 100644
-> index 0000000000000..88e0aec94bdbe
-> --- /dev/null
-> +++ b/drivers/net/ethernet/onsemi/s2500/s2500_main.c
-> @@ -0,0 +1,504 @@
-
-[ ... ]
-
-> +/* Writes MAC address to macphy registers */
-> +static int s2500_write_filter(struct s2500_info *priv, int slot,
-> +			      const u8 *mac)
-> +{
-> +	u8 mms = OA_TC6_MAC_MMS1;
-> +	u32 val;
-> +	int ret;
-> +
-> +	ret = oa_tc6_write_register_mms(priv->tc6, mms,
-> +					S2500_REG_MAC_ADDRMASKL(slot),
-> +					0xffffffff);
-> +	if (ret)
-> +		return ret;
-
-[ ... ]
-
-> +	val = S2500_MAC_ADDRFILT_ENABLE | get_unaligned_be16(mac);
-> +
-> +	return oa_tc6_write_register_mms(priv->tc6, mms,
-> +					 S2500_REG_MAC_ADDRFILTH(slot), val);
-> +}
-> +
-> +static int s2500_set_mac_filter(struct net_device *ndev, const u8 *mac)
-> +{
-> +	struct s2500_info *priv = netdev_priv(ndev);
-> +	int ret;
-> +
-> +	/* Disable slot 0 before programming its address. */
-> +	ret = oa_tc6_write_register_mms(priv->tc6, OA_TC6_MAC_MMS1,
-> +					S2500_REG_MAC_ADDRFILTH(0), 0);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return s2500_write_filter(priv, 0, mac);
-> +}
-
-[ ... ]
-
-> +static int s2500_set_mac_address(struct net_device *ndev, void *p)
-> +{
-> +	struct sockaddr *addr = p;
-> +	int ret;
-> +
-> +	ret = eth_prepare_mac_addr_change(ndev, p);
-> +	if (ret)
-> +		return ret;
-> +
-> +	ret = s2500_set_mac_filter(ndev, addr->sa_data);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-What happens to unicast receive if one of the writes in
-s2500_write_filter() fails here?
-
-IFF_LIVE_ADDR_CHANGE is set, so this can run while the interface is up
-with RXEN and ADRF set. s2500_set_mac_filter() first writes
-ADDRFILTH(0) = 0. s2500_write_filter() then makes four separate control
-writes and sets S2500_MAC_ADDRFILT_ENABLE only in the last one.
-
-Any of those writes can fail. Examples are -EPROTO from
-oa_tc6_check_ctrl_write_reply() when the echo does not match, or an SPI
-transfer error.
-
-On that path s2500_set_mac_address() returns the error without
-reprogramming slot 0 with the old ndev->dev_addr. Slot 0 stays disabled
-while ADRF is still set. Wouldn't the MAC-PHY then drop every unicast
-frame for this node, while dev_addr still holds the old address?
-
-Nothing else seems to reprogram slot 0 afterwards.
-s2500_set_rx_mode() only touches promiscuous mode and multicast slots
-1-3, and s2500_open() does not call s2500_init(). The problem would
-therefore survive a down/up cycle until a later MAC change succeeds or
-the driver is re-probed.
-
-Would it make sense to write ndev->dev_addr back into slot 0 when this
-fails?
-
-> +
-> +	eth_commit_mac_addr_change(ndev, p);
-> +	return 0;
-> +}
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261202-s2500-mac-phy-support-v13-0-a2908fad2693%40onsemi.com
