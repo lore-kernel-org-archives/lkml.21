@@ -1,49 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796288123;
-	b=iuW8r4dLXpHx/obqe6JiOHdFadaYNTxUeb/h9lvOa0K8pw9c7ARJMjzxkn8cDIr0QL0e
-	 xMBRInNX/mXp90GihgcTx5vOpqCoExHYIZFJ/L1IA1shiwU3iJAqNtwd+JyZeYGPhIt6+
-	 EHIrgbmGjO1xbVgYraKZLZz05qpclKAm0N9rmizf6W38/KcqS0fWqPf9HJq8nz6NRDQQW
-	 +iTnxsiLiIjNCGsc2KfcKYtc5j5qZK7GDl3pBHB12LzXV6y2UIWrqfi+RsEF+mwH8JPWV
-	 BrlghP1n/WmyKINuPsE8DOsR2h1ea1wDAK2ooxNP9VMQ4Co3pVTnx7igyAzrUafqLXw==
+	t=1796288129;
+	b=hftCGtjj8pt+mxenWc/8nRRIujGd6kOuebc/Xfn5jDC6NtlhasRUTWbLoeZ4VPJhdoAp
+	 Ai2bDf1fhIF67UvxIZ416Srz0DNhgo/hEh1ErQBkJbIcZTjtlMK1TfqFly7QD0F8DFRaK
+	 weiBalMOUHy9Y4M/O7w+DVPFkCZGlAd/yWo7dAPyiyHTh9RpjqM5UaXEYRdJbb+qGjRU2
+	 3OFW8otfuAdnFlk4Er+30TkPRn12308oIDuBOlBua/I3WqWEP1xg/F7EgBxnIVPZCIydh
+	 k37IMjEf3FQ8D7P25z8pZRlKHuws25V9idLv0V0pUOTY41l4VE5Yr9CthFQBqOe8zUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796288123;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=CUnlWXJm7endCG6BSkHZfVF6k0WatrDEqso44kn/z8I=;
-	b=tefeYoRNfwzWEWD80NCSiMsKejrRO3AxrgYGVow7HwOEKThrbxpiqRqzRb8TLgRXoLss
-	 bmguhDRZCj3OOBOouQfqqRpl1U2SOzMppECvrjkBsS9I96VXRJFjERoqjhqYDoMu/txFL
-	 re5i+HX2u0N290OxlZTkEdGDfyiuddCheUOZx6viYfSoodiUHgkDaYLLW2U1HR9YZtGJh
-	 JuL+O/TEluqKS6DgxF32fT06gARvcuVCDumxSL5OHMFXhVqtaxkqE96Bpi1k3xGfjTvni
-	 DYpfP+1TS3oQbKngAkIifWhTlNCTVfk225P8OtXmVdf3LAZZZw8792OYi0l+N1lsLUQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796288129;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=VsNZBYvp21b5gbEc+htPk0AgCqld86jaQop2cXYxmaQ=;
+	b=LQhB/iNpAm3Gt8fQwvXhWdmgkMcqRGu/jAuyExSweY30J9sHRLIsC/MiTKjhrHPIxepZ
+	 mvhiPlBPds3Ed0rSnX0R47oWZUp1Pxi0IvHKAT+k3VfVHHgsxeYy5CGl8aZ19qn8qIw4m
+	 Pxhgdi69aCYBOUdj69TInyf4X+8NjsLeTPoVf5b8XiNgHPiTyJ3nmk2ln4uuXxjPuVg09
+	 3KqqsWRnGEqFmmIGoBp6fJs90uDzpJLxOn0bUkH+2+AaPZL8gikXF+AjkJ2+x1u5Vv1jS
+	 Mf8H6hxnmaDTK6+raLtNCd8PO5A3UIbK1OXk6YQBe6RPIcYn2DEAQKPz+jfAQoeRM+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Rz2l1ehY;
-	arc=none smtp.remote-ip=115.124.30.131
-Received: from out30-131.freemail.mail.aliyun.com (out30-131.freemail.mail.aliyun.com [115.124.30.131])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DKBvnK8s;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TczpILft;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 620B8606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 620B8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD821606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 08:55:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD821606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=Rz2l1ehY
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1796288114; h=Message-ID:Date:MIME-Version:Subject:To:From:Content-Type;
-	bh=CUnlWXJm7endCG6BSkHZfVF6k0WatrDEqso44kn/z8I=;
-	b=Rz2l1ehYMTfHeG0TFr5gOyHqNYQA8rEpeCCrih0OaGbhVy86XvE5f/AGvPW6BZpsnvrhjBDTMEBNyOcBDY8XHEI9uqzRaoWBXfmnPiVZswdqdb0FWMqkqavWQguw2jj4Gfylkj+Mnv4Q7MTNY2ps0Qsbh1DzgTVfeeZN3iy7Tt4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R171e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=joseph.qi@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XGDlCLj_1796288113;
-Received: from 30.221.129.217(mailfrom:joseph.qi@linux.alibaba.com fp:SMTPD_---0XGDlCLj_1796288113 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Thu, 03 Dec 2026 16:55:13 +0800
-Message-ID: <f248879a-3b6e-4643-bd51-b51953fddc78@linux.alibaba.com>
-Date: Thu, 3 Dec 2026 16:55:13 +0800
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=DKBvnK8s;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=TczpILft
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796288128;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=VsNZBYvp21b5gbEc+htPk0AgCqld86jaQop2cXYxmaQ=;
+	b=DKBvnK8sN3n31mWLlPpYTkY/OWKimP7ngF2K8lg2iyfLWBbt0+Iy30uL0iH8gTrsb05K6T
+	kRyaNJQcs0txB/TINB5MC7+DemwjHpyCg+UfXhhNU4fP/SiLZha+QzL5sdhgPBvwWHy4gq
+	kC/qTpqxvCCBwfmYDmuaHfnPtD8Ue5Q=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-363-ZMWl61qeO0S8C0e-4YMDVA-1; Thu, 3 Dec 2026 08:55:26 +0000
+X-MC-Unique: ZMWl61qeO0S8C0e-4YMDVA-1
+X-Mimecast-MFC-AGG-ID: ZMWl61qeO0S8C0e-4YMDVA_1796288125
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso124889055e9.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 00:55:26 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1796288125; x=1796892925; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=VsNZBYvp21b5gbEc+htPk0AgCqld86jaQop2cXYxmaQ=;
+        b=TczpILft6sJAKh4ElDSBEs5OLQziv35uy0He1WQEts3kGcvz64e9Av4bvy8aS4am4J
+         o+Jv8FmE7l53P22JpRHO8hFzI1RXB1rHDJBwFGLrna9+OR95OuHdoI6h8jj8+WGdYfUX
+         vtzOgRIwKfFWvkD8T3JTGKN/mUz420qk3akHUu1EXfsYKU5BL2qM2wT24CILJXP7Fayp
+         PzuBSwO2i+0mGin8zo8g/thVMEDEnZYH8yMgD/3GdYYgWI7oT+59uPuSavc2P4lGajnP
+         5tZhkigOJ5lBQgAkqRKj8BdnnCODcR6c6x51vUNbX61rIhvM5NPL1j9X/yXgWfe2B4u+
+         2IOA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796288125; x=1796892925;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=VsNZBYvp21b5gbEc+htPk0AgCqld86jaQop2cXYxmaQ=;
+        b=udW9awbK6bgmGegDwoL0gFtxP26kvlEGkMHHe50tbFqrHPfYoCDaWoUJIvoJrNedIY
+         mart6QUR+9zsofhwV6oaawd5rl9ZG5dx5pDL5NP4LdLqp4c+Z+k1rjW6U1oMz4iEi8L/
+         AfKW/pp37Ra2YwzdKlFOh0vX4SpzzM2Yw+ecgSZrvjdbaB4+BeBa+CkFeJJRBMdOv9nr
+         rvkFTIYlwRU9uajcqCWUm3jv0icwCp2x07vAE+nN1Nw/slTC/UGVyNhMg+tWtr5WCS9s
+         3QMHoqSt1NiZ4IvJtum1UWE+QpJ5LGoPLyAD2i1Wr9QAwEUEU3Q1ELufqTyhSgSRtxo1
+         t3+g==
+X-Forwarded-Encrypted: i=1; AL+hErFOwfuZzSyn5OmakeQmnnWoUa0nV9sV6123cAppiu4Q9HT0MCt6EQ9Afjb7NaTX3INUjgQQXUV/Duyl2gc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zqTyT0tT7XH6BLgryE7YmAA4aB4Lfc+tNAtdTphe4KwpbfpIq
+	ErVzw0rN5PinrO3F55sM8P5Jo3t2Ef0KFNLVYa33b7vcUoZzt4E3apOOPE/r6UaFGlY54z2Y9S6
+	k1GfdSK1SdoKK70lUT29TlHQTbue2YvaNAhCrP66uk8ieIV8hgkZl7zGZylQEb2Q7ug==
+X-Gm-Gg: AZFdTZeFsNSMdTa2LJRfkrt7/7y/vR8Kb0gYjntCj8m496eWq3w96udcagFTDihSHdo
+	0m1q6lxbPZ7fmmA81dVVO/kuFvvEetg6Lgv2+8BxtWPwU0xsqeVXooBOgLsBujcqh4JhRSkuGMZ
+	IfDsb5Qc2Hb5c1CPB93CPq2A1mDOwQrjUYriUrEzIkAgotlMOu7q2HyQDU9pA/7687C5QiXeItj
+	r145kNFZqGe+71vY1je64Ahhd0hxIeumDAguVIg3E1dZbT+d67BBtr2UKbr58jFq72mFsgeDKYJ
+	vZjKxtjuF4UZ0cstaDq/MCyZKhasyVHQAtyLhFM/wjTrcffCjRNR0F/JuGNifhJDdxb8vgrEXuM
+	/J9zLb119P1IBNbhvvHGcHq+Z3cDL20p8adGld3vQKw==
+X-Received: by 2002:a05:600c:1d29:b0:4a9:2a92:231f with SMTP id 5b1f17b1804b1-4bb88804d4dmr876337735e9.7.1796288124822;
+        Thu, 03 Dec 2026 00:55:24 -0800 (PST)
+X-Received: by 2002:a05:600c:1d29:b0:4a9:2a92:231f with SMTP id 5b1f17b1804b1-4bb88804d4dmr876337155e9.7.1796288124265;
+        Thu, 03 Dec 2026 00:55:24 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:153a:4c00:6468:7acf:febf:a046])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67fe48sm76380506f8f.23.2026.12.03.00.55.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 00:55:23 -0800 (PST)
+Date: Thu, 3 Dec 2026 03:55:20 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: fadouse@pm.me
+Cc: Jason Wang <jasowangio@gmail.com>,
+	Eugenio =?iso-8859-1?Q?P=E9rez?= <eperezma@redhat.com>,
+	Linfeng Sun <linfeng.sun.dev@gmail.com>,
+	Fang Xieyan <fangxy@xiaopeng.com>, kvm@vger.kernel.org,
+	virtualization@lists.linux.dev, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH] vhost: mask the in-order used-ring log cursor
+Message-ID: <20261203035348-mutt-send-email-mst@kernel.org>
+References: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,237 +118,118 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v15 07/10] ocfs2: switch dio write path from
- buffer_head to iomap
-To: Heming Zhao <heming.zhao@suse.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, Mark Fasheh <mark@fasheh.com>,
- Joel Becker <jlbec@evilplan.org>, ocfs2-devel@lists.linux.dev,
- linux-kernel@vger.kernel.org, hch@lst.de
-References: <20261202143507.1754776-1-joseph.qi@linux.alibaba.com>
- <20261202143507.1754776-8-joseph.qi@linux.alibaba.com>
- <d076a20b-b51f-4888-b809-614ed66f233a@suse.com>
-From: Joseph Qi <joseph.qi@linux.alibaba.com>
-In-Reply-To: <d076a20b-b51f-4888-b809-614ed66f233a@suse.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-v1-1-fc1253d60351@pm.me>
 
-
-
-On 12/3/26 3:49 PM, Heming Zhao wrote:
-> On 12/2/26 22:35, Joseph Qi wrote:
->> From: Heming Zhao <heming.zhao@suse.com>
->>
->> Replace ocfs2_dio_wr_get_block() with ocfs2_dio_wr_map_blocks(), which
->> hands iomap a mapping of as many clusters as can be described by a single
->> struct iomap: up to 16MB, stopped at the first cluster that is not of the
->> same kind as the first one.  ocfs2_iomap_begin() serves writes through it,
->> and ocfs2_dio_end_io() converts the unwritten extents the write recorded
->> and updates the inode size.
->>
->> In the buffer_head path, ocfs2_dio_wr_get_block() stores dwc in
->> bh->b_private, which lets it detect the first call for an I/O chunk and
->> invoke ocfs2_add_inode_to_orphan() to protect the extent allocation.
->> iomap provides no similar private field, so ocfs2_add_inode_to_orphan()
->> moves to ocfs2_file_write_iter().
->>
->> It is also impossible to pass the dwc to iomap_dio_ops.end_io: the
->> callback cannot distinguish between I/Os initiated by different threads
->> concurrently, and without that context it could delete an orphan entry
->> created by another thread.  The orphan removal therefore moves to
->> ocfs2_file_write_iter() as well, where inode_lock() serializes the writers
->> and IOMAP_DIO_FORCE_WAIT makes an extending write complete before the
->> function returns, so i_size is already updated when the entry is removed.
->>
->> iomap calls ->iomap_begin() once per mapping but ->end_io() once per I/O,
->> and the latter only gets the kiocb, so the kiocb is the identity of the
->> I/O: ocfs2_file_write_iter() passes it in iomap_iter.private,
->> ocfs2_iomap_next() forwards it to ocfs2_dio_wr_map_blocks(), and each
->> unwritten record stores it in ue_owner.  ocfs2_dio_collect_unwritten()
->> finds the records of one I/O by that owner.
->>
->> A direct write waits for unwritten records belonging to another dio before
->> it takes the re-write fast path, not after.  A completion which fails part
->> way through its conversion has already made some clusters written and
->> dropped ip_alloc_sem and the inode lock, but it still owns the records and
->> is about to write the zeroed head/tail buffers over those clusters.  The
->> fast path would see them as MAPPED and hand them out, and the new data
->> would be overwritten by those zeroes.  The records are only removed after
->> that cleanup, so waiting first excludes the whole window.  Under
->> IOMAP_NOWAIT the wait becomes -EAGAIN.
->>
->> Unlike ocfs2_dio_wr_get_block(), the zeroing of the gap between i_size and
->> the write is done once per dio by ocfs2_dio_zero_eof() before the io is
->> issued.  Zeroing it per mapping would zero blocks that earlier mappings of
->> this same dio have already written, because i_size is only updated at
->> completion; that made xfstests generic/538 fail.
->>
->> On failure only the first and the last cluster of the touched range are
->> cleaned up, through ocfs2_dio_cleanup_clusters(): those are the only
->> clusters ocfs2_grab_folios_direct() fills folio windows for, and the
->> clusters in between can hold dirty folios of other writes sharing the
->> cluster.  ocfs2_write_range_buffers() writes the buffers directly when some
->> clusters may already have been converted, because generic writeback
->> refuses to submit folios beyond i_size.
->>
->> ocfs2_dio_clear_orphan_locked() only removes the orphan entry.  Clusters
->> beyond i_size are left alone: there is no on-disk way to tell what this
->> write allocated from unwritten extents preallocated with
->> fallocate(FALLOC_FL_KEEP_SIZE), so truncating to i_size would free the
->> preallocated space as well.  They stay until a later truncate or recovery.
->> The in-memory marker is only dropped once the entry is really gone, so a
->> failed write leaves it for the next extending write to recover, which
->> ocfs2_add_inode_to_orphan() already does before adding its own.
->>
->> The pid marker is a strict ownership token: every path that leaves the
->> entry behind zeroes ip_dio_orphan_pid, so a later write by the same task
->> cannot match it and remove the entry without the truncate recovery.
->> ocfs2_dio_clear_orphan() only removes the entry once i_size covers the
->> range the write meant to write, or nothing is allocated beyond i_size;
->> otherwise it leaves the entry for recovery and gives up ownership.
->>
->> Writes that span EOF may trigger an i_size update at completion, and
->> within i_size there can still be uncommitted metadata such as the CoW done
->> by ocfs2_prepare_inode_for_write().  Both set IOMAP_F_DIRTY so iomap cannot
->> take the FUA-only fast path, which would clear IOMAP_DIO_NEED_SYNC and skip
->> generic_write_sync(), leaving that metadata uncommitted for O_DSYNC.
->>
->> With the write path on iomap, ocfs2 no longer needs LEGACY_DIRECT_IO.
->>
->> A buffered write needs the rw lock EX, so every path that falls back to
->> generic_perform_write() upgrades first: the -ENOTBLK / zero-length bounce
->> inside the direct branch as well as the demoted direct branch.  Under
->> coherency=buffered a PR lock would let another node write the same range
->> directly while this node does a read-modify-write in the page cache.
->> ocfs2_dio_upgrade_rw_lock() drops PR and takes EX rather than asking for
->> one upgrade, which can deadlock in the cluster lock manager when two nodes
->> upgrade at once.
->>
->> ip_dio_orphan_pid is reset in ocfs2_alloc_inode(), not only in the slab
->> constructor.  The slab object is reused for a new inode, and a stale pid
->> that happens to be reused by another task would let an unrelated write
->> match the marker and delete a crash-left orphan entry without the truncate
->> recovery, leaking the clusters beyond i_size.
->>
->> Clearing the orphan entry takes the inode cluster lock, which blocks, so
->> IOCB_NOWAIT does not go there.  The marker stays for a later write or for
->> the recovery.
->>
->> ocfs2_free_write_ctxt() runs the cached deallocs after unlocking the
->> folios, like ocfs2_write_end_nolock() does.  Without it the error paths
->> that free a write context lose the extents it had cached for deletion.
->>
->> A write that hits an error does not convert its unwritten extents.
->> iomap keeps dio->size counting bios that failed at completion, and a
->> short write can leave the tail of the last cluster unzeroed, so
->> converting [offset, offset + size) would mark uninitialized disk blocks
->> written and expose stale data.  Leave the extents unwritten, drop the
->> zeroed folios and return the error, as ext4 and xfs do; the extents read
->> back as zeroes until a later write converts them.
->>
->> Co-developed-by: Joseph Qi <joseph.qi@linux.alibaba.com>
->> Signed-off-by: Joseph Qi <joseph.qi@linux.alibaba.com>
->> Signed-off-by: Heming Zhao <heming.zhao@suse.com>
->> ---
->>   fs/ocfs2/Kconfig |    1 -
->>   fs/ocfs2/aops.c  | 1062 +++++++++++++++++++++++++++++++++-------------
->>   fs/ocfs2/aops.h  |   33 +-
->>   fs/ocfs2/file.c  |  275 ++++++++++--
->>   fs/ocfs2/inode.h |    8 +-
->>   fs/ocfs2/super.c |    2 +
->>   6 files changed, 1032 insertions(+), 349 deletions(-)
->>
->> diff --git a/fs/ocfs2/Kconfig b/fs/ocfs2/Kconfig
->> index bf1678a5eb01e..74bc2008ef0bf 100644
->> --- a/fs/ocfs2/Kconfig
->> +++ b/fs/ocfs2/Kconfig
->> @@ -9,7 +9,6 @@ config OCFS2_FS
->>       select QUOTA_TREE
->>       select FS_IOMAP
->>       select FS_POSIX_ACL
->> -    select LEGACY_DIRECT_IO
->>       help
->>         OCFS2 is a general purpose extent based shared disk cluster file
->>         system with many similarities to ext3. It supports 64 bit inode
->> diff --git a/fs/ocfs2/aops.c b/fs/ocfs2/aops.c
->> index 4b76be5909689..8d903c55749a9 100644
->> --- a/fs/ocfs2/aops.c
->> +++ b/fs/ocfs2/aops.c
->> @@ -951,6 +951,8 @@ static void ocfs2_free_write_ctxt(struct inode *inode,
->>   ... ...
->> +
->> +/*
->> + * Undo the orphan dir entry an extending direct write has added.
->> + *
->> + * Clusters beyond i_size are left alone.  There is no on-disk way to tell
->> + * what this write allocated from unwritten extents preallocated with
->> + * fallocate(FALLOC_FL_KEEP_SIZE), so truncating to i_size would free the
->> + * preallocated space as well.  They stay until a later truncate or recovery.
->> + *
->> + * TODO: ocfs2_recover_orphans() still truncates to i_size, so dead-slot
->> + * recovery can still free FALLOC_FL_KEEP_SIZE extents.  That predates the
->> + * iomap conversion.
->> + */
->> +static void ocfs2_dio_clear_orphan_locked(struct inode *inode,
->> +                   struct buffer_head *di_bh)
->> +{
->> +    struct ocfs2_super *osb = OCFS2_SB(inode->i_sb);
->> +    struct ocfs2_inode_info *oi = OCFS2_I(inode);
->> +    struct ocfs2_dinode *di = (struct ocfs2_dinode *)di_bh->b_data;
->> +    int ret = 0;
->> +
->> +    if (di->i_flags & cpu_to_le32(OCFS2_DIO_ORPHANED_FL))
->> +        ret = ocfs2_del_inode_from_orphan(osb, inode, di_bh, 0, 0);
->> +    if (ret < 0) {
->> +        mlog_errno(ret); /* leave the entry to the recovery */
->> +        WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
->> +        return;
->> +    }
+On Sun, Nov 22, 2026 at 09:19:07PM +0800, YanXin Li via B4 Relay wrote:
+> From: YanXin Li <fadouse@pm.me>
 > 
-> Regardless of the "ret" value, the code clears oi->ip_dio_orphan_pid.
-> I suggest removing the above WRITE_ONCE() and return.
+> vhost_add_used_n_in_order() plays the batch of used-ring writes back a
+> second time for dirty logging.  Commit e244725e86be ("vhost: fix used
+> ring index wrap in vhost_add_used_n_in_order") masked the index in the
+> descriptor-publishing loop.  The dirty-logging loop introduced by
+> bfcde6b64769 still uses the single-subtraction form
 > 
-
-You mean re-use the below clear, right?
-Then we can't return directly here.
-
-So how about the following nit:
-
-	if (di->i_flags & cpu_to_le32(OCFS2_DIO_ORPHANED_FL)) {
-		int ret = ocfs2_del_inode_from_orphan(osb, inode, di_bh, 0, 0);
-
-		if (ret < 0)
-			mlog_errno(ret); /* leave the entry to the recovery */
-	}
-
-	
-	/*
-	 * Always give up ownership: if the entry survived it is left for the
-	 * next extending write's truncate recovery, see
-	 * ocfs2_add_inode_to_orphan().
-	 */
-	WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
-
->> +
->> +    /*
->> +     * Only drop the marker once the entry is gone.  Keeping it while the
->> +     * entry survives lets the next extending write recover it, see
->> +     * ocfs2_add_inode_to_orphan().
->> +     */
+>     next = start + nheads[i];
+>     if (next >= vq->num)
+>         next -= vq->num;
 > 
-> This comment also needs updating if we drop above codes.
+> If the guest refills the available ring while get_rx_bufs() collects
+> one mergeable-RX packet, that packet can consume more heads than
+> vq->num.  get_rx_bufs() permits up to UIO_MAXIOV = 1024 descriptor
+> chains in one call, so a single subtraction is not enough.  For
+> vq->num = 32, last_used_idx = 0 and nheads[0] = 64, next becomes
+> 64 - 32 = 32, which is still equal to vq->num and out of bounds.  The
+> next iteration then logs
 > 
-> Thanks,
-> Heming
+>     used = vq->used->ring + 32;
+>     log_used(vq, 4 + 32 * 8, 8);
 > 
->> +    WRITE_ONCE(oi->ip_dio_orphan_pid, 0);
->> +}
->> +
->> +/*
->> + * Does nothing when this task is not the one which added the entry.
->> + * The rw_lock has to be held.  @end is the end of the range this write
->> + * meant to write, 0 when it added no orphan entry.
->> + */
->> +void ocfs2_dio_clear_orphan(struct inode *inode, loff_t end)
->> ... ...
+> which starts past the end of the 260-byte ring body (4 + 32 * 8).
+> For a used ring placed inside page 7 at guest address 0x7ef8 (so the
+> entire 262-byte ring occupies [0x7ef8, 0x7ffe) and
+> vq_log_used_access_ok() validates only log_base[0]), log_used()
+> marks [0x7ffc, 0x8004) as dirty.  log_write() then sets a bit in
+> log_base[1] for page 8, past the single validated byte.  On a
+> vhost-net RX queue configured with VIRTIO_F_IN_ORDER,
+> VIRTIO_NET_F_MRG_RXBUF,
+> VHOST_F_LOG_ALL, VHOST_VRING_F_LOG, vq->num = 32, and
+> log_guest_addr = 0x7ef8, delivering one 8 KiB frame consuming 64
+> mergeable buffers followed by one 1-buffer frame in the same
+> count = 2 flush writes
+> 
+>     log_base[1] = 0x01
+> 
+> where log_base[0] = 0x80 is the only byte the kernel was entitled to
+> touch.  A guest attached to a vhost-net backend with dirty-page
+> logging enabled (for example during live migration) and a small RX
+> ring can therefore corrupt dirty-log bitmap memory that the VMM owns
+> outside the region registered for this ring.
+> 
+> Wrap the logging loop index the same way the first loop does:
+> 
+>     next = (start + nheads[i]) & (vq->num - 1);
+> 
+> vhost_vring_set_num() already enforces that vq->num is a nonzero
+> power of two, so this is well defined for every accepted ring size.
+> The coalescing invariant is preserved: if a run is not flushed,
+> next == start + 1.  When start == vq->num - 1, start + 1 == vq->num,
+> whereas the masked next is always less than vq->num.  The run is
+> therefore flushed before the cursor wraps.
+> With this change the same vhost-net configuration publishes
+> used->idx = 65 and confines the dirty log to log_base[0] = 0x80,
+> leaving log_base[1] = 0x00.  The mask keeps next in [0, vq->num) for
+> every accepted power-of-two ring size.  As a bounded cross-check of
+> the index arithmetic, a Z3 model over ring sizes {1, 2, 4, 8, 16, 32}
+> and buffer counts in [1, 64] finds an out-of-range result for the old
+> subtraction (vq->num = 16, start = 15, nheads = 17) and none for the
+> mask within those bounds.
+> 
+> Runtime verification and fix validation were performed in an x86-64
+> QEMU/KVM guest running mainline after v7.4-rc3, with Generic KASAN,
+> UBSAN, lockdep, and DEBUG_OBJECTS.
+> 
+> Fixes: bfcde6b64769 ("vhost: fix dirty logging for in-order used ring entries")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: YanXin Li <fadouse@pm.me>
 
+
+vhost: reject used ring batches larger than the ring
+
+
+is in stable now, and seems to be the most comprehensive way to address
+this class of issues.
+
+
+Could you pls confirm it addresses this problem?
+
+
+> ---
+>  drivers/vhost/vhost.c | 4 +---
+>  1 file changed, 1 insertion(+), 3 deletions(-)
+> 
+> diff --git a/drivers/vhost/vhost.c b/drivers/vhost/vhost.c
+> index dc973287567..80b887e1511 100644
+> --- a/drivers/vhost/vhost.c
+> +++ b/drivers/vhost/vhost.c
+> @@ -3206,9 +3206,7 @@ static int vhost_add_used_n_in_order(struct vhost_virtqueue *vq,
+>  				log_start = start;
+>  			log_count++;
+>  
+> -			next = start + nheads[i];
+> -			if (next >= vq->num)
+> -				next -= vq->num;
+> +			next = (start + nheads[i]) & (vq->num - 1);
+>  			if (i + 1 == count || next != start + 1) {
+>  				used = vq->used->ring + log_start;
+>  				log_used(vq,
+> 
+> ---
+> base-commit: c44104f3642da720164042623e4832836aefdd8e
+> change-id: 20261122-b4-06-vhost-in-order-log-oob-v1-35efdba8fbab-43734ad10f0a
+> 
+> Best regards,
+> --  
+> YanXin Li <fadouse@pm.me>
+> 
