@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796298009;
-	b=Ry0ZEPffGrGEA/zgU0BUNVN+Vu/LGmWmvOdDR/Wtm4V4DRL6TBl7OQh9++YehGeD1gPg
-	 wXu8nwcyRZG0N9ZsC9JZiY5xQdJExM/tVhMb+tUlm5H7HkKDU2tD7Cw+jnjeCIV2NQPlI
-	 phgQnmm6a5OfE1PYHJClyF+ozd27WO5DKtswVtRmQUiz7NNg7i4fiInkkTiOADX5M3zDt
-	 y5vJsbiRtCIwe6iVF/LCFnFV69JN4kjvzv7BfxJAMHyrCpX73ZI2I2HrXB7CHW9ouNkSE
-	 PB4HA3C7PKwWVWx6IQjCEiJF9nVWz5sxfyMOqqV/h38+sHVali1gTyFXbfbL370jjCw==
+	t=1796298018;
+	b=brHbJXmsvmHytBUIw8Lph1RmcMnFfdt16LNtS52VrKvyruoIEmqW8WfIQMrIodydpNpL
+	 bKAC9Peop+j73B7WyUvZ1nIrjfeUpnaJ1292OzkHiW0kx1ir48u9nThdIWunXSvAatldG
+	 kpTunE8kDQsDKATTwK0FE9iaNEOzjQP/5bIxKsgAyZPpCzkEIxA2ekagS6moL4UNealrD
+	 C7OgURbmV5/1B1u9qdDZP6ZeNFzxCTnUwmb0IDdt1I2c9GE9sA5dGQfqY6PKi31/sPfge
+	 jss2b9mX6xeAFCITfekHdgROFDHA2mdx2sACq9sKbGjUmdf/qBCSV1HVn1jiYodPb5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796298009;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=NIaHN/raNe8gaHdkRaoMX3PIP3mFftt2N/75nvsCiBI=;
-	b=FijDWQFS5IgbEEeabdGcDypB3q90jqXFWDmDjmBxNWccBzWRgXDnvC7Ag/P2meZ7PEAB
-	 wxo9FlZVkems1CQe9/jaeWtShifjtvaZZBOr8zry0E/YsW3KpXJfHr2sHo7gOYLw/rudb
-	 lQqI/TKoaqYwfuKHrQxN25UoOFQqgUOW4s1anruAbe3k4qP9pv591bV8AOdkfXeozeQ8W
-	 BKsErjVkxZQPJlJPvw+1s6PwI+HH1eEWG1w9PWAcsoPQn/L1uJxm5V0fKHJb+66uzkTJd
-	 wwjXpa3+r+D765wamgc2lGoqtHkIGc461yHvvMrqzMy6aSLrOqyPooVjAAK/DVWoo8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796298018;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=OIb+PACEcOgimgb3OlVuSbPfgCj4+C0i3eodb9jq6W4=;
+	b=Hw0IrwLlPaFBBArHHt4qgLGpB6JhqKwmID3/ZyLYCiCfGBO6ix+9OoeyUgfqvcsK2rVD
+	 pYvrf2bGeIZ+2AFCpxnDD6l5Ew5fbBAWOPQI2dwQgzv5l6yo+/N2qYLSe0ycfRqvAa2qb
+	 QHbs5aB3DCFXw/4gYrc4NwgNc+YjgGvoU39Yc6T7ABq2hA+4crtMsintvuMbr1l2p53j/
+	 FBheGD7mtb5ATP+0aZgbGaU87vot7IEFOHjNye0LPvdS2ZbVW1CdG3IsbOwHqrSVKgupZ
+	 e1TBifAksxIog6bElgDdyENhvaBKqaYIQWGpZBkhlVuN1rBDVqJS9VdAa6ufh+oJo3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M1pzcO3I;
-	arc=none smtp.remote-ip=95.215.58.170
-Received: from mta1.migadu.com (out-170.mta1.migadu.com [95.215.58.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbkFTT2B;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B270C606A335
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:40:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B270C606A335
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECED6606A32C;
+	Thu,  3 Dec 2026 11:40:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=M1pzcO3I
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Zm44x1fiMSwF3qzRVtIECe+IcN3V0rNCF5TUlAPAoMQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796298005; v=1; x=1796902805;
- b=M1pzcO3ItopswceANW2lRSC9M7fqiSYrTAuhHvtpNXKPwDlcVxD/w8f0aTfpDDR9MB0tbugT
- 2u7vGK88wxzUSnMS3do7/4DfMzo7TGPxdnOGZenYGlXQbPxBk7wPbHIZqvU0IgvANMKTtePpeNF
- qHhMBZ83ebgQvzK6a5pBb0Hc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 0c950e4e4666c455;
-	Thu, 03 Dec 2026 11:40:02 +0000
-X-Mizu-Trace-ID: 0c950e4e4666c455
-X-Migadu-Flow: FLOW_OUT
-From: Shakeel Butt <shakeel.butt@linux.dev>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Tejun Heo <tj@kernel.org>,
-	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
-	Chengming Zhou <zhouchengming@bytedance.com>,
-	Johannes Weiner <hannes@cmpxchg.org>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Babu Moger <babu.moger@amd.com>,
-	driver-core@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	cgroups@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	kernel-team@meta.com,
-	stable@vger.kernel.org
-Subject: [PATCH] kernfs: check the active count only before a node's first activation
-Date: Thu,  3 Dec 2026 03:39:49 -0800
-Message-ID: <20261203113949.1415267-1-shakeel.butt@linux.dev>
-X-Mailer: git-send-email 2.53.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kbkFTT2B
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF26F1F0089C;
+	Thu,  3 Dec 2026 11:40:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796298017;
+	bh=OIb+PACEcOgimgb3OlVuSbPfgCj4+C0i3eodb9jq6W4=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=kbkFTT2BPfPhsYPC1G9+XOPGfvtkawJEVjT6GPdzaE8xS9mL2MfHhtbmS8MEg+pt6
+	 i7/cWT6MZby6diXvamv19nmWjvWinErb3YnP8LchXf6aM5ZYME2rvTc4PjoCXlrx2I
+	 8as4rs3ukPYUrCK7erkw3daLOOUEjD2vLi356ItMX3a45LhdcS3JFOCb56r1Rvn4Vi
+	 JnE5qcXYi7Eaf//rT8VQszCaMM7bsyKKxYRNYKuBPPNEo6mB90pguvaY1iSU4tr5Rr
+	 RTvp3rGeil1/LjiFPq3dmZocR+WxGzmg2JCIVdAXy52bMlQuKim6dlgVJXXbbKET6K
+	 WgdoE1Hg1oRGQ==
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Date: Thu, 03 Dec 2026 12:37:33 +0100
+Subject: [PATCH v2 10/35] mm/hugetlb: wait for deferred frees before
+ failing an allocation
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,92 +53,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261203-hugetlb_fixes_2-v2-10-9bbeabb555d2@kernel.org>
+References: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+In-Reply-To: <20261203-hugetlb_fixes_2-v2-0-9bbeabb555d2@kernel.org>
+To: Muchun Song <muchun.song@linux.dev>, 
+ Oscar Salvador <osalvador@kernel.org>, 
+ Andrew Morton <akpm@linux-foundation.org>, Hongfu Li <lihongfu@kylinos.cn>, 
+ Jinmeng Zhou <jinmengzhou22@gmail.com>, 
+ Mina Almasry <almasrymina@google.com>, Davidlohr Bueso <dave@stgolabs.net>, 
+ Naoya Horiguchi <nao.horiguchi@gmail.com>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, 
+ Vivek Kasireddy <vivek.kasireddy@intel.com>, Mel Gorman <mgorman@suse.de>, 
+ Hugh Dickins <hughd@google.com>, 
+ Baolin Wang <baolin.wang@linux.alibaba.com>, 
+ Dave Airlie <airlied@redhat.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Andy Whitcroft <apw@canonical.com>, 
+ Roman Gushchin <roman.gushchin@linux.dev>, Barry Song <baohua@kernel.org>, 
+ Andrea Arcangeli <aarcange@redhat.com>, Lorenzo Stoakes <ljs@kernel.org>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, Guillaume Morin <guillaume@morinfr.org>, 
+ Yang Shi <shy828301@gmail.com>, James Houghton <jthoughton@google.com>, 
+ Rik van Riel <riel@surriel.com>, Harry Yoo <harry@kernel.org>, 
+ Lance Yang <lance.yang@linux.dev>, 
+ Axel Rasmussen <axelrasmussen@google.com>, Peter Xu <peterx@redhat.com>, 
+ Sasha Levin <sashal@kernel.org>, Kiryl Shutsemau <kas@kernel.org>, 
+ Christian Brauner <brauner@kernel.org>, 
+ "Steven Rostedt (Google)" <rostedt@goodmis.org>, 
+ Hongbo Li <lihongbo22@huawei.com>, Gregory Price <gourry@gourry.net>, 
+ Zi Yan <ziy@nvidia.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, 
+ Rakie Kim <rakie.kim@sk.com>, Ying Huang <ying.huang@linux.alibaba.com>, 
+ Matthew Brost <matthew.brost@intel.com>, Byungchul Park <byungchul@sk.com>, 
+ Alistair Popple <apopple@nvidia.com>, Andi Kleen <ak@linux.intel.com>, 
+ David Rientjes <rientjes@google.com>, Joern Engel <joern@lazybastard.org>, 
+ "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>
+Cc: linux-mm@kvack.org, linux-doc@vger.kernel.org, 
+ Gerd Hoffmann <kraxel@redhat.com>, linux-kernel@vger.kernel.org, 
+ linux-fsdevel@vger.kernel.org, Johannes Weiner <hannes@cmpxchg.org>, 
+ Chris Mason <mason@kernel.org>, Jiaqi Yan <jiaqiyan@google.com>, 
+ "David Hildenbrand (Arm)" <david@kernel.org>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1522; i=david@kernel.org;
+ h=from:subject:message-id; bh=Yp7Dauh/8BxzvMvAtZewc2cQnMIcvWWPw934jg3Fhh0=;
+ b=owGbwMvMwCF2/OVpCdfQ3ZWMp9WSGLIFQ6rm7ii7eOvuTgPnF6qvPt62OcLjWJVen3BPJHrum
+ q7rb9zlO0pZGMQ4GGTFFFmCgu8bvHy5rrbajY8ZZg4rE8gQBi5OAZiIrxgjw6Q/srfjm/m3T4y9
+ tVz05m+394Uh+Re2Fuc5sxmfWmyUPp+R4YJUwU7R5xuE+uO43379W7v8YsTXn8829Vf7vcjbPXv
+ 9P34A
+X-Developer-Key: i=david@kernel.org; a=openpgp;
+ fpr=1BD9CAAD735C4C3A460DFCCA4DDE10F700FF835A
 
-Writing 0 and then 1 to cgroup.pressure hides a cgroup's pressure files
-and shows them again with kernfs_show(). If a PSI trigger is written to
-one of these files at the same time, the show can hit this warning:
+With optimized vmemmap, we defer freeing surplus folios to a workqueue,
+which restores the vmemmap and frees the folio, or adds it back to the
+pool if restoring the vmemmap fails.
 
-  WARNING: fs/kernfs/dir.c:1480 at kernfs_activate_one+0xe6/0xf0
-  Call Trace:
-   kernfs_show+0xa8/0xe0
-   cgroup_pressure_write+0x17c/0x220
-   cgroup_file_write+0x17f/0x440
-   kernfs_fop_write_iter+0x20c/0x2d0
+However, until the worker has run, the memory is neither in the buddy nor
+in the pool.
 
-The trigger writer breaks its active protection in cgroup_kn_lock_live()
-and waits for cgroup_mutex. The hide cannot wait for the writer, because
-it holds cgroup_mutex. The writer then takes its reference back with
-kernfs_unbreak_active_protection(), so the hidden node has one active
-reference. If the show runs before the writer drops it,
-kernfs_activate_one() warns. The count is still correct: the writer
-drops the reference when it finishes.
+Consequently, a task that unmaps surplus folios and immediately faults
+in new ones can get SIGBUS.
 
-Nothing can hold an active reference before a node's first activation,
-so check the count only then, before the early return, which also
-covers a node that is hidden at that point. resctrl can hit the same
-warning since commit 2d77f9768850 ("fs/resctrl: Prevent deadlock and
-use-after-free in info file handlers"): its info file handlers break
-active protection on files it hides and shows. Commit 071d8e4c2a3b
-("kernfs: Relax constraint in draining guard") relaxed the same check in
-kernfs_should_drain_open_files().
+Reproduced by artificially delaying the worker, filling memory with
+surplus folios, unmapping one and touching a new one: the task gets
+SIGBUS.
 
-Tested in a VM with commit 8996b7c8174a ("kernfs: recheck of->released
-after acquiring the active reference") applied, which fixes a separate
-crash in the same test. Six threads write PSI triggers while another
-thread writes 0 and 1 to cgroup.pressure for 15 seconds. Without this
-change the warning fired in all 8 runs, also when an unprivileged user
-does all of it in a delegated cgroup. With it, there was no warning in
-11 runs, though a debug counter showed the show still found the extra
-reference. The kernfs and cgroup selftests pass.
+Let's fix it by waiting for deferred frees and retrying once if an
+allocation fails while frees are pending.
 
-Fixes: 783bd07d095b ("kernfs: Implement kernfs_show()")
-Cc: stable@vger.kernel.org
-Signed-off-by: Shakeel Butt <shakeel.butt@linux.dev>
+This has low urgency, as it requires overcommitting surplus folios under
+memory pressure. No need to CC stable.
+
+Fixes: b65d4adbc0f0 ("mm: hugetlb: defer freeing of HugeTLB pages")
+Reported-by: Chris Mason <mason@kernel.org>
+Signed-off-by: David Hildenbrand (Arm) <david@kernel.org>
 ---
- fs/kernfs/dir.c | 17 +++++++++++++----
- 1 file changed, 13 insertions(+), 4 deletions(-)
+ mm/hugetlb.c | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/fs/kernfs/dir.c b/fs/kernfs/dir.c
-index 4cb505242acb..970cc1cd58e4 100644
---- a/fs/kernfs/dir.c
-+++ b/fs/kernfs/dir.c
-@@ -1471,13 +1471,20 @@ static void kernfs_activate_one(struct kernfs_node *kn)
- {
- 	lockdep_assert_held_write(&kernfs_root(kn)->kernfs_rwsem);
+diff --git a/mm/hugetlb.c b/mm/hugetlb.c
+index 5984377160d37..d7ced61b4d2d4 100644
+--- a/mm/hugetlb.c
++++ b/mm/hugetlb.c
+@@ -3218,6 +3218,9 @@ static struct folio *__alloc_hugetlb_folio(struct vm_area_struct *vma,
+ 	};
  
--	kn->flags |= KERNFS_ACTIVATED;
-+	/*
-+	 * Before the first activation nothing can hold an active reference,
-+	 * even on a hidden node.  A node that kernfs_show() shows again can
-+	 * still hold one, taken back by kernfs_unbreak_active_protection().
-+	 */
-+	if (!(kn->flags & KERNFS_ACTIVATED)) {
-+		WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
-+		kn->flags |= KERNFS_ACTIVATED;
-+	}
+ 	folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
++	/* Wait for deferred freeing and retry once before giving up. */
++	if (IS_ERR(folio) && flush_work(&free_hpage_work))
++		folio = hugetlb_alloc_folio(h, &mpoli, memcg_mm, alloc_flags);
  
- 	if (kernfs_active(kn) || (kn->flags & (KERNFS_HIDDEN | KERNFS_REMOVING)))
- 		return;
+ 	mpol_cond_put(mpol);
  
- 	WARN_ON_ONCE(rcu_access_pointer(kn->__parent) && RB_EMPTY_NODE(&kn->rb));
--	WARN_ON_ONCE(atomic_read(&kn->active) != KN_DEACTIVATED_BIAS);
- 
- 	atomic_sub(KN_DEACTIVATED_BIAS, &kn->active);
- }
-@@ -1710,8 +1717,10 @@ void kernfs_unbreak_active_protection(struct kernfs_node *kn)
- 	 * finishes and this temporary bump can't break anything.  If @kn
- 	 * is alive, nothing changes.  If @kn is being deactivated, the
- 	 * soon-to-follow put will either finish deactivation or restore
--	 * deactivated state.  If @kn is already removed, the temporary
--	 * bump is guaranteed to be gone before @kn is released.
-+	 * deactivated state.  If kernfs_show() hides and shows @kn again
-+	 * before the put, the put still drops the bump.  If @kn is already
-+	 * removed, the temporary bump is guaranteed to be gone before @kn
-+	 * is released.
- 	 */
- 	atomic_inc(&kn->active);
- 	if (kernfs_lockdep(kn))
+
 -- 
-2.53.1-Meta
+2.56.1
 
