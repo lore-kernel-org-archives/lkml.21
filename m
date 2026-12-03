@@ -1,58 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796314465;
-	b=nuOuydg1rqZ7djuhBzysRcJMtiIBORm8g3soiJ4jEr/adjjRKlcF5PcbN+opOO2HgdT1
-	 WQSK3AbCHcCmPMs9+AidyBmgn19itjnoZJ3noqua29xI0Fbi/1dAeplnUa+qE7SHcEzyC
-	 FzrGSAlsQ5yeQH/PFpu9Y8u+ZhJNoKl1eC9BzOI8mNUtxrdntMvbOUzYDLZDDvmWD6pbP
-	 mWof1TBwyeMHoZ0KwL1108N/Hpu/bjFr7n3/CMp+bWplK6jWHPpR/+4mc6td5VkLi/iJW
-	 i6E3o5x1Cu/aZDXLrHKJLq+f4ubXG9+FSxqb5cToRQBsCxDWbVnHX8eWwk5M7+ag5vw==
+	t=1796314474;
+	b=yqn1MfvRvR5Mx0wx6NYrQ4AhTs3Ybqf3i5Wdl/25IcI2b4APbTSGx1SbLE9wHUe2zdHh
+	 oUnHyh0hnYUMOUgdYR4ujMbNURD+cYMRBZdqjLaLxAU3abEHGZzekp2Ri3gTuHxfG0Q/U
+	 5vLsxhw0oMpBIvikqOIE2c4FDYMCUbECCRWu3z1O+8Ekz4CdwLHHpxFTuVxPXTFB+Qxry
+	 ZVMtO1rU+hdPQtZA6CXG3V3XsUvCGNlnyXfPJYVb6eawqEgJf+f8IKDvJrFD8DneQ1gne
+	 Vc8cdq3+Utwg6bVLduM8tCAy2E+o7gDVJQ7/qs+60WVGNsLa2/90vJ5tRH+RL4vRcGA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796314465;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=0DKGBXt+wXh+FxH5IhukQvSCNBTYhKWwxjxjttIXiKU=;
-	b=4CbC0l2m/yQDoq8rk9z1Jax79POWg6MFZ0kpyyDt4pAz5uc4fJYox8f/RNiE52wrUeKE
-	 tYHJlwhqjlo6YSrMcObRMGiW1sogN5wA4mFAW/CBgoGWGeIg1I3hGPlL60EcNY4ccfbCK
-	 hPZ071WpdcWlmuYUEoAgZQUGGs9O6Qy7cGld12vj9TxY6n1rgIIyWjzdR6nG2BDKFMrIr
-	 mYiLfUMmJcmLMgzc8GdhIF5B/gKy61aydiaK89a5X8zfY1Zaiv3/uldKvcbCImxPXHiB+
-	 XDjX2AHMAzGy6K3b2Swkqe/RnACc/uQcVyXAqiHgDu3+8I2Vfb+tJux+P4bFpJSOGEQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796314474;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:Date:Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=BoFekpuc89hHkU+TpStxaznDC4v/79xJZgH3ZpxoFN8=;
+	b=NyvVpBPQaoXSgSVAaTqkXf5pQlOB0MwHIjnLcTje+S0RcHBZi/9arogcbfXiHmV5DcoJ
+	 QFoR36bCSp1ixfxVpUSi3YnWg8jMdHuT+fGhy61/+o+Y57W0so7CLn71DxVi0n4ocZqP/
+	 eJItMe26PhE/W8mMQksm8Ts9so/9cOIh2gDMh2O/6NbT2Cd+Pejkbop0virRqVGO+PWx4
+	 8jr7gwbOSGGPR/YZhZiielFXGiqJlb5t/3u79f2A2EAjJTq0N3FPecULexzbhpjQ9GY5d
+	 1OMpqGgSH0mQO3AM59ZZTdE/pOBcfcKGqJpQai0BTUIs/l2K9b/PFtxoj/GCWFHPkaQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqLajnA9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="me/SQhpi";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DDE2606A322;
-	Thu,  3 Dec 2026 16:14:25 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 917BB606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 16:14:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 917BB606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DqLajnA9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9DEF01F000C1;
-	Thu,  3 Dec 2026 16:14:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796314464;
-	bh=0DKGBXt+wXh+FxH5IhukQvSCNBTYhKWwxjxjttIXiKU=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=DqLajnA9K1zFqD9+dtRFoIMi0OEbxfi3NQB4sZasL8SRL9l0yuNGuIPGRrFTTYWr/
-	 pBrY2mVm140RbskHu9TZb6iJlytWdBPQ8TOP2/CBPcN6VPNx7QnBPGYdLYRx5h0DsU
-	 /WXjJgG/T6DlNH1nkryx23e4ddKXeve9ROMCesTJ0H+1a+t3/qauINOgCuusqv+t5v
-	 3dIEQxypjKUvp5zyPuvya9PZJxHE4qg5UeBkPEB7t3mqHVtqAZiAgufUaq5j7Z51LY
-	 jWIF3Wi53IbsUeiYWjH5n00g3TnrOaLmwblKy9hPDuvgnnBu6suIil1M+YCpMFKmPw
-	 2qU+o5m29KQeQ==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Sebastian Reichel <sre@kernel.org>,
-	Anton Vorontsov <cbouatmailru@gmail.com>,
-	Rhyland Klein <rklein@nvidia.com>,
-	linux-pm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: stable@vger.kernel.org
-Subject: [PATCH 10/10] power: supply: sbs-battery: Always cancel delayed work on suspend
-Date: Thu,  3 Dec 2026 16:12:31 +0000
-Message-ID: <20261203161316.319090-11-lee@kernel.org>
-X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
-In-Reply-To: <20261203161316.319090-1-lee@kernel.org>
-References: <20261203161316.319090-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=me/SQhpi
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 4B3121A191E;
+	Thu,  3 Dec 2026 16:14:32 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 14968604C0;
+	Thu,  3 Dec 2026 16:14:32 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9F5DE11EA18B7;
+	Thu, 03 Dec 2026 17:14:27 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1796314470; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=BoFekpuc89hHkU+TpStxaznDC4v/79xJZgH3ZpxoFN8=;
+	b=me/SQhpihFKD1B478YwVYI1e9I/E3v0m92h7FAw7IvPrYMQ8vtrSVZbgGVfyOmnYDl54Hw
+	J8ZOQn/zsMQElF30VzSLOvMPRilPV9p8PM5AodaMhjZGhM8gTYudMSu5/CYD8j45jVyaBf
+	4f/yxPWwEdcZvo8sjBR5vEJTgi8Vy6dZXcf/uUgABpcfCy+Sr+39AznXTNBIi5dyh/xVo1
+	u0PK0YHW4YQfEUe9qiGUJkhZZpSKB4su5K1ZdW3Qro2bZ+AM4WSznUuGkWJu+E/V8aYRsQ
+	aIBqW13d2//EPMGokUerVJ8cOsXQFCCmoJHgK/2YWeiZVomHUfS3rJ7NCwYtUw==
+From: Gregory CLEMENT <gregory.clement@bootlin.com>
+To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>, =?utf-8?Q?Beno?=
+ =?utf-8?Q?=C3=AEt?= Monin
+ <benoit.monin@bootlin.com>, =?utf-8?Q?Th=C3=A9o?= Lebrun
+ <theo.lebrun@bootlin.com>, Thomas
+ Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Rob Herring
+ <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ linux-mips@vger.kernel.org, linux-kernel@vger.kernel.org,
+ devicetree@vger.kernel.org
+Subject: Re: [PATCH v6 0/5] irqchip: add EyeQ5 PCIe MSI controller
+In-Reply-To: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
+References: <20261203-eyeq5_msi-v6-0-8ffe74494bd2@bootlin.com>
+Date: Thu, 03 Dec 2026 17:14:26 +0100
+Message-ID: <87cxriz6hp.fsf@BLaptop.bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,39 +75,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-sbs_external_power_changed() schedules chip->work unconditionally, even
-when chip->poll_retry_count (and therefore chip->poll_time) is 0, and
-the final retry in sbs_delayed_work() also leaves chip->poll_time at 0
-while chip->work is pending.  Guarding cancel_delayed_work_sync() with
-chip->poll_time > 0 in sbs_suspend() allows sbs_delayed_work() to issue
-I2C transfers over a suspended bus.
+Hello,
 
-Unconditionally cancel chip->work in sbs_suspend().
+[...]
 
-Fixes: 58ddafae2d71 ("bq20z75: Add support for external notification")
-Closes: https://sashiko.dev/#/bug/linux-cf247db7-fc5a-40ee-b341-0d7814f58458
-Cc: stable@vger.kernel.org
-Signed-off-by: Lee Jones <lee@kernel.org>
----
- drivers/power/supply/sbs-battery.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> This sixth series addresses the ACK/disable_irq() race reported by Thomas
+> Gleixner. The MSI is now acknowledged from the irq_chip callback under
+> desc->lock instead of clearing GCSR_IRQSTATUS in the chained handler, so a
+> concurrent disable_irq() can no longer clear a status bit that must stay
+> latched. A dedicated race test reproduces the loss on v5 and passes with
+> this change.
 
-diff --git a/drivers/power/supply/sbs-battery.c b/drivers/power/supply/sbs-battery.c
-index f8b194c58a62..0b68f9835719 100644
---- a/drivers/power/supply/sbs-battery.c
-+++ b/drivers/power/supply/sbs-battery.c
-@@ -1253,8 +1253,7 @@ static int sbs_suspend(struct device *dev)
- 	struct sbs_info *chip = i2c_get_clientdata(client);
- 	int ret;
- 
--	if (chip->poll_time > 0)
--		cancel_delayed_work_sync(&chip->work);
-+	cancel_delayed_work_sync(&chip->work);
- 
- 	if (chip->flags & SBS_FLAGS_TI_BQ20ZX5) {
- 		/* Write to manufacturer access with sleep command. */
--- 
-2.56.1.911.g883d8bcb20-goog
+Argh, Sashiko just pointed me a bug with missing
+irq_pre_redirect. Indeed in this version, I kept `IRQ_DISABLE_UNLAZY`
+and I removed `irq_pre_redirect()`. I did this because I did not want to
+add a new core API that lets the driver set `IRQ_MASKED`. The driver
+needs this API only when `irq_pre_redirect()` masks a disabled vector
+itself. But this decision made me too focused on the `disable_irq()`
+race. So I did not see the SMP redirect case. In that case, the deferred
+ACK lets the level parent interrupt fire again. I will rework the code
+as Sashiko suggests.
 
+Sorry for the mess, I will then submitting a new version again next
+week, I see that there are also other suggestion from Sashiko I will
+review them too.
+
+Gr=C3=A9gory
+
+>
+> Gr=C3=A9gory
+>
+> Signed-off-by: Gregory CLEMENT <gregory.clement@bootlin.com>
+> ---
+> Changes in v6:
+> - irqchip: address the ACK path review from Thomas Gleixner:
+>   - acknowledge from the irq_chip callback under desc->lock instead of
+>     write-one-to-clearing GCSR_IRQSTATUS in the chained handler, so a
+>     concurrent disable_irq() cannot clear a status bit that must stay
+>     latched;
+>   - skip the acknowledge while the vector is disabled so the hardware
+>     retriggers it on unmask;
+>   - drop the bulk acknowledge and only mask and acknowledge unmapped
+>     vectors under the controller lock;
+>   - cache GCSR_IRQMASK and dispatch from a lockless READ_ONCE() snapshot;
+>   - move the per-iteration declarations into the loop scope.
+> - irqchip: delegate the acknowledge to the parent irq_data with
+>   MSI_CHIP_FLAG_SET_ACK, so the callback gets the right chip_data/hwirq.
+> - The issue was reproduced with a dedicated MSI race test on EyeQ5
+>   hardware, and the same test passes with this revision.
+> - Link to v5: https://patch.msgid.link/20261125-eyeq5_msi-v5-0-72346cd107=
+36@bootlin.com
+>
+> Changes in v5:
+> - irqchip: fix the MSI loss. Mask the vector on disable_irq() with
+>   IRQ_DISABLE_UNLAZY so the MSI stays pending in GCSR_IRQSTATUS until
+>   enable_irq(). (sashiko)
+> - irqchip: filter GCSR_IRQSTATUS with GCSR_IRQMASK in eyeq_msi_isr()
+>   so a masked vector is not dispatched when a sibling fires. (sashiko)
+> - irqchip: clear GCSR_IRQSTATUS on vector alloc and free, so a reused
+>   vector does not deliver a stale MSI to its new owner.
+> - irqchip: program the hardware before creating the IRQ domain, so no
+>   vector can be allocated before the hardware is ready.
+> - irqchip: bound the ISR loop, so a device that keeps setting a vector
+>   cannot hang a CPU.
+> - Link to v4: https://patch.msgid.link/20261116-eyeq5_msi-v4-0-2e1233b014=
+b0@bootlin.com
+>
+> Changes in v4:
+> - irqchip: use a plain raw_spinlock() in the mask/unmask callbacks, which
+>   run with interrupts disabled.
+> - irqchip: use guard_chained_irq() to balance the chained handler on every
+>   return path.
+> - irqchip: simplify the domain alloc/free callbacks now that nr_irqs is
+>   always 1.
+> - irqchip: reformat the MSI flag macros and use a distinct "EYEQ-P-" pref=
+ix
+>   for the platform MSI parent.
+> - MIPS: move the EYEQ5_MSI selection into a separate MIPS patch, out of t=
+he
+>   irqchip driver patch.
+> - Link to v3: https://patch.msgid.link/20261104-eyeq5_msi-v3-0-2866f732cd=
+38@bootlin.com
+>
+> Changes in v3:
+> - Address review comments from sashiko.
+> - dt-bindings: drop the interrupt-controller, #interrupt-cells and label
+>   properties.
+> - irqchip: use handle_edge_irq() with an ack callback instead of
+>   handle_simple_irq(), so a vector is masked while disabled and a second
+>   MSI is not lost while the first is in progress. For this one, I ran
+>   some tests to confirm that the issue was real (it was) and that the fix
+>   resolves it.
+> - irqchip: convert to a platform driver because the node is no longer an
+>   interrupt controller and is no longer probed by of_irq_init().
+> - irqchip: stop parsing the label property and use the node full name in
+>   the boot message.
+> - MIPS: dts: update the MSI nodes according to the binding changes.
+> - Link to v2: https://patch.msgid.link/20261102-eyeq5_msi-v2-0-4aa3d36080=
+64@bootlin.com
+>
+> Changes in v2:
+> - Address review comments from Krzysztof Kozlowski, Thomas Gleixner and
+>   sashiko.
+> - dt-bindings: drop the num-vectors property (all ports have four
+>   vectors) and simplify the example.
+> - irqchip: use the fixed four-vector count, add lockdep assertions, and
+>   dispatch through generic_handle_demux_domain_irq() with a redirect-based
+>   irq_set_affinity() callback.
+> - irqchip: drop MSI_FLAG_MULTI_PCI_MSI (standard Multi-MSI cannot work
+>   with the address-based vector decoding) and MSI_FLAG_NO_AFFINITY; add
+>   MSI_FLAG_PCI_MSI_MASK_PARENT.
+> - irqchip: keep vectors masked during allocation, mask all vectors and
+>   clear pending status before installing the chained handler, and reject
+>   of_irq_get() returning 0.
+> - MIPS: dts: drop the num-vectors property from both MSI nodes.
+> - Reformat the driver for the 100-column limit.
+> - Link to v1: https://patch.msgid.link/20261028-eyeq5_msi-v1-0-c464752fb5=
+5f@bootlin.com
+>
+> To: Vladimir Kondratiev <vladimir.kondratiev@mobileye.com>
+> To: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+> To: Gregory CLEMENT <gregory.clement@bootlin.com>
+> To: Th=C3=A9o Lebrun <theo.lebrun@bootlin.com>
+> To: Thomas Gleixner <tglx@kernel.org>
+> To: Radu Rendec <radu@rendec.net>
+> To: Rob Herring <robh@kernel.org>
+> To: Krzysztof Kozlowski <krzk+dt@kernel.org>
+> To: Conor Dooley <conor+dt@kernel.org>
+> To: Thomas Bogendoerfer <tsbogend@alpha.franken.de>
+> Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+> Cc: linux-mips@vger.kernel.org
+> Cc: linux-kernel@vger.kernel.org
+> Cc: devicetree@vger.kernel.org
+>
+> ---
+> Gregory CLEMENT (5):
+>       dt-bindings: interrupt-controller: add Mobileye EyeQ5 PCIe MSI cont=
+roller
+>       irqchip: irq-eyeq5-msi: add EyeQ5 PCIe MSI controller driver
+>       MIPS: eyeq: select the EyeQ5 MSI controller
+>       MIPS: dts: eyeq5: add MSI controllers
+>       MAINTAINERS: add EyeQ5 MSI controller entry
+>
+>  .../interrupt-controller/mobileye,eyeq5-msi.yaml   |  76 ++++
+>  MAINTAINERS                                        |   2 +
+>  arch/mips/Kconfig                                  |   1 +
+>  arch/mips/boot/dts/mobileye/eyeq5.dtsi             |  22 +
+>  drivers/irqchip/Kconfig                            |   5 +
+>  drivers/irqchip/Makefile                           |   1 +
+>  drivers/irqchip/irq-eyeq5-msi.c                    | 465 +++++++++++++++=
+++++++
+>  7 files changed, 572 insertions(+)
+> ---
+> base-commit: 08b814ca0a6945b8effc1a0d64999d562f24c923
+> change-id: 20261028-eyeq5_msi-86aa1d590684
+>
+> Best regards,
+> --=20=20
+> Gr=C3=A9gory CLEMENT, Bootlin
+> Embedded Linux and Kernel engineering
+> https://bootlin.com
+>
+
+--=20
+Gr=C3=A9gory CLEMENT, Bootlin
+Embedded Linux and Kernel engineering
+https://bootlin.com
