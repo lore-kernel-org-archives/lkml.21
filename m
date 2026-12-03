@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796258349;
-	b=esnYhOfH8OZCrkouczpuGdOrKA2YjwQvR0NvDy2A8BS7mkeaZpCmNdW7ADCYg0nng57s
-	 P/UI5DMZRLvflYvrtxkOI8OBQanK4H5VosvIogFtboWSv75TEM5r6UfEGpikwtyXGV5fR
-	 ahQhLAE9pELP1ut+hcYNXQRwCBs90AsZEZTaLt/Dj74KwXjq9u3NUzL972z0eVfTE/sAf
-	 BVvutSLqyp53zRNginYw8/GfGiFGKvZUdg2OoYDYOnW3yN1Si9ADKsxu8V4tnFIOeoomx
-	 l6tokBnSlzznD9QVXnjp8itbIjDc0YuFqTujC8WqvnO+pwkHInoMAhoUOauuAHBrAwA==
+	t=1796258357;
+	b=MyRZi8P/OvByb4UjTdTjaykDASlU3gAS4nnHjVoDC8S84PmeU52O0MD7t6f6BC8xj20x
+	 AX86I8qUYbAuaxrffSnXmlYOzPyJzR+EfnyjNLDfbaHTcFJcmb03y5GReDU39PUdmZiJ/
+	 cf9Kygpchz44CaFxDPnFmFcgpwST2ULiJAP60n/OnCyVsw7rZpXDK7EGfqTSvMgYHS+IJ
+	 wMZ1nILi4wQDNvnWmKG24McXtMF+QS/o1Ski2GFu1uNHP6YPIR7TeyqMNWvy4hVSHtLll
+	 IwIZvTEMUVkteSO0t8eIfa0IMHkxVuF3s+D6y+BSv1n6ZQjXK3HZ5x83/NwILjkHT6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796258349;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796258357;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=8aWP8E/ggBLeQZqgjab5RfwiXtF3uX1ro5aVdV5S62k=;
-	b=sFtjjej6s5JzS/evakbpk6y954yZJc4UKiS5r3BhfmOrczZrlLZb2H18a2UcTIvMKz7l
-	 pukYxpK0fgO9mzh+iZWsBVbYagbjEn5ii7bvB4t/YcIvt+Rq3a31EuUQBBcILJip7N9HX
-	 dXs6+R9oPCYAICaC4cXg0euDAN1D8PY0ofUzZ/QA6b5vECt+Ups3CwdvNP5WNFIY8ssVj
-	 szqQA030Nq6wl+P8rdERhAbXGk1+EnQkwEq7BLHCE6j1Z7VZhUqiqTokaoeN6C89YcgKi
-	 gcQgSYXO6vtn0eOeC7Mhm/5vDju/3ZfRKCF9mI7oLU+zkhPRbXnjpapMQxE3VkWjLGA==
+	bh=jLv4B+aRlgMTZvgTMzJH1O1ICO5tfTR47Lq9M7LnIPg=;
+	b=euBKaJrAgBcK0cFSiMalFDypzVO+2rMhOzARluRw4nGyx8g7GSiIXHZf1VbELGWN8KAS
+	 dqBA7mqJrtsQqm1AKSV5OawCkzzxoCgyZEDmC1QY7i8T+8hswBa+X5XqanQq9ZDaMsQO8
+	 OUqsUwIoh1gckEKVWjW32hflgX9268FLRDKdV2YC7ZAElOZ252RI9rqUP9CQt/6N78gG6
+	 1bxtllKmpriRvxj1JRHF+X4ZSqeNvp5tqs31GdXTM1mQFq5djBYGkzSa0eCVnBu+pbKbS
+	 d1wNQ4rm3160hZSTMBxc8ZcJ6sPuKyLDD9ZZvijQlF3phELZl098azbf7GSb9DMZP5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgtypwG0;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="OkBaw/8Y";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8766606A696;
-	Thu,  3 Dec 2026 00:39:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8280F606A6B1;
+	Thu,  3 Dec 2026 00:39:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cgtypwG0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B82F01F00896;
-	Thu,  3 Dec 2026 00:39:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkBaw/8Y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5840C1F00934;
+	Thu,  3 Dec 2026 00:39:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796258349;
-	bh=8aWP8E/ggBLeQZqgjab5RfwiXtF3uX1ro5aVdV5S62k=;
+	s=k20260515; t=1796258357;
+	bh=jLv4B+aRlgMTZvgTMzJH1O1ICO5tfTR47Lq9M7LnIPg=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=cgtypwG0LT2Y0RZheK0oLL+6rUk0JWC3WzEwjuVk9iyF+4x/cAtaf/2V8CC0hbewj
-	 B1wb2oX+DuBFY10GwFYaJ3lRUX5d9FwY57aPfz2WJzlNK0PNwdzFgwjI2RTj1mngHi
-	 ucx0Kws6zRYSy5x3l6qJFwh8NvHuAubmc8TZ6ejoeRpREoPQM2jX9Tgznhv+YoFInx
-	 mo4g2NaD4ICkTePcftTVeItAQ07ru0Dj3lh9fdONpeMLm1uXMaQQYZAQ/ydxLROz00
-	 WcGRKhos56hD1WLpMozf3YJk+JBRT9TSVO9kmTNo/+q1R50SQi+Wfs5Xiutbgx5/ad
-	 NtM1l2F7Mt7fQ==
-Subject: Re: [PATCH net-next v17 07/13] dpll: sit9531x: implement input pin
- state on a DPLL
+	b=OkBaw/8YFeVtDlM9A1zFTSU8pIEOqHqye5Oy3mLKovzlvPEhTlBGpZlOKC2KQg4Kr
+	 c0EB5dBT7nqsKG0/Y0h7GkDmHtACFIKo2kCZqjjS7htnKzd8cX/oYY6OsKjKD6P+Fk
+	 a1A96G+90WoxvSpPh/AMlbzRp88HfXqAPYIkPJMyVoqLEw1Gv6+YQJaxLCDprcGI1Y
+	 hqXvXPQ9hzB2qj0KHRIc6yQhXJEQvQbtWMTWbH0Ua/AcQPYJyI2KuUFXnhJ90QaxvQ
+	 q3Ixfx9lTyGPmuyoAy085SC4aHAbYH/NqZm9AfV4CzmufAi7rP0/I6FZ2/n9h+VVXb
+	 arGHnU+879s/w==
+Subject: Re: [PATCH net-next v17 11/13] dpll: sit9531x: add support to adjust
+ output phase
 From: netdev-bot+sashiko@kernel.org
 To: arouhi@sitime.com
 Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
@@ -50,10 +50,10 @@ Cc: jiri@resnulli.us, ivecera@redhat.com, vadim.fedorenko@linux.dev,
  prabhakar.mahadev-lad.rj@bp.renesas.com, cjubran@nvidia.com,
  Oleg.Zadorozhnyi@devoxsoftware.com, netdev@vger.kernel.org,
  devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Thu, 03 Dec 2026 00:39:08 +0000
-Message-ID: <179625834829.3146.4467880477715657751@kernel.org>
-In-Reply-To: <20261201235202.97645-8-arouhi@sitime.com>
-References: <20261201235202.97645-8-arouhi@sitime.com>
+Date: Thu, 03 Dec 2026 00:39:15 +0000
+Message-ID: <179625835589.3146.5844059944628280062@kernel.org>
+In-Reply-To: <20261201235202.97645-12-arouhi@sitime.com>
+References: <20261201235202.97645-12-arouhi@sitime.com>
 X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
@@ -67,10 +67,10 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found 13 potential
+Thank you for your contribution! Sashiko AI review found 8 potential
 issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 6 · Low: 7
+Critical: 0 · High: 0 · Medium: 6 · Low: 2
 
 If you believe none of the issues are legitimate, please reply to each
 issue of Medium severity or higher and explain why the AI is wrong.
@@ -78,517 +78,581 @@ If any of them are legitimate and you plan to respin, please let patchwork
 know by including "pw-bot: cr" as a separate line at the end of your reply
 (one such reply per series is enough).
 
-- [Medium] sit9531x_prio_table_commit() can lose track of a forced
-  holdover that the profile set, and then clear it.
-- [Medium] sit9531x_reselect() keeps rewriting and re-latching the
-  priority table of a PLL whose holdover is forced from outside the…
-- [Medium] A priority-table edit forces holdover only on the target PLL
-  (HO_CTRL on pll_idx).
-- [Medium] sit9531x_prio_src_live() treats an input as live when it has
-  no LOS (`return !sitdev->ref[index].los;`).
-- [Medium] sit9531x_input_disable() clears the lane's STATE bit and then
-  sets FORCE.
-- [Medium] dpll: sit9531x: indirect manual input decoded in
-  sit9531x_chan_select_fetch()
-- [Low] The commit message leaves out several user-visible and hardware-
-  visible changes.
-- [Low] The commit message says when the autonomous re-select fires
-  (after probe and resume, when a PLL that tracked a reference is found…
-- [Low] The commit message says 'On manual input select the selected
-  input is CONNECTED'.
-- [Low] sit9531x_dpll_selection_operstate_get() returns
-  DPLL_PIN_OPERSTATE_ACTIVE as soon as sit9531x_dpll_selection_active()…
-- [Low] struct sit9531x_ref documents @enabled as 'input receiver is on',
-  but the field actually means 'not forced off by the driver'.
-- [Low] The comment on SIT9531X_RESELECT_STALL_POLLS /
-  SIT9531X_RESELECT_STALL_SHIFT_MAX ('20, 10 s, doubled after each such…
-- [Low] sit9531x_chan_routed_ref_read() unlocks the PLL-page debug key
-  and, if re-locking fails after the three tries in…
+- [Medium] sit9531x_resume() in drivers/dpll/sit9531x/core.c is not
+  updated for the state this patch adds.
+- [Medium] The phase-adjust uAPI attributes do not describe what the
+  output pins do.
+- [Medium] In sit9531x_output_phase_adjust_set() (core.c:2637-2646), the
+  PRG_RST_DELAY byte write can fail and its rollback in…
+- [Medium] sit9531x_output_phase_adjust_set() writes the PRG_RST_DELAY
+  bytes and then SIT9531X_SMALL_UPDATE_CMD (0x02) to…
+- [Medium] The latch sequence for PRG_RST_DELAY differs between the two
+  write paths.
+- [Medium] dpll: sit9531x: missed error-path notifications on output
+  phase adjust
+- [Low] The kernel-doc of sit9531x_output_phase_read() (core.c) says the
+  stored delay 'reads back in the form nearer to zero, as an advance…
+- [Low] The core.h doc of @phase_none says 'a delay or rate request that
+  finds an Fvco clears it'.
 
 --
 
-dpll: sit9531x: implement input pin state on a DPLL
+dpll: sit9531x: add support to adjust output phase
 
-This patch reports and sets whether an input takes part in a PLL's
-priority based reference selection. Table membership maps to SELECTABLE
-or DISCONNECTED, and a receiver is powered down while no PLL lists it.
-It also adds a poll-driven re-select of PLLs in holdover, operstate
-reporting, and a write-back of pending table, holdover and debug-key
-state at unbind.
-
-> The poll re-selects a PLL in holdover while a listed source has signal:
-> after probe and resume, when it finds frozen a PLL that tracked a
-> reference, and after 10 s frozen.
-
-[Severity: Low]
-This isn't a bug, but the commit message says when the re-select fires,
-not why it is needed. Why does the hardware need the driver to rewrite
-the table, force holdover and re-latch CLK_ACTIVESEL, instead of
-relying on the device's own priority arbitration?
-
-The doubling back-off is not mentioned either. It runs from
-SIT9531X_RESELECT_STALL_POLLS << stall_shift up to
-SIT9531X_RESELECT_STALL_SHIFT_MAX, about 640 s.
-
-sit9531x_reselect_arm() runs at probe and resume. So binding the driver
-can change the hardware selection of a PLL in holdover without any user
-request. Could the hardware rationale be added to the commit message?
-
-> Probe warns of a pin
-> node naming no pin. The debug status register is marked precious: each
-> read advances its latch.
-
-[Severity: Low]
-This isn't a bug, but the commit message leaves out several changes
-that userspace or the hardware can see:
-
-- operstate_on_dpll_get() is added to both input pin ops tables, and
-  sit9531x_dpll_changes_check() now sends a notification when the
-  operstate changes.
-
-- sit9531x_dpll_frozen_status() reports UNLOCKED instead of HOLDOVER for
-  a frozen PLL with an empty table and invalid holdover memory. The
-  locked branch now also requires sit9531x_chan_tracking().
-
-- The CLK_ACTIVESEL read is replaced by sit9531x_chan_routed_ref_read().
-  On every poll tick, for each tracking PLL, the driver now unlocks the
-  PLL debug key, writes the debug address, reads the data register three
-  times and locks the key again.
-
-- sit9531x_dev_stop() now writes back tables, releases forced holdover,
-  locks the debug keys again and gates off receivers at unbind.
-
-- Input pins lose DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE when every PLL
-  is on manual select.
-
-Could these be described in the commit message? Given the size of the
-patch (about 1750 lines), could it also be split?
+This adds phase_adjust_get/set ops for the sit9531x output pins. They
+program the per-output PRG_RST_DELAY block as VCO cycles plus 30 ps fine
+steps, and a rate change re-encodes the delay for the new period inside
+the divider programming window. The poll and removal paths retry pending
+delay writes, divider flushes and flush undo steps.
 
 > diff --git a/drivers/dpll/sit9531x/core.c b/drivers/dpll/sit9531x/core.c
-> index 4ff9e251eb776..d0305cbf12d5a 100644
+> index 3316e3761e16d..96d317c9bf370 100644
 > --- a/drivers/dpll/sit9531x/core.c
 > +++ b/drivers/dpll/sit9531x/core.c
 
 [ ... ]
 
-> @@ -192,6 +263,75 @@ static void sit9531x_input_get_regs(const struct sit9531x_dev *sitdev,
->  	}
->  }
+> @@ -1962,12 +2036,361 @@ static int sit9531x_output_divo_read(struct sit9531x_dev *sitdev, u8 out_idx,
+
+[ ... ]
+
+> +/**
+> + * sit9531x_output_phase_read - read an output's programmed delay back
+> + * @sitdev: device pointer
+> + * @out_idx: logical output index
+> + * @phase_ps: result in picoseconds
+> + * @beyond: set when @phase_ps is outside the advertised range
+> + *
+> + * An advance is stored as the period minus the advance; the stored delay reads
+> + * back in the form nearer to zero, as an advance when it is more than half the
+> + * period. Caller must hold sitdev->multiop_lock.
+
+[ ... ]
+
+> +	if (!rc) {
+> +		u64 t_out_ps = mul_u64_u64_div_u64(divo, 1000000000000ULL,
+> +						   fvco);
+> +
+> +		if (ps >= t_out_ps)
+> +			ps -= t_out_ps;
+> +		if (ps > t_out_ps - ps &&
+> +		    t_out_ps - ps <= SIT9531X_OUT_PHASE_ADJ_MAX_PS) {
+> +			*phase_ps = -(s64)(t_out_ps - ps);
+> +			return 0;
+> +		}
+> +	}
+> +	*beyond = ps > SIT9531X_OUT_PHASE_ADJ_MAX_PS;
+> +	*phase_ps = ps;
+
+[Severity: Low]
+Does the kernel-doc above match this code? The code uses the advance form
+only when the complement also fits within SIT9531X_OUT_PHASE_ADJ_MAX_PS:
+
+    if (ps > t_out_ps - ps &&
+        t_out_ps - ps <= SIT9531X_OUT_PHASE_ADJ_MAX_PS) {
+
+Take an output with a period above 2 ms (below 500 Hz, such as 1 PPS) and
+a delay above half the period whose complement is more than 1 ms. That
+delay reads back as a large positive value with *beyond set, not in the
+form nearer to zero.
+
+The comment in sit9531x_output_phase_encode() ("Report the form nearer to
+zero, as the readback does") also leaves out this condition. The
+@phase_adj doc in core.h ("an out-of-range profile delay is held as the
+positive decode") does match the code.
+
+Could these comments be made to agree with each other and with the code?
+
+[ ... ]
+
+> @@ -1976,28 +2399,120 @@ int sit9531x_output_freq_set(struct sit9531x_dev *sitdev, u8 out_idx,
+
+[ ... ]
+
+>  	rc = sit9531x_prg_enter(sitdev);
+>  	if (rc)
+>  		return rc;
 >  
-> +/* Caller must hold sitdev->multiop_lock. */
-> +int sit9531x_input_disable(struct sit9531x_dev *sitdev, u8 index)
-> +{
-
-[ ... ]
-
-> +	rc = sit9531x_read_u8(sitdev, state_reg, &val);
-> +	if (!rc)
-> +		rc = sit9531x_write_u8(sitdev, state_reg, val & ~BIT(pair));
-> +	if (!rc)
-> +		rc = sit9531x_read_u8(sitdev, force_reg, &val);
-> +	if (!rc)
-> +		rc = sit9531x_write_u8(sitdev, force_reg, val | BIT(pair));
-> +
-> +	ref->enabled = false;
-> +	ref->off_pending = rc != 0;
-> +
-> +	return rc;
-> +}
-> +
-> +/*
-> + * Release the force so the lane uses the loaded configuration, as the
-> + * input_enable() of input_dsable_control.py does; a receiver the configuration
-> + * keeps off stays off. Caller must hold sitdev->multiop_lock.
-> + */
-> +int sit9531x_input_enable(struct sit9531x_dev *sitdev, u8 index)
-> +{
-
-[ ... ]
-
-> +	rc = sit9531x_read_u8(sitdev, force_reg, &val);
-> +	if (rc)
-> +		return rc;
-> +	rc = sit9531x_write_u8(sitdev, force_reg, val & ~BIT(pair));
-> +	if (rc)
-> +		return rc;
-> +
-> +	ref->enabled = true;
-> +	ref->off_pending = false;
+>  	rc = sit9531x_output_divo_write(sitdev, out_idx, divo, &back);
+> -	/* NVM update and loop lock */
+> -	ret = sit9531x_prg_commit(sitdev);
+> +	landed = !back;
+> +	divo_in = !rc;
+> +	if (!rc && retime) {
+> +		rc = sit9531x_output_phase_bytes_write(sitdev, out_idx,
+> +						       new_bytes, old_bytes,
+> +						       &bytes_back);
+> +		if (rc) {
+> +			divo_back = bytes_back &&
+> +				!sit9531x_output_divo_write(sitdev, out_idx,
+> +							    old_divo, &back);
+> +			landed = !divo_back;
+> +		} else {
+> +			bytes_in = true;
+> +		}
+> +	}
+> +	/* Leave PRG_CMD; the bank update only for a divider that changed */
+> +	ret = landed ? sit9531x_prg_commit(sitdev) :
+> +		       sit9531x_prg_relock(sitdev);
 
 [Severity: Medium]
-What restores a receiver that the loaded configuration forces on
-(FORCE=1, STATE=1) after a DISCONNECTED then SELECTABLE cycle?
-sit9531x_ref_state_fetch() treats that combination as enabled.
+Is the rewritten PRG_RST_DELAY block actually latched on this path?
 
-sit9531x_input_disable() clears STATE and sets FORCE without saving the
-original bits. sit9531x_input_enable() only clears FORCE. The lane
-therefore ends at FORCE=0/STATE=0 and follows the unforced default
-rather than the profile. Meanwhile ref->enabled is true and the input
-is listed in the table.
+sit9531x_output_phase_adjust_set() follows Dely_program_output.py. It
+writes the same five bytes, then issues SIT9531X_SMALL_UPDATE_CMD to
+SIT9531X_REG_PRG_DIR_GEN, then flushes.
 
-That doesn't seem to match "SELECTABLE gives it back to the loaded
-configuration" in the commit message. Could the profile's FORCE/STATE
-bits be recorded, as a later patch in the series does for output Hi-Z
-with hiz_mask/hiz_state?
+This path writes the bytes inside the PRG_CMD window. They are followed
+only by sit9531x_prg_commit() (UPDATE_NVM_BANK, LOOP_LOCK, key close) and
+then sit9531x_output_phase_flush(). No small-change update is issued.
+
+The only reference given for the bank update is the divider-change flow.
+Nothing in the driver shows that UPDATE_NVM_BANK also latches the delay
+block.
+
+If it doesn't, the flush after a rate change realigns the dividers with
+the delay still encoded for the old period. Meanwhile out->phase_adj
+records the new encoding with phase_stale cleared.
+
+A later phase adjust request for the same value would then see same set,
+because the register bytes already match, and skip the write. Would the
+active delay ever get corrected in that case?
 
 [ ... ]
 
-> @@ -340,39 +490,607 @@ static u8 sit9531x_prio_slot_get(u8 val, u8 slot)
+> @@ -2041,6 +2556,137 @@ int sit9531x_output_freq_get(struct sit9531x_dev *sitdev, u8 out_idx,
 
 [ ... ]
 
-> +static int sit9531x_prio_prg_commit(struct sit9531x_dev *sitdev)
-> +{
-> +	int rc;
+> +	if (!same) {
+> +		/*
+> +		 * Order of Dely_program_output.py: the bytes on page 3 or 4
+> +		 * under the Page 3 debug key, the small-change update on page 3
+> +		 * for either page, then the flush with no wait. Only a divider
+> +		 * rewrite needs the programming state.
+> +		 */
+> +		rc = sit9531x_outsys_debug_open(sitdev);
+> +		if (rc)
+> +			return rc;
 > +
-> +	rc = sit9531x_write_close(sitdev, SIT9531X_REG_GLOBAL_UPDATE,
-> +				  SIT9531X_SMALL_UPDATE_CMD);
+> +		rc = sit9531x_output_phase_bytes_write(sitdev, out_idx,
+> +						       new_bytes, old_bytes,
+> +						       &bytes_back);
+> +		bytes_in = !rc;
+> +		if (!rc)
+> +			rc = sit9531x_write_u8(sitdev, SIT9531X_REG_PRG_DIR_GEN,
+> +					       SIT9531X_SMALL_UPDATE_CMD);
+> +		sit9531x_outsys_debug_close(sitdev);
+> +		if (rc) {
+> +			if (bytes_in) {
+> +				out->phase_stale = true;
+> +				out->retime_ps = phase_ps;
+> +				out->retime_pending = true;
+> +			} else if (!bytes_back) {
+> +				out->phase_stale = true;
+> +				chan->flush_pending = true;
+> +			}
 
 [Severity: Medium]
-Does this page 0 small update latch only the target PLL's priority
-block?
+What rewrites the delay block when the byte write and its rollback both
+fail?
 
-regs.h describes SIT9531X_REG_GLOBAL_UPDATE as PRG_Directives_GENERIC_0
-and says every page has a copy at offset 0x0F. The driver also uses the
-per-PLL copy at PLL page 0x0F through sit9531x_pll_small_update().
+In that case sit9531x_output_phase_bytes_write() returns with bytes_back
+false and the block "part old and part new". This branch sets phase_stale
+and chan->flush_pending. It sets neither retime_pending nor retime_ps, so
+sit9531x_retime_retry() returns early:
 
-sit9531x_prio_table_commit() forces holdover only on pll_idx. It also
-resets only chan[pll_idx].tracked and stall_polls.
+    if (!out->retime_pending)
+        return;
 
-If the page 0 directive latches all four PLLs, could an edit on one
-PLL, or a periodic sit9531x_reselect() of one frozen PLL, re-latch the
-other PLLs' tables and CLK_ACTIVESEL nibbles without holdover? Their
-cached state would then no longer match the hardware.
+The poll's sit9531x_flush_retry() still pulses the flush on this PLL.
 
-[ ... ]
+Two later events could make the mixed bytes live. One is any later
+SIT9531X_SMALL_UPDATE_CMD to PRG_DIR_GEN, which the comment above says
+applies "for either page", for example a delay set on another output.
+The other is a bank update from a later rate change.
 
-> +static bool sit9531x_prio_src_live(const struct sit9531x_dev *sitdev, u8 src)
-> +{
-> +	u8 index = sit9531x_hw_src_input(src);
+A later sit9531x_output_freq_set() would also decode the mixed bytes as
+the current delay and re-encode them.
+
+The same failure in sit9531x_output_freq_set() does arm the retry:
+
+    } else if (retime && landed) {
+        out->retime_ps = held;
+        out->retime_pending = true;
+
+Should this branch also set retime_ps and retime_pending so the poll
+repairs the block? This is still unchanged at the end of the series.
+
+> +			return rc;
+> +		}
+> +	}
 > +
-> +	if (index >= sitdev->info->num_inputs)
-> +		return true;
-> +
-> +	return !sitdev->ref[index].los;
-> +}
-
-[Severity: Medium]
-Should this also look at ref->qual_fail?
-
-sit9531x_input_mon_fetch() decodes the FINE/COARSE drift flags into
-qual_fail, and the driver reports them to userspace as
-DPLL_PIN_OPERSTATE_QUAL_FAILED. sit9531x_prio_top_live() and
-sit9531x_prio_activesel_pick() use only this LOS-based test, though.
-
-sit9531x_reselect() calls the pick with idle == true. While the PLL
-stays frozen, can the poll latch CLK_ACTIVESEL onto a source the
-monitors flag as drifting, once every stall period?
-
-In this patch the pick also prefers the stale CLK_ACTIVESEL nibble
-(cur) over the routed source. The later patch "dpll: sit9531x: add
-support to get and set priority on input pins" adds the routed source
-to the pick and fixes that part. The drift part is still present at the
-end of the series.
-
-[ ... ]
-
-> +static int sit9531x_prio_table_commit(struct sit9531x_dev *sitdev, u8 pll_idx,
-> +				      const u8 *srcs, bool reselect)
-> +{
-
-[ ... ]
-
-> +	if (!(val & BIT(SIT9531X_PLL_HO_FORCE_BIT)))
-> +		chan->ho_kept = false;
-> +	ho_foreign = (val & BIT(SIT9531X_PLL_HO_FORCE_BIT)) &&
-> +		     chan->prio_mask && !chan->ho_kept &&
-> +		     !chan->ho_release_pending;
-
-[ ... ]
-
-> +release:
 > +	/*
-> +	 * An empty table keeps the forced holdover; the PLL uses the source in
-> +	 * the selection nibble, which still names the old one.
+> +	 * A flush pulse into open loops can be lost when they re-lock, and a
+> +	 * bank update after it changes the dividers again.
 > +	 */
-> +	if (!chan->prio_mask && !ho_undo) {
-> +		dev_dbg(sitdev->dev,
-> +			"PLL%c: no source listed, holdover kept\n",
-> +			'A' + pll_idx);
-> +		chan->ho_release_pending = false;
-> +		chan->ho_kept = true;
-> +		goto out;
-> +	}
-> +
-> +	if (ho_foreign) {
-> +		dev_dbg(sitdev->dev,
-> +			"PLL%c: holdover was forced before the write, left in place\n",
-> +			'A' + pll_idx);
-> +		goto out;
+> +	if (sitdev->bank_pending || sitdev->loops_open) {
+> +		rc = sit9531x_prg_retry(sitdev);
+> +		if (rc) {
+> +			chan->flush_pending = true;
+> +			goto cache;
+> +		}
 > +	}
 
 [Severity: Medium]
-Can this lose track of a holdover the profile forced? The empty-table
-branch runs before the ho_foreign check.
+Is it safe to write SIT9531X_SMALL_UPDATE_CMD to SIT9531X_REG_PRG_DIR_GEN
+above before this loops_open / bank_pending recovery runs?
 
-Start with HO_CTRL bit 4 set by the configuration, prio_mask = {A} and
-ho_kept = false:
+PRG_DIR_GEN is the same whole-byte directive register that carries
+SIT9531X_PRG_CMD_STATE, SIT9531X_UPDATE_NVM_BANK and SIT9531X_LOOP_LOCK.
+If every LOOP_LOCK write in sit9531x_prg_relock() fails, loops_open is
+set and the output system stays in the programming state with its loops
+open.
 
-DISCONNECTED on A
-  sit9531x_input_prio_remove()->sit9531x_prio_table_apply()
-    ->sit9531x_prio_table_commit()
-      ho_foreign = true
-      sit9531x_prio_mask_build() leaves prio_mask == 0
-    release:
-      !chan->prio_mask, so chan->ho_kept = true; goto out
+sit9531x_dev_chan_states_update() and sit9531x_dev_stop() both call
+sit9531x_retime_retry() even when their own prg_retry failed. A netlink
+request can also arrive in that state. The small-change directive would
+then overwrite the programming directive while the loops are open.
 
-SELECTABLE on A
-  sit9531x_input_prio_add()->...->sit9531x_prio_table_commit()
-      force bit still set, but prio_mask == 0, so ho_foreign = false
-      prio_mask becomes non-zero
-    release:
-      the retry loop clears SIT9531X_PLL_HO_FORCE_BIT
+The driver doesn't document how the part handles that. Could the delay
+fail to latch while the cache records it as applied? Could the part leave
+PRG_CMD without LOOP_LOCK?
 
-Doesn't the driver then clear a forced holdover it never set? Should
-ho_foreign be tested before the empty-table branch, or should ho_kept
-stay false when ho_foreign was true? The ordering looks unchanged at
-the end of the series.
+Would moving the sit9531x_prg_retry() check ahead of the byte write avoid
+this?
 
 [ ... ]
 
-> @@ -544,24 +1268,81 @@ static int sit9531x_chan_select_fetch(struct sit9531x_dev *sitdev, u8 pll_idx)
-
-[ ... ]
-
-> +relock:
-> +	lock_rc = sit9531x_write_pll_close(sitdev, pll_idx,
-> +					   SIT9531X_PLL_REG_DEBUG,
-> +					   SIT9531X_PLL_DEBUG_LOCK);
-> +	sitdev->chan[pll_idx].key_pending = !!lock_rc;
+> @@ -2605,6 +3254,24 @@ static int sit9531x_dev_state_fetch(struct sit9531x_dev *sitdev)
+>  				"Failed to fetch output %u state: %d\n", i, rc);
+>  			return rc;
+>  		}
 > +
-> +	return rc ? rc : lock_rc;
-> +}
-
-[Severity: Low]
-If the relock still fails after the retries in
-sit9531x_write_pll_close(), only key_pending records it, and lock_rc is
-returned. During probe that error goes up the chain:
-
-sit9531x_dev_start()
-  sit9531x_dev_state_fetch()
-    sit9531x_chan_state_fetch()
-      sit9531x_chan_routed_ref_read()
-
-sit9531x_dev_start() then returns without a retry. The devm action that
-runs sit9531x_dev_stop() is not registered yet, so nothing calls
-sit9531x_debug_back_retry(). Does the PLL debug window stay unlocked
-after the failed probe?
-
-A later dpll registration failure in sit9531x_devm_dpll_init() goes to
-err_destroy_worker the same way. The later patch "dpll: sit9531x: add
-support to get phase offset on the connected input" adds
-sit9531x_dev_pending_retry() to the registration failure path. The
-sit9531x_dev_state_fetch() failure path still has no retry at the end
-of the series.
-
-[ ... ]
-
-> @@ -607,23 +1373,48 @@ static int sit9531x_chan_state_fetch(struct sit9531x_dev *sitdev, u8 pll_idx)
-
-[ ... ]
-
-> -	chan->selected_ref =
-> -		sit9531x_hw_src_input(input_sel & SIT9531X_PRIO_NIBBLE_MASK);
-> +	chan->routed_ref = routed;
-> +	if (chan->manual_input && routed != SIT9531X_REF_INVALID)
-> +		chan->manual_ref = routed;
-
-[Severity: Low]
-The commit message says:
-
-  On manual input select the selected input is CONNECTED and requests
-  are refused.
-
-For a PLL on the select pins or the indirect choice (manual_any),
-sit9531x_chan_select_fetch() keeps the previous manual_ref. At probe
-that value is SIT9531X_REF_INVALID:
-
-    if (manual_any && chan->manual_input && chan->manual_any)
-        manual_ref = chan->manual_ref;
-
-manual_ref is only learned here, from the routed reference while the
-PLL tracks. If such a PLL has not tracked since probe, won't
-sit9531x_dpll_selection_state_get() report every input as
-DISCONNECTED?
-
-This assignment also replaces a register-selected manual_ref with the
-routed reference. The kernel-doc for @manual_ref says "the register
-choice, else the input it last tracked". Should the register choice
-win here?
-
-[ ... ]
-
-> @@ -798,34 +1638,279 @@ static int sit9531x_dev_state_fetch(struct sit9531x_dev *sitdev)
-
-[ ... ]
-
-> +/*
-> + * Frozen polls after which a stalled PLL is re-selected: 20, 10 s, doubled
-> + * after each such re-select up to 1280, 640 s.
-> + */
-> +#define SIT9531X_RESELECT_STALL_POLLS		20
-> +#define SIT9531X_RESELECT_STALL_SHIFT_MAX	6
-
-[Severity: Low]
-The seconds in this comment assume one poll every 500 ms. That doesn't
-always hold:
-
-- The IRQ path runs the poll at once with
-  kthread_mod_delayed_work(sitdev->kworker, &sitdev->work, 0).
-- The new poll_fails back-off stretches the period up to 8x.
-
-sit9531x_reselect() increments stall_polls on every run regardless.
-Should this comment and the @stall_polls kernel-doc give the count in
-polls instead of seconds?
-
-> +static void sit9531x_reselect(struct sit9531x_dev *sitdev, u8 pll_idx)
-> +{
-
-[ ... ]
-
-> +	if (chan->manual_input || !chan->active || !chan->prio_mask ||
-> +	    chan->mode || chan->ho_release_pending || chan->table_pending)
-> +		return;
+> +		/*
+> +		 * The profile can set a delay; read it so a request of 0 ps can
+> +		 * clear it.
+> +		 */
+> +		mutex_lock(&sitdev->multiop_lock);
+> +		rc = sit9531x_output_phase_read(sitdev, i, &phase_ps, &beyond);
+> +		mutex_unlock(&sitdev->multiop_lock);
+> +		sitdev->out[i].phase_none = rc == -ENODATA;
+> +		if (!rc) {
+> +			sitdev->out[i].phase_adj = phase_ps;
+> +			sitdev->out[i].phase_armed = !beyond && phase_ps;
+> +		} else if (rc != -ENODATA) {
+> +			dev_err(sitdev->dev,
+> +				"Failed to read output %u delay: %d\n",
+> +				i, rc);
+> +			return rc;
+> +		}
 
 [Severity: Medium]
-These early returns don't cover a holdover forced from outside the
-driver.
+Should sit9531x_resume() repeat this read?
 
-Take a PLL that the profile holds in forced holdover, with a listed
-source that has signal. sit9531x_reselect_arm() at probe leads to:
+Resume assumes the part may have lost power and reloaded its profile. It
+re-reads input modes, PLL state and output state. Nothing there refreshes
+the new state, and it doesn't set phase_stale. That state is:
 
-sit9531x_reselect()
-  sit9531x_prio_table_commit(sitdev, pll_idx, chan->prio_srcs, true)
-    forces holdover (already set) and sleeps 10 ms
-    rewrites the priority registers and the CLK_ACTIVESEL nibble
-    sit9531x_prio_prg_commit()
-    ho_foreign: leaves the force set and returns 0
-  dev_info(..., "re-selecting, a source is back")
+  out->phase_adj, phase_armed, phase_none
+  out->retime_pending, retime_ps
+  chan->flush_pending
+  the flush_ctrl/flush_ctrl_pending/flush_arm_pending/flush_armed record
 
-On later polls ho_freeze stays set and top == live_top, so stall_polls
-reaches 20 << stall_shift and re-arms. stall_shift stops at 6. Doesn't
-this rewrite and latch repeat every 1280 polls for as long as the
-driver is bound, while the PLL can never leave holdover?
+After a profile reload over suspend, at this point in the series:
 
-Should sit9531x_reselect() skip a PLL whose holdover something other
-than the driver forced?
+- sit9531x_dpll_output_pin_phase_adjust_get() reads the hardware only when
+  phase_stale is set, so it reports the pre-suspend phase_adj.
+
+- dpll_pin_phase_adj_set() in the core then skips a request for that same
+  value because it looks unchanged.
+
+- phase_armed stays set, so the next sit9531x_output_freq_set() re-encodes
+  and writes the stale delay.
+
+- A leftover flush_ctrl_pending or flush_arm_pending is replayed from the
+  poll by sit9531x_phase_flush_undo_retry(). That writes the pre-suspend
+  GPIO_FUNC_CTRL1 byte, which also holds the OEb bits, and the pre-suspend
+  PHFL enables over the reloaded profile.
+
+The last patch of the series, "dpll: sit9531x: model the inter-PLL sync
+line as a pair of pins", appears to fix this. Its sit9531x_resume()
+re-reads every output delay through sit9531x_output_phase_read(). It also
+drops flush_pending, flush_arm_pending, flush_ctrl_pending, and any
+retime_pending that sit9531x_retime_kept() does not keep.
+
+Could that handling be moved into this patch so each step of the series
+handles resume correctly?
 
 [ ... ]
 
 > diff --git a/drivers/dpll/sit9531x/core.h b/drivers/dpll/sit9531x/core.h
-> index f9bc9cce4ee7c..31c7d434978a5 100644
+> index 3c2a312f392cc..562c63ee117d3 100644
 > --- a/drivers/dpll/sit9531x/core.h
 > +++ b/drivers/dpll/sit9531x/core.h
 
 [ ... ]
 
-> @@ -82,14 +87,21 @@ enum sit9531x_signal_mode {
->   * struct sit9531x_ref - input reference state
->   * @freq: configured frequency in Hz
->   * @enabled: input receiver is on
+> @@ -128,6 +130,17 @@ struct sit9531x_ref {
+>   * @routed: mapped to @pll_idx by the loaded configuration; an output
+>   *   unrouted at probe has no pin
+>   * @pll_idx: PLL driving this output (0-3)
+> + * @phase_stale: programmed delay may differ from @phase_adj
+> + * @phase_none: the last delay read found no valid Fvco on the PLL, so the
+> + *   output has no delay value and the getter leaves the attribute out; a
+> + *   delay or rate request that finds an Fvco clears it
 
 [Severity: Low]
-This isn't a bug, but @enabled now means "not forced off by the driver"
-rather than "input receiver is on".
+Does the code match "a delay or rate request that finds an Fvco clears
+it"?
 
-sit9531x_ref_state_fetch() computes it as not (FORCE set and STATE
-clear). sit9531x_input_enable() sets ref->enabled = true even though
-its own comment says a receiver the configuration keeps off stays off.
-Could the kernel-doc be updated to match?
+sit9531x_output_phase_adjust_set() clears phase_none only at the cache:
+label. These paths return after sit9531x_get_fvco() has succeeded but
+before reaching that label:
+
+  a failed sit9531x_output_divo_read()
+  -ERANGE from sit9531x_output_phase_encode()
+  a failed sit9531x_output_phase_bytes_read()
+  a failed sit9531x_outsys_debug_open()
+  a failed byte write that was rolled back
+
+In sit9531x_output_freq_set(), sit9531x_output_divo_calc() has already
+found an Fvco. An I/O error from sit9531x_output_phase_read() still
+returns there without clearing phase_none.
+
+None of these paths set phase_stale, so the getter doesn't re-read. It
+keeps leaving the attribute out until a later request succeeds.
+
+[ ... ]
+
+> diff --git a/drivers/dpll/sit9531x/prop.c b/drivers/dpll/sit9531x/prop.c
+> index 15294d07b703f..4f4d52dd284db 100644
+> --- a/drivers/dpll/sit9531x/prop.c
+> +++ b/drivers/dpll/sit9531x/prop.c
+> @@ -188,6 +188,22 @@ sit9531x_pin_props_get(struct sit9531x_dev *sitdev,
+>  		props->dpll_props.capabilities =
+>  			DPLL_PIN_CAPABILITIES_STATE_CAN_CHANGE;
+>  		curr_freq = 0;
+> +
+> +		/*
+> +		 * The part takes a delay anywhere within the output period;
+> +		 * +/-1 ms is a round figure within the s32 ps attribute.
+> +		 */
+> +		props->dpll_props.phase_range.min =
+> +			-SIT9531X_OUT_PHASE_ADJ_MAX_PS;
+> +		props->dpll_props.phase_range.max =
+> +			SIT9531X_OUT_PHASE_ADJ_MAX_PS;
+> +		/*
+> +		 * The delay grid is whole VCO cycles of the output's PLL plus
+> +		 * 30 ps steps, so it depends on the PLL; a request in 1 ps
+> +		 * units is programmed as the nearest grid point within the
+> +		 * range, which is reported.
+> +		 */
+> +		props->dpll_props.phase_gran = 1;
+
+[Severity: Medium]
+Do these attributes describe what the output pins actually do?
+
+Every output gets phase_range = +/-1e9 ps and phase_gran = 1, whatever
+its PLL or rate. Documentation/netlink/specs/dpll.yaml says of
+phase-adjust-gran: "The value of phase adjustment must be a multiple of
+this granularity."
+
+In practice:
+
+1) sit9531x_output_phase_encode() quantizes every request to whole VCO
+   cycles plus 30 ps steps. A set followed by a get therefore usually
+   returns a different value. zl3073x, by comparison, advertises its real
+   step.
+
+2) The same function folds a request modulo the output period and still
+   returns success.
+
+3) sit9531x_output_phase_read() can return a decoded delay above 1e9 ps
+   with *beyond set. sit9531x_dpll_output_pin_phase_adjust_get() leaves
+   the attribute out only above S32_MAX:
+
+    if (none || phase_adj > S32_MAX)
+        return -ENODATA;
+
+A profile delay between 1e9 and S32_MAX is possible on a low-rate output
+such as 1 PPS, where the 34-bit coarse field allows seconds. It is then
+reported in the same message as a PHASE_ADJUST_MAX of 1e9.
+
+Writing that reported value back fails in dpll_pin_phase_adj_set() with
+-EINVAL and "phase adjust value of out range":
+
+    if (phase_adj > pin->prop.phase_range.max ||
+        phase_adj < pin->prop.phase_range.min) {
+
+This is still the same at the end of the series.
+
+>  	}
+>  
+>  	sit9531x_prop_pin_package_label_set(sitdev, props, dir, index);
 
 [ ... ]
 
 > diff --git a/drivers/dpll/sit9531x/dpll.c b/drivers/dpll/sit9531x/dpll.c
-> index e9952e578face..5d16183aa1aeb 100644
 > --- a/drivers/dpll/sit9531x/dpll.c
 > +++ b/drivers/dpll/sit9531x/dpll.c
-
-[ ... ]
-
-> +	if (sit9531x_dpll_selection_active(sitdev, sitdpll, pin_id)) {
-> +		*operstate = DPLL_PIN_OPERSTATE_ACTIVE;
-> +		return;
+> @@ -790,12 +794,119 @@ sit9531x_dpll_output_pin_state_on_dpll_set(const struct dpll_pin *pin,
+>  	return rc;
+>  }
+>  
+> +/*
+> + * Report the delay as programmed after quantization, including one whose flush
+> + * is pending. An output whose PLL has no valid Fvco has no delay value.
+> + */
+> +static int
+> +sit9531x_dpll_output_pin_phase_adjust_get(const struct dpll_pin *pin,
+> +					  void *pin_priv,
+> +					  const struct dpll_device *dpll,
+> +					  void *dpll_priv, s32 *phase_adjust,
+> +					  struct netlink_ext_ack *extack)
+> +{
+> +	struct sit9531x_dpll_pin *dpin = pin_priv;
+> +	struct sit9531x_dpll *sitdpll = dpll_priv;
+> +	struct sit9531x_dev *sitdev = sitdpll->dev;
+> +	s64 phase_adj;
+> +	bool none;
+> +	int rc;
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	/*
+> +	 * A pending re-time has no delay to report: its bytes are for the old
+> +	 * rate or wait for their small-change update. With no value the core
+> +	 * passes every request on, the old delay included.
+> +	 */
+> +	if (sitdev->out[dpin->id].retime_pending) {
+> +		mutex_unlock(&sitdev->multiop_lock);
+> +		return -ENODATA;
+> +	}
+> +	if (sitdev->out[dpin->id].phase_stale) {
+> +		bool beyond;
+> +		s64 phase_ps;
+> +
+> +		rc = sit9531x_output_phase_read(sitdev, dpin->id, &phase_ps,
+> +						&beyond);
+> +		/* -ENODATA: no delay value; another error fails the pin dump */
+> +		if (rc && rc != -ENODATA) {
+> +			mutex_unlock(&sitdev->multiop_lock);
+> +			dev_warn_ratelimited(sitdev->dev,
+> +					     "out%u: delay not read back: %d\n",
+> +					     dpin->id, rc);
+> +			return -ENODATA;
+> +		}
+> +		sitdev->out[dpin->id].phase_none = rc == -ENODATA;
+> +		if (!rc) {
+> +			sitdev->out[dpin->id].phase_adj = phase_ps;
+> +			sitdev->out[dpin->id].phase_armed = !beyond && phase_ps;
+> +		}
+> +		sitdev->out[dpin->id].phase_stale = false;
+> +	}
+> +	none = sit9531x_out_state_get(sitdev, dpin->id)->phase_none;
+> +	phase_adj = sit9531x_out_state_get(sitdev, dpin->id)->phase_adj;
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	/*
+> +	 * A delay found on the part is reported as found, also beyond the
+> +	 * advertised range, which bounds a request; one beyond the s32
+> +	 * attribute is left out.
+> +	 */
+> +	if (none || phase_adj > S32_MAX)
+> +		return -ENODATA;
+> +	*phase_adjust = phase_adj;
+> +
+> +	return 0;
+> +}
+> +
+> +/* Program the per-output PRG_RST_DELAY registers */
+> +static int
+> +sit9531x_dpll_output_pin_phase_adjust_set(const struct dpll_pin *pin,
+> +					  void *pin_priv,
+> +					  const struct dpll_device *dpll,
+> +					  void *dpll_priv, s32 phase_adjust,
+> +					  struct netlink_ext_ack *extack)
+> +{
+> +	struct sit9531x_dpll_pin *dpin = pin_priv;
+> +	struct sit9531x_dpll *sitdpll = dpll_priv;
+> +	struct sit9531x_dev *sitdev = sitdpll->dev;
+> +	const struct sit9531x_out *out;
+> +	bool moved;
+> +	s64 was;
+> +	int rc;
+> +
+> +	out = sit9531x_out_state_get(sitdev, dpin->id);
+> +
+> +	mutex_lock(&sitdev->multiop_lock);
+> +	was = out->phase_adj;
+> +	rc = sit9531x_output_phase_adjust_set(sitdev, dpin->id, phase_adjust);
+> +	moved = out->phase_adj != was || out->phase_stale;
+> +	mutex_unlock(&sitdev->multiop_lock);
+> +
+> +	if (rc) {
+> +		struct dpll_pin *dpll_pin;
+> +
+> +		NL_SET_ERR_MSG(extack, "Phase adjust failed");
+> +		/* The core notifies only a request that succeeded */
+> +		dpll_pin = READ_ONCE(dpin->dpll_pin);
+> +		if (moved && dpll_pin && __dpll_pin_change_ntf(dpll_pin)) {
+> +			mutex_lock(&sitdev->multiop_lock);
+> +			sitdev->out[dpin->id].ntf_pending = true;
+> +			mutex_unlock(&sitdev->multiop_lock);
+> +		}
 > +	}
 > +
-> +	if (pin_id < sitdev->info->num_inputs) {
-> +		ref = sit9531x_ref_state_get(sitdev, pin_id);
-> +		if (ref->los) {
-> +			*operstate = DPLL_PIN_OPERSTATE_NO_SIGNAL;
-> +			return;
-> +		}
-> +		if (ref->qual_fail) {
-> +			*operstate = DPLL_PIN_OPERSTATE_QUAL_FAILED;
-> +			return;
-> +		}
-> +	}
-
-[Severity: Low]
-sit9531x_dpll_selection_active() checks only routed_ref, tracking and
-!los. A routed, tracked input whose monitor shows frequency drift
-(ref->qual_fail) is therefore reported ACTIVE.
-
-include/uapi/linux/dpll.h defines DPLL_PIN_OPERSTATE_ACTIVE as "pin is
-qualified and actively used by the DPLL". The same drift flags make a
-non-routed input QUAL_FAILED.
-
-Is it intended that userspace can't see when the active reference
-fails the driver's own qualification check?
-
-[ ... ]
-
-> @@ -534,8 +1253,13 @@ static int sit9531x_chan_select_fetch(struct sit9531x_dev *sitdev, u8 pll_idx)
->  	if (rc)
->  		return rc;
->  	manual_input = true;
-> +	manual_any = !(sel & SIT9531X_MAN_IN_SEL_FROM_REG) ||
-> +		     (sel & SIT9531X_MAN_IN_SEL_INDIRECT);
->  	if (sel & SIT9531X_MAN_IN_SEL_FROM_REG) {
->  		sel = FIELD_GET(SIT9531X_MAN_IN_SEL_MASK, sel);
-> +		manual_ref =
-> +			sit9531x_hw_src_input(sit9531x_prio_src_canon(sitdev,
-> +								      sel));
->  		dev_dbg(sitdev->dev,
->  			"PLL%c: the profile selects its reference from the register, input code %u; reported as manual\n",
->  			'A' + pll_idx, sel);
+> +	return rc;
+> +}
+> +
+>  static const struct dpll_pin_ops sit9531x_dpll_output_pin_ops = {
+>  	.direction_get		= sit9531x_dpll_output_pin_direction_get,
+>  	.frequency_get		= sit9531x_dpll_output_pin_frequency_get,
+>  	.frequency_set		= sit9531x_dpll_output_pin_frequency_set,
+>  	.state_on_dpll_get	= sit9531x_dpll_output_pin_state_on_dpll_get,
+>  	.state_on_dpll_set	= sit9531x_dpll_output_pin_state_on_dpll_set,
+> +	.phase_adjust_get	= sit9531x_dpll_output_pin_phase_adjust_get,
+> +	.phase_adjust_set	= sit9531x_dpll_output_pin_phase_adjust_set,
+>  };
+>  
+>  const struct dpll_pin_ops *
 
 [Severity: Medium]
-Does this decode a register choice for a PLL on the indirect choice?
+Can a change made on this error path go unreported?
 
-With both SIT9531X_MAN_IN_SEL_FROM_REG and SIT9531X_MAN_IN_SEL_INDIRECT
-set, manual_any is true. The following if (sel &
-SIT9531X_MAN_IN_SEL_FROM_REG) branch still runs, though, and fills
-manual_ref from the low nibble. The dev_dbg also reports that the
-profile selects from the register.
+The driver re-arms ntf_pending only when __dpll_pin_change_ntf()
+itself returns an error. That does not cover a hardware readback that
+fails inside the notification.
 
-At probe chan->manual_input and chan->manual_any are both still false.
-The check that keeps the previous manual_ref therefore doesn't fire,
-and the decoded value is recorded. The same happens on resume when the
-PLL was not on manual_any before.
+Take a byte write in sit9531x_output_phase_adjust_set() whose rollback
+also fails. That leaves out->phase_stale set with retime_pending clear,
+so moved is true and __dpll_pin_change_ntf() runs. It reaches
+sit9531x_dpll_output_pin_phase_adjust_get(), which sees phase_stale and
+calls sit9531x_output_phase_read(). If that read hits another I2C
+error, the getter returns -ENODATA and phase_stale stays set.
 
-sit9531x_chan_state_fetch() only overwrites manual_ref while the PLL
-tracks a routed reference. For a PLL that is unlocked or in holdover,
-sit9531x_dpll_selection_state_get() then reports the low-nibble input
-as DPLL_PIN_STATE_CONNECTED to userspace.
+The core treats -ENODATA as an absent attribute. The message goes
+out without DPLL_A_PIN_PHASE_ADJUST and __dpll_pin_change_ntf()
+returns 0. ntf_pending stays clear, so a later poll returns early from
+sit9531x_dpll_output_ntf_pending() and never refreshes phase_stale or
+sends the corrected value once the bus recovers.
 
-The regs.h comment says the driver takes the input of a PLL on the
-indirect choice as unknown. The @manual_any kernel-doc says the same.
-The receiver claims in sit9531x_manual_claims_add() already treat this
-case as unknown, so only the reported pin state disagrees.
+sit9531x_dpll_output_pin_frequency_set() has the same pattern after a
+failed sit9531x_output_freq_set() that leaves phase_stale set.
 
-Should the decode be limited to FROM_REG without INDIRECT, for example
-by testing !manual_any, so manual_ref stays SIT9531X_REF_INVALID until
-the PLL is seen tracking? Or does the low nibble mean something for
-the indirect choice that the comments don't describe?
+The moved test also misses a change that leaves phase_adj alone. While
+retime_pending or phase_none is set, the getter returns -ENODATA but
+out->phase_adj keeps its old value. A later request whose quantized
+delay matches that old value clears both flags at the cache: label of
+sit9531x_output_phase_adjust_set(), and can still return an error when
+chan->flush_pending is set by a failed flush or sit9531x_prg_retry().
+moved is then false and no notification goes out, although the
+attribute went from absent to present. The bytes_in branch of the
+error block in sit9531x_output_freq_set() can do the same.
+
+Should the error paths set ntf_pending whenever phase_stale is still
+set after the notification, and fold phase_none and retime_pending into
+the before and after comparison?
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261201235202.97645-1-arouhi%40sitime.com
