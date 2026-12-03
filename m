@@ -1,78 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.95
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290136;
-	b=4/oo+v3kixX97YiFRYaK+2z2TIxNTwH2sqCnm8K+eIGBLYuY26KMmF2PH3zDlct1cZZj
-	 PDSjhdZDIOEpRee8zo2AIblbQpgIMxt8faFd0qv9q0VSc86FzrTbZh83N7ZrUy5J0EQUN
-	 urNw/AwD56cZvLy3bsHo36eOISRN32oflJ6TwAXKGld7mW7M5d8PPj8zj+9s25c/gbIr1
-	 CM/0lCyajuFFrHBxNCH5L96W1WioE0R7P11zt4554zhgjte5HxlZPsNQrxFcNR7w/0GyE
-	 rMFgoL85OQE6oKFhNHnLerXHDtMnBMmHUKAoa1hXU6FUyGYWEqSsycD0BsNgi4DmIug==
+	t=1796290169;
+	b=gn+dyO9qjVVWxviMYh9tunJOf5TISj8aDn5gNN+3ZILdIpu1EWJPHZDOCSt3yXkLVHMl
+	 VVpqPMFbbofyLPeDByDdyCFCgxUA8WspH3aNOOjmMGaK+6o6rwdGgeQHHpo/CuAiSloTw
+	 +5fCeMtltSTTuVz0BX3Xgc1ExfZqM6nvmt5Q7ijJeAX9IeblZxKNf2cc6IC93o9CUiVas
+	 imucZ6s42aWBEHxdvnmJhHkrnet1UXPUfWVxKX+K17JiHRWixHv0+IpXOwbTMMVjsLzI9
+	 iVuorG+DvKlS2R3gyl0MBKhEWa1q8Wb3keQL8/D0DOjmt2WrAQvpS2dANU53clUzpRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290136;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=IHSpkBtvFu3/dmd/YiYZ72+aVUfqnUOrg847TWVNIBg=;
-	b=CKupXbslBifRK/IcuBYS6zOv2pOcuGl0MMKcZPg006hHLXmIExdbzYAO2+/zzf4u/xZu
-	 WrUpgNJaTLWfDrUKaplW4qYUFOxfWOD/T84XxP8IUgULIZ4Pw3nXCN4TeV2qDnCD414sI
-	 fYIVjGwNvn4nqYkw79c8V/VVZx1ZBSQXpB9nyiD7h3YOh8bmDqkJSra3OoamUS2qc1eGu
-	 0E+qmQqA6hFGH3UOKR61xLxXvwqL1H3jhVmi4XnLgCy+xUlnizaKVv9XIjE6qgsag3H01
-	 C5L0ID0EPTbSrbmu2mi5You8RwLQ8To6hroUUyJxZlfNOiEAD1QZygMH4vFJnGnLS8Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290169;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=nWLO19W/NEvYGfdxOaQCa0XxLJYHcuJsthbqUL82gU0=;
+	b=1cq1JpGG6OFb+hufqGqMXbA993Ji6D7aC3FRgPiShRDiBY91YCI3InOp4XqHkR6WnTxe
+	 VYSeusozqJbv4lQYUfl+Gf7m8gMel6AWB22Eqq0xCrtN4b1gd8pD6TTKxOvcMCZkQ9knN
+	 YF3KGRB2zEkb8PdNyhP1V/rccF3Aqdu6zFdOHNQ+0ZJETzAaVRTqOt3QlvUdhTEfVTMbh
+	 UmCD6UwgvJQdZh6P5If5osXYYJFs9/tpW6n8eO9K7PvaeQ3/51srSF6DwQdZ+xEX8/mnL
+	 N0C/xOm5o35fLa7XgTJyR98wGy1+nBvk7jJ8KlkdXhKAMK4u6BH1qH7lW4COYmdejTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="JWArDo/t";
-	arc=none smtp.remote-ip=192.198.163.11
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.11])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T4arspZy;
+	arc=none smtp.remote-ip=95.215.58.95
+Received: from mta1.migadu.com (out-95.mta1.migadu.com [95.215.58.95])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAAC606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:28:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AAAC606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B719606A330
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:29:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B719606A330
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JWArDo/t
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1796290137; x=1827826137;
-  h=date:from:to:cc:subject:message-id;
-  bh=IHSpkBtvFu3/dmd/YiYZ72+aVUfqnUOrg847TWVNIBg=;
-  b=JWArDo/t7TYE5IqBTUdzFPttd6fac7tq8EWeIQOEhYQjl748KuIwwuY5
-   /Lic6U8TIxPzWweXfPjzDxiK4/S6YAtnga+W3r6cHj640lz/cCPhN+e8s
-   sGJPGb8foNECFKBfsn4t9kRV2yAijmM9EAV6BjdZLM03Y+x+oMhKp2emi
-   DUGmbpQ02eQruG2Bgpc7BABjs0vAEYmZO+6ZwQvD+a8A/9GSCKk0hU01V
-   VynvQ3y4CcDRy5KAUpKK0GOSHdrrRlXl9N1NxFy8f2gRJIhiAYx2GJpq8
-   H/b5kW+5gonS6Ngvpq2XVSv1LzFu7pHYAC1tuF+rC+voAmpEX837xPRZt
-   A==;
-X-CSE-ConnectionGUID: 6sBJZLzZS+O4mWT4x7xGlg==
-X-CSE-MsgGUID: dAd5Fk6dSOq+z5JSo2bYoQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5150469"
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="5150469"
-Received: from fmviesa003.fm.intel.com ([10.60.135.143])
-  by fmvoesa105.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:28:56 -0800
-X-CSE-ConnectionGUID: TrfxRM1fSzKpmIgVqsZVGg==
-X-CSE-MsgGUID: RI0e34L0Qi6oi+SLyL3kOg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
-   d="scan'208";a="13975499"
-Received: from igk-lkp-server01.igk.intel.com (HELO 146cf1e082f1) ([10.211.93.152])
-  by fmviesa003.fm.intel.com with ESMTP; 03 Dec 2026 01:28:54 -0800
-Received: from kbuild by 146cf1e082f1 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xZ37T-000000003eg-1xe7;
-	Thu, 03 Dec 2026 09:28:51 +0000
-Date: Thu, 03 Dec 2026 10:28:37 +0100
-From: kernel test robot <lkp@intel.com>
-To: Laurentiu Mihalcea <laurentiu.mihalcea@nxp.com>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Abel Vesa <abel.vesa@linaro.org>, Daniel Baluta <daniel.baluta@nxp.com>,
- Peng Fan <peng.fan@nxp.com>
-Subject: drivers/clk/imx/clk-imx8ulp-sim-lpav.c:41:9: sparse: sparse:
- Initializer entry defined twice
-Message-ID: <20261203102216.YGyQAOCd-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=T4arspZy
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JyvL6zE5F+kklFl262uKIlbt15D4qu1dTY/HpaZnJDQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1796290167; v=1; x=1796894967;
+ b=T4arspZy08PaYjQiUqKYlwXRW7E3wzIcmb46ZS1pBxO7ylmuvjJiWNqrU3zVd9STlcZTZaP8
+ am0H5sIzjjeI4RDSyWNYzKKaBrYFQu/CUbx+4BhlmJ5DLLWnZmBHc3zvcSiWdhncnNm/z5nEYhy
+ VmHqxeIEFfffECdUNcuB0Mfc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 524e2aa83307b013;
+	Thu, 03 Dec 2026 09:29:27 +0000
+X-Mizu-Trace-ID: 524e2aa83307b013
+X-Migadu-Flow: FLOW_OUT
+From: Peng Fan <peng.fan@linux.dev>
+Subject: [PATCH v2 0/8] irqchip/imx-intmux: Fix and modernize resource
+ management
+Date: Thu, 03 Dec 2026 17:29:12 +0800
+Message-Id: <20261203-imx-intmux-v2-0-a6db1eed3b5f@nxp.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,42 +60,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/03MQQrDIBCF4auEWdeiLqLpqvcoWUSdNrPQBE3EE
+ rx7baDQ5f/gfQckjIQJbt0BETMlWkILeenAzlN4ISPXGiSXvRCiZ+QLo7D5vTBl0DhrtJXcQDu
+ sEZ9UTuwxtp4pbUt8n3YW3/XHqH8mC8aZ0AMq5JMbtLuHsl7t4mGstX4AoB7kpqIAAAA=
+X-Change-ID: 20261116-imx-intmux-7bebdcb8c20b
+To: Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+ Frank Li <Frank.Li@nxp.com>, Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Shengjiu Wang <shengjiu.wang@nxp.com>, 
+ Marc Zyngier <maz@kernel.org>
+Cc: linux-kernel@vger.kernel.org, imx@lists.linux.dev, 
+ linux-arm-kernel@lists.infradead.org, Peng Fan <peng.fan@nxp.com>
+X-Mailer: b4 0.14.3
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   d06ce6f1eb5eeffd4ebcfde345dc34a98131d106
-commit: fdc1dc7dd53b95805d3943ed36785c1ec812915e clk: imx: add driver for imx8ulp's sim lpav
-date:   1 year, 1 month ago
-config: nios2-randconfig-r2309-20261203 (https://download.01.org/0day-ci/archive/20261203/20261203102216.YGyQAOCd-lkp@intel.com/config)
-compiler: nios2-linux-gcc (GCC) 9.5.0
-sparse: v0.6.5-rc1-94-g0d159c10
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261203/20261203102216.YGyQAOCd-lkp@intel.com/reproduce)
+When I worked on guard_chained_irq patch, sashiko reported pre-exist
+issues in imx-intmux driver. So I gave a look on this driver and found
+more that need to be addressed.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: fdc1dc7dd53b ("clk: imx: add driver for imx8ulp's sim lpav")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261203102216.YGyQAOCd-lkp@intel.com/
+Even there are a few fixes, but I think they are not critial for current
+release cycle.
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/clk/imx/clk-imx8ulp-sim-lpav.c:41:9: sparse: sparse: Initializer entry defined twice
-   drivers/clk/imx/clk-imx8ulp-sim-lpav.c:41:9: sparse:   also defined here
-   drivers/clk/imx/clk-imx8ulp-sim-lpav.c:42:9: sparse: sparse: Initializer entry defined twice
-   drivers/clk/imx/clk-imx8ulp-sim-lpav.c:42:9: sparse:   also defined here
-   drivers/clk/imx/clk-imx8ulp-sim-lpav.c:43:9: sparse: sparse: Initializer entry defined twice
-   drivers/clk/imx/clk-imx8ulp-sim-lpav.c:43:9: sparse:   also defined here
-   drivers/clk/imx/clk-imx8ulp-sim-lpav.c:140:9: sparse: sparse: Initializer entry defined twice
-   drivers/clk/imx/clk-imx8ulp-sim-lpav.c:141:9: sparse:   also defined here
+The first patch avoids creating parent IRQ mappings while counting channels.
+It counts the entries with of_irq_count() and resolves each parent lazily
+with of_irq_get() in the channel loop, preserving -EPROBE_DEFER.
 
-vim +41 drivers/clk/imx/clk-imx8ulp-sim-lpav.c
+The next two patches fix the removal and probe error paths. Both mask the
+parent interrupt, wait for an in-flight chained handler, detach it, dispose
+the child mappings, and release the parent mapping. The probe error path
+also unwinds the initialized channels, tears down runtime PM, and enables
+the clock before touching runtime PM so that a clock failure cannot leave
+the usage counter unbalanced; a pm_runtime_set_active() failure is
+propagated after unwinding.
 
-    39	
-    40	static struct clk_imx8ulp_sim_lpav_gate gates[] = {
-  > 41		IMX8ULP_HIFI_CLK_GATE("hifi_core", CORE, "core", 17),
-    42		IMX8ULP_HIFI_CLK_GATE("hifi_pbclk", PBCLK, "bus", 18),
-    43		IMX8ULP_HIFI_CLK_GATE("hifi_plat", PLAT, "plat", 19)
-    44	};
-    45	
+The next three patches tighten the device-tree input handling: reject a zero
+channel count, return -EINVAL instead of WARNing on malformed interrupt
+specifiers (including source numbers beyond the 32 inputs), and mark the
+multiplexed interrupts as level-triggered to match handle_level_irq() and
+the type advertised by xlate().
 
+The last two patches are cleanups with no functional change: use
+devm_irq_domain_create_linear() for the per-channel domains and factor the
+per-channel teardown into a helper shared by the probe error and remove
+paths.
+
+The teardown assumes the default fw_devlink=on/rpm behaviour, where managed
+device links unbind consumers before the interrupt controller so that
+consumers release their IRQ actions first. With fw_devlink=off or
+permissive, an active consumer can keep its IRQ actions and threads while
+child mappings are disposed, and a concurrently probing consumer can race
+with the deferred domain removal; those configurations are not supported by
+this series.
+
+Signed-off-by: Peng Fan <peng.fan@nxp.com>
+---
+Changes in v2:
+- Add a patch to avoid creating parent IRQ mappings while counting channels,
+  using of_irq_count() and lazy of_irq_get().
+- Rework the zero channel count check for of_irq_count().
+- Drain in-flight chained handlers before detaching them in the remove and
+  probe error paths.
+- Check pm_runtime_set_active() and enable the clock before runtime PM.
+- Reject malformed interrupt specifiers in xlate instead of WARNing.
+- Correct the devm IRQ domain lifetime description in the commit message.
+- Document that the teardown relies on fw_devlink=on/rpm consumer ordering.
+- Link to v1: https://lore.kernel.org/r/20261117-imx-intmux-v1-0-189e7e0ad98d@nxp.com
+
+---
+Peng Fan (8):
+      irqchip/imx-intmux: Don't create parent mappings while counting channels
+      irqchip/imx-intmux: Dispose IRQ mappings on remove
+      irqchip/imx-intmux: Fix probe error path
+      irqchip/imx-intmux: Reject zero channel count
+      irqchip/imx-intmux: Mark input interrupts as level-triggered
+      irqchip/imx-intmux: Don't WARN on malformed interrupt specifiers
+      irqchip/imx-intmux: Use devm_irq_domain_create_linear()
+      irqchip/imx-intmux: Factor out imx_intmux_teardown_channel()
+
+ drivers/irqchip/irq-imx-intmux.c | 70 ++++++++++++++++++++++++++++------------
+ 1 file changed, 49 insertions(+), 21 deletions(-)
+---
+base-commit: 799dd936553182df5770dde7f38d94c8337df75a
+change-id: 20261116-imx-intmux-7bebdcb8c20b
+
+Best regards,
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Peng Fan <peng.fan@nxp.com>
+
