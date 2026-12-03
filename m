@@ -1,102 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.39
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796256197;
-	b=Wn0qIWEx1AWLUsMRAKH413p7a3FI+3AmcFOFkBtIXWqIZlN98SkELFfRaqoRbSgpT9Mk
-	 CIOzFV5EraVaWShdaD53TFrfVusW+hvlnfbYGxX2q7Gi0Pg2QIAl9FkCRa1MC3CTwByXy
-	 S4EWCJeylVx1EuVeoGtlBZTkEphQgVHknQqO/0FlRsqSuloPDQnNNCF5AiduhcRi6x3K5
-	 GwrDuRstR/Q/teAwLq+Xlzj7v0pTBW23txLJg+F3MZeUKuR3tO+9xa6l8Z2Br2jZPKXpu
-	 nvpLr+T0fmo0YMZOiuQM5HQxop97kqhDc+Td/C/4VAASwMBY7qPVtM5l95GZHXGEXUg==
+	t=1796256207;
+	b=N2UMD0cuIwk1MfaAQeu1ZlMmkV8q8FGLVh01Y2IyF5EAUo/JNfkTmsXgdBkOCMkWgMr2
+	 V81T1Jo+tU22DXjnqZsMpmSbbbUmSd8GhWebrhMbAgNKoNT4Ae29Pd9fTEEpvT6P8u1IK
+	 5ln/v8G3IIm+fBwmvGAhegj/72KCBhxLJvO0u/1RgX2n7ZXEY6YJEnVLVGl19q6yqz1to
+	 UiWrW+aakra/nY6rjZb02cVSEpQU2kp8o/6L3dN4zqwP999Vy4owibqGCjXHuPvf+h3vO
+	 IEzSGG9T11EboaPQNs8lIk/lLIdeqb4lgulzdgOlfghgcJdbfGIicn3YUFNg8zKo54Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796256197;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=JUznpXPsJcIdtK5q9Rydv07nYTQINkHu9RQpzyTITCc=;
-	b=nzl2zPvDi6S2I9WcgrZMDH60Wtz7vpZA2KdaD2yvUdYnI2fH5k69tS7Z++yrQnRsmUa8
-	 HaxnXCt7l8XuWDY0+PedcL1fw+7TrhicPgtpRnhOQd1Yld60Qjd8p089Sko0+VQSaP0nM
-	 ynN0RYD0kD9J2LBklFkc56FiClJZbxe2MqGGRGRLyYVCrQCP+czqDRmDgFm4RWdbNI6DN
-	 uKso1rwZv7pyBVugfjkjTwylsVtkmFY5mWhZqTRP5QM0RGTrIaDCUqCwsHSVMFm02Tkzn
-	 o01zYNwLcFZ24ee77qh51vmsRZtKZTOxBc6UEroKnoeUui34kwyzX0OqCdiTpcbUYUw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796256207;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Google-DKIM-Signature:X-Forwarded-Encrypted:X-Gm-Message-State:
+	 X-Gm-Gg:X-Received:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version;
+	bh=68+SmsYhUJRSSKK5JOGSWyWjxpP+w8M8bQDu3l5yieA=;
+	b=pUFnIl/Ma0+27coducCOk6fW7tihuYFK4Yok08BP68nRMZACdCnRmtY++r1Dq/5U+Q1J
+	 8sl6ypebsOT7gP1byTu9GNyreb8pS33V1m9d6cTdauQJw6PcbznpIe2iKSsxMmN2B62Db
+	 3m9twgiWqkeHWuJu+4y8trvmhKio3DBJr2o87OlsaqIWUQiJWJEBksQDg+tm58TsAT+9v
+	 u6v7HL9rRSpcmOtKVkAPbbaPkvtaXjv80V5734gvBCNWhBINhptxo7nVaQ8xIfxvojOTK
+	 hFOyuihNGTqs0jK2N+nANRCIS5+mF7oAw5OM8sUP3ik3/LdZcP4ldl4MHnNBwV49Yvw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="cN/pFkUP";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.39
-Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013039.outbound.protection.outlook.com [40.93.196.39])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="Z2/tyy4X";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 496ED606A686;
-	Thu,  3 Dec 2026 00:03:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 496ED606A686
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24E14606A685
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 00:03:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 24E14606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cN/pFkUP
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=zRaTwGcy/t+OG4o7SE3df75exXIRTLp3W2/lscyH505mNsrtuDwLzXOEAFwjV3RXhycEzDLRvbfgK5ko51APH5Sr+QC8vPGFrjSOGyGECUtNcCM+ED9VDyP2Le9aM2IH5Bzw/+Hum6vIP4spmqEFT63lQtRTPl8BIqYw9v+YQ2nSR9lDEC/COlxx19ijMe2HfaN4nP8SQ/mwLU6b6PtR4bnJACOu3Jh0PPrwYoZe9e14MAiRWgHr9bUGmy7sSt9q+KEMz6Sx9J8a8P5isjOlwPjRJY99uEHYqbxYNpvYIrvdoez3sqtiCo5FeWcfG0g8qaylxBiYFyPFPW7qx6tCYQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=JUznpXPsJcIdtK5q9Rydv07nYTQINkHu9RQpzyTITCc=;
- b=bnGyglp80c5Eqbl07lEsZG2GPKWe34hAaumCsWvyQq/1aDjKrZRszypF1B/4pxgUMnw8I3Tk81et4k8r+/oi+rVfEwJqdNKCtIoOmwkYmGaaZB0oVwIDzjq6qUtTCGRTOq11gnNFoBHNe3ken9WHhx/OxZfvzyEum2NS4MvYKK/OOqrlLiw13Cc4AeMQb73u7oZFM9sceOLFF+C1hyel+I+UhnUQPNYljDn92TeLVqh8sLPWlAfmw/mLzpZmSs82mdDgYEcrysXpB4+iPTfQBFGjhGvm46L5p3bBviXTnMeeqTu5YU0FdRdStSmjiy/mbPj5sA/aggFieaS5xf7A0w==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=JUznpXPsJcIdtK5q9Rydv07nYTQINkHu9RQpzyTITCc=;
- b=cN/pFkUPEhfxpbQVCHIf5/jGbdvHlSa1TCg27dkuKHa2EI+pA1/4fzaFsaEvyQuTXvGPV6oFpUXQXRBMRSPKeCNi3NeV438Vg6GdAlEbkN2oCqHjP50BENpiSzghTokvThSO/tpAkj4FKxPyxMlf/ypiJL/5XvZivxx3yiaseM0z+lrCMvHc93JYUymVfnBS3WmwPhcRKy+DUcMoHcs81VHC5Bx1616GYUsR5qBX40xT5QvGvJA3TIT683IZi/qJhYrIdyhONkjIeEcfVC12DcPQK80NVO3BBDiZrpyhj1POLzezx2+hCO8UiEnYiQjnzDdOKieFmHf8xSfJFWm2hA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com (2603:10b6:610:bc::8)
- by PH0PR12MB8821.namprd12.prod.outlook.com (2603:10b6:510:28d::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.10; Thu, 3 Dec
- 2026 00:03:06 +0000
-Received: from CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6]) by CH0PR12MB5089.namprd12.prod.outlook.com
- ([fe80::cb31:7ebf:51e3:d9f6%4]) with mapi id 15.21.0688.010; Thu, 3 Dec 2026
- 00:03:06 +0000
-From: David Cemin <dcemin@nvidia.com>
-To: hansg@kernel.org,
-	ilpo.jarvinen@linux.intel.com,
-	W_Armin@gmx.de
-Cc: mpearson-lenovo@squebb.ca,
-	derekjohn.clark@gmail.com,
-	xy-jackie@139.com,
-	i@rong.moe,
-	marco_giunta@outlook.it,
-	ciro.pedrini@gmail.com,
-	ldemarchi@nvidia.com,
-	platform-driver-x86@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 4/4] platform: lenovo: wmi-fn-keys: ignore all Legion keyboard backlight events
-Date: Wed,  2 Dec 2026 16:02:51 -0800
-Message-ID: <20261203000251.1006053-5-dcemin@nvidia.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261203000251.1006053-1-dcemin@nvidia.com>
-References: <20261130043245.758932-1-dcemin@nvidia.com>
- <20261203000251.1006053-1-dcemin@nvidia.com>
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: BY5PR20CA0006.namprd20.prod.outlook.com
- (2603:10b6:a03:1f4::33) To CH0PR12MB5089.namprd12.prod.outlook.com
- (2603:10b6:610:bc::8)
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=Z2/tyy4X
+Received: from pps.filterd (m0148461.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6B2LFQfn045497
+	for <linux-kernel@vger.kernel.org>; Wed, 2 Dec 2026 16:03:26 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-type:date:from:in-reply-to:message-id:mime-version
+	:references:subject:to; s=pps82601-s2048-2026-q3; bh=68+SmsYhUJR
+	SSKK5JOGSWyWjxpP+w8M8bQDu3l5yieA=; b=Z2/tyy4Xx7AN+LMdKtL7YJ1bI2v
+	iv0yj1RmsJqSb8Q9+tkk5iiPFWa34KimU3R50Ik5lvi7hE7qQZbSzKVLPt+5Vtgv
+	JH2QA0o1fFV44x8NANI9LEb0y/AhIe4J82bB0sAdTA4nUX9UofTUDBrJ/32XkoUW
+	y4A6KJay3le6bwoF/DXP1rKqjNj+E/LrzWY6oqTRpZwBCR7U873d9wBkYMNUjUHM
+	ImcnLgjJkn0g0PvV61Bh/svz9Rr6fy8L5tJOGu9Rb0sniRNhtX3zc709sQ1wbBAE
+	qU0vapSp65TJlHo1RcEvszTC/CoVv1zNh/Axx4WLKfSm7tmnu2OqQy2Ztdg==
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com [209.85.128.69])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4ja2qwba26-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:03:26 -0800 (PST)
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4b9fde3044dso100056115e9.0
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 16:03:26 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796256203; cv=none;
+        d=google.com; s=arc-20260327;
+        b=A9VnJpvpE7LtY0atOL9ebtmYaiwl4Z6H/lkKZfQh9RT+zJJQJLONIEETdX3pfpcobe
+         yronTHqy1YNyJ66DZE8kRkTLdUrTfMobjMzdrTfaVja6HN8hpEyyH2gw5bfrfrJ671Hb
+         RlByMyqiZxoyZbSTC62sIEZX4jCHfd5WWfGnQoXWLV9n4Ti1K/7b1jf7epOreorgYq7n
+         UpmXIAaO3xlXR0aG6DBGRGFxqFgyctOzmneT8fOtFgpAusDU5zyG8FFQd361AHhwe8Y3
+         L90M4TEWjTQWrtBL5cncPENTlY1fi7prXcjhE/OMcH3SuYKxYXIFhjZ9hfJSyvKTrmr0
+         Wa0w==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version;
+        bh=68+SmsYhUJRSSKK5JOGSWyWjxpP+w8M8bQDu3l5yieA=;
+        fh=M/5TalFzcBVzQ41YNirTqztCcnBDURFAgiPlvcRhmsg=;
+        b=rA99FImVWO0nBl+Y3WI0WK+A2Q2acixGSdAShXyB7DWC97cWHLQSp6YknLoNrN8ku8
+         G2QwtM5j6kfMC2nhHpnrr378yj8UG/ANmMU105TkTrPvnYHSAGVVnN8FEm8KUGGF7Gpi
+         btpokqpYIcR0oMw4OE5kCh4JX20TMzClUkbNbnFxwyMhfLBY/h5XcmHhDuhzy+UembY8
+         aurNM0w9uxyrdBIpZbwCitrx+5Cmg21GeJarhHMpJ9JU+PhskfzXjxkw6nB3BZOHTsee
+         gY0M5gP0gnCDx77zT89tLCs0IO4zmAHBAswLQpNh5lNK9eWLS+7pBYxZTH7P/kHt4WST
+         7u7A==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796256203; x=1796861003;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=68+SmsYhUJRSSKK5JOGSWyWjxpP+w8M8bQDu3l5yieA=;
+        b=v5HeJv81KkIEofEf9H4e+WbD6v3ER89tqHsTDC45tISTT2Om8uUzQj0jL7h/1yTJWz
+         IbGlIMI8Iq6+OpXjhLOdPNSFeVc7egDNoSkmyy7Voxwz9yESkVVILbdtMNQB47rEZgCZ
+         2bxmN98wjgeWxNIJY7Sm/SrNRQzwWJNE6O+kHyWDIP9+mRPL5vxHmh0Ka68e7WOIRHhV
+         F9hfy//ZLPUHOlXfC5wEvyMHLdg0yROUcEzsYqGt9YygetcSaNIfL7XgbCboOvee079l
+         ome4RfrR8yvzemvuaTPn8GWi8ASxjvBcwD+CPM3TcWwBtk9D6TgfbwCwR9HJEq9sIrha
+         XTqQ==
+X-Forwarded-Encrypted: i=1; AL+hErGAoOuuULGs3013bpgf5F8264rGZxHOa3hfRYBqH2L0/kXkVPPql6yJ6QS/IZ7Hf5JJRBEb6IHDgjyV8Lo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8ml+m73Md//vmCQbQ2hPqSZlviwmAsRLR+rDx0z88zgM5ZR3ed
+	hI1un/HziMsFmM7DuGmwzZyY3ii2v/MolziG1bIMdjqYhYPmD77v+tUGy6wEwGiPeHsqFEMIoGZ
+	I/8nM4/8c7Qg88wt78svC/MNXRV9djYEGRC7Q31UcwrrM4VvPpZpLHYsKr4A9v7FVJQtko5lTqn
+	WbTIvpToCfrmed4H3xAxecjOi5Sd0hHvRQZsiKq+4=
+X-Gm-Gg: AZFdTZc7iRZbHojYKdV4ZLz700BG3IfZZ6OgSNglVJacVLBQRfR/6jEtjPwaLyCEdem
+	qP2feP+0Uf7hGsDN76fQOg9zES0OouxJWYSq1imtdM0vRuMiPQTzlbtC9psITagp2ike7AhDXnW
+	o03GflswBrdXJsfzIZmM1jCNLJhvOYaEnu4KSdv376/R6KrLmyzrwHQE9YsHyQHjKdwtjPPWxio
+	O6J2NeUFPUIKOhdnQiCwbaWV7xtKpxx
+X-Received: by 2002:a05:600c:1d0a:b0:4bb:840c:72f2 with SMTP id 5b1f17b1804b1-4bb889323a1mr809743795e9.25.1796256203656;
+        Wed, 02 Dec 2026 16:03:23 -0800 (PST)
+X-Received: by 2002:a05:600c:1d0a:b0:4bb:840c:72f2 with SMTP id
+ 5b1f17b1804b1-4bb889323a1mr809743375e9.25.1796256203305; Wed, 02 Dec 2026
+ 16:03:23 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,114 +111,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH0PR12MB5089:EE_|PH0PR12MB8821:EE_
-X-MS-Office365-Filtering-Correlation-Id: e1b1dc24-65b5-4604-1cb9-08df50d0ce7d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|10067099003|56012099006|261021121427099003|261021123027099003|261009223027099003|261102123227099003|261026121527099003|18002099003|22082099003|4143699003|11063799006|6133799003;
-X-Microsoft-Antispam-Message-Info:
-	UyJJdAXyiS3XRJsPwrgOeqYxf+GkOOLSUliI1yYpBxwIZUXyrXU01pee7xeEkYRXtsNrO7UPPxCL/JclsK8PpgvfMnbIp9yniVfTFXVAHukUNPW0WzkxEecUH3DVskBH7Ut++YXPyt5kkCu0odyIjDVFWkGYr3sSD1ZFgrOrQpHR9p+N16GtJDINvKtiRG+S866RQNEd8iqKKHhs2RfE+qLQaVRteNBbhWQMpP1/8cd8fHwv0UTyJ4Z5/p+wLm3peTSEkc/hdTKD7WHj81oDbQLQ8UtndWB5UL9e9GXkdlJk7fjDeLOeJxwWm3n+TUNSHSrHj/WHDtheMT3XcdrCZ99cZZjKAqg+Zoq6bvKlx4zvgbs2/12m09EvytGrWawBj0W+As6q4UPopaz+M0NMho1F3xCRTujbzymUDQvbJj+BlxkErKp/Bc7NmDwFO54ZVlx8EaMMd45SeYxWvPY5t59Webm3WH+CV2qEHwj692oL8L1zGinrgmNHxGGJNltAJUqDsDJYi375t/50od556ye9cIiES7t/yirmGWVEZrB1ooPKmyPvfAjlM8UnTZs2viNjd7PCfk/wPHTg0yEtqpHvmw9e3SY8XA8oj3PbhNKzuZRwSrFzSdYtTfLfAzmZybYp4VIUERp54PU1sNzrrUQjlz+1xLn9mWo+2qXcbj4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH0PR12MB5089.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(10067099003)(56012099006)(261021121427099003)(261021123027099003)(261009223027099003)(261102123227099003)(261026121527099003)(18002099003)(22082099003)(4143699003)(11063799006)(6133799003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?q/XH8h43I0ZIcYdsUmh1gBcRDjJBJQu0/7Dfbp9NWjF07F7Ff3bbmU0Mz7AZ?=
- =?us-ascii?Q?jdnpculA5Zfd/MDMi4N/uqubVk7VXQBA7Jc2MKCIFvulpZuV359B642ahYfa?=
- =?us-ascii?Q?Oq7fI6fAT7Kcq96Lzdgno7QenwcKqqatM5AUqmiNR2vctUGxvENtIPsmSTiR?=
- =?us-ascii?Q?CLGfbuU4n5hra9ex65jNzPexaFtQZ4TXb61WA+C55WnmCaBk70u2HSt/ipLt?=
- =?us-ascii?Q?AqjnZ7sFPL8aNiBFLaiTtHc5tyMRcyK2fQsi6G/5zwc5dlMdi0EM3avloZFN?=
- =?us-ascii?Q?pHegDyzAqlARivR0cdzE6E4KqBhNs8HE2UFNVrTa29kUuxoiDzyjc/HO5sId?=
- =?us-ascii?Q?rvJCRxvUqNsiGsIk9bWRePvSkKbn3eQhzVkWdtRQlKmGjmhRCs98QwxpB7k4?=
- =?us-ascii?Q?6wUlwvTYxwZ5zfYGweRyUbvAVjAX9lK1zT9jZ1qwHolZxGMpU2Qosf9r1dsD?=
- =?us-ascii?Q?7a41ZvJ6rSXlViA2lYxNB3/GU7TIbpReVKhMGf15M54JpJasZa1o9nwZ9miH?=
- =?us-ascii?Q?2/yEigV2WkWxgwf2CC9blcw5kRzx5SaL71SbxbgqC58bEyFvgwbXpUWEi6bv?=
- =?us-ascii?Q?uKQFfRk29YiXLewUoUJBZesvxmEjlYtYZZywuk2bDLWjB9sGb6mivpLb1/MG?=
- =?us-ascii?Q?6v7Uu+V1rnYJxWySihPZqXjJCZix/LKlWT8ZsfeKvOnGBvRwtGk6etef+pj9?=
- =?us-ascii?Q?CW2FwBQf2XhieLPrExTtnTCdwe4dACVWESziShWdZo7JqqdtRtuzB9WSd41j?=
- =?us-ascii?Q?zDK/xYTeQ9sLxEeO61kNqL1sngnMPLzUdFbvuHXdDZ5GWLGBFjCyoPwILfl3?=
- =?us-ascii?Q?iOG9V3GFXXV/pLFb3NVnmdTMwtuQ+7EEZY8rYsk2L33IlxOStZdIbuG0lLcq?=
- =?us-ascii?Q?zqpe+H5ttw50bjgmySgngk37Z76V4Q6VFKt14poREtyCPNVanCUtDcUOwISX?=
- =?us-ascii?Q?dUjzLy1LNSU5nsdisCzpvf7A8URjAb5rzOOumUaG/ePMHL50Ejo39Sq9Fugp?=
- =?us-ascii?Q?BEOIuEoC10lJdYecQgPKnH/kNdBm8G5KezVEF7kTDnHMhrlTjQ8P0TZzEh85?=
- =?us-ascii?Q?iVSqeqiY71IdWKcVbdxVMNqGrqe92EsMTgJELhI3b7JO/MMpQWdYziej3VF5?=
- =?us-ascii?Q?NFYf+eVhzZdg0wF2RNmoca5wxSpAU9PvKiFK7ogDgEfEqXFQ+4B7VrURT7va?=
- =?us-ascii?Q?TbF7Kzezoovcd2ApNz9S/vqNlaqwlbuWcjOJmiQaV3+DDK9nUFlP5aALkbNO?=
- =?us-ascii?Q?OCSpmSTg2qkHrp/iRuoAuo773Z2z/iA/U4H5RkBpEzK18aasVoAXJ2efy/uI?=
- =?us-ascii?Q?jR1n+3SjaDCqozsTBBRUJwDgB2WxS9FLTpF2AqBijrDDi4wIqb1m3qNgMqGZ?=
- =?us-ascii?Q?UbLy8SO7YPRMdDvLaw7bwdShv996jb8IWoEId3L13izFTgXXefQNFUH5Rgr+?=
- =?us-ascii?Q?gFFvjkHgJxTojxd+F/5bl9i8G+amGwAm2Qqudex3IiOlDB1jQVZQtw2tbzDJ?=
- =?us-ascii?Q?JaYFyvlIOyP7uvyfmA7bHDgCf6LiM3le652AfpU8fe0zJYHd5uNbPEa7zOrc?=
- =?us-ascii?Q?H/vzuAch3sUUr7zJ0xLIMj8KCJ//UeFI+ziL4f5qMRd3jNAjz14M0zxkJ/9/?=
- =?us-ascii?Q?P9cDcIwPF6ibqWN73JAWNEhN/+7YaOWgRjtTZ+xvIhzPTLEc7oOLO5fR1qrM?=
- =?us-ascii?Q?MDov2QT/xDhgcMdmTSMKr6SQ7KNxb3G3ZQ0YKDNUydJZ6T5RaFc3rAx/bDBh?=
- =?us-ascii?Q?xBTM5aSbBg=3D=3D?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e1b1dc24-65b5-4604-1cb9-08df50d0ce7d
-X-MS-Exchange-CrossTenant-AuthSource: CH0PR12MB5089.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 00:03:05.9389
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 9kzpgA4eDUqgh/Z/TNAFHVKBvYW3cOeQLdfhfC2I22Jp1iv75dQx5p9Z4BkDfWMCSYBviVgw6HlcDb3cTmxRUA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB8821
+References: <20261124221758.3230929-1-toddfreed@meta.com> <20261124221758.3230929-3-toddfreed@meta.com>
+ <87h5h3irxp.fsf@all.your.base.are.belong.to.us>
+In-Reply-To: <87h5h3irxp.fsf@all.your.base.are.belong.to.us>
+From: Todd Bert Freed <toddfreed@meta.com>
+Date: Wed, 2 Dec 2026 16:03:10 -0800
+X-Gm-Features: Aa3M54oYj7iVFfiuuHNSBlwNLmHRh-NNBUhtXWiafhykcccHIn_N_5X8s-wl1m4
+Message-ID: <CADh2yMw2CgaPzcFcM4in5HHD0FPKWBP=gjPjGg4bu5AKrTUZow@mail.gmail.com>
+Subject: Re: [PATCH net-next v3 02/12] psp: take the psp nexthdr from the
+ packet on encap
+To: =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@kernel.org>
+Cc: netdev@vger.kernel.org, "David S. Miller" <davem@davemloft.net>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        Boris Pismenny <borisp@nvidia.com>, Cosmin Ratiu <cratiu@nvidia.com>,
+        Daniel Zahka <daniel.zahka@gmail.com>,
+        Donald Hunter <donald.hunter@gmail.com>,
+        Dragos Tatulea <dtatulea@nvidia.com>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Jamal Hadi Salim <jhs@mojatatu.com>, Jiri Pirko <jiri@resnulli.us>,
+        Leon Romanovsky <leon@kernel.org>, linux-doc@vger.kernel.org,
+        linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+        linux-rdma@vger.kernel.org, Mark Bloch <mbloch@nvidia.com>,
+        Paolo Abeni <pabeni@redhat.com>,
+        Pedro Tammela <pctammela@mojatatu.com>,
+        Saeed Mahameed <saeedm@nvidia.com>, Simon Horman <horms@kernel.org>,
+        Tariq Toukan <tariqt@nvidia.com>, Wei Wang <weiwan@google.com>,
+        Willem de Bruijn <willemdebruijn.kernel@gmail.com>,
+        Kuniyuki Iwashima <kuniyu@google.com>, bpf@vger.kernel.org,
+        =?UTF-8?B?QXNiasO4cm4gU2xvdGggVMO4bm5lc2Vu?= <ast@fiberby.net>,
+        Qingfang Deng <qingfang.deng@linux.dev>,
+        =?UTF-8?B?VG9rZSBIw7hpbGFuZC1Kw7hyZ2Vuc2Vu?= <toke@redhat.com>,
+        Shuah Khan <shuah@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Shuah Khan <skhan@linuxfoundation.org>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Matthieu Baerts <matttbe@kernel.org>, David Ahern <dsahern@kernel.org>,
+        =?UTF-8?Q?Jonas_K=C3=B6ppeler?= <j.koeppeler@tu-berlin.de>,
+        Hangbin Liu <hangbin.liu@linux.dev>
+Content-Type: text/plain; charset="UTF-8"
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjAyMDA5NSBTYWx0ZWRfX54HSlbMmQvu6
+ bcLz0ruoLqQAGyAGAJq3MW7vRwmGnmC0Kxoo/M1wx+wZlyapggyC78fHwam25cfH7OuSSErrL4y
+ 2UHvF1Gdhsum17A56v3qHPiAxdvJyIc4JnTDXxtaSoBzqh7s3+2gHHU5WQeROKnNDrj6ksYLKpI
+ hCKdxhm2I/MM4GQHLZ9w4n4yeHUfRvnF1ek/fET/DjibsMputZuz237AelTOFcrHnAvv5OhU2rX
+ NGpnwL5A5ODYUTC8gjgDLcassqyapZlTb1cgjgWN5sU6cc0/Ig8thzmWOjfQQo6D1M9cO78a0zo
+ 4GMZ2vlTywabfc4U6IB+fg6EZWgWhgiCoZpgOSAQizZ7tI5X2159LgWNYIo7tYWr6RVFsyiUEZY
+ PfCmvW5XnANGQFxU5S38tXD+iz/J0Op7RF27Z32cfaH+4DzO9spM/uvuLaV8S1SqCQsrvnCP707
+ kUfWhqLGifY6hbr8o3Q==
+X-Proofpoint-ORIG-GUID: i3wEUtskidABObLJOGKkiCf1QNlG2I2T
+X-Authority-Analysis: v=2.4 cv=dK8zC+Zb c=1 sm=1 tr=0 ts=6b10b1ce cx=c_pps
+ a=Ech0Gv1thIkdqUNjVc2Ehg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=7x6HtfJdh03M6CCDgxCd:22 a=03ozwUkBphtHgyqjj1sw:22
+ a=XEh3hdKRZFx7iLl6bzsA:9 a=QEXdDO2ut3YA:10 a=cZgK7WzY9ta9U-6s7oqD:22
+X-Proofpoint-GUID: i3wEUtskidABObLJOGKkiCf1QNlG2I2T
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjAyMDA5NSBTYWx0ZWRfX8JClj5KNuOu1
+ gVcIIrVdUvuBOv/UROob8FpBNTxaE3gERLDT/FzBcHA0kvrSNEoCnRDYUsqKZIBcr/7puGSWjiX
+ jb6TVbgCzk8jplPRjuP/iYQzOassGkc=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-02_06,2026-12-02_07,2025-10-01_01
 
-The keymap ignores 0x19, 0x1a and 0x21, which the Legion Pro 7 16IAX10H
-was seen to emit for Fn+Down, Fn+Up and Fn+Space. Marco reports that on
-the Legion Pro 7 16AFR10H these events do not name a key, they encode
-the state that was reached: Fn+Up and Fn+Down report the new brightness
-level (0x18 off, 0x19 low, 0x1a medium, 0x26 high) and Fn+Space reports
-the new lighting preset (0x20 to 0x25). The three codes ignored today
-are "low", "medium" and "preset 2", so the other seven still reach
-userspace as KEY_UNKNOWN.
+> Wdyt about adding a helper that does source port selection here?
+> Then pass that sport to the psp_write_headers (unused argument btw). The
+> block in the header writer is then just uh->source = sport.
 
-The keyboard controller handles these keys itself and reports the
-brightness on its own HID interface, so none of the events carries an
-action for the OS. Ignore all ten.
+Yeah, this is a good call. I will also clean up the unused sport argument to
+psp_dev_encapsulate(). Coming in v4.
 
-I have no Legion to test this on: the codes are taken from the report
-linked below.
+(still looking into the perf questions)
 
-Suggested-by: Marco Giunta <marco_giunta@outlook.it>
-Link: https://lore.kernel.org/r/BYAPR19MB229323713AAFB68EC5D8443EFC402@BYAPR19MB2293.namprd19.prod.outlook.com
-Signed-off-by: David Cemin <dcemin@nvidia.com>
----
- drivers/platform/lenovo/wmi-fn-keys.c | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/platform/lenovo/wmi-fn-keys.c b/drivers/platform/lenovo/wmi-fn-keys.c
-index dc5749be7d83..3710b2232fe3 100644
---- a/drivers/platform/lenovo/wmi-fn-keys.c
-+++ b/drivers/platform/lenovo/wmi-fn-keys.c
-@@ -71,10 +71,24 @@ static const struct key_entry lwmi_fn_keys_keymap[] = {
- 	{ KE_IGNORE,	0x02 | LWMI_FN_KEY },
- 	/* Esc (handled by the firmware) */
- 	{ KE_IGNORE,	0x03 | LWMI_FN_KEY },
--	/* Keyboard backlight down, up and effect (handled by the keyboard) */
-+	/*
-+	 * Legion keyboard backlight level after Fn+Up/Down, handled by the
-+	 * keyboard: 0x18 off, 0x19 low, 0x1a medium, 0x26 high
-+	 */
-+	{ KE_IGNORE,	0x18 | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x19 | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x1a | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x26 | LWMI_FN_KEY },
-+	/*
-+	 * Legion keyboard lighting preset after Fn+Space, handled by the
-+	 * keyboard: 0x20 to 0x25 are presets 1 to 6
-+	 */
-+	{ KE_IGNORE,	0x20 | LWMI_FN_KEY },
- 	{ KE_IGNORE,	0x21 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x22 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x23 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x24 | LWMI_FN_KEY },
-+	{ KE_IGNORE,	0x25 | LWMI_FN_KEY },
- 	/*
- 	 * Keyboard backlight level after Fn+Space, handled by the firmware:
- 	 * 0x40 off, 0x41 low, 0x42 high
--- 
-2.56.1
-
+-Todd
