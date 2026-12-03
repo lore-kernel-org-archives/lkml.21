@@ -1,89 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796327918;
-	b=fZHOkL3S9TCuCdJPoHsT6qVQV3ybVU0usva3RTYDOSfvHe2LmtdzYqDMuOBf6HJwjJjq
-	 bhcWu7A/PFi4ar3SGGSZ4hbhIkWKo1nPhjkDkqxjrdlLFLOHM/Cev/X0bVejD6T9FI/Xy
-	 txe1kIJZulvo7ubEOf8PRzAcBhw5KDScF9/GrVTK9Vm75HDMy/pt7xOgOgjBnevUs0gBe
-	 IKer3IFSsNLzdnZZ7Ze0y9hrQVdJ9jvT8S2F3Txjk/CZ5svPKnUcsmXq04c/Ff7tNNyCH
-	 QzT6cfztkXFlkC/YTZk+MwkduV6TVE5UVcX/dW/VKixIjsErZ3buHh0qgJExebjnWbw==
+	t=1796327933;
+	b=JdMJfVdfWZbGro4ISvvIzXrNAulqeEfK0mMqkzo9dKWJuz9ugTH2NkRHyTmwwteGaFhk
+	 mYkYwN+K2dF31W6LtBQY1KYf4tO7BodnnHkSiHuLE3GbUgyO3dXBp/X5pVHM0gR5pp4O6
+	 ZfvLPr/64Heh8uv0jyDnGjLuuUPr6boDwf3f51X1/Zorp13V4tsCHAqlRDGYTcfl2B5mf
+	 RkVLMIMC9n/Wxc9xgB3ROg90wEb6PfG0CjKetyt+u8ikcrjs1VeiUsRQEPTq+hviEiNXf
+	 yGJNH2OcpraizH+yiJFTwA57DT2U42BnyfAlj9lck4ZvgH+6MHqhC50UqZLGfnoy8Mg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796327918;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796327933;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
-	b=2zK1GwT5GaPV+yiegI3jo7pzSdYu7mnXAQno/tlBAXNHmdWmGqi4Z+WRgovIQv0lK42q
-	 AdrzPsfN0DTDSfQF06YGun9T2I6LMEPQ5/109+DriytfkSN/aen/wKlQDVadpdwEADorz
-	 pmfrLwfDHZkL/tsMUMfD79VQ+xBqMtKo/XJJExcRWLHytL8esJ2IGQS0ifH+G3TrAG/mx
-	 BYPx2F1kAbYMJsPMzEGSLZBvxvNu6eKZZDKLbH/4rikU0P8Wqmlh5ltq7NpNYjeBG1kpd
-	 JbTbGjTdQuiukabbPhMhqVsUskWkmuEsy744X26xr17Z9IL5A/4zki7zzKBGeYP8B5g==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=w9vvjx0OjpMe5bc6rB1sYQurwJJxH2evOlpzVmWM8Ms=;
+	b=uDPavvVmz/ulPXtmpGRjMowuJzoRLxZjiBvdNuKsGhbK1DpsTPPCl59ND1YW5dSAmbyC
+	 hmfEVEddTv9koxJqU9ddEaZPWuV5E9xK3J+jrUCUrIh/8XLI+NiIoqFNWOXb3dXCrjEXu
+	 pq9KHWpfHUpTiecmhrTdCFeH2vtUTwn7vXq/pxnLMn/ZtMFwtQR2ZJAQzB4xDDe9RofsE
+	 AlDCmW6nj8/SS6jy2t6s9rgnQf9zfM64SFldBpcSG0K4zHZgikpdekL4Cv4a/Qp1+aseh
+	 N9waP8MjI8NmFfQ5LA+HGoklIcu/vUYtHy2fs9tH1aOctD0IGcsGUQrG0DrpPwT1DHQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DMyCehdD;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPXB8vWe;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B59E4606A684
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:58:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B59E4606A684
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 756ED606A695
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 19:58:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 756ED606A695
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=DMyCehdD
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bbd2c5931bso1099185e9.2
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:58:37 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oPXB8vWe
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5ade5e0c1so310832c88.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 11:58:52 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1796327916; x=1796932716; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1796327932; x=1796932732; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
-        b=DMyCehdDnXpJhDm6DD36PrrHbshCUfUmU+5ehGwkrjm4xkG+kDnLAUrTgNkMn9Vg7c
-         z1b55DIOCiR7sOQ6l4u26Qulk5HMI1G6I9uJneGEebHfy8lMvtZ6x3o9wTXOEQyzFykZ
-         /V7GPIjrsIjJ+wOOWWGHsR3MW6chqoMvdoEneQamzpcWOjE/DWiorsPFwXMJDXeOLhLz
-         CMw6xnB6e3mn2ww1LRea6yalI+Whygl56Ri8ogFWuAHrt2+NSfBRsasahAZc0t15oXug
-         4Daeje+FDHbcDA6iw7BdbDaUy6f/fnm8xEwraVQCUtlL6QjtN7LlMBOWEuG6Ygd0j+h1
-         phlA==
+        bh=w9vvjx0OjpMe5bc6rB1sYQurwJJxH2evOlpzVmWM8Ms=;
+        b=oPXB8vWe7ooKZwSPqvSGkpNgikNC9hAtl2a7rOehUDAFxtQ+gpzaCHRTlyHEzbxx+z
+         R4g3TNtT/0SnA+E7tJKB1KU9/uc0Rfa+lQcx4J1oMSTDk68oatd7J1w6oPGjnuoR/lq5
+         T9CRgrztn6/b0ff38+eWpbfqs/NcHR0EYF8L0uI/nAoH5xBkCCWEd3o8x1Tj0zBCPZTh
+         vc+mObo5lVFnddn83ZlJMlVBiiddeWdirApOjcn5VjXg/c1L3q/PjfkdbJoUBi9CA3Io
+         NVyS+TPJEHUICa4wQ20utn13DneG5xMshBtjYYJqfEAi5X8Rb6aHIHpqHWY4c18206yn
+         /ckA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796327916; x=1796932716;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x6xFtZVO4uJw/SAo7PiL2YIOxM2d2Bps7aCrIUympPc=;
-        b=J/emgZiFPN40DeRaLKF4oXBs2VrAha9qc9EvouBWP+3nRxG36JoQZQLIOqdTXCdSaN
-         Il3KOGy69bNoOS+lUR+wAA0hsY2PQh48iuygZBVhrpxFoa+kfYGWBSX/RYPHw9umZNNd
-         rkj27o1oEsJGpLytfYnOndUGjS1JDGgihMUxVcBqLis/S6FjlgcG8DCh1SUShiazRfgv
-         WkftWM1BFndbABajzHDZtx+zaGK+WoG/grPZ1sYNH+5PoJUxOviGKg4M2NQyZFSlDVvH
-         pOYT3x6Ge/4BuxCnfdYzlrCMQ0xaWslWdwZlOXe8N7A0+DP/tmX2KVavgaRSQIt4etG3
-         pJtA==
-X-Forwarded-Encrypted: i=1; AL+hErEfnUw66oeafVLCSqEe8vOHiRTyiTfP1HEaoaTYp1+Ic+g6AOL/y/7k51NAdM4scPzNA/dEuAn2raG+e0I=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8xSfpqsKQSFLBhYlIiGWcfySHOw42rX//RHcIQGFGu7M3nVLHx
-	aRPw3xsorcRLkod1DSTlr6XzuVrOphCsSBE32BFAh3LaYP+X0iDaUR1oAOVJfgQyJis=
-X-Gm-Gg: AZFdTZfoqRxizGGePQB7hSKpC9USz0qHHg1gEFNFWaGr9FRE3M3yjxBocq1h2Y5eHem
-	w7POYqD6UJReYdu4IM6altfzH/YQwquPKElTsnO12DEKJ+nLXkyRpIkqp31IVIIrEdua6ALgY4Q
-	PLX7qMXiA0kj6vGYZVWs4EAkJVvy31aLKg8rg3ziTdIX8gi6QFg30weaq/eWm2ccymDDGUTClrM
-	ad/hWKWa5tjL/fPMy/9nJFMDx1g3fWzi1FQNzDnd3PtV8QEAwzwM58b/1LSAmYBMASbMFoeeUno
-	uzUr073tzDWX8En4JrzYxK9KzYyl4xohmBZfa724jILlH5wglZSDtPIQcESFoIlU/BwY9el56T2
-	yie7kqdk23rz/wI9W7nFBvZLfWgKFng9Ccfslvupe7Pw1PRF29+ecpZqosrmr+J80JMHJ/lgrQs
-	QK6gIa6wt+NnAFe3pY5vm7+mWjb/Ll1Qjnl6gge3+sOqFbzTXSXdS2+GzlMqCwkjeU0gb0S4g3r
-	sgn6YoyVhV64KD2wlDhGJ1D3SRA+2L/JlbrlpcMdibGrFDc18314Er8hIhk2mtwvT+wxXQt1I8N
-	cNSUYQRpAu/1U4HbMZaVqAOBkbZbfmJOFrW8bWqg6JkrxMXnkZY=
-X-Received: by 2002:a05:600c:a086:b0:4af:c210:5b3f with SMTP id 5b1f17b1804b1-4bb88817ef1mr906166535e9.24.1796327916287;
-        Thu, 03 Dec 2026 11:58:36 -0800 (PST)
-Received: from [127.0.1.1] ([2a01:e0a:e50:3860::e1d1:d182])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbe00df154sm109336975e9.14.2026.12.03.11.58.35
+        d=1e100.net; s=20260707; t=1796327932; x=1796932732;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=w9vvjx0OjpMe5bc6rB1sYQurwJJxH2evOlpzVmWM8Ms=;
+        b=0Wuu52KpKXj+WQaxg9eEPOtEDAm7VCyB8kbsq1kfiG21uiRliTzvacDevSI+NUbeVn
+         dVE40x3tqT5dq3qX8/aFsGFVSM94PqFQAPjYob6erQWhXixwuRlb46cVRuzln+qddrw8
+         iMsiN/i5DOyCZ2OPNjixVp20G/300DNMt8udBHwCFD7ci/fXQvmQSV+GoAY2xohFG53o
+         xEOvBE7K8bFCyeaukNxwHarREBrDQg8eqxjK0evZSIvfJIdMt7YmOPhsdZGpirripq1D
+         bNcFMO/fPLwtfEkCydCuEz8oPPiIWRDLd2AmiyDtIYPIkIJ471mBqrN5rhE2O5g//j2z
+         IRDg==
+X-Forwarded-Encrypted: i=1; AL+hErH0UuwYp6KyT6qpA+jSeq/Ui5s7I57nmQ9VgTdtBew8Cl+F9moWJyx0hj3o6CgyFTadyDmMajNZVIDGnVI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+KAOCZVJXw/9+e31tHs7r1Bvo+sN6qBzNR/e6kGk1qoCjlkUcR
+	QL/2JvIu5Dhv6ju0NY/DUFuIbtNp9BYLux0XJWxgkM/zJOmJCVnKt4g4
+X-Gm-Gg: AZFdTZcrpZXrP95zfUCTEDFPSYKepHJ2Y3G/LxsQ3HgVqFQ365PlP3bG990dWQB1Seq
+	UzKhG4PAOJljDM58jBZWp82LHs5lYLewtyDtQDxsENaKOGz3AxWQPAntzINTzsAiVN98RR9dwHu
+	PidL2X3eu265xGXPPzyY9nreeNLa11K+UCQpZHSPzlR9voRCSJCUDT0dEytP+5qrKazNXT2wthi
+	+np13FjpGw4vBSU6908Oh28WCTu63nxLOlqURk3cfCkXXM8QPwBDNqxpfeSESqnqSirlMMwYodH
+	Zq+DL4tdZUHA8bFLgd8vs8DXR/xzDg4lbecB8gXsZY9Uu0L887rRNoq0LYowk3AU7rs6nfQn/K3
+	krgKko+MyKV/Kdu/prqdFULYj8VWeV5EEj3+tQfmYsWQzzSMiMjLZCJLDQenR51WjW6fKlVYQ6+
+	C6c1hldyFp9CdFpczHtzIwLaXyp32Qj3I9FhBtZ8YTR06MIjiPYi31QZwW4Mc9/NTfrF7w4JbDu
+	i5r7/8setKTexSVK+Pt726cvW3pLz8MkfAM/P4dWuAoALBNVLzVX4rmA5S78QiGIpm9h24z7ciK
+	OS7tHma6+M9IdkMLAwFjCL1JTUrBLwdO/hB6PSxBEWy59lln+qOtZk+DGh6rYud8Ow==
+X-Received: by 2002:a05:7022:b056:20b0:1b3:ac53:da84 with SMTP id a92af1059eb24-1b5568e371bmr47663789c88.32.1796327931396;
+        Thu, 03 Dec 2026 11:58:51 -0800 (PST)
+Received: from 6610b1a2ef46 ([203.116.140.24])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b5d6455949sm327613c88.9.2026.12.03.11.58.48
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 11:58:35 -0800 (PST)
-From: Guillaume La Roque <glaroque@baylibre.com>
-Date: Thu, 03 Dec 2026 20:55:52 +0100
-Subject: [PATCH v3 4/9] drm/meson: parameterize the G12A OSD color matrix
- setup
+        Thu, 03 Dec 2026 11:58:50 -0800 (PST)
+From: Hang Zhengyang <hang.zhengyang1010@gmail.com>
+To: Waiman Long <longman@redhat.com>,
+	Ridong Chen <ridong.chen@linux.dev>,
+	Tejun Heo <tj@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+	=?UTF-8?q?Michal=20Koutn=C3=BD?= <mkoutny@suse.com>,
+	Shuah Khan <shuah@kernel.org>,
+	cgroups@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] cgroup/cpuset: Update the parent when a partition switch adds CPUs
+Date: Thu,  3 Dec 2026 19:58:42 +0000
+Message-ID: <20261203195843.187930-2-hang.zhengyang1010@gmail.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261203195843.187930-1-hang.zhengyang1010@gmail.com>
+References: <20261203195843.187930-1-hang.zhengyang1010@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,102 +104,136 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261203-meson-g12a-osd2-v3-4-2cf76729b5d5@baylibre.com>
-References: <20261203-meson-g12a-osd2-v3-0-2cf76729b5d5@baylibre.com>
-In-Reply-To: <20261203-meson-g12a-osd2-v3-0-2cf76729b5d5@baylibre.com>
-To: Neil Armstrong <neil.armstrong@linaro.org>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, 
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-Cc: dri-devel@lists.freedesktop.org, linux-amlogic@lists.infradead.org, 
- linux-arm-kernel@lists.infradead.org, 
- Simona Vetter <simona.vetter@ffwll.ch>, linux-kernel@vger.kernel.org, 
- Guillaume La Roque <glaroque@baylibre.com>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796327911; l=3454;
- i=glaroque@baylibre.com; s=20261019; h=from:subject:message-id;
- bh=CSk6fkUMQbzZ+tyHMEaxDS4cwS6wCf8N/BsIr7ZcG/g=;
- b=mKsMMeItudcj1GkT74sJnL7vIYkzmEbCGbrl9m33he76dbWatXea526BLd2iYsRZb8wuCcxUk
- 0WkFf+AkxhTCjSrsrFfrJU/6s7ymFYWR+RffOaTtPn5cYcknnyyk71d
-X-Developer-Key: i=glaroque@baylibre.com; a=ed25519;
- pk=nMpSg4NT6M6q143E089emouMc+MXpHO9CWmnEUfjhjI=
+Content-Transfer-Encoding: 8bit
 
-The OSD wrap matrices have the same register layout at different bases.
-Select the base by OSD index so both RGB planes can share the CSC setup.
+When a valid partition is switched between "root" and "isolated",
+update_prstate() updates isolated_cpus with the CPUs the partition has
+and then calls update_cpumasks_hier(). That recomputes the exclusive
+CPUs of the partition with compute_excpus(), which leaves out the
+exclusive CPUs of its siblings. If the partition has no
+cpuset.cpus.exclusive and a sibling has released exclusive CPUs since
+the partition was created, the partition gets them, but they are not
+taken from the parent, or from the top cpuset for a remote partition.
+update_cpumasks_hier() does that for child partitions, but not for the
+cpuset it starts from.
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
-Signed-off-by: Guillaume La Roque <glaroque@baylibre.com>
+Example on an 8-CPU system:
+
+  cd /sys/fs/cgroup
+  echo +cpuset > cgroup.subtree_control
+  mkdir A1 B1
+  echo 3-4 > A1/cpuset.cpus.exclusive
+  echo 2-5 > B1/cpuset.cpus
+  echo root > B1/cpuset.cpus.partition	# B1: 2,5, root: 0-1,3-4,6-7
+  echo > A1/cpuset.cpus.exclusive	# B1 is still 2,5
+  echo isolated > B1/cpuset.cpus.partition
+
+B1 now has CPUs 2-5, the root cpuset still has 0-1,3-4,6-7, and
+cpuset.cpus.isolated shows only 2,5. Switching from isolated to root
+instead makes two load balancing partitions overlap:
+
+  WARNING: kernel/cgroup/cpuset.c:919 at rebuild_sched_domains_locked+0x4f8/0x890
+
+The same happens when the sibling was a partition root that became a
+member or was removed. A remote partition also triggers a warning in
+remote_partition_disable() when it becomes a member later.
+
+Take the new CPUs after the new state is set, as update_cpumasks_hier()
+does for child partitions: with update_parent_effective_cpumask() for a
+local partition and with remote_cpus_update() for a remote one. If the
+parent can't give them up, for example because it has tasks and no
+other CPUs, the partition becomes invalid.
+
+With this patch, B1 gets CPUs 2-5 in both directions, the root cpuset
+keeps 0-1,6-7, and cpuset.cpus.isolated shows 2-5 when B1 is isolated.
+
+Fixes: 2a3602030d80 ("cgroup/cpuset: Don't invalidate sibling partitions on cpuset.cpus conflict")
+Cc: stable@vger.kernel.org # v7.0+
+Signed-off-by: Hang Zhengyang <hang.zhengyang1010@gmail.com>
 ---
- drivers/gpu/drm/meson/meson_viu.c | 32 ++++++++++++++++----------------
- 1 file changed, 16 insertions(+), 16 deletions(-)
+ kernel/cgroup/cpuset.c | 41 +++++++++++++++++++++++++++++++----------
+ 1 file changed, 31 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/gpu/drm/meson/meson_viu.c b/drivers/gpu/drm/meson/meson_viu.c
-index 2716d970fe8c..f618e6ba4731 100644
---- a/drivers/gpu/drm/meson/meson_viu.c
-+++ b/drivers/gpu/drm/meson/meson_viu.c
-@@ -78,32 +78,33 @@ static int eotf_bypass_coeff[EOTF_COEFF_SIZE] = {
- 	EOTF_COEFF_RIGHTSHIFT /* right shift */
- };
+diff --git a/kernel/cgroup/cpuset.c b/kernel/cgroup/cpuset.c
+index aa82080dd1fa..bc5b0fa5199b 100644
+--- a/kernel/cgroup/cpuset.c
++++ b/kernel/cgroup/cpuset.c
+@@ -1909,11 +1909,11 @@ static void remote_cpus_update(struct cpuset *cs, struct cpumask *xcpus,
+  * update_prstate(). An error code may be returned and the caller will check
+  * for error.
+  *
+- * The partcmd_update command is used by update_cpumasks_hier() with newmask
+- * NULL and update_cpumask() with newmask set. The partcmd_invalidate is used
+- * by update_cpumask() with NULL newmask. In both cases, the callers won't
+- * check for error and so partition_root_state and prs_err will be updated
+- * directly.
++ * The partcmd_update command is used by update_cpumasks_hier() and
++ * update_prstate() with newmask NULL and update_cpumask() with newmask set.
++ * The partcmd_invalidate is used by update_cpumask() with NULL newmask. In
++ * both cases, the callers won't check for error and so partition_root_state
++ * and prs_err will be updated directly.
+  */
+ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+ 					   struct cpumask *newmask,
+@@ -2081,6 +2081,7 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+ 		 * This can be called from:
+ 		 * 1) update_cpumasks_hier()
+ 		 * 2) cpuset_hotplug_update_tasks()
++		 * 3) update_prstate()
+ 		 *
+ 		 * Check to see if it can be transitioned from valid to
+ 		 * invalid partition or vice versa.
+@@ -2213,9 +2214,8 @@ static int update_parent_effective_cpumask(struct cpuset *cs, int cmd,
+ 	}
  
--static void meson_viu_set_g12a_osd1_matrix(struct meson_drm *priv,
--					   int *m, bool csc_on)
-+static void meson_viu_set_g12a_osd_matrix(struct meson_drm *priv,
-+					  unsigned int index, int *m)
- {
--	/* VPP WRAP OSD1 matrix */
-+	u32 offset = index ? VPP_WRAP_OSD2_MATRIX_COEF00_01 -
-+			     VPP_WRAP_OSD1_MATRIX_COEF00_01 : 0;
- 	writel(((m[0] & 0xfff) << 16) | (m[1] & 0xfff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET0_1));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET0_1 + offset));
- 	writel(m[2] & 0xfff,
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET2));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_PRE_OFFSET2 + offset));
- 	writel(((m[3] & 0x1fff) << 16) | (m[4] & 0x1fff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF00_01));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF00_01 + offset));
- 	writel(((m[5] & 0x1fff) << 16) | (m[6] & 0x1fff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF02_10));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF02_10 + offset));
- 	writel(((m[7] & 0x1fff) << 16) | (m[8] & 0x1fff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF11_12));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF11_12 + offset));
- 	writel(((m[9] & 0x1fff) << 16) | (m[10] & 0x1fff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF20_21));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_COEF20_21 + offset));
- 	writel((m[11] & 0x1fff),
--		priv->io_base +	_REG(VPP_WRAP_OSD1_MATRIX_COEF22));
-+		priv->io_base +	_REG(VPP_WRAP_OSD1_MATRIX_COEF22 + offset));
+ 	/*
+-	 * For partcmd_update without newmask, it is being called from
+-	 * cpuset_handle_hotplug(). Update the load balance flag and
+-	 * scheduling domain accordingly.
++	 * For partcmd_update without newmask, update the load balance flag
++	 * and scheduling domain accordingly.
+ 	 */
+ 	if ((cmd == partcmd_update) && !newmask)
+ 		update_partition_sd_lb(cs, old_prs);
+@@ -3008,8 +3008,9 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 				 ? PRS_ROOT : parent->partition_root_state;
  
- 	writel(((m[18] & 0xfff) << 16) | (m[19] & 0xfff),
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET0_1));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET0_1 + offset));
- 	writel(m[20] & 0xfff,
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET2));
-+		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_OFFSET2 + offset));
+ 		/*
+-		 * A change in load balance state only, no change in cpumasks.
+-		 * Need to update isolated_cpus.
++		 * A change in load balance state. Need to update isolated_cpus.
++		 * The cpumasks change only if a sibling has released exclusive
++		 * CPUs, see below.
+ 		 */
+ 		if (prstate_housekeeping_conflict(new_prs, parent_prs,
+ 						  cs->effective_xcpus, NULL))
+@@ -3077,6 +3078,26 @@ static int update_prstate(struct cpuset *cs, int new_prs)
+ 		isolated_cpus_update(new_prs, tmpmask.new_cpus);
+ 	spin_unlock_irq(&callback_lock);
  
--	writel_bits_relaxed(BIT(0), csc_on ? BIT(0) : 0,
--		priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_EN_CTRL));
-+	writel_bits_relaxed(BIT(0), BIT(0),
-+			    priv->io_base + _REG(VPP_WRAP_OSD1_MATRIX_EN_CTRL + offset));
- }
++	/*
++	 * A sibling may have released exclusive CPUs since cs became a
++	 * partition. update_cpumasks_hier() recomputes the effective CPUs of
++	 * cs and would include them, so take them from the parent, or from
++	 * the top cpuset for a remote partition, first. This has to come
++	 * after the new partition state is set so that the new CPUs are
++	 * accounted with it. If the CPUs can't be given, cs becomes invalid.
++	 */
++	if (isolcpus_updated) {
++		if (is_remote_partition(cs)) {
++			compute_excpus(cs, tmpmask.new_cpus);
++			if (!cpumask_equal(cs->effective_xcpus, tmpmask.new_cpus))
++				remote_cpus_update(cs, NULL, tmpmask.new_cpus,
++						   &tmpmask);
++		} else {
++			update_parent_effective_cpumask(cs, partcmd_update,
++							NULL, &tmpmask);
++		}
++	}
++
+ 	/* Force update if partition is disabled & update effective_xcpus */
+ 	update_cpumasks_hier(cs, &tmpmask, disable_partition);
  
- static void meson_viu_set_osd_matrix(struct meson_drm *priv,
-@@ -426,8 +427,7 @@ void meson_viu_init(struct meson_drm *priv)
- 	    meson_vpu_is_compatible(priv, VPU_COMPATIBLE_GXL))
- 		meson_viu_load_matrix(priv);
- 	else if (meson_vpu_is_compatible(priv, VPU_COMPATIBLE_G12A)) {
--		meson_viu_set_g12a_osd1_matrix(priv, RGB709_to_YUV709l_coeff,
--					       true);
-+		meson_viu_set_g12a_osd_matrix(priv, 0, RGB709_to_YUV709l_coeff);
- 		/* fix green/pink color distortion from vendor u-boot */
- 		writel_bits_relaxed(OSD1_HDR2_CTRL_REG_ONLY_MAT |
- 				OSD1_HDR2_CTRL_VDIN0_HDR2_TOP_EN, 0,
-
 -- 
-2.34.1
+2.53.0
 
