@@ -1,77 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796290429;
-	b=bUC+FabDc7KdbHWoGORAQcdreyvVSS3Osh9GaV4bUnWicXP43bh/qg3tjGj9+herDl4v
-	 hN6uSQbYdhVzD307cnFWVxvPUEyXyc2Q1VKE3i0VsLodKY/A13yoGZBXD3XMIy3gy6SAo
-	 x+qAEU97nau+BtbZ7PYDdhBJtdpXe06q3JwLIDH3IiyiXQfThcvvPNv+mAWXQkab71YOY
-	 Um+yOGWtIuO/07wT06WypEN2WvwdpQbbmxbvGHSXNgvZv5bJDHH018EVym6TDccGhtVzV
-	 MIDyf2jZ4Ya+giB3Tms6VrplMs5haldPLRgBZqHTAYpse5uiBR2yuquEbNldJiUaZtQ==
+	t=1796290435;
+	b=S6ZocIbFKIdtHANdzHjGMcRer+Lot8kaNM/GE6wq0F9h7UDBGJuJFSu0nRt3kSqu0XuY
+	 I+f0N0sqFk4nEpN7zxme8UV13NYEnaALGqe+pFkvXSVlKOBcowK4sEvXdSZiBahpA1DAn
+	 9S3qObcfZ6XK0/FJ3fRkCtNBtXaRXkn+VnxfQkrI6uyfmeH/fQoG3c7NRodv2b7FlQ//f
+	 765QxEMAhU+mdAi+RWVrDDYjwZ04wQaNxJ8N3Evb2dPHWkP2Y9SsjZfGSjD9rwbcnbrAJ
+	 Gp1oAXaFDXhVX2utjKkWKnZOgtgqSckMqRcd02q19/j3sZJPrNCLqApIY8JpoRRvi9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796290429;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=+gxIyDiQaFXMk25Mjp8tmsGfm7SIozVw4RduxBviVRc=;
-	b=zqy0IpKLc08shMiS6hQ6ndB8dFs5vrHJWMV6LP7gjukiMm8TbFQy79dvLIzQtxM5AuSI
-	 RurgEEpfomXSMyLHVERVijeiYUefBQW71U44gKvN4UzDXFBqHoNY50ntBQTNr2tZiG2GF
-	 u1zvXDy7bAl+jFWyyAKIJkAzntMvDUtz05bXgN162mIdDmesZ9egVScut2yiDh8Y7psJs
-	 JwqmIIycsYn1uPQwciIwfDj44x7G1A2XssmG95m0UuOI/BgkuyeQ+lao5CCSA8vwYWAG1
-	 ZWklicLJhNW5kndGJkwEf6N1YYaU3p0HDRLJqqV0CYimTfmpTj/cdWniglb2aMYKdcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796290435;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
+	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Px/eQ5xSCAYkI6G0jbtM0sUdp4Ix7v1vtkiPyjjsir0=;
+	b=mRDmrktqlTGrwq5AJDtInrc7zXbJf7w4VCD5n4aTDp46b1GeAJ1/IruiVn2ym6x5W2mo
+	 bRVdUi4hsrdtSopLMiP7M+RtMwtnTEqO/NYGJV2uyEn3axStqEtDkhhsd9PlNNe2miuhI
+	 5SKzKgReU1wRuEd9hQehZh729qWp5ilcfhSctFQ39Kz7Pcs8ryqP+t9tB2qn8S48TJZFw
+	 OdGjXIObg5Yrvlo1kbOdEVQeCviXV8DdQBj2HMFz/ijkSKN/Rl7TsanOC2qrAON04AGik
+	 e6YR9z0XcqeMQtbySdlDcpYQEJBG1Wa/YbTnONJRrYrN7BaG1VsUMmP/lBbx6ywCSIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C49IS3mo;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UvwSb6w6;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5D6DD606A332
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:33:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5D6DD606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42BE0606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:33:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42BE0606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=C49IS3mo
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1796290428;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=+gxIyDiQaFXMk25Mjp8tmsGfm7SIozVw4RduxBviVRc=;
-	b=C49IS3moWeODHRjc9WF9lPdMyP0ahAIowhfKe2JZpn3PFwuBSJ9liHkF3nQxeKvP63ELsb
-	UHg+AIRsLBGrYAHkb7ZMR6U+ZK3sx4tMwMcOaZiNRNkl0+gc6y09o+dODvg9blcmTl0WN0
-	sTsZXzUcbkBC/BNtdFRlsw4EjxiOJQQ=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-630-bY66gBTNPbGB_tCnxSCgiA-1; Thu,
- 3 Dec 2026 09:33:29 +0000
-X-MC-Unique: bY66gBTNPbGB_tCnxSCgiA-1
-X-Mimecast-MFC-AGG-ID: bY66gBTNPbGB_tCnxSCgiA_1796290408
-Received: from mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.95])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id ED5B41964CD8;
-	Thu,  3 Dec 2026 09:33:27 +0000 (UTC)
-Received: from thuth-p1g4.redhat.corp (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
-	by mx-prod-int-10.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id E5F9AB82;
-	Thu,  3 Dec 2026 09:33:25 +0000 (UTC)
-From: Thomas Huth <thuth@redhat.com>
-To: Herbert Xu <herbert@gondor.apana.org.au>,
-	linux-crypto@vger.kernel.org
-Cc: "David S. Miller" <davem@davemloft.net>,
-	Eric Biggers <ebiggers@kernel.org>,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 3/4] crypto: fips - Add back the lost key length check to the hmac(sha256) algorithm
-Date: Thu,  3 Dec 2026 10:33:15 +0100
-Message-ID: <20261203093316.97847-4-thuth@redhat.com>
-In-Reply-To: <20261203093316.97847-1-thuth@redhat.com>
-References: <20261203093316.97847-1-thuth@redhat.com>
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=UvwSb6w6
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-48e20ed3b9dso12621442f8f.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 01:33:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1796290433; x=1796895233; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Px/eQ5xSCAYkI6G0jbtM0sUdp4Ix7v1vtkiPyjjsir0=;
+        b=UvwSb6w6/IWTIlM06gZdIbXS3FG40Uz5UYyGSXWnLPaewRawNYZ2xQ1LJ+6oPvQTPd
+         19nQJxlpUfegzaCcEGqHW+8iFDifUMcy5+mMKeW8M7SKUb0wwbX3UrvH5QRF8HNkYr70
+         fnux5MocLYb8O1idiSKrTZjMqmS0zuqq0YcbgndjnftauS/S3w6Z05x2aNm/N3sLOEht
+         vqxvJkUP/t0Ir8BWYAyDG4eZbPK4dY84qs2l2JAzK9UoQPnVxpEtLJj89zZvb3R83E1Q
+         ovg74RAcLtSDbBV8Y5M8WbtHbNouyAmH9NDbHxEXM1UKOPrbAQWsUVG0kKK1NEAy89xZ
+         op7w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796290433; x=1796895233;
+        h=content-transfer-encoding:content-type:in-reply-to:organization
+         :autocrypt:content-language:references:cc:to:subject:reply-to:from
+         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Px/eQ5xSCAYkI6G0jbtM0sUdp4Ix7v1vtkiPyjjsir0=;
+        b=NB+92IPVAQrZvHaYWDzglNfLrB+xJjPwau5fPX6hkIratJ0xpvG60CijL90iJFDtpp
+         lTLo6GkWSiuPr5GiIq3fJvj2Ww1ATYbbAZGg4jE2IakJUqwRHDaMeOYUtESysW1TZq/+
+         m+Y+yzdWuyTLR9vWj/j5J7wwTKMgKyKlr/Oi8T5CoeZaiLwWr6RM2fnJoFdrHVHjgjJ7
+         h9/SSy3GLqsH4goccfVx94usZ+9a4q0GdiLCUlzENBTsO64aNKvb0qPmCRU6BNc7ugQ0
+         ceTpQxJncc/r/1x20RnW9PAPwwMV1QAxYOXLyeSsJ46mUIxX9L/wsuSJGJdpJTOAVjG0
+         qc9A==
+X-Forwarded-Encrypted: i=1; AL+hErFn5avZZ4MHorxDoifFvDFqo06Dmtt6uRhiA5WQdkV/VHfyuXDSYSSHnXvlmD1L3MkyZLLqSDcws32RAM8=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9IKGIYUjA0VzbtvvWlWOCj7Vi/FWBE9F1Lk4Rlq2OZEYuyAKRr
+	5c6Qzz6FCeTrZwlFqjdc+jcDQ5ReVvGHvtdghhdxU5yyNkmmD46bHnjbJIFqJ5oIqAk=
+X-Gm-Gg: AZFdTZd5WdqseRGb1mO8c/nqtO9jLybLlQvAPT15XVMN3+Is4riI/7O29YfntuNjGjQ
+	KTQaDEJFSO07GSd5zOpS6uFR77nDQLSbZWsEjHG7K5DMMwF7+juNauqpp5Soa7zgsw8fK/aziS2
+	zhGbV1/cKLIGjzcmPnb4Dwkw+FoLAIgNqehOZXgvlmd7Vl600Nwr8oG9wSKf8xw/a0xFj1yHm1n
+	STTTF/QF8yVGVaVHw5Qtu5+Ll6dkDo3bUNX7RddePXvZrOSInUm1Xy35QRlBq8LSCZjubpUV/aa
+	iMZoxj5Gch0tVWaJcXlUrWn6dpJB6RuZgfnOhw4fjedI+pWM87gHygSZlf1gkySekheDajutPDz
+	SwCa0VlYAT7MkmGPP2uxo/cmpZpgEXxhZQa/Gv3UCX5kBO8VbMKEqIGendlOJRgtrrNwqRo/CWJ
+	Ja8aRgdeFdIJ3r2QoMN8+5sX6484gIIrm3KHEDALpV0o6aNtkfQv+zM0VuWgxThIhlT/fe7s4nJ
+	q2f39uRlMKeAjkBfCBGuVaWzWgT2l4hdpxs+8xjeYHPXEuB1CcbTQhJLRC8jZFQ2Vgf+g5IhJ90
+	GhzqKR3UIYtH7ZwDl4SlhIj9r1zlGoyrW9w3LAUxG+O7MA+CERnvE5dL0+oda/s6WCie6nu4gLR
+	tJcdgkyo=
+X-Received: by 2002:a05:6000:184b:b0:4a7:1fca:e548 with SMTP id ffacd0b85a97d-4abb7d46559mr84237591f8f.39.1796290433351;
+        Thu, 03 Dec 2026 01:33:53 -0800 (PST)
+Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6a67f1b2sm76943225f8f.25.2026.12.03.01.33.52
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 01:33:53 -0800 (PST)
+Message-ID: <53b5f355-1cf6-4bc8-b4bf-cc184e2233ed@linaro.org>
+Date: Thu, 3 Dec 2026 10:33:51 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,55 +93,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.6 on 10.30.177.95
+User-Agent: Mozilla Thunderbird
+From: neil.armstrong@linaro.org
+Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: [PATCH 2/3] drm/panel: novatek-nt37705: Use mipi_dsi_*_multi() in
+ prepare()
+To: Hsieh Hung-En <hungen3108@gmail.com>, jesszhan0024@gmail.com,
+ dianders@chromium.org, akoskovich@pm.me, luca.weiss@fairphone.com
+Cc: dmitry.baryshkov@oss.qualcomm.com, maarten.lankhorst@linux.intel.com,
+ mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, simona@ffwll.ch,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261203051011.447841-1-hungen3108@gmail.com>
+ <20261203051011.447841-3-hungen3108@gmail.com>
+Content-Language: en-US, fr
+Autocrypt: addr=neil.armstrong@linaro.org; keydata=
+ xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
+ GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
+ BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
+ qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
+ 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
+ AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
+ OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
+ Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
+ YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
+ GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
+ UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
+ GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
+ yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
+ QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
+ SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
+ 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
+ Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
+ oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
+ M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
+ 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
+ KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
+ 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
+ QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
+Organization: Linaro
+In-Reply-To: <20261203051011.447841-3-hungen3108@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The generic code in hmac_setkey() in crypto/hmac.c rejects keys with
-less than 112 bits in FIPS-compliance mode. However, this check got
-lost when the hmac(sha224) and hmac(sha256) algorithms were implemented
-via the crypto library. Let's restore the same behavior from kernel v6.16
-and earlier by adding the key length check to the crypto/sha256.c file,
-too.
+On 12/3/26 06:10, Hsieh Hung-En wrote:
+> Replace the deprecated mipi_dsi_picture_parameter_set() call in
+> nt37705_prepare() with mipi_dsi_picture_parameter_set_multi(), as
+> suggested in Documentation/gpu/todo.rst. Also convert the subsequent
+> mipi_dsi_compression_mode() and msleep(28) calls to
+> mipi_dsi_compression_mode_multi() and mipi_dsi_msleep() so the whole
+> DSC setup sequence shares one mipi_dsi_multi_context and a single
+> error check.
+> 
+> The _multi() helpers log transfer errors automatically, removing the
+> need for the manual dev_err() calls. As before, the 28ms delay is
+> skipped on failure. The command sequence and error cleanup path are
+> unchanged.
+> 
+> Signed-off-by: Hsieh Hung-En <hungen3108@gmail.com>
+> ---
+>   drivers/gpu/drm/panel/panel-novatek-nt37705.c | 18 ++++++------------
+>   1 file changed, 6 insertions(+), 12 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/panel/panel-novatek-nt37705.c b/drivers/gpu/drm/panel/panel-novatek-nt37705.c
+> index a37bbd569ee5..55abc4034823 100644
+> --- a/drivers/gpu/drm/panel/panel-novatek-nt37705.c
+> +++ b/drivers/gpu/drm/panel/panel-novatek-nt37705.c
+> @@ -194,6 +194,7 @@ static int nt37705_off(struct nt37705_panel *ctx)
+>   static int nt37705_prepare(struct drm_panel *panel)
+>   {
+>   	struct nt37705_panel *ctx = to_nt37705_panel(panel);
+> +	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
+>   	struct device *dev = &ctx->dsi->dev;
+>   	struct drm_dsc_picture_parameter_set pps;
+>   	int ret;
+> @@ -213,20 +214,13 @@ static int nt37705_prepare(struct drm_panel *panel)
+>   	}
+>   
+>   	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
+> +	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
+> +	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
+> +	mipi_dsi_msleep(&dsi_ctx, 28); /* TODO: Is this panel-dependent? */
+>   
+> -	ret = mipi_dsi_picture_parameter_set(ctx->dsi, &pps);
+> -	if (ret < 0) {
+> -		dev_err(panel->dev, "failed to transmit PPS: %d\n", ret);
+> -		goto err;
+> -	}
+> -
+> -	ret = mipi_dsi_compression_mode(ctx->dsi, true);
+> -	if (ret < 0) {
+> -		dev_err(dev, "failed to enable compression mode: %d\n", ret);
+> +	ret = dsi_ctx.accum_err;
+> +	if (ret)
+>   		goto err;
+> -	}
+> -
+> -	msleep(28); /* TODO: Is this panel-dependent? */
 
-Cc: stable@vger.kernel.org # 6.19+, see https://lore.kernel.org/all/20261201202148.GA501764@google.com/
-Fixes: e0cd371691038 ("crypto: sha256 - Wrap library and add HMAC support")
-Signed-off-by: Thomas Huth <thuth@redhat.com>
----
- crypto/sha256.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+I would rather do:
 
-diff --git a/crypto/sha256.c b/crypto/sha256.c
-index fb81defe084c6..a27fc5ca1f92d 100644
---- a/crypto/sha256.c
-+++ b/crypto/sha256.c
-@@ -10,6 +10,7 @@
-  */
- #include <crypto/internal/hash.h>
- #include <crypto/sha2.h>
-+#include <linux/fips.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- 
-@@ -187,6 +188,9 @@ static int crypto_sha256_import_core(struct shash_desc *desc, const void *in)
- static int crypto_hmac_sha224_setkey(struct crypto_shash *tfm,
- 				     const u8 *raw_key, unsigned int keylen)
- {
-+	if (fips_hmac_keylen_disallowed(keylen))
-+		return -EINVAL;
-+
- 	hmac_sha224_preparekey(HMAC_SHA224_KEY(tfm), raw_key, keylen);
- 	return 0;
- }
-@@ -254,6 +258,9 @@ static int crypto_hmac_sha224_import_core(struct shash_desc *desc,
- static int crypto_hmac_sha256_setkey(struct crypto_shash *tfm,
- 				     const u8 *raw_key, unsigned int keylen)
- {
-+	if (fips_hmac_keylen_disallowed(keylen))
-+		return -EINVAL;
-+
- 	hmac_sha256_preparekey(HMAC_SHA256_KEY(tfm), raw_key, keylen);
- 	return 0;
- }
--- 
-2.56.1
+if (!dsi_ctx.accum_err)
+	return 0;
+
+>   
+>   	return 0;
+>   
 
