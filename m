@@ -1,78 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796329044;
-	b=cKuMUkEcVURzJ9XuQPs0O9r0N92jRlIVjiGdcjg3ZwW3DRHI7RnDYlK5qLJDuRagsIbW
-	 6qgxyncDIH14cYDaX5rXnnHc4xHoN9lVruUX0k7LRRS2RAPhndGAIbmXAbCdUzN0QZgWZ
-	 khmzEJDTF2W/xf2Bx0/bWs0xPe8pjHVOCiCEUSex7355lAlCdsfS7EoHwH1ipzz2fdH+T
-	 0mvy5b0GEfE7E1hfGsBw6jR7A2e9j/6+cdvUyUDdVfEnUy39wJWMvAelzHJVtwRSHQmY+
-	 6PsrRP33B+vdQwncL5nxH1Sptl8M37VNEeyfLy5YhhSSx9z9jWjfyzRpi+Bk+dw6iag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796329044;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=04x0PNyZfq1ETHTHqwAvFaXOui7ueRsezeaV28j0ZGM=;
-	b=qLBU+m4rpMDZFIWznrgYIfcaUbzCmcRV4DtWBue4//2PPPMqbwVkgpqkEHHJYV7FdJE1
-	 c2XMyqHs33l3fewV/WBuGCInyFi+bI5wmRIbhQeW7x3eusO8rTqgUNDFsXsEPtJ40dY2w
-	 JlROec6Lbd8NLpVII2JGtViQwa+6Ol4F9NnSjZuj4hK529mEeIPYvISfmFn6lRbby4nxp
-	 N0wFShwlq4+iE0In5vYlz7Jg/UwAJi3RWViVFohvDWDw7N8qMhaeYn2RDHbtX/D1BE/H4
-	 g8hlUD4YYez5AfEi+WVuTlKv5ctJNNoMtOrhFGweAai78XV/zsLVolI6wW4sSqO+mHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="UPMuc/9H";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.227.15.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796329281;
+	b=GTw2SPXSi7NakA6m9xC/6YCkb/TLluOmW8tctdvqimE2bkVRoU2SN4J5LLn4M77lRzjU
+	 mIc7nzxJAbAfJz019aGxGcmKNOy292nphRUNDAz6jAO08k6vv7rQ1BNsis9qurUERAE45
+	 wlnm12A2cFGw73qEJryOXjsP1ylzhCR8hetxyr2D7IDR4e0e+kT7UtfLTUtFIBzaBSnVX
+	 +5mmy6JDDDgwOVCtYXGxW4zAfuCqt99qD6kxCNbeFnz4lnLZWwUb+9N+61ilkxFuVUNom
+	 vxTn+FNjxHwDbrXalYEtqK18m/ZX31GjLzzwRKb1JEgR14LkjxNbjLAYit9FZ5lEdhg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796329281;
+	h=DMARC-Filter:DKIM2-Signature:Message-Instance:DKIM-Signature:
+	 X-UI-Sender-Class:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Provags-ID:X-Spam-Flag:UI-OutboundReport;
+	bh=5xkkmPjTE2B8DHuTpaOBRenc3QQ5/MKMjYf96NTAffc=;
+	b=xto11tKBxWSPkZTOPv4xah/rCUPG+7NVa3lsif1+Pwtzhcd5nUzl+ZQ/xcq+hxrAhiNQ
+	 XPR+mDL8jSzj5KV3vNrU7p8GBRlbsCaF+9wj9dwBSBREpbb4gWkqolR7Wfd+FFTkpP4wy
+	 kfkDEQUSKaC82j0z7rYHPbB4R/tIgnRX2YCa9WJE484w0VYyoFXQ8yPJ2xS6WVeNW0MaE
+	 EKwzyQfceA+4m99iO+cTkF7uAAvNn7XuX+ek0MhiWAgEWTTaLx+1FGBJlzTo08Za/QFJy
+	 fYNSp4ArDlgMp0O0XW1Y4lEkTXH3zP5FxpugJzzi9eW7Ie2O3+FCpTHo6CN0DikVigg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=web.de;
+	spf=pass smtp.mailfrom=web.de;
+	dkim=pass header.d=web.de header.i=robinmueller111@web.de header.a=rsa-sha256 header.s=s29768273 header.b=YaLUheBf;
+	arc=none smtp.remote-ip=212.227.15.14
+Received: from mout.web.de (mout.web.de [212.227.15.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5E47606A322;
-	Thu,  3 Dec 2026 20:17:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28056606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 20:21:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28056606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=web.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=web.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UPMuc/9H
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1796329043;
-	b=ulCaxTddkWD+t21is1oEDf6qClkabFTajq4mgo+tg6U8YfM6/09vTVzO1A4H8sVb9xkM
-	 wrN1FPOseJmMxG+hkjXLs0b2T2VNcj8TA2txOsy5dPqLttfHpaxJVR2URLCTADABNeHTh
-	 j0VMPzihVxpIDy2ftqq2o0ciy4zLAmqdXz46EQ+XiOsrCnz4WLHRa4pfzDtbGQkq8fROI
-	 FmnQFaRodL59BeL8C8+GF2Y3BSKRAuYDD5EkRhxNWlg8/pgVUWHNxcgB4yv/7TZxMadhk
-	 +62gDVFauoDKtoD1K04FG2vOo5ieIlHMk13N4rPIlodruE3DJlH7rveQPLplEOhAT4A==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1796329043;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Endpoint-Received:X-Original-From:Reply-To:
-	 Content-Transfer-Encoding;
-	bh=04x0PNyZfq1ETHTHqwAvFaXOui7ueRsezeaV28j0ZGM=;
-	b=p91yzM2nqnGT/4fcS/vejcXc+LU+9GZOp6Y6IJ0+lwxx0Xu0wZP/cVs317J5IIfN146B
-	 sepyMtoKwdqM16kLMm4kgzRy04ITXKVK/1EHXQ7btcwxU7m3m+5jygYHA5UYuaE/XiGSR
-	 V8vUGjSyJcYP5K49cBads4yCNiWiwGd3F4Y5zWBqIOQG15spdz2f6Ls5Enm7/a/IF1L7c
-	 GFEStyWJZBgnqq3iGSb1MlDbLliCXLLqeG5JiMg3TduUZN9/7/2g31sqWjQWcOJThXY8N
-	 JpC5kTYzRw/Ds8hyShkawrkVkpbO+7VvP/X+cPbKtwa17dktgguplD84W4yN3VBSp8Q==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id A5F2F1F0092B;
-	Thu,  3 Dec 2026 20:17:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796329043;
-	bh=04x0PNyZfq1ETHTHqwAvFaXOui7ueRsezeaV28j0ZGM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UPMuc/9HzMvRX+urX/YBSFSDB+JEWH7HHy0BfKY/t3bZ3LEcddkAHV4mp56lTgjBD
-	 COYXFJ9xIvcdTf5uqD3oMNbXOJ33bOMB39XNtg0QDNpcBjh+Sgz/JeHIH6jcL6IEoh
-	 EQNIiB2DPxcxtYtNDYY4kt8Tgyq+m5fWFiDNA82lcP10pXYTFiNiXwuOk6X9igTn3I
-	 WyAMisY7xHneXu9jjshtzquuSS4IbcJXHUplQigZRlOqwcE0GZNoyJVHLn5hvmCpqE
-	 qsyKd8s9jAVqFxXM0T2bmlhz3czqR8f+fnOkrnt+KZw3jcgoE3AY/cW11AsnNMMQSG
-	 3KJmjx+xBQhug==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 08F634FAD3;
-	Thu,  3 Dec 2026 20:17:22 +0000 (UTC)
-From: Peter LaDow via B4 Relay <devnull+pladow.gmail.com@kernel.org>
-Date: Thu, 03 Dec 2026 12:17:21 -0800
-Subject: [PATCH v3] leds: rgb: lp5860: Add I2C interface support
+	dkim=pass (2048-bit key, unprotected) header.d=web.de header.i=robinmueller111@web.de header.a=rsa-sha256 header.s=s29768273 header.b=YaLUheBf
+DKIM2-Signature:  i=1; m=1; t=1796329278;
+ mf=PHJvYmlubXVlbGxlcjExMUB3ZWIuZGU+;
+ rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+ d=web.de;
+ s=s29768273:rsa-sha256:Kq7izkgwpYuAOlJNmTuuaOSUmwkx
+   05BFpbDHb4qVNpIdF0y1jzoyUUTMoEVpROPIYwd7Sgmk7yo4LJWUK6ID4Iu5Df1QWwX/aNiNib4
+   qx8YkNXIpBR6Zt8Buq7cW5TYk+W1Bl3I+u1SdvxNKQaGwAheaibMrgjTC+GsBcSTug/Ae0KzV+C
+   XO4cE3nTsEKT5hBN8wgkXHgk9jhJNHbBS7fx/wfrgQLhqbrX4TVNQmYv2U48k/cqAnSJWWfSs6S
+   IRdfN2B8d+IhyBgJvF292HWEIcCUW4M+t2t22j14mEq1daEK1sCKHg9iwctS2GT5Qe42INqQOfp
+   uft2DN1ly7fk/w==;
+Message-Instance:  m=1;
+ h=sha256:
+   Y2ceetWs9FKhh0q7H1KJPytWuwyiBDpXV8sgLg990VQ=:
+   VvCg56ZTpRzIXz4b54PB4BHRosNL1CbzZrOabPwCgbM=,
+  sha512:
+   VW2+HRhSLBrnM48ZJlRmhCpDSiacmYVQDbaK7WiIi79LRPaU59nQtD8cDb4BTOYPueuhprDZ/Q/gSM0EpPyUQg==:
+   T6ux5CG00ioR/WDSORjzwrr2/y/eIxv5bGI0ZhEj6fHhyuzM/07WHoAtmqITGVWW3IIqLRL41aKaP/Wy+XfpGQ==;
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=web.de;
+	s=s29768273; t=1796329264; x=1796934064; i=robinmueller111@web.de;
+	bh=5xkkmPjTE2B8DHuTpaOBRenc3QQ5/MKMjYf96NTAffc=;
+	h=X-UI-Sender-Class:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:cc:
+	 content-transfer-encoding:content-type:date:from:message-id:
+	 mime-version:reply-to:subject:to;
+	b=YaLUheBfo/xmTK59Yw4Qf62vwMojKOS56GSWdTzQFK5O9Yqlp1mTtvVAT+ttTwuE
+	 2HhBkm0W4k2vaov2g/50TiITqwisVwA89bmTmUyfIq8UFJnxkiM41CrIFfkk8KkzF
+	 QpXFwjxZQjjs3LWGS4RdxedgzeUj8LRJqkQxqIu2qew9dGgaI/DQpqBOSOEtdoc0S
+	 E83thzsM0lZOKW6nwjyQQhibr3NYZaWrUYXzQv8lAEolRPfYOLTECwr9bSJaBVFt8
+	 QULqCRDpOk5nSrHuxK4tnI7uMNp2KaTw3sIyuFCDI6rkkaZEpMsa9r6sI7H9vIekQ
+	 lPYAS1l+8CYOyWsoiw==
+X-UI-Sender-Class: 814a7b36-bfc1-4dae-8640-3722d8ec6cd6
+Received: from client.hidden.invalid by smtp.web.de (mrweb005
+ [213.165.67.108]) with ESMTPSA (Nemesis) id 1M91LW-1xWTTS0DWY-00Akmf; Thu, 03
+ Dec 2026 21:21:04 +0100
+From: =?UTF-8?q?Robin=20M=C3=BCller?= <robinmueller111@web.de>
+To: Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>
+Cc: Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>,
+	Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Robin=20M=C3=BCller?= <robinmueller111@web.de>
+Subject: [PATCH] sched/idle: Document stop_tick parameter
+Date: Thu,  3 Dec 2026 21:20:58 +0100
+Message-ID: <20261203202058.3350182-1-robinmueller111@web.de>
+X-Mailer: git-send-email 2.47.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,263 +94,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261203-add-i2c-support-for-lp5860-v3-1-eb466df3300a@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAFDOEWsC/43NSw6DIBSF4a0Yxr0NYHx11H00HcjlojQqBtS0M
- e69aCcdOvyTk++sLJC3FNgtWZmnxQbrhhjpJWHY1kNDYHVsJrnMhZAcaq3BSoQwj6PzExjnoRu
- zMudQFSYtlSRFAlkERk/Gvg/88fx1mNWLcNrFfdHaMDn/Od4Xse9OHS0CBKRcYVVoVKYo701f2
- +6Krmf70SLPUzJSCpVE4rwuTPZPbdv2BYrRW1EhAQAA
-To: Nam Tran <trannamatk@gmail.com>, Lee Jones <lee@kernel.org>, 
- Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>
-Cc: linux-kernel@vger.kernel.org, linux-leds@vger.kernel.org, 
- Peter LaDow <pladow@gmail.com>
-X-Mailer: b4 0.13.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1796329041; l=7753;
- i=pladow@gmail.com; s=20261120; h=from:subject:message-id;
- bh=O44Df30tCcflP3XuVjki7GkGHde/EmUX8ua36/lEWNE=;
- b=suULdd4YHF4CTFQc5VHrq+JOE5iaaAd6N8aeWX/QKrdf1lRI1ToMutrfWnw3RPI1Q7LmEB4Z2
- 2mTYumXZNVjCCGB2rAKaI3ZgGzOjhD3K2Lg5VDLqQjM6y0ZgyJrOFFv
-X-Developer-Key: i=pladow@gmail.com; a=ed25519;
- pk=GEdL9uXOAV0PnykeFpXX87oqKs0/Ac0qAUc4Oow7WN4=
-X-Endpoint-Received: by B4 Relay for pladow@gmail.com/20261120 with
- auth_id=1585
-X-Original-From: Peter LaDow <pladow@gmail.com>
-Reply-To: pladow@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Provags-ID: V03:K1:Boz5TYNi6H9qS9PNLKJgidxqG9+9tn60+z2GIH8pGv3tlcAXQVU
+ 1zW1p0ogxmBGSFAhshKzdTtZnDAaOHDcdFvz+bM1LMkiDYI5ngpwjAp+sxCq3A5TZYjN3d/
+ ggVJv9YQ+jc5yB+LYLT8B5eFiDg7dt9Ac8UZYNIaJgr9D6LTZ20wIn3upL/rcwbH4PeaF4t
+ sgiSobxfyp6wXN7zVHPhw==
+X-Spam-Flag: NO
+UI-OutboundReport: notjunk:1;M01:P0:VHqdNDqCsio=;aK6DarWGdckxYC6E6ENAgBNF0mm
+ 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
 
-From: Peter LaDow <pladow@gmail.com>
+cpuidle_idle_call() gained the stop_tick parameter without adding it to
+the kernel-doc comment. Document the parameter to fix the warning reported
+by scripts/kernel-doc.
 
-Add I2C bus support for the Texas Instruments LP5860 RGB LED matrix
-driver.
+Signed-off-by: Robin M=C3=BCller <robinmueller111@web.de>
+=2D--
+ kernel/sched/idle.c | 1 +
+ 1 file changed, 1 insertion(+)
 
-The LP5860 maps its 10-bit register space (0x000..0x38B) across four
-consecutive 7-bit I2C slave addresses (base address + 0..3), where the
-two least-significant bits of the slave address select the register
-page. Allocate dummy I2C clients for the three secondary pages during
-probe and route regmap accesses to the corresponding page client.
-
-Tested on ZynqMP (ZU3) with an LP5860 connected over an AXI IIC
-controller at base address 0x40 (A1=0, A0=0) at 400 kHz.
-
-Signed-off-by: Peter LaDow <pladow@gmail.com>
----
-Changes in v3:
-- Replace magic numbers with named defines for page shift, masks, and counts
-- Drop struct lp5860_i2c wrapper and allocate struct i2c_client array directly
-- Guard page index bounds explicitly in reg_read and reg_write callbacks
-- Remove raw hex slave addresses from the probe error message
-- Declare loop variable inline and document dummy client page addressing
-- Link to v2: https://lore.kernel.org/r/20261120-add-i2c-support-for-lp5860-v2-1-bcb2ce00a7f5@gmail.com
-
-Changes in v2:
-- Use designated initializer (.name = "lp5860") in i2c_device_id table
-- Link to v1: https://patch.msgid.link/20261120-add-i2c-support-for-lp5860-v1-1-30bc97dcbf78@gmail.com
-
-To: Nam Tran <trannamatk@gmail.com>
-To: Lee Jones <lee@kernel.org>
-To: Pavel Machek <pavel@kernel.org>
-To: Griffin Kroah-Hartman <griffin@kroah.com>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-leds@vger.kernel.org
----
- drivers/leds/rgb/Kconfig           |  12 +++
- drivers/leds/rgb/Makefile          |   1 +
- drivers/leds/rgb/leds-lp5860-i2c.c | 145 +++++++++++++++++++++++++++++++++++++
- 3 files changed, 158 insertions(+)
-
-diff --git a/drivers/leds/rgb/Kconfig b/drivers/leds/rgb/Kconfig
-index c27d7ed516ac..ea86c27e3cd9 100644
---- a/drivers/leds/rgb/Kconfig
-+++ b/drivers/leds/rgb/Kconfig
-@@ -79,6 +79,18 @@ config LEDS_LP5860_SPI
- 	  To compile this driver as a module, choose M here: the
- 	  module will be called leds-lp5860-spi.
- 
-+config LEDS_LP5860_I2C
-+	tristate "LED Support for TI LP5860 I2C LED driver chip"
-+	depends on I2C
-+	depends on OF
-+	select LEDS_LP5860_CORE
-+	help
-+	  If you say yes here you get support for the Texas Instruments
-+	  LP5860 LED driver for I2C bus connections.
-+
-+	  To compile this driver as a module, choose M here: the
-+	  module will be called leds-lp5860-i2c.
-+
- config LEDS_NCP5623
- 	tristate "LED support for NCP5623"
- 	depends on I2C
-diff --git a/drivers/leds/rgb/Makefile b/drivers/leds/rgb/Makefile
-index a59c13396a22..0e35bf16d615 100644
---- a/drivers/leds/rgb/Makefile
-+++ b/drivers/leds/rgb/Makefile
-@@ -6,6 +6,7 @@ obj-$(CONFIG_LEDS_KTD202X)		+= leds-ktd202x.o
- obj-$(CONFIG_LEDS_LP5812)		+= leds-lp5812.o
- obj-$(CONFIG_LEDS_LP5860_CORE)		+= leds-lp5860-core.o
- obj-$(CONFIG_LEDS_LP5860_SPI)		+= leds-lp5860-spi.o
-+obj-$(CONFIG_LEDS_LP5860_I2C)		+= leds-lp5860-i2c.o
- obj-$(CONFIG_LEDS_NCP5623)		+= leds-ncp5623.o
- obj-$(CONFIG_LEDS_PWM_MULTICOLOR)	+= leds-pwm-multicolor.o
- obj-$(CONFIG_LEDS_QCOM_LPG)		+= leds-qcom-lpg.o
-diff --git a/drivers/leds/rgb/leds-lp5860-i2c.c b/drivers/leds/rgb/leds-lp5860-i2c.c
-new file mode 100644
-index 000000000000..1fd08691d262
---- /dev/null
-+++ b/drivers/leds/rgb/leds-lp5860-i2c.c
-@@ -0,0 +1,145 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+
-+#include <linux/i2c.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/of.h>
-+#include <linux/property.h>
-+#include <linux/regmap.h>
-+#include <linux/slab.h>
-+
-+#include "leds-lp5860.h"
-+
-+#define LP5860_I2C_NUM_PAGES	4
-+#define LP5860_I2C_PAGE_SHIFT	8
-+#define LP5860_I2C_PAGE_MASK	0x03
-+#define LP5860_I2C_REG_MASK	0xff
-+
-+static int lp5860_i2c_reg_read(void *context, unsigned int reg, unsigned int *val)
-+{
-+	struct i2c_client **clients = context;
-+	unsigned int page = reg >> LP5860_I2C_PAGE_SHIFT;
-+	int ret;
-+
-+	if (page >= LP5860_I2C_NUM_PAGES)
-+		return -EINVAL;
-+
-+	ret = i2c_smbus_read_byte_data(clients[page], reg & LP5860_I2C_REG_MASK);
-+	if (ret < 0)
-+		return ret;
-+
-+	*val = ret;
-+	return 0;
-+}
-+
-+static int lp5860_i2c_reg_write(void *context, unsigned int reg, unsigned int val)
-+{
-+	struct i2c_client **clients = context;
-+	unsigned int page = reg >> LP5860_I2C_PAGE_SHIFT;
-+
-+	if (page >= LP5860_I2C_NUM_PAGES)
-+		return -EINVAL;
-+
-+	return i2c_smbus_write_byte_data(clients[page], reg & LP5860_I2C_REG_MASK, val);
-+}
-+
-+static const struct regmap_config lp5860_i2c_regmap_config = {
-+	.name = "lp5860",
-+	.reg_bits = 10,
-+	.val_bits = 8,
-+	.max_register = LP5860_MAX_REG,
-+	.reg_read = lp5860_i2c_reg_read,
-+	.reg_write = lp5860_i2c_reg_write,
-+};
-+
-+static int lp5860_i2c_probe(struct i2c_client *client)
-+{
-+	struct device *dev = &client->dev;
-+	struct i2c_client **clients;
-+	struct lp5860 *lp5860;
-+	unsigned int multi_leds;
-+	int ret;
-+
-+	if ((client->flags & I2C_CLIENT_TEN) || (client->addr & LP5860_I2C_PAGE_MASK))
-+		return dev_err_probe(dev, -EINVAL,
-+				     "Invalid I2C address: must be a 7-bit page-zero base address.\n");
-+
-+	if (!i2c_check_functionality(client->adapter, I2C_FUNC_SMBUS_BYTE_DATA))
-+		return dev_err_probe(dev, -EOPNOTSUPP,
-+				     "SMBus byte-data transactions are not supported.\n");
-+
-+	multi_leds = device_get_child_node_count(dev);
-+	if (!multi_leds)
-+		return dev_err_probe(dev, -ENODEV, "LEDs are not defined in Device Tree!\n");
-+
-+	if (multi_leds > LP5860_MAX_LED)
-+		return dev_err_probe(dev, -EINVAL, "Too many LEDs specified.\n");
-+
-+	lp5860 = devm_kzalloc(dev, struct_size(lp5860, leds, multi_leds), GFP_KERNEL);
-+	if (!lp5860)
-+		return -ENOMEM;
-+
-+	clients = devm_kcalloc(dev, LP5860_I2C_NUM_PAGES, sizeof(*clients), GFP_KERNEL);
-+	if (!clients)
-+		return -ENOMEM;
-+
-+	/*
-+	 * The LP5860 encodes the upper two bits of its 10-bit register address
-+	 * in the two least-significant bits of the 7-bit I2C slave address.
-+	 * Reserve the three consecutive dummy addresses for register pages 1..3.
-+	 */
-+	clients[0] = client;
-+	for (int page = 1; page < LP5860_I2C_NUM_PAGES; page++) {
-+		clients[page] = devm_i2c_new_dummy_device(dev, client->adapter,
-+							  client->addr | page);
-+		if (IS_ERR(clients[page]))
-+			return dev_err_probe(dev, PTR_ERR(clients[page]),
-+					     "Failed to reserve I2C register page %u.\n", page);
-+	}
-+
-+	lp5860->regmap = devm_regmap_init(dev, NULL, clients, &lp5860_i2c_regmap_config);
-+	if (IS_ERR(lp5860->regmap))
-+		return dev_err_probe(dev, PTR_ERR(lp5860->regmap),
-+				     "Failed to initialise Regmap.\n");
-+
-+	lp5860->dev = dev;
-+
-+	ret = devm_mutex_init(dev, &lp5860->lock);
-+	if (ret)
-+		return ret;
-+
-+	i2c_set_clientdata(client, lp5860);
-+
-+	return lp5860_device_init(dev);
-+}
-+
-+static void lp5860_i2c_remove(struct i2c_client *client)
-+{
-+	lp5860_device_remove(&client->dev);
-+}
-+
-+static const struct of_device_id lp5860_i2c_of_match[] = {
-+	{ .compatible = "ti,lp5860" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(of, lp5860_i2c_of_match);
-+
-+static const struct i2c_device_id lp5860_i2c_ids[] = {
-+	{ .name = "lp5860" },
-+	{}
-+};
-+MODULE_DEVICE_TABLE(i2c, lp5860_i2c_ids);
-+
-+static struct i2c_driver lp5860_i2c_driver = {
-+	.driver = {
-+		.name = "lp5860-i2c",
-+		.of_match_table = lp5860_i2c_of_match,
-+	},
-+	.probe = lp5860_i2c_probe,
-+	.remove = lp5860_i2c_remove,
-+	.id_table = lp5860_i2c_ids,
-+};
-+module_i2c_driver(lp5860_i2c_driver);
-+
-+MODULE_DESCRIPTION("TI LP5860 RGB LED I2C driver");
-+MODULE_LICENSE("GPL");
-
----
-base-commit: 6881bcee6db3a7a3f9ff2b5ff01a1b43ee97bc83
-change-id: 20261120-add-i2c-support-for-lp5860-97f38b2ebe1c
-
-Best regards,
--- 
-Peter LaDow <pladow@gmail.com>
-
+diff --git a/kernel/sched/idle.c b/kernel/sched/idle.c
+index 717d566b0..2bae924f3 100644
+=2D-- a/kernel/sched/idle.c
++++ b/kernel/sched/idle.c
+@@ -171,6 +171,7 @@ static void idle_call_stop_or_retain_tick(bool stop_ti=
+ck)
+=20
+ /**
+  * cpuidle_idle_call - the main idle function
++ * @stop_tick: whether to stop the scheduler tick before entering idle
+  *
+  * NOTE: no locks or semaphores should be used here
+  *
+=2D-=20
+2.47.3
 
