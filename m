@@ -1,74 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322416;
-	b=T4wLLcEVDjPqjAVp3C0nu8Ly5Yi6ieAoaYE0Sfa5W+u6IN4xodMFiThXy91xAhEZ1YEp
-	 jMP4Q3B5fhsJ5yqta/4qDNYKbqBNVh0KrUhkmL8FEhWXzIiZ92CkXGMC52Ocao886TorY
-	 /z9UY2zzbs2IlREn7kpgTG7zrAiwpRH6/75XMx4PRjhXAaONLvILNXLKJtOTHuHF7EYdx
-	 7h8Fj9Wv7SuMJQd7E13M3H1q6g3+TCTlJCLkfGeiU8X6kOygdxGUynR5HXbL6ifgvYCbr
-	 sj9GL5uQJu8m5/WJ8zthC53KkrpBVCM5ZyrccwOX31qvDvxlt1wOQkNBHCXMWVu776w==
+	t=1796322456;
+	b=dI9MBBbDTudXUsi9RadaQTW1UPqneY2RW47ddEduAtE9mhklZwnJswhciNYx1l4Q+2LE
+	 l8jO20DgrAUHQlnkWKZRsx+EzSOzxdkMjWArO557TS+SQnNIEXgulAWWjjbRy+A82YTaJ
+	 Qya2nGgRpLUs2nR6BpLIH0VltyxGbhI1meCEaFMbL+578f3IAaKJ+sapwF5n8VEhw8+6h
+	 0qNM6w7oANFze5U0qF9WES3b3GVZbdNwkq2nsCjHzcE/yvuGJ1v5Mkx6VVokYnkd/ywAr
+	 IosGHyBeibgHpTNBn4WMaICP5KzXcSyi6zggrIpAOACjKMzYnE3bO4ExESGVo764s0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322416;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
-	b=P70Sr4JZVhcb0rIwaWbk6LAYOFqy0c+Xhy3c09JyQGoeWuoRMjRWqgcQGhrS0peA2lYq
-	 aEnCVaoKrPgPJKjXxUZcUux+XGvqpyAGgVKTWpdV6GKAScUWA2sBDrurYSFxIbpE8oX/x
-	 KsHmJJ9NG6wt0ZmAUWJfGQGQSQrf1/upi/90rngL4RXYLsZZYBK6VPeqfNyAUhQyJ/e6x
-	 liOBaVeZCCinCcw+KMRVYdTIfi3hav0cbgHtF/OA3T3u+CRT9/4RgBW53AYbCJjavnBAm
-	 mnlwhTlbuxMuUjA0nuFzL+6Pu3CoYuYCRLM4YXELg7Bq2MPodkfw+Nz7tzl/xYt6ZFA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322456;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=CdCeIuJUOcd7pLb9JIuTqVse9UfdlU2j4CS0Vwi6bHw=;
+	b=r/EDUIBAlJduU7U9Tr4KV5/xzUykqHtb2f1LKylEDt7nzzt43oaneE7j2o+MXdr7juof
+	 jpPQ7XgheD+hKS0mxcHjJMNUMzvY/oxB6u6nHqKacXSTo3EFO5e4cckkGWYRGix3m1hVJ
+	 N6/L7Iq6ODrDkxrxBlqegVXg9iTDNRZ/hOmrZQawEBEfnwMeZrBtJoLMoAdLEgesZEczR
+	 IKVSfMzjLTTMm0n1mif/bIRMcBUYFGauSNVUbiDCIQcDl0FgnHDvv9n1qhFO4dLPr+Vpz
+	 VHl3aSKBu8h7Oy8iNYS+ZKuY1G5b7BuDw4Zlv+Vx+B65XorxUrvBlkoZwuuI8WhGS0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d34kon+O;
-	arc=none smtp.remote-ip=209.85.221.72
-Received: from mail-wr1-f72.google.com (mail-wr1-f72.google.com [209.85.221.72])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDazHo0e;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D9EA606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:26:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D9EA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--tarunsahu.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60946606A322;
+	Thu,  3 Dec 2026 18:27:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=d34kon+O
-Received: by mail-wr1-f72.google.com with SMTP id ffacd0b85a97d-4ab855a8c21so134275f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:26:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796322414; x=1796927214; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
-        b=d34kon+ObiljkmxELs4jJ8+Tq5wwGsb3t+smWdI0N5SpLWdbNL8y2BUMCO259+V/t4
-         V+C3v508RbWLcmOnZct6q77egWw3moDDVlEoADs/HxLQQHsF2m6FDMa6O2fsHR8J6oBI
-         PFhxuFRYkcGVWf1d7NGYDFEmlQHZ3n+udSvgxdng8UHxzi+dGcGMsPGTcoURxbOMHRUJ
-         bvUwNMYvD76Jwl+rXaWEksbVYeSiUPjFGh2CB7DDm7L3mm7pvTjEnvq4fQ7gkGFXU13w
-         2v1fybDSfsS28gJS9YEqs6T4nPHJUnFBY5lkjK4ttoZ10XQQHYObdhVUyCO2Zh/n1RD+
-         9c6g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322414; x=1796927214;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=mvDJ4eBVE2HO8VRrQZnMKX6ipreCNaZ92Ao9d46hd8A=;
-        b=pZrIXsp/mofg7OR6EZkkm7ztX+CKe6f1qgABihvVU3MlIK5NhCAh3AkNbI9NDp4MEa
-         RV+wi6iIUXf+nT0iyon9CFvg91bIhkb2GAtSs8BgI5n2ZJXRhehIko4fSTjO3eMN4JLe
-         1HYHkXTypzW3LYekdqk4ovpiBjEJRBGr53o+IrXiOZoDkBlrFxYwt8EgT9oH72IVXdsu
-         RHNhQrDgGSzGcfF+GBek/1OXGjFlQ0dRb2jgy4SlTZUlT/f46nP+f/tP8WDwbGLYYKNw
-         Y81okPX3PQ3UmT4zCE8rnu21gz5Qip257kOtB72t7c3C4odsuyWapZkt33b0PpMBIXo8
-         upsg==
-X-Forwarded-Encrypted: i=1; AL+hErEArKeTGVoUiyC6VZ1tkWCqxPradqOYJRkTm2WXu3vBQICdgH8IM/v6DoqTvnwvHXWw/0q6Q4cyuRZCqdQ=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9oHaZE2crHPGnThWXRkzHEAqig5lcZvsvPtmcwZy4J08IiUZkt
-	Ybb2G337M0KRD5JaXliDK+UaievM1XwwSCxswO71Ur+AkNMjoxWKYyLtGdEKAmTXQF9BzrsLy0f
-	FsX4DdWQjbNqmCengAw==
-X-Received: from wrhm4.prod.google.com ([2002:a05:6000:1804:b0:4b8:1610:67ea])
- (user=tarunsahu job=prod-delivery.src-stubby-dispatcher) by
- 2002:adf:e014:0:10b0:48f:bcdf:6f7d with SMTP id ffacd0b85a97d-4abb3c37b20mr66869884f8f.34.1796322414143;
- Thu, 03 Dec 2026 10:26:54 -0800 (PST)
-Date: Thu, 03 Dec 2026 18:26:53 +0000
-In-Reply-To: <20261115203413.eaa54fcba43adc22@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GDazHo0e
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B6BF41F000C1;
+	Thu,  3 Dec 2026 18:27:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322456;
+	bh=CdCeIuJUOcd7pLb9JIuTqVse9UfdlU2j4CS0Vwi6bHw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=GDazHo0eH47Rz0z07T/BJnMlusXDjOz3PKoUvNd2eXJ1gOv9znkJrxllhs++V+GMw
+	 ssgBVzBau+NxavVgszwJJaTitFcJgstqarD/qncWziCMlFqf+TdJGXPhqWbmaFMi+j
+	 TeDn+yoIicV96L1jtJv6PJrrnhqbhMj7/1UbBFGUp8SxOm6NWEH2xnmgqWKGTB+BEE
+	 4ClN8r++nS1chqsu2JumkaW+SpMk06cswSFejTbot25p2BvHJ3x44SRxWbczQkrCMP
+	 vV3aOzN2vN0qEI/0YO5LW/KHa/pvUc6cyLoMfrWmCaMBxpnqNOj2h4lpEXk6UCNi8T
+	 dkwGzNaw1nQHw==
+Date: Thu, 3 Dec 2026 12:27:33 -0600
+From: Rob Herring <robh@kernel.org>
+To: Ramesh Ramalingam <r-ramalingam@ti.com>
+Cc: johannes@sipsolutions.net, krzk+dt@kernel.org, conor+dt@kernel.org,
+	linux-wireless@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v6 01/17] dt-bindings: net: wireless: cc33xx: Add
+ ti,cc33xx.yaml
+Message-ID: <20261203182733.GA3809328-robh@kernel.org>
+References: <20261203070906.1294171-1-r-ramalingam@ti.com>
+ <20261203070906.1294171-2-r-ramalingam@ti.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,69 +58,101 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261110050202.529473-1-tarunsahu@google.com> <20261110050202.529473-15-tarunsahu@google.com>
- <20261115203413.eaa54fcba43adc22@chrisdown.name>
-Message-ID: <9huza4mmnrte.fsf@tarunix.c.googlers.com>
-Subject: Re: [PATCH v4 14/19] liveupdate: Add feature header to struct luo_flb_ser
-From: tarunsahu@google.com
-To: Chris Down <chris@chrisdown.name>
-Cc: Pasha Tatashin <pasha.tatashin@soleen.com>, Mike Rapoport <rppt@kernel.org>, robin.murphy@arm.com, 
-	maz@kernel.org, will@kernel.org, David Matlack <dmatlack@google.com>, 
-	Alexander Graf <graf@amazon.com>, seanjc@google.com, jgg@nvidia.com, loganodell@google.com, 
-	arnd@arndb.de, dwmw2@infradead.org, baolu.lu@linux.intel.com, 
-	Bjorn Helgaas <bhelgaas@google.com>, oupton@kernel.org, alex@shazbot.org, 
-	gle.com@google.com, pbonzini@redhat.com, 
-	Andrew Morton <akpm@linux-foundation.org>, kevin.tian@intel.com, joro@8bytes.org, 
-	kvmarm@lists.linux.dev, linux-pci@vger.kernel.org, 
-	Pratyush Yadav <pratyush@kernel.org>, kexec@lists.infradead.org, kvm@vger.kernel.org, 
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org, 
-	skhawaja@google.com, sagis@google.com, linux-arch@vger.kernel.org, 
-	linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203070906.1294171-2-r-ramalingam@ti.com>
 
-Chris Down <chris@chrisdown.name> writes:
+On Thu, Dec 03, 2026 at 12:38:50PM +0530, Ramesh Ramalingam wrote:
+> From: Michael Nemanov <michael.nemanov@ti.com>
+> 
 
-> Hi Tarun,
->
-> Tarun Sahu writes:
->>+	for (u64 i = 0; i < fh->header_ser->count;
->>+	     i++, fhdr = (void *)fhdr + fhdr->size) {
->>+		struct luo_flb_ser *ser;
->>+
->>+		err = kho_ser_validate(fhdr, luo_flb_ser);
->>+		if (err)
->>+			return err;
->
-> I think there's a problem with returning this error as it is. For an
-> unknown required feature kho_ser_validate() returns -EOPNOTSUPP, but
-> callers of liveupdate_flb_get_incoming() already take -EOPNOTSUPP to mean
-> that live update is disabled. pci_liveupdate_flb_get_incoming() returns
-> NULL for it, so instead of panicking, PCI carries on as if nothing was
-> preserved, even though those devices may still be doing DMA.
+sashiko is correct about the subject.
 
-That's good point. After looking at the error tabe, Does -EPROTO sounds
-good when kho_ser_validate fails?
+> Add device-tree bindings for the CC33xx family.
+> 
+> Signed-off-by: Michael Nemanov <michael.nemanov@ti.com>
+> Signed-off-by: Ramesh Ramalingam <r-ramalingam@ti.com>
+> ---
+>  .../bindings/net/wireless/ti,cc33xx.yaml      | 56 +++++++++++++++++++
+>  1 file changed, 56 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/net/wireless/ti,cc33xx.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/net/wireless/ti,cc33xx.yaml b/Documentation/devicetree/bindings/net/wireless/ti,cc33xx.yaml
+> new file mode 100644
+> index 000000000000..cf2c9a0e87c9
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/wireless/ti,cc33xx.yaml
+> @@ -0,0 +1,56 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/net/wireless/ti,cc33xx.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Texas Instruments CC33xx Wireless LAN Controller
+> +
+> +maintainers:
+> +  - Ramesh Ramalingam <r-ramalingam@ti.com>
+> +
+> +description:
+> +  The CC33xx is a family of IEEE 802.11ax chips from Texas Instruments.
+> +  These chips must be connected via SDIO and support in-band / out-of-band IRQ.
+> +
+> +properties:
+> +  compatible:
+> +    oneOf:
+> +      - const: ti,cc3300
+> +      - items:
+> +          - enum:
+> +              - ti,cc3301
+> +              - ti,cc3350
+> +              - ti,cc3351
+> +          - const: ti,cc3300
+> +
+> +  reg:
+> +    const: 2
+> +
+> +  interrupts:
+> +    description:
+> +      The out-of-band interrupt line.
+> +      Can be IRQ_TYPE_EDGE_RISING or IRQ_TYPE_LEVEL_HIGH.
+> +      If property is omitted, SDIO in-band IRQ will be used.
 
->
->  From a quick test with an outgoing kernel hacked to set an unknown
-> required bit on its luo_flb_ser entries, that is what happens after the
-> kexec, in that the PCI FLB is never retrieved and boot carries on.
->
-> Could you validate the entries once in luo_flb_setup_incoming() instead?
-> They are all written with the same header by luo_flb_serialize(), so
-> there's no need to check them on every lookup. Going by the code, a
-> failure there would panic through luo_restore_fail(), like a bad
-> luo_flb_header_ser already does. If the per-entry headers end up going
-> away as David suggested, then this check goes away with them, of course.
->
-As per the recent decision, collection entries will not have their own
-header instead they will rely on their parents header. And this
-validation per entry will be dropped.
+Is this 3 paragraphs or 1? If 1, line wrapping is not correct. Wrap at 
+80 chars. If 3, you need '>' and blank line between paragraphs.
 
-Thanks
-Tarun
+Supporting both IRQ_TYPE_EDGE_RISING and IRQ_TYPE_LEVEL_HIGH is 
+generally not correct unless this is configurable or varies by chip. 
+Rising kind of works on high level interrupts. If the irq stays asserted 
+until you do something to clear it, that is level. Edge is a pulse.
 
-> Thanks!
->
-> Chris
+> +    maxItems: 1
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +
+> +additionalProperties: false
+
+Standard properties aren't allowed? It should reference: 
+schemas/net/wireless/wireless-controller.yaml
+
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/interrupt-controller/irq.h>
+> +
+> +    mmc {
+> +        #address-cells = <1>;
+> +        #size-cells = <0>;
+> +
+> +        wifi@2 {
+> +            compatible = "ti,cc3300";
+> +            reg = <2>;
+> +            interrupts = <19 IRQ_TYPE_EDGE_RISING>;
+> +        };
+> +    };
+> -- 
+> 2.34.1
+> 
