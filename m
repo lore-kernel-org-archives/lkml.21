@@ -1,57 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.226.251.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796269468;
-	b=BGsHCKWMPEHSVSGeBu08uijMiyNFAG9GiE26U9L2U+DeH2LoZZDAugoWot6xEljwppwC
-	 IkYeWT4xv7NwM6+KjZ1prg+GSD69HkFaWzqr9sXsqH/XxrwKSf8RqBm5zaVUlgH/BenID
-	 Gq3NRQURGnYukSy6ck7U5A7leVR40CJ+1ia/o6EpDkcx99Pn7nMtU2ZdYKBB9X4QBfMQY
-	 1dX4HRRPy2eZyPrd8sVebNUCFahRqWc/SNVZ8XONTYcOkBYqNH4WzYwujIEFrBdU0aisZ
-	 CkrN+oR2sida7oUzSRISbUaF/ssSGitbtEpvHgD6enqRrstjcjmEwqwNaFn4ng6scjg==
+	t=1796269526;
+	b=Gu6uRwPgAARVaY/0Kg3/LVFCCraqRmpnkbcHPpaOhawAGSB8128vSq/Tj3Fx6n3OAT6I
+	 8/u+9qfgMagpgz45jUiZld0Nropw/Kc3wHMvJYF1CF2iLBHkpxJflmcKZA/Zm3XlIr26x
+	 6Cbqd1Idbu7JWZbbmnS7La1DUZ2FbquF/iuiUHxUK69oCJX9+Xa7j3JZyMDnKq28LLVEQ
+	 tzIyOlJxIQTeGbd1zlPEA6DrZNOKwj6pLBz0k4BLHiifowrd/V/VN55pz+L/sZgFhQ8sN
+	 yLWK9lx31E9Cvn5mVIdTU/aZJs1IW520+5OJ5aLVCKem6qj422BZd23EqQr4GIe2rDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796269468;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=elaABJzXF58MPhHae9Cw2oKfhiwD4q7ARrZQtsGq3Ik=;
-	b=lj0+hCc9p18j6Chjt05pmmGpfVlCti00mA5pSznbBLcjo4LGNvUFT0cjlOQnmCtoJinu
-	 BsLxhjMblmYA+GVnmjMEliFwPngTUio1ZkJpkCV4DaADW+8NAPEYp34cSWrgX8zyWX348
-	 TB70P/6q0lmooGlDe5ZKuTSv8EuYFz4o5AiX2sb+5LzlXxoXT3psw+S8dDMJdTXp65kdh
-	 iBm5h4ukl396hFHtGIQDxy+DFHQpoiRZbyLYi9Dv5vWyqT0SjNz6Y5VU9PP8HweRtlAm/
-	 FUwE/TEsWDabrxu2qE4LDNPGnn6jhA9uRMnzY7h8RGDGW5rQUNU+enAn4Cwte6V49DQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796269526;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 Content-Type:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
+	bh=SjPw6zg8bqFFOFuNsfTPJVn66YPEie0l285xW+hK+Mk=;
+	b=eogN/IxE4Fxe2CkygMqxd5Xz6FwqOgQHShAFU5NDllc2QNj3HcLO77h1F1rokvvXOXhg
+	 hvpoDJNyIxVUWaDVd2NG2LVMj2+VCvvvrzOSAsiEuhGUTefvHnjwojuExGdUO/cyR/Dk8
+	 4n/nuuVOhfCWMtM1EnGQLzfAyfON2OtJ+EvR8OAuEMOsRTVZtHagJjr+Zv94YwB38q7wa
+	 Kv5juwXyGmt8fI/HTfAPtWCR2ANsKKyL30Cui05ZrSvOz07tziO5yjuGYo4BwzFiupfL0
+	 Yf2yyKYItpFyyZ29uAWJBof/yuBZ9CmO5dYa/VE2F/i93mopPL/JyPLkVd2KnfIaOFA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mo9f7JuY;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dmarc=none header.from=iscas.ac.cn;
+	spf=pass smtp.mailfrom=iscas.ac.cn;
+	arc=none smtp.remote-ip=159.226.251.81
+Received: from cstnet.cn (smtp81.cstnet.cn [159.226.251.81])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29696606A322;
-	Thu,  3 Dec 2026 03:44:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29696606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=mo9f7JuY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=elaABJzXF58MPhHae9Cw2oKfhiwD4q7ARrZQtsGq3Ik=;
-	b=mo9f7JuYP+GnIJj/Q2rsvXe34bzR8TwHBf0wLzg9/PsMJKSN/zobA/KRZ6v4DY
-	X5IvUH1vUmVHa6OcP3GRXvI3qWqb6cldGeGairZ+dohpRi3t8eXL23BVcyzjqNep
-	ARNs7bjKCUkIiZq/lEko50ZoMvnR4WO1KDvtH60xYkGgs=
-Received: from localhost.localdomain (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgBXy5aI5RBrlZVBJg--.16007S2;
-	Thu, 03 Dec 2026 11:44:09 +0800 (CST)
-From: Pengpeng Hou <hppiscas@163.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Pengpeng Hou <hppiscas@163.com>,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Peter Yin <peteryin.openbmc@gmail.com>
-Subject: [PATCH v2] hwmon: (xdp710) export the OF module alias
-Date: Thu,  3 Dec 2026 11:44:06 +0800
-Message-ID: <20261203034406.62675-1-hppiscas@163.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2A4C606A333
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 03:45:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2A4C606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iscas.ac.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iscas.ac.cn
+Received: from localhost.localdomain (unknown [111.196.243.141])
+	by APP-03 (Coremail) with SMTP id rQCowADH0pPO5RBrbbtFAg--.1807S2;
+	Thu, 03 Dec 2026 11:45:19 +0800 (CST)
+From: Pengpeng Hou <pengpeng@iscas.ac.cn>
+To: Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>
+Cc: Pengpeng Hou <pengpeng@iscas.ac.cn>,
+	Alexandre Ghiti <alex@ghiti.fr>,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] riscv: pi: check the extent of early bootargs before copying
+Date: Thu,  3 Dec 2026 11:45:17 +0800
+Message-ID: <20261203034517.63221-1-pengpeng@iscas.ac.cn>
 X-Mailer: git-send-email 2.50.1
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -64,43 +56,70 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgBXy5aI5RBrlZVBJg--.16007S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Wr17ZF47Wr4UWrWxCF47CFg_yoW8Jr4fpa
-	yxW3yIkFy8Ja10qa17Wayfua98K3ZxX342qr4I9wnYqF98Xry7XFWfKa4YyryDZrW5Jr47
-	Zrn2qr1kWF4xAFUanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pRyvVNUUUUU=
-X-CM-SenderInfo: 5kssx2xfdvqiywtou0bp/xtbC7Ql6Q2sQ5YkvEwAA32
+X-CM-TRANSID:rQCowADH0pPO5RBrbbtFAg--.1807S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxJry3uFyUCFyxKFyfJrykuFg_yoW8ZrWfpr
+	WUGws3Arn3JFyUG34xJF4Skay8WwsxKwnFy34q9FyxW3Wjqry7JwsYgr1j9r1Yqr48Ary5
+	tFsF9a4F9r98AaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUkE14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26r4j6ryUM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87Iv6xkF7I0E14v26r
+	xl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj
+	6xIIjxv20xvE14v26r126r1DMcIj6I8E87Iv67AKxVW8JVWxJwAm72CE4IkC6x0Yz7v_Jr
+	0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYxC7MxkF7I0En4kS14v2
+	6r126r1DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I8CrV
+	AFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUAVWUtwCI
+	c40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x0267
+	AKxVW8JVWxJwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_Gr0_
+	Cr1lIxAIcVC2z280aVCY1x0267AKxVW8Jr0_Cr1UYxBIdaVFxhVjvjDU0xZFpf9x0JUSLv
+	NUUUUU=
+X-CM-SenderInfo: pshqw1xhqjqxpvfd2hldfou0/
 
-xdp710 exports its I2C ID table but not its OF match table. Export the
-latter so the OF modalias generated for a device tree client can load
-the driver.
+strscpy() limits the size of the early command-line destination, not the
+size of the FDT property. Check that bootargs contains a terminator
+within its own extent before using it as a string.
 
-Fixes: 35fe06d94e39 ("hwmon: (pmbus) Add support for Infineon XDP710")
-Signed-off-by: Pengpeng Hou <hppiscas@163.com>
+For absent or malformed bootargs, leave the copied length at zero so
+CONFIG_CMDLINE_FALLBACK still selects the built-in command line. Keep
+the existing treatment of a valid but truncated command line.
+
+Signed-off-by: Pengpeng Hou <pengpeng@iscas.ac.cn>
 ---
 Changes since v1:
-Use the author's full name.
-Previous version: https://lore.kernel.org/r/20260905133800.65749-1-hppiscas@163.com
+Keep the property length separate from the copied length. A libfdt error
+cannot become a destination offset or suppress fallback.
+Previous version: https://lore.kernel.org/r/20260403143003.3-riscv-pi-bootargs-pengpeng@iscas.ac.cn
 
 Codex assisted with patch preparation and the changelog.
 Current review: Codex (Assisted-by: gpt 5).
 Static review only; this revision was not built.
 
- drivers/hwmon/pmbus/xdp710.c | 1 +
- 1 file changed, 1 insertion(+)
+ arch/riscv/kernel/pi/cmdline_early.c | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/hwmon/pmbus/xdp710.c b/drivers/hwmon/pmbus/xdp710.c
-index 494dbe45ebc6b50450643fbf43b93c9c2640ff0a..bd062d141ae9a6ae5d87e41df05748e71f763f63 100644
---- a/drivers/hwmon/pmbus/xdp710.c
-+++ b/drivers/hwmon/pmbus/xdp710.c
-@@ -108,6 +108,7 @@ static const struct of_device_id xdp710_of_match[] = {
- 	{ .compatible = "infineon,xdp710" },
- 	{}
- };
-+MODULE_DEVICE_TABLE(of, xdp710_of_match);
+diff --git a/arch/riscv/kernel/pi/cmdline_early.c b/arch/riscv/kernel/pi/cmdline_early.c
+index 0afbe4077cb8ffba380e9b1862e711b6323468db..7fa2a9255ad5c524a95d908c69d63967db1e1c83 100644
+--- a/arch/riscv/kernel/pi/cmdline_early.c
++++ b/arch/riscv/kernel/pi/cmdline_early.c
+@@ -14,14 +14,15 @@ static char *get_early_cmdline(uintptr_t dtb_pa)
+ {
+ 	const char *fdt_cmdline;
+ 	ssize_t fdt_cmdline_size = 0;
+-	int chosen_node;
++	int chosen_node, len;
  
- static const struct i2c_device_id xdp710_id[] = {
- 	{ .name = "xdp710" },
+ 	if (!IS_ENABLED(CONFIG_CMDLINE_FORCE)) {
+ 		chosen_node = fdt_path_offset((void *)dtb_pa, "/chosen");
+ 		if (chosen_node >= 0) {
+ 			fdt_cmdline = fdt_getprop((void *)dtb_pa, chosen_node,
+-						  "bootargs", NULL);
+-			if (fdt_cmdline) {
++						  "bootargs", &len);
++			if (fdt_cmdline && len > 0 &&
++			    memchr(fdt_cmdline, '\0', len)) {
+ 				fdt_cmdline_size = strscpy(early_cmdline, fdt_cmdline);
+ 				if (fdt_cmdline_size < 0)
+ 					return early_cmdline;
 
-base-commit: 693c2e04e3f1d4c59af236e1211b7b8cb165a790
+base-commit: 0810bd27d7bbccb4f579f1fbb1afc98687c4c7c3
 
