@@ -1,97 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796322734;
-	b=Z7aoYkxf89t44E9CrlO9aZsqBwKFANsZRljfKoLIlHU4ThKs40QFSmZLQiNHSalZbCqJ
-	 Bf7dpqH2Ftt5FKNnmuWfJieksIGF2VnWjn7zJjCB021utzUSx34skvZPYYoFajjtOqH6P
-	 gTMmcu2GYDu+iACTB7YjNpHs5cHZhtbsVMEILtxvHq6uB2JrbJO6tFdsL5el7q8ZonUjY
-	 Qvn+KHi+vRriiY4yBFRMkfa/XCln3E9EZMmCryVgC/JPP+lmZ5RkUdw+gdHSmKiJzZv7J
-	 2dhLV7h6nZVaCR9LNyrkYFeeGLrOt66QEsjGQMvq3vRfJ2I2WCG8vhJiNevDoPp5rkg==
+	t=1796322747;
+	b=o/x1KdPFL1nE8wpZ62T+Uu/5OQfTEmPaVhliSzUXBdTX+jsy7Dee9acjgxa5jyg7h5vk
+	 XIxrQ2nzLs+JViPCyNTvKOcrtR8ljjDp0KfxvDDuLViu/avsU7QuJxBsbCuT9qRQQqsOG
+	 IAynmRVFgmHKV8LMJBYG/o5AQsAGqUNg+qoP/1GrnsgoxwcRgcA66QG7pybVZUU2xuMJE
+	 LSiX1dZWpV3yCRYhWdxXWPMy5Ld7ahqn5QVcpvTw8YB7TkcMxU53q8fGO3i7BLENfeOAR
+	 Jv6pr2i6Uv01YY/eHyvXne2lkbyu/csniVhHj4KG/ew8oW6Rr1QR+Aco3ZBxcb6waJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796322734;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=iDExTd1DU1ZRZ/IsTUBmjaMwV8kc7ISymFR7/sKAa8c=;
-	b=q916wCe6ZqcbJJw0e2z4do1os6rWFbx2fkFOF8rovDyMEWBF2pK7S0W75KmErGvcePmj
-	 Hh5nZKT1r2pbuDqSuZMO5KQXrZqWvtw4MXLNm5d82J77LtnzqyOIaQAfqAIeuMSBCtkoQ
-	 s0n42dtY9Cdgkb6VffXhbZui76EUd9ErqHvw6D38RMUDRr2cSbi/jo/riyiY+20NijQRh
-	 FoCAaECQzZ3jpzJ4lC+hfubHltAd0Y9Q+KCQ1u5IKiiH+EPp61OT9fxWO6ZU/Khufjl4n
-	 7DqtyBPUqn0pqyQwiZjWs6uis/2DS5ARErvbAJF4ydVv1VZ8YNMKN11VlFp2XjfkcZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796322747;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=BpwJZqBStPincV8oePbcZ4vQwHymI9hEsXoEiuEE+38=;
+	b=HRFxohLZoeCTr8nSptxWFkZ66Wk2b18gkyuVO7ooD7ykB1us4G7zP9O0/XbLwrYpTuar
+	 TFplIIzDo50wXztCLLr3fXHR89+8qTtD2xcIiIdnmQTtQwHWnCs46wvwdKsKX3inAsa+z
+	 39Kk8lImOiIoSHTff9zwQmgnYScjsk2ZJ/Zqx3RGNND1H/fzb2c+/gV23sugDDvkN41xD
+	 H7R41laEh3xNl3V4NCWyoStPy4jtM70ZHZaD1zRPz0yGJ3OysLfGTk5VbTFoIacgCJEpT
+	 4ichvzCwZGh4dTYw8gD2AP2eofEKe9Le8V3WV5ri5C6gn2w0dCBHMaxRNl4T3aDR5WQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=omQ1eg4g;
-	arc=none smtp.remote-ip=74.125.82.180
-Received: from mail-dy1-f180.google.com (mail-dy1-f180.google.com [74.125.82.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIRFE9Lm;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0F61606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:32:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0F61606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAC80606A32D;
+	Thu,  3 Dec 2026 18:32:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=omQ1eg4g
-Received: by mail-dy1-f180.google.com with SMTP id 5a478bee46e88-385d8a00598so45814eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:32:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796322733; x=1796927533; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=iDExTd1DU1ZRZ/IsTUBmjaMwV8kc7ISymFR7/sKAa8c=;
-        b=omQ1eg4gPxTjvn4ZmvDSPDruvEYQQCu6Z9fFU/6lXv4kJ0K0OiL/O+/K4+Gn7N9h53
-         XPkObbtDhuhcWWoqkYYuj6A8VvtlIZmCkMocOSfbVwRie+5pZEMaoqniwPE4Jip9E/0C
-         uFxw6JIXUVGnui6v6PWayt5fkfvdrAQpS65eGSy3yX5z2sol8jdbYKJrwlqg/yDGz6s0
-         Zz7QAWzHtCvtuoefEwJF00cinx7MD2a0Zh+ujAPIeDTfXdV08cvOpmb1NWtqpcv29yOE
-         32Dh1Dtm9aOHd+FMKMg2lH02HNSE49VPgDhFWf4UqDTtbeUJOolTzi76NviIJIgGl1sn
-         fPlQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796322733; x=1796927533;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iDExTd1DU1ZRZ/IsTUBmjaMwV8kc7ISymFR7/sKAa8c=;
-        b=RDzEBJ6T7qIh8oYMdPC4VwdCGQkrBUfwglEY+CszLHNYN5LthbRiMRBr4LlY9bOPn6
-         4d0+4tMtQJRB878UWW51r3+nNqczufC86uhjM/8TB83ybRyqUYDWHtsLWH0X49UyXbdx
-         8RGiSJlQ6nIFJmPE9rgan5YZfanXRexzvyRzbwb0rgDti4uM4PCs9C2wRwSkQmFk2OUm
-         kqvYWcDkK9wrnPZVD4wWJTPp9sM/xbyD7rlSuRz1lyvVAGWxU2nJ/vBy2rL+x9Ud1fS+
-         6teK8FJjdNsvwp6s80DvmGm4EY8+AX73caVoO726M8TaIX3tgMQofV6JchI//Imww9jd
-         OTpQ==
-X-Forwarded-Encrypted: i=1; AL+hErGPjmhjYsmCZZGVb5/ZcBWwDpU74dalTMQarL8nRaIgJWwHL0WHp0bwH5qEhgy3EjTK9EaRICRnOhochiI=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/EWaz68Qq+g6VN1aAPF7qvXDAahTS/PIeC8YcHhzNLn9lyOLMQ
-	4pQeJE6FYVa4dbqWVsTYG1jJNyFbEt18d+A4f+H6k/ulbXbduWfqNVga
-X-Gm-Gg: AZFdTZcHBQIbLZudVgI2YP5nvVYvmLJY94ZYYkqDRqKgWLcZGYNCanYVR7BDuWLgGb5
-	ZWVNrGnvK5x/TbCbxRq4EXFwSxt5BRjochV3xVAYr/K4yUDiZEMS6LpK0qos8DIIpTvPzmNe9pQ
-	o+17scW2zvEJz6n8nUivcZAInMw50UdPQHG5qK1SF3dKui1ohYHSr/bWpxe3r1k2pnGeNNu7a/4
-	eyOcNewKcUwX88dU0oLcFfFtOUzk6zaCIlkKpLORGQ30/igMQqR94G7IV2JS4E8fgkm8JBDo9B6
-	RgQaoUnjuU5ITt4w0xIyAG9wv6wj3rLFEaJvxC2X1+/KVCP41r7k1ykEH7PeptbjsL0bIDWndFz
-	lgH2tnzQsUSWiQKvx6hnGSmUZw2Xj3wxkNGkSEhp8o6rX/LnKrv8pbG3OZ2s038wchcZ0yN84sY
-	67Yqi9QpmBDw+agVIfjG1Lc+BoqmMJfwEoTBUE5Hw3/Gjb0KKS/FX9kS1Iq7Sy5NAvDFBS1dF7F
-	jajtW9aC6MBjFMURwKg6axPaX1PxBj3KWoQ9VRdv/VkZdhfwljhQSCwF/w+BSSTDABFNQDvqnIq
-	YqVTbSrn7Xdhl8WUbmsKbDgb1zU3uopJBglJFC+5Nl6y/ydQVH9M
-X-Received: by 2002:a05:7300:d086:b0:387:4455:b38b with SMTP id 5a478bee46e88-3874455b988mr2458365eec.24.1796322732787;
-        Thu, 03 Dec 2026 10:32:12 -0800 (PST)
-Received: from localhost.localdomain ([103.149.158.169])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38566cd40c5sm161879116eec.10.2026.12.03.10.32.09
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 10:32:12 -0800 (PST)
-From: Sreeraj S Kurup <sreekuttan2156239@gmail.com>
-To: tiwai@suse.de
-Cc: broonie@kernel.org,
-	lgirdwood@gmail.com,
-	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	perex@perex.cz,
-	sreekuttan2156239@gmail.com
-Subject: Re: [PATCH 0/3] ALSA: hda: Separate codec read status from response
-Date: Thu,  3 Dec 2026 18:31:49 +0000
-Message-ID: <20261203183149.5620-1-sreekuttan2156239@gmail.com>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <87zeumtgjw.wl-tiwai@suse.de>
-References: <87zeumtgjw.wl-tiwai@suse.de>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIRFE9Lm
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B058C1F000C1;
+	Thu,  3 Dec 2026 18:32:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796322747;
+	bh=BpwJZqBStPincV8oePbcZ4vQwHymI9hEsXoEiuEE+38=;
+	h=From:To:Cc:Subject:Date;
+	b=HIRFE9LmgkoOvc8PKwEYJCQucPbYG3B/ZpLM08fBISG66s5+z6PDwyH/HZ5Zy4tqu
+	 Hb5cpSGVN/2YQo4a0iqrsKcjTADs3z2C3Qhi5pAlT4VHtxLURwnasEOGzE3Y/3s/G9
+	 TGIgTkf0naPUQBvmFKgeE319sZj34E9nJBL32za2jfF5WGswBf9aM3WnzlI1cSqdAc
+	 dS+FyCpLyDeixgpl8ur8L5WtX2wYnSLa5l5/X4cGKQRol8ATOWpx7/8QUzQXqQJmGK
+	 gF0xeqCFCCRwD970jIRvrhJcJ/zUqY8kxu7fza8Dk0gN+S86wSTSPQqSV4uqwL7O17
+	 h7hp851oFl2uw==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org
+Cc: linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Cl=C3=A9ment=20Le=20Goffic?= <clement.legoffic@foss.st.com>,
+	=?UTF-8?q?Niklas=20S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>,
+	Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Akash Asthana <akashast@codeaurora.org>,
+	Alain Volmat <alain.volmat@foss.st.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Asmaa Mnebhi <asmaa@nvidia.com>,
+	Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>,
+	Carlos Munoz <carlos@kenati.com>,
+	Carlos Song <carlos.song@nxp.com>,
+	Cedric Madianga <cedric.madianga@gmail.com>,
+	Dong Aisheng <aisheng.dong@nxp.com>,
+	Elie Morisse <syniurge@gmail.com>,
+	Fabio Estevam <festevam@gmail.com>,
+	Felipe Balbi <balbi@ti.com>,
+	Frank Li <Frank.Li@nxp.com>,
+	Gao Pan <pandy.gao@nxp.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Hans de Goede <hansg@kernel.org>,
+	Imre Deak <imre.deak@nokia.com>,
+	imx@lists.linux.dev,
+	Israel Cepeda <israel.a.cepeda.lopez@intel.com>,
+	Janusz Krzysztofik <jmkrzyszt@gmail.com>,
+	Juha Yrjola <juha.yrjola@solidboot.com>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Khalil Blaiech <kblaiech@nvidia.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-i2c@vger.kernel.org,
+	linux-omap@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>,
+	Nishant Menon <nm@ti.com>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>,
+	Piyush Malgujar <pmalgujar@marvell.com>,
+	Robert Richter <rric@kernel.org>,
+	Roger Quadros <rogerq@kernel.org>,
+	Roja Rani Yarubandi <rojay@codeaurora.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Shubhrajyoti D <shubhrajyoti@ti.com>,
+	Shyam Sundar S K <shyam-sundar.s-k@amd.com>,
+	Siemens Networks <michael.lawnick.ext@nsn.com>,
+	Suneel Garapati <sgarapati@marvell.com>,
+	Syed Khasim <x0khasim@ti.com>,
+	Tony Lindgren <tony@atomide.com>,
+	Vadim Pasternak <vadimp@mellanox.com>,
+	Vignesh R <vigneshr@ti.com>,
+	Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>,
+	Wolfram Sang <wsa+renesas@sang-engineering.com>
+Subject: [PATCH 00/10] i2c: Fix Critical and High issues reported by Sashiko
+Date: Thu,  3 Dec 2026 18:31:04 +0000
+Message-ID: <20261203183214.1939736-1-lee@kernel.org>
+X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,18 +116,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi Takashi,
+These issues were reported by Sashiko.
 
-I reviewed your comments and the issues found by Sashiko AI. The review pointed 
-out that "0xffffffff" cannot be a valid command with the current command encoding. 
-It also found some missed callers and error-handling issues in my changes.
+Cc: "Clément Le Goffic" <clement.legoffic@foss.st.com>
+Cc: "Niklas Söderlund" <niklas.soderlund+renesas@ragnatech.se>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>
+Cc: Akash Asthana <akashast@codeaurora.org>
+Cc: Alain Volmat <alain.volmat@foss.st.com>
+Cc: Alexandre Torgue <alexandre.torgue@foss.st.com>
+Cc: Andi Shyti <andi.shyti@kernel.org>
+Cc: Andreas Kemnade <andreas@kemnade.info>
+Cc: Asmaa Mnebhi <asmaa@nvidia.com>
+Cc: Bakulchandra Shah <Nehal-bakulchandra.shah@amd.com>
+Cc: Carlos Munoz <carlos@kenati.com>
+Cc: Carlos Song <carlos.song@nxp.com>
+Cc: Cedric Madianga <cedric.madianga@gmail.com>
+Cc: Dong Aisheng <aisheng.dong@nxp.com>
+Cc: Elie Morisse <syniurge@gmail.com>
+Cc: Fabio Estevam <festevam@gmail.com>
+Cc: Felipe Balbi <balbi@ti.com>
+Cc: Frank Li <Frank.Li@nxp.com>
+Cc: Gao Pan <pandy.gao@nxp.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Hans de Goede <hansg@kernel.org>
+Cc: Imre Deak <imre.deak@nokia.com>
+Cc: imx@lists.linux.dev
+Cc: Israel Cepeda <israel.a.cepeda.lopez@intel.com>
+Cc: Janusz Krzysztofik <jmkrzyszt@gmail.com>
+Cc: Juha Yrjola <juha.yrjola@solidboot.com>
+Cc: Kevin Hilman <khilman@baylibre.com>
+Cc: Khalil Blaiech <kblaiech@nvidia.com>
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-arm-msm@vger.kernel.org
+Cc: linux-i2c@vger.kernel.org
+Cc: linux-media@vger.kernel.org
+Cc: linux-omap@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-stm32@st-md-mailman.stormreply.com
+Cc: Maxime Coquelin <mcoquelin.stm32@gmail.com>
+Cc: Mukesh Kumar Savaliya <mukesh.savaliya@oss.qualcomm.com>
+Cc: Nishant Menon <nm@ti.com>
+Cc: Pengutronix Kernel Team <kernel@pengutronix.de>
+Cc: Pierre-Yves MORDRET <pierre-yves.mordret@foss.st.com>
+Cc: Piyush Malgujar <pmalgujar@marvell.com>
+Cc: Robert Richter <rric@kernel.org>
+Cc: Roger Quadros <rogerq@kernel.org>
+Cc: Roja Rani Yarubandi <rojay@codeaurora.org>
+Cc: Sakari Ailus <sakari.ailus@linux.intel.com>
+Cc: Sascha Hauer <s.hauer@pengutronix.de>
+Cc: Shubhrajyoti D <shubhrajyoti@ti.com>
+Cc: Shyam Sundar S K <shyam-sundar.s-k@amd.com>
+Cc: Siemens Networks <michael.lawnick.ext@nsn.com>
+Cc: Suneel Garapati <sgarapati@marvell.com>
+Cc: Syed Khasim <x0khasim@ti.com>
+Cc: Tony Lindgren <tony@atomide.com>
+Cc: Vadim Pasternak <vadimp@mellanox.com>
+Cc: Vignesh R <vigneshr@ti.com>
+Cc: Viken Dadhaniya <viken.dadhaniya@oss.qualcomm.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>
 
-After reviewing these points, I think the proposed API change is not needed. 
-I'll drop this patchset instead of sending a new version.
+Lee Jones (10):
+  i2c: imx-lpi2c: Clear rx_cmd_buf pointer after freeing in
+    lpi2c_imx_dma_xfer()
+  i2c: qcom-geni: Clear dma_buf pointer after releasing DMA buffer
+  i2c: sh_mobile: Terminate DMA before freeing bounce buffer in
+    sh_mobile_xfer()
+  i2c: omap: Check buf_len before buffer accesses in data transfer
+    helpers
+  i2c: stm32f7: Prevent duplicate execution of
+    stm32f7_i2c_dma_callback()
+  i2c: stm32f7: Allocate smbus_buf separately for DMA safety
+  i2c: usbio: Validate full reply length in split-read loop
+  i2c: amd-mp2: Synchronise IRQ completion with command timeout
+  i2c: mlxbf: Reject zero-length SMBus reads to prevent stack overflow
+  i2c: octeon: Guard to_pci_dev() with dev_is_pci() in
+    octeon_i2c_set_clock()
 
-Sorry for the noise, and thanks for your time.
+ drivers/i2c/busses/i2c-amd-mp2-pci.c  | 29 ++++++++++++++----
+ drivers/i2c/busses/i2c-amd-mp2-plat.c |  5 ----
+ drivers/i2c/busses/i2c-amd-mp2.h      |  3 ++
+ drivers/i2c/busses/i2c-imx-lpi2c.c    |  4 ++-
+ drivers/i2c/busses/i2c-mlxbf.c        |  8 +++++
+ drivers/i2c/busses/i2c-octeon-core.c  |  3 +-
+ drivers/i2c/busses/i2c-omap.c         | 14 ++++++---
+ drivers/i2c/busses/i2c-qcom-geni.c    |  2 ++
+ drivers/i2c/busses/i2c-sh_mobile.c    | 18 ++++++-----
+ drivers/i2c/busses/i2c-stm32f7.c      | 43 ++++++++++++++++++++++-----
+ drivers/i2c/busses/i2c-usbio.c        |  4 +--
+ 11 files changed, 99 insertions(+), 34 deletions(-)
 
-Best regards,
-Sreeraj
+-- 
+2.56.1.911.g883d8bcb20-goog
+
