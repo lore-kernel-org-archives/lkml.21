@@ -1,100 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796262057;
-	b=zTd/tX8dJv0OfLFAfAHPscF8JsBnkv6l5sf7aOpIYaBr1Rq1RPEJHQXQuxV5OGE8eQWc
-	 IKeT6V3Ic1fv70vjjBIJPqcC/0Ka3WcZP60fZ0wUeZtuCgInNTsOFLCNqzZKII5Owdpeg
-	 aR1TLkblX66zs7GxSt1W2YKzw9mRVIC1nNY2JDDOzlw16qvFTcBx5e6tYriIae35/HWeR
-	 HCY8ZTD7CasTOyR4n4OThBcZFO+xtUub1NoyZ9zzkR9HFRHD0VRjdjvWSia3fpLDnFyBr
-	 bn+PiwyFxLJu7vBwP7MI6N08k/tQylp2EFkjRjBl2qp/bmY8n0/mnz/xVjkOZZWe7VA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262057;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796262061;
+	b=jnM+i7F+lBi7JSG2thEV9QJL6kGEv1kwZ2c/aRx/fOODIHrsGsg5zrgs1SwhL6Kcb7Lf
+	 H1MaNoNTjBZg9AW7ovRthzQZ20arbInz24zX4hl9B79cipG0EqDIRzyfe5VNG4CosY2pv
+	 yti0nSGV52iwELzx1nyL/onb8IF/2YJG2f9WugB3Fg6vV8JRDQbzBgXvmvDeMU7shntXU
+	 BLIAMzHUF1sn5uSEEW4A/xDeQQI8bTb6ulwQ1MxauV4PWvf2wobEVTdIUExsKYcGbC0DW
+	 ISCYym1NrJNlkpHdCfwDKiyqMv8YlnU4hWQOAOxEorS61idAyDi3eOQUoYF3Au2mJgQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262061;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=h4+iPZtIXXZCNUyFh2r+pRI8mthJn+JPBk2mhunvXI0=;
-	b=VCFOqo1WyOo8vvaFpArQxIb0gAm2Nrtrlz3nHVE72hKDOb0kOsbGJQStl+zB5V4bNldQ
-	 1fRinQCjn32TfvWO/p57aEBoKuXwt5Z/yl2aNRQfetp8J77qysmfYihFKx2Jyu2nkuRqB
-	 iNAa8gi3Od9+QLMZfClkrrymR6WSpeoS5HzM36fC90P11pDI8h+cz/xfQqs3wbkFTZqdR
-	 RFFaUBFBKzeXBo3ewSY8VUkym11aPB8E02iQQMfo9J9fzq26bTYjFRxs/yJSg8JfGMrm0
-	 kGBA8CmFz+yvndjbimCkgmZzyxN8bepDqmQWSIPYG7TcAm2Rt7vSazLoHOsWKeUjy5g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=REwJdNLp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
-Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
+	bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
+	b=UmL617+GNEni5mhQSY/d2haykWw0mJAHfQeRNmj0lJIuTaGPv5j31yfa0FLIf91iQfkW
+	 4HaIIZiC5/txvYxdhicihhXSsHvehUBIECMHl+P+rP8LNeUJNO8PAAFpObEvAMFq40wH3
+	 IDxj8nbRrCVvG00Y3vcfoNIl6F7oBtsXYme+qHfnAKfPKKs9dH51LCF3O29d+6FwvuY+Y
+	 DLFyG76TFrvYmTkx/t7xGMA3ghF9kccLVTU+GIHoa6Vz3FnyZWwkCnhvRMhYTbNxr7ZNb
+	 NZWOZ//amMsyfm8qQvTj/sxwF3zuwH4NtJCx9kXK9vSM73KhlIFZGPmLOP/trEIN0hg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nifqs2QL;
+	arc=none smtp.remote-ip=209.85.216.42
+Received: from mail-pj1-f42.google.com (mail-pj1-f42.google.com [209.85.216.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C9F606A33D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:40:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5C9F606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5921606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:41:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5921606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=REwJdNLp
-Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1ae7fc5681dso1227c88.1
-        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:40:56 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796262056; cv=none;
-        d=google.com; s=arc-20260327;
-        b=GdhBPE1uGf7ZjNLWO/uEK2zThJ2VKOLF9zQORCXC/lR7Ff9knM6ejfHUNHce9jaYVS
-         wZBjQJV/CszW6qPF6ddoXs6BNEEHL6MKy2IxSECvcmxDtfSYfkIVL5vPU9hpOuac1Ceq
-         l2H7j2H+7JIvf3bLghQHFcWS2mLJaMgAO1KoYyVvRmdBU1p7L5OfMhuVfxEaDGRyLn7e
-         5jJikQpfaam9DE0NmKx+IJS33Ql6wrb9brr9NuOPDAFQ/hCIZ8D829UStugDoox2vMHf
-         txqCR0mCQ+PQ5yed9LTOY0uMU6SMA8y6O+p3eIIw97JlWXjh6iL7HER3AqOWFuBIoeJ/
-         nyYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=h4+iPZtIXXZCNUyFh2r+pRI8mthJn+JPBk2mhunvXI0=;
-        fh=0VyjIkC7ztsC+fuAEpcbWmul3kZdWUQv79UmBv5x400=;
-        b=o4KgkR8g1cF6qJjom+sCztz7Re5YeGhuxPLUgr/PABEjiO2edxuYzbPx0JTxDuadwP
-         dy6BhzCAvwymTHFrc/EDzi2U4MWSn9bGX5z31VK1vySUjA/TMkqPndv9FAq+Ivya4C5H
-         76q7apDE39Pe3IEr1KNBdgSdR9UscH8/9+WFmBb5AykQ240mj/X+jZXLkee9FMkVDKIY
-         jWJ3B0MfNmXLZ1DzAC9P5Y+lbVLZGgpXvdKR1dMAgQ5d7EmMw156idcFfsEe8wXzZTUn
-         txMdr6ylMmwFMNm/0+ftE7N8OT9+tZAmNmI2WH2sbmpvIzTzl4nEsF3It6RmDwSSc9U+
-         vhFA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nifqs2QL
+Received: by mail-pj1-f42.google.com with SMTP id 98e67ed59e1d1-3b4cd193b50so5012552a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:41:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796262056; x=1796866856; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=h4+iPZtIXXZCNUyFh2r+pRI8mthJn+JPBk2mhunvXI0=;
-        b=REwJdNLpUSSYf5m0HtJFySqmVj7rd/xqgP8lXEFCOCBK17xwx2YVelWSWOd1YV38Th
-         yRK7Gnv5h6h+39Y0kG1kMU8VtFB33WZuGLHrJPA0WTVCjemMpUl5jMSkUyjMl0vXw4et
-         9lOSry0kv6Nbvgd1DL//ixtaMSxa/3cY9KTaQCUUo765W7NhJw/LxP+pzhY38sLjlEzV
-         Z6OyVsocwWbOG4thH2NYxWtev56yVkrBDuP0hcztX/4sdNOETYPBFTi9YXmH2+6P1d0r
-         MEFwewzzfla3n5A+8cKqS7uq4aJJ9W+HBQ74t2jRoHYt18068kuGul/WkIeXAMr0xqFf
-         LsJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796262056; x=1796866856;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+        d=gmail.com; s=20260707; t=1796262060; x=1796866860; darn=vger.kernel.org;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
          :subject:date:message-id:reply-to:content-type;
-        bh=h4+iPZtIXXZCNUyFh2r+pRI8mthJn+JPBk2mhunvXI0=;
-        b=gvtqQQZ5lxEJTMgdv9lnJxagsWM4S7zTMkgmNyRA/cuDq4o0miZBsSRlA6VTnmK0MT
-         rxbP4NkMs76V+ffI5e2anVFaOrX923xRTrwsrGmjfoxp13gMagEdgUFG8lcO6jzWQko0
-         h764VFW6ss12FR22jA93zGf3W/1mdUEEkQk2s0U3qzw3pzWHUn0Uhdt2SYflkavQXnvx
-         XOBdSD4ZSP5NF+SAuWqMP0gbBWqhXgjJ0UIT00HaGw5LelGA0ryM+/64mkeGJJf0MCrF
-         /vZYi8Bs5+8xyfZpcBCmtsWpB1dgKKEKXttcSGfoOIp04NO2doPDSU1tB7CAXJuH4Vm3
-         cQPQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3m3Wi3d+s189SoXhqAVYNSw/Ywf3eOQC7l58YhvXROTN35RQbn/DAWjkbSViwtM6Wd/IKCzDufNyb/xs=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8VjTWT07+jaXApNYFa2OG7xIiuU08jUzIdJvB7IL6fLHAhUQC4
-	XrNXVQU8aP2JPpfDjoXJiXf7sk5VZ11ckaM9sX6wkIowztKA59Sy2y4uB3sj3Jye4XW0brMSlw6
-	YGBTcqg2BwEYyZtISBPMi0peVEiGWbfz2fJCrwyc=
-X-Gm-Gg: AZFdTZf2lz60YZ0StAhRZ4/vnTL/nsMLiDBH/5sUYUC37kqwmj1EH1fvemU9nM+Dv/w
-	pzjKYSygRmsezz1kgr+bhnnUqOdFOx9blQsro7JmWrGbTx6IBIrtSykh9BlWhZEeVuAeuZWwseN
-	hf7tTk1Ui42DEAPK4vGejNIzUMc9ElNjZkOmbnxK3H2cvLalzBeM7aDEZbSo/3Sfumhq8JBRono
-	Ni9qAVnCn0HxCsCrpSp1K6gsGRoyaebwcg8Am4gKZHo6+BxlYYMNpVjtLi0ReYcffTApmNdPIaJ
-	KAHkz4tnEZoM+jAEAemfi2Y7nmGlvJHOHjsbAKgrWs7C2addLtowdnHXJ+Lw9wLxo9EOVHx0vyx
-	qsNx4Al0nD6frnCsdscn10gMgKtV5lXUiGtw9eaYHWfs9MVD++1Mb+buwfeye+uOkLrEiCKNyFp
-	N/TMEOlfh4JhfuohseBQI9xBWkDWAdu4NjrTlZqTj8zBYTkACjhYY=
-X-Received: by 2002:a05:7023:e42:20b0:143:89a6:9e9d with SMTP id
- a92af1059eb24-1b5cfbc264dmr134016c88.5.1796262055052; Wed, 02 Dec 2026
- 17:40:55 -0800 (PST)
+        bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
+        b=nifqs2QLEQ2MS6ESehbTcCpWWa3VQ2bzCQ9K+YvCvwVJWTpDAskcpJUdrCXkh1hUk8
+         29EHsVmYGz4fty+MJU3Ml99Kkfsl4h8Wy+C8TTRAPY1zBF9ldi/u6ZWwyD46Dj3VftGf
+         1PvODOzENZemsOSox61ldhKkEnv0LrJTI4LFFVo0xPPechMN2VeGIh3tLhJzrcNUsnwx
+         uuoNhgVyq3IZp77TqTyW0zZNSdDGT+RO9wzjb0ssUO0lDLLOZ+3FUqSBh3S1+jXG+ddr
+         gZLLsR+fV0URKxqvcuYb+DBT4tvcWMAoRNsgE56O+13S9Dgf4atC17pM6Owu5zQy+c/u
+         EgNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796262060; x=1796866860;
+        h=in-reply-to:references:to:from:subject:cc:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=m8s+zto1FDw+JsETmFdAQeaB1KR87QNNtuRLNurlD+w=;
+        b=UuO/mk8bRmG1MQKnWKPYt83Pod+r7oJLwT7vKYg0MAh2zB+QDpf8NfdXLYiG220A4Z
+         RtRYJtgyAvdQr7S3mmCkB3uQITLhb8gMW0sg7WiCVqPrO5PS4oVplSL2Aq4/8NhQbs42
+         EZSD3X6j9ioCnuVc8zEX8JXIv7hRVMHodARmmr4A9xMZmHsug9FBzhv2qJMqRo94sorf
+         KnOgI+rTO0v1p37Vf3p+W5Q1PB+F5jYsH8VyjSu7kYdlzTugJkHZsNiw8r9oDx9EL6pO
+         ORouC7ulYtYPeU0130OAK7A0vUrrbSQB+ciiFJV66t9tsTm27X5hjzvIpX1MoBJhmkxD
+         H8Qw==
+X-Forwarded-Encrypted: i=1; AL+hErFQ2R52SkP28iw7H0hm8WzbceSUTQtrrLcWL/Y86gJmGFuLP77vnvj3ZPndUYAlAlt3ueiqlnAPhi+zO70=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9KkgD1ePlN1hxj68TzGHkwggh5hiIPh+BhERFyqIvTUWJoYJJW
+	EjKGZuXQFYO03slDVPx0IiZPFJz4jgnmfrflvceeBDIv5h1ak8FLkcrv
+X-Gm-Gg: AZFdTZdMT+alsSeZmnXbKfWgbMZwHGLdt6yMcYJFZu1+uK6m1X4eQptlS2uY4NhMrRZ
+	MqnBJMjPGQjUMVWgv+e2Pg3PEfaC9WtSZBfFLT37a0WY0qRonJMKr+Tl+iQTIi/WJPZB95FqcB6
+	Q4fK+6QsadSlqZqgfYquFya+h0NysFK7W9mNOYkoPqU4bSajzdAiJClqtqmUQnWbkx96HMPck4s
+	nZNm5D9vkeuTQ9gzcJKowMAC7QArfIza4U5QKKiZVXqMSiBUUdLobyLRWAuVyJAKqXIlaS3QwxW
+	LeUf78/l1ihn+webuxWJd9C573PdSOCR+7edEsCpft2VAZsnAZ1hZcynCho600mZtgcOhDkHxvT
+	d0DTq/PE+URjE2E4UEQ7pfaq7QIEwA1gljEuX3LU/dr3br84LJJwysfX1Mhoh7R1tiUHV6aBIEc
+	bz7SDD6cTjOkh07lIEA0V7QnE84Px8QIB1my9Dw73XQAyJPE7NPau6aDkAUu3h0t2oJ6eN1GmIj
+	r+gFt8eyJ1jX4vXSrCVOA4DslDPEdDZ+TkAGBTs9ZVGd3zUjSXQCBTjubuFskf5PegWDWQNImll
+	Qx8FzKZQ3Xt0S70PSD9RYaCY5T299JoDzyObWJFsCuIJtf55UtCUp5/TCDMjmRbzh4JI4SlPyL8
+	Iaiills+AIInIlA54En8B7mN82+1nmynfWMB/P5luCgShU7nJgBQK9WE=
+X-Received: by 2002:a17:90b:3f0e:b0:3ab:1481:69e5 with SMTP id 98e67ed59e1d1-3b41c8ffb06mr44436895a91.11.1796262059785;
+        Wed, 02 Dec 2026 17:40:59 -0800 (PST)
+Received: from localhost ([153.61.198.253])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b5c7d10dadsm1613981a91.5.2026.12.02.17.40.58
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 02 Dec 2026 17:40:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,42 +88,97 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261124020814.1679635-1-jrhilke@google.com> <DN4PI3EAYYBF.NM3BHJ2OYRDG@google.com>
-In-Reply-To: <DN4PI3EAYYBF.NM3BHJ2OYRDG@google.com>
-From: Josh Hilke <jrhilke@google.com>
-Date: Wed, 2 Dec 2026 17:40:40 -0800
-X-Gm-Features: Aa3M54oTrvZut7IPEXBA1NrqykNMkLT3H0-8aqEFPtBvBLpMKSjsccZCNFO5mwc
-Message-ID: <CAAdrzjuhXwrs0NTFexN9KvicKKLtHuvK=+rpFYbLtGT6y-8Fiw@mail.gmail.com>
-Subject: Re: [PATCH] vfio: selftests: Add NVMe driver
-To: David Matlack <dmatlack@google.com>, Josh Hilke <jrhilke@google.com>, 
-	Alex Williamson <alex@shazbot.org>
-Cc: kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Thu, 03 Dec 2026 01:40:58 +0000
+Message-Id: <DNAPR9T09HR2.20H2H7CUY4ME0@gmail.com>
+Cc: "Alexei Starovoitov" <ast@kernel.org>, "Daniel Borkmann"
+ <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>, "Eduard
+ Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "John Fastabend"
+ <john.fastabend@gmail.com>, "Steven Rostedt" <rostedt@goodmis.org>, "Masami
+ Hiramatsu" <mhiramat@kernel.org>, "Mathieu Desnoyers"
+ <mathieu.desnoyers@efficios.com>, "Peter Zijlstra" <peterz@infradead.org>,
+ "Ingo Molnar" <mingo@redhat.com>, "Arnaldo Carvalho de Melo"
+ <acme@kernel.org>, "Namhyung Kim" <namhyung@kernel.org>, "Mark Rutland"
+ <mark.rutland@arm.com>, "Alexander Shishkin"
+ <alexander.shishkin@linux.intel.com>, "Ian Rogers" <irogers@google.com>,
+ "Adrian Hunter" <adrian.hunter@intel.com>, "James Clark"
+ <james.clark@linaro.org>, "KP Singh" <kpsingh@kernel.org>, "Matt Bobrowski"
+ <matt@bobrowski.net>, "Shuah Khan" <shuah@kernel.org>,
+ <linux-kernel@vger.kernel.org>, <linux-trace-kernel@vger.kernel.org>,
+ <linux-perf-users@vger.kernel.org>, <linux-kselftest@vger.kernel.org>
+Subject: Re: [PATCH bpf-next 1/4] bpf: Add log support for perf link_create
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Leon Hwang" <leon.hwang@linux.dev>, <bpf@vger.kernel.org>
+X-Mailer: aerc 0.20.1-357-ga8fcb8d99360
+References: <20261202153739.57959-1-leon.hwang@linux.dev>
+ <20261202153739.57959-2-leon.hwang@linux.dev>
+In-Reply-To: <20261202153739.57959-2-leon.hwang@linux.dev>
 
-On Wed, Nov 25, 2026 at 4:12 PM David Matlack <dmatlack@google.com> wrote:
+On Wed Dec 2, 2026 at 3:37 PM UTC, Leon Hwang wrote:
+> BPF_LINK_CREATE returns -EINVAL for several perf event attach failures.
+> It also returns -EEXIST when the perf event already has a program or
+> when the same program is attached to the trace event through another
+> perf event.
 >
-> memcpy_start() is supposed to kick off @count memcpy operations, i.e.
-> @count DMA reads of @src and @count DMA writes to @dst. This only reads
-> @src once. Please do @count writes from @src as well. e.g. keep the
-> first write and the wait for it, and then queue the other @count - 1
-> writes along with the @count reads. Once the first write completes, the
-> blocks already hold @src, and the other writes store the same data, so
-> the reads see @src no matter what order the controller runs them in.
+> Pass the link log through the perf event attach path so callers can
+> tell which check failed. Keep PERF_EVENT_IOC_SET_BPF on the same path
+> without a log. Provide a bpf_log() stub for builds without
+> CONFIG_BPF_SYSCALL.
 >
-> Note that max_memcpy_count will need to account for the extra commands
-> (2 * @count - 1 in flight instead of @count).
+> Signed-off-by: Leon Hwang <leon.hwang@linux.dev>
+> ---
+>  include/linux/bpf_verifier.h |  7 ++++
+>  include/linux/trace_events.h |  9 ++--
+>  kernel/bpf/syscall.c         | 20 +++++----
+>  kernel/events/core.c         | 79 ++++++++++++++++++++++++------------
+>  kernel/trace/bpf_trace.c     | 15 +++++--
+>  5 files changed, 91 insertions(+), 39 deletions(-)
 >
-> One possible concern with this is SSD wear. memcpy_storm would write
-> around max_memcpy_count * max_memcpy_size (several GiB) per run on a real
-> SSD, for each IOMMU mode. That's probably fine on datacenter drives, but
-> I'm curious what you think.
+> diff --git a/include/linux/bpf_verifier.h b/include/linux/bpf_verifier.h
+> index 50b3f8ab9720..a27f66a25618 100644
+> --- a/include/linux/bpf_verifier.h
+> +++ b/include/linux/bpf_verifier.h
+> @@ -1607,8 +1607,15 @@ __printf(2, 0) void bpf_verifier_vlog(struct bpf_v=
+erifier_log *log,
+>  				      const char *fmt, va_list args);
+>  __printf(2, 3) void bpf_verifier_log_write(struct bpf_verifier_env *env,
+>  					   const char *fmt, ...);
+> +#ifdef CONFIG_BPF_SYSCALL
+>  __printf(2, 3) void bpf_log(struct bpf_verifier_log *log,
+>  			    const char *fmt, ...);
+> +#else
+> +static inline __printf(2, 3) void bpf_log(struct bpf_verifier_log *log,
+> +					  const char *fmt, ...)
+> +{
+> +}
+> +#endif
+>  int bpf_vlog_init(struct bpf_verifier_log *log, u32 log_level,
+>  		  char __user *log_buf, u32 log_size);
+>  void bpf_vlog_reset(struct bpf_verifier_log *log, u64 new_pos);
+> diff --git a/include/linux/trace_events.h b/include/linux/trace_events.h
+> index dff8a209875c..0fe900813581 100644
+> --- a/include/linux/trace_events.h
+> +++ b/include/linux/trace_events.h
+> @@ -781,7 +781,8 @@ trace_trigger_soft_disabled(struct trace_event_file *=
+file)
+>  #ifdef CONFIG_BPF_EVENTS
+>  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx);
+>  unsigned int trace_call_bpf_faultable(struct trace_event_call *call, voi=
+d *ctx);
+> -int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog=
+ *prog, u64 bpf_cookie);
+> +int perf_event_attach_bpf_prog(struct perf_event *event, struct bpf_prog=
+ *prog, u64 bpf_cookie,
+> +			       struct bpf_verifier_log *log);
 
-I'll update the driver to do @count writes in v2.
+This is not landable.
+Don't you remember how netdev folks objected to such thing?
+Same story here.
 
-SSD wear will only be an issue someone's running vfio_pci_driver_test
-in a continuous integration loop. It shouldn't be a problem for
-occasional manual runs.
-
-- Josh Hilke
+pw-bot: cr
