@@ -1,49 +1,127 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.136
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796312119;
-	b=Coew9/fKdphLrXxpOy2fOjFdNDeA6bzsGEgnG9UpmCM8Lq8wBuiktylCJpIYzw9WPG6w
-	 D493CGaRptNcOCzvmV5LO69BbkQxOqbRlTl0kfebvej98UHKyUvLjRaRdKhe5vJdA+sAD
-	 F94MTEolTp6n0S4eRn2Uh71Sh5KD6x3Y5VVQa5eR0W4jf/Wf5Mq187V/YxFok40MwETOs
-	 5154NWzcz1gLYaax5IyyWsTxqNmCpfC8RHiB+DKIalNsIhMqaaFPzrMn/fZsX3fcRgzDp
-	 ufY8fY3JjHQ1CH4gJtCxY4jSS74bQa8npQGj4AxyWai8aaqCyvu4grn9LeAh38OrIoQ==
+	t=1796312194;
+	b=BokQKaqyDUzCRYbo4wb34qTS5v71O6e7qm8D+H/5daYzQd7hFjE4lUkP1IyJZ+TlvoVm
+	 jsGARXSoIwghFcd9xrttZtU4/GediXsRAi6ZFGWV1CvxtXvjEYxjn52kbaQkm3BNGrEe1
+	 8a6rp2W7ETMOF5/wPUkXXZHIbIwsdJSM6gJE9uYTPwqOs9YW3i1h2QJv5kzX+cu2VA7MA
+	 GXm9xv3brdXDoJ1NR5aFiKLiYiFowiw/SqMdPLTbG2vN7nLhowjzxiJvjCaYfnKQsLOiC
+	 ZfXCYQiLvhfcbF6gCRDpRv9ile3OR+S4XeZXHRnKV+YcTchE2OO30hm3FMsBcVICZ1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796312119;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=nZSjP6HkEuq8MLOBg6ujKlo74cPVekkvQPq21aAQbmU=;
-	b=hazu0FjET+13y/KfsEUfVBDJ05ji4umO5NSl6MtNejSVJYiJVZmyP32g+5b4MqYqjYWi
-	 q7RoZi+9tFyF1F3IooV8aDjEYIJOzbfTpahU40OyQ+pFJ9eS4+ksCf83DDuyMEuUsm+Lw
-	 ePKmEm19yeMsN/n86PFDsUKCdionmSK4yhcyTVNeQByR3sFO/vgqs2UdKwm6/QXNSEG/b
-	 Jec1byuhWrVQfm0J8Ae3d45kKHLoQ3hT7F/ofh6hrlXQNoxlOPeWbp1cElHHT5NQxoMlV
-	 wf3dvN/AoWmFcVTsjupy5tlQ7HlUamhZJkaYskCIJN3qsw2t7LpEVOzIk2TaABld7Vg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796312194;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=x7hfHSH/O90j1CaTDA6rTJCGp1zndVzU1PFbGCfXpuA=;
+	b=CYRAyn88DGTLww2Lzmtsyd/fvRQz1g85dO4CxxA0jbel9FvyCDwT0f0Ddb+Rq9AlqMeg
+	 D9xFsm1LOXvV6mqYvqAqtJyDv9i8RCCpPaPzMLnXmv9ix9oD4NsPnrOdUv4/r1j1G5mmf
+	 q1euHo6qrhFU6h+SakZGyR8ezLxzIJVmCm94kHyhVUupltGQvoMpLMdp7kugqu1Xt4q/1
+	 js4Pi8usWVBKfF+uyFS6InjhFV97JJd1O4MltYYVaoCOZFg3HxP4MLI/ar/CunjIHz8I+
+	 +wkQRe0PyAdDXy+dHM06ZXtpB1CD94kagvQXlW+hl9lKmo0E1aVBf284ZOHNl9C/TTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WBabNOjk;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6501A606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:35:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6501A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=fastmail.com;
+	spf=pass smtp.mailfrom=fastmail.com;
+	dkim=pass header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=AVZikGXZ;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=iwfTlZHA;
+	arc=none smtp.remote-ip=103.168.172.136
+Received: from flow-a1-smtp.messagingengine.com (flow-a1-smtp.messagingengine.com [103.168.172.136])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C98F9606A322
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:36:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C98F9606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=fastmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=fastmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=WBabNOjk
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 09B58497;
-	Thu,  3 Dec 2026 07:35:16 -0800 (PST)
-Received: from [10.0.128.193] (e122027.cambridge.arm.com [10.0.128.193])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 5032C3F7D8;
-	Thu,  3 Dec 2026 07:35:16 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1796312118; bh=7seqBmwhElrQCzScyXQmjKs6CE27DblhDJtXC7ap12w=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=WBabNOjkaISwTW98yhuM0vSksZnOFyKbdgt8UXHRiE9SUM9vHUi2+6YaDpJcb0y6K
-	 3MSu1a1PGtzw85xHFmQO9eSHhCPLDn6ijgwHI1H90aaKHaEUiS4NtDum/q87+/QXSP
-	 w2TUo1wSselq7HX0leYUqrSvS1Q4M3EOjOBaueSQ=
-Message-ID: <f24f9534-87f2-4d89-b913-2c3e5e5513f7@arm.com>
-Date: Thu, 3 Dec 2026 15:35:13 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=fastmail.com header.i=@fastmail.com header.a=rsa-sha256 header.s=fm3 header.b=AVZikGXZ;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=iwfTlZHA
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.phl.internal (Postfix) with ESMTP id DADA7138036F
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:36:32 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Thu, 03 Dec 2026 10:36:32 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=fastmail.com; h=
+	cc:cc:content-transfer-encoding:content-type:date:date:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to; s=fm3; t=1796312192; x=1796315792; bh=x7hfHSH/O90j1CaTDA6rT
+	JCGp1zndVzU1PFbGCfXpuA=; b=AVZikGXZumHb0rEZqmOLz6q0dianyG1vfJPlD
+	DCVr8cCr4pkIASpLmLXEn3jdzb5KBL88G9GWKsK7r3UQ23rP+OKa24u5fnXXqAnn
+	PMVhPngwiN1YTch34nGsLHC+DcxbPNH+DRcsA/R+dp3ARIh8MGXbt33xV6n8rhNT
+	CmhZTcDIMlZDyNSFOqQh1i/Xn25hRXKxucj3rTGfz2TONYRJnFmW0HV094VENv9+
+	RbrQ0HLDt9GOZqx02sZLy4eEXq55gM+P1UUmanNeU5VlvDYHxTSGwNzQpnbM/Q5y
+	RHXn0K12fi0tDfmYajbI4Ao5L5Q5xhX2fXdfvEBhxFcslXkMA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:date:date:feedback-id:feedback-id:from:from
+	:in-reply-to:message-id:mime-version:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm3; t=
+	1796312192; x=1796315792; bh=x7hfHSH/O90j1CaTDA6rTJCGp1zndVzU1PF
+	bGCfXpuA=; b=iwfTlZHAwDEXLXXILZ8jAB1HIPtHbAklsc8pqdeuI+v4glOITUb
+	ZlS8mLacrdk9NR7RPP6U/F0Vg+nX8w/91eNM5ds7baRB4tlKhzz8CoS/8itsi8eA
+	GSpsmbAEVipb4W0JPdIM9+n3NUhvK2GQd7uH1q7Rf3bHC40VuReOkNO9k6SJUL9F
+	F2u/2OmBWGNa/AH1CAKkGnSeWqy7cS2hTOpoaVeBMfogt0AnqzzhqRXAhXeiC2YW
+	oEN6EP5T1w6lqHKudZHRTPhEy5tUks/IZTSFufeuxTd+R4wR+3ojrb9f0lL4NrFF
+	5IdGOTShn8f2lmWz1ZvjeWuLtuBMaWwJ8bA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=fastmail.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1796312192; d=fastmail.com;
+	mf=PGV2YW4uemVhbkBmYXN0bWFpbC5jb20+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:F/jo0TA5X5P0py9NQ4g0SrLP9J87crcsmJXuVSTMbf1sLrZ
+	roHT710+B2+kAF6uAgttvwQ16ULZDxsXgw2b1cy3odz6UFs5J0K+lcX6VBpKkwqf
+	WUMsAqaTulns5BGTi/KyhgYMiPIFXEVA5qp4Y6VaWxBZtoxojTVvdG/rsPAff4ng
+	ohasJL6TZcIpxJOgtGA1rHDqFmJKwck9r6jp7v6i6vKP8OVrJpmP/NggC3rts1aZ
+	O4J2K29TaJS5yXaOzw0KUrk+Adq2/F7FIPdzPGRAcAbWaLkmdgJiVyFS9eSSBLp8
+	CyUy9huwr5fCRoairupfiRgZdBAUWGOpkU9x1FQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=9;
+	hn=cc,content-transfer-encoding,date,feedback-id,from,
+	message-id,mime-version,subject,to;
+Message-Instance: m=1; h=sha256:PsYACqcVY1EVGUfZ9omziM5ZG6iNsZ3blzLWuyl0gps=:Kox38IpbLl0zkSK/OrWv0vA2N0nUywHi6SIZkIP1eXM=;
+X-ME-Sender: <xms:gIwRa_9rQ7lp8bb2GCBquhWdxHShbn9PnPc72SEkXcs42ScuGtQsJQ>
+    <xme:gIwRaw5dUFYH4I577yDtSVLQDOJctQnFM_BNQmQw8sgsCGDFgMeY8YOdP-_g3etU7
+    sCmvO0ewre5t8yoIwVk51w5CraZ1GLamGgFMKFKYV45w8QCIZTNJU4B>
+X-ME-Received: <xmr:gIwRawa7JABshltTF5P3qFL3iZ8mIAbcApEEzPuid4_nGMv_6tx1JGO9EoI>
+X-ME-Proxy-Cause: dmFkZTG0kzGQJEfNyMwzoYd9hbW7r9eR14aoMv8/IlIkz0+IMb6BrF2xtJOFUhib1kQPOa
+    31rh1c81nduvH2sOFza+zvrcq09bTxUtDHZXVfUYMAL2dqf1plG4WZdyYWZ96ECeO4orUW
+    2HGq7MDUKhq+GIU0vD7358dThxFzuG0K74gOpam3rkltkrkAEvtMmJ1c/xVxSt7U77Onkh
+    JtoyyZepHg+kFU4LNqQEn9Oyh7sh9aovU2KyEYU9DxDjx7SaWhefQPf2CW8jzyShbXpfja
+    X/FyXygoZgsVK0XzdP1UFm6sEjjnohpBIawkU03LF8W6oRwI9LlaIkSJKTo9HEgpO3ZvLa
+    rl6rJoAfReVFosZLsECws9wtWi9XPY4Leay1q8lGQMPSDOJi4YF0kBCUbLpvkwHhNJH0z+
+    wv2veIshc+ewFAjHJT/zPB5kyy4GBoGgLqyD/dmhxlFF4zQcxGcxzSWUh7v4YcWwnMr/jt
+    3eb8f6zUA0PsIjubdQS4/lwumMaMvT4Pg8FOdbJz87V/qUF5v8EVTtkYxa+GDN2RUIul43
+    O8FtYtTyI1TuByQIf68fuAiwVK4X5S5tWARiOveE337Rvn9GUL4E09mfzwpTgNE6DSvXz1
+    qqA3Wx/444ZeWUjbNR+qiBRms/vAP5D90VJUVPOURf+RQC266CFpCdX3/dBQ
+X-ME-Proxy: <xmx:gIwRa69EUUstigim7Pz7hmyrjbnHsq6g-eb6ORWdENgT7BAERiRmxA>
+    <xmx:gIwRa_QLHwsbJNWA_sLJ1CkaJdAQ1Ow0P_c9PUOrOJYej_whwM7HiA>
+    <xmx:gIwRa9LOxX7PoSoeu2V619cW8VqmfMfgihVwiVBr_LVNheQJCtwPbA>
+    <xmx:gIwRa5RMXbq5_x8I2CDwflEpaWKImkj71FNvUP1NIhpEl4I7rgOSLg>
+    <xmx:gIwRa6NbSZZRL4_15SIoZzMEWMM-geNgCiVsSOTNeGBe3vCUY61WmMUt>
+Feedback-ID: i7c6e4a98:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
+ 3 Dec 2026 10:36:27 -0500 (EST)
+From: Evan Zane <evan.zean@fastmail.com>
+To: linux-arm-kernel@lists.infradead.org,
+	devicetree@vger.kernel.org
+Cc: Russell King <linux@armlinux.org.uk>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Alexandre Belloni <alexandre.belloni@bootlin.com>,
+	Linus Walleij <linusw@kernel.org>,
+	Drew Fustini <fustini@kernel.org>,
+	soc@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Evan Zane <evan.zean@fastmail.com>
+Subject: [RFC PATCH v3 0/4] ARM: Add initial support for Novatek NT9856x SoCs
+Date: Thu,  3 Dec 2026 23:34:36 +0800
+Message-ID: <cover.1796311961.git.evan.zean@fastmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,230 +131,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 4/9] drm/panthor: Parse and store GPU_ID fields
-To: Karunika Choo <karunika.choo@arm.com>, dri-devel@lists.freedesktop.org
-Cc: nd@arm.com, Boris Brezillon <boris.brezillon@collabora.com>,
- Liviu Dudau <liviu.dudau@arm.com>, linux-kernel@vger.kernel.org,
- Akash Goel <akash.goel@arm.com>, Lukas Zapolskas <lukas.zapolskas@arm.com>,
- Chris Diamand <chris.diamand@arm.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-References: <20261124161952.1053586-1-karunika.choo@arm.com>
- <20261124161952.1053586-5-karunika.choo@arm.com>
-From: Steven Price <steven.price@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261124161952.1053586-5-karunika.choo@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 24/11/2026 16:19, Karunika Choo wrote:
-> Prepare for Mali v15, where GPU_ID expands to 64 bits and its field
-> layout changes.
-> 
-> Introduce a small panthor_gpu_id structure and parse the GPU_ID fields
-> once during hardware initialization. Convert existing users to consume
-> the cached fields instead of extracting them repeatedly from the raw
-> register value.
-> 
-> This centralizes GPU_ID decoding and makes it easier to support both the
-> existing and v15 formats.
-> 
-> Reviewed-by: Boris Brezillon <boris.brezillon@collabora.com>
-> Reviewed-by: Liviu Dudau <liviu.dudau@arm.com>
-> Signed-off-by: Karunika Choo <karunika.choo@arm.com>
+The Novatek NT98560, NT98562 and NT98566 share a Cortex-A9 CPU, a GIC
+and an ARM global timer. This series adds platform support for these
+SoCs and a device tree for the NT98566 EVB 2V3. The EVB uses the
+existing 8250 driver for its UART0 console at 115200 8N1.
 
-One nit below, but otherwise
+Changes since v2
 
-Reviewed-by: Steven Price <steven.price@arm.com>
+- Drop the standalone "novatek,nt98560" and "novatek,nt98562" entries
+  from the root binding. The NT98566 EVB 2V3 is the only board in this
+  series. Its board compatible is followed by "novatek,nt98566".
+- Drop "select PM" and use "select PM_GENERIC_DOMAINS if PM" so the
+  platform can be enabled with power management turned off.
 
-> ---
-> v4:
-> - Picked up R-b from Boris
-> v2:
-> - Picked up R-b from Liviu
-> - Avoid modifying the printed id field for existing GPUs.
-> - Link: https://lore.kernel.org/all/20260922205659.3C4F21F000FF@smtp.kernel.org/
-> v1:
-> - changed struct panthor_gpu_id into a flat structure instead of
->   inconsistent groupings.
-> 
->  drivers/gpu/drm/panthor/panthor_device.h | 29 ++++++++++++++++++++++++
->  drivers/gpu/drm/panthor/panthor_fw.c     |  4 ++--
->  drivers/gpu/drm/panthor/panthor_gpu.c    |  2 +-
->  drivers/gpu/drm/panthor/panthor_hw.c     | 24 ++++++++++++++------
->  drivers/gpu/drm/panthor/panthor_hw.h     |  4 ++--
->  5 files changed, 51 insertions(+), 12 deletions(-)
-> 
-> diff --git a/drivers/gpu/drm/panthor/panthor_device.h b/drivers/gpu/drm/panthor/panthor_device.h
-> index 4add31b12cfd7..f0a96ff0f13da 100644
-> --- a/drivers/gpu/drm/panthor/panthor_device.h
-> +++ b/drivers/gpu/drm/panthor/panthor_device.h
-> @@ -111,6 +111,32 @@ struct panthor_irq {
->  	enum panthor_irq_state state;
->  };
->  
-> +/**
-> + * struct panthor_gpu_id - Parsed GPU_ID fields
-> + */
-> +struct panthor_gpu_id {
-> +	/** @arch_major: Architecture major revision */
-> +	u8 arch_major;
-> +
-> +	/** @arch_minor: Architecture minor revision */
-> +	u8 arch_minor;
-> +
-> +	/** @arch_rev: Architecture patch revision */
-> +	u8 arch_rev;
-> +
-> +	/** @prod_major: Product identifier */
-> +	u8 prod_major;
-> +
-> +	/** @ver_major: Major release version number */
-> +	u8 ver_major;
-> +
-> +	/** @ver_minor: Minor release version number */
-> +	u8 ver_minor;
-> +
-> +	/** @ver_status: Status of GPU release */
-> +	u8 ver_status;
-> +};
-> +
->  /**
->   * enum panthor_device_profiling_mode - Profiling state
->   */
-> @@ -170,6 +196,9 @@ struct panthor_device {
->  	/** @mmu_info: MMU info */
->  	struct drm_panthor_mmu_info mmu_info;
->  
-> +	/** @gpu_id: Parsed GPU_ID fields */
-> +	struct panthor_gpu_id gpu_id;
-> +
->  	/** @hw: GPU-specific data. */
->  	struct panthor_hw *hw;
->  
-> diff --git a/drivers/gpu/drm/panthor/panthor_fw.c b/drivers/gpu/drm/panthor/panthor_fw.c
-> index 4f1fab66a13bf..13efed3a2ea72 100644
-> --- a/drivers/gpu/drm/panthor/panthor_fw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_fw.c
-> @@ -809,8 +809,8 @@ static int panthor_fw_load(struct panthor_device *ptdev)
->  	int ret;
->  
->  	snprintf(fw_path, sizeof(fw_path), "arm/mali/arch%d.%d/%s",
-> -		 (u32)GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id),
-> -		 (u32)GPU_ARCH_MINOR(ptdev->gpu_info.gpu_id),
-> +		 (u32)ptdev->gpu_id.arch_major,
-> +		 (u32)ptdev->gpu_id.arch_minor,
->  		 CSF_FW_NAME);
->  
->  	ret = request_firmware(&fw, fw_path, ptdev->base.dev);
-> diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-> index b8df5663f04e4..c5c37f22993d6 100644
-> --- a/drivers/gpu/drm/panthor/panthor_gpu.c
-> +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-> @@ -74,7 +74,7 @@ static void panthor_gpu_l2_config_set(struct panthor_device *ptdev)
->  	if (!data || !data->asn_hash_enable)
->  		return;
->  
-> -	if (GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) < 11) {
-> +	if (ptdev->gpu_id.arch_major < 11) {
->  		drm_err(&ptdev->base, "Custom ASN hash not supported by the device");
->  		return;
->  	}
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.c b/drivers/gpu/drm/panthor/panthor_hw.c
-> index 34dc4b9d9dc09..854874a9f322a 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.c
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.c
-> @@ -119,9 +119,9 @@ void panthor_hw_power_status_unregister(void)
->  
->  static char *get_gpu_model_name(struct panthor_device *ptdev)
->  {
-> -	const u32 gpu_id = ptdev->gpu_info.gpu_id;
-> -	const u32 product_id = GPU_PROD_ID_MAKE(GPU_ARCH_MAJOR(gpu_id),
-> -						GPU_PROD_MAJOR(gpu_id));
-> +	const struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
-> +	const u32 product_id = GPU_PROD_ID_MAKE(gpu_id->arch_major,
-> +						gpu_id->prod_major);
->  	const bool ray_intersection = !!(ptdev->gpu_info.gpu_features &
->  					 GPU_FEATURES_RAY_INTERSECTION);
->  	const u8 shader_core_count = hweight64(ptdev->gpu_info.shader_present);
-> @@ -245,9 +245,9 @@ static int panthor_hw_info_init(struct panthor_device *ptdev)
->  	if (ret)
->  		return ret;
->  
-> -	major = GPU_VER_MAJOR(ptdev->gpu_info.gpu_id);
-> -	minor = GPU_VER_MINOR(ptdev->gpu_info.gpu_id);
-> -	status = GPU_VER_STATUS(ptdev->gpu_info.gpu_id);
-> +	major = ptdev->gpu_id.ver_major;
-> +	minor = ptdev->gpu_id.ver_minor;
-> +	status = ptdev->gpu_id.ver_status;
->  
->  	drm_info(&ptdev->base,
->  		 "%s id 0x%x major 0x%x minor 0x%x status 0x%x",
-> @@ -273,7 +273,7 @@ static int panthor_hw_info_init(struct panthor_device *ptdev)
->  static int panthor_hw_bind_device(struct panthor_device *ptdev)
->  {
->  	struct panthor_hw *hdev = NULL;
-> -	const u32 arch_major = GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id);
-> +	const u32 arch_major = ptdev->gpu_id.arch_major;
->  	int i = 0;
->  
->  	for (i = 0; i < ARRAY_SIZE(panthor_hw_match); i++) {
-> @@ -295,10 +295,20 @@ static int panthor_hw_bind_device(struct panthor_device *ptdev)
->  
->  static int panthor_hw_gpu_id_init(struct panthor_device *ptdev)
->  {
-> +	struct panthor_gpu_id *gpu_id = &ptdev->gpu_id;
->  	ptdev->gpu_info.gpu_id = gpu_read(ptdev->iomem, GPU_ID);
-> +
+Changes since v1
 
-NIT: Blank line in the wrong place - it should be after the declarations
-- i.e. after gpu_id is defined, not after the (non declaration) assignment.
+- Split the device tree into a shared NT9856x description and one DTSI
+  per SoC. Add the NT98566 EVB 2V3 and its DTB build target.
+- Consolidate the MAINTAINERS entry, add the SPDX identifier to the DTS
+  Makefile, and fix the CPU property order and UART node spacing.
 
-You might also want to consider using a compound literal assignment here
-instead and a local variable for the ID, e.g.:
+The four patches apply to v7.4-rc5. With MACH_NT9856X=y, the ARM zImage
+builds with W=1 under both PM=y and PM=n. PM_GENERIC_DOMAINS follows
+PM in both configurations. The root binding passes dt_binding_check,
+and the EVB DTB passes dtbs_check.
 
-  ptdev->gpu_id = (struct panthor_gpu_id){
-        .arch_major = GPU_ARCH_MAJOR(gpu_id32),
-        .arch_minor = GPU_ARCH_MINOR(gpu_id32),
-        /* ... */
-  };
+Previous postings
+v2: https://lore.kernel.org/r/cover.1796308246.git.evan.zean@fastmail.com
+v1: https://lore.kernel.org/r/cover.1796227386.git.evan.zean@fastmail.com
 
-Thanks,
-Steve
+Evan Zane (4):
+  dt-bindings: arm: novatek: Document NT98566 EVB 2V3
+  arm: novatek: Add NT9856x SoC support
+  arm: dts: novatek: Add NT98560, NT98562 and NT98566 SoCs
+  arm: dts: novatek: Add NT98566 EVB 2V3
 
->  	if (!ptdev->gpu_info.gpu_id)
->  		return -ENXIO;
->  
-> +	gpu_id->arch_major = GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->arch_minor = GPU_ARCH_MINOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->arch_rev = GPU_ARCH_REV(ptdev->gpu_info.gpu_id);
-> +	gpu_id->prod_major = GPU_PROD_MAJOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->ver_major = GPU_VER_MAJOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->ver_minor = GPU_VER_MINOR(ptdev->gpu_info.gpu_id);
-> +	gpu_id->ver_status = GPU_VER_STATUS(ptdev->gpu_info.gpu_id);
-> +
->  	return 0;
->  }
->  
-> diff --git a/drivers/gpu/drm/panthor/panthor_hw.h b/drivers/gpu/drm/panthor/panthor_hw.h
-> index f770dc40e6216..c4a490bc39de6 100644
-> --- a/drivers/gpu/drm/panthor/panthor_hw.h
-> +++ b/drivers/gpu/drm/panthor/panthor_hw.h
-> @@ -58,12 +58,12 @@ static inline void panthor_hw_l2_power_off(struct panthor_device *ptdev)
->  
->  static inline bool panthor_hw_has_pwr_ctrl(struct panthor_device *ptdev)
->  {
-> -	return GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) >= 14;
-> +	return ptdev->gpu_id.arch_major >= 14;
->  }
->  
->  static inline bool panthor_hw_has_neural(struct panthor_device *ptdev)
->  {
-> -	return (GPU_ARCH_MAJOR(ptdev->gpu_info.gpu_id) >= 14 &&
-> +	return (ptdev->gpu_id.arch_major >= 14 &&
->  		ptdev->gpu_info.gpu_features & GPU_FEATURES_NX);
->  }
->  
+ .../devicetree/bindings/arm/novatek.yaml      | 28 +++++++
+ MAINTAINERS                                   |  8 ++
+ arch/arm/Kconfig                              |  2 +
+ arch/arm/boot/dts/Makefile                    |  1 +
+ arch/arm/boot/dts/novatek/Makefile            |  2 +
+ arch/arm/boot/dts/novatek/nt98560.dtsi        |  7 ++
+ arch/arm/boot/dts/novatek/nt98562.dtsi        | 12 +++
+ arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts | 21 ++++++
+ arch/arm/boot/dts/novatek/nt98566.dtsi        | 11 +++
+ arch/arm/boot/dts/novatek/nt9856x.dtsi        | 75 +++++++++++++++++++
+ arch/arm/mach-novatek/Kconfig                 | 21 ++++++
+ 11 files changed, 188 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/arm/novatek.yaml
+ create mode 100644 arch/arm/boot/dts/novatek/Makefile
+ create mode 100644 arch/arm/boot/dts/novatek/nt98560.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt98562.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt98566-evb-2v3.dts
+ create mode 100644 arch/arm/boot/dts/novatek/nt98566.dtsi
+ create mode 100644 arch/arm/boot/dts/novatek/nt9856x.dtsi
+ create mode 100644 arch/arm/mach-novatek/Kconfig
 
+
+base-commit: fe6ff8d5d675c01793b9f051d16055dd4aa75244
