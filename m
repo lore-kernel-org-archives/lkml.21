@@ -1,69 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796289743;
-	b=O3Os+ug6tfavNpHIjq2Sf6qbVkcOGTGNtG8b31ivufQ5AGXraXL/ilSsdC2rgYsq1Dez
-	 5y4Jz1HstbGjGzHG8QFjWNh9YEfQa2/nTGUzEjt/RBvyym+VZOiKkYAU9SSgxpi+8LeuT
-	 iuyUIF4skuFuczyuDFr4X2YliDmZX8F51DfvJqO6UDZkCW4irOHyBi2Ug7KW/v88PDD1B
-	 ewIWO7woRo4yy00oLODOBECQ0/I38TgKZgBXNN0Ph4krm2oX6GnkMiQqPNkPctmmgrRPS
-	 xnv2AxrIpxe3qQD2nM9ALPbY5X5qcgnBVc7lAJNllFxoH7IDEvasO+kjSWCIMLM27ZA==
+	t=1796289762;
+	b=Iemv7b8VvFY8kpVF5oz9obI9j8DZ8T+6MUWa3b/HWa2+QgHXoq51HXtIKb6dvlfCDeQH
+	 H0ucGgXOZo5hVXW8xNlN8uN9CxhZRDCaHrc9fsPNe7bXlYBH7qxscG2HegeDx7yVz9xKM
+	 ADKhqD8+dIFKXB6NzbeDhWXab71ZCcsfaPcKLfOXn+MHa1FKj6pXvCi9RpQXZyCisHrGs
+	 cJbre/XAh0v0/VLK9yvoO06h6cFcCMj66y+4QimSAQxgIiZ+go9Yf4vkoghFCkPho2W6K
+	 3weNYNk0MCTV2HVvrW1Tr5V0zPNGeUW+R6t440u75yDnwt3U8X5IiUpX90J/3dOZ3Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796289743;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
-	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=QtMuDfPEhD/WPy0rVJlwUYsygj+uquQuqjT6ir+s8aI=;
-	b=M+ce/BGGQ4LGaMFSUrGGtmB5LUtOSK0GITl9XXkh63LhV4s4hVdC/ynN0vCw1ben/TG/
-	 dpCE0X+PLbenBIymRr+2nn6wyjuh//SmPS7j5mwKTdeztVE8U+RSDCOY+pN3wGHw+RTog
-	 kfp3X6u9OkNif4GrLcRyg5nngdZ2kKKJnwOM6+ogj7rY/fYoUoXTHe8zLcrqXzdOIfsPz
-	 lvXNP9s82Nw+yGCcRUjcYuzR+8gEGhwe1pMblzg2szTZHCeYLpQwCgJaamNr3Hyvv6tqc
-	 aSbXoEBJVVtlbMQP63sOiNbHSnoapkSHS4/eOj3a+jCK60DLIap0AOXXfTLQNr0nN7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796289762;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=RkCK49s6+i6lAxYKFGpWEvCw38JCjcdXAzstllCn0x4=;
+	b=fiqgeiH/u8olyHVvtn1V03l9vxk18J6IOjjpevP242kOGQPNQnkDM3VSWpVdU3EtRXm+
+	 hdHFEh/teapm7+FA74tw2IdjhYxMD3/UM5R6qrkS4DLJZDyNKRoQlY02axLw5qySSEN+2
+	 YIYipwTH9FtAqvLTsdc9LVZ+v7wpCcfGZC3udWbYJFRJn3noj6ll3pyyuh2S8NVaMf/vU
+	 tgNUQ+AoVv+hJW2XrI4XIlPv7TUKjZtXOlIs4tZg0/E/ydLLrFwPtu6fNidxwZ/MvI00f
+	 elSFnRuOT16/4UxN4jFmix45akfcdOg7xGZqmaCMNnsO1LEZs3s4HngbOb7KMeJRgCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="Z/OHSF8M";
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iDd1w8Tt;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46E10606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 09:22:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46E10606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A02D2606A322;
+	Thu,  3 Dec 2026 09:22:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A02D2606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Z/OHSF8M
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 9D4164E4185B;
-	Thu,  3 Dec 2026 09:22:21 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 70F3D604ED;
-	Thu,  3 Dec 2026 09:22:21 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1249011EA1F3B;
-	Thu, 03 Dec 2026 10:22:17 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1796289740; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=QtMuDfPEhD/WPy0rVJlwUYsygj+uquQuqjT6ir+s8aI=;
-	b=Z/OHSF8MfWTlqUs6GNE99ISDdgO9+M8uZ85NxhHWVTajIV5UJ40utL3kNjdNgziWn4Ymj8
-	EMejrlazw0y8SlDQ3kdeXPJC2T1vhYMQ+HTJ118WzClQMRnjd64fl49kgHn9snVSodwBia
-	2gromJ77p6vCqTEPF+6SlyY3hHsr3wHTsQuhz7qbBpiD69kd/Cld6VfY/t3giEe6CXtW4D
-	Z6p2DiTy4rlbbQYed2rpSa/oCz7eJOspahPSKsMvrKkDpUSMP0p0Q3/OxchzxZ/+rbepd4
-	e1nRu9Rv8ClwnjGf7sWaUyTm8YyllTfmE3bbn218VuTVpUfCMuXV/MPdrBm9UA==
-From: Miquel Raynal <miquel.raynal@bootlin.com>
-To: <Takahiro.Kuwano@infineon.com>
-Cc: <naresh.solanki.2011@gmail.com>,  <pratyush@kernel.org>,
-  <mwalle@kernel.org>,  <richard@nod.at>,  <vigneshr@ti.com>,
-  <linux-mtd@lists.infradead.org>,  <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH] mtd: spi-nor: spansion: add SPI_NOR_HAS_LOCK to s25fl064k
-In-Reply-To: <MA9PR03MB6724385A7275912DAC333B1EB4934B2@MA9PR03MB672438.eurprd03.prod.outlook.com>
-	(Takahiro Kuwano's message of "Thu, 3 Dec 2026 06:40:40 +0000")
-References: <20261201071521.216993-1-naresh.solanki.2011@gmail.com>
-	<MA9PR03MB6724385A7275912DAC333B1EB4934B2@MA9PR03MB672438.eurprd03.prod.outlook.com>
-User-Agent: mu4e 1.12.12; emacs 30.2
-Date: Thu, 03 Dec 2026 10:22:16 +0100
-Message-ID: <874iculnw7.fsf@bootlin.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=iDd1w8Tt
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1796289762; x=1827825762;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=RkCK49s6+i6lAxYKFGpWEvCw38JCjcdXAzstllCn0x4=;
+  b=iDd1w8Tt/Oq0AfcJRuGRRGHOWaGRCmOcXopsJGvEPeEYxQh5MBhdsVDZ
+   JVnEL4nX0oSoBOgirNWgJ+7n/ThOt1fvDspPTuQXHbLWGecrFaPCU4B6S
+   LeA/gRKj3m892lgCEBGLWLKuyXGfYERpdsOELFDW4a1QEqmI/Qv3q4b0H
+   8OXCItocYVRIE+k8tczSJRoykGxBwmYKFk4GAPoKmac+nlxAoLkiSw4jQ
+   JRkMmhXdsY+XMkQWkDCLSaKVmjEnb71wScKWZOUbA2qVenLd3VdxfFVL1
+   JniWd8btUC7+kVhIg/bR0qV+Cx1ov3ys6+HoHyTZgtPTHHmoAcPFSIqRu
+   w==;
+X-CSE-ConnectionGUID: BnRlHBF2ShujJYDuzm5qZg==
+X-CSE-MsgGUID: 3F7mLcj7QgabQCBxpTB9RA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11984"; a="5178667"
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="5178667"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:22:29 -0800
+X-CSE-ConnectionGUID: s9nGYkmxRXGyQiJXLdyaEg==
+X-CSE-MsgGUID: q5uNcG8cQIePSpnA8tuxhA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.27,248,1787036400"; 
+   d="scan'208";a="13696461"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 03 Dec 2026 01:22:25 -0800
+Message-ID: <62a74e24-153b-492d-b3bf-5b5500092085@linux.intel.com>
+Date: Thu, 3 Dec 2026 17:22:22 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,47 +72,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
-X-Last-TLS-Session-Version: TLSv1.3
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] perf/core: Avoid NULL dereference in mux interval
+ store
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
+ Dapeng Mi <dapeng1.mi@intel.com>, Zide Chen <zide.chen@intel.com>,
+ Falcon Thomas <thomas.falcon@intel.com>, Xudong Hao <xudong.hao@intel.com>,
+ Hanxiang Xu <xuhx@hust.edu.cn>
+References: <20261102005905.2017784-1-dapeng1.mi@linux.intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261102005905.2017784-1-dapeng1.mi@linux.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 03/12/2026 at 06:40:40 GMT, <Takahiro.Kuwano@infineon.com> wrote:
+Hi Peter,
 
-> Hi,
+Not sure if you have bandwidth review these 2 small patches? They fix two
+issues on perf_pmu_register()/perf_pmu_free(). Thanks.
+
+
+On 11/2/2026 8:59 AM, Dapeng Mi wrote:
+> perf_pmu_register() currently exposes the PMU device and its attributes
+> before the per-CPU perf_cpu_pmu_context (cpc) has been allocated and
+> initialized. That allows a race where user space writes
+> perf_event_mux_interval_ms before cpc is ready, and
+> perf_event_mux_interval_ms_store() dereferences it unconditionally.
 >
->> The s25fl064k entry also matches the Winbond W25Q64, which has the same
->> ID. Both protect blocks with the BP0-2 and TB bits of the status
->> register. Commit 3b1fba74306b ("mtd: spi-nor: winbond: W25Q64JV-Q/N:
->> Fill locking information") set SPI_NOR_HAS_LOCK and SPI_NOR_HAS_TB on
->> the winbond w25q64 entry, but that entry is never used for this ID, as
->> the spansion table is searched first. Set both flags on the s25fl064k
->> entry too.
+> Fix this by allocating and initializing the per-CPU PMU context before
+> making the PMU attribute visible, and add a NULL check in
+> perf_event_mux_interval_ms_store() to avoid dereferencing a missing cpc.
 >
-> Why don't we remove the redundant entry?
-> We need to keep "s25fl064k" name as it is in spi_nor_dev_ids[].
+> Reported-by: Hanxiang Xu <xuhx@hust.edu.cn>
+> Closes: https://lore.kernel.org/all/de936c3.1476b.1a162c34cec.Coremail.xuhx@hust.edu.cn/
+> Fixes: 62b856397927 ("perf: Add sysfs entry to adjust multiplexing interval per PMU")
+> Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+> ---
+>  kernel/events/core.c | 15 +++++++++------
+>  1 file changed, 9 insertions(+), 6 deletions(-)
 >
->>=20
->> Without SPI_NOR_HAS_LOCK the block protection is never cleared, so on a
->> W25Q64 that ships fully protected, erases and writes silently fail.
->>=20
->> Signed-off-by: Naresh Solanki <naresh.solanki.2011@gmail.com>
-
-Yes, that is true and I documented it in my previous series. I actually
-commented out the Spansion part for the tests I conducted otherwise that
-entry was indeed picked-up instead. I found no time to cover this
-problem yet.
-
->> @@ -1065,6 +1065,7 @@ static const struct flash_info spansion_nor_parts[=
-] =3D {
->>                 .id =3D SNOR_ID(0xef, 0x40, 0x17),
->>                 .name =3D "s25fl064k",
->>                 .size =3D SZ_8M,
->> +               .flags =3D SPI_NOR_HAS_LOCK | SPI_NOR_HAS_TB,
->
-> Do we also need to add HAS_CMP and QUAD_PP?
-
-I don't think the Spansion entry supports CMP. For Quad PP, it does not
-matter much since the extra gain is small.
-
-Thanks,
-Miqu=C3=A8l
+> diff --git a/kernel/events/core.c b/kernel/events/core.c
+> index 7cdd02dba4f1..e088c31534bc 100644
+> --- a/kernel/events/core.c
+> +++ b/kernel/events/core.c
+> @@ -12831,6 +12831,9 @@ perf_event_mux_interval_ms_store(struct device *dev,
+>  	if (timer == pmu->hrtimer_interval_ms)
+>  		return count;
+>  
+> +	if (!pmu->cpu_pmu_context)
+> +		return -ENODEV;
+> +
+>  	mutex_lock(&mux_interval_mutex);
+>  	pmu->hrtimer_interval_ms = timer;
+>  
+> @@ -13062,12 +13065,6 @@ int perf_pmu_register(struct pmu *_pmu, const char *name, int type)
+>  	pmu->type = pmu_type.id;
+>  	atomic_set(&pmu->exclusive_cnt, 0);
+>  
+> -	if (pmu_bus_running && !pmu->dev) {
+> -		int ret = pmu_dev_alloc(pmu);
+> -		if (ret)
+> -			return ret;
+> -	}
+> -
+>  	pmu->cpu_pmu_context = alloc_percpu(struct perf_cpu_pmu_context *);
+>  	if (!pmu->cpu_pmu_context)
+>  		return -ENOMEM;
+> @@ -13086,6 +13083,12 @@ int perf_pmu_register(struct pmu *_pmu, const char *name, int type)
+>  		__perf_mux_hrtimer_init(cpc, cpu);
+>  	}
+>  
+> +	if (pmu_bus_running && !pmu->dev) {
+> +		int ret = pmu_dev_alloc(pmu);
+> +		if (ret)
+> +			return ret;
+> +	}
+> +
+>  	if (!pmu->start_txn) {
+>  		if (pmu->pmu_enable) {
+>  			/*
