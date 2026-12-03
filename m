@@ -1,67 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=82.195.75.108
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796263523;
-	b=5gEVpsY+EC6k4EpesYLHhz7vu2lUT3rd1lVgDQ91GATMYgExLVgtG3xjIC5rP86ezE+5
-	 unreu9rWA4NyeNw66Aqu18CbKUt+Ebmr8+9WyXtwn1pdYMkvG81P/sJ1gIlHBf5eh3mh+
-	 0UDqT5VMmWCYjtEBGpAkIzDe813ttUmyKYtCfLEpX4ObdaoYukgaGe/Yo3DhhA7PioRLF
-	 Bmqs4LHELNRXfaqNLl/nZyLopaS8zh03DKIcvdvrjRillLO49VOQTOjkPH5ciImiwNVFX
-	 9ht0k0ZKfzZrV1fzOMUWwPQH4YN54La4AbvQ1kZZ478yv9yKQY48ylzURmNIyR8ygIA==
+	t=1796263536;
+	b=Q3cHQnheJiqwgZMrT0BHJqFKu3UzM+TUo3N538LTFDbSVZyD9z91QOGxuQ6CumLewUhW
+	 vK8krJix9+qsY6ZJ8wdlxn1vYxSdN+wm9MaqntiE2PlDH1rs+OglHpURZCW53O+8GgBs4
+	 /gQkLfvSTwgaVHSbYandiLAE+MRU83flR86ALhgRNBvZXrUegb6gjnVRdQxd+QystInwo
+	 Vru1mpYVgV3tSk2ogfzGUPZzK6kp4d8SvS/zsKeAA3I35PmalOdBg5BOoDHwRVyXMdTrh
+	 H9nK9cFb3ud3zhXEoYCwqIpCj/b6BnvGymAtiDJoKzTpKjgKWSrPqVJko+iF0U4XdzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796263523;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Debian-User;
-	bh=SpPg8bqdZHe1VgB3N8maSsvtHfOfmupC6WEz+3d+YVo=;
-	b=XvcMY1L19Uw06Q4STVtePReStvhBqI8yHQjq4b5p0HYxgrnntQzbcfKesvv66FjkN3CX
-	 qBC0au3RCu8Rjk/d1RhG6ImZh0TZEwXgv1rj1OUCNMeFVK1CCLBnAs4f8fiPlK7IYO5mt
-	 snCRERK0k9SaZ/NfDJWPEOraBtuXsfq1d4f8H267Emz71Al0PbXAaMAfCB4Io/meGhgmG
-	 L+WRrA5O/dTDxNd7sgCws5lrrX+CAI5YA/QH/uAuVgStla/qidkwZLqkzAYYHleuxRoXz
-	 QHxZdch60o02UoeJMoeL0mGlpeLkGo+eu2OFmv+EHUcU/IPy6NGJKel9m1HEEJVy0WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796263536;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=dToMx7PV4CELBgbTk52k25GR8+G99ZCHM8P95VKeKOI=;
+	b=Tn4HzsZUBxuVBwZWylVmDcsu1Xg6zfw+8Ny93PrTTHqQ0ZMhSgiVRatw1bwmdpHY9TGN
+	 K8AsI7LExvah1x3FNoWFkS59E7sTHm+fMhG60nrSTBIz6FpOZrwtUwMlAffhdKxVMlmFP
+	 NLl6UJl2P21OKE56Lr/ESA52Uu4If/50CzbsG051mmXmhphCbi8BmhZqGdul8KdjAWcN6
+	 TurFUEByX/Jnk1lLjq9VTfh19ufY4gqc6/D0LqMH4ARLwxYh2vJ9yE2tQjm6BH34p3g80
+	 98PjyDs4M3IOMs0yt3Ur8OgidsJhO4lje3WvzP2U8L3lw55DCkr/2ODXQ7WqydTXv3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=debian.org;
-	spf=pass smtp.mailfrom=debian.org;
-	dkim=pass header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=HXeWpxte;
-	arc=none smtp.remote-ip=82.195.75.108
-Received: from stravinsky.debian.org (stravinsky.debian.org [82.195.75.108])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7CC2606A322;
-	Thu,  3 Dec 2026 02:05:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7CC2606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=debian.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=debian.org
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=cbnn2o2S;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 59D66606A322;
+	Thu,  3 Dec 2026 02:05:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59D66606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=debian.org header.i=@debian.org header.a=rsa-sha256 header.s=smtpauto.stravinsky header.b=HXeWpxte
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=debian.org;
-	s=smtpauto.stravinsky; h=X-Debian-User:Content-Transfer-Encoding:MIME-Version
-	:References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To:
-	Content-Type:Content-ID:Content-Description;
-	bh=SpPg8bqdZHe1VgB3N8maSsvtHfOfmupC6WEz+3d+YVo=; b=HXeWpxteccGJH4g6W9y7VOzcJQ
-	EUsOv1NWWPzp9ZrVHnHi5gNRtx/l/myE11Y2tHmUlBomsI8qVEPoSo8DDWZPsZ3yr1RBkQ+fDUJmR
-	3fvJJ55hLSlFE9chhl14kInZSJxqht4s3VyZLYmAJ9UpBCiz2DB+/OkTSLs8XQOoY8/kWcojn/1mE
-	TBWWNOjmorJlbaoB4HVZJURejeXq2BBW8ROTKiuy0zWDFkdq1uvIqFCOmFxnfPT8Olw/S9GqxaFnD
-	Wa8FEmsqiufLYoiHnhdpOdnouu/mxpjNl2jpS/uouEIbcaPQL7701PckK1G83pw3585BJ1lOcVWuh
-	kylPYYng==;
-Received: from authenticated-user
-	by stravinsky.debian.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.96)
-	(envelope-from <emfox@debian.org>)
-	id 1xYwCD-001xN8-20;
-	Thu, 03 Dec 2026 02:05:18 +0000
-From: Emfox Zhou <emfox@debian.org>
-To: Even Xu <even.xu@intel.com>,
-	Xinpeng Sun <xinpeng.sun@intel.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v11 6/6] HID: intel-thc-hid: intel-ipts: document the IPTS mode
-Date: Thu,  3 Dec 2026 10:04:15 +0800
-Message-ID: <20261203020433.2631656-6-emfox@debian.org>
-X-Mailer: git-send-email 2.55.0
-In-Reply-To: <cover.1796215044.git.emfox@debian.org>
-References: <cover.1796215044.git.emfox@debian.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=cbnn2o2S
+Received: from [10.0.0.239] (unknown [4.194.122.136])
+	by linux.microsoft.com (Postfix) with ESMTPSA id EF74620B7166;
+	Wed,  2 Dec 2026 18:05:28 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com EF74620B7166
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1796263534;
+	bh=dToMx7PV4CELBgbTk52k25GR8+G99ZCHM8P95VKeKOI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=cbnn2o2SSUbHakGoHfw1Cz7lScdcPlPJNzARSX/S1Gq0Gdde9wloHatqw6LG2Ptzh
+	 WRAIq1DoKgYeLvaOnLdVUSA/NOx9cHkHyy2n6OnQN/xL5Vo6rDBZTq3Za66/Kgzsho
+	 wGBcpMknSFDpFk3yqZAeyFRxfW15l4/20yKVGzFA=
+Message-ID: <32770833-626e-46f2-8600-089e1b1c6e33@linux.microsoft.com>
+Date: Wed, 2 Dec 2026 18:05:23 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,161 +53,357 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Debian-User: emfox
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mshv_vtl: Add a per-CPU transition statistics ioctl
+To: Naman Jain <namjain@linux.microsoft.com>, haiyangz@microsoft.com,
+ wei.liu@kernel.org, decui@microsoft.com, corbet@lwn.net
+Cc: skhan@linuxfoundation.org, rdunlap@infradead.org, mhklinux@outlook.com,
+ muislam@microsoft.com, anbelski@linux.microsoft.com,
+ linux-hyperv@vger.kernel.org, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261117081211.2063781-1-namjain@linux.microsoft.com>
+Content-Language: en-US
+From: Hardik Garg <hargar@linux.microsoft.com>
+In-Reply-To: <20261117081211.2063781-1-namjain@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Document the IPTS mode: configuration block, frame layout, data window,
-enabling order and driver structure.
 
-Signed-off-by: Emfox Zhou <emfox@debian.org>
----
- Documentation/hid/intel-thc-hid.rst | 136 +++++++++++++++++++++++++++-
- 1 file changed, 135 insertions(+), 1 deletion(-)
 
-diff --git a/Documentation/hid/intel-thc-hid.rst b/Documentation/hid/intel-thc-hid.rst
-index 8b378c57b..5ae93a5dc 100644
---- a/Documentation/hid/intel-thc-hid.rst
-+++ b/Documentation/hid/intel-thc-hid.rst
-@@ -590,7 +590,141 @@ To debug THC, event tracing mechanism is used. To enable debug logs::
-   echo 1 > /sys/kernel/debug/tracing/events/intel_thc/enable
-   cat /sys/kernel/debug/tracing/trace
- 
--7. Reference
-+7. IPTS Mode
-+============
-+
-+THC also supports IPTS mode, the private Intel Precise Touch and Stylus
-+protocol. The port drives the touch controller over plain SPI and moves the
-+data through the same DMA engines, but the framing is private and the
-+parameters come from the controller itself instead of ACPI. The
-+``intel-ipts`` module handles ports in that mode, which is what Tiger Lake,
-+Lakefield, Alder Lake and Raptor Lake hardware use.
-+
-+This section describes how the driver uses those ports. It is not a
-+specification: everything below comes from observing the controller and is
-+limited to what this driver relies on.
-+
-+7.1 Configuration Block
-+-----------------------
-+
-+At SPI address 0 the controller exposes a 64 byte block. The driver reads it
-+over the PIO path after releasing the controller from reset, and retries
-+until the tag ``$TIC`` (``0x43495424``) appears, because the block is only
-+partially filled while the controller is still starting.
-+
-+Two steps come before that read: the DMA engines are unconfigured first, so
-+engines the firmware left armed do not keep writing through the PRD base it
-+had mapped, and the interrupt trigger is switched to edge, without which the
-+first read is unreliable.
-+
-+Fields the driver uses:
-+
-+======  ==========================================================
-+Offset  Meaning
-+======  ==========================================================
-+0x08    buffer sizes, ``(size / 64) - 1``; Rx bits 13:0, Tx 23:14
-+0x0c    touch engine control: enable BIT(0), HID reports BIT(2),
-+        power state GENMASK(5, 3)
-+0x14    controller tag, ``$TIC``
-+0x18    SPI timing: clock divisor GENMASK(3, 1), divide-by-8 and
-+        dual/quad bits
-+0x1c    vendor and product ID reported to HID
-+0x20    product revision
-+======  ==========================================================
-+
-+The driver enables the touch engine with reports and full power, and clears
-+it again when the port is shut down.
-+
-+The offsets above, the frame codes and the header sizes below are compiled
-+into ``ipts.h``; a ``static_assert()`` on the offsets the driver reads makes
-+a mismatch a build failure rather than a quiet misread.
-+
-+7.2 Frames
-+----------
-+
-+Both directions carry a code and a length in front of the payload. Frames
-+from the controller use a 64 byte header, frames to it an 8 byte header, and
-+only the latter has the payload padded to a four byte boundary.
-+
-+==== ========================== =======================
-+Code Received from controller   Sent to controller
-+==== ========================== =======================
-+3    input report               set feature
-+4    feature report             get feature
-+5    report descriptor          output report
-+7    reset request              get report descriptor
-+==== ========================== =======================
-+
-+A report descriptor comes back with eight bytes of preamble that the driver
-+skips.
-+
-+7.3 Data Window
-+---------------
-+
-+Bulk transfers go through address ``0x1000`` of the controller, not through
-+address 0. The DMA engines have to be pointed there explicitly, otherwise
-+they write into the configuration block and the controller drops the frames
-+without reporting an error. The input header address is zero: that is where
-+the controller writes the interrupt cause word, at the start of the
-+configuration block.
-+
-+7.4 Enabling and Flow Control
-+-----------------------------
-+
-+The port has to be released from quiesce before the driver enables the
-+touch engine: quiescing holds back the device interrupt and the data path,
-+not the configuration access, which is why the block above is read while the
-+port is still quiesced. The interrupt configuration programs the interrupt
-+type field in the device to the invalid value, and starting the receive
-+engine then replaces that field with the type it expects, so the two have to
-+happen in that order.
-+
-+The controller starts streaming once user space asks for it, through a set
-+feature request on report 5. The driver does not do that on its own; the
-+daemon that opens hidraw sends it.
-+
-+7.5 What Is Left to User Space
-+------------------------------
-+
-+The reports carry heatmap data, and turning that into contacts is a
-+substantial image-processing job that already exists in user space. The
-+driver therefore stops at the HID layer: the report descriptor comes from
-+the controller and is not written by the driver, the report stream is
-+available through hidraw, and ``iptsd`` decodes it into input events.
-+
-+System sleep tears the port down and brings it back, so the hidraw node is
-+destroyed and re-created: a daemon has to reopen it after resume.
-+
-+7.6 Driver Structure
-+--------------------
-+
-+The driver is split the way the HIDSPI and HIDI2C backends are:
-+``ipts-protocol.c`` owns the port, the configuration block, the DMA
-+engines, the interrupt and the frames, including the frames that carry
-+the report descriptor and the feature reports; ``ipts-hid.c`` owns the
-+HID device and the callbacks that ask for them; ``pci-ipts.c`` is the
-+PCI glue.
-+
-+Bring-up is one sequence: quiesce the data path, select the port, program
-+the bulk data window, switch the interrupt trigger to edge, start with the
-+slow SPI timing, pulse the controller reset, read the configuration block,
-+apply the timing it reports, configure the DMA engines and then enable the
-+interrupt and register the HID device.  Quiescing gates the whole data
-+path, not only the interrupt, so the port stays quiesced until the block
-+has been read and the timing applied.
-+
-+A transfer error is recovered from a work item and not from the threaded
-+handler: resetting the receive engine takes the bus lock, which the write
-+path holds while it waits for the completion the handler delivers.  The
-+work item masks the port before it touches the engine.
-+
-+The report descriptor and each feature report are asked for over the
-+transport and arrive as frames of their own. One request is kept on the
-+wire at a time; a request that times out shuts the feature channel until
-+the port is restarted, because nothing on the wire tells a late answer
-+from the next one's.
-+
-+8. Reference
- ============
- - HIDSPI: https://download.microsoft.com/download/c/a/0/ca07aef3-3e10-4022-b1e9-c98cea99465d/HidSpiProtocolSpec.pdf
- - HIDI2C: https://download.microsoft.com/download/7/d/d/7dd44bb7-2a7a-4505-ac1c-7227d3d96d5b/hid-over-i2c-protocol-spec-v1-0.docx
+On 11/17/2026 12:12 AM, Naman Jain wrote:
+> The VTL driver does not expose per-CPU transition counts or timing.
+> This information is important to track number of VTL transitions based
+> on the use-case, debug issues where a VP gets stuck in VTL2 etc.
+> Add MSHV_GET_VTL_STATS IOCTL so userspace can query them and print this
+> information periodically or on error handling paths. Report entry and
+> return counts, the latest timestamps, and total and maximum interval
+> durations. Include the last observed state so userspace
+> can calculate the age of an unfinished interval. These are elapsed times,
+> not exclusive CPU execution times.
+> 
+> While at it, remove the unused num_vtl0_transitions counter.
+> Add documentation in a generic VTL interface file. Documentation for
+> existing ioctls is outside the scope of this patch.
+> 
+> Signed-off-by: Naman Jain <namjain@linux.microsoft.com>
+> ---
+>  Documentation/virt/hyperv/index.rst    |  1 +
+>  Documentation/virt/hyperv/mshv-vtl.rst | 98 ++++++++++++++++++++++++++
+>  drivers/hv/mshv_vtl_main.c             | 72 ++++++++++++++++++-
+>  include/uapi/linux/mshv.h              | 35 +++++++++
+>  4 files changed, 204 insertions(+), 2 deletions(-)
+>  create mode 100644 Documentation/virt/hyperv/mshv-vtl.rst
+> 
+> diff --git a/Documentation/virt/hyperv/index.rst b/Documentation/virt/hyperv/index.rst
+> index c84c40fd61c91..9fcff8c0f7db8 100644
+> --- a/Documentation/virt/hyperv/index.rst
+> +++ b/Documentation/virt/hyperv/index.rst
+> @@ -13,3 +13,4 @@ Hyper-V Enlightenments
+>     vpci
+>     hibernation
+>     coco
+> +   mshv-vtl
+> diff --git a/Documentation/virt/hyperv/mshv-vtl.rst b/Documentation/virt/hyperv/mshv-vtl.rst
+> new file mode 100644
+> index 0000000000000..c8038dbdf3ff5
+> --- /dev/null
+> +++ b/Documentation/virt/hyperv/mshv-vtl.rst
+> @@ -0,0 +1,98 @@
+> +.. SPDX-License-Identifier: GPL-2.0
+> +
+> +MSHV VTL userspace interface
+> +============================
+> +
+> +The MSHV VTL driver allows a userspace VMM running in VTL2 to manage
+> +and run a lower VTL.
+> +
+> +The ioctls described below operate on a VTL file descriptor returned
+> +by ``MSHV_CREATE_VTL``.
+> +
+> +MSHV_GET_VTL_STATS
+> +------------------
+> +
+> +Return a snapshot of transition counts and timing for one Linux CPU.
+> +
+> +Set the ``cpu`` field in ``struct mshv_vtl_stats`` before calling the
+> +ioctl. All other fields are output. Possible CPUs are accepted even when
+> +offline. Statistics are shared across VTL file descriptors and accumulate
+> +for the lifetime of the loaded driver.
+> +
+> +.. kernel-doc:: include/uapi/linux/mshv.h
+> +   :identifiers: mshv_vtl_stats
+> +
+> +Accounting
+> +~~~~~~~~~~
+> +
+> +Each lower-VTL switch attempt increments ``entry_count``. Its return to
+> +VTL2 increments ``exit_count``. Every switch in an in-kernel re-entry loop
+> +is counted separately. Work or cancellation before a switch does not
+> +add a transition.
+> +
+> +All timestamps and durations use CLOCK_MONOTONIC nanoseconds.
+> +
+> +* Lower-VTL intervals run from an entry attempt to its return.
+> +* VTL2 intervals run from a return to the next entry attempt.
+> +* Totals and maxima include completed intervals only.
+> +* The initial VTL2 interval before the first entry is not measured.
+> +
+> +The statistics work without tracing. They measure elapsed time,
+> +including switch overhead and descheduling, not exclusive CPU
+> +execution time. Only switches made through this driver's x86-64 Hyper-V
+> +return path are measured. Intervals are not split by target VTL.
+> +
+> +There is no reset, histogram, or transition-history buffer. Accounting
+> +adds two clock reads and short per-CPU critical sections to each switch.
+> +
+> +Current interval
+> +~~~~~~~~~~~~~~~~
+> +
+> +The ``state`` field reports the last observed software state:
+> +
+> +* UNKNOWN: No switch has been recorded. Do not calculate an interval age.
+> +* VTL2: Use ``snapshot_ns - last_exit_ns``.
+> +* LOWER_VTL: Use ``snapshot_ns - last_entry_ns``.
+> +
+> +Counts, durations, and transition timestamps are zero before the first
+> +switch. The state does not prove that the CPU is currently executing in
+> +that VTL. An offline CPU retains its last recorded statistics.
+> +
+> +Errors
+> +~~~~~~
+> +
+> +* ``EINVAL``: The CPU number is outside the possible CPU set.
+> +* ``EAGAIN``: The statistics are busy. Retry later.
+> +* ``EFAULT``: The userspace buffer could not be accessed.
+> +
+> +Reading another CPU's statistics does not send an IPI to that CPU.
+> +The per-CPU lock is never held across lower-VTL execution.
+> +
+> +Example
+> +~~~~~~~
+> +
+> +Using an existing VTL file descriptor::
+> +
+> +    struct mshv_vtl_stats stats = { .cpu = 0 };
+> +
+> +    if (ioctl(vtl_fd, MSHV_GET_VTL_STATS, &stats) == -1) {
+> +        perror("MSHV_GET_VTL_STATS"); /* Retry later on EAGAIN. */
+> +        return -1;
+> +    }
+> +
+> +    printf("cpu=%u state=%u\n"
+> +           "entry_count=%llu exit_count=%llu\n"
+> +           "last_entry_ns=%llu last_exit_ns=%llu\n"
+> +           "lower_vtl_total_ns=%llu lower_vtl_max_ns=%llu\n"
+> +           "vtl2_total_ns=%llu vtl2_max_ns=%llu\n"
+> +           "snapshot_ns=%llu\n",
+> +           stats.cpu, stats.state,
+> +           (unsigned long long)stats.entry_count,
+> +           (unsigned long long)stats.exit_count,
+> +           (unsigned long long)stats.last_entry_ns,
+> +           (unsigned long long)stats.last_exit_ns,
+> +           (unsigned long long)stats.lower_vtl_total_ns,
+> +           (unsigned long long)stats.lower_vtl_max_ns,
+> +           (unsigned long long)stats.vtl2_total_ns,
+> +           (unsigned long long)stats.vtl2_max_ns,
+> +           (unsigned long long)stats.snapshot_ns);
+> diff --git a/drivers/hv/mshv_vtl_main.c b/drivers/hv/mshv_vtl_main.c
+> index 2d4fe24cecbff..1e21380b04355 100644
+> --- a/drivers/hv/mshv_vtl_main.c
+> +++ b/drivers/hv/mshv_vtl_main.c
+> @@ -19,6 +19,8 @@
+>  #include <linux/poll.h>
+>  #include <linux/rcupdate.h>
+>  #include <linux/file.h>
+> +#include <linux/spinlock.h>
+> +#include <linux/timekeeping.h>
+>  #include <linux/vmalloc.h>
+>  #include <asm/debugreg.h>
+>  #include <asm/mshyperv.h>
+> @@ -102,7 +104,16 @@ static union hv_register_vsm_page_offsets mshv_vsm_page_offsets;
+>  static union hv_register_vsm_capabilities mshv_vsm_capabilities;
+>  
+>  static DEFINE_PER_CPU(struct mshv_vtl_poll_file, mshv_vtl_poll_file);
+> -static DEFINE_PER_CPU(unsigned long long, num_vtl0_transitions);
+> +
+> +struct mshv_vtl_cpu_stats {
+> +	raw_spinlock_t lock;
+> +	struct mshv_vtl_stats stats;
+> +};
+> +
+> +static DEFINE_PER_CPU(struct mshv_vtl_cpu_stats, mshv_vtl_stats) = {
+> +	.lock = __RAW_SPIN_LOCK_UNLOCKED(mshv_vtl_stats.lock),
+> +};
+
+nit: the per-CPU variable is named after the uapi struct
+(struct mshv_vtl_stats) rather than its own type, which makes
+mshv_vtl_ioctl_get_stats() a bit confusing to read and grep:
+
+    struct mshv_vtl_stats stats;
+    ...
+    cpu_stats = per_cpu_ptr(&mshv_vtl_stats, cpu);
+
+Could it be mshv_vtl_cpu_stats, matching how mshv_vtl_poll_file and
+mshv_vtl_per_cpu are named?
+
+> +
+>  static DEFINE_PER_CPU(struct mshv_vtl_per_cpu, mshv_vtl_per_cpu);
+>  
+>  static const union hv_input_vtl input_vtl_zero;
+> @@ -649,6 +660,36 @@ static int mshv_vtl_get_set_reg(struct hv_register_assoc *regs, bool set)
+>  	return 1;
+>  }
+>  
+> +static void mshv_vtl_record_transition(bool entering)
+> +{
+> +	struct mshv_vtl_cpu_stats *cpu_stats = this_cpu_ptr(&mshv_vtl_stats);
+> +	struct mshv_vtl_stats *stats = &cpu_stats->stats;
+> +	u64 now, elapsed;
+> +
+> +	raw_spin_lock(&cpu_stats->lock);
+> +	now = ktime_get_ns();
+> +
+> +	if (entering) {
+> +		if (stats->state == MSHV_VTL_STATS_STATE_VTL2) {
+> +			elapsed = now - stats->last_exit_ns;
+> +			stats->vtl2_total_ns += elapsed;
+> +			stats->vtl2_max_ns = max(stats->vtl2_max_ns, elapsed);
+> +		}
+> +		stats->entry_count++;
+> +		stats->last_entry_ns = now;
+> +		stats->state = MSHV_VTL_STATS_STATE_LOWER_VTL;
+> +	} else {
+> +		elapsed = now - stats->last_entry_ns;
+> +		stats->lower_vtl_total_ns += elapsed;
+> +		stats->lower_vtl_max_ns = max(stats->lower_vtl_max_ns, elapsed);
+> +		stats->exit_count++;
+> +		stats->last_exit_ns = now;
+> +		stats->state = MSHV_VTL_STATS_STATE_VTL2;
+> +	}
+> +
+> +	raw_spin_unlock(&cpu_stats->lock);
+> +}
+> +
+>  static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+>  {
+>  	struct hv_vp_assist_page *hvp;
+> @@ -672,7 +713,9 @@ static void mshv_vtl_return(struct mshv_vtl_cpu_context *vtl0)
+>  		       min_t(u32, offset, sizeof(hvp->vtl_ret_actions)));
+>  	}
+>  
+> +	mshv_vtl_record_transition(true);
+>  	mshv_vtl_return_call(vtl0);
+> +	mshv_vtl_record_transition(false);
+>  }
+>  
+>  static bool mshv_vtl_process_intercept(void)
+> @@ -725,7 +768,6 @@ static int mshv_vtl_ioctl_return_to_lower_vtl(void)
+>  		local_irq_restore(irq_flags);
+>  
+>  		hvp = hv_vp_assist_page[smp_processor_id()];
+> -		this_cpu_inc(num_vtl0_transitions);
+>  		switch (hvp->vtl_entry_reason) {
+>  		case MSHV_ENTRY_REASON_INTERRUPT:
+>  			if (!mshv_vsm_capabilities.intercept_page_available &&
+> @@ -807,6 +849,29 @@ mshv_vtl_ioctl_set_regs(void __user *user_args)
+>  	return ret;
+>  }
+>  
+> +static long mshv_vtl_ioctl_get_stats(struct mshv_vtl_stats __user *user_stats)
+> +{
+> +	struct mshv_vtl_cpu_stats *cpu_stats;
+> +	struct mshv_vtl_stats stats;
+> +	unsigned long flags;
+> +	u32 cpu;
+> +
+> +	if (get_user(cpu, &user_stats->cpu))
+> +		return -EFAULT;
+> +	if (cpu >= nr_cpu_ids || !cpu_possible(cpu))
+> +		return -EINVAL;
+> +
+> +	cpu_stats = per_cpu_ptr(&mshv_vtl_stats, cpu);
+> +	if (!raw_spin_trylock_irqsave(&cpu_stats->lock, flags))
+> +		return -EAGAIN;
+> +	stats = cpu_stats->stats;
+> +	stats.cpu = cpu;
+> +	stats.snapshot_ns = ktime_get_ns();
+> +	raw_spin_unlock_irqrestore(&cpu_stats->lock, flags);
+> +
+> +	return copy_to_user(user_stats, &stats, sizeof(stats)) ? -EFAULT : 0;
+> +}
+> +
+>  static long
+>  mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+>  {
+> @@ -826,6 +891,9 @@ mshv_vtl_ioctl(struct file *filp, unsigned int ioctl, unsigned long arg)
+>  	case MSHV_RETURN_TO_LOWER_VTL:
+>  		ret = mshv_vtl_ioctl_return_to_lower_vtl();
+>  		break;
+> +	case MSHV_GET_VTL_STATS:
+> +		ret = mshv_vtl_ioctl_get_stats((void __user *)arg);
+> +		break;
+>  	case MSHV_ADD_VTL0_MEMORY:
+>  		ret = mshv_vtl_ioctl_add_vtl0_mem(vtl, (void __user *)arg);
+>  		break;
+> diff --git a/include/uapi/linux/mshv.h b/include/uapi/linux/mshv.h
+> index 32ff92b6342b2..a15d6eb3b95ab 100644
+> --- a/include/uapi/linux/mshv.h
+> +++ b/include/uapi/linux/mshv.h
+> @@ -365,6 +365,40 @@ struct mshv_vtl_set_poll_file {
+>  	__u32 fd;
+>  };
+>  
+> +#define MSHV_VTL_STATS_STATE_UNKNOWN	0
+> +#define MSHV_VTL_STATS_STATE_VTL2		1
+> +#define MSHV_VTL_STATS_STATE_LOWER_VTL	2
+> +
+> +/**
+> + * struct mshv_vtl_stats - arguments for MSHV_GET_VTL_STATS
+> + * @cpu: Input Linux CPU number; all other fields are output.
+> + * @state: Last observed MSHV_VTL_STATS_STATE_* software state.
+> + * @entry_count: Number of lower-VTL switch attempts.
+> + * @exit_count: Number of switch calls that returned to VTL2.
+> + * @last_entry_ns: CLOCK_MONOTONIC timestamp of the last entry attempt.
+> + * @last_exit_ns: CLOCK_MONOTONIC timestamp of the last return.
+> + * @lower_vtl_total_ns: Total duration of completed entry-to-return intervals.
+> + * @lower_vtl_max_ns: Maximum duration of a completed entry-to-return interval.
+> + * @vtl2_total_ns: Total duration of completed return-to-next-entry intervals.
+> + * @vtl2_max_ns: Maximum duration of a completed return-to-next-entry interval.
+> + * @snapshot_ns: CLOCK_MONOTONIC timestamp of this snapshot.
+> + *
+> + * Durations are elapsed nanoseconds, not exclusive CPU execution time.
+> + */
+> +struct mshv_vtl_stats {
+> +	__u32 cpu;
+> +	__u32 state;
+> +	__u64 entry_count;
+> +	__u64 exit_count;
+> +	__u64 last_entry_ns;
+> +	__u64 last_exit_ns;
+> +	__u64 lower_vtl_total_ns;
+> +	__u64 lower_vtl_max_ns;
+> +	__u64 vtl2_total_ns;
+> +	__u64 vtl2_max_ns;
+> +	__u64 snapshot_ns;
+> +};
+> +
+>  struct mshv_vtl_hvcall_setup {
+>  	__u64 bitmap_array_size; /* stores number of bytes */
+>  	__u64 allow_bitmap_ptr;
+> @@ -392,6 +426,7 @@ struct mshv_sint_mask {
+>  #define MSHV_ADD_VTL0_MEMORY	_IOW(MSHV_IOCTL, 0x21, struct mshv_vtl_ram_disposition)
+>  #define MSHV_SET_POLL_FILE		_IOW(MSHV_IOCTL, 0x25, struct mshv_vtl_set_poll_file)
+>  #define MSHV_RETURN_TO_LOWER_VTL	_IO(MSHV_IOCTL, 0x27)
+> +#define MSHV_GET_VTL_STATS	_IOWR(MSHV_IOCTL, 0x41, struct mshv_vtl_stats)
+Why use 0x41 here?
+The VTL fd ioctls in this header currently end at 0x27, and the comment
+at the top of the file asks for monotonically increasing numbers per
+fd. Could you explain in the commit message why this jumps to 0x41
+instead of using 0x28?
+
+>  #define MSHV_GET_VP_REGISTERS		_IOWR(MSHV_IOCTL, 0x05, struct mshv_vp_registers)
+>  #define MSHV_SET_VP_REGISTERS		_IOW(MSHV_IOCTL, 0x06, struct mshv_vp_registers)
+>  
+
+Thanks,
+Hardik
