@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796299182;
-	b=HYNh1NYtMTrCORv6+1RseEzs3aq0OhbvchQg3wxqcD93PO6VrHfnKj0rjIi5QYjExfyV
-	 OFArquLM6b65+lxraWSaj5igyBqgrf5BxI8nrf8vDjAxQHHnMbXe5Sff+m8g+KZm4YLx/
-	 IiJv1kDpwCIw8yDDdADSYnR7AGkEavoAe7ucyEH4cHj5vnAsfDo01re9nPDM4l6NcuECt
-	 CAVujyDyLQzI50hNnipTewpoclszQpyEkWpScmQQmcyeNRp3dg0Bbjn1dnRzvH1/2IU5A
-	 qHSbQ33NwYdFpGU5E9OoGKS6EoNo4plpY0w2kAc6RyDwTFtMKJrI2vgfp2R+8y7GmNA==
+	t=1796299220;
+	b=d1LLfR57mnkM/etrgHyTkqo/Dv1EWJg6RhA8r/l61LyStOQOroNRcRh11uS3lX/2iAwT
+	 JVga7pIap5uMdz6RB4NybyoVOqSPxF6eFVNZaUvGsz0O5Wg8h+4yE55mJ2pT7Pel9I1uG
+	 DiQfH6uvMyhbRgE6VAHvMZ/hC0EIh6zOaMTHcCgnWyWIFIrgEIX1Za7Th671wCP6UniIn
+	 spvLkLjVtyPX2mk/S1YGLYB5zEnr9g270Y+WxkPx9ZmLQ4WjaW1Qyf0VKp4eSAd9aUi5b
+	 b1FOuBc9duk+8pSQtWQyjM6ja2Vv0iZsN5hQWJyEdnux2Yt6VIOSy9ruZAPSPgen/UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796299182;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:MIME-Version:X-Received:Date:In-Reply-To:
-	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
-	 Subject:From:To:Cc:Content-Type;
-	bh=m92ZRGzyGsw4a0pi/Afv1PxQ0e9BaFUpYjgN4UB2SPA=;
-	b=pQ71IRGXMDbyvWNT8jGhoY40q7xEQrQp6ilNzVk/EC3VEjsw6/SwOUms5PwOK9JxEbfe
-	 nybef+y8yKefBhRyS+2oZPZVa7qtivn7o80ESNWSO6vyJeJNB6ejoljOEZDub1wU2szAj
-	 T6NxcNBmGMPwaI0vJscHEpMrrSYrVYgBD2996A+ABW6mAwgTbXON8Ql+PmlYd/a4FnOUq
-	 1Nlwj3Xqdu4qMhvqsXuZm2+MLht80F08pQQaOQMs8TToTYQll+pwxtu9lEJaTGvGKji+x
-	 QbUgPqqJ+Mo0uox/cHk8Ne94LyVO/FZALA6ISeuS0XA/8PqJKamrOGthhaLcKAf1sFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796299220;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Scanned-By;
+	bh=G5DwEpDpq5IjPx0gYe/6GwFmcWGQC1gRFv50tSlZ6Pg=;
+	b=ryyvwhBEkcjpkzMqL2vpjImLRVsRjVYSgcXgX0KgHAz0LkFEBJvV6Np66BK3RCXEN9Q1
+	 fAgvjoc0PO8aBheV8pCbldLtH92uv5ALVEVPvqBx6JHH9USsk/ffaLA1OGS/mPDQjgvKD
+	 XRBVDhPrdof8gJl2hy3lUWPMz9zPeCUu2wpjSJH08fmURyzx0V+rHRU1cy/EczOW1/hNF
+	 dNPDx7OIlk2yheHWxCHYp72xoDoLQpK42OsKOI8NXP8nibkC5KRJ13xNUeD1Qxl0eyC2h
+	 u+S/See4LyHeKf5yc/655jxmEuhJNJz94v4kytmf4gpAHGXKhaES5M4GqD56b8sHKsw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=syzkaller.appspotmail.com;
-	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
-	arc=none smtp.remote-ip=209.85.160.71
-Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AHDqKOE2;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442D8606A32F
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 11:59:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 442D8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
-Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-448d51840c4so8909098fac.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 03:59:41 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796299180; x=1796903980;
-        h=content-type:cc:to:from:subject:message-id:in-reply-to:date
-         :mime-version:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=m92ZRGzyGsw4a0pi/Afv1PxQ0e9BaFUpYjgN4UB2SPA=;
-        b=eqz+ELwYHezdPt1no23M6tXbT34RLseKJIm5ZvpIS6e29X/LTm7o/nVesRSouewV/S
-         yg+ZWm/5Q/zS9Flpm6xnNQGwQKdqu99T5D147ySEWwmzYvs7JWaMw2zV0Jry7Q5B1rmA
-         QJwlMNFyHFlGrCR91WbAAdbrR6RsqOILGh3pL378Tl0Nuk4x5HLPCU3DmTmelbysibju
-         q8MPPG/0jdUlin/odPpySOkiuquCYjI0uG8h20yWA+qHcuRdodyXbaW98R2dqfMcO2UO
-         GVro45bWzvjIUPTqjViGFA3dId/Ffq7z+y8ZLHaFcAx1hmQUQTRs6ZGs70phnsYTOUzF
-         jzFw==
-X-Forwarded-Encrypted: i=1; AL+hErF0BeKnMH2ptRkCmH4S6pB4uB0tdyzbzWLFFIKtsfLuf0ubWwQ/fZyml/JW3WzLJGvYfxuUeLOMj8Tjzbk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+dlUaTOsw9mzecrztAyMHlWgpDfFlnzw5TNBjMrE7DTJs0aoDA
-	Lb34x4w3ZQ+cjJxoZ5+NljxL1LjSBPnYGiKuK/pL1tgh1lrJkTXhHR0tbWJF2sZ36EL3dLsE3Ht
-	lCIndxos4IFRU0rigCpbrfnZha9Id2f8e8D/krBYlrQYCT1kOIDV2O5aY2JU=
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4D77606A332
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 12:00:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4D77606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AHDqKOE2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1796299218;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=G5DwEpDpq5IjPx0gYe/6GwFmcWGQC1gRFv50tSlZ6Pg=;
+	b=AHDqKOE2I2CesSeIkLbATt1/YgVnJTaSK5ML3dDZOAzU6gF4qwiYNtL9+W+DFs6cLDnz4y
+	kb6Dp9bRL5rBguHKpa9aJCOmBJqoiQDOjdoMlsz1Hqk+PPhDHwwbTDHFix/9fIX666NY2p
+	Jqu2uyjAxV71FzXAL/S7ms1p4Z0PHwM=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-669-_V18OIxoNuK3An0kZsvw3w-1; Thu,
+ 3 Dec 2026 12:00:14 +0000
+X-MC-Unique: _V18OIxoNuK3An0kZsvw3w-1
+X-Mimecast-MFC-AGG-ID: _V18OIxoNuK3An0kZsvw3w_1796299212
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 2E38B19783BC;
+	Thu,  3 Dec 2026 12:00:12 +0000 (UTC)
+Received: from onestero-thinkpadp1gen7.tpbc.csb (headnet04.pony-001.prod.iad2.dc.redhat.com [10.2.32.116])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with SMTP id 548F218088AD;
+	Thu,  3 Dec 2026 12:00:09 +0000 (UTC)
+Received: by onestero-thinkpadp1gen7.tpbc.csb (nbSMTP-1.00) for uid 13628
+	oleg@redhat.com; Thu,  3 Dec 2026 13:00:11 +0100 (CET)
+Date: Thu, 3 Dec 2026 13:00:08 +0100
+From: Oleg Nesterov <oleg@redhat.com>
+To: Jiayi Zhang <zhangjiayi1014@gmail.com>
+Cc: Christian Brauner <brauner@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Pavel Tikhomirov <ptikhomirov@virtuozzo.com>,
+	Jiayuan Chen <jiayuan.chen@linux.dev>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	linux-kernel@vger.kernel.org,
+	syzbot+0718f65353d72efaac1e@syzkaller.appspotmail.com,
+	syzbot+fab52e3459fa2f95df57@syzkaller.appspotmail.com,
+	syzkaller-bugs@googlegroups.com
+Subject: Re: [PATCH] pid: use READ_ONCE() and WRITE_ONCE() for
+ pid_namespace::pid_allocated
+Message-ID: <axFZyNmJlxd_sZMM@redhat.com>
+References: <20261202175542.4130656-1-zhangjiayi1014@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,178 +86,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Received: by 2002:a05:6820:5709:10b0:71a:f119:9c1c with SMTP id
- 006d021491bc7-71b3920f378mr26360944eaf.11.1796299180264; Thu, 03 Dec 2026
- 03:59:40 -0800 (PST)
-Date: Thu, 03 Dec 2026 03:59:40 -0800
-In-Reply-To: <98324f0c-b0de-46e4-9a0f-88cb22766568@gmail.com>
-X-Google-Appengine-App-Id: s~syzkaller
-X-Google-Appengine-App-Id-Alias: syzkaller
-Message-ID: <6b1159ac.8744ccba.1c9cf9.00d1.GAE@google.com>
-Subject: Re: [PATCH RFC] net/sched: taprio: fix RCU stall due to small
- schedule intervals
-From: syzbot <syzbot+2e90866706ad999df132@syzkaller.appspotmail.com>
-To: krystianmkaniewski@gmail.com
-Cc: krystianmkaniewski@gmail.com, syzbot@kernel.org, syzbot@lists.linux.dev, 
-	syzkaller-upstream-moderation@googlegroups.com, linux-kernel@vger.kernel.org, 
-	syzkaller-bugs@googlegroups.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261202175542.4130656-1-zhangjiayi1014@gmail.com>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-> On 5/22/26 09:30, syzbot wrote:
->> The taprio qdisc allows configuring schedule intervals that are
->> physically valid for high-speed links but are far too small for the
->> software hrtimer subsystem to handle. For example, at 10 Gbps, the
->> minimum duration for a 60-byte frame is 48 nanoseconds. If a user
->> configures an interval of 255 nanoseconds, it passes the physical
->> validation check.
->> 
->> However, the execution overhead of the hrtimer interrupt itself is
->> typically much larger than 255 nanoseconds. When the hrtimer fires,
->> advance_sched() calculates the next end_time by adding the interval to
->> the previous end_time. Because this advancement is smaller than the
->> interrupt overhead, the newly calculated end_time is still in the past.
->> When advance_sched() returns HRTIMER_RESTART, the hrtimer subsystem sees
->> the timer is already expired and executes it again immediately. The
->> timer never catches up to the current time, trapping the CPU in an
->> infinite hrtimer interrupt loop and causing an RCU stall.
->> 
->> Fix this by introducing a two-fold solution. First, in advance_sched(),
->> introduce a loop to advance the schedule until the calculated end_time
->> is strictly in the future. This ensures that if the hrtimer fires late,
->> it will skip over schedule entries that are already in the past instead
->> of blindly advancing by a single entry. Second, in fill_sched_entry(),
->> enforce a minimum interval of 1 microsecond (NSEC_PER_USEC) when
->> software scheduling is used. This prevents users from configuring
->> schedules that the software cannot physically keep up with, avoiding
->> excessive CPU time spent in the interrupt handler.
->> 
->> Fixes: 5a781ccbd19e ("tc: Add support for configuring the taprio scheduler")
->> Assisted-by: Gemini:gemini-3.1-pro-preview Gemini:gemini-3-flash-preview syzbot
->> Reported-by: syzbot+2e90866706ad999df132@syzkaller.appspotmail.com
->> Closes: https://syzkaller.appspot.com/bug?extid=2e90866706ad999df132
->> Link: https://syzkaller.appspot.com/ai_job?id=a76df798-c9cc-4943-937d-81102e228a11
->> To: "David S. Miller" <davem@davemloft.net>
->> To: "Eric Dumazet" <edumazet@google.com>
->> To: "Jamal Hadi Salim" <jhs@mojatatu.com>
->> To: "Jiri Pirko" <jiri@resnulli.us>
->> To: "Jakub Kicinski" <kuba@kernel.org>
->> To: <netdev@vger.kernel.org>
->> To: "Paolo Abeni" <pabeni@redhat.com>
->> To: "Vinicius Costa Gomes" <vinicius.gomes@intel.com>
->> Cc: "Simon Horman" <horms@kernel.org>
->> Cc: <linux-kernel@vger.kernel.org>
->> 
->> ---
->> diff --git a/net/sched/sch_taprio.c b/net/sched/sch_taprio.c
->> index 45245157e..9e298b0cf 100644
->> --- a/net/sched/sch_taprio.c
->> +++ b/net/sched/sch_taprio.c
->> @@ -925,6 +925,7 @@ static enum hrtimer_restart advance_sched(struct hrtimer *timer)
->>  	struct sched_entry *entry, *next;
->>  	struct Qdisc *sch = q->root;
->>  	ktime_t end_time;
->> +	ktime_t now;
->>  	int tc;
->>  
->>  	spin_lock(&q->current_entry_lock);
->> @@ -951,36 +952,44 @@ static enum hrtimer_restart advance_sched(struct hrtimer *timer)
->>  		goto first_run;
->>  	}
->>  
->> -	if (should_restart_cycle(oper, entry)) {
->> -		next = list_first_entry(&oper->entries, struct sched_entry,
->> -					list);
->> -		oper->cycle_end_time = ktime_add_ns(oper->cycle_end_time,
->> -						    oper->cycle_time);
->> -	} else {
->> -		next = list_next_entry(entry, list);
->> -	}
->> +	now = taprio_get_time(q);
->>  
->> -	end_time = ktime_add_ns(entry->end_time, next->interval);
->> -	end_time = min_t(ktime_t, end_time, oper->cycle_end_time);
->> +	do {
->> +		if (should_restart_cycle(oper, entry)) {
->> +			next = list_first_entry(&oper->entries,
->> +						struct sched_entry, list);
->> +			oper->cycle_end_time = ktime_add_ns(
->> +				oper->cycle_end_time, oper->cycle_time);
->> +		} else {
->> +			next = list_next_entry(entry, list);
->> +		}
->>  
->> -	for (tc = 0; tc < num_tc; tc++) {
->> -		if (next->gate_duration[tc] == oper->cycle_time)
->> -			next->gate_close_time[tc] = KTIME_MAX;
->> -		else
->> -			next->gate_close_time[tc] = ktime_add_ns(entry->end_time,
->> -								 next->gate_duration[tc]);
->> -	}
->> +		end_time = ktime_add_ns(entry->end_time, next->interval);
->> +		end_time = min_t(ktime_t, end_time, oper->cycle_end_time);
->>  
->> -	if (should_change_schedules(admin, oper, end_time)) {
->> -		switch_schedules(q, &admin, &oper);
->> -		/* After changing schedules, the next entry is the first one
->> -		 * in the new schedule, with a pre-calculated end_time.
->> -		 */
->> -		next = list_first_entry(&oper->entries, struct sched_entry, list);
->> -		end_time = next->end_time;
->> -	}
->> +		for (tc = 0; tc < num_tc; tc++) {
->> +			if (next->gate_duration[tc] == oper->cycle_time)
->> +				next->gate_close_time[tc] = KTIME_MAX;
->> +			else
->> +				next->gate_close_time[tc] =
->> +					ktime_add_ns(entry->end_time,
->> +						     next->gate_duration[tc]);
->> +		}
->> +
->> +		if (should_change_schedules(admin, oper, end_time)) {
->> +			switch_schedules(q, &admin, &oper);
->> +			/* After changing schedules, the next entry is the first one
->> +			 * in the new schedule, with a pre-calculated end_time.
->> +			 */
->> +			next = list_first_entry(&oper->entries,
->> +						struct sched_entry, list);
->> +			end_time = next->end_time;
->> +		}
->> +
->> +		next->end_time = end_time;
->> +		entry = next;
->> +	} while (unlikely(ktime_compare(end_time, now) <= 0));
->>  
->> -	next->end_time = end_time;
->>  	taprio_set_budgets(q, oper, next);
->>  
->>  first_run:
->> @@ -1061,6 +1070,13 @@ static int fill_sched_entry(struct taprio_sched *q, struct nlattr **tb,
->>  		return -EINVAL;
->>  	}
->>  
->> +	/* hrtimers cannot keep up with very small intervals */
->> +	if (!FULL_OFFLOAD_IS_ENABLED(q->flags) && interval < NSEC_PER_USEC) {
->> +		NL_SET_ERR_MSG(extack,
->> +			       "Invalid interval for software schedule entry");
->> +		return -EINVAL;
->> +	}
->> +
->>  	entry->interval = interval;
->>  
->>  	return 0;
->> 
->> 
->> base-commit: 5200f5f493f79f14bbdc349e402a40dfb32f23c8
-> #syz test: https://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git 7a48731e43e33ee28cb714654e9fb180b19c18ee
-
-Patch testing via #syz test is temporarily disabled.
-See https://github.com/google/syzkaller/issues/8122 for details.
-
+On 12/02, Jiayi Zhang wrote:
 >
-> -- 
-> Krystian Kaniewski
->
-> -- 
-> You received this message because you are subscribed to the Google Groups "syzkaller-upstream-moderation" group.
-> To unsubscribe from this group and stop receiving emails from it, send an email to syzkaller-upstream-moderation+unsubscribe@googlegroups.com.
-> To view this discussion visit https://groups.google.com/d/msgid/syzkaller-upstream-moderation/98324f0c-b0de-46e4-9a0f-88cb22766568%40gmail.com.
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -2507,7 +2507,7 @@ __latent_entropy struct task_struct *copy_process(
+>  	 * child missed SIGKILL.  If current is not in the same namespace,
+>  	 * we can't rely on fatal_signal_pending() below.
+>  	 */
+> -	if (unlikely(!(ns_of_pid(pid)->pid_allocated & PIDNS_ADDING))) {
+> +	if (unlikely(!(READ_ONCE(ns_of_pid(pid)->pid_allocated) & PIDNS_ADDING))) {
+>  		retval = -ENOMEM;
+>  		goto bad_fork_core_free;
+>  	}
+> diff --git a/kernel/pid.c b/kernel/pid.c
+> index adf7216..7b31ec7 100644
+> --- a/kernel/pid.c
+> +++ b/kernel/pid.c
+> @@ -121,7 +121,10 @@ void free_pid(struct pid *pid)
+>  	for (i = 0; i <= pid->level; i++) {
+>  		struct upid *upid = pid->numbers + i;
+>  		struct pid_namespace *ns = upid->ns;
+> -		switch (--ns->pid_allocated) {
+> +		unsigned int nr_allocated = ns->pid_allocated - 1;
+> +
+> +		WRITE_ONCE(ns->pid_allocated, nr_allocated);
+> +		switch (nr_allocated) {
+>  		case 2:
+>  		case 1:
+>  			/* When all that is left in the pid namespace
+> @@ -331,7 +334,8 @@ struct pid *alloc_pid(struct pid_namespace *ns, pid_t *arg_set_tid,
+>  	for (upid = pid->numbers + ns->level; upid >= pid->numbers; --upid) {
+>  		/* Make the PID visible to find_pid_ns. */
+>  		idr_replace(&upid->ns->idr, pid, upid->nr);
+> -		upid->ns->pid_allocated++;
+> +		WRITE_ONCE(upid->ns->pid_allocated,
+> +			   upid->ns->pid_allocated + 1);
+>  	}
+>  	spin_unlock(&pidmap_lock);
+>  	idr_preload_end();
+> @@ -363,7 +367,7 @@ out_abort:
+>  void disable_pid_allocation(struct pid_namespace *ns)
+>  {
+>  	spin_lock(&pidmap_lock);
+> -	ns->pid_allocated &= ~PIDNS_ADDING;
+> +	WRITE_ONCE(ns->pid_allocated, ns->pid_allocated & ~PIDNS_ADDING);
+>  	spin_unlock(&pidmap_lock);
+>  }
+>  
+> diff --git a/kernel/pid_namespace.c b/kernel/pid_namespace.c
+> index 127a5fd..53b0793 100644
+> --- a/kernel/pid_namespace.c
+> +++ b/kernel/pid_namespace.c
+> @@ -270,7 +270,7 @@ void zap_pid_ns_processes(struct pid_namespace *pid_ns)
+>  	 */
+>  	for (;;) {
+>  		set_current_state(TASK_IDLE | TASK_FREEZABLE);
+> -		if (pid_ns->pid_allocated == init_pids)
+> +		if (READ_ONCE(pid_ns->pid_allocated) == init_pids)
+>  			break;
+>  		schedule();
+>  	}
+
+Reviewed-by: Oleg Nesterov <oleg@redhat.com>
+
