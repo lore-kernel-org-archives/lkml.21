@@ -1,101 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796324295;
-	b=ZS4qHujwc4SSo4uTKWU7v8TheyX3Hve7eU8I/e4xlY8XVJ+yJwUZhb4lLTLBceCB/j+R
-	 slYtREJaFNZznfgIjrexC2AliU7OrhxQ6liNIgMxTXspkxQP0GYzyrc6Rc6URRR0glWBp
-	 UwH9QV+zlujFQSOm/u0RwuWFJWeAHFeUQxG5mnbaNXoE/kNmauLIdds0T6nfj+7BUE9mq
-	 5KKLnqY7C2uWEE1cXvFqSB283x8QcxkAZt/l3/P6o84h1TswN3fNE6j4JWJNz0I8xoxkG
-	 GrWyH4bF/MCeloYckU4Bm9YDNY5WUKYPUJ/stekVb2jPFnV1s3/iyH+oXGQ60eNNOsA==
+	t=1796324348;
+	b=mwFGMgolYx6GLmLgkoGbZhWxYzb2JznoYe2jzj05kFhuAAmlNx72bVEEmLIEoMdLFDn0
+	 EkNENAhYnMjttyBbUj7rxe/o2yRXZuY4R9XmVRYLxsnGIIFM4fcQz4PCuEG2HdNNZeqwq
+	 PO5tLjVwo6P2Kh0X1rXHDs4viZH102eA0shIR5pdu+VUYAW86+mW/MUroTjpd3CcYdLCd
+	 oCsh8Ii7SYLCODvt973ty8UE3i7jMAoTvEfeZ9aKPotP7Ht+7Z8roEMLlcMVgHiu5+4Y/
+	 keKhbYSN31Nuska4DBSHaHvzpy47TNoR/OQGfZ8dlNDwjuYnhELBCEZrmuLPtwTEjPg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796324295;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=lBDD0niXdhVbgxpg8PLKN955J51jdiKs+mVQPBVXQBU=;
-	b=0zdD5iL5rL/LVGudlS6DGCV0nQObdO1Cp2Q8zTJWQL8bqcME/sco2XmhoIJje37j8BR9
-	 ETzLjJvfB8qR5p8/wse7tIc3UR9bCA4kHWlJbtLlIwrhv2KfAEu+LL5AiZKieXIsh+Bzn
-	 EjL6AcX8J/DYpsDRqlnZZ+4bKTVaTywHGGp4JvJX6gSOZ+crPJFVKYLml0U1xS1R6OJU7
-	 k/S1i9iGotd6eJeHlz7xcuE4xu0eQp/JicMMgW+PxD13UakZfYgK/ozbExIA41tS2b1Vo
-	 kiANmHC2LVDrrsn+Sg+Nq9Mqf+UjzdmigHgaK3X32/CGPcaICv5MhfVNev9JBynO0rA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796324348;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=Viapf7Gqdgt1oCQ/0EuinAbhMpEtx3zr0J6RdO/aATg=;
+	b=oGhdK6KGjaIGZUIT1BIa8rmZ/ReRXINHHSgqUF+cfTmESCTFPi6fmDfmxzo0IYfXA1V+
+	 09Ait0ZeionB3qceoqv2IHsJ7MUTeXSt/laOJwAiu6CqxwVbkg566UHRR/7AIpnTS1KXm
+	 miesWDrufFCh0NHFeebWI5oDKmMWcQFGFhYsbG/0jy2Hf4rgrHOcdHFViFXfoTg8othy/
+	 C5q4i7Al0NXdiZkhqwOLo7iYJRsAWtp0UZIcSFfasAFYmlkkqK6F3Pu9pgY/hE1GI2h2k
+	 fq9KBNKWMtja4o8/E5VNz0DhVbjcTuhJ9IBOznL5QVfQ7cw6H+tEPibZO28g2V2lCQw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Th+3YZ1W;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.176
-Received: from mail-lj1-f176.google.com (mail-lj1-f176.google.com [209.85.208.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=nokia.com;
+	spf=fail smtp.mailfrom=nokia.com;
+	dkim=pass header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=HsFT9Xyb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.51
+Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013051.outbound.protection.outlook.com [40.93.201.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B2FF606A32D
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 18:58:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6B2FF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6956606A322;
+	Thu,  3 Dec 2026 18:59:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6956606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nokia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nokia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Th+3YZ1W
-Received: by mail-lj1-f176.google.com with SMTP id 38308e7fff4ca-3afebb70b8dso1044861fa.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 10:58:14 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796324293; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lW2MQ+asKPN0+zseX8fD+5NF7entRaWl3tfGKkA7PFcDjYU95dHFZyc7ZkQ2P14eb4
-         Y0I+/5equg54tFrXgsNvGJONCdwzHcUo/RdHbkIsmJxoianaTWF9ygRLuG/mWb4kJJ1s
-         BwsE4Lw6/E0oKh2gXLhazD8s1++xTbtu8eMU1VS0FoOBGL1cLDVhyufsSY1l421gd7kr
-         u4ucecWM/kpKnUPdp87I8DArQK90X8hDXq5tZPjB1lXsglps5AMWhbKpPPOKycyXos78
-         /DhJ7VFRzXNxUH7Ne1mZB0NE/SWafsqd4gbN3jbKtSS8YHuEqBlfUZZTJA2suh3ASJiN
-         rbng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=lBDD0niXdhVbgxpg8PLKN955J51jdiKs+mVQPBVXQBU=;
-        fh=HsB5lsqU6hX1Scp8b7g0aIWUPY/unwATF/Yhb8Ylqac=;
-        b=k3H9du0b7I1xGARwkcYfe+6Y1y6t6obLvgwr20kEbwabB2xJbfIWigg7geIvG86+5T
-         q+WXDatyTFhtQD0jAsxcN84MMedC5xc1YCZ546mRXUFfTJ5438lULdaoiLRRL1RH6afx
-         5o5CLnbYM0FlebDPXgTIkO42tHbHH0IrdOVSQNwjCTXg9cHY9Vq5VKFWf64+hVC9cUNL
-         aieFV6Er2FFCEzxNpNuhc+bGpa9v0bMl0VaDfQWBRTasJ4hO+JfdMJ+ENVDStIaMwYff
-         RjEY62seHyIEdxUcNDWE1+o/NufP9NLHdbn36sXFJPOIotPymIVrfcYxBM0c4PUDJVUe
-         WRCg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796324293; x=1796929093; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=lBDD0niXdhVbgxpg8PLKN955J51jdiKs+mVQPBVXQBU=;
-        b=Th+3YZ1We1SoFOZuMC/DYwfTGpDzoqmAtpbplQhIc8bQqBi0lVyse4NQMoExrUBHwM
-         l2DRRvD9Fy6kYyBSUluRLdWMqXoRalW/Ue3WRWkd31koOgyqmo+dcHqh3dYZ40mzPX+e
-         shhPvCTxHj47RKWhfCOPu48G88fMFJVFz7eRiw7owgExt1hY8DeOjZz6RdJWM8GcenUO
-         FmsNTNsofSU7G3vMhqSsnTYT0vtXQIj0N9OrYCSp5/e/HNPIJguV4a+hFldAbxjC0DUF
-         I45ecMN3/sH9AzUcE2+T7Bzq4loaNVV2fDt9mlPsng4JgXzegwBztt2jUhZ+iFhIjuLH
-         FJFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796324293; x=1796929093;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lBDD0niXdhVbgxpg8PLKN955J51jdiKs+mVQPBVXQBU=;
-        b=U865YrUNxgj1c4pTbuxgtRpACt0hmY5OZCUxVdlwhdXElKP53/6cbUsqIpTQTi74sT
-         EQ7XixTPJK1nYmUqhVUfEaYAK5aHhgqVubepCC327efO8s4NHUdryFCO4iUZWR+35MdF
-         j4js+YRP6XfBsoSHtNGfi02ORnJZpNzM8zd5vOIzMNHrIJCo4R+wHpb9YZzycTf+4C9s
-         6NL6xEOlV+KKd1KI1O24lpxZvmOtE2wIt+EuLe3b4A0JrovRKzog3MxLAk/U06oakKOE
-         j6E+RxlXqBHe+k9oHxdOPozqCq0xiXs4+8TYm1WZDSzvsof1Gv4qpAMJT0vVY81ZgpZp
-         qWYQ==
-X-Forwarded-Encrypted: i=1; AL+hErG8G3nga7TI9+REUUxf70z9JHdDtbqdro4XBhuVb+RNBIi5a5YmNycU/UmkHMjALRPQbVLSmSb71MUBuDU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/b4my8dhSd3xSDoX2Ka2aJ3kEMIXFZJNz7v87WGJV6PAT2UB6u
-	GqsgznmFGOAwAo7/JFdyaaKoPd3DKvOaFTvlZlddYX07Eath1JfCRbz3xHRMoizKFqo6dlL68zd
-	NzpxXVIX/tGXtdBMOlIao6DdCV+OZUgY=
-X-Gm-Gg: AZFdTZd+JxZZkUGMdnWv8wfJiGKAwUth13IHrDclJyAzGiEcc3tZM+dgYn6TuyK0WM6
-	REZqyZUSMz8+/WCo4PuBIZpdOTy/NWPEloYI5pTpQQvRRjf1Aj8OnajMNiyCpvkVhoTcgrDlvWF
-	gkfMaozu3Du9fMxhrjNFYqgIEx9RldHbF1sE9z3Q2/JSi5wBZmCrQkV/RATBsDmX9XfHgLzLZh8
-	3Y7C9Il1ZF63mSe2pMA19vqW7gWbDvf5hrCV0SBnlRg8J0z3FK+PFg9FCiIE95yoWOC0TdjXssL
-	OeUjEZLymfMPK8ZRMeVXdTZtYoSCtmFINKebwbQcwL7lrZ7wn/bMr30pegRNLU0pzkbR3yirVVs
-	lDzNwYhxONqcX+T9knAgSDRwAUi9XMsKL0rWWm76jx7EK9VZGFqDueDiaKSTHCVxFoI6GDi9T1h
-	nlHPgaE3Z+bQkOAEnW0JPXs5Q=
-X-Received: by 2002:a05:6512:2304:b0:5c1:4793:bf2e with SMTP id
- 2adb3069b0e04-5c1bc80ecefmr14003631e87.44.1796324292259; Thu, 03 Dec 2026
- 10:58:12 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=nokia.com header.i=@nokia.com header.a=rsa-sha256 header.s=selector1 header.b=HsFT9Xyb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=l7zp6TecHuGyg3y9fmcVqI5ckrJDmWeUofjVd71u4QmgEaz6bnqe2zDaR6cp4sZXMLBYQiAQceeiTZieP4ba9YUJYvHJyeH/JqExd1sPWSuLh3HzD6f+BSqn82h+2wgqdIqSQrlkFBd1KAl3fUU+aYwLTgnTw+JIiqEWKwY2/XoFZWL0QFP65ux9nlK+TgkFzK8SfVr+5kQGL9QrlndGCTFsRuJjCGYe0IYYVUV1nARMbXmH9RmESZeBufISuBFjhdviL7Ddl8b/5jFVCSarGmB8RJd2XgHS57mw0E3Q6jZqdSGoK0xBfAK5bekakhGeN5i2XLj9g3LIbz/Pc+MDAw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=Viapf7Gqdgt1oCQ/0EuinAbhMpEtx3zr0J6RdO/aATg=;
+ b=kMqj+kBHxuAKVl+2UdzTDlz7FLiGTgV+/Lx7sldBu3RxEAcNA0vuvwmW+uDi+sIa59iPktX8xtjX0uhmMJrPM9z9BekJieAceVnN4Ni5SdEiptobfH3gAiwx9veWud8E5MR7+5Hg/eP7VHxJqZdwqADIp5Ib/ZCr5YuGR+XwnRqfQRk65VjwaCtPl3tu94WxdUXFO9sgclWWqC6N0CZr7wrd1WsC/dGdLdxwGzdTpLgbBtvtLqrBpwBVI7COIR/unKnmt+Q8l76Es5YU4etLmoqYRUwufvL2lKy1P/jP9JQgFuUDY3JhS78IC3kRWdakuXHigII2TSrpQtMc6BDVFg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nokia.com; dmarc=pass action=none header.from=nokia.com;
+ dkim=pass header.d=nokia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=nokia.com;
+ s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=Viapf7Gqdgt1oCQ/0EuinAbhMpEtx3zr0J6RdO/aATg=;
+ b=HsFT9Xyb4nrUk88mRBslNW8C80Bhjq/4PGYDX5JoQxF/5/36HIAwRjonI8sF0zfzKBJDsQ9NA9puV34GavsJWpLKuI+ytWAB+Ib22JuIN3elhC3d4Ck+Z+ndd4Jzyt15m/fmj7C5v5+3dEU8cdJpLDRFA6M16a3fnaQnAZUY8dXGPfon0ww2T9oJF6wHIinRIIB7DyeRHxGuRidIol/ZHEd34PaBkngnN0QFJ/Bf1c43oGKZNB9HEkB7+IVpOhOBxM6QPVWypiTJh7KBClPHGVJrIAjAWwFmYIIWXcNiajK9WVS1U+qggRNcx6haOCtvJMD6TIWFxo1AeQ91mpB4yQ==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nokia.com;
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com (2603:10b6:408:128::14)
+ by LV0PR08MB11012.namprd08.prod.outlook.com (2603:10b6:408:331::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.12; Thu, 3 Dec
+ 2026 18:59:04 +0000
+Received: from BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178]) by BN0PR08MB6951.namprd08.prod.outlook.com
+ ([fe80::4dd1:e1e:56b0:b178%4]) with mapi id 15.21.0688.011; Thu, 3 Dec 2026
+ 18:59:04 +0000
+From: Anthony Pighin <anthony.pighin@nokia.com>
+To: Vladimir Oltean <vladimir.oltean@nxp.com>
+Cc: Madalin Bucur <madalin.bucur@nxp.com>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	Claudiu Manoil <claudiu.manoil@nxp.com>,
+	Camelia Groza <camelia.groza@nxp.com>,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-arm-kernel@lists.infradead.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] soc: fsl: qbman: flush the private memory before enabling QMan and BMan
+Date: Thu,  3 Dec 2026 13:59:01 -0500
+Message-ID: <20261203185901.1734264-1-anthony.pighin@nokia.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+References: <axGb8nky2QhSX8xx@lxl00025.wbi.nxp.com>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: CH0P220CA0005.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:610:ef::8) To BN0PR08MB6951.namprd08.prod.outlook.com
+ (2603:10b6:408:128::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,95 +102,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179621419306.2665116.9781888624264863839@skku.edu>
-In-Reply-To: <179621419306.2665116.9781888624264863839@skku.edu>
-From: Daeho Jeong <daeho43@gmail.com>
-Date: Thu, 3 Dec 2026 10:57:59 -0800
-X-Gm-Features: Aa3M54qFZJ_m9wOzYU2gG9ppTCccXHMmXKwZ72VVnNX98x6uhJJeeBhQLpmEonI
-Message-ID: <CACOAw_xH4G30o5_cq3BJP04o4sPBHk6jagUZRY_TzL3LJxkfHw@mail.gmail.com>
-Subject: Re: [f2fs-dev] [PATCH] f2fs: migrate all curseg types when reserving
- device alias
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Jaegeuk Kim <jaegeuk@kernel.org>, Chao Yu <chao@kernel.org>, linux-kernel@vger.kernel.org, 
-	Daeho Jeong <daehojeong@google.com>, linux-f2fs-devel@lists.sourceforge.net
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BN0PR08MB6951:EE_|LV0PR08MB11012:EE_
+X-MS-Office365-Filtering-Correlation-Id: 5063c66f-c075-43e1-b84c-08df516f7fe3
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|1800799024|376014|23010399003|18002099003|22082099003|261021123027099003|261026140227099003|56012099006|261102123227099003|261028144727099003|261022115727099003|261022075727099003|261022113327099003|261022105027099003|261021121427099003|261021135927099003|261026121527099003|10067099003|5023799004|11063799006|6133799003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	OkpRboNdI+fbXPbb9ah4Onf6gdaWO/4iYeGIUwm243/sBwChpGlg4ubav2tq1wliOJFdatCxF+6+fJeViN16FDzpVcz2Vq9zpxJMrMEgnlxnSmeFLxGVNPuujpZx9P5TyITDRJ8NCRDXCKk7+3DI8bgvCna/n+Fn5Gcp69HdIvobBvajHLxB2z1DYy/5HuLc0hxAWZLydDtpFssRZX5yoiyTI+emjVqhHsv8zS9liKNlZyzXH1m0YB4I4LyxlzaEq1oVKpyfOLhlV/+YMUWUouxOtREv0ZOr7UPaquzq0lr3UrikqpbnNPZGZE625Yuncj7xVvi0kfMEl3CPI2A68sEaOHjQygEb2zjjHgmkJVVD/GjNfuUS5Y8ZyJJ+CN1SPIWV5vL2DeHhdcrf2lu4khLGqFq/501JLvynV6DA8hbAy3dqCy8/il43yfOVzSAdE8PwstYSAh04hOM3Q87IYupgzDt6rhhwclLLiZcKVPChYtkHbLyHbvGEKKyjO2zzS9zl/OWvuJcDDMiTDa8ZovfsJaELo+JqPhiWKOS3cLtlQDcljm9CeWlLx4Pu/6A6gmHW2S/vm1SjC+UKCCexpRxEouzk94XLKwWr3TD0CyzkUx4Mgw6uWYm3KMhg1pyeQDfcYXVBctJOjwW1yN9mhsvBZZi99HbtMOov6F+TjKk=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BN0PR08MB6951.namprd08.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(376014)(23010399003)(18002099003)(22082099003)(261021123027099003)(261026140227099003)(56012099006)(261102123227099003)(261028144727099003)(261022115727099003)(261022075727099003)(261022113327099003)(261022105027099003)(261021121427099003)(261021135927099003)(261026121527099003)(10067099003)(5023799004)(11063799006)(6133799003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?qeZOkWETCq7h2wxY4EgRW+FkNItvofTrLiLiSiRs/MYDk2NdN1J1hTMbYzwP?=
+ =?us-ascii?Q?S54zzTlvQRF+uhqq52Qce7+pYPAGSe8HERB9Lh8AhhnpDMGPHM4UUetliO+v?=
+ =?us-ascii?Q?ShhxQSOySVvj1aHN46hm1vpgBr4uTYk1saTdlcygpd+e+LMxLWT9eW6ZMQJ1?=
+ =?us-ascii?Q?/8k/ZaHNNxzHEQupSHGev0IuUAEc7YnQBp9tFVO5smciELVV3nL2fbB/IqHV?=
+ =?us-ascii?Q?t5O6nPxXkOrk5mzqS7uGqFmfAkKs+nhZgNO22LsiYSlLqOOcPKigDo5KPcsT?=
+ =?us-ascii?Q?tXOurrOrnJoEy0K4dBs5K+0njdD+9LXM2q2XozWfwYumh6zyLUVtk9sxQJZ9?=
+ =?us-ascii?Q?JrczogDXv0z9XBXbwqWSTHLER4VCyq1U6X6KyjdlYG6gj1xStEkNF4UxKOfl?=
+ =?us-ascii?Q?N2ZoLq5xnHicroYi4vGLa8k6yKB6hVOEqdpHlQk0kpPQicd+DsR07njfiIMM?=
+ =?us-ascii?Q?AnzSxOOPeACnfQmvnIJYikoyNpg4DNF0MGZ/wacX3t7Jca8b7rTw2iileURU?=
+ =?us-ascii?Q?+f2McJ6wJ7Yj45c/a23HX5AIP6K3iaLlQGuY9mTu2VPmxESojAASHj3brFaI?=
+ =?us-ascii?Q?/iKJ+mmfCFzHEEUPa9HWv2vJof6bHkBTSk6JjiGNXhAj3+4JSHKAGyaXjSTe?=
+ =?us-ascii?Q?mfF5kXbaEa0mwAwTB5A6dVfrJ2kxtR6NOtMGNiu8Gk6yJKgAdBmPQ15ni2OI?=
+ =?us-ascii?Q?B664GzdHWEGiygwaoMFAArbtQcisJ/Eok0Cq7h9hIrvQ6UxCK0MKg7WG2cE0?=
+ =?us-ascii?Q?YYI6cfyYzctd2N5y3+QVeOSt03EhYciKxJTamA/WnChdQCOyQBjh+pymcXhe?=
+ =?us-ascii?Q?9y0lOEkIW3GgssHse0/CV701JiRiIpFdxqGZi9lKXd0Ip0CawZqkAkVfwv96?=
+ =?us-ascii?Q?MEnzpBMdfCCuTYNXyyQKDBXnTRC4xPmufQqBTHhZnCzdLaWnw638+ff2dgsB?=
+ =?us-ascii?Q?m6HHtZPfciYTzDsSH5hAQRQVcQdb6m6FVvzyz2Ust/KoDkwgVpqO4NC/RWyX?=
+ =?us-ascii?Q?xqgVLzB/ywVVDBRbJbwZITAIudYQcPxAqdR+5aQQn7FsuUNiE3mNC96fa+Ew?=
+ =?us-ascii?Q?YFwjZ/itkEXmVy+GPF+yjUiUJ00jyc16BjlkfJRxZELAAd8ZHmJBJDKm/g6W?=
+ =?us-ascii?Q?g9TKo/Ha78zfkjn4RhmcR7HdAmMp45Qd2hy/C1twkqs2ya4HjgNLkbxuMzm9?=
+ =?us-ascii?Q?PzUhyeWtwrBomrZm8NXLoCeU/memftCd3eybh1HdaQ8I7FTrpKhVxgPTq7Na?=
+ =?us-ascii?Q?xlEajguFHYkrft6hXf9xFPFtxx570wCF9v3h5K7161Xdfz7bFbERfsSqWUXO?=
+ =?us-ascii?Q?wtEiUr3Juk2D6iFE6S1ZXLuZBNoWsPQXLAHE3h9MjtmEZBAinbzWO+AiytPV?=
+ =?us-ascii?Q?mieI80rVeILK2fFGXv0gSkkIOA4xMRF1QghdrkJ8Jfo61NsA2WsF4gEU/Rmk?=
+ =?us-ascii?Q?mCbh5KSJGpn482p9drL9aFrvLnjWKACOUHBhz3lNRINhdIcrXl8tuyZwWqUj?=
+ =?us-ascii?Q?18ZLrZv9RZIybhtE888mQwiE3xZlv7fPfqwlOp5uzziTMwjFA22MWL6bKQec?=
+ =?us-ascii?Q?pQdwrjRMmL2ty9rbwCRjnDKbMK9ruSV5T1CRIIXRkbESnuEfAGFGwY/LeC2u?=
+ =?us-ascii?Q?K4n+FPzWEn5hfRq3CgmF2QG2bb7NXPwiOuZdtX3W0GD7PO0f8LHFkeyrWQaB?=
+ =?us-ascii?Q?fkAx0ZKCHKWVFqIruD38hPephrvAGicgjRiXldpHz8ijm4kas29EbIRTc3fJ?=
+ =?us-ascii?Q?UkU9nA/ER7fbmt4k4gclPgH/E8QUzpk=3D?=
+X-OriginatorOrg: nokia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5063c66f-c075-43e1-b84c-08df516f7fe3
+X-MS-Exchange-CrossTenant-AuthSource: BN0PR08MB6951.namprd08.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 03 Dec 2026 18:59:04.1901
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 5d471751-9675-428d-917b-70f44f9630b0
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 90d4p9zno/tI+DSD2OrchsV4I/gfehE9voSAZO2Tq5yRHxqFDHl7yba26NgooRbj/BoCihVaU65hgicFvJlsrRwD0hV8ppRxl9lCACmVEg4=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV0PR08MB11012
 
-On Thu, Dec 3, 2026 at 8:39=E2=80=AFAM Kyuwon Cho <kyuwon.cho@skku.edu> wro=
-te:
->
-> The device-alias reserve ioctl moves persistent current segments out of
-> the target range before reserving it, but leaves the in-memory ATGC
-> current segment in place. A subsequent ATGC allocation can then consume a
-> block that the ioctl has marked reserved and corrupt the SIT accounting.
->
-> Iterate through every current segment type, as free_segment_range() does,
-> so no active allocation cursor remains in the reserved range.
->
-> Fixes: eae3faf210bd ("f2fs: support dynamic reserve/release for device al=
-iasing")
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> The issue was found by an LLM-guided test generator that we are
-> developing as a research prototype.
->
-> The reproducer mounts a two-device F2FS filesystem, places the ATGC
-> current segment on the secondary device, reserves that device as an alias=
-,
-> and triggers another ATGC allocation. The mount and device-management
-> ioctls require root in the initial namespace.
->
+Hi Vladimir, Madalin,
 
-Hi Kyuwon,
+Thanks for the quick look.
 
-Thanks for the fix, the change looks right to me.
+On Thu, Dec 03, 2026 at 07:01:13PM +0200, Vladimir Oltean wrote:
 
-The trace below is from the reserve ioctl itself, not from a subsequent
-ATGC allocation, though. f2fs_gc_range() skips the section of a current
-segment, so the valid blocks in the segment of the ATGC curseg are left in
-the range, and f2fs_reserve_device_alias() adds the whole segment on top of
-them. It looks like that is what hits the f2fs_bug_on() on new_vblocks in
-update_sit_entry(). Could you describe it that way in the commit message?
+> Technically here, dcache_clean_poc() is sufficient, correct? Cache flush
+> is what we need, not necessarily invalidate (there are no subsequent reads).
 
-This commit went into v7.3-rc1, so please add Cc: stable@vger.kernel.org.
+Yes. Only a dirty line written back over data the hardware has stored
+does harm. Clean lines are never written back, and the CPU does not read
+these regions.
 
-This doesn't apply to dev-test. Please rebase it onto dev-test.
+> The major difference between QMan and BMan is that bm_set_memory() does
+> not do any memset. So what am I missing, who dirties the cache lines for
+> FBPR, and why is FBPR even mapped by the CPU?
+
+In Linux it is not mapped at all. The regions are no-map reserved-memory
+nodes without a reg property, which early Linux places at the top of
+DRAM and keeps out of the linear map. Before that, the boot chain runs
+under UEFI with all of DRAM mapped cacheable, and on our LS1043A board
+the EFI memory map puts all of FBPR and most of FQD inside a 32 MiB
+EfiLoaderCode allocation. Cache lines outlive the mapping that brought
+them in, and the arm64 boot protocol only requires the kernel image to
+be clean to the PoC, so nothing ensures there is no dirty line over that
+memory when BMan is given it.
+
+I have not caught such a line, though. Counting the cached lines of each
+region just before its registers are programmed found none over eight
+boots, three of them power cycles, while a control of deliberately
+cached lines was caught every time it ran. I have not tried kexec, but
+we have hit this without it.
+
+What I can show is the consequence. Forcing a dirty line over FBPR to be
+written back after BMan is enabled makes BMan hand out zero-address
+buffers. The field hits match. With an out-of-tree check that drops Rx
+frames whose buffer address is zero, one board logged this burst at
+boot:
+
+  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=97, status=0x4
+  rx_default_dqrr(mgmt): NULL buffer! format=0, offset=256, length=342, status=0x4
+
+Only the address is zero. The offset is the usual Rx headroom and the
+lengths are real frames, so FMan received into zero-address buffers
+taken from the pool. A zeroed PFDR would have cleared the whole frame
+descriptor instead.
+
+So the BMan half rests on the same requirement as the QMan half. Memory
+handed to hardware that does not snoop must have no dirty line over it.
+
+> Note that out of all 3 DPAA reserved memory regions, only QMan FQD needs
+> zero-initialization.
+
+Agreed that only FQD needs zeroing.
 
 Thanks,
-
-> The decoded trace is:
->
->   WARNING: fs/f2fs/segment.c:2669 at update_sit_entry
->   update_sit_entry (fs/f2fs/segment.c:2669)
->   f2fs_reserve_device_alias (fs/f2fs/segment.c:2759)
->   f2fs_ioc_reserve_dev_alias (fs/f2fs/file.c:3861)
->
-> With this patch, the reproducer completes without the warning on
-> fe6ff8d5d675. The patch also builds on the current F2FS tree at
-> b61a029304bb.
->
->  fs/f2fs/file.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
->
-> diff --git a/fs/f2fs/file.c b/fs/f2fs/file.c
-> index c80dbbe76f8f..ebfe010fec43 100644
-> --- a/fs/f2fs/file.c
-> +++ b/fs/f2fs/file.c
-> @@ -4111,7 +4111,7 @@ static int f2fs_ioc_reserve_dev_alias(struct file *=
-filp)
->         f2fs_reset_gc_victim_resource(sbi, start, end);
->
->         /* Move out cursegs from the target range */
-> -       for (type =3D CURSEG_HOT_DATA; type < NR_CURSEG_PERSIST_TYPE; typ=
-e++) {
-> +       for (type =3D CURSEG_HOT_DATA; type < NR_CURSEG_TYPE; type++) {
->                 err =3D f2fs_allocate_segment_for_resize(sbi, type, start=
-, end);
->                 if (err)
->                         goto out_gc_unlock;
->
->
-> _______________________________________________
-> Linux-f2fs-devel mailing list
-> Linux-f2fs-devel@lists.sourceforge.net
-> https://lists.sourceforge.net/lists/listinfo/linux-f2fs-devel
+Anthony
