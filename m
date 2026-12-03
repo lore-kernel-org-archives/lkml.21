@@ -1,103 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293052;
-	b=qd7VTl0IQrUY+0DClHgkPOEVJkLIl8pydvjRaNcV2mmD1Hja015EiYdKouv4GTvMJujz
-	 6BGzdxQX0oP9VeLwEKKyXsQPbSG53+dkYEivYqz6bU+uHES4Jq9t6HqGOP7hk7ir9jWPk
-	 AuV3BCatRU6EWKRd8IaUey9fVRdOUIc0v9C+y0pKf9cdlM+o5nR+rF6t5Pw37HCnAJEQn
-	 sa1rqMICueBtQgfsZ/jn2Nsqs12TJLyqV5URFqfGUp6FHggxCcDfyoiQCjNVjxXQ1sX6Y
-	 a/xrAEwtC4VlX3VXViX28JCZcPm87mcnMzaXEE8Qkyh0j3WntzgXY7kS5PtFwyPpsHw==
+	t=1796293057;
+	b=uL2hSZdSGgVuugEkHxsJU4AvPinDmW65z87FIPlS6awhSN00i/Bl6p/n1ZnMN71SAEe4
+	 zl7HcZGZ1RniFcpiO75vgJrxQbSKRIi7eQDk551vTXjoGZmAlTYvBVYUMgdiT5sw9cvWb
+	 7A1ng0PEfky2X01E8CXIBfrsLYSuTtwAtKOx6dNLfBZF5OXoXi5866pbWV7yIgNTRQJrD
+	 MY6n5mO8+g+YvoWW+kFjcNpPUk6OkQ4Og0+7VMQsm7dJvvZvUeDHyfWjBSRwms53dnMFn
+	 jZztIjm/g6wFX3VEeMEuHP7MEi3qcSvWRmjfZqm+BOMuqHdv80RB/eJiGpd4zbWKypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293052;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=H0nSbS9clLuVbe3/geSfjabgQQm5kGNGXHpw9XyvZo8=;
-	b=5niU5F6gko4VPe0nlRCwDy05zpFihUPGQz58oLa52O0+KorLWvRp8OqSaelqijZFiItd
-	 x69vYM1lCn1TxESNaHeR7A0/bobbSwPajfOMJnsLxNX/HceN+cbCi9yWcqQuXK7WHDTu9
-	 F5khuj8OgzWNGGClVsfrMwiz2Cw7neL+FM2InoIBWmAZxQB0cO1xhUAvfL3dT+ycjdXis
-	 PLdL+rD/7hbchi7WprTLDziUthetM3GPR/031V7iJIUduOR1j3U+3AggBYKKeKTF+1UxJ
-	 tPKOPD96ak+QLLWhLrsu8ybyzMPyha6ScmmoXAWln+Ovk/7N6K9z0RRMGgUpp07/IyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293057;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Yx4YayY/jqj8OxVbohzA51uqlXlR9FrSFLXZBo5iauA=;
+	b=vgZZIBQg831zEJBJfGfELOL9Pdw3xXrjUgrONAtIqilwU5c8qiUvQf4kMV3er2lLK1H6
+	 d84oh67qHFXHybMK4bkAMePsb4UnjeFNhGQk8h/5FEw+AjHYOqL80hgPJUdPVWKLtqljt
+	 mWDXQthutap+p6CnUDDeumCbiUvKI8nwnARZ5z+AZq3sOz3OtZJt+ACkrk4OGLQcguC3J
+	 uYxVuLLOqJ2kDcs26TjjL+yHE9ZKgrYqSh6CZMUbWL5NdjiA4z0uu4/O5d2ArqIhLH8R/
+	 T59ZCGmjsX5rKxsEKanpms/qTH94rVg+6fLA9zuJ83c0mBfLJHQ6/5btb3Usr//5jYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=HbajHw3J;
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlozK7CN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E867606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:17:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E867606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 170CA606A322;
+	Thu,  3 Dec 2026 10:17:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=HbajHw3J
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38747f42472so452245eec.0
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:17:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1796293051; x=1796897851; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H0nSbS9clLuVbe3/geSfjabgQQm5kGNGXHpw9XyvZo8=;
-        b=HbajHw3JBJ59BN1O0mSb/ZwtDEfPoojdlgb5e9ZZClP1sfIPuIr+2hqPkBXa7i8Awc
-         /9WsnEw4+s+3mGUg3s5P+0fbkpqZrT7iglcCERHpTJigNqjxdFiBkEMKhwIxRZTpZVc3
-         ksRFZuC/YXrjypeoLVLWVsFISYj/xe3VaOC0Q=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293051; x=1796897851;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=H0nSbS9clLuVbe3/geSfjabgQQm5kGNGXHpw9XyvZo8=;
-        b=rwUpvXMGD+6pFOer5acAjQKBsfJefrY/zaxhT7DAsXHSMF9WjKURwqBmmdhwrKlAwI
-         VQMyhbRq4jtu6cTqko1zcD4tAoFmxtWE/JvCjEeLIug11F7rqS3s1JraeV7QevoKmlUv
-         pM3MRTduccnRBO0ap1MAAnR5AC4fg1SiUXWd6/I10hs5K9mqDW4XPMJnGUQ+IID9OpAe
-         bEULmudV4zR2SfRYAdnbvZX4LgsmpC4acY3JpMyYAbKgyKn2ZavthRy0MA16iFunsbf9
-         USeDNnTdV9w2y0oJA58dy9nBJ1dD9MkHCpmdCKW1OERqFN3howam2CkJAT7oQkEhwtP7
-         8xHQ==
-X-Forwarded-Encrypted: i=1; AL+hErG6NMIfkcqBBEZgvAP5o9+wZA3EOlWzl6X1edJlTxVhs2/37pgzIiPMPktGg6fMZPfFZQt1Aq4WzTlMR/M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z86xxM/t7Zz199LdCCAL3YgYzhl+O53qaOY8IhIJuyJBHOCfTRr
-	ChmZPzbhIhQ7AjsPN9NdtpUkhyhU2wcAlzr3i4NiPxhKTtrGFUEqx88yIzFPKVSGZg==
-X-Gm-Gg: AZFdTZdZXcJe3TdAap9JjHbp9aWNsjkk0Dnif8dBPbKcp+y7g2AR3m+C8Bucjem2t6q
-	QtDms9J5Ax9u8HU998oDt0v4CpZ6CRgYkjV74wFaqslPEZD/iJw4XI5Nd5Zel5SnBC8xobRg9ul
-	0HTU5YmfxWZJ1jEfIt1lahB8gHHxlz03rBE3Ss/FL21p2c99sF/SD70ychkG1U3fr6d+vAbe7Mp
-	P1Uzf9Oxc3nFpiYakrVATkc3CIgR86NfWj25lrE5aqItp+fJ/efo6adnRoqMHUc8JQG046GcqxA
-	DJKcbvEp/M3AGBUz0aDZq9QUv6/oIoLPbKOmeqff421W16Yb5cOuGThi4jkI1/snG/OEVHhijoJ
-	cpKYB0ztE3gF0XPY4Qi7mNTMPmIx4JuewmG1tLC7p/pesmZJcVX4/RsuwMuI30iTjalm1ykuK3P
-	1B916WSx3HqaO6J54VVBvpETzlWHbdukbqj8fC4IutADQZmIpTaCZwsW587lywzBF+eF036UEMc
-	YP8XWpX+LHNPE2VAiBRtlLOFK8hdsaVH49c7T8KiovJL9FQfg72AYSLlCocDAdOSZaDGse7LqC7
-	bYoeM7aMcdppVfnsj8R+pvhd5Mo27KP/CtcmqrmtDr3zOS3JnuWNzDoz4hqSQTKfswZ9Zg==
-X-Received: by 2002:a05:7300:3a94:b0:387:44af:35ba with SMTP id 5a478bee46e88-38744af3881mr1275566eec.42.1796293050573;
-        Thu, 03 Dec 2026 02:17:30 -0800 (PST)
-Received: from google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-386b9bdafb5sm94366079eec.9.2026.12.03.02.17.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Thu, 03 Dec 2026 02:17:30 -0800 (PST)
-Date: Thu, 3 Dec 2026 19:17:23 +0900
-From: Sergey Senozhatsky <senozhatsky@chromium.org>
-To: Chris Wiseman <chriswiseman@google.com>, 
-	Barry Song <baohua@kernel.org>
-Cc: Nanzhe Zhao <nzzhao@126.com>, 
-	Andrew Morton <akpm@linux-foundation.org>, Minchan Kim <minchan@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Xueyuan Chen <xueyuan.chen21@gmail.com>, 
-	Xueyuan Chen <xueyuan.chen@vivo.com>, Brian Geffon <bgeffon@google.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, Sergey Senozhatsky <senozhatsky@chromium.org>
-Subject: Re: [PATCH] mm/zsmalloc: remove shrinker
-Message-ID: <axFBO2PYHbKo83Vq@google.com>
-References: <18ed2967f99a2eff.3137322e32332e3235332e313736.2c2157.0000sendgmr@google.com>
- <CAGsJ_4x9SGBQCy=kghFJRJ+06__kDcFvJedKLJ22tUYiNJOg6A@mail.gmail.com>
- <aw_SotsMY3wHiNcQ@google.com>
- <CAGsJ_4yuP2KhSnPzn00h9qDSjqTcs=QXmQvCbNWUPvSF9ezaVw@mail.gmail.com>
- <axDcRh5HUDWJQXfe@google.com>
- <CAGsJ_4yoogQHpxGigawTfMPEKL_A6OkfEfsmJHzDHLPS3FCUQg@mail.gmail.com>
- <axDhwDyXvP7jRmoP@google.com>
- <axDknU_Jp0asc1nS@google.com>
- <18eda4bfd6c242a5.3137322e32332e3235332e313736.202733.0000sendgmr@google.com>
- <axD1mD2liCtT5rfN@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=MlozK7CN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBECF1F00893;
+	Thu,  3 Dec 2026 10:17:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1796293056;
+	bh=Yx4YayY/jqj8OxVbohzA51uqlXlR9FrSFLXZBo5iauA=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=MlozK7CNRHB+mLy+pXyxVMgz0FdGnSCi9vnWDffKkx6MNXRGEU3N/C4eZFwcOQ46M
+	 edmWisAT1nNckek19xm/J8SFZWPqF2QSq0iS2BQL+byEBpUbw77AufmODFqcWOPmUk
+	 BJOhsaObwN1B9F9iPAGXAT25AP46SkGpdJAdr3XGFaGGKk+7a6wlcRkQrFZhd6jCca
+	 pYVp2ekcrPt+5fSbh6Xh9z2kkfNHub0Ict+ItYmmkDDXK7IewoUHi1KysHmWshpxf+
+	 LrbmWNjmRy8ja6p0GNot22wVxIY/8QFaP3bbzNBOFLUToMNhIVV32EiEv//RzvdJo1
+	 Z2Tko/43dVCRg==
+Message-ID: <40c474ed-1b2e-41d8-9729-657414e523a8@kernel.org>
+Date: Thu, 3 Dec 2026 11:17:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,17 +51,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <axD1mD2liCtT5rfN@google.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] memory: jz4780-nemc: publish drvdata before creating
+ children
+To: Pengpeng Hou <pengpeng@iscas.ac.cn>
+Cc: Paul Cercueil <paul@crapouillou.net>, linux-mips@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260616005713.10474-1-pengpeng@iscas.ac.cn>
+ <fca00776-1a15-42ab-9c0d-dab0911788ef@kernel.org>
+ <20261203035213.66415-1-pengpeng@iscas.ac.cn>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <20261203035213.66415-1-pengpeng@iscas.ac.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On (26/12/03 13:58), Sergey Senozhatsky wrote:
-[..]
-> I think your patch will go in as is, no need to rebase, the remaining
-> work will stack on top of it.  I guess we want shrinker replacement,
-> just need to figure out what do we replace it with.
+On 03/12/2026 04:52, Pengpeng Hou wrote:
+> Hi Krzysztof,
+> 
+> You're right that I combined two different changes. The children are
+> created individually with of_platform_device_create(); that doesn't
+> set OF_POPULATED_BUS on the parent. My of_platform_depopulate() call
+> isn't the inverse of that registration.
+> 
+> The drvdata ordering is separate: a child can probe during device
+> registration, before the parent reaches platform_set_drvdata(). My
+> evidence for that ordering is source inspection, not a failing board
+> test. I'll drop the teardown change rather than claim it fixes removal.
+> 
 
-An updated RFC series is at https://lore.kernel.org/linux-kernel/20261203101411.3609533-1-senozhatsky@chromium.org
+What are you referring to? Half year old email without any context?
 
-Not to fork a parallel discussion, just posted it early so that folks
-can start testing it.
+Best regards,
+Krzysztof
