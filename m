@@ -1,116 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.158
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796292870;
-	b=fzw+/DY6uaQ77F+qWYDzdBy5TKiesWcH2LQzx3Ez/rcp63N69AEI7SZwux4Rlox9AkSk
-	 FQe/8An7+GYfYNtD9gp9okzVbwCGv86Lkvh+FGikDbNFmdbu5CfivWxaFox0lc8vXjozr
-	 9IzEA9wkXmGA4FlmDt09qM/zcwW3XiAWWvoF5fWrhRXHFDHAcRB/I3os3UyS7v8LPJwsc
-	 qo1TT2haJ8bsm7roF4yKC9ibyGz9WXDZIuyUtbzad7AlYQG8eD1knJGBmWv/8/5M9u1G0
-	 n2+pLVibTMKpFQsbD5tOLr6S+ow5jS6nmklCZq8+kHFJZgsZPiWydDBqbItTXCpyD6g==
+	t=1796292872;
+	b=5BCRMJsnKkoKYQBEE7K188O3aQlIHnN/DPyTMaqwdmlzkVWLX7evBNAi1t5v9Sp+X6Wb
+	 PJ0mnJKHLk/cacLLkWVzKhCDkxCuzi3/rjhGl4WXjMzQlEC5wmjk9ain2W03lCEpR1QEB
+	 uTFLgTvF8QwTA9qV1uKz7ufZz9E15qU5eEL6caBRfkiXK+mYqzaLEWhw3pjQ1tcMjsHXA
+	 GpDzV5rJttkjRtPyQIqf3qJXeqjmkOjtWfUNMFCA9lCjy43vsPHWMUO5tHe3oRDmq76zW
+	 ArlS1eA/AXapp38bw6RiBhCrEaqBnLL5ttYB+Sm1E6GaKHo2peW6iMbGwra+PbbEogw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796292870;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key;
-	bh=Pdve7kqK3Zqk9jFOGi1Qoat4FOkLfCpWsZURFRkO1Cc=;
-	b=JzaY7b/FIwvXw4XGxCc7jYaGbdlf7ydRBnpr6JnqbZC7JRSH2fgKKgoB/+sigP7T+YFm
-	 +e+RWC+WOsQ9Da9sWyrsVaFccd+CViUQLoHD5JX0BzGlZo/Wg+AYwFrTj0BzkgA8zW7Ep
-	 34QGFXRUw3avOiQCG+zUxjp9L/Pjkl034u2dRXghVMexrR2931W2Pj6Xb4ex064lDaXYi
-	 FB64NMUoqSg5KQ+TfhO9Emk2tQEQ6f1PbI4le1W1kCI3cAitxOzensSnIl+DLSKDayeON
-	 bLr4cvSu7mveGTVlyXF8XNUnH1Vx2HlufVnwJbgTz6AkNPwyXagONDKsrWErJ7dJl1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796292872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=AM6mD56b8+clA+AOmq3E1SVFB+KBdL7g3+DeoLkCGQA=;
+	b=UgtBmRlE1Y740jnOMYsrWh+3VRBVWNcPwQjEYdZR6OR6802ga14U7Rq8MU7Tar+AbzdA
+	 P+zeDRw3LysOVUSMDMoh8+fIZgMjwaQCrpo7faETH4sbMceIGDJ7tIC76N3NAh0EmeuX5
+	 kJfs/WP+tuHivKtZNV8HFWWel+ADHWieThxkLoiRJiBPm64qsBjc373ZWre4mjSA/Yqfr
+	 YOznr+OPgnB8//n1KVXM6UAV81yl6UFi+mOI/X5n6t/13IdG7rtcmN4Y8eL1JsJTzTNMr
+	 7r4p6/6D5466b93xJd+GZlA++06C6Z89ZCUpj6SLgM7drGb2U2YvjW+TyXVuntvGzUA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=jannau.net;
-	spf=pass smtp.mailfrom=jannau.net;
-	dkim=pass header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=hMQBKv2M;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=wPOTO6LP;
-	arc=none smtp.remote-ip=103.168.172.158
-Received: from fhigh-a7-smtp.messagingengine.com (fhigh-a7-smtp.messagingengine.com [103.168.172.158])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=chromium.org;
+	spf=pass smtp.mailfrom=chromium.org;
+	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eww2kZ+i;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59D6A606A681
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:14:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59D6A606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=jannau.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jannau.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B4CF0606A699
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:14:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4CF0606A699
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jannau.net header.i=@jannau.net header.a=rsa-sha256 header.s=fm2 header.b=hMQBKv2M;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm3 header.b=wPOTO6LP
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 6FAE31400181
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 05:14:28 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Thu, 03 Dec 2026 05:14:28 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jannau.net; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:message-id:mime-version:reply-to
-	:subject:subject:to:to; s=fm2; t=1796292868; x=1796379268; bh=Pd
-	ve7kqK3Zqk9jFOGi1Qoat4FOkLfCpWsZURFRkO1Cc=; b=hMQBKv2MBFgpDpuKsN
-	2GCzRbUM8aa4wKSLMKUQfkpSq6xog72QmUtDdDeGyvH/X6VDNjC2O0JKWREfNTyb
-	9MNZiGL71cUuhgUpgFsX1w/s0JITA8mN3DwReg9Gq8yizqMCm5t2Z7zE3I67+lcy
-	+Hn2YKwSoN8AHCo3kJWAt9+XbHigLh7ElhYXrEcFPrXcbyBcV7Sqq0hE/iR+ZQly
-	9mG1hgl7S1porzRWbdRtOuxhRlAW+mbrciU3MxyvkXg+BojTcMRvyN8ndUA4baG+
-	MtFKK92nhno0AiMKHGlajvqABZjdykaLaRSMFDMROlaqykMcQsvahOrPafad5ngN
-	yoVA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:message-id:mime-version:reply-to:subject
-	:subject:to:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=
-	fm3; t=1796292868; x=1796379268; bh=Pdve7kqK3Zqk9jFOGi1Qoat4FOkL
-	fCpWsZURFRkO1Cc=; b=wPOTO6LPF49MWv2Ac1Bfc13NEZHB/q6MSqsSMk5L1hsI
-	aPhwRlguZ+YyNoRfHI7BdWh3JHR2r+XiZ9pJa84DkwL/HwPf8VrCS0I4Q3N8ZuI1
-	Sb+btrvDKv5kgvDgVFr/NBm7WJ41TMMJ/s/DMP87oaSxcwZKcA9Dws4FxEv4cLP5
-	gEL8MPK8DpknzBBCQ0oN4dhvotdBjc2+6wdTfHdjalu66/OjdfZn0UAq0EZqmds1
-	LmYo7/6DfTHoKBSGZ0xQBD7CPa+6SZO2KjuP0ku5T2wx7LiTuYlBsJKse/s0nwso
-	6uCAJnRT7oj3U9wi7HcbJLZrHCmy/vcXem/UWlAvKA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jannau.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1796292868; d=jannau.net;
-	mf=PGpAamFubmF1Lm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:EIH8ai4M5yKqycfUXRVJR2FZRFnUGWmlXDbeqeOC4PPFZnC
-	ltrUf0GXiNoNf1vyre8CoYPKsNSqdW18CN2Ob2lrWQx7ZSs6KxOaHGpwCcIKJxZw
-	kVL3XMhazB43Y1djzaSCVmjCT5rgFif2FWmnUtZ/W6gfiE9Un+scrCzsoltlEtBb
-	+ejKQhf1qly/vKdyHOXGEK61qPkdjTWOA43vCNFRAo39yTmceyQMd2dv0UYidEyB
-	kEIJC8co0ZGD7VlR8tJJRqtxWMejNTnvleAmaqOM2tFRYLBSGC3v4kMpa7xxJMTg
-	j251RuQ2+HfUovVoZd058iEpDcRcBcfK52481bQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=10;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,message-id,mime-version,subject,to;
-Message-Instance: m=1; h=sha256:b9CDHx1X73PHrgfQG+IXgiYlVo8p37D9vLj82s6wkGk=:vFB8E9YoHurhx7vzDAbn1eLflZIKGuDx4XGz8sQZ3LQ=;
-X-ME-Sender: <xms:A0ERa2pFKt3K-b7fnUpW94o-AWnewz1vqNM7vDUl3nBl7wryvs2N2w>
-    <xme:A0ERa10dOExHe1mljlNJXpAEkhVV1Xqz1TpXEv1HrbwLvq0z5QIUNAYE4iXQwp5v1
-    sZtyDYdoaa95ifJ9VfXw07Hz4fHrAHnbZpYZM7KPWK_TTOIxMFIMUAU>
-X-ME-Received: <xmr:A0ERa7r4vHpafxifrSdjroRIgUX1UViheptoJviZ0VXvpGePjOOB3yt_tOBPmfblJYwmykWTLkkjiAk0ytEV9oNQgG29oUiumU4lUg>
-X-ME-Proxy-Cause: dmFkZTEaoX7j+fKRCaYpeYFrgytZHFTR1/SwYWXiK8CrHZfij9oSpjBjZ4o48OEGFZgJ2A
-    GSjoIy8gnWSHl5FTn2LAv6RT6lZRIpx+d3lvP2dZrOAHSLP6PVxOQuFmxpo64ObT2e9xKM
-    e/cfV8JwcL1Ak7KWJEEUY5vsLnuc5u7uge0JELnpU8+D9x9/te8zVyakeM6CrB4XViVx9h
-    YNXEpBzpTSBcipznli/ICgR3eE93zs9lJCODfaBxsiVw9ma2BcPOUPQf3+sLq2yZDIDkVo
-    qIYeoPBh1wQeChDOTSPhPU6jnbaei+hT/tbpjiJ9DNC0+5cCrdXdpFZEbvabTYJEobBdDi
-    p2ddf/37+lwuBT6JJNyIm0fSL3oWm/B1xIDrF4C/RP5S3EaR6BC0ChMcFnc2/nW8PxRvyw
-    LolM3czKcrPXMZ1dxb2T8ibXXM0leNrX4PJOz0Xz7gziYa0V0Qqx18PGfFviC2P4f6Wxcq
-    pCpHYMKrFkIWC/ZdB6ZJmYAa+Qs+kcpZ0whJ4fvmO+KO0y7AxnYxD1g8z+/lD+7ESyFwTn
-    Uwg0UwxL0TxDQxtaqSUr+0elV6577+UNpIP7Jko+mEtjJrBQgbPL+zHbJbOq3WDxYXHqZJ
-    lT7AXoc5qklAiu8rhohRBa2tgYe82r6k1HEGxSkTxG5Y73YUwoQAfIzanOQw
-X-ME-Proxy: <xmx:A0ERa_SGsB1jAp97EOX-QMmz5xr41TuZf9h_erGlBaJsPh9NUjamXQ>
-    <xmx:A0ERa7oVvmq5nGk640te7uvBZTtzPUjK3JkiWpZXhovLkpC4NlnkjQ>
-    <xmx:A0ERa1w89Ps_gzTUpWBPbjmzfcnmOOYW9H0SIYeVTFS3GaQrUauYeA>
-    <xmx:A0ERa2C53hwMCLo4MMiebpDzR8sZgHLnmXWnlKXe3ohISdLsU8RnoQ>
-    <xmx:BEERa8_47W7dbAy6Bls3m3PNyGodU2tW_UYlmXEB5oimrjLwbwpXDnGR>
-Feedback-ID: i47b949f6:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Thu,
- 3 Dec 2026 05:14:26 -0500 (EST)
-From: Janne Grunau <j@jannau.net>
-Subject: [PATCH v3 0/5] Fix import of dma-buf buffers as DRM GEM shmem
- objects
-Date: Thu, 03 Dec 2026 11:14:04 +0100
-Message-Id: <20261203-rust-drm-gem-shmem-imported-sgt-v3-0-8ca393e83e20@jannau.net>
+	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=eww2kZ+i
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso11457275eec.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:14:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=chromium.org; s=google; t=1796292871; x=1796897671; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AM6mD56b8+clA+AOmq3E1SVFB+KBdL7g3+DeoLkCGQA=;
+        b=eww2kZ+ijCol8/d+4YoKiJLc3E/2XKSQ9r8wCkE/9IQDWP6R8J2qQ1885XiQKJX2pB
+         tAPGeZAD6StpcPfIMTuiUdkKz6J2F6zy8oPXx23ifnwK1RxFgV7ite73okQ6Ul0nnjU0
+         cSsD9A7/wRiKvtDlaKf4S6C9/7ukLjFIqdWvY=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796292871; x=1796897671;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=AM6mD56b8+clA+AOmq3E1SVFB+KBdL7g3+DeoLkCGQA=;
+        b=aTkw/Xs8pI9JLVOvBcxOGWuwd0F+0Kg4+pDpVca6EtEEHEbKz+zW1IwHmzpZ5yzB5M
+         znLm2CCw2QSUo2I6LH9l6G6T7wPne3oyC0vkjJC3GhgoQUpK0L3/7wgeBYoQ/caNApun
+         Ez40AGL5PCaAAfKexSpzaLP0x33Z+yeBfyMMc4SHrzIcdq5GWcIvJlWFq+fjX+WYUjSe
+         yIQqNAjMW1U4FE3QFBivUabw3DvH1TZMZ3lgydytYVyaCUAA5/bbpPWX8y2mkNwkcLs+
+         DmXE3ZlXFY0TXxGniX91WEojM8sjHGZaOHBVGV80t02pdFGTBC0RYeIl0C7sMWIIr25M
+         ny6A==
+X-Forwarded-Encrypted: i=1; AL+hErHFrW0xpobke464yJaG21Cv73YHDVd+mRYhATZeOP79ekiR5GpwESlMiA8CGxsY66keTSFNZxSdAX7Jxps=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9pqxn1JLRxbFH0AV5FRBmGvjyZG9T56ae0KyZBjR1+u2DMEvD9
+	5Qp7SPCERzsjXDhviqt9pGuBfZ3hkj3OdQZaA/S53vBI+NUSxALe+agQtkCQITgSrw==
+X-Gm-Gg: AZFdTZfZS13dJf3d27QE3NjEt32bLwgql2MskO0aUN58ooUkOrBE8tow2MjIDiLKsXL
+	WxhPJJNUpfVV174yW95u5r+RdEug0JxzD2+N1PiH/yghE4lBf6PigG3Lz1Tl9k47patS9/R+swy
+	Uf30cWnMA0klQhC192a0TqibaMmd5PQLhUMmjTvbHhsi6qzzrmrwyIQp26+gKm6AAIwbtBrB+1/
+	u6BMqUZH4vj9IDzsg+z0BwMNJ6YiwpxHrwRxQs2z7fI9ULBxrsTS7spplIzOaDgwaUDp79askeB
+	4gO5lS9eseTJ0MWcxoSm/QB9XdEEXiQd0OLHsqLtWZxQcJCOaQs20/wUwTb6zc0nod1sF61nyZQ
+	LADbfF8XJ30KC5HOxAg454Ec5/UO6zalWJBQ746ovUiEsfCjLzYqvE1K4S5BGSaPAID/mV31KR8
+	EjKtjrI9buC4hMvXEbQOfASCn2hHsNR2c55j1qnuWZ6hzlj5W3eXMSbul9mlVbzMfo7FCiUZuk3
+	dMgPw91O2V50bAzacIPTAujqog2KgMs//lsuVSAUTSKATOQkU8Qk/bW41vehsFRQ0ex2AVnvySv
+	W/rDPqW5smiLtu9Om3E3c7O0VY9aqGI8GKdEoiYRVFesWhaGpfbXTgtSkN+dBltjaWUtdLDyZVa
+	nNqKYamznOUF1TepDOA==
+X-Received: by 2002:a05:7301:4710:b0:378:314:4042 with SMTP id 5a478bee46e88-385702587c5mr38096398eec.14.1796292870730;
+        Thu, 03 Dec 2026 02:14:30 -0800 (PST)
+Received: from tigeriii.tok.corp.google.com ([2a00:79e0:2031:6:e18c:e957:aa04:7114])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-385677c0c1dsm142897056eec.21.2026.12.03.02.14.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 02:14:30 -0800 (PST)
+From: Sergey Senozhatsky <senozhatsky@chromium.org>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	Yosry Ahmed <yosry@kernel.org>,
+	Nhat Pham <nphamcs@gmail.com>,
+	Barry Song <baohua@kernel.org>
+Cc: Brian Geffon <bgeffon@google.com>,
+	Minchan Kim <minchan@kernel.org>,
+	Richard Chang <richardycc@google.com>,
+	Johannes Weiner <hannes@cmpxchg.org>,
+	Chengming Zhou <chengming.zhou@linux.dev>,
+	Xueyuan Chen <xueyuan.chen21@gmail.com>,
+	Xueyuan Chen <xueyuan.chen@vivo.com>,
+	Nanzhe Zhao <nzzhao@126.com>,
+	linux-kernel@vger.kernel.org,
+	linux-block@vger.kernel.org,
+	linux-mm@kvack.org,
+	Sergey Senozhatsky <senozhatsky@chromium.org>
+Subject: [RFC PATCH 4/4] zram: add compact_threshold sysfs attribute
+Date: Thu,  3 Dec 2026 19:13:37 +0900
+Message-ID: <20261203101411.3609533-5-senozhatsky@chromium.org>
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+In-Reply-To: <20261203101411.3609533-1-senozhatsky@chromium.org>
+References: <20261203101411.3609533-1-senozhatsky@chromium.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,118 +108,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/43NvQ6CMBRA4Vdp7sw1bfkRmXwP41DKBWrSQtrSa
- AjvbmAxTrqe4TsrBPKGAjRsBU/JBDM5aFieMdCjcgOh6aBhILmsBJcV+iVE7LzFgSyG0ZJFY+f
- JR+owDBHrUheqKFuSdQ4Zg9lTb57H4XbPGIwmxMm/jmESe/3fTgI55lUvSqWJF624PpRzajk5i
- rDjSX5AIYvfoESOnPP+rC5at3X3BW7b9gbTOBRGIAEAAA==
-X-Change-ID: 20261026-rust-drm-gem-shmem-imported-sgt-85c4a45be283
-To: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
- Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Danilo Krummrich <dakr@kernel.org>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Sami Tolvanen <samitolvanen@google.com>, Lyude Paul <lyude@redhat.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, nova-gpu@lists.linux.dev, 
- Janne Grunau <j@jannau.net>, stable@vger.kernel.org, 
- Deborah Brouwer <deborah.brouwer@collabora.com>, 
- stable+noautosel@kernel.org
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3631; i=j@jannau.net;
- s=yk2025; h=from:subject:message-id;
- bh=vFB8E9YoHurhx7vzDAbn1eLflZIKGuDx4XGz8sQZ3LQ=;
- b=owGbwMvMwCW2UNrmdq9+ahrjabUkhmxBRwbjg+X659S+FjgGhqp57v732nBb4bKLd2xz+Kdf/
- 7Zo+VeTjlIWBjEuBlkxRZYk7ZcdDKtrFGNqH4TBzGFlAhnCwMUpABPhj2H4nzRxufH+r50qYnte
- aBRbVLeVLVOZ0Jf7zvWylcmkBd6N6xj+Z1x4f0NRwFDCmJ03+9+WX0v+NX6aYV4aoqS75ec5t6g
- 9DAA=
-X-Developer-Key: i=j@jannau.net; a=openpgp;
- fpr=8B336A6BE4E5695E89B8532B81E806F586338419
+Content-Transfer-Encoding: 8bit
 
-Hej,
+Add a per-device sysfs attribute, compact_threshold, to configure
+zsmalloc's deferred compaction threshold percentage at runtime.
 
-this series is triggered by the discussion of gem/shmem.rs SGTableMap
-issues in [1] which has an additional issue with imported objects.
-Imported objects are supported since GEM shmem's AllocOps use
-drm_gem_shmem_prime_import_sg_table() as gem_prime_import_sg_table which
-sets the same function pointer field in struct drm_driver.
-
-The code is broken in two ways. SGTableMap::drop() calls
-__drm_gem_shmem_free_sgt_locked() uncondiftionally which it must not do
-for imported objects as the object does not own `sgt`.
-The second issue is that the imported object is allocated by
-__drm_gem_shmem_create() with sizeof(struct drm_gem_shmem_object) as
-size instead of the size of Rust's Object<T>.
-
-The first issue is fixed in the Asahi downstream driver together with a
-drm_gem_is_imported() wrapper change taken from the Tyr downstream
-driver.
-The second issue is fixed by avoiding to allocate Rust GEM objects
-from C. In addition to size issue v1 addressed Rust gem objects may
-contain fields with non-trivial `Drop` implementations. Those fields
-won't be destroyed in error paths in C code which "destroys" the objects
-with `kfree(obj)`. Solve this by re-implementing
-gem_prime_import_sg_table() in Rust.
-The same issues apply to drm_gem_shmem_dumb_create(). As Asahi and Tyr
-as render only devices do not use the `dumb_create` callback just drop
-it. When a future driver uses the callback drm_gem_shmem_dumb_create()
-needs to be re-implemented in Rust as well.
-
-The series is tested in the Asahi downstream driver. As the prime import
-code path is unused in-tree I marked the fixes as not suitable for stable
-backports. The known downstream users of the code are aware of the
-issues and carry fixes downstream. I don't expect new Rust DRM drivers
-to be based on (old) stable trees.
-
-Link: https://lore.kernel.org/rust-for-linux/20261019-rust-shmem-fixes-v1-1-3f7f6de5b5e7@google.com/ [1]
-Signed-off-by: Janne Grunau <j@jannau.net>
+Signed-off-by: Sergey Senozhatsky <senozhatsky@chromium.org>
 ---
-Changes in v3:
-- Bind AllocImpl's Driver to Self
-- Import Alice's Reviewed-by and Deborah's Tested-by:
-- Link to v2: https://lore.kernel.org/r/20261124-rust-drm-gem-shmem-imported-sgt-v2-0-000f7a9ccb8d@jannau.net
+ Documentation/ABI/testing/sysfs-block-zram  |  9 +++++
+ Documentation/admin-guide/blockdev/zram.rst |  2 +
+ drivers/block/zram/zram_drv.c               | 45 +++++++++++++++++++++
+ drivers/block/zram/zram_drv.h               |  1 +
+ 4 files changed, 57 insertions(+)
 
-Changes in v2:
-- Switch to Rust gem_prime_import_sg_table() implementation
-- Drop unsound drm_gem_shmem_dumb_create() as well
-- Add `#[inline] annotation to BaseObject::is_imported()
-- Drop typoed mail address from To:
-- Added Alice's Reviewed-by tags
-- Link to v1: https://lore.kernel.org/r/20261026-rust-drm-gem-shmem-imported-sgt-v1-0-36f15ace04b1@jannau.net
-
----
-Janne Grunau (4):
-      rust: drm: gem: shmem: Do not use drm_gem_shmem_dumb_create()
-      drm/gem/shmem: Initialize private objects via drm_gem_shmem_init() too
-      rust: drm: gem: shmem: Implement prime_import_sg_table callback
-      rust: drm: gem: shmem: Do not free SG table of imported objects
-
-Sami Tolvanen (1):
-      rust: drm: gem: add an is_imported() accessor
-
- drivers/gpu/drm/drm_gem_shmem_helper.c | 34 +++++++-------
- drivers/gpu/drm/nova/gem.rs            |  4 ++
- drivers/gpu/drm/tyr/gem.rs             |  4 ++
- include/drm/drm_gem_shmem_helper.h     |  3 +-
- rust/helpers/drm.c                     |  6 +++
- rust/kernel/drm/driver.rs              |  2 +-
- rust/kernel/drm/gem/mod.rs             | 17 +++++++
- rust/kernel/drm/gem/shmem.rs           | 81 ++++++++++++++++++++++++++++++++--
- 8 files changed, 127 insertions(+), 24 deletions(-)
----
-base-commit: 3497a403264b094ebd61b8b755165d56e7d9dc37
-change-id: 20261026-rust-drm-gem-shmem-imported-sgt-85c4a45be283
-
-Best regards,
+diff --git a/Documentation/ABI/testing/sysfs-block-zram b/Documentation/ABI/testing/sysfs-block-zram
+index 1ea9018a627f..84a924f4e8d2 100644
+--- a/Documentation/ABI/testing/sysfs-block-zram
++++ b/Documentation/ABI/testing/sysfs-block-zram
+@@ -57,6 +57,15 @@ Description:
+ 		allocator zrm uses. The allocator moves some objects so that
+ 		it could free fragment space.
+ 
++What:		/sys/block/zram<id>/compact_threshold
++Date:		December 2026
++Contact:	Sergey Senozhatsky <senozhatsky@chromium.org>
++Description:
++		The compact_threshold file is read-write and specifies the
++		zsmalloc pool fragmentation percentage threshold for deferred
++		background compaction. Default is ZS_DEFAULT_COMPACT_THRESHOLD;
++		"0" disables deferred compaction. Can be changed at runtime.
++
+ What:		/sys/block/zram<id>/io_stat
+ Date:		August 2015
+ Contact:	Sergey Senozhatsky <sergey.senozhatsky@gmail.com>
+diff --git a/Documentation/admin-guide/blockdev/zram.rst b/Documentation/admin-guide/blockdev/zram.rst
+index db256c53b127..0c18b7fd144a 100644
+--- a/Documentation/admin-guide/blockdev/zram.rst
++++ b/Documentation/admin-guide/blockdev/zram.rst
+@@ -254,6 +254,8 @@ compressed_writeback	RW	show and set compressed writeback feature
+ comp_algorithm    	RW	show and change the compression algorithm
+ algorithm_params	WO	setup compression algorithm parameters
+ compact           	WO	trigger memory compaction
++compact_threshold	RW	show and set fragmentation threshold (%) for
++				deferred background compaction
+ debug_stat        	RO	this file is used for zram debugging purposes
+ backing_dev	  	RW	set up backend storage for zram to write out
+ idle		  	WO	mark allocated slot as idle
+diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
+index 36873b655d66..058aa089a18d 100644
+--- a/drivers/block/zram/zram_drv.c
++++ b/drivers/block/zram/zram_drv.c
+@@ -1962,6 +1962,41 @@ static ssize_t compact_store(struct device *dev, struct device_attribute *attr,
+ 	return len;
+ }
+ 
++static ssize_t compact_threshold_show(struct device *dev,
++				      struct device_attribute *attr,
++				      char *buf)
++{
++	struct zram *zram = dev_to_zram(dev);
++	u32 val;
++
++	guard(rwsem_read)(&zram->dev_lock);
++	val = zram->compact_threshold;
++
++	return sysfs_emit(buf, "%u\n", val);
++}
++
++static ssize_t compact_threshold_store(struct device *dev,
++				       struct device_attribute *attr,
++				       const char *buf, size_t len)
++{
++	struct zram *zram = dev_to_zram(dev);
++	u32 val;
++	int ret;
++
++	if (kstrtouint(buf, 10, &val) || val >= 100)
++		return -EINVAL;
++
++	guard(rwsem_write)(&zram->dev_lock);
++	if (init_done(zram)) {
++		ret = zs_set_compact_threshold(zram->mem_pool, val);
++		if (ret)
++			return ret;
++	}
++	zram->compact_threshold = val;
++
++	return len;
++}
++
+ static ssize_t io_stat_show(struct device *dev, struct device_attribute *attr,
+ 			    char *buf)
+ {
+@@ -2062,6 +2097,12 @@ static bool zram_meta_alloc(struct zram *zram, u64 disksize)
+ 		zram->table = NULL;
+ 		return false;
+ 	}
++	if (zs_set_compact_threshold(zram->mem_pool, zram->compact_threshold)) {
++		zs_destroy_pool(zram->mem_pool);
++		vfree(zram->table);
++		zram->table = NULL;
++		return false;
++	}
+ 
+ 	if (!huge_class_size)
+ 		huge_class_size = zs_huge_class_size(zram->mem_pool);
+@@ -2898,6 +2939,7 @@ static void zram_reset_device(struct zram *zram)
+ 	guard(rwsem_write)(&zram->dev_lock);
+ 
+ 	zram->limit_pages = 0;
++	zram->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
+ 
+ 	set_capacity_and_notify(zram->disk, 0);
+ 	part_stat_set_all(zram->disk->part0, 0);
+@@ -3038,6 +3080,7 @@ static DEVICE_ATTR_RO(io_stat);
+ static DEVICE_ATTR_RO(mm_stat);
+ static DEVICE_ATTR_RO(debug_stat);
+ static DEVICE_ATTR_WO(compact);
++static DEVICE_ATTR_RW(compact_threshold);
+ static DEVICE_ATTR_RW(disksize);
+ static DEVICE_ATTR_RO(initstate);
+ static DEVICE_ATTR_WO(reset);
+@@ -3065,6 +3108,7 @@ static struct attribute *zram_disk_attrs[] = {
+ 	&dev_attr_initstate.attr,
+ 	&dev_attr_reset.attr,
+ 	&dev_attr_compact.attr,
++	&dev_attr_compact_threshold.attr,
+ 	&dev_attr_mem_limit.attr,
+ 	&dev_attr_mem_used_max.attr,
+ 	&dev_attr_idle.attr,
+@@ -3140,6 +3184,7 @@ static int zram_add(void)
+ 	device_id = ret;
+ 
+ 	init_rwsem(&zram->dev_lock);
++	zram->compact_threshold = ZS_DEFAULT_COMPACT_THRESHOLD;
+ #ifdef CONFIG_ZRAM_WRITEBACK
+ 	zram->wb_batch_size = 32;
+ 	zram->compressed_wb = false;
+diff --git a/drivers/block/zram/zram_drv.h b/drivers/block/zram/zram_drv.h
+index a3fa6e3d007f..86a959f594ae 100644
+--- a/drivers/block/zram/zram_drv.h
++++ b/drivers/block/zram/zram_drv.h
+@@ -143,6 +143,7 @@ struct zram {
+ 	 * the number of pages zram can consume for storing compressed data
+ 	 */
+ 	unsigned long limit_pages;
++	unsigned int compact_threshold;
+ 
+ 	struct zram_stats stats;
+ 	struct zram_pcpu_stats __percpu *pcpu_stats;
 -- 
-Janne Grunau <j@jannau.net>
+2.56.1.987.g2ec0ab4260-goog
 
