@@ -1,55 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796340439;
-	b=4dgSATm+BpOeMdn1LHBaeTWYjDNKX5u/qp/uqlE+4fVvXlHYtLpMqi+FZGOrfQ6Y3RY3
-	 8D/KvYYlCM29NVeJpzp+PQGpDRWKmgAvZmzWdmczyXP8vGY88kQuPVscRi2egZXQdIRCl
-	 IxTAHfgHh2/B4L43eLTKUb/zvvQSROQ2sZ739q6RlS7aSMMwRkljOE8zB67kP/No+rTo4
-	 t/XzRghcugDN72j0bR9Ub9L4LjxODm7DD2u1pxrk/avod1Si4G3RVt53gNNNp9xtTyqHh
-	 IdXDjvDdlBwQ0Fago0SFAyJjnmELfpwtyb9yWU3cSqYKIJIKoaduSOyTA1aTcrXTU+Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796340439;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
-	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=6FHbYx4TC+90xOo5Dg5yCdk3Iml3jeiva2NLIJaBKCM=;
-	b=KHb68oEaRYimVVFHmyzmn28QdSxVPYEU8Ho3c2TX6tm43K9vApRCMv4/71+WGQu2CxOt
-	 W05mkE5G57OO/D1lA2j//xy6wm1iHDBkFKWHFEYdjhuKQVxGcQ4cNjJUk0LaBYJY1Vcxz
-	 0fVe7vhGbyMJY42OBeOhArU5HrP2QmC4wSbz7aEJLin9biXyAnTZAuFLFexD/deIwn+UX
-	 fB1AyuYgZ7slbiuxYB1XP3Cd5/SwvAyfBeM7bdaLhCWG93fSz2suZ4Ue5bXk8EoI2CmRm
-	 ALk6t6RCTjODnyhCq0Ro2T8brwozlgtME+AXpBymIt8nUCvRTyMa+6nu+l7zugm8Csw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y32noRFL;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796340596;
+	b=r2sLtXD/z5J4VN5OpRLIBJOL2lVXP6f0qEYERGzBr/dW8vwvD9ij4vWT12miuYvBzIFN
+	 5FSxNhyPAdscxWLOaVlGLl3Q46OFyelmPgHuJU2aTWSEdl6hHQw098rfmoPBKJ7uBzXTh
+	 xqWvCAV+aLxMofdOXbSRHQJHPybHAUG9wcaD+798w73KNdiqhCxqdiHbl2pFhtFIvAxok
+	 WH1ljy/4VxbVd3yF63Uh8BlJ0qic2JQWHoCxXwyGRulsOBdnBvcv9xwFVOR0EOp74kQNT
+	 4OAKELNLNFh4R6b0Nv34GFn0mj3PuvKm4y+O9CKy5ipHyPYBiGIjqypY2wW14L00MHg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796340596;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0mpWCeR+Q9oeLUq69Z1ShlSQcvglWrGRc8HOdaWsg5I=;
+	b=wbCUgrf0VMMguHJrap7lt9pZ9q+XP/K85b+wCQ5au8XkOjW6eDGayMG4z2FzteCZwFEs
+	 o5KbGi+8x2Ydi/Y2bJ5PTdtVx0MWlKnZG7HmVsKqIvcW8550qC6cAp4MN/P34sGiOrqQt
+	 cVctbjeBQ9MHUF7+HTt02Lnf30ktGjnwnASkwqhuAUPtbU6idre7N+rOiOjTRyB0cC0E7
+	 ONtTbjf83HOl+XdToizErlgBsIqeKDfohNHe+jOiM5MsF5Wdhk41kmGg1ckzrnvL4pSqe
+	 VJHMqxVhVBFf2Cy0qCUZ/dt3JQMTkNhprVsbaaRfkTLTlIypO3BGo5eKZliGkTEVCIQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O2Wy1s6o;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20C52606A322;
-	Thu,  3 Dec 2026 23:27:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C65B5606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 23:29:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C65B5606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=Y32noRFL
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 534B61F000C2;
-	Thu,  3 Dec 2026 23:27:18 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=O2Wy1s6o
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6b87a1a2babso2467015a12.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 15:29:55 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796340594; cv=none;
+        d=google.com; s=arc-20260327;
+        b=bKgJveTSeDOGPP96/9+PSBTHqXo4nwqge6t53E7kLi9Vnel+6/2O8V+ioGegxKHX56
+         KUN1S9Es9CrLjnj2U+LMr14BGmYBmviWNDeTV/C8FfwoWwmjFVdXqFAz2zv3QcNsbrUz
+         4DC3GeKbyC5RprbfMMdDEPZtFR4d9w1i7Dol7+zTOTms2E5v1w+otOxP+jh1vZT9FCop
+         4lCAZj/k1sCBXFAh1pQ3pamAg7/7CUPLPdPc1d2VgStYbKZ8XkTMJb+hJwnvReKGTsNS
+         XTY4qjU4vlTn+6vZsIc1aPZdqCHFRuoHWlPMRVnn7nA1+vDvQ+Bl0mgx0nukOfYxCJOf
+         REFg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0mpWCeR+Q9oeLUq69Z1ShlSQcvglWrGRc8HOdaWsg5I=;
+        fh=lXvjxsL1l73Fogfg5bLhq8WM160Zg5yk2qiLS2G/Isw=;
+        b=p5q4LmwiTPTUzDkzLAOuW4oAXb2BlXLwJVoMffkSVuGos1dzPc0r3eHTpmM9l4YJCl
+         NxneIAtXTaWVwCQM/XWzTdQTtqA+H/4d2qacrr7rG2EmbbuWAG3XaiYp6A39YWoCUrMJ
+         tQQqRpKwLgUVrso+zJo/yLASod5g7kk+NoRsjNKfKEE/s2mmegUViWxjuE4HY+EWAb1v
+         hm4WA6BVbjFLkXanOP7Zo+NwnmlMdSmGpve8CPwo/c0yC6uIqTDIpITskz4ZDYVN06O2
+         GnJE07r9rZhsKTIoMVuoiFuoQc34jVSP/TEynqMz4/Orrka/0QS0kRIBbIxMTAXEyOGy
+         9R0Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux-foundation.org; s=korg; t=1796340438;
-	bh=6FHbYx4TC+90xOo5Dg5yCdk3Iml3jeiva2NLIJaBKCM=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=Y32noRFLU2FLpiMlDrkyLyRZWq0bT5H63EVlR0P4Z8jyq6XyXmBVuZ0KeCUrw/wpf
-	 4mQEmj+jN0LNCQgnmv93o88lzU9mcXgjeF16i/7pKvzz/Xv0A0oJh6LzwHoBnuuDeb
-	 xORBwWeTbmMpz979LuQJoBNWyjURVrZlvexlfX2E=
-Date: Thu, 3 Dec 2026 15:27:17 -0800
-From: Andrew Morton <akpm@linux-foundation.org>
-To: Daehyeon Ko <4ncienth@gmail.com>
-Cc: muchun.song@linux.dev, osalvador@suse.de, david@kernel.org,
- tj@kernel.org, hongfu.li@linux.dev, linux-mm@kvack.org,
- cgroups@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-Subject: Re: [PATCH v2 RESEND] mm/hugetlb_cgroup: prevent use-after-free
- during cgroup offlining
-Message-Id: <20261203152717.67a1fb404c483f2fb1b55560@linux-foundation.org>
-In-Reply-To: <20261106060347.637480-1-4ncienth@gmail.com>
-References: <20261106060347.637480-1-4ncienth@gmail.com>
-X-Mailer: Sylpheed 3.7.0 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+        d=gmail.com; s=20260707; t=1796340594; x=1796945394; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0mpWCeR+Q9oeLUq69Z1ShlSQcvglWrGRc8HOdaWsg5I=;
+        b=O2Wy1s6oovfDNveQErqIF9d5+DmhZYSSsdVjzVT9eChor3MRNILzpNtyi1FGgdX0sS
+         DDOVOf3KgXISZrcwuHgNYGdpM+4zJsCBK7oSmgGXgmByUHdHYUfx3h/HNmtG4JZZFIaB
+         7jBAeNDxvNF1RLPNIkjNvNt5bLDNRKShTFAh8CAC83YuQYiWfks3C7nGhObSPQ5I8ldH
+         m8C9V+e5o8SIl1Rn5LtBjg5vwiraV9VREerYYJMVrywkvnQcWpjA1poz9h3CLRlVVn8+
+         7htOVK47NRwBy/Pl+B9oSzS5356+I9S9H6Mh1ceNEPvOSN9u6sOHJNOUzNuzTKj4Gi4W
+         Az8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796340594; x=1796945394;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0mpWCeR+Q9oeLUq69Z1ShlSQcvglWrGRc8HOdaWsg5I=;
+        b=IxrkfwAjVZphbF2kKzywiB6QcLCKRUp3IfUl7F5oMSf56iCJh0sKN6BYXsIH88iQHk
+         acGBD1ocv7nq4J/1fpBwBU2EuYZ+aOAS0ewzX1vzxv2MsHTm5qAgxtgltBoZzcXa4YVv
+         QNT6Nde6hUWINX8sn0NiCtcY4Pc+U/1L+l6D00/kb8ingDd+RBXUk15BoQ3n3QZHEodF
+         SYSFPT+2uc7TjkStXKSIVyP+mW1KsMoC+0wWAQs8mr82U9N85FFfZHvFazwg3mZ8mb3A
+         B/3w8+fAiIRkFoEKVLSKGyAG/4K1P7rhTcMeKn+Ymtq14CeRIZQirYcLcmvcK3slNFPB
+         2big==
+X-Forwarded-Encrypted: i=1; AL+hErHflvlDpTtrPI/bTsQL9JZGmh+c9TNqwUqiH35O1SuuREriOSONE5yFPH80m0TMoeKGmQff6W2CF/8BJ2g=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+L6gllsL1JF0TnpDlzpBrx69z+4T3DzVaKViEwIHdzp1Jybqu0
+	vyuaXwdNsqVDLfqdvNoEEbC+M6N5kpkwSeaL4Ryf/4rxajYL3+f7yriSiFluY8RIAP3qiQ+3YRv
+	YVJVk3KfqLOhHxEsUbg1Q5QN0Z1mfT58=
+X-Gm-Gg: AZFdTZePv6IssdUeFfOnU5OTWkoG3vecGs+K36BX8qDD1/BuynhpySwoGpnsG2DDUJt
+	gFGu+bUbEPoIo5NqDY+8+f6gwJmJMZpquFWvVXRwXOry0+FrLTNdbZI7zgfh8cnUePm87vd6yxw
+	UNRvKi5YpyThwbdEHHOerZ7Qu8hCmzjo88Xfdxutf4FPRvnYVzN2f9pIlsaasWqlh+saFQSn05J
+	WVgV4WSAKfqRfC5uj7UmrU2ITnR690GPRNL3wO3B59FvJluA7EVx80bqJdi+t+Jot8m59+g6Jio
+	/46vcGOPiWth0DXgKnZezgjS4kUAlHqof6qTogEAdFhiDKgZ0OmLKMw0EvQtTEwYzfklyMckecv
+	qUFR6bz7L9EQxlGWk6PBZMadCCiyct2joCYiIOa3ussY85kD1Fb6VEO5BQGakeaJhtKT2qQ==
+X-Received: by 2002:aa7:d597:0:b0:6bb:20b8:3c4d with SMTP id
+ 4fb4d7f45d1cf-6bc9c465d8emr1701287a12.5.1796340594326; Thu, 03 Dec 2026
+ 15:29:54 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,120 +103,123 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+MIME-Version: 1.0
+References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-8-koray.fra@gmail.com>
+ <CAOQ4uxj8apXMryrEe6rxr3J-GxkosQi0_bswBebe=+Q4Nwr2Kg@mail.gmail.com>
+ <DNBG4CTMANHS.3R8P5B5RXPPKW@gmail.com> <CAOQ4uxg0uUY8WAS8gZtmVwdkVNwwVt+wknYh3OxCmD89SyOc=g@mail.gmail.com>
+ <DNBGY6MXWJKQ.2CUSAV3EEWYWB@gmail.com> <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
+In-Reply-To: <DNBH43REY8LD.3M3FCVP415K61@gmail.com>
+From: Amir Goldstein <amir73il@gmail.com>
+Date: Fri, 4 Dec 2026 00:29:41 +0100
+X-Gm-Features: Aa3M54q8eDbaNIfUxF3EMJBl4UDGcttQvEV1lrcjFz5DYdtfaMQY6DF2kqA6SSA
+Message-ID: <CAOQ4uxhTgXAvinFnbsdt2XkBiBXtJUXUk4X6XSu9Wpg598QaYA@mail.gmail.com>
+Subject: Re: [PATCH v4 7/7] docs: add fileattr API documentation
+To: koraynilay <koray.fra@gmail.com>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
+	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
+	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
+	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
+	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
+	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
+	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
+	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
+	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Fri,  6 Nov 2026 15:03:47 +0900 Daehyeon Ko <4ncienth@gmail.com> wrote:
+On Fri, Dec 4, 2026 at 12:07=E2=80=AFAM koraynilay <koray.fra@gmail.com> wr=
+ote:
+>
+> On Thu Dec 3, 2026 at 11:59 PM CET, koraynilay wrote:
+> > On Thu Dec 3, 2026 at 11:52 PM CET, Amir Goldstein wrote:
+> >> On Thu, Dec 3, 2026 at 11:20=E2=80=AFPM koraynilay <koray.fra@gmail.co=
+m> wrote:
+> >>>
+> >>> On Thu Dec 3, 2026 at 6:45 PM CET, Amir Goldstein wrote:
+> >>> > On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail=
+.com> wrote:
+> ...
+> >>> >> +|                        | ``FS_XFLAG_FILESTREAM``        |
+> >>> >> ++------------------------+--------------------------------+
+> >>> >> +|                        | ``FS_XFLAG_COWEXTSIZE``        |
+> >>> >> ++------------------------+--------------------------------+
+> >>> >> +|                        | ``FS_XFLAG_CASENONPRESERVING`` |
+> >>> >> ++------------------------+--------------------------------+
+> >>> >> +|                        | ``FS_XFLAG_PROJID``            |
+> >>> >> ++------------------------+--------------------------------+
+> >>> >> +|                        | ``FS_XFLAG_HASATTR``           |
+> >>> >> ++------------------------+--------------------------------+
+> >>> >
+> >>> > Still very much not happy about this section.
+> >>> > How about merging only some of it with with XFLAGS table above
+> >>> > For example:
+> >>> >
+> >>> >> +| Flag Macro                     | Hex Value  | Xflags mode | Fla=
+gs mode  | Description and Constraints                           |
+> >>> > ...
+> >>> >> +| ``FS_XFLAG_CASEFOLD``          | 0x00040000 | RO | RW  | Case-i=
+nsensitive lookups.                             |
+> >>> >> ++--------------------------------+------------+--------+---------=
+----------------------------------------------+
+> >>> >> +| ``FS_XFLAG_CASENONPRESERVING`` | 0x00080000 | RO |  -  | Case n=
+ot preserved in directory lookups.              |
+> >>> >> ++--------------------------------+------------+--------+---------=
+----------------------------------------------+
+> >>> >> +| ``FS_XFLAG_PROJID``            | 0x00100000 | RW |  -   | Proje=
+ct ID value flag (VER1).                         |
+> >>> >> +|                                |            |        | Updates =
+require ``init_user_ns``.                     |
+> >>> >> ++--------------------------------+------------+--------+---------=
+----------------------------------------------+
+> >>> >> +| ``FS_XFLAG_COMPR``             | 0x00200000 | RO | RW  | Compre=
+ssed file flag.                                 |
+> >>> >> ++--------------------------------+------------+--------+---------=
+----------------------------------------------+
+> >>> >> +| ``FS_XFLAG_ENCRYPT``           | 0x00400000 | RO | RO | Encrypt=
+ed file flag (fscrypt). Read-only.             |
+> >>> >> ++--------------------------------+------------+--------+---------=
+----------------------------------------------+
+> >>>
+> >>> Oh, yeah, the 2 columns for RO/RW are nicer and I can add a column so=
+ we
+> >>
+> >> Yes.
+> >>
+> >>> have "Flag Macro" "XFlag Macro" ((I really don't like "Xflag")) and h=
+ave
+> >>> only 1 table instead of 2?
+> >>
+> >> One table, yes.
+> >> Writing all the flags there like this and their hex values:
+> >>
+> >> FS_XFLAG_ENCRYPT | FS_XFLAG_ENCRYPT
+> > (Assuming you meant FS_XFLAG_ENCRYPT | FS_ENCRYPT_FL)
+> >>
+> >> I think it's just silly and has no place in this doc.
+> >
+> > Hmm, can you check how it looks? https://koraynilay.neocities.org/vfs-m=
+asks/fileattr
+> > (don't mind the unclear writing in the note above it, I haven't read it
+> > manually yet)
 
-> A normal hugetlb charge obtains the current task's hugetlb cgroup with
-> css_tryget(), charges its page counter, and drops the CSS reference before
-> the folio is committed under hugetlb_lock.
-> 
-> The task can be migrated while the allocation is in progress.  If the old
-> CSS is then offlined, its final active-folio scan can finish before the
-> charge becomes visible.  The allocation can subsequently charge that dying
-> CSS and commit its pointer to the folio.  Once the CSS is freed, uncharging
-> the folio accesses the freed hugetlb_cgroup, including its page counter and
-> per-node usage.
-> 
-> Keep the reference acquired by the charge until commit or cancellation.  At
-> commit time, while holding hugetlb_lock, move an uncommitted charge out of
-> each dying CSS to the first live ancestor.  The hierarchical charge already
-> includes every ancestor, so moving it only requires canceling each dying
-> CSS's local count.
-> 
-> This orders commit against the offline active-folio scan: either the scan
-> runs after commit and reparents the folio, or commit observes the dying CSS
-> after the scan and selects a live ancestor.  The retained reference also
-> keeps the originally selected hugetlb_cgroup alive through this decision.
-> Reservation charges retain their existing CSS lifetime and are not
-> reparented.
-> 
-> On an unmodified v7.3 kernel with a 128-page 2 MiB pool, a
-> capability-free uid 1000 allocator racing administrator rmdir reproduced
-> KASAN writes to a freed hugetlb_cgroup in three of three boots.  Controller
-> disable reproduced the same fault.  With this change, 5,000 rmdir rounds
-> with over 1 million successful faults and 2,000 controller-disable rounds
-> with over 1.6 million successful faults completed without KASAN, LOCKDEP,
-> page-counter, or refcount reports.
-> 
+In my eyes it is ugly, because it looks like a page from a spec, which
+is not what
+this doc is about, but I can get over it if it means so much to you.
 
-Could we please get some review of this patch?
+How exactly is this:
 
-Thanks.
+ | ``NOCOMP``       |   -   | RW  |  ....
+ +------------------------+-----+-------+----------------------------------=
+---------------------+
+  | ``COMPR``          | RO | RW  | Compressed file flag.
 
-> --- a/mm/hugetlb_cgroup.c
-> +++ b/mm/hugetlb_cgroup.c
-> @@ -310,11 +310,10 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
->  		css_put(&h_cg->css);
->  		goto done;
->  	}
-> -	/* Reservations take a reference to the css because they do not get
-> -	 * reparented.
-> +	/*
-> +	 * Hold the CSS reference until commit. Reservations keep it longer
-> +	 * because they are not reparented.
->  	 */
-> -	if (!rsvd)
-> -		css_put(&h_cg->css);
->  done:
->  	*ptr = h_cg;
->  	return ret;
-> @@ -337,9 +336,26 @@ static void __hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
->  					   struct hugetlb_cgroup *h_cg,
->  					   struct folio *folio, bool rsvd)
->  {
-> +	struct hugetlb_cgroup *charged_h_cg = h_cg;
-> +
->  	if (hugetlb_cgroup_disabled() || !h_cg)
-> -		return;
-> +		goto out;
->  	lockdep_assert_held(&hugetlb_lock);
-> +
-> +	/*
-> +	 * A task can be migrated after selecting h_cg. Once offlining starts,
-> +	 * redirect the uncommitted charge to a live ancestor. hugetlb_lock
-> +	 * serializes this decision with the offline scan, which reparents
-> +	 * earlier commits.
-> +	 */
-> +	if (!rsvd) {
-> +		while (css_is_dying(&h_cg->css)) {
-> +			page_counter_cancel(&h_cg->hugepage[idx], nr_pages);
-> +			/* The root CSS never dies. */
-> +			h_cg = parent_hugetlb_cgroup(h_cg);
-> +		}
-> +	}
-> +
->  	__set_hugetlb_cgroup(folio, h_cg, rsvd);
->  	if (!rsvd) {
->  		unsigned long usage =
-> @@ -352,6 +368,9 @@ static void __hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
->  		WRITE_ONCE(h_cg->nodeinfo[folio_nid(folio)]->usage[idx],
->  			   usage + nr_pages);
->  	}
-> +out:
-> +	if (!rsvd && charged_h_cg)
-> +		css_put(&charged_h_cg->css);
->  }
->  
->  void hugetlb_cgroup_commit_charge(int idx, unsigned long nr_pages,
-> @@ -419,15 +438,14 @@ static void __hugetlb_cgroup_uncharge_cgroup(int idx, unsigned long nr_pages,
->  					     struct hugetlb_cgroup *h_cg,
->  					     bool rsvd)
->  {
-> -	if (hugetlb_cgroup_disabled() || !h_cg)
-> +	if (!h_cg)
->  		return;
->  
->  	page_counter_uncharge(__hugetlb_cgroup_counter_from_cgroup(h_cg, idx,
->  								   rsvd),
->  			      nr_pages);
->  
-> -	if (rsvd)
-> -		css_put(&h_cg->css);
-> +	css_put(&h_cg->css);
->  }
->  
->  void hugetlb_cgroup_uncharge_cgroup(int idx, unsigned long nr_pages,
-> 
+Less informative than your expanded form?
+
+As a design/overview doc, what is missing to you when you read this?
+
+Thanks,
+Amir.
