@@ -1,100 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1796313576;
-	b=ZurFBr0lXwvnhASCY1fi9gitTAkYvV/sBF+sk42gKcyX6jzUd5pN8NRWuAraSDieOor/
-	 gJ7YJEJlwXdiMPjYjwajSqee5XoqxxbAOlwN/yVV4rQwwE7SeGVCFWnOOCB/KukEnCYZz
-	 Qj6GrzbB2yBcGR5R25nb2sKnEczqEMj7xei5xJ8EdCJaB4Bz25Pl1XPHJRCmF7RVIWmg/
-	 PN54VxpvEt8FSxfLUTm9/qnXDWebPzzK0ehVobpU7ipNVobvZhh6Na3xz4wzenz3qdVF3
-	 cSVQ4Ve3PkRmLsFA9+GZVJPQLlTU53M0t6NjgcKi2OGZeX0GDTbzPd9fe1xAdHbrE2g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796313576;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1796313577;
+	b=VTPAec6oOMh1BfFHLd/agH8CwXY4td0lEsQbK5iR36zrg3SGaT2R5zE8PEq158vEJedM
+	 mMyAlda4d5uLkJamIc/4mF8Rqjaj0+y/xjvJQItaXURvvMdLo1aTedLUfvRsfUxpc38jE
+	 pyb0tQiFe4uBXW2x7VHDHWdXDLzTYQCaNQGq27eQBYB/PM++pm/F9nr0YHJ1gJ3mbtXWg
+	 xhR8JftWh0duKfdweF6n8Zzab7ODBHblqVVZNW6/xUTEoCIM97rYWh14a2/yVAA5ZX24s
+	 67UrAoELJiFEJBny/wF1eXGAKWCARvHyoC2Q3TejnnFIL9Og6X5jLd6+PzLXhJEQCQQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796313577;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=XymPZlwqhZwEDN4MByRMPFzR4W7NqRsep1/NmZNQgBQ=;
-	b=voZUreRRjX0aqCOuLXKF9rUUTsvveXYleZiA/UJxyPlIgRgcNsIYcmCwl8S2ReCZiHDb
-	 wgizZ45iV19EqZ8qboBbQpM+xEEmHUaFearcB1vO76nqC0Qw+tW6TRWgnZtvg9gH9aG/h
-	 7UPJ6opgztAfw2dcP1SniZockmMOSIuk/G9Zl1cyUB/7wHA+anMfuGcQzFlhIXI0eYYqp
-	 nD3UIIQzOY2GootVo9Ni8fzMoaBNBtLmW6ajsWO6upq/wkIQ7r+ZIPMfFC8LBb6IucHwQ
-	 M8h9J3IOKWaVrXrrUQZEOEH2hJrVsDjqz9iDTnGHdPD6mCfWcgujSEYtbz8QSbXIf4g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+Nfe4pE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.41
-Received: from mail-ej1-f41.google.com (mail-ej1-f41.google.com [209.85.218.41])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=KHPXOqy0r60IjBdv1Oca7co6zFFckV+iCVuhMRfZEZI=;
+	b=1zl+NPtj5Ql7GCU4ZCDslIpiKwuNGt14Hh7jeDAQ5TSP7K+09jnZUEP59KChhJyhbV75
+	 7GCHWQbIEVhR10B/ij+NQaf0IoKFcUGocKhqV+anD1iX9fwpeHji3rD2hntW7H6mYbYPY
+	 z/+mJMXZa6VumeBm3PUTaSO4hmActgqyJEPwGX5f8XvrnC7W1ggvZoL0gaH0SCEo8/KDB
+	 zvdYJ0lYsmGfoVLxXsoULnO7FYO8BmDcdvkxKFcn65HanYAsM85kRjr/x6KaMNK+ZA7oa
+	 8r9Ae0oGx6JEQSxJbtkn51A9LKW9VpFayzpZL00feiCABYMJHi/rkadkBwwXqYgqubA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=si7Zf5bO;
+	arc=none smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53FF1606A33E
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:59:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53FF1606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4641C606A6A5
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 15:59:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4641C606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M+Nfe4pE
-Received: by mail-ej1-f41.google.com with SMTP id a640c23a62f3a-c50e26763a4so2435566b.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:59:36 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1796313575; cv=none;
-        d=google.com; s=arc-20260327;
-        b=M31Pxv1G0ClFwkDvAJHrr942AxwwMNqqHl3cIxKlHTTzzUqSEiETFm7haoJ9dZchEJ
-         /Jgjk7qP6s1DSjTx0Vkj2EpOF2ooHW9Xjozgb65NDxxexUO3u1MRpStllNM4TmaJJPjm
-         3ES8UQHUqeR+6jwoYQ5t85R3/uWrax2V7sZExxBcry9ZCDYK9BdOvrnbXI2sBJq4qBtK
-         TV0RjHKEj3kXsQWdSH3/GIUpIvNUg7kaVuyTI8ezmXNIeafjYY7DITvzL40AetEnjtT6
-         dLHXqtYIBnhJlN5sI6No9lYN6t/K9e191tBQglDZWhonV9NSVxvdaDlNwRmhv6HWaK2B
-         jetw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=XymPZlwqhZwEDN4MByRMPFzR4W7NqRsep1/NmZNQgBQ=;
-        fh=6Pk2BhdpYfaP0mDK8nKgy+hn46enooHUNy4Hpoh/Imc=;
-        b=bzHdk3vFNR3nDlbfgFHjcVL/JW9eilUVGJZFC7jno+Pq1na9IggofqeJEt6Cg5y4Ih
-         NiOXcb4iNrp1XgPvKVBBawcSqfi6SOBLsGoAoTFQSQGnblVFjA+5MpeO3vGGMizRE3hs
-         ZBAqKmTsAZrgxJrxZpMYD6xk4zXVuIpTkoSZK4nVBbh3cSFEo0nTTh/44Me7oVHpi66e
-         miS5zgTv38dVCKbikIZ26PHT1g0SPDvVPnsoH5LIPKfWMzJOP2mZTF3m3od511IbuiCO
-         vZS65KWwkC50g3KKD7cmcHzVVfk3fIGKK7cIjwVnMgnvFG+mMuwxY75RRV1zz9CFpGIc
-         olkw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=si7Zf5bO
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-845788309b4so9550a34.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 07:59:37 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1796313575; x=1796918375; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=XymPZlwqhZwEDN4MByRMPFzR4W7NqRsep1/NmZNQgBQ=;
-        b=M+Nfe4pEQ7Xb51XPsjCUcMZnmQLHwr1FrAopl7VlLr8035K3ISf18f1t2RdylVIb6Y
-         JaFGMXEkz58LfiFjkXqA3Lb0t/wfj0IhHEFx7xfi2cvyOnwBdOmDQUsdpaMHEx2lu06m
-         uHaR3OIvYo5Wdqb3K1FVUi4vGINuXHZGx63Z5ZSxhFpe7tvxPdE4whSXovUBrNyQ4IzA
-         9c48DiQ1ltc6WicLiR1MdzUk5o1yzHshvqdyezDNWnrmZ/yQWhnHVx/vmenu86+9ntPN
-         i4OLjIDtjm/tMPnYugyIYPRwSBGncJsk12DTr6DTN2A/BYFgYOCG//WNgbLWI9U2Bhz6
-         sxIw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796313575; x=1796918375;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=riscstar.com; s=google; t=1796313576; x=1796918376; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=XymPZlwqhZwEDN4MByRMPFzR4W7NqRsep1/NmZNQgBQ=;
-        b=0//YpmcL/1PeuNdGSca2plNIUwtcbZnV/WatrjPc7fxxfP/X/j/bAGOfXiOucrHihP
-         i8iJUU0LsA6nEG4RVISMZfBvHAWvIY76HZZwb5Up1bOLgGqYUgIsRliWbSS+PXuq+aIG
-         VgE5QMeCbdWIFuAvPtxz4qhYJkJYbff0GBy7n1aAj2ptiKQZMZ+a1ltNVHAIbw1SkFtf
-         7m7Vz4yMXTEoSao5JjLJlU2VkLPAH85csDDcN9qTYXS4GLajOPgeyN3PvgBWdrUp+DPN
-         eXmby6fm9dnFd1/vjs5YjZTSs3u1aoue379xSj4e4jqleKDhYjdoK9nBm7YzFmoQGMF7
-         +4zQ==
-X-Forwarded-Encrypted: i=1; AL+hErEN8eMeqMdPnwC8VQnbMa768ZZ56tF3hMShTbqmgF7HiGt09fFqEZ7XkuyPHtAD/7PW2wwMcCfU3kKCcU8=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/dI694aCCDqrKe3ZJtwMt7T4z7EI+PWgDrBZfRVrp8WvHYGCiL
-	wcFoerYvHaNaStVz5AL0ur57k+05HWr6gK4f8z58BZZ0CJ1vMfmV1WKpWtZPmYXDQqfxuHhRqC6
-	cq0dtCSSyQr5gg7jXawlhT49kpgTUjjA=
-X-Gm-Gg: AZFdTZc78lbd+2hiLKVIM7JwZ0kbFIkihf1jEsncA0+F3sqL2vOLF2TqYyfSeE2lTNq
-	vmpcbego855pIayIMNlqZi4iOemygbhiThFLld282GNjxpL72+XxG1VVFN+G+8Gfdm2cejMaQgU
-	SdHonJ2+JLEBkg2886zMAQb4m6+lDaKBTcIdbHFPla8eJhN5b91anEPSzHI2EzBF1KWqu1Xu1ox
-	PWEoJyKVx8COP7fuiU6fq++9E2xpAoeuchDaJAT6c+AT9SDfQjzANabcMYyw34oqil4oI+k2H7M
-	eacmHnsDKcggyP3sdLWlWBNos7GgNEbYjT02eN8F+n2Le3cZLWXXCycvafpH/WNxizGdWtT9Xwo
-	yVhGsp+EFbTM72XpAGBP4ijE+2xixjg7+8fDGo0Ml28ZJhmMqpJ5kiQVXIB8+NG/WLEeB3g==
-X-Received: by 2002:a17:906:a099:b0:c2e:350b:7220 with SMTP id
- a640c23a62f3a-c513a99a637mr2816276966b.9.1796313574544; Thu, 03 Dec 2026
- 07:59:34 -0800 (PST)
+        bh=KHPXOqy0r60IjBdv1Oca7co6zFFckV+iCVuhMRfZEZI=;
+        b=si7Zf5bOlKx3DIuWzurlrDT7mWYJpfDu3vqGtsFX0eezSLMjiQn8bwtuVUDqNwHULF
+         K+z7GK1D7V9gEK7acfZ7mAhJp81LVgpsirQZWdoP5svg3Ci5KtSgEdvtjO2u6+ITMVjP
+         6a3XyfnJQM5PD/MWq/70IkXl5xqcMkie1SiEjuskCN2PHyCblwgX3VA65s3Ah1zbw5ug
+         Gv/228lGLscxB3QkxLzZ9rusUMyFUOTK5nc8wSczfME5VcLiGjSWxNoO4xCDFm9sQTNS
+         nt0X7AOJ8G81mtcLyQRCc8pOpsDOZut0IRn3dAnT/WGe2KMy21hpndiMwbUUkHgh1q6q
+         rmJA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796313576; x=1796918376;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KHPXOqy0r60IjBdv1Oca7co6zFFckV+iCVuhMRfZEZI=;
+        b=xzkwwA7wNt6jgUAmooUTLYlbRfKiVTkPFgabw+QWTwrUClxa8SKMzb7Hy/1RCRkccq
+         vwKpjO7/6cbICeIH15yThma6U9n0LhiydE+PUrudxdfaBN1oA4YBZW6nOr8S1jnrYaeE
+         0evDrq0WXXGPHXYsOeCcFWoRjjIiitmaKf22eLZ3C2foYgy9YP6dx3iAqyc9SkYn1QaV
+         FqYOSShUGMrhvJyyJ+vxn3olMstx9OHC7STEgiT9abGnfzJ50xS8ciovc0DN7UhLDOPR
+         OFwj6rJ9wlnDyQWhkjgksDFLHP3fsqHzGKrWlXFsTv0ZkCdik1tZWd+aGXqWUrVUMpgh
+         Uq3A==
+X-Forwarded-Encrypted: i=1; AL+hErEA0+Q+AyVsW32yNNS7iYHqBR7aCWDcQ8sA5GLLndlyxuHn/1ilt0ZdqXuUxuqrKUsHBL9XiDloBZmxrHY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9lVT2so1kcKe9gvUPZ///UnNHrse26Y4xFrAMX/7vHBB0LfDBf
+	orDnIpkR1esis35/cgUnuYIgDgJW+fQRf4Nnm5cKA9sfyrraSYs/zGyXOdcqoBlE0/c=
+X-Gm-Gg: AZFdTZebISxNh8Uylkw7kM5pOM1t1JBXLJv50lV09yaajhN0WsqqgxNYKCCptVx/F+I
+	2krqjhOaLPM4K3/Tfup7z0lvJ/z2tMIIF3HeVbxUiecXOQstjjVif4Hs+It/yXQzfQahzxg85Xt
+	+U5SWatKa22DaeJ7ga2QZQncM1JZM8DmrLOO0HifzyP3/QlDRUYL8CE8Qom0HoftC2cDtov2Rl4
+	/gtvAd7uSjbNA4yPhwTj8BpoPGwWuWZjMJoXCrsUELP+Ipru03iXXSOgWxbK1+GToYKUJnuBTzY
+	LfEbt6nmOh0amxrop4MxhUkrcx4QsuAiPqQfQsPJuW8jg7urdOgwJpl9yBbU3Gz23G0/WUP7Q8z
+	Yh2UgQOqWTjNS3qcm2popsEJZoH8OEV9RiiM/3ATbNZ6a6EWov5jegazPzdxrOV9KiANgdY5Ji6
+	hdpJLJqpnfDUfBX9Ofhp4bVwmirxBoZXqjvk/rM6i40uPIcaZqUQphwJ+weeMj0yPa+hHZDdyDK
+	O8ubUwM55eqchCFhrbMnG5h2IeGL/+paJk+Y2cD9D5eS/PiEfuEeg6WXW9egExBvSlguXUZkoKN
+	iD0zqoLEQMDLyYZFjCVCZ74478OBc1w=
+X-Received: by 2002:a05:6830:6e4f:b0:863:a0e2:39b2 with SMTP id 46e09a7af769-863a0e23b21mr19436797a34.3.1796313576230;
+        Thu, 03 Dec 2026 07:59:36 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 46e09a7af769-8639242b7eesm16687448a34.24.2026.12.03.07.59.34
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Thu, 03 Dec 2026 07:59:35 -0800 (PST)
+Message-ID: <6810ccef-042e-4e5b-a0a6-2a0696583b3a@riscstar.com>
+Date: Thu, 3 Dec 2026 09:59:34 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,132 +92,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202215427.798262-1-koray.fra@gmail.com> <20261202215427.798262-5-koray.fra@gmail.com>
-In-Reply-To: <20261202215427.798262-5-koray.fra@gmail.com>
-From: Amir Goldstein <amir73il@gmail.com>
-Date: Thu, 3 Dec 2026 16:59:23 +0100
-X-Gm-Features: Aa3M54rFhYPTNl5dUXcJuvF5kiXBk057U0n_xXrge0mxmYPmA0lwYxkoji4PlDM
-Message-ID: <CAOQ4uxghYbaZpS8_BA-8SvkNVY=wYsxTPDP3LsYCvieH_w5nBg@mail.gmail.com>
-Subject: Re: [PATCH v4 4/7] fs: advertise COMPR/ENCRYPT xflags in file_getattr()
-To: koraynilay <koray.fra@gmail.com>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Eric Biggers <ebiggers@kernel.org>, 
-	"Theodore Y . Ts'o" <tytso@mit.edu>, Jaegeuk Kim <jaegeuk@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Christian Brauner <brauner@kernel.org>, 
-	Shuah Khan <skhan@linuxfoundation.org>, Randy Dunlap <rdunlap@infradead.org>, 
-	Chuck Lever <cel@kernel.org>, Jeff Layton <jlayton@kernel.org>, Jan Kara <jack@suse.cz>, 
-	Alexander Aring <alex.aring@gmail.com>, "Darrick J . Wong" <djwong@kernel.org>, 
-	Andrey Albershteyn <aalbersh@kernel.org>, Miklos Szeredi <miklos@szeredi.hu>, =?UTF-8?Q?Pali_Roh=C3=A1r?= <pali@kernel.org>, 
-	Lauri Gates <lauri.gates@gmail.com>, Christoph Hellwig <hch@infradead.org>, Dave Chinner <dgc@kernel.org>, 
-	linux-btrfs@vger.kernel.org, linux-xfs@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
-	ntfs@lists.linux.dev, linux-nfs@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-doc@vger.kernel.org, linux-unionfs@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] reset: toshiba: introduce a TC9564 reset driver
+To: Philipp Zabel <p.zabel@pengutronix.de>,
+ Jerome Brunet <jbrunet@baylibre.com>
+Cc: sboyd@kernel.org, bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
+ robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org,
+ arnd@arndb.de, gregkh@linuxfoundation.org, daniel@riscstar.com,
+ mohd.anwar@oss.qualcomm.com, lorenzo.bianconi@oss.qualcomm.com,
+ fabrice.gasnier@foss.st.com, alexandre.torgue@foss.st.com,
+ marex@nabladev.com, changhuang.liang@starfivetech.com,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261201160810.2422466-1-elder@riscstar.com>
+ <20261201160810.2422466-4-elder@riscstar.com>
+ <177dec54772e01a5ee48feaf27fc600f7fd4708d.camel@pengutronix.de>
+ <179630588443.3767986.11954138491151588195.b4-reply@b4>
+ <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
+Content-Language: en-US
+From: Alex Elder <elder@riscstar.com>
+In-Reply-To: <c81b6076e3c9db151c033850df90dbdace78507a.camel@pengutronix.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 2, 2026 at 10:54=E2=80=AFPM koraynilay <koray.fra@gmail.com> wr=
-ote:
->
-> Introduce FS_XFLAG_COMPR and FS_XFLAG_ENCRYPT and update
-> fileattr_fill_*() helpers so file_getattr() and FS_IOC_FSGETXATTR
-> advertise them too, in preparation for upgrading fs/ntfs to the masks
-> API ([1] and newer versions).
->
-> Since FS_COMPR_FL is read-write only with FS_IOC_SETFLAGS for some
-> filesystems, put it in FSX_RDONLY_MASK but not in FSX_COMMON,
-> following the FS_XFLAG_CASEFOLD example.
->
-> Since FS_ENCRYPT_FL is read-only with both FS_IOC_SETFLAGS and
-> FS_IOC_FSSETXATTR/file_setattr(), put it in both FSX_RDONLY_MASK and
-> FSX_COMMON, following the FS_XFLAG_VERITY example.
->
-> Link: https://lore.kernel.org/20261122000856.536902-1-koray.fra@gmail.com=
-/ [1]
-> Signed-off-by: koraynilay <koray.fra@gmail.com>
-> ---
->  fs/file_attr.c           |  8 ++++++++
->  include/linux/fileattr.h | 18 +++++++++++++-----
->  include/uapi/linux/fs.h  |  2 ++
->  3 files changed, 23 insertions(+), 5 deletions(-)
->
-> diff --git a/fs/file_attr.c b/fs/file_attr.c
-> index 3b3e84226f71..5e8979e2bb44 100644
-> --- a/fs/file_attr.c
-> +++ b/fs/file_attr.c
-> @@ -39,6 +39,10 @@ void fileattr_fill_xflags(struct file_kattr *fa, u32 x=
-flags)
->                 fa->flags |=3D FS_VERITY_FL;
->         if (fa->fsx_xflags & FS_XFLAG_CASEFOLD)
->                 fa->flags |=3D FS_CASEFOLD_FL;
-> +       if (fa->fsx_xflags & FS_XFLAG_COMPR)
-> +               fa->flags |=3D FS_COMPR_FL;
-> +       if (fa->fsx_xflags & FS_XFLAG_ENCRYPT)
-> +               fa->flags |=3D FS_ENCRYPT_FL;
->  }
->  EXPORT_SYMBOL(fileattr_fill_xflags);
->
-> @@ -71,6 +75,10 @@ void fileattr_fill_flags(struct file_kattr *fa, u32 fl=
-ags)
->                 fa->fsx_xflags |=3D FS_XFLAG_VERITY;
->         if (fa->flags & FS_CASEFOLD_FL)
->                 fa->fsx_xflags |=3D FS_XFLAG_CASEFOLD;
-> +       if (fa->flags & FS_COMPR_FL)
-> +               fa->fsx_xflags |=3D FS_XFLAG_COMPR;
-> +       if (fa->flags & FS_ENCRYPT_FL)
-> +               fa->fsx_xflags |=3D FS_XFLAG_ENCRYPT;
->  }
->  EXPORT_SYMBOL(fileattr_fill_flags);
->
-> diff --git a/include/linux/fileattr.h b/include/linux/fileattr.h
-> index 4db19556981a..898511c04f3f 100644
-> --- a/include/linux/fileattr.h
-> +++ b/include/linux/fileattr.h
-> @@ -8,21 +8,29 @@
->  #define FILE_ATTR_SIZE_VER1 40
->  #define FILE_ATTR_SIZE_LATEST FILE_ATTR_SIZE_VER1
->
-> -/* Flags shared betwen flags/xflags */
-> +/*
-> + * FS_COMMON_FL/FSX_COMMON are preserved through an RMW cycle via either=
- UAPI
-> + * flavor. They must NOT include flags that are read-write via one API f=
-lavor
-> + * and read-only in another (e.g. CASEFOLD, COMPR).
-> + */
+On 12/3/26 8:56 AM, Philipp Zabel wrote:
+> On Do, 2026-12-03 at 14:51 +0100, Jerome Brunet wrote:
+>> On 2026-12-01 18:11:39+01:00, Philipp Zabel wrote:
+>>> On Di, 2026-12-01 at 10:08 -0600, Alex Elder wrote:
+>>>
+>>>> Define a new auxiliary device driver that manages resets implemented
+>>>> by the Toshiba TC9564 SoC.  The TC9564 clock driver creates the reset
+>>>> device, which will bind to this driver.
+>>>>
+>>>> The reset controller uses two registers to control a set of 13 resets
+>>>> that can be asserted or deasserted.  Only a subset of the resets can
+>>>> currently be managed.  The I2C and PCIE resets treated as CRITICAL,
+>>>> meaning their state should never change (and any attempt to do so
+>>>> results in a warning).
+>>>>
+>>>> The MMIO region containing the two control registers is mapped by
+>>>> the clock controller driver, and passed via the auxiliary device's
+>>>> platform data.
+>>>>
+>>>> The reset driver should normally be present whenever the TC9564 clock
+>>>> driver is enabled, so have the COMMON_CLK_TC9564 config option *imply*
+>>>> the reset driver's config option, RESET_TC9564.
+>>>>
+>>>> Co-developed-by: Daniel Thompson <daniel@riscstar.com>
+>>>> Signed-off-by: Daniel Thompson <daniel@riscstar.com>
+>>>> Signed-off-by: Alex Elder <elder@riscstar.com>
+>>>> ---
+>>>> v4: - This is a new patch containing a new auxiliary driver for the
+>>>>        reset device.  This code was previously included in the clock
+>>>>        driver.
+>>>>      - Checking for attempts to update "critical" resets is no longer
+>>>>        done at assert/deassert time.  Instead, the reset controller
+>>>>        defines a new fwnode_xlate callback to check it at "get" time.
+>>>>      - The spinlock used to wrap read/modify/write updates to the
+>>>>        reset control registers is now handled by guard().
+>>>>
+>>>>   MAINTAINERS                  |   1 +
+>>>>   drivers/clk/Kconfig          |   1 +
+>>>>   drivers/reset/Kconfig        |   7 ++
+>>>>   drivers/reset/Makefile       |   1 +
+>>>>   drivers/reset/reset-tc9564.c | 190 +++++++++++++++++++++++++++++++++++
+>>>>   5 files changed, 200 insertions(+)
+>>>>   create mode 100644 drivers/reset/reset-tc9564.c
+>>>>
+>>>> diff --git a/MAINTAINERS b/MAINTAINERS
+>>>> index aa52ede9a1aa3..8fe319f72eace 100644
+>>>> --- a/MAINTAINERS
+>>>> +++ b/MAINTAINERS
+>>>> @@ -28744,6 +28744,7 @@ M:	Lorenzo Bianconi <lorenzo.bianconi@oss.qualcomm.com>
+>>>>   M:	Alex Elder <elder@kernel.org>
+>>>>   M:	Daniel Thompson <danielt@kernel.org>
+>>>>   S:	Maintained
+>>>> +F:	drivers/reset/reset-tc9564.c
+>>>>   F:	include/dt-bindings/reset/toshiba,tc9564.h
+>>>>   
+>>>>   TOSHIBA WMI HOTKEYS DRIVER
+>>>> diff --git a/drivers/clk/Kconfig b/drivers/clk/Kconfig
+>>>> index a3d89c55f17a5..c78c5a817adec 100644
+>>>> --- a/drivers/clk/Kconfig
+>>>> +++ b/drivers/clk/Kconfig
+>>>> @@ -187,6 +187,7 @@ config COMMON_CLK_CDCE706
+>>>>   
+>>>>   config COMMON_CLK_TC9564
+>>>>   	tristate "Toshiba TC9564 clock support"
+>>>> +	imply RESET_TC9564
+>>>
+>>> I'd make RESET_TC9564 default COMMON_CLK_TC9564 instead.
+>>
+>> That was my suggestion Philipp. Both are Ok Kconfig wise
+>> The idea with imply is both reference are on single side
+>> Both Kconfig and driver string are on the clock side.
+>>
+>> With default, the Kconfig ref in in reset while aux driver
+>> reference is still in clock. It feels a little less neat to me
+> 
+> If you're fine with this, I won't object. I just got triggered by the
+> optics of a "reset:" patch touching drivers/clk/Kconfig. Because of the
+> shared dependency on patch 1, I expect this patch to go through the
+> clock tree anyway.
 
-This comment ...
+I can do it either way, but the way I currently understand
+this, Jerome is suggesting using "imply" as originally done,
+so that's what I plan to do.
 
->  #define FS_COMMON_FL \
->         (FS_SYNC_FL | FS_IMMUTABLE_FL | FS_APPEND_FL | \
->          FS_NODUMP_FL | FS_NOATIME_FL | FS_DAX_FL | \
-> -        FS_PROJINHERIT_FL | FS_VERITY_FL)
-> +        FS_PROJINHERIT_FL | FS_VERITY_FL | FS_ENCRYPT_FL)
->
->  #define FSX_COMMON \
->         (FS_XFLAG_SYNC | FS_XFLAG_IMMUTABLE | FS_XFLAG_APPEND | \
->          FS_XFLAG_NODUMP | FS_XFLAG_NOATIME | FS_XFLAG_DAX | \
-> -        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY)
-> +        FS_XFLAG_PROJINHERIT | FS_XFLAG_VERITY | FS_XFLAG_ENCRYPT)
->
-> -/* Read-only inode flags */
-> +/*
-> + * Read-only xflags via FS_IOC_FS[GS]ETXATTR and file_[gs]etattr().
-> + * The respective flags may still be read-write via FS_IOC_SETFLAGS.
-> + */
+					-Alex
 
-... and this one are very nice explanatory comments
+> 
+>> The reset needs to select the AUX BUS though
+> 
+> Agreed.
+> 
+> regards
+> Philipp
 
-THIS patch does not change their meaning it only follows it
-for adding the respective flags.
-
-Would you consider adding those comments in patch 2 which
-changes the macro names and adds an explanatory comment to
-FS_XFLAGS_MASK?
-
-In either case, feel free to add
-
-Reviewed-by: Amir Goldstein <amir73il@gmail.com>
-
-Thanks,
-Amir.
