@@ -1,72 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796336222;
-	b=mVLlwlQMw3+vFnrmEn+YINCXTReKWeQjDCHtnS2nqlMKprjA5kAk1XWbl2uwhPi/u7px
-	 UIIY/FrgMHL0kkW67wk3WjBGxKk4wkhO+Aqc7RQsNVK2JcKeGjqJ150PhY6BgGt4bc9x7
-	 avZ+fOrf9F7RHh1Fgt8cPn4JxrgLhWnOMxMI75lYyHCHzuEkj7l5jigRNrJghoM/apVp7
-	 nWexmtVhWf+q2exmaAhX49AhjCG6BkkCQ+D/nQ0AS+h1rnCNeFwTPlpMitDZs/KxfsgXc
-	 KLC0rSlmkhXD6YwNyRMzzRdC0227UtIZ/yVFG96o0spxB7r37tTxWA1PYkMwW14UOKw==
+	t=1796336316;
+	b=Ik2ZtHNsf9oRvptC/LtZp5ySilp24uZWhbuZfwLBCu2YmJQyBYH4+3RskyiSptSjipfS
+	 yhemm95ao+wqATCFxsX+jqAya6HFL0f77XJ8BGW2TEFf9tWLqjLCmDGMtLukDM3avl+k0
+	 OViMYZaH07NqFT1I4ur4FvrujltrsBX1CBs6uuCpZrCS5S3cDelegysT0ZEleTpAEkFQI
+	 nhOUZ/E3LCNrn3GyPiaIOTBuSZ67wbMZK58EuQgykiYTjpAwSCdQuYmgm0CMtJsLVh/Lb
+	 v8Sa8f7AixVojbEiBb4JfAAobno+kkeJp5tZDA+UXrI+XtnHf7bEVPfhFWHiN8uR8sw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796336222;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796336316;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=twh4ileIL3LHQWRRBM8UzqVjtyfTFkdQBSafAk1YdzY=;
-	b=hI0Yo0nO9lZeBAjacSVNpoAodiMGf1Yu/eaoKyBsDBvc3i8/VW73Pg7eK7QrGim6Ki9g
-	 sD3+LJY+1RFRQNXCdC9Vw22liuRqhLWRLOgx1yXk0EWmbcFIEZbqRTfnFfnkXZsD46uU9
-	 M+bG8Q7BC+QpncaQiaIXU/pf2q7T2qIWQyt8DxYkwKAdz2gfpYR5U4K4l/JdVk1DDN4UW
-	 FkWmB61PCT1oqWTuIrTnKzhKDL2Ja9VffZRQwscvXjFlfPqChYmFhHlP27n216S6EvI2k
-	 HYgPDkU0KCfGCJy9F2mfRwSFp5BbFBytIncGkqCbnEgMpiMkT8mJXdipWNMdbHqLjUg==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cIRT9kv79QFxwAeGTj/jp5gTUrBSmtJj9F0hoj1fDQE=;
+	b=P1KQS+EWRiHtUk/7ICGq/XSEFeEkHiulQ55VBTQ2o9W8AEDsNqXlPHR3XutFJO2u5jLV
+	 hMwawm6OMWp/rmDAI5Z9TWafpfFiZSjLF2+mfnFlTMuPnTGzJJFMi1X+Yjch3KfPTQWFA
+	 2zIIawGySV7oCjQNel3yhE+CdANqwlhC6KRUJt4lLdfMNZ5yVbnlHdHOvFn3zvjsKW4SZ
+	 kKnAJbfCgEGIo7TM/Dt8TcqeXvHfmBRsw8TXMrcYtgemLH/8BOw1A9V/o8DSDVa50pdKq
+	 G3blPKmSTuIqK8GVy/rJHPxowOtewnwvZBA6b9rPf4RYhpJblM3EKUpZf/uvG+XNeCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CcC66TcN;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MmLjMAOQ;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AAD5606A322
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:17:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AAD5606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FB1606A32D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 22:18:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FB1606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CcC66TcN
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-387504b29bfso661164eec.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:17:01 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=MmLjMAOQ
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4a5177d78c7so2743995e9.2
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 14:18:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1796336221; x=1796941021; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=twh4ileIL3LHQWRRBM8UzqVjtyfTFkdQBSafAk1YdzY=;
-        b=CcC66TcN2RPI/1n/retTa/+rkAYVsw0Yua5kXs3n7xthg2QFBWq/yEuUUtm2ZZEwjk
-         I1R0u+w4LL7rbiklmRVlmTygNtwyCPegUe+YdehsjVfKn2S5GfOeG3yR5dfO/fi0PB4t
-         RLxTXFi23yq5f1H/DM3BmqqxSQ4JI0p9nlq/GULvdQM2itiGZ2lXcXSpfMN58/vXSkrc
-         lzTc4bt510TLoCaFE5MfZDVIxG7MsSV4gCwcTG88GEguVMGbBYCp7PHRmhac1/oIAooL
-         15CYw6cVsD4Ksm9O7g1c4qgIrtliOmH9/3I/BLYKXuXXRz10TU3wckiHHFOYDTF7e4oy
-         dE3w==
+        d=gmail.com; s=20260707; t=1796336314; x=1796941114; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cIRT9kv79QFxwAeGTj/jp5gTUrBSmtJj9F0hoj1fDQE=;
+        b=MmLjMAOQ0FA1NLZdRQKzpPp2Asjmgxc33Fjm39LSG6xtJQKGa4VkbH9I5R6L2kyxDO
+         GLntmEvp6KxCvR/N8k4WS6mB9TVO079lJYDzd6YZq7Mdr5aIozcv3yC+vXFQiq+3n9Gr
+         /lDUbfjdHNXusVmBYIMZs/r1o5IaX3zAjkcBPC7sMdK2wdU/ow571HsdpkIF3gD3NPXx
+         OS2rR/sZ3oG+UuDJD6C/T77uLoZ070SE+gTiHx/ZaX/OEeTb8bvt8CGT/c+cgNBoJWab
+         AJsGqVBGKm9h0iloaobBl1A9mB9kGMCJv6r4+fCapBWR8CJPV6uqQbISP3VmcvU1g4e8
+         vLNQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796336221; x=1796941021;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=twh4ileIL3LHQWRRBM8UzqVjtyfTFkdQBSafAk1YdzY=;
-        b=1MhtGVpyup5gm8N3AEEVzFzHNmJnCNumwUbDe1asHgbiVAgu1JBh34+41zMjB3ffNM
-         iZ2cQMkbwNwXDiPmu/dNPWOeFjeRZptWPib0h07CqSFEujgSf7JfejWoLXHIeBK+8Vs6
-         vxlUkmm5DAOBSw6wuwyWKDH1mnlLIqbtxRtnZMyx2BGIkGZknHowf7IR1n0Ab4RtNV7W
-         Wzp+SmM9CfOCLrjR6o5Q5zQY87F9vc/4S8e4Tgb16s8wnZ/eN/QjVEzD7U9Gy9ZenWb7
-         WYN0gIxu7Qw7iUeGoGl+uJ5dbrVXSnbs3qEEvGxHUug4QjiC2g7od8RRhQNvuq976qol
-         sD5g==
-X-Forwarded-Encrypted: i=1; AL+hErE5AF4gSFI+Si2CdTFOezUZRkyb8bKlIHLoOVDDs2+GsBf4qkpjjeIBNHb3MMvm6LuZ8fF5wZn0BXjDKdw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/c3VslxLyDWnaIfj4FSZgdP+J57PO/Wx4MdN6AlH+Na/uA+bJb
-	gIjuEWMRpT6uyiMT8CUnZ1LSRMNCkjo6jEKQxJJF9ZYMybkEw4w3cN7f74WrHtm2p3232CFkehD
-	mi8ZmzwOxZw==
-X-Received: from dlar19-n1.prod.google.com ([2002:a05:701b:21d3:10b0:163:a42e:b837])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7022:b1d4:20b0:184:5f2e:aa52
- with SMTP id a92af1059eb24-1b5d70fe4a7mr225791c88.16.1796336220888; Thu, 03
- Dec 2026 14:17:00 -0800 (PST)
-Date: Thu,  3 Dec 2026 14:16:56 -0800
+        d=1e100.net; s=20260707; t=1796336314; x=1796941114;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cIRT9kv79QFxwAeGTj/jp5gTUrBSmtJj9F0hoj1fDQE=;
+        b=JjaPy3+eo5T3D9OAYAAzIJleDrCkbfIEtvNUJsJIKiSj7BZvHHzO1RZzdI8Y4+byuW
+         CwVnnS4g64+BU92oJy14ddkmy25x5DBEAHrb/Gpd+e7eUaNYZGJ3U8pqPT+byUKlu5LQ
+         cm07adYn09QSjz6pOPeB76qXO3GDdC/mLN7R1ovGJP+fMYa6EnPqvZKH8p/F4Y0immvw
+         NmNpNpB91LD1Z+tGD9kNgsWsYuQnu5Da75TSF9XUpEmWI5VEjYedvrWmtq16+e4spc4j
+         pWmtlrRNJ0RC52oU73SwYsa5UoQq+QbyotmlLWGiZJDNZoUSQnSL0wY8WD4ziU6nabQ6
+         yiYw==
+X-Forwarded-Encrypted: i=1; AL+hErHMSLCcsBvZ2mlb7mgYbrg2ysQS5Fl87t9sexGK3XhAp88gG1VdOgo9mOMn5KhRaisHtrp1r7ZdRhu9ANc=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8q2bFMOiUBJpfzrupKf+sZYS/r5C3Ua+70uJZLfm92uLy6641w
+	22wn7ldYc+EylFMjsMUtYWHxztlCru3F3NeqDrl4/UhHW8QLGb9Wt/BT
+X-Gm-Gg: AZFdTZesoHmZvcoY8FVI905qo5di/ejjzaov8OfK/FLmbLyozRBtsDFlgVDwdkLwkDz
+	EXAz4fby1y+XUyiY/Ulq0p3IpPwPEsOEg9CL7M5NGWZ1q6G5N2cbGomrqy2olw7yDbBYMRAN8ld
+	cVrPWA6Dt/xgORKfEF4cfUm95CLiDC2dwAwG87ZpxJYAR2UiuoumkedxjUuvmns3TqViRdh/52B
+	zUvgsSgpzb2dW087ma+IobTwuuy7aVn60WQLSTahMqn3rqO6lg41AUtNEdcga1FasRv/GJq4tCZ
+	A/beOpRRAYMS3XrpAU6QaHL84lPGDn/c9zG9+minLwL1RAefEqOPMtlzs0vtdsrx6VpASID5AkG
+	eFRfv/7hqQPUMMqDaqB8gHo2L0VV5G8samH/6uJPWia6070esFKcpWqStfM4EoOs9fBM1YHKCsW
+	H7bYxjywUjH2eRjiplv1Zb8gbvUxlwfuYP4YcxCVfViBnFi1PRcy1gMoSSR5dUmjKF42+ezVene
+	pTeu7jtc9Njvx/ShewKASBLb50JIhMmfTMWlCpSVzEKYay4sYv4B6pJqPs9UE1dbwAG4oiphFZr
+	ZkdeD41DNvKNBMrbVUZlieJCWuxVGtU1Oluy/chBFY0iPVH3k/Nk7MfwNzs7wtK9D5UHIrleGez
+	jWEqCMliADJ1knRgFJiupRyBppSI/Lw2VMefe8b/D5wQf08ynEpSbfcrDXtaN2zE6sLIbStu4sa
+	rBIoY87S/41kithwBYkQ7ueLzUyTYZyNv8+FcudGVTrJ/eFfLoRFAzZDVjcfx/IdwNQ3plyz3El
+	MTyLqRMPEwQXxz9f+g=
+X-Received: by 2002:a05:600c:3487:b0:4bb:6752:8413 with SMTP id 5b1f17b1804b1-4bbeb8512d4mr728485e9.8.1796336313963;
+        Thu, 03 Dec 2026 14:18:33 -0800 (PST)
+Received: from px13.tail3a7e86.ts.net (91-201-160-62.ip4.as24916.net. [91.201.160.62])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bbea29f9fesm7590045e9.10.2026.12.03.14.18.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Thu, 03 Dec 2026 14:18:33 -0800 (PST)
+From: Lee Mann <leepaulmann@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	linux-sound@vger.kernel.org
+Cc: Baojun Xu <baojun.xu@ti.com>,
+	Shenghao Ding <shenghao-ding@ti.com>,
+	Niranjan H Y <niranjan.hy@ti.com>,
+	Waldemar Hamm <waldemarhamm@gmail.com>,
+	Thorsten Leemhuis <regressions@leemhuis.info>,
+	regressions@lists.linux.dev,
+	Antoine Monnet <antoine@montane.tech>,
+	Andrey Golovko <andrey.golovko@gmail.com>,
+	Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+	Matthew Schwartz <matthew.schwartz@linux.dev>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] ASoC: tas2783-sdw: restore the stereo split when no SDCA function data
+Date: Thu,  3 Dec 2026 22:18:26 +0000
+Message-ID: <20261203221826.32755-1-leepaulmann@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,232 +107,96 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.56.1.915.g69d5ec7298-goog
-Message-ID: <20261203221656.1581722-1-irogers@google.com>
-Subject: [PATCH] libperf evlist: Update group leader and nr_members in perf_evlist__remove()
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>
-Cc: Thomas Falcon <thomas.falcon@intel.com>, TAKANO Mitsuhiro <takano32@gmail.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-perf_evlist__remove() deletes the evsel from evlist->entries via
-list_del_init() without updating group leadership or member counts:
+Commit f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status
+check") removed the per-amp channel mask from tas_sdw_hw_params(), on
+the basis that the channel is selected by the SDCA init table from
+ACPI DisCo.
 
-1. If the removed evsel is a group leader, remaining members in the
-   evlist keep a dangling leader pointer to the detached evsel whose
-   list_head now points to itself. Subsequent group walks such as
-   for_each_group_evsel() in evsel__group_desc() then spin in an
-   infinite loop.
+That only holds when the SmartAmp function is parsed. On the ASUS
+ProArt PX13 (HN7306EA, two TAS2783 on SoundWire link 1) the ACPI
+declares the function type without a DisCo constant, so
+sdca_parse_function() fails, sa_func_data stays NULL and the init
+table is never written. Both amps keep the PPU21 Posture Number
+(0x01) from tas2783_init_seq and, with the full playback mask, the
+right speaker is silent.
 
-   This can be triggered directly on hybrid x86 systems (for example,
-   with cpu_core on CPUs 0-15 and cpu_atom on CPUs 16-27):
+Restore the split for that case only: when sa_func_data is NULL and
+the link has one amp per channel, give each amp a single channel, as
+before f42fbd560cd8, and set ch_count to match the mask.
+sdw_compute_slave_ports() then places the amps in consecutive slots
+in link order. Links with more amps than channels, such as the
+four-amp tas2783_2_adr boards, keep the full mask: there the split
+pushes amps 3 and 4 past the two-channel payload. Platforms where the
+init table is applied are unchanged.
 
-     $ perf stat -C 0 -e '{cycles,duration_time}' -- true
+Tested on the PX13 on v7.3.7 with the v7.4-rc5 driver plus this patch,
+speaker-test -c2 -t wav: left and right correct (v2; v3 changes only
+the comment and changelog).
 
-   The parser regroups this into '{cpu_atom/cycles/,duration_time},
-   cpu_core/cycles/', __perf_evlist__propagate_maps() removes
-   cpu_atom/cycles/ because its CPU intersection with -C 0 is empty,
-   leaving duration_time->core.leader pointing to the removed
-   cpu_atom/cycles/, and evlist__check_cpu_maps() hangs forever in
-   evsel__group_desc().
-
-2. If the removed evsel is a non-leader group member, its leader's
-   nr_members is never decremented, leaving stale group sizes.
-
-Update perf_evlist__remove() to promote the first remaining group member
-to leader (reparenting all remaining members and updating nr_members)
-when removing a group leader, decrement leader->nr_members when removing
-a non-leader member, and reset the removed evsel's leader and nr_members.
-
-Add unit tests in tools/lib/perf/tests/test-evlist.c covering direct
-removal and empty-CPU map propagation removal for both group leaders and
-group members.
-
-Fixes: 811082e4b668 ("perf parse-events: Support user CPUs mixed with threads/processes")
-Signed-off-by: Ian Rogers <irogers@google.com>
+Fixes: f42fbd560cd8 ("ASoC: tas2783-sdw: add firmware download status check")
+Closes: https://lore.kernel.org/all/20261107212552.10990-1-leepaulmann@gmail.com/
+Link: https://github.com/thesofproject/linux/issues/6037
+Assisted-by: LLM
+Signed-off-by: Lee Mann <leepaulmann@gmail.com>
 ---
- tools/lib/perf/evlist.c            |  23 ++++++
- tools/lib/perf/tests/test-evlist.c | 112 +++++++++++++++++++++++++++++
- 2 files changed, 135 insertions(+)
+v3: comment and changelog only, no code change (sashiko-bot review):
+ - PPU21 control 0x10 written by tas2783_init_seq is Posture Number,
+   not ClusterIndex
+ - the slot each amp takes comes from its order on the link; the mask
+   only sets how many channels it takes
+v2: https://lore.kernel.org/all/?q=s%3A%22PATCH+v2%22+s%3A%22restore+the+stereo+split%22
+ - only split when the link has two amps (Mark: four-amp tas2783_2_adr;
+   Waldemar Hamm's report from a four-amp HP board shows amps 3/4
+   silent with the split and correct stereo with the full mask)
+ - set stream_config.ch_count to 1 to match the mask (Mark)
 
-diff --git a/tools/lib/perf/evlist.c b/tools/lib/perf/evlist.c
-index c1c5b0684eed..65a88e6d767e 100644
---- a/tools/lib/perf/evlist.c
-+++ b/tools/lib/perf/evlist.c
-@@ -188,8 +188,31 @@ void perf_evlist__add(struct perf_evlist *evlist,
- void perf_evlist__remove(struct perf_evlist *evlist,
- 			 struct perf_evsel *evsel)
- {
-+	struct perf_evsel *pos;
+Baojun, could you check this on your two-amp boards? I expect them to
+log "Found Smart Amp function", in which case nothing changes there.
+
+AI note: written with Claude Code; I reviewed, built and tested it.
+
+ sound/soc/codecs/tas2783-sdw.c | 25 +++++++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
+
+diff --git a/sound/soc/codecs/tas2783-sdw.c b/sound/soc/codecs/tas2783-sdw.c
+index 3f21700..cc9a3e1 100644
+--- a/sound/soc/codecs/tas2783-sdw.c
++++ b/sound/soc/codecs/tas2783-sdw.c
+@@ -995,6 +995,31 @@ static s32 tas_sdw_hw_params(struct snd_pcm_substream *substream,
+ 	snd_sdw_params_to_config(substream, params,
+ 				 &stream_config, &port_config);
+ 
++	/*
++	 * Without the SDCA SmartAmp function data from ACPI DisCo, the per-amp
++	 * init table is never written and both amps keep the PPU21 Posture
++	 * Number from tas2783_init_seq, so with the full mask from
++	 * snd_sdw_params_to_config() the pair does not render stereo.  On a
++	 * link with one amp per channel, give each amp a single channel, as
++	 * the prefix-based split did before; sdw_compute_slave_ports() then
++	 * places the amps in consecutive slots in link order.  Links with more
++	 * amps than channels keep the full mask, as do platforms where the
++	 * init table is applied.
++	 */
++	if (!tas_dev->sa_func_data &&
++	    substream->stream == SNDRV_PCM_STREAM_PLAYBACK &&
++	    params_channels(params) == 2 &&
++	    snd_soc_substream_to_rtd(substream)->dai_link->num_codecs == 2 &&
++	    component->name_prefix) {
++		const char *idx_str = strrchr(component->name_prefix, '-');
++		unsigned long idx;
 +
- 	list_del_init(&evsel->node);
- 	evlist->nr_entries -= 1;
-+
-+	if (evsel->leader == evsel) {
-+		struct perf_evsel *new_leader = NULL;
-+		int nr_members = 0;
-+
-+		perf_evlist__for_each_evsel(evlist, pos) {
-+			if (pos->leader == evsel) {
-+				if (!new_leader)
-+					new_leader = pos;
-+				pos->leader = new_leader;
-+				nr_members++;
-+			}
++		if (idx_str && !kstrtoul(idx_str + 1, 10, &idx) && idx) {
++			port_config.ch_mask = (idx & 1) ? BIT(0) : BIT(1);
++			stream_config.ch_count = 1;
 +		}
-+		if (new_leader)
-+			new_leader->nr_members = nr_members;
-+	} else if (evsel->leader) {
-+		if (evsel->leader->nr_members > 0)
-+			evsel->leader->nr_members--;
 +	}
-+	evsel->leader = evsel;
-+	evsel->nr_members = 0;
- }
- 
- struct perf_evlist *perf_evlist__new(void)
-diff --git a/tools/lib/perf/tests/test-evlist.c b/tools/lib/perf/tests/test-evlist.c
-index 10f70cb41ff1..2b8de4767ba4 100644
---- a/tools/lib/perf/tests/test-evlist.c
-+++ b/tools/lib/perf/tests/test-evlist.c
-@@ -20,6 +20,7 @@
- #include <internal/tests.h>
- #include <api/fs/fs.h>
- #include "tests.h"
-+#include <internal/evlist.h>
- #include <internal/evsel.h>
- 
- #define EVENT_NUM 15
-@@ -571,6 +572,116 @@ static int test_stat_multiplexing(void)
- 	return 0;
- }
- 
-+static int test_remove_group_leader(void)
-+{
-+	struct perf_cpu_map *cpus;
-+	struct perf_evlist *evlist;
-+	struct perf_evsel *e1, *e2, *e3, *evsel;
-+	struct perf_event_attr attr = {
-+		.type	= PERF_TYPE_SOFTWARE,
-+		.config	= PERF_COUNT_SW_TASK_CLOCK,
-+	};
-+	int count;
 +
-+	/* 1. Direct removal of a member and then the leader. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	e3 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2 && e3);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__add(evlist, e3);
-+	perf_evlist__set_leader(evlist);
-+	__T("wrong initial group size", e1->nr_members == 3);
-+
-+	perf_evlist__remove(evlist, e2);
-+	__T("removed member leader not reset", e2->leader == e2 && e2->nr_members == 0);
-+	__T("leader nr_members not decremented", e1->leader == e1 && e1->nr_members == 2);
-+	__T("remaining member leader changed", e3->leader == e1);
-+	perf_evsel__delete(e2);
-+
-+	perf_evlist__remove(evlist, e1);
-+	__T("removed leader not reset", e1->leader == e1 && e1->nr_members == 0);
-+	__T("remaining member not promoted", e3->leader == e3 && e3->nr_members == 1);
-+	perf_evsel__delete(e1);
-+
-+	perf_evlist__delete(evlist);
-+
-+	/* 2. Leader removal via empty CPU map intersection in propagate_maps. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	e3 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2 && e3);
-+
-+	e1->pmu_cpus = perf_cpu_map__new("1");
-+	e2->pmu_cpus = perf_cpu_map__new("0");
-+	e3->pmu_cpus = perf_cpu_map__new("0");
-+	cpus = perf_cpu_map__new("0");
-+	__T("failed to create cpu maps", e1->pmu_cpus && e2->pmu_cpus && e3->pmu_cpus && cpus);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__add(evlist, e3);
-+	perf_evlist__set_leader(evlist);
-+
-+	evlist->has_user_cpus = true;
-+	perf_evlist__set_maps(evlist, cpus, NULL);
-+
-+	count = 0;
-+	perf_evlist__for_each_evsel(evlist, evsel) {
-+		__T("dangling leader pointer", evsel->leader != e1);
-+		count++;
-+	}
-+	__T("wrong evlist entry count", count == 2);
-+	__T("removed leader not reset", e1->leader == e1 && e1->nr_members == 0);
-+	__T("new leader not promoted", e2->leader == e2 && e2->nr_members == 2 && e2->idx == 0);
-+	__T("member not reparented", e3->leader == e2 && e3->idx == 1);
-+
-+	perf_evsel__delete(e1);
-+	perf_evlist__delete(evlist);
-+	perf_cpu_map__put(cpus);
-+
-+	/* 3. Member removal via empty CPU map intersection in propagate_maps. */
-+	evlist = perf_evlist__new();
-+	__T("failed to create evlist", evlist);
-+
-+	e1 = perf_evsel__new(&attr);
-+	e2 = perf_evsel__new(&attr);
-+	__T("failed to create evsels", e1 && e2);
-+
-+	e1->pmu_cpus = perf_cpu_map__new("0");
-+	e2->pmu_cpus = perf_cpu_map__new("1");
-+	cpus = perf_cpu_map__new("0");
-+	__T("failed to create cpu maps", e1->pmu_cpus && e2->pmu_cpus && cpus);
-+
-+	perf_evlist__add(evlist, e1);
-+	perf_evlist__add(evlist, e2);
-+	perf_evlist__set_leader(evlist);
-+
-+	evlist->has_user_cpus = true;
-+	perf_evlist__set_maps(evlist, cpus, NULL);
-+
-+	count = 0;
-+	perf_evlist__for_each_evsel(evlist, evsel)
-+		count++;
-+	__T("wrong evlist entry count", count == 1);
-+	__T("leader nr_members not decremented", e1->leader == e1 && e1->nr_members == 1);
-+	__T("removed member not reset", e2->leader == e2 && e2->nr_members == 0);
-+
-+	perf_evsel__delete(e2);
-+	perf_evlist__delete(evlist);
-+	perf_cpu_map__put(cpus);
-+
-+	return 0;
-+}
-+
- int test_evlist(int argc, char **argv)
- {
- 	__T_START;
-@@ -583,6 +694,7 @@ int test_evlist(int argc, char **argv)
- 	test_mmap_thread();
- 	test_mmap_cpus();
- 	test_stat_multiplexing();
-+	test_remove_group_leader();
- 
- 	__T_END;
- 	return tests_failed == 0 ? 0 : -1;
+ 	/* port 1 for playback */
+ 	if (substream->stream == SNDRV_PCM_STREAM_PLAYBACK)
+ 		port_config.num = 1;
 -- 
-2.56.1.915.g69d5ec7298-goog
+2.56.1
 
