@@ -1,67 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.81
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796262053;
-	b=iwaDOs1kpaGPpILd4Nxg8iTemu+VrMf4RAOW8C5NPIGD/K/mI9rxznybSbP2Q90Adora
-	 NhNSOI6/Kr/wODaWrbG/kZgPmt7BrLYyjPm61JlfvTSF5GFJ+m7Tz1ziXop/06jI5vekF
-	 FpUsd4jo1f7ptvMDczDln7tHBSdOwRqrV5/xZx5ZZwn67N+iUXl/kKnX8MlxJkosHayqE
-	 YOYyODkJOCLNi6T2pPd1ee060Tr3FyCdqGv0Ey8R4nduK8tJanXOaemnhT0w2oOgUWiWm
-	 4cgqbBbqx1v2y1C0ZJhA50ibpP03rO/ZZ5KceEJ8BLtwqBi52fSacfa2k8/tJdq/XOg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796262053;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=g2yHHKswGUO7Rp6unIjMTP4walSGHDMOMK+qip3SO4s=;
-	b=xLRq+K0/3BFzo0QUMt5PxvH/epiS2CIZdJV12RXBp+7RWN2C3sKdiSn0fBNQKaFa2Lvy
-	 oartV9XZumwBf70U6dQ16QC2jgpeHFPtI9BgDdvuI2PWJkVm+Bj5QMr4zMzUsW3eGl3Ll
-	 uu0R4X8uyuxt1828bEfjIeIhMV7GX0Wv96jSOdCDHA8dnYEep8JnnPwux/ViGfu0Fnfzz
-	 xeKqYmf1xrIgAH4QOo6OaKkEvvRGn81SED1cxPiE12K9pmNypvpQ/g6042Rmn90IEKNO0
-	 /CWwDFt3hiU9rs2qp2zPIwaLqCJ4Bx5bLRg3BGSYfJgVPFSajHfOhxe5DsC341ifYvg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FIj1doZT;
-	arc=none smtp.remote-ip=95.215.58.81
-Received: from mta1.migadu.com (out-81.mta1.migadu.com [95.215.58.81])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1796262057;
+	b=zTd/tX8dJv0OfLFAfAHPscF8JsBnkv6l5sf7aOpIYaBr1Rq1RPEJHQXQuxV5OGE8eQWc
+	 IKeT6V3Ic1fv70vjjBIJPqcC/0Ka3WcZP60fZ0wUeZtuCgInNTsOFLCNqzZKII5Owdpeg
+	 aR1TLkblX66zs7GxSt1W2YKzw9mRVIC1nNY2JDDOzlw16qvFTcBx5e6tYriIae35/HWeR
+	 HCY8ZTD7CasTOyR4n4OThBcZFO+xtUub1NoyZ9zzkR9HFRHD0VRjdjvWSia3fpLDnFyBr
+	 bn+PiwyFxLJu7vBwP7MI6N08k/tQylp2EFkjRjBl2qp/bmY8n0/mnz/xVjkOZZWe7VA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796262057;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=h4+iPZtIXXZCNUyFh2r+pRI8mthJn+JPBk2mhunvXI0=;
+	b=VCFOqo1WyOo8vvaFpArQxIb0gAm2Nrtrlz3nHVE72hKDOb0kOsbGJQStl+zB5V4bNldQ
+	 1fRinQCjn32TfvWO/p57aEBoKuXwt5Z/yl2aNRQfetp8J77qysmfYihFKx2Jyu2nkuRqB
+	 iNAa8gi3Od9+QLMZfClkrrymR6WSpeoS5HzM36fC90P11pDI8h+cz/xfQqs3wbkFTZqdR
+	 RFFaUBFBKzeXBo3ewSY8VUkym11aPB8E02iQQMfo9J9fzq26bTYjFRxs/yJSg8JfGMrm0
+	 kGBA8CmFz+yvndjbimCkgmZzyxN8bepDqmQWSIPYG7TcAm2Rt7vSazLoHOsWKeUjy5g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=REwJdNLp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.43
+Received: from mail-dl1-f43.google.com (mail-dl1-f43.google.com [74.125.82.43])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4663A606A32C
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:40:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4663A606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5C9F606A33D
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 01:40:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5C9F606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=FIj1doZT
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=f77DSBFyyoz8vhG4srljna96UGyKHYq51rPtQDDZa+Q=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1796262050; v=1; x=1796866850;
- b=FIj1doZTt3rTPOYGIr7zqbbRIv9AsiIcAYagz5/lf4o3cVY7hKCNSx81I+6XHtiTrj7Imrhm
- RwneLiak5xJrPuKqN3IqJR3aw2Rak6F1ivUmg6GMeiRovEyRgWqlLCE4O3A0MQRpJuLp9Bsv8+s
- 2Bu85Ac7tkNyIZoi3pMXEj3I=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta12.migadu.com with ESMTPS id dd0ec7c90abeaeab;
-	Thu, 03 Dec 2026 01:40:49 +0000
-X-Mizu-Trace-ID: dd0ec7c90abeaeab
-X-Migadu-Flow: FLOW_OUT
-Date: Thu, 3 Dec 2026 09:40:39 +0800
-From: Hangbin Liu <hangbin.liu@linux.dev>
-To: Paolo Abeni <pabeni@redhat.com>
-Cc: netdev-bot+sinfo@kernel.org, Jay Vosburgh <jv@jvosburgh.net>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net-next] bonding: roll back fail_over_mac if enslave
- fails
-Message-ID: <axDIJYh7OVeBqfQl@fedora>
-References: <20261124-bond_fail_over_mac-v1-1-9caee319331f@kylinos.cn>
- <179552388563.3294.14587394953378202358@kernel.org>
- <7b2988d2-732c-4de2-8f54-8e6ecb08ef3b@redhat.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=REwJdNLp
+Received: by mail-dl1-f43.google.com with SMTP id a92af1059eb24-1ae7fc5681dso1227c88.1
+        for <linux-kernel@vger.kernel.org>; Wed, 02 Dec 2026 17:40:56 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1796262056; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GdhBPE1uGf7ZjNLWO/uEK2zThJ2VKOLF9zQORCXC/lR7Ff9knM6ejfHUNHce9jaYVS
+         wZBjQJV/CszW6qPF6ddoXs6BNEEHL6MKy2IxSECvcmxDtfSYfkIVL5vPU9hpOuac1Ceq
+         l2H7j2H+7JIvf3bLghQHFcWS2mLJaMgAO1KoYyVvRmdBU1p7L5OfMhuVfxEaDGRyLn7e
+         5jJikQpfaam9DE0NmKx+IJS33Ql6wrb9brr9NuOPDAFQ/hCIZ8D829UStugDoox2vMHf
+         txqCR0mCQ+PQ5yed9LTOY0uMU6SMA8y6O+p3eIIw97JlWXjh6iL7HER3AqOWFuBIoeJ/
+         nyYg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=h4+iPZtIXXZCNUyFh2r+pRI8mthJn+JPBk2mhunvXI0=;
+        fh=0VyjIkC7ztsC+fuAEpcbWmul3kZdWUQv79UmBv5x400=;
+        b=o4KgkR8g1cF6qJjom+sCztz7Re5YeGhuxPLUgr/PABEjiO2edxuYzbPx0JTxDuadwP
+         dy6BhzCAvwymTHFrc/EDzi2U4MWSn9bGX5z31VK1vySUjA/TMkqPndv9FAq+Ivya4C5H
+         76q7apDE39Pe3IEr1KNBdgSdR9UscH8/9+WFmBb5AykQ240mj/X+jZXLkee9FMkVDKIY
+         jWJ3B0MfNmXLZ1DzAC9P5Y+lbVLZGgpXvdKR1dMAgQ5d7EmMw156idcFfsEe8wXzZTUn
+         txMdr6ylMmwFMNm/0+ftE7N8OT9+tZAmNmI2WH2sbmpvIzTzl4nEsF3It6RmDwSSc9U+
+         vhFA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1796262056; x=1796866856; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=h4+iPZtIXXZCNUyFh2r+pRI8mthJn+JPBk2mhunvXI0=;
+        b=REwJdNLpUSSYf5m0HtJFySqmVj7rd/xqgP8lXEFCOCBK17xwx2YVelWSWOd1YV38Th
+         yRK7Gnv5h6h+39Y0kG1kMU8VtFB33WZuGLHrJPA0WTVCjemMpUl5jMSkUyjMl0vXw4et
+         9lOSry0kv6Nbvgd1DL//ixtaMSxa/3cY9KTaQCUUo765W7NhJw/LxP+pzhY38sLjlEzV
+         Z6OyVsocwWbOG4thH2NYxWtev56yVkrBDuP0hcztX/4sdNOETYPBFTi9YXmH2+6P1d0r
+         MEFwewzzfla3n5A+8cKqS7uq4aJJ9W+HBQ74t2jRoHYt18068kuGul/WkIeXAMr0xqFf
+         LsJg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1796262056; x=1796866856;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=h4+iPZtIXXZCNUyFh2r+pRI8mthJn+JPBk2mhunvXI0=;
+        b=gvtqQQZ5lxEJTMgdv9lnJxagsWM4S7zTMkgmNyRA/cuDq4o0miZBsSRlA6VTnmK0MT
+         rxbP4NkMs76V+ffI5e2anVFaOrX923xRTrwsrGmjfoxp13gMagEdgUFG8lcO6jzWQko0
+         h764VFW6ss12FR22jA93zGf3W/1mdUEEkQk2s0U3qzw3pzWHUn0Uhdt2SYflkavQXnvx
+         XOBdSD4ZSP5NF+SAuWqMP0gbBWqhXgjJ0UIT00HaGw5LelGA0ryM+/64mkeGJJf0MCrF
+         /vZYi8Bs5+8xyfZpcBCmtsWpB1dgKKEKXttcSGfoOIp04NO2doPDSU1tB7CAXJuH4Vm3
+         cQPQ==
+X-Forwarded-Encrypted: i=1; AL+hErE3m3Wi3d+s189SoXhqAVYNSw/Ywf3eOQC7l58YhvXROTN35RQbn/DAWjkbSViwtM6Wd/IKCzDufNyb/xs=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8VjTWT07+jaXApNYFa2OG7xIiuU08jUzIdJvB7IL6fLHAhUQC4
+	XrNXVQU8aP2JPpfDjoXJiXf7sk5VZ11ckaM9sX6wkIowztKA59Sy2y4uB3sj3Jye4XW0brMSlw6
+	YGBTcqg2BwEYyZtISBPMi0peVEiGWbfz2fJCrwyc=
+X-Gm-Gg: AZFdTZf2lz60YZ0StAhRZ4/vnTL/nsMLiDBH/5sUYUC37kqwmj1EH1fvemU9nM+Dv/w
+	pzjKYSygRmsezz1kgr+bhnnUqOdFOx9blQsro7JmWrGbTx6IBIrtSykh9BlWhZEeVuAeuZWwseN
+	hf7tTk1Ui42DEAPK4vGejNIzUMc9ElNjZkOmbnxK3H2cvLalzBeM7aDEZbSo/3Sfumhq8JBRono
+	Ni9qAVnCn0HxCsCrpSp1K6gsGRoyaebwcg8Am4gKZHo6+BxlYYMNpVjtLi0ReYcffTApmNdPIaJ
+	KAHkz4tnEZoM+jAEAemfi2Y7nmGlvJHOHjsbAKgrWs7C2addLtowdnHXJ+Lw9wLxo9EOVHx0vyx
+	qsNx4Al0nD6frnCsdscn10gMgKtV5lXUiGtw9eaYHWfs9MVD++1Mb+buwfeye+uOkLrEiCKNyFp
+	N/TMEOlfh4JhfuohseBQI9xBWkDWAdu4NjrTlZqTj8zBYTkACjhYY=
+X-Received: by 2002:a05:7023:e42:20b0:143:89a6:9e9d with SMTP id
+ a92af1059eb24-1b5cfbc264dmr134016c88.5.1796262055052; Wed, 02 Dec 2026
+ 17:40:55 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,69 +104,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <7b2988d2-732c-4de2-8f54-8e6ecb08ef3b@redhat.com>
+References: <20261124020814.1679635-1-jrhilke@google.com> <DN4PI3EAYYBF.NM3BHJ2OYRDG@google.com>
+In-Reply-To: <DN4PI3EAYYBF.NM3BHJ2OYRDG@google.com>
+From: Josh Hilke <jrhilke@google.com>
+Date: Wed, 2 Dec 2026 17:40:40 -0800
+X-Gm-Features: Aa3M54oTrvZut7IPEXBA1NrqykNMkLT3H0-8aqEFPtBvBLpMKSjsccZCNFO5mwc
+Message-ID: <CAAdrzjuhXwrs0NTFexN9KvicKKLtHuvK=+rpFYbLtGT6y-8Fiw@mail.gmail.com>
+Subject: Re: [PATCH] vfio: selftests: Add NVMe driver
+To: David Matlack <dmatlack@google.com>, Josh Hilke <jrhilke@google.com>, 
+	Alex Williamson <alex@shazbot.org>
+Cc: kvm@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Paolo,
-On Wed, Dec 02, 2026 at 10:35:53AM +0100, Paolo Abeni wrote:
-> On 11/24/26 13:38, netdev-bot+sinfo@kernel.org wrote:
-> > Hi!
-> > 
-> > This is an automated message. This series looks like a fix, but its
-> > commit messages seem to be missing some information:
-> > 
-> >   - How the issue was discovered, e.g. hit in production, hit during
-> >     development, syzbot report, manual code inspection, LLM or static
-> >     analysis tool scan.
-> > 
-> >   - Whether the issue was actually triggered, or is only theoretical
-> >     (e.g. found by LLM and not proven at runtime). If it was triggered
-> >     please include the symptoms, like the stack trace or kernel messages.
-> > 
-> > Please do not repost the series just to address the above. Instead,
-> > reply to this email with the missing information, so that reviewers
-> > can take it into account.
-> > 
-> > *IMPORTANT*: If you do repost (for other reasons) - please include
-> > the relevant info in the cover letter or commit messages.
-> 
-> Please answer the above questions.
+On Wed, Nov 25, 2026 at 4:12 PM David Matlack <dmatlack@google.com> wrote:
+>
+> memcpy_start() is supposed to kick off @count memcpy operations, i.e.
+> @count DMA reads of @src and @count DMA writes to @dst. This only reads
+> @src once. Please do @count writes from @src as well. e.g. keep the
+> first write and the wait for it, and then queue the other @count - 1
+> writes along with the @count reads. Once the first write completes, the
+> blocks already hold @src, and the other writes store the same data, so
+> the reads see @src no matter what order the controller runs them in.
+>
+> Note that max_memcpy_count will need to account for the extra commands
+> (2 * @count - 1 in flight instead of @count).
+>
+> One possible concern with this is SSD wear. memcpy_storm would write
+> around max_memcpy_count * max_memcpy_size (several GiB) per run on a real
+> SSD, for each IOMMU mode. That's probably fine on datacenter drives, but
+> I'm curious what you think.
 
-Oh, I thought this is only for fixes to net.
+I'll update the driver to do @count writes in v2.
 
-The issue is discovered when I tried to restruct bond_enslave().
-It could be reproduced via
+SSD wear will only be an issue someone's running vfio_pci_driver_test
+in a continuous integration loop. It shouldn't be a problem for
+occasional manual runs.
 
-bash-5.3# ip link add wg0 type wireguard
-bash-5.3# ip link add bond0 type bond mode active-backup
-bash-5.3# ip link set bond0 xdpdrv obj xdp_dummy.bpf.o sec xdp
-bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
-                "fail_over_mac": "none",
-bash-5.3# ip link set wg0 master bond0
-Error: Slave does not support XDP.
-bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
-                "fail_over_mac": "active",
-
-
-After the patch, the fail_over_mac will not be changed by a failed enslave.
-
-bash-5.3# ip -d -j -p link show bond0 | grep fail_over_mac
-                "fail_over_mac": "none",
-
-> Also any changes to have this scenario covered by self-tests?
-
-We generally try our best to avoid failures during enslavement, since we have
-a lot of rollback work to handle. The reproducer for these bond_enslave
-rollback paths relies on XDP checking failures. I’ve moved that XDP check
-earlier in bond_enslave with the patch:
-"bonding: check XDP support before enslaving changes state" [1].
-
-Once that XDP patch is applied, this class of issue will become difficult
-to reproduce. Therefore, I do not plan to add a selftest for it.
-
-[1] https://lore.kernel.org/all/20261130-bond_xdp_fix-v3-1-49be5fcd9376@kylinos.cn/
-
-Thanks
-Hangbin
+- Josh Hilke
