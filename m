@@ -1,89 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.43
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796293390;
-	b=w59fTlmieAZ7YRVx905Nh2m4uB9FTk5JiW0FEjhIPkLWiWJl0i4oPbSr25cC73PEUVFZ
-	 zMN9QnBRF5zEaltdcf6JOgKGTqsOfC1TO5eNz8mXRFyHAJzEFyoTl5tk5HRIU9Dtzsq8/
-	 q7GwBEq5vzzDkGHYzOSd26B6v89TFSA+2w0N+X+IA2rCSs6K4oXCI2Sc56KEGhwv++FCK
-	 G1ukEJ3dHaxTZtuuckaaATONyzxY/7S5/E9swBqsc3WGjPxssH+LnRuo4CGVpZ8iukHtG
-	 PHWVL7c7pG8YzyV+31eIyC+MwuMimq/qSxWiOM9xSQ0kaA2n+jJGBFXfN3U4IgNYtLA==
+	t=1796293445;
+	b=oyCP2M6ZrEKO9hJvJZ0sFJIRgoEyYmAVEpWri0lE4Atq0NSB9c4pB6EiqwWE2eavcjTG
+	 tuBoPw7QJSPgKo/cGKq3yI3EDZ22yex4d5yCyNLHg0CL1f+GoQJhNWReNFzAdKCYUojix
+	 GoFba3bsWZG4InonDUTHgHMKWxORqN5sXwfjD+nv7Efby7ciwYZ4D68qwom03cf2ectl7
+	 5MRrIkeb4d7lwBi2BZKxEqB83UgdSCXciQhQqD+1mMvrKVwjKeJESDumCdS0iZrMXJHHq
+	 Nbvuo8vpG60q5eX3F0sOnsgqP1RilQS5jxs/I/jb8rAvRriEhylMmN5fBbsX8uWOgxA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796293390;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ShRHAUwPjgZsV1wBTOajZObj8KChfMQpDoVPVXAc3Kw=;
-	b=SCV9So9R42+t2fRKHzbzPP+ZiojZbyAb2aNXRpZg8Vrno3ly3mlgeQajIW0pRnacQUcm
-	 AskET6wnTU2AW6khnM00TObGdgEbCc0UV672WzP80nhoaZIALOLjMtqR+UfcwUSmwhnLF
-	 2KougtOcrBH6pwqp5FKvymOnVg3S8JbFB4Mrdwk/C7T+IHrIZX6KouC+2qUjZxSG4Mhd/
-	 5L6+RuLpDupEltaXjmic6wnA+ud7wRM3BcYzcxlqIFW5ihelh15sZvHOkMfhOMqbPiGQ5
-	 gxKdw/qW7gxybcW0cwk5dABWbmGx9V+uvQQVr4U+gB11yAUL/OptpGVAbD9REwUu/dw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1796293445;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Received:
+	 X-Forwarded-Encrypted:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type;
+	bh=i0RzC1FSrRMrfkOK9aKDwjkE8P6UY8I82M9tV4qlS0A=;
+	b=hU2obbGARvJ5XWwe7JZqL99e3OAU7rLhzEiX9Q0gcyCKcT6sBbhJa5Or24HqB97WC+2k
+	 lyn9nr486X8cAze1wTDchhuikD3GROru5vlUJ8Lmfh1bb1u7Dbl1QxUXIX2p/Z6701YVW
+	 z1QkF29azqsYCUDf0kM2P/Vtfi7ER7FMj+vp0k5FpfOczZaYsnbwIKDUeXqhInUKkAqGt
+	 5zVySZnL3VCV43XKIV1SK9KjfBdLxMdaGVB0WTK3/y6RMITgmZ36ULIatbmO2ZpUybQIS
+	 iOMaFwDKKjlMRM0ymOEVHIgw6zKG543Vc4F4fb+0pMFDFFjG3hRJW4B7hV27zaQri9A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LgddF0kd;
-	arc=none smtp.remote-ip=209.85.221.43
-Received: from mail-wr1-f43.google.com (mail-wr1-f43.google.com [209.85.221.43])
+	dmarc=fail header.from=linux-m68k.org;
+	spf=pass smtp.mailfrom=gmail.com;
+	arc=none smtp.remote-ip=209.85.221.174
+Received: from mail-vk1-f174.google.com (mail-vk1-f174.google.com [209.85.221.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6C4FB606A330
-	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:23:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6C4FB606A330
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=LgddF0kd
-Received: by mail-wr1-f43.google.com with SMTP id ffacd0b85a97d-4a68190a2a7so11685502f8f.1
-        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:23:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1796293388; x=1796898188; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ShRHAUwPjgZsV1wBTOajZObj8KChfMQpDoVPVXAc3Kw=;
-        b=LgddF0kd5/SgxBCrLkdjv6rGtHTUq8ere/qC48MEH2iDlDy6VP5Ej02tdnHFn1hvzp
-         XErdj5LTOjPc1gqp2J2B/75+ELrzLOVk7/bA4EkJDVJUk2GgIMiombqBatJ0oCrteOHS
-         61wLWLa/JN10VTU6bh/nGhEvTJi1tDLm+Dz666nEpx8se5JNI6tuOyYhniAOyR7DkNpL
-         Zw8Qx0UQbNVNjDb8Yzryj92vE50fdpqsKfTUpiR1JWySyFUsPclcvuqTG7Wa4VWYZjEJ
-         Ex7GNjeAALT+s6Lc03Jel/ZSgzOWGRzFY1itt2do/8+tTUAakVXbU2Q5f8uyCg7EkeSS
-         k5lQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7AD7606A32C
+	for <linux-kernel@vger.kernel.org>; Thu,  3 Dec 2026 10:24:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7AD7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Received: by mail-vk1-f174.google.com with SMTP id 71dfb90a1353d-5f0111935d4so164022e0c.1
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:24:04 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1796293388; x=1796898188;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ShRHAUwPjgZsV1wBTOajZObj8KChfMQpDoVPVXAc3Kw=;
-        b=Y0pTRRJWwZWrBc6Az9FyQGKE1GAsg9M2xOquyzMt3qo5Xlf304XpQTXb4yQuY8f355
-         tvnlu81vPgJVAVuiQKcqPrCvKYMp4oM/4EPsAyifAuVCGRXjsZhyIi0ChVla+ofpMSTm
-         deaItAgGcoV1vRZLHp/4U4GyedIu38MjFBPWzcHw0Y1GGSBZ2IP3DLGdi6LoxskBgQsk
-         9gt2/UNidOpMUlB/p/A9lu2W5vZsQRqp/bhWwIQ3LFOJUlUmfkQs+jYc+p0nO+Dg5xs+
-         axRKcM+DmB7+ZnsMzyWPfYGO4Cq7aKoC88u8vxEnfWzojPrIvA1+sju0XkrLqhX1ItrI
-         mcHA==
-X-Forwarded-Encrypted: i=1; AL+hErHmNRyXeGYAjH3vZG5mWBVIa+obE2B1yE3hNZE0tEpOpDrAIlBKQGMjFesN78axqDGw4daTcxMlksFHuMY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+BdrnXvMkQKZgPcqAX3OKR7NtTAE9USIkzePiKmNSwt/V7Uf8R
-	C1JKhRXM9zF2BO3sRLoTY/K6ZJYOXqWUHbdgqDjp2L970pJau9TfsXpwTediwrlquqA=
-X-Gm-Gg: AZFdTZcDIdHAfUtTDIrnI3sRA3U4CG0MXjpPSmDu9gyFFQMue9EgxA0BmnISnjjmdjl
-	YP4PUw849CLmHwf41DM5KVPE0AnsZ8dvIhkOY4cZjHi8D2qkrNduViVVMWldEJMcGSUrKdoShPa
-	nBg9ptRmz7+uqPuCVT7gkCwqNqhPiRF9ucY8mq91LY0Ydln8LYiDC22FkFS54IByWkDrw6k9qzR
-	ukuwNrrstHhYq8IahKQSzPMpp2F2xKMC4duI2BiA3TtaUMf5W2Wre6vqpkn3YuSLE28oQopUtco
-	BErxutIUmyzieqt6ljjN03CGp/xigH3+piAJgR1k1hommeY8gh8WQi/4IUfBqjETbH7JJNf4zSp
-	/UudZHt7NLGhHXCagfhJ1fhmCIGCBUcZVxqogczgVVar0/Mm4FFWyCFo8fy+p0qyIhM3jkfjGbu
-	ZGrq48edd5vNsldooJXgFOfNoy+x3v4/LmPmnPg7kU8Amm33EVYkFavpxsZIhLu3cJshYxi09vF
-	7vYV6FpkBPMX9+E4i+9G2WrdvmxSmfHPR43jKiXGxtMSjispaShfVjm65VP/PiJfO0DvXI3Mrfk
-	AGbAg1iaN/X99Lo3IQQWPoK3jqS6BE3D2ogs+H+gTOEJqTkwmgN9HxWBuZ3X+d86Z+IMM8uUgkc
-	fFWC5ZnYm0Z4DIoG01q7LaegzocnA2A==
-X-Received: by 2002:a05:6000:29d3:b0:4a2:6542:989a with SMTP id ffacd0b85a97d-4abb4b85a5cmr52094722f8f.52.1796293387509;
-        Thu, 03 Dec 2026 02:23:07 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b? ([2a01:e0a:106d:1080:7de3:fcb2:e184:4e7b])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ab6bb989b3sm82826650f8f.51.2026.12.03.02.23.06
+        d=1e100.net; s=20260707; t=1796293444; x=1796898244;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=i0RzC1FSrRMrfkOK9aKDwjkE8P6UY8I82M9tV4qlS0A=;
+        b=S3H6TBLIizl9n6TKywHMTklcL3+DtTlTJevMqqKJYi5xStmc5FXD5P2pXJfUbFP4J1
+         v73tXov9rj+v28o8tZ+yCHiPkyBVC6U/yzmJfDTy0TY9kAgrT5LqW11sXCzBpi1jK181
+         uSJ8SRrl5SK1k69jegF5t68jgI5BpLJg0qxZpyIGELmsxU5sMMnH6jMPclbyPyQzP+6t
+         jSEnjkAn+34juZyJmEPvPV8XiRGanxJxEu5pnt6Sdv9+oz3ZO+JAEbWd8YurVsNmRWQo
+         IFU5UykN9guWTTFk037RtvscVGLTiR9dTsSxk1JR06II/TmhMSBG3svZBHwPW6+A/jMS
+         kVnw==
+X-Forwarded-Encrypted: i=1; AL+hErFqI097k8V5WQtUPgXrbiTsMgsZalR0m/kSqAjbfoEbm5kpzBjYwWPMPqNb4uSYtODoWN2GJgaEsJE3J8I=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+mhkuNwfes42JXt596LixFld7Maaubj1bT6Pt/ZergQspuyB1d
+	dMjMWaMvjsN6LKqJDklZtcUKsKKJfMuSckKddbcTLalAJuKS2zaS8fseWyw0qOgr
+X-Gm-Gg: AZFdTZcDJULOeRCKaqkkyevrH1G2HKEXJxMgDYsMRPaCJpN1LgXeRv89S/QyAgNf0+z
+	tsjR/SWtd0Z9BXB6YWm+C1m8NINC9FtFsrvzjXYo0JhPSQXPkaHztHXyBoF0Gm3igcbuc+83lWd
+	zSRM/ChqLYr9C/+1s6wubF54jUlxcUVt2VDtOiztvPFZdYyeTIsUVwmpC38ysAPMTScVreMoDPK
+	fbjy3EmvfCtriM8jW4eeGFse7BdY3m3YNg8FSJNXgNYX0nvZQpt7qiOEzl4ZhAKt3Wb39pap+f3
+	UrBOc9BHCyl7yDh26WqGHLM248avx3IBfolQcle4D3lGm2WLra6qk0zInQvpx8MxAfmEChLpjZq
+	/oTvQ0yDKEiw4jQryz9N0HS94KM5XpQiJmygxJ83S2AzrffQnz/o07cOAdB4dnsn51+ivLRptW+
+	J93wnZmyquYjkDEvh76Vb3vr2rNZggPeSS1DmgKWbao0oR/r2rzX4lSH+OtxTr+a7tKITAREmBQ
+	sfnJzK4XFXslP8nea3uPD+gilQPtZYbFBmpGWsnx+DjImvl0POK33RwWvEs/e3O7lrZiV2Ak9iS
+	WCucso5/56nV5wlagH33cf9jSYpELqny5g5Dev9012o8YesZV5vTH4BIHKF3Mc7s1A==
+X-Received: by 2002:a05:6122:20a3:b0:5f0:12f8:d4c3 with SMTP id 71dfb90a1353d-5f012f8de7emr301685e0c.5.1796293443836;
+        Thu, 03 Dec 2026 02:24:03 -0800 (PST)
+Received: from mail-ua1-f48.google.com (mail-ua1-f48.google.com. [209.85.222.48])
+        by smtp.gmail.com with ESMTPSA id a1e0cc1a2514c-99e6e05ac5asm43879502241.9.2026.12.03.02.24.03
+        for <linux-kernel@vger.kernel.org>
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Thu, 03 Dec 2026 02:23:07 -0800 (PST)
-Message-ID: <5dbcc670-d9c5-4feb-b16f-c242d036eb97@linaro.org>
-Date: Thu, 3 Dec 2026 11:23:04 +0100
+        Thu, 03 Dec 2026 02:24:03 -0800 (PST)
+Received: by mail-ua1-f48.google.com with SMTP id a1e0cc1a2514c-99e1babd683so7384994241.0
+        for <linux-kernel@vger.kernel.org>; Thu, 03 Dec 2026 02:24:03 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErF3c2FYNtxQHt+IqzaBBXlWAoq+jq06P5hdYZpEE+vnArDAuH5aqoW5Cl7jicDf8D7k63DFDaQ4U5RjW2w=@vger.kernel.org
+X-Received: by 2002:a05:6102:508f:b0:7cc:174b:f7c3 with SMTP id
+ ada2fe7eead31-7d739674d2fmr28027763137.30.1796293443435; Thu, 03 Dec 2026
+ 02:24:03 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,446 +80,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v2 3/3] drm/panel: Add driver for Anapass ANA38407 DDIC
-To: nacht@dxdmail.cc, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Jessica Zhang <jesszhan0024@gmail.com>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>
-Cc: devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
- dri-devel@lists.freedesktop.org
-References: <20261119-b4-ana38407-v2-0-bddc251bd43f@dxdmail.cc>
- <20261119-b4-ana38407-v2-3-bddc251bd43f@dxdmail.cc>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261119-b4-ana38407-v2-3-bddc251bd43f@dxdmail.cc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-0-2e76b87209bb@renesas.com> <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
+In-Reply-To: <20261026-divo-ssgrlpcsrc-2966-i3c-v2-6-2e76b87209bb@renesas.com>
+From: Geert Uytterhoeven <geert@linux-m68k.org>
+Date: Thu, 3 Dec 2026 11:23:52 +0100
+X-Gmail-Original-Message-ID: <CAMuHMdWGYuuaJREsN79te=qUMMxfgvCpw7DSCT27vEXMOq+3Wg@mail.gmail.com>
+X-Gm-Features: Aa3M54qT18zfl4eQLR7zy5Phf2tR0JCfsL5YIQMWsxliGAxVsUR5ej5HuY0rFkY
+Message-ID: <CAMuHMdWGYuuaJREsN79te=qUMMxfgvCpw7DSCT27vEXMOq+3Wg@mail.gmail.com>
+Subject: Re: [PATCH v2 6/7] pinctrl: renesas: rzg2l: Add RZ/G3L support for
+ selecting I3C power source
+To: Diogo Ivo <diogo.ivo.sx@renesas.com>
+Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>, 
+	Alexandre Belloni <alexandre.belloni@bootlin.com>, Frank Li <Frank.Li@nxp.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Magnus Damm <magnus.damm@gmail.com>, Stephen Boyd <sboyd@kernel.org>, 
+	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
+	Linus Walleij <linusw@kernel.org>, linux-i3c@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-renesas-soc@vger.kernel.org, linux-clk@vger.kernel.org, 
+	linux-gpio@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 11/19/26 20:01, Nizat Mikayilli via B4 Relay wrote:
-> From: Nizat Mikayilli <nacht@dxdmail.cc>
-> 
-> Add a driver for the Samsung AMSA10FA01 2560x1600 AMOLED panel of the
-> Samsung Galaxy Tab S9 Wi-Fi, which uses an Anapass ANA38407 DDIC in
-> command mode with DSC.
-> 
-> The init sequence is taken from the vendor panel data for revision D
-> of the panel. Only the 120 Hz mode is supported.
-> 
-> Signed-off-by: Nizat Mikayilli <nacht@dxdmail.cc>
-> ---
->   MAINTAINERS                                    |   1 +
->   drivers/gpu/drm/panel/Kconfig                  |  15 ++
->   drivers/gpu/drm/panel/Makefile                 |   1 +
->   drivers/gpu/drm/panel/panel-anapass-ana38407.c | 320 +++++++++++++++++++++++++
->   4 files changed, 337 insertions(+)
-> 
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index e282fbb04e6e..5229bc5f0b94 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -8232,6 +8232,7 @@ DRM DRIVER FOR ANAPASS ANA38407 PANELS
->   M:	Nizat Mikayilli <nacht@dxdmail.cc>
->   S:	Maintained
->   F:	Documentation/devicetree/bindings/display/panel/anapass,ana38407.yaml
-> +F:	drivers/gpu/drm/panel/panel-anapass-ana38407.c
->   
->   DRM DRIVER FOR APPLE TOUCH BARS
->   M:	Aun-Ali Zaidi <admin@kodeit.net>
-> diff --git a/drivers/gpu/drm/panel/Kconfig b/drivers/gpu/drm/panel/Kconfig
-> index 7a520b4d60fe..9585c50ee315 100644
-> --- a/drivers/gpu/drm/panel/Kconfig
-> +++ b/drivers/gpu/drm/panel/Kconfig
-> @@ -18,6 +18,21 @@ config DRM_PANEL_ABT_Y030XX067A
->   	  Y030XX067A 320x480 3.0" panel as found in the YLM RG-280M, RG-300
->   	  and RG-99 handheld gaming consoles.
->   
-> +config DRM_PANEL_ANAPASS_ANA38407
-> +	tristate "Anapass ANA38407-based DSI panel"
-> +	depends on OF
-> +	depends on DRM_MIPI_DSI
-> +	depends on BACKLIGHT_CLASS_DEVICE
-> +	select DRM_DISPLAY_DSC_HELPER
-> +	select DRM_DISPLAY_HELPER
-> +	help
-> +	  Say Y here if you want to enable support for Anapass ANA38407-based
-> +	  display panels, such as the Samsung AMSA10FA01 which can be found in
-> +	  the Samsung Galaxy Tab S9 Wi-Fi.
-> +
-> +	  To compile this driver as a module, choose M here: the module
-> +	  will be called panel-anapass-ana38407.
-> +
->   config DRM_PANEL_ANBERNIC_TD4310
->   	tristate "Anbernic TD4310 LCD panel"
->   	depends on GPIOLIB && OF
-> diff --git a/drivers/gpu/drm/panel/Makefile b/drivers/gpu/drm/panel/Makefile
-> index da5175909d54..d931461dfaa4 100644
-> --- a/drivers/gpu/drm/panel/Makefile
-> +++ b/drivers/gpu/drm/panel/Makefile
-> @@ -1,5 +1,6 @@
->   # SPDX-License-Identifier: GPL-2.0
->   obj-$(CONFIG_DRM_PANEL_ABT_Y030XX067A) += panel-abt-y030xx067a.o
-> +obj-$(CONFIG_DRM_PANEL_ANAPASS_ANA38407) += panel-anapass-ana38407.o
->   obj-$(CONFIG_DRM_PANEL_ANBERNIC_TD4310) += panel-anbernic-td4310.o
->   obj-$(CONFIG_DRM_PANEL_ARM_VERSATILE) += panel-arm-versatile.o
->   obj-$(CONFIG_DRM_PANEL_ASUS_Z00T_TM5P5_NT35596) += panel-asus-z00t-tm5p5-n35596.o
-> diff --git a/drivers/gpu/drm/panel/panel-anapass-ana38407.c b/drivers/gpu/drm/panel/panel-anapass-ana38407.c
-> new file mode 100644
-> index 000000000000..dbacdc658495
-> --- /dev/null
-> +++ b/drivers/gpu/drm/panel/panel-anapass-ana38407.c
-> @@ -0,0 +1,320 @@
-> +// SPDX-License-Identifier: GPL-2.0-only
-> +/*
-> + * Copyright (c) 2026, Nizat Mikayilli <nacht@dxdmail.cc>
-> + */
-> +
-> +#include <linux/backlight.h>
-> +#include <linux/delay.h>
-> +#include <linux/device-id/of.h>
-> +#include <linux/gpio/consumer.h>
-> +#include <linux/module.h>
-> +#include <linux/regulator/consumer.h>
-> +
-> +#include <video/mipi_display.h>
-> +
-> +#include <drm/display/drm_dsc.h>
-> +#include <drm/display/drm_dsc_helper.h>
-> +#include <drm/drm_mipi_dsi.h>
-> +#include <drm/drm_modes.h>
-> +#include <drm/drm_panel.h>
-> +#include <drm/drm_probe_helper.h>
-> +
-> +struct ana38407 {
-> +	struct drm_panel panel;
-> +	struct mipi_dsi_device *dsi;
-> +	struct drm_dsc_config dsc;
-> +	struct regulator_bulk_data *supplies;
-> +	struct gpio_desc *reset_gpio;
-> +};
-> +
-> +static const struct regulator_bulk_data ana38407_supplies[] = {
-> +	{ .supply = "vddio" },
-> +	{ .supply = "vci" },
-> +};
-> +
-> +static inline struct ana38407 *to_ana38407(struct drm_panel *panel)
-> +{
-> +	return container_of(panel, struct ana38407, panel);
-> +}
-> +
-> +static void ana38407_unlock(struct mipi_dsi_multi_context *dsi_ctx)
-> +{
-> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xf0, 0x5a, 0x5a);
-> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xf1, 0x5a, 0x5a);
-> +}
-> +
-> +static void ana38407_lock(struct mipi_dsi_multi_context *dsi_ctx)
-> +{
-> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xf0, 0xa5, 0xa5);
-> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xf1, 0xa5, 0xa5);
-> +}
-> +
-> +/* C1 carries the value, C0 (after B0 03) the 16-bit register address */
-> +static void ana38407_write_indirect(struct mipi_dsi_multi_context *dsi_ctx,
-> +				    u16 addr, u8 val)
-> +{
-> +	mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, 0xc1, val);
-> +	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xb0, 0x03);
-> +	mipi_dsi_dcs_write_var_seq_multi(dsi_ctx, 0xc0, 0x0f, 0x00, 0x00, 0x00,
-> +					 addr >> 8, addr & 0xff, 0x81);
-> +}
-> +
-> +static void ana38407_slew_boost(struct mipi_dsi_multi_context *dsi_ctx, u8 val)
-> +{
-> +	ana38407_write_indirect(dsi_ctx, 0x134f, val);
-> +	ana38407_write_indirect(dsi_ctx, 0x1362, val);
-> +	ana38407_write_indirect(dsi_ctx, 0x1375, val);
-> +	ana38407_write_indirect(dsi_ctx, 0x1388, val);
-> +}
-> +
-> +static int ana38407_on(struct ana38407 *ctx)
-> +{
-> +	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-> +	struct drm_dsc_picture_parameter_set pps;
-> +
-> +	ana38407_unlock(&dsi_ctx);
-> +	/* SLEW_BOOSTING_OFF */
-> +	ana38407_slew_boost(&dsi_ctx, 0x2a);
-> +	/* PM_EN_DISP_ON_DELAY */
-> +	ana38407_write_indirect(&dsi_ctx, 0x1435, 0x00);
-> +	ana38407_write_indirect(&dsi_ctx, 0x0104, 0x23);
-> +	ana38407_lock(&dsi_ctx);
-> +
-> +	mipi_dsi_dcs_exit_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 50);
-> +
-> +	ana38407_unlock(&dsi_ctx);
-> +	/* MX_IP_ENABLE */
-> +	ana38407_write_indirect(&dsi_ctx, 0x09b2, 0x23);
-> +	/* TCON_INTR_SETTING */
-> +	ana38407_write_indirect(&dsi_ctx, 0x1446, 0x02);
-> +	ana38407_write_indirect(&dsi_ctx, 0x08cf, 0x13);
-> +	ana38407_write_indirect(&dsi_ctx, 0x09cd, 0x05);
-> +	ana38407_lock(&dsi_ctx);
-> +
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xf0, 0x5a, 0x5a);
-> +	/* TE_ON */
-> +	mipi_dsi_dcs_set_tear_on_multi(&dsi_ctx, MIPI_DSI_DCS_TEAR_MODE_VBLANK);
-> +	/* TSP_SYNC_SETTING */
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb0, 0x0b, 0xb9);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb9, 0xcc);
-> +	/* DSC_SETTING */
-> +	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
-> +	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
-> +	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xf0, 0xa5, 0xa5);
-> +
-> +	/* DIA_SETTING */
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x91, 0x02);
-> +
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xf0, 0x5a, 0x5a);
-> +	/* ACL */
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, MIPI_DCS_WRITE_POWER_SAVE, 0x01);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb0, 0x5f, 0xc9);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xc9, 0x00, 0x05);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb0, 0x51, 0xc9);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xc9, 0x40, 0xff, 0x26);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb0, 0x62, 0xc9);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xc9, 0x3e, 0x42);
-> +	/* BRIGHTNESS_DIMMING_SETTING */
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, MIPI_DCS_WRITE_CONTROL_DISPLAY, 0x28);
-> +	/* SP_SETTING */
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xc3, 0x02);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xf0, 0xa5, 0xa5);
-> +	mipi_dsi_msleep(&dsi_ctx, 20);
-> +
-> +	ana38407_unlock(&dsi_ctx);
-> +	/* SLEW_BOOSTING_ON */
-> +	ana38407_slew_boost(&dsi_ctx, 0x2e);
-> +	/* VRR_SETTING */
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0x60, 0x00);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb0, 0x13, 0xdd);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xdd, 0x00);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb0, 0x10, 0xb9);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xb9, 0x80, 0x00, 0x00, 0x00);
-> +	ana38407_lock(&dsi_ctx);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-> +
-> +static int ana38407_prepare(struct drm_panel *panel)
-> +{
-> +	struct ana38407 *ctx = to_ana38407(panel);
-> +	int ret;
-> +
-> +	ret = regulator_bulk_enable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	usleep_range(11000, 12000);
-> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-> +	usleep_range(10000, 11000);
-> +	gpiod_set_value_cansleep(ctx->reset_gpio, 0);
-> +	/* The vendor kernel waits for TCON_RDY here, measured at 125 ms */
-> +	msleep(200);
-> +
-> +	ret = ana38407_on(ctx);
-> +	if (ret < 0) {
-> +		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-> +		usleep_range(15000, 16000);
-> +		regulator_bulk_disable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
-> +	}
-> +
-> +	return ret;
-> +}
-> +
-> +static int ana38407_enable(struct drm_panel *panel)
-> +{
-> +	struct ana38407 *ctx = to_ana38407(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-> +
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xf0, 0x5a, 0x5a);
-> +	mipi_dsi_dcs_set_display_on_multi(&dsi_ctx);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xf0, 0xa5, 0xa5);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-> +
-> +static int ana38407_unprepare(struct drm_panel *panel)
-> +{
-> +	struct ana38407 *ctx = to_ana38407(panel);
-> +	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-> +
-> +	mipi_dsi_dcs_set_display_off_multi(&dsi_ctx);
-> +	mipi_dsi_dcs_enter_sleep_mode_multi(&dsi_ctx);
-> +	mipi_dsi_msleep(&dsi_ctx, 100);
-> +
-> +	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-> +	usleep_range(15000, 16000);
-> +	regulator_bulk_disable(ARRAY_SIZE(ana38407_supplies), ctx->supplies);
-> +
-> +	return 0;
-> +}
-> +
-> +static const struct drm_display_mode ana38407_mode = {
-> +	.clock = (2560 + 34 + 64 + 34) * (1600 + 42 + 64 + 32) * 120 / 1000,
-> +	.hdisplay = 2560,
-> +	.hsync_start = 2560 + 34,
-> +	.hsync_end = 2560 + 34 + 64,
-> +	.htotal = 2560 + 34 + 64 + 34,
-> +	.vdisplay = 1600,
-> +	.vsync_start = 1600 + 42,
-> +	.vsync_end = 1600 + 42 + 64,
-> +	.vtotal = 1600 + 42 + 64 + 32,
-> +	.width_mm = 236,
-> +	.height_mm = 148,
-> +	.type = DRM_MODE_TYPE_DRIVER,
-> +};
-> +
-> +static int ana38407_get_modes(struct drm_panel *panel,
-> +			      struct drm_connector *connector)
-> +{
-> +	return drm_connector_helper_get_modes_fixed(connector, &ana38407_mode);
-> +}
-> +
-> +static const struct drm_panel_funcs ana38407_panel_funcs = {
-> +	.prepare = ana38407_prepare,
-> +	.enable = ana38407_enable,
-> +	.unprepare = ana38407_unprepare,
-> +	.get_modes = ana38407_get_modes,
-> +};
-> +
-> +static int ana38407_bl_update_status(struct backlight_device *bl)
-> +{
-> +	struct ana38407 *ctx = bl_get_data(bl);
-> +	struct mipi_dsi_multi_context dsi_ctx = { .dsi = ctx->dsi };
-> +	u16 brightness = backlight_get_brightness(bl);
-> +
-> +	if (!ctx->panel.enabled)
-> +		return 0;
-> +
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xf0, 0x5a, 0x5a);
-> +	mipi_dsi_dcs_write_var_seq_multi(&dsi_ctx, MIPI_DCS_SET_DISPLAY_BRIGHTNESS,
-> +					 brightness >> 8, brightness & 0xff);
-> +	mipi_dsi_dcs_write_seq_multi(&dsi_ctx, 0xf0, 0xa5, 0xa5);
-> +
-> +	return dsi_ctx.accum_err;
-> +}
-> +
-> +static const struct backlight_ops ana38407_bl_ops = {
-> +	.update_status = ana38407_bl_update_status,
-> +};
-> +
-> +static int ana38407_probe(struct mipi_dsi_device *dsi)
-> +{
-> +	const struct backlight_properties props = {
-> +		.type = BACKLIGHT_RAW,
-> +		.brightness = 2047,
-> +		.max_brightness = 2047,
-> +	};
-> +	struct device *dev = &dsi->dev;
-> +	struct ana38407 *ctx;
-> +	int ret;
-> +
-> +	ctx = devm_drm_panel_alloc(dev, struct ana38407, panel,
-> +				   &ana38407_panel_funcs,
-> +				   DRM_MODE_CONNECTOR_DSI);
-> +	if (IS_ERR(ctx))
-> +		return PTR_ERR(ctx);
-> +
-> +	ret = devm_regulator_bulk_get_const(dev, ARRAY_SIZE(ana38407_supplies),
-> +					    ana38407_supplies, &ctx->supplies);
-> +	if (ret < 0)
-> +		return ret;
-> +
-> +	ctx->reset_gpio = devm_gpiod_get(dev, "reset", GPIOD_OUT_LOW);
-> +	if (IS_ERR(ctx->reset_gpio))
-> +		return dev_err_probe(dev, PTR_ERR(ctx->reset_gpio),
-> +				     "Failed to get reset-gpios\n");
-> +
-> +	ctx->dsi = dsi;
-> +
-> +	ctx->dsc.dsc_version_major = 1;
-> +	ctx->dsc.dsc_version_minor = 1;
-> +	ctx->dsc.slice_height = 100;
-> +	ctx->dsc.slice_width = 1280;
-> +	ctx->dsc.slice_count = 2;
-> +	ctx->dsc.bits_per_component = 8;
-> +	ctx->dsc.bits_per_pixel = 8 << 4;
-> +	ctx->dsc.block_pred_enable = true;
-> +
-> +	dsi->dsc = &ctx->dsc;
-> +	dsi->lanes = 4;
-> +	dsi->format = MIPI_DSI_FMT_RGB888;
-> +	dsi->mode_flags = MIPI_DSI_CLOCK_NON_CONTINUOUS | MIPI_DSI_MODE_LPM;
-> +
-> +	ctx->panel.prepare_prev_first = true;
-> +
-> +	ctx->panel.backlight = devm_backlight_device_register(dev, dev_name(dev),
-> +							      dev, ctx,
-> +							      &ana38407_bl_ops,
-> +							      &props);
-> +	if (IS_ERR(ctx->panel.backlight))
-> +		return dev_err_probe(dev, PTR_ERR(ctx->panel.backlight),
-> +				     "Failed to register backlight\n");
-> +
-> +	ret = devm_drm_panel_add(dev, &ctx->panel);
-> +	if (ret)
-> +		return ret;
-> +
-> +	return devm_mipi_dsi_attach(dev, dsi);
-> +}
-> +
-> +static const struct of_device_id ana38407_of_match[] = {
-> +	{ .compatible = "samsung,amsa10fa01" },
-> +	{ /* sentinel */ }
-> +};
-> +MODULE_DEVICE_TABLE(of, ana38407_of_match);
-> +
-> +static struct mipi_dsi_driver ana38407_driver = {
-> +	.probe = ana38407_probe,
-> +	.driver = {
-> +		.name = "panel-anapass-ana38407",
-> +		.of_match_table = ana38407_of_match,
-> +	},
-> +};
-> +module_mipi_dsi_driver(ana38407_driver);
-> +
-> +MODULE_AUTHOR("Nizat Mikayilli <nacht@dxdmail.cc>");
-> +MODULE_DESCRIPTION("DRM driver for ANA38407-equipped DSI panels");
-> +MODULE_LICENSE("GPL");
-> 
+On Mon, 26 Oct 2026 at 12:37, Diogo Ivo <diogo.ivo.sx@renesas.com> wrote:
+> The Renesas RZ/G3L I3C pins can be powered at either 1.8V or 1.2V.  The
+> pin controller provides a register to select between these two options.
+> On RZ/G3L the I3C signals are multiplexed on the P2 port pins.  Update
+> the Renesas RZ/G2L pin controller driver to allow selecting the I3C
+> power source on RZ/G3L SoC.
+>
+> Signed-off-by: Diogo Ivo <diogo.ivo.sx@renesas.com>
 
-Reviewed-by: Neil Armstrong <neil.armstrong@linaro.org>
+Reviewed-by: Geert Uytterhoeven <geert+renesas@glider.be>
 
-Thanks,
-Neil
+Gr{oetje,eeting}s,
+
+                        Geert
+
+-- 
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                -- Linus Torvalds
