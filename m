@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1796286504;
-	b=Db+CZcA/HYpWcPs2AnQfK66HX2yLBtSDRQJevjYC4ju2giT47gruhEUK87zv/rgfXCjD
-	 42zbzkzbp1qI/9xt5oePp6u376P/daBXHMoLEGudMMAl1ya0GDd3he3Q2aLUykJ7+scfu
-	 aPeizu7dRNw0u+/ZdxHjH4XyybDvsqQB88GOOAmOhT+gKhTYRo720HAdRQxZpj1eEUYSW
-	 s/FUC2uxCSYAEhgMPzxbg0QsDC1iziQGW65kfzY9NcYk9lurxI7N10V6av6KQTAiwHbeJ
-	 jfZeXuGQQcrT025qXSr6dkIHD8bfLqUhiZu8oQZ/AwqSLKIUds3IIPf+i99zI8CCKbA==
+	t=1796286505;
+	b=0amVJR2yw0H0XCv9TwmpYn/NNDWRDtLr095YuoiQ+YvJkDUiuhpANBAYPHqQAaxPFPaK
+	 smnVvuOc+EEJ/J8yC5DTMmCWZh/eGoUaRfRtDkZyupaHNjK9yyVV9IUkmhygVBXdcXU5U
+	 /1kMXbtqBw1Szvb19/yfRJf9mRzhYkQOLOHW3dW9y9gwyCMYOX03ByfvKwwRJIOmgXb35
+	 C7N2rlHbtx0l4LamxRXRFb7m87X0TSpg6XGi7Px0/SIhjxfiVbjAwyxeK5HsxKQAPY/8D
+	 AKHgbKothHKQr7qxMb+2yQ2xn+U0xNMqcGs2La2g9XeTlaGT9uP7GixrUPXIQwb43qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1796286504;
+	a=rsa-sha256; c=relaxed/relaxed; t=1796286505;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=GYE6u5ncNadgpt4setYPx7NVb0fD67ZSwkrEk65gOVw=;
-	b=S3Xgqp32Ji4zKMpMYXra7pVwEKccJH7pkOh5GzyuA/mtiTgcmdHwE1q1YRO6VmepYrOd
-	 USSThF5q42rYot2wIrmsziubhzM4GjGuii9jTNjjcbT5qWH51RVIMYcpk1g/qA3PCceaf
-	 p5gjj1WEUX1kFwkFyhmLgLWGSJMbgAQzBu4Yyd9k05/NgyZ8wKZ7J7ETGS5H5v38KabLc
-	 1A6+BN59gbkRdDqKG08rtQKRYdpd2v6fxa3n7VPLXQDQej03VPtynD1OzWVAZnLCZpXej
-	 zFdbHP4wTIU+DYLA4Q53C5Bk5EKwIqpuIa3uBf3PL6eiNfmuJu6rUR56l5zmnBD3CXw==
+	bh=Xaymf2czjWBZCE14P5Zb+0dHtLBsLBa4FgLaIef8XGs=;
+	b=pVMq/fowt37VA0+5PgfhiQ84UPjYmioAa/4jNNaKPL6/3vPXabSQQv/prd7O4Onribcz
+	 E+1KnWvc9npMHeB19KCqosFOx6NFNLyT/vDv+gP5Gp/OZW0jA4Ciaf1daYLJSabrEa241
+	 6KT7JEy8HMY+BC+HMGjN+ftr6nASbO2An3sz7bBRM6PKWrGTXeoHjGb3rohwyg60bmGiy
+	 AwhZcyxL70H9tPgPw5iYfi6Yp5obTxfpxi+ZL3xJPm2czjfcXY68PK3K6TgxGaVBv/lNU
+	 C+Oc2xe3oF/mqEYzaxkOOw/P8B+SKxmVmNsOcgGwCj2czJZVjnoEJ03BpxfxBBrUCbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGS+0tQF;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXzAjXvH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23EB2606A686;
-	Thu,  3 Dec 2026 08:28:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBB72606A687;
+	Thu,  3 Dec 2026 08:28:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EGS+0tQF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4B0DD1F0089A;
-	Thu,  3 Dec 2026 08:28:22 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dXzAjXvH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AB261F0089A;
+	Thu,  3 Dec 2026 08:28:24 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1796286504;
-	bh=GYE6u5ncNadgpt4setYPx7NVb0fD67ZSwkrEk65gOVw=;
+	s=k20260515; t=1796286505;
+	bh=Xaymf2czjWBZCE14P5Zb+0dHtLBsLBa4FgLaIef8XGs=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=EGS+0tQFpZEmUFlFsHAwO5cjKGheVixtCWDEsnSJexIkcdeQNDqTd03vDp/iyg66V
-	 BFV81GBYGaClibBa/CjYivj0FM7dYaCPUg/xjTCMf/Bz9TkG+Hm/0QThQhNyjdC4wg
-	 SQ0JWzRqReov4wKGvBq3Rdxa+dqBDyCFmZjP3wloAplsiaxSxXl84RBleqhxCj94Td
-	 aOVF5prE4mLGVIPH37Tq4/pA4icBbDd5idjucEhqNF1ujbUtuS2uohhrTxVu6vALGv
-	 9BdAoSlcWRbD3wy74zYZ6Jm1+6Ch2PjeEp+odvzDdV8oD1sGbOqHqhAT2m6yqR04mX
-	 1xE3wDIMCYyEw==
+	b=dXzAjXvH4mobyheADCLYrZgLWBuE9VieqLDwI1yLWYZk1zZvptcZo1yWxCuofZ7pV
+	 MMBWhsmp8/p/ADYAj6HAT6nfsV0Xg5F8XaxNY5ZEzObr5lCBmGVYOaEVURv76dtJ00
+	 ootpevmqlBzjD+E5Qnil2MTVHRGs4IoZYQlOjl/zTHgDBy2RnOVH1AEcSszebngeB8
+	 fy3fxEcFXKp72WPagXJ+JJ4N9QADLo/cr16FAvlxeQooymL7mItQA3oZcnLOk1iSYY
+	 qYgKtyJbGB7h+UAnJbFb/uqpuVRqRSn4hDx/lsyBgLMquxMt7nvCiyjm5zL5UdjV6c
+	 iz6uZzB9sdD+Q==
 From: Lee Jones <lee@kernel.org>
 To: lee@kernel.org
 Cc: linux-kernel@vger.kernel.org,
 	stable@vger.kernel.org,
-	Albert Ou <aou@eecs.berkeley.edu>,
-	Alexandre Ghiti <alex@ghiti.fr>,
-	Anup Patel <apatel@ventanamicro.com>,
 	Jassi Brar <jassisinghbrar@gmail.com>,
-	linux-riscv@lists.infradead.org,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Paul Walmsley <pjw@kernel.org>,
-	Rahul Pathak <rahul@summations.net>
-Subject: [PATCH 04/10] mailbox: riscv-sbi-mpxy: Validate shmem bounds in message send helpers
-Date: Thu,  3 Dec 2026 08:28:04 +0000
-Message-ID: <96236f960c12610380ce44ada543508670a99b0f.1796286447.git.lee@kernel.org>
+	Pan Chuang <panchuang@vivo.com>,
+	Rob Rice <rob.rice@broadcom.com>,
+	Thierry Reding <treding@nvidia.com>
+Subject: [PATCH 05/10] mailbox: bcm-pdc: Unregister mailbox controller before destroying DMA pools
+Date: Thu,  3 Dec 2026 08:28:05 +0000
+Message-ID: <810804021e4a901bab23d7c724a3c020630566d9.1796286447.git.lee@kernel.org>
 X-Mailer: git-send-email 2.56.1.911.g883d8bcb20-goog
 In-Reply-To: <cover.1796286447.git.lee@kernel.org>
 References: <cover.1796286447.git.lee@kernel.org>
@@ -70,67 +66,54 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Neither mpxy_send_message_with_resp() nor
-mpxy_send_message_without_resp() verifies that tx_len fits within
-mpxy_shmem_size before copying into mpxy->shmem.  In addition,
-mpxy_send_message_with_resp() checks rx_bytes against max_rx_len but
-never verifies that firmware's returned sret.value is non-negative and
-within mpxy_shmem_size before copying out of mpxy->shmem.
+pdc_mb_init() registers the mailbox controller with
+devm_mbox_controller_register(), whereas pdc_remove() manually destroys
+pdcs->rx_buf_pool and pdcs->ring_pool.  Because devres teardown runs
+after pdc_remove() returns, mbox_controller_unregister() invokes
+pdc_shutdown() and pdc_ring_free() on already-destroyed DMA pools, and
+concurrent sends in pdc_rx_list_init() can allocate from the destroyed
+rx_buf_pool.
 
-Reject tx_len > mpxy_shmem_size with -EINVAL in both send helpers, and
-reject negative or out-of-bounds sret.value with -EOVERFLOW in
-mpxy_send_message_with_resp().
+Register the mailbox controller with mbox_controller_register() and
+explicitly call mbox_controller_unregister() in pdc_remove() after
+disabling the hardware and before destroying the DMA pools.
 
-Fixes: bf3022a4eb11 ("mailbox: Add RISC-V SBI message proxy (MPXY) based mailbox driver")
-Closes: https://sashiko.dev/#/bug/linux-3c3c0397-a448-41ba-bb19-e7f98ccf265a
+Fixes: 6267ee6afae0 ("mailbox: bcm-pdc: Use device-managed registration API")
+Closes: https://sashiko.dev/#/bug/linux-8e397ec0-b0b5-4a26-b226-828f8b4bad77
 Cc: stable@vger.kernel.org
 Signed-off-by: Lee Jones <lee@kernel.org>
 ---
 
-Cc: Albert Ou <aou@eecs.berkeley.edu>
-Cc: Alexandre Ghiti <alex@ghiti.fr>
-Cc: Anup Patel <apatel@ventanamicro.com>
 Cc: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: linux-riscv@lists.infradead.org
-Cc: Palmer Dabbelt <palmer@dabbelt.com>
-Cc: Paul Walmsley <pjw@kernel.org>
-Cc: Rahul Pathak <rahul@summations.net>
+Cc: Pan Chuang <panchuang@vivo.com>
+Cc: Rob Rice <rob.rice@broadcom.com>
+Cc: Thierry Reding <treding@nvidia.com>
 
- drivers/mailbox/riscv-sbi-mpxy-mbox.c | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ drivers/mailbox/bcm-pdc-mailbox.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/mailbox/riscv-sbi-mpxy-mbox.c b/drivers/mailbox/riscv-sbi-mpxy-mbox.c
-index 90b1972a42ea..8f0af2e3eb94 100644
---- a/drivers/mailbox/riscv-sbi-mpxy-mbox.c
-+++ b/drivers/mailbox/riscv-sbi-mpxy-mbox.c
-@@ -249,7 +249,7 @@ static int mpxy_send_message_with_resp(u32 channel_id, u32 msg_id,
- 	unsigned long rx_bytes;
- 	struct sbiret sret;
+diff --git a/drivers/mailbox/bcm-pdc-mailbox.c b/drivers/mailbox/bcm-pdc-mailbox.c
+index 6fcc4002ad4f..159c2ab17a9d 100644
+--- a/drivers/mailbox/bcm-pdc-mailbox.c
++++ b/drivers/mailbox/bcm-pdc-mailbox.c
+@@ -1450,7 +1450,7 @@ static int pdc_mb_init(struct pdc_state *pdcs)
+ 		mbc->chans[chan_index].con_priv = pdcs;
  
--	if (!tx && tx_len)
-+	if ((!tx && tx_len) || tx_len > mpxy_shmem_size)
- 		return -EINVAL;
+ 	/* Register mailbox controller */
+-	err = devm_mbox_controller_register(dev, mbc);
++	err = mbox_controller_register(mbc);
+ 	if (err) {
+ 		dev_crit(dev,
+ 			 "Failed to register PDC mailbox controller. Error %d.",
+@@ -1609,6 +1609,8 @@ static void pdc_remove(struct platform_device *pdev)
  
- 	guard(irqsave)();
-@@ -265,6 +265,9 @@ static int mpxy_send_message_with_resp(u32 channel_id, u32 msg_id,
- 	sret = sbi_ecall(SBI_EXT_MPXY, SBI_EXT_MPXY_SEND_MSG_WITH_RESP,
- 			 channel_id, msg_id, tx_len, 0, 0, 0);
- 	if (rx && !sret.error) {
-+		if (sret.value < 0 || (unsigned long)sret.value > mpxy_shmem_size)
-+			return -EOVERFLOW;
+ 	pdc_hw_disable(pdcs);
+ 
++	mbox_controller_unregister(&pdcs->mbc);
 +
- 		rx_bytes = sret.value;
- 		if (rx_bytes > max_rx_len)
- 			return -ENOSPC;
-@@ -283,7 +286,7 @@ static int mpxy_send_message_without_resp(u32 channel_id, u32 msg_id,
- 	struct mpxy_local *mpxy;
- 	struct sbiret sret;
- 
--	if (!tx && tx_len)
-+	if ((!tx && tx_len) || tx_len > mpxy_shmem_size)
- 		return -EINVAL;
- 
- 	guard(irqsave)();
+ 	dma_pool_destroy(pdcs->rx_buf_pool);
+ 	dma_pool_destroy(pdcs->ring_pool);
+ }
 -- 
 2.56.1.911.g883d8bcb20-goog
 
